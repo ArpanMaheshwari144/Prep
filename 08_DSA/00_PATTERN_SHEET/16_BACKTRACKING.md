@@ -298,25 +298,29 @@ void solve2(vector<int> &candidates, int target, vector<vector<int>> &ans, int i
 ```
 
 ```
-── RECURSION TREE (for-loop wala, candidates = [2,3,4], target = 6) ── t = bacha target
-   ↓ neeche jaate = PUSH · wapas upar aate = POP · ek dabbe ke teer bayein se daayein = usi call ka i++
-   i hi bheja (i+1 nahi) -> wahi number dobara le sakte · [3] ke teer i=1 se -> [3,2] kabhi nahi banta
+── RECURSION TREE (for-loop wala, candidates = [2,3,4], target = 6) ── t = bacha target, sirf 2 wali side poori
+   ↓+2 = neeche jaate push · ↑pop2 = wapas aate wahi pop · ek dabbe ke teer bayein se daayein = usi call ka i++ (0 -> 1 -> 2)
+   i hi bheja (i+1 nahi) -> wahi number dobara le sakte
 
-                                                                                                   [ ]  t=6
-                                                         ┌─────────────────────────────────────────────┼────────────────────┐
-                                                      i=0 ↓+2                                       i=1 ↓+3              i=2 ↓+4
-                                                         │                                             │                    │
-                                                     [2]  t=4                                      [3]  t=3             [4]  t=2
-                    ┌────────────────────────────────────┼────────────────────┐                 ┌──────┴──────┐             │
-                 i=0 ↓+2                              i=1 ↓+3              i=2 ↓+4           i=1 ↓+3       i=2 ↓+4       i=2 ↓+4
-                    │                                    │                    │                 │             │             │
-               [2,2]  t=2                           [2,3]  t=1           [2,4]  t=0        [3,3]  t=0    [3,4]  t=-1   [4,4]  t=-2
-      ┌─────────────┼─────────────┐               ┌──────┴──────┐          ANSWER            ANSWER         wapas         wapas
-   i=0 ↓+2       i=1 ↓+3       i=2 ↓+4         i=1 ↓+3       i=2 ↓+4
-      │             │             │               │             │
-   [2,2,2]       [2,2,3]       [2,2,4]         [2,3,3]       [2,3,4]
-     t=0          t=-1          t=-2            t=-2          t=-3
-   ANSWER         wapas         wapas           wapas         wapas
+                                                              [ ]  t=6
+                                                                  │
+                                                            i=0 ↓+2 ↑pop2
+                                                                  │
+                                                              [2]  t=4
+                        ┌─────────────────────────────────────────┼───────────────────────┐
+                  i=0 ↓+2 ↑pop2                             i=1 ↓+3 ↑pop3           i=2 ↓+4 ↑pop4
+                        │                                         │                       │
+                   [2,2]  t=2                                [2,3]  t=1              [2,4]  t=0
+        ┌───────────────┼───────────────┐                 ┌───────┴───────┐            ANSWER
+  i=0 ↓+2 ↑pop2   i=1 ↓+3 ↑pop3   i=2 ↓+4 ↑pop4     i=1 ↓+3 ↑pop3   i=2 ↓+4 ↑pop4
+        │               │               │                 │               │
+     [2,2,2]         [2,2,3]         [2,2,4]           [2,3,3]         [2,3,4]
+       t=0            t=-1            t=-2              t=-2            t=-3
+     ANSWER           wapas           wapas             wapas           wapas
+
+baaki do side bhi bilkul aise hi (upar wali call ka i 0 -> 1 -> 2):
+   i=1 ↓+3 -> [3] t=3 -> teer i=1 se (i=0 nahi, isliye [3,2] kabhi nahi) -> [3,3] t=0 ANSWER, [3,4] t=-1 wapas
+   i=2 ↓+4 -> [4] t=2 -> [4,4] t=-2 wapas
 
 ans = [2,2,2], [2,4], [3,3]
 ```
