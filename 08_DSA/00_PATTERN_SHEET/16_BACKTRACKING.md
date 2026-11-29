@@ -297,6 +297,35 @@ void solve2(vector<int> &candidates, int target, vector<vector<int>> &ans, int i
 // caller: solve(nums, ans, 0, temp, target)  ya  solve2(candidates, target, ans, 0, temp)
 ```
 
+```
+── FOR-LOOP WALA DRY RUN (candidates = [2,3,4], target = 6) ── har call ka APNA i
+   neeche jaate = daala (i hi bheja, i+1 nahi -> wahi number dobara le sakte)
+   wapas aaye to USI call ka i milta jo daalte waqt tha -> pehle pop, phir i++
+
+target 6 wali call (i = 0):
+  i=0 -> 2 daala -> [2]        target 4
+    target 4 wali call (i = 0):
+      i=0 -> 2 daala -> [2,2]      target 2
+        target 2 wali call:
+          i=0 -> 2 daala -> [2,2,2]   target 0  -> ANSWER
+          pop -> [2,2], i=1 -> 3 daala -> [2,2,3]   target -1 -> wapas
+          pop -> [2,2], i=2 -> 4 daala -> [2,2,4]   target -2 -> wapas
+          pop -> [2,2], i=3 -> khatam
+      pop -> [2], i=1 -> 3 daala -> [2,3]   target 1
+          (3 aur 4 dono minus -> kuch nahi)
+      pop -> [2], i=2 -> 4 daala -> [2,4]   target 0  -> ANSWER
+      pop -> [2], i=3 -> khatam
+  pop -> []   ★ is sabse UPAR wali call ka i ab bhi 0 tha (isne sirf pehla 2 daala tha)
+  i=1 -> 3 daala -> [3]        target 3
+      i=1 -> 3 daala -> [3,3]      target 0  -> ANSWER
+      pop -> [3], i=2 -> 4 daala -> [3,4]   target -1 -> wapas
+  pop -> [], i=2 -> 4 daala -> [4]   target 2
+      4 daala -> [4,4]   target -2 -> wapas
+  pop -> [], i=3 -> khatam
+
+ans = [2,2,2], [2,4], [3,3]
+```
+
 
 
 ████████████████████████████████████████████████
