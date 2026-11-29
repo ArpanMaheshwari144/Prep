@@ -75,8 +75,7 @@ Zyada hissa Netflix jaisa, bas video upload ka system alag.
 FR       dekhna, post karna, chalana, rokna, wahi se dobara (TV se laptop, account pe sync, Netflix jaisa);
          download scope se bahar.
 
-NFR      upload net ke hisaab se jaldi, upload hote hi subscribers ko khabar, bot se apne hi view na badhein,
-         purani videos kahan, shorts bhi.
+NFR      upload net ke hisaab se jaldi, bot se apne hi view na badhein, purani videos kahan.
 
 Numbers  global (Russia, China chhod ke), 1-10 crore user, roz ~5 crore.
 

@@ -67,8 +67,8 @@ FR       user video dekhta, post karta, chalata, rokta, aur wahi se dobara chala
          kuch dekh ke aaya to laptop pe wahi se, kyunki account wahi hai (Netflix jaisa sync).
          Download scope se bahar.
 
-NFR      video upload net ke hisaab se jaldi; upload hote hi subscribers ko notification; koi apne hi bot se
-         10,000-20,000 view na badha le; purani videos kahan rakhein; shorts bhi.
+NFR      video upload net ke hisaab se jaldi; koi apne hi bot se 10,000-20,000 view na badha le;
+         purani videos kahan rakhein.
 
 Numbers  YouTube global hai (Russia, China chhod ke), maan lo 1 se 10 crore user, roz ~5 crore (50 million).
 
