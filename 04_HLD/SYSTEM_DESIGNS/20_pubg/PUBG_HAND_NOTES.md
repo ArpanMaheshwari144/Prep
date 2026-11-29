@@ -58,7 +58,7 @@ Numbers raat 9 baje lakhon log · ek match 100 log, 8 km x 8 km
         · raat 10 baje hazaron match ek saath khatam -> lakhon likhai ek pal me
 ```
 
-Trade-off jo bolne hain: door ki khabar nahi aati (par door ka dikhna hi nahi chahiye) · server har goli check karta
+Trade-off: door ki khabar nahi aati (par door ka dikhna hi nahi chahiye) · server har goli check karta
 (server pe kaam zyada, par hacker ki nahi chalti) · match ka hisaab thodi der se dikhta (DB bachane ke liye).
 
 **Isi pe ek aur raasta (round me: FR / NFR, numbers, dhaancha):**

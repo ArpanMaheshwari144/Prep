@@ -47,9 +47,7 @@ FR      1  seat dekho (seat map)
         4  paisa kata to seat do (ticket)
         (scope: BookMyShow city-wise show, recommendation, review, concert, refund sab karta;
          sab liya to design bahut bada. Scope = seat dekho, roko, pay, ticket; baaki interviewer maange to)
-        (pehle sawaal: payment Razorpay / QR jaisa bahar ka PSP karega; uska andar ka kaam design ka hissa nahi
-         (writeups me bhi PSP = bahar ka dabba, Razorpay apne aap me alag system design). Interviewer se poochho: PSP ka timeout
-         kitna rakhein, ya PSP scope se bahar? Wo bole "30-60 sec bahut" to wahi timeout, uske baad FAILED aur alag column)
+        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
         (pehle se tay: seat chuni to 5 min tere naam, pay nahi to chhoot jaati -> kadam 2, 3 ·
          pay ~1 min me na ho to FAILED, popup Haan = doosre PSP ka QR, Naa = seat khali -> kadam 6b ·
          1 min ke andar kata to seat pakki, baad me kata to refund -> kadam 6b, 6e)

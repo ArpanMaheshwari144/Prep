@@ -44,7 +44,7 @@ Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 or
         · sale ke din ek iPhone pe second me hazaaron "Pay", sab ek hi row pe
 ```
 
-**FR / NFR -> kadam (Arpan: "achha hai, badhiya likh rakha hai"):** maal aaya to badhao = 3 · order pe ghatao = 1, 1b, 2, 2b ·
+**FR / NFR -> kadam:** maal aaya to badhao = 3 · order pe ghatao = 1, 1b, 2, 2b ·
 cancel / wapsi pe badhao = 2c, 6 · "kitne, kahan" = 4, 5 · kam ho to alert = 7 · NFR ginti me galti nahi = 1, 1c, 2, 3 ·
 dekhne me thoda purana, ghatana sahi = 5 · har badlaav ka hisaab = 3.
 

@@ -35,7 +35,7 @@ NFR     1  battery na khaaye (GPS nahi, tower se andaza)                        
         3  dikhaya time expected hai, pakka nahi                                 -> kadam 2
         4  tower ki list taaza rahe (naya tower lage / hate)                     -> kadam 4, 4b, 4c
 ```
-**API (Claude ne likha, Arpan ke kehne pe; is app ka round nahi hoga, interview me aata nahi):**
+**API:**
 ```
 API     GET  route/{trainNo}/towers   -> raaste ke tower ki list, phone me rakh lo (net band pe kaam aaye)
         POST train/{trainNo}/location -> jinka net chalu: kaunse tower se jude, kab (crowdsourcing)

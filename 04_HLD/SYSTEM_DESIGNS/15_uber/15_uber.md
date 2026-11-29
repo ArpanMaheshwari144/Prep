@@ -50,14 +50,11 @@ FR      driver ki jagah lo · paas ka khaali driver do · ek driver ek sawari
         · bheed me (concert) kiraya badh sakta hai, aur wo pehle hi dikh jaaye
         · ek saath kai booking aayein to aisi gaadi do ki sabki milake doori kam · jo der se ruka wo baar-baar peeche na rahe
         · traffic me sach me bahut der fanse to kiraya badh sakta, laal batti pe nahi (kadam 12 doosri kahani)
-        (pehle sawaal: trip ka paisa PSP (Razorpay jaisa) kaatta; uska andar ka kaam design ka hissa nahi.
-         Interviewer se poochho: PSP ka timeout kitna, ya PSP scope se bahar? Wo bole "30-60 sec bahut" to wahi timeout,
-         uske baad FAILED aur alag column "kitni der baad kata" (kadam 13b))
+        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
 NFR     driver turant mile (kuch second) · ek driver do jagah kabhi nahi
         · ride ke beech driver gaya to sambhalo
         · sawari wali ride ka poora raasta pakka rahe (SOS / shikayat), khaali driver ka zaroori nahi (kadam 2)
         · gateway chup ho to customer / driver atke nahi (30 sec, phir doosra raasta) (kadam 13)
-        · concert jaisi bheed ho to bhi sambhle (kadam 6)
 Numbers 5 lakh driver, har 4 sec jagah -> ~1.25 lakh likhai / sec · booking shaam ko hazaaron / sec
         -> likhai bahut zyada (jagah), booking pe paas wale jaldi chhaantne hain
         ~50 million user · peak (concert) 50-60 hazaar ek saath, normal din me bheed badi baat nahi
@@ -72,7 +69,7 @@ API     GET  aas-paas ke driver  -> app khulte hi naksha pe    (FR driver ki jag
 -> wapas Arpan ko ride. Bahut saare server, DB ki replica. CDN / S3 ki zaroorat nahi. Redis aage jahan lage.
 **Asli naam:** client -> kai app server (LB) -> DB + read replica; CDN / S3 nahi.
 
-**FR / NFR -> kadam (Arpan: "theek lag raha, achha lag raha"):** driver ki jagah = 1, 2, 2b, 8, 14, 16 · paas ka khaali driver =
+**FR / NFR -> kadam:** driver ki jagah = 1, 2, 2b, 8, 14, 16 · paas ka khaali driver =
 3, 4, 4b, 6c, 9 · ek driver ek sawari = 5, 7 · Raju live = 10, 11, 16b-16d · kiraya pehle = 12 · trip khatam pe pay = 13 ·
 bheed me kiraya = 6 · sabki milake doori kam = 15, 15b · der se ruka peeche na rahe = 15c, 15d · NFR turant mile = 3, 4, 7b ·
 ek driver do jagah nahi = 5, 7 · ride ke beech driver gaya = 14, 16d.

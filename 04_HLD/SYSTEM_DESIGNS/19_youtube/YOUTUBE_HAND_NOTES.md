@@ -24,7 +24,7 @@ nayi video  -->  Twitter wala fan-out, subscribers ko khabar · reels: agle kuch
  8c  har reel poori pehle se, 29 sec bekaar      ->  sirf shuru ke tukde pehle se
 ```
 
-**Arpan (FR / NFR pe):** nakli view FR nahi, NFR hai (FR 6 hata, NFR 4 me). "Bina buffering" jhootha vaada, Netflix jaisa: net ke hisaab se buffering hogi.
+**Arpan (FR / NFR pe):** nakli view FR nahi, NFR hai. "Bina buffering" jhootha vaada, Netflix jaisa: net ke hisaab se buffering hogi.
 
 **FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 Pehli line interviewer ko: "Main poora YouTube (sign-up se logout tak) nahi, ye cheezein solve karunga: video upload,
@@ -56,7 +56,7 @@ Numbers lakhon video roz, ek video 2-40 GB -> app server se nahi guzar sakti
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
 ```
 
-Trade-off jo bolne hain: view count thodi der se badhta (DB bachane ke liye) · thandi jagah sasti par laane me der
+Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah sasti par laane me der
 (isliye trend pe wapas garam) · pehle chhoti quality (4K wale ko thoda intezaar) · reels pehle se zyada laaye to data / battery, kam laaye to spinner.
 
 **Isi pe ek aur raasta (round me: FR / NFR, numbers, dhaancha):**

@@ -33,11 +33,8 @@ Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restauran
 FR      1  aas-paas (15 km) ke restaurant dikhao, rating ya doori se sort        -> kadam 1, 2
         2  menu dekho, order karo, khana pahunche                                -> kadam 0, 3
         3  driver ko map pe track kar sake (Uber wali tracking)                  -> kadam 3
-        4  restaurant kitni door hai (jaise 15 km), app pe pehle se dikhe        -> kadam 1
         (pehle sawaal: restaurant khud accept kare ya stock dekh ke auto-accept? hamara: stock ho to auto-accept, warna out of stock.)
-        (pehle sawaal: order ka paisa PSP (Razorpay jaisa) se; uska andar ka kaam design ka hissa nahi.
-         Interviewer se poochho: PSP ka timeout kitna, ya PSP scope se bahar? Wo bole "30-60 sec bahut" to wahi timeout,
-         uske baad FAILED aur alag column "kitni der baad kata" (BMS 6c jaisa))
+        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
 
 NFR     1  door se aaya khana thoda thanda ho sakta, garam ka jhootha vaada nahi -> kadam 4
         2  aakhri plate do logon ko na bike: ginti ek jagah, "bacha >= 1 to ghatao" ek saath    -> kadam 7
