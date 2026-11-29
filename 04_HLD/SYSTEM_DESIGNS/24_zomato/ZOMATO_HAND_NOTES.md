@@ -177,7 +177,7 @@ Order place tabhi hota jab restaurant accept kare, to paise kate hi nahi; kate h
 
 Zomato ki terms andar kya hain mujhe nahi pata, wo net pe bhi nahi milti; main hota to ye karta.
 
-*Technical me:* "2-3 min window, phir fail" = accept timeout + auto-cancel, "paisa tabhi jab accept" = accept ke baad hi capture (warna refund).
+*Technical me:* "2-3 min window, phir fail" = accept timeout + auto-cancel, "paisa tabhi jab accept" = accept ke baad hi paisa (warna refund).
 
 ---
 

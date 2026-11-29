@@ -67,7 +67,7 @@ FR      1  seat dekho (seat map)
 
 NFR     1  do log ek seat ek saath book na kar sakein                              -> kadam 1, 1b
         2  line me zyada intezaar na karna pade                                     -> kadam 4, 5
-        3  paisa sahi rahe: kata to seat, seat nahi to refund pakka (kab tak = PSP / bank, RBI ka niyam) -> kadam 6a-6g
+        3  paisa sahi rahe: kata to seat, seat nahi to refund pakka (kab tak = PSP / bank ke haath) -> kadam 6a-6g
         4  seat map turant dikhe                                                     -> kadam 4
         5  user ko zyada der na latkao: PSP chup to 30-55 sec me saaf jawab, der se kata to hisaab rahe   -> kadam 6b, 6c
 
@@ -233,7 +233,7 @@ Seat ki umar (TTL) ab nahi badhate, badhane ka matlab nahi; seedha user se pooch
 
 Razorpay ko bhej do "iska paisa kata ho to lautao, nahi to kuch nahi"; Razorpay bank se poochh ke lautata aur hume bata deta "process kar diya". 1 minute ke baad aaya "paisa kat gaya" = refund.
 
-*Technical me:* parchi = seat ka hold, chhotu = status poll job · ghadi = client timeout ~60 sec (30-55 + buffer), "process ho raha" = PAYMENT_PENDING UI message + status poll, 1 minute ke andar SUCCESS = BOOKED (refund nahi), 1 minute ke baad = payment attempt FAILED + booking HELD + UI popup "dobara pay?" (Haan = PSP-2 ka QR, Naa = turant EXPIRED, hold_until nahi badhaya), der se aaya SUCCESS = REFUND_PENDING + refund API (Razorpay bank se poochh ke lautaye), dobara pay = PSP-2.
+*Technical me:* parchi = seat ka hold, chhotu = status poll job · ghadi = client timeout ~60 sec (30-55 + buffer), "process ho raha" = PAYMENT_PENDING UI message + status poll, 1 minute ke andar SUCCESS = BOOKED (refund nahi), 1 minute ke baad = payment attempt FAILED + booking HELD + UI popup "dobara pay?" (Haan = PSP-2 ka QR, Naa = turant EXPIRED, hold_until nahi badhaya), der se aaya SUCCESS = REFUND_PENDING + refund API, dobara pay = PSP-2.
 
 Hum perfect system ke peeche nahi bhaag rahe. PSP hamare bas me nahi, wo dheema hai to na uski galti na hamari. Perfect consistency maango to ticket bechoge kaise; dikkat aayegi, bas user se saaf baat karo aur paisa wapas karo.
 
@@ -267,7 +267,7 @@ Bank se poochhne ka haq Razorpay ka hai, BookMyShow ka nahi; bank hamare server 
 
 Badi film pe 3-4 company (Razorpay jaisi doosri service) line me rakho.
 
-*Technical me:* "30-55 sec gola" = hamara client timeout, "pehla DB me FAILED" = payment attempt FAILED, booking HELD rehti (payment ka sach event / poll se, BMS 6f), "onboard pe SLA" = PSP ka uptime SLA + incident response (latency ka nahi), "doosra pay doosre PSP pe" = PSP failover (backup PSP), "hum khud poochte" = status poll (fetch payment API), "chhota event" = webhook, "mil gaya" = ack (2xx), "baad me kata nikla to lautao" = REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe.
+*Technical me:* "30-55 sec gola" = hamara client timeout, "pehla DB me FAILED" = payment attempt FAILED, booking HELD rehti (payment ka sach event / poll se, BMS 6f), "onboard pe SLA" = PSP ka uptime SLA + incident response (latency ka nahi), "doosra pay doosre PSP pe" = PSP failover (backup PSP), "hum khud poochte" = status poll, "chhota event" = webhook, "mil gaya" = ack (2xx), "baad me kata nikla to lautao" = REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe.
 
 **Arpan:** 30-55 sec hamare liye hai: itni der peeche chhotu Razorpay se poochhta rahe, phir bhi jawab nahi to payment FAILED maano.
 
@@ -277,7 +277,7 @@ Baad me paisa kata to Razorpay event bhejega; table me alag column "kitni der ba
 
 Isse saboot bhi: roz ka pattern dikhega (10 me se 5 user ke har baar 2 minute baad kate), Razorpay ko dikha sakte "aise kaise chalega, theek kar aur inka paisa wapas de".
 
-*Technical me:* "chhotu poochhe" = status polling, "Razorpay khud bataye" = webhook (late ho to payment.authorized + late_authorized: true); Razorpay bank se 3 din tak poochhta rehta, capture na karo to khud auto-refund (Razorpay docs); "kitni der baad kata" = late debit column (reconciliation + PSP latency ka saboot).
+*Technical me:* "chhotu poochhe" = status polling, "Razorpay khud bataye" = webhook; "kitni der baad kata" = late debit column (reconciliation + PSP latency ka saboot).
 
 **Aur neeche (UPI app ka apna gola, user back daba de to) (Arpan):** Maan lo main GPay se pay kar raha, server dheema chal raha. GPay apna gola ghumata rahega; wo hamare server pe nahi hai, to 1 minute ho ya 10 minute, ye sawaal hi paida nahi hota. User ne beech me back daba diya aur thodi der baad paise kate hi nahi, to koi dikkat nahi, user khush.
 
@@ -362,7 +362,7 @@ PENDING pehle pahunch gaya to badiya; SUCCESS pehle aa gaya to server dekhega "y
 Saare anklon (server) ko bol do: sab number se aayega, 2 pehle aaya to 1 ka intezaar. Chat me hum phone pe sort kar dete, par yahan seat aur paisa hai, grahak ko dikkat ho jaayegi.
 Maan lo PENDING (1) raste me kho gaya, kabhi aaya hi nahi: ankal ji bolenge "SUCCESS ki parchi aa gayi, PENDING ki nahi". 1-2 second dekhenge, nahi aayi to ek chhotu ko Razorpay ke paas bhejo: "paisa kata ya nahi?" Kata hai to ankal ji iska sab kar do, raaste me koi server dheema hoga isliye wo aaya nahi. Ya PENDING aur SUCCESS ko ek hi operation me rakh do: ya dono hon ya koi nahi. Dono jawab valid.
 
-*Technical me:* parchi = DB me status, mota register = DB (sach) · "khabar pe number, 2 ruke jab tak 1" = sequence number + ordering (out-of-order hold), "1 kho gaya to chhotu Razorpay se pooche" = timeout ke baad status poll (fetch payment API), "ek operation" = dono status ek saath (atomic).
+*Technical me:* parchi = DB me status, mota register = DB (sach) · "khabar pe number, 2 ruke jab tak 1" = sequence number + ordering (out-of-order hold), "1 kho gaya to chhotu Razorpay se pooche" = timeout ke baad status poll, "ek operation" = dono status ek saath (atomic).
 
 *Technical me:* "ek mote register me sach" = source of truth (DB), "likhne se pehle DB dekho, SUCCESS ke upar PENDING nahi" = conditional update (sirf tab likho jab abhi PENDING ho) = state machine, haalat sirf aage jaati, "DB se parchi theek, ulta nahi" = reconciliation / sync job.
 
@@ -376,11 +376,11 @@ Galat jawab zindagi me kabhi mat likho, paise ke maamle me inconsistency nahi; k
 
 Ek job lagao: 5 din se purane jinka refund abhi tak pending hai, unhe nikaalo aur Razorpay se poochho "inka kya hua", unke support se bhi. Dabaav nahi daal sakte, par poochhna hamara kaam hai. Pakka jawab aaye tabhi DB me REFUNDED.
 
-*Technical me:* "pakka jawab tak REFUND_PENDING" = refund state (REFUND_PENDING -> REFUNDED / REFUND_FAILED, sirf refund.processed / refund.failed event pe), "5 din se purane pending, Razorpay se poochho" = stuck refund job (reconciliation), "galat jawab mat likho" = source of truth.
+*Technical me:* "pakka jawab tak REFUND_PENDING" = refund state (REFUND_PENDING -> REFUNDED / REFUND_FAILED, sirf PSP ke pakke jawab pe), "5 din se purane pending, Razorpay se poochho" = stuck refund job (reconciliation), "galat jawab mat likho" = source of truth.
 
 **Aur neeche (refund ke do event: shuru, phir poora):** Razorpay do (ya jitne uske niyam) event bhejega. Pehla "refund shuru" aaya to DB me REFUND INITIATED likho. Usi din ya 1-2 din baad "refund poora" aaye tabhi REFUNDED. Jaise main kisi ladke ko paise dekar bhejoon, wo aake bole "pahuncha diye", to kya main uske bolne se maan lunga? Saamne wale ko phone karke poochhunga "sach me mile?".
 
-*Technical me:* "shuru" = refund.created (REFUND_PENDING / INITIATED), "poora" = refund.processed (REFUNDED), "ladke ki baat nahi, saamne wale se poochho" = sirf pakke event pe final state.
+*Technical me:* "shuru" = REFUND_PENDING, "poora" = REFUNDED (sirf pakke jawab pe), "ladke ki baat nahi, saamne wale se poochho" = sirf pakke event pe final state.
 
 
 &nbsp;

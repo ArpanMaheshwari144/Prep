@@ -420,7 +420,7 @@ delivery. Ek hi raasta nahi.
 event bhejta. Event aaya = kata, hum "mil gaya" bol dete. Event raste me kho gaya to wo Razorpay ka HLD hai, wo dobara
 bhejega. Badi sale (Big Billion Day) pe 3-4 company (Razorpay jaisi doosri service) line me.
 
-**Asli naam:** event = webhook (PSP callback), "mil gaya" = ack (2xx), dobara bhejega = webhook redelivery, 3-4 company =
+**Asli naam:** event = webhook (PSP callback), "mil gaya" = ack (2xx), 3-4 company =
 backup PSP (failover).
 
 **Maan lo PSP ka "success" do baar aaya (ek retry se, ek status job se):** Payment id hi key: pehli baar aaya to order pakka, doosri baar wahi id dekh ke chhod do. Do order nahi, ginti do baar nahi kategi.

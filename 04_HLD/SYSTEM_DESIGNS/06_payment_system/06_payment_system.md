@@ -147,19 +147,11 @@ karta rahe, PSP se bhi aur hamari parchi se bhi: haan bhai hua, nahi hua.
 INITIATED / PENDING uthata, PSP se status poochhta), dono se baat = PSP aur hamare DB ka milaan (raat ko poora
 reconciliation, cron job).
 
-**Jaankari (sirf jaankari hai, hamare design me ye asal me nahi; reel se):** UPI me QR pe sirf UPI ID, PIN phone pe hi taale me band (Google Pay bhi
-nahi padh sakta, sirf tera bank). Request partner bank se NPCI tak, NPCI ek bank se kaatne aur doosre me jodne ko kehta,
-dono ki haan pe green tick. Par green tick = sirf dono bank ke register badle; asli paisa din me kuch baar, sab ka
-jod-ghata karke sirf bacha hua ek saath jaata (YouTube ke 10-10 rupaye jama karke ek saath jaisa). Isiliye PSP ki
-settlement file baad me aati aur raat ka milaan zaroori.
-**Asli naam:** NPCI (UPI ka beech wala, saare bank usi se jude), bacha hua ek saath = deferred net settlement (RBI ke
-bank khaaton me).
-
 **Maan lo PSP ka message raste me kho gaya (BookMyShow 6c wala hi jawab):** PSP ko onboard karte hi bol do "jaise hi
 paisa kaato, mujhe ek chhota sa event bhej do", jaise S3 file aane pe event bhejta. Event aaya = paisa kata, hum
 "mil gaya" bol dete. Event raste me kho gaya to wo PSP ka HLD hai, wo dobara bhejega; tab tak beech wala banda poochhe.
 
-**Asli naam:** event = webhook (PSP callback), "mil gaya" = ack (2xx), dobara bhejega = webhook redelivery.
+**Asli naam:** event = webhook (PSP callback), "mil gaya" = ack (2xx).
 
 ```mermaid
 flowchart TB
@@ -415,7 +407,7 @@ Koi perfect raasta nahi hai, par Ravi ko bekaar me ghanton atka ke nahi rakhna.
 
 **Asli naam:** pehle se pata down hai = circuit breaker OPEN, tab hi fallback PSP-2. Pata nahi kata ya nahi = unknown
 state, PENDING (PSP-2 pe nahi, warna do baar katega). Itna waqt, haan ya naa = timeout + status job PSP-1 se poochhe. Par Ravi ko ghanton nahi rokte: 30-55 sec ke baad neeche wala "Maan lo PSP-1 chup" jawab (chain me 11b) (FAILED dikhao + PSP-2, kata nikla to REFUND_PENDING).
-Naa to paise wapas = refund (PSP bola "naa" matlab kata hi nahi, to bas FAILED, wapas kuch nahi; kata tha par haan der se aaya, to refund).
+Naa to paise wapas = refund (naa aaya to FAILED; baad me kata nikla to refund).
 
 **Maan lo PSP-1 chup hai, Ravi ko ghanton nahi rok sakte, aur PSP-2 pe bhejne se darr hai ki do baar na kat jaaye
 (BookMyShow 6c wala hi jawab)**

@@ -56,7 +56,7 @@ FR      1  seat dekho (seat map)
 
 NFR     1  do log ek seat ek saath book na kar sakein                              -> kadam 1, 1b
         2  line me zyada intezaar na karna pade                                     -> kadam 4, 5
-        3  paisa sahi rahe: kata to seat, seat nahi to refund pakka (kab tak = PSP / bank, RBI ka niyam) -> kadam 6a-6g
+        3  paisa sahi rahe: kata to seat, seat nahi to refund pakka (kab tak = PSP / bank ke haath) -> kadam 6a-6g
         4  seat map turant dikhe                                                     -> kadam 4
         5  user ko zyada der na latkao: PSP chup to 30-55 sec me saaf jawab, der se kata to hisaab rahe   -> kadam 6b, 6c
 
@@ -311,9 +311,8 @@ lautao", wo bank se poochh ke lautata aur hume batata. 1 minute ke baad aaya "pa
 **Maan lo Pay do baar daba:** key client banaye, wahi key dobara aaye to "process ho rahi / ho chuki".
 **Asli naam:** client idempotency key.
 
-**Maan lo PSP chup:** 30-55 sec ke baad FAILED; Razorpay bank se 3 din tak poochhta, der se kata to webhook
-(late_authorized). Alag column "kitni der baad kata" = refund job + Razorpay ki der ka saboot (roz ka pattern).
-**Asli naam:** polling vs webhook, late authorisation, auto-refund, late debit column.
+**Maan lo PSP chup:** 30-55 sec ke baad FAILED; der se kata to webhook / poll se pata chalega. Alag column "kitni der baad kata" = refund job + raat ke milaan ke liye.
+**Asli naam:** polling vs webhook, late debit column.
 
 **Aur neeche (doosre PSP pe seedha kyun nahi):** Doosre PSP pe bhejne me paisa do baar kat sakta, use pata nahi pehla pending hai; isliye pehla FAILED likho, baad me kata to refund.
 **Asli naam:** failover me double charge ka khatra -> FAILED + der se kata to refund.
@@ -492,7 +491,7 @@ Raat ki job ne Razorpay ko "lautao" bola, Razorpay bola "refund shuru", aur job 
 beech me fail hua. "Shuru" ka matlab "ho gaya" nahi: pakka jawab aane tak REFUND_PENDING hi likho, paise me galat jawab
 kabhi nahi (consumer court me ungli hum pe). Ek job 5 din se purane pending refund nikaale aur Razorpay se poochhe.
 
-**Asli naam:** REFUND_PENDING -> REFUNDED / REFUND_FAILED = refund state (sirf refund.processed / refund.failed event pe),
+**Asli naam:** REFUND_PENDING -> REFUNDED / REFUND_FAILED = refund state (sirf PSP ke pakke jawab pe),
 5 din se purane poochho = stuck refund job (reconciliation).
 
 Aur neeche (refund ke do event: shuru, phir poora): paise dekar ladka bheja, wo bole "pahuncha diye", to uske bolne se nahi maante, saamne wale se poochhte.

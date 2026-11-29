@@ -156,23 +156,11 @@ Reel se (Stripe; Arpan: "tokenization credit card ka apna hota, Stripe ID rakhta
 
 *Technical me:* webhook + status poll + raat ka milaan (settlement file vs payment table, nightly reconciliation).
 
-**Jaankari (sirf jaankari hai, hamare design me ye asal me nahi; reel se, UPI ke andar kya hota, NPCI ke andar tak koi nahi poochta):** QR me sirf UPI ID hoti hai, bank ki detail nahi.
-
-PIN phone pe hi taale me band ho jaata hai, Google Pay bhi use nahi padh sakta, sirf tera bank. Google Pay request aage badhata hai: apne partner bank ko, wahan se NPCI (jo saare bank aapas me jodta).
-
-NPCI tere bank se 500 kaatne ko kehta, pump wale ke bank se 500 jodne ko; dono taraf se haan aaya tab green tick. Par green tick ke waqt sirf dono bank ke register badle hain, asli paisa bank se bank abhi gaya hi nahi.
-
-Din me kuch fixed waqt pe NPCI sab ka jod-ghata karta hai (kis bank ko kitna dena, kitna lena) aur sirf bacha hua paisa ek saath jaata hai, jaise YouTube me 10-10 rupaye jama karke ek saath bank.
-
-Isiliye hamare paas bhi PSP ka paisa aur settlement file baad me aati hai, aur raat ka milaan zaroori.
-
-*Technical me:* NPCI = UPI chalane wala, saare bank usi se jude (har bank har bank se nahi) · green tick = dono bank ke ledger me entry · bacha hua ek saath = deferred net settlement (RBI me rakhe bank khaaton ke beech).
-
 **Maan lo PSP ka message raste me kho gaya, ya beech wala banda bhi der se pahuncha.** (BookMyShow 6c wala hi jawab)
 
 **Arpan:** PSP ko onboard karte hi bol do: "jaise hi paisa kaato, mujhe ek chhota sa event bhej do", jaise S3 file aane pe event bhejta hai. Event aaya matlab paisa kata, hum haath utha ke bol dete "mil gaya". Event raste me kho gaya to wo PSP ka HLD hai, wo dobara bhejega; tab tak beech wala banda poochhta rahe. Na hum andhe, na wo.
 
-*Technical me:* "paisa katte hi chhota event" = webhook (PSP callback, sign jaanch ke), "mil gaya" = ack (2xx), "dobara bhejega" = webhook redelivery, beech wala banda = status job backup ke liye.
+*Technical me:* "paisa katte hi chhota event" = webhook (PSP callback, sign jaanch ke), "mil gaya" = ack (2xx), beech wala banda = status job backup ke liye.
 
 ---
 
@@ -270,7 +258,7 @@ Isliye Ravi ko bolo "tumhara payment process ho raha hai", aur PSP-1 ko saaf bol
 
 Koi perfect raasta nahi hai, par Ravi ko bekaar me ghanton atka ke nahi rakhna.
 
-*Technical me:* chhotu = PSP ko gayi payment request · "pehle se pata down hai" = circuit breaker OPEN, tab hi fallback PSP-2, "pata nahi kata ya nahi" = unknown state, PENDING (PSP-2 pe nahi, warna do baar katega) -> par user ko ghanton nahi rokte: 30-55 sec ke baad neeche wala "Maan lo PSP-1 chup" jawab (chain me 11b) (FAILED dikhao + PSP-2, kata nikla to REFUND_PENDING), "itna waqt, haan ya naa" = timeout + status job PSP-1 se poochhe, "naa to paise wapas" = refund (PSP bola "naa" matlab kata hi nahi, to bas FAILED, wapas kuch nahi; kata tha par haan der se aaya, to refund).
+*Technical me:* chhotu = PSP ko gayi payment request · "pehle se pata down hai" = circuit breaker OPEN, tab hi fallback PSP-2, "pata nahi kata ya nahi" = unknown state, PENDING (PSP-2 pe nahi, warna do baar katega) -> par user ko ghanton nahi rokte: 30-55 sec ke baad neeche wala "Maan lo PSP-1 chup" jawab (chain me 11b) (FAILED dikhao + PSP-2, kata nikla to REFUND_PENDING), "itna waqt, haan ya naa" = timeout + status job PSP-1 se poochhe, "naa to paise wapas" = refund (naa aaya to FAILED; baad me kata nikla to refund).
 
 **Maan lo PSP-1 chup hai, Ravi ko ghanton nahi rok sakte, aur PSP-2 pe bhejne se darr hai ki do baar na kat jaaye.** (BookMyShow 6c wala hi jawab)
 
