@@ -37,7 +37,8 @@ FR      Order Service ki khabar SMS, Fraud, Analytics tak pahunche · Order Serv
         · ek order ki khabar kram me (order, pay, cancel)
 NFR     khabar kabhi na khoye · do baar aaye to bhi kaam ek baar
         · ek service dheemi ho to baaki na rukein · ek kharab khabar line na roke
-Numbers roz 10 crore khabar = ~1,200 / sec, sale me ~5,000 / sec · ek checker ~500 / sec -> 10 checker, gate 30 (aage checker badhane ki jagah)
+        · bheed aaye (khabar achanak badh jaayein) to bhi dikkat na ho
+Numbers roz 10 crore khabar = ~1,200 / sec, bheed me ~5,000 / sec · ek checker ~500 / sec -> 10 checker, gate 30 (aage checker badhane ki jagah)
         ek khabar ~1 KB -> roz ~100 GB, 7 din x 3 copy = ~2 TB disk
 ```
 
