@@ -425,14 +425,14 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 
 > [!WARNING]
 > **Galti:** `left < right`  ->  **Sahi:** `left <= right`
-> **Kyun:** left==right wala aakhri element bhi `ans[0]` me jaana, `<` se `ans[0]` khaali (`[-1,2] -> [0,4]`).
+> **Kyun:** left==right wala aakhri element bhi `ans[0]` me jaana, `<` se `ans[0]` khaali (`[-1,2] -> [-1,4]`, sahi `[1,4]`).
 
 **CODE**
 ```cpp
 vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor pe (negative)
     vector<int> ans(nums.size(), -1);       // size n pehle se: k-- se index pe likho; O(n), sort nahi
     int left = 0, right = nums.size() - 1, k = nums.size() - 1;   // ★ k = n-1 : sabse bada aakhri slot me
-    // ★ <= (< nahi): left==right wala aakhri element bhi ans[0] me jaana. < se ans[0] khaali ([-1,2] -> [0,4])
+    // ★ <= (< nahi): left==right wala aakhri element bhi ans[0] me jaana. < se ans[0] khaali ([-1,2] -> [-1,4], sahi [1,4])
     while (left <= right) {
         if (nums[left] * nums[left] <= nums[right] * nums[right]) {
             ans[k] = nums[right] * nums[right];   // bada square aakhri khaali slot pe

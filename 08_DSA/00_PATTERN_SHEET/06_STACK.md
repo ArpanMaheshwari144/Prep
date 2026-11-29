@@ -360,8 +360,8 @@ max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 ```
 
 > [!IMPORTANT]
-> width = NS-PS-1 KYUN: stopper khud andar NAHI -> bars PS+1 se NS-1 tak
-> count = (NS-1)-(PS+1)+1 = NS-PS-1
+> width = NS-PS-1 KYUN: stopper khud andar NAHI -> bars PS+1 se NS-1 tak -> idx 2 (5): PS = 1, NS = 4 -> bars 2 se 3 tak
+> count = (NS-1)-(PS+1)+1 = NS-PS-1 -> (4-1)-(1+1)+1 = 4-1-1 = 2
 
 ### nS default `n` kyun (misaal [2,4])
 
@@ -420,7 +420,7 @@ DRY-RUN (h=[2,1,5,6,2,3]):
        |        +------+
      5 |        |## ##|
      4 |        |## ##|
-     3 |        |## ##|
+     3 |        |## ##|      ##
      2 |  ##    |## ##|  ##  ##
      1 |  ## ## |## ##|  ##  ##
        +--------+------+--------
@@ -435,7 +435,7 @@ DRY-RUN (h=[2,1,5,6,2,3]):
     NS   :  1   6   4   4   6   6
     width:  1   6   2   1   4   1
     area :  2   6 [10]  6   8   3   -> MAX 10
-    bar5 (idx2): PS=1 (h1), NS=4 (h2) -> beech me c2,c3 -> width 2 -> 5*2 = 10.
+    unchai 5 wala bar (idx 2): PS = idx 1, NS = idx 4 -> beech me idx 2, 3 -> width 2 -> 5 x 2 = 10
 ```
 
 **FAMILY:** next-GREATER se NAHI (rectangle bade bar ko andar leta, CHHOTE pe rukta).
@@ -460,7 +460,7 @@ PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
     i1(1): 1 < 2 -> 2 ka NS = 1, pop; 1 line me
     i2(5), i3(6): bade -> line me
     i4(2): 2 < 6 -> 6 ka NS = 4; 2 < 5 -> 5 ka NS = 4; 2 line me
-    i5(3): line me.  bache (1, 2, 3) -> NS = n = 6
+    i5(3): line me.  bache index (1, 4, 5) -> NS = n = 6
     NS = [1, 6, 4, 4, 6, 6]
 ```
 
@@ -1115,7 +1115,8 @@ int evalRPN(vector<string> &tokens) {
 **SAWAAL** Ek-lane sadak, manzil target pe. Gaadi i position[i] pe, speed[i] se chalti. Overtake nahi: tez gaadi aage wali dheemi ko pakde to uske peeche usi speed se = ek FLEET (manzil pe saath pahunche to bhi ek). Kitne fleet pahunchenge?
 
 - **e.g.** `target=12, position=[10,8,0,5,3], speed=[2,4,1,1,3] -> 3 · target=10, [7,4], [2,5] -> 1`
-- **kyun:** 10 aur 8 dono 1 ghante -> ek · 0 akela 12 ghante · 5 aur 3 dono 7 ghante -> ek  ·  7 wali 1.5, 4 wali 1.2 -> peeche wali pakad leti -> ek
+- **kyun:** 10 aur 8 dono 1 ghante -> ek · 0 akela 12 ghante · 5 aur 3 dono 7 ghante -> ek
+- **kyun:** 7 wali 1.5, 4 wali 1.2 -> peeche wali pakad leti -> ek
 
 ```
 sadak:  0 -------- 3 ----- 5 -------- 8 ----- 10 ---- 12 (manzil)

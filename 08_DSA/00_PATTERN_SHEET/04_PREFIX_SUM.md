@@ -184,9 +184,9 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 > [!IMPORTANT]
 > **x ^ x = 0** (same number khud se XOR = gayab)
 >
-> (shuru se j tak XOR) ^ (shuru se i tak XOR) = beech ka XOR (common hissa kat gaya)
+> (shuru se j tak XOR) ^ (shuru se i tak XOR) = beech ka XOR (common hissa kat gaya) -> idx 3 tak 4^2^2^6 = 2, idx 0 tak 4 -> 2 ^ 4 = 6 = [2,2,6]
 >
-> beech wala = k chahiye -> pichhla XOR = abhi ka XOR ^ k -> map me dekho kitni baar aaya
+> beech wala = k chahiye -> pichhla XOR = abhi ka XOR ^ k -> map me dekho kitni baar aaya -> idx 3 pe xorr = 2 -> 2 ^ 6 = 4 -> 4 pehle 2 baar (idx 0, idx 2) -> count += 2 ([2,2,6], [6])
 
 > [!IMPORTANT]
 > **CHAABI:** SUBARRAY-SUM-K ka copy: `count += mp[xorr ^ k]`, phir `mp[xorr]++`. (`a^b=c -> c^b=a`, isliye `- k` ki jagah `^ k`.)
@@ -243,6 +243,16 @@ idx   0     1  2   3    4   5   6      7
 8 se 3:    tukda 8 ke BAAD shuru ho aur 3 tak jaaye  ->  shuru index 1, 2 ya 3
 count:     3 - 0 = 3   ->   [2,1,3]  [1,3]  [3]
 aage 4, 5, 10 bhi deewar, unke baad koi 3 nahi -> kuch nahi juda.   answer = 3
+```
+
+```
+[3, 1, 5, 3, 2],  K = 3
+i=0 (3):  3 == K -> lastK = 0  ->  0 > -1  ->  count += 0 - (-1) = 1  ->  count = 1   [3]
+i=1 (1):  kuch nahi badla, lastK = 0, lastWall = -1  ->  count += 1  ->  count = 2   [3,1]
+i=2 (5):  5 > K -> lastWall = 2  ->  lastK = 0 > 2 nahi  ->  kuch nahi juda  ->  count = 2
+i=3 (3):  3 == K -> lastK = 3  ->  3 > 2  ->  count += 3 - 2 = 1  ->  count = 3   [3]
+i=4 (2):  kuch nahi badla, lastK = 3, lastWall = 2  ->  count += 1  ->  count = 4   [3,2]
+answer = 4
 ```
 
 ### purani galti (7-Nov REDO_2)

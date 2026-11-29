@@ -95,7 +95,8 @@ PATTERN — har chakkar ke 4 kadam:
       bottom row?  top <= bottom ?  1 <= 0  NO  -> skip   (warna 2 1 dobara)
 
    [[1],[2],[3]]  ek col
-      top row: 1  ->  top=1  ·  right col: 2 3  ->  right--  ->  left=0, right=-1
+      top row: 1  ->  top++  ->  top=1
+      right col: 2 3  ->  right--  ->  left=0, right=-1
       bottom row: guard paas, par (i=-1..0) kuch nahi  ->  bottom=1
       left col?    left <= right ?  0 <= -1 NO  -> skip   (warna 2 dobara)
 ```

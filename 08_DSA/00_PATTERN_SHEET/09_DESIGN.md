@@ -33,7 +33,7 @@ VISUAL:                                      Entry = | key | value | next |
    ├────┤
  1 │ - ──┼──> | apple | 5 | - ─|──> NULL
    ├────┤
- 3 │ - ──┼──> | cat | 9 | - ─|──> | dog | 4 | - ─|──> NULL     <- COLLISION (chain)
+ 2 │ - ──┼──> | cat | 9 | - ─|──> | dog | 4 | - ─|──> NULL     <- COLLISION (chain)
    └────┘
    buckets[i] = us chain ka HEAD (ya NULL).
 ```

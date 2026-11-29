@@ -120,10 +120,10 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 
 > [!IMPORTANT]
 > values 1..n + n+1 slot -> koi value 2 baar point -> loop; cycle ki ENTRY = duplicate
-> [3,1,3,4,2]: 0->3->4->2->3->4->2... (loop, entry 3 = dup)
+> [1,3,4,2,2]: 0->1->3->2->4->2->4... (loop 2, 4; entry 2 = dup)
 >
-> PHASE-1: slow 3, 4, 2 · fast 4, 3, 2 -> 2 pe mile
-> PHASE-2: slow 0 -> 3 · fast 2 -> 3 -> 3 pe mile = jawab 3
+> PHASE-1: slow 1, 3, 2, 4 · fast 3, 4, 4, 4 -> 4 pe mile
+> PHASE-2: slow 0 -> 1 -> 3 -> 2 · fast 4 -> 2 -> 4 -> 2 -> 2 pe mile = jawab 2
 
 > [!IMPORTANT]
 > **CHAABI:** value = POINTER (`i -> nums[i]`), cycle ki ENTRY = duplicate. PHASE-1 slow/fast milao, PHASE-2 `slow = 0`, dono 1-1 kadam, jahan mile wahi jawab.
@@ -520,6 +520,8 @@ Node *reverseList(Node *head) {
 - **kyun:** pehla group 1,2,3 -> 3,2,1 · bache 4,5 sirf 2 (\< 3) -> waise hi
 
 ### VISUAL (k=2)
+
+k=2 liya taaki do group + bacha hua dikhe
 
 ```
 VISUAL ( 1 -> 2 -> 3 -> 4 -> 5 ,  k=2 ):

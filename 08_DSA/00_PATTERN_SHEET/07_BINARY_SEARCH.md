@@ -30,7 +30,7 @@
 
 > [!WARNING]
 > ★ EDGE (BS on answer): lo = max(arr) (isse kam me bhaari item uthta hi nahi), hi = sum(arr).
-> ship-in-D-days [3,10], D=2: lo=0 rakha -> 5 aata, sahi 10.
+> ship-in-D-days [3,10], D=2: lo=0 rakha -> 3 aata, sahi 10.
 
 **3 broad trick:** BS-on-ANSWER (koko) · sorted-half-check (rotated) · 2D-index-map (matrix).
 
@@ -298,7 +298,7 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 > **Kyun:** `low == mid` pe left aadha ek hi element, wo bhi sorted; `<` se `[3,1], 1` pe -1, sahi 1.
 >
 > **Galti:** range me `target > nums[low]`  ->  **Sahi:** `target >= nums[low]` (aur right me `<= nums[high]`)
-> **Kyun:** boundary khud answer ho sakti (`[5,1,3], 5` miss); mid pe `<` / `<=` farak nahi, wo pehle hi return.
+> **Kyun:** boundary khud answer ho sakti (`[4,5,6,7,0,1,2], 4` pe `>` se -1, sahi 0); mid pe `<` / `<=` farak nahi, wo pehle hi return.
 
 **CODE**
 ```cpp
@@ -313,7 +313,7 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
         // ★ <= (< nahi): 2 bache to low==mid, left half = sirf mid, wo sorted hi hai. [3,1], 1 -> < se -1 (sahi 1)
         if (nums[low] <= nums[mid]) {       // LEFT half sorted
             if (target >= nums[low] && target <= nums[mid])   // ★ >= nums[low] ZARURI: target low pe
-                high = mid - 1;             //   khud ho sakta, warna miss ([5,1,3], 5)
+                high = mid - 1;             //   khud ho sakta, warna miss ([4,5,6,7,0,1,2], 4 -> -1)
             else
                 low = mid + 1;
         }
@@ -477,7 +477,7 @@ int minEatingSpeed(vector<int> &piles, int h) {
 > **Kyun:** aakhri din ka load bhi gina jaana chahiye.
 >
 > **Galti:** `low = 0`  ->  **Sahi:** `low = max(weights)`
-> **Kyun:** sabse bhaari packet akela chadhna chahiye; `[3,10], D=2` me 0 se 5 aata, sahi 10.
+> **Kyun:** sabse bhaari packet akela chadhna chahiye; `[3,10], D=2` me 0 se 3 aata, sahi 10.
 
 **CODE**
 ```cpp
@@ -649,6 +649,12 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
    mid nikalo, peeche wala (mid - 1) dekho:
      mid EVEN aur peeche wala SAME  -> jodi (odd, even) = badlaav ho chuka -> single PEECHE -> high = mid - 1
      mid ODD  aur peeche wala SAME  -> jodi (even, odd) = sab theek      -> single AAGE   -> low  = mid + 1
+
+   low = 0, high = 8  ->  mid = 4 (EVEN)  ->  nums[4] = 3, nums[3] = 3 SAME  ->  high = 3
+   low = 0, high = 3  ->  mid = 1 (ODD)   ->  nums[1] = 1, nums[0] = 1 SAME  ->  low = 2
+   low = 2, high = 3  ->  mid = 2 (EVEN)  ->  nums[2] = 2, nums[1] = 1 alag  ->  low = 3
+   low = 3, high = 3  ->  mid = 3 (ODD)   ->  nums[3] = 3, nums[2] = 2 alag  ->  high = 2
+   low = 3 > high = 2  ->  ruko  ->  nums[high] = nums[2] = 2
 ```
 
 > [!IMPORTANT]
@@ -759,7 +765,7 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 A:   1   3   8   9   15            m = 5 (chhota, BS isi pe)
 B:   7  11  18  19  21  25         n = 6
 
-chakkar 1:  low = 0, high = 5  ->  mid = Px = 2  ->  Py = (5 + 6 + 1) / 2 - 2 = 4
+chakkar 1:  low = 0, high = 5  ->  Px = 2  ->  Py = (5 + 6 + 1) / 2 - 2 = 4
 
 A:   1   3 |  8   9   15           A pe cut 2 pe
          x1   x3
@@ -771,7 +777,7 @@ B:   7  11  18  19 | 21  25        B pe cut 4 pe
    x1 <= x4 ?   3 <= 21   haan
    x2 <= x3 ?  19 <= 8    NAHI  ->  A se kam liya  ->  low = Px + 1 = 3
 
-chakkar 2:  low = 3, high = 5  ->  mid = Px = 4  ->  Py = 6 - 4 = 2
+chakkar 2:  low = 3, high = 5  ->  Px = 4  ->  Py = 6 - 4 = 2
 
 A:   1   3   8   9 | 15            A pe cut 4 pe
                  x1  x3

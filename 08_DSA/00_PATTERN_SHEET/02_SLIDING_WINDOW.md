@@ -116,6 +116,16 @@ kyun: "AABA" (index 0..3) me ek B ko A banao -> "AAAA" = 4
 > **CORE TRICK (non-obvious):** maxFreq kabhi GHATAO mat (shrink pe recompute nahi). window best-length
 > se chhota hota hi nahi (sirf badhta/slide) -> stale/purana maxFreq bhi answer kharab nahi karta.
 
+```
+"AABABBA", k=1:
+  j=3: "AABA" (i = 0) -> maxFreq = 3 (A) -> 4 - 3 = 1 <= 1 -> maxLen = 4
+  j=4: B joda -> "AABAB" -> 5 - 3 = 2 > 1 -> A nikala, i = 1 -> "ABAB"
+  "ABAB" me asli sabse zyada = 2 (A 2, B 2), par maxFreq = 3 hi raha (ghataya nahi)
+  4 - 3 = 1 <= 1 -> maxLen = max(4, 4) = 4 -> kuch nahi badla
+  window 4 se chhoti hoti hi nahi -> purana maxFreq maxLen ko galat bada nahi karta
+  maxLen 5 tabhi banega jab koi char sach me 4 baar aaye (maxFreq = 4)
+```
+
 > [!IMPORTANT]
 > **CHAABI:** `windowLen - maxFreq` = kitne char badalne padenge. Ye `> k` hua to shrink.
 
@@ -191,7 +201,7 @@ int longestOnes(vector<int> &nums, int k) {
 ### ▸ FRUIT INTO BASKETS  = longest subarray with AT MOST 2 DISTINCT
 **SAWAAL**  `[1,2,3,2,2] -> 4`. 2 basket, har basket me ek type. Lagaatar pedon ki sabse lambi line.
 
-kyun: [2,3,2,2] me sirf 2 type (2,3) = 4; aage 1 jodo to 3 type ho jaate
+kyun: [2,3,2,2] me sirf 2 type (2,3) = 4; shuru wala 1 jodo to 3 type ho jaate
 
 > [!IMPORTANT]
 > **CHAABI:** alag type kitne = `mp.size()`. `> 2` hua to shrink.
@@ -268,7 +278,9 @@ int longestKDistinct(string s, int k) {
 ### ▸ LC-1208 EQUAL SUBSTRING WITHIN BUDGET  = longest-subarray-sum <= k (string ke bhes me)
 **SAWAAL**  `s="abcd", t="bcdf", maxCost=3 -> 3`. s ke char ko t me badalne ki cost `|s[i]-t[i]|`. Kul cost budget ke andar, sabse lambi window.
 
-kyun: cost = [1,1,1,2]; pehle 3 ka 1+1+1 = 3 <= 3; chaaron ka 5 > 3 · e.g. s="abcd", t="cdef", maxCost=3 -> 1
+kyun: cost = [1,1,1,2]; pehle 3 ka 1+1+1 = 3 <= 3; chaaron ka 5 > 3
+
+e.g. s="abcd", t="cdef", maxCost=3 -> 1
 
 ```
   s      a  b  c  d
@@ -721,6 +733,17 @@ e.g. "aaacb" -> 3 · kyun: "aaacb", "aacb", "acb" me teeno; "cb" ya usse chhote 
 > [!IMPORTANT]
 > **WHY ans += i:** shrink window INVALID tak le jaata -> ab [0..i-1] SAARE valid left-starts -> ginti = i.
 > "abcabc": har j pe i = 0,0,1,2,3,4 -> jod 10
+
+```
+"abcabc", har j pe substring jo j pe khatam, start 0..i-1:
+  j=0 'a' -> i = 0 -> +0 -> koi nahi
+  j=1 'b' -> i = 0 -> +0 -> koi nahi
+  j=2 'c' -> i = 1 -> +1 -> "abc"
+  j=3 'a' -> i = 2 -> +2 -> "abca", "bca"
+  j=4 'b' -> i = 3 -> +3 -> "abcab", "bcab", "cab"
+  j=5 'c' -> i = 4 -> +4 -> "abcabc", "bcabc", "cabc", "abc"
+  ans = 0 + 0 + 1 + 2 + 3 + 4 = 10
+```
 
 > [!IMPORTANT]
 > **CHAABI:** LC-76 ka same code, bas answer `ans += i`, `while` ke BAAD.
