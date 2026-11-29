@@ -54,7 +54,8 @@ FR      1  paisa daalo, nikaalo, balance + history dekho                    -> k
 NFR     1  paisa na gum ho, na bane; do baar na kate, iski poori koshish (ek transaction + idempotency key);
            kata to raat ke milaan (ledger) se wapas                         -> kadam 1, 2, 3, 4, 7, 21
         2  har paise ka hisaab mile (audit)                                -> kadam 4, 10, 13
-        3  balance dekhna tez                                              -> kadam 8, 9
+        3  balance dekhna tez, aur har baar sahi                          -> kadam 8, 9
+        4  consistency availability se pehle: galat na dikhe, thoda dheema chalega
 Numbers 50 lakh account, roz 1 crore transaction = ~120 likhai / sec, padhna isse kahin zyada
         -> bheed chhoti, asli dikkat SAHI hona: ek SQL DB kaafi, shard nahi
 ```
@@ -82,7 +83,7 @@ Numbers 50 lakh account, roz 1 crore transaction = ~120 likhai / sec, padhna iss
    CDN nahi (bank me koi kaam nahi)
 ```
 
-**Round me Arpan:** Bank ka main kaam paisa bhejna: Arpan ne Ravi ko diye to Arpan se kate, Ravi me jude (FR). NFR: paisa dobara na kate, galat na dikhe, balance har baar sahi dikhe; har balance ka hisaab rahe (ledger), jo important hai. Balance hamesha available dikhe ye mushkil hai, bank ke server kabhi dhokha dete hain. App -> LB -> 3-4 server, CDN ka koi matlab nahi. Consistency chahiye, availability se pehle, chizein galat na dikhein, isliye SQL: Postgres, ACID follow karta. Redis kyun: bahut log baar-baar sirf balance dekhne aate, har baar DB pe kyun jaana; thodi der (TTL 30 sec) Redis me rakho. Replica peeche sync hota rehta, us beech galat balance dikh sakta, to thodi der jahan likha (primary) wahin se padhwa lo. Ledger alag table, outbox bhi DB ki table.
+**Round me Arpan:** Balance hamesha available dikhe ye mushkil hai, bank ke server kabhi dhokha dete hain. App -> LB -> 3-4 server, CDN ka koi matlab nahi. Consistency chahiye, availability se pehle, chizein galat na dikhein, isliye SQL: Postgres, ACID follow karta. Redis kyun: bahut log baar-baar sirf balance dekhne aate, har baar DB pe kyun jaana; thodi der (TTL 30 sec) Redis me rakho. Replica peeche sync hota rehta, us beech galat balance dikh sakta, to thodi der jahan likha (primary) wahin se padhwa lo. Ledger alag table, outbox bhi DB ki table.
 
 *Technical me:* "jahan likha wahin se padho" = read-your-writes (replication lag) · balance Redis me TTL = cache-aside · cross-Q ke jawab = kadam 3 aur kadam 9 me "ek aur raasta".
 
