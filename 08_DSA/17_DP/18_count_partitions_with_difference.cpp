@@ -22,18 +22,14 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-int solve(int index, int target, vector<int> &arr, vector<vector<int>> &dp)
+int solve(vector<int> &nums, int target, int index, vector<vector<int>> &dp)
 {
     if (index == 0)
     {
-        if (target == 0 && arr[0] == 0)
-        {
+        if (target == 0 && nums[0] == 0)
             return 2;
-        }
-        if (target == 0 || target == arr[0])
-        {
+        if (target == 0 || target == nums[0])
             return 1;
-        }
         return 0;
     }
 
@@ -42,20 +38,39 @@ int solve(int index, int target, vector<int> &arr, vector<vector<int>> &dp)
         return dp[index][target];
     }
 
-    int notTake = solve(index - 1, target, arr, dp);
+    int notTake = solve(nums, target, index - 1, dp);
     int take = 0;
-    if (arr[index] <= target)
+    if (nums[index] <= target)
     {
-        take = solve(index - 1, target - arr[index], arr, dp);
+        take = solve(nums, target - nums[index], index - 1, dp);
     }
-    return dp[index][target] = (take + notTake);
+    return dp[index][target] = take + notTake;
+}
+
+int subsetSum(vector<int> &nums, int target)
+{
+    int n = nums.size();
+    vector<vector<int>> dp(n + 1, vector<int>(target + 1, -1));
+    return solve(nums, target, n - 1, dp);
+}
+
+int perfectSum(vector<int> &arr, int k)
+{
+    return subsetSum(arr, k);
 }
 
 int countPartitions(vector<int> &arr, int d)
-{
-    int n = arr.size();
-    vector<vector<int>> dp(n + 1, vector<int>(d + 1, -1));
-    return solve(n - 1, d, arr, dp);
+{  
+    int totalSum = 0;
+    for(auto &it : arr){
+        totalSum += it;
+    }
+
+    if(totalSum - d < 0 || (totalSum - d) % 2){
+        return 0;
+    }
+    return perfectSum(arr, (totalSum - d)/2);
+    
 }
 
 // ---------- checker (ise mat chhed) ----------
