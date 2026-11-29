@@ -61,7 +61,7 @@ NFR     1  do baar na kaatne ki poori koshish (payment id, idempotency); phir bh
            wali) dono ne apne-apne register se 1000 de diye, raat ko balance -1000. Isliye paisa ek hi jagah se
            kate (jahan khaata hai); dheema chalega, galat hisaab nahi. PSP gira to doosri service, par hisaab
            ek hi jagah.                                                    -> kadam 7, 9, 10
-Numbers ~10 crore user, aam din kuch sau payment / sec, Diwali pe ~3,000 / sec
+Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~3,000 / sec
         -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 9)
 ```
 
