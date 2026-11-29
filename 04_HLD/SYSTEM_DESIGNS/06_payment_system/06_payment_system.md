@@ -295,13 +295,12 @@ apne aap wapas aa jaayega, dobara karo". Dobara wala PSP-2 pe. Pehla DB me FAILE
 uska event bhi aayega. Baad me pata chala PSP-1 pe bhi kata tha, to PSP-1 ko bolo "is user ka paisa lautao"; bank se
 poochhne ka haq PSP-1 ka hai, hamara nahi. Do baar kata bhi to ek wapas.
 
-Onboard karte waqt PSP-1 se SLA zaroor lo: uptime (jaise 99.9%) aur down hua to kitni der me khabar + theek. Bank kitni
-der lega, wo nahi. Diwali jaisi sale pe 3-4 company line me.
+Diwali jaisi sale pe 3-4 company line me.
 
 **Asli naam:** 30-55 sec = hamara client timeout, pehla DB me FAILED = us koshish ka attempt FAILED (payment ka sach
 event / poll se), dobara PSP-2 pe = PSP failover, poochte + event =
 status poll + webhook, kata nikla to lautao = REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe,
-onboard pe SLA = uptime SLA + incident response (latency ka nahi), 3-4 company = backup PSP.
+3-4 company = backup PSP.
 
 **Ek aur raasta (round):** 3-4 baar poochha, PSP-1 chup, to use dead mark, agli request PSP-2 pe. User ko gola zyada der nahi ghumate: fail dikhao, "kata hoga to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me "do baar kata" likh ke Razorpay ko bolo pehla lautao.
 **Asli naam:** circuit breaker OPEN + fallback PSP, REFUND_PENDING + refund API, reconciliation.

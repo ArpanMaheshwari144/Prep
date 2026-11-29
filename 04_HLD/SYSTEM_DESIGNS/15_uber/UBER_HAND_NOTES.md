@@ -365,8 +365,6 @@ Sach me der hui (1 ghante ka 1.5 ghante se upar) to har extra 30 minute pe +100 
 
 Paisa katte hi gateway chhota sa event bhejta, jaise S3 file aane pe bhejta. Event aaya = kata, hum "mil gaya" bol dete. Baad me kata nikla aur Arpan cash de chuka, to gateway ko bolo "lautao".
 
-Onboard pe gateway se SLA lo: uptime aur down hone pe kitni der me khabar; bank ki der nahi.
-
 *Technical me:* ghadi = hamara client timeout · "30-55 sec" = hamara client timeout, "paisa katte hi event" = webhook (PSP callback), "mil gaya" = ack (2xx), "baad me kata to lautao" = DB me REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe, "onboard pe SLA" = uptime SLA + incident response.
 
 **21-Nov round: 1400 kaatne gaye, gateway chup, Raju agli sawari ke liye nikalna chahta hai.**

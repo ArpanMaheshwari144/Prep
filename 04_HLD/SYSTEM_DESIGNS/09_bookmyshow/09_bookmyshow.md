@@ -382,9 +382,6 @@ baad saaf bol do: "payment abhi ho nahi pa raha, paisa kata hoga to apne aap wap
 lo". Doosra pay doosre PSP pe (Razorpay jaisi doosri service), Razorpay pe nahi. Seat mat chhodo, parchi ki bachi umar tak Arpan ki HELD (6b):
 peeche picture ki line lagi hai aur log 1 minute bhi nahi rukte, par dikkat hamari taraf ki hai, user ki nahi.
 
-Haan, onboard karte waqt Razorpay se SLA zaroor lo: unka system kitna chalega (uptime, jaise 99.9%) aur down hua to
-kitni der me khabar + theek karenge. Ye unke haath me hai, isliye likh ke dete hain. Bank kitni der lega, wo nahi.
-
 Pehla payment DB me FAILED likh do (booking nahi, wo HELD rehti). Peeche hum khud Razorpay se poochte rahenge, aur uska event bhi aayega (paisa katte hi,
 jaise S3 bhejta), hum "mil gaya" bol dete. Baad me pata chala paisa kata tha, to Razorpay ko bolo "is user ka paisa
 lautao"; kata tha to wo wapas karega; pakka jawab aaye tab REFUNDED. Bank se poochhne ka haq Razorpay ka hai, BookMyShow ka nahi;
@@ -400,8 +397,8 @@ jaisa), utni der seat uski; pay kiya to normal booking (Razorpay ne kaata to sea
 Paise 2 minute, 10 minute ya 1 ghante baad kate: DB me likh lo, Razorpay ko bolo "kata ho to refund karo", aur user agli
 baar app khole tab dikhao "booking fail, paise kate to wapas aa jaayenge".
 
-**Asli naam:** 30-55 sec gola = hamara client timeout, onboard pe SLA = PSP ka uptime SLA +
-incident response (latency ka nahi), doosra pay doosre PSP pe = PSP failover
+**Asli naam:** 30-55 sec gola = hamara client timeout,
+doosra pay doosre PSP pe = PSP failover
 (backup PSP), khud poochte = status poll, event = webhook, "mil gaya" = ack (2xx), baad me kata nikla to lautao =
 REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe.
 

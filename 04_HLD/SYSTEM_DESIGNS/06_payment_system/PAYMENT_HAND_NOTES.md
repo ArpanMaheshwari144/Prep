@@ -210,9 +210,9 @@ Koi perfect raasta nahi hai, par Ravi ko bekaar me ghanton atka ke nahi rakhna.
 To 30 se 55 second rukte hain, phir Ravi ko saaf bolo: "payment abhi ho nahi pa raha, paisa kata hoga to apne aap wapas aa jaayega, dobara karo". Dobara wala PSP-2 pe.
 
 Pehla DB me FAILED, peeche PSP-1 se poochte raho aur uska event bhi aayega. Baad me pata chala PSP-1 pe bhi kata tha, to PSP-1 ko bolo "is user ka paisa lautao"; bank se poochhne ka haq PSP-1 ka hai, hamara nahi. Do baar kata bhi to ek wapas, Ravi ka nuksaan nahi.
-Haan, onboard karte waqt PSP-1 se SLA zaroor lo: unka system kitna chalega (uptime, jaise 99.9%) aur down hua to kitni der me khabar + theek karenge. Bank kitni der lega, wo nahi. Diwali jaisi badi sale ho to 3-4 company (Razorpay jaisi doosri service) line me rakho.
+Diwali jaisi badi sale ho to 3-4 company (Razorpay jaisi doosri service) line me rakho.
 
-*Technical me:* "30-55 sec" = hamara client timeout, "pehla DB me FAILED" = us koshish ka attempt FAILED (payment ka sach event / poll se), "dobara PSP-2 pe" = PSP failover, "PSP-1 se poochte + event" = status poll + webhook, "kata nikla to lautao" = DB me REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe, "onboard pe SLA" = uptime SLA + incident response (latency ka nahi), "3-4 company" = backup PSP.
+*Technical me:* "30-55 sec" = hamara client timeout, "pehla DB me FAILED" = us koshish ka attempt FAILED (payment ka sach event / poll se), "dobara PSP-2 pe" = PSP failover, "PSP-1 se poochte + event" = status poll + webhook, "kata nikla to lautao" = DB me REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe, "3-4 company" = backup PSP.
 
 **Ek aur raasta (round, PSP-1 chup, Ravi ko 40 sec baad FAILED, PSP-2 se ho gaya, 10 min baad PSP-1 bola "kata tha"):**
 
