@@ -41,7 +41,7 @@ Order Service  -->  DB me order + saath me vasiyat (outbox)  -->  Kafka
 
 **Arpan:** FR wo jo app ka kaam hai. Notification ka kaam kya: order hua, SMS / email gaya, user ki pasand maano aur message bhej do, bas. OTP jaisa zaroori pehle jaaye, umar khatam ho to mat bhejo, crore logon ko ek saath offer, ye sab NFR hain: pehle FR bani, FR me dikkat aayi, aur wo cheez NFR me jodi.
 
-*Technical me:* FR = kya karta (functional), NFR = kitna achha / kis shart pe karta (priority, TTL, scale, delivery tracking).
+*Technical me:* FR = kya karta (functional), NFR = kitna achha / kis shart pe karta (priority, TTL, delivery tracking).
 
 **FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```

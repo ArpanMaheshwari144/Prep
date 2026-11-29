@@ -45,7 +45,7 @@ Arpan "Book"  -->  matching: apna + aas-paas ke dabbe, sadak ki doori (ETA), 15-
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      driver ki jagah lo · paas ka khaali driver do · ek driver ek sawari
+FR      driver ki jagah lo · paas ka khaali driver do
         · Arpan ko Raju live dikhe · kiraya pehle dikhe · trip khatam pe pay
         · bheed me (concert) kiraya badh sakta hai, aur wo pehle hi dikh jaaye
         · ek saath kai booking aayein to aisi gaadi do ki sabki milake doori kam · jo der se ruka wo baar-baar peeche na rahe

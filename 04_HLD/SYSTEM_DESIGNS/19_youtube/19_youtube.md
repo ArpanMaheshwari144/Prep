@@ -36,9 +36,8 @@ nayi video  -->  Twitter wala fan-out, subscribers ko khabar · reels: agle kuch
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
-Pehli line interviewer ko: "Main poora YouTube (sign-up se logout tak) nahi, ye cheezein solve karunga: video upload,
-jaldi live, dekhna, view count, nayi video ki khabar, aur reels / shorts ka swipe. Theek lage to aage badhein." Neeche har line ke saath kadam
-number, taaki FR / NFR aur design ek hi kahani rahe.
+Scope: poora YouTube (sign-up se logout tak) nahi; video upload, jaldi live, dekhna, view count, nayi video ki khabar,
+reels / shorts ka swipe. Neeche har line ke saath kadam number.
 
 ```
 FR      1  video upload (badi file, 2-40 GB)                                  -> kadam 1
