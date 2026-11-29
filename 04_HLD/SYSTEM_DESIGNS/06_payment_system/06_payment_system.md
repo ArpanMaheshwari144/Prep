@@ -214,6 +214,8 @@ purani parchi lauta do. Wahi Chat ka `clientMsgId`, wahi Banking ki key.
 
 **Ek aur raasta (round):** parchi aur DB dono hamare system me: main table me INITIATED aur outbox table me "PSP ko bhejna hai", ek hi transaction me. Server gira to naya server outbox dekh ke bhejega; dobara gaya to PSP ki idempotency key (payment id) do baar nahi kaatne degi.
 **Asli naam:** transactional outbox + outbox poller.
+**Aur neeche (har kadam pe likho):** pehle DB me INITIATED (+ outbox, ek transaction), PSP ko bheja to PENDING, webhook aaya to SUCCESS / FAILED. Server kisi bhi beech gire, naya server likha hua padh ke wahi se aage.
+**Asli naam:** har state DB me commit karke aage, restart pe job INITIATED / PENDING uthaye.
 
 ```mermaid
 flowchart TB

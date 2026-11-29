@@ -194,6 +194,17 @@ API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir 
 
 *Technical me:* "parchi + main table ek transaction" = transactional outbox · "naya server parchi dekh ke bhejega" = outbox poller / relay · "PSP ke paas key" = payment id hi PSP ki idempotency key.
 
+**Aur neeche (har kadam pe likho, round 29-Nov, Arpan):** Server, DB aur PSP teen cheez hain. Server kabhi bhi gir sakta hai, isliye har kadam pe likh lo: bhejne se pehle likho "bhejna hai", bhejne ke baad likho "bhej diya". Kram ye: pehle DB me INITIATED, phir PSP ko bheja to PENDING, phir PSP ka jawab (webhook) aaya to DB me SUCCESS / FAILED. Kahan likhna, wo hamari marzi: DB me, outbox table me (ek hi transaction), Redis me thodi der ki parchi, logs me. Server gira to likha hua padha hai; naya server aayega, parchi padhega, wahi se aage badhega. PSP ke andar kya hua, wo uska HLD; hamare paas bolne ko DB, outbox, Redis, ye sab hai.
+
+```
+Pay dabaya -> DB: INITIATED (+ outbox "PSP ko bhejna hai", ek transaction)
+           -> PSP ko bheja        -> DB: PENDING
+           -> PSP ka webhook aaya -> DB: SUCCESS / FAILED
+server gira kisi bhi beech  -> naya server likha hua padh ke wahi se aage
+```
+
+*Technical me:* "har kadam pe likho" = har haalat (state) DB me commit karke aage · "naya server parchi padh ke aage" = outbox poller / restart pe job jo INITIATED / PENDING utha ke aage badhaye.
+
 ---
 
 **6. Arpan ke 500 hamare wallet me dukaan ke khaate me aa gaye. Ab dukaan wala ye 500 apne ICICI bank me nikalna chahta hai. ICICI hamara DB nahi, to ek transaction me nahi. Wallet se kaat liye, aur ICICI me jodte waqt PSP bola "FAILED".**
