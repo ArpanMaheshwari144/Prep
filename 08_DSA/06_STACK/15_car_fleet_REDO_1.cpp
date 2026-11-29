@@ -31,7 +31,26 @@ using namespace std;
 
 int carFleet(int target, vector<int> &position, vector<int> &speed)
 {
-    return 0;
+    int n = position.size();
+    vector<pair<int, int>> cars;
+    for (int i = 0; i < n; i++)
+    {
+        cars.push_back({position[i], speed[i]});
+    }
+
+    sort(begin(cars), end(cars), greater<pair<int, int>>());
+    stack<double> st;
+    for (auto &it : cars)
+    {
+        int pos = it.first;
+        int s = it.second;
+        double timeTaken = (double)(target - pos) / s;
+        if (st.empty() || timeTaken > st.top())
+        {
+            st.push(timeTaken);
+        }
+    }
+    return st.size();
 }
 
 // ---------- checker (ise mat chhed) ----------
