@@ -6,7 +6,7 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **11 kadam asal me 3 baatein (bolte waqt yahi teen):**
 ```
-1  user ka paisa PSP se aaye      kadam 1, 2, 3, 3b, 4, 4b, 5, 6, 6b
+1  user ka paisa PSP se aaye      kadam 1, 2, 3, 4, 4b, 5, 6, 6b
    pehle DB me likho (INITIATED + outbox) -> PSP ko bhejo (payment id = key) -> webhook / chhotu poochhe
    -> PSP chup 4-5 baar to doosra PSP -> kata to DB me likh ke refund. PSP black box, iske aage kuch nahi.
 2  wallet se dukaan ke bank me     kadam 7, 8, 9
@@ -25,8 +25,7 @@ Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP
 
  1   HDFC hamari sunta hi nahi                  ->  beech ka bada, uski API (PSP)
  2   PSP 30 sec chup, FAILED ya SUCCESS?        ->  apne paas parchi, INITIATED (payment status)
- 3   PSP ka jawab abhi tak nahi aaya            ->  beech me banda poochhta rahe (status job)
- 3b  har baar poochhte hi rahoge?               ->  event + "mil gaya" (webhook + ack)
+ 3   PSP ka jawab abhi tak nahi aaya            ->  PSP ka event (webhook) + beech me banda poochhta rahe (status job)
  4   INITIATED likha, call bhejte server gira   ->  pehle register, phir bhejo; dobara bheja to payment id (idempotency)
  4b  net atka, Pay do baar dabaya               ->  phone ki key, wahi parchi lautao (client idempotency key)
  5   PSP-1 poora band                           ->  PSP-2 pe bhejo (fallback PSP)
@@ -61,7 +60,7 @@ FR      1  kisi ko bhi pay (dukaan ko, wallet se wallet, bank se)          -> ka
 NFR     1  do baar na kate, iski poori koshish (idempotency key); phir bhi kat gaya to apne aap wapas
            (raat ka milaan + refund). "Do baar kat hi nahi sakta" bolna zyada   -> kadam 4, 4b, 6b
         2  paisa kabhi gayab na dikhe, balance hamesha sahi dikhe          -> kadam 8
-        3  kuch gire to payment atka na rahe, sab rollback (do bank = saga) -> kadam 3, 3b, 4, 5, 6, 7
+        3  kuch gire to payment atka na rahe, sab rollback (do bank = saga) -> kadam 3, 4, 5, 6, 7
         4  har paisa trace ho                                              -> kadam 2, 8
         5  consistency hamesha, availability me thodi dikkat chalegi; paisa ek hi jagah se kate
            (banking kadam 21 jaisa: do branch ne alag-alag de diya to balance -1000);
@@ -144,12 +143,6 @@ API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir 
 **Arpan:** Pakka jawab ke teen raaste: PSP ka event, beech ka banda atki parchi pe PSP se poochhe, aur raat ko PSP ki file aur apne register ki file milao. Atka ya ulta mila to dobara bhejo ya paisa wapas.
 
 *Technical me:* webhook + status poll + raat ka milaan (PSP ka record vs payment table, nightly reconciliation).
-
-**Maan lo PSP ka jawab abhi tak nahi aaya aur beech wala banda bhi der se pahuncha. Har baar poochhte hi rahoge?** (BookMyShow 6c wala hi jawab)
-
-**Arpan:** PSP ko onboard karte hi bol do: "jaise hi paisa kaato, mujhe ek chhota sa event bhej do", jaise S3 file aane pe event bhejta hai. Event aaya matlab paisa kata, hum haath utha ke bol dete "mil gaya". Event raste me kho gaya to wo PSP ka HLD hai, hamara nahi; hum uspe nahi tikte, beech wala banda poochhta rahe. Na hum andhe, na wo.
-
-*Technical me:* "paisa katte hi chhota event" = webhook (PSP callback, sign jaanch ke), "mil gaya" = ack (2xx), beech wala banda = status job backup ke liye.
 
 ---
 
