@@ -364,7 +364,7 @@ PSP 2 minute baad bole paisa kat gaya, to ek alag column me likho kitni der me k
 
 **Maan lo Ravi ka paisa kat gaya, par Myntra ko ye khabar der se mile ya mile hi na. Har baar Razorpay se poochhte rahoge?** (BookMyShow 6c wala hi jawab)
 
-**Arpan:** Razorpay ko bolo "paisa katte hi mujhe chhota sa event bhej do", jaise S3 file aane pe event bhejta. Event aaya = kata, hum "mil gaya" bol dete. Event raste me kho gaya to wo Razorpay ka HLD hai, wo dobara bhejega. Aur Big Billion Day jaisi sale pe 3-4 company (Razorpay jaisi doosri service) line me rakho, ek dheemi hui to doosri khadi.
+**Arpan:** Razorpay ko bolo "paisa katte hi mujhe chhota sa event bhej do", jaise S3 file aane pe event bhejta. Event aaya = kata, hum "mil gaya" bol dete. Event raste me kho gaya to wo Razorpay ka HLD hai, hamara nahi; hum uspe nahi tikte, beech wala banda poochhta rahe. Aur Big Billion Day jaisi sale pe 3-4 company (Razorpay jaisi doosri service) line me rakho, ek dheemi hui to doosri khadi.
 
 *Technical me:* "paisa katte hi event" = webhook (PSP callback), "mil gaya" = ack (2xx), "3-4 company line me" = backup PSP (failover).
 
