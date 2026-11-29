@@ -101,7 +101,8 @@ vector<vector<int>> subsets(vector<int> &nums) {
 
                           solve(0)  temp = []
                lo 1 (push 1) /           \ chhodo 1 (pehle pop 1)
-                            /                            solve(1)  [1]               solve(1)  []
+                            /             \
+               solve(1)  [1]               solve(1)  []
        lo 2 (push 2) /    \ chhodo 2     lo 2 /      \ chhodo 2
                     /      \ (pop 2)         /        \ (pop 2)
         solve(2) [1,2]   solve(2) [1]   solve(2) [2]   solve(2) []
