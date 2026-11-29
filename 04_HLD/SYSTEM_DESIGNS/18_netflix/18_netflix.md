@@ -46,7 +46,7 @@ NFR      video net ke hisaab se ho; net achha chal raha to badhiya quality, achh
          "Video buffer na ho" koi requirement nahi: net band ya slow hua to buffer hoga hi, Netflix bhi buffer
          karta; quality 144p tak gir jaaye to dekhne ka fayda nahi.
 
-Numbers  poori duniya me 1 billion user, 10-20 million roz (DAU), matlab bahut scalable system chahiye.
+Numbers  poori duniya me 1 billion user, 10-20 million roz (DAU).
 
 Dhaancha user app pe aaya, bahut saare server, beech me LB; LB ke baad local cache, phir Redis, phir CDN, CDN ke
          peeche S3.
