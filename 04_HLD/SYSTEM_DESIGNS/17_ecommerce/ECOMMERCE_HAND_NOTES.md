@@ -29,7 +29,7 @@ Ravi  -->  LB  -->  normal dukaan (aata, daal)          sale ki alag dukaan (ghe
  7d  andar gaya, chai peene chala gaya           ->  5 min ghadi, phir wapas (expiry)
  7e  ghadi khatam ke 1 sec baad Pay              ->  1-2 sec grace, andar dabaya to PSP hamari zimmedari
  8   net gaya / PSP chup                         ->  PAYMENT_PENDING + status job, refund
- 8b-e  PSP 50 sec chup, kata kaise pata, success do baar, fail pe cart  ->  ghadi, webhook, payment id, cart wahi
+ 8b-e  PSP 50 sec chup, sale pe PSP dheema, success do baar, fail pe cart  ->  ghadi, backup PSP, payment id, cart wahi
  9   sale pe cart ki almari B, C giri           ->  ring pe aage wali chalti almari pe likho (sloppy quorum)
  9b  B, C wapas, iPhone D, E pe                  ->  D ka chhotu lauta de + sync job (hinted handoff, anti-entropy)
 ```
@@ -320,7 +320,7 @@ Aur agar time ke andar pay daba diya aur PSP dheema hai, to wo hamari zimmedari,
 
 ---
 
-**8. Net gaya / PSP chup: Ravi ko laga pay ho gaya, par PSP tak request pahunchi nahi, ya paisa kata aur PSP anjaan.**
+**8. Net gaya / PSP chup: Ravi ko laga pay ho gaya, par PSP tak request pahunchi nahi, ya paisa kata par PSP ka jawab hum tak aaya hi nahi.**
 
 **Arpan:** Design har jagah se thoda toot-ta hai. Chahe 10 minute rok lo, chahe paisa aane pe kaato, kinaare pe dikkat rehti hai. Aakhri second pe pay kiya to wahan BMS wali cheez hi leni padegi. Paisa kata to zimmedari hamari, PSP se hum baat karenge.
 
@@ -360,7 +360,7 @@ PSP 2 minute baad bole paisa kat gaya, to ek alag column me likho kitni der me k
 
 *Technical me:* "3-4 company line me" = backup PSP (failover).
 
-**Maan lo PSP ka "success" do baar aaya (ek retry se, ek status job se).**
+**Maan lo PSP ka "success" do baar aaya (ek webhook se, ek status job se).**
 
 **Arpan:** ("ID jodna bas, sab me ID jodna; same ID to idempotency, server reject kar dega; bas chhota connect rakh.") Payment id hi key: pehli baar aaya to order pakka, doosri baar wahi id dekh ke chhod do. Do order nahi, ginti do baar nahi kategi.
 

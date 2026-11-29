@@ -391,7 +391,7 @@ Maan lo PENDING (1) hum tak aaya hi nahi: ankal ji bolenge "SUCCESS ki parchi aa
 
 ---
 
-**6g. Raat ki job ne Razorpay ko bola "Arpan ka 500 lautao", Razorpay bola "refund shuru". Job ne DB me likh diya "refund ho gaya". 5 din baad Arpan: "paisa nahi aaya". Refund Razorpay ki taraf beech me fail ho gaya tha.**
+**6g. Raat ki job ne Razorpay ko bola "Arpan ka 500 lautao", Razorpay bola "refund shuru". Job ne DB me likh diya "refund ho gaya". 5 din baad Arpan: "paisa nahi aaya". Razorpay se "refund poora" ka pakka jawab kabhi aaya hi nahi.**
 
 **Arpan:** "Refund shuru" ka matlab "ho gaya" nahi. Jab tak Razorpay se pakka jawab na aaye ki refund ho gaya, DB me REFUND_PENDING hi likho.
 

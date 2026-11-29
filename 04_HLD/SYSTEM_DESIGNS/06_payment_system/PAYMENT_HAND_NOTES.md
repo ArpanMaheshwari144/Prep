@@ -19,7 +19,7 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 ```
 Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP-1 (band / chup to PSP-2)  -->  HDFC
                                     |                                           |
-                                    |  pakka jawab: PSP webhook ("mil gaya" ack) + status job jo poochhta rahe
+                                    |  pakka jawab: PSP webhook + status job jo poochhta rahe
                                     v
                           wallet DB (tukdon me, shard) · ledger me hold · saga se ulta karo, 2PC nahi
 

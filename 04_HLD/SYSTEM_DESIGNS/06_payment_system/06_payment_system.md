@@ -24,7 +24,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 ```
 Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP-1 (band / chup to PSP-2)  -->  HDFC
                                     |                                           |
-                                    |  pakka jawab: PSP webhook ("mil gaya" ack) + status job jo poochhta rahe
+                                    |  pakka jawab: PSP webhook + status job jo poochhta rahe
                                     v
                           wallet DB (tukdon me, shard) · ledger me hold · saga se ulta karo, 2PC nahi
 
@@ -120,8 +120,8 @@ nahi. Har bank se khud judne jaayein to alag manzoori, saalon lag jaayenge. To e
 khud kare. Har bank ke liye alag-alag nahi, sirf ek centralized tareeka, koi centralized authority jo ye kaam khud
 kare. Hum bas uski cheez use karein.
 
-**Asli naam:** centralized authority = PSP (Razorpay, Juspay), uski cheez use karna = PSP ki API (bank, UPI, card PSP
-sambhalta, hum thodi fees dete). Hamara paise ka hisaab = SQL DB (Postgres; dono taraf ek saath badle = ACID).
+**Asli naam:** centralized authority = PSP (Razorpay, Juspay), uski cheez use karna = PSP ki API.
+Hamara paise ka hisaab = SQL DB (Postgres; dono taraf ek saath badle = ACID).
 
 **DB kaunsa:** jhukaav consistency pe; SQL ACID deta, NoSQL key-value ACID nahi -> MySQL / Postgres. Scale pehle replica
 + index, shard baad me. **Asli naam:** ACID = SQL, scale ka kram.
@@ -179,7 +179,7 @@ flowchart TB
 Parchi pe jawab ka intezaar hai. PSP ka jawab aaye hi na, to payment hamesha atka rahega. To beech me ek aisa banda bitha do jo humein batata rahe: PSP pe hua ya nahi hua. Wo permanent dono se baat
 karta rahe, PSP se bhi aur hamari parchi se bhi: haan bhai hua, nahi hua.
 
-**Asli naam:** PSP khud batata = webhook (sign jaanch ke), beech ka banda = poochne wala job (har minute purane
+**Asli naam:** PSP khud batata = webhook, beech ka banda = poochne wala job (har minute purane
 INITIATED / PENDING uthata, PSP se status poochhta), dono se baat = PSP aur hamare DB ka milaan (raat ko poora
 reconciliation, cron job).
 

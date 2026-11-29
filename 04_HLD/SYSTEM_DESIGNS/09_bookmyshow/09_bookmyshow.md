@@ -513,8 +513,8 @@ flowchart LR
 
 ### 6g. "Refund shuru" ko "refund ho gaya" likh diya, 5 din baad paisa nahi aaya (pakka jawab tak pending)
 
-Raat ki job ne Razorpay ko "lautao" bola, Razorpay bola "refund shuru", aur job ne DB me "refund ho gaya" likh diya. Refund
-beech me fail hua. "Shuru" ka matlab "ho gaya" nahi: pakka jawab aane tak REFUND_PENDING hi likho, paise me galat jawab
+Raat ki job ne Razorpay ko "lautao" bola, Razorpay bola "refund shuru", aur job ne DB me "refund ho gaya" likh diya. Razorpay
+se "refund poora" ka pakka jawab kabhi aaya hi nahi. "Shuru" ka matlab "ho gaya" nahi: pakka jawab aane tak REFUND_PENDING hi likho, paise me galat jawab
 kabhi nahi (consumer court me ungli hum pe). Ek job 5 din se purane pending refund nikaale aur Razorpay se poochhe.
 
 **Asli naam:** REFUND_PENDING -> REFUNDED / REFUND_FAILED = refund state (sirf PSP ke pakke jawab pe),

@@ -34,7 +34,7 @@ Ravi  -->  LB  -->  normal dukaan (aata, daal)          sale ki alag dukaan (ghe
  7d  andar gaya, chai peene chala gaya           ->  5 min ghadi, phir wapas (expiry)
  7e  ghadi khatam ke 1 sec baad Pay              ->  1-2 sec grace, andar dabaya to PSP hamari zimmedari
  8   net gaya / PSP chup                         ->  PAYMENT_PENDING + status job, refund
- 8b-e  PSP 50 sec chup, kata kaise pata, success do baar, fail pe cart  ->  ghadi, webhook, payment id, cart wahi
+ 8b-e  PSP 50 sec chup, sale pe PSP dheema, success do baar, fail pe cart  ->  ghadi, backup PSP, payment id, cart wahi
  9   sale pe cart ki almari B, C giri           ->  ring pe aage wali chalti almari pe likho (sloppy quorum)
  9b  B, C wapas, iPhone D, E pe                  ->  D ka chhotu lauta de + sync job (hinted handoff, anti-entropy)
 ```
@@ -391,7 +391,7 @@ flowchart TB
 
 ## 8. Net gaya / PSP chup (PAYMENT_PENDING, PSP se poochte raho)
 
-Ravi ko laga pay ho gaya, par PSP tak request pahunchi hi nahi, ya paisa kata aur PSP anjaan. Design har jagah se
+Ravi ko laga pay ho gaya, par PSP tak request pahunchi hi nahi, ya paisa kata par PSP ka jawab hum tak aaya hi nahi. Design har jagah se
 thoda toot-ta hai: chahe 10 minute rok lo, chahe paisa aane pe kaato, kinaare pe dikkat rehti hai. Aakhri second pe pay
 kiya to wahan BMS wali cheez hi leni padegi. Paisa kata to zimmedari hamari, PSP se hum baat karenge.
 
@@ -411,7 +411,7 @@ delivery. Ek hi raasta nahi.
 
 **Asli naam:** 3-4 company = backup PSP (failover).
 
-**Maan lo PSP ka "success" do baar aaya (ek retry se, ek status job se):** Payment id hi key: pehli baar aaya to order pakka, doosri baar wahi id dekh ke chhod do. Do order nahi, ginti do baar nahi kategi.
+**Maan lo PSP ka "success" do baar aaya (ek webhook se, ek status job se):** Payment id hi key: pehli baar aaya to order pakka, doosri baar wahi id dekh ke chhod do. Do order nahi, ginti do baar nahi kategi.
 
 **Asli naam:** idempotency key (wahi ID dobara aaye to chhodo).
 
@@ -424,7 +424,7 @@ delivery. Ek hi raasta nahi.
 ```mermaid
 flowchart TB
     R["Ravi: laga pay ho gaya"]:::card
-    X["PSP tak pahunchi nahi,<br/>ya kata aur PSP anjaan"]:::bad
+    X["PSP tak pahunchi nahi,<br/>ya kata, par jawab nahi aaya"]:::bad
     subgraph BM["BMS WALI CHEEZ"]
         P[("PAYMENT_PENDING")]:::pill
         J(["Status job: PSP se poochte raho"]):::pill
