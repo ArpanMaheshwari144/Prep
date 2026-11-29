@@ -298,9 +298,9 @@ User ko zyada nahi latka sakte; Razorpay ne 5 minute baad event bheja to 5 minut
 
 Baad me paisa kata to Razorpay event bhejega; table me alag column "kitni der baad kata" (jaise Uber me).
 
-Isse saboot bhi: roz ka pattern dikhega (10 me se 5 user ke har baar 2 minute baad kate), Razorpay ko dikha sakte "aise kaise chalega, theek kar aur inka paisa wapas de".
+Isse roz ka pattern dikhega (10 me se 5 user ke har baar 2 minute baad kate).
 
-*Technical me:* "chhotu poochhe" = status polling, "Razorpay khud bataye" = webhook; "kitni der baad kata" = late debit column (reconciliation + PSP latency ka saboot).
+*Technical me:* "chhotu poochhe" = status polling, "Razorpay khud bataye" = webhook; "kitni der baad kata" = late debit column (reconciliation).
 
 **Aur neeche (UPI app ka apna gola, user back daba de to) (Arpan):** Maan lo main GPay se pay kar raha, server dheema chal raha. GPay apna gola ghumata rahega; wo hamare server pe nahi hai, to 1 minute ho ya 10 minute, ye sawaal hi paida nahi hota. User ne beech me back daba diya aur thodi der baad paise kate hi nahi, to koi dikkat nahi, user khush.
 
