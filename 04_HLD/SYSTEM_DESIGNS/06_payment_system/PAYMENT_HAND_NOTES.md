@@ -49,27 +49,24 @@ Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP
 
 **FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```
-FR      1  dukaan ko pay (bank se)                                         -> kadam 1, 2, 3, 4
+FR      1  kisi ko bhi pay (dukaan ko, wallet se wallet, bank se)          -> kadam 1, 2, 3, 4, 10
         2  dukaan ka paisa wallet se uske bank me                          -> kadam 6, 7
         3  fail ho to paisa wapas                                          -> kadam 6, 11b
         4  wallet top-up                                                   -> kadam 11
-        5  wallet se wallet (Arpan se dukaan)                              -> kadam 10
-        6  FR me poochho: dono khaate ek jagah (ek bank / ek register) ya alag?
+        5  FR me poochho: dono khaate ek jagah (ek bank / ek register) ya alag?
            Ek jagah = seedha ek transaction. Alag jagah (do bank, do tukde) = saga.
            Hamara design = alag, isliye saga. FR badle to jawab badle.     -> kadam 6, 8, 10
         (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
 
-NFR     1  do baar na kaatne ki poori koshish (payment id, idempotency); phir bhi PSP / bank / net ki
-           gadbad se kabhi do baar kat sakta. Kata to apne aap wapas: raat ka milaan
-           (reconciliation) + refund                                       -> kadam 5, 5b, 11b
-        2  paisa kabhi gayab na dikhe                                      -> kadam 7
-        3  kuch gire to bhi payment atka na rahe                           -> kadam 3, 3b, 4, 5, 11
+NFR     1  do baar na kate, iski poori koshish (idempotency key); phir bhi kat gaya to apne aap wapas
+           (raat ka milaan + refund). "Do baar kat hi nahi sakta" bolna zyada   -> kadam 5, 5b, 11b
+        2  paisa kabhi gayab na dikhe, balance hamesha sahi dikhe          -> kadam 7
+        3  kuch gire to payment atka na rahe, sab rollback (do bank = saga) -> kadam 3, 3b, 4, 5, 6, 11
         4  har paisa trace ho                                              -> kadam 2, 7
-        5  CAP me consistency, availability nahi: paise ka niyam hi consistency hai.
-           Availability chuni to wahi hoga jo banking kadam 21 me hua: do jagah ki branch (Mumbai aur doosre desh
-           wali) dono ne apne-apne register se 1000 de diye, raat ko balance -1000. Isliye paisa ek hi jagah se
-           kate (jahan khaata hai); dheema chalega, galat hisaab nahi. PSP gira to doosri service, par hisaab
-           ek hi jagah.                                                    -> kadam 7, 9, 10
+        5  consistency hamesha, availability me thodi dikkat chalegi; paisa ek hi jagah se kate
+           (banking kadam 21 jaisa: do branch ne alag-alag de diya to balance -1000);
+           dheema chalega, galat hisaab nahi                                -> kadam 7, 9, 10
+        6  user ko gola zyada der nahi: PSP chup to fail dikhao, kata to wapas   -> kadam 11, 11b
 Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~3,000 / sec
         -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 9)
 ```
@@ -79,20 +76,6 @@ Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~
 **Scope (Arpan):** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte. Credit card scope se bahar. PSP se hamara lena-dena nahi, wo bank aur NPCI ke saath apna dekhta.
 
 **Numbers (Arpan):** 1 crore user, 50 lakh DAU. Likhai karodon me nahi.
-
-**FR / NFR (round me Arpan):**
-
-```
-FR      1  kisi ko bhi pay kar sako (wallet se wallet, bank se)
-        2  fail hua to paise wapas
-
-NFR     1  do baar na kate, iski poori koshish (idempotency key); phir bhi kat gaya to apne aap wapas
-           ("do baar kat hi nahi sakta" bolna zyada, kabhi error aa sakta)
-        2  balance hamesha sahi dikhe
-        3  kuch gire to dikkat na ho, sab rollback ho jaaye (do bank = saga)
-        4  consistency hamesha; availability me thodi dikkat chalegi
-        5  user ko gola zyada der nahi: PSP chup to fail dikhao, kata to wapas
-```
 
 **Dhaancha (tasveer):**
 
@@ -115,7 +98,7 @@ NFR     1  do baar na kate, iski poori koshish (idempotency key); phir bhi kat g
    do bank = saga (kuch fail to peeche-peeche sab ulta)
 ```
 
-**Round me Arpan:** FR: kisi ko bhi pay kar sako, wallet se wallet; fail hua to paise wapas. NFR: do baar na kate isliye idempotency key, par "kabhi nahi katega" bolna zyada, kuch bhi ho sakta, kata to wapas; balance hamesha sahi dikhe, kuch gire to dikkat na ho, sab rollback ho jaaye; availability me dikkat chalegi, consistency hamesha. Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
+**Round me Arpan:** Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
 
 *Technical me:* "server pe key" = idempotency key · "chhotu poochhta rahe" = status poll job · "PSP khud bheje" = webhook · "3-4 baar chup to dead mark" = circuit breaker, "agla PSP-2 pe" = fallback PSP · "pehle invalidate phir bharo" = cache-aside · cross-Q ke jawab = kadam 5 aur kadam 11 me "ek aur raasta".
 
