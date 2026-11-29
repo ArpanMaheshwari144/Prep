@@ -97,16 +97,17 @@ vector<vector<int>> subsets(vector<int> &nums) {
 ```
 
 ```
-── RECURSION TREE (nums=[1,2]) ── upar wale CODE ka: har element pe 2 raaste, RECORD sirf neeche (index >= n)
+── RECURSION TREE (nums=[1,2]) ── upar wale CODE ka: har element pe 2 raaste · ↓neeche = PUSH · ↑wapas = POP · RECORD sirf neeche (index >= n)
 
-                          solve(0)  temp = []
-               lo 1 (push 1) /           \ chhodo 1 (pehle pop 1)
-                            /             \
-               solve(1)  [1]               solve(1)  []
-       lo 2 (push 2) /    \ chhodo 2     lo 2 /      \ chhodo 2
-                    /      \ (pop 2)         /        \ (pop 2)
-        solve(2) [1,2]   solve(2) [1]   solve(2) [2]   solve(2) []
-           RECORD          RECORD          RECORD         RECORD
+                           [ ]                          <- solve(index=0)
+               ┌────────────┴────────────┐
+           ↓+1 ↑pop1                  chhodo 1
+               │                         │
+              [1]                       [ ]             <- solve(index=1)
+        ┌──────┴──────┐           ┌──────┴──────┐
+    ↓+2 ↑pop2      chhodo 2   ↓+2 ↑pop2      chhodo 2
+        │             │           │             │
+      [1,2]          [1]         [2]           [ ]      <- solve(index=2) -> RECORD
 
 kram:  push 1 -> push 2 -> [1,2] record -> pop 2 -> [1] record
        -> pop 1 -> push 2 -> [2] record -> pop 2 -> [] record
