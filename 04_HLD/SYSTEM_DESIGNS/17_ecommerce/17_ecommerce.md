@@ -407,13 +407,9 @@ SUCCESS ho; fail hua to cart wahin, bas "dobara pay kar do". Raaste kai: dobara 
 delivery. Ek hi raasta nahi.
 **Asli naam:** cart sirf SUCCESS pe khaali, fail pe cart + order wahin, retry = PSP failover / net banking / COD (payment method fallback).
 
-**Maan lo Ravi ka paisa kat gaya, par Myntra ko ye khabar der se mile ya mile hi na. Har baar Razorpay se poochhte rahoge?
-(BookMyShow 6c wala hi jawab):** Razorpay ko bolo "paisa katte hi mujhe chhota sa event bhej do", jaise S3 file aane pe
-event bhejta. Event aaya = kata, hum "mil gaya" bol dete. Event raste me kho gaya to wo Razorpay ka HLD hai, hamara nahi;
-hum uspe nahi tikte, beech wala banda poochhta rahe. Badi sale (Big Billion Day) pe 3-4 company (Razorpay jaisi doosri service) line me.
+**Maan lo Big Billion Day pe Razorpay dheema pad gaya:** badi sale pe 3-4 company (Razorpay jaisi doosri service) line me, ek dheemi hui to doosri khadi.
 
-**Asli naam:** event = webhook (PSP callback), "mil gaya" = ack (2xx), 3-4 company =
-backup PSP (failover).
+**Asli naam:** 3-4 company = backup PSP (failover).
 
 **Maan lo PSP ka "success" do baar aaya (ek retry se, ek status job se):** Payment id hi key: pehli baar aaya to order pakka, doosri baar wahi id dekh ke chhod do. Do order nahi, ginti do baar nahi kategi.
 
