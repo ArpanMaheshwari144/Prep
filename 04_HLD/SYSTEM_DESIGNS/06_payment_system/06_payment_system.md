@@ -30,8 +30,8 @@ Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP
 
  1   HDFC hamari sunta hi nahi                  ->  beech ka bada, uski API (PSP)
  2   PSP 30 sec chup, FAILED ya SUCCESS?        ->  apne paas parchi, INITIATED (payment status)
- 3   PSP batana bhool gaya                      ->  beech me banda poochhta rahe (status job)
- 3b  PSP ka message raste me kho gaya           ->  event + "mil gaya" (webhook + ack)
+ 3   PSP ka jawab abhi tak nahi aaya            ->  beech me banda poochhta rahe (status job)
+ 3b  har baar poochhte hi rahoge?               ->  event + "mil gaya" (webhook + ack)
  4   INITIATED likha, call bhejte server gira   ->  pehle register, phir bhejo; dobara bheja to payment id (idempotency)
  4b  net atka, Pay do baar dabaya               ->  phone ki key, wahi parchi lautao (client idempotency key)
  5   PSP-1 poora band                           ->  PSP-2 pe bhejo (fallback PSP)
@@ -177,15 +177,14 @@ flowchart TB
 
 ## 3. PSP ka pakka jawab kaise pata chale? (beech ka banda)
 
-Parchi pe jawab ka intezaar hai. PSP batana bhool jaaye ya uska message raste me kho jaaye, to payment hamesha atka
-rahega. To beech me ek aisa banda bitha do jo humein batata rahe: PSP pe hua ya nahi hua. Wo permanent dono se baat
+Parchi pe jawab ka intezaar hai. PSP ka jawab aaye hi na, to payment hamesha atka rahega. To beech me ek aisa banda bitha do jo humein batata rahe: PSP pe hua ya nahi hua. Wo permanent dono se baat
 karta rahe, PSP se bhi aur hamari parchi se bhi: haan bhai hua, nahi hua.
 
 **Asli naam:** PSP khud batata = webhook (sign jaanch ke), beech ka banda = poochne wala job (har minute purane
 INITIATED / PENDING uthata, PSP se status poochhta), dono se baat = PSP aur hamare DB ka milaan (raat ko poora
 reconciliation, cron job).
 
-**Maan lo PSP ka message raste me kho gaya (BookMyShow 6c wala hi jawab):** PSP ko onboard karte hi bol do "jaise hi
+**Maan lo PSP ka jawab abhi tak nahi aaya. Har baar poochhte hi rahoge? (BookMyShow 6c wala hi jawab):** PSP ko onboard karte hi bol do "jaise hi
 paisa kaato, mujhe ek chhota sa event bhej do", jaise S3 file aane pe event bhejta. Event aaya = paisa kata, hum
 "mil gaya" bol dete. Event raste me kho gaya to wo PSP ka HLD hai, hamara nahi; hum uspe nahi tikte, beech wala banda poochhe.
 
@@ -194,7 +193,7 @@ paisa kaato, mujhe ek chhota sa event bhej do", jaise S3 file aane pe event bhej
 ```mermaid
 flowchart TB
     D[("Parchi: jawab ka intezaar<br/>(PENDING)")]:::card
-    P["PSP<br/>(batana bhool gaya / message khoya)"]:::bad
+    P["PSP<br/>(jawab abhi tak nahi aaya)"]:::bad
     subgraph BB["BEECH ME EK BANDA<br/>(poochne wala job)"]
         J(["Hua ya nahi hua, bata do:<br/>dono se permanent baat<br/>(poochne wala job)"]):::pill
     end

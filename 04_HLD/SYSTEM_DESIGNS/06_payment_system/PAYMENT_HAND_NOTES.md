@@ -25,8 +25,8 @@ Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP
 
  1   HDFC hamari sunta hi nahi                  ->  beech ka bada, uski API (PSP)
  2   PSP 30 sec chup, FAILED ya SUCCESS?        ->  apne paas parchi, INITIATED (payment status)
- 3   PSP batana bhool gaya                      ->  beech me banda poochhta rahe (status job)
- 3b  PSP ka message raste me kho gaya           ->  event + "mil gaya" (webhook + ack)
+ 3   PSP ka jawab abhi tak nahi aaya            ->  beech me banda poochhta rahe (status job)
+ 3b  har baar poochhte hi rahoge?               ->  event + "mil gaya" (webhook + ack)
  4   INITIATED likha, call bhejte server gira   ->  pehle register, phir bhejo; dobara bheja to payment id (idempotency)
  4b  net atka, Pay do baar dabaya               ->  phone ki key, wahi parchi lautao (client idempotency key)
  5   PSP-1 poora band                           ->  PSP-2 pe bhejo (fallback PSP)
@@ -133,7 +133,7 @@ API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir 
 
 ---
 
-**3. Parchi pe jawab ka intezaar hai. PSP ka pakka jawab pata kaise chale? Aur PSP batana bhool jaaye, ya uska message raste me kho jaaye, to payment hamesha atka rahega?**
+**3. Parchi pe jawab ka intezaar hai. PSP ka pakka jawab pata kaise chale? Aur jawab aaye hi na, to payment hamesha atka rahega?**
 
 **Arpan:** Beech me ek aisa banda bitha do jo humein batata rahe: PSP hua ya nahi hua, bata do. Beech me ek aisa system bithao jo permanent dono se baat karta rahe: haan bhai, hua, nahi hua.
 
@@ -145,7 +145,7 @@ API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir 
 
 *Technical me:* webhook + status poll + raat ka milaan (PSP ka record vs payment table, nightly reconciliation).
 
-**Maan lo PSP ka message raste me kho gaya, ya beech wala banda bhi der se pahuncha.** (BookMyShow 6c wala hi jawab)
+**Maan lo PSP ka jawab abhi tak nahi aaya aur beech wala banda bhi der se pahuncha. Har baar poochhte hi rahoge?** (BookMyShow 6c wala hi jawab)
 
 **Arpan:** PSP ko onboard karte hi bol do: "jaise hi paisa kaato, mujhe ek chhota sa event bhej do", jaise S3 file aane pe event bhejta hai. Event aaya matlab paisa kata, hum haath utha ke bol dete "mil gaya". Event raste me kho gaya to wo PSP ka HLD hai, hamara nahi; hum uspe nahi tikte, beech wala banda poochhta rahe. Na hum andhe, na wo.
 
