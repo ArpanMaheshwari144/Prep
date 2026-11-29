@@ -36,9 +36,8 @@ Har kadam pe 120 ms ka kichad: client-side prediction NFR me daal sakte. Phone p
 *Technical me:* "button dabate hi chale" = low input latency (client-side prediction), "goli ke pal tak peeche" = fair hit registration (lag compensation), "faisla server ka" = server authoritative.
 
 **FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
-Pehli line interviewer ko: "Main poora PUBG (skins, shop, login) nahi, ye cheezein solve karunga: match me jodna,
-match ke andar khel, goli aur chaal ka faisla, aur match ke baad ka hisaab. Design India ke servers tak." Neeche har
-line ke saath kadam number.
+Scope: poora PUBG (skins, shop, login) nahi; match me jodna, match ke andar khel, goli aur chaal ka faisla,
+match ke baad ka hisaab. Design India ke servers tak. Neeche har line ke saath kadam number.
 
 ```
 FR      1  "Start" dabao to 100 logon ke match me jodo, 4-4 (ya 2-3) ke squad   -> kadam 1

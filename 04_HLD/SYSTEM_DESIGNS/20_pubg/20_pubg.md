@@ -40,9 +40,8 @@ Technical me: "button dabate hi chale" = low input latency (client-side predicti
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
-Pehli line interviewer ko: "Main poora PUBG (skins, shop, login) nahi, ye cheezein solve karunga: match me jodna,
-match ke andar khel, goli aur chaal ka faisla, aur match ke baad ka hisaab. Design India ke servers tak." Neeche har
-line ke saath kadam number.
+Scope: poora PUBG (skins, shop, login) nahi; match me jodna, match ke andar khel, goli aur chaal ka faisla,
+match ke baad ka hisaab. Design India ke servers tak. Neeche har line ke saath kadam number.
 
 ```
 FR      1  "Start" dabao to 100 logon ke match me jodo, 4-4 (ya 2-3) ke squad   -> kadam 1
