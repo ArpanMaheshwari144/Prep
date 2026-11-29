@@ -65,6 +65,44 @@ Numbers ~10 crore user, aam din kuch sau payment / sec, Diwali pe ~3,000 / sec
         -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 9)
 ```
 
+**Round (FR se ant tak, Arpan ne khud bola):**
+
+**Scope (Arpan):** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte. Credit card scope se bahar. PSP se hamara lena-dena nahi, wo bank aur NPCI ke saath apna dekhta.
+
+**Numbers (Arpan):** 1 crore user, 50 lakh DAU. Likhai karodon me nahi.
+
+**Dhaancha (tasveer):**
+
+```
+   +------------------+     +-----------------------------+     +-------------------------------+
+   | User (Arpan)     | --> | App server (kai)            | --> | DB: SQL                       |
+   | Pay dabaya       |     | idempotency key: request    |     | payment: INITIATED / PENDING /|
+   +------------------+     | pehle aa chuki to dobara    |     |   SUCCESS / FAILED + time     |
+                            | nahi                        |     | outbox: "PSP ko bhejna hai"   |
+                            +-----------------------------+     |   (dono ek transaction me)    |
+                                                                | ledger (audit)                |
+                                                                +-------------------------------+
+                                                                        |
+                                           chhotu outbox padh ke bhejta v
+   +-------------------------------+     +---------------------------------------------+
+   | Redis: balance                | <-- | PSP (Razorpay)                              |
+   | badla to pehle invalidate,    |     | webhook bheje, ya chhotu status poochhe     |
+   | phir DB se dobara bharo       |     | 3-4 baar chup = dead mark, agla PSP-2 pe    |
+   +-------------------------------+     +---------------------------------------------+
+   do bank = saga (kuch fail to peeche-peeche sab ulta)
+```
+
+**Round me Arpan:** FR: kisi ko bhi pay kar sako, wallet se wallet; fail hua to paise wapas. NFR: do baar na kate, balance hamesha sahi dikhe, kuch gire to dikkat na ho, sab rollback ho jaaye; availability me dikkat chalegi, consistency hamesha. Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
+
+*Technical me:* "server pe key" = idempotency key · "chhotu poochhta rahe" = status poll job · "PSP khud bheje" = webhook · "3-4 baar chup to dead mark" = circuit breaker, "agla PSP-2 pe" = fallback PSP · "pehle invalidate phir bharo" = cache-aside · cross-Q ke jawab = kadam 5 aur kadam 11 me "ek aur raasta".
+
+**API (Arpan):** "API design ka hissa nahi, simple hogi."
+
+```
+API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir SUCCESS / FAILED
+        GET  balance      -> khaata                          -> abhi ka balance (Redis, na mile to DB)
+```
+
 &nbsp;
 
 ---
@@ -150,6 +188,12 @@ Isiliye hamare paas bhi PSP ka paisa aur settlement file baad me aati hai, aur r
 
 *Technical me:* "atomic check then act" = key pe unique constraint (INSERT ... ek hi jeetega), doosri ko "process ho rahi / ho chuki" lautao.
 
+**Ek aur raasta (round, server ne PSP ko bheja aur INITIATED likhne se pehle gira):**
+
+**Arpan:** DB aur PSP alag system, ek transaction me nahi. Par parchi aur DB dono hamare system me hain. Outbox ek table: main table me INITIATED aur outbox me "PSP ko bhejna hai", dono ek hi transaction me likh do. Pehle DB me likho, wo safe option. Server gira to naya server aake parchi dekhega, "PSP ko bhejna tha", bhej dega. Dobara gaya to PSP ke paas idempotency key hai, do baar nahi kaatega.
+
+*Technical me:* "parchi + main table ek transaction" = transactional outbox · "naya server parchi dekh ke bhejega" = outbox poller / relay · "PSP ke paas key" = payment id hi PSP ki idempotency key.
+
 ---
 
 **6. Arpan ke 500 hamare wallet me dukaan ke khaate me aa gaye. Ab dukaan wala ye 500 apne ICICI bank me nikalna chahta hai. ICICI hamara DB nahi, to ek transaction me nahi. Wallet se kaat liye, aur ICICI me jodte waqt PSP bola "FAILED".**
@@ -224,6 +268,12 @@ Pehla DB me FAILED, peeche PSP-1 se poochte raho aur uska event bhi aayega. Baad
 Haan, onboard karte waqt PSP-1 se SLA zaroor lo: unka system kitna chalega (uptime, jaise 99.9%) aur down hua to kitni der me khabar + theek karenge. Bank kitni der lega, wo nahi. Diwali jaisi badi sale ho to 3-4 company (Razorpay jaisi doosri service) line me rakho.
 
 *Technical me:* "30-55 sec" = hamara client timeout, "pehla DB me FAILED" = us koshish ka attempt FAILED (payment ka sach event / poll se), "dobara PSP-2 pe" = PSP failover, "PSP-1 se poochte + event" = status poll + webhook, "kata nikla to lautao" = DB me REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe, "onboard pe SLA" = uptime SLA + incident response (latency ka nahi), "3-4 company" = backup PSP.
+
+**Ek aur raasta (round, PSP-1 chup, Ravi ko 40 sec baad FAILED, PSP-2 se ho gaya, 10 min baad PSP-1 bola "kata tha"):**
+
+**Arpan:** 3-4 baar poochha, PSP ne jawab nahi diya, to us PSP ko apne system me dead mark kar do, us pe koi request nahi jaayegi, agli PSP-2 pe. User ko gola zyada der nahi ghumate, koi app 1 minute bhi nahi ghumata: fail dikhao, "paise kate honge to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me likh lo "do baar kata", Razorpay ko bolo pehla wala lautao. Hamara DB saaf, PSP saaf. Rollback koi galat kaam nahi, bank me ye bahut common.
+
+*Technical me:* "3-4 baar chup to dead mark" = circuit breaker OPEN · "do baar kata likh lo, pehla lautao" = REFUND_PENDING + refund API · milaan = reconciliation.
 
 &nbsp;
 

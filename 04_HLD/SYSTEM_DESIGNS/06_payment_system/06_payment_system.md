@@ -226,6 +226,9 @@ purani parchi lauta do. Wahi Chat ka `clientMsgId`, wahi Banking ki key.
 **Maan lo ek key ki do request ek saath:** key client banaye; DB atomic constraint, check then act, ek key ek hi baar process.
 **Asli naam:** unique constraint on idempotency key.
 
+**Ek aur raasta (round):** parchi aur DB dono hamare system me: main table me INITIATED aur outbox table me "PSP ko bhejna hai", ek hi transaction me. Server gira to naya server outbox dekh ke bhejega; dobara gaya to PSP ki idempotency key (payment id) do baar nahi kaatne degi.
+**Asli naam:** transactional outbox + outbox poller.
+
 ```mermaid
 flowchart TB
     S["Server"]:::card
@@ -430,6 +433,9 @@ der lega, wo nahi. Diwali jaisi sale pe 3-4 company line me.
 event / poll se), dobara PSP-2 pe = PSP failover, poochte + event =
 status poll + webhook, kata nikla to lautao = REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe,
 onboard pe SLA = uptime SLA + incident response (latency ka nahi), 3-4 company = backup PSP.
+
+**Ek aur raasta (round):** 3-4 baar poochha, PSP-1 chup, to use dead mark, agli request PSP-2 pe. User ko gola zyada der nahi ghumate: fail dikhao, "kata hoga to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me "do baar kata" likh ke Razorpay ko bolo pehla lautao.
+**Asli naam:** circuit breaker OPEN + fallback PSP, REFUND_PENDING + refund API, reconciliation.
 
 ```mermaid
 flowchart TB
