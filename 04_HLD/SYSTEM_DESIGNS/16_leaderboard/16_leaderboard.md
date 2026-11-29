@@ -45,7 +45,7 @@ world hi hoga, time zone UTC; "upar ke 5, neeche ke 5" sawaal nahi banta (board 
 
 FR       contest diya to rank dikhe; weekly, biweekly, mahine ka top.
 
-NFR      barabar score pe time, low latency, consistency, crash na ho.
+NFR      barabar score pe time, low latency, sabka score board pe dikhe (rank thodi der purani chalegi, asli contest ke baad), crash na ho.
 
 Dhaancha user -> CDN (static) -> LB -> kai server -> local cache -> Redis -> AWS RDS Postgres + replica.
          DB me user id, naam, score, contest id: row wala consistent data, isliye SQL / Postgres.
