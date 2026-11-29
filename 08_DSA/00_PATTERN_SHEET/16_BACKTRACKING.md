@@ -114,6 +114,12 @@ kram:  push 1 -> push 2 -> [1,2] record -> pop 2 -> [1] record
 ans = [1,2], [1], [2], []
 ```
 
+```
+OLD FORM jaisa hi hai: wahan "chhodo" ke liye doosri solve(i+1) call thi,
+yahan wahi kaam i++ karta hai (pop ke baad agla number = pichhla chhoda).
+Isliye loop me doosri solve nahi likhte. Dono se wahi 8 subset.
+```
+
 ```cpp
 // ALT FORM (start-loop), same output:
 void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp) {
