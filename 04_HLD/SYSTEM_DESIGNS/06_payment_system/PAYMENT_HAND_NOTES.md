@@ -158,7 +158,7 @@ Reel se (Stripe; Arpan: "tokenization credit card ka apna hota, Stripe ID rakhta
 
 **Maan lo PSP ka message raste me kho gaya, ya beech wala banda bhi der se pahuncha.** (BookMyShow 6c wala hi jawab)
 
-**Arpan:** PSP ko onboard karte hi bol do: "jaise hi paisa kaato, mujhe ek chhota sa event bhej do", jaise S3 file aane pe event bhejta hai. Event aaya matlab paisa kata, hum haath utha ke bol dete "mil gaya". Event raste me kho gaya to wo PSP ka HLD hai, wo dobara bhejega; tab tak beech wala banda poochhta rahe. Na hum andhe, na wo.
+**Arpan:** PSP ko onboard karte hi bol do: "jaise hi paisa kaato, mujhe ek chhota sa event bhej do", jaise S3 file aane pe event bhejta hai. Event aaya matlab paisa kata, hum haath utha ke bol dete "mil gaya". Event raste me kho gaya to wo PSP ka HLD hai, hamara nahi; hum uspe nahi tikte, beech wala banda poochhta rahe. Na hum andhe, na wo.
 
 *Technical me:* "paisa katte hi chhota event" = webhook (PSP callback, sign jaanch ke), "mil gaya" = ack (2xx), beech wala banda = status job backup ke liye.
 
