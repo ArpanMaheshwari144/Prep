@@ -810,6 +810,107 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
 
 ████████████████████████████████████████████████
 
+### ▸ CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)  = DIJKSTRA ka bhai, par heap ki jagah SAADI QUEUE {stops, node, dist}
+
+**SAWAAL** n shehar, flights {from, to, price} (ek taraf). src se dst sabse sasta kiraya, beech me ZYADA SE ZYADA k stop. Raasta nahi -> -1.
+
+- **e.g.** `n=4, flights 0->1(100), 1->2(100), 2->0(100), 1->3(600), 2->3(200), src=0, dst=3, k=1 -> 700`
+- **kyun:** 0->1->3 = 700 (beech me 1 stop). 0->1->2->3 = 400 sasta hai, par beech me 2 stop (1, 2) > k
+
+```
+        0
+   100 / ^ 100
+      v        1 -100-> 2
+      \       |
+   600 v      v 200
+        3 <---'
+```
+
+```
+queue {stops, node, dist}         dist[] = [0, INF, INF, INF]
+
+nikla {0, 0, 0}     stops 0 <= 1   0->1: 0+100 < INF   dist[1] = 100   daala {1, 1, 100}
+nikla {1, 1, 100}   stops 1 <= 1   1->2: 100+100 < INF dist[2] = 200   daala {2, 2, 200}
+                                   1->3: 100+600 < INF dist[3] = 700   daala {2, 3, 700}
+nikla {2, 2, 200}   stops 2 > 1  -> continue   (yahin se 2->3 = 400 banta, par 2 stop ho chuke)
+nikla {2, 3, 700}   stops 2 > 1  -> continue
+
+ans = dist[3] = 700
+```
+
+> [!IMPORTANT]
+> **PEHCHAAN / SAAR:** shart = STOPS ki had, sirf sasta nahi. Queue me har cheez stops +1 se aati, isliye queue apne aap stops ke kram me chalti (level = stops), heap ki zaroorat hi nahi. dist[] sirf faltu push rokta.
+
+### HEAP (dist se) lagaya to kyun toota (trace)
+
+```
+  n=4, 0->1(1), 0->2(5), 1->2(1), 2->3(1), src=0, dst=3, k=1  -> sahi jawab 6 (0->2->3)
+
+  heap {dist, node, stops} + Dijkstra jaisa stale skip:
+     {0,0,s0} -> daala {1,1,s1}, {5,2,s1}            dist[2] = 5
+     {1,1,s1} -> 1->2 = 2 < 5, dist[2] = 2, daala {2,2,s2}
+     {2,2,s2} -> stops 2 > 1, chhoda
+     {5,2,s1} -> 5 > dist[2] = 2, STALE samajh ke chhoda   <- yahi wala 0->2->3 deta tha
+     ans -1   (galat)
+
+  queue {stops, node, dist}:
+     {0,0,0} -> daala {1,1,1}, {1,2,5}
+     {1,1,1} -> 1->2 = 2 < 5, dist[2] = 2, daala {2,2,2}
+     {1,2,5} -> apni dist 5 se: 2->3 = 6, dist[3] = 6   <- queue ki apni dist, dist[2] nahi
+     {2,2,2} -> stops 2 > 1, chhoda
+     ans 6
+```
+
+> [!IMPORTANT]
+> **CHAABI:** queue me `{stops, {node, dist}}`; nikalte hi `if (stops > k) continue`; aage badhne ke liye QUEUE wali dist + edge (dist[node] nahi); `< dist[v]` ho to update + push `stops + 1`.
+
+**CODE**
+```cpp
+int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int k)
+{
+    vector<pair<int, int>> adj[n];
+    for (auto &it : flights)
+    {
+        adj[it[0]].push_back({it[1], it[2]});
+    }
+
+    queue<pair<int, pair<int, int>>> q;
+    q.push({0, {src, 0}}); // {stops, node, dist}
+    vector<int> dist(n, 1e9);
+    dist[src] = 0;
+    while (!q.empty())
+    {
+        auto &it = q.front();
+        int stops = it.first;
+        int node = it.second.first;
+        int distance = it.second.second;   // ★ queue wali dist (is raaste ki), dist[node] nahi
+        q.pop();
+
+        if (stops > k)                     // ★ k se zyada stop -> aage nahi
+        {
+            continue;
+        }
+
+        for (auto &it : adj[node])
+        {
+            int v = it.first;
+            int adjEdgeDistance = it.second;
+            if (distance + adjEdgeDistance < dist[v] && stops <= k)
+            {
+                dist[v] = distance + adjEdgeDistance;
+                q.push({stops + 1, {v, distance + adjEdgeDistance}});
+            }
+        }
+    }
+
+    return dist[dst] == 1e9 ? -1 : dist[dst];
+}
+```
+
+
+
+████████████████████████████████████████████████
+
 #### ── FAMILY: DSU / Union-Find (groups / same-set + edges ek-ek MERGE; BFS = pura traverse, DSU = incremental) ──
 
 ### ▸ DSU (Union-Find)  = parent[] + find + unite
