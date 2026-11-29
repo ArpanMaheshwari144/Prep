@@ -48,7 +48,7 @@ Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 or
 cancel / wapsi pe badhao = 2c, 6 · "kitne, kahan" = 4, 5 · kam ho to alert = 7 · NFR ginti me galti nahi = 1, 1c, 2, 3 ·
 dekhne me thoda purana, ghatana sahi = 5 · har badlaav ka hisaab = 3.
 
-**Faisla FR se:** yahan consistency availability se upar. Order ke waqt pakka na ho ki maal hai, to "abhi nahi" bolna
+**Faisla FR se:** Order ke waqt pakka na ho ki maal hai, to "abhi nahi" bolna
 behtar, galat "haan" bolne se. Par product page pe "sirf 3 bache" thoda purana chalega, asli jaanch Pay pe.
 
 **Round me (dhaancha, copy pe):** inventory ka matlab: jo maal godown me hai, wahi app me dikhe; order pe ek kam, return

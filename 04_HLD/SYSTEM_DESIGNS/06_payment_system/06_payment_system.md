@@ -66,6 +66,58 @@ Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~
         -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 9)
 ```
 
+**Round (FR se ant tak, Arpan ne khud bola):**
+
+**Scope (Arpan):** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte. Credit card scope se bahar. PSP se hamara lena-dena nahi, wo bank aur NPCI ke saath apna dekhta.
+
+**Numbers (Arpan):** 1 crore user, 50 lakh DAU. Likhai karodon me nahi.
+
+**FR / NFR (round me Arpan):**
+
+```
+FR      1  kisi ko bhi pay kar sako (wallet se wallet, bank se)
+        2  fail hua to paise wapas
+
+NFR     1  do baar na kate, iski poori koshish (idempotency key); phir bhi kat gaya to apne aap wapas
+           ("do baar kat hi nahi sakta" bolna zyada, kabhi error aa sakta)
+        2  balance hamesha sahi dikhe
+        3  kuch gire to dikkat na ho, sab rollback ho jaaye (do bank = saga)
+        4  consistency hamesha; availability me thodi dikkat chalegi
+        5  user ko gola zyada der nahi: PSP chup to fail dikhao, kata to wapas
+```
+
+**Dhaancha (tasveer):**
+
+```
+   +------------------+     +-----------------------------+     +-------------------------------+
+   | User (Arpan)     | --> | App server (kai)            | --> | DB: SQL                       |
+   | Pay dabaya       |     | idempotency key: request    |     | payment: INITIATED / PENDING /|
+   +------------------+     | pehle aa chuki to dobara    |     |   SUCCESS / FAILED + time     |
+                            | nahi                        |     | outbox: "PSP ko bhejna hai"   |
+                            +-----------------------------+     |   (dono ek transaction me)    |
+                                                                | ledger (audit)                |
+                                                                +-------------------------------+
+                                                                        |
+                                           chhotu outbox padh ke bhejta v
+   +-------------------------------+     +---------------------------------------------+
+   | Redis: balance                | <-- | PSP (Razorpay)                              |
+   | badla to pehle invalidate,    |     | webhook bheje, ya chhotu status poochhe     |
+   | phir DB se dobara bharo       |     | 3-4 baar chup = dead mark, agla PSP-2 pe    |
+   +-------------------------------+     +---------------------------------------------+
+   do bank = saga (kuch fail to peeche-peeche sab ulta)
+```
+
+**Round me Arpan:** FR: kisi ko bhi pay kar sako, wallet se wallet; fail hua to paise wapas. NFR: do baar na kate isliye idempotency key, par "kabhi nahi katega" bolna zyada, kuch bhi ho sakta, kata to wapas; balance hamesha sahi dikhe, kuch gire to dikkat na ho, sab rollback ho jaaye; availability me dikkat chalegi, consistency hamesha. Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
+
+*Technical me:* "server pe key" = idempotency key · "chhotu poochhta rahe" = status poll job · "PSP khud bheje" = webhook · "3-4 baar chup to dead mark" = circuit breaker, "agla PSP-2 pe" = fallback PSP · "pehle invalidate phir bharo" = cache-aside · cross-Q ke jawab = kadam 5 aur kadam 11 me "ek aur raasta".
+
+**API (Arpan):** "API design ka hissa nahi, simple hogi."
+
+```
+API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir SUCCESS / FAILED
+        GET  balance      -> khaata                          -> abhi ka balance (Redis, na mile to DB)
+```
+
 ---
 
 ## 1. HDFC hamari sunta hi nahi (beech ki centralized authority)
