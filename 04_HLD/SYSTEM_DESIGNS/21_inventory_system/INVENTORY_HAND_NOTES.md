@@ -27,18 +27,19 @@ order / Pay  -->  server  -->  DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), 
 **FR / NFR / Numbers (interview me pehle 2 minute):**
 ```
 FR      maal aaya to ginti badhao · order pe ghatao (jitna sach me hai) · cancel / wapsi pe badhao
-        · kabhi bhi "kitne, kahan" · kam ho to alert
-NFR     ginti me galti nahi (pakka na ho to "abhi nahi", galat "haan" nahi) · dekhne me thoda purana chalega,
-        ghatana ekdum sahi · har badlaav ka hisaab
+        (wapsi me condition dekh ke) · kabhi bhi "kitne, kahan" · out of stock dikhao · kam ho to alert
+NFR     ginti me galti nahi (pakka na ho to "abhi nahi", galat "haan" nahi) · dekhne me thoda purana chalega
+        (kitna purana, 1-2 second ya turant, discuss), ghatana ekdum sahi · har badlaav ka hisaab
+        · return policy (return ka kya hisaab)
 Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 order
         · sale ke din ek iPhone pe second me hazaaron "Pay", sab ek hi row pe
 ```
 
 **FR / NFR -> kadam:** maal aaya to badhao = 3 · order pe ghatao = 1, 1b, 2, 2b ·
-cancel / wapsi pe badhao = 2c, 6 · "kitne, kahan" = 4, 5 · kam ho to alert = 7 · NFR ginti me galti nahi = 1, 1c, 2, 3 ·
-dekhne me thoda purana, ghatana sahi = 5 · har badlaav ka hisaab = 3.
+cancel / wapsi pe badhao = 2c, 6 · "kitne, kahan" = 4, 5 · out of stock dikhao = 2b · kam ho to alert = 7 · NFR ginti me galti nahi = 1, 1c, 2, 3 ·
+dekhne me thoda purana, ghatana sahi = 5 · har badlaav ka hisaab = 3 · return policy = 6.
 
-**Round me Arpan (FR / NFR + dhaancha, copy pe):** Inventory ka main matlab: jo mere inventory me saamaan ho, wo mere app me dikhe. Kisi ne order kiya to ek kam, return kiya to ek zyada, par condition dekh ke. Saamaan becho, return lao, app me dikhao, out of stock dikhao; kabhi thoda late bhi dikh sakta, kitna late (1-2 second ya turant hatana) wo discuss kar lenge. NFR me return policy (return ka kya hisaab), kitna consistent, kaisi availability; inventory me main cheez consistency: ginti me galti na ho, ginti hamesha sahi. CAP wala kuch nahi lagana: inventory ka ek hi hub hai, apne paas nahi to peeche main warehouse / head office se poochhe, wahan bhi nahi to out of stock, jaise Amazon me hota. Stock hi khatam to availability bol ke koi matlab nahi.
+**Round me Arpan (dhaancha, copy pe):** CAP wala kuch nahi lagana: inventory ka ek hi hub hai, apne paas nahi to peeche main warehouse / head office se poochhe, wahan bhi nahi to out of stock, jaise Amazon me hota. Stock hi khatam to availability bol ke koi matlab nahi.
 
 **Dhaancha (copy pe):**
 

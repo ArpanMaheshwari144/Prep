@@ -37,23 +37,22 @@ order / Pay  -->  server  -->  DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), 
 
 ```
 FR      maal aaya to ginti badhao · order pe ghatao (jitna sach me hai) · cancel / wapsi pe badhao
-        · kabhi bhi "kitne, kahan" · kam ho to alert
-NFR     ginti me galti nahi (pakka na ho to "abhi nahi", galat "haan" nahi) · dekhne me thoda purana chalega,
-        ghatana ekdum sahi · har badlaav ka hisaab
+        (wapsi me condition dekh ke) · kabhi bhi "kitne, kahan" · out of stock dikhao · kam ho to alert
+NFR     ginti me galti nahi (pakka na ho to "abhi nahi", galat "haan" nahi) · dekhne me thoda purana chalega
+        (kitna purana, 1-2 second ya turant, discuss), ghatana ekdum sahi · har badlaav ka hisaab
+        · return policy (return ka kya hisaab)
 Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 order
         · sale ke din ek iPhone pe second me hazaaron "Pay", sab ek hi row pe
 ```
 
 **FR / NFR -> kadam:** maal aaya to badhao = 3 · order pe ghatao = 1, 1b, 2, 2b ·
-cancel / wapsi pe badhao = 2c, 6 · "kitne, kahan" = 4, 5 · kam ho to alert = 7 · NFR ginti me galti nahi = 1, 1c, 2, 3 ·
-dekhne me thoda purana, ghatana sahi = 5 · har badlaav ka hisaab = 3.
+cancel / wapsi pe badhao = 2c, 6 · "kitne, kahan" = 4, 5 · out of stock dikhao = 2b · kam ho to alert = 7 · NFR ginti me galti nahi = 1, 1c, 2, 3 ·
+dekhne me thoda purana, ghatana sahi = 5 · har badlaav ka hisaab = 3 · return policy = 6.
 
 **Faisla FR se:** Order ke waqt pakka na ho ki maal hai, to "abhi nahi" bolna
 behtar, galat "haan" bolne se. Par product page pe "sirf 3 bache" thoda purana chalega, asli jaanch Pay pe.
 
-**Round me (dhaancha, copy pe):** inventory ka matlab: jo maal godown me hai, wahi app me dikhe; order pe ek kam, return
-pe (condition dekh ke) ek zyada, out of stock dikhao, thoda late dikhna chalega (kitna, 1-2 second ya turant, discuss).
-NFR me return policy aur ginti hamesha sahi. CAP ka sawaal nahi: ek hi hub, apne paas nahi to main warehouse se poochho,
+**Round me (dhaancha, copy pe):** CAP ka sawaal nahi: ek hi hub, apne paas nahi to main warehouse se poochho,
 wahan bhi nahi to out of stock.
 
 ```

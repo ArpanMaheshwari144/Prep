@@ -38,14 +38,10 @@ Technical me: pehle sawaal = scope / requirement clarification, FR = score updat
 Arpan (FR pakka): Top 10 FR nahi ho sakta; LeetCode me top 10 / top 15 jaisa koi feature nahi, wo rank pe chalta, top 10 pe koi inaam nahi. Top 10 feature to top 11, top 100 bhi feature, iska matlab nahi. Feature = scoreboard: sab usi board pe dikhte, apni rank bhi usi me.
 Technical me: FR = score update + scoreboard (har user usi board me apni rank dekhe); "top kitne dikhane" sirf pehle sawaal (a), FR nahi.
 
-**FR / NFR ki doosri kahani + dhaancha (round me) (Arpan):**
+**Pehla sawaal + dhaancha (round me) (Arpan):**
 ```
 world hi hoga, time zone UTC; "upar ke 5, neeche ke 5" sawaal nahi banta (board sabka, kisi ek ki nazar
   se nahi).
-
-FR       contest diya to rank dikhe; weekly, biweekly, mahine ka top.
-
-NFR      barabar score pe time, low latency, sabka score board pe dikhe (rank thodi der purani chalegi, asli contest ke baad), crash na ho.
 
 Dhaancha user -> CDN (static) -> LB -> kai server -> local cache -> Redis -> AWS RDS Postgres + replica.
          DB me user id, naam, score, contest id: row wala consistent data, isliye SQL / Postgres.
@@ -66,6 +62,7 @@ FR      1  score update                                                     -> k
 NFR     1  score barabar to jisne pehle banaya wo upar (contest me: pehle khatam wala, phir milli second, phir naam)  -> kadam 2, 6b
         2  board / rank thodi der purana chalega; asli rank contest khatam hone ke baad   -> kadam 4, 6c, 6d
         3  ek match ka score ek hi baar jude (match id)                    -> kadam 3b
+        4  low latency, crash na ho
 Numbers 1 crore khiladi · har second lakhon match khatam -> likhai bahut · board dekhne wale usse bhi zyada
         -> har baar 1 crore sort / ginti nahi chal sakti
 API     (Arpan: "API ki aisi koi zaroori baat nahi")

@@ -36,15 +36,9 @@ Ravi ka TV  -->  AWS (login, list, pasand wali list, kaunsa dabba = steering)   
 Arpan: "Buffering nahi" NFR galat hai. User ka net bahut mandda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi. FR / NFR ki bhasha wahi jo neeche design me likhi, alag shabd ("tere liye" jaisa) nahi.
 Technical me: NFR = jaldi shuru (low start-up time) + adaptive bitrate (ABR), buffering zero ka vaada nahi.
 
-**Isi pe ek aur raasta (round me: FR / NFR, numbers, dhaancha):**
+**Isi pe ek aur raasta (round me: numbers, dhaancha):**
 ```
 Pehle scope saaf karo: recommendation chahiye ya nahi, kitna chahiye.
-
-FR       user ko video dikhe, wo video khole, play / pause kare, search kare.
-
-NFR      video net ke hisaab se ho; net achha chal raha to badhiya quality, achha nahi to theek-thaak quality.
-         "Video buffer na ho" koi requirement nahi: net band ya slow hua to buffer hoga hi, Netflix bhi buffer
-         karta; quality 144p tak gir jaaye to dekhne ka fayda nahi.
 
 Numbers  poori duniya me 1 billion user, 10-20 million roz (DAU).
 
@@ -80,9 +74,11 @@ API     GET  /titles             -> filmein + series ki list
 FR      1  video chalana (play)                                             -> kadam 1, 4, 7
         2  video beech me roko, kisi bhi device pe wahi se aage chale       -> kadam 5, 5b, 5c, 5d
         3  app kholte hi user ki pasand ke hisaab se videos ki list         -> kadam 6, 6b, 6c
+        4  search karo
 
 NFR     1  play dabate hi video jaldi shuru ho; net ke hisaab se quality ghate-badhe
-           (net bahut kamzor ho ya quality badle to thodi buffering hogi hi) -> kadam 1, 2, 4b, 7
+           (net bahut kamzor ho ya quality badle to thodi buffering hogi hi;
+           "buffer na ho" jhootha vaada; 144p tak gire to dekhne ka fayda nahi) -> kadam 1, 2, 4b, 7
         2  purane TV pe bhi chale                                       -> kadam 7, P3
         3  pasand wali list jaldi khule (thodi purani chalegi)              -> kadam 6, 6b
         4  data pahunchane ka kharcha kam                                   -> kadam 1, 3

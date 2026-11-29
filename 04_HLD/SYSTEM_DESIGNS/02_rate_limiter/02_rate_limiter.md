@@ -56,7 +56,7 @@ FR      1  had me hai to jaane do, paar to 429, thodi der baad dobara       -> k
 
 NFR     1  ginti consistent rahe, request kisi bhi server pe jaaye          -> kadam 2, 4
         2  hamesha available: limiter / Redis gira to site na gire, failover -> kadam 6
-        3  VPN se region badle to bhi had ek hi rahe                        -> kadam 10
+        3  VPN se region badle to bhi had ek hi rahe, uske home region pe bhejo -> kadam 10
 
 Numbers nahi: yahan koi faisla nahi badalte.
 ```

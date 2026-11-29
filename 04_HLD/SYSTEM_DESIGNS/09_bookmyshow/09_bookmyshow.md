@@ -35,8 +35,39 @@ User --> line (virtual queue, token: capacity jitne andar) --> LB --> kai counte
  6g  "refund shuru" ko "ho gaya" likha           ->  pakke event pe hi REFUNDED, stuck refund job
 ```
 
+**Dhaancha (tasveer):**
+
+```
+   +-----------------+     +--------------------------+     +------+     +---------------------+
+   | User            | --> | Line (virtual queue)     | --> |  LB  | --> | Kai counter         |
+   | seat book karna |     | token: jitni jagah utne  |     +------+     | (app server)        |
+   +-----------------+     | andar                    |                  +---------------------+
+                           +--------------------------+                     |            |
+                                                              seat map dekhna|            | seat chuni (WHERE FREE)
+                                                                             v            v
+                                                   +-------------------+   +-----------------------------+
+                                                   | Read replica      |   | DB                          |
+                                                   | (dekhne wale      |   | parchi = hold, 5 min        |
+                                                   |  bahut)           |   | Pay dabaya: PAYMENT_PENDING |
+                                                   +-------------------+   +-----------------------------+
+                                                                                          |
+                                                                                          v
+                                                                     +------------------------------------+
+                                                                     | PSP (Razorpay)                     |
+                                                                     | ghadi ~1 min, chhotu poochhe +     |
+                                                                     | webhook                            |
+                                                                     +------------------------------------+
+                                                                          |                         |
+                                                                   SUCCESS|                         | der se kata / fail
+                                                                          v                         v
+                                                      +------------------------------+   +---------------------------+
+                                                      | DB: SUCCESS + outbox         |   | REFUND_PENDING            |
+                                                      | (ek saath) -> Ticket service |   | raat ki job -> REFUNDED   |
+                                                      +------------------------------+   +---------------------------+
+```
+
 **FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
-Arpan: Log aa rahe hain, paise dekar ja rahe hain, matlab seat book honi chahiye. Ek seat do aadmi ko nahi milni chahiye. Payment consistent hona chahiye. Logon ko zyada intezaar na karna pade. FR me wo jo BookMyShow karta hai: seat book karna, pay karna, ek seat do ko nahi. NFR wo jo hum engineer ki tarah dekhte: Redis, replica, kai server, load balancer, kuch atke nahi; koi line me aaya aur bahut der khada raha, uski parchi khatam ho gayi aur bina pay kiye chala gaya, 8 minute khade rehne ka fayda hi nahi hua, aisa na ho. Paisa lautana PSP ka kaam hai; hamara kaam bas refund maangna aur DB me hisaab rakhna (REFUND_PENDING, pakka jawab pe REFUNDED).
+Arpan: FR me wo jo BookMyShow karta hai: seat book karna, pay karna, ek seat do ko nahi. NFR wo jo hum engineer ki tarah dekhte: Redis, replica, kai server, load balancer, kuch atke nahi; koi line me aaya aur bahut der khada raha, uski parchi khatam ho gayi aur bina pay kiye chala gaya, 8 minute khade rehne ka fayda hi nahi hua, aisa na ho. Paisa lautana PSP ka kaam hai; hamara kaam bas refund maangna aur DB me hisaab rakhna (REFUND_PENDING, pakka jawab pe REFUNDED).
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 

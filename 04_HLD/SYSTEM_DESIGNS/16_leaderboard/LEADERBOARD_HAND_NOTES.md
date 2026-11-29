@@ -40,18 +40,13 @@ Rank milli second, score kuch second, Redis gira: inka yahan matlab nahi; asli r
 
 *Technical me:* FR = score update + scoreboard (har user usi board me apni rank dekhe); "top kitne dikhane" sirf pehle sawaal (a), FR nahi.
 
-**FR / NFR ki doosri kahani + dhaancha (round me) (Arpan):**
+**Pehla sawaal + dhaancha (round me) (Arpan):**
 ```
 Pehla sawaal: world stage ya India?
 Koi India nahi bolega, world hi hoga, to time zone UTC.
 "Arpan ke upar ke 5, neeche ke 5" sawaal nahi banta; hum Arpan ya kisi ek ki nazar se nahi dekh rahe,
   LeetCode bhi aise nahi dekhta, board sabke score se banta, sab upar dekhte, apna bhi usi me aa jaata,
   design bhi us hisaab se nahi banta.
-
-FR       contest aaya, Arpan ne contest diya, uski rank dikhani; weekly, biweekly contest, aur mahine / hafte me
-         top pe kaun.
-
-NFR      score barabar to time se, low latency, sabka score board pe dikhe (rank thodi der purani chalegi, asli contest ke baad), crash na ho.
 
 Dhaancha User app pe aaya, contest diya, LB, phir bahut saare server.
          Duniya bhar ka hai to paas me CDN (HTML / static file paas se).
@@ -108,6 +103,7 @@ FR      1  score update                                                     -> k
 NFR     1  score barabar to jisne pehle banaya wo upar (contest me: pehle khatam wala, phir milli second, phir naam)  -> kadam 2, 6b
         2  board / rank thodi der purana chalega; asli rank contest khatam hone ke baad   -> kadam 4, 6c, 6d
         3  ek match ka score ek hi baar jude (match id)                    -> kadam 3b
+        4  low latency, crash na ho
 Numbers 1 crore khiladi · har second lakhon match khatam -> likhai bahut · board dekhne wale usse bhi zyada
         -> har baar 1 crore sort / ginti nahi chal sakti
 API     (Arpan: "API ki aisi koi zaroori baat nahi")

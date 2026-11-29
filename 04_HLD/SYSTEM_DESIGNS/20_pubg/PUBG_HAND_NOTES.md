@@ -45,7 +45,8 @@ FR      1  "Start" dabao to 100 logon ke match me jodo, 4-4 (ya 2-3) ke squad   
         3  goli lagi ya nahi; sar pe lagi to headshot, kahin bhi lagi to dead   -> kadam 3
         4  match khatam: kills + aakhir tak bachi team (winner) save             -> kadam 5
 
-NFR     1  ping kam (India wala India ke server pe)                             -> kadam 1
+NFR     1  ping kam (India wala India ke server pe, China wala China ke,        -> kadam 1
+           Australia wala Australia ke)
         2  button dabate hi player chale, kichad jaisa na lage                  -> kadam 2b
         3  hacker na jeete                                                      -> kadam 3, 4
            (pehle interviewer se poochho: hacker ka case chahiye? chahiye to beech match me kya karna)
@@ -60,16 +61,9 @@ Numbers raat 9 baje lakhon log · ek match 100 log, 8 km x 8 km
 Trade-off: door ki khabar nahi aati (par door ka dikhna hi nahi chahiye) · server har goli check karta
 (server pe kaam zyada, par hacker ki nahi chalti) · match ka hisaab thodi der se dikhta (DB bachane ke liye).
 
-**Isi pe ek aur raasta (round me: FR / NFR, numbers, dhaancha):**
+**Isi pe ek aur raasta (round me: numbers, dhaancha):**
 ```
-FR       sabse pehle 4-4 ka squad bane aur log pelam pel khelein; India ke log India ke server pe, China ke China
-         pe, Australia ke Australia pe.
-         "Start" dabate hi match chale.
-         Gaadi me baithe to gaadi ki awaaz, goli chali to goli ki, par aas-paas ki.
-         Maine opponent ko goli maari to wo mare; headshot maara to dikhe "you killed this enemy by headshot".
-
-NFR      ping kam; guddi chala rahe to guddi chalta dikhe, gaadi chala rahe to gaadi; lag kam.
-         "Server ye kare, wo kare" NFR me nahi bol sakte, wo peeche ka scene hai.
+NFR nahi "Server ye kare, wo kare" NFR me nahi bol sakte, wo peeche ka scene hai.
          "Phone kam MB / GB me chale" bhi nahi, phone ki jitni memory utni wo lega hi.
 
 Numbers  kul 1 crore user, roz ~5 million khelte (5 million sweet spot; roz 1 crore bahut zyada).

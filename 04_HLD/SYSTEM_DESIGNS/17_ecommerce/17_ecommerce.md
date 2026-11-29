@@ -43,16 +43,9 @@ Ravi  -->  LB  -->  normal dukaan (aata, daal)          sale ki alag dukaan (ghe
 Arpan: E-commerce ka matlab: stock dekho aur screen pe dikhao, phir cart me daalo, pay karo, order pakka. Stock pehle aana chahiye. "Ek order me kai cheez, ek khatam to baaki bhejo" FR me nahi, usse design nahi badalta (Hello Interview: FR / NFR me wahi jo design me farak laaye); sale wale se badalta hai. Sale me 500 hai to 500 ko hi (Apple store wali kahani, apni banayi isliye aaj bhi yaad).
 Technical me: FR = browse / stock -> cart -> checkout -> order; NFR = consistency (oversell nahi), alag sale service, payment latka na rahe.
 
-**Isi pe ek aur raasta (round me FR / NFR):**
+**Isi pe ek aur raasta (round me scope + dhaancha):**
 ```
-E-com me sabse badiya kaam: stock dekho, cart me daalo (add karo), pay karo; aur kabhi sale aaye to sale
-  ki bheed sambhaalni padegi.
-Main kaam do-teen: cart me kaise daalenge aur order kaise hoga.
-DB me stock hai to app pe dikhao, warna mat dikhao, kahan se doge.
-
-NFR      do log ek hi cart na dekhein, Arpan aur Ravi ka cart alag-alag ho, har user ka apna; aur ek hi stock
-         bacha ho to do log use na le paayein.
-         Asli dhyaan inventory aur shelf pe.
+Scope    Asli dhyaan inventory aur shelf pe.
          Har shehar ka alag system: Lucknow, Bangalore, Mumbai, Pune, Goa, Delhi; Lucknow wale Lucknow se lenge,
          Delhi wale Delhi se.
          Ye Amazon nahi, Blinkit wala dark store jaisa, usi din delivery; bas Blinkit sab bechta (iPhone bhi),
@@ -85,6 +78,7 @@ NFR     1  ek dabba do logon ko kabhi nahi; sale me 500 maal to 500 ko hi, baaki
            (consistency)                                                    -> kadam 1, 2, 4, 5, 7, 7b
         2  sale ki bheed se normal orders na atkein                         -> kadam 3
         3  paisa kata to maal ya refund, net / PSP chup ho to bhi order latka na rahe  -> kadam 8, 8b-8e
+        4  har user ka cart apna (Arpan aur Ravi ka alag), do log ek cart na dekhein
 Numbers Diwali 8 baje: 50 hazaar log, ghee sirf 500 · zyadatar log dekhne / cart me daalne aate, pay kam
 ```
 

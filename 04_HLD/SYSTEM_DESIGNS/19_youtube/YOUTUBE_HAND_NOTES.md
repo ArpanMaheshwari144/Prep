@@ -37,11 +37,11 @@ FR      1  video upload (badi file, 2-40 GB)                                  ->
         4  har video ka view count                                              -> kadam 3
         5  subscribe kiya to nayi video ki khabar (MrBeast)                      -> kadam 7
         6  reels / shorts: swipe karte hi agli chale                            -> kadam 8
-        7  roko, wahi se chalao                                                 -> Netflix kadam 5 (yaad account pe)
+        7  roko, wahi se chalao, kisi bhi device pe (TV se laptop, account pe sync)  -> Netflix kadam 5 (yaad account pe)
         8  search + recommendation (pasand ka music / video): recommendation ki algorithm / ML design ka
            hissa nahi; pattern kaise banta = kadam 8 Maan lo; search maange to Elasticsearch            -> kadam 8
 
-NFR     1  upload kabhi app ko na roke (badi file app server se na guzre)       -> kadam 1
+NFR     1  upload net ke hisaab se jaldi, kabhi app ko na roke (badi file app server se na guzre)  -> kadam 1
         2  video jaldi live (pehle chhoti quality)                              -> kadam 2
         3  viral pe bhi ginti DB na giraye (count thoda der se chalega)         -> kadam 3
         4  nakli / bot ke view ginti me na aayein                               -> kadam 4
@@ -58,17 +58,12 @@ Numbers lakhon video roz, ek video 2-40 GB -> app server se nahi guzar sakti
 Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah sasti par laane me der
 (isliye trend pe wapas garam) · pehle chhoti quality (4K wale ko thoda intezaar) · reels pehle se zyada laaye to data / battery, kam laaye to spinner.
 
-**Isi pe ek aur raasta (round me: FR / NFR, numbers, dhaancha):**
+**Isi pe ek aur raasta (round me: scope, numbers, dhaancha):**
 ```
 YouTube Google ka hai, wo AWS ka S3 nahi chalata; apna storage box (S3 / Google Cloud Storage jaisa).
 YouTube ka zyada hissa Netflix jaisa, bas isme video upload ka system alag.
 
-FR       user video dekhta, post karta, chalata, rokta, aur wahi se dobara chalata laptop aur phone pe; TV pe
-         kuch dekh ke aaya to laptop pe wahi se, kyunki account wahi hai (Netflix jaisa sync).
-         Download scope se bahar.
-
-NFR      video upload net ke hisaab se jaldi; koi apne hi bot se 10,000-20,000 view na badha le;
-         purani videos kahan rakhein.
+Scope    Download scope se bahar.
 
 Numbers  YouTube global hai (Russia, China chhod ke), maan lo 1 se 10 crore user, roz ~5 crore (50 million).
 
