@@ -1,7 +1,7 @@
 # Payment system: dukaan pe pay ki kahani
 
 Arpan dukaan pe khade ho ke app se 500 pay karta hai. Uska paisa HDFC me, dukaan wale ka ICICI me, aur hamara app na
-HDFC ka, na ICICI ka. Kaam: paisa do baar na kate, beech me gayab na dikhe, aur kuch bhi gire to hisaab mile. (Wallet
+HDFC ka, na ICICI ka. Kaam: paisa do baar na kate (poori koshish, kata to wapas), beech me gayab na dikhe, aur kuch bhi gire to hisaab mile. (Wallet
 ke andar ka hisaab, ek transaction aur ledger, banking wali kahani se aaya.)
 
 Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (interview me yahi shabd) -> tasveer
