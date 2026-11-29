@@ -43,8 +43,6 @@ saath me: Redis gira -> dono khule (OTP + feed), gateway apni kachchi ginti se 5
 
 **FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
 
-**Arpan:** Ye FR / NFR dikkat ki chain se nikla.
-
 *Technical me:* "had paar to 429, baad me try" = 429 Too Many Requests + Retry-After, "alag server pe gayi to bhi ek ginti" = central counter (Redis), "consistent" = atomic ginti (Lua), "wahi gira to poora down nahi" = availability (fail-open + local fallback), "office ke IP se 500" = per-user had (IP nahi), "VPN se region badle to ghar region" = home region.
 
 **FR / NFR / Numbers (interview me pehle 2 minute, main file se):**

@@ -11,7 +11,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-User --> line (virtual queue, token: capacity jitne andar) --> LB --> kai counter (app server)
+User --> LB --> kai counter (app server)
                                                                    |
    seat map dekhna:     padhne wali copy se (read replica), dekhne wale bahut, likhne wale kam
    seat chuni:          dekhna + rokna ek query (WHERE FREE), parchi = hold, 5 min umar
@@ -387,7 +387,7 @@ kitni der me khabar + theek karenge. Ye unke haath me hai, isliye likh ke dete h
 
 Pehla payment DB me FAILED likh do (booking nahi, wo HELD rehti). Peeche hum khud Razorpay se poochte rahenge, aur uska event bhi aayega (paisa katte hi,
 jaise S3 bhejta), hum "mil gaya" bol dete. Baad me pata chala paisa kata tha, to Razorpay ko bolo "is user ka paisa
-lautao"; wo bank se poochh ke kata tha to wapas karega. Bank se poochhne ka haq Razorpay ka hai, BookMyShow ka nahi;
+lautao"; kata tha to wo wapas karega; pakka jawab aaye tab REFUNDED. Bank se poochhne ka haq Razorpay ka hai, BookMyShow ka nahi;
 paisa Razorpay ne kaata, lautayega bhi wahi. Badi film pe 3-4 company (Razorpay jaisi doosri service) line me.
 
 Aur neeche (UPI app ka apna gola, user back daba de to): GPay se pay kar raha hoon. GPay ka gola hamare server pe nahi, to 1 minute ho ya 10

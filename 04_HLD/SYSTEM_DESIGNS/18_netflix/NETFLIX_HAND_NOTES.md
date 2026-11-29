@@ -71,7 +71,7 @@ DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shay
    +------------------------------+
 ```
 
-*Technical me:* FR = browse, play / pause, search · NFR = adaptive bitrate (ABR), buffering zero ka vaada nahi · dhaancha = app ka raasta LB -> app servers -> local cache -> Redis; video ka raasta alag: TV seedha CDN (Open Connect dabba) se, uske peeche S3 · Postgres (RDS) = user, list, dekhne ka itihaas (dekhne ki likhai bahut ho to kadam 5c: pehle cache, DB me batch) · Neo4j = graph DB (kaun kis jaisa dekhta).
+*Technical me:* NFR 1 = adaptive bitrate (ABR), buffering zero ka vaada nahi · dhaancha = app ka raasta LB -> app servers -> local cache -> Redis; video ka raasta alag: TV seedha CDN (Open Connect dabba) se, uske peeche S3 · Postgres (RDS) = user, list, dekhne ka itihaas (dekhne ki likhai bahut ho to kadam 5c: pehle cache, DB me batch) · Neo4j = graph DB (kaun kis jaisa dekhta).
 
 **API (round me):**
 
@@ -96,7 +96,7 @@ FR      1  video chalana (play)                                             -> k
 NFR     1  play dabate hi video jaldi shuru ho; net ke hisaab se quality ghate-badhe
            (net bahut kamzor ho ya quality badle to thodi buffering hogi hi;
            "buffer na ho" jhootha vaada; 144p tak gire to dekhne ka fayda nahi) -> kadam 1, 2, 4b, 7
-        2  purane TV pe bhi chale                                       -> kadam 7, P3
+        2  purane TV pe bhi chale                                           -> kadam 7, P3
         3  pasand wali list jaldi khule (thodi purani chalegi)              -> kadam 6, 6b
         4  data pahunchane ka kharcha kam                                   -> kadam 1, 3
 Numbers India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabko video nahi bhej sakte

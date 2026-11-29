@@ -6,7 +6,7 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-User --> line (virtual queue, token: capacity jitne andar) --> LB --> kai counter (app server)
+User --> LB --> kai counter (app server)
                                                                    |
    seat map dekhna:     padhne wali copy se (read replica), dekhne wale bahut, likhne wale kam
    seat chuni:          dekhna + rokna ek query (WHERE FREE), parchi = hold, 5 min umar
@@ -286,7 +286,7 @@ Pehla payment DB me FAILED likh do (booking nahi, wo HELD rehti).
 
 Peeche hum khud Razorpay se poochte rahenge, aur uska event bhi aayega: paisa katte hi chhota sa event, jaise S3 file aane pe bhejta, aur hum haath utha ke "mil gaya" bol dete.
 
-Baad me pata chala paisa kata tha, to Razorpay ko bolo "is user ka paisa lautao". Wo bank se poochh ke kata tha to wapas karega, nahi kata to kuch nahi.
+Baad me pata chala paisa kata tha, to Razorpay ko bolo "is user ka paisa lautao". Kata tha to wo wapas karega, nahi kata to kuch nahi; pakka jawab aaye tab REFUNDED.
 
 Bank se poochhne ka haq Razorpay ka hai, BookMyShow ka nahi; bank hamare server ko jawab hi nahi dega. Paisa Razorpay ne kaata, to lautayega bhi wahi; hum apni taraf DB me likh ke rakhte hain.
 

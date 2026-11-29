@@ -49,8 +49,8 @@ FR      1  "Start" dabao to 100 logon ke match me jodo, 4-4 (ya 2-3) ke squad   
         3  goli lagi ya nahi; sar pe lagi to headshot, kahin bhi lagi to dead   -> kadam 3
         4  match khatam: kills + aakhir tak bachi team (winner) save             -> kadam 5
 
-NFR     1  ping kam (India wala India ke server pe, China wala China ke,        -> kadam 1
-           Australia wala Australia ke)
+NFR     1  ping kam (India wala India ke server pe, China wala China ke,
+           Australia wala Australia ke)                                    -> kadam 1
         2  button dabate hi player chale, kichad jaisa na lage                  -> kadam 2b
         3  hacker na jeete                                                      -> kadam 3, 4
            (pehle interviewer se poochho: hacker ka case chahiye? chahiye to beech match me kya karna)

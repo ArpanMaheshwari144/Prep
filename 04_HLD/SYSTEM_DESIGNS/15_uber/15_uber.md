@@ -60,7 +60,7 @@ Numbers 5 lakh driver, har 4 sec jagah -> ~1.25 lakh likhai / sec · booking sha
         ~50 million user · peak (concert) 50-60 hazaar ek saath, normal din me bheed badi baat nahi
         ("driver tez aaye" na FR na NFR: traffic hamare haath me nahi)
 API     GET  aas-paas ke driver  -> app khulte hi naksha pe    (FR driver ki jagah, paas ka khaali)
-                       POST book                -> kahan jaana, kiraya dikhe  (FR ek driver ek sawari, kiraya pehle)
+                       POST book                -> kahan jaana, kiraya dikhe  (NFR ek driver do jagah nahi, FR kiraya pehle)
                        POST pay                 -> trip khatam pe paisa       (FR trip khatam pe pay)
         driver ki jagah = phone ka har 4 sec wala bhejna, pehle se design me (kadam 1)
 ```
@@ -70,7 +70,7 @@ API     GET  aas-paas ke driver  -> app khulte hi naksha pe    (FR driver ki jag
 **Asli naam:** client -> kai app server (LB) -> DB + read replica; CDN / S3 nahi.
 
 **FR / NFR -> kadam:** driver ki jagah = 1, 2, 2b, 8, 14, 16 · paas ka khaali driver =
-3, 4, 4b, 6c, 9 · ek driver ek sawari = 5, 7 · Raju live = 10, 11, 16b-16d · kiraya pehle = 12 · trip khatam pe pay = 13 ·
+3, 4, 4b, 6c, 9 · Raju live = 10, 11, 16b-16d · kiraya pehle = 12 · trip khatam pe pay = 13 ·
 bheed me kiraya = 6 · sabki milake doori kam = 15, 15b · der se ruka peeche na rahe = 15c, 15d · NFR turant mile = 3, 4, 7b ·
 ek driver do jagah nahi = 5, 7 · ride ke beech driver gaya = 14, 16d.
 

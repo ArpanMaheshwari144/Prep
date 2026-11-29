@@ -143,7 +143,7 @@ API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir 
 
 **Arpan:** Pakka jawab ke teen raaste: PSP ka event, beech ka banda atki parchi pe PSP se poochhe, aur raat ko PSP ki file aur apne register ki file milao. Atka ya ulta mila to dobara bhejo ya paisa wapas.
 
-*Technical me:* webhook + status poll + raat ka milaan (settlement file vs payment table, nightly reconciliation).
+*Technical me:* webhook + status poll + raat ka milaan (PSP ka record vs payment table, nightly reconciliation).
 
 **Maan lo PSP ka message raste me kho gaya, ya beech wala banda bhi der se pahuncha.** (BookMyShow 6c wala hi jawab)
 
