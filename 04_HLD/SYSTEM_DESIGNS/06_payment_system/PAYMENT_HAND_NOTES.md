@@ -6,12 +6,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **11 kadam asal me 3 baatein (bolte waqt yahi teen):**
 ```
-1  user ka paisa PSP se aaye      kadam 1, 2, 3, 3b, 4, 5, 5b, 11, 11b
+1  user ka paisa PSP se aaye      kadam 1, 2, 3, 3b, 4, 4b, 5, 6, 6b
    pehle DB me likho (INITIATED + outbox) -> PSP ko bhejo (payment id = key) -> webhook / chhotu poochhe
    -> PSP chup 4-5 baar to doosra PSP -> kata to DB me likh ke refund. PSP black box, iske aage kuch nahi.
-2  wallet se dukaan ke bank me     kadam 6, 7, 8
+2  wallet se dukaan ke bank me     kadam 7, 8, 9
    beech me hold (paisa gayab na dikhe) -> fail to saga (sab ulta) -> 2PC nahi (dheema dost rokta).
-3  bheed                           kadam 9, 10
+3  bheed                           kadam 10, 11
    register ke tukde (shard) -> do tukdon ke beech bhi saga.
 ```
 
@@ -27,16 +27,16 @@ Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP
  2   PSP 30 sec chup, FAILED ya SUCCESS?        ->  apne paas parchi, INITIATED (payment status)
  3   PSP batana bhool gaya                      ->  beech me banda poochhta rahe (status job)
  3b  PSP ka message raste me kho gaya           ->  event + "mil gaya" (webhook + ack)
- 4   PSP-1 poora band                           ->  PSP-2 pe bhejo (fallback PSP)
- 5   INITIATED likha, call bhejte server gira   ->  pehle register, phir bhejo; dobara bheja to payment id (idempotency)
- 5b  net atka, Pay do baar dabaya               ->  phone ki key, wahi parchi lautao (client idempotency key)
- 6   wallet se kata, ICICI ne FAILED bola       ->  sab ulta, paise wapas (saga)
- 7   2 minute 500 na yahan na wahan             ->  ledger me likho, paise yahan hain (hold)
- 8   "sab taiyaar ho?" poochh ke kaato          ->  slow dost se mera paper chhoota (2PC nahi)
- 9   Diwali 3,000 / sec, ek register            ->  register ke tukde (shard)
-10   wallet tukda 1 me, dukaan tukda 3 me       ->  ladka diary le ke jaaye (saga do shard ke beech)
-11   PSP-1 chup, mara ya dheema pata nahi       ->  "process ho raha"; down pakka pata ho tabhi PSP-2
-11b  PSP-2 pe bheja to do baar katega?          ->  30-55 sec phir FAILED + PSP-2; PSP-1 pe bhi kata to wo lautaye
+ 4   INITIATED likha, call bhejte server gira   ->  pehle register, phir bhejo; dobara bheja to payment id (idempotency)
+ 4b  net atka, Pay do baar dabaya               ->  phone ki key, wahi parchi lautao (client idempotency key)
+ 5   PSP-1 poora band                           ->  PSP-2 pe bhejo (fallback PSP)
+ 6   PSP-1 chup, mara ya dheema pata nahi       ->  "process ho raha"; down pakka pata ho tabhi PSP-2
+ 6b  PSP-2 pe bheja to do baar katega?          ->  30-55 sec phir FAILED + PSP-2; PSP-1 pe bhi kata to wo lautaye
+ 7   wallet se kata, ICICI ne FAILED bola       ->  sab ulta, paise wapas (saga)
+ 8   2 minute 500 na yahan na wahan             ->  ledger me likho, paise yahan hain (hold)
+ 9   "sab taiyaar ho?" poochh ke kaato          ->  slow dost se mera paper chhoota (2PC nahi)
+10   Diwali 3,000 / sec, ek register            ->  register ke tukde (shard)
+11   wallet tukda 1 me, dukaan tukda 3 me       ->  ladka diary le ke jaaye (saga do shard ke beech)
 ```
 
 **FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
@@ -45,30 +45,30 @@ Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP
 
 **Arpan (do baar katna):** Do baar katta hai bhai, GPay, PhonePe, Paytm sab pe hota. PSP / Razorpay ke chakkar me: wahan se jawab na aaye, doosre PSP pe bhej diya, paise kat gaye; ye hum rok nahi sakte. Kabhi user ka net, kabhi Razorpay ka, kabhi bank ka. Isliye "do baar nahi katega" bolna zyada ho jaayega, interview me cross-Q ban jaayega; bolo hi mat.
 
-*Technical me:* ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam ka ulta kadam), 2PC nahi (kadam 8). Double debit = idempotency se kam, par zero ka vaada nahi; reconciliation + auto refund.
+*Technical me:* ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam ka ulta kadam), 2PC nahi (kadam 9). Double debit = idempotency se kam, par zero ka vaada nahi; reconciliation + auto refund.
 
 **FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```
-FR      1  kisi ko bhi pay (dukaan ko, wallet se wallet, bank se)          -> kadam 1, 2, 3, 4, 10
-        2  dukaan ka paisa wallet se uske bank me                          -> kadam 6, 7
-        3  fail ho to paisa wapas                                          -> kadam 6, 11b
-        4  wallet top-up                                                   -> kadam 11
+FR      1  kisi ko bhi pay (dukaan ko, wallet se wallet, bank se)          -> kadam 1, 2, 3, 5, 11
+        2  dukaan ka paisa wallet se uske bank me                          -> kadam 7, 8
+        3  fail ho to paisa wapas                                          -> kadam 6b, 7
+        4  wallet top-up                                                   -> kadam 6
         5  FR me poochho: dono khaate ek jagah (ek bank / ek register) ya alag?
            Ek jagah = seedha ek transaction. Alag jagah (do bank, do tukde) = saga.
-           Hamara design = alag, isliye saga. FR badle to jawab badle.     -> kadam 6, 8, 10
+           Hamara design = alag, isliye saga. FR badle to jawab badle.     -> kadam 7, 9, 11
         (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
 
 NFR     1  do baar na kate, iski poori koshish (idempotency key); phir bhi kat gaya to apne aap wapas
-           (raat ka milaan + refund). "Do baar kat hi nahi sakta" bolna zyada   -> kadam 5, 5b, 11b
-        2  paisa kabhi gayab na dikhe, balance hamesha sahi dikhe          -> kadam 7
-        3  kuch gire to payment atka na rahe, sab rollback (do bank = saga) -> kadam 3, 3b, 4, 5, 6, 11
-        4  har paisa trace ho                                              -> kadam 2, 7
+           (raat ka milaan + refund). "Do baar kat hi nahi sakta" bolna zyada   -> kadam 4, 4b, 6b
+        2  paisa kabhi gayab na dikhe, balance hamesha sahi dikhe          -> kadam 8
+        3  kuch gire to payment atka na rahe, sab rollback (do bank = saga) -> kadam 3, 3b, 4, 5, 6, 7
+        4  har paisa trace ho                                              -> kadam 2, 8
         5  consistency hamesha, availability me thodi dikkat chalegi; paisa ek hi jagah se kate
            (banking kadam 21 jaisa: do branch ne alag-alag de diya to balance -1000);
-           dheema chalega, galat hisaab nahi                                -> kadam 7, 9, 10
-        6  user ko gola zyada der nahi: PSP chup to fail dikhao, kata to wapas   -> kadam 11, 11b
+           dheema chalega, galat hisaab nahi                                -> kadam 8, 10, 11
+        6  user ko gola zyada der nahi: PSP chup to fail dikhao, kata to wapas   -> kadam 6, 6b
 Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~3,000 / sec
-        -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 9)
+        -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 10)
 ```
 
 **Round (FR se ant tak, Arpan ne khud bola):**
@@ -100,7 +100,7 @@ Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~
 
 **Round me Arpan:** Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
 
-*Technical me:* "server pe key" = idempotency key · "chhotu poochhta rahe" = status poll job · "PSP khud bheje" = webhook · "3-4 baar chup to dead mark" = circuit breaker, "agla PSP-2 pe" = fallback PSP · "pehle invalidate phir bharo" = cache-aside · cross-Q ke jawab = kadam 5 aur kadam 11 me "ek aur raasta".
+*Technical me:* "server pe key" = idempotency key · "chhotu poochhta rahe" = status poll job · "PSP khud bheje" = webhook · "3-4 baar chup to dead mark" = circuit breaker, "agla PSP-2 pe" = fallback PSP · "pehle invalidate phir bharo" = cache-aside · cross-Q ke jawab = kadam 4 aur kadam 6 me "ek aur raasta".
 
 **API (Arpan):** "API design ka hissa nahi, simple hogi."
 
@@ -153,31 +153,11 @@ API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir 
 
 ---
 
-**4. Aaj PSP-1 poora band, uski har call fail. Dukaan pe log pay kar rahe aur sabka payment ruk raha.**
-
-**Arpan:** PSP-1 band ho gaya to unka payment alag PSP-2 pe bhej do. Hamare paas fallback tareeka hoga na koi, unhe intezaar kyun karwana. Aur maan lo PSP-1 band hai lekin kuch log apna status jaanna chah rahe, to unhe thodi der rok do: "bhai abhi thoda down hai, aate-jaate hum tumhe bata denge."
-
-*Technical me:* "PSP-2 pe bhej do, fallback tareeka" = fallback PSP, "status wale ko thodi der rok do" = PSP-1 pe atke payment wahin PENDING, PSP-2 pe dobara nahi; "thodi der" kitni = kadam 11b dekho.
-
----
-
-**5. Server parchi pe INITIATED likh chuka tha, aur PSP ko call bhejte waqt hi gir gaya. Restart pe yaad nahi ki call PSP tak pahunchi ya nahi.**
+**4. Server parchi pe INITIATED likh chuka tha, aur PSP ko call bhejte waqt hi gir gaya. Restart pe yaad nahi ki call PSP tak pahunchi ya nahi.**
 
 **Arpan:** Beech me ek register rakho, usme likh lo "initiate hua". Server gira to aake dekhega: haan yaar, ye cheez likhi hui hai, chalo PSP se dobara poochte hain, "bata PSP, iska kya hua". To pehle register me likho, phir bhejo. Aur agar dobara bhejna pade to idempotency key laga denge, us key se pata pad jaayega ki do baar hua. Key process ho chuki to do baar nahi hoga.
 
 *Technical me:* "pehle register me likho, phir bhejo" = PSP call se pehle INITIATED commit, "aake dekhega, PSP se dobara poochte" = restart pe job INITIATED utha ke status poochhe, "idempotency key" = payment id hi PSP ki idempotency key.
-
-**Maan lo net atka, Arpan ne "Pay" do baar daba diya.**
-
-**Arpan:** Ye idempotency key hi hai. Phone Pay dabate hi key banaye, dono request me wahi key; wo key pehle se hai to server khud reject kar dega. Wahi Chat aur Banking wali key.
-
-*Technical me:* key pehle se = server reject (duplicate) · "phone ki key" = client idempotency key (app -> server), payment id = server -> PSP ki key. Do teer, dono pe key.
-
-**Maan lo ek hi key ki do request bilkul ek saath pahunchi:**
-
-**Arpan:** Key client banayega, server nahi. Do request ek saath aayi to DB atomic constraint lenge: check then act, ek waqt me ek hi key process hogi. Wo key DB me pehle se hai to doosri process hi nahi hogi.
-
-*Technical me:* "atomic check then act" = key pe unique constraint (INSERT ... ek hi jeetega), doosri ko "process ho rahi / ho chuki" lautao.
 
 **Ek aur raasta (round, server ne PSP ko bheja aur INITIATED likhne se pehle gira):**
 
@@ -196,59 +176,29 @@ server gira kisi bhi beech  -> naya server likha hua padh ke wahi se aage
 
 *Technical me:* "har kadam pe likho" = har haalat (state) DB me commit karke aage · "naya server parchi padh ke aage" = outbox poller / restart pe job jo INITIATED / PENDING utha ke aage badhaye.
 
----
+**Maan lo net atka, Arpan ne "Pay" do baar daba diya.**
 
-**6. Arpan ke 500 hamare wallet me dukaan ke khaate me aa gaye. Ab dukaan wala ye 500 apne ICICI bank me nikalna chahta hai. ICICI hamara DB nahi, to ek transaction me nahi. Wallet se kaat liye, aur ICICI me jodte waqt PSP bola "FAILED".**
+**Arpan:** Ye idempotency key hi hai. Phone Pay dabate hi key banaye, dono request me wahi key; wo key pehle se hai to server khud reject kar dega. Wahi Chat aur Banking wali key.
 
-**Arpan:** Ulta kar do, sab ulta kar do, sab wapas paise bhej do. Maan le main HDFC bank hoon, bagal wale bank ko bhejne gaya, usne mana kar diya: "nahi bhai, bank band ho gaya, kal aana, abhi server bekaar hai." Fail ho gaya, baatcheet khatam. To main apne register me sab kaat dunga: "maine yahan se paise liye the, ise wapas kar raha hoon", aur sab wapas paise bhej dunga.
+*Technical me:* key pehle se = server reject (duplicate) · "phone ki key" = client idempotency key (app -> server), payment id = server -> PSP ki key. Do teer, dono pe key.
 
-Arpan (aur neeche: wallet se 2000 Ravi ke ICICI me, ICICI ne FAILED bola): Agar Arpan ka account bhi usi ICICI me hai to badhiya, ek hi transaction me sab, fail hua to apne aap rollback, koi dikkat nahi. Worst case: Arpan ka account alag bank me hai, dono ke alag DB hain, to ek transaction nahi ban sakta. Tab saga: payment nahi hua to peeche jaate-jaate sab rollback kar do.
+**Maan lo ek hi key ki do request bilkul ek saath pahunchi:**
 
-*Technical me:* "ek hi bank = ek transaction me rollback" = ek DB ke andar @Transactional / ACID; "alag DB, ek transaction nahi" = isliye saga.
+**Arpan:** Key client banayega, server nahi. Do request ek saath aayi to DB atomic constraint lenge: check then act, ek waqt me ek hi key process hogi. Wo key DB me pehle se hai to doosri process hi nahi hogi.
 
-*Technical me:* register = hamara DB · "sab ulta kar do" = saga (fail pe ulta kadam), "register me sab kaat diya" = ledger me ulti line, "wapas paise bhej dunga" = 500 wapas dukaan ke wallet me.
-
----
-
-**7. Wallet se 500 kaate, PSP ka jawab aane me 2 minute lage. Us 2 minute me 500 na dukaan ke wallet me, na ICICI me. Hisaab wala kahega 500 gayab.**
-
-**Arpan:** Hum likh lenge na bhai: "wallet se 500 kate", sabse pehle kahin likh lo. Apne ek log ya ledger me kahin bhi likh lo, to wo gayab nahi honge. Koi kuch kahe to bata denge: "haan bhai, tere paise abhi yahan hain."
-
-*Technical me:* "ledger me likh lo" = ledger entry, "tere paise abhi yahan hain" = hold (beech ka khaata): SUCCESS pe hold se nikle, FAILED pe wapas wallet.
+*Technical me:* "atomic check then act" = key pe unique constraint (INSERT ... ek hi jeetega), doosri ko "process ho rahi / ho chuki" lautao.
 
 ---
 
-**8. Kisi ne kaha: saga ka jhanjhat kyun? Sabse pehle wallet, PSP, ICICI sabse poochh lo "taiyaar ho?", sab haan bolein tab ek saath kaat do aur jod do.**
+**5. Aaj PSP-1 poora band, uski har call fail. Dukaan pe log pay kar rahe aur sabka payment ruk raha.**
 
-**Arpan:** Aisa kar sakte hain, lekin maan le ICICI ki service dheemi pad gayi. Mere paas paanch bande hain, main poochh raha "sab taiyaar ho?". Teesra banda thoda slow hai, chaar taiyaar hain, par ek ki wajah se sab khade. Ye wahi baat hai: main ek dost ko cheating karwa raha, par wo likhne me bahut slow hai, to uski wajah se mera bhi paper chhoot jaayega.
+**Arpan:** PSP-1 band ho gaya to unka payment alag PSP-2 pe bhej do. Hamare paas fallback tareeka hoga na koi, unhe intezaar kyun karwana. Aur maan lo PSP-1 band hai lekin kuch log apna status jaanna chah rahe, to unhe thodi der rok do: "bhai abhi thoda down hai, aate-jaate hum tumhe bata denge."
 
-*Technical me:* "sab taiyaar ho?" = 2PC (prepare round), "ek slow ki wajah se sab khade, mera bhi paper chhoot jaayega" = 2PC me ek dheema to sab ruke, isliye 2PC nahi, saga + hold.
-
----
-
-**9. Diwali pe har second 3,000 payment, saare wallet ek hi register (DB) me. Register itni likhai nahi jhel pa raha.**
-
-**Arpan:** Us register ko kaat do, chhote-chhote tukde kar do. "Le bhai, tu yahan likh, tu ye likh, tu ye likh." Kaam baant diya, dikkat khatam. Ab aaram se sab apna-apna likh rahe.
-
-*Technical me:* "register ke chhote tukde" = shard, "tu ye likh, kaam baant diya" = har shard ka apna likhne wala, likhai bant gayi.
-
-**Maan lo Diwali sale pe sirf DB nahi, sab pe pel:**
-
-**Arpan:** Load balancer plus read replica, aur hum server badha denge, koi dikkat nahi. Alag-alag server hain to saga hi hamare paas.
-
-*Technical me:* app server scale + LB, padhai read replica pe, likhai shard pe.
+*Technical me:* "PSP-2 pe bhej do, fallback tareeka" = fallback PSP, "status wale ko thodi der rok do" = PSP-1 pe atke payment wahin PENDING, PSP-2 pe dobara nahi; "thodi der" kitni = kadam 6b dekho.
 
 ---
 
-**10. Arpan ka wallet tukda 1 me, dukaan ka tukda 3 me. Ek se kaatna, doosre me jodna. Do alag register, ek transaction me nahi hoga.**
-
-**Arpan:** Apne office se ek ladka pakdunga: "ye 500 mera hai, us tukde me jaana hai, use de ke aa ja, aur jo hua mujhe aake bata." Saath me ek diary rakh, usme likh "ye 500 Arpan ne diye, is tukde me dene hain". Beech me koi dikkat aaye to diary me likhta jaaye kya-kya hua. Hisaab poora hua to theek, nahi to wapas aake mere paise de dega.
-
-*Technical me:* "ladka 500 le ke us tukde me" = saga do shard ke beech, "diary" = saga ka har kadam likha (beech ka khaata, hold), "wapas aake paise de dega" = fail pe ulta kadam.
-
----
-
-**11. Ravi ka wallet top-up 500, PSP-1 30 second se chup. Pata nahi PSP-1 mara hai ya bas dheema, aur Ravi ke bank se paisa kata ya nahi. Doosra PSP khada hai.**
+**6. Ravi ka wallet top-up 500, PSP-1 30 second se chup. Pata nahi PSP-1 mara hai ya bas dheema, aur Ravi ke bank se paisa kata ya nahi. Doosra PSP khada hai.**
 
 **Arpan:** Chhotu ko 500 de ke bheja, wo laut ke nahi aaya. Ho sakta hai bhaag gaya, ho sakta hai line me khada ho aur dukaan pe paise de bhi diye hon.
 
@@ -258,7 +208,7 @@ Isliye Ravi ko bolo "tumhara payment process ho raha hai", aur PSP-1 ko saaf bol
 
 Koi perfect raasta nahi hai, par Ravi ko bekaar me ghanton atka ke nahi rakhna.
 
-*Technical me:* chhotu = PSP ko gayi payment request · "pehle se pata down hai" = circuit breaker OPEN, tab hi fallback PSP-2, "pata nahi kata ya nahi" = unknown state, PENDING (PSP-2 pe nahi, warna do baar katega) -> par user ko ghanton nahi rokte: 30-55 sec ke baad neeche wala "Maan lo PSP-1 chup" jawab (chain me 11b) (FAILED dikhao + PSP-2, kata nikla to REFUND_PENDING), "itna waqt, haan ya naa" = timeout + status job PSP-1 se poochhe, "naa to paise wapas" = refund (naa aaya to FAILED; baad me kata nikla to refund).
+*Technical me:* chhotu = PSP ko gayi payment request · "pehle se pata down hai" = circuit breaker OPEN, tab hi fallback PSP-2, "pata nahi kata ya nahi" = unknown state, PENDING (PSP-2 pe nahi, warna do baar katega) -> par user ko ghanton nahi rokte: 30-55 sec ke baad neeche wala "Maan lo PSP-1 chup" jawab (chain me 6b) (FAILED dikhao + PSP-2, kata nikla to REFUND_PENDING), "itna waqt, haan ya naa" = timeout + status job PSP-1 se poochhe, "naa to paise wapas" = refund (naa aaya to FAILED; baad me kata nikla to refund).
 
 **Maan lo PSP-1 chup hai, Ravi ko ghanton nahi rok sakte, aur PSP-2 pe bhejne se darr hai ki do baar na kat jaaye.** (BookMyShow 6c wala hi jawab)
 
@@ -276,6 +226,56 @@ Haan, onboard karte waqt PSP-1 se SLA zaroor lo: unka system kitna chalega (upti
 **Arpan:** 3-4 baar poochha, PSP ne jawab nahi diya, to us PSP ko apne system me dead mark kar do, us pe koi request nahi jaayegi, agli PSP-2 pe. User ko gola zyada der nahi ghumate, koi app 1 minute bhi nahi ghumata: fail dikhao, "paise kate honge to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me likh lo "do baar kata", Razorpay ko bolo pehla wala lautao. Hamara DB saaf, PSP saaf. Rollback koi galat kaam nahi, bank me ye bahut common.
 
 *Technical me:* "3-4 baar chup to dead mark" = circuit breaker OPEN · "do baar kata likh lo, pehla lautao" = REFUND_PENDING + refund API · milaan = reconciliation.
+
+---
+
+**7. Arpan ke 500 hamare wallet me dukaan ke khaate me aa gaye. Ab dukaan wala ye 500 apne ICICI bank me nikalna chahta hai. ICICI hamara DB nahi, to ek transaction me nahi. Wallet se kaat liye, aur ICICI me jodte waqt PSP bola "FAILED".**
+
+**Arpan:** Ulta kar do, sab ulta kar do, sab wapas paise bhej do. Maan le main HDFC bank hoon, bagal wale bank ko bhejne gaya, usne mana kar diya: "nahi bhai, bank band ho gaya, kal aana, abhi server bekaar hai." Fail ho gaya, baatcheet khatam. To main apne register me sab kaat dunga: "maine yahan se paise liye the, ise wapas kar raha hoon", aur sab wapas paise bhej dunga.
+
+Arpan (aur neeche: wallet se 2000 Ravi ke ICICI me, ICICI ne FAILED bola): Agar Arpan ka account bhi usi ICICI me hai to badhiya, ek hi transaction me sab, fail hua to apne aap rollback, koi dikkat nahi. Worst case: Arpan ka account alag bank me hai, dono ke alag DB hain, to ek transaction nahi ban sakta. Tab saga: payment nahi hua to peeche jaate-jaate sab rollback kar do.
+
+*Technical me:* "ek hi bank = ek transaction me rollback" = ek DB ke andar @Transactional / ACID; "alag DB, ek transaction nahi" = isliye saga.
+
+*Technical me:* register = hamara DB · "sab ulta kar do" = saga (fail pe ulta kadam), "register me sab kaat diya" = ledger me ulti line, "wapas paise bhej dunga" = 500 wapas dukaan ke wallet me.
+
+---
+
+**8. Wallet se 500 kaate, PSP ka jawab aane me 2 minute lage. Us 2 minute me 500 na dukaan ke wallet me, na ICICI me. Hisaab wala kahega 500 gayab.**
+
+**Arpan:** Hum likh lenge na bhai: "wallet se 500 kate", sabse pehle kahin likh lo. Apne ek log ya ledger me kahin bhi likh lo, to wo gayab nahi honge. Koi kuch kahe to bata denge: "haan bhai, tere paise abhi yahan hain."
+
+*Technical me:* "ledger me likh lo" = ledger entry, "tere paise abhi yahan hain" = hold (beech ka khaata): SUCCESS pe hold se nikle, FAILED pe wapas wallet.
+
+---
+
+**9. Kisi ne kaha: saga ka jhanjhat kyun? Sabse pehle wallet, PSP, ICICI sabse poochh lo "taiyaar ho?", sab haan bolein tab ek saath kaat do aur jod do.**
+
+**Arpan:** Aisa kar sakte hain, lekin maan le ICICI ki service dheemi pad gayi. Mere paas paanch bande hain, main poochh raha "sab taiyaar ho?". Teesra banda thoda slow hai, chaar taiyaar hain, par ek ki wajah se sab khade. Ye wahi baat hai: main ek dost ko cheating karwa raha, par wo likhne me bahut slow hai, to uski wajah se mera bhi paper chhoot jaayega.
+
+*Technical me:* "sab taiyaar ho?" = 2PC (prepare round), "ek slow ki wajah se sab khade, mera bhi paper chhoot jaayega" = 2PC me ek dheema to sab ruke, isliye 2PC nahi, saga + hold.
+
+---
+
+**10. Diwali pe har second 3,000 payment, saare wallet ek hi register (DB) me. Register itni likhai nahi jhel pa raha.**
+
+**Arpan:** Us register ko kaat do, chhote-chhote tukde kar do. "Le bhai, tu yahan likh, tu ye likh, tu ye likh." Kaam baant diya, dikkat khatam. Ab aaram se sab apna-apna likh rahe.
+
+*Technical me:* "register ke chhote tukde" = shard, "tu ye likh, kaam baant diya" = har shard ka apna likhne wala, likhai bant gayi.
+
+**Maan lo Diwali sale pe sirf DB nahi, sab pe pel:**
+
+**Arpan:** Load balancer plus read replica, aur hum server badha denge, koi dikkat nahi. Alag-alag server hain to saga hi hamare paas.
+
+*Technical me:* app server scale + LB, padhai read replica pe, likhai shard pe.
+
+---
+
+**11. Arpan ka wallet tukda 1 me, dukaan ka tukda 3 me. Ek se kaatna, doosre me jodna. Do alag register, ek transaction me nahi hoga.**
+
+**Arpan:** Apne office se ek ladka pakdunga: "ye 500 mera hai, us tukde me jaana hai, use de ke aa ja, aur jo hua mujhe aake bata." Saath me ek diary rakh, usme likh "ye 500 Arpan ne diye, is tukde me dene hain". Beech me koi dikkat aaye to diary me likhta jaaye kya-kya hua. Hisaab poora hua to theek, nahi to wapas aake mere paise de dega.
+
+*Technical me:* "ladka 500 le ke us tukde me" = saga do shard ke beech, "diary" = saga ka har kadam likha (beech ka khaata, hold), "wapas aake paise de dega" = fail pe ulta kadam.
 
 &nbsp;
 

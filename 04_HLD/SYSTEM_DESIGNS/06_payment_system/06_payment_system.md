@@ -11,12 +11,12 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **11 kadam asal me 3 baatein (bolte waqt yahi teen):**
 ```
-1  user ka paisa PSP se aaye      kadam 1, 2, 3, 3b, 4, 5, 5b, 11, 11b
+1  user ka paisa PSP se aaye      kadam 1, 2, 3, 3b, 4, 4b, 5, 6, 6b
    pehle DB me likho (INITIATED + outbox) -> PSP ko bhejo (payment id = key) -> webhook / chhotu poochhe
    -> PSP chup 4-5 baar to doosra PSP -> kata to DB me likh ke refund. PSP black box, iske aage kuch nahi.
-2  wallet se dukaan ke bank me     kadam 6, 7, 8
+2  wallet se dukaan ke bank me     kadam 7, 8, 9
    beech me hold (paisa gayab na dikhe) -> fail to saga (sab ulta) -> 2PC nahi (dheema dost rokta).
-3  bheed                           kadam 9, 10
+3  bheed                           kadam 10, 11
    register ke tukde (shard) -> do tukdon ke beech bhi saga.
 ```
 
@@ -32,46 +32,46 @@ Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP
  2   PSP 30 sec chup, FAILED ya SUCCESS?        ->  apne paas parchi, INITIATED (payment status)
  3   PSP batana bhool gaya                      ->  beech me banda poochhta rahe (status job)
  3b  PSP ka message raste me kho gaya           ->  event + "mil gaya" (webhook + ack)
- 4   PSP-1 poora band                           ->  PSP-2 pe bhejo (fallback PSP)
- 5   INITIATED likha, call bhejte server gira   ->  pehle register, phir bhejo; dobara bheja to payment id (idempotency)
- 5b  net atka, Pay do baar dabaya               ->  phone ki key, wahi parchi lautao (client idempotency key)
- 6   wallet se kata, ICICI ne FAILED bola       ->  sab ulta, paise wapas (saga)
- 7   2 minute 500 na yahan na wahan             ->  ledger me likho, paise yahan hain (hold)
- 8   "sab taiyaar ho?" poochh ke kaato          ->  slow dost se mera paper chhoota (2PC nahi)
- 9   Diwali 3,000 / sec, ek register            ->  register ke tukde (shard)
-10   wallet tukda 1 me, dukaan tukda 3 me       ->  ladka diary le ke jaaye (saga do shard ke beech)
-11   PSP-1 chup, mara ya dheema pata nahi       ->  "process ho raha"; down pakka pata ho tabhi PSP-2
-11b  PSP-2 pe bheja to do baar katega?          ->  30-55 sec phir FAILED + PSP-2; PSP-1 pe bhi kata to wo lautaye
+ 4   INITIATED likha, call bhejte server gira   ->  pehle register, phir bhejo; dobara bheja to payment id (idempotency)
+ 4b  net atka, Pay do baar dabaya               ->  phone ki key, wahi parchi lautao (client idempotency key)
+ 5   PSP-1 poora band                           ->  PSP-2 pe bhejo (fallback PSP)
+ 6   PSP-1 chup, mara ya dheema pata nahi       ->  "process ho raha"; down pakka pata ho tabhi PSP-2
+ 6b  PSP-2 pe bheja to do baar katega?          ->  30-55 sec phir FAILED + PSP-2; PSP-1 pe bhi kata to wo lautaye
+ 7   wallet se kata, ICICI ne FAILED bola       ->  sab ulta, paise wapas (saga)
+ 8   2 minute 500 na yahan na wahan             ->  ledger me likho, paise yahan hain (hold)
+ 9   "sab taiyaar ho?" poochh ke kaato          ->  slow dost se mera paper chhoota (2PC nahi)
+10   Diwali 3,000 / sec, ek register            ->  register ke tukde (shard)
+11   wallet tukda 1 me, dukaan tukda 3 me       ->  ladka diary le ke jaaye (saga do shard ke beech)
 ```
 
 **FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
 Arpan: PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara PSP nahi). FR me ek cheez poochh sakte: sab ek bank me rakhein ya do bank me. Ek hi bank me sab ho to wahan transaction, do bank me ho to saga. Hamara design do bank wala, isliye saga likha.
 Arpan (do baar katna): Do baar katta hai bhai, GPay, PhonePe, Paytm sab pe hota. PSP / Razorpay ke chakkar me: wahan se jawab na aaye, doosre PSP pe bhej diya, paise kat gaye; ye hum rok nahi sakte. Kabhi user ka net, kabhi Razorpay ka, kabhi bank ka. Isliye "do baar nahi katega" bolna zyada ho jaayega, interview me cross-Q ban jaayega; bolo hi mat.
-Technical me: ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam ka ulta kadam), 2PC nahi (kadam 8). Double debit = idempotency se kam, par zero ka vaada nahi; reconciliation + auto refund.
+Technical me: ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam ka ulta kadam), 2PC nahi (kadam 9). Double debit = idempotency se kam, par zero ka vaada nahi; reconciliation + auto refund.
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  kisi ko bhi pay (dukaan ko, wallet se wallet, bank se)          -> kadam 1, 2, 3, 4, 10
-        2  dukaan ka paisa wallet se uske bank me                          -> kadam 6, 7
-        3  fail ho to paisa wapas                                          -> kadam 6, 11b
-        4  wallet top-up                                                   -> kadam 11
+FR      1  kisi ko bhi pay (dukaan ko, wallet se wallet, bank se)          -> kadam 1, 2, 3, 5, 11
+        2  dukaan ka paisa wallet se uske bank me                          -> kadam 7, 8
+        3  fail ho to paisa wapas                                          -> kadam 6b, 7
+        4  wallet top-up                                                   -> kadam 6
         5  FR me poochho: dono khaate ek jagah (ek bank / ek register) ya alag?
            Ek jagah = seedha ek transaction. Alag jagah (do bank, do tukde) = saga.
-           Hamara design = alag, isliye saga. FR badle to jawab badle.     -> kadam 6, 8, 10
+           Hamara design = alag, isliye saga. FR badle to jawab badle.     -> kadam 7, 9, 11
         (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
 
 NFR     1  do baar na kate, iski poori koshish (idempotency key); phir bhi kat gaya to apne aap wapas
-           (raat ka milaan + refund). "Do baar kat hi nahi sakta" bolna zyada   -> kadam 5, 5b, 11b
-        2  paisa kabhi gayab na dikhe, balance hamesha sahi dikhe          -> kadam 7
-        3  kuch gire to payment atka na rahe, sab rollback (do bank = saga) -> kadam 3, 3b, 4, 5, 6, 11
-        4  har paisa trace ho                                              -> kadam 2, 7
+           (raat ka milaan + refund). "Do baar kat hi nahi sakta" bolna zyada   -> kadam 4, 4b, 6b
+        2  paisa kabhi gayab na dikhe, balance hamesha sahi dikhe          -> kadam 8
+        3  kuch gire to payment atka na rahe, sab rollback (do bank = saga) -> kadam 3, 3b, 4, 5, 6, 7
+        4  har paisa trace ho                                              -> kadam 2, 8
         5  consistency hamesha, availability me thodi dikkat chalegi; paisa ek hi jagah se kate
            (banking kadam 21 jaisa: do branch ne alag-alag de diya to balance -1000);
-           dheema chalega, galat hisaab nahi                                -> kadam 7, 9, 10
-        6  user ko gola zyada der nahi: PSP chup to fail dikhao, kata to wapas   -> kadam 11, 11b
+           dheema chalega, galat hisaab nahi                                -> kadam 8, 10, 11
+        6  user ko gola zyada der nahi: PSP chup to fail dikhao, kata to wapas   -> kadam 6, 6b
 Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~3,000 / sec
-        -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 9)
+        -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 10)
 ```
 
 **Round (FR se ant tak, Arpan ne khud bola):**
@@ -103,7 +103,7 @@ Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~
 
 **Round me Arpan:** Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
 
-*Technical me:* "server pe key" = idempotency key · "chhotu poochhta rahe" = status poll job · "PSP khud bheje" = webhook · "3-4 baar chup to dead mark" = circuit breaker, "agla PSP-2 pe" = fallback PSP · "pehle invalidate phir bharo" = cache-aside · cross-Q ke jawab = kadam 5 aur kadam 11 me "ek aur raasta".
+*Technical me:* "server pe key" = idempotency key · "chhotu poochhta rahe" = status poll job · "PSP khud bheje" = webhook · "3-4 baar chup to dead mark" = circuit breaker, "agla PSP-2 pe" = fallback PSP · "pehle invalidate phir bharo" = cache-aside · cross-Q ke jawab = kadam 4 aur kadam 6 me "ek aur raasta".
 
 **API (Arpan):** "API design ka hissa nahi, simple hogi."
 
@@ -208,36 +208,7 @@ flowchart TB
     style BB fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 4. PSP-1 poora band (fallback tareeka)
-
-Aaj PSP-1 poora band, uski har call fail. Dukaan pe log pay kar rahe aur sabka payment ruk raha. To PSP-1 band hai
-to unka payment PSP-2 pe bhej do, hamare paas fallback tareeka hai, logon ko intezaar kyun karwana. Aur maan lo PSP-1
-band hai lekin kuch log apna status jaanna chah rahe, to unhe thodi der rok do: bhai abhi thoda down hai, aate-jaate
-hum tumhe bata denge.
-
-**Asli naam:** PSP-2 = fallback PSP (naye payment), status wale ko thodi der rokna = PSP-1 pe atke payment wahin
-PENDING, PSP-2 pe dobara nahi (warna do baar kata); thodi der kitni = kadam 11b dekho.
-
-```mermaid
-flowchart TB
-    S["Dukaan pe log pay kar rahe"]:::card
-    P1["PSP-1 poora band"]:::bad
-    subgraph FB["FALLBACK TAREEKA"]
-        P2(["Naya payment PSP-2 pe bhej do"]):::pill
-    end
-    W["PSP-1 pe atke: thodi der ruko,<br/>aate-jaate bata denge (PENDING)"]:::card
-    S -.-> P1
-    S --> P2
-    P1 -.-> W
-    linkStyle default stroke:#8fa3c7,stroke-width:2px
-    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
-    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
-    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
-    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
-    style FB fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
-```
-
-## 5. Server INITIATED likh ke gira (pehle register, phir bhejo)
+## 4. Server INITIATED likh ke gira (pehle register, phir bhejo)
 
 Server parchi pe INITIATED likh chuka tha, aur PSP ko call bhejte waqt hi gir gaya. Restart pe yaad nahi ki call PSP
 tak pahunchi ya nahi. Isliye beech me ek register rakho, usme pehle likh lo "initiate hua", phir bhejo. Server gira to
@@ -248,6 +219,11 @@ do baar nahi hoga.
 **Asli naam:** pehle register me likho, phir bhejo = PSP call se pehle INITIATED commit, aake dekhega = restart pe job
 INITIATED utha ke PSP se status poochhe, idempotency key = payment id hi PSP ki idempotency key.
 
+**Ek aur raasta (round):** parchi aur DB dono hamare system me: main table me INITIATED aur outbox table me "PSP ko bhejna hai", ek hi transaction me. Server gira to naya server outbox dekh ke bhejega; dobara gaya to PSP ki idempotency key (payment id) do baar nahi kaatne degi.
+**Asli naam:** transactional outbox + outbox poller.
+**Aur neeche (har kadam pe likho):** pehle DB me INITIATED (+ outbox, ek transaction), PSP ko bheja to PENDING, webhook aaya to SUCCESS / FAILED. Server kisi bhi beech gire, naya server likha hua padh ke wahi se aage.
+**Asli naam:** har state DB me commit karke aage, restart pe job INITIATED / PENDING uthaye.
+
 **Maan lo net atka, Arpan ne "Pay" do baar daba diya:** wahi idempotency key, bas ek kadam pehle. Phone "Pay" dabate hi
 ek key banaye, dono request me wahi key jaaye. Server pehle key dekhe: pehle aa chuki hai to nayi parchi nahi, wahi
 purani parchi lauta do. Wahi Chat ka `clientMsgId`, wahi Banking ki key.
@@ -255,11 +231,6 @@ purani parchi lauta do. Wahi Chat ka `clientMsgId`, wahi Banking ki key.
 
 **Maan lo ek key ki do request ek saath:** key client banaye; DB atomic constraint, check then act, ek key ek hi baar process.
 **Asli naam:** unique constraint on idempotency key.
-
-**Ek aur raasta (round):** parchi aur DB dono hamare system me: main table me INITIATED aur outbox table me "PSP ko bhejna hai", ek hi transaction me. Server gira to naya server outbox dekh ke bhejega; dobara gaya to PSP ki idempotency key (payment id) do baar nahi kaatne degi.
-**Asli naam:** transactional outbox + outbox poller.
-**Aur neeche (har kadam pe likho):** pehle DB me INITIATED (+ outbox, ek transaction), PSP ko bheja to PENDING, webhook aaya to SUCCESS / FAILED. Server kisi bhi beech gire, naya server likha hua padh ke wahi se aage.
-**Asli naam:** har state DB me commit karke aage, restart pe job INITIATED / PENDING uthaye.
 
 ```mermaid
 flowchart TB
@@ -280,162 +251,36 @@ flowchart TB
     style BR fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 6. Dukaan ka paisa ICICI me, wahan FAILED (sab ulta)
+## 5. PSP-1 poora band (fallback tareeka)
 
-Arpan ke 500 hamare wallet me dukaan ke khaate me aa gaye. Ab dukaan wala ye 500 apne ICICI bank me nikalna
-chahta hai. ICICI hamara DB nahi, to ek transaction me nahi hoga. Wallet se
-kaat liye, aur ICICI me jodte waqt PSP bola "FAILED". To ulta kar do, sab ulta kar do, sab wapas paise bhej do. Maan
-le main HDFC bank hoon, bagal wale bank ko bhejne gaya, usne mana kar diya: "nahi bhai, bank band ho gaya, kal aana,
-abhi server bekaar hai". Fail ho gaya, baatcheet khatam. To main apne register me sab kaat dunga: maine yahan se paise
-liye the, ise wapas kar raha hoon, aur sab wapas paise bhej dunga.
+Aaj PSP-1 poora band, uski har call fail. Dukaan pe log pay kar rahe aur sabka payment ruk raha. To PSP-1 band hai
+to unka payment PSP-2 pe bhej do, hamare paas fallback tareeka hai, logon ko intezaar kyun karwana. Aur maan lo PSP-1
+band hai lekin kuch log apna status jaanna chah rahe, to unhe thodi der rok do: bhai abhi thoda down hai, aate-jaate
+hum tumhe bata denge.
 
-**Asli naam:** sab ulta = saga (fail pe ulta kadam), register me sab kaat diya = ledger me ulti line (mitana nahi, nayi line), wapas paise =
-500 wapas dukaan ke wallet me.
-
-Aur neeche (wallet se 2000 Ravi ke ICICI me, ICICI ne FAILED bola): Arpan ka account bhi usi ICICI me
-ho to badhiya, ek hi transaction me sab, fail hua to apne aap rollback. Worst case: dono ke alag bank, alag DB, to ek
-transaction nahi ban sakta; tab saga, payment nahi hua to peeche jaate-jaate sab rollback.
-**Asli naam:** ek DB ke andar = @Transactional / ACID rollback, alag DB = saga (compensation).
+**Asli naam:** PSP-2 = fallback PSP (naye payment), status wale ko thodi der rokna = PSP-1 pe atke payment wahin
+PENDING, PSP-2 pe dobara nahi (warna do baar kata); thodi der kitni = kadam 6b dekho.
 
 ```mermaid
 flowchart TB
-    W[("Dukaan ka wallet: -500")]:::card
-    I["ICICI pe PSP: FAILED<br/>(bank band, kal aana)"]:::bad
-    subgraph SU["SAB ULTA KAR DO"]
-        L[("Register me kaat diya:<br/>yahan se liye the, wapas kar raha<br/>(ledger ulti line)")]:::pill
+    S["Dukaan pe log pay kar rahe"]:::card
+    P1["PSP-1 poora band"]:::bad
+    subgraph FB["FALLBACK TAREEKA"]
+        P2(["Naya payment PSP-2 pe bhej do"]):::pill
     end
-    B["500 wapas dukaan ke wallet me"]:::good
-    W --> I
-    I --> L
-    L --> B
+    W["PSP-1 pe atke: thodi der ruko,<br/>aate-jaate bata denge (PENDING)"]:::card
+    S -.-> P1
+    S --> P2
+    P1 -.-> W
     linkStyle default stroke:#8fa3c7,stroke-width:2px
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
     classDef pill fill:#f5c542,stroke:#f5c542,color:#000
     classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
-    style SU fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
+    style FB fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 7. 2 minute tak 500 kahin nahi (pehle likh lo)
-
-Wallet se 500 kaate, PSP ka jawab aane me 2 minute lage. Us 2 minute me 500 na dukaan ke wallet me, na ICICI me.
-Hisaab wala kahega 500 gayab. To sabse pehle kahin likh lo: "wallet se 500 kate". Apne ek log ya ledger me likh lo,
-to wo gayab nahi honge. Koi kuch kahe to bata denge: haan bhai, tere paise abhi yahan hain.
-
-**Asli naam:** ledger me likh lo = ledger entry, tere paise abhi yahan = hold (beech ka khaata): SUCCESS pe hold se
-nikle, FAILED pe wapas wallet. Har waqt poore hisaab ka jod barabar.
-
-```mermaid
-flowchart TB
-    W[("Wallet se 500 kate")]:::card
-    subgraph LK["SABSE PEHLE KAHIN LIKH LO"]
-        H[("Ledger: tere paise abhi yahan hain<br/>(hold, beech ka khaata)")]:::pill
-    end
-    I["SUCCESS: ICICI"]:::good
-    B["FAILED: wapas wallet"]:::card
-    W --> H
-    H -- "2 minute baad SUCCESS" --> I
-    H -- "FAILED" --> B
-    linkStyle default stroke:#8fa3c7,stroke-width:2px
-    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
-    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
-    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
-    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
-    style LK fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
-```
-
-## 8. Saga ka jhanjhat kyun, sabse poochh lo "taiyaar ho?" (dheema dost)
-
-Kisi ne kaha: saga ka jhanjhat kyun? Sabse pehle wallet, PSP, ICICI sabse poochh lo "taiyaar ho?", sab haan bolein tab
-ek saath kaat do aur jod do. Aisa kar sakte hain, lekin maan le ICICI ki service dheemi pad gayi. Mere paas paanch
-bande hain, main poochh raha "sab taiyaar ho?". Teesra banda thoda slow hai, chaar taiyaar hain, par ek ki wajah se
-sab khade. Ye wahi baat hai: main ek dost ko cheating karwa raha, par wo likhne me bahut slow hai, to uski wajah se
-mera bhi paper chhoot jaayega.
-
-**Asli naam:** "sab taiyaar ho?" = 2PC (prepare round), ek slow ki wajah se sab khade = 2PC me ek dheema to sab ruke,
-isliye 2PC nahi, saga + hold.
-
-```mermaid
-flowchart TB
-    C["Sabse poochho: taiyaar ho?<br/>(2PC)"]:::card
-    subgraph PB["PAANCH BANDE"]
-        A["Wallet: taiyaar"]:::good
-        B["PSP: taiyaar"]:::good
-        I["ICICI: slow"]:::bad
-    end
-    X["Ek slow ki wajah se sab khade:<br/>dost ki wajah se mera paper chhoota"]:::bad
-    C --> A
-    C --> B
-    C --> I
-    I --> X
-    linkStyle default stroke:#8fa3c7,stroke-width:2px
-    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
-    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
-    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
-    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
-    style PB fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
-```
-
-## 9. Diwali pe 3,000 / sec, ek register nahi jhel raha (chhote tukde)
-
-Diwali pe har second 3,000 payment, saare wallet ek hi register (DB) me, register itni likhai nahi jhel pa raha. To
-us register ko kaat do, chhote-chhote tukde kar do: le bhai, tu yahan likh, tu ye likh, tu ye likh. Kaam baant diya,
-dikkat khatam. Ab aaram se sab apna-apna likh rahe.
-
-**Asli naam:** register ke chhote tukde = shard (account id se, ek insaan ka saara kaam ek tukde pe), tu ye likh = har
-shard ka apna likhne wala, likhai bant gayi.
-
-**Maan lo Diwali pe sab pe pel:** LB + read replica + server badhao. **Asli naam:** app scale + read replica.
-
-```mermaid
-flowchart TB
-    X["Diwali: 3,000 payment / sec,<br/>ek register nahi jhel raha<br/>(DB)"]:::bad
-    subgraph KD["REGISTER KAAT DO, CHHOTE TUKDE<br/>(shard)"]
-        T1[("Tu yahan likh<br/>(tukda 1)")]:::pill
-        T2[("Tu ye likh<br/>(tukda 2)")]:::pill
-        T3[("Tu ye likh<br/>(tukda 3)")]:::pill
-    end
-    X --> T1
-    X --> T2
-    X --> T3
-    linkStyle default stroke:#8fa3c7,stroke-width:2px
-    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
-    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
-    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
-    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
-    style KD fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
-```
-
-## 10. Arpan tukda 1 me, dukaan tukda 3 me (office ka ladka + diary)
-
-Arpan ka wallet tukda 1 me, dukaan ka tukda 3 me. Ek se kaatna, doosre me jodna, do alag register, ek transaction me
-nahi hoga. To apne office se ek ladka pakdunga: ye 500 mera hai, us tukde me jaana hai, use de ke aa ja, aur jo hua
-mujhe aake bata. Saath me ek diary rakh, usme likh "ye 500 Arpan ne diye, is tukde me dene hain". Beech me koi dikkat
-aaye to diary me likhta jaaye kya-kya hua. Hisaab poora hua to theek, nahi to wapas aake mere paise de dega.
-
-**Asli naam:** ladka 500 le ke us tukde me = saga do shard ke beech, diary = saga ka har kadam likha (beech ka khaata,
-hold), wapas aake paise = fail pe ulta kadam.
-
-```mermaid
-flowchart TB
-    T1[("Tukda 1: Arpan ka wallet")]:::card
-    subgraph OL["OFFICE KA LADKA + DIARY<br/>(saga)"]
-        L(["Ye 500 Arpan ne diye, is tukde<br/>me dene hain: de ke aa, bata<br/>(saga + hold)"]):::pill
-    end
-    T3[("Tukda 3: dukaan")]:::good
-    B["Hisaab poora nahi:<br/>wapas aake paise de dega"]:::card
-    T1 --> L
-    L --> T3
-    L -.-> B
-    linkStyle default stroke:#8fa3c7,stroke-width:2px
-    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
-    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
-    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
-    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
-    style OL fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
-```
-
-## 11. Ravi ka top-up, PSP-1 chup, mara ya dheema pata nahi (chhotu ko waqt do)
+## 6. Ravi ka top-up, PSP-1 chup, mara ya dheema pata nahi (chhotu ko waqt do)
 
 Ravi ne wallet me 500 top-up kiya, aur PSP-1 30 second se chup. Pata nahi PSP-1 mara hai ya bas dheema, aur Ravi ke
 bank se paisa kata ya nahi. Doosra PSP khada hai. Ye aisa hai: chhotu ko 500 de ke bheja, wo laut ke nahi aaya. Ho
@@ -446,7 +291,7 @@ do: chhotu, tere paas itna waqt hai, ya haan bol ya naa. Haan aaya to kaam ho ga
 Koi perfect raasta nahi hai, par Ravi ko bekaar me ghanton atka ke nahi rakhna.
 
 **Asli naam:** pehle se pata down hai = circuit breaker OPEN, tab hi fallback PSP-2. Pata nahi kata ya nahi = unknown
-state, PENDING (PSP-2 pe nahi, warna do baar katega). Itna waqt, haan ya naa = timeout + status job PSP-1 se poochhe. Par Ravi ko ghanton nahi rokte: 30-55 sec ke baad neeche wala "Maan lo PSP-1 chup" jawab (chain me 11b) (FAILED dikhao + PSP-2, kata nikla to REFUND_PENDING).
+state, PENDING (PSP-2 pe nahi, warna do baar katega). Itna waqt, haan ya naa = timeout + status job PSP-1 se poochhe. Par Ravi ko ghanton nahi rokte: 30-55 sec ke baad neeche wala "Maan lo PSP-1 chup" jawab (chain me 6b) (FAILED dikhao + PSP-2, kata nikla to REFUND_PENDING).
 Naa to paise wapas = refund (naa aaya to FAILED; baad me kata nikla to refund).
 
 **Maan lo PSP-1 chup hai, Ravi ko ghanton nahi rok sakte, aur PSP-2 pe bhejne se darr hai ki do baar na kat jaaye
@@ -492,6 +337,161 @@ flowchart TB
     classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
     style CH fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
+```
+
+## 7. Dukaan ka paisa ICICI me, wahan FAILED (sab ulta)
+
+Arpan ke 500 hamare wallet me dukaan ke khaate me aa gaye. Ab dukaan wala ye 500 apne ICICI bank me nikalna
+chahta hai. ICICI hamara DB nahi, to ek transaction me nahi hoga. Wallet se
+kaat liye, aur ICICI me jodte waqt PSP bola "FAILED". To ulta kar do, sab ulta kar do, sab wapas paise bhej do. Maan
+le main HDFC bank hoon, bagal wale bank ko bhejne gaya, usne mana kar diya: "nahi bhai, bank band ho gaya, kal aana,
+abhi server bekaar hai". Fail ho gaya, baatcheet khatam. To main apne register me sab kaat dunga: maine yahan se paise
+liye the, ise wapas kar raha hoon, aur sab wapas paise bhej dunga.
+
+**Asli naam:** sab ulta = saga (fail pe ulta kadam), register me sab kaat diya = ledger me ulti line (mitana nahi, nayi line), wapas paise =
+500 wapas dukaan ke wallet me.
+
+Aur neeche (wallet se 2000 Ravi ke ICICI me, ICICI ne FAILED bola): Arpan ka account bhi usi ICICI me
+ho to badhiya, ek hi transaction me sab, fail hua to apne aap rollback. Worst case: dono ke alag bank, alag DB, to ek
+transaction nahi ban sakta; tab saga, payment nahi hua to peeche jaate-jaate sab rollback.
+**Asli naam:** ek DB ke andar = @Transactional / ACID rollback, alag DB = saga (compensation).
+
+```mermaid
+flowchart TB
+    W[("Dukaan ka wallet: -500")]:::card
+    I["ICICI pe PSP: FAILED<br/>(bank band, kal aana)"]:::bad
+    subgraph SU["SAB ULTA KAR DO"]
+        L[("Register me kaat diya:<br/>yahan se liye the, wapas kar raha<br/>(ledger ulti line)")]:::pill
+    end
+    B["500 wapas dukaan ke wallet me"]:::good
+    W --> I
+    I --> L
+    L --> B
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+    style SU fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
+```
+
+## 8. 2 minute tak 500 kahin nahi (pehle likh lo)
+
+Wallet se 500 kaate, PSP ka jawab aane me 2 minute lage. Us 2 minute me 500 na dukaan ke wallet me, na ICICI me.
+Hisaab wala kahega 500 gayab. To sabse pehle kahin likh lo: "wallet se 500 kate". Apne ek log ya ledger me likh lo,
+to wo gayab nahi honge. Koi kuch kahe to bata denge: haan bhai, tere paise abhi yahan hain.
+
+**Asli naam:** ledger me likh lo = ledger entry, tere paise abhi yahan = hold (beech ka khaata): SUCCESS pe hold se
+nikle, FAILED pe wapas wallet. Har waqt poore hisaab ka jod barabar.
+
+```mermaid
+flowchart TB
+    W[("Wallet se 500 kate")]:::card
+    subgraph LK["SABSE PEHLE KAHIN LIKH LO"]
+        H[("Ledger: tere paise abhi yahan hain<br/>(hold, beech ka khaata)")]:::pill
+    end
+    I["SUCCESS: ICICI"]:::good
+    B["FAILED: wapas wallet"]:::card
+    W --> H
+    H -- "2 minute baad SUCCESS" --> I
+    H -- "FAILED" --> B
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+    style LK fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
+```
+
+## 9. Saga ka jhanjhat kyun, sabse poochh lo "taiyaar ho?" (dheema dost)
+
+Kisi ne kaha: saga ka jhanjhat kyun? Sabse pehle wallet, PSP, ICICI sabse poochh lo "taiyaar ho?", sab haan bolein tab
+ek saath kaat do aur jod do. Aisa kar sakte hain, lekin maan le ICICI ki service dheemi pad gayi. Mere paas paanch
+bande hain, main poochh raha "sab taiyaar ho?". Teesra banda thoda slow hai, chaar taiyaar hain, par ek ki wajah se
+sab khade. Ye wahi baat hai: main ek dost ko cheating karwa raha, par wo likhne me bahut slow hai, to uski wajah se
+mera bhi paper chhoot jaayega.
+
+**Asli naam:** "sab taiyaar ho?" = 2PC (prepare round), ek slow ki wajah se sab khade = 2PC me ek dheema to sab ruke,
+isliye 2PC nahi, saga + hold.
+
+```mermaid
+flowchart TB
+    C["Sabse poochho: taiyaar ho?<br/>(2PC)"]:::card
+    subgraph PB["PAANCH BANDE"]
+        A["Wallet: taiyaar"]:::good
+        B["PSP: taiyaar"]:::good
+        I["ICICI: slow"]:::bad
+    end
+    X["Ek slow ki wajah se sab khade:<br/>dost ki wajah se mera paper chhoota"]:::bad
+    C --> A
+    C --> B
+    C --> I
+    I --> X
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+    style PB fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
+```
+
+## 10. Diwali pe 3,000 / sec, ek register nahi jhel raha (chhote tukde)
+
+Diwali pe har second 3,000 payment, saare wallet ek hi register (DB) me, register itni likhai nahi jhel pa raha. To
+us register ko kaat do, chhote-chhote tukde kar do: le bhai, tu yahan likh, tu ye likh, tu ye likh. Kaam baant diya,
+dikkat khatam. Ab aaram se sab apna-apna likh rahe.
+
+**Asli naam:** register ke chhote tukde = shard (account id se, ek insaan ka saara kaam ek tukde pe), tu ye likh = har
+shard ka apna likhne wala, likhai bant gayi.
+
+**Maan lo Diwali pe sab pe pel:** LB + read replica + server badhao. **Asli naam:** app scale + read replica.
+
+```mermaid
+flowchart TB
+    X["Diwali: 3,000 payment / sec,<br/>ek register nahi jhel raha<br/>(DB)"]:::bad
+    subgraph KD["REGISTER KAAT DO, CHHOTE TUKDE<br/>(shard)"]
+        T1[("Tu yahan likh<br/>(tukda 1)")]:::pill
+        T2[("Tu ye likh<br/>(tukda 2)")]:::pill
+        T3[("Tu ye likh<br/>(tukda 3)")]:::pill
+    end
+    X --> T1
+    X --> T2
+    X --> T3
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+    style KD fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
+```
+
+## 11. Arpan tukda 1 me, dukaan tukda 3 me (office ka ladka + diary)
+
+Arpan ka wallet tukda 1 me, dukaan ka tukda 3 me. Ek se kaatna, doosre me jodna, do alag register, ek transaction me
+nahi hoga. To apne office se ek ladka pakdunga: ye 500 mera hai, us tukde me jaana hai, use de ke aa ja, aur jo hua
+mujhe aake bata. Saath me ek diary rakh, usme likh "ye 500 Arpan ne diye, is tukde me dene hain". Beech me koi dikkat
+aaye to diary me likhta jaaye kya-kya hua. Hisaab poora hua to theek, nahi to wapas aake mere paise de dega.
+
+**Asli naam:** ladka 500 le ke us tukde me = saga do shard ke beech, diary = saga ka har kadam likha (beech ka khaata,
+hold), wapas aake paise = fail pe ulta kadam.
+
+```mermaid
+flowchart TB
+    T1[("Tukda 1: Arpan ka wallet")]:::card
+    subgraph OL["OFFICE KA LADKA + DIARY<br/>(saga)"]
+        L(["Ye 500 Arpan ne diye, is tukde<br/>me dene hain: de ke aa, bata<br/>(saga + hold)"]):::pill
+    end
+    T3[("Tukda 3: dukaan")]:::good
+    B["Hisaab poora nahi:<br/>wapas aake paise de dega"]:::card
+    T1 --> L
+    L --> T3
+    L -.-> B
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+    style OL fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
 ---
