@@ -51,7 +51,7 @@ Koi India nahi bolega, world hi hoga, to time zone UTC.
 FR       contest aaya, Arpan ne contest diya, uski rank dikhani; weekly, biweekly contest, aur mahine / hafte me
          top pe kaun.
 
-NFR      score barabar to time se, low latency, consistency (sabka score dikhe), crash na ho.
+NFR      score barabar to time se, low latency, sabka score board pe dikhe (rank thodi der purani chalegi, asli contest ke baad), crash na ho.
 
 Dhaancha User app pe aaya, contest diya, LB, phir bahut saare server.
          Duniya bhar ka hai to paas me CDN (HTML / static file paas se).
