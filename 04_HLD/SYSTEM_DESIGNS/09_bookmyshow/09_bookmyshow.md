@@ -38,11 +38,11 @@ User --> line (virtual queue, token: capacity jitne andar) --> LB --> kai counte
 **Dhaancha (tasveer):**
 
 ```
-   +-----------------+     +--------------------------+     +------+     +---------------------+
-   | User            | --> | Line (virtual queue)     | --> |  LB  | --> | Kai counter         |
-   | seat book karna |     | token: jitni jagah utne  |     +------+     | (app server)        |
-   +-----------------+     | andar                    |                  +---------------------+
-                           +--------------------------+                     |            |
+   +-----------------+                                  +------+     +---------------------+
+   | User            | -------------------------------> |  LB  | --> | Kai counter         |
+   | seat book karna |                                  +------+     | (app server)        |
+   +-----------------+                                               +---------------------+
+                                                                        |            |
                                                               seat map dekhna|            | seat chuni (WHERE FREE)
                                                                              v            v
                                                    +-------------------+   +-----------------------------+
@@ -546,7 +546,7 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    U(["User"]):::pill --> Q["Line (virtual queue, token)"]:::card --> LB["LB"]:::card --> C["Kai counter (app server)"]:::card
+    U(["User"]):::pill --> LB["LB"]:::card --> C["Kai counter (app server)"]:::card
     C -- "seat map" --> RR[("Read replica")]:::card
     C -- "seat chuni: WHERE FREE" --> DB[("DB: parchi = hold, 5 min")]:::pill
     DB -- "Pay: PAYMENT_PENDING" --> PSP["PSP (Razorpay)<br/>ghadi ~1 min, status + webhook"]:::card
