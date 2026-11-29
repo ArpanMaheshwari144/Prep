@@ -55,7 +55,7 @@ Dhaancha user app pe aaya, bahut saare server, beech me LB; LB ke baad local cac
          ke server pe video taaki kam se kam time me dikhe.
 
 DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shayad mushkil, par kisi use case ke
-         liye wo bhi kar le; mere hisaab se mere hisaab se Postgres theek, kyunki writes bahut nahi: Netflix pe
+         liye wo bhi kar le; mere hisaab se Postgres theek, kyunki writes bahut nahi: Netflix pe
          hum user video upload nahi karte, Netflix rights khareed ke khud daalta.
          Postgres me user ki jaankari, uski recommendations, wo roz kya dekhta.
          Ya recommendation ke liye Neo4j bhi le sakta hoon.
