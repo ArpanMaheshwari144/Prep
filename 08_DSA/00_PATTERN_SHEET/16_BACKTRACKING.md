@@ -298,30 +298,25 @@ void solve2(vector<int> &candidates, int target, vector<vector<int>> &ans, int i
 ```
 
 ```
-── FOR-LOOP WALA DRY RUN (candidates = [2,3,4], target = 6) ── har call ka APNA i
-   neeche jaate = daala (i hi bheja, i+1 nahi -> wahi number dobara le sakte)
-   wapas aaye to USI call ka i milta jo daalte waqt tha -> pehle pop, phir i++
+── RECURSION TREE (for-loop wala, candidates = [2,3,4], target = 6) ── t = bacha target
+   ↓ neeche jaate = PUSH · wapas upar aate = POP · ek dabbe ke teer bayein se daayein = usi call ka i++
+   i hi bheja (i+1 nahi) -> wahi number dobara le sakte · [3] ke teer i=1 se -> [3,2] kabhi nahi banta
 
-target 6 wali call (i = 0):
-  i=0 -> 2 daala -> [2]        target 4
-    target 4 wali call (i = 0):
-      i=0 -> 2 daala -> [2,2]      target 2
-        target 2 wali call:
-          i=0 -> 2 daala -> [2,2,2]   target 0  -> ANSWER
-          pop -> [2,2], i=1 -> 3 daala -> [2,2,3]   target -1 -> wapas
-          pop -> [2,2], i=2 -> 4 daala -> [2,2,4]   target -2 -> wapas
-          pop -> [2,2], i=3 -> khatam
-      pop -> [2], i=1 -> 3 daala -> [2,3]   target 1
-          (3 aur 4 dono minus -> kuch nahi)
-      pop -> [2], i=2 -> 4 daala -> [2,4]   target 0  -> ANSWER
-      pop -> [2], i=3 -> khatam
-  pop -> []   ★ is sabse UPAR wali call ka i ab bhi 0 tha (isne sirf pehla 2 daala tha)
-  i=1 -> 3 daala -> [3]        target 3
-      i=1 -> 3 daala -> [3,3]      target 0  -> ANSWER
-      pop -> [3], i=2 -> 4 daala -> [3,4]   target -1 -> wapas
-  pop -> [], i=2 -> 4 daala -> [4]   target 2
-      4 daala -> [4,4]   target -2 -> wapas
-  pop -> [], i=3 -> khatam
+                                                                                                   [ ]  t=6
+                                                         ┌─────────────────────────────────────────────┼────────────────────┐
+                                                      i=0 ↓+2                                       i=1 ↓+3              i=2 ↓+4
+                                                         │                                             │                    │
+                                                     [2]  t=4                                      [3]  t=3             [4]  t=2
+                    ┌────────────────────────────────────┼────────────────────┐                 ┌──────┴──────┐             │
+                 i=0 ↓+2                              i=1 ↓+3              i=2 ↓+4           i=1 ↓+3       i=2 ↓+4       i=2 ↓+4
+                    │                                    │                    │                 │             │             │
+               [2,2]  t=2                           [2,3]  t=1           [2,4]  t=0        [3,3]  t=0    [3,4]  t=-1   [4,4]  t=-2
+      ┌─────────────┼─────────────┐               ┌──────┴──────┐          ANSWER            ANSWER         wapas         wapas
+   i=0 ↓+2       i=1 ↓+3       i=2 ↓+4         i=1 ↓+3       i=2 ↓+4
+      │             │             │               │             │
+   [2,2,2]       [2,2,3]       [2,2,4]         [2,3,3]       [2,3,4]
+     t=0          t=-1          t=-2            t=-2          t=-3
+   ANSWER         wapas         wapas           wapas         wapas
 
 ans = [2,2,2], [2,4], [3,3]
 ```
