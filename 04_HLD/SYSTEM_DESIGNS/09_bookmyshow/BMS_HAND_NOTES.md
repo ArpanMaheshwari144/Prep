@@ -231,7 +231,7 @@ Seat ki umar (TTL) ab nahi badhate, badhane ka matlab nahi; seedha user se pooch
 
 (Bank ka server hi down ho to wo hamare HLD ke bahar.) DB me likho: is payment ki booking fail, paisa kata ho to refund.
 
-Razorpay ko bhej do "iska paisa kata ho to lautao, nahi to kuch nahi"; Razorpay bank se poochh ke lautata aur hume bata deta "process kar diya". 1 minute ke baad aaya "paisa kat gaya" = refund.
+Razorpay ko bhej do "iska paisa kata ho to lautao, nahi to kuch nahi"; Razorpay jawab dega "process kar diya", tab hum REFUNDED likhte. 1 minute ke baad aaya "paisa kat gaya" = refund.
 
 *Technical me:* parchi = seat ka hold, chhotu = status poll job · ghadi = client timeout ~60 sec (30-55 + buffer), "process ho raha" = PAYMENT_PENDING UI message + status poll, 1 minute ke andar SUCCESS = BOOKED (refund nahi), 1 minute ke baad = payment attempt FAILED + booking HELD + UI popup "dobara pay?" (Haan = PSP-2 ka QR, Naa = turant EXPIRED, hold_until nahi badhaya), der se aaya SUCCESS = REFUND_PENDING + refund API, dobara pay = PSP-2.
 

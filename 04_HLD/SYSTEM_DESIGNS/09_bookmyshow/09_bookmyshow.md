@@ -304,7 +304,7 @@ aa jaayega, seat abhi bhi tumhari hai". Saath me UI pe popup:
 Haan / Naa". Haan = QR dobara khule, is baar doosre PSP ka (Razorpay jaisi doosri service), pay hua to BOOKED. Naa = seat turant khali,
 apni jagah wapas. Seat ki umar (TTL) ab nahi badhate, seedha user se poochh lo; 99% Haan dabayega kyunki galti hamari taraf
 ki. Har cheez backend se nahi, UI bhi kaam karta. (Bank ka server hi down ho to wo HLD ke bahar.) DB me likho: booking fail, paisa kata ho to refund; Razorpay ko bolo "kata ho to
-lautao", wo bank se poochh ke lautata aur hume batata. 1 minute ke baad aaya "paisa kat gaya" = refund.
+lautao", wo jawab dega "process kar diya", tab hum REFUNDED likhte. 1 minute ke baad aaya "paisa kat gaya" = refund.
 **Asli naam:** client timeout ~60 sec, PAYMENT_PENDING UI message + status poll, 1 minute ke andar SUCCESS = BOOKED, baad me
 = attempt FAILED + booking HELD + UI popup "dobara pay?" (Haan = PSP-2 ka QR, Naa = turant EXPIRED, hold_until nahi badhaya), der se SUCCESS = REFUND_PENDING + refund API, dobara pay = PSP-2.
 
