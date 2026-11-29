@@ -71,6 +71,20 @@ Numbers ~10 crore user, aam din kuch sau payment / sec, Diwali pe ~3,000 / sec
 
 **Numbers (Arpan):** 1 crore user, 50 lakh DAU. Likhai karodon me nahi.
 
+**FR / NFR (round me Arpan):**
+
+```
+FR      1  kisi ko bhi pay kar sako (wallet se wallet, bank se)
+        2  fail hua to paise wapas
+        (credit card scope se bahar; PSP / NPCI / bank ka andar ka kaam design ka hissa nahi)
+
+NFR     1  paisa do baar na kate (idempotency key)
+        2  balance hamesha sahi dikhe
+        3  kuch gire to dikkat na ho, sab rollback ho jaaye (do bank = saga)
+        4  consistency hamesha; availability me thodi dikkat chalegi
+        5  user ko gola zyada der nahi: PSP chup to fail dikhao, kata to wapas
+```
+
 **Dhaancha (tasveer):**
 
 ```
