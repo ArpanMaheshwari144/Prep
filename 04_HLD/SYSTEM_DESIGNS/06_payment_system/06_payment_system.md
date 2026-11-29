@@ -9,6 +9,17 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 ---
 
+**11 kadam asal me 3 baatein (bolte waqt yahi teen):**
+```
+1  user ka paisa PSP se aaye      kadam 1, 2, 3, 3b, 4, 5, 5b, 11, 11b
+   pehle DB me likho (INITIATED + outbox) -> PSP ko bhejo (payment id = key) -> webhook / chhotu poochhe
+   -> PSP chup 4-5 baar to doosra PSP -> kata to DB me likh ke refund. PSP black box, iske aage kuch nahi.
+2  wallet se dukaan ke bank me     kadam 6, 7, 8
+   beech me hold (paisa gayab na dikhe) -> fail to saga (sab ulta) -> 2PC nahi (dheema dost rokta).
+3  bheed                           kadam 9, 10
+   register ke tukde (shard) -> do tukdon ke beech bhi saga.
+```
+
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
 Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP-1 (band / chup to PSP-2)  -->  HDFC
