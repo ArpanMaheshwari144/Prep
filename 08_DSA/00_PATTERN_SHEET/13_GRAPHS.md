@@ -644,8 +644,9 @@ INPUT: graph[i] = node i ke saare neighbours (adj-list KHUD di hai, banani nahi)
         3 --- 2      2 rang ho jaate               3 --- 2
 
 DRY-RUN (triangle 0-1-2):
-    0 ko 0 diya  -> nbr 1 = 1 · nbr 2 = 1 · nbr 3 = 1
-    curr 1 (rang 1) -> nbr 2 ka rang bhi 1 = SAME -> false        (odd cycle pakda gaya)
+    node 0 -> rang 0
+    padosi node 1, 2, 3 -> rang 1
+    node 1 (rang 1) ka padosi node 2 bhi rang 1 -> SAME -> false        (odd cycle pakda gaya)
 ```
 
 > [!IMPORTANT]
@@ -738,7 +739,7 @@ daala : +{0,0}     phir +{4,1} +{1,2}   phir +{3,1} +{6,3}   phir +{4,3}
         | {4,3}|   | {6,3}|   '------'
         | {6,3}|   '------'
         '------'
-daala : purana                purana
+nikla : purana     lo         purana
 
 purana = wt > dist[node], pop karke chhoda
 ans = dist [0,3,1,4]
@@ -752,11 +753,17 @@ ans = dist [0,3,1,4]
 
 ```
   upar wale e.g. pe:
-    {node, dist} ->  0 nikla -> node1 (dist 4) pehle nikla, kyunki node NUMBER chhota
-                     -> 4 pakka nahi (asli 3: 0->2->1), node 3 ko 5 bataya
-                     -> node2 nikla, node1 = 3 -> node1 DOBARA khula, node 3 = 4
-                     = har node kai baar khulta, bade graph pe bahut dheema
-    {dist, node} ->  0 -> (1, node2) -> (3, node1) sirf EK baar, seedha sahi -> (4, node3) khatam
+    {node, dist}:
+       0 nikla
+       node1 (dist 4) pehle nikla, kyunki node NUMBER chhota -> 4 pakka nahi (asli 3: 0->2->1), node 3 ko 5 bataya
+       node2 nikla -> node1 = 3
+       node1 DOBARA khula -> node 3 = 4
+       = har node kai baar khulta, bade graph pe bahut dheema
+    {dist, node}:
+       0 nikla
+       (1, node2) nikla
+       (3, node1) nikla, sirf EK baar, seedha sahi
+       (4, node3) nikla -> khatam
 ```
 
 > [!IMPORTANT]
@@ -829,11 +836,13 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
 ```
 queue {stops, node, dist}         dist[] = [0, INF, INF, INF]
 
-nikla {0, 0, 0}     stops 0 <= 1   0->1: 0+100 < INF   dist[1] = 100   daala {1, 1, 100}
-nikla {1, 1, 100}   stops 1 <= 1   1->2: 100+100 < INF dist[2] = 200   daala {2, 2, 200}
-                                   1->3: 100+600 < INF dist[3] = 700   daala {2, 3, 700}
-nikla {2, 2, 200}   stops 2 > 1  -> continue   (yahin se 2->3 = 400 banta, par 2 stop ho chuke)
-nikla {2, 3, 700}   stops 2 > 1  -> continue
+nikla {0, 0, 0} -> stops 0 <= 1, chalo
+   0->1: 0 + 100 < INF -> dist[1] = 100 -> daala {1, 1, 100}
+nikla {1, 1, 100} -> stops 1 <= 1, chalo
+   1->2: 100 + 100 < INF -> dist[2] = 200 -> daala {2, 2, 200}
+   1->3: 100 + 600 < INF -> dist[3] = 700 -> daala {2, 3, 700}
+nikla {2, 2, 200} -> stops 2 > 1 -> continue   (yahin se 2->3 = 400 banta, par 2 stop ho chuke)
+nikla {2, 3, 700} -> stops 2 > 1 -> continue
 
 ans = dist[3] = 700
 ```
@@ -1007,7 +1016,6 @@ int countComponents(int n, vector<vector<int>> &edges) {
 ### TEMPLATE: TERA (steps PAIR me) vs MERA (size-loop)
 
 ```
-TEMPLATE:
    TERA (level PAIR me)                              │  MERA (per-layer SIZE-loop)
    ──────────────────────────────────────────────────┼──────────────────────────────────────
    st = {wordList}   (lookup + visited)              │  st = {wordList}

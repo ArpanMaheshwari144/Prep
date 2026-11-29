@@ -229,6 +229,7 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
 ```
 MIN-heap {freq, num}: sabse kam freq upar
 freq :  1 -> 3,  2 -> 2,  3 -> 1      k = 2   (map jis kram me de)
+{1,3} = freq 1, num 3
 
                                 {1,3}    {2,2} {3,1}
                                   ^           ^
@@ -476,12 +477,13 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 ### DRY-RUN (add 5,15,1,3)
 
 ```
-DRY: add 5,15,1,3
-   5  -> maxH{5}                              med 5
-   15 -> 15>5 minH{15}                        med (5+15)/2 = 10
-   1  -> 1<=5 maxH{5,1}                        med 5  (maxH bada)
-   3  -> 3<=5 maxH{5,3,1} farak2 -> 5 minH me -> maxH{3,1} minH{5,15}
-                                              med (3+5)/2 = 4 ✓
+add 5,15,1,3
+   5  -> maxH{5} -> med 5
+   15 -> 15>5 -> minH{15} -> med (5+15)/2 = 10
+   1  -> 1<=5 -> maxH{5,1} -> med 5  (maxH bada)
+   3  -> 3<=5 -> maxH{5,3,1}
+         farak 2 -> 5 minH me
+         maxH{3,1} minH{5,15} -> med (3+5)/2 = 4 ✓
 ```
 
 > [!IMPORTANT]
@@ -572,16 +574,21 @@ ans: "aab" -> "aba" · "aaab" -> ""
 > -> MAX-HEAP {count,char}. (top-k-frequent ka cousin: wahan k nikaale,
 > yahan har round 2 nikaalo taaki adjacent-safe.)
 >
-> **FEASIBILITY** (dry-run se khud nikli): possible tabhi: (maxCount-1) gap <= (n-maxCount) baaki. aab OK · aaab -> ""
+> **FEASIBILITY** (dry-run se khud nikli): possible tabhi: (maxCount-1) gap <= (n-maxCount) baaki.
+>
+> aab: gap 2 - 1 = 1, baaki 3 - 2 = 1 -> 1 <= 1 OK
+>
+> aaab: gap 3 - 1 = 2, baaki 4 - 3 = 1 -> 2 > 1 -> ""
+>
 > (alag check na bhi rakho: aakhri bacha count>1 khud pakad leta)
 
 ### VISUAL ("aaabbb")
 
 ```
-VISUAL ( "aaabbb" ):        heap (3,a)(3,b)
-   R1: pop a,b -> "ab"   -> (2,a)(2,b)
-   R2: pop a,b -> "abab" -> (1,a)(1,b)
-   R3: pop a,b -> "ababab" -> empty      => "ababab"
+heap (3,b)(3,a)
+   R1: pop b,a -> "ba"   -> (2,b)(2,a)
+   R2: pop b,a -> "baba" -> (1,b)(1,a)
+   R3: pop b,a -> "bababa" -> empty      => "bababa"
   ( "aaab": (3,a)(1,b) -> R1 "ab",(2,a) -> size1, count2>1 -> "" )
 ```
 
@@ -626,7 +633,7 @@ string reorganizeString(string s) {
             ans += maxHeap.top().second;
     }
     return ans;                             // heap khaali: saare char lag gaye
-}   // "aaabbb" -> ab, abab, ababab · "aaab" -> ab, (2,a) akela count 2 -> ""
+}   // "aaabbb" -> ba, baba, bababa · "aaab" -> ab, (2,a) akela count 2 -> ""
 ```
 
 

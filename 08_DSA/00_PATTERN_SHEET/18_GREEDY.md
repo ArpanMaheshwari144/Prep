@@ -179,19 +179,20 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 
 **DRY-RUN**
 ```
-DRY-RUN  gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
+gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
+   meriGaddiKaTank = tank (abhi wale start se) · kyeNegativeHua = total (poore chakkar ka)
    idx:   p0  p1  p2  p3  p4
    net:   -2  -2  -2  +3  +3
-   p0: tank -2 <0 -> tank=0, index=1     total -2
-   p1: tank -2 <0 -> tank=0, index=2     total -4
-   p2: tank -2 <0 -> tank=0, index=3     total -6
-   p3: tank +3                           total -3
-   p4: tank +6                           total  0
-   total 0 >= 0 -> return index = 3
+   p0: meriGaddiKaTank -2 < 0 -> meriGaddiKaTank = 0, index = 1 -> kyeNegativeHua -2
+   p1: meriGaddiKaTank -2 < 0 -> meriGaddiKaTank = 0, index = 2 -> kyeNegativeHua -4
+   p2: meriGaddiKaTank -2 < 0 -> meriGaddiKaTank = 0, index = 3 -> kyeNegativeHua -6
+   p3: meriGaddiKaTank +3 -> kyeNegativeHua -3
+   p4: meriGaddiKaTank +6 -> kyeNegativeHua 0
+   kyeNegativeHua 0 >= 0 -> return index = 3
 ```
 
 > [!IMPORTANT]
-> **CHAABI:** 2 accumulator: `tank` (abhi wale start se; minus hua to `0` + `index = i + 1`) aur `total` (poore circle ka, kabhi reset nahi). `total < 0` -> -1, warna `index`.
+> **CHAABI:** 2 accumulator: `meriGaddiKaTank` = tank (abhi wale start se; minus hua to `0` + `index = i + 1`) aur `kyeNegativeHua` = total (poore circle ka, kabhi reset nahi). `kyeNegativeHua < 0` -> -1, warna `index`.
 
 > [!WARNING]
 > **Galti:** reset pe `index = i`  ->  **Sahi:** `index = i + 1`
@@ -234,13 +235,14 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 ### DRY-RUN
 
 ```
-DRY-RUN: tasks=[A,A,A,B,B,B], n=2
+tasks=[A,A,A,B,B,B], n=2
    freq: A=3, B=3 -> maxFreq=3 (A frame banega)
    gadde = 3-1 = 2                 // A _ _ A _ _ A  -> 2 gaps
-   idleSlots = n*gadde = 2*2 = 4   // 4 khali slots (_ _ _ _)
-   B se bharo: min(3,2)=2 -> idleSlots = 4-2 = 2   // B har gap me 1 -> 2 slot bhare; 3rd B last column me A ke saath
-   idleSlots=2 > 0 -> ans = 6 + 2 = 8
-   picture:  A B idle A B idle A B    // 2 idle bache = wahi idleSlots
+   idleSlotes = n*gadde = 2*2 = 4   // 4 khali slots (_ _ _ _)
+   B se bharo: min(3,2) = 2 -> idleSlotes = 4-2 = 2
+   B har gap me 1 -> 2 slot bhare; 3rd B last column me A ke saath
+   idleSlotes = 2 > 0 -> tasks.size() + idleSlotes = 6 + 2 = 8
+   picture:  A B idle A B idle A B    // 2 idle bache = wahi idleSlotes
 ```
 
 ### TERMS: slot vs gadda (SAHI / GALAT tasveer)
@@ -335,7 +337,9 @@ index:   0 1 2 3 4 5
 s:       a b a b c c
 
 mp banana (har akshar ka AAKHRI index, aage wala purane ko overwrite karta):
-  i=0 a -> mp[a]=0 · i=1 b -> mp[b]=1 · i=2 a -> mp[a]=2 · i=3 b -> mp[b]=3 · i=4 c -> mp[c]=4 · i=5 c -> mp[c]=5
+  a: i=0 -> mp[a]=0 · i=2 -> mp[a]=2 -> a=2
+  b: i=1 -> mp[b]=1 · i=3 -> mp[b]=3 -> b=3
+  c: i=4 -> mp[c]=4 · i=5 -> mp[c]=5 -> c=5
   ant me:  a=2  b=3  c=5
 
 tukda 1: i=0, end = mp[a] = 2

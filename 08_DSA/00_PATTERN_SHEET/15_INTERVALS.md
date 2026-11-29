@@ -206,12 +206,12 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 ### SWEEP VISUAL
 
 ```
-SWEEP VISUAL (vertical line jhaadu t=9 pe = 2 bars overlap = PEAK):
+(vertical line jhaadu t=9 pe = 2 bars overlap = PEAK):
          0    5    10
                   ┃            <- jhaadu (sweep line) t=9 pe
   [2,4]    ██     ┃            t=2 shuru(+1) · t=4 khatam(-1)  (line se pehle nikal gayi)
   [6,10]       ███┃            t=6 shuru(+1) · t=10 khatam(-1) (line ANDAR se guzri)
-  [9,12]          ┃██          t=9 shuru(+1) · t=12 khatam(-1) (line ke pe shuru)
+  [9,12]          ┃██          t=9 shuru(+1) · t=12 khatam(-1) (line pe hi shuru)
                   ┃
                   ▲
                t=9 pe [6,10]+[9,12] dono ANDAR = 2 bars = PEAK = 2 rooms

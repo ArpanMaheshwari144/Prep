@@ -350,19 +350,19 @@ int diameterOfBinaryTree(TreeNode *root) {
 ```
 DIAMETER (upar)                      MAX PATH SUM
 -------------------------            -------------------------------------
-left  = height(L, maxDia)            left  = max(0, solve(L, maxi))   <- neg arm -> 0
-right = height(R, maxDia)            right = max(0, solve(R, maxi))
-maxDia = max(maxDia, left+right)     maxi  = max(maxi, left + node->val + right)  <- +node
-return 1 + max(left,right)           return node->val + max(left,right)           <- val, 1 nahi
+left  = height(L, maxDia)            left  = max(0, maxDepth(L, maxSum))   <- neg arm -> 0
+right = height(R, maxDia)            right = max(0, maxDepth(R, maxSum))
+maxDia = max(maxDia, left+right)     maxSum = max(maxSum, left + root->val + right)  <- +root
+return 1 + max(left,right)           return root->val + max(left,right)           <- val, 1 nahi
 ```
 
 ### VISUAL (junction)
 
 ```
-         node
+         root
         /    \
-    Lgain    Rgain      parent ko : node + max(L,R)   [EK sadak hi upar ja sakti]
-                        answer me : L + node + R      [junction pe DONO sadak, upar nahi]
+    Lgain    Rgain      parent ko : root + max(L,R)   [EK sadak hi upar ja sakti]
+                        answer me : L + root + R      [junction pe DONO sadak, upar nahi]
 ```
 
 ### DRY-RUN
@@ -374,9 +374,9 @@ return 1 + max(left,right)           return node->val + max(left,right)         
               /  \
             15    7
     @15 -> return 15   |   @7 -> return 7
-    @20 : maxi = 15 + 20 + 7 = 42 ;   return 20 + max(15,7) = 35
+    @20 : maxSum = 15 + 20 + 7 = 42 ;   return 20 + max(15,7) = 35
     @9  -> return 9
-    @-10: maxi = max(42, 9 + (-10) + 35) = 42 ;   return -10 + max(9,35) = 25
+    @-10: maxSum = max(42, 9 + (-10) + 35) = 42 ;   return -10 + max(9,35) = 25
 ```
 
 > [!IMPORTANT]
@@ -433,9 +433,11 @@ VISUAL:   preorder  [3] 9 20 15 7        inorder  9 | 3 | 15 20 7
 
 ```
 DRY-RUN (rootIndex aage badhta, pivot = inorder me root):
-  solve(0,4): root=3,  pivot=1 | L=solve(0,0)   R=solve(2,4)
-    solve(0,0): root=9,  pivot=0 | NULL, NULL   (leaf 9)
-    solve(2,4): root=20, pivot=3 | L=solve(2,2)=15   R=solve(4,4)=7
+  solve(0,4): rootIndex=0 -> root=3,  pivot=1 | L=solve(0,0)   R=solve(2,4)
+    solve(0,0): rootIndex=1 -> root=9,  pivot=0 | NULL, NULL   (leaf 9)
+    solve(2,4): rootIndex=2 -> root=20, pivot=3 | L=solve(2,2)   R=solve(4,4)
+      solve(2,2): rootIndex=3 -> root=15, pivot=2 | leaf 15
+      solve(4,4): rootIndex=4 -> root=7,  pivot=4 | leaf 7
 ```
 
 ### BF (linear scan) vs OPTIMIZE (map)

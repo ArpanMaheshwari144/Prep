@@ -113,8 +113,9 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 ### shuruaat + purani galti (24-Sep theek kiya)
 
 ```
-★ SHURUAAT (24-Sep theek kiya):  max = 1, min = 1, ans = INT_MIN,  loop i = 0 se.   // ans INT_MIN: 0 se [-2] pe 0 aata, sahi -2
-pehle max=min=nums[0], ans=0, loop 1 se tha -> nums[0] AKELA kabhi ans me nahi gaya
+★ SHURUAAT (24-Sep theek kiya):  maxi = 1, mini = 1, ans = INT_MIN, loop i = 0 se
+ans INT_MIN kyun: 0 se [-2] pe 0 aata, sahi -2
+pehle maxi=mini=nums[0], ans=0, loop 1 se tha -> nums[0] AKELA kabhi ans me nahi gaya
 -> [4,-3] pe 0 aata (sahi 4). niyam: loop 1 se ho to ans bhi nums[0] se; loop 0 se to 1 / INT_MIN se.
 ```
 
@@ -158,8 +159,9 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
 ### shuruaat + purani galti (24-Sep theek kiya)
 
 ```
-★ SHURUAAT (24-Sep theek kiya): max = 0, min = 0, ans = 0, loop i = 0 se.   n==1 -> return abs(nums[0]).   // 0 se theek: + me 0 kuch nahi jodta, abs kabhi minus nahi
-pehle max=min=nums[0], ans=0, loop 1 se -> nums[0] akela chhoot jaata ([9,-6] pe 6, sahi 9);
+★ SHURUAAT (24-Sep theek kiya): maxi = 0, mini = 0, ans = 0, loop i = 0 se · n==1 -> return abs(nums[0])
+0 se theek kyun: + me 0 kuch nahi jodta, abs kabhi minus nahi
+pehle maxi=mini=nums[0], ans=0, loop 1 se -> nums[0] akela chhoot jaata ([9,-6] pe 6, sahi 9);
 aur n==1 pe abs nahi tha ([-7] pe -7, sahi 7).
 ```
 
@@ -394,7 +396,7 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
 ```
      val       : [  1   2  -7   8   6  -4 ]
      bestLeft  : [  1   3   3  (8) 14  14 ]   (0..i)          <- aage
-     bestRight : [ 14  14  14 (14) 6  -4 ]   (i+1..n-1)      <- peeche
+     bestRight : [ 14  14  14 (14)  6  -4 ]   (i..n-1)        <- peeche, isliye bestRight[i+1] lo
      overlap dekh: index 3 pe bestLeft ka 8 AUR bestRight ka 14 -- dono me index 3 COMMON = do baar count (jhootha).
      isliye: left = [0..i], right = [i+1..n-1] -> ek AAGE shift -> index 3 dono me nahi. (ya left [0..i-1], right [i..n-1])
 ```
