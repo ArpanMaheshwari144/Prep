@@ -226,10 +226,10 @@ SAFAR (March: khaali folder)  ->  aaj (29-Nov)
 
 ---
 
-## [08_DSA](08_DSA) — 18 pattern · 189 problem + 172 REDO = 361 .cpp
+## [08_DSA](08_DSA) — 18 pattern · 194 problem + 173 REDO = 367 .cpp
 **Kya:** pattern-wise solved problems (sirf C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate** — pass karna hai. Ab naya nahi, sirf REVISE + redo.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 19 file, 185 sawaal. Har sawaal: SAWAAL (e.g. + kyun) · CHAABI · WARNING (teri purani galti) · CODE (tera code).
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 19 file, 190 sawaal. Har sawaal: SAWAAL (e.g. + kyun) · CHAABI · WARNING (teri purani galti) · CODE (tera code).
   - [00 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURU.md) (PEHLE YE · OA tools · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
   - [01 two pointer](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) · [02 sliding window](08_DSA/00_PATTERN_SHEET/02_SLIDING_WINDOW.md) · [03 hashing](08_DSA/00_PATTERN_SHEET/03_HASHING.md) · [04 prefix sum](08_DSA/00_PATTERN_SHEET/04_PREFIX_SUM.md) · [05 matrix](08_DSA/00_PATTERN_SHEET/05_MATRIX.md) · [06 stack](08_DSA/00_PATTERN_SHEET/06_STACK.md) · [07 binary search](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) · [08 linked list](08_DSA/00_PATTERN_SHEET/08_LINKED_LIST.md) · [09 design](08_DSA/00_PATTERN_SHEET/09_DESIGN.md)
   - [10 kadane](08_DSA/00_PATTERN_SHEET/10_KADANE.md) · [11 bit](08_DSA/00_PATTERN_SHEET/11_BIT_MANIPULATION.md) · [12 trees](08_DSA/00_PATTERN_SHEET/12_TREES.md) · [13 graphs](08_DSA/00_PATTERN_SHEET/13_GRAPHS.md) · [14 heap](08_DSA/00_PATTERN_SHEET/14_HEAP.md) · [15 intervals](08_DSA/00_PATTERN_SHEET/15_INTERVALS.md) · [16 backtracking](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) · [17 DP](08_DSA/00_PATTERN_SHEET/17_DP.md) · [18 greedy](08_DSA/00_PATTERN_SHEET/18_GREEDY.md)
@@ -239,14 +239,14 @@ SAFAR (March: khaali folder)  ->  aaj (29-Nov)
 | 01 | [TWO_POINTER](08_DSA/01_TWO_POINTER) | 18 | 11 | | 10 | [KADANE](08_DSA/10_KADANE) | 9 | 12 |
 | 02 | [SLIDING_WINDOW](08_DSA/02_SLIDING_WINDOW) | 17 | 13 | | 11 | [BIT_MANIPULATION](08_DSA/11_BIT_MANIPULATION) | 1 | 2 |
 | 03 | [HASHING](08_DSA/03_HASHING) | 16 | 18 | | 12 | [TREES](08_DSA/12_TREES) | 17 | 6 |
-| 04 | [PREFIX_SUM](08_DSA/04_PREFIX_SUM) | 7 | 11 | | 13 | [GRAPHS](08_DSA/13_GRAPHS) | 12 | 11 |
+| 04 | [PREFIX_SUM](08_DSA/04_PREFIX_SUM) | 7 | 11 | | 13 | [GRAPHS](08_DSA/13_GRAPHS) | 13 | 11 |
 | 05 | [MATRIX](08_DSA/05_MATRIX) | 4 | 7 | | 14 | [HEAP](08_DSA/14_HEAP) | 9 | 7 |
-| 06 | [STACK](08_DSA/06_STACK) | 15 | 8 | | 15 | [INTERVALS](08_DSA/15_INTERVALS) | 4 | 5 |
-| 07 | [BINARY_SEARCH](08_DSA/07_BINARY_SEARCH) | 13 | 11 | | 16 | [BACKTRACKING](08_DSA/16_BACKTRACKING) | 7 | 9 |
-| 08 | [LINKED_LIST](08_DSA/08_LINKED_LIST) | 13 | 8 | | 17 | [DP](08_DSA/17_DP) | 17 | 18 |
+| 06 | [STACK](08_DSA/06_STACK) | 15 | 9 | | 15 | [INTERVALS](08_DSA/15_INTERVALS) | 4 | 5 |
+| 07 | [BINARY_SEARCH](08_DSA/07_BINARY_SEARCH) | 13 | 12 | | 16 | [BACKTRACKING](08_DSA/16_BACKTRACKING) | 8 | 9 |
+| 08 | [LINKED_LIST](08_DSA/08_LINKED_LIST) | 14 | 9 | | 17 | [DP](08_DSA/17_DP) | 20 | 18 |
 | 09 | [DESIGN](08_DSA/09_DESIGN) | 3 | 6 | | 18 | [GREEDY](08_DSA/18_GREEDY) | 6 | 7 |
 
-**Naya maal (25-Nov se, sirf nayi trick wale; list = PROGRESS):** [150 RPN](08_DSA/06_STACK/14_evaluate_reverse_polish_notation.cpp) + [REDO_1](08_DSA/06_STACK/14_evaluate_reverse_polish_notation_REDO_1.cpp) (stack) · [763 partition labels](08_DSA/18_GREEDY/06_partition_labels.cpp) + [REDO_1](08_DSA/18_GREEDY/06_partition_labels_REDO_1.cpp) (greedy, aakhri index) · [853 car fleet](08_DSA/06_STACK/15_car_fleet.cpp) (stack, `stack<double>`) · [518 coin change II](08_DSA/17_DP/16_coin_change_II.cpp) (DP, ginti = take + notTake) · [981 time based key-value](08_DSA/07_BINARY_SEARCH/13_time_based_key_value_store.cpp) (BS, aakhri waqt <= timestamp). Sab sheet me apne pattern ke neeche.
+**Naya maal (25-Nov se, sirf nayi trick wale; list = PROGRESS):** [150 RPN](08_DSA/06_STACK/14_evaluate_reverse_polish_notation.cpp) + [REDO_1](08_DSA/06_STACK/14_evaluate_reverse_polish_notation_REDO_1.cpp) (stack) · [763 partition labels](08_DSA/18_GREEDY/06_partition_labels.cpp) + [REDO_1](08_DSA/18_GREEDY/06_partition_labels_REDO_1.cpp) (greedy, aakhri index) · [853 car fleet](08_DSA/06_STACK/15_car_fleet.cpp) (stack, `stack<double>`) · [518 coin change II](08_DSA/17_DP/16_coin_change_II.cpp) (DP, ginti = take + notTake) · [981 time based key-value](08_DSA/07_BINARY_SEARCH/13_time_based_key_value_store.cpp) (BS, aakhri waqt <= timestamp) · [143 reorder list](08_DSA/08_LINKED_LIST/14_reorder_list.cpp) + [REDO_1](08_DSA/08_LINKED_LIST/14_reorder_list_REDO_1.cpp) (stack, aakhir me `next = NULL`) · [787 cheapest flights](08_DSA/13_GRAPHS/13_cheapest_flights_k_stops.cpp) (queue {stops, node, dist}) · [count subsets K](08_DSA/17_DP/17_count_subsets_with_sum_k.cpp) / [count partitions diff](08_DSA/17_DP/18_count_partitions_with_difference.cpp) / [494 target sum](08_DSA/17_DP/19_target_sum.cpp) (DP) · [40 combination sum II](08_DSA/16_BACKTRACKING/08_combination_sum_ii.cpp) (sort + dupe skip). Sab sheet me apne pattern ke neeche.
 
 ---
 
