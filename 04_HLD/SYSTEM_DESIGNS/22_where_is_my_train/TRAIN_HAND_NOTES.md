@@ -56,11 +56,14 @@ API     GET  route/{trainNo}/towers   -> raaste ke tower ki list, phone me rakh 
 
 &nbsp;
 
----
+
+████████████████████████████████████████████████
 
 **1. Train me Arpan ka net band, GPS band. Phir bhi app ko batana hai train kahan hai.**
 
-**Arpan:** Mera phone, maan le Delhi se kahin ja raha hoon. Where Is My Train dekhega mere phone se kaunsa tower juda hai.
+**▸ Arpan ka jawab**
+
+Mera phone, maan le Delhi se kahin ja raha hoon. Where Is My Train dekhega mere phone se kaunsa tower juda hai.
 
 Jaise-jaise train chali, mere cellular me dande aa rahe; mere paas ka koi tower hai to mera phone aur aas-paas ka tower aapas me continuous baat kar rahe.
 
@@ -75,11 +78,14 @@ GPS kyun nahi: pehle socha GPS se connect kar dete hain, dikkat kya hai. Phir de
 
 *Technical me:* "kaunsa tower juda" = cell ID (har tower ki pehchaan, bina net / GPS ke phone ko pata), "5-10 km ke dayre me" = tower ki range, pakki jagah nahi (accuracy trade-off), GPS = battery + band jagah pe kamzor. · lohe ka dabba = GPS signal kamzor.
 
----
+
+████████████████████████████████████████████████
 
 **2. Train Rewari se nikli, agla station 40 km door. Beech me outer signal pe 25 minute ruki, phone poore 25 minute ek hi tower se juda. Timetable ke hisaab se is waqt tak agle station pahunch jaani thi.**
 
-**Arpan:** Main train me baitha, train bahar outer pe khadi, aur station pe mera dost khada.
+**▸ Arpan ka jawab**
+
+Main train me baitha, train bahar outer pe khadi, aur station pe mera dost khada.
 
 Aas-paas ka tower app pakad lega aur info update kar dega: ye abhi pahunchi nahi, abhi yahan khadi hai, aur neeche "train is delayed by 10 minutes", expected time 10 baje tha, ab 10:15 / 10:30.
 
@@ -87,11 +93,14 @@ Zaroori nahi jo train ka data humne store kar rakha, train wahi pahunch jaaye; w
 
 *Technical me:* timetable = shuruaat ka andaza (offline, phone me), asli khabar jeetti hai: "delayed by X min" + expected time (ETA, pakka nahi).
 
----
+
+████████████████████████████████████████████████
 
 **3. Train me Arpan ka net band. Dost station pe khada, uska net chal raha. Dost ke app ko kahin se khabar chahiye "ye train outer pe ruki hai". Jio ka tower apne user ki info Where Is My Train ko nahi deta.**
 
-**Arpan:** Jio ka tower hai aur Where Is My Train alag app; Jio ka tower apne users ki information bahar share nahi karega, bilkul sahi. To train me aur logon ka net bhi khula hoga aur GPS bhi; 500 me se 499 ka net band nahi.
+**▸ Arpan ka jawab**
+
+Jio ka tower hai aur Where Is My Train alag app; Jio ka tower apne users ki information bahar share nahi karega, bilkul sahi. To train me aur logon ka net bhi khula hoga aur GPS bhi; 500 me se 499 ka net band nahi.
 
 Ek-do-teen aadmiyon ne bhi net aur GPS on kar rakha hai to Where Is My Train ko wahi chahiye, unse location update kar lega aur info pass on kar dega.
 
@@ -101,11 +110,14 @@ Mere net band hone se farak nahi, par dost ka net on hona chahiye, kyunki update
 
 *Technical me:* tower ka data operator (Jio) ke paas, bahar nahi aata; khabar = train me jinka net chalu unka app server ko bheje (crowdsourcing), server se dost ke phone pe push (dost ka net chahiye). Mera apna hisaab mere phone pe offline.
 
----
+
+████████████████████████████████████████████████
 
 **4. Ye list kahan se: "tower 40817 = Jaipur se 25 km pehle". Railway ke paas tower ki list nahi, Jio / Airtel nahi dete. Tu ye list kaise banayega?**
 
-**Arpan:** Ye information hum apne aap se kar sakte hain. App ek jhatke me nahi banta, tukdon me: pehle UP ka, phir Delhi ka, phir iska, phir usko, phir joda.
+**▸ Arpan ka jawab**
+
+Ye information hum apne aap se kar sakte hain. App ek jhatke me nahi banta, tukdon me: pehle UP ka, phir Delhi ka, phir iska, phir usko, phir joda.
 
 Railway se hamein train ka bahut data mil sakta hai: kaunsa route kahan ja raha, kaunsi train kahan chalti. Phir maan le main Delhi se Jaipur gaya, dekh raha hoon is station ke beech 5 tower, us station ke beech 3, us ke beech 4.
 
@@ -115,7 +127,7 @@ Wo information app me daalni padegi, warna app chal hi nahi sakta. Mil gayi to m
 
 *Technical me:* "tukdon me, route ke hisaab se" = route-wise data collection, "app me daal do" = tower -> patri ki jagah wali list, phone me offline (lookup).
 
-**Maan lo tu akela ya 5 bande har route pe safar karke note karoge to saalon lagenge, aur Jio naya tower lagaye to list purani.**
+**▸ Maan lo tu akela ya 5 bande har route pe safar karke note karoge to saalon lagenge, aur Jio naya tower lagaye to list purani.**
 
 **Arpan:** Koi bhi patri ke aas-paas tower lagayega to rail department se permission leni padegi; tum aise hi rail ki property ke paas tower install nahi kar sakte.
 
@@ -131,7 +143,7 @@ Ab train Delhi se Jaipur chali, list se mila lunga: yahan 4 tower, yahan 5; towe
 
 *Technical me:* list ka source = data partner (jiske paas permission ka record), updates = naya / hata tower aate rahein, app ki list taaza (data refresh).
 
-**Maan lo railway bole: "ye data hamare paas hai hi nahi, kuch tower private zameen pe, unki permission kahin aur se".**
+**▸ Maan lo railway bole: "ye data hamare paas hai hi nahi, kuch tower private zameen pe, unki permission kahin aur se".**
 
 **Arpan:** Private zameen pe bhi tower aise nahi lagta: tower permissible height se upar hota hai, taar-baar sab alag system, aur jiske ghar pe laga use kiraya jaata.
 

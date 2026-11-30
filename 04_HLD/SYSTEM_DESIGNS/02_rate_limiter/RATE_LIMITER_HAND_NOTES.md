@@ -59,93 +59,111 @@ Numbers nahi: yahan koi faisla nahi badalte.
 
 &nbsp;
 
----
+
+████████████████████████████████████████████████
 
 **1. Server dab gaya, har request pe SMS ja raha, SMS company ka bill chadh raha.**
 
-**Arpan:** Mera ek app hai, ek service hai jiska main per din bill de raha. Kisi bande ne aake kuch chala diya, ab dhadadhad SMS ja rahe, bematlab. To limit lagao. Aisa nahi ki 1000 hai, 10,000 hai, 20,000 chal le. Ek bande ke liye kuch threshold hona chahiye. Rate limit ka kaam yahi hai, limit lagana.
+**▸ Arpan ka jawab**
+
+Mera ek app hai, ek service hai jiska main per din bill de raha. Kisi bande ne aake kuch chala diya, ab dhadadhad SMS ja rahe, bematlab. To limit lagao. Aisa nahi ki 1000 hai, 10,000 hai, 20,000 chal le. Ek bande ke liye kuch threshold hona chahiye. Rate limit ka kaam yahi hai, limit lagana.
 
 *Technical me:* "ek bande ke liye threshold" = rate limit per user, "limit lagao" = had paar to mana (429).
 
----
+
+████████████████████████████████████████████████
 
 **2. Ginti server apni memory me rakh raha. App 10 server pe, load balancer Ravi ki requests baant deta. Har server ke paas Ravi ki ginti kam, har server sochta "had me hai", Ravi 5 ki jagah 50 OTP le gaya.**
 
-**Arpan:** Maan le mere paas 5 aadmi khade, har ek bol raha "abhi had me hai, ek aur bhej sakta". Ye app to galat bata rahe. Main inko kahunga: tu chhod, tu mujhe bata, phir main bataunga kitni request hain. Ek server ne bataya 1, doosre ne 2, main count karta rahunga 1 + 2 + 3 + 4. Hisaab-kitaab main apne aap rakhunga.
+**▸ Arpan ka jawab**
+
+Maan le mere paas 5 aadmi khade, har ek bol raha "abhi had me hai, ek aur bhej sakta". Ye app to galat bata rahe. Main inko kahunga: tu chhod, tu mujhe bata, phir main bataunga kitni request hain. Ek server ne bataya 1, doosre ne 2, main count karta rahunga 1 + 2 + 3 + 4. Hisaab-kitaab main apne aap rakhunga.
 
 *Technical me:* "tu chhod, mujhe bata, hisaab main rakhunga" = central counter (Redis), "1 + 2 + 3 + 4" = har request pe ek hi jagah ginti +1.
 
-**Aur neeche (ginti Redis me hi kyun):**
+**▸ Neeche gaye: ginti Redis me hi kyun**
 
 **Arpan:** Ginti DB me nahi rakhenge, DB disk pe hai. Limiter har request ke aage khada hai, turant haan ya na chahiye, isliye Redis (RAM).
 
 *Technical me:* in-memory counter.
 
-**Isi pe ek aur misaal (mall ka bodyguard, diary):**
+**▸ Arpan ki ek aur misaal (mall ka bodyguard, diary)**
 
 **Arpan:** Aakhri had server tay nahi karta, peeche ek aadmi ki diary karti hai: har request pe ek ghatao, 0 hua to bas.
 
 *Technical me:* sab server ek hi jagah shared atomic DECR.
 
----
+
+████████████████████████████████████████████████
 
 **3. Ginti ka khaata ghadi se: 10:00-10:10 ek khaata, 10:10-10:20 agla, har khaate me 5. Ravi 10:09:58 pe 5 leta, khaata badla, 10:10:01 pe phir 5. 3 second me 10.**
 
-**Arpan:** Iska answer mujhe pehle se pata hai, padha tha tabhi ban pa raha. Had ek dabbe me rakh lete hain, har bande ke liye: is dabbe se token nikaalo aur aage badh jaao. Dabbe pe ek had hoti hai, 5 second me ek token ya 3 second me ek token. Wo apni raftaar se badhega, user apni raftaar se aayega. User aaye nahi to uske paas bahut saare token, to burst allow hai, koi dikkat nahi. Ye token bucket naam ka algorithm hai.
+**▸ Arpan ka jawab**
+
+Iska answer mujhe pehle se pata hai, padha tha tabhi ban pa raha. Had ek dabbe me rakh lete hain, har bande ke liye: is dabbe se token nikaalo aur aage badh jaao. Dabbe pe ek had hoti hai, 5 second me ek token ya 3 second me ek token. Wo apni raftaar se badhega, user apni raftaar se aayega. User aaye nahi to uske paas bahut saare token, to burst allow hai, koi dikkat nahi. Ye token bucket naam ka algorithm hai.
 
 *Technical me:* "dabbe se token nikaalo, aage badho" = token bucket, "apni raftaar se badhega" = refill rate (OTP pe: max 5, har 2 minute me 1, aam raftaar 10 min me 5, khaali baitha user ek saath 5 le sakta), "user aaye nahi to bahut token" = burst allow.
 
-**Maan lo pooche aur tareeke kaunse:**
+**▸ Maan lo pooche aur tareeke kaunse**
 
 **Arpan:** Token bucket, sliding window, fixed window, leaky bucket; par token bucket bahut popular hai.
 
 *Technical me:* fixed window (kinare pe dugni, upar wali dikkat), sliding window (ghadi khisakti), leaky bucket (ek raftaar se nikalta, burst nahi), token bucket (burst allow, simple), isliye token bucket chuna.
 
-**Aur neeche (token bharta kaun):**
+**▸ Neeche gaye: token bharta kaun**
 
 **Arpan:** Token bharne ki koi background job nahi, 10 crore dabbe kaun bharega. Request aayi tab hisaab: pichhli baar se kitna time beeta, utne token jodo (had tak), phir ek nikaalo.
 
 *Technical me:* lazy refill, tokens = min(max, tokens + (abhi - pichhla) x rate).
 
----
+
+████████████████████████████████████████████████
 
 **4. Ravi ke dabbe me 1 token. Script ne ek pal me 20 request maari, 10 server pe. Har server ne Redis se padha "tokens = 1", ek nikaala, 20 andar ghus gayi.**
 
-**Arpan:** Pehle bola: Ravi ko 10 alag server pe jaane hi mat do, uska ek home server, wahi se jaaye. Phir: Redis single thread application hai, wo ek waqt me ek hi chalata. Iska answer bhi pata hai: Lua script. Ye sab cheez ek hi baari me kar de, andar koi ghus hi na paaye. Jaise banking me update aur check ek hi me karte hain, wahi Lua script kar degi.
+**▸ Arpan ka jawab**
+
+Pehle bola: Ravi ko 10 alag server pe jaane hi mat do, uska ek home server, wahi se jaaye. Phir: Redis single thread application hai, wo ek waqt me ek hi chalata. Iska answer bhi pata hai: Lua script. Ye sab cheez ek hi baari me kar de, andar koi ghus hi na paaye. Jaise banking me update aur check ek hi me karte hain, wahi Lua script kar degi.
 
 *Technical me:* "Redis single thread" = Redis ek command ek waqt (par alag-alag GET aur DECR ke beech doosra server ghus sakta, isliye single thread akela kaafi nahi), "sab ek hi baari me, andar koi ghus na paaye" = Lua script (check + nikaalna atomic), "banking me update aur check ek me" = wahi atomic check-and-update.
 
-**Isi pe ek aur misaal (10 chhotu, ek token):**
+**▸ Arpan ki ek aur misaal (10 chhotu, ek token)**
 
 **Arpan:** Ravi ka ek hi token mere paas hai. 10 chhotu ek saath aaye to ek-ek karke jawab: pehle ko token, baaki ko "khatam, ghar jao".
 
 *Technical me:* atomic check + DECR.
 
-**Maan lo Lua script hi dheemi ho gayi ya atak gayi:**
+**▸ Maan lo Lua script hi dheemi ho gayi ya atak gayi**
 
 **Arpan:** Lua dheema ho ya atak jaaye to poora Redis atakta hai, isliye script chhota rakho, loop me nahi. Redis ek line me chalta, RAM hai, ek machine lakh command per second; zyada hoga to shard kar do, cluster hai to koi dikkat nahi.
 
 *Technical me:* Lua chalte waqt Redis aur kuch nahi karta (single thread), isliye script chhoti, loop nahi; ek node ~lakh ops / sec, zyada to Redis cluster (shard).
 
-**Maan lo counter wala tareeka (har request pe +1, pehli pe 60 sec ki umar). Ravi ki pehli request pe +1 ho gaya, umar lagane se pehle server gira.**
+**▸ Maan lo counter wala tareeka (har request pe +1, pehli pe 60 sec ki umar). Ravi ki pehli request pe +1 ho gaya, umar lagane se pehle server gira.**
 
 **Arpan:** Counter bina umar ke pada rahega, kabhi khatam nahi hoga, Ravi ka hisaab hamesha ke liye bigad gaya. To +1 aur umar do alag kaam nahi, ek hi kaam: ya dono likhe jaayein ya kuch nahi. Ladke ko bula ke bolo "+1 aur 60 dono ek saath likhna, beech me gira to kuch mat likhna, sab pehle jaisa". Kuch nahi hua to dobara try kar lo.
 
 *Technical me:* ladka = Redis (usse ek hi baar me dono kaam karwao) · "dono ek saath ya kuch nahi" = INCR + EXPIRE ek Lua script me (atomic, ya SET key 1 EX 60 NX + INCR); bina umar ka counter = key kabhi expire nahi, user hamesha block.
 
----
+
+████████████████████████████████████████████████
 
 **5. Limiter OTP Service ke andar. Script ki 1000 request LB se, beech ke server se hote hue OTP Service tak pahunchti, wahan mana. SMS nahi gaya, par raaste ke saare server bojh utha rahe.**
 
-**Arpan:** Mere ghar me ek security guard hai, wo kehta 10,000 log andar nahi aa sakte. Par wo main gate pe nahi, andar kamre me baitha hai. Ghar ke andar to 1000 log ghus gaye, galat ho gaya. Use bahar gate pe bitha de, ghar ke andar koi ghus hi na paaye, gate pe hi hata do.
+**▸ Arpan ka jawab**
+
+Mere ghar me ek security guard hai, wo kehta 10,000 log andar nahi aa sakte. Par wo main gate pe nahi, andar kamre me baitha hai. Ghar ke andar to 1000 log ghus gaye, galat ho gaya. Use bahar gate pe bitha de, ghar ke andar koi ghus hi na paaye, gate pe hi hata do.
 
 *Technical me:* "guard andar kamre me" = limiter service ke andar, "guard bahar gate pe" = limiter API gateway pe.
 
----
+
+████████████████████████████████████████████████
 
 **6. Gate ka guard ginti Redis se dekhta, Redis gira. Ya sabko jaane de ya sabko rok de. OTP button ke liye kya, home page (feed) ke liye kya?**
 
-**Arpan:** Redis gira hai, API gateway (bouncer) thodi gira. Redis ki to ek copy (replica) bhi hai; worst case sab gira.
+**▸ Arpan ka jawab**
+
+Redis gira hai, API gateway (bouncer) thodi gira. Redis ki to ek copy (replica) bhi hai; worst case sab gira.
 
 OTP band nahi kar sakte: kisi ka zaroori bank transfer ho raha, OTP nahi aaya to wo kya karega, rate limiter ka kaam ye nahi. Feed band karna bhi galat, koi zaroori reel upload kar raha ho. To dono khule rakho.
 
@@ -163,33 +181,39 @@ Aur suspicious kaun, ye dekhna rate limiter ka kaam hi nahi; rate limiter ne apn
 
 *Technical me:* "dono khule, bouncer 5-5 karke bheje" = Redis gira to fail-open, par har gateway apni memory me kachchi ginti se had lagaye (local fallback limiter, thoda dheela par pura khula nahi); "2-3 second me 5 OTP = shaq, sirf uska band" = OTP pe band sirf us user ka jo pattern tode (per-user block), baaki sabke liye khula; "suspicious kaun, limiter ka kaam nahi" = abuse / fraud detection alag hissa, limiter sirf had lagaye; Redis ki replica pehle. · local fallback me har gateway ko had / N (100 / 5 gateway = 20), warna user 5 gateway ghoom ke 500 le jaata.
 
-**Isi pe ek aur misaal (club ka bodyguard):**
+**▸ Arpan ki ek aur misaal (club ka bodyguard)**
 
 **Arpan:** Redis gira to bodyguard ko bolo: VIP ne reservation karwa rakha hai, unhe mat roko; aira-gaira nathu-khaira ko roko.
 
 *Technical me:* had ke andar wala jaata, sirf shaq wala rukta.
 
----
+
+████████████████████████████████████████████████
 
 **7. Script gate pe rukti, 429 khaati, par ruki nahi. Din-raat har second maarti, gate ko roz karodon "mana", Ravi ko farak nahi.**
 
-**Arpan:** Ek baar mana kiya, do baar mana kiya, teesri baar bhi aaya. "Ravi bhai, tum yahan aao, mere is dabbe se jaake baat karo, wo kuch samjhaayega, chhoti si toffee dega." Us dabbe me Ravi ka gala pakad ke wahin bitha denge: tu ab kahin nahi ja sakta, yahan se hil hi nahi sakta, is site ke liye tu permanent band.
+**▸ Arpan ka jawab**
+
+Ek baar mana kiya, do baar mana kiya, teesri baar bhi aaya. "Ravi bhai, tum yahan aao, mere is dabbe se jaake baat karo, wo kuch samjhaayega, chhoti si toffee dega." Us dabbe me Ravi ka gala pakad ke wahin bitha denge: tu ab kahin nahi ja sakta, yahan se hil hi nahi sakta, is site ke liye tu permanent band.
 
 Arpan (aur neeche: bouncer bhi roz 1000 se uljha, to pattern dekho): Pehle 1-2 baar chot khaayi to bouncer API gateway pe khada kiya. Ab bouncer bhi roz 1000 logon se uljha hai. To pattern dekho: ye banda roz-roz aa ke yahi kar raha? Haan to ban karo, WAF me daal do, block, kahani khatam.
 
 *Technical me:* "ek baar, do baar, teesri baar" = baar-baar had todne ka pattern, "alag dabba, yahan se hil nahi sakta" = ban list, "permanent band" = ban wala gate pe bina gine lautta.
 
-**Maan lo pattern pakadna kaise:**
+**▸ Maan lo pattern pakadna kaise**
 
 **Arpan:** Kafka peeche chhod do, Kafka se pattern nikalo ki ye kitni baar aaya, kya kiya, kaunse endpoint jhaankne ki koshish kari; ye sab dekho, us pattern ke hisaab se WAF me daal do. Aur ban kuch der ka hota hai, aisa nahi ki wo permanent rahega, kyunki IP badalte rehte hain.
 
 *Technical me:* "Kafka se pattern" = request log events -> Kafka -> consumer (abuse detection), "kaunse endpoint jhaanke" = endpoint scanning pakadna, phir WAF block list. "Ban kuch der ka" = IP ban pe umar (TTL), kyunki IP badalta aur ek IP ke peeche asli log bhi; upar wala "permanent band" = pakka pakda gaya user / account. Dono saath chalte.
 
----
+
+████████████████████████████████████████████████
 
 **8. OTP login se pehle, had phone number pe. Ravi ki script har baar naya number daalti, har number ki ginti 1. Had IP pe lagai to subah 9 baje office ke 500 log ek hi WiFi (IP) se, 5 OTP ke baad poora office atka.**
 
-**Arpan:** User login ho gaya to uski saari information aa jaati, userId hamare paas, wahan koi dikkat nahi; kuch kare to ban kar do. Login se pehle ki dikkat hai, to login pe thodi dheeli had chhod do.
+**▸ Arpan ka jawab**
+
+User login ho gaya to uski saari information aa jaati, userId hamare paas, wahan koi dikkat nahi; kuch kare to ban kar do. Login se pehle ki dikkat hai, to login pe thodi dheeli had chhod do.
 
 Par itni dheeli nahi ki koi script hazaar baar chala de. Google pe password kitni baar guess karega, 2, 3, 5 baar. Hazaar baar koi haath se type nahi karta, karega to intention theek nahi.
 
@@ -201,19 +225,19 @@ Office me hazaar log hain par hazaar log ek saath password nahi bhoolte, bhoole 
 
 *Technical me:* "login ke baad userId hamare paas" = userId pe kadi had, "login pe dheeli had" = login se pehle IP pe dheeli had, "insaan hazaar baar nahi, pattern notice" = script pattern pakadna, "IP ko WAF me daal do" = WAF.
 
-**Aur neeche (bot cloud machine se aata):**
+**▸ Neeche gaye: bot cloud machine se aata**
 
 **Arpan:** Bot cloud machine ki IP leke aata hai. AWS / Azure ki IP ka pattern ghar ya office ke WiFi se alag hota hai, aur unki list bhi public hai. Login / password page pe cloud ki IP WAF me band. Login pe IP ki kadi had kaam ki nahi: office me 100 log ek IP se, TCS jaise me lakhon.
 
 *Technical me:* datacenter IP ranges WAF block list; IP had kamzor nishaan, asli deewar MFA / passkey.
 
-**Maan lo login ki had aur baaki ki had ek hi?**
+**▸ Maan lo login ki had aur baaki ki had ek hi?**
 
 **Arpan:** Har user ki had: login pe uski apni had ki kitna login kar sakta, aur baaki pe baaki doosri had. Had paar hui to 429, thodi der baad aana.
 
 *Technical me:* per-endpoint limit (login ki alag kadi had, baaki API ki alag), had paar = 429 + Retry-After.
 
-**Maan lo had asli user pe hi bhaari padi:**
+**▸ Maan lo had asli user pe hi bhaari padi**
 
 **Arpan:** Main JP Morgan me kaam kar raha, wahan 5 baar galat password pe had; maine 5 baar galat daal diya to main ruk gaya, zaroori kaam tha, login nahi kar pa raha. Ek user bhi hamari wajah se pareshan hua.
 
@@ -223,45 +247,54 @@ Jahan tak mujhe lagta hai perfect solution passkeys aur Google / Microsoft Authe
 
 *Technical me:* "had asli user pe bhaari" = false positive (lockout), "passkeys / Authenticator" = MFA / passwordless (password guess ka raasta hi band), had + MFA saath.
 
----
+
+████████████████████████████████████████████████
 
 **9. Result ka din, subah 10 baje 1 crore bachche OTP maangte. Har bachcha apni had me, phir bhi OTP Service aur SMS company dono gire.**
 
-**Arpan:** Mere paas 2-3 log hain jo 10,000 logon ka kaam kar rahe, koi na koi girega hi. To log badha do, server badha do. Aur SMS company ko utni bheed mat jaane do, wo apne hisaab se kaam kar rahi. Line lagwa, aaram-aaram se: "jaao beta, ek-ek karke; tu nikal, ab tu nikal." Hamare aur SMS company ke beech ek cheez fit kar denge jo spike rok le. SMS ab ek ja, ek ja, dheela-dheela, aaram se.
+**▸ Arpan ka jawab**
+
+Mere paas 2-3 log hain jo 10,000 logon ka kaam kar rahe, koi na koi girega hi. To log badha do, server badha do. Aur SMS company ko utni bheed mat jaane do, wo apne hisaab se kaam kar rahi. Line lagwa, aaram-aaram se: "jaao beta, ek-ek karke; tu nikal, ab tu nikal." Hamare aur SMS company ke beech ek cheez fit kar denge jo spike rok le. SMS ab ek ja, ek ja, dheela-dheela, aaram se.
 
 *Technical me:* "log badha do, server badha do" = apne server scale, "line lagwa, ek-ek karke" = queue (Kafka), "beech me cheez jo spike rok le" = SMS company ki raftaar se worker / consumer, global had.
 
-**Maan lo OTP line me atka, der se nikla, tab tak bekaar.**
+**▸ Maan lo OTP line me atka, der se nikla, tab tak bekaar.**
 
 **Arpan:** Line me har OTP pe uski umar likh do. Line se nikalte waqt dekho, umar khatam to phenk do, bhejo hi mat. Agar OTP ki umar khatam ho gayi to use bhej hi kyun rahe ho, rok do; wo 60 second baad dobara maang lega. Tumne kabhi dekha hai, OTP maangte hain to neeche second chalte hain, 60, 59, 58, ki 60 second me OTP aa jaayega; nahi aaya to "Resend OTP" ka button aata hai. Bahut se bank me aisa hi hota hai. Wahi cheez yahan jodni hai.
 
 *Technical me:* umar = message TTL / expiry (line se nikalte waqt jaancho), purana OTP SMS company tak jaata hi nahi.
 
-**Isi pe ek aur raasta (log badhane ki jagah upar ek had: global cap, 503):**
+**▸ Arpan ka doosra jawab (log badhane ki jagah upar ek had: global cap, 503)**
 
 **Arpan:** Sale me 1 crore log aa gaye, har koi apni had me tha, phir bhi server gira, matlab hamara server bhar gaya. To apne server ke liye ek global cap rakh denge; uske upar jitni request aayein unhe 503 de denge: hum bhare hue hain, thodi der baad aana. Aur wahan jo kam zaroori kaam hai wo hatega; jo zyada zaroori hai, login, paise wala, wo chalta rahega.
 
 *Technical me:* "global cap, upar 503" = global / server-wide limit (503 Service Unavailable), "kam zaroori pehle hatao" = load shedding (priority: login / payment pehle, recommendation / analytics baad).
 
----
+
+████████████████████████████████████████████████
 
 **10. App 3 region me: Mumbai, US, Europe, har region ka apna Redis. Ravi VPN badal-badal ke teeno se OTP maangta, har Redis sochta "5 hi hue", 15 OTP le gaya.**
 
-**Arpan:** VPN se aa raha ho to uska ek particular region decide kar lete hain. Suppose uska region Mumbai, India ke servers. 3 se maara ya 10 se, uska main region India hai to count India ke Redis pe hoga, US aur Europe pe nahi. Wahi se count karo, wahi se dekho, uske hisaab se aage badhenge.
+**▸ Arpan ka jawab**
+
+VPN se aa raha ho to uska ek particular region decide kar lete hain. Suppose uska region Mumbai, India ke servers. 3 se maara ya 10 se, uska main region India hai to count India ke Redis pe hoga, US aur Europe pe nahi. Wahi se count karo, wahi se dekho, uske hisaab se aage badhenge.
 
 *Technical me:* "ek particular region decide" = home region, "count India ke Redis pe" = ginti ghar region ke Redis me.
 
-**Maan lo OTP login se pehle, sirf phone number aata. Ravi VPN se US gateway pe. US ko kaise pata is number ka ghar Mumbai?**
+**▸ Maan lo OTP login se pehle, sirf phone number aata. Ravi VPN se US gateway pe. US ko kaise pata is number ka ghar Mumbai?**
 
 **Arpan:** Phone number har desh ka alag hota hai, hamara +91 se shuru. VPN IP badal sakta hai, number nahi; VPN chala ke call karun to bhi +91 hi jaata. To +91 dekh ke ghar India, ginti India ke Redis me. Ravi sach me US shift hua aur wahan ka number liya, to uska ghar US hi hai.
 
 *Technical me:* "+91 se pata" = phone number ka country code se home region (koi alag register nahi chahiye), "IP badle, number nahi" = VPN se bachav.
 
----
+
+████████████████████████████████████████████████
 
 **11. Ravi ka dabba Redis me, abhi khaali (saare token use kar chuka). Ye app sirf OTP login nahi, ek dukaan bhi hai: home page (feed, kadam 6 wala) aur product page. Kharcha bachane ko company ne usi Redis me home page / product page ka cache bhi daal diya. Diwali sale ki raat sab page khol rahe, cache badhta gaya, Redis ki memory bhar gayi. Jagah banane ko Redis purani keys phenkne laga (LRU), Ravi ka dabba bhi chala gaya. Bouncer ko dabba mila nahi, naya Ravi samajh ke bhara dabba (5 token) bana diya, script 5 OTP aur le gayi, kisi ko pata nahi chala.**
 
-**Arpan:** Pehli baat to hum sochenge ki alag-alag Redis me rakho: home page / feed alag Redis me, Ravi ka alag Redis me, to kabhi dikkat nahi aayegi.
+**▸ Arpan ka jawab**
+
+Pehli baat to hum sochenge ki alag-alag Redis me rakho: home page / feed alag Redis me, Ravi ka alag Redis me, to kabhi dikkat nahi aayegi.
 
 Agar ek me hi rakhna hai (kharcha bachana hai) to phir hum LRU nahi laga sakte, kyunki dono important hain, kuch evict nahi kar sakte. Ravi ke token aise evict karne ke nahi, wo to use honge.
 
@@ -271,7 +304,7 @@ Product page Diwali ke baad ek-do din me thanda ho jaayega, tab use hata denge, 
 
 *Technical me:* "feed alag Redis, Ravi ka alag" = sach (limiter ka dabba) aur cache alag Redis me, "LRU hata do, Ravi ka mat hatao" = maxmemory-policy noeviction (Redis kuch nahi phenkta), "Diwali ke baad thanda, tab hatao" = cache pe TTL.
 
-**Maan lo ek hi Redis, LRU hata diya (noeviction). Diwali ki raat page itne padhe gaye ki TTL khatam hone se pehle hi memory bhar gayi. Ravi ki agli request pe bouncer ko dabbe se token nikaal ke likhna hai.**
+**▸ Maan lo ek hi Redis, LRU hata diya (noeviction). Diwali ki raat page itne padhe gaye ki TTL khatam hone se pehle hi memory bhar gayi. Ravi ki agli request pe bouncer ko dabbe se token nikaal ke likhna hai.**
 
 **Arpan:** Ab hamare paas raaste kam ho gaye, kyunki Redis ko bol diya kuch mat phenk; Redis itna bhar sakta hai ki kuch rakh hi na paaye. OTP wali cheez (Ravi ka dabba) nahi phenk sakte, warna dikkat.
 

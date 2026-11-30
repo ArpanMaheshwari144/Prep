@@ -68,45 +68,60 @@ API     POST search   -> "burger" + Ravi ke coordinates (lat / long)
 
 &nbsp;
 
----
+
+████████████████████████████████████████████████
 
 **1. Raat 10 baje Ravi "burger" likhta hai. Abhi sirf Postgres hai, 50 lakh restaurant, har ek ke naam aur menu me "burger" dhoondhna (LIKE '%burger%'), 8 second. Upar se "burgr" likha to ek bhi result nahi.**
 
-**Arpan:** Ravi ne burger likha, to uske aas-paas ka, geohash, uska latitude longitude hoga, aur uske aas-paas ke jitne restaurant me burger hai wo dikha denge. Ye wahi cheez hai jo Uber me karte, same. Ab usne "burger" nahi "burgr" likha, to Elasticsearch hai, ek cheez jo kuch bhi likho sahi option de degi: burger. Almost easy hai, pehle se padha hua.
+**▸ Arpan ka jawab**
+
+Ravi ne burger likha, to uske aas-paas ka, geohash, uska latitude longitude hoga, aur uske aas-paas ke jitne restaurant me burger hai wo dikha denge. Ye wahi cheez hai jo Uber me karte, same. Ab usne "burger" nahi "burgr" likha, to Elasticsearch hai, ek cheez jo kuch bhi likho sahi option de degi: burger. Almost easy hai, pehle se padha hua.
 
 *Technical me:* "aas-paas ke restaurant, latitude longitude" = geo filter (geohash / radius), "kuch bhi likho sahi option" = Elasticsearch (inverted index) + fuzzy search (typo tolerance). (bana-banaya: AWS OpenSearch / Elastic Cloud; hum sirf sikhate kya aur kaise dhoondhna, Foundations 12)
 
----
+
+████████████████████████████████████████████████
 
 **2. Search ab Elasticsearch se, asli data Postgres me. "Burger Singh" ne aaj ke liye dukaan band ki (chhutti), Postgres me "closed". Par Ravi ke search me Burger Singh abhi bhi aa raha, ES ke paas purani jaankari.**
 
-**Arpan:** Postgres aur Elasticsearch ko sync kar do: Burger Singh close ho gaya to close dikha do. Ye thodi hoga ki Burger Singh search me aana hi band; Zomato me restaurant aate hain, bas Closed dikhta hai, dikkat kya hai. To Postgres aur Elasticsearch ke beech sync job chala do: ye ab close ho chuka, to close.
+**▸ Arpan ka jawab**
+
+Postgres aur Elasticsearch ko sync kar do: Burger Singh close ho gaya to close dikha do. Ye thodi hoga ki Burger Singh search me aana hi band; Zomato me restaurant aate hain, bas Closed dikhta hai, dikkat kya hai. To Postgres aur Elasticsearch ke beech sync job chala do: ye ab close ho chuka, to close.
 
 *Technical me:* "Postgres aur ES sync" = DB -> search index sync (Postgres sach, ES search ki copy), "band dukaan Closed dikhe" = status field (filter / badge), thodi der ES peeche = eventual consistency.
 
----
+
+████████████████████████████████████████████████
 
 **3. Sync job har raat 2 baje. Paas wale "Burger Point" ne dopahar 1 baje menu me "Paneer Burger" joda, Postgres me turant. Shaam 8 baje Ravi "paneer burger" search kare, nahi aata; ES ko raat 2 baje pata chalega. Restaurant wala shikayat kar raha.**
 
-**Arpan:** Koi badlaav hua to ek single job chala do. Raat ko jo job chalegi wo to chalegi, par badlaav ho rahe to jaise hi Postgres me aaye, ek event bhej do Elasticsearch ko: ye bhi aa gaya, ye bhi kar de. Jaise S3 me hota hai, same jawab.
+**▸ Arpan ka jawab**
+
+Koi badlaav hua to ek single job chala do. Raat ko jo job chalegi wo to chalegi, par badlaav ho rahe to jaise hi Postgres me aaye, ek event bhej do Elasticsearch ko: ye bhi aa gaya, ye bhi kar de. Jaise S3 me hota hai, same jawab.
 
 **Arpan (Kafka kab):** Kafka numbers dekh ke decide karunga. Zomato jaise food delivery me ek saath zyada se zyada 20 hazaar order maano, wo seedha sambhal leta, Kafka ka matlab nahi. Haan, ekdum peak pe 1 lakh log ek saath aa gaye to gola ghoomta dikhao, "order place ho gaya", Kafka peeche sambhal lega. Amazon jaise ke liye Kafka soch sakta; Yelp kahan chalta (US / Europe) pata nahi, to wo alag baat.
 
 *Technical me:* "badlaav pe event" = change event (Postgres me badlaav hua to event), "raat wali job bhi" = reconciliation job (jo event chhoota wo pakde).
 
----
+
+████████████████████████████████████████████████
 
 **4. Ravi ne "burger" likha, 5 km ke andar 200 restaurant, screen pe 10. Upar wahi jinke naam me "burger" zyada; 4.9 km door 2 star sabse upar, 300 meter wali 4.6 star 15ve number pe. Kaun upar?**
 
-**Arpan:** Rating wale upar aayenge, par ye depend karta hai. Frontend pe sort ka option laga sakte: kilometer se sort ya rating se, user jo chune wo upar. Server ke paas saare restaurant rahenge, phone ke paas wahi jaayenge jo sort hue. Burger likha to saare aate hain: Burger King, naam me burger, menu me burger, neeche hi sahi par aate. Ravi ne "rating se sort" kiya to rating wale upar, chahe 4 km ho, 10 km ya 15 km.
+**▸ Arpan ka jawab**
+
+Rating wale upar aayenge, par ye depend karta hai. Frontend pe sort ka option laga sakte: kilometer se sort ya rating se, user jo chune wo upar. Server ke paas saare restaurant rahenge, phone ke paas wahi jaayenge jo sort hue. Burger likha to saare aate hain: Burger King, naam me burger, menu me burger, neeche hi sahi par aate. Ravi ne "rating se sort" kiya to rating wale upar, chahe 4 km ho, 10 km ya 15 km.
 
 *Technical me:* "sort ka option user chune" = sort param (rating / doori), "server ke paas saare, phone ko sorted pehle 10" = server-side sort (Elasticsearch me) + pagination.
 
----
+
+████████████████████████████████████████████████
 
 **5. Burger Singh ka band hone ka time: 10 users (2025) bolte "11 baje band", 1 user (Dec 2026) bolta "9 baje band". Ravi ko kaunsa dikhaoge?**
 
-**Arpan:** Pehle dekho maalik ne khud time daala hai ya nahi; Yelp me dukaan wala apna page claim karke time badal sakta hai. Maalik ne likha to wahi sach: DB me likho, event bhejo, Elasticsearch update. Na 10 users sahi, na 1 user. Maalik ne nahi likha to 2023, 2024, 2025, 2026 ke saare review dekho, kya pata sardi me jaldi band karta ho; jo sabse theek lage wo time dikhao.
+**▸ Arpan ka jawab**
+
+Pehle dekho maalik ne khud time daala hai ya nahi; Yelp me dukaan wala apna page claim karke time badal sakta hai. Maalik ne likha to wahi sach: DB me likho, event bhejo, Elasticsearch update. Na 10 users sahi, na 1 user. Maalik ne nahi likha to 2023, 2024, 2025, 2026 ke saare review dekho, kya pata sardi me jaldi band karta ho; jo sabse theek lage wo time dikhao.
 
 *Technical me:* source ki priority (owner-verified > crowdsourced), review history se time nikalna.
 

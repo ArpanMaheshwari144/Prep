@@ -80,67 +80,79 @@ API     WebSocket           -> message bhejna / aana (taar khula hai, iske liye 
 
 &nbsp;
 
----
+
+████████████████████████████████████████████████
 
 **1. Arpan ne Ravi ko "kahan hai?" bheja. Ravi ka phone har second server se poochta "mere liye kuch aaya?". 10 crore log aise poochh rahe, 99% baar jawab "kuch nahi". Server poochne walon se hi dab gaya.**
 
-**Arpan:** Server ko poochne ka mauka hi na do. Ravi ne kuch bheja to seedha bhej do, bas kaam khatam. Naam kya hai, technology kya hai, wo hogi koi. Bas beech me aisa dabba rakh do jo jaise hi kuch aaya, turant doosre bande ko bhej de. Kuch scene honge jahan pench phans sakta, jaise phone band hai, net nahi hai, wo aage dekhte.
+**▸ Arpan ka jawab**
+
+Server ko poochne ka mauka hi na do. Ravi ne kuch bheja to seedha bhej do, bas kaam khatam. Naam kya hai, technology kya hai, wo hogi koi. Bas beech me aisa dabba rakh do jo jaise hi kuch aaya, turant doosre bande ko bhej de. Kuch scene honge jahan pench phans sakta, jaise phone band hai, net nahi hai, wo aage dekhte.
 
 *Technical me:* "poochne ka mauka hi na do" = polling band, "beech ka dabba jo aate hi turant bhej de" = WebSocket (khula taar, server khud push kare).
 
-**Isi pe ek aur jawab (round me):**
+**▸ Arpan ka doosra jawab (round me aaya)**
 
 **Arpan:** 10 crore user hain, har koi poochhega "kuch aaya?" to dikkat. To ek taar khula rakh do. Purane time me hote the na, ek doosre ka taar hilaate the: haan bhai mil gaya, taar hila diya. Ek taar hai, usi se message chala jaayega; isi ko WebSocket kehte hain.
 
----
+
+████████████████████████████████████████████████
 
 **2. Arpan ne "kahan hai?" bheja, par Ravi ka phone band, 2 ghante baad on hoga. Taar toota pada hai. Server ke haath me message hai, bhejne ki jagah nahi.**
 
-**Arpan:** Server se bol do, ise thodi der apne paas rakh le, aisi jagah jahan baad me dekh paaye. Ek dabba bana le, usme rakh lo: "Arpan ne Ravi ko ye bheja hai." Ravi online hoga to use bhej denge, sanjo lo. Jaise papa ne mujhe paise de ke kahin bheja, aur uncle ji mile nahi, to main paise apne paas hi rakhunga, kharch ya phenk thodi dunga.
+**▸ Arpan ka jawab**
+
+Server se bol do, ise thodi der apne paas rakh le, aisi jagah jahan baad me dekh paaye. Ek dabba bana le, usme rakh lo: "Arpan ne Ravi ko ye bheja hai." Ravi online hoga to use bhej denge, sanjo lo. Jaise papa ne mujhe paise de ke kahin bheja, aur uncle ji mile nahi, to main paise apne paas hi rakhunga, kharch ya phenk thodi dunga.
 
 *Technical me:* "ek dabbe me rakh lo" = message store (pehle DB me save), "online hoga to bhej denge" = offline delivery.
 
-**Isi pe ek aur jawab (round me):**
+**▸ Arpan ka doosra jawab (round me aaya)**
 
 **Arpan:** Ravi offline hai to kya message nahi milega? Milega. WhatsApp har cheez DB me store karega, aisa nahi ki Ravi online nahi aaya to message le ke baitha rahe. Maan le papa ne mujhe ek dost ke paas kuch poochhne bheja, uska ghar band hai, to main message apne paas rakhunga; thodi der baad aaunga, ghar khula dikha to message de dunga. Ravi lift me hai, net nahi aa raha, to bhi message DB me hai, net aate hi chala jaayega.
 
-**Maan lo pooche message baantoge kis cheez se, chat id ya user id?** Arpan: Main cheez ye ki partition kis cheez pe ho raha. Chat id ke saath partition karenge, user id ke saath nahi.
+**▸ Maan lo pooche message baantoge kis cheez se, chat id ya user id?** Arpan: Main cheez ye ki partition kis cheez pe ho raha. Chat id ke saath partition karenge, user id ke saath nahi.
 
-**Aur neeche (DB kaunsa, Cassandra kyun):**
+**▸ Neeche gaye: DB kaunsa, Cassandra kyun**
 
 **Arpan:** Chat me likhai bahut hai, roz TB ke hisaab se, to data todna padega. Isliye Cassandra: wo disk pe bas neeche likhta jaata, likhai me bahut tez, aur khud hi machine pe baant deta. Chat id se baantunga, to ek chat ke saare message ek machine pe saath rahenge, aur har cheez ki 3 copy.
 
 *Technical me:* Cassandra = likhai bhaari (append-only commit log), partition key chat_id, 3 copy (RF 3).
 
----
+
+████████████████████████████████████████████████
 
 **3. 10 crore log, ek server sabke taar nahi pakad sakta, 100 server lage. Arpan ka taar server 3 pe, Ravi ka server 71 pe. Server 3 ko pata hi nahi Ravi kis server pe.**
 
-**Arpan:** Ek map rakh le apne paas, DSA wala map: ye is server pe hai, ye us server pe. Dhoondhne ki zaroorat nahi, O(1) time me mil gaya. Key-value pe rakh lo.
+**▸ Arpan ka jawab**
+
+Ek map rakh le apne paas, DSA wala map: ye is server pe hai, ye us server pe. Dhoondhne ki zaroorat nahi, O(1) time me mil gaya. Key-value pe rakh lo.
 
 *Technical me:* "DSA wala map, key-value" = session map in Redis (userId -> server), "O(1) me mil gaya" = seedha lookup.
 
-**Aur neeche (karodon taar, ek server ki memory):**
+**▸ Neeche gaye: karodon taar, ek server ki memory**
 
 **Arpan:** Subah sabne ek saath app khol li, karodon taar khule hain, ek server ki memory jawab de degi. To bahut saare chat server laga do aur aage LB khada kar do. Har server pe bhi har taar ke liye alag aadmi nahi bithana: event loop jaisa, kuch hi thread hain aur jis taar pe message aaya bas usi ko sambhalte.
 
 *Technical me:* event loop (Netty: kam thread, bahut connection) + LB ke peeche kai WebSocket server.
 
-**Maan lo ek server gira, uske 1 lakh log ek second me dobara judne aaye:**
+**▸ Maan lo ek server gira, uske 1 lakh log ek second me dobara judne aaye**
 
 **Arpan:** Sab users ek saath server pe hit karenge to dikkat, server dobara gir jaayega, use garam hone ka time chahiye. To backoff plus jitter: thodi-thodi request ek saath jaayengi, aisa nahi ki das crore sidha chale jaayein.
 
 *Technical me:* reconnect storm -> exponential backoff + jitter (har phone alag waqt pe dobara jude).
 
----
+
+████████████████████████████████████████████████
 
 **4. Server 3 ko pata chal gaya Ravi server 71 pe. Message 71 tak kaise pahunche? Har server baaki 99 se seedha taar jode? 100 x 99 taar, kal 500 server to aur zyada.**
 
-**Arpan:** Ravi online hai, hume pata hai wo kis server pe. Maan le saamne 10 ladke khade, maine ek chhote ladke ko kaha: "jo address tere paas hai, use le ke chala ja, wahan koi aadmi hoga, use ye pakda de." Wo dekhega "haan bhai, ye wo ladka hai", aur message pakda dega.
+**▸ Arpan ka jawab**
+
+Ravi online hai, hume pata hai wo kis server pe. Maan le saamne 10 ladke khade, maine ek chhote ladke ko kaha: "jo address tere paas hai, use le ke chala ja, wahan koi aadmi hoga, use ye pakda de." Wo dekhega "haan bhai, ye wo ladka hai", aur message pakda dega.
 
 *Technical me:* 10 ladke = 10 chat server · "chhota ladka address le ke jaaye" = Redis pub/sub (har server apne channel ko sunta), "wahan wale ko pakda de" = server 71 apne channel se le ke Ravi ke taar pe bheje.
 
-**Isi pe ek aur jawab (round me):**
+**▸ Arpan ka doosra jawab (round me aaya)**
 
 **Arpan:** Main server 1 pe khada hoon, Ravi server 100 pe; ek server pe nahi hain, to baat kaise ho? Maan le mere saamne 10 log khade hain, main unme se Ravi ko jaanta hoon. Maine chhotu bulaya: "dekh, saamne blue shirt wala ladka hai, use ye message pahuncha de." "Aur kisi ko jaanna hai?" "Nahi, bas use pahuncha de, aage wo dekh lega." Matlab ek aisi cheez rakh lo jise pata ho Ravi kahan hai: map rakh lo, Redis rakh lo, kuch bhi. Redis me TTL rakh do, Ravi ping karta rahega ki online hai. Arpan server 1, Ravi server 100, map me likha hai, to "Ravi kis taar pe hai, ja wahan pahuncha".
 
@@ -148,23 +160,29 @@ Ye bilkul YouTube jaisa hai. Maine CarryMinati ko subscribe kar rakha hai, 500 l
 
 *Technical me:* "jise pata ho Ravi kahan" = session map (Redis, TTL), "jinhone haath uthaya unhe do" = Redis pub/sub (channel subscribe kiya, usi pe message).
 
----
+
+████████████████████████████████████████████████
 
 **5. Arpan ne 500 logon ke group me "kal party hai" bheja. 500 log 60 server pe bikhre. Har member ke liye alag message, to ek message ke peeche 500 kaam, aur aise messages har second.**
 
-**Arpan:** Use ek dabbe me rakh lo, 500 log khud aayenge sunne. Kahin rakh do, 500 log jab chahe apna aake sunte rahenge.
+**▸ Arpan ka jawab**
+
+Use ek dabbe me rakh lo, 500 log khud aayenge sunne. Kahin rakh do, 500 log jab chahe apna aake sunte rahenge.
 
 *Technical me:* "ek dabbe me rakh lo" = group message DB me ek baar (chat_id = college-gang), "500 log khud aayenge sunne" = members wahi ek message padhein, 500 copy nahi.
 
-**Isi pe ek aur jawab (round me):**
+**▸ Arpan ka doosra jawab (round me aaya)**
 
 **Arpan:** Group me message bheja to kya 500 members ko alag-alag jaayega? Nahi, pagal hai kya. Use ek dabbe me phenk do. 500 logon ki ek chat hai, us dabbe me message daal do; jo online aayega, use wo dikhta rahega.
 
----
+
+████████████████████████████████████████████████
 
 **5b. Group "college-gang" me Arpan ka message #980 "kal party hai" DB me save ho gaya (har message pe ek number, kaun lagata ye kadam 7 me), par pub/sub tak pahunchne se pehle chat server gir gaya. Message DB me pada hai, 500 tak gaya hi nahi.**
 
-**Arpan:** Ek server thodi hai, hamara backup server hoga. Maan le mujhe ek message kai logon ko pahunchana hai.
+**▸ Arpan ka jawab**
+
+Ek server thodi hai, hamara backup server hoga. Maan le mujhe ek message kai logon ko pahunchana hai.
 
 Papa ne bola "jaake ye 3-4 ghar hain, inko message pahuncha de", main jaane wala tha par achanak kuch ho gaya, nahi ja paaya. To kya message ruk jaayega? Matlab maan le ek chhotu hai jo maine message ke liye rakha.
 
@@ -174,7 +192,7 @@ Main sochunga ye chhotu kabhi bimar pad gaya to dikkat ho jaayegi, isliye 1-2 ch
 
 *Technical me:* "1-2 chhotu extra" = relay ki 1-2 copy (backup), ek gira to doosra kaam uthaye.
 
-**Isi pe ek aur jawab (round me):**
+**▸ Arpan ka doosra jawab (round me aaya)**
 
 **Arpan:** Kram dekho: message aaya to pehle DB me save karwana padega. Agar pehle college-gang ko bhej diya aur wo gaya hi nahi, to message kho jaayega. DB me save hai to safe hai, server gire ya kuch bhi gire. To DB me save karo aur saath likh do sent = false: abhi gaya nahi. WhatsApp ke paas sab ka track hona chahiye: ye gaya, ye nahi gaya, kab gaya.
 
@@ -182,7 +200,7 @@ Maan le papa ne koi kaam bola, maine "baad me kar dunga" bol ke parchi jeb me ra
 
 *Technical me:* sent = false wala status = outbox row, "wapas aa ke dekhe aur bheje" = relay.
 
-**Maan lo backup chhotu aa gaya, par #980 bhejna baaki hai ye baat to gire hue server ke dimaag me thi. Backup ko pata kaise chale?**
+**▸ Maan lo backup chhotu aa gaya, par #980 bhejna baaki hai ye baat to gire hue server ke dimaag me thi. Backup ko pata kaise chale?**
 
 **Arpan:** Ek aur scene soch: main hoon aur chhotu hai, chhotu se roz message bhijwata hoon. Maan le ek message chhotu ko bhijwana hai, par mujhe kuch kaam aa gaya, mujhe abhi nikalna padega, aur chhotu thodi der baad aayega.
 
@@ -192,11 +210,14 @@ Chhotu andar aayega, dekhega "achha, Arpan bhai ko kuch kaam hoga, chale gaye", 
 
 *Technical me:* deewar ki parchi = outbox (hamare DB ki table, message ke saath ek saath, dono ya koi nahi (batch), DB me "ye bhejna hai" wali row), chhotu = relay (outbox ki row padh ke pub/sub pe daale). Server gire to bhi parchi DB me hai, jo chhotu aaye wahi padh le.
 
----
+
+████████████████████████████████████████████████
 
 **5c. Pehla chhotu gira nahi tha, bas der se tha. Wo bhi wapas aa gaya aur backup chhotu bhi; dono ne deewar ki parchi padhi aur #980 bhej diya. 500 logon ko "kal party hai" do baar.**
 
-**Arpan:** Status rakh lo apne paas. Chhotu parchi padh ke message bhej de to parchi pe DONE likh de, aur mote register me bhi DONE. Dono jagah, kyunki hisaab mote register me bhi rakhna aur parchi pe bhi.
+**▸ Arpan ka jawab**
+
+Status rakh lo apne paas. Chhotu parchi padh ke message bhej de to parchi pe DONE likh de, aur mote register me bhi DONE. Dono jagah, kyunki hisaab mote register me bhi rakhna aur parchi pe bhi.
 
 Ab koi aaya, dekha parchi pe neeche DONE likha hai, to kaam ho gaya, koi dikkat nahi. Kaam hua to parchi pe DONE aur register pe DONE; nahi hua to na parchi pe DONE na register pe.
 
@@ -206,11 +227,14 @@ Message bheja to apni parchi pe tick laga diya, kaam khatam. Chhotu gir bhi jaay
 
 *Technical me:* parchi pe DONE = outbox (hamare DB ki table) ki row ka status (bhejna baaki -> DONE), mota register = messages table, dono ek saath (dono ya koi nahi, batch). Par "bhejna" DB ke bahar hota hai (pub/sub), isliye bhejna aur DONE likhna ek transaction nahi ban sakte: bhej diya aur DONE likhne se pehle gira to agla chhotu phir bhejega. Isliye agla kadam (5d).
 
----
+
+████████████████████████████████████████████████
 
 **5d. Dono chhotu ne ek hi pal me parchi padhi. Dono ko DONE nahi dikha, kyunki abhi kisi ne likha hi nahi tha. Dono 500 logon ko bhejne nikal pade.**
 
-**Arpan:** Do chhotu ko thode time antar pe bhejo, aisa nahi ki dono ek hi time pe pahunchein. Aur 500 logon tak ek chhotu message nahi pahuncha sakta, to bahar ek aadmi khada kar do jo un 500 logon ko dekh raha.
+**▸ Arpan ka jawab**
+
+Do chhotu ko thode time antar pe bhejo, aisa nahi ki dono ek hi time pe pahunchein. Aur 500 logon tak ek chhotu message nahi pahuncha sakta, to bahar ek aadmi khada kar do jo un 500 logon ko dekh raha.
 
 (WhatsApp ke andar 500 ko ek saath bhej deta hai, uske paas kuch hoga, wo hamein nahi pata.) Chhotu parchi dekh ke us aadmi ke paas jaata: "hello bhai, ye message hai, ye tumhe 500 logon ko bhejna hai".
 
@@ -220,19 +244,25 @@ Aadmi bolega: "ye message to abhi chala gaya yaar, ise dobara kyun bhejna, disca
 
 *Technical me:* parchi = outbox ki row · bahar wala aadmi = fan-out service (group ke 500 ko bhejne wala), message ka number #980 = idempotency key, wahi number dobara aaye to discard (dedup fan-out pe). Kadam 6 wali key ki hi doosri kahani: wahan phone pe key, yahan bhejne wale aadmi pe. "Time antar" = chhotu alag-alag waqt pe utheinge, par asli bachav aadmi ka "ye chala gaya" wala check hai.
 
----
+
+████████████████████████████████████████████████
 
 **5e. Maan lo aage: do message hain, #982 "kal Goa chalte hain" aur #983 "shaam 5 baje taiyaar rehna". Bahar wale aadmi ko #982 ki parchi mili, wo "thodi der me bhej dunga" bol ke chai peene chala gaya. Uski jagah doosra aadmi aaya, use #983 mila aur usne turant bhej diya. Logon ko pehle "shaam 5 baje" dikha, "kal Goa" baad me.**
 
-**Arpan:** Do parchi ek saath daal li, 982 aur 983, kyunki do message hain. Ho sakta hai kuch dheema ho, wo message ja hi nahi paaye aur uske peeche wala aage chala jaaye. To hum dekh lenge kaunsa message pehle aaya tha, wahi pehle jaayega, uske baad doosra. Ek time specific hota hai: is samay pe ye pehle aaya tha, to wahi pehle jaayega, uske baad doosra message.
+**▸ Arpan ka jawab**
+
+Do parchi ek saath daal li, 982 aur 983, kyunki do message hain. Ho sakta hai kuch dheema ho, wo message ja hi nahi paaye aur uske peeche wala aage chala jaaye. To hum dekh lenge kaunsa message pehle aaya tha, wahi pehle jaayega, uske baad doosra. Ek time specific hota hai: is samay pe ye pehle aaya tha, to wahi pehle jaayega, uske baad doosra message.
 
 *Technical me:* parchi = message (number ke saath) · "kaunsa pehle aaya" = server ka sequence number (#982, #983, kadam 7 / 12), phone usi kram me lagaye; #983 pehle aa gaya to bhi #982 ke baad hi dikhe.
 
----
+
+████████████████████████████████████████████████
 
 **6. Arpan lift me, Ravi ko "hi" bheja. Message server pe save ho gaya, par "pahuncha" wala jawab lift me kho gaya. Phone ko laga gaya hi nahi, "hi" dobara bheja. Ravi ko "hi hi".**
 
-**Arpan:** Message Ravi ke paas chala gaya, par hum lift me the to jawab hamare paas nahi aaya, humein laga nahi gaya. To jab network aaye tab bol do "haan bhai, chala gaya", double tick dikha do.
+**▸ Arpan ka jawab**
+
+Message Ravi ke paas chala gaya, par hum lift me the to jawab hamare paas nahi aaya, humein laga nahi gaya. To jab network aaye tab bol do "haan bhai, chala gaya", double tick dikha do.
 
 Network nahi aaya to wo dobara bhej deta, do "hi" pahunch gaye. To message ek baar issue karwao, doosri baar discard kar do. Ek key rakh lo: "hi" aaya, iske paas ek key hai.
 
@@ -240,11 +270,11 @@ Doosra aaya, same person ko ja raha aur key same hai, to mana kar do: "ye messag
 
 *Technical me:* "ek key rakh lo, key same to mana" = clientMsgId (idempotency key), "doosri baar discard" = dupe copy chhodo, "network aaye to double tick" = "pahuncha" ka jawab dobara bhejo.
 
-**Isi pe ek aur jawab (round me):**
+**▸ Arpan ka doosra jawab (round me aaya)**
 
 **Arpan:** Server dheema tha, ya mujhe laga "hi" gaya nahi, ya server ne retry kar diya, kuch bhi ho sakta hai, aur do message aa gaye. Har message ke paas ek key hogi. Server dekhega "ye 'hi' to abhi aaya tha, ye dobara kyun aa raha?" Same key hai to discard. Par main khud papa ko "hi" do baar bheju to dono jaayenge, wo theek hai; sirf retry wala dohra rukta hai.
 
-**Maan lo ulta: Ravi ke phone ka "mil gaya" kho gaya, server ne message dobara bheja.**
+**▸ Maan lo ulta: Ravi ke phone ka "mil gaya" kho gaya, server ne message dobara bheja.**
 
 **Arpan:** ("ID jodna bas, sab me ID jodna; same ID to idempotency, server reject kar dega; bas chhota connect rakh.") Wahi key, lene wale ke phone pe: Ravi ka phone message ka number (seq / clientMsgId) dekhe, pehle aa chuka to dobara mat dikhao.
 
@@ -255,15 +285,18 @@ Doosra aaya, same person ko ja raha aur key same hai, to mana kar do: "ye messag
 *Technical me:* clientMsgId = retry ka dohra rokta; user ne khud do baar bheja = do alag message (do alag id), theek.
 Isi key ki doosri kahani = 5d: bahar wala aadmi jo 500 ko jaanta, wahi #980 dobara aaye to "ye to chala gaya" bol ke parchi phaad de.
 
----
+
+████████████████████████████████████████████████
 
 **7. Group me Arpan ne "kal party" bheja, usi second Ravi ne "kahan?". Kuch members ko "kahan?" pehle dikha. Dono phone ki ghadiyan bhi 2 second aage-peeche.**
 
-**Arpan:** Numbering kar do: jisne pehle bheja uska pehla aayega, saaf seedhi baat. Phone nahi lagayega number, phone lagayega to clash ho jaayega. Phone ko thodi pata kaunsa message pehle aaya, phone to bas message bhejne wala banda hai. Server ko pata hai kaunsa pehle aaya, kis time aaya. Server lagayega number.
+**▸ Arpan ka jawab**
+
+Numbering kar do: jisne pehle bheja uska pehla aayega, saaf seedhi baat. Phone nahi lagayega number, phone lagayega to clash ho jaayega. Phone ko thodi pata kaunsa message pehle aaya, phone to bas message bhejne wala banda hai. Server ko pata hai kaunsa pehle aaya, kis time aaya. Server lagayega number.
 
 *Technical me:* "numbering kar do" = sequence number, "server lagayega number" = server ka sequence, har chat ka apna (#980, #981), "phone ko thodi pata" = phone ki ghadi pe bharosa nahi.
 
-**Isi pe ek aur jawab (round me):**
+**▸ Arpan ka doosra jawab (round me aaya)**
 
 **Arpan:** Number kai cheezon ka jod hai, jaise Snowflake ID: usme timestamp hota hai aur aur bhi cheezein; Snowflake andar apna kaam karti hai. Phone ki ghadi pe chhoda to dikkat: maan le Ravi New Zealand me hai, New Zealand ki ghadi India se aage hai, to Ravi ka message hamesha pehle lagega, chahe maine 1:02 pe bheja aur Ravi ne 1:03 pe. Isliye server tay karega, jaise PUBG me server tay karta hai. Server ki apni ghadi hai, ek jaisa time (UTC jaisa). Arpan ka pehle aaya to Arpan pehla, Ravi doosra.
 
@@ -271,7 +304,7 @@ Aur "server dheema ho gaya to number peeche" WhatsApp jaise app ke liye bolna aj
 
 *Technical me:* phone ki ghadi pe bharosa nahi (clock skew, timezone) -> server ka number (Snowflake / sequence).
 
-**Maan lo "kal party" ko #980 mila par DB me save hone me atka, Ravi ka "kahan?" #981 pehle pahunch gaya. Ravi ka phone yaad rakhe "aakhri #981", net gaya, wapas aaya, "#981 ke baad do" bola. #980 chhoot gaya?**
+**▸ Maan lo "kal party" ko #980 mila par DB me save hone me atka, Ravi ka "kahan?" #981 pehle pahunch gaya. Ravi ka phone yaad rakhe "aakhri #981", net gaya, wapas aaya, "#981 ke baad do" bola. #980 chhoot gaya?**
 
 **Arpan:** Server chootiya thodi hai. Server har cheez bhej raha to record bhi rakh raha: ye bhej diya, ye bhej diya, teesra nahi gaya, chautha gaya, phir teesra bhi gaya.
 
@@ -289,27 +322,36 @@ To 2 bhej do, 1 aate hi turant 1 bhej do. Chat me thodi der pehla message baad m
 
 *Technical me:* register = delivery record · "server ka record, ye gaya ye nahi" = har user ka delivery record (store-and-forward; group me har member ka bas ek number "yahan tak pahuncha", kadam 9), reconnect pe "jo nahi gaya wo sab do", phone ke aakhri number se nahi; "sort karke daal do" = sequence number se phone pe ordering; "FR me tay" = ordering kitni strict, requirement ka faisla.
 
----
+
+████████████████████████████████████████████████
 
 **8. Ravi ko unread ginti dikhani hai: "12 naye message". Group me 980 message, 500 member.**
 
-**Arpan:** Ek ginti rakh lo, Redis me ya map me ya DB me: Ravi ne itne message padh liye. 50 padh liye, ab neeche 12 aur hain, to 12 ke 12 turant uske phone me daal do.
+**▸ Arpan ka jawab**
+
+Ek ginti rakh lo, Redis me ya map me ya DB me: Ravi ne itne message padh liye. 50 padh liye, ab neeche 12 aur hain, to 12 ke 12 turant uske phone me daal do.
 
 *Technical me:* "ek ginti rakh lo, Ravi ne itne padh liye" = read count (har member ka har chat me ek ginti), "12 aur hain" = unread = chat ke kul message - Ravi ke padhe (980 - 968 = 12). Ginti hai, message ka ID nahi ghatate.
 
----
+
+████████████████████████████████████████████████
 
 **9. Arpan ne #975 "kal party" bheja, Info me dekhna kis-kis ne padha. Har message x har member ki line = 980 x 500 = 4.9 lakh entry. Ravi ka number 968, Sita ka 978. Kisne padha?**
 
-**Arpan:** Group me double tick aata hai, Info me jaake dekhte hain kisne padha. Ravi ne nahi padha, Sita ne padh liya. Maine 975 bheja, Sita ka 978, iska matlab Sita ne 975 padha, tabhi uski ginti 978 hui. Ravi ne 968 padha, matlab wo bahut der se offline hai, ya pahuncha to usne ye message read nahi kiya. Number ghata lo, isse pata pad jaayega kisne padha, kisne nahi.
+**▸ Arpan ka jawab**
+
+Group me double tick aata hai, Info me jaake dekhte hain kisne padha. Ravi ne nahi padha, Sita ne padh liya. Maine 975 bheja, Sita ka 978, iska matlab Sita ne 975 padha, tabhi uski ginti 978 hui. Ravi ne 968 padha, matlab wo bahut der se offline hai, ya pahuncha to usne ye message read nahi kiya. Number ghata lo, isse pata pad jaayega kisne padha, kisne nahi.
 
 *Technical me:* "ginti 978, matlab 975 padha" = read watermark (number >= 975 to padha), "number ghata lo" = har member ka bas ek number, 4.9 lakh ki jagah 500.
 
----
+
+████████████████████████████████████████████████
 
 **10. Arpan ne group me party ka 200 MB ka video bheja. Chat server ke raaste DB me save hoga aur 500 ko isi raaste. Taar chhote text ke liye bane the, video ne sab jam kar diya.**
 
-**Arpan:** Video ke liye alag taar jod do. Aaj 200 MB, kal koi 500 MB ya 1 GB bhi bhej sakta. Ise yahan se hatao, alag raaste pe bhej do. Ek alag machine rakh lo: "tu video hai, tu idhar ja", hamari chat block na kare. Video ko wahin pada rehne do, uska ek chhota URL bana do aur sabme bhej do, wo wahin se dekh lenge. Ek insaan bitha do: "video aayi, mere paas aa ja, main chhota URL bana ke bhej deta hoon", chat server pe koi dikkat nahi.
+**▸ Arpan ka jawab**
+
+Video ke liye alag taar jod do. Aaj 200 MB, kal koi 500 MB ya 1 GB bhi bhej sakta. Ise yahan se hatao, alag raaste pe bhej do. Ek alag machine rakh lo: "tu video hai, tu idhar ja", hamari chat block na kare. Video ko wahin pada rehne do, uska ek chhota URL bana do aur sabme bhej do, wo wahin se dekh lenge. Ek insaan bitha do: "video aayi, mere paas aa ja, main chhota URL bana ke bhej deta hoon", chat server pe koi dikkat nahi.
 
 *Technical me:* "alag machine, alag raasta" = S3 (chat server ke bahar), "chhota URL sabme bhejo" = message me sirf link, "wahin se dekh lenge" = video S3 / CDN se.
 
@@ -317,29 +359,35 @@ To 2 bhej do, 1 aate hi turant 1 bhej do. Chat me thodi der pehla message baad m
 
 *Technical me:* presigned URL (server ki key se sign, chhoti umar), thumbnail alag.
 
----
+
+████████████████████████████████████████████████
 
 **11. Ravi ke naam ke neeche "online". Ravi ka phone lift me band, taar tootne ka signal server tak pahuncha hi nahi. 2 ghante se Ravi "online" dikh raha, phone band pada.**
 
-**Arpan:** Ek register me likh liya "Ravi online hai". Ab har 3-5 second baad Ravi ko hilaunga, haath maarunga: "Ravi, tu online hai?" "Haan bhai, online hoon, pareshaan mat kar." Phir haath maara, jawab nahi diya. Phir maara, phir jawab nahi. 2-3 baar hilaya aur jawab nahi diya, to register se Ravi ka naam kaat diya, ab wo offline.
+**▸ Arpan ka jawab**
+
+Ek register me likh liya "Ravi online hai". Ab har 3-5 second baad Ravi ko hilaunga, haath maarunga: "Ravi, tu online hai?" "Haan bhai, online hoon, pareshaan mat kar." Phir haath maara, jawab nahi diya. Phir maara, phir jawab nahi. 2-3 baar hilaya aur jawab nahi diya, to register se Ravi ka naam kaat diya, ab wo offline.
 
 *Technical me:* "register me Ravi online" = presence entry (Redis), "har 3-5 second hilaunga" = heartbeat, "2-3 baar jawab nahi to naam kaat diya" = heartbeat chhoote to entry mite (TTL), "last seen" dikhe.
 
-**Isi pe ek aur jawab (round me):**
+**▸ Arpan ka doosra jawab (round me aaya)**
 
 **Arpan:** Jaise hospital me koi admit hota hai to heart beat chalti rehti hai, usse pata lagta hai patient zinda hai. Waise hi har 5-10 second phone ping karta rahe ki online hai, Redis me daalte raho. Ping band to Redis se entry hat jaayegi, matlab online nahi.
 
-**Maan lo Ravi chahta hi nahi ki sabko dikhe:**
+**▸ Maan lo Ravi chahta hi nahi ki sabko dikhe**
 
 **Arpan:** Aajkal WhatsApp pe privacy hai, sabko na dikhe; app me setting se band kar lein. Ye ek feature hai, itna bada feature bhi nahi.
 
 *Technical me:* last seen privacy setting (server bhejne se pehle setting dekhe).
 
----
+
+████████████████████████████████████████████████
 
 **11b. Ravi online aaya. Uske phone me 500 contacts. Server "Ravi online hai" ki khabar 500 ko bheje? Lakhon log har minute online / offline, har baar 500-500 khabar ka toofan, aur 500 me se zyada tar ne Ravi ka naam us waqt screen pe dekha hi nahi.**
 
-**Arpan:** WhatsApp mujhe notification bhej ke thodi batayega ki dost online hai. Jisne Ravi ki chat khol rakhi hai, bas use dikhao. Maan lo 500 me se 10 ne chat khol rakhi, to 500 ko kyun, 10 ko dikhao.
+**▸ Arpan ka jawab**
+
+WhatsApp mujhe notification bhej ke thodi batayega ki dost online hai. Jisne Ravi ki chat khol rakhi hai, bas use dikhao. Maan lo 500 me se 10 ne chat khol rakhi, to 500 ko kyun, 10 ko dikhao.
 
 Jaise gaon me 500 log aur ek dukaan. Electronics ki dukaan pe nayi LED aayi, to dukaan wala 500 logon ke ghar thodi jaayega, ya bahar board laga ke raah chalte ko thodi dikhayega.
 
@@ -349,11 +397,14 @@ Maine chat kholi to bas server ko pata lag gaya, ab wo usi khule taar pe mujhe k
 
 *Technical me:* "dukaan ke andar aaya" = chat kholi to phone server ko bolta "Ravi ka status mujhe batate rehna" (subscribe), chat band = unsubscribe. Ravi online hua to server sirf subscribers ko bataye (presence pub/sub). Online dekhna ho to chat kholni padti, isiliye.
 
----
+
+████████████████████████████████████████████████
 
 **12. Ravi ne Arpan ko "kal milte hain" phir "nahi, parso" bheja. Pehla server S1 se gaya, doosra S2 se, S1 dheema tha. Arpan ke phone pe pehle "nahi, parso" aaya, phir "kal milte hain". Arpan galat samjha.**
 
-**Arpan:** Pehle to koshish karo ki ek chat ke dono message ek hi server se jaayein. Phir bhi alag server se gaye, to bhi hume pata hai server pe pehle kaun aaya tha: "kal milte hain" pehla, "nahi, parso" doosra.
+**▸ Arpan ka jawab**
+
+Pehle to koshish karo ki ek chat ke dono message ek hi server se jaayein. Phir bhi alag server se gaye, to bhi hume pata hai server pe pehle kaun aaya tha: "kal milte hain" pehla, "nahi, parso" doosra.
 
 Aisa nahi ki jo phone pe pehle pahuncha wo pehle dikhe (pehle aaya pehle paaya), aisa mat rakho. Jab dono phone pe pahunch jaayein, phone unhe sahi kram me laga ke dikhaye.
 
@@ -361,17 +412,17 @@ Aur S1 bahut dheema ho to S2 wale ko rok ke nahi rakhenge, message to jaana hi h
 
 *Technical me:* "server pe pata kaun pehle aaya" = har chat ka sequence number (block 7), "phone sahi kram me lagaye" = client number se sort kare, aane ke kram se nahi, "dheeme ke liye doosra mat roko" = deliver turant, baad me reorder.
 
-**Isi pe ek aur jawab (round me):**
+**▸ Arpan ka doosra jawab (round me aaya)**
 
 **Arpan:** Group me maine bheja "hi bhai logo kaise ho", phir "shaam ko ghoomne chalte hain". Dono alag server pe ja sakte hain, maan lo server 1 aur server 3. Server 3 tez tha, usne apna pehle nikaal diya; server 1 thoda dheema. To neeche wala upar dikhega. To peeche ek banda khada kar do: sab pe number likha hai, pehla ye tha, doosra ye; pehla aate hi number se sort karke dikha do. Thodi der upar-neeche dikh sakta, par kuch second ki baat hai, aakhir me sort ho jaayega. 1 minute, 10 minute peeche chal raha ho, aisa nahi; aisa ho to us server ko hatao, doosra laao.
 
-**Aur neeche (ek server ya alag-alag, trade-off):**
+**▸ Neeche gaye: ek server ya alag-alag, trade-off**
 
 **Arpan:** Isme trade-off hai. Ek chat ke saare message ek hi server se bhejo to kram pakka, par wo server dheema hua to saare message ruk jaayenge. Alag-alag server se bhejo to koi nahi rukta, par kuch message pehle pahunch sakte, unhe phone pe sort kar do. Jaise 3 ladke 3 message le ke aaye, main har ek se poochhunga "tere paas kab aaya", jo pehle aaya wo pehle.
 
 *Technical me:* ek chat ek server = kram aasaan par ek dheema to sab ruke (head-of-line blocking); kai server = koi nahi rukta, phone number se sort kare.
 
-**Maan lo interviewer kheeche: number kaun lagayega, aur ye number kabhi khatam to nahi hoga?**
+**▸ Maan lo interviewer kheeche: number kaun lagayega, aur ye number kabhi khatam to nahi hoga?**
 
 **Arpan:** Har ladke se poochho "tu kab aaya", aur us time ko hi number bana do. Time hamesha badhta hai, to number bhi badhta jaata hai, aur phone usi number se kram laga ke dikhata hai.
 
@@ -381,13 +432,13 @@ Zyada gehra pooche to ek ID rakh lo. Par "ye number kabhi khatam nahi hoga" jais
 
 *Technical me:* "time ko hi number" = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), "har group ka apna server, ghadi usi ki" = ek chat hamesha ek hi server pe (chat id se server tay), isliye usi server ki ghadi aur counter se kram theek; server 20 pe gaya to wahan number pichhle aakhri number ke aage se shuru. "ek ID" = har chat ka sequence number. Kamzor jawab = number / had ka daava ("long ki had itni, kabhi nahi bharega"), kyunki interviewer use kheench sakta. Mazboot jawab = sirf dhaancha. Had yaad aa gayi to bonus line: long (64-bit) me lagbhag 9.2 x 10^18 (9 ke baad 18 zero), aur counter har chat ka alag. Range jaisa kuch aur pooche to: "padhte waqt dekha tha isliye yaad hai, baaki net se dekh lete".
 
-**Isi pe ek aur raasta (number Redis se):**
+**▸ Arpan ka teesra jawab (number Redis se)**
 
 **Arpan:** Number Redis se le lo, har chat ka ek counter, 44 ke baad 45. Redis ek baar me ek hi number deta, to do message ko same number kabhi nahi milega. Message pe jo time dikhta hai wo server ki ghadi ka, par kram usi number se lagega.
 
 *Technical me:* har chat ka seq = Redis INCR; dikhne wala time = server ki ghadi (NTP), kram = seq.
 
-**Maan lo group me 500 log hain. Har message pe 500 logon ka server dhoondhna padega?**
+**▸ Maan lo group me 500 log hain. Har message pe 500 logon ka server dhoondhna padega?**
 
 **Arpan:** 500 baar kyun bhejunga. Mere saamne 10 log baithe hain jo ek hi server se jude hain, maan lo server 4. Message aaya to bas "server 4 pe bhej do". Server 4 pe ek baitha ho ya 500, mujhe lena-dena nahi, mera kaam message dena hai. Aage server 4 apne logon ko dega.
 

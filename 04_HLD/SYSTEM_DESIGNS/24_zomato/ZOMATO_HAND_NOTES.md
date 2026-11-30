@@ -77,11 +77,14 @@ API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas
 
 &nbsp;
 
----
+
+████████████████████████████████████████████████
 
 **0. Arpan ka pehla dhaancha: user -> Zomato app -> server -> AWS RDS Postgres. Har restaurant ka menu bhi DB se aa raha.**
 
-**Arpan:** Zomato pe restaurant bahut hain, area wise depend karta; main Whitefield me rehta hoon to wahan thode kam, Electronic City jaise kahin aur zyada. Har restaurant ka ek menu hota hai, Burger Singh ka ek.
+**▸ Arpan ka jawab**
+
+Zomato pe restaurant bahut hain, area wise depend karta; main Whitefield me rehta hoon to wahan thode kam, Electronic City jaise kahin aur zyada. Har restaurant ka ek menu hota hai, Burger Singh ka ek.
 
 Isko kahin aisi jagah store kar doon, cache ya Redis me, jisse baar-baar meri DB query hit na ho.
 
@@ -93,11 +96,14 @@ To DB se cache me job chala denge: DB me menu change hua to wo cache me update k
 
 *Technical me:* "menu ek dabbe me, DB se aage" = cache (Redis), "DB me menu badla to cache update" = write pe cache update (writes kam, reads zyada).
 
----
+
+████████████████████████████████████████████████
 
 **1. Arpan Whitefield ke PG se app kholta hai. Server 15 km ke andar ke restaurant ki list kaise nikalega, rating / doori se sort? Har baar Postgres me har restaurant ki doori nikaalega?**
 
-**Arpan:** App khula, location on karwao (off hai to popup), GPS se latitude longitude aa jaayega, GPS ka hisaab alag cheez, uske peeche nahi jaata.
+**▸ Arpan ka jawab**
+
+App khula, location on karwao (off hai to popup), GPS se latitude longitude aa jaayega, GPS ka hisaab alag cheez, uske peeche nahi jaata.
 
 Lat / long se uske aas-paas 15 km ka gola banao, gole ke andar jitne restaurant, maan lo 10, unme 8 open 2 closed; 8 dikha do, 2 pe closed ka mark laga do. Band restaurant list se hatenge nahi, closed dikhenge.
 
@@ -117,11 +123,14 @@ Ek soch ye bhi: list taiyaar karke Twitter jaisa app me push kar do (fan-out), a
 
 *Technical me:* "lat / long se 15 km ka gola" = geo / radius search, "sabko wahi list, ek dabbe me" = area ke naam pe list cache (Redis) + TTL, "DB badla to dabbe me closed" = write pe cache update, "ek server lock leke laaye" = cache stampede pe lock, "app me push" = fan-out.
 
----
+
+████████████████████████████████████████████████
 
 **2. Neha Whitefield ke kinare pe hai, KR Puram ki taraf. Uske 15 km me do-teen restaurant aate jo Arpan ke 15 km me nahi. "Whitefield" ki seema kaun tay karega, Neha ko kaunsi list?**
 
-**Arpan:** Ye cheez Uber me ho chuki. Kinare wale ki bhi ek hi location hoti hai, uske PG ka address ya Whitefield me aayega ya KR Puram me; do location nahi ho sakti.
+**▸ Arpan ka jawab**
+
+Ye cheez Uber me ho chuki. Kinare wale ki bhi ek hi location hoti hai, uske PG ka address ya Whitefield me aayega ya KR Puram me; do location nahi ho sakti.
 
 Jo bhi location hai uske lat / long se 15 km wali list ban jaayegi, uske app me aayegi, cache me rakhi jaayegi. Ho sakta hai Arpan ki list aur iski list thodi alag ho, bilkul maanta hoon.
 
@@ -131,11 +140,14 @@ Area ke andar area, jaise Uber me poora area kaata phir uske andar bhi.
 
 *Technical me:* "area ke andar area, har ek ki list" = grid / geohash cell (Uber jaisa), har cell ki list cache me; "har user ki alag nahi" = cell ke naam pe key.
 
----
+
+████████████████████████████████████████████████
 
 **3. Menu dekh ke Burger Singh se burger order kiya. Order Burger Singh tak kaise pahunchega? Kitchen full ho ya maal khatam ho to?**
 
-**Arpan:** Zomato pe restaurant onboard hota hai to sab baat hoti: roz ki capacity kitni, kitna serve kar sakte; jaise Uber driver ke liye license chahiye.
+**▸ Arpan ka jawab**
+
+Zomato pe restaurant onboard hota hai to sab baat hoti: roz ki capacity kitni, kitna serve kar sakte; jaise Uber driver ke liye license chahiye.
 
 Burger out of stock ho to restaurant ko app me out of stock update karna padega. Arpan ka order Burger Singh pe gaya, unhone dekha Whitefield se order aaya, Uber jaisa accept kiya.
 
@@ -147,11 +159,14 @@ Aas-paas 5 km ke driver: 10 km bahut door, 3 km kam, 5 km sweet spot. Driver ne 
 
 *Technical me:* "accepted -> ready -> delivering" = order status flow (state DB me), "mere phone pe" = notification / webhook, "restaurant 5 km ke driver bulaye" = driver dispatch (radius), tracking = Uber wali.
 
----
+
+████████████████████████████████████████████████
 
 **4. Burger 7:30 pe ready, sabse paas wala driver 5 km door, aane me 15 min. Tab tak burger counter pe thanda ho raha. NFR me khana garam likha tha. Driver ko kab bulayega?**
 
-**Arpan:** Ek burger banne me maan lo 15 min, chhota order. Bada order hai, 10, 20, 30 burger, to driver ko turant nahi bula sakte, 15 min me 10 burger nahi bante. Matlab driver ka aana order ki quantity pe depend karta.
+**▸ Arpan ka jawab**
+
+Ek burger banne me maan lo 15 min, chhota order. Bada order hai, 10, 20, 30 burger, to driver ko turant nahi bula sakte, 15 min me 10 burger nahi bante. Matlab driver ka aana order ki quantity pe depend karta.
 
 Restaurant khud dekhe: ek burger hai, 10-15 min lagenge, to driver bula lo "aa jao, 15 min me ready rakh denge"; 2 burger hain to ek ban gaya phir bulao.
 
@@ -163,11 +178,14 @@ Zomato andar kya karta mujhe nahi pata, jaanna bhi nahi, docs padh ke jawab nahi
 
 *Technical me:* "quantity se ready time, driver ko wahi time" = prep-time estimate se driver dispatch (driver tab pahunche jab khana ready).
 
----
+
+████████████████████████████████████████████████
 
 **5. (Jab FR me restaurant khud accept dabaye; auto-accept wale design me ye scene nahi banta.) Raat 9 baje order gaya, par Burger Singh ki taraf se na accept aaya, na reject (app band pada, ya counter pe koi nahi). Arpan "order placed" ki screen dekh raha. System kya karega?**
 
-**Arpan:** Yahan jawab hamare paksh ya vipaksh me nahi. Onboarding pe poochh lenge kitni der me jawab doge; unhone kaha 1-2 minute. Us din 2-3 min me jawab nahi diya, to ek time window hogi, kyunki user ko atka ke nahi rakh sakte.
+**▸ Arpan ka jawab**
+
+Yahan jawab hamare paksh ya vipaksh me nahi. Onboarding pe poochh lenge kitni der me jawab doge; unhone kaha 1-2 minute. Us din 2-3 min me jawab nahi diya, to ek time window hogi, kyunki user ko atka ke nahi rakh sakte.
 
 Order 2-3 min (ya 1-1.5 min, bahut hai) unki screen pe rahega, user ko gola ghoomta dikhega "abhi final nahi hua". Window me accept nahi hua to user ko bol do order fail ho gaya, dobara try karo, kya pata is baar screen pe koi ho.
 
@@ -177,11 +195,14 @@ Zomato ki terms andar kya hain mujhe nahi pata, wo net pe bhi nahi milti; main h
 
 *Technical me:* "2-3 min window, phir fail" = accept timeout + auto-cancel, "paisa tabhi jab accept" = accept ke baad hi paisa (warna refund).
 
----
+
+████████████████████████████████████████████████
 
 **6. Diwali ki raat 9 baje. Subah Burger Singh ne app me bataya aaj 300 burger bana sakta hai. 9 baje 2 minute me 800 log Burger Singh pe "order" dabate. Order Burger Singh tak kaise, "order placed" kab, aur baaki 500 ka kya?**
 
-**Arpan:** Pehli baat quantity: onboarding pe aur roz restaurant batata aaj kitni capacity, kitni dish bana sakta. Burger Singh ne kaha 300, to 300 hi andar.
+**▸ Arpan ka jawab**
+
+Pehli baat quantity: onboarding pe aur roz restaurant batata aaj kitni capacity, kitni dish bana sakta. Burger Singh ne kaha 300, to 300 hi andar.
 
 Ek aaya, quantity dekhi, hai, to atomic transaction me ek kam: 300 -> 299 -> 298 ... -> 1 -> 0. 0 hote hi khatam, agle ko order hi nahi hoga, out of stock.
 
@@ -191,11 +212,14 @@ Order placed tabhi dikhao jab stock ho: stock tha to order placed, khatam. Burge
 
 *Technical me:* "har order pe ginti dekho, ek kam" = atomic conditional update (`UPDATE ... SET qty = qty - 1 WHERE qty > 0`), "300 hi andar" = capacity gate, "stock tha to order placed, button nahi" = auto-accept (asal Zomato partner app me accept hota, kai restaurant POS se auto-accept lagaate), "Kafka nahi" = is scale pe queue ki zaroorat nahi (zaroori nahi, galat nahi).
 
----
+
+████████████████████████████████████████████████
 
 **7. Burger Singh ki ginti 300, abhi 299 ho chuke. Arpan aur Rahul ek hi pal me order dabate, dono ko "1 bacha" dikhta, dono andar, 301. Kaise rokega? (Diwali pe kai server, dono server ne ginti ek hi pal me 299 padhi, likhne se pehle.)**
 
-**Arpan:** Ginti ka counter ek hi hai, chahe Redis me chahe kisi me; dono server usi se baat kar rahe. Redis ek baar me ek hi command chalata, do ko ek saath nahi le sakta.
+**▸ Arpan ka jawab**
+
+Ginti ka counter ek hi hai, chahe Redis me chahe kisi me; dono server usi se baat kar rahe. Redis ek baar me ek hi command chalata, do ko ek saath nahi le sakta.
 
 Postgres me rakho to bhi same, transaction DB hai: update maaro "bacha >= 1 hai? haan, ek ghatao", 0 ho gaya. Jiski request ek millisecond bhi pehle pahunchi usko mil gaya, doosre ko 0 dikha: "out of stock, order nahi ho paaya".
 
@@ -206,11 +230,14 @@ Dono bilkul ek hi pal me aaye (bahut rare) to bhi ek ko hi milega, jo lucky; tra
 *Technical me:* "ek counter, check + ghatao ek saath" = atomic decrement (Redis DECR / Lua, ya `UPDATE ... SET bacha = bacha - 1 WHERE bacha >= 1`), pehle wale ko = first come first served; banking ke do counter aur inventory ke aakhri iPhone jaisa.
 
 
----
+
+████████████████████████████████████████████████
 
 **8. Raat 9:00:10 pe Burger Singh ka aakhri burger bik gaya. Redis ka menu abhi "burger available" (TTL 9:03 tak). 9:01 pe Ravi app kholta, burger dikhta, order dabata. "Out of stock pehle hi dikhe" wala FR kaise bachega?**
 
-**Arpan:** Redis me ginti rakhta hi nahi, sirf menu; ginti DB me. Ginti bhi Redis me rakhi to bahut saare restaurant, Redis bahut bada. DB me out of stock hua to event jaaye, chhotu Redis ko bole parchi phaad de: menu hata do ya out of stock kar do. Peeche ek job Redis aur DB ka milaan karti rahe; TTL khatam pe naya menu aa hi jaayega.
+**▸ Arpan ka jawab**
+
+Redis me ginti rakhta hi nahi, sirf menu; ginti DB me. Ginti bhi Redis me rakhi to bahut saare restaurant, Redis bahut bada. DB me out of stock hua to event jaaye, chhotu Redis ko bole parchi phaad de: menu hata do ya out of stock kar do. Peeche ek job Redis aur DB ka milaan karti rahe; TTL khatam pe naya menu aa hi jaayega.
 
 *Technical me:* cache invalidation (event se, TTL ka intezaar nahi), source of truth DB, reconciliation job.
 
