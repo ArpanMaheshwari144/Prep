@@ -406,6 +406,62 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 
 ████████████████████████████████████████████████
 
+### ▸ SUBSETS II (LC-90)  = SUBSETS ka for-loop form + COMBINATION SUM II wala DUPE skip
+
+**SAWAAL** nums[] (dohraaye number ho sakte hain). Saare ALAG subsets lautao (khaali bhi). Ek hi subset do baar nahi.
+
+- **e.g.** `[1,2,2] -> [], [1], [1,2], [1,2,2], [2], [2,2]`
+- **kyun:** dono 2 alag index hain, isliye `[2,2]` chalega. Par `[1,2]` sirf EK baar (pehle 2 se ho ya doosre 2 se, subset wahi).
+
+> [!IMPORTANT]
+> **CHAABI:** SORT -> har call me sabse pehle `ans.push_back(temp)` (har node ek subset) -> loop me `if (i != index && nums[i] == nums[i-1]) continue;` -> recurse `i + 1`.
+> Combination sum II se farak bas itna: target nahi, isliye base nahi, har node pe record.
+
+> [!IMPORTANT]
+> **i aur index ALAG (debugger se dekha):**
+> ```
+>   index = us CALL ka shuru, poori call me wahi rehta (upar se aaya)
+>   i     = for loop ka apna variable, LOCAL, har chakkar pe badalta (index se shuru)
+>
+>   pop ke baad wapas usi call me aaye -> uska index wahi, uska i wahi jahan chhoda tha -> phir i++
+>   index == n -> for loop chalta hi nahi (i < n jhootha) -> call bahar -> peeche wali call me pop
+> ```
+> // for loop wale form me recurse `i + 1` (jo number abhi liya uske aage se). `index + 1` tab, jab for loop nahi (include / exclude form).
+> // dupe check `i != index` isliye: loop khud i badha raha, index ko nahi chhoona; us call ka pehla number (i == index) kabhi skip nahi.
+
+> [!WARNING]
+> **Galti:** loop ke andar `temp.push_back(nums[index])`  ->  **Sahi:** `temp.push_back(nums[i])`
+> **Kyun:** for loop me har chakkar ka number `i` pe hai; `index` pe likha to har chakkar me wahi pehla number daalta rahega.
+
+**CODE**
+```cpp
+void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp)
+{
+    ans.push_back(temp);                                  // har node = ek subset
+    for (int i = index; i < nums.size(); i++)
+    {
+        if (i != index && nums[i] == nums[i - 1])         // us call ka pehla number kabhi skip nahi
+            continue;
+        temp.push_back(nums[i]);                          // CHOOSE (i, index nahi)
+        solve(nums, ans, i + 1, temp);                    // EXPLORE (for loop me i + 1)
+        temp.pop_back();                                  // UN-CHOOSE, phir isi call ka i++
+    }
+}
+
+vector<vector<int>> subsetsWithDup(vector<int> &nums)
+{
+    sort(begin(nums), end(nums));
+    vector<vector<int>> ans;
+    vector<int> temp;
+    solve(nums, ans, 0, temp);
+    return ans;
+}
+```
+
+
+
+████████████████████████████████████████████████
+
 #### ── FAMILY: GRID PATH (element choose / skip nahi, grid pe raasta: mark -> recurse -> un-mark) ──
 
 ### ▸ WORD SEARCH (LC-79)  = grid-DFS + BACKTRACKING
