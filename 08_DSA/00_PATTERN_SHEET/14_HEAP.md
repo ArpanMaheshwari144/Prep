@@ -43,6 +43,51 @@
 sort() shuru se padhta hai, priority_queue aakhir se uthata hai -> 9 top pe = max-heap.
 Dono raaste ek hi jagah pahunchte hain.)
 
+### DO SHART WALA COMPARATOR (time bada pehle, time barabar ho to naam ABC)
+
+```
+   carol 60 · bob 30 · alice 60 · dan 90
+   ->  dan(90)  alice(60)  carol(60)  bob(30)
+              (alice, carol dono 60 -> naam se: alice pehle)
+```
+
+> [!IMPORTANT]
+> **C++ me string seedha `<` se milti hai:** `"alice" < "bob"` = true -> ABC kram. Koi method nahi.
+> Java me string pe `<` nahi chalta -> `a.compareTo(b)` (minus = a pehle).
+
+**C++ SORT** (sort shuru se padhta hai, jo pehle chahiye wo `true`):
+```cpp
+sort(v.begin(), v.end(), [](auto &a, auto &b) {
+    if (a.second != b.second) return a.second > b.second;   // time bada pehle
+    return a.first < b.first;                                // naam ABC
+});
+```
+
+**C++ PRIORITY_QUEUE** (aakhir se uthata hai -> dono shart ULTI, "B KO DEKHO"):
+```cpp
+auto cmp = [](auto &a, auto &b) {
+    if (a.second != b.second) return a.second < b.second;   // b bada time -> b upar
+    return a.first > b.first;                                // b chhota naam -> b upar
+};
+priority_queue<pair<string,int>, vector<pair<string,int>>, decltype(cmp)> pq(cmp);
+```
+
+**JAVA** (sort aur PriorityQueue dono me SAME comparator, Java PQ chhota pehle nikaalta = sort jaisa):
+```java
+(a, b) -> {
+    if (!a.getValue().equals(b.getValue()))                  // Integer ko != se nahi, .equals
+        return Integer.compare(b.getValue(), a.getValue());  // time bada pehle
+    return a.getKey().compareTo(b.getKey());                 // naam ABC
+}
+list.sort(cmp);                                              // ya
+PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
+```
+
+> [!WARNING]
+> **Galti:** C++ priority_queue me sort wala comparator  ->  **Sahi:** dono shart ulti (`<` aur `>` palat)
+> **Kyun:** sort shuru se padhta hai, priority_queue aakhir se uthata hai. Java me ye jhanjhat nahi, dono jagah ek hi.
+
+
 ### 3 EDGE
 
 > [!WARNING]
