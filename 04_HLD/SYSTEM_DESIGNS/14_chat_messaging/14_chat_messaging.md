@@ -53,6 +53,37 @@ Numbers 50 crore user, ek waqt ~10 crore online = 10 crore khule taar -> ~100 ch
 mile = 2, 7b · tick + unread = 8, 9 · photo / video = 10 · online / last seen = 11, 11b · NFR turant = 1, 3, 4 · kabhi na khoye =
 2, 5b · kram na bigde = 5e, 7, 7b, 12, 12b · do baar na dikhe = 5c, 5d, 6, 6b.
 
+**Round me Arpan (FR / NFR, scope):** Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar lenge. Waise bhejna koi badi baat nahi, AWS S3 hai, CDN hai, aur ho sakta hai Meta ne apne CDN bhi bana rakhe hon. FR: 1-to-1 chat hogi, group chat hogi, ek taar se message jaayega aur doosre pe milega. NFR: koi message do baar na dikhe, aur message ka kram sahi ho. Par ek baat NFR me hi saaf kar do: agar user khud do baar "hi" bheje (jaise main papa ko "hi" do baar bhej doon), to dono jaayenge; dohra sirf tab rokna hai jab server ya app khud dobara bheje.
+
+**Round me Arpan (numbers + DB):** 50 crore user, 10 crore DAU maan lo (WhatsApp global app hai, 10 crore bhi kam bol raha). Likhai bahut hai, log dhadadhad message bhej rahe, main Ravi ko, Ravi mujhe; crore likhai, jiski koi had nahi, pelam-pel. Isliye Cassandra jaisa DB lunga: shard, replica, ring, ye sab wo khud karta hai, us se hume lena-dena nahi.
+
+**Round me Arpan (dhaancha, copy pe):**
+
+```
+   +-------------+      +----+      +------------------------+      +------------------------+
+   |    User     | ---> | LB | ---> |  Chat server           | ---> |  DB: Cassandra         |
+   | (phone me   |      +----+      |  (5-6 lagaye, replica, |      |  (replica, shard, ring |
+   | local cache)|                  |   local cache)         |      |   khud sambhalta)      |
+   +-------------+                  +------------------------+      +------------------------+
+                                        |              ^
+                                        v              |
+                              +------------------------------+          +-------+
+                              |  Redis pub/sub + map         |          |  CDN  |
+                              |  (Ravi kis server pe, TTL,   |          +-------+
+                              |   replica)                   |
+                              +------------------------------+
+```
+
+User, LB, kai chat server, Redis pub/sub, peeche DB Cassandra; DB ki replica, Redis ki replica. CDN bhi rakh lo. Local cache: user ka bhi, server ka bhi.
+
+```
+API     WebSocket           -> message bhejna / aana (taar khula hai, iske liye alag API nahi)
+        GET  chat history   -> upar scroll karte jao, purane message load hote jaayein
+        POST status / image -> status lagana, photo daalna (baaki kaam, WebSocket ke bahar)
+```
+
+**Arpan (API):** WebSocket hai to message ke aadan-pradan ki koi API nahi, wo taar pe hi. Purani chat padhni ho to upar-upar scroll karte jaunga, wo load karta jaayega. Baaki kaam, jaise WhatsApp pe status lagana ya image post karna, unke liye API.
+
 ---
 
 ## 1. Ravi ka phone har second poochh raha (beech ka dabba, khula taar)
@@ -84,6 +115,10 @@ flowchart TB
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
     style BD fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
+
+**Isi pe ek aur jawab (round me):**
+
+**Arpan:** 10 crore user hain, har koi poochhega "kuch aaya?" to dikkat. To ek taar khula rakh do. Purane time me hote the na, ek doosre ka taar hilaate the: haan bhai mil gaya, taar hila diya. Ek taar hai, usi se message chala jaayega; isi ko WebSocket kehte hain.
 
 ## 2. Ravi ka phone band, 2 ghante baad on (dabbe me sanjo lo)
 
@@ -121,6 +156,10 @@ flowchart TB
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
     style SJ fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
+
+**Isi pe ek aur jawab (round me):**
+
+**Arpan:** Ravi offline hai to kya message nahi milega? Milega. WhatsApp har cheez DB me store karega, aisa nahi ki Ravi online nahi aaya to message le ke baitha rahe. Maan le papa ne mujhe ek dost ke paas kuch poochhne bheja, uska ghar band hai, to main message apne paas rakhunga; thodi der baad aaunga, ghar khula dikha to message de dunga. Ravi lift me hai, net nahi aa raha, to bhi message DB me hai, net aate hi chala jaayega.
 
 ## 3. 100 server, Ravi kis pe? (DSA wala map)
 
@@ -183,6 +222,14 @@ flowchart TB
     style CL fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
+**Isi pe ek aur jawab (round me):**
+
+**Arpan:** Main server 1 pe khada hoon, Ravi server 100 pe; ek server pe nahi hain, to baat kaise ho? Maan le mere saamne 10 log khade hain, main unme se Ravi ko jaanta hoon. Maine chhotu bulaya: "dekh, saamne blue shirt wala ladka hai, use ye message pahuncha de." "Aur kisi ko jaanna hai?" "Nahi, bas use pahuncha de, aage wo dekh lega." Matlab ek aisi cheez rakh lo jise pata ho Ravi kahan hai: map rakh lo, Redis rakh lo, kuch bhi. Redis me TTL rakh do, Ravi ping karta rahega ki online hai. Arpan server 1, Ravi server 100, map me likha hai, to "Ravi kis taar pe hai, ja wahan pahuncha".
+
+Ye bilkul YouTube jaisa hai. Maine CarryMinati ko subscribe kar rakha hai, 500 logon ne kar rakha hai; video aayega to unhi ko jaayega. Maan le 100 log saamne khade, maine poochha "kise CarryMinati ki video chahiye?", 50 ne haath uthaya, bas unhi 50 ko video de do; peeche 1 crore khade hon, mujhe unse kya. (YouTube ne andar apni alag algorithm bana rakhi hogi, par upar se yahi.)
+
+*Technical me:* "jise pata ho Ravi kahan" = session map (Redis, TTL), "jinhone haath uthaya unhe do" = Redis pub/sub (channel subscribe kiya, usi pe message).
+
 ## 5. 500 logon ka group, ek message ke 500 kaam (ek dabbe me ek baar)
 
 Arpan ne 500 logon ke group me "kal party hai" bheja. 500 log 60 server pe bikhre. Har member ke liye alag message
@@ -238,6 +285,18 @@ flowchart TB
     style ED fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
+**Isi pe ek aur jawab (round me):**
+
+**Arpan:** Group me message bheja to kya 500 members ko alag-alag jaayega? Nahi, pagal hai kya. Use ek dabbe me phenk do. 500 logon ki ek chat hai, us dabbe me message daal do; jo online aayega, use wo dikhta rahega.
+
+**Isi pe ek aur jawab (round me):**
+
+**Arpan:** Kram dekho: message aaya to pehle DB me save karwana padega. Agar pehle college-gang ko bhej diya aur wo gaya hi nahi, to message kho jaayega. DB me save hai to safe hai, server gire ya kuch bhi gire. To DB me save karo aur saath likh do sent = false: abhi gaya nahi. WhatsApp ke paas sab ka track hona chahiye: ye gaya, ye nahi gaya, kab gaya.
+
+Maan le papa ne koi kaam bola, maine "baad me kar dunga" bol ke parchi jeb me rakh li, idhar-udhar ho gaya, so gaya, bhool gaya. Phir tahalte hue jeb me haath daala, parchi mili: "achha, ye kaam karna tha", kaam karke parchi phaad ke phenk di. Waise hi status: server 2 ghante gire ya 10 ghante, pata hai ye message nahi gaya. Server wapas aayega, dekhega sent = false, bhej dega.
+
+*Technical me:* sent = false wala status = outbox row, "wapas aa ke dekhe aur bheje" = relay.
+
 ## 6. Lift me "hi" dobara gaya, Ravi ko "hi hi" (ek key)
 
 Arpan lift me, Ravi ko "hi" bheja. Message server pe save ho gaya, par "pahuncha" wala jawab lift me kho gaya. Phone
@@ -280,6 +339,10 @@ flowchart TB
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
     style KY fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
+
+**Isi pe ek aur jawab (round me):**
+
+**Arpan:** Server dheema tha, ya mujhe laga "hi" gaya nahi, ya server ne retry kar diya, kuch bhi ho sakta hai, aur do message aa gaye. Har message ke paas ek key hogi. Server dekhega "ye 'hi' to abhi aaya tha, ye dobara kyun aa raha?" Same key hai to discard. Par main khud papa ko "hi" do baar bheju to dono jaayenge, wo theek hai; sirf retry wala dohra rukta hai.
 
 ## 7. Group me "kahan?" pehle dikha, "kal party" baad me (server lagayega number)
 
@@ -328,6 +391,14 @@ flowchart TB
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
     style SN fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
+
+**Isi pe ek aur jawab (round me):**
+
+**Arpan:** Number kai cheezon ka jod hai, jaise Snowflake ID: usme timestamp hota hai aur aur bhi cheezein; Snowflake andar apna kaam karti hai. Phone ki ghadi pe chhoda to dikkat: maan le Ravi New Zealand me hai, New Zealand ki ghadi India se aage hai, to Ravi ka message hamesha pehle lagega, chahe maine 1:02 pe bheja aur Ravi ne 1:03 pe. Isliye server tay karega, jaise PUBG me server tay karta hai. Server ki apni ghadi hai, ek jaisa time (UTC jaisa). Arpan ka pehle aaya to Arpan pehla, Ravi doosra.
+
+Aur "server dheema ho gaya to number peeche" WhatsApp jaise app ke liye bolna ajeeb hai: lakhon server hain, replica hain, ek dheema hua to doosra turant kaam le lega (AWS pe ho to wo khud hata dega). Geography se bhi baant rakha hoga, aur Arpan Europe ya Australia me kisi se bhi baat kar sakta hai, global app hai.
+
+*Technical me:* phone ki ghadi pe bharosa nahi (clock skew, timezone) -> server ka number (Snowflake / sequence).
 
 ## 8. "12 naye message" (ek ginti)
 
@@ -453,6 +524,10 @@ flowchart TB
     style RG fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
+**Isi pe ek aur jawab (round me):**
+
+**Arpan:** Jaise hospital me koi admit hota hai to heart beat chalti rehti hai, usse pata lagta hai patient zinda hai. Waise hi har 5-10 second phone ping karta rahe ki online hai, Redis me daalte raho. Ping band to Redis se entry hat jaayegi, matlab online nahi.
+
 ## 11b. Ravi online aaya, khabar 500 contacts ko? (sirf dukaan me aaye ko)
 
 Ravi ne app khola, wo online ho gaya. Uske phone me 500 contacts. Seedha socho to server 500 ko bata de, par lakhon log
@@ -547,6 +622,10 @@ flowchart TB
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
     style PK fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
+
+**Isi pe ek aur jawab (round me):**
+
+**Arpan:** Group me maine bheja "hi bhai logo kaise ho", phir "shaam ko ghoomne chalte hain". Dono alag server pe ja sakte hain, maan lo server 1 aur server 3. Server 3 tez tha, usne apna pehle nikaal diya; server 1 thoda dheema. To neeche wala upar dikhega. To peeche ek banda khada kar do: sab pe number likha hai, pehla ye tha, doosra ye; pehla aate hi number se sort karke dikha do. Thodi der upar-neeche dikh sakta, par kuch second ki baat hai, aakhir me sort ho jaayega. 1 minute, 10 minute peeche chal raha ho, aisa nahi; aisa ho to us server ko hatao, doosra laao.
 
 ---
 
