@@ -329,6 +329,83 @@ ans = [2,2,2], [2,4], [3,3]
 
 ████████████████████████████████████████████████
 
+### ▸ COMBINATION SUM II (LC-40)  = COMBINATION SUM ka bhai, bas har number EK baar + DUPE skip
+
+**SAWAAL** candidates[] (dohraaye number ho sakte hain) aur ek target diya hai. Saare ALAG combination lautao jinka jod target ho. Har index ek combination me zyada se zyada EK baar.
+
+- **e.g.** `[10,1,2,7,6,1,5], target=8 -> [1,1,6], [1,2,5], [1,7], [2,6]`
+- **kyun:** dono 1 alag index hain, isliye `[1,1,6]` chalega. Par `[1,7]` sirf EK baar (pehle 1 se ho ya doosre 1 se, combination wahi).
+
+> [!IMPORTANT]
+> **CHAABI:** pehle SORT (dohraaye aaju-baaju aa jaayein) -> loop me `if (i > index && c[i] == c[i-1]) continue;` -> recurse `i + 1` (ek number ek hi baar).
+> `i == index` pe kabhi skip nahi (us call ka pehla number) -> isliye `[1,1,6]` banta. `i > index` pe wahi number dobara = skip -> isliye `[1,7]` do baar nahi.
+
+**CODE**
+```cpp
+void solve(vector<int> &candidates, int target, vector<vector<int>> &ans, int index, vector<int> &temp)
+{
+    if (target < 0)
+        return;
+
+    if (target == 0)
+    {
+        ans.push_back(temp);
+        return;
+    }
+
+    for (int i = index; i < candidates.size(); i++)
+    {
+        if (i > index && candidates[i] == candidates[i - 1])
+            continue;
+        temp.push_back(candidates[i]);                               // CHOOSE
+        solve(candidates, target - candidates[i], ans, i + 1, temp); // EXPLORE (i + 1 -> ek baar)
+        temp.pop_back();                                             // UN-CHOOSE
+    }
+}
+
+vector<vector<int>> combinationSum2(vector<int> &candidates, int target)
+{
+    // sort kardo dupe skip aaju baaju ke warna 10, 1, 2, 7, 6, 1, 5 isme 1,2, 6 and 1,2,,6 do baar aaj jayega
+    sort(begin(candidates), end(candidates));
+    vector<vector<int>> ans;
+    vector<int> temp;
+    solve(candidates, target, ans, 0, temp);
+    return ans;
+}
+```
+
+```
+── RECURSION TREE (sorted [1,1,2,5,6,7,10], target = 8) ── t = bacha target, sirf 1 wali side poori
+   ↓+1 = neeche jaate push · ↑pop1 = wapas aate wahi pop · ek dabbe ke teer bayein se daayein = usi call ka i++
+   pop USI call me hota jisne daala tha, phir USI call ka i++ (ek pop = ek hi kadam peeche)
+   [1] ke andar i=1 pe 1 SKIP nahi (i == index, pehla number) · upar root pe i=1 wala 1 SKIP (i > index)
+
+                                                                                                    [ ]  t=8
+                                                                  ┌─────────────────────────────────────┼───────────────────────┐
+                                                            i=0 ↓+1 ↑pop1                          i=1: 1 SKIP            i=2 ↓+2 ↑pop2
+                                                                  │                              (i > index aur                 │
+                                                              [1]  t=7                           pichhla bhi 1)             [2]  t=6
+                    ┌───────────────────────────────┬─────────────┼───────────────┬───────────────┐                         aage same
+              i=1 ↓+1 ↑pop1                   i=2 ↓+2 ↑pop2 i=3 ↓+5 ↑pop5   i=4 ↓+6 ↑pop6   i=5 ↓+7 ↑pop7
+                    │                               │             │               │               │
+               [1,1]  t=6                      [1,2]  t=5    [1,5]  t=2      [1,6]  t=1      [1,7]  t=0
+      ┌─────────────┼─────────────┐                 │           wapas           wapas          ANSWER
+i=2 ↓+2 ↑pop2 i=3 ↓+5 ↑pop5 i=4 ↓+6 ↑pop6     i=3 ↓+5 ↑pop5
+      │             │             │                 │
+   [1,1,2]       [1,1,5]       [1,1,6]           [1,2,5]
+     t=4           t=1           t=0               t=0
+    wapas         wapas        ANSWER            ANSWER
+
+   jo dabbe nahi dikhaye (10, aur [1,2] ke aage 6, 7, 10) = target minus = wapas
+   [2] side: [2,6] t=0 ANSWER · [5], [6], [7], [10] side se kuch nahi
+
+ans = [1,1,6], [1,2,5], [1,7], [2,6]
+```
+
+
+
+████████████████████████████████████████████████
+
 #### ── FAMILY: GRID PATH (element choose / skip nahi, grid pe raasta: mark -> recurse -> un-mark) ──
 
 ### ▸ WORD SEARCH (LC-79)  = grid-DFS + BACKTRACKING

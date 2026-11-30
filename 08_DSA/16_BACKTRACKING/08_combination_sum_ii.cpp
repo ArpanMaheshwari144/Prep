@@ -24,10 +24,35 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+void solve(vector<int> &candidates, int target, vector<vector<int>> &ans, int index, vector<int> &temp)
+{
+    if (target < 0)
+        return;
+
+    if (target == 0)
+    {
+        ans.push_back(temp);
+        return;
+    }
+
+    for (int i = index; i < candidates.size(); i++)
+    {
+        if (i > index && candidates[i] == candidates[i - 1])
+            continue;
+        temp.push_back(candidates[i]);                               // CHOOSE
+        solve(candidates, target - candidates[i], ans, i + 1, temp); // EXPLORE (i -> reuse)
+        temp.pop_back();                                             // UN-CHOOSE
+    }
+}
+
 vector<vector<int>> combinationSum2(vector<int> &candidates, int target)
 {
-    // tera code yahan
-    return {};
+    // sort kardo dupe skip aaju baaju ke warna 10, 1, 2, 7, 6, 1, 5 isme 1,2, 6 and 1,2,,6 do baar aaj jayega
+    sort(begin(candidates), end(candidates));
+    vector<vector<int>> ans;
+    vector<int> temp;
+    solve(candidates, target, ans, 0, temp);
+    return ans;
 }
 
 // ---------------- tests (jawab ke andar ka kram aur har combination ka kram, dono sort karke milate hain) ----------------
