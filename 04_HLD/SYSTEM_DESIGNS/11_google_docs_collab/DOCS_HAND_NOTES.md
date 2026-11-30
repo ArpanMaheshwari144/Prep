@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan aur Ravi ek hi doc "Trip plan" pe saath likh rahe hain. Doc me hai `Goa jaayenge`.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Arpan / Ravi  -->  WebSocket  -->  doc ka owner server (ek doc = ek maalik, ek version)
                                        |
@@ -28,7 +33,10 @@ Arpan / Ravi  -->  WebSocket  -->  doc ka owner server (ek doc = ek maalik, ek v
  7   server 7 ne awaaz suni hi nahi              ->  wapas aake note dekh (reconnect)
 ```
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
+████████████████████████████████████████████████
+
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
 ```
 FR      kai log ek doc ek saath edit karein · doosre ka likha turant dikhe, kisi ka likha mite nahi
         · kaun edit kar sakta, hataya to turant band

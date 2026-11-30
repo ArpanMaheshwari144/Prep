@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Ravi raat 10 baje app kholta hai aur "burger" likhta hai. Use aas-paas ke burger wale restaurant chahiye, galat spelling pe bhi. Restaurant ki asli jaankari (naam, menu, khula / band) Postgres me hai. (Reel se aaya: Yelp search design; Elasticsearch pehle Foundations 12 me padha, aas-paas wala geohash Uber se.)
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Ravi  -->  server  -->  Elasticsearch (search ki copy: aas-paas + text + sort)  -->  pehle 10
                               ^
@@ -21,13 +26,10 @@ Ravi  -->  server  -->  Elasticsearch (search ki copy: aas-paas + text + sort)  
 
 **Arpan ka nichod:** "Yelp = Uber aur search ka mixture. Aas-paas ka salon / restaurant dhoondho, rating padho, wahan chale jao ya contact karo. Uber me driver chalta, yahan dukaan khadi rehti; isliye bas aas-paas + search."
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+████████████████████████████████████████████████
 
-**Arpan:** Koi bhi kuch dhoondhe to use aas-paas ka search milna chahiye, jaise Zomato karta; kisi ne kuch dhoondha aur mil gaya aas-paas ki range me, geo filter wahi. Iska FR simple hi hai, aas-paas ka dhoondha mila, bas. Yelp chhota hai, FR / NFR bhi chhote hi banenge. Kadam 1 aur 4 FR me, 2 aur 3 NFR me.
+## FR / NFR / Numbers (interview me pehle 2 minute)
 
-*Technical me:* FR = geo search (fuzzy bhi) + sort; NFR = DB aur search ka sync (Closed badge, change event + raat ki job).
-
-**FR / NFR (interview me pehle 2 minute):**
 ```
 FR      1  kuch bhi dhoondho (galat spelling pe bhi), aas-paas ki range me mile   -> kadam 1
         2  sort user chune: doori se ya rating se                                 -> kadam 4
@@ -35,9 +37,20 @@ FR      1  kuch bhi dhoondho (galat spelling pe bhi), aas-paas ki range me mile 
 NFR     1  band dukaan search me "Closed" dikhe (search thodi der peeche chalega) -> kadam 2
         2  menu / dukaan badle to search me jaldi aaye; event chhoote to raat ki job pakde -> kadam 3
 ```
-**Numbers (Arpan):** Zomato jaisa aas-paas dhoondhne wala app, worldwide nahi (US me chalta). Ek area me 5 lakh log ek saath "pizza" faltu number hai; 10-20 hazaar maano, itna server sambhal leta, iske liye alag hal nahi chahiye.
 
-**Dhaancha (tasveer):**
+**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+
+**▸ Arpan ne round me aise bola**
+
+Koi bhi kuch dhoondhe to use aas-paas ka search milna chahiye, jaise Zomato karta; kisi ne kuch dhoondha aur mil gaya aas-paas ki range me, geo filter wahi. Iska FR simple hi hai, aas-paas ka dhoondha mila, bas. Yelp chhota hai, FR / NFR bhi chhote hi banenge. Kadam 1 aur 4 FR me, 2 aur 3 NFR me.
+
+*Technical me:* FR = geo search (fuzzy bhi) + sort; NFR = DB aur search ka sync (Closed badge, change event + raat ki job).
+
+**Numbers:** Zomato jaisa aas-paas dhoondhne wala app, worldwide nahi (US me chalta). Ek area me 5 lakh log ek saath "pizza" faltu number hai; 10-20 hazaar maano, itna server sambhal leta, iske liye alag hal nahi chahiye.
+
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
 
 ```
    +-----------------+     +------+     +---------------------+
@@ -55,16 +68,18 @@ NFR     1  band dukaan search me "Closed" dikhe (search thodi der peeche chalega
    CDN nahi: app sirf US me, worldwide nahi
 ```
 
-**Round me Arpan:** Yelp aas-paas dhoondhne wala app hai, Zomato jaisa. Writes kam hain, trillion writes nahi; isliye NoSQL ki zaroorat nahi, AWS RDS Postgres. Search ka kaam Elasticsearch karega. Ravi lat / long bhejega, aas-paas ke hexagon dekhenge (Uber jaisa), kam mile to ghera bada karte jayenge, phir rating se sort. Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte. DB me update hua to event Elasticsearch ko.
+Yelp aas-paas dhoondhne wala app hai, Zomato jaisa. Writes kam hain, trillion writes nahi; isliye NoSQL ki zaroorat nahi, AWS RDS Postgres. Search ka kaam Elasticsearch karega. Ravi lat / long bhejega, aas-paas ke hexagon dekhenge (Uber jaisa), kam mile to ghera bada karte jayenge, phir rating se sort. Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte. DB me update hua to event Elasticsearch ko.
 
 *Technical me:* "event bhej do ES ko" = change event (DB -> search index sync) · "hexagon bada karte rahenge" = ring badhana (H3 k-ring) · "users ki rating se data theek" = crowdsourced data.
-
-**API (Arpan):** "API yahan koi lambi kahani nahi: user search POST karega, saath me uske coordinates; GET se apne result."
 
 ```
 API     POST search   -> "burger" + Ravi ke coordinates (lat / long)
         GET  results  -> aas-paas ke, sort kiye hue, pehle 10
 ```
+
+**▸ Arpan (API)**
+
+"API yahan koi lambi kahani nahi: user search POST karega, saath me uske coordinates; GET se apne result."
 
 &nbsp;
 

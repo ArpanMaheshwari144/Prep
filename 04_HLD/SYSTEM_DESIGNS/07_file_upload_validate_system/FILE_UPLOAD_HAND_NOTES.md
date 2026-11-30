@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** ek aam file-sharing app. Arpan 2 GB ki video / 10 GB file / "Goa trip" folder daalta hai, Ravi ke saath share karta hai.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Phone  -->  hamara server (JWT dekhe, token de)          DB: file ka status, folder tree, kiski file
   |                    ^
@@ -32,9 +37,10 @@ Phone  -->  hamara server (JWT dekhe, token de)          DB: file ka status, fol
  9c  Ravi ne delete kiya, Priya ka download toota  ->  sirf Ravi ki row hatao, aakhri wala hataye tab S3 se (reference counting)
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
+████████████████████████████████████████████████
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
 ```
 FR      1  file upload, badi bhi                                  -> kadam 2, 3
         2  folder bhi (rename / delete poora ek saath)            -> kadam 5
@@ -51,6 +57,8 @@ NFR     1  user ruke nahi                                         -> kadam 1
 Numbers 1000 log x 2 GB ek saath = 2 TB -> ye data hamare server se guzarna hi nahi chahiye (kadam 2)
         status log baar-baar dekhte -> padhna zyada, likhna kam
 ```
+
+**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
 
 **Pehle poochho kaunsa product** (Arpan: "har file upload alag, koi scan karta koi nahi, koi 10 GB / folder leta hi nahi"): core = 1, 3, 4, 6, 7 har jagah (seedha S3 bhi core, kyunki 3, 4, 6 usi pe tike; 7 = 6 wale download link ki umar); agar badi file = 2 ka tukde wala hissa; agar folder = 5; agar bahar ki file (virus scan) = 8.
 

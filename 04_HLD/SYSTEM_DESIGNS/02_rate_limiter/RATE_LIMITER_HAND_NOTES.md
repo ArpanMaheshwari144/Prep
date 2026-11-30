@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan ki app me "OTP bhejo" ka button hai, har OTP pe SMS company ka bill. Ravi ne mazaak me script chala di jo har second 1000 baar button dabati hai.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Ravi / script
      |
@@ -41,11 +46,10 @@ saath me: Redis gira -> dono khule (OTP + feed), gateway apni kachchi ginti se 5
 11  feed ka cache usi Redis, Ravi ka dabba gaya ->  alag Redis; ek me ho to LRU hatao + cache ka TTL chhota (noeviction)
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
+████████████████████████████████████████████████
 
-*Technical me:* "had paar to 429, baad me try" = 429 Too Many Requests + Retry-After, "alag server pe gayi to bhi ek ginti" = central counter (Redis), "consistent" = atomic ginti (Lua), "wahi gira to poora down nahi" = availability (fail-open + local fallback), "office ke IP se 500" = per-user had (IP nahi), "VPN se region badle to ghar region" = home region.
+## FR / NFR / Numbers (interview me pehle 2 minute)
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```
 FR      1  had me hai to jaane do, paar to 429, thodi der baad dobara       -> kadam 1, 3
         2  office ke ek IP se 500 log aa rahe, unhe bhi sambhalo            -> kadam 8
@@ -56,6 +60,10 @@ NFR     1  ginti consistent rahe, request kisi bhi server pe jaaye          -> k
 
 Numbers nahi: yahan koi faisla nahi badalte.
 ```
+
+**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
+
+*Technical me:* "had paar to 429, baad me try" = 429 Too Many Requests + Retry-After, "alag server pe gayi to bhi ek ginti" = central counter (Redis), "consistent" = atomic ginti (Lua), "wahi gira to poora down nahi" = availability (fail-open + local fallback), "office ke IP se 500" = per-user had (IP nahi), "VPN se region badle to ghar region" = home region.
 
 &nbsp;
 

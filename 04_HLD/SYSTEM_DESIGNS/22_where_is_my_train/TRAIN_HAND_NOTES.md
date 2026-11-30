@@ -8,7 +8,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 Uber se farak (Arpan): Uber me tower wala design nahi chalta; Uber net pe hi chalta, net off kiya to error dikhata "net on karo". Yahan poora design tower pe tika hai.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (offline)  -->  "train yahan aas-paas, 5-10 km"
                                                                  |
@@ -24,7 +29,10 @@ phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (o
  4c  railway ke paas sab nahi                     ->  shehar ki authority / Jio, jo mile jodo (kai source)
 ```
 
-**FR / NFR (interview me pehle 2 minute):**
+████████████████████████████████████████████████
+
+## FR / NFR (interview me pehle 2 minute)
+
 ```
 FR      1  net / GPS band ho tab bhi train kahan, ek andaza dikhe              -> kadam 1
         2  train late ho to "delayed by X min" + expected time                   -> kadam 2
@@ -35,14 +43,13 @@ NFR     1  battery na khaaye (GPS nahi, tower se andaza)                        
         3  dikhaya time expected hai, pakka nahi                                 -> kadam 2
         4  tower ki list taaza rahe (naya tower lage / hate)                     -> kadam 4, 4b, 4c
 ```
-**API:**
-```
-API     GET  route/{trainNo}/towers   -> raaste ke tower ki list, phone me rakh lo (net band pe kaam aaye)
-        POST train/{trainNo}/location -> jinka net chalu: kaunse tower se jude, kab (crowdsourcing)
-        GET  train/{trainNo}/status   -> kahan hai, "delayed by X min", expected time (dost ka phone bhi yahi)
-```
+
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
 
 **Tasveer (patri, tower, train):**
+
 ```
   tower 40815      tower 40816      tower 40817           tower 40818  40819
       /|\              /|\              /|\                    /|\    /|\
@@ -52,6 +59,12 @@ API     GET  route/{trainNo}/towers   -> raaste ke tower ki list, phone me rakh 
                                phone: "main 40817 se juda hoon"
                                list:  40817 = Jaipur se 25 km pehle
                                app:   train yahan aas-paas (5-10 km)
+```
+
+```
+API     GET  route/{trainNo}/towers   -> raaste ke tower ki list, phone me rakh lo (net band pe kaam aaye)
+        POST train/{trainNo}/location -> jinka net chalu: kaunse tower se jude, kab (crowdsourcing)
+        GET  train/{trainNo}/status   -> kahan hai, "delayed by X min", expected time (dost ka phone bhi yahi)
 ```
 
 &nbsp;

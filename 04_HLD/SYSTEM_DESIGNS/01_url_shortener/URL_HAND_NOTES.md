@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Token counter. Log aate hain aur bahut lamba pata likhi chit dete hain ("amazon.in/products/xyz/..."). Counter wala unhe chhota token deta hai, jaise aB3x9. Jo bhi token dikhaye, use wo lamba pata mil jaata hai.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 User  -->  LB  -->  kai counter (app server)
                         |
@@ -31,13 +36,10 @@ User  -->  LB  -->  kai counter (app server)
 13  machine se har second hazaar chit   ->  gate pe bhaga do + har aadmi pe had (rate limit)
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
+████████████████████████████████████████████████
 
-**Arpan:** Dikkat se hi FR bante, unse hi NFR bhi. Numbers tab jab sach me zaroorat ho; 1 million ho ya 1 billion, shard waise bhi lagana padega.
+## FR / NFR / Numbers (interview me pehle 2 minute)
 
-*Technical me:* "do logon ko same token na mile" = uniqueness (counter / range), "lambe ka chhota hamesha theek" = consistency (quorum read / write), "garam URL sambhale" = hot key (cache, copies), "sab mote register pe na jaaye" = cache hit ratio, "machine se hazaar chit nahi" = rate limit, "jaldi" = low latency, "copies" = replication / availability.
-
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```
 FR      1  lamba URL do, chhota token lo                                  -> kadam 1, 2
         2  chhota token kholo to lambe pe bhejo                             -> kadam 3, 12
@@ -53,6 +55,14 @@ NFR     1  kholna turant, har baar mote register pe na jaaye                -> k
 
 Numbers sirf jahan faisla badle: saalon me itna data (~90 TB) ki ek almari me nahi aata -> tukde (kadam 8)
 ```
+
+**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
+
+**▸ Arpan ne aise bola**
+
+Dikkat se hi FR bante, unse hi NFR bhi. Numbers tab jab sach me zaroorat ho; 1 million ho ya 1 billion, shard waise bhi lagana padega.
+
+*Technical me:* "do logon ko same token na mile" = uniqueness (counter / range), "lambe ka chhota hamesha theek" = consistency (quorum read / write), "garam URL sambhale" = hot key (cache, copies), "sab mote register pe na jaaye" = cache hit ratio, "machine se hazaar chit nahi" = rate limit, "jaldi" = low latency, "copies" = replication / availability.
 
 &nbsp;
 

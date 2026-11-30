@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan BookMyShow pe Avengers ke pehle show ki seat D5 book kar raha hai. Arpan ki misaal: cinema ke do counter ek hi seat bech rahe, aur ek-doosre ko pata nahi.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 User --> LB --> kai counter (app server)
                                                                    |
@@ -30,7 +35,50 @@ User --> LB --> kai counter (app server)
  6g  "refund shuru" ko "ho gaya" likha           ->  pakke event pe hi REFUNDED, stuck refund job
 ```
 
-**Dhaancha (tasveer):**
+████████████████████████████████████████████████
+
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
+```
+FR      1  seat dekho (seat map)
+        2  seat khaali hai to book karo (seat roko)
+        3  book kiya to paisa kaato
+        4  paisa kata to seat do (ticket)
+        (scope: BookMyShow city-wise show, recommendation, review, concert, refund sab karta;
+         sab liya to design bahut bada. Scope = seat dekho, roko, pay, ticket; baaki interviewer maange to)
+        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
+        (pehle se tay: seat chuni to 5 min tere naam, pay nahi to chhoot jaati -> kadam 2, 3 ·
+         pay ~1 min me na ho to FAILED, popup Haan = doosre PSP ka QR, Naa = seat khali -> kadam 6b ·
+         1 min ke andar kata to seat pakki, baad me kata to refund -> kadam 6b, 6e)
+
+NFR     1  do log ek seat ek saath book na kar sakein                              -> kadam 1, 1b
+        2  line me zyada intezaar na karna pade                                     -> kadam 4, 5
+        3  paisa sahi rahe: kata to seat, seat nahi to refund pakka (kab tak = PSP / bank ke haath) -> kadam 6a-6g
+        4  seat map turant dikhe                                                     -> kadam 4
+        5  user ko zyada der na latkao: PSP chup to 30-55 sec me saaf jawab, der se kata to hisaab rahe   -> kadam 6b, 6c
+
+Numbers sirf jahan faisla badle: advance booking 10 baje ~10 lakh log ek saath, itna hi bahut
+        -> line + padhne wali copy (kadam 4)
+Shard   nahi: shard ki keemat badi hai, companiyan 10 baar sochti hain. Bada ho to pehle partition + index
+```
+
+**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
+
+**▸ Arpan ne round me aise bola**
+
+NFR wo jo hum engineer ki tarah dekhte: Redis, replica, kai server, load balancer, kuch atke nahi; koi line me aaya aur bahut der khada raha, uski parchi khatam ho gayi aur bina pay kiye chala gaya, 8 minute khade rehne ka fayda hi nahi hua, aisa na ho.
+
+Paisa lautana PSP ka kaam hai; hamara kaam bas refund maangna aur DB me hisaab rakhna (REFUND_PENDING, pakka jawab pe REFUNDED).
+
+**Shard pe:** BookMyShow me shard nahi, partition kar do. Shard ki ek keemat hai, shard karna matlab apni aisi-taisi karwana. AWS jaise bahut bade platform, ya bank jo Europe, America, Canada, Australia, India sab jagah faila hai, wahan shard keh sakte. BookMyShow India me bahut bada bhi ho to partition kar lo, thoda indexing laga do. Shard bahut alag duniya hai; hum aise hi bol dete "shard kar do", par companiyan 10 baar sochti hain.
+
+*Technical me:* parchi = seat ka hold · "pehle partition" = ek hi DB ke andar table partitioning (jaise show date se), "indexing" = sahi index, "shard ki keemat" = cross-shard transaction, rebalancing, ops ka bojh; shard aakhri raasta.
+
+**FR dobara, chain dekh ke:** FR wo jo BookMyShow asal me karta hai. Chain me har baar seat dekhna, rokna, pay karna, book karna hi ho raha. To FR ke liye dikkat dekhne ki zaroorat nahi: seat dekho, seat hai to book karo, book kiya to paise kaato, paise kate to seat do, bas.
+
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
 
 ```
    +-----------------+                                  +------+     +---------------------+
@@ -61,49 +109,18 @@ User --> LB --> kai counter (app server)
                                                       +------------------------------+   +---------------------------+
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
-
-**Arpan:** NFR wo jo hum engineer ki tarah dekhte: Redis, replica, kai server, load balancer, kuch atke nahi; koi line me aaya aur bahut der khada raha, uski parchi khatam ho gayi aur bina pay kiye chala gaya, 8 minute khade rehne ka fayda hi nahi hua, aisa na ho.
-
-Paisa lautana PSP ka kaam hai; hamara kaam bas refund maangna aur DB me hisaab rakhna (REFUND_PENDING, pakka jawab pe REFUNDED).
-
-**Arpan (shard pe):** BookMyShow me shard nahi, partition kar do. Shard ki ek keemat hai, shard karna matlab apni aisi-taisi karwana. AWS jaise bahut bade platform, ya bank jo Europe, America, Canada, Australia, India sab jagah faila hai, wahan shard keh sakte. BookMyShow India me bahut bada bhi ho to partition kar lo, thoda indexing laga do. Shard bahut alag duniya hai; hum aise hi bol dete "shard kar do", par companiyan 10 baar sochti hain.
-
-*Technical me:* parchi = seat ka hold · "pehle partition" = ek hi DB ke andar table partitioning (jaise show date se), "indexing" = sahi index, "shard ki keemat" = cross-shard transaction, rebalancing, ops ka bojh; shard aakhri raasta.
-
-**Arpan (FR dobara, chain dekh ke):** FR wo jo BookMyShow asal me karta hai. Chain me har baar seat dekhna, rokna, pay karna, book karna hi ho raha. To FR ke liye dikkat dekhne ki zaroorat nahi: seat dekho, seat hai to book karo, book kiya to paise kaato, paise kate to seat do, bas.
-
-**Arpan (API):** API me kya hai bhai: seat book karenge, payment karenge, get karenge. Ek POST seat ki, ki haan bhai kaunsi seat book kari. GET poori seat mapping lene ke liye. Aur payment ka ek POST. Teen API bahut hai isme, aur kuch to hai nahi.
-
-*Technical me:* GET seat map = read (padhne wali copy se), POST seat book = hold (dekhna + rokna ek query), POST payment = PSP ko bhejo, PAYMENT_PENDING.
-
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```
-FR      1  seat dekho (seat map)
-        2  seat khaali hai to book karo (seat roko)
-        3  book kiya to paisa kaato
-        4  paisa kata to seat do (ticket)
-        (scope: BookMyShow city-wise show, recommendation, review, concert, refund sab karta;
-         sab liya to design bahut bada. Scope = seat dekho, roko, pay, ticket; baaki interviewer maange to)
-        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
-        (pehle se tay: seat chuni to 5 min tere naam, pay nahi to chhoot jaati -> kadam 2, 3 ·
-         pay ~1 min me na ho to FAILED, popup Haan = doosre PSP ka QR, Naa = seat khali -> kadam 6b ·
-         1 min ke andar kata to seat pakki, baad me kata to refund -> kadam 6b, 6e)
-
-NFR     1  do log ek seat ek saath book na kar sakein                              -> kadam 1, 1b
-        2  line me zyada intezaar na karna pade                                     -> kadam 4, 5
-        3  paisa sahi rahe: kata to seat, seat nahi to refund pakka (kab tak = PSP / bank ke haath) -> kadam 6a-6g
-        4  seat map turant dikhe                                                     -> kadam 4
-        5  user ko zyada der na latkao: PSP chup to 30-55 sec me saaf jawab, der se kata to hisaab rahe   -> kadam 6b, 6c
-
-Numbers sirf jahan faisla badle: advance booking 10 baje ~10 lakh log ek saath, itna hi bahut
-        -> line + padhne wali copy (kadam 4)
-Shard   nahi: shard ki keemat badi hai, companiyan 10 baar sochti hain. Bada ho to pehle partition + index
 API     (Arpan: "teen API bahut hai, aur kuch to hai nahi")
         GET  seat map   -> poori seat mapping lo (kaun khaali, kaun bhari)          (FR 1)
         POST seat book  -> kaunsi seat book ki (seat roko, parchi lagi)             (FR 2)
         POST payment    -> paisa kaato (PSP), kata to seat do                       (FR 3, 4)
 ```
+
+**▸ Arpan (API)**
+
+API me kya hai bhai: seat book karenge, payment karenge, get karenge. Ek POST seat ki, ki haan bhai kaunsi seat book kari. GET poori seat mapping lene ke liye. Aur payment ka ek POST. Teen API bahut hai isme, aur kuch to hai nahi.
+
+*Technical me:* GET seat map = read (padhne wali copy se), POST seat book = hold (dekhna + rokna ek query), POST payment = PSP ko bhejo, PAYMENT_PENDING.
 
 &nbsp;
 

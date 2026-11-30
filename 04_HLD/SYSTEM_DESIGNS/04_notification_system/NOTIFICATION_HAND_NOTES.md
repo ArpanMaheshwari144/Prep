@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan ek shopping app se order karta hai. Order hone pe app use teen jagah khabar bhejti hai: SMS ("order placed"), email (bill) aur phone pe push ("shipped"). Isi app ka login OTP aur payment ka "₹5000 debited" SMS bhi isi system se jaata hai. Ye khabar bhejne ka system Arpan bana raha hai.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Order Service  -->  DB me order + saath me vasiyat (outbox)  -->  Kafka
                                                                     |
@@ -37,13 +42,10 @@ Order Service  -->  DB me order + saath me vasiyat (outbox)  -->  Kafka
  9b  OTP worker bhi pasand padhne DB pe            ->  OTP seedha bhejo, DB se lena-dena nahi
 ```
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+████████████████████████████████████████████████
 
-**Arpan:** FR wo jo app ka kaam hai. OTP jaisa zaroori pehle jaaye, umar khatam ho to mat bhejo, crore logon ko ek saath offer, ye sab NFR hain: pehle FR bani, FR me dikkat aayi, aur wo cheez NFR me jodi.
+## FR / NFR / Numbers (interview me pehle 2 minute)
 
-*Technical me:* FR = kya karta (functional), NFR = kitna achha / kis shart pe karta (priority, TTL, delivery tracking).
-
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```
 FR      1  ek ghatna (order hua) -> SMS / email / push                      -> kadam 1, 2
         2  user ki pasand maano ("offer wale SMS mat bhejo")                -> kadam 9
@@ -59,6 +61,14 @@ NFR     1  Order Service ruke nahi                                          -> k
 Numbers 10 crore user x 5 khabar = 50 crore roz, ~5,800 / sec · sale pe 10 guna
         SMS company ki had 100 / sec (-> kadam 6) · Diwali campaign = 1 crore log ek saath (-> kadam 8)
 ```
+
+**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+
+**▸ Arpan ne aise bola**
+
+FR wo jo app ka kaam hai. OTP jaisa zaroori pehle jaaye, umar khatam ho to mat bhejo, crore logon ko ek saath offer, ye sab NFR hain: pehle FR bani, FR me dikkat aayi, aur wo cheez NFR me jodi.
+
+*Technical me:* FR = kya karta (functional), NFR = kitna achha / kis shart pe karta (priority, TTL, delivery tracking).
 
 &nbsp;
 

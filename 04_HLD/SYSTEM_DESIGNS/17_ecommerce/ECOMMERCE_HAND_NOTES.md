@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Mausi ka mart (Reliance Smart jaisa), ab online bhi. Dukaan bhi chal rahi, counter pe billing bhi, aur app se ghar delivery bhi. Stock ek hi: wahi shelf, wahi godown.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Ravi  -->  LB  -->  normal dukaan (aata, daal)          sale ki alag dukaan (ghee 500)
                          |                                     |
@@ -34,25 +39,60 @@ Ravi  -->  LB  -->  normal dukaan (aata, daal)          sale ki alag dukaan (ghe
  9b  B, C wapas, iPhone D, E pe                  ->  D ka chhotu lauta de + sync job (hinted handoff, anti-entropy)
 ```
 
+████████████████████████████████████████████████
+
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
+```
+FR      1  stock dekho (paas wale store ka), screen pe dikhe                -> kadam 1, 1b
+        2  cart me daalo                                                    -> kadam 6
+        3  pay karo                                                         -> kadam 8
+        4  order pakka                                                      -> kadam 2
+        5  sale: seemit maal; sale me ek user ko ek hi                      -> Faisla FR se, kadam 3, 7, 7c
+        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
+
+NFR     1  ek dabba do logon ko kabhi nahi; sale me 500 maal to 500 ko hi, baaki "out of stock"
+           (consistency)                                                    -> kadam 1, 2, 4, 5, 7, 7b
+        2  sale ki bheed se normal orders na atkein                         -> kadam 3
+        3  paisa kata to maal ya refund, net / PSP chup ho to bhi order latka na rahe  -> kadam 8, 8b-8e
+        4  har user ka cart apna (Arpan aur Ravi ka alag), do log ek cart na dekhein
+Numbers Diwali 8 baje: 50 hazaar log, ghee sirf 500 · zyadatar log dekhne / cart me daalne aate, pay kam
+```
+
 **FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+
+**▸ Arpan ne round me aise bola**
 
 **Arpan:** E-commerce ka matlab: stock dekho aur screen pe dikhao, phir cart me daalo, pay karo, order pakka. Stock pehle aana chahiye. "Ek order me kai cheez, ek khatam to baaki bhejo" FR me nahi, usse design nahi badalta (Hello Interview: FR / NFR me wahi jo design me farak laaye); sale wale se badalta hai. Sale me 500 hai to 500 ko hi (Apple store wali kahani, apni banayi isliye aaj bhi yaad).
 
 *Technical me:* FR = browse / stock -> cart -> checkout -> order; NFR = consistency (oversell nahi), alag sale service, payment latka na rahe.
 
-**Isi pe ek aur raasta (round me scope + dhaancha) (Arpan):**
+**Isi pe ek aur raasta (round me scope) (Arpan):**
 ```
 Scope    Asli dhyaan inventory aur shelf pe.
          Har shehar ka alag system: Lucknow, Bangalore, Mumbai, Pune, Goa, Delhi; Lucknow wale Lucknow se lenge,
          Delhi wale Delhi se.
          Ye Amazon nahi, Blinkit wala dark store jaisa, usi din delivery; bas Blinkit sab bechta (iPhone bhi),
          hamara area usse kaafi chhota, aur hamara apna physical store bhi hai.
+```
 
+**Faisla FR se (interview me pehle):** Sale me pehle hi bol do: ghee 500 hai to 500 ko hi milega, baaki ko "out of stock" dikhega. Yahan consistency chahiye: 500 hai to 500 hi bikenge, 400 hai to 400 hi, ek bhi zyada nahi.
+
+Sabko milna zaroori nahi, baaki ko "out of stock".
+
+Ye CAP wali baat nahi hai, kyunki CAP tab aata hai jab 3-4-5 system hon aur beech ka taar toote; yahan stock ki ginti ek hi jagah hai (alag dukaan, jaise Koramangala aur Whitefield, to unka stock bhi alag). FR me hi ye cut off kar do, phir design usi hisaab se.
+
+**Nichod (Arpan):** E-commerce me sabse bada kaam inventory management hai. Wo kar liya to 90% design wahin sort, baaki to frontend pe dikhana hai.
+
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
+
+**Isi pe ek aur raasta (round me dhaancha) (Arpan):**
+```
 Dhaancha user aaya -> CDN -> LB -> kai server (ek nahi) -> DB me stock dekha -> cart me add -> alag pay service
          -> PSP (Razorpay) ya COD.
 ```
-
-**Dhaancha (tasveer):**
 
 ```
    +-----------+     +-------+     +------+     +------------------+     +--------------------+
@@ -72,7 +112,6 @@ Dhaancha user aaya -> CDN -> LB -> kai server (ek nahi) -> DB me stock dekha -> 
 
 *Technical me:* cart user id pe (har user ka alag), dark store = paas ka store, pay = alag service + PSP, COD = payment method.
 
-**Arpan (API):** API app pe hi, shelf pe koi nahi. GET stocks: har cheez ka stock, app me sab dikhe. GET stock id se: ghee ki id do, uska stock aa jaaye (500). POST cart me +1 (cart me daalo). POST pay. Ye 4-5 main API, aage aur bhi hongi.
 ```
 API     GET  /stocks         -> saara stock, paas wale store ka (app me sab dikhe)
         GET  /stocks/{id}    -> ek cheez ka stock (ghee ki id -> 500)
@@ -80,30 +119,7 @@ API     GET  /stocks         -> saara stock, paas wale store ka (app me sab dikh
         POST /pay            -> PSP ko; stock -1 tab jab paisa kate
 ```
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
-```
-FR      1  stock dekho (paas wale store ka), screen pe dikhe                -> kadam 1, 1b
-        2  cart me daalo                                                    -> kadam 6
-        3  pay karo                                                         -> kadam 8
-        4  order pakka                                                      -> kadam 2
-        5  sale: seemit maal; sale me ek user ko ek hi                      -> Faisla FR se, kadam 3, 7, 7c
-        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
-
-NFR     1  ek dabba do logon ko kabhi nahi; sale me 500 maal to 500 ko hi, baaki "out of stock"
-           (consistency)                                                    -> kadam 1, 2, 4, 5, 7, 7b
-        2  sale ki bheed se normal orders na atkein                         -> kadam 3
-        3  paisa kata to maal ya refund, net / PSP chup ho to bhi order latka na rahe  -> kadam 8, 8b-8e
-        4  har user ka cart apna (Arpan aur Ravi ka alag), do log ek cart na dekhein
-Numbers Diwali 8 baje: 50 hazaar log, ghee sirf 500 · zyadatar log dekhne / cart me daalne aate, pay kam
-```
-
-**Faisla FR se (interview me pehle):** Sale me pehle hi bol do: ghee 500 hai to 500 ko hi milega, baaki ko "out of stock" dikhega. Yahan consistency chahiye: 500 hai to 500 hi bikenge, 400 hai to 400 hi, ek bhi zyada nahi.
-
-Sabko milna zaroori nahi, baaki ko "out of stock".
-
-Ye CAP wali baat nahi hai, kyunki CAP tab aata hai jab 3-4-5 system hon aur beech ka taar toote; yahan stock ki ginti ek hi jagah hai (alag dukaan, jaise Koramangala aur Whitefield, to unka stock bhi alag). FR me hi ye cut off kar do, phir design usi hisaab se.
-
-**Nichod (Arpan):** E-commerce me sabse bada kaam inventory management hai. Wo kar liya to 90% design wahin sort, baaki to frontend pe dikhana hai.
+**Arpan (API):** API app pe hi, shelf pe koi nahi. GET stocks: har cheez ka stock, app me sab dikhe. GET stock id se: ghee ki id do, uska stock aa jaaye (500). POST cart me +1 (cart me daalo). POST pay. Ye 4-5 main API, aage aur bhi hongi.
 
 &nbsp;
 

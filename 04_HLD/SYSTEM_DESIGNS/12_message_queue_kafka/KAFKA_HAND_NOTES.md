@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Match ka din, stadium ke bahar bahut bheed. Gate pe admin / chowkidar line sambhalta hai (Kafka), andar checker ka kamra aur counter (SMS, Fraud), bahar ticket counter (Order Service).
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Order Service  -->  DB + vasiyat (outbox)  -->  Kafka (stadium: gate = partition, line = topic)
                                                    |  admin "likh di" tabhi jab copy bhi likhi (acks=all)
@@ -31,7 +36,10 @@ Order Service  -->  DB + vasiyat (outbox)  -->  Kafka (stadium: gate = partition
 10b  aaj 1 din, kal 2 din peeche                 ->  alert (consumer lag alert)
 ```
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
+████████████████████████████████████████████████
+
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
 ```
 FR      Order Service ki khabar SMS, Fraud, Analytics tak pahunche · Order Service kisi ka intezaar na kare
         · ek order ki khabar kram me (order, pay, cancel)

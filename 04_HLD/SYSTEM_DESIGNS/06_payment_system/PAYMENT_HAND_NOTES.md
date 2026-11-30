@@ -4,18 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan dukaan pe khade ho ke app se pay karta hai. Uska paisa HDFC me, dukaan wale ka ICICI me. Hamara app na HDFC ka, na ICICI ka.
 
-**11 kadam asal me 3 baatein (bolte waqt yahi teen):**
-```
-1  user ka paisa PSP se aaye      kadam 1, 2, 3, 4, 4b, 5, 6, 6b
-   pehle DB me likho (INITIATED + outbox) -> PSP ko bhejo (payment id = key) -> webhook / chhotu poochhe
-   -> PSP chup 4-5 baar to doosra PSP -> kata to DB me likh ke refund. PSP black box, iske aage kuch nahi.
-2  wallet se dukaan ke bank me     kadam 7, 8, 9
-   beech me hold (paisa gayab na dikhe) -> fail to saga (sab ulta) -> 2PC nahi (dheema dost rokta).
-3  bheed                           kadam 10, 11
-   register ke tukde (shard) -> do tukdon ke beech bhi saga.
-```
+████████████████████████████████████████████████
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP-1 (band / chup to PSP-2)  -->  HDFC
                                     |                                           |
@@ -38,15 +32,21 @@ Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP
 11   wallet tukda 1 me, dukaan tukda 3 me       ->  ladka diary le ke jaaye (saga do shard ke beech)
 ```
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+**11 kadam asal me 3 baatein (bolte waqt yahi teen):**
+```
+1  user ka paisa PSP se aaye      kadam 1, 2, 3, 4, 4b, 5, 6, 6b
+   pehle DB me likho (INITIATED + outbox) -> PSP ko bhejo (payment id = key) -> webhook / chhotu poochhe
+   -> PSP chup 4-5 baar to doosra PSP -> kata to DB me likh ke refund. PSP black box, iske aage kuch nahi.
+2  wallet se dukaan ke bank me     kadam 7, 8, 9
+   beech me hold (paisa gayab na dikhe) -> fail to saga (sab ulta) -> 2PC nahi (dheema dost rokta).
+3  bheed                           kadam 10, 11
+   register ke tukde (shard) -> do tukdon ke beech bhi saga.
+```
 
-**Arpan:** PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara PSP nahi). FR me ek cheez poochh sakte: sab ek bank me rakhein ya do bank me. Ek hi bank me sab ho to wahan transaction, do bank me ho to saga. Hamara design do bank wala, isliye saga likha.
+████████████████████████████████████████████████
 
-**Arpan (do baar katna):** Do baar katta hai bhai, GPay, PhonePe, Paytm sab pe hota. PSP / Razorpay ke chakkar me: wahan se jawab na aaye, doosre PSP pe bhej diya, paise kat gaye; ye hum rok nahi sakte. Kabhi user ka net, kabhi Razorpay ka, kabhi bank ka. Isliye "do baar nahi katega" bolna zyada ho jaayega, interview me cross-Q ban jaayega; bolo hi mat.
+## FR / NFR / Numbers (interview me pehle 2 minute)
 
-*Technical me:* ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam ka ulta kadam), 2PC nahi (kadam 9). Double debit = idempotency se kam, par zero ka vaada nahi; reconciliation + auto refund.
-
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```
 FR      1  kisi ko bhi pay (dukaan ko, wallet se wallet, bank se)          -> kadam 1, 2, 3, 5, 11
         2  dukaan ka paisa wallet se uske bank me                          -> kadam 7, 8
@@ -56,6 +56,7 @@ FR      1  kisi ko bhi pay (dukaan ko, wallet se wallet, bank se)          -> ka
            Ek jagah = seedha ek transaction. Alag jagah (do bank, do tukde) = saga.
            Hamara design = alag, isliye saga. FR badle to jawab badle.     -> kadam 7, 9, 11
         (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
+        · scope se bahar: credit card
 
 NFR     1  do baar na kate, iski poori koshish (idempotency key); phir bhi kat gaya to apne aap wapas
            (raat ka milaan + refund). "Do baar kat hi nahi sakta" bolna zyada   -> kadam 4, 4b, 6b
@@ -68,15 +69,29 @@ NFR     1  do baar na kate, iski poori koshish (idempotency key); phir bhi kat g
         6  user ko gola zyada der nahi: PSP chup to fail dikhao, kata to wapas   -> kadam 6, 6b
 Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~3,000 / sec
         -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 10)
+        likhai karodon me nahi
+DB      SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; do bank = saga
 ```
 
-**Round (FR se ant tak, Arpan ne khud bola):**
+**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
 
-**Scope (Arpan):** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte. Credit card scope se bahar. PSP se hamara lena-dena nahi, wo bank aur NPCI ke saath apna dekhta.
+**▸ Arpan ne aise bola**
 
-**Numbers (Arpan):** 1 crore user, 50 lakh DAU. Likhai karodon me nahi.
+PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara PSP nahi). FR me ek cheez poochh sakte: sab ek bank me rakhein ya do bank me. Ek hi bank me sab ho to wahan transaction, do bank me ho to saga. Hamara design do bank wala, isliye saga likha.
 
-**Dhaancha (tasveer):**
+**Do baar katna:** Do baar katta hai bhai, GPay, PhonePe, Paytm sab pe hota. PSP / Razorpay ke chakkar me: wahan se jawab na aaye, doosre PSP pe bhej diya, paise kat gaye; ye hum rok nahi sakte. Kabhi user ka net, kabhi Razorpay ka, kabhi bank ka. Isliye "do baar nahi katega" bolna zyada ho jaayega, interview me cross-Q ban jaayega; bolo hi mat.
+
+*Technical me:* ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam ka ulta kadam), 2PC nahi (kadam 9). Double debit = idempotency se kam, par zero ka vaada nahi; reconciliation + auto refund.
+
+**▸ Arpan ne round me aise bola** (FR se ant tak, Arpan ne khud bola)
+
+**Scope:** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte. Credit card scope se bahar. PSP se hamara lena-dena nahi, wo bank aur NPCI ke saath apna dekhta.
+
+**Numbers:** 1 crore user, 50 lakh DAU. Likhai karodon me nahi.
+
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
 
 ```
    +------------------+     +-----------------------------+     +-------------------------------+
@@ -97,16 +112,20 @@ Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~
    do bank = saga (kuch fail to peeche-peeche sab ulta)
 ```
 
-**Round me Arpan:** Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
+**▸ Arpan (dhaancha)**
+
+Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
 
 *Technical me:* "server pe key" = idempotency key · "chhotu poochhta rahe" = status poll job · "PSP khud bheje" = webhook · "3-4 baar chup to dead mark" = circuit breaker, "agla PSP-2 pe" = fallback PSP · "pehle invalidate phir bharo" = cache-aside · cross-Q ke jawab = kadam 4 aur kadam 6 me "ek aur raasta".
-
-**API (Arpan):** "API design ka hissa nahi, simple hogi."
 
 ```
 API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir SUCCESS / FAILED
         GET  balance      -> khaata                          -> abhi ka balance (Redis, na mile to DB)
 ```
+
+**▸ Arpan (API)**
+
+"API design ka hissa nahi, simple hogi."
 
 &nbsp;
 

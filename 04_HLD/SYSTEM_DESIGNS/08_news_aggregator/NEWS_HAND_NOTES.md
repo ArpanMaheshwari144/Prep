@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan ne apni news app kholi, "Arpan News". Apna reporter koi nahi, khabar bahar ki 5000 site se aati hai.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 5000 site  -->  kai chhotu (fetcher)  -->  line (Kafka)  -->  worker / consumer: dupe hatao, DB me likho
                                                                     |
@@ -29,9 +34,10 @@ User  -->  LB  -->  server  -->  parchi se feed (pehli baar DB se)  <+
 13   "Kohli century" pe 8 sec gola                  ->  Elasticsearch; jad nikaalo, 5 paper ek saath; peeche reh jaaye to sync / der / alert
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
+████████████████████████████████████████████████
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
 ```
 FR      1  5000 site se khabar laao                                   -> kadam 1, 2, 2b
         2  user ko taazi feed (uski category)                         -> kadam 5, 6, 7, 8
@@ -50,6 +56,8 @@ NFR     1  feed turant (~200 ms)                                      -> kadam 2
 Numbers 1 crore user x 5 baar = 5 crore roz, subah ~6000 / sec, badi khabar (iPhone launch) pe 10 lakh / sec (kadam 9)
         nayi khabar ~1 / sec -> padhna bahut zyada, likhna kam: padhne ka raasta tez, likhna peeche chal sakta
 ```
+
+**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
 
 &nbsp;
 

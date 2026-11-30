@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan YouTuber hai. Goa trip ka vlog: 1 ghante ki video, 2 GB (4K me 40 GB tak). Lakhon log dekhenge, viral bhi ho sakta.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 creator  --presigned URL-->  storage box (S3 / Google Cloud Storage jaisa; file seedha locker me, server se nahi)  -->  20-25 worker tukde baant ke har quality
                                                                               (chhoti quality pehle = jaldi live)
@@ -24,13 +29,14 @@ nayi video  -->  Twitter wala fan-out, subscribers ko khabar · reels: agle kuch
  8c  har reel poori pehle se, 29 sec bekaar      ->  sirf shuru ke tukde pehle se
 ```
 
-**Arpan (FR / NFR pe):** nakli view FR nahi, NFR hai. "Bina buffering" jhootha vaada, Netflix jaisa: net ke hisaab se buffering hogi.
+████████████████████████████████████████████████
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
+```
 Scope: poora YouTube (sign-up se logout tak) nahi; video upload, jaldi live, dekhna, view count, nayi video ki khabar,
 reels / shorts ka swipe. Neeche har line ke saath kadam number.
 
-```
 FR      1  video upload (badi file, 2-40 GB)                                  -> kadam 1
         2  upload ke baad har quality me bane (144p se 4K)                       -> kadam 2
         3  har phone / net pe video dekh sake                                    -> Netflix kadam 1-4 + P3
@@ -58,7 +64,11 @@ Numbers lakhon video roz, ek video 2-40 GB -> app server se nahi guzar sakti
 Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah sasti par laane me der
 (isliye trend pe wapas garam) · pehle chhoti quality (4K wale ko thoda intezaar) · reels pehle se zyada laaye to data / battery, kam laaye to spinner.
 
-**Isi pe ek aur raasta (round me: scope, numbers, dhaancha):**
+**▸ Arpan ne round me aise bola**
+
+**Arpan (FR / NFR pe):** nakli view FR nahi, NFR hai. "Bina buffering" jhootha vaada, Netflix jaisa: net ke hisaab se buffering hogi.
+
+**Isi pe ek aur raasta (round me: scope, numbers, DB):**
 ```
 YouTube Google ka hai, wo AWS ka S3 nahi chalata; apna storage box (S3 / Google Cloud Storage jaisa).
 YouTube ka zyada hissa Netflix jaisa, bas isme video upload ka system alag.
@@ -66,11 +76,6 @@ YouTube ka zyada hissa Netflix jaisa, bas isme video upload ka system alag.
 Scope    Download scope se bahar.
 
 Numbers  YouTube global hai (Russia, China chhod ke), maan lo 1 se 10 crore user, roz ~5 crore (50 million).
-
-Dhaancha do tarah ke user, ek jo upload bhi karta aur dekhta bhi, ek jo sirf dekhta (jaise main).
-         Video upload hoke storage box me.
-         24 ghante ki video ek saath nahi: tod do, bahut saare chhotu, har tukda jaldi; pehle 144, 240, 360p
-         (sabse chhoti, kam samay), phir 480p, 1080p, phir 4K.
 
 DB       likhai bahut (view, like ek saath) to Cassandra jaisa (ya Google ka apna); user aur video ki jaankari
          (metadata) Postgres jaisa SQL; aur storage box.
@@ -82,7 +87,17 @@ DB       likhai bahut (view, like ek saath) to Cassandra jaisa (ya Google ka apn
          patti = itna aa chuka, net band karo tab bhi utna chalega.
 ```
 
-**Dhaancha (tasveer):**
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
+
+**Isi pe ek aur raasta (round me: dhaancha):**
+```
+Dhaancha do tarah ke user, ek jo upload bhi karta aur dekhta bhi, ek jo sirf dekhta (jaise main).
+         Video upload hoke storage box me.
+         24 ghante ki video ek saath nahi: tod do, bahut saare chhotu, har tukda jaldi; pehle 144, 240, 360p
+         (sabse chhoti, kam samay), phir 480p, 1080p, phir 4K.
+```
 
 ```
    +----------------------------+                         +----------------------------+
@@ -100,7 +115,6 @@ DB       likhai bahut (view, like ek saath) to Cassandra jaisa (ya Google ka apn
    DB: view / like ki likhai = Cassandra jaisa · user + video jaankari = Postgres jaisa (SQL)
 ```
 
-**API (round me):** POST upload (main API). GET saari video (home page khola to sab ek saath). Video pe click: POST, phir GET wo ek video. POST view. GET recommendation (bahut video dekh li to suggestion). POST subscribe, phir GET se pata ki subscribe ho gaya. Nayi video aayi to notification: YouTube apni taraf se push karta (fan-out); push ko API me kya kehte, pata nahi tha.
 ```
 API     POST /videos              -> upload (upload ki parchi = presigned URL)
         GET  /feed                -> home page, saari video ek saath
@@ -110,6 +124,8 @@ API     POST /videos              -> upload (upload ki parchi = presigned URL)
         POST /subscriptions       -> subscribe
         nayi video ki khabar = API nahi, server ka push (Android: Firebase FCM, iPhone: Apple APNs)
 ```
+
+**API (round me):** POST upload (main API). GET saari video (home page khola to sab ek saath). Video pe click: POST, phir GET wo ek video. POST view. GET recommendation (bahut video dekh li to suggestion). POST subscribe, phir GET se pata ki subscribe ho gaya. Nayi video aayi to notification: YouTube apni taraf se push karta (fan-out); push ko API me kya kehte, pata nahi tha.
 
 &nbsp;
 

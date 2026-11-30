@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Mohalle ki bank branch: cashier, aur ek register jisme sabke khaate likhe hain. Arpan apne khaate se Ravi ko 500 bhejta hai, dono ek hi bank me. Paisa na gum ho, na do baar kate, har paise ka hisaab mile.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Arpan  -->  LB  -->  kai counter (app server)  -->  DB (khaate, row lock)  --sync copy-->  laptop (replica, Multi-AZ)
                                                        |                                 photocopy (read replica)
@@ -37,13 +42,10 @@ Arpan  -->  LB  -->  kai counter (app server)  -->  DB (khaate, row lock)  --syn
 21   Mumbai + Frankfurt dono ne 1000 de diye     ->  jahan khaata khula wahi kaam kare (write affinity)
 ```
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+████████████████████████████████████████████████
 
-**Arpan:** Mahine / saal ki statement na FR hai na NFR, ye bank ka andar ka kaam hai (RBI se juda), scope me nahi rakh sakte; interviewer se sawaal ke roop me poochh sakte "statement bhi chahiye?". Banking ka kaam almost transaction hi hai, ekdum consistent: sab kate, sab jude. Salary ke din ki bheed NFR nahi, wo alag kaam hai; aise to NFR me LB-vLB sab aa jaayenge.
+## FR / NFR / Numbers (interview me pehle 2 minute)
 
-*Technical me:* statement = scope clarification (poochho), bheed = scaling (design me LB, NFR me nahi), NFR = consistency + audit + tez padhna.
-
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```
 FR      1  paisa daalo, nikaalo, balance + history dekho                    -> kadam 1, 3, 8
         2  transfer A se B, DONO isi bank me (doosra bank scope se bahar)  -> kadam 1, 2, 3, 3b, 3c
@@ -60,13 +62,21 @@ Numbers 50 lakh account, roz 1 crore transaction = ~120 likhai / sec, padhna iss
         -> bheed chhoti, asli dikkat SAHI hona: ek SQL DB kaafi, shard nahi
 ```
 
-**Round (FR se ant tak, Arpan ne khud bola):**
+**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+
+**▸ Arpan ne round me aise bola**
+
+**Arpan:** Mahine / saal ki statement na FR hai na NFR, ye bank ka andar ka kaam hai (RBI se juda), scope me nahi rakh sakte; interviewer se sawaal ke roop me poochh sakte "statement bhi chahiye?". Banking ka kaam almost transaction hi hai, ekdum consistent: sab kate, sab jude. Salary ke din ki bheed NFR nahi, wo alag kaam hai; aise to NFR me LB-vLB sab aa jaayenge.
+
+*Technical me:* statement = scope clarification (poochho), bheed = scaling (design me LB, NFR me nahi), NFR = consistency + audit + tez padhna.
 
 **Scope (Arpan):** Pehle scope tay, warna aage dikkat. Ek hi bank, do bank nahi, isliye saga nahi, seedha transaction. 5 saal ki statement scope se bahar, wo DB me pehle se hai, usse lena-dena nahi.
 
 **Numbers (Arpan):** 80-90 lakh user, 30-40 lakh DAU. Ek hi bank ke liye ye bahut hai, koi dikkat nahi.
 
-**Dhaancha (tasveer):**
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
 
 ```
    +-----------------+     +------+     +--------------------+     +-------------------------------+
@@ -87,12 +97,12 @@ Numbers 50 lakh account, roz 1 crore transaction = ~120 likhai / sec, padhna iss
 
 *Technical me:* "jahan likha wahin se padho" = read-your-writes (replication lag) · balance Redis me TTL = cache-aside · cross-Q ke jawab = kadam 3 aur kadam 9 me "ek aur raasta".
 
-**API (Arpan):** "Simple 2-3 API, koi khaas nahi. Statement scope se bahar, wo koi maangega bhi nahi."
-
 ```
 API     POST transfer     -> Arpan se Ravi, rakam      -> paisa gaya (kata + juda)
         GET  balance      -> khaata                    -> abhi ka balance (Redis, na mile to DB)
 ```
+
+**API (Arpan):** "Simple 2-3 API, koi khaas nahi. Statement scope se bahar, wo koi maangega bhi nahi."
 
 &nbsp;
 

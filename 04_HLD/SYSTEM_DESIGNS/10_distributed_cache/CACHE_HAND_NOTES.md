@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan ki app me har bande ka profile page hai (naam, photo, bio). Ravi mashhoor hai, uska profile din me lakhon log kholte hain. Data DB me hai, aur har baar server DB se padh ke laata hai.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Ravi  -->  server  -->  cache (Redis, RAM)  --miss-->  DB (asli sach)
                           |
@@ -26,13 +31,10 @@ Ravi  -->  server  -->  cache (Redis, RAM)  --miss-->  DB (asli sach)
  7c-e  umar badhao + alag-alag (TTL jitter), chhotu gira to purani parchi, 50 server me ek hi chhotu (distributed lock)
 ```
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+████████████████████████████████████████████████
 
-**Arpan:** Cache ka kaam bas itna: get kar sakein, put kar sakein, delete kar sakein. "Asli sach DB me" sabko pata hai, FR me daalne ka matlab nahi. "Cache sirf tez copy" hatao, tez to NFR me pehle se hai. DB pe bojh kam = cache ka matlab hi yahi.
+## FR / NFR / Numbers (interview me pehle 2 minute)
 
-*Technical me:* FR = cache ka API (get / put / delete), baaki sab NFR (latency, DB offload, staleness, eviction, hot key, negative cache).
-
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```
 FR      1  get(key), put(key, value), delete(key)                          -> kadam 1, 5
 
@@ -45,6 +47,12 @@ NFR     1  tez (~1 ms, DB se 50 ms)                                         -> k
 Numbers DB ek padhai ~50 ms, kuch hazaar query / sec jhelta · Ravi ka profile hazaaron / sec, badalta din me ek baar
         10 crore user, roz khulne wale profile ~1 TB · ek machine ki RAM 64 GB -> baantna padega
 ```
+
+**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+
+**Arpan:** Cache ka kaam bas itna: get kar sakein, put kar sakein, delete kar sakein. "Asli sach DB me" sabko pata hai, FR me daalne ka matlab nahi. "Cache sirf tez copy" hatao, tez to NFR me pehle se hai. DB pe bojh kam = cache ka matlab hi yahi.
+
+*Technical me:* FR = cache ka API (get / put / delete), baaki sab NFR (latency, DB offload, staleness, eviction, hot key, negative cache).
 
 &nbsp;
 

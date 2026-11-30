@@ -4,7 +4,14 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan ki Flipkart jaisi online dukaan hai; Ravi, Priya uske grahak. Maal teen godown me pada hai: Delhi, Mumbai, Bangalore, aur ek main warehouse Delhi me. System ka kaam bas ek: har pal sach batana ki kaunsa maal, kis godown me, kitna pada hai.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+**E-com se aaya:** wahan "cart sirf list hai, ginti pay pe" aur "counter khaali to doosra counter" padha tha. Yahan wahi ginti apne aap me poora system hai, saare godown ke saath.
+
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 order / Pay  -->  server  -->  DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti 5 dabbon me baanti
                                   |
@@ -24,7 +31,10 @@ order / Pay  -->  server  -->  DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), 
  7   5 se kam, ab kya                            ->  alert kai raaston se, grahak mat roko
 ```
 
-**FR / NFR / Numbers (interview me pehle 2 minute):**
+████████████████████████████████████████████████
+
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
 ```
 FR      maal aaya to ginti badhao · order pe ghatao (jitna sach me hai) · cancel / wapsi pe badhao
         (wapsi me condition dekh ke) · kabhi bhi "kitne, kahan" · out of stock dikhao · kam ho to alert
@@ -39,9 +49,13 @@ Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 or
 cancel / wapsi pe badhao = 2c, 6 · "kitne, kahan" = 4, 5 · out of stock dikhao = 2b · kam ho to alert = 7 · NFR ginti me galti nahi = 1, 1c, 2, 3 ·
 dekhne me thoda purana, ghatana sahi = 5 · har badlaav ka hisaab = 3 · return policy = 6.
 
-**Round me Arpan (dhaancha, copy pe):** CAP wala kuch nahi lagana: inventory ka ek hi hub hai, apne paas nahi to peeche main warehouse / head office se poochhe, wahan bhi nahi to out of stock, jaise Amazon me hota. Stock hi khatam to availability bol ke koi matlab nahi.
+**▸ Arpan ne round me aise bola**
 
-**Dhaancha (copy pe):**
+CAP wala kuch nahi lagana: inventory ka ek hi hub hai, apne paas nahi to peeche main warehouse / head office se poochhe, wahan bhi nahi to out of stock, jaise Amazon me hota. Stock hi khatam to availability bol ke koi matlab nahi.
+
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
 
 ```
    +---------------+       +---------------------+       +-------------------------------+
@@ -62,15 +76,13 @@ dekhne me thoda purana, ghatana sahi = 5 · har badlaav ka hisaab = 3 · return 
 
 User app me aaya, app server, DB. iPhone book kiya: dekhenge stock me hai ya nahi, hai to book, phir delivery. Server bahut saare, DB ki replica. Baat India ki; Amazon me bhi USA ki listing India me nahi dikhti, bahar wale chahiye to thoda alag system aur CDN, yahan CDN ka matlab nahi baithta, AWS pe hosted hai. DB = AWS RDS, Postgres jaisa, jo atomic transaction me kaam kare. Numbers: ~30-40 lakh DAU, matlab 30-40 lakh baar DB pe jaayenge. Koi garam cheez, jaise iPhone launch hua: log bas daam dekhne aate (1.5 lakh ka hai) aur chale jaate, ek dukaan pe bheed badh gayi. To bahar ek dabba rakh do, ya iPhone ko alag dabbe me nikaal do, jisse dukaan me bheed na badhe; wo dabba = Redis, beech me kahin rakh lenge (local cache bhi), taaki DB baar-baar ye sab na dekhe. Ravi ne iPhone book kiya to dekhna aur ghatana ek atomic transaction me: ek ne dekha, atomic hua, khatam, zero, sabko (cart me bhi) out of stock dikha; aisa nahi ki ek iPhone do ko chala jaaye. Cart me daalne se ginti kam nahi hoti: 10 iPhone pade, kisi ne cart me daale, wo abhi bhi inventory me hi hain. Return me toota-foota phone aaya to reject, theek hai to 9 se 10.
 
+*Technical me:* app server (kai) + DB (RDS Postgres, replica, atomic transaction) + Redis cache; CDN nahi (sirf India, AWS).
+
 ```
 API     GET  product id se   -> kaunsa product, kitne bache        (app me dikhao, out of stock dikhao)
         POST quantity        -> +2 kiya                            (cart, ginti nahi ghat-ti)
         POST pay             -> kitni quantity li, pay kar diya     (order pe ginti ghatao)
 ```
-
-*Technical me:* app server (kai) + DB (RDS Postgres, replica, atomic transaction) + Redis cache; CDN nahi (sirf India, AWS).
-
-**E-com se aaya:** wahan "cart sirf list hai, ginti pay pe" aur "counter khaali to doosra counter" padha tha. Yahan wahi ginti apne aap me poora system hai, saare godown ke saath.
 
 &nbsp;
 

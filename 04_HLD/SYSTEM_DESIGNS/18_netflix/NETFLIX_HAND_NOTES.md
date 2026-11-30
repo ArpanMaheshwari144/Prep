@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Maan lo Money Heist ka naya season Friday dopahar 12:30 baje poori duniya me ek saath. Arpan, Ravi aur India ke 20 lakh log 12:30 pe ek saath play dabate hain, saath me US, Spain, Brazil bhi.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Ravi ka TV  -->  AWS (login, list, pasand wali list, kaunsa dabba = steering)   video bytes AWS se nahi
                        |                                                        |
@@ -27,23 +32,39 @@ Ravi ka TV  -->  AWS (login, list, pasand wali list, kaunsa dabba = steering)   
  7   tunnel me 3 sec net gaya                    ->  player buffer, nahi to doosri quality
 ```
 
+████████████████████████████████████████████████
+
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
+```
+FR      1  video chalana (play)                                             -> kadam 1, 4, 7
+        2  video beech me roko, kisi bhi device pe wahi se aage chale       -> kadam 5, 5b, 5c, 5d
+        3  app kholte hi user ki pasand ke hisaab se videos ki list         -> kadam 6, 6b, 6c
+        4  search karo
+
+NFR     1  play dabate hi video jaldi shuru ho; net ke hisaab se quality ghate-badhe
+           (net bahut kamzor ho ya quality badle to thodi buffering hogi hi;
+           "buffer na ho" jhootha vaada; 144p tak gire to dekhne ka fayda nahi) -> kadam 1, 2, 4b, 7
+        2  purane TV pe bhi chale                                           -> kadam 7, P3
+        3  pasand wali list jaldi khule (thodi purani chalegi)              -> kadam 6, 6b
+        4  data pahunchane ka kharcha kam                                   -> kadam 1, 3
+Numbers India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabko video nahi bhej sakte
+        · har film kai size me -> poora maal kisi ek dabbe me nahi samaata
+```
+
 **FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+
+**▸ Arpan ne round me aise bola**
 
 **Arpan:** "Buffering nahi" NFR galat hai. User ka net bahut mandda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi. FR / NFR ki bhasha wahi jo neeche design me likhi, alag shabd ("tere liye" jaisa) nahi.
 
 *Technical me:* NFR = jaldi shuru (low start-up time) + adaptive bitrate (ABR), buffering zero ka vaada nahi.
 
-**Isi pe ek aur raasta (round me: numbers, dhaancha) (Arpan):**
+**Isi pe ek aur raasta (round me: scope, numbers, DB) (Arpan):**
 ```
 Pehle scope saaf karo: recommendation chahiye ya nahi, kitna chahiye.
 
 Numbers  poori duniya me 1 billion user, 10-20 million roz (DAU).
-
-Dhaancha user app pe aaya, bahut saare server, beech me LB; LB ke baad local cache, phir Redis, phir CDN, CDN ke
-         peeche S3.
-         Video kahan rakhta wo Netflix ka andar ka system hai, hamara lena-dena nahi.
-         Video koi DB me nahi rakhta, wo S3 jaisi cheez me; CDN Netflix ne apne bana rakhe (Open Connect), paas
-         ke server pe video taaki kam se kam time me dikhe.
 
 DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shayad mushkil, par kisi use case ke
          liye wo bhi kar le; mere hisaab se Postgres theek, kyunki writes bahut nahi: Netflix pe
@@ -53,7 +74,18 @@ DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shay
          Netflix ka design public nahi, andar kya use karta pata nahi.
 ```
 
-**Dhaancha (tasveer):**
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
+
+**Isi pe ek aur raasta (round me: dhaancha) (Arpan):**
+```
+Dhaancha user app pe aaya, bahut saare server, beech me LB; LB ke baad local cache, phir Redis, phir CDN, CDN ke
+         peeche S3.
+         Video kahan rakhta wo Netflix ka andar ka system hai, hamara lena-dena nahi.
+         Video koi DB me nahi rakhta, wo S3 jaisi cheez me; CDN Netflix ne apne bana rakhe (Open Connect), paas
+         ke server pe video taaki kam se kam time me dikhe.
+```
 
 ```
    +--------------+     +------+     +-----------------+     +---------------+     +---------+
@@ -75,7 +107,6 @@ DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shay
 
 **API (round me):**
 
-**Arpan (API):** POST wala video upload nahi chahiye, kyunki video Netflix ke andar hi daali jaati, hum upload nahi karte. GET filmein / series: kitni filmein, kitni series, Netflix ke server se jo data aa raha. GET recommendation: poori pasand wali list. GET dekhi hui: 3 saal purane user ne jo dekh rakhi (Stranger Things, Money Heist). POST search. POST payment wali. Ye 4-5 main API, jin pe system tika hai.
 ```
 API     GET  /titles             -> filmein + series ki list
         GET  /recommendations    -> pasand wali list (pehle se bani, kadam 6)
@@ -86,22 +117,7 @@ API     GET  /titles             -> filmein + series ki list
         video ke tukde API server se nahi, paas ke dabbe (Open Connect) se
 ```
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
-```
-FR      1  video chalana (play)                                             -> kadam 1, 4, 7
-        2  video beech me roko, kisi bhi device pe wahi se aage chale       -> kadam 5, 5b, 5c, 5d
-        3  app kholte hi user ki pasand ke hisaab se videos ki list         -> kadam 6, 6b, 6c
-        4  search karo
-
-NFR     1  play dabate hi video jaldi shuru ho; net ke hisaab se quality ghate-badhe
-           (net bahut kamzor ho ya quality badle to thodi buffering hogi hi;
-           "buffer na ho" jhootha vaada; 144p tak gire to dekhne ka fayda nahi) -> kadam 1, 2, 4b, 7
-        2  purane TV pe bhi chale                                           -> kadam 7, P3
-        3  pasand wali list jaldi khule (thodi purani chalegi)              -> kadam 6, 6b
-        4  data pahunchane ka kharcha kam                                   -> kadam 1, 3
-Numbers India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabko video nahi bhej sakte
-        · har film kai size me -> poora maal kisi ek dabbe me nahi samaata
-```
+**Arpan (API):** POST wala video upload nahi chahiye, kyunki video Netflix ke andar hi daali jaati, hum upload nahi karte. GET filmein / series: kitni filmein, kitni series, Netflix ke server se jo data aa raha. GET recommendation: poori pasand wali list. GET dekhi hui: 3 saal purane user ne jo dekh rakhi (Stranger Things, Money Heist). POST search. POST payment wali. Ye 4-5 main API, jin pe system tika hai.
 
 &nbsp;
 

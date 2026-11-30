@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Ek game hai, 1 crore khiladi. Har match ke baad kisi ka score badalta hai. Roz ke match ke alawa game me LeetCode jaisa contest bhi hota hai (sab ek saath shuru, 5 level / sawaal, ant me contest ki apni rank). Screen pe teen cheez chahiye: top 10 abhi ke abhi, "tera rank 4,52,318", aur tere aage ke 5 aur peeche ke 5 khiladi.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 match khatam (+50, match id)  -->  server  -->  Redis sorted set (apne aap sort)  --clone-->  replica, DB sach
                                                    |
@@ -26,7 +31,31 @@ match khatam (+50, match id)  -->  server  -->  Redis sorted set (apne aap sort)
  7   Redis gira                                  ->  clone, clone, teeno gaye to DB se (replica, DB sach)
 ```
 
+████████████████████████████████████████████████
+
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
+```
+PEHLE SAWAAL (FR se pehle interviewer se poochho, jawab se FR badle):
+        a  top kitne dikhane: 10, 50 ya 100?
+        b  board kis hisaab se: har contest (weekly, biweekly), mahina, all-time?  -> kadam 5, 5b
+        c  board poori duniya ka ya ek desh (India) ka?                           -> kadam 3, 4, 6b
+        d  contest hai to waqt kis time zone me (UTC)?                            -> kadam 5, 6b
+
+FR      1  score update                                                     -> kadam 3
+        2  scoreboard: sab ek board pe, har user usme apni rank dekhe     -> kadam 1, 4, 5
+
+NFR     1  score barabar to jisne pehle banaya wo upar (contest me: pehle khatam wala, phir milli second, phir naam)  -> kadam 2, 6b
+        2  board / rank thodi der purana chalega; asli rank contest khatam hone ke baad   -> kadam 4, 6c, 6d
+        3  ek match ka score ek hi baar jude (match id)                    -> kadam 3b
+        4  low latency, crash na ho
+Numbers 1 crore khiladi · har second lakhon match khatam -> likhai bahut · board dekhne wale usse bhi zyada
+        -> har baar 1 crore sort / ginti nahi chal sakti
+```
+
 **FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+
+**▸ Arpan ne round me aise bola**
 
 **Arpan:** Score update FR hai. Top 10 FR nahi ho sakta, scoreboard aise kaam nahi karta: poochho top 10, 50 ya 100. "Mere aage-peeche ke 5" FR nahi, board sabke hisaab se banta, ye kisi ek user ka hai.
 
@@ -40,22 +69,27 @@ Rank milli second, score kuch second, Redis gira: inka yahan matlab nahi; asli r
 
 *Technical me:* FR = score update + scoreboard (har user usi board me apni rank dekhe); "top kitne dikhane" sirf pehle sawaal (a), FR nahi.
 
-**Pehla sawaal + dhaancha (round me) (Arpan):**
+**Pehla sawaal (round me) (Arpan):**
 ```
 Pehla sawaal: world stage ya India?
 Koi India nahi bolega, world hi hoga, to time zone UTC.
 "Arpan ke upar ke 5, neeche ke 5" sawaal nahi banta; hum Arpan ya kisi ek ki nazar se nahi dekh rahe,
   LeetCode bhi aise nahi dekhta, board sabke score se banta, sab upar dekhte, apna bhi usi me aa jaata,
   design bhi us hisaab se nahi banta.
+```
 
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
+
+**Dhaancha (round me) (Arpan):**
+```
 Dhaancha User app pe aaya, contest diya, LB, phir bahut saare server.
          Duniya bhar ka hai to paas me CDN (HTML / static file paas se).
          Local cache, phir Redis, phir DB AWS RDS, uski replica.
          DB me chahiye user id, naam, score, kaunsa contest: consistent data, JSON jaisa kuch nahi, isliye SQL /
          Postgres.
 ```
-
-**Dhaancha (tasveer):**
 
 ```
    +-----------------+        +------------------------------+
@@ -89,23 +123,7 @@ Dhaancha User app pe aaya, contest diya, LB, phir bahut saare server.
 
 *Technical me:* dhaancha = CDN + LB + kai app server + local cache + Redis + RDS Postgres (primary + replica); "consistent, JSON nahi" = row wala data, SQL.
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
 ```
-PEHLE SAWAAL (FR se pehle interviewer se poochho, jawab se FR badle):
-        a  top kitne dikhane: 10, 50 ya 100?
-        b  board kis hisaab se: har contest (weekly, biweekly), mahina, all-time?  -> kadam 5, 5b
-        c  board poori duniya ka ya ek desh (India) ka?                           -> kadam 3, 4, 6b
-        d  contest hai to waqt kis time zone me (UTC)?                            -> kadam 5, 6b
-
-FR      1  score update                                                     -> kadam 3
-        2  scoreboard: sab ek board pe, har user usme apni rank dekhe     -> kadam 1, 4, 5
-
-NFR     1  score barabar to jisne pehle banaya wo upar (contest me: pehle khatam wala, phir milli second, phir naam)  -> kadam 2, 6b
-        2  board / rank thodi der purana chalega; asli rank contest khatam hone ke baad   -> kadam 4, 6c, 6d
-        3  ek match ka score ek hi baar jude (match id)                    -> kadam 3b
-        4  low latency, crash na ho
-Numbers 1 crore khiladi · har second lakhon match khatam -> likhai bahut · board dekhne wale usse bhi zyada
-        -> har baar 1 crore sort / ginti nahi chal sakti
 API     (Arpan: "API ki aisi koi zaroori baat nahi")
         GET  contests                 -> kaunse contest hain (weekly, biweekly)
         POST submit                   -> ek sawaal submit, uska score                  (FR score update)

@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan Bangalore me Whitefield ke PG me baitha Zomato kholta hai. Use 15 km ke andar ke restaurant dikhne chahiye, rating ya doori se sort. Wo 10 km door "Burger Singh" se burger mangata hai. Peeche teen log hain: user (Arpan), restaurant (Burger Singh) aur driver. (Pehle se aaya: aas-paas ka area / geohash aur driver ki tracking = Uber; ek counter pe atomic ghatana = banking, inventory.)
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restaurant list, TTL)
                                          |          ^  menu / khula-band badle to DB se update
@@ -26,9 +31,10 @@ Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restauran
 
 **Arpan ka nichod:** "Yahan do system design hain: ek user ke order ka (Arpan wala), ek restaurant aur driver ka (Zomato andar wala). User ko driver kaun hai ye sab nahi dikhta, restaurant ko dekhna padta. Zomato andar kya karta mujhe nahi pata, docs padh ke jawab nahi dunga; main hota to ye karta."
 
-**FR / NFR kahan se (Arpan):** Food delivery ka main kaam hi requirement hai. Koi bhi aadmi food order kar raha, uske aas-paas ke restaurant dikhenge. "Driver tez aaye" FR / NFR me nahi daal sakte, wo design ka part hi nahi; 40 km door se aa raha to late aayega, jaldi ka scope nahi. Rating / doori se sort aur 15 km tak = interviewer se poocha (rating aur doori dono se; 15 km tak).
+████████████████████████████████████████████████
 
-**FR / NFR (interview me pehle 2 minute):**
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
 ```
 FR      1  aas-paas (15 km) ke restaurant dikhao, rating ya doori se sort        -> kadam 1, 2
         2  menu (keemat ke saath) dekho, order + pay karo, khana pahunche        -> kadam 0, 3
@@ -40,9 +46,16 @@ FR      1  aas-paas (15 km) ke restaurant dikhao, rating ya doori se sort       
 NFR     1  door se aaya khana thoda thanda ho sakta, garam ka jhootha vaada nahi -> kadam 4
         2  aakhri plate do logon ko na bike: ginti ek jagah, "bacha >= 1 to ghatao" ek saath    -> kadam 7
 ```
-**Numbers (Arpan):** bahut bada scale nahi. Bangalore me ~5,000, average 8-10 hazaar DAU; India level pe 60-80 hazaar ya 1 lakh tak. Diwali / Navratri pe peak, maan lo 50 hazaar ek saath. Isliye NoSQL / Cassandra / MongoDB / DynamoDB ki zaroorat nahi: Cassandra "big bull" hai, use laana hi nahi, ladai karna hoga. Simple Postgres, AWS RDS le liya (wo replica, backup sab sambhal leta), 2 replica bahut.
 
-**Dhaancha (tasveer):**
+**▸ Arpan ne round me aise bola**
+
+**FR / NFR kahan se:** Food delivery ka main kaam hi requirement hai. Koi bhi aadmi food order kar raha, uske aas-paas ke restaurant dikhenge. "Driver tez aaye" FR / NFR me nahi daal sakte, wo design ka part hi nahi; 40 km door se aa raha to late aayega, jaldi ka scope nahi. Rating / doori se sort aur 15 km tak = interviewer se poocha (rating aur doori dono se; 15 km tak).
+
+**Numbers:** bahut bada scale nahi. Bangalore me ~5,000, average 8-10 hazaar DAU; India level pe 60-80 hazaar ya 1 lakh tak. Diwali / Navratri pe peak, maan lo 50 hazaar ek saath. Isliye NoSQL / Cassandra / MongoDB / DynamoDB ki zaroorat nahi: Cassandra "big bull" hai, use laana hi nahi, ladai karna hoga. Simple Postgres, AWS RDS le liya (wo replica, backup sab sambhal leta), 2 replica bahut.
+
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
 
 ```
    +-----------------+     +------+     +--------------------+     +---------------+     +---------+
@@ -60,11 +73,9 @@ NFR     1  door se aaya khana thoda thanda ho sakta, garam ka jhootha vaada nahi
    Auto-accept: restaurant ka POS (UrbanPiper jaisa) Zomato se juda; andar ka hissa design se bahar
 ```
 
-**Round me Arpan:** Address hamesha bhara hota (use my location), design pe asar nahi. 2-3 server, LB, replica; har shehar ka alag, 10-20 lakh order bhi AWS RDS sambhal leta. 15 km ka gola geohash / hexagon se. Feed ke liye fan-out (Twitter jaisa) bhi soch sakte, par restaurant itne nahi, isliye Redis. Menu Redis me TTL (3-4 min), chhotu dobara laaye; menu badle to DB se event, Redis update. Aakhri burger: atomic transaction, check aur ghatao ek saath. Auto-accept POS integration se hota hai, wo Zomato aur vendor ke andar ka, design me nahi.
+Address hamesha bhara hota (use my location), design pe asar nahi. 2-3 server, LB, replica; har shehar ka alag, 10-20 lakh order bhi AWS RDS sambhal leta. 15 km ka gola geohash / hexagon se. Feed ke liye fan-out (Twitter jaisa) bhi soch sakte, par restaurant itne nahi, isliye Redis. Menu Redis me TTL (3-4 min), chhotu dobara laaye; menu badle to DB se event, Redis update. Aakhri burger: atomic transaction, check aur ghatao ek saath. Auto-accept POS integration se hota hai, wo Zomato aur vendor ke andar ka, design me nahi.
 
 *Technical me:* "fan-out vs Redis" = push model vs pull + cache · "TTL + chhotu dobara le" = cache-aside with TTL · "DB se event, Redis update" = write pe cache invalidation.
-
-**API (Arpan):** "Koi khaas API nahi. WebSocket ki zaroorat nahi, kuch khula nahi rehta. Lat / long jaata hai, aas-paas ke restaurant aate hain."
 
 ```
 API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas-paas ke restaurant
@@ -74,6 +85,10 @@ API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas
 
         (DB -> Redis wala event andar ka hai, API nahi)
 ```
+
+**▸ Arpan (API)**
+
+"Koi khaas API nahi. WebSocket ki zaroorat nahi, kuch khula nahi rehta. Lat / long jaata hai, aas-paas ke restaurant aate hain."
 
 &nbsp;
 

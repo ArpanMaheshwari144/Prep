@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan apne dost Ravi ko message bhejta hai, aur dono "college-gang" group me hain jisme 500 log hain.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Arpan  --WebSocket-->  chat server S1  -->  DB (message store, pehle likho)  -->  outbox + chhotu
                            |                                                       |
@@ -32,26 +37,36 @@ Arpan  --WebSocket-->  chat server S1  -->  DB (message store, pehle likho)  -->
 12c  group ke 500 dhoondho?                      ->  har server ko ek baar (per-server fan-out)
 ```
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
+████████████████████████████████████████████████
+
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
 ```
 FR      1-to-1 chat + group (500 tak) · Ravi offline ho to baad me mile · tick (pahuncha / padha) + unread
-        · photo / video · online / last seen (end-to-end encryption, call: scope se bahar)
+        · photo / video (pehle scope pe baat; bhejna badi baat nahi: S3 + CDN) · online / last seen
+        · scope se bahar: end-to-end encryption, call
         · history kab tak rakhni hai (1 saal / hamesha), pehle poochho; jawab se DB ka size aur purana maal kahan, ye tay
                                                                              -> kadam 2
-NFR     message turant (1 sec se kam) · kabhi na khoye · ek chat me kram na bigde · do baar na dikhe
-Numbers 50 crore user, ek waqt ~10 crore online = 10 crore khule taar -> ~100 chat server
+NFR     message turant (1 sec se kam) · kabhi na khoye · ek chat me kram na bigde
+        · do baar na dikhe (server / app ke retry wala dohra; user khud do baar bheje to dono jaayein)
+Numbers 50 crore user, ~10 crore DAU (ek waqt ~10 crore online) = 10 crore khule taar -> ~100 chat server
         roz ~400 crore message = ~46,000 likhai / sec, ek message ~300 byte -> roz ~1.2 TB
+DB      likhai bahut -> Cassandra (shard, replica, ring khud sambhalta)
 ```
 
 **FR / NFR -> kadam:** 1-to-1 + group = 1, 3, 4, 5, 12c · offline ho to baad me
 mile = 2, 7b · tick + unread = 8, 9 · photo / video = 10 · online / last seen = 11, 11b · NFR turant = 1, 3, 4 · kabhi na khoye =
 2, 5b · kram na bigde = 5e, 7, 7b, 12, 12b · do baar na dikhe = 5c, 5d, 6, 6b.
 
-**Round me Arpan (FR / NFR, scope):** Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar lenge. Waise bhejna koi badi baat nahi, AWS S3 hai, CDN hai, aur ho sakta hai Meta ne apne CDN bhi bana rakhe hon. FR: 1-to-1 chat hogi, group chat hogi, ek taar se message jaayega aur doosre pe milega. NFR: koi message do baar na dikhe, aur message ka kram sahi ho. Par ek baat NFR me hi saaf kar do: agar user khud do baar "hi" bheje (jaise main papa ko "hi" do baar bhej doon), to dono jaayenge; dohra sirf tab rokna hai jab server ya app khud dobara bheje.
+**▸ Arpan ne round me aise bola**
 
-**Round me Arpan (numbers + DB):** 50 crore user, 10 crore DAU maan lo (WhatsApp global app hai, 10 crore bhi kam bol raha). Likhai bahut hai, log dhadadhad message bhej rahe, main Ravi ko, Ravi mujhe; crore likhai, jiski koi had nahi, pelam-pel. Isliye Cassandra jaisa DB lunga: shard, replica, ring, ye sab wo khud karta hai, us se hume lena-dena nahi.
+Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar lenge. Waise bhejna koi badi baat nahi, AWS S3 hai, CDN hai, aur ho sakta hai Meta ne apne CDN bhi bana rakhe hon. FR: 1-to-1 chat hogi, group chat hogi, ek taar se message jaayega aur doosre pe milega. NFR: koi message do baar na dikhe, aur message ka kram sahi ho. Par ek baat NFR me hi saaf kar do: agar user khud do baar "hi" bheje (jaise main papa ko "hi" do baar bhej doon), to dono jaayenge; dohra sirf tab rokna hai jab server ya app khud dobara bheje.
 
-**Round me Arpan (dhaancha, copy pe):**
+50 crore user, 10 crore DAU maan lo (WhatsApp global app hai, 10 crore bhi kam bol raha). Likhai bahut hai, log dhadadhad message bhej rahe, main Ravi ko, Ravi mujhe; crore likhai, jiski koi had nahi, pelam-pel. Isliye Cassandra jaisa DB lunga: shard, replica, ring, ye sab wo khud karta hai, us se hume lena-dena nahi.
+
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
 
 ```
    +-------------+      +----+      +------------------------+      +------------------------+
@@ -76,7 +91,9 @@ API     WebSocket           -> message bhejna / aana (taar khula hai, iske liye 
         POST status / image -> status lagana, photo daalna (baaki kaam, WebSocket ke bahar)
 ```
 
-**Arpan (API):** WebSocket hai to message ke aadan-pradan ki koi API nahi, wo taar pe hi. Purani chat padhni ho to upar-upar scroll karte jaunga, wo load karta jaayega. Baaki kaam, jaise WhatsApp pe status lagana ya image post karna, unke liye API.
+**▸ Arpan (API)**
+
+WebSocket hai to message ke aadan-pradan ki koi API nahi, wo taar pe hi. Purani chat padhni ho to upar-upar scroll karte jaunga, wo load karta jaayega. Baaki kaam, jaise WhatsApp pe status lagana ya image post karna, unke liye API.
 
 &nbsp;
 

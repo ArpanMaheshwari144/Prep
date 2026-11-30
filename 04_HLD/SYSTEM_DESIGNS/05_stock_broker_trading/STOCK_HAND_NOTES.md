@@ -4,7 +4,12 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 **Scene:** Arpan TCS ke 10 share 3500 pe kharidna chahta hai, Ravi apne 10 TCS 3500 pe bechna chahta hai. Dono ek-doosre ko jaante nahi.
 
-**Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+████████████████████████████████████████████████
+
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se.
+
 ```
 Arpan / Ravi  -->  LB  -->  order server  -->  paisa / share hold (funds block)
                                                     |
@@ -32,7 +37,10 @@ Arpan / Ravi  -->  LB  -->  order server  -->  paisa / share hold (funds block)
  9b  parchi pe match, DB me abhi nahi           ->  "processing" turant, DB ke baad pakka
 ```
 
-**FR / NFR / Numbers (interview me pehle 2 minute, main file se):**
+████████████████████████████████████████████████
+
+## FR / NFR / Numbers (interview me pehle 2 minute)
+
 ```
 FR      buy / sell order dalo (apna bhaav likh ke) · bhaav mile to sauda · paisa aur share badlo · live bhaav dikhe · order cancel ho sake
         · order ka bhaav badal sake (naya order nahi, wahi order)
