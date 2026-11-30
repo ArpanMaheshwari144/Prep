@@ -428,6 +428,7 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 > ```
 > // for loop wale form me recurse `i + 1` (jo number abhi liya uske aage se). `index + 1` tab, jab for loop nahi (include / exclude form).
 > // dupe check `i != index` isliye: loop khud i badha raha, index ko nahi chhoona; us call ka pehla number (i == index) kabhi skip nahi.
+> // `i != index` (yahan) aur `i > index` (combination sum II) = EK HI cheez: i hamesha index se shuru hota, kabhi chhota nahi, to "barabar nahi" = "bada". Jo yaad aaye wo likho.
 
 > [!WARNING]
 > **Galti:** loop ke andar `temp.push_back(nums[index])`  ->  **Sahi:** `temp.push_back(nums[i])`
