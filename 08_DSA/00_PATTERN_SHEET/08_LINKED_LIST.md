@@ -737,6 +737,10 @@ AAKHIR   (K khatam)
 > [!IMPORTANT]
 > **CHAABI:** (1) saare node stack me, size gino (2) `size / 2` baar: curr ke baad top jodo, top ke baad purana agla (3) aakhir me `curr->next = NULL`.
 
+> [!WARNING]
+> **Galti:** loop ke baad `curr->next = NULL` bhool gaya  ->  **Sahi:** `while (K--)` ke baad `curr->next = NULL;`
+> **Kyun:** beech wala aakhri node abhi bhi purane agle ko point karta, list gol ghoomti rehti.
+
 **CODE**
 ```cpp
 void reorderList(Node *head)
