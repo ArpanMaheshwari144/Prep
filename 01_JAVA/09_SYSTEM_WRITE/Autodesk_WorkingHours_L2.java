@@ -35,11 +35,11 @@
 //   string s; s += "x"                       StringBuilder sb = new StringBuilder(); sb.append("x"); sb.toString()
 //   min(a, b)                                Math.min(a, b)
 //
-// IntelliJ: is file me main pe Run.   Terminal:  javac Autodesk_WorkingHours_L2_REDO_1.java && java Autodesk_WorkingHours_L2_REDO_1
+// IntelliJ: is file me main pe Run.   Terminal:  javac Autodesk_WorkingHours_L2.java && java Autodesk_WorkingHours_L2
 
 import java.util.*;
 
-public class Autodesk_WorkingHours_L2_REDO_1 {
+public class Autodesk_WorkingHours_L2 {
 
   // ================= TERA CODE =================
   static class WorkingHoursRegister {
