@@ -43,7 +43,34 @@ struct Node
 
 void reorderList(Node *head)
 {
-    
+    if (head == NULL)
+    {
+        return;
+    }
+
+    stack<Node *> st;
+    int size = 0;
+    Node *curr = head;
+    while (curr != NULL)
+    {
+        st.push(curr);
+        size++;
+        curr = curr->next;
+    }
+
+    int K = size / 2;
+    curr = head;
+    while (K--)
+    {
+        Node *topNode = st.top();
+        st.pop();
+
+        Node *temp = curr->next;
+        curr->next = topNode;
+        topNode->next = temp;
+        curr = temp;
+    }
+    curr->next = NULL;
 }
 
 // ---------- checker (ise mat chhed) ----------
