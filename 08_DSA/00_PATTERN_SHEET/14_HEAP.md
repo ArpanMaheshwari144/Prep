@@ -74,11 +74,11 @@ priority_queue<pair<string,int>, vector<pair<string,int>>, decltype(cmp)> pq(cmp
 
 **JAVA** (sort aur PriorityQueue dono me SAME comparator, Java PQ chhota pehle nikaalta = sort jaisa):
 ```java
-(a, b) -> {
+Comparator<Map.Entry<String,Integer>> cmp = (a, b) -> {
     if (!a.getValue().equals(b.getValue()))                  // Integer ko != se nahi, .equals
         return Integer.compare(b.getValue(), a.getValue());  // time bada pehle
     return a.getKey().compareTo(b.getKey());                 // naam ABC
-}
+};
 list.sort(cmp);                                              // ya
 PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 ```
