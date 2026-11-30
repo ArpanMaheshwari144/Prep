@@ -330,3 +330,4 @@ string shiftBack(string s, int k) {
 - [16_BACKTRACKING](16_BACKTRACKING.md)
 - [17_DP](17_DP.md)
 - [18_GREEDY](18_GREEDY.md)
+- [19_JAVA_SYNTAX_OA](19_JAVA_SYNTAX_OA.md) (Java OA ka syntax: list, map, entrySet, sort, PQ, StringBuilder + jaal)
