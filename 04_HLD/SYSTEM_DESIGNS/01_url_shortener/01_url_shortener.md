@@ -82,7 +82,7 @@ code mil sakta, har baar DB me jaanchna padta; counter me ye dikkat hi nahi.
 
 **Maan lo do log ek hi pal me aayein:** upar se ek pehra aur: DB me code pe unique, "insert if not exist", jo DB me
 apne aap atomic hai.
-**Asli naam:** unique index / constraint on code.
+**Asli naam:** unique index / constraint on code (Cassandra me ye INSERT ... IF NOT EXISTS).
 
 **Maan lo do log same lamba link chhota karein (Delhi, Mumbai):** dono ko alag code, ek ke do link chalte, dikkat nahi;
 counter aage hi chalega.

@@ -100,7 +100,7 @@ Uska token ek line wala kar do. Jaise abhi number hai 9, to agla 10. Matlab ek l
 
 **Arpan:** Ek aur pehra laga do: DB me code pe unique constraint, "insert if not exist". Ye DB me apne aap atomic kaam hai, do baar same code likha hi nahi jaayega.
 
-*Technical me:* "insert if not exist" = unique index / constraint on code (counter ke upar aakhri pehra).
+*Technical me:* "insert if not exist" = unique index / constraint on code (counter ke upar aakhri pehra; Cassandra me ye INSERT ... IF NOT EXISTS).
 
 
 ████████████████████████████████████████████████
