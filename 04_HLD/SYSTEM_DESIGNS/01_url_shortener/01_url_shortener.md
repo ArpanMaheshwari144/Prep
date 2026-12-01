@@ -11,15 +11,11 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-User  -->  LB  -->  kai counter (app server)
-                        |
-        naya token:     |   ginti ki line (counter, har counter ki apni range)
-                        |   number -> chhota token (akshar + number, base62)
-                        |   mota register me likho (Cassandra, tukdon me, 3 copy)
-                        |
-        token se pata:  |   pehle chhota register (Redis cache), na mile to mota register
-                        v
-                  lamba pata -> wahan bhej do (302)
+   +------------------+     +---------------------------+     +---------+     +---------------------------+
+   | Client           | --> | App server (4-5)          | --> | Redis   | --> | Cassandra                 |
+   | apna local cache |     | apna local cache          |     +---------+     | ring, khud copy (3),      |
+   +------------------+     | counter service andar hi  |                     | quorum W + R > N          |
+                            +---------------------------+                     +---------------------------+
 
  1  do logon ko same token              ->  ek line ka counter (ginti)
  2  10 arab pe token lamba              ->  number plate jaise akshar bhi (base62)
@@ -52,13 +48,9 @@ NFR     1  do logon ko kabhi same token na mile                             -> k
         3  turant mile                                                      -> kadam 3, 4
         4  jo bana wo kabhi na khoye                                        -> kadam 9
 
-Numbers poochho: bheed kitni, padhna : likhna kitna (100 : 1? 50 : 50?); usi se tay kahan kya lagana.
-        Pehle saal ~1 TB (ya 10 TB, andaza), system har saal badhega, 5 saal me ~90 TB
-        -> ek almari me nahi -> tukde (kadam 8)
-DB      data key-value / JSON jaisa (chhota -> lamba), ye shuru se pata. Par isse seedha MongoDB / DynamoDB nahi:
-        Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, sambhalna aasaan). Data aur likhai badhe,
-        replica / sharding ki ek had ke baad dikkat -> DynamoDB; wo bhi kam pade -> Cassandra. Cassandra
-        apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe koi Cassandra nahi leta.
+Numbers 1 saal ~1 TB -> system badhega -> 4-5 saal ~60-90 TB (andaza) -> ek almari me nahi, tukde (kadam 8)
+        padhna : likhna poochho (100 : 1? 50 : 50?), usi se tay kahan kya
+DB      Postgres -> had paar to DynamoDB -> likhai bahut to Cassandra (JSON hona wajah nahi; neeche Arpan ka tareeka)
 ```
 
 ---

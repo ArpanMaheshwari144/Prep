@@ -11,15 +11,11 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-User  -->  LB  -->  kai counter (app server)
-                        |
-        naya token:     |   ginti ki line (counter, har counter ki apni range)
-                        |   number -> chhota token (akshar + number, base62)
-                        |   mota register me likho (Cassandra, tukdon me, 3 copy)
-                        |
-        token se pata:  |   pehle chhota register (Redis cache), na mile to mota register
-                        v
-                  lamba pata -> wahan bhej do (302)
+   +------------------+     +---------------------------+     +---------+     +---------------------------+
+   | Client           | --> | App server (4-5)          | --> | Redis   | --> | Cassandra                 |
+   | apna local cache |     | apna local cache          |     +---------+     | ring, khud copy (3),      |
+   +------------------+     | counter service andar hi  |                     | quorum W + R > N          |
+                            +---------------------------+                     +---------------------------+
 
  1  do logon ko same token              ->  ek line ka counter (ginti)
  2  10 arab pe token lamba              ->  number plate jaise akshar bhi (base62)
@@ -52,28 +48,14 @@ NFR     1  do logon ko kabhi same token na mile                             -> k
         3  turant mile                                                      -> kadam 3, 4
         4  jo bana wo kabhi na khoye                                        -> kadam 9
 
-Numbers poochho: bheed kitni, padhna : likhna kitna (100 : 1? 50 : 50?); usi se tay kahan kya lagana.
-        Pehle saal ~1 TB (ya 10 TB, andaza), system har saal badhega, 5 saal me ~90 TB
-        -> ek almari me nahi -> tukde (kadam 8)
-DB      data key-value / JSON jaisa (chhota -> lamba), ye shuru se pata. Par isse seedha MongoDB / DynamoDB nahi:
-        Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, sambhalna aasaan). Data aur likhai badhe,
-        replica / sharding ki ek had ke baad dikkat -> DynamoDB; wo bhi kam pade -> Cassandra. Cassandra
-        apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe koi Cassandra nahi leta.
+Numbers 1 saal ~1 TB -> system badhega -> 4-5 saal ~60-90 TB (andaza) -> ek almari me nahi, tukde (kadam 8)
+        padhna : likhna poochho (100 : 1? 50 : 50?), usi se tay kahan kya
+DB      Postgres -> had paar to DynamoDB -> likhai bahut to Cassandra (JSON hona wajah nahi; neeche Arpan ka tareeka)
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
+**FR / NFR kahan se:** upar ki dikkat chain se; har line ke aage uska kadam. Round (1-Dec) me Arpan ne jo taaza bola wahi rakha, baaki NFR hataye.
 
-**▸ Arpan ne aise bola**
-
-Dikkat se hi FR bante, unse hi NFR bhi. Numbers tab jab sach me zaroorat ho; 1 million ho ya 1 billion, shard waise bhi lagana padega.
-
-*Technical me:* "do logon ko same token na mile" = uniqueness (counter / range), "lambe ka chhota hamesha theek" = consistency (quorum read / write), "garam URL sambhale" = hot key (cache, copies), "sab mote register pe na jaaye" = cache hit ratio, "machine se hazaar chit nahi" = rate limit, "jaldi" = low latency, "copies" = replication / availability.
-
-**▸ Arpan ne round me aise bola (FR / NFR / numbers / DB)**
-
-**Arpan:** FR me sabse main: bada link do, chhota lo; chhota kholo to bade pe 302. Link theek website ka hai ya nahi, URL shortener ye dekhta hoga ya nahi pata nahi, uska kaam chhote ko bade pe bhejna; ye requirement me poochh sakte "kya ye bhi dekhein?". User ko apne banaye link dekhne hon to aur API, wo FR pe tika. NFR me wahi jo sach me zaroori: do logon ko same link na mile, link sahi ho, turant mile, kabhi na khoye. Bas, NFR me itna hi. Bheed kitni, ye poochh sakte, kyunki usi ke hisaab se tay karenge kahan kya lagana.
-
-**Numbers (Arpan):** Pehle saal maan lo 1 TB (ya 10 TB; number andaza hai, nitpick ka matlab nahi). System har saal badhega, kya pata doosre saal double, to 5 saal me ~90 TB. Interviewer se poochhunga: 1 TB me padhna kitna, likhna kitna (100 : 1 bole ya 50 : 50).
+**Numbers (Arpan, interview me aise bolunga):** Seedha "90 TB" nahi bolunga, wo poochhega "ye number kahan se aaya?". Pehle: "sir, ek saal me ~1 TB maan raha hoon". Wo haan bole, phir: "system dheere-dheere scale karega, har saal user badhenge, to 4-5 saal me 60-90 TB tak soch raha hoon". Wo kahin theek kare to theek, haan bole to badhiya; andaza hai, high level. Phir poochhunga: "sir, padhna aur likhna kis ratio me, 100 : 1 ya 50 : 1?". Wo bole 100 : 1, to main kahunga "aap keh rahe padhna bahut zyada hai, to main isliye ye chunta hoon": apni soch bataunga, seedha jawab nahi.
 
 **DB (Arpan):** Data key-value hai, JSON type, ye shuru se pata. Par isse seedha MongoDB / DynamoDB lene ka matlab nahi, Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, koi jhanjhat nahi). Data shuru me 1 TB nahi aata: 50 lakh, phir 1 crore, 10 crore, 50 crore. Badha, replica / sharding kab tak, ek had ke baad Postgres kam pada to DynamoDB; wo bhi kam pada, likhai bahut, to Cassandra. Cassandra apne aap me bahut bada DB, apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe Cassandra le ke baithe to dikkat.
 
@@ -81,15 +63,7 @@ Dikkat se hi FR bante, unse hi NFR bhi. Numbers tab jab sach me zaroorat ho; 1 m
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
-
-```
-   +------------------+     +---------------------------+     +---------+     +---------------------------+
-   | Client           | --> | App server (4-5)          | --> | Redis   | --> | Cassandra                 |
-   | apna local cache |     | apna local cache          |     +---------+     | ring, khud copy (3),      |
-   +------------------+     | counter service andar hi  |                     | quorum W + R > N          |
-                            +---------------------------+                     +---------------------------+
-```
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 **Round me Arpan:** Client, 4-5 app server, server ka local cache, client ka local cache, peeche Redis, phir DB. DB Cassandra (jab data itna bada ho jaaye): replica khud sambhalta, ring wala dhaancha, 3 copy, quorum. Counter service alag dikha raha, par wo server ke andar hi hai. Viral link aaya to Redis pehle se hai; Redis me key expire hui aur 1000 ek saath aaye to single flight. Ring pe pehle se tukde (shard), 2 se poochh liya = quorum, W + R > N. Ye sab pehle padh chuke, neeche le jaana ho to poochh lo.
 
