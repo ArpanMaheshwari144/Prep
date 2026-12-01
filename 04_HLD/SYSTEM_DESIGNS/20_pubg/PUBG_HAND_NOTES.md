@@ -232,7 +232,7 @@ Is baar ghus gaya to ghus gaya, uski koi baat mat maano, aur agli baar match me 
 **▸ Arpan ka doosra jawab (round me: ping chhoot gaya to)**
 - Pochinki se School 5-6 minute ka raasta, ye 1 second me pahunch gaya.
 - Case 1, server ne dekh liya: iske liye pattern nahi chahiye, server khud pakad lega: pehla ping Pochinki se, doosra School se = namumkin, hacker. Server ne poora raasta dekha to wo maanega hi nahi; hum hote to Arpan ko marne nahi dete, kill nullify, count nahi hoga.
-- Case 2, server andha: maan lo beech me kuch millisecond ke liye server andha ho gaya (busy tha, ping late aaya ya aaya hi nahi): use chhalaang dikhi hi nahi. Hacker School me aaram se chal ke 10 meter andar khade Arpan ke peeche gaya aur maar diya, to server ko ye theek khela lagega.
+- Case 2, server andha: hacker Pochinki se School pahuncha, usi waqt server thoda andha tha (ping late aaya). Hacker School me normal khelta raha aur Arpan ko maar diya. Server ko baad me pata chal bhi jaaye (logs me dekha, ya alarm: ye seedha School pahunch gaya), par us match me Arpan mar chuka; kill discard karna PUBG me shayad nahi hota. Isliye hacker ko pehle hi roko: agle match me ghusne hi mat do.
 - Pehli soch: server ko pata lagne tak ho sakta hai hacker Arpan ko maar bhi de aur Arpan mar bhi jaaye. Par sab logs me likha ja raha; isse hamare paas pattern aa gaya (logs, Cassandra me); wo save kar lenge, aur agli baar us hacker ko match se disqualify. Baad me dekhenge: uske kills radd, agle din phir aaya to phir radd, kuch din baad match me ghusne hi mat do.
 - PUBG asal me kya karta (nullify ya ban), wo unke docs me hoga, mujhe nahi pata.
 
