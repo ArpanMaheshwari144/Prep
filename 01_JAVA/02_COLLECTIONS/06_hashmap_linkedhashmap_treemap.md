@@ -1,5 +1,13 @@
 # HashMap vs LinkedHashMap vs TreeMap
 
+### Koi poochhe "HashMap, LinkedHashMap, TreeMap me farak" to aise bolo
+
+```
+HashMap sabse tez hai par kram nahi rakhta. LinkedHashMap kram rakhta hai (daalne ka ya access ka),
+isliye LRU cache usi se 5 line me banta. TreeMap keys sorted rakhta hai (Red-Black tree, O(log n)),
+range ke sawaal (floorKey, subMap) ke liye; leaderboard jaisa. 95% jagah HashMap kaafi.
+```
+
 ## Scene: teeno tere kaam me aa chuke hain
 
 - **HashMap:** userId se naam nikaalna. Teeno me sabse tez, par kram (order) ki koi guarantee nahi.
