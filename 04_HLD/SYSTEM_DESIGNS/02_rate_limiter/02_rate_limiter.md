@@ -210,7 +210,7 @@ teeno ek hi baari me kar do, beech me koi ghus hi na paaye. Jaise banking me che
 
 **Asli naam:** Redis ek command ek waqt (single thread), par alag-alag GET aur DECR ke beech doosra server ghus sakta,
 isliye single thread akela kaafi nahi. Sab ek hi baari me, andar koi ghus na paaye = Lua script (check + nikaalna
-atomic), banking wala check aur update ek me = wahi atomic check-and-update. 20 line me lagti hain: 1 ko token mila,
+atomic; Lua kai command ko ek command bana deta, Redis use ek baar me chalata; sirf DECR ho to wo khud ek command, Lua nahi chahiye), banking wala check aur update ek me = wahi atomic check-and-update. 20 line me lagti hain: 1 ko token mila,
 baaki 19 ko 429.
 
 **Maan lo counter wala tareeka:** har request pe +1, pehli pe 60 sec ki umar. Ravi ki pehli request pe +1 ho gaya aur umar lagane se pehle server

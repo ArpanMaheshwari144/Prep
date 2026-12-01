@@ -170,7 +170,7 @@ Iska answer mujhe pehle se pata hai, padha tha tabhi ban pa raha. Had ek dabbe m
 
 Pehle bola: Ravi ko 10 alag server pe jaane hi mat do, uska ek home server, wahi se jaaye. Phir: Redis single thread application hai, wo ek waqt me ek hi chalata. Iska answer bhi pata hai: Lua script. Ye sab cheez ek hi baari me kar de, andar koi ghus hi na paaye. Jaise banking me update aur check ek hi me karte hain, wahi Lua script kar degi.
 
-*Technical me:* "Redis single thread" = Redis ek command ek waqt (par alag-alag GET aur DECR ke beech doosra server ghus sakta, isliye single thread akela kaafi nahi), "sab ek hi baari me, andar koi ghus na paaye" = Lua script (check + nikaalna atomic), "banking me update aur check ek me" = wahi atomic check-and-update.
+*Technical me:* "Redis single thread" = Redis ek command ek waqt (par alag-alag GET aur DECR ke beech doosra server ghus sakta, isliye single thread akela kaafi nahi), "sab ek hi baari me, andar koi ghus na paaye" = Lua script (check + nikaalna atomic; Lua kai command ko ek command bana deta, Redis use ek baar me chalata; sirf DECR ho to wo khud ek command, Lua nahi chahiye), "banking me update aur check ek me" = wahi atomic check-and-update.
 
 **▸ Arpan ki ek aur misaal (10 chhotu, ek token)**
 
