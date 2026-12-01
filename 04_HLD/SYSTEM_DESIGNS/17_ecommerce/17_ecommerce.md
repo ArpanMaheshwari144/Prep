@@ -312,6 +312,9 @@ utne log andar ya turant out of stock. **Asli naam:** available vs reserved stoc
 **Aur neeche (line Pay se pehle kyun):** 3000 logon ko seedha pay nahi karne dunga; paise kaat liye aur saamaan nahi bheja to consumer court me ghaseet lenge. Isliye pehle line, ek-ek karke.
 **Asli naam:** oversell = kanooni / bharose ka khatra, isliye gate Pay se pehle.
 
+**Maan lo search aur product ki details bhi scope me ho, DB kaunsa:** Search aaye to Elasticsearch, alag cheez. Par pehle se MongoDB nahi; shuru me sab SQL (AWS RDS, Postgres). Product 10,000 se 1 crore hue, page bhaari, to indexing, replica, data baantna. Phir Myntra jitne hue aur data dekha ki ek hi shirt bas rang / size alag, sab alag row me, ye to JSON me likh sakte, tab DynamoDB (AWS khud sambhalta). Amazon jitna scale, likhai bahut, tab Cassandra. System dheere-dheere badhta, koi shuru me hi DynamoDB / Cassandra nahi thokta.
+**Asli naam:** pehle SQL, zaroorat dikhe tab naya DB = polyglot persistence · alag-alag dhaanche wala product = document DB (DynamoDB / MongoDB) · search = Elasticsearch (inverted index) · bhaari likhai = Cassandra.
+
 ```mermaid
 flowchart TB
     U["3000 log ek second me Pay,<br/>ghee 500"]:::card
