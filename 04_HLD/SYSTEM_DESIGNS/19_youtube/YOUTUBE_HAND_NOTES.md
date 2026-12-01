@@ -51,7 +51,7 @@ Scope: poora YouTube (sign-up se logout tak) nahi; video upload, jaldi live, dek
 reels / shorts ka swipe. Download scope se bahar. Neeche har line ke saath kadam number.
 
 FR      1  video upload (badi file)                                  -> kadam 1
-           (pehle sawaal: "Sir, ek video kitne GB tak upload karne ki ijazat hai?" Interviewer jo bole (200 / 250 GB) usi hisaab se; apni taraf se number nahi)
+           (maan ke chal raha hoon: ek video 100-200 GB tak upload ho sakti)
         2  upload ke baad har quality me bane (144p se 4K)                       -> kadam 2
         3  har phone / net pe video dekh sake                                    -> Netflix kadam 1-4 + P3
         4  har video ka view count                                              -> kadam 3
@@ -71,7 +71,7 @@ NFR     1  upload net ke hisaab se jaldi, kabhi app ko na roke (badi file app se
         7  swipe pe spinner nahi, par skip hui reel pe data / battery bekaar na jaaye -> kadam 8, 8c
 
 Numbers YouTube global hai (Russia, China chhod ke), maan lo 1 se 10 crore user, roz ~5 crore (50 million)
-        · lakhon video roz, har ek badi file -> app server se nahi guzar sakti
+        · lakhon video roz, ek video 100-200 GB tak -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
 

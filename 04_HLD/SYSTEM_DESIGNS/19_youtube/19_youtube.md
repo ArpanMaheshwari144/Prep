@@ -54,7 +54,7 @@ reels / shorts ka swipe. Neeche har line ke saath kadam number.
 
 ```
 FR      1  video upload (badi file)                                  -> kadam 1
-           (pehle sawaal: "Sir, ek video kitne GB tak upload karne ki ijazat hai?" Interviewer jo bole (200 / 250 GB) usi hisaab se; apni taraf se number nahi)
+           (maan ke chal raha hoon: ek video 100-200 GB tak upload ho sakti)
         2  upload ke baad har quality me bane (144p se 4K)                       -> kadam 2
         3  har phone / net pe video dekh sake                                    -> Netflix kadam 1-4 + P3
         4  har video ka view count                                              -> kadam 3
@@ -73,7 +73,7 @@ NFR     1  upload net ke hisaab se jaldi, kabhi app ko na roke (badi file app se
            net ke hisaab se quality, kamzor net pe thodi buffering hogi hi      -> kadam 6 + Netflix P3
         7  swipe pe spinner nahi, par skip hui reel pe data / battery bekaar na jaaye -> kadam 8, 8c
 
-Numbers lakhon video roz, har ek badi file -> app server se nahi guzar sakti
+Numbers lakhon video roz, ek video 100-200 GB tak -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
 ```
