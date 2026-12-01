@@ -312,7 +312,7 @@ Mera score 5200 hai, to mujhe 10,000 wale se kya lena-dena. Bheed me main apne a
 
 **▸ Arpan ka doosra jawab (shehar ke dabbe, pehle poochho kis dabbe me)**
 
-**Arpan:** 10 crore ko ek saath rank karna mushkil hai, to shard me baant do: New York, California, Bangalore, Mumbai, Delhi. Mujhe 5200 ke aas-paas wale chahiye to pehle India wale se poochho 5000 wale kis dabbe me hain. Wo bolega Bangalore aur Mumbai, to sirf un dono me dekho.
+**Arpan:** 1 crore ko ek saath rank karna mushkil hai, to shard me baant do: New York, California, Bangalore, Mumbai, Delhi. Mujhe 5200 ke aas-paas wale chahiye to pehle India wale se poochho 5000 wale kis dabbe me hain. Wo bolega Bangalore aur Mumbai, to sirf un dono me dekho.
 
 *Technical me:* shard map / router, score range sirf milte shard pe.
 
