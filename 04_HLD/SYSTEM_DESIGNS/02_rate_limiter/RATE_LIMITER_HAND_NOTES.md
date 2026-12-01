@@ -95,10 +95,9 @@ Numbers nahi: rate limiter lagta hi tab jab traffic bahut (10-50 lakh request / 
 ```
 API     POST  check          -> jaane do ya 429 (+ kitne second baad aana)
         GET   limit          -> kitni had bachi
-        POST  reset          -> limit reset
 ```
 
-**API (Arpan):** Pehle laga user wali API (GET / POST to koi bhi maarega), phir dimaag me aaya: rate limiter to hum andar bana rahe, to API bhi andar wali. Gateway / server poochhe: is user ki ginti kitni, jaane doon ya nahi; aur had reset karni ho to reset. Token bucket hi to had hai; token khatam ho to bucket apne aap waqt ke saath bharti (kadam 3). Reset API admin / support ke liye: kisi user ko haath se kholna, ya plan badla to had badalna. GET laaye kitni bachi, POST se limit reset.
+**API (Arpan):** Pehle laga user wali API (GET / POST to koi bhi maarega), phir dimaag me aaya: rate limiter to hum andar bana rahe, to API bhi andar wali. Gateway / server poochhe: is user ki ginti kitni, jaane doon ya nahi. Token bucket hi to had hai; token khatam ho to bucket apne aap waqt ke saath bharti (kadam 3), isliye reset ki zaroorat nahi. GET laaye kitni bachi, POST se check.
 
 *Technical me:* rate limiter = andar ki service, uski API gateway / server bulata (internal API), user seedha nahi.
 
