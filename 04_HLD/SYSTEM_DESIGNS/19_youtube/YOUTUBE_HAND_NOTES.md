@@ -2,7 +2,7 @@
 
 Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpan ke shabd ka naam).
 
-**Scene:** Arpan YouTuber hai. Goa trip ka vlog: 1 ghante ki video, 2 GB (4K me 100-200 GB tak). Lakhon log dekhenge, viral bhi ho sakta.
+**Scene:** Arpan YouTuber hai. Goa trip ka vlog: 1 ghante ki 4K video, badi file. Lakhon log dekhenge, viral bhi ho sakta.
 
 ████████████████████████████████████████████████
 
@@ -50,8 +50,8 @@ Ek nazar ke purane dhaanche se: creator --presigned URL--> storage box (file see
 Scope: poora YouTube (sign-up se logout tak) nahi; video upload, jaldi live, dekhna, view count, nayi video ki khabar,
 reels / shorts ka swipe. Download scope se bahar. Neeche har line ke saath kadam number.
 
-FR      1  video upload (badi file, 2 GB se 100-200 GB)                                  -> kadam 1
-           (pehle sawaal: ek video kitne GB tak? hum 100-200 GB lete; interviewer 500 GB bole to bhi design wahi: tukde me, seedha storage me)
+FR      1  video upload (badi file)                                  -> kadam 1
+           (pehle sawaal: "Sir, ek video kitne GB tak upload karne ki ijazat hai?" Interviewer jo bole (200 / 250 GB) usi hisaab se; apni taraf se number nahi)
         2  upload ke baad har quality me bane (144p se 4K)                       -> kadam 2
         3  har phone / net pe video dekh sake                                    -> Netflix kadam 1-4 + P3
         4  har video ka view count                                              -> kadam 3
@@ -71,7 +71,7 @@ NFR     1  upload net ke hisaab se jaldi, kabhi app ko na roke (badi file app se
         7  swipe pe spinner nahi, par skip hui reel pe data / battery bekaar na jaaye -> kadam 8, 8c
 
 Numbers YouTube global hai (Russia, China chhod ke), maan lo 1 se 10 crore user, roz ~5 crore (50 million)
-        · lakhon video roz, ek video 2 GB se 100-200 GB -> app server se nahi guzar sakti
+        · lakhon video roz, har ek badi file -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
 

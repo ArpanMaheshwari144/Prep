@@ -1,6 +1,6 @@
 # YouTube: Goa trip ka vlog, upload se viral tak
 
-Arpan YouTuber hai. Goa trip ka vlog banaya: 1 ghante ki video, 2 GB (4K me 100-200 GB tak). Usi waqt duniya bhar ke lakhon
+Arpan YouTuber hai. Goa trip ka vlog banaya: 1 ghante ki 4K video, badi file. Usi waqt duniya bhar ke lakhon
 creator apni video daal rahe hain, aur crore log dekh rahe hain. Kaam: upload kabhi app ko na roke, video jaldi live ho,
 viral hone pe ginti DB ko na giraye, fake view gine na jaayen, aur storage ka bill aasmaan pe na jaaye.
 
@@ -53,8 +53,8 @@ Scope: poora YouTube (sign-up se logout tak) nahi; video upload, jaldi live, dek
 reels / shorts ka swipe. Neeche har line ke saath kadam number.
 
 ```
-FR      1  video upload (badi file, 2 GB se 100-200 GB)                                  -> kadam 1
-           (pehle sawaal: ek video kitne GB tak? hum 100-200 GB lete; interviewer 500 GB bole to bhi design wahi: tukde me, seedha storage me)
+FR      1  video upload (badi file)                                  -> kadam 1
+           (pehle sawaal: "Sir, ek video kitne GB tak upload karne ki ijazat hai?" Interviewer jo bole (200 / 250 GB) usi hisaab se; apni taraf se number nahi)
         2  upload ke baad har quality me bane (144p se 4K)                       -> kadam 2
         3  har phone / net pe video dekh sake                                    -> Netflix kadam 1-4 + P3
         4  har video ka view count                                              -> kadam 3
@@ -73,7 +73,7 @@ NFR     1  upload net ke hisaab se jaldi, kabhi app ko na roke (badi file app se
            net ke hisaab se quality, kamzor net pe thodi buffering hogi hi      -> kadam 6 + Netflix P3
         7  swipe pe spinner nahi, par skip hui reel pe data / battery bekaar na jaaye -> kadam 8, 8c
 
-Numbers lakhon video roz, ek video 2 GB se 100-200 GB -> app server se nahi guzar sakti
+Numbers lakhon video roz, har ek badi file -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
 ```
