@@ -247,7 +247,7 @@ Is baar ghus gaya to ghus gaya, uski koi baat mat maano, aur agli baar match me 
 
 Har cheez turant DB pe? Arpan ne itne kill kiye, Shubham ne itne, Claude ne itne (Claude bechara mar gaya).
 
-Mujhe aisa DB chahiye jo likhai dhadadhad pel de: Cassandra, kyunki yahan paise jaisi pakki consistency nahi chahiye, wo kaam server dekh raha. Aur 5,000 to kam bole, lakhon match hote hain.
+Mujhe aisa DB chahiye jo likhai dhadadhad pel de: Cassandra, kyunki yahan paise jaisi pakki consistency nahi chahiye, wo kaam server dekh raha. Aur match hazaron me ek saath chalte hain.
 
 Docs wala scene: har click pe DB pe mat jao; match ke beech parchi pe likho "Arpan ne itna kiya", match khatam ho to ek saath DB me. Lakh match = lakh parchi, parchi kho jaaye to uski copy rakho.
 
