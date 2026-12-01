@@ -1,5 +1,13 @@
 # HashSet: andar se
 
+### Koi poochhe "HashSet andar se kaise kaam karta" to aise bolo
+
+```
+HashSet andar se HashMap hai: element KEY banta, value dummy PRESENT. Duplicate hashCode + equals se
+rukta, isliye apni class me dono override karo. add() update nahi karta: same key pehle se ho to naya
+object andar jaata hi nahi; update chahiye to remove + add, ya Map lo.
+```
+
 ## Scene: tera STAR (Email dedup, STAR 10)
 
 10,000 panelists the, aur kuch ne ek hi email do baar register kar diya tha. ArrayList lete to dono entry andar chali
