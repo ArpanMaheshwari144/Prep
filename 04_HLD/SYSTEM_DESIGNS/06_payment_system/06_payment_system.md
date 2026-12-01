@@ -30,13 +30,13 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                             +-----------------------------+     |   (dono ek transaction me)    |
                                                                 | ledger (audit)                |
                                                                 +-------------------------------+
-                                                                        |
-                                           chhotu outbox padh ke bhejta v
-   +-------------------------------+     +---------------------------------------------+
-   | Redis: balance                | <-- | PSP (Razorpay)                              |
-   | badla to pehle invalidate,    |     | webhook bheje, ya chhotu status poochhe     |
-   | phir DB se dobara bharo       |     | 3-4 baar chup = dead mark, agla PSP-2 pe    |
-   +-------------------------------+     +---------------------------------------------+
+                                       |                                |
+                                       v balance dekhna (reads bahut)   v chhotu outbox padh ke bhejta
+                            +-----------------------------+     +---------------------------------------------+
+                            | Redis: balance (beech me)   |     | PSP (Razorpay)                              |
+                            | badla to pehle invalidate,  |     | webhook bheje, ya chhotu status poochhe     |
+                            | phir DB se dobara bharo     |     | 3-4 baar chup = dead mark, agla PSP-2 pe    |
+                            +-----------------------------+     +---------------------------------------------+
    do bank = saga (kuch fail to peeche-peeche sab ulta)
    Ek nazar ke purane dhaanche se: parchi INITIATED pehle apne register me · PSP-1 (band / chup to PSP-2) --> HDFC ·
    pakka jawab: PSP webhook + status job jo poochhta rahe · wallet DB (tukdon me, shard) · ledger me hold · saga se ulta karo, 2PC nahi
