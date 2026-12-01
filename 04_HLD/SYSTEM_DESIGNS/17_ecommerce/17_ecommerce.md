@@ -11,9 +11,9 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-   +-----------+     +-------+     +------+     +------------------+     +--------------------+
-   |  User     | --> |  CDN  | --> |  LB  | --> |  Server          | --> |  DB: stock dekha   |
-   |  (app)    |     +-------+     +------+     |  (kai, ek nahi)  |     +--------------------+
+   +-----------+     +------+     +-------+     +------------------+     +--------------------+
+   |  User     | --> |  LB  | --> |  CDN  | --> |  Server          | --> |  DB: stock dekha   |
+   |  (app)    |     +------+     +-------+     |  (kai, ek nahi)  |     +--------------------+
    +-----------+                                +------------------+
                                                    |            |
                                                    v            v

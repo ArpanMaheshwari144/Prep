@@ -11,9 +11,9 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-   +-----------+     +-------+     +------+     +------------------+     +--------------------+
-   |  User     | --> |  CDN  | --> |  LB  | --> |  Server          | --> |  DB: stock dekha   |
-   |  (app)    |     +-------+     +------+     |  (kai, ek nahi)  |     +--------------------+
+   +-----------+     +------+     +-------+     +------------------+     +--------------------+
+   |  User     | --> |  LB  | --> |  CDN  | --> |  Server          | --> |  DB: stock dekha   |
+   |  (app)    |     +------+     +-------+     |  (kai, ek nahi)  |     +--------------------+
    +-----------+                                +------------------+
                                                    |            |
                                                    v            v
