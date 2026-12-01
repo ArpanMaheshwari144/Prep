@@ -187,6 +187,11 @@ post ho gaya, nikal = turant OK, parchi pe likha = outbox ki soch (outbox = DB k
 outbox ek transaction me nahi likhe jaate, isliye Kafka hi pakki parchi: Tweet Service pehle Kafka me daale
 (acks=all), peeche workers / consumers tweet Cassandra me aur inbox me likhein (tweet_id se idempotent, dobara aaye to do baar nahi).
 
+**Maan lo worker ne Kafka me bhej diya par "ho gaya" likhne se pehle gira, doosra worker wahi tweet dobara bhejta:** do baar
+nahi dikhega. Har tweet ki ek ID; server dabbe me dekhta ki ye ho chuka, dobara aaya to ID dekh ke mana. Har user ka apna dabba,
+to Ravi ke dabbe me ek baar, Priya ke dabbe me ek baar.
+**Asli naam:** ID dekh ke mana = idempotency (dedupe by tweet id).
+
 ```mermaid
 flowchart TB
     A["Arpan: Post<br/>(8,000 followers)"]:::card

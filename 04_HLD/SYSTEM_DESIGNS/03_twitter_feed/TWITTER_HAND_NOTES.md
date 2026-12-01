@@ -143,6 +143,12 @@ Sabse pehle ek threshold rakho, itne followers paar gaye to inbox me push nahi, 
 
 *Technical me:* dabba = Kafka (beech ki line) · "threshold, Kohli wala tareeka" = had ke upar celeb raasta, "stadium wala bhai" = Kafka (async fanout), "post ho gaya, nikal" = turant OK, "parchi pe likha" = outbox ki soch (outbox = DB ki table jo kaam ke saath usi transaction me likhi jaati); yahan tweet Cassandra me (wahan tweet + outbox ek transaction me nahi likhe jaate), isliye Kafka hi pakki parchi: Tweet Service pehle Kafka me daale (acks=all), workers / consumers Cassandra + inbox likhein.
 
+**▸ Maan lo worker ne tweet Kafka me bhej diya, par "ho gaya" likhne se pehle gir gaya. Doosra worker wahi tweet dobara bhej deta hai. Ravi ke dabbe me wo do baar dikhega?**
+
+**Arpan:** Do baar nahi dikh sakta. Har tweet ki ek ID hai. Ek baar aa gaya to server dabbe me dekh lega ki ye ho chuka hai; dobara aaya to ID dekh ke mana kar dega. Arpan ne tweet kiya, main (Ravi) aur Priya dono follow karte, to mere dabbe me bhi wahi ID, Priya ke dabbe me bhi wahi ID; har dabbe me ek baar.
+
+*Technical me:* "ID dekh ke mana" = idempotency (dedupe by tweet id); har user ka alag dabba (inbox), isliye dabbe ke andar tweet id hi kaafi.
+
 
 ████████████████████████████████████████████████
 
