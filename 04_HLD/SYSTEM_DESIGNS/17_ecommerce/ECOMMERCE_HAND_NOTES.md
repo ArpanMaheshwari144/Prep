@@ -100,7 +100,7 @@ Ye CAP wali baat nahi hai, kyunki CAP tab aata hai jab 3-4-5 system hon aur beec
 
 **Isi pe ek aur raasta (round me dhaancha) (Arpan):**
 ```
-Dhaancha user aaya -> CDN -> LB -> kai server (ek nahi) -> DB me stock dekha -> cart me add -> alag pay service
+Dhaancha user aaya -> LB -> CDN -> kai server (ek nahi) -> DB me stock dekha -> cart me add -> alag pay service
          -> PSP (Razorpay) ya COD.
 ```
 

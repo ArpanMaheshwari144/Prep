@@ -449,7 +449,7 @@ Ek job lagao: 5 din se purane jinka refund abhi tak pending hai, unhe nikaalo au
 
 *Technical me:* "pakka jawab tak REFUND_PENDING" = refund state (REFUND_PENDING -> REFUNDED / REFUND_FAILED, sirf PSP ke pakke jawab pe), "5 din se purane pending, Razorpay se poochho" = stuck refund job (reconciliation), "galat jawab mat likho" = source of truth.
 
-**▸ Neeche gaye: refund ke do event: shuru, phir poora** Razorpay do (ya jitne uske niyam) event bhejega. Pehla "refund shuru" aaya to DB me REFUND INITIATED likho. Usi din ya 1-2 din baad "refund poora" aaye tabhi REFUNDED. Jaise main kisi ladke ko paise dekar bhejoon, wo aake bole "pahuncha diye", to kya main uske bolne se maan lunga? Saamne wale ko phone karke poochhunga "sach me mile?".
+**▸ Neeche gaye: refund ke do event: shuru, phir poora** Razorpay do (ya jitne uske niyam) event bhejega. Pehla "refund shuru" aaya to DB me REFUND_PENDING likho. Usi din ya 1-2 din baad "refund poora" aaye tabhi REFUNDED. Jaise main kisi ladke ko paise dekar bhejoon, wo aake bole "pahuncha diye", to kya main uske bolne se maan lunga? Saamne wale ko phone karke poochhunga "sach me mile?".
 
 *Technical me:* "shuru" = REFUND_PENDING, "poora" = REFUNDED (sirf pakke jawab pe), "ladke ki baat nahi, saamne wale se poochho" = sirf pakke event pe final state.
 

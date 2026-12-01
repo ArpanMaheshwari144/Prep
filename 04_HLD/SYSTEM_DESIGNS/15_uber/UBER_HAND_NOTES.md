@@ -82,7 +82,7 @@ Numbers 5 lakh driver, har 4 sec jagah -> ~1.25 lakh likhai / sec · booking sha
 
 ## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
-**Dhaancha (round, copy pe):** Arpan ne Uber khola, use Whitefield ke aas-paas ke saare driver dikhne chahiye. Book dabaya to request server pe gayi, server ne andar process kiya, DB me likha, wapas aayi, Arpan ko ride mil gayi. Uber ke paas ek nahi, bahut saare server; DB ki replica. CDN aur S3 ki zaroorat nahi, inka yahan koi lena-dena nahi. Redis kahan lagega, wo aage dekhenge.
+**Dhaancha (round):** Arpan ne Uber khola, use Whitefield ke aas-paas ke saare driver dikhne chahiye. Book dabaya to request server pe gayi, server ne andar process kiya, DB me likha, wapas aayi, Arpan ko ride mil gayi. Uber ke paas ek nahi, bahut saare server; DB ki replica. CDN aur S3 ki zaroorat nahi, inka yahan koi lena-dena nahi. Redis kahan lagega, wo aage dekhenge.
 
 *Technical me:* client -> kai app server (LB ke peeche) -> DB + read replica; CDN / S3 nahi (koi badi file nahi).
 

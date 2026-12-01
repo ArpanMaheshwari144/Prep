@@ -1,7 +1,7 @@
 # Netflix: Money Heist ka naya season, 12:30 pe poori duniya ek saath
 
-Maan lo Money Heist ka naya season Friday dopahar 12:30 baje poori duniya me ek saath aata hai. Arpan, Ravi aur India ke 2
-crore log 12:30 pe ek saath play dabate hain, saath me US, Spain, Brazil bhi. Kaam: play dabate hi video jaldi shuru ho, quality net ke hisaab se,
+Maan lo Money Heist ka naya season Friday dopahar 12:30 baje poori duniya me ek saath aata hai. Arpan, Ravi aur India ke 20
+lakh log 12:30 pe ek saath play dabate hain, saath me US, Spain, Brazil bhi. Kaam: play dabate hi video jaldi shuru ho, quality net ke hisaab se,
 data pahunchane ka bill aasmaan pe na jaaye, aur app kholte hi pasand wali list turant dikhe.
 
 Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (interview me yahi shabd) -> tasveer

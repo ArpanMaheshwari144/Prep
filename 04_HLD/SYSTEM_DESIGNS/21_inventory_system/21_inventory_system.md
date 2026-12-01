@@ -67,7 +67,7 @@ Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 or
 **Faisla FR se:** Order ke waqt pakka na ho ki maal hai, to "abhi nahi" bolna
 behtar, galat "haan" bolne se. Par product page pe "sirf 3 bache" thoda purana chalega, asli jaanch Pay pe.
 
-**Round me (Arpan ke shabd; dhaancha upar Ek nazar me, copy pe):** CAP ka sawaal nahi: ek hi hub, apne paas nahi to main warehouse se poochho,
+**Round me (Arpan ke shabd; dhaancha upar Ek nazar me):** CAP ka sawaal nahi: ek hi hub, apne paas nahi to main warehouse se poochho,
 wahan bhi nahi to out of stock.
 
 User -> app server (kai) -> DB (AWS RDS, Postgres jaisa, atomic transaction, replica).

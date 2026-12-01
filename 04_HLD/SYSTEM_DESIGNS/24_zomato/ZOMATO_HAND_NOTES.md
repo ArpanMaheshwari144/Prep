@@ -36,7 +36,7 @@ Ek nazar ke purane dhaanche se: Arpan (Whitefield) --> Zomato app --> server -->
  4   burger ready, driver 15 min door             ->  quantity se ready time, driver ko wahi time bhejo (prep-time dispatch)
  5   (khud accept wala restaurant) chup rahe      ->  2-3 min window, phir order fail, paisa nahi kata / wapas (accept timeout)
  6   Diwali, 300 burger, 2 min me 800 log         ->  har order pe ginti atomic ghatao, stock tha to order placed (auto-accept), 0 pe out of stock; Kafka nahi (capacity gate)
- 7   349 pe Arpan + Rahul ek pal me               ->  ek hi counter, check + ghatao ek saath, pehle wale ko (atomic decrement)
+ 7   299 pe Arpan + Rahul ek pal me               ->  ek hi counter, check + ghatao ek saath, pehle wale ko (atomic decrement)
  8   aakhri burger bika, Redis menu purana      ->  ginti sirf DB me, out of stock pe event, Redis ki parchi phaad + peeche milaan job (cache invalidation)
 ```
 

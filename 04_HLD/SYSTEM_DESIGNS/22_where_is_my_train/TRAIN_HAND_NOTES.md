@@ -46,7 +46,7 @@ NFR     1  battery na khaaye (GPS nahi, tower se andaza)                        
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
+## Round: Arpan ke shabd + API
 
 **Tasveer (patri, tower, train):**
 

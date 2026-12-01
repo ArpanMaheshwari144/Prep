@@ -63,7 +63,7 @@ Scope    Asli dhyaan inventory aur shelf pe.
          Ye Amazon nahi, Blinkit wala dark store jaisa, usi din delivery; bas Blinkit sab bechta (iPhone bhi),
          hamara area usse kaafi chhota, aur hamara apna physical store bhi hai.
 
-Dhaancha user aaya -> CDN -> LB -> kai server (ek nahi) -> DB me stock dekha -> cart me add -> alag pay service
+Dhaancha user aaya -> LB -> CDN -> kai server (ek nahi) -> DB me stock dekha -> cart me add -> alag pay service
          -> PSP (Razorpay) ya COD.
 ```
 **Asli naam:** cart user id pe (har user ka alag), dark store = paas ka store, pay = alag service + PSP, COD = payment method.
