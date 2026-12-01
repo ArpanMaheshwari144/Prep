@@ -210,7 +210,7 @@ to bheed me bhi sab ek taale pe nahi toot-te.
 Dekhna + book ek saath (lock, select + update ek kadam). Alag-alag tod ke kiya to server faltu chakkar, din me hazaron baar.
 **Asli naam:** atomic conditional update / lock (WHERE driver FREE), read-then-write race se bachao.
 
-**Maan lo net atka, Arpan ne Book do baar daba diya:** Payment wali idempotency key: phone Book dabate hi booking id banaye, dono request me wahi. Server pehle id dekhe, pehle aa chuki to nayi ride nahi, wahi purani ride lauta do.
+**Maan lo net atka, Arpan ne Book do baar daba diya:** Payment wali idempotency key: phone Book dabate hi booking id banaye, dono request me wahi. Server pehle id dekhe, pehle aa chuki to server apne aap reject kar dega, nayi ride nahi.
 **Asli naam:** idempotency key (wahi ID dobara aaye to chhodo).
 
 ```mermaid

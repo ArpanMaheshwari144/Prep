@@ -247,9 +247,6 @@ jo snapshot banata.
 board pe judte, rank hilti, sab khatam hone ke 5-10 minute baad theek. Board sabka banta, kisi ek ka nahi. LeetCode andar
 kaise karta nahi pata, galat nahi bolunga. **Asli naam:** estimated rank, aggregator, eventual consistency.
 
-**Khiladi alag region me (Arpan):** FR ke hisaab se poora world board (kadam 6 ke neeche "Maan lo dabbe region ke hisaab se") se. Hum Arpan ki
-nazar se nahi, leaderboard ki nazar se soch rahe: sabka dekhna hai, US me Pablo ka bhi.
-
 ```mermaid
 flowchart TB
     A["Main India me 3,000 pe:<br/>duniya ka rank?"]:::card

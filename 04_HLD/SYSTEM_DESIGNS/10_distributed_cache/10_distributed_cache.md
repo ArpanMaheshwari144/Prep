@@ -351,8 +351,8 @@ nahi chalta, kyunki ek key ek hi machine pe jaati.
 **Asli naam:** copies pe bhi delete = hot key ki har replica invalidate, sync job copies bhi = reconciliation sab replicas pe.
 
 **Maan lo Priya ab roz ki mashhoor, parchi 4, 8, 9 pe garam, aaj 8 baje umar khatam, chhotu ko 2 second:** aisi garam
-parchi ko ek saath khatam hone hi mat do. Us pe nazar rakho aur umar badhate raho (+60, +60). Teeno copy ki umar alag,
-to sab ek saath nahi mitengi. Machine 8 ki mit gayi to wahan sab ruko, ek chhotu mote register se laaye (kadam 6).
+parchi ko ek saath khatam hone hi mat do. Us pe nazar rakho aur umar badhate raho (+60, +60). 10 lakh log aa rahe to ek counter pe nahi,
+10 pe baant do (10 copy), sabki umar alag, to sab ek saath nahi mitengi. Machine 8 ki mit gayi to wahan sab ruko, ek chhotu mote register se laaye (kadam 6).
 **Asli naam:** umar badhate raho = hot key TTL extend (refresh-ahead), copy umar alag = TTL jitter, ek chhotu = single flight.
 
 **Maan lo chhotu gira, aur parchi to umar khatam hote hi mit gayi, purani information kahan se:** ek parchi nahi.

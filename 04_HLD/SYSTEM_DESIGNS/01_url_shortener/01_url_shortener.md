@@ -139,7 +139,7 @@ register palat ke dhoondhta, isliye line ruk jaati. Aur kuch token din me hazaar
 koi dikkat nahi, par ek chhota pehla register bhi rakh lo, usme wahi baar-baar wale token. Jo log bahut baar poochhne
 aa rahe, wo wahin se chale jaayenge.
 
-**Asli naam:** chhota pehla register = cache (Redis), mota register = DB (Cassandra: data bas code -> link, na join na transaction, par 90 TB kai
+**Asli naam:** chhota pehla register = cache (Redis), mota register = DB (Cassandra: likhai bahut, data bas code -> link, na join na transaction, par 90 TB kai
 machine me baantna hai, isliye NoSQL key-value), bahut baar
 poochhe jaane wale = garam / baar-baar padhe link. Pehle Redis, nahi mila to DB se laake Redis me rakho (cache-aside).
 

@@ -151,7 +151,7 @@ to unse location update ho jaayegi aur info pass on. Jo log is station pe app kh
 chala jaayega. Mere net band hone se farak nahi, par dost ka net on hona chahiye, kyunki update push hoga.
 
 **Asli naam:** tower ka data operator ke paas, bahar nahi aata. Khabar = train me jinka net chalu, unka app server ko
-bheje "is train ka phone tower X pe" (crowdsourcing), server se dost ke phone pe push. Mera apna hisaab mere phone pe
+bheje "is train ka phone yahan hai" (net + GPS on walon ki location, crowdsourcing), server se dost ke phone pe push. Mera apna hisaab mere phone pe
 offline.
 
 ```mermaid

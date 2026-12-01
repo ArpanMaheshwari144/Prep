@@ -129,7 +129,7 @@ Jitne bhi driver ki saari location har 4 second, Kafka me daal do, aur batch me 
 
 Har 4 second ki location seedhi main DB (order wale) me daali to DB pata nahi kitne guna bada karna padega, aur fayda bhi nahi; isliye Kafka se batch me alag dabbe (Cassandra) me.
 
-*Technical me:* kadam 2 ke do raaste: pehli kahani me Cassandra me overwrite, is kahani me Redis me overwrite + raasta Kafka se alag storage. "parchi pe kaat ke nayi" = Redis me sirf aakhri jagah (overwrite), delivery ke baad hata do; "Kafka me daal, batch me alag storage box" = poore raaste ki history alag jagah (Kafka -> batch write); DB me sirf order ka status.
+*Technical me:* kadam 2 ke do raaste: dono me abhi ki jagah Redis me overwrite; pehli kahani me poora raasta seedha Cassandra me, is kahani me raasta Kafka se batch me alag storage. "parchi pe kaat ke nayi" = Redis me sirf aakhri jagah (overwrite), delivery ke baad hata do; "Kafka me daal, batch me alag storage box" = poore raaste ki history alag jagah (Kafka -> batch write); DB me sirf order ka status.
 
 **▸ Maan lo is doosri kahani me (location Kafka + batch se): Arpan ne book dabaya, abhi ke abhi 5 km ke khaali driver chahiye, par location pehle Kafka ki line me baithti aur Cassandra tak batch me der se pahunchti.**
 

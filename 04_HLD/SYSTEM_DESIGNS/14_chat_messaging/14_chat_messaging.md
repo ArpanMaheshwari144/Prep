@@ -421,7 +421,7 @@ flowchart TB
     style EG fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 9. #980 kisne padha? 4.9 lakh line (number ghata lo)
+## 9. #975 kisne padha? 4.9 lakh line (number ghata lo)
 
 Arpan ne #975 "kal party" bheja, Info me dekhna kis-kis ne padha. Har message x har member ki line = 980 x 500 = 4.9
 lakh entry. Group me double tick aata hai, Info me jaake dekhte hain kisne padha. Sita ka number 978, iska matlab Sita

@@ -6,7 +6,7 @@ bhejta hai, dono ek hi bank me. Kaam: paisa na gum ho, na do baar kate, aur har 
 Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (interview me yahi shabd) -> tasveer
 (kahani ka shabd, bracket me asli naam).
 
-Kadam 1-13 = ek transfer sahi kaise ho. Kadam 14-20 = mahine ki statement, yaani "billions of records" wala sawaal.
+Kadam 1-13 = ek transfer sahi kaise ho. Kadam 14-20 = mahine ki statement, yaani "billions of records" wala sawaal. Kadam 21 = do branch, ek khaata.
 
 ---
 

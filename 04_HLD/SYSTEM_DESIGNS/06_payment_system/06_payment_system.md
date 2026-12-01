@@ -209,8 +209,8 @@ INITIATED utha ke PSP se status poochhe, idempotency key = payment id hi PSP ki 
 **Asli naam:** har state DB me commit karke aage, restart pe job INITIATED / PENDING uthaye.
 
 **Maan lo net atka, Arpan ne "Pay" do baar daba diya:** wahi idempotency key, bas ek kadam pehle. Phone "Pay" dabate hi
-ek key banaye, dono request me wahi key jaaye. Server pehle key dekhe: pehle aa chuki hai to nayi parchi nahi, wahi
-purani parchi lauta do. Wahi Chat ka `clientMsgId`, wahi Banking ki key.
+ek key banaye, dono request me wahi key jaaye. Server pehle key dekhe: pehle aa chuki hai to server khud
+reject kar dega. Wahi Chat ka `clientMsgId`, wahi Banking ki key.
 **Asli naam:** phone ki key = client idempotency key (app -> server), payment id = server -> PSP ki key. Do teer, dono pe key.
 
 **Maan lo ek key ki do request ek saath:** key client banaye; DB atomic constraint, check then act, ek key ek hi baar process.

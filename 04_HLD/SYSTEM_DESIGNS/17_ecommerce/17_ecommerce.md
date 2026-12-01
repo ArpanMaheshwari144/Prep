@@ -477,7 +477,7 @@ do; W = 2 poora, "Add to Cart" fail nahi. B, C band to D pe jao; D bhi band to F
 **Asli naam:** sloppy quorum (Amazon Dynamo, leaderless replication: client khud kai copy pe likhe / padhe, jo naya wo lo).
 
 **9b. Aadhe ghante baad B, C wapas, par iPhone D, E pe:** B, C ko pata nahi iPhone juda, agla padhna unse hua to iPhone
-gayab. B, C ko kahani se hatana chalega nahi (kal D, E gire to wahi dikkat). Isliye D ka chhotu dekhta rahe; B, C wapas
+gayab. Ek raasta: B, C ko kahani se hata do, aage D, E hi poora karein; par kal D, E bhi gire to? Isliye doosra: D ka chhotu dekhta rahe; B, C wapas
 aate hi bole "tum gire the, D ne sambhala, ye Rahul ka iPhone, rakh lo", phir D apni copy chhod de. Upar se ek job
 sab almari milaati rahe, taaki jo parchi kho jaaye wo bhi pakdi jaaye.
 
