@@ -116,11 +116,11 @@ RAM ko thoda khaali kar do, usme se purana data nikaal do. Jo purana hai, jo kam
 
 ████████████████████████████████████████████████
 
-**3. Ab 10 crore users, roz khulne wale profile hi 1 TB. Ek machine me 64 GB, LRU kitna bhi chalao, 1 TB ek dabbe me nahi aata. Upar se ek machine ki request ki had, bheed usse kai guna.**
+**3. Ab 1 crore users, roz khulne wale profile hi 1 TB. Ek machine me 64 GB, LRU kitna bhi chalao, 1 TB ek dabbe me nahi aata. Upar se ek machine ki request ki had, bheed usse kai guna.**
 
 **▸ Arpan ka jawab**
 
-Tod do. 10 crore ko tod do, 2-2 crore ya 3-3 crore ek dabbe me rakh do. Wo bhi kam pade to aur tod do, un 2 crore ko bhi tod do, todte raho. Aur jo dikhta hai wo hash hai, same pe chala jaayega. Hash hum kai baar padh chuke hain.
+Tod do. 1 crore ko tod do, 20-20 lakh ya 30-30 lakh ek dabbe me rakh do. Wo bhi kam pade to aur tod do, un 20 lakh ko bhi tod do, todte raho. Aur jo dikhta hai wo hash hai, same pe chala jaayega. Hash hum kai baar padh chuke hain.
 
 *Technical me:* "tod do, alag dabbe me" = sharding, "hash, same pe chala jaayega" = key ka hash batata machine, same key hamesha same machine.
 

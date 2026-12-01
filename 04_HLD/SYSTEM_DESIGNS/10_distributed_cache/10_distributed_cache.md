@@ -139,9 +139,9 @@ flowchart TB
 
 ## 3. 1 TB ek dabbe me nahi aata (tod do, hash batata kahan)
 
-Ab 10 crore users, roz khulne wale profile hi 1 TB. Ek machine me 64 GB, LRU kitna bhi chalao, 1 TB ek dabbe me nahi
-aata. Upar se ek machine ki request ki had hai, bheed usse kai guna. To tod do. 10 crore ko tod do, 2-2 crore ya 3-3
-crore ek dabbe me rakh do. Wo bhi kam pade to un 2 crore ko bhi tod do, todte raho. Kaunsa profile kis dabbe me, ye
+Ab 1 crore users, roz khulne wale profile hi 1 TB. Ek machine me 64 GB, LRU kitna bhi chalao, 1 TB ek dabbe me nahi
+aata. Upar se ek machine ki request ki had hai, bheed usse kai guna. To tod do. 1 crore ko tod do, 20-20 lakh ya 30-30
+lakh ek dabbe me rakh do. Wo bhi kam pade to un 20 lakh ko bhi tod do, todte raho. Kaunsa profile kis dabbe me, ye
 key ka hash batata hai, same key hamesha same dabbe pe jaayegi.
 
 **Asli naam:** tod do = sharding, hash se dabba = `hash(key) % N`, same key hamesha same machine. Ye hisaab app ke andar ki
@@ -149,11 +149,11 @@ cache client library karti, beech me koi alag dabba nahi.
 
 ```mermaid
 flowchart TB
-    X["10 crore users, 1 TB:<br/>ek dabba 64 GB<br/>(cache ki ek machine)"]:::bad
+    X["1 crore users, 1 TB:<br/>ek dabba 64 GB<br/>(cache ki ek machine)"]:::bad
     H(["Hash: same key, same dabba<br/>(sharding)"]):::pill
     subgraph TD["TOD DO (kam pade to aur tod do)"]
-        M1[("Dabba 1: 2 crore<br/>(cache ki ek machine)")]:::card
-        M2[("Dabba 2: 2 crore<br/>(cache ki ek machine)")]:::card
+        M1[("Dabba 1: 20 lakh<br/>(cache ki ek machine)")]:::card
+        M2[("Dabba 2: 20 lakh<br/>(cache ki ek machine)")]:::card
         MN[("... aur dabbe<br/>(cache ki ek machine)")]:::card
     end
     X --> H
