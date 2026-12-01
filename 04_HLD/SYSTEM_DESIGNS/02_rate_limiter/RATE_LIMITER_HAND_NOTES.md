@@ -58,12 +58,26 @@ NFR     1  ginti consistent rahe, request kisi bhi server pe jaaye          -> k
         2  hamesha available: limiter / Redis gira to site na gire, failover -> kadam 6
         3  VPN se region badle to bhi had ek hi rahe, uske home region pe bhejo -> kadam 10
 
-Numbers nahi: yahan koi faisla nahi badalte.
+Numbers 1 crore user, har second 1-2 lakh request (10-30 lakh bhi bol sakte); DAU nahi, request / sec ginte
+        -> har user ka chhota dabba (ginti + time), 1 crore ~1 GB, ek Redis ki RAM me aa jaata
+        -> ek Redis ~1 lakh / sec jhelta -> Redis ke tukde (sharding, user id ke hash se) + har tukde ki copy (replica)
 ```
 
 **FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
 
 *Technical me:* "had paar to 429, baad me try" = 429 Too Many Requests + Retry-After, "alag server pe gayi to bhi ek ginti" = central counter (Redis), "consistent" = atomic ginti (Lua), "wahi gira to poora down nahi" = availability (fail-open + local fallback), "office ke IP se 500" = per-user had (IP nahi), "VPN se region badle to ghar region" = home region.
+
+**▸ Arpan ne round me aise bola (numbers + API)**
+
+**Arpan:** Numbers me DAU nahi, request ginte: rate limiter isliye banate ki request zyada aa rahi, unhe rokna hai. 1 crore user, har second 1-2 lakh request (10-30 lakh bhi bol sakte). Baaki wahi: token bucket, Lua script, OTP; baar-baar tode to WAF pe block; SMS ke liye line (Kafka).
+
+*Technical me:* request / sec se tay: ek Redis kaafi ya tukde (sharding) + copy (replica); 1 crore dabbe ~1 GB, memory dikkat nahi.
+
+```
+API     POST  check          -> jaane do ya 429 (+ kitne second baad aana)
+        GET   limit          -> kitni had bachi
+        POST  reset          -> limit reset
+```
 
 &nbsp;
 

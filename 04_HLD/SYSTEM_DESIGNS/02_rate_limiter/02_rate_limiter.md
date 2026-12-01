@@ -58,7 +58,9 @@ NFR     1  ginti consistent rahe, request kisi bhi server pe jaaye          -> k
         2  hamesha available: limiter / Redis gira to site na gire, failover -> kadam 6
         3  VPN se region badle to bhi had ek hi rahe, uske home region pe bhejo -> kadam 10
 
-Numbers nahi: yahan koi faisla nahi badalte.
+Numbers 1 crore user, har second 1-2 lakh request (10-30 lakh bhi bol sakte); DAU nahi, request / sec ginte
+        -> har user ka chhota dabba (ginti + time), 1 crore ~1 GB, ek Redis ki RAM me aa jaata
+        -> ek Redis ~1 lakh / sec jhelta -> Redis ke tukde (sharding, user id ke hash se) + har tukde ki copy (replica)
 ```
 
 ---
