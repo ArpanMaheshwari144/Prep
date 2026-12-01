@@ -51,6 +51,22 @@ Hal: multi-server me Redis lo. Wo alag server hai, lagbhag 1 ms lagta hai kyunki
 aur TTL aur eviction dono milte hain. Bahut garam key (IPL score) ke liye Redis ke aage 1-2 sec ka local cache bhi rakh dete hain. Local me
 TTL chahiye to Caffeine lagao.
 
+## Teen cache, teeno ka kaam alag
+
+```
+Client (browser / app)  : user ke phone / browser pe. Photo, JS / CSS, kabhi API ka jawab. Server
+                          Cache-Control header se batata "itni der rakh lo"; request server tak jaati hi nahi.
+                          (Cookie alag: chhoti parchi, login / session id, har request ke saath server ko jaati.)
+Server (local)          : app server ki apni memory (Spring ka default, ya Caffeine). Sabse tez,
+                          par sirf usi server ka, restart pe khatam.
+Redis                   : alag dabba. Saare server ek hi copy dekhte, TTL + eviction.
+
+Koi poochhe "teeno kaise sambhaloge":
+- har parat ki umar alag: local 1-2 sec, Redis minutes, client pe Cache-Control (ya file ka naya naam)
+- data badla to Redis me @CacheEvict; local ki umar chhoti hai to apne aap taaza ho jaata
+- paisa / seat jaisa data client pe cache nahi, hamesha server se
+```
+
 ## Tera project (usercrud)
 
 `/cache-demo/anno/{id}` pe doosri call me "METHOD CHAL RAHA" print hi nahi hua, matlab cache ne method chalne se pehle hi jawab de diya.
