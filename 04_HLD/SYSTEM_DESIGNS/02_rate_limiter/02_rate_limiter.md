@@ -92,7 +92,7 @@ API     POST  check          -> jaane do ya 429 (+ kitne second baad aana)
         POST  reset          -> limit reset
 ```
 
-**API (Arpan):** Pehle laga user wali API (GET / POST to koi bhi maarega), phir dimaag me aaya: rate limiter to hum andar bana rahe, to API bhi andar wali. Gateway / server poochhe: is user ki ginti kitni, jaane doon ya nahi; aur had reset karni ho to reset. Token bucket hi to had hai, to uski limit reset bhi karni padegi: GET laaye kitni hui, POST se limit reset.
+**API (Arpan):** Pehle laga user wali API (GET / POST to koi bhi maarega), phir dimaag me aaya: rate limiter to hum andar bana rahe, to API bhi andar wali. Gateway / server poochhe: is user ki ginti kitni, jaane doon ya nahi; aur had reset karni ho to reset. Token bucket hi to had hai; token khatam ho to bucket apne aap waqt ke saath bharti (kadam 3). Reset API admin / support ke liye: kisi user ko haath se kholna, ya plan badla to had badalna. GET laaye kitni bachi, POST se limit reset.
 
 **Asli naam:** rate limiter = andar ki service, uski API gateway / server bulata (internal API), user seedha nahi.
 
