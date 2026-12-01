@@ -11,10 +11,15 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-Ravi  -->  server  -->  cache (Redis, RAM)  --miss-->  DB (asli sach)
-                          |
-            tukdon me (hash), ring pe (consistent hashing), garam key ki copy
-            bhara to LRU · naam badla to parchi kaato + sync job · bheed pe ek chhotu (single flight)
+   +--------------------+     +--------------------+     +-----------------+     +------------------+
+   | User               | --> | Server (kai)       | --> | Redis           | --> | DB + replicas    |
+   | browser ka cache   |     | apna local cache   |     | bhara -> LRU    |     |                  |
+   +--------------------+     +--------------------+     | purana -> TTL   |     +------------------+
+                                                         +-----------------+
+
+   Ek nazar ke purane dhaanche se: Ravi --> server --> cache (Redis, RAM) --miss--> DB (asli sach) ·
+   tukdon me (hash), ring pe (consistent hashing), garam key ki copy ·
+   bhara to LRU · naam badla to parchi kaato + sync job · bheed pe ek chhotu (single flight)
 
  1   DB 50 ms, profile hazaaron baar            ->  DB se pehle ek dabba (cache, Redis)
  2   dabba bhar gaya                            ->  purana, kam use wala nikaalo (LRU)
@@ -46,15 +51,7 @@ NFR     1  bahut tez                                                        -> k
 Numbers 1 crore user, 50 lakh DAU, unme 30 lakh sirf padh rahe -> roz itna padhna = cache chahiye
 ```
 
-## Round: dhaancha + API (copy pe)
-
-```
-   +--------------------+     +--------------------+     +-----------------+     +------------------+
-   | User               | --> | Server (kai)       | --> | Redis           | --> | DB + replicas    |
-   | browser ka cache   |     | apna local cache   |     | bhara -> LRU    |     |                  |
-   +--------------------+     +--------------------+     | purana -> TTL   |     +------------------+
-                                                         +-----------------+
-```
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 **Round me Arpan:** Cache kyun: 30 lakh log roz server pe aake kuch na kuch padh rahe. Tony Stark ne Doomsday ka poster daala (face reveal), bheed pel rahi; use cache me rakh lo, har baar DB query nahi, cache aaya cache liya. 5 saal ke bachche ko aise samjhaunga: main har baar tere paas kuch poochhne aata hoon aur tu peeche jaake bata ke aata hai; aisa mat kar, baar-baar main wahi poochh raha, to kahin likh le aur wahin se bata. Jo info server / user baar-baar maang rahe (Virat ki post, Robert Downey Jr. ki post), wahi cache. Browser ka local cache (Chrome), server ka local cache, phir Redis, phir DB.
 
