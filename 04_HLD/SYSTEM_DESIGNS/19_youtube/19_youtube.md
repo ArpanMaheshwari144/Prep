@@ -14,12 +14,12 @@ wahi yahan bhi. Upload ke tukde aur resume = [File upload](../07_file_upload_val
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-   +----------------------------+                         +----------------------------+
-   |  User 1: upload bhi,       |                         |  User 2: sirf dekhta       |
-   |  dekhta bhi                |                         |  (jaise main)              |
-   +----------------------------+                         +----------------------------+
-                 | upload                                                         ^  chhote tukde: pehle 4 min,
-                 v                                                                |  phir 5, phir aage
+   +----------------------------+     +----------------------------------+     +----------------------------+
+   |  User 1: upload bhi,       | --> |  YouTube ke servers (bahut,      | <-- |  User 2: sirf dekhta       |
+   |  dekhta bhi                |     |  auto scale) + local cache,      |     |  (jaise main)              |
+   +----------------------------+     |  app ka cache                    |     +----------------------------+
+                 | upload             |  video inse hoke NAHI jaati      |               ^  chhote tukde: pehle 4 min,
+                 v (seedha)           +----------------------------------+               |  phir 5, phir aage
    +----------------------------+     +-------------------------------+     +-----------------------------+
    |  Storage box               | --> |  Bahut saare chhotu: tod do   | --> |  CDN (Google ke apne:       |
    |  (S3 / Google Cloud        |     |  144, 240, 360p -> 480p ->    |     |  Mumbai, Dubai, Europe)     |
