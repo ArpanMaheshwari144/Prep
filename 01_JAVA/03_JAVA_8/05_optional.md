@@ -1,5 +1,13 @@
 # Optional
 
+### Koi poochhe "Optional kyun" to aise bolo
+
+```
+Optional null ki jagah ek dabba hai: bhara ya khaali. Return type dekh ke hi pata chalta hai ki khaali
+case sambhalna hai. map / filter khaali pe kuch nahi karte, aakhir me orElse / orElseGet / orElseThrow.
+get() seedha mat bulao. Mehnga default ho to orElseGet, kyunki orElse har baar default bana leta.
+```
+
 ## Scene
 
 Grahak aaya: "paneer ka daam kya hai?" Mart ke register me paneer hai hi nahi, to `get("paneer")` ne `null` diya. Tune seedha `p.price()` likha tha, to `NullPointerException` aaya aur counter band ho gaya. Har jagah `if (p != null)` lagao to code bhaari ho jaata hai, aur kahin na kahin ye check chhoot bhi jaata hai.
