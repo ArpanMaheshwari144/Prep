@@ -306,7 +306,7 @@ Jaise HDFC: mera account Khatauli me khula, main Delhi gaya, to wo kahenge saari
 
 Game parlour ka maalik saare computer apne main computer se jod leta: koi bhi site khole to use pata, kyunki kal ko phansega wahi. Waise hi dabba AWS ko event bhej de: is bande ne yahan tak dekha.
 
-Ya ISP pe ek parchi / chhotu job rakh lo jo sab AWS tak sync kar de; ye kabhi bhi, raat ko jab bheed kam ho, ya subah 5 baje.
+Har baar mota register (DB) update karne nahi jaunga: pehle apni parchi (server ka cache) me rakhunga, bahut data ho jaaye tab chhotu sync job chala ke DB me likh de. Account ek hai, to phone pe 27 dekha aur laptop khola to wahi 27, turant.
 
 AWS ke DB me sab update ho gaya (Ravi 27, Arpan 25), to sab jagah sync: Mumbai, Delhi, Jio / Airtel ke dabbe.
 
