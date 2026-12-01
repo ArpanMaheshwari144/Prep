@@ -303,6 +303,12 @@ UI pe kya dikhana aur PSP andar kaise chalta, ye HLD ka hissa nahi.
 
 *Technical me:* line = queue · ">= 1 to -1 ek transaction me" = conditional atomic update (stock >= 1 ho tabhi -1) · SQL = transaction + row lock · andar sirf stock jitne, phir agla batch = sale gate · paisa katne pe -1 = webhook pe kaatna.
 
+**▸ Maan lo interviewer pooche: search aur product ki details bhi scope me ho to DB kaunsa? (reel: e-com me kaunsa DB)**
+
+**Arpan:** Hamara design stock, sale aur cart ka tha, isliye SQL. Search scope me aata to Elasticsearch, alag cheez (Yelp me dekha tha). Par pehle se MongoDB nahi chun sakte. Shuru me sab SQL me daalunga (AWS RDS, Postgres), cart ho ya product. 100 product se 10,000 hue, SQL sambhal lega. 10 lakh, 50 lakh, 1 crore hue, page bhaari, query dheemi, to indexing lagaunga, replica, data baantna. Phir Myntra jitne ho gaye to apna data dekhunga: ek hi shirt, bas rang / size alag, sab alag-alag row me pade; ye to JSON me likh sakte (shirt, category, rang, size). JSON jaisa data shuru me nahi dikhta, badhne pe dikhta. Tab DynamoDB lunga, MongoDB nahi, kyunki AWS khud sambhalta. Aur Amazon jitna scale, likhai bahut, product bahut, tab Cassandra. System aise dheere-dheere badhta, koi shuru me hi DynamoDB / Cassandra nahi thokta.
+
+*Technical me:* pehle SQL, zaroorat dikhe tab naya DB = polyglot persistence (har kaam ka alag DB) · pehle index + replica + sharding · alag-alag dhaanche wala product = document DB (DynamoDB / MongoDB) · search = Elasticsearch (inverted index) · bhaari likhai = Cassandra.
+
 
 ████████████████████████████████████████████████
 
