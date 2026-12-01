@@ -11,6 +11,26 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
++--------+     +-----------+     +------------------------------+     +-----------------+     +------+
+|  User  | --> |  CDN      | --> |  Gateway: RATE LIMITER       | --> |  Servers (5)    | --> |  DB  |
++--------+     +-----------+     |  (sabse aage, bodyguard,     |     |  (app)          |     +------+
+                                 |   server se pehle)           |     +-----------------+
+                                 |  token hai -> andar jaane do |
+                                 |  khatam -> gate pe ruko      |
+                                 +------------------------------+
+                                        |                |
+                                        v                v
+                        +-----------------------+   +--------------------------------+
+                        |  Redis: token bucket  |   |  Rate limiter ka DB            |
+                        |  har request = DECR   |   |  Postgres (user ke token,      |
+                        |  khatam to ruko,      |   |  kitni request); JSON jaisa    |
+                        |  phir bharega         |   |  ho to DynamoDB                |
+                        +-----------------------+   +--------------------------------+
+
+LB is box me nahi: hum rate limiter bana rahe, LB aage-peeche kahin bhi ho sakta.
+SMS company bhi nahi: wo alag cheez, sirf deep dive me.
+
+Ek nazar ke purane dhaanche se:
 Ravi / script
      |
      v
@@ -52,22 +72,19 @@ saath me: Redis gira -> dono khule (OTP + feed), gateway apni kachchi ginti se 5
 
 ```
 FR      1  had me hai to jaane do, paar to 429, thodi der baad dobara       -> kadam 1, 3
-        2  office ke ek IP se 500 log aa rahe, unhe bhi sambhalo            -> kadam 8
 
 NFR     1  ginti consistent rahe, request kisi bhi server pe jaaye          -> kadam 2, 4
         2  hamesha available: limiter / Redis gira to site na gire, failover -> kadam 6
         3  VPN se region badle to bhi had ek hi rahe, uske home region pe bhejo -> kadam 10
 
-Numbers 1 crore user, har second 1-2 lakh request (10-30 lakh bhi bol sakte); DAU nahi, request / sec ginte
-        -> har user ka chhota dabba (ginti + time), 1 crore ~1 GB, ek Redis ki RAM me aa jaata
-        -> ek Redis ~1 lakh / sec jhelta -> Redis ke tukde (sharding, user id ke hash se) + har tukde ki copy (replica)
+Numbers nahi: rate limiter lagta hi tab jab traffic bahut (10-50 lakh request / sec); numbers se design nahi badalta
 ```
 
-**▸ Arpan ne round me aise bola (numbers + API)**
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
-**Arpan:** Numbers me DAU nahi, request ginte: rate limiter isliye banate ki request zyada aa rahi, unhe rokna hai. 1 crore user, har second 1-2 lakh request (10-30 lakh bhi bol sakte). Baaki wahi: token bucket, Lua script, OTP; baar-baar tode to WAF pe block; SMS ke liye line (Kafka).
+**Arpan (round, rate limiter kab aur kahan):** Rate limiter tab lagta jab traffic bahut ho. 100 logon ki site pe ek second me 50,000 request aayi to turant dikh jaata, IP ban kar do. Par 50 lakh request / sec me kisi ne 50,000 maar di to logs me 4-5 din baad pata chalega, isliye wahan lagana hi lagana hai. AWS dabbe deta hai, jodna hamara kaam. Rate limiter gate pe, server se pehle (bodyguard); server ke peeche rakha to request server tak aa hi gayi, fayda kya. Token bucket Redis me (har request DECR), DB me nahi, har baar DB jaana dheema. Har server pe alag bucket galat, ginti ek jagah. Redis single thread, ek command ke beech koi nahi ghusta. Rate limiter ka DB: Postgres (user ke token); data JSON jaisa ho to DynamoDB, data ke nature pe. LB / SMS company rate limiter ke design ka hissa nahi. Baaki wahi: token bucket, Lua script, OTP; baar-baar tode to WAF pe block; SMS ke liye line (Kafka).
 
-**Asli naam:** request / sec se tay: ek Redis kaafi ya tukde (sharding) + copy (replica); 1 crore dabbe ~1 GB, memory dikkat nahi.
+**Asli naam:** gate pe = API gateway pe rate limiter · "har server pe alag bucket galat" = central counter (Redis) · "ek command ke beech koi nahi" = Redis atomic command (DECR).
 
 ```
 API     POST  check          -> jaane do ya 429 (+ kitne second baad aana)
