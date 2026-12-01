@@ -287,6 +287,10 @@ Haan dabaya to QR dobara khule, is baar doosre PSP ka (Razorpay jaisi doosri ser
 
 Seat ki umar (TTL) ab nahi badhate, badhane ka matlab nahi; seedha user se poochh lo, 99% wo Haan dabayega kyunki galti hamari taraf ki. Har cheez backend se nahi, UI / frontend bhi kaam karta.
 
+**Arpan (seat kitni der, 1-Dec):** Payment fail ke baad seat thodi der hi rukti, popup ka time (lagbhag 1-2 minute), 1-10 minute nahi; uske baad seat doosre ke liye khul jaati. Jaise Amazon cart: cart me daala matlab tumhara nahi, thodi der baad out of stock dikh sakta.
+
+*Technical me:* payment FAILED wale update me hi hold_until = abhi + popup ka time (ek hi ghadi); Haan dabaya to usi ke andar dobara pay, Naa ya time khatam = seat khali (EXPIRED).
+
 (Bank ka server hi down ho to wo hamare HLD ke bahar.) DB me likho: is payment ki booking fail, paisa kata ho to refund.
 
 Razorpay ko bhej do "iska paisa kata ho to lautao, nahi to kuch nahi"; Razorpay jawab dega "process kar diya", tab hum REFUNDED likhte. 1 minute ke baad aaya "paisa kat gaya" = refund.

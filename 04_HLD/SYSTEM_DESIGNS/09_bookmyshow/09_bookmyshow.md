@@ -311,7 +311,7 @@ karta, beech me hum hain). User ko bolo "paisa kata ho to wapas aa jaayega, doba
 paisa wapas. IRCTC, GPay, Paytm roz yahi karte. Hum perfect system ke peeche nahi: PSP hamare bas me nahi, perfect
 consistency maango to ticket bik hi nahi sakte; bas user se saaf baat aur paisa wapas.
 
-**Asli naam:** 1-2 baar ping = status check retry (timeout), payment FAILED dikha do, seat mat chhodo = payment attempt FAILED, booking HELD hi rehti jab tak popup pe Haan / Naa na aaye (hold_until wali query / safai isko nahi chhooti), Naa = EXPIRED,
+**Asli naam:** 1-2 baar ping = status check retry (timeout), payment FAILED dikha do, seat mat chhodo = payment attempt FAILED, booking HELD thodi der (popup ka time, FAILED wale update me nayi hold_until), Naa ya time khatam = EXPIRED,
 naye log doosre PSP pe = circuit breaker -> PSP-2, hamari id = payment id (idempotency key), baad me kata nikla to wapas
 = reconciliation job + refund.
 
@@ -327,6 +327,10 @@ ki. Har cheez backend se nahi, UI bhi kaam karta. (Bank ka server hi down ho to 
 lautao", wo jawab dega "process kar diya", tab hum REFUNDED likhte. 1 minute ke baad aaya "paisa kat gaya" = refund.
 **Asli naam:** client timeout ~60 sec, PAYMENT_PENDING UI message + status poll, 1 minute ke andar SUCCESS = BOOKED, baad me
 = attempt FAILED + booking HELD + UI popup "dobara pay?" (Haan = PSP-2 ka QR, Naa = turant EXPIRED, hold_until nahi badhaya), der se SUCCESS = REFUND_PENDING + refund API, dobara pay = PSP-2.
+
+**Arpan (seat kitni der, 1-Dec):** Payment fail ke baad seat thodi der hi rukti, popup ka time (lagbhag 1-2 minute), 1-10 minute nahi; uske baad seat doosre ke liye khul jaati. Jaise Amazon cart: cart me daala matlab tumhara nahi, thodi der baad out of stock dikh sakta.
+
+**Asli naam:** payment FAILED wale update me hi hold_until = abhi + popup ka time (ek hi ghadi); Haan dabaya to usi ke andar dobara pay, Naa ya time khatam = seat khali (EXPIRED).
 
 **Maan lo Pay do baar daba:** key client banaye, wahi key dobara aaye to "process ho rahi / ho chuki".
 **Asli naam:** client idempotency key.
