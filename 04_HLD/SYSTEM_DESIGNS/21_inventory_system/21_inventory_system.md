@@ -31,7 +31,7 @@ ginti apne aap me poora system hai, saare godown ke saath.
    30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
 
 Ek nazar ke purane dhaanche se: order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti
-   5 dabbon me baanti · dekhne wale 1 crore = cache (Redis) se, asli jaanch Pay pe · har badlaav ledger me, raat ka
+   5 dabbon me baanti · dekhne wale 30-40 lakh = cache (Redis) se, asli jaanch Pay pe · har badlaav ledger me, raat ka
    chhotu milaye · return darwaze pe jaanch · 5 se kam to alert · pehle apna shehar, phir main warehouse
 
  1   do log ek pal me aakhri iPhone              ->  "ek kam karo sirf tab jab 1 ho" (atomic conditional update)
@@ -42,7 +42,7 @@ Ek nazar ke purane dhaanche se: order / Pay --> server --> DB: "1 kam karo sirf 
  2c  sab dabbe 0, ek cancel                      ->  stock me +1, jo pehle pay kare uska (restock)
  3   rack pe 48, system me 50                    ->  har bill ledger me, raat ka chhotu milaye (reconciliation)
  4   Bangalore khaali, Delhi 50, Mumbai 10       ->  pehle apna shehar, phir main warehouse (hub and spoke)
- 5   1 crore sirf page dekh rahe                 ->  cache / Redis, asli jaanch Pay pe
+ 5   30-40 lakh sirf page dekh rahe              ->  cache / Redis, asli jaanch Pay pe
  6   return aate hi +1, tooti screen Priya ko    ->  jaanch darwaze pe, ginti sirf bechne layak ki
  7   5 se kam, ab kya                            ->  alert kai raaston se, grahak mat roko
 ```
@@ -139,7 +139,7 @@ flowchart TB
 
 ## 2. Sale, ek row pe 2 lakh "Pay" (stock ko dabbon me baanto)
 
-Diwali se pehle Delhi godown me 1000 naye iPhone aaye. Diwali sale, raat 12 baje, ek second me 2 lakh log "Pay", sab ek hi row pe "ek kam karo". DB us
+Diwali se pehle Delhi godown me 1000 naye iPhone aaye. Diwali sale, raat 12 baje, ek second me 50-60 hazaar log "Pay", sab ek hi row pe "ek kam karo". DB us
 row pe taala laga ke ek-ek ko line me chalata hai, log 20 second se spinner dekh rahe. Ek counter pe lambi line lagi
 hai aur itna saamaan hi nahi. To 1000 ko baant do, 5 line kar lo, har counter ka apna dabba: 200 ek jagah, 200 ek
 jagah. Log apne dabbe se uthayenge. Sab ek hi dabbe se uthayenge to taala dobara ek hi jagah lag jaayega, isliye
@@ -256,9 +256,9 @@ flowchart TB
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
 ```
 
-## 5. 1 crore log sirf dekh rahe (bahar banner)
+## 5. 30-40 lakh log sirf dekh rahe (bahar banner)
 
-Agli sale (Republic Day) se ek din pehle iPhone ka page 1 crore log khol rahe, "sirf X bache". Har page khulne pe DB se saare dabbon ka jod
+Agli sale (Republic Day) se ek din pehle iPhone ka page 30-40 lakh log khol rahe, "sirf X bache". Har page khulne pe DB se saare dabbon ka jod
 nikal raha. Order koi nahi, sirf log dekh rahe, phir bhi DB pe bojh. Log bas daam / ginti pata karke chale jaate,
 dukaan me bheed aur faltu ka drama. To ek banner pe chhapwa ke bahar taang do, padh ke nikal jao, andar mat aao;
 kharidna ho tab andar aao. Ya chhotu ko baar-baar andar bhejne ki jagah chhotu ek baar copy pe sab likh ke de de, aur
@@ -277,7 +277,7 @@ do, kisi ka galat iPhone book nahi.
 
 ```mermaid
 flowchart TB
-    U["1 crore log: sirf dekh rahe"]:::card
+    U["30-40 lakh log: sirf dekh rahe"]:::card
     BN(["Bahar banner: sirf X bache<br/>(cache, Redis)"]):::pill
     PAY["Pay dabaya"]:::card
     DB[("Stock DB: asli jaanch")]:::good
@@ -378,7 +378,7 @@ nahi rukta, alert kai raaston se; maal mangwana purchase team ka kaam.
 flowchart TB
     O(["Order / Pay"]):::pill --> S["Server"]:::card
     S --> DB[("DB: 1 kam karo sirf tab jab 1 ho<br/>sale me 5 dabbe")]:::pill
-    V(["1 crore dekhne wale"]):::card --> C[("Cache (Redis)")]:::card
+    V(["30-40 lakh dekhne wale"]):::card --> C[("Cache (Redis)")]:::card
     DB --> LG["Ledger + raat ka chhotu milaye"]:::card
     DB --> AL(["5 se kam: alert ·<br/>pehle shehar, phir main warehouse"]):::good
     linkStyle default stroke:#8fa3c7,stroke-width:2px

@@ -29,7 +29,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
    30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
 
 Ek nazar ke purane dhaanche se: order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti
-   5 dabbon me baanti · dekhne wale 1 crore = cache (Redis) se, asli jaanch Pay pe · har badlaav ledger me, raat ka
+   5 dabbon me baanti · dekhne wale 30-40 lakh = cache (Redis) se, asli jaanch Pay pe · har badlaav ledger me, raat ka
    chhotu milaye · return darwaze pe jaanch · 5 se kam to alert · pehle apna shehar, phir main warehouse
 
  1   do log ek pal me aakhri iPhone              ->  "ek kam karo sirf tab jab 1 ho" (atomic conditional update)
@@ -40,7 +40,7 @@ Ek nazar ke purane dhaanche se: order / Pay --> server --> DB: "1 kam karo sirf 
  2c  sab dabbe 0, ek cancel                      ->  stock me +1, jo pehle pay kare uska (restock)
  3   rack pe 48, system me 50                    ->  har bill ledger me, raat ka chhotu milaye (reconciliation)
  4   Bangalore khaali, Delhi 50, Mumbai 10       ->  pehle apna shehar, phir main warehouse (hub and spoke)
- 5   1 crore sirf page dekh rahe                 ->  cache / Redis, asli jaanch Pay pe
+ 5   30-40 lakh sirf page dekh rahe              ->  cache / Redis, asli jaanch Pay pe
  6   return aate hi +1, tooti screen Priya ko    ->  jaanch darwaze pe, ginti sirf bechne layak ki
  7   5 se kam, ab kya                            ->  alert kai raaston se, grahak mat roko
 ```
@@ -118,7 +118,7 @@ Par main chhota store hoon, ya abhi apni popularity badhana chahta hoon, to kahi
 
 ████████████████████████████████████████████████
 
-**2. Diwali se pehle Delhi godown me 1000 naye iPhone aaye. Diwali sale, raat 12 baje, ek second me 2 lakh log "Pay", sab ek hi row pe "ek kam karo". DB taala laga ke ek-ek ko line me chalata, log 20 second se spinner dekh rahe.**
+**2. Diwali se pehle Delhi godown me 1000 naye iPhone aaye. Diwali sale, raat 12 baje, ek second me 50-60 hazaar log "Pay", sab ek hi row pe "ek kam karo". DB taala laga ke ek-ek ko line me chalata, log 20 second se spinner dekh rahe.**
 
 **▸ Arpan ka jawab**
 
@@ -185,7 +185,7 @@ FR bole har shehar ka maal usi shehar ke liye, to main warehouse aur Bangalore d
 
 ████████████████████████████████████████████████
 
-**5. Agli sale (Republic Day) se ek din pehle iPhone ka page 1 crore log khol rahe, "sirf X bache". Har page khulne pe DB se saare dabbon ka jod. Order koi nahi, sirf log dekh rahe, phir bhi DB pe bojh.**
+**5. Agli sale (Republic Day) se ek din pehle iPhone ka page 30-40 lakh log khol rahe, "sirf X bache". Har page khulne pe DB se saare dabbon ka jod. Order koi nahi, sirf log dekh rahe, phir bhi DB pe bojh.**
 
 **▸ Arpan ka jawab**
 
