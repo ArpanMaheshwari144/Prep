@@ -304,7 +304,7 @@ hota (na query na safai job isko chhoote). PSP ka SUCCESS -> BOOKED.
 
 PSP do hi haal me hota: haan bola to BOOKED. Dheema hai to 1-2 baar ping, phir bhi chup to booking FAILED dikha do, kyunki
 peeche line lagi hai. Par seat mat chhodo: user to pay kar raha, dikkat Razorpay / bank ki taraf se, seat chhodi to galti
-hamari. Seat parchi ki bachi umar tak Arpan ki HELD, wo dobara pay kare (doosre PSP pe); popup pe Naa dabaya to
+hamari. Seat parchi ki bachi umar tak Arpan ki HELD (1-Dec: zyada se zyada popup ka time, 1-2 minute; neeche 'seat kitni der'), wo dobara pay kare (doosre PSP pe); popup pe Naa dabaya to
 seat turant agle ki. Jaise do ladke: ek baar-baar mana kar raha, to "chhod, doosra ladka tu ja": ab jo bhi naya pay karne aaye, doosre
 PSP pe. Agar dheeme wale ne peeche se paisa kaat liya tha, to wo hamari id se pata chalega (user seedha PSP se baat nahi
 karta, beech me hum hain). User ko bolo "paisa kata ho to wapas aa jaayega, dobara pay kar le", baad me kata nikla to
@@ -322,11 +322,11 @@ andar paisa kata to seat BOOKED, refund nahi. 1 minute ho gaya aur jawab nahi, t
 aa jaayega, seat abhi bhi tumhari hai". Saath me UI pe popup:
 "pehla payment fail hua, dikkat ho to refund kar denge ya reach out karo; isi seat ko book karna hai to dobara pay karo,
 Haan / Naa". Haan = QR dobara khule, is baar doosre PSP ka (Razorpay jaisi doosri service), pay hua to BOOKED. Naa = seat turant khali,
-apni jagah wapas. Seat ki umar (TTL) ab nahi badhate, seedha user se poochh lo; 99% Haan dabayega kyunki galti hamari taraf
+apni jagah wapas. Seat ki umar (TTL) ab nahi badhate (1-Dec: fail ke baad seat sirf popup ke time, 1-2 minute, phir khali), seedha user se poochh lo; 99% Haan dabayega kyunki galti hamari taraf
 ki. Har cheez backend se nahi, UI bhi kaam karta. (Bank ka server hi down ho to wo HLD ke bahar.) DB me likho: booking fail, paisa kata ho to refund; Razorpay ko bolo "kata ho to
 lautao", wo jawab dega "process kar diya", tab hum REFUNDED likhte. 1 minute ke baad aaya "paisa kat gaya" = refund.
 **Asli naam:** client timeout ~60 sec, PAYMENT_PENDING UI message + status poll, 1 minute ke andar SUCCESS = BOOKED, baad me
-= attempt FAILED + booking HELD + UI popup "dobara pay?" (Haan = PSP-2 ka QR, Naa = turant EXPIRED, hold_until nahi badhaya), der se SUCCESS = REFUND_PENDING + refund API, dobara pay = PSP-2.
+= attempt FAILED + booking HELD + UI popup "dobara pay?" (Haan = PSP-2 ka QR, Naa = turant EXPIRED, hold_until = abhi + popup ka time), der se SUCCESS = REFUND_PENDING + refund API, dobara pay = PSP-2.
 
 **Arpan (seat kitni der, 1-Dec):** Payment fail ke baad seat thodi der hi rukti, popup ka time (lagbhag 1-2 minute), 1-10 minute nahi; uske baad seat doosre ke liye khul jaati. Jaise Amazon cart: cart me daala matlab tumhara nahi, thodi der baad out of stock dikh sakta.
 
@@ -374,7 +374,7 @@ paisa kaat liya. Mujhe lag raha: paisa gaya, seat bhi gayi.
 Razorpay kitni der lega, wo hamare haath me nahi, uska design hai. User ko zyada der nahi rok
 sakte, itne me to Doomsday ka poora hall book ho jaayega. To 30 se 55 second gola ghumao, uske
 baad saaf bol do: "payment abhi ho nahi pa raha, paisa kata hoga to apne aap wapas aa jaayega, doosre tareeke se pay kar
-lo". Doosra pay doosre PSP pe (Razorpay jaisi doosri service), Razorpay pe nahi. Seat mat chhodo, parchi ki bachi umar tak Arpan ki HELD (6b):
+lo". Doosra pay doosre PSP pe (Razorpay jaisi doosri service), Razorpay pe nahi. Seat mat chhodo, parchi ki bachi umar tak Arpan ki HELD (6b; 1-Dec: popup ka time, 1-2 minute):
 peeche picture ki line lagi hai aur log 1 minute bhi nahi rukte, par dikkat hamari taraf ki hai, user ki nahi.
 
 Pehla payment DB me FAILED likh do (booking nahi, wo HELD rehti). Peeche hum khud Razorpay se poochte rahenge, aur uska event bhi aayega (paisa katte hi,
@@ -519,7 +519,7 @@ kabhi nahi (consumer court me ungli hum pe). Ek job 5 din se purane pending refu
 5 din se purane poochho = stuck refund job (reconciliation).
 
 Aur neeche (refund ke do event: shuru, phir poora): paise dekar ladka bheja, wo bole "pahuncha diye", to uske bolne se nahi maante, saamne wale se poochhte.
-Waise hi "refund shuru" pe INITIATED, "refund poora" event pe hi REFUNDED.
+Waise hi "refund shuru" pe REFUND_PENDING, "refund poora" event pe hi REFUNDED.
 
 ```mermaid
 flowchart LR

@@ -271,7 +271,7 @@ PSP do hi haal me hota: haan bol diya to BOOKED, theek. Dheema hai to 1-2 baar p
 
 Gola sirf 30-55 second (peeche picture ki line lagi, log 1 minute bhi nahi rukte, back daba dete), phir payment FAILED dikhao: "paisa kata hoga to wapas aa jaayega, dobara pay karo".
 
-Seat parchi ki bachi umar tak Arpan ki HELD; dobara pay doosre PSP pe (Razorpay jaisi doosri service). Dobara pay karna hai ya nahi, wo popup se poochho, neeche "ghadi pakki".
+Seat parchi ki bachi umar tak Arpan ki HELD (1-Dec: zyada se zyada popup ka time, 1-2 minute; neeche 'seat kitni der'); dobara pay doosre PSP pe (Razorpay jaisi doosri service). Dobara pay karna hai ya nahi, wo popup se poochho, neeche "ghadi pakki".
 
 Aur agar dheeme wale ne peeche se paisa kaat liya tha? User seedha PSP se baat nahi karta, beech me hum baithe hain, jaise bank me seedha manager ke paas nahi ja sakte. Har payment ki id hamare paas hai. User ko bol do "paisa kata ho to wapas aa jaayega, dobara pay kar le", aur baad me kata nikla to rollback, paisa wapas. IRCTC, GPay, Paytm sab roz yahi karte; isiliye wo likhte hain "agar paise kate to", kyunki unhe bhi pakka nahi pata.
 
@@ -285,7 +285,7 @@ Saath me UI pe popup: "pehla payment fail hua, kuch dikkat ho to refund kar deng
 
 Haan dabaya to QR dobara khule, is baar doosre PSP ka (Razorpay jaisi doosri service), pay hua to seat BOOKED. Naa dabaya to seat turant khali, apni jagah wapas, khatam kahani.
 
-Seat ki umar (TTL) ab nahi badhate, badhane ka matlab nahi; seedha user se poochh lo, 99% wo Haan dabayega kyunki galti hamari taraf ki. Har cheez backend se nahi, UI / frontend bhi kaam karta.
+Seat ki umar (TTL) ab nahi badhate, badhane ka matlab nahi (1-Dec: fail ke baad seat sirf popup ke time, 1-2 minute, phir khali; neeche); seedha user se poochh lo, 99% wo Haan dabayega kyunki galti hamari taraf ki. Har cheez backend se nahi, UI / frontend bhi kaam karta.
 
 **Arpan (seat kitni der, 1-Dec):** Payment fail ke baad seat thodi der hi rukti, popup ka time (lagbhag 1-2 minute), 1-10 minute nahi; uske baad seat doosre ke liye khul jaati. Jaise Amazon cart: cart me daala matlab tumhara nahi, thodi der baad out of stock dikh sakta.
 
@@ -299,7 +299,7 @@ Razorpay ko bhej do "iska paisa kata ho to lautao, nahi to kuch nahi"; Razorpay 
 
 Hum perfect system ke peeche nahi bhaag rahe. PSP hamare bas me nahi, wo dheema hai to na uski galti na hamari. Perfect consistency maango to ticket bechoge kaise; dikkat aayegi, bas user se saaf baat karo aur paisa wapas karo.
 
-*Technical me:* "1-2 baar ping" = status check retry (timeout), "payment FAILED dikha do, seat mat chhodo" = payment attempt FAILED, booking wapas HELD (hold_until tak, dobara pay), umar khatam to EXPIRED (paisa kata nikla to refund), "doosra ladka / naye log doosre PSP pe" = circuit breaker -> PSP-2, "id hamare paas" = payment id (idempotency key), "baad me kata nikla to wapas" = reconciliation job + refund.
+*Technical me:* "1-2 baar ping" = status check retry (timeout), "payment FAILED dikha do, seat mat chhodo" = payment attempt FAILED, booking wapas HELD (popup ka time, 1-2 minute; usi me dobara pay), umar khatam to EXPIRED (paisa kata nikla to refund), "doosra ladka / naye log doosre PSP pe" = circuit breaker -> PSP-2, "id hamare paas" = payment id (idempotency key), "baad me kata nikla to wapas" = reconciliation job + refund.
 
 **▸ Neeche gaye: doosre PSP pe seedha kyun nahi**
 
@@ -318,7 +318,7 @@ Razorpay kitni der lega, wo hamare haath me nahi, uska design hai. User ko zyada
 
 To 30 se 55 second gola ghumao, uske baad saaf bol do: "payment abhi ho nahi pa raha, paisa kata hoga to apne aap wapas aa jaayega, doosre tareeke se pay kar lo".
 
-Doosra pay doosre PSP pe (Razorpay jaisi doosri service), Razorpay pe nahi. Aur seat mat chhodo, wo parchi ki bachi umar tak Arpan ki HELD rahe (6b).
+Doosra pay doosre PSP pe (Razorpay jaisi doosri service), Razorpay pe nahi. Aur seat mat chhodo, wo parchi ki bachi umar tak Arpan ki HELD rahe (6b; 1-Dec: popup ka time, 1-2 minute).
 
 Pehla payment DB me FAILED likh do (booking nahi, wo HELD rehti).
 
