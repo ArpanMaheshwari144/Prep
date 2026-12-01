@@ -31,7 +31,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
  6   Priya viral, 10,000 miss, sab DB pe        ->  ek chhotu bhejo, baaki ruko (single flight)
  6b  bot nakli id maange                        ->  "nahi hai" bhi parchi pe (negative cache)
  6c  chhotu dheeme DB pe atka                   ->  padhne ki copy, dheemi to purana dikhao (read replica, serve stale)
- 7   1 crore sirf machine 4 pe                  ->  machine 4 ki copy (hot key replica)
+ 7   lakhon log, sirf machine 4 pe              ->  machine 4 ki copy (hot key replica)
  7b  key 3 machine pe, sirf 1 se kati           ->  har copy se kaato
  7c-e  umar badhao + alag-alag (TTL jitter), chhotu gira to purani parchi, 50 server me ek hi chhotu (distributed lock)
 ```
@@ -254,7 +254,7 @@ Range ke andar wala, jaise 500, nahi mila to null de do; null ka kya karna wo us
 
 ████████████████████████████████████████████████
 
-**7. Priya ki parchi cache me aa gayi, par ek second me 1 crore log. Ring pe uski key sirf machine 4 pe. Baaki 9 aaram se, akeli machine 4 pe poori bheed, dheemi hote-hote girne lagi.**
+**7. Priya ki parchi cache me aa gayi, par ek second me lakhon log. Ring pe uski key sirf machine 4 pe. Baaki 9 aaram se, akeli machine 4 pe poori bheed, dheemi hote-hote girne lagi.**
 
 **▸ Arpan ka jawab**
 

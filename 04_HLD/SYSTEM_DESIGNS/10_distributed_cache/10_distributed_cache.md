@@ -31,7 +31,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
  6   Priya viral, 10,000 miss, sab DB pe        ->  ek chhotu bhejo, baaki ruko (single flight)
  6b  bot nakli id maange                        ->  "nahi hai" bhi parchi pe (negative cache)
  6c  chhotu dheeme DB pe atka                   ->  padhne ki copy, dheemi to purana dikhao (read replica, serve stale)
- 7   1 crore sirf machine 4 pe                  ->  machine 4 ki copy (hot key replica)
+ 7   lakhon log, sirf machine 4 pe              ->  machine 4 ki copy (hot key replica)
  7b  key 3 machine pe, sirf 1 se kati           ->  har copy se kaato
  7c-e  umar badhao + alag-alag (TTL jitter), chhotu gira to purani parchi, 50 server me ek hi chhotu (distributed lock)
 ```
@@ -335,9 +335,9 @@ flowchart TB
     style CH fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 7. 1 crore log, akeli machine 4 pe (ek aur gaadi)
+## 7. Lakhon log, akeli machine 4 pe (ek aur gaadi)
 
-Priya ki parchi cache me aa gayi, par ek second me 1 crore log. Ring pe uski key sirf machine 4 pe. Baaki 9 aaram se,
+Priya ki parchi cache me aa gayi, par ek second me lakhon log. Ring pe uski key sirf machine 4 pe. Baaki 9 aaram se,
 akeli machine 4 pe poori bheed, dheemi hote-hote girne lagi. To baaki machine pe baant do. Machine 4 ka replica bana
 do, teen jagah ho gayi, to bheed bat gayi. Ya ring me aur jagah bitha do: machine 8 tu bhi dekh le, machine 9 tu bhi
 dekh le. Jaise bheed zyada ho gayi to ek aur gaadi extra kar lo; ek gaadi me sab nahi aa sakte, to ek-do chhoti gaadi
@@ -376,7 +376,7 @@ ek server ke andar ho to 50 server ke 50 chhotu jaate.
 
 ```mermaid
 flowchart TB
-    U["1 crore log: Priya ki key<br/>sirf machine 4 pe"]:::bad
+    U["Lakhon log: Priya ki key<br/>sirf machine 4 pe"]:::bad
     subgraph GD["EK AUR GAADI"]
         M4[("Machine 4")]:::card
         M8[("Machine 8: tu bhi dekh le<br/>(replica)")]:::pill
