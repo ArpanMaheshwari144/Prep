@@ -6,7 +6,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 ```
 SAFAR (March: khaali folder)  ->  aaj (1-Dec)
   Java + Spring poora · LLD 11 · 6 project
-  HLD: 24 design (main file + hand notes) · 16 POORA (FR se ant tak + API) · 19 foundation · 7 hands-on
+  HLD: 24 design (main file + hand notes) · 17 POORA (FR se ant tak + API) · 19 foundation · 7 hands-on
   DSA: 18 pattern · 195 problem + 174 REDO = 369 .cpp · pattern sheet (20 file, 191 sawaal)
   STAR 12 kahani · PR review framework · DB internals
 ```
@@ -107,7 +107,7 @@ SAFAR (March: khaali folder)  ->  aaj (1-Dec)
 
 - ★★ **MAIN FILE** ([SYSTEM_DESIGNS](04_HLD/SYSTEM_DESIGNS)) — poora design: FR, NFR, kadam, diagram. **POORA** = FR se ant tak bol liya + API ho gaya. Tasveer = [00_IMG](04_HLD/SYSTEM_DESIGNS/00_IMG).
   - [01 url-shortener](04_HLD/SYSTEM_DESIGNS/01_url_shortener/01_url_shortener.md) — **POORA** (FR se ant tak + API)
-  - [02 rate-limiter](04_HLD/SYSTEM_DESIGNS/02_rate_limiter/02_rate_limiter.md)
+  - [02 rate-limiter](04_HLD/SYSTEM_DESIGNS/02_rate_limiter/02_rate_limiter.md) — **POORA** (FR se ant tak + API)
   - [03 twitter-feed](04_HLD/SYSTEM_DESIGNS/03_twitter_feed/03_twitter_feed.md)
   - [04 notification](04_HLD/SYSTEM_DESIGNS/04_notification_system/04_notification_system.md)
   - [05 stock-broker](04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/05_stock_broker_trading.md)
@@ -133,7 +133,7 @@ SAFAR (March: khaali folder)  ->  aaj (1-Dec)
 
 - ★★ **HAND NOTES** — Arpan ke shabd, revision yahin se.
   - [01 URL (token counter)](04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
-  - [02 rate limiter (OTP button)](04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md)
+  - [02 rate limiter (OTP button)](04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [03 twitter (Ravi + King Kohli)](04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md)
   - [04 notification (Arpan ka order)](04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md)
   - [05 stock (Arpan-Ravi)](04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md)
