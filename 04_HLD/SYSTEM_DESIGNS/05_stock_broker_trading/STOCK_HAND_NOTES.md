@@ -42,26 +42,26 @@ Arpan / Ravi  -->  LB  -->  order server  -->  paisa / share hold (funds block)
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      buy / sell order dalo (apna bhaav likh ke) · bhaav mile to sauda · paisa aur share badlo · live bhaav dikhe · order cancel ho sake
-        · order ka bhaav badal sake (naya order nahi, wahi order)
-        · paise nikaal sake, par sirf jo khule order me ruke nahi (khula order cancel / chhota karke baaki)
+FR      buy / sell order dalo (apna bhaav likh ke) · bhaav mile to sauda    -> kadam 1
+        paisa aur share badlo                                               -> kadam 3, 6, 7
+        live bhaav dikhe                                                    -> kadam 8
+        order cancel ho sake                                                -> kadam 3c
+        order ka bhaav badal sake (naya order nahi, wahi order)             -> kadam 3d
+        paise nikaal sake, par sirf jo khule order me ruke nahi (khula order cancel / chhota karke baaki)  -> kadam 3e
         3:30 baje market band hua aur poore din order nahi bika, to kya hoga? Yahan do raaste hain:
           (1) order wahin khatam, aur 3:30 pe paisa / share user ko wapas
           (2) order agle din bhi khula rahe, aur paisa / share hum rok ke rakhein jab tak user khud cancel na kare
-        Hamara FR = raasta (2). Isliye hold din badalne pe bhi rehta hai, aur cancel karne pe hi wapas jaata hai.
-        Jitna mila utna abhi de do, baaki ke liye order khula rahe; user bole "sab ek saath chahiye, warna kuch nahi" to wahi karo.
+        Hamara FR = raasta (2). Isliye hold din badalne pe bhi rehta hai, aur cancel karne pe hi wapas jaata hai.  -> kadam 3c
+        Jitna mila utna abhi de do, baaki ke liye order khula rahe; user bole "sab ek saath chahiye, warna kuch nahi" to wahi karo.  -> kadam 3b
         FR ne ye maanga, isliye design ye hai. FR raasta (1) maange, to 3:30 pe hold wapas, aur jawab bhi badlega.
         (pehle sawaal: price, risk,
          settlement me se kya chahiye? margin, IPO, mutual fund scope me hain ya nahi? Hamara design = sirf order + sauda)
-NFR     paisa aur share hamesha sahi · jo pehle aaya wo pehle mile · har cheez ka record
+NFR     paisa aur share hamesha sahi                                        -> kadam 2, 3, 5b, 7
+        jo pehle aaya wo pehle mile                                         -> kadam 4
+        har cheez ka record                                                 -> kadam 5, 6
 Numbers 50 lakh order roz, market ~6 ghante -> ~250 / sec aam · 9:15 pe jhatka ~10,000 / sec, saare share me bata
         live bhaav: ~10 lakh app khule, har second naya bhaav -> poochhne ki jagah push
 ```
-
-**FR / NFR -> kadam:** order dalo + bhaav mile to sauda = 1 ·
-paisa aur share badlo = 3, 6, 7 · live bhaav = 8 · cancel = 3c · bhaav badle (wahi order) = 3d · paise nikaalna = 3e ·
-3:30 raasta 2 = 3c · jitna mila utna = 3b · NFR paisa / share sahi = 2, 3, 5b, 7 · pehle aaya pehle = 4 ·
-har cheez ka record = 5, 6.
 
 &nbsp;
 

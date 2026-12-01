@@ -11,14 +11,36 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-User --> LB --> kai counter (app server)
-                                                                   |
-   seat map dekhna:     padhne wali copy se (read replica), dekhne wale bahut, likhne wale kam
-   seat chuni:          dekhna + rokna ek query (WHERE FREE), parchi = hold, 5 min umar
-   Pay dabaya:          parchi pe PAYMENT_PENDING, umar ruki
-   PSP (Razorpay):      ~1 min ghadi (30-55 sec + buffer), chhotu status poochhe + webhook
-   SUCCESS:             DB me SUCCESS + "ticket banao" ek saath (outbox) --> ticket service
-   der se kata / fail:  REFUND_PENDING --> raat ki job --> refund API --> pakke event pe REFUNDED
+   +-----------------+                                  +------+     +---------------------+
+   | User            | -------------------------------> |  LB  | --> | Kai counter         |
+   | seat book karna |                                  +------+     | (app server)        |
+   +-----------------+                                               +---------------------+
+                                                                        |            |
+                                                              seat map dekhna|            | seat chuni (WHERE FREE)
+                                                                             v            v
+                                                   +-------------------+   +-----------------------------+
+                                                   | Read replica      |   | DB                          |
+                                                   | (dekhne wale      |   | parchi = hold, 5 min        |
+                                                   |  bahut)           |   | Pay dabaya: PAYMENT_PENDING |
+                                                   +-------------------+   +-----------------------------+
+                                                                                          |
+                                                                                          v
+                                                                     +------------------------------------+
+                                                                     | PSP (Razorpay)                     |
+                                                                     | ghadi ~1 min, chhotu poochhe +     |
+                                                                     | webhook                            |
+                                                                     +------------------------------------+
+                                                                          |                         |
+                                                                   SUCCESS|                         | der se kata / fail
+                                                                          v                         v
+                                                      +------------------------------+   +---------------------------+
+                                                      | DB: SUCCESS + outbox         |   | REFUND_PENDING            |
+                                                      | (ek saath) -> Ticket service |   | raat ki job -> REFUNDED   |
+                                                      +------------------------------+   +---------------------------+
+   Ek nazar ke purane dhaanche se: read replica = dekhne wale bahut, likhne wale kam · seat chuni = dekhna + rokna ek query (WHERE FREE),
+   parchi = hold, 5 min umar · Pay dabaya = parchi pe PAYMENT_PENDING, umar ruki · PSP ~1 min ghadi (30-55 sec + buffer), chhotu status
+   poochhe + webhook · SUCCESS = DB me SUCCESS + "ticket banao" ek saath (outbox) --> ticket service ·
+   der se kata / fail = REFUND_PENDING --> raat ki job --> refund API --> pakke event pe REFUNDED
 
  1   do log ek saath D5                         ->  dekhna + rokna ek query (hold)
  1b  family D5 D6 D7, beech me D7 gayi           ->  teeno ek transaction, ek na mile to kuch nahi
@@ -78,36 +100,7 @@ Paisa lautana PSP ka kaam hai; hamara kaam bas refund maangna aur DB me hisaab r
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
-
-```
-   +-----------------+                                  +------+     +---------------------+
-   | User            | -------------------------------> |  LB  | --> | Kai counter         |
-   | seat book karna |                                  +------+     | (app server)        |
-   +-----------------+                                               +---------------------+
-                                                                        |            |
-                                                              seat map dekhna|            | seat chuni (WHERE FREE)
-                                                                             v            v
-                                                   +-------------------+   +-----------------------------+
-                                                   | Read replica      |   | DB                          |
-                                                   | (dekhne wale      |   | parchi = hold, 5 min        |
-                                                   |  bahut)           |   | Pay dabaya: PAYMENT_PENDING |
-                                                   +-------------------+   +-----------------------------+
-                                                                                          |
-                                                                                          v
-                                                                     +------------------------------------+
-                                                                     | PSP (Razorpay)                     |
-                                                                     | ghadi ~1 min, chhotu poochhe +     |
-                                                                     | webhook                            |
-                                                                     +------------------------------------+
-                                                                          |                         |
-                                                                   SUCCESS|                         | der se kata / fail
-                                                                          v                         v
-                                                      +------------------------------+   +---------------------------+
-                                                      | DB: SUCCESS + outbox         |   | REFUND_PENDING            |
-                                                      | (ek saath) -> Ticket service |   | raat ki job -> REFUNDED   |
-                                                      +------------------------------+   +---------------------------+
-```
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 ```
 API     (Arpan: "teen API bahut hai, aur kuch to hai nahi")

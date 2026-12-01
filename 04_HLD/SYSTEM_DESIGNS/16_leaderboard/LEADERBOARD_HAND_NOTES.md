@@ -11,10 +11,37 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-match khatam (+50, match id)  -->  server  -->  Redis sorted set (apne aap sort)  --clone-->  replica, DB sach
-                                                   |
-                         region ke dabbe (India / US / Europe), chhotu mila ke world board (scatter-gather)
-                         aaj / hafta / all-time = teen alag dabbe (key me tareekh) · referee board = snapshot job
+   +-----------------+        +------------------------------+
+   |  User (app)     | -----> |  CDN: HTML / static file     |
+   |  contest diya   |        |  (duniya bhar ka, paas se)   |
+   +-----------------+        +------------------------------+
+            |
+            v
+   +-----------------+
+   |       LB        |
+   +-----------------+
+            |
+            v
+   +-----------------+
+   |  App server     |
+   |  (bahut saare)  |
+   +-----------------+
+            |
+            v
+   +-----------------+        +-----------------+
+   |  Local cache    | -----> |     Redis       |
+   +-----------------+        +-----------------+
+                                       |
+                                       v
+                        +------------------------------+       +--------------+
+                        |  DB: AWS RDS, Postgres (SQL) | ----> |  DB replica  |
+                        |  user id, naam, score,       |       +--------------+
+                        |  kaunsa contest              |
+                        +------------------------------+
+
+ Ek nazar ke purane dhaanche se: match khatam (+50, match id) --> server --> Redis sorted set (apne aap sort)
+   --clone--> replica, DB sach · region ke dabbe (India / US / Europe), chhotu mila ke world board (scatter-gather)
+   · aaj / hafta / all-time = teen alag dabbe (key me tareekh) · referee board = snapshot job
 
  1   1 crore sort kiye bina top 10 + rank        ->  apne aap sort wala dabba (Redis sorted set)
  1b  score pe index laga do                      ->  rank = ginna, har likhai pe index badle; write-heavy
@@ -57,17 +84,13 @@ Numbers 1 crore khiladi · har second lakhon match khatam -> likhai bahut · boa
 
 **▸ Arpan ne round me aise bola**
 
-**Arpan:** Score update FR hai. Top 10 FR nahi ho sakta, scoreboard aise kaam nahi karta: poochho top 10, 50 ya 100. "Mere aage-peeche ke 5" FR nahi, board sabke hisaab se banta, ye kisi ek user ka hai.
+**Arpan:** Score update FR hai. Top 10 FR nahi ho sakta, scoreboard aise kaam nahi karta: poochho top 10, 50 ya 100. LeetCode me top 10 / top 15 jaisa koi feature nahi, wo rank pe chalta, top 10 pe koi inaam nahi. Top 10 feature to top 11, top 100 bhi feature, iska matlab nahi. Feature = scoreboard: sab usi board pe dikhte, apni rank bhi usi me. "Mere aage-peeche ke 5" FR nahi, board sabke hisaab se banta, ye kisi ek user ka hai.
 
 Aaj / hafta / all-time, UTC, world ya India ka board: ye sab FR se pehle sawaal hain, pehle requirement clear kar lo, phir uske hisaab se FR me daalo. Score barabar to pehle wala upar = NFR.
 
 Rank milli second, score kuch second, Redis gira: inka yahan matlab nahi; asli rank to contest khatam hone ke baad hi pata chalti, beech me thodi purani chalegi.
 
-*Technical me:* pehle sawaal = scope / requirement clarification, FR = score update + scoreboard (har user usi board me apni rank), NFR = tie-break + eventual consistency (contest ke beech).
-
-**Arpan (FR pakka):** Top 10 FR nahi ho sakta; LeetCode me top 10 / top 15 jaisa koi feature nahi, wo rank pe chalta, top 10 pe koi inaam nahi. Top 10 feature to top 11, top 100 bhi feature, iska matlab nahi. Feature = scoreboard: sab usi board pe dikhte, apni rank bhi usi me.
-
-*Technical me:* FR = score update + scoreboard (har user usi board me apni rank dekhe); "top kitne dikhane" sirf pehle sawaal (a), FR nahi.
+*Technical me:* pehle sawaal = scope / requirement clarification ("top kitne dikhane" sirf pehle sawaal (a), FR nahi), FR = score update + scoreboard (har user usi board me apni rank dekhe), NFR = tie-break + eventual consistency (contest ke beech).
 
 **Pehla sawaal (round me) (Arpan):**
 ```
@@ -80,7 +103,7 @@ Koi India nahi bolega, world hi hoga, to time zone UTC.
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 **Dhaancha (round me) (Arpan):**
 ```
@@ -89,36 +112,6 @@ Dhaancha User app pe aaya, contest diya, LB, phir bahut saare server.
          Local cache, phir Redis, phir DB AWS RDS, uski replica.
          DB me chahiye user id, naam, score, kaunsa contest: consistent data, JSON jaisa kuch nahi, isliye SQL /
          Postgres.
-```
-
-```
-   +-----------------+        +------------------------------+
-   |  User (app)     | -----> |  CDN: HTML / static file     |
-   |  contest diya   |        |  (duniya bhar ka, paas se)   |
-   +-----------------+        +------------------------------+
-            |
-            v
-   +-----------------+
-   |       LB        |
-   +-----------------+
-            |
-            v
-   +-----------------+
-   |  App server     |
-   |  (bahut saare)  |
-   +-----------------+
-            |
-            v
-   +-----------------+        +-----------------+
-   |  Local cache    | -----> |     Redis       |
-   +-----------------+        +-----------------+
-                                       |
-                                       v
-                        +------------------------------+       +--------------+
-                        |  DB: AWS RDS, Postgres (SQL) | ----> |  DB replica  |
-                        |  user id, naam, score,       |       +--------------+
-                        |  kaunsa contest              |
-                        +------------------------------+
 ```
 
 *Technical me:* dhaancha = CDN + LB + kai app server + local cache + Redis + RDS Postgres (primary + replica); "consistent, JSON nahi" = row wala data, SQL.

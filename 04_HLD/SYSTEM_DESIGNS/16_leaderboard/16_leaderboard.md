@@ -12,10 +12,37 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-match khatam (+50, match id)  -->  server  -->  Redis sorted set (apne aap sort)  --clone-->  replica, DB sach
-                                                   |
-                         region ke dabbe (India / US / Europe), chhotu mila ke world board (scatter-gather)
-                         aaj / hafta / all-time = teen alag dabbe (key me tareekh) · referee board = snapshot job
+   +-----------------+        +------------------------------+
+   |  User (app)     | -----> |  CDN: HTML / static file     |
+   |  contest diya   |        |  (duniya bhar ka, paas se)   |
+   +-----------------+        +------------------------------+
+            |
+            v
+   +-----------------+
+   |       LB        |
+   +-----------------+
+            |
+            v
+   +-----------------+
+   |  App server     |
+   |  (bahut saare)  |
+   +-----------------+
+            |
+            v
+   +-----------------+        +-----------------+
+   |  Local cache    | -----> |     Redis       |
+   +-----------------+        +-----------------+
+                                       |
+                                       v
+                        +------------------------------+       +--------------+
+                        |  DB: AWS RDS, Postgres (SQL) | ----> |  DB replica  |
+                        |  user id, naam, score,       |       +--------------+
+                        |  kaunsa contest              |
+                        +------------------------------+
+
+ Ek nazar ke purane dhaanche se: match khatam (+50, match id) --> server --> Redis sorted set (apne aap sort)
+   --clone--> replica, DB sach · region ke dabbe (India / US / Europe), chhotu mila ke world board (scatter-gather)
+   · aaj / hafta / all-time = teen alag dabbe (key me tareekh) · referee board = snapshot job
 
  1   1 crore sort kiye bina top 10 + rank        ->  apne aap sort wala dabba (Redis sorted set)
  1b  score pe index laga do                      ->  rank = ginna, har likhai pe index badle; write-heavy

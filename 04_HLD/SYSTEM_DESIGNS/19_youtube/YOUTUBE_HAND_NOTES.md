@@ -11,11 +11,24 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-creator  --presigned URL-->  storage box (S3 / Google Cloud Storage jaisa; file seedha locker me, server se nahi)  -->  20-25 worker tukde baant ke har quality
-                                                                              (chhoti quality pehle = jaldi live)
-dekhne wala  -->  manifest + CDN (Netflix jaisa) · garam video garam jagah, purani sasti jagah, trend pe wapas CDN
-view +1  -->  Kafka parchi, chhotu batch me jode · bot ke view gate pe hi rok
-nayi video  -->  Twitter wala fan-out, subscribers ko khabar · reels: agle kuch shuru ke tukde pehle se
+   +----------------------------+                         +----------------------------+
+   |  User 1: upload bhi,       |                         |  User 2: sirf dekhta       |
+   |  dekhta bhi                |                         |  (jaise main)              |
+   +----------------------------+                         +----------------------------+
+                 | upload                                                         ^  chhote tukde: pehle 4 min,
+                 v                                                                |  phir 5, phir aage
+   +----------------------------+     +-------------------------------+     +-----------------------------+
+   |  Storage box               | --> |  Bahut saare chhotu: tod do   | --> |  CDN (Google ke apne:       |
+   |  (S3 / Google Cloud        |     |  144, 240, 360p -> 480p ->    |     |  Mumbai, Dubai, Europe)     |
+   |   Storage jaisa)           |     |  1080p -> 4K                  |     +-----------------------------+
+   +----------------------------+     +-------------------------------+
+
+   DB: view / like ki likhai = Cassandra jaisa · user + video jaankari = Postgres jaisa (SQL)
+
+Ek nazar ke purane dhaanche se: creator --presigned URL--> storage box (file seedha locker me, server se nahi) -->
+   20-25 worker tukde baant ke har quality (chhoti quality pehle = jaldi live) · dekhne wala --> manifest + CDN (Netflix jaisa)
+   · garam video garam jagah, purani sasti jagah, trend pe wapas CDN · view +1 --> Kafka parchi, chhotu batch me jode
+   · bot ke view gate pe hi rok · nayi video --> Twitter wala fan-out, subscribers ko khabar · reels: agle kuch shuru ke tukde pehle se
 
  1   10 hazaar creator, video server me phansi   ->  seedha locker (storage box, presigned URL)
  2   ek machine har quality, 3 ghante            ->  tukde baanto, chhoti quality pehle (parallel encoding)
@@ -35,7 +48,7 @@ nayi video  -->  Twitter wala fan-out, subscribers ko khabar · reels: agle kuch
 
 ```
 Scope: poora YouTube (sign-up se logout tak) nahi; video upload, jaldi live, dekhna, view count, nayi video ki khabar,
-reels / shorts ka swipe. Neeche har line ke saath kadam number.
+reels / shorts ka swipe. Download scope se bahar. Neeche har line ke saath kadam number.
 
 FR      1  video upload (badi file, 2-40 GB)                                  -> kadam 1
         2  upload ke baad har quality me bane (144p se 4K)                       -> kadam 2
@@ -56,9 +69,13 @@ NFR     1  upload net ke hisaab se jaldi, kabhi app ko na roke (badi file app se
            net ke hisaab se quality, kamzor net pe thodi buffering hogi hi      -> kadam 6 + Netflix P3
         7  swipe pe spinner nahi, par skip hui reel pe data / battery bekaar na jaaye -> kadam 8, 8c
 
-Numbers lakhon video roz, ek video 2-40 GB -> app server se nahi guzar sakti
+Numbers YouTube global hai (Russia, China chhod ke), maan lo 1 se 10 crore user, roz ~5 crore (50 million)
+        · lakhon video roz, ek video 2-40 GB -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
+
+DB      likhai bahut (view, like ek saath) to Cassandra jaisa (ya Google ka apna); user aur video ki jaankari
+        (metadata) Postgres jaisa SQL; aur storage box.
 ```
 
 Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah sasti par laane me der
@@ -66,30 +83,13 @@ Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah s
 
 **▸ Arpan ne round me aise bola**
 
-**Arpan (FR / NFR pe):** nakli view FR nahi, NFR hai. "Bina buffering" jhootha vaada, Netflix jaisa: net ke hisaab se buffering hogi.
+**Arpan (FR / NFR pe):** nakli view FR nahi, NFR hai. "Bina buffering" jhootha vaada, Netflix jaisa: net ke hisaab se buffering hogi. Net alag-alag (gaon me 5-10 MB, shahar me WiFi 1 GB/s), isliye 144p se 4K; kharab net pe thodi rukegi ya blur, "kabhi na ruke" vaada nahi kar sakte, net dekh ke quality.
 
-**Isi pe ek aur raasta (round me: scope, numbers, DB):**
-```
-YouTube Google ka hai, wo AWS ka S3 nahi chalata; apna storage box (S3 / Google Cloud Storage jaisa).
-YouTube ka zyada hissa Netflix jaisa, bas isme video upload ka system alag.
-
-Scope    Download scope se bahar.
-
-Numbers  YouTube global hai (Russia, China chhod ke), maan lo 1 se 10 crore user, roz ~5 crore (50 million).
-
-DB       likhai bahut (view, like ek saath) to Cassandra jaisa (ya Google ka apna); user aur video ki jaankari
-         (metadata) Postgres jaisa SQL; aur storage box.
-         Net alag-alag (gaon me 5-10 MB, shahar me WiFi 1 GB/s), isliye 144p se 4K; kharab net pe thodi rukegi ya
-         blur, "kabhi na ruke" vaada nahi kar sakte, net dekh ke quality.
-         Garam cheez garam jagah, thandi thandi; Google ke apne CDN (Mumbai, Dubai, Europe ...), Delhi se dekh
-         raha to har baar US nahi jaata.
-         CDN pe poori 10 ghante ki video nahi, chhote tukde: pehle 4 minute, phir 5, phir aage; YouTube ki safed
-         patti = itna aa chuka, net band karo tab bhi utna chalega.
-```
+**Arpan (round me: storage, CDN):** YouTube Google ka hai, wo AWS ka S3 nahi chalata; apna storage box (S3 / Google Cloud Storage jaisa). YouTube ka zyada hissa Netflix jaisa, bas isme video upload ka system alag. Garam cheez garam jagah, thandi thandi; Google ke apne CDN (Mumbai, Dubai, Europe ...), Delhi se dekh raha to har baar US nahi jaata. CDN pe poori 10 ghante ki video nahi, chhote tukde: pehle 4 minute, phir 5, phir aage; YouTube ki safed patti = itna aa chuka, net band karo tab bhi utna chalega.
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 **Isi pe ek aur raasta (round me: dhaancha):**
 ```
@@ -97,22 +97,6 @@ Dhaancha do tarah ke user, ek jo upload bhi karta aur dekhta bhi, ek jo sirf dek
          Video upload hoke storage box me.
          24 ghante ki video ek saath nahi: tod do, bahut saare chhotu, har tukda jaldi; pehle 144, 240, 360p
          (sabse chhoti, kam samay), phir 480p, 1080p, phir 4K.
-```
-
-```
-   +----------------------------+                         +----------------------------+
-   |  User 1: upload bhi,       |                         |  User 2: sirf dekhta       |
-   |  dekhta bhi                |                         |  (jaise main)              |
-   +----------------------------+                         +----------------------------+
-                 | upload                                                         ^  chhote tukde: pehle 4 min,
-                 v                                                                |  phir 5, phir aage
-   +----------------------------+     +-------------------------------+     +-----------------------------+
-   |  Storage box               | --> |  Bahut saare chhotu: tod do   | --> |  CDN (Google ke apne:       |
-   |  (S3 / Google Cloud        |     |  144, 240, 360p -> 480p ->    |     |  Mumbai, Dubai, Europe)     |
-   |   Storage jaisa)           |     |  1080p -> 4K                  |     +-----------------------------+
-   +----------------------------+     +-------------------------------+
-
-   DB: view / like ki likhai = Cassandra jaisa · user + video jaankari = Postgres jaisa (SQL)
 ```
 
 ```

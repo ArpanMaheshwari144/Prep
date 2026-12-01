@@ -15,15 +15,24 @@ second me Whitefield namumkin" = kadam 4. Neeche sirf naya.
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-Phone  -->  khula taar (WebSocket / UDP)  -->  LB  -->  India ka game server (ek match, 100 log)
-                                                   |
-             match me jodna:                       |   India wala India server pe, squad fill
-             khel ke beech:                        |   sirf aas-paas ki khabar
-                                                   |   apni chaal phone pe turant, faisla server ka
-                                                   |   goli + chaal server jaanche (rewind karke)
-             match khatam:                         |   parchi (game server / Redis) -> line (Kafka) -> Cassandra
-                                                   v
-             user ki profile:  Postgres (seedha SQL)
+   +--------------------------+   WebSocket     +------+     +------------------------------+
+   |  Client (phone)          | <=============> |  LB  | --> |  PUBG server (kaafi saare)   |
+   |  guddi chala, gaadi      |   dono taraf    +------+     |  decide kare kisne kya kiya  |
+   |  chalayi, goli maari     |   khula taar                 +------------------------------+
+   +--------------------------+                                  |            |            |
+                                                                 v            v            v
+                                                      +-------------+ +-------------+ +----------+
+                                                      |  Cassandra  | |  Postgres   | |  Redis   |
+                                                      |  har goli,  | |  user ki    | |  kuch    |
+                                                      |  har kadam  | |  profile    | |  rakhna  |
+                                                      +-------------+ +-------------+ +----------+
+
+   CDN nahi liya (design me koi aapatti nahi)
+
+Ek nazar ke purane dhaanche se: Phone --> khula taar (WebSocket / UDP) --> LB --> India ka game server (ek match, 100 log)
+   · match me jodna: India wala India server pe, squad fill · khel ke beech: sirf aas-paas ki khabar; apni chaal phone pe
+   turant, faisla server ka; goli + chaal server jaanche (rewind karke) · match khatam: parchi (game server / Redis) -> line (Kafka)
+   -> Cassandra · user ki profile: Postgres (seedha SQL)
 
  1   America ka ladka Mumbai match me, ping 300    ->  America wala America server pe; akela 3 wale squad me (region matchmaking, squad fill)
  2   100 logon ko 99-99 ki khabar, phone garam     ->  khula taar + sirf aas-paas walon ko (WebSocket / UDP, area of interest)

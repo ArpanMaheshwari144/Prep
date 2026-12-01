@@ -11,11 +11,24 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-Ravi ka TV  -->  AWS (login, list, pasand wali list, kaunsa dabba = steering)   video bytes AWS se nahi
-                       |                                                        |
-              watch position: pehle cache, DB kabhi-kabhi                 ISP ke andar Netflix ke dabbe (Open Connect)
-              pasand wali list: raat ka batch + abhi ki parchi            raat ko pehle se bhare, garam paas, thanda bade dabbe se
-                                                                          dabba band = TV agla dabba; player buffer
+   +--------------+     +------+     +-----------------+     +---------------+     +---------+
+   |  User (app)  | --> |  LB  | --> |  App server     | --> |  Local cache  | --> |  Redis  |
+   +--------------+     +------+     |  (bahut saare)  |     +---------------+     +---------+
+          |                          +-----------------+                                |
+          |                                                                             v
+          |  video                                                          +------------------------+
+          |                                                                 |  DB: Postgres          |
+          v                                                                 |  user, recommendation, |
+   +------------------------------+       +--------------------------+      |  roz kya dekhta        |
+   |  CDN (Netflix ke apne,       | <---- |  S3 jaisa: video yahan   |      |  (ya Neo4j)            |
+   |  Open Connect, paas ke       |       |  (DB me video nahi)      |      +------------------------+
+   |  server pe video)            |       +--------------------------+
+   +------------------------------+
+
+ Ek nazar ke purane dhaanche se: Ravi ka TV --> AWS (login, list, pasand wali list, kaunsa dabba = steering) · video bytes
+   AWS se nahi: ISP ke andar Netflix ke dabbe (Open Connect), raat ko pehle se bhare, garam paas, thanda bade dabbe se,
+   dabba band = TV agla dabba; player buffer · watch position: pehle cache, DB kabhi-kabhi
+   · pasand wali list: raat ka batch + abhi ki parchi
 
  1   har tukda samundar paar se                  ->  file apne shehar me (Open Connect, ISP ke andar)
  2   12:29 tak dabba khaali                      ->  pehle se bhar do, video badalta nahi (proactive fill)
@@ -48,7 +61,8 @@ NFR     1  play dabate hi video jaldi shuru ho; net ke hisaab se quality ghate-b
         2  purane TV pe bhi chale                                           -> kadam 7, P3
         3  pasand wali list jaldi khule (thodi purani chalegi)              -> kadam 6, 6b
         4  data pahunchane ka kharcha kam                                   -> kadam 1, 3
-Numbers India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabko video nahi bhej sakte
+Numbers poori duniya me 1 billion user, 10-20 million roz (DAU) (round me Arpan)
+        · scene: India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabko video nahi bhej sakte
         · har film kai size me -> poora maal kisi ek dabbe me nahi samaata
 ```
 
@@ -60,11 +74,9 @@ Numbers India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabk
 
 *Technical me:* NFR = jaldi shuru (low start-up time) + adaptive bitrate (ABR), buffering zero ka vaada nahi.
 
-**Isi pe ek aur raasta (round me: scope, numbers, DB) (Arpan):**
+**Isi pe ek aur raasta (round me: scope, DB; numbers upar code block me) (Arpan):**
 ```
 Pehle scope saaf karo: recommendation chahiye ya nahi, kitna chahiye.
-
-Numbers  poori duniya me 1 billion user, 10-20 million roz (DAU).
 
 DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shayad mushkil, par kisi use case ke
          liye wo bhi kar le; mere hisaab se Postgres theek, kyunki writes bahut nahi: Netflix pe
@@ -76,7 +88,7 @@ DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shay
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 **Isi pe ek aur raasta (round me: dhaancha) (Arpan):**
 ```
@@ -87,23 +99,7 @@ Dhaancha user app pe aaya, bahut saare server, beech me LB; LB ke baad local cac
          ke server pe video taaki kam se kam time me dikhe.
 ```
 
-```
-   +--------------+     +------+     +-----------------+     +---------------+     +---------+
-   |  User (app)  | --> |  LB  | --> |  App server     | --> |  Local cache  | --> |  Redis  |
-   +--------------+     +------+     |  (bahut saare)  |     +---------------+     +---------+
-          |                          +-----------------+                                |
-          |                                                                             v
-          |  video                                                          +------------------------+
-          |                                                                 |  DB: Postgres          |
-          v                                                                 |  user, recommendation, |
-   +------------------------------+       +--------------------------+      |  roz kya dekhta        |
-   |  CDN (Netflix ke apne,       | <---- |  S3 jaisa: video yahan   |      |  (ya Neo4j)            |
-   |  Open Connect, paas ke       |       |  (DB me video nahi)      |      +------------------------+
-   |  server pe video)            |       +--------------------------+
-   +------------------------------+
-```
-
-*Technical me:* NFR 1 = adaptive bitrate (ABR), buffering zero ka vaada nahi · dhaancha = app ka raasta LB -> app servers -> local cache -> Redis; video ka raasta alag: TV seedha CDN (Open Connect dabba) se, uske peeche S3 · Postgres (RDS) = user, list, dekhne ka itihaas (dekhne ki likhai bahut ho to kadam 5c: pehle cache, DB me batch) · Neo4j = graph DB (kaun kis jaisa dekhta).
+*Technical me:* dhaancha = app ka raasta LB -> app servers -> local cache -> Redis; video ka raasta alag: TV seedha CDN (Open Connect dabba) se, uske peeche S3 · Postgres (RDS) = user, list, dekhne ka itihaas (dekhne ki likhai bahut ho to kadam 5c: pehle cache, DB me batch) · Neo4j = graph DB (kaun kis jaisa dekhta).
 
 **API (round me):**
 

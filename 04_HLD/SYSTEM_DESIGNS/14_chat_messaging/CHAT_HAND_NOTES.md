@@ -11,10 +11,22 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-Arpan  --WebSocket-->  chat server S1  -->  DB (message store, pehle likho)  -->  outbox + chhotu
-                           |                                                       |
-          Ravi kis server pe? (session map, Redis)        Redis pub/sub -> Ravi ka server S7 --WebSocket--> Ravi
-          number server lagaye (seq / Snowflake), phone us kram me lagaye · photo / video S3 link · online = heartbeat
+   +-------------+      +----+      +------------------------+      +------------------------+
+   |    User     | ---> | LB | ---> |  Chat server           | ---> |  DB: Cassandra         |
+   | (phone me   |      +----+      |  (5-6 lagaye, replica, |      |  (replica, shard, ring |
+   | local cache)|                  |   local cache)         |      |   khud sambhalta)      |
+   +-------------+                  +------------------------+      +------------------------+
+                                        |              ^
+                                        v              |
+                              +------------------------------+          +-------+
+                              |  Redis pub/sub + map         |          |  CDN  |
+                              |  (Ravi kis server pe, TTL,   |          +-------+
+                              |   replica)                   |
+                              +------------------------------+
+
+ Ek nazar ke purane dhaanche se: Arpan --WebSocket--> chat server S1 --> DB (message store, pehle likho) --> outbox + chhotu
+   --> Redis pub/sub -> Ravi ka server S7 --WebSocket--> Ravi · Ravi kis server pe? (session map, Redis)
+   · number server lagaye (seq / Snowflake), phone us kram me lagaye · photo / video S3 link · online = heartbeat
 
  1   phone har second "kuch aaya?"               ->  WebSocket
  2   Ravi ka phone band, 2 ghante                ->  apne paas rakho (message store)
@@ -42,21 +54,26 @@ Arpan  --WebSocket-->  chat server S1  -->  DB (message store, pehle likho)  -->
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1-to-1 chat + group (500 tak) · Ravi offline ho to baad me mile · tick (pahuncha / padha) + unread
-        · photo / video (pehle scope pe baat; bhejna badi baat nahi: S3 + CDN) · online / last seen
-        · scope se bahar: end-to-end encryption, call
-        · history kab tak rakhni hai (1 saal / hamesha), pehle poochho; jawab se DB ka size aur purana maal kahan, ye tay
-                                                                             -> kadam 2
-NFR     message turant (1 sec se kam) · kabhi na khoye · ek chat me kram na bigde
-        · do baar na dikhe (server / app ke retry wala dohra; user khud do baar bheje to dono jaayein)
+FR      1  1-to-1 chat + group (500 tak)                                    -> kadam 1, 3, 4, 5, 12c
+        2  Ravi offline ho to baad me mile                                  -> kadam 2, 7b
+        3  tick (pahuncha / padha) + unread                                 -> kadam 8, 9
+        4  photo / video (pehle scope pe baat; bhejna badi baat nahi: S3 + CDN)  -> kadam 10
+        5  online / last seen                                               -> kadam 11, 11b
+        scope se bahar: end-to-end encryption, call
+        history kab tak rakhni hai (1 saal / hamesha), pehle poochho; jawab se DB ka size aur purana maal kahan, ye tay
+                                                                            -> kadam 2
+
+NFR     1  message turant (1 sec se kam)                                    -> kadam 1, 3, 4
+        2  kabhi na khoye                                                   -> kadam 2, 5b
+        3  ek chat me kram na bigde                                         -> kadam 5e, 7, 7b, 12, 12b
+        4  do baar na dikhe (server / app ke retry wala dohra; user khud do baar bheje to dono jaayein)
+                                                                            -> kadam 5c, 5d, 6, 6b
 Numbers 50 crore user, ~10 crore DAU (ek waqt ~10 crore online) = 10 crore khule taar -> ~100 chat server
         roz ~400 crore message = ~46,000 likhai / sec, ek message ~300 byte -> roz ~1.2 TB
 DB      likhai bahut -> Cassandra (shard, replica, ring khud sambhalta)
 ```
 
-**FR / NFR -> kadam:** 1-to-1 + group = 1, 3, 4, 5, 12c · offline ho to baad me
-mile = 2, 7b · tick + unread = 8, 9 · photo / video = 10 · online / last seen = 11, 11b · NFR turant = 1, 3, 4 · kabhi na khoye =
-2, 5b · kram na bigde = 5e, 7, 7b, 12, 12b · do baar na dikhe = 5c, 5d, 6, 6b.
+**FR / NFR -> kadam:** har line ke aage uska kadam.
 
 **▸ Arpan ne round me aise bola**
 
@@ -66,22 +83,7 @@ Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar l
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
-
-```
-   +-------------+      +----+      +------------------------+      +------------------------+
-   |    User     | ---> | LB | ---> |  Chat server           | ---> |  DB: Cassandra         |
-   | (phone me   |      +----+      |  (5-6 lagaye, replica, |      |  (replica, shard, ring |
-   | local cache)|                  |   local cache)         |      |   khud sambhalta)      |
-   +-------------+                  +------------------------+      +------------------------+
-                                        |              ^
-                                        v              |
-                              +------------------------------+          +-------+
-                              |  Redis pub/sub + map         |          |  CDN  |
-                              |  (Ravi kis server pe, TTL,   |          +-------+
-                              |   replica)                   |
-                              +------------------------------+
-```
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 User, LB, kai chat server, Redis pub/sub, peeche DB Cassandra; DB ki replica, Redis ki replica. CDN bhi rakh lo. Local cache: user ka bhi, server ka bhi.
 

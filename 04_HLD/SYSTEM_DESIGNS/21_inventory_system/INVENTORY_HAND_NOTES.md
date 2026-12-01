@@ -13,10 +13,24 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-order / Pay  -->  server  -->  DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti 5 dabbon me baanti
-                                  |
-           dekhne wale 1 crore = cache (Redis) se, asli jaanch Pay pe · har badlaav ledger me, raat ka chhotu milaye
-           return darwaze pe jaanch · 5 se kam to alert · pehle apna shehar, phir main warehouse
+   +---------------+       +---------------------+       +-------------------------------+
+   |  User (app)   | ----> |  App server         | ----> |  DB: AWS RDS (Postgres jaisa) |
+   |  India        |       |  (bahut saare)      |       |  asli ginti                   |
+   +---------------+       +---------------------+       |  dekhna + ghatana ek atomic   |
+                              |                           |  transaction me               |
+                              | sirf daam / ginti         +-------------------------------+
+                              | dekhne wale                   |                    |
+                              v                               v                    v
+                   +------------------------+        +----------------+    +-------------+
+                   | Redis = bahar ka dabba |        |  DB replica    |    |  Delivery   |
+                   | (local cache bhi)      |        +----------------+    +-------------+
+                   +------------------------+
+
+   30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
+
+Ek nazar ke purane dhaanche se: order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti
+   5 dabbon me baanti · dekhne wale 1 crore = cache (Redis) se, asli jaanch Pay pe · har badlaav ledger me, raat ka
+   chhotu milaye · return darwaze pe jaanch · 5 se kam to alert · pehle apna shehar, phir main warehouse
 
  1   do log ek pal me aakhri iPhone              ->  "ek kam karo sirf tab jab 1 ho" (atomic conditional update)
  1b  Buy dabaya, pay hua nahi                    ->  cart me hai, kharida nahi; ginti pay pe
@@ -36,18 +50,19 @@ order / Pay  -->  server  -->  DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      maal aaya to ginti badhao · order pe ghatao (jitna sach me hai) · cancel / wapsi pe badhao
-        (wapsi me condition dekh ke) · kabhi bhi "kitne, kahan" · out of stock dikhao · kam ho to alert
-NFR     ginti me galti nahi (pakka na ho to "abhi nahi", galat "haan" nahi) · dekhne me thoda purana chalega
-        (kitna purana, 1-2 second ya turant, discuss), ghatana ekdum sahi · har badlaav ka hisaab
-        · return policy (return ka kya hisaab)
+FR      maal aaya to ginti badhao                                           -> kadam 3
+        order pe ghatao (jitna sach me hai)                                 -> kadam 1, 1b, 2, 2b
+        cancel / wapsi pe badhao (wapsi me condition dekh ke)               -> kadam 2c, 6
+        kabhi bhi "kitne, kahan"                                            -> kadam 4, 5
+        out of stock dikhao                                                 -> kadam 2b
+        kam ho to alert                                                     -> kadam 7
+NFR     ginti me galti nahi (pakka na ho to "abhi nahi", galat "haan" nahi) -> kadam 1, 1c, 2, 3
+        dekhne me thoda purana chalega (kitna purana, 1-2 second ya turant, discuss), ghatana ekdum sahi  -> kadam 5
+        har badlaav ka hisaab                                               -> kadam 3
+        return policy (return ka kya hisaab)                                -> kadam 6
 Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 order
         · sale ke din ek iPhone pe second me hazaaron "Pay", sab ek hi row pe
 ```
-
-**FR / NFR -> kadam:** maal aaya to badhao = 3 · order pe ghatao = 1, 1b, 2, 2b ·
-cancel / wapsi pe badhao = 2c, 6 · "kitne, kahan" = 4, 5 · out of stock dikhao = 2b · kam ho to alert = 7 · NFR ginti me galti nahi = 1, 1c, 2, 3 ·
-dekhne me thoda purana, ghatana sahi = 5 · har badlaav ka hisaab = 3 · return policy = 6.
 
 **▸ Arpan ne round me aise bola**
 
@@ -55,24 +70,7 @@ CAP wala kuch nahi lagana: inventory ka ek hi hub hai, apne paas nahi to peeche 
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
-
-```
-   +---------------+       +---------------------+       +-------------------------------+
-   |  User (app)   | ----> |  App server         | ----> |  DB: AWS RDS (Postgres jaisa) |
-   |  India        |       |  (bahut saare)      |       |  asli ginti                   |
-   +---------------+       +---------------------+       |  dekhna + ghatana ek atomic   |
-                              |                           |  transaction me               |
-                              | sirf daam / ginti         +-------------------------------+
-                              | dekhne wale                   |                    |
-                              v                               v                    v
-                   +------------------------+        +----------------+    +-------------+
-                   | Redis = bahar ka dabba |        |  DB replica    |    |  Delivery   |
-                   | (local cache bhi)      |        +----------------+    +-------------+
-                   +------------------------+
-
-   30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
-```
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 User app me aaya, app server, DB. iPhone book kiya: dekhenge stock me hai ya nahi, hai to book, phir delivery. Server bahut saare, DB ki replica. Baat India ki; Amazon me bhi USA ki listing India me nahi dikhti, bahar wale chahiye to thoda alag system aur CDN, yahan CDN ka matlab nahi baithta, AWS pe hosted hai. DB = AWS RDS, Postgres jaisa, jo atomic transaction me kaam kare. Numbers: ~30-40 lakh DAU, matlab 30-40 lakh baar DB pe jaayenge. Koi garam cheez, jaise iPhone launch hua: log bas daam dekhne aate (1.5 lakh ka hai) aur chale jaate, ek dukaan pe bheed badh gayi. To bahar ek dabba rakh do, ya iPhone ko alag dabbe me nikaal do, jisse dukaan me bheed na badhe; wo dabba = Redis, beech me kahin rakh lenge (local cache bhi), taaki DB baar-baar ye sab na dekhe. Ravi ne iPhone book kiya to dekhna aur ghatana ek atomic transaction me: ek ne dekha, atomic hua, khatam, zero, sabko (cart me bhi) out of stock dikha; aisa nahi ki ek iPhone do ko chala jaaye. Cart me daalne se ginti kam nahi hoti: 10 iPhone pade, kisi ne cart me daale, wo abhi bhi inventory me hi hain. Return me toota-foota phone aaya to reject, theek hai to 9 se 10.
 

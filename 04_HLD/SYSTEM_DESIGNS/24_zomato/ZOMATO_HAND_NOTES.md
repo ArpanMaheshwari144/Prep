@@ -11,12 +11,23 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restaurant list, TTL)
-                                         |          ^  menu / khula-band badle to DB se update
-                                         v          |
-                                   AWS RDS Postgres (2 replica)  <-- ek counter: Burger Singh ke aaj ke burger
-                                         |
-                    order: counter pe ginti ghatao (stock ho to) --> order placed --> Burger Singh ka app --> driver (5 km)
+   +-----------------+     +------+     +--------------------+     +---------------+     +---------+
+   | User (Arpan)    | --> |  LB  | --> | App server (2-3)   | --> | Local cache   | --> |  Redis  |
+   | Whitefield,     |     +------+     | har shehar ka alag |     +---------------+     | menu,   |
+   | address bhara   |                  +--------------------+                           | TTL     |
+   +-----------------+                           |                                       +---------+
+                                                 v                                            ^
+                                   +----------------------------+                             |
+                                   | DB: AWS RDS Postgres       | -- menu / stock badla: event (parchi phaad)
+                                   | menu, ginti (stock),       |
+                                   | order  + replica           |
+                                   +----------------------------+
+
+   Auto-accept: restaurant ka POS (UrbanPiper jaisa) Zomato se juda; andar ka hissa design se bahar
+
+Ek nazar ke purane dhaanche se: Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restaurant list, TTL);
+   menu / khula-band badle to DB se update · AWS RDS Postgres (2 replica) <-- ek counter: Burger Singh ke aaj ke burger
+   · order: counter pe ginti ghatao (stock ho to) --> order placed --> Burger Singh ka app --> driver (5 km)
 
  0   menu baar-baar DB se                         ->  menu Redis me, menu badle to job DB se cache update kare (cache + write pe update)
  1   15 km ke restaurant kaise                    ->  lat / long se gola, area ki ek list cache me, TTL, band = "closed" nishaan (area list cache)
@@ -55,23 +66,7 @@ NFR     1  door se aaya khana thoda thanda ho sakta, garam ka jhootha vaada nahi
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
-
-```
-   +-----------------+     +------+     +--------------------+     +---------------+     +---------+
-   | User (Arpan)    | --> |  LB  | --> | App server (2-3)   | --> | Local cache   | --> |  Redis  |
-   | Whitefield,     |     +------+     | har shehar ka alag |     +---------------+     | menu,   |
-   | address bhara   |                  +--------------------+                           | TTL     |
-   +-----------------+                           |                                       +---------+
-                                                 v                                            ^
-                                   +----------------------------+                             |
-                                   | DB: AWS RDS Postgres       | -- menu / stock badla: event (parchi phaad)
-                                   | menu, ginti (stock),       |
-                                   | order  + replica           |
-                                   +----------------------------+
-
-   Auto-accept: restaurant ka POS (UrbanPiper jaisa) Zomato se juda; andar ka hissa design se bahar
-```
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 Address hamesha bhara hota (use my location), design pe asar nahi. 2-3 server, LB, replica; har shehar ka alag, 10-20 lakh order bhi AWS RDS sambhal leta. 15 km ka gola geohash / hexagon se. Feed ke liye fan-out (Twitter jaisa) bhi soch sakte, par restaurant itne nahi, isliye Redis. Menu Redis me TTL (3-4 min), chhotu dobara laaye; menu badle to DB se event, Redis update. Aakhri burger: atomic transaction, check aur ghatao ek saath. Auto-accept POS integration se hota hai, wo Zomato aur vendor ke andar ka, design me nahi.
 

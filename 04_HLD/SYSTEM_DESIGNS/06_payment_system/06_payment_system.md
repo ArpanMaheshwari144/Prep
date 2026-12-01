@@ -22,11 +22,24 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-Arpan  -->  app server  -->  parchi INITIATED (pehle apne register me)  -->  PSP-1 (band / chup to PSP-2)  -->  HDFC
-                                    |                                           |
-                                    |  pakka jawab: PSP webhook + status job jo poochhta rahe
-                                    v
-                          wallet DB (tukdon me, shard) · ledger me hold · saga se ulta karo, 2PC nahi
+   +------------------+     +-----------------------------+     +-------------------------------+
+   | User (Arpan)     | --> | App server (kai)            | --> | DB: SQL                       |
+   | Pay dabaya       |     | idempotency key: request    |     | payment: INITIATED / PENDING /|
+   +------------------+     | pehle aa chuki to dobara    |     |   SUCCESS / FAILED + time     |
+                            | nahi                        |     | outbox: "PSP ko bhejna hai"   |
+                            +-----------------------------+     |   (dono ek transaction me)    |
+                                                                | ledger (audit)                |
+                                                                +-------------------------------+
+                                                                        |
+                                           chhotu outbox padh ke bhejta v
+   +-------------------------------+     +---------------------------------------------+
+   | Redis: balance                | <-- | PSP (Razorpay)                              |
+   | badla to pehle invalidate,    |     | webhook bheje, ya chhotu status poochhe     |
+   | phir DB se dobara bharo       |     | 3-4 baar chup = dead mark, agla PSP-2 pe    |
+   +-------------------------------+     +---------------------------------------------+
+   do bank = saga (kuch fail to peeche-peeche sab ulta)
+   Ek nazar ke purane dhaanche se: parchi INITIATED pehle apne register me · PSP-1 (band / chup to PSP-2) --> HDFC ·
+   pakka jawab: PSP webhook + status job jo poochhta rahe · wallet DB (tukdon me, shard) · ledger me hold · saga se ulta karo, 2PC nahi
 
  1   HDFC hamari sunta hi nahi                  ->  beech ka bada, uski API (PSP)
  2   PSP 30 sec chup, FAILED ya SUCCESS?        ->  apne paas parchi, INITIATED (payment status)
@@ -73,32 +86,11 @@ Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~
         -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 10)
 ```
 
-**Round (FR se ant tak, Arpan ne khud bola):**
+**Round (FR se ant tak, Arpan ne khud bola; dhaancha upar Ek nazar me):**
 
 **Scope (Arpan):** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte. Credit card scope se bahar. PSP se hamara lena-dena nahi, wo bank aur NPCI ke saath apna dekhta.
 
 **Numbers (Arpan):** 1 crore user, 50 lakh DAU. Likhai karodon me nahi.
-
-**Dhaancha (tasveer):**
-
-```
-   +------------------+     +-----------------------------+     +-------------------------------+
-   | User (Arpan)     | --> | App server (kai)            | --> | DB: SQL                       |
-   | Pay dabaya       |     | idempotency key: request    |     | payment: INITIATED / PENDING /|
-   +------------------+     | pehle aa chuki to dobara    |     |   SUCCESS / FAILED + time     |
-                            | nahi                        |     | outbox: "PSP ko bhejna hai"   |
-                            +-----------------------------+     |   (dono ek transaction me)    |
-                                                                | ledger (audit)                |
-                                                                +-------------------------------+
-                                                                        |
-                                           chhotu outbox padh ke bhejta v
-   +-------------------------------+     +---------------------------------------------+
-   | Redis: balance                | <-- | PSP (Razorpay)                              |
-   | badla to pehle invalidate,    |     | webhook bheje, ya chhotu status poochhe     |
-   | phir DB se dobara bharo       |     | 3-4 baar chup = dead mark, agla PSP-2 pe    |
-   +-------------------------------+     +---------------------------------------------+
-   do bank = saga (kuch fail to peeche-peeche sab ulta)
-```
 
 **Round me Arpan:** Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
 

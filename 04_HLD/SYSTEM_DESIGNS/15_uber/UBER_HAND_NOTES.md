@@ -11,11 +11,21 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-Raju (phone har 4 sec)  -->  Location Service  -->  Redis (abhi ki jagah, geohash dabbe) + Kafka -> raasta batch me Cassandra
-                                                          |
-Arpan "Book"  -->  matching: apna + aas-paas ke dabbe, sadak ki doori (ETA), 15-20 sec ki booking saath (batch)
-                    driver pe parchi (hold, 15 sec umar, ghadi server ki) · bheed me line + surge
-                    Raju live dikhe: WebSocket + pub/sub · trip khatam: kiraya jo dikhaya, poora kaato
+   +-------------------------+   book    +----------------------+       +-------------+
+   |  Arpan (Uber app)       | --------> |  App server          | ----> |  DB         |
+   |  Whitefield ke aas-paas | <-------- |  (bahut saare)       |       +-------------+
+   |  ke saare driver dikhe  |   ride    |  andar process kiya  |              |
+   +-------------------------+   mili    +----------------------+              v
+                                                                       +-------------+
+                                                                       | DB replica  |
+                                                                       +-------------+
+
+   CDN / S3 nahi (koi lena-dena nahi) · Redis kahan lagega, aage dekhenge
+
+Ek nazar ke purane dhaanche se: Raju (phone har 4 sec) --> Location Service --> Redis (abhi ki jagah, geohash dabbe)
+   + Kafka -> raasta batch me Cassandra · Arpan "Book" --> matching: apna + aas-paas ke dabbe, sadak ki doori (ETA),
+   15-20 sec ki booking saath (batch) · driver pe parchi (hold, 15 sec umar, ghadi server ki) · bheed me line + surge
+   · Raju live dikhe: WebSocket + pub/sub · trip khatam: kiraya jo dikhaya, poora kaato
 
  1   server ko pata nahi driver kahan            ->  phone khud bheje (Location Service)
  2   1.25 lakh update / sec, DB ghuta            ->  Cassandra; abhi ki jagah Redis, raasta Kafka (2b)
@@ -47,43 +57,30 @@ Arpan "Book"  -->  matching: apna + aas-paas ke dabbe, sadak ki doori (ETA), 15-
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      driver ki jagah lo · paas ka khaali driver do
-        · Arpan ko Raju live dikhe · kiraya pehle dikhe · trip khatam pe pay
-        · bheed me (concert) kiraya badh sakta hai, aur wo pehle hi dikh jaaye
-        · ek saath kai booking aayein to aisi gaadi do ki sabki milake doori kam · jo der se ruka wo baar-baar peeche na rahe
-        · traffic me sach me bahut der fanse to kiraya badh sakta, laal batti pe nahi (kadam 12 doosri kahani)
+FR      driver ki jagah lo                                                  -> kadam 1, 2, 2b, 8, 14, 16
+        paas ka khaali driver do                                            -> kadam 3, 4, 4b, 6c, 9
+        Arpan ko Raju live dikhe                                            -> kadam 10, 11, 16b-16d
+        kiraya pehle dikhe                                                  -> kadam 12
+        trip khatam pe pay                                                  -> kadam 13
+        bheed me (concert) kiraya badh sakta hai, aur wo pehle hi dikh jaaye  -> kadam 6
+        ek saath kai booking aayein to aisi gaadi do ki sabki milake doori kam  -> kadam 15, 15b
+        jo der se ruka wo baar-baar peeche na rahe                          -> kadam 15c, 15d
+        traffic me sach me bahut der fanse to kiraya badh sakta, laal batti pe nahi (kadam 12 doosri kahani)
         (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
-NFR     driver turant mile (kuch second) · ek driver do jagah kabhi nahi
-        · ride ke beech driver gaya to sambhalo
-        · sawari wali ride ka poora raasta pakka rahe (SOS / shikayat), khaali driver ka zaroori nahi (kadam 2)
-        · gateway chup ho to customer / driver atke nahi (30 sec, phir doosra raasta) (kadam 13)
+NFR     driver turant mile (kuch second)                                    -> kadam 3, 4, 7b
+        ek driver do jagah kabhi nahi                                       -> kadam 5, 7
+        ride ke beech driver gaya to sambhalo                               -> kadam 14, 16d
+        sawari wali ride ka poora raasta pakka rahe (SOS / shikayat), khaali driver ka zaroori nahi (kadam 2)
+        gateway chup ho to customer / driver atke nahi (30 sec, phir doosra raasta) (kadam 13)
 Numbers 5 lakh driver, har 4 sec jagah -> ~1.25 lakh likhai / sec · booking shaam ko hazaaron / sec
         -> likhai bahut zyada (jagah), booking pe paas wale jaldi chhaantne hain
         ~50 million user · peak (concert) 50-60 hazaar ek saath, normal din me bheed badi baat nahi
         ("driver tez aaye" na FR na NFR: traffic hamare haath me nahi)
 ```
 
-**FR / NFR -> kadam:** driver ki jagah = 1, 2, 2b, 8, 14, 16 · paas ka khaali driver =
-3, 4, 4b, 6c, 9 · Raju live = 10, 11, 16b-16d · kiraya pehle = 12 · trip khatam pe pay = 13 ·
-bheed me kiraya = 6 · sabki milake doori kam = 15, 15b · der se ruka peeche na rahe = 15c, 15d · NFR turant mile = 3, 4, 7b ·
-ek driver do jagah nahi = 5, 7 · ride ke beech driver gaya = 14, 16d.
-
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
-
-```
-   +-------------------------+   book    +----------------------+       +-------------+
-   |  Arpan (Uber app)       | --------> |  App server          | ----> |  DB         |
-   |  Whitefield ke aas-paas | <-------- |  (bahut saare)       |       +-------------+
-   |  ke saare driver dikhe  |   ride    |  andar process kiya  |              |
-   +-------------------------+   mili    +----------------------+              v
-                                                                       +-------------+
-                                                                       | DB replica  |
-                                                                       +-------------+
-
-   CDN / S3 nahi (koi lena-dena nahi) · Redis kahan lagega, aage dekhenge
-```
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 **Dhaancha (round, copy pe):** Arpan ne Uber khola, use Whitefield ke aas-paas ke saare driver dikhne chahiye. Book dabaya to request server pe gayi, server ne andar process kiya, DB me likha, wapas aayi, Arpan ko ride mil gayi. Uber ke paas ek nahi, bahut saare server; DB ki replica. CDN aur S3 ki zaroorat nahi, inka yahan koi lena-dena nahi. Redis kahan lagega, wo aage dekhenge.
 

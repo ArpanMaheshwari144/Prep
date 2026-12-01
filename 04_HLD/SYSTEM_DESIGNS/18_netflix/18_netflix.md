@@ -11,11 +11,24 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-Ravi ka TV  -->  AWS (login, list, pasand wali list, kaunsa dabba = steering)   video bytes AWS se nahi
-                       |                                                        |
-              watch position: pehle cache, DB kabhi-kabhi                 ISP ke andar Netflix ke dabbe (Open Connect)
-              pasand wali list: raat ka batch + abhi ki parchi            raat ko pehle se bhare, garam paas, thanda bade dabbe se
-                                                                          dabba band = TV agla dabba; player buffer
+   +--------------+     +------+     +-----------------+     +---------------+     +---------+
+   |  User (app)  | --> |  LB  | --> |  App server     | --> |  Local cache  | --> |  Redis  |
+   +--------------+     +------+     |  (bahut saare)  |     +---------------+     +---------+
+          |                          +-----------------+                                |
+          |                                                                             v
+          |  video                                                          +------------------------+
+          |                                                                 |  DB: Postgres          |
+          v                                                                 |  user, recommendation, |
+   +------------------------------+       +--------------------------+      |  roz kya dekhta        |
+   |  CDN (Netflix ke apne,       | <---- |  S3 jaisa: video yahan   |      |  (ya Neo4j)            |
+   |  Open Connect, paas ke       |       |  (DB me video nahi)      |      +------------------------+
+   |  server pe video)            |       +--------------------------+
+   +------------------------------+
+
+ Ek nazar ke purane dhaanche se: Ravi ka TV --> AWS (login, list, pasand wali list, kaunsa dabba = steering) · video bytes
+   AWS se nahi: ISP ke andar Netflix ke dabbe (Open Connect), raat ko pehle se bhare, garam paas, thanda bade dabbe se,
+   dabba band = TV agla dabba; player buffer · watch position: pehle cache, DB kabhi-kabhi
+   · pasand wali list: raat ka batch + abhi ki parchi
 
  1   har tukda samundar paar se                  ->  file apne shehar me (Open Connect, ISP ke andar)
  2   12:29 tak dabba khaali                      ->  pehle se bhar do, video badalta nahi (proactive fill)
@@ -36,11 +49,9 @@ Ravi ka TV  -->  AWS (login, list, pasand wali list, kaunsa dabba = steering)   
 Arpan: "Buffering nahi" NFR galat hai. User ka net bahut mandda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi. FR / NFR ki bhasha wahi jo neeche design me likhi, alag shabd ("tere liye" jaisa) nahi.
 Technical me: NFR = jaldi shuru (low start-up time) + adaptive bitrate (ABR), buffering zero ka vaada nahi.
 
-**Isi pe ek aur raasta (round me: numbers, dhaancha):**
+**Isi pe ek aur raasta (round me: dhaancha; numbers neeche code block me):**
 ```
 Pehle scope saaf karo: recommendation chahiye ya nahi, kitna chahiye.
-
-Numbers  poori duniya me 1 billion user, 10-20 million roz (DAU).
 
 Dhaancha user app pe aaya, bahut saare server, beech me LB; LB ke baad local cache, phir Redis, phir CDN, CDN ke
          peeche S3.
@@ -82,7 +93,8 @@ NFR     1  play dabate hi video jaldi shuru ho; net ke hisaab se quality ghate-b
         2  purane TV pe bhi chale                                           -> kadam 7, P3
         3  pasand wali list jaldi khule (thodi purani chalegi)              -> kadam 6, 6b
         4  data pahunchane ka kharcha kam                                   -> kadam 1, 3
-Numbers India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabko video nahi bhej sakte
+Numbers poori duniya me 1 billion user, 10-20 million roz (DAU) (round me Arpan)
+        · scene: India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabko video nahi bhej sakte
         · har film kai size me -> poora maal kisi ek dabbe me nahi samaata
 ```
 

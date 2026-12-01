@@ -11,11 +11,22 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-Ravi  -->  server  -->  Elasticsearch (search ki copy: aas-paas + text + sort)  -->  pehle 10
-                              ^
-                              |  badlaav aate hi change event  (+ raat ki job, jo chhoota wo bhi)
-                              |
-                          Postgres (asli sach: naam, menu, khula / band)
+   +-----------------+     +------+     +---------------------+
+   |  User (Ravi)    | --> |  LB  | --> |  Yelp server (3-4)  |
+   |  lat / long     |     +------+     +---------------------+
+   +-----------------+                     |               |
+                                           v               v
+                              +-------------------+   +------------------------+
+                              |  Elasticsearch    |<--|  DB: AWS RDS Postgres  |
+                              |  search + aas-paas|   |  dukaan, menu, time,   |
+                              +-------------------+   |  rating (writes kam)   |
+                                       ^  event       +------------------------+
+                                       +-- badlaav aate hi
+
+   CDN nahi: app sirf US me, worldwide nahi
+
+Ek nazar ke purane dhaanche se: Elasticsearch = search ki copy (aas-paas + text + sort) --> pehle 10 · badlaav aate hi
+   change event (+ raat ki job, jo chhoota wo bhi) · Postgres = asli sach (naam, menu, khula / band)
 
  1   "burger" pe 8 sec, "burgr" pe zero          ->  aas-paas ke restaurant (geohash, Uber jaisa) + Elasticsearch, kuch bhi likho sahi option (geo filter, fuzzy)
  2   Burger Singh band, search me abhi bhi       ->  Postgres aur ES sync, band dukaan "Closed" dikhe, Zomato jaisa (DB -> search sync)
@@ -50,23 +61,7 @@ Koi bhi kuch dhoondhe to use aas-paas ka search milna chahiye, jaise Zomato kart
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
-
-```
-   +-----------------+     +------+     +---------------------+
-   |  User (Ravi)    | --> |  LB  | --> |  Yelp server (3-4)  |
-   |  lat / long     |     +------+     +---------------------+
-   +-----------------+                     |               |
-                                           v               v
-                              +-------------------+   +------------------------+
-                              |  Elasticsearch    |<--|  DB: AWS RDS Postgres  |
-                              |  search + aas-paas|   |  dukaan, menu, time,   |
-                              +-------------------+   |  rating (writes kam)   |
-                                       ^  event       +------------------------+
-                                       +-- badlaav aate hi
-
-   CDN nahi: app sirf US me, worldwide nahi
-```
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 Yelp aas-paas dhoondhne wala app hai, Zomato jaisa. Writes kam hain, trillion writes nahi; isliye NoSQL ki zaroorat nahi, AWS RDS Postgres. Search ka kaam Elasticsearch karega. Ravi lat / long bhejega, aas-paas ke hexagon dekhenge (Uber jaisa), kam mile to ghera bada karte jayenge, phir rating se sort. Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte. DB me update hua to event Elasticsearch ko.
 

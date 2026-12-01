@@ -15,10 +15,24 @@ ginti apne aap me poora system hai, saare godown ke saath.
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-order / Pay  -->  server  -->  DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti 5 dabbon me baanti
-                                  |
-           dekhne wale 1 crore = cache (Redis) se, asli jaanch Pay pe · har badlaav ledger me, raat ka chhotu milaye
-           return darwaze pe jaanch · 5 se kam to alert · pehle apna shehar, phir main warehouse
+   +---------------+       +---------------------+       +-------------------------------+
+   |  User (app)   | ----> |  App server         | ----> |  DB: AWS RDS (Postgres jaisa) |
+   |  India        |       |  (bahut saare)      |       |  asli ginti                   |
+   +---------------+       +---------------------+       |  dekhna + ghatana ek atomic   |
+                              |                           |  transaction me               |
+                              | sirf daam / ginti         +-------------------------------+
+                              | dekhne wale                   |                    |
+                              v                               v                    v
+                   +------------------------+        +----------------+    +-------------+
+                   | Redis = bahar ka dabba |        |  DB replica    |    |  Delivery   |
+                   | (local cache bhi)      |        +----------------+    +-------------+
+                   +------------------------+
+
+   30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
+
+Ek nazar ke purane dhaanche se: order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti
+   5 dabbon me baanti · dekhne wale 1 crore = cache (Redis) se, asli jaanch Pay pe · har badlaav ledger me, raat ka
+   chhotu milaye · return darwaze pe jaanch · 5 se kam to alert · pehle apna shehar, phir main warehouse
 
  1   do log ek pal me aakhri iPhone              ->  "ek kam karo sirf tab jab 1 ho" (atomic conditional update)
  1b  Buy dabaya, pay hua nahi                    ->  cart me hai, kharida nahi; ginti pay pe
@@ -36,41 +50,25 @@ order / Pay  -->  server  -->  DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      maal aaya to ginti badhao · order pe ghatao (jitna sach me hai) · cancel / wapsi pe badhao
-        (wapsi me condition dekh ke) · kabhi bhi "kitne, kahan" · out of stock dikhao · kam ho to alert
-NFR     ginti me galti nahi (pakka na ho to "abhi nahi", galat "haan" nahi) · dekhne me thoda purana chalega
-        (kitna purana, 1-2 second ya turant, discuss), ghatana ekdum sahi · har badlaav ka hisaab
-        · return policy (return ka kya hisaab)
+FR      maal aaya to ginti badhao                                           -> kadam 3
+        order pe ghatao (jitna sach me hai)                                 -> kadam 1, 1b, 2, 2b
+        cancel / wapsi pe badhao (wapsi me condition dekh ke)               -> kadam 2c, 6
+        kabhi bhi "kitne, kahan"                                            -> kadam 4, 5
+        out of stock dikhao                                                 -> kadam 2b
+        kam ho to alert                                                     -> kadam 7
+NFR     ginti me galti nahi (pakka na ho to "abhi nahi", galat "haan" nahi) -> kadam 1, 1c, 2, 3
+        dekhne me thoda purana chalega (kitna purana, 1-2 second ya turant, discuss), ghatana ekdum sahi  -> kadam 5
+        har badlaav ka hisaab                                               -> kadam 3
+        return policy (return ka kya hisaab)                                -> kadam 6
 Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 order
         · sale ke din ek iPhone pe second me hazaaron "Pay", sab ek hi row pe
 ```
 
-**FR / NFR -> kadam:** maal aaya to badhao = 3 · order pe ghatao = 1, 1b, 2, 2b ·
-cancel / wapsi pe badhao = 2c, 6 · "kitne, kahan" = 4, 5 · out of stock dikhao = 2b · kam ho to alert = 7 · NFR ginti me galti nahi = 1, 1c, 2, 3 ·
-dekhne me thoda purana, ghatana sahi = 5 · har badlaav ka hisaab = 3 · return policy = 6.
-
 **Faisla FR se:** Order ke waqt pakka na ho ki maal hai, to "abhi nahi" bolna
 behtar, galat "haan" bolne se. Par product page pe "sirf 3 bache" thoda purana chalega, asli jaanch Pay pe.
 
-**Round me (dhaancha, copy pe):** CAP ka sawaal nahi: ek hi hub, apne paas nahi to main warehouse se poochho,
+**Round me (Arpan ke shabd; dhaancha upar Ek nazar me, copy pe):** CAP ka sawaal nahi: ek hi hub, apne paas nahi to main warehouse se poochho,
 wahan bhi nahi to out of stock.
-
-```
-   +---------------+       +---------------------+       +-------------------------------+
-   |  User (app)   | ----> |  App server         | ----> |  DB: AWS RDS (Postgres jaisa) |
-   |  India        |       |  (bahut saare)      |       |  asli ginti                   |
-   +---------------+       +---------------------+       |  dekhna + ghatana ek atomic   |
-                              |                           |  transaction me               |
-                              | sirf daam / ginti         +-------------------------------+
-                              | dekhne wale                   |                    |
-                              v                               v                    v
-                   +------------------------+        +----------------+    +-------------+
-                   | Redis = bahar ka dabba |        |  DB replica    |    |  Delivery   |
-                   | (local cache bhi)      |        +----------------+    +-------------+
-                   +------------------------+
-
-   30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
-```
 
 User -> app server (kai) -> DB (AWS RDS, Postgres jaisa, atomic transaction, replica).
 Sirf India, isliye CDN ka matlab nahi (AWS pe hosted). ~30-40 lakh DAU = itni baar DB pe. Launch pe bheed sirf daam dekhne

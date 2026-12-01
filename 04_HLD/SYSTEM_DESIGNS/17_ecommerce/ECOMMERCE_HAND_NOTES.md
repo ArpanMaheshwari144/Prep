@@ -11,12 +11,24 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-Ravi  -->  LB  -->  normal dukaan (aata, daal)          sale ki alag dukaan (ghee 500)
-                         |                                     |
-              DB (order, ek hi kaam me uthana + parchi)   Redis ginti (10 counter, DECR), sale gate: stock jitne hi Pay tak
-                         |                                     |  5 min ghadi, phir wapas line me
-                    PSP: PAYMENT_PENDING + status job + webhook, fail pe cart wahi, kata to refund
-                    paas ka store (location), DB sach, banda Redis aur DB milaye
+   +-----------+     +-------+     +------+     +------------------+     +--------------------+
+   |  User     | --> |  CDN  | --> |  LB  | --> |  Server          | --> |  DB: stock dekha   |
+   |  (app)    |     +-------+     +------+     |  (kai, ek nahi)  |     +--------------------+
+   +-----------+                                +------------------+
+                                                   |            |
+                                                   v            v
+                                     +---------------+   +-------------------+     +------------------+
+                                     | Cart me add   |   | Alag pay service  | --> | PSP (Razorpay)   |
+                                     | (har user ka  |   +-------------------+     | ya COD           |
+                                     |  apna)        |                             +------------------+
+                                     +---------------+
+
+   Har shehar ka alag system (dark store jaisa): Lucknow wale Lucknow se, Delhi wale Delhi se
+
+ Ek nazar ke purane dhaanche se: Ravi --> LB --> normal dukaan (aata, daal) aur sale ki alag dukaan (ghee 500)
+   · normal: DB (order, ek hi kaam me uthana + parchi) · sale: Redis ginti (10 counter, DECR), sale gate: stock jitne hi
+   Pay tak, 5 min ghadi, phir wapas line me · PSP: PAYMENT_PENDING + status job + webhook, fail pe cart wahi, kata to refund
+   · paas ka store (location), DB sach, banda Redis aur DB milaye
 
  -   sale ka maal seemit                         ->  FR me hi cut off: 500 ko hi, baaki out of stock
  1   aakhri ghee, aunty + Ravi ek saath          ->  online ko godown, counter ko shelf (alag stock)
@@ -76,9 +88,7 @@ Scope    Asli dhyaan inventory aur shelf pe.
          hamara area usse kaafi chhota, aur hamara apna physical store bhi hai.
 ```
 
-**Faisla FR se (interview me pehle):** Sale me pehle hi bol do: ghee 500 hai to 500 ko hi milega, baaki ko "out of stock" dikhega. Yahan consistency chahiye: 500 hai to 500 hi bikenge, 400 hai to 400 hi, ek bhi zyada nahi.
-
-Sabko milna zaroori nahi, baaki ko "out of stock".
+**Faisla FR se (interview me pehle):** Sale me pehle hi bol do: ghee 500 hai to 500 ko hi milega, sabko milna zaroori nahi, baaki ko "out of stock" dikhega. Yahan consistency chahiye: 500 hai to 500 hi bikenge, 400 hai to 400 hi, ek bhi zyada nahi.
 
 Ye CAP wali baat nahi hai, kyunki CAP tab aata hai jab 3-4-5 system hon aur beech ka taar toote; yahan stock ki ginti ek hi jagah hai (alag dukaan, jaise Koramangala aur Whitefield, to unka stock bhi alag). FR me hi ye cut off kar do, phir design usi hisaab se.
 
@@ -86,28 +96,12 @@ Ye CAP wali baat nahi hai, kyunki CAP tab aata hai jab 3-4-5 system hon aur beec
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 **Isi pe ek aur raasta (round me dhaancha) (Arpan):**
 ```
 Dhaancha user aaya -> CDN -> LB -> kai server (ek nahi) -> DB me stock dekha -> cart me add -> alag pay service
          -> PSP (Razorpay) ya COD.
-```
-
-```
-   +-----------+     +-------+     +------+     +------------------+     +--------------------+
-   |  User     | --> |  CDN  | --> |  LB  | --> |  Server          | --> |  DB: stock dekha   |
-   |  (app)    |     +-------+     +------+     |  (kai, ek nahi)  |     +--------------------+
-   +-----------+                                +------------------+
-                                                   |            |
-                                                   v            v
-                                     +---------------+   +-------------------+     +------------------+
-                                     | Cart me add   |   | Alag pay service  | --> | PSP (Razorpay)   |
-                                     | (har user ka  |   +-------------------+     | ya COD           |
-                                     |  apna)        |                             +------------------+
-                                     +---------------+
-
-   Har shehar ka alag system (dark store jaisa): Lucknow wale Lucknow se, Delhi wale Delhi se
 ```
 
 *Technical me:* cart user id pe (har user ka alag), dark store = paas ka store, pay = alag service + PSP, COD = payment method.

@@ -12,10 +12,21 @@ Kadam 1-13 = ek transfer sahi kaise ho. Kadam 14-20 = mahine ki statement, yaani
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-Arpan  -->  LB  -->  kai counter (app server)  -->  DB (khaate, row lock)  --sync copy-->  laptop (replica, Multi-AZ)
-                                                       |                                 photocopy (read replica)
-                         ledger (kaato mat, neeche likho) · outbox -> Ravi ko khabar
-                         statement: raat ko pehle se bana ke (batch, checkpoint, snapshot), purana S3 me 10 saal
+   +-----------------+     +------+     +--------------------+     +-------------------------------+
+   | User (Arpan)    | --> |  LB  | --> | App server (3-4)   | --> | Redis                         |
+   | bank ka app     |     +------+     +--------------------+     | balance, TTL 30 sec           |
+   +-----------------+                           |                 | paisa hila: pehle khaali,     |
+                                                 v                 | phir DB, phir naya balance    |
+                                   +----------------------------+  +-------------------------------+
+                                   | DB: Postgres (ACID)        |
+                                   | primary + secondary        |
+                                   | + replica                  |
+                                   | ledger, outbox = tables    |
+                                   +----------------------------+
+   CDN nahi (bank me koi kaam nahi)
+   Ek nazar ke purane dhaanche se: kai counter (app server) --> DB (khaate, row lock) --sync copy--> laptop (replica, Multi-AZ) ·
+   photocopy (read replica) · ledger (kaato mat, neeche likho) · outbox -> Ravi ko khabar · Redis: balance dikhana ·
+   statement: raat ko pehle se bana ke (batch, checkpoint, snapshot), purana S3 me 10 saal
 
  1   500 kate, bijli gayi, Ravi ko nahi mila     ->  500 wapas (rollback)
  2   receipt se pehle line kati, wahi parchi     ->  log dekh ke mana; key jo badle na (idempotency key)
@@ -60,32 +71,14 @@ NFR     1  paisa na gum ho, na bane; do baar na kate, iski poori koshish (ek tra
         2  har paise ka hisaab mile (audit)                                -> kadam 4, 10, 13
         3  balance dekhna tez, aur har baar sahi                          -> kadam 8, 9
         4  consistency availability se pehle: galat na dikhe, thoda dheema chalega
-Numbers 50 lakh account, roz 1 crore transaction = ~120 likhai / sec, padhna isse kahin zyada
+Numbers 80-90 lakh user, 30-40 lakh DAU (Arpan, round): ek hi bank ke liye ye bahut hai, koi dikkat nahi
+        (pehle likha tha: 50 lakh account, roz 1 crore transaction = ~120 likhai / sec, padhna isse kahin zyada)
         -> bheed chhoti, asli dikkat SAHI hona: ek SQL DB kaafi, shard nahi
 ```
 
-**Round (FR se ant tak, Arpan ne khud bola):**
+**Round (FR se ant tak, Arpan ne khud bola; dhaancha upar Ek nazar me):**
 
 **Scope (Arpan):** Pehle scope tay, warna aage dikkat. Ek hi bank, do bank nahi, isliye saga nahi, seedha transaction. 5 saal ki statement scope se bahar, wo DB me pehle se hai, usse lena-dena nahi.
-
-**Numbers (Arpan):** 80-90 lakh user, 30-40 lakh DAU. Ek hi bank ke liye ye bahut hai, koi dikkat nahi.
-
-**Dhaancha (tasveer):**
-
-```
-   +-----------------+     +------+     +--------------------+     +-------------------------------+
-   | User (Arpan)    | --> |  LB  | --> | App server (3-4)   | --> | Redis                         |
-   | bank ka app     |     +------+     +--------------------+     | balance, TTL 30 sec           |
-   +-----------------+                           |                 | paisa hila: pehle khaali,     |
-                                                 v                 | phir DB, phir naya balance    |
-                                   +----------------------------+  +-------------------------------+
-                                   | DB: Postgres (ACID)        |
-                                   | primary + secondary        |
-                                   | + replica                  |
-                                   | ledger, outbox = tables    |
-                                   +----------------------------+
-   CDN nahi (bank me koi kaam nahi)
-```
 
 **Round me Arpan:** Balance hamesha available dikhe ye mushkil hai, bank ke server kabhi dhokha dete hain. App -> LB -> 3-4 server, CDN ka koi matlab nahi. Consistency chahiye, availability se pehle, chizein galat na dikhein, isliye SQL: Postgres, ACID follow karta. Redis kyun: bahut log baar-baar sirf balance dekhne aate, har baar DB pe kyun jaana; thodi der (TTL 30 sec) Redis me rakho. Replica peeche sync hota rehta, us beech galat balance dikh sakta, to thodi der jahan likha (primary) wahin se padhwa lo. Ledger alag table, outbox bhi DB ki table.
 

@@ -14,11 +14,24 @@ wahi yahan bhi. Upload ke tukde aur resume = [File upload](../07_file_upload_val
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-creator  --presigned URL-->  storage box (S3 / Google Cloud Storage jaisa; file seedha locker me, server se nahi)  -->  20-25 worker tukde baant ke har quality
-                                                                              (chhoti quality pehle = jaldi live)
-dekhne wala  -->  manifest + CDN (Netflix jaisa) · garam video garam jagah, purani sasti jagah, trend pe wapas CDN
-view +1  -->  Kafka parchi, chhotu batch me jode · bot ke view gate pe hi rok
-nayi video  -->  Twitter wala fan-out, subscribers ko khabar · reels: agle kuch shuru ke tukde pehle se
+   +----------------------------+                         +----------------------------+
+   |  User 1: upload bhi,       |                         |  User 2: sirf dekhta       |
+   |  dekhta bhi                |                         |  (jaise main)              |
+   +----------------------------+                         +----------------------------+
+                 | upload                                                         ^  chhote tukde: pehle 4 min,
+                 v                                                                |  phir 5, phir aage
+   +----------------------------+     +-------------------------------+     +-----------------------------+
+   |  Storage box               | --> |  Bahut saare chhotu: tod do   | --> |  CDN (Google ke apne:       |
+   |  (S3 / Google Cloud        |     |  144, 240, 360p -> 480p ->    |     |  Mumbai, Dubai, Europe)     |
+   |   Storage jaisa)           |     |  1080p -> 4K                  |     +-----------------------------+
+   +----------------------------+     +-------------------------------+
+
+   DB: view / like ki likhai = Cassandra jaisa · user + video jaankari = Postgres jaisa (SQL)
+
+Ek nazar ke purane dhaanche se: creator --presigned URL--> storage box (file seedha locker me, server se nahi) -->
+   20-25 worker tukde baant ke har quality (chhoti quality pehle = jaldi live) · dekhne wala --> manifest + CDN (Netflix jaisa)
+   · garam video garam jagah, purani sasti jagah, trend pe wapas CDN · view +1 --> Kafka parchi, chhotu batch me jode
+   · bot ke view gate pe hi rok · nayi video --> Twitter wala fan-out, subscribers ko khabar · reels: agle kuch shuru ke tukde pehle se
 
  1   10 hazaar creator, video server me phansi   ->  seedha locker (storage box, presigned URL)
  2   ek machine har quality, 3 ghante            ->  tukde baanto, chhoti quality pehle (parallel encoding)

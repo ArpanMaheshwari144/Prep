@@ -11,15 +11,24 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-Phone  -->  khula taar (WebSocket / UDP)  -->  LB  -->  India ka game server (ek match, 100 log)
-                                                   |
-             match me jodna:                       |   India wala India server pe, squad fill
-             khel ke beech:                        |   sirf aas-paas ki khabar
-                                                   |   apni chaal phone pe turant, faisla server ka
-                                                   |   goli + chaal server jaanche (rewind karke)
-             match khatam:                         |   parchi (game server / Redis) -> line (Kafka) -> Cassandra
-                                                   v
-             user ki profile:  Postgres (seedha SQL)
+   +--------------------------+   WebSocket     +------+     +------------------------------+
+   |  Client (phone)          | <=============> |  LB  | --> |  PUBG server (kaafi saare)   |
+   |  guddi chala, gaadi      |   dono taraf    +------+     |  decide kare kisne kya kiya  |
+   |  chalayi, goli maari     |   khula taar                 +------------------------------+
+   +--------------------------+                                  |            |            |
+                                                                 v            v            v
+                                                      +-------------+ +-------------+ +----------+
+                                                      |  Cassandra  | |  Postgres   | |  Redis   |
+                                                      |  har goli,  | |  user ki    | |  kuch    |
+                                                      |  har kadam  | |  profile    | |  rakhna  |
+                                                      +-------------+ +-------------+ +----------+
+
+   CDN nahi liya (design me koi aapatti nahi)
+
+Ek nazar ke purane dhaanche se: Phone --> khula taar (WebSocket / UDP) --> LB --> India ka game server (ek match, 100 log)
+   · match me jodna: India wala India server pe, squad fill · khel ke beech: sirf aas-paas ki khabar; apni chaal phone pe
+   turant, faisla server ka; goli + chaal server jaanche (rewind karke) · match khatam: parchi (game server / Redis) -> line (Kafka)
+   -> Cassandra · user ki profile: Postgres (seedha SQL)
 
  1   America ka ladka Mumbai match me, ping 300    ->  America wala America server pe; akela 3 wale squad me (region matchmaking, squad fill)
  2   100 logon ko 99-99 ki khabar, phone garam     ->  khula taar + sirf aas-paas walon ko (WebSocket / UDP, area of interest)
@@ -81,23 +90,7 @@ Har kadam pe 120 ms ka kichad: client-side prediction NFR me daal sakte. Phone p
 
 ████████████████████████████████████████████████
 
-## Round: dhaancha + API (copy pe)
-
-```
-   +--------------------------+   WebSocket     +------+     +------------------------------+
-   |  Client (phone)          | <=============> |  LB  | --> |  PUBG server (kaafi saare)   |
-   |  guddi chala, gaadi      |   dono taraf    +------+     |  decide kare kisne kya kiya  |
-   |  chalayi, goli maari     |   khula taar                 +------------------------------+
-   +--------------------------+                                  |            |            |
-                                                                 v            v            v
-                                                      +-------------+ +-------------+ +----------+
-                                                      |  Cassandra  | |  Postgres   | |  Redis   |
-                                                      |  har goli,  | |  user ki    | |  kuch    |
-                                                      |  har kadam  | |  profile    | |  rakhna  |
-                                                      +-------------+ +-------------+ +----------+
-
-   CDN nahi liya (design me koi aapatti nahi)
-```
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
 
 client ka phone PUBG ke server pe jaata hai. Yahan main cheez client hai: client ne guddi chalaya to guddi aage, gaadi chalayi, goli maari; aur server decide kare kisne kya kiya. Kaafi saare server, aage LB. Dono taraf taar khula chahiye, isliye WebSocket. CDN ka socha, par design me koi aapatti nahi kar raha, isliye nahi liya. AWS ka CDN to har jagah chalta hi hoga.
 

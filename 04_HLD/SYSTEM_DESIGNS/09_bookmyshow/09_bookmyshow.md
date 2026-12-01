@@ -11,33 +11,6 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-User --> LB --> kai counter (app server)
-                                                                   |
-   seat map dekhna:     padhne wali copy se (read replica), dekhne wale bahut, likhne wale kam
-   seat chuni:          dekhna + rokna ek query (WHERE FREE), parchi = hold, 5 min umar
-   Pay dabaya:          parchi pe PAYMENT_PENDING, umar ruki
-   PSP (Razorpay):      ~1 min ghadi (30-55 sec + buffer), chhotu status poochhe + webhook
-   SUCCESS:             DB me SUCCESS + "ticket banao" ek saath (outbox) --> ticket service
-   der se kata / fail:  REFUND_PENDING --> raat ki job --> refund API --> pakke event pe REFUNDED
-
- 1   do log ek saath D5                         ->  dekhna + rokna ek query (hold)
- 1b  family D5 D6 D7, beech me D7 gayi           ->  teeno ek transaction, ek na mile to kuch nahi
- 2   parchi laga ke chai peene gaya              ->  parchi ki umar 5 min (hold_until)
- 3   parchi phaadne wala chhutti pe              ->  backup job / umar query me hi
- 4   10 baje 10 lakh log, seat 50 hazaar         ->  read replica + line me lagao (virtual queue, token)
- 5   token 10 min, parchi bachi                  ->  do ghadi: token = gate, parchi = seat (grace)
- 6a  Pay 4:30, umar 5:00, PSP jawab 5:20         ->  PAYMENT_PENDING pe umar nahi kat-ti
- 6b  PSP chup                                    ->  ~1 min ghadi, phir FAILED + popup (Haan = PSP-2, Naa = seat khali)
- 6c  back daba diya, baad me paisa kata          ->  seat HELD, poll + webhook, kata nikla to refund
- 6d  SUCCESS likha, ticket se pehle server gira  ->  SUCCESS + parchi ek saath (outbox, DB table)
- 6e  bank ne 12 min lagaye, seat Priya ko        ->  payment SUCCESS + booking FAILED, refund job
- 6f  purana PENDING ne SUCCESS kaata             ->  sach DB me, likhne se pehle DB dekho, sync job
- 6g  "refund shuru" ko "ho gaya" likha           ->  pakke event pe hi REFUNDED, stuck refund job
-```
-
-**Dhaancha (tasveer):**
-
-```
    +-----------------+                                  +------+     +---------------------+
    | User            | -------------------------------> |  LB  | --> | Kai counter         |
    | seat book karna |                                  +------+     | (app server)        |
@@ -64,6 +37,24 @@ User --> LB --> kai counter (app server)
                                                       | DB: SUCCESS + outbox         |   | REFUND_PENDING            |
                                                       | (ek saath) -> Ticket service |   | raat ki job -> REFUNDED   |
                                                       +------------------------------+   +---------------------------+
+   Ek nazar ke purane dhaanche se: read replica = dekhne wale bahut, likhne wale kam · seat chuni = dekhna + rokna ek query (WHERE FREE),
+   parchi = hold, 5 min umar · Pay dabaya = parchi pe PAYMENT_PENDING, umar ruki · PSP ~1 min ghadi (30-55 sec + buffer), chhotu status
+   poochhe + webhook · SUCCESS = DB me SUCCESS + "ticket banao" ek saath (outbox) --> ticket service ·
+   der se kata / fail = REFUND_PENDING --> raat ki job --> refund API --> pakke event pe REFUNDED
+
+ 1   do log ek saath D5                         ->  dekhna + rokna ek query (hold)
+ 1b  family D5 D6 D7, beech me D7 gayi           ->  teeno ek transaction, ek na mile to kuch nahi
+ 2   parchi laga ke chai peene gaya              ->  parchi ki umar 5 min (hold_until)
+ 3   parchi phaadne wala chhutti pe              ->  backup job / umar query me hi
+ 4   10 baje 10 lakh log, seat 50 hazaar         ->  read replica + line me lagao (virtual queue, token)
+ 5   token 10 min, parchi bachi                  ->  do ghadi: token = gate, parchi = seat (grace)
+ 6a  Pay 4:30, umar 5:00, PSP jawab 5:20         ->  PAYMENT_PENDING pe umar nahi kat-ti
+ 6b  PSP chup                                    ->  ~1 min ghadi, phir FAILED + popup (Haan = PSP-2, Naa = seat khali)
+ 6c  back daba diya, baad me paisa kata          ->  seat HELD, poll + webhook, kata nikla to refund
+ 6d  SUCCESS likha, ticket se pehle server gira  ->  SUCCESS + parchi ek saath (outbox, DB table)
+ 6e  bank ne 12 min lagaye, seat Priya ko        ->  payment SUCCESS + booking FAILED, refund job
+ 6f  purana PENDING ne SUCCESS kaata             ->  sach DB me, likhne se pehle DB dekho, sync job
+ 6g  "refund shuru" ko "ho gaya" likha           ->  pakke event pe hi REFUNDED, stuck refund job
 ```
 
 **FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.

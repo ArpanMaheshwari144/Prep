@@ -11,10 +11,22 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-Arpan  --WebSocket-->  chat server S1  -->  DB (message store, pehle likho)  -->  outbox + chhotu
-                           |                                                       |
-          Ravi kis server pe? (session map, Redis)        Redis pub/sub -> Ravi ka server S7 --WebSocket--> Ravi
-          number server lagaye (seq / Snowflake), phone us kram me lagaye · photo / video S3 link · online = heartbeat
+   +-------------+      +----+      +------------------------+      +------------------------+
+   |    User     | ---> | LB | ---> |  Chat server           | ---> |  DB: Cassandra         |
+   | (phone me   |      +----+      |  (5-6 lagaye, replica, |      |  (replica, shard, ring |
+   | local cache)|                  |   local cache)         |      |   khud sambhalta)      |
+   +-------------+                  +------------------------+      +------------------------+
+                                        |              ^
+                                        v              |
+                              +------------------------------+          +-------+
+                              |  Redis pub/sub + map         |          |  CDN  |
+                              |  (Ravi kis server pe, TTL,   |          +-------+
+                              |   replica)                   |
+                              +------------------------------+
+
+ Ek nazar ke purane dhaanche se: Arpan --WebSocket--> chat server S1 --> DB (message store, pehle likho) --> outbox + chhotu
+   --> Redis pub/sub -> Ravi ka server S7 --WebSocket--> Ravi · Ravi kis server pe? (session map, Redis)
+   · number server lagaye (seq / Snowflake), phone us kram me lagaye · photo / video S3 link · online = heartbeat
 
  1   phone har second "kuch aaya?"               ->  WebSocket
  2   Ravi ka phone band, 2 ghante                ->  apne paas rakho (message store)
@@ -57,24 +69,7 @@ mile = 2, 7b · tick + unread = 8, 9 · photo / video = 10 · online / last seen
 
 **Round me Arpan (numbers + DB):** 50 crore user, 10 crore DAU maan lo (WhatsApp global app hai, 10 crore bhi kam bol raha). Likhai bahut hai, log dhadadhad message bhej rahe, main Ravi ko, Ravi mujhe; crore likhai, jiski koi had nahi, pelam-pel. Isliye Cassandra jaisa DB lunga: shard, replica, ring, ye sab wo khud karta hai, us se hume lena-dena nahi.
 
-**Round me Arpan (dhaancha, copy pe):**
-
-```
-   +-------------+      +----+      +------------------------+      +------------------------+
-   |    User     | ---> | LB | ---> |  Chat server           | ---> |  DB: Cassandra         |
-   | (phone me   |      +----+      |  (5-6 lagaye, replica, |      |  (replica, shard, ring |
-   | local cache)|                  |   local cache)         |      |   khud sambhalta)      |
-   +-------------+                  +------------------------+      +------------------------+
-                                        |              ^
-                                        v              |
-                              +------------------------------+          +-------+
-                              |  Redis pub/sub + map         |          |  CDN  |
-                              |  (Ravi kis server pe, TTL,   |          +-------+
-                              |   replica)                   |
-                              +------------------------------+
-```
-
-User, LB, kai chat server, Redis pub/sub, peeche DB Cassandra; DB ki replica, Redis ki replica. CDN bhi rakh lo. Local cache: user ka bhi, server ka bhi.
+**Round me Arpan (dhaancha upar Ek nazar me):** User, LB, kai chat server, Redis pub/sub, peeche DB Cassandra; DB ki replica, Redis ki replica. CDN bhi rakh lo. Local cache: user ka bhi, server ka bhi.
 
 ```
 API     WebSocket           -> message bhejna / aana (taar khula hai, iske liye alag API nahi)

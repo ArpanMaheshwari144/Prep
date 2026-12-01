@@ -39,18 +39,17 @@ Order Service  -->  DB + vasiyat (outbox)  -->  Kafka (stadium: gate = partition
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      Order Service ki khabar SMS, Fraud, Analytics tak pahunche · Order Service kisi ka intezaar na kare
-        · ek order ki khabar kram me (order, pay, cancel)
-NFR     khabar kabhi na khoye · do baar aaye to bhi kaam ek baar
-        · ek service dheemi ho to baaki na rukein · ek kharab khabar line na roke
-        · bheed aaye (khabar achanak badh jaayein) to bhi dikkat na ho
+FR      Order Service ki khabar SMS, Fraud, Analytics tak pahunche          -> kadam 1, 4, 4b
+        Order Service kisi ka intezaar na kare                              -> kadam 1, 7
+        ek order ki khabar kram me (order, pay, cancel)                     -> kadam 3b, 8b
+NFR     khabar kabhi na khoye                                               -> kadam 5, 7
+        do baar aaye to bhi kaam ek baar                                    -> kadam 6, 6b
+        ek service dheemi ho to baaki na rukein                             -> kadam 2, 4b, 4c, 9, 10
+        ek kharab khabar line na roke                                       -> kadam 8, 8b
+        bheed aaye (khabar achanak badh jaayein) to bhi dikkat na ho        -> kadam 10
 Numbers roz 10 crore khabar = ~1,200 / sec, bheed me ~5,000 / sec · ek checker ~500 / sec -> 10 checker, gate 30 (aage checker badhane ki jagah)
         ek khabar ~1 KB -> roz ~100 GB, 7 din x 3 copy = ~2 TB disk
 ```
-
-**FR / NFR -> kadam:** khabar SMS, Fraud, Analytics tak =
-1, 4, 4b · Order Service intezaar na kare = 1, 7 · ek order ki khabar kram me = 3b, 8b · NFR khabar kabhi na khoye = 5, 7 ·
-do baar aaye to kaam ek baar = 6, 6b · ek service dheemi to baaki na rukein = 2, 4b, 4c, 9, 10 · ek kharab khabar line na roke = 8, 8b · bheed aaye to bhi dikkat na ho = 10.
 
 ---
 

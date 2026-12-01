@@ -11,11 +11,22 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-Ravi  -->  server  -->  Elasticsearch (search ki copy: aas-paas + text + sort)  -->  pehle 10
-                              ^
-                              |  badlaav aate hi change event  (+ raat ki job, jo chhoota wo bhi)
-                              |
-                          Postgres (asli sach: naam, menu, khula / band)
+   +-----------------+     +------+     +---------------------+
+   |  User (Ravi)    | --> |  LB  | --> |  Yelp server (3-4)  |
+   |  lat / long     |     +------+     +---------------------+
+   +-----------------+                     |               |
+                                           v               v
+                              +-------------------+   +------------------------+
+                              |  Elasticsearch    |<--|  DB: AWS RDS Postgres  |
+                              |  search + aas-paas|   |  dukaan, menu, time,   |
+                              +-------------------+   |  rating (writes kam)   |
+                                       ^  event       +------------------------+
+                                       +-- badlaav aate hi
+
+   CDN nahi: app sirf US me, worldwide nahi
+
+Ek nazar ke purane dhaanche se: Elasticsearch = search ki copy (aas-paas + text + sort) --> pehle 10 · badlaav aate hi
+   change event (+ raat ki job, jo chhoota wo bhi) · Postgres = asli sach (naam, menu, khula / band)
 
  1   "burger" pe 8 sec, "burgr" pe zero          ->  aas-paas ke restaurant (geohash, Uber jaisa) + Elasticsearch, kuch bhi likho sahi option (geo filter, fuzzy)
  2   Burger Singh band, search me abhi bhi       ->  Postgres aur ES sync, band dukaan "Closed" dikhe, Zomato jaisa (DB -> search sync)

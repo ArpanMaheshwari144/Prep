@@ -38,20 +38,19 @@ Arpan / Ravi  -->  WebSocket  -->  doc ka owner server (ek doc = ek maalik, ek v
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      kai log ek doc ek saath edit karein · doosre ka likha turant dikhe, kisi ka likha mite nahi
-        · kaun edit kar sakta, hataya to turant band
-        · scope se bahar: comments, version history, rich text formatting; ek doc pe aam taur pe 2-3 likhne wale,
+FR      kai log ek doc ek saath edit karein                                 -> kadam 1, 3, 3b, 4
+        doosre ka likha turant dikhe, kisi ka likha mite nahi               -> kadam 1, 1b, 3, 3c
+        kaun edit kar sakta, hataya to turant band                          -> kadam 6, 6b, 7
+        scope se bahar: comments, version history, rich text formatting; ek doc pe aam taur pe 2-3 likhne wale,
           max ~100                                                           -> kadam 4 (owner server kaafi)
-NFR     typing turant, ruke nahi · aakhir me sabka doc SAME · "Saved" dikha to ude nahi (sab copy ek saath gire to aakhri kuch second)
-        · likhna = AP (net gaya to bhi typing chale, baad me sync); permission = CP (jiska haq hata, wo kabhi na likh
+NFR     typing turant, ruke nahi                                            -> kadam 2
+        aakhir me sabka doc SAME                                            -> kadam 3, 3b, 4
+        "Saved" dikha to ude nahi (sab copy ek saath gire to aakhri kuch second)  -> kadam 5, 5b, 5c
+        likhna = AP (net gaya to bhi typing chale, baad me sync); permission = CP (jiska haq hata, wo kabhi na likh
           paaye; net aate hi server check, haq nahi to operation reject)                      -> kadam 6, 6b
 Numbers ~10 crore user, roz ~3-4 crore · har akshar ek badlaav
         -> likhna bahut zyada: har akshar pe DB nahi chal sakta
 ```
-
-**FR / NFR -> kadam:** kai log ek saath edit = 1, 3, 3b, 4 · doosre ka likha
-turant dikhe, kisi ka mite nahi = 1, 1b, 3, 3c · kaun edit kar sakta, hataya to turant band = 6, 6b, 7 · NFR typing turant =
-2 · aakhir me sabka doc SAME = 3, 3b, 4 · "Saved" dikha to ude nahi = 5, 5b, 5c.
 
 &nbsp;
 
