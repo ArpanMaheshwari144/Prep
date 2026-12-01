@@ -53,6 +53,22 @@ Numbers 1 saal ~1 TB -> system badhega -> 4-5 saal ~60-90 TB (andaza) -> ek alma
 DB      Postgres -> had paar to DynamoDB -> likhai bahut to Cassandra (JSON hona wajah nahi; neeche Arpan ka tareeka)
 ```
 
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
+
+**Round me Arpan:** Client, 4-5 app server, server ka local cache, client ka local cache, peeche Redis, phir DB. DB Cassandra (jab data itna bada ho jaaye): replica khud sambhalta, ring wala dhaancha, 3 copy, quorum. Counter service alag dikha raha, par wo server ke andar hi hai. Viral link aaya to Redis pehle se hai; Redis me key expire hui aur 1000 ek saath aaye to single flight. Ring pe pehle se tukde (shard), 2 se poochh liya = quorum, W + R > N. Ye sab pehle padh chuke, neeche le jaana ho to poochh lo.
+
+*Technical me:* client / server local cache + Redis + Cassandra = cache ki parat · counter service = token ki ginti (kadam 1, 7) · single flight (kadam 5) · quorum (kadam 10).
+
+```
+API     POST  lamba URL          -> chhota token
+        GET   /{token}           -> 302, lamba URL pe bhejo
+        (FR maange to)  GET user ke purane links
+```
+
+**API (Arpan):** Mostly do hi API: POST aur GET. User ko aur kuch dekhna ho (kitne link banaye) to aur API, wo FR pe tika.
+
+&nbsp;
+
 ---
 
 ## 1. Do logon ko same token (ek line ka counter)
