@@ -70,6 +70,7 @@ FR      1  seat dekho (seat map)
         (scope: BookMyShow city-wise show, recommendation, review, concert, refund sab karta;
          sab liya to design bahut bada. Scope = seat dekho, roko, pay, ticket; baaki interviewer maange to)
         (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
+        (pehle sawaal: user pay na kare to seat kitni der HELD rahe? 2-3 minute, pehle tay karo; seat user ki tabhi jab pay kare, cart me daala = uski nahi)
         (pehle se tay: seat chuni to 5 min tere naam, pay nahi to chhoot jaati -> kadam 2, 3 ·
          pay ~1 min me na ho to FAILED, popup Haan = doosre PSP ka QR, Naa = seat khali -> kadam 6b ·
          1 min ke andar kata to seat pakki, baad me kata to refund -> kadam 6b, 6e)
