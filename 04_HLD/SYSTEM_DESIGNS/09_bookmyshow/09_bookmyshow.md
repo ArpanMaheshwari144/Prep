@@ -11,9 +11,9 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-   +-----------------+                                  +------+     +---------------------+
-   | User            | -------------------------------> |  LB  | --> | Kai counter         |
-   | seat book karna |                                  +------+     | (app server)        |
+   +-----------------+                                  +------+     +---------------------+     +-------------------+
+   | User            | -------------------------------> |  LB  | --> | Kai counter         | --> | Redis + replica   |
+   | seat book karna |                                  +------+     | (app server)        |     +-------------------+
    +-----------------+                                               +---------------------+
                                                                         |            |
                                                               seat map dekhna|            | seat chuni (WHERE FREE)

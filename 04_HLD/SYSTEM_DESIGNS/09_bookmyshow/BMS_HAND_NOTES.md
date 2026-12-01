@@ -11,9 +11,9 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-   +-----------------+                                  +------+     +---------------------+
-   | User            | -------------------------------> |  LB  | --> | Kai counter         |
-   | seat book karna |                                  +------+     | (app server)        |
+   +-----------------+                                  +------+     +---------------------+     +-------------------+
+   | User            | -------------------------------> |  LB  | --> | Kai counter         | --> | Redis + replica   |
+   | seat book karna |                                  +------+     | (app server)        |     +-------------------+
    +-----------------+                                               +---------------------+
                                                                         |            |
                                                               seat map dekhna|            | seat chuni (WHERE FREE)
