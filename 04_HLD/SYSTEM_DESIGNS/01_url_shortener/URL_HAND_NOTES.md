@@ -41,19 +41,24 @@ User  -->  LB  -->  kai counter (app server)
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  lamba URL do, chhota token lo                                  -> kadam 1, 2
-        2  chhota token kholo to lambe pe bhejo                             -> kadam 3, 12
-        3  dhokhe wala link pata chale to wo token band kar sako             -> kadam 12
+FR      1  lamba URL do, chhota token lo                                    -> kadam 1, 2
+        2  chhota token kholo to lambe pe bhejo (302)                        -> kadam 3, 12
+        SCOPE KA SAWAAL (FR nahi, poochho): "link theek site ka hai ya nahi, ye bhi dekhna hai?"
+           haan bole to                                                      -> kadam 12
+        API FR pe tiki: user ke purane link chahiye to GET user ke links bhi
 
-NFR     1  kholna turant, har baar mote register pe na jaaye                -> kadam 3, 4
-        2  garam (viral) token pe bhi na atke                               -> kadam 5, 6, 11
-        3  lambe ka chhota hamesha sahi, abhi likha turant mile             -> kadam 9, 10
-        4  jo save ho gaya wo na khoye (almari jale to bhi copy);
-           save hi fail ho to user "dobara banao"                           -> kadam 9
-        5  do logon ko kabhi same token na mile                             -> kadam 1, 7
-        6  machine se hazaar chit na ban sake (har aadmi pe had)            -> kadam 13
+NFR     1  do logon ko kabhi same token na mile                             -> kadam 1, 7
+        2  link hamesha sahi khule                                          -> kadam 9, 10
+        3  turant mile                                                      -> kadam 3, 4
+        4  jo bana wo kabhi na khoye                                        -> kadam 9
 
-Numbers sirf jahan faisla badle: saalon me itna data (~90 TB) ki ek almari me nahi aata -> tukde (kadam 8)
+Numbers poochho: bheed kitni, padhna : likhna kitna (100 : 1? 50 : 50?); usi se tay kahan kya lagana.
+        Pehle saal ~1 TB (ya 10 TB, andaza), system har saal badhega, 5 saal me ~90 TB
+        -> ek almari me nahi -> tukde (kadam 8)
+DB      data key-value / JSON jaisa (chhota -> lamba), ye shuru se pata. Par isse seedha MongoDB / DynamoDB nahi:
+        Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, sambhalna aasaan). Data aur likhai badhe,
+        replica / sharding ki ek had ke baad dikkat -> DynamoDB; wo bhi kam pade -> Cassandra. Cassandra
+        apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe koi Cassandra nahi leta.
 ```
 
 **FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
@@ -63,6 +68,40 @@ Numbers sirf jahan faisla badle: saalon me itna data (~90 TB) ki ek almari me na
 Dikkat se hi FR bante, unse hi NFR bhi. Numbers tab jab sach me zaroorat ho; 1 million ho ya 1 billion, shard waise bhi lagana padega.
 
 *Technical me:* "do logon ko same token na mile" = uniqueness (counter / range), "lambe ka chhota hamesha theek" = consistency (quorum read / write), "garam URL sambhale" = hot key (cache, copies), "sab mote register pe na jaaye" = cache hit ratio, "machine se hazaar chit nahi" = rate limit, "jaldi" = low latency, "copies" = replication / availability.
+
+**▸ Arpan ne round me aise bola (FR / NFR / numbers / DB)**
+
+**Arpan:** FR me sabse main: bada link do, chhota lo; chhota kholo to bade pe 302. Link theek website ka hai ya nahi, URL shortener ye dekhta hoga ya nahi pata nahi, uska kaam chhote ko bade pe bhejna; ye requirement me poochh sakte "kya ye bhi dekhein?". User ko apne banaye link dekhne hon to aur API, wo FR pe tika. NFR me wahi jo sach me zaroori: do logon ko same link na mile, link sahi ho, turant mile, kabhi na khoye. Bas, NFR me itna hi. Bheed kitni, ye poochh sakte, kyunki usi ke hisaab se tay karenge kahan kya lagana.
+
+**Numbers (Arpan):** Pehle saal maan lo 1 TB (ya 10 TB; number andaza hai, nitpick ka matlab nahi). System har saal badhega, kya pata doosre saal double, to 5 saal me ~90 TB. Interviewer se poochhunga: 1 TB me padhna kitna, likhna kitna (100 : 1 bole ya 50 : 50).
+
+**DB (Arpan):** Data key-value hai, JSON type, ye shuru se pata. Par isse seedha MongoDB / DynamoDB lene ka matlab nahi, Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, koi jhanjhat nahi). Data shuru me 1 TB nahi aata: 50 lakh, phir 1 crore, 10 crore, 50 crore. Badha, replica / sharding kab tak, ek had ke baad Postgres kam pada to DynamoDB; wo bhi kam pada, likhai bahut, to Cassandra. Cassandra apne aap me bahut bada DB, apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe Cassandra le ke baithe to dikkat.
+
+*Technical me:* scope sawaal = malicious URL check (poochho) · read : write ratio poochho · Postgres JSONB · data / likhai badhne pe hi DB badlo (Postgres -> DynamoDB -> Cassandra), shuru me nahi.
+
+████████████████████████████████████████████████
+
+## Round: dhaancha + API (copy pe)
+
+```
+   +------------------+     +---------------------------+     +---------+     +---------------------------+
+   | Client           | --> | App server (4-5)          | --> | Redis   | --> | Cassandra                 |
+   | apna local cache |     | apna local cache          |     +---------+     | ring, khud copy (3),      |
+   +------------------+     | counter service andar hi  |                     | quorum W + R > N          |
+                            +---------------------------+                     +---------------------------+
+```
+
+**Round me Arpan:** Client, 4-5 app server, server ka local cache, client ka local cache, peeche Redis, phir DB. DB Cassandra (jab data itna bada ho jaaye): replica khud sambhalta, ring wala dhaancha, 3 copy, quorum. Counter service alag dikha raha, par wo server ke andar hi hai. Viral link aaya to Redis pehle se hai; Redis me key expire hui aur 1000 ek saath aaye to single flight. Ring pe pehle se tukde (shard), 2 se poochh liya = quorum, W + R > N. Ye sab pehle padh chuke, neeche le jaana ho to poochh lo.
+
+*Technical me:* client / server local cache + Redis + Cassandra = cache ki parat · counter service = token ki ginti (kadam 1, 7) · single flight (kadam 5) · quorum (kadam 10).
+
+```
+API     POST  lamba URL          -> chhota token
+        GET   /{token}           -> 302, lamba URL pe bhejo
+        (FR maange to)  GET user ke purane links
+```
+
+**API (Arpan):** Mostly do hi API: POST aur GET. User ko aur kuch dekhna ho (kitne link banaye) to aur API, wo FR pe tika.
 
 &nbsp;
 

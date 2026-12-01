@@ -41,19 +41,24 @@ User  -->  LB  -->  kai counter (app server)
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  lamba URL do, chhota token lo                                  -> kadam 1, 2
-        2  chhota token kholo to lambe pe bhejo                             -> kadam 3, 12
-        3  dhokhe wala link pata chale to wo token band kar sako             -> kadam 12
+FR      1  lamba URL do, chhota token lo                                    -> kadam 1, 2
+        2  chhota token kholo to lambe pe bhejo (302)                        -> kadam 3, 12
+        SCOPE KA SAWAAL (FR nahi, poochho): "link theek site ka hai ya nahi, ye bhi dekhna hai?"
+           haan bole to                                                      -> kadam 12
+        API FR pe tiki: user ke purane link chahiye to GET user ke links bhi
 
-NFR     1  kholna turant, har baar mote register pe na jaaye                -> kadam 3, 4
-        2  garam (viral) token pe bhi na atke                               -> kadam 5, 6, 11
-        3  lambe ka chhota hamesha sahi, abhi likha turant mile             -> kadam 9, 10
-        4  jo save ho gaya wo na khoye (almari jale to bhi copy);
-           save hi fail ho to user "dobara banao"                           -> kadam 9
-        5  do logon ko kabhi same token na mile                             -> kadam 1, 7
-        6  machine se hazaar chit na ban sake (har aadmi pe had)            -> kadam 13
+NFR     1  do logon ko kabhi same token na mile                             -> kadam 1, 7
+        2  link hamesha sahi khule                                          -> kadam 9, 10
+        3  turant mile                                                      -> kadam 3, 4
+        4  jo bana wo kabhi na khoye                                        -> kadam 9
 
-Numbers sirf jahan faisla badle: saalon me itna data (~90 TB) ki ek almari me nahi aata -> tukde (kadam 8)
+Numbers poochho: bheed kitni, padhna : likhna kitna (100 : 1? 50 : 50?); usi se tay kahan kya lagana.
+        Pehle saal ~1 TB (ya 10 TB, andaza), system har saal badhega, 5 saal me ~90 TB
+        -> ek almari me nahi -> tukde (kadam 8)
+DB      data key-value / JSON jaisa (chhota -> lamba), ye shuru se pata. Par isse seedha MongoDB / DynamoDB nahi:
+        Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, sambhalna aasaan). Data aur likhai badhe,
+        replica / sharding ki ek had ke baad dikkat -> DynamoDB; wo bhi kam pade -> Cassandra. Cassandra
+        apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe koi Cassandra nahi leta.
 ```
 
 ---
