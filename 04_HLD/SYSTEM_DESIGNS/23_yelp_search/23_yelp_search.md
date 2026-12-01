@@ -23,7 +23,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                                        ^  event       +------------------------+
                                        +-- badlaav aate hi
 
-   CDN nahi: app sirf US me, worldwide nahi
+   CDN: restaurant ki photos / menu paas ke shehar se (US bhi bahut bada)
 
 Ek nazar ke purane dhaanche se: Elasticsearch = search ki copy (aas-paas + text + sort) --> pehle 10 · badlaav aate hi
    change event (+ raat ki job, jo chhoota wo bhi) · Postgres = asli sach (naam, menu, khula / band)
