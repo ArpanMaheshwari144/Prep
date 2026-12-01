@@ -73,6 +73,7 @@ NFR     driver turant mile (kuch second)                                    -> k
 Numbers 5 lakh driver, har 4 sec jagah -> ~1.25 lakh likhai / sec · booking shaam ko hazaaron / sec
         -> likhai bahut zyada (jagah), booking pe paas wale jaldi chhaantne hain
         ~50 million user · peak (concert) 50-60 hazaar ek saath, normal din me bheed badi baat nahi
+        (pehle sawaal: concert / India-Pak match jaisi stadium ki bheed lein? haan to kadam 6; concert 50-60 hazaar, bada match ~1 lakh)
         ("driver tez aaye" na FR na NFR: traffic hamare haath me nahi)
 API     GET  aas-paas ke driver  -> app khulte hi naksha pe    (FR driver ki jagah, paas ka khaali)
                        POST book                -> kahan jaana, kiraya dikhe  (NFR ek driver do jagah nahi, FR kiraya pehle)
@@ -274,7 +275,7 @@ dabbe extra, load ek machine pe na rahe. Stadium, Connaught Place jaise hotspot 
 booking ki had paar ho to system apne aap dabbe badha de.
 **Asli naam:** ek dabbe pe saara bojh = hot cell (hot shard), 2-3 dabbe extra = hot cell ko chhote dabbon me tod ke kai shard pe, pehle se = pre-scaling, had paar to apne aap = auto-scaling.
 
-**Maan lo India-Pakistan match, 2 lakh log, server badhane se kaam nahi chala to dabba tukdon me toda. Arpan ke tukde
+**Maan lo India-Pakistan match, 1 lakh log; itne log server sambhal lete, dikkat ye ki poora stadium ek dabbe pe, wo ek server pe, to dabba tukdon me toda. Arpan ke tukde
 me koi khaali driver nahi, 300 meter door neeche wale tukde me 5, par doosre server pe:** Pehle server badhao, kaam na chale tab hi
 todo. Toda to ek papa ji (bada aadmi) jo sab tukde dekhe: Arpan ka tukda + uske upar, neeche, bagal wale tukde, unke khaali driver
 Arpan ko. Har tukde ke liye yahi. Phir bhi bheed to gola bada.

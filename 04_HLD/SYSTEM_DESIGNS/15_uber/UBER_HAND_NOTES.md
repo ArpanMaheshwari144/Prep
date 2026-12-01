@@ -75,6 +75,7 @@ NFR     driver turant mile (kuch second)                                    -> k
 Numbers 5 lakh driver, har 4 sec jagah -> ~1.25 lakh likhai / sec · booking shaam ko hazaaron / sec
         -> likhai bahut zyada (jagah), booking pe paas wale jaldi chhaantne hain
         ~50 million user · peak (concert) 50-60 hazaar ek saath, normal din me bheed badi baat nahi
+        (pehle sawaal: concert / India-Pak match jaisi stadium ki bheed lein? haan to kadam 6; concert 50-60 hazaar, bada match ~1 lakh)
         ("driver tez aaye" na FR na NFR: traffic hamare haath me nahi)
 ```
 
@@ -265,7 +266,7 @@ Aur sach: 50-60 hazaar ko turant cab namumkin, intezaar hoga hi, ek-do ghanta bh
 
 *Technical me:* "ek dabbe pe saara bojh" = hot cell (hot shard), "2-3 dabbe extra" = hot cell ko chhote dabbon me tod ke kai shard pe baanto, "pehle se le ke chalo" = jaane-pehchaane hotspot pe pre-scaling, "had paar to apne aap" = auto-scaling.
 
-**▸ Maan lo India-Pakistan match, 2 lakh log. Server badhane se kaam nahi chala, to stadium wala dabba tukdon me toda, har tukda apne server pe. Arpan Gate 3 pe, uske tukde me ek bhi khaali driver nahi; 300 meter door neeche wale tukde me 5 khaali driver, par wo doosre server pe. App bola "koi driver nahi".**
+**▸ Maan lo India-Pakistan match, 1 lakh log. Itne log Uber ke server aaram se sambhal lete, dikkat ye ki sab ek hi jagah: poora stadium ek dabbe pe, wo dabba ek server pe. Isliye stadium wala dabba tukdon me toda, har tukda apne server pe. Arpan Gate 3 pe, uske tukde me ek bhi khaali driver nahi; 300 meter door neeche wale tukde me 5 khaali driver, par wo doosre server pe. App bola "koi driver nahi".**
 
 **Arpan:** Pehle server badhao, kaam na chale tab hi todo, aur 25-50 hazaar ke hisaab se, jitne zaroori. Toda to dikkat aayi: Arpan upar wale tukde me, khaali driver neeche wale me aaram se pastry kha raha. To ek papa ji le aao, bada aadmi jo sab tukde dekhta hai. Arpan ki request aaye to sirf uska tukda nahi, uske upar, neeche aur bagal wale tukde bhi dekho, unme khaali driver ho to Arpan ko. Ye har tukde ke liye. Phir bhi bheed zyada to gola bada.
 
