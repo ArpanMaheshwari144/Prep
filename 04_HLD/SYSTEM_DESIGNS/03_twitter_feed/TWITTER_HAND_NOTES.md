@@ -149,6 +149,18 @@ Sabse pehle ek threshold rakho, itne followers paar gaye to inbox me push nahi, 
 
 *Technical me:* "ID dekh ke mana" = idempotency (dedupe by tweet id); har user ka alag dabba (inbox), isliye dabbe ke andar tweet id hi kaafi.
 
+**▸ Maan lo Arpan ne Post dabaya, server ne tweet Cassandra me likh diya, Kafka ko batane hi wala tha ki server gir gaya. Tweet Cassandra me pada hai, Kafka ko pata nahi, 8,000 dabbe khaali.**
+
+**Arpan:** Do-teen tareeke hain. Pehla: tweet seedha Kafka me daal do, Kafka disk pe likhta hai to wahan se kuch nahi khota. Phir Kafka se ek worker Cassandra me save kare, ek worker 8,000 dabbon me daale. Doosra: status likh lo, "ye tweet abhi pahunchana baaki hai"; jaise Instagram pe Arpan ne post kiya to kahin likha hota hoga ki followers ki feed me daalna baaki hai, jo ho gaya wo ho gaya. Kafka me line lambi ho gayi to partition badha do, kai worker / consumer kaam karenge; koi tweet baar-baar fail ho to dead letter queue.
+
+*Technical me:* "seedha Kafka me, phir do worker" = Kafka pehle (Kafka hi pakki parchi; do consumer group, ek Cassandra likhe, ek fan-out) · "status likh lo" = outbox ki soch · "line lambi to partition" = partitions badhao · "baar-baar fail" = DLQ.
+
+**▸ Maan lo dabbe bharne wala worker tez nikla. Ravi ke dabbe me Arpan ke tweet ki ID aa gayi, Ravi ne poora tweet kholna chaha, par Cassandra wala worker abhi peeche hai, tweet likha hi nahi gaya.**
+
+**Arpan:** Pehle Cassandra me tweet save, uske baad hi Ravi ki feed me push; jab tak save nahi hua tab tak push nahi, kyunki tweet save hona sabse zaroori hai. Ek key pe ek hi partition me jaata, to ek partition me kram pakka: pehle save, phir push. Push to pehle ho chuka hota hai, aisa nahi ki Ravi feed khole aur gola ghoome; wo scroll karta jaayega, tweet dikhte rahenge.
+
+*Technical me:* "ek key ek partition, kram pakka" = partition key se ordering · "pehle save phir push" = write pakka hone ke baad hi fan-out.
+
 
 ████████████████████████████████████████████████
 

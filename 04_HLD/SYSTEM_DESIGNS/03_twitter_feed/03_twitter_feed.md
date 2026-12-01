@@ -192,6 +192,15 @@ nahi dikhega. Har tweet ki ek ID; server dabbe me dekhta ki ye ho chuka, dobara 
 to Ravi ke dabbe me ek baar, Priya ke dabbe me ek baar.
 **Asli naam:** ID dekh ke mana = idempotency (dedupe by tweet id).
 
+**Maan lo tweet Cassandra me likha aur Kafka ko batane se pehle server gira (8,000 dabbe khaali):** tweet seedha Kafka me
+daalo, Kafka disk pe likhta to kuch nahi khota; phir ek worker Cassandra me save kare, ek 8,000 dabbe bhare. Ya status
+likh lo "abhi pahunchana baaki". Line lambi to partition badhao, baar-baar fail ho to dead letter queue.
+**Asli naam:** Kafka pehle (do consumer group) · status = outbox ki soch · partitions · DLQ.
+
+**Maan lo dabbe wala worker tez nikla, Ravi ke dabbe me ID aa gayi par tweet Cassandra me abhi likha nahi:** pehle
+Cassandra me save, uske baad hi feed me push. Ek key ek partition me, to kram pakka: pehle save, phir push.
+**Asli naam:** partition key se ordering · write pakka hone ke baad hi fan-out.
+
 ```mermaid
 flowchart TB
     A["Arpan: Post<br/>(8,000 followers)"]:::card
