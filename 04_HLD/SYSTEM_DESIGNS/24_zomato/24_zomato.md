@@ -62,24 +62,6 @@ NFR     1  door se aaya khana thoda thanda ho sakta, garam ka jhootha vaada nahi
 **Numbers (Arpan):** Bangalore me ~5,000, average 8-10 hazaar DAU; India me 60-80 hazaar ya 1 lakh tak; Diwali pe peak
 ~50 hazaar ek saath. Bahut bada scale nahi, isliye NoSQL / Cassandra nahi: simple Postgres (AWS RDS, 2 replica).
 
-**Dhaancha (tasveer):**
-
-```
-   +-----------------+     +------+     +--------------------+     +---------------+     +---------+
-   | User (Arpan)    | --> |  LB  | --> | App server (2-3)   | --> | Local cache   | --> |  Redis  |
-   | Whitefield,     |     +------+     | har shehar ka alag |     +---------------+     | menu,   |
-   | address bhara   |                  +--------------------+                           | TTL     |
-   +-----------------+                           |                                       +---------+
-                                                 v                                            ^
-                                   +----------------------------+                             |
-                                   | DB: AWS RDS Postgres       | -- menu / stock badla: event (parchi phaad)
-                                   | menu, ginti (stock),       |
-                                   | order  + replica           |
-                                   +----------------------------+
-
-   Auto-accept: restaurant ka POS (UrbanPiper jaisa) Zomato se juda; andar ka hissa design se bahar
-```
-
 **Round me Arpan:** Address hamesha bhara hota (use my location), design pe asar nahi. 2-3 server, LB, replica; har shehar ka alag, 10-20 lakh order bhi AWS RDS sambhal leta. 15 km ka gola geohash / hexagon se. Feed ke liye fan-out (Twitter jaisa) bhi soch sakte, par restaurant itne nahi, isliye Redis. Menu Redis me TTL (3-4 min), chhotu dobara laaye; menu badle to DB se event, Redis update. Aakhri burger: atomic transaction, check aur ghatao ek saath. Auto-accept POS integration se hota hai, wo Zomato aur vendor ke andar ka, design me nahi.
 
 *Technical me:* "fan-out vs Redis" = push model vs pull + cache · "TTL + chhotu dobara le" = cache-aside with TTL · "DB se event, Redis update" = write pe cache invalidation.

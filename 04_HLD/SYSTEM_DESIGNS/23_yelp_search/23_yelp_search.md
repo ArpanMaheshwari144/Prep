@@ -52,24 +52,6 @@ NFR     1  band dukaan search me "Closed" dikhe (search thodi der peeche chalega
 **Numbers (Arpan):** Zomato jaisa aas-paas dhoondhne wala app, worldwide nahi (US me). Ek area me 10-20 hazaar log ek saath search,
 itna server sambhal leta; 5 lakh faltu number.
 
-**Dhaancha (tasveer):**
-
-```
-   +-----------------+     +------+     +---------------------+
-   |  User (Ravi)    | --> |  LB  | --> |  Yelp server (3-4)  |
-   |  lat / long     |     +------+     +---------------------+
-   +-----------------+                     |               |
-                                           v               v
-                              +-------------------+   +------------------------+
-                              |  Elasticsearch    |<--|  DB: AWS RDS Postgres  |
-                              |  search + aas-paas|   |  dukaan, menu, time,   |
-                              +-------------------+   |  rating (writes kam)   |
-                                       ^  event       +------------------------+
-                                       +-- badlaav aate hi
-
-   CDN nahi: app sirf US me, worldwide nahi
-```
-
 **Round me Arpan:** Yelp aas-paas dhoondhne wala app hai, Zomato jaisa. Writes kam hain, trillion writes nahi; isliye NoSQL ki zaroorat nahi, AWS RDS Postgres. Search ka kaam Elasticsearch karega. Ravi lat / long bhejega, aas-paas ke hexagon dekhenge (Uber jaisa), kam mile to ghera bada karte jayenge, phir rating se sort. Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte. DB me update hua to event Elasticsearch ko.
 
 *Technical me:* "event bhej do ES ko" = change event (DB -> search index sync) · "hexagon bada karte rahenge" = ring badhana (H3 k-ring) · "users ki rating se data theek" = crowdsourced data.
