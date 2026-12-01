@@ -288,6 +288,12 @@ company kya chahti hai us pe.
 **Asli naam:** do chhotu = redundant fetch, hot key lambi umar = longer TTL, alag-alag expire = TTL jitter (staggered
 expiry).
 
+**Maan lo India-Pakistan ka match, profile page ke upar live score ki patti, hazaron log refresh kar rahe:** score
+parchi (Redis) me rakhna majboori hai, warna har refresh DB pe. Lambi umar galat nahi, par score har ball badalta: umar
+1 minute aur chhakka laga to 1 minute purana score. Isliye score badla to chhotu turant parchi pe naya likh de.
+**Asli naam:** score badalte hi parchi pe naya = write-through (update on write) · lambi umar = sirf kam badalne wali key
+(profile) ke liye.
+
 **Maan lo wo chhotu DB pe atak gaya, DB zinda par bojh se dheema, 2 minute ho gaye:** dikkat chhotu ki nahi, DB ki hai.
 Aur chhotu bhejne ka fayda nahi. Padhne ke liye DB ki 2-3 copy rakho; chhotu ek copy dheemi dekhe to doosri pe jaaye,
 jawab cache me rakhe, aur 9,999 cache se le jaayein. Copy sync karna AWS (RDS) ka kaam.

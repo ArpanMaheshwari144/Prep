@@ -213,6 +213,12 @@ Nahi aaya to unme se ek aadmi pakdunga: ae bhai tu idhar aa, mote register pe ja
 
 *Technical me:* do chhotu = redundant fetch, hot key lambi umar = longer TTL, alag-alag expire = TTL jitter (staggered expiry).
 
+**▸ Maan lo India-Pakistan ka match hai, aur app ne profile page ke upar live score ki patti laga di. Har profile khulte hi score bhi aata hai, hazaron log refresh kar rahe. "Hot key ki umar badhao" wala tareeka yahan chalega?**
+
+**Arpan:** Score parchi (Redis) me rakhna to majboori hai, warna har refresh pe mote register se score uthega aur wo baith jaayega. Umar lambi karna galat nahi, ek tareeka hai, kab galat hai wo jagah batati hai. Profile din me ek baar badalta, wahan lambi umar theek. Score har ball badalta: umar 1 minute rakhi aur chhakka lag gaya, to 1 minute purana score dikhega. Isliye score badla to chhotu turant jaake parchi pe naya score likh de, umar ke bharose nahi.
+
+*Technical me:* score badalte hi parchi pe naya likhna = write-through (update on write) · lambi umar (longer TTL) = sirf kam badalne wali key (profile) ke liye.
+
 **▸ Maan lo wo ek chhotu DB pe jaake atak gaya, DB zinda hai par bojh se bahut dheema, 2 minute ho gaye. Baaki 9,999 kab tak rukenge?**
 
 **Arpan:** Yahan dikkat chhotu ki nahi, DB ki hai, to ilaaj bhi DB ka. 10-15 chhotu aur bhejne ka fayda nahi, wo bhi dheeme DB pe atkenge. Padhne wale zyada hain to DB ki 2-3 copy bana do: ek primary jo likhta hai, baaki padhne ke liye. Chhotu ne dekha ye copy dheemi hai, to use chhod ke doosri pe jaaye, wahan se jaldi jawab mila, cache me rakha, aur 9,999 sab free, cache se utha ke le gaye. Copy sync karna AWS (RDS) ka kaam hai, hamara nahi.
