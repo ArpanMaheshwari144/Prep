@@ -78,7 +78,8 @@ NFR     1  ginti consistent rahe, request kisi bhi server pe jaaye          -> k
         2  hamesha available: limiter / Redis gira to site na gire, failover -> kadam 6
         3  VPN se region badle to bhi had ek hi rahe, uske home region pe bhejo -> kadam 10
 
-Numbers nahi: rate limiter lagta hi tab jab traffic bahut (10-50 lakh request / sec); numbers se design nahi badalta
+Numbers nahi: rate limiter lagta hi tab jab traffic bahut (10-50 lakh request / sec); numbers se design nahi badalta.
+        Ek Redis kam pade to tukde + copy (sharding + replica), wo AWS sambhalta.
 ```
 
 ## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
