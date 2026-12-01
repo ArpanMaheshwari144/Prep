@@ -22,9 +22,10 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                                         v                v
                         +-----------------------+   +--------------------------------+
                         |  Redis: token bucket  |   |  Rate limiter ka DB            |
-                        |  har request = DECR   |   |  Postgres (user ke token,      |
-                        |  khatam to ruko,      |   |  kitni request); JSON jaisa    |
-                        |  phir bharega         |   |  ho to DynamoDB                |
+                        |  har request = DECR   |   |  Postgres: niyam (kis user ko  |
+                        |  khatam to ruko,      |   |  kitne token); chalti ginti    |
+                        |  phir bharega         |   |  Redis me. JSON jaisa ho to    |
+                        |                       |   |  DynamoDB                      |
                         +-----------------------+   +--------------------------------+
 
 LB is box me nahi: hum rate limiter bana rahe, LB aage-peeche kahin bhi ho sakta.
