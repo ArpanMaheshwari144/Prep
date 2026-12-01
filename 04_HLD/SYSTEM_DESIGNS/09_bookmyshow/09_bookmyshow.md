@@ -480,9 +480,12 @@ job DB se utha ke parchi theek kare, ulta kabhi nahi.
 **Asli naam:** mota register = source of truth (DB), SUCCESS ke upar PENDING nahi = conditional update (sirf tab likho
 jab abhi PENDING ho), haalat sirf aage = state machine, DB se parchi theek = reconciliation / sync job.
 
-Isi pe ek aur raasta (PENDING aur SUCCESS kram se): khabar pe number (PENDING 1, SUCCESS 2); 2 pehle aaye to 1 ka intezaar, phir kram se. 1 aaye hi na to
-1-2 second baad chhotu Razorpay se pooche "paisa kata?", kata hai to book. Ya dono status ek hi operation me.
-**Asli naam:** sequence number (out-of-order hold), timeout ke baad status poll, atomic update.
+Isi pe ek aur raasta (PENDING aur SUCCESS kram se; 15-Nov ke scene pe, asal me Razorpay PENDING bhejta hi nahi): khabar pe number (PENDING 1, SUCCESS 2); 2 pehle aaye to 1 ka intezaar, phir kram se. 1 aaye hi na to
+1-2 second baad chhotu Razorpay se pooche "paisa kata?", kata hai to book.
+**Asli naam:** sequence number (out-of-order hold), timeout ke baad status poll.
+
+**Arpan (1-Dec): Razorpay PENDING bhejta hi nahi.** PENDING hum khud likhte (Pay dabaya tab); Razorpay se bas itna: paisa kata ya nahi. Kata = SUCCESS, nahi = FAILED, jawab nahi to hamare DB me PENDING hi. Jawab chhotu poll karke laaye ya Razorpay webhook bheje. Der se aaya purana jawab SUCCESS ke upar na likhe, isliye pehle DB dekho.
+**Asli naam:** PENDING = hamara status, PSP se sirf final jawab (webhook / status poll), conditional update (haalat sirf aage).
 
 ```mermaid
 flowchart LR

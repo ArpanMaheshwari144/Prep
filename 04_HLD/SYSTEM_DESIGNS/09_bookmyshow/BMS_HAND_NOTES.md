@@ -423,7 +423,7 @@ Aur agar parchi pe galat reh gaya, to har 5-10 minute ek sync job chale: DB me k
 
 API dheemi ho sakti hai, purana jawab der se aa sakta hai, isliye hamesha DB dekh ke likho.
 
-**▸ Arpan ka doosra jawab (PENDING aur SUCCESS kram se, line by line)** PENDING aur SUCCESS kram se, line by line jaane chahiye, warna dikkat.
+**▸ Arpan ka doosra jawab (PENDING aur SUCCESS kram se, line by line)** (ye 15-Nov ke scene pe tha jisme Razorpay PENDING bhejta; asal me Razorpay PENDING bhejta hi nahi, neeche 1-Dec wala jawab) PENDING aur SUCCESS kram se, line by line jaane chahiye, warna dikkat.
 
 Maan le kisi ne 4 seat book ki, aur jo main banda hai jiske paas ticket hai wo aaya nahi, kya main baaki 3 ko jaane dunga? Nahi. Waise hi pehle PENDING rakhunga, phir SUCCESS.
 
@@ -432,9 +432,15 @@ Tu bol sakta hai server dheema ho jaayega; to ID me rakh lo, numbering kar do: h
 PENDING pehle pahunch gaya to badiya; SUCCESS pehle aa gaya to server dekhega "ye to 2 hai, isse pehle wala abhi aaya nahi", process nahi karega jab tak 1 na aaye, phir dono saath.
 
 Saare anklon (server) ko bol do: sab number se aayega, 2 pehle aaya to 1 ka intezaar. Chat me hum phone pe sort kar dete, par yahan seat aur paisa hai, grahak ko dikkat ho jaayegi.
-Maan lo PENDING (1) hum tak aaya hi nahi: ankal ji bolenge "SUCCESS ki parchi aa gayi, PENDING ki nahi". 1-2 second dekhenge, nahi aayi to ek chhotu ko Razorpay ke paas bhejo: "paisa kata ya nahi?" Kata hai to ankal ji iska sab kar do, raaste me koi server dheema hoga isliye wo aaya nahi. Ya PENDING aur SUCCESS ko ek hi operation me rakh do: ya dono hon ya koi nahi. Dono jawab valid.
+Maan lo PENDING (1) hum tak aaya hi nahi: ankal ji bolenge "SUCCESS ki parchi aa gayi, PENDING ki nahi". 1-2 second dekhenge, nahi aayi to ek chhotu ko Razorpay ke paas bhejo: "paisa kata ya nahi?" Kata hai to ankal ji iska sab kar do, raaste me koi server dheema hoga isliye wo aaya nahi.
 
-*Technical me:* parchi = DB me status, mota register = DB (sach) · "khabar pe number, 2 ruke jab tak 1" = sequence number + ordering (out-of-order hold), "1 aaya hi nahi to chhotu Razorpay se pooche" = timeout ke baad status poll, "ek operation" = dono status ek saath (atomic).
+*Technical me:* parchi = DB me status, mota register = DB (sach) · "khabar pe number, 2 ruke jab tak 1" = sequence number + ordering (out-of-order hold), "1 aaya hi nahi to chhotu Razorpay se pooche" = timeout ke baad status poll.
+
+**▸ Arpan (1-Dec): Razorpay PENDING bhejta hi nahi**
+
+PENDING hum khud likhte, jab Pay dabaya. Razorpay se bas itna poochhna: paisa kata ya nahi. Kata to SUCCESS, nahi kata to FAILED (clean bold); jawab nahi aaya to hamare DB me PENDING hi. Jawab chhotu poll karke laaye, ya Razorpay khud webhook (event) bhej de. Razorpay se PENDING aana sunne me hi ajeeb, wo to hum pehle se jaante. Bas dhyaan: der se aaya koi purana jawab SUCCESS ke upar na likhe, isliye likhne se pehle DB dekho (upar wala pehla jawab).
+
+*Technical me:* PENDING = hamara apna status (Pay pe), PSP se sirf final jawab (SUCCESS / FAILED) webhook ya status poll se; purana jawab SUCCESS ke upar nahi = conditional update (haalat sirf aage).
 
 *Technical me:* "ek mote register me sach" = source of truth (DB), "likhne se pehle DB dekho, SUCCESS ke upar PENDING nahi" = conditional update (sirf tab likho jab abhi PENDING ho) = state machine, haalat sirf aage jaati, "DB se parchi theek, ulta nahi" = reconciliation / sync job.
 
