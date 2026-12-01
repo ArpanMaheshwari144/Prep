@@ -63,6 +63,22 @@ Numbers 1 crore user, har second 1-2 lakh request (10-30 lakh bhi bol sakte); DA
         -> ek Redis ~1 lakh / sec jhelta -> Redis ke tukde (sharding, user id ke hash se) + har tukde ki copy (replica)
 ```
 
+**▸ Arpan ne round me aise bola (numbers + API)**
+
+**Arpan:** Numbers me DAU nahi, request ginte: rate limiter isliye banate ki request zyada aa rahi, unhe rokna hai. 1 crore user, har second 1-2 lakh request (10-30 lakh bhi bol sakte). Baaki wahi: token bucket, Lua script, OTP; baar-baar tode to WAF pe block; SMS ke liye line (Kafka).
+
+**Asli naam:** request / sec se tay: ek Redis kaafi ya tukde (sharding) + copy (replica); 1 crore dabbe ~1 GB, memory dikkat nahi.
+
+```
+API     POST  check          -> jaane do ya 429 (+ kitne second baad aana)
+        GET   limit          -> kitni had bachi
+        POST  reset          -> limit reset
+```
+
+**API (Arpan):** Pehle laga user wali API (GET / POST to koi bhi maarega), phir dimaag me aaya: rate limiter to hum andar bana rahe, to API bhi andar wali. Gateway / server poochhe: is user ki ginti kitni, jaane doon ya nahi; aur had reset karni ho to reset. Token bucket hi to had hai, to uski limit reset bhi karni padegi: GET laaye kitni hui, POST se limit reset.
+
+**Asli naam:** rate limiter = andar ki service, uski API gateway / server bulata (internal API), user seedha nahi.
+
 ---
 
 ## 1. Ravi ki script, dhadadhad SMS (ek bande ki had)
