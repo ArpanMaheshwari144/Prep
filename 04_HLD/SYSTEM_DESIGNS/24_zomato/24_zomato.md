@@ -49,16 +49,28 @@ ka part nahi; door se aa raha to late aayega. Rating / doori se sort aur 15 km t
 
 **FR / NFR (interview me pehle 2 minute):**
 ```
-FR      1  aas-paas (15 km) ke restaurant dikhao, rating ya doori se sort        -> kadam 1, 2
-        2  menu (keemat ke saath) dekho, order + pay karo, khana pahunche        -> kadam 0, 3
-        3  driver ko map pe track kar sake (Uber wali tracking)                  -> kadam 3
-        4  out of stock pehle hi dikhe                                           -> kadam 6, 8
-        (pehle sawaal: restaurant khud accept kare ya stock dekh ke auto-accept? hamara: stock ho to auto-accept, warna out of stock.)
-        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
-
-NFR     1  door se aaya khana thoda thanda ho sakta, garam ka jhootha vaada nahi -> kadam 4
-        2  aakhri plate do logon ko na bike: ginti ek jagah, "bacha >= 1 to ghatao" ek saath    -> kadam 7
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALE:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     E  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
 ```
+
+Zomato pe chala ke (Arpan, 2-Dec):
+```
+FR   aas-paas ke restaurant dekhe · menu dekha · dish order + pay · driver track
+NFR  A  available rahe (raat ko bhookh lagi aur app band, to Zomato kis kaam ka)
+     C  consistent: Limca ki jagah beer nahi · aakhri plate do logon ko na bike (atomic) · paisa do baar na kate (idempotent)
+     L  driver ki live tracking dikhe
+     khana garam = hamare haath me nahi, NFR nahi
+```
+
+Pehle sawaal: restaurant khud accept kare ya stock dekh ke auto-accept? (hamara: stock ho to auto-accept, warna out of stock) · paisa PSP (Razorpay jaisa) se, PSP black box; timeout kitna rakhein?
+
 **Numbers (Arpan):** Bangalore me ~5,000, average 8-10 hazaar DAU; India me 60-80 hazaar ya 1 lakh tak; Diwali pe peak
 ~50 hazaar ek saath. Bahut bada scale nahi, isliye NoSQL / Cassandra nahi: simple Postgres (AWS RDS, 2 replica).
 
