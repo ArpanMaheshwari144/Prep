@@ -194,8 +194,6 @@ flowchart LR
     style CT fill:#ffe8b3,stroke:#f59f00,stroke-width:3px,color:#000
 ```
 
----
-
 Disk aur copy alag kaam karte hain. Disk = Word me save ki hui file: machine restart hui to register
 bacha mila. Par machine band rahe tab tak koi nahi padh sakta, aur disk toot gayi to gaya. Isliye copy
 doosri machine pe: ek machine band, doosri se kaam chale.
@@ -204,6 +202,8 @@ Ek hi machine ho (chhoti company)? Copy ho hi nahi sakti, Kafka bhagwan nahi. Re
 aa jaata hai, par band rehne tak sab ruka. Raaste: AWS ki disk (EBS) pe rakho, wo machine marne pe nayi
 machine pe lag jaati hai · AWS ka MSK lo, AWS teen machine pe chalata hai · ya Kafka lagao hi mat, ek
 machine ka kaam DB ki outbox table ya AWS SQS se chal jaata hai.
+
+---
 
 ## 6. Outbox
 
