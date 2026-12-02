@@ -1,5 +1,13 @@
 # PriorityQueue: min-heap
 
+### Koi poochhe "PriorityQueue kaise kaam karta" to aise bolo
+
+```
+Java PriorityQueue default MIN-heap (C++ ulta MAX); max ke liye Comparator.reverseOrder().
+peek / poll / add = C++ top / pop / push. Top k = k size ki min-heap, O(n log k).
+Sirf upar wala pakka sabse chhota; println / for / new ArrayList<>(pq) sorted nahi, sorted chahiye to poll() karte jao.
+```
+
 ## Scene: tere DSA se (top k frequent, kth largest, Dijkstra = C++ priority_queue)
 
 ```
