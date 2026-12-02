@@ -10,6 +10,28 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 ---
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
+
+```
++-----------+     +-----+     +-------------------+     +-------+     +-------------+
+| User app  | --> | LB  | --> | Server (5-6, JWT, | --> | Kafka | --> |   workers   |
+| + cache   |     +-----+     |  stateless)       |     +-------+     +-------------+
++-----------+                 +-------------------+                     |         |
+      |                         |      ^       ^             dabbe bharo |         | tweet save
+      v                         |      |       |                        v         |
++-----------+                   |      |   feed padho     +----------------------+ |
+| CDN /edge |                   |      |       +--------- | Redis (kai copy)     | |
+| (garam)   |                   |      |                  | dabbe + celeb parchi | |
++-----------+                   |      |                  +----------------------+ |
+                                |      |                                           v
+                                |      |   poora tweet     +-------------------------+
+                                |      +------------------ | DB: Cassandra (tweet)   |
+                                v                          |     Neo4j (follow)      |
+                          +-----------+                    |     Postgres (user)     |
+                          | S3 video  |                    |     Mongo/Dynamo (JSON) |
+                          | presigned |                    +-------------------------+
+                          +-----------+
+```
+
 ```
 Ravi  -->  LB  -->  tweet server  -->  Kafka ("post ho gaya, nikal")  -->  workers
                                                                             |
@@ -17,7 +39,7 @@ Ravi  -->  LB  -->  tweet server  -->  Kafka ("post ho gaya, nikal")  -->  worke
                     Kohli / SRK ki alag parchi (10-15 copy)                     (celeb: padhte waqt milao)
                                 |
    feed khule:  dabba + celeb parchi milao, ranking, number se poora tweet (photo CDN se)
-   asli maal:   Cassandra (user id se baanto, 3 copy), purane tweet S3, follow ka track Neo4j
+   asli maal:   Cassandra (user id se baanto, 3 copy), purane tweet S3, follow ka track Neo4j, user / sign in Postgres
    video:       S3 presigned URL -> workers 4 size banayein -> CDN -> phone tukde kheenche
    region:      India branch + US branch, aapas me baat
 
@@ -50,6 +72,14 @@ Ravi  -->  LB  -->  tweet server  -->  Kafka ("post ho gaya, nikal")  -->  worke
 Arpan: Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua, Elon ne SpaceX me ye kiya, SpaceX aur Tesla ka merger. Instagram bhi yahi karta: main kisi ko follow nahi karta tha phir bhi bahut kuch aata; GTA 6 baar-baar search kiya to GTA 6 aane laga.
 Technical me: "khaali page nahi, trending dikhao" = cold start / recommendation (follow ke alawa), "jo search kiya wahi aane laga" = interest se ranking, "scroll me dohrav nahi" = cursor (kadam 18).
 
+Arpan (round, 2-Dec): Ek DB nahi, Twitter me data bahut: tweet Cassandra, kaun kisko follow kare Neo4j, user ka account Postgres, JSON jaisa kuch ho to Mongo / Dynamo; sabki replica, Cassandra apni ring se khud. Mere 100 follower hain to sabki feed me daal do, chutkiyon ka kaam; papa bolein 10 ghar khabar pahunchao to pahuncha dunga, 1000 bolein to ek group bana dunga, sab wahin se padhein. Virat ke 10 crore: fan-out mat karo, ek jagah likh do, jo khole wahin se padhe; ek Redis nahi jhelega to kai copy, India me fan zyada to paas ke edge pe; edge chhote hote, wahan sirf garam cheez (world cup wala tweet), saal purana koi maange to le aao. Arpan ka tweet 8,000 feed me: Kafka, "post ho gaya", peeche worker; pehle save phir push, status rakh lo. Video S3, presigned URL, 144 se 1080p.
+
+```
+API     POST  tweet        -> tweet / photo / video
+        GET   feed         -> home feed
+        GET   user/{id}    -> kisi ke tweet (Virat ke)
+```
+
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
@@ -67,6 +97,8 @@ NFR     1  feed ~200 ms me (40 din baad aaya to thodi der chalegi)            ->
         2  2-5 sec purani chalegi (isliye pehle se bana sakte)                -> kadam 4, 5b
         3  27 crore wale celeb ka tweet bhi sambhle                           -> kadam 2, 5
         4  duniya bhar ke user: paas ki branch se tez, door ka tweet bhi dikhe -> kadam 8, 9
+        5  tweet delete kiya to sabki feed se hate                         -> kadam 16
+        6  naya follow kiya to uske tweet bhi feed me aayein               -> kadam 1b
 Numbers ~50 crore user, 50 crore tweet / din = ~5,800 / sec · ek aadmi ~500 ko follow · shaam 8 baje 5 crore ek saath
         -> padhna : likhna ~50 : 1, isliye feed pehle se taiyaar rakho
 ```
@@ -87,6 +119,9 @@ inbox se.
 
 **Maan lo Ravi ne aaj Amit ko follow kiya, Amit ke pichhle hafte ke 20 tweet Ravi ke dabbe me kabhi gaye hi nahi:** Main Twitter ki service pe baitha hoon, dekha Ravi ne abhi Amit ko follow kiya. Amit ne jo pehle daala hai wo Ravi ki feed me seedha push kar do, jaise Instagram pe follow karte hi purani reels dikhti. Aage Amit jo naya daalega wo waise hi chala jaayega.
 **Asli naam:** "follow karte hi purane push" = backfill on follow, "naya waise hi" = fanout on write (kadam 1).
+
+**Isi pe ek aur jawab (2-Dec):** Ravi upar jaake refresh kare, tab Twitter dekhe Ravi ne kisko naya follow kiya (Arpan, Shahrukh), unke tweet laake feed me daal de; isiliye refresh pe gola kuch second ghoomta.
+**Asli naam:** backfill on read (lazy backfill).
 
 **Maan lo Ravi ne Arpan ko unfollow kiya, par dabbe me Arpan ke 50 purane tweet pade hain:** Feed sirf follow walon se nahi banti: main khud Elon, Sachin, Kohli ko follow nahi karta, phir bhi mujhe unke tweet dikhte, kyunki Twitter / Instagram ka kaam hi engage rakhna hai; kuch follow na karo to bhi khaali page nahi dikhta. Unfollow ke baad pade hue tweet turant gayab nahi honge, par naye aane band, aur jaise-jaise feed banegi Arpan ke tweet dheere-dheere kam ho jaayenge.
 **Asli naam:** "turant gayab nahi, dheere kam" = dabba saaf nahi karte (lazy, purge nahi), naye fanout band, ranking (kadam 17) neeche karti; feed me follow ke alawa recommendation bhi.
