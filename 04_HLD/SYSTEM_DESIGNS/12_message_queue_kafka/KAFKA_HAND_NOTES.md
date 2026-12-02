@@ -68,6 +68,42 @@ Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
 
 *Technical me:* distributed append-only log · consumer group apne offset se padhta · padhne se mitta nahi, isliye replay.
 
+**▸ Kafka ke andar: ek order ka safar (2-Dec)**
+
+```
+ Arpan: order #101 PAY, phir #101 CANCEL
+        |
+        v
+ +------------------+
+ | Order Service    |   key = order id (101)
+ | (producer)       |   hash(101) -> gate 0   (pay aur cancel dono ek hi gate me,
+ +------------------+                         isliye kram nahi bigadta)
+        |
+        v
+ +--------------------------- Kafka: line "orders" ---------------------------+
+ |                                                                            |
+ |  gate 0 (partition 0)                 gate 1 (partition 1)                 |
+ |  +------------------------------+     +------------------------------+     |
+ |  | Broker 2 = LEADER            |     | Broker 3 = LEADER            |     |
+ |  | register (disk pe .log):     |     | register:                    |     |
+ |  |  0: #101 PAY                 |     |  0: #205 PAY                 |     |
+ |  |  1: #101 CANCEL  <- aakhir me|     |  ...                         |     |
+ |  +------------------------------+     +------------------------------+     |
+ |     copy: Broker 3, Broker 1             copy: Broker 1, Broker 2          |
+ |     (leader se dekh ke utaarte)                                            |
+ +----------------------------------------------------------------------------+
+        |                                 |
+        v                                 v
+ +----------------------+     +----------------------+
+ | Email room (group)   |     | Inventory room       |     har room ki apni parchi:
+ | parchi: gate0 -> 2   |     | parchi: gate0 -> 1   |     email dono padh chuka,
+ +----------------------+     +----------------------+     inventory abhi CANCEL padhega
+```
+
+1. Order Service order id se gate chunti hai. Same order hamesha same gate me jaata hai, isliye PAY pehle aur CANCEL baad me hi rehta hai.
+2. Gate ka leader broker apne register ke aakhir me jodta hai. Do copy doosre brokers pe rehti hain.
+3. Har room (consumer group) apni parchi (offset) se padhta hai. Padhne se kuch mitta nahi, isliye dono room alag raftaar se chal sakte hain.
+
 **▸ Arpan ne round me aise bola (2-Dec, dhaancha upar Ek nazar me)**
 
 **Arpan:** Kafka ek tube hai, beech ki line: Amazon pe order kiya to SMS, email, confirmation ke liye app pe baithe nahi rehte, wo peeche aata rehta, wahi Kafka. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match, lakhon log ek gate pe: Kafka bola line lagao; ek line bahut lambi to 10 gate kholo, bheed baant do (partition). Bahar koi kisi bhi gate se aaye, kram nahi; par line me lagte hi kram tay. Jaise classroom: bachche kisi bhi darwaze se aayein, prayer me roll number se lagte; Kafka partition ke andar kram rakhta, bahar se lena-dena nahi. Arpan ka pay ek gate pe aur cancel doosre pe gaya, pehle cancel phir pay to dikkat: key laga do, Arpan ki saari khabar ek hi partition me, Priya ki doosre me. Koi line rok ke khada, baar-baar fail: bouncer use nikaale, DLQ me daal ke investigate. 42 andar gaye to bookmark 43 pe (offset), har room ka apna. Ek kamre me kai checker (consumer group), ek ticket ek hi baar punch; do baar aaya to ticket ki pakki id se pakda (idempotency), Kafka kam se kam ek baar to pahunchata (at-least-once). User seedha Kafka me nahi jaata: Arpan ne Order dabaya, Amazon ka Order Service save karke Kafka me daalta (producer), Amazon ke hi worker (email, inventory) uthate (consumer).

@@ -59,6 +59,42 @@ Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
 **Kafka khud kahan rehta (2-Dec):** Apache Kafka ek third party middleware, Postgres jaisa software: alag machines pe install (ya AWS MSK), wahi Kafka ke server. Log unhi machines ki disk pe ek file, har message aakhir me judta; koi alag DB nahi, copy doosri machine ki disk pe; service seedha Kafka ko bhejti, beech me LB nahi.
 **Asli naam:** brokers · disk pe append-only log (har partition ki file) · replica doosre broker pe · producer seedha leader broker ko.
 
+**▸ Kafka ke andar: ek order ka safar (2-Dec)**
+
+```
+ Arpan: order #101 PAY, phir #101 CANCEL
+        |
+        v
+ +------------------+
+ | Order Service    |   key = order id (101)
+ | (producer)       |   hash(101) -> gate 0   (pay aur cancel dono ek hi gate me,
+ +------------------+                         isliye kram nahi bigadta)
+        |
+        v
+ +--------------------------- Kafka: line "orders" ---------------------------+
+ |                                                                            |
+ |  gate 0 (partition 0)                 gate 1 (partition 1)                 |
+ |  +------------------------------+     +------------------------------+     |
+ |  | Broker 2 = LEADER            |     | Broker 3 = LEADER            |     |
+ |  | register (disk pe .log):     |     | register:                    |     |
+ |  |  0: #101 PAY                 |     |  0: #205 PAY                 |     |
+ |  |  1: #101 CANCEL  <- aakhir me|     |  ...                         |     |
+ |  +------------------------------+     +------------------------------+     |
+ |     copy: Broker 3, Broker 1             copy: Broker 1, Broker 2          |
+ |     (leader se dekh ke utaarte)                                            |
+ +----------------------------------------------------------------------------+
+        |                                 |
+        v                                 v
+ +----------------------+     +----------------------+
+ | Email room (group)   |     | Inventory room       |     har room ki apni parchi:
+ | parchi: gate0 -> 2   |     | parchi: gate0 -> 1   |     email dono padh chuka,
+ +----------------------+     +----------------------+     inventory abhi CANCEL padhega
+```
+
+1. Order Service order id se gate chunti hai. Same order hamesha same gate me jaata hai, isliye PAY pehle aur CANCEL baad me hi rehta hai.
+2. Gate ka leader broker apne register ke aakhir me jodta hai. Do copy doosre brokers pe rehti hain.
+3. Har room (consumer group) apni parchi (offset) se padhta hai. Padhne se kuch mitta nahi, isliye dono room alag raftaar se chal sakte hain.
+
 Arpan (round, 2-Dec): Kafka beech ki tube: order kiya to SMS / email ke liye app pe baithe nahi rehte, peeche aata rehta. Khabar khoye nahi, do baar na aaye. Lakhon log ek gate pe: line lagao, lambi ho to 10 gate (partition). Bahar kisi bhi gate se aao, line me lagte hi kram tay; jaise classroom me bachche kahin se aayein, prayer me roll number se. Arpan ka pay aur cancel ek hi partition me (key), Priya ka doosre me. Line roke wo bouncer nikaale, DLQ. 42 andar to bookmark 43 (offset), har room ka apna. Ek kamre me kai checker (consumer group), ek ticket ek baar punch; dobara aaya to pakki id se pakdo (idempotency), Kafka kam se kam ek baar pahunchata (at-least-once). User seedha Kafka me nahi: Order Service save karke daalta (producer), Amazon ke worker uthate (consumer).
 
 ```
