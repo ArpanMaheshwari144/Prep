@@ -33,12 +33,12 @@ phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (o
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
 FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
-NFR  System kaise chale? SCALE:
+NFR  System kaise chale? SCALD:
      S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
      C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
      A  Availability       zaroorat ke waqt band na ho
      L  Latency            kitna tez
-     E  Durability         kho na jaaye
+     D  Durability         kho na jaaye
      Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
 ```
 
