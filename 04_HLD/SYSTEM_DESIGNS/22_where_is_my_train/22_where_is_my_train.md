@@ -44,10 +44,10 @@ NFR  System kaise chale? SCALE:
 
 Train pe chala ke (Claude ne likha, Arpan ke kehne pe, 2-Dec; isi file ke kadam se):
 ```
-FR   train kahan hai dekho · late hai to kitni + kab pahunchegi · station pe dost bhi dekh sake
+FR   koi bhi train kahan hai dekhe (train me ho ya bahar) · late hai to kitni + kab pahunchegi
 NFR  A  net / GPS band ho tab bhi chale (tower se andaza, list phone me)
      C  jagah range me sahi (5-10 km), time = expected, pakka nahi
-     L  dost ke phone tak khabar jaldi pahunche · battery na khaaye (GPS nahi)
+     L  jagah / delay ki khabar jaldi pahunche · battery na khaaye (GPS nahi)
      Jio ka data / naya tower = hamare haath me nahi, NFR nahi
 ```
 
