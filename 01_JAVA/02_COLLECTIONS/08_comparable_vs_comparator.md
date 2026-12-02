@@ -1,5 +1,14 @@
 # Comparable vs Comparator
 
+### Koi poochhe "Comparable vs Comparator" to aise bolo
+
+```
+Comparable class ke andar likha jaata hai (compareTo), class ka ek default kram, jaise id.
+Comparator class ke bahar, jitne chaho utne kram (naam se, rating se), class ko chhede bina.
+Compare ka jawab: minus = pehla aage, plus = doosra aage, 0 = barabar.
+a - b kabhi mat likho, Integer.compare / Long.compare likho.
+```
+
 ## Scene: tere DSA se
 
 Meeting rooms aur merge intervals me tu C++ me ye likhta hai:
