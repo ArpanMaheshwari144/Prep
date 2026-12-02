@@ -1,5 +1,13 @@
 # fail-fast vs fail-safe
 
+### Koi poochhe "fail-fast vs fail-safe" to aise bolo
+
+```
+fail-fast (ArrayList, HashMap): loop ke beech list badli to turant CME, galat data se achha.
+fail-safe: CopyOnWriteArrayList purani copy pe chalta (har add pe nayi copy, likhna kam ho tab);
+ConcurrentHashMap copy nahi banata, beech ka badlaav dikhe ya na dikhe.
+```
+
 Ek thread wala hissa (modCount kya hai, Java ne aisa kyun banaya, loop me remove pe kya hota, S102 pe chup skip)
 [05_iterator_vs_listiterator.md](05_iterator_vs_listiterator.md) me hai. Yahan sirf nayi baat: jab DO THREAD ek hi list
 ko chhoote hain.
