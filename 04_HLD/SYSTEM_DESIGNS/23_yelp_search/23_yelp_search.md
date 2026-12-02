@@ -37,18 +37,32 @@ Ek nazar ke purane dhaanche se: Elasticsearch = search ki copy (aas-paas + text 
 
 **Arpan ka nichod:** "Yelp = Uber aur search ka mixture. Aas-paas ka salon / restaurant dhoondho, rating padho, wahan chale jao ya contact karo. Uber me driver chalta, yahan dukaan khadi rehti; isliye bas aas-paas + search."
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
 Arpan: Koi bhi kuch dhoondhe to use aas-paas ka search milna chahiye, jaise Zomato karta; kisi ne kuch dhoondha aur mil gaya aas-paas ki range me, geo filter wahi. Iska FR simple hi hai, aas-paas ka dhoondha mila, bas. Yelp chhota hai, FR / NFR bhi chhote hi banenge. Kadam 1 aur 4 FR me, 2 aur 3 NFR me.
 Technical me: FR = geo search (fuzzy bhi) + sort; NFR = DB aur search ka sync (Closed badge, change event + raat ki job).
 
 **FR / NFR (interview me pehle 2 minute):**
 ```
-FR      1  kuch bhi dhoondho (galat spelling pe bhi), aas-paas ki range me mile   -> kadam 1
-        2  sort user chune: doori se ya rating se                                 -> kadam 4
-
-NFR     1  band dukaan search me "Closed" dikhe (search thodi der peeche chalega) -> kadam 2
-        2  menu / dukaan badle to search me jaldi aaye; event chhoote to raat ki job pakde -> kadam 3
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALE:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     E  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
 ```
+
+Yelp pe chala ke (Arpan, 2-Dec):
+```
+FR   kuch bhi search karo, aas-paas ki cheezein dikhein (chhota app, bas yahi)
+NFR  S  bahut saare user aayein to app na gire
+     C  jhooth na dikhe: address / dukaan ki jaankari sahi
+     A  system available rahe
+     L  search tez ho
+     jhootha review = hamare haath me nahi, NFR nahi
+```
+
 **Numbers (Arpan):** Zomato jaisa aas-paas dhoondhne wala app, worldwide nahi (US me). Ek area me 10-20 hazaar log ek saath search,
 itna server sambhal leta; 5 lakh faltu number.
 
