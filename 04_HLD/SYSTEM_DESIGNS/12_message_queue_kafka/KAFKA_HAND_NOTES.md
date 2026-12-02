@@ -55,8 +55,7 @@ NFR     khabar kabhi na khoye                                               -> k
         ek service dheemi ho to baaki na rukein                             -> kadam 2, 4b, 4c, 9, 10
         ek kharab khabar line na roke                                       -> kadam 8, 8b
         bheed aaye (khabar achanak badh jaayein) to bhi dikkat na ho        -> kadam 10
-Numbers roz 10 crore khabar = ~1,200 / sec, bheed me ~5,000 / sec · ek checker ~500 / sec -> 10 checker, gate 30 (aage checker badhane ki jagah)
-        ek khabar ~1 KB -> roz ~100 GB, 7 din x 3 copy = ~2 TB disk
+Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
 ```
 
 **▸ Kafka khud kahan rehta, uska data kahan? (2-Dec)**

@@ -53,8 +53,7 @@ NFR     khabar kabhi na khoye                                               -> k
         ek service dheemi ho to baaki na rukein                             -> kadam 2, 4b, 4c, 9, 10
         ek kharab khabar line na roke                                       -> kadam 8, 8b
         bheed aaye (khabar achanak badh jaayein) to bhi dikkat na ho        -> kadam 10
-Numbers roz 10 crore khabar = ~1,200 / sec, bheed me ~5,000 / sec · ek checker ~500 / sec -> 10 checker, gate 30 (aage checker badhane ki jagah)
-        ek khabar ~1 KB -> roz ~100 GB, 7 din x 3 copy = ~2 TB disk
+Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
 ```
 
 **Kafka khud kahan rehta (2-Dec):** Apache Kafka ek third party middleware, Postgres jaisa software: alag machines pe install (ya AWS MSK), wahi Kafka ke server. Log unhi machines ki disk pe ek file, har message aakhir me judta; koi alag DB nahi, copy doosri machine ki disk pe; service seedha Kafka ko bhejti, beech me LB nahi.
