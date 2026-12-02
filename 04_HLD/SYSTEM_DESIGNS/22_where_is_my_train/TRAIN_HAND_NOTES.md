@@ -45,7 +45,7 @@ NFR  System kaise chale? SCALE:
      Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
 ```
 
-Train pe chala ke (Claude ne likha, Arpan ke kehne pe, 2-Dec; isi file ke kadam se):
+Train pe chala ke:
 ```
 FR   koi bhi train kahan hai dekhe (train me ho ya bahar) · late hai to kitni + kab pahunchegi
 NFR  A  net / GPS band ho tab bhi chale (tower se andaza, list phone me)
