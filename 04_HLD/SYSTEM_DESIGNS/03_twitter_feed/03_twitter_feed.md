@@ -30,18 +30,12 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                           | S3 video  |                    |     Mongo/Dynamo (JSON) |
                           | presigned |                    +-------------------------+
                           +-----------+
-```
 
-```
-Ravi  -->  LB  -->  tweet server  -->  Kafka ("post ho gaya, nikal")  -->  workers
-                                                                            |
-                    har follower ka dabba (Redis, sirf last 500)  <---------+   (chhote user: likhte waqt bhar do)
-                    Kohli / SRK ki alag parchi (10-15 copy)                     (celeb: padhte waqt milao)
-                                |
-   feed khule:  dabba + celeb parchi milao, ranking, number se poora tweet (photo CDN se)
-   asli maal:   Cassandra (user id se baanto, 3 copy), purane tweet S3, follow ka track Neo4j, user / sign in Postgres
-   video:       S3 presigned URL -> workers 4 size banayein -> CDN -> phone tukde kheenche
-   region:      India branch + US branch, aapas me baat
+ Ek nazar ke purane dhaanche se: Ravi --> LB --> tweet server --> Kafka ("post ho gaya, nikal") --> workers ·
+   chhote user: likhte waqt har follower ka dabba bharo (Redis, sirf last 500) · celeb (Kohli / SRK): alag parchi (10-15 copy),
+   padhte waqt milao · feed khule: dabba + celeb parchi milao, ranking, number se poora tweet (photo CDN se) ·
+   asli maal: Cassandra (user id se baanto, 3 copy), purane tweet S3, follow Neo4j, user / sign in Postgres ·
+   video: S3 presigned URL -> workers 4 size -> CDN -> phone tukde kheenche · region: India + US branch, aapas me baat
 
  1   500 logon ke tweet milao, feed 6-7 sec     ->  pehle se dabbe me rakho (fan-out on write)
  1b  naya follow, purane tweet dabbe me nahi    ->  follow karte hi purane push (backfill)
