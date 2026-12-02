@@ -154,8 +154,8 @@ flowchart TB
 Bheed bahut hai, akela admin nahi sambhal pa raha. To inke liye aur gate khade karo, har gate ke andar apni line. Yahi Kafka karta hai: broker,
 partition, aur unke andar line. Kaun kis gate pe jaaye, wahan hash aa gaya.
 
-**Asli naam:** aur gate = partition (yahan 30, alag broker pe), har gate ke andar apni line = kram sirf ek partition
-ke andar, kaun kis gate pe, hash = key ka hash se partition (`hash(order id) % 30`), isliye key = order id (kram sirf ek partition ke andar pakka hai, poore topic me nahi).
+**Asli naam:** aur gate = partition (alag broker pe), har gate ke andar apni line = kram sirf ek partition
+ke andar, kaun kis gate pe, hash = key ka hash se partition (`hash(order id) % gate ki ginti`), isliye key = order id (kram sirf ek partition ke andar pakka hai, poore topic me nahi).
 
 **Maan lo bahar ka ticket counter (Order Service) order #A7 ki do khabar bhejta hai, "paid" partition 2 me, "shipped" partition 5 me, 5 wala tez, shipped pehle chal gaya:** alag
 mat bhejo, key se ek partition: A7 ki saari khabar ek line me, A8 ki ek me. Ek line ke andar kram pakka, pehle paid phir
@@ -175,7 +175,7 @@ flowchart TB
     subgraph GT["AUR GATE (har gate me apni line)"]
         G1["Gate 1<br/>(partition)"]:::card
         G2["Gate 2<br/>(partition)"]:::card
-        GN["... Gate 30<br/>(partition)"]:::card
+        GN["... Gate N<br/>(partition)"]:::card
     end
     U --> H
     H --> G1
