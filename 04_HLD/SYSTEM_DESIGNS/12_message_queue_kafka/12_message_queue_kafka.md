@@ -65,35 +65,39 @@ Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
  Arpan: order #101 PAY, phir #101 CANCEL
         |
         v
- +------------------+
- | Order Service    |   key = order id (101)
- | (producer)       |   hash(101) -> gate 0   (pay aur cancel dono ek hi gate me,
- +------------------+                         isliye kram nahi bigadta)
+ +---------------------------+
+ | Ticket counter            |   Order Service (producer)
+ | key = order id (101)      |   hash(101) -> gate 0: PAY aur CANCEL ek hi gate,
+ +---------------------------+   isliye kram nahi bigadta
         |
-        v
- +--------------------------- Kafka: line "orders" ---------------------------+
+        v   STADIUM KE BAHAR: bheed, line lagi (line = topic "orders")
+ +=========================== STADIUM "orders" ===============================+
  |                                                                            |
- |  gate 0 (partition 0)                 gate 1 (partition 1)                 |
+ |  GATE 0 (partition 0)                 GATE 1 (partition 1)                 |
  |  +------------------------------+     +------------------------------+     |
- |  | Broker 2 = LEADER            |     | Broker 3 = LEADER            |     |
+ |  | admin = Broker 2 (LEADER)    |     | admin = Broker 3 (LEADER)    |     |
  |  | register (disk pe .log):     |     | register:                    |     |
  |  |  0: #101 PAY                 |     |  0: #205 PAY                 |     |
  |  |  1: #101 CANCEL  <- aakhir me|     |  ...                         |     |
  |  +------------------------------+     +------------------------------+     |
- |     copy: Broker 3, Broker 1             copy: Broker 1, Broker 2          |
- |     (leader se dekh ke utaarte)                                            |
- +----------------------------------------------------------------------------+
-        |                                 |
-        v                                 v
- +----------------------+     +----------------------+
- | Email room (group)   |     | Inventory room       |     har room ki apni parchi:
- | parchi: gate0 -> 2   |     | parchi: gate0 -> 1   |     email dono padh chuka,
- +----------------------+     +----------------------+     inventory abhi CANCEL padhega
+ |     register ki copy: Broker 3, 1        copy: Broker 1, 2                 |
+ |     (admin se dekh ke utaarte)                                             |
+ |                                                                            |
+ |   ---------------- STADIUM KE ANDAR: log andar chale gaye ---------------  |
+ |                                                                            |
+ |  +------------------------+      +------------------------+                |
+ |  | Email kamra (group)    |      | Inventory kamra        |                |
+ |  | checker 1, checker 2   |      | checker 1              |                |
+ |  | bookmark: gate0 -> 2   |      | bookmark: gate0 -> 1   |                |
+ |  +------------------------+      +------------------------+                |
+ +============================================================================+
+   har kamre ka apna bookmark (offset): Email dono padh chuka,
+   Inventory abhi CANCEL padhega. Padhne se register se kuch nahi mitta.
 ```
 
-1. Order Service order id se gate chunti hai. Same order hamesha same gate me jaata hai, isliye PAY pehle aur CANCEL baad me hi rehta hai.
-2. Gate ka leader broker apne register ke aakhir me jodta hai. Do copy doosre brokers pe rehti hain.
-3. Har room (consumer group) apni parchi (offset) se padhta hai. Padhne se kuch mitta nahi, isliye dono room alag raftaar se chal sakte hain.
+1. Ticket counter (Order Service) order id se gate chunta hai. Same order hamesha same gate me jaata hai, isliye PAY pehle aur CANCEL baad me hi rehta hai.
+2. Gate ka admin (leader broker) apne register ke aakhir me jodta hai. Register ki do copy doosre brokers pe rehti hain.
+3. Andar har kamra (consumer group) apne bookmark (offset) se padhta hai. Padhne se kuch mitta nahi, isliye dono kamre alag raftaar se chal sakte hain.
 
 Arpan (round, 2-Dec): Kafka beech ki tube: order kiya to SMS / email ke liye app pe baithe nahi rehte, peeche aata rehta. Khabar khoye nahi, do baar na aaye. Lakhon log ek gate pe: line lagao, lambi ho to 10 gate (partition). Bahar kisi bhi gate se aao, line me lagte hi kram tay; jaise classroom me bachche kahin se aayein, prayer me roll number se. Arpan ka pay aur cancel ek hi partition me (key), Priya ka doosre me. Line roke wo bouncer nikaale, DLQ. 42 andar to bookmark 43 (offset), har room ka apna. Ek kamre me kai checker (consumer group), ek ticket ek baar punch; dobara aaya to pakki id se pakdo (idempotency), Kafka kam se kam ek baar pahunchata (at-least-once). User seedha Kafka me nahi: Order Service save karke daalta (producer), Amazon ke worker uthate (consumer).
 
