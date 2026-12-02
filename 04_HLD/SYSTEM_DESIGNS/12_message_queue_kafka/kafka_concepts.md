@@ -196,6 +196,15 @@ flowchart LR
 
 ---
 
+Disk aur copy alag kaam karte hain. Disk = Word me save ki hui file: machine restart hui to register
+bacha mila. Par machine band rahe tab tak koi nahi padh sakta, aur disk toot gayi to gaya. Isliye copy
+doosri machine pe: ek machine band, doosri se kaam chale.
+
+Ek hi machine ho (chhoti company)? Copy ho hi nahi sakti, Kafka bhagwan nahi. Restart pe disk se wapas
+aa jaata hai, par band rehne tak sab ruka. Raaste: AWS ki disk (EBS) pe rakho, wo machine marne pe nayi
+machine pe lag jaati hai · AWS ka MSK lo, AWS teen machine pe chalata hai · ya Kafka lagao hi mat, ek
+machine ka kaam DB ki outbox table ya AWS SQS se chal jaata hai.
+
 ## 6. Outbox
 
 Arpan ne ticket cancel kiya. Ticket counter (Order Service) ko do kaam karne the: apne DB me "order = cancel" likhna,
@@ -249,6 +258,12 @@ flowchart LR
     I -- "panna 1, do line aage" --> L
     style S2 fill:#ffe8b3,stroke:#f59f00,stroke-width:3px,color:#000
 ```
+
+Register hi kyun, kuch aur kyun nahi? RAM me rakhte to machine band hote hi sab gaya, aur RAM chhoti hai.
+DB (Postgres table) me rakhte to DB har nayi line pe index banata, lock leta; Kafka ko ye chahiye hi nahi,
+use kabhi "Arpan wali line dhoondho" ya "beech ki line badlo" nahi karna. Use sirf do kaam chahiye: aakhir
+me jodna aur kisi panne se aage padhna. Register yahi do kaam sabse saste me karta hai. Tez register ki
+wajah se hai, SSD ki wajah se nahi; saadi hard disk pe bhi chalta hai.
 
 Pehle kahan dekha: kaato mat, neeche likho = Banking 4 (ledger) · mahine ke mahine tod do = Banking 11 · ID se seedha
 page, 1 lakh panne nahi palatne = Twitter 16.

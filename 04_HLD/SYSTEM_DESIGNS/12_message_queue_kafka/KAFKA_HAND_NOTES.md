@@ -64,6 +64,10 @@ Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
 
 *Technical me:* Kafka machines = brokers · disk pe append-only log (har partition ki apni file) · copy = replica doosre broker pe · producer seedha partition ke leader broker ko bhejta (LB nahi).
 
+**Arpan (Kafka hai kya, 2-Dec):** Kafka ek register hai jisme bas likhte jao, pel ke likhte jao; jise jo chahiye wo apni jagah (offset) se le le. Arpan ka order hua, email bhejna, SMS bhejna, sab likha jaata, offset aage badhta. Kahin gadbad hui to offset peeche karke dobara chala lo (replay). Kafka ke andar LB nahi hota; banane me lage honge, par andar nahi, Postgres jaisa.
+
+*Technical me:* distributed append-only log · consumer group apne offset se padhta · padhne se mitta nahi, isliye replay.
+
 **▸ Arpan ne round me aise bola (2-Dec, dhaancha upar Ek nazar me)**
 
 **Arpan:** Kafka ek tube hai, beech ki line: Amazon pe order kiya to SMS, email, confirmation ke liye app pe baithe nahi rehte, wo peeche aata rehta, wahi Kafka. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match, lakhon log ek gate pe: Kafka bola line lagao; ek line bahut lambi to 10 gate kholo, bheed baant do (partition). Bahar koi kisi bhi gate se aaye, kram nahi; par line me lagte hi kram tay. Jaise classroom: bachche kisi bhi darwaze se aayein, prayer me roll number se lagte; Kafka partition ke andar kram rakhta, bahar se lena-dena nahi. Arpan ka pay ek gate pe aur cancel doosre pe gaya, pehle cancel phir pay to dikkat: key laga do, Arpan ki saari khabar ek hi partition me, Priya ki doosre me. Koi line rok ke khada, baar-baar fail: bouncer use nikaale, DLQ me daal ke investigate. 42 andar gaye to bookmark 43 pe (offset), har room ka apna. Ek kamre me kai checker (consumer group), ek ticket ek hi baar punch; do baar aaya to ticket ki pakki id se pakda (idempotency), Kafka kam se kam ek baar to pahunchata (at-least-once). User seedha Kafka me nahi jaata: Arpan ne Order dabaya, Amazon ka Order Service save karke Kafka me daalta (producer), Amazon ke hi worker (email, inventory) uthate (consumer).
