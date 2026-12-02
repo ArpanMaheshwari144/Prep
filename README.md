@@ -134,7 +134,7 @@ SAFAR (March: khaali folder)  ->  aaj (2-Dec)
 - ★★ **HAND NOTES** — Arpan ke shabd, revision yahin se.
   - [01 URL (token counter)](04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [02 rate limiter (OTP button)](04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
-  - [03 twitter (Ravi + King Kohli)](04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md)
+  - [03 twitter (Ravi + King Kohli)](04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [04 notification (Arpan ka order)](04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md)
   - [05 stock (Arpan-Ravi)](04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md)
   - [06 payment (dukaan pe pay)](04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
