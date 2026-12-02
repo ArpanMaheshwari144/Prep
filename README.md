@@ -4,10 +4,10 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 **Har heading/link click → seedha wahi note ya folder khul jaata.** Har section ke saath **Kya hai** + **Kyu matter karta** likha hai — kholne se pehle hi pata chal jaaye.
 
 ```
-SAFAR (March: khaali folder)  ->  aaj (1-Dec)
+SAFAR (March: khaali folder)  ->  aaj (2-Dec)
   Java + Spring poora · LLD 11 · 6 project
-  HLD: 24 design (main file + hand notes) · 17 POORA (FR se ant tak + API) · 19 foundation · 7 hands-on
-  DSA: 18 pattern · 195 problem + 174 REDO = 369 .cpp · pattern sheet (20 file, 191 sawaal)
+  HLD: 24 design (main file + hand notes) · 18 POORA (FR se ant tak + API) · 19 foundation · 7 hands-on
+  DSA: 18 pattern · 195 problem + 175 REDO = 370 .cpp · pattern sheet (20 file, 191 sawaal)
   STAR 12 kahani · PR review framework · DB internals
 ```
 
@@ -24,7 +24,7 @@ SAFAR (March: khaali folder)  ->  aaj (1-Dec)
 | 05 | [**05_INFRA_DEEP**](05_INFRA_DEEP) | devops commands + hands-on demos | HLD ke demo ka saboot + STAR-fodder |
 | 06 | [**06_COMPARES**](06_COMPARES) | 14 side-by-side "X vs Y" | Rapid-fire — turant clear answer chahiye |
 | 07 | [**07_PROJECTS**](07_PROJECTS) | 5 Spring Boot projects + SimpleBankSystem (plain Java) | Resume-backing + "kya banaya" ka **live proof** |
-| 08 | [**08_DSA**](08_DSA) | 18 pattern · 195 problem + 174 REDO + sheet (191 sawaal) | **Gate** — pass karna hai (ab revise-only) |
+| 08 | [**08_DSA**](08_DSA) | 18 pattern · 195 problem + 175 REDO + sheet (191 sawaal) | **Gate** — pass karna hai (ab revise-only) |
 | 09 | [**09_DATABASE**](09_DATABASE) | Indexing · txn · isolation · deadlock (hands-on) | Backend + HLD ka data-layer depth |
 | 10 | [**10_BEHAVIORAL**](10_BEHAVIORAL) | 12 STAR kahani + JP company + why JP | JP ka pura **behavioral round** |
 | 11 | [**11_GIT**](11_GIT) | line-endings · PR · merge-vs-rebase · index.lock | PR-review + daily workflow Qs |
@@ -108,7 +108,7 @@ SAFAR (March: khaali folder)  ->  aaj (1-Dec)
 - ★★ **MAIN FILE** ([SYSTEM_DESIGNS](04_HLD/SYSTEM_DESIGNS)) — poora design: FR, NFR, kadam, diagram. **POORA** = FR se ant tak bol liya + API ho gaya. Tasveer = [00_IMG](04_HLD/SYSTEM_DESIGNS/00_IMG).
   - [01 url-shortener](04_HLD/SYSTEM_DESIGNS/01_url_shortener/01_url_shortener.md) — **POORA** (FR se ant tak + API)
   - [02 rate-limiter](04_HLD/SYSTEM_DESIGNS/02_rate_limiter/02_rate_limiter.md) — **POORA** (FR se ant tak + API)
-  - [03 twitter-feed](04_HLD/SYSTEM_DESIGNS/03_twitter_feed/03_twitter_feed.md)
+  - [03 twitter-feed](04_HLD/SYSTEM_DESIGNS/03_twitter_feed/03_twitter_feed.md) — **POORA** (FR se ant tak + API)
   - [04 notification](04_HLD/SYSTEM_DESIGNS/04_notification_system/04_notification_system.md)
   - [05 stock-broker](04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/05_stock_broker_trading.md)
   - [06 payment](04_HLD/SYSTEM_DESIGNS/06_payment_system/06_payment_system.md) — **POORA** (FR se ant tak + API)
@@ -226,7 +226,7 @@ SAFAR (March: khaali folder)  ->  aaj (1-Dec)
 
 ---
 
-## [08_DSA](08_DSA) — 18 pattern · 195 problem + 174 REDO = 369 .cpp
+## [08_DSA](08_DSA) — 18 pattern · 195 problem + 175 REDO = 370 .cpp
 **Kya:** pattern-wise solved problems (sirf C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate** — pass karna hai. Ab naya nahi, sirf REVISE + redo.
 
 - ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 20 file (00 + 18 pattern + 19 Java syntax), 191 sawaal. Har sawaal: SAWAAL (e.g. + kyun) · CHAABI · WARNING (teri purani galti) · CODE (tera code).
