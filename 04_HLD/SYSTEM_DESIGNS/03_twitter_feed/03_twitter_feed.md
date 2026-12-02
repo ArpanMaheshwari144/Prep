@@ -77,22 +77,18 @@ API     POST  tweet        -> tweet / photo / video
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  tweet post karo (text, photo / video)                               -> kadam 4, 10
-        2  home feed: jinko follow karta unke tweet, jisse zyada judta wo upar -> kadam 1, 2, 3, 16, 17
-        3  infinite scroll: ek scroll ke beech wahi tweet dobara na aaye
-           (refresh pe aa sakta, Twitter iska hisaab nahi rakhta)              -> kadam 18
-        4  follow wale khatam to neeche doosron ke tweet (trending),
-           feed kabhi khaali nahi                                              -> kadam 20
-        5  video har net pe chale (tukde, kai quality, beech se dekhna)        -> kadam 11-15
-        6  search: interviewer maange to Elasticsearch jaisi alag cheez
-           (Yelp jaisa); wo apne aap me alag duniya                            -> News kadam 13 (wahi jawab)
+FR      (core: inke bina Twitter nahi)
+        1  tweet post karo (text, photo / video)                               -> kadam 4, 10
+        2  home feed: jinko follow karta unke tweet                            -> kadam 1, 2, 3
+        3  kisi ko follow karo, uske tweet feed me aayein                      -> kadam 1b
+        4  video dekho, har net pe chale                                       -> kadam 11-15
 
-NFR     1  feed ~200 ms me (40 din baad aaya to thodi der chalegi)             -> kadam 1, 6
-        2  2-5 sec purani chalegi (isliye pehle se bana sakte)                 -> kadam 4, 5b
-        3  27 crore wale celeb ka tweet bhi sambhle                            -> kadam 2, 5
-        4  duniya bhar ke user: paas ki branch se tez, door ka tweet bhi dikhe -> kadam 8, 9
-        5  tweet delete kiya to sabki feed se hate                             -> kadam 16
-        6  naya follow kiya to uske tweet bhi feed me aayein                   -> kadam 1b
+        maange to: delete (16), scroll / trending (18, 20), search (News 13)
+
+NFR     (system kaisa chale)
+        1  feed tez, ~200 ms (30+ din baad aaya to thodi der chalegi)          -> kadam 1, 6
+        2  tweet sabko thodi der (2-5 sec) baad dikhe to chalega               -> kadam 4, 5b
+        3  duniya bhar ke user: paas ki branch se tez, door ka tweet bhi dikhe -> kadam 8, 9
 
 Numbers ~50 crore user · roz 5-6 crore aate (DAU) · ek aadmi ~500 ko follow
         -> padhna : likhna ~50 : 1, isliye feed pehle se taiyaar rakho
