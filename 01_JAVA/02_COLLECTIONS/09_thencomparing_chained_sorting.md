@@ -1,5 +1,12 @@
 # thenComparing: tie-breaker
 
+### Koi poochhe "thenComparing kya hai" to aise bolo
+
+```
+thenComparing = tie-breaker: pehla rule 0 de (barabar) tabhi doosra rule chalta, if-else jaisa.
+reversed() jahan lagao wahan tak ki poori chain ulti; ulta sirf usi rule ke turant baad lagao jise chahiye.
+```
+
 ## Scene: leaderboard
 
 Arpan aur Priya dono ka score 950 hai. Upar kaun? Rule: score bada wo upar, aur score barabar ho to jo PEHLE 950 pe
