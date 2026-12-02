@@ -5,6 +5,14 @@ Har hissa pichhle hisse se aage badhta hai. Jo hissa Arpan ne chat me samjha, wa
 
 ---
 
+## 0. Kafka hai kya, rehta kahan
+
+Apache Kafka ek software hai (third party middleware), Postgres jaisa. Ise alag machines pe install karte
+hain (ya AWS ka banaya MSK lete hain); wahi Kafka ke server hain, inhe broker kehte hain. Kafka ke andar koi
+LB ya alag DB nahi: har gate (partition) ka register un machines ki disk pe ek file hai, har naya message
+aakhir me judta (hissa 7). Uski copy doosri machine ki disk pe (hissa 5). Order Service seedha Kafka ko
+bhejti hai, user kabhi seedha Kafka tak nahi jaata.
+
 ## 1. Topic
 
 Ticket counter (Order Service) ka kaam bas ticket kaatna hai. Ticket ki khabar andar do kamron ko chahiye: checker
