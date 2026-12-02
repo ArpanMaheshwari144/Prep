@@ -82,7 +82,7 @@ NFR     1  feed ~200 ms me (40 din baad aaya to thodi der chalegi)            ->
         4  duniya bhar ke user: paas ki branch se tez, door ka tweet bhi dikhe -> kadam 8, 9
         5  tweet delete kiya to sabki feed se hate                         -> kadam 16
         6  naya follow kiya to uske tweet bhi feed me aayein               -> kadam 1b
-Numbers ~50 crore user, 50 crore tweet / din = ~5,800 / sec · ek aadmi ~500 ko follow · shaam 8 baje 5 crore ek saath
+Numbers ~50 crore user · roz 5-6 crore aate (DAU) · 50 crore tweet / din · ek aadmi ~500 ko follow
         -> padhna : likhna ~50 : 1, isliye feed pehle se taiyaar rakho
 ```
 
