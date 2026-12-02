@@ -34,14 +34,24 @@ phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (o
 ## FR / NFR (interview me pehle 2 minute)
 
 ```
-FR      1  net / GPS band ho tab bhi train kahan, ek andaza dikhe              -> kadam 1
-        2  train late ho to "delayed by X min" + expected time                   -> kadam 2
-        3  station pe khade dost ko bhi dikhe train kahan                        -> kadam 3
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALE:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     E  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-NFR     1  battery na khaaye (GPS nahi, tower se andaza)                         -> kadam 1
-        2  pakki jagah nahi, range chalegi (station se pehle log taiyaar rahein)  -> kadam 1
-        3  dikhaya time expected hai, pakka nahi                                 -> kadam 2
-        4  tower ki list taaza rahe (naya tower lage / hate)                     -> kadam 4, 4b, 4c
+Train pe chala ke (Claude ne likha, Arpan ke kehne pe, 2-Dec; isi file ke kadam se):
+```
+FR   train kahan hai dekho · late hai to kitni + kab pahunchegi · station pe dost bhi dekh sake
+NFR  A  net / GPS band ho tab bhi chale (tower se andaza, list phone me)
+     C  jagah range me sahi (5-10 km), time = expected, pakka nahi
+     L  dost ke phone tak khabar jaldi pahunche · battery na khaaye (GPS nahi)
+     Jio ka data / naya tower = hamare haath me nahi, NFR nahi
 ```
 
 ████████████████████████████████████████████████
