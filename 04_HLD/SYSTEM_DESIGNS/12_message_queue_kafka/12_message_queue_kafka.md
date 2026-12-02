@@ -59,6 +59,34 @@ Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
 **Kafka khud kahan rehta (2-Dec):** Apache Kafka ek third party middleware, Postgres jaisa software: alag machines pe install (ya AWS MSK), wahi Kafka ke server. Log unhi machines ki disk pe ek file, har message aakhir me judta; koi alag DB nahi, copy doosri machine ki disk pe; service seedha Kafka ko bhejti, beech me LB nahi.
 **Asli naam:** brokers · disk pe append-only log (har partition ki file) · replica doosre broker pe · producer seedha leader broker ko.
 
+**▸ Stadium ki tasveer: bada gola, chhota gola (Arpan, 2-Dec)**
+
+```
+              bahar: har gate pe line (line = topic "orders")
+         |  |  |                                   |  |  |
+    +----v--v--v-----------------------------------v--v--v----+
+    |  BADA GOLA = Kafka                                       |
+    |  gate 0      gate 1      gate 2  ...  (gate = partition) |
+    |  ticket checker har gate pe: "aa gaya" register me likha |
+    |  (broker, register = disk pe log)                        |
+    |                                                          |
+    |   andar ke dabbe (consumer group, har ek apni jaanch):   |
+    |   [ security check ]  [ email ]  [ inventory ]           |
+    |   hathiyar / bakchodi mili -> wahin se bahar (DLQ)       |
+    |                                                          |
+    |        +-----------------------------------+             |
+    |        |  CHHOTA GOLA = asli stadium       |             |
+    |        |  kaam poora: DB me save,          |             |
+    |        |  email gaya, maal kam hua         |             |
+    |        +-----------------------------------+             |
+    +----------------------------------------------------------+
+```
+
+1. Bada gola, bahut gate, har gate pe line. Line hi Kafka hai; line me lag gaye to kram tay.
+2. Gate ka ticket checker sirf register me likhta hai "aa gaya" aur andar bhejta hai, jaanch nahi karta.
+3. Andar dabbe (security, email, inventory) = hamari services, asli jaanch yahi; gadbad wala yahin se bahar (DLQ).
+4. Chhota gola = asli stadium, jahan kaam poora hota hai.
+
 **▸ Kafka ke andar: ek order ka safar (2-Dec)**
 
 ```
