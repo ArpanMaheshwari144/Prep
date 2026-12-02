@@ -22,10 +22,47 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+int maxKadane(vector<int> &nums)
+{
+    int maxSum = nums[0];
+    int sum = nums[0];
+    for (int i = 1; i < nums.size(); i++)
+    {
+        sum = max(sum + nums[i], nums[i]);
+        maxSum = max(sum, maxSum);
+    }
+    return maxSum;
+}
+
+int minKadane(vector<int> &nums)
+{
+    int minSum = nums[0];
+    int sum = nums[0];
+    for (int i = 1; i < nums.size(); i++)
+    {
+        sum = min(sum + nums[i], nums[i]);
+        minSum = min(sum, minSum);
+    }
+    return minSum;
+}
+
 int maxSubarraySumCircular(vector<int> &nums)
 {
-    // tera code yahan
-    return 0;
+    int totalSum = 0;
+    for (auto &it : nums)
+    {
+        totalSum += it;
+    }
+
+    int maxSum = maxKadane(nums);
+    int minSum = minKadane(nums);
+
+    int circularSum = totalSum - minSum;
+    if (maxSum > 0)
+    {
+        return max(circularSum, maxSum);
+    }
+    return maxSum;
 }
 
 // ─── TESTS (haath mat lagana) ──────────────────────────
