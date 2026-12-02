@@ -294,7 +294,7 @@ Nahi, maan lo 10 minute kuch dikkat hai, wo 11ve minute khul sakta hai. Sab DLQ 
 
 Wahan bheed bahut zyada hai, aur checker daalo wahan. Use itna peeche rehne hi mat do na, wahan aisa karo taaki wo bheed 7 din tak peeche na rahe.
 
-*Technical me:* "aur checker daalo" = pehle checker (consumer) badhao, gate (30) tak; gate bhar gaye tab gate (partition) bhi badhao, isliye shuru se zyada gate rakhe the, "itna peeche rehne hi mat do" = retention khatam hone se pehle lag pakadna.
+*Technical me:* "aur checker daalo" = pehle checker (consumer) badhao, jitne gate utne tak; gate bhar gaye tab gate (partition) bhi badhao, isliye shuru se zyada gate rakhe the, "itna peeche rehne hi mat do" = retention khatam hone se pehle lag pakadna.
 
 **▸ Neeche gaye: 10 checker par gate ek**
 

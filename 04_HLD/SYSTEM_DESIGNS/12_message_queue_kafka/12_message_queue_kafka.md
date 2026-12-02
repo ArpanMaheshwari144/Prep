@@ -427,7 +427,7 @@ khabar hamesha ke liye gayi. Wahan bheed bahut zyada hai, aur checker daalo waha
 wahan aisa karo taaki wo bheed 7 din tak peeche na rahe.
 
 **Asli naam:** 7 din ka panna = retention, kitna peeche = consumer lag (gate ki aakhri khabar minus uska offset), aur
-admin daalo = pehle checker (consumer) badhao, gate (30) tak; gate
+admin daalo = pehle checker (consumer) badhao, jitne gate utne tak; gate
 bhar gaye tab gate (partition) bhi badhao, isliye shuru se zyada gate rakhe the. Itna peeche rehne hi mat do =
 retention khatam hone se pehle lag pakadna. Gate badhao to hash badal ke kram bigad sakta. Retention badhana bas waqt
 kharidna hai.
@@ -447,7 +447,7 @@ peeche kyun ja raha hai."
 flowchart TB
     G["Line 7 din peeche<br/>(panna phatne wala,<br/>retention 7 din)"]:::bad
     subgraph AA["AUR ADMIN + ALERT"]
-        C(["Aur admin daalo<br/>(checker badhao, 30 tak)"]):::pill
+        C(["Aur admin daalo<br/>(checker badhao, jitne gate utne tak)"]):::pill
         A(["Alert: abe bahut peeche hai,<br/>jaldi karo<br/>(consumer lag alert)"]):::pill
     end
     OK["7 din se pehle pakda"]:::good
