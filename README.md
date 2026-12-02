@@ -6,7 +6,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 ```
 SAFAR (March: khaali folder)  ->  aaj (2-Dec)
   Java + Spring poora · LLD 11 · 6 project
-  HLD: 24 design (main file + hand notes) · 18 POORA (FR se ant tak + API) · 19 foundation · 7 hands-on
+  HLD: 24 design (main file + hand notes) · 19 POORA (FR se ant tak + API) · 19 foundation · 7 hands-on
   DSA: 18 pattern · 195 problem + 175 REDO = 370 .cpp · pattern sheet (20 file, 191 sawaal)
   STAR 12 kahani · PR review framework · DB internals
 ```
@@ -117,7 +117,7 @@ SAFAR (March: khaali folder)  ->  aaj (2-Dec)
   - [09 bookmyshow](04_HLD/SYSTEM_DESIGNS/09_bookmyshow/09_bookmyshow.md) — **POORA** (FR se ant tak + API)
   - [10 distributed-cache](04_HLD/SYSTEM_DESIGNS/10_distributed_cache/10_distributed_cache.md) — **POORA** (FR se ant tak + API)
   - [11 google-docs-collab](04_HLD/SYSTEM_DESIGNS/11_google_docs_collab/11_google_docs_collab.md)
-  - [12 message-queue (design Kafka)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/12_message_queue_kafka.md) · [kafka_concepts (stadium)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_concepts.md) · [Kafka ya RabbitMQ](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_ya_rabbitmq_kab_kaunsa.md)
+  - [12 message-queue (design Kafka)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/12_message_queue_kafka.md) — **POORA** (FR se ant tak + API) · [kafka_concepts (stadium)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_concepts.md) · [Kafka ya RabbitMQ](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_ya_rabbitmq_kab_kaunsa.md)
   - [★13 mini-banking (JP ka sabse sambhavit)](04_HLD/SYSTEM_DESIGNS/13_banking_system/13_banking_system.md) — **POORA** (FR se ant tak + API)
   - [★14 chat/messaging (khud chala ke banaya)](04_HLD/SYSTEM_DESIGNS/14_chat_messaging/14_chat_messaging.md) — **POORA** (FR se ant tak + API)
   - [15 uber (Connaught Place se ghar)](04_HLD/SYSTEM_DESIGNS/15_uber/15_uber.md) — **POORA** (FR se ant tak + API)
@@ -143,7 +143,7 @@ SAFAR (March: khaali folder)  ->  aaj (2-Dec)
   - [09 BMS (do counter, ek seat)](04_HLD/SYSTEM_DESIGNS/09_bookmyshow/BMS_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [10 cache (profile page)](04_HLD/SYSTEM_DESIGNS/10_distributed_cache/CACHE_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [11 docs (trip plan doc)](04_HLD/SYSTEM_DESIGNS/11_google_docs_collab/DOCS_HAND_NOTES.md)
-  - [12 Kafka (stadium)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md)
+  - [12 Kafka (stadium)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [13 banking (bank branch)](04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [14 chat (Arpan, Ravi, college-gang)](04_HLD/SYSTEM_DESIGNS/14_chat_messaging/CHAT_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [15 Uber (Connaught Place se ghar)](04_HLD/SYSTEM_DESIGNS/15_uber/UBER_HAND_NOTES.md) — **POORA** (FR se ant tak + API)

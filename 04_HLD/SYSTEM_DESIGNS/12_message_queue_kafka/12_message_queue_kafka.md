@@ -11,12 +11,18 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-Order Service  -->  DB + vasiyat (outbox)  -->  Kafka (stadium: gate = partition, line = topic)
-                                                   |  admin "likh di" tabhi jab copy bhi likhi (acks=all)
-                                                   |  order id se gate (partition key) -> ek order ka kram pakka
-                         +-------------------------+-------------------------+
-                    SMS room (consumer group)  Fraud room            Analytics room
-                    parchi / bookmark (offset) · pakki id se dohra phenko · kharab ticket DLQ · counter band = circuit breaker
++-------------+     +-----+     +--------------------+     +----------------------------+     +-------------------+
+| Arpan ka    | --> | LB  | --> | Order Service      | --> | Kafka                      | --> | Email worker      |
+| phone       |     +-----+     | (producer)         |     | (3 broker machine, har ek  |     | Inventory worker  |
+| (Order)     |                 | DB me order save   |     |  ki disk pe log + copy;    |     | SMS worker        |
++-------------+                 | + outbox parchi    |     |  gate = partition)         |     | (har ek apna      |
+                                +--------------------+     +----------------------------+     |  kamra = group)   |
+                                                                                              +-------------------+
+
+ Ek nazar ke purane dhaanche se: Order Service --> DB + vasiyat (outbox) --> Kafka (stadium: gate = partition, line = topic) ·
+   admin "likh di" tabhi jab copy bhi likhi (acks=all) · order id se gate (partition key) -> ek order ka kram pakka ·
+   SMS / Fraud / Analytics alag room (consumer group) · parchi / bookmark (offset) · pakki id se dohra phenko ·
+   kharab ticket DLQ · counter band = circuit breaker
 
  1   stadium ke bahar bheed, sab ghus rahe       ->  admin, line banao (Kafka)
  2   line me ek aadmi nikla, sab atke            ->  seat booked, wahi baithega (offset)
@@ -49,6 +55,17 @@ NFR     khabar kabhi na khoye                                               -> k
         bheed aaye (khabar achanak badh jaayein) to bhi dikkat na ho        -> kadam 10
 Numbers roz 10 crore khabar = ~1,200 / sec, bheed me ~5,000 / sec · ek checker ~500 / sec -> 10 checker, gate 30 (aage checker badhane ki jagah)
         ek khabar ~1 KB -> roz ~100 GB, 7 din x 3 copy = ~2 TB disk
+```
+
+**Kafka khud kahan rehta (2-Dec):** Apache Kafka ek third party middleware, Postgres jaisa software: alag machines pe install (ya AWS MSK), wahi Kafka ke server. Log unhi machines ki disk pe ek file, har message aakhir me judta; koi alag DB nahi, copy doosri machine ki disk pe; service seedha Kafka ko bhejti, beech me LB nahi.
+**Asli naam:** brokers · disk pe append-only log (har partition ki file) · replica doosre broker pe · producer seedha leader broker ko.
+
+Arpan (round, 2-Dec): Kafka beech ki tube: order kiya to SMS / email ke liye app pe baithe nahi rehte, peeche aata rehta. Khabar khoye nahi, do baar na aaye. Lakhon log ek gate pe: line lagao, lambi ho to 10 gate (partition). Bahar kisi bhi gate se aao, line me lagte hi kram tay; jaise classroom me bachche kahin se aayein, prayer me roll number se. Arpan ka pay aur cancel ek hi partition me (key), Priya ka doosre me. Line roke wo bouncer nikaale, DLQ. 42 andar to bookmark 43 (offset), har room ka apna. Ek kamre me kai checker (consumer group), ek ticket ek baar punch; dobara aaya to pakki id se pakdo (idempotency), Kafka kam se kam ek baar pahunchata (at-least-once). User seedha Kafka me nahi: Order Service save karke daalta (producer), Amazon ke worker uthate (consumer).
+
+```
+API     POST  /send     -> message line me daalo (producer)
+        GET   /poll     -> agle message lao (consumer, offset se aage)
+        GET   /peek     -> dekho, par uthao nahi
 ```
 
 ---
