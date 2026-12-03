@@ -42,29 +42,55 @@ Arpan / Ravi  -->  LB  -->  order server  -->  paisa / share hold (funds block)
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      buy / sell order dalo (apna bhaav likh ke) · bhaav mile to sauda    -> kadam 1
-        paisa aur share badlo                                               -> kadam 3, 6, 7
-        live bhaav dikhe                                                    -> kadam 8
-        order cancel ho sake                                                -> kadam 3c
-        order ka bhaav badal sake (naya order nahi, wahi order)             -> kadam 3d
-        paise nikaal sake, par sirf jo khule order me ruke nahi (khula order cancel / chhota karke baaki)  -> kadam 3e
-        3:30 baje market band hua aur poore din order nahi bika, to kya hoga? Yahan do raaste hain:
-          (1) order wahin khatam, aur 3:30 pe paisa / share user ko wapas
-          (2) order agle din bhi khula rahe, aur paisa / share hum rok ke rakhein jab tak user khud cancel na kare
-        Hamara FR = raasta (2). Isliye hold din badalne pe bhi rehta hai, aur cancel karne pe hi wapas jaata hai.  -> kadam 3c
-        Jitna mila utna abhi de do, baaki ke liye order khula rahe; user bole "sab ek saath chahiye, warna kuch nahi" to wahi karo.  -> kadam 3b
-        FR ne ye maanga, isliye design ye hai. FR raasta (1) maange, to 3:30 pe hold wapas, aur jawab bhi badlega.
-        (pehle sawaal: price, risk,
-         settlement me se kya chahiye? margin, IPO, mutual fund scope me hain ya nahi? Hamara design = sirf order + sauda)
-NFR     paisa aur share hamesha sahi                                        -> kadam 2, 3, 5b, 7
-        jo pehle aaya wo pehle mile                                         -> kadam 4
-        har cheez ka record                                                 -> kadam 5, 6
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
+
+Stock pe chala ke (Arpan, 3-Dec):
+```
+FR   stock khareedo · stock becho · saare stock (bhaav) dikhein
+NFR  S  pelam pel scalable (Jio IPO jaisi bheed pe bhi na gire)
+     C  ek stock do logon ko na bike (atomic) · paisa do baar na kate (idempotent)
+     L  bhaav / cheezein jaldi dikhein
+     graph = feature, FR nahi · A jaahir hai, alag line nahi
+```
+
+Pehle sawaal: margin / IPO / mutual fund scope me? (hamara: sirf order + sauda) · 3:30 tak order na bika to? (hamara: agle din bhi khula, hold jaari, cancel pe wapas; kadam 3c) · 10 chahiye, 4 mile? (4 abhi, 6 ka order khula; "sab ya kuch nahi" bole to wahi; kadam 3b)
+
+```
 Numbers 50 lakh order roz, market ~6 ghante -> ~250 / sec aam · 9:15 pe jhatka ~10,000 / sec, saare share me bata
         live bhaav: ~10 lakh app khule, har second naya bhaav -> poochhne ki jagah push
 ```
 
 &nbsp;
 
+
+████████████████████████████████████████████████
+
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
+
+**Round me Arpan (3-Dec):** User app pe aaya, onboard hua, KYC ho gayi. 10 TCS chahiye to aisa thodi ki gaya aur kharid liye: mujhe achha bhaav chahiye, bechne wale ko bhi achha bhaav, to beech me matching engine. Ek nahi, bahut log ek saath khareed rahe, isliye engine RAM me, tez. RAM crash ho to replica hai, failover hai, sach DB me. Matching engine IndMoney ke andar hi, IndMoney ke kai server (replica). India ka app hai, CDN se lena-dena nahi. DB = sach, ACID wala chahiye jisme rollback ho: Postgres (AWS RDS). 10 share 3500 ke: 3500 hold kar lo, taaki wo kahin aur kharch na kare aur paisa do baar na kate. App me glitch ho ya dobara retry ho to idempotency key, order ek hi baar, doosra server reject kare. Lakhon order roz, sab bhaav dekh rahe: har koi GET maarega to DB / server baith jaayega, isliye bhaav feed me push (Twitter jaisa); ek stock poochha to GET. Jio ka IPO aaya, bheed: beech me Kafka rakh do, bheed wahan ruke, user ko dikhate raho, peeche worker kaam karein, paisa hold karte raho; sabko ek saath stock milna hi nahi. Design chhota rakha, itna bada app nahi.
+
+*Technical me:* beech ka aadmi = matching engine (kadam 1) · paisa hold = funds block (kadam 3) · idempotency key (kadam 2) · bhaav push = WebSocket push (kadam 8) · DB = source of truth (kadam 5b, 9b) · IPO bheed pe engine se pehle Kafka = queue se bheed rokna (ek aur raasta; kadam 9 me RAM + batch).
+
+**▸ Maan lo order abhi primary ki RAM me aaya, replica tak pahuncha nahi, aur machine mar gayi**
+
+**Arpan:** RAM sach nahi, sach DB hai. Order pehle DB me, wahan se RAM me rakhte; ulta nahi. Jio IPO pe dhadadhad order aayein to har baar DB pe nahi jaate, nikaal ke RAM me rakh do. RAM fail hui to koi dikkat nahi, sach DB me pehle se hai.
+
+*Technical me:* "pehle DB, phir RAM" = order pehle durable jagah (DB / order log) pe, phir in-memory book; crash pe wahin se dobara jamao (kadam 5 ki parchi wali baat).
+
+```
+API     POST  /order           -> khareedo / becho
+        GET   /stock/{id}      -> ek stock ka bhaav
+        saare stock ka bhaav GET nahi, feed me push (kadam 8)
+```
 
 ████████████████████████████████████████████████
 
