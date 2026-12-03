@@ -11,14 +11,35 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-Arpan / Ravi  -->  LB  -->  order server  -->  paisa / share hold (funds block)
-                                                    |
-                                    matching engine (har share ki ek book, ek hi thread)
-                                    book RAM me (tez) + har order parchi pe likha (order log)
-                                                    |
-                                    sauda hua  -->  trade DB (sach)  -->  Kafka
-                                                                           |
-                                    portfolio · paisa · SMS · bhaav screen (WebSocket + Redis pub/sub)
++-------------+     +-----+     +--------------------------------+
+| Arpan / Ravi| --> | LB  | --> | order server (IndMoney, kai)   |
+| (app, KYC)  |     +-----+     | paisa / share hold             |
++-------------+                 | idempotency key                |
+       ^                        +--------------------------------+
+       |                                       |   (ek aur raasta: IPO bheed pe yahan Kafka, peeche worker)
+       |                                       v
+       |                        +--------------------------------+
+       |                        | matching engine                |
+       |                        | har share ki ek book, 1 thread |
+       |                        | book RAM me (tez)              |
+       |                        | har order parchi pe (order log)|
+       |                        | 3-4 copy, failover             |
+       |                        +--------------------------------+
+       |                                       |  sauda hua
+       |                                       v
+       |                        +--------------------------------+
+       |                        | trade DB = sach                |
+       |                        | Postgres (RDS), ACID, rollback |
+       |                        +--------------------------------+
+       |                                       |
+       |                                       v
+       |                        +--------------------------------+
+       |                        | Kafka                          |
+       |                        +--------------------------------+
+       |                           |          |          |
+       |                       portfolio    paisa       SMS
+       |
+       +----- bhaav push: WebSocket + Redis pub/sub (sab GET karein to server baith jaaye)
 
  1   Arpan Ravi ko jaanta nahi, kaun milaye     ->  beech me ek aadmi, bhaav milao (matching engine)
  2   net gaya, app ne dobara bheja, 20 share    ->  chaabi ka taala (idempotency key)

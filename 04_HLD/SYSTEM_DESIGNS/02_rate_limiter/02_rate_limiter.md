@@ -31,28 +31,12 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 LB is box me nahi: hum rate limiter bana rahe, LB aage-peeche kahin bhi ho sakta.
 SMS company bhi nahi: wo alag cheez, sirf deep dive me.
 
-Ek nazar ke purane dhaanche se:
-Ravi / script
-     |
-     v
-[ GATE: API gateway pe guard ]  <-- ban list: baar-baar todne wala yahin se wapas
-     |   har request pe poochhe: "Ravi ke dabbe me token hai?"
-     v
-[ Redis: har user ka dabba (token bucket) ]
-     |   check + token nikaalna EK saath (Lua script); 10 server hon tab bhi ginti ek jagah
-     |   had paar -> 429 + "itne second baad aana"
-     v
-[ OTP Service ] (kai server)
-     |
-     v
-[ Line (queue) ] -> worker / consumer SMS company ki raftaar se bhejta; umar khatam wala OTP phenk do
-     |
-     v
-[ SMS company ]
-
-saath me: Redis gira -> dono khule (OTP + feed), gateway apni kachchi ginti se 5-5 karke (local fallback)
+saath me: check + token nikaalna EK saath (Lua script) · had paar -> 429 + "itne second baad aana"
+          baar-baar todne wala -> ban list / WAF, gate pe hi wapas
+          Redis gira -> dono khule, gateway apni kachchi ginti se 5-5 karke (local fallback)
           login se pehle dheeli had (IP / number), login ke baad userId pe kadi
           3 region -> ginti ghar region ke Redis me (+91 = India)
+          SMS company giri -> line (queue), worker uski raftaar se bheje (kadam 9)
 
  1  script har second 1000 OTP, bill chadha     ->  ek bande ki had (rate limit, 429)
  2  10 server, har ek ki alag ginti             ->  ginti ek jagah (central counter, Redis)
