@@ -1,5 +1,12 @@
 # join(): Thread Ke Khatam Hone Ka Wait
 
+```
+KOI POOCHHE TO AISE BOLO:
+join() = main thread rukta hai jab tak wo thread khatam na ho. Sirf bulane wala rukta hai,
+baaki thread saath-saath hi chalte hain. join se timing theek hoti hai, race nahi (uska ilaaj synchronized / atomic).
+Prod me hamesha time ke saath: join(2000), phir bhi zinda ho to interrupt().
+```
+
 ## Scene: do ladke godown, bill tab jab dono laut aayein
 
 Customer counter pe khada hai. Mausi ne do ladke godown bheje, ek ghee laane aur ek daal. Bill tabhi banna chahiye jab
