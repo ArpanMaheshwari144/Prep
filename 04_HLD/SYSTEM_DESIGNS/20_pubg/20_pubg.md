@@ -43,29 +43,39 @@ Ek nazar ke purane dhaanche se: Phone --> khula taar (WebSocket / UDP) --> LB --
  5   chicken dinner pe lakhon likhai, DB ghuta     ->  match me parchi, end pe line + copy, dheere DB (batch, Kafka, Cassandra)
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
 Arpan: FR badhiya. Start dabane pe match me jodna, PUBG karta bhi hai. Match me aas-paas ke log, goli, gaadi chalegi, noise aayegi. Goli lagi to mara hua dikhao; sar pe lagi to headshot, kahin bhi lagi to dead dikhao. NFR me ping kam aayega. Phone garam na ho, ye NFR me nahi aayega: ye physical hardware ki dikkat hai, hatao. Hacker na jeete theek, match khatam hone pe DB theek. Har kadam pe 120 ms ka kichad: client-side prediction NFR me daal sakte. Phone pe 3 kadam aage, server bole ruk gaya, goli ke pal tak peeche: ye bhi NFR me aa sakta. Chicken dinner NFR me nahi, wo PUBG ka khaas hai. 1 second me 500 meter namumkin, wo hacker wale me aa gaya.
 Technical me: "button dabate hi chale" = low input latency (client-side prediction), "goli ke pal tak peeche" = fair hit registration (lag compensation), "faisla server ka" = server authoritative.
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 Scope: poora PUBG (skins, shop, login) nahi; match me jodna, match ke andar khel, goli aur chaal ka faisla,
-match ke baad ka hisaab. Design India ke servers tak. Neeche har line ke saath kadam number.
+match ke baad ka hisaab. Design India ke servers tak.
 
 ```
-FR      1  "Start" dabao to 100 logon ke match me jodo, 4-4 (ya 2-3) ke squad   -> kadam 1
-        2  match me aas-paas ke log, goli, gaadi, awaaz dikhe / sunai de        -> kadam 2
-        3  goli lagi ya nahi; sar pe lagi to headshot, kahin bhi lagi to dead   -> kadam 3
-        4  match khatam: kills + aakhir tak bachi team (winner) save             -> kadam 5
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-NFR     1  ping kam (India wala India ke server pe, China wala China ke,
-           Australia wala Australia ke)                                    -> kadam 1
-        2  button dabate hi player chale, kichad jaisa na lage                  -> kadam 2b
-        3  hacker na jeete                                                      -> kadam 3, 4
-           (pehle interviewer se poochho: hacker ka case chahiye? chahiye to beech match me kya karna)
-        4  goli ka faisla insaaf se: goli ke pal jo saamne tha use lagi         -> kadam 3b
-        5  match khatam hone pe DB na ghute, agla match turant                  -> kadam 5
+PUBG pe chala ke:
+```
+FR   Start dabao, 100 logon ke match me jodo (squad) · khelo: aas-paas ke log, gaadi, awaaz
+     · goli chalao, lagi to saamne wala ghayal / dead · match khatam: kills + winner
+NFR  S  raat 9 baje lakhon log · hazaron match ek saath khatam, tab bhi agla match turant
+     C  goli ka faisla insaaf se (goli ke pal jo saamne tha use lagi) · hacker na jeete
+     L  ping kam (India wala India ke server pe) · button dabate hi player chale, kichad nahi
+     "server ye kare" / "phone kam MB me chale" = NFR nahi
+```
 
+Pehle sawaal: hacker ka case chahiye? (chahiye to beech match me kya karna, kadam 3, 4)
+
+```
 Numbers raat 9 baje lakhon log · ek match 100 log, 8 km x 8 km
         · server second me (maan lo) 20 baar sabki jagah -> 100 x 99 khabar har baar, sabko sab nahi bhej sakte
         · raat 10 baje hazaron match ek saath khatam -> lakhon likhai ek pal me
