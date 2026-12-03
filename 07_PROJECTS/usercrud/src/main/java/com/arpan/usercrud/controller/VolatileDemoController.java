@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class VolatileDemoController {
 
-    // JAAN-BOOJH ke plain (volatile NAHI) — pehle bug dekhenge
+    // pehle plain rakh ke bug dekha (stop pe worker latak sakta), ab volatile: har baar asli memory se padhe
     private volatile boolean running = true;
 
     @GetMapping("/volatile/start")

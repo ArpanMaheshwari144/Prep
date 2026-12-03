@@ -1,5 +1,12 @@
 # volatile: Visibility (aur Ordering)
 
+```
+KOI POOCHHE TO AISE BOLO:
+volatile = "har baar asli memory se padho, apni yaad (CPU cache) pe mat chalo". Ye sirf dikhne ki guarantee hai, atomic nahi:
+volatile int count; count-- me race ab bhi rahegi. Flag ke liye volatile, counter ke liye AtomicInteger,
+2+ line ke block ke liye synchronized. Doosra kaam kram ka: DCL singleton me instance volatile.
+```
+
 ## Scene: mausi ne bola "dukaan band", peeche wala cashier nahi ruka
 
 Raat 10 baje mausi chillaati hai "dukaan band!". Sab cashier ruk jaate hain, bas peeche wala ek nahi rukta. Usne subah ek baar
