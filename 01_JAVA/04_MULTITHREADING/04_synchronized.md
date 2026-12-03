@@ -1,5 +1,12 @@
 # synchronized: Race Condition Se Bachao
 
+```
+KOI POOCHHE TO AISE BOLO:
+count-- ek kaam nahi, teen kaam hai: padho, ghatao, likho. Do thread beech me ghus gaye to ek update kho jaata hai = race.
+synchronized do kaam karta: ek waqt me ek hi thread andar, aur jo likha wo sabko dikhe. volatile sirf doosra kaam karta hai.
+Par ye taala sirf ek JVM ke andar chalta hai; 2 server pe taala DB / Redis pe lagta hai.
+```
+
 ## Scene: ek parchi, 10 cashier
 
 Godown ki parchi pe likha hai "ghee: 10000". 10 cashier ek saath bech rahe hain, aur har cashier 1000 baar "ek kaato" karta
@@ -57,6 +64,24 @@ yahi kiya tha.
 PR drill ka double payout (FD close, 12-Nov) bhi yahi race hai: "ACTIVE hai?" padha, phir paisa diya, phir CLOSED likha. Do click
 aaye to dono ne ACTIVE padha. Java ka `synchronized` 2 server pe nahi bachata, isliye taala DB pe:
 `UPDATE ... SET status='CLOSING' WHERE id=? AND status='ACTIVE'`, 1 row badli tabhi aage.
+
+### Atomic update hai to taala kyun?
+
+Prod me kai server hain, isliye wahan Java ka taala nahi, atomic update: `UPDATE stock SET qty = qty - 1 WHERE id = ? AND
+qty > 0`. Dekhna aur karna ek hi kadam me.
+
+Par atomic update ke andar bhi taala hai, bas DB lagata hai aur bahut chhota. Amazon pe 1000 log ek hi iPhone ki row pe
+UPDATE bhejein, to DB us row pe ek-ek karke hi chalata hai, par taala sirf us ek update jitna (microseconds) rehta hai, isliye
+line dikhti nahi. Asli farak taale ke hone ka nahi, taala kitna bada aur kahan laga, iska hai:
+
+```
+synchronized poori method pe  -> padho + bahar ki call + likho, sab ke dauran taala   = lambi line, aur sirf ek server pe
+atomic UPDATE (DB)            -> sirf us ek row ke update jitna taala                 = sab server pe, aur jhat se
+AtomicInteger (Java, file 06) -> Java me bhi atomic update, CAS se, bina synchronized ke
+```
+
+Ek server ke andar ka counter = `AtomicInteger`. Kai server, asli paisa / stock = DB atomic UPDATE ya Redis `DECR`.
+`synchronized` = ek JVM ke andar ki chhoti cheezein (memory ka map), paisa / stock pe nahi.
 
 ## Tera project
 
