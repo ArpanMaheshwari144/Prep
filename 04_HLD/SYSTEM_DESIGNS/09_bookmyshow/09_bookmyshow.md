@@ -78,6 +78,7 @@ BMS pe chala ke:
 FR   seat dekho · khaali ho to book karo · pay karo
 NFR  S  advance booking, 10 baje ~10 lakh log ek saath
      C  do log ek seat na le sakein · kata to seat, seat nahi to refund pakka
+     CAP  C > A: ek seat do ko dene se behtar "thodi der baad try karo"
      L  paisa kata ho ya PSP chup ho, user ko saaf jawab jaldi (faltu ghoomta gola nahi)
      refund kab pahunche = PSP / bank ke haath, NFR nahi
 ```

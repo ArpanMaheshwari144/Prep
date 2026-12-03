@@ -80,7 +80,8 @@ FR   stock khareedo · stock becho · saare stock (bhaav) dikhein
 NFR  S  pelam pel scalable (Jio IPO jaisi bheed pe bhi na gire)
      C  ek stock do logon ko na bike (atomic) · paisa do baar na kate (idempotent)
      L  bhaav / cheezein jaldi dikhein
-     graph = feature, FR nahi · A jaahir hai, alag line nahi
+     CAP  C > A: galat sauda se behtar thoda ruk jaana
+     graph = feature, FR nahi
 ```
 
 Pehle sawaal: margin / IPO / mutual fund scope me? (hamara: sirf order + sauda) · 3:30 tak order na bika to? (hamara: agle din bhi khula, hold jaari, cancel pe wapas; kadam 3c) · 10 chahiye, 4 mile? (4 abhi, 6 ka order khula; "sab ya kuch nahi" bole to wahi; kadam 3b)

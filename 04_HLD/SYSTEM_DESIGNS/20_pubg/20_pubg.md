@@ -69,6 +69,7 @@ FR   Start dabao, 100 logon ke match me jodo (squad) · khelo: aas-paas ke log, 
      · goli chalao, lagi to saamne wala ghayal / dead · match khatam: kills + winner
 NFR  S  raat 9 baje lakhon log · hazaron match ek saath khatam, tab bhi agla match turant
      C  goli ka faisla insaaf se (goli ke pal jo saamne tha use lagi) · hacker na jeete
+     A  jaahir, koi alag faisla nahi
      L  ping kam (India wala India ke server pe) · button dabate hi player chale, kichad nahi
      "server ye kare" / "phone kam MB me chale" = NFR nahi
 ```

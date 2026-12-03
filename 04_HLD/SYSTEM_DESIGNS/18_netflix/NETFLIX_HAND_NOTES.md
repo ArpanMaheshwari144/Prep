@@ -65,7 +65,7 @@ Netflix pe chala ke:
 ```
 FR   video chalao · beech me roko, kisi bhi device pe wahi se aage · app kholte hi pasand ki list · search
 NFR  S  1 billion user, India me 20 lakh ek saath + baaki duniya
-     C  pasand ki list thodi purani chalegi
+     C  A > C: pasand ki list thodi purani chalegi
      L  play dabate hi jaldi shuru; net ke hisaab se quality ghate-badhe (kamzor net pe thodi buffering hogi hi)
      purane TV pe bhi chale · data pahunchane ka kharcha kam
      user ka net = hamare haath me nahi, "buffer kabhi nahi" jhootha vaada

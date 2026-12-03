@@ -2,6 +2,8 @@
 
 > **NAV** — KYA: CAP (CP vs AP kab). lagta hai: [bookmyshow](../SYSTEM_DESIGNS/09_bookmyshow/09_bookmyshow.md) · [payment](../SYSTEM_DESIGNS/06_payment_system/06_payment_system.md) · [google-docs](../SYSTEM_DESIGNS/11_google_docs_collab/11_google_docs_collab.md)
 
+> **Arpan (3-Dec, samjha):** Availability to har system ko chahiye. Chunna tab padta jab ek copy yahan, ek Germany me, aur dono aapas me baat na kar payein: bank C chunega (galat balance se behtar "abhi nahi"), Twitter A (purana tweet chalega). YouTube poora down = outage, wahan na C na A, CAP hi nahi.
+
 > **HLD Topic 8 — Pick 2 of 3 — interview ka favorite**
 > Real talk: "Perfect kuch nahi hota" — YouTube/Uber/Facebook sab kahin na kahin trade-off karte
 

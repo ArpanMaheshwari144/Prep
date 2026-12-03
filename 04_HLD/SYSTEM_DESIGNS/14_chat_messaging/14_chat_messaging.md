@@ -68,6 +68,7 @@ Chat pe chala ke:
 FR   1-to-1 + group (500 tak) · Ravi offline ho to baad me mile · tick (pahuncha / padha) + unread · online / last seen
 NFR  S  10 crore ek saath online, roz ~400 crore message
      C  ek chat me kram na bigde · do baar na dikhe (server / app ka retry; user khud do baar bheje to dono jaayein)
+     A  jaahir, koi alag faisla nahi
      L  message turant
      D  message kabhi na khoye
 ```

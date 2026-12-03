@@ -56,7 +56,7 @@ Cache pe chala ke:
 ```
 FR   get / put / delete (key)
 NFR  S  30 lakh log roz padh rahe, Doomsday poster pe bheed
-     C  thoda purana chalega (naam badla to TTL tak purana dikhe)
+     C  A > C: thoda purana chalega (naam badla to TTL tak purana dikhe)
      L  bahut tez
      jagah bhare to purana nikle (LRU)
      cache kho gaya to DB se wapas aa jaata = D ki zaroorat nahi

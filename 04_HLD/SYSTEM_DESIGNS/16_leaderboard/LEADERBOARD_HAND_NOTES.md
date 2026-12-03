@@ -79,7 +79,7 @@ Leaderboard pe chala ke:
 FR   match khatam, score update · scoreboard: sab ek board pe, har user apni rank dekhe
 NFR  S  1 crore khiladi, har second lakhon match khatam, dekhne wale usse bhi zyada
      C  score barabar to jo us score pe pehle pahuncha (waqt se) wo upar (contest me: pehle khatam wala, phir milli second, phir naam) · ek match ka score ek hi baar jude (match id)
-     A  board thodi der purana chalega, asli rank contest khatam hone ke baad
+     A  A > C: board thodi der purana chalega, asli rank contest khatam hone ke baad
      L  board / rank jaldi dikhe
 ```
 
