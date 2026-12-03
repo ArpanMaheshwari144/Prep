@@ -1,5 +1,12 @@
 # Thread Lifecycle: 6 States (Thread.State)
 
+```
+KOI POOCHHE TO AISE BOLO:
+Thread ki 6 haalat: NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING, TERMINATED. RUNNING alag nahi, wo RUNNABLE me hi hai.
+BLOCKED = synchronized ka lock kisi aur ke paas. WAITING = bina time, koi jagaye tab. TIMED_WAITING = time khatam to khud uthe.
+Khatam thread dobara start nahi hota, naya banana padta hai.
+```
+
 ## Scene: mart ke cashier ka din
 
 Mart ke ek cashier ka poora din dekho, to wahi 6 haalat dikhti hain:
