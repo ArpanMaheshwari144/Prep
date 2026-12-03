@@ -49,9 +49,6 @@ Ek nazar ke purane dhaanche se: creator --presigned URL--> storage box (file see
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
-Scope: poora YouTube (sign-up se logout tak) nahi; video upload, jaldi live, dekhna, view count, nayi video ki khabar,
-reels / shorts ka swipe. Neeche har line ke saath kadam number.
-
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
 FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
