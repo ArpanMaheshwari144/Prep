@@ -1,5 +1,12 @@
 # Thread Kya Hai + Banane Ke 2 Tarike
 
+```
+KOI POOCHHE TO AISE BOLO:
+Thread = ek alag counter jo kaam saath-saath chalata hai. Banane ke do tareeke: extends Thread
+ya implements Runnable (aaj kal lambda). Runnable behtar, kyunki class ek hi class extend kar sakti hai.
+Naya thread start() se banta hai; run() bas usi main thread pe kaam chala deta hai.
+```
+
 ## Scene: mausi ka mart, ek counter ya teen
 
 Mart me ek hi counter hai aur teen log line me khade hain. Har ek ki billing me 300 ms lagte hain, to teesre ko 900 ms baad
