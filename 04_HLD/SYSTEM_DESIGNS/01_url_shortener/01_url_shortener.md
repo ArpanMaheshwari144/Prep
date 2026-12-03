@@ -32,22 +32,35 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 13  machine se har second hazaar chit   ->  gate pe bhaga do + har aadmi pe had (rate limit)
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  lamba URL do, chhota token lo                                    -> kadam 1, 2
-        2  chhota token kholo to lambe pe bhejo (302)                        -> kadam 3, 12
-        SCOPE KA SAWAAL (FR nahi, poochho): "link theek site ka hai ya nahi, ye bhi dekhna hai?"
-           haan bole to                                                      -> kadam 12
-        API FR pe tiki: user ke purane link chahiye to GET user ke links bhi
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-NFR     1  do logon ko kabhi same token na mile                             -> kadam 1, 7
-        2  link hamesha sahi khule                                          -> kadam 9, 10
-        3  turant mile                                                      -> kadam 3, 4
-        4  jo bana wo kabhi na khoye                                        -> kadam 9
+URL pe chala ke:
+```
+FR   lamba link do, chhota lo · chhota kholo to lambe pe pahunch jao
+NFR  S  crore-on link jama hon, data saal-dar-saal badhe, tab bhi chale (kholna bahut, banana kam)
+     C  do logon ko kabhi same token na mile · ek token = ek hi lamba link
+     A  link kholte waqt system band na ho (thoda purana chalega, band nahi)
+     L  kholna turant
+     D  jo link bana wo kabhi na khoye
+     dhokhe wala link = scope ka sawaal, poochho; NFR nahi
+```
 
+Pehle sawaal: link theek site ka hai ya nahi, ye bhi dekhna hai? (haan bole to kadam 12) · user ke purane link chahiye? (haan to GET user ke links bhi)
+
+```
 Numbers 1 saal ~1 TB -> system badhega -> 4-5 saal ~60-90 TB (andaza) -> ek almari me nahi, tukde (kadam 8)
         padhna : likhna poochho (100 : 1? 50 : 50?), usi se tay kahan kya
 DB      Postgres -> had paar to DynamoDB -> likhai bahut to Cassandra (JSON hona wajah nahi; neeche Arpan ka tareeka)

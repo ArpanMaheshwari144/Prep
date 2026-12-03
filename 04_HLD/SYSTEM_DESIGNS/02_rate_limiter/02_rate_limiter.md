@@ -51,17 +51,32 @@ saath me: check + token nikaalna EK saath (Lua script) · had paar -> 429 + "itn
 11  feed ka cache usi Redis, Ravi ka dabba gaya ->  alag Redis; ek me ho to LRU hatao + cache ka TTL chhota (noeviction)
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  had me hai to jaane do, paar to 429, thodi der baad dobara       -> kadam 1, 3
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-NFR     1  ginti consistent rahe, request kisi bhi server pe jaaye          -> kadam 2, 4
-        2  hamesha available: limiter / Redis gira to site na gire, failover -> kadam 6
-        3  VPN se region badle to bhi had ek hi rahe, uske home region pe bhejo -> kadam 10
+Rate limiter pe chala ke:
+```
+FR   request had me hai to jaane do · had paar to 429 + "itne second baad aana"
+NFR  S  50 lakh request / sec pe bhi limiter khud rukawat na bane
+     C  ginti ek jagah sahi: kisi bhi server pe jaaye, VPN se region badle, had ek hi
+     A  limiter / Redis gira to site na gire (khula chhodo)
+     L  har request pe check, isliye bahut tez (request dheemi na ho)
+     ginti kho gayi to bucket phir bhar jaati = D ki zaroorat nahi
+```
 
+```
 Numbers nahi: rate limiter lagta hi tab jab traffic bahut (10-50 lakh request / sec); numbers se design nahi badalta.
         Ek Redis kam pade to tukde + copy (sharding + replica), wo AWS sambhalta.
 ```
