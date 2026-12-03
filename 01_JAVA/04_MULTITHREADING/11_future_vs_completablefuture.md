@@ -1,5 +1,12 @@
 # Future vs CompletableFuture
 
+```
+KOI POOCHHE TO AISE BOLO:
+Future me get() bulate hi thread khada ho jaata hai, aur kai call jodna bhadda lagta hai. CompletableFuture me calls saath chalao
+aur jodo: thenApply (badlo), thenCompose (agle ko pichhla chahiye), thenCombine / allOf (saath chalao, jodo), exceptionally (fallback).
+Prod me hamesha apna pool + orTimeout + exceptionally, warna commonPool atkega aur ek dheema call poora page latka dega.
+```
+
 ## Scene: profile page ke teen call, Swiggy jaisa
 
 File 01 wala profile page: teen call chahiye (user, orders, recommendations), har ek 300 ms. File 10 ke `Future` me `get()`
