@@ -1,5 +1,12 @@
 # AtomicInteger / CAS: Taale Ke Bina Race Fix
 
+```
+KOI POOCHHE TO AISE BOLO:
+CAS = taala nahi, bas "jo padha tha wahi abhi bhi hai? to naya likho, warna dobara padho". Ye CPU ki ek instruction hai,
+isliye beech me koi ghus nahi sakta. AtomicInteger isi pe chalta hai, counter ke liye synchronized se tez.
+Trap: AtomicInteger liya par get() phir set() likha = phir se do kadam, race wapas. incrementAndGet() likho.
+```
+
 ## Scene: parchi pe taala nahi, "abhi bhi 500 hai?"
 
 File 04 me parchi pe taala lagaya tha: ek cashier likhta, baaki 9 line me intezaar karte. CAS taala lagata hi nahi. Har
