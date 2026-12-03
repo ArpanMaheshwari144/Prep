@@ -13,20 +13,17 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
 
 ---
 
-# 1. DSA — OA ka gate, sabse pehle
+# 1. [DSA](08_DSA) — OA ka gate, sabse pehle (18 pattern · 195 problem + 180 REDO = 375 .cpp)
+**Kya:** pattern-wise solved problems (sirf C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya nahi, sirf REVISE + redo.
 
 | Kya | Kahan |
 |---|---|
 | **Shuru yahan** | [00 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURU.md) — PEHLE YE ("n kitna?" se shuru) · DECISION · EDGE · NAAM-SE-CONFUSE |
 | **OA ke din** | [19 OA syntax](08_DSA/00_PATTERN_SHEET/19_JAVA_SYNTAX_OA.md) — upar C++ ke OA tools (stringstream, getline, minus %, time), phir Java |
-| **18 pattern sheet** | [01 two ptr](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) · [02 SW](08_DSA/00_PATTERN_SHEET/02_SLIDING_WINDOW.md) · [03 hashing](08_DSA/00_PATTERN_SHEET/03_HASHING.md) · [04 prefix](08_DSA/00_PATTERN_SHEET/04_PREFIX_SUM.md) · [05 matrix](08_DSA/00_PATTERN_SHEET/05_MATRIX.md) · [06 stack](08_DSA/00_PATTERN_SHEET/06_STACK.md) · [07 BS](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) · [08 LL](08_DSA/00_PATTERN_SHEET/08_LINKED_LIST.md) · [09 design](08_DSA/00_PATTERN_SHEET/09_DESIGN.md) · [10 kadane](08_DSA/00_PATTERN_SHEET/10_KADANE.md) · [11 bit](08_DSA/00_PATTERN_SHEET/11_BIT_MANIPULATION.md) · [12 trees](08_DSA/00_PATTERN_SHEET/12_TREES.md) · [13 graphs](08_DSA/00_PATTERN_SHEET/13_GRAPHS.md) · [14 heap](08_DSA/00_PATTERN_SHEET/14_HEAP.md) · [15 intervals](08_DSA/00_PATTERN_SHEET/15_INTERVALS.md) · [16 backtracking](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) · [17 DP](08_DSA/00_PATTERN_SHEET/17_DP.md) · [18 greedy](08_DSA/00_PATTERN_SHEET/18_GREEDY.md) |
-| **Code (195 + 180 REDO)** | [08_DSA](08_DSA) — har pattern ki ginti neeche table me |
+| **18 pattern sheet** (har sawaal: SAWAAL · CHAABI · WARNING = teri purani galti · CODE) | [01 two ptr](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) · [02 SW](08_DSA/00_PATTERN_SHEET/02_SLIDING_WINDOW.md) · [03 hashing](08_DSA/00_PATTERN_SHEET/03_HASHING.md) · [04 prefix](08_DSA/00_PATTERN_SHEET/04_PREFIX_SUM.md) · [05 matrix](08_DSA/00_PATTERN_SHEET/05_MATRIX.md) · [06 stack](08_DSA/00_PATTERN_SHEET/06_STACK.md) · [07 BS](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) · [08 LL](08_DSA/00_PATTERN_SHEET/08_LINKED_LIST.md) · [09 design](08_DSA/00_PATTERN_SHEET/09_DESIGN.md) · [10 kadane](08_DSA/00_PATTERN_SHEET/10_KADANE.md) · [11 bit](08_DSA/00_PATTERN_SHEET/11_BIT_MANIPULATION.md) · [12 trees](08_DSA/00_PATTERN_SHEET/12_TREES.md) · [13 graphs](08_DSA/00_PATTERN_SHEET/13_GRAPHS.md) · [14 heap](08_DSA/00_PATTERN_SHEET/14_HEAP.md) · [15 intervals](08_DSA/00_PATTERN_SHEET/15_INTERVALS.md) · [16 backtracking](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) · [17 DP](08_DSA/00_PATTERN_SHEET/17_DP.md) · [18 greedy](08_DSA/00_PATTERN_SHEET/18_GREEDY.md) |
 | **Java me DSA** | [01_JAVA/10_DSA_IN_JAVA](01_JAVA/10_DSA_IN_JAVA) — kiye hue sawaal Java me, syntax ka haath |
 
-## [08_DSA](08_DSA) — 18 pattern · 195 problem + 180 REDO = 375 .cpp
-**Kya:** pattern-wise solved problems (sirf C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate** — pass karna hai. Ab naya nahi, sirf REVISE + redo.
-
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 20 file (00 + 18 pattern + 19 OA syntax), 191 sawaal. Har sawaal: SAWAAL (e.g. + kyun) · CHAABI · WARNING (teri purani galti) · CODE (tera code).
+**Code folder (sawaal / redo):**
 
 | # | Pattern | Problems | REDO | | # | Pattern | Problems | REDO |
 |---|---------|----------|------|---|---|---------|----------|------|
@@ -44,15 +41,7 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
 
 ---
 
-# 2. HLD — tera strong zone
-
-| Kya | Kahan |
-|---|---|
-| **24 design** (main file + hand notes, 20 POORA) | [SYSTEM_DESIGNS](04_HLD/SYSTEM_DESIGNS) — poori list neeche; revision = hand notes ka "Ek nazar" |
-| **Neev** | [19 FOUNDATIONS](04_HLD/FOUNDATIONS) · [Kafka stadium](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_concepts.md) · [CAP](04_HLD/FOUNDATIONS/08_cap_theorem.md) |
-| **Chala ke dekha** | [7 HANDS_ON](04_HLD/HANDS_ON) |
-
-## [04_HLD](04_HLD) — tera strong zone
+# 2. [HLD](04_HLD) — tera strong zone
 **Kya:** 24 poore design (scene-mock se bane, hand notes = sach, main file unse; cross-question usi kadam me) + neev (19 foundations) + hands-on demo. &nbsp; **Kyu:** JP ka pura ek round; tera favourite — yahan sabse confident.
 
 - ★★ **MAIN FILE** ([SYSTEM_DESIGNS](04_HLD/SYSTEM_DESIGNS)) — poora design: FR, NFR, kadam, diagram. **POORA** = FR se ant tak bol liya + API ho gaya. FR / NFR = user ki journey (FR) + SCALD (S scalability · C consistency · A availability, sirf jab faisla ho · L latency · D durability), har file me "X pe chala ke". Tasveer = [00_IMG](04_HLD/SYSTEM_DESIGNS/00_IMG).
@@ -133,14 +122,7 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
 
 # 3. JAVA + SPRING
 
-| Kya | Kahan |
-|---|---|
-| **Java** | [01_JAVA](01_JAVA) — core · collections · Java 8 · multithreading · SOLID · patterns · testing |
-| **OA: class + tests** | [09_SYSTEM_WRITE](01_JAVA/09_SYSTEM_WRITE) — L1 Wallet · Autodesk Banking · Working Hours |
-| **Spring** | [02_SPRING](02_SPRING) — basics · @Transactional · JWT · Hibernate · Docker · K8s · Kafka · cache · async |
-| **Projects** | [07_PROJECTS](07_PROJECTS) — usercrud = saara Spring live |
-
-## [01_JAVA](01_JAVA)
+### [01_JAVA](01_JAVA)
 **Kya:** poori Java language + concurrency + design. &nbsp; **Kyu:** Java grill round ka core; multithreading + collections-internal = sabse zyada poochte.
 
 - **[01_CORE_JAVA](01_JAVA/01_CORE_JAVA)** — language ki neev — [OOP](01_JAVA/01_CORE_JAVA/01_OOP) (kya-hai · 4-pillars · abstract-vs-interface · overloading-vs-overriding · immutable · constructor-chaining · type-casting · instanceof) · [STRING](01_JAVA/01_CORE_JAVA/02_STRING) (immutable · builder/buffer) · [KEYWORDS](01_JAVA/01_CORE_JAVA/03_KEYWORDS) (static · final · this-vs-super) · [CORE_EXTRAS](01_JAVA/01_CORE_JAVA/04_CORE_EXTRAS) (jdk/jre/jvm · access-modifiers · wrapper/autobox · GC · enum · pass-by-value) · [EXCEPTIONS](01_JAVA/01_CORE_JAVA/05_EXCEPTIONS) (checked-vs-unchecked · try/catch/finally)
@@ -169,7 +151,7 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
 
 - **[00_NOTES_BOOK](01_JAVA/00_NOTES_BOOK)** — poore Java notes ek kitaab me ([PDF](01_JAVA/00_NOTES_BOOK/Arpan_Java_Notes_V90.pdf) · [DOCX](01_JAVA/00_NOTES_BOOK/Arpan_Java_Notes_V90.docx)).
 
-## [02_SPRING](02_SPRING)
+### [02_SPRING](02_SPRING)
 **Kya:** Spring Boot internals + persistence + messaging + deployment. &nbsp; **Kyu:** backend role ka dil; proxy / @Transactional / Hibernate-N+1 / Kafka = deep-grill ke pasandeeda sawaal.
 
 - **[01_basics](02_SPRING/01_basics)** — Spring ka andar-ka-jaadu (IoC/proxy) — [spring-kya-hai](02_SPRING/01_basics/01_spring_kya_hai.md) · [beans/IoC](02_SPRING/01_basics/02_beans_ioc_container.md) · [annotations/DI](02_SPRING/01_basics/03_annotations_di_types.md) (+ Lombok `@RequiredArgsConstructor` = constructor injection, PR ka jaal) · [proxy JDK-vs-CGLIB](02_SPRING/01_basics/04_proxy_jdk_cglib.md) · [auto-configuration](02_SPRING/01_basics/05_autoconfiguration.md)
@@ -197,7 +179,7 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
 - **[13_CACHE](02_SPRING/13_CACHE/01_cache.md)** — @Cacheable · @CacheEvict.
 - **[14_SPRING_KAFKA](02_SPRING/14_SPRING_KAFKA/01_spring_kafka.md)** — Spring Kafka: KafkaTemplate · @KafkaListener · DLT · concurrency · sticky partitioner trap (asli murmur2 se chala ke) · commit kaam ke baad = at-least-once · processedIds memory me = prod trap · usercrud. Andar ki samajh (partition, commit, outbox, disk pe register), stadium ki kahani me = [kafka_concepts](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_concepts.md)
 
-## [07_PROJECTS](07_PROJECTS) — hands-on Spring Boot
+### [07_PROJECTS](07_PROJECTS) — hands-on Spring Boot
 **Kya:** 6 chalne wale projects (5 Spring Boot + 1 plain Java). &nbsp; **Kyu:** resume-backing + "tumne kya banaya" ka live proof; **usercrud = saara Spring concept ek jagah hands-on**.
 
 - [usercrud](07_PROJECTS/usercrud) — **main sandbox** (sab concept live) · [mini_payment_ms](07_PROJECTS/mini_payment_ms) ([learnings](07_PROJECTS/mini_payment_ms/LEARNINGS.md)) · [todoapp](07_PROJECTS/todoapp) · [Microservices-CRUD](07_PROJECTS/Microservices-CRUD) · [InsuranceManagementSystem](07_PROJECTS/InsuranceManagementSystem) · [SimpleBankSystem](07_PROJECTS/SimpleBankSystem) (plain Java: factory + observer + enum singleton)
@@ -227,42 +209,42 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
 
 # 4. BAAKI
 
-## [03_LLD](03_LLD) — code me 11 design
+### [03_LLD](03_LLD) — code me 11 design
 **Kya:** classic OOP designs, poore working code me. &nbsp; **Kyu:** LLD round — class-nikaalna + patterns lagana **bolke** dikhana.
 
 - [01 parking-lot](03_LLD/01_parking_lot) · [02 bookmyshow](03_LLD/02_bookmyshow) · [03 tictactoe](03_LLD/03_tictactoe) · [04 snake-ladder](03_LLD/04_snake_ladder) · [05 elevator](03_LLD/05_elevator) · [06 atm](03_LLD/06_atm_machine) · [07 bank-account](03_LLD/07_bank_account) · [08 shopping-cart](03_LLD/08_shopping_cart) · [09 library](03_LLD/09_library) · [10 vending-machine](03_LLD/10_vending_machine) · [11 hotel-booking](03_LLD/11_hotel_booking)
 
-## [09_DATABASE](09_DATABASE)
+### [09_DATABASE](09_DATABASE)
 **Kya:** DB internals hands-on (index/txn/lock). &nbsp; **Kyu:** backend + HLD ka data-layer — "query slow kyun / deadlock kaise" real Qs.
 
 [01 indexing](09_DATABASE/01_indexing_practical.md) · [02 transaction-internals](09_DATABASE/02_transaction_internals.md) · [03 zero-downtime-add-column](09_DATABASE/03_zero_downtime_add_column.md) · [04 joins](09_DATABASE/04_joins.md) · [05 normalization](09_DATABASE/05_normalization.md) · [06 ACID](09_DATABASE/06_acid.md) · [07 isolation-levels](09_DATABASE/07_isolation_levels.md) · [08 deadlock](09_DATABASE/08_deadlock.md) · [09 window-functions](09_DATABASE/09_window_functions.md)
 
-## [06_COMPARES](06_COMPARES) — 14 "X vs Y"
+### [06_COMPARES](06_COMPARES) — 14 "X vs Y"
 **Kya:** side-by-side tulna, ek-ek file. &nbsp; **Kyu:** rapid-fire — interviewer "farak batao" pooche to turant chahiye.
 
 [01 sql-vs-nosql](06_COMPARES/01_sql_vs_nosql.md) · [02 tcp-vs-udp](06_COMPARES/02_tcp_vs_udp.md) · [03 http-vs-https](06_COMPARES/03_http_vs_https.md) · [04 monolith-vs-microservices](06_COMPARES/04_monolith_vs_microservices.md) · [05 stateful-vs-stateless](06_COMPARES/05_stateful_vs_stateless.md) · [06 sync-vs-async](06_COMPARES/06_sync_vs_async.md) · [07 authn-vs-authz](06_COMPARES/07_authentication_vs_authorization.md) · [08 process-vs-thread](06_COMPARES/08_process_vs_thread.md) · [09 concurrency-vs-parallelism](06_COMPARES/09_concurrency_vs_parallelism.md) · [10 rest-vs-graphql](06_COMPARES/10_rest_vs_graphql.md) · [11 http-versions](06_COMPARES/11_http_versions.md) · [12 ws-vs-sse-vs-polling](06_COMPARES/12_websockets_vs_sse_vs_long_polling.md) · [13 jwt-vs-oauth](06_COMPARES/13_jwt_vs_oauth.md) · [14 kafka-vs-rabbitmq](06_COMPARES/14_kafka_vs_rabbitmq.md)
 
-## [10_BEHAVIORAL](10_BEHAVIORAL) — STAR
+### [10_BEHAVIORAL](10_BEHAVIORAL) — STAR
 **Kya:** JP-fit STAR kahaniyaan (12 STAR + JP company + why JP, sab ek-ek baar bolke). &nbsp; **Kyu:** pura behavioral round; "tell me about a time" — har SUNDAY ek kahani dobara.
 
 [01 JP-company](10_BEHAVIORAL/01_JP_COMPANY.md) · [02 why-JP](10_BEHAVIORAL/02_WHY_JP.md) · [03 STAR: HikariCP](10_BEHAVIORAL/03_STAR_HikariCP.md) · [04 STAR: WAF-IP](10_BEHAVIORAL/04_STAR_WAF_IP.md) · [05 STAR: payment](10_BEHAVIORAL/05_STAR_Doximity_Payment.md) · [06 STAR: mentoring](10_BEHAVIORAL/06_STAR_Mentoring.md) · [07 STAR: failure-JDK](10_BEHAVIORAL/07_STAR_Failure_JDK.md) · [08 STAR: SQLi-WAF](10_BEHAVIORAL/08_STAR_SQLi_WAF.md) · [09 STAR: SMS opt-out](10_BEHAVIORAL/09_STAR_SMS_OptOut.md) · [10 STAR: email dedup](10_BEHAVIORAL/10_STAR_Email_Dedup.md) · [11 STAR: MongoDB sync](10_BEHAVIORAL/11_STAR_MongoDB_Sync.md) · [12 STAR: Fargate subnets](10_BEHAVIORAL/12_STAR_Fargate_Subnets.md) · [13 STAR: $0 pricing](10_BEHAVIORAL/13_STAR_Zero_Pricing.md) · [14 STAR: Lambda throttle](10_BEHAVIORAL/14_STAR_Lambda_Throttle.md)
 
-## [12_CODE_REVIEW](12_CODE_REVIEW)
+### [12_CODE_REVIEW](12_CODE_REVIEW)
 **Kya:** PR-review round ka framework. &nbsp; **Kyu:** JP Superday me ~10 min ka asli PR — bug + style.
 
 [PR review](12_CODE_REVIEW/PR_REVIEW.md) — sabse upar **0. DRILL KA HISAAB** (har drill ek line: kitne pakde, kya chhoota + "agla PR inhi pe") · 1. CHHOOT RAHE · 2. PAKDE JAA RAHE · 3. CHECKLIST (12 jagah), phir code ki har JAGAH ka section (class fields -> method params -> DB -> if -> write -> HTTP -> loop -> catch -> log -> return): code ki SHAKAL -> NAAM -> ASAR -> SAHI. End me **FAISLA** line, 3 blocker naam ke saath.
 
-## [11_GIT](11_GIT)
+### [11_GIT](11_GIT)
 **Kya:** git ke woh corner jo interview/PR me aate. &nbsp; **Kyu:** code-review + daily workflow Qs.
 
 [01 line-endings CRLF-vs-LF](11_GIT/01_line_endings_CRLF_vs_LF.md) · [02 stacked-PRs](11_GIT/02_stacked_PRs.md) · [03 merge-vs-rebase](11_GIT/03_merge_vs_rebase.md) · [04 index.lock](11_GIT/04_index_lock.md)
 
-## [13_TOOLS](13_TOOLS)
+### [13_TOOLS](13_TOOLS)
 **Kya:** roz ke tool ki tips. &nbsp; **Kyu:** library / Spring ka asli code khol ke dekhna (interface -> implementation), live coding me tez chalna.
 
 [IntelliJ tips](13_TOOLS/INTELLIJ_TIPS.md) — Ctrl+Alt+B (interface ka asli code) · Ctrl+N (koi bhi class) · Alt+F7 (kahan use hua) · "Cannot find declaration" ka ilaaj · Maven project apne folder se kholo
 
-## [05_INFRA_DEEP](05_INFRA_DEEP)
+### [05_INFRA_DEEP](05_INFRA_DEEP)
 **Kya:** network/infra deep-dives + devops commands + chal-ke-dekhe demos. &nbsp; **Kyu:** HLD me "deploy/scale/monitor kaise" ki depth aur STAR ke liye asli material.
 
 - CDN · DNS · WAF · monitoring · LB ke notes = [04_HLD/FOUNDATIONS](04_HLD/FOUNDATIONS). Yahan: [load-test demo](05_INFRA_DEEP/LOADTEST_SCALE_DEMO/NOTES.md)
