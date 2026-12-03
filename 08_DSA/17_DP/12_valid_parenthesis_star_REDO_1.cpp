@@ -30,10 +30,54 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+bool solve(string &s, int index, int open, vector<vector<int>> &dp)
+{
+    if (index == s.size())
+    {
+        return open == 0;
+    }
+
+    if (dp[index][open] != -1)
+    {
+        return dp[index][open];
+    }
+
+    if (s[index] == '(')
+    {
+        return dp[index][open] = solve(s, index + 1, open + 1, dp);
+    }
+    else if (s[index] == ')')
+    {
+        if (open > 0)
+        {
+            return dp[index][open] = solve(s, index + 1, open - 1, dp);
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    bool open_for_astrisk = solve(s, index + 1, open + 1, dp);
+    bool close_for_astrisk;
+    if (open > 0)
+    {
+        close_for_astrisk = solve(s, index + 1, open - 1, dp);
+    }
+    else
+    {
+        close_for_astrisk =  false;
+    }
+
+    bool none = solve(s, index + 1, open, dp);
+    return dp[index][open] = open_for_astrisk || close_for_astrisk || none;
+}
+
 bool checkValidString(string s)
 {
-    // tera code
-    return false;
+    int n = s.size();
+    vector<vector<int>> dp(n + 1, vector<int>(n + 1, -1));
+    return solve(s, 0, 0, dp);
 }
 
 // ---- test helper (ise mat chhed) ----
