@@ -1,5 +1,12 @@
 # wait() vs sleep()
 
+```
+KOI POOCHHE TO AISE BOLO:
+sleep() lock pakde-pakde rukta hai; wait() lock chhod deta hai jab tak koi notify() na kare.
+Isliye wait() sirf synchronized ke andar chalta hai, aur hamesha while (shart) wait(); me likhte hain (spurious wakeup).
+Thodi der rukna = sleep. Doosre thread ke signal ka intezaar = wait.
+```
+
 ## Scene: galle ki chaabi leke jhapki, ya chaabi rakh ke intezaar
 
 Ek cashier galle ki chaabi leke baitha hai, aur doosre cashier ko bhi galla chahiye. `sleep()` me pehla cashier chaabi haath
