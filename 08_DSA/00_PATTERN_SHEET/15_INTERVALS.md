@@ -152,6 +152,8 @@ ans = [1,5] [6,9]
 
 > [!IMPORTANT]
 > **CHAABI:** pehle se sorted -> SORT nahi, 3 phase: new se PEHLE khatam (`[1] < new[0]`) -> push · new ke AAGE (`[0] > new[1]`) -> break · warna overlap -> new ko GROW (min start, max end). Phir new push, phir baaki.
+>
+> **SORTED YA NAHI:** sorted mila to sort mat karo, seedha ek baar chal ke merge (n). Unsorted mila to pehle sort karna hi padega, phir MERGE INTERVALS (n log n). Dono me koi dikkat nahi. Interviewer aksar unsorted hi dega.
 
 > [!WARNING]
 > **Galti:** `<=` / `>=`  ->  **Sahi:** dono strictly, `intervals[i][1] < newInterval[0]` aur `intervals[i][0] > newInterval[1]`
