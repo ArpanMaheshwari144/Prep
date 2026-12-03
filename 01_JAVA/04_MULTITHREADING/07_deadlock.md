@@ -1,5 +1,12 @@
 # Deadlock: Gol Chakkar Ka Intezaar
 
+```
+KOI POOCHHE TO AISE BOLO:
+Deadlock = do thread, dono ek cheez pakad ke doosre ki cheez maang rahe, koi chhodta nahi. Na error, na exception, app bas chup.
+Ilaaj: sab hamesha ek hi kram me lock lein (chhoti id pehle), to gol chakkar ban hi nahi sakta. Ya tryLock(timeout).
+Pakadte kaise: jstack thread dump, wo seedha "Found one Java-level deadlock" bolta hai.
+```
+
 ## Scene: chaabi ek ke paas, register doosre ke paas
 
 Mart me do cashier hain. Pehle ke haath me galle ki chaabi hai, aur use register chahiye. Doosre ke haath me register hai, aur
