@@ -1,5 +1,12 @@
 # ExecutorService / Thread Pool
 
+```
+KOI POOCHHE TO AISE BOLO:
+Har task ke liye naya thread mehnga hai aur bheed me OOM. Isliye pool: kuch pakke thread + ek line (queue).
+Kram: pehle core thread bharo, phir LINE bharo, phir hi max tak naye thread, phir reject.
+Prod me apna ThreadPoolExecutor banao, line ki had rakho, reject pe kya ho (CallerRunsPolicy) wo tay karo.
+```
+
 ## Scene: Diwali ke din cashier
 
 Mausi agar har naye customer ke liye ek naya cashier rakhe aur bill khatam hote hi nikaal de, to ye mehnga bhi hai aur
@@ -50,4 +57,5 @@ stack trace print karta hai.
 
 Usercrud ke [`DemoJobs`](../../07_PROJECTS/usercrud/src/main/java/com/arpan/usercrud/controller/DemoJobs.java) me
 `@Async sendEmail` ke peeche yahi pool chalta hai, isiliye log me thread ka naam `task-1` aata hai, http wala thread nahi. Wahan
-bhi line ki had rakhna zaroori hai.
+bhi line ki had rakhna zaroori hai, kyunki Spring Boot ke default `@Async` pool ki line ki koi had nahi hoti
+(`spring.task.execution.pool.queue-capacity` default unbounded), bilkul `newFixedThreadPool` jaisa.
