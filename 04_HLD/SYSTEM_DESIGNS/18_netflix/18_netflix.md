@@ -45,7 +45,6 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
  7   tunnel me 3 sec net gaya                    ->  player buffer, nahi to doosri quality
 ```
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
 Arpan: "Buffering nahi" NFR galat hai. User ka net bahut mandda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi. FR / NFR ki bhasha wahi jo neeche design me likhi, alag shabd ("tere liye" jaisa) nahi.
 Technical me: NFR = jaldi shuru (low start-up time) + adaptive bitrate (ABR), buffering zero ka vaada nahi.
 
@@ -82,17 +81,28 @@ API     GET  /titles             -> filmein + series ki list
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  video chalana (play)                                             -> kadam 1, 4, 7
-        2  video beech me roko, kisi bhi device pe wahi se aage chale       -> kadam 5, 5b, 5c, 5d
-        3  app kholte hi user ki pasand ke hisaab se videos ki list         -> kadam 6, 6b, 6c
-        4  search karo
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-NFR     1  play dabate hi video jaldi shuru ho; net ke hisaab se quality ghate-badhe
-           (net bahut kamzor ho ya quality badle to thodi buffering hogi hi;
-           "buffer na ho" jhootha vaada; 144p tak gire to dekhne ka fayda nahi) -> kadam 1, 2, 4b, 7
-        2  purane TV pe bhi chale                                           -> kadam 7, P3
-        3  pasand wali list jaldi khule (thodi purani chalegi)              -> kadam 6, 6b
-        4  data pahunchane ka kharcha kam                                   -> kadam 1, 3
+Netflix pe chala ke:
+```
+FR   video chalao · beech me roko, kisi bhi device pe wahi se aage · app kholte hi pasand ki list · search
+NFR  S  1 billion user, India me 20 lakh ek saath + baaki duniya
+     C  pasand ki list thodi purani chalegi
+     L  play dabate hi jaldi shuru; net ke hisaab se quality ghate-badhe (kamzor net pe thodi buffering hogi hi)
+     purane TV pe bhi chale · data pahunchane ka kharcha kam
+     user ka net = hamare haath me nahi, "buffer kabhi nahi" jhootha vaada
+```
+
+```
 Numbers poori duniya me 1 billion user, 10-20 million roz (DAU) (round me Arpan)
         · scene: India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabko video nahi bhej sakte
         · har film kai size me -> poora maal kisi ek dabbe me nahi samaata

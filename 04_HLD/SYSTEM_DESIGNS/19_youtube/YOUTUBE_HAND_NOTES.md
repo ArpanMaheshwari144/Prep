@@ -47,29 +47,31 @@ Ek nazar ke purane dhaanche se: creator --presigned URL--> storage box (file see
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-Scope: poora YouTube (sign-up se logout tak) nahi; video upload, jaldi live, dekhna, view count, nayi video ki khabar,
-reels / shorts ka swipe. Download scope se bahar. Neeche har line ke saath kadam number.
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-FR      1  video upload (badi file)                                  -> kadam 1
-           (maan ke chal raha hoon: ek video 100-200 GB tak upload ho sakti)
-        2  upload ke baad har quality me bane (144p se 4K)                       -> kadam 2
-        3  har phone / net pe video dekh sake                                    -> Netflix kadam 1-4 + P3
-        4  har video ka view count                                              -> kadam 3
-        5  subscribe kiya to nayi video ki khabar (MrBeast)                      -> kadam 7
-        6  reels / shorts: swipe karte hi agli chale                            -> kadam 8
-        7  roko, wahi se chalao, kisi bhi device pe (TV se laptop, account pe sync)  -> Netflix kadam 5 (yaad account pe)
-        8  search + recommendation (pasand ka music / video): recommendation ki algorithm / ML design ka
-           hissa nahi; pattern kaise banta = kadam 8 Maan lo; search maange to Elasticsearch            -> kadam 8
+YouTube pe chala ke:
+```
+FR   badi video upload (100-200 GB) · har quality me bane (144p se 4K) · dekho, roko, kisi device pe wahi se
+     · view count · subscribe kiya to nayi video ki khabar · shorts swipe
+NFR  S  roz ~5 crore user · viral video pe ginti DB na giraye
+     C  view count thoda der se chalega · nakli / bot ke view ginti me na aayein
+     A  upload app ko kabhi na roke (badi file app server se na guzre) · purani video achanak trend pe aaye to bhi chale
+     L  video jaldi live (pehle chhoti quality) · swipe pe spinner nahi
+     kharcha: purani video sasti jagah · skip hui reel pe data / battery bekaar na jaaye
+```
 
-NFR     1  upload net ke hisaab se jaldi, kabhi app ko na roke (badi file app server se na guzre)  -> kadam 1
-        2  video jaldi live (pehle chhoti quality)                              -> kadam 2
-        3  viral pe bhi ginti DB na giraye (count thoda der se chalega)         -> kadam 3
-        4  nakli / bot ke view ginti me na aayein                               -> kadam 4
-        5  storage sasta (purani video sasti jagah)                             -> kadam 5
-        6  purani video achanak trend pe aaye to bhi aaram se chale (garam jagah + CDN);
-           net ke hisaab se quality, kamzor net pe thodi buffering hogi hi      -> kadam 6 + Netflix P3
-        7  swipe pe spinner nahi, par skip hui reel pe data / battery bekaar na jaaye -> kadam 8, 8c
+Pehle sawaal: poora YouTube (sign-up se logout) nahi, scope = upload, jaldi live, dekhna, view count, khabar, shorts · download scope me? (nahi) · search / recommendation chahiye? (maange to Elasticsearch; recommendation ki algorithm / ML design ka hissa nahi, kadam 8)
 
+```
 Numbers YouTube global hai (Russia, China chhod ke), maan lo 1 se 10 crore user, roz ~5 crore (50 million)
         · lakhon video roz, ek video 100-200 GB tak -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
