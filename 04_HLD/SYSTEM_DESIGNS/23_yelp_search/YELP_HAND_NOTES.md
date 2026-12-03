@@ -25,8 +25,10 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 
    CDN: restaurant ki photos / menu paas ke shehar se (US bhi bahut bada)
 
-Ek nazar ke purane dhaanche se: Elasticsearch = search ki copy (aas-paas + text + sort) --> pehle 10 · badlaav aate hi
-   change event (+ raat ki job, jo chhoota wo bhi) · Postgres = asli sach (naam, menu, khula / band)
+saath me:
+  · Elasticsearch = search ki copy (aas-paas + text + sort) --> pehle 10
+  · badlaav aate hi change event (+ raat ki job, jo chhoota wo bhi)
+  · Postgres = asli sach (naam, menu, khula / band)
 
  1   "burger" pe 8 sec, "burgr" pe zero          ->  aas-paas ke restaurant (geohash, Uber jaisa) + Elasticsearch, kuch bhi likho sahi option (geo filter, fuzzy)
  2   Burger Singh band, search me abhi bhi       ->  Postgres aur ES sync, band dukaan "Closed" dikhe, Zomato jaisa (DB -> search sync)

@@ -25,10 +25,11 @@ Round me sabse pehle ye, phir FR / NFR isi se.
    |  server pe video)            |       +--------------------------+
    +------------------------------+
 
- Ek nazar ke purane dhaanche se: Ravi ka TV --> AWS (login, list, pasand wali list, kaunsa dabba = steering) · video bytes
-   AWS se nahi: ISP ke andar Netflix ke dabbe (Open Connect), raat ko pehle se bhare, garam paas, thanda bade dabbe se,
-   dabba band = TV agla dabba; player buffer · watch position: pehle cache, DB kabhi-kabhi
-   · pasand wali list: raat ka batch + abhi ki parchi
+saath me:
+  · Ravi ka TV --> AWS (login, list, pasand wali list, kaunsa dabba = steering)
+  · video bytes AWS se nahi: ISP ke andar Netflix ke dabbe (Open Connect), raat ko pehle se bhare, garam paas, thanda bade dabbe se, dabba band = TV agla dabba; player buffer
+  · watch position: pehle cache, DB kabhi-kabhi
+  · pasand wali list: raat ka batch + abhi ki parchi
 
  1   har tukda samundar paar se                  ->  file apne shehar me (Open Connect, ISP ke andar)
  2   12:29 tak dabba khaali                      ->  pehle se bhar do, video badalta nahi (proactive fill)

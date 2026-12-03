@@ -22,10 +22,13 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 
    CDN / S3 nahi (koi lena-dena nahi) · Redis kahan lagega, aage dekhenge
 
-Ek nazar ke purane dhaanche se: Raju (phone har 4 sec) --> Location Service --> Redis (abhi ki jagah, geohash dabbe)
-   + Kafka -> raasta batch me Cassandra · Arpan "Book" --> matching: apna + aas-paas ke dabbe, sadak ki doori (ETA),
-   15-20 sec ki booking saath (batch) · driver pe parchi (hold, 15 sec umar, ghadi server ki) · bheed me line + surge
-   · Raju live dikhe: WebSocket + pub/sub · trip khatam: kiraya jo dikhaya, poora kaato
+saath me:
+  · Raju (phone har 4 sec) --> Location Service --> Redis (abhi ki jagah, geohash dabbe) + Kafka -> raasta batch me Cassandra
+  · Arpan "Book" --> matching: apna + aas-paas ke dabbe, sadak ki doori (ETA), 15-20 sec ki booking saath (batch)
+  · driver pe parchi (hold, 15 sec umar, ghadi server ki)
+  · bheed me line + surge
+  · Raju live dikhe: WebSocket + pub/sub
+  · trip khatam: kiraya jo dikhaya, poora kaato
 
  1   server ko pata nahi driver kahan            ->  phone khud bheje (Location Service)
  2   1.25 lakh update / sec, DB ghuta            ->  Cassandra; abhi ki jagah Redis, raasta Kafka (2b)

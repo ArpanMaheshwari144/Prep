@@ -25,10 +25,12 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 
    CDN nahi liya (design me koi aapatti nahi)
 
-Ek nazar ke purane dhaanche se: Phone --> khula taar (WebSocket / UDP) --> LB --> India ka game server (ek match, 100 log)
-   · match me jodna: India wala India server pe, squad fill · khel ke beech: sirf aas-paas ki khabar; apni chaal phone pe
-   turant, faisla server ka; goli + chaal server jaanche (rewind karke) · match khatam: parchi (game server / Redis) -> line (Kafka)
-   -> Cassandra · user ki profile: Postgres (seedha SQL)
+saath me:
+  · Phone --> khula taar (WebSocket / UDP) --> LB --> India ka game server (ek match, 100 log)
+  · match me jodna: India wala India server pe, squad fill
+  · khel ke beech: sirf aas-paas ki khabar; apni chaal phone pe turant, faisla server ka; goli + chaal server jaanche (rewind karke)
+  · match khatam: parchi (game server / Redis) -> line (Kafka) -> Cassandra
+  · user ki profile: Postgres (seedha SQL)
 
  1   America ka ladka Mumbai match me, ping 300    ->  America wala America server pe; akela 3 wale squad me (region matchmaking, squad fill)
  2   100 logon ko 99-99 ki khabar, phone garam     ->  khula taar + sirf aas-paas walon ko (WebSocket / UDP, area of interest)

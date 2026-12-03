@@ -23,9 +23,13 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                                    | ledger, outbox = tables    |
                                    +----------------------------+
    CDN nahi (bank me koi kaam nahi)
-   Ek nazar ke purane dhaanche se: kai counter (app server) --> DB (khaate, row lock) --sync copy--> laptop (replica, Multi-AZ) ·
-   photocopy (read replica) · ledger (kaato mat, neeche likho) · outbox -> Ravi ko khabar · Redis: balance dikhana ·
-   statement: raat ko pehle se bana ke (batch, checkpoint, snapshot), purana S3 me 10 saal
+saath me:
+  · kai counter (app server) --> DB (khaate, row lock) --sync copy--> laptop (replica, Multi-AZ)
+  · photocopy (read replica)
+  · ledger (kaato mat, neeche likho)
+  · outbox -> Ravi ko khabar
+  · Redis: balance dikhana
+  · statement: raat ko pehle se bana ke (batch, checkpoint, snapshot), purana S3 me 10 saal
 
  1   500 kate, bijli gayi, Ravi ko nahi mila     ->  500 wapas (rollback)
  2   receipt se pehle line kati, wahi parchi     ->  log dekh ke mana; key jo badle na (idempotency key)

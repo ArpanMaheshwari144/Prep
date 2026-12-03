@@ -17,9 +17,12 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
    +--------------------+     +--------------------+     | purana -> TTL   |     +------------------+
                                                          +-----------------+
 
-   Ek nazar ke purane dhaanche se: Ravi --> server --> cache (Redis, RAM) --miss--> DB (asli sach) ·
-   tukdon me (hash), ring pe (consistent hashing), garam key ki copy ·
-   bhara to LRU · naam badla to parchi kaato + sync job · bheed pe ek chhotu (single flight)
+saath me:
+  · Ravi --> server --> cache (Redis, RAM) --miss--> DB (asli sach)
+  · tukdon me (hash), ring pe (consistent hashing), garam key ki copy
+  · bhara to LRU
+  · naam badla to parchi kaato + sync job
+  · bheed pe ek chhotu (single flight)
 
  1   DB 50 ms, profile hazaaron baar            ->  DB se pehle ek dabba (cache, Redis)
  2   dabba bhar gaya                            ->  purana, kam use wala nikaalo (LRU)

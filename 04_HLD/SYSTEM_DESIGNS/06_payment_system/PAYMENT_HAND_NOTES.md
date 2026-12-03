@@ -27,8 +27,13 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                             | phir DB se dobara bharo     |     | 3-4 baar chup = dead mark, agla PSP-2 pe    |
                             +-----------------------------+     +---------------------------------------------+
    do bank = saga (kuch fail to peeche-peeche sab ulta)
-   Ek nazar ke purane dhaanche se: parchi INITIATED pehle apne register me · PSP-1 (band / chup to PSP-2) --> HDFC ·
-   pakka jawab: PSP webhook + status job jo poochhta rahe · wallet DB (tukdon me, shard) · ledger me hold · saga se ulta karo, 2PC nahi
+saath me:
+  · parchi INITIATED pehle apne register me
+  · PSP-1 (band / chup to PSP-2) --> HDFC
+  · pakka jawab: PSP webhook + status job jo poochhta rahe
+  · wallet DB (tukdon me, shard)
+  · ledger me hold
+  · saga se ulta karo, 2PC nahi
 
  1   HDFC hamari sunta hi nahi                  ->  beech ka bada, uski API (PSP)
  2   PSP 30 sec chup, FAILED ya SUCCESS?        ->  apne paas parchi, INITIATED (payment status)

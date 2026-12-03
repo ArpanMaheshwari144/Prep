@@ -27,9 +27,10 @@ atomic ghatana = [Banking](../13_banking_system/13_banking_system.md), [Inventor
 
    Auto-accept: restaurant ka POS (UrbanPiper jaisa) Zomato se juda; andar ka hissa design se bahar
 
-Ek nazar ke purane dhaanche se: Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restaurant list, TTL);
-   menu / khula-band badle to DB se update · AWS RDS Postgres (2 replica) <-- ek counter: Burger Singh ke aaj ke burger
-   · order: counter pe ginti ghatao (stock ho to) --> order placed --> Burger Singh ka app --> driver (5 km)
+saath me:
+  · Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restaurant list, TTL); menu / khula-band badle to DB se update
+  · AWS RDS Postgres (2 replica) <-- ek counter: Burger Singh ke aaj ke burger
+  · order: counter pe ginti ghatao (stock ho to) --> order placed --> Burger Singh ka app --> driver (5 km)
 
  0   menu baar-baar DB se                         ->  menu Redis me, menu badle to job DB se cache update kare (cache + write pe update)
  1   15 km ke restaurant kaise                    ->  lat / long se gola, area ki ek list cache me, TTL, band = "closed" nishaan (area list cache)

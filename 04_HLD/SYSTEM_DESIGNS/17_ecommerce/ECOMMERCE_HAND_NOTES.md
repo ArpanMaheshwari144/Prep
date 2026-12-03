@@ -25,10 +25,12 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 
    Har shehar ka alag system (dark store jaisa): Lucknow wale Lucknow se, Delhi wale Delhi se
 
- Ek nazar ke purane dhaanche se: Ravi --> LB --> normal dukaan (aata, daal) aur sale ki alag dukaan (ghee 500)
-   · normal: DB (order, ek hi kaam me uthana + parchi) · sale: Redis ginti (10 counter, DECR), sale gate: stock jitne hi
-   Pay tak, 5 min ghadi, phir wapas line me · PSP: PAYMENT_PENDING + status job + webhook, fail pe cart wahi, kata to refund
-   · paas ka store (location), DB sach, banda Redis aur DB milaye
+saath me:
+  · Ravi --> LB --> normal dukaan (aata, daal) aur sale ki alag dukaan (ghee 500)
+  · normal: DB (order, ek hi kaam me uthana + parchi)
+  · sale: Redis ginti (10 counter, DECR), sale gate: stock jitne hi Pay tak, 5 min ghadi, phir wapas line me
+  · PSP: PAYMENT_PENDING + status job + webhook, fail pe cart wahi, kata to refund
+  · paas ka store (location), DB sach, banda Redis aur DB milaye
 
  -   sale ka maal seemit                         ->  FR me hi cut off: 500 ko hi, baaki out of stock
  1   aakhri ghee, aunty + Ravi ek saath          ->  online ko godown, counter ko shelf (alag stock)

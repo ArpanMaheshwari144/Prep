@@ -25,10 +25,14 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 
    DB: view / like ki likhai = Cassandra jaisa · user + video jaankari = Postgres jaisa (SQL)
 
-Ek nazar ke purane dhaanche se: creator --presigned URL--> storage box (file seedha locker me, server se nahi) -->
-   20-25 worker tukde baant ke har quality (chhoti quality pehle = jaldi live) · dekhne wala --> manifest + CDN (Netflix jaisa)
-   · garam video garam jagah, purani sasti jagah, trend pe wapas CDN · view +1 --> Kafka parchi, chhotu batch me jode
-   · bot ke view gate pe hi rok · nayi video --> Twitter wala fan-out, subscribers ko khabar · reels: agle kuch shuru ke tukde pehle se
+saath me:
+  · creator --presigned URL--> storage box (file seedha locker me, server se nahi) --> 20-25 worker tukde baant ke har quality (chhoti quality pehle = jaldi live)
+  · dekhne wala --> manifest + CDN (Netflix jaisa)
+  · garam video garam jagah, purani sasti jagah, trend pe wapas CDN
+  · view +1 --> Kafka parchi, chhotu batch me jode
+  · bot ke view gate pe hi rok
+  · nayi video --> Twitter wala fan-out, subscribers ko khabar
+  · reels: agle kuch shuru ke tukde pehle se
 
  1   10 hazaar creator, video server me phansi   ->  seedha locker (storage box, presigned URL)
  2   ek machine har quality, 3 ghante            ->  tukde baanto, chhoti quality pehle (parallel encoding)

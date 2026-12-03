@@ -19,10 +19,15 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                                 +--------------------+     +----------------------------+     |  kamra = group)   |
                                                                                               +-------------------+
 
- Ek nazar ke purane dhaanche se: Order Service --> DB + vasiyat (outbox) --> Kafka (stadium: gate = partition, line = topic) ·
-   admin "likh di" tabhi jab copy bhi likhi (acks=all) · order id se gate (partition key) -> ek order ka kram pakka ·
-   SMS / Fraud / Analytics alag room (consumer group) · parchi / bookmark (offset) · pakki id se dohra phenko ·
-   kharab ticket DLQ · counter band = circuit breaker
+saath me:
+  · Order Service --> DB + vasiyat (outbox) --> Kafka (stadium: gate = partition, line = topic)
+  · admin "likh di" tabhi jab copy bhi likhi (acks=all)
+  · order id se gate (partition key) -> ek order ka kram pakka
+  · SMS / Fraud / Analytics alag room (consumer group)
+  · parchi / bookmark (offset)
+  · pakki id se dohra phenko
+  · kharab ticket DLQ
+  · counter band = circuit breaker
 
  1   stadium ke bahar bheed, sab ghus rahe       ->  admin, line banao (Kafka)
  2   line me ek aadmi nikla, sab atke            ->  seat booked, wahi baithega (offset)

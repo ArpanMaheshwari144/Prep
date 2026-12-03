@@ -24,9 +24,12 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                               |   replica)                   |
                               +------------------------------+
 
- Ek nazar ke purane dhaanche se: Arpan --WebSocket--> chat server S1 --> DB (message store, pehle likho) --> outbox + chhotu
-   --> Redis pub/sub -> Ravi ka server S7 --WebSocket--> Ravi · Ravi kis server pe? (session map, Redis)
-   · number server lagaye (seq / Snowflake), phone us kram me lagaye · photo / video S3 link · online = heartbeat
+saath me:
+  · Arpan --WebSocket--> chat server S1 --> DB (message store, pehle likho) --> outbox + chhotu --> Redis pub/sub -> Ravi ka server S7 --WebSocket--> Ravi
+  · Ravi kis server pe? (session map, Redis)
+  · number server lagaye (seq / Snowflake), phone us kram me lagaye
+  · photo / video S3 link
+  · online = heartbeat
 
  1   phone har second "kuch aaya?"               ->  WebSocket
  2   Ravi ka phone band, 2 ghante                ->  apne paas rakho (message store)

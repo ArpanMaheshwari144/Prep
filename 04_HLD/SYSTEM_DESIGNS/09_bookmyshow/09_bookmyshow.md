@@ -37,10 +37,13 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                                                       | DB: SUCCESS + outbox         |   | REFUND_PENDING            |
                                                       | (ek saath) -> Ticket service |   | raat ki job -> REFUNDED   |
                                                       +------------------------------+   +---------------------------+
-   Ek nazar ke purane dhaanche se: read replica = dekhne wale bahut, likhne wale kam · seat chuni = dekhna + rokna ek query (WHERE FREE),
-   parchi = hold, 5 min umar · Pay dabaya = parchi pe PAYMENT_PENDING, umar ruki · PSP ~1 min ghadi (30-55 sec + buffer), chhotu status
-   poochhe + webhook · SUCCESS = DB me SUCCESS + "ticket banao" ek saath (outbox) --> ticket service ·
-   der se kata / fail = REFUND_PENDING --> raat ki job --> refund API --> pakke event pe REFUNDED
+saath me:
+  · read replica = dekhne wale bahut, likhne wale kam
+  · seat chuni = dekhna + rokna ek query (WHERE FREE), parchi = hold, 5 min umar
+  · Pay dabaya = parchi pe PAYMENT_PENDING, umar ruki
+  · PSP ~1 min ghadi (30-55 sec + buffer), chhotu status poochhe + webhook
+  · SUCCESS = DB me SUCCESS + "ticket banao" ek saath (outbox) --> ticket service
+  · der se kata / fail = REFUND_PENDING --> raat ki job --> refund API --> pakke event pe REFUNDED
 
  1   do log ek saath D5                         ->  dekhna + rokna ek query (hold)
  1b  family D5 D6 D7, beech me D7 gayi           ->  teeno ek transaction, ek na mile to kuch nahi

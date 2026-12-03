@@ -30,9 +30,13 @@ ginti apne aap me poora system hai, saare godown ke saath.
 
    30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
 
-Ek nazar ke purane dhaanche se: order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti
-   5 dabbon me baanti · dekhne wale 30-40 lakh = cache (Redis) se, asli jaanch Pay pe · har badlaav ledger me, raat ka
-   chhotu milaye · return darwaze pe jaanch · 5 se kam to alert · pehle apna shehar, phir main warehouse
+saath me:
+  · order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti 5 dabbon me baanti
+  · dekhne wale 30-40 lakh = cache (Redis) se, asli jaanch Pay pe
+  · har badlaav ledger me, raat ka chhotu milaye
+  · return darwaze pe jaanch
+  · 5 se kam to alert
+  · pehle apna shehar, phir main warehouse
 
  1   do log ek pal me aakhri iPhone              ->  "ek kam karo sirf tab jab 1 ho" (atomic conditional update)
  1b  Buy dabaya, pay hua nahi                    ->  cart me hai, kharida nahi; ginti pay pe
