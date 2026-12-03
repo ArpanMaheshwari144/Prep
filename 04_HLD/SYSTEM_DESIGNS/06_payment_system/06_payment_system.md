@@ -56,7 +56,6 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 11   wallet tukda 1 me, dukaan tukda 3 me       ->  ladka diary le ke jaaye (saga do shard ke beech)
 ```
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
 Arpan: PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara PSP nahi). FR me ek cheez poochh sakte: sab ek bank me rakhein ya do bank me. Ek hi bank me sab ho to wahan transaction, do bank me ho to saga. Hamara design do bank wala, isliye saga likha.
 Arpan (do baar katna): Do baar katta hai bhai, GPay, PhonePe, Paytm sab pe hota. PSP / Razorpay ke chakkar me: wahan se jawab na aaye, doosre PSP pe bhej diya, paise kat gaye; ye hum rok nahi sakte. Kabhi user ka net, kabhi Razorpay ka, kabhi bank ka. Isliye "do baar nahi katega" bolna zyada ho jaayega, interview me cross-Q ban jaayega; bolo hi mat.
 Technical me: ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam ka ulta kadam), 2PC nahi (kadam 9). Double debit = idempotency se kam, par zero ka vaada nahi; reconciliation + auto refund.
@@ -64,24 +63,31 @@ Technical me: ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  kisi ko bhi pay (dukaan ko, wallet se wallet, bank se)          -> kadam 1, 2, 3, 5, 11
-        2  dukaan ka paisa wallet se uske bank me                          -> kadam 7, 8
-        3  fail ho to paisa wapas                                          -> kadam 6b, 7
-        4  wallet top-up                                                   -> kadam 6
-        5  FR me poochho: dono khaate ek jagah (ek bank / ek register) ya alag?
-           Ek jagah = seedha ek transaction. Alag jagah (do bank, do tukde) = saga.
-           Hamara design = alag, isliye saga. FR badle to jawab badle.     -> kadam 7, 9, 11
-        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-NFR     1  do baar na kate, iski poori koshish (idempotency key); phir bhi kat gaya to apne aap wapas
-           (raat ka milaan + refund). "Do baar kat hi nahi sakta" bolna zyada   -> kadam 4, 4b, 6b
-        2  paisa kabhi gayab na dikhe, balance hamesha sahi dikhe          -> kadam 8
-        3  kuch gire to payment atka na rahe, sab rollback (do bank = saga) -> kadam 3, 4, 5, 6, 7
-        4  har paisa trace ho                                              -> kadam 2, 8
-        5  consistency hamesha, availability me thodi dikkat chalegi; paisa ek hi jagah se kate
-           (banking kadam 21 jaisa: do branch ne alag-alag de diya to balance -1000);
-           dheema chalega, galat hisaab nahi                                -> kadam 8, 10, 11
-        6  user ko gola zyada der nahi: PSP chup to fail dikhao, kata to wapas   -> kadam 6, 6b
+Payment pe chala ke:
+```
+FR   kisi ko bhi pay (dukaan, dost, wallet, bank) · wallet top-up · fail hua to paisa wapas
+NFR  S  Diwali pe ~3,000 / sec, ek register nahi jhelega
+     C  balance hamesha sahi, galat hisaab nahi · do baar na kate, poori koshish (idempotency); kat gaya to apne aap wapas
+     A  thoda dheema / band chalega (C pehle)
+     L  user gola zyada der na dekhe: PSP chup to fail dikhao, kata to wapas
+     D  har paisa trace ho, kabhi gayab na dikhe
+     PSP ka andar = hamare haath me nahi, NFR nahi
+```
+
+Pehle sawaal: dono khaate ek jagah ya alag? (ek = seedha transaction, alag = saga; hamara alag, kadam 7, 9, 11) · PSP (Razorpay jaisa) ka timeout kitna? · credit card scope se bahar
+
+```
 Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~3,000 / sec
         -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 10)
 ```

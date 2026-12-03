@@ -82,7 +82,6 @@ Numbers nahi: rate limiter lagta hi tab jab traffic bahut (10-50 lakh request / 
         Ek Redis kam pade to tukde + copy (sharding + replica), wo AWS sambhalta.
 ```
 
-
 *Technical me:* "had paar to 429, baad me try" = 429 Too Many Requests + Retry-After, "alag server pe gayi to bhi ek ginti" = central counter (Redis), "consistent" = atomic ginti (Lua), "wahi gira to poora down nahi" = availability (fail-open + local fallback), "office ke IP se 500" = per-user had (IP nahi), "VPN se region badle to ghar region" = home region.
 
 ## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)

@@ -62,7 +62,6 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 20   naya user, 2 tweet ke baad khaali          ->  trending + suggested, engagement se apni pasand (cold start)
 ```
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
 Arpan: Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua, Elon ne SpaceX me ye kiya, SpaceX aur Tesla ka merger. Instagram bhi yahi karta: main kisi ko follow nahi karta tha phir bhi bahut kuch aata; GTA 6 baar-baar search kiya to GTA 6 aane laga.
 Technical me: "khaali page nahi, trending dikhao" = cold start / recommendation (follow ke alawa), "jo search kiya wahi aane laga" = interest se ranking, "scroll me dohrav nahi" = cursor (kadam 18).
 
@@ -77,19 +76,30 @@ API     POST  tweet        -> tweet / photo / video
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      (core: inke bina Twitter nahi)
-        1  tweet post karo (text, photo / video)                               -> kadam 4, 10
-        2  home feed: jinko follow karta unke tweet                            -> kadam 1, 2, 3
-        3  kisi ko follow karo, uske tweet feed me aayein                      -> kadam 1b
-        4  video dekho, har net pe chale                                       -> kadam 11-15
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-        maange to: delete (16), scroll / trending (18, 20), search (News 13)
+Twitter pe chala ke:
+```
+FR   tweet karo (text, photo / video) · jinko follow karte unke tweet feed me · kisi ko follow karo
+NFR  S  50 crore user, Virat ke 10 crore follower, tab bhi feed chale
+     C  net gaya, dobara dabaya, to bhi tweet ek hi baar post ho
+     A L  feed hamesha khule aur tez; naya tweet 2-5 sec baad dikhe to chalega
+     D  tweet post hua to kabhi na khoye
+     user ka net = hamare haath me nahi, NFR nahi
+```
 
-NFR     (system kaisa chale)
-        1  feed tez, ~200 ms (30+ din baad aaya to thodi der chalegi)          -> kadam 1, 6
-        2  tweet sabko thodi der (2-5 sec) baad dikhe to chalega               -> kadam 4, 5b
-        3  duniya bhar ke user: paas ki branch se tez, door ka tweet bhi dikhe -> kadam 8, 9
+Pehle sawaal: delete / trending / search bhi chahiye? (maange to: delete kadam 16, scroll / trending 18, 20, search News 13)
 
+```
 Numbers ~50 crore user · roz 5-6 crore aate (DAU) · ek aadmi ~500 ko follow
         -> padhna : likhna ~50 : 1, isliye feed pehle se taiyaar rakho
 ```
