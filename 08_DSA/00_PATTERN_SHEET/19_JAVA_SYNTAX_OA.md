@@ -1,8 +1,44 @@
-# JAVA SYNTAX (OA ke liye) — logic tera, ye sirf shabd
+# OA SYNTAX (C++ + Java) — logic tera, ye sirf shabd
 
-OA / system-write se pehle 5 minute ek nazar. Har dabba = ek kaam. Upar Java, neeche chhota C++ (sirf yaad dilane ko).
+OA / system-write se pehle 5 minute ek nazar. Upar C++ ke OA tools, phir Java (har dabba = ek kaam, neeche chhota C++ yaad dilane ko).
 
 ---
+
+## ★ C++ OA KE TOOLS — jo DSA nahi, par OA me aata (27-Oct Wise se; pehle 00_SHURU me tha)
+
+```cpp
+// STRING TODNA (log "s1 200 success", "name:score", CSV)
+#include <sstream>
+stringstream ss(line);  string a, b, c;
+ss >> a >> b >> c;                       // space se tukde: a="s1", b="200", c="success"
+int x = stoi(b);                         // string -> int
+string part; stringstream ss2(line);
+while (getline(ss2, part, ','))  { }     // comma (ya ':') se tukde
+// CSV "ravi,maths,40": >> sirf SPACE pe todta, comma pe nahi -> har tukda getline se (5-Nov grill)
+stringstream ss3(line);  string name, sub, marks;
+getline(ss3, name, ',');                 // "ravi"   (pehle ',' tak)
+getline(ss3, sub, ',');                  // "maths"
+getline(ss3, marks, ',');                // "40"     (aakhri, comma na ho tab bhi bacha utha leta)
+mp[name] += stoi(marks);                 // misaal: CSV MARKS TOTAL (03/13)
+int pos = line.find(' ');                // pehla space
+string left = line.substr(0, pos), right = line.substr(pos + 1);
+
+// MINUS % (C++ me -2 % 26 = -2, 24 NAHI)
+int r = ((x % m) + m) % m;               // hamesha 0..m-1  (Caesar peeche khiskana, remainder)
+char sh = 'A' + ((c - 'A' - k) % 26 + 26) % 26;   // k > 26 bhi chalega
+
+// TIME "HH:MM" -> minute (misaal: SHIFT MINUTES 03/14)
+stringstream st(t);  string hh, mm;
+getline(st, hh, ':');  getline(st, mm, ':');
+int mins = stoi(hh) * 60 + stoi(mm);     // sab MINUTE me badlo: 22:30 -> 1350
+int diff = (end - start + 1440) % 1440;  // raat 12 ke paar minus aaye -> ek din (24*60) jodo, Caesar ka +26 jaisa
+int t2 = (mins + m + 1440) % 1440;       // m minute aage / peeche (minus bhi)
+int H = t2 / 60, M = t2 % 60;            // minute -> wapas HH:MM (1430 -> 23:50), print me 10 se chhota ho to aage "0"
+```
+
+---
+
+# JAVA
 
 ## 1. List (C++ `vector`)
 ```java

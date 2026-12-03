@@ -6,13 +6,14 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 
 <h1 align="center">DSA PATTERN SHEET</h1>
 
-> Upar: PEHLE YE · OA tools · DECISION · EDGE kyun · NAAM-SE-CONFUSE A-E · MATHS KA KHEL. Neeche: 18 pattern, har sawaal = sawaal + e.g. + kyun, phir tera poora code.
+> Upar: PEHLE YE (n kitna se shuru) · DECISION · EDGE kyun · NAAM-SE-CONFUSE A-E · MATHS KA KHEL. Neeche: 18 pattern, har sawaal = sawaal + e.g. + kyun, phir tera poora code.
 
 ---
 
 ## ★ PEHLE YE — har problem pe (30 sec)
 
 ```
+0. n kitna? (constraint)  n <= 20 -> saare raaste (backtracking, 2^n) · n <= 1000 -> n^2 chalega · n <= 10^5 -> n log n ya n (sort, SW, 2 pointer, BS, heap)
 1. INPUT dekho, story nahi: sorted? "K"? negatives? grid? tree/node? intervals? edges? -> family shortlist
 2. Shabd pakdo: SUBARRAY / SUBSEQUENCE / SUBSET ?  ·  MAX / MIN / COUNT / EXACT ?
 3. Kisi ka LABEL mat lo ("reel ne SW bola") -> khud dekho: sach me aisa hai?
@@ -22,37 +23,7 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 ```
 > Detail neeche: DECISION (input + signal table) · EDGE kyun fisalta · NAAM-SE-CONFUSE (A-E) · phir 18 pattern.
 
-## ★ OA KE TOOLS — C++ syntax jo DSA nahi, par OA me aata (27-Oct Wise se)
-
-```cpp
-// STRING TODNA (log "s1 200 success", "name:score", CSV)
-#include <sstream>
-stringstream ss(line);  string a, b, c;
-ss >> a >> b >> c;                       // space se tukde: a="s1", b="200", c="success"
-int x = stoi(b);                         // string -> int
-string part; stringstream ss2(line);
-while (getline(ss2, part, ','))  { }     // comma (ya ':') se tukde
-// CSV "ravi,maths,40": >> sirf SPACE pe todta, comma pe nahi -> har tukda getline se (5-Nov grill)
-stringstream ss3(line);  string name, sub, marks;
-getline(ss3, name, ',');                 // "ravi"   (pehle ',' tak)
-getline(ss3, sub, ',');                  // "maths"
-getline(ss3, marks, ',');                // "40"     (aakhri, comma na ho tab bhi bacha utha leta)
-mp[name] += stoi(marks);                 // misaal: CSV MARKS TOTAL (03/13)
-int pos = line.find(' ');                // pehla space
-string left = line.substr(0, pos), right = line.substr(pos + 1);
-
-// MINUS % (C++ me -2 % 26 = -2, 24 NAHI)
-int r = ((x % m) + m) % m;               // hamesha 0..m-1  (Caesar peeche khiskana, remainder)
-char sh = 'A' + ((c - 'A' - k) % 26 + 26) % 26;   // k > 26 bhi chalega
-
-// TIME "HH:MM" -> minute (misaal: SHIFT MINUTES 03/14)
-stringstream st(t);  string hh, mm;
-getline(st, hh, ':');  getline(st, mm, ':');
-int mins = stoi(hh) * 60 + stoi(mm);     // sab MINUTE me badlo: 22:30 -> 1350
-int diff = (end - start + 1440) % 1440;  // raat 12 ke paar minus aaye -> ek din (24*60) jodo, Caesar ka +26 jaisa
-int t2 = (mins + m + 1440) % 1440;       // m minute aage / peeche (minus bhi)
-int H = t2 / 60, M = t2 % 60;            // minute -> wapas HH:MM (1430 -> 23:50), print me 10 se chhota ho to aage "0"
-```
+## ★ OA KE TOOLS -> ab [19_JAVA_SYNTAX_OA](19_JAVA_SYNTAX_OA.md) me sabse upar (C++ wale: stringstream, getline, minus %, time). OA ke din ek hi file: C++ + Java.
 
 ---
 
@@ -330,4 +301,4 @@ string shiftBack(string s, int k) {
 - [16_BACKTRACKING](16_BACKTRACKING.md)
 - [17_DP](17_DP.md)
 - [18_GREEDY](18_GREEDY.md)
-- [19_JAVA_SYNTAX_OA](19_JAVA_SYNTAX_OA.md) (Java OA ka syntax: list, map, entrySet, sort, PQ, StringBuilder + jaal)
+- [19_JAVA_SYNTAX_OA](19_JAVA_SYNTAX_OA.md) (OA ka sab syntax: upar C++ ke OA tools (stringstream, getline, minus %, time), phir Java: list, map, entrySet, sort, PQ, StringBuilder + jaal)
