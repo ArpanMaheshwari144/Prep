@@ -52,11 +52,29 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1-to-1 chat + group (500 tak) · Ravi offline ho to baad me mile · tick (pahuncha / padha) + unread
-        · photo / video · online / last seen (end-to-end encryption, call: scope se bahar)
-        · history kab tak rakhni hai (1 saal / hamesha), pehle poochho; jawab se DB ka size aur purana maal kahan, ye tay
-                                                                             -> kadam 2
-NFR     message turant (1 sec se kam) · kabhi na khoye · ek chat me kram na bigde · do baar na dikhe
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
+
+Chat pe chala ke:
+```
+FR   1-to-1 + group (500 tak) · Ravi offline ho to baad me mile · tick (pahuncha / padha) + unread · online / last seen
+NFR  S  10 crore ek saath online, roz ~400 crore message
+     C  ek chat me kram na bigde · do baar na dikhe (server / app ka retry; user khud do baar bheje to dono jaayein)
+     L  message turant
+     D  message kabhi na khoye
+```
+
+Pehle sawaal: photo / video scope me? (bhejna badi baat nahi: S3 + CDN, kadam 10) · history kab tak? (1 saal / hamesha; DB ka size isi se, kadam 2) · E2E encryption, call scope se bahar
+
+```
 Numbers 50 crore user, ek waqt ~10 crore online = 10 crore khule taar -> ~100 chat server
         roz ~400 crore message = ~46,000 likhai / sec, ek message ~300 byte -> roz ~1.2 TB
 ```

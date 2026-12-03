@@ -57,26 +57,35 @@ Ek nazar ke purane dhaanche se: Raju (phone har 4 sec) --> Location Service --> 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      driver ki jagah lo                                                  -> kadam 1, 2, 2b, 8, 14, 16
-        paas ka khaali driver do                                            -> kadam 3, 4, 4b, 6c, 9
-        Arpan ko Raju live dikhe                                            -> kadam 10, 11, 16b-16d
-        kiraya pehle dikhe                                                  -> kadam 12
-        trip khatam pe pay                                                  -> kadam 13
-        bheed me (concert) kiraya badh sakta hai, aur wo pehle hi dikh jaaye  -> kadam 6
-        ek saath kai booking aayein to aisi gaadi do ki sabki milake doori kam  -> kadam 15, 15b
-        jo der se ruka wo baar-baar peeche na rahe                          -> kadam 15c, 15d
-        traffic me sach me bahut der fanse to kiraya badh sakta, laal batti pe nahi (kadam 12 doosri kahani)
-        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
-NFR     driver turant mile (kuch second)                                    -> kadam 3, 4, 7b
-        ek driver do jagah kabhi nahi                                       -> kadam 5, 7
-        ride ke beech driver gaya to sambhalo                               -> kadam 14, 16d
-        sawari wali ride ka poora raasta pakka rahe (SOS / shikayat), khaali driver ka zaroori nahi (kadam 2)
-        gateway chup ho to customer / driver atke nahi (30 sec, phir doosra raasta) (kadam 13)
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
+
+Uber pe chala ke:
+```
+FR   ride book karo, kiraya pehle dikhe · paas ka khaali driver mile (driver apni jagah bhejta rahe)
+     · driver live dikhe · khatam pe pay
+NFR  S  5 lakh driver har 4 sec jagah bhejein · concert pe 50-60 hazaar ek saath
+     C  ek driver do jagah kabhi nahi
+     A  ride ke beech driver gaya ya gateway chup ho, to customer / driver atke nahi
+     L  driver turant mile (kuch second)
+     D  sawari wali ride ka raasta pakka rahe (SOS / shikayat); khaali driver ka zaroori nahi
+     driver tez aaye = traffic hamare haath me nahi, NFR nahi
+```
+
+Pehle sawaal: concert / match ki bheed lein? (haan to surge, kiraya pehle hi dikhe, kadam 6) · ek saath kai booking pe sabki milake doori kam, der wala baar-baar peeche na rahe? (kadam 15, 15c) · traffic me sach me bahut der fanse to kiraya badhe, laal batti pe nahi? (kadam 12) · PSP (Razorpay jaisa) ka timeout kitna?
+
+```
 Numbers 5 lakh driver, har 4 sec jagah -> ~1.25 lakh likhai / sec · booking shaam ko hazaaron / sec
         -> likhai bahut zyada (jagah), booking pe paas wale jaldi chhaantne hain
         ~50 million user · peak (concert) 50-60 hazaar ek saath, normal din me bheed badi baat nahi
-        (pehle sawaal: concert / India-Pak match jaisi stadium ki bheed lein? haan to kadam 6; concert 50-60 hazaar, bada match ~1 lakh)
-        ("driver tez aaye" na FR na NFR: traffic hamare haath me nahi)
 ```
 
 ████████████████████████████████████████████████
