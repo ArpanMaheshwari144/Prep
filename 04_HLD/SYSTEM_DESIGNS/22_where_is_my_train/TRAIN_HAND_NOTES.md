@@ -2,7 +2,7 @@
 
 Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpan ke shabd ka naam).
 
-**Scene:** Arpan Delhi se Jaipur train me hai. Net band, GPS band. Phir bhi app bata raha "train yahan, itni late". Station pe dost khada hai, use bhi dikhna chahiye train kahan hai.
+**Scene:** Arpan Delhi se Jaipur train me hai. Net band, GPS band. Phir bhi app bata raha "train yahan, itni late". Station pe ya ghar pe, jo bhi is train ko dekh raha, use bhi dikhna chahiye train kahan hai.
 
 **Ye design kaisa:** Where Is My Train bahut chhota app hai; iska HLD me LB, replica DB jaisa kuch bolna faltu. 100 me se ek app hoga jo ye karta, baaki har jagah net chalta. Kaam ki cheez iska tareeka hai: cell tower.
 
@@ -18,12 +18,12 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (offline)  -->  "train yahan aas-paas, 5-10 km"
                                                                  |
             timetable phone me = shuru ka andaza · asli khabar aaye to "delayed by X min" + expected time
-            train me jinka net chalu  -->  server  -->  station pe dost ke phone pe push
+            train me jinka net chalu  -->  server  -->  jo bhi is train ko dekh raha, uske phone pe push
             list kahan se: route ke tukdon me, railway / shehar / Jio se, naya-hata tower aata rahe
 
  1   net band, GPS band, train kahan              ->  phone kis tower se juda, list se jagah, range jitna andaza (cell ID)
  2   outer pe 25 min ruki, timetable bole aage    ->  asli khabar jeete, "delayed by X min" + expected (ETA)
- 3   Arpan ka net band, Jio data nahi deta        ->  train me jinka net chalu wo bhejein, server dost ko push (crowdsourcing)
+ 3   Arpan ka net band, Jio data nahi deta        ->  train me jinka net chalu wo bhejein, server sabko push (crowdsourcing)
  4   tower ki list kahan se                       ->  route ke hisaab se tukdon me jodo, list phone me (offline lookup)
  4b  5 bande saalon, Jio naya tower lagaye        ->  railway se list + updates (data partner, data refresh)
  4c  railway ke paas sab nahi                     ->  shehar ki authority / Jio, jo mile jodo (kai source)
@@ -74,7 +74,7 @@ NFR  A  net / GPS band ho tab bhi chale (tower se andaza, list phone me)
 ```
 API     GET  route/{trainNo}/towers   -> raaste ke tower ki list, phone me rakh lo (net band pe kaam aaye)
         POST train/{trainNo}/location -> jinka net chalu: kaunse tower se jude, kab (crowdsourcing)
-        GET  train/{trainNo}/status   -> kahan hai, "delayed by X min", expected time (dost ka phone bhi yahi)
+        GET  train/{trainNo}/status   -> kahan hai, "delayed by X min", expected time (is train ko dekhne wala koi bhi, yahi)
 ```
 
 &nbsp;
@@ -119,7 +119,7 @@ Zaroori nahi jo train ka data humne store kar rakha, train wahi pahunch jaaye; w
 
 ████████████████████████████████████████████████
 
-**3. Train me Arpan ka net band. Dost station pe khada, uska net chal raha. Dost ke app ko kahin se khabar chahiye "ye train outer pe ruki hai". Jio ka tower apne user ki info Where Is My Train ko nahi deta.**
+**3. Train me Arpan ka net band. Station pe log khade, unka net chal raha. Unke app ko kahin se khabar chahiye "ye train outer pe ruki hai". Jio ka tower apne user ki info Where Is My Train ko nahi deta.**
 
 **▸ Arpan ka jawab**
 
@@ -131,7 +131,7 @@ Jahan-jahan log is station pe app khol ke pooch rahe, unke app me update chala j
 
 Mere net band hone se farak nahi, par dost ka net on hona chahiye, kyunki update push hoga; dost bhi net band kare to use location nahi dikhegi.
 
-*Technical me:* tower ka data operator (Jio) ke paas, bahar nahi aata; khabar = train me jinka net chalu unka app server ko bheje (crowdsourcing), server se dost ke phone pe push (dost ka net chahiye). Mera apna hisaab mere phone pe offline.
+*Technical me:* tower ka data operator (Jio) ke paas, bahar nahi aata; khabar = train me jinka net chalu unka app server ko bheje (crowdsourcing), server se dekhne walon ke phone pe push (unka net chahiye). Mera apna hisaab mere phone pe offline.
 
 
 ████████████████████████████████████████████████

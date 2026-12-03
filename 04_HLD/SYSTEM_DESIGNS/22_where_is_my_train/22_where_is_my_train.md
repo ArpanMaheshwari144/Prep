@@ -1,7 +1,7 @@
 # Where Is My Train: bina net / GPS ke train kahan
 
 Arpan Delhi se Jaipur train me hai. Net band, GPS band. Phir bhi app bata raha hai "train yahan, itni late", aur station
-pe khade dost ko bhi dikh raha hai. Where Is My Train bahut chhota app hai; iske HLD me LB, replica DB jaisa kuch bolna
+pe ya ghar pe jo bhi dekhe, use bhi dikh raha hai. Where Is My Train bahut chhota app hai; iske HLD me LB, replica DB jaisa kuch bolna
 faltu. 100 me se ek app hoga jo ye karta, baaki har jagah net chalta. Kaam ki cheez iska tareeka hai: cell tower.
 
 Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (interview me yahi shabd) -> tasveer
@@ -17,12 +17,12 @@ bina net ke chalta hi nahi, yahan poora design tower pe tika hai.
 phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (offline)  -->  "train yahan aas-paas, 5-10 km"
                                                                  |
             timetable phone me = shuru ka andaza · asli khabar aaye to "delayed by X min" + expected time
-            train me jinka net chalu  -->  server  -->  station pe dost ke phone pe push
+            train me jinka net chalu  -->  server  -->  jo bhi is train ko dekh raha, uske phone pe push
             list kahan se: route ke tukdon me, railway / shehar / Jio se, naya-hata tower aata rahe
 
  1   net band, GPS band, train kahan              ->  phone kis tower se juda, list se jagah, range jitna andaza (cell ID)
  2   outer pe 25 min ruki, timetable bole aage    ->  asli khabar jeete, "delayed by X min" + expected (ETA)
- 3   Arpan ka net band, Jio data nahi deta        ->  train me jinka net chalu wo bhejein, server dost ko push (crowdsourcing)
+ 3   Arpan ka net band, Jio data nahi deta        ->  train me jinka net chalu wo bhejein, server sabko push (crowdsourcing)
  4   tower ki list kahan se                       ->  route ke hisaab se tukdon me jodo, list phone me (offline lookup)
  4b  5 bande saalon, Jio naya tower lagaye        ->  railway se list + updates (data partner, data refresh)
  4c  railway ke paas sab nahi                     ->  shehar ki authority / Jio, jo mile jodo (kai source)
@@ -55,11 +55,11 @@ NFR  A  net / GPS band ho tab bhi chale (tower se andaza, list phone me)
 ```
 API     GET  route/{trainNo}/towers   -> raaste ke tower ki list, phone me rakh lo (net band pe kaam aaye)
         POST train/{trainNo}/location -> jinka net chalu: kaunse tower se jude, kab (crowdsourcing)
-        GET  train/{trainNo}/status   -> kahan hai, "delayed by X min", expected time (dost ka phone bhi yahi)
+        GET  train/{trainNo}/status   -> kahan hai, "delayed by X min", expected time (is train ko dekhne wala koi bhi, yahi)
 ```
 
 Trade-off: GPS jitni pakki jagah nahi, tower ki range jitna andaza (kabhi train aa gayi, app bole "nahi
-aayi") · battery aur bina net ke chalna, badle me thoda kam sahi · dost tak khabar tabhi jab train me kisi ka net chalu.
+aayi") · battery aur bina net ke chalna, badle me thoda kam sahi · dekhne walon tak khabar tabhi jab train me kisi ka net chalu.
 
 ### Poori tasveer: patri, tower, train
 
@@ -133,7 +133,7 @@ Train Rewari se nikli, agla station 40 km door, beech me outer pe 25 minute ruki
 juda. Timetable ke hisaab se is waqt tak agle station pahunch jaani thi. Aas-paas ka tower app pakad lega aur update kar
 dega: ye abhi pahunchi nahi, outer pe khadi hai, aur neeche "train is delayed by 10 minutes", expected time 10 baje tha,
 ab 10:15 / 10:30. Zaroori nahi jo train ka data humne store kar rakha, train wahi pahunch jaaye; wo hum update karenge jab
-train chalegi. Dost ko expected time dikhega, confirm time nahi.
+train chalegi. Dekhne wale ko expected time dikhega, confirm time nahi.
 
 **Asli naam:** timetable = shuruaat ka andaza (poora timetable phone me offline), train abhi kahan hai aur kahan honi
 chahiye thi = delay, dikhaya time = ETA (expected, pakka nahi).
@@ -153,16 +153,16 @@ flowchart TB
     classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
 ```
 
-## 3. Arpan ka net band, dost ko khabar kaise (jinka net chalu wahi bhejein)
+## 3. Arpan ka net band, baaki sabko khabar kaise (jinka net chalu wahi bhejein)
 
-Arpan ka net band, dost station pe khada, uska net chal raha. Dost ke app ko khabar chahiye "ye train outer pe ruki
+Arpan ka net band, station pe log khade, unka net chal raha. Unke app ko khabar chahiye "ye train outer pe ruki
 hai". Jio ka tower hai aur Where Is My Train alag app; Jio apne users ki information bahar share nahi karega. To train
 me aur logon ka net bhi khula hoga aur GPS bhi; 500 me se 499 ka net band nahi. Ek-do-teen aadmiyon ka bhi net on hai
 to unse location update ho jaayegi aur info pass on. Jo log is station pe app khol ke pooch rahe, unke app me update
-chala jaayega. Mere net band hone se farak nahi, par dost ka net on hona chahiye, kyunki update push hoga.
+chala jaayega. Mere net band hone se farak nahi, par dekhne wale ka net on hona chahiye, kyunki update push hoga.
 
 **Asli naam:** tower ka data operator ke paas, bahar nahi aata. Khabar = train me jinka net chalu, unka app server ko
-bheje "is train ka phone yahan hai" (net + GPS on walon ki location, crowdsourcing), server se dost ke phone pe push. Mera apna hisaab mere phone pe
+bheje "is train ka phone yahan hai" (net + GPS on walon ki location, crowdsourcing), server se dekhne walon ke phone pe push. Mera apna hisaab mere phone pe
 offline.
 
 ```mermaid
@@ -171,7 +171,7 @@ flowchart LR
     J["Jio tower:<br/>data bahar nahi deta"]:::bad
     O["Train me 2-3 log,<br/>net chalu"]:::pill
     S["Where Is My Train<br/>server"]:::card
-    F["Dost station pe:<br/>net chalu, update push"]:::good
+    F["Dekhne wale (koi bhi):<br/>net chalu, update push"]:::good
     ME -.-> J
     O --> S
     S --> F
@@ -234,7 +234,7 @@ flowchart TB
 ## Wrap
 
 Phone hamesha kisi tower se juda (cell ID), net / GPS band bhi -> phone me list "kaunsa tower, patri pe kahan" -> tower
-ki range jitna andaza (pakki jagah nahi) -> timetable phone me, asli khabar jeete (delayed by X, expected time) -> dost
+ki range jitna andaza (pakki jagah nahi) -> timetable phone me, asli khabar jeete (delayed by X, expected time) -> dekhne walon
 tak khabar un logon se jinka net chalu (server, push) -> list khud tukdon me ya permission wali authority se, updates se
 taaza.
 
@@ -251,7 +251,7 @@ flowchart TB
     TL --> E(["Train yahan aas-paas, 5-10 km"]):::good
     TT["Timetable phone me:<br/>shuru ka andaza"]:::card --> E
     F(["Net chalu wale"]):::card --> S["Server"]:::card
-    S -- "push" --> D(["Station pe dost"]):::good
+    S -- "push" --> D(["Dekhne wale (koi bhi)"]):::good
     S -- "delayed by X + expected time" --> E
     linkStyle default stroke:#8fa3c7,stroke-width:2px
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
