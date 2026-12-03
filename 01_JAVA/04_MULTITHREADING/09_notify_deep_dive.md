@@ -1,5 +1,12 @@
 # notify() Deep Dive: Andar Kya Hota Hai
 
+```
+KOI POOCHHE TO AISE BOLO:
+notify() kisi ko seedha chalata nahi. Wo bas ek thread ko wait set se nikaal ke BLOCKED me daalta hai;
+wo tab chalega jab notify karne wala synchronized se bahar nikle. Jaag ke wait() ki agli line se chalta hai,
+isliye while me shart dobara dekho. Kai producer / consumer ho to notifyAll(), ya seedha BlockingQueue.
+```
+
 ## Scene: shelf bhari, ladka baitha, cashier ne awaaz di
 
 Shelf bhari hai, isliye ghee bharne wala ladka `wait()` karke baith gaya. Cashier ne ek dabba becha aur awaaz di "aa ja, jagah
