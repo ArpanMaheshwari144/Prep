@@ -50,16 +50,30 @@ Ek nazar ke purane dhaanche se: order / Pay --> server --> DB: "1 kam karo sirf 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      maal aaya to ginti badhao                                           -> kadam 3
-        order pe ghatao (jitna sach me hai)                                 -> kadam 1, 1b, 2, 2b
-        cancel / wapsi pe badhao (wapsi me condition dekh ke)               -> kadam 2c, 6
-        kabhi bhi "kitne, kahan"                                            -> kadam 4, 5
-        out of stock dikhao                                                 -> kadam 2b
-        kam ho to alert                                                     -> kadam 7
-NFR     ginti me galti nahi (pakka na ho to "abhi nahi", galat "haan" nahi) -> kadam 1, 1c, 2, 3
-        dekhne me thoda purana chalega (kitna purana, 1-2 second ya turant, discuss), ghatana ekdum sahi  -> kadam 5
-        har badlaav ka hisaab                                               -> kadam 3
-        return policy (return ka kya hisaab)                                -> kadam 6
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
+
+Inventory pe chala ke:
+```
+FR   maal aaya to ginti badhao · order pe ghatao · cancel / wapsi pe badhao (condition dekh ke)
+     · kabhi bhi "kitne, kahan" + out of stock · kam ho to alert
+NFR  S  sale ke din ek iPhone pe second me hazaaron "Pay", sab ek hi row pe
+     C  ginti me galti nahi: pakka na ho to "abhi nahi", galat "haan" nahi · dekhna thoda purana chalega, ghatana ekdum sahi
+     D  har badlaav ka hisaab
+     CAP ka kuch nahi: stock hi khatam to availability ka matlab nahi
+```
+
+Pehle sawaal: return policy kya? (kadam 6) · dekhna kitna purana chalega, 1-2 second ya turant? (kadam 5)
+
+```
 Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 order
         · sale ke din ek iPhone pe second me hazaaron "Pay", sab ek hi row pe
 ```
