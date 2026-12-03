@@ -123,4 +123,5 @@ long big = 1L * a * b;   // overflow se bachao
 - Map ke andar map / list: pehle `new HashMap<>()` / `new ArrayList<>()` khud banao.
 - `Integer` aur `String` ko `==` se mat milao, `.equals()` lagao.
 - PriorityQueue default CHHOTA pehle (C++ ulta).
+- C++ `priority_queue<int, vector<int>, greater<int>>` = MIN heap = Java ka seedha `new PriorityQueue<>()`. `greater` dekh ke max mat samjho (3-Dec grill me ulta padha).
 - `list.get(i)` size se bahar = IndexOutOfBounds. `i < Math.min(n, list.size())`.
