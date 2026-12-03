@@ -719,12 +719,13 @@ flowchart LR
 
 ```mermaid
 flowchart TB
+    A(["Arpan (Uber app)"]):::pill -- "book" --> AS["App server (bahut saare)<br/>matching: aas-paas ke dabbe, ETA, 15-20 sec batch"]:::card
+    AS --> DB[("DB + replica")]:::card
     D(["Raju: phone har 4 sec"]):::pill --> LS["Location Service"]:::card
     LS --> R[("Redis: abhi ki jagah,<br/>geohash dabbe")]:::pill
     LS --> K["Kafka -> raasta batch me Cassandra"]:::card
-    A(["Arpan: Book"]):::pill --> M["Matching: aas-paas ke dabbe,<br/>ETA, 15-20 sec batch"]:::card
-    M --> R
-    M --> H["Driver pe parchi (hold, 15 sec)<br/>bheed me line + surge"]:::card
+    AS --> R
+    AS --> H["Driver pe parchi (hold, 15 sec)<br/>bheed me line + surge"]:::card
     H --> L(["Live: WebSocket + pub/sub,<br/>trip khatam: kiraya kaato"]):::good
     linkStyle default stroke:#8fa3c7,stroke-width:2px
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5

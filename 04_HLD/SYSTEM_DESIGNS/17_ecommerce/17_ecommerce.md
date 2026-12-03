@@ -527,12 +527,13 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    R(["Ravi"]):::pill --> LB["LB"]:::card
-    LB --> N["Normal dukaan (aata, daal)"]:::card
+    R(["Ravi (app)"]):::pill --> LB["LB"]:::card --> CDN["CDN"]:::card
+    CDN --> N["Server (kai): normal dukaan (aata, daal)"]:::card
     LB --> SL["Sale ki alag dukaan (ghee 500)"]:::pill
-    N --> DB[("DB: order, ek kaam me uthana")]:::card
+    N --> DB[("DB: stock dekha, order<br/>ek kaam me uthana")]:::card
+    N --> C["Cart (har user ka apna)"]:::card
     SL --> RG[("Redis ginti, 10 counter, DECR<br/>sale gate, 5 min ghadi")]:::pill
-    DB --> P["PSP: PAYMENT_PENDING<br/>status job + webhook"]:::card
+    C --> P["Alag pay service -> PSP (Razorpay) ya COD<br/>PAYMENT_PENDING, status job + webhook"]:::card
     RG --> P
     P --> OK(["Order / refund"]):::good
     linkStyle default stroke:#8fa3c7,stroke-width:2px

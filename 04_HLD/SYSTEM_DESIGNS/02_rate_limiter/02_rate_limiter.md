@@ -514,13 +514,12 @@ flowchart TB
 
 ```mermaid
 flowchart TB
-    U(["Ravi / script"]):::pill --> G["API gateway pe guard<br/>ban list yahin"]:::card
-    G --> R[("Redis: har user ka dabba<br/>token bucket, Lua: check + nikaalo")]:::pill
+    U(["User"]):::pill --> CDN["CDN"]:::card --> G["Gateway: RATE LIMITER<br/>sabse aage, ban list yahin"]:::pill
+    G --> R[("Redis: token bucket<br/>Lua: check + nikaalo ek saath")]:::card
     R -. "had paar" .-> X(["429 + itne sec baad"]):::bad
-    R --> O["OTP Service (kai server)"]:::card
-    O --> Q["Line (queue)<br/>umar khatam = phenko"]:::card
-    Q --> W["Worker: SMS company ki raftaar"]:::card --> S(["SMS company"]):::good
-    G -. "Redis gira: local fallback 5-5" .-> O
+    R -- "token hai" --> S["Servers (app)"]:::card --> DB[("DB")]:::card
+    G --> RDB[("Rate limiter ka DB<br/>Postgres: niyam, kis user ko kitne token")]:::card
+    G -. "Redis gira: dono khule, local fallback 5-5" .-> S
     linkStyle default stroke:#8fa3c7,stroke-width:2px
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
     classDef pill fill:#f5c542,stroke:#f5c542,color:#000
