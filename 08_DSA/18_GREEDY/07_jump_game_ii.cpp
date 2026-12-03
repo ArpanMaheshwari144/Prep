@@ -36,8 +36,19 @@ using namespace std;
 
 int jump(vector<int> &nums)
 {
-    // tera code
-    return 0;
+    int l = 0, r = 0, jumps = 0;
+    while (r < nums.size() - 1)
+    {
+        int farthest = 0;
+        for (int i = l; i <= r; i++)
+        {
+            farthest = max(farthest, i + nums[i]);
+        }
+        l = r + 1;
+        r = farthest;
+        jumps++;
+    }
+    return jumps;
 }
 
 // ---- test helper (ise mat chhed) ----
@@ -67,6 +78,7 @@ int main()
     check({1, 2, 1, 1, 1}, 3);
     check({10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 0}, 2);
     check({2, 0, 2, 0, 1}, 2);
-    cout << "\n" << passed << "/" << total << " passed\n";
+    cout << "\n"
+         << passed << "/" << total << " passed\n";
     return 0;
 }

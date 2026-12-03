@@ -113,6 +113,54 @@ bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte
 
 ████████████████████████████████████████████████
 
+### ▸ JUMP GAME II (LC-45)  = JUMP GAME ka bhai: farthest wahi, par RANGE (l, r) me chalo, har range = ek jump
+
+**SAWAAL** nums[i] batata hai ki index i se zyada se zyada kitne kadam aage kood sakte ho. Index 0 se aakhri index tak KAM SE KAM kitni chhalaang lagti hai? (pahunchna pakka hai.)
+
+- **e.g.** `[2,3,1,1,4] -> 2` (copy wala: `[2,3,1,4,1,1,1,2] -> 3`)
+- **kyun:** 0 se 1 pe, 1 se seedha 4 (last) pe = 2 chhalaang
+
+**Jump game I se farak:** wahan har index pe sirf `maxReach` badhaya. Yahan har `i` pe `jumps++` kiya to har khaana gin jaayega (`[2,3,1,1,4]` pe 4-5, jawab 2). Ek chhalaang = ek RANGE: jitne index ek jump me pahunch sakte, wo sab ek saath.
+
+**DRY RUN (copy wala, tere variable naam):**
+```
+index :  0  1  2  3  4  5  6  7
+nums  :  2  3  1  4  1  1  1  2
+
+jump 1:  l=0 r=0   range [2]      farthest = 0+2 = 2             -> l = r+1 = 1, r = 2
+jump 2:  l=1 r=2   range [3,1]    farthest = max(1+3, 2+1) = 4   -> l = 3, r = 4
+jump 3:  l=3 r=4   range [4,1]    farthest = max(3+4, 4+1) = 7   -> l = 5, r = 7
+r = 7 = n-1  ->  ruko, jumps = 3
+
+index:   0 | 1  2 | 3  4 | 5  6  7
+         [ ]  [    ] [    ] [       ]
+       shuru  jump 1  jump 2  jump 3
+```
+
+> [!IMPORTANT]
+> **CHAABI:** ek range hai; usme chal ke `farthest = max(i + nums[i])`. Agli range: `l = r + 1`, `r = farthest`, `jumps++`. Jab tak `r < n - 1`.
+
+**CODE**
+```cpp
+int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last index
+    int l = 0, r = 0, jumps = 0;            // [l, r] = abhi ki range (ek jump me jahan tak pahunche)
+    while (r < nums.size() - 1) {           // ★ r last tak pahuncha to ruko ([0] pe loop chalta hi nahi -> 0)
+        int farthest = 0;
+        for (int i = l; i <= r; i++) {
+            farthest = max(farthest, i + nums[i]);   // is range se sabse door kahan tak (jump game I wala i + nums[i])
+        }
+        l = r + 1;                          // agli range purani ke theek baad se
+        r = farthest;                       //   aur farthest tak
+        jumps++;                            // ek range = ek chhalaang
+    }
+    return jumps;                           // [2,3,1,4,1,1,1,2] -> 3. O(n): har index ek hi range me
+}
+```
+
+
+
+████████████████████████████████████████████████
+
 ### ▸ NON-OVERLAPPING INTERVALS (LC-435)  = greedy interval-scheduling (keep SMALLER-END) · MERGE INTERVALS ka bhai (sort + overlap check)
 
 **SAWAAL** intervals[] diye hain. Kam se kam kitne interval hatane padenge taaki bache hue koi bhi do interval overlap na karein, wo lautao. Sirf chhoona (ek ka end = doosre ka start) overlap nahi maana jaata.
