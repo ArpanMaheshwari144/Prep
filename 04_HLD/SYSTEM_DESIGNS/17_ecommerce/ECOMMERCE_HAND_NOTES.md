@@ -56,22 +56,31 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  stock dekho (paas wale store ka), screen pe dikhe                -> kadam 1, 1b
-        2  cart me daalo                                                    -> kadam 6
-        3  pay karo                                                         -> kadam 8
-        4  order pakka                                                      -> kadam 2
-        5  sale: seemit maal; sale me ek user ko ek hi                      -> Faisla FR se, kadam 3, 7, 7c
-        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
-
-NFR     1  ek dabba do logon ko kabhi nahi; sale me 500 maal to 500 ko hi, baaki "out of stock"
-           (consistency)                                                    -> kadam 1, 2, 4, 5, 7, 7b
-        2  sale ki bheed se normal orders na atkein                         -> kadam 3
-        3  paisa kata to maal ya refund, net / PSP chup ho to bhi order latka na rahe  -> kadam 8, 8b-8e
-        4  har user ka cart apna (Arpan aur Ravi ka alag), do log ek cart na dekhein
-Numbers Diwali 8 baje: 50 hazaar log, ghee sirf 500 · zyadatar log dekhne / cart me daalne aate, pay kam
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
 ```
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+E-com pe chala ke:
+```
+FR   paas wale store ka stock dekho · cart me daalo · pay karo, order pakka
+NFR  S  Diwali 8 baje 50 hazaar log, ghee sirf 500
+     C  ek dabba do logon ko nahi: 500 hai to 500 ko hi, baaki "out of stock" · paisa kata to maal ya refund
+        · Arpan ka cart Ravi na dekhe
+     A  sale ki bheed se normal order na atkein · net / PSP chup ho to bhi order latka na rahe
+```
+
+Pehle sawaal: sale scope me? (seemit maal, sale me ek user ko ek hi; kadam 3, 7, 7c) · PSP (Razorpay jaisa) ka timeout kitna?
+
+```
+Numbers Diwali 8 baje: 50 hazaar log, ghee sirf 500 · zyadatar log dekhne / cart me daalne aate, pay kam
+```
 
 **▸ Arpan ne round me aise bola**
 

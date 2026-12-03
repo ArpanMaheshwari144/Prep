@@ -63,24 +63,32 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-PEHLE SAWAAL (FR se pehle interviewer se poochho, jawab se FR badle):
-        a  top kitne dikhane: 10, 50 ya 100?
-        b  board kis hisaab se: har contest (weekly, biweekly), mahina, all-time?  -> kadam 5, 5b
-        c  board poori duniya ka ya ek desh (India) ka?                           -> kadam 3, 4, 6b
-        d  contest hai to waqt kis time zone me (UTC)?                            -> kadam 5, 6b
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-FR      1  score update                                                     -> kadam 3
-        2  scoreboard: sab ek board pe, har user usme apni rank dekhe     -> kadam 1, 4, 5
+Leaderboard pe chala ke:
+```
+FR   match khatam, score update · scoreboard: sab ek board pe, har user apni rank dekhe
+NFR  S  1 crore khiladi, har second lakhon match khatam, dekhne wale usse bhi zyada
+     C  score barabar to jo us score pe pehle pahuncha (waqt se) wo upar (contest me: pehle khatam wala, phir milli second, phir naam) · ek match ka score ek hi baar jude (match id)
+     A  board thodi der purana chalega, asli rank contest khatam hone ke baad
+     L  board / rank jaldi dikhe
+```
 
-NFR     1  score barabar to jisne pehle banaya wo upar (contest me: pehle khatam wala, phir milli second, phir naam)  -> kadam 2, 6b
-        2  board / rank thodi der purana chalega; asli rank contest khatam hone ke baad   -> kadam 4, 6c, 6d
-        3  ek match ka score ek hi baar jude (match id)                    -> kadam 3b
-        4  low latency, crash na ho
+Pehle sawaal (jawab se FR badle): top kitne? (10 / 50 / 100) · board kiska: har contest, mahina, all-time? (kadam 5, 5b) · duniya ka ya India ka? (kadam 3, 4, 6b) · contest ka waqt kis time zone me (UTC)? (kadam 5, 6b)
+
+```
 Numbers 1 crore khiladi · har second lakhon match khatam -> likhai bahut · board dekhne wale usse bhi zyada
         -> har baar 1 crore sort / ginti nahi chal sakti
 ```
-
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
 
 **▸ Arpan ne round me aise bola**
 
