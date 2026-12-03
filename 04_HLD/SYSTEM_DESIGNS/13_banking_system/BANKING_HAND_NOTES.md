@@ -57,23 +57,34 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  paisa daalo, nikaalo, balance + history dekho                    -> kadam 1, 3, 8
-        2  transfer A se B, DONO isi bank me (doosra bank scope se bahar)  -> kadam 1, 2, 3, 3b, 3c
-        3  paisa jaate hi doosre user (Ravi) ko khabar                     -> kadam 5
-        SCOPE KA SAWAAL (FR / NFR nahi): mahine / saal ki statement, purana hisaab 10 saal = bank ka andar ka
-           kaam (RBI se juda). Interviewer se poochho "statement bhi chahiye?"; haan bole to   -> kadam 11-20
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-NFR     1  paisa na gum ho, na bane; do baar na kate, iski poori koshish (ek transaction + idempotency key);
-           kata to raat ke milaan (ledger) se wapas                         -> kadam 1, 2, 3, 4, 7, 21
-        2  har paise ka hisaab mile (audit)                                -> kadam 4, 10, 13
-        3  balance dekhna tez, aur har baar sahi                          -> kadam 8, 9
-        4  consistency availability se pehle: galat na dikhe, thoda dheema chalega
+Banking pe chala ke:
+```
+FR   paisa daalo / nikaalo · balance + history dekho · transfer A se B (isi bank me) · paisa aate hi Ravi ko khabar
+NFR  C  paisa na gum ho na bane, sab kate sab jude · do baar na kate, poori koshish (idempotency); kata to milaan se wapas
+     CAP  C > A: galat balance dikhane se behtar thoda dheema ya kuch der band
+     L  balance dekhna tez
+     D  har paise ka hisaab mile (audit)
+     salary ke din ki bheed = NFR nahi, design me
+```
+
+Pehle sawaal: statement bhi chahiye? (bank ka andar ka kaam, RBI se juda; haan to kadam 11-20) · doosra bank scope me? (nahi: ek bank = seedha transaction, saga nahi)
+
+```
 Numbers 80-90 lakh user, 30-40 lakh DAU (Arpan, round): ek hi bank ke liye ye bahut hai, koi dikkat nahi
         (pehle likha tha: 50 lakh account, roz 1 crore transaction = ~120 likhai / sec, padhna isse kahin zyada)
         -> bheed chhoti, asli dikkat SAHI hona: ek SQL DB kaafi, shard nahi
 ```
-
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
 
 **▸ Arpan ne round me aise bola**
 

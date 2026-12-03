@@ -79,7 +79,7 @@ Payment pe chala ke:
 FR   kisi ko bhi pay (dukaan, dost, wallet, bank) · wallet top-up · fail hua to paisa wapas
 NFR  S  Diwali pe ~3,000 / sec, ek register nahi jhelega
      C  balance hamesha sahi, galat hisaab nahi · do baar na kate, poori koshish (idempotency); kat gaya to apne aap wapas
-     A  thoda dheema / band chalega (C pehle)
+     CAP  C > A: galat hisaab se behtar thoda dheema ya kuch der band
      L  user gola zyada der na dekhe: PSP chup to fail dikhao, kata to wapas
      D  har paisa trace ho, kabhi gayab na dikhe
      PSP ka andar = hamare haath me nahi, NFR nahi

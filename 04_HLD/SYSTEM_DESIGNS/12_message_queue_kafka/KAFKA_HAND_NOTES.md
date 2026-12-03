@@ -47,14 +47,27 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      Order Service ki khabar SMS, Fraud, Analytics tak pahunche          -> kadam 1, 4, 4b
-        Order Service kisi ka intezaar na kare                              -> kadam 1, 7
-        ek order ki khabar kram me (order, pay, cancel)                     -> kadam 3b, 8b
-NFR     khabar kabhi na khoye                                               -> kadam 5, 7
-        do baar aaye to bhi kaam ek baar                                    -> kadam 6, 6b
-        ek service dheemi ho to baaki na rukein                             -> kadam 2, 4b, 4c, 9, 10
-        ek kharab khabar line na roke                                       -> kadam 8, 8b
-        bheed aaye (khabar achanak badh jaayein) to bhi dikkat na ho        -> kadam 10
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
+
+Kafka pe chala ke (yahan user ek service hai):
+```
+FR   Order Service khabar daale aur aage badh jaaye · SMS / Fraud / Analytics apni raftaar se padhein
+NFR  S  roz 5-7 crore khabar, achanak bheed aaye tab bhi chale
+     C  ek order ki khabar kram me (order, pay, cancel) · do baar aaye to bhi kaam ek baar
+     A  ek service dheemi ho ya ek kharab khabar aaye, to baaki line na ruke
+     D  khabar kabhi na khoye
+```
+
+```
 Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
 ```
 
