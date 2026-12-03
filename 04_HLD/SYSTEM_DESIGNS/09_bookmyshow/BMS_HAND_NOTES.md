@@ -62,30 +62,33 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  seat dekho (seat map)
-        2  seat khaali hai to book karo (seat roko)
-        3  book kiya to paisa kaato
-        4  paisa kata to seat do (ticket)
-        (scope: BookMyShow city-wise show, recommendation, review, concert, refund sab karta;
-         sab liya to design bahut bada. Scope = seat dekho, roko, pay, ticket; baaki interviewer maange to)
-        (pehle sawaal: paisa PSP (Razorpay jaisa) se; PSP black box, uska andar design ka hissa nahi. Timeout kitna rakhein?)
-        (pehle sawaal: user pay na kare to seat kitni der HELD rahe? pehle tay karo, hamara 5 minute (rough number); seat user ki tabhi jab pay kare, cart me daala = uski nahi)
-        (pehle se tay: seat chuni to 5 min tere naam, pay nahi to chhoot jaati -> kadam 2, 3 ·
-         pay ~1 min me na ho to FAILED, popup Haan = doosre PSP ka QR, Naa = seat khali -> kadam 6b ·
-         1 min ke andar kata to seat pakki, baad me kata to refund -> kadam 6b, 6e)
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-NFR     1  do log ek seat ek saath book na kar sakein                              -> kadam 1, 1b
-        2  line me zyada intezaar na karna pade                                     -> kadam 4, 5
-        3  paisa sahi rahe: kata to seat, seat nahi to refund pakka (kab tak = PSP / bank ke haath) -> kadam 6a-6g
-        4  seat map turant dikhe                                                     -> kadam 4
-        5  user ko zyada der na latkao: PSP chup to 30-55 sec me saaf jawab, der se kata to hisaab rahe   -> kadam 6b, 6c
+BMS pe chala ke:
+```
+FR   seat dekho · khaali ho to book karo · pay karo
+NFR  S  advance booking, 10 baje ~10 lakh log ek saath
+     C  do log ek seat na le sakein · kata to seat, seat nahi to refund pakka
+     L  paisa kata ho ya PSP chup ho, user ko saaf jawab jaldi (faltu ghoomta gola nahi)
+     refund kab pahunche = PSP / bank ke haath, NFR nahi
+```
 
+Pehle sawaal: scope sirf seat dekho / roko / pay / ticket? (city-wise show, recommendation, review, concert baaki interviewer maange to) · seat kitni der HELD? (hamara 5 min; pay nahi to chhoot jaati, kadam 2, 3) · PSP (Razorpay jaisa) ka timeout kitna? (~1 min me na ho to FAILED + popup, kadam 6b; baad me kata to refund, 6e)
+
+```
 Numbers sirf jahan faisla badle: advance booking 10 baje ~10 lakh log ek saath, itna hi bahut
         -> line + padhne wali copy (kadam 4)
 Shard   nahi: shard ki keemat badi hai, companiyan 10 baar sochti hain. Bada ho to pehle partition + index
 ```
-
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
 
 **▸ Arpan ne round me aise bola**
 

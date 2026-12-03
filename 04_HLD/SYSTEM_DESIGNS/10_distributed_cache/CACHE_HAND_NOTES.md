@@ -41,15 +41,30 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  get(key), put(key, value), delete(key)                          -> kadam 1, 5
-
-NFR     1  bahut tez                                                        -> kadam 1
-        2  thoda purana chalega (naam badla to kitni der purana dikhe)      -> kadam 5, 5b, 5c
-        3  jagah bhare to purana nikle                                      -> kadam 2
-Numbers 1 crore user, 50 lakh DAU, unme 30 lakh sirf padh rahe -> roz itna padhna = cache chahiye
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       zaroorat ke waqt band na ho
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
 ```
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
+Cache pe chala ke:
+```
+FR   get / put / delete (key)
+NFR  S  30 lakh log roz padh rahe, Doomsday poster pe bheed
+     C  thoda purana chalega (naam badla to TTL tak purana dikhe)
+     L  bahut tez
+     jagah bhare to purana nikle (LRU)
+     cache kho gaya to DB se wapas aa jaata = D ki zaroorat nahi
+```
+
+```
+Numbers 1 crore user, 50 lakh DAU, unme 30 lakh sirf padh rahe -> roz itna padhna = cache chahiye
+```
 
 **Arpan:** Cache ka kaam bas itna: get kar sakein, put kar sakein, delete kar sakein. "Asli sach DB me" sabko pata hai, FR me daalne ka matlab nahi. "Cache sirf tez copy" hatao, tez to NFR me pehle se hai. DB pe bojh kam = cache ka matlab hi yahi.
 
