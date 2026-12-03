@@ -21,10 +21,38 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+int solve(vector<int> &nums, int target, int index, vector<vector<int>> &dp)
+{
+    if (index == 0){
+        if(target == 0 && nums[0] == 0) return 2;
+        if(target == 0 || nums[0] == target) return 1;
+        return 0;
+    }
+
+    if (dp[index][target] != -1)
+    {
+        return dp[index][target];
+    }
+
+    int notTake = solve(nums, target, index - 1, dp);
+    int take = 0;
+    if (nums[index] <= target)
+    {
+        take = solve(nums, target - nums[index], index - 1, dp);
+    }
+    return dp[index][target] = (take + notTake);
+}
+
+int subsetSum(vector<int> &nums, int target)
+{
+    int n = nums.size();
+    vector<vector<int>> dp(n + 1, vector<int>(target + 1, -1));
+    return solve(nums, target, n - 1, dp);
+}
+
 int perfectSum(vector<int> &arr, int k)
 {
-    // tera code
-    return 0;
+    return subsetSum(arr, k);
 }
 
 // ---------- checker (ise mat chhed) ----------
