@@ -36,7 +36,7 @@ FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
 NFR  System kaise chale? SCALD:
      S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
      C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
-     A  Availability       zaroorat ke waqt band na ho
+     A  Availability       band to koi na ho; likho tabhi jab faisla ho: kuch gira to C > A ya A > C, ya ek hissa gira to baaki chalein
      L  Latency            kitna tez
      D  Durability         kho na jaaye
      Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
