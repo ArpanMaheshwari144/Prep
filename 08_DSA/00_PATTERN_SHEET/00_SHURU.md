@@ -13,7 +13,10 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 ## ★ PEHLE YE — har problem pe (30 sec)
 
 ```
-0. n kitna? (constraint)  n <= 20 -> saare raaste (backtracking, 2^n) · n <= 1000 -> n^2 chalega · n <= 10^5 -> n log n ya n (sort, SW, 2 pointer, BS, heap)
+0. n kitna? (constraint)
+     n <= 20     ->  saare raaste chalenge (backtracking, 2^n)
+     n <= 1000   ->  n^2 chalega
+     n <= 10^5   ->  n log n ya n (sort, SW, 2 pointer, BS, heap)
 1. INPUT dekho, story nahi: sorted? "K"? negatives? grid? tree/node? intervals? edges? -> family shortlist
 2. Shabd pakdo: SUBARRAY / SUBSEQUENCE / SUBSET ?  ·  MAX / MIN / COUNT / EXACT ?
 3. Kisi ka LABEL mat lo ("reel ne SW bola") -> khud dekho: sach me aisa hai?
