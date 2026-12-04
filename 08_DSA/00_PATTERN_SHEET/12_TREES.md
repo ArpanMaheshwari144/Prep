@@ -93,12 +93,20 @@ sirf 1 (node) kab likha, wahi badalta: pehle (pre) · 2 ke subtree ke baad (in) 
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>     1
+>    / \
+>   2   3
+> ```
+>
 > 1. [1,2,3] ped bana (1 ke neeche 2, 3); teen khaali line pre, in, post
-> 2. preorder(1) ka box: pehle push (pre line me likh), phir preorder(2) ka box, phir preorder(3) ka box; NULL ka box turant lautta
-> 3. saare box khatam hone tak pre line bhar
-> 4. inorder ke box chala: pehle left box poora, phir push, phir right box; in line bhar
-> 5. postorder ke box chala: left box, right box, phir push; post line bhar
-> 6. teeno me kya badla, ghoomna ya sirf push ki jagah? dekh
+> 2. har call ka box: NULL ke box me kya karoge? warna box me teen kaam: left box chalana, right box chalana, apna val likhna
+> 3. pre ka matlab "root pehle": preorder(1) ke box me teeno kaam kis kram me rakhoge? chala ke pre line bhar
+> 4. in = "root beech me": inorder ke box me kram kya? chala ke in line bhar
+> 5. post = "root aakhir me": kram kya? chala ke post line bhar
+> 6. teeno me kya badla, ghoomna ya sirf val likhne ki jagah? dekh
 
 **CODE**
 ```cpp
@@ -151,6 +159,16 @@ sabse lamba: 3 -> 20 -> 15 = 3 NODE (edge nahi gine)
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>     3
+>    / \
+>   9   20
+>      /  \
+>    15    7
+> ```
+>
 > 1. [3,9,20,null,null,15,7] ped bana; NULL ka box kya lautayega, likh
 > 2. maxDepth(9) ka box: left box, right box ka jawab likh, khud kya lautaya?
 > 3. maxDepth(15) aur maxDepth(7) ke box, phir maxDepth(20): dono bachchon ka jawab likh, khud kya lautaya?
@@ -189,11 +207,20 @@ int maxDepth(TreeNode *root) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. [2,1,3] ped bana (2 ke neeche 1, 3)
-> 2. invertTree(1) ka box: dono bachche NULL, swap ke baad kya badla? kya lautaya?
+> pehle copy pe ye bana:
+>
+> ```
+>     2
+>    / \
+>   1   3
+> ```
+>
+> 1. [2,1,3] ped bana (2 ke neeche 1, 3), bagal me uska aaina bana
+> 2. NULL ka box kya lautata? invertTree(1) ka box: dono bachche NULL, kya badla, kya lautaya?
 > 3. invertTree(3) ka box: wahi
-> 4. invertTree(2) ka box: left aur right POINTER aapas me badal, naya ped bana; kya lautaya?
-> 5. pointer ki jagah sirf values badalte to? [4,2,7,1,3,6,9] pe 4 pe sirf values badal ke dekh, 7 likhe node ke neeche kaun bacha?
+> 4. invertTree(2) ka box: aaine se milao, kya badalna pada, sirf likhe numbers ya poore bachche (unke neeche sab samet)? kar, naya ped bana; kya lautaya?
+> 5. bachchon ke box pehle chalaye ya badalna pehle kiya, farak pada? dono kram se chala ke dekh
+> 6. [4,2,7,1,3,6,9] pe 4 pe sirf numbers badal ke dekh: 7 likhe node ke neeche kaun bacha? dekh
 
 > [!WARNING]
 > **Galti:** values swap  ->  **Sahi:** POINTERS swap `swap(root->left, root->right)`
@@ -232,6 +259,14 @@ values same, par 2 ek me LEFT, doosre me RIGHT -> false
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> p:   1         q:   1
+>     / \            /
+>    2   3          2
+> ```
+>
 > 1. p = [1,2,3], q = [1,2,null]: dono ped bagal-bagal bana
 > 2. isSameTree(1, 1) ka box: dono NULL? ek NULL? val alag? har sawaal likh, kis kram me poochha?
 > 3. left box isSameTree(2, 2): yahi sawaal, phir uske bachchon ke box (NULL, NULL) kya lautate?
@@ -282,6 +317,16 @@ bahar-bahar 3 = 3, andar-andar 4 = 4 -> true
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>        1
+>      /   \
+>     2     2
+>    / \   / \
+>   3   4 4   3
+> ```
+>
 > 1. [1,2,2,3,4,4,3] ped bana, root ke beech khadi line khinch
 > 2. isSymmetric(root) ka box: milaan kisse shuru, root khud ya uske do bachche? likh
 > 3. isSameTree(left 2, right 2) ka box: null checks, val; phir kaunsi do jodiyan aage bhejoge taaki aaina bane? likh
@@ -335,6 +380,16 @@ bool isSymmetric(TreeNode *root) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>       1
+>      / \
+>     2   3
+>    / \
+>   4   5
+> ```
+>
 > 1. [1,2,3,4,5] ped bana; alag dabba maxDia (shuru me kya?)
 > 2. height(4) aur height(5) ke box: left, right, maxDia kaise update, kya lautaya?
 > 3. height(2) ka box: left = ?, right = ?, maxDia me kya gaya, upar kya lautaya?
@@ -417,6 +472,16 @@ return 1 + max(left,right)           return root->val + max(left,right)         
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>     -10
+>     /  \
+>    9    20
+>        /  \
+>      15    7
+> ```
+>
 > 1. [-10,9,20,null,null,15,7] ped bana; alag dabba maxSum (shuru me kya? akela [-3] pe bhi chalna chahiye)
 > 2. maxDepth(15), maxDepth(7) ke box: left, right (minus baah aaye to kya karoge?), maxSum me kya, upar kya bheja?
 > 3. maxDepth(20) ka box: left, right, maxSum = ?, upar kitna bheja, dono baahein ya ek?
@@ -497,11 +562,19 @@ buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. pre = [3,9,20,15,7], in = [9,3,15,20,7] ki line bana, index likh; mp (value -> inorder index) bana; rootIndex = 0 alag dabba
-> 2. solve(0,4) ka box: preorder[rootIndex] kaun? mp se pivot nikaal; rootIndex kab badhaoge? naya node bana
+> pehle copy pe ye bana:
+>
+> ```
+> idx :  0   1   2   3   4
+> pre :  3   9  20  15   7
+> in  :  9   3  15  20   7
+> ```
+>
+> 1. pre = [3,9,20,15,7], in = [9,3,15,20,7] ki line bana, index likh. inorder me root dhoondhne ke liye har baar poori line padhoge ya ek baar kuch bana loge? bana
+> 2. preorder pe ek ungli (rootIndex), shuru kahan? solve(0,4) ka box: ungli wala root kaun? inorder me pivot nikaal; ungli kab aage badhaoge? naya node bana
 > 3. left box ki range nikaal (l se kahan tak?) aur right box ki (kahan se r tak?); pivot khud kis taraf?
-> 4. pehle kaunsa box chalaoge, left ya right? chala: rootIndex dabba se root utha, pivot, range; l > r wale box kya lautate?
-> 5. doosra box chala: rootIndex dabba me ab kya hai, root kaun mila? dabba copy hota to kya milta?
+> 4. pehle kaunsa box chalaoge, left ya right? preorder ka kram dekh ke chun. left box solve(0,0): is range me kitne value, node banna chahiye? range khaali kab maanoge, base ki shart khud likh
+> 5. doosra box chala: ungli (rootIndex) ab kahan hai, root kaun mila? ungli har box ki apni copy hoti to kya milta?
 > 6. saare box ke lautaye node jod ke ped bana; har box ka (rootIndex, root, pivot, range) sheet ke DRY-RUN se milao, dekh
 
 > [!WARNING]
@@ -566,11 +639,24 @@ root pe: left height 3, right height 1 -> farak 2 > 1 -> false
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>         1
+>        / \
+>       2   2
+>      / \
+>     3   3
+>    / \
+>   4   4
+> ```
+>
 > 1. [1,2,2,3,3,null,null,4,4] ped bana; NULL ka box kya lautata, likh
-> 2. sabse neeche se box chala: maxDepth(4), maxDepth(4): left, right, farak, kya lautaya?
-> 3. maxDepth(3) (4, 4 wala), maxDepth(3) leaf, maxDepth(2) (left wala): har box me left, right, abs farak; farak > 1 ho to kya lautaoge?
-> 4. kisi box me left se -1 aaye to us box me aage hisaab karoge ya kya?
-> 5. maxDepth(2) (right wala), maxDepth(1): farak nikaal, kya lautaya? isBalanced kya bolega? dekh
+> 2. sabse neeche se box chala: maxDepth(4), maxDepth(4): left, right, farak, height kya lautayi?
+> 3. maxDepth(3) (4, 4 wala), maxDepth(3) leaf, maxDepth(2) (left wala): har box me left, right, farak likh
+> 4. kahin farak 1 se zyada nikle to ped toota. par box upar ek hi number lautata hai: "toota" ki khabar kaunse number me bhejoge jo kabhi asli height na ho sake?
+> 5. kisi box ko bachche se wo "toota" number mile to aage hisaab karoge ya turant kya karoge? hisaab karke dekh, kya ban jaata?
+> 6. maxDepth(2) (right wala), maxDepth(1): farak nikaal, kya lautaya? isBalanced kis number ko dekh ke kya bolega? dekh
 
 > [!WARNING]
 > **Galti:** left se `-1` aaya phir bhi aage hisaab  ->  **Sahi:** `if (left == -1) return -1;` turant upar bhejo
@@ -632,6 +718,18 @@ p=5, q=4: 4 to 5 ke neeche hi hai -> sabse neeche wala common = 5 khud
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>         3
+>       /   \
+>      5     1
+>     / \   / \
+>    6   2 0   8
+>       / \
+>      7   4
+> ```
+>
 > 1. [3,5,1,6,2,0,8,null,null,7,4] ped bana, p = 5, q = 1 gol kar
 > 2. lca(3) ka box: root p ya q hai? nahi to left box lca(5)
 > 3. lca(5) ka box: root == p, to neeche jaoge ya kya lautaoge? likh
@@ -690,6 +788,16 @@ root se LEAF tak poora rasta: 5+4+11 = 20 -> true
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>       5
+>      / \
+>     4   8
+>    /   / \
+>   11  13  4
+> ```
+>
 > 1. [5,4,8,11,null,13,4], target = 20 ped bana; hasPathSum(5, 20) ka box
 > 2. 5 leaf hai (dono bachche NULL)? nahi to left box ko target kitna bhejoge? nikaal
 > 3. hasPathSum(4, ?) ka box: leaf? left box ko kitna?
@@ -736,12 +844,22 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. [3,9,20,null,null,15,7] ped bana; ans khaali; root NULL hai? queue ki line bana, root daal
-> 2. while: sz = queue ka size abhi, likh
-> 3. sz baar: front nikaal (pop), temp me likh, uske left, right queue ke peeche daal
+> pehle copy pe ye bana:
+>
+> ```
+>     3
+>    / \
+>   9   20
+>      /  \
+>    15    7
+> ```
+>
+> 1. [3,9,20,null,null,15,7] ped bana; ans khaali; root NULL ho to kya karoge? queue ki line bana, root daal
+> 2. level shuru: is level me kitne node hain, ye kab gin ke likhoge, pop-push se pehle ya beech me? likh
+> 3. utni baar: front nikaal (pop), temp me likh, uske bachche queue ke peeche daal
 > 4. temp ko ans me kab daaloge? daal
-> 5. queue khaali hone tak dohra, har level ka sz likh
-> 6. ans likh; sz ki jagah har baar queue ka size padhte to level 0 me kya aata? dekh
+> 5. queue khaali hone tak dohra, har level ki ginti likh
+> 6. ginti ki jagah har baar queue ka abhi ka size padhte to level 0 me kya aata? dekh
 
 > [!WARNING]
 > **Galti:** loop me `i < q.size()`  ->  **Sahi:** `sz = q.size()` for se PEHLE pakdo
@@ -800,6 +918,16 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>   1
+>  / \
+> 2   3
+>  \   \
+>   5   4
+> ```
+>
 > 1. [1,2,3,null,5,null,4] ped bana; queue me root, ans khaali
 > 2. level: sz likh, har pop ke saath uska i (0 se) likh
 > 3. har pop pe dekh: ye level ka aakhri hai? i aur sz se kaise pata chalega? aakhri ho to ans me
@@ -858,9 +986,19 @@ vector<int> rightSideView(TreeNode *root) { // daaye se har level ka SIRF right-
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. [3,9,20,null,null,15,7] ped bana; queue me root, levelCounter = 0 likh
-> 2. level order jaisa: sz likh, sz baar pop, temp me seedha likh, bachche daal
-> 3. level khatam: levelCounter dekh, ulta karna hai? kar
+> pehle copy pe ye bana:
+>
+> ```
+>     3
+>    / \
+>   9   20
+>      /  \
+>    15    7
+> ```
+>
+> 1. [3,9,20,null,null,15,7] ped bana; queue me root; levelCounter shuru me kya, ki root wala level seedha rahe? likh
+> 2. level order jaisa: is level ki ginti, utni baar pop, temp me seedha likh, bachche daal
+> 3. level khatam: levelCounter dekh ke kaise pata chalega ulta karna hai? kar
 > 4. levelCounter++ kab, ulta wale check se pehle ya baad? likh, phir temp ans me
 > 5. har level pe dohra, ans likh, e.g. se milao; ++ pehle karte to kya aata? dekh
 
@@ -921,6 +1059,16 @@ sabse PAAS wala leaf maanga: 3 -> 9 = 2 node
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>     3
+>    / \
+>   9   20
+>      /  \
+>    15    7
+> ```
+>
 > 1. [3,9,20,null,null,15,7] ped bana; queue me root, depth = 0 likh
 > 2. level: sz likh, sz baar pop
 > 3. har pop pe dekh: dono bachche NULL (leaf)? ho to kya lautaoge, depth ya depth + 1? kyun?
@@ -991,6 +1139,18 @@ chhote se bade: 1 2 3 4 5 6 -> teesra = 3
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>         5
+>        / \
+>       3   6
+>      / \
+>     2   4
+>    /
+>   1
+> ```
+>
 > 1. [5,3,6,2,4,null,null,1] ped bana, k = 3
 > 2. inorder ke box chala: left box poora, push, right box; res line bharti ja
 > 3. res line poori likh, neeche index 0, 1, 2 ...
@@ -1040,6 +1200,16 @@ int kthSmallest(TreeNode *root, int k) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>      5
+>     / \
+>    4   6
+>       / \
+>      3   7
+> ```
+>
 > 1. [5,4,6,null,null,3,7] ped bana; solve(5, mini, maxi) ka box: shuru ki mini, maxi kya, ki koi bhi int (INT_MAX bhi) fit ho?
 > 2. 5 seema me hai? phir left box solve(4, ?, ?): kaunsi seema badli, kis value se?
 > 3. 4 ke bachche NULL: kya lautate? 4 ka box kya lautaya?

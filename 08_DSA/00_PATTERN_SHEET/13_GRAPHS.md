@@ -130,6 +130,16 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>   0 ----- 1
+>    \     /
+>     \   /
+>      \ /
+>       2          3   (akela)
+> ```
+>
 > 1. n=4, edges [0,1],[1,2],[2,0], src 0, dst 3: adj list bana, har edge dono taraf likh
 > 2. queue line aur vis line bana; source daal, vis kab lagaoge?
 > 3. pop: node likh; destination hai? nahi to har padosi: vis nahi hai to vis lagao aur daal (vis push pe ya pop pe?)
@@ -197,6 +207,15 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>       j=0 j=1 j=2
+> i=0    1   1   0
+> i=1    1   0   0
+> i=2    0   0   1
+> ```
+>
 > 1. [[1,1,0],[1,0,0],[0,0,1]] grid bana, count = 0 likh
 > 2. outer scan (i, j) shuru: pehla '1' kahan mila? DFS ka box bana
 > 3. DFS box: base kya-kya check karega, kis kram me (bahar index pehle ya grid)? (0,0) pe chala
@@ -260,11 +279,17 @@ do tukde, beech me koi edge nahi -> 2
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. n=5, edges [[0,1],[1,2],[3,4]]: adj list bana (dono taraf); vis line, count = 0
-> 2. i = 0: vis hai? nahi to count++, queue me daal, vis lagao
+> pehle copy pe ye bana:
+>
+> ```
+> 0 --- 1 --- 2        3 --- 4
+> ```
+>
+> 1. n=5, edges [[0,1],[1,2],[3,4]]: adj list bana (dono taraf); vis line, count likh (shuru me?)
+> 2. outer loop i = 0..4. naya group kab shuru hota hai? i = 0 pe vis dekh: kya-kya karoge (count, queue, vis)?
 > 3. BFS: pop, har padosi vis nahi to vis + daal; queue khaali tak
-> 4. i = 1, 2, 3, 4 pe: vis dekh, kya kiya?
-> 5. count likh; islands se kya badla, padosi kahan se aaye? dekh
+> 4. i = 1, 2, 3, 4 pe: vis dekh, count badhaya? BFS chalaya?
+> 5. count likh, tukde gin ke milao; count har i pe badhaate to kya aata? islands se kya badla, padosi kahan se aaye? dekh
 
 > [!WARNING]
 > **Galti:** `count++` / BFS `if (!vis[i])` ke bahar  ->  **Sahi:** dono `if (!vis[i])` ke ANDAR
@@ -328,6 +353,15 @@ int countComponents(int n, vector<vector<int>> &edges) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>       j=0 j=1 j=2
+> i=0    1   1   0
+> i=1    1   0   0
+> i=2    0   0   1
+> ```
+>
 > 1. [[1,1,0],[1,0,0],[0,0,1]] grid bana, ans = 0 likh
 > 2. scan: pehle 1 pe DFS ka box bana
 > 3. DFS box: bahar ya 0 to kya lautao? warna cell ka kya karo, phir 4 disha ke box
@@ -390,6 +424,15 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>       j=0 j=1 j=2
+> i=0    2   1   1
+> i=1    1   1   0
+> i=2    0   1   1
+> ```
+>
 > 1. [[2,1,1],[1,1,0],[0,1,1]] grid bana; scan karke kaun-kaun queue me daaloge, likh; mins = 0
 > 2. level: sz likh, sz baar pop, uske 4 padosi: andar aur 1 ho to 2 kab likho (push ke saath ya pop pe?) aur daal
 > 3. level khatam: mins++ kahan? likh
@@ -475,12 +518,19 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. numCourses=3, prereq [[1,0],[2,1]] likh. sawaal padh: [1,0] ka matlab kya, 1 lene se pehle kaunsa padhna padega? dono course ke gole bana, teer PEHLE padhne wale se BAAD wale ki taraf. ab jodi me dekh: pehle wala course it[0] pe baitha ya it[1] pe? wahi tera u (teer ka shuru), doosra v
-> 2. adj list aur indegree line likh
-> 3. indegree 0 wale queue me daal
-> 4. pop, ans me likh, adj ke har node ka indegree ghata, 0 hua to daal
-> 5. queue khaali tak dohra; ans ka size numCourses se mila?
-> 6. [[1,0],[0,1]] pe yahi sab chala, kya hua? dekh
+> pehle copy pe ye bana:
+>
+> ```
+> prereq:  [1,0]   [2,1]
+>   (0)      (1)      (2)        <- teer khud bana
+> ```
+>
+> 1. numCourses=3, prereq [[1,0],[2,1]] likh. sawaal padh: [1,0] ka matlab kya, 1 lene se pehle kaunsa padhna padega? dono course ke gole bana, teer PEHLE padhne wale se BAAD wale ki taraf
+> 2. ab jodi [1,0] me dekh: teer jahan se shuru hua (pehle wala course) wo kis index pe baitha, it[0] ya it[1]? teer jahan khatam (baad wala) wo kahan? u aur v me kise kya likhoge?
+> 3. adj list (u se v) aur indegree line likh: kiska indegree badhega?
+> 4. indegree 0 wale queue me daal
+> 5. pop, ans me likh, adj ke har node ka indegree ghata, 0 hua to daal; queue khaali tak dohra
+> 6. ans ka size numCourses se mila? [[1,0],[0,1]] pe yahi sab chala, kya hua? dekh
 
 > [!WARNING]
 > **Galti:** `u = it[0]`, `v = it[1]` (ulti disha)  ->  **Sahi:** `u = it[1]` (pre), `v = it[0]` (course), edge pre -> course
@@ -557,6 +607,12 @@ ans = 0 1 2 3
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> (0) ----> (1)      (2)      (3)
+> ```
+>
 > 1. n=4, [0->1]: adj aur indegree likh
 > 2. indegree 0 wale ek dabbe me daal; ye dabba queue ho ya heap, upar kaun chahiye?
 > 3. upar wala nikaal, ans me likh, uske padosi ka indegree ghata, 0 to daal
@@ -640,6 +696,13 @@ VISUAL (A-B graph):
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> purana:  1 ----- 2
+> naya  :  ?       ?        (khaali jagah)
+> ```
+>
 > 1. 1 - 2 bana; upar purane, neeche naye ke liye jagah; mp ka dabba
 > 2. 1 ka clone 1' bana, mp me kab daaloge? queue me 1
 > 3. pop 1: padosi 2 mp me hai? nahi to 2' bana, mp me likh, queue me daal
@@ -714,6 +777,16 @@ DRY-RUN (triangle 0-1-2):
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>   0 ----- 1
+>   | \     |
+>   |   \   |
+>   |     \ |
+>   3 ----- 2
+> ```
+>
 > 1. sheet ka input [[1,2,3],[0,2],[0,1,3],[0,2]] graph bana (0-1-2 triangle + 3), color line [-1,-1,-1,-1]
 > 2. outer i = 0: color -1 hai? to BFS ka box; start ko kya rang, bina rang ke chalaoge to padosi ko kya milega?
 > 3. pop, har padosi: rang nahi hai to ulta rang (0 ka ulta 1, 1 ka ulta 0: ek hisaab se kaise?) aur daal; ranga hai to apne jaisa? to kya
@@ -817,11 +890,24 @@ ans = dist [0,3,1,4]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>         4
+>    0 ------- 1
+>    |       / |
+>   1|    2 /  | 1
+>    |     /   |
+>    2 ------- 3
+>         5
+> ```
+>
 > 1. sheet ka input n=4, 0-1(4), 0-2(1), 1-2(2), 1-3(1), 2-3(5), src 0: adj dono taraf {padosi, weight} likh
-> 2. dist line: shuru me kya bharoge, src pe kya? heap ka dabba: usme kya daaloge, dist aur node kis kram me, kyun?
-> 3. top nikaal: wt, node likh; wt dist[node] se bada hai to? warna har padosi: node tak ki dist + edge, padosi ki purani dist se sasta? to dist badal aur heap me daal
-> 4. heap khaali tak dohra, har baar heap ka haal likh
-> 5. purani entry nikli to kya kiya? dist line likh; sheet ki heap tasveer aur "{node, dist} ulta" trace se milao, dekh
+> 2. dist line: shuru me kya bharoge, ki pehla mila rasta hamesha chhota lage? src pe kya? heap ka dabba: usme kya daaloge, dist aur node kis kram me, kyun?
+> 3. top nikaal: wt, node likh. heap me isi node ki purani mehngi entry bhi ho sakti: wt aur dist[node] se kaise pehchanoge? barabar ho to chhodoge ya chalaoge? pehli entry {0, src} pe chala ke dekh
+> 4. har padosi: node tak ki dist + edge, padosi ki dist se sasta? barabar pe bhi badloge? sasta ho to dist badal aur heap me daal
+> 5. heap khaali tak dohra, har baar heap ka haal likh
+> 6. dist line likh; sheet ki heap tasveer aur "{node, dist} ulta" trace se milao, dekh
 
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** visited kyun nahi: dist[] + STALE-skip = visited ka kaam; strict relax -> undirected me bhi loop nahi
@@ -1038,12 +1124,19 @@ parent[i] == i sirf 0 aur 3 ka -> 2 group
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. n=5, edges [[0,1],[1,2],[3,4]]: parent line [0,1,2,3,4], rnk line sab 0
-> 2. unite(0,1): find(0), find(1) nikaal (khud ka parent = jad); same? rnk dekh, kise kiske neeche? likh
-> 3. unite(1,2): find(1) chala, teer ke peeche-peeche; lautate waqt parent[1] me kya likhoge? find(2); jodo
-> 4. unite(3,4): wahi
-> 5. i = 0..4: find(i) == i kitne? count likh
-> 6. parent[x] == parent[y] se milate to? parent = [0,0,1] pe 2 aur 0 milao, dekh
+> pehle copy pe ye bana:
+>
+> ```
+> 0 --- 1 --- 2        3 --- 4
+> parent: [0, 1, 2, 3, 4]
+> ```
+>
+> 1. n=5, edges [[0,1],[1,2],[3,4]]: parent line [0,1,2,3,4], rnk line sab 0 likh
+> 2. find(x) ka box: x ki jad tak kaise pahunchoge, kab rukoge? find(0), find(1) chala
+> 3. unite(0,1): jado ko jodo ya 0, 1 ko seedha? rnk dekh, kise kiske neeche? barabar ho to rnk ka kya? likh
+> 4. unite(1,2): find(1) chala, teer ke peeche-peeche; agli baar seedha jad mile, iske liye lautate waqt parent[1] me kya likhoge? find(2); jodo
+> 5. unite(3,4): wahi
+> 6. kitne group hain, parent line se kaise ginoge? gin, edges se milao. parent = [0,0,1] pe 2 aur 0 same group me hain, kaise jaanoge? dekh
 
 > [!WARNING]
 > **Galti:** `unite` me `x`-`y` khud joda  ->  **Sahi:** ROOT jodo `find(x)`, `find(y)`
@@ -1144,9 +1237,16 @@ int countComponents(int n, vector<vector<int>> &edges) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> begin: hit                    end: cog
+> list : hot  dot  dog  lot  log  cog
+> ```
+>
 > 1. hit -> cog, list = [hot,dot,dog,lot,log,cog]: st me list daal; beginWord ka kya? queue me {hit, ?}, hit khud gina?
 > 2. pop: word, steps; endWord hai?
-> 3. har position i: original likh, 'a'..'z' badal, st me mila to erase + daal {word, steps + 1}
+> 3. har position i: original likh, 'a'..'z' badal, st me mila to queue me daal (steps kitna?). ye word dobara queue me na aaye, iske liye alag visited set banaoge ya st se hi kuch karoge?
 > 4. position khatam: word[i] ka kya karoge? phir agli position
 > 5. queue khaali ya end tak dohra, har level ke word likh
 > 6. kya lautaya? sheet ke EXAMPLE (Level 1-5) se milao, dekh

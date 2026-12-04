@@ -37,10 +37,10 @@ daam:  7   1   5   3   6   4
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. prices = [3,8,1,5] ki line bana (din 0-3), neeche do khaali line "minSoFar" aur "ans"
 > 2. minSoFar aur ans shuru me kya likhoge? soch: din 0 ka daam pehla sasta ban sake, aur ans kisi bhi munafe se chhota ho
-> 3. din 0: pehle minSoFar khaane me "aaj tak ka sabse sasta" likh, phir "aaj becha to kitna" nikaal, ans se bada ho to ans badal
-> 4. din 1, 2, 3: yahi do kaam, isi kram me, har khaana bhar
-> 5. din 1 ke munafe me kaunsa sasta gina? kram ulta karte (pehle munafa, phir sasta) to din 0 pe kya likhte? dekh
-> 6. aakhri ans likh; [5,3] pe bhi chala: munafa na ho to kya lautana chahiye? dekh
+> 3. har din do kaam: "aaj tak ka sasta" update karna, aur "aaj becha to kitna" nikaal ke ans se milaana. din 0 pe dono kram me likh ke dekh: kis kram me munafa ek ajeeb bada minus aata?
+> 4. jo kram theek laga, usse din 1, 2, 3 ke khaane bhar
+> 5. din 1 (daam 8) ke munafe me kaunsa sasta gina, aur wo din 1 tak ka hi hai? dekh
+> 6. aakhri ans likh; [5,3] pe bhi chala: munafa na ho to kya lautana chahiye, aur tera ans kya bola? dekh
 
 > [!WARNING]
 > **Galti:** diff pehle, `minSoFar` update baad  ->  **Sahi:** min update PEHLE, diff BAAD
@@ -85,10 +85,9 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [2,-3,4] ki line bana, neeche do khaali line "sum" aur "maxSum"
 > 2. sum aur maxSum shuru me kya likhoge? [-1] jaise array pe bhi sahi aaye, aisa kya?
-> 3. 2 pe: sum me jod, maxSum khaane me bada wala likh, phir sum minus hai to us bojh ka kya karoge?
-> 4. -3 aur 4 pe yahi teen kaam, isi kram me, har khaana bhar
-> 5. -3 ke baad sum minus hua: use 4 ke saath le jaata to kya milta, chhod ke kya mila? dono likh
-> 6. aakhri maxSum likh; [-1] pe chala, max aur reset ka kram ulta karke bhi: kya nikla? dekh
+> 3. har number pe teen kaam: sum me jodna, maxSum ko sum se milaana, sum minus ho to us bojh ka kuch karna. abhi koi bhi kram chun ke 2, -3, 4 ke khaane bhar
+> 4. -3 ke baad sum minus hua: use 4 ke saath le jaata to kya milta, chhod ke kya mila? bojh ka kya karna chahiye tha?
+> 5. ab [-1] pe chala, "maxSum milaana" aur "bojh chhodna" dono kram me: kis kram me maxSum -1 aaya, kis me nahi? dekh
 
 > [!WARNING]
 > **Galti:** `sum < 0` reset pehle, max baad  ->  **Sahi:** `maxSum = max(maxSum, sum)` PEHLE, reset BAAD
@@ -141,9 +140,9 @@ pehle maxi=mini=nums[0], ans=0, loop 1 se tha -> nums[0] AKELA kabhi ans me nahi
 > 1. nums = [-2,3,-4] ki line bana, neeche teen khaali line "maxi", "mini", "ans"
 > 2. maxi, mini, ans shuru me kya likhoge? -2 akela bhi umeedwar bane aur [-2] pe ans -2 aaye, aisa kya? loop kis index se?
 > 3. -2 pe soch: guna yahan kaise khatam ho sakta, akela -2, ya pichhle bade ke saath, ya pichhle chhote ke saath? teeno nikaal ke likh
-> 4. teeno me sabse bada pehle ek alag dabbe (temp) me rakh, sabse chhota mini me, phir maxi me temp, phir ans badal
-> 5. 3 aur -4 pe yahi; -4 pe mini banate waqt purana maxi chahiye ya naya? dono se nikaal ke milao
-> 6. aakhri ans likh; [4,-3] pe bhi chala: 4 akela kab ans me gaya? dekh
+> 4. teeno me se bada maxi me, chhota mini me jaana hai. pehle maxi khaana bhar diya to mini ke umeedwar kis maxi se banenge? aisa kya karoge ki dono khaane purane maxi se banein?
+> 5. 3 aur -4 pe yahi; -4 pe maxi pehle bhar ke mini nikaal, aur purane maxi se bhi: dono milao, kaunsa sahi?
+> 6. ans kis khaane se, kab badalta? aakhri ans likh; [4,-3] pe bhi chala: 4 akela kab ans me gaya? dekh
 
 > [!WARNING]
 > **Galti:** `maxi` pehle update, phir `mini` naye `maxi` se  ->  **Sahi:** naya max `temp` me FREEZE, `mini` purane `maxi` se, phir `maxi = temp`
@@ -193,10 +192,10 @@ aur n==1 pe abs nahi tha ([-7] pe -7, sahi 7).
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,-3] ki line bana, neeche teen khaali line "maxi", "mini", "ans"
-> 2. maxi, mini, ans shuru me kya likhoge? jod me aisa kya jo kuch na bigaade? loop kis index se?
-> 3. 1 pe soch: jod yahan kaise khatam ho sakta, akela, pichhle bade ke saath, pichhle chhote ke saath? teeno nikaal; bada temp me, chhota mini me, phir maxi me temp
-> 4. ans me kya daaloge: maxi ka minus-hata number, mini ka, ya dono ka bada? likh
-> 5. -3 pe yahi: mini kya aaya, minus hata ke kitna, maxi ka kitna? kaunsa jeeta?
+> 2. maxi, mini, ans shuru me kya likhoge? jod me aisa kya jo kuch na bigaade? loop kis index se? [9,-6] pe bhi soch, 9 akela ginna chahiye
+> 3. 1 pe soch: jod yahan kaise khatam ho sakta, akela, pichhle bade ke saath, pichhle chhote ke saath? teeno nikaal; bada maxi me, chhota mini me (max product me purana maxi kaise bachaya tha?)
+> 4. -3 pe yahi: maxi aur mini dono likh, dono ka minus hata ke number bhi likh
+> 5. sawaal sabse bada |jod| maangta: ans ke liye kis khaane (ya khaanon) ko dekhoge? -3 pe kaunsa jeeta? likh
 > 6. [-7] (akela) pe kya lautaoge, sawaal minus ke baare me kya kehta? dekh
 
 > [!WARNING]
@@ -255,11 +254,11 @@ bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [5,-3,5] ki line bana (sheet ki tasveer wala input), totalSum nikaal ke likh
-> 2. seedha Kadane chala (har i: pichhle me judo ya akela shuru, bada wala sum; sabse bada maxSum): line bhar. -3 chhoot paaya?
+> 2. seedha Kadane: sum aur maxSum shuru me kya, loop kis index se? (har i: pichhle me judo ya akela shuru, bada wala sum). line bhar. -3 chhoot paaya?
 > 3. wahi Kadane, bada ki jagah chhota: minSum kya aaya?
 > 4. array ko gol ghera bana: poore jod me se minSum wala tukda hatao to kaunsa tukda bacha, kitna?
 > 5. dono (bina ghoome, ghoom ke) me se kya lautaya? likh, sheet ki tasveer se milao
-> 6. [-2,-1] pe yahi sab chala: bacha hua tukda kitne number ka? chalega? to kya lautana chahiye, dekh
+> 6. [-2,-1] pe yahi sab chala: bacha hua tukda kitne number ka, chalega? maxSum kya aaya? kis shart se pehchanoge ki "ghoom ke" wala jawab bekaar hai? dekh
 
 > [!WARNING]
 > **Galti:** all-negative pe bhi `max(maxK, total - minK)`  ->  **Sahi:** `maxK < 0` to sirf `maxK` return
