@@ -17,7 +17,7 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 
 ## 12 Kafka
 - Kafka kaise bana: asli paper 2011, LinkedIn (7 page, dikkat -> hal; pehle ye): https://www.microsoft.com/en-us/research/wp-content/uploads/2017/09/Kafka.pdf
-- Jay Kreps "The Log" (Kafka ke peeche ki soch, lamba): https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying
+- Jay Kreps "The Log" (Kafka ke peeche ki soch, lamba): https://www.linkedin.com/blog/engineering/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying
 - Kafka docs, design wala hissa (Kafka khud kuch nahi karta, padhne wala commit karta): https://kafka.apache.org/documentation/#design
 - LinkedIn: Kafka kaise chalate (100+ cluster, 7 trillion message roz): https://engineering.linkedin.com/teams/data/data-infrastructure/streams/kafka
 - LinkedIn: Running Kafka at scale: https://engineering.linkedin.com/kafka/running-kafka-scale
