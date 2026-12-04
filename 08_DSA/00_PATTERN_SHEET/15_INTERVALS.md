@@ -56,6 +56,16 @@ ans = [1,3]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>           1 2 3     6   8   10        15    18
+> [1,3]     |---|
+> [2,6]       |-------|
+> [8,10]                  |---|
+> [15,18]                               |-----|
+> ```
+>
 > 1. sheet wala input: [[1,3],[2,6],[8,10],[15,18]]. number line pe daande banao, sheet dhak do.
 > 2. pehle kya karoge taaki paas wale daande paas aayein? kar ke dobara likho.
 > 3. pehla daanda ans me rakho.
@@ -112,6 +122,15 @@ ans = [0,30]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>           0    5   10   15   20        30
+> [0,30]    |-----------------------------|
+> [5,10]         |----|
+> [15,20]                  |----|
+> ```
+>
 > 1. list khaali ho to? sabse pehle kya dekhoge?
 > 2. sheet wala input: [[0,30],[5,10],[15,20]] line pe banao, start se sort.
 > 3. pehla ans me rakho. agla lo: uska start pichhle ke kis number se compare?
@@ -171,6 +190,15 @@ ans = [1,5] [6,9]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>           1   2   3   4   5   6   7   8   9
+> [1,3]     |-------|
+> new           |-----------|
+> [6,9]                         |-----------|
+> ```
+>
 > 1. sheet wala input: [[1,3],[6,9]], new = [2,5]. line pe teeno daande. list sorted hai, sort chahiye?
 > 2. count = 0 likho. har purane daande pe teen sawaal: new shuru hone se pehle hi khatam? to kya, count ka kya?
 > 3. new khatam hone ke baad shuru? to aage wale bhi door, kya karoge?
@@ -233,6 +261,15 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+>   time:  0  1  2  3  4  5  6  7  8  9  10 11 12
+>   [2,4]        |-----|
+>   [6,10]                   |-----------|
+>   [9,12]                            |--------|
+> ```
+>
 > 1. sheet wala input: start = [2,9,6], end = [4,12,10]. daande line pe banao.
 > 2. har time pe kya likhoge: meeting shuru to?, khatam to? same time pe dono aaye to us time pe kya bacha?
 > 3. in time ko kis kram me padhna hai? kaunsa map khud wo kram deta?

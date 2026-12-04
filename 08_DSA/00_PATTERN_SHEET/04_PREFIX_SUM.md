@@ -74,11 +74,11 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [2,3,4] likh. neeche left[] ke teen khaali dabbe aur prod ka dabba bana. index 0 ke baayi kaun hai, to prod kis se shuru?
-> 2. i = 0: left[0] me prod likh, phir prod ko nums[0] se guna kar. ulta karte (pehle guna) to left[0] me kya jaata?
-> 3. i = 1, i = 2 yahi chala, left[] bhar.
-> 4. right[] ke khaali dabbe bana. prod ab kis se shuru, left wala bacha prod chalega?
-> 5. daayi se i = 2, 1, 0 chala: pehle right[i] me likh, phir guna.
-> 6. har dabbe pe left x right nikaal, e.g. se milao. follow-up: alag left[] / right[] na rakhne ho to left kahan likhoge, right pass me prod kahan guna? dekh.
+> 2. i = 0: left[0] me kya aana chahiye (sirf baayi walon ka guna)? prod me nums[0] kab milaoge, left[0] likhne se pehle ya baad? dono kram chala ke dekh.
+> 3. i = 1, i = 2 chala, left[] bhar.
+> 4. right[] ke khaali dabbe bana. prod me abhi kya bacha hai, right shuru karne ko chalega? kis se shuru?
+> 5. daayi se chala: kis i se shuru, kahan tak? right[i] likhna aur nums[i] milana, kaunsa pehle? left wala hi sawaal.
+> 6. har dabbe pe left aur right se jawab nikaal, e.g. se milao. follow-up: alag left[] / right[] na rakhne ho to left kahan likhoge, right pass me prod kahan guna? dekh.
 
 > [!IMPORTANT]
 > O(1) extra (follow-up): left ko seedha ans me likho, right-pass me ans[i] *= prod (alag right[] nahi)
@@ -169,10 +169,11 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [2,-3,1], k = 3 likh. map (bacha -> kitni baar), sum, count ke dabbe bana. tukda shuru se bhi ho sakta: khaali prefix ka bacha map me pehle se daaloge?
-> 2. i = 0: sum me jod, sum ka k wala bacha nikaal. count me map[bacha] jod, phir map[bacha] badha.
-> 3. i = 1: sum minus aaya. haath se uska bacha (0 se k-1 me) kya, C++ % kya deta? dono ek karne ko kya karoge?
-> 4. i = 2: yahi kar.
-> 5. count dekh. saare tukde haath se likh, jinka jod 3 se kate unse milao. do prefix ka bacha same ho to beech wala tukda kyun katta? dekh.
+> 2. i = 0: sum me nums[0] jod, sum ka k wala bacha nikaal.
+> 3. ab do kaam: map me is bacha ko dekh ke count badhana, aur khud ko map me likhna. pehle khud likha to count me kya aa jaata, khud se khud ki jodi? kram tay kar.
+> 4. i = 1: sum minus aaya. haath se uska bacha (0 se k-1 me) kya, C++ % kya deta? dono ek karne ko kya karoge?
+> 5. i = 2: yahi kar.
+> 6. count dekh. saare tukde haath se likh, jinka jod 3 se kate unse milao. do prefix ka bacha same ho to beech wala tukda kyun katta? dekh.
 
 > [!IMPORTANT]
 > PREFIX kyun, single A[i] nahi: subarray CONTIGUOUS range -> do prefix ka farak = wahi subarray
@@ -306,11 +307,12 @@ answer = 4
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. arr = [3,1,5,3,2], K = 3 ke khambe bana, neeche index 0..4. K se bada khamba = deewar, nishaan laga.
 > 2. lastWall, lastK, count ke dabbe bana. shuru me koi deewar / K nahi dikhi, kya rakhoge?
-> 3. i = 0: pehle dekh deewar hai ya K, uska INDEX likh (value nahi). phir is i pe khatam hone wale tukde gino: kahan se shuru ho sakte (deewar ke baad, K tak)? lastK aur lastWall se ginti kaise bani?
-> 4. i = 1: kuch nahi badla. phir bhi ginti judti? kitni?
-> 5. i = 2: deewar aayi. ab aakhri K deewar ke peeche hai: tukda bana? ginne se pehle kya poochhoge?
-> 6. i = 3, i = 4 yahi kar, count likh.
-> 7. apni copy sheet ke [3,1,5,3,2] wale dry run se line-line milao. bade array pe count kitna bada, type? dekh.
+> 3. i = 0: lastK / lastWall me kya likhoge, value ya index? tukde ginne ke liye kya chahiye, soch.
+> 4. is i pe khatam hone wale tukde gino: kahan se shuru ho sakte? lastK aur lastWall se ginti kaise bani? ginna pehle aur lastK badalna baad karte to i = 0 pe kya milta? kram tay kar.
+> 5. i = 1: kuch nahi badla. phir bhi ginti judti? kitni?
+> 6. i = 2: deewar aayi. ab aakhri K deewar ke peeche hai: tukda bana? ginne se pehle kya poochhoge?
+> 7. i = 3, i = 4 yahi kar, count likh.
+> 8. apni copy sheet ke [3,1,5,3,2] wale dry run se line-line milao. bade array pe count kitna bada, type? dekh.
 
 > [!WARNING]
 > **Galti:** "subarray" dekh ke SW, "max" dekh ke stack, "count" dekh ke PQ  ->  **Sahi:** simple scan: aakhri deewar + aakhri K ka index
@@ -364,9 +366,9 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. n = 5, bookings = [[1,2,10],[2,3,20],[2,5,25]] likh. diff ke dabbe bana: flight 1 se n, aur utarne ka nishaan end ke baad wale dabbe pe: sabse bada index kya ban sakta, kitne dabbe?
-> 2. pehli booking [1,2,10]: start, end, count nikaal. start wale dabbe me + count.
-> 3. utarne ka nishaan: flight 2 tak sab baithe, to - count kis dabbe pe? end pe lagaya to flight 2 ka kya hota?
+> 1. n = 5, bookings = [[1,2,10],[2,3,20],[2,5,25]] likh, flight 1 se 5 ki line bana. diff ke dabbe: utarne ka nishaan end ke baad wale dabbe pe lagega, sabse bada index kya ban sakta, kitne dabbe?
+> 2. pehli booking [1,2,10]: start, end, count nikaal. baad me chalti-sum chalegi: flight 1 se aage sab pe 10 judne lage, iske liye nishaan kis dabbe pe, + ya -?
+> 3. utarna: flight 2 tak sab baithe. kis flight se 10 hatna chahiye? nishaan kis dabbe pe, + ya -? end pe hi lagaate to flight 2 ka kya hota?
 > 4. baaki do booking yahi, har dabbe me nishaan jodte jao, net row likh.
 > 5. cummSum ka dabba, i ko kahan se kahan tak? har i pe diff[i] jod, ans me likh.
 > 6. sheet ke DRY-RUN (net row, run row) se milao. dekh.

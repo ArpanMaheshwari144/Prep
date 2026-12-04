@@ -67,6 +67,15 @@
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> nums = [1,2]          temp = [ ]
+>               [ ]          <- solve(index 0)
+>              /   \
+>         1 lo ?    1 chhodo ?
+> ```
+>
 > 1. sheet wala input: nums = [1,2]. temp = [] ek hi kaagaz: kahan banaoge, helper ke andar ya bahar? ans khaali.
 > 2. solve(index 0): nums[0] temp me daalo, neeche solve(index 1).
 > 3. wahan bhi nums[1] daalo, neeche. index kab record karta? karo, wapas.
@@ -167,6 +176,14 @@ Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Kram badla 
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> nums = [1,2,3]        used = [F, F, F]
+> jagah1    jagah2    jagah3
+>  [ ]       [ ]       [ ]
+> ```
+>
 > 1. sheet wala input: nums = [1,2,3]. temp = [], used = [F,F,F] likho.
 > 2. pehla khaana: loop kahan se? jo used F hai use daalo, used T karo, neeche.
 > 3. neeche ka loop kahan se shuru? used T wale ka kya?
@@ -222,6 +239,16 @@ Sirf aage wala chuna, isliye [2,1] kabhi nahi banta -> 3 + 2 + 1 = 6
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> n = 4, k = 2      numbers:  ?  ?  ?  ?
+> temp = [ ]
+>             [ ]
+>          /  |  |  \
+>         ?   ?  ?   ?
+> ```
+>
 > 1. sheet wala input: n = 4, k = 2. numbers kahan se kahan tak? likho, temp = [].
 > 2. caller ka index kya likhoge?
 > 3. loop i index se kahan tak (n shaamil?): daalo, neeche, nikaalo. neeche ka loop kahan se shuru?
@@ -275,6 +302,16 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> candidates = [2,3,4]      target = 6
+>             [ ]  t=6
+>           /   |   \
+>         +2   +3   +4
+>        t=?   t=?  t=?
+> ```
+>
 > 1. sheet wala input: candidates = [2,3,4], target = 6. temp = [].
 > 2. har node pe bacha target likho. minus to? (ye check kahan likhoge?) 0 to?
 > 3. loop i index se: daalo, bacha target ghata ke neeche. agli call kis i se? [2,2,2] banne ke liye socho.
@@ -368,6 +405,16 @@ ans = [2,2,2], [2,4], [3,3]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> candidates = [10,1,2,7,6,1,5]      target = 8
+> pehle ke baad:  [ ?, ?, ?, ?, ?, ?, ? ]
+>             [ ]  t=8
+>           /  |  \  ...
+>          ?   ?   ?
+> ```
+>
 > 1. sheet wala input: [10,1,2,7,6,1,5], target = 8. pehle kya karoge, kyun? karke likho.
 > 2. root call: har node pe bacha target likho, minus to wapas, 0 to record. loop index se.
 > 3. pehla 1 lo, neeche call. agli call kis i se (har number ek baar)? us call ka index aur i likho.
@@ -450,6 +497,15 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> nums = [1,2,2]
+>             [ ]          <- record kab?
+>           /  |  \
+>          1   2   2 (?)
+> ```
+>
 > 1. nums = [1,2,2] likho (sorted hai?).
 > 2. solve(index 0): record kab, har node pe ya neeche?
 > 3. loop i index se: daalna kaunsa number, nums[i] ya nums[index]? daalo, neeche (kis i se?), nikaalo.
@@ -522,6 +578,17 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> board:  A  B  C  E          word = "ABCCED"
+>         S  F  C  S
+>         A  D  E  E
+> vis  :  F  F  F  F
+>         F  F  F  F
+>         F  F  F  F
+> ```
+>
 > 1. sheet wala input: board ABCE / SFCS / ADEE, word "ABCCED". grid banao, vis grid sab F.
 > 2. har cell pe: word ka pehla akshar milta? to wahan se chalo.
 > 3. har cell pe khade hoke jaanch: grid ke bahar? pehle aa chuke? akshar alag? sabse pehle kaunsi (warna kya padhoge)?
@@ -610,6 +677,15 @@ bool exist(vector<vector<char>> &board, string word) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> n = 2
+>           ""   (open 0, close 0)
+>          /  \
+>      "(" ?   ")" ?
+> ```
+>
 > 1. n = 2: open 0, close 0, path "" likho. ped banao.
 > 2. '(' kab tak daal sakte?
 > 3. ')' kab daal sakte: "())(" banao, kahan bigda, close kis se aage nikla?
@@ -653,6 +729,15 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> digits = "23"      2 = abc     3 = def
+>              ""      <- index 0
+>           /  |  \
+>          ?   ?   ?
+> ```
+>
 > 1. digits khaali ho to kitne shabd banne chahiye? pehle kya lautaoge?
 > 2. map likho 2 = abc, 3 = def. temp = "", ans kahan banaoge, bahar ya function ke andar?
 > 3. solve(index 0): digits[index] ke akshar nikaalo, har akshar pe: daalo, agle index pe neeche, nikaalo.

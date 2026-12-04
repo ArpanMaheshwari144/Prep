@@ -161,11 +161,11 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [11,2,15,7], target = 9 likh. sorted hai? ungli wala faisla chalega?
-> 2. map ka column bana {value -> index}
+> 2. map ka column bana. jawab me index chahiye, dhoondhna number se hai: key kya rakhoge, value kya? likh
 > 3. har number pe: target tak pahunchne ko kaunsa number chahiye, nikaal
-> 4. wo map me hai? to dono index likh
-> 5. nahi to ye number map me daal: dhoondhne se pehle ya baad?
-> 6. ant tak chala, jawab dekh
+> 4. wo map me hai? to dono index likh (kaunsa pehle aayega?)
+> 5. nahi to ye number map me daal: dhoondhne se pehle ya baad? [3,2,4], target 6 pe dono kram chala
+> 6. ant tak chala, jawab dekh. kuch na mile to kya lautana?
 
 > [!WARNING]
 > **Galti:** `mp[nums[i]] = i` check se pehle  ->  **Sahi:** check ke BAAD daalo
@@ -198,11 +198,11 @@ vector<int> twoSum(vector<int> &nums, int target) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "abb", t = "bab" likh; pehle lambai milao
-> 2. map ka column bana
-> 3. s ke har akshar pe +1
-> 4. t ke har akshar pe -1
-> 5. ant me har key ki value dekh: anagram ke liye kya honi chahiye?
+> 1. s = "abb", t = "bab" likh. lambai alag hoti to poora ginna zaroori tha?
+> 2. map ka column bana: s ke har akshar ki ginti likh
+> 3. ab t ke akshaaron se ye ginti aise badlo ki anagram ho to ant me sab barabar ho jaaye. har akshar pe kya karoge?
+> 4. ant me har key ki value dekh: anagram ke liye kya honi chahiye?
+> 5. s = "ab", t = "aa" pe chala: kaunsi values gadbad batati hain? sirf ek taraf ki gadbad dekhoge to chalega? dekh
 
 > [!WARNING]
 > **Galti:** `if (it.second > 0)`  ->  **Sahi:** `if (it.second != 0)`
@@ -241,9 +241,9 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. strs = ["eat","tea","tan","ate"] likh
-> 2. har word ki copy le ke uske akshar sort kar, neeche likh
-> 3. same key wale kaunse?
-> 4. map bana: key -> words ki list
+> 2. eat, tea, ate me kya same hai? har word ke liye aisi pehchaan (key) bana jo teeno ke liye same aaye. kya karoge?
+> 3. key banate waqt asli word hi badal diya to group me kya likha jaayega? to kis pe kaam karoge?
+> 4. same key wale kaunse? map bana: key me kya, value me kya?
 > 5. map ki har list ek group: likh
 > 6. har jodi aapas me milaate (brute) to kitne compare lagte? dekh
 
@@ -287,12 +287,12 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,2,3], k = 3 likh; har index pe chalta sum nikaal
-> 2. koi tukda ka jod = abhi ka sum - peeche ka sum. tukda k ho to peeche ka sum kya ho? har i pe likh
-> 3. map {sum -> kitni baar} bana: shuru me kya hona chahiye taaki shuru se wala tukda bhi gina jaaye? soch
-> 4. har i pe: wo peeche ka sum map me dhoondho, count me jod
-> 5. phir abhi ka sum map me daal (dhoondhne ke baad)
-> 6. ant tak, jawab dekh
+> 1. nums = [1,2,3], k = 3 likh; har index pe shuru se chalta sum nikaal
+> 2. tukda [3] (index 2) ka jod chalte sum se kaise nikaloge? index 2 aur index 1 ka sum dekh. aur [1,2] ka?
+> 3. to tukda k ho to peeche wala sum kitna hona chahiye? har i pe nikaal ke likh
+> 4. map {sum -> kitni baar} bana: [1,2] shuru se hai, uska "peeche wala sum" kya? to shuru me map me kya hona chahiye?
+> 5. har i pe peeche wala sum map me dhoondho, count me jod. abhi ka sum map me kab daaloge, dhoondhne se pehle ya baad? k = 0 soch ke dekh
+> 6. ant tak chala, jawab dekh
 
 ### SUM - K KYUN CHALTA HAI
 
@@ -431,9 +431,9 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 > 1. nums = [1,2,3,4,5], k = 3 likh; table bana: it, rem, partner, mp[partner], count, mp-after
 > 2. har it ka remainder nikaal
 > 3. jod 3 se kate to remainders ka jod kya hona chahiye? partner remainder nikaal; remainder 0 wale ka partner kya? apne formula se check kar
-> 4. map {remainder -> kitne aaye}: pehle partner ki ginti count me jod, phir apna remainder daal
-> 5. it = 5 pe ek saath kitne jode bane, kaun-kaun? likh
-> 6. apni table sheet ke DRY-RUN se milao. negative number aaya to remainder kya aata? dekh
+> 4. map {remainder -> kitne aaye}: har it pe partner ki ginti jodna aur apna remainder daalna, kis kram me? 3 (rem 0) pe dono kram chala, khud se jodi bani?
+> 5. it = 5 pe ek saath kitne jode bane, kaun-kaun? apni table sheet ke DRY-RUN se milao
+> 6. negative number (jaise -1) ka remainder C++ me kya aata, sahi key kaise banegi? jode kitne tak ja sakte, count kis type me? dekh
 
 > [!IMPORTANT]
 > pairs (i<j): (A[i]+A[j])%k==0. brute O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n)
@@ -508,9 +508,9 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 > 1. nums = [100,4,200,1,3,2] likh; sab set me daal
 > 2. number line bana, set wale number pe gola
 > 3. har number pe: uske peeche wala set me hai? hai to? nahi to ye kya hai?
-> 4. chain ki shuruat se aage gin jab tak agla set me
-> 5. ans me max
-> 6. set pe ghoomo ya nums pe: dohraye number ho to? dekh
+> 4. chain ki shuruat se aage gin jab tak agla set me. ginti kis number se shuru, shuruat wala khud gina?
+> 5. ans me max. khaali array ho to kya lautega? dekh
+> 6. set pe ghoomo ya nums pe: [1,1,2] pe dono chala, dohraye number ho to? dekh
 
 > [!WARNING]
 > **Galti:** `for (int num : nums)`  ->  **Sahi:** `for (int num : st)` (set pe)

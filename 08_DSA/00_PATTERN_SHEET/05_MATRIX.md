@@ -32,7 +32,16 @@
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. matrix = [[1,0],[1,1]] ka grid bana. row ke aage zeroRow, col ke upar zeroCol ke khaali dabbe.
+> pehle copy pe ye bana:
+>
+> ```
+> zeroCol:        [ ]  [ ]
+>                  c0   c1
+> zeroRow r0 [ ] [ 1    0 ]
+>         r1 [ ] [ 1    1 ]
+> ```
+>
+> 1. pehle copy pe ye grid bana (matrix = [[1,0],[1,1]]), row ke aage zeroRow, col ke upar zeroCol ke khaali dabbe.
 > 2. pass-1: har cell dekh, 0 mila to us row aur col pe tick. grid me abhi kuch mat badal: badal dete to kya hota?
 > 3. pass-2: har cell pe zeroRow aur zeroCol dekh. 0 karne ke liye dono tick chahiye ya ek kaafi?
 > 4. naya grid likh, e.g. se milao. dekh.
@@ -108,13 +117,22 @@ PATTERN — har chakkar ke 4 kadam:
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. matrix = [[1,2,3],[4,5,6],[7,8,9]] ka grid bana. top, bottom, left, right ki ungli rakh: kaunse index pe?
-> 2. top row left se right padh, ans me likh, phir top khiska.
-> 3. right col top se bottom, phir right khiska.
-> 4. bottom row ulti: pehle top aur bottom ki ungli dekh, row bachi? padh, bottom khiska.
-> 5. left col neeche se upar: pehle left aur right dekh, col bachi? padh, left khiska.
-> 6. chakkar dobara kab chale? ans sheet ki tasveer (1 2 3 6 9 8 7 4 5) se milao.
-> 7. ab [[1,2,3]] aur [[1],[2],[3]] pe yahi chala, sheet ke "misaal: ek row · ek col" se milao: kis kadam pe dobara chhapne se bacha? dekh.
+> pehle copy pe ye bana:
+>
+> ```
+>       c0  c1  c2
+>  r0 [  1   2   3 ]
+>  r1 [  4   5   6 ]
+>  r2 [  7   8   9 ]
+> ```
+>
+> 1. pehle copy pe ye grid bana. top, bottom, left, right ki ungli rakh: kaunse index pe?
+> 2. top row left se right padh, ans me likh. ye row khatam: top ki ungli ka kya karoge?
+> 3. right col: kis row se kis row tak padhoge, top abhi kahan hai? padh. right ki ungli ka kya?
+> 4. bottom row ulti padhne se pehle: ye row abhi bachi hai ya pehle hi padh chuke? top aur bottom ki ungli dekh ke kaise bataoge? padh, bottom ka kya?
+> 5. left col neeche se upar: kis row se kis tak? col bachi hai, left aur right ki ungli se kaise bataoge? padh, left ka kya?
+> 6. agla chakkar kab chale, kab ruke: chaaron ungliyon me kya rishta dekhoge? ek akeli row / col bachi ho tab bhi chalna chahiye? ans sheet ki tasveer se milao.
+> 7. [[1,2,3]] aur [[1],[2],[3]] pe yahi chala. step 4 / 5 ka sawaal na poochhte to kya dobara chhapta? sheet ke "misaal: ek row · ek col" se milao. dekh.
 
 > [!WARNING]
 > **Galti:** 3rd / 4th loop bina guard  ->  **Sahi:** bottom row se pehle `if (top <= bottom)`, left col se pehle `if (left <= right)`
@@ -162,7 +180,15 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. matrix = [[1,2,3],[4,5,6]] ka grid bana, row aur col gin.
+> pehle copy pe ye bana:
+>
+> ```
+>       c0  c1  c2
+>  r0 [  1   2   3 ]
+>  r1 [  4   5   6 ]
+> ```
+>
+> 1. pehle copy pe ye grid bana (matrix = [[1,2,3],[4,5,6]]), row aur col gin.
 > 2. naya ans grid bana: pehli row naya pehla col banegi, to naye me kitni row, kitne col?
 > 3. bahar ka i kis ginti tak, andar ka j kis tak? likh.
 > 4. ans[i][j] me purane grid ka kaunsa cell jaata? do cell bhar ke dekh.
@@ -207,7 +233,16 @@ jis server ki row aur col dono me koi doosra nahi, sirf wahi ginti se bahar (yah
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. grid = [[1,0],[1,1]] bana. har row ke aage rowCount, har col ke upar colCount: shuru me kya?
+> pehle copy pe ye bana:
+>
+> ```
+> colCount:         [ ]  [ ]
+>                    c0   c1
+> rowCount r0 [ ]  [ 1    0 ]
+>          r1 [ ]  [ 1    1 ]
+> ```
+>
+> 1. pehle copy pe ye grid bana (grid = [[1,0],[1,1]]). rowCount, colCount ke dabbe: shuru me kya?
 > 2. pass-1: har server pe uski row aur col ki ginti badha. poori ginti pehle kyun, beech me check karte to?
 > 3. pass-2: (0,0) pe khade ho, row ki ginti aur col ki ginti dekh. ginti me wo khud bhi hai, to saathi kab pakka? row ya col, dono chahiye?
 > 4. (1,0), (1,1) pe yahi kar, count gin.

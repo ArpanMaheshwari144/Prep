@@ -380,7 +380,7 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [4,5,1,2,3] ki line kheench, neeche index. low, high rakh.
-> 2. mid nikaal. yahan target nahi: nums[mid] ko kis se milaoge, high se?
+> 2. mid nikaal. yahan target nahi: nums[mid] ko kis se milaoge, low se ya high se? [1,2,3] (bina ghumaaye) aur [3,1,2] pe dono chala ke dekh, kaunsa dono me sahi disha deta.
 > 3. mid bada: min kis taraf, mid khud min ho sakta? ungli khiska.
 > 4. mid chhota: min mid pe ya baaye; mid ko phenk sakte? high kahan?
 > 5. loop kab ruke: low aur high ek jagah aa gaye to aur chalana hai? kya lautaoge? dekh.
@@ -527,9 +527,10 @@ int minEatingSpeed(vector<int> &piles, int h) {
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. weights = [1,2,3], D = 2 likh. capacity ki line: sabse kam kya (har packet kisi din akela to chadhega)? sabse zyada (ek din me sab)? low, high nikaal.
 > 2. ans ka dabba, mid nikaal.
-> 3. solve(mid): days aur sum ke dabbe. pehla din bhi din hai, days kis se shuru? har packet: sum + w mid se upar? to naya din, sum ka kya? phir w chadha.
-> 4. days ko D se milao: haan to ans aur kaunsi ungli? nahi to?
-> 5. chala, ans dekh, haath se din baant ke milao.
+> 3. solve(mid): days aur sum ke dabbe. pehla din bhi din hai, days kis se shuru?
+> 4. har packet w: pehle chadha ke dekhoge ya pehle check? chadha diya aur capacity toot gayi to kya utaroge? isliye check me kya jod ke mid se milao? naya din pe sum ka kya, aur w kis din me gaya?
+> 5. days ko D se milao: haan to ans aur kaunsi ungli? nahi to?
+> 6. chala, ans dekh, haath se din baant ke milao.
 
 > [!WARNING]
 > **Galti:** `days = 0`  ->  **Sahi:** `days = 1`
@@ -810,7 +811,16 @@ int singleNonDuplicate(vector<int> &nums) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3 ka grid bana, row aur col gin.
+> pehle copy pe ye bana:
+>
+> ```
+>       c0  c1  c2  c3
+>  r0 [  1   3   5   7 ]
+>  r1 [ 10  11  16  20 ]
+>  r2 [ 23  30  34  60 ]
+> ```
+>
+> 1. pehle copy pe ye grid bana (target = 3), row aur col gin.
 > 2. teeno row ek line me likh, neeche index. low, high: high row aur col se kitna?
 > 3. mid nikaal. line ka mid matrix me kaunsi row, kaunsa col? ek row me kitne dabbe, us se kaise todoge?
 > 4. us cell ko target se milao, basic BS ki tarah khiska, chala.

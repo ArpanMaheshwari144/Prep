@@ -53,7 +53,7 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. cap jitne buckets ka khamba bana (sab khaali). key ka index: hash bahut bada number, cap dabbon me kaise laoge?
 > 2. maan lo "a" aur "b" ek hi index pe. put("a",1): bucket khaali, node laga, count.
-> 3. put("b",2): bucket bhara, chain pe ungli chala: key mili? nahi, aakhri node pe aake jod, count.
+> 3. put("b",2): bucket bhara, chain pe ungli chala, har node ki key dekh. ungli kab tak chale, aakhri node ki key bhi dekhni hai? (curr != NULL aur curr->next != NULL dono chala ke dekh.) key na mili to naya node kahan jodoge, count?
 > 4. put("a",5): chain pe chala, key mili: value badla. ab aage chalna hai? count?
 > 5. get("b"): chain pe chala, mili to value, na mili to?
 > 6. remove("a") aur remove("b") alag-alag: prev aur curr ki ungli, prev shuru me kahan? head hata to bucket ka head kaun, beech wala to kaun jude? har kadam pe prev, curr kaise khiskein? sheet ke VISUAL aur "REMOVE head vs beech" picture se milao. dekh.
@@ -164,7 +164,7 @@ public:
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. buckets ka khamba bana. add("apple"): index nikaal, bucket khaali to node, sz.
-> 2. maan lo add("banana") usi index pe: chain pe chala, mili? nahi to aakhir me jod, sz.
+> 2. maan lo add("banana") usi index pe: chain pe ungli chala, har node ki key dekh. ungli kab tak chale, aakhri node ki key bhi dekhni hai? na mili to kahan jodo, sz?
 > 3. add("apple") dobara: chain pe mili, ab kya?
 > 4. contains: chain chala, true / false.
 > 5. remove: prev, curr ki ungli; prev kahan se? head vs beech, kaise jodo, ungli kaise khiskao? dekh.
@@ -277,7 +277,15 @@ VISUAL:                     Node = | key | val | prev | next |
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. cap = 2. map ka dabba (key -> node) aur list [HEAD] <-> [TAIL] bana (dono nakli). taaza kis taraf rakhoge, purana kis taraf?
+> pehle copy pe ye bana:
+>
+> ```
+> map: {  }                 (key -> node)
+> 
+> [HEAD] <-> [TAIL]         (dono nakli)
+> ```
+>
+> 1. pehle copy pe ye bana (cap = 2): map ka dabba aur list, HEAD / TAIL dono nakli. taaza kis taraf rakhoge, purana kis taraf?
 > 2. put(1,100): map me hai? kaise poochhoge bina nayi entry banaye? nahi, aur full bhi nahi: node bana, HEAD ke paas jod. links kis kram me badloge ki HEAD ke aage wala haath se na chhoote?
 > 3. put(2,200): yahi. list likh.
 > 4. get(1): map me mila: node purani jagah se nikaal, HEAD ke paas laga, value lautao.

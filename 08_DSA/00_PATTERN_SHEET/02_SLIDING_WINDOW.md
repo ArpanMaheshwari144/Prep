@@ -332,9 +332,9 @@ int longestKDistinct(string s, int k) {
 > 1. nums = [1,2,1,2,3], k = 2 likh; saare lagaatar subarray likh
 > 2. har subarray ke neeche distinct ginti; distinct 1 wale ek line me, distinct 2 wale doosri me, 3 wale teesri me
 > 3. atMost(2) gin: kaunsi lines? atMost(1) gin: kaunsi line?
-> 4. exactly 2 wale kaunse? unhe in do ginti se kaise nikaaloge?
-> 5. apni lines sheet ke DRY se milao
-> 6. atMost ka code fruit wala hai, bas lambai ki jagah ginti: j pe khatam hone wale kitne? dekh
+> 4. exactly 2 wale kaunse? unhe in do ginti se kaise nikaaloge? sheet ke DRY se milao
+> 5. atMost ka code fruit wala hai, bas lambai ki jagah ginti: j pe khatam hone wale kitne? count kis number se shuru hoga? dekh
+> 6. ab k = 1 maan: kaunse do atMost chahiye? atMost(0) ko code se chala, kya aaya? alag shart chahiye? dekh
 
 > [!IMPORTANT]
 > **CHAAL:** "exactly K" seedha SW se count ganda (boundary saaf nahi).
@@ -578,7 +578,8 @@ Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 > 3. har tarike me bache card pe bracket: kahan hain, kitne, lagaatar?
 > 4. liye = Total - bache: har tarike ka nikaal
 > 5. liye max kab hoga: bache kaise hone chahiye? window ka size kya bana?
-> 6. window ka code kis purane sawaal jaisa, kya ulta? dekh
+> 6. window ka code kis purane sawaal jaisa, kya ulta? min ke liye shuru value kya? dekh
+> 7. k = 7 (saare card) ho to bache kitne, window kitni? code ko kya karna chahiye? dekh
 
 > [!IMPORTANT]
 > **★ RECOGNITION (jab question AISE sound kare):** "dono end se k cards lo, sum MAX" -> ye SIGNAL hai.
@@ -677,10 +678,10 @@ kyun: index 0 aur 3 dono pe 1, farak 3 <= 3
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,2,3,1], k = 2 likh; set ka column
 > 2. j pe pehle check: nums[j] set me hai?
-> 3. set me kitne pichhle number rakhne hain? window size k se badi ho to nums[i] hatao, i aage
+> 3. set me kitne pichhle number rakhne hain ki duplicate mile to farak apne aap <= k ho? window (i..j) kitni badi ho to nums[i] hatao? j - i + 1 se nikaal
 > 4. ab nums[j] daalo
-> 5. har j ke baad set likh, ant tak chala
-> 6. check aur daalna ulta kiya to j = 0 pe kya hota? dekh
+> 5. har j ke baad set likh, ant tak chala. check aur daalna ulta kiya to j = 0 pe kya hota? dekh
+> 6. nums = [4,4], k = 0 chala: j = 1 pe set me kya pada hai, jawab kya aaya? farak 0 ya kam kabhi hoga? shuru me kya kar do? dekh
 
 > [!WARNING]
 > **Galti:** `k = 0` ko alag nahi sambhala  ->  **Sahi:** shuru me `if (k <= 0) return false`
@@ -732,9 +733,10 @@ kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam 
 > 1. nums = [10,5,2,6], k = 100 likh; prod ka column. guna ke liye shuru kya?
 > 2. j ka number prod me guna
 > 3. prod k ya usse zyada? to nums[i] se bhaag do, i aage; kab tak?
-> 4. ab j pe khatam hone wale saare subarray likh ([j], [j-1..j], ...)
-> 5. unki ginti window ki lambai se nikaal, count me jod
-> 6. har j ki line likh (prod, window, +kitne, count), sheet ke DRY-RUN se milao
+> 4. ab j pe khatam hone wale saare subarray likh ([j], [j-1..j], ...); unki ginti window ki lambai se nikaal, count me jod
+> 5. har j ki line likh (prod, window, +kitne, count), sheet ke DRY-RUN se milao
+> 6. nums = [1], k = 1 chala: bhaag dene ke baad prod kitna, i kahan? shart phir sach, ab kya nikaaloge? loop ko kya rokega? dekh
+> 7. k = 0: koi guna 0 se kam ho sakta? shuru me hi kya? dekh
 
 > [!IMPORTANT]
 > **GINTI KYUN (j-i+1):**  window [i..j] valid hai, to j pe KHATAM hone wale ye sab bhi valid:
@@ -799,11 +801,11 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "ADOBEC", t = "ABC" likh. need ka column bana: t ka har akshar kitna chahiye. count shuru kitna?
-> 2. j ka akshar: zaroori tha (column > 0) to count ghata. column bhi ghata: har akshar pe ya sirf zaroori pe? soch
-> 3. count 0 = window theek: lambai likh, min se milao, shuru ka index bhi likh
-> 4. left se nikaal: column wapas badha. badh ke 0 se upar gaya to count ka kya?
-> 5. jab tak count 0 rahe, pichhle do kadam dohra
-> 6. j aage, ant tak. jawab nikaalne ko kya-kya yaad rakha? dekh
+> 2. j ka akshar: is akshar ki abhi zaroorat thi? column se kaise pata? thi to count ghata
+> 3. column bhi ghata: har akshar pe ya sirf zaroori pe? D ke liye dono tarah likh, aage shrink me farak dekhna
+> 4. count 0 = window theek: lambai likh, min se milao, shuru ka index bhi likh. minLen shuru me kya?
+> 5. left se nikaal: column wapas badha. badh ke 0 se upar gaya to count ka kya? jab tak count 0 rahe, dohra
+> 6. j aage, ant tak. koi window na bani ho to kya lautana, kaise pata? jawab ke liye kya-kya yaad rakha? dekh
 
 > [!WARNING]
 > **Galti:** `mp[s[j]]--` `if` ke andar  ->  **Sahi:** `mp[s[j]]--` `if` ke bahar, har char pe
@@ -1076,10 +1078,10 @@ ans = [3, 3, 5, 5, 6, 7]
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,3,-1,-3,5,3,6,7], k = 3 likh; har window aur uska max haath se likh (sheet ki pehli tasveer)
-> 2. deque ka dabba bana (index:value rakhega), front baaye, back daaye
-> 3. i pe pehla kaam: front wala index window se bahar hai? i aur k se kaise jaanche?
-> 4. doosra: peeche ke jo nums[i] se chhote hain, wo kabhi max banenge? hatao; phir i daalo
-> 5. teesra: window poori hui (i kitne se)? to front ka value record
+> 2. deque ka dabba bana, front baaye, back daaye. isme number ki value rakhoge ya uska index? agle kadam me dekh kaunsa chahiye
+> 3. i pe pehla kaam: front wala window se bahar hai? i aur k se kaise jaanche? deque khaali ho to front padh sakte?
+> 4. doosra: peeche ke jo nums[i] se chhote hain, wo kabhi max banenge? hatao. barabar wala purana ho to? phir i daalo
+> 5. teesra: window poori hui (i kitne se)? to front wale ka value record
 > 6. har i ki line likh (kya aaya, kya nikla, max), sheet ki deque tasveer se milao: values kis kram me, max kis chhor pe?
 
 > [!IMPORTANT]

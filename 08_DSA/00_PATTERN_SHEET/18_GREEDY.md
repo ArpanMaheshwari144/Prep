@@ -92,11 +92,11 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. sheet wala input: [2,3,1,1,4]. index aur nums likho, teesri kataar: yahan se sabse door kaunsa INDEX (kadam nahi).
-> 2. ab tak ka sabse door ek jagah likho, 0 se.
-> 3. har index pe pehle: ye index ab tak ke sabse door se aage hai? to kya matlab?
-> 4. phir ab tak ka sabse door update karo.
-> 5. ant me kya check? [3,2,1,0,4] pe bhi chalao, sheet ki teesri kataar se milao. dekh.
+> 1. sheet wala input: [2,3,1,1,4]. index aur nums likho, teesri kataar: yahan se sabse door kaunsa INDEX (kadam nahi, to i ka kya?).
+> 2. ab tak ka sabse door ek jagah likho, shuru me kitna?
+> 3. har index pe do kaam: (a) kya main is index tak pahuncha bhi? (b) sabse door update. pehle kaunsa?
+> 4. [3,2,1,0,4] pe dono kram me chalao: index 4 pe pahunche bina uska jump gina gaya kisi kram me?
+> 5. ant me kya check? sheet ki teesri kataar se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `max(maxReach, nums[i])`  ->  **Sahi:** `max(maxReach, i + nums[i])`
@@ -197,6 +197,16 @@ time:    1   2   3   4
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> time:    1   2   3   4
+> [1,2]    |---|
+> [2,3]        |---|
+> [3,4]            |---|
+> [1,3]    |-------|
+> ```
+>
 > 1. sheet wala input: [[1,2],[2,3],[3,4],[1,3]]. pehle kya karoge? kar ke line pe banao.
 > 2. ek "rakha hua" pointer aur ek "candidate" pointer, count 0.
 > 3. rakhe hue ka end aur candidate ka start dekho: takraav? sirf chhoona takraav hai?

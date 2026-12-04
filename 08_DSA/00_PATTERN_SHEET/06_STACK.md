@@ -93,7 +93,7 @@ DRY-RUN [2,1,2,4,3]:
 > 2. khaali stack ka dabba. us me value rakhoge ya index, jab baad me ans me kisi ki jagah likhna hai?
 > 3. NEXT = aage dekhna, kis taraf se chaloge? i = 0: top padhne se pehle dabbe ka kya dekhoge? daal.
 > 4. i = 1: top se milao, naya bada? nahi to daal.
-> 5. i = 2: top ka 1 hara: uska index pehle likh, phir pop, ans bhar. ab top ka 2 aur naya 2 barabar: bada hai? naya khud kab daaloge, while se pehle ya baad?
+> 5. i = 2: top ka 1 hara. do kaam: pop karna aur ans[top] me likhna. pehle pop kiya to top kaun ban jaata, kiska jawab bharoge? kram tay kar. ab top ka 2 aur naya 2 barabar: bada hai? naya khud kab daaloge, while se pehle ya baad?
 > 6. i = 3, i = 4 yahi chala, har kadam dabba likh.
 > 7. sheet ke dabba picture aur DRY-RUN [2,1,2,4,3] se milao. dekh.
 
@@ -395,9 +395,22 @@ max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. heights = [2,1,5,6,2,3] ke bar bana, neeche index. array ke bahar dono taraf deewar: baayi deewar ka index kya, daayi ka kya?
-> 2. NS line: baaye se dabba (index) chala, shart: top bada, naya chhota. barabar bar rokega? jo bache unka NS = daayi deewar. NS line likh.
-> 3. PS line: peeche ka pehla chhota, kis taraf se chaloge? chala, bache = baayi deewar. PS line likh.
+> pehle copy pe ye bana:
+>
+> ```
+>  6 |           #
+>  5 |        #  #
+>  4 |        #  #
+>  3 |        #  #     #
+>  2 |  #     #  #  #  #
+>  1 |  #  #  #  #  #  #
+>    +-------------------
+> idx   0  1  2  3  4  5
+> ```
+>
+> 1. pehle copy pe ye bars bana (heights = [2,1,5,6,2,3]). array ke bahar dono taraf deewar: baayi deewar ka index kya, daayi ka kya?
+> 2. NS line: baaye se dabba (index) chala. rectangle chhote bar pe rukta hai: dabbe wale bar ko kaun rokta, naya usse chhota ya bada? shart ka sign likh. barabar bar rokega? jo bache unka NS kya?
+> 3. PS line: peeche ka pehla chhota, kis taraf se chaloge, shart wahi? chala, jo bache unka PS kya? PS line likh.
 > 4. har bar pe khade ho: rectangle PS aur NS ke beech phaila, wo khud andar? beech ke bar gin ke width likh. NS aur PS se kaise bani?
 > 5. har bar ka area unchai aur width se nikaal, sabse bada chun.
 > 6. sheet ke DRY-RUN table (PS / NS / width / area) se milao.
@@ -612,7 +625,16 @@ int largestRectangleArea(vector<int> &heights) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. matrix = [[1,1],[0,1],[1,1]] ka grid bana. heights ke dabbe: kitne, row jitne ya col jitne? shuru me kya?
+> pehle copy pe ye bana:
+>
+> ```
+>       c0  c1
+>  r0 [  1   1 ]
+>  r1 [  0   1 ]
+>  r2 [  1   1 ]
+> ```
+>
+> 1. pehle copy pe ye grid bana (matrix = [[1,1],[0,1],[1,1]]). heights ke dabbe: kitne, row jitne ya col jitne? shuru me kya?
 > 2. row 0 padh: har col me 1 hai to khamba badha, 0 hai to khambe ka kya hoga? likh.
 > 3. row poori hui: heights ko histogram maan, sabse bada rectangle nikaal (LC-84). ye row ke beech me chalate to kya milta?
 > 4. row 1, row 2 yahi kar, har row ke baad rectangle likh.
@@ -1094,11 +1116,11 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. input aur output do dabbe bana.
-> 2. push 1, 2, 3: input me daal.
-> 3. pop: output khaali hai? to input ka sab ek-ek karke output me palat. upar kaun aaya?
-> 4. top likh lo, phir pop, phir lautao. ulta (pehle pop) kiya to kya lautta?
-> 5. push 4 (input me). pop: output khaali hai? palatna chahiye? palat dete to upar kaun aata?
-> 6. nikle number kram se likh: queue jaisa? dekh.
+> 2. push 1, 2, 3: kis dabbe me daaloge?
+> 3. pop: queue me pehle kaun nikalna chahiye? input ka upar kaun hai? kaise palto ki wo upar aaye?
+> 4. nikaalna aur lautana: pehle pop kiya to haath me kya bacha? kram tay kar, lautao.
+> 5. push 4. pop: output me kuch bacha hai, palatna chahiye? palat dete to upar kaun aata? palatne ki shart kya?
+> 6. peek pe bhi yahi chala. nikle number kram se likh, queue jaisa? empty() kab true? dekh.
 
 > [!WARNING]
 > **Galti:** `output` me kuch bacha ho tab bhi `input` palta  ->  **Sahi:** sirf `output.empty()` pe palto (pop aur peek dono me)
@@ -1271,7 +1293,7 @@ st.size() = 3 fleet
 > 2. {position, speed} ki jodi bana, sort kar: kis kram me, pehle kaunsi gaadi dekhni chahiye?
 > 3. har gaadi akeli chale to waqt: target, position, speed se nikaal. dashamlav aa sakta? dabbe ka type?
 > 4. khaali dabba (fleet ka waqt), pehli gaadi daal.
-> 5. agli: uska waqt aage wale fleet ke waqt se bada? to daal. kam ya barabar? to kya?
+> 5. agli gaadi: aage wale fleet ko raste me pakad paayi ya nahi, dono ke waqt dekh ke kaise bataoge? kab dabbe me daaloge, kab nahi? barabar waqt pe?
 > 6. sab gaadiyan chala, dabbe ki ginti = fleet.
 > 7. sheet ke DRY RUN se line-line milao. dekh.
 
