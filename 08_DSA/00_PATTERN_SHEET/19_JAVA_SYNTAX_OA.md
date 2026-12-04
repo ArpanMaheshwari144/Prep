@@ -156,6 +156,7 @@ long big = 1L * a * b;   // overflow se bachao
 
 ## JAAL (in pe phisle)
 - `mp.get(k)` na mile to `null` -> `int t = mp.get(k)` = NullPointerException. `getOrDefault` lagao.
+- ginti badhane me `put` aur `getOrDefault` ALAG-ALAG nahi, EK line me: `mp.put(k, mp.getOrDefault(k, 0) + 1);` (getOrDefault put ke ANDAR). Grill me socha tha "getOrDefault galat aayega, sirf put +1": galat, bina getOrDefault naya key pe `get` = null = NullPointerException.
 - Map ke andar map / list: pehle `new HashMap<>()` / `new ArrayList<>()` khud banao.
 - `Integer` aur `String` ko `==` se mat milao, `.equals()` lagao.
 - PriorityQueue default CHHOTA pehle (C++ ulta).
