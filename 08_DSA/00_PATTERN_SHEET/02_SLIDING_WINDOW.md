@@ -275,6 +275,81 @@ int longestKDistinct(string s, int k) {
 
 ████████████████████████████████████████████████
 
+### ▸ LC-992 SUBARRAYS WITH EXACTLY K DISTINCT  = FRUIT (atMost-k) x2, ghata do  [exactly-K trick]
+**SAWAAL**  `[1,2,1,2,3], k=2 -> 7`. Kitne lagaatar subarray hain jinme theek k alag number hon.
+
+**SAAR**
+```
+   atMostK = fruit ka code, bas max ki jagah COUNT (ans += j-i+1).
+```
+
+> [!IMPORTANT]
+> **CHAAL:** "exactly K" seedha SW se count ganda (boundary saaf nahi).
+> atMost(k) = "0..k distinct wale SAB" ; atMost(k-1) = "0..k-1 wale sab" ; ghata do -> exactly k.
+> (jaise  <=5  -  <=1  =  2..5)
+>
+> **WHY (bucket):** atMost(k) = CUMULATIVE dabba = (distinct=1) + (distinct=2) + ... + (distinct=k).
+> atMost(k-1) = wahi bina aakhri layer.  ghata do -> sirf (distinct=k) bacha (baaki cancel).
+> jaise bade dabbe me se chhota nikaalo -> extra layer = exactly k.
+
+### DRY [1,2,1,2,3], k=2
+
+```
+DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
+           distinct=1 (5):  [1] [2] [1] [2] [3]
+           distinct=2 (7):  [1,2] [2,1] [1,2] [2,3] [1,2,1] [2,1,2] [1,2,1,2]   <- ANSWER
+           atMost(2) = 5 + 7 = 12  (distinct 1 aur 2 dono gine)
+           atMost(1) = 5           (sirf distinct=1)
+           12 - 5 = 7 ✓            (distinct=1 dono me tha -> cancel, sirf exactly-2 bache)
+```
+
+**FAMILY:** fruit-into-baskets · longest-k-distinct · (koi bhi "exactly K" -> atMost(k)-atMost(k-1))
+
+> [!IMPORTANT]
+> **CHAABI:** exactly(k) = atMost(k) - atMost(k - 1).
+
+> [!WARNING]
+> **Galti:** `atMostK` me `count = INT_MIN` (max wale template se copy)  ->  **Sahi:** `count = 0`
+> **Kyun:** ye ginti hai; INT_MIN se k=1 pe garbage.
+>
+> **Galti:** k=1 ke liye alag special-case  ->  **Sahi:** koi special-case nahi, seedha subtraction
+> **Kyun:** `atMost(0)` apne aap 0 aata.
+
+**CODE**
+```cpp
+int atMostK(vector<int> &fruits, int k) {
+    int i = 0, j = 0, count = 0;
+    unordered_map<int, int> mp;
+    while (j < fruits.size()) {
+        mp[fruits[j]]++;
+        while (mp.size() > k) {             // K se zyada distinct -> shrink
+            mp[fruits[i]]--;
+            if (mp[fruits[i]] == 0)
+                mp.erase(fruits[i]);        // erase: warna 0-count key bhi mp.size() me ginti
+            i++;
+        }
+        count += j - i + 1;                 // is j pe khatam hone wale valid subarray
+        j++;                                // count jodne ke BAAD aage badho
+    }
+    return count;
+}
+
+int subarraysWithKDistinct(vector<int> &nums, int k) {
+    // ★ exactly k seedha nahi banta: 12 - 5 = 7. k=1 pe atMost(0) apne aap 0
+    return atMostK(nums, k) - atMostK(nums, k - 1);   // atMost(k) = distinct 1 + 2 + .. + k ka dabba;
+                                                       // atMost(k-1) bina aakhri layer -> exactly k
+}
+```
+
+---
+
+
+## NEED-MAP (t ke saare char chahiye)
+
+
+
+████████████████████████████████████████████████
+
 ### ▸ LC-1208 EQUAL SUBSTRING WITHIN BUDGET  = longest-subarray-sum <= k (string ke bhes me)
 **SAWAAL**  `s="abcd", t="bcdf", maxCost=3 -> 3`. s ke char ko t me badalne ki cost `|s[i]-t[i]|`. Kul cost budget ke andar, sabse lambi window.
 
@@ -596,81 +671,6 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
     return count;
 }
 ```
-
-
-
-████████████████████████████████████████████████
-
-### ▸ LC-992 SUBARRAYS WITH EXACTLY K DISTINCT  = FRUIT (atMost-k) x2, ghata do  [exactly-K trick]
-**SAWAAL**  `[1,2,1,2,3], k=2 -> 7`. Kitne lagaatar subarray hain jinme theek k alag number hon.
-
-**SAAR**
-```
-   atMostK = fruit ka code, bas max ki jagah COUNT (ans += j-i+1).
-```
-
-> [!IMPORTANT]
-> **CHAAL:** "exactly K" seedha SW se count ganda (boundary saaf nahi).
-> atMost(k) = "0..k distinct wale SAB" ; atMost(k-1) = "0..k-1 wale sab" ; ghata do -> exactly k.
-> (jaise  <=5  -  <=1  =  2..5)
->
-> **WHY (bucket):** atMost(k) = CUMULATIVE dabba = (distinct=1) + (distinct=2) + ... + (distinct=k).
-> atMost(k-1) = wahi bina aakhri layer.  ghata do -> sirf (distinct=k) bacha (baaki cancel).
-> jaise bade dabbe me se chhota nikaalo -> extra layer = exactly k.
-
-### DRY [1,2,1,2,3], k=2
-
-```
-DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
-           distinct=1 (5):  [1] [2] [1] [2] [3]
-           distinct=2 (7):  [1,2] [2,1] [1,2] [2,3] [1,2,1] [2,1,2] [1,2,1,2]   <- ANSWER
-           atMost(2) = 5 + 7 = 12  (distinct 1 aur 2 dono gine)
-           atMost(1) = 5           (sirf distinct=1)
-           12 - 5 = 7 ✓            (distinct=1 dono me tha -> cancel, sirf exactly-2 bache)
-```
-
-**FAMILY:** fruit-into-baskets · longest-k-distinct · (koi bhi "exactly K" -> atMost(k)-atMost(k-1))
-
-> [!IMPORTANT]
-> **CHAABI:** exactly(k) = atMost(k) - atMost(k - 1).
-
-> [!WARNING]
-> **Galti:** `atMostK` me `count = INT_MIN` (max wale template se copy)  ->  **Sahi:** `count = 0`
-> **Kyun:** ye ginti hai; INT_MIN se k=1 pe garbage.
->
-> **Galti:** k=1 ke liye alag special-case  ->  **Sahi:** koi special-case nahi, seedha subtraction
-> **Kyun:** `atMost(0)` apne aap 0 aata.
-
-**CODE**
-```cpp
-int atMostK(vector<int> &fruits, int k) {
-    int i = 0, j = 0, count = 0;
-    unordered_map<int, int> mp;
-    while (j < fruits.size()) {
-        mp[fruits[j]]++;
-        while (mp.size() > k) {             // K se zyada distinct -> shrink
-            mp[fruits[i]]--;
-            if (mp[fruits[i]] == 0)
-                mp.erase(fruits[i]);        // erase: warna 0-count key bhi mp.size() me ginti
-            i++;
-        }
-        count += j - i + 1;                 // is j pe khatam hone wale valid subarray
-        j++;                                // count jodne ke BAAD aage badho
-    }
-    return count;
-}
-
-int subarraysWithKDistinct(vector<int> &nums, int k) {
-    // ★ exactly k seedha nahi banta: 12 - 5 = 7. k=1 pe atMost(0) apne aap 0
-    return atMostK(nums, k) - atMostK(nums, k - 1);   // atMost(k) = distinct 1 + 2 + .. + k ka dabba;
-                                                       // atMost(k-1) bina aakhri layer -> exactly k
-}
-```
-
----
-
-
-## NEED-MAP (t ke saare char chahiye)
 
 
 
