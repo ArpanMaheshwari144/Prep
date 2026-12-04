@@ -42,25 +42,27 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
          |  Diwali 1 crore = tukde, parchi pe "kahan tak" (checkpoint)        |
          +--------------------------------------------------------------------+
 
- 1   order khud SMS call kare, button 8 sec        ->  beech me dabba, aaram se bhejo (Kafka)
- 1b  DB me order, Kafka se pehle gira              ->  order ke saath vasiyat (outbox = DB table, + relay)
- 2   ek hi line, bill aadha ghanta baad            ->  har kaam ki alag line (topic, group)
- 3   commit se pehle crash, SMS do baar            ->  "ho gaya" likh lo (idempotency)
- 3b  worker uthate hi gira                        ->  bhejo, TAB commit (offset commit) · DB me sent = false
- 4   company bole "abhi bheed hai"                 ->  thodi der ruk ke (retry queue)
- 4b  OTP retry line me 3 ghante                    ->  OTP ki umar, priority line; umar khatam = mat bhejo
- 4c  Shipped jaane wala, Order placed atka         ->  order ki parchi, dono saath / doosri company
- 5   SMS company poori band                        ->  backup company (circuit OPEN / HALF-OPEN), galat number DLQ
- 5b  company 30 sec chup                           ->  OTP turant backup se, ek hi code; sale ruk sakti
- 5c  lakhon worker har second dobara               ->  1, 2, 5 sec ruk ke + aage-peeche (backoff + jitter)
- 5d  OTP receipt nahi, umar 2 min                  ->  umar ke saath bhejo, naya OTP ya wahi nayi umar se
- 6   20 worker 300 / sec, had 100                  ->  saanjha dabba (token bucket, Redis)
- 7   "OK" bola, SMS pahuncha nahi                  ->  company baad me bataye (webhook)
- 7b  DELIVERED kabhi aaya hi nahi                  ->  chhotu poochhe, na mile to FAILED + backup
- 8   1 crore offer, 40 lakh pe crash               ->  tukde, parchi pe "ye ghar ho gaya" (chunks, checkpoint)
- 8b  5 crore promo ke peeche OTP                   ->  serious ki line alag (high-priority topic)
- 9   har SMS se pehle saancha DB se                ->  saancha apne paas (template cache)
- 9b  OTP worker bhi pasand padhne DB pe            ->  OTP seedha bhejo, DB se lena-dena nahi
+ 1   order khud SMS call kare, button 8 sec        ->  beech me dabba (Kafka): order turant, khabar baad me (async)
+ 1b  DB me order, Kafka se pehle gira              ->  vasiyat: order + khabar ek transaction (outbox) + relay Kafka ko
+ 2   ek hi line, bill aadha ghanta baad            ->  har kaam ki alag line (SMS / email / push topic, apna group)
+ 3   commit se pehle crash, SMS do baar            ->  parchi "ho gaya?" (idempotency: Redis SET NX + DB unique)
+ 3b  worker uthate hi gira                        ->  bhejo, TAB commit (offset) · DB me sent = false + chhotu
+ 4   company bole "abhi bheed hai"                 ->  retry line, thodi der baad; OTP retry me gaya = alert
+ 4b  OTP retry line me 3 ghante                    ->  OTP priority line, umar ke andar hi; umar khatam = mat bhejo, user resend
+ 4c  Shipped jaane wala, Order placed atka         ->  order ki parchi: dono saath / doosri company; SMS nahi to email
+ 5   SMS company poori band                        ->  3-4 company: circuit OPEN = backup, HALF-OPEN "theek hai?"; galat number DLQ
+ 5b  company 30 sec chup                           ->  SLA "30 sec me haan / na"; OTP turant backup, ek hi code; sale ruk sakti
+ 5c  lakhon worker har second dobara               ->  1, 2, 5 sec + aage-peeche (backoff + jitter), dheeme ko kam kaam
+ 5d  OTP receipt nahi, umar 2 min                  ->  umar ke saath bhejo (validity), naya OTP ya wahi nayi umar se
+ 6   20 worker 300 / sec, had 100                  ->  saanjha dabba (token bucket, Redis), bachi khabar line me wait
+ 7   "OK" bola, SMS pahuncha nahi                  ->  OK = le liya (ACCEPTED); company baad me bataye (webhook) -> Tracking DB
+ 7b  DELIVERED kabhi aaya hi nahi                  ->  chhotu poochhe (status poll), na mile to FAILED + backup
+ 7c  Tracking DB kaunsa                            ->  likhna bahut: Cassandra · ek aur raasta: Postgres RDS (rollback)
+ 8   1 crore offer, 40 lakh pe crash               ->  turant 202, tukde Kafka me, kai worker, parchi pe "kahan tak" (checkpoint)
+ 8b  5 crore promo ke peeche OTP                   ->  serious ki line alag (Kafka me priority nahi = alag topic + group)
+ 9   har SMS se pehle saancha DB se                ->  saancha apne paas (template cache); pasand DB se (purani copy = galat SMS)
+ 9a  raat 2 baje promo                             ->  bhejne se pehle pasand: channel on? quiet hours?
+ 9b  OTP worker bhi pasand padhne DB pe            ->  OTP seedha bhejo, pasand sirf promo pe
 ```
 
 Arpan: FR wo jo app ka kaam hai. OTP jaisa zaroori pehle jaaye, umar khatam ho to mat bhejo, crore logon ko ek saath offer, ye sab NFR hain: pehle FR bani, FR me dikkat aayi, aur wo cheez NFR me jodi.
