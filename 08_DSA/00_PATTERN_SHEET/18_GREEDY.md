@@ -33,9 +33,12 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - g = [3,1,2], s = [1,1]: bina sort bachche aur cookie line me rakho, chhoti cookie kisko de? ab dono sort karke aamne-saamne rakho.
-> - cookie fit hui to dono ka kya? cookie chhoti to kaun aage badhe, bachcha ya cookie? kab ruko? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: g = [1,2,3], s = [1,1]. pehle kya karoge dono ka? karke likho.
+> 2. bachcha pointer aur cookie pointer pehle pe, count 0.
+> 3. cookie bachche se compare: kab khush (barabar pe?)? khush to kaun-kaun aage?
+> 4. cookie chhoti to kaun aage, bachcha ya cookie?
+> 5. koi ek khatam pe ruko, count likho. sheet ke dry run se milao. dekh.
 
 > [!WARNING]
 > **Galti:** cookie chhoti pade to `i++` bhi  ->  **Sahi:** sirf `j++`, `i` wahi
@@ -88,9 +91,12 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - [2,3,1,1,4] aur [3,2,1,0,4]: har index ke neeche likho "yahan se sabse door kaunsa INDEX" (kadam nahi, index). baayein se chalte hue ab tak ka sabse door yaad rakho.
-> - kisi index pe khade ho par wo ab tak ke sabse door se bhi aage hai, matlab? ye check update se pehle ya baad? ant me kya check karoge? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: [2,3,1,1,4]. index aur nums likho, teesri kataar: yahan se sabse door kaunsa INDEX (kadam nahi).
+> 2. ab tak ka sabse door ek jagah likho, 0 se.
+> 3. har index pe pehle: ye index ab tak ke sabse door se aage hai? to kya matlab?
+> 4. phir ab tak ka sabse door update karo.
+> 5. ant me kya check? [3,2,1,0,4] pe bhi chalao, sheet ki teesri kataar se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `max(maxReach, nums[i])`  ->  **Sahi:** `max(maxReach, i + nums[i])`
@@ -146,9 +152,12 @@ index:   0 | 1  2 | 3  4 | 5  6  7
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - [2,3,1,1,4]: har index pe jumps++ karke gino, kitna aaya? ab index ke dabbe banao: index 0 = shuru ki range. us range ke har index se sabse door kahan (i + nums[i])?
-> - agli range kahan se shuru, kahan khatam? har nayi range = kitni chhalaang? kab ruko: range ka r kahan pahunche? [0] pe kitni? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: [2,3,1,4,1,1,1,2]. index aur nums likho. har index pe chhalaang gino to kitna aata?
+> 2. shuru ki range likho (l, r), jumps 0.
+> 3. range ke har index se sabse door kahan pahunche, nikaalo.
+> 4. agli range kahan se shuru, kahan khatam? jumps ka kya?
+> 5. kab ruko: r kahan pahunche? range ke dabbe banao, sheet ke DRY RUN se milao. dekh.
 
 **CODE**
 ```cpp
@@ -187,9 +196,12 @@ time:    1   2   3   4
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - [[1,2],[2,3],[3,4],[1,3]]: start se sort, line pe banao. MERGE INTERVALS me takraav pe jod diya tha; yahan sawaal "kitne HATAO": takraav pe count ka kya, aur jodna kyun nahi?
-> - [[1,100],[2,3],[3,4]] bhi banao: takraav pe kaunsa rakhna behtar, jo jaldi khatam ho ya der se? aage kisme zyada jagah bachti? sirf chhoona (2 pe) takraav hai? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: [[1,2],[2,3],[3,4],[1,3]]. pehle kya karoge? kar ke line pe banao.
+> 2. ek "rakha hua" pointer aur ek "candidate" pointer, count 0.
+> 3. rakhe hue ka end aur candidate ka start dekho: takraav? sirf chhoona takraav hai?
+> 4. takraav pe count ka kya? dono me kaunsa rakho, jo jaldi khatam ya der se?
+> 5. sab pe chalao, count likho. [[1,100],[2,3],[3,4]] pe bhi. sheet ki tasveer se milao. dekh.
 
 > [!WARNING]
 > **Galti:** LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab  ->  **Sahi:** greedy: sort, overlap pe `count++`
@@ -255,9 +267,13 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - gas = [1,2,3,4,5], cost = [3,4,5,1,2]: har pump ka net (gas - cost) likho. pump 0 se tank jodte chalo, minus kahan hua? to beech ka koi pump start banega?
-> - naya start kahan rakho, tank kitna? ek alag jod poore chakkar ka bhi rakho, kabhi reset nahi: wo kya bataata, minus ho to? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: gas = [1,2,3,4,5], cost = [3,4,5,1,2]. har pump ka net likho.
+> 2. do jod rakho: ek "abhi wale start se tank", ek "poore chakkar ka total". start index 0.
+> 3. har pump pe dono me net jodo.
+> 4. tank minus hua: is start se yahan tak koi beech ka start bachaata? naya start kaunsa, tank kitna?
+> 5. total kabhi reset hota? ant me total minus to kya?
+> 6. sheet ke DRY-RUN (p0..p4) se milao. dekh.
 
 > [!WARNING]
 > **Galti:** reset pe `index = i`  ->  **Sahi:** `index = i + 1`
@@ -325,9 +341,12 @@ tasks=[A,A,A,B,B,B], n=2
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - [A,A,A,B,B,B], n = 2: sabse zyada wale ka dhaancha banao: A _ _ A _ _ A. gadde gino, har gadde me kitne slot? kul khaali slot?
-> - B ki copies gaddon me bharo: ek gadde me B kitni baar aa sakta? to B kitne slot bharta? khaali bache to kul time kya, sab bhar gaye (ya kam pade) to kya? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: [A,A,A,B,B,B], n = 2. freq gino, sabse zyada kitna.
+> 2. A ka dhaancha banao: A _ _ A _ _ A. gadde gino (aakhri A ke baad gadda?). har gadde me kitne slot, kul khaali?
+> 3. B ki copies gaddon me bharo: ek gadde me B kitni baar? to B kitne slot bharta?
+> 4. khaali bache to kul time kya? sab bhar gaye (ya kam pade) to?
+> 5. sheet ke DRY-RUN se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `gadde = maxFreq` (`n * maxFreq`)  ->  **Sahi:** `gadde = maxFreq - 1`
@@ -374,9 +393,12 @@ int leastInterval(vector<char> &tasks, int n) {
 - **kyun:** "ababcbaca" | "defegde" | "hijhklij" (a, b, c sirf pehle me) · e shuru me bhi aakhir me bhi -> poori ek
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - s = "abac": har akshar ka AAKHRI index likho. pehla tukda kam se kam kahan tak jaayega (pehle akshar ka aakhri)?
-> - beech me koi akshar aaya jiska aakhri aur aage hai, to tukde ke end ka kya? j end pe pahuncha to tukda kitna lamba, agla kahan se? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: s = "ababcc". index aur s likho, har akshar ka AAKHRI index nikaalo.
+> 2. pehla tukda kam se kam kahan tak jaayega?
+> 3. tukde ke andar chalte hue koi akshar mila jiska aakhri aur aage: tukde ka end?
+> 4. end pe pahunche to tukda kitna lamba, agla kahan se?
+> 5. dohrao, ans likho. sheet ke DRY RUN se milao. dekh.
 
 **CODE**
 ```cpp

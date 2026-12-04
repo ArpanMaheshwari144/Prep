@@ -66,9 +66,13 @@
 - **kyun:** har element lo ya chhodo -> 2 x 2 = 4 subset
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,2]: tree banao, har level pe do daal: "lo" aur "chhodo". neeche jaate push, wapas aate pop.
-> - record kahan karo: har node pe ya sabse neeche? kitne patte bane, kitne subset chahiye the? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: nums = [1,2]. temp = [] ek hi kaagaz: kahan banaoge, helper ke andar ya bahar? ans khaali.
+> 2. solve(index 0): nums[0] temp me daalo, neeche solve(index 1).
+> 3. wahan bhi nums[1] daalo, neeche. index kab record karta? karo, wapas.
+> 4. wapas aaye: "chhodo" wali call se pehle temp ka kya karna? karo, phir chhodo wali call.
+> 5. har level pe yahi. poora ped banao, har ↓ ↑ likho, ans gino.
+> 6. sheet ke RECURSION TREE se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `temp.pop_back()` EXCLUDE call ke baad (ya bhool gaya)  ->  **Sahi:** `pop_back()` EXCLUDE call se PEHLE
@@ -162,9 +166,13 @@ Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Kram badla 
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,2,3]: teen khaane banao. pehle khaane me koi bhi, doosre me jo bacha, teesre me jo bacha. "kaun bacha" kaise yaad rakhoge?
-> - [2,1,3] banne ke liye doosre khaane me 1 chahiye, jo peeche wala hai. to har khaane pe loop kahan se chale? record kab: temp kitna lamba? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: nums = [1,2,3]. temp = [], used = [F,F,F] likho.
+> 2. pehla khaana: loop kahan se? jo used F hai use daalo, used T karo, neeche.
+> 3. neeche ka loop kahan se shuru? used T wale ka kya?
+> 4. temp kitna lamba ho to record?
+> 5. wapas aate kya-kya undo karna, sirf pop kaafi? used kataar dekho.
+> 6. sab raaste chalao, sheet ki jagah1-jagah2-jagah3 kataar se milao. dekh.
 
 > [!WARNING]
 > **Galti:** un-choose me sirf `temp.pop_back()`  ->  **Sahi:** `temp.pop_back()` + `used[i] = false` dono
@@ -213,9 +221,12 @@ Sirf aage wala chuna, isliye [2,1] kabhi nahi banta -> 3 + 2 + 1 = 6
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - n = 4, k = 2: 1 2 3 4 likho, har number ke saath sirf aage wale jodo. [2,1] kyun nahi chahiye?
-> - ek number lene ke baad agla loop kahan se shuru ho? record kab: har node pe ya kisi size pe? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: n = 4, k = 2. numbers kahan se kahan tak? likho, temp = [].
+> 2. caller ka index kya likhoge?
+> 3. loop i index se kahan tak (n shaamil?): daalo, neeche, nikaalo. neeche ka loop kahan se shuru?
+> 4. temp kitna ho to record?
+> 5. ped banao, sab gino. sheet ki kataar (1 -> 2,3,4 ...) se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `i < n`  ->  **Sahi:** `i <= n`
@@ -263,9 +274,13 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - candidates = [2,3,6,7], target = 7: tree banao, har node pe bacha target likho. jawab [2,2,3] me 2 do baar hai: agli call kis i se?
-> - bacha target 0 hua to? minus hua to? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: candidates = [2,3,4], target = 6. temp = [].
+> 2. har node pe bacha target likho. minus to? (ye check kahan likhoge?) 0 to?
+> 3. loop i index se: daalo, bacha target ghata ke neeche. agli call kis i se? [2,2,2] banne ke liye socho.
+> 4. wapas aake nikaalo, agla i.
+> 5. poora ped, har ↓ ↑ likho. [3,2] kyun nahi bana?
+> 6. sheet ke RECURSION TREE se milao. dekh.
 
 > [!WARNING]
 > **Galti:** recurse me `i + 1`  ->  **Sahi:** `i` (include / exclude form me `index` same)
@@ -352,9 +367,13 @@ ans = [2,2,2], [2,4], [3,3]
 - **kyun:** dono 1 alag index hain, isliye `[1,1,6]` chalega. Par `[1,7]` sirf EK baar (pehle 1 se ho ya doosre 1 se, combination wahi).
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - candidates = [1,2,1], target = 3: bina sort tree banao: [1,2] kitni baar bana? sort karke [1,1,2] likho, dono 1 ab kahan baithe?
-> - root call me doosra 1 se shuru karna = wahi tree dobara? par [1,1] me doosra 1 bhi chahiye. dono jagah us call ka i aur index likho, farak kya dikha? har number ek baar to agla loop kahan se? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: [10,1,2,7,6,1,5], target = 8. pehle kya karoge, kyun? karke likho.
+> 2. root call: har node pe bacha target likho, minus to wapas, 0 to record. loop index se.
+> 3. pehla 1 lo, neeche call. agli call kis i se (har number ek baar)? us call ka index aur i likho.
+> 4. us call me doosra 1 aaya: i aur index barabar hain? lo ya chhodo? root pe doosra 1 aaya: i aur index? lo ya chhodo?
+> 5. sirf 1 wali side poori banao, phir [2] side.
+> 6. ans likho, koi dohra? sheet ke RECURSION TREE se milao. dekh.
 
 **CODE**
 ```cpp
@@ -430,9 +449,13 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 - **kyun:** dono 2 alag index hain, isliye `[2,2]` chalega. Par `[1,2]` sirf EK baar (pehle 2 se ho ya doosre 2 se, subset wahi).
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [2,1,2]: sort karke [1,2,2] likho, tree banao, har node pe record. root se pehla 2 aur doosra 2 dono se chalo: kaunse subset do baar bane?
-> - kis call me kaunsa 2 chhodna: us waqt i aur index likho. [2,2] wala doosra 2 kyun bacha? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,2,2] likho (sorted hai?).
+> 2. solve(index 0): record kab, har node pe ya neeche?
+> 3. loop i index se: daalna kaunsa number, nums[i] ya nums[index]? daalo, neeche (kis i se?), nikaalo.
+> 4. har call ka index aur loop ka i kaagaz pe likhte chalo.
+> 5. doosra 2 kab chhodna: root pe i = 2 aur [1] wali call me? kab nahi chhodna: [2] wali call me i = index?
+> 6. ans gino, koi dohra? [2,2] bana? dekh.
 
 > [!IMPORTANT]
 > **i aur index ALAG (debugger se dekha):**
@@ -498,9 +521,13 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - board A B / A C, word "AC": grid banao. har cell pe khade hoke pehle kya-kya jaancho: grid ke bahar? pehle aa chuke? akshar match? board[i][j] padhne se pehle kaunsa?
-> - ek A se shuru kiya, chaaron taraf dekha. aage badhne se pehle is cell ka kya karo, wapas aate kya? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: board ABCE / SFCS / ADEE, word "ABCCED". grid banao, vis grid sab F.
+> 2. har cell pe: word ka pehla akshar milta? to wahan se chalo.
+> 3. har cell pe khade hoke jaanch: grid ke bahar? pehle aa chuke? akshar alag? sabse pehle kaunsi (warna kya padhoge)?
+> 4. paas hua to mark, agla akshar, chaaron taraf. koi taraf true laayi to?
+> 5. koi nahi laayi to wapas jaane se pehle mark ka kya? word poora kab hua?
+> 6. sheet ka DRY-RUN "AAB" (CAA / AAA / BCD) bhi chalao: pehla A fail hua to agla start? kahin na mila to ant me kya? dekh.
 
 > [!WARNING]
 > **Galti:** loop me `if (solve(...) == false) return false;`  ->  **Sahi:** loop me sirf true pe `return true`, loop ke BAAD `return false`
@@ -582,9 +609,12 @@ bool exist(vector<vector<char>> &board, string word) {
 - **kyun:** 2 '(' + 2 ')' ke sirf yahi 2 jahan ')' kabhi '(' se aage nahi nikalta ("())(" galat)
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - n = 2: tree banao, har node pe open aur close gino. '(' kab tak daal sakte? ')' kab daal sakte: "())(" kahan bigda, close kis se bada ho gaya?
-> - ek node pe dono rule sach ho to kitni daal niklengi? record kab? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. n = 2: open 0, close 0, path "" likho. ped banao.
+> 2. '(' kab tak daal sakte?
+> 3. ')' kab daal sakte: "())(" banao, kahan bigda, close kis se aage nikla?
+> 4. ek node pe dono sach ho to kitni daal niklengi? dono likho.
+> 5. record kab? sab patte gino. dekh.
 
 > [!WARNING]
 > **Galti:** `else if` likha  ->  **Sahi:** dono alag `if`
@@ -622,9 +652,12 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 - **kyun:** 2 = abc, 3 = def -> har akshar ke saath har akshar = 3 x 3 = 9
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - digits = "23": 2 = abc, 3 = def. tree banao: pehle level pe kis ank ke akshar, uske neeche kiske? har level = kaunsa ank, aur ek level ke andar loop kis par chalta?
-> - ek akshar daala, neeche gaye, wapas aaye to agle akshar se pehle temp ka kya? record kab: index kahan pahunche? 9 shabd gin ke dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. digits khaali ho to kitne shabd banne chahiye? pehle kya lautaoge?
+> 2. map likho 2 = abc, 3 = def. temp = "", ans kahan banaoge, bahar ya function ke andar?
+> 3. solve(index 0): digits[index] ke akshar nikaalo, har akshar pe: daalo, agle index pe neeche, nikaalo.
+> 4. index kahan pahunche to record?
+> 5. "23" ka ped banao, gino. dekh.
 
 > [!WARNING]
 > **Galti:** `ans` GLOBAL rakha  ->  **Sahi:** `ans` function ke andar, `solve()` me reference se

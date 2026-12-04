@@ -45,9 +45,13 @@
 - i=2: o pehle se hai, mp1[o] = a, par t me aaya r -> a != r, clash -> false
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - s = "egg", t = "add": do column banao, s->t aur t->s. har i pe dono taraf likho, pehle se kuch likha ho to milao
-> - "foo" / "bar" bhi chalao: clash kahan aaya? dekh check pehle ya likhna pehle
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. s = "egg" upar, t = "add" neeche likh; do column bana: s->t aur t->s
+> 2. i = 0: s[i] ka s->t me kuch likha hai? t[i] ka t->s me? dekh
+> 3. likha hai aur alag hai to kya lautana?
+> 4. dono theek to dono column me likh (check ke baad)
+> 5. har i pe ant tak chala
+> 6. "foo"/"bar" aur "ab"/"aa" bhi chala: kaunsa clash kis column ne pakda? dekh
 
 > [!WARNING]
 > **Galti:** sirf ek map `mp1` (s->t)  ->  **Sahi:** `mp2` (t->s) bhi
@@ -92,9 +96,13 @@ bool isIsomorphic(string s, string t) {
 - **kyun:** a->dog, b->cat; a b b a = dog cat cat dog, mapping kahin nahi tooti
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - pattern = "abba", s = "dog cat cat dog": upar akshar, neeche words. do column (akshar -> word, word -> akshar), isomorphic jaisa
-> - words kaise nikaaloge (space pe)? aur ginti: words kitne, akshar kitne, barabar na hon to? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. pattern = "abba" likh; s = "dog cat cat dog" ko words me tod (kis pe todoge?)
+> 2. do column bana: akshar -> word, word -> akshar
+> 3. har word pe: i pattern ke andar hai? to dono column check karo, phir likho
+> 4. har word pe word ki ginti j badha
+> 5. ant me words ki ginti aur akshar ki ginti milao
+> 6. pattern = "a", s = "dog cat" pe bhi chala, dekh
 
 > [!WARNING]
 > **Galti:** ant me seedha `return true`  ->  **Sahi:** `return pattern.size() == j`
@@ -151,10 +159,13 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 - **kyun:** nums[0] + nums[1] = 2 + 7 = 9
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [11,2,15,7], target = 9: sorted nahi hai, to left/right ungli wala faisla chalega?
-> - map ka column {value -> index} banao. har number pe: isko target tak pahunchne ko kaunsa number chahiye, wo pehle dekha?
-> - map me kab daalna, dhoondhne se pehle ya baad? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [11,2,15,7], target = 9 likh. sorted hai? ungli wala faisla chalega?
+> 2. map ka column bana {value -> index}
+> 3. har number pe: target tak pahunchne ko kaunsa number chahiye, nikaal
+> 4. wo map me hai? to dono index likh
+> 5. nahi to ye number map me daal: dhoondhne se pehle ya baad?
+> 6. ant tak chala, jawab dekh
 
 > [!WARNING]
 > **Galti:** `mp[nums[i]] = i` check se pehle  ->  **Sahi:** check ke BAAD daalo
@@ -186,9 +197,12 @@ vector<int> twoSum(vector<int> &nums, int target) {
 - **kyun:** dono me a=3, n=1, g=1, r=1, m=1
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - s = "abb", t = "bab": ek map column: s ke har akshar pe +1, t ke har akshar pe -1
-> - ant me har key kya honi chahiye anagram ke liye? lambai hi alag ho to poora map banana zaroori? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. s = "abb", t = "bab" likh; pehle lambai milao
+> 2. map ka column bana
+> 3. s ke har akshar pe +1
+> 4. t ke har akshar pe -1
+> 5. ant me har key ki value dekh: anagram ke liye kya honi chahiye?
 
 > [!WARNING]
 > **Galti:** `if (it.second > 0)`  ->  **Sahi:** `if (it.second != 0)`
@@ -225,9 +239,13 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 - **kyun:** sorted key: eat/tea/ate = "aet", tan/nat = "ant", bat = "abt" -> 3 key = 3 group
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - strs = ["eat","tea","tan","ate"]: har word ke neeche uske akshar sort karke likho. kaunse same nikle?
-> - map me key kya rakho, value me kya? har jodi milane (brute) ke bajaye ye kitna sasta? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. strs = ["eat","tea","tan","ate"] likh
+> 2. har word ki copy le ke uske akshar sort kar, neeche likh
+> 3. same key wale kaunse?
+> 4. map bana: key -> words ki list
+> 5. map ki har list ek group: likh
+> 6. har jodi aapas me milaate (brute) to kitne compare lagte? dekh
 
 > [!IMPORTANT]
 > brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
@@ -268,10 +286,13 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 - **kyun:** [1,2] = 3 aur [3] = 3; baaki [1],[2],[2,3],[1,2,3] nahi
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,2,3], k = 3: chalte-chalte sum likho
-> - koi tukda (beech ka) ka jod = abhi ka sum - peeche ka koi sum. tukda k ho to peeche ka sum kitna hona chahiye?
-> - map me wahi dhoondho, kitni baar aaya. dekh map me kab daalna
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,2,3], k = 3 likh; har index pe chalta sum nikaal
+> 2. koi tukda ka jod = abhi ka sum - peeche ka sum. tukda k ho to peeche ka sum kya ho? har i pe likh
+> 3. map {sum -> kitni baar} bana: shuru me kya hona chahiye taaki shuru se wala tukda bhi gina jaaye? soch
+> 4. har i pe: wo peeche ka sum map me dhoondho, count me jod
+> 5. phir abhi ka sum map me daal (dhoondhne ke baad)
+> 6. ant tak, jawab dekh
 
 ### SUM - K KYUN CHALTA HAI
 
@@ -329,10 +350,13 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 - **kyun:** [-1,4,-2,2,1] ka jod 4 hai aur lambai 5; [4] bhi 4 hai par lambai sirf 1
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [3,-1,4], k = 3: index -1 0 1 2 likho, chalta sum
-> - sum - k map me mila to wo index kahan hai: tukda uske baad se shuru ya usse? lambai kaise?
-> - ek sum do baar aaye to kaunsa index rakhna, lamba tukda chahiye to? shuru se tukda ho to kaunsa index chahiye? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [3,-1,4,-2,2,1], k = 4 likh; table bana: i, num, sum, sum-k, map me?, lambai, ans, map me daala
+> 2. map {sum -> index}: shuru se wale tukde ke liye kaunsa sum kaunse index pe rakhna? soch
+> 3. har i pe sum nikaal, sum - k map me hai? mila to wo index tukde me hai ya uske pehle? lambai nikaal
+> 4. ans me max
+> 5. ab sum map me daal: pehle se hai to? lamba tukda chahiye to kaunsa index rakhna? (i = 4 pe dekh)
+> 6. apni table sheet wali table se milao
 
 > [!IMPORTANT]
 > **FARAK (subarray sum = k se):**
@@ -403,10 +427,13 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 - **kyun:** 1+2=3, 1+5=6, 2+4=6, 4+5=9 -> chaaron 3 se divide; baaki pair nahi
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,2,4], k = 3: har number ke neeche remainder likho
-> - jod 3 se kate to do remainders ka jod kya hona chahiye? har number pe socho: partner ka remainder kya, aur wo pehle kitni baar aaya?
-> - map me kya rakhna aur kab daalna? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,2,3,4,5], k = 3 likh; table bana: it, rem, partner, mp[partner], count, mp-after
+> 2. har it ka remainder nikaal
+> 3. jod 3 se kate to remainders ka jod kya hona chahiye? partner remainder nikaal; remainder 0 wale ka partner kya? apne formula se check kar
+> 4. map {remainder -> kitne aaye}: pehle partner ki ginti count me jod, phir apna remainder daal
+> 5. it = 5 pe ek saath kitne jode bane, kaun-kaun? likh
+> 6. apni table sheet ke DRY-RUN se milao. negative number aaya to remainder kya aata? dekh
 
 > [!IMPORTANT]
 > pairs (i<j): (A[i]+A[j])%k==0. brute O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n)
@@ -477,9 +504,13 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 - **kyun:** 1,2,3,4 sab maujood = chain 4; 100 aur 200 akele
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [100,4,200,1,3,2]: sab set me. number line pe gola lagao
-> - chain kahan se shuru hoti hai: kis number ke peeche wala gola nahi? sirf wahin se aage gino. dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [100,4,200,1,3,2] likh; sab set me daal
+> 2. number line bana, set wale number pe gola
+> 3. har number pe: uske peeche wala set me hai? hai to? nahi to ye kya hai?
+> 4. chain ki shuruat se aage gin jab tak agla set me
+> 5. ans me max
+> 6. set pe ghoomo ya nums pe: dohraye number ho to? dekh
 
 > [!WARNING]
 > **Galti:** `for (int num : nums)`  ->  **Sahi:** `for (int num : st)` (set pe)
@@ -536,9 +567,12 @@ int longestConsecutive(vector<int> &nums) {
 - **kyun:** n = 7, 2 aaya 4 baar > 7/2 = 3
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [2,1,1,2,2]: candidate aur count ka column. same aaya +1, alag aaya -1 (do alag ek doosre ko kaat dete)
-> - count 0 ho gaya to agla candidate kaun? ant me kaun bacha? (map me ginti se bhi milta, par extra jagah lagti) dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [2,1,1,2,2] likh; candidate aur count ka column. shuru kya?
+> 2. agla number candidate jaisa hai to count?
+> 3. alag hai to count?
+> 4. count 0 hua to: agla candidate kaun, count kitna?
+> 5. ant tak chala; kaun bacha? map se ginti karke milao, dekh
 
 > [!IMPORTANT]
 > map se: mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
@@ -580,9 +614,13 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 - **kyun:** n = 8, maujood 1,2,3,4,7,8; 5 aur 6 kahin nahi
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [3,1,3]: khaane 0 1 2. har value ka ghar kaunsa index? jo value dikhe uske ghar pe minus ka nishaan
-> - ant me kaun ghar bina nishaan, uski value kya? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [4,3,2,7,8,2,3,1] likh, neeche index. value 1..n ka ghar kaunsa index? nikaal
+> 2. table bana: i, nums[i], ghar ka index, ghar plus hai?, array
+> 3. i pe value ka ghar dhoondho (value pehle hi minus ho chuki ho to?)
+> 4. ghar plus hai to minus kar; minus hai to? har i ke baad array likh
+> 5. doosra chakkar: kaunse ghar plus bache? un gharon ki value nikaal
+> 6. apni table sheet ke DRY RUN se milao
 
 > [!WARNING]
 > **Galti:** `index = nums[i] - 1`  ->  **Sahi:** `index = abs(nums[i]) - 1`
@@ -665,9 +703,13 @@ kul alert = 1
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - logs = ["s1 500 error","s2 500 error","s1 500 error","s1 500 error"]: har line kis cheez pe kaatoge, kitne tukde?
-> - har server ka apna column, har line pe us server ki ginti. 3 pe alert, phir ginti ka kya? success pe? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. logs = ["s1 500 error","s2 200 success","s1 500 error","s3 500 error","s1 500 error"]: pehli line ko tod, kis pe? kitne tukde, kaunse dabbe me?
+> 2. har server ka apna column bana (s1, s2, s3)
+> 3. error to us server ki ginti +1; success to us server ki ginti ka kya?
+> 4. 3 pahuncha to alert gin. phir us ginti ka kya?
+> 5. beech me doosre server ki line aayi to s1 ki ginti tooti? dekh
+> 6. har line ke baad teeno column likh, sheet ki tasveer se milao. kul alert?
 
 > [!IMPORTANT]
 > pench: beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURU me NAAM-SE-CONFUSE E)
@@ -717,9 +759,12 @@ int countAlerts(vector<string> &logs) {
 - **kyun:** ravi 40 + 35 = 75, priya 55 + 30 = 85
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - lines = ["ravi,maths,40","priya,maths,55","ravi,sci,35"]: pehli line kis cheez pe katti? tukde teen dabbon me likho
-> - marks string hai, jodne se pehle kya karna? naam pe jodo. ant me naam alphabet kram me kaunse map se apne aap aate? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. lines = ["ravi,maths,40","priya,maths,55","ravi,sci,35"]: pehli line likh, kis cheez pe todoge? tukde teen dabbon me
+> 2. marks string hai: jodne se pehle kya karna?
+> 3. map me naam pe marks jod
+> 4. har line pe ye kar
+> 5. ant me naam kram: kaunsa map apne aap alphabet kram deta? dekh
 
 > [!WARNING]
 > **Galti:** `ss >> name`  ->  **Sahi:** `getline(ss, name, ',')`
@@ -768,10 +813,13 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - "22:30", "01:15": ghadi ko 0 se 1440 tak ki seedhi minute line banao, dono time minute me likho (HH aur MM se)
-> - ghatao: minus aaya to raat 12 paar. ek poora chakkar kitne minute, kya jodo?
-> - "09:00", "17:30" pe wahi jodne se kya hota, extra kaise hatao? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. "22:30" aur "01:15" likh; HH aur MM me tod (kis pe?)
+> 2. dono ko minute me badal
+> 3. end - start nikaal: minus aaya?
+> 4. ek din me kitne minute? jod ke dekh
+> 5. "09:00", "17:30" pe wahi kar: extra kitna juda? kaise hatao?
+> 6. ek hi formula dono pe chale? dekh
 
 > [!WARNING]
 > **Galti:** seedha `mins2 - mins1`  ->  **Sahi:** `mins2 - mins1 + 1440`

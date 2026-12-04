@@ -50,10 +50,13 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - buckets ka khamba banao, maan lo "a" aur "b" ek hi index pe. put a, put b: chain kheencho. remove("a") aur remove("b") dono alag chala ke dekho.
-> - hash bahut bada number deta, dabbe sirf cap: index kaise laoge? put me key chain me mil gayi to kya, na mili to kahan jodo aur count? dekh.
-> - head hatane pe kaun badalta, beech wala hatane pe kaun? prev kahan se shuru hota, aur head ke waqt prev kya hai? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. cap jitne buckets ka khamba bana (sab khaali). key ka index: hash bahut bada number, cap dabbon me kaise laoge?
+> 2. maan lo "a" aur "b" ek hi index pe. put("a",1): bucket khaali, node laga, count.
+> 3. put("b",2): bucket bhara, chain pe ungli chala: key mili? nahi, aakhri node pe aake jod, count.
+> 4. put("a",5): chain pe chala, key mili: value badla. ab aage chalna hai? count?
+> 5. get("b"): chain pe chala, mili to value, na mili to?
+> 6. remove("a") aur remove("b") alag-alag: prev aur curr ki ungli, prev shuru me kahan? head hata to bucket ka head kaun, beech wala to kaun jude? har kadam pe prev, curr kaise khiskein? sheet ke VISUAL aur "REMOVE head vs beech" picture se milao. dekh.
 
 > [!WARNING]
 > **Galti:** put me key MILI, value update ki par return nahi  ->  **Sahi:** update + TURANT `return`
@@ -159,9 +162,12 @@ public:
 - **kyun:** doosra "apple" pehle se tha, kuch nahi juda -> 2 key · remove ke baad apple gayab
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - add("apple") add("banana") add("apple"): buckets ka khamba banao, maan lo do key ek index pe giri, chain kheencho.
-> - add pe key chain me mil gayi to? na mili to kahan jodo, size kab badhe? remove me head hata to kaun badla, beech wala hata to kaun, prev kahan se shuru? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. buckets ka khamba bana. add("apple"): index nikaal, bucket khaali to node, sz.
+> 2. maan lo add("banana") usi index pe: chain pe chala, mili? nahi to aakhir me jod, sz.
+> 3. add("apple") dobara: chain pe mili, ab kya?
+> 4. contains: chain chala, true / false.
+> 5. remove: prev, curr ki ungli; prev kahan se? head vs beech, kaise jodo, ungli kaise khiskao? dekh.
 
 > [!WARNING]
 > **Galti:** remove me advance `prev = prev->next`  ->  **Sahi:** `prev = curr; curr = curr->next`
@@ -270,10 +276,13 @@ VISUAL:                     Node = | key | val | prev | next |
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - cap = 2: [HEAD] <-> [TAIL] kheencho, map ka dabba alag (key -> node). put(1,100) put(2,200): naya HEAD ke paas. jo bhi get / put ho, wo HEAD ke paas aata.
-> - put(3,300) pe bhara hai: kaunsa node jaaye? link aur map dono se kya hatega, aur ye check naya daalne se pehle ya baad? dekh.
-> - map kis kaam ka (node KAHAN hai) aur list kis kaam ki (kaun purana)? get aur put dono me node ke saath kaunse do kaam? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. cap = 2. map ka dabba (key -> node) aur list [HEAD] <-> [TAIL] bana (dono nakli). taaza kis taraf rakhoge, purana kis taraf?
+> 2. put(1,100): map me hai? kaise poochhoge bina nayi entry banaye? nahi, aur full bhi nahi: node bana, HEAD ke paas jod. links kis kram me badloge ki HEAD ke aage wala haath se na chhoote?
+> 3. put(2,200): yahi. list likh.
+> 4. get(1): map me mila: node purani jagah se nikaal, HEAD ke paas laga, value lautao.
+> 5. put(3,300): map me nahi, full: kaun jaayega? list se nikaal, map se kis cheez se hatao, key ya val? ye naya jodne se pehle ya baad? phir naya jod.
+> 6. get(2): kya aaya? put(1,10) jaisa update ho to node ke saath kaunse do kaam? apni list sheet ke VISUAL se milao. dekh.
 
 > [!WARNING]
 > **Galti:** key check ke liye `mp[key]`  ->  **Sahi:** `mp.count(key)` / `mp.find(key)`

@@ -25,10 +25,13 @@
 - **kyun:** non-zero 1,3,12 usi kram me aage aa gaye, dono 0 peeche
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [0,1,0,3]: chaar khaane banao, neeche do ungli slow aur fast, dono khaana 0 pe
-> - fast har khaana dekhe; non-zero mile to use slow wale khaane se adla-badli (swap) karo. har kadam ke baad array dobara likho
-> - dekh slow hamesha kis cheez pe khada milta hai, aur ant me 0 kahan pahunche?
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [0,1,0,3] likh, har khaane ke neeche index likh
+> 2. do ungli bana: slow (agla non-zero kahan rakhna) aur fast (scan karne wali). dono shuru me kis khaane pe? likh
+> 3. fast ko ek-ek khaana chala, har khaane pe dekh: 0 hai ya nahi?
+> 4. non-zero mila to nums[slow] aur nums[fast] ki adla-badli kar, naya array likh. slow kab hile, swap se pehle ya baad? dono kram copy pe chala
+> 5. 0 wale khaane pe bhi fast aage gaya? har kadam fast ka khaana likh
+> 6. ant ka array likh: 0 kahan pahunche, baaki ka kram wahi raha? dekh
 
 > [!WARNING]
 > **Galti:** `fast++` `if` ke andar  ->  **Sahi:** `fast++` `if` ke bahar, har baar
@@ -66,10 +69,13 @@ void moveZeroes(vector<int> &nums) {
 - **kyun:** alag numbers sirf 0,1,2,3,4 = 5. sorted hai to dohra hamesha bagal me hota
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,1,2,3]: khaane banao, slow ki ungli khaana 0 pe (pehla khud unique), fast aage scan
-> - naya number tab hai jab nums[fast] kisse alag ho? naya mile to use kis khaane me likhoge, slow ke hisaab se?
-> - ant me unique kitne, aur slow kis index pe khada: dono me kya rishta? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,1,2,3] likh, neeche index
+> 2. slow = aakhri unique ka index. pehla number khud unique hai, to slow kahan se shuru? fast kahan se? likh
+> 3. fast chala: har khaane pe nums[fast] ko kis khaane ke number se milaoge? dono likh
+> 4. naya number mila: kis khaane me likhoge? slow abhi ek unique pe khada hai, pehle slow hilaoge ya pehle likhoge? dono kram chala
+> 5. fast ko ant tak chala, har kadam array likh
+> 6. ant me unique kitne gin, slow kis index pe hai likh. dono me kya rishta, kya lautana? dekh
 
 > [!WARNING]
 > **Galti:** pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala kram)  ->  **Sahi:** pehle `slow++`, phir `nums[slow] = nums[fast]`
@@ -108,10 +114,13 @@ int removeDuplicates(vector<int> &nums) {
 - **kyun:** teen 2 hate, baaki 5 bache
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [3,2,2,3], val = 3: khaane banao, slow ki ungli khaana 0 = agli khaali jagah jahan rakhne wala number jaayega
-> - fast scan; val nahi hai to slow wale khaane me likho. ant me kitne bache aur slow kahan khada?
-> - remove dup se milao: wahan slow kis cheez pe khada tha, yahan kis pe? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [3,2,2,3], val = 3 likh, neeche index, val wale khaanon pe gola
+> 2. slow = agli khaali jagah jahan rakhne wala number jaayega. shuru me kahan? fast kahan? likh
+> 3. fast chala: val nahi hai to slow wale khaane me likh. likhna pehle ya slow hilana pehle? remove dup se milao: wahan slow kis pe khada tha, yahan kis pe?
+> 4. val mila to kaunsi ungli hili? likh
+> 5. har kadam array likh, ant tak chala
+> 6. ant me shuru ke kitne khaanon me val nahi? slow ki value se milao, kya lautana? dekh
 
 > [!WARNING]
 > **Galti:** pehle `slow++`, phir `nums[slow] = nums[fast]`  ->  **Sahi:** pehle write, phir `slow++`
@@ -151,9 +160,12 @@ int removeElement(vector<int> &nums, int val) {
 - **kyun:** abca: pehla 'a' = aakhri 'a', par 'b' != 'c'
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - s = "abca": akshar likho, neeche index. left pehle akshar pe, right aakhri pe: aakhri ka index size se kaise banta?
-> - har jodi compare karo, phir dono ek kadam andar. mismatch pe kya bolna, aur kab rukna? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. s = "abca" likh, neeche index, size gin ke likh
+> 2. left kahan se shuru? right aakhri akshar pe: uska index size se nikaal
+> 3. left aur right ke akshar milao; same to dono ek kadam andar, naye khaane likh
+> 4. mismatch mila to kya lautana? likh
+> 5. "aba" pe bhi chala: left aur right ek hi khaane pe aa gaye to? kab rukna? dekh
 
 > [!WARNING]
 > **Galti:** `right = s.size()`  ->  **Sahi:** `right = s.size() - 1`
@@ -187,10 +199,13 @@ bool isPalindrome(string s) {               // sirf lowercase letters wala aasan
 - **kyun:** filter + lower = "amanaplanacanalpanama" (palindrome) · "raceacar" (nahi)
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - s = "a, A": char likho, index 0..3, left/right dono chhor pe
-> - har kadam teen sawaal: dono same hain (bada-chhota ek jaisa)? left wala letter/digit hai? right wala?
-> - kaun skip ho, kaun andar aaye, aur false kab bolna? copy pe dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. s = "a, A" likh, har char ek khaane me, index nikaal
+> 2. left aur right chhor pe rakh
+> 3. pehla sawaal: dono char same hain (bade-chhote ko ek jaisa bana ke)? haan to dono andar
+> 4. nahi to: left letter/digit nahi hai? to kaun hile. right letter/digit nahi? to kaun hile
+> 5. dono letter/digit hain aur phir bhi alag: tab kya lautana?
+> 6. ant tak chala, har kadam kaunsa sawaal chala likh, jawab dekh
 
 > [!WARNING]
 > **Galti:** mismatch pe turant `return false`  ->  **Sahi:** false sirf aakhri `else` me (dono alnum aur alag)
@@ -234,10 +249,13 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
 - **kyun:** abca se 'c' hatao -> "aba". abc se koi bhi ek hatao, palindrome nahi banta
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - s = "abca": index likho, chhor se compare. pehla mismatch kahan aaya?
-> - ek akshar hata sakte ho: yahan kaun-kaunsa hatane ke raaste hain? har raaste ka bacha hissa (left aur right ke beech) alag likho
-> - dekh kitne raaste check karne padte aur har ek ke left / right kya bante
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. s = "abca" likh, neeche index
+> 2. left/right chhor pe; same hain to dono andar, jab tak same
+> 3. pehla mismatch: left kitna, right kitna likh
+> 4. ek akshar hata sakte: kaunse do raaste banenge? har raaste ka bacha hissa (naya left, naya right) likh
+> 5. dono hisson pe simple palindrome wala check chala
+> 6. koi ek bhi bana to jawab kya? "abc" pe bhi chala, dekh
 
 **CODE**
 ```cpp
@@ -276,10 +294,13 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 - **kyun:** vowels e, o -> ulte o, e. h l l jahan the wahin
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - s = "hEllo": index likho, vowels pe gola. left/right chhor se
-> - dono gola wale hon to? koi ek gola nahi to kaunsi ungli hile?
-> - kab tak chalana: left aur right ek hi khaane pe aa jaayein to swap karne ko kuch bacha? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. s = "hEllo" likh, neeche index, har vowel pe gola (bade bhi)
+> 2. left aur right chhor pe rakh
+> 3. dono gola wale: swap kar, dono andar, nayi string likh
+> 4. left pe gola nahi to kaun hile? right pe nahi to kaun?
+> 5. loop kab tak: left aur right ek hi khaane pe aa gaye to kuch karne ko bacha? dekh
+> 6. ant ki string likh
 
 > [!WARNING]
 > **Galti:** `while (left <= right)`  ->  **Sahi:** `while (left < right)`
@@ -347,9 +368,13 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - height = [1,3,3]: teen khade dande banao. 0 aur 2 ke beech paani bharo: kis dande tak rukta, chaudai kitni? area likho
-> - ab ek dandaa chhodna hai: kaunsa chhodne se aage area badhne ka chance hai? dono chhod ke alag-alag chalao, dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. height = [1,8,6,2,5,4,8,3,7]: unchai ke hisaab se dande bana, neeche index (sheet wali tasveer khud bana)
+> 2. low aur high kahan se shuru? likh
+> 3. inke beech paani bhar: kis dande tak rukta, chaudai index se kaise? area nikaal, max_area me likh
+> 4. ek dandaa chhodna hai: kaunsa chhodne se aage area badhne ka chance hai, chhota ya bada? soch ke hila, naya area nikaal
+> 5. dono dande barabar ho to kaun hile? code ka else dekh
+> 6. low aur high milne tak chala, har kadam area likh. sabse bada kitna, kin do dandon se? sheet ki tasveer se milao
 
 > [!WARNING]
 > **Galti:** badi height wala pointer andar  ->  **Sahi:** chhoti height wala andar
@@ -387,10 +412,13 @@ int maxArea(vector<int> &height) {
 - **kyun:** 2 + 7 = 9, wo 1st aur 2nd number hain
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,3,4,6], target = 9: upar 0-based, neeche 1-based index likho. left/right chhor pe
-> - jod chhota to kaunsi ungli hilane se jod badhega, bada to kaunsi? jodi mile to sawaal kaunsa index maangta?
-> - array sorted na hota (jaise [4,1,6,3]) to ye ungli wala faisla chalta? tab kya chahiye? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,3,4,6], target = 9 likh, upar 0-based index, neeche 1-based
+> 2. left aur right kahan se? likh
+> 3. dono ka jod nikaal, target se milao
+> 4. jod chhota to kaunsi ungli hilane se jod badhega? bada to kaunsi? hila ke naya jod nikaal
+> 5. mila to kaunsa index likhoge? sawaal kaunsa maangta, upar wala ya neeche wala?
+> 6. array [4,1,6,3] hota to chauthe kadam ka faisla sahi rehta? tab kya chahiye? dekh
 
 > [!WARNING]
 > **Galti:** `return {left, right}`  ->  **Sahi:** `return {left + 1, right + 1}`
@@ -429,10 +457,13 @@ vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hash
 - **kyun:** 5 = 1\*1 + 2\*2. 3 kisi bhi do square ka jod nahi
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - c = 5: line pe 0 1 2 likho (sqrt(5) tak). low 0 pe, high 2 pe
-> - low*low + high*high bada to kaunsi ungli hilao, chhota to?
-> - low aur high ek hi number pe aa jaayein to bhi check karna chahiye kya? c = 2 bhi chalao, dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. c = 5: high kahan tak ja sakta? c ka sqrt nikaal, line pe 0 se wahan tak number likh
+> 2. low aur high kahan? likh
+> 3. low*low + high*high nikaal, c se milao
+> 4. chhota to kaun hile, bada to kaun? hila ke dobara nikaal
+> 5. c = 2 pe bhi chala: low aur high ek hi number pe aa gaye, tab bhi check karna? dekh
+> 6. high bada ho to high*high int me fit hoga? kab cast karna? dekh
 
 > [!WARNING]
 > **Galti:** `low < high`  ->  **Sahi:** `low <= high`
@@ -474,10 +505,13 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 - **kyun:** -4 ka square 16 hai, isliye sabse bade square dono SIRE pe hote, beech me nahi
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [-4,-1,0,3]: har ke neeche square likho. sabse bada kahan hai, chhor pe ya beech me?
-> - neeche ans ke 4 khaali khaane: sabse bada kis khaane me jaayega? to pehla k kya hoga?
-> - left/right me jo bada, wo k pe, phir k peeche. dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [-4,-1,0,3] likh, neeche har ka square nikaal
+> 2. sabse bada square kahan hai, chhor pe ya beech me? dekh
+> 3. ans ke 4 khaali dabbe bana. sabse bada kis dabbe me jaayega? k kahan se shuru, likh
+> 4. left/right chhor pe: dono ke square milao, bada wala ans[k] me, k peeche, wo ungli andar
+> 5. har kadam ans dobara likh
+> 6. left == right pe bhi ek number bacha? chalaana hai? ans[0] me kya aaya, dekh
 
 > [!WARNING]
 > **Galti:** `left < right`  ->  **Sahi:** `left <= right`
@@ -525,10 +559,13 @@ nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums1 = [2,3,_], m = 2, nums2 = [1], n = 1: index 0 1 2 likho. khaali jagah aage hai ya peeche? to bharna kahan se shuru?
-> - i, j dono ke aakhri asli number pe, k aakhri khaane pe; har baar bada wala k pe
-> - ek taraf khatam ho jaaye to kiske bache number copy karne padte, kiske nahi? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums1 = [1,2,3,_,_,_] (m = 3), nums2 = [2,5,6] (n = 3) likh, nums1 ke neeche index
+> 2. khaali jagah aage hai ya peeche? to bharna kahan se shuru?
+> 3. i, j, k kahan se? i aur j aakhri asli number pe, k aakhri khaane pe: m aur n se nikaal ke likh
+> 4. nums1[i] aur nums2[j] milao: bada wala nums1[k] me, wo ungli aur k peeche; har kadam array likh
+> 5. kab rukna: i ya j me se koi -1 pe pahuncha to? bache hue kis array ke copy karne padte, kiske pehle se jagah pe?
+> 6. jis kram me rakhte gaye wo likh, sheet ki tasveer ("peeche se rakhte gaye") se milao
 
 > [!WARNING]
 > **Galti:** `k = m*n - 1`  ->  **Sahi:** `k = m + n - 1`
@@ -587,10 +624,13 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 - **e.g.** `[2,0,2,1,1,0] -> [0,0,1,1,2,2]`
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,2,0]: khaane banao, teen ungli: low (iske peeche sab 0), mid (abhi dekh rahe), high (iske aage sab 2)
-> - mid jo dekhe: 0 -> low ki taraf, 2 -> high ki taraf, 1 -> chhodo. har swap ke baad likho mid pe naya kaun aaya: dekha hua ya anjaan?
-> - dekh mid kab aage badhe aur loop kab ruke
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,2,0] likh, neeche index
+> 2. teen ungli: low aur mid kahan se? high kahan se? likh
+> 3. mid pe dekh: 1 to kya? 0 to low se swap, phir kaun-kaun hile? 2 to high se swap, phir kaun hile?
+> 4. har swap ke baad mid pe naya kaun aaya likh: wo dekha hua hai ya anjaan? mid hile ya nahi?
+> 5. loop kab tak: mid aur high ek khaane pe hon to wo khaana dekha gaya? dekh
+> 6. ant ka array likh
 
 > [!WARNING]
 > **Galti:** `while (mid < high)`  ->  **Sahi:** `while (mid <= high)`
@@ -635,10 +675,13 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 - **e.g.** `[3,1,2,4] -> [2,4,3,1] (ya [4,2,1,3], koi bhi jisme even pehle)`
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [3,1,2,4]: even pe gola. left/right chhor se, har jodi pe do sawaal: left galat jagah hai (odd)? right galat jagah hai (even)?
-> - sort colors me 3 category thi, teen ungli. yahan kitni category, kitni ungli kaafi?
-> - swap kab sach me faayda deta, aur kab sirf ek ungli hile? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [3,1,2,4] likh, even pe gola
+> 2. left aur right chhor pe
+> 3. har jodi pe do sawaal: left odd hai (galat jagah)? right even hai (galat jagah)? dono galat to swap, dono andar
+> 4. left even hai to kaun hile? warna kaun?
+> 5. left even aur right odd ho to swap karke dekh: kya hua?
+> 6. sort colors (3 category, 3 ungli) se milao: yahan kitni category, kitni ungli kaafi? dekh
 
 > [!WARNING]
 > **Galti:** left even + right odd pe bhi swap  ->  **Sahi:** swap sirf jab left odd aur right even
@@ -680,9 +723,13 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 - **kyun:** -1 do baar hai, par [-1,0,1] sirf ek baar likhna hai
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [-2,0,0,2,2] (sorted): ek number fix karo (-2). baaki me 2 number chahiye jinka jod kitna? ye kaunsa purana sawaal ban gaya?
-> - saare triplet likho jo mile; kaunse dohraye? dekh dohrav kin-kin jagah se aata (fixed, low, high)
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [-2,0,0,2,2] likh. sorted hai? na hota to pehle kya karte?
+> 2. i = 0 fix: baaki do ka jod kitna chahiye, nikaal. ye kaunsa purana sawaal bana?
+> 3. low aur high kahan se? likh. jod milao, chhota/bada pe hilao
+> 4. mila to triplet likh. ab low aur high ke aage same number hain? skip kar, dono kahan rukte likh
+> 5. skip ke baad low/high pe kaunsa number khada? wahi jodi phir milegi? dekh
+> 6. agla i: pichhle i jaisa number ho to? i = 0 pe pichhla khaana hai bhi? dekh
 
 > [!WARNING]
 > **Galti:** match pe sirf skip loop, uske baad `low++` / `high--` nahi  ->  **Sahi:** skip ke baad bhi `low++`, `high--`
@@ -741,10 +788,13 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 - **kyun:** a..b..c t me usi kram me mil gaye. 'x' t me hai hi nahi
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - s = "ace", t = "abcde": upar s, neeche t, i aur j ki ungli
-> - mila to kaun hile? nahi mila to: s ka akshar abhi mila hai kya, to i hile ya sirf j?
-> - kab rukna, aur ant me kaise pata chale ki s poora mila? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. s = "ace" upar, t = "abcde" neeche likh, i aur j shuru pe
+> 2. s[i] aur t[j] milao
+> 3. mila to kaun-kaun hile?
+> 4. nahi mila to: s ka akshar abhi mila nahi, to i hile ya sirf j?
+> 5. kab rukna: koi ek string khatam ho to?
+> 6. ant me i kahan khada, usse kaise pata s poora mila? dekh
 
 > [!WARNING]
 > **Galti:** mismatch pe `i++` bhi  ->  **Sahi:** sirf `j++`, `i` wahin
@@ -787,10 +837,13 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 **SAAR**
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - height = [3,0,2]: teen khambe banao, beech wale pe paani bharo. kis deewar ke upar se bah jaata? beech pe paani kitna, left ke max aur right ke max se kaise? (har khambe ke liye dono max ki alag line bana ke bhi nikal sakte)
-> - ab left/right ungli: jis taraf deewar chhoti, us taraf ke khambe ka paani abhi pakka tay ho sakta? doosri taraf kya khada hai?
-> - dekh har kadam faisla kis cheez ko dekh ke, aur paani kis max se
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. height = [4,2,0,3,2,5]: khambe bana, neeche index, har khambe pe paani bhar (sheet wali tasveer khud bana)
+> 2. har khambe ka paani nikaal: left me sabse unchi aur right me sabse unchi deewar likh, paani kis tak ruka, apni unchai ghata
+> 3. ab bina dono max alag nikaale: left, right ungli, leftMax, rightMax, ans kahan se shuru? likh
+> 4. har kadam height[left] aur height[right] milao: jis taraf deewar chhoti, us taraf ka paani abhi pakka tay? doosri taraf kya khada? dekh
+> 5. us taraf: max current se bada to paani jodo, warna max badlo; ungli andar. table bana: left, right, kya hua, leftMax, ans
+> 6. kab ruke, ungli kis khambe pe mili? apni table sheet ke DRY RUN se milao
 
 > [!IMPORTANT]
 > **kyun SAFE:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakka khadi,
@@ -898,9 +951,13 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - s = "aaa": har akshar ke neeche center rakho, aur har do akshar ke beech bhi. har center se dono taraf phailo jab tak same
-> - har phailav pe ek palindrome gino. kul kitne aaye, aur kitne tarah ke center lage? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. s = "abcba" likh, neeche index
+> 2. har akshar pe center ka nishaan laga, aur har do akshar ke beech bhi
+> 3. c wale center se dono taraf ek-ek kadam phailo: dono akshar same? same to ek palindrome gin, aur phailo. sheet ki "abcba" tasveer jaisi teen line bana
+> 4. kab rukna: string ke bahar gaye ya akshar alag
+> 5. baaki saare center bhi chala, har center ki ginti likh, sab jod
+> 6. count ka ek hi dabba sab centers me badhna chahiye? kitne tarah ke center lage? dekh
 
 > [!IMPORTANT]
 > **★ ARPAN-LINE (jisse ye derive hua):** "beech wala khada ho ke dono taraf poochta --

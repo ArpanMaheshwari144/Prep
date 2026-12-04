@@ -31,9 +31,11 @@
 - **kyun:** 0 cell (1,1) pe -> row 1 aur col 1 poore 0, baaki same
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - matrix = [[1,0],[1,1]]: grid banao, row ke aage aur col ke upar khaali dabba (zeroRow / zeroCol). pehle sirf dekho kahan 0 hai, tick lagao, grid me kuch mat badlo.
-> - ab har cell pe: row pe tick ya col pe tick, dono chahiye ya ek kaafi? jawab grid likh ke dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. matrix = [[1,0],[1,1]] ka grid bana. row ke aage zeroRow, col ke upar zeroCol ke khaali dabbe.
+> 2. pass-1: har cell dekh, 0 mila to us row aur col pe tick. grid me abhi kuch mat badal: badal dete to kya hota?
+> 3. pass-2: har cell pe zeroRow aur zeroCol dekh. 0 karne ke liye dono tick chahiye ya ek kaafi?
+> 4. naya grid likh, e.g. se milao. dekh.
 
 > [!WARNING]
 > **Galti:** ek hi pass me mark bhi aur 0 bhi  ->  **Sahi:** pass-1 sirf mark, pass-2 me 0
@@ -105,10 +107,14 @@ PATTERN — har chakkar ke 4 kadam:
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - matrix = [[1,2,3]]: patti banao, top, bottom, left, right ki ungli rakho. chaar kadam chalo: upar ki row, right col, neeche ki row ulti, left col upar.
-> - har kadam ke baad ungli andar khiskao. top row padhne ke baad top aur bottom me kya rishta bana, neeche wali row bachi hai? dekh.
-> - poora chakkar kab tak chale: top / bottom aur left / right me kya rishta bacha rahe? [[1],[2],[3]] pe bhi chala ke dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. matrix = [[1,2,3],[4,5,6],[7,8,9]] ka grid bana. top, bottom, left, right ki ungli rakh: kaunse index pe?
+> 2. top row left se right padh, ans me likh, phir top khiska.
+> 3. right col top se bottom, phir right khiska.
+> 4. bottom row ulti: pehle top aur bottom ki ungli dekh, row bachi? padh, bottom khiska.
+> 5. left col neeche se upar: pehle left aur right dekh, col bachi? padh, left khiska.
+> 6. chakkar dobara kab chale? ans sheet ki tasveer (1 2 3 6 9 8 7 4 5) se milao.
+> 7. ab [[1,2,3]] aur [[1],[2],[3]] pe yahi chala, sheet ke "misaal: ek row · ek col" se milao: kis kadam pe dobara chhapne se bacha? dekh.
 
 > [!WARNING]
 > **Galti:** 3rd / 4th loop bina guard  ->  **Sahi:** bottom row se pehle `if (top <= bottom)`, left col se pehle `if (left <= right)`
@@ -155,9 +161,12 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 - **kyun:** pehli row 1,2,3 ban gayi pehla col; 2x3 se 3x2
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - matrix = [[1,2,3],[4,5,6]]: 2 x 3 grid banao. pehli row ko pehla col bana ke naya grid likho. naye me kitni row, kitne col?
-> - naye ke (i,j) pe purane ka kaunsa cell aaya, do cell pe tick karke milao. bahar ka loop kis ginti pe chalega? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. matrix = [[1,2,3],[4,5,6]] ka grid bana, row aur col gin.
+> 2. naya ans grid bana: pehli row naya pehla col banegi, to naye me kitni row, kitne col?
+> 3. bahar ka i kis ginti tak, andar ka j kis tak? likh.
+> 4. ans[i][j] me purane grid ka kaunsa cell jaata? do cell bhar ke dekh.
+> 5. poora bhar, e.g. jaisa aaya? dekh.
 
 > [!WARNING]
 > **Galti:** `ans` ka size `row x col`  ->  **Sahi:** `ans(col, vector<int>(row, -1))`, outer `i < col`, inner `j < row`
@@ -197,9 +206,12 @@ jis server ki row aur col dono me koi doosra nahi, sirf wahi ginti se bahar (yah
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - grid = [[1,1,0],[0,0,1]]: grid banao, har row ke aage aur har col ke upar server gino.
-> - har server pe khade ho: uski row ya col me koi aur hai? ginti me wo khud bhi gina hai, to ginti kitni ho tab saathi? ginti aur check ek saath karoge ya pehle poori ginti? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. grid = [[1,0],[1,1]] bana. har row ke aage rowCount, har col ke upar colCount: shuru me kya?
+> 2. pass-1: har server pe uski row aur col ki ginti badha. poori ginti pehle kyun, beech me check karte to?
+> 3. pass-2: (0,0) pe khade ho, row ki ginti aur col ki ginti dekh. ginti me wo khud bhi hai, to saathi kab pakka? row ya col, dono chahiye?
+> 4. (1,0), (1,1) pe yahi kar, count gin.
+> 5. sheet ke DRY-RUN [[1,0],[1,1]] se milao. dekh.
 
 > [!IMPORTANT]
 > [[1,0],[1,1]] -> 3  ·  [[1,0],[0,1]] -> 0

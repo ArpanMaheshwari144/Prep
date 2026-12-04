@@ -139,9 +139,13 @@ ans = 2 (ek hi bacha)
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - stones = [2,7,4,1,8,1]: patthar banao. har baar kaunse do takraate? har takkar ke baad farak wapas aata, to set badalta rehta: baar-baar "sabse bhaari" nikaalne ke liye kaunsa dabba?
-> - ek takkar ko kitne patthar chahiye, loop kab tak chale? barabar the to kya wapas daaloge? ant me 1 bacha ya 0 bache, dono me kya lautaoge? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input lo: stones = [3,7,2]. copy pe likho, sheet ka dry run dhak do.
+> 2. ek khaali dabba banao, ek-ek patthar daalo, har baar sabse bhaari upar. har daalne ke baad dabba bana ke likho.
+> 3. upar se do patthar uthao (x pehla, y doosra), unka farak nikaal ke likho.
+> 4. farak 0 hai ya nahi dekho: 0 nahi to dabbe me wapas. 0 ho to kya karoge?
+> 5. ek takkar ke liye kitne patthar chahiye? dabbe me utne hain tab tak dohrao.
+> 6. ant me dabba dekho: kuch bacha ya khaali? khaali hota to top() kya padhta, pehle kya poochhoge? [2,2] pe bhi chalao. sheet ke dry run se milao.
 
 > [!WARNING]
 > **Galti:** seedha `pq.top()`  ->  **Sahi:** `pq.empty() ? 0 : pq.top()` (empty PEHLE)
@@ -195,10 +199,13 @@ top = 5 = ans
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [3,1,2], k = 2: ek dabba banao jo sirf k cheezein rakhe; bhar jaaye to upar wala bahar.
-> - dabbe me upar sabse bada rakho to kaun bahar jaata, sabse chhota rakho to kaun? kis tarah bache = 2 sabse bade?
-> - ant me upar kaun hai, aur 2nd largest kaun tha? dono milao, dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: nums = [3,2,1,5,6,4], k = 2. ek dabba banao, upar kaun rahe abhi socho mat, pehle sawaal: bhara to kaun bahar jaana chahiye taaki bade bachein?
+> 2. us hisaab se dabba ka upar wala tay karo: sabse chhota ya sabse bada?
+> 3. 3 daalo, size likho. har agle number pe: pehle daalo, phir size k se bada? to upar wala nikaal ke kaat do. har kadam ka dabba likho.
+> 4. 6 tak chalao. kaun-kaun nikla, likho.
+> 5. ant me dabbe me kaun bache, upar kaun? nums ko bade se chhote likh ke 2nd se milao.
+> 6. sheet ke dry run se dabbe milao. dekh.
 
 **CODE**
 ```cpp
@@ -240,9 +247,12 @@ ans = [[-2,2]]
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - points = [[1,3],[-2,2]], k = 1: dono ki doori likho. dabbe me sirf k rakhne hain, bhara to bahar kisko jaana chahiye: paas wale ko ya door wale ko?
-> - to dabbe ke upar kaun rehna chahiye: sabse door ya sabse paas? KTH LARGEST wale dabbe se ulta nikla ya seedha? pair me doori aur point dono rakhe, ant me jawab ke liye pair ka kaunsa hissa nikaaloge? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: points = [[1,3],[-2,2]], k = 1. har point ke aage x*x + y*y nikaal ke likho (sqrt chahiye?).
+> 2. dabba k tak rakhega. bhara to bahar kise jaana chahiye, paas ko ya door ko? to upar kaun rahe? KTH LARGEST se ulta ya seedha?
+> 3. pehla point pair bana ke daalo. pair me pehle kya likha, doori ya point? compare kis pe hota?
+> 4. doosra daalo, size dekh ke zaroorat ho to upar wala nikaalo. kaun nikla?
+> 5. bache pair se jawab ke liye kaunsa hissa nikaaloge? sheet ke dry run se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `{point, dist}`  ->  **Sahi:** `{dist, point}` (dist PEHLE)
@@ -302,9 +312,12 @@ ans = 2 1 (kram kuch bhi chalega)
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,1,1,2,2,3], k = 2: pehle map likho kaun kitni baar. dabbe me sirf k rakhne hain, bhara to bahar kise jaana chahiye: zyada baar wala ya kam baar wala?
-> - to dabba kis cheez pe chhota-upar rakhe? KTH LARGEST wala dabba yaad karo, yahan kya badla? ant me bache pair se number kaunse hisse me hai? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: nums = [1,1,1,2,2,3], k = 2. map banao: har number ke aage kitni baar aaya.
+> 2. dabba k tak rakhega. bhara to bahar kise jaana, zyada baar wala ya kam baar wala? to upar kaun rahe?
+> 3. map ka har jodaa pair bana ke daalo. pair me pehle kya rakha, kyun? compare kis pe hoga?
+> 4. har daalne ke baad size dekho, k se bada ho to upar wala nikaalo. har kadam ka dabba likho.
+> 5. bache pair me se number kaunse hisse me hai, nikaal ke jawab likho. sheet ke dry run se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `{num, freq}`  ->  **Sahi:** `{freq, num}`
@@ -380,9 +393,13 @@ ans = 1 1 2 3 4 4 5 6
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - L1 = 1->4, L2 = 2->3: dono line banao. sabse chhota hamesha kisi line ke AAGE wale me hi hoga? to dabbe me har line ka kitna daalna kaafi?
-> - ek node nikla, tail se joda. ab us line ka kaun dabbe me aana chahiye? naya list jodne ke liye shuru me ek nakli node kyun, aur ant me kya lautao? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: L1 = 1->4->5, L2 = 1->3->4, L3 = 2->6 likho.
+> 2. ek dabba banao, har list ka sirf pehla node daalo. koi list khaali hoti to uska pehla kya, daalte? upar chhota val chahiye, comparator me a aur b ka kya likhoge (b ko dekho)?
+> 3. ek nakli node (dummy) banao, tail usi pe.
+> 4. dabbe se upar wala nikaalo, tail ke aage jodo, tail aage khiskao.
+> 5. jo nikla uska next dekho: hai to dabbe me daalo, NULL ho to? har kadam ka dabba likho.
+> 6. dabba khaali hone tak dohrao, nayi list likho. lautaoge dummy ya kuch aur? sheet ke dabbon se milao.
 
 > [!WARNING]
 > **Galti:** NULL push  ->  **Sahi:** heads pe `if (l)`, aur `curr->next` tabhi push jab non-null
@@ -457,9 +474,13 @@ ans = 2 3 5 6 8 9 10
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - arr = [6,5,3,2,8,10,9], k = 3: index aur sorted dono kataar likho. index 0 ka sahi number (2) arr me kis index pe baitha hai?
-> - matlab index 0 ka jawab arr ke pehle kitne khaano ke andar pakka mil jaata? dabba kitna bhare tab sabse chhota nikaalna safe? ant me dabbe me bache unka kya? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: arr = [6,5,3,2,8,10,9], k = 3. upar index, neeche sorted kataar likho.
+> 2. har number apni sahi jagah se kitne khaane door hai, gin ke likho. sabse zyada kitna?
+> 3. index 0 ka sahi number arr me kis index pe baitha? to index 0 ka jawab arr ke pehle kitne khaano me pakka mil jaata?
+> 4. min dabba banao. har number: pehle daalo, phir size dekho. size kitna hote hi upar wala nikaal ke ans me daalna safe?
+> 5. arr khatam, dabbe me bache unhe chhote se nikaal ke ans me.
+> 6. har kadam ka dabba sheet ke dry run se milao. dekh.
 
 > [!IMPORTANT]
 > har element sahi jagah se max k door. index-0 ka MIN max index k tak -> "pehle k+1 me MIN kaun?"
@@ -536,9 +557,13 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - add 5, 15, 1, 3: do dabbe banao: chhote numbers ki team aur bade numbers ki team. median ke liye chhoti team ka kaunsa number upar chahiye, badi team ka kaunsa? to kaun max-heap, kaun min-heap? naya num kis team me jaaye, kis top se compare karke?
-> - har add ke baad dono ki ginti likho. farak kitna chal sakta, extra kis team me rakhoge? size barabar ho to median kya, na ho to kya? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: add 5, 15, 1, 3. do dabbe banao: chhote numbers ki team aur bade numbers ki team. median ke liye har team ka kaunsa number upar chahiye? to kaun max-heap, kaun min-heap?
+> 2. 5 aaya: chhoti team khaali hai, top() padh sakte? pehla number kahan daaloge?
+> 3. 15 aaya: chhoti team ke top se compare karo. chhota ya barabar to kis team, bada to kis team? daal ke dono ki ginti likho.
+> 4. ginti dekho: badi team zyada ho gayi to? chhoti team 2 se aage ho gayi to? kaunsa top kahan gaya likho.
+> 5. 1 aur 3 ke liye yahi dohrao: pehle team, phir ginti. kis add pe kaunsa balance chala?
+> 6. har add ke baad median likho: ginti barabar to kin do se? warna kis se? sheet ke dry run (5, 10, 5, 4) se milao.
 
 > [!IMPORTANT]
 > **★ 2 balance-if KYUN (dono zaroori):** placement num ko DONO heap me daal sakti (chhota->maxH, bada->minH).
@@ -648,9 +673,13 @@ ans: "aab" -> "aba" · "aaab" -> ""
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - s = "aaabbb": dabbe me {count, char}, sabse zyada upar. ek round me upar ke DO alag nikaalo, likho, count ghatao. count kitna ho to wapas daalo?
-> - ek round me do hi kyun, ek kyun nahi (paas-paas same na aaye)? dabbe me ek hi bacha to us round ka kya? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: s = "aaabbb". map banao, har akshar kitni baar.
+> 2. max dabba banao {count, char}, sabse zyada count upar.
+> 3. upar se DO nikaalo, dono akshar ans me likho, dono ka count ghatao. count 0 hua to wapas daaloge?
+> 4. dabbe me kitne bache dekho: ek round ke liye kitne chahiye? har round likho.
+> 5. ek hi bacha to us ka count dekho: kitna ho to jodo, kitna ho to jawab ""? "aaab" pe chala ke dekho.
+> 6. sheet ke VISUAL se round milao. dekh.
 
 > [!IMPORTANT]
 > **PEHCHAN:** "rearrange so adjacent not same" / "sabse-zyada wala spread karo"
@@ -774,9 +803,13 @@ ans = 1 + 2 + 3 = 6
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - responseTimes = [4,2,9,1,7,3], index 0..5 likho: sabse chhota uthao, use aur uske DONO padosi kaat do. phir bache hue me sabse chhota. barabar ho to kaun pehle, pair me index kahan rakha?
-> - kata hua number heap se beech me se nikaal sakte ho? to jab wo upar aayega tab kya karoge? ant me uthaye hue ka jod, dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: responseTimes = [4,2,9,1,7,3]. index 0..5 ke neeche val likho, neeche vis kataar sab F.
+> 2. min dabba me har {val, idx} daalo. barabar val pe kaun pehle aayega, pair kaise madad karta?
+> 3. upar wala nikaalo, uska vis dekho: T hai to? F hai to val jod me.
+> 4. liya to khud aur dono padosi ke vis T karo. kinaare pe padosi array me hai, kaise check?
+> 5. dabba khaali hone tak dohrao, har pop pe "lo" ya "hata hua" likho.
+> 6. jod likho, sheet ke dry run (lo / hata hua) se milao. dekh.
 
 > [!IMPORTANT]
 > **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.

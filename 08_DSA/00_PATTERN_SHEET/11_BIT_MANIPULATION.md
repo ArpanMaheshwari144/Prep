@@ -25,9 +25,11 @@
 - **kyun:** 4^1^2^1^2: 1^1 = 0, 2^2 = 0, bacha 4
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [4,1,2,1,2]: XOR ke do niyam likho: a ^ a kya, a ^ 0 kya? jodiyon pe kaata lagao.
-> - sab ko ek ke baad ek XOR karo, kaun bacha? XORR kis se shuru karoge aur loop kahan se, ki har number theek ek baar XOR ho? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [4,1,2,1,2] likh. a ^ a aur a ^ 0 kya dete, likh.
+> 2. XORR ka dabba: kis se shuru, aur phir loop kis index se, ki har number theek ek baar XOR ho?
+> 3. ek-ek karke XOR chala, har kadam ka XORR likh (jodi wale pe kaata laga).
+> 4. aakhir me kya bacha? dekh.
 
 > [!WARNING]
 > **Galti:** `XORR = nums[0]` aur loop `i = 0` se  ->  **Sahi:** loop `i = 1` se

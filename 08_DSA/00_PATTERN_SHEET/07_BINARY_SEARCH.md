@@ -50,9 +50,12 @@
 - **kyun:** 9 index 4 pe baitha hai (-1,0,3,5 ke baad)
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,3,5], target = 5: dabbe aur index, low / high ki ungli. mid nikalo, target se milao: chhota mila to kaunsa aadha phenko, mid khud dobara dekhna?
-> - ungli khiskaate raho: low aur high ek hi dabbe pe aa gayi to wo dabba dekhna hai? loop ki shart kya? low + high bahut bade ho to mid kaise nikaloge? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,3,5], target = 5 ke dabbe, neeche index. low aur high ki ungli: kaun se index pe?
+> 2. mid nikaal: low aur high se, bade number pe overflow na ho aise kaise likhoge?
+> 3. nums[mid] ko target se milao: chhota to target kis taraf, mid dobara dekhna? low ya high kaise khiskega?
+> 4. phir mid nikaal, dohra. low aur high ek hi dabbe pe aa gaye to wo dabba check hona chahiye? while ki shart?
+> 5. mila to kya lautao, ungliyan cross ho gayi to? dekh.
 
 > [!WARNING]
 > **Galti:** `while (low < high)`  ->  **Sahi:** `while (low <= high)`
@@ -93,9 +96,11 @@ int search(vector<int> &nums, int target) {
 - **kyun:** 2 na mila, 1 aur 3 ke beech jaayega -> index 1
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,3,5,6], target = 4: basic BS chalao jab tak ungliyan cross na ho.
-> - ruk ke dekho low aur high kahan hain: 4 ko kahan daalna tha, kaunsi ungli wahan khadi hai? target 7 aur 0 pe bhi chala ke dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,3,5,6], target = 4 ke dabbe aur index, low / high.
+> 2. basic BS chala: mid, milao, khiska. har kadam likh.
+> 3. ungliyan cross ho gayi: low aur high kahan hain?
+> 4. 4 ko kahan daalna tha, kaunsi ungli wahan hai? target 7 aur 0 pe bhi chala ke dekh.
 
 > [!WARNING]
 > **Galti:** na mile to `return -1`  ->  **Sahi:** `return low`
@@ -146,9 +151,13 @@ DRY-RUN ([5,7,7,8,8,10], target 8):
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [8,8], target = 8: do dabbe. pehli BS me 8 mila to ruko mat: pehla 8 kis taraf ho sakta, kaunsi ungli hilaoge?
-> - doosri BS me aakhri 8: kaunsi ungli hilegi? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [5,7,7,8,8,10], target = 8 ke dabbe, neeche index. ans ke do dabbe: na mile to kya?
+> 2. PASS 1 (pehla 8): low, high nikaal, mid nikaal, milao. 8 mila: ans[0] me likh, par ruko mat: pehla 8 kis taraf, kaunsi EK ungli hilegi?
+> 3. PASS 1 poora chala, har kadam l / h / mid likh.
+> 4. PASS 2 (aakhri 8): ungliyan kahan se shuru, PASS 1 ki bachi jagah se?
+> 5. mila to ans[1], ab kaunsi ungli? poora chala.
+> 6. sheet ke DRY-RUN se line-line milao. dekh.
 
 > [!WARNING]
 > **Galti:** PASS 2 se pehle `low`, `high` reset nahi  ->  **Sahi:** `low = 0, high = n - 1` dobara
@@ -237,10 +246,13 @@ vector<int> searchRange(vector<int> &nums, int target) {
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - set(foo,x,1) set(foo,y,3): foo ke aage waqt ke kram me dabbe. get(foo,2): BS chalao, waqt <= 2 mila to ruko ya aage dekho?
-> - sabse bada waqt <= 2 chahiye: mila to kaunsi ungli hilegi? get(foo,0) pe kya bacha? dekh.
-> - set pe waqt hamesha badhta: dabbe sort karne padenge? ans shuru me kya rakho, aur key hi map me na ho to? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. set("foo","bar",1): map me foo ke aage {waqt, value} likh.
+> 2. get("foo",3): foo hai? ans ka dabba, shuru me kya? low, high nikaal, mid nikaal: waqt <= 3? haan to ans, aur ruko ya aage, kaunsi ungli? nahi to?
+> 3. set("foo","bar2",4): kahan jodo? waqt hamesha badhta, sort chahiye?
+> 4. get("foo",5) aur get("foo",0) chala, har mid likh.
+> 5. get("baz",5): baz map me hai? kya lautao?
+> 6. sheet ke DRY-RUN se milao. dekh.
 
 **CODE**
 ```cpp
@@ -309,9 +321,13 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [4,5,6,7,0,1,2]: line kheencho, chadhti, giri, phir chadhti. mid pe khade ho: low se mid tak seedhi chadhaai hai ya beech me gira?
-> - jo aadha seedha hai, target uski range me hai ya nahi, dono kinaare dekh ke tay karo. target = 0 pe chala ke dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [4,5,6,7,0,1,2], target = 0 ke dabbe aur index, line kheench: kahan giri? low, high rakh.
+> 2. mid nikaal. mila to?
+> 3. nums[low] aur nums[mid] milao: low se mid seedhi chadhaai (left sorted)? low == mid ho to ek dabba bhi sorted: shart me barabar aayega?
+> 4. jo aadha seedha hai, target uske dono kinaaron ke beech hai? kinaare wala khud target ho sakta: shart me barabar? haan to wahi aadha rakh, nahi to doosra.
+> 5. warna right aadha seedha: wahi check, mid se high tak.
+> 6. chala jab tak mile ya ungliyan cross. target = 3 pe bhi chala, kya lautaoge? dekh.
 
 > [!WARNING]
 > **Galti:** `nums[low] < nums[mid]`  ->  **Sahi:** `nums[low] <= nums[mid]`
@@ -362,9 +378,12 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 - **kyun:** 3,4,5 badhte gaye, 1 pe gira -> wahi ghumne ki jagah, wahi min
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [3,1,2]: pahaad kheencho 3, gira 1, phir 2. mid ko HIGH se milao: mid bada to min kis taraf? mid chhota to mid khud min ho sakta?
-> - is hisaab se high ko kahan rakhoge, aur loop kab roko? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [4,5,1,2,3] ki line kheench, neeche index. low, high rakh.
+> 2. mid nikaal. yahan target nahi: nums[mid] ko kis se milaoge, high se?
+> 3. mid bada: min kis taraf, mid khud min ho sakta? ungli khiska.
+> 4. mid chhota: min mid pe ya baaye; mid ko phenk sakte? high kahan?
+> 5. loop kab ruke: low aur high ek jagah aa gaye to aur chalana hai? kya lautaoge? dekh.
 
 > [!WARNING]
 > **Galti:** `high = mid - 1`  ->  **Sahi:** `high = mid`
@@ -445,10 +464,13 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 - **kyun:** k=4 -> 1+2+2+3 = 8 ghante, chal gaya · k=3 -> 1+2+3+4 = 10 > 8, nahi chalega
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - piles = [3,7], h = 4: speed ki line likho. har speed pe ghante gino (adhoora ghanta bhi poora).
-> - line me haan / nahi kahan palta? sabse kam speed kya, aur line kis number se kis number tak? dekh.
-> - mid pe haan aaya to aur chhota try karne ko kaunsi ungli hilegi, nahi aaya to? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. piles = [3,6,7,11], h = 8 likh. speed ki line: sabse kam kya ho sakti (0 chalega?), sabse zyada kitne ki zaroorat? low, high nikaal.
+> 2. ans ka dabba: koi speed na chale to? mid nikaal.
+> 3. solve(mid): har dheri ke ghante nikaal, adhoora ghanta bhi poora. int divide se adhoora kahan gaya? jod ke h se milao.
+> 4. haan to ans me mid, chhota try karne ko kaunsi ungli? nahi to?
+> 5. chala jab tak ungliyan cross, har kadam low / high / mid / ghante likh.
+> 6. sheet ke "BS KYUN LAGTA (koko se)" trace se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `low = 0`  ->  **Sahi:** `low = 1`
@@ -502,10 +524,12 @@ int minEatingSpeed(vector<int> &piles, int h) {
 - **kyun:** 6 se [3,2] [2,4] [1,4] = 3 din · 5 se [3,2] [2] [4,1] [4] = 4 din, zyada
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - weights = [3,10], D = 2: capacity ki line likho. har capacity pe din gino (packet kram me, din ka wazan capacity tak).
-> - sabse chhoti capacity kya ho sakti, 10 wala packet chadhega? sabse badi kya (ek din me sab)? dekh.
-> - ek capacity mid pe din ginte waqt: agla packet chadhane se mid toot raha ho to kya karoge, aur aakhir me kis se compare? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. weights = [1,2,3], D = 2 likh. capacity ki line: sabse kam kya (har packet kisi din akela to chadhega)? sabse zyada (ek din me sab)? low, high nikaal.
+> 2. ans ka dabba, mid nikaal.
+> 3. solve(mid): days aur sum ke dabbe. pehla din bhi din hai, days kis se shuru? har packet: sum + w mid se upar? to naya din, sum ka kya? phir w chadha.
+> 4. days ko D se milao: haan to ans aur kaunsi ungli? nahi to?
+> 5. chala, ans dekh, haath se din baant ke milao.
 
 > [!WARNING]
 > **Galti:** `days = 0`  ->  **Sahi:** `days = 1`
@@ -569,10 +593,13 @@ int shipWithinDays(vector<int> &weights, int days) {
 cost 25, 23, 18, 24 -> sabse chhoti 18 -> jawab 18. 14 aur 18 do alag jawab nahi, EK hi split ke do tukde; us split ki cost 18 hi ginegi, 14 kabhi nahi.
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [2,2,2], k = 2: ek limit mid socho (jaise 3). dabbe banao aur wahan kaato jahan tukde ka jod mid se upar jaaye.
-> - kitne tukde bane, k se zyada? jo number limit tod raha, wo kis tukde me jaata? limit badhate jao, pehli kaunsi chali? dekh.
-> - ye SHIP WITHIN D DAYS hi hai (k hisse = D din): limit ki line kis number se shuru (sabse bada akela) aur kahan khatam (k = 1)? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [7,2,5,10,8], k = 2 likh. pehle haath se saare 2-tukda split likh, har ek ki cost (bade tukde ka jod), sabse chhoti chun. sheet ke split table se milao.
+> 2. ab BS: limit ki line: sabse chhoti kya ho sakti (sabse bada number akela), sabse badi (k = 1)? low, high nikaal.
+> 3. ans ka dabba, mid nikaal.
+> 4. solve(mid): sum aur count ke dabbe, count kis se shuru? har number jod; mid se upar gaya to naya tukda, count badha. ye number kis tukde me gaya, sum me kya rakhoge?
+> 5. count ko k se milao: haan to ans aur kaunsi ungli, nahi to? chala jab tak ungliyan cross.
+> 6. ans ko pehle kadam wali cost se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `count = 0`  ->  **Sahi:** `count = 1`
@@ -637,9 +664,12 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,3,2]: pahaad kheencho. mid pe khade ho, mid + 1 ko dekho: chadhaai ya dhalaan? peak kis taraf pakka?
-> - dhalaan pe mid khud peak ho sakta? high ko kahan rakhoge, loop kab roko? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,3,2] ka pahaad kheench, neeche index. low, high rakh.
+> 2. mid nikaal, nums[mid] ko nums[mid + 1] se milao: chadhaai ya dhalaan?
+> 3. chadhaai: peak kis taraf pakka, mid peak ho sakta? ungli khiska.
+> 4. dhalaan: mid khud peak ho sakta? high kahan?
+> 5. loop kab ruke? low == high pe mid + 1 array me rahega? kya lautaoge? array sort kar deta to index ka kya hota? dekh.
 
 > [!IMPORTANT]
 > **PEHCHAAN:** array SORTED NAHI, phir bhi O(log n) maanga = binary search. Mid pe dekh ke ek aadha phenk sako (chadhaai -> choti right me pakka) to BS lagta hai, sorted hona zaroori nahi.
@@ -708,9 +738,13 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,1,2,3,3]: jodiyon pe gol ghero, neeche index likho. akele se pehle jodi (even, odd) pe, baad me kis pe?
-> - mid pe khade ho, mid - 1 dekho: mid even ya odd, saathi peeche mila ya nahi, to akela aage ya peeche? loop khatam pe kaunsi ungli akele pe? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,1,2,3,3,4,4,8,8] likh, neeche index, jodiyon pe gol. akele se pehle jodi kaunse index pe (even, odd?), baad me kaunse pe?
+> 2. size 1 ho to? low, high nikaal.
+> 3. mid nikaal. mid 0 ho to mid - 1 hai? kya karoge?
+> 4. mid even: nums[mid - 1] se milao, same = jodi badli ya theek? akela kis taraf, ungli khiska. mid odd: same = theek ya badli? khiska.
+> 5. chala jab tak ungliyan cross, har kadam low / high / mid likh. kaunsi ungli akele pe?
+> 6. sheet ke TASVEER trace se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `return nums[low]`  ->  **Sahi:** `return nums[high]`
@@ -775,9 +809,12 @@ int singleNonDuplicate(vector<int> &nums) {
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - matrix = [[1,3,5],[7,9,11]], target = 9: dono row ek lambi line me likho, neeche index 0..5. high kitna?
-> - line ka idx 4 matrix me kaunsi row, kaunsa col? ek row me kitne dabbe hain, usse idx ko row aur col me kaise todoge? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3 ka grid bana, row aur col gin.
+> 2. teeno row ek line me likh, neeche index. low, high: high row aur col se kitna?
+> 3. mid nikaal. line ka mid matrix me kaunsi row, kaunsa col? ek row me kitne dabbe, us se kaise todoge?
+> 4. us cell ko target se milao, basic BS ki tarah khiska, chala.
+> 5. sheet ki lambi-line picture se milao. target 13 pe bhi chala. dekh.
 
 > [!WARNING]
 > **Galti:** `matrix[mid / row][mid % row]`  ->  **Sahi:** `matrix[mid / col][mid % col]`, `col = matrix[0].size()`
@@ -848,10 +885,14 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - A = [2], B = [1,3]: dono me ek-ek kaat lagao taaki left me kul aadhe number aayein (kul odd ho to beech wala kis taraf?). left me kitne chahiye?
-> - kaat ke dono taraf ke kinaare x1, x2 | x3, x4 likho. sahi kaat tab jab left ka har number right se chhota: kaunse do-do compare? jawab kahan se? dekh.
-> - BS kis array pe aur kis cheez pe (Px = A se left me kitne)? Py, Px se kaise nikla? galat kaat pe x1 > x4 ho to A se zyada liya ya kam, Px kidhar khiskao? kul even ho to jawab kaunse do se? A = [1,3,8,9,15], B = [7,11,18,19,21,25] pe dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. A = [1,3,8,9,15], B = [7,11,18,19,21,25] likh, m, n gin. BS kis array pe? chhota kaun, zaroorat ho to swap.
+> 2. low, high nikaal: A se left me kitne number ja sakte, 0 se kitne tak?
+> 3. Px = mid nikaal. kul me se left me kitne chahiye (kul odd, beech wala kis taraf)? Py nikaal, Px se.
+> 4. A me Px number ke baad aur B me Py ke baad danda (kaat) laga. x1 = A me kaat se theek pehla, x3 = theek baad wala; x2, x4 B me waise hi. inke index Px aur Py se kaise likhoge? kaat bilkul shuru ya aakhir pe ho to khaali kinaara: kya likhoge?
+> 5. x1 <= x4 aur x2 <= x3 milao. nahi to A se zyada liya ya kam, low / high kidhar?
+> 6. dobara Px, Py nikaal, kaat laga, milao. sahi kaat pe kul odd / even dekh: jawab kaunse kinaaron se, even me divide pe .5 bachega?
+> 7. sheet ke DRY RUN se chakkar-chakkar milao. dekh.
 
 > [!WARNING]
 > **Galti:** bade array pe BS  ->  **Sahi:** `m > n` to swap, chhote pe BS

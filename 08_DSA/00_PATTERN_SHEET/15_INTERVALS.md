@@ -55,9 +55,13 @@ ans = [1,3]
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - [[8,10],[1,3],[2,6]]: number line pe daande banao. bina sort ke baayein se daayein chalo, [1,3] aur [2,6] mile? to sabse pehla kaam kya?
-> - sort ke baad naya daanda pichhle se kab judta: naye ka START pichhle ke kis number se compare? jude to naya END kya ho? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: [[1,3],[2,6],[8,10],[15,18]]. number line pe daande banao, sheet dhak do.
+> 2. pehle kya karoge taaki paas wale daande paas aayein? kar ke dobara likho.
+> 3. pehla daanda ans me rakho.
+> 4. agla daanda lo: uska start ans ke aakhri daande ke kis number se compare? kab jodoge?
+> 5. joda to naya end kya: [[1,10],[2,3]] pe socho.
+> 6. sab pe chalao, har kadam ka ans likho. sheet ke dry run se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `ans.back()[1] = intervals[i][1]` (bina `max`)  ->  **Sahi:** `max(ans.back()[1], intervals[i][1])`
@@ -107,9 +111,13 @@ ans = [0,30]
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - [[0,30],[5,10],[15,20]]: line pe daande banao, start se sort. MERGE INTERVALS me takraav dikha to jod diya tha; yahan takraav dikhte hi kya karna hai, aage dekhne ki zaroorat?
-> - [[1,5],[5,8]] bhi banao: merge me chhoona = jodna tha. meeting me 5 pe ek khatam usi pal doosri shuru, ye takraav hai? to compare me < ya <=, merge se kyun alag? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. list khaali ho to? sabse pehle kya dekhoge?
+> 2. sheet wala input: [[0,30],[5,10],[15,20]] line pe banao, start se sort.
+> 3. pehla ans me rakho. agla lo: uska start pichhle ke kis number se compare?
+> 4. takraav mila to aage dekhna zaroori? nahi mila to agla.
+> 5. [[1,5],[5,8]] banao: 5 pe ek khatam usi pal doosri shuru, takraav hai? MERGE me chhoona kya tha, yahan kya? compare ka nishaan socho.
+> 6. sheet ke dry run se milao. dekh.
 
 > [!WARNING]
 > **Galti:** `<=`  ->  **Sahi:** `intervals[i][0] < ans.back()[1]`
@@ -162,9 +170,13 @@ ans = [1,5] [6,9]
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - [[1,3],[6,9]], new = [2,5]: list pehle se sorted hai, sort karna padega? line pe teeno daande. har purane daande se teen sawaal: new se pehle hi khatam? new ke baad shuru? warna takraaya to new ka start aur end kya bane?
-> - jo new ke baad shuru hua, uske aage wale bhi door honge? to wahan kya karo? phir new kab daalo, aur baaki kahan se? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: [[1,3],[6,9]], new = [2,5]. line pe teeno daande. list sorted hai, sort chahiye?
+> 2. count = 0 likho. har purane daande pe teen sawaal: new shuru hone se pehle hi khatam? to kya, count ka kya?
+> 3. new khatam hone ke baad shuru? to aage wale bhi door, kya karoge?
+> 4. warna takraaya: new ka start aur end ab kya bane? count ka kya?
+> 5. loop ruka to count kahan hai? new ans me, phir baaki kahan se?
+> 6. ans likho, sheet ke dry run se milao. [[1,2]] + [2,5] pe chhoona bhi aazmao. dekh.
 
 > [!IMPORTANT]
 > **SORTED YA NAHI:** sorted mila to sort mat karo, seedha ek baar chal ke merge (n). Unsorted mila to pehle sort karna hi padega, phir MERGE INTERVALS (n log n). Dono me koi dikkat nahi. Interviewer aksar unsorted hi dega.
@@ -220,9 +232,12 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 - **kyun:** t=9 pe [9,12] aur [6,10] dono chal rahi -> 2 room
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - start = [2,9,6], end = [4,12,10]: time line pe daande banao, ek khadi line baayein se daayein chalao. har pal line kitne daande kaat rahi?
-> - ye ginti kab badhti, kab ghatti? har time pe +/- likho aur time ke kram me jodo. sabse badi ginti kya bataati? dekh.
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. sheet wala input: start = [2,9,6], end = [4,12,10]. daande line pe banao.
+> 2. har time pe kya likhoge: meeting shuru to?, khatam to? same time pe dono aaye to us time pe kya bacha?
+> 3. in time ko kis kram me padhna hai? kaunsa map khud wo kram deta?
+> 4. overlap 0 se, time ke kram me jodte jao, har kadam ki value likho.
+> 5. sabse badi value gol karo. khadi line wahan rakh ke daande gino. sheet ki table se milao.
 
 > [!IMPORTANT]
 > **FARAK merge se:** merge/meeting-I = "kya overlap?" (join/bool). MR-II = "KITNA overlap?" (peak count) -> sweep.

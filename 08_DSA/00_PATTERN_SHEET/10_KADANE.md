@@ -34,10 +34,13 @@ daam:  7   1   5   3   6   4
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - prices = [3,8,1,5]: din ki line banao, har din ke neeche "aaj tak ka sabse sasta" likho
-> - har din "aaj bechun to kitna?" likho, sabse bada kaunsa? 1 baad me aaya, to 8 wale din kaunsa sasta gina?
-> - sasta wali line pehle bharo ya munafa? aur sasta wali line kis number se shuru karoge ki pehla din hi sasta ban jaaye? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. prices = [3,8,1,5] ki line bana (din 0-3), neeche do khaali line "minSoFar" aur "ans"
+> 2. minSoFar aur ans shuru me kya likhoge? soch: din 0 ka daam pehla sasta ban sake, aur ans kisi bhi munafe se chhota ho
+> 3. din 0: pehle minSoFar khaane me "aaj tak ka sabse sasta" likh, phir "aaj becha to kitna" nikaal, ans se bada ho to ans badal
+> 4. din 1, 2, 3: yahi do kaam, isi kram me, har khaana bhar
+> 5. din 1 ke munafe me kaunsa sasta gina? kram ulta karte (pehle munafa, phir sasta) to din 0 pe kya likhte? dekh
+> 6. aakhri ans likh; [5,3] pe bhi chala: munafa na ho to kya lautana chahiye? dekh
 
 > [!WARNING]
 > **Galti:** diff pehle, `minSoFar` update baad  ->  **Sahi:** min update PEHLE, diff BAAD
@@ -79,10 +82,13 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 - **kyun:** [4,-1,2,1] = 6; pehle ke -2,1,-3 ka jod negative, unhe saath lena sum ghatata
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [2,-3,4]: number line pe chalo, neeche "abhi ka jod" aur "ab tak ka max" likho
-> - -3 ke baad jod minus hua: use 4 ke saath le jaane se 4 bada hua ya chhota? to minus jod ka kya karoge?
-> - max kab likhoge, minus jod chhodne se pehle ya baad? [-1] pe bhi chala ke dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [2,-3,4] ki line bana, neeche do khaali line "sum" aur "maxSum"
+> 2. sum aur maxSum shuru me kya likhoge? [-1] jaise array pe bhi sahi aaye, aisa kya?
+> 3. 2 pe: sum me jod, maxSum khaane me bada wala likh, phir sum minus hai to us bojh ka kya karoge?
+> 4. -3 aur 4 pe yahi teen kaam, isi kram me, har khaana bhar
+> 5. -3 ke baad sum minus hua: use 4 ke saath le jaata to kya milta, chhod ke kya mila? dono likh
+> 6. aakhri maxSum likh; [-1] pe chala, max aur reset ka kram ulta karke bhi: kya nikla? dekh
 
 > [!WARNING]
 > **Galti:** `sum < 0` reset pehle, max baad  ->  **Sahi:** `maxSum = max(maxSum, sum)` PEHLE, reset BAAD
@@ -131,10 +137,13 @@ pehle maxi=mini=nums[0], ans=0, loop 1 se tha -> nums[0] AKELA kabhi ans me nahi
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [-2,3,-4]: har number ke neeche do khaane banao, "bada guna" aur "chhota guna" (jo isi number pe khatam ho)
-> - har khaane ke 3 umeedwar likho: akela number, purana chhota x number, purana bada x number. -4 pe 24 kis khaane me aaya, aur kis purane khaane se bana?
-> - shuru me khaane kya rakhoge ki -2 akela bhi umeedwar bane, aur ans kahan se shuru ho ki [-2] pe -2 aaye? chala ke dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [-2,3,-4] ki line bana, neeche teen khaali line "maxi", "mini", "ans"
+> 2. maxi, mini, ans shuru me kya likhoge? -2 akela bhi umeedwar bane aur [-2] pe ans -2 aaye, aisa kya? loop kis index se?
+> 3. -2 pe soch: guna yahan kaise khatam ho sakta, akela -2, ya pichhle bade ke saath, ya pichhle chhote ke saath? teeno nikaal ke likh
+> 4. teeno me sabse bada pehle ek alag dabbe (temp) me rakh, sabse chhota mini me, phir maxi me temp, phir ans badal
+> 5. 3 aur -4 pe yahi; -4 pe mini banate waqt purana maxi chahiye ya naya? dono se nikaal ke milao
+> 6. aakhri ans likh; [4,-3] pe bhi chala: 4 akela kab ans me gaya? dekh
 
 > [!WARNING]
 > **Galti:** `maxi` pehle update, phir `mini` naye `maxi` se  ->  **Sahi:** naya max `temp` me FREEZE, `mini` purane `maxi` se, phir `maxi = temp`
@@ -182,9 +191,13 @@ aur n==1 pe abs nahi tha ([-7] pe -7, sahi 7).
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [1,-3]: max product jaisa do khaane, "bada jod" aur "chhota jod" (isi number pe khatam), 3 umeedwar, guna ki jagah jod
-> - -3 pe dono khaane bharo. sabse bada |jod| kis khaane se aaya? aur shuru me khaane me kya rakhoge ki jod me kuch na bigde? chala ke dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,-3] ki line bana, neeche teen khaali line "maxi", "mini", "ans"
+> 2. maxi, mini, ans shuru me kya likhoge? jod me aisa kya jo kuch na bigaade? loop kis index se?
+> 3. 1 pe soch: jod yahan kaise khatam ho sakta, akela, pichhle bade ke saath, pichhle chhote ke saath? teeno nikaal; bada temp me, chhota mini me, phir maxi me temp
+> 4. ans me kya daaloge: maxi ka minus-hata number, mini ka, ya dono ka bada? likh
+> 5. -3 pe yahi: mini kya aaya, minus hata ke kitna, maxi ka kitna? kaunsa jeeta?
+> 6. [-7] (akela) pe kya lautaoge, sawaal minus ke baare me kya kehta? dekh
 
 > [!WARNING]
 > **Galti:** sirf `abs(maxi)`  ->  **Sahi:** `max(abs(mini), abs(maxi))`
@@ -240,9 +253,13 @@ bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [5,-3,5]: gol ghera banao (aakhri 5 ke baad phir pehla 5)
-> - bina ghoome sabse bada jod kitna? ghoom ke wala tukda pencil se gherao: ghere me se kaunsa tukda BAAHAR chhoot gaya, aur poore jod (total) se uska kya rishta? dono (bina ghoome, ghoom ke) me se kaunsa jawab? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [5,-3,5] ki line bana (sheet ki tasveer wala input), totalSum nikaal ke likh
+> 2. seedha Kadane chala (har i: pichhle me judo ya akela shuru, bada wala sum; sabse bada maxSum): line bhar. -3 chhoot paaya?
+> 3. wahi Kadane, bada ki jagah chhota: minSum kya aaya?
+> 4. array ko gol ghera bana: poore jod me se minSum wala tukda hatao to kaunsa tukda bacha, kitna?
+> 5. dono (bina ghoome, ghoom ke) me se kya lautaya? likh, sheet ki tasveer se milao
+> 6. [-2,-1] pe yahi sab chala: bacha hua tukda kitne number ka? chalega? to kya lautana chahiye, dekh
 
 > [!WARNING]
 > **Galti:** all-negative pe bhi `max(maxK, total - minK)`  ->  **Sahi:** `maxK < 0` to sirf `maxK` return
@@ -428,9 +445,14 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
 ```
 
 > [!TIP]
-> **COPY PE CHALAO** (yahi chaabi hai)
-> - nums = [-5,10,10]: array ke neeche 4 line banao: "i pe khatam" (aage se), "0..i ka best", "i se shuru" (peeche se), "i..n-1 ka best"
-> - ab i aur i+1 ke beech pencil se DEEWAR khadi karo, har deewar pe baayein ka best + daayein ka best. deewar kahan-kahan khadi ho sakti, kaunsi 20 deti? dekh
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [1,2,-7,8,6,-4] ki line bana, neeche index 0..5 (sheet ke SAAR wala hi input)
+> 2. STEP 1 line "i pe khatam": index 0 pe kya aayega? har agle i pe soch: pichhle me judu ya yahin akela naya shuru, kaunsa bada? bhar
+> 3. STEP 2 line "0..i ka best": STEP 1 line ko aage se padhte hue ab tak ka sabse bada likh
+> 4. STEP 3 line "i se shuru": ab peeche se; aakhri index pe kya? har pichhle i pe: agle me judu ya yahin akela? bhar. STEP 4 line "i..n-1 ka best": STEP 3 ka ab tak bada, peeche se
+> 5. STEP 5: har i ke baad DEEWAR khinch: baayein ka best + daayein ka best; daayein ka pehla index kaunsa? kitni deewarein ban sakti, i kahan tak?
+> 6. saari deewaron me sabse bada likh; ans shuru me kya rakha, [-1,-2] pe kya aata?
+> 7. apni copy sheet ke SAAR (STEP 1-5) se line-line milao; kahan farak aaya? dekh
 
 > [!WARNING]
 > **Galti:** sheet dekh ke seedha code  ->  **Sahi:** pehle copy pe array chala (5 step), phir code
