@@ -55,6 +55,22 @@ Andar wahi MySQL ka `START TRANSACTION ... COMMIT / ROLLBACK` chalta hai. Spring
 - **Propagation:** default `REQUIRED` hai, matlab bahar pehle se transaction chal rahi ho to usi me jud jaao. Audit log ke liye `REQUIRES_NEW` lagate hain, taaki order fail ho tab bhi log bacha rahe.
 - **`readOnly = true`** SELECT wale methods pe lagao. Hibernate badlaav check karna chhod deta hai, aur kaam tez ho jaata hai.
 
+**Arpan ka sawaal (4-Dec): "getById me to sirf padh rahe hain, rollback kya karna, transaction likha hi kyun?"**
+Sahi pakda: yahan rollback ka lena-dena nahi. Akela `findById` waise bhi apni read-only transaction me chalta hai
+(Spring Data ki `SimpleJpaRepository` pe pehle se `@Transactional(readOnly = true)` laga hai), isliye seedhe getById pe
+na likho to bhi koi farak nahi, OA me koi test fail nahi hoga. Likhne ke fayde sirf do:
+1. Hibernate ko method ka naam nahi pata ("get" hai ya "update"). Transaction me aayi har row ki chupchaap photocopy banata hai
+   aur ant me milata hai (dirty checking). `readOnly = true` = photocopy nahi, milaan nahi, aur get me galti se
+   `setName()` likh diya to chupchaap UPDATE bhi nahi chalega.
+2. Ek method me kai cheez padhni ho ya lazy data (`user.getOrders()`) chahiye: transaction khuli rahe, warna
+   `LazyInitializationException` (usercrud ka LazyDemoController).
+
+```
+save / update / delete    ->  @Transactional                   (fail ho to rollback)
+sirf padhna               ->  @Transactional(readOnly = true)  (rollback nahi; bachat + lazy safe)
+sirf ek findById          ->  na bhi likho to chalega
+```
+
 **Ravi doosre bank me ho (UPI):** wahan do alag DB hain, aur ek `@Transactional` dono ko nahi pakad sakta. SBI apna debit commit kar deta hai, aur agar HDFC me credit fail ho gaya, to ek job baad me dono ka milaan karti hai aur refund deti hai. Isliye wahan SAGA aur milaan wali job lagti hai. HLD banking ke deadlock wale scene se bhi yahi nikla tha: atkan sirf ek hi bank ke DB ke andar hota hai.
 
 ## Prod wala trap
