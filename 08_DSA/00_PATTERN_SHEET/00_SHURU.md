@@ -22,6 +22,7 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 3. Kisi ka LABEL mat lo ("reel ne SW bola") -> khud dekho: sach me aisa hai?
 4. Pattern nahi aaya -> BRUTE likho -> "baar-baar SAME kya nikal raha?" -> use STORE karo -> wo DS = pattern
 5. "X jaisa hai, bas ye badla" laga -> poochho: X me jo THI HI NAHI, wo line kya hai? (edge wahin)
+5b. Code se PEHLE: COPY PE CHALAO, sabse chhota example (2 min). Sheet ka "COPY PE CHALAO" dekh: wahi detail fisalti hai
 6. Code ke BAAD, submit se pehle: us pattern block ki ★ EDGE line + ek chhota dushman-example chalao
 ```
 > Detail neeche: DECISION (input + signal table) · EDGE kyun fisalta · NAAM-SE-CONFUSE (A-E) · phir 18 pattern.
