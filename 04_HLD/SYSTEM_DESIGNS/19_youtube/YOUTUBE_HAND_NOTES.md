@@ -34,16 +34,20 @@ saath me:
   · nayi video --> Twitter wala fan-out, subscribers ko khabar
   · reels: agle kuch shuru ke tukde pehle se
 
- 1   10 hazaar creator, video server me phansi   ->  seedha locker (storage box, presigned URL)
- 2   ek machine har quality, 3 ghante            ->  tukde baanto, chhoti quality pehle (parallel encoding)
- 3   1 lakh view, ek row ke lock pe line         ->  +1 parchi pe, batch me jodo (Kafka, batch count)
- 4   bot / phone se 10 lakh "view"               ->  gate pe rok, baar-baar to ban (rate limit, WAF)
- 5   10 saal purani video bhi mehngi jagah       ->  garam garam jagah, thandi sasti (hot / cold storage)
- 6   2010 ka gaana aaj trend pe                  ->  thodi der garam + CDN, phir wapas
- 7   MrBeast ki video, crore subscriber          ->  fan-out + notification
- 8   reels me har swipe pe spinner               ->  agle pehle se (pre-fetch)
- 8b  mobile data, reels skip                     ->  net ke hisaab se quality (ABR)
- 8c  har reel poori pehle se, 29 sec bekaar      ->  sirf shuru ke tukde pehle se
+ 1   10 hazaar creator, video server me phansi   ->  parchi do, file seedha bade locker me (presigned URL, S3 / GCS)
+ 2   ek machine har quality, 3 ghante            ->  khabar pe 20-25 log tukde baantein, chhoti pehle (parallel encoding)
+ 3   1 lakh view, ek row ke lock pe line         ->  +1 parchi pe, chhotu batch me jode (Kafka); likhai = Cassandra
+ 3b  Kafka ki jagah kuch aur                     ->  Redis counter (INCR) me jama, gaddi bani to batch DB me
+ 3c  user ko view turant badhta dikhe            ->  screen pe animation, asli ginti batch se
+ 4   bot / phone se 10 lakh "view"               ->  gate pe rok (rate limit), phir WAF / ban; worker pattern pakde
+ 5   10 saal purani video bhi mehngi jagah       ->  garam garam jagah, thandi sasti (hot / cold, lifecycle)
+ 6   2010 ka gaana aaj trend pe                  ->  thodi der garam + CDN, Mumbai copy; ginti giri to wapas
+ 7   MrBeast ki video, crore subscriber          ->  push fan-out, queue + workers (notification); feed alag hybrid
+ 8   reels me har swipe pe spinner               ->  agli kuch reel pehle se phone pe, CDN paas (pre-fetch)
+ 8b  mobile data, reels skip                     ->  net ke hisaab se quality (ABR); 1 sec wali reel kam dikhao
+ 8c  har reel poori pehle se, 29 sec bekaar      ->  sirf shuru ke tukde (2, phir 4, 8 sec); pattern se kitna laana
+ 8d  pattern kaise banta                         ->  pehle region trending, phir user signal (cold start)
+ 8e  1-2 reel achhi nahi lagi                    ->  ek-do skip pe nahi hatao, 7 din koi nahi dekhe tab
 ```
 
 ████████████████████████████████████████████████

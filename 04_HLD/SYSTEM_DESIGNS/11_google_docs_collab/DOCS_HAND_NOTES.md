@@ -17,20 +17,30 @@ Arpan / Ravi  -->  WebSocket  -->  doc ka owner server (ek doc = ek maalik, ek v
                     op Redis buffer (+ copy) me, kuch der baad batch me DB · har kuch hazaar op pe photo (snapshot)
                     permission badli to sab server ko awaaz (pub/sub), har op pe haq dekho
 
- 1   Save pe poora text, Arpan ki line gayab     ->  poora text nahi, op bhejo (insert / delete)
- 1b  "budget 20k" ka op dobara gaya              ->  op id dekh ke chhodo (idempotency)
- 2   laakhon save, har badlaav DB pe             ->  chhota register, baad me batch me DB (Redis buffer)
- 2b  2 saal purana doc, 50 lakh op               ->  doc ki photo + baad ke op (snapshot)
- 3   "Hum" aur "kal", kal galat jagah            ->  shabdon ko khiska do (OT)
- 3b  Ravi ne B hataya, Arpan ne E joda           ->  dono ka doc same: A E C D (OT)
- 3c  "jo pehle aaya taala laga de"               ->  phir sharing ka matlab nahi (locking nahi)
- 4   lakhon doc, do server, do shakal            ->  har doc ka ek maalik (owner server)
- 5   "Saved" dikhaya, DB se pehle server gira    ->  dabbe ki copy (Redis copy); owner gira to naya owner wahin se
- 5b  dabba + copy dono gire                      ->  disk pe bhi; phir bhi gire to kuch second chhoot
- 5c  poore data center ki bijli gayi             ->  copy doosre shehar (multi-region)
- 6   Ravi hataya, server pe purani permission    ->  sabko awaaz (pub/sub), har op pe haq dekho
- 6b  Ravi offline likhta raha                    ->  popup "hata diya", purane edits phenko
- 7   server 7 ne awaaz suni hi nahi              ->  wapas aake note dekh (reconnect)
+ 1   Save pe poora text, Arpan ki line gayab       ->  poora text nahi, op bhejo (insert / delete + jagah)
+ 1b  "budget 20k" ka op dobara gaya                ->  op id dekh ke chhodo (idempotency); op ke saath version
+ 1c  Ravi ko dikh hi nahi raha, refresh pe bhi     ->  HTTP ek tarafa; WebSocket push, judte hi chhoote op (replay)
+ 2   laakhon save, har badlaav DB pe               ->  chhota register, kuch der baad batch me DB (buffer)
+ 2b  2 saal purana doc, 50 lakh op                 ->  har kuch hazaar op pe photo + baad ke op (snapshot)
+ 2c  DB kaunsa                                     ->  Cassandra: likhna pelam pel (leaderless), docId + version
+ 3   "Hum" aur "kal", kal galat jagah              ->  shabdon ko khiska do (OT)
+ 3b  Ravi ne B hataya, Arpan ne E joda             ->  E ek peeche khiskao, dono ka doc A E C D (OT)
+ 3c  "jo pehle aaya taala laga de"                 ->  phir sharing ka matlab nahi (locking nahi)
+ 3d  dono ne bilkul ek jagah (0) likha             ->  userId / timestamp se tie-break, dono ko same
+ 3e  OT ke alawa raasta                            ->  CRDT: har akshar ki id, merge kisi bhi kram me same
+ 4   lakhon doc, do server, do shakal              ->  har doc ka ek maalik, ek version (owner server)
+ 4b  owner server kaun                             ->  docId se ring pe baanto (consistent hashing)
+ 4c  badlaav doosre server tak kaise               ->  Redis pub/sub saare WebSocket server pe (fan-out)
+ 4d  ek doc pe 1000 log                            ->  OT sirf editors ka, viewer bas sunte (broadcast)
+ 5   "Saved" dikhaya, DB se pehle server gira      ->  dabba + copy (Redis replica), copy likhe tab "Saved" (WAIT)
+ 5b  maalik server gira                            ->  standby owner, state Redis buffer + DB se
+ 5c  dabba + copy dono gire                        ->  disk pe bhi (Redis AOF); phir bhi gire to kuch second chhoot
+ 5d  "Saved" se pehle Redis gira                   ->  bhejne wala op id se dobara bheje (1b wala niyam)
+ 5e  poore data center ki bijli gayi               ->  copy doosre shehar (multi-region)
+ 5f  Redis gira, thodi der kahan                   ->  server ke local me rakho, phir Redis me (temp local buffer)
+ 6   Ravi hataya, server pe purani permission      ->  sach SQL; sabko awaaz (pub/sub), har op pe haq dekho
+ 6b  Ravi offline likhta raha                      ->  popup "hata diya", aaj ka haq dekho, purane edits phenko
+ 7   server 7 ne awaaz suni hi nahi                ->  copy ne note kiya; wapas aake copy / SQL se theek (reconnect)
 ```
 
 ████████████████████████████████████████████████

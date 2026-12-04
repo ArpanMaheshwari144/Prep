@@ -29,22 +29,35 @@ saath me:
   · kharab ticket DLQ
   · counter band = circuit breaker
 
- 1   stadium ke bahar bheed, sab ghus rahe       ->  admin, line banao (Kafka)
- 2   line me ek aadmi nikla, sab atke            ->  seat booked, wahi baithega (offset)
- 3   ek admin se nahi sambhal rahi               ->  aur gate, har gate ki apni line (partition)
- 3b  #A7 ka paid aur shipped alag gate pe        ->  order id se ek gate (partition key)
- 4   har ticket 3 baar punch                     ->  ek kamre me bitha do (consumer group)
- 4b  security wale bhi usi kamre me              ->  alag room (alag consumer group)
- 4c  scanner hang, talaashi bhi ruki             ->  nayi line ticket_ok; zyada consumer
- 5   admin ne "likh di" bola, phir gira          ->  copy bhi likhe, tab "likh di" (acks=all)
- 6   punch ke baad, register se pehle gira       ->  pehle aaya hai? check (idempotency)
- 6b  SMS gaya, bookmark se pehle gira            ->  pakki id, dobara aaye to phenko (idempotent consumer)
- 7   Order Service gate tak bhejne se pehle gira ->  pehle vasiyat likh de (outbox, DB table)
- 8   galat ticket baar-baar, line atki           ->  line se hata (DLQ); gate pe hi rok (validation)
- 8b  pay DLQ me, cancel chal gayi, kram toota    ->  A2 ruka to A3 bhi ruka (same key parking)
- 9   SMS counter 10 min band, sab DLQ me         ->  pehle check, waqai band? (circuit breaker, fallback)
-10   7 din peeche, purana panna phat jaata       ->  aur consumer daalo, phir partition
-10b  aaj 1 din, kal 2 din peeche                 ->  alert (consumer lag alert)
+ 1   stadium ke bahar bheed, sab ghus rahe         ->  admin, line banao (Kafka); spike sambhalo, apni raftaar (async)
+ 1b  Order Service khud SMS, Fraud ko call         ->  ek dheema to sab dheema; beech me line (decouple)
+ 1c  app ke andar async thread kyun nahi           ->  thread gira to kaam gaya; Kafka disk pe + offset
+ 1d  RabbitMQ jaisi aam queue kyun nahi            ->  wahan padha to hata (ticket phaad); Kafka me khabar rehti
+ 1e  Kafka kab nahi                                ->  jawab turant chahiye (REST); AWS pe broker / copy AWS ka (MSK)
+ 2   line me ek aadmi nikla, sab atke              ->  seat booked, wahi baithega (offset)
+ 2b  Fraud me bug, 2 din galat kaam                ->  khabar 7 din disk pe, bookmark 2 din peeche (replay)
+ 3   ek admin se nahi sambhal rahi                 ->  aur gate, har gate ki apni line (partition), gate hash se
+ 3b  #A7 ka paid aur shipped alag gate pe          ->  order id se ek gate (partition key)
+ 3c  baad me gate 10 se 20                         ->  hash badle, kram toote; shuru se zyada gate
+ 3d  ek key bahut garam (bada seller)              ->  key me number jodo (salting); us key ka poora kram nahi
+ 4   har ticket 3 baar punch                       ->  ek kamre me bitha do (consumer group)
+ 4b  security wale bhi usi kamre me                ->  alag room (alag group); pehle ticket to nayi line ticket_ok
+ 4c  scanner hang, 10 min sab atke                 ->  2-3 scanner ek room me (zyada consumer, rebalance)
+ 5   admin ne "likh di" bola, phir gira            ->  copy bhi likhe, tab "likh di" (acks=all, min.insync=2)
+ 6   punch ke baad, register se pehle gira         ->  pehle aaya hai? check (idempotency, eventId)
+ 6b  SMS gaya, bookmark se pehle gira              ->  pakki id, dobara aaye to phenko (idempotent consumer)
+ 6c  pehle kaam ya pehle bookmark                  ->  pehle kaam (at-least-once), dohra pakki id se phenko
+ 6d  exactly once kyun nahi                        ->  Kafka EOS sirf Kafka se Kafka; SMS bahar ki cheez
+ 7   Order Service gate tak bhejne se pehle gira   ->  pehle vasiyat likh de (outbox, DB table) + relay
+ 7b  DB hi gir jaaye                               ->  outbox DB ki table hi; DB ki replica se chalega
+ 8   galat ticket baar-baar, line atki             ->  line se hata (DLQ); gate pe hi rok (validation)
+ 8b  2-3 baar dekha, phir bhi wahi                 ->  backoff ke saath retry, phir DLQ (bhandara)
+ 8c  pay DLQ me, cancel chal gayi, kram toota      ->  A2 ruka to A3 bhi ruka (same key parking)
+ 9   SMS counter 10 min band, sab DLQ me           ->  waqai band? check (circuit breaker); traffic doosri SMS company
+10   7 din peeche, purana panna phat jaata         ->  pehle consumer badhao, phir partition
+10b  10 checker par gate ek                        ->  9 khaali baithe; gate bhi baanto
+10c  aaj 1 din, kal 2 din peeche                   ->  alert (consumer lag alert)
+10d  alert ke baad bhi peeche                      ->  bookmark skip nahi; alag topic / S3 me daalo ya retention badhao
 ```
 
 ████████████████████████████████████████████████

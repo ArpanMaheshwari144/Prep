@@ -24,19 +24,34 @@ saath me:
   · naam badla to parchi kaato + sync job
   · bheed pe ek chhotu (single flight)
 
- 1   DB 50 ms, profile hazaaron baar            ->  DB se pehle ek dabba (cache, Redis)
- 2   dabba bhar gaya                            ->  purana, kam use wala nikaalo (LRU)
- 3   1 TB ek machine me nahi                    ->  tod do, hash se baanto (sharding)
- 4   11vi machine judi, har key ki jagah badli  ->  paas ka petrol pump (consistent hashing)
- 4b-d  ring ek disha, sab dabbe barabar bharte, aur dabbe jodo (scale out)
- 5   naam badla, cache me purana "Ravi"         ->  pehle parchi kaato, phir DB + retry; sync job (updated_at)
- 5b-c  kuch second purana chalega (eventual consistency), TTL
- 6   Priya viral, 10,000 miss, sab DB pe        ->  ek chhotu bhejo, baaki ruko (single flight)
- 6b  bot nakli id maange                        ->  "nahi hai" bhi parchi pe (negative cache)
- 6c  chhotu dheeme DB pe atka                   ->  padhne ki copy, dheemi to purana dikhao (read replica, serve stale)
- 7   lakhon log, sirf machine 4 pe              ->  machine 4 ki copy (hot key replica)
- 7b  key 3 machine pe, sirf 1 se kati           ->  har copy se kaato
- 7c-e  umar badhao + alag-alag (TTL jitter), chhotu gira to purani parchi, 50 server me ek hi chhotu (distributed lock)
+ 1   DB 50 ms, profile hazaaron baar               ->  DB se pehle ek dabba (cache, Redis; cache-aside)
+ 2   dabba bhar gaya                               ->  purana, kam use wala nikaalo (LRU)
+ 2b  LRU kyun, LFU kyun nahi                       ->  banana aasaan; der se nahi chhua = kaam ka nahi
+ 3   1 TB ek machine me nahi                       ->  tod do, hash se baanto (sharding)
+ 4   11vi machine judi, har key ki jagah badli     ->  paas ka petrol pump (consistent hashing, ring)
+ 4b  key 47: peeche 45 paas, aage 52               ->  highway pe U-turn nahi: hamesha aage wali machine (clockwise)
+ 4c  bhare dabbe alag kamre me kyun nahi           ->  ring me sab barabar bharte; locker wala tareeka = directory
+ 4d  ring ke saare dabbe phir bhar gaye            ->  aur dabbe jodo (scale out), dhoondhna ek hi hisaab
+ 5   naam badla, cache me purana "Ravi"            ->  pehle parchi kaato, phir DB; chhed = sync job + lamba TTL
+ 5b  TTL, delete, sync job: kaunsa                 ->  teen raaste (TTL / delete / sync job), jagah dekh ke chuno
+ 5c  pehle DB phir kaato, ulta kyun nahi           ->  chhed chhota; kaatna fail to retry; pakka = version / lock
+ 5d  1 TB me sync job kaunsi key dekhe             ->  pichhle ghante ki update (updated_at index), window chhoti-badi
+ 5e  naam badla, turant khola, purana dikha        ->  naam 30 sec, photo 10-30 min (per-key TTL)
+ 6   Priya viral, 10,000 miss, sab DB pe           ->  ek chhotu jaaye, baaki ruko (single flight); backup bheed se ek
+ 6b  aur raaste?                                   ->  do chhotu, hot key lambi umar, 3 copy alag expire (TTL jitter)
+ 6c  live score ki patti, har ball badle           ->  score badle to turant parchi pe (write-through)
+ 6d  chhotu dheeme DB pe 2 min atka                ->  DB ki padhne wali copy (read replica), dheemi chhodo doosri pe
+ 6e  saari copy bhi dheemi                         ->  purana dikhao (serve stale), local cache 30-45 sec TTL
+ 6f  chhotu parchi laaya, baaki bheed              ->  traffic dheere-dheere wapas (ramp-up), ek saath nahi
+ 6g  bot nakli id maange                           ->  range check pehle; nahi mila to "500 = null" (negative cache)
+ 6h  beech ki id delete ho gayi                    ->  normal hai, galti nahi; wahi null raasta
+ 7   lakhon log, sirf machine 4 pe                 ->  machine 4 ki copy 8, 9 pe (hot key replica)
+ 7b  bheed pehle se pata (sale, World Cup)         ->  pehle se cache garam (pre-warm), capacity badhao
+ 7c  key 3 machine pe, sirf 1 se kati              ->  har copy se kaato + sync job bhi saari copies pe
+ 7d  naam badla, copy tak der                      ->  thodi der main machine se padhwao (read-your-own-writes)
+ 7e  garam parchi ki umar 8 baje khatam            ->  umar badhao (refresh-ahead) + alag umar (TTL jitter) + ek chhotu
+ 7f  chhotu gira, parchi mit gayi, purana kahan    ->  doosri parchi se purana (soft / hard TTL); retry, phir backoff
+ 7g  50 server, 50 chhotu DB pe                    ->  sabke beech ek taala (distributed lock: Redis SET NX + umar)
 ```
 
 ████████████████████████████████████████████████

@@ -45,19 +45,37 @@ saath me:
   · SUCCESS = DB me SUCCESS + "ticket banao" ek saath (outbox) --> ticket service
   · der se kata / fail = REFUND_PENDING --> raat ki job --> refund API --> pakke event pe REFUNDED
 
- 1   do log ek saath D5                         ->  dekhna + rokna ek query (hold)
- 1b  family D5 D6 D7, beech me D7 gayi           ->  teeno ek transaction, ek na mile to kuch nahi
- 2   parchi laga ke chai peene gaya              ->  parchi ki umar 5 min (hold_until)
- 3   parchi phaadne wala chhutti pe              ->  backup job / umar query me hi
- 4   10 baje 10 lakh log, seat 50 hazaar         ->  read replica + line me lagao (virtual queue, token)
- 5   token 10 min, parchi bachi                  ->  do ghadi: token = gate, parchi = seat (grace)
- 6a  Pay 4:30, umar 5:00, PSP jawab 5:20         ->  PAYMENT_PENDING pe umar nahi kat-ti
- 6b  PSP chup                                    ->  ~1 min ghadi, phir FAILED + popup (Haan = PSP-2, Naa = seat khali)
- 6c  back daba diya, baad me paisa kata          ->  seat HELD, poll + webhook, kata nikla to refund
- 6d  SUCCESS likha, ticket se pehle server gira  ->  SUCCESS + parchi ek saath (outbox, DB table)
- 6e  bank ne 12 min lagaye, seat Priya ko        ->  payment SUCCESS + booking FAILED, refund job
- 6f  purana PENDING ne SUCCESS kaata             ->  sach DB me, likhne se pehle DB dekho, sync job
- 6g  "refund shuru" ko "ho gaya" likha           ->  pakke event pe hi REFUNDED, stuck refund job
+ 1   do log ek saath D5                            ->  dekhna + rokna ek query (UPDATE WHERE FREE, hold)
+ 1b  DB kaunsa                                     ->  SQL (Postgres / MySQL): ek seat do ko nahi, C > A
+ 1c  family D5 D6 D7, beech me D7 gayi             ->  teeno ek transaction, ek booking id; ek na mile to rollback
+ 1d  seat map 1 ghanta khula, D5 bik gayi          ->  design nahi toota: "already booked" / refresh (sirf UI)
+ 2   parchi laga ke chai peene gaya                ->  parchi ki umar 5 min (hold_until), phir seat FREE
+ 2b  5 min hi kyun                                 ->  GPay se pay me itna lagta; BMS ka countdown
+ 2c  umar Redis TTL me kyun nahi                   ->  DB column (ek sach); Redis = ek aur system sambhalo, baad me
+ 3   parchi phaadne wala chhutti pe                ->  backup job / umar query me hi (FREE ya hold_until nikla)
+ 4   10 baje 10 lakh log, seat 50 hazaar           ->  server + read replica + line me lagao (virtual queue, token)
+ 4b  bheed ek saath aaye hi kyun                   ->  mahina pehle booking khol do (Doomsday, GTA 6 pre-load)
+ 4c  bahut log sirf seat dekhte                    ->  seat map Redis se + sync job; faisla hamesha SQL query
+ 5   token 10 min, parchi bachi                    ->  do ghadi: token = gate, parchi = seat
+ 5b  9:59 pe seat chuni, 1 min hi mila             ->  4-5 min grace (hold ki apni umar, token se nahi kat-ti)
+ 6a  Pay 4:30, umar 5:00, PSP jawab 5:20           ->  seat Arpan ki: PAYMENT_PENDING pe umar nahi kat-ti
+ 6a2 network glitch, Pay do baar                   ->  client ki key (idempotency key), dobara aaye to purana jawab
+ 6b  PSP chup                                      ->  ~1 min ghadi (30-55 sec + buffer), phir FAILED; seat HELD
+ 6b2 1 min ho gaya, jawab nahi                     ->  popup: Haan = PSP-2 ka QR, Naa = seat turant khali (EXPIRED)
+ 6b3 fail ke baad seat kitni der                   ->  sirf popup ka time 1-2 min (Amazon cart), umar nahi badhate
+ 6b4 seedha doosre PSP pe kyun nahi                ->  paisa do baar kat sakta: pehla FAILED, der se kata to refund
+ 6c  back daba diya, baad me paisa kata            ->  poll + webhook; der se kata = REFUND_PENDING + refund API
+ 6c2 kitni der baad kat-ta, pata kaise             ->  alag column "kitni der baad kata" (late debit, roz ka pattern)
+ 6c3 GPay ka apna gola, user ne app band kiya      ->  popup hamesha (backend app nahi dekhta); popup timer = seat umar
+ 6c4 paisa 1 ghante baad kata, user app me nahi    ->  DB me likho, Razorpay se refund; agli baar app khole tab batao
+ 6d  SUCCESS likha, ticket se pehle server gira    ->  SUCCESS + parchi ek saath (outbox, DB table) + relay
+ 6d2 payment, ticket do alag service               ->  beech me DB: ticket PENDING row, ticket service padh ke banaye
+ 6e  bank ne 12 min lagaye, seat Priya ko          ->  payment SUCCESS + booking FAILED: REFUND_PENDING, raat ki job
+ 6f  purana PENDING ne SUCCESS kaata               ->  likhne se pehle DB dekho (conditional update); DB se sync job
+ 6f2 PENDING aur SUCCESS ulte kram me (15-Nov)     ->  har khabar pe number, 2 ruke jab tak 1 (sequence number)
+ 6f3 Razorpay PENDING bhejta hi nahi (1-Dec)       ->  PENDING hamara; PSP se sirf SUCCESS / FAILED (webhook / poll)
+ 6g  "refund shuru" ko "ho gaya" likha             ->  pakke jawab pe hi REFUNDED + stuck refund job (5 din)
+ 6g2 refund ke do event                            ->  "shuru" = REFUND_PENDING, "poora" = REFUNDED
 ```
 
 ████████████████████████████████████████████████

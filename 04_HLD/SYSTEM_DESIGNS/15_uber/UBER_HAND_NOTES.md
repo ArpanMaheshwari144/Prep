@@ -30,29 +30,50 @@ saath me:
   · Raju live dikhe: WebSocket + pub/sub
   · trip khatam: kiraya jo dikhaya, poora kaato
 
- 1   server ko pata nahi driver kahan            ->  phone khud bheje (Location Service)
- 2   1.25 lakh update / sec, DB ghuta            ->  Cassandra; abhi ki jagah Redis, raasta Kafka (2b)
- 2c  matching ko abhi chahiye, bhare ka raasta     ->  Redis se matching; sawari ka raasta Cassandra (SOS)
- 3   5 lakh driver ka fasla naap raha            ->  naksha dabbon me (geohash)
- 4   dabbe ke kinare, bagal me driver            ->  aas-paas ke dabbe bhi; nadi ke us paar = sadak se doori (4b)
- 5   Raju pe ek second me do ride                ->  parchi, ek kadam me (hold / lock); 15 sec umar, net atka = wahi booking id
- 6   concert khatam, 50 hazaar, cab 500          ->  line (virtual queue) + kiraya badhao (surge); stadium dabba = 2-3 extra
- 6c  dabba toda, Arpan ke tukde me driver nahi   ->  aas-paas ke tukde bhi (scatter-gather)
- 7   14.9 pe accept, server pe 16 pe             ->  ghadi server ki; 7b sabko bajao ya 20-25 sec
- 8   Raju Janpath me, purana naam pada           ->  sach wahi jo GPS ne abhi bheja
- 9   register driver ke naam se                  ->  jagah ke hisaab se (geohash Redis set), dabba badla to hatao + daalo
-10   10 lakh phone "Raju kahan?"                 ->  push, WebSocket
-11   Arpan server 12 pe, Raju 57 pe              ->  pub/sub
-12   250 dikha, aakhir me 500 kate               ->  jo dikhaya wahi (upfront fare)
-12b  900 dikha, traffic 2.5 ghante, 1400 kate     ->  laal batti pe nahi, sach me der to +100 / 30 min
-13   wallet me 40, gateway chup                  ->  poora kaato; ride id key; 30-55 sec phir GPay / cash; PAYMENT_PENDING
-13b  cash diya, 5 min baad GPay se bhi kata       ->  "kitni der baad kata" column, raat ki job lautaye
-14   Raju ka phone band, naksha pe gayab         ->  location timeout
-15   Car A Arpan se 2 km, Ravi se 1 km           ->  sab saath milao, kul doori kam (batch matching, 15-20 sec window)
-15b  Arpan 7:00:00, Ravi 7:00:02                 ->  turant mat do, 15-20 sec ruk ke sab saath milao
-15c  Arpan baar-baar peeche                      ->  aging, agli gaadi usi ki
-15d  cancel karke turant dobara book             ->  Redis me "pehle kab ruka" + 30 sec umar, warna peeche
-16   signal pe khada, har 4 sec wahi jagah       ->  15-20 sec (adaptive ping); 16b-d chhat pe / nadi paar / tunnel / basement
+ 1   server ko pata nahi driver kahan            ->  phone khud bheje har ~4 sec (Location Service)
+ 2   1.25 lakh update / sec, DB ghuta            ->  abhi ki jagah parchi pe kaat ke nayi (Redis), raasta Cassandra
+ 2b  DB me nayi line jud rahi, map dheema        ->  DB me sirf order status; raasta Kafka se batch me alag dabbe
+ 2c  matching ko abhi chahiye, Kafka me der      ->  matching Redis se; bhare ka raasta Cassandra (SOS), khaali alag
+ 3   5 lakh driver ka fasla naap raha            ->  naksha dabbon me, sirf apna dabba (geohash; jaankari: H3)
+ 3b  gole ke teeno driver booked                 ->  thodi der wait, zabardasti koi gaadi nahi
+ 3c  gola hi bahut bada (Whitefield)             ->  chhote hisse (cell: ITPL, Agrahara); bheed pe chhota-bada (6)
+ 4   dabbe ke kinare, bagal me driver            ->  gola khincho, chhoote dabbe bhi (aas-paas ke cell)
+ 4b  normal din gole me koi cab nahi             ->  gola dheere-dheere bada (expanding ring)
+ 4c  driver aate-jaate, kisko bajao              ->  sirf khaali ka phone bajao, request umar 30 sec (broadcast, TTL)
+ 4d  nadi ke us paar 500 m, pul 4 km             ->  sadak se asli doori / der, gole ke kuch driver pe (ETA)
+ 5   Raju pe ek second me do ride                ->  parchi, khaali ho tabhi, ek kadam me (hold / lock), 15 sec umar
+ 5b  pehle dekha khaali, phir alag book          ->  select + update ek kadam (atomic conditional update, WHERE FREE)
+ 5c  net atka, Book do baar                      ->  wahi booking ID, server reject (idempotency)
+ 6   concert khatam, 50 hazaar, cab 500          ->  500 andar baaki line (virtual queue) + kiraya badhao (surge)
+ 6b  50-60 hazaar ek server pe                   ->  server badhao (autoscale), dayra 20-50 km, khaano me kaato
+ 6c  stadium dabba ek server, CPU 100%           ->  2-3 dabbe extra, hotspot pe pehle se, had paar to apne aap
+ 6d  dabba toda, Arpan ke tukde me driver nahi   ->  pehle server, phir todo; papa ji bagal ke tukde (scatter-gather)
+ 7   14.9 pe accept, server pe 16 pe             ->  ghadi server ki, der se aaya accept radd (TTL)
+ 7b  29.3 pe accept, likhne me 30 nikla          ->  umar nahi badhegi, agla driver (re-dispatch)
+ 7c  sabke paas ek saath, kiska                  ->  server pe jo pehle pahuncha wo jeete; Raju ko "kisi aur ne le li"
+ 7d  15 sec ki jagah kuch aur                    ->  jab tak koi le na, sabke phone bajao; ya 20-25 sec umar
+ 8   Raju Janpath me, purana naam pada           ->  sach wahi jo GPS ne abhi bheja; book se pehle taaza jagah + taala
+ 9   register driver ke naam se                  ->  jagah ka panna (geohash Redis set), hatao + daalo; booked bahar
+10   10 lakh phone "Raju kahan?"                 ->  poochne ka mauka mat do, khud dikhao (WebSocket push)
+11   Arpan server 12 pe, Raju 57 pe              ->  session map + ride map, 57 seedha 12 ko (pub/sub)
+12   250 dikha, aakhir me 500 kate               ->  jo dikhaya wahi (upfront fare); zyada mehnat = tip, marzi
+12b  900 dikha, traffic 2.5 ghante, 1400 kate    ->  laal batti pe nahi (buffer); sach me der to +100 / 30 min
+13   wallet me 40, payment fail                  ->  poora kaato, aadha nahi; GPay / cash; tab tak PAYMENT_PENDING
+13b  gateway chup, kata ya nahi                  ->  ride id hi key, dobara se pehle status poochho (idempotency)
+13c  gateway ka jawab aaye hi na                 ->  hamari ghadi 30-55 sec, webhook; baad me kata to REFUND_PENDING
+13d  cash diya, 5 min baad GPay se bhi kata      ->  30 sec FAILED; wallet / doosra PSP / cash; der column, raat job
+14   Raju ka phone band, naksha pe gayab         ->  ek-do baar dekho phir band (location timeout); support ride band
+15   Car A Arpan se 2 km, Ravi se 1 km           ->  sab saath milao, kul doori km me kam (batch matching)
+15b  accept ke baad gaadi badlegi?               ->  nahi, accept ke baad pakka; badalna sirf accept se pehle
+15c  Arpan 7:00:00, Ravi 7:00:02                 ->  turant mat do, 15-20 sec ruk ke sab saath (batching window)
+15d  Arpan baar-baar peeche                      ->  1-2 baar ho chuka to agli gaadi usi ki (aging)
+15e  cancel karke turant dobara book             ->  peeche lage; ya Redis parchi "5 min ruka" + 30 sec umar
+16   signal pe khada, har 4 sec wahi jagah       ->  khada to 10-20 sec, chala to 4 sec (adaptive ping)
+16b  gaadi building ki chhat pe                  ->  paas wali sadak pe utaar do (map matching)
+16c  GPS 1 sec me nadi paar                      ->  rok nahi sakte; animation se wapas sadak pe (map matching)
+16d  4 sec khadi, phir kooda (teleport)          ->  gudda andaze se aage, nayi aaye to sahi jagah (dead reckoning)
+16e  tunnel me 1 min net gaya                    ->  aakhri wali jeete (Redis overwrite), tairti animation; history Kafka
+16f  basement me 5 min offline                   ->  aakhri jagah pe roko, "Raju pahunch gaya" (last known, geofence)
 ```
 
 ████████████████████████████████████████████████

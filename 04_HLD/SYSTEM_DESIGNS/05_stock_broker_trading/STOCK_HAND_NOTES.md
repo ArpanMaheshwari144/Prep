@@ -41,21 +41,30 @@ Round me sabse pehle ye, phir FR / NFR isi se.
        |
        +----- bhaav push: WebSocket + Redis pub/sub (sab GET karein to server baith jaaye)
 
- 1   Arpan Ravi ko jaanta nahi, kaun milaye     ->  beech me ek aadmi, bhaav milao (matching engine)
- 2   net gaya, app ne dobara bheja, 20 share    ->  chaabi ka taala (idempotency key)
- 3   35,000 se do order, chahiye 70,000         ->  EMI jaisa paisa hold (funds block)
- 3b  10 chahiye, 4 mile, 6 baaki                ->  4 abhi + 6 ka hold jaari, ya "sab ya kuch nahi" (partial fill)
- 3c  3500 ka order, market band, bika nahi      ->  order khula, hold jaari, cancel pe wapas
- 3d  Ravi ke 10 share, 2 sell order, 20 bike    ->  share bhi hold; naya nahi, wahi order badlo (modify)
- 3e  order khula, 20,000 withdraw               ->  beech se nahi; cancel ya chhota karke
- 4   4 thread, 10 share 20 me bike              ->  ek share ek thread (1 thread per symbol)
- 5   book RAM me, machine mar gayi              ->  parchi dekh ke dobara jamao (order log, replay); 3-4 copy
- 5b  replay me ho chuke trade bhi wapas         ->  trade DB dekho, ho chuke hatao (DB = sach)
- 6   sauda pakka, engine khud sabko call kare   ->  Kafka, consumer group
- 7   portfolio DB band, paisa kata share nahi   ->  ulta nahi; parchi rakho, DB aaye to de do (Kafka retry)
- 8   bhaav har second, 10 lakh screen           ->  chat wala hi (WebSocket + Redis pub/sub)
- 9   9:15 lakhon order, line atki               ->  book RAM, batch me DB, copy
- 9b  parchi pe match, DB me abhi nahi           ->  "processing" turant, DB ke baad pakka
+ 1   Arpan Ravi ko jaanta nahi, kaun milaye  ->  beech me ek aadmi, dono ka bhaav theek to sauda (matching engine)
+ 1b  book dikhti kaisi                       ->  bechne me sabse sasta upar, kharidne me sabse mehenga (best ask / bid)
+ 2   net gaya, app ne dobara bheja           ->  chaabi ka taala, wahi chaabi dobara = nikal (idempotency key, UNIQUE)
+ 3   35,000 se do order, chahiye 70,000      ->  EMI jaisa paisa hold (funds block)
+ 3b  dekhne aur hold ke beech ghus gaya      ->  ek hi query: available >= 35000 to ghatao, 0 row = reject
+ 3c  DB kaunsa                               ->  paise kate to share aaye: ACID (Postgres RDS); book RAM me, sach DB me
+ 3d  10 chahiye, 4 mile, 6 baaki             ->  4 abhi + 6 ka hold jaari, ya "sab ya kuch nahi" (partial fill / FOK)
+ 3e  3500 ka order, market band, bika nahi   ->  order khula, hold jaari, cancel pe wapas (GTC)
+ 3f  10 share, 2 sell order, 20 bike         ->  share bhi hold; naya nahi, wahi order badlo (modify)
+ 3g  order khula, 20,000 withdraw            ->  beech se nahi; cancel ya order chhota karke (sirf available se)
+ 4   4 thread, 10 share 20 me bike           ->  ek share ek line, ek jagah (1 thread per symbol)
+ 4b  hot IPO, sab ek saath burst             ->  baanto mat, counter jaisi line, engine lakhon / sec (sequencer)
+ 4c  ek aur raasta: Jio IPO ki bheed         ->  engine se pehle Kafka, bheed wahan ruke, peeche worker, hold jaari
+ 5   book RAM me, machine mar gayi           ->  RAM se pehle parchi pe likho, dekh ke dobara jamao (order log); 3-4 copy
+ 5b  ek aur raasta: match ki book            ->  har event likho: light gayi to wapas + kaun kya kab (event log, audit)
+ 5c  replay me ho chuke trade bhi wapas      ->  mota register dekho, ho chuke hatao (trade DB = sach)
+ 5d  matching engine hi mar gaya             ->  barabar wala replica promote, gap logs se (hot standby, failover)
+ 6   sauda pakka, engine sabko call kare     ->  10 ladkon ki fauj (Kafka, har service ka consumer group)
+ 7   portfolio DB band, paisa kata           ->  ulta nahi; parchi rakho, DB aaye to de do (Kafka retry, PENDING)
+ 7b  portfolio DB 2 ghante band              ->  replica zinda to padhai wahan; poora band to retry + "thodi der baad"
+ 8   bhaav har second, 10 lakh screen        ->  follow jaisa khud aaye (WebSocket + Redis pub/sub, poll nahi)
+ 9   9:15 lakhon order, line atki            ->  chhoti parchi pe dhadadhad (book RAM), baad me batch DB, 3-5 copy
+ 9b  bheed 10x                               ->  app pe LB + server (horizontal), engine bada (vertical)
+ 9c  parchi pe match, DB me abhi nahi        ->  "processing" turant, DB ke baad pakka (PENDING -> FILLED)
 ```
 
 ████████████████████████████████████████████████
@@ -84,7 +93,7 @@ NFR  S  pelam pel scalable (Jio IPO jaisi bheed pe bhi na gire)
      graph = feature, FR nahi
 ```
 
-Pehle sawaal: margin / IPO / mutual fund scope me? (hamara: sirf order + sauda) · 3:30 tak order na bika to? (hamara: agle din bhi khula, hold jaari, cancel pe wapas; kadam 3c) · 10 chahiye, 4 mile? (4 abhi, 6 ka order khula; "sab ya kuch nahi" bole to wahi; kadam 3b)
+Pehle sawaal: margin / IPO / mutual fund scope me? (hamara: sirf order + sauda) · 3:30 tak order na bika to? (hamara: agle din bhi khula, hold jaari, cancel pe wapas; kadam 3e) · 10 chahiye, 4 mile? (4 abhi, 6 ka order khula; "sab ya kuch nahi" bole to wahi; kadam 3d)
 
 ```
 Numbers 50 lakh order roz, market ~6 ghante -> ~250 / sec aam · 9:15 pe jhatka ~10,000 / sec, saare share me bata
@@ -100,7 +109,7 @@ Numbers 50 lakh order roz, market ~6 ghante -> ~250 / sec aam · 9:15 pe jhatka 
 
 **Round me Arpan (3-Dec):** User app pe aaya, onboard hua, KYC ho gayi. 10 TCS chahiye to aisa thodi ki gaya aur kharid liye: mujhe achha bhaav chahiye, bechne wale ko bhi achha bhaav, to beech me matching engine. Ek nahi, bahut log ek saath khareed rahe, isliye engine RAM me, tez. RAM crash ho to replica hai, failover hai, sach DB me. Matching engine IndMoney ke andar hi, IndMoney ke kai server (replica). India ka app hai, CDN se lena-dena nahi. DB = sach, ACID wala chahiye jisme rollback ho: Postgres (AWS RDS). 10 share 3500 ke: 3500 hold kar lo, taaki wo kahin aur kharch na kare aur paisa do baar na kate. App me glitch ho ya dobara retry ho to idempotency key, order ek hi baar, doosra server reject kare. Lakhon order roz, sab bhaav dekh rahe: har koi GET maarega to DB / server baith jaayega, isliye bhaav feed me push (Twitter jaisa); ek stock poochha to GET. Jio ka IPO aaya, bheed: beech me Kafka rakh do, bheed wahan ruke, user ko dikhate raho, peeche worker kaam karein, paisa hold karte raho; sabko ek saath stock milna hi nahi. Design chhota rakha, itna bada app nahi.
 
-*Technical me:* beech ka aadmi = matching engine (kadam 1) · paisa hold = funds block (kadam 3) · idempotency key (kadam 2) · bhaav push = WebSocket push (kadam 8) · DB = source of truth (kadam 5b, 9b) · IPO bheed pe engine se pehle Kafka = queue se bheed rokna (ek aur raasta; kadam 9 me RAM + batch).
+*Technical me:* beech ka aadmi = matching engine (kadam 1) · paisa hold = funds block (kadam 3) · idempotency key (kadam 2) · bhaav push = WebSocket push (kadam 8) · DB = source of truth (kadam 5c, 9c) · IPO bheed pe engine se pehle Kafka = queue se bheed rokna (ek aur raasta; kadam 9 me RAM + batch).
 
 **▸ Maan lo order abhi primary ki RAM me aaya, replica tak pahuncha nahi, aur machine mar gayi**
 

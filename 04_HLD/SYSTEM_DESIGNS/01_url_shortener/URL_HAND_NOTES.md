@@ -17,19 +17,42 @@ Round me sabse pehle ye, phir FR / NFR isi se.
    +------------------+     | counter service andar hi  |                     | quorum W + R > N          |
                             +---------------------------+                     +---------------------------+
 
- 1  do logon ko same token              ->  ek line ka counter (ginti)
- 2  10 arab pe token lamba              ->  number plate jaise akshar bhi (base62)
- 3  har baar mota register palatna      ->  chhota register pehle (cache)
- 4  chhota register bhar gaya           ->  jo kab se poochha nahi gaya use hatao (LRU)
- 5  7 baje 1,000 log mote register pe   ->  ek chhota ladka jaaye, baaki ruke (single flight)
- 6  ladka raste me gir gaya             ->  ladke ki timeline (lock ki umar)
- 7  5 counter, dono ne "10" diya        ->  har counter ki apni range
- 8  90 TB, ek almari me nahi            ->  tukde, hash se baanto (sharding)
- 9  almari 3 me aag                     ->  copy + "haan" ka intezaar (replica, ack)
-10  dost ne C se padha, "nahi mila"     ->  do me likho, do se padho (quorum)
-11  cricket token viral                 ->  register ki photocopy + counter ki parchi (hot key copies, local cache)
-12  dhokhe wala pata, log phone se      ->  token radd + phone me likhne mat do (302, 301 nahi)
-13  machine se har second hazaar chit   ->  gate pe bhaga do + har aadmi pe had (rate limit)
+ 1   do logon ko same token                 ->  ek line ka counter, kabhi repeat nahi (ginti; random / hash = collision)
+ 1b  Delhi-Mumbai ne wahi link chhota kiya  ->  har baar naya token, ek lambe ke kai chhote
+ 1c  do log bilkul ek hi pal me             ->  aakhri pehra: code pe unique constraint (INSERT IF NOT EXISTS)
+ 2   10 arab pe token lamba                 ->  number plate jaise akshar bhi (base62, 7 akshar = 62^7 ~3.5 lakh crore)
+ 3   har baar mota register palatna         ->  chhota register pehle (cache, Redis); beech me Kafka nahi
+ 3b  server ki memory me kyun nahi          ->  restart pe saare link gaayab; pakki jagah DB, tez ke liye Redis
+ 3c  chhota register (Redis) gira           ->  copy (replica); dono gire to seedha DB se (fail open)
+ 3d  copy bhi giri, bheed seedha DB pe      ->  garam link pehle Redis me, baaki thodi der roko (load shedding)
+ 4   chhota register bhar gaya              ->  umar (TTL) ya jo kab se poochha nahi gaya use hatao (LRU)
+ 5   7 baje 1,000 log mote register pe      ->  ek chhota ladka jaaye, baaki ruke (single flight, lock)
+ 6   ladka raste me gir gaya                ->  ladke ki timeline (lock TTL); tab tak purani info (soft / hard TTL)
+ 7   5 counter, dono ne "10" diya           ->  har counter ki apni range (1-100, 101-200 ...)
+ 7b  counter range ke beech 400 pe crash    ->  bache number bekaar, 62^7 kaafi, app chalta rahe (gap chalta)
+ 8   90 TB, ek almari me nahi               ->  tukde, hash se baanto, same token usi tukde pe (sharding)
+ 8b  DB kaunsa                              ->  Postgres -> DynamoDB -> likhai bahut to Cassandra (key-value)
+ 8c  10vi almari, mod se sab badle          ->  gol chakkar, sabse paas wali / toofan me shelter (consistent hashing)
+ 8d  ek aur raasta: state se kaato          ->  Delhi ka Delhi me, register pe thappa (geo shard, shard ka record)
+ 8e  Mumbai wala, Delhi register kaise      ->  token me state code, bada bhai list se bheje (shard id prefix, router)
+ 9   almari 3 me aag                        ->  3 copy + "haan" ka intezaar (replica, ack W=2)
+ 9b  poori building / shehar me aag         ->  copy alag jagah, central authority aage bheje (zone, coordinator)
+ 10  dost ne C se padha, "nahi mila"        ->  do me likho, do se padho (quorum, W + R > N)
+ 10b ek aur raasta: copy peeche chal rahi   ->  link banate hi Redis me bhi daal do (write-through)
+ 11  cricket token viral, register atka     ->  register ki photocopy 10-100, baant do (Redis replica)
+ 11b 1 crore log, 1 crore chakkar           ->  counter wale ki apni parchi (local cache)
+ 11c 7 baje photocopy ki umar khatam        ->  umar badhao, jitter, chupchaap doosri parchi (stale), phir backoff
+ 11d 50 counter, 50 ladke                   ->  ek ladka sabke liye, laake sabke kaan me (distributed lock, coalescing)
+ 11e ek aur raasta: Redis tak aane mat do   ->  local cache + us link ka alag Redis (hot key isolation), copiyan ring
+ 12  dhokhe wali site, token band karna     ->  token radd + dene se pehle kaali list (Google Safe Browsing)
+ 12b ek aur raasta: banate waqt hi          ->  chupke se khol ke dekho, gandi to mat do (create-time check, reject)
+ 12c log phone wale pate pe ja rahe         ->  phone me likhne mat do (302 + no-store, 301 nahi)
+ 12d band link pe chetavni / tracking       ->  302 = har click hamare paas: warning page + dashboard
+ 12e har click ginna, user ruke nahi        ->  peeche Kafka + worker, fail to DLQ (async click events)
+ 13  machine se har second hazaar chit      ->  pattern dekh ke gate pe bhaga do (WAF block)
+ 13b pakadne me 3-4 chakkar, laakhon chit   ->  had har aadmi pe, office WiFi pe nahi (rate limit userId, 429)
+ 13c bina login link, userId hi nahi        ->  login lagao; nahi to IP pe dheeli had, IP ban, desh block (WAF)
+ 13d ek script 1 lakh link le gaya          ->  bodyguard: abnormal to roko, jail (gateway anomaly check, ban)
 ```
 
 ████████████████████████████████████████████████

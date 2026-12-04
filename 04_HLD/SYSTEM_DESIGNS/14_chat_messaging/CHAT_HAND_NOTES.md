@@ -31,25 +31,36 @@ saath me:
   · photo / video S3 link
   · online = heartbeat
 
- 1   phone har second "kuch aaya?"               ->  WebSocket
- 2   Ravi ka phone band, 2 ghante                ->  apne paas rakho (message store)
- 3   100 server, Ravi kis pe                     ->  session map (Redis)
- 4   har server baaki 99 se taar jode?           ->  chhota ladka address le ke jaaye (Redis pub/sub)
- 5   group ke 500, ek message 500 kaam           ->  ek baar DB, log khud aake sunein
- 5b  DB me likha, pub/sub se pehle server gira   ->  outbox (DB table) + relay
- 5c-e  late chhotu do baar bheje, kram ulta      ->  outbox status, dedup, sequence + phone sort
- 6   lift me jawab kho gaya, "hi hi"             ->  clientMsgId, same aaye to mana
- 6b  "mil gaya" kho gaya, dobara aaya            ->  message ka number dekh ke dobara wala chhodo (idempotency)
- 7   "kahan?" pehle dikha                        ->  server ka number (sequence)
- 7b  #980 atka, #981 pehle                       ->  server record, jo nahi gaya do; phone sort (store-and-forward)
- 8   "12 naye message"                           ->  kul - padhe (read count)
- 9   kisne padha, 4.9 lakh entry                 ->  watermark
-10   200 MB video, taar jam                      ->  S3 link
-11   phone band, 2 ghante se "online"            ->  heartbeat, TTL
-11b  Ravi online, khabar 500 contacts ko?        ->  jo chat khole usi ko (presence pub/sub)
-12   S1 dheema, "nahi, parso" pehle              ->  server ka number, phone sort
-12b  number kaun lagaye                          ->  Snowflake ID
-12c  group ke 500 dhoondho?                      ->  har server ko ek baar (per-server fan-out)
+ 1   phone har second "kuch aaya?"               ->  taar khula rakho, server khud bheje (WebSocket), polling band
+ 2   Ravi ka phone band, 2 ghante                ->  pehle DB me rakh lo, online hote hi bhejo (message store)
+ 2b  message baanto kis se                       ->  chat id se, user id se nahi (partition key)
+ 2c  DB kaunsa                                   ->  likhai roz TB: Cassandra (append-only, chat_id, 3 copy RF 3)
+ 3   100 server, Ravi kis pe                     ->  DSA wala map, O(1) (session map Redis: userId -> server)
+ 3b  karodon taar, ek server ki memory           ->  kai chat server + LB, kam thread bahut taar (event loop, Netty)
+ 3c  server gira, 1 lakh ek saath judne aaye     ->  thoda-thoda, har phone alag waqt (backoff + jitter)
+ 4   har server baaki 99 se taar jode?           ->  chhotu address le ke jaaye (Redis pub/sub); map me TTL
+ 5   group ke 500, ek message 500 kaam           ->  ek dabbe me ek baar (DB, chat_id), 500 copy nahi
+ 5b  DB me likha, pub/sub se pehle server gira   ->  pehle DB, sent = false (outbox) + relay; 1-2 chhotu extra
+ 5b.2 backup chhotu ko kaise pata                ->  deewar ki parchi: message + parchi ek saath (outbox row)
+ 5c  late chhotu + backup, #980 do baar          ->  parchi + register pe DONE ek saath; bhejna DB ke bahar (5d)
+ 5d  dono chhotu ek pal me, DONE nahi dikha      ->  bahar wala aadmi #980 dekh ke dobara phaade (fan-out pe dedup)
+ 5e  #982 atka, #983 pehle dikha                 ->  server ka number (sequence), phone usi kram me lagaye
+ 6   lift me jawab kho gaya, "hi hi"             ->  har message ki key, same aaye to mana (clientMsgId)
+ 6b  Ravi ka "mil gaya" kho gaya, dobara aaya    ->  phone number dekh ke dobara wala chhode (idempotency)
+ 6c  user khud do baar "hi" bheje                ->  dono jaayein: key sirf server / app ke retry pe
+ 7   "kahan?" pehle dikha, ghadi aage-peeche     ->  number server lagaye, phone ki ghadi nahi (Snowflake / seq)
+ 7b  #980 atka, Ravi "#981 ke baad do"           ->  server register: jo nahi gaya do, phone sort (store-and-forward)
+ 8   "12 naye message"                           ->  har member ki ginti: kul - padhe, 980 - 968 (read count)
+ 9   kisne padha, 4.9 lakh entry                 ->  har member ka ek number, >= 975 to padha (watermark), 500 entry
+10   200 MB video, taar jam                      ->  alag raasta S3, message me link (presigned URL) + thumbnail
+11   phone band, 2 ghante se "online"            ->  har 5-10 sec heartbeat, chhoota to entry mite (TTL), last seen
+11.2 Ravi chahta nahi sabko dikhe                ->  privacy setting, server bhejne se pehle dekhe
+11b  Ravi online, khabar 500 contacts ko?        ->  jo chat khole usi ko (subscribe, presence pub/sub)
+12   S1 dheema, "nahi, parso" pehle              ->  rok ke mat rakho, deliver turant, phone number se sort
+12b  ek chat ek server ya alag-alag              ->  ek = kram pakka par sab ruke (head-of-line); kai = phone sort
+12c  number kaun lagaye, khatam hoga?            ->  time ko number (Snowflake), group ke server ki ghadi; daava nahi
+12d  number ka ek aur raasta                     ->  har chat ka Redis counter (INCR); dikhne wala time server ka
+12e  group ke 500 ka server dhoondho?            ->  har server ko ek baar, aage wo apne logon ko (per-server fan-out)
 ```
 
 ████████████████████████████████████████████████

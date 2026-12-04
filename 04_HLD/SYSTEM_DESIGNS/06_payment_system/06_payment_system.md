@@ -11,7 +11,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **11 kadam asal me 3 baatein (bolte waqt yahi teen):**
 ```
-1  user ka paisa PSP se aaye      kadam 1, 2, 3, 4, 4b, 5, 6, 6b
+1  user ka paisa PSP se aaye      kadam 1, 2, 3, 3b, 4-4e, 5, 6, 6b, 6c
    pehle DB me likho (INITIATED + outbox) -> PSP ko bhejo (payment id = key) -> webhook / chhotu poochhe
    -> PSP chup 4-5 baar to doosra PSP -> kata to DB me likh ke refund. PSP black box, iske aage kuch nahi.
 2  wallet se dukaan ke bank me     kadam 7, 8, 9
@@ -46,19 +46,26 @@ saath me:
   · ledger me hold
   · saga se ulta karo, 2PC nahi
 
- 1   HDFC hamari sunta hi nahi                  ->  beech ka bada, uski API (PSP)
- 2   PSP 30 sec chup, FAILED ya SUCCESS?        ->  apne paas parchi, INITIATED (payment status)
- 3   PSP ka jawab abhi tak nahi aaya            ->  PSP ka event (webhook) + beech me banda poochhta rahe (status job)
- 4   INITIATED likha, call bhejte server gira   ->  pehle register, phir bhejo; dobara bheja to payment id (idempotency)
- 4b  net atka, Pay do baar dabaya               ->  phone ki key, wahi parchi lautao (client idempotency key)
- 5   PSP-1 poora band                           ->  PSP-2 pe bhejo (fallback PSP)
- 6   PSP-1 chup, mara ya dheema pata nahi       ->  "process ho raha"; down pakka pata ho tabhi PSP-2
- 6b  PSP-2 pe bheja to do baar katega?          ->  30-55 sec phir FAILED + PSP-2; PSP-1 pe bhi kata to wo lautaye
- 7   wallet se kata, ICICI ne FAILED bola       ->  sab ulta, paise wapas (saga)
- 8   2 minute 500 na yahan na wahan             ->  ledger me likho, paise yahan hain (hold)
- 9   "sab taiyaar ho?" poochh ke kaato          ->  slow dost se mera paper chhoota (2PC nahi)
-10   Diwali 3,000 / sec, ek register            ->  register ke tukde (shard)
-11   wallet tukda 1 me, dukaan tukda 3 me       ->  ladka diary le ke jaaye (saga do shard ke beech)
+ 1   HDFC hamari sunta hi nahi             ->  beech ka bada, uski API (PSP: Razorpay / Juspay)
+ 1b  DB kaunsa                             ->  paisa = ACID, SQL (Postgres); scale: replica + index pehle, shard aakhir
+ 2   PSP 30 sec chup, FAILED ya SUCCESS?   ->  apne paas parchi INITIATED, pakka jawab pe hi SUCCESS / FAILED
+ 3   PSP ka jawab abhi tak nahi aaya       ->  PSP ka event (webhook) + beech me banda poochhta rahe (status job)
+ 3b  pakka jawab kitne raaste              ->  webhook + status poll + raat ko PSP ki file milao (reconciliation)
+ 4   INITIATED likha, bhejte server gira   ->  pehle register, phir bhejo; dobara to payment id (idempotency)
+ 4b  ek aur raasta: likhne se pehle gira   ->  INITIATED + "PSP ko bhejna hai" ek transaction (outbox + relay)
+ 4c  server kabhi bhi gir sakta            ->  har kadam pe likho: INITIATED -> PENDING -> SUCCESS / FAILED
+ 4d  net atka, Pay do baar dabaya          ->  phone ki key, server reject (client idempotency key)
+ 4e  ek key ki do request ek saath         ->  key pe unique constraint, ek hi jeete (atomic check then act)
+ 5   PSP-1 poora band                      ->  PSP-2 pe bhejo (fallback PSP); PSP-1 pe atke wahin PENDING
+ 6   PSP-1 chup, mara ya dheema pata nahi  ->  "process ho raha"; down pakka pata ho tabhi PSP-2 (circuit OPEN)
+ 6b  PSP-2 pe bheja to do baar katega?     ->  30-55 sec phir FAILED + PSP-2; PSP-1 pe bhi kata to wo lautaye
+ 6c  ek aur raasta: PSP 3-4 baar chup      ->  dead mark (circuit breaker), "3-5 din me wapas"; sale pe 3-4 PSP
+ 7   wallet se kata, ICICI ne FAILED bola  ->  sab ulta, ledger me ulti line (saga); ek bank hota to ek transaction
+ 8   2 minute 500 na yahan na wahan        ->  ledger me likho, paise yahan hain (hold); FAILED pe wapas wallet
+ 9   "sab taiyaar ho?" poochh ke kaato     ->  slow dost se mera paper chhoota (2PC nahi, saga + hold)
+ 10  Diwali 3,000 / sec, ek register       ->  register ke tukde, har tukda apna likhe (shard)
+ 10b Diwali pe sab pe pel                  ->  LB + server badhao, padhai read replica pe
+ 11  wallet tukda 1 me, dukaan tukda 3 me  ->  ladka diary le ke jaaye (saga do shard ke beech)
 ```
 
 Arpan: PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara PSP nahi). FR me ek cheez poochh sakte: sab ek bank me rakhein ya do bank me. Ek hi bank me sab ho to wahan transaction, do bank me ho to saga. Hamara design do bank wala, isliye saga likha.

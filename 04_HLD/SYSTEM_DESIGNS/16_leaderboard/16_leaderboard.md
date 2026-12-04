@@ -46,19 +46,33 @@ saath me:
   · aaj / hafta / all-time = teen alag dabbe (key me tareekh)
   · referee board = snapshot job
 
- 1   1 crore sort kiye bina top 10 + rank        ->  apne aap sort wala dabba (Redis sorted set)
- 1b  score pe index laga do                      ->  rank = ginna, har likhai pe index badle; write-heavy
- 2   Ravi, Priya dono 9800                       ->  score phir time, ek number me (composite score)
- 3   lakhon update ek Redis pe                   ->  region se baanto, chhotu mila ke (shard, scatter-gather)
- 3b  match ka +50 do baar                        ->  match id se ek baar (idempotency)
- 4   India me 3,000, duniya ka rank              ->  har line me mere upar kitne, jodo; poora board = snapshot job
- 5   raat 12 baje aaj wala khaali                ->  key me tareekh, kal wala side me; teeno dabbe alag
- 5b  11:59:58 ka match, score 12:00:02 pe        ->  khatam hone ka waqt, usi din ka register (event time)
- 6   mere aage-peeche ke 5, alag dabbon me       ->  aas-paas scan, merge (score range)
- 6b  world ke aas-paas 5 + 5                     ->  poora world board; UTC, sawaal, waqt, ms, naam
- 6c  chalte contest me aage-peeche 10            ->  dabbe score range se, coordinator seedha sahi dabba
- 6d  1 crore contest aur tez                     ->  availability > consistency; pehle pata kitne, jagah baanto
- 7   Redis gira                                  ->  clone, clone, teeno gaye to DB se (replica, DB sach)
+ 1   1 crore sort kiye bina top 10 + rank        ->  apne aap sort wala dabba, ulta padho (Redis sorted set, log N)
+ 1b  SQL me score pe index laga do               ->  rank = ginna, har likhai pe index badle; write-heavy, sorted set
+ 2   Ravi, Priya dono 9800                       ->  pehle score, barabar to time, ek number me (composite score)
+ 2b  time joda to Priya upar?                    ->  pehle wale ka hissa bada ya ulta (reverse); number sirf misaal
+ 3   lakhon update ek Redis pe                   ->  region se baanto, chhotu mila ke top 10 (shard, scatter-gather)
+ 3b  kitne Redis, top 10 kaise jude              ->  1-2 Redis kaafi; region dabbe, har ek ka top 10 (merge k, heap)
+ 3c  match ka +50 do baar                        ->  match id se ek baar (idempotency)
+ 3d  parchi kho gayi, dobara aayi                ->  user id + contest id UNIQUE, dobara wali phaado
+ 3e  server atka                                 ->  parchi pe likh, baad me bhejo (outbox) + retry, wahi ID
+ 3f  parchi likhne se pehle gira                 ->  score + parchi ek transaction (dono ya koi nahi)
+ 4   India me 3,000, duniya ka rank              ->  har line me mere upar kitne, jodo +1; poora board = snapshot job
+ 4b  world rank turant kyun nahi                 ->  pehle andaze wali rank, khatam ke 5-10 min baad theek (eventual)
+ 5   raat 12 baje aaj wala khaali                ->  key me tareekh, kal wala side me; aaj / hafta / all-time alag
+ 5b  ek-ek ka score zero karna                   ->  naya key ya aate hi overwrite, sabko ek saath nahi (lazy reset)
+ 5c  game nahi, contest ho to                    ->  contest id se board, purana DB me; mahina = sab contest ka jod
+ 5d  11:59:58 ka match, score 12:00:02 pe        ->  parchi pe khatam hone ka waqt, usi din ka register (event time)
+ 5e  aakhri sawaal pe server gira                ->  parchi se baad me (outbox); bheed me Kafka, worker uthaye
+ 5f  contest raat 11 shuru, 1-3 khatam           ->  shuru ki tareekh ka contest, duniya bhar ka ek time zone UTC
+ 6   mere aage-peeche ke 5, alag dabbon me       ->  apne score ke aas-paas scan, sab mila ke sort (score range)
+ 6b  kis dabbe me dekhun                         ->  pehle poochho 5000 wale kis dabbe me, sirf wahi (shard map)
+ 6c  world contest me aage-peeche 5 + 5          ->  poora world board: UTC, sawaal, waqt, ms, naam; apne aap dikhe
+ 6d  chalte contest me aage-peeche 10            ->  dabbe score range se, coordinator ka thappa; galat jawab bhi gine
+ 6e  1 crore contest aur tez                     ->  A > C; sign-up se pata kitne, jagah baanto, IP se shehar
+ 6f  har region se range maango                  ->  chalega, par har user pe bhaari, isliye ek world board
+ 6g  10 lakh me meri 5,000 kaise mile            ->  range ka thappa, seedha Delhi wala dabba (range partition)
+ 7   Redis gira                                  ->  clone, clone, teeno gaye to DB se bharo (replica, DB sach)
+ 7b  kitni copy rakhein                          ->  job Redis se DB me likhe; pakka chahiye to parchi + 2-3 copy
 ```
 
 Arpan: Score update FR hai. Top 10 FR nahi ho sakta, scoreboard aise kaam nahi karta: poochho top 10, 50 ya 100. "Mere aage-peeche ke 5" FR nahi, board sabke hisaab se banta, ye kisi ek user ka hai. Aaj / hafta / all-time, UTC, world ya India ka board: ye sab FR se pehle sawaal hain, pehle requirement clear kar lo, phir uske hisaab se FR me daalo. Score barabar to pehle wala upar = NFR. Rank milli second, score kuch second, Redis gira: inka yahan matlab nahi; asli rank to contest khatam hone ke baad hi pata chalti, beech me thodi purani chalegi.

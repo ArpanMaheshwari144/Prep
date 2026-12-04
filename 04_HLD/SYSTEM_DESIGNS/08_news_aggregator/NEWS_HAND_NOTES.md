@@ -19,19 +19,31 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 User  -->  LB  -->  server  -->  parchi se feed (pehli baar DB se)  <+
 
  1   5000 site, khabar aayegi kaise                ->  chhotu, sab utha ke dabbe me (fetcher, DB)
- 2   chhotu akela, ek chakkar 3 ghante             ->  bahut saare chhotu + khabar pehle se parchi me (kai fetcher, Redis feed)
- 2b  chhotu 7 ki 100 site, wo mara                 ->  "main zinda hoon" band to site baaki chhotuon me (heartbeat, coordinator)
- 3   ek khabar 40 baar, shabd alag                 ->  bada aadmi "dobara hai, hatao", wordings dekh lo (dedup, near-duplicate)
- 4   bada aadmi akela, 1 min ek khabar             ->  chhotu Kafka me daal ke chale, peeche workers (Kafka, consumer group)
+ 2   chhotu akela, ek chakkar 3 ghante             ->  bahut chhotu + khabar pehle se parchi me (kai fetcher, Redis)
+ 2b  site band ya bahut dheemi                     ->  har site parallel + timeout + circuit breaker; peeche queue
+ 2c  site 10 min baad wapas aayi                   ->  thoda-thoda load, phir poora (half-open); tab tak doosra source
+ 2d  DB kaunsa                                     ->  Postgres (title, URL theek); FR me write-heavy to Cassandra
+ 2e  chhotu 7 ki 100 site, wo mara                 ->  "main zinda hoon" band to site baaki me (heartbeat, coordinator)
+ 2f  chhotu 7 ka net atka, dono wahi site uthayein ->  thodi der ruko (lease); purana lauta to malik nahi (fencing)
+ 3   ek khabar 40 baar, shabd alag                 ->  bada aadmi "dobara hai, hatao" + wordings milao (dedup)
+ 3b  paanch source pe ek hi khabar                 ->  "pehle dekha?" ka tez jawab (Bloom filter) + category tag
+ 4   bada aadmi akela, 1 min ek khabar             ->  chhotu Kafka me daal ke chale, peeche workers; dupe best effort
  5   Ravi cricket, Priya tech, 9 baje 1 crore      ->  category me baanto + kai server, LB
- 6   Priya pehli baar aayi / site band             ->  pehli baar DB phir parchi; site band to ruk ke dobara (cache-aside, retry + backoff)
+ 5b  chunav ke din sab ek hi khabar padh rahe      ->  primary pe hit bekaar, copy se padhwao (read replica)
+ 5c  Priya ki teen category, EK feed               ->  pasand ek parchi pe, shabdon se tag lagao; bina login aam feed
+ 5d  chhotu sirf pasand wali laaye?                ->  nahi, saari laaye; chhaantna peeche (classification baad me)
+ 6   Priya pehli baar aayi / site band             ->  DB se, phir parchi me (cache-aside); site band = retry + backoff
+ 6b  parchi khaali, lakhon log ek saath            ->  ek hi request DB jaaye, baaki parchi ka intezaar (single flight)
  7   9:05 ki iPhone khabar purani parchi me nahi   ->  aate hi feed me + milaan (push on write, check job)
- 8   50 lakh alag parchi, 10 crore likhai          ->  saari tech khabar ek parchi (category feed)
- 9   iPhone launch, 10 lakh/sec, dabba 1 lakh      ->  dabbe badhao + khaali cricket dabbon me tech ki copy (hot key copies)
-10   A me khabar, refresh pe B se gayab            ->  do me likho, do se padho (quorum)
-11   DB me likhi, parchi se pehle worker mara      ->  status rakh, agla aage badhaaye (state, outbox)
-12   6 mahine, table mota, purani koi nahi padhta  ->  FR me kab tak, raddi jaisa nikaal ke alag (retention, archival)
-13   "Kohli century" pe 8 sec gola                  ->  Elasticsearch; jad nikaalo, 5 paper ek saath; peeche reh jaaye to sync / der / alert
+ 8   50 lakh alag parchi, 10 crore likhai          ->  saari tech khabar ek parchi (category feed, ek key)
+ 9   iPhone launch, 10 lakh/sec, dabba 1 lakh      ->  dabbe badhao + cricket dabbon me tech ki copy (hot key copies)
+10   A me khabar, refresh pe B se gayab            ->  do me likho, do se padho (quorum: 3 me W=2, R=2)
+11   DB me likhi, parchi se pehle worker mara      ->  status rakh, agla adhoora kaam poora kare (state, outbox)
+12   6 mahine, table mota, purani koi nahi padhta  ->  FR me kab tak; raddi nikaal ke alag (retention, archival S3)
+13   "Kohli century" pe 8 sec gola                 ->  Elasticsearch: alag dabba (inverted index), andar uska kaam
+13b  ES kya deta                                   ->  likhte hi index update (async); ES sirf id, khabar DB se
+13c  headline alag-alag shabdon me                 ->  sabki jad nikaalo (analyzer), 5 paper ek saath (clustering)
+13d  feed me dikhi, search me 20 sec nahi          ->  dual write ya peeche (async indexing); fail to alert + reindex
 ```
 
 ████████████████████████████████████████████████

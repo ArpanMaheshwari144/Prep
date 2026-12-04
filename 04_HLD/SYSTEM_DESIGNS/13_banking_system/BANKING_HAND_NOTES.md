@@ -31,29 +31,46 @@ saath me:
   · Redis: balance dikhana
   · statement: raat ko pehle se bana ke (batch, checkpoint, snapshot), purana S3 me 10 saal
 
- 1   500 kate, bijli gayi, Ravi ko nahi mila     ->  500 wapas (rollback)
- 2   receipt se pehle line kati, wahi parchi     ->  log dekh ke mana; key jo badle na (idempotency key)
- 3   600 me do counter pe 500-500                ->  dekhna aur kaatna ek kram me (row lock)
- 3b  Arpan->Ravi, Ravi->Arpan, dono atke         ->  ek line, ya ek kram me lock (lock ordering)
- 3c  1 crore transfer, sab ek line me            ->  sirf takrane walon ka group (per-account lock)
- 4   "500 mile hi nahi", saabit kaise            ->  alag diary, kaato mat (ledger)
- 5   khabar dene se pehle bijli gayi             ->  likh lo (outbox = DB table, relay)
- 6   salary ka din, ek cashier                   ->  10 counter + LB
- 7   register jal gaya                           ->  copy turant (sync replica)
- 8   sab balance dekhne aaye                     ->  photocopy alag desk (read replica)
- 9   photocopy peeche, ghabra ke dobara bheja    ->  likhne wala main se padhe; photocopy bataye kahan tak pahunchi (read-your-writes, replication lag)
-10   haath se 100 ko 600 kar diya                ->  ledger se milao (reconciliation)
-11   5 saal ki line roz jodna bhaari             ->  mahine-mahine tod do (partition, snapshot)
-12   almari me jagah nahi, 10 saal               ->  S3 archive
-13   godown me -500 ko -50                       ->  kai copy + taala (S3 Object Lock)
-14   31 March 1 crore ek saath                   ->  pehle se bana ke (precompute, batch)
-15   28 Feb ka transaction der se aaya           ->  nayi statement (revised)
-16   chhotu aadha kaam karke gira                ->  wahin se utha le (checkpoint)
-17   9 chhotu khaali, ek laga pada               ->  khaali madad karein (work stealing)
-18   ek khaata 5 crore, statement ek             ->  kaam baanto (MapReduce)
-19   May wale ko 1 May ka balance                ->  balance snapshot
-20   2 baje chhotu ne register gher liya         ->  chhotu photocopy se padhein
-21   Mumbai + Frankfurt dono ne 1000 de diye     ->  jahan khaata khula wahi kaam kare (write affinity)
+ 1   500 kate, bijli gayi, Ravi ko nahi mila       ->  500 wapas (rollback): dono kaam ya koi nahi
+ 1b  saga kyun nahi, DB kaunsa                     ->  ek hi DB = seedha transaction; SQL (Postgres, ACID), row data
+ 1c  shard karoge?                                 ->  nahi (transfer toote); majboori me account_id pe
+ 1d  asli bank me wapsi                            ->  3-5 din, peeche reconciliation job
+ 2   receipt se pehle line kati, wahi parchi       ->  log dekh ke mana (pehle wala record)
+ 2b  agle din sach me phir 500                     ->  same parchi = same key, nayi = nayi (idempotency key, UNIQUE)
+ 2c  wahi key abhi process ho rahi                 ->  unique constraint + IN_PROGRESS bhi ek jawab
+ 3   600 me do counter pe 500-500                  ->  dekhna aur kaatna ek kram me (WHERE balance >= 500, row lock)
+ 3b  Arpan->Ravi, Ravi->Arpan, dono atke           ->  chhota account pehle pakdo (lock ordering); DB tode + retry
+ 3c  1 crore transfer, sab ek line me              ->  sirf takrane walon ka group (per-account lock), counter pool
+ 3d  Netflix + UPI alag server pe                  ->  sticky nahi; lock lagao, ek-ek karke (SELECT FOR UPDATE)
+ 4   "500 mile hi nahi", saabit kaise              ->  alag diary, kaato mat (ledger, double-entry +500 / -500)
+ 4b  ledger kaunsi dikkat solve karta              ->  audit record; RBI ko DB nahi, ledger ki copy
+ 4c  ledger kahan, RBI ko kya                      ->  usi DB ki table, balance ke saath ek commit; RBI format report
+ 5   khabar dene se pehle bijli gayi               ->  likh lo (outbox = DB table, relay)
+ 5b  outbox me kya likha                           ->  row "sms_sent = false", relay bheje + true (at-least-once)
+ 6   salary ka din, ek cashier                     ->  10 counter + LB; dheema chalega, galat nahi (CP)
+ 7   register jal gaya                             ->  laptop pe copy, ghar le jaao (replica, Multi-AZ)
+ 7b  laptop pe shaam ko ek baar save               ->  likhte hi turant copy, tabhi pakka (sync replica)
+ 8   sab balance dekhne aaye                       ->  photocopy alag desk (read replica), likhna main pe
+ 9   photocopy peeche, ghabra ke dobara bheja      ->  jisne likha thodi der main se padhe (read-your-writes)
+ 9b  photocopy me 500 aaya, kaise pata             ->  replica khud bataye ya chhotu poochhe (replication lag check)
+ 9c  likhai kabhi band nahi, poori sync nahi       ->  "kahan tak pahunchi?" Arpan ki likhai tak aayi to replica se
+ 9d  khud bataye ya chhotu poochhe                 ->  dono sahi: khud = kam kadam, atki to chup; chhotu = turant pata
+ 9e  photocopy ki jagah Redis                      ->  likhne pe cache khaali, phir DB, phir naya balance; TTL 30 sec
+ 9f  "Redis ki zaroorat hi nahi"                   ->  30 lakh sirf dekhte; replica bhi sahi; kaatna hamesha DB se
+10   haath se 100 ko 600 kar diya                  ->  ledger se milao (reconciliation), ledger = sach
+10b  milaan me farak mila                          ->  raat ki job replica pe, jod = 0; farak = alert + account roko
+11   5 saal ki line roz jodna bhaari               ->  mahine-mahine tod do (partition) + mahine ka total (snapshot)
+12   almari me jagah nahi, 10 saal                 ->  head office bhejo (S3 archive)
+13   godown me -500 ko -50                         ->  kai copy milao + version lock (S3 Object Lock)
+13b  godown me koi bhi ghuse                       ->  pehla taala ijazat (IAM), andar wale ko Object Lock
+14   31 March 1 crore ek saath                     ->  pehle se bana ke rakho (precompute, batch job)
+15   28 Feb ka transaction der se aaya             ->  nayi statement (revised) ya thodi der se banao (cutoff + grace)
+16   chhotu aadha kaam karke gira                  ->  wahin se utha le (checkpoint, idempotency)
+17   9 chhotu khaali, ek laga pada                 ->  khaali madad karein (work stealing)
+18   ek khaata 5 crore, statement ek               ->  kaam baanto, bada aadmi jode (MapReduce)
+19   May wale ko 1 May ka balance                  ->  master register se utha lo (balance snapshot)
+20   2 baje chhotu ne register gher liya           ->  chhotu photocopy se padhein (read replica)
+21   Mumbai + Frankfurt dono ne 1000 de diye       ->  jahan khaata khula wahi kaam kare (write affinity / home region)
 ```
 
 ████████████████████████████████████████████████

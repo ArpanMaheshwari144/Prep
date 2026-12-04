@@ -38,17 +38,31 @@ saath me: check + token nikaalna EK saath (Lua script) · had paar -> 429 + "itn
           3 region -> ginti ghar region ke Redis me (+91 = India)
           SMS company giri -> line (queue), worker uski raftaar se bheje (kadam 9)
 
- 1  script har second 1000 OTP, bill chadha     ->  ek bande ki had (rate limit, 429)
- 2  10 server, har ek ki alag ginti             ->  ginti ek jagah (central counter, Redis)
- 3  khaata badla, 3 second me 10 OTP            ->  dabbe se token, apni raftaar se (token bucket)
- 4  20 request ek saath, "tokens = 1"           ->  check + nikaalna ek baari me (Lua script)
- 5  guard andar kamre me, 1000 ghus gaye        ->  guard gate pe (API gateway)
- 6  guard ka Redis gira                         ->  dono khule, bouncer 5-5 karke (fail-open + local fallback)
- 7  script 429 khaati, phir bhi maarti          ->  pattern dekho, ban / WAF
- 8  naya number har baar, office ek WiFi        ->  login se pehle dheeli had, baad me userId pe kadi
- 9  result ka din, SMS company giri             ->  line lagwao, ek-ek karke (queue, Kafka)
-10  VPN se 3 region, 15 OTP                     ->  ek ghar region, ginti wahin (home region, +91)
-11  feed ka cache usi Redis, Ravi ka dabba gaya ->  alag Redis; ek me ho to LRU hatao + cache ka TTL chhota (noeviction)
+ 1   script har sec 1000 OTP, bill chadha  ->  ek bande ki had (rate limit per user, paar to 429)
+ 2   10 server, har ek ki alag ginti       ->  ginti ek jagah, diary me har request -1 (central counter, Redis DECR)
+ 2b  ginti DB me kyun nahi                 ->  limiter har request ke aage, DB disk dheema; Redis = RAM
+ 3   khaata badla, 3 second me 10 OTP      ->  dabbe se token, apni raftaar (token bucket: max 5, har 2 min 1, burst)
+ 3b  aur tareeke kaunse                    ->  fixed / sliding window, leaky bucket; token bucket simple + burst
+ 3c  10 crore dabbe, token bharta kaun     ->  koi job nahi, request pe hisaab: beeta time x rate (lazy refill)
+ 4   20 request ek saath, "tokens = 1"     ->  check + nikaalna ek baari me (Lua script, atomic)
+ 4b  Lua hi dheemi / atki                  ->  script chhoti, loop nahi; zyada bheed to Redis cluster (shard)
+ 4c  +1 hua, umar lagane se pehle gira     ->  +1 aur umar ek saath ya kuch nahi (INCR + EXPIRE ek Lua me)
+ 5   guard andar kamre me, 1000 ghus gaye  ->  guard gate pe, server se pehle (API gateway)
+ 6   guard ka Redis gira                   ->  replica; sab gira to dono khule, bouncer 5-5 (fail-open + local had / N)
+ 6b  OTP band = bank transfer atka         ->  sirf shaq wale ka band (2-3 sec me 5); kaun suspicious = alag hissa
+ 7   script 429 khaati, phir bhi maarti    ->  baar-baar tode to ban list / WAF, gate pe bina gine wapas
+ 7b  pattern pakadna kaise                 ->  Kafka se pattern (kitni baar, kaunse endpoint); IP ban kuch der ka (TTL)
+ 8   naya number har baar, office ek WiFi  ->  login se pehle dheeli had, baad me userId pe kadi; hazaar baar = WAF
+ 8b  bot cloud machine se aata             ->  AWS / Azure ki IP login page pe WAF me band (datacenter IP list)
+ 8c  login ki had aur baaki ek hi?         ->  login ki alag kadi had, baaki ki alag (per-endpoint, 429 + Retry-After)
+ 8d  had asli user pe bhaari               ->  perfect nahi; passkey / Authenticator (MFA), bot koshish hi nahi kar paaye
+ 9   result ka din, SMS company giri       ->  server badhao + line lagwao, ek-ek karke (queue, Kafka, worker raftaar)
+ 9b  OTP line me atka, der se nikla        ->  har OTP pe umar, nikalte waqt khatam to phenko (message TTL)
+ 9c  ek aur raasta: server hi bhar gaya    ->  global cap, upar 503; kam zaroori pehle hatao (load shedding)
+ 10  VPN se 3 region, 15 OTP               ->  ek ghar region, ginti wahin ke Redis me (home region)
+ 10b login se pehle sirf phone number      ->  +91 dekh ke ghar India; IP badle, number nahi (country code)
+ 11  cache usi Redis, Ravi ka dabba gaya   ->  alag Redis; ek me ho to LRU hatao (noeviction) + cache pe TTL
+ 11b noeviction, phir bhi memory bhari     ->  dekha hua page TTL kam, miss pe DB; aakhir Redis tod do
 ```
 
 

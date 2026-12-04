@@ -32,18 +32,26 @@ saath me:
   · pasand wali list: raat ka batch + abhi ki parchi
 
  1   har tukda samundar paar se                  ->  file apne shehar me (Open Connect, ISP ke andar)
- 2   12:29 tak dabba khaali                      ->  pehle se bhar do, video badalta nahi (proactive fill)
- 3   dabbe me poora maal nahi                    ->  garam paas, thanda bade dabbe se (popularity, tier)
- 4   20 dabbe, kis se maange                     ->  server batata (steering, AWS pe)
- 4b  aadhe episode pe dabba 3 band               ->  TV ke paas 2-3 naam, agla (client failover)
- 5   TV pe 27 min, phone pe wahi se              ->  account pe parchi (watch position)
- 5b  TV ka purana 27, phone ke 37 ke upar        ->  baad wala jeete (timestamp, last-write-wins)
- 5c  har kuch second update, DB ki saans         ->  pehle cache, DB kabhi-kabhi
- 5d  tukde ISP ke dabbe se, AWS ko kaise pata    ->  TV sankshep me bataye
- 6   pasand wali list me 6 second                ->  raat ka batch, cache se
+ 1b  video cache (Redis) me kyun nahi            ->  badi, kabhi na badle = CDN dabba; Redis = chhota garam data
+ 2   12:29 tak dabba khaali                      ->  region ki maang se raat ko pehle bharo, badalta nahi (proactive fill)
+ 3   dabbe me poora maal nahi                    ->  garam paas, thanda bade dabbe se, garmi khatam to nikaalo (tier)
+ 4   20 dabbe, kis se maange                     ->  server batata kis dabbe me kya, content id se (steering)
+ 4b  aadhe episode pe dabba 3 band               ->  garam ki kai copy, TV ke paas 2-3 naam, agla (client failover)
+ 5   TV pe 27 min, phone pe wahi se              ->  account pe parchi, device pe nahi (watch position)
+ 5b  parchi cache me ya DB me                    ->  DB me (pakka); phone ka cache uda do tab bhi 27
+ 5c  TV ka purana 27, phone ke 37 ke upar        ->  baad wala jeete, purana discard (timestamp, last-write-wins)
+ 5d  har kuch second update, DB ki saans         ->  parchi paas (cache), ruk gaya tab DB me
+ 5e  cache se DB kaise, chhotu gira to           ->  sync job batch me (write-behind); gira to DB se "kahan tak"
+ 5f  tukde ISP ke dabbe se, AWS ko kaise pata    ->  dabba / TV sankshep me bataye (playback report, event)
+ 6   pasand wali list me 6 second                ->  pattern se raat ko pehle bana lo, cache se uthao (batch)
  6b  11 baje Dhurandhar dekhi                    ->  turant parchi, dikhate waqt milao
- 6c  Priya naya user                             ->  India ka garam maal (cold start)
- 7   tunnel me 3 sec net gaya                    ->  player buffer, nahi to doosri quality
+ 6c  Priya naya user                             ->  India ka garam maal, dheere pattern (cold start)
+ 6d  Priya Ravi ki behen                         ->  rishta nahi pata, alag account = region trending
+ 7   tunnel me 3 sec net gaya                    ->  aage ke tukde paas (player buffer), nahi to kam quality (ABR)
+ P1  bahar ka CDN kyun nahi                      ->  per-GB bill; ISP ke andar apna fridge, raat ko pehle se bharo
+ P2  phir AWS kis kaam ka                        ->  login, list, kaunsa dabba = AWS; video bytes Open Connect se
+ P3  ek video ke kai size                        ->  per-title ladder, kai roop (codec), AWS pe ek baar batch encode
+ P4  pasand wali list ke baaki tukde             ->  itihaas -> Kafka -> raat ka batch + abhi ka mod; apni tasveer
 ```
 
 Arpan: "Buffering nahi" NFR galat hai. User ka net bahut mandda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi. FR / NFR ki bhasha wahi jo neeche design me likhi, alag shabd ("tere liye" jaisa) nahi.

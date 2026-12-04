@@ -32,25 +32,42 @@ saath me:
   · PSP: PAYMENT_PENDING + status job + webhook, fail pe cart wahi, kata to refund
   · paas ka store (location), DB sach, banda Redis aur DB milaye
 
- -   sale ka maal seemit                         ->  FR me hi cut off: 500 ko hi, baaki out of stock
+ -   sale ka maal seemit                         ->  FR me hi cut off: 500 ko hi, baaki out of stock (CAP nahi)
  1   aakhri ghee, aunty + Ravi ek saath          ->  online ko godown, counter ko shelf (alag stock)
- 1b  Lucknow ka store khaali, Kanpur me 20       ->  location se paas ka store (dark store)
+ 1b  shelf khaali ho gayi                        ->  aunty ko mana nahi; alert, inventory se shelf pe (kadam 2)
+ 1c  Lucknow ka store khaali, Kanpur me 20       ->  location se paas ka store hi dikhe (dark store)
  2   ladka uthake likhna bhool gaya              ->  uthana + parchi ek kaam (atomic transaction)
- 3   sale ki bheed, aata-daal bhi atka           ->  sale ki alag dukaan (alag service)
- 4   ek parchi pe 50 hazaar                      ->  10 counter, Redis DECR (hot row todo)
- 4b  Redis me ginti kati, DB me order nahi       ->  DB sach, banda milaye (reconciliation)
- 5   counter 3 khatam, counter 7 pe 30           ->  khaali counter band, sold out tab jab sab 0
- 6   60 ne pay nahi kiya                         ->  cart sirf list, ginti pay pe
+ 3   sale ki bheed, aata-daal bhi atka           ->  sale ki alag dukaan / gali (alag service)
+ 3b  aakhri dabbe pe do log                      ->  -1 ek transaction me, pehle wale ko; doosre ko "stock nahi"
+ 4   ek parchi pe 50 hazaar                      ->  10 counter, Redis DECR (hot row todo, sharded counter)
+ 4b  Redis me ginti kati, DB me order nahi       ->  DB sach; banda milaye, 5 min se purani wapas (reconciliation)
+ 4c  ek phone wapas aaya, kis dabbe me           ->  common pool me, jo pehle pay kare uska
+ 5   counter 3 khatam, counter 7 pe 30           ->  khaali counter band, doosri line me; sold out tab jab sab 0
+ 6   60 ne pay nahi kiya                         ->  cart sirf list, kabhi khaali nahi; ginti pay pe kate
  6b  order me aata khatam                        ->  jo hai wo bhejo, aate pe out of stock
- 7   3000 ek second me Pay                       ->  server pe line, 500 ke baad rollback (ya ghadi wala hold)
- 7b  rollback + ghadi dono me pech               ->  Apple store jaisa sale gate
- 7c  4 tab, Buy now 4 baar                       ->  user id pe ek (idempotency)
- 7d  andar gaya, chai peene chala gaya           ->  5 min ghadi, phir wapas (expiry)
- 7e  ghadi khatam ke 1 sec baad Pay              ->  1-2 sec grace, andar dabaya to PSP hamari zimmedari
- 8   net gaya / PSP chup                         ->  PAYMENT_PENDING + status job, refund
- 8b-e  PSP 50 sec chup, sale pe PSP dheema, success do baar, fail pe cart  ->  ghadi, backup PSP, payment id, cart wahi
- 9   sale pe cart ki almari B, C giri           ->  ring pe aage wali chalti almari pe likho (sloppy quorum)
+ 7   3000 ek second me Pay                       ->  server pe line, 500 ke baad rollback; ya ghadi wala hold
+ 7.2 line Pay se pehle kyun                      ->  paisa kata maal nahi = consumer court, isliye gate pehle
+ 7.3 hold ke beech stock +1 ya 0                 ->  ek product do jagah; available vs reserved alag
+ 7.4 sabko mil hi nahi sakta                     ->  poora hal nahi; jitna stock utne andar, ya turant out of stock
+ 7.5 stock tab kaato jab paisa kate              ->  >= 1 to -1 ek transaction (SQL lock), webhook pe; andar sirf 500
+ 7.6 search, product details ho to DB            ->  shuru SQL (RDS Postgres); badhe to DynamoDB, search ES, Cassandra
+ 7b  rollback + ghadi dono me pech               ->  jitne phone utne andar, agla batch (sale gate, Redis DECR)
+ 7c  ek order me sale ghee + normal aata         ->  checkout ek; sale item gate se, baaki DB stock se
+ 7d  4 tab, Buy now 4 baar                       ->  user id pe ek (idempotency), cart server pe sync
+ 7e  andar gaya, chai peene chala gaya           ->  5 min ghadi, phir wapas line (TTL expiry + INCR job)
+ 7f  TTL nahi lagana ho to                       ->  stock sirf paisa katne pe kate (webhook), andar sirf stock jitne
+ 7g  ghadi khatam ke 1 sec baad Pay              ->  1-2 sec grace; andar dabaya to PSP hamari zimmedari (PENDING)
+ 8   net gaya / PSP chup                         ->  PAYMENT_PENDING + status job; dabba na bacha to refund
+ 8b  paisa kata, maal dena?                      ->  hamari zimmedari, dabbe pe "Ravi ka"; muavza business ka faisla
+ 8c  PSP 30-50 sec chup                          ->  order PENDING, hamari ghadi; dobara doosre PSP; late = refund job
+ 8d  payment fail, cart?                         ->  cart wahi, sirf SUCCESS pe khaali; doosra PSP / net banking / COD
+ 8e  Big Billion Day pe Razorpay dheema          ->  3-4 company line me (backup PSP, failover)
+ 8f  success do baar aaya                        ->  payment id hi key, doosri baar chhodo (idempotency)
+ 8g  aakhri iPhone pe dono ne pay                ->  doosre store se mangwao, warna out of stock + refund
+ 9   sale pe cart ki almari B, C giri            ->  ring pe aage wali chalti almari D pe likho (sloppy quorum)
  9b  B, C wapas, iPhone D, E pe                  ->  D ka chhotu lauta de + sync job (hinted handoff, anti-entropy)
+ 9c  B, C ka purana cart                         ->  purana 0, ownership D, E ko; chhotu wapas aaye ko pakde
+ 9d  R aur W kitna (padhai)                      ->  dial: dono N ke aadhe ke paas = balance (C side ya A side)
 ```
 
 Arpan: E-commerce ka matlab: stock dekho aur screen pe dikhao, phir cart me daalo, pay karo, order pakka. Stock pehle aana chahiye. "Ek order me kai cheez, ek khatam to baaki bhejo" FR me nahi, usse design nahi badalta (Hello Interview: FR / NFR me wahi jo design me farak laaye); sale wale se badalta hai. Sale me 500 hai to 500 ko hi (Apple store wali kahani, apni banayi isliye aaj bhi yaad).

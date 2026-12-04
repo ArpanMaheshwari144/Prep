@@ -19,22 +19,34 @@ Phone  -->  hamara server (JWT dekhe, token de)          DB: file ka status, fol
   |
   +--> download: server haq dekhe -> chhoti umar ka link -> S3 / CDN se seedha phone pe
 
- 1   server khud sab kare, 10 min spinner          ->  chai pi aao, peeche line (Kafka + worker); chhota tukda dekh lo (magic bytes)
- 2   1000 x 2 GB hamare server se, 8 GB pe net gaya ->  seedha S3, tukdon me, sirf baaki dobara; adhoore tukde S3 ki safai (multipart, lifecycle)
- 3   S3 kaise maane ye hamara user                 ->  receptionist ka token (presigned URL)
- 3b  10 GB upload, token beech me khatam           ->  har tukde ka apna token (presigned per part)
- 4   file S3 me aayi, server ko pata nahi          ->  S3 bataye "aa gayi" (event notification)
- 4b  UPLOADED likha, scan daalne se pehle gira     ->  UPLOADED ke saath vasiyat (outbox = DB table, + relay)
- 4c  S3 ne "aa gayi" do baar / ulta bataya         ->  parchi + apna thappa (idempotency, sequencer / version)
- 5   folder rename = 500 copy + 500 delete         ->  tree jaisa, sirf parent badlo (parent_id)
- 6   1043 likha, Priya ka statement khula          ->  "Priya ko saath la", truck seedha ghar (owner check, S3 direct download)
- 6b  CDN dabbe me Priya ka statement               ->  bina token CDN na de (CDN signed URL)
- 7   link 200 logon ke WhatsApp group me           ->  link ki umar chhoti (presigned expiry)
- 8   scan me 10 min baaki / virus nikla            ->  CLEAN tak link band, virus to file hatao (quarantine)
- 8b  bahar wala scanner 1 ghante se chup           ->  ruk ke dobara, phir insaan ko alert (retry + backoff, DLQ)
- 9   S3 bill double, ek hi file lakhon baar        ->  file ke maal se number, register me milao, pehle se to upload nahi (content hash, dedup)
- 9b  Priya wahi meme daale, list me dikhe hi nahi  ->  Priya ka upload mat roko, uske naam row, purani file pe bhejo (reference, cross-user dedup)
- 9c  Ravi ne delete kiya, Priya ka download toota  ->  sirf Ravi ki row hatao, aakhri wala hataye tab S3 se (reference counting)
+ 1   server khud sab kare, 10 min spinner  ->  chai pi aao: line (Kafka + worker), status DB; magic bytes + scan
+ 1b  bheed badhi, kahan tootega            ->  LB + server; DB pe cache + index pehle, shard aakhri (mehnga)
+ 2   2 TB hamare server se, net gaya       ->  seedha S3, tukdon me, sirf baaki dobara; safai (multipart, lifecycle)
+ 3   S3 kaise maane ye hamara user         ->  receptionist JWT dekh ke token de (presigned URL); size had
+ 3b  10 GB upload, token beech me khatam   ->  har tukde ka apna token (presigned per part)
+ 4   file S3 me aayi, server ko pata nahi  ->  S3 bataye "aa gayi" -> DB status + Kafka me scan (event notification)
+ 4b  UPLOADED likha, scan se pehle gira    ->  UPLOADED ke saath vasiyat (outbox = DB table, + relay)
+ 4c  S3 ne "aa gayi" do baar / ulta        ->  parchi + apna thappa (idempotency, sequencer / version)
+ 4d  user har 2-3 sec status poochhe       ->  status Redis me, validate pe update + TTL (write-through); read replica
+ 4e  worker gira, VALIDATING pe atki       ->  UPLOADING purana to hatao, VALIDATING dobara try (sweeper, retry job)
+ 4f  DB kaunsa                             ->  file S3 me; metadata + status SQL (RDS Postgres), NoSQL ki zaroorat nahi
+ 5   folder rename = 500 copy + delete     ->  tree jaisa, sirf parent badlo (parent_id)
+ 5b  folder delete, S3 me 500 photo        ->  DB me turant (soft delete), S3 baad me: event ya sync job (orphan cleanup)
+ 5c  folder ki jaanch, ek file fail        ->  ek child fail = poora folder fail (sab child ka AND)
+ 5d  ek saath 10 file aayi                 ->  copy badha ke baanto (kai worker), har file ka status (resume)
+ 6   1043 likha, Priya ka statement khula  ->  "Priya ko saath la", truck seedha ghar (owner check, S3 direct download)
+ 6b  CDN dabbe me Priya ka statement       ->  bina token CDN na de (CDN signed URL)
+ 6c  sirf link ki umar chhoti kaafi?       ->  nahi, pehle haq dekho tabhi token (authorization > expiry)
+ 7   link 200 logon ke WhatsApp group me   ->  umar chhoti: statement 1-2 min, baaki 5-6 (presigned expiry)
+ 7b  private file koi baant na de          ->  app pehle bata de "private hai" (share warning) + umar backup
+ 8   scan me 10 min baaki / virus nikla    ->  scan ki alag tez line (topic); CLEAN tak link band, virus = quarantine
+ 8b  bahar wala scanner 1 ghante se chup   ->  ruk ke dobara, phir insaan ko alert (retry + backoff, DLQ); link band
+ 8c  ek aur raasta: scanner pe nazar       ->  har 5-10 sec health check, 3 fail = dead, doosra scanner + alert
+ 8d  complete kabhi aaya hi nahi           ->  pehle temp jagah, pass pe asli; bekaar files lifecycle / sweeper hataye
+ 9   ek hi file lakhon baar, bill double   ->  file ke maal se number, register me ho to upload nahi (content hash, dedup)
+ 9b  S3 khud dedup kyun nahi karta         ->  S3 ka bill GB pe, uska fayda; dedup hamari zimmedari
+ 9c  Priya wahi meme, list me nahi dikha   ->  upload mat roko, uske naam row, purani file pe bhejo (cross-user dedup)
+ 9d  Ravi ne delete, Priya ka toota        ->  sirf Ravi ki row hatao, aakhri hataye tab S3 se (reference counting)
 ```
 
 ████████████████████████████████████████████████
@@ -52,7 +64,7 @@ NFR     1  user ruke nahi                                         -> kadam 1
         2  file khoye nahi                                        -> kadam 2, 4b
         3  ek ki file doosra na dekhe                             -> kadam 3, 6, 7
         4  ek hi file S3 me baar-baar na rakhein (bill), har user ko apni file dikhe,
-           ek ke delete karne se doosre ki na jaaye              -> kadam 9, 9b, 9c
+           ek ke delete karne se doosre ki na jaaye              -> kadam 9, 9b, 9c, 9d
 
 Numbers 1000 log x 2 GB ek saath = 2 TB -> ye data hamare server se guzarna hi nahi chahiye (kadam 2)
         status log baar-baar dekhte -> padhna zyada, likhna kam

@@ -39,29 +39,45 @@ saath me:
   · video: S3 presigned URL -> workers 4 size -> CDN -> phone tukde kheenche
   · region: India + US branch, aapas me baat
 
- 1   500 logon ke tweet milao, feed 6-7 sec     ->  pehle se dabbe me rakho (fan-out on write)
- 1b  naya follow, purane tweet dabbe me nahi    ->  follow karte hi purane push (backfill)
- 1c  unfollow, purane 50 dabbe me               ->  naye band, purane dheere khisakte (lazy)
- 2   Kohli ke 27 crore dabbe, ghanton           ->  ek parchi, sab wahin se padhein (fan-out on read)
- 3   doston ka dabba + 15 celeb parchi          ->  padhte waqt sort karke milao (merge at read)
- 4   8,000 dabbe, Post ka button ghoome         ->  Kafka me daalo, "post ho gaya" turant (acks=all)
- 5   six pe 5 crore, parchi wali machine hili   ->  10-15 copy, baant do (hot key replica)
- 5b  "Inida" se "India", kuch copy purani       ->  thodi der galat, phir sab theek (eventual consistency)
- 6   3 saal ke tweet dabbe me, 30 crore soye    ->  last 500 bas, 30 din nahi aaya to kuch nahi; purane S3
- 7   50 crore tweet / din, likhai ki line       ->  Cassandra, user id se baanto; follow = Neo4j
- 8   Ravi Delhi me, server America me           ->  India branch (region)
- 9   John New York me, Arpan ka tweet nahi      ->  dono branch aapas me baat; ruki to replay
-10   50,000 log 1 GB video                      ->  S3 presigned URL, server se nahi
-11   John 4K TV, Ravi gaon me 3G                ->  kai size (transcoding, ABR)
-12   ek machine 4 size, 20 minute               ->  kai workers, video id se baanto
-13   worker 7 gira, "processing" ghanton        ->  heartbeat, timeout, checkpoint se aage
-14   2:00 pe khiskaya, phone 0:00 se kheenche   ->  manifest, seedha 51va tukda; CDN pe static
-15   tukde US ke S3 me, samundar paar           ->  CDN edge; private video = signed URL
-16   dabbe me sirf number                       ->  number se poora tweet (hydration); delete = soft delete
-17   Amit ka tweet 40 ke neeche dab gaya        ->  jisse judta wo upar (ranking)
-18   scroll pe wahi 5 dobara                    ->  cursor, offset nahi
-19   "mast DP" gaayab                           ->  do pe likho, do se padho (quorum)
-20   naya user, 2 tweet ke baad khaali          ->  trending + suggested, engagement se apni pasand (cold start)
+ 1   500 logon ke tweet milao, feed 6-7 sec  ->  pehle se har user ka dabba (Redis inbox, fan-out on write)
+ 1b  naya follow, purane tweet nahi          ->  follow karte hi purane push (backfill on follow)
+ 1c  ek aur raasta: refresh pe               ->  naye follow ke tweet refresh pe laao (lazy backfill on read)
+ 1d  unfollow, purane 50 dabbe me            ->  naye band, purane dheere neeche (lazy, purge nahi, ranking)
+ 1e  bahut server, request kabhi kisi pe     ->  server yaad nahi rakhta (stateless + JWT)
+ 2   Kohli ke 27 crore dabbe, ghanton        ->  ek parchi, sab wahin se padhein (fan-out on read; dono saath = hybrid)
+ 3   doston ka dabba + 15 celeb parchi       ->  padhte waqt sort karke milao (merge at read)
+ 4   8,000 dabbe, Post ka button ghoome      ->  had ke upar celeb raasta; Kafka, "post ho gaya" turant (acks=all)
+ 4b  worker gira, tweet dobara bheja         ->  har dabbe me tweet ID dekh ke mana (idempotency, dedupe)
+ 4c  Cassandra me likha, Kafka ko nahi       ->  Kafka pehle, do consumer group (save + fan-out); partition badhao, DLQ
+ 4d  ID dabbe me, tweet abhi save nahi       ->  pehle save phir push; ek key ek partition = kram pakka
+ 5   six pe 5 crore, parchi machine hili     ->  10-15 copy, baant do (hot key replica)
+ 5b  "Inida" se "India", copy purani         ->  thodi der galat, peeche ladka theek kare (eventual consistency)
+ 6   3 saal ke tweet, 30 crore soye          ->  last 500 bas, purane S3; 30 din nahi aaya to kuch nahi, lautne pe DB se
+ 7   50 crore tweet / din, likhai ki line    ->  bada bhai Cassandra, naam nahi user id se baanto; follow = Neo4j
+ 7b  har baar "naye 500" poori table me      ->  naye tweet thodi der apne paas (author recent cache, Redis TTL)
+ 7c  Cassandra hi kyun                       ->  likhai + padhai dono zyada, TB data; partition key = user id
+ 8   Ravi Delhi me, server America me        ->  Lajpat Nagar me branch khol do (India region)
+ 9   John New York me, tweet nahi dikha      ->  dono branch aapas me baat (cross-region replication)
+ 9b  branch ki baat 10 min ruki, 5 tweet     ->  pal-pal dekho, aaya to push (queue pending, retry, replay)
+ 10  50,000 log 1 GB video                   ->  apne server pe na lao, seedha S3 (presigned URL)
+ 11  John 4K TV, Ravi gaon me 3G             ->  Ferrari / Alto: kai size + chhote tukde (transcoding, segments, ABR)
+ 12  ek machine 4 size, 20 minute            ->  kai workers, video id + hissa number ki parchi
+ 13  worker 7 gira, "processing" ghanton     ->  "tu hai kya?", naya banda, parchi se aage (heartbeat, retry, checkpoint)
+ 13b ek aur raasta: naya banda kyun          ->  jo 9 khaali, unme se ek utha le (work stealing)
+ 13c zinda hai, par 1 ghante se ek hissa     ->  timeout pe replacement; "zinda hoon" kaafi nahi, progress bata
+ 13d bada chunk, akele nahi sambhal raha     ->  2-3 chhotu madad, hissa tod ke baanto (data skew, split)
+ 13e naye chhotu ko kaise pata 31 se         ->  har chhotu ki parchi DB / Redis me (checkpoint, resume)
+ 14  2:00 pe khiskaya, phone 0:00 se         ->  copy me kaunsa page kahan, seedha 51va (manifest, seek)
+ 14b 1 crore log, har tukda API se?          ->  bas file, CDN pe; bookmark phone ke paas (static, client side)
+ 15  tukde US ke S3 me, samundar paar        ->  copy paas me (CDN edge)
+ 15b private video, link bade group me       ->  taala-chaabi maalik ke paas, 10 hi (access check, allow list)
+ 15c CDN ko allow list nahi, link leak       ->  papa darwaze pe: CDN pe bhi taala (signed URL / cookie, 5 min umar)
+ 16  dabbe me sirf number                    ->  number se seedha page (hydration); photo CDN se
+ 16b tweet delete, 8000 dabbe me ID          ->  "user has deleted" (soft delete, tombstone); kuch sec dikhe = eventual
+ 17  Amit ka tweet 40 ke neeche dab gaya     ->  jisse judta wo upar (ranking); model design ka hissa nahi
+ 18  scroll pe wahi 5 dobara                 ->  kahan tak padha yaad rakho (cursor, offset nahi)
+ 19  "mast DP" gaayab                        ->  thodi der leader se; phir do pe likho, do se padho (quorum)
+ 20  naya user, 2 tweet ke baad khaali       ->  trending + suggested, engagement se apni pasand (cold start)
 ```
 
 ████████████████████████████████████████████████
