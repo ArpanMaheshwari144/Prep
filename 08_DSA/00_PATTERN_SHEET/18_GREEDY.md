@@ -39,15 +39,19 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 > 3. cookie bachche se compare: kab khush (barabar pe?)? khush to kaun-kaun aage?
 > 4. cookie chhoti to kaun aage, bachcha ya cookie?
 > 5. koi ek khatam pe ruko, count likho. sheet ke dry run se milao. dekh.
-
-> [!WARNING]
-> **Galti:** cookie chhoti pade to `i++` bhi  ->  **Sahi:** sirf `j++`, `i` wahi
-> **Kyun:** bachcha wait kare, uske liye agli badi cookie dhoondhni hai.
-> **Bachaav (copy pe):** g = [2], s = [1,2]: cookie 1 chhoti, bachcha bhi aage badha diya. ab cookie 2 kisko milegi? jawab kitna aaya, asli kitna?
 >
-> **Galti:** `s[j] > g[i]`  ->  **Sahi:** `s[j] >= g[i]`
-> **Kyun:** barabar size bhi bachche ko khush karti.
-> **Bachaav (copy pe):** g = [2], s = [2]: `2 > 2` kya bola? bhookh 2, cookie 2, bachcha khush hona chahiye?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: cookie chhoti pade to `i++` bhi
+>   **Copy pe:** g = [2], s = [1,2]: cookie 1 chhoti, bachcha bhi aage badha diya. ab cookie 2 kisko milegi? jawab kitna aaya, asli kitna?
+> - Pehle likha tha: `s[j] > g[i]`
+>   **Copy pe:** g = [2], s = [2]: `2 > 2` kya bola? bhookh 2, cookie 2, bachcha khush hona chahiye?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - cookie chhoti pade to `i++` bhi  ->  **Sahi:** sirf `j++`, `i` wahi  **Kyun:** bachcha wait kare, uske liye agli badi cookie dhoondhni hai.
+> - `s[j] > g[i]`  ->  **Sahi:** `s[j] >= g[i]`  **Kyun:** barabar size bhi bachche ko khush karti.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -97,15 +101,19 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > 3. har index pe do kaam: (a) kya main is index tak pahuncha bhi? (b) sabse door update. pehle kaunsa?
 > 4. [3,2,1,0,4] pe dono kram me chalao: index 4 pe pahunche bina uska jump gina gaya kisi kram me?
 > 5. ant me kya check? sheet ki teesri kataar se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `max(maxReach, nums[i])`  ->  **Sahi:** `max(maxReach, i + nums[i])`
-> **Kyun:** `nums[i]` = kitne kadam (relative), maxReach = index (absolute), isliye `i` jodo.
-> **Bachaav (copy pe):** [1,1,1]: maxReach me sirf nums[i] daala: 1, 1, 1. index 2 pe pahunche ya nahi, asli me? nums[i] kadam hai ya index?
 >
-> **Galti:** `i > maxReach` check update ke baad  ->  **Sahi:** update se PEHLE
-> **Kyun:** jis index tak pahunche hi nahi, uska jump bhi gin liya jaata.
-> **Bachaav (copy pe):** [1,0,1]: index 2 tak koi pahunchta? update pehle kiya to i = 2 ka 2 + 1 = 3 jud gaya. jawab kya aaya?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `max(maxReach, nums[i])`
+>   **Copy pe:** [1,1,1]: maxReach me sirf nums[i] daala: 1, 1, 1. index 2 pe pahunche ya nahi, asli me? nums[i] kadam hai ya index?
+> - Pehle likha tha: `i > maxReach` check update ke baad
+>   **Copy pe:** [1,0,1]: index 2 tak koi pahunchta? update pehle kiya to i = 2 ka 2 + 1 = 3 jud gaya. jawab kya aaya?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `max(maxReach, nums[i])`  ->  **Sahi:** `max(maxReach, i + nums[i])`  **Kyun:** `nums[i]` = kitne kadam (relative), maxReach = index (absolute), isliye `i` jodo.
+> - `i > maxReach` check update ke baad  ->  **Sahi:** update se PEHLE  **Kyun:** jis index tak pahunche hi nahi, uska jump bhi gin liya jaata.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -212,19 +220,22 @@ time:    1   2   3   4
 > 3. rakhe hue ka end aur candidate ka start dekho: takraav? sirf chhoona takraav hai?
 > 4. takraav pe count ka kya? dono me kaunsa rakho, jo jaldi khatam ya der se?
 > 5. sab pe chalao, count likho. [[1,100],[2,3],[3,4]] pe bhi. sheet ki tasveer se milao. dekh.
-
-> [!WARNING]
-> **Galti:** LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab  ->  **Sahi:** greedy: sort, overlap pe `count++`
-> **Kyun:** sawaal "kitne HATAO" hai, "ek saath kitne" nahi: `[[1,2],[2,3],[3,4],[1,3]]` pe ek saath max 2, par hatana sirf 1.
-> **Bachaav (copy pe):** [[1,2],[2,3],[3,4],[1,3]] pe khadi line chalao: ek saath max kitne? ab gino kitne hataane se baaki bina takraav bache? dono number same?
 >
-> **Galti:** no-overlap check `<`  ->  **Sahi:** `intervals[start][1] <= intervals[end][0]`
-> **Kyun:** sirf chhoona overlap nahi; `<` se `[[1,2],[2,3]]` pe 1 aata, sahi 0.
-> **Bachaav (copy pe):** [[1,2],[2,3]]: `2 < 2` kya bola? takraav maana to count 1. sawaal sirf chhoone ko takraav maanta?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab
+>   **Copy pe:** [[1,2],[2,3],[3,4],[1,3]] pe khadi line chalao: ek saath max kitne? ab gino kitne hataane se baaki bina takraav bache? dono number same?
+> - Pehle likha tha: no-overlap check `<`
+>   **Copy pe:** [[1,2],[2,3]]: `2 < 2` kya bola? takraav maana to count 1. sawaal sirf chhoone ko takraav maanta?
+> - Pehle likha tha: overlap pe blindly `start` wala rakha
+>   **Copy pe:** [[1,100],[2,3],[3,4]]: takraav pe [1,100] rakha, [2,3] hataya. ab [3,4] bhi [1,100] se takraaya, count kitna? kaunsa rakhte to ek hi hatana padta?
 >
-> **Galti:** overlap pe blindly `start` wala rakha  ->  **Sahi:** end compare, chhote END wala rakho
-> **Kyun:** `[[1,100],[2,3],[3,4]]` pe 2 aata, sahi 1.
-> **Bachaav (copy pe):** [[1,100],[2,3],[3,4]]: takraav pe [1,100] rakha, [2,3] hataya. ab [3,4] bhi [1,100] se takraaya, count kitna? kaunsa rakhte to ek hi hatana padta?
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab  ->  **Sahi:** greedy: sort, overlap pe `count++`  **Kyun:** sawaal "kitne HATAO" hai, "ek saath kitne" nahi: `[[1,2],[2,3],[3,4],[1,3]]` pe ek saath max 2, par hatana sirf 1.
+> - no-overlap check `<`  ->  **Sahi:** `intervals[start][1] <= intervals[end][0]`  **Kyun:** sirf chhoona overlap nahi; `<` se `[[1,2],[2,3]]` pe 1 aata, sahi 0.
+> - overlap pe blindly `start` wala rakha  ->  **Sahi:** end compare, chhote END wala rakho  **Kyun:** `[[1,100],[2,3],[3,4]]` pe 2 aata, sahi 1.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -284,15 +295,19 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 > 4. tank minus hua: is start se yahan tak koi beech ka start bachaata? naya start kaunsa, tank kitna?
 > 5. total kabhi reset hota? ant me total minus to kya?
 > 6. sheet ke DRY-RUN (p0..p4) se milao. dekh.
-
-> [!WARNING]
-> **Galti:** reset pe `index = i`  ->  **Sahi:** `index = i + 1`
-> **Kyun:** s..i ke beech kahin se bhi shuru karo, i paar nahi hota.
-> **Bachaav (copy pe):** gas = [1,3], cost = [2,1]: p0 pe tank minus. start index = 0 hi rakha, par 0 se to abhi fail hua! naya start kaunsa?
 >
-> **Galti:** `total` bhi reset  ->  **Sahi:** `total` kabhi reset nahi
-> **Kyun:** wahi bataata poora chakkar possible hai ya nahi.
-> **Bachaav (copy pe):** gas = [1,1], cost = [2,2]: net -1, -1. total bhi reset kiya to ant me total kya aaya? chakkar possible tha? kya lautaya?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: reset pe `index = i`
+>   **Copy pe:** gas = [1,3], cost = [2,1]: p0 pe tank minus. start index = 0 hi rakha, par 0 se to abhi fail hua! naya start kaunsa?
+> - Pehle likha tha: `total` bhi reset
+>   **Copy pe:** gas = [1,1], cost = [2,2]: net -1, -1. total bhi reset kiya to ant me total kya aaya? chakkar possible tha? kya lautaya?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - reset pe `index = i`  ->  **Sahi:** `index = i + 1`  **Kyun:** s..i ke beech kahin se bhi shuru karo, i paar nahi hota.
+> - `total` bhi reset  ->  **Sahi:** `total` kabhi reset nahi  **Kyun:** wahi bataata poora chakkar possible hai ya nahi.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -357,15 +372,19 @@ tasks=[A,A,A,B,B,B], n=2
 > 3. B ki copies gaddon me bharo: ek gadde me B kitni baar? to B kitne slot bharta?
 > 4. khaali bache to kul time kya? sab bhar gaye (ya kam pade) to?
 > 5. sheet ke DRY-RUN se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `gadde = maxFreq` (`n * maxFreq`)  ->  **Sahi:** `gadde = maxFreq - 1`
-> **Kyun:** gap sirf BEECH me (A _ _ A _ _ A); aakhri A ke baad koi agla A nahi, cooldown kisi ko nahi rokta, to idle bhi nahi.
-> **Bachaav (copy pe):** [A,A], n = 2: A _ _ A banao. aakhri A ke baad koi gadda chahiye? kitne gadde hain? formula ne kitna diya, tasveer ki lambai kitni?
 >
-> **Galti:** idle negative pe bhi `size + idle`  ->  **Sahi:** `idle > 0` tabhi `size + idle`, warna sirf `size`
-> **Kyun:** `[A3,B3,C3,D2,E2]` n=3 pe idle -2 aata = saare gap bhar gaye, jawab 13 (length).
-> **Bachaav (copy pe):** [A,A,B,B,C,C], n = 1: A _ A, idle 1, B aur C ghataye to idle kitna? size + idle = 5, 6 kaam 5 time me ho gaye?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `gadde = maxFreq` (`n * maxFreq`)
+>   **Copy pe:** [A,A], n = 2: A _ _ A banao. aakhri A ke baad koi gadda chahiye? kitne gadde hain? formula ne kitna diya, tasveer ki lambai kitni?
+> - Pehle likha tha: idle negative pe bhi `size + idle`
+>   **Copy pe:** [A,A,B,B,C,C], n = 1: A _ A, idle 1, B aur C ghataye to idle kitna? size + idle = 5, 6 kaam 5 time me ho gaye?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `gadde = maxFreq` (`n * maxFreq`)  ->  **Sahi:** `gadde = maxFreq - 1`  **Kyun:** gap sirf BEECH me (A _ _ A _ _ A); aakhri A ke baad koi agla A nahi, cooldown kisi ko nahi rokta, to idle bhi nahi.
+> - idle negative pe bhi `size + idle`  ->  **Sahi:** `idle > 0` tabhi `size + idle`, warna sirf `size`  **Kyun:** `[A3,B3,C3,D2,E2]` n=3 pe idle -2 aata = saare gap bhar gaye, jawab 13 (length).
+>
+> </details>
 
 **CODE**
 ```cpp

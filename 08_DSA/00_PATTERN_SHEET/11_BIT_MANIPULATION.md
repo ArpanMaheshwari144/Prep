@@ -30,11 +30,16 @@
 > 2. XORR ka dabba: kis se shuru, aur phir loop kis index se, ki har number theek ek baar XOR ho?
 > 3. ek-ek karke XOR chala, har kadam ka XORR likh (jodi wale pe kaata laga).
 > 4. aakhir me kya bacha? dekh.
-
-> [!WARNING]
-> **Galti:** `XORR = nums[0]` aur loop `i = 0` se  ->  **Sahi:** loop `i = 1` se
-> **Kyun:** `nums[0]` do baar XOR ho ke khud kat jaata.
-> **Bachaav (copy pe):** [1,2,2] pe XORR = nums[0] rakho aur loop i = 0 se chalao: 1 kitni baar XOR hua, aakhir me kya bacha? a ^ a kya deta? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `XORR = nums[0]` aur loop `i = 0` se
+>   **Copy pe:** [1,2,2] pe XORR = nums[0] rakho aur loop i = 0 se chalao: 1 kitni baar XOR hua, aakhir me kya bacha? a ^ a kya deta? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `XORR = nums[0]` aur loop `i = 0` se  ->  **Sahi:** loop `i = 1` se  **Kyun:** `nums[0]` do baar XOR ho ke khud kat jaata.
+>
+> </details>
 
 **CODE**
 ```cpp

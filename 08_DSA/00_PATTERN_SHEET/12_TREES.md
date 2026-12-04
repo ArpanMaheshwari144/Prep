@@ -221,11 +221,16 @@ int maxDepth(TreeNode *root) {
 > 4. invertTree(2) ka box: aaine se milao, kya badalna pada, sirf likhe numbers ya poore bachche (unke neeche sab samet)? kar, naya ped bana; kya lautaya?
 > 5. bachchon ke box pehle chalaye ya badalna pehle kiya, farak pada? dono kram se chala ke dekh
 > 6. [4,2,7,1,3,6,9] pe 4 pe sirf numbers badal ke dekh: 7 likhe node ke neeche kaun bacha? dekh
-
-> [!WARNING]
-> **Galti:** values swap  ->  **Sahi:** POINTERS swap `swap(root->left, root->right)`
-> **Kyun:** value-swap me sirf 2 number badalte (poori branch nahi), aur leaf pe `null->val` crash.
-> **Bachaav (copy pe):** [4,2,7,1,3,6,9] pe 4 pe sirf values 2 aur 7 badlo: 7 likhe node ke neeche ab kaun hain, 1,3 ya 6,9? aaina bana? aur leaf 1 pe bachchon ki value badalne jao to kya padhoge? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: values swap
+>   **Copy pe:** [4,2,7,1,3,6,9] pe 4 pe sirf values 2 aur 7 badlo: 7 likhe node ke neeche ab kaun hain, 1,3 ya 6,9? aaina bana? aur leaf 1 pe bachchon ki value badalne jao to kya padhoge? dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - values swap  ->  **Sahi:** POINTERS swap `swap(root->left, root->right)`  **Kyun:** value-swap me sirf 2 number badalte (poori branch nahi), aur leaf pe `null->val` crash.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -272,11 +277,16 @@ values same, par 2 ek me LEFT, doosre me RIGHT -> false
 > 3. left box isSameTree(2, 2): yahi sawaal, phir uske bachchon ke box (NULL, NULL) kya lautate?
 > 4. right box isSameTree(3, NULL): kaunsa sawaal pakdega, val pehle poochte to kya padhte? kya lautaya?
 > 5. root box me left aur right ka jawab kaise joda, kya lautaya? dekh
-
-> [!WARNING]
-> **Galti:** `p->val` pehle compare  ->  **Sahi:** null checks PEHLE, phir `p->val`
-> **Kyun:** ek tree null ho to `null->val` crash.
-> **Bachaav (copy pe):** p=[1,2], q=[1,null,2] pe left jodi (2, NULL) pe pehle p->val == q->val poochho: q->val kya padhega? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `p->val` pehle compare
+>   **Copy pe:** p=[1,2], q=[1,null,2] pe left jodi (2, NULL) pe pehle p->val == q->val poochho: q->val kya padhega? dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `p->val` pehle compare  ->  **Sahi:** null checks PEHLE, phir `p->val`  **Kyun:** ek tree null ho to `null->val` crash.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -396,15 +406,19 @@ bool isSymmetric(TreeNode *root) {
 > 4. height(3) ka box, phir height(1) ka box: wahi
 > 5. maxDia me kya bacha? 4 se 3 tak edge gin ke milao
 > 6. har box ne upar kya bheja, jod ya height? parent ko kya chahiye tha, dekh
-
-> [!WARNING]
-> **Galti:** `maxDia = left + right`  ->  **Sahi:** `maxDia = max(maxDia, left + right)`
-> **Kyun:** overwrite se pichhla bada diameter mit jaata; test pass ho sakta par galat.
-> **Bachaav (copy pe):** ped banao: 1 ka sirf left 2, 2 ke neeche 4 aur 5, 4 ke neeche 6, 5 ke neeche 7. har node pe left + right likho overwrite karte jao to aakhir me kya bacha? 6 se 7 tak rasta kitne edge ka, dekh
 >
-> **Galti:** diameter return  ->  **Sahi:** HEIGHT return `1 + max(left, right)`, diameter by-reference me
-> **Kyun:** parent ko arm ki lambai (height) chahiye, diameter nahi.
-> **Bachaav (copy pe):** [1,2,3,4,5] pe 2 se upar uska jod (1 + 1 = 2) bhejo: 1 pe left + right kya bana? 4 se 3 tak edge gino, kitne? dekh
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `maxDia = left + right`
+>   **Copy pe:** ped banao: 1 ka sirf left 2, 2 ke neeche 4 aur 5, 4 ke neeche 6, 5 ke neeche 7. har node pe left + right likho overwrite karte jao to aakhir me kya bacha? 6 se 7 tak rasta kitne edge ka, dekh
+> - Pehle likha tha: diameter return
+>   **Copy pe:** [1,2,3,4,5] pe 2 se upar uska jod (1 + 1 = 2) bhejo: 1 pe left + right kya bana? 4 se 3 tak edge gino, kitne? dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `maxDia = left + right`  ->  **Sahi:** `maxDia = max(maxDia, left + right)`  **Kyun:** overwrite se pichhla bada diameter mit jaata; test pass ho sakta par galat.
+> - diameter return  ->  **Sahi:** HEIGHT return `1 + max(left, right)`, diameter by-reference me  **Kyun:** parent ko arm ki lambai (height) chahiye, diameter nahi.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -487,15 +501,19 @@ return 1 + max(left,right)           return root->val + max(left,right)         
 > 3. maxDepth(20) ka box: left, right, maxSum = ?, upar kitna bheja, dono baahein ya ek?
 > 4. maxDepth(9) ka box, phir maxDepth(-10) ka box: wahi
 > 5. maxSum me kya bacha? sheet ke DRY-RUN (@15, @7, @20, @9, @-10) se milao; diameter wale box se kya badla, height ki jagah kya, 1 ki jagah kya? dekh
-
-> [!WARNING]
-> **Galti:** `maxSum = 0`  ->  **Sahi:** `maxSum = INT_MIN`
-> **Kyun:** akela `-3` bhi valid path hai; saare minus ho to `0` galat jawab.
-> **Bachaav (copy pe):** akela [-3] pe maxSum = 0 se chalao: kya nikla? 0 jod wala rasta ped me hai kya, dekh
 >
-> **Galti:** arm seedha `left` / `right`  ->  **Sahi:** `max(0, left)`, `max(0, right)`
-> **Kyun:** minus arm lene se sum ghat jaata; `0` = wo arm li hi nahi.
-> **Bachaav (copy pe):** 2 ke neeche -1 wala ped: -1 ki baah seedha jodo to 2 pe rasta kitna? -1 ki baah na lo to kitna? minus baah lene ka koi fayda hua? dekh
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `maxSum = 0`
+>   **Copy pe:** akela [-3] pe maxSum = 0 se chalao: kya nikla? 0 jod wala rasta ped me hai kya, dekh
+> - Pehle likha tha: arm seedha `left` / `right`
+>   **Copy pe:** 2 ke neeche -1 wala ped: -1 ki baah seedha jodo to 2 pe rasta kitna? -1 ki baah na lo to kitna? minus baah lene ka koi fayda hua? dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `maxSum = 0`  ->  **Sahi:** `maxSum = INT_MIN`  **Kyun:** akela `-3` bhi valid path hai; saare minus ho to `0` galat jawab.
+> - arm seedha `left` / `right`  ->  **Sahi:** `max(0, left)`, `max(0, right)`  **Kyun:** minus arm lene se sum ghat jaata; `0` = wo arm li hi nahi.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -576,19 +594,22 @@ buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek
 > 4. pehle kaunsa box chalaoge, left ya right? preorder ka kram dekh ke chun. left box solve(0,0): is range me kitne value, node banna chahiye? range khaali kab maanoge, base ki shart khud likh
 > 5. doosra box chala: ungli (rootIndex) ab kahan hai, root kaun mila? ungli har box ki apni copy hoti to kya milta?
 > 6. saare box ke lautaye node jod ke ped bana; har box ka (rootIndex, root, pivot, range) sheet ke DRY-RUN se milao, dekh
-
-> [!WARNING]
-> **Galti:** `int rootIndex` (value-pass)  ->  **Sahi:** `int &rootIndex` (by-reference)
-> **Kyun:** copy jaati, LEFT ka `rootIndex++` RIGHT tak nahi pahunchta, RIGHT ko galat root milta.
-> **Bachaav (copy pe):** rootIndex copy me jaata maan ke chalao: left call ne 9 liya, right call ko rootIndex kitna mila, preorder me wahan kaun? right ka root 20 aaya? dekh
 >
-> **Galti:** base `l >= r`  ->  **Sahi:** base `l > r`
-> **Kyun:** `l == r` pe ek node banana hai.
-> **Bachaav (copy pe):** leaf 9 ki call solve(0,0) pe base `l >= r` lagao: 9 bana? ped me 9 dikha, dekh
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `int rootIndex` (value-pass)
+>   **Copy pe:** rootIndex copy me jaata maan ke chalao: left call ne 9 liya, right call ko rootIndex kitna mila, preorder me wahan kaun? right ka root 20 aaya? dekh
+> - Pehle likha tha: base `l >= r`
+>   **Copy pe:** leaf 9 ki call solve(0,0) pe base `l >= r` lagao: 9 bana? ped me 9 dikha, dekh
+> - Pehle likha tha: `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya
+>   **Copy pe:** pre = [3,9,20], in = [9,3,20] pe pivot = 1: left 0 .. pivot aur right pivot .. 2 likh ke dekho kaunsa index dono me aaya, aur wo kaun hai? wo pehle hi ban chuka tha kya, dekh
 >
-> **Galti:** `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya  ->  **Sahi:** LEFT = `l .. pivot-1`, RIGHT = `pivot+1 .. r`
-> **Kyun:** `pivot` = root khud hai, wo `newNode` ban chuka. Isliye dono taraf se use chhod do: left uske pehle tak, right uske baad se.
-> **Bachaav (copy pe):** pre = [3,9,20], in = [9,3,20] pe pivot = 1: left 0 .. pivot aur right pivot .. 2 likh ke dekho kaunsa index dono me aaya, aur wo kaun hai? wo pehle hi ban chuka tha kya, dekh
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `int rootIndex` (value-pass)  ->  **Sahi:** `int &rootIndex` (by-reference)  **Kyun:** copy jaati, LEFT ka `rootIndex++` RIGHT tak nahi pahunchta, RIGHT ko galat root milta.
+> - base `l >= r`  ->  **Sahi:** base `l > r`  **Kyun:** `l == r` pe ek node banana hai.
+> - `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya  ->  **Sahi:** LEFT = `l .. pivot-1`, RIGHT = `pivot+1 .. r`  **Kyun:** `pivot` = root khud hai, wo `newNode` ban chuka. Isliye dono taraf se use chhod do: left uske pehle tak, right uske baad se.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -657,15 +678,19 @@ root pe: left height 3, right height 1 -> farak 2 > 1 -> false
 > 4. kahin farak 1 se zyada nikle to ped toota. par box upar ek hi number lautata hai: "toota" ki khabar kaunse number me bhejoge jo kabhi asli height na ho sake?
 > 5. kisi box ko bachche se wo "toota" number mile to aage hisaab karoge ya turant kya karoge? hisaab karke dekh, kya ban jaata?
 > 6. maxDepth(2) (right wala), maxDepth(1): farak nikaal, kya lautaya? isBalanced kis number ko dekh ke kya bolega? dekh
-
-> [!WARNING]
-> **Galti:** left se `-1` aaya phir bhi aage hisaab  ->  **Sahi:** `if (left == -1) return -1;` turant upar bhejo
-> **Kyun:** `-1` sentinel hai, height nahi; aage `abs` / `max` me height jaisa gin jaata.
-> **Bachaav (copy pe):** maano kisi node ko left se -1 aaye aur right 0 ho: abs(-1 - 0) kya aaya? 1 + max(-1, 0) kya bana? upar wale ko ye toota hua dikha ya ek height jaisa? dekh
 >
-> **Galti:** sirf root pe `abs(left - right) > 1` check  ->  **Sahi:** HAR node pe check
-> **Kyun:** root balanced ho sakta par andar koi node imbalanced.
-> **Bachaav (copy pe):** ped banao: root 1, left 2, right 3; 2 ka left 4, 4 ka left 5; 3 ka right 6, 6 ka right 7 root pe farak kitna? 2 pe farak kitna? sirf root dekhte to kya bolte, dekh
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: left se `-1` aaya phir bhi aage hisaab
+>   **Copy pe:** maano kisi node ko left se -1 aaye aur right 0 ho: abs(-1 - 0) kya aaya? 1 + max(-1, 0) kya bana? upar wale ko ye toota hua dikha ya ek height jaisa? dekh
+> - Pehle likha tha: sirf root pe `abs(left - right) > 1` check
+>   **Copy pe:** ped banao: root 1, left 2, right 3; 2 ka left 4, 4 ka left 5; 3 ka right 6, 6 ka right 7 root pe farak kitna? 2 pe farak kitna? sirf root dekhte to kya bolte, dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - left se `-1` aaya phir bhi aage hisaab  ->  **Sahi:** `if (left == -1) return -1;` turant upar bhejo  **Kyun:** `-1` sentinel hai, height nahi; aage `abs` / `max` me height jaisa gin jaata.
+> - sirf root pe `abs(left - right) > 1` check  ->  **Sahi:** HAR node pe check  **Kyun:** root balanced ho sakta par andar koi node imbalanced.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -736,11 +761,16 @@ p=5, q=4: 4 to 5 ke neeche hi hai -> sabse neeche wala common = 5 khud
 > 4. right box lca(1): wahi; kya lautaya?
 > 5. lca(3) me left aur right dono me kya aaya? kya lautaoge?
 > 6. ab p = 5, q = 4 pe lca(3) dobara chala: lca(1) ke bachche (0, 8) kya lautate, lca(1) kya lautata, lca(3) kya? dekh
-
-> [!WARNING]
-> **Galti:** `if (left == NULL && right != NULL) return right;`  ->  **Sahi:** `if (left == NULL) return right;`
-> **Kyun:** dono khali pe neeche root return ho jaata = GALAT; `return right` dono-khali pe `NULL` apne aap deta.
-> **Bachaav (copy pe):** node 6 (dono bachche NULL) pe galti wala `if` aur neeche `return root;` rakh ke chalao: 6 ne upar kya bheja? 6 na p hai na q, upar wale ko kya milna chahiye tha? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `if (left == NULL && right != NULL) return right;`
+>   **Copy pe:** node 6 (dono bachche NULL) pe galti wala `if` aur neeche `return root;` rakh ke chalao: 6 ne upar kya bheja? 6 na p hai na q, upar wale ko kya milna chahiye tha? dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `if (left == NULL && right != NULL) return right;`  ->  **Sahi:** `if (left == NULL) return right;`  **Kyun:** dono khali pe neeche root return ho jaata = GALAT; `return right` dono-khali pe `NULL` apne aap deta.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -803,11 +833,16 @@ root se LEAF tak poora rasta: 5+4+11 = 20 -> true
 > 3. hasPathSum(4, ?) ka box: leaf? left box ko kitna?
 > 4. hasPathSum(11, ?) ka box: leaf? to kya check karoge, kya lautaya?
 > 5. upar jaate hue har box me left aur right ka jawab kaise joda? 8 wale box chalane pade? dekh
-
-> [!WARNING]
-> **Galti:** beech ke node pe / recursion-result se leaf maan ke check  ->  **Sahi:** LEAF = asli bachche `!root->left && !root->right`, wahin check
-> **Kyun:** beech ke node pe match = path adhoora.
-> **Bachaav (copy pe):** [1,2], target=1 (1 ka left 2): 1 pe hi check karo: bacha 1 == val 1, true bola? par 1 se leaf tak rasta kaunsa aur uska jod kitna? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: beech ke node pe / recursion-result se leaf maan ke check
+>   **Copy pe:** [1,2], target=1 (1 ka left 2): 1 pe hi check karo: bacha 1 == val 1, true bola? par 1 se leaf tak rasta kaunsa aur uska jod kitna? dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - beech ke node pe / recursion-result se leaf maan ke check  ->  **Sahi:** LEAF = asli bachche `!root->left && !root->right`, wahin check  **Kyun:** beech ke node pe match = path adhoora.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -860,15 +895,19 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 > 4. temp ko ans me kab daaloge? daal
 > 5. queue khaali hone tak dohra, har level ki ginti likh
 > 6. ginti ki jagah har baar queue ka abhi ka size padhte to level 0 me kya aata? dekh
-
-> [!WARNING]
-> **Galti:** loop me `i < q.size()`  ->  **Sahi:** `sz = q.size()` for se PEHLE pakdo
-> **Kyun:** loop me push se size badhta, agle level ke node is level me ghus jaate.
-> **Bachaav (copy pe):** level 0 pe for me har baar q.size() dobara padho: 3 nikala, 9 aur 20 daale, ab i = 1 < q.size() = ? 9 kis level ke dabbe me gaya? dekh
 >
-> **Galti:** `if (!root) return ans;` nahi likha  ->  **Sahi:** shuru me `if (!root) return ans;`
-> **Kyun:** warna `NULL` push hota, `->val` pe crash.
-> **Bachaav (copy pe):** khaali ped (root NULL) pe seedha q.push(root) karo: pop karke curr->val kya padhoge? dekh
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: loop me `i < q.size()`
+>   **Copy pe:** level 0 pe for me har baar q.size() dobara padho: 3 nikala, 9 aur 20 daale, ab i = 1 < q.size() = ? 9 kis level ke dabbe me gaya? dekh
+> - Pehle likha tha: `if (!root) return ans;` nahi likha
+>   **Copy pe:** khaali ped (root NULL) pe seedha q.push(root) karo: pop karke curr->val kya padhoge? dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - loop me `i < q.size()`  ->  **Sahi:** `sz = q.size()` for se PEHLE pakdo  **Kyun:** loop me push se size badhta, agle level ke node is level me ghus jaate.
+> - `if (!root) return ans;` nahi likha  ->  **Sahi:** shuru me `if (!root) return ans;`  **Kyun:** warna `NULL` push hota, `->val` pe crash.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -933,11 +972,16 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 > 3. har pop pe dekh: ye level ka aakhri hai? i aur sz se kaise pata chalega? aakhri ho to ans me
 > 4. bachche queue me daal; agle level pe dohra
 > 5. ans likh, daayein khade hoke dekhe se milao; baayein se dekhte to kaunsa i? dekh
-
-> [!WARNING]
-> **Galti:** `i == sz`  ->  **Sahi:** `i == sz - 1`
-> **Kyun:** `i` 0-based hai, `sz` tak pahunchta hi nahi.
-> **Bachaav (copy pe):** [1,2,3,null,5,null,4] ka level 1 [2,3], sz = 2: i kaunse-kaunse value leta? `i == sz` kabhi sach hua? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `i == sz`
+>   **Copy pe:** [1,2,3,null,5,null,4] ka level 1 [2,3], sz = 2: i kaunse-kaunse value leta? `i == sz` kabhi sach hua? dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `i == sz`  ->  **Sahi:** `i == sz - 1`  **Kyun:** `i` 0-based hai, `sz` tak pahunchta hi nahi.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1001,11 +1045,16 @@ vector<int> rightSideView(TreeNode *root) { // daaye se har level ka SIRF right-
 > 3. level khatam: levelCounter dekh ke kaise pata chalega ulta karna hai? kar
 > 4. levelCounter++ kab, ulta wale check se pehle ya baad? likh, phir temp ans me
 > 5. har level pe dohra, ans likh, e.g. se milao; ++ pehle karte to kya aata? dekh
-
-> [!WARNING]
-> **Galti:** `levelCounter++` reverse check se PEHLE  ->  **Sahi:** reverse check ke BAAD `levelCounter++` (`levelCounter = 0` se shuru)
-> **Kyun:** pehle badhaya to root level hi ulta ho jaata.
-> **Bachaav (copy pe):** levelCounter = 0 se, ++ check se PEHLE karke [3,9,20,null,null,15,7] chalao: level 1 ([9,20]) pe check ke waqt counter kitna? wo level ulta hua? jawab [20,9] maangta, dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `levelCounter++` reverse check se PEHLE
+>   **Copy pe:** levelCounter = 0 se, ++ check se PEHLE karke [3,9,20,null,null,15,7] chalao: level 1 ([9,20]) pe check ke waqt counter kitna? wo level ulta hua? jawab [20,9] maangta, dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `levelCounter++` reverse check se PEHLE  ->  **Sahi:** reverse check ke BAAD `levelCounter++` (`levelCounter = 0` se shuru)  **Kyun:** pehle badhaya to root level hi ulta ho jaata.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1075,15 +1124,19 @@ sabse PAAS wala leaf maanga: 3 -> 9 = 2 node
 > 4. leaf nahi to bachche queue me daal
 > 5. level poora: depth++ kab, kisi pop ke andar ya level ke baad? phir agla level
 > 6. jawab likh, root se us leaf tak node gin ke milao; 2 -> 3 -> 4 seedhi line pe bhi chala, dekh
-
-> [!WARNING]
-> **Galti:** DFS `1 + min(leftD, rightD)`  ->  **Sahi:** BFS, pehla leaf mile to `return depth + 1`
-> **Kyun:** NULL child ko depth 0 maan leta, skew tree (2->3->4) pe galat jawab.
-> **Bachaav (copy pe):** 2 -> 3 -> 4 (seedhi line, sab right child) pe 1 + min(leftD, rightD) chalao: 2 pe leftD kitna, jawab kya aaya? 2 leaf hai kya? dekh
 >
-> **Galti:** `depth++` for ke andar  ->  **Sahi:** `depth++` for ke BAHAR
-> **Kyun:** level POORA hone pe hi ek depth badhti.
-> **Bachaav (copy pe):** ped: 1 ke neeche 2, 3; 2 ka left 4, 3 ka right 5. depth++ for ke andar rakh ke chalao level 2 pe 4 milne tak depth kitni baar badhi, kya lautaya? root se 4 tak kitne node, dekh
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: DFS `1 + min(leftD, rightD)`
+>   **Copy pe:** 2 -> 3 -> 4 (seedhi line, sab right child) pe 1 + min(leftD, rightD) chalao: 2 pe leftD kitna, jawab kya aaya? 2 leaf hai kya? dekh
+> - Pehle likha tha: `depth++` for ke andar
+>   **Copy pe:** ped: 1 ke neeche 2, 3; 2 ka left 4, 3 ka right 5. depth++ for ke andar rakh ke chalao level 2 pe 4 milne tak depth kitni baar badhi, kya lautaya? root se 4 tak kitne node, dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - DFS `1 + min(leftD, rightD)`  ->  **Sahi:** BFS, pehla leaf mile to `return depth + 1`  **Kyun:** NULL child ko depth 0 maan leta, skew tree (2->3->4) pe galat jawab.
+> - `depth++` for ke andar  ->  **Sahi:** `depth++` for ke BAHAR  **Kyun:** level POORA hone pe hi ek depth badhti.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1155,11 +1208,16 @@ chhote se bade: 1 2 3 4 5 6 -> teesra = 3
 > 2. inorder ke box chala: left box poora, push, right box; res line bharti ja
 > 3. res line poori likh, neeche index 0, 1, 2 ...
 > 4. teesra chhota kaun, kis index pe? ans[?] me k se kya likhoge? dekh
-
-> [!WARNING]
-> **Galti:** `ans[k]`  ->  **Sahi:** `ans[k - 1]`
-> **Kyun:** k 1-based hai, vector 0-based.
-> **Bachaav (copy pe):** [2,1,3], k=1 pe inorder line likho aur ans[k] padho: kya mila? sabse chhota kaun tha, dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `ans[k]`
+>   **Copy pe:** [2,1,3], k=1 pe inorder line likho aur ans[k] padho: kya mila? sabse chhota kaun tha, dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `ans[k]`  ->  **Sahi:** `ans[k - 1]`  **Kyun:** k 1-based hai, vector 0-based.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1215,19 +1273,22 @@ int kthSmallest(TreeNode *root, int k) {
 > 3. 4 ke bachche NULL: kya lautate? 4 ka box kya lautaya?
 > 4. right box solve(6, ?, ?), uske left solve(3, ?, ?): 3 ki seema likh, 3 usme hai? barabar hota to?
 > 5. boxes ke jawab upar kaise jode, root ne kya lautaya? dekh
-
-> [!WARNING]
-> **Galti:** sirf turant child se compare  ->  **Sahi:** `(mini, maxi)` window neeche carry
-> **Kyun:** [5,4,6,null,null,3,7]: 3 < 6 theek, par 3 node 5 ke right me hai aur 3 < 5 -> galat.
-> **Bachaav (copy pe):** 3 ko sirf parent 6 se milao: theek laga? ab 5 se milao: 3 5 ke kis taraf baitha hai? dekh
 >
-> **Galti:** `< mini || > maxi`  ->  **Sahi:** `<= mini || >= maxi`
-> **Kyun:** barabar bhi galat, BST me duplicate nahi.
-> **Bachaav (copy pe):** [2,2] (2 ka left 2) pe `< mini || > maxi` chalao: neeche wala 2, seema (-inf, 2) me pass hua? BST me barabar value chalegi? dekh
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: sirf turant child se compare
+>   **Copy pe:** 3 ko sirf parent 6 se milao: theek laga? ab 5 se milao: 3 5 ke kis taraf baitha hai? dekh
+> - Pehle likha tha: `< mini || > maxi`
+>   **Copy pe:** [2,2] (2 ka left 2) pe `< mini || > maxi` chalao: neeche wala 2, seema (-inf, 2) me pass hua? BST me barabar value chalegi? dekh
+> - Pehle likha tha: `solve(root, INT_MIN, INT_MAX)`
+>   **Copy pe:** [2147483647] pe solve(root, INT_MIN, INT_MAX): root->val >= maxi sach hua? akela node wala ped galat ho sakta hai kya? dekh
 >
-> **Galti:** `solve(root, INT_MIN, INT_MAX)`  ->  **Sahi:** `solve(root, LLONG_MIN, LLONG_MAX)` (long long)
-> **Kyun:** `[2147483647]` me node khud `INT_MAX`, strict `>=` se false aata, sahi true.
-> **Bachaav (copy pe):** [2147483647] pe solve(root, INT_MIN, INT_MAX): root->val >= maxi sach hua? akela node wala ped galat ho sakta hai kya? dekh
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - sirf turant child se compare  ->  **Sahi:** `(mini, maxi)` window neeche carry  **Kyun:** [5,4,6,null,null,3,7]: 3 < 6 theek, par 3 node 5 ke right me hai aur 3 < 5 -> galat.
+> - `< mini || > maxi`  ->  **Sahi:** `<= mini || >= maxi`  **Kyun:** barabar bhi galat, BST me duplicate nahi.
+> - `solve(root, INT_MIN, INT_MAX)`  ->  **Sahi:** `solve(root, LLONG_MIN, LLONG_MAX)` (long long)  **Kyun:** `[2147483647]` me node khud `INT_MAX`, strict `>=` se false aata, sahi true.
+>
+> </details>
 
 **CODE**
 ```cpp

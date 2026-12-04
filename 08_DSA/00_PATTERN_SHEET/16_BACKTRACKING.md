@@ -82,15 +82,19 @@
 > 4. wapas aaye: "chhodo" wali call se pehle temp ka kya karna? karo, phir chhodo wali call.
 > 5. har level pe yahi. poora ped banao, har ↓ ↑ likho, ans gino.
 > 6. sheet ke RECURSION TREE se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `temp.pop_back()` EXCLUDE call ke baad (ya bhool gaya)  ->  **Sahi:** `pop_back()` EXCLUDE call se PEHLE
-> **Kyun:** warna exclude wale raaste me bhi wo element chipka rehta.
-> **Bachaav (copy pe):** [1] ke baad "2 lo" -> [1,2] record. ab "2 chhodo" wali daal pe temp me kya hona chahiye? pop abhi tak nahi hua to temp kya hai, record kya hua?
 >
-> **Galti:** `temp` helper ke andar banaya  ->  **Sahi:** caller me EK baar banao, by-ref pass
-> **Kyun:** helper me banaya to har call ka naya `temp`, shared path pe push / pop hota hi nahi.
-> **Bachaav (copy pe):** har solve() call ke liye naya kaagaz bana diya. 1 wali call ne apne kaagaz pe push kiya, agli call ka kaagaz khaali. [1,2] kabhi ek kaagaz pe bana? kaagaz kahan ek baar banana tha?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `temp.pop_back()` EXCLUDE call ke baad (ya bhool gaya)
+>   **Copy pe:** [1] ke baad "2 lo" -> [1,2] record. ab "2 chhodo" wali daal pe temp me kya hona chahiye? pop abhi tak nahi hua to temp kya hai, record kya hua?
+> - Pehle likha tha: `temp` helper ke andar banaya
+>   **Copy pe:** har solve() call ke liye naya kaagaz bana diya. 1 wali call ne apne kaagaz pe push kiya, agli call ka kaagaz khaali. [1,2] kabhi ek kaagaz pe bana? kaagaz kahan ek baar banana tha?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `temp.pop_back()` EXCLUDE call ke baad (ya bhool gaya)  ->  **Sahi:** `pop_back()` EXCLUDE call se PEHLE  **Kyun:** warna exclude wale raaste me bhi wo element chipka rehta.
+> - `temp` helper ke andar banaya  ->  **Sahi:** caller me EK baar banao, by-ref pass  **Kyun:** helper me banaya to har call ka naya `temp`, shared path pe push / pop hota hi nahi.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -190,11 +194,16 @@ Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Kram badla 
 > 4. temp kitna lamba ho to record?
 > 5. wapas aate kya-kya undo karna, sirf pop kaafi? used kataar dekho.
 > 6. sab raaste chalao, sheet ki jagah1-jagah2-jagah3 kataar se milao. dekh.
-
-> [!WARNING]
-> **Galti:** un-choose me sirf `temp.pop_back()`  ->  **Sahi:** `temp.pop_back()` + `used[i] = false` dono
-> **Kyun:** `used` true hi reh gaya to aage ke arrangements me wo element band.
-> **Bachaav (copy pe):** nums = [1,2]: [1,2] bana, wapas aaye, sirf pop kiye. used = [T,T] hi raha. ab pehle khaane me 2 rakha, doosre me 1 aa sakta? [2,1] bana?
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: un-choose me sirf `temp.pop_back()`
+>   **Copy pe:** nums = [1,2]: [1,2] bana, wapas aaye, sirf pop kiye. used = [T,T] hi raha. ab pehle khaane me 2 rakha, doosre me 1 aa sakta? [2,1] bana?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - un-choose me sirf `temp.pop_back()`  ->  **Sahi:** `temp.pop_back()` + `used[i] = false` dono  **Kyun:** `used` true hi reh gaya to aage ke arrangements me wo element band.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -254,15 +263,19 @@ Sirf aage wala chuna, isliye [2,1] kabhi nahi banta -> 3 + 2 + 1 = 6
 > 3. loop i index se kahan tak (n shaamil?): daalo, neeche, nikaalo. neeche ka loop kahan se shuru?
 > 4. temp kitna ho to record?
 > 5. ped banao, sab gino. sheet ki kataar (1 -> 2,3,4 ...) se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `i < n`  ->  **Sahi:** `i <= n`
-> **Kyun:** `n` khud bhi ek number hai, chhoot jaata.
-> **Bachaav (copy pe):** n = 3, k = 2: loop `i < 3` me i kaun-kaun bane? [1,3] aur [2,3] bane?
 >
-> **Galti:** caller `solve(n, k, ans, 0, temp)`  ->  **Sahi:** `solve(n, k, ans, 1, temp)`
-> **Kyun:** numbers 1..n hain, 0 nahi.
-> **Bachaav (copy pe):** n = 2, k = 1: caller 0 se chalaya to pehla push kaunsa number? jawab me kya aaya? numbers kahan se shuru hote hain?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `i < n`
+>   **Copy pe:** n = 3, k = 2: loop `i < 3` me i kaun-kaun bane? [1,3] aur [2,3] bane?
+> - Pehle likha tha: caller `solve(n, k, ans, 0, temp)`
+>   **Copy pe:** n = 2, k = 1: caller 0 se chalaya to pehla push kaunsa number? jawab me kya aaya? numbers kahan se shuru hote hain?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `i < n`  ->  **Sahi:** `i <= n`  **Kyun:** `n` khud bhi ek number hai, chhoot jaata.
+> - caller `solve(n, k, ans, 0, temp)`  ->  **Sahi:** `solve(n, k, ans, 1, temp)`  **Kyun:** numbers 1..n hain, 0 nahi.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -318,15 +331,19 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 > 4. wapas aake nikaalo, agla i.
 > 5. poora ped, har ↓ ↑ likho. [3,2] kyun nahi bana?
 > 6. sheet ke RECURSION TREE se milao. dekh.
-
-> [!WARNING]
-> **Galti:** recurse me `i + 1`  ->  **Sahi:** `i` (include / exclude form me `index` same)
-> **Kyun:** `i + 1` se 2 dobara nahi le sakte, `[2,2,3]` chhoot jaata.
-> **Bachaav (copy pe):** candidates = [2,3], target = 4: [2] liya, t = 2. `i + 1` se agli call me kaun aa sakta? [2,2] bana?
 >
-> **Galti:** `target < 0` prune neeche  ->  **Sahi:** `if (target < 0) return;` sabse upar
-> **Kyun:** warna target minus hone ke baad bhi recursion bekaar gehra jaata.
-> **Bachaav (copy pe):** candidates = [2], target = 1: [2] t = -1. check neeche hai to t = -1 pe bhi 2 lete gaye (index wahi): t = -3, -5 ... ye kab rukta? check kahan hona chahiye tha?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: recurse me `i + 1`
+>   **Copy pe:** candidates = [2,3], target = 4: [2] liya, t = 2. `i + 1` se agli call me kaun aa sakta? [2,2] bana?
+> - Pehle likha tha: `target < 0` prune neeche
+>   **Copy pe:** candidates = [2], target = 1: [2] t = -1. check neeche hai to t = -1 pe bhi 2 lete gaye (index wahi): t = -3, -5 ... ye kab rukta? check kahan hona chahiye tha?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - recurse me `i + 1`  ->  **Sahi:** `i` (include / exclude form me `index` same)  **Kyun:** `i + 1` se 2 dobara nahi le sakte, `[2,2,3]` chhoot jaata.
+> - `target < 0` prune neeche  ->  **Sahi:** `if (target < 0) return;` sabse upar  **Kyun:** warna target minus hone ke baad bhi recursion bekaar gehra jaata.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -512,6 +529,16 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 > 4. har call ka index aur loop ka i kaagaz pe likhte chalo.
 > 5. doosra 2 kab chhodna: root pe i = 2 aur [1] wali call me? kab nahi chhodna: [2] wali call me i = index?
 > 6. ans gino, koi dohra? [2,2] bana? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: loop ke andar `temp.push_back(nums[index])`
+>   **Copy pe:** nums = [1,2], root call index = 0. loop i = 1 wale chakkar me kaunsa number daalna tha? `nums[index]` se kaunsa daala? [2] bana?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - loop ke andar `temp.push_back(nums[index])`  ->  **Sahi:** `temp.push_back(nums[i])`  **Kyun:** for loop me har chakkar ka number `i` pe hai; `index` pe likha to har chakkar me wahi pehla number daalta rahega.
+>
+> </details>
 
 > [!IMPORTANT]
 > **i aur index ALAG (debugger se dekha):**
@@ -525,11 +552,6 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 > // for loop wale form me recurse `i + 1` (jo number abhi liya uske aage se). `index + 1` tab, jab for loop nahi (include / exclude form).
 > // dupe check `i != index` isliye: loop khud i badha raha, index ko nahi chhoona; us call ka pehla number (i == index) kabhi skip nahi.
 > // `i != index` (yahan) aur `i > index` (combination sum II) = EK HI cheez: i hamesha index se shuru hota, kabhi chhota nahi, to "barabar nahi" = "bada". Jo yaad aaye wo likho.
-
-> [!WARNING]
-> **Galti:** loop ke andar `temp.push_back(nums[index])`  ->  **Sahi:** `temp.push_back(nums[i])`
-> **Kyun:** for loop me har chakkar ka number `i` pe hai; `index` pe likha to har chakkar me wahi pehla number daalta rahega.
-> **Bachaav (copy pe):** nums = [1,2], root call index = 0. loop i = 1 wale chakkar me kaunsa number daalna tha? `nums[index]` se kaunsa daala? [2] bana?
 
 **CODE**
 ```cpp
@@ -595,19 +617,22 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 > 4. paas hua to mark, agla akshar, chaaron taraf. koi taraf true laayi to?
 > 5. koi nahi laayi to wapas jaane se pehle mark ka kya? word poora kab hua?
 > 6. sheet ka DRY-RUN "AAB" (CAA / AAA / BCD) bhi chalao: pehla A fail hua to agla start? kahin na mila to ant me kya? dekh.
-
-> [!WARNING]
-> **Galti:** loop me `if (solve(...) == false) return false;`  ->  **Sahi:** loop me sirf true pe `return true`, loop ke BAAD `return false`
-> **Kyun:** pehla start fail hote hi poora false, baaki start dekhe hi nahi (neeche DRY-RUN "AAB").
-> **Bachaav (copy pe):** A B / A C, word "AC": (0,0) wala A fail hua. wahin return false kiya to (1,0) wala A try hua? jawab kya tha?
 >
-> **Galti:** `exist()` ke end me `return true`  ->  **Sahi:** end me `return false`
-> **Kyun:** `word[0]` kahin na mila to loop kuch nahi karta, aur `return true` = jhootha "mila".
-> **Bachaav (copy pe):** word "Z": grid me Z kahin nahi, loop me kuch nahi hua. end me true diya, Z mila tha?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: loop me `if (solve(...) == false) return false;`
+>   **Copy pe:** A B / A C, word "AC": (0,0) wala A fail hua. wahin return false kiya to (1,0) wala A try hua? jawab kya tha?
+> - Pehle likha tha: `exist()` ke end me `return true`
+>   **Copy pe:** word "Z": grid me Z kahin nahi, loop me kuch nahi hua. end me true diya, Z mila tha?
+> - Pehle likha tha: `vis[i][j] = false` (un-mark) nahi
+>   **Copy pe:** board ek row B A A, word "AAB": idx 1 wale A se chalo -> idx 2 A -> aage B nahi, fail. un-mark nahi kiya to idx 1, 2 ka vis kya hai? ab idx 2 wale A se idx 1 pe ja sakte? AAB mila?
 >
-> **Galti:** `vis[i][j] = false` (un-mark) nahi  ->  **Sahi:** 4 call ke baad `vis[i][j] = false`
-> **Kyun:** warna wo cell doosre raaste ke liye band reh jaata.
-> **Bachaav (copy pe):** board ek row B A A, word "AAB": idx 1 wale A se chalo -> idx 2 A -> aage B nahi, fail. un-mark nahi kiya to idx 1, 2 ka vis kya hai? ab idx 2 wale A se idx 1 pe ja sakte? AAB mila?
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - loop me `if (solve(...) == false) return false;`  ->  **Sahi:** loop me sirf true pe `return true`, loop ke BAAD `return false`  **Kyun:** pehla start fail hote hi poora false, baaki start dekhe hi nahi (neeche DRY-RUN "AAB").
+> - `exist()` ke end me `return true`  ->  **Sahi:** end me `return false`  **Kyun:** `word[0]` kahin na mila to loop kuch nahi karta, aur `return true` = jhootha "mila".
+> - `vis[i][j] = false` (un-mark) nahi  ->  **Sahi:** 4 call ke baad `vis[i][j] = false`  **Kyun:** warna wo cell doosre raaste ke liye band reh jaata.
+>
+> </details>
 
 ### DRY-RUN "AAB"
 
@@ -691,15 +716,19 @@ bool exist(vector<vector<char>> &board, string word) {
 > 3. ')' kab daal sakte: "())(" banao, kahan bigda, close kis se aage nikla?
 > 4. ek node pe dono sach ho to kitni daal niklengi? dono likho.
 > 5. record kab? sab patte gino. dekh.
-
-> [!WARNING]
-> **Galti:** `else if` likha  ->  **Sahi:** dono alag `if`
-> **Kyun:** `open < n` aur `close < open` dono ek saath sach ho sakte hain, aur dono raaste banane hain.
-> **Bachaav (copy pe):** "(" pe open = 1, close = 0: dono rule check karo, dono sach? else if se kaunsi daal bani, kaunsi nahi? "()()" bana?
 >
-> **Galti:** dono branch pe `return solve(...)`  ->  **Sahi:** sirf `solve(...)`, return nahi
-> **Kyun:** pehle `return` pe function khatam, doosra branch chalta hi nahi, isliye sirf 1 string banti.
-> **Bachaav (copy pe):** "" se `return solve(...'(')`: wo call poori hoke wapas aayi, phir ')' wali line tak pahunche? n = 2 pe kitni string bani?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `else if` likha
+>   **Copy pe:** "(" pe open = 1, close = 0: dono rule check karo, dono sach? else if se kaunsi daal bani, kaunsi nahi? "()()" bana?
+> - Pehle likha tha: dono branch pe `return solve(...)`
+>   **Copy pe:** "" se `return solve(...'(')`: wo call poori hoke wapas aayi, phir ')' wali line tak pahunche? n = 2 pe kitni string bani?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `else if` likha  ->  **Sahi:** dono alag `if`  **Kyun:** `open < n` aur `close < open` dono ek saath sach ho sakte hain, aur dono raaste banane hain.
+> - dono branch pe `return solve(...)`  ->  **Sahi:** sirf `solve(...)`, return nahi  **Kyun:** pehle `return` pe function khatam, doosra branch chalta hi nahi, isliye sirf 1 string banti.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -743,15 +772,19 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 > 3. solve(index 0): digits[index] ke akshar nikaalo, har akshar pe: daalo, agle index pe neeche, nikaalo.
 > 4. index kahan pahunche to record?
 > 5. "23" ka ped banao, gino. dekh.
-
-> [!WARNING]
-> **Galti:** `ans` GLOBAL rakha  ->  **Sahi:** `ans` function ke andar, `solve()` me reference se
-> **Kyun:** ek hi program me function do baar bula to pichhle jawab bhi jud jaate ("2" pe 3 ki jagah 12).
-> **Bachaav (copy pe):** function ko "2" ke saath do baar bulao, ans bahar ka hai. doosri baar ke baad ans me kitne shabd? hone kitne chahiye?
 >
-> **Galti:** `digits == ""` pe `[""]`  ->  **Sahi:** `return {};` (khaali LIST)
-> **Kyun:** check na ho to base turant `""` push kar deta, jabki koi ank nahi to koi shabd nahi.
-> **Bachaav (copy pe):** digits = "": index 0, size 0, base sach? temp "" push hua to jawab kya bana? koi ank nahi to kitne shabd hone chahiye?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `ans` GLOBAL rakha
+>   **Copy pe:** function ko "2" ke saath do baar bulao, ans bahar ka hai. doosri baar ke baad ans me kitne shabd? hone kitne chahiye?
+> - Pehle likha tha: `digits == ""` pe `[""]`
+>   **Copy pe:** digits = "": index 0, size 0, base sach? temp "" push hua to jawab kya bana? koi ank nahi to kitne shabd hone chahiye?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `ans` GLOBAL rakha  ->  **Sahi:** `ans` function ke andar, `solve()` me reference se  **Kyun:** ek hi program me function do baar bula to pichhle jawab bhi jud jaate ("2" pe 3 ki jagah 12).
+> - `digits == ""` pe `[""]`  ->  **Sahi:** `return {};` (khaali LIST)  **Kyun:** check na ho to base turant `""` push kar deta, jabki koi ank nahi to koi shabd nahi.
+>
+> </details>
 
 **CODE**
 ```cpp

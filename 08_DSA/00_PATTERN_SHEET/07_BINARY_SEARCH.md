@@ -56,15 +56,19 @@
 > 3. nums[mid] ko target se milao: chhota to target kis taraf, mid dobara dekhna? low ya high kaise khiskega?
 > 4. phir mid nikaal, dohra. low aur high ek hi dabbe pe aa gaye to wo dabba check hona chahiye? while ki shart?
 > 5. mila to kya lautao, ungliyan cross ho gayi to? dekh.
-
-> [!WARNING]
-> **Galti:** `while (low < high)`  ->  **Sahi:** `while (low <= high)`
-> **Kyun:** `[5], 5` pe `<` se loop chalta hi nahi -> -1, sahi 0.
-> **Bachaav (copy pe):** [5], 5 pe ek dabba, low = high = 0. while (low < high) chalao: loop ek baar bhi chala? kya lautaya? wo ek dabba check hua? dekh.
 >
-> **Galti:** `mid = (low + high) / 2`  ->  **Sahi:** `mid = low + (high - low) / 2`
-> **Kyun:** bade low + high pe overflow.
-> **Bachaav (copy pe):** chhote number pe paper pe nahi dikhega: low aur high dono 2 arab ke paas ho to low + high int me samaata? mid ko "low se kitna aage" likh ke dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `while (low < high)`
+>   **Copy pe:** [5], 5 pe ek dabba, low = high = 0. while (low < high) chalao: loop ek baar bhi chala? kya lautaya? wo ek dabba check hua? dekh.
+> - Pehle likha tha: `mid = (low + high) / 2`
+>   **Copy pe:** chhote number pe paper pe nahi dikhega: low aur high dono 2 arab ke paas ho to low + high int me samaata? mid ko "low se kitna aage" likh ke dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `while (low < high)`  ->  **Sahi:** `while (low <= high)`  **Kyun:** `[5], 5` pe `<` se loop chalta hi nahi -> -1, sahi 0.
+> - `mid = (low + high) / 2`  ->  **Sahi:** `mid = low + (high - low) / 2`  **Kyun:** bade low + high pe overflow.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -101,11 +105,16 @@ int search(vector<int> &nums, int target) {
 > 2. basic BS chala: mid, milao, khiska. har kadam likh.
 > 3. ungliyan cross ho gayi: low aur high kahan hain?
 > 4. 4 ko kahan daalna tha, kaunsi ungli wahan hai? target 7 aur 0 pe bhi chala ke dekh.
-
-> [!WARNING]
-> **Galti:** na mile to `return -1`  ->  **Sahi:** `return low`
-> **Kyun:** loop ke baad low = daalne ki jagah (`[1,3,5,6], 2` -> 1).
-> **Bachaav (copy pe):** [1,3], 2 pe basic BS chalao jab tak ungliyan cross na ho, phir -1 lautao. sawaal ne "na mile to" kya maanga? loop ke baad low ki ungli kis dabbe pe hai? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: na mile to `return -1`
+>   **Copy pe:** [1,3], 2 pe basic BS chalao jab tak ungliyan cross na ho, phir -1 lautao. sawaal ne "na mile to" kya maanga? loop ke baad low ki ungli kis dabbe pe hai? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - na mile to `return -1`  ->  **Sahi:** `return low`  **Kyun:** loop ke baad low = daalne ki jagah (`[1,3,5,6], 2` -> 1).
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -158,19 +167,22 @@ DRY-RUN ([5,7,7,8,8,10], target 8):
 > 4. PASS 2 (aakhri 8): ungliyan kahan se shuru, PASS 1 ki bachi jagah se?
 > 5. mila to ans[1], ab kaunsi ungli? poora chala.
 > 6. sheet ke DRY-RUN se line-line milao. dekh.
-
-> [!WARNING]
-> **Galti:** PASS 2 se pehle `low`, `high` reset nahi  ->  **Sahi:** `low = 0, high = n - 1` dobara
-> **Kyun:** warna PASS 2 PASS 1 ki bachi jagah se shuru hota.
-> **Bachaav (copy pe):** [8,8] pe PASS 1 ke baad low, high jaise hain waise PASS 2 chalao: loop chala? ans[1] kya aaya? dekh.
 >
-> **Galti:** mila to dono pointer hilaaye  ->  **Sahi:** sirf EK (FIRST: `high = mid - 1`, LAST: `low = mid + 1`)
-> **Kyun:** us taraf aur chalna hai jahan pehla / aakhri ho sakta.
-> **Bachaav (copy pe):** [8,8,8] pe PASS 1 me mila to low aur high dono hilao: mid 1 pe mila to bacha range kya? idx 0 dekha gaya? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: PASS 2 se pehle `low`, `high` reset nahi
+>   **Copy pe:** [8,8] pe PASS 1 ke baad low, high jaise hain waise PASS 2 chalao: loop chala? ans[1] kya aaya? dekh.
+> - Pehle likha tha: mila to dono pointer hilaaye
+>   **Copy pe:** [8,8,8] pe PASS 1 me mila to low aur high dono hilao: mid 1 pe mila to bacha range kya? idx 0 dekha gaya? dekh.
+> - Pehle likha tha: `ans.push_back(mid)`
+>   **Copy pe:** [8,8] pe har mile pe push_back karo: ans me kitne number aaye, kaunsa pehla kaunsa aakhri? dekh.
 >
-> **Galti:** `ans.push_back(mid)`  ->  **Sahi:** `ans(2, -1)` aur `ans[0]` / `ans[1]` set
-> **Kyun:** mila to ruke nahi, push_back har mile pe naya jod deta.
-> **Bachaav (copy pe):** [8,8] pe har mile pe push_back karo: ans me kitne number aaye, kaunsa pehla kaunsa aakhri? dekh.
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - PASS 2 se pehle `low`, `high` reset nahi  ->  **Sahi:** `low = 0, high = n - 1` dobara  **Kyun:** warna PASS 2 PASS 1 ki bachi jagah se shuru hota.
+> - mila to dono pointer hilaaye  ->  **Sahi:** sirf EK (FIRST: `high = mid - 1`, LAST: `low = mid + 1`)  **Kyun:** us taraf aur chalna hai jahan pehla / aakhri ho sakta.
+> - `ans.push_back(mid)`  ->  **Sahi:** `ans(2, -1)` aur `ans[0]` / `ans[1]` set  **Kyun:** mila to ruke nahi, push_back har mile pe naya jod deta.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -328,15 +340,19 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 > 4. jo aadha seedha hai, target uske dono kinaaron ke beech hai? kinaare wala khud target ho sakta: shart me barabar? haan to wahi aadha rakh, nahi to doosra.
 > 5. warna right aadha seedha: wahi check, mid se high tak.
 > 6. chala jab tak mile ya ungliyan cross. target = 3 pe bhi chala, kya lautaoge? dekh.
-
-> [!WARNING]
-> **Galti:** `nums[low] < nums[mid]`  ->  **Sahi:** `nums[low] <= nums[mid]`
-> **Kyun:** `low == mid` pe left aadha ek hi element, wo bhi sorted; `<` se `[3,1], 1` pe -1, sahi 1.
-> **Bachaav (copy pe):** [3,1], target 1 pe nums[low] < nums[mid] chalao: low = mid = 0, shart sach hui? phir kaunsa aadha sorted maana, kya lautaya? ek akela dabba sorted hai ya nahi? dekh.
 >
-> **Galti:** range me `target > nums[low]`  ->  **Sahi:** `target >= nums[low]` (aur right me `<= nums[high]`)
-> **Kyun:** boundary khud answer ho sakti (`[4,5,6,7,0,1,2], 4` pe `>` se -1, sahi 0); mid pe `<` / `<=` farak nahi, wo pehle hi return.
-> **Bachaav (copy pe):** [4,5,6,7,0,1,2], target 4 pe range ki shart target > nums[low] rakho: mid 3 pe 4 > 4 sach? kaunsa aadha phenka, 4 kahan baitha tha? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `nums[low] < nums[mid]`
+>   **Copy pe:** [3,1], target 1 pe nums[low] < nums[mid] chalao: low = mid = 0, shart sach hui? phir kaunsa aadha sorted maana, kya lautaya? ek akela dabba sorted hai ya nahi? dekh.
+> - Pehle likha tha: range me `target > nums[low]`
+>   **Copy pe:** [4,5,6,7,0,1,2], target 4 pe range ki shart target > nums[low] rakho: mid 3 pe 4 > 4 sach? kaunsa aadha phenka, 4 kahan baitha tha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `nums[low] < nums[mid]`  ->  **Sahi:** `nums[low] <= nums[mid]`  **Kyun:** `low == mid` pe left aadha ek hi element, wo bhi sorted; `<` se `[3,1], 1` pe -1, sahi 1.
+> - range me `target > nums[low]`  ->  **Sahi:** `target >= nums[low]` (aur right me `<= nums[high]`)  **Kyun:** boundary khud answer ho sakti (`[4,5,6,7,0,1,2], 4` pe `>` se -1, sahi 0); mid pe `<` / `<=` farak nahi, wo pehle hi return.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -384,15 +400,19 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 > 3. mid bada: min kis taraf, mid khud min ho sakta? ungli khiska.
 > 4. mid chhota: min mid pe ya baaye; mid ko phenk sakte? high kahan?
 > 5. loop kab ruke: low aur high ek jagah aa gaye to aur chalana hai? kya lautaoge? dekh.
-
-> [!WARNING]
-> **Galti:** `high = mid - 1`  ->  **Sahi:** `high = mid`
-> **Kyun:** mid khud min ho sakta, `[3,1,2]` pe mid-1 se galat 3.
-> **Bachaav (copy pe):** [3,1,2] pe mid 1 (value 1) pe high = mid - 1 karo: ab range me 1 bacha? kya lautaya? dekh.
 >
-> **Galti:** `while (low <= high)`  ->  **Sahi:** `while (low < high)`
-> **Kyun:** `high = mid` ke saath `<=` = infinite loop.
-> **Bachaav (copy pe):** [3,1,2] pe high = mid ke saath while (low <= high): low = high = 1 pe mid kya, high kya bana? range chhoti hui? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `high = mid - 1`
+>   **Copy pe:** [3,1,2] pe mid 1 (value 1) pe high = mid - 1 karo: ab range me 1 bacha? kya lautaya? dekh.
+> - Pehle likha tha: `while (low <= high)`
+>   **Copy pe:** [3,1,2] pe high = mid ke saath while (low <= high): low = high = 1 pe mid kya, high kya bana? range chhoti hui? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `high = mid - 1`  ->  **Sahi:** `high = mid`  **Kyun:** mid khud min ho sakta, `[3,1,2]` pe mid-1 se galat 3.
+> - `while (low <= high)`  ->  **Sahi:** `while (low < high)`  **Kyun:** `high = mid` ke saath `<=` = infinite loop.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -471,19 +491,22 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 > 4. haan to ans me mid, chhota try karne ko kaunsi ungli? nahi to?
 > 5. chala jab tak ungliyan cross, har kadam low / high / mid / ghante likh.
 > 6. sheet ke "BS KYUN LAGTA (koko se)" trace se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `low = 0`  ->  **Sahi:** `low = 1`
-> **Kyun:** 0 pe `piles[i] / mid` divide by zero.
-> **Bachaav (copy pe):** piles = [1], h = 1 pe low = 0, high = 1: pehla mid kya aaya? 1 / mid kya hai, speed 0 se kele khatam honge? dekh.
 >
-> **Galti:** `ceil(piles[i] / mid)`  ->  **Sahi:** `ceil((double)piles[i] / mid)` ya `(piles[i] + mid - 1) / mid`
-> **Kyun:** int / int pehle hi floor (`7/3 = 2`), ceil ko kuch milta hi nahi.
-> **Bachaav (copy pe):** speed 3 pe 7 kele: 7 / 3 int me kya aaya, ceil ne us pe kya kiya? haath se 7 kele 3 ki speed se kitne ghante? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `low = 0`
+>   **Copy pe:** piles = [1], h = 1 pe low = 0, high = 1: pehla mid kya aaya? 1 / mid kya hai, speed 0 se kele khatam honge? dekh.
+> - Pehle likha tha: `ceil(piles[i] / mid)`
+>   **Copy pe:** speed 3 pe 7 kele: 7 / 3 int me kya aaya, ceil ne us pe kya kiya? haath se 7 kele 3 ki speed se kitne ghante? dekh.
+> - Pehle likha tha: hours `int`
+>   **Copy pe:** paper pe nahi dikhega: arab kele wale bahut saare dher ho to ghanton ka jod hours ke type me samaata? dekh.
 >
-> **Galti:** hours `int`  ->  **Sahi:** `long long`
-> **Kyun:** bade piles pe ghante ka jod int se bahar.
-> **Bachaav (copy pe):** paper pe nahi dikhega: arab kele wale bahut saare dher ho to ghanton ka jod hours ke type me samaata? dekh.
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `low = 0`  ->  **Sahi:** `low = 1`  **Kyun:** 0 pe `piles[i] / mid` divide by zero.
+> - `ceil(piles[i] / mid)`  ->  **Sahi:** `ceil((double)piles[i] / mid)` ya `(piles[i] + mid - 1) / mid`  **Kyun:** int / int pehle hi floor (`7/3 = 2`), ceil ko kuch milta hi nahi.
+> - hours `int`  ->  **Sahi:** `long long`  **Kyun:** bade piles pe ghante ka jod int se bahar.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -531,15 +554,19 @@ int minEatingSpeed(vector<int> &piles, int h) {
 > 4. har packet w: pehle chadha ke dekhoge ya pehle check? chadha diya aur capacity toot gayi to kya utaroge? isliye check me kya jod ke mid se milao? naya din pe sum ka kya, aur w kis din me gaya?
 > 5. days ko D se milao: haan to ans aur kaunsi ungli? nahi to?
 > 6. chala, ans dekh, haath se din baant ke milao.
-
-> [!WARNING]
-> **Galti:** `days = 0`  ->  **Sahi:** `days = 1`
-> **Kyun:** aakhri din ka load bhi gina jaana chahiye.
-> **Bachaav (copy pe):** [3,10], capacity 10 pe days = 0 se gino: 3 chadha, 10 pe naya din -> days kitna? picture me kitne din lage? dekh.
 >
-> **Galti:** `low = 0`  ->  **Sahi:** `low = max(weights)`
-> **Kyun:** sabse bhaari packet akela chadhna chahiye; `[3,10], D=2` me 0 se 3 aata, sahi 10.
-> **Bachaav (copy pe):** [3,10], D = 2 pe low = 0 se BS chalao: capacity 3 pe solve ne haan bola? 10 wala packet 3 capacity me chadha? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `days = 0`
+>   **Copy pe:** [3,10], capacity 10 pe days = 0 se gino: 3 chadha, 10 pe naya din -> days kitna? picture me kitne din lage? dekh.
+> - Pehle likha tha: `low = 0`
+>   **Copy pe:** [3,10], D = 2 pe low = 0 se BS chalao: capacity 3 pe solve ne haan bola? 10 wala packet 3 capacity me chadha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `days = 0`  ->  **Sahi:** `days = 1`  **Kyun:** aakhri din ka load bhi gina jaana chahiye.
+> - `low = 0`  ->  **Sahi:** `low = max(weights)`  **Kyun:** sabse bhaari packet akela chadhna chahiye; `[3,10], D=2` me 0 se 3 aata, sahi 10.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -601,15 +628,19 @@ cost 25, 23, 18, 24 -> sabse chhoti 18 -> jawab 18. 14 aur 18 do alag jawab nahi
 > 4. solve(mid): sum aur count ke dabbe, count kis se shuru? har number jod; mid se upar gaya to naya tukda, count badha. ye number kis tukde me gaya, sum me kya rakhoge?
 > 5. count ko k se milao: haan to ans aur kaunsi ungli, nahi to? chala jab tak ungliyan cross.
 > 6. ans ko pehle kadam wali cost se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `count = 0`  ->  **Sahi:** `count = 1`
-> **Kyun:** aakhri tukda bhi ginti me chahiye.
-> **Bachaav (copy pe):** [2,2,2], mid 6 pe count = 0 se gino: ek bhi kaat nahi laga, count kitna? picture me tukde kitne? dekh.
 >
-> **Galti:** limit tootne pe `sum = 0`  ->  **Sahi:** `sum = nums[i]`
-> **Kyun:** wahi element naye tukde ka pehla hai.
-> **Bachaav (copy pe):** [2,2,2], mid 3 pe limit tootne pe sum = 0 karo: limit todne wala 2 kis tukde me gina? kitne tukde aaye, 3 chal gaya? picture me 2 + 2 ek tukde me 3 ki limit pe aata? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `count = 0`
+>   **Copy pe:** [2,2,2], mid 6 pe count = 0 se gino: ek bhi kaat nahi laga, count kitna? picture me tukde kitne? dekh.
+> - Pehle likha tha: limit tootne pe `sum = 0`
+>   **Copy pe:** [2,2,2], mid 3 pe limit tootne pe sum = 0 karo: limit todne wala 2 kis tukde me gina? kitne tukde aaye, 3 chal gaya? picture me 2 + 2 ek tukde me 3 ki limit pe aata? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `count = 0`  ->  **Sahi:** `count = 1`  **Kyun:** aakhri tukda bhi ginti me chahiye.
+> - limit tootne pe `sum = 0`  ->  **Sahi:** `sum = nums[i]`  **Kyun:** wahi element naye tukde ka pehla hai.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -671,25 +702,28 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 > 3. chadhaai: peak kis taraf pakka, mid peak ho sakta? ungli khiska.
 > 4. dhalaan: mid khud peak ho sakta? high kahan?
 > 5. loop kab ruke? low == high pe mid + 1 array me rahega? kya lautaoge? array sort kar deta to index ka kya hota? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: O(log n) dekh ke pehle sort
+>   **Copy pe:** [1,3,2] ko sort karo. peak ka index kya aaya, aur asli array me 3 kis index pe tha? dekh.
+> - Pehle likha tha: `high = mid - 1`
+>   **Copy pe:** [1,3,2] pe mid 1 (3) pe dhalaan, high = mid - 1 karo: 3 range me bacha? kya lautaya, wo peak hai? dekh.
+> - Pehle likha tha: `while (low <= high)`
+>   **Copy pe:** [1,2] pe while (low <= high): low = high = 1 pe nums[mid + 1] kahan hai? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - O(log n) dekh ke pehle sort  ->  **Sahi:** sort nahi, seedha mid vs `mid + 1`  **Kyun:** sort kiya to index hi badal jaate, aur index hi lautana hai.
+> - `high = mid - 1`  ->  **Sahi:** `high = mid`  **Kyun:** mid khud peak ho sakta.
+> - `while (low <= high)`  ->  **Sahi:** `while (low < high)`, `return low`  **Kyun:** `high = mid` ke saath `<=` atak jaata; `<` me `mid + 1` hamesha andar, low == high = peak.
+>
+> </details>
 
 > [!IMPORTANT]
 > **PEHCHAAN:** array SORTED NAHI, phir bhi O(log n) maanga = binary search. Mid pe dekh ke ek aadha phenk sako (chadhaai -> choti right me pakka) to BS lagta hai, sorted hona zaroori nahi.
 
 > [!IMPORTANT]
 > **CHAABI:** mid ko `mid + 1` se compare: CHADHAAI (`nums[mid] < nums[mid+1]`) -> `low = mid + 1`; DHALAAN -> `high = mid`.
-
-> [!WARNING]
-> **Galti:** O(log n) dekh ke pehle sort  ->  **Sahi:** sort nahi, seedha mid vs `mid + 1`
-> **Kyun:** sort kiya to index hi badal jaate, aur index hi lautana hai.
-> **Bachaav (copy pe):** [1,3,2] ko sort karo. peak ka index kya aaya, aur asli array me 3 kis index pe tha? dekh.
->
-> **Galti:** `high = mid - 1`  ->  **Sahi:** `high = mid`
-> **Kyun:** mid khud peak ho sakta.
-> **Bachaav (copy pe):** [1,3,2] pe mid 1 (3) pe dhalaan, high = mid - 1 karo: 3 range me bacha? kya lautaya, wo peak hai? dekh.
->
-> **Galti:** `while (low <= high)`  ->  **Sahi:** `while (low < high)`, `return low`
-> **Kyun:** `high = mid` ke saath `<=` atak jaata; `<` me `mid + 1` hamesha andar, low == high = peak.
-> **Bachaav (copy pe):** [1,2] pe while (low <= high): low = high = 1 pe nums[mid + 1] kahan hai? dekh.
 
 **CODE**
 ```cpp
@@ -746,19 +780,22 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 > 4. mid even: nums[mid - 1] se milao, same = jodi badli ya theek? akela kis taraf, ungli khiska. mid odd: same = theek ya badli? khiska.
 > 5. chala jab tak ungliyan cross, har kadam low / high / mid likh. kaunsi ungli akele pe?
 > 6. sheet ke TASVEER trace se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `return nums[low]`  ->  **Sahi:** `return nums[high]`
-> **Kyun:** dono branch mid REJECT karte, high khud single pe rukta.
-> **Bachaav (copy pe):** [1,1,2] chalao: loop khatam pe low aur high kahan hain? nums[low] array me hai? dekh.
 >
-> **Galti:** `mid == 0` pe bhi `nums[mid - 1]`  ->  **Sahi:** `mid == 0` pe seedha `nums[mid]`
-> **Kyun:** `mid - 1` array ke bahar.
-> **Bachaav (copy pe):** [2,3,3] chalao: high 0 pe aaya to mid 0 bana. nums[mid - 1] = nums[-1] kahan hai? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `return nums[low]`
+>   **Copy pe:** [1,1,2] chalao: loop khatam pe low aur high kahan hain? nums[low] array me hai? dekh.
+> - Pehle likha tha: `mid == 0` pe bhi `nums[mid - 1]`
+>   **Copy pe:** [2,3,3] chalao: high 0 pe aaya to mid 0 bana. nums[mid - 1] = nums[-1] kahan hai? dekh.
+> - Pehle likha tha: size 1 ka check nahi
+>   **Copy pe:** [7] pe dekh: ek hi dabba, mid - 1 dekhne layak kuch hai? akele dabbe ka jawab dhoondhne ko BS chahiye? dekh.
 >
-> **Galti:** size 1 ka check nahi  ->  **Sahi:** size 1 pe seedha `nums[0]`
-> **Kyun:** akela element hi single hai.
-> **Bachaav (copy pe):** [7] pe dekh: ek hi dabba, mid - 1 dekhne layak kuch hai? akele dabbe ka jawab dhoondhne ko BS chahiye? dekh.
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `return nums[low]`  ->  **Sahi:** `return nums[high]`  **Kyun:** dono branch mid REJECT karte, high khud single pe rukta.
+> - `mid == 0` pe bhi `nums[mid - 1]`  ->  **Sahi:** `mid == 0` pe seedha `nums[mid]`  **Kyun:** `mid - 1` array ke bahar.
+> - size 1 ka check nahi  ->  **Sahi:** size 1 pe seedha `nums[0]`  **Kyun:** akela element hi single hai.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -825,11 +862,16 @@ int singleNonDuplicate(vector<int> &nums) {
 > 3. mid nikaal. line ka mid matrix me kaunsi row, kaunsa col? ek row me kitne dabbe, us se kaise todoge?
 > 4. us cell ko target se milao, basic BS ki tarah khiska, chala.
 > 5. sheet ki lambi-line picture se milao. target 13 pe bhi chala. dekh.
-
-> [!WARNING]
-> **Galti:** `matrix[mid / row][mid % row]`  ->  **Sahi:** `matrix[mid / col][mid % col]`, `col = matrix[0].size()`
-> **Kyun:** ek row me `col` cell hain; 3x4, mid=5 -> `[1][1]`, `/3` likha to `[1][2]` galat.
-> **Bachaav (copy pe):** [[1,2,3],[4,5,6]] dono row ek line me likho, neeche index 0..5. mid 4 ko matrix[mid / row][mid % row] se kholo: [4 / 2][4 % 2] kaunsa cell, matrix me hai? picture me idx 4 kahan tha, ek row me kitne dabbe? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `matrix[mid / row][mid % row]`
+>   **Copy pe:** [[1,2,3],[4,5,6]] dono row ek line me likho, neeche index 0..5. mid 4 ko matrix[mid / row][mid % row] se kholo: [4 / 2][4 % 2] kaunsa cell, matrix me hai? picture me idx 4 kahan tha, ek row me kitne dabbe? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `matrix[mid / row][mid % row]`  ->  **Sahi:** `matrix[mid / col][mid % col]`, `col = matrix[0].size()`  **Kyun:** ek row me `col` cell hain; 3x4, mid=5 -> `[1][1]`, `/3` likha to `[1][2]` galat.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -903,23 +945,25 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 > 5. x1 <= x4 aur x2 <= x3 milao. nahi to A se zyada liya ya kam, low / high kidhar?
 > 6. dobara Px, Py nikaal, kaat laga, milao. sahi kaat pe kul odd / even dekh: jawab kaunse kinaaron se, even me divide pe .5 bachega?
 > 7. sheet ke DRY RUN se chakkar-chakkar milao. dekh.
-
-> [!WARNING]
-> **Galti:** bade array pe BS  ->  **Sahi:** `m > n` to swap, chhote pe BS
-> **Kyun:** bade pe `Py` minus me chala jaata.
-> **Bachaav (copy pe):** A = [1,2,3,4,5], B = [6] pe bade A pe BS: pehle Px = 2, Py = 1, phir low = 3 -> Px = 4, Py = (6 + 1) / 2 - 4 = ? B me minus kaat hota? dekh.
 >
-> **Galti:** kinaare pe seedha `A[Px-1]` / `A[Px]`  ->  **Sahi:** `Px == 0` / `Py == 0` -> `INT_MIN`, `Px == m` / `Py == n` -> `INT_MAX`
-> **Kyun:** warna `A[-1]` / `A[m]` bahar.
-> **Bachaav (copy pe):** A = [2], B = [1,3], Px = 0 pe x1 = A[Px - 1] padho: A[-1] kahan hai? Py = 2 = n pe x4 = B[2]? khaali kinaara kaisa bartaav kare ki compare me rukawat na bane? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: bade array pe BS
+>   **Copy pe:** A = [1,2,3,4,5], B = [6] pe bade A pe BS: pehle Px = 2, Py = 1, phir low = 3 -> Px = 4, Py = (6 + 1) / 2 - 4 = ? B me minus kaat hota? dekh.
+> - Pehle likha tha: kinaare pe seedha `A[Px-1]` / `A[Px]`
+>   **Copy pe:** A = [2], B = [1,3], Px = 0 pe x1 = A[Px - 1] padho: A[-1] kahan hai? Py = 2 = n pe x4 = B[2]? khaali kinaara kaisa bartaav kare ki compare me rukawat na bane? dekh.
+> - Pehle likha tha: even me `/ 2`
+>   **Copy pe:** A = [1], B = [2] pe median (1 + 2) / 2 int me kya aaya? haath se beech kya hai? dekh.
+> - Pehle likha tha: `Py = (m + n) / 2 - Px`
+>   **Copy pe:** A = [2], B = [1,3] (kul 3) pe Py = (m + n) / 2 - Px se chalao: left me kitne number aaye, beech wala 2 left me aaya? max(x1, x2) kya nikla? dekh.
 >
-> **Galti:** even me `/ 2`  ->  **Sahi:** `/ 2.0`
-> **Kyun:** int division se .5 kat jaata.
-> **Bachaav (copy pe):** A = [1], B = [2] pe median (1 + 2) / 2 int me kya aaya? haath se beech kya hai? dekh.
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
 >
-> **Galti:** `Py = (m + n) / 2 - Px`  ->  **Sahi:** `(m + n + 1) / 2 - Px`
-> **Kyun:** `+1` se odd me beech wala LEFT me aata, jawab `max(x1, x2)` sahi.
-> **Bachaav (copy pe):** A = [2], B = [1,3] (kul 3) pe Py = (m + n) / 2 - Px se chalao: left me kitne number aaye, beech wala 2 left me aaya? max(x1, x2) kya nikla? dekh.
+> - bade array pe BS  ->  **Sahi:** `m > n` to swap, chhote pe BS  **Kyun:** bade pe `Py` minus me chala jaata.
+> - kinaare pe seedha `A[Px-1]` / `A[Px]`  ->  **Sahi:** `Px == 0` / `Py == 0` -> `INT_MIN`, `Px == m` / `Py == n` -> `INT_MAX`  **Kyun:** warna `A[-1]` / `A[m]` bahar.
+> - even me `/ 2`  ->  **Sahi:** `/ 2.0`  **Kyun:** int division se .5 kat jaata.
+> - `Py = (m + n) / 2 - Px`  ->  **Sahi:** `(m + n + 1) / 2 - Px`  **Kyun:** `+1` se odd me beech wala LEFT me aata, jawab `max(x1, x2)` sahi.
+>
+> </details>
 
 **CODE**
 ```cpp

@@ -32,15 +32,19 @@
 > 4. non-zero mila to nums[slow] aur nums[fast] ki adla-badli kar, naya array likh. slow kab hile, swap se pehle ya baad? dono kram chala
 > 5. har kadam fast ka khaana likh: 0 wale khaane pe fast hila ya atka? fast++ kis line me aana chahiye? dekh
 > 6. har swap ke baad dekh slow kis khaane pe khada hai, wahan kya hai? ant ka array likh: 0 kahan pahunche?
-
-> [!WARNING]
-> **Galti:** `fast++` `if` ke andar  ->  **Sahi:** `fast++` `if` ke bahar, har baar
-> **Kyun:** 0 mila to `fast` aage hi nahi badhta, loop atak jaata.
-> **Bachaav (copy pe):** nums = [0,1]: fast 0 pe 0 mila, if chala hi nahi. ab fast ko aage kisne badhaya? copy pe ungli hilao, dekh kya hota.
 >
-> **Galti:** `slow++` swap se pehle  ->  **Sahi:** pehle `swap`, phir `slow++`
-> **Kyun:** non-zero apni jagah lag gaya tabhi `slow` aage.
-> **Bachaav (copy pe):** nums = [0,1]: fast 1 pe 1 mila. pehle slow badhao, phir swap(nums[slow], nums[fast]) karke array likho. 1 aage aaya? dekh kaunsa kram 1 ko khaana 0 pe bhejta.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `fast++` `if` ke andar
+>   **Copy pe:** nums = [0,1]: fast 0 pe 0 mila, if chala hi nahi. ab fast ko aage kisne badhaya? copy pe ungli hilao, dekh kya hota.
+> - Pehle likha tha: `slow++` swap se pehle
+>   **Copy pe:** nums = [0,1]: fast 1 pe 1 mila. pehle slow badhao, phir swap(nums[slow], nums[fast]) karke array likho. 1 aage aaya? dekh kaunsa kram 1 ko khaana 0 pe bhejta.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `fast++` `if` ke andar  ->  **Sahi:** `fast++` `if` ke bahar, har baar  **Kyun:** 0 mila to `fast` aage hi nahi badhta, loop atak jaata.
+> - `slow++` swap se pehle  ->  **Sahi:** pehle `swap`, phir `slow++`  **Kyun:** non-zero apni jagah lag gaya tabhi `slow` aage.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -76,15 +80,19 @@ void moveZeroes(vector<int> &nums) {
 > 4. naya mila (2): slow jis khaane pe khada hai wahin likha to kaunsa number mita? ab pehle slow ek aage karke likh. dono kram chala, kaunsa sahi?
 > 5. fast ko ant tak chala, har kadam array likh
 > 6. ant me unique kitne gin, slow kis index pe khada likh. dono me kya rishta, kya lautana? dekh
-
-> [!WARNING]
-> **Galti:** pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala kram)  ->  **Sahi:** pehle `slow++`, phir `nums[slow] = nums[fast]`
-> **Kyun:** `slow` last unique pe khada hai, pehle likha to wahi unique mit jaata.
-> **Bachaav (copy pe):** nums = [1,2]: fast 1 pe 2 naya. pehle nums[slow] = 2 likho, phir slow++. ab khaana 0 pe kya hai, 1 kahan gaya? dekh kaunsa kram 1 ko bachata.
 >
-> **Galti:** `return slow`  ->  **Sahi:** `return slow + 1`
-> **Kyun:** `slow` index hai, ginti nahi.
-> **Bachaav (copy pe):** nums = [1,2]: ant me slow kitna, aur unique number kitne the? slow index hai ya ginti, dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala kram)
+>   **Copy pe:** nums = [1,2]: fast 1 pe 2 naya. pehle nums[slow] = 2 likho, phir slow++. ab khaana 0 pe kya hai, 1 kahan gaya? dekh kaunsa kram 1 ko bachata.
+> - Pehle likha tha: `return slow`
+>   **Copy pe:** nums = [1,2]: ant me slow kitna, aur unique number kitne the? slow index hai ya ginti, dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala kram)  ->  **Sahi:** pehle `slow++`, phir `nums[slow] = nums[fast]`  **Kyun:** `slow` last unique pe khada hai, pehle likha to wahi unique mit jaata.
+> - `return slow`  ->  **Sahi:** `return slow + 1`  **Kyun:** `slow` index hai, ginti nahi.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -121,15 +129,19 @@ int removeDuplicates(vector<int> &nums) {
 > 4. ab slow hila. remove dup se milao: wahan likhne se pehle slow kyun hilaya tha, yahan kyun nahi? dekh slow kis cheez pe khada rehta hai
 > 5. val mila to kaunsi ungli hili? har kadam array likh, ant tak chala
 > 6. ant me shuru ke kitne khaanon me val nahi? slow ki value se milao, kya lautana? dekh
-
-> [!WARNING]
-> **Galti:** pehle `slow++`, phir `nums[slow] = nums[fast]`  ->  **Sahi:** pehle write, phir `slow++`
-> **Kyun:** `slow` = agli khaali keep-jagah, pehle wahan likho.
-> **Bachaav (copy pe):** nums = [2,3], val = 2: fast 1 pe 3 mila. pehle slow++ karo, phir nums[slow] = 3. ab khaana 0 pe kya bacha? pehle k khaane me val hona chahiye tha kya? dekh.
 >
-> **Galti:** `return slow + 1` (remove dup jaisa)  ->  **Sahi:** `return slow`
-> **Kyun:** yahan `slow` khud hi ginti k hai.
-> **Bachaav (copy pe):** nums = [2,3], val = 2: ant me slow kitna, aur bache kitne (sirf 3)? slow + 1 lautaya to kitna aata? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: pehle `slow++`, phir `nums[slow] = nums[fast]`
+>   **Copy pe:** nums = [2,3], val = 2: fast 1 pe 3 mila. pehle slow++ karo, phir nums[slow] = 3. ab khaana 0 pe kya bacha? pehle k khaane me val hona chahiye tha kya? dekh.
+> - Pehle likha tha: `return slow + 1` (remove dup jaisa)
+>   **Copy pe:** nums = [2,3], val = 2: ant me slow kitna, aur bache kitne (sirf 3)? slow + 1 lautaya to kitna aata? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - pehle `slow++`, phir `nums[slow] = nums[fast]`  ->  **Sahi:** pehle write, phir `slow++`  **Kyun:** `slow` = agli khaali keep-jagah, pehle wahan likho.
+> - `return slow + 1` (remove dup jaisa)  ->  **Sahi:** `return slow`  **Kyun:** yahan `slow` khud hi ginti k hai.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -166,11 +178,16 @@ int removeElement(vector<int> &nums, int val) {
 > 3. left aur right ke akshar milao; same to dono ek kadam andar, naye khaane likh
 > 4. mismatch mila to kya lautana? likh
 > 5. "aba" pe bhi chala: left aur right ek hi khaane pe aa gaye to? kab rukna? dekh
-
-> [!WARNING]
-> **Galti:** `right = s.size()`  ->  **Sahi:** `right = s.size() - 1`
-> **Kyun:** aakhri index `size - 1` hai, `size` pe string ke bahar padhta.
-> **Bachaav (copy pe):** s = "ab": size kitna? neeche index 0 1 likho. right = size rakha to right ki ungli kis khaane pe? wahan koi akshar hai? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `right = s.size()`
+>   **Copy pe:** s = "ab": size kitna? neeche index 0 1 likho. right = size rakha to right ki ungli kis khaane pe? wahan koi akshar hai? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `right = s.size()`  ->  **Sahi:** `right = s.size() - 1`  **Kyun:** aakhri index `size - 1` hai, `size` pe string ke bahar padhta.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -206,15 +223,19 @@ bool isPalindrome(string s) {               // sirf lowercase letters wala aasan
 > 4. ',' aur ' ' milte nahi: inme kaun ginti me hi nahi aata? uski ungli hila. dono letter/digit hon aur phir bhi alag, tab?
 > 5. jaanch ka kram: pehle "same?" poochha ya pehle "letter/digit?", farak padta? chala ke dekh
 > 6. kab rukna: left aur right ek khaane pe hon to bhi chalaana? ant tak chala, jawab dekh
-
-> [!WARNING]
-> **Galti:** mismatch pe turant `return false`  ->  **Sahi:** false sirf aakhri `else` me (dono alnum aur alag)
-> **Kyun:** mismatch wala ek char space / comma ho sakta, use pehle skip karna hai.
-> **Bachaav (copy pe):** s = "a, A": 1/2 pe ',' aur ' ' alag. turant false bola to jawab kya aaya? par ye dono letter/digit hain bhi? inhe skip karke chalao, dekh kya hota.
 >
-> **Galti:** seedha `s[left] == s[right]`  ->  **Sahi:** `tolower(s[left]) == tolower(s[right])`
-> **Kyun:** bade-chhote akshar ek jaise maanne hain.
-> **Bachaav (copy pe):** s = "aA": 0/1 pe 'a' aur 'A'. seedha == pe true ya false? sawaal bada-chhota ek jaisa maanne ko kehta, dono ko kya karke milaoge? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: mismatch pe turant `return false`
+>   **Copy pe:** s = "a, A": 1/2 pe ',' aur ' ' alag. turant false bola to jawab kya aaya? par ye dono letter/digit hain bhi? inhe skip karke chalao, dekh kya hota.
+> - Pehle likha tha: seedha `s[left] == s[right]`
+>   **Copy pe:** s = "aA": 0/1 pe 'a' aur 'A'. seedha == pe true ya false? sawaal bada-chhota ek jaisa maanne ko kehta, dono ko kya karke milaoge? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - mismatch pe turant `return false`  ->  **Sahi:** false sirf aakhri `else` me (dono alnum aur alag)  **Kyun:** mismatch wala ek char space / comma ho sakta, use pehle skip karna hai.
+> - seedha `s[left] == s[right]`  ->  **Sahi:** `tolower(s[left]) == tolower(s[right])`  **Kyun:** bade-chhote akshar ek jaise maanne hain.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -301,15 +322,19 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 > 4. dono gola wale: swap kar, nayi string likh. ab kaun-kaun hile?
 > 5. left pe gola nahi to kaun hile? right pe nahi to kaun?
 > 6. loop kab tak: left aur right ek hi khaane pe aa gaye to kuch karne ko bacha? ant ki string likh
-
-> [!WARNING]
-> **Galti:** `while (left <= right)`  ->  **Sahi:** `while (left < right)`
-> **Kyun:** milte hi ruko, beech ka akela char khud se swap nahi.
-> **Bachaav (copy pe):** s = "aea": pehle swap ke baad left = right = 1. ek hi akshar ko kis se swap karoge? dekh is chakkar ki zaroorat hai kya.
 >
-> **Galti:** `isVowel` me sirf a e i o u  ->  **Sahi:** bade A E I O U bhi
-> **Kyun:** string me bade vowel bhi ulte hone chahiye.
-> **Bachaav (copy pe):** s = "Aba": 'A' pe gola lagaya? sirf chhote vowel gine to jawab kya aaya, aur sawaal kya maangta? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `while (left <= right)`
+>   **Copy pe:** s = "aea": pehle swap ke baad left = right = 1. ek hi akshar ko kis se swap karoge? dekh is chakkar ki zaroorat hai kya.
+> - Pehle likha tha: `isVowel` me sirf a e i o u
+>   **Copy pe:** s = "Aba": 'A' pe gola lagaya? sirf chhote vowel gine to jawab kya aaya, aur sawaal kya maangta? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `while (left <= right)`  ->  **Sahi:** `while (left < right)`  **Kyun:** milte hi ruko, beech ka akela char khud se swap nahi.
+> - `isVowel` me sirf a e i o u  ->  **Sahi:** bade A E I O U bhi  **Kyun:** string me bade vowel bhi ulte hone chahiye.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -375,11 +400,16 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 > 4. ek dandaa chhodna hai: chhota chhod ke aur bada chhod ke, dono ka agla area nikaal. bada chhodne se area kabhi badh sakta? dekh
 > 5. dono dande barabar hon to kaun hile, farak padta? low aur high ek hi dande pe aa jaayein to area kitna, chalaana hai?
 > 6. milne tak chala, har kadam area likh. sabse bada kitna, kin do dandon se? sheet ki tasveer se milao
-
-> [!WARNING]
-> **Galti:** badi height wala pointer andar  ->  **Sahi:** chhoti height wala andar
-> **Kyun:** paani chhoti line tak hi rukta, wahi bottleneck; badi hatane se area badh hi nahi sakta.
-> **Bachaav (copy pe):** height = [1,3,3]: bada dandaa (high) chhoda to agli jodi 0/1 ka area kitna? paani phir bhi kis dande tak ruka? dekh chhota dandaa rehte area badh sakta kya.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: badi height wala pointer andar
+>   **Copy pe:** height = [1,3,3]: bada dandaa (high) chhoda to agli jodi 0/1 ka area kitna? paani phir bhi kis dande tak ruka? dekh chhota dandaa rehte area badh sakta kya.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - badi height wala pointer andar  ->  **Sahi:** chhoti height wala andar  **Kyun:** paani chhoti line tak hi rukta, wahi bottleneck; badi hatane se area badh hi nahi sakta.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -420,15 +450,19 @@ int maxArea(vector<int> &height) {
 > 5. mila to kaunsa index likhoge? sawaal kaunsa maangta, upar wala ya neeche wala?
 > 6. target = 12 se chala: left aur right ek hi khaane (6) pe aa gaye, jod 12 bana. ye jodi hai? kab rukna, kuch na mile to kya lautana? dekh
 > 7. array [4,1,6,3] hota to chauthe kadam ka faisla sahi rehta? tab kya chahiye? dekh
-
-> [!WARNING]
-> **Galti:** `return {left, right}`  ->  **Sahi:** `return {left + 1, right + 1}`
-> **Kyun:** index 1 se gine jaate hain.
-> **Bachaav (copy pe):** nums = [1,3,4], target = 7: jodi mili left = 1, right = 2 pe. sawaal 1 se ginta: 3 aur 4 kaunse number hain? {left, right} se match hua? dekh.
 >
-> **Galti:** `left <= right`  ->  **Sahi:** `left < right`
-> **Kyun:** `<=` pe ek hi index do baar jud jaata.
-> **Bachaav (copy pe):** nums = [1,3,4], target = 8: chalao jab tak left <= right. left = right = 2 pe jod kitna? 4 ek hi baar hai, phir bhi 8 mila? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `return {left, right}`
+>   **Copy pe:** nums = [1,3,4], target = 7: jodi mili left = 1, right = 2 pe. sawaal 1 se ginta: 3 aur 4 kaunse number hain? {left, right} se match hua? dekh.
+> - Pehle likha tha: `left <= right`
+>   **Copy pe:** nums = [1,3,4], target = 8: chalao jab tak left <= right. left = right = 2 pe jod kitna? 4 ek hi baar hai, phir bhi 8 mila? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `return {left, right}`  ->  **Sahi:** `return {left + 1, right + 1}`  **Kyun:** index 1 se gine jaate hain.
+> - `left <= right`  ->  **Sahi:** `left < right`  **Kyun:** `<=` pe ek hi index do baar jud jaata.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -465,15 +499,19 @@ vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hash
 > 4. chhota to kaun hile, bada to kaun? hila ke dobara nikaal
 > 5. c = 2 pe bhi chala: low aur high ek hi number pe aa gaye, tab bhi check karna? dekh
 > 6. high bada ho to high*high int me fit hoga? kab cast karna? dekh
-
-> [!WARNING]
-> **Galti:** `low < high`  ->  **Sahi:** `low <= high`
-> **Kyun:** a aur b same ho sakte, c=0 me 0+0 jaisa ek hi point bhi check ho.
-> **Bachaav (copy pe):** c = 2: low 0, high 1 -> 1 chhota -> low = 1. ab low = high = 1, < se ruk gaye, jawab false. par 1*1 + 1*1 kitna? dekh.
 >
-> **Galti:** `low * low + high * high` int me  ->  **Sahi:** guna se PEHLE `(long long)` cast
-> **Kyun:** int me guna overflow ho jaata.
-> **Bachaav (copy pe):** high bada ho (jaise 46341) to high * high kitna? int ki had (2,147,483,647) se upar gaya? hisaab karke dekh, aur cast guna ke baad laga to bachega? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `low < high`
+>   **Copy pe:** c = 2: low 0, high 1 -> 1 chhota -> low = 1. ab low = high = 1, < se ruk gaye, jawab false. par 1*1 + 1*1 kitna? dekh.
+> - Pehle likha tha: `low * low + high * high` int me
+>   **Copy pe:** high bada ho (jaise 46341) to high * high kitna? int ki had (2,147,483,647) se upar gaya? hisaab karke dekh, aur cast guna ke baad laga to bachega? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `low < high`  ->  **Sahi:** `low <= high`  **Kyun:** a aur b same ho sakte, c=0 me 0+0 jaisa ek hi point bhi check ho.
+> - `low * low + high * high` int me  ->  **Sahi:** guna se PEHLE `(long long)` cast  **Kyun:** int me guna overflow ho jaata.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -513,11 +551,16 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 > 4. left/right chhor pe: dono ke square milao, bada wala ans[k] me, k peeche, wo ungli andar
 > 5. har kadam ans dobara likh
 > 6. left == right pe bhi ek number bacha? chalaana hai? ans[0] me kya aaya, dekh
-
-> [!WARNING]
-> **Galti:** `left < right`  ->  **Sahi:** `left <= right`
-> **Kyun:** left==right wala aakhri element bhi `ans[0]` me jaana, `<` se `ans[0]` khaali (`[-1,2] -> [-1,4]`, sahi `[1,4]`).
-> **Bachaav (copy pe):** nums = [-1,2]: ans ke do khaane. 4 rakhne ke baad left = right = 0. < se ruk gaye: ans[0] me kya hai? -1 ka square gaya kahan? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `left < right`
+>   **Copy pe:** nums = [-1,2]: ans ke do khaane. 4 rakhne ke baad left = right = 0. < se ruk gaye: ans[0] me kya hai? -1 ka square gaya kahan? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `left < right`  ->  **Sahi:** `left <= right`  **Kyun:** left==right wala aakhri element bhi `ans[0]` me jaana, `<` se `ans[0]` khaali (`[-1,2] -> [-1,4]`, sahi `[1,4]`).
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -567,19 +610,22 @@ nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
 > 4. nums1[i] aur nums2[j] milao: bada wala nums1[k] me, wo ungli aur k peeche; har kadam array likh
 > 5. kab rukna: i ya j me se koi -1 pe pahuncha to? bache hue kis array ke copy karne padte, kiske pehle se jagah pe?
 > 6. jis kram me rakhte gaye wo likh, sheet ki tasveer ("peeche se rakhte gaye") se milao
-
-> [!WARNING]
-> **Galti:** `k = m*n - 1`  ->  **Sahi:** `k = m + n - 1`
-> **Kyun:** nums1 ka aakhri index `m + n - 1` hai.
-> **Bachaav (copy pe):** nums1 = [2,3,_], m = 2, n = 1: m*n - 1 kitna? us khaane me abhi kya hai? wahan likha to 3 ka kya hoga? aakhri khaali khaana ka index m aur n se kaise banega? dekh.
 >
-> **Galti:** `while (i >= 0 || j >= 0)`  ->  **Sahi:** `while (i >= 0 && j >= 0)`
-> **Kyun:** `||` se koi ek -1 pe pahunch ke bhi padha jaata, -1 index crash.
-> **Bachaav (copy pe):** nums1 = [2,3,_], nums2 = [1]: 3 aur 2 rakhne ke baad i = -1, j = 0. || se loop phir chalta: nums1[i] = nums1[-1], wo khaana hai bhi? dekh kab rukna chahiye.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `k = m*n - 1`
+>   **Copy pe:** nums1 = [2,3,_], m = 2, n = 1: m*n - 1 kitna? us khaane me abhi kya hai? wahan likha to 3 ka kya hoga? aakhri khaali khaana ka index m aur n se kaise banega? dekh.
+> - Pehle likha tha: `while (i >= 0 || j >= 0)`
+>   **Copy pe:** nums1 = [2,3,_], nums2 = [1]: 3 aur 2 rakhne ke baad i = -1, j = 0. || se loop phir chalta: nums1[i] = nums1[-1], wo khaana hai bhi? dekh kab rukna chahiye.
+> - Pehle likha tha: aakhri loop me `nums1[k] = nums1[j]`
+>   **Copy pe:** wahi example: loop ke baad nums2 ka 1 bacha, khaana 0 bharna hai. nums1[0] = nums1[j] likha to kya aaya? 1 kis array se aana chahiye tha? dekh.
 >
-> **Galti:** aakhri loop me `nums1[k] = nums1[j]`  ->  **Sahi:** `nums1[k] = nums2[j]`
-> **Kyun:** nums2 ke bache abhi copy nahi hue.
-> **Bachaav (copy pe):** wahi example: loop ke baad nums2 ka 1 bacha, khaana 0 bharna hai. nums1[0] = nums1[j] likha to kya aaya? 1 kis array se aana chahiye tha? dekh.
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `k = m*n - 1`  ->  **Sahi:** `k = m + n - 1`  **Kyun:** nums1 ka aakhri index `m + n - 1` hai.
+> - `while (i >= 0 || j >= 0)`  ->  **Sahi:** `while (i >= 0 && j >= 0)`  **Kyun:** `||` se koi ek -1 pe pahunch ke bhi padha jaata, -1 index crash.
+> - aakhri loop me `nums1[k] = nums1[j]`  ->  **Sahi:** `nums1[k] = nums2[j]`  **Kyun:** nums2 ke bache abhi copy nahi hue.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -632,15 +678,19 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 > 4. har swap ke baad mid pe naya kaun aaya likh: wo dekha hua hai ya anjaan? mid hile ya nahi?
 > 5. loop kab tak: mid aur high ek khaane pe hon to wo khaana dekha gaya? dekh
 > 6. ant ka array likh
-
-> [!WARNING]
-> **Galti:** `while (mid < high)`  ->  **Sahi:** `while (mid <= high)`
-> **Kyun:** high wala cell abhi unknown, use bhi check; `<` se `[2,0,1]` pe `[1,0,2]` reh jaata.
-> **Bachaav (copy pe):** nums = [2,0,1]: mid < high se chalao. ant me array kya bana? mid aur high ek hi khaane pe the, tab wo khaana dekha gaya? dekh.
 >
-> **Galti:** 2 pe swap ke baad `mid++`  ->  **Sahi:** sirf `high--`, `mid` wahin
-> **Kyun:** high se aaya element unknown, dobara check.
-> **Bachaav (copy pe):** nums = [1,2,0]: mid 1 pe 2 -> swap(mid, high) -> [1,0,2], high = 1. ab mid++ kiya to mid = 2: khaana 1 pe jo 0 aaya, use kisne dekha? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `while (mid < high)`
+>   **Copy pe:** nums = [2,0,1]: mid < high se chalao. ant me array kya bana? mid aur high ek hi khaane pe the, tab wo khaana dekha gaya? dekh.
+> - Pehle likha tha: 2 pe swap ke baad `mid++`
+>   **Copy pe:** nums = [1,2,0]: mid 1 pe 2 -> swap(mid, high) -> [1,0,2], high = 1. ab mid++ kiya to mid = 2: khaana 1 pe jo 0 aaya, use kisne dekha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `while (mid < high)`  ->  **Sahi:** `while (mid <= high)`  **Kyun:** high wala cell abhi unknown, use bhi check; `<` se `[2,0,1]` pe `[1,0,2]` reh jaata.
+> - 2 pe swap ke baad `mid++`  ->  **Sahi:** sirf `high--`, `mid` wahin  **Kyun:** high se aaya element unknown, dobara check.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -683,11 +733,16 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 > 4. left even hai to kaun hile? warna kaun?
 > 5. left even aur right odd ho to swap karke dekh: kya hua?
 > 6. sort colors (3 category, 3 ungli) se milao: yahan kitni category, kitni ungli kaafi? dekh
-
-> [!WARNING]
-> **Galti:** left even + right odd pe bhi swap  ->  **Sahi:** swap sirf jab left odd aur right even
-> **Kyun:** left even + right odd dono sahi jagah hain, swap se ulta ho jaata.
-> **Bachaav (copy pe):** nums = [2,1]: left 2 even, right 1 odd. swap kiya to array kya bana? pehle sahi tha ya ab? dekh swap kab chahiye.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: left even + right odd pe bhi swap
+>   **Copy pe:** nums = [2,1]: left 2 even, right 1 odd. swap kiya to array kya bana? pehle sahi tha ya ab? dekh swap kab chahiye.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - left even + right odd pe bhi swap  ->  **Sahi:** swap sirf jab left odd aur right even  **Kyun:** left even + right odd dono sahi jagah hain, swap se ulta ho jaata.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -732,19 +787,22 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 > 5. skip ke baad low/high pe kaunsa number khada? wahi jodi phir milegi? kya karna padega? dekh
 > 6. skip me nums[low + 1] padhne se pehle kya jaancho? [-2,1,1] pe low aakhri khaane pe aa gaya to? dekh
 > 7. agla i: pichhle i jaisa number ho to? i = 0 pe pichhla khaana hai bhi? dekh
-
-> [!WARNING]
-> **Galti:** match pe sirf skip loop, uske baad `low++` / `high--` nahi  ->  **Sahi:** skip ke baad bhi `low++`, `high--`
-> **Kyun:** skip loop aakhri copy pe rukta, naye number pe nahi; warna wahi triplet dobara.
-> **Bachaav (copy pe):** wahi array, i = 0: low 1 / high 4 pe 0 + 2 = 2 mila. skip loop chalao: low aur high kahan rukte? un khaanon pe kya number hai? bina aage badhe wahi jodi phir milegi? dekh.
 >
-> **Galti:** `nums[low] == nums[low + 1] && low < high`  ->  **Sahi:** `low < high && nums[low] == nums[low + 1]`
-> **Kyun:** pehle range dekho, warna `low + 1` bahar padhta.
-> **Bachaav (copy pe):** nums = [-2,1,1]: i = 0, low 1 high 2 pe 1 + 1 = 2 mila. skip me low 2 pe aaya. ab galat kram se pehle nums[low + 1] = nums[3] padha: array me khaana 3 hai? dekh kaunsi shart pehle.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: match pe sirf skip loop, uske baad `low++` / `high--` nahi
+>   **Copy pe:** wahi array, i = 0: low 1 / high 4 pe 0 + 2 = 2 mila. skip loop chalao: low aur high kahan rukte? un khaanon pe kya number hai? bina aage badhe wahi jodi phir milegi? dekh.
+> - Pehle likha tha: `nums[low] == nums[low + 1] && low < high`
+>   **Copy pe:** nums = [-2,1,1]: i = 0, low 1 high 2 pe 1 + 1 = 2 mila. skip me low 2 pe aaya. ab galat kram se pehle nums[low + 1] = nums[3] padha: array me khaana 3 hai? dekh kaunsi shart pehle.
+> - Pehle likha tha: `nums[i] == nums[i - 1]` bina `i > 0`
+>   **Copy pe:** nums = [-1,0,1]: i = 0 pe nums[i - 1] kaunsa khaana? array me hai? dekh.
 >
-> **Galti:** `nums[i] == nums[i - 1]` bina `i > 0`  ->  **Sahi:** `i > 0 && nums[i] == nums[i - 1]`
-> **Kyun:** i = 0 pe `nums[-1]` padhta.
-> **Bachaav (copy pe):** nums = [-1,0,1]: i = 0 pe nums[i - 1] kaunsa khaana? array me hai? dekh.
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - match pe sirf skip loop, uske baad `low++` / `high--` nahi  ->  **Sahi:** skip ke baad bhi `low++`, `high--`  **Kyun:** skip loop aakhri copy pe rukta, naye number pe nahi; warna wahi triplet dobara.
+> - `nums[low] == nums[low + 1] && low < high`  ->  **Sahi:** `low < high && nums[low] == nums[low + 1]`  **Kyun:** pehle range dekho, warna `low + 1` bahar padhta.
+> - `nums[i] == nums[i - 1]` bina `i > 0`  ->  **Sahi:** `i > 0 && nums[i] == nums[i - 1]`  **Kyun:** i = 0 pe `nums[-1]` padhta.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -797,15 +855,19 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 > 4. nahi mila to: s ka akshar abhi mila nahi, to i hile ya sirf j?
 > 5. kab rukna: koi ek string khatam ho to?
 > 6. ant me i kahan khada, usse kaise pata s poora mila? dekh
-
-> [!WARNING]
-> **Galti:** mismatch pe `i++` bhi  ->  **Sahi:** sirf `j++`, `i` wahin
-> **Kyun:** s ka char abhi mila nahi, t me aage dhoondhna hai.
-> **Bachaav (copy pe):** s = "ab", t = "ba": mismatch pe i bhi badhao aur chalao. ant me true aaya ya false? t me a ke baad b hai kya? dekh.
 >
-> **Galti:** `while (i < s.size() || j < t.size())`  ->  **Sahi:** `&&`
-> **Kyun:** koi ek khatam to ruko, warna khatam wali string ke bahar padhta.
-> **Bachaav (copy pe):** s = "a", t = "ab": a mil gaya, i = 1 = s ka ant. || se loop chalta raha: s[1] padha, wahan kuch hai? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: mismatch pe `i++` bhi
+>   **Copy pe:** s = "ab", t = "ba": mismatch pe i bhi badhao aur chalao. ant me true aaya ya false? t me a ke baad b hai kya? dekh.
+> - Pehle likha tha: `while (i < s.size() || j < t.size())`
+>   **Copy pe:** s = "a", t = "ab": a mil gaya, i = 1 = s ka ant. || se loop chalta raha: s[1] padha, wahan kuch hai? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - mismatch pe `i++` bhi  ->  **Sahi:** sirf `j++`, `i` wahin  **Kyun:** s ka char abhi mila nahi, t me aage dhoondhna hai.
+> - `while (i < s.size() || j < t.size())`  ->  **Sahi:** `&&`  **Kyun:** koi ek khatam to ruko, warna khatam wali string ke bahar padhta.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -846,6 +908,16 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 > 4. har kadam height[left] aur height[right] milao: jis taraf deewar chhoti, us taraf ke khambe ka paani abhi pakka tay? doosri taraf kya khada? dekh
 > 5. us taraf ka khamba apne taraf ke max se neecha hai to paani kitna? ooncha hai to paani milega, aur max ka kya? phir ungli andar
 > 6. table bana: left, right, kya hua, leftMax, ans. kab ruke, ungli kis khambe pe mili, wahan paani? sheet ke DRY RUN se milao
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: faisla `leftMax <= rightMax` pe
+>   **Copy pe:** height = [4,1,4,1]: sahi paani kitna (khamba 1 pe)? ab har kadam faisla leftMax <= rightMax pe karke chalao: khamba 1 kabhi left se niptta? dekh faisla kis cheez pe hona chahiye tha.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - faisla `leftMax <= rightMax` pe  ->  **Sahi:** faisla `height[left] <= height[right]` (DEEWAR) pe  **Kyun:** max pe liya to ek khamba chhoot jaata, `[4,1,4,1] -> 0` (sahi 3).
+>
+> </details>
 
 > [!IMPORTANT]
 > **kyun SAFE:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakka khadi,
@@ -869,11 +941,6 @@ max abhi current deewar ko shaamil kiye bina -> milne ki jagah galat -> ek khamb
 >
 > bar i ke upar paani = min(leftMax[i], rightMax[i]) - height[i]   (min: chhoti side se bah jaata)
 > O(n) space wala: leftMax[] aage se, rightMax[] peeche se, ans += min(..) - height[i]
-
-> [!WARNING]
-> **Galti:** faisla `leftMax <= rightMax` pe  ->  **Sahi:** faisla `height[left] <= height[right]` (DEEWAR) pe
-> **Kyun:** max pe liya to ek khamba chhoot jaata, `[4,1,4,1] -> 0` (sahi 3).
-> **Bachaav (copy pe):** height = [4,1,4,1]: sahi paani kitna (khamba 1 pe)? ab har kadam faisla leftMax <= rightMax pe karke chalao: khamba 1 kabhi left se niptta? dekh faisla kis cheez pe hona chahiye tha.
 
 **CODE**
 ```cpp
@@ -960,6 +1027,22 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 > 4. ab "abba" likh: "bb" aur "abba" kisi ek akshar ko beech maan ke milte? to beech kahan rakhna padega? us beech ke dono taraf ke khaane likh
 > 5. har beech ki ginti likh, sab jod
 > 6. count ka ek hi dabba sab beech pe badhna chahiye: solve ko count ki copy di to bahar badhega? har match pe gino ya loop ke baad ek baar? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `int count` (bina `&`)
+>   **Copy pe:** copy pe count ke do dabbe banao: ek countSubstrings ka, ek solve ki copy. solve me badhaya to bahar wala dabba badla? dekh.
+> - Pehle likha tha: `count++` loop ke baad ek baar
+>   **Copy pe:** s = "aaa", center 1 (solve(1,1)): phailte hue kitne palindrome mile? loop ke baad ek baar gina to kitne gine? dekh.
+> - Pehle likha tha: `s[i] == s[j] && i >= 0 && j < s.size()`
+>   **Copy pe:** s = "ab", solve(1,2): j = 2. pehle s[i] == s[j] padha to s[2], wo khaana hai? dekh shart ka kram.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `int count` (bina `&`)  ->  **Sahi:** `int &count`  **Kyun:** copy badhti hai, bahar count badhta hi nahi.
+> - `count++` loop ke baad ek baar  ->  **Sahi:** `count++` har match pe, loop ke andar  **Kyun:** har phailav ek naya palindrome hai.
+> - `s[i] == s[j] && i >= 0 && j < s.size()`  ->  **Sahi:** range check PEHLE, phir `s[i] == s[j]`  **Kyun:** warna `s[-1]` / `s[n]` padhta.
+>
+> </details>
 
 > [!IMPORTANT]
 > **★ ARPAN-LINE (jisse ye derive hua):** "beech wala khada ho ke dono taraf poochta --
@@ -967,19 +1050,6 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 
 > [!IMPORTANT]
 > **CHAABI:** har CENTER se phailo: odd `solve(i, i)`, even `solve(i, i + 1)`; HAR match pe `count++`.
-
-> [!WARNING]
-> **Galti:** `int count` (bina `&`)  ->  **Sahi:** `int &count`
-> **Kyun:** copy badhti hai, bahar count badhta hi nahi.
-> **Bachaav (copy pe):** copy pe count ke do dabbe banao: ek countSubstrings ka, ek solve ki copy. solve me badhaya to bahar wala dabba badla? dekh.
->
-> **Galti:** `count++` loop ke baad ek baar  ->  **Sahi:** `count++` har match pe, loop ke andar
-> **Kyun:** har phailav ek naya palindrome hai.
-> **Bachaav (copy pe):** s = "aaa", center 1 (solve(1,1)): phailte hue kitne palindrome mile? loop ke baad ek baar gina to kitne gine? dekh.
->
-> **Galti:** `s[i] == s[j] && i >= 0 && j < s.size()`  ->  **Sahi:** range check PEHLE, phir `s[i] == s[j]`
-> **Kyun:** warna `s[-1]` / `s[n]` padhta.
-> **Bachaav (copy pe):** s = "ab", solve(1,2): j = 2. pehle s[i] == s[j] padha to s[2], wo khaana hai? dekh shart ka kram.
 
 **CODE**
 ```cpp

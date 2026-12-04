@@ -45,11 +45,16 @@
 > 2. pass-1: har cell dekh, 0 mila to us row aur col pe tick. grid me abhi kuch mat badal: badal dete to kya hota?
 > 3. pass-2: har cell pe zeroRow aur zeroCol dekh. 0 karne ke liye dono tick chahiye ya ek kaafi?
 > 4. naya grid likh, e.g. se milao. dekh.
-
-> [!WARNING]
-> **Galti:** ek hi pass me mark bhi aur 0 bhi  ->  **Sahi:** pass-1 sirf mark, pass-2 me 0
-> **Kyun:** naye bane 0 bhi mark ho jaate, matrix faltu 0 se bhar jaati.
-> **Bachaav (copy pe):** [[0,1],[1,1]] pe ek hi chakkar me tick bhi lagao aur turant row / col 0 bhi karo, aage chalte raho. (1,0) jo abhi 0 bana, us pe bhi tick lagi? aakhir me (1,1) kya bana, uski row / col me asli 0 tha? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: ek hi pass me mark bhi aur 0 bhi
+>   **Copy pe:** [[0,1],[1,1]] pe ek hi chakkar me tick bhi lagao aur turant row / col 0 bhi karo, aage chalte raho. (1,0) jo abhi 0 bana, us pe bhi tick lagi? aakhir me (1,1) kya bana, uski row / col me asli 0 tha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - ek hi pass me mark bhi aur 0 bhi  ->  **Sahi:** pass-1 sirf mark, pass-2 me 0  **Kyun:** naye bane 0 bhi mark ho jaate, matrix faltu 0 se bhar jaati.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -133,11 +138,16 @@ PATTERN — har chakkar ke 4 kadam:
 > 5. left col neeche se upar: kis row se kis tak? col bachi hai, left aur right ki ungli se kaise bataoge? padh, left ka kya?
 > 6. agla chakkar kab chale, kab ruke: chaaron ungliyon me kya rishta dekhoge? ek akeli row / col bachi ho tab bhi chalna chahiye? ans sheet ki tasveer se milao.
 > 7. [[1,2,3]] aur [[1],[2],[3]] pe yahi chala. step 4 / 5 ka sawaal na poochhte to kya dobara chhapta? sheet ke "misaal: ek row · ek col" se milao. dekh.
-
-> [!WARNING]
-> **Galti:** 3rd / 4th loop bina guard  ->  **Sahi:** bottom row se pehle `if (top <= bottom)`, left col se pehle `if (left <= right)`
-> **Kyun:** ek hi row / col bachi ho to ulti disha wala loop wahi dobara chhaap deta (`[[1,2,3]]` pe 2 1 dobara).
-> **Bachaav (copy pe):** [[1,2,3]] pe bina kisi if ke chaaron kadam chalao. ans me kya likha gaya, koi number dobara aaya? jo row padh li, use ulta padhne se pehle kya poochhna tha? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: 3rd / 4th loop bina guard
+>   **Copy pe:** [[1,2,3]] pe bina kisi if ke chaaron kadam chalao. ans me kya likha gaya, koi number dobara aaya? jo row padh li, use ulta padhne se pehle kya poochhna tha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - 3rd / 4th loop bina guard  ->  **Sahi:** bottom row se pehle `if (top <= bottom)`, left col se pehle `if (left <= right)`  **Kyun:** ek hi row / col bachi ho to ulti disha wala loop wahi dobara chhaap deta (`[[1,2,3]]` pe 2 1 dobara).
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -193,11 +203,16 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 > 3. bahar ka i kis ginti tak, andar ka j kis tak? likh.
 > 4. ans[i][j] me purane grid ka kaunsa cell jaata? do cell bhar ke dekh.
 > 5. poora bhar, e.g. jaisa aaya? dekh.
-
-> [!WARNING]
-> **Galti:** `ans` ka size `row x col`  ->  **Sahi:** `ans(col, vector<int>(row, -1))`, outer `i < col`, inner `j < row`
-> **Kyun:** naya matrix ulta size ka hai, non-square pe index bahar chala jaata.
-> **Bachaav (copy pe):** [[1,2,3]] (row 1, col 3) ko ghuma ke khada likhna hai. ans ko row x col = 1 x 3 banao aur 1, 2, 3 khade likhne ki koshish karo. 2 kis row me jaana tha, wo row dabbe me hai? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `ans` ka size `row x col`
+>   **Copy pe:** [[1,2,3]] (row 1, col 3) ko ghuma ke khada likhna hai. ans ko row x col = 1 x 3 banao aur 1, 2, 3 khade likhne ki koshish karo. 2 kis row me jaana tha, wo row dabbe me hai? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `ans` ka size `row x col`  ->  **Sahi:** `ans(col, vector<int>(row, -1))`, outer `i < col`, inner `j < row`  **Kyun:** naya matrix ulta size ka hai, non-square pe index bahar chala jaata.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -247,18 +262,22 @@ jis server ki row aur col dono me koi doosra nahi, sirf wahi ginti se bahar (yah
 > 3. pass-2: (0,0) pe khade ho, row ki ginti aur col ki ginti dekh. ginti me wo khud bhi hai, to saathi kab pakka? row ya col, dono chahiye?
 > 4. (1,0), (1,1) pe yahi kar, count gin.
 > 5. sheet ke DRY-RUN [[1,0],[1,1]] se milao. dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `rowCount[i] >= 1`
+>   **Copy pe:** [[1,0],[0,1]] pe har row ke aage aur col ke upar server gino, phir rowCount[i] >= 1 se gino. kitne aaye? picture me kisi server ka saathi hai? ginti me server khud bhi gina tha? dekh.
+> - Pehle likha tha: ginti aur check ek hi pass me
+>   **Copy pe:** [[1,0],[1,1]] pe ginte-ginte hi check karo: (0,0) pe pahunche tab col 0 ki ginti kitni thi? (0,0) ka saathi (1,0) hai ya nahi? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `rowCount[i] >= 1`  ->  **Sahi:** `rowCount[i] > 1 || colCount[j] > 1`  **Kyun:** server khud bhi ginti me hai, saathi ke liye 1 se zyada chahiye.
+> - ginti aur check ek hi pass me  ->  **Sahi:** pass-1 poori ginti, pass-2 check  **Kyun:** aadhi ginti pe pata nahi chalta ki server akela hai ya nahi.
+>
+> </details>
 
 > [!IMPORTANT]
 > [[1,0],[1,1]] -> 3  ·  [[1,0],[0,1]] -> 0
-
-> [!WARNING]
-> **Galti:** `rowCount[i] >= 1`  ->  **Sahi:** `rowCount[i] > 1 || colCount[j] > 1`
-> **Kyun:** server khud bhi ginti me hai, saathi ke liye 1 se zyada chahiye.
-> **Bachaav (copy pe):** [[1,0],[0,1]] pe har row ke aage aur col ke upar server gino, phir rowCount[i] >= 1 se gino. kitne aaye? picture me kisi server ka saathi hai? ginti me server khud bhi gina tha? dekh.
->
-> **Galti:** ginti aur check ek hi pass me  ->  **Sahi:** pass-1 poori ginti, pass-2 check
-> **Kyun:** aadhi ginti pe pata nahi chalta ki server akela hai ya nahi.
-> **Bachaav (copy pe):** [[1,0],[1,1]] pe ginte-ginte hi check karo: (0,0) pe pahunche tab col 0 ki ginti kitni thi? (0,0) ka saathi (1,0) hai ya nahi? dekh.
 
 **SAAR**
 ```

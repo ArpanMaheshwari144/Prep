@@ -72,15 +72,19 @@ ans = [1,3]
 > 4. agla daanda lo: uska start ans ke aakhri daande ke kis number se compare? kab jodoge?
 > 5. joda to naya end kya: [[1,10],[2,3]] pe socho.
 > 6. sab pe chalao, har kadam ka ans likho. sheet ke dry run se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `ans.back()[1] = intervals[i][1]` (bina `max`)  ->  **Sahi:** `max(ans.back()[1], intervals[i][1])`
-> **Kyun:** `[1,10],[2,3]` me end 3 ho jaata, jabki 10 rehna chahiye.
-> **Bachaav (copy pe):** [[1,10],[2,3]] banao. [2,3] poora [1,10] ke andar hai. end seedha 3 kar diya to jude hue daande ka end kya bana? 10 kahan gaya?
 >
-> **Galti:** `>`  ->  **Sahi:** `ans.back()[1] >= intervals[i][0]`
-> **Kyun:** `[1,3],[3,5]` sirf chhoote hain, phir bhi merge hone chahiye.
-> **Bachaav (copy pe):** [[1,3],[3,5]]: 3 pe sirf chhoote. sawaal kehta chhoone wale bhi jodo. `3 > 3` kya bolta? jude?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `ans.back()[1] = intervals[i][1]` (bina `max`)
+>   **Copy pe:** [[1,10],[2,3]] banao. [2,3] poora [1,10] ke andar hai. end seedha 3 kar diya to jude hue daande ka end kya bana? 10 kahan gaya?
+> - Pehle likha tha: `>`
+>   **Copy pe:** [[1,3],[3,5]]: 3 pe sirf chhoote. sawaal kehta chhoone wale bhi jodo. `3 > 3` kya bolta? jude?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `ans.back()[1] = intervals[i][1]` (bina `max`)  ->  **Sahi:** `max(ans.back()[1], intervals[i][1])`  **Kyun:** `[1,10],[2,3]` me end 3 ho jaata, jabki 10 rehna chahiye.
+> - `>`  ->  **Sahi:** `ans.back()[1] >= intervals[i][0]`  **Kyun:** `[1,3],[3,5]` sirf chhoote hain, phir bhi merge hone chahiye.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -137,15 +141,19 @@ ans = [0,30]
 > 4. takraav mila to aage dekhna zaroori? nahi mila to agla.
 > 5. [[1,5],[5,8]] banao: 5 pe ek khatam usi pal doosri shuru, takraav hai? MERGE me chhoona kya tha, yahan kya? compare ka nishaan socho.
 > 6. sheet ke dry run se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `<=`  ->  **Sahi:** `intervals[i][0] < ans.back()[1]`
-> **Kyun:** ek meeting khatam hote hi usi pal doosri shuru ho to takraav nahi, dono attend ho jaati.
-> **Bachaav (copy pe):** [[1,5],[5,8]]: line pe banao, 5 pe pehli khatam usi pal doosri shuru. insaan dono attend kar sakta? `5 <= 5` kya bolta? jawab sahi aaya?
 >
-> **Galti:** `intervals.empty()` check nahi  ->  **Sahi:** sabse pehle `if (intervals.empty()) return true;`
-> **Kyun:** khaali input pe `intervals[0]` padhte hi crash.
-> **Bachaav (copy pe):** meetings = []: code sabse pehle intervals[0] uthata hai. khaali me intervals[0] kya hai? koi meeting nahi to sab attend ho sakti ya nahi?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `<=`
+>   **Copy pe:** [[1,5],[5,8]]: line pe banao, 5 pe pehli khatam usi pal doosri shuru. insaan dono attend kar sakta? `5 <= 5` kya bolta? jawab sahi aaya?
+> - Pehle likha tha: `intervals.empty()` check nahi
+>   **Copy pe:** meetings = []: code sabse pehle intervals[0] uthata hai. khaali me intervals[0] kya hai? koi meeting nahi to sab attend ho sakti ya nahi?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `<=`  ->  **Sahi:** `intervals[i][0] < ans.back()[1]`  **Kyun:** ek meeting khatam hote hi usi pal doosri shuru ho to takraav nahi, dono attend ho jaati.
+> - `intervals.empty()` check nahi  ->  **Sahi:** sabse pehle `if (intervals.empty()) return true;`  **Kyun:** khaali input pe `intervals[0]` padhte hi crash.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -205,22 +213,25 @@ ans = [1,5] [6,9]
 > 4. warna takraaya: new ka start aur end ab kya bane? count ka kya?
 > 5. loop ruka to count kahan hai? new ans me, phir baaki kahan se?
 > 6. ans likho, sheet ke dry run se milao. [[1,2]] + [2,5] pe chhoona bhi aazmao. dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `<=` / `>=`
+>   **Copy pe:** [[1,2]] + new [2,5]: 2 pe chhoote, inhe judna hai. "pehle khatam" check `2 <= 2` kya bola? [1,2] alag push hua to jawab kya bana?
+> - Pehle likha tha: overlap pe end me `max` nahi
+>   **Copy pe:** [[1,7]] + new [2,5]: takraaya. start min se [1, ..]. end 5 hi chhoda to new = [1,5]. 5 se 7 tak ka hissa kahan gaya?
+> - Pehle likha tha: doosra loop `count` se nahi
+>   **Copy pe:** [[1,3],[6,9]], new = [2,5]: [1,3] pe count 1, [6,9] pe break. new daala, ab doosra loop 0 se chalaya to [1,3] phir aaya? [6,9] tak count pahuncha tha? kahan se shuru karna tha?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `<=` / `>=`  ->  **Sahi:** dono strictly, `intervals[i][1] < newInterval[0]` aur `intervals[i][0] > newInterval[1]`  **Kyun:** chhoota hua (touching) bhi merge hona chahiye: `[[1,2]] + [2,5] -> [[1,5]]`, `<=` / `>=` se `[[1,2],[2,5]]` banta.
+> - overlap pe end me `max` nahi  ->  **Sahi:** `newInterval[1] = max(newInterval[1], intervals[i][1])`  **Kyun:** start `min` se aur end `max` se, tabhi poora jude hua hissa new me aata.
+> - doosra loop `count` se nahi  ->  **Sahi:** `for (int i = count; i < intervals.size(); i++)`  **Kyun:** break wala interval `count++` tak nahi pahunchta, isliye `count` = pehla bacha hua interval.
+>
+> </details>
 
 > [!IMPORTANT]
 > **SORTED YA NAHI:** sorted mila to sort mat karo, seedha ek baar chal ke merge (n). Unsorted mila to pehle sort karna hi padega, phir MERGE INTERVALS (n log n). Dono me koi dikkat nahi. Interviewer aksar unsorted hi dega.
-
-> [!WARNING]
-> **Galti:** `<=` / `>=`  ->  **Sahi:** dono strictly, `intervals[i][1] < newInterval[0]` aur `intervals[i][0] > newInterval[1]`
-> **Kyun:** chhoota hua (touching) bhi merge hona chahiye: `[[1,2]] + [2,5] -> [[1,5]]`, `<=` / `>=` se `[[1,2],[2,5]]` banta.
-> **Bachaav (copy pe):** [[1,2]] + new [2,5]: 2 pe chhoote, inhe judna hai. "pehle khatam" check `2 <= 2` kya bola? [1,2] alag push hua to jawab kya bana?
->
-> **Galti:** overlap pe end me `max` nahi  ->  **Sahi:** `newInterval[1] = max(newInterval[1], intervals[i][1])`
-> **Kyun:** start `min` se aur end `max` se, tabhi poora jude hua hissa new me aata.
-> **Bachaav (copy pe):** [[1,7]] + new [2,5]: takraaya. start min se [1, ..]. end 5 hi chhoda to new = [1,5]. 5 se 7 tak ka hissa kahan gaya?
->
-> **Galti:** doosra loop `count` se nahi  ->  **Sahi:** `for (int i = count; i < intervals.size(); i++)`
-> **Kyun:** break wala interval `count++` tak nahi pahunchta, isliye `count` = pehla bacha hua interval.
-> **Bachaav (copy pe):** [[1,3],[6,9]], new = [2,5]: [1,3] pe count 1, [6,9] pe break. new daala, ab doosra loop 0 se chalaya to [1,3] phir aaya? [6,9] tak count pahuncha tha? kahan se shuru karna tha?
 
 **CODE**
 ```cpp
@@ -275,6 +286,22 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 > 3. in time ko kis kram me padhna hai? kaunsa map khud wo kram deta?
 > 4. overlap 0 se, time ke kram me jodte jao, har kadam ki value likho.
 > 5. sabse badi value gol karo. khadi line wahan rakh ke daande gino. sheet ki table se milao.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: rooms ko object bana ke ginna
+>   **Copy pe:** sawaal kya maangta: kaunsa room kis meeting ko, ya bas ek saath kitni? khadi line wali ginti me room ka naam kahin laga?
+> - Pehle likha tha: `unordered_map`
+>   **Copy pe:** +/- wale time 2, 9, 6, 4, 12, 10 ko ulte-seedhe kram me jodo (12, 2, 9 ...). running ginti kya aayi? sahi peak ke liye time kis kram me chahiye, kaunsa map khud wo kram deta?
+> - Pehle likha tha: end ka `-1` `end + 1` pe
+>   **Copy pe:** start = [1,3], end = [3,5]: t=3 pe ek khatam ek shuru, room ek hi chahiye. -1 ko 4 pe likha to t=3 pe ginti kitni? -1 kis time pe likhna tha?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - rooms ko object bana ke ginna  ->  **Sahi:** sirf `+1` / `-1` ki GINTI  **Kyun:** chahiye bas peak (ek saath kitni meeting), kaunsa room kaunsi meeting nahi.
+> - `unordered_map`  ->  **Sahi:** ordered `map`  **Kyun:** time ke kram me chalna hai, `map` ki keys khud sorted rehti hain.
+> - end ka `-1` `end + 1` pe  ->  **Sahi:** `mp[end[i]]--` (usi key pe)  **Kyun:** same time pe ek khatam aur ek shuru ho to `+1 -1` kat jaate, wahi room REUSE hota.
+>
+> </details>
 
 > [!IMPORTANT]
 > **FARAK merge se:** merge/meeting-I = "kya overlap?" (join/bool). MR-II = "KITNA overlap?" (peak count) -> sweep.
@@ -302,19 +329,6 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 
 > [!IMPORTANT]
 > **CHAABI:** har start `+1`, har end `-1` ordered `map` me; time ke kram me running `overlap`, uska MAX = rooms.
-
-> [!WARNING]
-> **Galti:** rooms ko object bana ke ginna  ->  **Sahi:** sirf `+1` / `-1` ki GINTI
-> **Kyun:** chahiye bas peak (ek saath kitni meeting), kaunsa room kaunsi meeting nahi.
-> **Bachaav (copy pe):** sawaal kya maangta: kaunsa room kis meeting ko, ya bas ek saath kitni? khadi line wali ginti me room ka naam kahin laga?
->
-> **Galti:** `unordered_map`  ->  **Sahi:** ordered `map`
-> **Kyun:** time ke kram me chalna hai, `map` ki keys khud sorted rehti hain.
-> **Bachaav (copy pe):** +/- wale time 2, 9, 6, 4, 12, 10 ko ulte-seedhe kram me jodo (12, 2, 9 ...). running ginti kya aayi? sahi peak ke liye time kis kram me chahiye, kaunsa map khud wo kram deta?
->
-> **Galti:** end ka `-1` `end + 1` pe  ->  **Sahi:** `mp[end[i]]--` (usi key pe)
-> **Kyun:** same time pe ek khatam aur ek shuru ho to `+1 -1` kat jaate, wahi room REUSE hota.
-> **Bachaav (copy pe):** start = [1,3], end = [3,5]: t=3 pe ek khatam ek shuru, room ek hi chahiye. -1 ko 4 pe likha to t=3 pe ginti kitni? -1 kis time pe likhna tha?
 
 **CODE**
 ```cpp

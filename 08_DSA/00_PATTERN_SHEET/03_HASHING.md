@@ -52,19 +52,22 @@
 > 4. dono theek to dono column me likh (check ke baad)
 > 5. har i pe ant tak chala
 > 6. "foo"/"bar" aur "ab"/"aa" bhi chala: kaunsa clash kis column ne pakda? dekh
-
-> [!WARNING]
-> **Galti:** sirf ek map `mp1` (s->t)  ->  **Sahi:** `mp2` (t->s) bhi
-> **Kyun:** `"ab" -> "aa"` ka clash sirf ulti taraf pakda jaata.
-> **Bachaav (copy pe):** s = "ab", t = "aa": sirf s->t column banao: a->a, b->a. koi clash dikha? do alag akshar ek hi pe gaye: kaunsa column ye pakadta? dekh.
 >
-> **Galti:** seedha `mp1[s[i]] != t[i]`  ->  **Sahi:** pehle `mp1.count(s[i]) == 1 &&`
-> **Kyun:** seedha `mp1[x]` khaali key bana ke galat clash deta.
-> **Bachaav (copy pe):** s = "ab", t = "cd": i = 1 pe mp1[b] seedha padha (b abhi mapped nahi): kya mila, t[1] se alag? clash bola to jawab kya? dekh padhne se pehle kya poochhna tha.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: sirf ek map `mp1` (s->t)
+>   **Copy pe:** s = "ab", t = "aa": sirf s->t column banao: a->a, b->a. koi clash dikha? do alag akshar ek hi pe gaye: kaunsa column ye pakadta? dekh.
+> - Pehle likha tha: seedha `mp1[s[i]] != t[i]`
+>   **Copy pe:** s = "ab", t = "cd": i = 1 pe mp1[b] seedha padha (b abhi mapped nahi): kya mila, t[1] se alag? clash bola to jawab kya? dekh padhne se pehle kya poochhna tha.
+> - Pehle likha tha: check se pehle save
+>   **Copy pe:** s = "ab", t = "aa": i = 1 pe pehle save kiya (mp2[a] = b), phir check mp2[a] != b. clash pakda? dekh.
 >
-> **Galti:** check se pehle save  ->  **Sahi:** check ke BAAD save, dono map me
-> **Kyun:** pehle save kiya to clash kabhi pakda hi nahi jaata.
-> **Bachaav (copy pe):** s = "ab", t = "aa": i = 1 pe pehle save kiya (mp2[a] = b), phir check mp2[a] != b. clash pakda? dekh.
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - sirf ek map `mp1` (s->t)  ->  **Sahi:** `mp2` (t->s) bhi  **Kyun:** `"ab" -> "aa"` ka clash sirf ulti taraf pakda jaata.
+> - seedha `mp1[s[i]] != t[i]`  ->  **Sahi:** pehle `mp1.count(s[i]) == 1 &&`  **Kyun:** seedha `mp1[x]` khaali key bana ke galat clash deta.
+> - check se pehle save  ->  **Sahi:** check ke BAAD save, dono map me  **Kyun:** pehle save kiya to clash kabhi pakda hi nahi jaata.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -103,19 +106,22 @@ bool isIsomorphic(string s, string t) {
 > 4. har word pe word ki ginti j badha
 > 5. ant me words ki ginti aur akshar ki ginti milao
 > 6. pattern = "a", s = "dog cat" pe bhi chala, dekh
-
-> [!WARNING]
-> **Galti:** ant me seedha `return true`  ->  **Sahi:** `return pattern.size() == j`
-> **Kyun:** words ki ginti na milao to `"a", "dog cat"` galat true.
-> **Bachaav (copy pe):** pattern = "a", s = "dog cat": dog -> a, cat ke liye akshar hi nahi. ant me seedha true? words aur akshar ki ginti milao, dekh.
 >
-> **Galti:** `j++` `if` ke andar  ->  **Sahi:** `j++` `if` ke bahar
-> **Kyun:** extra word bhi ginna hai.
-> **Bachaav (copy pe):** pattern = "a", s = "dog cat": j++ if ke andar rakha to cat pe j badha? ant me j kitna, words kitne? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: ant me seedha `return true`
+>   **Copy pe:** pattern = "a", s = "dog cat": dog -> a, cat ke liye akshar hi nahi. ant me seedha true? words aur akshar ki ginti milao, dekh.
+> - Pehle likha tha: `j++` `if` ke andar
+>   **Copy pe:** pattern = "a", s = "dog cat": j++ if ke andar rakha to cat pe j badha? ant me j kitna, words kitne? dekh.
+> - Pehle likha tha: bina guard `pattern[i]` padha
+>   **Copy pe:** pattern = "a", s = "dog cat": cat pe i = 1. pattern[1], wo khaana hai? dekh padhne se pehle kya jaancho.
 >
-> **Galti:** bina guard `pattern[i]` padha  ->  **Sahi:** `if (i < pattern.size())` ke andar hi
-> **Kyun:** words zyada hon to `pattern[i]` bahar padhta.
-> **Bachaav (copy pe):** pattern = "a", s = "dog cat": cat pe i = 1. pattern[1], wo khaana hai? dekh padhne se pehle kya jaancho.
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - ant me seedha `return true`  ->  **Sahi:** `return pattern.size() == j`  **Kyun:** words ki ginti na milao to `"a", "dog cat"` galat true.
+> - `j++` `if` ke andar  ->  **Sahi:** `j++` `if` ke bahar  **Kyun:** extra word bhi ginna hai.
+> - bina guard `pattern[i]` padha  ->  **Sahi:** `if (i < pattern.size())` ke andar hi  **Kyun:** words zyada hon to `pattern[i]` bahar padhta.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -166,11 +172,16 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 > 4. wo map me hai? to dono index likh (kaunsa pehle aayega?)
 > 5. nahi to ye number map me daal: dhoondhne se pehle ya baad? [3,2,4], target 6 pe dono kram chala
 > 6. ant tak chala, jawab dekh. kuch na mile to kya lautana?
-
-> [!WARNING]
-> **Galti:** `mp[nums[i]] = i` check se pehle  ->  **Sahi:** check ke BAAD daalo
-> **Kyun:** pehle daala to number khud se match kar leta.
-> **Bachaav (copy pe):** nums = [3,2,4], target = 6: i = 0 pe pehle 3 map me daala, phir 6 - 3 = 3 dhoondha. mila, kis se? ek hi number do baar le sakte? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `mp[nums[i]] = i` check se pehle
+>   **Copy pe:** nums = [3,2,4], target = 6: i = 0 pe pehle 3 map me daala, phir 6 - 3 = 3 dhoondha. mila, kis se? ek hi number do baar le sakte? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `mp[nums[i]] = i` check se pehle  ->  **Sahi:** check ke BAAD daalo  **Kyun:** pehle daala to number khud se match kar leta.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -203,11 +214,16 @@ vector<int> twoSum(vector<int> &nums, int target) {
 > 3. ab t ke akshaaron se ye ginti aise badlo ki anagram ho to ant me sab barabar ho jaaye. har akshar pe kya karoge?
 > 4. ant me har key ki value dekh: anagram ke liye kya honi chahiye?
 > 5. s = "ab", t = "aa" pe chala: kaunsi values gadbad batati hain? sirf ek taraf ki gadbad dekhoge to chalega? dekh
-
-> [!WARNING]
-> **Galti:** `if (it.second > 0)`  ->  **Sahi:** `if (it.second != 0)`
-> **Kyun:** t me zyada aaya char minus me jaata, wo bhi pakadna hai.
-> **Bachaav (copy pe):** s = "ab", t = "aa": column chalao: a kitna, b kitna? sirf > 0 dekha to a wala pakda? dekh kaunse value bhi gadbad bata rahe.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `if (it.second > 0)`
+>   **Copy pe:** s = "ab", t = "aa": column chalao: a kitna, b kitna? sirf > 0 dekha to a wala pakda? dekh kaunse value bhi gadbad bata rahe.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `if (it.second > 0)`  ->  **Sahi:** `if (it.second != 0)`  **Kyun:** t me zyada aaya char minus me jaata, wo bhi pakadna hai.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -246,14 +262,19 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 > 4. same key wale kaunse? map bana: key me kya, value me kya?
 > 5. map ki har list ek group: likh
 > 6. har jodi aapas me milaate (brute) to kitne compare lagte? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: asli word sort kiya
+>   **Copy pe:** strs = ["tea","eat"]: "tea" ko hi sort kar diya, phir mp[key].push_back(it). group me kya gaya, "tea" ya "aet"? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - asli word sort kiya  ->  **Sahi:** `string key = it` copy pe sort  **Kyun:** group me "aet" chala jaata, "tea" nahi.
+>
+> </details>
 
 > [!IMPORTANT]
 > brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
-
-> [!WARNING]
-> **Galti:** asli word sort kiya  ->  **Sahi:** `string key = it` copy pe sort
-> **Kyun:** group me "aet" chala jaata, "tea" nahi.
-> **Bachaav (copy pe):** strs = ["tea","eat"]: "tea" ko hi sort kar diya, phir mp[key].push_back(it). group me kya gaya, "tea" ya "aet"? dekh.
 
 **CODE**
 ```cpp
@@ -293,6 +314,19 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 > 4. map {sum -> kitni baar} bana: [1,2] shuru se hai, uska "peeche wala sum" kya? to shuru me map me kya hona chahiye?
 > 5. har i pe peeche wala sum map me dhoondho, count me jod. abhi ka sum map me kab daaloge, dhoondhne se pehle ya baad? k = 0 soch ke dekh
 > 6. ant tak chala, jawab dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `mp[0] = 1` nahi daala
+>   **Copy pe:** nums = [3], k = 3: map khaali se shuru. i = 0 pe sum 3, dhoondha 0: map me tha? par [3] khud k hai. shuru se wale tukde ka "peeche ka sum" kya hai? dekh.
+> - Pehle likha tha: `mp[k - sum]` (two sum jaisa)
+>   **Copy pe:** nums = [1,2,3], k = 3: i = 2 pe sum 6. k - sum = -3 dhoondha: mila? [3] ka jod k hai na, uske peeche ka sum kitna tha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `mp[0] = 1` nahi daala  ->  **Sahi:** shuru me `mp[0] = 1`  **Kyun:** sum khud == k wala (shuru se) tukda gina hi nahi jaata.
+> - `mp[k - sum]` (two sum jaisa)  ->  **Sahi:** `mp[sum - k]`  **Kyun:** peeche ka sum = abhi ka sum - tukda k.
+>
+> </details>
 
 ### SUM - K KYUN CHALTA HAI
 
@@ -311,15 +345,6 @@ to wahan ke BAAD se yahan tak ka jod theek k hai.
 Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho.
 Tukda = abhi ka sum - peeche ka sum. To peeche ka sum = sum - k. Wahi map me dhoondte hain.
 ```
-
-> [!WARNING]
-> **Galti:** `mp[0] = 1` nahi daala  ->  **Sahi:** shuru me `mp[0] = 1`
-> **Kyun:** sum khud == k wala (shuru se) tukda gina hi nahi jaata.
-> **Bachaav (copy pe):** nums = [3], k = 3: map khaali se shuru. i = 0 pe sum 3, dhoondha 0: map me tha? par [3] khud k hai. shuru se wale tukde ka "peeche ka sum" kya hai? dekh.
->
-> **Galti:** `mp[k - sum]` (two sum jaisa)  ->  **Sahi:** `mp[sum - k]`
-> **Kyun:** peeche ka sum = abhi ka sum - tukda k.
-> **Bachaav (copy pe):** nums = [1,2,3], k = 3: i = 2 pe sum 6. k - sum = -3 dhoondha: mila? [3] ka jod k hai na, uske peeche ka sum kitna tha? dekh.
 
 **CODE**
 ```cpp
@@ -357,6 +382,19 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 > 4. ans me max
 > 5. ab sum map me daal: pehle se hai to? lamba tukda chahiye to kaunsa index rakhna? (i = 4 pe dekh)
 > 6. apni table sheet wali table se milao
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: har baar `mp[sum] = i`
+>   **Copy pe:** nums = [0,0,0], k = 0: har baar mp[sum] = i likho. i = 2 pe mp[0] kitna, lambai kitni aayi? sabse lamba tukda kitna tha? dekh.
+> - Pehle likha tha: lambai `i - mp[sum - k] + 1`
+>   **Copy pe:** nums = [3], k = 3: index -1 pe 0, index 0 pe 3. tukda [3] ki lambai kitni? i - mp[sum - k] + 1 se kitna aaya? wo -1 wala index tukde me hai? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - har baar `mp[sum] = i`  ->  **Sahi:** `if (!mp.count(sum)) mp[sum] = i`  **Kyun:** baad wala index likh diya to tukda chhota.
+> - lambai `i - mp[sum - k] + 1`  ->  **Sahi:** `i - mp[sum - k]`  **Kyun:** wo index tukde me nahi.
+>
+> </details>
 
 > [!IMPORTANT]
 > **FARAK (subarray sum = k se):**
@@ -385,15 +423,6 @@ i=3: sum 4, 4 - 4 = 0 -> shuru se yahan tak jod 4 -> [3,-1,4,-2], lambai 4
 i=5: sum 7, 7 - 4 = 3 -> 3 index 0 pe pada -> index 0 ke baad se yahan tak jod 4
      -> [-1,4,-2,2,1], lambai 5 - 0 = 5
 ```
-
-> [!WARNING]
-> **Galti:** har baar `mp[sum] = i`  ->  **Sahi:** `if (!mp.count(sum)) mp[sum] = i`
-> **Kyun:** baad wala index likh diya to tukda chhota.
-> **Bachaav (copy pe):** nums = [0,0,0], k = 0: har baar mp[sum] = i likho. i = 2 pe mp[0] kitna, lambai kitni aayi? sabse lamba tukda kitna tha? dekh.
->
-> **Galti:** lambai `i - mp[sum - k] + 1`  ->  **Sahi:** `i - mp[sum - k]`
-> **Kyun:** wo index tukde me nahi.
-> **Bachaav (copy pe):** nums = [3], k = 3: index -1 pe 0, index 0 pe 3. tukda [3] ki lambai kitni? i - mp[sum - k] + 1 se kitna aaya? wo -1 wala index tukde me hai? dekh.
 
 **CODE**
 ```cpp
@@ -434,23 +463,26 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 > 4. map {remainder -> kitne aaye}: har it pe partner ki ginti jodna aur apna remainder daalna, kis kram me? 3 (rem 0) pe dono kram chala, khud se jodi bani?
 > 5. it = 5 pe ek saath kitne jode bane, kaun-kaun? apni table sheet ke DRY-RUN se milao
 > 6. negative number (jaise -1) ka remainder C++ me kya aata, sahi key kaise banegi? jode kitne tak ja sakte, count kis type me? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `rem = it % k`
+>   **Copy pe:** nums = [-1,1], k = 3: C++ me -1 % 3 = -1, to map key -1 bani. 1 ka partner remainder 2: map me mila? -1 + 1 = 0 to 3 se kat-ta hai na? dekh.
+> - Pehle likha tha: partner `k - rem`
+>   **Copy pe:** nums = [3,6], k = 3: dono ka remainder 0. 6 pe partner k - rem = 3: map me kabhi 3 aayega? 3 + 6 kat-ta hai na? dekh.
+> - Pehle likha tha: `int count`
+>   **Copy pe:** 65537 zero, k = 1: har jodi kaam ki. jode n(n-1)/2 kitne? int ki had (2,147,483,647) se upar? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `rem = it % k`  ->  **Sahi:** `((it % k) + k) % k`  **Kyun:** C++ me negative ka `%` negative aata, key galat.
+> - partner `k - rem`  ->  **Sahi:** `(k - rem) % k`  **Kyun:** `rem = 0` pe partner k ban jaata, 0 chahiye.
+> - `int count`  ->  **Sahi:** `long long count`  **Kyun:** jode n²/2 tak, INT_MAX paar.
+>
+> </details>
 
 > [!IMPORTANT]
 > pairs (i<j): (A[i]+A[j])%k==0. brute O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n)
 > A[i] KYUN, prefix NAHI: pair = 2 ALAG element (contiguous range nahi) -> har element ka apna rem
-
-> [!WARNING]
-> **Galti:** `rem = it % k`  ->  **Sahi:** `((it % k) + k) % k`
-> **Kyun:** C++ me negative ka `%` negative aata, key galat.
-> **Bachaav (copy pe):** nums = [-1,1], k = 3: C++ me -1 % 3 = -1, to map key -1 bani. 1 ka partner remainder 2: map me mila? -1 + 1 = 0 to 3 se kat-ta hai na? dekh.
->
-> **Galti:** partner `k - rem`  ->  **Sahi:** `(k - rem) % k`
-> **Kyun:** `rem = 0` pe partner k ban jaata, 0 chahiye.
-> **Bachaav (copy pe):** nums = [3,6], k = 3: dono ka remainder 0. 6 pe partner k - rem = 3: map me kabhi 3 aayega? 3 + 6 kat-ta hai na? dekh.
->
-> **Galti:** `int count`  ->  **Sahi:** `long long count`
-> **Kyun:** jode n²/2 tak, INT_MAX paar.
-> **Bachaav (copy pe):** 65537 zero, k = 1: har jodi kaam ki. jode n(n-1)/2 kitne? int ki had (2,147,483,647) se upar? dekh.
 
 **SAAR**
 
@@ -511,15 +543,19 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 > 4. chain ki shuruat se aage gin jab tak agla set me. ginti kis number se shuru, shuruat wala khud gina?
 > 5. ans me max. khaali array ho to kya lautega? dekh
 > 6. set pe ghoomo ya nums pe: [1,1,2] pe dono chala, dohraye number ho to? dekh
-
-> [!WARNING]
-> **Galti:** `for (int num : nums)`  ->  **Sahi:** `for (int num : st)` (set pe)
-> **Kyun:** duplicate START baar-baar gina jaata.
-> **Bachaav (copy pe):** nums = [1,1,2]: nums pe ghoomo: 1 se chain, phir dobara 1 se chain. kitni baar gini? set pe ghoomte to? dekh.
 >
-> **Galti:** har num se chain gini  ->  **Sahi:** `num - 1` set me hai to skip, sirf START se gino
-> **Kyun:** warna O(n²).
-> **Bachaav (copy pe):** nums = [1,2,3,4]: har number se chain gino: 1 se kitne kadam, 2 se, 3 se...? kul kadam? n bada ho to? dekh kaunse number se ginna kaafi.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `for (int num : nums)`
+>   **Copy pe:** nums = [1,1,2]: nums pe ghoomo: 1 se chain, phir dobara 1 se chain. kitni baar gini? set pe ghoomte to? dekh.
+> - Pehle likha tha: har num se chain gini
+>   **Copy pe:** nums = [1,2,3,4]: har number se chain gino: 1 se kitne kadam, 2 se, 3 se...? kul kadam? n bada ho to? dekh kaunse number se ginna kaafi.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `for (int num : nums)`  ->  **Sahi:** `for (int num : st)` (set pe)  **Kyun:** duplicate START baar-baar gina jaata.
+> - har num se chain gini  ->  **Sahi:** `num - 1` set me hai to skip, sirf START se gino  **Kyun:** warna O(n²).
+>
+> </details>
 
 ### DRY-RUN
 
@@ -573,14 +609,19 @@ int longestConsecutive(vector<int> &nums) {
 > 3. alag hai to count?
 > 4. count 0 hua to: agla candidate kaun, count kitna?
 > 5. ant tak chala; kaun bacha? map se ginti karke milao, dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `count == 0` pe reset nahi
+>   **Copy pe:** nums = [1,2,2]: 2 pe count 0. reset nahi kiya to agla 2 pe count kitna, candidate kaun? jawab sahi? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `count == 0` pe reset nahi  ->  **Sahi:** `candidate = nums[i]`, `count = 1`  **Kyun:** count -1 me jaata, candidate kabhi nahi badalta.
+>
+> </details>
 
 > [!IMPORTANT]
 > map se: mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
-
-> [!WARNING]
-> **Galti:** `count == 0` pe reset nahi  ->  **Sahi:** `candidate = nums[i]`, `count = 1`
-> **Kyun:** count -1 me jaata, candidate kabhi nahi badalta.
-> **Bachaav (copy pe):** nums = [1,2,2]: 2 pe count 0. reset nahi kiya to agla 2 pe count kitna, candidate kaun? jawab sahi? dekh.
 
 **CODE**
 ```cpp
@@ -621,15 +662,19 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 > 4. ghar plus hai to minus kar; minus hai to? har i ke baad array likh
 > 5. doosra chakkar: kaunse ghar plus bache? un gharon ki value nikaal
 > 6. apni table sheet ke DRY RUN se milao
-
-> [!WARNING]
-> **Galti:** `index = nums[i] - 1`  ->  **Sahi:** `index = abs(nums[i]) - 1`
-> **Kyun:** value pehle hi -ve ho chuki ho sakti.
-> **Bachaav (copy pe):** nums = [3,1,3]: i = 2 pe value pehle hi -3 ho chuki. nums[i] - 1 = -4, ye index hai? dekh.
 >
-> **Galti:** bina guard `nums[index] = -nums[index]`  ->  **Sahi:** `if (nums[index] > 0)` ke andar
-> **Kyun:** duplicate pe `-(-x)` wapas +ve: `[2,2]` pe `[1,2]`, sahi `[1]`.
-> **Bachaav (copy pe):** nums = [2,2]: dono 2 ka ghar index 1. har baar ulta kiya to do baar ke baad nishaan bacha? ant me kya missing dikha? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `index = nums[i] - 1`
+>   **Copy pe:** nums = [3,1,3]: i = 2 pe value pehle hi -3 ho chuki. nums[i] - 1 = -4, ye index hai? dekh.
+> - Pehle likha tha: bina guard `nums[index] = -nums[index]`
+>   **Copy pe:** nums = [2,2]: dono 2 ka ghar index 1. har baar ulta kiya to do baar ke baad nishaan bacha? ant me kya missing dikha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `index = nums[i] - 1`  ->  **Sahi:** `index = abs(nums[i]) - 1`  **Kyun:** value pehle hi -ve ho chuki ho sakti.
+> - bina guard `nums[index] = -nums[index]`  ->  **Sahi:** `if (nums[index] > 0)` ke andar  **Kyun:** duplicate pe `-(-x)` wapas +ve: `[2,2]` pe `[1,2]`, sahi `[1]`.
+>
+> </details>
 
 **DRY RUN: [4,3,2,7,8,2,3,1] -> [5,6]**
 ```
@@ -710,18 +755,22 @@ kul alert = 1
 > 4. 3 pahuncha to alert gin. phir us ginti ka kya?
 > 5. beech me doosre server ki line aayi to s1 ki ginti tooti? dekh
 > 6. har line ke baad teeno column likh, sheet ki tasveer se milao. kul alert?
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: success pe `mp[server]--`
+>   **Copy pe:** s1: error, error, success, error, error: success pe -- karke column likho. lagaataar 3 error hue kabhi? alert aaya? dekh.
+> - Pehle likha tha: alert ke baad ginti chhodi
+>   **Copy pe:** s1 ke lagaataar 4 error: alert ke baad ginti waise hi chhodi to 4th pe kitna, alert phir aaya? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - success pe `mp[server]--`  ->  **Sahi:** `mp[server] = 0`  **Kyun:** lagaataar toota, ghata nahi.
+> - alert ke baad ginti chhodi  ->  **Sahi:** alert ke baad `mp[server] = 0`  **Kyun:** warna 4th, 5th error bhi alert ginta.
+>
+> </details>
 
 > [!IMPORTANT]
 > pench: beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURU me NAAM-SE-CONFUSE E)
-
-> [!WARNING]
-> **Galti:** success pe `mp[server]--`  ->  **Sahi:** `mp[server] = 0`
-> **Kyun:** lagaataar toota, ghata nahi.
-> **Bachaav (copy pe):** s1: error, error, success, error, error: success pe -- karke column likho. lagaataar 3 error hue kabhi? alert aaya? dekh.
->
-> **Galti:** alert ke baad ginti chhodi  ->  **Sahi:** alert ke baad `mp[server] = 0`
-> **Kyun:** warna 4th, 5th error bhi alert ginta.
-> **Bachaav (copy pe):** s1 ke lagaataar 4 error: alert ke baad ginti waise hi chhodi to 4th pe kitna, alert phir aaya? dekh.
 
 **CODE**
 ```cpp
@@ -765,11 +814,16 @@ int countAlerts(vector<string> &logs) {
 > 3. map me naam pe marks jod
 > 4. har line pe ye kar
 > 5. ant me naam kram: kaunsa map apne aap alphabet kram deta? dekh
-
-> [!WARNING]
-> **Galti:** `ss >> name`  ->  **Sahi:** `getline(ss, name, ',')`
-> **Kyun:** `>>` space pe todta, yahan tukde comma se hain.
-> **Bachaav (copy pe):** line "ravi,maths,40" pe ss >> name: >> kis pe rukta? is line me space hai? name me kya aaya? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `ss >> name`
+>   **Copy pe:** line "ravi,maths,40" pe ss >> name: >> kis pe rukta? is line me space hai? name me kya aaya? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `ss >> name`  ->  **Sahi:** `getline(ss, name, ',')`  **Kyun:** `>>` space pe todta, yahan tukde comma se hain.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -820,15 +874,19 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
 > 4. ek din me kitne minute? jod ke dekh
 > 5. "09:00", "17:30" pe wahi kar: extra kitna juda? kaise hatao?
 > 6. ek hi formula dono pe chale? dekh
-
-> [!WARNING]
-> **Galti:** seedha `mins2 - mins1`  ->  **Sahi:** `mins2 - mins1 + 1440`
-> **Kyun:** raat 12 paar end chhota, minus aata.
-> **Bachaav (copy pe):** "22:30", "01:15": seedha mins2 - mins1 kitna? shift minus ki? dekh kya jodna padega.
 >
-> **Galti:** sirf `+1440`  ->  **Sahi:** `(mins2 - mins1 + 1440) % 1440`
-> **Kyun:** seedhe case me ek extra din jud jaata (1950).
-> **Bachaav (copy pe):** "09:00", "17:30": sirf +1440 jodo: kitna aaya? shift 8.5 ghante ki thi: extra kya juda, kaise hatao? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: seedha `mins2 - mins1`
+>   **Copy pe:** "22:30", "01:15": seedha mins2 - mins1 kitna? shift minus ki? dekh kya jodna padega.
+> - Pehle likha tha: sirf `+1440`
+>   **Copy pe:** "09:00", "17:30": sirf +1440 jodo: kitna aaya? shift 8.5 ghante ki thi: extra kya juda, kaise hatao? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - seedha `mins2 - mins1`  ->  **Sahi:** `mins2 - mins1 + 1440`  **Kyun:** raat 12 paar end chhota, minus aata.
+> - sirf `+1440`  ->  **Sahi:** `(mins2 - mins1 + 1440) % 1440`  **Kyun:** seedhe case me ek extra din jud jaata (1950).
+>
+> </details>
 
 **CODE**
 ```cpp

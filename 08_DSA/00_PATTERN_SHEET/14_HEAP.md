@@ -156,11 +156,16 @@ ans = 2 (ek hi bacha)
 > 4. farak 0 hai ya nahi dekho: 0 nahi to dabbe me wapas. 0 ho to kya karoge?
 > 5. ek takkar ke liye kitne patthar chahiye? dabbe me utne hain tab tak dohrao.
 > 6. ant me dabba dekho: kuch bacha ya khaali? khaali hota to top() kya padhta, pehle kya poochhoge? [2,2] pe bhi chalao. sheet ke dry run se milao.
-
-> [!WARNING]
-> **Galti:** seedha `pq.top()`  ->  **Sahi:** `pq.empty() ? 0 : pq.top()` (empty PEHLE)
-> **Kyun:** sab khatam ho gaye to `top()` crash.
-> **Bachaav (copy pe):** stones = [2,2] chala: 2 aur 2 takraaye, farak 0, dono gaye. ab dabbe me kya hai? top() kya padhega? return se pehle kya poochhna padega?
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: seedha `pq.top()`
+>   **Copy pe:** stones = [2,2] chala: 2 aur 2 takraaye, farak 0, dono gaye. ab dabbe me kya hai? top() kya padhega? return se pehle kya poochhna padega?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - seedha `pq.top()`  ->  **Sahi:** `pq.empty() ? 0 : pq.top()` (empty PEHLE)  **Kyun:** sab khatam ho gaye to `top()` crash.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -283,15 +288,19 @@ ans = [[-2,2]]
 > 3. pehla point pair bana ke daalo. pair me pehle kya likha, doori ya point? compare kis pe hota?
 > 4. doosra daalo, size dekh ke zaroorat ho to upar wala nikaalo. kaun nikla?
 > 5. bache pair se jawab ke liye kaunsa hissa nikaaloge? sheet ke dry run se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `{point, dist}`  ->  **Sahi:** `{dist, point}` (dist PEHLE)
-> **Kyun:** pair `first` pe compare hota.
-> **Bachaav (copy pe):** points = [[0,3],[2,0]]: {[0,3],9} aur {[2,0],4} likho, pair ki PEHLI cheez se compare karo. upar kaun aaya, bahar kaun gaya, bacha paas wala ya door wala? pehli jagah kya hona chahiye tha?
 >
-> **Galti:** `sqrt(x*x + y*y)`  ->  **Sahi:** `x*x + y*y`
-> **Kyun:** sirf compare karna hai, kram wahi rehta; sqrt faltu (aur double).
-> **Bachaav (copy pe):** 9 aur 4 ka kram likho, phir unka sqrt 3 aur 2 ka kram. kram badla? sirf compare karna hai to sqrt ka kya kaam?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `{point, dist}`
+>   **Copy pe:** points = [[0,3],[2,0]]: {[0,3],9} aur {[2,0],4} likho, pair ki PEHLI cheez se compare karo. upar kaun aaya, bahar kaun gaya, bacha paas wala ya door wala? pehli jagah kya hona chahiye tha?
+> - Pehle likha tha: `sqrt(x*x + y*y)`
+>   **Copy pe:** 9 aur 4 ka kram likho, phir unka sqrt 3 aur 2 ka kram. kram badla? sirf compare karna hai to sqrt ka kya kaam?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `{point, dist}`  ->  **Sahi:** `{dist, point}` (dist PEHLE)  **Kyun:** pair `first` pe compare hota.
+> - `sqrt(x*x + y*y)`  ->  **Sahi:** `x*x + y*y`  **Kyun:** sirf compare karna hai, kram wahi rehta; sqrt faltu (aur double).
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -359,11 +368,16 @@ ans = 2 1 (kram kuch bhi chalega)
 > 3. map ka har jodaa pair bana ke daalo. pair me pehle kya rakhoge, kyun? compare pair ki kis cheez pe hota?
 > 4. har pair pe: daalna aur nikaalna kis kram me? nikaalo kab, size k pe ya k se zyada pe? har kadam ka dabba likho.
 > 5. bache pair me se number kaunse hisse me hai, nikaal ke jawab likho. sheet ke dry run se milao. dekh.
-
-> [!WARNING]
-> **Galti:** `{num, freq}`  ->  **Sahi:** `{freq, num}`
-> **Kyun:** freq pehle nahi to heap number pe sort hoga, freq pe nahi.
-> **Bachaav (copy pe):** nums = [5,5,7], k = 1: {5,2} aur {7,1} min-heap me daalo, pehli cheez se compare. upar kaun aaya, bahar kaun gaya? bacha hua 7 sabse zyada aane wala hai?
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `{num, freq}`
+>   **Copy pe:** nums = [5,5,7], k = 1: {5,2} aur {7,1} min-heap me daalo, pehli cheez se compare. upar kaun aaya, bahar kaun gaya? bacha hua 7 sabse zyada aane wala hai?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `{num, freq}`  ->  **Sahi:** `{freq, num}`  **Kyun:** freq pehle nahi to heap number pe sort hoga, freq pe nahi.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -454,15 +468,19 @@ ans = 1 1 2 3 4 4 5 6
 > 5. dabbe se upar wala nikaalo, nayi list ke aakhir me jodo. aakhri node ab kaun?
 > 6. jo nikla uska next dekho: daalna hai? NULL ho to? har kadam ka dabba likho.
 > 7. dabba khaali hone tak dohrao. jawab me kaunsa node lautaoge? sheet ke dabbon se milao.
-
-> [!WARNING]
-> **Galti:** NULL push  ->  **Sahi:** heads pe `if (l)`, aur `curr->next` tabhi push jab non-null
-> **Kyun:** warna `top()->val` pe SEGFAULT.
-> **Bachaav (copy pe):** lists = [1->3], [], [2]: beech wali khaali list ka head kya hai? wo dabbe me gaya aur top pe aaya to top()->val kya padhega? 3 ke baad uska next kya hai, use daalna chahiye?
 >
-> **Galti:** `priority_queue<ListNode*>` bina comparator  ->  **Sahi:** `struct Compare` khud likho (`a->val > b->val`)
-> **Kyun:** ListNode* ko `val` se compare karna khud nahi aata.
-> **Bachaav (copy pe):** dabbe me 1 aur 2 wale node ke POINTER (address) hain. comparator na diya to compare kis pe hoga: address pe ya val pe? val me chhota upar chahiye to "b ko dekho" se a aur b me kaun sa `>` / `<`?
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: NULL push
+>   **Copy pe:** lists = [1->3], [], [2]: beech wali khaali list ka head kya hai? wo dabbe me gaya aur top pe aaya to top()->val kya padhega? 3 ke baad uska next kya hai, use daalna chahiye?
+> - Pehle likha tha: `priority_queue<ListNode*>` bina comparator
+>   **Copy pe:** dabbe me 1 aur 2 wale node ke POINTER (address) hain. comparator na diya to compare kis pe hoga: address pe ya val pe? val me chhota upar chahiye to "b ko dekho" se a aur b me kaun sa `>` / `<`?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - NULL push  ->  **Sahi:** heads pe `if (l)`, aur `curr->next` tabhi push jab non-null  **Kyun:** warna `top()->val` pe SEGFAULT.
+> - `priority_queue<ListNode*>` bina comparator  ->  **Sahi:** `struct Compare` khud likho (`a->val > b->val`)  **Kyun:** ListNode* ko `val` se compare karna khud nahi aata.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -548,18 +566,22 @@ ans = 2 3 5 6 8 9 10
 > 5. nikaalne ki shart: dabba kitna bhare tab sabse chhota nikaalna safe? code ki shart khud likho.
 > 6. arr khatam, dabbe me bache unka kya karoge?
 > 7. har kadam ka dabba sheet ke dry run se milao. dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: buffer size `k`
+>   **Copy pe:** arr = [3,2,1], k = 2: sorted likho, 1 ko index 2 se index 0 tak aana hai. dabbe me sirf 2 rakh ke nikaala to pehla kaun nikla? tab tak 1 dabbe me aaya tha? kitna bharna tha?
+> - Pehle likha tha: size check pehle, push baad
+>   **Copy pe:** arr = [2,1,3], k = 1: index 1 wala 1 hi index 0 ka jawab hai. jis pal 1 aaya, pehle nikaala phir 1 daala to kaun nikla? pehle 1 daala phir nikaala to kaun? index 0 pe kaun chahiye?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - buffer size `k`  ->  **Sahi:** `pq.size() > k + 1`  **Kyun:** `k + 1` tak sahi MIN buffer me aa chuka hota.
+> - size check pehle, push baad  ->  **Sahi:** pehle push, phir size check  **Kyun:** naya element bhi MIN ki daud me shaamil ho, tab nikaalo.
+>
+> </details>
 
 > [!IMPORTANT]
 > har element sahi jagah se max k door. index-0 ka MIN max index k tak -> "pehle k+1 me MIN kaun?"
-
-> [!WARNING]
-> **Galti:** buffer size `k`  ->  **Sahi:** `pq.size() > k + 1`
-> **Kyun:** `k + 1` tak sahi MIN buffer me aa chuka hota.
-> **Bachaav (copy pe):** arr = [3,2,1], k = 2: sorted likho, 1 ko index 2 se index 0 tak aana hai. dabbe me sirf 2 rakh ke nikaala to pehla kaun nikla? tab tak 1 dabbe me aaya tha? kitna bharna tha?
->
-> **Galti:** size check pehle, push baad  ->  **Sahi:** pehle push, phir size check
-> **Kyun:** naya element bhi MIN ki daud me shaamil ho, tab nikaalo.
-> **Bachaav (copy pe):** arr = [2,1,3], k = 1: index 1 wala 1 hi index 0 ka jawab hai. jis pal 1 aaya, pehle nikaala phir 1 daala to kaun nikla? pehle 1 daala phir nikaala to kaun? index 0 pe kaun chahiye?
 
 **CODE**
 ```cpp
@@ -643,6 +665,22 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 > 4. ginti dekho: badi team zyada ho gayi to? chhoti team 2 se aage ho gayi to? kaunsa top kahan gaya likho.
 > 5. 1 aur 3 ke liye yahi dohrao: pehle team, phir ginti. kis add pe kaunsa balance chala?
 > 6. har add ke baad median likho: ginti barabar to kin do se? warna kis se? sheet ke dry run (5, 10, 5, 4) se milao.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: bada num -> `maxHeap`
+>   **Copy pe:** maxHeap{5} ke baad 15 aaya. 15 chhoti team ka hai ya badi? badi team kis dabbe me rakhi thi? naam pe mat ja, team dekh.
+> - Pehle likha tha: `maxHeap.top() >= num` akela
+>   **Copy pe:** sabse pehla number 5 aaya, maxHeap khaali hai. top() kya dega? condition me sabse pehle kya poochhna padega?
+> - Pehle likha tha: ek hi balance-`if`
+>   **Copy pe:** add 5, 1: dono chhote, dono maxHeap me -> maxHeap{5,1}, minHeap{}. sirf `maxHeap.size() < minHeap.size()` wala if hai to wo chala? farak kitna reh gaya? doosra if kya poochhe?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - bada num -> `maxHeap`  ->  **Sahi:** bada num -> BADI team -> `minHeap`  **Kyun:** heap ka NAAM top batata, number kaun rakhta wo NAHI. Naam bhool, team soch.
+> - `maxHeap.top() >= num` akela  ->  **Sahi:** `maxHeap.empty() || maxHeap.top() >= num` (empty PEHLE)  **Kyun:** khaali pe `top()` crash.
+> - ek hi balance-`if`  ->  **Sahi:** dono balance-`if`, doosra `maxHeap.size() > minHeap.size() + 1`  **Kyun:** num kisi bhi heap me ja sakta, dono taraf farak ban sakta.
+>
+> </details>
 
 > [!IMPORTANT]
 > **★ 2 balance-if KYUN (dono zaroori):** placement num ko DONO heap me daal sakti (chhota->maxH, bada->minH).
@@ -667,19 +705,6 @@ add 5,15,1,3
 
 > [!IMPORTANT]
 > **CHAABI:** do team: `maxHeap` = CHHOTI team, `minHeap` = BADI team. Placement `maxHeap.top() >= num` -> maxHeap, warna minHeap; phir 2 balance-if (farak <= 1, extra maxHeap me). Size barabar -> dono top ka average, warna `maxHeap.top()`.
-
-> [!WARNING]
-> **Galti:** bada num -> `maxHeap`  ->  **Sahi:** bada num -> BADI team -> `minHeap`
-> **Kyun:** heap ka NAAM top batata, number kaun rakhta wo NAHI. Naam bhool, team soch.
-> **Bachaav (copy pe):** maxHeap{5} ke baad 15 aaya. 15 chhoti team ka hai ya badi? badi team kis dabbe me rakhi thi? naam pe mat ja, team dekh.
->
-> **Galti:** `maxHeap.top() >= num` akela  ->  **Sahi:** `maxHeap.empty() || maxHeap.top() >= num` (empty PEHLE)
-> **Kyun:** khaali pe `top()` crash.
-> **Bachaav (copy pe):** sabse pehla number 5 aaya, maxHeap khaali hai. top() kya dega? condition me sabse pehle kya poochhna padega?
->
-> **Galti:** ek hi balance-`if`  ->  **Sahi:** dono balance-`if`, doosra `maxHeap.size() > minHeap.size() + 1`
-> **Kyun:** num kisi bhi heap me ja sakta, dono taraf farak ban sakta.
-> **Bachaav (copy pe):** add 5, 1: dono chhote, dono maxHeap me -> maxHeap{5,1}, minHeap{}. sirf `maxHeap.size() < minHeap.size()` wala if hai to wo chala? farak kitna reh gaya? doosra if kya poochhe?
 
 **CODE**
 ```cpp
@@ -771,6 +796,19 @@ ans: "aab" -> "aba" · "aaab" -> ""
 > 4. dabbe me kitne bache dekho: ek round ke liye kitne chahiye? har round likho.
 > 5. ek hi bacha to us ka count dekho: kitna ho to jodo, kitna ho to jawab ""? "aaab" pe chala ke dekho.
 > 6. sheet ke VISUAL se round milao. dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `while (!maxHeap.empty())`
+>   **Copy pe:** s = "aab": "ab" ke baad dabbe me sirf {1,a}. loop chalta raha to do pop karega, doosra kahan se aayega? "aa" dikha to loop kab rukna tha?
+> - Pehle likha tha: aakhri bacha seedha jod diya
+>   **Copy pe:** s = "aaab": "ab" ke baad akela {2,a}. dono a jod diye to string kya bani? do a paas aaye? count kitna ho tabhi jodna safe?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `while (!maxHeap.empty())`  ->  **Sahi:** `while (maxHeap.size() > 1)`  **Kyun:** ek hi bacha ho to wahi nikaal ke wapas daala, `"aa"` ban jaata.
+> - aakhri bacha seedha jod diya  ->  **Sahi:** `maxHeap.top().first > 1` to `""`  **Kyun:** count > 1 = do same paas aayenge.
+>
+> </details>
 
 > [!IMPORTANT]
 > **PEHCHAN:** "rearrange so adjacent not same" / "sabse-zyada wala spread karo"
@@ -797,15 +835,6 @@ heap (3,b)(3,a)
 
 > [!IMPORTANT]
 > **CHAABI:** MAX-heap `{count, char}`, har round: do pop -> `ans` me, count `-= 1`, `>= 1` to wapas push. Aakhir akela bacha: `count > 1` -> `""`, warna jodo.
-
-> [!WARNING]
-> **Galti:** `while (!maxHeap.empty())`  ->  **Sahi:** `while (maxHeap.size() > 1)`
-> **Kyun:** ek hi bacha ho to wahi nikaal ke wapas daala, `"aa"` ban jaata.
-> **Bachaav (copy pe):** s = "aab": "ab" ke baad dabbe me sirf {1,a}. loop chalta raha to do pop karega, doosra kahan se aayega? "aa" dikha to loop kab rukna tha?
->
-> **Galti:** aakhri bacha seedha jod diya  ->  **Sahi:** `maxHeap.top().first > 1` to `""`
-> **Kyun:** count > 1 = do same paas aayenge.
-> **Bachaav (copy pe):** s = "aaab": "ab" ke baad akela {2,a}. dono a jod diye to string kya bani? do a paas aaye? count kitna ho tabhi jodna safe?
 
 **CODE**
 ```cpp
@@ -913,6 +942,19 @@ ans = 1 + 2 + 3 = 6
 > 4. liya: kaun-kaun ke vis T karoge? khud ko T na kiya to wo dobara uth sakta? padosi kaun, kinaare pe array me hai, kaise check?
 > 5. dabba khaali hone tak dohrao, har pop pe "lo" ya "hata hua" likho.
 > 6. jod likho, sheet ke dry run (lo / hata hua) se milao. dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: pop pe `vis` check nahi
+>   **Copy pe:** responseTimes = [1,3,2]: 1 uthaya, idx 1 (3) kaat diya. par heap me {3,1} abhi bhi pada. wo pop hua aur check nahi kiya to jod me kya juda? judna tha?
+> - Pehle likha tha: padosi bina bounds mark
+>   **Copy pe:** [1,3,2] me 1 idx 0 pe hai. uska left padosi kaunsa index, array me hai? 2 idx 2 pe, uska right kaunsa index? vis me wahan likha to kya hoga?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - pop pe `vis` check nahi  ->  **Sahi:** `if (vis[index] == false)` tabhi lo (LAZY delete)  **Kyun:** hata hua index heap me pada rehta, heap se beech ka nikaal nahi sakte.
+> - padosi bina bounds mark  ->  **Sahi:** `index - 1 >= 0` / `index + 1 < n` check  **Kyun:** kinare pe bahar ka index.
+>
+> </details>
 
 > [!IMPORTANT]
 > **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
@@ -920,15 +962,6 @@ ans = 1 + 2 + 3 = 6
 
 > [!IMPORTANT]
 > **CHAABI:** MIN-heap `{val, idx}` (tie pe chhota idx apne aap pehle). Pop pe `vis[index] == false` tabhi lo, phir khud + `index-1` + `index+1` ko `vis` true.
-
-> [!WARNING]
-> **Galti:** pop pe `vis` check nahi  ->  **Sahi:** `if (vis[index] == false)` tabhi lo (LAZY delete)
-> **Kyun:** hata hua index heap me pada rehta, heap se beech ka nikaal nahi sakte.
-> **Bachaav (copy pe):** responseTimes = [1,3,2]: 1 uthaya, idx 1 (3) kaat diya. par heap me {3,1} abhi bhi pada. wo pop hua aur check nahi kiya to jod me kya juda? judna tha?
->
-> **Galti:** padosi bina bounds mark  ->  **Sahi:** `index - 1 >= 0` / `index + 1 < n` check
-> **Kyun:** kinare pe bahar ka index.
-> **Bachaav (copy pe):** [1,3,2] me 1 idx 0 pe hai. uska left padosi kaunsa index, array me hai? 2 idx 2 pe, uska right kaunsa index? vis me wahan likha to kya hoga?
 
 **CODE**
 ```cpp

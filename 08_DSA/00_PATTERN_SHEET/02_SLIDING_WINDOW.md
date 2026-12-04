@@ -79,15 +79,19 @@ kyun: "abc" me teeno alag = 3; agla a aate hi repeat, isse lamba koi substring n
 > 4. dohra to left se nikaal (mp ghata, i aage) jab tak theek. kitne nikalne pade?
 > 5. theek window ki lambai nikaal, ans me max
 > 6. j aage, ant tak chala, jawab dekh
-
-> [!WARNING]
-> **Galti:** shrink me `if (mp[s[j]] > 1)`  ->  **Sahi:** `while (mp[s[j]] > 1)`
-> **Kyun:** ek se zyada char nikaalne pad sakte (a aur purana b dono); `"abba"` pe `if` se 3 aata, sahi 2.
-> **Bachaav (copy pe):** s = "abba": j = 2 pe b dohra. if se left se sirf ek nikla: window me b abhi bhi do baar? phir j = 3 pe kitni lambai likh di? dekh.
 >
-> **Galti:** `ans` shrink se pehle  ->  **Sahi:** shrink ke baad `ans = max(ans, j - i + 1)`
-> **Kyun:** shrink se pehle window me repeat hai, galat lambai gin jaati.
-> **Bachaav (copy pe):** s = "abba": j = 2 pe shrink se pehle lambai likh di (j - i + 1). us window me repeat tha? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: shrink me `if (mp[s[j]] > 1)`
+>   **Copy pe:** s = "abba": j = 2 pe b dohra. if se left se sirf ek nikla: window me b abhi bhi do baar? phir j = 3 pe kitni lambai likh di? dekh.
+> - Pehle likha tha: `ans` shrink se pehle
+>   **Copy pe:** s = "abba": j = 2 pe shrink se pehle lambai likh di (j - i + 1). us window me repeat tha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - shrink me `if (mp[s[j]] > 1)`  ->  **Sahi:** `while (mp[s[j]] > 1)`  **Kyun:** ek se zyada char nikaalne pad sakte (a aur purana b dono); `"abba"` pe `if` se 3 aata, sahi 2.
+> - `ans` shrink se pehle  ->  **Sahi:** shrink ke baad `ans = max(ans, j - i + 1)`  **Kyun:** shrink se pehle window me repeat hai, galat lambai gin jaati.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -186,6 +190,16 @@ kyun: index 4..9 = 0,0,1,1,1,1: do zero flip -> 6 lagaatar 1
 > 4. nikalte waqt: kaunse element pe zeroCount ghate? i pehle hilao ya element pehle dekho, dono kram chala
 > 5. lambai nikaal, ans me max. yahan koi shart lagani padi? dekh
 > 6. j aage, ant tak chala
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: shrink pe har baar `zeroCount--`
+>   **Copy pe:** nums = [1,0,0], k = 1: j = 2 pe zeroCount 2. left se 1 nikla aur zeroCount-- kiya. window [0,0] me asal zero kitne, count kya keh raha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - shrink pe har baar `zeroCount--`  ->  **Sahi:** sirf `nums[i] == 0` pe `zeroCount--`  **Kyun:** 1 nikla to zero ki ginti nahi badalti.
+>
+> </details>
 
 > [!IMPORTANT]
 > **CORE LEARNING:** ans UNCONDITIONAL update (bina kisi shart ke).
@@ -194,11 +208,6 @@ kyun: index 4..9 = 0,0,1,1,1,1: do zero flip -> 6 lagaatar 1
 
 > [!IMPORTANT]
 > **CHAABI:** map ki jagah ek `zeroCount`. `zeroCount > k` hua to shrink.
-
-> [!WARNING]
-> **Galti:** shrink pe har baar `zeroCount--`  ->  **Sahi:** sirf `nums[i] == 0` pe `zeroCount--`
-> **Kyun:** 1 nikla to zero ki ginti nahi badalti.
-> **Bachaav (copy pe):** nums = [1,0,0], k = 1: j = 2 pe zeroCount 2. left se 1 nikla aur zeroCount-- kiya. window [0,0] me asal zero kitne, count kya keh raha? dekh.
 
 **CODE**
 ```cpp
@@ -238,11 +247,16 @@ kyun: [2,3,2,2] me sirf 2 type (2,3) = 4; shuru wala 1 jodo to 3 type ho jaate
 > 4. kharab to left se nikaal: mp ghata; 0 ho gaya to us key ka kya karoge? phir i aage
 > 5. lambai nikaal, ans me max
 > 6. ant tak chala, jawab dekh
-
-> [!WARNING]
-> **Galti:** count 0 hone pe key map me chhod di  ->  **Sahi:** `if (mp[x] == 0) mp.erase(x)`
-> **Kyun:** 0 wali key bhi `mp.size()` me gini jaati, distinct galat; size 3 hi rehta, loop nahi rukta, `i` bahar -> crash.
-> **Bachaav (copy pe):** fruits = [1,2,3]: j = 2 pe 1 nikla, mp {1:0, 2:1, 3:1}. mp.size() kitna? while rukta? i kahan tak bhaagta? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: count 0 hone pe key map me chhod di
+>   **Copy pe:** fruits = [1,2,3]: j = 2 pe 1 nikla, mp {1:0, 2:1, 3:1}. mp.size() kitna? while rukta? i kahan tak bhaagta? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - count 0 hone pe key map me chhod di  ->  **Sahi:** `if (mp[x] == 0) mp.erase(x)`  **Kyun:** 0 wali key bhi `mp.size()` me gini jaati, distinct galat; size 3 hi rehta, loop nahi rukta, `i` bahar -> crash.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -284,11 +298,16 @@ kyun: "ece" me sirf e,c (2 alag) = 3; "eceb" me 3 alag ho jaate
 > 4. k = 3 se dobara chala
 > 5. teeno baar shrink ki shart likh: kya badla?
 > 6. code me kaunsi ek cheez badli, baaki wahi? dekh
-
-> [!WARNING]
-> **Galti:** count 0 hone pe key map me chhod di  ->  **Sahi:** `mp.erase(s[i])`
-> **Kyun:** 0 wali key bhi `mp.size()` me gini jaati, distinct galat.
-> **Bachaav (copy pe):** s = "abc", k = 2: a nikla, mp {a:0, b:1, c:1}. mp.size() kitna dikhata, alag akshar asal me kitne? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: count 0 hone pe key map me chhod di
+>   **Copy pe:** s = "abc", k = 2: a nikla, mp {a:0, b:1, c:1}. mp.size() kitna dikhata, alag akshar asal me kitne? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - count 0 hone pe key map me chhod di  ->  **Sahi:** `mp.erase(s[i])`  **Kyun:** 0 wali key bhi `mp.size()` me gini jaati, distinct galat.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -335,6 +354,19 @@ int longestKDistinct(string s, int k) {
 > 4. exactly 2 wale kaunse? unhe in do ginti se kaise nikaaloge? sheet ke DRY se milao
 > 5. atMost ka code fruit wala hai, bas lambai ki jagah ginti: j pe khatam hone wale kitne? count kis number se shuru hoga? dekh
 > 6. ab k = 1 maan: kaunse do atMost chahiye? atMost(0) ko code se chala, kya aaya? alag shart chahiye? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `atMostK` me `count = INT_MIN` (max wale template se copy)
+>   **Copy pe:** atMostK me count INT_MIN se shuru karke [1,2], k = 1 chalao: count += ... ant me kya aata? ginti kis number se shuru hoti hai? dekh.
+> - Pehle likha tha: k=1 ke liye alag special-case
+>   **Copy pe:** nums = [1,2], k = 1: atMostK(nums, 0) chalao: har j pe daalte hi kya hota, count me kitna judta? alag if ki zaroorat bachi? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `atMostK` me `count = INT_MIN` (max wale template se copy)  ->  **Sahi:** `count = 0`  **Kyun:** ye ginti hai; INT_MIN se k=1 pe garbage.
+> - k=1 ke liye alag special-case  ->  **Sahi:** koi special-case nahi, seedha subtraction  **Kyun:** `atMost(0)` apne aap 0 aata.
+>
+> </details>
 
 > [!IMPORTANT]
 > **CHAAL:** "exactly K" seedha SW se count ganda (boundary saaf nahi).
@@ -360,15 +392,6 @@ DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
 
 > [!IMPORTANT]
 > **CHAABI:** exactly(k) = atMost(k) - atMost(k - 1).
-
-> [!WARNING]
-> **Galti:** `atMostK` me `count = INT_MIN` (max wale template se copy)  ->  **Sahi:** `count = 0`
-> **Kyun:** ye ginti hai; INT_MIN se k=1 pe garbage.
-> **Bachaav (copy pe):** atMostK me count INT_MIN se shuru karke [1,2], k = 1 chalao: count += ... ant me kya aata? ginti kis number se shuru hoti hai? dekh.
->
-> **Galti:** k=1 ke liye alag special-case  ->  **Sahi:** koi special-case nahi, seedha subtraction
-> **Kyun:** `atMost(0)` apne aap 0 aata.
-> **Bachaav (copy pe):** nums = [1,2], k = 1: atMostK(nums, 0) chalao: har j pe daalte hi kya hota, count me kitna judta? alag if ki zaroorat bachi? dekh.
 
 **CODE**
 ```cpp
@@ -471,6 +494,16 @@ kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
 > 4. chhota karte-karte bhi theek raha to dobara likhna? dekh lambai loop ke andar likhni ya baad
 > 5. j aage, ant tak
 > 6. koi window na bani to size me kya bacha, kya lautana? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: seedha `return size`
+>   **Copy pe:** target = 11, nums = [1,1,1]: koi window 11 tak pahunchi? size ka shuru wala value hi lauta diya to kya aaya? sawaal na mile to kya maangta? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - seedha `return size`  ->  **Sahi:** `size == INT_MAX ? 0 : size`  **Kyun:** koi window na bani to `INT_MAX` bachta (`target=11, [1,1,1] -> 0`).
+>
+> </details>
 
 > [!IMPORTANT]
 > **LONGEST vs SHORTEST (yahi confusion ki JAD -- window BADA chahiye ya CHHOTA):**
@@ -483,11 +516,6 @@ kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
 
 > [!IMPORTANT]
 > **CHAABI:** SHORTEST: valid hote hi record + shrink, ans `while` ke ANDAR. (LONGEST me ans `while` ke BAAD.)
-
-> [!WARNING]
-> **Galti:** seedha `return size`  ->  **Sahi:** `size == INT_MAX ? 0 : size`
-> **Kyun:** koi window na bani to `INT_MAX` bachta (`target=11, [1,1,1] -> 0`).
-> **Bachaav (copy pe):** target = 11, nums = [1,1,1]: koi window 11 tak pahunchi? size ka shuru wala value hi lauta diya to kya aaya? sawaal na mile to kya maangta? dekh.
 
 **CODE**
 ```cpp
@@ -531,11 +559,16 @@ kyun: window sums 8, 7, 9, 6 -> max 9 (5+1+3)
 > 4. poori to teen kaam: record, purana ghatao, i aage. kis kram me? chala
 > 5. ant tak chala
 > 6. sab negative ([-1,-2,-3]) pe maxSum ki shuru wali value chalegi? dekh
-
-> [!WARNING]
-> **Galti:** `maxSum = 0`  ->  **Sahi:** `maxSum = INT_MIN`
-> **Kyun:** sab negative ho to 0 aata: `[-1,-2,-3], k=2` pe sahi -3.
-> **Bachaav (copy pe):** nums = [-1,-2,-3], k = 2: windows ke sum likho. maxSum 0 se shuru kiya to ant me kya? koi window 0 thi? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `maxSum = 0`
+>   **Copy pe:** nums = [-1,-2,-3], k = 2: windows ke sum likho. maxSum 0 se shuru kiya to ant me kya? koi window 0 thi? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `maxSum = 0`  ->  **Sahi:** `maxSum = INT_MIN`  **Kyun:** sab negative ho to 0 aata: `[-1,-2,-3], k=2` pe sahi -3.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -580,6 +613,22 @@ Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 > 5. liye max kab hoga: bache kaise hone chahiye? window ka size kya bana?
 > 6. window ka code kis purane sawaal jaisa, kya ulta? min ke liye shuru value kya? dekh
 > 7. k = 7 (saare card) ho to bache kitne, window kitni? code ko kya karna chahiye? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: sirf peeche se k card
+>   **Copy pe:** nums = [100,1,1,1,1], k = 2: sirf peeche se liye to jod? aage se liye to? dekh kaunse tarike chhoot gaye.
+> - Pehle likha tha: har kinare se k (window `L - 2k`)
+>   **Copy pe:** nums = [1,2,3,4,5], k = 2: har kinare se 2 maan ke beech ki window kitni lambi? par kul card 2 hi lene the: bache asal me kitne? dekh.
+> - Pehle likha tha: liye hue card pe seedha SW
+>   **Copy pe:** nums = [1,2,3,4,5], k = 2: [1] aur [5] liye, ye lagaatar hain? window lagaatar pe hi chalti: lagaatar kaun hai, liye ya bache? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - sirf peeche se k card  ->  **Sahi:** aage + peeche mila ke k, saare tarike  **Kyun:** `[100,1,1,1,1], k=2` pe aage ke 2 = 101 best.
+> - har kinare se k (window `L - 2k`)  ->  **Sahi:** dono kinaron se mila ke kul k, window `L - k`  **Kyun:** liye card kul k hain, bache `L - k` beech me lagaatar.
+> - liye hue card pe seedha SW  ->  **Sahi:** bache hue beech wale pe SW (min), answer = Total - min  **Kyun:** liye card dono kinaron pe hain, lagaatar nahi.
+>
+> </details>
 
 > [!IMPORTANT]
 > **★ RECOGNITION (jab question AISE sound kare):** "dono end se k cards lo, sum MAX" -> ye SIGNAL hai.
@@ -620,19 +669,6 @@ answer = Total - minSum = 22 - 10 = 12   (tarika 4: peeche ke 5 + 6 + 1)
 
 > [!IMPORTANT]
 > **CHAABI:** ulta socho: jo NAHI liye wo beech ki lagaatar window (size n - k). Answer = Total - min.
-
-> [!WARNING]
-> **Galti:** sirf peeche se k card  ->  **Sahi:** aage + peeche mila ke k, saare tarike
-> **Kyun:** `[100,1,1,1,1], k=2` pe aage ke 2 = 101 best.
-> **Bachaav (copy pe):** nums = [100,1,1,1,1], k = 2: sirf peeche se liye to jod? aage se liye to? dekh kaunse tarike chhoot gaye.
->
-> **Galti:** har kinare se k (window `L - 2k`)  ->  **Sahi:** dono kinaron se mila ke kul k, window `L - k`
-> **Kyun:** liye card kul k hain, bache `L - k` beech me lagaatar.
-> **Bachaav (copy pe):** nums = [1,2,3,4,5], k = 2: har kinare se 2 maan ke beech ki window kitni lambi? par kul card 2 hi lene the: bache asal me kitne? dekh.
->
-> **Galti:** liye hue card pe seedha SW  ->  **Sahi:** bache hue beech wale pe SW (min), answer = Total - min
-> **Kyun:** liye card dono kinaron pe hain, lagaatar nahi.
-> **Bachaav (copy pe):** nums = [1,2,3,4,5], k = 2: [1] aur [5] liye, ye lagaatar hain? window lagaatar pe hi chalti: lagaatar kaun hai, liye ya bache? dekh.
 
 **CODE**
 ```cpp
@@ -682,15 +718,19 @@ kyun: index 0 aur 3 dono pe 1, farak 3 <= 3
 > 4. ab nums[j] daalo
 > 5. har j ke baad set likh, ant tak chala. check aur daalna ulta kiya to j = 0 pe kya hota? dekh
 > 6. nums = [4,4], k = 0 chala: j = 1 pe set me kya pada hai, jawab kya aaya? farak 0 ya kam kabhi hoga? shuru me kya kar do? dekh
-
-> [!WARNING]
-> **Galti:** `k = 0` ko alag nahi sambhala  ->  **Sahi:** shuru me `if (k <= 0) return false`
-> **Kyun:** check window chhoti hone se pehle hota, pichhla element abhi set me; `[4,4], k=0` pe true aa jaata (sahi false).
-> **Bachaav (copy pe):** nums = [4,4], k = 0: k wala check hata ke chalao. j = 1 pe 4 set me hai? farak 1 <= 0 hai? dekh.
 >
-> **Galti:** pehle `insert`, phir `count` check  ->  **Sahi:** check PEHLE, insert BAAD
-> **Kyun:** warna number khud se hi match.
-> **Bachaav (copy pe):** nums = [1,2], k = 1: j = 0 pe pehle insert kiya phir count(1): kis se mila? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `k = 0` ko alag nahi sambhala
+>   **Copy pe:** nums = [4,4], k = 0: k wala check hata ke chalao. j = 1 pe 4 set me hai? farak 1 <= 0 hai? dekh.
+> - Pehle likha tha: pehle `insert`, phir `count` check
+>   **Copy pe:** nums = [1,2], k = 1: j = 0 pe pehle insert kiya phir count(1): kis se mila? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `k = 0` ko alag nahi sambhala  ->  **Sahi:** shuru me `if (k <= 0) return false`  **Kyun:** check window chhoti hone se pehle hota, pichhla element abhi set me; `[4,4], k=0` pe true aa jaata (sahi false).
+> - pehle `insert`, phir `count` check  ->  **Sahi:** check PEHLE, insert BAAD  **Kyun:** warna number khud se hi match.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -737,6 +777,19 @@ kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam 
 > 5. har j ki line likh (prod, window, +kitne, count), sheet ke DRY-RUN se milao
 > 6. nums = [1], k = 1 chala: bhaag dene ke baad prod kitna, i kahan? shart phir sach, ab kya nikaaloge? loop ko kya rokega? dekh
 > 7. k = 0: koi guna 0 se kam ho sakta? shuru me hi kya? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: shrink ki shart sirf `prod >= k`
+>   **Copy pe:** nums = [1], k = 1: prod 1 >= 1 -> 1 nikla, i = 1. prod abhi bhi 1, shart phir sach. i ab j se aage: ab kya nikaaloge, nums[1]? dekh.
+> - Pehle likha tha: `k = 0` ka check nahi
+>   **Copy pe:** k = 0: koi bhi guna (sab number >= 1) 0 se kam ho sakta? to jawab kitna, aur loop chalane ki zaroorat? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - shrink ki shart sirf `prod >= k`  ->  **Sahi:** `prod >= k && i <= j`  **Kyun:** k = 1 pe khaali window ka prod 1 rehta, 1 >= 1 sach, loop array ke bahar (`[1], k=1 -> 0`).
+> - `k = 0` ka check nahi  ->  **Sahi:** shuru me `if (k == 0) return 0`  **Kyun:** koi bhi guna 0 se kam nahi, koi subarray nahi banta.
+>
+> </details>
 
 > [!IMPORTANT]
 > **GINTI KYUN (j-i+1):**  window [i..j] valid hai, to j pe KHATAM hone wale ye sab bhi valid:
@@ -754,15 +807,6 @@ DRY-RUN [10,5,2,6], k=100:
 
 > [!IMPORTANT]
 > **CHAABI:** `count += j - i + 1`: j pe khatam hone wale saare subarray.
-
-> [!WARNING]
-> **Galti:** shrink ki shart sirf `prod >= k`  ->  **Sahi:** `prod >= k && i <= j`
-> **Kyun:** k = 1 pe khaali window ka prod 1 rehta, 1 >= 1 sach, loop array ke bahar (`[1], k=1 -> 0`).
-> **Bachaav (copy pe):** nums = [1], k = 1: prod 1 >= 1 -> 1 nikla, i = 1. prod abhi bhi 1, shart phir sach. i ab j se aage: ab kya nikaaloge, nums[1]? dekh.
->
-> **Galti:** `k = 0` ka check nahi  ->  **Sahi:** shuru me `if (k == 0) return 0`
-> **Kyun:** koi bhi guna 0 se kam nahi, koi subarray nahi banta.
-> **Bachaav (copy pe):** k = 0: koi bhi guna (sab number >= 1) 0 se kam ho sakta? to jawab kitna, aur loop chalane ki zaroorat? dekh.
 
 **CODE**
 ```cpp
@@ -806,11 +850,16 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 > 4. count 0 = window theek: lambai likh, min se milao, shuru ka index bhi likh. minLen shuru me kya?
 > 5. left se nikaal: column wapas badha. badh ke 0 se upar gaya to count ka kya? jab tak count 0 rahe, dohra
 > 6. j aage, ant tak. koi window na bani ho to kya lautana, kaise pata? jawab ke liye kya-kya yaad rakha? dekh
-
-> [!WARNING]
-> **Galti:** `mp[s[j]]--` `if` ke andar  ->  **Sahi:** `mp[s[j]]--` `if` ke bahar, har char pe
-> **Kyun:** t me na hone wala char (D) minus me nahi gaya, shrink me `++` pe `> 0` ban ke count++ galat.
-> **Bachaav (copy pe):** s = "DA", t = "A": D aaya to column sirf if ke andar ghataya (D t me nahi, to ghata hi nahi, 0). shrink me D gaya, column +1 -> 1 > 0 -> count++. D zaroori tha kya? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `mp[s[j]]--` `if` ke andar
+>   **Copy pe:** s = "DA", t = "A": D aaya to column sirf if ke andar ghataya (D t me nahi, to ghata hi nahi, 0). shrink me D gaya, column +1 -> 1 > 0 -> count++. D zaroori tha kya? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `mp[s[j]]--` `if` ke andar  ->  **Sahi:** `mp[s[j]]--` `if` ke bahar, har char pe  **Kyun:** t me na hone wala char (D) minus me nahi gaya, shrink me `++` pe `> 0` ban ke count++ galat.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -859,6 +908,16 @@ e.g. "aaacb" -> 3 · kyun: "aaacb", "aacb", "acb" me teeno; "cb" ya usse chhote 
 > 4. start 0..i-1 se j tak har substring likh: teeno hain?
 > 5. unki ginti i se kaise? ans me jod
 > 6. har j ki line likh (j, i, +kitne, kaunse substring), sheet wale trace se milao
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `ans += j - i + 1` (product < k wala)
+>   **Copy pe:** s = "aaacb", j = 4: shrink ke baad i = 3. j - i + 1 = 2 wale substring "cb", "b" likho. inme a hai? asal me kaunse gine jaane chahiye the? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `ans += j - i + 1` (product < k wala)  ->  **Sahi:** `ans += i`  **Kyun:** shrink window ko invalid tak le jaata, ab start 0..i-1 saare valid = i.
+>
+> </details>
 
 > [!IMPORTANT]
 > **WHY ans += i:** shrink window INVALID tak le jaata -> ab [0..i-1] SAARE valid left-starts -> ginti = i.
@@ -877,11 +936,6 @@ e.g. "aaacb" -> 3 · kyun: "aaacb", "aacb", "acb" me teeno; "cb" ya usse chhote 
 
 > [!IMPORTANT]
 > **CHAABI:** LC-76 ka same code, bas answer `ans += i`, `while` ke BAAD.
-
-> [!WARNING]
-> **Galti:** `ans += j - i + 1` (product < k wala)  ->  **Sahi:** `ans += i`
-> **Kyun:** shrink window ko invalid tak le jaata, ab start 0..i-1 saare valid = i.
-> **Bachaav (copy pe):** s = "aaacb", j = 4: shrink ke baad i = 3. j - i + 1 = 2 wale substring "cb", "b" likho. inme a hai? asal me kaunse gine jaane chahiye the? dekh.
 
 **CODE**
 ```cpp
@@ -939,6 +993,19 @@ LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badh
 > 4. window poori hui: mp1 == mp2? haan to i likh
 > 5. i wala akshar mp2 se -1; 0 hua to us key ka kya? i aage
 > 6. if kaafi ya while chahiye? ant tak chala, dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: har window ka `substr` bana ke `isAnagram`
+>   **Copy pe:** s = "cbaeb", p = "abc": har window ka substr banao aur poora gino. har baar kitne akshar dobara gine? s lamba ho to? dekh aana-jaana se kya bachta.
+> - Pehle likha tha: 0 hone pe key map me chhod di
+>   **Copy pe:** s = "cab", p = "ab": pehli window "ca" ke baad c gaya -> mp2 {c:0, a:1}. agli window "ab" pe mp2 {c:0, a:1, b:1} aur mp1 {a:1, b:1} barabar dikhte? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - har window ka `substr` bana ke `isAnagram`  ->  **Sahi:** do map, aana +1, jaana -1  **Kyun:** har baar ginti dobara banti, LeetCode pe TLE.
+> - 0 hone pe key map me chhod di  ->  **Sahi:** `if (mp2[x] == 0) mp2.erase(x)`  **Kyun:** 0 wali key padi rehti, `mp1 == mp2` kabhi sach nahi.
+>
+> </details>
 
 > [!IMPORTANT]
 > **★ FIXED window = WHILE nahi, ek IF kaafi:** window poori (p.size()) hote hi usi if me i++, neeche j++ ->
@@ -946,15 +1013,6 @@ LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badh
 
 > [!IMPORTANT]
 > **CHAABI:** do map (p ki ginti, window ki ginti). Aana +1, jaana -1. Window fixed p.size() -> `if`, phir `mp1 == mp2`.
-
-> [!WARNING]
-> **Galti:** har window ka `substr` bana ke `isAnagram`  ->  **Sahi:** do map, aana +1, jaana -1
-> **Kyun:** har baar ginti dobara banti, LeetCode pe TLE.
-> **Bachaav (copy pe):** s = "cbaeb", p = "abc": har window ka substr banao aur poora gino. har baar kitne akshar dobara gine? s lamba ho to? dekh aana-jaana se kya bachta.
->
-> **Galti:** 0 hone pe key map me chhod di  ->  **Sahi:** `if (mp2[x] == 0) mp2.erase(x)`
-> **Kyun:** 0 wali key padi rehti, `mp1 == mp2` kabhi sach nahi.
-> **Bachaav (copy pe):** s = "cab", p = "ab": pehli window "ca" ke baad c gaya -> mp2 {c:0, a:1}. agli window "ab" pe mp2 {c:0, a:1, b:1} aur mp1 {a:1, b:1} barabar dikhte? dekh.
 
 **CODE**
 ```cpp
@@ -997,11 +1055,16 @@ kyun: s2[3..4]="ba" = "ab" ka permutation
 > 3. LC-438 jaisa: j aaya +1, window poori hui to mp1 == mp2?
 > 4. x gaya: mp2 me x ka kya bacha? hatao ya rehne do?
 > 5. agli window mili to: push karte ho ya? sawaal kya maangta, dekh
-
-> [!WARNING]
-> **Galti:** window s1 pe chalayi  ->  **Sahi:** window s2 pe, size `s1.size()`
-> **Kyun:** s1 ka permutation s2 ke andar dhoondhna hai.
-> **Bachaav (copy pe):** s1 = "ab", s2 = "xba": window s1 pe chalayi to "ab" khud se hi milega: s2 dekha bhi? dhoondhna kisme hai? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: window s1 pe chalayi
+>   **Copy pe:** s1 = "ab", s2 = "xba": window s1 pe chalayi to "ab" khud se hi milega: s2 dekha bhi? dhoondhna kisme hai? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - window s1 pe chalayi  ->  **Sahi:** window s2 pe, size `s1.size()`  **Kyun:** s1 ka permutation s2 ke andar dhoondhna hai.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1083,22 +1146,25 @@ ans = [3, 3, 5, 5, 6, 7]
 > 4. doosra: peeche ke jo nums[i] se chhote hain, wo kabhi max banenge? hatao. barabar wala purana ho to? phir i daalo
 > 5. teesra: window poori hui (i kitne se)? to front wale ka value record
 > 6. har i ki line likh (kya aaya, kya nikla, max), sheet ki deque tasveer se milao: values kis kram me, max kis chhor pe?
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: record pehle, ya kram ulta
+>   **Copy pe:** nums = [3,1,2], k = 2: i = 2 pe pehle record karo (front pe 3), phir purana hatao. window [1,2] ka max 3 hai? dekh kaunsa kaam pehle.
+> - Pehle likha tha: deque me value
+>   **Copy pe:** nums = [3,1,2], k = 2: deque me value rakho [3,1]. i = 2 pe front 3 window se bahar gaya ya nahi, i - k se kaise milaoge? dekh.
+> - Pehle likha tha: har `i` pe record
+>   **Copy pe:** nums = [3,1,2], k = 2: i = 0 pe bhi record kiya to ans me kya aaya? tab window poori thi? pehli poori window kis i pe banti? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - record pehle, ya kram ulta  ->  **Sahi:** (1) front-expiry -> (2) peeche ke chhote pop + push -> (3) record, record hamesha LAST  **Kyun:** kram ulta to purana bahar wala ya naya aane se pehle ka max record ho jaata.
+> - deque me value  ->  **Sahi:** deque me INDEX  **Kyun:** kaun window se bahar gaya ye index se hi pata chalta.
+> - har `i` pe record  ->  **Sahi:** sirf `i >= k - 1` pe record  **Kyun:** pehli poori window index k-1 pe banti.
+>
+> </details>
 
 > [!IMPORTANT]
 > **CORE :** nums[i] aaya -> usse CHHOTE back-wale BEKAAR (jab tak nums[i] zinda, wo max ban hi nahi sakte) -> pop_back.
-
-> [!WARNING]
-> **Galti:** record pehle, ya kram ulta  ->  **Sahi:** (1) front-expiry -> (2) peeche ke chhote pop + push -> (3) record, record hamesha LAST
-> **Kyun:** kram ulta to purana bahar wala ya naya aane se pehle ka max record ho jaata.
-> **Bachaav (copy pe):** nums = [3,1,2], k = 2: i = 2 pe pehle record karo (front pe 3), phir purana hatao. window [1,2] ka max 3 hai? dekh kaunsa kaam pehle.
->
-> **Galti:** deque me value  ->  **Sahi:** deque me INDEX
-> **Kyun:** kaun window se bahar gaya ye index se hi pata chalta.
-> **Bachaav (copy pe):** nums = [3,1,2], k = 2: deque me value rakho [3,1]. i = 2 pe front 3 window se bahar gaya ya nahi, i - k se kaise milaoge? dekh.
->
-> **Galti:** har `i` pe record  ->  **Sahi:** sirf `i >= k - 1` pe record
-> **Kyun:** pehli poori window index k-1 pe banti.
-> **Bachaav (copy pe):** nums = [3,1,2], k = 2: i = 0 pe bhi record kiya to ans me kya aaya? tab window poori thi? pehli poori window kis i pe banti? dekh.
 
 **FAMILY:** MIN chahiye -> pop_back condition ULTA (nums[back] >= nums[i]).
 

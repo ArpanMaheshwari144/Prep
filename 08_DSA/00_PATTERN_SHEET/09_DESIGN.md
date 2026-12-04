@@ -57,15 +57,19 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 > 4. put("a",5): chain pe chala, key mili: value badla. ab aage chalna hai? count?
 > 5. get("b"): chain pe chala, mili to value, na mili to?
 > 6. remove("a") aur remove("b") alag-alag: prev aur curr ki ungli, prev shuru me kahan? head hata to bucket ka head kaun, beech wala to kaun jude? har kadam pe prev, curr kaise khiskein? sheet ke VISUAL aur "REMOVE head vs beech" picture se milao. dekh.
-
-> [!WARNING]
-> **Galti:** put me key MILI, value update ki par return nahi  ->  **Sahi:** update + TURANT `return`
-> **Kyun:** loop aage chalta, chain ke end pe DUPLICATE node lag jaata aur size galat (test pass ho ke bhi code galat).
-> **Bachaav (copy pe):** chain [a,1] -> [b,2] pe put("a",5): value badal ke ruko mat, loop chalne do: curr b pe gaya, b->next NULL -> kya juda? chain me kitne "a", count kitna? dekh.
 >
-> **Galti:** remove me advance `prev = prev->next`  ->  **Sahi:** `prev = curr; curr = curr->next`
-> **Kyun:** shuru me prev NULL hai, `NULL->next` crash.
-> **Bachaav (copy pe):** remove("b") me prev = NULL se shuru, a pe key nahi mili, prev = prev->next likho: NULL ka next kya hai? ungli kahan honi thi? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: put me key MILI, value update ki par return nahi
+>   **Copy pe:** chain [a,1] -> [b,2] pe put("a",5): value badal ke ruko mat, loop chalne do: curr b pe gaya, b->next NULL -> kya juda? chain me kitne "a", count kitna? dekh.
+> - Pehle likha tha: remove me advance `prev = prev->next`
+>   **Copy pe:** remove("b") me prev = NULL se shuru, a pe key nahi mili, prev = prev->next likho: NULL ka next kya hai? ungli kahan honi thi? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - put me key MILI, value update ki par return nahi  ->  **Sahi:** update + TURANT `return`  **Kyun:** loop aage chalta, chain ke end pe DUPLICATE node lag jaata aur size galat (test pass ho ke bhi code galat).
+> - remove me advance `prev = prev->next`  ->  **Sahi:** `prev = curr; curr = curr->next`  **Kyun:** shuru me prev NULL hai, `NULL->next` crash.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -168,11 +172,16 @@ public:
 > 3. add("apple") dobara: chain pe mili, ab kya?
 > 4. contains: chain chala, true / false.
 > 5. remove: prev, curr ki ungli; prev kahan se? head vs beech, kaise jodo, ungli kaise khiskao? dekh.
-
-> [!WARNING]
-> **Galti:** remove me advance `prev = prev->next`  ->  **Sahi:** `prev = curr; curr = curr->next`
-> **Kyun:** prev NULL se non-head remove pe `NULL->next` crash.
-> **Bachaav (copy pe):** "x", "y" ek index pe, chain [x] -> [y]. remove("y") pe prev = NULL, curr = x nahi mila; prev = prev->next likho. NULL ka next? prev ki ungli kahan honi chahiye thi? dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: remove me advance `prev = prev->next`
+>   **Copy pe:** "x", "y" ek index pe, chain [x] -> [y]. remove("y") pe prev = NULL, curr = x nahi mila; prev = prev->next likho. NULL ka next? prev ki ungli kahan honi chahiye thi? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - remove me advance `prev = prev->next`  ->  **Sahi:** `prev = curr; curr = curr->next`  **Kyun:** prev NULL se non-head remove pe `NULL->next` crash.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -291,27 +300,28 @@ VISUAL:                     Node = | key | val | prev | next |
 > 4. get(1): map me mila: node purani jagah se nikaal, HEAD ke paas laga, value lautao.
 > 5. put(3,300): map me nahi, full: kaun jaayega? list se nikaal, map se kis cheez se hatao, key ya val? ye naya jodne se pehle ya baad? phir naya jod.
 > 6. get(2): kya aaya? put(1,10) jaisa update ho to node ke saath kaunse do kaam? apni list sheet ke VISUAL se milao. dekh.
-
-> [!WARNING]
-> **Galti:** key check ke liye `mp[key]`  ->  **Sahi:** `mp.count(key)` / `mp.find(key)`
-> **Kyun:** `mp[key]` missing key pe chup-chaap nayi entry daal deta.
-> **Bachaav (copy pe):** get(5) pe mp[5] se check karo, phir mp.size() dekho: badha? cache me 5 kabhi daala tha? dekh.
 >
-> **Galti:** DLL rewire me seedha overwrite  ->  **Sahi:** overwrite se PEHLE `nxt` temp me pakdo
-> **Kyun:** link badalte hi aage wala node haath se chala jaata.
-> **Bachaav (copy pe):** HEAD <-> 1 <-> TAIL pe addFront(2): pehle head->next = 2 likh do. ab 1 tak kaise pahunchoge? dekh.
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: key check ke liye `mp[key]`
+>   **Copy pe:** get(5) pe mp[5] se check karo, phir mp.size() dekho: badha? cache me 5 kabhi daala tha? dekh.
+> - Pehle likha tha: DLL rewire me seedha overwrite
+>   **Copy pe:** HEAD <-> 1 <-> TAIL pe addFront(2): pehle head->next = 2 likh do. ab 1 tak kaise pahunchoge? dekh.
+> - Pehle likha tha: constructor me member ka type dobara likha (`int cap = capacity;`)
+>   **Copy pe:** paper pe nahi dikhega: constructor me "int cap = capacity;" likha to cap naam ke kitne dabbe bane, class wale me kya gaya? dekh.
+> - Pehle likha tha: put me key pehle se ho to sirf `addFront`
+>   **Copy pe:** put(1,100) put(2,200) put(1,10) pe sirf addFront karo: 1 purani jagah se kata? links kheench ke dekho, phir put(3,300) pe TAIL ke paas kaun hai, kaun gaya? dekh.
+> - Pehle likha tha: `mp.erase(lru->val)`
+>   **Copy pe:** put(1,100) put(2,200) put(3,300): 1 nikla. mp.erase(lru->val) = mp.erase(100): map se kya hata? phir get(1) kya deta? dekh.
 >
-> **Galti:** constructor me member ka type dobara likha (`int cap = capacity;`)  ->  **Sahi:** sirf `cap = capacity;`
-> **Kyun:** type likha to naya local ban jaata (shadowing), member khaali reh jaata.
-> **Bachaav (copy pe):** paper pe nahi dikhega: constructor me "int cap = capacity;" likha to cap naam ke kitne dabbe bane, class wale me kya gaya? dekh.
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
 >
-> **Galti:** put me key pehle se ho to sirf `addFront`  ->  **Sahi:** pehle `removeNode`, phir `addFront`
-> **Kyun:** node purani jagah pe bhi juda rehta, `tail->prev` use hi dekhta, abhi update hua wahi evict (cap=2: put1, put2, put(1,10), put3 -> get(1) = -1, sahi 10).
-> **Bachaav (copy pe):** put(1,100) put(2,200) put(1,10) pe sirf addFront karo: 1 purani jagah se kata? links kheench ke dekho, phir put(3,300) pe TAIL ke paas kaun hai, kaun gaya? dekh.
+> - key check ke liye `mp[key]`  ->  **Sahi:** `mp.count(key)` / `mp.find(key)`  **Kyun:** `mp[key]` missing key pe chup-chaap nayi entry daal deta.
+> - DLL rewire me seedha overwrite  ->  **Sahi:** overwrite se PEHLE `nxt` temp me pakdo  **Kyun:** link badalte hi aage wala node haath se chala jaata.
+> - constructor me member ka type dobara likha (`int cap = capacity;`)  ->  **Sahi:** sirf `cap = capacity;`  **Kyun:** type likha to naya local ban jaata (shadowing), member khaali reh jaata.
+> - put me key pehle se ho to sirf `addFront`  ->  **Sahi:** pehle `removeNode`, phir `addFront`  **Kyun:** node purani jagah pe bhi juda rehta, `tail->prev` use hi dekhta, abhi update hua wahi evict (cap=2: put1, put2, put(1,10), put3 -> get(1) = -1, sahi 10).
+> - `mp.erase(lru->val)`  ->  **Sahi:** `mp.erase(toBeRemoved->key)`  **Kyun:** map me val naam ki key hi nahi, kuch nahi hatta; gaya hua key wapas milta, size badhta rehta. Test me key != val rakho (1,100), warna ye chhup jaata.
 >
-> **Galti:** `mp.erase(lru->val)`  ->  **Sahi:** `mp.erase(toBeRemoved->key)`
-> **Kyun:** map me val naam ki key hi nahi, kuch nahi hatta; gaya hua key wapas milta, size badhta rehta. Test me key != val rakho (1,100), warna ye chhup jaata.
-> **Bachaav (copy pe):** put(1,100) put(2,200) put(3,300): 1 nikla. mp.erase(lru->val) = mp.erase(100): map se kya hata? phir get(1) kya deta? dekh.
+> </details>
 
 **CODE**
 ```cpp
