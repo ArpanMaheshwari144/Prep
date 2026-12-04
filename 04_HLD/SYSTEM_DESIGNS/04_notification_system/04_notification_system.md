@@ -12,21 +12,41 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-Order Service  -->  DB me order + saath me vasiyat (outbox)  -->  Kafka
-                                                                    |
-                 alag-alag line: OTP (VIP) · SMS · email · push · promo
-                                                                    |
-                 workers  -->  saanjha had (token bucket, Redis)  -->  SMS / email / push company
-                    |                                                   |
-                    |  fail: ruk ke dobara (1, 2, 5 sec) · band to backup company (circuit breaker) · galat number = DLQ
-                    |  pahuncha? company baad me bataye (webhook), na bataye to chhotu poochhe
-                    |
-                 saancha apne paas (cache), pasand DB se · Diwali 1 crore = tukdon me, parchi pe "kahan tak"
+                  +-----------------+        +---------------------------+
+  Arpan  ------>  |  LB -> Order    |  --->  |  DB: order + vasiyat      |
+  (order)         |  Service        |        |  (outbox) · Postgres RDS  |
+                  +-----------------+        +-------------+-------------+
+                                                           |  relay
+                                                           v
+         +--------------------------------------------------------------------+
+         |  KAFKA (surang: bas log rakhta, kisi ko call nahi karta)           |
+         |  alag line:  OTP (VIP)  |  SMS  |  email  |  push  |  promo       |
+         +---------------------------------+----------------------------------+
+                                           |  uthao -> bhejo -> TAB commit
+                                           v
+  +----------------------+      +-------------------------------------------+
+  |  pasand (DB)         | <--  |  WORKERS (har line ke apne)               |
+  |  saancha (cache)     |      |  parchi: "ho gaya?" (idempotency, Redis)  |
+  |  OTP pe nahi padhte  |      |  saanjha had: token bucket (Redis)        |
+  +----------------------+      +---------------------+---------------------+
+                                                      |  fail: 1, 2, 5 sec + jitter
+                                                      v
+         +------------------+   +------------------+   +------------------+
+         |  SMS company 1   |   |  SMS company 2   |   |  email / push    |
+         +--------+---------+   +--------+---------+   +--------+---------+
+                  |   band = backup (circuit breaker) · galat number = DLQ
+                  v   webhook: sent / fail
+         +--------------------------------------------------------------------+
+         |  Tracking DB: har khabar sent = false / true                       |
+         |  chhotu: der se false pada ho to poochhe / dobara bheje            |
+         |  Diwali 1 crore = tukde, parchi pe "kahan tak" (checkpoint)        |
+         +--------------------------------------------------------------------+
 
  1   order khud SMS call kare, button 8 sec        ->  beech me dabba, aaram se bhejo (Kafka)
  1b  DB me order, Kafka se pehle gira              ->  order ke saath vasiyat (outbox = DB table, + relay)
  2   ek hi line, bill aadha ghanta baad            ->  har kaam ki alag line (topic, group)
  3   commit se pehle crash, SMS do baar            ->  "ho gaya" likh lo (idempotency)
+ 3b  worker uthate hi gira                        ->  bhejo, TAB commit (offset commit) · DB me sent = false
  4   company bole "abhi bheed hai"                 ->  thodi der ruk ke (retry queue)
  4b  OTP retry line me 3 ghante                    ->  OTP ki umar, priority line; umar khatam = mat bhejo
  4c  Shipped jaane wala, Order placed atka         ->  order ki parchi, dono saath / doosri company
@@ -43,26 +63,48 @@ Order Service  -->  DB me order + saath me vasiyat (outbox)  -->  Kafka
  9b  OTP worker bhi pasand padhne DB pe            ->  OTP seedha bhejo, DB se lena-dena nahi
 ```
 
-**FR / NFR kahan se:** upar ki dikkat chain dekh ke nikale; har line ke aage likha hai wo kis kadam se aayi.
 Arpan: FR wo jo app ka kaam hai. OTP jaisa zaroori pehle jaaye, umar khatam ho to mat bhejo, crore logon ko ek saath offer, ye sab NFR hain: pehle FR bani, FR me dikkat aayi, aur wo cheez NFR me jodi.
 Technical me: FR = kya karta (functional), NFR = kitna achha / kis shart pe karta (priority, TTL, delivery tracking).
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  ek ghatna (order hua) -> SMS / email / push                      -> kadam 1, 2
-        2  user ki pasand maano ("offer wale SMS mat bhejo")                -> kadam 9
-        3  message ka saancha ("Hi {naam}")                                 -> kadam 9
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       band to koi na ho; likho tabhi jab faisla ho: kuch gira to C > A ya A > C, ya ek hissa gira to baaki chalein
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-NFR     1  Order Service ruke nahi                                          -> kadam 1
-        2  khabar khoye nahi                                                -> kadam 1b, 4, 5, 8
-        3  do baar na jaaye (kabhi dohra ho to ek hi OTP code)              -> kadam 3, 5b
-        4  OTP jaisa zaroori turant, sabse pehle; offer ruk sakta           -> kadam 4b, 5b, 8b, 9b
-        5  OTP ki umar khatam ho to mat bhejo                               -> kadam 4b, 5d
-        6  ek saath crore logon ko offer bhi bhej sakein                    -> kadam 8
-        7  SMS pahuncha ya nahi, pata ho                                    -> kadam 7, 7b
-Numbers 10 crore user x 5 khabar = 50 crore roz, ~5,800 / sec · sale pe 10 guna
+Notification pe chala ke (Arpan, 4-Dec round):
+```
+FR   ghatna hui (Arpan ne order kiya) -> uski pasand ki jagah khabar: SMS / email / push
+     unsubscribe maano (offer wale band); order / OTP jaisi zaroori khabar to jaayegi hi
+     user ki pasand (preference) yaad rakho
+NFR  S  bheed me bhi chale; aage SMS worker aur peeche sab atka, aisa na ho
+     C  OTP do baar na jaaye (idempotent) · koi khabar khoye nahi
+     A  jaahir
+     L  jaldi jaaye, mota 100-300 ms (SMS company dheemi ho to alag baat)
+```
+
+Pehle sawaal: kaunse channel (SMS / email / push; WhatsApp FR me hai?) · OTP ki umar kitni? (2 min, kadam 5d) · promo raat ko jaaye? (quiet hours, kadam 9)
+
+```
+Numbers 10 crore user, roz ~5 crore ko bhejna (DAU 5 crore)
         SMS company ki had 100 / sec (-> kadam 6) · Diwali campaign = 1 crore log ek saath (-> kadam 8)
+```
+
+```
+API
+POST /order                       ghatna (order) -> DB + outbox (Order Service)
+GET  /users/{id}/preferences      pasand: SMS / email / push, unsubscribe
+PUT  /users/{id}/preferences      pasand badlo / unsubscribe
+POST /provider/sms                bahar ki SMS company ko bhejna (worker)
+POST /webhook/delivery            company batati: sent / fail (kadam 7)
 ```
 
 ---
@@ -152,6 +194,9 @@ maan ke chalte.
 
 **Parchi kahan:** Redis me map jaisa, chhota TTL; map me hai to skip. **Maan lo Redis gira:** DB me event id pe `IF NOT EXISTS`, Redis sirf tez raasta, single point of failure nahi.
 **Asli naam:** Redis SET NX + TTL, DB me IF NOT EXISTS (asli pehra).
+
+**Maan lo worker ne Kafka se OTP uthaya aur bhejne se pehle hi gir gaya:** Kafka ek surang hai, use nahi pata andar ki bike ka kya hua; wo kahin aur kuch likhta nahi, bas log rakhta hai. Worker OTP uthaye, bheje, TAB commit kare. Beech me gira to commit hua hi nahi, Kafka wahi OTP agle worker ko de dega. Ek aur raasta: DB me `sent = false / true`, chhotu der se false wale dobara bheje.
+**Asli naam:** Kafka broker sirf log rakhta (bahar call nahi) · offset commit processing ke BAAD (at-least-once) · do baar gaya to parchi (idempotency) · chhotu = reconciliation job.
 
 ```mermaid
 flowchart TB
@@ -329,6 +374,8 @@ DELIVERED / FAILED, apni parchi = Tracking DB (Cassandra: har message ek row, ba
 
 **DB kaunsa:** consistency nahi chahiye, ~5 TB, likhna bahut padhna kam -> Cassandra jaisa NoSQL, zaroorat pe shard.
 **Asli naam:** write-heavy = Cassandra.
+**Ek aur raasta (Arpan, 4-Dec round):** SQL, AWS RDS Postgres jaisa: consistency chahiye, gadbad pe rollback; data bahut JSON / bahut bada ho to Mongo ki taraf.
+**Asli naam:** SQL = transaction + rollback; zyada write pe Cassandra.
 
 ```mermaid
 flowchart TB
