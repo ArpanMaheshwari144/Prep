@@ -36,6 +36,7 @@
 > [!WARNING]
 > **Galti:** ek hi pass me mark bhi aur 0 bhi  ->  **Sahi:** pass-1 sirf mark, pass-2 me 0
 > **Kyun:** naye bane 0 bhi mark ho jaate, matrix faltu 0 se bhar jaati.
+> **Bachaav (copy pe):** [[0,1],[1,1]] pe ek hi chakkar me tick bhi lagao aur turant row / col 0 bhi karo, aage chalte raho. (1,0) jo abhi 0 bana, us pe bhi tick lagi? aakhir me (1,1) kya bana, uski row / col me asli 0 tha? dekh.
 
 **CODE**
 ```cpp
@@ -101,12 +102,16 @@ PATTERN — har chakkar ke 4 kadam:
       left col?    left <= right ?  0 <= -1 NO  -> skip   (warna 2 dobara)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** 4 boundary andar simat-te: top row L->R `top++`, right col T->B `right--`, bottom row R->L `bottom--`, left col B->T `left++`. `while (top <= bottom && left <= right)`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - matrix = [[1,2,3]]: patti banao, top, bottom, left, right ki ungli rakho. chaar kadam chalo: upar ki row, right col, neeche ki row ulti, left col upar.
+> - har kadam ke baad ungli andar khiskao. top row padhne ke baad top aur bottom me kya rishta bana, neeche wali row bachi hai? dekh.
+> - poora chakkar kab tak chale: top / bottom aur left / right me kya rishta bacha rahe? [[1],[2],[3]] pe bhi chala ke dekh.
 
 > [!WARNING]
 > **Galti:** 3rd / 4th loop bina guard  ->  **Sahi:** bottom row se pehle `if (top <= bottom)`, left col se pehle `if (left <= right)`
 > **Kyun:** ek hi row / col bachi ho to ulti disha wala loop wahi dobara chhaap deta (`[[1,2,3]]` pe 2 1 dobara).
+> **Bachaav (copy pe):** [[1,2,3]] pe bina kisi if ke chaaron kadam chalao. ans me kya likha gaya, koi number dobara aaya? jo row padh li, use ulta padhne se pehle kya poochhna tha? dekh.
 
 **CODE**
 ```cpp
@@ -150,6 +155,7 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 > [!WARNING]
 > **Galti:** `ans` ka size `row x col`  ->  **Sahi:** `ans(col, vector<int>(row, -1))`, outer `i < col`, inner `j < row`
 > **Kyun:** naya matrix ulta size ka hai, non-square pe index bahar chala jaata.
+> **Bachaav (copy pe):** [[1,2,3]] (row 1, col 3) ko ghuma ke khada likhna hai. ans ko row x col = 1 x 3 banao aur 1, 2, 3 khade likhne ki koshish karo. 2 kis row me jaana tha, wo row dabbe me hai? dekh.
 
 **CODE**
 ```cpp
@@ -191,9 +197,11 @@ jis server ki row aur col dono me koi doosra nahi, sirf wahi ginti se bahar (yah
 > [!WARNING]
 > **Galti:** `rowCount[i] >= 1`  ->  **Sahi:** `rowCount[i] > 1 || colCount[j] > 1`
 > **Kyun:** server khud bhi ginti me hai, saathi ke liye 1 se zyada chahiye.
+> **Bachaav (copy pe):** [[1,0],[0,1]] pe har row ke aage aur col ke upar server gino, phir rowCount[i] >= 1 se gino. kitne aaye? picture me kisi server ka saathi hai? ginti me server khud bhi gina tha? dekh.
 >
 > **Galti:** ginti aur check ek hi pass me  ->  **Sahi:** pass-1 poori ginti, pass-2 check
 > **Kyun:** aadhi ginti pe pata nahi chalta ki server akela hai ya nahi.
+> **Bachaav (copy pe):** [[1,0],[1,1]] pe ginte-ginte hi check karo: (0,0) pe pahunche tab col 0 ki ginti kitni thi? (0,0) ka saathi (1,0) hai ya nahi? dekh.
 
 **SAAR**
 ```

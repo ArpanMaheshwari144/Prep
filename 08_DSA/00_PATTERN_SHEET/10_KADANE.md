@@ -39,12 +39,15 @@ daam:  7   1   5   3   6   4
 > [!WARNING]
 > **Galti:** diff pehle, `minSoFar` update baad  ->  **Sahi:** min update PEHLE, diff BAAD
 > **Kyun:** becho kharidne ke BAAD hi; ulta kiya to diff minus / aaj ka daam khud se.
+> **Bachaav (copy pe):** [7,1,5] pe pehle diff, baad me min karke chalao: din 0 pe minSoFar abhi INT_MAX, to diff = 7 - INT_MAX = ? ye kis din kharida, kis din becha? ab ulta kram karke din 0 ka diff dekh, kaunsa kram sasta-pehle-bechna-baad wala hai?
 >
 > **Galti:** `minSoFar = 0`  ->  **Sahi:** `minSoFar = INT_MAX`
 > **Kyun:** pehla din hi sasta ban jaaye; 0 se min kabhi update nahi hota.
+> **Bachaav (copy pe):** [7,1,5] pe minSoFar = 0 se chalao: min(0, 7), min(0, 1), min(0, 5) likho. neeche wali line me 0 ke alawa kabhi kuch aaya? jawab kya nikla, aur 0 rupaye ka daam kis din tha, dekh
 >
 > **Galti:** seedha `return ans`  ->  **Sahi:** `return ans < 0 ? 0 : ans`
 > **Kyun:** munafa na ho to 0 chahiye.
+> **Bachaav (copy pe):** [5,3] (girta daam) pe diff-pehle wala kram chalao: din 1 pe 3 - 5 = ?, ans kya bacha (INT_MIN se shuru tha)? sawaal "munafa na ho to" kya lautane ko kehta, aur tera ans wahi hai? dekh
 
 **CODE**
 ```cpp
@@ -78,9 +81,11 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 > [!WARNING]
 > **Galti:** `sum < 0` reset pehle, max baad  ->  **Sahi:** `maxSum = max(maxSum, sum)` PEHLE, reset BAAD
 > **Kyun:** reset pehle kiya to all-negative me 0 max me chala jaata.
+> **Bachaav (copy pe):** [-1] pe pehle `sum < 0` reset karo, phir maxSum = max(maxSum, sum): maxSum me kya gaya? [-1] me subarray kaun-kaun se ban sakte, unka jod kya? dono milao, dekh
 >
 > **Galti:** `maxSum = 0`  ->  **Sahi:** `maxSum = INT_MIN`
 > **Kyun:** all-negative `[-1]` pe 0 aata, sahi -1.
+> **Bachaav (copy pe):** [-1] pe maxSum = 0 se chalao: max(0, -1) kya bacha? kya 0 kisi subarray ka jod hai, dekh
 
 **CODE**
 ```cpp
@@ -119,15 +124,20 @@ pehle maxi=mini=nums[0], ans=0, loop 1 se tha -> nums[0] AKELA kabhi ans me nahi
 -> [4,-3] pe 0 aata (sahi 4). niyam: loop 1 se ho to ans bhi nums[0] se; loop 0 se to 1 / INT_MIN se.
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** 3 candidate `{nums[i], mini * nums[i], maxi * nums[i]}`: max aur MIN dono rakho (neg x neg = bada). `ans = max(ans, maxi)`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [-2,3,-4]: har number ke neeche do khaane banao, "bada guna" aur "chhota guna" (jo isi number pe khatam ho)
+> - har khaane ke 3 umeedwar likho: akela number, purana chhota x number, purana bada x number. -4 pe 24 kis khaane me aaya, aur kis purane khaane se bana?
+> - shuru me khaane kya rakhoge ki -2 akela bhi umeedwar bane, aur ans kahan se shuru ho ki [-2] pe -2 aaye? chala ke dekh
 
 > [!WARNING]
 > **Galti:** `maxi` pehle update, phir `mini` naye `maxi` se  ->  **Sahi:** naya max `temp` me FREEZE, `mini` purane `maxi` se, phir `maxi = temp`
 > **Kyun:** `mini` ko PURANA `maxi` chahiye; `maxi` pehle badla to wo candidate kho jaata.
+> **Bachaav (copy pe):** [-2,3,-4] me -4 pe pehle maxi = 24 likh do, phir mini usi naye maxi se banao: mini kya aaya? purane maxi (3) se banta to kya aata? dono likh ke milao, mini ko kaunsa maxi chahiye tha?
 >
 > **Galti:** `maxi = mini = nums[0]`, `ans = 0`, loop 1 se  ->  **Sahi:** `maxi = mini = 1`, `ans = INT_MIN`, loop 0 se
 > **Kyun:** `nums[0]` akela kabhi ans me nahi gaya, `[4,-3]` pe 0 aata (sahi 4); `ans = 0` se `[-2]` pe 0, sahi -2.
+> **Bachaav (copy pe):** [4,-3] pe maxi = mini = 4, ans = 0, loop 1 se chalao: ans kya nikla? akela [4] kab ans me gaya? aur [-2] pe ans = 0 se kya aata? dekh
 
 **CODE**
 ```cpp
@@ -165,18 +175,23 @@ pehle maxi=mini=nums[0], ans=0, loop 1 se -> nums[0] akela chhoot jaata ([9,-6] 
 aur n==1 pe abs nahi tha ([-7] pe -7, sahi 7).
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** MAX PRODUCT ka skeleton, `*` -> `+`. `ans = max(ans, max(abs(mini), abs(maxi)))`: jawab min-sum se bhi aa sakta.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [1,-3]: max product jaisa do khaane, "bada jod" aur "chhota jod" (isi number pe khatam), 3 umeedwar, guna ki jagah jod
+> - -3 pe dono khaane bharo. sabse bada |jod| kis khaane se aaya? aur shuru me khaane me kya rakhoge ki jod me kuch na bigde? chala ke dekh
 
 > [!WARNING]
 > **Galti:** sirf `abs(maxi)`  ->  **Sahi:** `max(abs(mini), abs(maxi))`
 > **Kyun:** jawab min-sum (bada negative) se bhi aa sakta.
+> **Bachaav (copy pe):** [1,-3] pe har step sirf abs(maxi) ans me dalo: ans kya bana? chhote khaane me kya pada tha, uska minus hata ke kitna? dekh
 >
 > **Galti:** `maxi = mini = nums[0]`, `ans = 0`, loop 1 se  ->  **Sahi:** `maxi = mini = ans = 0`, loop 0 se
 > **Kyun:** `nums[0]` akela chhoot jaata (`[9,-6]` pe 6, sahi 9).
+> **Bachaav (copy pe):** [9,-6] pe maxi = mini = 9, ans = 0, loop 1 se chalao: ans kya nikla? akela 9 kab gina gaya, dekh
 >
 > **Galti:** `n == 1` pe seedha `nums[0]`  ->  **Sahi:** `return abs(nums[0])`
 > **Kyun:** `[-7]` pe -7 aata, sahi 7.
+> **Bachaav (copy pe):** [-7] pe seedha nums[0] lautao: kya aaya? sawaal minus hata ke kya maangta, dekh
 
 **CODE**
 ```cpp
@@ -218,18 +233,23 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** 2 case, bada lo: NO-wrap = normal Kadane `maxSum` · WRAP = `totalSum - minSum` (beech ka sabse bura chunk hatao). `max(circularSum, maxSum)`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [5,-3,5]: gol ghera banao (aakhri 5 ke baad phir pehla 5)
+> - bina ghoome sabse bada jod kitna? ghoom ke wala tukda pencil se gherao: ghere me se kaunsa tukda BAAHAR chhoot gaya, aur poore jod (total) se uska kya rishta? dono (bina ghoome, ghoom ke) me se kaunsa jawab? dekh
 
 > [!WARNING]
 > **Galti:** all-negative pe bhi `max(maxK, total - minK)`  ->  **Sahi:** `maxK < 0` to sirf `maxK` return
 > **Kyun:** min-subarray = poora array, `total - minK = 0` (EMPTY), aur empty subarray allowed nahi.
+> **Bachaav (copy pe):** [-2,-1] pe totalSum, minSum, maxSum likho: total - minSum kitna aaya? wo kis tukde ka jod hai, usme kitne number bache? khaali tukda chalega kya, dekh
 >
 > **Galti:** `[5,-3,5]` pe maxK = 10 socha (-3 skip)  ->  **Sahi:** maxK = 7, minK = -3, total = 7, wrap = 7 - (-3) = 10
 > **Kyun:** seedhe Kadane me -3 skip nahi hota (5,-3,5 contiguous); 10 sirf WRAP se aata.
+> **Bachaav (copy pe):** [5,-3,5] pe maxKadaneK ek-ek step chalao (sum, maxSum likho): kya -3 kabhi chhoot paaya? maxSum asal me kitna aaya, aur 10 phir kahan se aata? dekh
 >
 > **Galti:** minK prefix-sum se  ->  **Sahi:** Kadane-MIN: `cur = min(nums[i], cur + nums[i]); minK = min(minK, cur)`
 > **Kyun:** min subarray bhi Kadane hi hai, bas max ki jagah min.
+> **Bachaav (copy pe):** maxKadaneK ke bagal me minKadaneK likho aur [5,-3,5] pe dono chalao: dono me farak kya hai, sirf max / min ka? minSum me -3 aaya? to min tukda dhoondhne ke liye naya tareeka chahiye tha kya, dekh
 
 **CODE**
 ```cpp
@@ -401,21 +421,27 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
      isliye: left = [0..i], right = [i+1..n-1] -> ek AAGE shift -> index 3 dono me nahi. (ya left [0..i-1], right [i..n-1])
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** 5 STEP: kadane-per-index aage -> running max = `bestLeft[i]` (0..i ka best) · mirror peeche -> `bestRight[i]` (i..n-1 ka best) · WALL: `ans = max(ans, bestLeft[i] + bestRight[i + 1])`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [-5,10,10]: array ke neeche 4 line banao: "i pe khatam" (aage se), "0..i ka best", "i se shuru" (peeche se), "i..n-1 ka best"
+> - ab i aur i+1 ke beech pencil se DEEWAR khadi karo, har deewar pe baayein ka best + daayein ka best. deewar kahan-kahan khadi ho sakti, kaunsi 20 deti? dekh
 
 > [!WARNING]
 > **Galti:** sheet dekh ke seedha code  ->  **Sahi:** pehle copy pe array chala (5 step), phir code
 > **Kyun:** seedha likha to detail fisalti.
+> **Bachaav (copy pe):** code se pehle [-5,10,10] pe chaaron line copy pe bharo, phir har function ka loop isi kaagaz se milao kaunsa loop aage se, kaunsa peeche se, kiska base kaunsa index? kaagaz pe dikha? dekh
 >
 > **Galti:** aakhri loop ki had pe atka  ->  **Sahi:** `i < n - 1` (i sirf n-2 tak)
 > **Kyun:** andar `bestRight[i + 1]` padhna hai, `i + 1` bahar na jaaye; aakhri split `[-5,10,10] -> 20` bhi aaye.
+> **Bachaav (copy pe):** [-5,10,10] pe deewar i = 0, 1, 2 pe khadi karke dekho: i = 2 pe right me kaunsa index padhna pada, array me hai? aur right = akela aakhri 10 wala split kis i pe aaya? loop kahan tak chale, dekh
 >
 > **Galti:** `bestLeft[i] + bestRight[i]`  ->  **Sahi:** `bestLeft[i] + bestRight[i + 1]`
 > **Kyun:** `bestRight[i]` me index i dono taraf, do baar gina (22 jhootha).
+> **Bachaav (copy pe):** [-5,10,10] pe i = 1 pe bestLeft[1] + bestRight[1] jodo: kitna aaya? index 1 wala 10 kitni baar gina gaya? do non-overlap tukde me ek number do baar aa sakta? dekh
 >
 > **Galti:** `ans = 0`  ->  **Sahi:** `ans = INT_MIN`
 > **Kyun:** sab minus pe 0 galat.
+> **Bachaav (copy pe):** [-1,-2] pe ans = 0 se chalao: kya nikla? -1 aur -2 dono lene zaroori the to asli jod kitna, dekh
 
 **CODE**
 ```cpp

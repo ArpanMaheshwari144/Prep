@@ -53,6 +53,7 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 > [!WARNING]
 > **Galti:** while me sirf ek check (ya `fast->next` pehle)  ->  **Sahi:** `fast != NULL && fast->next != NULL`, isi kram me
 > **Kyun:** koi ek check hataya to `fast->next->next` NULL pe crash.
+> **Bachaav (copy pe):** sirf `fast->next != NULL` rakh ke 1->2->3->4 chalao: fast NULL pe pahuncha, agla check kya padhega? ab sirf `fast != NULL` rakh ke 1->2->3 chalao: fast 3 pe, fast->next->next kya hai? dono check kis kram me chahiye, dekh
 
 **CODE**
 ```cpp
@@ -91,6 +92,7 @@ aage chalte raho, NULL kabhi nahi aata -> cycle hai -> true
 > [!WARNING]
 > **Galti:** `slow == fast` check move se PEHLE  ->  **Sahi:** move ke BAAD check
 > **Kyun:** shuru me dono head pe hain, pehle check kiya to turant true.
+> **Bachaav (copy pe):** 1->2->NULL (cycle nahi) pe chalne se PEHLE check karo: slow aur fast kahan khade, kya bola? ab pehle chalo phir check: kya bola? dekh
 
 **CODE**
 ```cpp
@@ -118,6 +120,12 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 - **e.g.** `[1,3,4,2,2] -> 2`
 - **kyun:** n=4, values 1..4 me 2 do baar aaya
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [2,2,1]: index ke dabbe 0, 1, 2 banao, har dabbe se teer nums[i] wale dabbe pe
+> - kis dabbe pe do teer aate hain? 0 se teer pakad ke chalo, gol ghere me pehli baar kis dabbe pe ghuse?
+> - do ungli 0 se: ek 1 teer, ek 2 teer chale, kahan mile? phir ek ungli wapas 0 pe, dono 1-1 teer: kahan takraayi, aur wo kaunsa dabba tha? dekh
+
 > [!IMPORTANT]
 > values 1..n + n+1 slot -> koi value 2 baar point -> loop; cycle ki ENTRY = duplicate
 > [1,3,4,2,2]: 0->1->3->2->4->2->4... (loop 2, 4; entry 2 = dup)
@@ -131,9 +139,11 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 > [!WARNING]
 > **Galti:** seedha `while (slow != fast)`  ->  **Sahi:** loop se PEHLE ek kadam (`slow = nums[slow], fast = nums[nums[fast]]`)
 > **Kyun:** dono 0 pe hain, while chalta hi nahi.
+> **Bachaav (copy pe):** [2,2,1] pe slow = fast = 0 rakh ke seedha `while (slow != fast)` likho: loop ek baar bhi chala? dekh
 >
 > **Galti:** PHASE-2 me dono 0 pe  ->  **Sahi:** sirf `slow = 0`, fast meet point pe hi rahe
 > **Kyun:** entry tabhi milti jab ek shuru se aur ek meet point se chale.
+> **Bachaav (copy pe):** PHASE-1 ke baad slow aur fast dono 0 pe rakh do: PHASE-2 ka while chalega? kya lautega? 0 kisi ki value hai bhi? ek ko kahan se chalna chahiye tha, dekh
 
 **CODE**
 ```cpp
@@ -171,12 +181,15 @@ int findDuplicate(vector<int> &nums) {
 3 chakkar ke bahar; head se chalo to chakkar me pehla node 2 -> wahi lautao (true / false nahi)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** DETECT CYCLE + PHASE-2: mile to `break` (fast meet point pe), `slow = head`, dono 1-1 kadam, jahan mile = cycle ka START. FIND DUPLICATE ka `->next` version.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - 3->2->0->-4, -4 ka teer 2 pe: 3 bahar, gol ghera 2, 0, -4 banao
+> - slow 1, fast 2 kadam chalao, kahan mile? milte hi chalte rahoge ya ruk jaoge? ab ek ungli head (3) pe, ek milne wali jagah pe, dono 1-1 kadam: kahan takrayi? wo ghere ka kaunsa dabba hai, dekh
 
 > [!WARNING]
 > **Galti:** loop ke baad `if (slow != fast) return NULL`  ->  **Sahi:** alag `cycle` flag, sirf loop ke andar `slow == fast` milne pe true
 > **Kyun:** 1 node bina cycle pe loop chalta hi nahi, slow == fast == head reh jaate, head return ho jaata (sahi NULL).
+> **Bachaav (copy pe):** akela dabba 1->NULL pe chalao: while ek baar bhi chala? slow aur fast kahan khade, `slow != fast` kya kehta? kya lauta, aur cycle thi bhi? "mile" ka pata kis jagah chalna chahiye tha, dekh
 
 **CODE**
 ```cpp
@@ -216,15 +229,19 @@ ListNode *detectCycle(ListNode *head) {
 - **e.g.** `1->2->2->1 -> true · 1->2->3 -> false`
 - **kyun:** 1,2,2,1 ulta bhi 1,2,2,1 · 1,2,3 ulta 3,2,1 alag
 
-> [!IMPORTANT]
-> **CHAABI:** `middleNode` -> `reverseList(mid)` (2nd half ulta) -> `head` aage se aur `rev` peeche se saath-saath compare.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - 1->2->2->1: dabbe banao, middleNode se mid dhoondo, mid se aage wala hissa ulta karke alag line me likho
+> - ab do ungli: ek head se, ek rev se, saath-saath milao. kaun pehle NULL pe pahuncha, aur us waqt doosra kahan tha? dekh
 
 > [!WARNING]
 > **Galti:** while me `||`  ->  **Sahi:** `head != NULL && rev != NULL`
 > **Kyun:** jo pehle NULL ho wahin rukna hai, warna NULL ka `->val` crash.
+> **Bachaav (copy pe):** 1->2->2->1 pe `||` se chalao: rev NULL ho gaya par head abhi kahan hai? agla compare kya padhega? dekh
 >
 > **Galti:** asli list pe reverse, list wapas nahi  ->  **Sahi:** list na todni ho to copy pe chalao
 > **Kyun:** 2nd half ulta ho jaata, list badal jaati.
+> **Bachaav (copy pe):** check ke baad asli list head se padho: 1 -> 2 -> ? kahan ruki? shuru me 4 dabbe the na, dekh
 
 **CODE**
 ```cpp
@@ -257,12 +274,15 @@ bool isPalindrome(Node *head) {
 - **e.g.** `1->2->3->4->5, n=2 -> 1->2->3->5`
 - **kyun:** end se gino 5 (1st), 4 (2nd) -> 4 hata
 
-> [!IMPORTANT]
-> **CHAABI:** fast pehle n kadam aage (gap n), phir dono saath jab tak `fast->next != NULL` -> slow hatane wale ke PEHLE rukta -> `slow->next = slow->next->next`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - 1->2->3, n=1: dabbe banao, fast ko n kadam aage le jao, phir dono saath chalao
+> - hatana 3 hai. slow ko kis dabbe pe rukna chahiye taaki 3 kaat sake, aur kiska teer kahan modoge? fast us waqt kahan hoga, to while kab tak chale? dekh
 
 > [!WARNING]
 > **Galti:** `fast == NULL` ka check nahi (ya while ke baad)  ->  **Sahi:** n kadam ke baad, while se PEHLE `if (fast == NULL) return head->next`
 > **Kyun:** `fast == NULL` = head hi hatana hai, aur `fast->next` NULL pe crash.
+> **Bachaav (copy pe):** 1->2, n=2 pe fast 2 kadam aage: fast kahan pahuncha? ab `while (fast->next != NULL)` kya padhega? aur end se 2nd dabba kaun hai, kise hatana tha? dekh
 
 **CODE**
 ```cpp
@@ -299,6 +319,7 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 > [!WARNING]
 > **Galti:** har case me `prev = curr`  ->  **Sahi:** `prev = curr` SIRF no-match pe
 > **Kyun:** match pe curr hata hua node hai, prev wahi rahe; warna `[1,6,6,2]`, val=6 fail.
+> **Bachaav (copy pe):** [1,6,6,2], val=6 pe har case me prev = curr karke chalao: doosre 6 pe prev kis dabbe pe tha, teer kiska badla? ab 1 se padho, list kya bani? dekh
 
 **CODE**
 ```cpp
@@ -339,9 +360,11 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 > [!WARNING]
 > **Galti:** `while` me `||`  ->  **Sahi:** `&&`, baaki bachi list loop ke baad seedha jodo
 > **Kyun:** ek list khatam hote hi NULL ka `->val` crash.
+> **Bachaav (copy pe):** a: 1->3, b: 2 pe `||` se chalao: 2 judne ke baad b = NULL, agla compare b->val padhta hai? dekh
 >
 > **Galti:** `return dummy`  ->  **Sahi:** `return dummy->next`
 > **Kyun:** dummy nakli node hai, asli head uske aage.
+> **Bachaav (copy pe):** dummy se list padho: pehla number kya aaya? wo a ya b me tha kya, dekh
 
 **CODE**
 ```cpp
@@ -400,6 +423,7 @@ ikai pehle hai, isliye left se hi jodte chalo, carry daayi taraf jaata
 > [!WARNING]
 > **Galti:** while me sirf `l1 || l2`  ->  **Sahi:** `|| carry > 0` bhi
 > **Kyun:** 999 + 1 me dono list khatam, carry 1 bacha, ek aur node (leading 1) chahiye.
+> **Bachaav (copy pe):** a: 9, b: 1 pe `a || b` se chalao: pehle chakkar ke baad loop chala? list kya bani? kaagaz pe 9 + 1 kitna, carry kahan gaya? dekh
 
 **CODE**
 ```cpp
@@ -437,15 +461,19 @@ Node *addTwoNumbers(Node *a, Node *b) {
 - **e.g.** `1->2->3->4->5 -> 2->1->4->3->5`
 - **kyun:** (1,2) -> 2,1 · (3,4) -> 4,3 · 5 akela, waise hi
 
-> [!IMPORTANT]
-> **CHAABI:** dummy + `prev`. Har jodi: `second = first->next`, `temp = second->next` bachao, phir `second->next = first`, `first->next = temp`, `prev->next = second`. ADVANCE `prev = first`, `first = temp`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - 1->2->3->4: dummy->1->2->3->4 dabbe, pehli jodi (1,2) gol karo, prev dummy pe
+> - teer modo taaki 2 aage aaye: kis kram me modoge ki 3 na khoye? jodi ke baad prev aur first kis dabbe pe chahiye taaki (3,4) bhi jude? dekh
 
 > [!WARNING]
 > **Galti:** `second->next = first` pehle, `temp` baad me  ->  **Sahi:** `temp = second->next` PEHLE bachao
 > **Kyun:** link badalte hi aage ki list gum.
+> **Bachaav (copy pe):** pehle 2 ka teer 1 pe modo, phir temp = second->next lo: temp kya aaya? 3 tak ab kaise pahunchoge, dekh
 >
 > **Galti:** advance me `prev = second`  ->  **Sahi:** `prev = first`
 > **Kyun:** swap ke baad purana first is jodi ka tail hai.
+> **Bachaav (copy pe):** pehli jodi ke baad prev = 2 rakho, agli jodi (3,4) swap karke prev->next = 4: ab dummy se padho 1 kahan gaya? swap ke baad pehli jodi ka aakhri dabba kaun tha, dekh
 
 **CODE**
 ```cpp
@@ -482,15 +510,19 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 - **e.g.** `1->2->3->4->5 -> 5->4->3->2->1`
 - **kyun:** har node ka teer ulta, purana aakhri (5) naya head
 
-> [!IMPORTANT]
-> **CHAABI:** 3 pointer: `nextt = curr->next` bachao -> `curr->next = prev` (link ulta) -> `prev = curr`, `curr = nextt`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - 1->2->3: teen dabbe, prev NULL, curr 1; har chakkar me ek teer ulta karo
+> - har chakkar ke ant me prev aur curr kahan? teer modne se pehle kya bachana pada? loop rukne pe naye pehle dabbe ko kaun pakde hai? dekh
 
 > [!WARNING]
 > **Galti:** `curr->next = prev` pehle, `nextt` baad me  ->  **Sahi:** `nextt = curr->next` PEHLE bachao
 > **Kyun:** link ulatte hi aage ka raasta gum.
+> **Bachaav (copy pe):** pehle 1 ka teer NULL pe modo, phir nextt = curr->next lo: nextt kya aaya? 2 kahan gaya, dekh
 >
 > **Galti:** `return curr`  ->  **Sahi:** `return prev`
 > **Kyun:** curr NULL pe ruka, prev = aakhri node = naya head.
+> **Bachaav (copy pe):** loop khatam hone pe curr kahan hai aur prev kahan? curr lautaya to kya mila, dekh
 
 **CODE**
 ```cpp
@@ -535,15 +567,19 @@ VISUAL ( 1 -> 2 -> 3 -> 4 -> 5 ,  k=2 ):
    JODO:  2 -> 1 -> 4 -> 3 -> 5
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** (1) pehle k node GINO, kam bache -> `return head` (2) 3-pointer se sirf k node ulte (3) `head` ab group ka TAIL -> `head->next = reverseKGroup(nextt, k)`, `return prev`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - 1->2->3->4->5, k=3: k ke ghere banao [1,2,3] [4,5]
+> - pehla ghera ulta karo: naya pehla kaun, aakhri kaun? aakhri ka teer kis ghere ki taraf jaana chahiye? aur [4,5] ke liye sawaal kya kehta, ulta karne se pehle kya pata hona chahiye? dekh
 
 > [!WARNING]
 > **Galti:** bina gine ulta shuru  ->  **Sahi:** pehle k node GINO, kam ho to `return head`
 > **Kyun:** warna leftover (k se kam) bhi ulta ho jaata.
+> **Bachaav (copy pe):** [4,5] pe bina gine 3-pointer chalao: kya bana? sawaal k se kam wale ke liye kya kehta, dekh
 >
 > **Galti:** recurse / stitch galat jagah  ->  **Sahi:** `head->next = reverseKGroup(nextt, k)`
 > **Kyun:** `nextt` = agle group ka head, aur `head` ab is group ka TAIL hai.
+> **Bachaav (copy pe):** pehla ghera ulta hone ke baad dabbe 1, 3 aur nextt (4) pe ungli rakho: abhi kaunsa dabba ghere ka aakhri hai, uska teer kahan khula hai? aur agle ghere ka pehla kaun pakde hai? dekh
 
 **CODE**
 ```cpp
@@ -607,15 +643,19 @@ VISUAL ( [x]=node · -> next · ~> random ):
   => saare copy-random COPY ke andar (original pe nahi) = DEEP
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** PASS 1: har node ka clone + `mp[curr] = temp` (old -> new) + next jodo. PASS 2: `currRand->random = mp[curr->random]` = original ke random ka NAYA copy.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [7]->[13], 7~>13, 13~>7: upar purani line, neeche nayi line 7', 13', beech me purana->naya teer (mp)
+> - 7' ka random kis par jaana chahiye? upar wale 7 ka random dekho, phir beech ka teer pakdo. neeche ke saare dabbe kab tak ban jaane chahiye? dekh
 
 > [!WARNING]
 > **Galti:** `mp[currRand->random]`  ->  **Sahi:** `mp[curr->random]` (ORIGINAL se padho)
 > **Kyun:** copy ka random abhi NULL hota.
+> **Bachaav (copy pe):** PASS 2 me 7' (currRand) ka random abhi kya hai? mp me usse kya milega? dekh
 >
 > **Galti:** 1 pass me next aur random dono  ->  **Sahi:** 2 PASS (pehle saare clone, phir random)
 > **Kyun:** random aage ke node pe bhi ho sakta, 1 pass me wo clone bana hi na ho.
+> **Bachaav (copy pe):** ek hi pass me 7' banate waqt random bhi lagao: 7 ka random 13, kya 13' ab tak bana? dekh
 
 **CODE**
 ```cpp
@@ -734,12 +774,15 @@ AAKHIR   (K khatam)
    list:   1 -> 4 -> 2 -> 3 -> NULL   =  answer
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** (1) saare node stack me, size gino (2) `size / 2` baar: curr ke baad top jodo, top ke baad purana agla (3) aakhir me `curr->next = NULL`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - 1->2->3->4 -> 1->4->2->3: dabbe banao, bagal me saare dabbe stack me daalo (top kaun?), size gino
+> - har chakkar: curr ke baad stack ka top, top ke baad curr ka purana agla. kitne chakkar me jawab poora hua, size se kya rishta? aakhri jude dabbe ka teer abhi kahan hai? dekh
 
 > [!WARNING]
 > **Galti:** loop ke baad `curr->next = NULL` bhool gaya  ->  **Sahi:** `while (K--)` ke baad `curr->next = NULL;`
 > **Kyun:** beech wala aakhri node abhi bhi purane agle ko point karta, list gol ghoomti rehti.
+> **Bachaav (copy pe):** 1->2->3 pe chalao (K = 1): chakkar ke baad 2 ka teer kahan hai? 1 se padhte jao, kab rukte ho? dekh
 
 **CODE**
 ```cpp

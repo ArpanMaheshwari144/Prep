@@ -131,9 +131,11 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 > [!WARNING]
 > **Galti:** `vis` pop pe mark, source mark nahi  ->  **Sahi:** `vis` PUSH ke saath hi mark, aur `vis[source] = true` bhi
 > **Kyun:** warna cycle se ghoom ke ek node (source bhi) queue me do baar.
+> **Bachaav (copy pe):** triangle 0-1-2 (src 0) pe vis pop pe lagao aur src mark mat karo: 0 nikla, 1 aur 2 daale; 1 nikla to 2 ka vis kya hai? queue me kaun dobara aaya? dekh
 >
 > **Galti:** `== destination` check padosi push karte waqt  ->  **Sahi:** `node == destination` check POP pe
 > **Kyun:** src == dst wala case bhi pakda jaata.
+> **Bachaav (copy pe):** src = dst = 0 pe sirf padosi push karte waqt `== destination` check karo: kya 0 kabhi padosi ban ke push hua? kya lautaya? dekh
 
 **CODE**
 ```cpp
@@ -185,15 +187,20 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 A aur B do alag tukde (4 disha se jude nahi) -> 2
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** har naya `'1'` = naya island: DFS se poora island `'0'` me dubo do (SINK = visited), phir `count++`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [[1,1,0],[1,0,0],[0,0,1]]: grid banao, outer scan me pehla '1' mila, wahan se 4 disha me phailo
+> - jahan-jahan pahunche wahan kuch nishaan na lagao to outer scan aage chal ke wahi '1' dobara milega? to pahunche hue cell ka kya karoge (alag visited ke bina)?
+> - ek baar phailna poora hone pe ginti kab badhao? kul kitne mile, dekh
 
 > [!WARNING]
 > **Galti:** `grid[i][j] == '0'` bounds se pehle  ->  **Sahi:** ek hi `if` me `||`: bounds PEHLE, `grid[i][j] == '0'` BAAD
 > **Kyun:** bahar index pe grid padhne se pehle hi ruk jaata.
+> **Bachaav (copy pe):** (0,0) se upar (-1,0) jao aur `grid[i][j] == '0'` sabse pehle padho: grid[-1][0] padhna pada? dekh
 >
 > **Galti:** base me `'0'` check nahi  ->  **Sahi:** base me `grid[i][j] == '0'` pe return
 > **Kyun:** warna DFS poora grid kha jaata.
+> **Bachaav (copy pe):** [[1,0,1]] pe base me '0' check hata ke (0,0) se DFS chalao: (0,1) paani pe ruka? phir wapas (0,0) pe aake ruka? dekh
 
 **CODE**
 ```cpp
@@ -246,9 +253,11 @@ do tukde, beech me koi edge nahi -> 2
 > [!WARNING]
 > **Galti:** `count++` / BFS `if (!vis[i])` ke bahar  ->  **Sahi:** dono `if (!vis[i])` ke ANDAR
 > **Kyun:** warna har node gina jaata (= n).
+> **Bachaav (copy pe):** n=5, edges [[0,1],[1,2],[3,4]] pe count++ `if (!vis[i])` ke bahar rakh ke i = 0..4 chalao: count kitna aaya? tukde kitne the? dekh
 >
 > **Galti:** start node mark nahi  ->  **Sahi:** start bhi push ke saath mark
 > **Kyun:** warna padosi se ghoom ke start dobara queue me aata.
+> **Bachaav (copy pe):** i = 0 pe 0 push karo par mark mat karo: 0 nikla, 1 daala; 1 nikla to padosi 0 ka vis kya? queue me 0 dobara aaya? dekh
 
 **CODE**
 ```cpp
@@ -307,6 +316,7 @@ int countComponents(int n, vector<vector<int>> &edges) {
 > [!WARNING]
 > **Galti:** `grid[i][j] == 0` bounds se pehle  ->  **Sahi:** bounds PEHLE, `grid[i][j] == 0` baad, dono pe `return 0`
 > **Kyun:** bahar index pe grid padha to crash; aur `1` sirf asli cell pe judna chahiye.
+> **Bachaav (copy pe):** (0,0) se upar (-1,0) jao, `grid[i][j] == 0` pehle padha: grid[-1][0] hai kya? aur bahar wale cell ne area me 1 joda to (0,0) ka total kitna galat bana? dekh
 
 **CODE**
 ```cpp
@@ -356,18 +366,24 @@ shuru         kis minute me sada
 sabse der se sadne wala (2,2) minute 4 pe -> 4
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** saare `2` PEHLE queue me (multi-source = level 0); `sz = q.size()` snapshot = ek minute; end me `1` bacha to -1.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [[2,1,1],[1,1,0],[0,1,1]]: grid banao, upar ghadi "minute 0". shuru me queue me kaun-kaun daaloge, ek ya saare 2?
+> - har minute me sirf us minute wale nikaalo (kitne the, kab gino?), unke 4 padosi taaze ho to sadao. har santre pe uska minute likho
+> - ghadi kitni baar badhi, aur sabse bada minute kitna? aakhir me koi 1 bacha to? dekh
 
 > [!WARNING]
 > **Galti:** `mins++` `while (sz--)` ke andar  ->  **Sahi:** `mins++` `while (sz--)` ke BAHAR
 > **Kyun:** ek level = ek minute.
+> **Bachaav (copy pe):** [[1,2,1]] pe mins++ `while (sz--)` ke andar rakho: minute 1 me kitne santre nikle, ghadi kitni baar badhi? jawab kya aaya, asal me kitne minute lage? dekh
 >
 > **Galti:** end me sirf `return mins - 1`  ->  **Sahi:** `return mins == 0 ? 0 : mins - 1`
 > **Kyun:** aakhri level ke baad bhi `mins++` hota isliye `- 1`; par koi santra hi nahi to `mins = 0`, -1 aata, sahi 0.
+> **Bachaav (copy pe):** [[0]] (koi santra nahi) pe chalao: queue khaali, mins kitna? mins - 1 kya hua? dekh
 >
 > **Galti:** `grid = 2` pop pe  ->  **Sahi:** `grid = 2` push ke saath hi
 > **Kyun:** warna doosra rotten bhi wahi santra push karta.
+> **Bachaav (copy pe):** [[2,1,2]] pe 2 pop pe likho: dono sade santre beech wale ko dekhte hain, us waqt wo 1 hai ya 2? queue me kitni baar gaya? dekh
 
 **CODE**
 ```cpp
@@ -433,12 +449,16 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> false
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** prereq se `adj` + `indegree` banao. indegree 0 wale queue me; nikaalte waqt `adj` ke har node ka indegree ghatao, 0 hua to push. `ans.size() == numCourses` = cycle nahi.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - numCourses=3, prereq=[[1,0],[2,1]]: "[1,0] = 1 se pehle 0" padh ke teer banao (kaun pehle -> kaun baad), har course ke paas likho kitne teer usme aate
+> - kaun abhi shuru ho sakta? use padh liya (queue se nikaala) to kiske number ghate, kaun ab ready hua?
+> - [[1,0],[0,1]] pe bhi chalao: koi ready mila? dono case me kitne course nikle, numCourses se milao. dekh
 
 > [!WARNING]
 > **Galti:** `u = it[0]`, `v = it[1]` (ulti disha)  ->  **Sahi:** `u = it[1]` (pre), `v = it[0]` (course), edge pre -> course
 > **Kyun:** `[course, pre]` me pre pehle padhna hai; ulta joda to indegree galat course pe badhta.
+> **Bachaav (copy pe):** [[1,0]] pe u = it[0], v = it[1] lo: teer kis se kis par bana, indegree kiska badha, pehle kaun padha gaya? sawaal kaun pehle kehta? dekh
 
 **CODE**
 ```cpp
@@ -514,12 +534,15 @@ ans = 0 1 2 3
 > [!WARNING]
 > **Galti:** `vector<int> ans(n, 0)` + `push_back`  ->  **Sahi:** `vector<int> ans;` KHAALI
 > **Kyun:** size 2n ho jaata, end check galat, hamesha `{}`.
+> **Bachaav (copy pe):** n=4, [0->1] pe ans(n, 0) se shuru karke push_back karo: aakhir me ans ka size kitna? `ans.size() == n` sach hua, kya lauta? dekh
 >
 > **Galti:** `priority_queue<int>`  ->  **Sahi:** `priority_queue<int, vector<int>, greater<int>>`
 > **Kyun:** ready me se sabse CHHOTA pehle chahiye; default max-heap hai.
+> **Bachaav (copy pe):** ready {0, 2, 3} default priority_queue<int> me daalo: top pe kaun aaya? sawaal ready me se kaun pehle maangta? dekh
 >
 > **Galti:** `front()`  ->  **Sahi:** `top()`
 > **Kyun:** queue se heap pe aaye, heap me `front()` hota hi nahi.
+> **Bachaav (copy pe):** queue se heap pe aaye: priority_queue me sabse upar wala kis function se milta? front() hai uspe? dekh
 
 **CODE**
 ```cpp
@@ -583,15 +606,20 @@ VISUAL (A-B graph):
     => naya deep-copy graph  A'-B'  taiyaar
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** `map<purana, naya>`: (a) clone BANANA + `q.push` sirf naye pe, `if (mp.find(it) == mp.end())` ke ANDAR; (b) JODNA `mp[curr]->neighbors.push_back(mp[it])` `if` ke BAHAR, har edge pe.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - 1 - 2 (do node, ek edge): upar purane 1, 2, neeche naye 1', 2', beech me purana->naya teer (map)
+> - BFS 1 se: 1' kab banaoge? har padosi pe do sawaal: iska clone pehle se hai ya banana hai (aur queue me kab daalna)? clone ho ya na ho, kiske clone ko kiske clone se jodna?
+> - 2 nikalne pe padosi 1 ka clone naya banta ya purana milta? aakhir me kaunsa node lautaoge? dekh
 
 > [!WARNING]
 > **Galti:** start node ka seed `mp[node] = clone` nahi  ->  **Sahi:** `mp[node] = clone` BFS se PEHLE
 > **Kyun:** warna cycle pe isi node ka doosra clone ban jaata.
+> **Bachaav (copy pe):** mp[node] = clone likhe bina 1 se BFS: 1 nikla, 2' bana; ab mp[curr] = mp[1] kya hai? aur 2 nikalne pe padosi 1 map me mila? 1 ke kitne clone bante, dekh
 >
 > **Galti:** check `mp[it]` se  ->  **Sahi:** `mp.find(it) == mp.end()`
 > **Kyun:** `mp[it]` likhte hi khaali entry ban jaati.
+> **Bachaav (copy pe):** 2 ke liye `mp[it]` se check likho, phir map me kitni entry hain gino: check karte hi kya ban gaya? ab agla check kya bolega, clone hai? dekh
 
 **CODE**
 ```cpp
@@ -649,15 +677,20 @@ DRY-RUN (triangle 0-1-2):
     node 1 (rang 1) ka padosi node 2 bhi rang 1 -> SAME -> false        (odd cycle pakda gaya)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** har node rang 0/1, padosi ko `1 - color[node]`; padosi pehle se ranga + SAME rang = false. outer loop har node (CC jaisa), `color[i] == -1` pe hi BFS.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - triangle 0-1-2 aur square 0-1-2-3: dono banao, bagal me color line, sab -1 (rang nahi)
+> - 0 ko ek rang do, har padosi ko ulta rang (rang 0/1 ho to ulta ek hi formula se kaise?). kahin padosi pehle se ranga mila aur rang same? dono me kya nikla?
+> - graph ke do alag tukde hon to sirf 0 se shuru karke sab range? outer loop kis node pe BFS chalaye? dekh
 
 > [!WARNING]
 > **Galti:** BFS shuru me `color[node] = 0` nahi  ->  **Sahi:** `color[node] = 0` ZAROORI
 > **Kyun:** warna `1 - (-1)` = 2, flip galat.
+> **Bachaav (copy pe):** 0 ko rang diye bina padosi ko 1 - color[0] do: color[0] = -1 hai, padosi ka rang kya bana? 0 aur 1 ke alawa koi rang hai? dekh
 >
 > **Galti:** outer loop me har node pe BFS  ->  **Sahi:** `if (color[i] == -1)` check PEHLE, tabhi BFS
 > **Kyun:** rang wale pe dobara BFS `color[node] = 0` se purana rang badal deta.
+> **Bachaav (copy pe):** square 0-1-2-3 pe i = 0 ka BFS ke baad i = 1 pe bhi BFS chalao: 1 ka rang pehle kya tha, BFS shuru hote hi kya bana? padosi 0 se ab rang same ho gaya? kya lauta? dekh
 
 **CODE**
 ```cpp
@@ -745,6 +778,12 @@ purana = wt > dist[node], pop karke chhoda
 ans = dist [0,3,1,4]
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - n=3, 0-1(4), 0-2(1), 2-1(2), src 0: triangle banao, dist line likho (shuru me kya bharoge, src pe kya?), bagal me heap ka dabba
+> - heap me se sabse kam dist wala nikaalo, uske har padosi pe "is raste se sasta?" poochho, sasta ho to kya-kya karoge?
+> - node 1 ki dist kitni baar badli? heap me 1 ki purani entry {4,1} bhi nikli, uska kya karoge? dekh
+
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** visited kyun nahi: dist[] + STALE-skip = visited ka kaam; strict relax -> undirected me bhi loop nahi
 > negative weight -> Dijkstra FAIL (dist ghatta rehta) -> Bellman-Ford.
@@ -772,12 +811,15 @@ ans = dist [0,3,1,4]
 > [!WARNING]
 > **Galti:** heap me `{node, dist}`  ->  **Sahi:** `{dist, node}`
 > **Kyun:** chhoti DIST wala pehle nikle tabhi uski dist PAKKI; ulta likha to test pass ho jaate par node baar-baar khulta, Dijkstra nahi raha.
+> **Bachaav (copy pe):** heap me {node, dist} daal ke chalao: {0,0} ke baad {1,4} aur {2,1} me se pehle kaun nikla? node 1 kitni baar khula, aur pehli baar ki dist sahi thi? dekh
 >
 > **Galti:** stale skip `wt >= dist[node]`  ->  **Sahi:** strictly `wt > dist[node]`
 > **Kyun:** `>=` se src `{0, src}` khud skip, sab INF.
+> **Bachaav (copy pe):** pehla nikla {0, src}: wt 0, dist[0] 0. `wt >= dist[node]` pe kya hua, koi padosi dekha? dist line kya bachi? dekh
 >
 > **Galti:** `dist[]` 0 se  ->  **Sahi:** `dist[]` INF se, `dist[src] = 0`
 > **Kyun:** 0 se shuru kiya to relax `<` kabhi sach nahi hota.
+> **Bachaav (copy pe):** dist line [0,0,0] se shuru karo: {0,0} nikla, 0 + 4 < dist[1] sach hai? dist line aakhir me kya bachi? dekh
 
 **CODE**
 ```cpp
@@ -846,6 +888,12 @@ nikla {2, 3, 700} -> stops 2 > 1 -> continue
 
 ans = dist[3] = 700
 ```
+
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - n=3, 0->1(1), 1->2(1), 0->2(5), src 0, dst 2, k=0: shehar aur teer banao, queue me {stops, node, dist} ki line
+> - har nikle pe pehle kya milaoge, stops ya dist? 0->1->2 sasta hai par beech me kitne stop, k kitna? aage badhte waqt dist kahan se uthaoge, queue wali entry se ya dist[node] se?
+> - queue har baar ek stop badha ke daalti, to heap ki zaroorat? dist[2] aakhir me kya bacha? dekh
 
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** shart = STOPS ki had, sirf sasta nahi. Queue me har cheez stops +1 se aati, isliye queue apne aap stops ke kram me chalti (level = stops), heap ki zaroorat hi nahi. dist[] sirf faltu push rokta.
@@ -935,15 +983,20 @@ leader 0              leader 3
 parent[i] == i sirf 0 aur 3 ka -> 2 group
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** `parent[i] = i` se shuru; `find` = root tak jao + path compression (`parent[x] = find(parent[x])`); `unite` = dono ROOT jodo (rank se); group ginti = `find(i) == i`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - n=5, edges [[0,1],[1,2],[3,4]]: parent line [0,1,2,3,4] likho, har node se parent ki taraf teer
+> - har edge pe dono ki jad dhoondho (teer ke peeche-peeche jab tak node khud apna parent na ho), kise kis ke neeche lagaoge? rnk se chhota kaun?
+> - parent = [0,0,1] pe find(2) do baar chalao: doosri baar bhi utna chalna pada? pehli baar me kya badal dete? aakhir me kitne node khud apne parent? dekh
 
 > [!WARNING]
 > **Galti:** `unite` me `x`-`y` khud joda  ->  **Sahi:** ROOT jodo `find(x)`, `find(y)`
 > **Kyun:** warna group toot jaata.
+> **Bachaav (copy pe):** n=3, edges [0,1],[2,1] pe unite me x-y khud jodo (rank wala niyam waisa hi): unite(0,1) ke baad parent[1] kya? unite(2,1) ke baad parent[1] kya ho gaya? 0 aur 1 ab ek group me dikhte? dekh
 >
 > **Galti:** same group? `parent[x] == parent[y]`  ->  **Sahi:** `find(x) == find(y)`
 > **Kyun:** `parent` seedha root nahi bhi ho sakta.
+> **Bachaav (copy pe):** parent = [0,0,1] (2 -> 1 -> 0) maan lo: parent[2] aur parent[0] barabar hain? 2 aur 0 asal me ek group me hain? dekh
 
 **CODE**
 ```cpp
@@ -1033,20 +1086,27 @@ int countComponents(int n, vector<vector<int>> &edges) {
    FARAK sirf level-track: TERA steps PAIR me (push me steps+1) · MERA size-loop + baad me level++.
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - hit -> cog, list=[hot,dot,dog,lot,log,cog]: hit likho, har level pe ek akshar badal ke list me mile word neeche likho
+> - ek word ke padosi kaise banaoge, har position pe kaunse akshar? jo word ek baar queue me gaya use dobara na aane dene ke liye alag set chahiye ya list se hi kuch?
+> - cog kis level pe aaya, hit gina ya nahi, kul kitne word? dekh
+
 > [!IMPORTANT]
-> **CHAABI:** word = node; har position pe `'a'..'z'` badal ke dict me mila = padosi. BFS `{word, steps}`; dict-set se ERASE karte hi use karo = visited (alag set nahi).
->
 > **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
 
 > [!WARNING]
 > **Galti:** `word[i]` restore nahi  ->  **Sahi:** har position ke baad `word[i] = original`
 > **Kyun:** warna word bigad jaata, agli position galat word pe badalti.
+> **Bachaav (copy pe):** hit pe position 0 me 'a'..'z' badlo aur wapas 'h' mat karo: position 1 pe kis word se shuru kiya? hot mila? dekh
 >
 > **Galti:** `st.erase(beginWord)` nahi  ->  **Sahi:** shuru me `st.erase(beginWord)`
 > **Kyun:** begin dobara queue me na aaye.
+> **Bachaav (copy pe):** list me hit bhi ho aur use erase mat karo: hot se ek akshar badal ke kya wapas mila? queue me hit dobara aaya? dekh
 >
 > **Galti:** `q.push({beginWord, 0})`  ->  **Sahi:** `q.push({beginWord, 1})`
 > **Kyun:** begin khud ek word gina jaata.
+> **Bachaav (copy pe):** hit -> hot, list=[hot] pe begin {hit, 0} se chalao: hot nikla to steps kitna? hit aur hot milake kitne word? dekh
 
 **CODE**
 ```cpp

@@ -32,15 +32,19 @@ cookie (size)   :  1    1
 cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi -> 1
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** dono SORT, 2 pointer: `s[j] >= g[i]` to khush (`i++ j++ count++`), warna sirf `j++` (badi cookie dhoondho). koi ek khatam -> ruk.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - g = [3,1,2], s = [1,1]: bina sort bachche aur cookie line me rakho, chhoti cookie kisko de? ab dono sort karke aamne-saamne rakho.
+> - cookie fit hui to dono ka kya? cookie chhoti to kaun aage badhe, bachcha ya cookie? kab ruko? dekh.
 
 > [!WARNING]
 > **Galti:** cookie chhoti pade to `i++` bhi  ->  **Sahi:** sirf `j++`, `i` wahi
 > **Kyun:** bachcha wait kare, uske liye agli badi cookie dhoondhni hai.
+> **Bachaav (copy pe):** g = [2], s = [1,2]: cookie 1 chhoti, bachcha bhi aage badha diya. ab cookie 2 kisko milegi? jawab kitna aaya, asli kitna?
 >
 > **Galti:** `s[j] > g[i]`  ->  **Sahi:** `s[j] >= g[i]`
 > **Kyun:** barabar size bhi bachche ko khush karti.
+> **Bachaav (copy pe):** g = [2], s = [2]: `2 > 2` kya bola? bhookh 2, cookie 2, bachcha khush hona chahiye?
 
 **CODE**
 ```cpp
@@ -89,9 +93,11 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > [!WARNING]
 > **Galti:** `max(maxReach, nums[i])`  ->  **Sahi:** `max(maxReach, i + nums[i])`
 > **Kyun:** `nums[i]` = kitne kadam (relative), maxReach = index (absolute), isliye `i` jodo.
+> **Bachaav (copy pe):** [1,1,1]: maxReach me sirf nums[i] daala: 1, 1, 1. index 2 pe pahunche ya nahi, asli me? nums[i] kadam hai ya index?
 >
 > **Galti:** `i > maxReach` check update ke baad  ->  **Sahi:** update se PEHLE
 > **Kyun:** jis index tak pahunche hi nahi, uska jump bhi gin liya jaata.
+> **Bachaav (copy pe):** [1,0,1]: index 2 tak koi pahunchta? update pehle kiya to i = 2 ka 2 + 1 = 3 jud gaya. jawab kya aaya?
 
 **CODE**
 ```cpp
@@ -137,8 +143,10 @@ index:   0 | 1  2 | 3  4 | 5  6  7
        shuru  jump 1  jump 2  jump 3
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** ek range hai; usme chal ke `farthest = max(i + nums[i])`. Agli range: `l = r + 1`, `r = farthest`, `jumps++`. Jab tak `r < n - 1`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [2,3,1,1,4]: har index pe jumps++ karke gino, kitna aaya? ab index ke dabbe banao: index 0 = shuru ki range. us range ke har index se sabse door kahan (i + nums[i])?
+> - agli range kahan se shuru, kahan khatam? har nayi range = kitni chhalaang? kab ruko: range ka r kahan pahunche? [0] pe kitni? dekh.
 
 **CODE**
 ```cpp
@@ -182,12 +190,15 @@ time:    1   2   3   4
 > [!WARNING]
 > **Galti:** LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab  ->  **Sahi:** greedy: sort, overlap pe `count++`
 > **Kyun:** sawaal "kitne HATAO" hai, "ek saath kitne" nahi: `[[1,2],[2,3],[3,4],[1,3]]` pe ek saath max 2, par hatana sirf 1.
+> **Bachaav (copy pe):** [[1,2],[2,3],[3,4],[1,3]] pe khadi line chalao: ek saath max kitne? ab gino kitne hataane se baaki bina takraav bache? dono number same?
 >
 > **Galti:** no-overlap check `<`  ->  **Sahi:** `intervals[start][1] <= intervals[end][0]`
 > **Kyun:** sirf chhoona overlap nahi; `<` se `[[1,2],[2,3]]` pe 1 aata, sahi 0.
+> **Bachaav (copy pe):** [[1,2],[2,3]]: `2 < 2` kya bola? takraav maana to count 1. sawaal sirf chhoone ko takraav maanta?
 >
 > **Galti:** overlap pe blindly `start` wala rakha  ->  **Sahi:** end compare, chhote END wala rakho
 > **Kyun:** `[[1,100],[2,3],[3,4]]` pe 2 aata, sahi 1.
+> **Bachaav (copy pe):** [[1,100],[2,3],[3,4]]: takraav pe [1,100] rakha, [2,3] hataya. ab [3,4] bhi [1,100] se takraaya, count kitna? kaunsa rakhte to ek hi hatana padta?
 
 **CODE**
 ```cpp
@@ -239,15 +250,19 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
    kyeNegativeHua 0 >= 0 -> return index = 3
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** 2 accumulator: `meriGaddiKaTank` = tank (abhi wale start se; minus hua to `0` + `index = i + 1`) aur `kyeNegativeHua` = total (poore circle ka, kabhi reset nahi). `kyeNegativeHua < 0` -> -1, warna `index`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - gas = [1,2,3,4,5], cost = [3,4,5,1,2]: har pump ka net (gas - cost) likho. pump 0 se tank jodte chalo, minus kahan hua? to beech ka koi pump start banega?
+> - naya start kahan rakho, tank kitna? ek alag jod poore chakkar ka bhi rakho, kabhi reset nahi: wo kya bataata, minus ho to? dekh.
 
 > [!WARNING]
 > **Galti:** reset pe `index = i`  ->  **Sahi:** `index = i + 1`
 > **Kyun:** s..i ke beech kahin se bhi shuru karo, i paar nahi hota.
+> **Bachaav (copy pe):** gas = [1,3], cost = [2,1]: p0 pe tank minus. start index = 0 hi rakha, par 0 se to abhi fail hua! naya start kaunsa?
 >
 > **Galti:** `total` bhi reset  ->  **Sahi:** `total` kabhi reset nahi
 > **Kyun:** wahi bataata poora chakkar possible hai ya nahi.
+> **Bachaav (copy pe):** gas = [1,1], cost = [2,2]: net -1, -1. total bhi reset kiya to ant me total kya aaya? chakkar possible tha? kya lautaya?
 
 **CODE**
 ```cpp
@@ -305,15 +320,19 @@ tasks=[A,A,A,B,B,B], n=2
    GALAT:  A _ _ A _ _ A _ _     (aakhri A ke baad gadda NAHI)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** sabse zyada wala task dhaancha: `gadde = maxFreq - 1`, `idle = n * gadde`, baaki har task se `min(mp[i], gadde)` ghatao; `idle > 0` -> `size + idle`, warna `size`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [A,A,A,B,B,B], n = 2: sabse zyada wale ka dhaancha banao: A _ _ A _ _ A. gadde gino, har gadde me kitne slot? kul khaali slot?
+> - B ki copies gaddon me bharo: ek gadde me B kitni baar aa sakta? to B kitne slot bharta? khaali bache to kul time kya, sab bhar gaye (ya kam pade) to kya? dekh.
 
 > [!WARNING]
 > **Galti:** `gadde = maxFreq` (`n * maxFreq`)  ->  **Sahi:** `gadde = maxFreq - 1`
 > **Kyun:** gap sirf BEECH me (A _ _ A _ _ A); aakhri A ke baad koi agla A nahi, cooldown kisi ko nahi rokta, to idle bhi nahi.
+> **Bachaav (copy pe):** [A,A], n = 2: A _ _ A banao. aakhri A ke baad koi gadda chahiye? kitne gadde hain? formula ne kitna diya, tasveer ki lambai kitni?
 >
 > **Galti:** idle negative pe bhi `size + idle`  ->  **Sahi:** `idle > 0` tabhi `size + idle`, warna sirf `size`
 > **Kyun:** `[A3,B3,C3,D2,E2]` n=3 pe idle -2 aata = saare gap bhar gaye, jawab 13 (length).
+> **Bachaav (copy pe):** [A,A,B,B,C,C], n = 1: A _ A, idle 1, B aur C ghataye to idle kitna? size + idle = 5, 6 kaam 5 time me ho gaye?
 
 **CODE**
 ```cpp
@@ -350,8 +369,10 @@ int leastInterval(vector<char> &tasks, int n) {
 - **e.g.** `"ababcbacadefegdehijhklij" -> [9,7,8] · "eccbbbbdec" -> [10] · "abac" -> [3,1]`
 - **kyun:** "ababcbaca" | "defegde" | "hijhklij" (a, b, c sirf pehle me) · e shuru me bhi aakhir me bhi -> poori ek
 
-> [!IMPORTANT]
-> **CHAABI:** pehle se har akshar ka AAKHRI index map me rakh lo, phir chalte-chalte `end = max(end, mp[akshar])`; `j` end pe pahunche to tukda khatam. Ye library me honi chahiye: on the spot ye trick 5-6 hint ke bina nahi banti (Arpan).
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - s = "abac": har akshar ka AAKHRI index likho. pehla tukda kam se kam kahan tak jaayega (pehle akshar ka aakhri)?
+> - beech me koi akshar aaya jiska aakhri aur aage hai, to tukde ke end ka kya? j end pe pahuncha to tukda kitna lamba, agla kahan se? dekh.
 
 **CODE**
 ```cpp

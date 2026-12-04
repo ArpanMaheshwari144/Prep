@@ -29,12 +29,15 @@
 - **e.g.** `[1,7,3,6,5,6] -> 3`
 - **kyun:** index 3 (6): left 1+7+3 = 11, right 5+6 = 11
 
-> [!IMPORTANT]
-> **CHAABI:** pehle `totalSum`; har i pe `rightSum = totalSum - leftSum - nums[i]`, `leftSum == rightSum` to i lautao.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [1,2,1]: teen dabbe banao, totalSum likho. har dabbe pe ungli rakh ke uske baaye ka jod aur daaye ka jod alag likho.
+> - ungli wala dabba kis taraf gina? daaye ka jod totalSum, leftSum aur ungli wale number se kaise banega? kis dabbe pe dono barabar, dekh.
 
 > [!WARNING]
 > **Galti:** `leftSum += nums[i]` check se pehle  ->  **Sahi:** check ke BAAD
 > **Kyun:** khud ka number left me gin jaata, right me se bhi kat gaya.
+> **Bachaav (copy pe):** [1,2,1] pe i=1 tak chalo, par leftSum me nums[1] check se pehle jod do, phir rightSum nikaalo. 2 kitni baar gina gaya, i=1 mila? dekh, jodna check se pehle ya baad.
 
 **CODE**
 ```cpp
@@ -64,17 +67,23 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 - **e.g.** `[1,2,3,4] -> [24,12,8,6]`
 - **kyun:** ans[1] = left 1 x right 3x4=12 -> 12; ans[0] = 2x3x4 = 24
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [2,3,4]: neeche left[] ke teen dabbe banao, har dabbe me "mere baayi walon ka guna". index 0 ke baayi kaun hai, to prod kis se shuru?
+> - phir right[] ke dabbe daayi taraf se, "mere daayi walon ka guna". left x right har dabbe pe = jawab? dekh.
+> - follow-up, alag left[] / right[] na rakhne ho: left wali line seedha ans ke dabbon me likho, phir daayi se chalte prod ko kahan guna karoge? dekh.
+
 > [!IMPORTANT]
-> **CHAABI:** `ans[i] = left[i] * right[i]`.
->
 > O(1) extra (follow-up): left ko seedha ans me likho, right-pass me ans[i] *= prod (alag right[] nahi)
 
 > [!WARNING]
 > **Galti:** pehle `prod *= nums[i]`, phir `left[i] = prod`  ->  **Sahi:** pehle assign, phir update
 > **Kyun:** khud ka element bhi product me aa jaata.
+> **Bachaav (copy pe):** [2,3,4]: left[] ka dabba bharo, pehle prod *= nums[i] karke daala to left[0] kya aaya? index 0 ke left me kya hai? dekh, assign pehle ya update.
 >
 > **Galti:** right pass se pehle `prod = 1` nahi kiya  ->  **Sahi:** `prod = 1` reset
 > **Kyun:** left-pass ka bacha product saath aata.
+> **Bachaav (copy pe):** [2,3,4] pe left pass ke baad prod kitna bacha? usi prod se right[] bharna shuru karo to right[2] kya aaya; aakhri dabbe ke daayi koi hai? dekh.
 
 **CODE**
 ```cpp
@@ -117,6 +126,7 @@ vector<int> productExceptSelf(vector<int> &nums) {
 > [!WARNING]
 > **Galti:** `maxi = INT_MIN`  ->  **Sahi:** `maxi = 0`
 > **Kyun:** shuru ki altitude 0 bhi ginti, sab -ve ho to jawab 0.
+> **Bachaav (copy pe):** gain = [-2,-3]: 0 se pahaad ki line kheencho, har point ki altitude likho. maxi = INT_MIN se chalao to kya aaya? line pe sabse ooncha point kaunsa tha? dekh.
 
 **CODE**
 ```cpp
@@ -142,17 +152,23 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 - **e.g.** `[1,2,3], k=3 -> 3`
 - **kyun:** [3]=3, [1,2]=3, [1,2,3]=6 -> teeno 3 se divide; [1],[2],[2,3]=5 nahi
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [2,-3,1], k = 3: neeche chalti-sum likho, sabse pehle ek khaali prefix bhi (kuch nahi liya). har sum ka 3 wala bacha likho.
+> - do prefix ka bacha same ho to unke beech wale tukde ka jod 3 se katega? same bacha wali jodiyan gino, dekh kitne tukde nikle.
+> - ye SUBARRAY-SUM-K wala hi map ka khel hai: map ki key me sum ki jagah kya rakha? aur akela A[i] kyun nahi, tukda lagaatar hai to do prefix ka farak kya deta? dekh.
+
 > [!IMPORTANT]
-> **CHAABI:** SUBARRAY-SUM-K ka code, bas key = `rem` (sum ki jagah): same remainder wale do prefix ka beech `% k == 0`.
->
 > PREFIX kyun, single A[i] nahi: subarray CONTIGUOUS range -> do prefix ka farak = wahi subarray
 
 > [!WARNING]
 > **Galti:** `mp[0] = 1` nahi daala  ->  **Sahi:** shuru me `mp[0] = 1`
 > **Kyun:** shuru se hi divisible wala tukda chhoot jaata.
+> **Bachaav (copy pe):** [3], k = 3 pe khaali prefix wala dabba mat likho: sum 3, bacha 0, map me 0 pehle se hai? count kitna aaya, aur [3] khud 3 se katta hai? dekh.
 >
 > **Galti:** `rem = sum % k`  ->  **Sahi:** `((sum % k) + k) % k`
 > **Kyun:** negative sum ka `%` negative aata, key galat.
+> **Bachaav (copy pe):** [2,-3] pe sum 2, -1. haath se -1 ka 3 wala bacha kya hai (kitna jodo ki 3 ka guna bane)? C++ -1 % 3 kya deta? dono key same bani, [-3] gina gaya? dekh.
 
 **CODE**
 ```cpp
@@ -180,6 +196,12 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 
 - **e.g.** `[4,2,2,6,4], k=6 -> 4`
 - **kyun:** [4,2]=6, [2,2,6]=6, [6]=6, [4,2,2,6,4]=6 (4^4 aur 2^2 kat gaye) = 4
+
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [2,4], k = 6: neeche chalti XOR likho, sabse pehle khaali prefix 0. map me kaun kitni baar, likhte chalo.
+> - 4 ^ 4 kya deta? to (shuru se j tak XOR) ^ (shuru se i tak XOR) me common hissa ka kya hua, bacha kaun? [4,2,2,6,4] me idx 3 tak aur idx 0 tak ka XOR le ke dekh.
+> - xorr 6 pe khade ho: peeche kaunsa xorr chahiye ki beech wala XOR k bane (a ^ b = c -> c ^ b = ?)? map me khud ko pehle likho ya pehle peeche dekho? [5], k = 0 pe dono kram chala ke dekh.
 
 > [!IMPORTANT]
 > **x ^ x = 0** (same number khud se XOR = gayab)
@@ -261,24 +283,32 @@ answer = 4
 ★ 7-Nov REDO_2 ki galti: lastWall = arr[i] likha (8, 4...)  ->  INDEX chahiye (0, 4...), ginti index se banti
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** K se bada = DEEWAR. Har i pe `lastWall` (aakhri deewar) aur `lastK` (aakhri K); `lastK > lastWall` to `count += lastK - lastWall`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - arr = [3,5,3], K = 3: khambe banao, K se bada = deewar. neeche index likho. har i pe aakhri deewar ka index aur aakhri K ka index likho.
+> - i pe khatam hone wale tukde kahan se shuru ho sakte: deewar ke baad aur K tak. ye ginti in do index se kaise banti? dekh.
+> - aur jab aakhri K aakhri deewar se PEHLE ho, tab koi tukda banta? to ginne se pehle kya poochhna? dekh.
 
 > [!WARNING]
 > **Galti:** "subarray" dekh ke SW, "max" dekh ke stack, "count" dekh ke PQ  ->  **Sahi:** simple scan: aakhri deewar + aakhri K ka index
 > **Kyun:** max ek FIXED K se compare hota, window chhoti-badi karne ka sawaal hi nahi.
+> **Bachaav (copy pe):** [3,5,3] pe compare kis se hota, ek fixed K se ya window ke andar ke max se? koi tukda deewar paar karta hai? window chhoti-badi karne ki zaroorat dikhi? dekh.
 >
 > **Galti:** `lastWall = arr[i]` (value)  ->  **Sahi:** `lastWall = i` (index)
 > **Kyun:** ginti index ke farak se banti.
+> **Bachaav (copy pe):** [3,5,3] pe lastWall me value 5 likho, lastK me index 2. 2 - 5 kya nikla? tukde ginne me value ka kya kaam? dekh.
 >
 > **Galti:** teesri `if (lastK > lastWall)` chhodi  ->  **Sahi:** `if (lastK > lastWall) count += lastK - lastWall`
 > **Kyun:** deewar K ke baad aayi to farak NEGATIVE jud jaata (i = 6 pe 3 - 5 = -2, `[5,3,5]` pe bhi).
+> **Bachaav (copy pe):** [3,5] pe i=1: lastK 0, lastWall 1. seedha lastK - lastWall jodo to count me kya gaya? deewar K ke baad aayi to koi tukda bana? dekh.
 >
 > **Galti:** `int count`  ->  **Sahi:** `long long count`
 > **Kyun:** count ~n²/2 tak, int overflow.
+> **Bachaav (copy pe):** paper pe nahi dikhega: n lakh ho to tukde lagbhag n x n / 2, wo count ke type me samaate hain? dekh.
 >
 > **Galti:** pehle count, phir `lastWall` / `lastK` update  ->  **Sahi:** har i pe pehle dono update, PHIR count
 > **Kyun:** abhi wala index deewar / K ho to usi i pe ginti badalni chahiye.
+> **Bachaav (copy pe):** [3] pe i=0: pehle count karo (lastK, lastWall abhi dono -1), phir update. [3] gina gaya? dekh.
 
 **CODE**
 ```cpp
@@ -309,17 +339,23 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 - **e.g.** `n=5, [[1,2,10],[2,3,20],[2,5,25]] -> [10,55,45,25,25]`
 - **kyun:** flight 2 = 10+20+25 = 55; flight 3 = 20+25 = 45; flight 4, 5 = sirf 25
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - n = 2, booking [1,2,5]: flight 1 2 ki line banao, line ke dono taraf aur dabbe. 5 log kis flight pe chadhe, kis flight ke baad utre? chadhne pe +, utarne pe - likho.
+> - phir chalti-sum chalao: har flight pe kitne log? utarne wala dabba line ke andar hai ya bahar, diff me kitne dabbe chahiye? dekh.
+> - kab: hazaaron range me har range pe jodna ho. seedha har flight me jodte to kitna kaam, aur do nishaan + ek chalti-sum me kitna? dekh.
+
 > [!IMPORTANT]
-> **CHAABI:** sirf DO nishaan: `diff[start] += count`, `diff[end + 1] -= count`. Phir ek baar chalti-sum (`cummSum += diff[i]`) = har flight ka jawab.
->
 > KAB: har RANGE pe kuch ADD karo, 20,000 range. seedha = O(range x length), chahiye O(n + ranges)
 
 > [!WARNING]
 > **Galti:** `vector<int> diff(n + 1)`  ->  **Sahi:** `diff(n + 2)`
 > **Kyun:** `end + 1` = n+1 tak jaata, `n + 1` size pe crash.
+> **Bachaav (copy pe):** n = 2, [1,2,5] pe diff(n + 1) ke dabbe 0 1 2 likho. utarne ka nishaan end + 1 pe = kaunsa index? wo dabba hai? dekh.
 >
 > **Galti:** `diff[end] -= count`  ->  **Sahi:** `diff[end + 1] -= count`
 > **Kyun:** range inclusive hai, `end` pe ghataya to aakhri flight chhoot gayi.
+> **Bachaav (copy pe):** [1,2,5] pe minus diff[end] = diff[2] pe lagao, chalti-sum chalao. flight 2 pe kitne log aaye, booking me flight 2 thi ya nahi? dekh.
 
 ### DRY-RUN
 

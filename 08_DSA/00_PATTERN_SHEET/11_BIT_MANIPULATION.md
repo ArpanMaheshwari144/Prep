@@ -30,6 +30,7 @@
 > [!WARNING]
 > **Galti:** `XORR = nums[0]` aur loop `i = 0` se  ->  **Sahi:** loop `i = 1` se
 > **Kyun:** `nums[0]` do baar XOR ho ke khud kat jaata.
+> **Bachaav (copy pe):** [1,2,2] pe XORR = nums[0] rakho aur loop i = 0 se chalao: 1 kitni baar XOR hua, aakhir me kya bacha? a ^ a kya deta? dekh.
 
 **CODE**
 ```cpp

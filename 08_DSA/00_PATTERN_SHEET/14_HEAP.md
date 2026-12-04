@@ -141,6 +141,7 @@ ans = 2 (ek hi bacha)
 > [!WARNING]
 > **Galti:** seedha `pq.top()`  ->  **Sahi:** `pq.empty() ? 0 : pq.top()` (empty PEHLE)
 > **Kyun:** sab khatam ho gaye to `top()` crash.
+> **Bachaav (copy pe):** stones = [2,2] chala: 2 aur 2 takraaye, farak 0, dono gaye. ab dabbe me kya hai? top() kya padhega? return se pehle kya poochhna padega?
 
 **CODE**
 ```cpp
@@ -188,8 +189,11 @@ daala : +3      +2      +1      +5      +6      +4      bache
 top = 5 = ans
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** MIN-heap (`greater<int>`), har push ke baad `pq.size() > k` to pop (sabse chhota evict). End me `pq.top()` = k-th largest.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [3,1,2], k = 2: ek dabba banao jo sirf k cheezein rakhe; bhar jaaye to upar wala bahar.
+> - dabbe me upar sabse bada rakho to kaun bahar jaata, sabse chhota rakho to kaun? kis tarah bache = 2 sabse bade?
+> - ant me upar kaun hai, aur 2nd largest kaun tha? dono milao, dekh.
 
 **CODE**
 ```cpp
@@ -230,15 +234,19 @@ daala : +10 [1,3]     +8 [-2,2]     bacha = ans
 ans = [[-2,2]]
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** kth-largest ka MIRROR: MAX-heap `pair<dist, point>`, `size > k` pe pop (sabse DOOR evict), bache k paas wale; `.second` = point.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - points = [[1,3],[-2,2]], k = 1: dono ki doori likho. dabbe me sirf k rakhne hain, bhara to bahar kisko jaana chahiye: paas wale ko ya door wale ko?
+> - to dabbe ke upar kaun rehna chahiye: sabse door ya sabse paas? KTH LARGEST wale dabbe se ulta nikla ya seedha? pair me doori aur point dono rakhe, ant me jawab ke liye pair ka kaunsa hissa nikaaloge? dekh.
 
 > [!WARNING]
 > **Galti:** `{point, dist}`  ->  **Sahi:** `{dist, point}` (dist PEHLE)
 > **Kyun:** pair `first` pe compare hota.
+> **Bachaav (copy pe):** points = [[0,3],[2,0]]: {[0,3],9} aur {[2,0],4} likho, pair ki PEHLI cheez se compare karo. upar kaun aaya, bahar kaun gaya, bacha paas wala ya door wala? pehli jagah kya hona chahiye tha?
 >
 > **Galti:** `sqrt(x*x + y*y)`  ->  **Sahi:** `x*x + y*y`
 > **Kyun:** sirf compare karna hai, kram wahi rehta; sqrt faltu (aur double).
+> **Bachaav (copy pe):** 9 aur 4 ka kram likho, phir unka sqrt 3 aur 2 ka kram. kram badla? sirf compare karna hai to sqrt ka kya kaam?
 
 **CODE**
 ```cpp
@@ -288,12 +296,15 @@ daala : +{1,3}     +{2,2}     +{3,1}     bache = ans
 ans = 2 1 (kram kuch bhi chalega)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** pehle map se freq, phir MIN-heap me `{freq, num}` size k (`size > k` pe pop). Bache k = jawab, `.second` nikaalo.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [1,1,1,2,2,3], k = 2: pehle map likho kaun kitni baar. dabbe me sirf k rakhne hain, bhara to bahar kise jaana chahiye: zyada baar wala ya kam baar wala?
+> - to dabba kis cheez pe chhota-upar rakhe? KTH LARGEST wala dabba yaad karo, yahan kya badla? ant me bache pair se number kaunse hisse me hai? dekh.
 
 > [!WARNING]
 > **Galti:** `{num, freq}`  ->  **Sahi:** `{freq, num}`
 > **Kyun:** freq pehle nahi to heap number pe sort hoga, freq pe nahi.
+> **Bachaav (copy pe):** nums = [5,5,7], k = 1: {5,2} aur {7,1} min-heap me daalo, pehli cheez se compare. upar kaun aaya, bahar kaun gaya? bacha hua 7 sabse zyada aane wala hai?
 
 **CODE**
 ```cpp
@@ -363,15 +374,19 @@ daala :
 ans = 1 1 2 3 4 4 5 6
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** saare heads MIN-heap me (`Compare: a->val > b->val`), har baar top nikaalo, `tail` se jodo, uska `next` push. `dummy->next` lautao.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - L1 = 1->4, L2 = 2->3: dono line banao. sabse chhota hamesha kisi line ke AAGE wale me hi hoga? to dabbe me har line ka kitna daalna kaafi?
+> - ek node nikla, tail se joda. ab us line ka kaun dabbe me aana chahiye? naya list jodne ke liye shuru me ek nakli node kyun, aur ant me kya lautao? dekh.
 
 > [!WARNING]
 > **Galti:** NULL push  ->  **Sahi:** heads pe `if (l)`, aur `curr->next` tabhi push jab non-null
 > **Kyun:** warna `top()->val` pe SEGFAULT.
+> **Bachaav (copy pe):** lists = [1->3], [], [2]: beech wali khaali list ka head kya hai? wo dabbe me gaya aur top pe aaya to top()->val kya padhega? 3 ke baad uska next kya hai, use daalna chahiye?
 >
 > **Galti:** `priority_queue<ListNode*>` bina comparator  ->  **Sahi:** `struct Compare` khud likho (`a->val > b->val`)
 > **Kyun:** ListNode* ko `val` se compare karna khud nahi aata.
+> **Bachaav (copy pe):** dabbe me 1 aur 2 wale node ke POINTER (address) hain. comparator na diya to compare kis pe hoga: address pe ya val pe? val me chhota upar chahiye to "b ko dekho" se a aur b me kaun sa `>` / `<`?
 
 **CODE**
 ```cpp
@@ -436,17 +451,22 @@ daala : +6      +5      +3      +2      +8      +10     +9       khatam
 ans = 2 3 5 6 8 9 10
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - arr = [6,5,3,2,8,10,9], k = 3: index aur sorted dono kataar likho. index 0 ka sahi number (2) arr me kis index pe baitha hai?
+> - matlab index 0 ka jawab arr ke pehle kitne khaano ke andar pakka mil jaata? dabba kitna bhare tab sabse chhota nikaalna safe? ant me dabbe me bache unka kya? dekh.
+
 > [!IMPORTANT]
-> **CHAABI:** MIN-heap = sliding buffer: buffer bhar gaya to top nikaal ke `ans` me. End me bache sab = sorted tail.
->
 > har element sahi jagah se max k door. index-0 ka MIN max index k tak -> "pehle k+1 me MIN kaun?"
 
 > [!WARNING]
 > **Galti:** buffer size `k`  ->  **Sahi:** `pq.size() > k + 1`
 > **Kyun:** `k + 1` tak sahi MIN buffer me aa chuka hota.
+> **Bachaav (copy pe):** arr = [3,2,1], k = 2: sorted likho, 1 ko index 2 se index 0 tak aana hai. dabbe me sirf 2 rakh ke nikaala to pehla kaun nikla? tab tak 1 dabbe me aaya tha? kitna bharna tha?
 >
 > **Galti:** size check pehle, push baad  ->  **Sahi:** pehle push, phir size check
 > **Kyun:** naya element bhi MIN ki daud me shaamil ho, tab nikaalo.
+> **Bachaav (copy pe):** arr = [2,1,3], k = 1: index 1 wala 1 hi index 0 ka jawab hai. jis pal 1 aaya, pehle nikaala phir 1 daala to kaun nikla? pehle 1 daala phir nikaala to kaun? index 0 pe kaun chahiye?
 
 **CODE**
 ```cpp
@@ -510,6 +530,11 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
        dono top = beech ke 2 border -> median inhi se.
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - add 5, 15, 1, 3: do dabbe banao: chhote numbers ki team aur bade numbers ki team. median ke liye chhoti team ka kaunsa number upar chahiye, badi team ka kaunsa? to kaun max-heap, kaun min-heap? naya num kis team me jaaye, kis top se compare karke?
+> - har add ke baad dono ki ginti likho. farak kitna chal sakta, extra kis team me rakhoge? size barabar ho to median kya, na ho to kya? dekh.
+
 > [!IMPORTANT]
 > **★ 2 balance-if KYUN (dono zaroori):** placement num ko DONO heap me daal sakti (chhota->maxH, bada->minH).
 >
@@ -537,12 +562,15 @@ add 5,15,1,3
 > [!WARNING]
 > **Galti:** bada num -> `maxHeap`  ->  **Sahi:** bada num -> BADI team -> `minHeap`
 > **Kyun:** heap ka NAAM top batata, number kaun rakhta wo NAHI. Naam bhool, team soch.
+> **Bachaav (copy pe):** maxHeap{5} ke baad 15 aaya. 15 chhoti team ka hai ya badi? badi team kis dabbe me rakhi thi? naam pe mat ja, team dekh.
 >
 > **Galti:** `maxHeap.top() >= num` akela  ->  **Sahi:** `maxHeap.empty() || maxHeap.top() >= num` (empty PEHLE)
 > **Kyun:** khaali pe `top()` crash.
+> **Bachaav (copy pe):** sabse pehla number 5 aaya, maxHeap khaali hai. top() kya dega? condition me sabse pehle kya poochhna padega?
 >
 > **Galti:** ek hi balance-`if`  ->  **Sahi:** dono balance-`if`, doosra `maxHeap.size() > minHeap.size() + 1`
 > **Kyun:** num kisi bhi heap me ja sakta, dono taraf farak ban sakta.
+> **Bachaav (copy pe):** add 5, 1: dono chhote, dono maxHeap me -> maxHeap{5,1}, minHeap{}. sirf `maxHeap.size() < minHeap.size()` wala if hai to wo chala? farak kitna reh gaya? doosra if kya poochhe?
 
 **CODE**
 ```cpp
@@ -614,6 +642,11 @@ daala : +{1,b}     +{3,a}     phir +{2,a}   akela {2,a}: 2 > 1 -> ""
 ans: "aab" -> "aba" · "aaab" -> ""
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - s = "aaabbb": dabbe me {count, char}, sabse zyada upar. ek round me upar ke DO alag nikaalo, likho, count ghatao. count kitna ho to wapas daalo?
+> - ek round me do hi kyun, ek kyun nahi (paas-paas same na aaye)? dabbe me ek hi bacha to us round ka kya? dekh.
+
 > [!IMPORTANT]
 > **PEHCHAN:** "rearrange so adjacent not same" / "sabse-zyada wala spread karo"
 > -> MAX-HEAP {count,char}. (top-k-frequent ka cousin: wahan k nikaale,
@@ -643,9 +676,11 @@ heap (3,b)(3,a)
 > [!WARNING]
 > **Galti:** `while (!maxHeap.empty())`  ->  **Sahi:** `while (maxHeap.size() > 1)`
 > **Kyun:** ek hi bacha ho to wahi nikaal ke wapas daala, `"aa"` ban jaata.
+> **Bachaav (copy pe):** s = "aab": "ab" ke baad dabbe me sirf {1,a}. loop chalta raha to do pop karega, doosra kahan se aayega? "aa" dikha to loop kab rukna tha?
 >
 > **Galti:** aakhri bacha seedha jod diya  ->  **Sahi:** `maxHeap.top().first > 1` to `""`
 > **Kyun:** count > 1 = do same paas aayenge.
+> **Bachaav (copy pe):** s = "aaab": "ab" ke baad akela {2,a}. dono a jod diye to string kya bani? do a paas aaye? count kitna ho tabhi jodna safe?
 
 **CODE**
 ```cpp
@@ -733,6 +768,11 @@ hata hua = vis true tha, pop karke chhoda
 ans = 1 + 2 + 3 = 6
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - responseTimes = [4,2,9,1,7,3], index 0..5 likho: sabse chhota uthao, use aur uske DONO padosi kaat do. phir bache hue me sabse chhota. barabar ho to kaun pehle, pair me index kahan rakha?
+> - kata hua number heap se beech me se nikaal sakte ho? to jab wo upar aayega tab kya karoge? ant me uthaye hue ka jod, dekh.
+
 > [!IMPORTANT]
 > **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
 > yahan niyam tay (hamesha min) + ORIGINAL padosi -> koi choice nahi -> heap se simulate
@@ -743,9 +783,11 @@ ans = 1 + 2 + 3 = 6
 > [!WARNING]
 > **Galti:** pop pe `vis` check nahi  ->  **Sahi:** `if (vis[index] == false)` tabhi lo (LAZY delete)
 > **Kyun:** hata hua index heap me pada rehta, heap se beech ka nikaal nahi sakte.
+> **Bachaav (copy pe):** responseTimes = [1,3,2]: 1 uthaya, idx 1 (3) kaat diya. par heap me {3,1} abhi bhi pada. wo pop hua aur check nahi kiya to jod me kya juda? judna tha?
 >
 > **Galti:** padosi bina bounds mark  ->  **Sahi:** `index - 1 >= 0` / `index + 1 < n` check
 > **Kyun:** kinare pe bahar ka index.
+> **Bachaav (copy pe):** [1,3,2] me 1 idx 0 pe hai. uska left padosi kaunsa index, array me hai? 2 idx 2 pe, uska right kaunsa index? vis me wahan likha to kya hoga?
 
 **CODE**
 ```cpp

@@ -87,24 +87,31 @@ DRY-RUN [2,1,2,4,3]:
 
 **FAMILY:** monotonic-stack ka BASE. Next-Smaller / Prev-Smaller = isi ka DELTA (neeche).
 
-> [!IMPORTANT]
-> **CHAABI:** INDEX ka stack. Jo top curr se CHHOTA (`nums[st.top()] < nums[i]`) uska jawab = `nums[i]` -> pop.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [1,3,3]: teen khambe aur ek khaali dabba (stack). baaye se daaye chalo, har naya khamba dabbe ke upar walon ko dekhe.
+> - naya upar wale se bada ho to upar wale ka jawab mil gaya, ans me kahan likhoge? dabbe me value rakhoge to ans me kis jagah likhna, pata chalega? dekh.
 
 > [!WARNING]
 > **Galti:** `nums[st.top()] <= nums[i]`  ->  **Sahi:** `<` strict
 > **Kyun:** barabar bada nahi hota, `<=` pe `[2,2]` me `ans[0]=2` aata, sahi -1.
+> **Bachaav (copy pe):** [2,2] pe <= se chalao: ans[0] kya aaya? 2 ke daaye 2 se bada koi hai? dekh.
 >
 > **Galti:** seedha `st.top()`  ->  **Sahi:** `!st.empty() &&` pehle
 > **Kyun:** khaali stack pe `top()` crash.
+> **Bachaav (copy pe):** [1,3] pe i=0: dabba khaali hai aur shart nums[st.top()] padhti hai. khaali dabbe ka top kya hai? while me sabse pehle kya poochhna tha? dekh.
 >
 > **Galti:** pop ke baad `st.top()` padha  ->  **Sahi:** pehle `topp = st.top()`, phir pop
 > **Kyun:** pop ke baad `top()` badal jaata.
+> **Bachaav (copy pe):** [2,1,3] pe i=2: dabba [0,1]. pehle pop karo, phir st.top() padh ke ans me likho. kis index ka jawab bhara, 1 ka jawab kahan gaya? dekh.
 >
 > **Galti:** loop `n-1` se `0`  ->  **Sahi:** NEXT = loop `0` se `n-1`
 > **Kyun:** daaye wala aage aata hai; ulta chalaya to PREV ban jaata.
+> **Bachaav (copy pe):** [3,1] pe loop n-1 se 0 chalao: ans[1] kya aaya? 1 ke daaye to koi hai hi nahi, ye jawab kis taraf se aaya? dekh.
 >
 > **Galti:** `push(i)` while se pehle  ->  **Sahi:** `while` ke BAAD `push(i)`
 > **Kyun:** pehle push kiya to top khud curr ban jaata, while chalta hi nahi.
+> **Bachaav (copy pe):** [1,3] pe i=1 pe pehle push(1), phir while. ab top kaun hai, shart nums[top] < nums[i] chali? ans[0] mila? dekh.
 
 **CODE**
 ```cpp
@@ -153,9 +160,11 @@ bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
 > [!WARNING]
 > **Galti:** `nums[st.top()] >= nums[i]`  ->  **Sahi:** `>` strict
 > **Kyun:** barabar chhota nahi hota, `[2,2,2]` pe saare -1 chahiye.
+> **Bachaav (copy pe):** [2,2,2] pe >= se chalao: ans kya aaya? kisi 2 ke daaye usse chhota hai? dekh.
 >
 > **Galti:** loop `n-1` se `0`  ->  **Sahi:** NEXT = loop `0` se `n-1`
 > **Kyun:** ulta chalaya to ye PREV smaller ban jaata.
+> **Bachaav (copy pe):** [3,1] pe loop n-1 se 0 chalao: ans kya aaya? 3 ke daaye 1 baitha hai, 3 ko mila? dekh.
 
 **CODE**
 ```cpp
@@ -204,6 +213,7 @@ bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
 > [!WARNING]
 > **Galti:** loop `0` se `n-1`  ->  **Sahi:** PREV = loop `n-1` se `0`
 > **Kyun:** `0` se chalaya to ye NEXT smaller ban jaata aur dry run bhi ulta ghoomta.
+> **Bachaav (copy pe):** [1,3] pe loop 0 se chalao: ans kya aaya? 3 ke peeche 1 chhota baitha hai, mila? ye jawab kis sawaal ka bana? dekh.
 
 **CODE**
 ```cpp
@@ -276,9 +286,11 @@ ans = [-1, -1, 5, -1, 10]
 > [!WARNING]
 > **Galti:** disha ulti (NEXT `n-1 -> 0` ya PREV `0 -> n-1`)  ->  **Sahi:** NEXT `0 -> n-1`, PREV `n-1 -> 0`
 > **Kyun:** ulti disha pe NEXT ki jagah PREV ban jaata, dry run bhi ulta ghoomta.
+> **Bachaav (copy pe):** [3,1] pe prevGreater ko 0 se chalao: 1 aaya, 1 > 3 nahi -> kuch nahi. ans kya bana? 1 ke peeche 3 bada baitha tha, mila? dekh.
 >
 > **Galti:** `<=` / `>=`  ->  **Sahi:** strict `<` / `>`
 > **Kyun:** barabar na chhota na bada, `[2,2,2] -> [-1,-1,-1]` dono me.
+> **Bachaav (copy pe):** [2,2,2] pe <= / >= se dono chalao. barabar wala chhota hai ya bada? jawab me 2 aaya to sahi? dekh.
 
 **CODE**
 ```cpp
@@ -358,6 +370,12 @@ daala :  +5:3     +4:2     +3:6     +2:5      +1:1     +0:2
 bache (1, 0) -> -1  ·  PS = [-1, -1, 1, 2, 1, 4]
 max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 ```
+
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - heights = [2,4]: do bar banao, array ke bahar dono taraf ek-ek nakli deewar. har bar pe khade ho: isi unchai pe kitna baaye-daaye phail sakte, kahan ruke?
+> - rukne wala bar ya deewar khud rectangle me hai? NS aur PS ke index se beech ke bar kaise gino? daayi deewar ka index kya hoga? dekh.
+> - har bar ka rectangle kitna bada, kin do cheezon se? aur poore histogram ka jawab sab bar me se kaunsa? [2,1,5,6,2,3] pe NS / PS / width / area ki chaar line bana ke dekh.
 
 > [!IMPORTANT]
 > width = NS-PS-1 KYUN: stopper khud andar NAHI -> bars PS+1 se NS-1 tak -> idx 2 (5): PS = 1, NS = 4 -> bars 2 se 3 tak
@@ -470,27 +488,35 @@ PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
 > [!WARNING]
 > **Galti:** stack me VALUE store  ->  **Sahi:** INDEX store
 > **Kyun:** width index se banti hai.
+> **Bachaav (copy pe):** [2,4] pe dabbe me value daalo: NS / PS me 2, 4 jaise number aaye. width ke liye beech ke bar ginne hain, value se ginti banti? dekh.
 >
 > **Galti:** nS ka default `-1`  ->  **Sahi:** nS default `n` (array ka size), PS ka `-1`
 > **Kyun:** right ki deewar aakhri bar ke BAAD hai; `-1` pe `[2,4]` me width minus aati.
+> **Bachaav (copy pe):** [2,4] pe NS dono -1 rakho: bar0 ki width -1 - (-1) - 1 = ? daayi deewar picture me kahan khinchi thi, -1 pe? dekh.
 >
 > **Galti:** `heights[st.top()] >= heights[i]`  ->  **Sahi:** `>` strict
 > **Kyun:** `>=` pe barabar wala bhi stopper, `[3,3,3,3]` pe har width 1 -> 3, sahi 12.
+> **Bachaav (copy pe):** [3,3,3,3] pe >= se NS / PS nikaalo. pehle 3 ka rectangle barabar wale bar pe ruk gaya? picture me sabse bada rectangle kitna dikhta? dekh.
 >
 > **Galti:** width `ns - ps - 1 - 1`  ->  **Sahi:** `ns - ps - 1`
 > **Kyun:** bars `ps+1` se `ns-1` tak, `-1` sirf EK baar (`4-2-1=1` sahi, `4-2-1-1=0` galat).
+> **Bachaav (copy pe):** [2,1,5,6,2,3] me bar 3 (6): PS = 2, NS = 4. beech me kaun-kaun bar hai, haath se gino; ns - ps - 1 - 1 kitna deta? dekh.
 >
 > **Galti:** PS ka loop `0 -> n-1`  ->  **Sahi:** NS `0 -> n-1`, PS `n-1 -> 0` (next / prev, smaller / greater chaaron me yahi; sirf while ka sign badalta)
 > **Kyun:** ulti disha pe dry run bhi ulta ghoomta aur PREV ki jagah NEXT ban jaata.
+> **Bachaav (copy pe):** [2,1] pe PS ko 0 se chalao (shart heights[top] > heights[i]). ans[0] kya aaya? 2 ke peeche koi hai bhi? dekh.
 >
 > **Galti:** shart ulti `heights[i] > heights[top]`  ->  **Sahi:** `heights[top] > heights[i]` (NS, PS dono me)
 > **Kyun:** ulta sign = next GREATER; PS ko 0 se isi shart pe chalaya to `[2,1,5,...]` me 5 ne 1 aur 0 dono kaat diye (`ans[0] = ans[1] = 2`, sahi -1).
+> **Bachaav (copy pe):** [2,1,5] pe PS ko 0 se, shart heights[i] > heights[top] chalao. i=2 pe kaun-kaun kata, ans[0], ans[1] kya bane? 2 aur 1 ke peeche chhota koi hai? dekh.
 >
 > **Galti:** "2 ka jawab abhi kahan se laaun, stack to khaali hai?"  ->  **Sahi:** stack khaali to bas push, default pehle se bhara (NS = n, PS = -1)
 > **Kyun:** stack = jawab ka INTEZAAR karne walon ki line; CHHOTA aaya tab unka jawab milta -> pop karke ans bharo.
+> **Bachaav (copy pe):** [2,1] pe NS ka pehla kadam: 2 aaya, dabba khaali. abhi 2 ka jawab pata hai, ya wo intezaar karega? ans pehle se kis default se bhara tha? dekh.
 >
 > **Galti:** "pop karke bharo" aur "pehle bekaar nikaalo, phir top hi jawab" dono tareeke mila diye  ->  **Sahi:** ek hi tareeka (yahan pop karke bharo)
 > **Kyun:** doosra tareeka ULTI disha chalta, mila ke disha galat ho jaati.
+> **Bachaav (copy pe):** [2,1,5] pe NS ek hi tareeke se chalao (pop karke bharo): jawab kab bharta, naya aate waqt ya pop karte waqt? disha kaunsi rakhi? doosra tareeka beech me ghusa to disha kya hoti? dekh.
 
 **CODE**
 ```cpp
@@ -558,24 +584,32 @@ int largestRectangleArea(vector<int> &heights) {
 [ ] wala seedha dabba = 6. Saare 1 jude hue hain (13), par wo dabba nahi, tedha tukda hai -> nahi ginte
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** Har row = histogram: `matrix[i][j] == 1` to `heights[j] += 1`, warna `heights[j] = 0`; har row ke BAAD `largestRectangleArea(heights)` call, sabka max.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - matrix = [[1,1],[0,1],[1,1]]: grid banao. har row ke neeche har col ke liye likho: is row tak upar se lagaatar kitne 1 (khamba).
+> - har row ki line ko histogram samjho, sabse bada rectangle nikaalo. 0 aaya to khambe ka kya hua? dekh.
+> - har row ke rectangle me se jawab kaunsa? histogram kab chalana, row poori likhne ke baad ya beech me? dekh.
 
 > [!WARNING]
 > **Galti:** grid + 1 / 0 dekh ke DFS  ->  **Sahi:** har row = histogram (har column me lagaatar kitne 1), stack wala `largestRectangleArea`
 > **Kyun:** DFS jude hue SAARE 1 gin leta, shape kaisi bhi ho (upar e.g. me 13, jawab 6); RECTANGLE = seedhi deewar. DFS tab jab "jude hue 1, shape kuch bhi" (islands).
+> **Bachaav (copy pe):** block wale e.g. me jude hue saare 1 gino, aur sabse bada seedha dabba bhi gino. dono same aaye? rectangle kaunsa hai? dekh.
 >
 > **Galti:** LeetCode pe `int` matrix aur `== 1`  ->  **Sahi:** `vector<vector<char>>` aur `matrix[i][j] == '1'`
 > **Kyun:** LeetCode pe matrix char ki aati (neeche code teri file jaisa int + `== 1`).
+> **Bachaav (copy pe):** paper pe nahi dikhega: LeetCode ka signature dekh, matrix ke cell kis type ke aate, aur unhe kis se compare karoge?
 >
 > **Galti:** 0 aane pe `heights[j]` reset nahi  ->  **Sahi:** `heights[j] = 0`
 > **Kyun:** column toot gaya, upar wale 1 ab rectangle me nahi jud sakte.
+> **Bachaav (copy pe):** [[1,1],[0,1],[1,1]] pe 0 pe khamba mat todo: aakhri row ki line kya bani, us pe rectangle kitna? col 0 me beech ka 0 picture me dikha? dekh.
 >
 > **Galti:** `largestRectangleArea` j-loop ke andar  ->  **Sahi:** j-loop ke BAHAR, har row ke baad
 > **Kyun:** andar call kiya to adhoori row ki heights pe chalta.
+> **Bachaav (copy pe):** row 0 likhte hue har col ke baad hi histogram chalao: pehle col ke baad line kaisi thi, poori? adhoori line pe rectangle ka kya matlab? dekh.
 >
 > **Galti:** `heights(row, 0)`  ->  **Sahi:** `heights(col, 0)`
 > **Kyun:** har COLUMN ki running height chahiye.
+> **Bachaav (copy pe):** [[1,1,1]] (1 row, 3 col) pe heights(row, 0) se dabbe banao: kitne dabbe bane, aur khambe kitne chahiye? dekh.
 
 **CODE**
 ```cpp
@@ -628,15 +662,19 @@ daala : +4:69     +5:72      +6:76     +7:73
 bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** NEXT GREATER ka code, ans me VALUE nahi DISTANCE: `ans[tp] = i - tp`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - temps = [70,70,71]: din 0 1 2 ke khambe, khaali dabba. garam din aaya to dabbe wale din ka jawab mila.
+> - 71 din 2 pe aaya: din 0 ko kitne din baad garam mila? ye din ke number aur dabbe wale din ke number se kaise nikla? dekh.
 
 > [!WARNING]
 > **Galti:** `ans(n, -1)`  ->  **Sahi:** `ans(n, 0)`
 > **Kyun:** garam din na mile to 0 maanga hai.
+> **Bachaav (copy pe):** [70,71,70] pe ans(n, -1) se chalao: aakhri din ka kya aaya? sawaal me "garam din na aaye to" kya maanga? dekh.
 >
 > **Galti:** `temps[st.top()] <= temps[i]`  ->  **Sahi:** `<` strict
 > **Kyun:** barabar taapmaan garam nahi.
+> **Bachaav (copy pe):** [70,70] pe <= se chalao: ans[0] kya aaya? barabar din garam hai? dekh.
 
 **CODE**
 ```cpp
@@ -703,15 +741,19 @@ ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
 > [!WARNING]
 > **Galti:** `st.push(i)`  ->  **Sahi:** `st.push(i % n)`
 > **Kyun:** `i >= n` pe index bahar.
+> **Bachaav (copy pe):** [1,2,1] pe dabbe me i hi daalo (3, 4, 5 bhi). i=4 pe top 3 aaya to nums[3] kahan hai? dekh.
 >
 > **Galti:** `ans` size `2n`  ->  **Sahi:** size `n`
 > **Kyun:** jawab sirf `n` asli index ka chahiye.
+> **Bachaav (copy pe):** [1,2,1] ke jawab kitne number ke chahiye? ans 6 dabbe ka banao, aakhri 3 dabbe kis number ke hain? dekh.
 >
 > **Galti:** `ans[i] = ...`  ->  **Sahi:** `ans[tp] = nums[i % n]`
 > **Kyun:** jawab TOP wale ka mila hai, curr ka nahi.
+> **Bachaav (copy pe):** [1,2,1] pe i=1 pe 2 aaya, top 0 pop hua. jawab kiska mila, 0 ka ya 1 ka? ans[i] me likha to kiske dabbe me gaya? dekh.
 >
 > **Galti:** loop `n` tak  ->  **Sahi:** loop `2 * n` tak
 > **Kyun:** `[1,2,1]` me aakhri 1 ka jawab doosre chakkar me milta.
+> **Bachaav (copy pe):** [1,2,1] pe loop n = 3 tak hi chalao: aakhri 1 ka kya aaya? gola ghoom ke uske aage 2 hai ya nahi? dekh.
 
 **CODE**
 ```cpp
@@ -776,12 +818,15 @@ lautaya = [1, 1, 1, 2, 1, 4, 6]
 > [!WARNING]
 > **Galti:** `st.top().first < price`  ->  **Sahi:** `<=`
 > **Kyun:** barabar daam wala din bhi span me.
+> **Bachaav (copy pe):** next: 5, 5 pe < se chalao: doosre 5 ka span kya aaya? sawaal "kam ya barabar" bolta, pichhla 5 gina? dekh.
 >
 > **Galti:** `span = 0`  ->  **Sahi:** `span = 1`
 > **Kyun:** aaj ka din khud bhi span me.
+> **Bachaav (copy pe):** sirf next(100) pe span = 0 se chalao: kya lautaya? aaj ka din khud span me aata? dekh.
 >
 > **Galti:** pop pe `span += st.top().second` bhool gaya  ->  **Sahi:** pop se pehle `span += st.top().second`
 > **Kyun:** wo din apne peeche ke din pehle hi nigal chuka hai.
+> **Bachaav (copy pe):** next: 5, 5, 6 pe pop karte waqt span me kuch mat jodo: 6 ka span kya aaya? picture me 6 ke peeche kitne din chhote? dekh.
 
 **CODE**
 ```cpp
@@ -844,9 +889,11 @@ aaya :   (       [        )
 > [!WARNING]
 > **Galti:** closing pe seedha `st.top()`  ->  **Sahi:** pehle `if (st.empty()) return false`
 > **Kyun:** closing aaya aur koi khula nahi = invalid, aur khaali pe `top()` crash.
+> **Bachaav (copy pe):** s = ")" pe seedha st.top() padho: dabbe me kya hai? pehle kya poochhna tha? dekh.
 >
 > **Galti:** end me `return true`  ->  **Sahi:** `return st.empty()`
 > **Kyun:** khula bracket bacha to false chahiye (`"" -> true` bhi isi se).
+> **Bachaav (copy pe):** s = "(" pe end tak chalo aur true lautao: dabbe me kya bacha, "(" band hua? dekh.
 
 **CODE**
 ```cpp
@@ -906,9 +953,11 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > [!WARNING]
 > **Galti:** `push` me seedha `min(st.top().second, val)`  ->  **Sahi:** `st.empty() ? val : min(st.top().second, val)`
 > **Kyun:** pehle push pe `top()` hota hi nahi.
+> **Bachaav (copy pe):** khaali stack pe push(5): min(st.top().second, 5) likho. st.top() hai bhi? dekh.
 >
 > **Galti:** ek single `min` variable  ->  **Sahi:** pair `{val, yahan tak ka MIN}`
 > **Kyun:** pop pe purana min WAPAS chahiye (`push 5,3,7 -> pop 7 -> 3 -> pop 3 -> 5`).
+> **Bachaav (copy pe):** push 5, 3, 7 ek single min variable se: min 3. ab pop 7, pop 3: variable me kya hai, aur dabbe me bacha kya? dekh.
 
 **CODE**
 ```cpp
@@ -946,9 +995,11 @@ public:
 > [!WARNING]
 > **Galti:** `)` pe hamesha `close_needed--`  ->  **Sahi:** `close_needed > 0` ho tabhi `--`, warna `open_needed++`
 > **Kyun:** koi open pending nahi to wo `)` extra hai; seedha `--` minus me le jaata.
+> **Bachaav (copy pe):** "))(" pe har ")" pe close_needed-- karo: close_needed kitna gaya? minus brackets jodna matlab? wo ")" kiske saath juda? dekh.
 >
 > **Galti:** answer akela ek counter  ->  **Sahi:** `open_needed + close_needed`
 > **Kyun:** dono taraf ke bache bracket insert karne padenge.
+> **Bachaav (copy pe):** "))(" pe sirf open_needed lautao: picture me "(" bhi akela bacha tha, gina? dekh.
 
 **CODE**
 ```cpp
@@ -988,9 +1039,11 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 > [!WARNING]
 > **Galti:** `output` me kuch bacha ho tab bhi `input` palta  ->  **Sahi:** sirf `output.empty()` pe palto (pop aur peek dono me)
 > **Kyun:** naye element purane ke upar aa jaate, kram toot jaata.
+> **Bachaav (copy pe):** push 1, 2; pop; push 3; pop: input / output do dabbe. doosre pop pe output me 2 hote hue bhi input palat do: output me upar kaun aaya, 2 nikla ya 3? dekh.
 >
 > **Galti:** `pop` me pehle `output.pop()`, phir top  ->  **Sahi:** `x = output.top()` bachao, phir pop, phir `return x`
 > **Kyun:** pop ke baad wo element gaya, top ab agla hai.
+> **Bachaav (copy pe):** push 1, 2 ke baad pehle pop me pehle output.pop(), phir output.top() lautao: kya lautaya, 1 ya 2? dekh.
 
 **CODE**
 ```cpp
@@ -1074,6 +1127,11 @@ daala :   +4     +13      +5      +2       +6
 ans = 6  (pehle nikla = b)
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - tokens = ["4","2","-"]: dabba banao, number aaya to dabba me. operator aaya to do nikaalo.
+> - pehle kaun nikla, aur "4 2 -" ka matlab 4 - 2: a kaun, b kaun, solve(a, b) me kaun kahan? dekh.
+
 **CODE**
 ```cpp
 int solve(int a, int b, string token) {
@@ -1140,12 +1198,15 @@ daala :   +1      nahi     +7     nahi    +12
 st.size() = 3 fleet
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** har gaadi ka waqt = `(target - position) / speed`, aur gaadiyan position ke hisaab se BADE se CHHOTE (manzil ke paas wali pehle). Peeche wali ka waqt aage wale fleet se zyada = naya fleet, warna usi me mil gayi.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - target = 10, position = [7,4], speed = [2,5]: sadak kheencho, manzil 10. har gaadi akeli chale to kitne ghante, likho.
+> - manzil ke paas wali pehle dekho. peeche wali ka waqt aage wale fleet se kam ya barabar ho to raste me kya hua? kab naya fleet? dekh.
 
 > [!WARNING]
 > **Galti:** `stack<int>`  ->  **Sahi:** `stack<double>`
 > **Kyun:** waqt double hai; int me 1.5 -> 1 ban jaata, phir 1.2 > 1 = galat naya fleet (`[7,4],[2,5]`).
+> **Bachaav (copy pe):** stack<int> me waqt rakho: 7 wali ka 1.5 dabbe me kya baitha? 4 wali ka 1.2 us se compare karo, naya fleet bana? picture me pakdi thi? dekh.
 
 **CODE**
 ```cpp

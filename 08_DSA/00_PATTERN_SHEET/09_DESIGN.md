@@ -49,15 +49,20 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 (redo ke liye poora code: file 08_DSA/09_DESIGN/01_hashmap.cpp)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** ARRAY of buckets, har slot ek CHAIN. `index = hash<string>{}(key) % cap`. put: chain me key MILI -> update, na mili -> END pe jodo + `count++`. remove: `prev == NULL` -> `buckets[index] = curr->next`, warna `prev->next = curr->next`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - buckets ka khamba banao, maan lo "a" aur "b" ek hi index pe. put a, put b: chain kheencho. remove("a") aur remove("b") dono alag chala ke dekho.
+> - hash bahut bada number deta, dabbe sirf cap: index kaise laoge? put me key chain me mil gayi to kya, na mili to kahan jodo aur count? dekh.
+> - head hatane pe kaun badalta, beech wala hatane pe kaun? prev kahan se shuru hota, aur head ke waqt prev kya hai? dekh.
 
 > [!WARNING]
 > **Galti:** put me key MILI, value update ki par return nahi  ->  **Sahi:** update + TURANT `return`
 > **Kyun:** loop aage chalta, chain ke end pe DUPLICATE node lag jaata aur size galat (test pass ho ke bhi code galat).
+> **Bachaav (copy pe):** chain [a,1] -> [b,2] pe put("a",5): value badal ke ruko mat, loop chalne do: curr b pe gaya, b->next NULL -> kya juda? chain me kitne "a", count kitna? dekh.
 >
 > **Galti:** remove me advance `prev = prev->next`  ->  **Sahi:** `prev = curr; curr = curr->next`
 > **Kyun:** shuru me prev NULL hai, `NULL->next` crash.
+> **Bachaav (copy pe):** remove("b") me prev = NULL se shuru, a pe key nahi mili, prev = prev->next likho: NULL ka next kya hai? ungli kahan honi thi? dekh.
 
 **CODE**
 ```cpp
@@ -159,6 +164,7 @@ public:
 > [!WARNING]
 > **Galti:** remove me advance `prev = prev->next`  ->  **Sahi:** `prev = curr; curr = curr->next`
 > **Kyun:** prev NULL se non-head remove pe `NULL->next` crash.
+> **Bachaav (copy pe):** "x", "y" ek index pe, chain [x] -> [y]. remove("y") pe prev = NULL, curr = x nahi mila; prev = prev->next likho. NULL ka next? prev ki ungli kahan honi chahiye thi? dekh.
 
 **CODE**
 ```cpp
@@ -261,24 +267,32 @@ VISUAL:                     Node = | key | val | prev | next |
     (dummy)  MRU   LRU   (dummy)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** hashmap = KAHAN (`key -> Node*`), DLL dummy `head`/`tail` = ORDER (head-side MRU, tail-side LRU). get aur put dono me `removeNode` + `addFront`. Full pe `tail->prev` hatao + map se USI node ki key se (`mp.erase(toBeRemoved->key)`).
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - cap = 2: [HEAD] <-> [TAIL] kheencho, map ka dabba alag (key -> node). put(1,100) put(2,200): naya HEAD ke paas. jo bhi get / put ho, wo HEAD ke paas aata.
+> - put(3,300) pe bhara hai: kaunsa node jaaye? link aur map dono se kya hatega, aur ye check naya daalne se pehle ya baad? dekh.
+> - map kis kaam ka (node KAHAN hai) aur list kis kaam ki (kaun purana)? get aur put dono me node ke saath kaunse do kaam? dekh.
 
 > [!WARNING]
 > **Galti:** key check ke liye `mp[key]`  ->  **Sahi:** `mp.count(key)` / `mp.find(key)`
 > **Kyun:** `mp[key]` missing key pe chup-chaap nayi entry daal deta.
+> **Bachaav (copy pe):** get(5) pe mp[5] se check karo, phir mp.size() dekho: badha? cache me 5 kabhi daala tha? dekh.
 >
 > **Galti:** DLL rewire me seedha overwrite  ->  **Sahi:** overwrite se PEHLE `nxt` temp me pakdo
 > **Kyun:** link badalte hi aage wala node haath se chala jaata.
+> **Bachaav (copy pe):** HEAD <-> 1 <-> TAIL pe addFront(2): pehle head->next = 2 likh do. ab 1 tak kaise pahunchoge? dekh.
 >
 > **Galti:** constructor me member ka type dobara likha (`int cap = capacity;`)  ->  **Sahi:** sirf `cap = capacity;`
 > **Kyun:** type likha to naya local ban jaata (shadowing), member khaali reh jaata.
+> **Bachaav (copy pe):** paper pe nahi dikhega: constructor me "int cap = capacity;" likha to cap naam ke kitne dabbe bane, class wale me kya gaya? dekh.
 >
 > **Galti:** put me key pehle se ho to sirf `addFront`  ->  **Sahi:** pehle `removeNode`, phir `addFront`
 > **Kyun:** node purani jagah pe bhi juda rehta, `tail->prev` use hi dekhta, abhi update hua wahi evict (cap=2: put1, put2, put(1,10), put3 -> get(1) = -1, sahi 10).
+> **Bachaav (copy pe):** put(1,100) put(2,200) put(1,10) pe sirf addFront karo: 1 purani jagah se kata? links kheench ke dekho, phir put(3,300) pe TAIL ke paas kaun hai, kaun gaya? dekh.
 >
 > **Galti:** `mp.erase(lru->val)`  ->  **Sahi:** `mp.erase(toBeRemoved->key)`
 > **Kyun:** map me val naam ki key hi nahi, kuch nahi hatta; gaya hua key wapas milta, size badhta rehta. Test me key != val rakho (1,100), warna ye chhup jaata.
+> **Bachaav (copy pe):** put(1,100) put(2,200) put(3,300): 1 nikla. mp.erase(lru->val) = mp.erase(100): map se kya hata? phir get(1) kya deta? dekh.
 
 **CODE**
 ```cpp
