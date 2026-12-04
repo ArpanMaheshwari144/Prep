@@ -47,8 +47,10 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 - **e.g.** `1->2->3->4->5->6 -> 4`
 - **kyun:** 6 node me beech ke do 3 aur 4 -> doosra = 4 (odd 1->2->3->4->5 hota to 3)
 
-> [!IMPORTANT]
-> **CHAABI:** dono `head` se, `slow` 1 kadam, `fast` 2 kadam. `fast` end pe pahuncha to `slow` MIDDLE pe (even me doosra middle).
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - 1->2->3->4->5 aur 1->2->3->4: dono ke dabbe + NULL banao, ek ungli 1 kadam, doosri 2 kadam, dono head se
+> - tez wali jab aage na badh sake tab ruko: dheemi kahan khadi? 4 wali list me beech ke do me se kaun mila, sawaal kaunsa maangta? dekh
 
 > [!WARNING]
 > **Galti:** while me sirf ek check (ya `fast->next` pehle)  ->  **Sahi:** `fast != NULL && fast->next != NULL`, isi kram me
@@ -86,8 +88,10 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 aage chalte raho, NULL kabhi nahi aata -> cycle hai -> true
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** MIDDLE wala hi slow/fast. Cycle ho to fast ghoom ke slow ko pakadta -> `slow == fast` = true; fast NULL tak pahuncha = cycle nahi.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - 1->2->3, aur 3 ka teer wapas 2 pe: dabbe + gol teer banao, middle wala hi khel: ek ungli 1 kadam, ek 2 kadam
+> - middle me tez ungli NULL pe rukti thi; yahan kabhi NULL aata hai? to dono ungliyon ke saath kya hota, kitne kadam me kuch khaas dikhta? dekh
 
 > [!WARNING]
 > **Galti:** `slow == fast` check move se PEHLE  ->  **Sahi:** move ke BAAD check
@@ -313,8 +317,11 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 - **e.g.** `1->2->6->3->4->5->6, val=6 -> 1->2->3->4->5`
 - **kyun:** dono 6 wale node (beech wala aur aakhri) nikal gaye, baaki kram waisa hi
 
-> [!IMPORTANT]
-> **CHAABI:** prev/curr: match + `prev == NULL` -> head aage · match + prev hai -> `prev->next = curr->next` · no-match -> `prev = curr`. `curr` har case me aage.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [6,1,6], val=6: teen dabbe, dono 6 laal, do ungli prev (shuru me kahan?) aur curr
+> - pehla 6 head hai, uske peeche koi dabba nahi: use kaise hataoge? aakhri 6 hatane me kiska teer badla?
+> - prev kab aage khiske, har dabbe pe ya sirf kabhi? dekh
 
 > [!WARNING]
 > **Galti:** har case me `prev = curr`  ->  **Sahi:** `prev = curr` SIRF no-match pe
@@ -354,8 +361,11 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 - **e.g.** `a: 1->2->4, b: 1->3->4 -> 1->1->2->3->4->4`
 - **kyun:** har baar dono ke aage wale me se chhota uthao: 1,1,2,3,4,4
 
-> [!IMPORTANT]
-> **CHAABI:** dummy + tail: dono ke aage wale me se chhota `tail->next` pe jodo; ek list khatam to baaki poori list jod do.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - a: 1->4, b: 2->3: dono line banao, upar ek nakli dabba, uske baad jodte jao
+> - har baar dono ke aage wale me se kaun uthaya, tail kahan khiski? ek list khatam to doosri ka bacha hua kaise juda?
+> - asli head nakli dabbe ke kahan hai? dekh
 
 > [!WARNING]
 > **Galti:** `while` me `||`  ->  **Sahi:** `&&`, baaki bachi list loop ke baad seedha jodo
@@ -417,8 +427,10 @@ Node *mergeTwoLists(Node *a, Node *b) {
 ikai pehle hai, isliye left se hi jodte chalo, carry daayi taraf jaata
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** MERGE jaisa dummy + tail, bas ek `carry`: `sum` = a + b + carry, node = `sum % 10`, `carry = sum / 10`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - a: 5->6, b: 7 (ulta padho: 65 + 7): school wala jod, har dabbe ke neeche digit, upar carry
+> - merge jaisa nakli dabba + tail; b khatam hone ke baad a ka 6 akela kaise juda, carry ke saath? har dabbe me kya gaya, agle ko kya bheja? dekh
 
 > [!WARNING]
 > **Galti:** while me sirf `l1 || l2`  ->  **Sahi:** `|| carry > 0` bhi

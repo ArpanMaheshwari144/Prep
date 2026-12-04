@@ -123,6 +123,11 @@ vector<int> productExceptSelf(vector<int> &nums) {
 - **e.g.** `[-5,1,5,0,-7] -> 1`
 - **kyun:** altitude 0, -5, -4, 1, 1, -6 -> max 1
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - gain = [-2,3]: zameen pe 0 se pahaad ki line kheencho, har point pe altitude likho (shuru ka 0 bhi ek point).
+> - do dabbe rakho: abhi tak ka jod aur ab tak ka sabse ooncha. shuru wala 0 bhi raste me tha, to dono dabbe kis se shuru? dekh.
+
 > [!WARNING]
 > **Galti:** `maxi = INT_MIN`  ->  **Sahi:** `maxi = 0`
 > **Kyun:** shuru ki altitude 0 bhi ginti, sab -ve ho to jawab 0.

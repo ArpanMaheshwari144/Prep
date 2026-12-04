@@ -49,6 +49,11 @@
 - **e.g.** `[-1,0,3,5,9,12], target=9 -> 4`
 - **kyun:** 9 index 4 pe baitha hai (-1,0,3,5 ke baad)
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [1,3,5], target = 5: dabbe aur index, low / high ki ungli. mid nikalo, target se milao: chhota mila to kaunsa aadha phenko, mid khud dobara dekhna?
+> - ungli khiskaate raho: low aur high ek hi dabbe pe aa gayi to wo dabba dekhna hai? loop ki shart kya? low + high bahut bade ho to mid kaise nikaloge? dekh.
+
 > [!WARNING]
 > **Galti:** `while (low < high)`  ->  **Sahi:** `while (low <= high)`
 > **Kyun:** `[5], 5` pe `<` se loop chalta hi nahi -> -1, sahi 0.
@@ -87,8 +92,10 @@ int search(vector<int> &nums, int target) {
 - **e.g.** `[1,3,5,6], target=2 -> 1`
 - **kyun:** 2 na mila, 1 aur 3 ke beech jaayega -> index 1
 
-> [!IMPORTANT]
-> **CHAABI:** BASIC BS hubahu; na mile to `return low` (low = pehla `nums >= target` = daalne ki jagah).
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [1,3,5,6], target = 4: basic BS chalao jab tak ungliyan cross na ho.
+> - ruk ke dekho low aur high kahan hain: 4 ko kahan daalna tha, kaunsi ungli wahan khadi hai? target 7 aur 0 pe bhi chala ke dekh.
 
 > [!WARNING]
 > **Galti:** na mile to `return -1`  ->  **Sahi:** `return low`
@@ -767,8 +774,10 @@ int singleNonDuplicate(vector<int> &nums) {
 3 = line ka index 1 = row 0, col 1 -> true
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** Poori matrix ek 1D sorted line: `high = row * col - 1`, cell = `matrix[mid / col][mid % col]`. Baaki basic BS.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - matrix = [[1,3,5],[7,9,11]], target = 9: dono row ek lambi line me likho, neeche index 0..5. high kitna?
+> - line ka idx 4 matrix me kaunsi row, kaunsa col? ek row me kitne dabbe hain, usse idx ko row aur col me kaise todoge? dekh.
 
 > [!WARNING]
 > **Galti:** `matrix[mid / row][mid % row]`  ->  **Sahi:** `matrix[mid / col][mid % col]`, `col = matrix[0].size()`

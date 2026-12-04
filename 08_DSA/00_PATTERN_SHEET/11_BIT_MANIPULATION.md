@@ -24,8 +24,10 @@
 - **e.g.** `[4,1,2,1,2] -> 4`
 - **kyun:** 4^1^2^1^2: 1^1 = 0, 2^2 = 0, bacha 4
 
-> [!IMPORTANT]
-> **CHAABI:** sab XOR kar do: `a^a = 0` (pair kat jaata), `a^0 = a` -> akela bacha. Koi map nahi, O(1).
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [4,1,2,1,2]: XOR ke do niyam likho: a ^ a kya, a ^ 0 kya? jodiyon pe kaata lagao.
+> - sab ko ek ke baad ek XOR karo, kaun bacha? XORR kis se shuru karoge aur loop kahan se, ki har number theek ek baar XOR ho? dekh.
 
 > [!WARNING]
 > **Galti:** `XORR = nums[0]` aur loop `i = 0` se  ->  **Sahi:** loop `i = 1` se

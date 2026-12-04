@@ -150,6 +150,11 @@ int removeElement(vector<int> &nums, int val) {
 - **e.g.** `"racecar" -> true   "abca" -> false`
 - **kyun:** abca: pehla 'a' = aakhri 'a', par 'b' != 'c'
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - s = "abca": akshar likho, neeche index. left pehle akshar pe, right aakhri pe: aakhri ka index size se kaise banta?
+> - har jodi compare karo, phir dono ek kadam andar. mismatch pe kya bolna, aur kab rukna? dekh
+
 > [!WARNING]
 > **Galti:** `right = s.size()`  ->  **Sahi:** `right = s.size() - 1`
 > **Kyun:** aakhri index `size - 1` hai, `size` pe string ke bahar padhta.
@@ -381,8 +386,11 @@ int maxArea(vector<int> &height) {
 - **e.g.** `[2,7,11,15], target=9 -> [1,2]`
 - **kyun:** 2 + 7 = 9, wo 1st aur 2nd number hain
 
-> [!IMPORTANT]
-> **CHAABI:** SORTED -> `left`/`right`: jod chhota -> `left++`, bada -> `right--`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [1,3,4,6], target = 9: upar 0-based, neeche 1-based index likho. left/right chhor pe
+> - jod chhota to kaunsi ungli hilane se jod badhega, bada to kaunsi? jodi mile to sawaal kaunsa index maangta?
+> - array sorted na hota (jaise [4,1,6,3]) to ye ungli wala faisla chalta? tab kya chahiye? dekh
 
 > [!WARNING]
 > **Galti:** `return {left, right}`  ->  **Sahi:** `return {left + 1, right + 1}`
@@ -626,6 +634,12 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 
 - **e.g.** `[3,1,2,4] -> [2,4,3,1] (ya [4,2,1,3], koi bhi jisme even pehle)`
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [3,1,2,4]: even pe gola. left/right chhor se, har jodi pe do sawaal: left galat jagah hai (odd)? right galat jagah hai (even)?
+> - sort colors me 3 category thi, teen ungli. yahan kitni category, kitni ungli kaafi?
+> - swap kab sach me faayda deta, aur kab sirf ek ungli hile? dekh
+
 > [!WARNING]
 > **Galti:** left even + right odd pe bhi swap  ->  **Sahi:** swap sirf jab left odd aur right even
 > **Kyun:** left even + right odd dono sahi jagah hain, swap se ulta ho jaata.
@@ -726,8 +740,11 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 - **e.g.** `s="abc", t="ahbgdc" -> true     s="axc" -> false`
 - **kyun:** a..b..c t me usi kram me mil gaye. 'x' t me hai hi nahi
 
-> [!IMPORTANT]
-> **CHAABI:** `i` -> s, `j` -> t. Char mila -> dono aage; nahi mila -> sirf `j++`. Ant me `i >= s.size()` -> true.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - s = "ace", t = "abcde": upar s, neeche t, i aur j ki ungli
+> - mila to kaun hile? nahi mila to: s ka akshar abhi mila hai kya, to i hile ya sirf j?
+> - kab rukna, aur ant me kaise pata chale ki s poora mila? dekh
 
 > [!WARNING]
 > **Galti:** mismatch pe `i++` bhi  ->  **Sahi:** sirf `j++`, `i` wahin

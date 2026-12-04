@@ -128,6 +128,12 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - n=4, edges [0,1],[1,2],[2,0], src 0, dst 3: node aur lakeer banao (bina disha, dono taraf), bagal me queue aur vis ki line
+> - 0 se BFS: kaun kab queue me gaya, nishaan kab lagaya? triangle me ghoom ke koi dobara aane laga? 3 kabhi aaya?
+> - queue khaali hone pe kya bologe? aur dst = 0 hota to kab pakadte? dekh
+
 > [!WARNING]
 > **Galti:** `vis` pop pe mark, source mark nahi  ->  **Sahi:** `vis` PUSH ke saath hi mark, aur `vis[source] = true` bhi
 > **Kyun:** warna cycle se ghoom ke ek node (source bhi) queue me do baar.
@@ -247,8 +253,11 @@ int numIslands(vector<vector<char>> &grid) {
 do tukde, beech me koi edge nahi -> 2
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** islands ka skeleton, grid ki jagah adj-list: outer loop har node, `!vis[i]` mila to `count++` + BFS (poora group mark). padosi = `adj[node]`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - n=5, edges [[0,1],[1,2],[3,4]]: node aur lakeer banao, bagal me vis line
+> - islands me grid ka har cell scan karke naye '1' pe phailte the; yahan scan kis par, aur "naya '1'" ki jagah kya dekhoge?
+> - padosi kahan se aaye, 4 disha se ya edge list se? ginti kitni aayi? dekh
 
 > [!WARNING]
 > **Galti:** `count++` / BFS `if (!vis[i])` ke bahar  ->  **Sahi:** dono `if (!vis[i])` ke ANDAR
@@ -310,8 +319,11 @@ int countComponents(int n, vector<vector<int>> &edges) {
 0 0 1        . . B      kitne island nahi, sabse bade ka SIZE maanga -> 3
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** islands hi, 2 delta: DFS `void` nahi, area lautaye `1 + neeche + upar + right + left`; outer me `count++` nahi, `ans = max(ans, DFS(...))`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [[1,1,0],[1,0,0],[0,0,1]]: grid banao, islands jaisa phailo, par har cell ke bagal me "main khud + chaaron taraf se aaya" likho
+> - islands me DFS kuch lautata nahi tha, sirf ginti badhti thi; yahan har island ka size upar kaise aaya?
+> - paani / bahar wala cell kitna jode? outer loop me ginti ki jagah kya rakhoge? dekh
 
 > [!WARNING]
 > **Galti:** `grid[i][j] == 0` bounds se pehle  ->  **Sahi:** bounds PEHLE, `grid[i][j] == 0` baad, dono pe `return 0`
@@ -528,8 +540,11 @@ daala : +0      +2      +3      phir +1
 ans = 0 1 2 3
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** Course Schedule hi, bas `queue` -> min-heap: ready me se sabse chhota pehle. indegree / adj / ghatana / end-check SAME.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - n=4, [0->1]: teer banao, ready (jinpe koi teer nahi aata) ek dabbe me likho
+> - pehle course schedule jaisa queue se chalao, kram likho. ab har baar ready me se sabse chhota nikaalo, kram likho
+> - dono me farak kahan aaya, 1 kab ready hua tha? "sabse chhota upar" kaunsa dabba deta? dekh
 
 > [!WARNING]
 > **Galti:** `vector<int> ans(n, 0)` + `push_back`  ->  **Sahi:** `vector<int> ans;` KHAALI

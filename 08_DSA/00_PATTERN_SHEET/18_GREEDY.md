@@ -87,8 +87,10 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
               i+nums: 3  3  3  3      -> sab 3 pe rukte, 4 tak koi nahi -> false
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** ek scan, `maxReach = max(maxReach, i + nums[i])`; `i > maxReach` hua to yahan pahunch hi nahi -> false; end `maxReach >= n - 1`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [2,3,1,1,4] aur [3,2,1,0,4]: har index ke neeche likho "yahan se sabse door kaunsa INDEX" (kadam nahi, index). baayein se chalte hue ab tak ka sabse door yaad rakho.
+> - kisi index pe khade ho par wo ab tak ke sabse door se bhi aage hai, matlab? ye check update se pehle ya baad? ant me kya check karoge? dekh.
 
 > [!WARNING]
 > **Galti:** `max(maxReach, nums[i])`  ->  **Sahi:** `max(maxReach, i + nums[i])`
@@ -184,8 +186,10 @@ time:    1   2   3   4
 [1,3]    |-------|        <- [1,2] aur [2,3] dono se takraata, ise hatao -> 1
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** start pe sort; overlap pe `count++` aur chhote-END wala rakho.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [[1,2],[2,3],[3,4],[1,3]]: start se sort, line pe banao. MERGE INTERVALS me takraav pe jod diya tha; yahan sawaal "kitne HATAO": takraav pe count ka kya, aur jodna kyun nahi?
+> - [[1,100],[2,3],[3,4]] bhi banao: takraav pe kaunsa rakhna behtar, jo jaldi khatam ho ya der se? aage kisme zyada jagah bachti? sirf chhoona (2 pe) takraav hai? dekh.
 
 > [!WARNING]
 > **Galti:** LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab  ->  **Sahi:** greedy: sort, overlap pe `count++`

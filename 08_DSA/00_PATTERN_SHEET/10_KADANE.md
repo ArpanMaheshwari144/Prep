@@ -33,8 +33,11 @@ daam:  7   1   5   3   6   4
 7 sabse mehenga par din 0 pe, kharidne se PEHLE -> wahan bech hi nahi sakte
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** running MIN cache: har din `minSoFar = min(minSoFar, prices[i])`, phir `ans = max(ans, prices[i] - minSoFar)`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - prices = [3,8,1,5]: din ki line banao, har din ke neeche "aaj tak ka sabse sasta" likho
+> - har din "aaj bechun to kitna?" likho, sabse bada kaunsa? 1 baad me aaya, to 8 wale din kaunsa sasta gina?
+> - sasta wali line pehle bharo ya munafa? aur sasta wali line kis number se shuru karoge ki pehla din hi sasta ban jaaye? dekh
 
 > [!WARNING]
 > **Galti:** diff pehle, `minSoFar` update baad  ->  **Sahi:** min update PEHLE, diff BAAD
@@ -75,8 +78,11 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 - **e.g.** `[-2,1,-3,4,-1,2,1,-5,4] -> 6`
 - **kyun:** [4,-1,2,1] = 6; pehle ke -2,1,-3 ka jod negative, unhe saath lena sum ghatata
 
-> [!IMPORTANT]
-> **CHAABI:** running `sum += it`, `maxSum = max(maxSum, sum)`, `sum < 0` = bojh -> `sum = 0`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [2,-3,4]: number line pe chalo, neeche "abhi ka jod" aur "ab tak ka max" likho
+> - -3 ke baad jod minus hua: use 4 ke saath le jaane se 4 bada hua ya chhota? to minus jod ka kya karoge?
+> - max kab likhoge, minus jod chhodne se pehle ya baad? [-1] pe bhi chala ke dekh
 
 > [!WARNING]
 > **Galti:** `sum < 0` reset pehle, max baad  ->  **Sahi:** `maxSum = max(maxSum, sum)` PEHLE, reset BAAD

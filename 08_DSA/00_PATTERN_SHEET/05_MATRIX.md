@@ -30,8 +30,10 @@
 - **e.g.** `[[1,1,1],[1,0,1],[1,1,1]] -> [[1,0,1],[0,0,0],[1,0,1]]`
 - **kyun:** 0 cell (1,1) pe -> row 1 aur col 1 poore 0, baaki same
 
-> [!IMPORTANT]
-> **CHAABI:** do marker array `zeroRow` / `zeroCol`. Pass-1 sirf MARK, pass-2 `zeroRow[i] == 0 || zeroCol[j] == 0` to cell 0.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - matrix = [[1,0],[1,1]]: grid banao, row ke aage aur col ke upar khaali dabba (zeroRow / zeroCol). pehle sirf dekho kahan 0 hai, tick lagao, grid me kuch mat badlo.
+> - ab har cell pe: row pe tick ya col pe tick, dono chahiye ya ek kaafi? jawab grid likh ke dekh.
 
 > [!WARNING]
 > **Galti:** ek hi pass me mark bhi aur 0 bhi  ->  **Sahi:** pass-1 sirf mark, pass-2 me 0
@@ -152,6 +154,11 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 - **e.g.** `[[1,2,3],[4,5,6]] -> [[1,4],[2,5],[3,6]]`
 - **kyun:** pehli row 1,2,3 ban gayi pehla col; 2x3 se 3x2
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - matrix = [[1,2,3],[4,5,6]]: 2 x 3 grid banao. pehli row ko pehla col bana ke naya grid likho. naye me kitni row, kitne col?
+> - naye ke (i,j) pe purane ka kaunsa cell aaya, do cell pe tick karke milao. bahar ka loop kis ginti pe chalega? dekh.
+
 > [!WARNING]
 > **Galti:** `ans` ka size `row x col`  ->  **Sahi:** `ans(col, vector<int>(row, -1))`, outer `i < col`, inner `j < row`
 > **Kyun:** naya matrix ulta size ka hai, non-square pe index bahar chala jaata.
@@ -189,9 +196,12 @@ vector<vector<int>> transpose(vector<vector<int>> &matrix) {
 jis server ki row aur col dono me koi doosra nahi, sirf wahi ginti se bahar (yahan aisa koi nahi -> 5)
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - grid = [[1,1,0],[0,0,1]]: grid banao, har row ke aage aur har col ke upar server gino.
+> - har server pe khade ho: uski row ya col me koi aur hai? ginti me wo khud bhi gina hai, to ginti kitni ho tab saathi? ginti aur check ek saath karoge ya pehle poori ginti? dekh.
+
 > [!IMPORTANT]
-> **CHAABI:** SET-ZEROES ki 2 pass, MARK ki jagah COUNT: pass-1 `rowCount[i]++`, `colCount[j]++`; pass-2 server gino jab `rowCount[i] > 1 || colCount[j] > 1`.
->
 > [[1,0],[1,1]] -> 3  ·  [[1,0],[0,1]] -> 0
 
 > [!WARNING]

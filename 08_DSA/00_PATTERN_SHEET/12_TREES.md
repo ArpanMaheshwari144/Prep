@@ -91,8 +91,10 @@
 sirf 1 (node) kab likha, wahi badalta: pehle (pre) · 2 ke subtree ke baad (in) · sabse aakhir (post)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** teeno ka recursion ek hi hai (`if (!root) return;` + left + right), sirf `res.push_back(root->val)` (VISIT) ki JAGAH badalti: pre me sabse pehle, in me beech, post me sabse baad.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [1,2,3,4,5]: ped banao, ungli se ek baar poora ghoomo (neeche jao, laut ke upar); har node ke paas teen nishaan: aate hi, left se laut ke, right se laut ke
+> - sirf pehle nishaan pe likho to kaunsa kram bana? sirf doosre pe? sirf teesre pe? teeno me ghoomna badla ya sirf likhne ki jagah? dekh
 
 **CODE**
 ```cpp
@@ -143,8 +145,10 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 sabse lamba: 3 -> 20 -> 15 = 3 NODE (edge nahi gine)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** null pe `0`, phir khud = `1 + max(left, right)`. Ye hi recurse + COMBINE ka base saancha hai.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [3,9,20,null,null,15,7]: ped banao, har NULL ke paas ek number likho (khaali ped ki gehrai kitni?)
+> - neeche se upar har node ke bagal me "mere se sabse neeche tak kitne node" likho: apne do bachchon ke number se khud ka kaise banaya? root pe kya aaya? dekh
 
 **CODE**
 ```cpp
@@ -176,8 +180,10 @@ int maxDepth(TreeNode *root) {
 1   3 6   9        9   6 3   1
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** dono taraf recurse (order free), phir `swap(root->left, root->right)`, aur `root` lautao.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [4,2,7,1,3,6,9]: ped banao, bagal me uska aaina banao
+> - har node pe kya badla: sirf numbers ya poore bachche apne neeche walon ke saath? kya ye har node pe hua? pehle neeche wale palto ya upar wala, farak padta? dono kram chala ke dekh
 
 > [!WARNING]
 > **Galti:** values swap  ->  **Sahi:** POINTERS swap `swap(root->left, root->right)`
@@ -214,8 +220,11 @@ p:   1          q:   1
 values same, par 2 ek me LEFT, doosre me RIGHT -> false
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** dono tree saath chalo: dono null -> `true`, ek null -> `false`, `val` alag -> `false`, warna `isSameTree(left,left) && isSameTree(right,right)`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - p=[1,2,3], q=[1,2,null]: dono ped bagal-bagal, dono pe ek saath ungli rakh ke chalo
+> - har jodi pe kya poochhoge: dono khaali? ek khaali? value alag? right jodi (3, NULL) pe kya bola?
+> - left aur right dono jodiyon ka jawab kaise jodoge, ek bhi galat ho to? dekh
 
 > [!WARNING]
 > **Galti:** `p->val` pehle compare  ->  **Sahi:** null checks PEHLE, phir `p->val`
@@ -652,8 +661,10 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 root se LEAF tak poora rasta: 5+4+11 = 20 -> true
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** target NEECHE carry: `targetSum - root->val` bhejo. LEAF pe `root->val == targetSum`, combine `||`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [5,4,8,11,null,13,4], target=20: ped banao, root se neeche jaate hue har node ke bagal me "abhi kitna bacha" likho (val ghatate jao)
+> - kis node pe bacha == us node ki val hua, aur wahan dono bachche NULL hain? koi ek rasta bana to kaafi, left aur right ka jawab kaise jodoge? dekh
 
 > [!WARNING]
 > **Galti:** beech ke node pe / recursion-result se leaf maan ke check  ->  **Sahi:** LEAF = asli bachche `!root->left && !root->right`, wahin check
@@ -754,8 +765,11 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
   5   4   <- dikhta 4 (5 uske peeche chhup gaya)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** level order hi, bas ek line: `if (i == sz - 1) ans.push_back(curr->val)` (level ka aakhri = sabse RIGHT).
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [1,2,3,null,5,null,4]: level order wala queue chalao, har level ki line likho, neeche index 0, 1, .. aur us level ka sz
+> - daayein khade ho ke dekho, har level me kaun dikhta? level order me bas ek line judni hai: us node ke index aur sz me kya rishta?
+> - baayein se dekhte to kaun dikhta? dekh
 
 > [!WARNING]
 > **Galti:** `i == sz`  ->  **Sahi:** `i == sz - 1`
@@ -807,8 +821,11 @@ vector<int> rightSideView(TreeNode *root) { // daaye se har level ka SIRF right-
  15    7     level 2: 15 7 seedha  -> [15,7]
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** level HAMESHA normal L->R banao, for ke BAAD ODD level pe `reverse(temp)`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [3,9,20,null,null,15,7]: level order chala ke har level ki line seedhi likho, bagal me level number 0, 1, 2
+> - jawab [[3],[20,9],[15,7]] se milao: kaunsi lines ulti hain, unke level number me kya common?
+> - level order me sirf kya badalna pada, aur kab: line bante waqt ya ban jaane ke baad? dekh
 
 > [!WARNING]
 > **Galti:** `levelCounter++` reverse check se PEHLE  ->  **Sahi:** reverse check ke BAAD `levelCounter++` (`levelCounter = 0` se shuru)
@@ -931,8 +948,10 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 chhote se bade: 1 2 3 4 5 6 -> teesra = 3
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** BST ka inorder = SORTED vector, jawab k-va element.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [5,3,6,2,4,null,null,1], k=3: ped banao, inorder (left, node, right) ghoom ke line likho
+> - line kis kram me aayi, aur kyun (BST me left chhota, right bada)? neeche index 0, 1, 2 .. likho: teesra chhota kis index pe? k se kya rishta? dekh
 
 > [!WARNING]
 > **Galti:** `ans[k]`  ->  **Sahi:** `ans[k - 1]`

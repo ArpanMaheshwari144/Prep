@@ -621,6 +621,11 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 - **e.g.** `"23" -> [ad,ae,af,bd,be,bf,cd,ce,cf]`
 - **kyun:** 2 = abc, 3 = def -> har akshar ke saath har akshar = 3 x 3 = 9
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - digits = "23": 2 = abc, 3 = def. tree banao: pehle level pe kis ank ke akshar, uske neeche kiske? har level = kaunsa ank, aur ek level ke andar loop kis par chalta?
+> - ek akshar daala, neeche gaye, wapas aaye to agle akshar se pehle temp ka kya? record kab: index kahan pahunche? 9 shabd gin ke dekh.
+
 > [!WARNING]
 > **Galti:** `ans` GLOBAL rakha  ->  **Sahi:** `ans` function ke andar, `solve()` me reference se
 > **Kyun:** ek hi program me function do baar bula to pichhle jawab bhi jud jaate ("2" pe 3 ki jagah 12).

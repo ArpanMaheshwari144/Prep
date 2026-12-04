@@ -158,8 +158,10 @@ public:
 - **e.g.** `add("apple") add("banana") add("apple") · contains("apple") -> true · size() -> 2 · remove("apple") -> contains false`
 - **kyun:** doosra "apple" pehle se tha, kuch nahi juda -> 2 key · remove ke baad apple gayab
 
-> [!IMPORTANT]
-> **CHAABI:** HASHMAP ka hi code, Entry me sirf `| key | next |`. add: key mili -> kuch nahi, na mili -> chain END. contains = get ka true/false. remove HUBAHU same.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - add("apple") add("banana") add("apple"): buckets ka khamba banao, maan lo do key ek index pe giri, chain kheencho.
+> - add pe key chain me mil gayi to? na mili to kahan jodo, size kab badhe? remove me head hata to kaun badla, beech wala hata to kaun, prev kahan se shuru? dekh.
 
 > [!WARNING]
 > **Galti:** remove me advance `prev = prev->next`  ->  **Sahi:** `prev = curr; curr = curr->next`

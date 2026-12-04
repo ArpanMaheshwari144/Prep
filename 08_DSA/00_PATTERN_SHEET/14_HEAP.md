@@ -138,6 +138,11 @@ daala : +3      +7      +2      phir +4   phir +2   bacha
 ans = 2 (ek hi bacha)
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - stones = [2,7,4,1,8,1]: patthar banao. har baar kaunse do takraate? har takkar ke baad farak wapas aata, to set badalta rehta: baar-baar "sabse bhaari" nikaalne ke liye kaunsa dabba?
+> - ek takkar ko kitne patthar chahiye, loop kab tak chale? barabar the to kya wapas daaloge? ant me 1 bacha ya 0 bache, dono me kya lautaoge? dekh.
+
 > [!WARNING]
 > **Galti:** seedha `pq.top()`  ->  **Sahi:** `pq.empty() ? 0 : pq.top()` (empty PEHLE)
 > **Kyun:** sab khatam ho gaye to `top()` crash.

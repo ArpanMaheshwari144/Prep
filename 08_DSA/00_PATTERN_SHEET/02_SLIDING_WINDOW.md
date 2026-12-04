@@ -261,6 +261,12 @@ int totalFruit(vector<int> &fruits) {
 
 kyun: "ece" me sirf e,c (2 alag) = 3; "eceb" me 3 alag ho jaate
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - s = "eceba": pehle fruit jaisa chalao (zyada se zyada 2 alag), har j pe bracket + mp
+> - phir k = 1 aur k = 3 se bhi chalao. shrink ki shart me 2 kahan baitha tha? k badla to window kab toot-ti hai?
+> - dekh code me kaunsi ek cheez badli, baaki sab wahi?
+
 > [!WARNING]
 > **Galti:** count 0 hone pe key map me chhod di  ->  **Sahi:** `mp.erase(s[i])`
 > **Kyun:** 0 wali key bhi `mp.size()` me gini jaati, distinct galat.

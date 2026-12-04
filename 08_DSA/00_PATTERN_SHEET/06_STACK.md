@@ -154,8 +154,10 @@ daala :  +0:4    +1:5     +2:2    +3:10      +4:8
 bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** NEXT GREATER ka code hubahu, sirf `while` ki shart ULTI: `nums[st.top()] > nums[i]` (naya CHHOTA aaya to top ka jawab mila).
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [4,2,5]: NEXT GREATER ki tarah chalao: baaye se, dabbe me index, naya aaya to upar walon ko dekho.
+> - ab socho: chhota dhoondhna hai to dabbe ke upar wale ka jawab kab milega, naya usse bada ho tab ya chhota ho tab? shart ka sign kis taraf gaya? barabar wala chhota hai? dekh.
 
 > [!WARNING]
 > **Galti:** `nums[st.top()] >= nums[i]`  ->  **Sahi:** `>` strict
@@ -207,8 +209,11 @@ daala :  +4:8   +3:10      +2:2      +1:5     +0:4
 bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** NEXT SMALLER ka code hubahu, sirf LOOP ULTA: `for (i = n-1; i >= 0; i--)` (PREVIOUS = peeche se chalna). Shart wahi `>`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [2,5,1]: khambe banao. dabbe ka khel yaad karo: jawab us khambe ko milta jo dabbe me pehle se baitha hai, baad me aane wala use nipta deta.
+> - PREV chahiye = jawab khambe ke BAAYE hai. to baaye wala dabbe me baithe khambe ke BAAD aaye, iske liye kis taraf se chaloge?
+> - dono disha chala ke dekh: 5 ka jawab ek disha me 2 aata, doosri me 1. 5 ke baaye kaun baitha hai?
 
 > [!WARNING]
 > **Galti:** loop `0` se `n-1`  ->  **Sahi:** PREV = loop `n-1` se `0`
@@ -278,9 +283,12 @@ daala :  +4:8    +3:10      +2:2      +1:5     +0:4
 ans = [-1, -1, 5, -1, 10]
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [3,1,2]: do sawaal, nextSmaller (aage ka chhota) aur prevGreater (peeche ka bada). har sawaal pe do cheez tay karo: disha (aage / peeche = kis taraf se chalo?) aur shart (naya top ko kab nipta de, chhota hokar ya bada hokar?).
+> - dono dabba-run copy pe chalao aur har khambe ka jawab haath se milao. [2,2] pe barabar khamba kya pakdega? dekh.
+
 > [!IMPORTANT]
-> **CHAABI:** sirf DISHA aur SHART dekho. NEXT = aage ka, loop `0` se `n-1`. PREV = peeche se, loop `n-1` se `0`.
->
 > SMALLER: naya `nums[i]` top se CHHOTA -> `nums[i] < nums[st.top()]`. GREATER: naya top se BADA -> `nums[i] > nums[st.top()]`. Pop karo, `ans[tp] = nums[i]`.
 
 > [!WARNING]
@@ -735,8 +743,10 @@ daala :  +0:1     +1:2      +2:3      +3:4     +4:3
 ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** NEXT GREATER + CIRCULAR: loop `2 * n` tak, har jagah `i % n` (compare, ans, push).
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [1,2,1]: line gol hai, aakhri 1 ke baad phir pehla 1. 1 2 1 ko do baar likho, neeche i aur asli index (i % n).
+> - aakhri 1 ka jawab pehle chakkar me mila? doosre me kab? i kahan tak chalana pada, dabbe aur ans me kaunsa index likhoge, ans ke kitne dabbe? dekh.
 
 > [!WARNING]
 > **Galti:** `st.push(i)`  ->  **Sahi:** `st.push(i % n)`
@@ -812,8 +822,10 @@ span :    1          4          6
 lautaya = [1, 1, 1, 2, 1, 4, 6]
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** Stack me INDEX nahi, PAIR `{price, span}`. Peeche ke sasta din pop karo aur pop wale ka span JODO; phir `{price, span}` push.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - next: 7, 2, 5: din ke khambe banao. har din ke liye peeche gino: aaj ko milake lagaatar kitne din daam aaj se kam ya barabar.
+> - 5 aaya, 2 wala din nigla. aage 5 se bada din aaya to kya har din dobara ginoge, ya 5 apne nigle hue din saath rakhe? dabbe me kya-kya likho, pop pe span me kya jodo, aaj ka din khud gina? dekh.
 
 > [!WARNING]
 > **Galti:** `st.top().first < price`  ->  **Sahi:** `<=`
@@ -883,8 +895,10 @@ aaya :   (       [        )
 ) aaya par upar [ tha -> false
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** Opening -> push. Closing -> stack khaali to `false`, warna top pop karke type milao. End me `return st.empty()`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - s = "{[]}" aur "([)]": dabba banao. kholne wala aaye to? band karne wala aaye to dabbe ka upar wala dekho, kis se milna chahiye?
+> - band aaya aur dabba khaali ho to? string khatam hone pe dabbe me kuch bacha ho to? ")" aur "(" akele chala ke dekh.
 
 > [!WARNING]
 > **Galti:** closing pe seedha `st.top()`  ->  **Sahi:** pehle `if (st.empty()) return false`
@@ -947,8 +961,10 @@ kaam :  pop()     top=0    getMin=-2
 getMin -> -3 · top -> 0 · getMin -> -2
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** Pair `{val, yahan tak ka MIN}` push -> `getMin() = st.top().second`, koi scan nahi. Pop pe purana min apne aap wapas.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - push(-2) push(0) push(-3): dabba banao. getMin O(1) chahiye, har baar poora dabba nahi dekh sakte. har dabbe me val ke saath aur kya likh do ki upar wala hi min bata de?
+> - ab pop karo: purana min kahan se wapas aaya? sabse pehle push pe neeche koi nahi, tab min kahan se? dekh.
 
 > [!WARNING]
 > **Galti:** `push` me seedha `min(st.top().second, val)`  ->  **Sahi:** `st.empty() ? val : min(st.top().second, val)`
@@ -989,8 +1005,10 @@ public:
 - **e.g.** `"()))((" -> 4`
 - **kyun:** pehla () theek · agle do ')' ka koi '(' nahi -> 2 · aakhri do '(' band nahi hue -> 2 · total 4
 
-> [!IMPORTANT]
-> **CHAABI:** Do counter: `(` -> `close_needed++`; `)` -> pending open ho to `close_needed--`, warna `open_needed++`. Answer = dono ka JOD.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - s = "())(": brackets likho, har ek ka jodidaar dhoondho, jo akele bache un pe gol.
+> - do ginti rakho: kitne "(" abhi khade intezaar me, kitne ")" bina jodidaar aaye. ")" aaya to kab kaatoge, kab naya akela gino? end me kitne jodne padenge? dekh.
 
 > [!WARNING]
 > **Galti:** `)` pe hamesha `close_needed--`  ->  **Sahi:** `close_needed > 0` ho tabhi `--`, warna `open_needed++`
@@ -1033,8 +1051,10 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 - **e.g.** `push(1) push(2) peek() -> 1 · pop() -> 1 · push(3) pop() -> 2 · pop() -> 3 · empty() -> true`
 - **kyun:** queue me jo pehle aaya wahi pehle nikalta -> 1, phir 2, phir 3, ab khaali
 
-> [!IMPORTANT]
-> **CHAABI:** Do stack: `push` -> `input`; `pop` / `peek` -> `output` se. `output` KHAALI ho tabhi poora `input` palto (har element ek hi baar palta = amortized O(1)).
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - push 1, 2, 3; pop: do dabbe banao, input aur output. queue me pehle 1 nikalna chahiye, par input ka upar 3 hai. input ko output me palto: upar kaun aaya?
+> - ab push 4, phir pop: output me kuch bacha hai, phir se paltoge? palta to upar kaun aata? kab palatna hai, dekh.
 
 > [!WARNING]
 > **Galti:** `output` me kuch bacha ho tab bhi `input` palta  ->  **Sahi:** sirf `output.empty()` pe palto (pop aur peek dono me)

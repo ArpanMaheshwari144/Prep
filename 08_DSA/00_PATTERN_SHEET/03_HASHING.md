@@ -150,8 +150,11 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 - **e.g.** `[2,7,11,15], target=9 -> [0,1]`
 - **kyun:** nums[0] + nums[1] = 2 + 7 = 9
 
-> [!IMPORTANT]
-> **CHAABI:** map `{value -> index}`. Har number pe dekho `target - nums[i]` map me hai? Mila to dono index.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - nums = [11,2,15,7], target = 9: sorted nahi hai, to left/right ungli wala faisla chalega?
+> - map ka column {value -> index} banao. har number pe: isko target tak pahunchne ko kaunsa number chahiye, wo pehle dekha?
+> - map me kab daalna, dhoondhne se pehle ya baad? dekh
 
 > [!WARNING]
 > **Galti:** `mp[nums[i]] = i` check se pehle  ->  **Sahi:** check ke BAAD daalo
@@ -182,8 +185,10 @@ vector<int> twoSum(vector<int> &nums, int target) {
 - **e.g.** `"anagram", "nagaram" -> true`
 - **kyun:** dono me a=3, n=1, g=1, r=1, m=1
 
-> [!IMPORTANT]
-> **CHAABI:** ek map: s se `++`, t se `--`, end me har key 0 honi chahiye.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - s = "abb", t = "bab": ek map column: s ke har akshar pe +1, t ke har akshar pe -1
+> - ant me har key kya honi chahiye anagram ke liye? lambai hi alag ho to poora map banana zaroori? dekh
 
 > [!WARNING]
 > **Galti:** `if (it.second > 0)`  ->  **Sahi:** `if (it.second != 0)`
@@ -219,9 +224,12 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 - **e.g.** `["eat","tea","tan","ate","nat","bat"] -> [eat,tea,ate] [tan,nat] [bat]`
 - **kyun:** sorted key: eat/tea/ate = "aet", tan/nat = "ant", bat = "abt" -> 3 key = 3 group
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - strs = ["eat","tea","tan","ate"]: har word ke neeche uske akshar sort karke likho. kaunse same nikle?
+> - map me key kya rakho, value me kya? har jodi milane (brute) ke bajaye ye kitna sasta? dekh
+
 > [!IMPORTANT]
-> **CHAABI:** KEY = sorted(word). `mp[key].push_back(word)`, map ki har list = ek group.
->
 > brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
 
 > [!WARNING]
@@ -708,8 +716,10 @@ int countAlerts(vector<string> &logs) {
 - **e.g.** `["ravi,maths,40","priya,maths,55","ravi,sci,35","priya,sci,30"] -> priya 85, ravi 75`
 - **kyun:** ravi 40 + 35 = 75, priya 55 + 30 = 85
 
-> [!IMPORTANT]
-> **CHAABI:** `getline(ss, name, ',')` teen baar (comma tak), `stoi(marks)`, `mp[name] += t`. `map` (sorted) = alphabet kram apne aap.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - lines = ["ravi,maths,40","priya,maths,55","ravi,sci,35"]: pehli line kis cheez pe katti? tukde teen dabbon me likho
+> - marks string hai, jodne se pehle kya karna? naam pe jodo. ant me naam alphabet kram me kaunse map se apne aap aate? dekh
 
 > [!WARNING]
 > **Galti:** `ss >> name`  ->  **Sahi:** `getline(ss, name, ',')`
@@ -757,8 +767,11 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
   minus nahi:   1050 - 540 = 510 -> +1440 = 1950 -> %1440 = 510   (% se extra din wapas hata)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** dono ko MINUTE banao (`HH * 60 + MM`), phir `(mins2 - mins1 + 1440) % 1440`.
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - "22:30", "01:15": ghadi ko 0 se 1440 tak ki seedhi minute line banao, dono time minute me likho (HH aur MM se)
+> - ghatao: minus aaya to raat 12 paar. ek poora chakkar kitne minute, kya jodo?
+> - "09:00", "17:30" pe wahi jodne se kya hota, extra kaise hatao? dekh
 
 > [!WARNING]
 > **Galti:** seedha `mins2 - mins1`  ->  **Sahi:** `mins2 - mins1 + 1440`

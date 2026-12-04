@@ -106,6 +106,11 @@ ans = [0,30]
 [5,10]  :  5 < 30  (ans ka end)  ->  takraayi  ->  return false
 ```
 
+> [!TIP]
+> **COPY PE CHALAO** (yahi chaabi hai)
+> - [[0,30],[5,10],[15,20]]: line pe daande banao, start se sort. MERGE INTERVALS me takraav dikha to jod diya tha; yahan takraav dikhte hi kya karna hai, aage dekhne ki zaroorat?
+> - [[1,5],[5,8]] bhi banao: merge me chhoona = jodna tha. meeting me 5 pe ek khatam usi pal doosri shuru, ye takraav hai? to compare me < ya <=, merge se kyun alag? dekh.
+
 > [!WARNING]
 > **Galti:** `<=`  ->  **Sahi:** `intervals[i][0] < ans.back()[1]`
 > **Kyun:** ek meeting khatam hote hi usi pal doosri shuru ho to takraav nahi, dono attend ho jaati.
