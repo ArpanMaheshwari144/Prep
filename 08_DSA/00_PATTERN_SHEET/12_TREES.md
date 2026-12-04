@@ -461,6 +461,9 @@ buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek
 >
 > **Galti:** base `l >= r`  ->  **Sahi:** base `l > r`
 > **Kyun:** `l == r` pe ek node banana hai.
+>
+> **Galti:** `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya  ->  **Sahi:** LEFT = `l .. pivot-1`, RIGHT = `pivot+1 .. r`
+> **Kyun:** `pivot` = root khud hai, wo `newNode` ban chuka. Isliye dono taraf se use chhod do: left uske pehle tak, right uske baad se.
 
 **CODE**
 ```cpp
