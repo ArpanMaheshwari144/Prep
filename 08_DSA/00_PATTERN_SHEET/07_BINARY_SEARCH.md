@@ -17,9 +17,16 @@
 >
 > KHUD-ANSWER (find-peak / find-min-rotated, koi target nahi)  -> high = mid    + while (low < high)
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - high = mid ho to loop ki shart: nums = [2,1], peak dhoondhna (find peak wala logic: dhalaan pe high = mid). low, high, mid ke dabbe bana, while (low <= high) se dry run kar: har chakkar me low, high, mid likh. range chhoti ho rahi? loop kab rukega? ab while (low < high) se chala ke dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > high=mid + while(low<=high) = INFINITE LOOP: mid neeche round, low==high==mid pe range shrink nahi
 > ([2,1] peak-logic: mid=0 -> high=0 -> low=high=0 kabhi khatam nahi)
+>
+> </details>
 
 ### BOUNDARY RULE
 
@@ -28,9 +35,16 @@
 >
 > jahan mid==target pehle hi return ho gaya -> < ya <= farak nahi. galat >/< = off-by-one -> chhota dry-run.
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Answer wali BS me range kahan se kahan: weights = [3,10], D = 2 (ship within D days). capacity ki line bana, low = 0 aur high = jod se dry run kar: har mid pe din gin, kis capacity pe haan aaya aur kya jawab nikla? 10 wala packet us capacity me chadh sakta hai? to sabse chhoti capacity kya ho sakti thi, sabse badi kya? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > ★ EDGE (BS on answer): lo = max(arr) (isse kam me bhaari item uthta hi nahi), hi = sum(arr).
 > ship-in-D-days [3,10], D=2: lo=0 rakha -> 3 aata, sahi 10.
+>
+> </details>
 
 **3 broad trick:** BS-on-ANSWER (koko) · sorted-half-check (rotated) · 2D-index-map (matrix).
 

@@ -6,8 +6,16 @@
 >
 > **KAB:** array SORTED hai aur do number ki jodi chahiye · ya array me IN-PLACE kuch hatana / aage karna hai
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - 3-sum me ek hi triplet do baar to nahi aata: nums = [-1,-1,0,1] (sorted). har i ko fix kar, baaki do low/high se dhoondh, bina kisi skip ke dry run kar: [-1,0,1] kitni baar likha gaya, kis-kis i pe? dekh.
+> - two sum II me bhi skip chahiye: nums = [1,1,3], target = 4. left/right se dry run kar: pehli jodi milte hi function kya karta, aage chalta bhi? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > ★ EDGE (sorted 2-ptr): duplicate skip karna hai kya? 3-sum HAAN, 2-sum nahi (bina skip ek triplet kai baar).
+>
+> </details>
 
 **★ MILTE-JULTE** (container / trapping / histogram): 00_SHURU me NAAM-SE-CONFUSE A dekh.
 

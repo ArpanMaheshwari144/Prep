@@ -24,7 +24,17 @@
                           (index == n -> loop chalta hi nahi -> khud ruk jaata)
 ```
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Beech me return: n = 2 jodi bracket. ye do line copy pe likho aur "" se ped chalao:
+> ```
+>     if (open < n)     return solve(open + 1, close, path + '(', ...);
+>     if (close < open) solve(open, close + 1, path + ')', ...);
+> ```
+> - "(" pe pahunche: pehli line chali aur return hua. doosri line tak kabhi pahunche? ped me kitni string bani, honi kitni thi? ab return wali line function ki sabse aakhri line ho, uske baad kuch chalna bacha tha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > **GOTCHA 1 — EARLY RETURN 2ND BRANCH MAAR DETA:**
 > ```
 >     if (cond1) return solve(...);           // GALAT: function yahin exit -> neeche wali branch kabhi nahi
@@ -35,8 +45,20 @@
 > // return HARMFUL sirf jab uske BAAD chalne wala code ho. LAST line pe return = safe.
 >
 > // BEECH me return = agla branch maar deta (void / non-void se lena-dena NAHI, FLOW ka rule).
+>
+> </details>
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - else if: n = 2 jodi bracket, "(" pe khade ho (open 1, close 0). ye code chalao:
+> ```
+>     if (open < n)          solve(... '(' ...);
+>     else if (close < open) solve(... ')' ...);
+> ```
+> - dono shart sach hain: if / if se kitni daal nikalti, else if se kitni? kitni string bani? ab sirf ek cheez dhoondhni ho (word grid me hai ya nahi), wahan else if se kuch chhoota? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > **GOTCHA 2 — `else if` MAT LAGAO (dono branch ALAG if):**
 > ```
 >     if (cond1) solve(...);                  // sahi: dono chalti
@@ -45,14 +67,23 @@
 > // else if = "ek mil gaya, bas" -> cond1 sach to cond2 KABHI nahi. backtracking = HAR combination banana.
 >
 > // dhoondhne wale code me else if theek (ek jawab). BANANE wale code me GALAT (saare jawab).
+>
+> </details>
 
 #### ── FAMILY: SUBSETS-family (start-aage = kaunse; used[] = kis order) ──
 
 > [!IMPORTANT]
 > **KAB:** "SAARE" subsets / permutations / combinations · grid me word dhoondo · N-queens
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Grid me wapas aate cell ka kya: board ek row B A A, word "AAB" likho, neeche vis F F F. beech wale A se chalo, cell pe pahunchte hi vis T, aage dekho. raasta fail hua, wapas aaye par vis T hi chhoda. ab aakhri A se chalo: beech wale A pe ja sakte? AAB mila? wapas aate kya karna tha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > ★ DHYAAN: grid: visit mark -> explore -> UNMARK
+>
+> </details>
 
 
 

@@ -15,10 +15,17 @@
      "kitne ek-SAATH / MIN rooms chahiye"    -> LINE-SWEEP (start +1, end -1, running-count ka MAX)
 ```
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Takraav pe kaunsa rakho: A[1,10] B[2,3] C[4,5] number line pe banao, start se sort karo. pehle takraav pe hamesha pehla wala (A) rakh ke chalo: B, C ka kya hua, kitne bache? ab takraav pe jiska END chhota use rakh ke chalo: kitne bache? kis tarah zyada fit hue, aur kyun? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > greedy ki asli baat = jaldi KHATAM hone wala rakho (wo aage zyada jagah chhodta -> zyada fit). START pe sort kiya to overlap pe END compare karna ZAROORI.
 >
 > A[1,10] B[2,3] C[4,5] -> START-sort karke bina END compare ke pehla rakha = 1 (galat) · END compare / END-sort = 2 (sahi).
+>
+> </details>
 
 **★ YAHAN NAHI MILEGI:** non-overlapping intervals -> PATTERN 18 (GREEDY)
   intervals hain, par sawaal "kam se kam kitne HATAO" = greedy choice

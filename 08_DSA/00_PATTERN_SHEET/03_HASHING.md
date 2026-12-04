@@ -21,8 +21,15 @@
 
 #### ── FAMILY: 2-MAP BIJECTION (mp1 + mp2 dono taraf; koi ek clash -> false, ek map kaafi nahi) ──
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - ek map kaafi hai kya (isomorphic / word pattern): s = "ab", t = "aa". sirf ek column (s -> t) bana ke dry run kar: a -> a, b -> a, koi takraav dikha? sawaal padh: do alag akshar ek hi akshar ban sakte? ab doosra column (t -> s) bhi bana ke chala: kahan pakda gaya? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > **★ DHYAAN:** 1-to-1 mapping (isomorphic / word pattern) -> DO map, ek kaafi nahi
+>
+> </details>
 
 
 

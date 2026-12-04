@@ -83,19 +83,35 @@ list.sort(cmp);                                              // ya
 PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 ```
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Sort wala comparator heap me: carol 60, bob 30, alice 60 likho. comparator "time bada pehle, time barabar to naam ABC" se sort karo, list likho. ab wahi comparator priority_queue me daalo: heap upar wo uthata jo sort list me AAKHIR me hota. sort list ka aakhri kaun hai? pehle kaun nikla, aur pehle kise nikalna tha? dono shart ka kya karna padega? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > **Galti:** C++ priority_queue me sort wala comparator  ->  **Sahi:** dono shart ulti (`<` aur `>` palat)
 > **Kyun:** sort shuru se padhta hai, priority_queue aakhir se uthata hai. Java me ye jhanjhat nahi, dono jagah ek hi.
+>
+> </details>
 
 
 ### 3 EDGE
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Top k ke liye kaunsa dabba: nums = [5,1,9,3], k = 2 likho. pehle sab ko max dabbe me daal ke 2 nikaalo: dabbe me ek saath kitne baithe? ab sirf k jagah ka dabba banao, bhara to ek bahar: kaun bahar jaana chahiye taaki 2 sabse bade bachein, to upar kaun? dono tareeke me dabba kitna bada hua? dekh.
+> - Comparator ki disha: `return a < b;` aur `return a > b;` likho. a = 3, b = 7 rakh ke dono chalao. jab true aaye to b upar jaata (b ki priority zyada). dono me upar 7 aaya ya 3? b kis taraf pada tha? dekh.
+> - Khaali list ka pointer: lists = [1->2] aur [] likho. dono ka pehla node dabbe me daalo. doosri list ka pehla node kya hai? wo upar aaya to top()->val kya padhega? push se pehle kya poochhna tha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > **★ EDGE (top K):** MIN-heap of size k (sab max-heap me daal ke k pop = O(n log n), haar gaye).
 >
 > **★ EDGE (comparator):** B KO DEKHO -> a < b = b bada = MAX-heap · a > b = b chhota = MIN-heap (neeche poora).
 >
 > **★ EDGE (pointer push):** push se PEHLE null check (merge-k: khaali list push -> top()->val pe SEGFAULT).
+>
+> </details>
 
 **★ YAHAN NAHI MILENGI** ("k-th / median" sun ke heap lagta hai, par nahi):
 - median of 2 sorted arrays  ->  PATTERN 7 (BINARY SEARCH)

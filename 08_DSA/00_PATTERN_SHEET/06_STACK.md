@@ -16,11 +16,25 @@
 
 sign (< ya >) copy-pen pe ek dry run me pakad aata ("chhota aaya to kise pop?").
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Loop kis taraf se chale: nums = [3,1], har number ka NEXT smaller chahiye. do khambe bana, ek baar baaye se aur ek baar daaye se dabba chala (shart wahi), dry run kar: dono disha me 3 ka jawab kya aaya? kaunsi disha me 3 ko uske AAGE wala mila? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > disha galat = dry run bhi ulta ghoomta (histogram REDO_2, 38 min yahin).
+>
+> </details>
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Dabbe me value rakho ya index: temps = [70,71], daily temperatures jaisa (kitne din baad garam). dabbe me sirf 70 (value) likh ke dry run kar: 71 aaya, ans me kis din ki jagah likhoge aur kitne din baad kaise nikaaloge? ab dabbe me din ka number (index) likh ke dobara chala. dekh kis se doori nikli.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > ★ EDGE (monotonic stack): stack me INDEX rakho, value nahi (DOORI chahiye: i - st.top()).
+>
+> </details>
 
 **★ MILTE-JULTE** (histogram vs container / trapping): 00_SHURU me NAAM-SE-CONFUSE A dekh.
 

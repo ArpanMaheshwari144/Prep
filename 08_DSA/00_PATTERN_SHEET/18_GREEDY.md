@@ -10,10 +10,18 @@
 >
 > **SIGNATURE:** aksar pehle SORT (kisi key pe: size / finish-time) -> phir ek LINEAR pass me pick / skip.
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Kam se kam hatao: [[1,100],[2,3],[3,4]] number line pe banao. start pe sort karke takraav pe hamesha pehla rakho: kitne hate? takraav pe chhote END wala rakho: kitne? ab END pe sort karke likho: pehla wala hamesha kaisa hota, tab wo "chhote end" wala if chahiye? dekh.
+> - Gas station me naya start: gas = [1,2,3,4,5], cost = [3,4,5,1,2] likho, har pump ka net nikaalo. pump 0 se tank jodo: minus kahan hua? 0 aur us pump ke beech kahin se shuru karte to bach jaate? naya start kahan rakho? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > ★ DHYAAN: intervals me "kam se kam hatao" -> tera code: START pe sort + overlap pe CHHOTE-END wala rakho (LC-435). Ya seedha END pe sort, tab wo if hi nahi lagta. Dono sahi.
 >
 > ★ DHYAAN: gas station: tank minus hua -> agla station naya start
+>
+> </details>
 
 
 

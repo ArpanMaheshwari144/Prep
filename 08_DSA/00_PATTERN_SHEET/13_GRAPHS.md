@@ -81,13 +81,33 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
         GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'2').
 ```
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - BFS me nishaan (visited) kab lagaye: triangle 0-1-2 (0-1, 1-2, 2-0), 0 se BFS. queue aur vis ki line bana. pehle vis NIKAALTE waqt laga ke dry run kar: 1 nikla tab 2 ka vis kya tha, 2 queue me kitni baar gaya? ab DAALTE waqt laga ke wahi kar: 2 kitni baar gaya? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > ★ EDGE (BFS grid / word ladder): visited ANDAR DAALTE waqt mark karo, nikaalte waqt nahi
 > (warna ek node kai baar queue me).
+>
+> </details>
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - queue / stack / heap se nikaalte waqt ka jaal: ye code copy pe likh:
+>   ```cpp
+>   queue<pair<int,int>> q; q.push({1,5}); q.push({2,7});
+>   auto &it = q.front(); q.pop();
+>   int a = it.first;
+>   ```
+>   queue ke dabbe bana, `it` ka teer front wale dabbe pe khinch. pop karte hi wo dabba kahan gaya, `it` ab kis cheez pe teer kar raha? a me kya padhoge, pakka 1? ab `&` hata ke (`auto it = q.front();`) wahi kar: `it` ke paas apni copy hai ya teer? aur bina `&` ke, pop se pehle padh lo to? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > ★ EDGE (queue / stack / heap se nikaalna): "auto &it = q.front(); q.pop();" = TOOTA reference (pop ke baad it kachra).
 > copy lo (auto it = q.front()) ya pehle padho phir pop. tests sanyog se pass ho jaate, isliye chhupa rehta (rotting REDO_1).
+>
+> </details>
 
 ```
    Q2b BFS ke ANDAR: PLAIN ya LEVEL-ORDER? (rotting me chhoota tha)

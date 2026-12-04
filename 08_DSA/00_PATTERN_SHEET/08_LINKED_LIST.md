@@ -6,13 +6,28 @@
 >
 > **KAB:** node / next diya · middle · cycle · ulta karo · nth from end · do list jodo
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - head khud badal jaaye tab: [6]->[1]->NULL me se val 6 wale dabbe hatane hain. dabbe aur teer bana, bina kisi extra dabbe ke dry run kar: head ke liye alag `if` likhna pada? ab sabse aage ek nakli dabba [0] laga ke wahi kar: alag `if` bacha? aakhir me asli head kahan se padhoge? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > **★ DHYAAN:** jodna / hatana -> DUMMY node (head bhi badal sakta)
+>
+> </details>
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - gol list me ghere ka PEHLA dabba dhoondhna: [3]->[2]->[0]->[-4], aur -4 ka teer wapas 2 pe. dabbe aur teer bana, slow 1 teer, fast 2 teer chala: kahan mile? ab ek naam head pe, ek milne wale dabbe pe, dono 1-1 teer chala: kahan takraaye, wo ghere ka kaunsa dabba hai? dekh.
+> - agar sawaal sirf "ghera hai ya nahi" poochhe: milne ke baad wala ye doosra kadam chahiye bhi? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > **★ EDGE (fast-slow):** loop ka SHURU chahiye -> milne ke baad slow ko HEAD pe, dono 1-1 step.
 >
 > sirf "loop hai ya nahi" poocha to ye step nahi chahiye.
+>
+> </details>
 
 ### LOOP-CONDITION (while me kya likhun)
 

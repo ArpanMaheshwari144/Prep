@@ -10,11 +10,25 @@
 
 ### 2 EDGE
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Sabse pehle map me kya rakhna: nums = [3], K = 3. map ka dabba aur sum ka dabba bana, map bilkul khaali se shuru kar, dry run kar: sum 3 hua, sum - K map me mila? count kitna aaya, aur [3] khud K hai ya nahi? ab map me pehle se 0 ek baar likh ke chala. dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > **★ EDGE (prefix + hashmap, sum == K):** map[0] = 1 se SHURU karo. [3], K=3: bina iske poora-array wala case chhoot jaata.
+>
+> </details>
 
-> [!WARNING]
+> [!TIP]
+> **COPY PE CHALAO (poore pattern ke liye)**
+> - Minus number ka bacha: x = -2, m = 5. number line bana ... -5 ... 0 ... 5 ..., haath se gin -2 apne se neeche wale 5 ke guna se kitna upar hai (yahi asli bacha). phir likh C++ me -2 % 5 kya deta. dono same? haath wala bacha laane ke liye -2 % 5 me kya jodoge, aur phir kya karoge ki x = 7 (pehle se plus) pe bhi wahi formula sahi de? 7 pe chala ke dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
 > **★ EDGE (C++ %):** minus % minus deta (-2 % 5 = -2) -> ((x % m) + m) % m  (divisible-by-k remainder).
+>
+> </details>
 
 #### ── FAMILY: "assign PEHLE, update BAAD" (pehle current index ka result rakho, PHIR running value badlo) ──
 
