@@ -95,6 +95,8 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
 
 - **[KAHANIYAN](04_HLD/KAHANIYAN)** — tool kaise bana, sirf jaankari ke liye (interview ka sawaal nahi): [Redis](04_HLD/KAHANIYAN/redis.md) · [Kafka](04_HLD/KAHANIYAN/kafka.md) · [RabbitMQ](04_HLD/KAHANIYAN/rabbitmq.md)
 
+- ★ **[TECH BLOGS](04_HLD/TECH_BLOGS.md)** — company ke asli blog, design ke hisaab se ek jagah (Kafka: LinkedIn + docs · chat: Discord · Uber: H3 · Netflix: Open Connect · payment: Razorpay · TOTP). Khaali time me ek din ek link; interview me "LinkedIn ne likha tha" bol sako.
+
 
 > ★ Live chala ke dekha: [04 caching](04_HLD/FOUNDATIONS/04_caching.md) (Redis eviction, failover) · [07 message-queues](04_HLD/FOUNDATIONS/07_message_queues.md) (Kafka replay, rebalance)
 
