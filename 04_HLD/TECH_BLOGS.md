@@ -7,6 +7,14 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 - awesome-scalability: https://github.com/binhnguyennus/awesome-scalability (padhne wala page: https://binhnguyennus.github.io/awesome-scalability/)
 - awesome-engineering-articles: https://github.com/ashishps1/awesome-engineering-articles
 
+## Company ke ghar (poora blog, ghoomne ke liye)
+- Netflix: https://netflixtechblog.com/
+- LinkedIn: https://www.linkedin.com/blog/engineering
+- Uber: https://www.uber.com/blog/engineering/
+- Discord: https://discord.com/category/engineering
+- Stripe: https://stripe.com/blog/engineering
+- Spotify: https://engineering.atspotify.com/
+
 ## 12 Kafka
 - Kafka docs, design wala hissa (Kafka khud kuch nahi karta, padhne wala commit karta): https://kafka.apache.org/documentation/#design
 - LinkedIn: Kafka kaise chalate (100+ cluster, 7 trillion message roz): https://engineering.linkedin.com/teams/data/data-infrastructure/streams/kafka
