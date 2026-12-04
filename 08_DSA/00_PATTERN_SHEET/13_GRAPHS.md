@@ -475,7 +475,7 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. numCourses=3, prereq [[1,0],[2,1]]: har jodi se u (pre) aur v (course) nikaal, teer u -> v bana
+> 1. numCourses=3, prereq [[1,0],[2,1]] likh. sawaal padh: [1,0] ka matlab kya, 1 lene se pehle kaunsa padhna padega? dono course ke gole bana, teer PEHLE padhne wale se BAAD wale ki taraf. ab jodi me dekh: pehle wala course it[0] pe baitha ya it[1] pe? wahi tera u (teer ka shuru), doosra v
 > 2. adj list aur indegree line likh
 > 3. indegree 0 wale queue me daal
 > 4. pop, ans me likh, adj ke har node ka indegree ghata, 0 hua to daal
