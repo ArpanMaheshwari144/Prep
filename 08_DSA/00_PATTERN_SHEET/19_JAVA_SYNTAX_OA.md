@@ -161,4 +161,5 @@ long big = 1L * a * b;   // overflow se bachao
 - `Integer` aur `String` ko `==` se mat milao, `.equals()` lagao.
 - PriorityQueue default CHHOTA pehle (C++ ulta).
 - C++ `priority_queue<int, vector<int>, greater<int>>` = MIN heap = Java ka seedha `new PriorityQueue<>()`. `greater` dekh ke max mat samjho (3-Dec grill me ulta padha).
+- Heap me `new int[]{key, ginti}` daala to comparator usi pe jo chahiye: ginti se = `a[1] - b[1]` (4-Dec TopK me `a[0]` likha, number se sort ho gaya). `poll()` = top + pop ek saath, `peek()` = sirf dekho.
 - `list.get(i)` size se bahar = IndexOutOfBounds. `i < Math.min(n, list.size())`.

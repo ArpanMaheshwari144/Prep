@@ -12,7 +12,27 @@ import java.util.*;
 public class TopKFrequent {
 
     static int[] topKFrequent(int[] nums, int k) {
-        return new int[0];
+        HashMap<Integer, Integer> mp = new HashMap<>();
+        for (int num : nums) {
+            mp.put(num, mp.getOrDefault(num, 0) + 1);
+        }
+
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[1] - b[1]);
+        for(Map.Entry<Integer, Integer> e : mp.entrySet()){
+            pq.add(new int[]{e.getKey(), e.getValue()});
+            if(pq.size() > k){
+                pq.poll();
+            }
+        }
+
+        int[] numbers = new int[k];
+        int i=0;
+        while(!pq.isEmpty()){
+            int[] top = pq.poll();
+            numbers[i] = top[0];
+            i++;
+        }
+        return numbers;
     }
 
     // ---- test helper (ise mat chhed) ----
