@@ -32,13 +32,19 @@ saath me:
   · match khatam: parchi (game server / Redis) -> line (Kafka) -> Cassandra
   · user ki profile: Postgres (seedha SQL)
 
- 1   America ka ladka Mumbai match me, ping 300    ->  America wala America server pe; akela 3 wale squad me (region matchmaking, squad fill)
- 2   100 logon ko 99-99 ki khabar, phone garam     ->  khula taar + sirf aas-paas walon ko (WebSocket / UDP, area of interest)
- 2b  har kadam pe 120 ms, kichad me chalna         ->  player turant apni screen pe chale, server peeche hisaab kare (client-side prediction)
- 3   hacker ka phone bole "goli lagi"              ->  server line kheenche, deewar, gudda (hit validation, hitbox)
- 3b  phone pe 3 kadam aage, server bole ruk gaya   ->  server ki maano, 3 kadam peeche; goli ke pal tak rewind (reconciliation, lag compensation)
- 4   1 second me 500 meter                         ->  Koramangala se Whitefield namumkin, phenk do, ban (movement validation)
+ 1   America ka ladka Mumbai match me, ping 300    ->  America wala America server pe, design India tak (region matchmaking)
+ 1b  akela banda, squad me 4 nahi                  ->  random 3 wale squad me daalo; 2-3 ka squad bhi chale (squad fill)
+ 2   100 logon ko 99-99 ki khabar, phone garam     ->  khula taar + sirf aas-paas walon ko event (WebSocket / UDP, area of interest)
+ 2b  har kadam pe 120 ms, kichad me chalna         ->  turant screen pe chalo, server peeche line se andaza (client-side prediction)
+ 2c  aas-paas kitna door tak                       ->  ~500 m - 1 km; round me bola 150-200 m (area of interest radius)
+ 3   hacker ka phone bole "goli lagi"              ->  server line kheenche, deewar, gudda; upar = headshot (hit validation, hitbox)
+ 3b  phone pe 3 kadam aage, server bole ruk gaya   ->  server sach, 3 kadam peeche; goli ke pal tak rewind (lag compensation)
+ 4   1 second me 500 meter                         ->  Koramangala se Whitefield namumkin: update phenk do (movement validation)
+ 4b  ping chhoota, server andha, Arpan mar gaya    ->  logs + users ki report se pakdo: kills radd, agle match ban (offline review)
  5   chicken dinner pe lakhon likhai, DB ghuta     ->  match me parchi, end pe line + copy, dheere DB (batch, Kafka, Cassandra)
+ 5b  har coordinate kyun likhna                    ->  hacker ka pattern: parchi (Redis) aakhri jagah -> Kafka batch -> Cassandra
+ 5c  match khatam pe kya dikhana                   ->  sirf kills + aakhir tak bachi team = winner; damage / rank nahi
+ 5d  user ki profile kahan                         ->  seedha SQL (Postgres); kuch rakhna pade to Redis cache
 ```
 
 ████████████████████████████████████████████████

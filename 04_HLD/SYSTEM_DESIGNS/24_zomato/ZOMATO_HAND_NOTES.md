@@ -30,15 +30,19 @@ saath me:
   · AWS RDS Postgres (2 replica) <-- ek counter: Burger Singh ke aaj ke burger
   · order: counter pe ginti ghatao (stock ho to) --> order placed --> Burger Singh ka app --> driver (5 km)
 
- 0   menu baar-baar DB se                         ->  menu Redis me, menu badle to job DB se cache update kare (cache + write pe update)
- 1   15 km ke restaurant kaise                    ->  lat / long se gola, area ki ek list cache me, TTL, band = "closed" nishaan (area list cache)
- 2   Neha kinare pe, Whitefield bahut bada        ->  bade area ke andar chhote area, har ek ki apni list (grid / geohash cell, Uber jaisa)
- 3   order Burger Singh tak                       ->  accept (auto / restaurant) -> notification -> ready -> 5 km ke driver -> delivering (order status flow)
+ 0   menu baar-baar DB se                         ->  menu Redis me (TTL 3-4 min), menu badle to DB se cache update (writes kam)
+ 0b  DB kaunsa                                    ->  1 lakh tak, peak 50 hazaar: Cassandra nahi, AWS RDS Postgres + 2 replica
+ 1   15 km ke restaurant kaise                    ->  lat / long se 15 km gola; band hatao nahi, "closed" mark (onboarding ka time)
+ 1b  Arpan, Rahul, Neha: 4 DB hit, list ek        ->  area ki list ek dabbe me (Redis) + TTL; DB badla to dabbe me closed (cache)
+ 1c  cache gira / expire pe sab DB pe             ->  gira = replica · stale = TTL · ek server lock leke laaye (stampede lock)
+ 1d  list aur tez chahiye                         ->  ek soch: list app me push (fan-out, Twitter jaisa); restaurant kam, isliye Redis
+ 2   Neha kinare pe, Whitefield bahut bada        ->  ek user ki ek location; area ke andar area, har cell ki list (geohash, Uber)
+ 3   order Burger Singh tak                       ->  accept -> notification -> ready -> 5 km ke driver -> delivering (status flow)
  4   burger ready, driver 15 min door             ->  quantity se ready time, driver ko wahi time bhejo (prep-time dispatch)
- 5   (khud accept wala restaurant) chup rahe      ->  2-3 min window, phir order fail, paisa nahi kata / wapas (accept timeout)
- 6   Diwali, 300 burger, 2 min me 800 log         ->  har order pe ginti atomic ghatao, stock tha to order placed (auto-accept), 0 pe out of stock; Kafka nahi (capacity gate)
+ 5   (khud accept wala restaurant) chup rahe      ->  2-3 min window, phir fail; paisa accept pe hi, kata to refund (accept timeout)
+ 6   Diwali, 300 burger, 2 min me 800 log         ->  300 hi andar (capacity gate), atomic ghatao, 0 = out of stock; auto-accept, Kafka nahi
  7   299 pe Arpan + Rahul ek pal me               ->  ek hi counter, check + ghatao ek saath, pehle wale ko (atomic decrement)
- 8   aakhri burger bika, Redis menu purana      ->  ginti sirf DB me, out of stock pe event, Redis ki parchi phaad + peeche milaan job (cache invalidation)
+ 8   aakhri burger bika, Redis menu purana        ->  ginti sirf DB me; event se Redis parchi phaad + milaan job (cache invalidation)
 ```
 
 **Arpan ka nichod:** "Yahan do system design hain: ek user ke order ka (Arpan wala), ek restaurant aur driver ka (Zomato andar wala). User ko driver kaun hai ye sab nahi dikhta, restaurant ko dekhna padta. Zomato andar kya karta mujhe nahi pata, docs padh ke jawab nahi dunga; main hota to ye karta."

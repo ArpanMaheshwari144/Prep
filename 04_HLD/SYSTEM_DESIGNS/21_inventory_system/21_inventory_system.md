@@ -38,17 +38,24 @@ saath me:
   · 5 se kam to alert
   · pehle apna shehar, phir main warehouse
 
- 1   do log ek pal me aakhri iPhone              ->  "ek kam karo sirf tab jab 1 ho" (atomic conditional update)
- 1b  Buy dabaya, pay hua nahi                    ->  cart me hai, kharida nahi; ginti pay pe
- 1c  dono ne pay kiya, ek ko iPhone              ->  doosre godown se de do, ya cancel + refund
- 2   sale, 2 lakh Pay ek row pe, taala           ->  1000 ko 5 dabbe, har counter apna (sharded counter)
+ 1   Buy dabaya, battery khatam, pay nahi        ->  cart me hai, kharida nahi; ginti pay pe ghate (koi reserve nahi)
+ 1b  do log ek pal me aakhri iPhone              ->  "ek kam karo sirf tab jab 1 ho" (atomic conditional update)
+ 1c  pay ho gaya, parcel kal niklega             ->  pay pe hi ginti ghatao, Ravi ke naam ka thappa (allocated)
+ 1d  dono ne pay kiya, ek ko iPhone              ->  doosre godown se de do, nahi to cancel + refund; chhota store arrange kare
+ 2   sale, 50-60 hazaar Pay ek row pe, taala     ->  1000 ko 5 dabbe, har counter apna (sharded counter)
  2b  dabba 3 khaali, baaki me 150                ->  doosre dabbe pe mod do, out of stock tab jab sab 0
- 2c  sab dabbe 0, ek cancel                      ->  stock me +1, jo pehle pay kare uska (restock)
- 3   rack pe 48, system me 50                    ->  har bill ledger me, raat ka chhotu milaye (reconciliation)
- 4   Bangalore khaali, Delhi 50, Mumbai 10       ->  pehle apna shehar, phir main warehouse (hub and spoke)
- 5   30-40 lakh sirf page dekh rahe              ->  cache / Redis, asli jaanch Pay pe
- 6   return aate hi +1, tooti screen Priya ko    ->  jaanch darwaze pe, ginti sirf bechne layak ki
- 7   5 se kam, ab kya                            ->  alert kai raaston se, grahak mat roko
+ 2c  sab dabbe 0, ek cancel                      ->  stock me +1 (kisi dabbe ka nahi), jo pehle pay kare uska (restock)
+ 2d  sale me phone hi kam pad gaye               ->  pehle se zyada mangwao (forecast), khatam = out of stock
+ 3   rack pe 48, system me 50                    ->  har bill register me, raat ka chhotu milaye (stock ledger, reconciliation)
+ 4   Bangalore khaali, Delhi 50, Mumbai 10       ->  pehle apna shehar, phir main warehouse; Delhi / Mumbai se = FR (hub and spoke)
+ 4b  Delhi se Bangalore pahunchega kaise         ->  delivery alag system, inventory ke scope se bahar
+ 5   30-40 lakh sirf page dekh rahe              ->  banner / copy = cache (Redis), page pe thodi purani ginti chale
+ 5b  andar bik gaye, Nattu kaka ki parchi pe 3   ->  Bagha bhejo: ginti badli to parchi phaado (cache invalidation)
+ 5c  Bagha pahuncha nahi, Priya ne Pay dabaya    ->  faisla Jethalal ka: Pay pe andar pooch lo (DB atomic), parchi sirf dekhne ko
+ 6   return aate hi +1, tooti screen Priya ko    ->  jaanch darwaze pe, ginti sirf bechne layak ki, kharab alag (damaged)
+ 7   5 se kam, ab kya                            ->  grahak mat roko, saare godown ka jod; alert line me (Kafka), email / SMS
+ 7b  naya stock kab                              ->  jaldi aaye to order lo (backorder), der = out of stock; mangwana = purchase team
+ 7c  email server down                           ->  2-3 email server + SMS, siren; manager se CTO tak (escalation, failover)
 ```
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)

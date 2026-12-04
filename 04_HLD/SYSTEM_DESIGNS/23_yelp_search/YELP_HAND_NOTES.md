@@ -30,11 +30,14 @@ saath me:
   · badlaav aate hi change event (+ raat ki job, jo chhoota wo bhi)
   · Postgres = asli sach (naam, menu, khula / band)
 
- 1   "burger" pe 8 sec, "burgr" pe zero          ->  aas-paas ke restaurant (geohash, Uber jaisa) + Elasticsearch, kuch bhi likho sahi option (geo filter, fuzzy)
+ 1   "burger" pe 8 sec, "burgr" pe zero          ->  aas-paas (geohash) + Elasticsearch, galat spelling bhi (geo filter, fuzzy)
+ 1b  aas-paas kam restaurant mile                ->  hexagon ka ghera bada karte jao, phir rating se sort (H3 k-ring)
+ 1c  DB kaunsa                                   ->  writes kam, NoSQL nahi: AWS RDS Postgres = asli sach, search ES pe
  2   Burger Singh band, search me abhi bhi       ->  Postgres aur ES sync, band dukaan "Closed" dikhe, Zomato jaisa (DB -> search sync)
- 3   dopahar ka naya burger, ES ko raat 2 baje   ->  badlaav aate hi event, raat ki job bhi chale (change event, reconciliation)
- 4   300 m wali 4.6 star 15ve number pe          ->  sort user chune, server saare pe sort kare, phone ko pehle 10 (server-side sort + pagination)
- 5   10 user "11 baje", 1 user "9 baje"        ->  pehle maalik ka likha time, nahi to saare review ka itihaas (owner-verified > crowdsourced)
+ 3   dopahar ka naya burger, ES ko raat 2 baje   ->  badlaav aate hi event ES ko + raat ki job jo chhoota (change event, reconciliation)
+ 3b  Kafka chahiye?                              ->  numbers dekh ke: 10-20 hazaar seedha sambhle, Kafka nahi; 1 lakh peak pe socho
+ 4   300 m wali 4.6 star 15ve number pe          ->  sort user chune (rating / doori), server sort kare, phone ko pehle 10 (pagination)
+ 5   10 user "11 baje", 1 user "9 baje"          ->  maalik ka likha sach, nahi to saare saal ke review (owner-verified > crowdsourced)
 ```
 
 **Arpan ka nichod:** "Yelp = Uber aur search ka mixture. Aas-paas ka salon / restaurant dhoondho, rating padho, wahan chale jao ya contact karo. Uber me driver chalta, yahan dukaan khadi rehti; isliye bas aas-paas + search."

@@ -20,12 +20,14 @@ phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (o
             train me jinka net chalu  -->  server  -->  jo bhi is train ko dekh raha, uske phone pe push
             list kahan se: route ke tukdon me, railway / shehar / Jio se, naya-hata tower aata rahe
 
- 1   net band, GPS band, train kahan              ->  phone kis tower se juda, list se jagah, range jitna andaza (cell ID)
- 2   outer pe 25 min ruki, timetable bole aage    ->  asli khabar jeete, "delayed by X min" + expected (ETA)
- 3   Arpan ka net band, Jio data nahi deta        ->  train me jinka net chalu wo bhejein, server sabko push (crowdsourcing)
+ 1   net band, GPS band, train kahan              ->  phone kis tower se juda, list se jagah, range 5-10 km ka andaza (cell ID)
+ 1b  GPS kyun nahi                                ->  battery khaaye, gaon me band, lohe ka dabba = signal kamzor; tower bhar-bhar ke
+ 2   outer pe 25 min ruki, timetable bole aage    ->  timetable = andaza; asli khabar jeete, "delayed by X min" + expected (ETA)
+ 3   Arpan ka net band, Jio data nahi deta        ->  jinka net chalu wo bhejein, server push; dekhne wale ka net chahiye (crowdsourcing)
  4   tower ki list kahan se                       ->  route ke hisaab se tukdon me jodo, list phone me (offline lookup)
- 4b  5 bande saalon, Jio naya tower lagaye        ->  railway se list + updates (data partner, data refresh)
- 4c  railway ke paas sab nahi                     ->  shehar ki authority / Jio, jo mile jodo (kai source)
+ 4b  5 bande saalon, Jio naya tower lagaye        ->  railway ke paas permission ka record: list + mail pe updates (data partner)
+ 4c  railway ke paas sab nahi                     ->  shehar ki authority (MCD / BMC) ya Jio, jo mile jodo (kai source)
+ 4d  reel ka raasta (jaancha nahi)                ->  doston ke phone me GPS + tower ID saath record, logon ke safar se naqsha
 ```
 
 ## FR / NFR (interview me pehle 2 minute)
