@@ -166,6 +166,8 @@ Parchi rakh le apne paas. Ye kaam ho gaya, to maine likh liya aur likh ke kahin 
 
 **Arpan:** Kafka ek surang hai: andar bike aa rahi, surang ko nahi pata bike ka kya hua; wo kahin aur kuch likhta nahi, bas apni log file rakhta hai. To worker OTP uthaye, SMS company ko bheje, TAB commit kare. Beech me gira to commit hua hi nahi, Kafka wahi OTP agle worker ko de dega.
 
+**Arpan (ek aur misaal, 4-Dec raat):** Kafka ek banda hai jo register leke baitha hai, mundi neeche karke bas likhta rehta hai. Use pareshaan mat karo, wo kisi ko bulane nahi jaata. Kuch chahiye to khud page palto aur padh lo; kahan tak padha, ye bhi padhne wala khud batata hai (commit).
+
 Ek aur raasta: DB me har khabar ka `sent = false / true` (sach DB me). Ek chhotu dekhta rahe ki kaun bahut der se false pada hai, use dobara bhej de.
 
 *Technical me:* surang = Kafka broker sirf log rakhta, bahar kisi ko call nahi karta (Redis me bhi nahi likhta) · "bhejo, TAB commit" = offset commit processing ke BAAD (at-least-once) · commit se pehle gira = dobara milega, do baar gaya to upar wali parchi (idempotency) · "chhotu dekhe false" = reconciliation job.
