@@ -1,0 +1,30 @@
+# TECH BLOGS: ek jagah, design ke hisaab se
+
+Office me khaali time ho to ek din ek link. Interviewer poochhe to bol sako: "LinkedIn ne apne blog me ye likha tha".
+Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka blog / official docs, code ka link nahi.
+
+## Sab ek jagah (poori duniya ka maal, topic ke hisaab se)
+- awesome-scalability: https://github.com/binhnguyennus/awesome-scalability (padhne wala page: https://binhnguyennus.github.io/awesome-scalability/)
+- awesome-engineering-articles: https://github.com/ashishps1/awesome-engineering-articles
+
+## 12 Kafka
+- Kafka docs, design wala hissa (Kafka khud kuch nahi karta, padhne wala commit karta): https://kafka.apache.org/documentation/#design
+- LinkedIn: Kafka kaise chalate (100+ cluster, 7 trillion message roz): https://engineering.linkedin.com/teams/data/data-infrastructure/streams/kafka
+- LinkedIn: Running Kafka at scale: https://engineering.linkedin.com/kafka/running-kafka-scale
+
+## 14 Chat
+- Discord: trillions message kaise rakhe (Cassandra se ScyllaDB): https://discord.com/blog/how-discord-stores-trillions-of-messages
+- Discord: itne message me search kaise: https://discord.com/blog/how-discord-indexes-trillions-of-messages
+
+## 15 Uber
+- Uber H3 (sheher ko hexagon ke dabbon me baanto): https://www.uber.com/us/en/blog/h3/
+
+## 18 Netflix
+- Open Connect (Netflix ka apna CDN, ISP ke andar dabba): https://openconnect.netflix.com/en/
+- Open Connect overview (PDF, chhota): https://openconnect.netflix.com/Open-Connect-Overview.pdf
+
+## 06 Payment
+- Razorpay: UPI payment fail kyun hote: https://razorpay.com/blog/tackling-upi-payment-failures-with-razorpay/
+
+## Design se bahar (jaankari)
+- TOTP: authenticator ka number bina net ke kaise chalta (chaabi + ghadi): https://datatracker.ietf.org/doc/html/rfc6238
