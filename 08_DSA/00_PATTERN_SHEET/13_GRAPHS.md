@@ -930,7 +930,19 @@ ans = dist[3] = 700
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. sheet ka input n=4, 0->1(100), 1->2(100), 2->0(100), 1->3(600), 2->3(200), src 0, dst 3, k=1: adj likh (sirf ek taraf)
+> 1. sheet ka input n=4, 0->1(100), 1->2(100), 2->0(100), 1->3(600), 2->3(200), src 0, dst 3, k=1. pehle copy pe ye graph bana, phir adj likh (sirf ek taraf):
+>
+> ```
+>           100          100
+>      0 ---------> 1 ---------> 2
+>      ^            |            |
+>      |            | 600        | 200
+>      |            v            |
+>      |            3 <----------+
+>      |                         |
+>      +---------- 100 ----------+      (2 -> 0)
+> ```
+>
 > 2. dist line bhar (src pe kya, baaki pe kya?); queue me {stops, {node, dist}} kya daaloge
 > 3. pop: stops k se zyada? to kya? warna har padosi: is entry ki apni dist + kiraya, dist[padosi] se sasta? to badal, daal (stops ek badha ke)
 > 4. queue khaali tak; har pop pe stops aur dist likh
