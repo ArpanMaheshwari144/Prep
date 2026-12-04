@@ -29,6 +29,10 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 ## 15 Uber
 - Uber H3 (sheher ko hexagon ke dabbon me baanto): https://www.uber.com/us/en/blog/h3/
 
+## Elasticsearch (Foundations 12 · Yelp / news / e-com / YouTube)
+- Uber: Search platform kaise bana (Elasticsearch se shuru): https://www.uber.com/ca/en/blog/evolution-of-ubers-search-platform/
+- Uber: real-time predictions ELK se (Elasticsearch, Logstash, Kibana): https://www.uber.com/us/en/blog/elk/
+
 ## 18 Netflix
 - Open Connect (Netflix ka apna CDN, ISP ke andar dabba): https://openconnect.netflix.com/en/
 - Open Connect overview (PDF, chhota): https://openconnect.netflix.com/Open-Connect-Overview.pdf
