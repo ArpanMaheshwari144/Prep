@@ -147,9 +147,6 @@ kyun: "AABA" (index 0..3) me ek B ko A banao -> "AAAA" = 4
   maxLen 5 tabhi banega jab koi char sach me 4 baar aaye (maxFreq = 4)
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** `windowLen - maxFreq` = kitne char badalne padenge. Ye `> k` hua to shrink.
-
 **CODE**
 ```cpp
 int characterReplacement(string s, int k) {
@@ -205,9 +202,6 @@ kyun: index 4..9 = 0,0,1,1,1,1: do zero flip -> 6 lagaatar 1
 > **CORE LEARNING:** ans UNCONDITIONAL update (bina kisi shart ke).
 >
 > kyun: upar while(zeroCount>k) shrink ke BAAD window HAMESHA valid (<=k) -> yahan pahunchte hi valid -> condition faltu.
-
-> [!IMPORTANT]
-> **CHAABI:** map ki jagah ek `zeroCount`. `zeroCount > k` hua to shrink.
 
 **CODE**
 ```cpp
@@ -390,9 +384,6 @@ DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
 
 **FAMILY:** fruit-into-baskets · longest-k-distinct · (koi bhi "exactly K" -> atMost(k)-atMost(k-1))
 
-> [!IMPORTANT]
-> **CHAABI:** exactly(k) = atMost(k) - atMost(k - 1).
-
 **CODE**
 ```cpp
 int atMostK(vector<int> &fruits, int k) {
@@ -513,9 +504,6 @@ kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
 >
 > SHORTEST (ye / min-window):  window CHHOTA chahiye -> VALID hote hi record + shrink (chhota karte jao jab tak valid) ->
 > record ANDAR (shrink loop ke andar, har step).   <- YE wahi.
-
-> [!IMPORTANT]
-> **CHAABI:** SHORTEST: valid hote hi record + shrink, ans `while` ke ANDAR. (LONGEST me ans `while` ke BAAD.)
 
 **CODE**
 ```cpp
@@ -667,9 +655,6 @@ answer = Total - minSum = 22 - 10 = 12   (tarika 4: peeche ke 5 + 6 + 1)
 
 **FAMILY:** fixed-size SW + COMPLEMENT trick ("kya NAHI liya" gino). trap = k cards TOTAL (dono end milake), na har end se k.
 
-> [!IMPORTANT]
-> **CHAABI:** ulta socho: jo NAHI liye wo beech ki lagaatar window (size n - k). Answer = Total - min.
-
 **CODE**
 ```cpp
 int minSumK(vector<int> &nums, int k) {
@@ -805,9 +790,6 @@ DRY-RUN [10,5,2,6], k=100:
     j=3  prod 60               window [5,2,6]       +3   count 8
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** `count += j - i + 1`: j pe khatam hone wale saare subarray.
-
 **CODE**
 ```cpp
 int numSubarrayProductLessThanK(vector<int> &nums, int k) {
@@ -934,9 +916,6 @@ e.g. "aaacb" -> 3 · kyun: "aaacb", "aacb", "acb" me teeno; "cb" ya usse chhote 
   ans = 0 + 0 + 1 + 2 + 3 + 4 = 10
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** LC-76 ka same code, bas answer `ans += i`, `while` ke BAAD.
-
 **CODE**
 ```cpp
 int minWindow(string s, string t) {
@@ -1010,9 +989,6 @@ LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badh
 > [!IMPORTANT]
 > **★ FIXED window = WHILE nahi, ek IF kaafi:** window poori (p.size()) hote hi usi if me i++, neeche j++ ->
 > window hamesha p.size() ki rehti, isse badi kabhi nahi. isliye map banaya: dono barabar size, seedha mp1 == mp2.
-
-> [!IMPORTANT]
-> **CHAABI:** do map (p ki ginti, window ki ginti). Aana +1, jaana -1. Window fixed p.size() -> `if`, phir `mp1 == mp2`.
 
 **CODE**
 ```cpp
@@ -1167,9 +1143,6 @@ ans = [3, 3, 5, 5, 6, 7]
 > **CORE :** nums[i] aaya -> usse CHHOTE back-wale BEKAAR (jab tak nums[i] zinda, wo max ban hi nahi sakte) -> pop_back.
 
 **FAMILY:** MIN chahiye -> pop_back condition ULTA (nums[back] >= nums[i]).
-
-> [!IMPORTANT]
-> **CHAABI:** deque me INDEX, values ghatte kram me, front = max. Front se purana hatao, peeche ke chhote pop + push.
 
 **CODE**
 ```cpp

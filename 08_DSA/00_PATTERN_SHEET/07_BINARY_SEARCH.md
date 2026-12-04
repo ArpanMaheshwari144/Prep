@@ -722,9 +722,6 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 > [!IMPORTANT]
 > **PEHCHAAN:** array SORTED NAHI, phir bhi O(log n) maanga = binary search. Mid pe dekh ke ek aadha phenk sako (chadhaai -> choti right me pakka) to BS lagta hai, sorted hona zaroori nahi.
 
-> [!IMPORTANT]
-> **CHAABI:** mid ko `mid + 1` se compare: CHADHAAI (`nums[mid] < nums[mid+1]`) -> `low = mid + 1`; DHALAAN -> `high = mid`.
-
 **CODE**
 ```cpp
 int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges ke bahar -inf

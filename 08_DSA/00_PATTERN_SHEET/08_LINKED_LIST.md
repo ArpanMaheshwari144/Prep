@@ -191,9 +191,6 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 > PHASE-1: slow 1, 3, 2, 4 · fast 3, 4, 4, 4 -> 4 pe mile
 > PHASE-2: slow 0 -> 1 -> 3 -> 2 · fast 4 -> 2 -> 4 -> 2 -> 2 pe mile = jawab 2
 
-> [!IMPORTANT]
-> **CHAABI:** value = POINTER (`i -> nums[i]`), cycle ki ENTRY = duplicate. PHASE-1 slow/fast milao, PHASE-2 `slow = 0`, dono 1-1 kadam, jahan mile wahi jawab.
-
 **CODE**
 ```cpp
 int findDuplicate(vector<int> &nums) {

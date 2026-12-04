@@ -327,9 +327,6 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
    maxOverlap = 2 -> 2 rooms
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** har start `+1`, har end `-1` ordered `map` me; time ke kram me running `overlap`, uska MAX = rooms.
-
 **CODE**
 ```cpp
 int minMeetingRooms(vector<int> &start, vector<int> &end) {

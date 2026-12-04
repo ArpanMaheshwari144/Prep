@@ -400,9 +400,6 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 > **FARAK (subarray sum = k se):**
 > start: mp[0] = 1 ki jagah mp[0] = -1   (index -1: shuru se i tak ka tukda, lambai = i + 1)
 
-> [!IMPORTANT]
-> **CHAABI:** map `{prefixSum -> PEHLA index}`. `sum - k` mila to lambai `i - mp[sum - k]`.
-
 ### SUM - K KYUN CHALTA HAI (upar SUBARRAY SUM = K wali hi trick)
 
 ```

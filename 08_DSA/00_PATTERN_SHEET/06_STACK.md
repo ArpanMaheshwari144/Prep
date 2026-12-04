@@ -566,9 +566,6 @@ PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
     NS = [1, 6, 4, 4, 6, 6]
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** Har bar pe KHADE ho: PS (peeche ka chhota) + NS (aage ka chhota), INDEX store. `width = ns[i] - ps[i] - 1`, area = `heights[i] * width`, sabka max.
-
 **CODE**
 ```cpp
 vector<int> nextSmaller(vector<int> &heights) {

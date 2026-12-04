@@ -937,8 +937,6 @@ max abhi current deewar ko shaamil kiye bina -> milne ki jagah galat -> ek khamb
 ```
 
 > [!IMPORTANT]
-> **CHAABI:** faisla DEEWAR pe: `height[left] <= height[right]` -> chhoti deewar wali taraf niptao (paani = `leftMax - height[left]`). Doosri taraf mirror.
->
 > bar i ke upar paani = min(leftMax[i], rightMax[i]) - height[i]   (min: chhoti side se bah jaata)
 > O(n) space wala: leftMax[] aage se, rightMax[] peeche se, ans += min(..) - height[i]
 
@@ -1047,9 +1045,6 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 > [!IMPORTANT]
 > **★ ARPAN-LINE (jisse ye derive hua):** "beech wala khada ho ke dono taraf poochta --
 > 'tum dono same ho? aa jao mere paas'. same hue -> palindrome bana -> phir agli jodi se poochta."
-
-> [!IMPORTANT]
-> **CHAABI:** har CENTER se phailo: odd `solve(i, i)`, even `solve(i, i + 1)`; HAR match pe `count++`.
 
 **CODE**
 ```cpp

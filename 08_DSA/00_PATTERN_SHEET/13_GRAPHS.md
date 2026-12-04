@@ -982,9 +982,6 @@ ans = dist [0,3,1,4]
        (4, node3) nikla -> khatam
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** BFS + 2 swap: `queue` -> min-heap `{dist, node}`, `visited` -> `dist[]` + RELAX `wt + it.second < dist[it.first]` -> update, phir push.
-
 **CODE**
 ```cpp
 vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
@@ -1095,9 +1092,6 @@ ans = dist[3] = 700
      {2,2,2} -> stops 2 > 1, chhoda
      ans 6
 ```
-
-> [!IMPORTANT]
-> **CHAABI:** queue me `{stops, {node, dist}}`; nikalte hi `if (stops > k) continue`; aage badhne ke liye QUEUE wali dist + edge (dist[node] nahi); `< dist[v]` ho to update + push `stops + 1`.
 
 **CODE**
 ```cpp

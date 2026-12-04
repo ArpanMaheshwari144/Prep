@@ -703,9 +703,6 @@ add 5,15,1,3
          maxH{3,1} minH{5,15} -> med (3+5)/2 = 4 ✓
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** do team: `maxHeap` = CHHOTI team, `minHeap` = BADI team. Placement `maxHeap.top() >= num` -> maxHeap, warna minHeap; phir 2 balance-if (farak <= 1, extra maxHeap me). Size barabar -> dono top ka average, warna `maxHeap.top()`.
-
 **CODE**
 ```cpp
 class MedianFinder {
@@ -833,9 +830,6 @@ heap (3,b)(3,a)
   ( "aaab": (3,a)(1,b) -> R1 "ab",(2,a) -> size1, count2>1 -> "" )
 ```
 
-> [!IMPORTANT]
-> **CHAABI:** MAX-heap `{count, char}`, har round: do pop -> `ans` me, count `-= 1`, `>= 1` to wapas push. Aakhir akela bacha: `count > 1` -> `""`, warna jodo.
-
 **CODE**
 ```cpp
 string reorganizeString(string s) {
@@ -959,9 +953,6 @@ ans = 1 + 2 + 3 = 6
 > [!IMPORTANT]
 > **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
 > yahan niyam tay (hamesha min) + ORIGINAL padosi -> koi choice nahi -> heap se simulate
-
-> [!IMPORTANT]
-> **CHAABI:** MIN-heap `{val, idx}` (tie pe chhota idx apne aap pehle). Pop pe `vis[index] == false` tabhi lo, phir khud + `index-1` + `index+1` ko `vis` true.
 
 **CODE**
 ```cpp

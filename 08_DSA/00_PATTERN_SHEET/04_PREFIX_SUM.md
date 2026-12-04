@@ -248,9 +248,6 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 >
 > beech wala = k chahiye -> pichhla XOR = abhi ka XOR ^ k -> map me dekho kitni baar aaya -> idx 3 pe xorr = 2 -> 2 ^ 6 = 4 -> 4 pehle 2 baar (idx 0, idx 2) -> count += 2 ([2,2,6], [6])
 
-> [!IMPORTANT]
-> **CHAABI:** SUBARRAY-SUM-K ka copy: `count += mp[xorr ^ k]`, phir `mp[xorr]++`. (`a^b=c -> c^b=a`, isliye `- k` ki jagah `^ k`.)
-
 **CODE**
 ```cpp
 int subarrayXorK(vector<int> &nums, int k) {
