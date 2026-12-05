@@ -384,6 +384,8 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 - **e.g.** `[1,8,6,2,5,4,8,3,7] -> 49`
 - **kyun:** index 1 (8) aur index 8 (7): min 7 x doori 7 = 49
 
+**PATTERN SEEDHA DIKHTA** (Arpan, 5-Dec, brute ki zaroorat nahi): dono kinaaron pe i aur j khade karo -> paani = min(dono) x beech ki doori, max me rakho -> jo deewar CHHOTI hai use andar khiskao (1, 7 se chhota -> 1 wala aage).
+
 ```
 unchai
   8 |     #              #
