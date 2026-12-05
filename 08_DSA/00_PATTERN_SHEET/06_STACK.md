@@ -103,6 +103,10 @@ DRY-RUN [2,1,2,4,3]:
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+>
+> **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): [2,1,2,4,3] pe index aage bhaagta, jinka jawab abhi nahi mila (pehle 2, phir 1) unhe kahin RAKHNA padega. i = 2 pe 2 aaya to sabse pehle 1 ka jawab mila = jo ABHI daala wahi pehle chahiye = stack. (Pattern pehle se dimaag me tha isliye seedha stack pe kooda; kabhi kiya hi na ho to array / deque pe bhatakte.)
+>
+> **Ab copy pe kadam-ba-kadam:**
 > 1. nums = [2,1,2,4,3] ke khambe, neeche index. ans ke dabbe: bada na mile to kya, shuru se kya bharoge?
 > 2. khaali stack ka dabba. us me value rakhoge ya index, jab baad me ans me kisi ki jagah likhna hai?
 > 3. NEXT = aage dekhna, kis taraf se chaloge? i = 0: top padhne se pehle dabbe ka kya dekhoge? daal.
