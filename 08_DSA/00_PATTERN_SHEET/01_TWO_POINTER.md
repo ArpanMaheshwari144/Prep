@@ -937,7 +937,7 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 > 3. ab bina dono max alag nikaale: left, right ungli kahan? leftMax, rightMax, ans shuru me kya (abhi koi deewar dekhi nahi)? likh
 > 4. har kadam height[left] aur height[right] milao: jis taraf deewar chhoti, us taraf ke khambe ka paani abhi pakka tay? doosri taraf kya khada? dekh
 > 5. us taraf ka khamba apne taraf ke max se neecha hai to paani kitna? ooncha hai to paani milega, aur max ka kya? phir ungli andar
-> 6. table bana: left, right, kya hua, leftMax, ans. kab ruke, ungli kis khambe pe mili, wahan paani? sheet ke DRY RUN se milao
+> 6. apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column. kab ruke, ungli kis khambe pe mili, wahan paani? sheet ke DRY RUN se milao
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: faisla `leftMax <= rightMax` pe

@@ -383,7 +383,7 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [3,-1,4,-2,2,1], k = 4 likh; table bana: i, num, sum, sum-k, map me?, lambai, ans, map me daala
+> 1. nums = [3,-1,4,-2,2,1], k = 4 likh; apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column
 > 2. map {sum -> index}: shuru se wale tukde ke liye kaunsa sum kaunse index pe rakhna? soch
 > 3. har i pe sum nikaal, sum - k map me hai? mila to wo index tukde me hai ya uske pehle? lambai nikaal
 > 4. ans me max
@@ -461,7 +461,7 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,2,3,4,5], k = 3 likh; table bana: it, rem, partner, mp[partner], count, mp-after
+> 1. nums = [1,2,3,4,5], k = 3 likh; apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column
 > 2. har it ka remainder nikaal
 > 3. jod 3 se kate to remainders ka jod kya hona chahiye? partner remainder nikaal; remainder 0 wale ka partner kya? apne formula se check kar
 > 4. map {remainder -> kitne aaye}: har it pe partner ki ginti jodna aur apna remainder daalna, kis kram me? 3 (rem 0) pe dono kram chala, khud se jodi bani?
@@ -661,7 +661,7 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [4,3,2,7,8,2,3,1] likh, neeche index. value 1..n ka ghar kaunsa index? nikaal
-> 2. table bana: i, nums[i], ghar ka index, ghar plus hai?, array
+> 2. apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column
 > 3. i pe value ka ghar dhoondho (value pehle hi minus ho chuki ho to?)
 > 4. ghar plus hai to minus kar; minus hai to? har i ke baad array likh
 > 5. doosra chakkar: kaunse ghar plus bache? un gharon ki value nikaal
