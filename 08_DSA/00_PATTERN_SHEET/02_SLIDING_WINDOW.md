@@ -432,11 +432,6 @@ int subarraysWithKDistinct(vector<int> &nums, int k) {
 }
 ```
 
----
-
-
-## NEED-MAP (t ke saare char chahiye)
-
 
 
 ████████████████████████████████████████████████
@@ -833,6 +828,11 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
     return count;
 }
 ```
+
+---
+
+
+## NEED-MAP (t ke saare char chahiye)
 
 
 
