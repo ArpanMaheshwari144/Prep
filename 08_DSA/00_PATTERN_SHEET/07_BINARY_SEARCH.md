@@ -763,26 +763,6 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 - **e.g.** `[1,1,2,3,3,4,4,8,8] -> 2`
 - **kyun:** 1,1 jodi · 2 ka jodidaar nahi · baaki 3,3 4,4 8,8 jodi -> 2
 
-### TASVEER: [1,1,2,3,3,4,4,8,8] -> 2
-
-```
-   idx:    0  1  |  2   |  3  4  |  5  6  |  7  8
-   arr:    1  1  |  2   |  3  3  |  4  4  |  8  8
-   jodi: (E, O)  | akela| (O, E) | (O, E) | (O, E)
-
-   single se PEHLE jodi (even, odd)  ·  single ke BAAD jodi (odd, even)   <- bas yahi badlaav pakadna
-
-   mid nikalo, peeche wala (mid - 1) dekho:
-     mid EVEN aur peeche wala SAME  -> jodi (odd, even) = badlaav ho chuka -> single PEECHE -> high = mid - 1
-     mid ODD  aur peeche wala SAME  -> jodi (even, odd) = sab theek      -> single AAGE   -> low  = mid + 1
-
-   low = 0, high = 8  ->  mid = 4 (EVEN)  ->  nums[4] = 3, nums[3] = 3 SAME  ->  high = 3
-   low = 0, high = 3  ->  mid = 1 (ODD)   ->  nums[1] = 1, nums[0] = 1 SAME  ->  low = 2
-   low = 2, high = 3  ->  mid = 2 (EVEN)  ->  nums[2] = 2, nums[1] = 1 alag  ->  low = 3
-   low = 3, high = 3  ->  mid = 3 (ODD)   ->  nums[3] = 3, nums[2] = 2 alag  ->  high = 2
-   low = 3 > high = 2  ->  ruko  ->  nums[high] = nums[2] = 2
-```
-
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,1,2,3,3,4,4,8,8] likh, neeche index, jodiyon pe gol. akele se pehle jodi kaunse index pe (even, odd?), baad me kaunse pe?
@@ -807,6 +787,26 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 > - size 1 ka check nahi  ->  **Sahi:** size 1 pe seedha `nums[0]`  **Kyun:** akela element hi single hai.
 >
 > </details>
+
+### TASVEER: [1,1,2,3,3,4,4,8,8] -> 2
+
+```
+   idx:    0  1  |  2   |  3  4  |  5  6  |  7  8
+   arr:    1  1  |  2   |  3  3  |  4  4  |  8  8
+   jodi: (E, O)  | akela| (O, E) | (O, E) | (O, E)
+
+   single se PEHLE jodi (even, odd)  ·  single ke BAAD jodi (odd, even)   <- bas yahi badlaav pakadna
+
+   mid nikalo, peeche wala (mid - 1) dekho:
+     mid EVEN aur peeche wala SAME  -> jodi (odd, even) = badlaav ho chuka -> single PEECHE -> high = mid - 1
+     mid ODD  aur peeche wala SAME  -> jodi (even, odd) = sab theek      -> single AAGE   -> low  = mid + 1
+
+   low = 0, high = 8  ->  mid = 4 (EVEN)  ->  nums[4] = 3, nums[3] = 3 SAME  ->  high = 3
+   low = 0, high = 3  ->  mid = 1 (ODD)   ->  nums[1] = 1, nums[0] = 1 SAME  ->  low = 2
+   low = 2, high = 3  ->  mid = 2 (EVEN)  ->  nums[2] = 2, nums[1] = 1 alag  ->  low = 3
+   low = 3, high = 3  ->  mid = 3 (ODD)   ->  nums[3] = 3, nums[2] = 2 alag  ->  high = 2
+   low = 3 > high = 2  ->  ruko  ->  nums[high] = nums[2] = 2
+```
 
 **CODE**
 ```cpp
