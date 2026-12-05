@@ -4,19 +4,19 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 **Har heading/link click → seedha wahi note ya folder khul jaata.** Har section ke saath **Kya hai** + **Kyu matter karta** likha hai — kholne se pehle hi pata chal jaaye.
 
 ```
-SAFAR (March: khaali folder)  ->  aaj (3-Dec)
+SAFAR (March: khaali folder)  ->  aaj (5-Dec)
   Java + Spring poora · LLD 11 · 6 project
-  HLD: 24 design (main file + hand notes) · 20 POORA (FR se ant tak + API) · FR / NFR naye saanche (SCALD) me 20 · 19 foundation · 7 hands-on
-  DSA: 18 pattern · 196 problem + 181 REDO = 377 .cpp · pattern sheet (20 file, 191 sawaal)
+  HLD: 24 design (main file + hand notes) · 22 POORA (FR se ant tak + API) · FR / NFR naye saanche (SCALD) me 22 · 19 foundation · 7 hands-on
+  DSA: 18 pattern · 196 problem + 182 REDO = 378 .cpp · pattern sheet (20 file, 192 sawaal)
   STAR 12 kahani · PR review framework · DB internals
 ```
 
 ---
 
-# 1. [DSA](08_DSA) — 18 pattern · 196 problem + 181 REDO = 377 .cpp
+# 1. [DSA](08_DSA) — 18 pattern · 196 problem + 182 REDO = 378 .cpp
 **Kya:** pattern-wise solved problems (sirf C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya nahi, sirf REVISE + redo.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 20 file, 191 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · CHAABI · WARNING (teri purani galti) · CODE (tera code).
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 20 file, 192 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (kadam-ba-kadam; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
   - **Shuru yahan:** [00 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURU.md) (PEHLE YE, "n kitna?" se shuru · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
   - **OA ke din:** [19 OA syntax](08_DSA/00_PATTERN_SHEET/19_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java)
 - **Java me DSA:** [01_JAVA/10_DSA_IN_JAVA](01_JAVA/10_DSA_IN_JAVA) (kiye hue sawaal Java me, syntax ka haath)
@@ -26,12 +26,12 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
 | 01 | [TWO_POINTER](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) | [18](08_DSA/01_TWO_POINTER) | 11 | | 10 | [KADANE](08_DSA/00_PATTERN_SHEET/10_KADANE.md) | [9](08_DSA/10_KADANE) | 13 |
 | 02 | [SLIDING_WINDOW](08_DSA/00_PATTERN_SHEET/02_SLIDING_WINDOW.md) | [17](08_DSA/02_SLIDING_WINDOW) | 13 | | 11 | [BIT_MANIPULATION](08_DSA/00_PATTERN_SHEET/11_BIT_MANIPULATION.md) | [1](08_DSA/11_BIT_MANIPULATION) | 2 |
 | 03 | [HASHING](08_DSA/00_PATTERN_SHEET/03_HASHING.md) | [16](08_DSA/03_HASHING) | 18 | | 12 | [TREES](08_DSA/00_PATTERN_SHEET/12_TREES.md) | [17](08_DSA/12_TREES) | 7 |
-| 04 | [PREFIX_SUM](08_DSA/00_PATTERN_SHEET/04_PREFIX_SUM.md) | [7](08_DSA/04_PREFIX_SUM) | 11 | | 13 | [GRAPHS](08_DSA/00_PATTERN_SHEET/13_GRAPHS.md) | [13](08_DSA/13_GRAPHS) | 11 |
+| 04 | [PREFIX_SUM](08_DSA/00_PATTERN_SHEET/04_PREFIX_SUM.md) | [7](08_DSA/04_PREFIX_SUM) | 11 | | 13 | [GRAPHS](08_DSA/00_PATTERN_SHEET/13_GRAPHS.md) | [13](08_DSA/13_GRAPHS) | 12 |
 | 05 | [MATRIX](08_DSA/00_PATTERN_SHEET/05_MATRIX.md) | [4](08_DSA/05_MATRIX) | 7 | | 14 | [HEAP](08_DSA/00_PATTERN_SHEET/14_HEAP.md) | [9](08_DSA/14_HEAP) | 7 |
 | 06 | [STACK](08_DSA/00_PATTERN_SHEET/06_STACK.md) | [15](08_DSA/06_STACK) | 9 | | 15 | [INTERVALS](08_DSA/00_PATTERN_SHEET/15_INTERVALS.md) | [4](08_DSA/15_INTERVALS) | 5 |
-| 07 | [BINARY_SEARCH](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) | [13](08_DSA/07_BINARY_SEARCH) | 12 | | 16 | [BACKTRACKING](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) | [8](08_DSA/16_BACKTRACKING) | 9 |
+| 07 | [BINARY_SEARCH](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) | [13](08_DSA/07_BINARY_SEARCH) | 12 | | 16 | [BACKTRACKING](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) | [9](08_DSA/16_BACKTRACKING) | 9 |
 | 08 | [LINKED_LIST](08_DSA/00_PATTERN_SHEET/08_LINKED_LIST.md) | [14](08_DSA/08_LINKED_LIST) | 9 | | 17 | [DP](08_DSA/00_PATTERN_SHEET/17_DP.md) | [20](08_DSA/17_DP) | 23 |
-| 09 | [DESIGN](08_DSA/00_PATTERN_SHEET/09_DESIGN.md) | [3](08_DSA/09_DESIGN) | 7 | | 18 | [GREEDY](08_DSA/00_PATTERN_SHEET/18_GREEDY.md) | [6](08_DSA/18_GREEDY) | 7 |
+| 09 | [DESIGN](08_DSA/00_PATTERN_SHEET/09_DESIGN.md) | [3](08_DSA/09_DESIGN) | 7 | | 18 | [GREEDY](08_DSA/00_PATTERN_SHEET/18_GREEDY.md) | [7](08_DSA/18_GREEDY) | 7 |
 
 ---
 
@@ -45,7 +45,7 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
   - [04 notification](04_HLD/SYSTEM_DESIGNS/04_notification_system/04_notification_system.md) — **POORA** (FR se ant tak + API)
   - [05 stock-broker](04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/05_stock_broker_trading.md) — **POORA** (FR se ant tak + API)
   - [06 payment](04_HLD/SYSTEM_DESIGNS/06_payment_system/06_payment_system.md) — **POORA** (FR se ant tak + API)
-  - [07 file-upload](04_HLD/SYSTEM_DESIGNS/07_file_upload_validate_system/07_file_upload.md)
+  - [07 file-upload](04_HLD/SYSTEM_DESIGNS/07_file_upload_validate_system/07_file_upload.md) — **POORA** (FR se ant tak + API)
   - [08 news-aggregator](04_HLD/SYSTEM_DESIGNS/08_news_aggregator/08_news_aggregator.md)
   - [09 bookmyshow](04_HLD/SYSTEM_DESIGNS/09_bookmyshow/09_bookmyshow.md) — **POORA** (FR se ant tak + API)
   - [10 distributed-cache](04_HLD/SYSTEM_DESIGNS/10_distributed_cache/10_distributed_cache.md) — **POORA** (FR se ant tak + API)
@@ -71,7 +71,7 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
   - [04 notification (Arpan ka order)](04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [05 stock (Arpan-Ravi)](04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [06 payment (dukaan pe pay)](04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
-  - [07 file upload (YouTube jaisa peeche)](04_HLD/SYSTEM_DESIGNS/07_file_upload_validate_system/FILE_UPLOAD_HAND_NOTES.md)
+  - [07 file upload (YouTube jaisa peeche)](04_HLD/SYSTEM_DESIGNS/07_file_upload_validate_system/FILE_UPLOAD_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [08 news (Arpan News)](04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md)
   - [09 BMS (do counter, ek seat)](04_HLD/SYSTEM_DESIGNS/09_bookmyshow/BMS_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [10 cache (profile page)](04_HLD/SYSTEM_DESIGNS/10_distributed_cache/CACHE_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
@@ -95,7 +95,7 @@ SAFAR (March: khaali folder)  ->  aaj (3-Dec)
 
 - **[KAHANIYAN](04_HLD/KAHANIYAN)** — tool kaise bana, sirf jaankari ke liye (interview ka sawaal nahi): [Redis](04_HLD/KAHANIYAN/redis.md) · [Kafka](04_HLD/KAHANIYAN/kafka.md) · [RabbitMQ](04_HLD/KAHANIYAN/rabbitmq.md)
 
-- ★ **[TECH BLOGS](04_HLD/TECH_BLOGS.md)** — company ke asli blog, design ke hisaab se ek jagah (Kafka: LinkedIn + docs · chat: Discord · Uber: H3 · Netflix: Open Connect · payment: Razorpay · TOTP). Khaali time me ek din ek link; interview me "LinkedIn ne likha tha" bol sako.
+- ★ **[TECH BLOGS](04_HLD/TECH_BLOGS.md)** — company ke asli blog, design ke hisaab se ek jagah (Kafka: 2011 paper + The Log + LinkedIn · chat: Discord · Uber: H3 + search (Elasticsearch) · Netflix: Open Connect · payment: Razorpay · TOTP). Khaali time me ek din ek link; interview me "LinkedIn ne likha tha" bol sako.
 
 
 > ★ Live chala ke dekha: [04 caching](04_HLD/FOUNDATIONS/04_caching.md) (Redis eviction, failover) · [07 message-queues](04_HLD/FOUNDATIONS/07_message_queues.md) (Kafka replay, rebalance)
