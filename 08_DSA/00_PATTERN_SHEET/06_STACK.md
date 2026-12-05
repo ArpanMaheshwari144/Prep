@@ -104,7 +104,13 @@ DRY-RUN [2,1,2,4,3]:
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 >
-> **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): [2,1,2,4,3] pe index aage bhaagta, jinka jawab abhi nahi mila (pehle 2, phir 1) unhe kahin RAKHNA padega. i = 2 pe 2 aaya to sabse pehle 1 ka jawab mila = jo ABHI daala wahi pehle chahiye = stack. (Pattern pehle se dimaag me tha isliye seedha stack pe kooda; kabhi kiya hi na ho to array / deque pe bhatakte.)
+> **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [2,1,2,4,3] pe 2 aaya: jawab abhi pata? nahi to kahan rakhoge? 1 aaya: kya hua? i = 2 pe 2 aaya: rakhe huon me kiska jawab mila, kis KRAM me nikaala? ye kram kaun rakhta hai?
+>
+> <details><summary>Nikal liya? Ab milao (Arpan ka nikala)</summary>
+>
+> - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): [2,1,2,4,3] pe index aage bhaagta, jinka jawab abhi nahi mila (pehle 2, phir 1) unhe kahin RAKHNA padega. i = 2 pe 2 aaya to sabse pehle 1 ka jawab mila = jo ABHI daala wahi pehle chahiye = stack. (Pattern pehle se dimaag me tha isliye seedha stack pe kooda; kabhi kiya hi na ho to array / deque pe bhatakte.)
+>
+> </details>
 >
 > **Ab copy pe kadam-ba-kadam:**
 > 1. nums = [2,1,2,4,3] ke khambe, neeche index. ans ke dabbe: bada na mile to kya, shuru se kya bharoge?
@@ -429,7 +435,13 @@ max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 >
-> **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki oonchai maano -> baayein-daayein tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
+> **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [2,4,2,1] pe har bar ko billboard ki oonchai maano. Bar 1 (oonchai 4) pe khade ho: baayein kahan tak phail sakte, daayein kahan tak? kahan ruke, kyun? har bar pe yahi kar. baar-baar kya dhoondh raha hai? use pehle se rakh lo to kis cheez me rakhoge?
+>
+> <details><summary>Nikal liya? Ab milao (Arpan ka nikala)</summary>
+>
+> - **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki oonchai maano -> baayein-daayein tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
+>
+> </details>
 >
 > **Ab copy pe kadam-ba-kadam:**
 > pehle copy pe ye bana:
