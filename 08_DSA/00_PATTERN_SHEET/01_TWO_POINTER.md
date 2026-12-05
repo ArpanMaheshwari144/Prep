@@ -384,7 +384,6 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 - **e.g.** `[1,8,6,2,5,4,8,3,7] -> 49`
 - **kyun:** index 1 (8) aur index 8 (7): min 7 x doori 7 = 49
 
-**PATTERN SEEDHA DIKHTA** (Arpan, 5-Dec, brute ki zaroorat nahi): dono kinaaron pe i aur j khade karo -> paani = min(dono) x beech ki doori, max me rakho -> jo deewar CHHOTI hai use andar khiskao (1, 7 se chhota -> 1 wala aage).
 
 ```
 unchai
@@ -404,6 +403,10 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+>
+> **PATTERN SEEDHA DIKHTA** (Arpan, 5-Dec, brute ki zaroorat nahi): dono kinaaron pe i aur j khade karo -> paani = min(dono) x beech ki doori, max me rakho -> jo deewar CHHOTI hai use andar khiskao (1, 7 se chhota -> 1 wala aage).
+>
+> **Ab copy pe kadam-ba-kadam:**
 > 1. height = [1,8,6,2,5,4,8,3,7]: unchai ke hisaab se dande bana, neeche index (sheet wali tasveer khud bana)
 > 2. low aur high kahan se shuru? max_area shuru me kya rakhoge? likh
 > 3. inke beech paani bhar: kis dande tak rukta, chaudai index se kaise? area nikaal, max_area me likh
@@ -908,12 +911,15 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 - **e.g.** `[4,2,0,3,2,5] -> 9`
 - **kyun:** beech wale bars ke upar paani = min(left ka max, right ka max) - apni height. 2+4+1+2 = 9
 
-**BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): har bar pe khade ho -> peeche sabse oonchi building, aage sabse oonchi building, dono ka min - apni oonchai = paani ([0,1,0,2,1,0,1,3,2,1,2,1] me index 5: peeche 2, aage 3, min 2, 2 - 0 = 2). Pehla bar: baayein deewar nahi, paani beh jaata. Har bar pe peeche / aage dobara dhoondhna bekaar -> do array (leftMax, rightMax), ya do variable leftMax / rightMax + do pointer: chhoti taraf chalo, ans += max - apni oonchai.
 
 **SAAR**
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+>
+> **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): har bar pe khade ho -> peeche sabse oonchi building, aage sabse oonchi building, dono ka min - apni oonchai = paani ([0,1,0,2,1,0,1,3,2,1,2,1] me index 5: peeche 2, aage 3, min 2, 2 - 0 = 2). Pehla bar: baayein deewar nahi, paani beh jaata. Har bar pe peeche / aage dobara dhoondhna bekaar -> do array (leftMax, rightMax), ya do variable leftMax / rightMax + do pointer: chhoti taraf chalo, ans += max - apni oonchai.
+>
+> **Ab copy pe kadam-ba-kadam:**
 > 1. height = [4,2,0,3,2,5]: khambe bana, neeche index (sheet wali tasveer khud bana)
 > 2. har khambe ka paani: left me sabse unchi aur right me sabse unchi deewar likh. paani kis tak ruka? apni unchai ghata ke likh
 > 3. ab bina dono max alag nikaale: left, right ungli kahan? leftMax, rightMax, ans shuru me kya (abhi koi deewar dekhi nahi)? likh

@@ -393,7 +393,6 @@ vector<int> prevGreater(vector<int> &nums)
 - **e.g.** `[2,1,5,6,2,3] -> 10`
 - **kyun:** bars 5 aur 6 -> height min(5,6)=5 x width 2 = 10, baaki koi bada nahi banta
 
-**BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki oonchai maano -> baayein-daayein tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
 
 ```
 dabba me INDEX:height  ·  (nikla)=uska INDEX jawab
@@ -425,6 +424,10 @@ max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+>
+> **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki oonchai maano -> baayein-daayein tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
+>
+> **Ab copy pe kadam-ba-kadam:**
 > pehle copy pe ye bana:
 >
 > ```
