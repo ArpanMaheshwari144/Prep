@@ -6,7 +6,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 ```
 SAFAR (March: khaali folder)  ->  aaj (5-Dec)
   Java + Spring poora · LLD 11 · 6 project
-  HLD: 24 design (main file + hand notes) · 22 POORA (FR se ant tak + API) · FR / NFR naye saanche (SCALD) me 22 · 19 foundation · 7 hands-on
+  HLD: 24 design (main file + hand notes) · 23 POORA (FR se ant tak + API) · FR / NFR naye saanche (SCALD) me 23 · 19 foundation · 7 hands-on
   DSA: 18 pattern · 196 problem + 182 REDO = 378 .cpp · pattern sheet (20 file, 192 sawaal)
   STAR 12 kahani · PR review framework · DB internals
 ```
@@ -46,7 +46,7 @@ SAFAR (March: khaali folder)  ->  aaj (5-Dec)
   - [05 stock-broker](04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/05_stock_broker_trading.md) — **POORA** (FR se ant tak + API)
   - [06 payment](04_HLD/SYSTEM_DESIGNS/06_payment_system/06_payment_system.md) — **POORA** (FR se ant tak + API)
   - [07 file-upload](04_HLD/SYSTEM_DESIGNS/07_file_upload_validate_system/07_file_upload.md) — **POORA** (FR se ant tak + API)
-  - [08 news-aggregator](04_HLD/SYSTEM_DESIGNS/08_news_aggregator/08_news_aggregator.md)
+  - [08 news-aggregator](04_HLD/SYSTEM_DESIGNS/08_news_aggregator/08_news_aggregator.md) — **POORA** (FR se ant tak + API)
   - [09 bookmyshow](04_HLD/SYSTEM_DESIGNS/09_bookmyshow/09_bookmyshow.md) — **POORA** (FR se ant tak + API)
   - [10 distributed-cache](04_HLD/SYSTEM_DESIGNS/10_distributed_cache/10_distributed_cache.md) — **POORA** (FR se ant tak + API)
   - [11 google-docs-collab](04_HLD/SYSTEM_DESIGNS/11_google_docs_collab/11_google_docs_collab.md)
@@ -72,7 +72,7 @@ SAFAR (March: khaali folder)  ->  aaj (5-Dec)
   - [05 stock (Arpan-Ravi)](04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [06 payment (dukaan pe pay)](04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [07 file upload (YouTube jaisa peeche)](04_HLD/SYSTEM_DESIGNS/07_file_upload_validate_system/FILE_UPLOAD_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
-  - [08 news (Arpan News)](04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md)
+  - [08 news (Arpan News)](04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [09 BMS (do counter, ek seat)](04_HLD/SYSTEM_DESIGNS/09_bookmyshow/BMS_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [10 cache (profile page)](04_HLD/SYSTEM_DESIGNS/10_distributed_cache/CACHE_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [11 docs (trip plan doc)](04_HLD/SYSTEM_DESIGNS/11_google_docs_collab/DOCS_HAND_NOTES.md)

@@ -11,12 +11,28 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se.
 
 ```
-5000 site  -->  kai chhotu (fetcher)  -->  line (Kafka)  -->  worker / consumer: dupe hatao, DB me likho
-                                                                    |
-                                                                    v
-                                       category ki ek parchi (Redis: tech, cricket ...), garam ho to 2-3 dabbe
-                                                                    |
-User  -->  LB  -->  server  -->  parchi se feed (pehli baar DB se)  <+
+                        +------------------------------+
+  site (100 -> 10k) --> | kai chhotu (fetcher)         |
+                        +------------------------------+
+                                     |
+                                     v
+                        +------------------------------+
+                        | Kafka -> worker / consumer   |
+                        | link se dupe hatao           |
+                        +------------------------------+
+                           |            |             |
+                           v            v             v
+                +----------------+ +-----------+ +---------------+
+                | DB: khabar     | | Redis:    | | Elasticsearch |
+                | Postgres ->    | | har       | | (search)      |
+                | likhai badhi   | | category  | +---------------+
+                | to Cassandra   | | ki parchi |
+                +----------------+ +-----------+
+                   |                    ^
+     saal purani -> S3 archive          |
+                                        |
+  User --> LB --> server (kai copy) ----+    Postgres: login + pasand
+           pehli baar DB se · naya user = sab mila ke feed
 
  1   5000 site, khabar aayegi kaise                ->  chhotu, sab utha ke dabbe me (fetcher, DB)
  2   chhotu akela, ek chakkar 3 ghante             ->  bahut chhotu + khabar pehle se parchi me (kai fetcher, Redis)
@@ -27,6 +43,7 @@ User  -->  LB  -->  server  -->  parchi se feed (pehli baar DB se)  <+
  2f  chhotu 7 ka net atka, dono wahi site uthayein ->  thodi der ruko (lease); purana lauta to malik nahi (fencing)
  3   ek khabar 40 baar, shabd alag                 ->  bada aadmi "dobara hai, hatao" + wordings milao (dedup)
  3b  paanch source pe ek hi khabar                 ->  "pehle dekha?" ka tez jawab (Bloom filter) + category tag
+ 3c  do chhotu wahi link utha laaye              ->  link hi key, pehle se hai to doosri phenko (URL dedup)
  4   bada aadmi akela, 1 min ek khabar             ->  chhotu Kafka me daal ke chale, peeche workers; dupe best effort
  5   Ravi cricket, Priya tech, 9 baje 1 crore      ->  category me baanto + kai server, LB
  5b  chunav ke din sab ek hi khabar padh rahe      ->  primary pe hit bekaar, copy se padhwao (read replica)
@@ -36,6 +53,7 @@ User  -->  LB  -->  server  -->  parchi se feed (pehli baar DB se)  <+
  6b  parchi khaali, lakhon log ek saath            ->  ek hi request DB jaaye, baaki parchi ka intezaar (single flight)
  7   9:05 ki iPhone khabar purani parchi me nahi   ->  aate hi feed me + milaan (push on write, check job)
  8   50 lakh alag parchi, 10 crore likhai          ->  saari tech khabar ek parchi (category feed, ek key)
+ 8b  ek aur raasta: pehle har user ki feed me push  ->  1 lakh tak chalega; 50 lakh x 20 = 10 crore / min, tab ek parchi
  9   iPhone launch, 10 lakh/sec, dabba 1 lakh      ->  dabbe badhao + cricket dabbon me tech ki copy (hot key copies)
 10   A me khabar, refresh pe B se gayab            ->  do me likho, do se padho (quorum: 3 me W=2, R=2)
 11   DB me likhi, parchi se pehle worker mara      ->  status rakh, agla adhoora kaam poora kare (state, outbox)
@@ -51,28 +69,74 @@ User  -->  LB  -->  server  -->  parchi se feed (pehli baar DB se)  <+
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
-FR      1  5000 site se khabar laao                                   -> kadam 1, 2, 2b
-        2  user ko taazi feed (uski category)                         -> kadam 5, 6, 7, 8
-        3  ek khabar ek hi baar (best effort, kabhi dohra chalega)    -> kadam 3, 4
-        4  login nahi to aam khabar, login hai to uski pasand ki      -> kadam 5
-        5  khabar search kar sake ("Kohli century")                   -> kadam 13
-        (pehle sawaal: purani khabar kab tak rakhni hai)              -> kadam 12
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       band to koi na ho; likho tabhi jab faisla ho: kuch gira to C > A ya A > C, ya ek hissa gira to baaki chalein
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
 
-NFR     1  feed turant (~200 ms)                                      -> kadam 2, 6
-        2  khabar 5-10 min se purani nahi                             -> kadam 2, 4, 7
-        3  ek site band ho to baaki na ruke                           -> kadam 4, 6
-        4  aayi khabar kho na jaaye (worker / consumer gira to bhi)   -> kadam 11
-        5  refresh pe khabar gayab na ho                              -> kadam 10
-        6  search thoda peeche chal sakta (kitni der, FR me tay)      -> kadam 13
+News pe chala ke (Arpan, 5-Dec):
+```
+FR   khabar padhna: bina login aam khabar, login pe apni pasand ki category
+     category se chhaantna · search ("Kohli", spelling galat ho to bhi)
+     user khabar daal nahi sakta
+NFR  S  user 1000 se 50 lakh, site 100 se 10,000 ho jaayein to bhi na toote
+     C  ek khabar alag shabdon me do baar chalega; wahi link do baar nahi
+     A  jaahir
+     L  feed pehle se taiyaar, turant dikhe
+```
 
-Numbers 1 crore user x 5 baar = 5 crore roz, subah ~6000 / sec, badi khabar (iPhone launch) pe 10 lakh / sec (kadam 9)
-        nayi khabar ~1 / sec -> padhna bahut zyada, likhna kam: padhne ka raasta tez, likhna peeche chal sakta
+Pehle sawaal (notes se): purani khabar kab tak rakhni hai (kadam 12).
+
+```
+Numbers 1 crore user, 40-50 lakh roz (Arpan) · subah ~6000 / sec, badi khabar (iPhone launch) pe 10 lakh / sec (kadam 9)
+        nayi khabar ~1 / sec = roz ~86 hazaar -> padhna bahut zyada, likhna kam: padhne ka raasta tez, likhna peeche chal sakta
+        (Arpan: number tabhi bolunga jab seedha ho; ulta hisaab beech me nahi)
 ```
 
 **FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale; har FR / NFR line ke aage likha hai wo kis kadam ki dikkat se aayi.
 
 &nbsp;
 
+
+████████████████████████████████████████████████
+
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
+
+**Round me Arpan (5-Dec):** FR simple hai: user aaya, khabar padhi. Login nahi to jo khabar mile wo padhe; login hai to apni pasand ki (tech wagairah), uski feed waise ban jaati. Category se chhaant sakta, khabar daal nahi sakta. NFR SCALD se: scalable (1000 se 50 lakh user, site badi hon to bhi na toote, hang na ho); consistency ka matlab ye nahi ki ek khabar do baar na dikhe: Times of India ne "Kohli ki shaandaar century", NDTV ne "England ke khilaf Kohli ki century", dono dikh sakti; available bhi aur consistent bhi; latency kam, feed taiyaar. 1 crore user, 40-50 lakh roz. Andar: har jagah se khabar laani, ek chhotu nahi, 10 site to 3-4-5 chhotu, kal 20 to aur; sabse poochh ke laao, achha paragraph banao, feed me push. Chhotu ruke nahi: Kafka me daal ke chala jaaye, worker / consumer peeche feed banayein. Dupe hatana bada kaam, har koi apne hisaab se chhaapta, thoda hi hatega. Search ke liye alag dabba Elasticsearch, "Kohli" ki spelling galat ho to bhi khabar aaye. Naya banda aaye to khaali feed nahi: sab mila ke dikhao (Tesla, iPhone ki chhoot), taaki pakka grahak bane; saal bhar wala to apni feed paata. LB, kai server, cache (browser, server, Redis). DB: shuruaat Postgres (AWS RDS); user ki login, pasand Postgres me. Khabar badhe (10 se 100 se 200 site) aur likhai bahut ho to JSON me: DynamoDB (AWS khud sambhale) / MongoDB, aur bahut likhai pe Cassandra.
+
+*Technical me:* chhotu = fetcher (kadam 1, 2) · Kafka + worker (kadam 4) · dedup (kadam 3) · Elasticsearch, fuzzy (kadam 13) · naya user = cold start, aam / trending feed (kadam 5c) · DB (kadam 2d).
+
+**▸ Maan lo 50 lakh tech wale, har ek ki apni feed, har minute 20 khabar: kitni likhai?**
+
+**Arpan:** Do raaste. Twitter jaisa har user ki feed me push; ya khabar ek jagah likh do, sab wahin se padhein, kyunki Ravi aur Priya dono tech wale, iPhone 18 ki khabar dono ke liye same. Twitter me har ek ki follow list alag, news me category sabki same. Pehle seedha raasta (push) sochte, phir numbers dekh ke neeche aate: 100, 1000, 1 lakh log tak push aaram se; 50 lakh pe 10 crore, to Redis me ek parchi. Sab companiyan aise hi badalti.
+
+*Technical me:* 50 lakh x 20 = 10 crore likhai / minute (har user push) vs 20 (category feed, ek key) (kadam 8).
+
+**▸ Maan lo do chhotu ek hi Cricbuzz se wahi khabar, wahi link utha laaye**
+
+**Arpan:** Worker dekhe: same link, same khabar. Link ko key bana lo; dono same to ek baar feed me, doosri phenk do.
+
+*Technical me:* URL dedup (url UNIQUE / key) (kadam 3).
+
+**▸ Maan lo har second ek khabar aaye, subah 50 lakh padhein: likhna zyada ya padhna? DB kab badle?**
+
+**Arpan:** User ki taraf se padhna hi padhna (Netflix jaisa, wo daal nahi sakta), uske liye Redis. Hamari taraf likhna. Shuruaat 100 site, Postgres aaram se; Cassandra chalana mehnga. Site 5000-10,000 hon (NY, Russia, Australia ki khabar) aur likhai sach me bahut ho tab DynamoDB / Cassandra, data pe depend. Aur saal purani khabar (2022 ki Kohli century) koi nahi padhta: delete nahi, S3 me archive, DB se hatao.
+
+*Technical me:* read-heavy (user) + Redis; 1 khabar / sec = roz ~86 hazaar, Postgres le leta; Cassandra tab jab likhai hazaron / sec (kadam 2d) · archival S3 (kadam 12).
+
+```
+API     GET  /feed                    -> bina login aam, login pe pasand ki
+        GET  /feed?category=tech      -> ek category
+        GET  /search?q=kohli          -> Elasticsearch se
+        POST /signup                  -> account
+        POST /me/categories           -> pasand ki category
+```
 
 ████████████████████████████████████████████████
 
@@ -114,6 +178,8 @@ Bole "padhai zyada, likhai me itni dikkat nahi", to Cassandra lunga hi nahi, Pos
 
 *Technical me:* shuruaat = Postgres (row: title, url, category, time, consistency); FR me write-heavy aaye = Cassandra; dono saath = polyglot persistence.
 
+**Arpan (5-Dec round):** shuruaat 100 site se, Postgres aaram se; Cassandra chalana mehnga. Site 5000-10,000 aur likhai sach me bahut ho tab DynamoDB / Cassandra (JSON me khabar). User ki login + pasand Postgres me. (1 khabar / sec = roz ~86 hazaar, itna Postgres le leta.)
+
 **▸ Maan lo chhotu 7 ke paas 100 site thi, aur wo beech me mar gaya.**
 
 **Arpan:** Ye Twitter ke worker / consumer 7 jaisa hai. Har chhotu thodi-thodi der me bolta rahe "main zinda hoon". Kuch der tak awaaz nahi aayi to main samajh jaata hoon chhotu 7 gaya, aur uski 100 site baaki chhotuon me baant deta hoon. Is tarah koi site bina dekhe nahi chhoot-ti.
@@ -142,6 +208,10 @@ Chhotu ke paas ek bada aadmi rakh: "ye dobara hai, hatao, pehle aa chuki". Par "
 **Arpan:** Ek hi khabar baar-baar repeat ho rahi to duplicate hata sakte, dedup: paanch source pe ek hi khabar ho to ek hi laao. Jaise Bloom filter use kar sakte, usse repetition nahi hogi; aur category me baant sakte, tag: sports, politics.
 
 *Technical me:* Bloom filter = "ye pehle dekha?" ka tez jawab (thodi jagah me; kabhi-kabhi galat "haan", "nahi" hamesha sahi), category tag.
+
+**Ek aur misaal (Arpan, 5-Dec round):** do chhotu ek hi Cricbuzz se wahi link laaye: link hi key, dono same to ek baar feed me, doosri phenko.
+
+*Technical me:* URL dedup.
 
 
 ████████████████████████████████████████████████
@@ -230,6 +300,12 @@ Worker / consumer pe faltu load kyun? Sab tech wale hain, sabko same khabar; Tes
 
 *Technical me:* "ek tech parchi" = category ka ek feed (ek key), likhna ek baar, padhte waqt user ki pasand se.
 
+**▸ Arpan ka doosra jawab (5-Dec round)**
+
+**Arpan:** Pehle seedha raasta: Twitter jaisa har user ki feed me push. 100 se 1 lakh log tak aaram se chalta. Bheed 50 lakh hui to 50 lakh x 20 = 10 crore likhai har minute, tab ek parchi. Twitter me har ek ki follow list alag, isliye wahan har ek ki feed; news me category sabki ek.
+
+*Technical me:* fan-out on write (chhoti bheed) -> category feed (badi bheed).
+
 
 ████████████████████████████████████████████████
 
@@ -285,6 +361,8 @@ Shard karna sense nahi banata: shard tab karo jab dono hisse ka data kaam me aa 
 Ek saal purani khabar kaun padhega? Use mote register se nikaalo, panna nikaal ke alag rakh do.
 
 *Technical me:* "FR me tay kab tak" = data retention policy, "raddi, register se nikaal ke alag" = archival (purana data DB se hata ke sasti jagah, jaise S3 / cold storage); jo data padha hi nahi jaata uska shard / partition bekaar.
+
+**Ek aur misaal (Arpan, 5-Dec round, bina poochhe khud):** 2022 ki Kohli century kaun padh raha; delete nahi, S3 me archive, DB se hatao.
 
 
 ████████████████████████████████████████████████
