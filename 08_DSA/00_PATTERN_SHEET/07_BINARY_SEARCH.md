@@ -765,7 +765,7 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,1,2,3,3,4,4,8,8] likh, neeche index, jodiyon pe gol. akele se pehle jodi kaunse index pe (even, odd?), baad me kaunse pe?
+> 1. nums = [1,1,2,3,3,4,4,8,8] likh, neeche index, jodiyon pe gol. har jodi kis index pe shuru hoti, akele se pehle aur baad me? kuch badla? dekh
 > 2. size 1 ho to? low, high nikaal.
 > 3. mid nikaal. mid 0 ho to mid - 1 hai? kya karoge?
 > 4. mid even: nums[mid - 1] se milao, same = jodi badli ya theek? akela kis taraf, ungli khiska. mid odd: same = theek ya badli? khiska.
