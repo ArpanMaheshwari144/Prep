@@ -975,7 +975,7 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 > ```
 >
 > 1. [1,2,3,null,5,null,4] ped bana; queue me root, ans khaali
-> 2. level: sz likh, har pop ke saath uska i (0 se) likh
+> 2. level: sz likh, sz baar pop; har pop pe soch, ye node daayein khade aadmi ko dikhega ya kisi ke peeche chhupa hai?
 > 3. har pop pe dekh: ye level ka aakhri hai? i aur sz se kaise pata chalega? aakhri ho to ans me
 > 4. bachche queue me daal; agle level pe dohra
 > 5. ans likh, daayein khade hoke dekhe se milao; baayein se dekhte to kaunsa i? dekh

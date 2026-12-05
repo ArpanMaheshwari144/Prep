@@ -148,9 +148,9 @@ kyun: "AABA" (index 0..3) me ek B ko A banao -> "AAAA" = 4
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "AABABBA", k = 1 likh; mp, maxFreq, maxLen ka column bana
-> 2. j ka akshar mp me jod, maxFreq update kar
-> 3. window ko sab same banane me kitne akshar badalne padenge? lambai aur maxFreq se nikaal
+> 1. s = "AABABBA", k = 1 likh; apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column
+> 2. j ka akshar jod. window me abhi kaunsa akshar sabse zyada, kitni baar? likh
+> 3. window ko sab same banane me kitne akshar badalne padenge? kaunsa akshar rehne doge, kaunse badloge? gin ke likh
 > 4. wo k se zyada to left se nikaal (mp ghata, i aage)
 > 5. theek window ki lambai maxLen me; j = 3 aur j = 4 pe kya hua likh
 > 6. j = 4 ke baad window me asli sabse zyada kitna, maxFreq kitna? ghata ke aur bina ghataye dono chala, maxLen badla? sheet wale trace se milao
@@ -257,7 +257,7 @@ kyun: [2,3,2,2] me sirf 2 type (2,3) = 4; shuru wala 1 jodo to 3 type ho jaate
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. fruits = [1,2,1,3] likh; mp (type -> kitne) ka column
+> 1. fruits = [1,2,1,3] likh; window me kaunse type hain aur har type kitni baar, ye kaise yaad rakhoge? apna column khud bana
 > 2. j ka fruit mp me jod
 > 3. window kab kharab: ginti dekhoge ya mp me kitni alag key? dekh
 > 4. kharab to left se nikaal: mp ghata; 0 ho gaya to us key ka kya karoge? phir i aage
@@ -775,7 +775,7 @@ kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam 
 > 1. nums = [10,5,2,6], k = 100 likh; prod ka column. guna ke liye shuru kya?
 > 2. j ka number prod me guna
 > 3. prod k ya usse zyada? to nums[i] se bhaag do, i aage; kab tak?
-> 4. ab j pe khatam hone wale saare subarray likh ([j], [j-1..j], ...); unki ginti window ki lambai se nikaal, count me jod
+> 4. ab j pe khatam hone wale saare subarray likh ([j], [j-1..j], ...); kitne bane? ye ginti window ki kis cheez se mel khati? dekh, count me jod
 > 5. har j ki line likh (prod, window, +kitne, count), sheet ke DRY-RUN se milao
 > 6. nums = [1], k = 1 chala: bhaag dene ke baad prod kitna, i kahan? shart phir sach, ab kya nikaaloge? loop ko kya rokega? dekh
 > 7. k = 0: koi guna 0 se kam ho sakta? shuru me hi kya? dekh

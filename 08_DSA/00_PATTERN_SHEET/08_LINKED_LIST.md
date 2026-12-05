@@ -179,7 +179,7 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 > nums :  1   3   4   2   2
 > ```
 >
-> 1. nums = [1,3,4,2,2] (sheet ka input): index dabbe 0..4 bana, har dabbe i se teer nums[i] wale dabbe pe
+> 1. nums = [1,3,4,2,2] (sheet ka input): index dabbe 0..4 bana. list banani hai: har dabbe se ek teer, kis dabbe pe? dabbe ki value kya bata sakti? teer kheench, duplicate 2 pe kya dikha?
 > 2. "slow" aur "fast" naam dabbe 0 pe; while (slow != fast) abhi chalega? to loop se pehle kya karna pada?
 > 3. wo pehla kadam kar: slow ek teer, fast do teer; naam nayi jagah
 > 4. PHASE-1: jab tak alag, slow ek teer, fast do teer, har baar naam likh; kahan mile?
@@ -766,7 +766,7 @@ VISUAL ( 1 -> 2 -> 3 -> 4 -> 5 ,  k=2 ):
 > 1. 1->2->3->4->5->NULL bana, k = 2 (sheet ke VISUAL wala input); box bana reverseKGroup(1)
 > 2. gino: "currNode" naam head se k dabbe tak chala, countNode kitna? k se kam hota to kya lautate?
 > 3. 3-pointer: prev NULL, curr head, nextt; sirf k chakkar: nextt pehle, curr ka teer prev pe, prev aur curr aage; har chakkar tasveer
-> 4. head (1) ka naam dekh: wo ghere me kahan hai, uska teer kahan khula? nextt kise pakde hai? naya box reverseKGroup(nextt), jo lautaye wo 1 ke teer pe jodo
+> 4. head (1) ka naam dekh: wo ghere me kahan hai, uska teer kahan khula? nextt kise pakde hai? baaki list ka kaam kaun karega, aur wahan se jo lautega use kis dabbe ke teer pe jodoge, 1 ka ya 2 ka? tasveer pe dekh
 > 5. naya box: wahi gino-ulta-jodo; teesra box [5] me gino, kya lautaya?
 > 6. har box ne kya lautaya? poori list padh, sheet ke VISUAL (JODO) se milao, dekh
 >

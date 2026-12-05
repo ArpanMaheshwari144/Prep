@@ -568,9 +568,9 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 > 1. numCourses=3, prereq [[1,0],[2,1]] likh. sawaal padh: [1,0] ka matlab kya, 1 lene se pehle kaunsa padhna padega? dono course ke gole bana, teer PEHLE padhne wale se BAAD wale ki taraf
 > 2. ab jodi [1,0] me dekh: teer jahan se shuru hua (pehle wala course) wo kis index pe baitha, it[0] ya it[1]? teer jahan khatam (baad wala) wo kahan? u aur v me kise kya likhoge?
 > 3. adj list (u se v) aur indegree line likh: kiska indegree badhega?
-> 4. indegree 0 wale queue me daal
-> 5. pop, ans me likh, adj ke har node ka indegree ghata, 0 hua to daal; queue khaali tak dohra
-> 6. ans ka size numCourses se mila? [[1,0],[0,1]] pe yahi sab chala, kya hua? dekh
+> 4. indegree line dekh: abhi turant kaunsa course padh sakte ho, kisi ka intezaar nahi? unka kya karoge?
+> 5. ek course padh liya (ans me likh): uske baad wale courses ki indegree me kya badla? ab kaun naya padhne layak hua, uska kya karoge? khatam hone tak dohra
+> 6. [[1,0],[0,1]] pe yahi sab chala: kaunse course kabhi padh hi nahi paaye? "sab ho gaye ya nahi" kis cheez ko gin ke bataoge? dekh
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `u = it[0]`, `v = it[1]` (ulti disha)
@@ -662,7 +662,7 @@ ans = 0 1 2 3
 > 2. indegree 0 wale ek dabbe me daal; ye dabba queue ho ya heap, upar kaun chahiye?
 > 3. upar wala nikaal, ans me likh, uske padosi ka indegree ghata, 0 to daal
 > 4. khaali tak dohra
-> 5. ans likh, sheet ki MIN-heap tasveer se milao; queue se karte to kram kya aata? ans ka size n se mila? dekh
+> 5. ans likh, sheet ki MIN-heap tasveer se milao; queue se karte to kram kya aata? cycle hoti to ans dekh ke kaise pakdoge? dekh
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `vector<int> ans(n, 0)` + `push_back`
@@ -960,7 +960,7 @@ ans = dist [0,3,1,4]
 >
 > 1. sheet ka input n=4, 0-1(4), 0-2(1), 1-2(2), 1-3(1), 2-3(5), src 0: adj dono taraf {padosi, weight} likh
 > 2. dist line: shuru me kya bharoge, ki pehla mila rasta hamesha chhota lage? src pe kya? heap ka dabba: usme kya daaloge, dist aur node kis kram me, kyun?
-> 3. top nikaal: wt, node likh. heap me isi node ki purani mehngi entry bhi ho sakti: wt aur dist[node] se kaise pehchanoge? barabar ho to chhodoge ya chalaoge? pehli entry {0, src} pe chala ke dekh
+> 3. top nikaal: wt, node likh, aage chalate jao; har pop pe heap ka haal likh. kisi node ki do entry dikhi? doosri nikli to uske wt aur dist[node] me kya farak? use chalana chahiye? dekh
 > 4. har padosi: node tak ki dist + edge, padosi ki dist se sasta? barabar pe bhi badloge? sasta ho to dist badal aur heap me daal
 > 5. heap khaali tak dohra, har baar heap ka haal likh
 > 6. dist line likh; sheet ki heap tasveer aur "{node, dist} ulta" trace se milao, dekh
@@ -1086,7 +1086,7 @@ ans = dist[3] = 700
 > ```
 >
 > 2. dist line bhar (src pe kya, baaki pe kya?); queue me {stops, {node, dist}} kya daaloge
-> 3. pop: stops k se zyada? to kya? warna har padosi: is entry ki apni dist + kiraya, dist[padosi] se sasta? to badal, daal (stops ek badha ke)
+> 3. pop: stops k se zyada? to kya? warna har padosi: kiraya kisme jodoge, dist[node] me ya is entry ke saath aayi dist me? dono se chala ke dekh, kahan farak aaya? sasta ho to badal, daal (stops ka kya?)
 > 4. queue khaali tak; har pop pe stops aur dist likh
 > 5. dist[dst] likh; 0->1->2->3 = 400 sasta tha, kyun nahi chala? sheet ka queue trace aur "HEAP lagaya to" trace se milao, dekh
 

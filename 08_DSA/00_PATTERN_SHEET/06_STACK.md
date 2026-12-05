@@ -117,7 +117,7 @@ DRY-RUN [2,1,2,4,3]:
 > 2. khaali stack ka dabba. us me value rakhoge ya index, jab baad me ans me kisi ki jagah likhna hai?
 > 3. NEXT = aage dekhna, kis taraf se chaloge? i = 0: top padhne se pehle dabbe ka kya dekhoge? daal.
 > 4. i = 1: top se milao, naya bada? nahi to daal.
-> 5. i = 2: top ka 1 hara. do kaam: pop karna aur ans[top] me likhna. pehle pop kiya to top kaun ban jaata, kiska jawab bharoge? kram tay kar. ab top ka 2 aur naya 2 barabar: bada hai? naya khud kab daaloge, while se pehle ya baad?
+> 5. i = 2: naye 2 ko top se milao: kiska jawab mila? us dabbe wale ka ab kya karoge, ans me kahan likhoge? pehle nikaala to top kaun ban jaata, kiska jawab bharoge? kram tay kar. ab top ka 2 aur naya 2 barabar: bada hai? naya khud kab daaloge, while se pehle ya baad?
 > 6. i = 3, i = 4 yahi chala, har kadam dabba likh.
 > 7. sheet ke dabba picture aur DRY-RUN [2,1,2,4,3] se milao. dekh.
 >
@@ -1004,8 +1004,8 @@ aaya :   (       [        )
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "{[]}" likh, khaali dabba bana.
-> 2. har char padh: kholne wala to dabbe me daal.
-> 3. band karne wala aaya: dabba khaali hai to? warna upar wala nikaal aur milao, jodi sahi?
+> 2. har char padh: kholne wala aaya, abhi bata sakte ye sahi hai? nahi to iska kya karoge, kahan rakhoge?
+> 3. band karne wala aaya: iski jodi kaun hona chahiye, sabse pehle rakha wala ya sabse aakhri rakha wala? "{[]}" pe dekh. koi rakha hi nahi to?
 > 4. string khatam: dabbe me kuch bacha to? kya lautaoge?
 > 5. "([)]" pe dobara chala, kahan toota? dono sheet ke dabba picture se milao. akela ")" pe kya? dekh.
 >
@@ -1076,9 +1076,9 @@ getMin -> -3 · top -> 0 · getMin -> -2
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. dabba bana, har dabbe me do khaane: val aur "yahan tak ka sabse chhota".
-> 2. push(-2): neeche koi dabba nahi, min khaane me kya?
-> 3. push(0), push(-3): min khaana kaise bharoge, neeche wale ke min se aur naye val se?
+> 1. dabba bana. push(-2), push(0), push(-3), pop, getMin: getMin har baar turant chahiye. sirf val rakhe to pop ke baad purana min kahan se laoge? har dabbe me aur kya likh lo ki dhoondhna na pade?
+> 2. push(-2): neeche koi dabba nahi, jo extra likh rahe wahan kya?
+> 3. push(0), push(-3): extra khaana kaise bharoge? sirf naye val se kaam chalega? neeche wale dabbe ko dekh ke soch.
 > 4. getMin: kahan dekhoge, poora dabba ya sirf upar?
 > 5. pop kar, phir top aur getMin: purana min kahan se aaya?
 > 6. sheet ke {val, MIN} dabba picture se milao. dekh.
@@ -1128,7 +1128,7 @@ public:
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "())(" likh. do ginti ke dabbe: close_needed (khade "(") aur open_needed (akele ")"). shuru me?
+> 1. s = "())(" likh. stack nahi, sirf ginti se: kis-kis cheez ki ginti rakhni padegi, ek ya zyada? naam rakh, shuru me kya?
 > 2. "(" aaya: kaunsi ginti badhi?
 > 3. ")" aaya: koi "(" khada hai? to kya, aur na ho to?
 > 4. poori string chala.
@@ -1183,7 +1183,7 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. input aur output do dabbe bana.
 > 2. push 1, 2, 3: kis dabbe me daaloge?
-> 3. pop: queue me pehle kaun nikalna chahiye? input ka upar kaun hai? kaise palto ki wo upar aaye?
+> 3. pop: queue me pehle kaun nikalna chahiye? input ka upar kaun hai? use upar laane ke liye doosre dabbe ka kya kar sakte? chala ke dekh.
 > 4. nikaalna aur lautana: pehle pop kiya to haath me kya bacha? kram tay kar, lautao.
 > 5. push 4. pop: output me kuch bacha hai, palatna chahiye? palat dete to upar kaun aata? palatne ki shart kya?
 > 6. peek pe bhi yahi chala. nikle number kram se likh, queue jaisa? empty() kab true? dekh.
@@ -1285,8 +1285,8 @@ ans = 6  (pehle nikla = b)
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. tokens = ["2","1","+","3","*"] likh, khaali dabba bana. number aaye to dabbe me daal.
-> 2. operator aaya: do nikaal. pehle nikla wo a hai ya b? solve(a, b, token) chala, jawab wapas daal.
+> 1. tokens = ["2","1","+","3","*"] likh, khaali dabba bana. number aaya: abhi uska kya kar sakte? nahi to kahan rakhoge?
+> 2. operator aaya: ye kin numbers pe lagega, sabse pehle rakhe ya sabse aakhri rakhe? kitne chahiye? pehle nikla wo a hai ya b? jawab ka kya karoge, agle operator ko chahiye hoga?
 > 3. aakhir me dabbe me kya bacha? sheet ke pehle picture se milao.
 > 4. ab ["4","13","5","/","+"] chala. "/" pe 13 / 5 ka matlab kya, pehle kaun nikla? int division se kya bacha?
 > 5. sheet ke doosre picture se milao. dekh.

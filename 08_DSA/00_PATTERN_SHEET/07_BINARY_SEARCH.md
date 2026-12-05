@@ -350,7 +350,7 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [4,5,6,7,0,1,2], target = 0 ke dabbe aur index, line kheench: kahan giri? low, high rakh.
 > 2. mid nikaal. mila to?
-> 3. nums[low] aur nums[mid] milao: low se mid seedhi chadhaai (left sorted)? low == mid ho to ek dabba bhi sorted: shart me barabar aayega?
+> 3. kaunsa aadha seedha chadh raha hai, ye kis ek milaan se pata chalega? mid ko kis se milaoge? [4,5,6,7,0,1,2] aur [6,7,0,1,2,4,5] pe chala ke dekh. low == mid ho to ek dabba bhi sorted: shart me barabar aayega?
 > 4. jo aadha seedha hai, target uske dono kinaaron ke beech hai? kinaare wala khud target ho sakta: shart me barabar? haan to wahi aadha rakh, nahi to doosra.
 > 5. warna right aadha seedha: wahi check, mid se high tak.
 > 6. chala jab tak mile ya ungliyan cross. target = 3 pe bhi chala, kya lautaoge? dekh.
@@ -712,7 +712,7 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,3,2] ka pahaad kheench, neeche index. low, high rakh.
-> 2. mid nikaal, nums[mid] ko nums[mid + 1] se milao: chadhaai ya dhalaan?
+> 2. mid nikaal. peak kis taraf pakka hai, ye jaanne ke liye nums[mid] ko kis padosi se milaoge, mid - 1 ya mid + 1? dono chala ke dekh, kaunsa array ke andar rehta. chadhaai ya dhalaan?
 > 3. chadhaai: peak kis taraf pakka, mid peak ho sakta? ungli khiska.
 > 4. dhalaan: mid khud peak ho sakta? high kahan?
 > 5. loop kab ruke? low == high pe mid + 1 array me rahega? kya lautaoge? array sort kar deta to index ka kya hota? dekh.
@@ -953,7 +953,7 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 > 2. low, high nikaal: A se left me kitne number ja sakte, 0 se kitne tak?
 > 3. Px = mid nikaal. kul me se left me kitne chahiye (kul odd, beech wala kis taraf)? Py nikaal, Px se.
 > 4. A me Px number ke baad aur B me Py ke baad danda (kaat) laga. x1 = A me kaat se theek pehla, x3 = theek baad wala; x2, x4 B me waise hi. inke index Px aur Py se kaise likhoge? kaat bilkul shuru ya aakhir pe ho to khaali kinaara: kya likhoge?
-> 5. x1 <= x4 aur x2 <= x3 milao. nahi to A se zyada liya ya kam, low / high kidhar?
+> 5. sahi kaat tab, jab left ke saare <= right ke saare. x1, x2, x3, x4 me se kis-kis ko milana padega, ek hi array wale ya cross wale? khud likh, milao. nahi to A se zyada liya ya kam, low / high kidhar?
 > 6. dobara Px, Py nikaal, kaat laga, milao. sahi kaat pe kul odd / even dekh: jawab kaunse kinaaron se, even me divide pe .5 bachega?
 > 7. sheet ke DRY RUN se chakkar-chakkar milao. dekh.
 >

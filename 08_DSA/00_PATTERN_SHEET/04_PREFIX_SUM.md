@@ -46,7 +46,7 @@
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,2,1] ke teen dabbe bana, neeche index likh.
-> 2. totalSum nikaal. leftSum ka dabba bana: shuru me left me kuch hai?
+> 2. har i pe left ka jod aur right ka jod chahiye. har i pe dono dobara ginoge? kaunsi cheez ek baar pehle nikaal lo ki right bina gine mil jaaye? shuru me left me kuch hai?
 > 3. i = 0 pe ungli rakh. rightSum nikaal: ungli wala number kis taraf gino? totalSum, leftSum aur nums[i] se right kaise banega?
 > 4. leftSum aur rightSum milao. barabar nahi to ungli wala number ab left me jaayega: ye check se pehle hua ya baad?
 > 5. i = 1, i = 2 pe yahi chala. kahan barabar hua, kya lautaya?
@@ -334,8 +334,8 @@ answer = 4
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. arr = [3,1,5,3,2], K = 3 ke khambe bana, neeche index 0..4. K se bada khamba = deewar, nishaan laga.
-> 2. lastWall, lastK, count ke dabbe bana. shuru me koi deewar / K nahi dikhi, kya rakhoge?
+> 1. arr = [3,1,5,3,2], K = 3 ke khambe bana, neeche index 0..4. kaunse khambe kisi tukde me aa gaye to max K reh hi nahi sakta? un pe nishaan laga.
+> 2. apni table khud bana: tukde ginne ke liye peeche ka kya-kya yaad rakhna padega? wahi dabbe. shuru me kuch nahi dikha, kya rakhoge?
 > 3. i = 0: lastK / lastWall me kya likhoge, value ya index? tukde ginne ke liye kya chahiye, soch.
 > 4. is i pe khatam hone wale tukde gino: kahan se shuru ho sakte? lastK aur lastWall se ginti kaise bani? ginna pehle aur lastK badalna baad karte to i = 0 pe kya milta? kram tay kar.
 > 5. i = 1: kuch nahi badla. phir bhi ginti judti? kitni?
@@ -396,7 +396,7 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. n = 5, bookings = [[1,2,10],[2,3,20],[2,5,25]] likh, flight 1 se 5 ki line bana. diff ke dabbe: utarne ka nishaan end ke baad wale dabbe pe lagega, sabse bada index kya ban sakta, kitne dabbe?
+> 1. n = 5, bookings = [[1,2,10],[2,3,20],[2,5,25]] likh, flight 1 se 5 ki line bana. diff ke dabbe bana: kitne chahiye? (abhi andaza; step 3 ke baad dekh, aakhri nishaan kis dabbe pe gira)
 > 2. pehli booking [1,2,10]: start, end, count nikaal. baad me chalti-sum chalegi: flight 1 se aage sab pe 10 judne lage, iske liye nishaan kis dabbe pe, + ya -?
 > 3. utarna: flight 2 tak sab baithe. kis flight se 10 hatna chahiye? nishaan kis dabbe pe, + ya -? end pe hi lagaate to flight 2 ka kya hota?
 > 4. baaki do booking yahi, har dabbe me nishaan jodte jao, net row likh.

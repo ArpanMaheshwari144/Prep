@@ -466,7 +466,7 @@ ans = [2,2,2], [2,4], [3,3]
 > 1. sheet wala input: [10,1,2,7,6,1,5], target = 8. pehle kya karoge, kyun? karke likho.
 > 2. root call: har node pe bacha target likho, minus to wapas, 0 to record. loop index se.
 > 3. pehla 1 lo, neeche call. agli call kis i se (har number ek baar)? us call ka index aur i likho.
-> 4. us call me doosra 1 aaya: i aur index barabar hain? lo ya chhodo? root pe doosra 1 aaya: i aur index? lo ya chhodo?
+> 4. us call me doosra 1 aaya: lo to kya banta, pehle ban chuka? root pe doosra 1 aaya: lo to kya banta? dono jagah farak kya hai, kaagaz pe likhe i / index dekh ke khud bata
 > 5. sirf 1 wali side poori banao, phir [2] side.
 > 6. ans likho, koi dohra? sheet ke RECURSION TREE se milao. dekh.
 

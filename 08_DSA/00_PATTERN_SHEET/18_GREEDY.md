@@ -298,10 +298,10 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. sheet wala input: gas = [1,2,3,4,5], cost = [3,4,5,1,2]. har pump ka net likho.
-> 2. do jod rakho: ek "abhi wale start se tank", ek "poore chakkar ka total". start index 0.
-> 3. har pump pe dono me net jodo.
+> 2. start index 0, tank 0. aur kya jaanna padega ki chakkar kisi bhi start se ho sakta ya bilkul nahi? kitne jod rakhoge, khud soch.
+> 3. har pump pe jo-jo jod rakhe, sab me net jodo.
 > 4. tank minus hua: is start se yahan tak koi beech ka start bachaata? naya start kaunsa, tank kitna?
-> 5. total kabhi reset hota? ant me total minus to kya?
+> 5. jo jod tune chakkar ke liye rakha, wo kabhi reset hota? ant me wo minus nikla to kya matlab?
 > 6. sheet ke DRY-RUN (p0..p4) se milao. dekh.
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
@@ -431,7 +431,7 @@ int leastInterval(vector<char> &tasks, int n) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. sheet wala input: s = "ababcc". index aur s likho, har akshar ka AAKHRI index nikaalo.
+> 1. sheet wala input: s = "ababcc". index aur s likho. pehla 'a' jis tukde me hai, wo tukda kam se kam kahan tak khinchega taaki a kisi aur tukde me na jaaye? har akshar ke baare me kya pehle se pata ho to ye turant bata do?
 > 2. pehla tukda kam se kam kahan tak jaayega?
 > 3. tukde ke andar chalte hue koi akshar mila jiska aakhri aur aage: tukde ka end?
 > 4. end pe pahunche to tukda kitna lamba, agla kahan se?

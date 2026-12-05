@@ -53,8 +53,8 @@
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "egg" upar, t = "add" neeche likh; do column bana: s->t aur t->s
-> 2. i = 0: s[i] ka s->t me kuch likha hai? t[i] ka t->s me? dekh
+> 1. s = "egg" upar, t = "add" neeche likh; kaunsa akshar kis se juda, kaise yaad rakhoge? "ab" / "aa" pe bhi soch: ek hi taraf ka joda yaad rakha to clash pakda jaata? kitne column chahiye, khud bana
+> 2. i = 0: s[i] ka joda pehle likha hai? t[i] ka? apne column me dekh
 > 3. likha hai aur alag hai to kya lautana?
 > 4. dono theek to dono column me likh (check ke baad)
 > 5. har i pe ant tak chala
@@ -174,7 +174,7 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [11,2,15,7], target = 9 likh. sorted hai? ungli wala faisla chalega?
-> 2. map ka column bana. jawab me index chahiye, dhoondhna number se hai: key kya rakhoge, value kya? likh
+> 2. ungli nahi chalti to pichhle number kaise yaad rakhoge? jawab me index chahiye, dhoondhna number se hai: kis cheez me rakhoge ki number se seedha index mile? likh
 > 3. har number pe: target tak pahunchne ko kaunsa number chahiye, nikaal
 > 4. wo map me hai? to dono index likh (kaunsa pehle aayega?)
 > 5. nahi to ye number map me daal: dhoondhne se pehle ya baad? [3,2,4], target 6 pe dono kram chala
@@ -217,7 +217,7 @@ vector<int> twoSum(vector<int> &nums, int target) {
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "abb", t = "bab" likh. lambai alag hoti to poora ginna zaroori tha?
-> 2. map ka column bana: s ke har akshar ki ginti likh
+> 2. "abb" aur "bab" me kya same hai jo anagram banata? s ke baare me kya likh ke rakhoge ki t se mila sako? likh
 > 3. ab t ke akshaaron se ye ginti aise badlo ki anagram ho to ant me sab barabar ho jaaye. har akshar pe kya karoge?
 > 4. ant me har key ki value dekh: anagram ke liye kya honi chahiye?
 > 5. s = "ab", t = "aa" pe chala: kaunsi values gadbad batati hain? sirf ek taraf ki gadbad dekhoge to chalega? dekh
@@ -384,7 +384,7 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [3,-1,4,-2,2,1], k = 4 likh; apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column
-> 2. map {sum -> index}: shuru se wale tukde ke liye kaunsa sum kaunse index pe rakhna? soch
+> 2. ginti nahi, lambai chahiye: peeche wale sum ke saath ab kya yaad rakhna padega? shuru se wale tukde ke liye kya rakhoge? soch
 > 3. har i pe sum nikaal, sum - k map me hai? mila to wo index tukde me hai ya uske pehle? lambai nikaal
 > 4. ans me max
 > 5. ab sum map me daal: pehle se hai to? lamba tukda chahiye to kaunsa index rakhna? (i = 4 pe dekh)
@@ -464,7 +464,7 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 > 1. nums = [1,2,3,4,5], k = 3 likh; apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column
 > 2. har it ka remainder nikaal
 > 3. jod 3 se kate to remainders ka jod kya hona chahiye? partner remainder nikaal; remainder 0 wale ka partner kya? apne formula se check kar
-> 4. map {remainder -> kitne aaye}: har it pe partner ki ginti jodna aur apna remainder daalna, kis kram me? 3 (rem 0) pe dono kram chala, khud se jodi bani?
+> 4. har it pe pichhle kitne number iske saath jodi banate, ye bina peeche ghoome kaise pata chalega? kya yaad rakhoge? apna wala kab yaad me daaloge, jodidaar dhoondhne se pehle ya baad? 3 pe dono kram chala, khud se jodi bani?
 > 5. it = 5 pe ek saath kitne jode bane, kaun-kaun? apni table sheet ke DRY-RUN se milao
 > 6. negative number (jaise -1) ka remainder C++ me kya aata, sahi key kaise banegi? jode kitne tak ja sakte, count kis type me? dekh
 >
@@ -875,7 +875,7 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
 > 1. "22:30" aur "01:15" likh; HH aur MM me tod (kis pe?)
 > 2. dono ko minute me badal
 > 3. end - start nikaal: minus aaya?
-> 4. ek din me kitne minute? jod ke dekh
+> 4. minus aaya to asli shift kitne minute ki? ghadi pe 22:30 se 01:15 tak gin ke dekh, minus wale number se kya rishta?
 > 5. "09:00", "17:30" pe wahi kar: extra kitna juda? kaise hatao?
 > 6. ek hi formula dono pe chale? dekh
 >

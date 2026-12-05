@@ -43,9 +43,9 @@ daam:  7   1   5   3   6   4
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. prices = [3,8,1,5] ki line bana (din 0-3), neeche do khaali line "minSoFar" aur "ans"
-> 2. minSoFar aur ans shuru me kya likhoge? soch: din 0 ka daam pehla sasta ban sake, aur ans kisi bhi munafe se chhota ho
-> 3. har din do kaam: "aaj tak ka sasta" update karna, aur "aaj becha to kitna" nikaal ke ans se milaana. din 0 pe dono kram me likh ke dekh: kis kram me munafa ek ajeeb bada minus aata?
+> 1. prices = [3,8,1,5] ki line bana (din 0-3). har din becho to kis din khareeda hona chahiye tha? har din peeche poora na dekhna pade, iske liye chalte-chalte kya yaad rakhoge? uski line bana, aur "ans" ki line
+> 2. jo yaad rakh rahe aur ans, shuru me kya likhoge? soch: din 0 ka daam pehla wala ban sake, aur ans kisi bhi munafe se chhota ho
+> 3. har din do kaam: jo yaad rakha use update karna, aur "aaj becha to kitna" nikaal ke ans se milaana. din 0 pe dono kram me likh ke dekh: kis kram me munafa ek ajeeb bada minus aata?
 > 4. jo kram theek laga, usse din 1, 2, 3 ke khaane bhar
 > 5. din 1 (daam 8) ke munafe me kaunsa sasta gina, aur wo din 1 tak ka hi hai? dekh
 > 6. aakhri ans likh; [5,3] pe bhi chala: munafa na ho to kya lautana chahiye, aur tera ans kya bola? dekh

@@ -567,7 +567,7 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 > 1. nums = [-4,-1,0,3] likh, neeche har ka square nikaal
 > 2. sabse bada square kahan hai, chhor pe ya beech me? dekh
 > 3. ans ke 4 khaali dabbe bana. sabse bada kis dabbe me jaayega? k kahan se shuru, likh
-> 4. left/right chhor pe: dono ke square milao, bada wala ans[k] me, k peeche, wo ungli andar
+> 4. left/right chhor pe: dono ke square milao. ans[k] me kaunsa jaayega? rakhne ke baad kaun-kaun hile, k kidhar, kaunsi ungli? chala ke dekh
 > 5. har kadam ans dobara likh
 > 6. left == right pe bhi ek number bacha? chalaana hai? ans[0] me kya aaya, dekh
 >
@@ -626,7 +626,7 @@ nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
 > 1. nums1 = [1,2,3,_,_,_] (m = 3), nums2 = [2,5,6] (n = 3) likh, nums1 ke neeche index
 > 2. khaali jagah aage hai ya peeche? to bharna kahan se shuru?
 > 3. i, j, k kahan se? i aur j aakhri asli number pe, k aakhri khaane pe: m aur n se nikaal ke likh
-> 4. nums1[i] aur nums2[j] milao: bada wala nums1[k] me, wo ungli aur k peeche; har kadam array likh
+> 4. nums1[i] aur nums2[j] milao: nums1[k] me kaunsa jaayega? phir kaun-kaun si ungli hile, kidhar? har kadam array likh
 > 5. kab rukna: i ya j me se koi -1 pe pahuncha to? bache hue kis array ke copy karne padte, kiske pehle se jagah pe?
 > 6. jis kram me rakhte gaye wo likh, sheet ki tasveer ("peeche se rakhte gaye") se milao
 >
@@ -693,7 +693,7 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,2,0] likh, neeche index
 > 2. teen ungli: low aur mid kahan se? high kahan se? likh
-> 3. mid pe dekh: 1 to kya? 0 to low se swap, phir kaun-kaun hile? 2 to high se swap, phir kaun hile?
+> 3. mid pe dekh: 1 to kya? 0 ho to use kis taraf bhejoge, kis ungli ke khaane se adla-badli? 2 ho to kis ungli se? har adla-badli ke baad kaun-kaun hile?
 > 4. har swap ke baad mid pe naya kaun aaya likh: wo dekha hua hai ya anjaan? mid hile ya nahi?
 > 5. loop kab tak: mid aur high ek khaane pe hon to wo khaana dekha gaya? dekh
 > 6. ant ka array likh
@@ -748,7 +748,7 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [3,1,2,4] likh, even pe gola
 > 2. left aur right chhor pe
-> 3. har jodi pe do sawaal: left odd hai (galat jagah)? right even hai (galat jagah)? dono galat to swap, dono andar
+> 3. har jodi pe dekh: left wala apni sahi taraf hai ya galat? right wala? kab adla-badli karoge, aur uske baad kaun-kaun hile? chala ke dekh
 > 4. left even hai to kaun hile? warna kaun?
 > 5. left even aur right odd ho to swap karke dekh: kya hua?
 > 6. sort colors (3 category, 3 ungli) se milao: yahan kitni category, kitni ungli kaafi? dekh
@@ -933,8 +933,8 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 >
 > **Ab copy pe kadam-ba-kadam:**
 > 1. height = [4,2,0,3,2,5]: khambe bana, neeche index (sheet wali tasveer khud bana)
-> 2. har khambe ka paani: left me sabse unchi aur right me sabse unchi deewar likh. paani kis tak ruka? apni unchai ghata ke likh
-> 3. ab bina dono max alag nikaale: left, right ungli kahan? leftMax, rightMax, ans shuru me kya (abhi koi deewar dekhi nahi)? likh
+> 2. har khambe ke upar khade ho ke dekh: paani kitna ooncha tikega? baayi taraf ki kis deewar pe, daayi taraf ki kis pe depend? dono taraf dekh ke us khambe ka paani likh
+> 3. ab har khambe ke liye dono taraf alag se dekhe bina: left, right ungli kahan? step 2 me jo-jo yaad rakhna pada, uske dabbe bana; shuru me kya (abhi koi deewar dekhi nahi)? likh
 > 4. har kadam height[left] aur height[right] milao: jis taraf deewar chhoti, us taraf ke khambe ka paani abhi pakka tay? doosri taraf kya khada? dekh
 > 5. us taraf ka khamba apne taraf ke max se neecha hai to paani kitna? ooncha hai to paani milega, aur max ka kya? phir ungli andar
 > 6. apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column. kab ruke, ungli kis khambe pe mili, wahan paani? sheet ke DRY RUN se milao
