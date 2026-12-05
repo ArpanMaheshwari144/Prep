@@ -33,8 +33,43 @@ using namespace std;
 
 bool canFinish(int numCourses, vector<vector<int>> &prerequisites)
 {
-    // TERA CODE YAHAN
-    return false;
+    unordered_map<int, vector<int>> adj;
+    vector<int> indegree(numCourses, 0);
+    for (auto &it : prerequisites)
+    {
+        int u = it[1];
+        int v = it[0];
+        adj[u].push_back(v);
+        indegree[v]++;
+    }
+
+    queue<int> q;
+    for (int i = 0; i < numCourses; i++)
+    {
+        if (indegree[i] == 0)
+        {
+            q.push(i);
+        }
+    }
+
+    vector<int> ans;
+    while (!q.empty())
+    {
+        int node = q.front();
+        q.pop();
+
+        ans.push_back(node);
+
+        for (auto &it : adj[node])
+        {
+            indegree[it]--;
+            if (indegree[it] == 0)
+            {
+                q.push(it);
+            }
+        }
+    }
+    return numCourses == ans.size();
 }
 
 // ---------------- TESTS (inhe mat chhedna) ----------------
@@ -62,5 +97,6 @@ int main()
         pass += ok;
         cout << "Test " << i++ << ": " << (ok ? "PASS" : "FAIL") << "   (aaya " << got << ", chahiye " << want << ")\n";
     }
-    cout << "\n" << pass << "/" << tests.size() << " pass\n";
+    cout << "\n"
+         << pass << "/" << tests.size() << " pass\n";
 }
