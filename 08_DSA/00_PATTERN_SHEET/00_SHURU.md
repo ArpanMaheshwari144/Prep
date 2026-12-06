@@ -27,26 +27,7 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 ```
 > Detail neeche: DECISION (input + signal table) · EDGE kyun fisalta · NAAM-SE-CONFUSE (A-E) · phir 18 pattern.
 
-## ★ BRUTE KAB / KAISE (Walmart OA 5-Dec ke baad: line sweep ki galat ghanti, maximum team size)
-
-```
-KYUN:  (a) pattern ki ghanti nahi baji, ya galat baji -> haath khaali na rahe
-       (b) brute me "baar-baar SAME kya" dikhe -> use store karo -> wahi DS
-
-KAB:   pehle 2-3 min ghanti suno, chhote example pe parkho
-       ghanti nahi / example pe fail -> brute
-       LAGTA:  "har cheez ke liye gino / dhoondo / max-min", 1-2 for loop
-       NAHI:   "kaise kaatein / kis kram / saare raaste" (MCM, DP, backtracking,
-               greedy = library; MCM ka brute recursion hi hai)
-       TIME:   5 min, copy pe ek example; poora code zaroori nahi
-
-KAISE (pul):
-       sawaal me bina naam ka "ek / koi" ho -> use naam do (X)
-       -> X ki shart likho -> X kaun? pata nahi -> har ek ko X bana ke dekho
-
-DUSHMAN:  sabse "bada" mat chuno, saare ko X bana ke gino
-          [1,100] [200,201] [200,202] [200,203]: sabse lamba = team 1
-```
+## ★ BRUTE KAB / KAISE -> ab alag file [00_BRUTE](00_BRUTE.md) (pehchaan, 3 khaane, andar kya dekhna, lipta sawaal kholna)
 
 ## ★ OA KE TOOLS -> ab [19_JAVA_SYNTAX_OA](19_JAVA_SYNTAX_OA.md) me sabse upar (C++ wale: stringstream, getline, minus %, time). OA ke din ek hi file: C++ + Java.
 
