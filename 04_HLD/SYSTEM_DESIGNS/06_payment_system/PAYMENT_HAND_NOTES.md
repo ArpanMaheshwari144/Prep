@@ -139,7 +139,7 @@ Ek aisa system bana do, aisi API jo ye kaam khud kare. Har cheez ke liye alag-al
 
 *Technical me:* "centralized authority jo ye kaam khud kare" = PSP (Razorpay, Juspay), "bas hum uski cheez use karein" = PSP ki API.
 
-**DB kaunsa: SQL ya NoSQL?** Arpan: Mera jhukaav consistency pe bahut zyada hai, system consistent hona chahiye. SQL DB ACID properties follow karta (atomicity, consistency); NoSQL (Cassandra jaisa) key-value hai, ACID follow nahi karta. Hum transaction, ACID, consistency wali cheezon pe zyada baat kar rahe, scale pe itni nahi. Scale pehle replicas aur index laga ke, sharding (partition) baad me, wo bahut badi baat hai. To MySQL ya Postgres.
+**DB kaunsa: SQL ya NoSQL?** Arpan: Mera jhukaav consistency pe bahut zyada hai, system consistent hona chahiye. SQL DB ACID properties follow karta (atomicity, consistency); yahan NoSQL ki maang nahi, data consistency maangta. Hum transaction, ACID, consistency wali cheezon pe zyada baat kar rahe, scale pe itni nahi. Scale pehle replicas aur index laga ke, sharding (partition) baad me, wo bahut badi baat hai. To MySQL ya Postgres.
 
 *Technical me:* paisa = ACID chahiye = SQL (Postgres / MySQL); scale ka kram: read replica + index pehle, shard aakhir me.
 
