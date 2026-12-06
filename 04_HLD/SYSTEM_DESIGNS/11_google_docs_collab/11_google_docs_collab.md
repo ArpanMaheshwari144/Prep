@@ -65,7 +65,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
  7   server 7 ne awaaz suni hi nahi                ->  copy ne note kiya; wapas aake copy / SQL se theek (reconnect)
 ```
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 Google Docs pe chala ke (Arpan, 6-Dec):
 ```
@@ -90,19 +90,13 @@ Numbers ~10 crore user, ~2.5 crore roz (Arpan)
         user ki jaankari Postgres (AWS RDS), wo consistent rehni chahiye
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale (likhna = kadam 1, 3, 4 · turant = kadam 2 · Saved na ude = kadam 5 · haq = kadam 6).
-
----
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Round me Arpan (6-Dec):** Dhaancha: user, LB, server + replica, user ka local cache, server ka cache, Redis + copy, pub/sub. Arpan Delhi, Ravi Bangalore: refresh nahi, WebSocket (chat wala), likha to push. Ek line pe dono likhein to Arpan ka hatana nahi, sharing doc ka matlab hi khatam: ABC + Ravi ka X position 0 pe = XABC, C mita to XAB (OT); hum Google Docs bankar soch rahe, user bankar nahi. Har op DB me nahi, duniya ka koi DB nahi sambhalega: pehle Redis me parchi pe, phir batch me DB, DB ko saans mile; Redis gira to copy, server ka cache, replica. Office me sir ne doc khola, sab idea likh rahe, wahi OT. Ravi ka haq chheena: DB me sach, har server pe kaun baitha uski mapping; badi building me CEO ladke ko bolta, ladka har floor nahi ghoomta, reception wali didi ko bolta, didi Ravi ko bata deti, Ravi ka sab null. Naam pe: "naam ke peeche mat bhaago, kahani se tolo; rata naam pe atkunga to naya bol hi nahi paunga."
-
-*Technical me:* WebSocket push (kadam 1c) · op + OT (kadam 1, 3) · Redis buffer + batch, Cassandra (kadam 2, 2c) · Redis copy (kadam 5) · haq chheena + pub/sub (kadam 6); reception wali didi = ek aur misaal, pehle wala "bachcha building ke bahar chilla de".
-
 ```
 API     round me API pe baat nahi hui (baaki)
 ```
+
+**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale (likhna = kadam 1, 3, 4 · turant = kadam 2 · Saved na ude = kadam 5 · haq = kadam 6).
+
+**Arpan (round, naam pe):** "naam ke peeche mat bhaago, kahani se tolo; rata naam pe atkunga to naya bol hi nahi paunga."
 
 ---
 
@@ -125,6 +119,8 @@ turant = WebSocket (dono taraf khula taar).
 **Misaal:** Jira comment / Atlassian me "abhi kuch change hua" bhi version number se. **Maan lo Ravi ko dikh hi nahi raha:**
 HTTP ek tarafa, har baar refresh; WebSocket se turant push; toota to judte hi saare ek saath (WhatsApp jaisa).
 **Asli naam:** version check, WebSocket push, reconnect pe missed ops.
+
+**Ek aur misaal (Arpan, 6-Dec round):** Arpan Delhi, Ravi Bangalore: refresh nahi, WebSocket (chat wala), likha to push.
 
 ```mermaid
 flowchart TB
@@ -158,6 +154,8 @@ pe DB query nahi maarunga, warna DB baith jaayega.
 (Cassandra), har write pe DB query nahi = har akshar pe DB nahi. Cassandra kyun: op log me sirf aage jodna, padhna
 hamesha "is doc ke op, version ke kram se"; key `(docId, version)`; likhai bahut tez, machine jodo to data khud bat-ta;
 join / transaction ki zarurat nahi, isliye Postgres nahi.
+
+**Ek aur jawab (Arpan, 6-Dec round):** Har op DB me nahi, duniya ka koi DB nahi sambhalega: pehle Redis me parchi pe, phir batch me DB, DB ko saans mile; Redis gira to copy, server ka cache, replica.
 **DB kaunsa (Arpan):** Docs me padhna kam, likhna pelam pel, har banda har akshar pe likh raha. Cassandra me leader
 nahi, machine jodo to data apne aap bat jaata. Copy sirf padhai badhati, likhai ke liye tod ke baanto.
 
@@ -203,6 +201,8 @@ Koi dikkat hi nahi.
 **Asli naam:** shabdon ko khiska diya = OT (Operational Transformation), yaad rakhun kisne kahan likha = op ki jagah
 pichhle op ke hisaab se aage (op jis version pe bana, uske baad lage op ke hisaab se position aage-peeche). Kram
 server tay karta, jo pehle pahuncha use agla version.
+
+**Ek aur misaal (Arpan, 6-Dec round):** Office me sir ne doc khola, sab idea likh rahe, wahi OT. Ek line pe dono likhein to Arpan ka hatana nahi, sharing doc ka matlab hi khatam; hum Google Docs bankar soch rahe, user bankar nahi.
 
 **Aur neeche (ek ne hataya, doosre ne usi pal joda, A B C D):** dono ke paas A B C D. Ravi ne B hataya, Arpan ne C se pehle E joda. Dono ke
 document bilkul same laga do: B hat jaayega, B ki jagah E aake lag jaayega, dono ke paas A E C D, na kisi ka kuch khoya.
@@ -415,6 +415,8 @@ Bahut se answer ho sakte, ek sahi answer nahi: Redis pub/sub bolo ya building ke
 server pe permission cache + har op pe check (har akshar pe SQL nahi), iska operation accept nahi = op reject, tez bhaagne wala bachcha / building ke bahar chilla de = pub/sub invalidation (Redis pub/sub).
 
 **Ek aur misaal (Arpan, 6-Dec round):** ek badi building, har floor pe log baithe. CEO building me aake ye nahi kahega "Ravi ko nikaal diya"; wo ladke ko bolega "chupchaap bol de, Ravi ko nikaala, ab building me na dikhe". Ladka har floor pe nahi jaayega, building bahut badi; do hi kaam: bahar khade hoke chilla de (thoda ajeeb), ya neeche reception pe didi ko bole: "didi, Ravi ko nikaal diya, wo kahan baitha dekh lo, use hata do." Didi ko pata hai, wo jaake bol dengi "Ravi, tumhara khatam, yahan se niklo."
+
+**Ek aur jawab (Arpan, 6-Dec round):** Ravi ka haq chheena: DB me sach, har server pe kaun baitha uski mapping; badi building me CEO ladke ko bolta, ladka har floor nahi ghoomta, reception wali didi ko bolta, didi Ravi ko bata deti, Ravi ka sab null.
 
 **Maan lo Ravi hatne ke waqt offline tha:** laptop pe likhta raha, aadhe ghante baad net aaya aur saare edits ek saath aaye. Net aate hi
 Ravi ko popup "tumhe owner ne hata diya". Server pe edit seedha nahi lagta, har edit pe dekho bhejne wale ke paas abhi edit ka haq hai ya nahi;

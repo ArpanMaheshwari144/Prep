@@ -67,7 +67,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 Google Docs pe chala ke (Arpan, 6-Dec):
 ```
@@ -92,17 +92,13 @@ Numbers ~10 crore user, ~2.5 crore roz (Arpan)
         user ki jaankari Postgres (AWS RDS), wo consistent rehni chahiye
 ```
 
-**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale (likhna = kadam 1, 3, 4 · turant = kadam 2 · Saved na ude = kadam 5 · haq = kadam 6).
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Round me Arpan (6-Dec):** Dhaancha: user, LB, server + replica, user ka local cache, server ka cache, Redis + copy, pub/sub. Arpan Delhi, Ravi Bangalore: refresh nahi, WebSocket (chat wala), likha to push. Ek line pe dono likhein to Arpan ka hatana nahi, sharing doc ka matlab hi khatam: ABC + Ravi ka X position 0 pe = XABC, C mita to XAB (OT); hum Google Docs bankar soch rahe, user bankar nahi. Har op DB me nahi, duniya ka koi DB nahi sambhalega: pehle Redis me parchi pe, phir batch me DB, DB ko saans mile; Redis gira to copy, server ka cache, replica. Office me sir ne doc khola, sab idea likh rahe, wahi OT. Ravi ka haq chheena: DB me sach, har server pe kaun baitha uski mapping; badi building me CEO ladke ko bolta, ladka har floor nahi ghoomta, reception wali didi ko bolta, didi Ravi ko bata deti, Ravi ka sab null. Naam pe: "naam ke peeche mat bhaago, kahani se tolo; rata naam pe atkunga to naya bol hi nahi paunga."
-
-*Technical me:* WebSocket push (kadam 1c) · op + OT (kadam 1, 3) · Redis buffer + batch, Cassandra (kadam 2, 2c) · Redis copy (kadam 5) · haq chheena + pub/sub (kadam 6); reception wali didi = ek aur misaal, pehle wala "bachcha building ke bahar chilla de".
-
 ```
 API     round me API pe baat nahi hui (baaki)
 ```
+
+**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale (likhna = kadam 1, 3, 4 · turant = kadam 2 · Saved na ude = kadam 5 · haq = kadam 6).
+
+**Arpan (round, naam pe):** "naam ke peeche mat bhaago, kahani se tolo; rata naam pe atkunga to naya bol hi nahi paunga."
 
 &nbsp;
 
@@ -135,6 +131,8 @@ Main Ravi ka operation laaunga: isne ye likha to "Goa jaayenge" ke baad budget l
 
 *Technical me:* version number = har op ke saath version (Jira / Confluence me purane version pe mana; Docs me mana nahi, server transform karta, kadam 3), "HTTP ek tarafa" = request-response, "WebSocket two-way push", "judte hi chhoote ek saath" = reconnect pe missed ops replay (last version se aage).
 
+**Ek aur misaal (Arpan, 6-Dec round):** Arpan Delhi, Ravi Bangalore: refresh nahi, WebSocket (chat wala), likha to push.
+
 
 ████████████████████████████████████████████████
 
@@ -145,6 +143,8 @@ Main Ravi ka operation laaunga: isne ye likha to "Goa jaayenge" ke baad budget l
 Sab save DB pe jaayenge kya, kitna DB write karega, Cassandra ki bhi haalat ho jaayegi. Main hi Google Docs hoon: wo baar-baar hata rahe, badal rahe, check kar rahe. To main apna ek chhota register bana lunga, unki saari baatein likhta rahunga, phir kuch der baad DB me save kar dunga. Har write pe DB query nahi maarunga, warna DB baith jaayega.
 
 *Technical me:* "chhota register, saari baatein likhta rahunga" = buffer (server ki apni memory; gira to udega, isliye kadam 5 me Redis + copy), "kuch der baad DB me save" = batch write (Cassandra), "har write pe DB query nahi" = har akshar pe DB nahi.
+
+**Ek aur jawab (Arpan, 6-Dec round):** Har op DB me nahi, duniya ka koi DB nahi sambhalega: pehle Redis me parchi pe, phir batch me DB, DB ko saans mile; Redis gira to copy, server ka cache, replica.
 
 **▸ Maan lo trip plan doc 2 saal purana, op log me 50 lakh op; Ravi ne aaj khola to kya server saare op shuru se lagayega.**
 
@@ -174,6 +174,8 @@ Sab save DB pe jaayenge kya, kitna DB write karega, Cassandra ki bhi haalat ho j
 Maine likha "Hum Goa jaayenge", usne likha "Goa kal jaayenge", to poora ban jaayega "Hum Goa kal jaayenge". Uska kal galat jagah nahi aur hamara Hum bhi galat jagah nahi. Humne shabdon ko khiska diya. Main yaad rakhun ki Arpan ne Goa se pehle Hum likha tha, to wahan Hum likh dun; Ravi ne Goa ke baad kal likha tha, to "Hum Goa kal jaayenge". Koi dikkat hi nahi.
 
 *Technical me:* "shabdon ko khiska diya" = OT (Operational Transformation), "yaad rakhun kisne kahan likha" = op ki jagah pichhle op ke hisaab se aage.
+
+**Ek aur misaal (Arpan, 6-Dec round):** Office me sir ne doc khola, sab idea likh rahe, wahi OT. Ek line pe dono likhein to Arpan ka hatana nahi, sharing doc ka matlab hi khatam; hum Google Docs bankar soch rahe, user bankar nahi.
 
 **▸ Neeche gaye (ek ne hataya, doosre ne usi pal joda): Arpan ke paas A B C D, Ravi ke paas bhi A B C D. Usi pal Ravi ne B hataya aur Arpan ne C se pehle naya hissa E joda.**
 
@@ -347,6 +349,8 @@ Bahut se answer ho sakte, ek sahi answer nahi: Redis pub/sub bolo ya building ke
 *Technical me:* parchi = Ravi editor nahi ki khabar (pub/sub) · "centralized authority" = permission ka asli sach (SQL), "iska operation accept nahi" = server pe permission check, "tez bhaagne wala bachcha, building ke bahar chilla de" = pub/sub invalidation.
 
 **Ek aur misaal (Arpan, 6-Dec round):** ek badi building, har floor pe log baithe. CEO building me aake ye nahi kahega "Ravi ko nikaal diya"; wo ladke ko bolega "chupchaap bol de, Ravi ko nikaala, ab building me na dikhe". Ladka har floor pe nahi jaayega, building bahut badi; do hi kaam: bahar khade hoke chilla de (thoda ajeeb), ya neeche reception pe didi ko bole: "didi, Ravi ko nikaal diya, wo kahan baitha dekh lo, use hata do." Didi ko pata hai, wo jaake bol dengi "Ravi, tumhara khatam, yahan se niklo."
+
+**Ek aur jawab (Arpan, 6-Dec round):** Ravi ka haq chheena: DB me sach, har server pe kaun baitha uski mapping; badi building me CEO ladke ko bolta, ladka har floor nahi ghoomta, reception wali didi ko bolta, didi Ravi ko bata deti, Ravi ka sab null.
 
 **▸ Maan lo Ravi hatne ke waqt offline tha, laptop pe likhta raha, aadhe ghante baad net aaya aur saare edits ek saath server pe aaye.**
 
