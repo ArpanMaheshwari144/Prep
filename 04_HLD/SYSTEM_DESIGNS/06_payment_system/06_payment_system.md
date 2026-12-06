@@ -45,6 +45,7 @@ saath me:
   · wallet DB (tukdon me, shard)
   · ledger me hold
   · saga se ulta karo, 2PC nahi
+  · "pehle invalidate phir bharo" = cache-aside
 
  1   HDFC hamari sunta hi nahi             ->  beech ka bada, uski API (PSP: Razorpay / Juspay)
  1b  DB kaunsa                             ->  paisa = ACID, SQL (Postgres); scale: replica + index pehle, shard aakhir
@@ -72,7 +73,7 @@ Arpan: PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara P
 Arpan (do baar katna): Do baar katta hai bhai, GPay, PhonePe, Paytm sab pe hota. PSP / Razorpay ke chakkar me: wahan se jawab na aaye, doosre PSP pe bhej diya, paise kat gaye; ye hum rok nahi sakte. Kabhi user ka net, kabhi Razorpay ka, kabhi bank ka. Isliye "do baar nahi katega" bolna zyada ho jaayega, interview me cross-Q ban jaayega; bolo hi mat.
 Technical me: ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam ka ulta kadam), 2PC nahi (kadam 9). Double debit = idempotency se kam, par zero ka vaada nahi; reconciliation + auto refund.
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -110,10 +111,6 @@ Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~
 
 **Numbers (Arpan):** 1 crore user, 50 lakh DAU. Likhai karodon me nahi.
 
-**Round me Arpan:** Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
-
-*Technical me:* "server pe key" = idempotency key · "chhotu poochhta rahe" = status poll job · "PSP khud bheje" = webhook · "3-4 baar chup to dead mark" = circuit breaker, "agla PSP-2 pe" = fallback PSP · "pehle invalidate phir bharo" = cache-aside · cross-Q ke jawab = kadam 4 aur kadam 6 me "ek aur raasta".
-
 **API (Arpan):** "API design ka hissa nahi, simple hogi."
 
 ```
@@ -135,6 +132,7 @@ Hamara paise ka hisaab = SQL DB (Postgres; dono taraf ek saath badle = ACID).
 
 **DB kaunsa:** jhukaav consistency pe; SQL ACID deta, NoSQL key-value ACID nahi -> MySQL / Postgres. Scale pehle replica
 + index, shard baad me. **Asli naam:** ACID = SQL, scale ka kram.
+**Arpan (round):** DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi.
 
 ```mermaid
 flowchart TB
@@ -314,6 +312,8 @@ status poll + webhook, kata nikla to lautao = REFUND_PENDING + raat ki refund jo
 
 **Ek aur raasta (round):** 3-4 baar poochha, PSP-1 chup, to use dead mark, agli request PSP-2 pe. User ko gola zyada der nahi ghumate: fail dikhao, "kata hoga to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me "do baar kata" likh ke Razorpay ko bolo pehla lautao.
 **Asli naam:** circuit breaker OPEN + fallback PSP, REFUND_PENDING + refund API, reconciliation.
+
+**Ek aur jawab (Arpan, round):** Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
 
 ```mermaid
 flowchart TB

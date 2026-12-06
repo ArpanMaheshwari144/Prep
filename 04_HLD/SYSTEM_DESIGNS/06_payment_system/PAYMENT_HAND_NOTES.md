@@ -34,6 +34,7 @@ saath me:
   · wallet DB (tukdon me, shard)
   · ledger me hold
   · saga se ulta karo, 2PC nahi
+  · "pehle invalidate phir bharo" = cache-aside
 
  1   HDFC hamari sunta hi nahi             ->  beech ka bada, uski API (PSP: Razorpay / Juspay)
  1b  DB kaunsa                             ->  paisa = ACID, SQL (Postgres); scale: replica + index pehle, shard aakhir
@@ -70,7 +71,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -104,6 +105,15 @@ Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~
 DB      SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; do bank = saga
 ```
 
+```
+API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir SUCCESS / FAILED
+        GET  balance      -> khaata                          -> abhi ka balance (Redis, na mile to DB)
+```
+
+**▸ Arpan (API)**
+
+"API design ka hissa nahi, simple hogi."
+
 **▸ Arpan ne aise bola**
 
 PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara PSP nahi). FR me ek cheez poochh sakte: sab ek bank me rakhein ya do bank me. Ek hi bank me sab ho to wahan transaction, do bank me ho to saga. Hamara design do bank wala, isliye saga likha.
@@ -115,25 +125,6 @@ PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara PSP nahi
 **▸ Arpan ne round me aise bola** (FR se ant tak, Arpan ne khud bola)
 
 **Scope:** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte. PSP se hamara lena-dena nahi, wo bank aur NPCI ke saath apna dekhta.
-
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**▸ Arpan (dhaancha)**
-
-Request pehle hamare server pe, wahan ek key rakh lo taaki pata ho request pehle to nahi aa chuki. DB me INITIATED likho, PSP ko bhejo; PSP webhook bheje ya chhotu poochhta rahe "hua ya nahi", jawab pe SUCCESS ya FAILED. Bahut log balance dekh rahe to Redis beech me, kuch badle to pehle invalidate, phir dobara bharo. DB table me status (INITIATED, PENDING, SUCCESS, FAILED) aur kab kata uska time, audit ke liye ledger. DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi. Do bank (HDFC se ICICI) to saga. Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
-
-*Technical me:* "server pe key" = idempotency key · "chhotu poochhta rahe" = status poll job · "PSP khud bheje" = webhook · "3-4 baar chup to dead mark" = circuit breaker, "agla PSP-2 pe" = fallback PSP · "pehle invalidate phir bharo" = cache-aside · cross-Q ke jawab = kadam 4 aur kadam 6 me "ek aur raasta".
-
-```
-API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir SUCCESS / FAILED
-        GET  balance      -> khaata                          -> abhi ka balance (Redis, na mile to DB)
-```
-
-**▸ Arpan (API)**
-
-"API design ka hissa nahi, simple hogi."
 
 &nbsp;
 
@@ -151,6 +142,8 @@ Ek aisa system bana do, aisi API jo ye kaam khud kare. Har cheez ke liye alag-al
 **DB kaunsa: SQL ya NoSQL?** Arpan: Mera jhukaav consistency pe bahut zyada hai, system consistent hona chahiye. SQL DB ACID properties follow karta (atomicity, consistency); NoSQL (Cassandra jaisa) key-value hai, ACID follow nahi karta. Hum transaction, ACID, consistency wali cheezon pe zyada baat kar rahe, scale pe itni nahi. Scale pehle replicas aur index laga ke, sharding (partition) baad me, wo bahut badi baat hai. To MySQL ya Postgres.
 
 *Technical me:* paisa = ACID chahiye = SQL (Postgres / MySQL); scale ka kram: read replica + index pehle, shard aakhir me.
+
+**Arpan (round):** DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi.
 
 
 ████████████████████████████████████████████████
