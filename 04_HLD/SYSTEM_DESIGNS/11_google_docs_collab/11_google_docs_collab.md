@@ -46,6 +46,33 @@ Arpan / Ravi  -->  WebSocket  -->  doc ka owner server (ek doc = ek maalik, ek v
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
 ```
+FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
+FR   System kya karega? App khol, user ki journey pe chal: kya-kya karta hai.
+NFR  System kaise chale? SCALD:
+     S  Scalability        kis bheed pe toot sakta (mota shabd, aage baat ke liye)
+     C  Consistency        galat cheez na ho (atomic: check aur ghatao ek saath · idempotent: dobara request = ek hi baar)
+     A  Availability       band to koi na ho; likho tabhi jab faisla ho: kuch gira to C > A ya A > C, ya ek hissa gira to baaki chalein
+     L  Latency            kitna tez
+     D  Durability         kho na jaaye
+     Chhanni: jo hamare haath me nahi wo NFR nahi. Kafka / Redis NFR me nahi, design me aate hain.
+```
+
+Google Docs pe chala ke (Arpan, 6-Dec):
+```
+FR   user doc pe likhe, wo save ho aur doosre ko dikhe (Arpan aur Ravi ek doc pe, dono ka save, dono ke badlaav dikhein)
+NFR  S  1 lakh log ek saath dhadadhad likhein to bhi chale
+     C  sabka likha dikhe; same op do baar aaye to ek baar, sach me do baar likha to dono baar
+     A  pehle A, phir C: US ka server gira to bhi Arpan India se likhta rahe
+     L  turant
+     D  "Saved" dikha to ude nahi (100% nahi: "Arpa" wala, kadam 5)
+```
+
+```
+Numbers ~10 crore user, ~2.5 crore roz (Arpan; pehle notes me 3-4 crore), likhai bahut zyada -> Cassandra; user info Postgres
+```
+
+Kadam ke hisaab se (pehle wala, har line kis kadam se):
+```
 FR      kai log ek doc ek saath edit karein                                 -> kadam 1, 3, 3b, 4
         doosre ka likha turant dikhe, kisi ka likha mite nahi               -> kadam 1, 1b, 3, 3c
         kaun edit kar sakta, hataya to turant band                          -> kadam 6, 6b, 7
@@ -58,6 +85,50 @@ NFR     typing turant, ruke nahi                                            -> k
           paaye; net aate hi server check, haq nahi to operation reject)                      -> kadam 6, 6b
 Numbers ~10 crore user, roz ~3-4 crore · har akshar ek badlaav
         -> likhna bahut zyada: har akshar pe DB nahi chal sakta
+```
+
+---
+
+## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
+
+**Round me Arpan (6-Dec):** FR ek hi: user aaya Google Doc pe, kuch likha, wo save ho aur doosre ko dikhe; main aur Ravi ek doc pe, dono ka save, dono ke badlaav dikhein. NFR SCALD se: scalable (1 lakh, 10 hazaar log dhadadhad likhein to bhi chale); consistent (mera aur Ravi ka likha dikhe; same op do baar aaye to ek baar, sach me do baar likha to dono baar); A pehle, C baad: system chal hi nahi raha to consistency ka kya fayda, US ka server gira to bhi Arpan India se likhta rahe; latency kam. ~10 crore user, ~2.5 crore roz, ek second me bahut likhai: aandu-paandu DB nahi, likhai jhelne wala Cassandra; user ki jaankari Postgres (AWS RDS). Dhaancha: user, LB, server + replica, user ka local cache, server ka cache, Redis + copy, pub/sub. Arpan Delhi, Ravi Bangalore: refresh nahi, WebSocket (chat wala), likha to push. Ek line pe dono likhein to Arpan ka hatana nahi, sharing doc ka matlab hi khatam: ABC + Ravi ka X position 0 pe = XABC, C mita to XAB (OT); hum Google Docs bankar soch rahe, user bankar nahi. Har op DB me nahi, duniya ka koi DB nahi sambhalega: pehle Redis me parchi pe, phir batch me DB, DB ko saans mile; Redis gira to copy, server ka cache, replica. Office me sir ne doc khola, sab idea likh rahe, wahi OT. Ravi ka haq chheena: DB me sach, har server pe kaun baitha uski mapping; badi building me CEO ladke ko bolta, ladka har floor nahi ghoomta, reception wali didi ko bolta, didi Ravi ko bata deti, Ravi ka sab null. Naam pe: "naam ke peeche mat bhaago, kahani se tolo; rata naam pe atkunga to naya bol hi nahi paunga."
+
+*Technical me:* FR / NFR (upar) · WebSocket push (kadam 1c) · op + OT (kadam 1, 3) · Redis buffer + batch, Cassandra (kadam 2, 2c) · Redis copy (kadam 5) · haq chheena + pub/sub (kadam 6); reception wali didi = ek aur misaal, pehle wala "bachcha building ke bahar chilla de".
+
+**▸ Round cross-Q (6-Dec): Arpan server 1 pe, Ravi server 7 pe, ek hi doc. OT kaunsa server kare? Dono apne hisaab se karein to dono ka doc ek jaisa dikhega?**
+
+**Arpan:** Wo kahin bhi kuch bhi likh sakte. Arpan ne likha ABC, Ravi ne usi waqt X. Ab na Google Doc server 1 ki sunega, na server 7 ki; hum apna operation lagayenge: ye saari request ek central server ke paas aayengi. Andar Google Docs ki bhasha me use kya bolte, hume lena-dena nahi; naam pata ho to notes me jod denge. Ho sakta hai Google Ravi ka Arpan ke server pe push kare, ya Arpan ka Ravi ke server pe; andar ka design unka, main Google ke andar nahi gaya. Dono op centre me gaye: X insert position 0 -> XABC; Arpan ne C mitaya -> dono ko XAB.
+
+**▸ Round cross-Q (6-Dec): 10 crore user, lakhon doc khule; sabke op EK hi centre server pe jaayein to?**
+
+**Arpan:** Nahi, ek centre server nahi; Google ke paas anek server. Arpan, Ravi, Priya hain; company ke 100 log hain; aur log hain. Arpan-Ravi-Priya ka likha company ke 100 ke server pe kyun bhejoge? Unka alag dabba, alag maalik; un 100 ka alag maalik; baaki ka alag. 5 India me, 5 US me, 5 EU me likh rahe, sabka ek server karoge to pata kaise padega kaun kya likh raha. Isliye bahut saare centre server chahiye, alag-alag operation maintain karne ke liye.
+
+**Ek aur misaal (Arpan, 6-Dec round):** Google sabko ek tarazu pe nahi tol sakta. India ek dabba, usme bhi alag-alag dabbe, ek hisse ke bhi kai hisse; jaise Zomato me Whitefield ke andar bhi kai hisse, Uber H3 me ek shehar ke andar bahut saare hexagon.
+
+*Technical me:* centre = owner server (ek doc, ek maalik; kadam 4), alag-alag maalik = doc ke hisaab se baantna (kadam 4b).
+
+**▸ Round cross-Q (6-Dec): "Trip plan" doc, Arpan India se, Ravi US se. Maalik kaun: India wala centre ya US wala? Dono apne centre pe OT karein to?**
+
+**Arpan:** Maalik se itna lena-dena nahi; lena-dena isliye ki sab maalik hi kar raha, par end me user ko sahi information dikhani hai. Arpan duniya ke kisi kone me, Ravi kisi kone me (India ho ya Pakistan, server 1 ho ya server Z); dono ko end me apna likha chahiye, Arpan ne ABC, Ravi ne DEF -> ABCDEF. Mujhe itna pata ki Google ke data center zyadatar US me, to zyadatar op US me hote honge, par saare US me hi, ye bhi nahi keh sakta; yahan edge server. Maan lo maalik US ka data center: Arpan ka op uske edge server pe, edge se US ke centre pe, wahan OT, wapas edge, Arpan ko; Ravi New York ho ya Alaska, same. Dono centre ho (India ka, US ka) to wo aapas me baat bhi karenge, op merge, OT, aur dono ko dikhega. Andar Google kahan, kaise OT karta, na tujhe pata na mujhe; hum Google Docs ka server copy nahi kar rahe, design kar rahe; main tark de raha "hum aise karenge". Isliye dab nahi raha, mera jawab galat nahi.
+
+*Technical me:* edge = paas wala server (sirf jodne ki jagah), centre = owner; do centre ka milaan bhaari, isliye maalik jagah se nahi DOC se chuno (upar wala docId), phir milaan ki zaroorat nahi.
+
+**▸ Round cross-Q (6-Dec): Arpan ne "budget 20k" likha, "Saved" dikh gaya; op centre server pe tha, Redis / DB tak nahi pahuncha, aur server gira. Ab?**
+
+**Arpan:** Ye WhatsApp jaisa hai. Maine WhatsApp pe bheja aur server gir gaya, to kya message kho jaayega? Nahi. Kyun? Design me shuru me hi bola tha: user ka local cache, server ka cache. Aajkal app me itne cache, aaj koi bole data kho gaya, main sehmat nahi. Arpan kuch likh raha to kya hum DB ya Redis ka wait karenge? Nahi; chupchaap ek parchi pe note kar lo, Arpan ko pata bhi nahi lagega. Ab server gire, bhatke, kuch bhi ho, parchi me sab likha hai; server wapas aaye, parchi se Redis, DB, khatam kahani. Par 100% guarantee koi nahi dega: "Arpan" likh raha, "n" abhi parchi pe nahi aaya aur server gira, to "Arpa" reh jaayega, aisa hota bhi hai. Isliye consistency matter karti hai, par itni nahi; 100% ke liye 10 parchi lagani padengi, system bahut bada, sambhalna mushkil. NFR me: consistency ki poori koshish, 100% nahi.
+
+*Technical me:* phone ki parchi = client ke pending ops (server ka haan aane tak), op id ke saath dobara; ek aur raasta, pehle wala = Redis + copy, op id se dobara (kadam 5, 5d).
+
+**▸ Round cross-Q (6-Dec): op Redis me jama, phir batch me DB. "Trip plan" 2 saal purana, 50 lakh op; Ravi ne aaj khola. Kya server 50 lakh op shuru se lagayega?**
+
+**Arpan:** Ye banking operation jaisa. Doc dheere-dheere bada hota ja raha, to snapshot save karte jaayenge: DB me parat-dar-parat, step by step. Shuru me likha "aaj Manali jaayenge", dheere-dheere Chandigarh, 6 mahine ka poora; 31 Nov ko doc yahan tha, 25 Dec ke baad yahan pahuncha. 15 din pe ek, phir 20 din, 50 din; har mahine ki ek (Jan, Feb, Mar); jahan kaam kam tha wahan Apr-May ki ek, Aug-Sep ki ek, Oct-Nov-Dec ki ek. Jis din bhi koi doc khole, Google saare op ek saath nahi karega; snapshot pehle se hai, wahi chiz wahin de dega, dobara saare op karne ki zaroorat nahi.
+
+**Ek aur misaal (Arpan, 6-Dec round):** meri library me ek aadmi roz aata, kitaab le jaata, 2 saal se. Library ke afsar aaye: "isne total kitni li?" To kya main unke saamne jodne baithunga? Nahi; main note karta gaya: Jan 30, Feb 40, Mar 10, Apr 1, May 4; 6 mahine baad sabka jod, 60. Aug se Dec 50; to saal ke 110. Agle saal Jan-Jun 50, Jul-Dec 50, 100. 2-3 saal baad koi bhi poochhe, mere paas jod hai: turant 210.
+
+*Technical me:* parat = snapshot, sabse nayi photo + uske baad ke thode op (kadam 2b; wahan ka "master register" wala jawab bhi Arpan ka).
+
+```
+API     round me API pe baat nahi hui (baaki)
 ```
 
 ---
@@ -119,8 +190,6 @@ nahi, machine jodo to data apne aap bat jaata. Copy sirf padhai badhati, likhai 
 
 **Maan lo trip plan doc 2 saal purana, op log me 50 lakh op; Ravi ne aaj khola to kya server saare op shuru se lagayega:** Ye Banking ke master register wali baat hai: May wale ko 1 May ka balance chahiye to shuru se nahi jodte, master register se uthate hain. Waise hi har kuch hazaar op pe poore doc ki ek photo save kar lo. Ravi doc khole to sabse nayi photo uthao aur sirf uske baad ke thode op lagao. Doc turant khulega.
 **Asli naam:** poore doc ki photo = snapshot, photo + baad ke op = snapshot + op log replay.
-
-**Round me (Arpan, 6-Dec):** parat-dar-parat DB me save hota rahe (15 din, 1 mahina; kaam kam to 2 mahine ki ek parat), doc khule to saved parat se turant. **Ek aur misaal:** library ka banda roz kitaab le jaata; afsar poochhe 2 saal me kitni, to har 6 mahine ka jod likha tha (60 + 50 + 100), turant 210.
 
 ```mermaid
 flowchart TB
@@ -262,8 +331,6 @@ Mumbai se; dono ka mere paas aaya, merge karke dono ko ek jaisa dikha diya. Upar
 (cursor) bhi dikhti.
 **Asli naam:** owner server pe OT (position khiskana), live cursor (presence).
 
-**Round me (Arpan, 6-Dec: Arpan server 1, Ravi server 7, OT kaun?):** na server 1 ki suni jaayegi na server 7 ki, dono ke op ek CENTRE me, wahi OT karke dono ko push. Lakhon doc ke liye bahut saare centre, har group ka apna (jaise Uber H3 me ek shehar me kai hexagon). India-US pe: edge server se op centre me, OT, wapas edge se; "hum apna Docs bana rahe, Google copy nahi kar rahe." **Asli naam:** centre = owner server; maalik jagah se nahi DOC se chuno (docId), to do centre ke milaan ki zaroorat nahi.
-
 **Maan lo 1000 log ek doc pe:** OT sirf editors ka, 900 viewer ho to bhi dikkat nahi. **Asli naam:** editors pe transform,
 viewers ko fan-out.
 
@@ -311,8 +378,6 @@ paisa bhi do. Interviewer dekhna chahta hai main sochta kaise hoon, har copy gir
 
 **Aur neeche ("Saved" se pehle Redis gira):** Saved se pehle Redis gira to bhi kho nahi jaata, bhejne wale ke paas op id hai, Redis aaye to wahi dobara bhej dega; dobara aaya to 1b wala niyam.
 **Asli naam:** bina ack ke op dobara bhejo, op id se idempotency.
-
-**Ek aur raasta (Arpan, 6-Dec round):** WhatsApp jaisa: Arpan ke phone pe hi chupchaap ek parchi, server gire to parchi se dobara. 100% guarantee koi nahi deta ("Arpan" ka "n" na pahuncha to "Arpa"); 100% chahiye to 10 parchi, system bahut bada; NFR me consistency poori koshish, 100% nahi. **Asli naam:** client ke pending ops, ack tak rakho, op id ke saath dobara.
 **Isi pe ek aur raasta (thodi der local me):** Ya Redis gira to thodi der server ke local cache me rakh lo, phir Redis me daal do.
 **Asli naam:** temporary local buffer.
 
@@ -353,8 +418,6 @@ Bahut se answer ho sakte, ek sahi answer nahi: Redis pub/sub bolo ya building ke
 
 **Asli naam:** centralized authority = permission ka asli sach (SQL: kaun, kis doc pe, kya kar sakta), memory me note =
 server pe permission cache + har op pe check (har akshar pe SQL nahi), iska operation accept nahi = op reject, tez bhaagne wala bachcha / building ke bahar chilla de = pub/sub invalidation (Redis pub/sub).
-
-**Ek aur misaal (Arpan, 6-Dec round):** CEO ne bola Ravi nikla; ladka har floor nahi ghoomega, reception wali didi ko bolega, didi ko pata Ravi kahan baitha, wo jaake bata dengi.
 
 **Maan lo Ravi hatne ke waqt offline tha:** laptop pe likhta raha, aadhe ghante baad net aaya aur saare edits ek saath aaye. Net aate hi
 Ravi ko popup "tumhe owner ne hata diya". Server pe edit seedha nahi lagta, har edit pe dekho bhejne wale ke paas abhi edit ka haq hai ya nahi;
