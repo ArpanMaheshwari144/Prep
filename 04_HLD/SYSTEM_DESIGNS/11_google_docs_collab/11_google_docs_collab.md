@@ -11,42 +11,33 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-   Arpan (Delhi)          Ravi (Bangalore)
-   phone ki parchi        phone ki parchi
-         |                      |
-         +----- WebSocket ------+
-                    |
-                    v
-         +--------------------+
-         |         LB         |
-         +--------------------+
-                    |
-                    v
-   +----------------------------------+
-   | Google Docs server (kai copy)    |
-   | server ka cache                  |
-   +----------------------------------+
-                    |
-                    v
-   +----------------------------------+
-   | centre / maalik (har doc ka)     |
-   | op aaye, OT se khiska ke SAME:   |
-   | ABC + X = XABC, C mita = XAB     |
-   +----------------------------------+
-           |                     |
-           v                     v
-   +------------------+   +------------------------+
-   | Redis (parchi)   |   | pub/sub: reception     |
-   | + copy           |   | wali didi: "Ravi       |
-   +------------------+   | editor nahi", sab      |
-           |              | server ko; har op pe   |
-       batch me           | haq dekho              |
-           v              +------------------------+
-   +------------------+   +------------------------+
-   | Cassandra        |   | Postgres (AWS RDS)     |
-   | op + parat-dar-  |   | user, kiska haq        |
-   | parat (snapshot) |   +------------------------+
-   +------------------+
+   +----------------------+
+   | User (Arpan / Ravi)  |
+   | user ka local cache  |
+   +----------------------+
+              |  WebSocket (chat wala, likha to push)
+              v
+   +----------------------+
+   |          LB          |
+   +----------------------+
+              |
+              v
+   +--------------------------------+
+   | Google Docs server (+ replica) |
+   | server ka cache, OT andar      |
+   +--------------------------------+
+              |
+              v
+   +----------------------+
+   | Redis (parchi)       |
+   | + replica            |
+   +----------------------+
+              |  batch me
+              v
+   +----------------------+   +----------------------+
+   | Cassandra (likhai)   |   | Postgres (AWS RDS)   |
+   | + replica            |   | user ki jaankari     |
+   +----------------------+   +----------------------+
 
  1   Save pe poora text, Arpan ki line gayab       ->  poora text nahi, op bhejo (insert / delete + jagah)
  1b  "budget 20k" ka op dobara gaya                ->  op id dekh ke chhodo (idempotency); op ke saath version
