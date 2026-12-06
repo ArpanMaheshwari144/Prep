@@ -64,7 +64,21 @@ Numbers ~10 crore user, roz ~3-4 crore · har akshar ek badlaav
 
 ## Round: Arpan ke shabd (dhaancha upar Ek nazar me)
 
-**Round me Arpan (6-Dec):** FR ek hi: user aaye, kuch likhe, wo save ho aur doosre ko dikhe; main aur Ravi ek doc pe likh rahe, dono ka save ho, dono ke badlaav dikhein. NFR SCALD: S = 10 hazaar, 1 lakh log dhadadhad likhein to bhi chale · C = mera aur Ravi ka likha dikhe; same op do baar aaye to op dekh ke ek baar, par main sach me do baar likhun to dono baar · A pehle, C baad: system chal hi nahi raha to consistency ka kya fayda; US ka server gira to bhi Arpan India me likhta rahe · L = turant. Numbers: ~10 crore user, ~2.5 crore roz, ek second me bahut saari likhai -> aandu-paandu DB nahi, likhai jhelne wala Cassandra; user ki jaankari Postgres (RDS). Dhaancha: LB, server + copy, user ka local cache, server ka cache, Redis + copy, pub/sub, WebSocket (chat wala: likha to turant push, refresh nahi). Ek line pe dono likhein to kisi ka likha hatana nahi, warna Google Docs ka matlab khatam: "insert at position 3", ABC + X = XABC, C mita to XAB (OT). Har op DB me nahi: pehle Redis me parchi pe, phir batch me DB, taaki DB ko bhi saans mile; Redis gira to uski copy. Ravi ka edit haq chheena: DB me sach, phir reception wali didi (pub/sub) sab floor pe bata de.
+**Round me Arpan (6-Dec):** Google Docs ka FR ek hi hai: user aaya Google Doc pe, usne kuch likha, wo save ho aur doosre ko dikhe. Main aur Ravi ek document pe likh rahe, dono ka save ho aur dono ke changes dikhein, bas.
+
+NFR me SCALD lagate hain. S: system scalable ho; 1 lakh, 10 hazaar log ek saath dhadadhad likh rahe to bhi chale. C: consistent rahe, mera aur Ravi ka likha dikhe. Google Docs do baar show kar sakta hai, maine sach me do baar likha to dono baar dikhega; par same operation do baar aaya to operation dekh ke ek baar. A: maan lo server bigad gaya; system available rahe, consistency baad me, system chal hi nahi raha to consistency ka kya fayda. Koi US se likh raha, Arpan India se; US ke server pe kuch hua to bhi Arpan apna likhta rahega, Arpan ka likhna thodi rok denge. L: sab jaldi, 100 ms, 10 ms, jo bhi.
+
+Numbers mota: ~10 crore user, ~2.5 crore roz, ek second me bahut saari likhai (mota andaza ~1 crore writes). Likhai bahut zyada, to koi aandu-paandu DB nahi chalega; wide column DB jo likhai jhel sake, Cassandra. User ki jaankari ke liye Postgres (AWS RDS), wo consistent rehni chahiye.
+
+Dhaancha: user, LB, Google Docs ke server aur unki replica, user ka local cache, server ka cache, Redis aur uski copy, pub/sub, Cassandra, Postgres. Arpan Delhi me, Ravi Bangalore me likh rahe: Arpan likhe to Ravi refresh kare? Nahi; WebSocket, bilkul chat wala, likha to push, yahan likha wahan dikha.
+
+Sabse main baat: Arpan ne pehli line me likha "main Delhi me hoon", Ravi ne bhi usi line me likha. Ravi ka rakh ke Arpan ka hata denge? Nahi, phir Google Docs ka matlab hi khatam, sharing doc hai. Dono ka dikhayenge: "insert at position 3, ye sentence", poora sentence ban jaayega. Chhota misaal: Arpan ne ABC likha, Ravi ne usi line me X; Google ko op aaya "X ko position 0 pe" -> XABC. Phir Arpan ne C mitaya -> dono ko XAB. Hum user ki taraf se nahi, Google Docs bankar soch rahe. Isko OT kehte.
+
+Har op DB me nahi: dhadadhad op aa rahe, har ek DB me jaaye to duniya ka koi DB nahi sambhalega. Pehle Redis me, parchi pe thodi der, phir batch me DB, jisse DB ko bhi saans mile. Redis gira to? Redis ki copy hai, server ka cache hai, replica hain, dikkat nahi. Office me sir ne doc khola, sab apne idea likh rahe, wahi OT.
+
+Ravi ka edit haq chheena: DB me update, ab hume pata Ravi editor nahi. Har server pe kaun baitha, mapping hogi. Badi building, sab floor pe log; CEO ne ladke ko bola "Ravi ko bol de nikal gaya". Ladka har floor nahi jaayega: ya bahar khada hoke chillaye (thoda ajeeb), ya neeche reception wali didi ko bole; didi ko pata Ravi kahan baitha, wo jaake bol dengi "Ravi, tumhara khatam". Ravi ka jo bhi tha wo null.
+
+Naam pe (Arpan, 6-Dec): "naam ke peeche mat bhaago; mujhe meri kahani se tolo, ek shabd se nahi jo bol nahi paaya. Naam interview me yaad na bhi aaye; rata hua naam pe atkunga to naya bol hi nahi paunga, rate wala scene ho jaayega. Kahani apni ho to deep dive khud maarta hoon."
 
 (Round ke cross-Q apne kadam ke neeche: 2b snapshot, 4 / 4b centre, 5d phone ki parchi, 6 reception wali didi.)
 
@@ -116,9 +130,9 @@ Sab save DB pe jaayenge kya, kitna DB write karega, Cassandra ki bhi haalat ho j
 
 *Technical me:* poore doc ki photo = snapshot, photo + baad ke op = snapshot + op log replay.
 
-**Arpan (6-Dec round, yahi sawaal):** Banking wala: parat-dar-parat DB me save hota rahe, 15 din, 1 mahina, jahan kaam kam wahan 2 mahine ki ek parat; doc khule to saare op shuru se nahi, saved parat se turant.
+**Arpan (6-Dec round, yahi sawaal):** Ye banking operation jaisa. Doc dheere-dheere bada hota ja raha, to snapshot save karte jaayenge: DB me parat-dar-parat, step by step. Shuru me likha "aaj Manali jaayenge", dheere-dheere Chandigarh, 6 mahine ka poora; 31 Nov ko doc yahan tha, 25 Dec ke baad yahan pahuncha. 15 din pe ek, phir 20 din, 50 din; har mahine ki ek (Jan, Feb, Mar); jahan kaam kam tha wahan Apr-May ki ek, Aug-Sep ki ek, Oct-Nov-Dec ki ek. Jis din bhi koi doc khole, Google saare op ek saath nahi karega; snapshot pehle se hai, wahi chiz wahin de dega, dobara saare op karne ki zaroorat nahi.
 
-**Ek aur misaal (Arpan, 6-Dec round):** library me ek banda roz kitaab le jaata. Afsar poochhe "2 saal me kitni li" to main baith ke nahi jodta; har 6 mahine ka jod likhta gaya (60 + 50 + 100), turant bol dunga 210.
+**Ek aur misaal (Arpan, 6-Dec round):** meri library me ek aadmi roz aata, kitaab le jaata, 2 saal se. Library ke afsar aaye: "isne total kitni li?" To kya main unke saamne jodne baithunga? Nahi; main note karta gaya: Jan 30, Feb 40, Mar 10, Apr 1, May 4; 6 mahine baad sabka jod, 60. Aug se Dec 50; to saal ke 110. Agle saal Jan-Jun 50, Jul-Dec 50, 100. 2-3 saal baad koi bhi poochhe, mere paas jod hai: turant 210.
 
 **DB kaunsa:**
 
@@ -214,9 +228,11 @@ Upar se aajkal Docs me har likhne wale ki rang wali vertical line (cursor) dikht
 
 *Technical me:* "centralized system, ek hi version" = ek jagah kram aur OT, "har doc ka alag centralized system, uska maalik" = har doc ka ek owner server.
 
-**Arpan (6-Dec round: Arpan server 1 pe, Ravi server 7 pe, OT kaun kare?):** Na server 1 ki suni jaayegi na server 7 ki: dono ke op ek CENTRE me jaayenge, wahi OT karke dono ko wapas push karega. Lakhon doc ke liye ek centre nahi: Arpan-Ravi-Priya ka alag maalik, company ke 100 logon ka alag maalik.
+**Arpan (6-Dec round: Arpan server 1 pe, Ravi server 7 pe, OT kaun kare?):** Wo kahin bhi kuch bhi likh sakte. Arpan ne likha ABC, Ravi ne usi waqt X. Ab na Google Doc server 1 ki sunega, na server 7 ki; hum apna operation lagayenge: ye saari request ek central server ke paas aayengi. Andar Google Docs ki bhasha me use kya bolte, hume lena-dena nahi; naam pata ho to notes me jod denge. Ho sakta hai Google Ravi ka Arpan ke server pe push kare, ya Arpan ka Ravi ke server pe; andar ka design unka, main Google ke andar nahi gaya. Dono op centre me gaye: X insert position 0 -> XABC; Arpan ne C mitaya -> dono ko XAB.
 
-**Ek aur misaal (Arpan, 6-Dec round):** jaise Uber H3 me ek shehar ke andar bhi kai hexagon, waise hi bahut saare centre, har group ka apna.
+**Arpan (aage, "sabka ek hi centre?"):** Nahi, ek centre server nahi; Google ke paas anek server. Arpan, Ravi, Priya hain; company ke 100 log hain; aur log hain. Arpan-Ravi-Priya ka likha company ke 100 ke server pe kyun bhejoge? Unka alag dabba, alag maalik; un 100 ka alag maalik; baaki ka alag. 5 India me, 5 US me, 5 EU me likh rahe, sabka ek server karoge to pata kaise padega kaun kya likh raha. Isliye bahut saare centre server chahiye, alag-alag operation maintain karne ke liye.
+
+**Ek aur misaal (Arpan, 6-Dec round):** Google sabko ek tarazu pe nahi tol sakta. India ek dabba, usme bhi alag-alag dabbe, ek hisse ke bhi kai hisse; jaise Zomato me Whitefield ke andar bhi kai hisse, Uber H3 me ek shehar ke andar bahut saare hexagon.
 
 **▸ Neeche gaye: owner server kaun**
 
@@ -224,7 +240,7 @@ Upar se aajkal Docs me har likhne wale ki rang wali vertical line (cursor) dikht
 
 *Technical me:* docId pe consistent hashing.
 
-**Arpan (6-Dec round: Arpan India se, Ravi US se, maalik kaun?):** Maalik kahin bhi baithe, user ko bas apna aur doosre ka likha sahi chahiye. Edge server se op centre me, wahan OT, wapas edge se dono ko. Do centre hon to aapas me baat karke merge karenge. "Google andar kaise karta, pata nahi; hum apna Docs bana rahe, Google copy nahi kar rahe."
+**Arpan (6-Dec round: Arpan India se, Ravi US se, maalik kaun?):** Maalik se itna lena-dena nahi; lena-dena isliye ki sab maalik hi kar raha, par end me user ko sahi information dikhani hai. Arpan duniya ke kisi kone me, Ravi kisi kone me (India ho ya Pakistan, server 1 ho ya server Z); dono ko end me apna likha chahiye, Arpan ne ABC, Ravi ne DEF -> ABCDEF. Mujhe itna pata ki Google ke data center zyadatar US me, to zyadatar op US me hote honge, par saare US me hi, ye bhi nahi keh sakta; yahan edge server. Maan lo maalik US ka data center: Arpan ka op uske edge server pe, edge se US ke centre pe, wahan OT, wapas edge, Arpan ko; Ravi New York ho ya Alaska, same. Dono centre ho (India ka, US ka) to wo aapas me baat bhi karenge, op merge, OT, aur dono ko dikhega. Andar Google kahan, kaise OT karta, na tujhe pata na mujhe; hum Google Docs ka server copy nahi kar rahe, design kar rahe; main tark de raha "hum aise karenge". Isliye dab nahi raha, mera jawab galat nahi.
 
 *Technical me:* edge = paas wala server (sirf jodne ki jagah), centre = owner; do centre ka milaan bhaari, isliye maalik jagah se nahi DOC se chuno (upar wala docId), phir milaan ki zaroorat nahi.
 
@@ -269,7 +285,7 @@ Use ek chhoti memory me likh de. Chal maan le mere paas ek dabba hai, us dabbe m
 
 *Technical me:* bina ack ke op dobara bhejo, op id se idempotency.
 
-**Ek aur raasta (Arpan, 6-Dec round: "Saved" dikha, op Redis / DB tak nahi pahuncha, server gira):** WhatsApp jaisa: bheja aur server gira to message khota nahi. Arpan ke phone pe hi chupchaap ek parchi, jo likha usme rahe; server gire ya kuch bhi, parchi se dobara. 100% guarantee koi nahi deta: "Arpan" likhte waqt "n" parchi tak nahi pahuncha aur server gira to "Arpa" reh sakta; 100% chahiye to 10 parchi, system bahut bada. NFR me: consistency poori koshish, 100% nahi.
+**Ek aur raasta (Arpan, 6-Dec round: "Saved" dikha, op Redis / DB tak nahi pahuncha, server gira):** Ye WhatsApp jaisa hai. Maine WhatsApp pe bheja aur server gir gaya, to kya message kho jaayega? Nahi. Kyun? Design me shuru me hi bola tha: user ka local cache, server ka cache. Aajkal app me itne cache, aaj koi bole data kho gaya, main sehmat nahi. Arpan kuch likh raha to kya hum DB ya Redis ka wait karenge? Nahi; chupchaap ek parchi pe note kar lo, Arpan ko pata bhi nahi lagega. Ab server gire, bhatke, kuch bhi ho, parchi me sab likha hai; server wapas aaye, parchi se Redis, DB, khatam kahani. Par 100% guarantee koi nahi dega: "Arpan" likh raha, "n" abhi parchi pe nahi aaya aur server gira, to "Arpa" reh jaayega, aisa hota bhi hai. Isliye consistency matter karti hai, par itni nahi; 100% ke liye 10 parchi lagani padengi, system bahut bada, sambhalna mushkil. NFR me: consistency ki poori koshish, 100% nahi.
 
 *Technical me:* phone ki parchi = client ke pending ops (server ka haan aane tak), op id ke saath dobara.
 
@@ -304,7 +320,7 @@ Bahut se answer ho sakte, ek sahi answer nahi: Redis pub/sub bolo ya building ke
 
 *Technical me:* parchi = Ravi editor nahi ki khabar (pub/sub) · "centralized authority" = permission ka asli sach (SQL), "iska operation accept nahi" = server pe permission check, "tez bhaagne wala bachcha, building ke bahar chilla de" = pub/sub invalidation.
 
-**Ek aur misaal (Arpan, 6-Dec round):** badi building, CEO ne bola Ravi nikla. Ladka har floor nahi ghoomega, neeche reception wali didi ko bolega; didi ko pata hai Ravi kahan baitha, wo jaake bata dengi "Ravi, tumhara khatam". (Bahar chillana thoda ajeeb, isliye reception.)
+**Ek aur misaal (Arpan, 6-Dec round):** ek badi building, har floor pe log baithe. CEO building me aake ye nahi kahega "Ravi ko nikaal diya"; wo ladke ko bolega "chupchaap bol de, Ravi ko nikaala, ab building me na dikhe". Ladka har floor pe nahi jaayega, building bahut badi; do hi kaam: bahar khade hoke chilla de (thoda ajeeb), ya neeche reception pe didi ko bole: "didi, Ravi ko nikaal diya, wo kahan baitha dekh lo, use hata do." Didi ko pata hai, wo jaake bol dengi "Ravi, tumhara khatam, yahan se niklo." Wahi Google Docs karega: bahut server, bahut DB replica, koi dikkat nahi.
 
 **▸ Maan lo Ravi hatne ke waqt offline tha, laptop pe likhta raha, aadhe ghante baad net aaya aur saare edits ek saath server pe aaye.**
 
