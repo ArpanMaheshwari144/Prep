@@ -24,6 +24,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                                        +-- badlaav aate hi
 
    CDN: restaurant ki photos / menu paas ke shehar se (US bhi bahut bada)
+   Writes kam hain, trillion writes nahi; isliye NoSQL ki zaroorat nahi, AWS RDS Postgres
 
 saath me:
   · Elasticsearch = search ki copy (aas-paas + text + sort) --> pehle 10
@@ -70,10 +71,6 @@ NFR  S  bahut saare user aayein to app na gire
 
 **Numbers (Arpan):** Zomato jaisa aas-paas dhoondhne wala app, worldwide nahi (US me). Ek area me 10-20 hazaar log ek saath search,
 itna server sambhal leta; 5 lakh faltu number.
-
-**Round me Arpan:** Yelp aas-paas dhoondhne wala app hai, Zomato jaisa. Writes kam hain, trillion writes nahi; isliye NoSQL ki zaroorat nahi, AWS RDS Postgres. Search ka kaam Elasticsearch karega. Ravi lat / long bhejega, aas-paas ke hexagon dekhenge (Uber jaisa), kam mile to ghera bada karte jayenge, phir rating se sort. Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte. DB me update hua to event Elasticsearch ko.
-
-*Technical me:* "event bhej do ES ko" = change event (DB -> search index sync) · "hexagon bada karte rahenge" = ring badhana (H3 k-ring) · "users ki rating se data theek" = crowdsourced data.
 
 **API (Arpan):** "API yahan koi lambi kahani nahi: user search POST karega, saath me uske coordinates; GET se apne result."
 
@@ -193,6 +190,8 @@ sirf aakhri ek user ya zyada users pe mat jao: 2023 se 2026 tak ke saare review 
 bhi), jo sabse theek lage wo time dikhao.
 
 **Asli naam:** source ki priority (owner-verified > crowdsourced), review history se time nikalna.
+
+**Ek aur jawab (Arpan, round):** Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte.
 
 **Yelp me do raaste (net se jaancha):** (1) maalik apna page claim karta hai, phone / email se verify hota hai, uske baad time aur menu khud badal sakta hai, jab chahe dobara. (2) jis page ko maalik ne claim nahi kiya, uspe users "Edit Business" se badlaav bhejte hain.
 
