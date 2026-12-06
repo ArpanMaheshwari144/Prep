@@ -56,7 +56,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 ```
 
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -88,12 +88,6 @@ Numbers 1 saal ~1 TB -> system badhega -> 4-5 saal ~60-90 TB (andaza) -> ek alma
         padhna : likhna poochho (100 : 1? 50 : 50?), usi se tay kahan kya
 DB      Postgres -> had paar to DynamoDB -> likhai bahut to Cassandra (JSON hona wajah nahi; neeche Arpan ka tareeka)
 ```
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Round me Arpan:** Client, 4-5 app server, server ka local cache, client ka local cache, peeche Redis, phir DB. DB Cassandra (jab data itna bada ho jaaye): replica khud sambhalta, ring wala dhaancha, 3 copy, quorum. Counter service alag dikha raha, par wo server ke andar hi hai. Viral link aaya to Redis pehle se hai; Redis me key expire hui aur 1000 ek saath aaye to single flight. Ring pe pehle se tukde (shard), 2 se poochh liya = quorum, W + R > N. Ye sab pehle padh chuke, neeche le jaana ho to poochh lo.
-
-*Technical me:* client / server local cache + Redis + Cassandra = cache ki parat · counter service = token ki ginti (kadam 1, 7) · single flight (kadam 5) · quorum (kadam 10).
 
 ```
 API     POST  lamba URL          -> chhota token
