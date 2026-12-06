@@ -17,13 +17,16 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
           |                          +-----------------+                                |
           |                                                                             v
           |  video                                                          +------------------------+
-          |                                                                 |  DB: Postgres          |
+          |                                                                 |  DB: Postgres (RDS)    |
           v                                                                 |  user, recommendation, |
    +------------------------------+       +--------------------------+      |  roz kya dekhta        |
    |  CDN (Netflix ke apne,       | <---- |  S3 jaisa: video yahan   |      |  (ya Neo4j)            |
    |  Open Connect, paas ke       |       |  (DB me video nahi)      |      +------------------------+
    |  server pe video)            |       +--------------------------+
    +------------------------------+
+   Video kahan rakhta wo Netflix ka andar ka system hai, hamara lena-dena nahi.
+   CDN paas ke server pe video taaki kam se kam time me dikhe.
+   Neo4j = graph DB (kaun kis jaisa dekhta).
 
 saath me:
   · Ravi ka TV --> AWS (login, list, pasand wali list, kaunsa dabba = steering)
@@ -54,40 +57,7 @@ saath me:
  P4  pasand wali list ke baaki tukde             ->  itihaas -> Kafka -> raat ka batch + abhi ka mod; apni tasveer
 ```
 
-Arpan: "Buffering nahi" NFR galat hai. User ka net bahut mandda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi. FR / NFR ki bhasha wahi jo neeche design me likhi, alag shabd ("tere liye" jaisa) nahi.
-Technical me: NFR = jaldi shuru (low start-up time) + adaptive bitrate (ABR), buffering zero ka vaada nahi.
-
-**Isi pe ek aur raasta (round me: dhaancha; numbers neeche code block me):**
-```
-Pehle scope saaf karo: recommendation chahiye ya nahi, kitna chahiye.
-
-Dhaancha user app pe aaya, bahut saare server, beech me LB; LB ke baad local cache, phir Redis, phir CDN, CDN ke
-         peeche S3.
-         Video kahan rakhta wo Netflix ka andar ka system hai, hamara lena-dena nahi.
-         Video koi DB me nahi rakhta, wo S3 jaisi cheez me; CDN Netflix ne apne bana rakhe (Open Connect), paas
-         ke server pe video taaki kam se kam time me dikhe.
-
-DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shayad mushkil, par kisi use case ke
-         liye wo bhi kar le; mere hisaab se Postgres theek, kyunki writes bahut nahi: Netflix pe
-         hum user video upload nahi karte, Netflix rights khareed ke khud daalta.
-         Postgres me user ki jaankari, uski recommendations, wo roz kya dekhta.
-         Ya recommendation ke liye Neo4j bhi le sakta hoon.
-         Netflix ka design public nahi, andar kya use karta pata nahi.
-```
-**Asli naam:** NFR 1 = adaptive bitrate (ABR), buffering zero ka vaada nahi · dhaancha = app ka raasta LB -> app servers -> local cache -> Redis; video ka raasta alag: TV seedha CDN (Open Connect dabba) se, uske peeche S3 · Postgres (RDS) = user, list, dekhne ka itihaas (dekhne ki likhai bahut ho to kadam 5c: pehle cache, DB me batch) · Neo4j = graph DB (kaun kis jaisa dekhta).
-
-**API (round me):** POST wala video upload nahi chahiye, kyunki video Netflix ke andar hi daali jaati, hum upload nahi karte. GET filmein / series: kitni filmein, kitni series, Netflix ke server se jo data aa raha. GET recommendation: poori pasand wali list. GET dekhi hui: 3 saal purane user ne jo dekh rakhi (Stranger Things, Money Heist). POST search. POST payment wali. Ye 4-5 main API, jin pe system tika hai.
-```
-API     GET  /titles             -> filmein + series ki list
-        GET  /recommendations    -> pasand wali list (pehle se bani, kadam 6)
-        GET  /continue-watching  -> dekhi hui + kahan tak (kadam 5)
-        POST /search             -> dhoondho
-        POST /payment            -> subscription
-        video upload ki API nahi (Netflix khud daalta)
-        video ke tukde API server se nahi, paas ke dabbe (Open Connect) se
-```
-
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -115,6 +85,32 @@ NFR  S  1 billion user, India me 20 lakh ek saath + baaki duniya
 Numbers poori duniya me 1 billion user, 10-20 million roz (DAU) (round me Arpan)
         · scene: India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabko video nahi bhej sakte
         · har film kai size me -> poora maal kisi ek dabbe me nahi samaata
+```
+
+Arpan: "Buffering nahi" NFR galat hai. User ka net bahut mandda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi. FR / NFR ki bhasha wahi jo neeche design me likhi, alag shabd ("tere liye" jaisa) nahi.
+Technical me: NFR = jaldi shuru (low start-up time) + adaptive bitrate (ABR), buffering zero ka vaada nahi.
+
+**Isi pe ek aur raasta (round me: scope, DB):**
+```
+Pehle scope saaf karo: recommendation chahiye ya nahi, kitna chahiye.
+
+DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shayad mushkil, par kisi use case ke
+         liye wo bhi kar le; mere hisaab se Postgres theek, kyunki writes bahut nahi: Netflix pe
+         hum user video upload nahi karte, Netflix rights khareed ke khud daalta.
+         Postgres me user ki jaankari, uski recommendations, wo roz kya dekhta.
+         Ya recommendation ke liye Neo4j bhi le sakta hoon.
+         Netflix ka design public nahi, andar kya use karta pata nahi.
+```
+
+**API (round me):** POST wala video upload nahi chahiye, kyunki video Netflix ke andar hi daali jaati, hum upload nahi karte. GET filmein / series: kitni filmein, kitni series, Netflix ke server se jo data aa raha. GET recommendation: poori pasand wali list. GET dekhi hui: 3 saal purane user ne jo dekh rakhi (Stranger Things, Money Heist). POST search. POST payment wali. Ye 4-5 main API, jin pe system tika hai.
+```
+API     GET  /titles             -> filmein + series ki list
+        GET  /recommendations    -> pasand wali list (pehle se bani, kadam 6)
+        GET  /continue-watching  -> dekhi hui + kahan tak (kadam 5)
+        POST /search             -> dhoondho
+        POST /payment            -> subscription
+        video upload ki API nahi (Netflix khud daalta)
+        video ke tukde API server se nahi, paas ke dabbe (Open Connect) se
 ```
 
 ---

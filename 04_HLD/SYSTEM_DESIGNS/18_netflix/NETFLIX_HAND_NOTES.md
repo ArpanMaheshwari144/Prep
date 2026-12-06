@@ -17,13 +17,16 @@ Round me sabse pehle ye, phir FR / NFR isi se.
           |                          +-----------------+                                |
           |                                                                             v
           |  video                                                          +------------------------+
-          |                                                                 |  DB: Postgres          |
+          |                                                                 |  DB: Postgres (RDS)    |
           v                                                                 |  user, recommendation, |
    +------------------------------+       +--------------------------+      |  roz kya dekhta        |
    |  CDN (Netflix ke apne,       | <---- |  S3 jaisa: video yahan   |      |  (ya Neo4j)            |
    |  Open Connect, paas ke       |       |  (DB me video nahi)      |      +------------------------+
    |  server pe video)            |       +--------------------------+
    +------------------------------+
+   Video kahan rakhta wo Netflix ka andar ka system hai, hamara lena-dena nahi.
+   CDN paas ke server pe video taaki kam se kam time me dikhe.
+   Neo4j = graph DB (kaun kis jaisa dekhta).
 
 saath me:
   · Ravi ka TV --> AWS (login, list, pasand wali list, kaunsa dabba = steering)
@@ -56,7 +59,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -103,21 +106,6 @@ DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shay
          Ya recommendation ke liye Neo4j bhi le sakta hoon.
          Netflix ka design public nahi, andar kya use karta pata nahi.
 ```
-
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Isi pe ek aur raasta (round me: dhaancha) (Arpan):**
-```
-Dhaancha user app pe aaya, bahut saare server, beech me LB; LB ke baad local cache, phir Redis, phir CDN, CDN ke
-         peeche S3.
-         Video kahan rakhta wo Netflix ka andar ka system hai, hamara lena-dena nahi.
-         Video koi DB me nahi rakhta, wo S3 jaisi cheez me; CDN Netflix ne apne bana rakhe (Open Connect), paas
-         ke server pe video taaki kam se kam time me dikhe.
-```
-
-*Technical me:* dhaancha = app ka raasta LB -> app servers -> local cache -> Redis; video ka raasta alag: TV seedha CDN (Open Connect dabba) se, uske peeche S3 · Postgres (RDS) = user, list, dekhne ka itihaas (dekhne ki likhai bahut ho to kadam 5c: pehle cache, DB me batch) · Neo4j = graph DB (kaun kis jaisa dekhta).
 
 **API (round me):**
 
