@@ -84,7 +84,7 @@ NFR  S  1 lakh log ek saath dhadadhad likhein to bhi chale
      C  sabka likha dikhe; same op do baar aaye to ek baar,
         sach me do baar likha to dono baar
      A  pehle A, phir C: US ka server gira to bhi Arpan India se likhta rahe
-     L  turant
+     L  turant (100 ms, 10 ms, jo bhi)
      D  "Saved" dikha to ude nahi (100% nahi: "Arpa" wala, kadam 5)
 ```
 
@@ -95,7 +95,8 @@ Notes se (pehle tay): likhna = AP (net gaya to bhi typing chale, baad me sync); 
 ```
 Numbers ~10 crore user, ~2.5 crore roz (Arpan)
         har akshar ek badlaav -> likhai bahut zyada: har akshar pe DB nahi
-        likhai Cassandra (batch me), user info Postgres
+        likhai bahut: aandu-paandu DB nahi chalega -> likhai jhelne wala Cassandra (batch me)
+        user ki jaankari Postgres (AWS RDS), wo consistent rehni chahiye
 ```
 
 **FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale (likhna = kadam 1, 3, 4 · turant = kadam 2 · Saved na ude = kadam 5 · haq = kadam 6).
