@@ -6,18 +6,19 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 ```
 SAFAR (March: khaali folder)  ->  aaj (5-Dec)
   Java + Spring poora · LLD 11 · 6 project
-  HLD: 24 design (main file + hand notes) · 23 POORA (FR se ant tak + API) · 24/24 ka round ho gaya (11 docs 6-Dec, API baaki) · FR / NFR naye saanche (SCALD) me 23 · 19 foundation · 7 hands-on
-  DSA: 18 pattern · 196 problem + 182 REDO = 378 .cpp · pattern sheet (20 file, 192 sawaal)
+  HLD: 24 design (main file + hand notes) · 23 POORA (FR se ant tak + API) · 24/24 ka round ho gaya (11 docs 6-Dec, API baaki) · har file ka kram: Ek nazar -> FR / NFR / Numbers / API -> kadam (6-Dec, alag Round paragraph hata) · FR / NFR naye saanche (SCALD) me 23 · 19 foundation · 7 hands-on
+  DSA: 18 pattern · 197 problem + 182 REDO = 379 .cpp · pattern sheet (21 file, 192 sawaal)
   STAR 12 kahani · PR review framework · DB internals
 ```
 
 ---
 
-# 1. [DSA](08_DSA) — 18 pattern · 196 problem + 182 REDO = 378 .cpp
+# 1. [DSA](08_DSA) — 18 pattern · 197 problem + 182 REDO = 379 .cpp
 **Kya:** pattern-wise solved problems (sirf C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya nahi, sirf REVISE + redo.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 20 file, 192 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (kadam-ba-kadam; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 21 file, 192 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (kadam-ba-kadam; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
   - **Shuru yahan:** [00 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURU.md) (PEHLE YE, "n kitna?" se shuru · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
+  - **Pattern nahi baja / galat baja:** [00 BRUTE](08_DSA/00_PATTERN_SHEET/00_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna; 6-Dec)
   - **OA ke din:** [19 OA syntax](08_DSA/00_PATTERN_SHEET/19_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java)
 - **Java me DSA:** [01_JAVA/10_DSA_IN_JAVA](01_JAVA/10_DSA_IN_JAVA) (kiye hue sawaal Java me, syntax ka haath)
 
@@ -38,7 +39,7 @@ SAFAR (March: khaali folder)  ->  aaj (5-Dec)
 # 2. [HLD](04_HLD) — tera strong zone
 **Kya:** 24 poore design (scene-mock se bane, hand notes = sach, main file unse; cross-question usi kadam me) + neev (19 foundations) + hands-on demo. &nbsp; **Kyu:** JP ka pura ek round; tera favourite — yahan sabse confident.
 
-- ★★ **MAIN FILE** ([SYSTEM_DESIGNS](04_HLD/SYSTEM_DESIGNS)) — poora design: FR / NFR (SCALD), kadam, diagram. **POORA** = FR se ant tak + API.
+- ★★ **MAIN FILE** ([SYSTEM_DESIGNS](04_HLD/SYSTEM_DESIGNS)) — poora design: Ek nazar (box dhaancha + chain) -> FR / NFR / Numbers / API -> kadam (round ke cross-Q apne kadam me "Ek aur jawab"), diagram. **POORA** = FR se ant tak + API.
   - [01 url-shortener](04_HLD/SYSTEM_DESIGNS/01_url_shortener/01_url_shortener.md) — **POORA** (FR se ant tak + API)
   - [02 rate-limiter](04_HLD/SYSTEM_DESIGNS/02_rate_limiter/02_rate_limiter.md) — **POORA** (FR se ant tak + API)
   - [03 twitter-feed](04_HLD/SYSTEM_DESIGNS/03_twitter_feed/03_twitter_feed.md) — **POORA** (FR se ant tak + API)
