@@ -178,7 +178,7 @@ Baar-baar DB jaana padta. Mere 10 dost hain, wo 10 dost 3 logon ko follow kar ra
 
 **▸ Ek aur misaal (Arpan, 2-Dec round)**
 
-**Arpan:** Mere 100 follower hain to sabki feed me daal do, chutkiyon ka kaam; papa bolein 10 ghar khabar pahunchao to pahuncha dunga, 1000 bolein to ek group bana dunga, sab wahin se padhein. Virat ke 10 crore: fan-out mat karo, ek jagah likh do, jo khole wahin se padhe.
+**Arpan:** Mere 100 follower hain to sabki feed me daal do, ye chutkiyon ka kaam hai. Papa bolein 10 ghar khabar pahunchao to pahuncha dunga; 1000 ghar bolein to ek group bana dunga, sab wahin se padh lein. Virat ke 10 crore follower hain: wahan fan-out mat karo, ek jagah likh do, jo khole wahin se padhe.
 
 
 ████████████████████████████████████████████████
@@ -233,7 +233,7 @@ Us waqt wo cheez famous ho gayi to log aayenge. Use alag-alag machine pe baant d
 
 **▸ Ek aur jawab (Arpan, 2-Dec round)**
 
-**Arpan:** Virat ke 10 crore: ek Redis nahi jhelega to kai copy, India me fan zyada to paas ke edge pe; edge chhote hote, wahan sirf garam cheez (world cup wala tweet), saal purana koi maange to le aao.
+**Arpan:** Virat ke 10 crore follower hain: ek Redis itna nahi jhelega, to uski kai copy rakho. India me fan zyada hain to paas ke edge pe rakho. Edge chhote hote hain, isliye wahan sirf garam cheez rakho (world cup wala tweet); saal purana tweet koi maange to use le aao.
 
 **▸ Maan lo Kohli ne "Inida" likh ke 10 second me "India" kar diya, kuch copies purana dikha rahi.**
 
@@ -272,7 +272,7 @@ Aur Arpan ke saare tweet ek jagah: naam se todo, par naam do logon ke same ho sa
 
 **▸ Ek aur jawab (Arpan, 2-Dec round)**
 
-**Arpan:** Ek DB nahi, Twitter me data bahut: tweet Cassandra, kaun kisko follow kare Neo4j, user ka account Postgres, JSON jaisa kuch ho to Mongo / Dynamo; sabki replica, Cassandra apni ring se khud.
+**Arpan:** Ek DB se kaam nahi chalega, Twitter me data bahut hai: tweet Cassandra me, kaun kisko follow kare wo Neo4j me, user ka account Postgres me, aur JSON jaisa kuch ho to Mongo / Dynamo me. Sabki replica rakho; Cassandra apni ring se khud replica rakhta hai.
 
 **▸ Maan lo har baar "Arpan ke naye 500" poori table me dhoondhna pad raha**
 
@@ -346,7 +346,7 @@ Jo video aa rahi hai use kahin aur bhej de, apne server pe na la. Bhai tu yahan 
 
 **▸ Ek aur jawab (Arpan, 2-Dec round)**
 
-**Arpan:** Video S3, presigned URL, 144 se 1080p.
+**Arpan:** Video S3 me rakhenge, presigned URL se; quality 144 se 1080p tak.
 
 
 ████████████████████████████████████████████████

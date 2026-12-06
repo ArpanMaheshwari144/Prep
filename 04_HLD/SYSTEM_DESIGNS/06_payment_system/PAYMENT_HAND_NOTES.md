@@ -112,7 +112,7 @@ API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir 
 
 **▸ Arpan (API)**
 
-"API design ka hissa nahi, simple hogi."
+"API design ka hissa nahi hai, wo simple hi hogi."
 
 **▸ Arpan ne aise bola**
 
@@ -139,11 +139,11 @@ Ek aisa system bana do, aisi API jo ye kaam khud kare. Har cheez ke liye alag-al
 
 *Technical me:* "centralized authority jo ye kaam khud kare" = PSP (Razorpay, Juspay), "bas hum uski cheez use karein" = PSP ki API.
 
-**DB kaunsa: SQL ya NoSQL?** Arpan: Mera jhukaav consistency pe bahut zyada hai, system consistent hona chahiye. SQL DB ACID properties follow karta (atomicity, consistency); yahan NoSQL ki maang nahi, data consistency maangta. Hum transaction, ACID, consistency wali cheezon pe zyada baat kar rahe, scale pe itni nahi. Scale pehle replicas aur index laga ke, sharding (partition) baad me, wo bahut badi baat hai. To MySQL ya Postgres.
+**DB kaunsa: SQL ya NoSQL?** Arpan: Mera jhukaav consistency pe bahut zyada hai, system consistent hona chahiye. SQL DB ACID properties follow karta hai (atomicity, consistency); yahan NoSQL ki maang nahi hai, data consistency maangta hai. Hum transaction, ACID, consistency wali cheezon pe zyada baat kar rahe hain, scale pe itni nahi. Scale pehle replicas aur index laga ke sambhalenge; sharding (partition) baad me, wo bahut badi baat hai. To MySQL ya Postgres.
 
 *Technical me:* paisa = ACID chahiye = SQL (Postgres / MySQL); scale ka kram: read replica + index pehle, shard aakhir me.
 
-**Arpan (round):** DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi.
+**Arpan (round):** DB SQL hoga: consistency chahiye, likhai bahut zyada nahi hai, aur rollback chahiye. Aisa nahi ki NoSQL rollback nahi kar sakta, par is data ki maang yahi hai.
 
 
 ████████████████████████████████████████████████

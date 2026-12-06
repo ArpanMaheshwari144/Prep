@@ -53,7 +53,7 @@ scan chahiye? Jo "haan" aaye wahi tukda bolo.
         | parchi    |     sync job: DB vs S3 milao, bina parchi wali file S3 se hatao
         +-----------+
 
-India ka app, CDN ki baat nahi.
+India ka app hai, isliye CDN ki baat nahi.
 
  1   server khud sab kare, 10 min spinner  ->  chai pi aao: line (Kafka + worker), status DB; magic bytes + scan
  1b  bheed badhi, kahan tootega            ->  LB + server; DB pe cache + index pehle, shard aakhri (mehnga)
@@ -145,7 +145,7 @@ sach me PDF / CSV hai.
 **Asli naam:** line = Kafka + worker / consumer (async; Kafka me file nahi jaati, sirf file ki id / S3 ka pata, file S3 me), status = DB me file ki row ka status, chhota tukda = magic bytes,
 scan = third party virus scan.
 
-**Ek aur jawab (Arpan, 5-Dec round):** User baitha nahi rahega: beech me Kafka, worker peeche kaam karein, user ko YouTube jaisa progress bar, "chai pi aao".
+**Ek aur jawab (Arpan, 5-Dec round):** User baitha nahi rahega: beech me Kafka rakho, worker peeche kaam karein, aur user ko YouTube jaisa progress bar dikhao, "chai pi aao".
 
 **Maan lo bheed badhi:** LB + zyada server, DB pe cache aur index pehle; shard last option, uski bahut cost.
 **Asli naam:** horizontal scale, cache + index, shard aakhri.
@@ -183,7 +183,7 @@ unhe hata de.
 **Asli naam:** bada dabba = S3, tukde = multipart upload (resume, sirf toota tukda dobara), safai = lifecycle rule
 (adhoora multipart upload kuch din baad hatao).
 
-**Ek aur misaal (Arpan, 5-Dec round):** 50 GB ki file ek saath nahi: multipart, 2-2 GB ke tukde; 35 GB pe net gaya to sirf aage ka.
+**Ek aur misaal (Arpan, 5-Dec round):** 50 GB ki file ek saath nahi bhejte: multipart se 2-2 GB ke tukde karo; 35 GB pe net chala gaya to sirf aage ka hissa dobara jaayega.
 
 ```mermaid
 flowchart TB
@@ -247,9 +247,7 @@ ladke ko bata denge. Poori nahi hui to wo dobara try karega.
 
 **Asli naam:** S3 event notification (SQS ke raaste) -> hamara server DB me status UPLOADED + Kafka me scan ka kaam.
 
-Ek aur misaal (Arpan, 5-Dec): locker room me ek banda khada, saamaan rakhte hi awaaz maare "madam ji, Ravi ne rakh diya".
-
-**Ek aur jawab (Arpan, 5-Dec round): Maan lo phone ne token leke file seedha S3 me rakh di; server ko kaise pata ki poori aa gayi:** Locker room (S3) me ek banda khada kar do, Ravi ke saath bhej do. Usne dekha locker khula, Ravi ne saamaan rakh diya, Ravi chala gaya. Wahan se awaaz maari: "madam ji, Ravi ne saamaan rakh diya, kaam shuru karo." Madam ne DB me status badla, file scan pe laga di.
+**Ek aur jawab (Arpan, 5-Dec round): Maan lo phone ne token leke file seedha S3 me rakh di; server ko kaise pata ki poori aa gayi:** Locker room (S3) me ek banda khada kar do, use Ravi ke saath bhej do. Usne dekha ki locker khula, Ravi ne saamaan rakh diya aur Ravi chala gaya. Saamaan rakhte hi usne wahin se awaaz maari: "madam ji, Ravi ne saamaan rakh diya, kaam shuru karo." Madam ne DB me status badla aur file scan pe laga di.
 **Asli naam:** locker ka banda = S3 event notification -> DB status + Kafka me scan (kadam 4).
 
 **Maan lo DB me UPLOADED likha, Kafka me scan daalne se pehle server gira:** file atki, scan kabhi nahi. Wahi vasiyat:
@@ -267,7 +265,7 @@ file VALIDATING pe atki:** sweeper job har minute, UPLOADING bahut der se nahi b
 
 **DB kaunsa:** file S3 me, DB me sirf metadata (naam, type, waqt, size, status); seedhi row, NoSQL ka point nahi -> SQL (RDS Postgres).
 **Asli naam:** S3 + RDS Postgres (metadata / status).
-**Ek aur jawab (Arpan, 5-Dec round):** itna data apne DB me nahi, AWS ka S3 bucket; hum sirf metadata rakhenge (kiski file, PDF / exe / HTML, status, hash) ek SQL DB me, Postgres (AWS RDS).
+**Ek aur jawab (Arpan, 5-Dec round):** Itna data apne DB me nahi rakhenge, wo AWS ke S3 bucket me jaayega; hum sirf metadata rakhenge (kiski file hai, PDF / exe / HTML, status, hash) ek SQL DB me, Postgres (AWS RDS).
 
 **Aur neeche (status poochhne wale bahut):** Padhna zyada hai to DB ki read replica bhi laga sakte, Redis ke saath.
 **Asli naam:** Redis + read replica.
@@ -429,9 +427,9 @@ bahar wala (third party) pehle jaanche, phir hamare paas.
 **Asli naam:** alag line = scan ka alag Kafka topic (Kafka me priority nahi hoti, isliye zaroori kaam ki alag line), link nahi = status CLEAN tak download band,
 lo hi mat = INFECTED -> file hatao (quarantine / delete) + user ko batao.
 
-**Ek aur jawab (Arpan, 5-Dec round):** Scan: galat, secret ya copyright wali file ho to mana.
+**Ek aur jawab (Arpan, 5-Dec round):** Scan karo: galat, secret ya copyright wali file ho to mana kar do.
 
-**Ek aur jawab (Arpan, 5-Dec round): Maan lo scan me 10 minute baaki, Ravi ne dost ko link bhej diya; virus nikla to?:** Bank me 20,000 jama karwaye: paise de diye, par khaate me tab dikhte jab peeche ka kaam poora ho, phir message aata. Waise hi link tab do jab saara kaam ho jaaye: scan ho gaya, DB me aa gaya, file theek; tab download karke kisi ko bhi bheje.
+**Ek aur jawab (Arpan, 5-Dec round): Maan lo scan me 10 minute baaki, Ravi ne dost ko link bhej diya; virus nikla to?:** Bank me 20,000 jama karwaye: paise de diye, par khaate me tab dikhte hain jab peeche ka kaam poora ho jaata hai, phir message aata hai. Waise hi link tab do jab saara kaam ho jaaye: scan ho gaya, DB me aa gaya, file theek hai; tab wo download karke kisi ko bhi bheje.
 **Asli naam:** status CLEAN tak download band (kadam 8).
 
 **Maan lo bahar wala scanner 1 ghante se jawab hi nahi de raha, Ravi ki file "scan baaki" pe atki:** Ye wahi Notification wali company ki kahani hai. Scanner hamara nahi, bahar ka hai, to wo chup bhi ho sakta hai. Thodi der ruk ke dobara bhejo; do-teen baar bhi chup rahe to file ko dead letter queue me daal do aur insaan ko alert, investigate karo, taaki baaki files ki line na atke. Tab tak file "scan baaki" pe hi rahegi aur link band rahega, kyunki bina scan ke file kisi ko dena khatra hai. Ravi ko app pe dikhao "file jaanch me hai".
@@ -440,10 +438,7 @@ lo hi mat = INFECTED -> file hatao (quarantine / delete) + user ko batao.
 **Maan lo complete aaya hi nahi:** file pehle temporary jagah, pass ho tab asli jagah.
 **Asli naam:** quarantine / temp prefix.
 
-**Maan lo pooche scan upload ke baad hi kyun, pehle kyun nahi (Arpan ka sawaal, 5-Dec):** token dene se pehle chhota check: phone naam / type / size batata, server had se badi, exe ya quota khatam pe turant mana kar de. Sasta hai, par phone jhooth bol sakta, isliye asli scan file aane ke baad hi: file S3 ki temporary jagah me, CLEAN pe asli jagah + link. Bahar ke scanner pe upload se pehle bhejna = 10 GB pehle uske server se guzre, wahi 2 TB wali dikkat. Bank misaal (Arpan): paise jama kar diye, par khaate me tab dikhte jab peeche ka kaam poora ho.
-**Asli naam:** pre-upload validation (metadata / quota) + quarantine prefix, CLEAN pe promote.
-
-**Ek aur jawab (Arpan, 5-Dec round): scan upload ke baad hi? pehle thoda scan nahi kar sakte, third party pehle bata de?:** Saath me nikla: (1) token dene se pehle chhota check: phone naam / type / size batata, server wahi dekh ke turant mana kar de (had se badi, exe allowed nahi, quota khatam); sasta, par phone jhooth bol sakta, isliye akela kaafi nahi. (2) asli scan ke liye file S3 ki temporary jagah me; CLEAN aaya to asli jagah + link khule, virus nikla to wahin se hatao. Ye Arpan ka hi purana jawab (kadam 8: "pehle temporary jagah, pass ho tab asli"). Bahar ke scanner pe upload se PEHLE bhejna = 10 GB pehle uske server se guzre, wahi 2 TB wali dikkat.
+**Ek aur jawab (Arpan, 5-Dec round): scan upload ke baad hi? pehle thoda scan nahi kar sakte, third party pehle bata de?:** Saath me nikla: (1) token dene se pehle chhota check: phone naam / type / size batata, server wahi dekh ke turant mana kar de (had se badi, exe allowed nahi, quota khatam); sasta, par phone jhooth bol sakta, isliye akela kaafi nahi; asli scan file aane ke baad hi. (2) asli scan ke liye file S3 ki temporary jagah me; CLEAN aaya to asli jagah + link khule, virus nikla to wahin se hatao. Ye Arpan ka hi purana jawab (kadam 8: "pehle temporary jagah, pass ho tab asli"). Bahar ke scanner pe upload se PEHLE bhejna = 10 GB pehle uske server se guzre, wahi 2 TB wali dikkat.
 **Asli naam:** pre-upload validation (metadata / quota) + quarantine prefix, CLEAN pe promote.
 
 **Isi pe ek aur raasta (scanner pe health check):** Scanner pe health check lagao, jaise LB me karte the: har 5-10 second dekho wo theek hai ya nahi. Teen baar jawab nahi aaya to use dead maan lo aur doosre scanner pe bhejo, taaki ek scanner pe sab na tike. Scanner wali company ko alert bhejo, aur kyun gira wo logs (CloudWatch / Papertrail) se pata chalega.
@@ -486,7 +481,7 @@ Phir poore DB me: file pehle se hai. To Priya ko "upload ho gaya" dikhao, aur do
 **Asli naam:** hash + userId pe check, Priya ke naam nayi row jo purani S3 file ki taraf ishaara kare = reference /
 pointer (ek file, kai maalik), cross-user dedup.
 
-**Ek aur jawab (Arpan, 5-Dec round): Maan lo wahi meme 10 lakh log daal dein, S3 me 10 lakh copy, bill GB pe:** 20 million copy ek hi meme ki rakhna bekaar. Ek copy rakho, sabko dikhao "upload ho gaya", sabki DB me parchi usi ek link ki taraf. User ko kya lena, use apna meme chahiye; Ravi, Amit, Priya jo bhi download kare, wahi ek copy de do.
+**Ek aur jawab (Arpan, 5-Dec round): Maan lo wahi meme 10 lakh log daal dein, S3 me 10 lakh copy, bill GB pe:** Ek hi meme ki 20 million copy rakhna bekaar hai. Ek copy rakho, sabko dikhao "upload ho gaya", aur DB me sabki parchi usi ek link ki taraf ho. User ko isse kya lena, use apna meme chahiye; Ravi, Amit, Priya, jo bhi download kare, sabko wahi ek copy de do.
 **Asli naam:** content hash + har user ki row jo ek S3 file ki taraf (cross-user dedup, kadam 9c).
 
 **Maan lo Ravi ne meme delete kiya, safai ne S3 se file hata di, Priya ka download toota:** har user ki apni row (ye Ravi
@@ -494,13 +489,10 @@ ka, ye Priya ka). Ravi delete kare to sirf Ravi ki row jaaye; pehle dekho file a
 to file rahe. Aakhri wala (Priya) bhi delete kare tab S3 se.
 **Asli naam:** reference counting (kitne user is file ko pakde hain; ginti 0 tabhi S3 se safai).
 
-**Ek aur jawab (Arpan, 5-Dec round): Maan lo Ravi ne apna meme delete kiya:** Sirf Ravi ki parchi DB se hatao, Ravi ko ab nahi dikhega. Priya, Preeti, Amit, Jaya, sabki pasand Nirma: unke liye file wahin rahe.
+**Ek aur jawab (Arpan, 5-Dec round): Maan lo Ravi ne apna meme delete kiya:** Sirf Ravi ki parchi DB se hatao, ab Ravi ko meme nahi dikhega. Priya, Preeti, Amit, Jaya, sabki pasand Nirma: unke liye file wahin rahegi.
 **Asli naam:** sirf us user ki row (kadam 9d).
 
-**Ek aur raasta (Arpan, 5-Dec): saare delete kar dein, file S3 me padi:** S3 khud nahi jaanta, use batana padta. Har kuch din sync job: DB ki list S3 se milao, jiski koi parchi nahi wo S3 se hatao (mall me list leke maal milana).
-**Asli naam:** orphan cleanup (sync / cron job).
-
-**Ek aur jawab (Arpan, 5-Dec round): Maan lo saare 10 lakh ne delete kar diya, file S3 me padi, bill lag raha:** S3 khud kuch nahi jaanta, wo bas dabba hai, use batana padta. Har 7-10-25 din me ek sync job (cron job): DB ki list dekho, S3 se milao; jis file ki DB me koi parchi nahi, S3 se hatao. Mall jaisa: 3-4 log ko list deke bhejo, maal milao, jo nahi hona chahiye wo hatao.
+**Ek aur jawab (Arpan, 5-Dec round): Maan lo saare 10 lakh ne delete kar diya, file S3 me padi, bill lag raha:** S3 khud kuch nahi jaanta, wo bas ek dabba hai, use batana padta hai. Har 7-10-25 din me ek sync job (cron job) chalao: DB ki list dekho aur S3 se milao; jis file ki DB me koi parchi nahi, use S3 se hatao. Mall jaisa hai: 3-4 logon ko list deke bhejo, wo maal milaayein, aur jo nahi hona chahiye wo hatayein.
 **Asli naam:** sync job = orphan cleanup (ek aur raasta; pehle wala = reference counting, kadam 9d).
 
 ---

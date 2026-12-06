@@ -41,9 +41,9 @@ Round me sabse pehle ye, phir FR / NFR isi se.
        |
        +----- bhaav push: WebSocket + Redis pub/sub (sab GET karein to server baith jaaye)
 
-User app pe aaya, onboard hua, KYC ho gayi. Design chhota rakha, itna bada app nahi.
-Matching engine IndMoney ke andar hi, IndMoney ke kai server (replica).
-India ka app hai, CDN se lena-dena nahi.
+User app pe aaya, onboard hua, uski KYC ho gayi. Design chhota rakha, kyunki app itna bada nahi hai.
+Matching engine IndMoney ke andar hi hai, aur IndMoney ke kai server hain (replica).
+India ka app hai, isliye CDN se koi lena-dena nahi.
 
  1   Arpan Ravi ko jaanta nahi, kaun milaye  ->  beech me ek aadmi, dono ka bhaav theek to sauda (matching engine)
  1b  book dikhti kaisi                       ->  bechne me sabse sasta upar, kharidne me sabse mehenga (best ask / bid)
@@ -175,7 +175,7 @@ Arpan ko ye paise kharch karne hi na de. Bank me EMI bharte hain na, bahut log b
 
 **▸ Ek aur jawab (Arpan, 3-Dec round)**
 
-**Arpan:** DB = sach, ACID wala chahiye jisme rollback ho: Postgres (AWS RDS).
+**Arpan:** DB hi sach hai, isliye ACID wala DB chahiye jisme rollback ho sake: Postgres (AWS RDS).
 
 **▸ Maan lo Arpan ko 10 TCS chahiye, 35,000 hold; Ravi sirf 4 bech raha, 4 mile, 6 baaki.**
 
@@ -238,7 +238,7 @@ Bech diya, mere paas zero, copy ko kaha apne zero kar le. Ab Mohan aaya, bola 10
 
 **▸ Ek aur jawab (Arpan, 3-Dec round, Jio IPO ki bheed)**
 
-**Arpan:** Jio ka IPO aaya, bheed: beech me Kafka rakh do, bheed wahan ruke, user ko dikhate raho, peeche worker kaam karein, paisa hold karte raho; sabko ek saath stock milna hi nahi.
+**Arpan:** Jio ka IPO aaya to bheed aayegi. Beech me Kafka rakh do, bheed wahan ruke; user ko dikhate raho, peeche worker kaam karte rahein, aur paisa hold karte raho. Sabko ek saath stock milna hi nahi hai.
 
 *Technical me:* IPO bheed pe engine se pehle Kafka = queue se bheed rokna (ek aur raasta; kadam 9 me RAM + batch).
 
@@ -290,7 +290,7 @@ Jo order trade ho gaya, use dobara RAM me laane ka matlab hi nahi.
 
 **▸ Ek aur jawab (Arpan, 3-Dec round): Maan lo order abhi primary ki RAM me aaya, replica tak pahuncha nahi, aur machine mar gayi**
 
-**Arpan:** RAM sach nahi, sach DB hai. Order pehle DB me, wahan se RAM me rakhte; ulta nahi. Jio IPO pe dhadadhad order aayein to har baar DB pe nahi jaate, nikaal ke RAM me rakh do. RAM fail hui to koi dikkat nahi, sach DB me pehle se hai.
+**Arpan:** RAM sach nahi hai, sach DB hai. Order pehle DB me jaata hai, wahan se RAM me rakhte hain; ulta nahi. Jio IPO pe dhadadhad order aayein to har baar DB pe nahi jaate, DB se nikaal ke RAM me rakh do. RAM fail ho gayi to koi dikkat nahi, sach DB me pehle se hai.
 
 *Technical me:* "pehle DB, phir RAM" = order pehle durable jagah (DB / order log) pe, phir in-memory book; crash pe wahin se dobara jamao (kadam 5 ki parchi wali baat).
 

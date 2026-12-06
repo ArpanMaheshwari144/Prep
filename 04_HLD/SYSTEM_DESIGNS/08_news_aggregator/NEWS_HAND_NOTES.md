@@ -64,7 +64,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 13d  feed me dikhi, search me 20 sec nahi          ->  dual write ya peeche (async indexing); fail to alert + reindex
 ```
 
-Arpan (5-Dec round): LB, kai server, cache (browser, server, Redis).
+Arpan (5-Dec round): LB lagega, kai server honge, aur cache (browser, server, Redis).
 
 ████████████████████████████████████████████████
 
@@ -93,7 +93,7 @@ NFR  S  user 1000 se 50 lakh, site 100 se 10,000 ho jaayein to bhi na toote
      L  feed pehle se taiyaar, turant dikhe
 ```
 
-**Arpan (5-Dec round, FR / NFR):** FR simple hai: user aaya, khabar padhi. Login nahi to jo khabar mile wo padhe; login hai to apni pasand ki (tech wagairah), uski feed waise ban jaati. Category se chhaant sakta, khabar daal nahi sakta. NFR SCALD se: scalable (1000 se 50 lakh user, site badi hon to bhi na toote, hang na ho); consistency ka matlab ye nahi ki ek khabar do baar na dikhe: Times of India ne "Kohli ki shaandaar century", NDTV ne "England ke khilaf Kohli ki century", dono dikh sakti; available bhi aur consistent bhi; latency kam, feed taiyaar.
+**Arpan (5-Dec round, FR / NFR):** FR simple hai: user aaya, khabar padhi. Login nahi hai to jo khabar mile wo padhe; login hai to apni pasand ki khabar (tech wagairah), uski feed waise hi ban jaati hai. Wo category se chhaant sakta hai, par khabar daal nahi sakta. NFR SCALD se: scalable ho (1000 se 50 lakh user ho jaayein, site badi hon, to bhi na toote, hang na ho). Consistency ka matlab ye nahi ki ek khabar do baar na dikhe: Times of India ne "Kohli ki shaandaar century" chhaapa, NDTV ne "England ke khilaf Kohli ki century", to dono dikh sakti hain. Available bhi ho aur consistent bhi. Latency kam ho, feed taiyaar mile.
 
 Pehle sawaal (notes se): purani khabar kab tak rakhni hai (kadam 12).
 
@@ -126,7 +126,7 @@ Ek dabba rakh lete hain jo har jagah se khinchega. Maine apne ladke se bola: chh
 
 *Technical me:* "chhotu" = fetcher (har site se khabar khinchne wala), "dabba" = DB.
 
-**Ek aur misaal (Arpan, 5-Dec round):** har jagah se khabar laani; sabse poochh ke laao, achha paragraph banao, feed me push.
+**Ek aur misaal (Arpan, 5-Dec round):** Har jagah se khabar laani hai: sabse poochh ke laao, uska achha paragraph banao, aur feed me push karo.
 
 
 ████████████████████████████████████████████████
@@ -139,7 +139,7 @@ Bahut saare chhotu rakh le. Aur khabar pehle se taiyaar rakh, ek chhoti parchi m
 
 *Technical me:* "bahut saare chhotu" = kai fetcher ek saath, "chhoti parchi" = Redis me taiyaar feed (cache).
 
-**Ek aur misaal (Arpan, 5-Dec round):** ek chhotu nahi, 10 site to 3-4-5 chhotu, kal 20 to aur.
+**Ek aur misaal (Arpan, 5-Dec round):** Ek chhotu se kaam nahi chalega: 10 site hain to 3-4-5 chhotu rakho, kal 20 site ho gayi to aur chhotu.
 
 **▸ Maan lo koi site band hai ya bahut dheemi**
 
@@ -162,11 +162,11 @@ Bole "padhai zyada, likhai me itni dikkat nahi", to Cassandra lunga hi nahi, Pos
 
 **Arpan (5-Dec round):** shuruaat 100 site se, Postgres aaram se; Cassandra chalana mehnga. Site 5000-10,000 aur likhai sach me bahut ho tab DynamoDB / Cassandra (JSON me khabar). User ki login + pasand Postgres me. (1 khabar / sec = roz ~86 hazaar, itna Postgres le leta.)
 
-**Ek aur jawab (Arpan, 5-Dec round, DB):** shuruaat Postgres (AWS RDS); user ki login, pasand Postgres me. Khabar badhe (10 se 100 se 200 site) aur likhai bahut ho to JSON me: DynamoDB (AWS khud sambhale) / MongoDB, aur bahut likhai pe Cassandra.
+**Ek aur jawab (Arpan, 5-Dec round, DB):** Shuruaat Postgres (AWS RDS) se; user ki login aur pasand Postgres me. Khabar badhe (10 se 100, 100 se 200 site) aur likhai bahut ho jaaye to JSON me rakho: DynamoDB (AWS khud sambhale) / MongoDB, aur bahut zyada likhai pe Cassandra.
 
 **Ek aur jawab (Arpan, 5-Dec round): maan lo har second ek khabar aaye, subah 50 lakh padhein: likhna zyada ya padhna? DB kab badle?**
 
-**Arpan:** User ki taraf se padhna hi padhna (Netflix jaisa, wo daal nahi sakta), uske liye Redis. Hamari taraf likhna. Shuruaat 100 site, Postgres aaram se; Cassandra chalana mehnga. Site 5000-10,000 hon (NY, Russia, Australia ki khabar) aur likhai sach me bahut ho tab DynamoDB / Cassandra, data pe depend. Aur saal purani khabar (2022 ki Kohli century) koi nahi padhta: delete nahi, S3 me archive, DB se hatao.
+**Arpan:** User ki taraf se padhna hi padhna hai (Netflix jaisa, wo kuch daal nahi sakta), uske liye Redis. Hamari taraf likhna hai. Shuruaat me 100 site hain, Postgres aaram se le lega; Cassandra chalana mehnga hai. Site 5000-10,000 ho jaayein (NY, Russia, Australia ki khabar) aur likhai sach me bahut ho, tab DynamoDB / Cassandra; wo data pe depend karta hai. Aur saal purani khabar (2022 ki Kohli century) koi nahi padhta: use delete nahi karna, S3 me archive karo aur DB se hata do.
 
 *Technical me:* read-heavy (user) + Redis; 1 khabar / sec = roz ~86 hazaar, Postgres le leta; Cassandra tab jab likhai hazaron / sec (kadam 2d) · archival S3 (kadam 12).
 
@@ -214,7 +214,7 @@ Chhotu ko faltu khada mat kar. Khabar Kafka me daal (stadium wali kahani) aur ch
 
 *Technical me:* "isme daal, chalta rahe" = Kafka (chhotu = producer), "peeche workers" = consumer group, "har dupe nahi hatega" = dedup best effort, trade-off maana.
 
-**Ek aur jawab (Arpan, 5-Dec round):** Dupe hatana bada kaam, har koi apne hisaab se chhaapta, thoda hi hatega.
+**Ek aur jawab (Arpan, 5-Dec round):** Dupe hatana bada kaam hai; har koi apne hisaab se chhaapta hai, to thoda hi hatega.
 
 
 ████████████████████████████████████████████████
@@ -247,7 +247,7 @@ Login hai to pasand ke hisaab se, category chunne ka option; login nahi to bas n
 
 *Technical me:* "pasand ki ek parchi" = user preference store, "shabdon ki list se chhaanto" = keyword-based classification (category tag), "category ki parchi" = category feed (ek key, kadam 8; har user me push nahi), "neeche scroll pe load" = pagination / infinite scroll, "login nahi to normal khabar" = logged-out default / trending feed.
 
-**Ek aur misaal (Arpan, 5-Dec round):** Naya banda aaye to khaali feed nahi: sab mila ke dikhao (Tesla, iPhone ki chhoot), taaki pakka grahak bane; saal bhar wala to apni feed paata.
+**Ek aur misaal (Arpan, 5-Dec round):** Naya banda aaye to use khaali feed nahi dikhani: sab mila ke dikhao (Tesla, iPhone ki chhoot), taaki wo pakka grahak bane. Jo saal bhar se hai, wo to apni feed paata hi hai.
 
 *Technical me:* naya user = cold start, aam / trending feed.
 
@@ -296,17 +296,11 @@ Worker / consumer pe faltu load kyun? Sab tech wale hain, sabko same khabar; Tes
 
 *Technical me:* "ek tech parchi" = category ka ek feed (ek key), likhna ek baar, padhte waqt user ki pasand se.
 
-**▸ Arpan ka doosra jawab (5-Dec round)**
-
-**Arpan:** Pehle seedha raasta: Twitter jaisa har user ki feed me push. 100 se 1 lakh log tak aaram se chalta. Bheed 50 lakh hui to 50 lakh x 20 = 10 crore likhai har minute, tab ek parchi. Twitter me har ek ki follow list alag, isliye wahan har ek ki feed; news me category sabki ek.
-
-*Technical me:* fan-out on write (chhoti bheed) -> category feed (badi bheed).
-
 **Ek aur jawab (Arpan, 5-Dec round): maan lo 50 lakh tech wale, har ek ki apni feed, har minute 20 khabar: kitni likhai?**
 
-**Arpan:** Do raaste. Twitter jaisa har user ki feed me push; ya khabar ek jagah likh do, sab wahin se padhein, kyunki Ravi aur Priya dono tech wale, iPhone 18 ki khabar dono ke liye same. Twitter me har ek ki follow list alag, news me category sabki same. Pehle seedha raasta (push) sochte, phir numbers dekh ke neeche aate: 100, 1000, 1 lakh log tak push aaram se; 50 lakh pe 10 crore, to Redis me ek parchi. Sab companiyan aise hi badalti.
+**Arpan:** Do raaste hain. Ek, Twitter jaisa har user ki feed me push; doosra, khabar ek jagah likh do aur sab wahin se padhein, kyunki Ravi aur Priya dono tech wale hain, iPhone 18 ki khabar dono ke liye same hai. Twitter me har ek ki follow list alag hoti hai, isliye wahan har ek ki apni feed; news me category sabki same. Pehle seedha raasta (push) sochte hain, phir numbers dekh ke neeche aate hain: 100, 1000, 1 lakh log tak push aaram se chalta; bheed 50 lakh hui to 50 lakh x 20 = 10 crore likhai har minute, tab Redis me ek parchi. Sab companiyan aise hi badalti hain.
 
-*Technical me:* 50 lakh x 20 = 10 crore likhai / minute (har user push) vs 20 (category feed, ek key) (kadam 8).
+*Technical me:* 50 lakh x 20 = 10 crore likhai / minute (har user push) vs 20 (category feed, ek key) (kadam 8); fan-out on write (chhoti bheed) -> category feed (badi bheed).
 
 
 ████████████████████████████████████████████████

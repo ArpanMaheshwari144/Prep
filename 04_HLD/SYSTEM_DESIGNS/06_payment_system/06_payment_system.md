@@ -111,7 +111,7 @@ Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~
 
 **Numbers (Arpan):** 1 crore user, 50 lakh DAU. Likhai karodon me nahi.
 
-**API (Arpan):** "API design ka hissa nahi, simple hogi."
+**API (Arpan):** "API design ka hissa nahi hai, wo simple hi hogi."
 
 ```
 API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir SUCCESS / FAILED
@@ -132,7 +132,7 @@ Hamara paise ka hisaab = SQL DB (Postgres; dono taraf ek saath badle = ACID).
 
 **DB kaunsa:** jhukaav consistency pe; SQL ACID deta, NoSQL key-value ACID nahi -> MySQL / Postgres. Scale pehle replica
 + index, shard baad me. **Asli naam:** ACID = SQL, scale ka kram.
-**Arpan (round):** DB SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; NoSQL rollback nahi kar sakta aisa nahi, par data ki maang yahi.
+**Arpan (round):** DB SQL hoga: consistency chahiye, likhai bahut zyada nahi hai, aur rollback chahiye. Aisa nahi ki NoSQL rollback nahi kar sakta, par is data ki maang yahi hai.
 
 ```mermaid
 flowchart TB
@@ -313,7 +313,7 @@ status poll + webhook, kata nikla to lautao = REFUND_PENDING + raat ki refund jo
 **Ek aur raasta (round):** 3-4 baar poochha, PSP-1 chup, to use dead mark, agli request PSP-2 pe. User ko gola zyada der nahi ghumate: fail dikhao, "kata hoga to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me "do baar kata" likh ke Razorpay ko bolo pehla lautao.
 **Asli naam:** circuit breaker OPEN + fallback PSP, REFUND_PENDING + refund API, reconciliation.
 
-**Ek aur jawab (Arpan, round):** Gola 1 minute bhi nahi ghoomta; PSP dheema to user ko fail dikhao, kata hoga to wapas.
+**Ek aur jawab (Arpan, round):** Gola 1 minute bhi nahi ghoomta; PSP dheema ho to user ko fail dikha do, aur paisa kata hoga to wapas kar denge.
 
 ```mermaid
 flowchart TB

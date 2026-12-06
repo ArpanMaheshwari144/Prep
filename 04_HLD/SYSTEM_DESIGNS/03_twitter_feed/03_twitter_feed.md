@@ -178,7 +178,7 @@ di. Na DB, na kuch, 27 crore yahin se padh lenge.
 followers ki had se do raaste, ek chhoti parchi, sab yahin se padhein = celeb ka tweet uski apni list me, feed khulne
 pe wahan se (fanout on read). Dono saath = hybrid fanout.
 
-**Ek aur misaal (Arpan, 2-Dec round):** Mere 100 follower hain to sabki feed me daal do, chutkiyon ka kaam; papa bolein 10 ghar khabar pahunchao to pahuncha dunga, 1000 bolein to ek group bana dunga, sab wahin se padhein. Virat ke 10 crore: fan-out mat karo, ek jagah likh do, jo khole wahin se padhe.
+**Ek aur misaal (Arpan, 2-Dec round):** Mere 100 follower hain to sabki feed me daal do, ye chutkiyon ka kaam hai. Papa bolein 10 ghar khabar pahunchao to pahuncha dunga; 1000 ghar bolein to ek group bana dunga, sab wahin se padh lein. Virat ke 10 crore follower hain: wahan fan-out mat karo, ek jagah likh do, jo khole wahin se padhe.
 
 ```mermaid
 flowchart TB
@@ -289,7 +289,7 @@ bhi ye copy le, sabko padhwa. Bheed badh rahi to baant do, copiyan bana do, clon
 **Asli naam:** famous ho gayi, log aayenge = hot key, 10-15 copy alag machine pe = key ki replicas, baant do = read
 unme bant-ta.
 
-**Ek aur jawab (Arpan, 2-Dec round):** Virat ke 10 crore: ek Redis nahi jhelega to kai copy, India me fan zyada to paas ke edge pe; edge chhote hote, wahan sirf garam cheez (world cup wala tweet), saal purana koi maange to le aao.
+**Ek aur jawab (Arpan, 2-Dec round):** Virat ke 10 crore follower hain: ek Redis itna nahi jhelega, to uski kai copy rakho. India me fan zyada hain to paas ke edge pe rakho. Edge chhote hote hain, isliye wahan sirf garam cheez rakho (world cup wala tweet); saal purana tweet koi maange to use le aao.
 
 **Maan lo Kohli ne "Inida" likh ke 10 second me "India" kar diya, aur kuch copies purana dikha rahi:** thodi der galat
 dikhega na. Peeche ek job chala do, ek ladka laga do, wo jaldi-jaldi sabko theek information pass kar dega, kuch second
@@ -362,7 +362,7 @@ id se baanto. Meri id har baar same, to mera saara data ek jagah.
 naam se nahi, id se baant do = partition key = user id, mera saara data ek jagah = ek partition (author id se hissa, andar tweet id se tweet, time ke kram me),
 follow ka track = graph DB Neo4j.
 
-**Ek aur jawab (Arpan, 2-Dec round):** Ek DB nahi, Twitter me data bahut: tweet Cassandra, kaun kisko follow kare Neo4j, user ka account Postgres, JSON jaisa kuch ho to Mongo / Dynamo; sabki replica, Cassandra apni ring se khud.
+**Ek aur jawab (Arpan, 2-Dec round):** Ek DB se kaam nahi chalega, Twitter me data bahut hai: tweet Cassandra me, kaun kisko follow kare wo Neo4j me, user ka account Postgres me, aur JSON jaisa kuch ho to Mongo / Dynamo me. Sabki replica rakho; Cassandra apni ring se khud replica rakhta hai.
 
 **Aur neeche (Cassandra hi kyun, aur key kya):** writes bhi zyada, reads bhi zyada, TB data; shard user ID se. **Maan lo har baar "Arpan
 ke naye 500" poori table me:** roz follower wahi maangta (per day pattern), to author ke naye tweet thodi der apne paas rakh lo.
@@ -487,7 +487,7 @@ Phone bole "mera net bekaar, 240p de", net achha to 4K. Ferrari highway ke liye,
 **Asli naam:** kai size = transcoding, thoda-thoda kuch second ka = segments (chhote tukde), phone net dekh ke maange =
 ABR (adaptive bitrate).
 
-**Ek aur jawab (Arpan, 2-Dec round):** Video S3, presigned URL, 144 se 1080p.
+**Ek aur jawab (Arpan, 2-Dec round):** Video S3 me rakhenge, presigned URL se; quality 144 se 1080p tak.
 
 ```mermaid
 flowchart TB
