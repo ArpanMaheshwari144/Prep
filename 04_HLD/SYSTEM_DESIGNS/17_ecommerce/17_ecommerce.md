@@ -70,31 +70,7 @@ saath me:
  9d  R aur W kitna (padhai)                      ->  dial: dono N ke aadhe ke paas = balance (C side ya A side)
 ```
 
-Arpan: E-commerce ka matlab: stock dekho aur screen pe dikhao, phir cart me daalo, pay karo, order pakka. Stock pehle aana chahiye. "Ek order me kai cheez, ek khatam to baaki bhejo" FR me nahi, usse design nahi badalta (Hello Interview: FR / NFR me wahi jo design me farak laaye); sale wale se badalta hai. Sale me 500 hai to 500 ko hi (Apple store wali kahani, apni banayi isliye aaj bhi yaad).
-Technical me: FR = browse / stock -> cart -> checkout -> order; NFR = consistency (oversell nahi), alag sale service, payment latka na rahe.
-
-**Isi pe ek aur raasta (round me scope + dhaancha):**
-```
-Scope    Asli dhyaan inventory aur shelf pe.
-         Har shehar ka alag system: Lucknow, Bangalore, Mumbai, Pune, Goa, Delhi; Lucknow wale Lucknow se lenge,
-         Delhi wale Delhi se.
-         Ye Amazon nahi, Blinkit wala dark store jaisa, usi din delivery; bas Blinkit sab bechta (iPhone bhi),
-         hamara area usse kaafi chhota, aur hamara apna physical store bhi hai.
-
-Dhaancha user aaya -> LB -> CDN -> kai server (ek nahi) -> DB me stock dekha -> cart me add -> alag pay service
-         -> PSP (Razorpay) ya COD.
-```
-**Asli naam:** cart user id pe (har user ka alag), dark store = paas ka store, pay = alag service + PSP, COD = payment method.
-
-**API (Arpan):** API app pe hi, shelf pe koi nahi. Ye 4-5 main, aage aur bhi hongi.
-```
-API     GET  /stocks         -> saara stock, paas wale store ka (app me sab dikhe)
-        GET  /stocks/{id}    -> ek cheez ka stock (ghee ki id -> 500)
-        POST /cart           -> cart me +1
-        POST /pay            -> PSP ko; stock -1 tab jab paisa kate
-```
-
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -123,6 +99,18 @@ Pehle sawaal: sale scope me? (seemit maal, sale me ek user ko ek hi; kadam 3, 7,
 Numbers Diwali 8 baje: 50 hazaar log, ghee sirf 500 · zyadatar log dekhne / cart me daalne aate, pay kam
 ```
 
+Arpan: E-commerce ka matlab: stock dekho aur screen pe dikhao, phir cart me daalo, pay karo, order pakka. Stock pehle aana chahiye. "Ek order me kai cheez, ek khatam to baaki bhejo" FR me nahi, usse design nahi badalta (Hello Interview: FR / NFR me wahi jo design me farak laaye); sale wale se badalta hai. Sale me 500 hai to 500 ko hi (Apple store wali kahani, apni banayi isliye aaj bhi yaad).
+Technical me: FR = browse / stock -> cart -> checkout -> order; NFR = consistency (oversell nahi), alag sale service, payment latka na rahe.
+
+**Isi pe ek aur raasta (round me scope):**
+```
+Scope    Asli dhyaan inventory aur shelf pe.
+         Har shehar ka alag system: Lucknow, Bangalore, Mumbai, Pune, Goa, Delhi; Lucknow wale Lucknow se lenge,
+         Delhi wale Delhi se.
+         Ye Amazon nahi, Blinkit wala dark store jaisa, usi din delivery; bas Blinkit sab bechta (iPhone bhi),
+         hamara area usse kaafi chhota, aur hamara apna physical store bhi hai.
+```
+
 **Faisla FR se:** interview me pehle hi bol do ki sale ka maal seemit hai, to yahan consistency chahiye (500 se ek bhi
 zyada na bike), sabko milna zaroori nahi: jo nahi milega use "out of stock", aur design usi hisaab se. Ye CAP wali
 baat nahi: CAP tab aata hai jab kai system hon aur beech ka taar toote; yahan stock ki ginti ek hi jagah hai (Koramangala
@@ -130,6 +118,14 @@ aur Whitefield ki alag dukaan ho to unka stock bhi alag).
 
 **Arpan ka nichod:** e-commerce me sabse bada kaam inventory management hai. Wo kar liya to 90% design wahin sort,
 baaki to frontend pe dikhana hai.
+
+**API (Arpan):** API app pe hi, shelf pe koi nahi. Ye 4-5 main, aage aur bhi hongi.
+```
+API     GET  /stocks         -> saara stock, paas wale store ka (app me sab dikhe)
+        GET  /stocks/{id}    -> ek cheez ka stock (ghee ki id -> 500)
+        POST /cart           -> cart me +1
+        POST /pay            -> PSP ko; stock -1 tab jab paisa kate
+```
 
 ---
 

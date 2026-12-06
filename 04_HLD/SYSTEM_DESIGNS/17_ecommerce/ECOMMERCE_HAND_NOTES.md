@@ -72,7 +72,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -121,18 +121,6 @@ Scope    Asli dhyaan inventory aur shelf pe.
 Ye CAP wali baat nahi hai, kyunki CAP tab aata hai jab 3-4-5 system hon aur beech ka taar toote; yahan stock ki ginti ek hi jagah hai (alag dukaan, jaise Koramangala aur Whitefield, to unka stock bhi alag). FR me hi ye cut off kar do, phir design usi hisaab se.
 
 **Nichod (Arpan):** E-commerce me sabse bada kaam inventory management hai. Wo kar liya to 90% design wahin sort, baaki to frontend pe dikhana hai.
-
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Isi pe ek aur raasta (round me dhaancha) (Arpan):**
-```
-Dhaancha user aaya -> LB -> CDN -> kai server (ek nahi) -> DB me stock dekha -> cart me add -> alag pay service
-         -> PSP (Razorpay) ya COD.
-```
-
-*Technical me:* cart user id pe (har user ka alag), dark store = paas ka store, pay = alag service + PSP, COD = payment method.
 
 ```
 API     GET  /stocks         -> saara stock, paas wale store ka (app me sab dikhe)
