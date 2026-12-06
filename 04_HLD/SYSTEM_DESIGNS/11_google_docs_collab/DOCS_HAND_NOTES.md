@@ -93,8 +93,16 @@ Numbers ~10 crore user, ~2.5 crore roz (Arpan)
 ```
 
 ```
-API     round me API pe baat nahi hui (baaki)
+API     (likhai = WebSocket pe op aate-jaate: insert / delete; uske liye API nahi)
+        POST  doc                     -> doc save karo (DB me)
+        GET   doc/{docId}             -> doc nikaal ke lao (1-2 saal baad bhi koi khole)
+        POST  doc/{docId}/permission  -> kisko haq (dena / chheenna); badla to Redis pub/sub
+                                         se baaki server ko khabar
 ```
+
+**API (Arpan, 6-Dec):** User ki nazar se socho: user kuch likhta hai, wo hamare server tak aata hai aur doosron tak jaata hai. Ye kaam WebSocket karta hai, wahan API nahi chahiye. API teen jagah chahiye: permission, doc ko DB me save karna, aur doc nikaal ke laana, kyunki 1-2 saal baad bhi koi doc kholega. Permission badli to Redis pub/sub se baaki ko khabar jaati hai.
+
+*Technical me:* likhai = WebSocket pe op stream; baaki = REST (doc save / get + permission).
 
 **FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale (likhna = kadam 1, 3, 4 · turant = kadam 2 · Saved na ude = kadam 5 · haq = kadam 6).
 
