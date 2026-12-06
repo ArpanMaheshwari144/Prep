@@ -11,16 +11,16 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-   +-------------------------+   book    +----------------------+       +-------------+
-   |  Arpan (Uber app)       | --------> |  App server          | ----> |  DB         |
-   |  Whitefield ke aas-paas | <-------- |  (bahut saare)       |       +-------------+
-   |  ke saare driver dikhe  |   ride    |  andar process kiya  |              |
-   +-------------------------+   mili    +----------------------+              v
-                                                                       +-------------+
-                                                                       | DB replica  |
-                                                                       +-------------+
+   +-------------------------+  book  +----+      +----------------------+       +-------------+
+   |  Arpan (Uber app)       | -----> | LB | ---> |  App server          | ----> |  DB         |
+   |  Whitefield ke aas-paas | <----- +----+ <--- |  (bahut saare)       |       +-------------+
+   |  ke saare driver dikhe  |  ride              |  andar process kiya  |              |
+   +-------------------------+  mili              +----------------------+              v
+                                                                                +-------------+
+                                                                                | DB replica  |
+                                                                                +-------------+
 
-   CDN / S3 nahi (koi lena-dena nahi) · Redis kahan lagega, aage dekhenge
+   CDN / S3 nahi (koi lena-dena nahi, koi badi file nahi) · Redis kahan lagega, aage dekhenge
 
 saath me:
   · Raju (phone har 4 sec) --> Location Service --> Redis (abhi ki jagah, geohash dabbe) + Kafka -> raasta batch me Cassandra
@@ -76,7 +76,7 @@ saath me:
 16f  basement me 5 min offline                   ->  aakhri jagah pe roko, "Raju pahunch gaya" (last known, geofence)
 ```
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -113,10 +113,6 @@ API     GET  aas-paas ke driver  -> app khulte hi naksha pe    (FR driver ki jag
                        POST pay                 -> trip khatam pe paisa       (FR trip khatam pe pay)
         driver ki jagah = phone ka har 4 sec wala bhejna, pehle se design me (kadam 1)
 ```
-
-**Dhaancha (round):** Arpan ne app khola -> aas-paas ke driver dikhe; Book -> server -> process -> DB me likha
--> wapas Arpan ko ride. Bahut saare server, DB ki replica. CDN / S3 ki zaroorat nahi. Redis aage jahan lage.
-**Asli naam:** client -> kai app server (LB) -> DB + read replica; CDN / S3 nahi.
 
 ---
 
