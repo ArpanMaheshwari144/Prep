@@ -54,9 +54,11 @@ saath me:
  7g  50 server, 50 chhotu DB pe                    ->  sabke beech ek taala (distributed lock: Redis SET NX + umar)
 ```
 
+Arpan (round): Browser ka local cache (Chrome), server ka local cache, phir Redis, phir DB. (browser cache + server local cache + Redis (distributed cache) + DB = cache ki parat, multi-level cache)
+
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -84,6 +86,12 @@ NFR  S  30 lakh log roz padh rahe, Doomsday poster pe bheed
 Numbers 1 crore user, 50 lakh DAU, unme 30 lakh sirf padh rahe -> roz itna padhna = cache chahiye
 ```
 
+```
+API     GET    key          -> value
+        PUT    key, value   -> rakh diya
+        DELETE key          -> hata diya
+```
+
 **Arpan:** Cache ka kaam bas itna: get kar sakein, put kar sakein, delete kar sakein. "Asli sach DB me" sabko pata hai, FR me daalne ka matlab nahi. "Cache sirf tez copy" hatao, tez to NFR me pehle se hai. DB pe bojh kam = cache ka matlab hi yahi.
 
 *Technical me:* FR = cache ka API (get / put / delete), NFR = latency, staleness, eviction.
@@ -93,28 +101,6 @@ Numbers 1 crore user, 50 lakh DAU, unme 30 lakh sirf padh rahe -> roz itna padhn
 **Arpan:** Cache ka kaam get key aur put key, bas. Delete key maine apni taraf se joda (seedha hatana ho to), TTL se wo apne aap bhi hat jaata. Jisne cache padha hai, wo "cache kya, kyun" se hi FR / NFR nikaal dega. NFR me bahut tez, thoda purana chalega (naam badla to kitni der purana dikhe), jagah bhare to purana nikle; baaki jo likha tha wo NFR me nahi aata.
 
 **Numbers (Arpan):** 1 crore user, 50 lakh DAU, unme 30 lakh sirf padh rahe. Pehle samjho ki sach me cache ki zaroorat hai: 30 lakh log roz server pe aake kuch na kuch padh rahe, to haan, cache lagaunga.
-
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Round me Arpan:** Cache kyun: 30 lakh log roz server pe aake kuch na kuch padh rahe. Tony Stark ne Doomsday ka poster daala (face reveal), bheed pel rahi; use cache me rakh lo, har baar DB query nahi, cache aaya cache liya. 5 saal ke bachche ko aise samjhaunga: main har baar tere paas kuch poochhne aata hoon aur tu peeche jaake bata ke aata hai; aisa mat kar, baar-baar main wahi poochh raha, to kahin likh le aur wahin se bata. Jo info server / user baar-baar maang rahe (Virat ki post, Robert Downey Jr. ki post), wahi cache. Browser ka local cache (Chrome), server ka local cache, phir Redis, phir DB.
-
-Cache bhar gaya to LRU (aaj hi kiya): least recently used, jo sabse purana use hua use hata do. LRU se alag TTL: Ravi ne DB me naam badla, cache me abhi bhi purana; thodi der purana dikhega (isliye NFR me "thoda purana chalega"), TTL se apne aap hatega, mujhe kuch nahi karna; agli request DB se naya naam laake cache me rakhegi, phir saari request cache pe. Consistent hashing (ring, key paas wale dabbe pe, saare dabbe disturb nahi), single flight, chhotu = pehle padh chuke, interviewer neeche le jaaye to jawab hai.
-
-*Technical me:* browser cache + server local cache + Redis (distributed cache) + DB = cache ki parat (multi-level cache) · bhara = LRU eviction · purana khud hate = TTL.
-
-```
-API     GET    key          -> value
-        PUT    key, value   -> rakh diya
-        DELETE key          -> hata diya
-```
-
-**▸ Maan lo Ravi ne naam badla, turant apna profile khola, purana naam dikha**
-
-**Arpan:** TTL sab ka ek nahi. Mujhe pata hai kaunsi value kitni der rakhni: naam badal sakta hai to 30 second, koi aur 1 minute, 5 minute, 10 minute; Virat ki World Cup wali photo jaisi cheez 10-30 minute. Ravi ka 30 second rakha, naam badla to 15-20 second purana dikhega, wo NFR me pehle hi tay hai ("thoda purana chalega"). Kuch na karein to bhi TTL udaa dega, agli GET DB se naya naam laake cache me rakhegi.
-
-*Technical me:* data ke hisaab se TTL (per-key TTL).
 
 &nbsp;
 
@@ -128,6 +114,8 @@ API     GET    key          -> value
 Information thodi store kar lete hain. DB se pehle ek dabba rakh le jisme kuch information store kar le: kuch bhi famous, ya aisi information jo padhi bahut ja rahi ho aur update bahut kam ho rahi ho. Ab koi bhi information maange to us dabbe me se de de, baar-baar DB me jaane ki zaroorat na pade. Dikkat hi khatam.
 
 *Technical me:* "DB se pehle ek dabba" = cache (Redis), "padhi bahut, update kam" = cache ke laayak data, "dabbe me se de de, baar-baar DB nahi" = cache hit (cache-aside).
+
+**Ek aur misaal (Arpan, round):** Tony Stark ne Doomsday ka poster daala (face reveal), bheed pel rahi; use cache me rakh lo, har baar DB query nahi, cache aaya cache liya. 5 saal ke bachche ko aise samjhaunga: main har baar tere paas kuch poochhne aata hoon aur tu peeche jaake bata ke aata hai; aisa mat kar, baar-baar main wahi poochh raha, to kahin likh le aur wahin se bata. Jo info server / user baar-baar maang rahe (Virat ki post, Robert Downey Jr. ki post), wahi cache.
 
 
 ████████████████████████████████████████████████
@@ -173,6 +161,8 @@ Gaadi ki headlight kharab hui to main sabse paas wale padaav pe chupchaap ruk ja
 Jaise highway pe petrol 50 km ka bacha to paas ka pump dhoondhta hoon, door wala nahi (yahi soch leaderboard 6 me: score ke aas-paas).
 
 *Technical me:* "ring me machines paas-paas" = consistent hashing (ring), "sabse pehle khaane pe" = key ghadi ki disha me agli machine pe (hamesha aage wali, peeche wali nahi, chahe peeche wali zyada paas ho; ek hi disha tay hai, isliye dhoondhne pe har baar wahi machine milti). "kho-kho, headlight, paas ka petrol pump" = machine giri to uski keys aage wali agli machine sambhalti, door wali nahi.
+
+**Ek aur jawab (Arpan, round):** Consistent hashing (ring, key paas wale dabbe pe, saare dabbe disturb nahi).
 
 **▸ Maan lo key 47 pe giri. Peeche machine 45 pe (2 door), aage machine 52 pe (5 door). "Sabse paas" to 45 hua, key kahan jaayegi?**
 
@@ -224,6 +214,15 @@ Wo bhi chalta hai, beech ka chhed thoda chhota hota hai, par chhed wahan bhi hai
 **Arpan:** Wahi key dekho jo update hui, baaki se lena-dena nahi. Ek saath 1 TB update nahi hota. Sync job ko time de do: pichhle ek ghante me kaunsi row update hui, sirf unki parchi DB se milao. Phir agla ghanta. Dikkat lage to 2-3 ghante ya ek din ka kar do.
 
 *Technical me:* "pichhle ghante me update hui" = DB me updated_at pe query (index), sirf un key ka cache milao / theek karo; "time badha do" = window chhoti-badi.
+
+**Ek aur jawab (Arpan, round):** LRU se alag TTL: Ravi ne DB me naam badla, cache me abhi bhi purana; thodi der purana dikhega (isliye NFR me "thoda purana chalega"), TTL se apne aap hatega, mujhe kuch nahi karna; agli request DB se naya naam laake cache me rakhegi, phir saari request cache pe.
+*Technical me:* purana khud hate = TTL.
+
+**Ek aur jawab (Arpan, round): maan lo Ravi ne naam badla, turant apna profile khola, purana naam dikha**
+
+**Arpan:** TTL sab ka ek nahi. Mujhe pata hai kaunsi value kitni der rakhni: naam badal sakta hai to 30 second, koi aur 1 minute, 5 minute, 10 minute; Virat ki World Cup wali photo jaisi cheez 10-30 minute. Ravi ka 30 second rakha, naam badla to 15-20 second purana dikhega, wo NFR me pehle hi tay hai ("thoda purana chalega"). Kuch na karein to bhi TTL udaa dega, agli GET DB se naya naam laake cache me rakhegi.
+
+*Technical me:* data ke hisaab se TTL (per-key TTL).
 
 
 ████████████████████████████████████████████████
