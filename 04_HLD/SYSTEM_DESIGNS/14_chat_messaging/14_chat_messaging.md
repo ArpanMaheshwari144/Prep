@@ -63,7 +63,7 @@ saath me:
 12e  group ke 500 ka server dhoondho?            ->  har server ko ek baar, aage wo apne logon ko (per-server fan-out)
 ```
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -101,8 +101,6 @@ mile = 2, 7b · tick + unread = 8, 9 · photo / video = 10 · online / last seen
 **Round me Arpan (FR / NFR, scope):** Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar lenge. Waise bhejna koi badi baat nahi, AWS S3 hai, CDN hai, aur ho sakta hai Meta ne apne CDN bhi bana rakhe hon. FR: 1-to-1 chat hogi, group chat hogi, ek taar se message jaayega aur doosre pe milega. NFR: koi message do baar na dikhe, aur message ka kram sahi ho. Par ek baat NFR me hi saaf kar do: agar user khud do baar "hi" bheje (jaise main papa ko "hi" do baar bhej doon), to dono jaayenge; dohra sirf tab rokna hai jab server ya app khud dobara bheje.
 
 **Round me Arpan (numbers + DB):** 50 crore user, 10 crore DAU maan lo (WhatsApp global app hai, 10 crore bhi kam bol raha). Likhai bahut hai, log dhadadhad message bhej rahe, main Ravi ko, Ravi mujhe; crore likhai, jiski koi had nahi, pelam-pel. Isliye Cassandra jaisa DB lunga: shard, replica, ring, ye sab wo khud karta hai, us se hume lena-dena nahi.
-
-**Round me Arpan (dhaancha upar Ek nazar me):** User, LB, kai chat server, Redis pub/sub, peeche DB Cassandra; DB ki replica, Redis ki replica. CDN bhi rakh lo. Local cache: user ka bhi, server ka bhi.
 
 ```
 API     WebSocket           -> message bhejna / aana (taar khula hai, iske liye alag API nahi)
