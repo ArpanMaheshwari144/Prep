@@ -27,6 +27,8 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                    +------------------------+
 
    30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
+   Amazon me bhi USA ki listing India me nahi dikhti;
+   bahar wale chahiye to thoda alag system aur CDN
 
 saath me:
   · order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti 5 dabbon me baanti
@@ -58,7 +60,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -93,14 +95,6 @@ Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 or
 
 CAP wala kuch nahi lagana: inventory ka ek hi hub hai, apne paas nahi to peeche main warehouse / head office se poochhe, wahan bhi nahi to out of stock, jaise Amazon me hota. Stock hi khatam to availability bol ke koi matlab nahi.
 
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-User app me aaya, app server, DB. iPhone book kiya: dekhenge stock me hai ya nahi, hai to book, phir delivery. Server bahut saare, DB ki replica. Baat India ki; Amazon me bhi USA ki listing India me nahi dikhti, bahar wale chahiye to thoda alag system aur CDN, yahan CDN ka matlab nahi baithta, AWS pe hosted hai. DB = AWS RDS, Postgres jaisa, jo atomic transaction me kaam kare. Numbers: ~30-40 lakh DAU, matlab 30-40 lakh baar DB pe jaayenge. Koi garam cheez, jaise iPhone launch hua: log bas daam dekhne aate (1.5 lakh ka hai) aur chale jaate, ek dukaan pe bheed badh gayi. To bahar ek dabba rakh do, ya iPhone ko alag dabbe me nikaal do, jisse dukaan me bheed na badhe; wo dabba = Redis, beech me kahin rakh lenge (local cache bhi), taaki DB baar-baar ye sab na dekhe. Ravi ne iPhone book kiya to dekhna aur ghatana ek atomic transaction me: ek ne dekha, atomic hua, khatam, zero, sabko (cart me bhi) out of stock dikha; aisa nahi ki ek iPhone do ko chala jaaye. Cart me daalne se ginti kam nahi hoti: 10 iPhone pade, kisi ne cart me daale, wo abhi bhi inventory me hi hain. Return me toota-foota phone aaya to reject, theek hai to 9 se 10.
-
-*Technical me:* app server (kai) + DB (RDS Postgres, replica, atomic transaction) + Redis cache; CDN nahi (sirf India, AWS).
-
 ```
 API     GET  product id se   -> kaunsa product, kitne bache        (app me dikhao, out of stock dikhao)
         POST quantity        -> +2 kiya                            (cart, ginti nahi ghat-ti)
@@ -119,6 +113,8 @@ API     GET  product id se   -> kaunsa product, kitne bache        (app me dikha
 Payment hua nahi matlab wo cheez uske cart me hi hai, kharidi nahi gayi. Cart me daalne ka matlab ye nahi ki tumne product kharid liya; jab tak Buy karke pay nahi karoge, maal tumhara nahi. Isi waqt maine app khola, iPhone dabaya aur pay kar diya, to iPhone mera. Ravi wapas aayega to use out of stock dikhega, jo hota bhi hai aur aam baat hai.
 
 *Technical me:* ginti Buy pe nahi, payment pe ghate (koi reserve nahi). Ghatana ek hi kaam: "ek kam karo, sirf tab jab kam se kam 1 ho" (`UPDATE ... SET qty = qty - 1 WHERE ... AND qty >= 1`, atomic conditional update), do log ek saath aayein to ek ko mila, doosre ko "nahi hai".
+
+**Ek aur jawab (Arpan, round):** Ravi ne iPhone book kiya to dekhna aur ghatana ek atomic transaction me: ek ne dekha, atomic hua, khatam, zero, sabko (cart me bhi) out of stock dikha; aisa nahi ki ek iPhone do ko chala jaaye. Cart me daalne se ginti kam nahi hoti: 10 iPhone pade, kisi ne cart me daale, wo abhi bhi inventory me hi hain.
 
 **Ek aur kahani (pay ho gaya, parcel kal niklega):**
 
@@ -222,6 +218,8 @@ Chhotu aaram se ice cream kha raha, main bhi, DB pe koi nahi ja raha.
 
 *Technical me:* chhotu = har baar DB se ginti poochhna · banner / copy = cache (Redis), page pe thodi purani ginti chalti hai, asli jaanch Pay pe (NFR 2).
 
+**Ek aur misaal (Arpan, round):** Koi garam cheez, jaise iPhone launch hua: log bas daam dekhne aate (1.5 lakh ka hai) aur chale jaate, ek dukaan pe bheed badh gayi. To bahar ek dabba rakh do, ya iPhone ko alag dabbe me nikaal do, jisse dukaan me bheed na badhe; wo dabba = Redis, beech me kahin rakh lenge (local cache bhi), taaki DB baar-baar ye sab na dekhe.
+
 **Ek aur kahani (Nattu kaka ki parchi, Bagha):**
 
 **Arpan:** Asli ginti dukaan ke andar hai. Nattu kaka iPhone ki parchi le ke bahar khade: "stock me 3". Andar mere (Jethalal) paas phone aaya, teeno iPhone phone pe hi bik gaye, par Nattu kaka ki parchi pe ab bhi 3; koi aaya to wo bolenge "haan 3 hai, paise de do". To Bagha ko bhejunga: jaldi ja, teeno bik gaye, Nattu kaka parchi phaad ke fenk dein aur andar aa jaayein.
@@ -246,6 +244,8 @@ Inventory me maan ke daal dene ke baad nahi; agar maan ke inventory me daal diya
 Jaise mere se koi ghee ka dabba le gaya, 2-3 ghante baad lautane aaya, seal khuli, thoda ghee nikla hua; nahi lunga, ise main kisi ko bech nahi sakta. Seal pack hai to lenge, nahi to nahi.
 
 *Technical me:* return pe doorstep quality check, ginti sirf sellable stock me badhe, kharab maal alag khaane me (damaged).
+
+**Ek aur jawab (Arpan, round):** Return me toota-foota phone aaya to reject, theek hai to 9 se 10.
 
 
 ████████████████████████████████████████████████
