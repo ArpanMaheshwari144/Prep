@@ -47,33 +47,27 @@ Arpan / Ravi  -->  WebSocket  -->  doc ka owner server (ek doc = ek maalik, ek v
 
 Google Docs pe chala ke (Arpan, 6-Dec):
 ```
-FR   user doc pe likhe, wo save ho aur doosre ko dikhe (Arpan aur Ravi ek doc pe, dono ka save, dono ke badlaav dikhein)
+FR   user doc pe likhe, wo save ho aur doosre ko dikhe
+     (Arpan aur Ravi ek doc pe: dono ka save, dono ke badlaav dikhein)
 NFR  S  1 lakh log ek saath dhadadhad likhein to bhi chale
-     C  sabka likha dikhe; same op do baar aaye to ek baar, sach me do baar likha to dono baar
+     C  sabka likha dikhe; same op do baar aaye to ek baar,
+        sach me do baar likha to dono baar
      A  pehle A, phir C: US ka server gira to bhi Arpan India se likhta rahe
      L  turant
      D  "Saved" dikha to ude nahi (100% nahi: "Arpa" wala, kadam 5)
 ```
 
+Pehle sawaal (notes se): comments, version history, formatting chahiye? ek doc pe kitne likhne wale (aam taur pe 2-3, max ~100)?
+
+Notes se (pehle tay): likhna = AP (net gaya to bhi typing chale, baad me sync); permission = CP (jiska haq hata wo kabhi na likh paaye, kadam 6).
+
 ```
-Numbers ~10 crore user, ~2.5 crore roz (Arpan; pehle notes me 3-4 crore), likhai bahut zyada -> Cassandra; user info Postgres
+Numbers ~10 crore user, ~2.5 crore roz (Arpan)
+        har akshar ek badlaav -> likhai bahut zyada: har akshar pe DB nahi
+        likhai Cassandra (batch me), user info Postgres
 ```
 
-Kadam ke hisaab se (pehle wala, har line kis kadam se):
-```
-FR      kai log ek doc ek saath edit karein                                 -> kadam 1, 3, 3b, 4
-        doosre ka likha turant dikhe, kisi ka likha mite nahi               -> kadam 1, 1b, 3, 3c
-        kaun edit kar sakta, hataya to turant band                          -> kadam 6, 6b, 7
-        scope se bahar: comments, version history, rich text formatting; ek doc pe aam taur pe 2-3 likhne wale,
-          max ~100                                                           -> kadam 4 (owner server kaafi)
-NFR     typing turant, ruke nahi                                            -> kadam 2
-        aakhir me sabka doc SAME                                            -> kadam 3, 3b, 4
-        "Saved" dikha to ude nahi (sab copy ek saath gire to aakhri kuch second)  -> kadam 5, 5b, 5c
-        likhna = AP (net gaya to bhi typing chale, baad me sync); permission = CP (jiska haq hata, wo kabhi na likh
-          paaye; net aate hi server check, haq nahi to operation reject)                      -> kadam 6, 6b
-Numbers ~10 crore user, roz ~3-4 crore · har akshar ek badlaav
-        -> likhna bahut zyada: har akshar pe DB nahi chal sakta
-```
+**FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale (likhna = kadam 1, 3, 4 · turant = kadam 2 · Saved na ude = kadam 5 · haq = kadam 6).
 
 ---
 
