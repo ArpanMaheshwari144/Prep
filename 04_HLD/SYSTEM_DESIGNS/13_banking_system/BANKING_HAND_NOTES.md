@@ -75,7 +75,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -114,14 +114,6 @@ Numbers 80-90 lakh user, 30-40 lakh DAU (Arpan, round): ek hi bank ke liye ye ba
 *Technical me:* statement = scope clarification (poochho), bheed = scaling (design me LB, NFR me nahi), NFR = consistency + audit + tez padhna.
 
 **Scope (Arpan):** Pehle scope tay, warna aage dikkat. Ek hi bank, do bank nahi, isliye saga nahi, seedha transaction. 5 saal ki statement scope se bahar, wo DB me pehle se hai, usse lena-dena nahi.
-
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Round me Arpan:** Balance hamesha available dikhe ye mushkil hai, bank ke server kabhi dhokha dete hain. App -> LB -> 3-4 server, CDN ka koi matlab nahi. Consistency chahiye, availability se pehle, chizein galat na dikhein, isliye SQL: Postgres, ACID follow karta. Redis kyun: bahut log baar-baar sirf balance dekhne aate, har baar DB pe kyun jaana; thodi der (TTL 30 sec) Redis me rakho. Replica peeche sync hota rehta, us beech galat balance dikh sakta, to thodi der jahan likha (primary) wahin se padhwa lo. Ledger alag table, outbox bhi DB ki table.
-
-*Technical me:* "jahan likha wahin se padho" = read-your-writes (replication lag) · balance Redis me TTL = cache-aside · cross-Q ke jawab = kadam 3 aur kadam 9 me "ek aur raasta".
 
 ```
 API     POST transfer     -> Arpan se Ravi, rakam      -> paisa gaya (kata + juda)
@@ -290,6 +282,8 @@ Cashier badha do. Ek cashier tha, 10 cashier kar do, 10 counter kar do. Bheed ba
 
 *Technical me:* consistency > availability (CP), bheed pe dheema / "baad me try" chalega, galat balance nahi.
 
+**Ek aur jawab (Arpan, round):** Balance hamesha available dikhe ye mushkil hai, bank ke server kabhi dhokha dete hain. Consistency chahiye, availability se pehle, chizein galat na dikhein, isliye SQL: Postgres, ACID follow karta.
+
 
 ████████████████████████████████████████████████
 
@@ -364,7 +358,7 @@ Chhotu ho to wo turant pakad lega "replica jawab nahi de raha, mar gaya, replica
 
 **Arpan:** Redis rakhna sahi, har baar balance DB se nahi la sakte. Koi din me 10 baar balance dekhe to 10 query maarne ka kya fayda. Update aaye to cache invalidate karo, cache khaali, khatam; phir DB me transaction, phir naya balance Redis me rakh do, agli request cache se hit. Balance har pal thodi badalta, isliye ye chal jaata. 30 sec baad TTL udega, dobara bharega. Padhna zyada ho to cache lagao, likhna zyada ho to Redis ka fayda nahi; banking me dono hain, par balance dekhne wale bahut zyada. 30-40 lakh me 15 lakh roz sirf balance dekhte, wo Redis se gaye to din me 15 lakh query DB pe kam. 1 tareekh ko 1 lakh me se 70 hazaar sirf salary dekhne aaye to 70 hazaar query DB pe kyun; Redis me rakho, wahin se do. Kuch log kahenge primary se padh lo; AWS RDS ke liye ye kuch nahi, par wo kaam karna hi kyun.
 
-*Technical me:* "pehle cache khaali, phir DB, phir naya cache me" = write pe cache invalidation + refill (Spring me @CacheEvict / @CachePut jaisa) · "padhna zyada to cache" = read-heavy pe cache · TTL = safety.
+*Technical me:* "pehle cache khaali, phir DB, phir naya cache me" = write pe cache invalidation + refill (Spring me @CacheEvict / @CachePut jaisa) · "padhna zyada to cache" = read-heavy pe cache · TTL = safety · balance Redis me TTL = cache-aside.
 
 **▸ Maan lo interviewer bole "Redis ki zaroorat hi nahi, kyun le rahe ho?"**
 
