@@ -26,6 +26,7 @@ atomic ghatana = [Banking](../13_banking_system/13_banking_system.md), [Inventor
                                    +----------------------------+
 
    Auto-accept: restaurant ka POS (UrbanPiper jaisa) Zomato se juda; andar ka hissa design se bahar
+   Address hamesha bhara hota (use my location), design pe asar nahi
 
 saath me:
   · Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restaurant list, TTL); menu / khula-band badle to DB se update
@@ -78,10 +79,7 @@ Pehle sawaal: restaurant khud accept kare ya stock dekh ke auto-accept? (hamara:
 
 **Numbers (Arpan):** Bangalore me ~5,000, average 8-10 hazaar DAU; India me 60-80 hazaar ya 1 lakh tak; Diwali pe peak
 ~50 hazaar ek saath. Bahut bada scale nahi, isliye NoSQL / Cassandra nahi: simple Postgres (AWS RDS, 2 replica).
-
-**Round me Arpan:** Address hamesha bhara hota (use my location), design pe asar nahi. 2-3 server, LB, replica; har shehar ka alag, 10-20 lakh order bhi AWS RDS sambhal leta. 15 km ka gola geohash / hexagon se. Feed ke liye fan-out (Twitter jaisa) bhi soch sakte, par restaurant itne nahi, isliye Redis. Menu Redis me TTL (3-4 min), chhotu dobara laaye; menu badle to DB se event, Redis update. Aakhri burger: atomic transaction, check aur ghatao ek saath. Auto-accept POS integration se hota hai, wo Zomato aur vendor ke andar ka, design me nahi.
-
-*Technical me:* "fan-out vs Redis" = push model vs pull + cache · "TTL + chhotu dobara le" = cache-aside with TTL · "DB se event, Redis update" = write pe cache invalidation.
+Har shehar ka alag, 10-20 lakh order bhi AWS RDS sambhal leta.
 
 **API (Arpan):** "Koi khaas API nahi. WebSocket ki zaroorat nahi, kuch khula nahi rehta. Lat / long jaata hai, aas-paas ke restaurant aate hain."
 
@@ -94,11 +92,6 @@ API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas
         (DB -> Redis wala event andar ka hai, API nahi)
 ```
 
-### DB kaunsa: SQL ya NoSQL?
-Data kya: restaurant, menu, order, order ka status, aaj ka stock. Kaam kya: order aur stock ki ginti sahi rahe (do log
-aakhri burger na le jaayein), aur scale itna bada nahi. Isliye SQL (Postgres, AWS RDS): transaction, aur RDS replica /
-backup khud sambhal leta. Cassandra / MongoDB / DynamoDB ki zaroorat nahi, wo itne bade likhne ke liye bane hain jo yahan nahi.
-
 ---
 
 ## 0. Menu baar-baar DB se (menu Redis me)
@@ -109,6 +102,9 @@ uthayega sirf menu dikhane ke liye. Menu ko DB se aage ek dabbe (Redis) me rakho
 update kar de.
 
 **Asli naam:** cache (Redis), write pe cache update (writes kam, reads zyada).
+
+**Ek aur jawab (Arpan, round):** Menu Redis me TTL (3-4 min), chhotu dobara laaye; menu badle to DB se event, Redis update.
+**Asli naam:** "TTL + chhotu dobara le" = cache-aside with TTL · "DB se event, Redis update" = write pe cache invalidation.
 
 ```mermaid
 flowchart TB
@@ -129,6 +125,11 @@ flowchart TB
     style G fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
+### DB kaunsa: SQL ya NoSQL?
+Data kya: restaurant, menu, order, order ka status, aaj ka stock. Kaam kya: order aur stock ki ginti sahi rahe (do log
+aakhri burger na le jaayein), aur scale itna bada nahi. Isliye SQL (Postgres, AWS RDS): transaction, aur RDS replica /
+backup khud sambhal leta. Cassandra / MongoDB / DynamoDB ki zaroorat nahi, wo itne bade likhne ke liye bane hain jo yahan nahi.
+
 ## 1. 15 km ke restaurant kaise (area ki ek list cache me)
 
 App khula, location on, GPS se lat / long aaya. Uske chaaron taraf 15 km ka gola, gole ke andar ke restaurant dikhao; band
@@ -139,6 +140,9 @@ Band hone wala ho to banner "jaldi order karo".
 
 **Asli naam:** geo / radius search, area list cache (Redis) + TTL, write pe cache update, cache stampede pe lock, fan-out
 (list app me push, ek aur raasta).
+
+**Ek aur jawab (Arpan, round):** 15 km ka gola geohash / hexagon se. Feed ke liye fan-out (Twitter jaisa) bhi soch sakte, par restaurant itne nahi, isliye Redis.
+**Asli naam:** "fan-out vs Redis" = push model vs pull + cache.
 
 ```mermaid
 flowchart TB

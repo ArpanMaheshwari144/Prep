@@ -24,6 +24,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                                    +----------------------------+
 
    Auto-accept: restaurant ka POS (UrbanPiper jaisa) Zomato se juda; andar ka hissa design se bahar
+   Address hamesha bhara hota (use my location), design pe asar nahi
 
 saath me:
   · Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restaurant list, TTL); menu / khula-band badle to DB se update
@@ -49,7 +50,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -78,15 +79,7 @@ Pehle sawaal: restaurant khud accept kare ya stock dekh ke auto-accept? (hamara:
 
 **FR / NFR kahan se:** Food delivery ka main kaam hi requirement hai. Koi bhi aadmi food order kar raha, uske aas-paas ke restaurant dikhenge. "Driver tez aaye" FR / NFR me nahi daal sakte, wo design ka part hi nahi; 15 km door se aa raha to late aayega, jaldi ka scope nahi. Rating / doori se sort aur 15 km tak = interviewer se poocha (rating aur doori dono se; 15 km tak).
 
-**Numbers:** bahut bada scale nahi. Bangalore me ~5,000, average 8-10 hazaar DAU; India level pe 60-80 hazaar ya 1 lakh tak. Diwali / Navratri pe peak, maan lo 50 hazaar ek saath. Isliye NoSQL / Cassandra / MongoDB / DynamoDB ki zaroorat nahi: Cassandra "big bull" hai, use laana hi nahi, ladai karna hoga. Simple Postgres, AWS RDS le liya (wo replica, backup sab sambhal leta), 2 replica bahut.
-
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-Address hamesha bhara hota (use my location), design pe asar nahi. 2-3 server, LB, replica; har shehar ka alag, 10-20 lakh order bhi AWS RDS sambhal leta. 15 km ka gola geohash / hexagon se. Feed ke liye fan-out (Twitter jaisa) bhi soch sakte, par restaurant itne nahi, isliye Redis. Menu Redis me TTL (3-4 min), chhotu dobara laaye; menu badle to DB se event, Redis update. Aakhri burger: atomic transaction, check aur ghatao ek saath. Auto-accept POS integration se hota hai, wo Zomato aur vendor ke andar ka, design me nahi.
-
-*Technical me:* "fan-out vs Redis" = push model vs pull + cache · "TTL + chhotu dobara le" = cache-aside with TTL · "DB se event, Redis update" = write pe cache invalidation.
+**Numbers:** bahut bada scale nahi. Bangalore me ~5,000, average 8-10 hazaar DAU; India level pe 60-80 hazaar ya 1 lakh tak. Diwali / Navratri pe peak, maan lo 50 hazaar ek saath. Isliye NoSQL / Cassandra / MongoDB / DynamoDB ki zaroorat nahi: Cassandra "big bull" hai, use laana hi nahi, ladai karna hoga. Simple Postgres, AWS RDS le liya (wo replica, backup sab sambhal leta), 2 replica bahut. Har shehar ka alag, 10-20 lakh order bhi AWS RDS sambhal leta.
 
 ```
 API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas-paas ke restaurant
@@ -122,6 +115,10 @@ To DB se cache me job chala denge: DB me menu change hua to wo cache me update k
 
 *Technical me:* "menu ek dabbe me, DB se aage" = cache (Redis), "DB me menu badla to cache update" = write pe cache update (writes kam, reads zyada).
 
+**Ek aur jawab (Arpan, round):** Menu Redis me TTL (3-4 min), chhotu dobara laaye; menu badle to DB se event, Redis update.
+
+*Technical me:* "TTL + chhotu dobara le" = cache-aside with TTL · "DB se event, Redis update" = write pe cache invalidation.
+
 
 ████████████████████████████████████████████████
 
@@ -148,6 +145,10 @@ Cache gira to replica; stale ho gaya to TTL; expire hone pe ek hi server lock le
 Ek soch ye bhi: list taiyaar karke Twitter jaisa app me push kar do (fan-out), app khola to list turant.
 
 *Technical me:* "lat / long se 15 km ka gola" = geo / radius search, "sabko wahi list, ek dabbe me" = area ke naam pe list cache (Redis) + TTL, "DB badla to dabbe me closed" = write pe cache update, "ek server lock leke laaye" = cache stampede pe lock, "app me push" = fan-out.
+
+**Ek aur jawab (Arpan, round):** 15 km ka gola geohash / hexagon se. Feed ke liye fan-out (Twitter jaisa) bhi soch sakte, par restaurant itne nahi, isliye Redis.
+
+*Technical me:* "fan-out vs Redis" = push model vs pull + cache.
 
 
 ████████████████████████████████████████████████
