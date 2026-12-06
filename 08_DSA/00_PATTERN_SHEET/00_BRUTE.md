@@ -103,3 +103,15 @@ Misaal (gaon ka judge = celebrity, kapde badle):
 ghanti baji -> code se PEHLE sawaal ke example pe 2 min copy pe chalao
             -> jawab match?  haan -> code  ·  nahi -> pattern chhodo, upar ke khaane se brute
 ```
+
+## ★ TEST (Arpan, 6-Dec raat, copy pe bola)
+
+```
+Sawaal: heights [150, 155, 160, 152, 157], K = 5.
+        Kitne do bachche jinki height ka farak theek K (barabar 5) ho?
+
+Arpan:  2 bande chahiye, unka count -> EK JODI
+        for i = 0 se (ek banda, 150 pe khada)
+           for j = i + 1 se (aage wale: 155, 160, 152, 157)
+              dono ka farak (minus) == 5 -> count++, nahi to aage
+```
