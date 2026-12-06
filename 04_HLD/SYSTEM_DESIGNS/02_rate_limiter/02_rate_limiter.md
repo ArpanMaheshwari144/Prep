@@ -28,7 +28,8 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                         |                       |   |  DynamoDB                      |
                         +-----------------------+   +--------------------------------+
 
-Hum rate limiter bana rahe; kaunsi company use kahan lagaye, wo uska faisla. AWS dabbe deta hai, jodna hamara kaam.
+Hum rate limiter bana rahe hain; kaunsi company ise kahan lagaye, wo uska faisla hai.
+AWS dabbe deta hai, unhe jodna hamara kaam.
 LB is box me nahi: hum rate limiter bana rahe, LB aage-peeche kahin bhi ho sakta.
 SMS company bhi nahi: wo alag cheez, sirf deep dive me.
 
@@ -94,9 +95,9 @@ NFR  S  50 lakh request / sec pe bhi limiter khud rukawat na bane
 ```
 Numbers nahi: rate limiter lagta hi tab jab traffic bahut (10-50 lakh request / sec); numbers se design nahi badalta.
         Ek Redis kam pade to tukde + copy (sharding + replica), wo AWS sambhalta.
-        Chhoti site (hazaar request) bina rate limiter ke bhi chal jaati: koi script maarta dikha to IP ban,
-        phir rate limiter laga do. 50 lakh / sec pe kisi ne 50,000 maar di to logs me 4-5 din baad pata
-        chalega, isliye wahan lagana hi lagana.
+        Chhoti site (hazaar request) bina rate limiter ke bhi chal jaati hai: koi script maarta
+        dikhe to IP ban karo, phir rate limiter laga do. Par 50 lakh / sec pe kisi ne 50,000 maar
+        di, to logs me 4-5 din baad pata chalega; isliye wahan lagana hi lagana hai.
 ```
 
 ```

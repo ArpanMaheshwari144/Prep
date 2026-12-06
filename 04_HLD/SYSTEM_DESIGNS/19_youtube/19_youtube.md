@@ -26,8 +26,8 @@ wahi yahan bhi. Upload ke tukde aur resume = [File upload](../07_file_upload_val
    |   Storage jaisa)           |     |  1080p -> 4K                  |     +-----------------------------+
    +----------------------------+     +-------------------------------+
 
-   24 ghante ki video ek saath nahi: tod do, bahut saare chhotu, har tukda jaldi;
-   pehle 144, 240, 360p (sabse chhoti, kam samay), phir 480p, 1080p, phir 4K.
+   24 ghante ki video ek saath nahi banao: use tod do, bahut saare chhotu, har tukda jaldi bane;
+   pehle 144, 240, 360p (sabse chhoti, kam samay lagta), phir 480p, 1080p, phir 4K.
    DB: view / like ki likhai = Cassandra jaisa · user + video jaankari = Postgres jaisa (SQL)
 
 saath me:
@@ -83,7 +83,7 @@ NFR  S  roz ~5 crore user · viral video pe ginti DB na giraye
 Pehle sawaal: poora YouTube (sign-up se logout) nahi, scope = upload, jaldi live, dekhna, view count, khabar, shorts · download scope me? (nahi) · search / recommendation chahiye? (maange to Elasticsearch; recommendation ki algorithm / ML design ka hissa nahi, kadam 8)
 
 ```
-Numbers global (Russia, China chhod ke), 1-10 crore user, roz ~5 crore.
+Numbers global (Russia, China chhod ke), 1-10 crore user, roz ~5 crore aate.
         · lakhon video roz, ek video 100-200 GB tak -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
@@ -98,9 +98,9 @@ Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah s
 ```
 YouTube Google ka hai, AWS ka S3 nahi chalata; apna storage box (S3 / Google Cloud Storage jaisa).
 Zyada hissa Netflix jaisa, bas video upload ka system alag.
-Net ke hisaab se quality ("kabhi na ruke" vaada nahi).
-Google ke apne CDN (Mumbai, Dubai, Europe), poori video nahi, chhote tukde (YouTube ki safed patti =
-itna aa chuka).
+Quality net ke hisaab se ("kabhi na ruke" wala vaada nahi).
+Google ke apne CDN hain (Mumbai, Dubai, Europe); unpe poori video nahi, chhote tukde jaate hain
+(YouTube ki safed patti = itna aa chuka).
 ```
 
 **API (round me):** POST upload · GET saari video (home page) · GET ek video · POST view · GET recommendation · POST

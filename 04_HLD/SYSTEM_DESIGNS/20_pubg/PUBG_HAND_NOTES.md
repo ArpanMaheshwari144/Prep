@@ -23,7 +23,8 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                                                       |  har kadam  | |  profile    | |  rakhna  |
                                                       +-------------+ +-------------+ +----------+
 
-   Yahan main cheez client hai: client ne guddi chalaya to guddi aage, gaadi chalayi, goli maari.
+   Yahan main cheez client hai: client ne guddi chalayi to guddi aage gayi,
+   gaadi chalayi, goli maari.
    CDN nahi liya (design me koi aapatti nahi). AWS ka CDN to har jagah chalta hi hoga.
 
 saath me:

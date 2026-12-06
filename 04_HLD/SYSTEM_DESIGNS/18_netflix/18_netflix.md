@@ -24,8 +24,8 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
    |  Open Connect, paas ke       |       |  (DB me video nahi)      |      +------------------------+
    |  server pe video)            |       +--------------------------+
    +------------------------------+
-   Video kahan rakhta wo Netflix ka andar ka system hai, hamara lena-dena nahi.
-   CDN paas ke server pe video taaki kam se kam time me dikhe.
+   Video kahan rakhta hai, wo Netflix ka andar ka system hai; usse hamara lena-dena nahi.
+   CDN paas ke server pe video rakhta hai, taaki kam se kam time me dikhe.
    Neo4j = graph DB (kaun kis jaisa dekhta).
 
 saath me:

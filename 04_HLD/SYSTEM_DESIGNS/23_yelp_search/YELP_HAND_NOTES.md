@@ -24,7 +24,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                                        +-- badlaav aate hi
 
    CDN: restaurant ki photos / menu paas ke shehar se (US bhi bahut bada)
-   Writes kam hain, trillion writes nahi; isliye NoSQL ki zaroorat nahi, AWS RDS Postgres
+   Writes kam hain, trillion writes nahi; isliye NoSQL ki zaroorat nahi, AWS RDS Postgres lenge
 
 saath me:
   · Elasticsearch = search ki copy (aas-paas + text + sort) --> pehle 10
@@ -145,7 +145,7 @@ Pehle dekho maalik ne khud time daala hai ya nahi; Yelp me dukaan wala apna page
 
 *Technical me:* source ki priority (owner-verified > crowdsourced), review history se time nikalna.
 
-**Ek aur jawab (Arpan, round):** Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte.
+**Ek aur jawab (Arpan, round):** Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte hain.
 
 **Yelp me do raaste (net se jaancha):** (1) maalik apna page claim karta hai, phone / email se verify hota hai, uske baad time aur menu khud badal sakta hai, jab chahe dobara. (2) jis page ko maalik ne claim nahi kiya, uspe users "Edit Business" se badlaav bhejte hain.
 

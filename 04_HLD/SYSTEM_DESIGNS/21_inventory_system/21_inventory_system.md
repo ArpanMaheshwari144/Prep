@@ -30,7 +30,7 @@ ginti apne aap me poora system hai, saare godown ke saath.
 
    30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
    Amazon me bhi USA ki listing India me nahi dikhti;
-   bahar wale chahiye to thoda alag system aur CDN
+   bahar wale bhi chahiye to thoda alag system aur CDN lagega
 
 saath me:
   · order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti 5 dabbon me baanti
@@ -94,7 +94,7 @@ Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 or
 **Faisla FR se:** Order ke waqt pakka na ho ki maal hai, to "abhi nahi" bolna
 behtar, galat "haan" bolne se. Par product page pe "sirf 3 bache" thoda purana chalega, asli jaanch Pay pe.
 
-**Arpan ne round me aise bola:** CAP ka sawaal nahi: ek hi hub, apne paas nahi to main warehouse se poochho,
+**Arpan ne round me aise bola:** CAP ka sawaal nahi hai: ek hi hub hai; apne paas nahi to main warehouse se poochho,
 wahan bhi nahi to out of stock.
 
 ```
@@ -120,7 +120,7 @@ saath" jaisa hi.
 `UPDATE stock SET qty = qty - 1 WHERE product = X AND godown = Y AND qty >= 1`. Ek row badli to order pakka, zero row
 badli to "out of stock".
 
-**Ek aur jawab (Arpan, round):** Ravi ne iPhone book kiya to dekhna aur ghatana ek atomic transaction me: ek ne dekha, atomic hua, khatam, zero, sabko (cart me bhi) out of stock dikha; aisa nahi ki ek iPhone do ko chala jaaye. Cart me daalne se ginti kam nahi hoti: 10 iPhone pade, kisi ne cart me daale, wo abhi bhi inventory me hi hain.
+**Ek aur jawab (Arpan, round):** Ravi ne iPhone book kiya, to dekhna aur ghatana ek hi atomic transaction me hoga: ek ne dekha, atomic hua, khatam, ginti zero, aur sabko (cart me bhi) out of stock dikha; aisa nahi ki ek iPhone do logon ko chala jaaye. Cart me daalne se ginti kam nahi hoti: 10 iPhone pade hain, kisi ne cart me daal diye, to bhi wo abhi inventory me hi hain.
 
 **Maan lo Ravi aur Arpan dono ne ek hi second me aakhri iPhone ka pay kar diya, Arpan jeeta, Ravi ka paisa kat chuka:**
 ya to doosri inventory (Haryana, Punjab) se iPhone de do, Ravi ko to iPhone chahiye; kahin nahi hai to "stock khatam",
@@ -291,7 +291,7 @@ copy saamne khol ke bata do. Chhotu aaram se ice cream kha raha, DB pe koi nahi 
 **Asli naam:** banner / copy = cache (Redis): "kitne bache" ka jod cache me, har kuch second taaza. Page pe thodi
 purani ginti chalti hai (NFR 2), asli jaanch Pay pe DB me (kadam 1).
 
-**Ek aur misaal (Arpan, round):** Koi garam cheez, jaise iPhone launch hua: log bas daam dekhne aate (1.5 lakh ka hai) aur chale jaate, ek dukaan pe bheed badh gayi. To bahar ek dabba rakh do, ya iPhone ko alag dabbe me nikaal do, jisse dukaan me bheed na badhe; wo dabba = Redis, beech me kahin rakh lenge (local cache bhi), taaki DB baar-baar ye sab na dekhe.
+**Ek aur misaal (Arpan, round):** Koi garam cheez aayi, jaise iPhone launch hua: log bas daam dekhne aate hain (1.5 lakh ka hai) aur chale jaate hain, aur ek dukaan pe bheed badh gayi. To bahar ek dabba rakh do, ya iPhone ko alag dabbe me nikaal do, jisse dukaan me bheed na badhe. Wo dabba = Redis; use beech me kahin rakh lenge (local cache bhi), taaki DB ko baar-baar ye sab na dekhna pade.
 
 **Ek aur kahani (Nattu kaka ki parchi, Bagha):** asli ginti dukaan ke andar. Nattu kaka bahar parchi le ke khade "stock
 me 3"; andar Jethalal ke phone pe teeno bik gaye. Jethalal Bagha ko bhejta: Nattu kaka parchi phaad ke andar aa jaayein.
@@ -329,7 +329,7 @@ nahi sakte. Seal pack hai to lenge, nahi to nahi.
 **Asli naam:** return pe doorstep quality check. Ginti sirf sellable stock me badhti hai, kharab maal alag khaane me
 (damaged stock), wo bikta nahi.
 
-**Ek aur jawab (Arpan, round):** Return me toota-foota phone aaya to reject, theek hai to 9 se 10.
+**Ek aur jawab (Arpan, round):** Return me toota-foota phone aaya to reject; theek hai to ginti 9 se 10.
 
 ```mermaid
 flowchart TB

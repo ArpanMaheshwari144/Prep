@@ -26,7 +26,7 @@ atomic ghatana = [Banking](../13_banking_system/13_banking_system.md), [Inventor
                                    +----------------------------+
 
    Auto-accept: restaurant ka POS (UrbanPiper jaisa) Zomato se juda; andar ka hissa design se bahar
-   Address hamesha bhara hota (use my location), design pe asar nahi
+   Address hamesha bhara hota hai (use my location), design pe iska asar nahi
 
 saath me:
   · Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restaurant list, TTL); menu / khula-band badle to DB se update
@@ -79,7 +79,7 @@ Pehle sawaal: restaurant khud accept kare ya stock dekh ke auto-accept? (hamara:
 
 **Numbers (Arpan):** Bangalore me ~5,000, average 8-10 hazaar DAU; India me 60-80 hazaar ya 1 lakh tak; Diwali pe peak
 ~50 hazaar ek saath. Bahut bada scale nahi, isliye NoSQL / Cassandra nahi: simple Postgres (AWS RDS, 2 replica).
-Har shehar ka alag, 10-20 lakh order bhi AWS RDS sambhal leta.
+Har shehar ka alag; 10-20 lakh order bhi AWS RDS sambhal leta hai.
 
 **API (Arpan):** "Koi khaas API nahi. WebSocket ki zaroorat nahi, kuch khula nahi rehta. Lat / long jaata hai, aas-paas ke restaurant aate hain."
 
@@ -103,7 +103,7 @@ update kar de.
 
 **Asli naam:** cache (Redis), write pe cache update (writes kam, reads zyada).
 
-**Ek aur jawab (Arpan, round):** Menu Redis me TTL (3-4 min), chhotu dobara laaye; menu badle to DB se event, Redis update.
+**Ek aur jawab (Arpan, round):** Menu Redis me TTL (3-4 min) ke saath rakho, phir chhotu dobara laaye; menu badle to DB se event aaye aur Redis update ho.
 **Asli naam:** "TTL + chhotu dobara le" = cache-aside with TTL · "DB se event, Redis update" = write pe cache invalidation.
 
 ```mermaid
@@ -141,7 +141,7 @@ Band hone wala ho to banner "jaldi order karo".
 **Asli naam:** geo / radius search, area list cache (Redis) + TTL, write pe cache update, cache stampede pe lock, fan-out
 (list app me push, ek aur raasta).
 
-**Ek aur jawab (Arpan, round):** 15 km ka gola geohash / hexagon se. Feed ke liye fan-out (Twitter jaisa) bhi soch sakte, par restaurant itne nahi, isliye Redis.
+**Ek aur jawab (Arpan, round):** 15 km ka gola geohash / hexagon se banega. Feed ke liye fan-out (Twitter jaisa) bhi soch sakte hain, par restaurant itne zyada nahi, isliye Redis.
 **Asli naam:** "fan-out vs Redis" = push model vs pull + cache.
 
 ```mermaid
