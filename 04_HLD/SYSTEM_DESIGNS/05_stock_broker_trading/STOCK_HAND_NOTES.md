@@ -41,6 +41,10 @@ Round me sabse pehle ye, phir FR / NFR isi se.
        |
        +----- bhaav push: WebSocket + Redis pub/sub (sab GET karein to server baith jaaye)
 
+User app pe aaya, onboard hua, KYC ho gayi. Design chhota rakha, itna bada app nahi.
+Matching engine IndMoney ke andar hi, IndMoney ke kai server (replica).
+India ka app hai, CDN se lena-dena nahi.
+
  1   Arpan Ravi ko jaanta nahi, kaun milaye  ->  beech me ek aadmi, dono ka bhaav theek to sauda (matching engine)
  1b  book dikhti kaisi                       ->  bechne me sabse sasta upar, kharidne me sabse mehenga (best ask / bid)
  2   net gaya, app ne dobara bheja           ->  chaabi ka taala, wahi chaabi dobara = nikal (idempotency key, UNIQUE)
@@ -69,7 +73,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -100,28 +104,14 @@ Numbers 50 lakh order roz, market ~6 ghante -> ~250 / sec aam · 9:15 pe jhatka 
         live bhaav: ~10 lakh app khule, har second naya bhaav -> poochhne ki jagah push
 ```
 
-&nbsp;
-
-
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Round me Arpan (3-Dec):** User app pe aaya, onboard hua, KYC ho gayi. 10 TCS chahiye to aisa thodi ki gaya aur kharid liye: mujhe achha bhaav chahiye, bechne wale ko bhi achha bhaav, to beech me matching engine. Ek nahi, bahut log ek saath khareed rahe, isliye engine RAM me, tez. RAM crash ho to replica hai, failover hai, sach DB me. Matching engine IndMoney ke andar hi, IndMoney ke kai server (replica). India ka app hai, CDN se lena-dena nahi. DB = sach, ACID wala chahiye jisme rollback ho: Postgres (AWS RDS). 10 share 3500 ke: 3500 hold kar lo, taaki wo kahin aur kharch na kare aur paisa do baar na kate. App me glitch ho ya dobara retry ho to idempotency key, order ek hi baar, doosra server reject kare. Lakhon order roz, sab bhaav dekh rahe: har koi GET maarega to DB / server baith jaayega, isliye bhaav feed me push (Twitter jaisa); ek stock poochha to GET. Jio ka IPO aaya, bheed: beech me Kafka rakh do, bheed wahan ruke, user ko dikhate raho, peeche worker kaam karein, paisa hold karte raho; sabko ek saath stock milna hi nahi. Design chhota rakha, itna bada app nahi.
-
-*Technical me:* beech ka aadmi = matching engine (kadam 1) · paisa hold = funds block (kadam 3) · idempotency key (kadam 2) · bhaav push = WebSocket push (kadam 8) · DB = source of truth (kadam 5c, 9c) · IPO bheed pe engine se pehle Kafka = queue se bheed rokna (ek aur raasta; kadam 9 me RAM + batch).
-
-**▸ Maan lo order abhi primary ki RAM me aaya, replica tak pahuncha nahi, aur machine mar gayi**
-
-**Arpan:** RAM sach nahi, sach DB hai. Order pehle DB me, wahan se RAM me rakhte; ulta nahi. Jio IPO pe dhadadhad order aayein to har baar DB pe nahi jaate, nikaal ke RAM me rakh do. RAM fail hui to koi dikkat nahi, sach DB me pehle se hai.
-
-*Technical me:* "pehle DB, phir RAM" = order pehle durable jagah (DB / order log) pe, phir in-memory book; crash pe wahin se dobara jamao (kadam 5 ki parchi wali baat).
-
 ```
 API     POST  /order           -> khareedo / becho
         GET   /stock/{id}      -> ek stock ka bhaav
         saare stock ka bhaav GET nahi, feed me push (kadam 8)
 ```
+
+&nbsp;
+
 
 ████████████████████████████████████████████████
 
@@ -183,6 +173,10 @@ Arpan ko ye paise kharch karne hi na de. Bank me EMI bharte hain na, bahut log b
 
 *Technical me:* ACID = SQL (Postgres / MySQL); book RAM me tezi ke liye, sach trade DB me.
 
+**▸ Ek aur jawab (Arpan, 3-Dec round)**
+
+**Arpan:** DB = sach, ACID wala chahiye jisme rollback ho: Postgres (AWS RDS).
+
 **▸ Maan lo Arpan ko 10 TCS chahiye, 35,000 hold; Ravi sirf 4 bech raha, 4 mile, 6 baaki.**
 
 **Arpan:** Main beech me baitha hoon. Arpan bola 10 TCS chahiye, Ravi sirf 4 bech raha. Yahan design choice hai, FR dekho: kya Arpan ko 10 abhi turant chahiye? Haan to 4 bhi mat do, sauda hi nahi, aur uska hold wapas kar do. Intezaar kar sakta hai to Ravi ke 4 abhi de do, baaki 6 ka hold rehne do; jab koi aur 6 bechne aayega, main use de dunga, Arpan ko kuch karna nahi.
@@ -242,6 +236,12 @@ Bech diya, mere paas zero, copy ko kaha apne zero kar le. Ab Mohan aaya, bola 10
 
 *Technical me:* "ek line, counter" = symbol ki ek queue, ek thread (sequencer), "baanta to race" = shard ek symbol ke andar nahi.
 
+**▸ Ek aur jawab (Arpan, 3-Dec round, Jio IPO ki bheed)**
+
+**Arpan:** Jio ka IPO aaya, bheed: beech me Kafka rakh do, bheed wahan ruke, user ko dikhate raho, peeche worker kaam karein, paisa hold karte raho; sabko ek saath stock milna hi nahi.
+
+*Technical me:* IPO bheed pe engine se pehle Kafka = queue se bheed rokna (ek aur raasta; kadam 9 me RAM + batch).
+
 
 ████████████████████████████████████████████████
 
@@ -287,6 +287,12 @@ Jo order trade ho gaya, use dobara RAM me laane ka matlab hi nahi.
 **Arpan:** Engine ke bhi kuch replica rakhenge, aisa nahi ki ek mara to poora stock band. Ek mara to traffic replica pe, aur jo replica bilkul barabar hai wo promote ho ke naya engine ban jaayega. Us milli-second me kuch gadbad hui to logs hain, unse replay kar sakte. System band nahi hoga.
 
 *Technical me:* hot standby engine, failover pe promote, beech ka gap order log se replay.
+
+**▸ Ek aur jawab (Arpan, 3-Dec round): Maan lo order abhi primary ki RAM me aaya, replica tak pahuncha nahi, aur machine mar gayi**
+
+**Arpan:** RAM sach nahi, sach DB hai. Order pehle DB me, wahan se RAM me rakhte; ulta nahi. Jio IPO pe dhadadhad order aayein to har baar DB pe nahi jaate, nikaal ke RAM me rakh do. RAM fail hui to koi dikkat nahi, sach DB me pehle se hai.
+
+*Technical me:* "pehle DB, phir RAM" = order pehle durable jagah (DB / order log) pe, phir in-memory book; crash pe wahin se dobara jamao (kadam 5 ki parchi wali baat).
 
 
 ████████████████████████████████████████████████
