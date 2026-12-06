@@ -62,7 +62,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -85,8 +85,16 @@ NFR  S  roz 5-7 crore khabar, achanak bheed aaye tab bhi chale
      D  khabar kabhi na khoye
 ```
 
+**Arpan (round, 2-Dec, user kaun):** User seedha Kafka me nahi jaata: Arpan ne Order dabaya, Amazon ka Order Service save karke Kafka me daalta (producer), Amazon ke hi worker (email, inventory) uthate (consumer).
+
 ```
 Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
+```
+
+```
+API     POST  /send     -> message line me daalo (producer)
+        GET   /poll     -> agle message lao (consumer, offset se aage)
+        GET   /peek     -> dekho, par uthao nahi
 ```
 
 **▸ Kafka khud kahan rehta, uska data kahan? (2-Dec)**
@@ -167,16 +175,6 @@ Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
 2. Gate ka admin (leader broker) apne register ke aakhir me jodta hai. Register ki do copy doosre brokers pe rehti hain.
 3. Andar har kamra (consumer group) apne bookmark (offset) se padhta hai. Padhne se kuch mitta nahi, isliye dono kamre alag raftaar se chal sakte hain.
 
-**▸ Arpan ne round me aise bola (2-Dec, dhaancha upar Ek nazar me)**
-
-**Arpan:** Kafka ek tube hai, beech ki line: Amazon pe order kiya to SMS, email, confirmation ke liye app pe baithe nahi rehte, wo peeche aata rehta, wahi Kafka. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match, lakhon log ek gate pe: Kafka bola line lagao; ek line bahut lambi to 10 gate kholo, bheed baant do (partition). Bahar koi kisi bhi gate se aaye, kram nahi; par line me lagte hi kram tay. Jaise classroom: bachche kisi bhi darwaze se aayein, prayer me roll number se lagte; Kafka partition ke andar kram rakhta, bahar se lena-dena nahi. Arpan ka pay ek gate pe aur cancel doosre pe gaya, pehle cancel phir pay to dikkat: key laga do, Arpan ki saari khabar ek hi partition me, Priya ki doosre me. Koi line rok ke khada, baar-baar fail: bouncer use nikaale, DLQ me daal ke investigate. 42 andar gaye to bookmark 43 pe (offset), har room ka apna. Ek kamre me kai checker (consumer group), ek ticket ek hi baar punch; do baar aaya to ticket ki pakki id se pakda (idempotency), Kafka kam se kam ek baar to pahunchata (at-least-once). User seedha Kafka me nahi jaata: Arpan ne Order dabaya, Amazon ka Order Service save karke Kafka me daalta (producer), Amazon ke hi worker (email, inventory) uthate (consumer).
-
-```
-API     POST  /send     -> message line me daalo (producer)
-        GET   /poll     -> agle message lao (consumer, offset se aage)
-        GET   /peek     -> dekho, par uthao nahi
-```
-
 &nbsp;
 
 
@@ -216,6 +214,8 @@ Kafka mere liye ek aisa banda hai jo bheed ko kaabu karta hai. Stadium ke bahar 
 
 *Technical me:* producer -> topic -> consumer (tube), in-process async thread = crash pe kaam gaya (durable nahi), RabbitMQ = padha to hata (ticket phaad), Kafka = log disk pe + offset, turant jawab chahiye = sync REST, managed Kafka (MSK) me broker / replica AWS ka kaam.
 
+**Ek aur misaal (Arpan, 2-Dec round):** Kafka ek tube hai, beech ki line: Amazon pe order kiya to SMS, email, confirmation ke liye app pe baithe nahi rehte, wo peeche aata rehta, wahi Kafka. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match, lakhon log ek gate pe: Kafka bola line lagao.
+
 
 ████████████████████████████████████████████████
 
@@ -232,6 +232,8 @@ Maan le stadium me line hai, ek aadmi ruk gaya, wahin se peeche sab disturb ho g
 **Arpan:** Khabar 7 din disk pe padi rehti, bug theek karo, Fraud ka bookmark 2 din peeche, dobara padh lega; baaki ka apna bookmark, nayi service shuru se padh legi.
 
 *Technical me:* retention ke andar offset reset (replay).
+
+**Ek aur misaal (Arpan, 2-Dec round):** 42 andar gaye to bookmark 43 pe (offset), har room ka apna.
 
 
 ████████████████████████████████████████████████
@@ -252,6 +254,8 @@ Bheed bahut hai, wo akela admin nahi sambhal pa raha, to inke liye aur gate khad
 **▸ Arpan ki ek aur misaal (exam hall)**
 
 **Arpan:** Class me bachche kaise bhi baithe hon, par exam hall me aaye to fix seat: tera roll number yahan, tera wahan. Cinema ke bahar bheed kaise bhi, andar ek ke baad ek. Kafka ka matlab hi line lagana; partition ke andar kram wo follow karega hi.
+
+**Ek aur misaal (Arpan, 2-Dec round):** ek line bahut lambi to 10 gate kholo, bheed baant do (partition). Bahar koi kisi bhi gate se aaye, kram nahi; par line me lagte hi kram tay. Jaise classroom: bachche kisi bhi darwaze se aayein, prayer me roll number se lagte; Kafka partition ke andar kram rakhta, bahar se lena-dena nahi. Arpan ka pay ek gate pe aur cancel doosre pe gaya, pehle cancel phir pay to dikkat: key laga do, Arpan ki saari khabar ek hi partition me, Priya ki doosre me.
 
 **▸ Maan lo baad me gate 10 se 20 karne pade.**
 
@@ -364,6 +368,8 @@ Use line se hata, usko ghusne hi mat de. Tu bahar, tu aayega hi nahi. Matlab mer
 **Arpan:** Ek-do baar dobara dekh liya, teesri baar bhi wahi to bouncer ko de do "dobara line me na dikhe". Bhandare jaisa: mohalle ke ladke baar-baar prasad lene aate, do-teen baar notice karunga, phir apne bande ko bulaunga.
 
 *Technical me:* backoff ke saath retry, phir DLQ.
+
+**Ek aur jawab (Arpan, 2-Dec round):** Koi line rok ke khada, baar-baar fail: bouncer use nikaale, DLQ me daal ke investigate.
 
 **▸ Maan lo Arpan ki "pay" khabar DLQ me gayi, peeche ki "cancel" chal gayi, kram toota.**
 
