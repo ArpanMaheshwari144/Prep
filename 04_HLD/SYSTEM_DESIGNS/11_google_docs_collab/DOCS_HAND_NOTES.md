@@ -62,6 +62,30 @@ Numbers ~10 crore user, roz ~3-4 crore · har akshar ek badlaav
         -> likhna bahut zyada: har akshar pe DB nahi chal sakta
 ```
 
+## Round: Arpan ke shabd (dhaancha upar Ek nazar me)
+
+**Round me Arpan (6-Dec):** FR ek hi: user aaye, kuch likhe, wo save ho aur doosre ko dikhe; main aur Ravi ek doc pe likh rahe, dono ka save ho, dono ke badlaav dikhein. NFR SCALD: S = 10 hazaar, 1 lakh log dhadadhad likhein to bhi chale · C = mera aur Ravi ka likha dikhe; same op do baar aaye to op dekh ke ek baar, par main sach me do baar likhun to dono baar · A pehle, C baad: system chal hi nahi raha to consistency ka kya fayda; US ka server gira to bhi Arpan India me likhta rahe · L = turant. Numbers: ~10 crore user, ~2.5 crore roz, ek second me bahut saari likhai -> aandu-paandu DB nahi, likhai jhelne wala Cassandra; user ki jaankari Postgres (RDS). Dhaancha: LB, server + copy, user ka local cache, server ka cache, Redis + copy, pub/sub, WebSocket (chat wala: likha to turant push, refresh nahi). Ek line pe dono likhein to kisi ka likha hatana nahi, warna Google Docs ka matlab khatam: "insert at position 3", ABC + X = XABC, C mita to XAB (OT). Har op DB me nahi: pehle Redis me parchi pe, phir batch me DB, taaki DB ko bhi saans mile; Redis gira to uski copy. Ravi ka edit haq chheena: DB me sach, phir reception wali didi (pub/sub) sab floor pe bata de.
+
+**▸ Round cross-Q (6-Dec): Arpan server 1 pe, Ravi server 7 pe, OT kaun kare?**
+
+**Arpan:** Na server 1 ki suni jaayegi na server 7 ki: dono ke op ek CENTRE me jaayenge, wahi OT karke dono ko wapas push karega. Lakhon doc ke liye ek centre nahi: Arpan-Ravi-Priya ka alag maalik, company ke 100 logon ka alag maalik, jaise Uber H3 me ek shehar ke andar bhi kai hexagon. Maalik kahin bhi baithe (India / US): edge server se op centre me, OT, wapas edge se dono ko; "Google andar kaise karta, pata nahi, hum apna Docs bana rahe, Google copy nahi kar rahe."
+
+*Technical me:* centre = owner server (ek doc, ek maalik), alag-alag maalik = doc ke hisaab se baantna (docId se, kadam 4b).
+
+**▸ Round cross-Q (6-Dec): "Saved" dikha, op Redis / DB tak nahi pahuncha, server gira.**
+
+**Arpan:** WhatsApp jaisa: bheja aur server gira to message khota nahi. Arpan ke phone pe hi chupchaap ek parchi, jo likha usme rahe; server gire ya kuch bhi, parchi se dobara. 100% guarantee koi nahi deta: "Arpan" likhte waqt "n" parchi tak nahi pahuncha aur server gira to "Arpa" reh sakta; 100% chahiye to 10 parchi, system bahut bada. NFR me: consistency poori koshish, 100% nahi.
+
+*Technical me:* phone ki parchi = client ke pending ops, server se haan tak rakho, gira to op id ke saath dobara (kadam 1b, 5d).
+
+**▸ Round cross-Q (6-Dec): 2 saal purana doc, 50 lakh op, Ravi ne aaj khola.**
+
+**Arpan:** Banking wala: parat-dar-parat DB me save, 15 din, 1 mahina, jahan kaam kam wahan 2 mahine ek; doc khule to shuru se saare op nahi, saved parat se turant.
+
+**Ek aur misaal (Arpan, 6-Dec round):** library ka banda roz kitaab le jaata; afsar poochhe "2 saal me kitni li" to main baith ke nahi jodta, har 6 mahine ka jod likhta gaya (60 + 50 + 100), turant bol dunga 210.
+
+*Technical me:* parat = snapshot, sabse nayi photo + uske baad ke thode op (kadam 2b).
+
 &nbsp;
 
 
