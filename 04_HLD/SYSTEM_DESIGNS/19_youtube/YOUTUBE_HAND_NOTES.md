@@ -23,6 +23,8 @@ Round me sabse pehle ye, phir FR / NFR isi se.
    |   Storage jaisa)           |     |  1080p -> 4K                  |     +-----------------------------+
    +----------------------------+     +-------------------------------+
 
+   24 ghante ki video ek saath nahi: tod do, bahut saare chhotu, har tukda jaldi;
+   pehle 144, 240, 360p (sabse chhoti, kam samay), phir 480p, 1080p, phir 4K.
    DB: view / like ki likhai = Cassandra jaisa · user + video jaankari = Postgres jaisa (SQL)
 
 saath me:
@@ -52,7 +54,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -97,18 +99,6 @@ Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah s
 **Arpan (FR / NFR pe):** nakli view FR nahi, NFR hai. "Bina buffering" jhootha vaada, Netflix jaisa: net ke hisaab se buffering hogi. Net alag-alag (gaon me 5-10 MB, shahar me WiFi 1 GB/s), isliye 144p se 4K; kharab net pe thodi rukegi ya blur, "kabhi na ruke" vaada nahi kar sakte, net dekh ke quality.
 
 **Arpan (round me: storage, CDN):** YouTube Google ka hai, wo AWS ka S3 nahi chalata; apna storage box (S3 / Google Cloud Storage jaisa). YouTube ka zyada hissa Netflix jaisa, bas isme video upload ka system alag. Garam cheez garam jagah, thandi thandi; Google ke apne CDN (Mumbai, Dubai, Europe ...), Delhi se dekh raha to har baar US nahi jaata. CDN pe poori 10 ghante ki video nahi, chhote tukde: pehle 4 minute, phir 5, phir aage; YouTube ki safed patti = itna aa chuka, net band karo tab bhi utna chalega.
-
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Isi pe ek aur raasta (round me: dhaancha):**
-```
-Dhaancha do tarah ke user, ek jo upload bhi karta aur dekhta bhi, ek jo sirf dekhta (jaise main).
-         Video upload hoke storage box me.
-         24 ghante ki video ek saath nahi: tod do, bahut saare chhotu, har tukda jaldi; pehle 144, 240, 360p
-         (sabse chhoti, kam samay), phir 480p, 1080p, phir 4K.
-```
 
 ```
 API     POST /videos              -> upload (upload ki parchi = presigned URL)

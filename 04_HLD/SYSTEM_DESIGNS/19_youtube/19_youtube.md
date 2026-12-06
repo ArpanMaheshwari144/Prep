@@ -26,6 +26,8 @@ wahi yahan bhi. Upload ke tukde aur resume = [File upload](../07_file_upload_val
    |   Storage jaisa)           |     |  1080p -> 4K                  |     +-----------------------------+
    +----------------------------+     +-------------------------------+
 
+   24 ghante ki video ek saath nahi: tod do, bahut saare chhotu, har tukda jaldi;
+   pehle 144, 240, 360p (sabse chhoti, kam samay), phir 480p, 1080p, phir 4K.
    DB: view / like ki likhai = Cassandra jaisa · user + video jaankari = Postgres jaisa (SQL)
 
 saath me:
@@ -53,9 +55,7 @@ saath me:
  8e  1-2 reel achhi nahi lagi                    ->  ek-do skip pe nahi hatao, 7 din koi nahi dekhe tab
 ```
 
-**Arpan (FR / NFR pe):** nakli view FR nahi, NFR hai. "Bina buffering" jhootha vaada, Netflix jaisa: net ke hisaab se buffering hogi.
-
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -83,7 +83,8 @@ NFR  S  roz ~5 crore user · viral video pe ginti DB na giraye
 Pehle sawaal: poora YouTube (sign-up se logout) nahi, scope = upload, jaldi live, dekhna, view count, khabar, shorts · download scope me? (nahi) · search / recommendation chahiye? (maange to Elasticsearch; recommendation ki algorithm / ML design ka hissa nahi, kadam 8)
 
 ```
-Numbers lakhon video roz, ek video 100-200 GB tak -> app server se nahi guzar sakti
+Numbers global (Russia, China chhod ke), 1-10 crore user, roz ~5 crore.
+        · lakhon video roz, ek video 100-200 GB tak -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
 ```
@@ -91,20 +92,15 @@ Numbers lakhon video roz, ek video 100-200 GB tak -> app server se nahi guzar sa
 Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah sasti par laane me der
 (isliye trend pe wapas garam) · pehle chhoti quality (4K wale ko thoda intezaar) · reels pehle se zyada laaye to data / battery, kam laaye to spinner.
 
-**Isi pe ek aur raasta (round me: scope, numbers, dhaancha):**
+**Arpan (FR / NFR pe):** nakli view FR nahi, NFR hai. "Bina buffering" jhootha vaada, Netflix jaisa: net ke hisaab se buffering hogi.
+
+**Isi pe ek aur raasta (round me: storage, CDN):**
 ```
 YouTube Google ka hai, AWS ka S3 nahi chalata; apna storage box (S3 / Google Cloud Storage jaisa).
 Zyada hissa Netflix jaisa, bas video upload ka system alag.
-
-Scope    download scope se bahar.
-
-Numbers  global (Russia, China chhod ke), 1-10 crore user, roz ~5 crore.
-
-Dhaancha do tarah ke user (upload + dekhne wale, sirf dekhne wale); 24 ghante ki video tod ke bahut saare chhotu,
-         pehle 144 / 240 / 360p, phir 1080p, 4K; likhai bahut (view, like) to Cassandra jaisa, user aur video ki
-         jaankari Postgres jaisa, video storage box me; net ke hisaab se quality ("kabhi na ruke" vaada nahi);
-         Google ke apne CDN (Mumbai, Dubai, Europe), poori video nahi, chhote tukde (YouTube ki safed patti =
-         itna aa chuka).
+Net ke hisaab se quality ("kabhi na ruke" vaada nahi).
+Google ke apne CDN (Mumbai, Dubai, Europe), poori video nahi, chhote tukde (YouTube ki safed patti =
+itna aa chuka).
 ```
 
 **API (round me):** POST upload · GET saari video (home page) · GET ek video · POST view · GET recommendation · POST
