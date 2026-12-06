@@ -82,7 +82,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -113,6 +113,12 @@ Numbers ~50 crore user · roz 5-6 crore aate (DAU) · ek aadmi ~500 ko follow
         -> padhna : likhna ~50 : 1, isliye feed pehle se taiyaar rakho
 ```
 
+```
+API     POST  tweet        -> tweet / photo / video
+        GET   feed         -> home feed
+        GET   user/{id}    -> kisi ke tweet (Virat ke)
+```
+
 **▸ Arpan ne aise bola**
 
 Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua, Elon ne SpaceX me ye kiya, SpaceX aur Tesla ka merger.
@@ -121,15 +127,6 @@ Instagram bhi yahi karta: main kisi ko follow nahi karta tha phir bhi bahut kuch
 
 *Technical me:* "khaali page nahi, trending dikhao" = cold start / recommendation (follow ke alawa), "jo search kiya wahi aane laga" = interest se ranking, "scroll me dohrav nahi" = cursor (kadam 18).
 
-**▸ Arpan ne round me aise bola (2-Dec, dhaancha upar Ek nazar me)**
-
-**Arpan:** Ek DB nahi, Twitter me data bahut: tweet Cassandra, kaun kisko follow kare Neo4j, user ka account Postgres, JSON jaisa kuch ho to Mongo / Dynamo; sabki replica, Cassandra apni ring se khud. Mere 100 follower hain to sabki feed me daal do, chutkiyon ka kaam; papa bolein 10 ghar khabar pahunchao to pahuncha dunga, 1000 bolein to ek group bana dunga, sab wahin se padhein. Virat ke 10 crore: fan-out mat karo, ek jagah likh do, jo khole wahin se padhe; ek Redis nahi jhelega to kai copy, India me fan zyada to paas ke edge pe; edge chhote hote, wahan sirf garam cheez (world cup wala tweet), saal purana koi maange to le aao. Arpan ka tweet 8,000 feed me: Kafka, "post ho gaya", peeche worker; pehle save phir push, status rakh lo. Video S3, presigned URL, 144 se 1080p.
-
-```
-API     POST  tweet        -> tweet / photo / video
-        GET   feed         -> home feed
-        GET   user/{id}    -> kisi ke tweet (Virat ke)
-```
 
 &nbsp;
 
@@ -178,6 +175,10 @@ Baar-baar DB jaana padta. Mere 10 dost hain, wo 10 dost 3 logon ko follow kar ra
 27 crore ko nahi de pa raha. Aur agli baar 28 crore, 29 crore honge, dabbe badhte rahenge, dikkat nahi rukegi. 100-200, 2,000-3,000 ke liye theek hai. 27 crore bahut bada number hai, daalte-daalte system thak jaayega. Kohli ne century banayi aur likh di, to lo bhai, maine ek chhoti parchi pe likh di, yahan laga di. Na DB, na kuch. 27 crore yahin se padh lenge.
 
 *Technical me:* "27 crore dabbe" = fanout on write, "100-200 ke liye theek, 27 crore ke liye nahi" = followers ki had se do raaste, "ek chhoti parchi, sab yahin se padhein" = celeb ka tweet uski apni list me, feed khulne pe wahan se (fanout on read). Dono saath = hybrid fanout.
+
+**▸ Ek aur misaal (Arpan, 2-Dec round)**
+
+**Arpan:** Mere 100 follower hain to sabki feed me daal do, chutkiyon ka kaam; papa bolein 10 ghar khabar pahunchao to pahuncha dunga, 1000 bolein to ek group bana dunga, sab wahin se padhein. Virat ke 10 crore: fan-out mat karo, ek jagah likh do, jo khole wahin se padhe.
 
 
 ████████████████████████████████████████████████
@@ -230,6 +231,10 @@ Us waqt wo cheez famous ho gayi to log aayenge. Use alag-alag machine pe baant d
 
 *Technical me:* parchi = Redis me us famous cheez ki key · "famous ho gayi, log aayenge" = hot key, "10-15 copy alag machine pe" = key ki replicas, "baant do" = read unme bantna.
 
+**▸ Ek aur jawab (Arpan, 2-Dec round)**
+
+**Arpan:** Virat ke 10 crore: ek Redis nahi jhelega to kai copy, India me fan zyada to paas ke edge pe; edge chhote hote, wahan sirf garam cheez (world cup wala tweet), saal purana koi maange to le aao.
+
 **▸ Maan lo Kohli ne "Inida" likh ke 10 second me "India" kar diya, kuch copies purana dikha rahi.**
 
 **Arpan:** thodi der galat dikhega na. Peeche ek job chala do, ek ladka laga do, wo jaldi-jaldi sabko theek information pass kar dega. Kuch second lagenge. System rok nahi sakte, ye nahi keh sakte ki nahi dekhne denge.
@@ -264,6 +269,10 @@ Likhai bahut zyada hai to alag machine, technical naam Cassandra, mera bade bhai
 Aur Arpan ke saare tweet ek jagah: naam se todo, par naam do logon ke same ho sakte (doosra Arpan), to id me baant do. Meri id har baar same, to mera saara data ek jagah.
 
 *Technical me:* "likhai bahut, bada bhai" = Cassandra (write-heavy; andar ring = consistent hashing), "replica bhi wo kar leta" = Cassandra ki apni copy, "naam se nahi, id se baant do" = partition key = user id, "mera saara data ek jagah" = ek partition (author id se hissa, andar tweet id se tweet: key = author id + tweet id), "follow ka track" = graph DB Neo4j.
+
+**▸ Ek aur jawab (Arpan, 2-Dec round)**
+
+**Arpan:** Ek DB nahi, Twitter me data bahut: tweet Cassandra, kaun kisko follow kare Neo4j, user ka account Postgres, JSON jaisa kuch ho to Mongo / Dynamo; sabki replica, Cassandra apni ring se khud.
 
 **▸ Maan lo har baar "Arpan ke naye 500" poori table me dhoondhna pad raha**
 
@@ -334,6 +343,10 @@ Jo video aa rahi hai use kahin aur bhej de, apne server pe na la. Bhai tu yahan 
 1 GB kyun kheench rahe, thoda-thoda kheench lo, kuch-kuch second ka. Chhote size bhi rakho. Phone bole "mera net bekaar, 240p de", net achha to 4K. Ferrari highway ke liye, Alto gaon ke liye: 4K achhe net pe, 240p-360p kharab net pe.
 
 *Technical me:* "kai size" = transcoding, "thoda-thoda kuch second ka" = segments (chhote tukde), "phone net dekh ke maange" = ABR (adaptive bitrate).
+
+**▸ Ek aur jawab (Arpan, 2-Dec round)**
+
+**Arpan:** Video S3, presigned URL, 144 se 1080p.
 
 
 ████████████████████████████████████████████████

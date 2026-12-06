@@ -84,15 +84,7 @@ saath me:
 Arpan: Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua, Elon ne SpaceX me ye kiya, SpaceX aur Tesla ka merger. Instagram bhi yahi karta: main kisi ko follow nahi karta tha phir bhi bahut kuch aata; GTA 6 baar-baar search kiya to GTA 6 aane laga.
 Technical me: "khaali page nahi, trending dikhao" = cold start / recommendation (follow ke alawa), "jo search kiya wahi aane laga" = interest se ranking, "scroll me dohrav nahi" = cursor (kadam 18).
 
-Arpan (round, 2-Dec): Ek DB nahi, Twitter me data bahut: tweet Cassandra, kaun kisko follow kare Neo4j, user ka account Postgres, JSON jaisa kuch ho to Mongo / Dynamo; sabki replica, Cassandra apni ring se khud. Mere 100 follower hain to sabki feed me daal do, chutkiyon ka kaam; papa bolein 10 ghar khabar pahunchao to pahuncha dunga, 1000 bolein to ek group bana dunga, sab wahin se padhein. Virat ke 10 crore: fan-out mat karo, ek jagah likh do, jo khole wahin se padhe; ek Redis nahi jhelega to kai copy, India me fan zyada to paas ke edge pe; edge chhote hote, wahan sirf garam cheez (world cup wala tweet), saal purana koi maange to le aao. Arpan ka tweet 8,000 feed me: Kafka, "post ho gaya", peeche worker; pehle save phir push, status rakh lo. Video S3, presigned URL, 144 se 1080p.
-
-```
-API     POST  tweet        -> tweet / photo / video
-        GET   feed         -> home feed
-        GET   user/{id}    -> kisi ke tweet (Virat ke)
-```
-
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -121,6 +113,12 @@ Pehle sawaal: delete / trending / search bhi chahiye? (maange to: delete kadam 1
 ```
 Numbers ~50 crore user · roz 5-6 crore aate (DAU) · ek aadmi ~500 ko follow
         -> padhna : likhna ~50 : 1, isliye feed pehle se taiyaar rakho
+```
+
+```
+API     POST  tweet        -> tweet / photo / video
+        GET   feed         -> home feed
+        GET   user/{id}    -> kisi ke tweet (Virat ke)
 ```
 
 ---
@@ -179,6 +177,8 @@ di. Na DB, na kuch, 27 crore yahin se padh lenge.
 **Asli naam:** 27 crore dabbe = fanout on write (celeb pe nahi chalta), 100-200 ke liye theek, 27 crore ke liye nahi =
 followers ki had se do raaste, ek chhoti parchi, sab yahin se padhein = celeb ka tweet uski apni list me, feed khulne
 pe wahan se (fanout on read). Dono saath = hybrid fanout.
+
+**Ek aur misaal (Arpan, 2-Dec round):** Mere 100 follower hain to sabki feed me daal do, chutkiyon ka kaam; papa bolein 10 ghar khabar pahunchao to pahuncha dunga, 1000 bolein to ek group bana dunga, sab wahin se padhein. Virat ke 10 crore: fan-out mat karo, ek jagah likh do, jo khole wahin se padhe.
 
 ```mermaid
 flowchart TB
@@ -289,6 +289,8 @@ bhi ye copy le, sabko padhwa. Bheed badh rahi to baant do, copiyan bana do, clon
 **Asli naam:** famous ho gayi, log aayenge = hot key, 10-15 copy alag machine pe = key ki replicas, baant do = read
 unme bant-ta.
 
+**Ek aur jawab (Arpan, 2-Dec round):** Virat ke 10 crore: ek Redis nahi jhelega to kai copy, India me fan zyada to paas ke edge pe; edge chhote hote, wahan sirf garam cheez (world cup wala tweet), saal purana koi maange to le aao.
+
 **Maan lo Kohli ne "Inida" likh ke 10 second me "India" kar diya, aur kuch copies purana dikha rahi:** thodi der galat
 dikhega na. Peeche ek job chala do, ek ladka laga do, wo jaldi-jaldi sabko theek information pass kar dega, kuch second
 lagenge. System rok nahi sakte, ye nahi keh sakte ki nahi dekhne denge.
@@ -359,6 +361,8 @@ id se baanto. Meri id har baar same, to mera saara data ek jagah.
 **Asli naam:** likhai bahut, bada bhai = Cassandra (write-heavy, na join na transaction chahiye, khud kai machine me baant-ta, andar ring = consistent hashing: nayi machine jude to sirf paas ka hissa hile), replica bhi wo kar leta = Cassandra ki apni copy,
 naam se nahi, id se baant do = partition key = user id, mera saara data ek jagah = ek partition (author id se hissa, andar tweet id se tweet, time ke kram me),
 follow ka track = graph DB Neo4j.
+
+**Ek aur jawab (Arpan, 2-Dec round):** Ek DB nahi, Twitter me data bahut: tweet Cassandra, kaun kisko follow kare Neo4j, user ka account Postgres, JSON jaisa kuch ho to Mongo / Dynamo; sabki replica, Cassandra apni ring se khud.
 
 **Aur neeche (Cassandra hi kyun, aur key kya):** writes bhi zyada, reads bhi zyada, TB data; shard user ID se. **Maan lo har baar "Arpan
 ke naye 500" poori table me:** roz follower wahi maangta (per day pattern), to author ke naye tweet thodi der apne paas rakh lo.
@@ -482,6 +486,8 @@ Phone bole "mera net bekaar, 240p de", net achha to 4K. Ferrari highway ke liye,
 
 **Asli naam:** kai size = transcoding, thoda-thoda kuch second ka = segments (chhote tukde), phone net dekh ke maange =
 ABR (adaptive bitrate).
+
+**Ek aur jawab (Arpan, 2-Dec round):** Video S3, presigned URL, 144 se 1080p.
 
 ```mermaid
 flowchart TB
