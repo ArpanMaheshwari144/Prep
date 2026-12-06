@@ -120,6 +120,8 @@ nahi, machine jodo to data apne aap bat jaata. Copy sirf padhai badhati, likhai 
 **Maan lo trip plan doc 2 saal purana, op log me 50 lakh op; Ravi ne aaj khola to kya server saare op shuru se lagayega:** Ye Banking ke master register wali baat hai: May wale ko 1 May ka balance chahiye to shuru se nahi jodte, master register se uthate hain. Waise hi har kuch hazaar op pe poore doc ki ek photo save kar lo. Ravi doc khole to sabse nayi photo uthao aur sirf uske baad ke thode op lagao. Doc turant khulega.
 **Asli naam:** poore doc ki photo = snapshot, photo + baad ke op = snapshot + op log replay.
 
+**Round me (Arpan, 6-Dec):** parat-dar-parat DB me save hota rahe (15 din, 1 mahina; kaam kam to 2 mahine ki ek parat), doc khule to saved parat se turant. **Ek aur misaal:** library ka banda roz kitaab le jaata; afsar poochhe 2 saal me kitni, to har 6 mahine ka jod likha tha (60 + 50 + 100), turant 210.
+
 ```mermaid
 flowchart TB
     U["Lakhon log dhadadhad save"]:::card
@@ -260,6 +262,8 @@ Mumbai se; dono ka mere paas aaya, merge karke dono ko ek jaisa dikha diya. Upar
 (cursor) bhi dikhti.
 **Asli naam:** owner server pe OT (position khiskana), live cursor (presence).
 
+**Round me (Arpan, 6-Dec: Arpan server 1, Ravi server 7, OT kaun?):** na server 1 ki suni jaayegi na server 7 ki, dono ke op ek CENTRE me, wahi OT karke dono ko push. Lakhon doc ke liye bahut saare centre, har group ka apna (jaise Uber H3 me ek shehar me kai hexagon). India-US pe: edge server se op centre me, OT, wapas edge se; "hum apna Docs bana rahe, Google copy nahi kar rahe." **Asli naam:** centre = owner server; maalik jagah se nahi DOC se chuno (docId), to do centre ke milaan ki zaroorat nahi.
+
 **Maan lo 1000 log ek doc pe:** OT sirf editors ka, 900 viewer ho to bhi dikkat nahi. **Asli naam:** editors pe transform,
 viewers ko fan-out.
 
@@ -307,6 +311,8 @@ paisa bhi do. Interviewer dekhna chahta hai main sochta kaise hoon, har copy gir
 
 **Aur neeche ("Saved" se pehle Redis gira):** Saved se pehle Redis gira to bhi kho nahi jaata, bhejne wale ke paas op id hai, Redis aaye to wahi dobara bhej dega; dobara aaya to 1b wala niyam.
 **Asli naam:** bina ack ke op dobara bhejo, op id se idempotency.
+
+**Ek aur raasta (Arpan, 6-Dec round):** WhatsApp jaisa: Arpan ke phone pe hi chupchaap ek parchi, server gire to parchi se dobara. 100% guarantee koi nahi deta ("Arpan" ka "n" na pahuncha to "Arpa"); 100% chahiye to 10 parchi, system bahut bada; NFR me consistency poori koshish, 100% nahi. **Asli naam:** client ke pending ops, ack tak rakho, op id ke saath dobara.
 **Isi pe ek aur raasta (thodi der local me):** Ya Redis gira to thodi der server ke local cache me rakh lo, phir Redis me daal do.
 **Asli naam:** temporary local buffer.
 
@@ -347,6 +353,8 @@ Bahut se answer ho sakte, ek sahi answer nahi: Redis pub/sub bolo ya building ke
 
 **Asli naam:** centralized authority = permission ka asli sach (SQL: kaun, kis doc pe, kya kar sakta), memory me note =
 server pe permission cache + har op pe check (har akshar pe SQL nahi), iska operation accept nahi = op reject, tez bhaagne wala bachcha / building ke bahar chilla de = pub/sub invalidation (Redis pub/sub).
+
+**Ek aur misaal (Arpan, 6-Dec round):** CEO ne bola Ravi nikla; ladka har floor nahi ghoomega, reception wali didi ko bolega, didi ko pata Ravi kahan baitha, wo jaake bata dengi.
 
 **Maan lo Ravi hatne ke waqt offline tha:** laptop pe likhta raha, aadhe ghante baad net aaya aur saare edits ek saath aaye. Net aate hi
 Ravi ko popup "tumhe owner ne hata diya". Server pe edit seedha nahi lagta, har edit pe dekho bhejne wale ke paas abhi edit ka haq hai ya nahi;

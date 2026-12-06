@@ -6,7 +6,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 ```
 SAFAR (March: khaali folder)  ->  aaj (5-Dec)
   Java + Spring poora · LLD 11 · 6 project
-  HLD: 24 design (main file + hand notes) · 23 POORA (FR se ant tak + API) · FR / NFR naye saanche (SCALD) me 23 · 19 foundation · 7 hands-on
+  HLD: 24 design (main file + hand notes) · 23 POORA (FR se ant tak + API) · 24/24 ka round ho gaya (11 docs 6-Dec, API baaki) · FR / NFR naye saanche (SCALD) me 23 · 19 foundation · 7 hands-on
   DSA: 18 pattern · 196 problem + 182 REDO = 378 .cpp · pattern sheet (20 file, 192 sawaal)
   STAR 12 kahani · PR review framework · DB internals
 ```
@@ -49,7 +49,7 @@ SAFAR (March: khaali folder)  ->  aaj (5-Dec)
   - [08 news-aggregator](04_HLD/SYSTEM_DESIGNS/08_news_aggregator/08_news_aggregator.md) — **POORA** (FR se ant tak + API)
   - [09 bookmyshow](04_HLD/SYSTEM_DESIGNS/09_bookmyshow/09_bookmyshow.md) — **POORA** (FR se ant tak + API)
   - [10 distributed-cache](04_HLD/SYSTEM_DESIGNS/10_distributed_cache/10_distributed_cache.md) — **POORA** (FR se ant tak + API)
-  - [11 google-docs-collab](04_HLD/SYSTEM_DESIGNS/11_google_docs_collab/11_google_docs_collab.md)
+  - [11 google-docs-collab](04_HLD/SYSTEM_DESIGNS/11_google_docs_collab/11_google_docs_collab.md) — round hua 6-Dec (FR / NFR SCALD, dhaancha, cross-Q), **API baaki**
   - [12 message-queue (design Kafka)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/12_message_queue_kafka.md) — **POORA** (FR se ant tak + API) · [kafka_concepts (stadium)](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_concepts.md) · [Kafka ya RabbitMQ](04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/kafka_ya_rabbitmq_kab_kaunsa.md)
   - [★13 mini-banking (JP ka sabse sambhavit)](04_HLD/SYSTEM_DESIGNS/13_banking_system/13_banking_system.md) — **POORA** (FR se ant tak + API)
   - [★14 chat/messaging (khud chala ke banaya)](04_HLD/SYSTEM_DESIGNS/14_chat_messaging/14_chat_messaging.md) — **POORA** (FR se ant tak + API)
