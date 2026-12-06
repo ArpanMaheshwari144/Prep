@@ -85,7 +85,7 @@ NFR  S  roz 5-7 crore khabar, achanak bheed aaye tab bhi chale
      D  khabar kabhi na khoye
 ```
 
-**Arpan (round, 2-Dec, user kaun):** User seedha Kafka me nahi jaata: Arpan ne Order dabaya, Amazon ka Order Service save karke Kafka me daalta (producer), Amazon ke hi worker (email, inventory) uthate (consumer).
+**Arpan (round, 2-Dec, user kaun):** User seedha Kafka me nahi jaata: Arpan ne Order dabaya, to Amazon ka Order Service order save karke Kafka me daalta hai (producer), aur Amazon ke hi worker (email, inventory) use uthate hain (consumer).
 
 ```
 Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
@@ -214,7 +214,7 @@ Kafka mere liye ek aisa banda hai jo bheed ko kaabu karta hai. Stadium ke bahar 
 
 *Technical me:* producer -> topic -> consumer (tube), in-process async thread = crash pe kaam gaya (durable nahi), RabbitMQ = padha to hata (ticket phaad), Kafka = log disk pe + offset, turant jawab chahiye = sync REST, managed Kafka (MSK) me broker / replica AWS ka kaam.
 
-**Ek aur misaal (Arpan, 2-Dec round):** Kafka ek tube hai, beech ki line: Amazon pe order kiya to SMS, email, confirmation ke liye app pe baithe nahi rehte, wo peeche aata rehta, wahi Kafka. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match, lakhon log ek gate pe: Kafka bola line lagao.
+**Ek aur misaal (Arpan, 2-Dec round):** Kafka ek tube hai, beech ki line. Amazon pe order kiya to SMS, email, confirmation ke liye hum app pe baithe nahi rehte, wo peeche se aata rehta hai; wahi Kafka hai. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match hai, lakhon log ek gate pe: Kafka ne bola, line lagao.
 
 
 ████████████████████████████████████████████████
@@ -233,7 +233,7 @@ Maan le stadium me line hai, ek aadmi ruk gaya, wahin se peeche sab disturb ho g
 
 *Technical me:* retention ke andar offset reset (replay).
 
-**Ek aur misaal (Arpan, 2-Dec round):** 42 andar gaye to bookmark 43 pe (offset), har room ka apna.
+**Ek aur misaal (Arpan, 2-Dec round):** 42 andar chale gaye to bookmark 43 pe rehta hai (offset), aur har room ka apna bookmark.
 
 
 ████████████████████████████████████████████████
@@ -255,7 +255,7 @@ Bheed bahut hai, wo akela admin nahi sambhal pa raha, to inke liye aur gate khad
 
 **Arpan:** Class me bachche kaise bhi baithe hon, par exam hall me aaye to fix seat: tera roll number yahan, tera wahan. Cinema ke bahar bheed kaise bhi, andar ek ke baad ek. Kafka ka matlab hi line lagana; partition ke andar kram wo follow karega hi.
 
-**Ek aur misaal (Arpan, 2-Dec round):** ek line bahut lambi to 10 gate kholo, bheed baant do (partition). Bahar koi kisi bhi gate se aaye, kram nahi; par line me lagte hi kram tay. Jaise classroom: bachche kisi bhi darwaze se aayein, prayer me roll number se lagte; Kafka partition ke andar kram rakhta, bahar se lena-dena nahi. Arpan ka pay ek gate pe aur cancel doosre pe gaya, pehle cancel phir pay to dikkat: key laga do, Arpan ki saari khabar ek hi partition me, Priya ki doosre me.
+**Ek aur misaal (Arpan, 2-Dec round):** ek line bahut lambi ho to 10 gate kholo, bheed baant do (partition). Bahar koi kisi bhi gate se aaye, wahan kram nahi; par line me lagte hi kram tay ho jaata hai. Jaise classroom: bachche kisi bhi darwaze se aayein, prayer me roll number se hi lagte hain; Kafka bhi partition ke andar kram rakhta hai, bahar se use lena-dena nahi. Arpan ka pay ek gate pe gaya aur cancel doosre pe, aur pehle cancel chala phir pay, to dikkat: key laga do, Arpan ki saari khabar ek hi partition me jaayegi, Priya ki doosre me.
 
 **▸ Maan lo baad me gate 10 se 20 karne pade.**
 
@@ -369,7 +369,7 @@ Use line se hata, usko ghusne hi mat de. Tu bahar, tu aayega hi nahi. Matlab mer
 
 *Technical me:* backoff ke saath retry, phir DLQ.
 
-**Ek aur jawab (Arpan, 2-Dec round):** Koi line rok ke khada, baar-baar fail: bouncer use nikaale, DLQ me daal ke investigate.
+**Ek aur jawab (Arpan, 2-Dec round):** Koi line rok ke khada hai, baar-baar fail ho raha hai: bouncer use nikaale, DLQ me daal ke investigate karo.
 
 **▸ Maan lo Arpan ki "pay" khabar DLQ me gayi, peeche ki "cancel" chal gayi, kram toota.**
 

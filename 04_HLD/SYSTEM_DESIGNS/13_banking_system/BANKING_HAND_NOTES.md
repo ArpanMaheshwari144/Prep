@@ -282,7 +282,7 @@ Cashier badha do. Ek cashier tha, 10 cashier kar do, 10 counter kar do. Bheed ba
 
 *Technical me:* consistency > availability (CP), bheed pe dheema / "baad me try" chalega, galat balance nahi.
 
-**Ek aur jawab (Arpan, round):** Balance hamesha available dikhe ye mushkil hai, bank ke server kabhi dhokha dete hain. Consistency chahiye, availability se pehle, chizein galat na dikhein, isliye SQL: Postgres, ACID follow karta.
+**Ek aur jawab (Arpan, round):** Balance hamesha available dikhe, ye mushkil hai; bank ke server bhi kabhi dhokha dete hain. Availability se pehle consistency chahiye, taaki chizein galat na dikhein; isliye SQL: Postgres, jo ACID follow karta hai.
 
 
 ████████████████████████████████████████████████

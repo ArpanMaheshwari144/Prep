@@ -108,7 +108,7 @@ me bhi rakh do. Baar-baar DB jaane ki zaroorat hi nahi, dikkat khatam.
 **Asli naam:** dabba = cache (Redis, RAM me, ~1 ms), padhi bahut update kam = cache ke laayak data, dabbe me mila =
 cache hit, nahi mila to DB se laake rakho = cache-aside. DB = source of truth.
 
-**Ek aur misaal (Arpan, round):** Tony Stark ne Doomsday ka poster daala (face reveal), bheed pel rahi; use cache me rakh lo, har baar DB query nahi, cache aaya cache liya. 5 saal ke bachche ko aise samjhaunga: main har baar tere paas kuch poochhne aata hoon aur tu peeche jaake bata ke aata hai; aisa mat kar, baar-baar main wahi poochh raha, to kahin likh le aur wahin se bata. Jo info server / user baar-baar maang rahe (Virat ki post, Robert Downey Jr. ki post), wahi cache.
+**Ek aur misaal (Arpan, round):** Tony Stark ne Doomsday ka poster daala (face reveal) aur bheed pel rahi hai; use cache me rakh lo, taaki har baar DB query na ho: request aayi to cache se liya. 5 saal ke bachche ko aise samjhaunga: main har baar tere paas kuch poochhne aata hoon aur tu har baar peeche jaake pata karke aata hai, phir batata hai; aisa mat kar, main baar-baar wahi poochh raha hoon, to kahin likh le aur wahin se bata de. Jo info server / user baar-baar maang rahe hain (Virat ki post, Robert Downey Jr. ki post), wahi cache me rakho.
 
 ```mermaid
 flowchart TB
@@ -270,11 +270,11 @@ deta hai.
 **Teeno ek thaali ke:** TTL (time pe khud mite), delete (hum kaatein), sync job (peeche se update); ek answer nahi.
 **Asli naam:** TTL / invalidate / reconciliation job.
 
-**Ek aur jawab (Arpan, round):** LRU se alag TTL: Ravi ne DB me naam badla, cache me abhi bhi purana; thodi der purana dikhega (isliye NFR me "thoda purana chalega"), TTL se apne aap hatega, mujhe kuch nahi karna; agli request DB se naya naam laake cache me rakhegi, phir saari request cache pe.
+**Ek aur jawab (Arpan, round):** LRU se alag hai TTL: Ravi ne DB me naam badla, par cache me abhi bhi purana naam pada hai; thodi der purana dikhega (isliye NFR me "thoda purana chalega"), phir TTL se apne aap hat jaayega, mujhe kuch nahi karna; agli request DB se naya naam laake cache me rakhegi, phir saari request cache pe jaayengi.
 **Asli naam:** purana khud hate = TTL.
 
 **Ek aur jawab (Arpan, round): maan lo Ravi ne naam badla, turant apna profile khola, purana naam dikha**
-TTL sab ka ek nahi. Mujhe pata hai kaunsi value kitni der rakhni: naam badal sakta hai to 30 second, koi aur 1 minute, 5 minute, 10 minute; Virat ki World Cup wali photo jaisi cheez 10-30 minute. Ravi ka 30 second rakha, naam badla to 15-20 second purana dikhega, wo NFR me pehle hi tay hai ("thoda purana chalega"). Kuch na karein to bhi TTL udaa dega, agli GET DB se naya naam laake cache me rakhegi.
+TTL sab ka ek nahi hota. Mujhe pata hai kaunsi value kitni der rakhni hai: naam badal sakta hai to 30 second, kisi aur ka 1 minute, 5 minute, 10 minute; Virat ki World Cup wali photo jaisi cheez ka 10-30 minute. Ravi ka 30 second rakha; naam badla to 15-20 second purana dikhega, aur wo NFR me pehle hi tay hai ("thoda purana chalega"). Hum kuch na karein to bhi TTL use udaa dega, aur agli GET DB se naya naam laake cache me rakhegi.
 **Asli naam:** data ke hisaab se TTL (per-key TTL).
 
 ```mermaid

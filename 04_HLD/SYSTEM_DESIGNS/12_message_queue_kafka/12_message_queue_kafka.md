@@ -83,7 +83,7 @@ NFR  S  roz 5-7 crore khabar, achanak bheed aaye tab bhi chale
      D  khabar kabhi na khoye
 ```
 
-**Arpan (round, 2-Dec, user kaun):** User seedha Kafka me nahi jaata: Arpan ne Order dabaya, Amazon ka Order Service save karke Kafka me daalta (producer), Amazon ke hi worker (email, inventory) uthate (consumer).
+**Arpan (round, 2-Dec, user kaun):** User seedha Kafka me nahi jaata: Arpan ne Order dabaya, to Amazon ka Order Service order save karke Kafka me daalta hai (producer), aur Amazon ke hi worker (email, inventory) use uthate hain (consumer).
 
 ```
 Numbers ~20 crore user · roz 5-7 crore khabar (bheed me aur zyada)
@@ -188,7 +188,7 @@ hamein khabar rehni chahiye. **Kab nahi:** jab jawab turant chahiye (REST). **AW
 **Aur neeche (seedha call karne me dikkat):** Order Service khud SMS, Fraud, Analytics ko call kare aur sabka jawab aane tak ruke, to ek dheema to sab dheema, SMS ka Fraud se lena-dena nahi; isliye beech me line.
 **Asli naam:** sync fan-out = coupling, beech me queue se alag karo.
 
-**Ek aur misaal (Arpan, 2-Dec round):** Kafka ek tube hai, beech ki line: Amazon pe order kiya to SMS, email, confirmation ke liye app pe baithe nahi rehte, wo peeche aata rehta, wahi Kafka. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match, lakhon log ek gate pe: Kafka bola line lagao.
+**Ek aur misaal (Arpan, 2-Dec round):** Kafka ek tube hai, beech ki line. Amazon pe order kiya to SMS, email, confirmation ke liye hum app pe baithe nahi rehte, wo peeche se aata rehta hai; wahi Kafka hai. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match hai, lakhon log ek gate pe: Kafka ne bola, line lagao.
 
 ```mermaid
 flowchart TB
@@ -228,7 +228,7 @@ rukega.
 **Maan lo Fraud me bug tha, 2 din galat kaam kiya:** Khabar 7 din disk pe padi rehti, bug theek karo, Fraud ka bookmark 2 din peeche, dobara padh lega; baaki ka apna bookmark, nayi service shuru se padh legi.
 **Asli naam:** retention ke andar offset reset (replay).
 
-**Ek aur misaal (Arpan, 2-Dec round):** 42 andar gaye to bookmark 43 pe (offset), har room ka apna.
+**Ek aur misaal (Arpan, 2-Dec round):** 42 andar chale gaye to bookmark 43 pe rehta hai (offset), aur har room ka apna bookmark.
 
 ```mermaid
 flowchart TB
@@ -268,7 +268,7 @@ shipped.
 **Isi pe ek aur misaal (exam hall):** bahar kaise bhi, andar roll number ki fix seat = partition ke andar kram. **Maan lo ek key
 garam:** key me number jodo, alag tukde; keemat: us user ka kram sirf tukde ke andar. **Asli naam:** per-partition order, key salting.
 
-**Ek aur misaal (Arpan, 2-Dec round):** ek line bahut lambi to 10 gate kholo, bheed baant do (partition). Bahar koi kisi bhi gate se aaye, kram nahi; par line me lagte hi kram tay. Jaise classroom: bachche kisi bhi darwaze se aayein, prayer me roll number se lagte; Kafka partition ke andar kram rakhta, bahar se lena-dena nahi. Arpan ka pay ek gate pe aur cancel doosre pe gaya, pehle cancel phir pay to dikkat: key laga do, Arpan ki saari khabar ek hi partition me, Priya ki doosre me.
+**Ek aur misaal (Arpan, 2-Dec round):** ek line bahut lambi ho to 10 gate kholo, bheed baant do (partition). Bahar koi kisi bhi gate se aaye, wahan kram nahi; par line me lagte hi kram tay ho jaata hai. Jaise classroom: bachche kisi bhi darwaze se aayein, prayer me roll number se hi lagte hain; Kafka bhi partition ke andar kram rakhta hai, bahar se use lena-dena nahi. Arpan ka pay ek gate pe gaya aur cancel doosre pe, aur pehle cancel chala phir pay, to dikkat: key laga do, Arpan ki saari khabar ek hi partition me jaayegi, Priya ki doosre me.
 
 **Maan lo baad me gate 10 se 20 karne pade:** Ginti badalte hi hash badalta, A7 ki khabar doosre gate pe, thodi der kram toot sakta; isliye shuru me hi zaroorat se zyada gate.
 **Asli naam:** partition badle to keys doosri jagah, isliye pehle se zyada partition.
@@ -472,7 +472,7 @@ ko pehle hi rokna (validation: Order Service bhejne se pehle number aur format j
 **Isi pe ek aur misaal (bhandara):** Ek-do baar dobara dekh liya, teesri baar bhi wahi to bouncer ko de do "dobara line me na dikhe". Bhandare jaisa: mohalle ke ladke baar-baar prasad lene aate, do-teen baar notice karunga, phir apne bande ko bulaunga.
 **Asli naam:** backoff ke saath retry, phir DLQ.
 
-**Ek aur jawab (Arpan, 2-Dec round):** Koi line rok ke khada, baar-baar fail: bouncer use nikaale, DLQ me daal ke investigate.
+**Ek aur jawab (Arpan, 2-Dec round):** Koi line rok ke khada hai, baar-baar fail ho raha hai: bouncer use nikaale, DLQ me daal ke investigate karo.
 
 ```mermaid
 flowchart TB

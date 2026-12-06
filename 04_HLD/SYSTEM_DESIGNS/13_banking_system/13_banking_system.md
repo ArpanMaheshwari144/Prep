@@ -319,7 +319,7 @@ balancer (khaali machine pe bheje).
 **Dheema chalega, galat nahi:** HDFC down hota, par consistent rahe, available rakh ke kuch bhi mat dikhao.
 **Asli naam:** consistency > availability.
 
-**Ek aur jawab (Arpan, round):** Balance hamesha available dikhe ye mushkil hai, bank ke server kabhi dhokha dete hain. Consistency chahiye, availability se pehle, chizein galat na dikhein, isliye SQL: Postgres, ACID follow karta.
+**Ek aur jawab (Arpan, round):** Balance hamesha available dikhe, ye mushkil hai; bank ke server bhi kabhi dhokha dete hain. Availability se pehle consistency chahiye, taaki chizein galat na dikhein; isliye SQL: Postgres, jo ACID follow karta hai.
 
 ```mermaid
 flowchart TB
