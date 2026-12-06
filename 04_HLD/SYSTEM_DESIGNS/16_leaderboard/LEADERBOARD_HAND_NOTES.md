@@ -38,6 +38,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                         |  user id, naam, score,       |       +--------------+
                         |  kaunsa contest              |
                         +------------------------------+
+   DB: row wala consistent data, JSON jaisa kuch nahi, isliye SQL / Postgres
 
 saath me:
   · match khatam (+50, match id) --> server --> Redis sorted set (apne aap sort) --clone--> replica, DB sach
@@ -76,7 +77,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -124,21 +125,6 @@ Koi India nahi bolega, world hi hoga, to time zone UTC.
   LeetCode bhi aise nahi dekhta, board sabke score se banta, sab upar dekhte, apna bhi usi me aa jaata,
   design bhi us hisaab se nahi banta.
 ```
-
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Dhaancha (round me) (Arpan):**
-```
-Dhaancha User app pe aaya, contest diya, LB, phir bahut saare server.
-         Duniya bhar ka hai to paas me CDN (HTML / static file paas se).
-         Local cache, phir Redis, phir DB AWS RDS, uski replica.
-         DB me chahiye user id, naam, score, kaunsa contest: consistent data, JSON jaisa kuch nahi, isliye SQL /
-         Postgres.
-```
-
-*Technical me:* dhaancha = CDN + LB + kai app server + local cache + Redis + RDS Postgres (primary + replica); "consistent, JSON nahi" = row wala data, SQL.
 
 ```
 API     (Arpan: "API ki aisi koi zaroori baat nahi")

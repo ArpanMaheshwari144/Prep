@@ -39,6 +39,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                         |  user id, naam, score,       |       +--------------+
                         |  kaunsa contest              |
                         +------------------------------+
+   DB: row wala consistent data, JSON jaisa kuch nahi, isliye SQL / Postgres
 
 saath me:
   · match khatam (+50, match id) --> server --> Redis sorted set (apne aap sort) --clone--> replica, DB sach
@@ -80,16 +81,13 @@ Technical me: pehle sawaal = scope / requirement clarification, FR = score updat
 Arpan (FR pakka): Top 10 FR nahi ho sakta; LeetCode me top 10 / top 15 jaisa koi feature nahi, wo rank pe chalta, top 10 pe koi inaam nahi. Top 10 feature to top 11, top 100 bhi feature, iska matlab nahi. Feature = scoreboard: sab usi board pe dikhte, apni rank bhi usi me.
 Technical me: FR = score update + scoreboard (har user usi board me apni rank dekhe); "top kitne dikhane" sirf pehle sawaal (a), FR nahi.
 
-**Pehla sawaal + dhaancha (round me) (Arpan):**
+**Pehla sawaal (round me) (Arpan):**
 ```
 world hi hoga, time zone UTC; "upar ke 5, neeche ke 5" sawaal nahi banta (board sabka, kisi ek ki nazar
   se nahi).
-
-Dhaancha user -> CDN (static) -> LB -> kai server -> local cache -> Redis -> AWS RDS Postgres + replica.
-         DB me user id, naam, score, contest id: row wala consistent data, isliye SQL / Postgres.
 ```
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
