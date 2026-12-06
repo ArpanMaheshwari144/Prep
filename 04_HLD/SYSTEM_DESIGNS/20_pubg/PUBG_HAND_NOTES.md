@@ -23,7 +23,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                                                       |  har kadam  | |  profile    | |  rakhna  |
                                                       +-------------+ +-------------+ +----------+
 
-   CDN nahi liya (design me koi aapatti nahi)
+   CDN nahi liya (design me koi aapatti nahi). AWS ka CDN to har jagah chalta hi hoga.
 
 saath me:
   · Phone --> khula taar (WebSocket / UDP) --> LB --> India ka game server (ek match, 100 log)
@@ -49,7 +49,7 @@ saath me:
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 Scope: poora PUBG (skins, shop, login) nahi; match me jodna, match ke andar khel, goli aur chaal ka faisla,
 match ke baad ka hisaab. Design India ke servers tak.
@@ -91,6 +91,8 @@ DB      likhai bahut (har goli, har kadam ke coordinate, America, India, China, 
         Kuch rakhna pada to Redis cache.
 ```
 
+*Technical me:* "dono taraf khula taar" = WebSocket, "likhai bahut" = write-heavy DB (Cassandra), "profile" = relational DB (Postgres), "kuch rakhna pade" = cache (Redis).
+
 Trade-off: door ki khabar nahi aati (par door ka dikhna hi nahi chahiye) · server har goli check karta
 (server pe kaam zyada, par hacker ki nahi chalti) · match ka hisaab thodi der se dikhta (DB bachane ke liye).
 
@@ -104,14 +106,6 @@ NFR me ping kam aayega. Phone garam na ho, ye NFR me nahi aayega: ye physical ha
 Har kadam pe 120 ms ka kichad: client-side prediction NFR me daal sakte. Phone pe 3 kadam aage, server bole ruk gaya, goli ke pal tak peeche: ye bhi NFR me aa sakta. Chicken dinner NFR me nahi, wo PUBG ka khaas hai. 1 second me 500 meter namumkin, wo hacker wale me aa gaya.
 
 *Technical me:* "button dabate hi chale" = low input latency (client-side prediction), "goli ke pal tak peeche" = fair hit registration (lag compensation), "faisla server ka" = server authoritative.
-
-████████████████████████████████████████████████
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-client ka phone PUBG ke server pe jaata hai. Yahan main cheez client hai: client ne guddi chalaya to guddi aage, gaadi chalayi, goli maari; aur server decide kare kisne kya kiya. Kaafi saare server, aage LB. Dono taraf taar khula chahiye, isliye WebSocket. CDN ka socha, par design me koi aapatti nahi kar raha, isliye nahi liya. AWS ka CDN to har jagah chalta hi hoga.
-
-*Technical me:* "dono taraf khula taar" = WebSocket, "likhai bahut" = write-heavy DB (Cassandra), "profile" = relational DB (Postgres), "kuch rakhna pade" = cache (Redis).
 
 ```
 API     POST /matchmaking          -> "Start" dabaya, 100 ke match me jodo, squad bhar do       (FR 1, kadam 1)

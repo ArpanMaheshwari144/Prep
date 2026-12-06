@@ -27,7 +27,7 @@ second me Whitefield namumkin" = kadam 4. Neeche sirf naya.
                                                       |  har kadam  | |  profile    | |  rakhna  |
                                                       +-------------+ +-------------+ +----------+
 
-   CDN nahi liya (design me koi aapatti nahi)
+   CDN nahi liya (design me koi aapatti nahi). AWS ka CDN to har jagah chalta hi hoga.
 
 saath me:
   · Phone --> khula taar (WebSocket / UDP) --> LB --> India ka game server (ek match, 100 log)
@@ -51,10 +51,7 @@ saath me:
  5d  user ki profile kahan                         ->  seedha SQL (Postgres); kuch rakhna pade to Redis cache
 ```
 
-Arpan: FR badhiya. Start dabane pe match me jodna, PUBG karta bhi hai. Match me aas-paas ke log, goli, gaadi chalegi, noise aayegi. Goli lagi to mara hua dikhao; sar pe lagi to headshot, kahin bhi lagi to dead dikhao. NFR me ping kam aayega. Phone garam na ho, ye NFR me nahi aayega: ye physical hardware ki dikkat hai, hatao. Hacker na jeete theek, match khatam hone pe DB theek. Har kadam pe 120 ms ka kichad: client-side prediction NFR me daal sakte. Phone pe 3 kadam aage, server bole ruk gaya, goli ke pal tak peeche: ye bhi NFR me aa sakta. Chicken dinner NFR me nahi, wo PUBG ka khaas hai. 1 second me 500 meter namumkin, wo hacker wale me aa gaya.
-Technical me: "button dabate hi chale" = low input latency (client-side prediction), "goli ke pal tak peeche" = fair hit registration (lag compensation), "faisla server ka" = server authoritative.
-
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 Scope: poora PUBG (skins, shop, login) nahi; match me jodna, match ke andar khel, goli aur chaal ka faisla,
 match ke baad ka hisaab. Design India ke servers tak.
@@ -88,33 +85,28 @@ Pehle sawaal: hacker ka case chahiye? (chahiye to beech match me kya karna, kada
 Numbers raat 9 baje lakhon log · ek match 100 log, 8 km x 8 km
         · server second me (maan lo) 20 baar sabki jagah -> 100 x 99 khabar har baar, sabko sab nahi bhej sakte
         · raat 10 baje hazaron match ek saath khatam -> lakhon likhai ek pal me
+        · kul 1 crore user, roz ~5 million khelte (5 million sweet spot; roz 1 crore bahut zyada).
+
+DB      likhai bahut (har goli, har kadam ke coordinate, America, India, China, Australia sab jagah), isliye
+        Cassandra pehli pasand.
+        User ki profile ke liye seedha SQL, Postgres jaisa.
+        Kuch rakhna pada to Redis cache.
 ```
+
+**Asli naam:** "dono taraf khula taar" = WebSocket, "likhai bahut" = write-heavy DB (Cassandra), "profile" =
+relational DB (Postgres), "kuch rakhna pade" = cache (Redis).
 
 Trade-off: door ki khabar nahi aati (par door ka dikhna hi nahi chahiye) · server har goli check karta
 (server pe kaam zyada, par hacker ki nahi chalti) · match ka hisaab thodi der se dikhta (DB bachane ke liye).
 
-**Isi pe ek aur raasta (round me: numbers, dhaancha):**
+Arpan: FR badhiya. Start dabane pe match me jodna, PUBG karta bhi hai. Match me aas-paas ke log, goli, gaadi chalegi, noise aayegi. Goli lagi to mara hua dikhao; sar pe lagi to headshot, kahin bhi lagi to dead dikhao. NFR me ping kam aayega. Phone garam na ho, ye NFR me nahi aayega: ye physical hardware ki dikkat hai, hatao. Hacker na jeete theek, match khatam hone pe DB theek. Har kadam pe 120 ms ka kichad: client-side prediction NFR me daal sakte. Phone pe 3 kadam aage, server bole ruk gaya, goli ke pal tak peeche: ye bhi NFR me aa sakta. Chicken dinner NFR me nahi, wo PUBG ka khaas hai. 1 second me 500 meter namumkin, wo hacker wale me aa gaya.
+Technical me: "button dabate hi chale" = low input latency (client-side prediction), "goli ke pal tak peeche" = fair hit registration (lag compensation), "faisla server ka" = server authoritative.
+
+**Isi pe ek aur raasta (round me: NFR):**
 ```
 NFR nahi "Server ye kare, wo kare" NFR me nahi bol sakte, wo peeche ka scene hai.
          "Phone kam MB / GB me chale" bhi nahi, phone ki jitni memory utni wo lega hi.
-
-Numbers  kul 1 crore user, roz ~5 million khelte (5 million sweet spot; roz 1 crore bahut zyada).
-
-Dhaancha client ka phone PUBG ke server pe jaata hai.
-         Yahan main cheez client hai: client ne guddi chalaya to guddi aage, gaadi chalayi, goli maari; aur
-         server decide kare kisne kya kiya.
-         Kaafi saare server, aage LB.
-         Dono taraf taar khula chahiye, isliye WebSocket.
-         CDN ka socha, par design me koi aapatti nahi kar raha, isliye nahi liya.
-         AWS ka CDN to har jagah chalta hi hoga.
-
-DB       likhai bahut (har goli, har kadam ke coordinate, America, India, China, Australia sab jagah), isliye
-         Cassandra pehli pasand.
-         User ki profile ke liye seedha SQL, Postgres jaisa.
-         Kuch rakhna pada to Redis cache.
 ```
-**Asli naam:** "dono taraf khula taar" = WebSocket, "likhai bahut" = write-heavy DB (Cassandra), "profile" =
-relational DB (Postgres), "kuch rakhna pade" = cache (Redis).
 
 **API (round me):**
 Arpan (API): Match shuru = POST (Start dabaya, match me jodo). Match ke andar har baar POST nahi: ek baar khula taar (WebSocket), phir guddi chala, goli chali jaise chhote message coordinate ke saath jaate; server unse line banata. Headshot laga, kaun mara, ye phone nahi bhejta, server tay karta; warna hacker khud bol dega "maine maara". Server se jo aata (ping, aas-paas ki khabar), wo server khud bhejta. Wahi chaal / goli wale message server peeche logs / DB me likhta, hacker ka pattern wahin se. Match khatam (winner winner chicken dinner): GET match ke result.
