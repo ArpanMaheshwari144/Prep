@@ -28,6 +28,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                         |                       |   |  DynamoDB                      |
                         +-----------------------+   +--------------------------------+
 
+Hum rate limiter bana rahe; kaunsi company use kahan lagaye, wo uska faisla. AWS dabbe deta hai, jodna hamara kaam.
 LB is box me nahi: hum rate limiter bana rahe, LB aage-peeche kahin bhi ho sakta.
 SMS company bhi nahi: wo alag cheez, sirf deep dive me.
 
@@ -67,7 +68,7 @@ saath me: check + token nikaalna EK saath (Lua script) · had paar -> 429 + "itn
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -94,15 +95,12 @@ NFR  S  50 lakh request / sec pe bhi limiter khud rukawat na bane
 ```
 Numbers nahi: rate limiter lagta hi tab jab traffic bahut (10-50 lakh request / sec); numbers se design nahi badalta.
         Ek Redis kam pade to tukde + copy (sharding + replica), wo AWS sambhalta.
+        Chhoti site (hazaar request) bina rate limiter ke bhi chal jaati: koi script maarta dikha to IP ban,
+        phir rate limiter laga do. 50 lakh / sec pe kisi ne 50,000 maar di to logs me 4-5 din baad pata
+        chalega, isliye wahan lagana hi lagana.
 ```
 
 *Technical me:* "had paar to 429, baad me try" = 429 Too Many Requests + Retry-After, "alag server pe gayi to bhi ek ginti" = central counter (Redis), "consistent" = atomic ginti (Lua), "wahi gira to poora down nahi" = availability (fail-open + local fallback), "office ke IP se 500" = per-user had (IP nahi), "VPN se region badle to ghar region" = home region.
-
-## Round: Arpan ke shabd + API (dhaancha upar Ek nazar me)
-
-**Arpan (round, rate limiter kab aur kahan):** Hum rate limiter bana rahe hain; kaunsi company use kahan lagaye, wo uska faisla. Chhoti site (hazaar request) bina rate limiter ke bhi chal jaati: koi script maarta dikha to IP ban, phir rate limiter laga do. Par 50 lakh request / sec pe kisi ne 50,000 maar di to logs me 4-5 din baad pata chalega, isliye wahan lagana hi lagana hai. AWS dabbe deta hai, jodna hamara kaam. Rate limiter gate pe, server se pehle (bodyguard); server ke peeche rakha to request server tak aa hi gayi, fayda kya. Token bucket Redis me (har request DECR), DB me nahi, har baar DB jaana dheema. Har server pe alag bucket galat, ginti ek jagah. Redis single thread, ek command ke beech koi nahi ghusta. Rate limiter ka DB: Postgres (user ke token); data JSON jaisa ho to DynamoDB, data ke nature pe. LB / SMS company rate limiter ke design ka hissa nahi. Baaki wahi: token bucket, Lua script; baar-baar tode to WAF pe block.
-
-*Technical me:* gate pe = API gateway pe rate limiter · "har server pe alag bucket galat" = central counter (Redis) · "ek command ke beech koi nahi" = Redis atomic command (DECR).
 
 ```
 API     POST  check          -> jaane do ya 429 (+ kitne second baad aana)
