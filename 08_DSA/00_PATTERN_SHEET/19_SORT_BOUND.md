@@ -72,6 +72,21 @@ X        pehle khatam                 baad shuru                         team
                                                                         jawab = 3
 ```
 
+**DRY RUN 2 — DUSHMAN** (`start = [1,200,200,200], end = [100,201,202,203]`, n = 4; 7-Dec copy pe)
+```
+sorted ENDS   = [100, 201, 202, 203]
+sorted STARTS = [1, 200, 200, 200]
+
+X            pehle khatam              baad shuru                          team
+             lower_bound(ENDS, start)  4 - upper_bound(STARTS, end)        4 - dono
+A [1,100]    lb(1)   = 0               4 - ub(100) = 4 - 1 = 3              4-0-3 = 1   <- sabse LAMBA, team sabse CHHOTI
+B [200,201]  lb(200) = 1               4 - ub(201) = 4 - 4 = 0              4-1-0 = 3
+C [200,202]  lb(200) = 1               4 - ub(202) = 4 - 4 = 0              4-1-0 = 3
+D [200,203]  lb(200) = 1               4 - ub(203) = 4 - 4 = 0              4-1-0 = 3
+                                                                           jawab = 3
+ub(201) = 4 = INDEX (koi 201 se bada nahi -> n). "baad shuru" = 4 - 4 = 0. Index aur ginti alag.
+```
+
 **CODE** (tera, 7-Dec, 12/12)
 ```cpp
 int maxTeamSize(vector<int> &startTime, vector<int> &endTime)

@@ -255,6 +255,30 @@ sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
 > **Galti:** "10 se bade ya barabar" pe upper_bound lagaya, jawab theek aaya kyunki list me 10 tha hi nahi -> **Sahi:** table dekh ke bound chuno; "barabar" kis taraf hai wahi tay karta. **Kyun:** list me 10 hota to upper_bound use chhod deta, ginti ek kam.
 > **Galti:** "5 se chhote ya barabar" me upper_bound = 4 sahi nikaala, phir usme se n ghataya -> **Sahi:** "chhote" = baayein = index seedha. **Kyun:** n - index sirf daayein (bade) ke liye.
 
+> [!TIP]
+> **COPY PE CHALAO** (7-Dec ki 3 list; sheet band, har ek pe ungli rakh ke)
+>
+> ```
+> list 1:  [2, 4, 4, 7, 9]          lower_bound(7)?  lower_bound(1)?  lower_bound(10)?
+>                                   upper_bound(7)?  upper_bound(3)?  upper_bound(9)?  n - upper_bound(4) = ? (matlab?)
+> list 2:  [1, 3, 3, 3, 6, 8]       3 se CHHOTE kitne?  3 se BADE kitne?  5 se chhote ya BARABAR?  0 se BADE?
+> list 3:  [2, 2, 5, 5, 5, 9, 12]   5 se BADE?  5 se CHHOTE?  10 se BADE YA BARABAR?
+> ```
+> har sawaal me bolo: kaunsa bound, kis number pe, index kya, jawab = index ya n - index?
+>
+> **Yahan tu pehle FISLA tha:**
+> - `lower_bound(10)` pe atka: "5 likhun ya -1?"  **Copy pe:** list 1 me 10 se chhote kitne?
+> - `upper_bound(3)` jaldi me "index 3" bola.  **Copy pe:** list 1 pe 3 se bada PEHLA number kahan?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
+> - list 1: lb(7)=3 · lb(1)=0 · lb(10)=5 (kabhi -1 nahi, bada koi nahi to n) · ub(7)=4 · ub(3)=1 · ub(9)=5 · 5 - ub(4)=5-3=2 = 4 se BADE
+> - list 2: chhote 3 = lb(3)=1 · bade 3 = 6 - ub(3)=6-4=2 · chhote ya barabar 5 = ub(5)=4 (seedha, ghataana nahi) · bade 0 = 6 - ub(0)=6-0=6
+> - list 3: bade 5 = 7 - ub(5)=7-5=2 · chhote 5 = lb(5)=2 · bade ya barabar 10 = 7 - lb(10)=7-6=1 (upper_bound se bhi 1 aaya, par sirf isliye ki 10 list me hai hi nahi)
+>
+> </details>
+
+
 
 
 ### ▸ TIME BASED KEY-VALUE STORE (LC-981)  = FIRST & LAST ka bhai: mila to ruko mat, aur RIGHT (aakhri waqt <= timestamp)
