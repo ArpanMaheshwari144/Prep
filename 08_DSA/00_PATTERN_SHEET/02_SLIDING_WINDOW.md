@@ -832,7 +832,7 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 ---
 
 
-## NEED-MAP (t ke saare char chahiye)
+## ZAROORAT WALA MAP (t ke saare char chahiye; code me ye `mp` hai: t ke har char ki ginti, window me aaya to --, gaya to ++)
 
 
 
