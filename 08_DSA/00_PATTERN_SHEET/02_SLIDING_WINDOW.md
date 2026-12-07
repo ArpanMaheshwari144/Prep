@@ -988,12 +988,21 @@ LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badh
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "cbaeb", p = "abc" likh; p ki ginti mp1 me
-> 2. window ka size kitna fix? likh
-> 3. j ka akshar mp2 me +1
-> 4. window poori hui: mp1 == mp2? haan to i likh
-> 5. i wala akshar mp2 se -1; 0 hua to us key ka kya? i aage
-> 6. if kaafi ya while chahiye? ant tak chala, dekh
+> Copy pe likh: s = "cbaeb", p = "abc". Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> lambai fix (p jitni) + andar ki ginti milani -> fixed window + do map (mp1 = p ki ginti, mp2 = window ki ginti)
+>
+> </details>
+>
+> 1. mp1, mp2 lo. p ke akshar mp1 me gino (bas ek baar).
+> 2. i, j = 0, ans khaali.
+> 3. while j: s[j] ko mp2 me ++.
+> 4. if window == p ki size:
+>    mp1 == mp2 to ans me i.
+>    s[i] mp2 se --. 0 hua to? (mp1 me wo hai hi nahi). i++.
+> 5. j++. Ant tak chala, ans likh.
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: har window ka `substr` bana ke `isAnagram`
