@@ -67,17 +67,6 @@
 
 ### Ek edge
 
-> [!TIP]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - minus baah ka kya karein: ped bana, 2 ke neeche sirf left me -1. 2 se guzarta sabse bada rasta: -1 wali baah lo to jod kitna, chhodo to kitna? "baah chhod di" ko number me kaise likhoge, us baah ka hissa kitna maanoge? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> **★ EDGE (max path sum):** left = max(0, left) · right = max(0, right) -> "0 = wo arm li hi nahi".
-> 2 ke neeche -1: arm lo to 1, chhodo to 2 -> negative arm LENA nuksaan.
->
-> </details>
-
 
 
 ████████████████████████████████████████████████

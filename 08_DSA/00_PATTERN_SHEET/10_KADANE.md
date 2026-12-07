@@ -8,18 +8,6 @@
 
 ### Circular ka edge
 
-> [!TIP]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - gol array me sabse bada jod: [5,-3,5]. gol ghera bana (aakhri 5 ke baad phir pehla 5). seedha Kadane chala (maxSum), sabse chhota tukda nikaal (minSum), poora jod (total) nikaal. total - minSum kis tukde ka jod hai? maxSum aur ye, dono me bada kaunsa? dekh.
-> - sab minus wala gol array: [-2,-1]. wahi teen cheez nikaal: total - minSum kitna aaya, wo kis tukde ka jod hai, usme kitne number bache? khaali tukda chalega? to kya lautaoge? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> **★ EDGE (circular):** ans = max(normal kadane, total - minSubarray). SAB NEGATIVE -> total-min = 0 aata,
-> tab normal kadane hi sahi (alag se dekho).
->
-> </details>
-
 **★ MILTE-JULTE (max sum vs count sum == K):** 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.
 
 

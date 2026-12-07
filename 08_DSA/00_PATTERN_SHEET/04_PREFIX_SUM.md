@@ -20,16 +20,6 @@
 >
 > </details>
 
-> [!TIP]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - Minus number ka bacha: x = -2, m = 5. number line bana ... -5 ... 0 ... 5 ..., haath se gin -2 apne se neeche wale 5 ke guna se kitna upar hai (yahi asli bacha). phir likh C++ me -2 % 5 kya deta. dono same? haath wala bacha laane ke liye -2 % 5 me kya jodoge, aur phir kya karoge ki x = 7 (pehle se plus) pe bhi wahi formula sahi de? 7 pe chala ke dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> **★ EDGE (C++ %):** minus % minus deta (-2 % 5 = -2) -> ((x % m) + m) % m  (divisible-by-k remainder).
->
-> </details>
-
 #### ── FAMILY: "assign PEHLE, update BAAD" (pehle current index ka result rakho, PHIR running value badlo) ──
 
 

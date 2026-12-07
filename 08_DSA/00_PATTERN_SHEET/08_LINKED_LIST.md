@@ -16,19 +16,6 @@
 >
 > </details>
 
-> [!TIP]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - gol list me ghere ka PEHLA dabba dhoondhna: [3]->[2]->[0]->[-4], aur -4 ka teer wapas 2 pe. dabbe aur teer bana, slow 1 teer, fast 2 teer chala: kahan mile? ab ek naam head pe, ek milne wale dabbe pe, dono 1-1 teer chala: kahan takraaye, wo ghere ka kaunsa dabba hai? dekh.
-> - agar sawaal sirf "ghera hai ya nahi" poochhe: milne ke baad wala ye doosra kadam chahiye bhi? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> **★ EDGE (fast-slow):** loop ka SHURU chahiye -> milne ke baad slow ko HEAD pe, dono 1-1 step.
->
-> sirf "loop hai ya nahi" poocha to ye step nahi chahiye.
->
-> </details>
-
 ### LOOP-CONDITION (while me kya likhun)
 
 > [!IMPORTANT]

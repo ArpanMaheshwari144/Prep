@@ -9,16 +9,6 @@
 > [!IMPORTANT]
 > **★ DHYAAN:** HashMap: array of buckets, har bucket ek list · index = hash(key) % size · same key aaye to update
 
-> [!TIP]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - Purana nikaalte waqt map ka kya: LRU, cap = 1. put(1,100), phir put(2,200). list aur map dono bana. put(2,200) me sirf list se purana node nikaal, map ko mat chhoo, dry run kar: ab get(1) kya deta, map me kitni key hain? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> **★ DHYAAN:** LRU me map se bhi hatana mat bhoolna
->
-> </details>
-
 
 
 ████████████████████████████████████████████████
