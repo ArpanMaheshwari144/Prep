@@ -6,17 +6,6 @@
 >
 > **KAB:** array SORTED hai aur do number ki jodi chahiye · ya array me IN-PLACE kuch hatana / aage karna hai
 
-> [!TIP]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - 3-sum me ek hi triplet do baar to nahi aata: nums = [-1,-1,0,1] (sorted). har i ko fix kar, baaki do low/high se dhoondh, bina kisi skip ke dry run kar: [-1,0,1] kitni baar likha gaya, kis-kis i pe? dekh.
-> - two sum II me bhi skip chahiye: nums = [1,1,3], target = 4. left/right se dry run kar: pehli jodi milte hi function kya karta, aage chalta bhi? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> ★ EDGE (sorted 2-ptr): duplicate skip karna hai kya? 3-sum HAAN, 2-sum nahi (bina skip ek triplet kai baar).
->
-> </details>
-
 **★ MILTE-JULTE** (container / trapping / histogram): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE A dekh.
 
 
@@ -469,6 +458,7 @@ int maxArea(vector<int> &height) {
 > 5. mila to kaunsa index likhoge? sawaal kaunsa maangta, upar wala ya neeche wala?
 > 6. target = 12 se chala: left aur right ek hi khaane (6) pe aa gaye, jod 12 bana. ye jodi hai? kab rukna, kuch na mile to kya lautana? dekh
 > 7. array [4,1,6,3] hota to chauthe kadam ka faisla sahi rehta? tab kya chahiye? dekh
+> 8. nums = [1,1,3], target = 4: pehli jodi milte hi function kya karta, aage chalta bhi? 3SUM jaisa duplicate skip yahan chahiye? dekh
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `return {left, right}`
@@ -480,6 +470,7 @@ int maxArea(vector<int> &height) {
 >
 > - `return {left, right}`  ->  **Sahi:** `return {left + 1, right + 1}`  **Kyun:** index 1 se gine jaate hain.
 > - `left <= right`  ->  **Sahi:** `left < right`  **Kyun:** `<=` pe ek hi index do baar jud jaata.
+> - Kadam 8: skip NAHI chahiye. Pehli jodi milte hi return, aage chalta hi nahi (3SUM me saare triplet chahiye, isliye wahan skip).
 >
 > </details>
 
@@ -806,6 +797,7 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 > 5. skip ke baad low/high pe kaunsa number khada? wahi jodi phir milegi? kya karna padega? dekh
 > 6. skip me nums[low + 1] padhne se pehle kya jaancho? [-2,1,1] pe low aakhri khaane pe aa gaya to? dekh
 > 7. agla i: pichhle i jaisa number ho to? i = 0 pe pichhla khaana hai bhi? dekh
+> 8. nums = [-1,-1,0,1]: har i fix kar, BINA kisi skip ke dry run kar: [-1,0,1] kitni baar likha gaya, kis-kis i pe? dekh
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: match pe sirf skip loop, uske baad `low++` / `high--` nahi
@@ -820,6 +812,7 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 > - match pe sirf skip loop, uske baad `low++` / `high--` nahi  ->  **Sahi:** skip ke baad bhi `low++`, `high--`  **Kyun:** skip loop aakhri copy pe rukta, naye number pe nahi; warna wahi triplet dobara.
 > - `nums[low] == nums[low + 1] && low < high`  ->  **Sahi:** `low < high && nums[low] == nums[low + 1]`  **Kyun:** pehle range dekho, warna `low + 1` bahar padhta.
 > - `nums[i] == nums[i - 1]` bina `i > 0`  ->  **Sahi:** `i > 0 && nums[i] == nums[i - 1]`  **Kyun:** i = 0 pe `nums[-1]` padhta.
+> - Kadam 8: bina skip [-1,0,1] do baar (i = 0 aur i = 1 dono pe). Isliye 3SUM me skip HAAN, two sum II me nahi.
 >
 > </details>
 
