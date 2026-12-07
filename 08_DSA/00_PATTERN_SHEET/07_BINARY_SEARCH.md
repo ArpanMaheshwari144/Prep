@@ -234,6 +234,29 @@ vector<int> searchRange(vector<int> &nums, int target) {
 
 ████████████████████████████████████████████████
 
+### ▸ LOWER / UPPER BOUND (C++ STL, taiyaar BS) = FIRST & LAST ka bhai (7-Dec, copy pe 3 list)
+
+Sirf SORTED list pe. Andar se BS (log n). Normal BS: "x hai ya nahi"; bound: x na bhi ho to bata deta x kahan baithta.
+C++: `lower_bound(v.begin(), v.end(), x) - v.begin()` · upper_bound same. x se bada koi nahi -> jawab n (kabhi -1 nahi).
+
+```
+UNGLI KI TABLE (ungli kahan rukti + ungli ke baayein / daayein kya)
+
+              ungli kahan       baayein (index)          daayein (n - index)
+lower_bound   pehla >= x        x se CHHOTE              x se BADE YA BARABAR
+upper_bound   pehla >  x        x se CHHOTE YA BARABAR   x se BADE
+
+sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
+
+[2, 4, 4, 7, 9]:  lower_bound(4) = 1   ->   2 | 4  4  7  9     (baayein 1 = 4 se chhote)
+                  upper_bound(4) = 3   ->   2  4  4 | 7  9     (daayein 2 = 4 se bade)
+```
+
+> **Galti:** "10 se bade ya barabar" pe upper_bound lagaya, jawab theek aaya kyunki list me 10 tha hi nahi -> **Sahi:** table dekh ke bound chuno; "barabar" kis taraf hai wahi tay karta. **Kyun:** list me 10 hota to upper_bound use chhod deta, ginti ek kam.
+> **Galti:** "5 se chhote ya barabar" me upper_bound = 4 sahi nikaala, phir usme se n ghataya -> **Sahi:** "chhote" = baayein = index seedha. **Kyun:** n - index sirf daayein (bade) ke liye.
+
+
+
 ### ▸ TIME BASED KEY-VALUE STORE (LC-981)  = FIRST & LAST ka bhai: mila to ruko mat, aur RIGHT (aakhri waqt <= timestamp)
 
 **SAWAAL** Ek class TimeMap: `set(key, value, timestamp)` us waqt pe value rakhe; `get(key, timestamp)` us key ki wo value de jiska waqt `<= timestamp` ho, kai ho to SABSE BADE waqt wali; na mile to `""`. set me waqt hamesha badhta jaata hai.
