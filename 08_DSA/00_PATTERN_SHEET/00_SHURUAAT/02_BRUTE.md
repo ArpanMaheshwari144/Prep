@@ -53,6 +53,15 @@ EK TUKDA   for i (shuru)           max subarray, longest substring
            for j = i se (ant)
 ```
 
+**j KAHAN SE SHURU** (7-Dec, loop likhne se pehle ek baar bolo "khaana kaunsa?"):
+```
+JODI   -> j = i + 1   banda khud se jodi nahi banata
+TUKDA  -> j = i       akela number bhi ek tukda hai
+BAAKI SAB (dono taraf, jaise celebrity) -> j = 0, aur j == i ho to skip (kam aata)
+```
+> **Galti (7-Dec):** jodi wala sawaal karke turant tukda wale me bhi `j = i + 1` likh diya. Example `[1,2,1,2,1], K = 3` me koi akela 3 tha hi nahi, to galat loop ne bhi sahi jawab (4) de diya, fisalan chhup gayi.
+> **Bachaav:** khaana bol ke j likho + dushman example: ek akela number jo khud K ho (`[3, 1, 2], K = 3` -> `[3]` bhi ginna hai).
+
 Tukda chala ke (arr = [2, -1, 3]):
 ```
 i = 0:  [2]   [2,-1]   [2,-1,3]
@@ -114,4 +123,15 @@ Arpan:  2 bande chahiye, unka count -> EK JODI
         for i = 0 se (ek banda, 150 pe khada)
            for j = i + 1 se (aage wale: 155, 160, 152, 157)
               dono ka farak (minus) == 5 -> count++, nahi to aage
+```
+
+```
+Sawaal 2: bhaav [7, 3, 8, 5, 6]. Kitne din-jode jahan PEHLE ka bhaav > BAAD ka?
+Arpan:  EK JODI -> i = 0 se, j = i + 1 se, check arr[i] > arr[j] -> count++
+        7 se: 3, 5, 6 (3) · 3 se: koi nahi · 8 se: 5, 6 (2) · 5 se: 6 nahi -> jawab 5
+
+Sawaal 3: padhai [1, 2, 1, 2, 1]. Kitne LAGAATAAR hisse jinka jod theek 3?
+Arpan:  EK TUKDA -> i, j (i se), andar k loop se i..j ka jod == 3 -> count++ -> jawab 4
+        (pehle j = i + 1 likha -> upar wali galti)
+        aage: k loop har baar shuru se jodta = baar-baar SAME -> pichhle jod me naya number jodo
 ```
