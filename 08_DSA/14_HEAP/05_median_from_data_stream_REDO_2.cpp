@@ -36,17 +36,42 @@ using namespace std;
 class MedianFinder
 {
 public:
+    priority_queue<double> maxHeap;
+    priority_queue<double, vector<double>, greater<double>> minHeap;
     MedianFinder()
     {
     }
 
     void addNum(int num)
     {
+        if (maxHeap.empty() || maxHeap.top() >= num)
+        {
+            maxHeap.push(num);
+        }
+        else
+        {
+            minHeap.push(num);
+        }
+
+        if (maxHeap.size() < minHeap.size())
+        {
+            double it = minHeap.top();
+            minHeap.pop();
+            maxHeap.push(it);
+        }
+        else if (maxHeap.size() > minHeap.size() + 1)
+        {
+            double it = maxHeap.top();
+            maxHeap.pop();
+            minHeap.push(it);
+        }
     }
 
     double findMedian()
     {
-        return 0;
+        if (maxHeap.size() == minHeap.size())
+            return (maxHeap.top() + minHeap.top()) / 2.0;
+        return maxHeap.top();
     }
 };
 
@@ -61,7 +86,8 @@ void check(double got, double exp, const string &label)
 MedianFinder build(const vector<int> &v)
 {
     MedianFinder m;
-    for (int x : v) m.addNum(x);
+    for (int x : v)
+        m.addNum(x);
     return m;
 }
 
@@ -75,12 +101,33 @@ int main()
     m1.addNum(3);
     check(m1.findMedian(), 2.0, "case3");
 
-    { MedianFinder m = build({5, 15, 1, 3});            check(m.findMedian(), 4.0, "case4"); }
-    { MedianFinder m = build({2, 2, 2});                check(m.findMedian(), 2.0, "case5"); }
-    { MedianFinder m = build({1, 3, 5, 8, 15});         check(m.findMedian(), 5.0, "case6"); }
-    { MedianFinder m = build({10, 9, 8, 7, 6, 5});      check(m.findMedian(), 7.5, "case7"); }
-    { MedianFinder m = build({-1, -2, -3, -4});         check(m.findMedian(), -2.5, "case8"); }
-    { MedianFinder m = build({-5, 10});                 check(m.findMedian(), 2.5, "case9"); }
-    { MedianFinder m = build({2000000000, 2000000000}); check(m.findMedian(), 2000000000.0, "case10"); }
+    {
+        MedianFinder m = build({5, 15, 1, 3});
+        check(m.findMedian(), 4.0, "case4");
+    }
+    {
+        MedianFinder m = build({2, 2, 2});
+        check(m.findMedian(), 2.0, "case5");
+    }
+    {
+        MedianFinder m = build({1, 3, 5, 8, 15});
+        check(m.findMedian(), 5.0, "case6");
+    }
+    {
+        MedianFinder m = build({10, 9, 8, 7, 6, 5});
+        check(m.findMedian(), 7.5, "case7");
+    }
+    {
+        MedianFinder m = build({-1, -2, -3, -4});
+        check(m.findMedian(), -2.5, "case8");
+    }
+    {
+        MedianFinder m = build({-5, 10});
+        check(m.findMedian(), 2.5, "case9");
+    }
+    {
+        MedianFinder m = build({2000000000, 2000000000});
+        check(m.findMedian(), 2000000000.0, "case10");
+    }
     return 0;
 }
