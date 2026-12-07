@@ -7,7 +7,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 SAFAR (March: khaali folder)  ->  aaj (5-Dec)
   Java + Spring poora · LLD 11 · 6 project
   HLD: 24 design (main file + hand notes) · 24 POORA (FR se ant tak + API) · 24/24 ka round ho gaya (11 docs 6-Dec) · har file ka kram: Ek nazar -> FR / NFR / Numbers / API -> kadam (6-Dec, alag Round paragraph hata) · FR / NFR naye saanche (SCALD) me 23 · 19 foundation · 7 hands-on
-  DSA: 18 pattern · 197 problem + 182 REDO = 379 .cpp · pattern sheet (22 file, 192 sawaal)
+  DSA: 18 pattern · 197 problem + 182 REDO = 379 .cpp · pattern sheet (23 file, 192 sawaal)
   STAR 12 kahani · PR review framework · DB internals
 ```
 
@@ -16,10 +16,10 @@ SAFAR (March: khaali folder)  ->  aaj (5-Dec)
 # 1. [DSA](08_DSA) — 18 pattern · 197 problem + 182 REDO = 379 .cpp
 **Kya:** pattern-wise solved problems (sirf C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya nahi, sirf REVISE + redo.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 22 file, 192 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (kadam-ba-kadam; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 23 file, 192 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (kadam-ba-kadam; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
   - **Shuru yahan:** [00 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURU.md) (PEHLE YE, "n kitna?" se shuru · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
   - **Pattern nahi baja / galat baja:** [00 BRUTE](08_DSA/00_PATTERN_SHEET/00_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna; 6-Dec)
-  - **Chhoti tricks:** [00 TRICKS](08_DSA/00_PATTERN_SHEET/00_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list · maximum team size; 7-Dec)
+  - **Chhoti tricks:** [00 TRICKS](08_DSA/00_PATTERN_SHEET/00_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list; 7-Dec) · naya pattern [20 SORT + BOUND](08_DSA/00_PATTERN_SHEET/20_SORT_BOUND.md) (maximum team size)
   - **OA ke din:** [19 OA syntax](08_DSA/00_PATTERN_SHEET/19_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java)
 - **Java me DSA:** [01_JAVA/10_DSA_IN_JAVA](01_JAVA/10_DSA_IN_JAVA) (kiye hue sawaal Java me, syntax ka haath)
 
