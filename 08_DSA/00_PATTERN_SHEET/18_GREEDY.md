@@ -91,6 +91,17 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+>
+> **FARTHEST YAAD NA AAYE TO: BRUTE SE SEEDHI** (Arpan, 7-Dec raat)
+> - sawaal haan / na maang raha: ya to pahunch sakte ho ya nahi.
+> - 2 se main index 1 pe ya index 2 pe kood sakta hoon. choice hai mere paas, to ye recursion hai, ped ban raha.
+> - index 0 se chalaunga. index nums.size() tak pahunch gaya to return true, warna recursion call karta jaayega (kood = index + nums[index]).
+> - nums[index] == 0: last pe khada to true, nahi to false, kyunki 0 se aage kabhi kood nahi sakta.
+> - ped me same index baar-baar aaye to DP me store kar lunga.
+> - for loop se bhi: har index se poochho "tu mujhe kahan tak phenk sakta hai", max = max(max, i + nums[i]). max aakhri index tak pahuncha to true, nahi to nahi.
+> - [3,2,1,0,4]: max ghoom-phir ke 3 pe hi. i = 4 pe for loop pahuncha hai, max nahi. i max se aage nikal gaya to return false.
+> - pattern pehle se dimaag me tha tabhi nikla. DP se seedha for loop invent karna mere liye impossible.
+>
 > 1. sheet wala input: [2,3,1,1,4]. index aur nums likho, teesri kataar: yahan se sabse door kaunsa INDEX (kadam nahi, to i ka kya?).
 > 2. ab tak ka sabse door ek jagah likho, shuru me kitna?
 > 3. har index pe do kaam: (a) kya main is index tak pahuncha bhi? (b) sabse door update. pehle kaunsa?
