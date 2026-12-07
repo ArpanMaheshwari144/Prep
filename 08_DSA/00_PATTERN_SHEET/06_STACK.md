@@ -36,7 +36,7 @@ sign (< ya >) copy-pen pe ek dry run me pakad aata ("chhota aaya to kise pop?").
 >
 > </details>
 
-**★ MILTE-JULTE** (histogram vs container / trapping): 00_SHURU me NAAM-SE-CONFUSE A dekh.
+**★ MILTE-JULTE** (histogram vs container / trapping): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE A dekh.
 
 **★ YAHAN NAHI MILEGI:** generate parentheses   ->  PATTERN 16 (BACKTRACKING)
 valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choose)

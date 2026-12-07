@@ -1,7 +1,7 @@
 # TRICKS (chhoti cheezein jahan fisalte hain)
 
 > 7-Dec bani. Pattern nahi, CHHOTI trick: bada idea yaad rehta, fisalan yahin hoti (index ya count, `>` ya `>=`, kaunsi list).
-> Brute ka tareeka alag file: [00_BRUTE](00_BRUTE.md).
+> Brute ka tareeka alag file: [02_BRUTE](02_BRUTE.md).
 
 ---
 
@@ -68,4 +68,4 @@ YAAD:  "KHATAM" gino -> ENDS list, usme X ka START
 > **Bachaav:** har bound ke upar comment: "kaunsi list, X ka kaunsa number"
 > `// X ka START, ENDS me -> kitne pehle khatam` · `// X ka END, STARTS me -> kitne baad shuru`
 
-Misaal: MAXIMUM TEAM SIZE -> poora block [20_SORT_BOUND](20_SORT_BOUND.md).
+Misaal: MAXIMUM TEAM SIZE -> poora block [19_SORT_BOUND](../19_SORT_BOUND.md).

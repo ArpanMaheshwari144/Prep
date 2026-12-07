@@ -27,10 +27,10 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 ```
 > Detail neeche: DECISION (input + signal table) · EDGE kyun fisalta · NAAM-SE-CONFUSE (A-E) · phir 18 pattern.
 
-## ★ BRUTE KAB / KAISE -> ab alag file [00_BRUTE](00_BRUTE.md) (pehchaan, 3 khaane, andar kya dekhna, lipta sawaal kholna)
-## ★ TRICKS -> alag file [00_TRICKS](00_TRICKS.md) (bound ki ungli table · "pehle khatam / baad shuru" = X ka number ulti list me) · naya pattern [20 SORT + BOUND](20_SORT_BOUND.md) (maximum team size)
+## ★ BRUTE KAB / KAISE -> ab alag file [02_BRUTE](../02_BRUTE.md) (pehchaan, 3 khaane, andar kya dekhna, lipta sawaal kholna)
+## ★ TRICKS -> alag file [03_TRICKS](../03_TRICKS.md) (bound ki ungli table · "pehle khatam / baad shuru" = X ka number ulti list me) · naya pattern [19 SORT + BOUND](../19_SORT_BOUND.md) (maximum team size)
 
-## ★ OA KE TOOLS -> ab [19_JAVA_SYNTAX_OA](19_JAVA_SYNTAX_OA.md) me sabse upar (C++ wale: stringstream, getline, minus %, time). OA ke din ek hi file: C++ + Java.
+## ★ OA KE TOOLS -> ab [04_JAVA_SYNTAX_OA](../04_JAVA_SYNTAX_OA.md) me sabse upar (C++ wale: stringstream, getline, minus %, time). OA ke din ek hi file: C++ + Java.
 
 ---
 
@@ -290,22 +290,22 @@ string shiftBack(string s, int k) {
 
 ## 18 PATTERN FILE
 
-- [01_TWO_POINTER](01_TWO_POINTER.md)
-- [02_SLIDING_WINDOW](02_SLIDING_WINDOW.md)
-- [03_HASHING](03_HASHING.md)
-- [04_PREFIX_SUM](04_PREFIX_SUM.md)
-- [05_MATRIX](05_MATRIX.md)
-- [06_STACK](06_STACK.md)
-- [07_BINARY_SEARCH](07_BINARY_SEARCH.md)
-- [08_LINKED_LIST](08_LINKED_LIST.md)
-- [09_DESIGN](09_DESIGN.md)
-- [10_KADANE](10_KADANE.md)
-- [11_BIT_MANIPULATION](11_BIT_MANIPULATION.md)
-- [12_TREES](12_TREES.md)
-- [13_GRAPHS](13_GRAPHS.md)
-- [14_HEAP](14_HEAP.md)
-- [15_INTERVALS](15_INTERVALS.md)
-- [16_BACKTRACKING](16_BACKTRACKING.md)
-- [17_DP](17_DP.md)
-- [18_GREEDY](18_GREEDY.md)
-- [19_JAVA_SYNTAX_OA](19_JAVA_SYNTAX_OA.md) (OA ka sab syntax: upar C++ ke OA tools (stringstream, getline, minus %, time), phir Java: list, map, entrySet, sort, PQ, StringBuilder + jaal)
+- [01_TWO_POINTER](../01_TWO_POINTER.md)
+- [02_SLIDING_WINDOW](../02_SLIDING_WINDOW.md)
+- [03_HASHING](../03_HASHING.md)
+- [04_PREFIX_SUM](../04_PREFIX_SUM.md)
+- [05_MATRIX](../05_MATRIX.md)
+- [06_STACK](../06_STACK.md)
+- [07_BINARY_SEARCH](../07_BINARY_SEARCH.md)
+- [08_LINKED_LIST](../08_LINKED_LIST.md)
+- [09_DESIGN](../09_DESIGN.md)
+- [10_KADANE](../10_KADANE.md)
+- [11_BIT_MANIPULATION](../11_BIT_MANIPULATION.md)
+- [12_TREES](../12_TREES.md)
+- [13_GRAPHS](../13_GRAPHS.md)
+- [14_HEAP](../14_HEAP.md)
+- [15_INTERVALS](../15_INTERVALS.md)
+- [16_BACKTRACKING](../16_BACKTRACKING.md)
+- [17_DP](../17_DP.md)
+- [18_GREEDY](../18_GREEDY.md)
+- [04_JAVA_SYNTAX_OA](../04_JAVA_SYNTAX_OA.md) (OA ka sab syntax: upar C++ ke OA tools (stringstream, getline, minus %, time), phir Java: list, map, entrySet, sort, PQ, StringBuilder + jaal)

@@ -1,15 +1,15 @@
-## PATTERN 20 — SORT + BOUND (7-Dec, naya)
+## PATTERN 19 — SORT + BOUND (7-Dec, naya)
 
 > Kab: har cheez (banda / interval) ke liye "kitne usse chhote / pehle / baad" GINNA hai. Brute = har ek pe khade hoke baaki sab gino (n^2).
 > Baar-baar SAME kaam = har baar poori list ghoomna -> list ek baar SORT karke rakho, phir har ginti BOUND se (log n). Kul n log n.
-> Bound ki ungli table + "pehle khatam / baad shuru" = [00_TRICKS](00_TRICKS.md). Pehchaan ka tareeka = [00_BRUTE](00_BRUTE.md).
+> Bound ki ungli table + "pehle khatam / baad shuru" = [03_TRICKS](00_SHURUAAT/03_TRICKS.md). Pehchaan ka tareeka = [02_BRUTE](00_SHURUAAT/02_BRUTE.md).
 > Pehla sawaal: MAXIMUM TEAM SIZE (Walmart OA). Aur aise sawaal aayein to yahin judenge.
 
 ████████████████████████████████████████████████
 
-### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)  = EK BANDA brute (har bande ko X) + [TRICK 2](00_TRICKS.md) (bound, ulti list)
+### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)  = EK BANDA brute (har bande ko X) + [TRICK 2](00_SHURUAAT/03_TRICKS.md) (bound, ulti list)
 
-Code: [15_INTERVALS/05_maximum_team_size.cpp](../15_INTERVALS/05_maximum_team_size.cpp). Na intervals ka sawaal, na two pointer: har bande pe khade hoke ginti, ginti tez = sort + bound.
+Code: [19_SORT_BOUND/01_maximum_team_size.cpp](../19_SORT_BOUND/01_maximum_team_size.cpp). Na intervals ka sawaal, na two pointer: har bande pe khade hoke ginti, ginti tez = sort + bound.
 
 **SAWAAL** n employees, i-th `startTime[i]` se `endTime[i]` tak kaam karta. Do employee tabhi baat kar sakte jab working hours OVERLAP karein. Team tabhi banti jab team ka KAM SE KAM EK employee baaki SAB se baat kar sake. Aisi team ka maximum size lautao.
 
@@ -33,7 +33,7 @@ time:  1  2  3  4  5  6  7  8
 > 2. "kam se kam EK employee" = koi ek anjaan -> use kya naam doge? ek cheez chunni hai ya kram? kaunsa khaana (banda / jodi / tukda)?
 > 3. X ko pakad ke: team me kaun aa sakta? kaun NAHI aa sakta? (do tarah ke log jo X se kabhi nahi milte)
 > 4. team(X) = n - ? - ?  ->  pehle haath se gino, har bande ko X bana ke. sabka max.
-> 5. ab ginti tez: "X se pehle khatam" gin-ne ke liye kaunsi list sort karoge? usme X ka kaunsa number? kaunsa bound? ([00_TRICKS](00_TRICKS.md) TRICK 1 + 2 dekh)
+> 5. ab ginti tez: "X se pehle khatam" gin-ne ke liye kaunsi list sort karoge? usme X ka kaunsa number? kaunsa bound? ([03_TRICKS](00_SHURUAAT/03_TRICKS.md) TRICK 1 + 2 dekh)
 > 6. "X ke baad shuru" ke liye kaunsi list, X ka kaunsa number, kaunsa bound, aur n se kya karna?
 > 7. dushman: `[1,100] [200,201] [200,202] [200,203]` banao. sabse LAMBA dabba ka team kitna? jawab kitna?
 > 8. neeche ke dry run se milao.

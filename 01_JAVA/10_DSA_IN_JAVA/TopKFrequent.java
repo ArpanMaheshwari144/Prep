@@ -1,7 +1,7 @@
 // ============================================================
 // DSA IN JAVA: logic pehle se aata (C++ me 14_HEAP/06 kiya), haath Java pe chalane ke liye.
 // Sheet MAT dekh. Atke to compiler ki laal line padh, wahin theek kar.
-// Java syntax sheet = 08_DSA/00_PATTERN_SHEET/19_JAVA_SYNTAX_OA.md (sirf ant me milane ko)
+// Java syntax sheet = 08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md (sirf ant me milane ko)
 // ============================================================
 // TOP K FREQUENT ELEMENTS (LC-347)
 // nums[] aur k diya hai. Sabse zyada baar aane wale k numbers lautao (kram koi bhi).

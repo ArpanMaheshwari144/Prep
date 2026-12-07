@@ -7,20 +7,20 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 SAFAR (March: khaali folder)  ->  aaj (5-Dec)
   Java + Spring poora · LLD 11 · 6 project
   HLD: 24 design (main file + hand notes) · 24 POORA (FR se ant tak + API) · 24/24 ka round ho gaya (11 docs 6-Dec) · har file ka kram: Ek nazar -> FR / NFR / Numbers / API -> kadam (6-Dec, alag Round paragraph hata) · FR / NFR naye saanche (SCALD) me 23 · 19 foundation · 7 hands-on
-  DSA: 18 pattern · 197 problem + 182 REDO = 379 .cpp · pattern sheet (23 file, 192 sawaal)
+  DSA: 19 pattern · 197 problem + 182 REDO = 379 .cpp · pattern sheet (23 file, 192 sawaal)
   STAR 12 kahani · PR review framework · DB internals
 ```
 
 ---
 
-# 1. [DSA](08_DSA) — 18 pattern · 197 problem + 182 REDO = 379 .cpp
+# 1. [DSA](08_DSA) — 19 pattern · 197 problem + 182 REDO = 379 .cpp
 **Kya:** pattern-wise solved problems (sirf C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya nahi, sirf REVISE + redo.
 
 - ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 23 file, 192 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (kadam-ba-kadam; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
-  - **Shuru yahan:** [00 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURU.md) (PEHLE YE, "n kitna?" se shuru · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
-  - **Pattern nahi baja / galat baja:** [00 BRUTE](08_DSA/00_PATTERN_SHEET/00_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna; 6-Dec)
-  - **Chhoti tricks:** [00 TRICKS](08_DSA/00_PATTERN_SHEET/00_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list; 7-Dec) · naya pattern [20 SORT + BOUND](08_DSA/00_PATTERN_SHEET/20_SORT_BOUND.md) (maximum team size)
-  - **OA ke din:** [19 OA syntax](08_DSA/00_PATTERN_SHEET/19_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java)
+  - **Shuru yahan:** [01 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/01_SHURU.md) (PEHLE YE, "n kitna?" se shuru · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
+  - **Pattern nahi baja / galat baja:** [02 BRUTE](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/02_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna; 6-Dec)
+  - **Chhoti tricks:** [03 TRICKS](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/03_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list; 7-Dec) · naya pattern [19 SORT + BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (maximum team size)
+  - **OA ke din:** [04 OA syntax](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java)
 - **Java me DSA:** [01_JAVA/10_DSA_IN_JAVA](01_JAVA/10_DSA_IN_JAVA) (kiye hue sawaal Java me, syntax ka haath)
 
 | # | Pattern (sheet) | Problems (code) | REDO | | # | Pattern (sheet) | Problems (code) | REDO |
@@ -34,6 +34,7 @@ SAFAR (March: khaali folder)  ->  aaj (5-Dec)
 | 07 | [BINARY_SEARCH](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) | [13](08_DSA/07_BINARY_SEARCH) | 12 | | 16 | [BACKTRACKING](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) | [9](08_DSA/16_BACKTRACKING) | 9 |
 | 08 | [LINKED_LIST](08_DSA/00_PATTERN_SHEET/08_LINKED_LIST.md) | [14](08_DSA/08_LINKED_LIST) | 9 | | 17 | [DP](08_DSA/00_PATTERN_SHEET/17_DP.md) | [20](08_DSA/17_DP) | 23 |
 | 09 | [DESIGN](08_DSA/00_PATTERN_SHEET/09_DESIGN.md) | [3](08_DSA/09_DESIGN) | 7 | | 18 | [GREEDY](08_DSA/00_PATTERN_SHEET/18_GREEDY.md) | [7](08_DSA/18_GREEDY) | 7 |
+| | | | | | 19 | [SORT_BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (7-Dec) | [1](08_DSA/19_SORT_BOUND) | 0 |
 
 ---
 
@@ -141,7 +142,7 @@ SAFAR (March: khaali folder)  ->  aaj (5-Dec)
 
 - **[08_TESTING](01_JAVA/08_TESTING)** — [unit testing (JUnit + Mockito)](01_JAVA/08_TESTING/01_unit_testing_mockito.md)
 
-- **[09_SYSTEM_WRITE](01_JAVA/09_SYSTEM_WRITE)** — CodeSignal / Airbnb jaisa round: class ke method likho, tests pass karo — [L1 Wallet](01_JAVA/09_SYSTEM_WRITE/L1_Wallet.java) · [Autodesk Banking](01_JAVA/09_SYSTEM_WRITE/Autodesk_Banking.java) · [Autodesk Working Hours](01_JAVA/09_SYSTEM_WRITE/Autodesk_WorkingHours.java) · [Working Hours L2](01_JAVA/09_SYSTEM_WRITE/Autodesk_WorkingHours_L2.java) · syntax sheet = [19 OA syntax (C++ + Java)](08_DSA/00_PATTERN_SHEET/19_JAVA_SYNTAX_OA.md)
+- **[09_SYSTEM_WRITE](01_JAVA/09_SYSTEM_WRITE)** — CodeSignal / Airbnb jaisa round: class ke method likho, tests pass karo — [L1 Wallet](01_JAVA/09_SYSTEM_WRITE/L1_Wallet.java) · [Autodesk Banking](01_JAVA/09_SYSTEM_WRITE/Autodesk_Banking.java) · [Autodesk Working Hours](01_JAVA/09_SYSTEM_WRITE/Autodesk_WorkingHours.java) · [Working Hours L2](01_JAVA/09_SYSTEM_WRITE/Autodesk_WorkingHours_L2.java) · syntax sheet = [19 OA syntax (C++ + Java)](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md)
 
 - **[10_DSA_IN_JAVA](01_JAVA/10_DSA_IN_JAVA)** — DSA ke kiye hue sawaal Java me (OA ke liye haath chalana): [JumpGameII](01_JAVA/10_DSA_IN_JAVA/JumpGameII.java) · [TopKFrequent](01_JAVA/10_DSA_IN_JAVA/TopKFrequent.java).
 

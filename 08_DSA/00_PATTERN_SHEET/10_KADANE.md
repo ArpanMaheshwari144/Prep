@@ -20,7 +20,7 @@
 >
 > </details>
 
-**★ MILTE-JULTE (max sum vs count sum == K):** 00_SHURU me NAAM-SE-CONFUSE C dekh.
+**★ MILTE-JULTE (max sum vs count sum == K):** 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.
 
 
 

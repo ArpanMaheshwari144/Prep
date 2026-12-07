@@ -6,7 +6,7 @@
 >
 > **KAB:** "pehle dekha?" · "jodi / complement hai?" · "kitni baar aaya?" · grouping (anagram)
 
-**★ MILTE-JULTE** (longest consecutive vs LIS): 00_SHURU me NAAM-SE-CONFUSE B dekh.
+**★ MILTE-JULTE** (longest consecutive vs LIS): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE B dekh.
 
 ### COMMON SKELETON (seen / complement / count family -- ek pass):
 
@@ -774,7 +774,7 @@ kul alert = 1
 > </details>
 
 > [!IMPORTANT]
-> pench: beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURU me NAAM-SE-CONFUSE E)
+> pench: beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)
 
 **CODE**
 ```cpp

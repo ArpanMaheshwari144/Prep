@@ -17,7 +17,7 @@
 >
 > </details>
 
-**★ MILTE-JULTE** (container / trapping / histogram): 00_SHURU me NAAM-SE-CONFUSE A dekh.
+**★ MILTE-JULTE** (container / trapping / histogram): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE A dekh.
 
 
 

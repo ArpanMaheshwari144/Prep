@@ -1,7 +1,7 @@
 // ============================================================
 // DSA IN JAVA (Arpan 3-Dec raat): logic pehle se aata, haath Java pe chalane ke liye.
 // Sheet MAT dekh. Atke to compiler ki laal line padh, wahin theek kar.
-// Java syntax sheet = 08_DSA/00_PATTERN_SHEET/19_JAVA_SYNTAX_OA.md (sirf ant me milane ko)
+// Java syntax sheet = 08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md (sirf ant me milane ko)
 // ============================================================
 // JUMP GAME II (LC-45) — C++ wala tune aaj 12/12 kiya, ab wahi Java me
 // nums[i] = us index se max kitna kood sakte. last index tak KAM SE KAM kitni chhalaang?
