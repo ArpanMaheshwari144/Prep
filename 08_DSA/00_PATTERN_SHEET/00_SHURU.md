@@ -28,6 +28,7 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 > Detail neeche: DECISION (input + signal table) · EDGE kyun fisalta · NAAM-SE-CONFUSE (A-E) · phir 18 pattern.
 
 ## ★ BRUTE KAB / KAISE -> ab alag file [00_BRUTE](00_BRUTE.md) (pehchaan, 3 khaane, andar kya dekhna, lipta sawaal kholna)
+## ★ TRICKS -> alag file [00_TRICKS](00_TRICKS.md) (bound ki ungli table · "pehle khatam / baad shuru" = X ka number ulti list me · MAXIMUM TEAM SIZE poora block)
 
 ## ★ OA KE TOOLS -> ab [19_JAVA_SYNTAX_OA](19_JAVA_SYNTAX_OA.md) me sabse upar (C++ wale: stringstream, getline, minus %, time). OA ke din ek hi file: C++ + Java.
 
