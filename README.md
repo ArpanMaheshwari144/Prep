@@ -4,24 +4,31 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 **Har heading/link click → seedha wahi note ya folder khul jaata.** Har section ke saath **Kya hai** + **Kyu matter karta** likha hai — kholne se pehle hi pata chal jaaye.
 
 ```
-SAFAR (March: khaali folder)  ->  aaj (5-Dec)
+SAFAR (March: khaali folder)  ->  aaj (8-Dec)
   Java + Spring poora · LLD 11 · 6 project
-  HLD: 24 design (main file + hand notes) · 24 POORA (FR se ant tak + API) · 24/24 ka round ho gaya (11 docs 6-Dec) · har file ka kram: Ek nazar -> FR / NFR / Numbers / API -> kadam (6-Dec, alag Round paragraph hata) · FR / NFR naye saanche (SCALD) me 23 · 19 foundation · 7 hands-on
-  DSA: 19 pattern · 197 problem + 182 REDO = 379 .cpp · pattern sheet (23 file, 192 sawaal)
+  HLD: 24 design (main file + hand notes) · 24/24 POORA + round (aakhri 11 docs 6-Dec) · har file: Ek nazar -> FR / NFR / Numbers / API -> kadam · 19 foundation · 7 hands-on · agla NAYA design: Google Maps
+  DSA: 19 pattern · 197 problem + 184 REDO = 381 .cpp · pattern sheet (23 file, 193 sawaal) · 61 sawaal me CODE KA DHAANCHA (8-Dec)
   STAR 12 kahani · PR review framework · DB internals
+
+ROZ KA KRAM (8-Dec se)
+  1. SUBAH DSA: ek REDO (C++) ya ek GINTI sawaal (Java), COPY GATE ke saath
+  2. GRILL: pattern bolo -> "brute kya?" -> copy pe chhota phir bada example -> tab pattern pakka
+  3. HLD: naya design (pehla Google Maps), purana ratna band
+  4. SHAAM: Java / Spring rotation (2-3 file)
+  COPY GATE = code se pehle 3 line: chhota example + haath ka jawab · bada example + jawab · phir pattern
 ```
 
 ---
 
-# 1. [DSA](08_DSA) — 19 pattern · 197 problem + 182 REDO = 379 .cpp
-**Kya:** pattern-wise solved problems (sirf C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya nahi, sirf REVISE + redo.
+# 1. [DSA](08_DSA) — 19 pattern · 197 problem + 184 REDO = 381 .cpp
+**Kya:** pattern-wise solved problems (C++, aur kuch Java me) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya content nahi: REVISE + redo + code, har sawaal pe pehle copy.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 23 file, 192 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (kadam-ba-kadam; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 23 file, 193 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (ek example + band "Kya dikha" + **CODE KA DHAANCHA**: for / if / while code ke hi naam se, jahan do raaste wahan dono vikalp "is example pe copy pe chala"; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
   - **Shuru yahan:** [01 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/01_SHURU.md) (PEHLE YE, "n kitna?" se shuru · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
   - **Pattern nahi baja / galat baja:** [02 BRUTE](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/02_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna; 6-Dec)
   - **Chhoti tricks:** [03 TRICKS](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/03_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list; 7-Dec) · naya pattern [19 SORT + BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (maximum team size)
   - **OA ke din:** [04 OA syntax](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java)
-- **Java me DSA:** [01_JAVA/10_DSA_IN_JAVA](01_JAVA/10_DSA_IN_JAVA) (kiye hue sawaal Java me, syntax ka haath)
+- **Java me DSA:** [01_JAVA/10_DSA_IN_JAVA](01_JAVA/10_DSA_IN_JAVA) (jump game II, top K frequent, max satisfaction 13/13 = round wala sawaal; roz ek GINTI sawaal Java me, COPY GATE ke saath)
 
 | # | Pattern (sheet) | Problems (code) | REDO | | # | Pattern (sheet) | Problems (code) | REDO |
 |---|---------|----------|------|---|---|---------|----------|------|
@@ -29,8 +36,8 @@ SAFAR (March: khaali folder)  ->  aaj (5-Dec)
 | 02 | [SLIDING_WINDOW](08_DSA/00_PATTERN_SHEET/02_SLIDING_WINDOW.md) | [17](08_DSA/02_SLIDING_WINDOW) | 13 | | 11 | [BIT_MANIPULATION](08_DSA/00_PATTERN_SHEET/11_BIT_MANIPULATION.md) | [1](08_DSA/11_BIT_MANIPULATION) | 2 |
 | 03 | [HASHING](08_DSA/00_PATTERN_SHEET/03_HASHING.md) | [16](08_DSA/03_HASHING) | 18 | | 12 | [TREES](08_DSA/00_PATTERN_SHEET/12_TREES.md) | [17](08_DSA/12_TREES) | 7 |
 | 04 | [PREFIX_SUM](08_DSA/00_PATTERN_SHEET/04_PREFIX_SUM.md) | [7](08_DSA/04_PREFIX_SUM) | 11 | | 13 | [GRAPHS](08_DSA/00_PATTERN_SHEET/13_GRAPHS.md) | [13](08_DSA/13_GRAPHS) | 12 |
-| 05 | [MATRIX](08_DSA/00_PATTERN_SHEET/05_MATRIX.md) | [4](08_DSA/05_MATRIX) | 7 | | 14 | [HEAP](08_DSA/00_PATTERN_SHEET/14_HEAP.md) | [9](08_DSA/14_HEAP) | 7 |
-| 06 | [STACK](08_DSA/00_PATTERN_SHEET/06_STACK.md) | [15](08_DSA/06_STACK) | 9 | | 15 | [INTERVALS](08_DSA/00_PATTERN_SHEET/15_INTERVALS.md) | [4](08_DSA/15_INTERVALS) | 5 |
+| 05 | [MATRIX](08_DSA/00_PATTERN_SHEET/05_MATRIX.md) | [4](08_DSA/05_MATRIX) | 7 | | 14 | [HEAP](08_DSA/00_PATTERN_SHEET/14_HEAP.md) | [9](08_DSA/14_HEAP) | 8 |
+| 06 | [STACK](08_DSA/00_PATTERN_SHEET/06_STACK.md) | [15](08_DSA/06_STACK) | 9 | | 15 | [INTERVALS](08_DSA/00_PATTERN_SHEET/15_INTERVALS.md) | [4](08_DSA/15_INTERVALS) | 6 |
 | 07 | [BINARY_SEARCH](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) | [13](08_DSA/07_BINARY_SEARCH) | 12 | | 16 | [BACKTRACKING](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) | [9](08_DSA/16_BACKTRACKING) | 9 |
 | 08 | [LINKED_LIST](08_DSA/00_PATTERN_SHEET/08_LINKED_LIST.md) | [14](08_DSA/08_LINKED_LIST) | 9 | | 17 | [DP](08_DSA/00_PATTERN_SHEET/17_DP.md) | [20](08_DSA/17_DP) | 23 |
 | 09 | [DESIGN](08_DSA/00_PATTERN_SHEET/09_DESIGN.md) | [3](08_DSA/09_DESIGN) | 7 | | 18 | [GREEDY](08_DSA/00_PATTERN_SHEET/18_GREEDY.md) | [7](08_DSA/18_GREEDY) | 7 |
