@@ -790,18 +790,37 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [-2,0,0,2,2] likh. sorted hai? na hota to pehle kya karte?
-> 2. i = 0 fix: baaki do ka jod kitna chahiye, nikaal. ye kaunsa purana sawaal bana?
-> 3. low aur high kahan se? (fixed wala dobara na aaye) likh. jod milao, chhota/bada pe hilao
-> 4. mila to triplet likh. low ke aage same number? high ke peeche same? skip kar, dono kahan rukte likh
-> 5. skip ke baad low/high pe kaunsa number khada? wahi jodi phir milegi? kya karna padega? dekh
-> 6. skip me nums[low + 1] padhne se pehle kya jaancho? [-2,1,1] pe low aakhri khaane pe aa gaya to? dekh
-> 7. agla i: pichhle i jaisa number ho to? i = 0 pe pichhla khaana hai bhi? dekh
-> 8. nums = [-1,-1,0,1]: har i fix kar, BINA kisi skip ke dry run kar: [-1,0,1] kitni baar likha gaya, kis-kis i pe? dekh
+> Copy pe likh: nums = [-2,-2,0,2,2]. Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> teen ka jod 0 + ek group do baar nahi -> sort, ek number pakka, baaki do = two sum II (do ungli); dohraaya number chhodo
+>
+> </details>
+>
+> **Code ka dhaancha** (`(...)` tu bhar, values nahi):
+> ```
+> sort
+> for i                          <- ek number pakka
+>     if (...) continue          <- pakka wala pichhle jaisa?
+>     low, high, sum             <- kahan se? sum kitna?
+>     while (...)
+>         if (jod == sum)        <- mila: ans me daalo
+>             while (...) low++  <- dohraav chhodo
+>             while (...) high-- <- dohraav chhodo
+>             low ..., high ...  <- phir kya?
+>         else if (...)  low ...
+>         else           high ...
+> ```
+>
+> **★ Sirf jaal copy pe** (isi [-2,-2,0,2,2] pe):
+> - i = 0 pe jodi mili, skip ke baad low / high kis index pe? wahin se chala to kya hoga?
+> - skip ke while me do shartein: kaunsi pehle, aur kyun? (low aakhri index pe ho to?)
+> - i = 1 bhi -2: use bhi pakka kiya to kya hua?
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: match pe sirf skip loop, uske baad `low++` / `high--` nahi
->   **Copy pe:** wahi array, i = 0: low 1 / high 4 pe 0 + 2 = 2 mila. skip loop chalao: low aur high kahan rukte? un khaanon pe kya number hai? bina aage badhe wahi jodi phir milegi? dekh.
+>   **Copy pe:** nums = [-2,0,0,2,2], i = 0: low 1 / high 4 pe 0 + 2 = 2 mila. skip loop chalao: low aur high kahan rukte? un khaanon pe kya number hai? bina aage badhe wahi jodi phir milegi? dekh.
 > - Pehle likha tha: `nums[low] == nums[low + 1] && low < high`
 >   **Copy pe:** nums = [-2,1,1]: i = 0, low 1 high 2 pe 1 + 1 = 2 mila. skip me low 2 pe aaya. ab galat kram se pehle nums[low + 1] = nums[3] padha: array me khaana 3 hai? dekh kaunsi shart pehle.
 > - Pehle likha tha: `nums[i] == nums[i - 1]` bina `i > 0`
@@ -812,7 +831,7 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 > - match pe sirf skip loop, uske baad `low++` / `high--` nahi  ->  **Sahi:** skip ke baad bhi `low++`, `high--`  **Kyun:** skip loop aakhri copy pe rukta, naye number pe nahi; warna wahi triplet dobara.
 > - `nums[low] == nums[low + 1] && low < high`  ->  **Sahi:** `low < high && nums[low] == nums[low + 1]`  **Kyun:** pehle range dekho, warna `low + 1` bahar padhta.
 > - `nums[i] == nums[i - 1]` bina `i > 0`  ->  **Sahi:** `i > 0 && nums[i] == nums[i - 1]`  **Kyun:** i = 0 pe `nums[-1]` padhta.
-> - Kadam 8: bina skip [-1,0,1] do baar (i = 0 aur i = 1 dono pe). Isliye 3SUM me skip HAAN, two sum II me nahi.
+> - ★ teesra (i = 1 bhi -2): bina skip [-2,0,2] do baar (i = 0 aur i = 1 dono pe). Isliye 3SUM me skip HAAN, two sum II me nahi.
 >
 > </details>
 
