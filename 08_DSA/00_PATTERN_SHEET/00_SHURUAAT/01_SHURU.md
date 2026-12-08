@@ -23,6 +23,9 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 4. Pattern nahi aaya -> BRUTE likho -> "baar-baar SAME kya nikal raha?" -> use STORE karo -> wo DS = pattern
 5. "X jaisa hai, bas ye badla" laga -> poochho: X me jo THI HI NAHI, wo line kya hai? (edge wahin)
 5b. Code se PEHLE: COPY PE CHALAO, sabse chhota example (2 min). Sheet ka "COPY PE CHALAO" dekh: wahi detail fisalti hai
+5c. Pehle CHHOTE example pe code saaf karo, phir BADE example pe chalao. Chhote me sahi lagne wali cheez bade me
+    toot sakti (Okta 8-Dec: 3 din pe "2 x first" sahi laga, kyunki wahan 2 DIKHA; GINNA tha. 5 din 10 9 10 9 10
+    pe pakda gaya). Library ka nahi, jaldbaazi ka khel. Example me jo number dikhe, wo ginti hai ya pakka? poochho.
 6. Code ke BAAD, submit se pehle: us pattern block ki ★ EDGE line + ek chhota dushman-example chalao
 ```
 > Detail neeche: DECISION (input + signal table) · EDGE kyun fisalta · NAAM-SE-CONFUSE (A-E) · phir 18 pattern.
