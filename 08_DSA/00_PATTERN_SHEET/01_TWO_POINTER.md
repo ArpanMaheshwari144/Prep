@@ -978,7 +978,7 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 > ```
 > left, right, leftMax, rightMax, ans  <- max shuru me kya? (abhi koi deewar nahi dekhi)
 > while (left < right  ya  <=)         <- [4,1,4,1] me ungli kahan milti, wahan paani ho sakta?
->     if (height[l] <= height[r]  ya  leftMax <= rightMax)
+>     if (height[left] <= height[right]  ya  leftMax <= rightMax)
 >                                      <- faisla deewar pe ya max pe? dono se chala, khamba 1 ka paani?
 >         if (leftMax > height[left])  <- peeche ki sabse oonchi deewar mujhse oonchi? tabhi paani;
 >                                         barabar ya neechi ho to paani beh jaata

@@ -727,7 +727,7 @@ cost 25, 23, 18, 24 -> sabse chhoti 18 -> jawab 18. 14 aur 18 do alag jawab nahi
 > **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
 > solve(mid): sum, count = 0  ya  1
->     for x: sum += x;  if (sum > mid) count++, sum = 0  ya  x
+>     for i: sum += nums[i];  if (sum > mid) count++, sum = 0  ya  nums[i]
 >                                             <- mid 3: limit todne wala 2 kis tukde me gina?
 >     return count <= k
 > ```

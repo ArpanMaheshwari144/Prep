@@ -310,8 +310,8 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 > **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
 > mp, sum, count;  mp[0] = 1 shuru me?       <- [1,2] shuru se: uska peeche ka sum kya?
-> for x
->     sum += x
+> for i
+>     sum += nums[i]
 >     count += mp[sum - k]  ya  mp[k - sum]  <- i = 2: sum 6, [3] ke peeche ka sum kitna tha?
 >     mp[sum]++  dhoondhne se pehle ya baad?
 > ```
@@ -464,8 +464,8 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 > **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
 > mp {rem -> kitne},  count: int ya long long?     <- jode n²/2 tak ja sakte
-> for x
->     rem = x % k  ya  (x % k + k) % k             <- [-1,1]: -1 % 3 C++ me?
+> for it : nums
+>     rem = it % k  ya  (it % k + k) % k             <- [-1,1]: -1 % 3 C++ me?
 >     count += mp[k - rem]  ya  mp[(k - rem) % k]  <- rem 0 ka partner 3: kabhi aayega?
 >     mp[rem]++  dhoondhne se pehle ya baad?
 > ```

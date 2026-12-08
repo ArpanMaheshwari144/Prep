@@ -102,11 +102,16 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > - [3,2,1,0,4]: max ghoom-phir ke 3 pe hi. i = 4 pe for loop pahuncha hai, max nahi. i max se aage nikal gaya to return false.
 > - pattern pehle se dimaag me tha tabhi nikla. DP se seedha for loop invent karna mere liye impossible.
 >
-> 1. sheet wala input: [2,3,1,1,4]. index aur nums likho, teesri kataar: yahan se sabse door kaunsa INDEX (kadam nahi, to i ka kya?).
-> 2. ab tak ka sabse door ek jagah likho, shuru me kitna?
-> 3. har index pe do kaam: (a) kya main is index tak pahuncha bhi? (b) sabse door update. pehle kaunsa?
-> 4. [3,2,1,0,4] pe dono kram me chalao: index 4 pe pahunche bina uska jump gina gaya kisi kram me?
-> 5. ant me kya check? sheet ki teesri kataar se milao. dekh.
+> Copy pe likh: nums = [1,0,1] (jawab false). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> maxReach = 0
+> for i
+>     i > maxReach -> false    update se pehle  ya  baad?    <- index 2 tak koi pahunchta? update pehle kiya to?
+>     maxReach = max(maxReach, nums[i]  ya  i + nums[i])     <- [1,1,1]: nums[i] kadam hai ya index?
+> return maxReach >= nums.size() - 1
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `max(maxReach, nums[i])`
@@ -221,11 +226,26 @@ time:    1   2   3   4
 > [1,3]    |-------|
 > ```
 >
-> 1. sheet wala input: [[1,2],[2,3],[3,4],[1,3]]. pehle kya karoge? kar ke line pe banao.
-> 2. ek "rakha hua" pointer aur ek "candidate" pointer, count 0.
-> 3. rakhe hue ka end aur candidate ka start dekho: takraav? sirf chhoona takraav hai?
-> 4. takraav pe count ka kya? dono me kaunsa rakho, jo jaldi khatam ya der se?
-> 5. sab pe chalao, count likho. [[1,100],[2,3],[3,4]] pe bhi. sheet ki tasveer se milao. dekh.
+> Copy pe likh: intervals = [[1,100],[2,3],[3,4]] (jawab 1). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> kam se kam kitne interval hatao ki baaki aapas me na takraayein -> sort, takraav pe jo jaldi KHATAM ho wo rakho
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> sort (start pe)
+> start = 0 (rakha hua), end = 1 (agla), count = 0 (kitne hataaye)
+> while (end < intervals.size())
+>     intervals[start][1]  <  ya  <=  intervals[end][0] ?  -> takraav nahi: start = end, end++
+>                                       <- [[1,2],[2,3]]: 2 pe sirf chhoote, takraav maana?
+>     warna takraav: count++
+>         kise rakhoge: start hi  ya  jiska END chhota (start = end)?   end++
+>                                       <- [1,100] rakha to [3,4] bhi takraaya: count kitna aaya?
+> return count
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab
@@ -374,11 +394,18 @@ tasks=[A,A,A,B,B,B], n=2
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. sheet wala input: [A,A,A,B,B,B], n = 2. freq gino, sabse zyada kitna.
-> 2. A ka dhaancha banao: A _ _ A _ _ A. gadde gino (aakhri A ke baad gadda?). har gadde me kitne slot, kul khaali?
-> 3. B ki copies gaddon me bharo: ek gadde me B kitni baar? to B kitne slot bharta?
-> 4. khaali bache to kul time kya? sab bhar gaye (ya kam pade) to?
-> 5. sheet ke DRY-RUN se milao. dekh.
+> Copy pe likh: tasks = [A,A], n = 2 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp(26) me freq gino
+> sort(mp)  ->  maxFreq = mp[25]               <- sort ke baad sabse zyada kahan baitha?
+> gadde = maxFreq  ya  maxFreq - 1             <- A _ _ A: aakhri A ke baad gadda chahiye?
+> idleSlotes = n * gadde
+> i = 24 se 0 tak: idleSlotes -= min(mp[i], gadde)   <- 25 kyun chhoda? ek gadde me ek task kitni baar?
+> return tasks.size() + idleSlotes  ya  (idleSlotes <= 0 pe sirf tasks.size())
+>                                              <- [A,A,B,B,C,C], n = 1: idleSlotes minus gaya to?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `gadde = maxFreq` (`n * maxFreq`)

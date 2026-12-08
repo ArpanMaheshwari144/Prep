@@ -1323,9 +1323,9 @@ ans = [3, 3, 5, 5, 6, 7]
 > ```
 > dq: value ya index?                <- i = 2: 3 bahar gaya, value se kaise pata?
 > for i
->     1) front == i-k ? pop_front    (khaali dq pe front padh sakte?)
->     2) nums[back] < ya <= nums[i] ? pop_back;  push i
->     3) har i pe  ya  i >= k-1 pe  ans me nums[front]   <- i = 0 pe window poori thi?
+>     1) dq.front() == i - k ? pop_front    (khaali dq pe front padh sakte?)
+>     2) nums[dq.back()] < ya <= nums[i] ? pop_back;  push_back(i)
+>     3) har i pe  ya  i >= k-1 pe  ans me nums[dq.front()]   <- i = 0 pe window poori thi?
 >     kram 1-2-3, ya record pehle?   <- i = 2 pe pehle record kiya to max kya aaya?
 > ```
 >

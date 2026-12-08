@@ -461,13 +461,13 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
 >
 > **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
-> STEP 1 aage:   endAt[i] = max(endAt[i-1] + x, x)        base kis index pe?
-> STEP 2 aage:   bestLeft[i] = max(bestLeft[i-1], endAt[i])
-> STEP 3 peeche: startAt[i] = max(startAt[i+1] + x, x)    base kis index pe?
-> STEP 4 peeche: bestRight[i] = max(bestRight[i+1], startAt[i])
+> maxEndingAtForLeft (aage):    ans[i] = max(ans[i-1] + nums[i], nums[i])   base kis index pe?
+> bestLeftPrefix (aage):        ans[i] = max(ans[i-1], temp[i])
+> maxEndingAtForRight (peeche): ans[i] = max(ans[i+1] + nums[i], nums[i])   base kis index pe?
+> bestRightPrefix (peeche):     ans[i] = max(ans[i+1], temp[i])
 > ans = 0  ya  INT_MIN                                    <- [-1,-2]: asli jod kitna?
 > for i = 0 .. (n-1  ya  n-2)
->     ans = max(ans, bestLeft[i] + bestRight[i]  ya  [i+1])   <- i = 1: 10 kitni baar gina?
+>     ans = max(ans, bestForleft[i] + bestForRight[i]  ya  [i+1])   <- i = 1: 10 kitni baar gina?
 > ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):

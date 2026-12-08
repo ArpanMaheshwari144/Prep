@@ -119,9 +119,9 @@ DRY-RUN [2,1,2,4,3]:
 > ans(n, ?)                            <- bada na mile to kya?
 > st: value ya index?                  <- ans me kiski jagah likhna hai?
 > for (0 -> n-1  ya  n-1 -> 0)         <- NEXT = daaye wala: kis taraf se?
->     while (!st.empty() pehle? && nums[top] <  ya  <= nums[i])
+>     while (!st.empty() pehle? && nums[st.top()] <  ya  <= nums[i])
 >                                      <- i = 0 pe khaali dabba ka top? · i = 2: purana 2, naya 2, barabar bada?
->         topp = top -> pop   ya   pop -> top   <- i = 2: pop ke baad top padha to jawab kiska bhara?
+>         topp = st.top() -> st.pop()   ya   st.pop() -> st.top()   <- i = 2: pop ke baad top padha to jawab kiska bhara?
 >         ans[topp] = nums[i]
 >     push(i)  while se pehle ya baad? <- i = 1: pehle push kiya to while chala?
 > ```
@@ -469,7 +469,7 @@ max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 >     ns ka default -1 ya n?           <- daaye koi chhota nahi: deewar kahan khinchi?
 >     shart > ya >= ?                  <- i = 1: barabar 3 ne rok diya to rectangle kitna?
 > for i: width = ns - ps - 1   ya   - 1 - 1   <- bar 0: beech me kitne bar, haath se gin
->        ans = max(ans, h[i] * width)
+>        ans = max(ans, heights[i] * width)
 > ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
@@ -792,8 +792,8 @@ bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
 > ```
 > ans(n, -1  ya  0)                    <- 71 ke baad garam nahi: sawaal kya maangta?
 > for (0 -> n-1)
->     while (!st.empty() && t[top] <  ya  <= t[i])   <- i = 1: 70 ke baad 70, garam hai?
->         pop, ans[tp] = t[i]  ya  i - tp
+>     while (!st.empty() && temps[st.top()] <  ya  <= temps[i])   <- i = 1: 70 ke baad 70, garam hai?
+>         pop, ans[tp] = temps[i]  ya  i - tp
 >     push(i)
 > ```
 >
@@ -883,7 +883,7 @@ ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
 > ```
 > ans(n  ya  2n, -1)                   <- jawab kitne number ke?
 > for (i = 0; i < n  ya  2n)           <- aakhri 1 ka jawab kab milta?
->     while (!st.empty() && nums[top] < nums[i % n])
+>     while (!st.empty() && nums[st.top()] < nums[i % n])
 >         pop, ans[i  ya  tp] = nums[i % n]   <- i = 1 pe 2 aaya: jawab kiska mila?
 >     push(i  ya  i % n)               <- i = 4 pe nums[4] hai?
 > ```
@@ -979,8 +979,8 @@ lautaya = [1, 1, 1, 2, 1, 4, 6]
 > st of {price, span}
 > next(price):
 >     span = 0  ya  1                  <- aaj ka din khud gina?
->     while (!st.empty() && top.price <  ya  <= price)   <- doosra 5: pichhla 5 gina?
->         span += 1  ya  top.span, pop <- 6 aaya: pop wala 5 apne peeche kitne nigal chuka?
+>     while (!st.empty() && st.top().first <  ya  <= price)   <- doosra 5: pichhla 5 gina?
+>         span += 1  ya  st.top().second, pop <- 6 aaya: pop wala 5 apne peeche kitne nigal chuka?
 >     push({price, span}), return span
 > ```
 >
@@ -1153,9 +1153,9 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
 > st of {val, ?}   ya ek min variable  <- pop 7, pop 3 ke baad min kahan se laoge?
-> push(val): {val, min(top.min, val)}  <- pehla push(5): khaali pe top.min hai?
+> push(val): minVal = min(st.top().second, val), st.push({val, minVal})   <- pehla push(5): khaali pe st.top() hai?
 > pop: st.pop()
-> getMin: top.min
+> getMin: st.top().second
 > ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
@@ -1455,11 +1455,11 @@ st.size() = 3 fleet
 >
 > **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
-> {position, speed}: sort chhota pehle  ya  bada pehle?   <- kaunsi gaadi pehle dekhni?
+> cars {position, speed}: sort chhota pehle  ya  bada pehle?   <- kaunsi gaadi pehle dekhni?
 > st: stack<int>  ya  <double>         <- waqt (target - pos) / speed: 1.5 int me kya?
 > for har gaadi
->     time
->     if (st khaali  ||  time  >  ya  >=  st.top())  push
+>     timeTaken = (target - pos) / speed
+>     if (st.empty()  ||  timeTaken  >  ya  >=  st.top())  push
 >                                      <- 10 aur 8 dono ka waqt 1: 8 wali ne pakda, naya fleet?
 > return st.size()
 > ```
