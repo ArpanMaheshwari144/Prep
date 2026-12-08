@@ -263,12 +263,11 @@ bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [5,-3,5] ki line bana (sheet ki tasveer wala input), totalSum nikaal ke likh
-> 2. seedha Kadane: sum aur maxSum shuru me kya, loop kis index se? (har i: pichhle me judo ya akela shuru, bada wala sum). line bhar. -3 chhoot paaya?
-> 3. wahi Kadane, bada ki jagah chhota: minSum kya aaya?
-> 4. array ko gol ghera bana: poore jod me se minSum wala tukda hatao to kaunsa tukda bacha, kitna?
-> 5. dono (bina ghoome, ghoom ke) me se kya lautaya? likh, sheet ki tasveer se milao
-> 6. [-2,-1] pe yahi sab chala: bacha hua tukda kitne number ka, chalega? maxSum kya aaya? kis shart se pehchanoge ki "ghoom ke" wala jawab bekaar hai? dekh
+> Copy pe likh: nums = [5,-3,5] (jawab 10). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Arpan bhai, Kadane DO baar:** ek max ke liye, ek min ke liye. Min me bhi wahi formula, `sum = min(sum + x, x)`, shuru `nums[0]` se (prefix se NAHI). Ghoom ke wala = total - minSum. maxSum > 0 ho to dono me bada, warna maxSum.
+>
+> **Jaal:** [-2,-1] pe total - minSum = 0 aaya: us tukde me kitne number bache? ghoom ke wala jawab kab bekaar? dekh.
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: all-negative pe bhi `max(maxK, total - minK)`
@@ -458,13 +457,18 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,2,-7,8,6,-4] ki line bana, neeche index 0..5 (sheet ke SAAR wala hi input)
-> 2. STEP 1 line "i pe khatam": index 0 pe kya aayega? har agle i pe soch: pichhle me judu ya yahin akela naya shuru, kaunsa bada? bhar
-> 3. STEP 2 line "0..i ka best": STEP 1 line ko aage se padhte hue ab tak ka sabse bada likh
-> 4. STEP 3 line "i se shuru": ab peeche se; aakhri index pe kya? har pichhle i pe: agle me judu ya yahin akela? bhar. STEP 4 line "i..n-1 ka best": STEP 3 ka ab tak bada, peeche se
-> 5. STEP 5: har i ke baad DEEWAR khinch: baayein ka best + daayein ka best; daayein ka pehla index kaunsa? kitni deewarein ban sakti, i kahan tak?
-> 6. saari deewaron me sabse bada likh; ans shuru me kya rakha, [-1,-2] pe kya aata?
-> 7. apni copy sheet ke SAAR (STEP 1-5) se line-line milao; kahan farak aaya? dekh
+> Copy pe likh: nums = [-5,10,10] (jawab 20). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> STEP 1 aage:   endAt[i] = max(endAt[i-1] + x, x)        base kis index pe?
+> STEP 2 aage:   bestLeft[i] = max(bestLeft[i-1], endAt[i])
+> STEP 3 peeche: startAt[i] = max(startAt[i+1] + x, x)    base kis index pe?
+> STEP 4 peeche: bestRight[i] = max(bestRight[i+1], startAt[i])
+> ans = 0  ya  INT_MIN                                    <- [-1,-2]: asli jod kitna?
+> for i = 0 .. (n-1  ya  n-2)
+>     ans = max(ans, bestLeft[i] + bestRight[i]  ya  [i+1])   <- i = 1: 10 kitni baar gina?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: sheet dekh ke seedha code
