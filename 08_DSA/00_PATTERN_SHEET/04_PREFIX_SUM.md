@@ -186,12 +186,11 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [2,-3,1], k = 3 likh. map (bacha -> kitni baar), sum, count ke dabbe bana. tukda shuru se bhi ho sakta: khaali prefix ka bacha map me pehle se daaloge?
-> 2. i = 0: sum me nums[0] jod, sum ka k wala bacha nikaal.
-> 3. ab do kaam: map me is bacha ko dekh ke count badhana, aur khud ko map me likhna. pehle khud likha to count me kya aa jaata, khud se khud ki jodi? kram tay kar.
-> 4. i = 1: sum minus aaya. haath se uska bacha (0 se k-1 me) kya, C++ % kya deta? dono ek karne ko kya karoge?
-> 5. i = 2: yahi kar.
-> 6. count dekh. saare tukde haath se likh, jinka jod 3 se kate unse milao. do prefix ka bacha same ho to beech wala tukda kyun katta? dekh.
+> Copy pe likh: nums = [2,-3], k = 3 (jawab 1). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Arpan bhai, 03 HASHING sheet ka SUBARRAY SUM = K hi.** Bas map ki key = remainder.
+>
+> **Jaal:** `mp[0] = 1` daala? sum -1 ka remainder C++ me kya, haath se kya? [-3] gina gaya? dekh.
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `mp[0] = 1` nahi daala
@@ -238,12 +237,11 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [2,4,6], k = 6 likh. map (xorr -> kitni baar), xorr, count ke dabbe. khaali prefix ka xorr map me pehle se?
-> 2. x ^ x kya deta, likh. to (shuru se j tak XOR) ^ (shuru se i tak XOR) me kya bacha?
-> 3. i = 0: xorr ^= nums[0]. peeche kaunsa xorr chahiye ki beech wala k bane: abhi ke xorr aur k se kaise nikalega? map me dekh, count me jod.
-> 4. ab khud ko map me likh. ye peeche dekhne se pehle likhte to? [5], k = 0 pe soch.
-> 5. i = 1, i = 2 yahi chala.
-> 6. count dekh, haath se saare tukdon ka XOR nikaal ke milao. dekh.
+> Copy pe likh: nums = [5], k = 0 (jawab 0). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Arpan bhai, 03 HASHING sheet ka SUBARRAY SUM = K hi.** `+` ki jagah `^`, `sum - k` ki jagah `xorr ^ k`.
+>
+> **Jaal:** khud ko map me dhoondhne se PEHLE likh diya to [5], k = 0 pe kitne gine? dekh.
 
 > [!IMPORTANT]
 > **x ^ x = 0** (same number khud se XOR = gayab)
@@ -324,14 +322,16 @@ answer = 4
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. arr = [3,1,5,3,2], K = 3 ke khambe bana, neeche index 0..4. kaunse khambe kisi tukde me aa gaye to max K reh hi nahi sakta? un pe nishaan laga.
-> 2. apni table khud bana: tukde ginne ke liye peeche ka kya-kya yaad rakhna padega? wahi dabbe. shuru me kuch nahi dikha, kya rakhoge?
-> 3. i = 0: lastK / lastWall me kya likhoge, value ya index? tukde ginne ke liye kya chahiye, soch.
-> 4. is i pe khatam hone wale tukde gino: kahan se shuru ho sakte? lastK aur lastWall se ginti kaise bani? ginna pehle aur lastK badalna baad karte to i = 0 pe kya milta? kram tay kar.
-> 5. i = 1: kuch nahi badla. phir bhi ginti judti? kitni?
-> 6. i = 2: deewar aayi. ab aakhri K deewar ke peeche hai: tukda bana? ginne se pehle kya poochhoge?
-> 7. i = 3, i = 4 yahi kar, count likh.
-> 8. apni copy sheet ke [3,1,5,3,2] wale dry run se line-line milao. bade array pe count kitna bada, type? dekh.
+> Copy pe likh: arr = [3,1,5,3,2], K = 3 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> lastWall = -1, lastK = -1   (value  ya  index?)
+> count: int ya long long?
+> for i
+>     > K -> lastWall = i;   == K -> lastK = i     update pehle  ya  count pehle?   <- [3]: [3] gina?
+>     if (lastK > lastWall) guard?  count += lastK - lastWall   <- [3,5], i = 1: kya juda?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: "subarray" dekh ke SW, "max" dekh ke stack, "count" dekh ke PQ
@@ -386,12 +386,14 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. n = 5, bookings = [[1,2,10],[2,3,20],[2,5,25]] likh, flight 1 se 5 ki line bana. diff ke dabbe bana: kitne chahiye? (abhi andaza; step 3 ke baad dekh, aakhri nishaan kis dabbe pe gira)
-> 2. pehli booking [1,2,10]: start, end, count nikaal. baad me chalti-sum chalegi: flight 1 se aage sab pe 10 judne lage, iske liye nishaan kis dabbe pe, + ya -?
-> 3. utarna: flight 2 tak sab baithe. kis flight se 10 hatna chahiye? nishaan kis dabbe pe, + ya -? end pe hi lagaate to flight 2 ka kya hota?
-> 4. baaki do booking yahi, har dabbe me nishaan jodte jao, net row likh.
-> 5. cummSum ka dabba, i ko kahan se kahan tak? har i pe diff[i] jod, ans me likh.
-> 6. sheet ke DRY-RUN (net row, run row) se milao. dekh.
+> Copy pe likh: n = 2, bookings = [[1,2,5]] (jawab [5,5]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> diff(n+1  ya  n+2)                         <- end + 1 = 3: wo dabba hai?
+> for booking: diff[start] += count,  diff[end  ya  end+1] -= count   <- flight 2 bhi booking me thi?
+> chalti-sum: i = 1 .. n, ans me
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `vector<int> diff(n + 1)`

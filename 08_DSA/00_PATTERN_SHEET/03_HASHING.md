@@ -305,12 +305,16 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,2,3], k = 3 likh; har index pe shuru se chalta sum nikaal
-> 2. tukda [3] (index 2) ka jod chalte sum se kaise nikaloge? index 2 aur index 1 ka sum dekh. aur [1,2] ka?
-> 3. to tukda k ho to peeche wala sum kitna hona chahiye? har i pe nikaal ke likh
-> 4. map {sum -> kitni baar} bana: [1,2] shuru se hai, uska "peeche wala sum" kya? to shuru me map me kya hona chahiye?
-> 5. har i pe peeche wala sum map me dhoondho, count me jod. abhi ka sum map me kab daaloge, dhoondhne se pehle ya baad? k = 0 soch ke dekh
-> 6. ant tak chala, jawab dekh
+> Copy pe likh: nums = [1,2,3], k = 3 (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp, sum, count;  mp[0] = 1 shuru me?       <- [1,2] shuru se: uska peeche ka sum kya?
+> for x
+>     sum += x
+>     count += mp[sum - k]  ya  mp[k - sum]  <- i = 2: sum 6, [3] ke peeche ka sum kitna tha?
+>     mp[sum]++  dhoondhne se pehle ya baad?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `mp[0] = 1` nahi daala
@@ -373,12 +377,16 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [3,-1,4,-2,2,1], k = 4 likh; apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column
-> 2. ginti nahi, lambai chahiye: peeche wale sum ke saath ab kya yaad rakhna padega? shuru se wale tukde ke liye kya rakhoge? soch
-> 3. har i pe sum nikaal, sum - k map me hai? mila to wo index tukde me hai ya uske pehle? lambai nikaal
-> 4. ans me max
-> 5. ab sum map me daal: pehle se hai to? lamba tukda chahiye to kaunsa index rakhna? (i = 4 pe dekh)
-> 6. apni table sheet wali table se milao
+> Copy pe likh: nums = [0,0,0], k = 0 (jawab 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Arpan bhai, upar SUBARRAY SUM = K hi.** Ginti ki jagah lambai, to map me ab INDEX:
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp[0] = 1  ya  -1                          <- shuru se wale tukde ke peeche ka index?
+> ans = max(ans, i - mp[sum-k]  ya  +1)      <- [3], k = 3: lambai 1 aayi?
+> mp[sum] = i  har baar  ya  sirf pehli baar? <- sabse lamba kitna aaya?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: har baar `mp[sum] = i`
@@ -451,12 +459,16 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,2,3,4,5], k = 3 likh; apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column
-> 2. har it ka remainder nikaal
-> 3. jod 3 se kate to remainders ka jod kya hona chahiye? partner remainder nikaal; remainder 0 wale ka partner kya? apne formula se check kar
-> 4. har it pe pichhle kitne number iske saath jodi banate, ye bina peeche ghoome kaise pata chalega? kya yaad rakhoge? apna wala kab yaad me daaloge, jodidaar dhoondhne se pehle ya baad? 3 pe dono kram chala, khud se jodi bani?
-> 5. it = 5 pe ek saath kitne jode bane, kaun-kaun? apni table sheet ke DRY-RUN se milao
-> 6. negative number (jaise -1) ka remainder C++ me kya aata, sahi key kaise banegi? jode kitne tak ja sakte, count kis type me? dekh
+> Copy pe likh: nums = [3,6], k = 3 (jawab 1). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp {rem -> kitne},  count: int ya long long?     <- jode n²/2 tak ja sakte
+> for x
+>     rem = x % k  ya  (x % k + k) % k             <- [-1,1]: -1 % 3 C++ me?
+>     count += mp[k - rem]  ya  mp[(k - rem) % k]  <- rem 0 ka partner 3: kabhi aayega?
+>     mp[rem]++  dhoondhne se pehle ya baad?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `rem = it % k`
@@ -531,12 +543,17 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [100,4,200,1,3,2] likh; sab set me daal
-> 2. number line bana, set wale number pe gola
-> 3. har number pe: uske peeche wala set me hai? hai to? nahi to ye kya hai?
-> 4. chain ki shuruat se aage gin jab tak agla set me. ginti kis number se shuru, shuruat wala khud gina?
-> 5. ans me max. khaali array ho to kya lautega? dekh
-> 6. set pe ghoomo ya nums pe: [1,1,2] pe dono chala, dohraye number ho to? dekh
+> Copy pe likh: nums = [1,1,2] (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> st = set(nums)
+> for num in  nums  ya  st                   <- 1 se chain kitni baar gini?
+>     num-1 set me NAHI -> START             <- har num se gina to [1,2,3,4] pe kitne kadam?
+>         count = 1, aage jab tak num+1 set me
+>         ans = max
+> khaali array -> ?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `for (int num : nums)`
@@ -650,12 +667,11 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [4,3,2,7,8,2,3,1] likh, neeche index. value 1..n ka ghar kaunsa index? nikaal
-> 2. apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column
-> 3. i pe value ka ghar dhoondho (value pehle hi minus ho chuki ho to?)
-> 4. ghar plus hai to minus kar; minus hai to? har i ke baad array likh
-> 5. doosra chakkar: kaunse ghar plus bache? un gharon ki value nikaal
-> 6. apni table sheet ke DRY RUN se milao
+> Copy pe likh: nums = [2,2] (jawab [1]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Jaal 1:** index = `nums[i] - 1` ya `abs(nums[i]) - 1`? [3,1,3] pe i = 2 tak value pehle hi -3 ho chuki: index kya bana?
+>
+> **Jaal 2:** ulta hamesha karo ya sirf jab `> 0`? [2,2] pe do baar ulta kiya to nishaan bacha? dekh.
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `index = nums[i] - 1`
