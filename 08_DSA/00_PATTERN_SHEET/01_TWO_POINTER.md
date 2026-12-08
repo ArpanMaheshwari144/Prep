@@ -393,21 +393,23 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 >
-> **COPY PE DEKH** (pehle ye, jawab mat dekh): [1,8,6,2,5,4,8,3,7] pe dono kinaaron pe khade ho: paani kitna? ab ek ko andar khiskana hai: kise, aur doosre ko kyun nahi? khiska ke dohra.
+> Copy pe likh: height = [1,5,4,5] (jawab 10). Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
 >
-> <details><summary>Nikal liya? Ab milao (Arpan ka nikala)</summary>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
-> - **PATTERN SEEDHA DIKHTA** (Arpan, 5-Dec, brute ki zaroorat nahi): dono kinaaron pe i aur j khade karo -> paani = min(dono) x beech ki doori, max me rakho -> jo deewar CHHOTI hai use andar khiskao (1, 7 se chhota -> 1 wala aage).
+> do line chunni, paani chhoti line tak hi rukta -> dono kinaaron se shuru, jo deewar chhoti use andar khiskao (wahi rok rahi). (Arpan, 5-Dec: pattern seedha dikhta, brute ki zaroorat nahi)
 >
 > </details>
 >
-> **Ab copy pe kadam-ba-kadam:**
-> 1. height = [1,8,6,2,5,4,8,3,7]: unchai ke hisaab se dande bana, neeche index (sheet wali tasveer khud bana)
-> 2. low aur high kahan se shuru? max_area shuru me kya rakhoge? likh
-> 3. inke beech paani bhar: kis dande tak rukta, chaudai index se kaise? area nikaal, max_area me likh
-> 4. ek dandaa chhodna hai: chhota chhod ke aur bada chhod ke, dono ka agla area nikaal. bada chhodne se area kabhi badh sakta? dekh
-> 5. dono dande barabar hon to kaun hile, farak padta? low aur high ek hi dande pe aa jaayein to area kitna, chalaana hai?
-> 6. milne tak chala, har kadam area likh. sabse bada kitna, kin do dandon se? sheet ki tasveer se milao
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; [1,5,4,5] pe copy pe chala ke chuno):
+> ```
+> low, high, max_area          <- kahan se? max_area shuru me kya?
+> while (low < high  ya  <=)   <- [1,5,4,5] pe low == high pe area kitna? copy pe dekh
+>     width, area              <- area = chhoti unchai x width
+>     max_area ...             <- sabse bada rakho
+>     if (chhota ya bada?) low++   <- [1,5,4,5] pe 1 aur 5: kise hilaya to area badha? copy pe
+>     else (barabar?)  high--      <- index 1, 3 pe dono 5: kaun hile, farak padta? copy pe
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: badi height wala pointer andar
