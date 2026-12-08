@@ -112,14 +112,19 @@ DRY-RUN [2,1,2,4,3]:
 >
 > </details>
 >
-> **Ab copy pe kadam-ba-kadam:**
-> 1. nums = [2,1,2,4,3] ke khambe, neeche index. ans ke dabbe: bada na mile to kya, shuru se kya bharoge?
-> 2. khaali stack ka dabba. us me value rakhoge ya index, jab baad me ans me kisi ki jagah likhna hai?
-> 3. NEXT = aage dekhna, kis taraf se chaloge? i = 0: top padhne se pehle dabbe ka kya dekhoge? daal.
-> 4. i = 1: top se milao, naya bada? nahi to daal.
-> 5. i = 2: naye 2 ko top se milao: kiska jawab mila? us dabbe wale ka ab kya karoge, ans me kahan likhoge? pehle nikaala to top kaun ban jaata, kiska jawab bharoge? kram tay kar. ab top ka 2 aur naya 2 barabar: bada hai? naya khud kab daaloge, while se pehle ya baad?
-> 6. i = 3, i = 4 yahi chala, har kadam dabba likh.
-> 7. sheet ke dabba picture aur DRY-RUN [2,1,2,4,3] se milao. dekh.
+> Ab copy pe likh: nums = [2,1,2,4,3] (jawab [4,2,4,-1,-1]).
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> ans(n, ?)                            <- bada na mile to kya?
+> st: value ya index?                  <- ans me kiski jagah likhna hai?
+> for (0 -> n-1  ya  n-1 -> 0)         <- NEXT = daaye wala: kis taraf se?
+>     while (!st.empty() pehle? && nums[top] <  ya  <= nums[i])
+>                                      <- i = 0 pe khaali dabba ka top? · i = 2: purana 2, naya 2, barabar bada?
+>         topp = top -> pop   ya   pop -> top   <- i = 2: pop ke baad top padha to jawab kiska bhara?
+>         ans[topp] = nums[i]
+>     push(i)  while se pehle ya baad? <- i = 1: pehle push kiya to while chala?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `nums[st.top()] <= nums[i]`
@@ -186,11 +191,11 @@ bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [4,5,2,10,8] ke khambe, ans ke dabbe, khaali dabba.
-> 2. NEXT GREATER ki tarah chala: baaye se, dabbe me index. i = 0, i = 1 daal.
-> 3. i = 2: 2 aaya. chhota dhoondhna hai: dabbe walon ko jawab mila? naya top se bada ho tab ya chhota? shart ka sign likh.
-> 4. pop, ans bhar, 2 daal. i = 3, i = 4 chala.
-> 5. sheet ke dabba picture se milao. barabar wala chhota hai? [2,2,2] pe chala ke dekh.
+> Copy pe likh: nums = [4,2,2] (jawab [2,-1,-1]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Arpan bhai, upar NEXT GREATER bana chuka.** Yahan wahi dhaancha, sirf while ki shart ulti (ab chhota dhoondh rahe).
+>
+> **Jaal:** `>` ya `>=`? [4,2,2] pe i = 2: purana 2, naya 2, barabar chhota hai? dono se chala ke dekh.
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `nums[st.top()] >= nums[i]`
@@ -248,11 +253,11 @@ bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [4,5,2,10,8] ke khambe, ans ke dabbe, khaali dabba.
-> 2. yaad kar: dabbe me baitha khamba jawab tab paata jab BAAD me aane wala use nipta de. PREV = jawab BAAYE hai. baaye wala baad me aaye, iske liye kis taraf se chaloge?
-> 3. us disha me chala, shart NEXT SMALLER wali hi. har kadam pe dabba aur ans likh.
-> 4. 10 ka jawab kya aaya? 10 ke baaye pehla chhota kaun hai?
-> 5. sheet ke "loop ULTA" dabba picture se milao. ulti disha me bhi chala: wo kis sawaal ka jawab bana? dekh.
+> Copy pe likh: nums = [1,3] (jawab [-1,1]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Arpan bhai, upar NEXT SMALLER bana chuka.** Shart wahi, bas jawab ab BAAYEIN hai.
+>
+> **Jaal:** loop kis taraf se? [1,3] pe 3 ka jawab 1 hai: 1 dabbe me baad me aaye, iske liye kis disha se chaloge? dekh.
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: loop `0` se `n-1`
@@ -329,12 +334,11 @@ ans = [-1, -1, 5, -1, 10]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [4,5,2,10,8] ke khambe, do ans line bana.
-> 2. nextSmaller: next = kis taraf se chaloge? smaller = naya top ko kab nipta de, chhota hokar ya bada? shart likh.
-> 3. chala, dabba aur ans bhar, sheet ke (A) picture se milao.
-> 4. prevGreater: disha aur shart dobara tay kar, likh.
-> 5. chala, ans bhar, sheet ke (B) picture se milao.
-> 6. [2,2,2] pe barabar khamba kya karega? dekh.
+> Copy pe likh: nums = [3,1,1] (jawab NS [1,-1,-1], PG [-1,3,3]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Arpan bhai, dono upar wale hi.** Har function ke liye do cheez tay kar: disha (next = baaye se, prev = daaye se) aur shart (chhota ya bada, strict).
+>
+> **Jaal:** [3,1,1] pe barabar 1 chhota hai? 1 ka PG = 3, kis disha se chaloge ki 3 baad me aaye? dekh.
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: disha ulti (NEXT `n-1 -> 0` ya PREV `0 -> n-1`)
@@ -443,7 +447,6 @@ max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 >
 > </details>
 >
-> **Ab copy pe kadam-ba-kadam:**
 > pehle copy pe ye bana:
 >
 > ```
@@ -457,13 +460,17 @@ max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 > idx   0  1  2  3  4  5
 > ```
 >
-> 1. pehle copy pe ye bars bana (heights = [2,1,5,6,2,3]). array ke bahar dono taraf deewar: baayi deewar ka index kya, daayi ka kya?
-> 2. NS line: baaye se dabba (index) chala. rectangle chhote bar pe rukta hai: dabbe wale bar ko kaun rokta, naya usse chhota ya bada? shart ka sign likh. barabar bar rokega? jo bache unka NS kya?
-> 3. PS line: peeche ka pehla chhota, kis taraf se chaloge, shart wahi? chala, jo bache unka PS kya? PS line likh.
-> 4. har bar pe khade ho: rectangle PS aur NS ke beech phaila, wo khud andar? beech ke bar gin ke width likh. NS aur PS se kaise bani?
-> 5. har bar ka area unchai aur width se nikaal, sabse bada chun.
-> 6. sheet ke DRY-RUN table (PS / NS / width / area) se milao.
-> 7. [2,4] pe daayi deewar ka index badal-badal ke chala, sheet ke "nS default n kyun" se milao. dekh.
+> Ab copy pe likh: upar ki tasveer (heights = [2,1,5,6,2,3], jawab 10). Jaal ke liye chhota: heights = [3,3] (jawab 6), dhaanche ke sawaal isi pe.
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> ns = nextSmaller, ps = prevSmaller   <- dono ka code upar (NEXT / PREV SMALLER), yahan bas ye dekh:
+>     dabbe me / ans me value ya index?   <- width ke liye kya chahiye?
+>     ns ka default -1 ya n?           <- daaye koi chhota nahi: deewar kahan khinchi?
+>     shart > ya >= ?                  <- i = 1: barabar 3 ne rok diya to rectangle kitna?
+> for i: width = ns - ps - 1   ya   - 1 - 1   <- bar 0: beech me kitne bar, haath se gin
+>        ans = max(ans, h[i] * width)
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: stack me VALUE store
@@ -678,11 +685,25 @@ int largestRectangleArea(vector<int> &heights) {
 >  r2 [  1   1 ]
 > ```
 >
-> 1. pehle copy pe ye grid bana (matrix = [[1,1],[0,1],[1,1]]). heights ke dabbe: kitne, row jitne ya col jitne? shuru me kya?
-> 2. row 0 padh: har col me 1 hai to khamba badha, 0 hai to khambe ka kya hoga? likh.
-> 3. row poori hui: heights ko histogram maan, sabse bada rectangle nikaal (LC-84). ye row ke beech me chalate to kya milta?
-> 4. row 1, row 2 yahi kar, har row ke baad rectangle likh.
-> 5. sab rows me sabse bada chun, grid me seedha dabba kheench ke milao. dekh.
+> Copy pe likh: matrix = [[1,1],[0,1],[1,1]] (jawab 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> har row tak ke 1 = khambe -> har row ek histogram (upar wala LC-84)
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> heights(row  ya  col, 0)             <- har column ka khamba chahiye
+> for i (row)
+>     for j (col)
+>         1 -> heights[j]++
+>         0 -> heights[j] = 0  ya  waisa hi   <- row 1, col 0 pe 0: upar wala 1 ab jud sakta?
+>         largestRectangleArea yahan?  <- adhoori row pe?
+>     largestRectangleArea  ya  yahan?
+> cell == 1  ya  '1'?                  <- LeetCode pe matrix kis type ki?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: grid + 1 / 0 dekh ke DFS
@@ -759,11 +780,22 @@ bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. temps = [73,74,75,71,69,72,76,73] ke khambe, neeche din. ans ke dabbe: garam din kabhi na aaye to sawaal kya maangta, shuru me kya?
-> 2. khaali dabba (din ka index), din 0 daal.
-> 3. din 1: top se garam? to top ka din likh, pop. ans me temp likhoge ya kitne din baad? i aur top se kaise?
-> 4. har din yahi chala (barabar garam nahi), dabba likhte jao.
-> 5. sheet ke dabba picture se milao. dekh.
+> Copy pe likh: temps = [70,70,71] (jawab [2,1,0]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> NEXT GREATER hi, bas ans me value nahi, kitne din baad
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> ans(n, -1  ya  0)                    <- 71 ke baad garam nahi: sawaal kya maangta?
+> for (0 -> n-1)
+>     while (!st.empty() && t[top] <  ya  <= t[i])   <- i = 1: 70 ke baad 70, garam hai?
+>         pop, ans[tp] = t[i]  ya  i - tp
+>     push(i)
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `ans(n, -1)`
@@ -839,11 +871,22 @@ ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,2,3,4,3] likh, n gin. line gol hai: do baar likh, neeche i, aur har i ke neeche asli index.
-> 2. ans ke dabbe: kitne (asli kitne number)? shuru me kya?
-> 3. i = 0 se NEXT GREATER chala, number asli index se padh. dabbe me kaunsa index daaloge?
-> 4. pehla chakkar khatam: aakhri 3 ko jawab mila? doosra chakkar chala. jawab kiske dabbe me likha, top ka ya i ka?
-> 5. i kahan tak chalaya? sheet ke do-chakkar wale dabba picture se milao. dekh.
+> Copy pe likh: nums = [1,2,1] (jawab [2,-1,2]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> gol array -> do chakkar (2n), asli index i % n
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> ans(n  ya  2n, -1)                   <- jawab kitne number ke?
+> for (i = 0; i < n  ya  2n)           <- aakhri 1 ka jawab kab milta?
+>     while (!st.empty() && nums[top] < nums[i % n])
+>         pop, ans[i  ya  tp] = nums[i % n]   <- i = 1 pe 2 aaya: jawab kiska mila?
+>     push(i  ya  i % n)               <- i = 4 pe nums[4] hai?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `st.push(i)`
@@ -923,12 +966,23 @@ lautaya = [1, 1, 1, 2, 1, 4, 6]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. next: 100, 80, 60, 70, 60, 75, 85 ke din ke khambe bana. khaali dabba: har din ke saath kya-kya likhoge?
-> 2. next(100): span kis se shuru, aaj ka din khud gina? push.
-> 3. next(80), next(60): top se milao, kam ya barabar? push.
-> 4. next(70): top 60 nipta. pop karte waqt span me kya jodo, sirf 1 ya uska span? agla top dekh.
-> 5. 60, 75, 85 yahi chala, har din ka span likh.
-> 6. sheet ke {price,span} dabba picture se milao. dekh.
+> Copy pe likh: next: 5, 5, 6 (jawab 1, 2, 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> peeche ke kam ya barabar din gino -> jo din nikla wo apne peeche ke din pehle hi gin chuka
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> st of {price, span}
+> next(price):
+>     span = 0  ya  1                  <- aaj ka din khud gina?
+>     while (!st.empty() && top.price <  ya  <= price)   <- doosra 5: pichhla 5 gina?
+>         span += 1  ya  top.span, pop <- 6 aaya: pop wala 5 apne peeche kitne nigal chuka?
+>     push({price, span}), return span
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `st.top().first < price`
@@ -1003,11 +1057,23 @@ aaya :   (       [        )
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "{[]}" likh, khaali dabba bana.
-> 2. har char padh: kholne wala aaya, abhi bata sakte ye sahi hai? nahi to iska kya karoge, kahan rakhoge?
-> 3. band karne wala aaya: iski jodi kaun hona chahiye, sabse pehle rakha wala ya sabse aakhri rakha wala? "{[]}" pe dekh. koi rakha hi nahi to?
-> 4. string khatam: dabbe me kuch bacha to? kya lautaoge?
-> 5. "([)]" pe dobara chala, kahan toota? dono sheet ke dabba picture se milao. akela ")" pe kya? dekh.
+> Copy pe likh: s = "(" aur s = ")" (dono false). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> aakhri khula hi pehle band ho -> stack
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> for ch in s
+>     kholne wala -> push
+>     band wala:
+>         st khaali check pehle  ya  seedha top?   <- ")": dabba khaali, top kya?
+>         top + pop, jodi mili? nahi to false
+> return true  ya  st.empty()          <- "(": end pe dabbe me kya bacha?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: closing pe seedha `st.top()`
@@ -1076,12 +1142,21 @@ getMin -> -3 · top -> 0 · getMin -> -2
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. dabba bana. push(-2), push(0), push(-3), pop, getMin: getMin har baar turant chahiye. sirf val rakhe to pop ke baad purana min kahan se laoge? har dabbe me aur kya likh lo ki dhoondhna na pade?
-> 2. push(-2): neeche koi dabba nahi, jo extra likh rahe wahan kya?
-> 3. push(0), push(-3): extra khaana kaise bharoge? sirf naye val se kaam chalega? neeche wale dabbe ko dekh ke soch.
-> 4. getMin: kahan dekhoge, poora dabba ya sirf upar?
-> 5. pop kar, phir top aur getMin: purana min kahan se aaya?
-> 6. sheet ke {val, MIN} dabba picture se milao. dekh.
+> Copy pe likh: push 5, 3, 7 -> pop, pop -> getMin (jawab 5). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> har dabbe me "yahan tak sabse chhota kaun" bhi likh lo
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> st of {val, ?}   ya ek min variable  <- pop 7, pop 3 ke baad min kahan se laoge?
+> push(val): {val, min(top.min, val)}  <- pehla push(5): khaali pe top.min hai?
+> pop: st.pop()
+> getMin: top.min
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `push` me seedha `min(st.top().second, val)`
@@ -1181,12 +1256,23 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. input aur output do dabbe bana.
-> 2. push 1, 2, 3: kis dabbe me daaloge?
-> 3. pop: queue me pehle kaun nikalna chahiye? input ka upar kaun hai? use upar laane ke liye doosre dabbe ka kya kar sakte? chala ke dekh.
-> 4. nikaalna aur lautana: pehle pop kiya to haath me kya bacha? kram tay kar, lautao.
-> 5. push 4. pop: output me kuch bacha hai, palatna chahiye? palat dete to upar kaun aata? palatne ki shart kya?
-> 6. peek pe bhi yahi chala. nikle number kram se likh, queue jaisa? empty() kab true? dekh.
+> Copy pe likh: push 1, 2; pop; push 3; pop (jawab 1, 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> ek dabbe me daalo, doosre se nikaalo; palatne se kram ulta
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> input, output
+> push(x): input me
+> pop / peek:
+>     input palto: hamesha  ya  sirf output.empty() pe   <- doosre pop pe output me 2 hai: palta to upar kaun?
+>     x = top -> pop -> return x   ya   pop -> top       <- pehla pop: 1 lautaya ya 2?
+> empty: input.empty() && output.empty()
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `output` me kuch bacha ho tab bhi `input` palta
@@ -1359,13 +1445,24 @@ st.size() = 3 fleet
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3] likh. sadak kheench 0 se 12, gaadiyan rakh.
-> 2. {position, speed} ki jodi bana, sort kar: kis kram me, pehle kaunsi gaadi dekhni chahiye?
-> 3. har gaadi akeli chale to waqt: target, position, speed se nikaal. dashamlav aa sakta? dabbe ka type?
-> 4. khaali dabba (fleet ka waqt), pehli gaadi daal.
-> 5. agli gaadi: aage wale fleet ko raste me pakad paayi ya nahi, dono ke waqt dekh ke kaise bataoge? kab dabbe me daaloge, kab nahi? barabar waqt pe?
-> 6. sab gaadiyan chala, dabbe ki ginti = fleet.
-> 7. sheet ke DRY RUN se line-line milao. dekh.
+> Copy pe likh: target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3] (jawab 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> target ke paas wali se shuru; peeche wali raste me pakad le to ek hi fleet
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> {position, speed}: sort chhota pehle  ya  bada pehle?   <- kaunsi gaadi pehle dekhni?
+> st: stack<int>  ya  <double>         <- waqt (target - pos) / speed: 1.5 int me kya?
+> for har gaadi
+>     time
+>     if (st khaali  ||  time  >  ya  >=  st.top())  push
+>                                      <- 10 aur 8 dono ka waqt 1: 8 wali ne pakda, naya fleet?
+> return st.size()
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `stack<int>`
