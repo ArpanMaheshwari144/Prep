@@ -11,7 +11,7 @@ SAFAR (March: khaali folder)  ->  aaj (8-Dec)
   STAR 12 kahani · PR review framework · DB internals
 
 ROZ KA KRAM (8-Dec se)
-  1. SUBAH DSA: ek REDO (C++) ya ek GINTI sawaal (Java), COPY GATE ke saath
+  1. SUBAH DSA: ek REDO (C++), COPY GATE ke saath
   2. GRILL: pattern bolo -> "brute kya?" -> copy pe chhota phir bada example -> tab pattern pakka
   3. HLD: naya design (pehla Google Maps), purana ratna band
   4. SHAAM: Java / Spring rotation (2-3 file)
@@ -28,7 +28,7 @@ ROZ KA KRAM (8-Dec se)
   - **Pattern nahi baja / galat baja:** [02 BRUTE](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/02_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna; 6-Dec)
   - **Chhoti tricks:** [03 TRICKS](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/03_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list; 7-Dec) · naya pattern [19 SORT + BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (maximum team size)
   - **OA ke din:** [04 OA syntax](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java)
-- **Java me DSA:** [01_JAVA/10_DSA_IN_JAVA](01_JAVA/10_DSA_IN_JAVA) (jump game II, top K frequent, max satisfaction 13/13 = round wala sawaal; roz ek GINTI sawaal Java me, COPY GATE ke saath)
+- **Java me DSA:** [01_JAVA/10_DSA_IN_JAVA](01_JAVA/10_DSA_IN_JAVA) (jump game II, top K frequent, max satisfaction 13/13 = round wala sawaal)
 
 | # | Pattern (sheet) | Problems (code) | REDO | | # | Pattern (sheet) | Problems (code) | REDO |
 |---|---------|----------|------|---|---|---------|----------|------|
