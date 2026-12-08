@@ -95,7 +95,7 @@ kyun: "abc" me teeno alag = 3; agla a aate hi repeat, isse lamba koi substring n
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: s = "abcab". Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: s = "abba" (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -103,11 +103,17 @@ kyun: "abc" me teeno alag = 3; agla a aate hi repeat, isse lamba koi substring n
 >
 > </details>
 >
-> 1. mp lo. i, j = 0, ans.
-> 2. while j: s[j] ko mp me ++.
-> 3. s[j] dohra gaya? to left se nikaal: mp[s[i]]--, i++. if kaafi ya while? ("abba" pe dekh)
-> 4. window theek: lambai ans me max.
-> 5. j++. Khaali string pe ans me kya bacha, kya lautaoge? dekh
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp, i, j, ans
+> while (j < n)
+>     mp[s[j]]++
+>     if  ya  while (mp[s[j]] > 1)       <- j = 2 pe b dohra: ek nikla, window me b abhi do baar?
+>         mp[s[i]]--   0 hua to erase? zaroori?   <- shart mp.size() pe hai ya ek akshar ki ginti pe?
+>         i++                            <- if se: j = 3 pe lambai kitni likhi?
+>     ans = max(ans, j-i+1)  shrink se pehle ya baad?   <- j = 2 pe pehle likha to window me repeat?
+>     j++
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: shrink me `if (mp[s[j]] > 1)`
@@ -155,7 +161,7 @@ kyun: "AABA" (index 0..3) me ek B ko A banao -> "AAAA" = 4
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: s = "AABABBA", k = 1. Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: s = "AABABBA", k = 1 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -163,11 +169,17 @@ kyun: "AABA" (index 0..3) me ek B ko A banao -> "AAAA" = 4
 >
 > </details>
 >
-> 1. mp lo. maxFreq, maxLen, i, j = 0.
-> 2. while j: s[j] ko mp me ++, maxFreq update.
-> 3. lambai - maxFreq > k? to left se nikaal: mp[s[i]]--, i++, jab tak theek na ho.
-> 4. theek window: lambai maxLen me max.
-> 5. j++. Shrink me maxFreq ghatana padega? j = 4 ke baad dono tarah chala, maxLen badla? dekh
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp, maxFreq, maxLen, i, j
+> while (j < n)
+>     mp[s[j]]++, maxFreq = max(maxFreq, mp[s[j]])
+>     while ((j-i+1) - maxFreq > k)      <- badalne padenge = lambai - sabse zyada wala
+>         mp[s[i]]--   0 hua to erase? zaroori?   <- shart mp.size() pe hai ya lambai / maxFreq pe?
+>         i++   maxFreq ghatao ya nahi?  <- j = 4 ke baad dono tarah chala, maxLen badla?
+>     maxLen = max(maxLen, j-i+1)
+>     j++
+> ```
 
 > [!IMPORTANT]
 > **CORE TRICK (non-obvious):** maxFreq kabhi GHATAO mat (shrink pe recompute nahi). window best-length
@@ -217,7 +229,7 @@ kyun: index 4..9 = 0,0,1,1,1,1: do zero flip -> 6 lagaatar 1
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [1,0,0,1], k = 1. Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: nums = [1,0,0,1], k = 1 (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -225,11 +237,17 @@ kyun: index 4..9 = 0,0,1,1,1,1: do zero flip -> 6 lagaatar 1
 >
 > </details>
 >
-> 1. zeroCount, ans, i, j = 0.
-> 2. while j: nums[j] zero hai to zeroCount++.
-> 3. zeroCount > k: left se nikaal. nums[i] zero tha to zeroCount--, phir i++. (kram ulta kiya to? dekh)
-> 4. lambai ans me max. Yahan koi shart lagi?
-> 5. j++.
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> zeroCount, ans, i, j
+> while (j < n)
+>     if (nums[j] == 0)  zeroCount++
+>     while (zeroCount > k)
+>         har baar zeroCount--  ya  sirf nums[i] == 0 pe   <- j = 2: left se 1 nikla, [0,0] me zero kitne?
+>         i++  (check se pehle ya baad?)
+>     ans = max(ans, j-i+1)   koi shart lagegi?
+>     j++
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: shrink pe har baar `zeroCount--`
@@ -278,7 +296,7 @@ kyun: [2,3,2,2] me sirf 2 type (2,3) = 4; shuru wala 1 jodo to 3 type ho jaate
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: fruits = [1,2,1,3]. Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: fruits = [1,2,1,3] (jawab 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -286,11 +304,18 @@ kyun: [2,3,2,2] me sirf 2 type (2,3) = 4; shuru wala 1 jodo to 3 type ho jaate
 >
 > </details>
 >
-> 1. mp lo. ans, i, j = 0.
-> 2. while j: fruits[j] ko mp me ++.
-> 3. window kharab kab: ginti dekhoge ya mp me kuch aur? kharab to left se: mp[fruits[i]]--. 0 hua to? i++.
-> 4. lambai ans me max.
-> 5. j++.
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp, ans, i, j
+> while (j < n)
+>     mp[fruits[j]]++
+>     while (mp.size() > 2)              <- ginti dekhoge ya mp.size()?
+>         mp[fruits[i]]--
+>         0 hua to: chhod do  ya  erase  <- j = 3: 2 nikla, mp.size() kitna dikhata, asal me kitne type?
+>         i++
+>     ans = max(ans, j-i+1)
+>     j++
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: count 0 hone pe key map me chhod di
@@ -392,7 +417,7 @@ int longestKDistinct(string s, int k) {
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [1,2,1,2,3], k = 2. Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: nums = [1,2,1,2,3], k = 2 (jawab 7). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -400,11 +425,16 @@ int longestKDistinct(string s, int k) {
 >
 > </details>
 >
-> 1. atMost(k) bana: fruit ka code, bas ans ki jagah count.
-> 2. while j: mp ++. mp.size() > k to shrink: --, 0 pe?, i++.
-> 3. count me kya jodoge: j pe khatam hone wale theek subarray kitne?
-> 4. j++. return count.
-> 5. jawab = atMost(k) - atMost(?). k = 1 pe atMost(0) kya deta, alag shart chahiye? dekh
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> atMost(k): mp, count, i, j        <- count shuru 0 ya INT_MIN? (ginti hai ya max?)
+>     while (j < n)
+>         mp[nums[j]]++
+>         while (mp.size() > k)  --, 0 pe erase, i++
+>         count += j-i+1  ya  max(...)   <- j pe khatam hone wale theek subarray kitne?
+>         j++
+> jawab = atMost(k) - atMost(?)      <- k = 1 pe atMost(0) kya deta? alag if chahiye?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `atMostK` me `count = INT_MIN` (max wale template se copy)
@@ -531,7 +561,7 @@ kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [1,2,1], target = 3. Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: nums = [1,2,1], target = 3 (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -539,11 +569,17 @@ kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
 >
 > </details>
 >
-> 1. sum = 0, size = ? (min ke liye), i, j = 0.
-> 2. while j: sum += nums[j].
-> 3. while sum >= target: size me min (record pehle ya ghatana pehle? dono chala), sum -= nums[i], i++.
-> 4. j++.
-> 5. koi window nahi bani to size me kya bacha, kya lautaoge? dekh
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> sum, size, i, j                    <- size shuru me kya? (min chahiye)
+> while (j < n)
+>     sum += nums[j]
+>     while (sum >= target)          <- theek hai tab tak chhota karo
+>         size = min(size, j-i+1)  ghatane se pehle ya baad?   <- j = 1 pe dono tarah chala
+>         sum -= nums[i], i++
+>     j++
+> return size  ya  (size == INT_MAX ? 0 : size)   <- isi array pe target = 5: koi window bani?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: seedha `return size`
@@ -600,12 +636,23 @@ kyun: window sums 8, 7, 9, 6 -> max 9 (5+1+3)
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [2,1,5,1], k = 2 likh; sum aur maxSum ka column. maxSum shuru kya?
-> 2. j ka number sum me jod
-> 3. window poori hui? j - i + 1 se nikaal
-> 4. poori to teen kaam: record, purana ghatao, i aage. kis kram me? chala
-> 5. ant tak chala
-> 6. sab negative ([-1,-2,-3]) pe maxSum ki shuru wali value chalegi? dekh
+> Copy pe likh: nums = [-1,-2,-3], k = 2 (jawab -3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> lambai fix (k) + sabse bada jod -> fixed window, ek juda to ek nikla
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> sum, maxSum, i, j                  <- maxSum shuru 0 ya INT_MIN? isi pe dekh
+> while (j < n)
+>     sum += nums[j]
+>     if  ya  while (window poori, size k)   <- size fix: ek nikaalna kaafi?
+>         maxSum = max(...)  ->  sum -= nums[i]  ->  i++   kram kya?
+>     j++
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `maxSum = 0`
@@ -653,7 +700,7 @@ Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [1,2,3,4,5,6,1], k = 3. Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: nums = [1,2,3,4,5,6,1], k = 3 (jawab 12). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -661,11 +708,15 @@ Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 >
 > </details>
 >
-> 1. Total nikaal.
-> 2. n - k == 0 to?
-> 3. minSumK(nums, n - k): fixed window. sum += nums[j]; window poori to minSum me min, sum -= nums[i], i++. minSum shuru me?
-> 4. j++.
-> 5. return Total - minSum.
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> Total
+> if (n - k == 0)  return ?          <- saare card liye to?
+> window size = n-k  ya  n-2k        <- 7 card, kul 3 liye: bache kitne, kahan?
+> minSum  ya  maxSum us window ka    <- bache kam to liye zyada?
+>     (MAX SUM OF K wala hi, minSum shuru me?)
+> return Total - minSum
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: sirf peeche se k card
@@ -762,12 +813,24 @@ kyun: index 0 aur 3 dono pe 1, farak 3 <= 3
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,2,3,1], k = 2 likh; set ka column
-> 2. j pe pehle check: nums[j] set me hai?
-> 3. set me kitne pichhle number rakhne hain ki duplicate mile to farak apne aap <= k ho? window (i..j) kitni badi ho to nums[i] hatao? j - i + 1 se nikaal
-> 4. ab nums[j] daalo
-> 5. har j ke baad set likh, ant tak chala. check aur daalna ulta kiya to j = 0 pe kya hota? dekh
-> 6. nums = [4,4], k = 0 chala: j = 1 pe set me kya pada hai, jawab kya aaya? farak 0 ya kam kabhi hoga? shuru me kya kar do? dekh
+> Copy pe likh: nums = [1,2,3,1], k = 2 (jawab true). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> do barabar number, farak <= k -> pichhle k number ka set, fixed window
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> shuru me k pe koi check?           <- isi array pe k = 0: jawab kya hona, code kya deta?
+> st, i, j
+> while (j < n)
+>     nums[j] st me? -> true    check pehle ya insert pehle?   <- j = 0 pe insert pehle kiya to 1 kis se mila?
+>     if (j-i+1 > k)  st.erase(nums[i]), i++   <- set me kitne pichhle rakhne?
+>     st.insert(nums[j])
+>     j++
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `k = 0` ko alag nahi sambhala
@@ -820,7 +883,7 @@ kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam 
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [10,5,2,6], k = 100. Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: nums = [10,5,2,6], k = 100 (jawab 8). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -828,11 +891,17 @@ kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam 
 >
 > </details>
 >
-> 1. k == 0 to? prod shuru me kitna? count, i, j = 0.
-> 2. while j: prod *= nums[j].
-> 3. while prod >= k (ek shart aur? [1], k = 1 pe dekh): prod /= nums[i], i++.
-> 4. count me jodo: j pe khatam hone wale kitne?
-> 5. j++.
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> if (k == 0) ?                      <- koi guna 0 se kam ho sakta?
+> prod, count, i, j                  <- prod shuru 0 ya 1?
+> while (j < n)
+>     prod *= nums[j]
+>     while (prod >= k   aur kuch?)  <- [1], k = 1: 1 nikla, prod phir 1, i kahan bhaagta?
+>         prod /= nums[i], i++
+>     count += j-i+1  ya  max(...)   <- j = 2 pe kitne? ([5,2], [2])
+>     j++
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: shrink ki shart sirf `prod >= k`
@@ -902,7 +971,7 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: s = "ADOBEC", t = "ABC". Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: s = "DA", t = "A" (jawab "A"). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -910,11 +979,19 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 >
 > </details>
 >
-> 1. mp me t ke akshar gino. count = t ki size, minLen = ?, index.
-> 2. while j: mp[s[j]] > 0 tha to count--. mp[s[j]]-- (if ke andar ya bahar? D pe dekh).
-> 3. while count == 0: lambai minLen se chhoti? to minLen aur index save.
-> 4. mp[s[i]]++. 0 se upar gaya to count++. i++.
-> 5. j++. minLen badla hi nahi to kya lautaoge? warna index se minLen ka tukda.
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp (t ki ginti), count = t.size(), minLen, index   <- minLen shuru me?
+> while (j < n)
+>     if (mp[s[j]] > 0)  count--
+>     mp[s[j]]--   if ke andar ya bahar?     <- D t me nahi: uska column ghata?
+>     while (count == 0)
+>         len < minLen ? minLen, index save   <- record hatane se pehle ya baad?
+>         mp[s[i]]++,  > 0 hua to count++     <- D gaya to count badha? D zaroori tha?
+>         i++
+>     j++
+> return minLen badla hi nahi ? "" : s.substr(index, minLen)
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `mp[s[j]]--` `if` ke andar
@@ -967,7 +1044,7 @@ e.g. "aaacb" -> 3 · kyun: "aaacb", "aacb", "acb" me teeno; "cb" ya usse chhote 
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: s = "abcabc". Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: s = "aaacb" (jawab 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -975,11 +1052,15 @@ e.g. "aaacb" -> 3 · kyun: "aaacb", "aacb", "acb" me teeno; "cb" ya usse chhote 
 >
 > </details>
 >
-> 1. mp me "abc" gino. count = 3, ans = 0.
-> 2. while j: LC-76 jaisa: mp[s[j]] > 0 to count--, mp[s[j]]--.
-> 3. while count == 0: mp[s[i]]++, 0 se upar to count++, i++.
-> 4. ans me kya jodoge, lambai ya kuch aur? (ruk ke dekh: kaunse start j tak theek the)
-> 5. j++.
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> LC-76 wala hi: mp("abc"), count = 3, ans
+> while (j < n)
+>     76 jaisa count-- / mp--
+>     while (count == 0)  mp[s[i]]++, > 0 to count++, i++
+>     ans += j-i+1  ya  i ?          <- j = 4: shrink ke baad i = 3; kaunse start theek the?
+>     j++
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `ans += j - i + 1` (product < k wala)
@@ -1056,7 +1137,7 @@ LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badh
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: s = "cbaeb", p = "abc". Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: s = "cab", p = "ab" (jawab [1]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -1064,13 +1145,18 @@ LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badh
 >
 > </details>
 >
-> 1. mp1, mp2 lo. p ke akshar mp1 me gino (bas ek baar).
-> 2. i, j = 0, ans khaali.
-> 3. while j: s[j] ko mp2 me ++.
-> 4. if window == p ki size:
->    mp1 == mp2 to ans me i.
->    s[i] mp2 se --. 0 hua to? (mp1 me wo hai hi nahi). i++.
-> 5. j++. Ant tak chala, ans likh.
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp1 (p ki ginti, ek baar), mp2, i, j
+> while (j < n)
+>     mp2[s[j]]++
+>     if  ya  while (j-i+1 == p.size())   <- window fix: ek nikaalna kaafi?
+>         mp1 == mp2 ? ans me i
+>         mp2[s[i]]--, 0 hua to: chhod do  ya  erase
+>                                         <- c gaya: mp2 {c:0, a:1, b:1} aur mp1 {a:1, b:1} barabar?
+>         i++
+>     j++
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: har window ka `substr` bana ke `isAnagram`
@@ -1125,7 +1211,7 @@ kyun: s2[3..4]="ba" = "ab" ka permutation
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: s1 = "ab", s2 = "xab". Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: s1 = "ab", s2 = "xba" (jawab true). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -1133,13 +1219,13 @@ kyun: s2[3..4]="ba" = "ab" ka permutation
 >
 > </details>
 >
-> 1. mp1, mp2 lo. s1 ke akshar mp1 me gino.
-> 2. i, j = 0. Window kis string pe chalegi?
-> 3. while j: s2[j] ko mp2 me ++.
-> 4. if window == s1 ki size:
->    mp1 == mp2 to? (sawaal kya maangta)
->    s2[i] mp2 se --. 0 hua to? i++.
-> 5. j++. Loop khatam, kuch na mila to?
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp1 (s1 ki ginti), mp2, i, j
+> while (j < s1.size()  ya  s2.size())   <- dhoondhna kisme hai?
+>     anagram wala hi; mila to: push  ya  return true
+> return false
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: window s1 pe chalayi
@@ -1225,7 +1311,7 @@ ans = [3, 3, 5, 5, 6, 7]
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [1,3,-1,-3,5,3,6,7], k = 3. Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> Copy pe likh: nums = [3,1,2], k = 2 (jawab [3,2]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
 > <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
 >
@@ -1233,11 +1319,15 @@ ans = [3, 3, 5, 5, 6, 7]
 >
 > </details>
 >
-> 1. dq lo: value rakhoge ya index? ans khaali.
-> 2. for i: front window se bahar gaya (front == ?)? to pop_front. (khaali dq pe front padh sakte?)
-> 3. peeche ke chhote (aur barabar?) pop_back. Phir i daalo.
-> 4. window poori (i >= ?) to ans me front wala value.
-> 5. Har i ki line likh, sheet ki deque tasveer se milao.
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> dq: value ya index?                <- i = 2: 3 bahar gaya, value se kaise pata?
+> for i
+>     1) front == i-k ? pop_front    (khaali dq pe front padh sakte?)
+>     2) nums[back] < ya <= nums[i] ? pop_back;  push i
+>     3) har i pe  ya  i >= k-1 pe  ans me nums[front]   <- i = 0 pe window poori thi?
+>     kram 1-2-3, ya record pehle?   <- i = 2 pe pehle record kiya to max kya aaya?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: record pehle, ya kram ulta
