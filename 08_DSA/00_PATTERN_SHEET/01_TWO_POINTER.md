@@ -616,12 +616,22 @@ nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums1 = [1,2,3,_,_,_] (m = 3), nums2 = [2,5,6] (n = 3) likh, nums1 ke neeche index
-> 2. khaali jagah aage hai ya peeche? to bharna kahan se shuru?
-> 3. i, j, k kahan se? i aur j aakhri asli number pe, k aakhri khaane pe: m aur n se nikaal ke likh
-> 4. nums1[i] aur nums2[j] milao: nums1[k] me kaunsa jaayega? phir kaun-kaun si ungli hile, kidhar? har kadam array likh
-> 5. kab rukna: i ya j me se koi -1 pe pahuncha to? bache hue kis array ke copy karne padte, kiske pehle se jagah pe?
-> 6. jis kram me rakhte gaye wo likh, sheet ki tasveer ("peeche se rakhte gaye") se milao
+> Copy pe likh: nums1 = [2,3,_] (m = 2), nums2 = [1] (n = 1), jawab [1,2,3]. Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> khaali jagah peeche hai -> peeche se bharo, bada wala pehle rakho
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> i, j, k                              <- i = m-1, j = n-1, k = m*n-1 ya m+n-1? [2,3,_] me aakhri khaali khaana?
+> while (i >= 0  &&  ya  ||  j >= 0)   <- 3, 2 rakhne ke baad i = -1: || se nums1[-1] padhega?
+>     bada wala nums1[k] me, uski ungli--, k--
+> while (i >= 0) ...                   <- zaroori hai? nums1 ke bache kahan pade hain?
+> while (j >= 0)  nums1[k] = nums1[j] ya nums2[j]   <- 1 kis array me bacha tha?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `k = m*n - 1`
@@ -684,12 +694,23 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,2,0] likh, neeche index
-> 2. teen ungli: low aur mid kahan se? high kahan se? likh
-> 3. mid pe dekh: 1 to kya? 0 ho to use kis taraf bhejoge, kis ungli ke khaane se adla-badli? 2 ho to kis ungli se? har adla-badli ke baad kaun-kaun hile?
-> 4. har swap ke baad mid pe naya kaun aaya likh: wo dekha hua hai ya anjaan? mid hile ya nahi?
-> 5. loop kab tak: mid aur high ek khaane pe hon to wo khaana dekha gaya? dekh
-> 6. ant ka array likh
+> Copy pe likh: nums = [1,2,0] (jawab [0,1,2]). Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> teen hisse banane: 0 aage bhejo, 2 peeche bhejo, 1 beech me rehne do -> teen ungli
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> low, mid, high                       <- kahan se?
+> while (mid < high  ya  <=)           <- [1,2,0]: mid = high = 1 pe 0 pada hai, wo dekha gaya?
+>     if (0)        swap(low, mid), low++, mid++
+>     else if (1)   mid++
+>     else (2)      swap(mid, high), high--, mid++ karein ya nahi?
+>                                      <- high se jo aaya, use kisne dekha?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `while (mid < high)`
@@ -945,13 +966,28 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 >
 > </details>
 >
-> **Ab copy pe kadam-ba-kadam:**
-> 1. height = [4,2,0,3,2,5]: khambe bana, neeche index (sheet wali tasveer khud bana)
-> 2. har khambe ke upar khade ho ke dekh: paani kitna ooncha tikega? baayi taraf ki kis deewar pe, daayi taraf ki kis pe depend? dono taraf dekh ke us khambe ka paani likh
-> 3. ab har khambe ke liye dono taraf alag se dekhe bina: left, right ungli kahan? step 2 me jo-jo yaad rakhna pada, uske dabbe bana; shuru me kya (abhi koi deewar dekhi nahi)? likh
-> 4. har kadam height[left] aur height[right] milao: jis taraf deewar chhoti, us taraf ke khambe ka paani abhi pakka tay? doosri taraf kya khada? dekh
-> 5. us taraf ka khamba apne taraf ke max se neecha hai to paani kitna? ooncha hai to paani milega, aur max ka kya? phir ungli andar
-> 6. apni table khud bana: har kadam pe jo-jo badal raha dikhe, wahi column. kab ruke, ungli kis khambe pe mili, wahan paani? sheet ke DRY RUN se milao
+> Ab copy pe likh: height = [4,1,4,1] (jawab 3).
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> har khambe pe paani = min(baayein ki sabse oonchi deewar, daayein ki sabse oonchi) - apni unchai -> jis taraf deewar chhoti, us taraf ka paani abhi tay -> do ungli
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> left, right, leftMax, rightMax, ans  <- max shuru me kya? (abhi koi deewar nahi dekhi)
+> while (left < right  ya  <=)         <- [4,1,4,1] me ungli kahan milti, wahan paani ho sakta?
+>     if (height[l] <= height[r]  ya  leftMax <= rightMax)
+>                                      <- faisla deewar pe ya max pe? dono se chala, khamba 1 ka paani?
+>         if (leftMax > height[left])  <- peeche ki sabse oonchi deewar mujhse oonchi? tabhi paani;
+>                                         barabar ya neechi ho to paani beh jaata
+>             ans += leftMax - height[left]   <- paani leftMax tak rukta, apni unchai minus
+>                                                ([4,1,4,1] khamba 1: kitna?)
+>         else  leftMax = height[left] <- main hi oonchi: mere upar paani nahi, ab main nayi deewar
+>         left++
+>     else  (wahi right taraf, rightMax se)  right--
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: faisla `leftMax <= rightMax` pe
@@ -1063,12 +1099,23 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "abcba" likh, neeche index
-> 2. har akshar ko beech maan ke dono taraf phailo: dono akshar same? same to ek palindrome gin, aur phailo. sheet ki "abcba" tasveer jaisi line bana
-> 3. kab rukna: string ke bahar ya akshar alag. jaanch me pehle kya dekhoge, index andar hai ya akshar same? bahar wala akshar padh sakte ho?
-> 4. ab "abba" likh: "bb" aur "abba" kisi ek akshar ko beech maan ke milte? to beech kahan rakhna padega? us beech ke dono taraf ke khaane likh
-> 5. har beech ki ginti likh, sab jod
-> 6. count ka ek hi dabba sab beech pe badhna chahiye: solve ko count ki copy di to bahar badhega? har match pe gino ya loop ke baad ek baar? dekh
+> Copy pe likh: s = "aaa" (jawab 6). Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> har akshar ko beech maano, dono taraf phailo -> jab tak dono akshar same, har phailav ek palindrome
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> for i                                <- har akshar beech
+>     solve(i, i)                      <- odd beech
+>     solve(i, i+1)                    <- "aaa" me "aa" kis beech se milta?
+> solve(i, j, count  ya  &count)       <- solve me badhaya to bahar wala count badla?
+>     while (range ok && s[i]==s[j]  ya  ulta kram)   <- "aaa", solve(2,3): s[3] padhna theek?
+>         i--, j++, count++  har match pe ya loop ke baad?   <- solve(1,1): kitne mile, kitne gine?
+> ```
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: `int count` (bina `&`)
