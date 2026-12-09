@@ -52,6 +52,7 @@ long long maxGain(vector<int> &gain, int days, int k)
     int g = k + 1;
 
     if( n < g && days > n) return 0;
+    g = min(g, n); // machines g se kam hon to array ke bahar na padhe
 
     sort(gain.rbegin(), gain.rend());                // bada aage
     vector<int> top(gain.begin(), gain.begin() + g); // pehle g alag vector me
