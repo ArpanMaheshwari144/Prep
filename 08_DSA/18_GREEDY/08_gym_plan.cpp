@@ -47,8 +47,18 @@ using namespace std;
 
 long long maxGain(vector<int> &gain, int days, int k)
 {
-    // yahan likh
-    return 0;
+
+    int n = gain.size();
+    int g = k + 1;
+
+    if( n < g && days > n) return 0;
+
+    sort(gain.rbegin(), gain.rend());                // bada aage
+    vector<int> top(gain.begin(), gain.begin() + g); // pehle g alag vector me
+
+    long long poora = accumulate(gain.begin(), gain.begin() + g, 0LL);
+    long long bacha = accumulate(gain.begin(), gain.begin() + days % g, 0LL);
+    return poora * (days / g) + bacha;
 }
 
 // ---- test helper (ise mat chhed) ----
