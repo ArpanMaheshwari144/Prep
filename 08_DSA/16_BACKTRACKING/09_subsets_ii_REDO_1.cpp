@@ -28,10 +28,26 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+void solve(int index, vector<int> &temp, vector<vector<int>> &ans, vector<int> &nums)
+{
+    ans.push_back(temp);
+    for (int i = index; i < nums.size(); i++)
+    {
+        if (i != index && nums[i] == nums[i - 1])
+            continue;
+        temp.push_back(nums[i]);
+        solve(i + 1, temp, ans, nums);
+        temp.pop_back();
+    }
+}
+
 vector<vector<int>> subsetsWithDup(vector<int> &nums)
 {
-    // yahan likh
-    return {};
+    sort(begin(nums), end(nums));
+    vector<vector<int>> ans;
+    vector<int> temp;
+    solve(0, temp, ans, nums);
+    return ans;
 }
 
 // ---------------- tests (jawab ke andar ka kram aur har subset ka kram, dono sort karke milate hain) ----------------
