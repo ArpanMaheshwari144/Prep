@@ -25,21 +25,30 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [0,1,0,3,12] (sheet band, copy khol, pen utha)
-> 1. slow aur fast kahan se shuru, khud likh.
-> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[0, 1, 0, 3, 12]`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** saare 0 array ke peeche bhejne hain, baaki number aage, aur unka aapas ka kram WAHI rahe. Naya array nahi, isi array me.
+> e.g. `[0, 5, 7]`: 5, 7 usi kram me aage, 0 peeche -> `[5, 7, 0]`.
+>
+> **2. Slow / fast wala: fast har khaane ko dekhta (scan), slow = wo khaana jahan agla non-zero aana hai. Dono 0 se.** Ab loop chala, fast ko aage badha. Har fast pe:
+> - nums[fast] 0 nahi? -> use slow wale khaane se swap karo, slow ek aage
+> - 0 hai? -> kuch mat karo
+> - fast ek aage
+>
+> Har fast ki ek line bhar:
 >
 > ```
-> fast | nums[fast] | != 0? | swap(slow, fast) ke baad array | slow
-> -----+------------+-------+--------------------------------+-----
->      |            |       |                                |
->      |            |       |                                |
->      |            |       |                                |
+> fast (nums[fast]) | swap hua? | array (ab) | slow
+> ------------------+-----------+------------+-----
+>                   |           |            |
+>                   |           |            |
 > ```
 >
-> 3. fast = 1 wali line pe ruk: agar `slow++` swap se PEHLE hota to 1 kis khaane me jaata, aur khaana 0 pe kya bachta?
-> 4. 0 wali line pe fast kisne badhaya? `fast++` if ke andar hota to?
-> 5. Loop khatam pe array kya bana? Ab neeche code se mila.
+> **3.** fast = 1 (number 1) wali line pe ruk: slow ko swap se PEHLE aage kar deta to 1 kis khaane me jaata? Khaana 0 pe kya bacha?
+>
+> **4.** fast = 0 (number 0) wali line pe: "fast ek aage" agar sirf "0 nahi" wale kaam ke andar likha hota, to yahan fast aage kaise badhta?
+>
+> **5.** Aakhri array likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `fast++` `if` ke andar (0 pe atak) · `slow++` swap se pehle
 
@@ -85,20 +94,30 @@ upar MOVE ZEROES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [1,1,2] (sheet band, copy khol, pen utha)
-> 1. slow aur fast kahan se shuru, khud likh (pehla number khud unique hai).
-> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 1, 2]` (sorted hai, isliye dohra number hamesha bagal me)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** har number sirf EK baar rakhna hai, array ke shuru wale khaanon me, isi array me. Kitne alag number bache (k), wo lautao. k ke baad wale khaanon me kuch bhi pada rahe, farak nahi.
+> e.g. `[2, 2, 2, 5]`: alag sirf 2 aur 5 -> shuru ke khaane `[2, 5, ...]`, k = 2.
+>
+> **2. Upar MOVE ZEROES wala slow / fast. Pehla number khud unique hai aur apni jagah pe hai, to slow 0 pe. fast 0 se scan karta.** Ab loop chala, fast ko aage badha. Har fast pe:
+> - nums[fast] aur nums[slow] same? -> dohra hai, chhod do
+> - alag? -> naya unique mila, use slow ke paas rakhna hai: slow ek aage karna aur `nums[slow]` me likhna, dono karne hain (kis kram me, wo step 3)
+> - fast ek aage
+>
+> Har fast ki ek line bhar:
 >
 > ```
-> fast | nums[fast] | nums[slow] | naya? | slow | array
-> -----+------------+------------+-------+------+------
->      |            |            |       |      |
->      |            |            |       |      |
->      |            |            |       |      |
+> fast (nums[fast]) | nums[slow] | naya? | slow | array (ab)
+> ------------------+------------+-------+------+-----------
+>                   |            |       |      |
+>                   |            |       |      |
 > ```
 >
-> 3. fast = 2 (naya 2) wali line pe: agar pehle `nums[slow] = nums[fast]` likhte, phir `slow++`, to khaana 0 ka 1 kahan jaata?
-> 4. Loop khatam pe slow kya bacha, aur unique kitne? Lautana kya hai? Ab neeche code se mila.
+> **3.** fast = 2 (naya 2) wali line pe ruk: MOVE ZEROES jaisa pehle likha `nums[slow] = 2`, phir slow aage. Khaana 0 ka 1 kahan gaya? Shuru ke do khaane kya bane, `[1, 2]` bane?
+>
+> **4.** Loop khatam: slow kis khaane pe khada? Alag number kitne hain? slow hi lauta diya to ginti sahi aayi?
+>
+> **5.** k aur array likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala kram) · `return slow` (index hai, ginti nahi)
 
@@ -145,20 +164,30 @@ upar MOVE ZEROES aur REMOVE DUP ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [3,2,2,3], val = 3 (sheet band, copy khol, pen utha)
-> 1. slow aur fast kahan se shuru, khud likh. val wale khaanon pe gola.
-> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[3, 2, 2, 3]`, val = 3 (val wale khaanon pe gola laga)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** jitne number val ke barabar, sab hatao, isi array me. Bache hue number shuru ke khaanon me aa jaayein (unka kram kuch bhi chalega). Kitne bache (k), wo lautao.
+> e.g. `[1, 4, 1]`, val = 1: sirf 4 bacha -> `[4, ...]`, k = 1.
+>
+> **2. Upar MOVE ZEROES / REMOVE DUP wala slow / fast, dono 0 se. fast scan karta.** Ab loop chala, fast ko aage badha. Har fast pe:
+> - nums[fast] == val? -> chhod do
+> - nahi? -> ye rakhna hai: `nums[slow]` me likhna aur slow ek aage, dono karne hain (kis kram me, wo step 3)
+> - fast ek aage
+>
+> Har fast ki ek line bhar:
 >
 > ```
-> fast | nums[fast] | == val? | nums[slow] = ? | slow | array
-> -----+------------+---------+----------------+------+------
->      |            |         |                |      |
->      |            |         |                |      |
->      |            |         |                |      |
+> fast (nums[fast]) | == val? | kis khaane me likha | slow | array (ab)
+> ------------------+---------+---------------------+------+-----------
+>                   |         |                     |      |
+>                   |         |                     |      |
 > ```
 >
-> 3. fast = 1 (pehla 2) wali line pe: agar pehle `slow++` phir likhte, to khaana 0 pe kya bachta? wo val hai ya nahi?
-> 4. Loop khatam pe slow kya bacha, aur bache kitne? `slow + 1` lautate to? Ab neeche code se mila.
+> **3.** fast = 1 (pehla 2) wali line pe ruk: REMOVE DUP jaisa pehle slow aage kiya, phir likha. Khaana 0 pe kya bacha? Wo val hai ya nahi?
+>
+> **4.** Loop khatam: slow kya bacha, number kitne bache? REMOVE DUP jaisa `slow + 1` lautaya to?
+>
+> **5.** k aur array likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* pehle `slow++`, phir `nums[slow] = nums[fast]` · `return slow + 1` (remove dup jaisa)
 
@@ -196,20 +225,28 @@ int removeElement(vector<int> &nums, int val) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · s = "abca" (sheet band, copy khol, pen utha)
-> 1. left aur right kahan se shuru, khud nikaal (right ka index size se).
-> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye string likh, har akshar ek khaane me, neeche index: `"abca"`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** string aage se padho aur peeche se padho, dono same aaye to PALINDROME -> true, warna false.
+> e.g. `"aba"`: aage a-b-a, peeche a-b-a -> true. `"ab"`: peeche b-a -> false.
+>
+> **2. Dono sire wala: left pehle akshar pe, right aakhri akshar pe (dono ke index khud likh), dono andar ki taraf aate.** Ab loop chala. Har round pe:
+> - s[left] aur s[right] same? -> left aage, right peeche
+> - alag? -> wahin false
+> - dono mil gaye aur koi alag nahi mila -> true
+>
+> Har round ki ek line bhar:
 >
 > ```
-> left | right | s[left] | s[right] | same? | ab kya?
-> -----+-------+---------+----------+-------+--------
->      |       |         |          |       |
+> left | right | s[left] | s[right] | same? | ab kya
+> -----+-------+---------+----------+-------+-------
 >      |       |         |          |       |
 >      |       |         |          |       |
 > ```
 >
-> 3. Pehli line pe: right = `s.size()` rakhte to s[right] kaunsa akshar padhta?
-> 4. Loop khatam / return pe kya aaya? Ab neeche code se mila.
+> **3.** Pehli line pe ruk: `"abca"` me 4 akshar, index kahan tak jaata? right = 4 (size) rakha to s[right] kaunsa akshar padha?
+>
+> **4.** Jawab likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `right = s.size()` (string ke bahar)
 
@@ -255,21 +292,30 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · s = "race a car" (sheet band, copy khol, pen utha)
-> 1. har char ek khaane me likh, index nikaal. left aur right kahan se, khud likh.
-> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye string likh, har char ek khaane me (space bhi), neeche index 0 se 9: `"race a car"`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** upar wala palindrome hi, par string me space, comma, bade akshar sab ho sakte. Sirf letter aur digit gino (baaki ko hawa samjho), aur 'A' aur 'a' ek hi akshar. Ab palindrome hai?
+> e.g. `"A,b a"`: kaam ke akshar sirf A, b, a -> a-b-a -> true.
+>
+> **2. Upar SIMPLE wala dono sire: left shuru pe, right aakhir pe, andar aate.** Ab loop chala. Har round pe:
+> - dono kaam ke akshar aur same (bada-chhota ek maan ke)? -> dono andar
+> - jo ungli hawa (space, comma) pe khadi, use aage badha (left aage / right peeche), milana nahi
+> - dono kaam ke akshar, par alag? -> false
+>
+> Har round ki ek line bhar:
 >
 > ```
-> left | right | s[left] | s[right] | tolower same? | alnum nahi kaun? | kaun hila / return
-> -----+-------+---------+----------+---------------+------------------+-------------------
->      |       |         |          |               |                  |
->      |       |         |          |               |                  |
->      |       |         |          |               |                  |
+> left | right | s[left] | s[right] | kya kiya
+> -----+-------+---------+----------+---------
+>      |       |         |          |
+>      |       |         |          |
 > ```
 >
-> 3. left = 3 ('e'), right = 6 (' ') wali line pe: dono alag hain, phir bhi false abhi kyun nahi lauta? kaunsi ungli hili, kyun?
-> 4. 'R' aur 'r' hote to seedha `==` se same nikalte?
-> 5. Loop khatam / return pe kya aaya? Ab neeche code se mila.
+> **3.** left = 3 ('e'), right = 6 (' ') wali line pe ruk: dono alag hain, par abhi false nahi. Kyun? Jo code alag dikhte hi false kar de, wo `"ab a"` pe kya bolta? Sahi kya?
+>
+> **4.** `"Rr"` pe: 'R' aur 'r' seedha `==` se milaye to same nikle? Jawab kya aata, sahi kya?
+>
+> **5.** `"race a car"` ka jawab likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* mismatch pe turant `return false` (space / comma skip nahi) · seedha `s[left] == s[right]` (tolower nahi)
 
@@ -321,20 +367,28 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · s = "abcca" (sheet band, copy khol, pen utha)
-> 1. left aur right kahan se, khud likh.
-> 2. Har kadam ki ek line bhar, pehle mismatch tak:
+> **Arpan bhai, copy nikaal.** Ye string likh, neeche index: `"abcca"`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** string palindrome hai, ya zyada se zyada EK akshar hata ke palindrome ban sakti hai? Ho sake to true.
+> e.g. `"abca"`: 'c' (index 2) hatao -> "aba" -> true. `"abc"`: koi bhi ek hatao, palindrome nahi -> false.
+>
+> **2. Upar SIMPLE wala dono sire: left shuru, right aakhir, andar aate.** Ab loop chala. Har round pe:
+> - same? -> dono andar
+> - pehli baar alag mile? -> yahan ek akshar hata sakte, hata ke bacha hissa palindrome hai? (kaunsa hatana, wo step 3)
+> - koi alag nahi mila -> true
+>
+> Har round ki ek line bhar:
 >
 > ```
-> left | right | s[left] | s[right] | same? | left+1..right palindrome? | left..right-1 palindrome?
-> -----+-------+---------+----------+-------+---------------------------+--------------------------
->      |       |         |          |       |                           |
->      |       |         |          |       |                           |
->      |       |         |          |       |                           |
+> left | right | s[left] | s[right] | same? | hata ke bacha hissa
+> -----+-------+---------+----------+-------+--------------------
+>      |       |         |          |       |
+>      |       |         |          |       |
 > ```
 >
-> 3. Mismatch wali line pe: agar sirf `right - 1` wala raasta (right delete) dekhte to "abcca" pe jawab kya aata?
-> 4. Return pe kya aaya? Ab neeche code se mila.
+> **3.** Mismatch wali line pe ruk: right wala ('c', index 3) hataya to bacha hissa kya, palindrome hai? Left wala ('b', index 1) hataya to? Pehle se kaise pata kaunsa hatana, ya dono dekhne padenge?
+>
+> **4.** Jawab likh. Ab neeche code se mila.
 
 **CODE**
 ```cpp
@@ -388,20 +442,31 @@ upar VALID PALINDROME (FULL) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · s = "IceCreAm" (sheet band, copy khol, pen utha)
-> 1. har char ek khaane me, index nikaal, vowel pe gola (bade bhi). left aur right kahan se, khud likh.
-> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye string likh, neeche index 0 se 7, vowel pe gola (bade bhi): `"IceCreAm"`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** sirf vowels (a e i o u, bade A E I O U bhi) ka kram ulta karo. Baaki har akshar apni jagah pe hi rahe.
+> e.g. `"hello"`: vowels e, o -> ulte o, e -> `"holle"`. h, l, l jahan the wahin.
+>
+> **2. Upar FULL palindrome jaisa dono sire: left shuru, right aakhir. Wahan hawa wale char pe ungli aage badhti thi, yahan jo vowel nahi uspe.** Ab loop chala. Har round pe:
+> - left vowel nahi? -> left aage
+> - right vowel nahi? -> right peeche
+> - dono vowel? -> swap karo, dono andar
+> - kab rukna, wo step 4
+>
+> Har round ki ek line bhar:
 >
 > ```
-> left | right | s[left] | s[right] | dono vowel? | kya kiya | string
-> -----+-------+---------+----------+-------------+----------+-------
->      |       |         |          |             |          |
->      |       |         |          |             |          |
->      |       |         |          |             |          |
+> left | right | s[left] | s[right] | kya kiya | string (ab)
+> -----+-------+---------+----------+----------+------------
+>      |       |         |          |          |
+>      |       |         |          |          |
 > ```
 >
-> 3. Agar `isVowel` me sirf chhote a e i o u hote to 'I' aur 'A' ka kya hota, jawab kya aata?
-> 4. Loop khatam pe string kya bani? Ab neeche code se mila.
+> **3.** Vowel jaanchne me sirf chhote a e i o u rakhe to 'I' aur 'A' ka kya hota? Jawab kya aata?
+>
+> **4.** `"aea"` pe: dono 'a' swap ke baad left = right = 1 ('e'). Is beech wale akele ko kisi se ulta karna hai? Loop `left <= right` pe yahan bhi chalega, `left < right` pe nahi: kaunsa theek?
+>
+> **5.** String likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `while (left <= right)` (beech ka akela khud se swap) · `isVowel` me sirf a e i o u (bade bhi)
 
@@ -468,20 +533,29 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · height = [1,8,6,2,5,4,8,3,7] (sheet band, copy khol, pen utha)
-> 1. low, high aur max_area shuru me kya, khud likh.
-> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 8, 6, 2, 5, 4, 8, 3, 7]` (har number = ek khadi line ki oonchai, neeche index 0 se 8)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** koi do line chuno. Unke beech paani = CHHOTI line ki oonchai x dono ke beech ki doori (usse upar paani bah jaata). Sabse zyada paani kitna?
+> e.g. index 0 (1) aur index 8 (7): chhoti 1 x doori 8 = 8.
+>
+> **2. Dono sire wala: low = 0, high = n-1, har round ek ungli andar.** Ab loop chala. Har round pe:
+> - width = high - low, area = chhoti height x width
+> - max_area me sabse bada yaad rakh
+> - ek ungli andar (kaunsi, wo step 3)
+> - low aur high mil gaye -> ruk
+>
+> Har round ki ek line bhar:
 >
 > ```
-> low | high | width | chhoti height | area | max_area | ab kaun hile?
-> ----+------+-------+---------------+------+----------+--------------
->     |      |       |               |      |          |
+> low | high | width | chhoti height | area | max_area | kaun hila
+> ----+------+-------+---------------+------+----------+----------
 >     |      |       |               |      |          |
 >     |      |       |               |      |          |
 > ```
 >
-> 3. Pehli line pe (low = 1, high = 7): agar BADI (7) wala andar hilate, to jab tak low 0 pe khada hai, area kabhi 1 x width se upar ja sakta?
-> 4. Loop khatam pe max_area kya bacha? Ab neeche code se mila.
+> **3.** Pehli line pe ruk (low = 0 pe 1, high = 8 pe 7): BADI wali (high) andar hilayi. Jab tak low 0 pe khada, area 1 x width se upar ja sakta? To kaunsi ungli hilne se hi bada area milne ki ummeed hai?
+>
+> **4.** max_area likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* badi height wala pointer andar
 
@@ -529,20 +603,31 @@ upar CONTAINER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [2,7,11,15], target = 9 (sheet band, copy khol, pen utha)
-> 1. upar 0-based index, neeche 1-based likh. left aur right kahan se, khud likh.
-> 2. Har round ki ek line bhar, jab tak jodi na mile:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[2, 7, 11, 15]`, target = 9. Upar 0 se index likh, neeche 1 se.
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** sorted array me do number dhoondho jinka jod = target. Unke index lautao, par index 1 se gine (pehla number = 1).
+> e.g. `[2, 3, 4]`, target 6: 2 + 4 = 6 -> pehla aur teesra -> `[1, 3]`.
+>
+> **2. Upar CONTAINER wala dono sire: left = 0, right = n-1.** Ab loop chala. Har round pe:
+> - jod = nums[left] + nums[right]
+> - target ke barabar? -> mil gaya, index lautao
+> - chhota? -> bada number chahiye, left aage
+> - bada? -> chhota chahiye, right peeche
+>
+> Har round ki ek line bhar:
 >
 > ```
-> left | right | nums[left] + nums[right] | target se? | ab kaun hile?
-> -----+-------+--------------------------+------------+--------------
->      |       |                          |            |
->      |       |                          |            |
->      |       |                          |            |
+> left | right | jod | target se? | kaun hila
+> -----+-------+-----+------------+----------
+>      |       |     |            |
+>      |       |     |            |
 > ```
 >
-> 3. Jodi mili tab left, right kitne the? Sawaal kaunsa index maangta, upar wala ya neeche wala?
-> 4. Return pe kya aaya? Ab neeche code se mila.
+> **3.** Jodi mili wali line pe ruk: left, right kitne (0 se gine)? Sawaal kaunsa index maangta, upar wala ya neeche wala? Kya lautaoge?
+>
+> **4.** `[3, 5]`, target 6 pe loop `left <= right` rakh ke chala: left = right = 0 pe jod kitna aaya? Ek hi number do baar gin liya?
+>
+> **5.** Jawab likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `return {left, right}` (1-based chahiye) · `left <= right` (ek index do baar)
 
@@ -589,20 +674,31 @@ upar TWO SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · c = 11 (sheet band, copy khol, pen utha)
-> 1. low aur high kahan se, khud nikaal (high tak kitna ja sakta?).
-> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye number likh: c = 11
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** koi do poore number a aur b (0 bhi chalega) aise hain jinka a*a + b*b = c? Hain to true, warna false.
+> e.g. c = 5: 1*1 + 2*2 = 1 + 4 = 5 -> true. c = 3: koi do square jud ke 3 nahi bante -> false.
+>
+> **2. Upar TWO SUM II wala dono sire, par array nahi, number line: low = 0, high = sabse bada number jiska square c se zyada na ho (kitna, khud nikaal).** Ab loop chala. Har round pe:
+> - jod = low*low + high*high
+> - c ke barabar? -> true
+> - chhota? -> low aage
+> - bada? -> high peeche
+>
+> Har round ki ek line bhar:
 >
 > ```
-> low | high | low*low + high*high | c se? | ab kaun hile?
-> ----+------+---------------------+-------+--------------
->     |      |                     |       |
+> low | high | low*low + high*high | c se? | kaun hila
+> ----+------+---------------------+-------+----------
 >     |      |                     |       |
 >     |      |                     |       |
 > ```
 >
-> 3. Ab c = 2 pe bhi do line bhar: low aur high ek hi number pe aaye, `low < high` hota to jawab kya aata?
-> 4. Loop khatam pe c = 11 ka jawab kya aaya? Ab neeche code se mila.
+> **3.** Ab c = 2 pe bhi table bhar: low aur high dono 1 pe aaye. Loop `low < high` hota to ye line chalti? Jawab kya aata, sahi kya?
+>
+> **4.** Bada c lo, jaise 2147483647 (int ki had): high = 46340. low badhte-badhte jod int ki had paar karega: int me jod kiya to kya hoga? Bachaav kya, aur kab: guna se pehle ya baad?
+>
+> **5.** c = 11 ka jawab likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `low < high` (a == b chhoot jaata) · `low * low + high * high` int me (cast guna se pehle)
 
@@ -650,22 +746,33 @@ upar TWO SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [-1,0,1,2,-1,-4] (sheet band, copy khol, pen utha)
-> 1. pehle sort karke likh. i, low, high, sum kahan se, khud likh.
-> 2. Har round ki ek line bhar, jab tak bahar wala loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[-1, 0, 1, 2, -1, -4]`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** teen number ka aisa GROUP jinka jod 0. Saare aise group lautao, par ek group do baar nahi (array me number dohraye hon tab bhi).
+> e.g. -1 + 0 + 1 = 0 -> `[-1, 0, 1]`. Array me -1 do baar hai, par ye group ek hi baar likhna.
+>
+> **2. Upar TWO SUM II: ek number (i) pakka karo, baaki do ka jod -nums[i] chahiye, wo low / high se dhoondho. TWO SUM II sorted pe chalta tha, to pehle array sort karke likh.** Ab loop chala, i ko aage badha. Har i pe:
+> - chahiye = -nums[i], low = i + 1, high = aakhri khaana
+> - jod == chahiye? -> group ans me daal, phir dono ungli andar (kaise, wo step 4)
+> - chhota? -> low aage; bada? -> high peeche
+> - low aur high mile -> agla i
+>
+> Har round ki ek line bhar:
 >
 > ```
-> i | nums[i] | skip? | low | high | nums[low] + nums[high] | sum se? | ab kya?
-> --+---------+-------+-----+------+------------------------+---------+--------
->   |         |       |     |      |                        |         |
->   |         |       |     |      |                        |         |
->   |         |       |     |      |                        |         |
->   |         |       |     |      |                        |         |
+> i (nums[i]) | low | high | jod | chahiye | kya kiya | ans
+> ------------+-----+------+-----+---------+----------+----
+>             |     |      |     |         |          |
+>             |     |      |     |         |          |
 > ```
 >
-> 3. Jahan jodi mili: skip ke baad `low++`, `high--` na karte to agla round kis jodi pe hota?
-> 4. Sorted me dono -1 bagal me hain. i = 2 pe `continue` na hota to ans me kya dobara aata?
-> 5. Loop khatam pe ans me kitne triplet bache? Ab neeche code se mila.
+> **3.** i = 2 wali line pe ruk: nums[2] bhi -1, i = 1 pe bhi -1 tha. Ab jo group milenge, wo naye hain ya pehle ans me aa chuke? Kya karoge taaki dobara na aaye? Ye jaanch i = 0 pe bhi lagaoge to nums[0] kiske saath milaoge?
+>
+> **4.** `[-2, 0, 0, 2, 2]` pe i = 0 (-2) chala: pehli jodi mili (0, 2). Ab bas low aage, high peeche kiya: agli jodi kya, group dobara aaya? Bagal wale same number ka kya karoge? Unhe chhodne ke baad low, high kis number pe khade, purane ki aakhri copy pe ya naye pe? Ek kadam aur chahiye?
+>
+> **5.** Bagal wala dekhne ke liye `nums[low + 1]` padha: low, high ke bilkul paas ho to? Padhne se pehle kya pakka karna?
+>
+> **6.** ans me kitne group bache, likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* match pe sirf skip loop, uske baad `low++` / `high--` nahi · `nums[low] == nums[low + 1] && low < high` (range pehle) · `nums[i] == nums[i - 1]` bina `i > 0`
 
@@ -720,20 +827,29 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [-4,-1,0,3,10] (sheet band, copy khol, pen utha)
-> 1. ans ke 5 khaali dabbe bana. left, right, k kahan se, khud likh.
-> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[-4, -1, 0, 3, 10]`, aur neeche ans ke 5 khaali dabbe.
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** har number ka square, aur jawab bhi sorted (chhote se bada). Dobara sort() nahi, ek hi baar me.
+> e.g. `[-3, 2]`: squares 9, 4 -> sorted `[4, 9]`. Minus wale ka square bhi bada ho sakta.
+>
+> **2. FILL FROM END: sabse bada square dono SIRE me se kisi ek pe hi hota. left = 0, right = n-1, aur ans peeche se bharo: k = n-1.** Ab loop chala. Har round pe:
+> - dono sire ke square nikaal
+> - jo bada, wo ans[k] me likh, us taraf ki ungli andar
+> - k ek peeche
+> - kab tak, wo step 3
+>
+> Har round ki ek line bhar:
 >
 > ```
-> left | right | sq(left) | sq(right) | bada kaun? | ans[k] = | k | ans
-> -----+-------+----------+-----------+------------+----------+---+----
->      |       |          |           |            |          |   |
->      |       |          |           |            |          |   |
->      |       |          |           |            |          |   |
+> left | right | sq(left) | sq(right) | ans[k] = | k | ans (ab)
+> -----+-------+----------+-----------+----------+---+---------
+>      |       |          |           |          |   |
+>      |       |          |           |          |   |
 > ```
 >
-> 3. Aakhri line pe left == right hai. `left < right` hota to ans[0] me kya bachta?
-> 4. Loop khatam pe ans kya bana? Ab neeche code se mila.
+> **3.** Aakhri line pe ruk: left == right (dono ek hi number 0 pe). Loop `left < right` hota to ye line chalti? ans[0] me kya bachta?
+>
+> **4.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `left < right` (ans[0] khaali)
 
@@ -793,21 +909,34 @@ upar SQUARES OF SORTED ARR ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums1 = [1,2,3,0,0,0] (m = 3), nums2 = [2,5,6] (n = 3) (sheet band, copy khol, pen utha)
-> 1. i, j, k kahan se, khud nikaal (k = nums1 ka aakhri khaana).
-> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye do array bana: nums1 = `[1, 2, 3, _, _, _]` (m = 3 asli, peeche 3 khaali, abhi 0 likha), nums2 = `[2, 5, 6]` (n = 3)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** nums2 ke saare number nums1 ki khaali jagah me milao, taaki poora nums1 sorted ho jaaye. Naya array nahi, nums1 me hi.
+> e.g. nums1 = `[4, _]`, nums2 = `[1]` -> nums1 = `[1, 4]`.
+>
+> **2. Upar SQUARES jaisa peeche se bharo (khaali jagah peeche hai). i = nums1 ka aakhri ASLI number, j = nums2 ka aakhri, k = nums1 ka aakhri khaana (teeno ke index khud nikaal).** Ab loop chala. Har round pe:
+> - nums1[i] aur nums2[j] me jo bada, wo nums1[k] pe likh, uski ungli peeche
+> - k ek peeche
+> - kab tak chalana, aur jo list bach gayi uska kya, wo step 3 aur 4
+>
+> Har round ki ek line bhar:
 >
 > ```
-> i | j | nums1[i] | nums2[j] | bada kaun? | nums1[k] = | k | nums1
-> --+---+----------+----------+------------+------------+---+------
->   |   |          |          |            |            |   |
->   |   |          |          |            |            |   |
->   |   |          |          |            |            |   |
+> i | j | nums1[i] | nums2[j] | nums1[k] = | k | nums1 (ab)
+> --+---+----------+----------+------------+---+-----------
+>   |   |          |          |            |   |
+>   |   |          |          |            |   |
 > ```
 >
-> 3. Main loop ruka tab i aur j kitne? Kaunsa while aage chala, kaunsa nahi?
-> 4. Ab nums1 = [0] (m = 0), nums2 = [1] (n = 1) pe: main loop chala? 1 kis loop se aaya, wahan `nums1[j]` likhte to kya aata?
-> 5. Loop khatam pe nums1 kya bana? Ab neeche code se mila.
+> **3.** Main loop ruka: i aur j kitne? Kaunsi list khatam, kaunsi bachi? Bache number abhi kahan baithe, apni sahi jagah pe ya nahi?
+>
+> **4.** Loop tab tak chalaya jab tak i YA j me se koi bhi bacha ho: j = -1 hone ke baad nums2[j] kya padha?
+>
+> **5.** nums1 = `[0]` (m = 0, ye 0 khaali jagah hai), nums2 = `[1]` (n = 1) pe chala: main loop chala bhi? 1 nums1 me kaise aaya? Bache number bharte waqt nums2[j] ki jagah nums1[j] likh diya to kya aata?
+>
+> **6.** k ka index m*n - 1 rakha to yahan (m = 3, n = 3) k kitna? nums1 me utne khaane hain?
+>
+> **7.** nums1 likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `k = m*n - 1` · `while (i >= 0 || j >= 0)` (-1 index) · aakhri loop me `nums1[k] = nums1[j]`
 
@@ -860,20 +989,31 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [2,0,1] (sheet band, copy khol, pen utha)
-> 1. low, mid, high kahan se, khud likh.
-> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[2, 0, 1]`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** array me sirf 0, 1, 2. Pehle saare 0, phir 1, phir 2. sort() nahi, ek hi pass, isi array me.
+> e.g. `[1, 0, 2, 0]` -> `[0, 0, 1, 2]`.
+>
+> **2. PARTITION, teen hisse to teen ungli (Dutch flag): low = agla 0 kahan jaayega, high = agla 2 kahan jaayega (peeche se), mid = scan. low = mid = 0, high = n-1.** Ab loop chala, mid ko aage badha. Har mid pe:
+> - nums[mid] == 0? -> low se swap, low aage, mid aage
+> - 1? -> sirf mid aage
+> - 2? -> high se swap, high peeche (mid ka kya, wo step 4)
+> - kab tak, wo step 3
+>
+> Har round ki ek line bhar:
 >
 > ```
-> low | mid | high | nums[mid] | kya kiya | array
-> ----+-----+------+-----------+----------+------
->     |     |      |           |          |
+> low | mid | high | nums[mid] | kya kiya | array (ab)
+> ----+-----+------+-----------+----------+-----------
 >     |     |      |           |          |
 >     |     |      |           |          |
 > ```
 >
-> 3. Jis line pe mid == high hai: `while (mid < high)` hota to ye line chalti? array kya reh jaata?
-> 4. Loop khatam pe array kya bana? Ab neeche code se mila.
+> **3.** Jis line pe mid == high hai, wahan ruk: loop `mid < high` hota to ye line chalti? Array kya reh jaata?
+>
+> **4.** `[1, 2, 0]` pe chala: 2 wali line pe high se swap ke baad mid bhi aage kar diya. High se jo number aaya, wo kabhi dekha gaya? Array kya bana?
+>
+> **5.** Array likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `while (mid < high)` · 2 pe swap ke baad `mid++` (high se aaya bina dekhe)
 
@@ -926,20 +1066,29 @@ upar SORT COLORS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [3,1,2,4] (sheet band, copy khol, pen utha)
-> 1. even pe gola. left aur right kahan se, khud likh.
-> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[3, 1, 2, 4]` (even pe gola laga)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** saare even number pehle, saare odd baad. Even aapas me ya odd aapas me kis kram me, farak nahi.
+> e.g. `[3, 2]` -> `[2, 3]`. `[5, 4, 6]` -> `[4, 6, 5]` ya `[6, 4, 5]`, dono theek.
+>
+> **2. Upar SORT COLORS jaisa partition, par sirf do hisse: left shuru se, right aakhir se, andar aate.** Ab loop chala. Har round pe:
+> - left sahi jagah (even)? -> left aage
+> - warna right sahi jagah (odd)? -> right peeche
+> - dono galat jagah? -> swap, dono andar
+> - left aur right mile -> ruk
+>
+> Har round ki ek line bhar:
 >
 > ```
-> left | right | nums[left] | nums[right] | dono galat jagah? | kya kiya | array
-> -----+-------+------------+-------------+-------------------+----------+------
->      |       |            |             |                   |          |
->      |       |            |             |                   |          |
->      |       |            |             |                   |          |
+> left | right | nums[left] | nums[right] | kya kiya | array (ab)
+> -----+-------+------------+-------------+----------+-----------
+>      |       |            |             |          |
+>      |       |            |             |          |
 > ```
 >
-> 3. Ab [1,2] ko ulta soch: [2,1]. left even, right odd: swap karna chahiye? karte to kya banta?
-> 4. Loop khatam pe array kya bana, even pehle? Ab neeche code se mila.
+> **3.** `[2, 1]` pe ruk: left pe 2, right pe 1. Dono galat jagah hain? Swap kar diya to kya bana, even pehle raha?
+>
+> **4.** Array likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* left even + right odd pe bhi swap
 
@@ -983,20 +1132,30 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · s = "abc", t = "ahbgdc" (sheet band, copy khol, pen utha)
-> 1. s upar, t neeche likh. i aur j kahan se, khud likh.
-> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye do string likh, s upar, t neeche: s = `"abc"`, t = `"ahbgdc"`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** t me se kuch akshar hata ke (bache ka kram badle bina) s ban sakti hai? Matlab s ke saare akshar t me USI kram me milte hain? To true.
+> e.g. s = `"ac"`, t = `"abc"`: b hatao -> "ac" -> true. s = `"ca"`, t = `"abc"`: t me a pehle, c baad -> kram ulta -> false.
+>
+> **2. Do string, do ungli: i s pe, j t pe, dono 0 se.** Ab loop chala. Har round pe:
+> - s[i] == t[j]? -> akshar mila, dono aage
+> - nahi mila? -> t me aage dhoondho, j aage (i ka kya, wo step 3)
+> - kab rukna, wo step 4
+>
+> Har round ki ek line bhar:
 >
 > ```
-> i | j | s[i] | t[j] | mila? | kaun hila?
-> --+---+------+------+-------+-----------
->   |   |      |      |       |
->   |   |      |      |       |
->   |   |      |      |       |
+> i (s[i]) | j (t[j]) | mila? | kaun hila
+> ---------+----------+-------+----------
+>          |          |       |
+>          |          |       |
 > ```
 >
-> 3. j = 1 ('h') wali line pe mismatch: agar i bhi badhta to 'b' ko t me kabhi dhoondhte?
-> 4. Loop khatam pe i kahan khada, s.size() se kya rishta? Ab neeche code se mila.
+> **3.** j = 1 ('h') wali line pe ruk: mismatch pe i bhi aage kar diya to 'b' ko t me kabhi dhoondha? s = `"axc"` pe isi tarah chala: jawab kya aaya? 'x' t me hai bhi?
+>
+> **4.** Loop tab tak chalaya jab tak i YA j me se koi bhi bacha ho: s khatam hone ke baad bhi chala to s[i] kya padha?
+>
+> **5.** Loop khatam: i kahan khada, s.size() se kya rishta? Jawab likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* mismatch pe `i++` bhi · `while (i < s.size() || j < t.size())`
 
@@ -1046,20 +1205,41 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 >
 > </details>
 >
-> **COPY PE DRY RUN** · height = [4,1,4,1] (sheet band, copy khol, pen utha)
-> 1. left, right, leftMax, rightMax, ans shuru me kya, khud soch (abhi koi deewar nahi dekhi).
-> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye bars bana: `[4, 1, 4, 1]` (har number = building ki oonchai, har building 1 chaudi)
 >
 > ```
-> left | right | h[left] <= h[right]? | kaunsi taraf | max > apni? | leftMax | rightMax | ans
-> -----+-------+----------------------+--------------+-------------+---------+----------+----
->      |       |                      |              |             |         |          |
->      |       |                      |              |             |         |          |
->      |       |                      |              |             |         |          |
+> 4 |  #     #
+> 3 |  #     #
+> 2 |  #     #
+> 1 |  #  #  #  #
+>   +------------
+>      0  1  2  3
 > ```
 >
-> 3. Ab faisla `leftMax <= rightMax` pe karke yahi table dobara bhar: khamba 1 ka paani aaya?
-> 4. Loop khatam pe ans kya bacha? Ab neeche code se mila.
+> **1. Pehle sawaal dekh, kya maang raha hai:** baarish ke baad buildings ke beech ke gaddhon me kul kitna paani rukega? Ek bar ke upar paani tabhi rukta jab uske LEFT me bhi aur RIGHT me bhi usse oonchi deewar ho; paani dono me se chhoti deewar tak bharta.
+> e.g. index 1 (1): left me 4, right me 4 -> 4 tak bharega, zameen 1 -> paani 3. Index 3 (1): right me koi deewar nahi -> beh jaata -> 0.
+>
+> **2. Dono sire wala: left = 0, right = n-1, leftMax = rightMax = 0 (abhi koi deewar nahi dekhi), ans = 0. Har round EK taraf ka bar niptao.** Ab loop chala. Har round pe:
+> - kaunsi taraf niptani, faisla kis cheez pe, wo step 3
+> - us taraf ka max apni oonchai se bada? -> paani = max - apni, ans me jodo
+> - warna -> ye nayi deewar, max = apni oonchai
+> - us taraf ki ungli andar
+> - left aur right mile -> ruk
+>
+> Har round ki ek line bhar:
+>
+> ```
+> left | right | kaunsi taraf | max > apni? | paani | leftMax | rightMax | ans
+> -----+-------+--------------+-------------+-------+---------+----------+----
+>      |       |              |             |       |         |          |
+>      |       |              |             |       |         |          |
+> ```
+>
+> **3.** Faisla do tarah se ho sakta: deewar dekh ke (height[left] <= height[right] -> left taraf) ya max dekh ke (leftMax <= rightMax -> left taraf). Dono tarah poori table bhar: index 1 ka paani dono me aaya? ans kitna aaya, sahi 3?
+>
+> **4.** Dono ungli jis bar pe milti hain, wo kabhi niptaya gaya? Wahan paani ho sakta tha?
+>
+> **5.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* faisla `leftMax <= rightMax` pe (`[4,1,4,1] -> 0`, sahi 3)
 
@@ -1167,22 +1347,31 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · s = "aaa" (sheet band, copy khol, pen utha)
-> 1. count kahan se, khud likh. Har i pe do center: solve(i, i) aur solve(i, i+1).
-> 2. Har phailav ki ek line bhar, jab tak bahar wala loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye string likh, neeche index: `"aaa"`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** string ke saare SUBSTRING (lagaatar akshar ka tukda) me se kitne palindrome? Akela akshar bhi palindrome. Alag jagah ka same tukda alag gina jaata.
+> e.g. `"aba"`: a, b, a (3) + "aba" (1) = 4. "ab", "ba" palindrome nahi.
+>
+> **2. Har jagah ko CENTER maano, wahan se dono taraf phailo. Center do tarah: ek akshar (i, i) aur do akshar ke beech (i, i+1). Har i pe dono center chala.** Har center pe:
+> - i aur j pe jo jodi: dono string ke andar hain aur s[i] == s[j]? -> palindrome mila, count badhao, aur phailo (i peeche, j aage)
+> - nahi -> is center ka kaam khatam
+>
+> Har jaanch ki ek line bhar:
 >
 > ```
-> center | i | j | range ok? | s[i] == s[j]? | count
-> -------+---+---+-----------+---------------+------
->        |   |   |           |               |
->        |   |   |           |               |
->        |   |   |           |               |
->        |   |   |           |               |
+> center | i | j | andar + same? | count
+> -------+---+---+---------------+------
+>        |   |   |               |
+>        |   |   |               |
 > ```
 >
-> 3. Center (1,1) pe kitni baar phaila? `count++` loop ke baad ek hi baar hota to yahan kitne gine jaate?
-> 4. solve(2,3) pe j = 3: shart me pehle `s[i] == s[j]` padhte to s[3] kya hai?
-> 5. Loop khatam pe count kya bacha? Ab neeche code se mila.
+> **3.** Center (1, 1) wali lines pe ruk: kitni baar phaila? count sirf phailna rukne ke baad EK baar badhaya to yahan kitne gine gaye, asal me kitne mile?
+>
+> **4.** Center (2, 3) pe j = 3: `"aaa"` me khaana 3 hai? Shart me pehle `s[i] == s[j]` padha, range baad me dekhi, to?
+>
+> **5.** Phailne ka kaam alag function (solve) me kiya aur count usme badhaya: bahar wala count badla? count function ko kaise diya ki badlaav bahar dikhe?
+>
+> **6.** count likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `int count` (bina `&`) · `count++` loop ke baad ek baar · `s[i] == s[j] && i >= 0 && j < s.size()` (range pehle)
 

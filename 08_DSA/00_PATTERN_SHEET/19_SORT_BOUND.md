@@ -29,21 +29,32 @@ time:  1  2  3  4  5  6  7  8
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · start = [1,6,4,3,1], end = [2,7,5,8,2] (sheet band, copy khol, pen utha)
-> 1. Koi ek banda X: X ki team me kaun NAHI aa sakta? do tarah ke log, khud likh.
-> 2. sorted ENDS aur sorted STARTS khud bana. "X se pehle khatam" kis list me X ka kaunsa number, kaunsa bound? "X ke baad shuru" kis list me, kaunsa bound, n se kya? ([03_TRICKS](00_SHURUAAT/03_TRICKS.md) TRICK 1 + 2)
-> 3. Har bande ko X bana ke ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye bande likh, har banda = (start, end), us ghante se us ghante tak kaam: `[1,2]  [6,7]  [4,5]  [3,8]  [1,2]` (upar wali tasveer)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** do bande tabhi baat karte jab kaam ke ghante OVERLAP karein (kabhi ek saath kaam pe hon). TEAM tabhi banti jab team me kam se kam EK banda (X) aisa ho jo baaki SAB se baat kare. Sabse badi team kitni?
+> e.g. X = [3,8]: [4,5] aur [6,7] dono uske ghanton ke andar -> team {[3,8], [4,5], [6,7]} = 3. [1,2] to 3 se pehle hi khatam -> X se baat nahi.
+>
+> **2. SORT + BOUND: har bande ko X maan ke khade ho. Brute = har X pe baaki sab gino (n^2). Ginti tez karne ko ENDS aur STARTS alag-alag ek baar sort karke rakh (khud bana), phir har ginti bound se ([03_TRICKS](00_SHURUAAT/03_TRICKS.md) TRICK 1 + 2). X se baat NAHI kar sakte do tarah ke log: jo X ke start se PEHLE khatam, aur jo X ke end ke BAAD shuru.** Ab loop chala, har bande ko X bana. Har X pe:
+> - "pehle khatam" gino (kis list me, kaunsa bound, wo step 3)
+> - "baad shuru" gino
+> - team = n - dono, max yaad rakh
+>
+> Har X ki ek line bhar:
 >
 > ```
 > X (start,end) | pehle khatam | baad shuru | team = n - dono
 > --------------+--------------+------------+----------------
 >               |              |            |
 >               |              |            |
->               |              |            |
 > ```
 >
-> 4. Dushman: `[1,100] [200,201] [200,202] [200,203]`. Sabse LAMBA dabba [1,100] ka team kitna, [200,201] ka kitna? Wahan STARTS = [1,200,200,200] me `upper_bound(201)` ka index kya, aur baad shuru kitne?
-> 5. Sabka max kya aaya? Ab neeche ke DRY RUN aur code se mila.
+> **3.** X = [3,8] wali line pe ruk: "pehle khatam" = jinka END 3 se chhota. Kis sorted list me dhoondhoge, ENDS ya STARTS? Kaunsa bound? "baad shuru" = jinka START 8 se bada: kis list me, kaunsa bound, aur n se kya karna?
+>
+> **4.** `[1,3] [2,4]` pe lists ulti karke chala (STARTS pe lower_bound, ENDS pe upper_bound): team kitni aayi? Dono 2 se 3 tak saath kaam karte, sahi kitni?
+>
+> **5.** Dushman: `[1,100] [200,201] [200,202] [200,203]`. Sirf sabse LAMBA dabba [1,100] ko X banaya to team kitni? [200,201] ko X banaya to? STARTS = [1, 200, 200, 200] me `upper_bound(201)` ka index kya, aur 201 ke baad shuru kitne? Index aur ginti ek hi cheez hai?
+>
+> **6.** Sabka max likh. Ab neeche ke DRY RUN aur code se mila.
 >
 > *Pehle yahan fisla tha:* start / end dekhte hi intervals family, line sweep pe kooda (2 aaya, chahiye 3) · sirf sabse bada dabba X banaya · `lower_bound` STARTS pe, `upper_bound` ENDS pe (test 4 `[1,3] [2,4]` pe 1) · `upper_bound(201) = 0` bola (index aur ginti mila di)
 

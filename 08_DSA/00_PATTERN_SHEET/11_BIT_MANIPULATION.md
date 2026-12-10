@@ -28,23 +28,30 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
+> **Arpan bhai, copy nikaal.** Ye array bana: `[4, 1, 2, 1, 2]`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** har number do baar aata, sirf ek number akela (ek baar). Wo akela dhoondho, bina map / extra jagah ke.
+> e.g. `[2, 2, 1]`: 2 do baar, 1 ek baar -> jawab 1.
+>
 > **MATHS (pattern nahi, pehle se pata):** `a ^ a = 0` aur `a ^ 0 = a`.
 > 5 ^ 5 -> 101 ^ 101 = 000 = 0 · 5 ^ 0 -> 101 ^ 000 = 101 = 5.
 >
-> **COPY PE DRY RUN** · nums = [4,1,2,1,2] (sheet band, copy khol, pen utha)
-> 1. XORR kis se shuru, aur loop kis index se, khud soch.
-> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
+> **2. Ek XORR variable, saare number usme XOR karte jao (jodi apne aap kat jaayegi). Kahan se shuru, wo step 3.** Ab loop chala, array pe aage badh. Har i pe:
+> - XORR aur nums[i] binary me likh
+> - XORR = XORR ^ nums[i]
+>
+> Har i ki ek line bhar:
 >
 > ```
-> i | nums[i] | XORR (binary) | XORR
-> --+---------+---------------+-----
->   |         |               |
->   |         |               |
->   |         |               |
+> i (nums[i]) | XORR (binary) | XORR
+> ------------+---------------+-----
+>             |               |
+>             |               |
 > ```
 >
-> 3. XORR = nums[0] rakh ke loop `i = 0` se chalate to 4 kitni baar XOR hota, aakhir me kya bachta?
-> 4. Loop khatam pe XORR kya bacha? Ab neeche code se mila.
+> **3.** XORR = nums[0] (4) se shuru kiya aur loop bhi i = 0 se: 4 kitni baar XOR hua? Aakhir me kya bacha? nums[0] se shuru karna hai to loop kahan se?
+>
+> **4.** XORR likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `XORR = nums[0]` aur loop `i = 0` se (nums[0] khud kat jaata)
 
