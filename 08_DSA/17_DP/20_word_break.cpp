@@ -1,0 +1,64 @@
+// ============================================================
+// PEHLE YE (har problem pe, 30 sec):
+//   1. INPUT dekho, story nahi: sorted? "K"? negatives? grid? tree/node? intervals? edges? -> family shortlist
+//   2. Shabd pakdo: SUBARRAY / SUBSEQUENCE / SUBSET ?  ·  MAX / MIN / COUNT / EXACT ?
+//   3. Kisi ka LABEL mat lo ("reel ne SW bola") -> khud dekho: sach me aisa hai?
+//   4. Pattern nahi aaya -> BRUTE likho -> "baar-baar SAME kya nikal raha?" -> use STORE karo -> wo DS = pattern
+//   5. "X jaisa hai, bas ye badla" laga -> poochho: X me jo THI HI NAHI, wo line kya hai? (edge wahin)
+//   6. Code ke BAAD, submit se pehle: us pattern block ki ★ EDGE line + ek chhota dushman-example chalao
+// ============================================================
+// WORD BREAK   (LC-139 — NAYA)
+// ============================================================
+// Ek string s aur shabdon ki list wordDict di hai.
+// Kya s ko tukdon me kaat sakte ho, aise ki HAR tukda wordDict ka koi shabd ho? true / false lautao.
+// Ek shabd kitni bhi baar use kar sakte ho.
+//
+//   s = "leetcode", wordDict = ["leet","code"] -> true
+//     kyun: "leet" | "code", dono list me
+//   s = "applepenapple", wordDict = ["apple","pen"] -> true
+//     kyun: "apple" | "pen" | "apple" (apple do baar chalega)
+//   s = "catsandog", wordDict = ["cats","dog","sand","and","cat"] -> false
+//     kyun: "cats" | "and" | "og" ya "cat" | "sand" | "og", dono me "og" list me nahi
+//
+// Tests: 12 (main() me)
+// ============================================================
+#include <bits/stdc++.h>
+using namespace std;
+
+bool wordBreak(string s, vector<string> &wordDict)
+{
+    
+}
+
+// ---------- checker (ise mat chhed) ----------
+int passed = 0, total = 0;
+void check(string s, vector<string> wordDict, bool expected)
+{
+    total++;
+    bool got = wordBreak(s, wordDict);
+    bool ok = (got == expected);
+    if (ok)
+        passed++;
+    cout << "test " << total << "  got=" << (got ? "true" : "false") << "  expected=" << (expected ? "true" : "false")
+         << (ok ? "   PASS" : "   *** FAIL ***") << "\n";
+}
+
+int main()
+{
+    check("leetcode", {"leet", "code"}, true);
+    check("applepenapple", {"apple", "pen"}, true);
+    check("catsandog", {"cats", "dog", "sand", "and", "cat"}, false);
+    check("a", {"a"}, true);
+    check("a", {"b"}, false);
+    check("aaaaaaa", {"aaaa", "aaa"}, true);
+    check("cars", {"car", "ca", "rs"}, true);
+    check("goalspecial", {"go", "goal", "goals", "special"}, true);
+    check("bb", {"a", "b", "bbb", "bbbb"}, true);
+    check("abcd", {"a", "abc", "b", "cd"}, true);
+    check("catsanddog", {"cat", "cats", "and", "sand", "dog"}, true);
+    check("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab",
+          {"a", "aa", "aaa", "aaaa", "aaaaa", "aaaaaa", "aaaaaaa", "aaaaaaaa", "aaaaaaaaa", "aaaaaaaaaa"}, false);
+    cout << "\n"
+         << passed << "/" << total << " passed\n";
+    return 0;
+}
