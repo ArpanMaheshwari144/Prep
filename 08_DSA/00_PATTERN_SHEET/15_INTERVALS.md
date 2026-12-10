@@ -284,6 +284,8 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
             ans.push_back(intervals[i]);        //    (sirf < : chhoota hua merge hoga)
         else if (intervals[i][0] > newInterval[1])
             break;                          // ★ 3. new ke AAGE -> BREAK (sorted, aage sab door)
+                                            //   e.g. [0] ki jagah [1] kyun nahi? intervals [[1,5]], new [2,3] (sahi [[1,5]]): [1,5] ka END 5 > 3 = break,
+                                            //        par [1,5] SHURU 1 pe, new ke andar ghusa hua = overlap tha. "Aage" = SHURU (intervals[i][0]) new ke end ke baad (Arpan 10-Dec)
         else {                              // 2. OVERLAP -> new ko GROW
             newInterval[0] = min(newInterval[0], intervals[i][0]);
             newInterval[1] = max(newInterval[1], intervals[i][1]);   // ★ end bhi max
