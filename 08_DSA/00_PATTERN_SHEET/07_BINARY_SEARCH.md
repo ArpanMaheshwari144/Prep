@@ -646,8 +646,9 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 
 
-> [!CAUTION]
-> **SAWAAL KHATAM: KOKO BANANAS**  ·  neeche naya sawaal
+████████████████
+
+**JOD ↓** neeche SHIP = upar KOKO wala hi (jawab ki range pe BS, "chalega?" pe chhota try). Farak sirf do: range `low = max(weights)`, `high = jod`; aur solve me ghante ki jagah DIN gino.
 
 ### ▸ SHIP WITHIN D DAYS (LC-1011) -- min capacity  = KOKO wala shell, sirf range + solve alag
 
