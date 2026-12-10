@@ -571,6 +571,18 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 - **e.g.** `piles=[3,6,7,11], h=8 -> 4`
 - **kyun:** k=4 -> 1+2+2+3 = 8 ghante, chal gaya · k=3 -> 1+2+3+4 = 10 > 8, nahi chalega
 
+> [!IMPORTANT]
+> **PEHLE RANGE (low, high) COPY PE** · piles = [3,6,7,11], h = 8
+> 1. Sabse KAM speed kitni ho sakti? 0 lo to ek ghante me kitne kele khaaye? to low kya?
+> 2. Sabse ZYADA speed ki zaroorat kitni? 11 se zyada speed se kuch fayda, jab ek ghante me ek hi dher?
+> 3. Teeno (Koko / Ship / Split) ki range ek saath milao: kahan 1, kahan max, kahan jod? kyun?
+>
+> <details><summary>Nikaal liya? Ab milao</summary>
+>
+> low = 1 (speed 0 = kuch nahi khaata, upar se divide by zero) · high = 11 = max(piles) (ek ghante me sabse badi dheri bhi khatam; isse tez ka fayda nahi)
+>
+> </details>
+
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: piles = [3,6,7,11], h = 8 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
@@ -640,6 +652,18 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 - **e.g.** `weights=[3,2,2,4,1,4], D=3 -> 6`
 - **kyun:** 6 se [3,2] [2,4] [1,4] = 3 din · 5 se [3,2] [2] [4,1] [4] = 4 din, zyada
+
+> [!IMPORTANT]
+> **PEHLE RANGE (low, high) COPY PE** · weights = [3,10,2], D = 2
+> 1. Capacity 3 ho to 10 wala packet jahaaz pe chadhega? to sabse kam capacity kitni ho sakti (low)?
+> 2. Sab packet EK hi din me bhejo to kitni capacity? usse zyada ki zaroorat kabhi padegi (high)?
+> 3. Koko se farak: wahan low 1 tha, yahan kyun nahi?
+>
+> <details><summary>Nikaal liya? Ab milao</summary>
+>
+> low = 10 = max(weights) (sabse bhaari packet akela chadhna chahiye) · high = 15 = jod (sab ek din me) · Koko me ek dher kai ghante me kha sakte, yahan packet toot nahi sakta, isliye low = max
+>
+> </details>
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
@@ -720,6 +744,18 @@ int shipWithinDays(vector<int> &weights, int days) {
 ```
 
 cost 25, 23, 18, 24 -> sabse chhoti 18 -> jawab 18. 14 aur 18 do alag jawab nahi, EK hi split ke do tukde; us split ki cost 18 hi ginegi, 14 kabhi nahi.
+
+> [!IMPORTANT]
+> **PEHLE RANGE (low, high) COPY PE** · nums = [7,2,5,10,8], k = 2
+> 1. Koi bhi hissa kam se kam kitna bada hoga? 10 akela kisi na kisi hisse me jaayega na? to low?
+> 2. Poora array EK hissa ho to jod kitna? usse bada jawab kabhi ho sakta (high)?
+> 3. Ship se milao: din = hisse, capacity = sabse bada hissa; range same kyun?
+>
+> <details><summary>Nikaal liya? Ab milao</summary>
+>
+> low = 10 = max(nums) · high = 32 = jod · bilkul Ship wali range (D din = k hisse)
+>
+> </details>
 
 > [!TIP]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
