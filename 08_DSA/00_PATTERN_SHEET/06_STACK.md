@@ -18,7 +18,7 @@ sign (< ya >) copy-pen pe ek dry run me pakad aata ("chhota aaya to kise pop?").
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
-> - Loop kis taraf se chale: nums = [3,1], har number ka NEXT smaller chahiye. do khambe bana, ek baar baaye se aur ek baar daaye se dabba chala (shart wahi), dry run kar: dono disha me 3 ka jawab kya aaya? kaunsi disha me 3 ko uske AAGE wala mila? dekh.
+> - Loop kis taraf se chale: nums = [3,1], har number ka NEXT smaller chahiye. do khambe bana, ek baar left se aur ek baar right se dabba chala (shart wahi), dry run kar: dono disha me 3 ka jawab kya aaya? kaunsi disha me 3 ko uske AAGE wala mila? dekh.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
 >
@@ -115,10 +115,10 @@ DRY-RUN [2,1,2,4,3]:
 >
 > **Arpan bhai, copy nikaal.** Ye array bana: `[2, 1, 2, 4, 3]`
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** har number se DAAYEIN taraf chal, jo PEHLA number usse bada mile, wahi uska jawab. Bada mile hi nahi to -1.
-> e.g. 1 wale ke daayein pehla number 2 hai, 2 > 1 -> ruko -> jawab 2.
+> **1. Pehle sawaal dekh, kya maang raha hai:** har number se RIGHT taraf chal, jo PEHLA number usse bada mile, wahi uska jawab. Bada mile hi nahi to -1.
+> e.g. 1 wale ke right pehla number 2 hai, 2 > 1 -> ruko -> jawab 2.
 >
-> **2. Stack me wo rakhenge jinka jawab abhi nahi mila.** Ab loop chala, array pe aage badh. Har i pe:
+> **2. Stack me wo rakhenge jinka jawab abhi nahi mila.** NEXT wala sawaal hai, to loop i = 0 se aage chalega (PREVIOUS hota to peeche se, n-1 se). Ab loop chala, array pe aage badh. Har i pe:
 > - stack ke upar wala aaj (nums[i]) se chhota hai? -> uska jawab mil gaya = nums[i], pop karo, ans me likho
 > - jab tak aisa milta rahe, karte raho
 > - phir aaj ko push karo (ab ye apne jawab ka intezaar karega)
@@ -134,13 +134,13 @@ DRY-RUN [2,1,2,4,3]:
 >
 > **3.** i = 2 wali line pe ruk: 1 pop hua, uska jawab 2. Ab ans ke KIS khaane me likhoge? Stack me sirf number "1" rakha tha, to wo khaana kaise pata chalega (`[1, 1]` jaisa array ho to)? Stack me sirf number rakhna kaafi hai, ya kuch aur rakhna padega?
 >
-> **4.** Isi i = 2 pe: purana 2 (i = 0) bhi stack me baitha, naya bhi 2. "chhota" ki jagah "chhota ya barabar" pe pop karta to ans[0] kya aata? 2 ke daayein pehla BADA kaun hai?
+> **4.** Isi i = 2 pe: purana 2 (i = 0) bhi stack me baitha, naya bhi 2. "chhota" ki jagah "chhota ya barabar" pe pop karta to ans[0] kya aata? 2 ke right pehla BADA kaun hai?
 >
 > **5.** i = 2 pe aaj ko PEHLE push kar deta, phir upar wala dekhta: upar kaun milta? 1 ka jawab milta?
 >
 > **6.** i = 3 pe pehle pop kar diya, phir upar wala padh ke uske khaane me likha: jawab kiske khaane me gaya?
 >
-> **7.** i = 0 pe stack khaali hai: upar wala dekhne se pehle kya jaanchoge? Aur loop 4 se 0 ki taraf chalaya to ans[4] (3 ka) kya aaya? 3 ke daayein to kuch hai hi nahi.
+> **7.** i = 0 pe stack khaali hai: upar wala dekhne se pehle kya jaanchoge? Aur loop 4 se 0 ki taraf chalaya to ans[4] (3 ka) kya aaya? 3 ke right to kuch hai hi nahi.
 >
 > **8.** Loop khatam: stack me jo bache, unka jawab kya? Poora ans likh. Ab neeche code se mila.
 >
@@ -215,7 +215,7 @@ upar NEXT GREATER ka bhai.
 > **1. Pehle sawaal dekh, kya maang raha hai:** har din se aage chal, pehla din dhoondh jo aaj se GARAM ho (zyada taapmaan). Jawab = kitne din baad aaya. Kabhi na aaye to 0.
 > e.g. 75 (din 2): aage 71, 69, 72 thande, 76 (din 6) garam -> 4 din baad -> jawab 4.
 >
-> **2. Stack me wo din rakhenge jinka garam din abhi nahi aaya.** Ab loop chala, din pe aage badh. Har din i pe:
+> **2. Stack me wo din rakhenge jinka garam din abhi nahi aaya.** Agla garam din = NEXT wala, to loop i = 0 se aage. Ab loop chala, din pe aage badh. Har din i pe:
 > - stack ke upar wala din aaj se thanda hai? -> uska garam din aaj aa gaya, pop karo, ans me uska jawab likho
 > - jab tak aisa milta rahe, karte raho
 > - aaj ko push karo
@@ -409,10 +409,10 @@ upar NEXT GREATER ka bhai.
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye array bana: `[5, 3, 4, 1]`
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** har number se DAAYEIN chal, jo pehla number usse CHHOTA ho (barabar nahi), wahi jawab. Na mile to -1.
-> e.g. 4 ke daayein pehla 1, 1 < 4 -> jawab 1.
+> **1. Pehle sawaal dekh, kya maang raha hai:** har number se RIGHT chal, jo pehla number usse CHHOTA ho (barabar nahi), wahi jawab. Na mile to -1.
+> e.g. 4 ke right pehla 1, 1 < 4 -> jawab 1.
 >
-> **2. Upar NEXT GREATER wala hi dhaancha, bas ab chhota dhoondh rahe.** Ab loop chala, array pe aage badh. Har i pe:
+> **2. Upar NEXT GREATER wala hi dhaancha, bas ab chhota dhoondh rahe.** NEXT wala hai, to loop i = 0 se aage. Ab loop chala, array pe aage badh. Har i pe:
 > - stack ke upar wale ka jawab aaj (nums[i]) ban sakta hai, yaani aaj usse chhota hai? -> pop karo, ans me nums[i] likho
 > - jab tak aisa milta rahe, karte raho
 > - aaj ko push karo
@@ -428,7 +428,7 @@ upar NEXT GREATER ka bhai.
 >
 > **3.** i = 1 (3) wali line pe ruk: 5 pop hua kyunki 3 < 5. Ab `[2, 2, 2]` pe chala: doosra 2 aaya, pehle 2 ko pop karoge? 2 se 2 chhota hai? "bada ya barabar" pe pop karta to ans kya aata?
 >
-> **4.** Loop 3 se 0 ki taraf chala ke dekh: ans[2] (4 ka) kya aaya? Wo number 4 ke daayein baitha hai ya baayein?
+> **4.** Loop 3 se 0 ki taraf chala ke dekh: ans[2] (4 ka) kya aaya? Wo number 4 ke right baitha hai ya left?
 >
 > **5.** Saare jawab likh. Ab neeche code se mila.
 >
@@ -483,8 +483,8 @@ bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar NEXT SMALLER ka bhai.
-- Next smaller me jawab daayein baitha tha. Yahan baayein: shart wahi rakhi to kya badalna padega?
-- copy pe [4,5,2] pe dono disha se chala ke dekh: 5 ka baayein wala chhota 4 kis disha me mila?
+- Next smaller me jawab right baitha tha. Yahan left: shart wahi rakhi to kya badalna padega?
+- copy pe [4,5,2] pe dono disha se chala ke dekh: 5 ka left wala chhota 4 kis disha me mila?
 
 </details>
 
@@ -493,10 +493,10 @@ upar NEXT SMALLER ka bhai.
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye array bana: `[3, 1, 2]`
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** har number se BAAYEIN (peeche) chal, jo pehla number usse CHHOTA ho, wahi jawab. Na mile to -1.
-> e.g. 2 ke baayein pehla 1, 1 < 2 -> jawab 1. 3 ke baayein kuch nahi -> -1.
+> **1. Pehle sawaal dekh, kya maang raha hai:** har number se LEFT (peeche) chal, jo pehla number usse CHHOTA ho, wahi jawab. Na mile to -1.
+> e.g. 2 ke left pehla 1, 1 < 2 -> jawab 1. 3 ke left kuch nahi -> -1.
 >
-> **2. Upar NEXT SMALLER wala hi stack, shart bhi wahi (upar wala aaj se bada -> pop).** Ab loop chala. Har i pe:
+> **2. Upar NEXT SMALLER wala hi stack, shart bhi wahi (upar wala aaj se bada -> pop).** Par ye PREVIOUS wala hai, to loop peeche se chalega: i = n-1 se 0 tak. Ab loop chala. Har i pe:
 > - stack ke upar wala nums[i] se bada? -> uska jawab nums[i], pop karo, ans me likho
 > - jab tak aisa milta rahe, karte raho
 > - aaj ko push karo
@@ -510,7 +510,7 @@ upar NEXT SMALLER ka bhai.
 >             |              |                  |
 > ```
 >
-> **3.** Loop 0 se chalaya? ans[0] kya aaya? 3 ke baayein to kuch hai hi nahi, ye jawab kahan se aaya? Aur 2 ko apna 1 mila? Jawab BAAYEIN wala chahiye, to kya badloge?
+> **3.** Loop 0 se chalaya? ans[0] kya aaya? 3 ke left to kuch hai hi nahi, ye jawab kahan se aaya? Aur 2 ko apna 1 mila? Jawab LEFT wala chahiye, to kya badloge?
 >
 > **4.** Sahi taraf se dobara chala, saare jawab likh. Ab neeche code se mila.
 >
@@ -598,10 +598,10 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye array bana: `[1, 3, 2]` (do kaam: nextSmaller aur prevGreater)
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** NEXT smaller = har number ke DAAYEIN pehla CHHOTA. PREV greater = har number ke BAAYEIN pehla BADA. Barabar dono me nahi chalega. Na mile to -1.
-> e.g. 3 ka nextSmaller: daayein 2, 2 < 3 -> 2. 2 ka prevGreater: baayein 3, 3 > 2 -> 3.
+> **1. Pehle sawaal dekh, kya maang raha hai:** NEXT smaller = har number ke RIGHT pehla CHHOTA. PREV greater = har number ke LEFT pehla BADA. Barabar dono me nahi chalega. Na mile to -1.
+> e.g. 3 ka nextSmaller: right 2, 2 < 3 -> 2. 2 ka prevGreater: left 3, 3 > 2 -> 3.
 >
-> **2. Upar wala monotonic stack, do baar: har function me disha aur shart tu tay kar.** Har function ka loop chala. Har i pe:
+> **2. Upar wala monotonic stack, do baar: NEXT smaller -> loop i = 0 se aage, PREV greater -> loop peeche se (i = n-1 se). Shart har function ki tu tay kar.** Har function ka loop chala. Har i pe:
 > - stack ke upar wale ka jawab nums[i] ban sakta hai? -> pop karo, ans me nums[i] likho
 > - jab tak aisa milta rahe, karte raho
 > - aaj ko push karo
@@ -615,7 +615,7 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 >             |              |                  |
 > ```
 >
-> **3.** prevGreater ko 0 se chalaya? ans[0] (1 ka) kya aaya? 1 ke baayein to kuch hai hi nahi. Aur 2 ko apna 3 mila? Baayein wala chahiye to loop kis taraf se?
+> **3.** prevGreater ko 0 se chalaya? ans[0] (1 ka) kya aaya? 1 ke left to kuch hai hi nahi. Aur 2 ko apna 3 mila? Left wala chahiye to loop kis taraf se?
 >
 > **4.** `[2, 2]` pe prevGreater "bada ya barabar" pe pop karke chala: ans[1] kya aaya? Pehla 2 doosre 2 se bada hai?
 >
@@ -714,7 +714,7 @@ max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
-- Upar har number ka agla / pichhla chhota nikaala tha. Ek bar ka rectangle baayein-daayein kahan tak phailta hai, aur wo jagah un dono se kaise judi?
+- Upar har number ka agla / pichhla chhota nikaala tha. Ek bar ka rectangle left-right kahan tak phailta hai, aur wo jagah un dono se kaise judi?
 - copy pe [2,1,5,6,2,3] me bar 5 (idx 2) pe khade ho: dono taraf kahan ruke? beech me kitne bar aaye, wo ginti kis se nikalegi?
 
 </details>
@@ -722,11 +722,11 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [2,4,2,1] pe har bar ko billboard ki oonchai maano. Bar 1 (oonchai 4) pe khade ho: baayein kahan tak phail sakte, daayein kahan tak? kahan ruke, kyun? har bar pe yahi kar. baar-baar kya dhoondh raha hai? use pehle se rakh lo to kis cheez me rakhoge?
+> **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [2,4,2,1] pe har bar ko billboard ki oonchai maano. Bar 1 (oonchai 4) pe khade ho: left kahan tak phail sakte, right kahan tak? kahan ruke, kyun? har bar pe yahi kar. baar-baar kya dhoondh raha hai? use pehle se rakh lo to kis cheez me rakhoge?
 >
 > <details><summary>Nikal liya? Ab milao (Arpan ka nikala)</summary>
 >
-> - **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki oonchai maano -> baayein-daayein tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
+> - **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki oonchai maano -> left-right tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
 >
 > </details>
 >
@@ -745,7 +745,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > **1. Pehle sawaal dekh, kya maang raha hai:** lagaatar bars ke upar ek rectangle bana. Uski oonchai = un bars me sabse CHHOTA bar (usse upar gaya to hawa me). Area = oonchai x kitne bar. Sabse bada area chahiye.
 > e.g. bar 0 aur 1 (4, 2): oonchai 2, chaudai 2 -> area 4.
 >
-> **2. Har bar pe khade hoke dono taraf ka pehla CHHOTA bar chahiye: baayein = PS, daayein = NS. Upar NEXT SMALLER / PREV SMALLER wala stack.** Pehle NS ka loop chala, phir PS ka. Har i pe:
+> **2. Har bar pe khade hoke dono taraf ka pehla CHHOTA bar chahiye: left = PS, right = NS. Upar NEXT SMALLER / PREV SMALLER wala stack.** Pehle NS ka loop chala (NEXT -> i = 0 se aage), phir PS ka (PREV -> peeche se, i = n-1 se). Har i pe:
 > - stack ke upar wala bar aaj se UNCHA hai? -> aaj uska rokne wala, pop karo, uska jawab likho
 > - jab tak aisa milta rahe, karte raho
 > - aaj ko push karo
@@ -770,13 +770,13 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >
 > **3.** NS table me jawab kya likha, rokne wale bar ki OONCHAI ya uska NUMBER (i)? Chaudai ginni hai: kis se ginoge? Aur jinka rokne wala kabhi nahi mila (stack me bache), unka khaana kab bharoge, shuru me ya baad me?
 >
-> **4.** i = 4 (oonchai 2) wali line pe ruk: daayein koi chhota nahi. NS me -1 likha to chaudai kitni aayi, area kitna, aur poora jawab kitna? Daayein ki deewar kahan honi chahiye?
+> **4.** i = 4 (oonchai 2) wali line pe ruk: right koi chhota nahi. NS me -1 likha to chaudai kitni aayi, area kitna, aur poora jawab kitna? Right ki deewar kahan honi chahiye?
 >
 > **5.** Isi i = 4 pe PS aur NS ke beech kaun-kaun se bar hain, tasveer pe haath se gin. Chaudai me sirf `NS - PS` likha to area kitna aaya? Rokne wale bar khud rectangle me aate hain?
 >
 > **6.** `[3, 3, 3, 3]` pe dono loop "uncha ya barabar" pe pop karke chala: jawab kitna aaya? Chaaron bar milake rectangle kitna banta?
 >
-> **7.** PS ka loop 0 se chalaya: i = 1 (2) pe bar 0 (4) pop hua, uske khaane me 1 likha gaya. Bar 1 bar 0 ke baayein hai ya daayein?
+> **7.** PS ka loop 0 se chalaya: i = 1 (2) pe bar 0 (4) pop hua, uske khaane me 1 likha gaya. Bar 1 bar 0 ke left hai ya right?
 >
 > **8.** Sabse bada area likh. Ab neeche code se mila.
 >
@@ -1525,7 +1525,7 @@ ans = 6  (pehle nikla = b)
 >       |             |            |        |
 > ```
 >
-> **3.** "/" wali line pe ruk: pehle 5 nikla, phir 13. Hisaab 13 / 5 hai ya 5 / 13? Ulta kiya to aakhri jawab kitna aaya? Pehle nikla wala operator ke baayein baithta ya daayein?
+> **3.** "/" wali line pe ruk: pehle 5 nikla, phir 13. Hisaab 13 / 5 hai ya 5 / 13? Ulta kiya to aakhri jawab kitna aaya? Pehle nikla wala operator ke left baithta ya right?
 >
 > **4.** Loop khatam: stack me kya bacha? Ab neeche code se mila.
 
