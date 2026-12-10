@@ -368,8 +368,10 @@ public:
         {
             int mid = low + (high - low) / 2;
             // ★ waqt <= timestamp mila to ans rakh lo, par ruko mat: low = mid + 1 (aage dekho).
-            //   kyun: get("foo", 3) pe {1, bar} mila, par aage {2, ...} bhi ho sakta tha
-            //   (3 se chhota aur 1 se bada) = behtar jawab. Sabse bada waqt <= timestamp chahiye.
+            //   e.g. temp = {1,a} {2,b} {3,c} {5,d} {7,e},  get(key, 6):
+            //     mid=2: waqt 3 <= 6 -> ans = c, low = 3   (yahin ruk jaate to jawab c, GALAT)
+            //     mid=3: waqt 5 <= 6 -> ans = d, low = 4   (aage dekha to behtar mila)
+            //     mid=4: waqt 7 >  6 -> high = 3, loop khatam -> jawab d (6 se chhota SABSE BADA waqt)
             if (temp[mid].first <= timestamp)
             {
                 ans = temp[mid].second;
