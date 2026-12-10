@@ -73,3 +73,13 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 **Arpan:** "Jisne Maps me mode chuna (car / metro / paidal), Google ko pata hai; metro wale ki speed sadak me nahi ginegi. Jinhone kuch nahi chuna: metro me jam lag hi nahi sakta, jam sirf gaadi me (na plane, na rail, na metro). Do dost: ek gaadi me, ek metro me, dono Silk Board pe. Gaadi wale ki location 4-5 sec me hil hi nahi rahi, 5 minute ek jagah = pakka sadak pe jam. Metro wala 10 sec me Silk Board paar. Google ka server dono ko alag-alag dekh raha: jo ek saath tez nikal gaye wo metro, jo khade wo sadak. Metro hi kharab ho jaaye wo alag baat."
 
 **Technical me:** chaal se group alag karna = mode detection (activity recognition) · point ko naqshe ki line (sadak ya metro track) se milaana = map matching.
+
+████████████████████████████████████████████████
+
+### Kadam 4: baaton me galat mod, Domlur ki gali me ghus gaya (CUE: dost ko "aage se le liyo")
+
+**Scene:** Maps ke raaste pe Old Airport Road pe tha, baatein karte galat mod, Domlur ki gali me. Maps ko kaise pata, naya raasta kaun banaye: phone ya server?
+
+**Arpan:** "Phone aur Google ka server lagaataar baat kar rahe, tabhi location taaza milti. Maps kabhi nahi bolta 'tu galat mud gaya'. Mera ghar ek chaukor gher me, teen gali, sab judi hui; ghar doosri gali ke beech. Dost baaton me pehli gali me ghus gaya; main bolunga ya to peeche jaake doosri gali le, ya aage chal, aage se doosri le liyo, baat ek hi. Sadak judi hai, to Google mere aakhri point se turant raasta dobara nikaalega (server pe, unka algo public nahi) aur aage dikhane lagega; right mudna tha aur aage nikal gaya to 'koi baat nahi, aage se U-turn, wahin pahunch jaayega'."
+
+**Technical me:** raaste se hatna pakadna = off-route detection · aakhri point se naya raasta = rerouting (server pe, wahi route algo).
