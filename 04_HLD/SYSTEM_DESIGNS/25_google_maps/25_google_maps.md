@@ -17,3 +17,14 @@ NFR  S  scalable: crore log ek saath
 
 Numbers  ~100 crore DAU (mota andaza)
 ```
+
+API (Arpan, 10-Dec):
+```
+POST /route     { from: (lat, long), to: (lat, long) }
+                Google ko Whitefield / Wilson Garden ka naam nahi, coordinate pata hote hain
+GET  /route     raasta wapas; 2 raaste dikhaye to dono isi se aayenge
+
+Beech ki baat (yahan traffic hai to laal, ye raasta zyada jaata hai) API nahi:
+phone aur Maps lagaataar real time baat karte. Shayad WebSocket (chat jaisa), par Google
+andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag cheez, us pe nahi gaye.
+```
