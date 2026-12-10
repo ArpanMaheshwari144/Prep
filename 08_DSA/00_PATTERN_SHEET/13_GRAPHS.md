@@ -625,8 +625,8 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar ROTTING ORANGES ka bhai.
-- Rotting me padosi grid ke 4 khaane the aur har level = ek minute. Yahan padosi kaun hai, aur level kya gin raha?
+upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti same hai. Shuruaat kitni jagah se, aur padosi kaise milenge, dono alag (Arpan 10-Dec ne pakda).
+- Rotting me padosi grid ke 4 khaane pehle se taiyaar the aur har level = ek minute. Yahan padosi kahin likhe hi nahi: kaun padosi hai, wo kaise dhoondhoge? aur level kya gin raha?
 - copy pe a -> c, list = [a,b,c] chala: level 1 me kaun, level 2 me kaun? c kis level pe mila?
 
 </details>
