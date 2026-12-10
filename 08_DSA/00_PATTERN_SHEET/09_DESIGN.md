@@ -50,26 +50,29 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. cap jitne buckets ka khamba bana (sab khaali). key ka index: hash bahut bada number, cap dabbon me kaise laoge?
-> 2. maan lo "a" aur "b" ek hi index pe. put("a",1): bucket khaali, node laga, count.
-> 3. put("b",2): bucket bhara, chain pe ungli chala, har node ki key dekh. ungli kab tak chale, aakhri node ki key bhi dekhni hai? (curr != NULL aur curr->next != NULL dono chala ke dekh.) key na mili to naya node kahan jodoge, count?
-> 4. put("a",5): chain pe chala, key mili: value badla. ab aage chalna hai? count?
-> 5. get("b"): chain pe chala, mili to value, na mili to?
-> 6. remove("a") aur remove("b") alag-alag: prev aur curr ki ungli, prev shuru me kahan? head hata to bucket ka head kaun, beech wala to kaun jude? har kadam pe prev, curr kaise khiskein? sheet ke VISUAL aur "REMOVE head vs beech" picture se milao. dekh.
+> **COPY PE DRY RUN** · put("a",1) put("b",2) put("a",5) get("a") size() remove("b") get("b") (sheet band, copy khol, pen utha)
+> 1. cap jitne buckets ka khamba bana (sab khaali). hash bahut bada number: cap dabbon me kaise laoge? count shuru kitna? maan lo "a" aur "b" dono ek hi index pe (collision), taaki chain dikhe.
+> 2. Har call ki ek line bhar:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: put me key MILI, value update ki par return nahi
->   **Copy pe:** chain [a,1] -> [b,2] pe put("a",5): value badal ke ruko mat, loop chalne do: curr b pe gaya, b->next NULL -> kya juda? chain me kitne "a", count kitna? dekh.
-> - Pehle likha tha: remove me advance `prev = prev->next`
->   **Copy pe:** remove("b") me prev = NULL se shuru, a pe key nahi mili, prev = prev->next likho: NULL ka next kya hai? ungli kahan honi thi? dekh.
+> ```
+> call | index | chain (head se) | count | lautaya
+> -----+-------+-----------------+-------+--------
+>      |       |                 |       |
+>      |       |                 |       |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. remove("b") me har kadam ki ungli likh, prev shuru me kahan?
 >
-> - put me key MILI, value update ki par return nahi  ->  **Sahi:** update + TURANT `return`  **Kyun:** loop aage chalta, chain ke end pe DUPLICATE node lag jaata aur size galat (test pass ho ke bhi code galat).
-> - remove me advance `prev = prev->next`  ->  **Sahi:** `prev = curr; curr = curr->next`  **Kyun:** shuru me prev NULL hai, `NULL->next` crash.
+> ```
+> curr | prev | key mili? | kaun kisse juda | phir prev, curr kahan?
+> -----+------+-----------+-----------------+-----------------------
+>      |      |           |                 |
+> ```
 >
-> </details>
+> 4. put("a",5) wali line dekh: key mili, value badli. wahin `return` na hota to ungli aage b pe jaati, b->next NULL: kya jud jaata, count kitna hota?
+> 5. Aakhri get("b") pe kya lauta, size kitna? Ab neeche code se mila.
+>
+> *Pehle yahan fisla tha:* put me key MILI, update kiya par `return` nahi (end pe duplicate node) · remove me `prev = prev->next` (NULL->next crash)
 
 **CODE**
 ```cpp
@@ -95,9 +98,6 @@ public:
 
     void put(string key, int val) {
         int index = hash<string>{}(key) % cap;   // ★ % cap: hash bada number, slot 0..cap-1 me laana
-                                                 //   e.g. hash(key) = 1234567 (maan lo), cap 16  (sahi jawab slot 7):
-                                                 //     1234567 % 16 = 7 -> buckets[7]
-                                                 //     % cap bhool gaye: buckets[1234567] -> 16 slot ke bahar (CRASH, GALAT)
         Entry *node = new Entry(key, val);
         if (buckets[index] == nullptr) {    // khaali slot: naya node hi chain ka head
             buckets[index] = node;
@@ -184,22 +184,21 @@ upar HASHMAP ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. buckets ka khamba bana. add("apple"): index nikaal, bucket khaali to node, sz.
-> 2. maan lo add("banana") usi index pe: chain pe ungli chala, har node ki key dekh. ungli kab tak chale, aakhri node ki key bhi dekhni hai? na mili to kahan jodo, sz?
-> 3. add("apple") dobara: chain pe mili, ab kya?
-> 4. contains: chain chala, true / false.
-> 5. remove: prev, curr ki ungli; prev kahan se? head vs beech, kaise jodo, ungli kaise khiskao? dekh.
+> **COPY PE DRY RUN** · add("apple") add("banana") add("apple") contains("apple") size() remove("apple") contains("apple") (sheet band, copy khol, pen utha)
+> 1. buckets ka khamba bana, sz shuru kitna? maan lo "apple" aur "banana" ek hi index pe, taaki chain dikhe.
+> 2. Har call ki ek line bhar:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: remove me advance `prev = prev->next`
->   **Copy pe:** "x", "y" ek index pe, chain [x] -> [y]. remove("y") pe prev = NULL, curr = x nahi mila; prev = prev->next likho. NULL ka next? prev ki ungli kahan honi chahiye thi? dekh.
+> ```
+> call | chain (head se) | key mili? | sz | lautaya
+> -----+-----------------+-----------+----+--------
+>      |                 |           |    |
+>      |                 |           |    |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. Isi chain pe remove("banana") hota: curr apple pe key nahi mili, ab prev ko aage kaise khiskaoge? `prev = prev->next` likhta to prev abhi kya hai, uska next?
+> 4. Aakhri contains("apple") pe kya lauta, sz kitna? Ab neeche code se mila.
 >
-> - remove me advance `prev = prev->next`  ->  **Sahi:** `prev = curr; curr = curr->next`  **Kyun:** prev NULL se non-head remove pe `NULL->next` crash.
->
-> </details>
+> *Pehle yahan fisla tha:* remove me `prev = prev->next` (prev NULL, crash)
 
 **CODE**
 ```cpp
@@ -308,43 +307,21 @@ VISUAL:                     Node = | key | val | prev | next |
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> pehle copy pe ye bana:
+> **COPY PE DRY RUN** · cap = 2: put(1,100) put(2,200) get(1) put(3,300) get(2) (sheet band, copy khol, pen utha)
+> 1. Map ka dabba aur list bana: `[HEAD] <-> [TAIL]`, dono nakli. taaza kis taraf rakhoge, purana kis taraf? addFront me pehle kaunsa link pakad ke rakhoge ki aage wala haath se na chhoote? khud soch.
+> 2. Har call ki ek line bhar:
 >
 > ```
-> map: {  }                 (key -> node)
-> 
-> [HEAD] <-> [TAIL]         (dono nakli)
+> call | map me? | full? | kaun nikla | list (HEAD -> TAIL) | map keys | lautaya
+> -----+---------+-------+------------+---------------------+----------+--------
+>      |         |       |            |                     |          |
+>      |         |       |            |                     |          |
 > ```
 >
-> 1. pehle copy pe ye bana (cap = 2): map ka dabba aur list, HEAD / TAIL dono nakli. taaza kis taraf rakhoge, purana kis taraf?
-> 2. put(1,100): map me hai? kaise poochhoge bina nayi entry banaye? nahi, aur full bhi nahi: node bana, HEAD ke paas jod. links kis kram me badloge ki HEAD ke aage wala haath se na chhoote?
-> 3. put(2,200): yahi. list likh.
-> 4. get(1): map me mila: node purani jagah se nikaal, HEAD ke paas laga, value lautao.
-> 5. put(3,300): map me nahi, full: kaun jaayega? list se nikaal, map se kis cheez se hatao, key ya val? ye naya jodne se pehle ya baad? phir naya jod.
-> 6. get(2): kya aaya? put(1,10) jaisa update ho to node ke saath kaunse do kaam? apni list sheet ke VISUAL se milao. dekh.
+> 3. put(3,300) wali line dekh: nikle node ko map se `mp.erase(node->val)` se hataata, to map se kya hatta? phir get(2) kya deta?
+> 4. Aakhri get(2) pe kya lauta, list me kaun bache? Ab neeche code se mila.
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: key check ke liye `mp[key]`
->   **Copy pe:** get(5) pe mp[5] se check karo, phir mp.size() dekho: badha? cache me 5 kabhi daala tha? dekh.
-> - Pehle likha tha: DLL rewire me seedha overwrite
->   **Copy pe:** HEAD <-> 1 <-> TAIL pe addFront(2): pehle head->next = 2 likh do. ab 1 tak kaise pahunchoge? dekh.
-> - Pehle likha tha: constructor me member ka type dobara likha (`int cap = capacity;`)
->   **Copy pe:** paper pe nahi dikhega: constructor me "int cap = capacity;" likha to cap naam ke kitne dabbe bane, class wale me kya gaya? dekh.
-> - Pehle likha tha: put me key pehle se ho to sirf `addFront`
->   **Copy pe:** put(1,100) put(2,200) put(1,10) pe sirf addFront karo: 1 purani jagah se kata? links kheench ke dekho, phir put(3,300) pe TAIL ke paas kaun hai, kaun gaya? dekh.
-> - Pehle likha tha: `mp.erase(lru->val)`
->   **Copy pe:** put(1,100) put(2,200) put(3,300): 1 nikla. mp.erase(lru->val) = mp.erase(100): map se kya hata? phir get(1) kya deta? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - key check ke liye `mp[key]`  ->  **Sahi:** `mp.count(key)` / `mp.find(key)`  **Kyun:** `mp[key]` missing key pe chup-chaap nayi entry daal deta.
-> - DLL rewire me seedha overwrite  ->  **Sahi:** overwrite se PEHLE `nxt` temp me pakdo  **Kyun:** link badalte hi aage wala node haath se chala jaata.
-> - constructor me member ka type dobara likha (`int cap = capacity;`)  ->  **Sahi:** sirf `cap = capacity;`  **Kyun:** type likha to naya local ban jaata (shadowing), member khaali reh jaata.
-> - put me key pehle se ho to sirf `addFront`  ->  **Sahi:** pehle `removeNode`, phir `addFront`  **Kyun:** node purani jagah pe bhi juda rehta, `tail->prev` use hi dekhta, abhi update hua wahi evict (cap=2: put1, put2, put(1,10), put3 -> get(1) = -1, sahi 10).
-> - `mp.erase(lru->val)`  ->  **Sahi:** `mp.erase(toBeRemoved->key)`  **Kyun:** map me val naam ki key hi nahi, kuch nahi hatta; gaya hua key wapas milta, size badhta rehta. Test me key != val rakho (1,100), warna ye chhup jaata.
->
-> </details>
+> *Pehle yahan fisla tha:* key check ke liye `mp[key]` (khaali entry ban jaati) · DLL rewire me seedha overwrite, `nxt` pehle nahi pakda (aage wala chhoota) · constructor me `int cap = capacity;` (naya local, shadowing) · put me key pehle se ho to sirf `addFront` (`removeNode` bhoola) · `mp.erase(lru->val)` (key se nahi)
 
 **CODE**
 ```cpp
@@ -375,11 +352,6 @@ public:
 
     void addFront(Node *node) {
         Node *nxt = head->next;             // ★ nxt PEHLE pakdo: head->next overwrite se pehle (TRAP)
-                                            //   e.g. [H]<->A<->[T], addFront(B)  (sahi jawab [H] B A [T]):
-                                            //     nxt = head->next = A
-                                            //     head->next = B, B->prev = H
-                                            //     B->next = nxt (A), A->prev = B -> [H] B A [T]
-                                            //     nxt na pakdo: head->next = B ke baad B->next = head->next = B khud -> B->B->B (GOL, GALAT)
         head->next = node;
         node->prev = head;
 
@@ -407,11 +379,6 @@ public:
         else {
             if (mp.size() == cap) {         // ★ FULL: pehle evict, phir naya (check add se PEHLE)
                 Node *toBeRemoved = tail->prev;     // tail->prev = sabse purana (tail khud dummy)
-                                                    //   e.g. cap 2: put(1) put(2) get(1) put(3)  (sahi: 2 nikle):
-                                                    //     put(1), put(2) -> [H] 2 1 [T] (naya head ke paas)
-                                                    //     get(1) -> 1 aage -> [H] 1 2 [T]
-                                                    //     put(3): full -> tail->prev = 2 -> nikla -> [H] 3 1 [T] -> get(2) = -1
-                                                    //     head->next se nikaalte: 1 nikalta, jo abhi use hua (GALAT)
                 removeNode(toBeRemoved);
                 mp.erase(toBeRemoved->key); // ★ KEY se (->val NAHI: wo key hi nahi,
             }                               //   kuch nahi hatta; test me key != val, 1,100)

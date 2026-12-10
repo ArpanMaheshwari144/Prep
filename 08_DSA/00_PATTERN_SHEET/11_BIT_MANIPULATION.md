@@ -28,21 +28,25 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [4,1,2,1,2] likh. a ^ a aur a ^ 0 kya dete, likh.
-> 2. XORR ka dabba: kis se shuru, aur phir loop kis index se, ki har number theek ek baar XOR ho?
-> 3. ek-ek karke XOR chala, har kadam ka XORR likh (jodi wale pe kaata laga).
-> 4. aakhir me kya bacha? dekh.
+> **MATHS (pattern nahi, pehle se pata):** `a ^ a = 0` aur `a ^ 0 = a`.
+> 5 ^ 5 -> 101 ^ 101 = 000 = 0 · 5 ^ 0 -> 101 ^ 000 = 101 = 5.
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `XORR = nums[0]` aur loop `i = 0` se
->   **Copy pe:** [1,2,2] pe XORR = nums[0] rakho aur loop i = 0 se chalao: 1 kitni baar XOR hua, aakhir me kya bacha? a ^ a kya deta? dekh.
+> **COPY PE DRY RUN** · nums = [4,1,2,1,2] (sheet band, copy khol, pen utha)
+> 1. XORR kis se shuru, aur loop kis index se, khud soch.
+> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> ```
+> i | nums[i] | XORR (binary) | XORR
+> --+---------+---------------+-----
+>   |         |               |
+>   |         |               |
+>   |         |               |
+> ```
 >
-> - `XORR = nums[0]` aur loop `i = 0` se  ->  **Sahi:** loop `i = 1` se  **Kyun:** `nums[0]` do baar XOR ho ke khud kat jaata.
+> 3. XORR = nums[0] rakh ke loop `i = 0` se chalate to 4 kitni baar XOR hota, aakhir me kya bachta?
+> 4. Loop khatam pe XORR kya bacha? Ab neeche code se mila.
 >
-> </details>
+> *Pehle yahan fisla tha:* `XORR = nums[0]` aur loop `i = 0` se (nums[0] khud kat jaata)
 
 **CODE**
 ```cpp
@@ -50,11 +54,6 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
     int XORR = nums[0];                     // nums[0] se shuru, isliye loop 1 se
     for (int i = 1; i < nums.size(); i++)
         XORR ^= nums[i];                    // ★ a^a = 0 pair kat jaata, a^0 = a
-                                            //   e.g. [4,1,2,1,2]  (sahi jawab 4):
-                                            //     shuru: XORR = nums[0] = 4
-                                            //     i=1: 4 ^ 1 = 5 · i=2: 5 ^ 2 = 7 · i=3: 7 ^ 1 = 6 · i=4: 6 ^ 2 = 4
-                                            //     1 ^ 1 = 0, 2 ^ 2 = 0 kat gaye -> 4 bacha
-                                            //     XORR = nums[0] aur loop 0 se: 4 ^ 4 = 0 -> jawab 0 (GALAT)
     return XORR;                            // O(n), O(1), koi map nahi
 }
 ```

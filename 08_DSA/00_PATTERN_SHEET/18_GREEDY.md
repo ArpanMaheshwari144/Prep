@@ -31,25 +31,21 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. sheet wala input: g = [1,2,3], s = [1,1]. pehle kya karoge dono ka? karke likho.
-> 2. bachcha pointer aur cookie pointer pehle pe, count 0.
-> 3. cookie bachche se compare: kab khush (barabar pe?)? khush to kaun-kaun aage?
-> 4. cookie chhoti to kaun aage, bachcha ya cookie?
-> 5. koi ek khatam pe ruko, count likho. sheet ke dry run se milao. dekh.
+> **COPY PE DRY RUN** · g = [10,9,8,7], s = [5,6,7,8] (sheet band, copy khol, pen utha)
+> 1. Dono ke saath pehle kya karoge? i, j, count shuru kitne? khud soch.
+> 2. Har round ki ek line bhar, jab tak koi ek khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: cookie chhoti pade to `i++` bhi
->   **Copy pe:** g = [2], s = [1,2]: cookie 1 chhoti, bachcha bhi aage badha diya. ab cookie 2 kisko milegi? jawab kitna aaya, asli kitna?
-> - Pehle likha tha: `s[j] > g[i]`
->   **Copy pe:** g = [2], s = [2]: `2 > 2` kya bola? bhookh 2, cookie 2, bachcha khush hona chahiye?
+> ```
+> i | j | g[i] | s[j] | s[j] >= g[i]? | count | kaun aage?
+> --+---+------+------+---------------+-------+-----------
+>   |   |      |      |               |       |
+>   |   |      |      |               |       |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. Table me jahan cookie chhoti padi, wahan j ke saath i bhi badha deta, to ant me count kitna aata?
+> 4. Loop khatam pe count kya bacha? Ab neeche code se mila.
 >
-> - cookie chhoti pade to `i++` bhi  ->  **Sahi:** sirf `j++`, `i` wahi  **Kyun:** bachcha wait kare, uske liye agli badi cookie dhoondhni hai.
-> - `s[j] > g[i]`  ->  **Sahi:** `s[j] >= g[i]`  **Kyun:** barabar size bhi bachche ko khush karti.
->
-> </details>
+> *Pehle yahan fisla tha:* cookie chhoti pade to `i++` bhi (bachcha wait nahi kiya) · `s[j] > g[i]` (barabar size chhooti)
 
 **CODE**
 ```cpp
@@ -98,8 +94,6 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
->
 > **FARTHEST YAAD NA AAYE TO: BRUTE SE SEEDHI** (Arpan, 7-Dec raat)
 > - sawaal haan / na maang raha: ya to pahunch sakte ho ya nahi.
 > - 2 se main index 1 pe ya index 2 pe kood sakta hoon. choice hai mere paas, to ye recursion hai, ped ban raha.
@@ -110,29 +104,21 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > - [3,2,1,0,4]: max ghoom-phir ke 3 pe hi. i = 4 pe for loop pahuncha hai, max nahi. i max se aage nikal gaya to return false.
 > - pattern pehle se dimaag me tha tabhi nikla. DP se seedha for loop invent karna mere liye impossible.
 >
-> Copy pe likh: nums = [1,0,1] (jawab false). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> **COPY PE DRY RUN** · nums = [3,2,1,0,4] (sheet band, copy khol, pen utha)
+> 1. maxReach shuru kitna? har i pe pehle kya jaanchoge, phir kya badhaoge? khud soch.
+> 2. Har i ki ek line bhar, jab tak loop khatam na ho (ya return):
 >
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
-> maxReach = 0
-> for i
->     i > maxReach -> false    update se pehle  ya  baad?    <- index 2 tak koi pahunchta? update pehle kiya to?
->     maxReach = max(maxReach, nums[i]  ya  i + nums[i])     <- [1,1,1]: nums[i] kadam hai ya index?
-> return maxReach >= nums.size() - 1
+> i | i > maxReach? | i + nums[i] | maxReach (is line ke baad)
+> --+---------------+-------------+--------------------------
+>   |               |             |
+>   |               |             |
 > ```
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `max(maxReach, nums[i])`
->   **Copy pe:** [1,1,1]: maxReach me sirf nums[i] daala: 1, 1, 1. index 2 pe pahunche ya nahi, asli me? nums[i] kadam hai ya index?
-> - Pehle likha tha: `i > maxReach` check update ke baad
->   **Copy pe:** [1,0,1]: index 2 tak koi pahunchta? update pehle kiya to i = 2 ka 2 + 1 = 3 jud gaya. jawab kya aaya?
+> 3. Table me i = 4 dekh: `i > maxReach` wala check update ke BAAD karta, to yahan kya hota, jawab kya aata?
+> 4. Loop khatam (ya return) pe kya lauta? Ab neeche code se mila.
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `max(maxReach, nums[i])`  ->  **Sahi:** `max(maxReach, i + nums[i])`  **Kyun:** `nums[i]` = kitne kadam (relative), maxReach = index (absolute), isliye `i` jodo.
-> - `i > maxReach` check update ke baad  ->  **Sahi:** update se PEHLE  **Kyun:** jis index tak pahunche hi nahi, uska jump bhi gin liya jaata.
->
-> </details>
+> *Pehle yahan fisla tha:* `max(maxReach, nums[i])` (kadam ko index maana) · `i > maxReach` check update ke baad (na pahunche index ka jump gina)
 
 **CODE**
 ```cpp
@@ -194,12 +180,19 @@ upar JUMP GAME ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. sheet wala input: [2,3,1,4,1,1,1,2]. index aur nums likho. har index pe chhalaang gino to kitna aata?
-> 2. shuru ki range likho (l, r), jumps 0.
-> 3. range ke har index se sabse door kahan pahunche, nikaalo.
-> 4. agli range kahan se shuru, kahan khatam? jumps ka kya?
-> 5. kab ruko: r kahan pahunche? range ke dabbe banao, sheet ke DRY RUN se milao. dekh.
+> **COPY PE DRY RUN** · nums = [2,3,0,1,4] (sheet band, copy khol, pen utha)
+> 1. Shuru ki range (l, r) aur jumps kitne? loop kab tak chalega? khud soch.
+> 2. Har chhalaang ki ek line bhar, jab tak loop khatam na ho:
+>
+> ```
+> jumps | l | r | range ke index | farthest | naya l, r
+> ------+---+---+----------------+----------+----------
+>       |   |   |                |          |
+>       |   |   |                |          |
+> ```
+>
+> 3. Range ki jagah sirf r se koodta (`r = r + nums[r]`), to isi input pe r kahan-kahan jaata? kahin atakta?
+> 4. Loop khatam pe jumps kya bacha? Ab neeche code se mila.
 
 **CODE**
 ```cpp
@@ -212,12 +205,6 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
         }
         l = r + 1;                          // agli range purani ke theek baad se
         r = farthest;                       //   aur farthest tak
-                                            //   e.g. [2,3,1,1,4]  (sahi jawab 2):
-                                            //     shuru: l 0, r 0, jumps 0
-                                            //     range [0,0]: farthest = 0+2 = 2 -> l 1, r 2, jumps 1
-                                            //     range [1,2]: farthest = max(1+3, 2+1) = 4 -> l 3, r 4, jumps 2
-                                            //     r 4 = last index -> loop band -> jawab 2
-                                            //     sirf r se koodo (r = r + nums[r]): 0 -> 2 -> 3 -> 4 = 3 jumps (GALAT)
         jumps++;                            // ek range = ek chhalaang
     }
     return jumps;                           // [2,3,1,4,1,1,1,2] -> 3. O(n): har index ek hi range me
@@ -257,54 +244,21 @@ upar / pichhle hisse ke MERGE INTERVALS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> pehle copy pe ye bana:
+> **COPY PE DRY RUN** · intervals = [[1,2],[2,3],[3,4],[1,3]] (sheet band, copy khol, pen utha)
+> 1. Sort kis pe karoge? start (rakha hua), end (agla) aur count shuru kitne? khud soch.
+> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
 >
 > ```
-> time:    1   2   3   4
-> [1,2]    |---|
-> [2,3]        |---|
-> [3,4]            |---|
-> [1,3]    |-------|
+> start | end | intervals[start] | intervals[end] | takraav? | count | ab kaun rakha?
+> ------+-----+------------------+----------------+----------+-------+---------------
+>       |     |                  |                |          |       |
+>       |     |                  |                |          |       |
 > ```
 >
-> Copy pe likh: intervals = [[1,100],[2,3],[3,4]] (jawab 1). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> 3. Ab [[1,100],[2,3],[3,4]] pe chala: takraav pe hamesha start wala hi rakhta (END compare bina), to count kitna aata? kaunsa rakhte to kam hatana padta?
+> 4. Loop khatam pe count kya bacha? Ab neeche code se mila.
 >
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> kam se kam kitne interval hatao ki baaki aapas me na takraayein -> sort, takraav pe jo jaldi KHATAM ho wo rakho
->
-> </details>
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
-> ```
-> sort (start pe)
-> start = 0 (rakha hua), end = 1 (agla), count = 0 (kitne hataaye)
-> while (end < intervals.size())
->     intervals[start][1]  <  ya  <=  intervals[end][0] ?  -> takraav nahi: start = end, end++
->                                       <- [[1,2],[2,3]]: 2 pe sirf chhoote, takraav maana?
->     warna takraav: count++
->         kise rakhoge: start hi  ya  jiska END chhota (start = end)?   end++
->                                       <- [1,100] rakha to [3,4] bhi takraaya: count kitna aaya?
-> return count
-> ```
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab
->   **Copy pe:** [[1,2],[2,3],[3,4],[1,3]] pe khadi line chalao: ek saath max kitne? ab gino kitne hataane se baaki bina takraav bache? dono number same?
-> - Pehle likha tha: no-overlap check `<`
->   **Copy pe:** [[1,2],[2,3]]: `2 < 2` kya bola? takraav maana to count 1. sawaal sirf chhoone ko takraav maanta?
-> - Pehle likha tha: overlap pe blindly `start` wala rakha
->   **Copy pe:** [[1,100],[2,3],[3,4]]: takraav pe [1,100] rakha, [2,3] hataya. ab [3,4] bhi [1,100] se takraaya, count kitna? kaunsa rakhte to ek hi hatana padta?
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab  ->  **Sahi:** greedy: sort, overlap pe `count++`  **Kyun:** sawaal "kitne HATAO" hai, "ek saath kitne" nahi: `[[1,2],[2,3],[3,4],[1,3]]` pe ek saath max 2, par hatana sirf 1.
-> - no-overlap check `<`  ->  **Sahi:** `intervals[start][1] <= intervals[end][0]`  **Kyun:** sirf chhoona overlap nahi; `<` se `[[1,2],[2,3]]` pe 1 aata, sahi 0.
-> - overlap pe blindly `start` wala rakha  ->  **Sahi:** end compare, chhote END wala rakho  **Kyun:** `[[1,100],[2,3],[3,4]]` pe 2 aata, sahi 1.
-> - Doosra raasta: seedha END pe sort karo, tab pehla wala hamesha chhote END wala hota, wo `if` lagta hi nahi. Dono sahi.
->
-> </details>
+> *Pehle yahan fisla tha:* LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab (sawaal "kitne HATAO") · no-overlap check `<` (chhoona takraav gina) · overlap pe blindly `start` wala rakha (END compare nahi)
 
 **CODE**
 ```cpp
@@ -362,26 +316,21 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. sheet wala input: gas = [1,2,3,4,5], cost = [3,4,5,1,2]. har pump ka net likho.
-> 2. start index 0, tank 0. aur kya jaanna padega ki chakkar kisi bhi start se ho sakta ya bilkul nahi? kitne jod rakhoge, khud soch.
-> 3. har pump pe jo-jo jod rakhe, sab me net jodo.
-> 4. tank minus hua: is start se yahan tak koi beech ka start bachaata? naya start kaunsa, tank kitna?
-> 5. jo jod tune chakkar ke liye rakha, wo kabhi reset hota? ant me wo minus nikla to kya matlab?
-> 6. sheet ke DRY-RUN (p0..p4) se milao. dekh.
+> **COPY PE DRY RUN** · gas = [5,1,2,3,4], cost = [4,4,1,5,1] (sheet band, copy khol, pen utha)
+> 1. index aur tank shuru me kya? chakkar possible hai ya nahi, uske liye alag se kya jodte rahoge? khud soch.
+> 2. Har pump ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: reset pe `index = i`
->   **Copy pe:** gas = [1,3], cost = [2,1]: p0 pe tank minus. start index = 0 hi rakha, par 0 se to abhi fail hua! naya start kaunsa?
-> - Pehle likha tha: `total` bhi reset
->   **Copy pe:** gas = [1,1], cost = [2,2]: net -1, -1. total bhi reset kiya to ant me total kya aaya? chakkar possible tha? kya lautaya?
+> ```
+> i | gas - cost | meriGaddiKaTank | kyeNegativeHua | tank < 0? | index
+> --+------------+-----------------+----------------+-----------+------
+>   |            |                 |                |           |
+>   |            |                 |                |           |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. Table me i = 1 dekh: tank minus hua. `index = i` (1) rakhta to pump 1 se chal ke dekh: wahan se pehla kadam bhi poora hota?
+> 4. Loop khatam pe kya lauta? Ab neeche code se mila.
 >
-> - reset pe `index = i`  ->  **Sahi:** `index = i + 1`  **Kyun:** s..i ke beech kahin se bhi shuru karo, i paar nahi hota.
-> - `total` bhi reset  ->  **Sahi:** `total` kabhi reset nahi  **Kyun:** wahi bataata poora chakkar possible hai ya nahi.
->
-> </details>
+> *Pehle yahan fisla tha:* reset pe `index = i` (fail wala hi start) · `total` bhi reset (possible? ka hisaab gaya)
 
 **CODE**
 ```cpp
@@ -445,32 +394,21 @@ tasks=[A,A,A,B,B,B], n=2
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: tasks = [A,A], n = 2 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+> **COPY PE DRY RUN** · tasks = [A,C,A,B,D,B], n = 1 (sheet band, copy khol, pen utha)
+> 1. Har task ki freq gin, sort kar: maxFreq kahan baitha? gadde kitne, idleSlotes shuru kitne? (A _ A bana ke dekh.) khud soch.
+> 2. Baaki har freq (25 ko chhod ke, neeche ki taraf) ki ek line bhar:
 >
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
-> mp(26) me freq gino
-> sort(mp)  ->  maxFreq = mp[25]               <- sort ke baad sabse zyada kahan baitha?
-> gadde = maxFreq  ya  maxFreq - 1             <- A _ _ A: aakhri A ke baad gadda chahiye?
-> idleSlotes = n * gadde
-> i = 24 se 0 tak: idleSlotes -= min(mp[i], gadde)   <- 25 kyun chhoda? ek gadde me ek task kitni baar?
-> return tasks.size() + idleSlotes  ya  (idleSlotes <= 0 pe sirf tasks.size())
->                                              <- [A,A,B,B,C,C], n = 1: idleSlotes minus gaya to?
+> i | mp[i] | min(mp[i], gadde) | idleSlotes (is line ke baad)
+> --+-------+-------------------+-----------------------------
+>   |       |                   |
+>   |       |                   |
 > ```
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `gadde = maxFreq` (`n * maxFreq`)
->   **Copy pe:** [A,A], n = 2: A _ _ A banao. aakhri A ke baad koi gadda chahiye? kitne gadde hain? formula ne kitna diya, tasveer ki lambai kitni?
-> - Pehle likha tha: idle negative pe bhi `size + idle`
->   **Copy pe:** [A,A,B,B,C,C], n = 1: A _ A, idle 1, B aur C ghataye to idle kitna? size + idle = 5, 6 kaam 5 time me ho gaye?
+> 3. Ant me idleSlotes minus aaya: `size + idle` hi lautata to kitna aata? 6 kaam utne time me ho sakte?
+> 4. Ant me kya lauta? Ab neeche code se mila.
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `gadde = maxFreq` (`n * maxFreq`)  ->  **Sahi:** `gadde = maxFreq - 1`  **Kyun:** gap sirf BEECH me (A _ _ A _ _ A); aakhri A ke baad koi agla A nahi, cooldown kisi ko nahi rokta, to idle bhi nahi.
-> - idle negative pe bhi `size + idle`  ->  **Sahi:** `idle > 0` tabhi `size + idle`, warna sirf `size`  **Kyun:** `[A3,B3,C3,D2,E2]` n=3 pe idle -2 aata = saare gap bhar gaye, jawab 13 (length).
->
-> </details>
+> *Pehle yahan fisla tha:* `gadde = maxFreq` (`n * maxFreq`, aakhri A ke baad gadda) · idle negative pe bhi `size + idle` (length jeetti)
 
 **CODE**
 ```cpp
@@ -525,13 +463,19 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. sheet wala input: s = "ababcc". index aur s likho. pehla 'a' jis tukde me hai, wo tukda kam se kam kahan tak khinchega taaki a kisi aur tukde me na jaaye? har akshar ke baare me kya pehle se pata ho to ye turant bata do?
-> 2. pehla tukda kam se kam kahan tak jaayega?
-> 3. tukde ke andar chalte hue koi akshar mila jiska aakhri aur aage: tukde ka end?
-> 4. end pe pahunche to tukda kitna lamba, agla kahan se?
-> 5. dohrao, ans likho. sheet ke DRY RUN se milao. dekh.
-> 6. ★ Jaal: end ko max kyun, seedha end = mp[s[j]] kyun nahi? s = "abca" (sahi [4]) pe BINA max chala: j = 1 pe b ka aakhri kahan? end kitna bana, tukda kahan kat gaya? dekh.
+> **COPY PE DRY RUN** · s = "abac" (sheet band, copy khol, pen utha)
+> 1. Har akshar ke baare me kya pehle se pata ho ki tukda kahan tak khinchega, turant bata sako? pehle ek loop me wo bana.
+> 2. Har j ki ek line bhar, jab tak saare tukde na kat jaayein:
+>
+> ```
+> i | j | s[j] | mp[s[j]] | end | j < end? | tukda (lambai)
+> --+---+------+----------+-----+----------+---------------
+>   |   |      |          |     |          |
+>   |   |      |          |     |          |
+> ```
+>
+> 3. Ab s = "abca" (sahi [4]) pe `max` KE BINA chala (end = mp[s[j]]): j = 1 pe b ka aakhri kahan? end kitna bana, tukda kahan kat gaya?
+> 4. Ant me ans kya bana? Ab neeche code se mila.
 
 **CODE**
 ```cpp

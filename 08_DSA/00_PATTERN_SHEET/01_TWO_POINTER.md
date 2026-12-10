@@ -25,26 +25,23 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [0,1,0,3] likh, neeche index
-> 2. do ungli bana, slow aur fast. dono shuru me kis khaane pe? likh
-> 3. fast ko ek-ek khaana chala, har khaane pe dekh: 0 hai ya nahi?
-> 4. non-zero mila to nums[slow] aur nums[fast] ki adla-badli kar, naya array likh. slow kab hile, swap se pehle ya baad? dono kram chala
-> 5. har kadam fast ka khaana likh: 0 wale khaane pe fast hila ya atka? fast++ kis line me aana chahiye? dekh
-> 6. har swap ke baad dekh slow kis khaane pe khada hai, wahan kya hai? ant ka array likh: 0 kahan pahunche?
+> **COPY PE DRY RUN** · nums = [0,1,0,3,12] (sheet band, copy khol, pen utha)
+> 1. slow aur fast kahan se shuru, khud likh.
+> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `fast++` `if` ke andar
->   **Copy pe:** nums = [0,1]: fast 0 pe 0 mila, if chala hi nahi. ab fast ko aage kisne badhaya? copy pe ungli hilao, dekh kya hota.
-> - Pehle likha tha: `slow++` swap se pehle
->   **Copy pe:** nums = [0,1]: fast 1 pe 1 mila. pehle slow badhao, phir swap(nums[slow], nums[fast]) karke array likho. 1 aage aaya? dekh kaunsa kram 1 ko khaana 0 pe bhejta.
+> ```
+> fast | nums[fast] | != 0? | swap(slow, fast) ke baad array | slow
+> -----+------------+-------+--------------------------------+-----
+>      |            |       |                                |
+>      |            |       |                                |
+>      |            |       |                                |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. fast = 1 wali line pe ruk: agar `slow++` swap se PEHLE hota to 1 kis khaane me jaata, aur khaana 0 pe kya bachta?
+> 4. 0 wali line pe fast kisne badhaya? `fast++` if ke andar hota to?
+> 5. Loop khatam pe array kya bana? Ab neeche code se mila.
 >
-> - `fast++` `if` ke andar  ->  **Sahi:** `fast++` `if` ke bahar, har baar  **Kyun:** 0 mila to `fast` aage hi nahi badhta, loop atak jaata.
-> - `slow++` swap se pehle  ->  **Sahi:** pehle `swap`, phir `slow++`  **Kyun:** non-zero apni jagah lag gaya tabhi `slow` aage.
->
-> </details>
+> *Pehle yahan fisla tha:* `fast++` `if` ke andar (0 pe atak) · `slow++` swap se pehle
 
 **CODE**
 ```cpp
@@ -88,26 +85,22 @@ upar MOVE ZEROES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,1,2,3] likh, neeche index
-> 2. pehla number khud unique hai, wahi apni jagah. slow ki ungli usi pe rakh; fast kahan se? likh
-> 3. fast chala: nums[fast] naya hai ya dohra, kis khaane ke number se milaoge? (slow abhi kis pe khada hai?) likh
-> 4. naya mila (2): slow jis khaane pe khada hai wahin likha to kaunsa number mita? ab pehle slow ek aage karke likh. dono kram chala, kaunsa sahi?
-> 5. fast ko ant tak chala, har kadam array likh
-> 6. ant me unique kitne gin, slow kis index pe khada likh. dono me kya rishta, kya lautana? dekh
+> **COPY PE DRY RUN** · nums = [1,1,2] (sheet band, copy khol, pen utha)
+> 1. slow aur fast kahan se shuru, khud likh (pehla number khud unique hai).
+> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala kram)
->   **Copy pe:** nums = [1,2]: fast 1 pe 2 naya. pehle nums[slow] = 2 likho, phir slow++. ab khaana 0 pe kya hai, 1 kahan gaya? dekh kaunsa kram 1 ko bachata.
-> - Pehle likha tha: `return slow`
->   **Copy pe:** nums = [1,2]: ant me slow kitna, aur unique number kitne the? slow index hai ya ginti, dekh.
+> ```
+> fast | nums[fast] | nums[slow] | naya? | slow | array
+> -----+------------+------------+-------+------+------
+>      |            |            |       |      |
+>      |            |            |       |      |
+>      |            |            |       |      |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. fast = 2 (naya 2) wali line pe: agar pehle `nums[slow] = nums[fast]` likhte, phir `slow++`, to khaana 0 ka 1 kahan jaata?
+> 4. Loop khatam pe slow kya bacha, aur unique kitne? Lautana kya hai? Ab neeche code se mila.
 >
-> - pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala kram)  ->  **Sahi:** pehle `slow++`, phir `nums[slow] = nums[fast]`  **Kyun:** `slow` last unique pe khada hai, pehle likha to wahi unique mit jaata.
-> - `return slow`  ->  **Sahi:** `return slow + 1`  **Kyun:** `slow` index hai, ginti nahi.
->
-> </details>
+> *Pehle yahan fisla tha:* pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala kram) · `return slow` (index hai, ginti nahi)
 
 **CODE**
 ```cpp
@@ -117,11 +110,6 @@ int removeDuplicates(vector<int> &nums) {
     while (fast < nums.size()) {
         if (nums[slow] != nums[fast]) {     // naya unique mila (compare nums[slow] se)
             slow++;                         // ★ slow++ PEHLE: duplicate slot pe (move zeroes se ULTA)
-                                            //   e.g. [1,1,2]  (sahi: nums = [1,2,..], jawab 2):
-                                            //     shuru: slow=0 (nums[0] = 1)
-                                            //     fast=1 (1): same -> kuch nahi
-                                            //     fast=2 (2): naya -> slow++ -> slow=1, nums[1] = 2 -> [1,2,2]
-                                            //     ulta (pehle likho, phir slow++): nums[0] = 2 -> [2,1,2], pehla 1 mit gaya (GALAT)
             nums[slow] = nums[fast];        // overwrite BAAD
         }
         fast++;                             // fast har baar
@@ -157,26 +145,22 @@ upar MOVE ZEROES aur REMOVE DUP ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [3,2,2,3], val = 3 likh, neeche index, val wale khaanon pe gola
-> 2. slow aur fast shuru me kahan? likh
-> 3. fast chala: val nahi hai (2) to use slow wale khaane me likh. abhi slow wale khaane me kya pada tha, kuch kaam ka mita? dekh
-> 4. ab slow hila. remove dup se milao: wahan likhne se pehle slow kyun hilaya tha, yahan kyun nahi? dekh slow kis cheez pe khada rehta hai
-> 5. val mila to kaunsi ungli hili? har kadam array likh, ant tak chala
-> 6. ant me shuru ke kitne khaanon me val nahi? slow ki value se milao, kya lautana? dekh
+> **COPY PE DRY RUN** · nums = [3,2,2,3], val = 3 (sheet band, copy khol, pen utha)
+> 1. slow aur fast kahan se shuru, khud likh. val wale khaanon pe gola.
+> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: pehle `slow++`, phir `nums[slow] = nums[fast]`
->   **Copy pe:** nums = [2,3], val = 2: fast 1 pe 3 mila. pehle slow++ karo, phir nums[slow] = 3. ab khaana 0 pe kya bacha? pehle k khaane me val hona chahiye tha kya? dekh.
-> - Pehle likha tha: `return slow + 1` (remove dup jaisa)
->   **Copy pe:** nums = [2,3], val = 2: ant me slow kitna, aur bache kitne (sirf 3)? slow + 1 lautaya to kitna aata? dekh.
+> ```
+> fast | nums[fast] | == val? | nums[slow] = ? | slow | array
+> -----+------------+---------+----------------+------+------
+>      |            |         |                |      |
+>      |            |         |                |      |
+>      |            |         |                |      |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. fast = 1 (pehla 2) wali line pe: agar pehle `slow++` phir likhte, to khaana 0 pe kya bachta? wo val hai ya nahi?
+> 4. Loop khatam pe slow kya bacha, aur bache kitne? `slow + 1` lautate to? Ab neeche code se mila.
 >
-> - pehle `slow++`, phir `nums[slow] = nums[fast]`  ->  **Sahi:** pehle write, phir `slow++`  **Kyun:** `slow` = agli khaali keep-jagah, pehle wahan likho.
-> - `return slow + 1` (remove dup jaisa)  ->  **Sahi:** `return slow`  **Kyun:** yahan `slow` khud hi ginti k hai.
->
-> </details>
+> *Pehle yahan fisla tha:* pehle `slow++`, phir `nums[slow] = nums[fast]` · `return slow + 1` (remove dup jaisa)
 
 **CODE**
 ```cpp
@@ -212,22 +196,22 @@ int removeElement(vector<int> &nums, int val) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "abca" likh, neeche index, size gin ke likh
-> 2. left kahan se shuru? right aakhri akshar pe: uska index size se nikaal
-> 3. left aur right ke akshar milao; same to dono ek kadam andar, naye khaane likh
-> 4. mismatch mila to kya lautana? likh
-> 5. "aba" pe bhi chala: left aur right ek hi khaane pe aa gaye to? kab rukna? dekh
+> **COPY PE DRY RUN** · s = "abca" (sheet band, copy khol, pen utha)
+> 1. left aur right kahan se shuru, khud nikaal (right ka index size se).
+> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `right = s.size()`
->   **Copy pe:** s = "ab": size kitna? neeche index 0 1 likho. right = size rakha to right ki ungli kis khaane pe? wahan koi akshar hai? dekh.
+> ```
+> left | right | s[left] | s[right] | same? | ab kya?
+> -----+-------+---------+----------+-------+--------
+>      |       |         |          |       |
+>      |       |         |          |       |
+>      |       |         |          |       |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. Pehli line pe: right = `s.size()` rakhte to s[right] kaunsa akshar padhta?
+> 4. Loop khatam / return pe kya aaya? Ab neeche code se mila.
 >
-> - `right = s.size()`  ->  **Sahi:** `right = s.size() - 1`  **Kyun:** aakhri index `size - 1` hai, `size` pe string ke bahar padhta.
->
-> </details>
+> *Pehle yahan fisla tha:* `right = s.size()` (string ke bahar)
 
 **CODE**
 ```cpp
@@ -271,26 +255,23 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "a, A" likh, har char ek khaane me, index nikaal. right kis index se shuru?
-> 2. left aur right chhor pe rakh
-> 3. 'a' aur 'A': sawaal kehta bada-chhota ek jaisa. dono ko kaise milaoge ki same nikle? same hain to dono andar
-> 4. ',' aur ' ' milte nahi: inme kaun ginti me hi nahi aata? uski ungli hila. dono letter/digit hon aur phir bhi alag, tab?
-> 5. jaanch ka kram: pehle "same?" poochha ya pehle "letter/digit?", farak padta? chala ke dekh
-> 6. kab rukna: left aur right ek khaane pe hon to bhi chalaana? ant tak chala, jawab dekh
+> **COPY PE DRY RUN** · s = "race a car" (sheet band, copy khol, pen utha)
+> 1. har char ek khaane me likh, index nikaal. left aur right kahan se, khud likh.
+> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: mismatch pe turant `return false`
->   **Copy pe:** s = "a, A": 1/2 pe ',' aur ' ' alag. turant false bola to jawab kya aaya? par ye dono letter/digit hain bhi? inhe skip karke chalao, dekh kya hota.
-> - Pehle likha tha: seedha `s[left] == s[right]`
->   **Copy pe:** s = "aA": 0/1 pe 'a' aur 'A'. seedha == pe true ya false? sawaal bada-chhota ek jaisa maanne ko kehta, dono ko kya karke milaoge? dekh.
+> ```
+> left | right | s[left] | s[right] | tolower same? | alnum nahi kaun? | kaun hila / return
+> -----+-------+---------+----------+---------------+------------------+-------------------
+>      |       |         |          |               |                  |
+>      |       |         |          |               |                  |
+>      |       |         |          |               |                  |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. left = 3 ('e'), right = 6 (' ') wali line pe: dono alag hain, phir bhi false abhi kyun nahi lauta? kaunsi ungli hili, kyun?
+> 4. 'R' aur 'r' hote to seedha `==` se same nikalte?
+> 5. Loop khatam / return pe kya aaya? Ab neeche code se mila.
 >
-> - mismatch pe turant `return false`  ->  **Sahi:** false sirf aakhri `else` me (dono alnum aur alag)  **Kyun:** mismatch wala ek char space / comma ho sakta, use pehle skip karna hai.
-> - seedha `s[left] == s[right]`  ->  **Sahi:** `tolower(s[left]) == tolower(s[right])`  **Kyun:** bade-chhote akshar ek jaise maanne hain.
->
-> </details>
+> *Pehle yahan fisla tha:* mismatch pe turant `return false` (space / comma skip nahi) · seedha `s[left] == s[right]` (tolower nahi)
 
 **CODE**
 ```cpp
@@ -340,13 +321,20 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "abca" likh, neeche index
-> 2. left/right chhor pe; same hain to dono andar, jab tak same
-> 3. pehla mismatch: left kitna, right kitna likh
-> 4. ek akshar hata sakte: kaunse do raaste banenge? har raaste ka bacha hissa (naya left, naya right) likh
-> 5. dono hisson pe simple palindrome wala check chala
-> 6. koi ek bhi bana to jawab kya? "abc" pe bhi chala, dekh
+> **COPY PE DRY RUN** · s = "abcca" (sheet band, copy khol, pen utha)
+> 1. left aur right kahan se, khud likh.
+> 2. Har kadam ki ek line bhar, pehle mismatch tak:
+>
+> ```
+> left | right | s[left] | s[right] | same? | left+1..right palindrome? | left..right-1 palindrome?
+> -----+-------+---------+----------+-------+---------------------------+--------------------------
+>      |       |         |          |       |                           |
+>      |       |         |          |       |                           |
+>      |       |         |          |       |                           |
+> ```
+>
+> 3. Mismatch wali line pe: agar sirf `right - 1` wala raasta (right delete) dekhte to "abcca" pe jawab kya aata?
+> 4. Return pe kya aaya? Ab neeche code se mila.
 
 **CODE**
 ```cpp
@@ -366,11 +354,6 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
     while (left <= right) {
         if (s[left] != s[right])            // mismatch: left delete YA right delete, koi ek bane -> true
             return isPalindrome(s, left + 1, right) || isPalindrome(s, left, right - 1);
-                                            //   e.g. "aab"  (sahi jawab true):
-                                            //     left=0 (a), right=2 (b): alag
-                                            //     left delete -> left+1..right = "ab": palindrome nahi
-                                            //     right delete -> left..right-1 = "aa": palindrome -> true
-                                            //     sirf left delete dekha -> false (GALAT). "baa" me ulta: wahan sirf left delete bachata
         left++;
         right--;
     }
@@ -405,26 +388,22 @@ upar VALID PALINDROME (FULL) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "hEllo" likh, neeche index
-> 2. sawaal padh: kaun-kaun vowel hain? 'E' bada hai, us pe gola lagega? gola laga
-> 3. left aur right chhor pe rakh
-> 4. dono gola wale: swap kar, nayi string likh. ab kaun-kaun hile?
-> 5. left pe gola nahi to kaun hile? right pe nahi to kaun?
-> 6. loop kab tak: left aur right ek hi khaane pe aa gaye to kuch karne ko bacha? ant ki string likh
+> **COPY PE DRY RUN** · s = "IceCreAm" (sheet band, copy khol, pen utha)
+> 1. har char ek khaane me, index nikaal, vowel pe gola (bade bhi). left aur right kahan se, khud likh.
+> 2. Har kadam ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `while (left <= right)`
->   **Copy pe:** s = "aea": pehle swap ke baad left = right = 1. ek hi akshar ko kis se swap karoge? dekh is chakkar ki zaroorat hai kya.
-> - Pehle likha tha: `isVowel` me sirf a e i o u
->   **Copy pe:** s = "Aba": 'A' pe gola lagaya? sirf chhote vowel gine to jawab kya aaya, aur sawaal kya maangta? dekh.
+> ```
+> left | right | s[left] | s[right] | dono vowel? | kya kiya | string
+> -----+-------+---------+----------+-------------+----------+-------
+>      |       |         |          |             |          |
+>      |       |         |          |             |          |
+>      |       |         |          |             |          |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. Agar `isVowel` me sirf chhote a e i o u hote to 'I' aur 'A' ka kya hota, jawab kya aata?
+> 4. Loop khatam pe string kya bani? Ab neeche code se mila.
 >
-> - `while (left <= right)`  ->  **Sahi:** `while (left < right)`  **Kyun:** milte hi ruko, beech ka akela char khud se swap nahi.
-> - `isVowel` me sirf a e i o u  ->  **Sahi:** bade A E I O U bhi  **Kyun:** string me bade vowel bhi ulte hone chahiye.
->
-> </details>
+> *Pehle yahan fisla tha:* `while (left <= right)` (beech ka akela khud se swap) · `isVowel` me sirf a e i o u (bade bhi)
 
 **CODE**
 ```cpp
@@ -489,35 +468,22 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> **COPY PE DRY RUN** · height = [1,8,6,2,5,4,8,3,7] (sheet band, copy khol, pen utha)
+> 1. low, high aur max_area shuru me kya, khud likh.
+> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
 >
-> Copy pe likh: height = [1,5,4,5] (jawab 10). Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
->
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> do line chunni, paani chhoti line tak hi rukta -> dono kinaaron se shuru, jo deewar chhoti use andar khiskao (wahi rok rahi). (Arpan, 5-Dec: pattern seedha dikhta, brute ki zaroorat nahi)
->
-> </details>
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; [1,5,4,5] pe copy pe chala ke chuno):
 > ```
-> low, high, max_area          <- kahan se? max_area shuru me kya?
-> while (low < high  ya  <=)   <- [1,5,4,5] pe low == high pe area kitna? copy pe dekh
->     width, area              <- area = chhoti unchai x width
->     max_area ...             <- sabse bada rakho
->     if (chhota ya bada?) low++   <- [1,5,4,5] pe 1 aur 5: kise hilaya to area badha? copy pe
->     else (barabar?)  high--      <- index 1, 3 pe dono 5: kaun hile, farak padta? copy pe
+> low | high | width | chhoti height | area | max_area | ab kaun hile?
+> ----+------+-------+---------------+------+----------+--------------
+>     |      |       |               |      |          |
+>     |      |       |               |      |          |
+>     |      |       |               |      |          |
 > ```
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: badi height wala pointer andar
->   **Copy pe:** height = [1,3,3]: bada dandaa (high) chhoda to agli jodi 0/1 ka area kitna? paani phir bhi kis dande tak ruka? dekh chhota dandaa rehte area badh sakta kya.
+> 3. Pehli line pe (low = 1, high = 7): agar BADI (7) wala andar hilate, to jab tak low 0 pe khada hai, area kabhi 1 x width se upar ja sakta?
+> 4. Loop khatam pe max_area kya bacha? Ab neeche code se mila.
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - badi height wala pointer andar  ->  **Sahi:** chhoti height wala andar  **Kyun:** paani chhoti line tak hi rukta, wahi bottleneck; badi hatane se area badh hi nahi sakta.
->
-> </details>
+> *Pehle yahan fisla tha:* badi height wala pointer andar
 
 **CODE**
 ```cpp
@@ -530,11 +496,6 @@ int maxArea(vector<int> &height) {
         int area = width * min(height[low], height[high]);   // area = chhoti height x width
         max_area = max(max_area, area);
         if (height[low] < height[high])     // ★ CHHOTI height wala andar (wahi bottleneck)
-                                            //   e.g. [1,8,6,8]  (sahi jawab 16):
-                                            //     low=0 (1), high=3 (8): area = width 3 * chhoti 1 = 3 -> 1 chhoti, low++
-                                            //     low=1 (8), high=3 (8): area = 2 * 8 = 16  <- jawab
-                                            //     low=1 (8), high=2 (6): area = 1 * 6 = 6
-                                            //     ulta (badi hatao): high 3 -> 2 -> 1, area 3, 2, 1 -> jawab 3 (GALAT)
             low++;
         else                                // barabar height -> high-- (else)
             high--;
@@ -568,29 +529,22 @@ upar CONTAINER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [1,3,4,6], target = 9 likh, upar 0-based index, neeche 1-based
-> 2. left aur right kahan se? likh
-> 3. dono ka jod nikaal, target se milao
-> 4. jod chhota to kaunsi ungli hilane se jod badhega? bada to kaunsi? hila ke naya jod nikaal
-> 5. mila to kaunsa index likhoge? sawaal kaunsa maangta, upar wala ya neeche wala?
-> 6. target = 12 se chala: left aur right ek hi khaane (6) pe aa gaye, jod 12 bana. ye jodi hai? kab rukna, kuch na mile to kya lautana? dekh
-> 7. array [4,1,6,3] hota to chauthe kadam ka faisla sahi rehta? tab kya chahiye? dekh
-> 8. nums = [1,1,3], target = 4: pehli jodi milte hi function kya karta, aage chalta bhi? 3SUM jaisa duplicate skip yahan chahiye? dekh
+> **COPY PE DRY RUN** · nums = [2,7,11,15], target = 9 (sheet band, copy khol, pen utha)
+> 1. upar 0-based index, neeche 1-based likh. left aur right kahan se, khud likh.
+> 2. Har round ki ek line bhar, jab tak jodi na mile:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `return {left, right}`
->   **Copy pe:** nums = [1,3,4], target = 7: jodi mili left = 1, right = 2 pe. sawaal 1 se ginta: 3 aur 4 kaunse number hain? {left, right} se match hua? dekh.
-> - Pehle likha tha: `left <= right`
->   **Copy pe:** nums = [1,3,4], target = 8: chalao jab tak left <= right. left = right = 2 pe jod kitna? 4 ek hi baar hai, phir bhi 8 mila? dekh.
+> ```
+> left | right | nums[left] + nums[right] | target se? | ab kaun hile?
+> -----+-------+--------------------------+------------+--------------
+>      |       |                          |            |
+>      |       |                          |            |
+>      |       |                          |            |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. Jodi mili tab left, right kitne the? Sawaal kaunsa index maangta, upar wala ya neeche wala?
+> 4. Return pe kya aaya? Ab neeche code se mila.
 >
-> - `return {left, right}`  ->  **Sahi:** `return {left + 1, right + 1}`  **Kyun:** index 1 se gine jaate hain.
-> - `left <= right`  ->  **Sahi:** `left < right`  **Kyun:** `<=` pe ek hi index do baar jud jaata.
-> - Kadam 8: skip NAHI chahiye. Pehli jodi milte hi return, aage chalta hi nahi (3SUM me saare triplet chahiye, isliye wahan skip).
->
-> </details>
+> *Pehle yahan fisla tha:* `return {left, right}` (1-based chahiye) · `left <= right` (ek index do baar)
 
 **CODE**
 ```cpp
@@ -635,26 +589,22 @@ upar TWO SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. c = 5: high kahan tak ja sakta? c ka sqrt nikaal, line pe 0 se wahan tak number likh
-> 2. low aur high kahan? likh
-> 3. low*low + high*high nikaal, c se milao
-> 4. chhota to kaun hile, bada to kaun? hila ke dobara nikaal
-> 5. c = 2 pe bhi chala: low aur high ek hi number pe aa gaye, tab bhi check karna? dekh
-> 6. high bada ho to high*high int me fit hoga? kab cast karna? dekh
+> **COPY PE DRY RUN** · c = 11 (sheet band, copy khol, pen utha)
+> 1. low aur high kahan se, khud nikaal (high tak kitna ja sakta?).
+> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `low < high`
->   **Copy pe:** c = 2: low 0, high 1 -> 1 chhota -> low = 1. ab low = high = 1, < se ruk gaye, jawab false. par 1*1 + 1*1 kitna? dekh.
-> - Pehle likha tha: `low * low + high * high` int me
->   **Copy pe:** high bada ho (jaise 46341) to high * high kitna? int ki had (2,147,483,647) se upar gaya? hisaab karke dekh, aur cast guna ke baad laga to bachega? dekh.
+> ```
+> low | high | low*low + high*high | c se? | ab kaun hile?
+> ----+------+---------------------+-------+--------------
+>     |      |                     |       |
+>     |      |                     |       |
+>     |      |                     |       |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. Ab c = 2 pe bhi do line bhar: low aur high ek hi number pe aaye, `low < high` hota to jawab kya aata?
+> 4. Loop khatam pe c = 11 ka jawab kya aaya? Ab neeche code se mila.
 >
-> - `low < high`  ->  **Sahi:** `low <= high`  **Kyun:** a aur b same ho sakte, c=0 me 0+0 jaisa ek hi point bhi check ho.
-> - `low * low + high * high` int me  ->  **Sahi:** guna se PEHLE `(long long)` cast  **Kyun:** int me guna overflow ho jaata.
->
-> </details>
+> *Pehle yahan fisla tha:* `low < high` (a == b chhoot jaata) · `low * low + high * high` int me (cast guna se pehle)
 
 **CODE**
 ```cpp
@@ -700,52 +650,24 @@ upar TWO SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [-2,-2,0,2,2]. Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
+> **COPY PE DRY RUN** · nums = [-1,0,1,2,-1,-4] (sheet band, copy khol, pen utha)
+> 1. pehle sort karke likh. i, low, high, sum kahan se, khud likh.
+> 2. Har round ki ek line bhar, jab tak bahar wala loop khatam na ho:
 >
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> teen ka jod 0 + ek group do baar nahi -> sort, ek number pakka, baaki do = two sum II (do ungli); dohraaya number chhodo
->
-> </details>
->
-> **Code ka dhaancha** (`(...)` tu bhar, values nahi):
 > ```
-> sort
-> for i                          <- ek number pakka
->     if (...) continue          <- pakka wala pichhle jaisa?
->     low, high, sum             <- kahan se? sum kitna?
->     while (...)
->         if (jod == sum)        <- mila: ans me daalo
->             while (...) low++  <- dohraav chhodo
->             while (...) high-- <- dohraav chhodo
->             low ..., high ...  <- phir kya?
->         else if (...)  low ...
->         else           high ...
+> i | nums[i] | skip? | low | high | nums[low] + nums[high] | sum se? | ab kya?
+> --+---------+-------+-----+------+------------------------+---------+--------
+>   |         |       |     |      |                        |         |
+>   |         |       |     |      |                        |         |
+>   |         |       |     |      |                        |         |
+>   |         |       |     |      |                        |         |
 > ```
 >
-> **★ Sirf jaal copy pe** (isi [-2,-2,0,2,2] pe):
-> - i = 0 pe jodi mili, skip ke baad low / high kis index pe? wahin se chala to kya hoga?
-> - skip ke while me do shartein: kaunsi pehle, aur kyun? (low aakhri index pe ho to?)
-> - i = 1 bhi -2: use bhi pakka kiya to kya hua?
-> - nums = [-1,0,1,2,-1,-4] BINA sort: dono -1 index 0 aur 4 pe, door-door. "pichhle jaisa hai to continue" inhe kaise pakdega? sort ke baad ye kahan aaye? dekh.
+> 3. Jahan jodi mili: skip ke baad `low++`, `high--` na karte to agla round kis jodi pe hota?
+> 4. Sorted me dono -1 bagal me hain. i = 2 pe `continue` na hota to ans me kya dobara aata?
+> 5. Loop khatam pe ans me kitne triplet bache? Ab neeche code se mila.
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: match pe sirf skip loop, uske baad `low++` / `high--` nahi
->   **Copy pe:** nums = [-2,0,0,2,2], i = 0: low 1 / high 4 pe 0 + 2 = 2 mila. skip loop chalao: low aur high kahan rukte? un khaanon pe kya number hai? bina aage badhe wahi jodi phir milegi? dekh.
-> - Pehle likha tha: `nums[low] == nums[low + 1] && low < high`
->   **Copy pe:** nums = [-2,1,1]: i = 0, low 1 high 2 pe 1 + 1 = 2 mila. skip me low 2 pe aaya. ab galat kram se pehle nums[low + 1] = nums[3] padha: array me khaana 3 hai? dekh kaunsi shart pehle.
-> - Pehle likha tha: `nums[i] == nums[i - 1]` bina `i > 0`
->   **Copy pe:** nums = [-1,0,1]: i = 0 pe nums[i - 1] kaunsa khaana? array me hai? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - match pe sirf skip loop, uske baad `low++` / `high--` nahi  ->  **Sahi:** skip ke baad bhi `low++`, `high--`  **Kyun:** skip loop aakhri copy pe rukta, naye number pe nahi; warna wahi triplet dobara.
-> - `nums[low] == nums[low + 1] && low < high`  ->  **Sahi:** `low < high && nums[low] == nums[low + 1]`  **Kyun:** pehle range dekho, warna `low + 1` bahar padhta.
-> - `nums[i] == nums[i - 1]` bina `i > 0`  ->  **Sahi:** `i > 0 && nums[i] == nums[i - 1]`  **Kyun:** i = 0 pe `nums[-1]` padhta.
-> - ★ teesra (i = 1 bhi -2): bina skip [-2,0,2] do baar (i = 0 aur i = 1 dono pe). Isliye 3SUM me skip HAAN, two sum II me nahi.
->
-> </details>
+> *Pehle yahan fisla tha:* match pe sirf skip loop, uske baad `low++` / `high--` nahi · `nums[low] == nums[low + 1] && low < high` (range pehle) · `nums[i] == nums[i - 1]` bina `i > 0`
 
 **CODE**
 ```cpp
@@ -755,10 +677,6 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
     for (int i = 0; i < nums.size(); i++) { // har number ek baar FIX
         if (i > 0 && nums[i] == nums[i - 1])
             continue;                       // ★ skip 1/3: duplicate FIXED (i>0 pehle, warna nums[-1])
-                                            //   e.g. [-1,-1,0,1] (sorted)  (sahi jawab [[-1,0,1]]):
-                                            //     i=0 (-1) fix: low/high me 0 + 1 = 1 mila -> [-1,0,1]
-                                            //     i=1 (-1): nums[1] == nums[0] -> continue (skip)
-                                            //     skip nahi: i=1 pe bhi 0 + 1 mila -> [-1,0,1] DO baar (GALAT)
         int low = i + 1, high = nums.size() - 1, sum = -nums[i];   // low=i+1 : fixed ke baad wale hi
         while (low < high) {                // < : low==high ek element; sum=-fixed = 2SUM-II
             if (nums[low] + nums[high] == sum) {
@@ -802,23 +720,22 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [-4,-1,0,3] likh, neeche har ka square nikaal
-> 2. sabse bada square kahan hai, chhor pe ya beech me? dekh
-> 3. ans ke 4 khaali dabbe bana. sabse bada kis dabbe me jaayega? k kahan se shuru, likh
-> 4. left/right chhor pe: dono ke square milao. ans[k] me kaunsa jaayega? rakhne ke baad kaun-kaun hile, k kidhar, kaunsi ungli? chala ke dekh
-> 5. har kadam ans dobara likh
-> 6. left == right pe bhi ek number bacha? chalaana hai? ans[0] me kya aaya, dekh
+> **COPY PE DRY RUN** · nums = [-4,-1,0,3,10] (sheet band, copy khol, pen utha)
+> 1. ans ke 5 khaali dabbe bana. left, right, k kahan se, khud likh.
+> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `left < right`
->   **Copy pe:** nums = [-1,2]: ans ke do khaane. 4 rakhne ke baad left = right = 0. < se ruk gaye: ans[0] me kya hai? -1 ka square gaya kahan? dekh.
+> ```
+> left | right | sq(left) | sq(right) | bada kaun? | ans[k] = | k | ans
+> -----+-------+----------+-----------+------------+----------+---+----
+>      |       |          |           |            |          |   |
+>      |       |          |           |            |          |   |
+>      |       |          |           |            |          |   |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. Aakhri line pe left == right hai. `left < right` hota to ans[0] me kya bachta?
+> 4. Loop khatam pe ans kya bana? Ab neeche code se mila.
 >
-> - `left < right`  ->  **Sahi:** `left <= right`  **Kyun:** left==right wala aakhri element bhi `ans[0]` me jaana, `<` se `ans[0]` khaali (`[-1,2] -> [-1,4]`, sahi `[1,4]`).
->
-> </details>
+> *Pehle yahan fisla tha:* `left < right` (ans[0] khaali)
 
 **CODE**
 ```cpp
@@ -876,39 +793,23 @@ upar SQUARES OF SORTED ARR ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums1 = [2,3,_] (m = 2), nums2 = [1] (n = 1), jawab [1,2,3]. Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
+> **COPY PE DRY RUN** · nums1 = [1,2,3,0,0,0] (m = 3), nums2 = [2,5,6] (n = 3) (sheet band, copy khol, pen utha)
+> 1. i, j, k kahan se, khud nikaal (k = nums1 ka aakhri khaana).
+> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
 >
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> khaali jagah peeche hai -> peeche se bharo, bada wala pehle rakho
->
-> </details>
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
-> i, j, k                              <- i = m-1, j = n-1, k = m*n-1 ya m+n-1? [2,3,_] me aakhri khaali khaana?
-> while (i >= 0  &&  ya  ||  j >= 0)   <- 3, 2 rakhne ke baad i = -1: || se nums1[-1] padhega?
->     bada wala nums1[k] me, uski ungli--, k--
-> while (i >= 0) ...                   <- zaroori hai? nums1 ke bache kahan pade hain?
-> while (j >= 0)  nums1[k] = nums1[j] ya nums2[j]   <- 1 kis array me bacha tha?
+> i | j | nums1[i] | nums2[j] | bada kaun? | nums1[k] = | k | nums1
+> --+---+----------+----------+------------+------------+---+------
+>   |   |          |          |            |            |   |
+>   |   |          |          |            |            |   |
+>   |   |          |          |            |            |   |
 > ```
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `k = m*n - 1`
->   **Copy pe:** nums1 = [2,3,_], m = 2, n = 1: m*n - 1 kitna? us khaane me abhi kya hai? wahan likha to 3 ka kya hoga? aakhri khaali khaana ka index m aur n se kaise banega? dekh.
-> - Pehle likha tha: `while (i >= 0 || j >= 0)`
->   **Copy pe:** nums1 = [2,3,_], nums2 = [1]: 3 aur 2 rakhne ke baad i = -1, j = 0. || se loop phir chalta: nums1[i] = nums1[-1], wo khaana hai bhi? dekh kab rukna chahiye.
-> - Pehle likha tha: aakhri loop me `nums1[k] = nums1[j]`
->   **Copy pe:** wahi example: loop ke baad nums2 ka 1 bacha, khaana 0 bharna hai. nums1[0] = nums1[j] likha to kya aaya? 1 kis array se aana chahiye tha? dekh.
+> 3. Main loop ruka tab i aur j kitne? Kaunsa while aage chala, kaunsa nahi?
+> 4. Ab nums1 = [0] (m = 0), nums2 = [1] (n = 1) pe: main loop chala? 1 kis loop se aaya, wahan `nums1[j]` likhte to kya aata?
+> 5. Loop khatam pe nums1 kya bana? Ab neeche code se mila.
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `k = m*n - 1`  ->  **Sahi:** `k = m + n - 1`  **Kyun:** nums1 ka aakhri index `m + n - 1` hai.
-> - `while (i >= 0 || j >= 0)`  ->  **Sahi:** `while (i >= 0 && j >= 0)`  **Kyun:** `||` se koi ek -1 pe pahunch ke bhi padha jaata, -1 index crash.
-> - aakhri loop me `nums1[k] = nums1[j]`  ->  **Sahi:** `nums1[k] = nums2[j]`  **Kyun:** nums2 ke bache abhi copy nahi hue.
->
-> </details>
+> *Pehle yahan fisla tha:* `k = m*n - 1` · `while (i >= 0 || j >= 0)` (-1 index) · aakhri loop me `nums1[k] = nums1[j]`
 
 **CODE**
 ```cpp
@@ -929,20 +830,11 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
         }
     }
     while (i >= 0) {                        // optional: nums1 ke bache pehle se apni jagah pe hain
-                                            //   e.g. nums1=[1,2,3,0,0,0], nums2=[4,5,6]  (sahi jawab [1,2,3,4,5,6]):
-                                            //     main loop: 6, 5, 4 peeche likhe -> j = -1 pe ruka, i = 2 baaki
-                                            //     ye loop: 3, 2, 1 apni hi jagah pe dobara likhe -> kuch nahi badla
-                                            //     ye loop hatao: tab bhi [1,2,3,4,5,6] (galat nahi, isliye optional)
         nums1[k] = nums1[i];
         i--;
         k--;
     }
     while (j >= 0) {                        // ★ zaroori: nums2[j] (nums1[j] NAHI), ye abhi copy nahi hue
-                                            //   e.g. nums1=[4,5,6,0,0,0], nums2=[1,2,3]  (sahi jawab [1,2,3,4,5,6]):
-                                            //     main loop: 6, 5, 4 peeche gaye -> i = -1 pe ruka
-                                            //     j = 2 abhi baaki: 1, 2, 3 copy hi nahi hue
-                                            //     ye loop: 3, 2, 1 aage ke khaali slot me -> [1,2,3,4,5,6]
-                                            //     ye loop nahi: [4,5,6,4,5,6] (GALAT)
         nums1[k] = nums2[j];
         j--;
         k--;
@@ -968,37 +860,22 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [1,2,0] (jawab [0,1,2]). Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
+> **COPY PE DRY RUN** · nums = [2,0,1] (sheet band, copy khol, pen utha)
+> 1. low, mid, high kahan se, khud likh.
+> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
 >
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> teen hisse banane: 0 aage bhejo, 2 peeche bhejo, 1 beech me rehne do -> teen ungli
->
-> </details>
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
-> low, mid, high                       <- kahan se?
-> while (mid < high  ya  <=)           <- [1,2,0]: mid = high = 1 pe 0 pada hai, wo dekha gaya?
->     if (0)        swap(low, mid), low++, mid++
->     else if (1)   mid++
->     else (2)      swap(mid, high), high--, mid++ karein ya nahi?
->                                      <- high se jo aaya, use kisne dekha?
+> low | mid | high | nums[mid] | kya kiya | array
+> ----+-----+------+-----------+----------+------
+>     |     |      |           |          |
+>     |     |      |           |          |
+>     |     |      |           |          |
 > ```
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `while (mid < high)`
->   **Copy pe:** nums = [2,0,1]: mid < high se chalao. ant me array kya bana? mid aur high ek hi khaane pe the, tab wo khaana dekha gaya? dekh.
-> - Pehle likha tha: 2 pe swap ke baad `mid++`
->   **Copy pe:** nums = [1,2,0]: mid 1 pe 2 -> swap(mid, high) -> [1,0,2], high = 1. ab mid++ kiya to mid = 2: khaana 1 pe jo 0 aaya, use kisne dekha? dekh.
+> 3. Jis line pe mid == high hai: `while (mid < high)` hota to ye line chalti? array kya reh jaata?
+> 4. Loop khatam pe array kya bana? Ab neeche code se mila.
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `while (mid < high)`  ->  **Sahi:** `while (mid <= high)`  **Kyun:** high wala cell abhi unknown, use bhi check; `<` se `[2,0,1]` pe `[1,0,2]` reh jaata.
-> - 2 pe swap ke baad `mid++`  ->  **Sahi:** sirf `high--`, `mid` wahin  **Kyun:** high se aaya element unknown, dobara check.
->
-> </details>
+> *Pehle yahan fisla tha:* `while (mid < high)` · 2 pe swap ke baad `mid++` (high se aaya bina dekhe)
 
 **CODE**
 ```cpp
@@ -1018,11 +895,6 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
         else if (nums[mid] == 2) {
             swap(nums[mid], nums[high]);
             high--;                         // ★ mid++ NAHI: high se aaya element unknown, dobara check
-                                            //   e.g. [1,2,0]  (sahi jawab [0,1,2]):
-                                            //     mid=0 (1): sirf mid++
-                                            //     mid=1 (2): high=2 (0) se swap -> [1,0,2], high=1, mid wahi 1
-                                            //     mid=1 (0): low=0 se swap -> [0,1,2]
-                                            //     mid++ kiya: mid=2 > high=1, loop band, 0 dekha hi nahi -> [1,0,2] (GALAT)
         }
     }
 }
@@ -1054,23 +926,22 @@ upar SORT COLORS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [3,1,2,4] likh, even pe gola
-> 2. left aur right chhor pe
-> 3. har jodi pe dekh: left wala apni sahi taraf hai ya galat? right wala? kab adla-badli karoge, aur uske baad kaun-kaun hile? chala ke dekh
-> 4. left even hai to kaun hile? warna kaun?
-> 5. left even aur right odd ho to swap karke dekh: kya hua?
-> 6. sort colors (3 category, 3 ungli) se milao: yahan kitni category, kitni ungli kaafi? dekh
+> **COPY PE DRY RUN** · nums = [3,1,2,4] (sheet band, copy khol, pen utha)
+> 1. even pe gola. left aur right kahan se, khud likh.
+> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: left even + right odd pe bhi swap
->   **Copy pe:** nums = [2,1]: left 2 even, right 1 odd. swap kiya to array kya bana? pehle sahi tha ya ab? dekh swap kab chahiye.
+> ```
+> left | right | nums[left] | nums[right] | dono galat jagah? | kya kiya | array
+> -----+-------+------------+-------------+-------------------+----------+------
+>      |       |            |             |                   |          |
+>      |       |            |             |                   |          |
+>      |       |            |             |                   |          |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. Ab [1,2] ko ulta soch: [2,1]. left even, right odd: swap karna chahiye? karte to kya banta?
+> 4. Loop khatam pe array kya bana, even pehle? Ab neeche code se mila.
 >
-> - left even + right odd pe bhi swap  ->  **Sahi:** swap sirf jab left odd aur right even  **Kyun:** left even + right odd dono sahi jagah hain, swap se ulta ho jaata.
->
-> </details>
+> *Pehle yahan fisla tha:* left even + right odd pe bhi swap
 
 **CODE**
 ```cpp
@@ -1112,26 +983,22 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "ace" upar, t = "abcde" neeche likh, i aur j shuru pe
-> 2. s[i] aur t[j] milao
-> 3. mila to kaun-kaun hile?
-> 4. nahi mila to: s ka akshar abhi mila nahi, to i hile ya sirf j?
-> 5. kab rukna: koi ek string khatam ho to?
-> 6. ant me i kahan khada, usse kaise pata s poora mila? dekh
+> **COPY PE DRY RUN** · s = "abc", t = "ahbgdc" (sheet band, copy khol, pen utha)
+> 1. s upar, t neeche likh. i aur j kahan se, khud likh.
+> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: mismatch pe `i++` bhi
->   **Copy pe:** s = "ab", t = "ba": mismatch pe i bhi badhao aur chalao. ant me true aaya ya false? t me a ke baad b hai kya? dekh.
-> - Pehle likha tha: `while (i < s.size() || j < t.size())`
->   **Copy pe:** s = "a", t = "ab": a mil gaya, i = 1 = s ka ant. || se loop chalta raha: s[1] padha, wahan kuch hai? dekh.
+> ```
+> i | j | s[i] | t[j] | mila? | kaun hila?
+> --+---+------+------+-------+-----------
+>   |   |      |      |       |
+>   |   |      |      |       |
+>   |   |      |      |       |
+> ```
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+> 3. j = 1 ('h') wali line pe mismatch: agar i bhi badhta to 'b' ko t me kabhi dhoondhte?
+> 4. Loop khatam pe i kahan khada, s.size() se kya rishta? Ab neeche code se mila.
 >
-> - mismatch pe `i++` bhi  ->  **Sahi:** sirf `j++`, `i` wahin  **Kyun:** s ka char abhi mila nahi, t me aage dhoondhna hai.
-> - `while (i < s.size() || j < t.size())`  ->  **Sahi:** `&&`  **Kyun:** koi ek khatam to ruko, warna khatam wali string ke bahar padhta.
->
-> </details>
+> *Pehle yahan fisla tha:* mismatch pe `i++` bhi · `while (i < s.size() || j < t.size())`
 
 **CODE**
 ```cpp
@@ -1171,8 +1038,6 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
->
 > **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [0,1,0,2,1,0,1,3,2,1,2,1] me index 5 (oonchai 0) pe khade ho: paani kitna rukega? kis-kis ko dekhna pada, kis taraf? pehle bar (index 0) pe kya? har bar pe yahi dobara karoge to kitna kaam? kya pehle se rakh loge?
 >
 > <details><summary>Nikal liya? Ab milao (Arpan ka nikala)</summary>
@@ -1181,38 +1046,22 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 >
 > </details>
 >
-> Ab copy pe likh: height = [4,1,4,1] (jawab 3).
+> **COPY PE DRY RUN** · height = [4,1,4,1] (sheet band, copy khol, pen utha)
+> 1. left, right, leftMax, rightMax, ans shuru me kya, khud soch (abhi koi deewar nahi dekhi).
+> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
 >
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> har khambe pe paani = min(baayein ki sabse oonchi deewar, daayein ki sabse oonchi) - apni unchai -> jis taraf deewar chhoti, us taraf ka paani abhi tay -> do ungli
->
-> </details>
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
-> left, right, leftMax, rightMax, ans  <- max shuru me kya? (abhi koi deewar nahi dekhi)
-> while (left < right  ya  <=)         <- [4,1,4,1] me ungli kahan milti, wahan paani ho sakta?
->     if (height[left] <= height[right]  ya  leftMax <= rightMax)
->                                      <- faisla deewar pe ya max pe? dono se chala, khamba 1 ka paani?
->         if (leftMax > height[left])  <- peeche ki sabse oonchi deewar mujhse oonchi? tabhi paani;
->                                         barabar ya neechi ho to paani beh jaata
->             ans += leftMax - height[left]   <- paani leftMax tak rukta, apni unchai minus
->                                                ([4,1,4,1] khamba 1: kitna?)
->         else  leftMax = height[left] <- main hi oonchi: mere upar paani nahi, ab main nayi deewar
->         left++
->     else  (wahi right taraf, rightMax se)  right--
+> left | right | h[left] <= h[right]? | kaunsi taraf | max > apni? | leftMax | rightMax | ans
+> -----+-------+----------------------+--------------+-------------+---------+----------+----
+>      |       |                      |              |             |         |          |
+>      |       |                      |              |             |         |          |
+>      |       |                      |              |             |         |          |
 > ```
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: faisla `leftMax <= rightMax` pe
->   **Copy pe:** height = [4,1,4,1]: sahi paani kitna (khamba 1 pe)? ab har kadam faisla leftMax <= rightMax pe karke chalao: khamba 1 kabhi left se niptta? dekh faisla kis cheez pe hona chahiye tha.
+> 3. Ab faisla `leftMax <= rightMax` pe karke yahi table dobara bhar: khamba 1 ka paani aaya?
+> 4. Loop khatam pe ans kya bacha? Ab neeche code se mila.
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - faisla `leftMax <= rightMax` pe  ->  **Sahi:** faisla `height[left] <= height[right]` (DEEWAR) pe  **Kyun:** max pe liya to ek khamba chhoot jaata, `[4,1,4,1] -> 0` (sahi 3).
->
-> </details>
+> *Pehle yahan fisla tha:* faisla `leftMax <= rightMax` pe (`[4,1,4,1] -> 0`, sahi 3)
 
 > [!IMPORTANT]
 > **kyun SAFE:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakka khadi,
@@ -1318,40 +1167,24 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: s = "aaa" (jawab 6). Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
+> **COPY PE DRY RUN** · s = "aaa" (sheet band, copy khol, pen utha)
+> 1. count kahan se, khud likh. Har i pe do center: solve(i, i) aur solve(i, i+1).
+> 2. Har phailav ki ek line bhar, jab tak bahar wala loop khatam na ho:
 >
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> har akshar ko beech maano, dono taraf phailo -> jab tak dono akshar same, har phailav ek palindrome
->
-> </details>
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
-> for i                                <- har akshar beech
->     solve(i, i)                      <- odd beech
->     solve(i, i+1)                    <- "aaa" me "aa" kis beech se milta?
-> solve(i, j, count  ya  &count)       <- solve me badhaya to bahar wala count badla?
->     while (range ok && s[i]==s[j]  ya  ulta kram)   <- "aaa", solve(2,3): s[3] padhna theek?
->         i--, j++, count++  har match pe ya loop ke baad?   <- solve(1,1): kitne mile, kitne gine?
+> center | i | j | range ok? | s[i] == s[j]? | count
+> -------+---+---+-----------+---------------+------
+>        |   |   |           |               |
+>        |   |   |           |               |
+>        |   |   |           |               |
+>        |   |   |           |               |
 > ```
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `int count` (bina `&`)
->   **Copy pe:** copy pe count ke do dabbe banao: ek countSubstrings ka, ek solve ki copy. solve me badhaya to bahar wala dabba badla? dekh.
-> - Pehle likha tha: `count++` loop ke baad ek baar
->   **Copy pe:** s = "aaa", center 1 (solve(1,1)): phailte hue kitne palindrome mile? loop ke baad ek baar gina to kitne gine? dekh.
-> - Pehle likha tha: `s[i] == s[j] && i >= 0 && j < s.size()`
->   **Copy pe:** s = "ab", solve(1,2): j = 2. pehle s[i] == s[j] padha to s[2], wo khaana hai? dekh shart ka kram.
+> 3. Center (1,1) pe kitni baar phaila? `count++` loop ke baad ek hi baar hota to yahan kitne gine jaate?
+> 4. solve(2,3) pe j = 3: shart me pehle `s[i] == s[j]` padhte to s[3] kya hai?
+> 5. Loop khatam pe count kya bacha? Ab neeche code se mila.
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `int count` (bina `&`)  ->  **Sahi:** `int &count`  **Kyun:** copy badhti hai, bahar count badhta hi nahi.
-> - `count++` loop ke baad ek baar  ->  **Sahi:** `count++` har match pe, loop ke andar  **Kyun:** har phailav ek naya palindrome hai.
-> - `s[i] == s[j] && i >= 0 && j < s.size()`  ->  **Sahi:** range check PEHLE, phir `s[i] == s[j]`  **Kyun:** warna `s[-1]` / `s[n]` padhta.
->
-> </details>
+> *Pehle yahan fisla tha:* `int count` (bina `&`) · `count++` loop ke baad ek baar · `s[i] == s[j] && i >= 0 && j < s.size()` (range pehle)
 
 > [!IMPORTANT]
 > **★ ARPAN-LINE (jisse ye derive hua):** "beech wala khada ho ke dono taraf poochta --
@@ -1364,11 +1197,6 @@ void solve(int i, int j, const string &s, int &count) {   // ★ &count : warna 
         i--;                                // dono taraf phailo
         j++;
         count++;                            // ★ HAR match = ek naya palindrome (ant me ek baar nahi)
-                                            //   e.g. "aaa"  (sahi jawab 6):
-                                            //     i=0: odd "a" -> count 1  ·  even "aa" -> count 2
-                                            //     i=1: odd "a" -> 3, phail ke "aaa" -> 4  ·  even "aa" -> 5
-                                            //     i=2: odd "a" -> 6
-                                            //     har center pe ant me ek hi count++: "aaa" chhoot gaya -> 5 (GALAT)
     }
 }
 

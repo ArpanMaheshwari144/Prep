@@ -29,36 +29,23 @@ time:  1  2  3  4  5  6  7  8
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> pehle copy pe ye bana: upar wali time-line, har banda ek line.
+> **COPY PE DRY RUN** · start = [1,6,4,3,1], end = [2,7,5,8,2] (sheet band, copy khol, pen utha)
+> 1. Koi ek banda X: X ki team me kaun NAHI aa sakta? do tarah ke log, khud likh.
+> 2. sorted ENDS aur sorted STARTS khud bana. "X se pehle khatam" kis list me X ka kaunsa number, kaunsa bound? "X ke baad shuru" kis list me, kaunsa bound, n se kya? ([03_TRICKS](00_SHURUAAT/03_TRICKS.md) TRICK 1 + 2)
+> 3. Har bande ko X bana ke ek line bhar:
 >
-> 1. sawaal 2-3 baar padho, apni bhasha me bolo: kya diya, kya lautana?
-> 2. "kam se kam EK employee" = koi ek anjaan -> use kya naam doge? ek cheez chunni hai ya kram? kaunsa khaana (banda / jodi / tukda)?
-> 3. X ko pakad ke: team me kaun aa sakta? kaun NAHI aa sakta? (do tarah ke log jo X se kabhi nahi milte)
-> 4. team(X) = n - ? - ?  ->  pehle haath se gino, har bande ko X bana ke. sabka max.
-> 5. ab ginti tez: "X se pehle khatam" gin-ne ke liye kaunsi list sort karoge? usme X ka kaunsa number? kaunsa bound? ([03_TRICKS](00_SHURUAAT/03_TRICKS.md) TRICK 1 + 2 dekh)
-> 6. "X ke baad shuru" ke liye kaunsi list, X ka kaunsa number, kaunsa bound, aur n se kya karna?
-> 7. dushman: `[1,100] [200,201] [200,202] [200,203]` banao. sabse LAMBA dabba ka team kitna? jawab kitna?
-> 8. neeche ke dry run se milao.
+> ```
+> X (start,end) | pehle khatam | baad shuru | team = n - dono
+> --------------+--------------+------------+----------------
+>               |              |            |
+>               |              |            |
+>               |              |            |
+> ```
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Walmart OA (5-Dec): start / end dekhte hi "intervals" family man li, line sweep pe kooda (2 aaya, chahiye 3), phir sort karke intervals me hi ghoomta raha.
->   **Copy pe:** sawaal ne kya MAANGA? "koi ek banda jo sabse baat kare" = kaunsa khaana? input ne family ka andaza diya, faisla kisne?
-> - Sabse bada dabba pe aankh gayi, sirf usi ko X banaya.
->   **Copy pe:** dushman wala example: [1,100] ka team kitna, [200,203] ka kitna?
-> - Code me list ulti (6-Dec + 7-Dec): `lower_bound` STARTS pe, `upper_bound` ENDS pe -> test 4 `[1,3] [2,4]` pe 1 aaya.
->   **Copy pe:** "pehle KHATAM" gin rahe ho to kaunse number chahiye, sabke start ya sabke end?
-> - upper_bound ka index aur "baad shuru" ki ginti mila di (`upper_bound(201) = 0` bola).
->   **Copy pe:** STARTS `[1,200,200,200]` pe ungli rakh, `201` se bada pehla kahan? index kya, `n - index` kya?
+> 4. Dushman: `[1,100] [200,201] [200,202] [200,203]`. Sabse LAMBA dabba [1,100] ka team kitna, [200,201] ka kitna? Wahan STARTS = [1,200,200,200] me `upper_bound(201)` ka index kya, aur baad shuru kitne?
+> 5. Sabka max kya aaya? Ab neeche ke DRY RUN aur code se mila.
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - intervals family  ->  **Sahi:** input = shortlist, faisla = maanga kya + example. "koi ek" = EK BANDA, har bande ko X.  **Kyun:** family pakad ke ghoomte rahe to pattern ka jawab example se match nahi kiya.
-> - sabse bada dabba  ->  **Sahi:** har banda X, sabka max.  **Kyun:** [1,100] lamba par team 1; [200,203] team 3.
-> - list ulti  ->  **Sahi:** `lower_bound(ENDS, X.start)` = pehle khatam · `n - upper_bound(STARTS, X.end)` = baad shuru.  **Kyun:** "khatam" ginna = sabke END dekhna; X ka number ulti list me jaata hai.
-> - index vs ginti  ->  **Sahi:** `upper_bound(STARTS, 201) = 4`, baad shuru = `4 - 4 = 0`.  **Kyun:** bound index deta (baayein kitne), "bade kitne" = `n - index`.
->
-> </details>
+> *Pehle yahan fisla tha:* start / end dekhte hi intervals family, line sweep pe kooda (2 aaya, chahiye 3) · sirf sabse bada dabba X banaya · `lower_bound` STARTS pe, `upper_bound` ENDS pe (test 4 `[1,3] [2,4]` pe 1) · `upper_bound(201) = 0` bola (index aur ginti mila di)
 
 **DRY RUN** (`start = [1,6,4,3,1], end = [2,7,5,8,2]`, n = 5)
 ```
