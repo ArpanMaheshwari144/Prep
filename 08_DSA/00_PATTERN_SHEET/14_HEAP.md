@@ -261,8 +261,12 @@ int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
         pq.push(it);
         if (pq.size() > k)
             pq.pop();                       // sabse chhota nikaalo -> sirf k SABSE BADE bache
-                                            //   e.g. [3,2,1,5,6,4], k=2: {3} {2,3} {1,2,3}->1 out {2,3} · 5 -> 2 out {3,5}
-                                            //        · 6 -> {5,6} · 4 -> 4 out {5,6} -> top 5 = 2nd largest
+                                            //   e.g. [3,2,1,5,6,4], k=2  (sahi jawab 5):
+                                            //     3 -> {3} · 2 -> {2,3}
+                                            //     1 -> {1,2,3} size 3 > 2 -> pop 1 -> {2,3}
+                                            //     5 -> pop 2 -> {3,5} · 6 -> pop 3 -> {5,6}
+                                            //     4 -> {4,5,6} -> pop 4 -> {5,6} -> top 5
+                                            //     max-heap liya: pop sabse BADA nikaalta -> {1,2} bachte -> top 2 (GALAT)
     }
     return pq.top();                        // k bade me se sabse chhota = k-th largest
 }   // O(n log k) (sort O(n log n) se behtar)
@@ -350,7 +354,10 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
                                             // dist = x²+y², √ NAHI (order same)
         if (maxHeap.size() > k)
             maxHeap.pop();                  // sabse door EVICT -> k paas bache
-                                            //   e.g. [[1,3],[-2,2]], k=1: dist 10, 8 -> size 2 > 1 -> top 10 (door) bahar -> [-2,2] bacha
+                                            //   e.g. [[1,3],[-2,2]], k=1  (sahi jawab [[-2,2]]):
+                                            //     [1,3]: dist 1 + 9 = 10 · [-2,2]: dist 4 + 4 = 8 -> heap {10, 8}
+                                            //     size 2 > k 1 -> pop top 10 (max = sabse door) -> {8} bacha -> [-2,2]
+                                            //     min-heap liya: pop 8 (paas wala) nikalta -> [1,3] bacha (GALAT)
     }
     vector<vector<int>> ans;
     while (maxHeap.size() > 0) {
@@ -443,7 +450,10 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
                                             // MIN: size>k pe sabse KAM freq bahar
     for (auto &it : mp) {
         minHeap.push({it.second, it.first});   // ★ {freq, num}: freq PEHLE -> heap freq pe sort
-                                               //   e.g. [1,1,1,2,2,3], k=2: {3,1} {2,2} {1,3} -> size 3 > 2 -> {1,3} (freq 1) bahar -> [2,1]
+                                               //   e.g. [1,1,1,2,2,3], k=2  (sahi jawab [2,1]):
+                                               //     mp: 1 -> 3, 2 -> 2, 3 -> 1 -> push {freq, num}: {3,1}, {2,2}, {1,3}
+                                               //     size 3 > 2 -> pop top {1,3} (sabse kam freq) -> bache {2,2}, {3,1} -> [2,1]
+                                               //     {num, freq} daala: heap num pe sort -> num 1 (freq 3!) hi bahar -> [2,3] (GALAT)
         if (minHeap.size() > k)
             minHeap.pop();                  // chhoti freq EVICT -> top-k bache
     }
@@ -547,7 +557,10 @@ ans = 1 1 2 3 4 4 5 6
 struct Compare {                            // ListNode* ko khud compare karna nahi aata
     bool operator()(ListNode *a, ListNode *b) {
         return a->val > b->val;             // ★ > likha to MIN-heap (pq ka comparator ulta chalta)
-                                            //   e.g. 5, 2, 9 push: ">" se top = 2. pq ka niyam: true = a NEECHE jaaye -> 5 > 2 true -> 5 neeche
+                                            //   e.g. nodes 5, 2, 9 push  (sahi jawab top = 2):
+                                            //     Compare(5, 2) = 5 > 2 = true -> matlab 5 NEECHE (kam priority)
+                                            //     Compare(2, 9) = false -> 2 upar hi -> har jodi me chhota upar -> top 2
+                                            //     "<" likha: Compare(5, 2) false -> bada upar -> top 9 = max-heap (GALAT)
     }
 };
 
@@ -1065,8 +1078,11 @@ long long totalResponseTime(vector<int> &responseTimes) {
         int index = pq.top().second;        // .second = index (first sirf sort ke liye)
         pq.pop();
         if (vis[index] == false) {          // ★ hat chuka -> chhodo (LAZY delete, Dijkstra stale-skip)
-                                            //   e.g. [3,1,2,4]: 1 (idx1) liya -> idx 0, 2 bhi hate. Phir 2, 3 pop -> vis -> skip
-                                            //        · 4 liya -> ans 1 + 4 = 5
+                                            //   e.g. responseTimes [3,1,2,4]  (sahi jawab 5):
+                                            //     pq order: 1 (idx1), 2 (idx2), 3 (idx0), 4 (idx3)
+                                            //     pop idx1: vis false -> ans 1, vis idx0, idx1, idx2 = true
+                                            //     pop idx2, idx0: vis true -> skip  ·  pop idx3: ans 1 + 4 = 5
+                                            //     check na ho: sab liya -> 1 + 2 + 3 + 4 = 10 (GALAT)
             ans += responseTimes[index];
             vis[index] = true;              // khud bhi hatao, dobara na uthe
             if (index - 1 >= 0)             // >=0: pehle ka left padosi nahi

@@ -100,8 +100,11 @@ ans = [1,3]
 ```cpp
 vector<vector<int>> merge(vector<vector<int>> &intervals) {
     sort(begin(intervals), end(intervals)); // ★ default FIRST element (start) se. HAMESHA pehla step
-                                            //   e.g. [[8,10],[1,3],[2,6]] sort bina: baseline [8,10], 10 >= 1 -> [1,3] usme "merge"
-                                            //        -> [[8,10]] GALAT. sort se [[1,6],[8,10]]
+                                            //   e.g. [[8,10],[1,3],[2,6]]  (sahi jawab [[1,6],[8,10]]):
+                                            //     sort ke baad: [1,3], [2,6], [8,10]
+                                            //     ans [[1,3]] · [2,6]: 3 >= 2 -> end = max(3, 6) = 6 -> [[1,6]]
+                                            //     [8,10]: 6 >= 8? nahi -> naya -> [[1,6],[8,10]]
+                                            //     sort na ho: ans [[8,10]] · [1,3]: 10 >= 1 -> "merge" · [2,6] bhi -> [[8,10]] (GALAT)
     vector<vector<int>> ans;
     ans.push_back(intervals[0]);            // pehla baseline
     for (int i = 1; i < intervals.size(); i++) {   // 1 se: [0] pehle hi ans me
@@ -392,8 +395,10 @@ int minMeetingRooms(vector<int> &start, vector<int> &end) {
     for (int i = 0; i < n; i++) {
         mp[start[i]]++;                     // shuru = +1 (room bhara)
         mp[end[i]]--;                       // ★ khatam = -1. same time pe +1 -1 kat -> room REUSE
-                                            //   e.g. [1,5],[5,10]: map {1:+1, 5:+1-1=0, 10:-1} -> peak 1 room (sahi).
-                                            //        alag event, start pehle -> 5 pe 2 ho jaata (GALAT)
+                                            //   e.g. start [1,5], end [5,10]  (sahi jawab 1 room):
+                                            //     mp: 1 -> +1 · 5 -> +1 -1 = 0 · 10 -> -1
+                                            //     t=1: overlap 1 · t=5: 1 + 0 = 1 · t=10: 0 -> maxOverlap 1
+                                            //     alag event, start pehle (5 pe +1 phir -1): t=5 pe overlap 2 -> 2 rooms (GALAT)
     }
     int overlap = 0, maxOverlap = 0;        // 0 se: shuru me koi meeting nahi
     for (auto &it : mp) {                   // keys sorted -> time ke order me
