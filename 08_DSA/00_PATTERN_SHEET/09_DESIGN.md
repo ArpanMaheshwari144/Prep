@@ -11,7 +11,7 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
 ### ▸ DESIGN HASHMAP (LLD)
 
@@ -19,6 +19,7 @@
 
 - **e.g.** `put("a",1) put("b",2) put("a",5) get("a") -> 5 · size() -> 2 · remove("b") get("b") -> -1`
 - **kyun:** "a" dobara aaya to naya node nahi, value 5 ho gayi -> keys sirf a,b = 2 · b hata to -1
+- **aur e.g.** `put("x",1) get("y") -> -1 · put("x",2) get("x") -> 2 · size() -> 1`
 
 ### VISUAL
 
@@ -46,7 +47,9 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 (redo ke liye poora code: file 08_DSA/09_DESIGN/01_hashmap.cpp)
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. cap jitne buckets ka khamba bana (sab khaali). key ka index: hash bahut bada number, cap dabbon me kaise laoge?
 > 2. maan lo "a" aur "b" ek hi index pe. put("a",1): bucket khaali, node laga, count.
@@ -151,18 +154,27 @@ public:
 };
 ```
 
+**Milte-julte (mann ho to):** LC-706 Design HashMap
 
 
-████████████████████████████████████████████████
 
-### ▸ DESIGN HASHSET (LLD)  = HASHMAP ka EXACT code, bas VALUE nikaal do
+████████████████
+
+### ▸ DESIGN HASHSET (LLD)  = HASHMAP ka bhai
 
 **SAWAAL** Built-in set use kiye bina apna HashSet banao (sirf string key). add(key): dohrav nahi daalna. contains(key): hai to true, warna false. remove(key): hatao.
 
 - **e.g.** `add("apple") add("banana") add("apple") · contains("apple") -> true · size() -> 2 · remove("apple") -> contains false`
 - **kyun:** doosra "apple" pehle se tha, kuch nahi juda -> 2 key · remove ke baad apple gayab
+- **aur e.g.** `add("a") add("b") remove("a") · contains("a") -> false · contains("b") -> true · size() -> 1`
 
-> [!TIP]
+**JOD ↑** upar HASHMAP ka bhai.
+- HashMap me har node me key aur value dono the. Set me value ka kya karoge, aur dohri key aaye to put jaisa update karoge ya kuch aur?
+- copy pe add("apple") add("apple") chala: chain me kitne node bane, size kitna?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. buckets ka khamba bana. add("apple"): index nikaal, bucket khaali to node, sz.
 > 2. maan lo add("banana") usi index pe: chain pe ungli chala, har node ki key dekh. ungli kab tak chale, aakhri node ki key bhi dekhni hai? na mili to kahan jodo, sz?
@@ -259,16 +271,19 @@ public:
 };
 ```
 
+**Milte-julte (mann ho to):** LC-705 Design HashSet
 
 
-████████████████████████████████████████████████
 
-### ▸ LRU CACHE (LC146) — COMBO: hashmap + doubly-linked-list
+████████████████
+
+### ▸ LRU CACHE (LC-146)
 
 **SAWAAL** Ek fixed capacity wala cache banao. get(key): value lautao, na ho to -1. put(key, val): daalo ya badlo. Dono O(1) me. Cache bhar jaaye to wo key hatao jo sabse lambe samay se use nahi hui (least recently used).
 
 - **e.g.** `cap=2: put(1,1) put(2,2) get(1) -> 1 · put(3,3) · get(2) -> -1 · put(4,4) · get(1) -> -1 · get(3) -> 3 · get(4) -> 4`
 - **kyun:** get(1) se 1 taaza, put(3) pe 2 sabse purana -> hata · put(4) pe ab 1 purana -> hata, bache 3,4
+- **aur e.g.** `cap=1: put(2,1) get(2) -> 1 · put(3,2) get(2) -> -1 · get(3) -> 2` · `cap=2: put(2,1) put(2,2) get(2) -> 2 · put(1,1) put(4,1) get(2) -> -1`
 
 ### VISUAL
 
@@ -281,7 +296,9 @@ VISUAL:                     Node = | key | val | prev | next |
     (dummy)  MRU   LRU   (dummy)
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -386,5 +403,7 @@ public:
     }
 };
 ```
+
+**Milte-julte (mann ho to):** LC-460 LFU Cache
 
 

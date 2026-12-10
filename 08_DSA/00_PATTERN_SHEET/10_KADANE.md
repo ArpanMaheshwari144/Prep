@@ -12,14 +12,15 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ BUY/SELL STOCK (LC-121)  = running MIN cache (aaj ka daam - ab tak ka sasta)
+### ▸ BUY/SELL STOCK (LC-121)
 
 **SAWAAL** prices[i] din i ka share ka daam hai. Ek din kharido aur uske baad ke kisi din becho. Sabse zyada kitna munafa ho sakta hai, wo lautao. Munafa na ho to 0.
 
 - **e.g.** `[7,1,5,3,6,4] -> 5`
 - **kyun:** din 1 pe 1 me kharida, din 4 pe 6 me becha = 5; pehle-chhota baad-bada ka isse bada farak nahi
+- **aur e.g.** `[7,6,4,3,1] -> 0` · `[2,4,1] -> 2` · `[1,2] -> 1`
 
 ```
 din:   0   1   2   3   4   5
@@ -29,7 +30,9 @@ daam:  7   1   5   3   6   4
 7 sabse mehenga par din 0 pe, kharidne se PEHLE -> wahan bech hi nahi sakte
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. prices = [3,8,1,5] ki line bana (din 0-3). har din becho to kis din khareeda hona chahiye tha? har din peeche poora na dekhna pade, iske liye chalte-chalte kya yaad rakhoge? uski line bana, aur "ans" ki line
 > 2. jo yaad rakh rahe aur ans, shuru me kya likhoge? soch: din 0 ka daam pehla wala ban sake, aur ans kisi bhi munafe se chhota ho
@@ -69,18 +72,23 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 //   scan -> us min ko VARIABLE me CACHE -> O(n) (redundancy -> cache = running min)
 ```
 
+**Milte-julte (mann ho to):** LC-122 Best Time to Buy and Sell Stock II · LC-2016 Maximum Difference Between Increasing Elements
 
 
-████████████████████████████████████████████████
 
-### ▸ MAX SUBARRAY SUM (LC-53)  = KADANE ka BASE (running sum, negative = bojh -> 0)
+████████████████
+
+### ▸ MAX SUBARRAY SUM (LC-53)
 
 **SAWAAL** Ek array diya hai. Lagaatar numbers ka aisa subarray (kam se kam ek number) chuno jiska jod sabse bada ho, aur wo jod lautao.
 
 - **e.g.** `[-2,1,-3,4,-1,2,1,-5,4] -> 6`
 - **kyun:** [4,-1,2,1] = 6; pehle ke -2,1,-3 ka jod negative, unhe saath lena sum ghatata
+- **aur e.g.** `[1] -> 1` · `[5,4,-1,7,8] -> 23` · `[-3,-1,-2] -> -1`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [2,-3,4] ki line bana, neeche do khaali line "sum" aur "maxSum"
 > 2. sum aur maxSum shuru me kya likhoge? [-1] jaise array pe bhi sahi aaye, aisa kya?
@@ -116,18 +124,21 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1186 Maximum Subarray Sum with One Deletion
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: flip ho to MIN bhi + 3 candidate + FREEZE (temp) · 53 sum · 152 product · 1749 abs ──
 
-### ▸ MAX PRODUCT SUBARRAY (LC-152)  = KADANE + MIN bhi (neg x neg = bada)
+### ▸ MAX PRODUCT SUBARRAY (LC-152)  = MAX SUBARRAY ka bhai
 
 **SAWAAL** Ek array diya hai. Lagaatar numbers ka aisa subarray chuno jiska guna sabse bada ho, aur wo guna lautao. Minus numbers bhi ho sakte hain.
 
 - **e.g.** `[-2,3,-4] -> 24`
 - **kyun:** -2 x 3 = -6 (sabse chhota), phir x -4 = 24; neg x neg = bada, isliye min bhi saath rakhna
+- **aur e.g.** `[2,3,-2,4] -> 6` · `[-2,0,-1] -> 0` · `[-1,-2,-3] -> 6`
 
 ### shuruaat + purani galti (24-Sep theek kiya)
 
@@ -138,7 +149,13 @@ pehle maxi=mini=nums[0], ans=0, loop 1 se tha -> nums[0] AKELA kabhi ans me nahi
 -> [4,-3] pe 0 aata (sahi 4). niyam: loop 1 se ho to ans bhi nums[0] se; loop 0 se to 1 / INT_MIN se.
 ```
 
-> [!TIP]
+**JOD ↑** upar MAX SUBARRAY ka bhai.
+- Max subarray me jod minus hua to use bojh maan ke chhod diya tha. Guna me minus wale ko chhod doge to aage kya kho sakte ho?
+- copy pe [-2,3,-4] chala: -4 aane se pehle sabse chhota guna kya tha, aur -4 se guna karke wo kya bana?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [-2,3,-4] ki line bana, neeche teen khaali line "maxi", "mini", "ans"
 > 2. maxi, mini, ans shuru me kya likhoge? -2 akela bhi umeedwar bane aur [-2] pe ans -2 aaye, aisa kya? loop kis index se?
@@ -176,16 +193,19 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1567 Maximum Length of Subarray With Positive Product
 
 
-████████████████████████████████████████████████
 
-### ▸ MAX ABSOLUTE SUM (LC-1749)  = MAX PRODUCT ka skeleton, * -> +, ans me ABS
+████████████████
+
+### ▸ MAX ABSOLUTE SUM (LC-1749)  = MAX PRODUCT ka bhai
 
 **SAWAAL** Ek array diya hai. Kisi bhi lagaatar subarray ka jod lo aur uska absolute value (minus hata ke) dekho. Sabse bada absolute jod lautao.
 
 - **e.g.** `[2,-5,1,-4,3,-2] -> 8`
 - **kyun:** [-5,1,-4] = -8, |-8| = 8; sabse bada positive tukda sirf 3, to bada-negative jeeta
+- **aur e.g.** `[1,-3,2,3,-4] -> 5` · `[3,-1,-1] -> 3`
 
 ### shuruaat + purani galti (24-Sep theek kiya)
 
@@ -196,7 +216,13 @@ pehle maxi=mini=nums[0], ans=0, loop 1 se -> nums[0] akela chhoot jaata ([9,-6] 
 aur n==1 pe abs nahi tha ([-7] pe -7, sahi 7).
 ```
 
-> [!TIP]
+**JOD ↑** upar MAX PRODUCT ka bhai.
+- Max product me har kadam pe bada aur chhota dono rakhe the. Yahan guna ki jagah jod, aur jawab |jod|: bada aur chhota dono ab bhi chahiye?
+- copy pe [2,-5,1,-4] chala: sabse bada jod kitna, sabse chhota jod kitna? |jod| kis se bada aaya?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,-3] ki line bana, neeche teen khaali line "maxi", "mini", "ans"
 > 2. maxi, mini, ans shuru me kya likhoge? jod me aisa kya jo kuch na bigaade? loop kis index se? [9,-6] pe bhi soch, 9 akela ginna chahiye
@@ -246,14 +272,15 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ MAX SUM CIRCULAR SUBARRAY (LC-918)  = TRICK: total − MIN-subarray
+### ▸ MAX SUM CIRCULAR SUBARRAY (LC-918)  = MAX SUBARRAY ka bhai
 
 **SAWAAL** Ek gol (circular) array diya hai, matlab end ke baad shuru wala number aata hai. Lagaatar numbers ka sabse bada jod lautao (gol ghoom ke bhi le sakte ho, khaali nahi chalega).
 
 - **e.g.** `[5,-3,5] -> 10`
 - **kyun:** wrap: last 5 + first 5 = 10; total 7 - min-subarray (-3) = 10
+- **aur e.g.** `[1,-2,3,-2] -> 3` · `[-3,-2,-3] -> -2` · `[3,-1,2,-1] -> 4`
 
 ```
 5  -3   5  | 5  -3   5     (gol: aakhri 5 ke baad phir pehla 5)
@@ -261,7 +288,9 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [5,-3,5] (jawab 10). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -321,16 +350,19 @@ int maxSubarraySumCircular(vector<int> &nums) {
 // house robber II jaisa "circular twist", par mechanism alag (HR-II = pehla / aakhri chhodo)
 ```
 
+**Milte-julte (mann ho to):** LC-1191 K-Concatenation Maximum Sum
 
 
-████████████████████████████████████████████████
 
-### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)  = KADANE (per index) + PREFIX / SUFFIX max + WALL
+████████████████
+
+### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)  = MAX SUBARRAY ka bhai
 
 **SAWAAL** Ek array diya hai. Do subarray chuno jo lagaatar hon, khaali na hon, aur ek-doosre ko na chhuein (non-overlapping). Dono ke jod ko milake sabse bada total lautao.
 
 - **e.g.** `[1,2,-7,8,6,-4] -> 17`
 - **kyun:** [1,2] = 3 aur [8,6] = 14, beech ka -7 chhoda; 3 + 14 = 17
+- **aur e.g.** `[5,-1,5] -> 10` · `[1,1,1] -> 3` · `[-3,-1,-2] -> -3`
 
 **SAAR**
 ```
@@ -455,7 +487,13 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
      isliye: left = [0..i], right = [i+1..n-1] -> ek AAGE shift -> index 3 dono me nahi. (ya left [0..i-1], right [i..n-1])
 ```
 
-> [!TIP]
+**JOD ↑** upar MAX SUBARRAY ka bhai.
+- Max subarray me ek hi tukda chahiye tha. Yahan do tukde jo ek-doosre ko na chhuein: beech me deewar kahan-kahan khadi ho sakti hai?
+- copy pe [1,2,-7,8,6,-4] me deewar idx 1 ke baad khadi kar: baayein ka sabse bada tukda kitna, daayein ka kitna? har deewar pe ye dobara poora dhoondhoge?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [-5,10,10] (jawab 20). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -541,5 +579,7 @@ int maxTwoNonOverlap(vector<int> &nums) {   // STEP 5: WALL
 // [1,2,-7,8,6,-4]: maxEndAt [1,3,-4,8,14,10] · bestLeft [1,3,3,8,14,14]
 //   bestRight [14,14,14,14,6,-4] · i=1: 3 + 14 = 17
 ```
+
+**Milte-julte (mann ho to):** LC-1031 Maximum Sum of Two Non-Overlapping Subarrays · LC-689 Maximum Sum of 3 Non-Overlapping Subarrays
 
 

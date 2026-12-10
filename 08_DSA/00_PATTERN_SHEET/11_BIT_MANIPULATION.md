@@ -15,7 +15,7 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
 ### ▸ SINGLE NUMBER (LC-136)
 
@@ -23,8 +23,11 @@
 
 - **e.g.** `[4,1,2,1,2] -> 4`
 - **kyun:** 4^1^2^1^2: 1^1 = 0, 2^2 = 0, bacha 4
+- **aur e.g.** `[2,2,1] -> 1` · `[1] -> 1` · `[7,3,5,3,7] -> 5`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [4,1,2,1,2] likh. a ^ a aur a ^ 0 kya dete, likh.
 > 2. XORR ka dabba: kis se shuru, aur phir loop kis index se, ki har number theek ek baar XOR ho?
@@ -50,4 +53,6 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
     return XORR;                            // O(n), O(1), koi map nahi
 }
 ```
+
+**Milte-julte (mann ho to):** LC-268 Missing Number · LC-389 Find the Difference
 

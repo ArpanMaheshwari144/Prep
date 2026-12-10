@@ -16,7 +16,7 @@
 
 sign (< ya >) copy-pen pe ek dry run me pakad aata ("chhota aaya to kise pop?").
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - Loop kis taraf se chale: nums = [3,1], har number ka NEXT smaller chahiye. do khambe bana, ek baar baaye se aur ek baar daaye se dabba chala (shart wahi), dry run kar: dono disha me 3 ka jawab kya aaya? kaunsi disha me 3 ko uske AAGE wala mila? dekh.
 >
@@ -26,7 +26,7 @@ sign (< ya >) copy-pen pe ek dry run me pakad aata ("chhota aaya to kise pop?").
 >
 > </details>
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - Dabbe me value rakho ya index: temps = [70,71], daily temperatures jaisa (kitne din baad garam). dabbe me sirf 70 (value) likh ke dry run kar: 71 aaya, ans me kis din ki jagah likhoge aur kitne din baad kaise nikaaloge? ab dabbe me din ka number (index) likh ke dobara chala. dekh kis se doori nikli.
 >
@@ -56,14 +56,15 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ NEXT GREATER ELEMENT  = monotonic stack ka BASE
+### ▸ NEXT GREATER ELEMENT
 
 **SAWAAL** Ek array diya hai. Har number ke liye uske daayi taraf jo pehla usse bada number hai, wo lautao. Koi bada na mile to -1.
 
 - **e.g.** `[2,1,2,4,3] -> [4,2,4,-1,-1]`
 - **kyun:** 2 ke aage pehla bada 4 · 1 ke aage 2 · 2 ke aage 4 · 4 aur 3 ke aage koi bada nahi -> -1
+- **aur e.g.** `[1,3,2,4] -> [3,4,4,-1]` · `[5,4,3] -> [-1,-1,-1]`
 
 ```
 2   1   2   4   3
@@ -101,7 +102,9 @@ DRY-RUN [2,1,2,4,3]:
 
 **FAMILY:** monotonic-stack ka BASE. Next-Smaller / Prev-Smaller = isi ka DELTA (neeche).
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 >
 > **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [2,1,2,4,3] pe 2 aaya: jawab abhi pata? nahi to kahan rakhoge? 1 aaya: kya hua? i = 2 pe 2 aaya: rakhe huon me kiska jawab mila, kis KRAM me nikaala? ye kram kaun rakhta hai?
@@ -165,16 +168,218 @@ vector<int> nextGreater(vector<int> &nums) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-496 Next Greater Element I
 
 
-████████████████████████████████████████████████
 
-### ▸ NEXT SMALLER ELEMENT  = NEXT GREATER, sirf condition ULTI (>)
+████████████████
+
+### ▸ DAILY TEMPERATURES (LC-739)  = NEXT GREATER ka bhai
+
+**SAWAAL** temps[] me har din ka taapmaan diya hai. Har din ke liye batao ki kitne din baad pehla usse garam din aata hai. Garam din kabhi na aaye to 0.
+
+- **e.g.** `[73,74,75,71,69,72,76,73] -> [1,1,4,2,1,1,0,0]`
+- **kyun:** 75 (din 2) ke baad pehla zyada 76 din 6 pe -> 6-2 = 4 · 76 ke baad koi zyada nahi -> 0
+- **aur e.g.** `[30,40,50,60] -> [1,1,1,0]` · `[30,60,90] -> [1,1,0]`
+
+```
+dabba me INDEX:temp  ·  (nikla)=kitne din baad (i - tp)
+
+                 (0:73)=1   (1:74)=1
+                    ^          ^       |3:71|
+        |0:73|    |1:74|     |2:75|    |2:75|
+        '----'    '----'     '----'    '----'
+daala : +0:73     +1:74      +2:75     +3:71
+
+                 (4:69)=1
+                 (3:71)=2   (5:72)=1
+        |4:69|      ^       (2:75)=4
+        |3:71|    |5:72|       ^       |7:73|
+        |2:75|    |2:75|     |6:76|    |6:76|
+        '----'    '----'     '----'    '----'
+daala : +4:69     +5:72      +6:76     +7:73
+
+bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
+```
+
+**JOD ↑** upar NEXT GREATER ka bhai.
+- Next greater me pop karte waqt ans me bade wale ki VALUE likhi thi. Yahan sawaal kya maangta hai, aur wo nikaalne ke liye haath me kya hona chahiye?
+- copy pe [73,74,75] chala: 74 aaya to 73 ka jawab kya likhoge, aur wo ginti kis se banayi?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> Copy pe likh: temps = [70,70,71] (jawab [2,1,0]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> NEXT GREATER hi, bas ans me value nahi, kitne din baad
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> ans(n, -1  ya  0)                    <- 71 ke baad garam nahi: sawaal kya maangta?
+> for (0 -> n-1)
+>     while (!st.empty() && temps[st.top()] <  ya  <= temps[i])   <- i = 1: 70 ke baad 70, garam hai?
+>         pop, ans[tp] = temps[i]  ya  i - tp
+>     push(i)
+> ```
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `ans(n, -1)`
+>   **Copy pe:** [70,71,70] pe ans(n, -1) se chalao: aakhri din ka kya aaya? sawaal me "garam din na aaye to" kya maanga? dekh.
+> - Pehle likha tha: `temps[st.top()] <= temps[i]`
+>   **Copy pe:** [70,70] pe <= se chalao: ans[0] kya aaya? barabar din garam hai? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `ans(n, -1)`  ->  **Sahi:** `ans(n, 0)`  **Kyun:** garam din na mile to 0 maanga hai.
+> - `temps[st.top()] <= temps[i]`  ->  **Sahi:** `<` strict  **Kyun:** barabar taapmaan garam nahi.
+>
+> </details>
+
+**CODE**
+```cpp
+vector<int> dailyTemperatures(vector<int> &temps) {
+    int n = temps.size();
+    vector<int> ans(n, 0);                  // 0 init (-1 nahi): garam din na mile to 0
+    stack<int> st;
+    for (int i = 0; i < n; i++) {
+        while (!st.empty() && temps[st.top()] < temps[i]) {   // < strict: barabar = garam nahi
+            int tp = st.top();
+            st.pop();
+            ans[tp] = i - tp;               // ★ VALUE nahi, DISTANCE (kitne din baad)
+        }
+        st.push(i);
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-1019 Next Greater Node In Linked List
+
+
+
+████████████████
+
+### ▸ NEXT GREATER ELEMENT II (LC-503)  = NEXT GREATER ka bhai
+
+**SAWAAL** Ek gol (circular) array diya hai, matlab aakhri number ke baad phir pehla number aata hai. Har number ka agla bada number lautao, na mile to -1.
+
+- **e.g.** `[1,2,3,4,3] -> [2,3,4,-1,4]`
+- **kyun:** aakhri 3 ke aage kuch nahi, ghoom ke shuru me 1,2,3,4 -> pehla bada 4 · 4 se bada kahin nahi -> -1
+- **aur e.g.** `[5,4,3,2,1] -> [-1,5,5,5,5]` · `[3,3] -> [-1,-1]`
+
+```
+1 -> 2 -> 3 -> 4 -> 3 --+
+^                       |
++-----------------------+   (aakhri ke baad phir pehla)
+aakhri 3: aage kuch nahi -> ghoom ke 1, 2, 3 (bade nahi), 4 -> jawab 4
+4: poora gola ghoom liya, isse bada koi nahi -> -1
+```
+
+```
+dabba me INDEX:value (i % n)  ·  (nikla)=uska jawab
+
+                (0:1)=2   (1:2)=3   (2:3)=4
+                   ^         ^         ^      |4:3|
+        |0:1|    |1:2|     |2:3|     |3:4|    |3:4|
+        '---'    '---'     '---'     '---'    '---'
+i :      i=0      i=1       i=2       i=3      i=4
+daala :  +0:1     +1:2      +2:3      +3:4     +4:3
+
+                (0:1)=2   (1:2)=3   (2:3)=4
+                   ^         ^      (4:3)=4
+        |0:1|    |1:2|     |2:3|       ^      |4:3|
+        |4:3|    |4:3|     |4:3|     |3:4|    |3:4|
+        |3:4|    |3:4|     |3:4|     |3:4|    |3:4|
+        '---'    '---'     '---'     '---'    '---'
+i :      i=5      i=6       i=7       i=8      i=9
+daala :  +0:1     +1:2      +2:3      +3:4     +4:3
+
+ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
+```
+
+**JOD ↑** upar NEXT GREATER ka bhai.
+- Next greater me loop ek baar chala aur aakhri wale ka jawab -1 reh gaya. Yahan aakhri ke baad phir pehla aata hai: uska jawab kab milega?
+- copy pe [1,2,1] chala: ek chakkar ke baad dabbe me kaun bacha? aage chalate raho to index kaise likhoge ki array ke bahar na jaaye?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> Copy pe likh: nums = [1,2,1] (jawab [2,-1,2]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> gol array -> do chakkar (2n), asli index i % n
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> ans(n  ya  2n, -1)                   <- jawab kitne number ke?
+> for (i = 0; i < n  ya  2n)           <- aakhri 1 ka jawab kab milta?
+>     while (!st.empty() && nums[st.top()] < nums[i % n])
+>         pop, ans[i  ya  tp] = nums[i % n]   <- i = 1 pe 2 aaya: jawab kiska mila?
+>     push(i  ya  i % n)               <- i = 4 pe nums[4] hai?
+> ```
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `st.push(i)`
+>   **Copy pe:** [1,2,1] pe dabbe me i hi daalo (3, 4, 5 bhi). i=4 pe top 3 aaya to nums[3] kahan hai? dekh.
+> - Pehle likha tha: `ans` size `2n`
+>   **Copy pe:** [1,2,1] ke jawab kitne number ke chahiye? ans 6 dabbe ka banao, aakhri 3 dabbe kis number ke hain? dekh.
+> - Pehle likha tha: `ans[i] = ...`
+>   **Copy pe:** [1,2,1] pe i=1 pe 2 aaya, top 0 pop hua. jawab kiska mila, 0 ka ya 1 ka? ans[i] me likha to kiske dabbe me gaya? dekh.
+> - Pehle likha tha: loop `n` tak
+>   **Copy pe:** [1,2,1] pe loop n = 3 tak hi chalao: aakhri 1 ka kya aaya? gola ghoom ke uske aage 2 hai ya nahi? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `st.push(i)`  ->  **Sahi:** `st.push(i % n)`  **Kyun:** `i >= n` pe index bahar.
+> - `ans` size `2n`  ->  **Sahi:** size `n`  **Kyun:** jawab sirf `n` asli index ka chahiye.
+> - `ans[i] = ...`  ->  **Sahi:** `ans[tp] = nums[i % n]`  **Kyun:** jawab TOP wale ka mila hai, curr ka nahi.
+> - loop `n` tak  ->  **Sahi:** loop `2 * n` tak  **Kyun:** `[1,2,1]` me aakhri 1 ka jawab doosre chakkar me milta.
+>
+> </details>
+
+**CODE**
+```cpp
+vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka greater shuru me bhi
+    if (nums.size() == 0)
+        return {};
+    int n = nums.size();
+    stack<int> st;                          // INDEX (0..n-1) jinka greater abhi nahi mila
+    vector<int> ans(n, -1);                 // size n (2n nahi); na mile -> -1
+    for (int i = 0; i < 2 * n; i++) {       // ★ 2n: doosre chakkar me aakhri elements ko shuru wale dikhte
+        while (!st.empty() && nums[st.top()] < nums[i % n]) {   // i % n = asli index (i 2n tak)
+            int tp = st.top();
+            st.pop();
+            ans[tp] = nums[i % n];          // jawab TOP ka -> ans[tp] (ans[i] nahi)
+        }
+        st.push(i % n);                     // ★ i % n push, i nahi (i >= n pe index bahar)
+    }
+    return ans;
+}
+// [1,2,1]: aakhri 1 (idx 2) pehle chakkar me bacha -> i=4 -> 4%3=1 -> nums[1]=2 -> ans[2]=2. isliye 2n
+```
+
+**Milte-julte (mann ho to):** LC-496 Next Greater Element I
+
+
+
+████████████████
+
+### ▸ NEXT SMALLER ELEMENT  = NEXT GREATER ka bhai
 
 **SAWAAL** Ek array diya hai. Har number ke liye uske daayi taraf jo pehla usse chhota (strictly) number hai, wo lautao. Koi na mile to -1.
 
 - **e.g.** `[4,5,2,10,8] -> [2,2,-1,8,-1]`
 - **kyun:** 4 aur 5 ke aage pehla chhota 2 · 2 ke aage sab bade -> -1 · 10 ke aage 8 · 8 aakhri -> -1
+- **aur e.g.** `[5,3,4,1] -> [3,1,1,-1]` · `[1,2,3] -> [-1,-1,-1]`
 
 ```
 dabba me INDEX:value  ·  (nikla)=uska jawab
@@ -189,7 +394,13 @@ daala :  +0:4    +1:5     +2:2    +3:10      +4:8
 bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
 ```
 
-> [!TIP]
+**JOD ↑** upar NEXT GREATER ka bhai.
+- Next greater me curr BADA aaya tab top ka jawab mila tha. Yahan chhota dhoondh rahe: top ka jawab kab milega?
+- copy pe [4,5,2] chala: 2 aaya to dabbe se kaun-kaun nikle, kis kram me?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [4,2,2] (jawab [2,-1,-1]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -227,16 +438,19 @@ vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1475 Final Prices With a Special Discount in a Shop
 
 
-████████████████████████████████████████████████
 
-### ▸ PREVIOUS SMALLER ELEMENT  = NEXT SMALLER, sirf LOOP ULTA (right->left)
+████████████████
+
+### ▸ PREVIOUS SMALLER ELEMENT  = NEXT SMALLER ka bhai
 
 **SAWAAL** Ek array diya hai. Har number ke liye uske baayi taraf jo pehla usse chhota (strictly) number hai, wo lautao. Koi na mile to -1.
 
 - **e.g.** `[4,5,2,10,8] -> [-1,4,-1,2,2]`
 - **kyun:** 4 ke peeche kuch nahi · 5 ke peeche 4 · 2 ke peeche 4,5 bade -> -1 · 10 aur 8 ke peeche pehla chhota 2
+- **aur e.g.** `[3,1,2] -> [-1,-1,1]` · `[1,2,3] -> [-1,1,2]`
 
 ```
 loop ULTA (i = 4 -> 0)  ·  dabba me INDEX:value  ·  (nikla)=uska jawab
@@ -251,7 +465,13 @@ daala :  +4:8   +3:10      +2:2      +1:5     +0:4
 bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
 ```
 
-> [!TIP]
+**JOD ↑** upar NEXT SMALLER ka bhai.
+- Next smaller me jawab daayein baitha tha. Yahan baayein: shart wahi rakhi to kya badalna padega?
+- copy pe [4,5,2] pe dono disha se chala ke dekh: 5 ka baayein wala chhota 4 kis disha me mila?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [1,3] (jawab [-1,1]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -287,11 +507,13 @@ vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA
 // prev smaller + next smaller = histogram ka building block
 ```
 
+**Milte-julte (mann ho to):** LC-907 Sum of Subarray Minimums
 
 
-████████████████████████████████████████████████
 
-### ▸ NEXT SMALLER + PREV GREATER  (06/13, naya sawaal 9-Nov, ek file me dono)  = disha + shart, dono ek saath
+████████████████
+
+### ▸ NEXT SMALLER + PREV GREATER  = NEXT / PREVIOUS SMALLER ka bhai
 
 **SAWAAL** Do function likhne hain (dono VALUE lautayein, na mile to -1, strictly):
 
@@ -305,6 +527,8 @@ vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA
   e.g. [4,5,2,10,8] -> [-1,-1, 5, -1, 10]
   kyun: 4 ke peeche kuch nahi · 5 ke peeche 4 chhota -> -1 · 2 ke peeche pehla bada 5 · 10 se bada koi nahi · 8 ke peeche 10
 ```
+
+- **aur e.g.** `[1,3,2] -> NS [-1,2,-1], PG [-1,-1,3]` · `[5,4,3] -> NS [4,3,-1], PG [-1,5,4]`
 
 ```
 dabba me INDEX:value  ·  (nikla)=uska jawab
@@ -332,7 +556,13 @@ daala :  +4:8    +3:10      +2:2      +1:5     +0:4
 ans = [-1, -1, 5, -1, 10]
 ```
 
-> [!TIP]
+**JOD ↑** upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
+- Upar har sawaal me ek hi cheez badli thi (shart ya disha). Yahan do function: har ek me kaunsi disha aur kaunsi shart?
+- copy pe [4,5,2] pe prevGreater chala: 2 ka jawab 5 hai, to 5 dabbe me 2 se pehle aana chahiye ya baad me? loop kis taraf se?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [3,1,1] (jawab NS [1,-1,-1], PG [-1,3,3]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -396,16 +626,19 @@ vector<int> prevGreater(vector<int> &nums)
 // dono 12/12 pehli baar me (9-Nov, histogram ke baad usi din)
 ```
 
+**Milte-julte (mann ho to):** LC-2104 Sum of Subarray Ranges
 
 
-████████████████████████████████████████████████
 
-### ▸ LARGEST RECTANGLE IN HISTOGRAM (LC-84)  = PREV-SMALLER + NEXT-SMALLER (INDEX store + combine)
+████████████████
+
+### ▸ LARGEST RECTANGLE IN HISTOGRAM (LC-84)  = NEXT SMALLER + PREVIOUS SMALLER ka bhai
 
 **SAWAAL** heights[] me bars ki unchai di hai, har bar ki chaudai 1 hai. Lagaatar bars pe jo sabse bada rectangle ban sakta hai, uska area lautao.
 
 - **e.g.** `[2,1,5,6,2,3] -> 10`
 - **kyun:** bars 5 aur 6 -> height min(5,6)=5 x width 2 = 10, baaki koi bada nahi banta
+- **aur e.g.** `[6,2,5,4,5,1,6] -> 12` · `[4,2,0,3,2,5] -> 6` · `[1] -> 1`
 
 
 ```
@@ -436,7 +669,13 @@ bache (1, 0) -> -1  ·  PS = [-1, -1, 1, 2, 1, 4]
 max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 ```
 
-> [!TIP]
+**JOD ↑** upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
+- Upar har number ka agla / pichhla chhota nikaala tha. Ek bar ka rectangle baayein-daayein kahan tak phailta hai, aur wo jagah un dono se kaise judi?
+- copy pe [2,1,5,6,2,3] me bar 5 (idx 2) pe khade ho: dono taraf kahan ruke? beech me kitne bar aaye, wo ginti kis se nikalegi?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 >
 > **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [2,4,2,1] pe har bar ko billboard ki oonchai maano. Bar 1 (oonchai 4) pe khade ho: baayein kahan tak phail sakte, daayein kahan tak? kahan ruke, kyun? har bar pe yahi kar. baar-baar kya dhoondh raha hai? use pehle se rakh lo to kis cheez me rakhoge?
@@ -654,16 +893,19 @@ int largestRectangleArea(vector<int> &heights) {
 // [2,4]: nS default -1 hota to bar0 width = -1-(-1)-1 = -1 (galat); n=2 se width 2 -> area 4 (sahi)
 ```
 
+**Milte-julte (mann ho to):** LC-1793 Maximum Score of a Good Subarray · LC-907 Sum of Subarray Minimums
 
 
-████████████████████████████████████████████████
 
-### ▸ MAXIMAL RECTANGLE (LC-85, 2D)  = LC-84 ka 2D bhai (har row = histogram)
+████████████████
+
+### ▸ MAXIMAL RECTANGLE (LC-85)  = HISTOGRAM ka bhai
 
 **SAWAAL** 0 aur 1 ki 2D matrix di hai. Sirf 1 se bhara hua sabse bada rectangle kitna bada hai, uska area lautao.
 
 - **e.g.** `[[1,0,1,0,0],[1,0,1,1,1],[1,1,1,1,1],[1,0,0,1,0]] -> 6`
 - **kyun:** row 1 aur row 2 me col 2,3,4 sab 1 -> 2 row x 3 col = 6
+- **aur e.g.** `[[0]] -> 0` · `[[1]] -> 1` · `[[1,1,1],[1,1,0]] -> 4`
 
 ```
        c0 c1 c2 c3 c4
@@ -674,7 +916,13 @@ int largestRectangleArea(vector<int> &heights) {
 [ ] wala seedha dabba = 6. Saare 1 jude hue hain (13), par wo dabba nahi, tedha tukda hai -> nahi ginte
 ```
 
-> [!TIP]
+**JOD ↑** upar HISTOGRAM ka bhai.
+- Histogram me ek line ke khambe diye the. Yahan 2D grid hai: har row tak aate-aate har column me khamba kitna ooncha bana?
+- copy pe [[1,0],[1,1]] chala: row 1 tak khambe kya bane? beech me 0 aa jaaye to us column ke khambe ka kya hoga?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -747,197 +995,19 @@ int maximalRectangle(vector<vector<int>> &matrix) {
 }
 ```
 
-
-
-████████████████████████████████████████████████
-
-### ▸ DAILY TEMPERATURES  = NEXT GREATER, ans me VALUE nahi DISTANCE (i - top)
-
-**SAWAAL** temps[] me har din ka taapmaan diya hai. Har din ke liye batao ki kitne din baad pehla usse garam din aata hai. Garam din kabhi na aaye to 0.
-
-- **e.g.** `[73,74,75,71,69,72,76,73] -> [1,1,4,2,1,1,0,0]`
-- **kyun:** 75 (din 2) ke baad pehla zyada 76 din 6 pe -> 6-2 = 4 · 76 ke baad koi zyada nahi -> 0
-
-```
-dabba me INDEX:temp  ·  (nikla)=kitne din baad (i - tp)
-
-                 (0:73)=1   (1:74)=1
-                    ^          ^       |3:71|
-        |0:73|    |1:74|     |2:75|    |2:75|
-        '----'    '----'     '----'    '----'
-daala : +0:73     +1:74      +2:75     +3:71
-
-                 (4:69)=1
-                 (3:71)=2   (5:72)=1
-        |4:69|      ^       (2:75)=4
-        |3:71|    |5:72|       ^       |7:73|
-        |2:75|    |2:75|     |6:76|    |6:76|
-        '----'    '----'     '----'    '----'
-daala : +4:69     +5:72      +6:76     +7:73
-
-bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
-```
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: temps = [70,70,71] (jawab [2,1,0]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
->
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> NEXT GREATER hi, bas ans me value nahi, kitne din baad
->
-> </details>
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
-> ```
-> ans(n, -1  ya  0)                    <- 71 ke baad garam nahi: sawaal kya maangta?
-> for (0 -> n-1)
->     while (!st.empty() && temps[st.top()] <  ya  <= temps[i])   <- i = 1: 70 ke baad 70, garam hai?
->         pop, ans[tp] = temps[i]  ya  i - tp
->     push(i)
-> ```
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `ans(n, -1)`
->   **Copy pe:** [70,71,70] pe ans(n, -1) se chalao: aakhri din ka kya aaya? sawaal me "garam din na aaye to" kya maanga? dekh.
-> - Pehle likha tha: `temps[st.top()] <= temps[i]`
->   **Copy pe:** [70,70] pe <= se chalao: ans[0] kya aaya? barabar din garam hai? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `ans(n, -1)`  ->  **Sahi:** `ans(n, 0)`  **Kyun:** garam din na mile to 0 maanga hai.
-> - `temps[st.top()] <= temps[i]`  ->  **Sahi:** `<` strict  **Kyun:** barabar taapmaan garam nahi.
->
-> </details>
-
-**CODE**
-```cpp
-vector<int> dailyTemperatures(vector<int> &temps) {
-    int n = temps.size();
-    vector<int> ans(n, 0);                  // 0 init (-1 nahi): garam din na mile to 0
-    stack<int> st;
-    for (int i = 0; i < n; i++) {
-        while (!st.empty() && temps[st.top()] < temps[i]) {   // < strict: barabar = garam nahi
-            int tp = st.top();
-            st.pop();
-            ans[tp] = i - tp;               // ★ VALUE nahi, DISTANCE (kitne din baad)
-        }
-        st.push(i);
-    }
-    return ans;
-}
-```
+**Milte-julte (mann ho to):** LC-221 Maximal Square · LC-1504 Count Submatrices With All Ones
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ NEXT GREATER ELEM II  = NEXT GREATER + CIRCULAR (2n loop, i % n)
-
-**SAWAAL** Ek gol (circular) array diya hai, matlab aakhri number ke baad phir pehla number aata hai. Har number ka agla bada number lautao, na mile to -1.
-
-- **e.g.** `[1,2,3,4,3] -> [2,3,4,-1,4]`
-- **kyun:** aakhri 3 ke aage kuch nahi, ghoom ke shuru me 1,2,3,4 -> pehla bada 4 · 4 se bada kahin nahi -> -1
-
-```
-1 -> 2 -> 3 -> 4 -> 3 --+
-^                       |
-+-----------------------+   (aakhri ke baad phir pehla)
-aakhri 3: aage kuch nahi -> ghoom ke 1, 2, 3 (bade nahi), 4 -> jawab 4
-4: poora gola ghoom liya, isse bada koi nahi -> -1
-```
-
-```
-dabba me INDEX:value (i % n)  ·  (nikla)=uska jawab
-
-                (0:1)=2   (1:2)=3   (2:3)=4
-                   ^         ^         ^      |4:3|
-        |0:1|    |1:2|     |2:3|     |3:4|    |3:4|
-        '---'    '---'     '---'     '---'    '---'
-i :      i=0      i=1       i=2       i=3      i=4
-daala :  +0:1     +1:2      +2:3      +3:4     +4:3
-
-                (0:1)=2   (1:2)=3   (2:3)=4
-                   ^         ^      (4:3)=4
-        |0:1|    |1:2|     |2:3|       ^      |4:3|
-        |4:3|    |4:3|     |4:3|     |3:4|    |3:4|
-        |3:4|    |3:4|     |3:4|     |3:4|    |3:4|
-        '---'    '---'     '---'     '---'    '---'
-i :      i=5      i=6       i=7       i=8      i=9
-daala :  +0:1     +1:2      +2:3      +3:4     +4:3
-
-ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
-```
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [1,2,1] (jawab [2,-1,2]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
->
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> gol array -> do chakkar (2n), asli index i % n
->
-> </details>
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
-> ```
-> ans(n  ya  2n, -1)                   <- jawab kitne number ke?
-> for (i = 0; i < n  ya  2n)           <- aakhri 1 ka jawab kab milta?
->     while (!st.empty() && nums[st.top()] < nums[i % n])
->         pop, ans[i  ya  tp] = nums[i % n]   <- i = 1 pe 2 aaya: jawab kiska mila?
->     push(i  ya  i % n)               <- i = 4 pe nums[4] hai?
-> ```
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `st.push(i)`
->   **Copy pe:** [1,2,1] pe dabbe me i hi daalo (3, 4, 5 bhi). i=4 pe top 3 aaya to nums[3] kahan hai? dekh.
-> - Pehle likha tha: `ans` size `2n`
->   **Copy pe:** [1,2,1] ke jawab kitne number ke chahiye? ans 6 dabbe ka banao, aakhri 3 dabbe kis number ke hain? dekh.
-> - Pehle likha tha: `ans[i] = ...`
->   **Copy pe:** [1,2,1] pe i=1 pe 2 aaya, top 0 pop hua. jawab kiska mila, 0 ka ya 1 ka? ans[i] me likha to kiske dabbe me gaya? dekh.
-> - Pehle likha tha: loop `n` tak
->   **Copy pe:** [1,2,1] pe loop n = 3 tak hi chalao: aakhri 1 ka kya aaya? gola ghoom ke uske aage 2 hai ya nahi? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `st.push(i)`  ->  **Sahi:** `st.push(i % n)`  **Kyun:** `i >= n` pe index bahar.
-> - `ans` size `2n`  ->  **Sahi:** size `n`  **Kyun:** jawab sirf `n` asli index ka chahiye.
-> - `ans[i] = ...`  ->  **Sahi:** `ans[tp] = nums[i % n]`  **Kyun:** jawab TOP wale ka mila hai, curr ka nahi.
-> - loop `n` tak  ->  **Sahi:** loop `2 * n` tak  **Kyun:** `[1,2,1]` me aakhri 1 ka jawab doosre chakkar me milta.
->
-> </details>
-
-**CODE**
-```cpp
-vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka greater shuru me bhi
-    if (nums.size() == 0)
-        return {};
-    int n = nums.size();
-    stack<int> st;                          // INDEX (0..n-1) jinka greater abhi nahi mila
-    vector<int> ans(n, -1);                 // size n (2n nahi); na mile -> -1
-    for (int i = 0; i < 2 * n; i++) {       // ★ 2n: doosre chakkar me aakhri elements ko shuru wale dikhte
-        while (!st.empty() && nums[st.top()] < nums[i % n]) {   // i % n = asli index (i 2n tak)
-            int tp = st.top();
-            st.pop();
-            ans[tp] = nums[i % n];          // jawab TOP ka -> ans[tp] (ans[i] nahi)
-        }
-        st.push(i % n);                     // ★ i % n push, i nahi (i >= n pe index bahar)
-    }
-    return ans;
-}
-// [1,2,1]: aakhri 1 (idx 2) pehle chakkar me bacha -> i=4 -> 4%3=1 -> nums[1]=2 -> ans[2]=2. isliye 2n
-```
-
-
-
-████████████████████████████████████████████████
-
-### ▸ ONLINE STOCK SPAN (LC-901)  = monotonic-stack + SUM-span DELTA
+### ▸ ONLINE STOCK SPAN (LC-901)  = DAILY TEMPERATURES ka bhai
 
 **SAWAAL** Share ke daam ek-ek karke aate hain (next(price) call). Har call pe span lautao: aaj ko milake peeche kitne lagaatar din ka daam aaj ke daam se kam ya barabar tha.
 
 - **e.g.** `next: 100,80,60,70,60,75,85 -> 1,1,1,2,1,4,6`
 - **kyun:** 75 aaya -> peeche 60,70,60 sab \<= 75, phir 80 bada -> ruk -> 75,60,70,60 = 4
+- **aur e.g.** `next: 31,41,48,59,79 -> 1,2,3,4,5` · `next: 10,9,8 -> 1,1,1`
 
 ```
 dabba me {price,span}  ·  (nikla) ka span jud gaya
@@ -964,7 +1034,13 @@ span :    1          4          6
 lautaya = [1, 1, 1, 2, 1, 4, 6]
 ```
 
-> [!TIP]
+**JOD ↑** upar DAILY TEMPERATURES ka bhai.
+- Daily temperatures me poora array haath me tha aur AAGE ke din gine. Yahan din ek-ek karke aate hain: kis taraf ke din gin rahe ho?
+- copy pe next: 5, 5, 6 chala: 6 aaya to peeche ke dono 5 kahan se ginoge, wo abhi tak kahin bache hain?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: next: 5, 5, 6 (jawab 1, 2, 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -1024,14 +1100,15 @@ public:
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ VALID PARENTHESES
+### ▸ VALID PARENTHESES (LC-20)
 
 **SAWAAL** Ek string me sirf ( ) [ ] { } hain. true lautao agar har khulne wala bracket sahi type ke bracket se aur sahi kram me band hota hai, warna false.
 
 - **e.g.** `"{[]}" -> true · "([)]" -> false`
 - **kyun:** "([)]" me ( khula, [ khula, par ) aaya jabki sabse upar [ khula hai -> match nahi
+- **aur e.g.** `"()[]{}" -> true` · `"(]" -> false`
 
 ```
 "{[]}":
@@ -1055,7 +1132,9 @@ aaya :   (       [        )
 ) aaya par upar [ tha -> false
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: s = "(" aur s = ")" (dono false). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -1110,16 +1189,81 @@ bool isValid(string s) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1021 Remove Outermost Parentheses · LC-32 Longest Valid Parentheses
 
 
-████████████████████████████████████████████████
 
-### ▸ MIN STACK
+████████████████
+
+### ▸ MIN ADD TO MAKE PARENTHESES VALID (LC-921)  = VALID PARENTHESES ka bhai
+
+**SAWAAL** Ek string me sirf '(' aur ')' hain. Kam se kam kitne bracket jodne padenge taaki string valid ho jaaye, wo ginti lautao.
+
+- **e.g.** `"()))((" -> 4`
+- **kyun:** pehla () theek · agle do ')' ka koi '(' nahi -> 2 · aakhri do '(' band nahi hue -> 2 · total 4
+- **aur e.g.** `"())" -> 1` · `"(((" -> 3` · `"()" -> 0`
+
+**JOD ↑** upar VALID PARENTHESES ka bhai.
+- Valid parentheses me sirf haan / na batana tha. Yahan ginti chahiye, aur bracket sirf ( ) hain: poora dabba chahiye ya kisi aur cheez se kaam chalega?
+- copy pe "())(" chala: kaunse bracket akele bache, kaun kis taraf ka?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. s = "())(" likh. stack nahi, sirf ginti se: kis-kis cheez ki ginti rakhni padegi, ek ya zyada? naam rakh, shuru me kya?
+> 2. "(" aaya: kaunsi ginti badhi?
+> 3. ")" aaya: koi "(" khada hai? to kya, aur na ho to?
+> 4. poori string chala.
+> 5. end me kitne jodne: ek ginti ya dono? haath se akele bracket gol karke milao.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `)` pe hamesha `close_needed--`
+>   **Copy pe:** "))(" pe har ")" pe close_needed-- karo: close_needed kitna gaya? minus brackets jodna matlab? wo ")" kiske saath juda? dekh.
+> - Pehle likha tha: answer akela ek counter
+>   **Copy pe:** "))(" pe sirf open_needed lautao: picture me "(" bhi akela bacha tha, gina? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `)` pe hamesha `close_needed--`  ->  **Sahi:** `close_needed > 0` ho tabhi `--`, warna `open_needed++`  **Kyun:** koi open pending nahi to wo `)` extra hai; seedha `--` minus me le jaata.
+> - answer akela ek counter  ->  **Sahi:** `open_needed + close_needed`  **Kyun:** dono taraf ke bache bracket insert karne padenge.
+>
+> </details>
+
+**CODE**
+```cpp
+int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')')
+    if (s.empty())
+        return 0;
+    int open_needed = 0;                    // kitne ')' UNMATCHED aaye (inhe pehle '(' chahiye tha)
+    int close_needed = 0;                   // kitne '(' abhi UNMATCHED khade (inhe aage ')' chahiye)
+    for (auto &it : s) {
+        if (it == '(')
+            close_needed++;                 // ek open, iska close pending
+        else {
+            if (close_needed > 0)
+                close_needed--;             // pending open se MATCH = 0 insertion ("(())" -> 0)
+            else
+                open_needed++;              // ★ koi open nahi -> ye ')' extra
+        }
+    }
+    return open_needed + close_needed;      // ★ dono bache = utne insert
+}
+```
+
+**Milte-julte (mann ho to):** LC-1541 Minimum Insertions to Balance a Parentheses String · LC-1249 Minimum Remove to Make Valid Parentheses
+
+
+
+████████████████
+
+### ▸ MIN STACK (LC-155)
 
 **SAWAAL** Ek stack banao jisme push(val), pop(), top() aur getMin() chaaron O(1) me chalein. getMin() stack me abhi ka sabse chhota number deta hai.
 
 - **e.g.** `push(-2) push(0) push(-3) getMin() -> -3 · pop() · top() -> 0 · getMin() -> -2`
 - **kyun:** -3 pop hone ke baad stack me [-2,0] bacha -> upar 0, sabse chhota -2
+- **aur e.g.** `push(2) push(0) push(3) push(0) getMin() -> 0 · pop() getMin() -> 0 · pop() pop() getMin() -> 2`
 
 ```
 dabba me {val, yahan tak ka MIN}
@@ -1140,7 +1284,9 @@ kaam :  pop()     top=0    getMin=-2
 getMin -> -3 · top -> 0 · getMin -> -2
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: push 5, 3, 7 -> pop, pop -> getMin (jawab 5). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -1190,71 +1336,23 @@ public:
 // push 5,3,7 -> min 3 · pop 7 -> 3 · pop 3 -> 5 WAPAS (pair me neeche wala min apne aap sahi)
 ```
 
-
-
-████████████████████████████████████████████████
-
-### ▸ MIN ADD MAKE VALID  = VALID PARENTHESES ka counter wala (stack nahi)
-
-**SAWAAL** Ek string me sirf '(' aur ')' hain. Kam se kam kitne bracket jodne padenge taaki string valid ho jaaye, wo ginti lautao.
-
-- **e.g.** `"()))((" -> 4`
-- **kyun:** pehla () theek · agle do ')' ka koi '(' nahi -> 2 · aakhri do '(' band nahi hue -> 2 · total 4
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "())(" likh. stack nahi, sirf ginti se: kis-kis cheez ki ginti rakhni padegi, ek ya zyada? naam rakh, shuru me kya?
-> 2. "(" aaya: kaunsi ginti badhi?
-> 3. ")" aaya: koi "(" khada hai? to kya, aur na ho to?
-> 4. poori string chala.
-> 5. end me kitne jodne: ek ginti ya dono? haath se akele bracket gol karke milao.
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `)` pe hamesha `close_needed--`
->   **Copy pe:** "))(" pe har ")" pe close_needed-- karo: close_needed kitna gaya? minus brackets jodna matlab? wo ")" kiske saath juda? dekh.
-> - Pehle likha tha: answer akela ek counter
->   **Copy pe:** "))(" pe sirf open_needed lautao: picture me "(" bhi akela bacha tha, gina? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `)` pe hamesha `close_needed--`  ->  **Sahi:** `close_needed > 0` ho tabhi `--`, warna `open_needed++`  **Kyun:** koi open pending nahi to wo `)` extra hai; seedha `--` minus me le jaata.
-> - answer akela ek counter  ->  **Sahi:** `open_needed + close_needed`  **Kyun:** dono taraf ke bache bracket insert karne padenge.
->
-> </details>
-
-**CODE**
-```cpp
-int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')')
-    if (s.empty())
-        return 0;
-    int open_needed = 0;                    // kitne ')' UNMATCHED aaye (inhe pehle '(' chahiye tha)
-    int close_needed = 0;                   // kitne '(' abhi UNMATCHED khade (inhe aage ')' chahiye)
-    for (auto &it : s) {
-        if (it == '(')
-            close_needed++;                 // ek open, iska close pending
-        else {
-            if (close_needed > 0)
-                close_needed--;             // pending open se MATCH = 0 insertion ("(())" -> 0)
-            else
-                open_needed++;              // ★ koi open nahi -> ye ')' extra
-        }
-    }
-    return open_needed + close_needed;      // ★ dono bache = utne insert
-}
-```
+**Milte-julte (mann ho to):** LC-716 Max Stack
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ QUEUE USING STACKS (LC 232)  — Walmart R2 me aaya ("fully working code")
+### ▸ QUEUE USING STACKS (LC-232, Walmart R2)
 
 **SAWAAL** Sirf stack (push, pop, top, empty) ka use karke ek queue (pehle aaya, pehle gaya) banao: push(x) peeche daalta hai, pop() aage wala nikaalta hai, peek() aur empty() bhi chahiye.
 
 - **e.g.** `push(1) push(2) peek() -> 1 · pop() -> 1 · push(3) pop() -> 2 · pop() -> 3 · empty() -> true`
 - **kyun:** queue me jo pehle aaya wahi pehle nikalta -> 1, phir 2, phir 3, ab khaali
+- **aur e.g.** `push(5) push(6) push(7) pop() -> 5 · push(8) pop() -> 6 · peek() -> 7 · empty() -> false`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: push 1, 2; pop; push 3; pop (jawab 1, 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -1331,16 +1429,19 @@ public:
 // broad-trick: MONOTONIC stack (next-greater + daily-temp = same, bas ans me kya bharo alag).
 ```
 
+**Milte-julte (mann ho to):** LC-225 Implement Stack using Queues
 
 
-████████████████████████████████████████████████
 
-### ▸ EVALUATE REVERSE POLISH NOTATION (LC 150)
+████████████████
+
+### ▸ EVALUATE REVERSE POLISH NOTATION (LC-150)
 
 **SAWAAL** String ka array tokens: har token ek number (minus wala bhi, "-11") ya operator (+ - \* /). Operator apne dono number ke BAAD aata hai. Poore hisaab ka jawab lautao; "/" zero ki taraf kaato.
 
 - **e.g.** `["2","1","+","3","*"] -> 9 · ["4","13","5","/","+"] -> 6`
 - **kyun:** (2 + 1) \* 3 = 9 · 4 + (13 / 5) = 4 + 2 = 6
+- **aur e.g.** `["10","6","9","3","+","-11","*","/","*","17","+","5","+"] -> 22` · `["3","4","-"] -> -1`
 
 ```
 ["2","1","+","3","*"]:
@@ -1369,7 +1470,9 @@ daala :   +4     +13      +5      +2       +6
 ans = 6  (pehle nikla = b)
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. tokens = ["2","1","+","3","*"] likh, khaali dabba bana. number aaya: abhi uska kya kar sakte? nahi to kahan rakhoge?
 > 2. operator aaya: ye kin numbers pe lagega, sabse pehle rakhe ya sabse aakhri rakhe? kitne chahiye? pehle nikla wo a hai ya b? jawab ka kya karoge, agle operator ko chahiye hoga?
@@ -1409,17 +1512,20 @@ int evalRPN(vector<string> &tokens) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-224 Basic Calculator · LC-227 Basic Calculator II
 
 
-████████████████████████████████████████████████
 
-### ▸ CAR FLEET (LC 853)  = sawaal greedy jaisa (sort + waqt), stack bas fleet ginne ko
+████████████████
+
+### ▸ CAR FLEET (LC-853)
 
 **SAWAAL** Ek-lane sadak, manzil target pe. Gaadi i position[i] pe, speed[i] se chalti. Overtake nahi: tez gaadi aage wali dheemi ko pakde to uske peeche usi speed se = ek FLEET (manzil pe saath pahunche to bhi ek). Kitne fleet pahunchenge?
 
 - **e.g.** `target=12, position=[10,8,0,5,3], speed=[2,4,1,1,3] -> 3 · target=10, [7,4], [2,5] -> 1`
 - **kyun:** 10 aur 8 dono 1 ghante -> ek · 0 akela 12 ghante · 5 aur 3 dono 7 ghante -> ek
 - **kyun:** 7 wali 1.5, 4 wali 1.2 -> peeche wali pakad leti -> ek
+- **aur e.g.** `target=10, position=[3], speed=[3] -> 1` · `target=100, position=[0,2,4], speed=[4,2,1] -> 1`
 
 ```
 sadak:  0 -------- 3 ----- 5 -------- 8 ----- 10 ---- 12 (manzil)
@@ -1443,7 +1549,9 @@ daala :   +1      nahi     +7     nahi    +12
 st.size() = 3 fleet
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3] (jawab 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -1510,3 +1618,5 @@ formula: time = (target - pos) / speed
 
 st.size() = 3 fleet
 ```
+
+**Milte-julte (mann ho to):** LC-1776 Car Fleet II
