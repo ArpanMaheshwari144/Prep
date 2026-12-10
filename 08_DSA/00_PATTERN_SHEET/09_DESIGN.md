@@ -95,7 +95,9 @@ public:
 
     void put(string key, int val) {
         int index = hash<string>{}(key) % cap;   // ★ % cap: hash bada number, slot 0..cap-1 me laana
-                                                 //   e.g. hash 1234567 % 16 = 7 -> slot 7
+                                                 //   e.g. hash(key) = 1234567 (maan lo), cap 16  (sahi jawab slot 7):
+                                                 //     1234567 % 16 = 7 -> buckets[7]
+                                                 //     % cap bhool gaye: buckets[1234567] -> 16 slot ke bahar (CRASH, GALAT)
         Entry *node = new Entry(key, val);
         if (buckets[index] == nullptr) {    // khaali slot: naya node hi chain ka head
             buckets[index] = node;
@@ -373,7 +375,11 @@ public:
 
     void addFront(Node *node) {
         Node *nxt = head->next;             // ★ nxt PEHLE pakdo: head->next overwrite se pehle (TRAP)
-                                            //   e.g. [H]<->A<->[T], addFront(B) nxt bina: head->next=B, phir B->next = head->next = B khud -> B->B gol
+                                            //   e.g. [H]<->A<->[T], addFront(B)  (sahi jawab [H] B A [T]):
+                                            //     nxt = head->next = A
+                                            //     head->next = B, B->prev = H
+                                            //     B->next = nxt (A), A->prev = B -> [H] B A [T]
+                                            //     nxt na pakdo: head->next = B ke baad B->next = head->next = B khud -> B->B->B (GOL, GALAT)
         head->next = node;
         node->prev = head;
 
@@ -401,7 +407,11 @@ public:
         else {
             if (mp.size() == cap) {         // ★ FULL: pehle evict, phir naya (check add se PEHLE)
                 Node *toBeRemoved = tail->prev;     // tail->prev = sabse purana (tail khud dummy)
-                                                    //   e.g. cap 2: put1 put2 get1 -> [H] 1 2 [T] -> put3: tail->prev = 2 nikla -> get(2) = -1
+                                                    //   e.g. cap 2: put(1) put(2) get(1) put(3)  (sahi: 2 nikle):
+                                                    //     put(1), put(2) -> [H] 2 1 [T] (naya head ke paas)
+                                                    //     get(1) -> 1 aage -> [H] 1 2 [T]
+                                                    //     put(3): full -> tail->prev = 2 -> nikla -> [H] 3 1 [T] -> get(2) = -1
+                                                    //     head->next se nikaalte: 1 nikalta, jo abhi use hua (GALAT)
                 removeNode(toBeRemoved);
                 mp.erase(toBeRemoved->key); // ★ KEY se (->val NAHI: wo key hi nahi,
             }                               //   kuch nahi hatta; test me key != val, 1,100)

@@ -257,7 +257,11 @@ vector<int> dailyTemperatures(vector<int> &temps) {
             int tp = st.top();
             st.pop();
             ans[tp] = i - tp;               // ★ VALUE nahi, DISTANCE (kitne din baad)
-                                            //   e.g. [73,74,75,71,69,72,76]: 75 (i=2) ko 76 (i=6) mila -> 6-2 = 4 din (temps[i] likha to 76)
+                                            //   e.g. [73,74,75,71,69,72,76]  (sahi jawab [1,1,4,2,1,1,0]):
+                                            //     i=1 (74): pop tp=0 (73) -> ans[0] = 1 - 0 = 1
+                                            //     i=5 (72): pop tp=4 -> ans[4] = 1 · pop tp=3 -> ans[3] = 5 - 3 = 2
+                                            //     i=6 (76): pop tp=5 -> ans[5] = 1 · pop tp=2 (75) -> ans[2] = 6 - 2 = 4
+                                            //     ans[tp] = temps[i] likha: din ki jagah garmi -> [74,75,76,72,72,76,0] (GALAT)
         }
         st.push(i);
     }
@@ -924,7 +928,11 @@ int largestRectangleArea(vector<int> &heights) {
     int ans = INT_MIN;                      // INT_MIN: pehla area bhi max me aaye (0 bhi chalega)
     for (int i = 0; i < n; i++) {           // har bar pe khade ho: wahi is rectangle ki height
         int width = ns[i] - ps[i] - 1;      // ★ bars ps+1 .. ns-1; stopper khud andar nahi
-                                            //   e.g. [2,1,5,6,2,3], bar 5 (i=2): ps=1, ns=4 -> width 4-1-1 = 2 (bar 5,6) -> 5*2 = 10
+                                            //   e.g. [2,1,5,6,2,3]  (sahi jawab 10):
+                                            //     i=2 (height 5): ps[2] = 1 (height 1), ns[2] = 4 (height 2)
+                                            //     width = ns - ps - 1 = 4 - 1 - 1 = 2 (index 2,3 = bar 5,6)
+                                            //     area = 5 * 2 = 10 = sabse bada
+                                            //     -1 bhool gaye: width = 4 - 1 = 3 -> 5 * 3 = 15, stopper bhi gina (GALAT)
         ans = max(ans, heights[i] * width); // heights[i] : range me ye bar sabse chhota
     }
     return ans;
@@ -1033,7 +1041,11 @@ int maximalRectangle(vector<vector<int>> &matrix) {
                 heights[j] += 1;            // upar wale 1s ke saath build-up
             else
                 heights[j] = 0;             // ★ column toot gaya -> RESET
-                                            //   e.g. [[1],[0],[1]]: reset bina teesri row pe height 2 -> area 2 (sahi 1)
+                                            //   e.g. [[1],[0],[1]]  (sahi jawab 1):
+                                            //     row 0: 1 -> heights[0] = 1 -> area 1
+                                            //     row 1: 0 -> heights[0] = 0 (RESET)
+                                            //     row 2: 1 -> heights[0] = 1 -> area 1 -> maxi 1
+                                            //     reset na ho: row 1 pe heights[0] 1 hi rehta, row 2 pe 2 -> area 2 (GALAT)
         }
         maxi = max(maxi, largestRectangleArea(heights));   // ★ call j-loop ke BAHAR, har row ke baad
     }
@@ -1138,7 +1150,11 @@ public:
     int next(int price) {
         int span = 1;                       // 1 se: aaj ka din khud bhi span me
         while (!st.empty() && st.top().first <= price) {   // ★ <= : barabar price wala din bhi span me
-                                                           //   e.g. [100,80,80]: teesra 80 pe < likha to span 1, <= se 2 (pichhla 80 bhi gina)
+                                                           //   e.g. [100,80,80]  (sahi jawab [1,1,2]):
+                                                           //     100: stack khaali -> span 1, push {100,1}
+                                                           //     80: top 100 <= 80? nahi -> span 1, push {80,1}
+                                                           //     80: top 80 <= 80 haan -> span = 1 + 1 = 2, pop · top 100 -> ruko -> span 2
+                                                           //     < likha: 80 < 80 nahi -> pop nahi -> span 1 (GALAT)
             span += st.top().second;        // ★ pop wale ka span JODO: wo apne peeche ke din nigal chuka
             st.pop();
         }
@@ -1304,7 +1320,11 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
                 close_needed--;             // pending open se MATCH = 0 insertion ("(())" -> 0)
             else
                 open_needed++;              // ★ koi open nahi -> ye ')' extra
-                                            //   e.g. "())(": ')' extra -> open 1, aakhri '(' akela -> close 1 -> 1+1 = 2
+                                            //   e.g. "())("  (sahi jawab 2):
+                                            //     '(' -> close_needed 1 · ')' -> close_needed 0 (match)
+                                            //     ')' -> close_needed 0 hai -> open_needed 1 (extra ')')
+                                            //     '(' -> close_needed 1 -> jawab open_needed 1 + close_needed 1 = 2
+                                            //     har ')' pe seedha close_needed--: 1, 0, -1, 0 -> jawab 0 (GALAT)
         }
     }
     return open_needed + close_needed;      // ★ dono bache = utne insert
@@ -1471,7 +1491,12 @@ public:
 
     int peek() {
         if (output.empty()) {               // TRAP: output me kuch bacha ho tab palta -> kram toot jaata
-                                            //   e.g. push1 push2 pop(=1, output=[2]) push3 peek: har baar palto to 3 upar -> peek 3 (sahi 2)
+                                            //   e.g. push1 push2 pop push3 peek  (sahi jawab 2):
+                                            //     push1, push2 -> input [1,2]
+                                            //     pop: output khaali -> palto -> output [2,1] (top 1) -> pop 1, output [2]
+                                            //     push3 -> input [3]
+                                            //     peek: output khaali NAHI -> palto mat -> top 2
+                                            //     har baar palto: 3 output ke upar chadh gaya -> peek 3 (GALAT)
             while (!input.empty()) {
                 output.push(input.top());
                 input.pop();
@@ -1653,15 +1678,22 @@ int carFleet(int target, vector<int> &position, vector<int> &speed) {
         cars.push_back({position[i], speed[i]});
     sort(begin(cars), end(cars), greater<pair<int, int>>());   // manzil ke paas wali pehle
     stack<double> st;                                           // ★ double, int nahi
-                                                                //   e.g. target 10, (7,2)=1.5, (5,3)=1.67: int me dono 1 -> 1 fleet (sahi 2, peeche wali dheemi)
+                                                                //   e.g. target 10, position [7,4], speed [2,5]  (sahi jawab 1):
+                                                                //     car 7: time = (10 - 7) / 2 = 1.5 -> push 1.5
+                                                                //     car 4: time = (10 - 4) / 5 = 1.2 -> 1.2 > 1.5? nahi -> pakad li, push nahi -> 1 fleet
+                                                                //     stack<int>: 1.5 kat ke 1 bana -> 1.2 > 1 haan -> alag push -> 2 (GALAT)
     for (auto &it : cars) {
         int pos = it.first;
         int speed = it.second;
         double timeTaken = (double)(target - pos) / speed;
         if (st.empty() || timeTaken > st.top())   // aage wale se zyada waqt = pakad nahi paayi = naya fleet
             st.push(timeTaken);                   // kam ya barabar = aage wale me mil gayi, push nahi
-                                                  //   e.g. target 12, pos [10,8,0,5,3], speed [2,4,1,1,3]: time 1,1,7,3,12 -> push 1,7,12 = 3
-                                                  //   >= likha to 10 aur 8 (dono 1 pe) alag gine -> 4 (sahi 3)
+                                                  //   e.g. target 12, position [10,8,0,5,3], speed [2,4,1,1,3]  (sahi jawab 3):
+                                                  //     sort (paas wali pehle): 10, 8, 5, 3, 0 -> time 1, 1, 7, 3, 12
+                                                  //     10: push 1 · 8: 1 > 1? nahi -> mil gayi
+                                                  //     5: 7 > 1 -> push · 3: 3 > 7? nahi -> mil gayi
+                                                  //     0: 12 > 7 -> push -> stack [1,7,12] -> 3
+                                                  //     >= likha: 8 ka time 1 >= 1 -> alag push -> 4 (GALAT)
     }
     return st.size();
 }

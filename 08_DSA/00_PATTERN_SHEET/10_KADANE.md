@@ -193,8 +193,12 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
         int temp = max({nums[i], mini * nums[i], maxi * nums[i]});   // ★ 3 candidate, temp me:
         mini = min({nums[i], mini * nums[i], maxi * nums[i]});       // FREEZE: min purane max se
         maxi = temp;                        // ★ max min ke BAAD
-                                            //   e.g. [-3,-3,-3]: temp bina 2nd -3 pe maxi=9 pehle badla -> mini = 9*-3 = -27 (jhootha)
-                                            //   -> 3rd pe maxi = 81 (sahi 9)
+                                            //   e.g. [-3,-3,-3]  (sahi jawab 9):
+                                            //     i=0 (-3): temp -3, mini -3, maxi -3
+                                            //     i=1 (-3): temp = max(-3, 9, 9) = 9, mini = min(-3, 9, 9) = -3, maxi 9
+                                            //     i=2 (-3): temp = max(-3, 9, -27) = 9, mini -27, maxi 9 -> ans 9
+                                            //     temp na ho: i=1 pe maxi 9 PEHLE badla -> mini = min(-3, 9, 9 * -3) = -27 (jhootha)
+                                            //     -> i=2 pe maxi = -27 * -3 = 81 (GALAT)
         ans = max(ans, maxi);
     }
     return ans;
@@ -343,7 +347,11 @@ int maxKadaneK(vector<int> &nums) {
     int maxSum = nums[0];
     for (int i = 1; i < nums.size(); i++) {
         sum = max(sum + nums[i], nums[i]);
-                                            //   e.g. [-3,4,-1,2]: sum -3 -> max(1,4)=4 naya shuru -> 3 -> 5 = jawab
+                                            //   e.g. [-3,4,-1,2]  (sahi jawab 5):
+                                            //     shuru: sum -3, maxSum -3
+                                            //     i=1 (4): max(-3 + 4 = 1, 4) = 4 -> naya shuru, maxSum 4
+                                            //     i=2 (-1): max(3, -1) = 3 · i=3 (2): max(5, 2) = 5 -> maxSum 5
+                                            //     sirf sum + nums[i]: sum 1, 0, 2 -> maxSum 2 (GALAT)
         maxSum = max(maxSum, sum);
     }
     return maxSum;
@@ -369,7 +377,11 @@ int maxSubarraySumCircular(vector<int> &nums) {
     if (maxSum > 0)
         return max(circularSum, maxSum);    // normal: dono me bada. [5,-3,5]: 7, 7-(-3)=10 -> 10
     return maxSum;                          // ★ sab non-positive: total-min = 0 = EMPTY, galat
-                                            //   e.g. [-3,-2,-3]: total -8, min -8 -> circular 0 (empty) -> sahi maxSum = -2
+                                            //   e.g. [-3,-2,-3]  (sahi jawab -2):
+                                            //     totalSum -8, maxSum -2, minSum -8
+                                            //     circularSum = -8 - (-8) = 0 (= poora hata diya, khaali)
+                                            //     maxSum > 0? nahi -> return maxSum = -2
+                                            //     ye check na ho: max(0, -2) = 0 (GALAT, khaali subarray chalta nahi)
 }
 // house robber II jaisa "circular twist", par mechanism alag (HR-II = pehla / aakhri chhodo)
 ```
