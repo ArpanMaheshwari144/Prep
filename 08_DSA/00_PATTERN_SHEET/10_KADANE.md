@@ -543,7 +543,7 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
 
 upar MAX SUBARRAY ka bhai.
 - Max subarray me ek hi tukda chahiye tha. Yahan do tukde jo ek-doosre ko na chhuein: beech me deewar kahan-kahan khadi ho sakti hai?
-- copy pe [1,2,-7,8,6,-4] me deewar idx 1 ke baad khadi kar: baayein ka sabse bada tukda kitna, daayein ka kitna? har deewar pe ye dobara poora dhoondhoge?
+- copy pe [1,2,-7,8,6,-4] me deewar idx 1 ke baad khadi kar: left ka sabse bada tukda kitna, right ka kitna? har deewar pe ye dobara poora dhoondhoge?
 
 </details>
 

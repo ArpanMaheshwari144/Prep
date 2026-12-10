@@ -779,7 +779,7 @@ bool isBalanced(TreeNode *root) {
 **SAWAAL** Ek binary tree ka preorder aur inorder kram diya hai (saari values alag). Inse wapas wahi tree banao aur root lautao.
 
 - **e.g.** `pre=[3,9,20,15,7], in=[9,3,15,20,7] -> [3,9,20,null,null,15,7]`
-- **kyun:** pre[0]=3 root; inorder me 3 ke baaye [9] = left, daaye [15,20,7] = right; right ka root 20 (agla pre)
+- **kyun:** pre[0]=3 root; inorder me 3 ke left [9] = left, right [15,20,7] = right; right ka root 20 (agla pre)
 - **aur e.g.** `pre=[-1], in=[-1] -> [-1]` · `pre=[1,2], in=[2,1] -> [1,2]`
 
 **SAAR**
@@ -1171,7 +1171,7 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 
 upar LEVEL ORDER ka bhai.
 - Level Order me har level ke saare node list me daale the. Yahan har level se kitne node chahiye, aur kaunsa?
-- copy pe [1,2,3,4] bana: har level ki list likh, phir daayein khade hoke dekh, har list se kaun dikha?
+- copy pe [1,2,3,4] bana: har level ki list likh, phir right khade hoke dekh, har list se kaun dikha?
 
 </details>
 
@@ -1214,7 +1214,7 @@ upar LEVEL ORDER ka bhai.
 
 **CODE**
 ```cpp
-vector<int> rightSideView(TreeNode *root) { // daaye se har level ka SIRF right-most dikhta
+vector<int> rightSideView(TreeNode *root) { // right se har level ka SIRF right-most dikhta
     if (!root)
         return {};
     queue<TreeNode *> q;

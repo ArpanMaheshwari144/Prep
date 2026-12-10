@@ -302,16 +302,16 @@ Sirf SORTED list pe. Andar se BS (log n). Normal BS: "x hai ya nahi"; bound: x n
 C++: `lower_bound(v.begin(), v.end(), x) - v.begin()` · upper_bound same. x se bada koi nahi -> jawab n (kabhi -1 nahi).
 
 ```
-UNGLI KI TABLE (ungli kahan rukti + ungli ke baayein / daayein kya)
+UNGLI KI TABLE (ungli kahan rukti + ungli ke left / right kya)
 
-              ungli kahan       baayein (index)          daayein (n - index)
+              ungli kahan       left (index)             right (n - index)  
 lower_bound   pehla >= x        x se CHHOTE              x se BADE YA BARABAR
 upper_bound   pehla >  x        x se CHHOTE YA BARABAR   x se BADE
 
-sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
+sawaal me "chhote" -> left -> index seedha     "bade" -> right -> n - index
 
-[2, 4, 4, 7, 9]:  lower_bound(4) = 1   ->   2 | 4  4  7  9     (baayein 1 = 4 se chhote)
-                  upper_bound(4) = 3   ->   2  4  4 | 7  9     (daayein 2 = 4 se bade)
+[2, 4, 4, 7, 9]:  lower_bound(4) = 1   ->   2 | 4  4  7  9     (left 1 = 4 se chhote)
+                  upper_bound(4) = 3   ->   2  4  4 | 7  9     (right 2 = 4 se bade)
 ```
 
 > **Galti:** "10 se bade ya barabar" pe upper_bound lagaya, jawab theek aaya kyunki list me 10 tha hi nahi -> **Sahi:** table dekh ke bound chuno; "barabar" kis taraf hai wahi tay karta. **Kyun:** list me 10 hota to upper_bound use chhod deta, ginti ek kam.

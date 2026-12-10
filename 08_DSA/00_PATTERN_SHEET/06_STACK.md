@@ -149,9 +149,9 @@ DRY-RUN [2,1,2,4,3]:
 **CODE**
 ```cpp
 vector<int> nextGreater(vector<int> &nums) {
-    vector<int> ans(nums.size(), -1);       // -1 init: daaye bada na mile wo -1 hi rahe
+    vector<int> ans(nums.size(), -1);       // -1 init: right bada na mile wo -1 hi rahe
     stack<int> st;                          // ★ INDEX rakho: ans[topp] me likhne ko position chahiye
-    for (int i = 0; i < nums.size(); i++) { // left->right: daaye wala bada aage aayega
+    for (int i = 0; i < nums.size(); i++) { // left->right: right wala bada aage aayega
         while (!st.empty() && nums[st.top()] < nums[i]) {   // ★ !empty pehle (warna top() crash)
             int topp = st.top();            // < : curr BADA -> top ko jawab mila. ★ <= nahi: [2,2] pe ans[0]=2, sahi -1
             st.pop();                       // top pehle bachao: pop ke baad top() badal jaata

@@ -1435,7 +1435,7 @@ bool checkInclusion(string s1, string s2) {
 
 ```
 deque (dono taraf khula) me INDEX:value
-front (baaye) se purana nikalta  ·  back (daaye) se chhote nikalte, naya aata
+front (left) se purana nikalta  ·  back (right) se chhote nikalte, naya aata
 
                  front                back
                  =====================
