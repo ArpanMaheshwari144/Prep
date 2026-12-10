@@ -56,7 +56,7 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ NEXT GREATER ELEMENT
 
@@ -172,7 +172,7 @@ vector<int> nextGreater(vector<int> &nums) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ DAILY TEMPERATURES (LC-739)
 
@@ -268,7 +268,7 @@ vector<int> dailyTemperatures(vector<int> &temps) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ NEXT GREATER ELEMENT II (LC-503)
 
@@ -383,7 +383,7 @@ vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka gr
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ NEXT SMALLER ELEMENT
 
@@ -460,7 +460,7 @@ vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ PREVIOUS SMALLER ELEMENT
 
@@ -535,7 +535,7 @@ vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ NEXT SMALLER + PREV GREATER
 
@@ -660,7 +660,7 @@ vector<int> prevGreater(vector<int> &nums)
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ LARGEST RECTANGLE IN HISTOGRAM (LC-84)
 
@@ -933,7 +933,7 @@ int largestRectangleArea(vector<int> &heights) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MAXIMAL RECTANGLE (LC-85)
 
@@ -1041,7 +1041,7 @@ int maximalRectangle(vector<vector<int>> &matrix) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ ONLINE STOCK SPAN (LC-901)
 
@@ -1148,7 +1148,7 @@ public:
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ VALID PARENTHESES (LC-20)
 
@@ -1241,7 +1241,7 @@ bool isValid(string s) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MIN ADD TO MAKE PARENTHESES VALID (LC-921)
 
@@ -1309,7 +1309,7 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MIN STACK (LC-155)
 
@@ -1394,7 +1394,7 @@ public:
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ QUEUE USING STACKS (LC-232, Walmart R2)
 
@@ -1487,7 +1487,7 @@ public:
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ EVALUATE REVERSE POLISH NOTATION (LC-150)
 
@@ -1570,7 +1570,7 @@ int evalRPN(vector<string> &tokens) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ CAR FLEET (LC-853)
 

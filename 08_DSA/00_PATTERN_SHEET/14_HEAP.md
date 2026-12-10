@@ -126,7 +126,7 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ LAST STONE WEIGHT (LC-1046, Easy)
 
@@ -206,7 +206,7 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ KTH LARGEST ELEMENT (LC-215, Medium)
 
@@ -270,7 +270,7 @@ int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ K CLOSEST POINTS TO ORIGIN (LC-973, Medium)
 
@@ -362,7 +362,7 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ TOP K FREQUENT ELEMENTS (LC-347, Medium)
 
@@ -457,7 +457,7 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: MIN-heap of current candidates (har baar sabse chhota nikaalo, uska agla daalo) ──
 
@@ -569,7 +569,7 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SORT NEARLY-SORTED (k-sorted) ARRAY
 
@@ -678,7 +678,7 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: TWO-HEAPS (do team, dono top = beech ke border) ──
 
@@ -813,7 +813,7 @@ public:
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: MAX-heap + greedy (har round sabse zyada wala lagao) ──
 
@@ -955,7 +955,7 @@ string reorganizeString(string s) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: MIN-heap + vis[] (lazy delete) ──
 

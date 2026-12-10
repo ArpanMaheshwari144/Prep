@@ -12,7 +12,7 @@
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ ASSIGN COOKIES (LC-455)
 
@@ -76,7 +76,7 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ JUMP GAME (LC-55)
 
@@ -154,7 +154,7 @@ bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ JUMP GAME II (LC-45)
 
@@ -222,7 +222,7 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ NON-OVERLAPPING INTERVALS (LC-435)
 
@@ -329,7 +329,7 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ GAS STATION (LC-134)
 
@@ -401,7 +401,7 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ TASK SCHEDULER (LC-621)
 
@@ -494,7 +494,7 @@ int leastInterval(vector<char> &tasks, int n) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ PARTITION LABELS (LC-763)
 

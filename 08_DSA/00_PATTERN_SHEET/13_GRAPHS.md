@@ -132,7 +132,7 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ PATH EXISTS (LC-1971)
 
@@ -216,7 +216,7 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: COUNT components (outer-loop + FLOOD each; Islands = grid, CC = adj-list, bas neighbour badla) ──
 
@@ -301,7 +301,7 @@ int numIslands(vector<vector<char>> &grid) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ CONNECTED COMPONENTS (LC-323)
 
@@ -393,7 +393,7 @@ int countComponents(int n, vector<vector<int>> &edges) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MAX AREA OF ISLAND (LC-695)
 
@@ -480,7 +480,7 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: MULTI-SOURCE / level-BFS (saare sources EK saath queue; sz-snapshot = ek level = ek minute) ──
 
@@ -580,7 +580,7 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ WORD LADDER (LC-127)
 
@@ -701,7 +701,7 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: TOPO-SORT / cycle-detect (DIRECTED; prereq + can-finish -> Kahn's = BFS + indegree) ──
 
@@ -786,7 +786,7 @@ bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ BUILD ORDER — ready me se SABSE CHHOTA pehle
 
@@ -899,7 +899,7 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: CLONE / deep-copy (BFS + map purana -> naya; map = cycle-rok + clone-dhundo) ──
 
@@ -991,7 +991,7 @@ Node *cloneGraph(Node *node) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: GRAPH-COLOURING / bipartite (2 group me baant sakte? odd-cycle? -> 2-COLOUR BFS) ──
 
@@ -1090,7 +1090,7 @@ bool isBipartite(vector<vector<int>> &graph) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: WEIGHTED shortest-path (edges pe weight -> Dijkstra; kam edges != kam weight, BFS kaafi nahi) ──
 
@@ -1237,7 +1237,7 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
 
@@ -1372,7 +1372,7 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: DSU / Union-Find (groups / same-set + edges ek-ek MERGE; BFS = pura traverse, DSU = incremental) ──
 

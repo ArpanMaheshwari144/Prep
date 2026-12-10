@@ -54,7 +54,7 @@
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ BINARY SEARCH (LC-704)
 
@@ -116,7 +116,7 @@ int search(vector<int> &nums, int target) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SEARCH INSERT POSITION (LC-35)
 
@@ -177,7 +177,7 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ FIRST & LAST POSITION (LC-34)
 
@@ -279,7 +279,7 @@ vector<int> searchRange(vector<int> &nums, int target) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ LOWER / UPPER BOUND (C++ STL)
 
@@ -452,7 +452,7 @@ public:
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: ROTATED (ek comparison se kaunsa half sorted / pivot kidhar, wahi half rakho) ──
 
@@ -533,7 +533,7 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ FIND MIN IN ROTATED (LC-153)
 
@@ -645,7 +645,7 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ KOKO BANANAS (LC-875)
 
@@ -732,7 +732,7 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SHIP WITHIN D DAYS (LC-1011)
 
@@ -831,7 +831,7 @@ int shipWithinDays(vector<int> &weights, int days) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SPLIT ARRAY LARGEST SUM (LC-410)
 
@@ -936,7 +936,7 @@ int splitArray(vector<int> &nums, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: HALF-DISCARD (array pura sorted nahi, phir bhi ek comparison se aadha safe discard) ──
 
@@ -1013,7 +1013,7 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SINGLE ELEMENT IN SORTED ARRAY (LC-540)
 
@@ -1124,7 +1124,7 @@ int singleNonDuplicate(vector<int> &nums) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
 
@@ -1206,7 +1206,7 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: BS-on-PARTITION / CUT (value pe nahi, 2 sorted array me CUT-position pe BS) ──
 

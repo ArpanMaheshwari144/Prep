@@ -86,7 +86,7 @@
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ LONGEST SUBSTRING NO-REPEAT (LC-3)
 
@@ -157,7 +157,7 @@ int lengthOfLongestSubstring(string s) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ CHAR REPLACEMENT (LONGEST) (LC-424)
 **SAWAAL**  `"AABABBA", k=1 -> 4`. Max k char badal ke sabse lambi window jisme sab same.
@@ -240,7 +240,7 @@ int characterReplacement(string s, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MAX CONSECUTIVE ONES III (LC-1004)
 **SAWAAL**  `[1,1,1,0,0,0,1,1,1,1,0], k=2 -> 6`. Max k zero ko 1 bana ke sabse lambi 1 ki line.
@@ -322,7 +322,7 @@ int longestOnes(vector<int> &nums, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ FRUIT INTO BASKETS (LC-904)
 **SAWAAL**  `[1,2,3,2,2] -> 4`. 2 basket, har basket me ek type. Lagaatar pedon ki sabse lambi line.
@@ -402,7 +402,7 @@ int totalFruit(vector<int> &fruits) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ LONGEST AT-MOST-K DISTINCT (LC-340)
 **SAWAAL**  `"eceba", k=2 -> 3`. Sabse lambi substring jisme zyada se zyada k alag char.
@@ -470,7 +470,7 @@ int longestKDistinct(string s, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SUBARRAYS WITH EXACTLY K DISTINCT (LC-992)
 **SAWAAL**  `[1,2,1,2,3], k=2 -> 7`. Kitne lagaatar subarray hain jinme theek k alag number hon.
@@ -579,7 +579,7 @@ int subarraysWithKDistinct(vector<int> &nums, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ EQUAL SUBSTRING WITHIN BUDGET (LC-1208)
 **SAWAAL**  `s="abcd", t="bcdf", maxCost=3 -> 3`. s ke char ko t me badalne ki cost `|s[i]-t[i]|`. Kul cost budget ke andar, sabse lambi window.
@@ -645,7 +645,7 @@ int equalSubstring(string s, string t, int maxCost) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MIN SUBARRAY LEN (>=TARGET) (LC-209)
 **SAWAAL**  `target=7, [2,3,1,2,4,3] -> 2` ([4,3]). Positive numbers, sum >= target wala sabse chhota subarray.
@@ -725,7 +725,7 @@ int minSubArrayLen(int target, vector<int> &nums) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MAX SUM OF K (FIXED)
 **SAWAAL**  `[2,1,5,1,3,2], k=3 -> 9`. Har size-k window ka sum, sabse bada.
@@ -789,7 +789,7 @@ int maxSumK(vector<int> &nums, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MAX POINTS FROM CARDS (LC-1423)
 **SAWAAL**  `[1,2,3,4,5,6,1], k=3 -> 12` (peeche se 5+6+1). Dono kinaron se kul k card lo, sum sabse bada.
@@ -921,7 +921,7 @@ int maxScore(vector<int> &nums, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ CONTAINS DUPLICATE II (LC-219)
 **SAWAAL**  `[1,2,3,1], k=3 -> true`. Do barabar number jinka index ka farak <= k.
@@ -1007,7 +1007,7 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SUBARRAY PRODUCT < K (LC-713)
 **SAWAAL**  `[10,5,2,6], k=100 -> 8`. Positive numbers, kitne subarray jinka guna k se kam.
@@ -1097,7 +1097,7 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MIN WINDOW SUBSTRING (LC-76, Hard)
 **SAWAAL**  `s="ADOBECODEBANC", t="ABC" -> "BANC"`. s ki sabse chhoti window jisme t ke saare akshar utni hi baar hon jitni baar t me hain (count ke saath; t="AA" ho to do A chahiye). Na mile to "".
@@ -1178,7 +1178,7 @@ string minWindow(string s, string t) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SUBSTRINGS WITH ALL THREE (a, b, c) (LC-1358)
 **SAWAAL**  `"abcabc" -> 10`. Kitne substring jinme a, b, c teeno.
@@ -1281,7 +1281,7 @@ int numberOfSubstrings(string s) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ FIND ALL ANAGRAMS (LC-438)
 **SAWAAL**  `s="cbaebabacd", p="abc" -> [0,6]`. s me p ke saare anagram ki start index.
@@ -1373,7 +1373,7 @@ vector<int> findAnagrams(string s, string p) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ PERMUTATION IN STRING (LC-567)
 **SAWAAL**  `s1="ab", s2="eidbaooo" -> true`. Kya s2 me s1 ka koi anagram (permutation) lagaatar substring ban ke maujood hai? true ya false.
@@ -1452,7 +1452,7 @@ bool checkInclusion(string s1, string s2) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SLIDING WINDOW MAXIMUM (LC-239)
 **SAWAAL**  `[1,3,-1,-3,5,3,6,7], k=3 -> [3,3,5,5,6,7]`. Har k size ki window ka sabse bada number lautao.

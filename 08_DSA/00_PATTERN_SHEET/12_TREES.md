@@ -69,7 +69,7 @@
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ 3 DFS TRAVERSALS (LC-144 / 94 / 145)
 
@@ -138,7 +138,7 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: recurse + COMBINE (answer = return-value; jo combine karo wahi return) ──
 
@@ -194,7 +194,7 @@ int maxDepth(TreeNode *root) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ INVERT TREE (LC-226)
 
@@ -257,7 +257,7 @@ TreeNode *invertTree(TreeNode *root) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SAME TREE (LC-100)
 
@@ -323,7 +323,7 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SYMMETRIC TREE (LC-101)
 
@@ -397,7 +397,7 @@ bool isSymmetric(TreeNode *root) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: return-ONE + track-ANOTHER (parent ko HEIGHT return, asli ANSWER global / ref me; post-order) ──
 
@@ -483,7 +483,7 @@ int diameterOfBinaryTree(TreeNode *root) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MAX PATH SUM (LC-124, Hard)
 
@@ -592,7 +592,7 @@ int maxPathSum(TreeNode *root) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ BALANCED TREE (LC-110)
 
@@ -686,7 +686,7 @@ bool isBalanced(TreeNode *root) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ BUILD TREE from PREORDER + INORDER (LC-105)
 
@@ -794,7 +794,7 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: search + BUBBLE-UP (jise dhundh rahe wo mila -> UPAR return; DONO taraf se mila = answer) ──
 
@@ -876,7 +876,7 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: carry-value DOWN + root-to-LEAF (target ghatao, LEAF pe check, combine = OR) ──
 
@@ -943,7 +943,7 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: BFS / LEVEL-ORDER (QUEUE FIFO, recursion nahi; while ka ek chakkar = ek LEVEL) ──
 
@@ -1028,7 +1028,7 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ RIGHT SIDE VIEW (LC-199)
 
@@ -1116,7 +1116,7 @@ vector<int> rightSideView(TreeNode *root) { // daaye se har level ka SIRF right-
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ ZIGZAG LEVEL ORDER (LC-103)
 
@@ -1208,7 +1208,7 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MINIMUM DEPTH (LC-111)
 
@@ -1301,7 +1301,7 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: BST (left < node < right; INORDER = SORTED -> "sorted / kth chahiye? -> INORDER") ──
 
@@ -1376,7 +1376,7 @@ int kthSmallest(TreeNode *root, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ VALIDATE BST (LC-98)
 

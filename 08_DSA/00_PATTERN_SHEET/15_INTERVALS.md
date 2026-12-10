@@ -39,7 +39,7 @@
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MERGE INTERVALS (LC-56)
 
@@ -117,7 +117,7 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MEETING ROOMS (LC-252, Easy)
 
@@ -202,7 +202,7 @@ bool canAttendMeetings(vector<vector<int>> &intervals) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ INSERT INTERVAL (LC-57)
 
@@ -301,7 +301,7 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: SWEEP LINE (events + running count: kitna overlap, sirf "hai?" nahi) ──
 

@@ -24,7 +24,7 @@
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ PIVOT INDEX (LC-724)
 
@@ -76,7 +76,7 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ PRODUCT EXCEPT SELF (LC-238)
 
@@ -154,7 +154,7 @@ vector<int> productExceptSelf(vector<int> &nums) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ HIGHEST ALTITUDE (LC-1732)
 
@@ -200,7 +200,7 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)
 
@@ -267,7 +267,7 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ COUNT SUBARRAYS WITH XOR
 
@@ -324,7 +324,7 @@ int subarrayXorK(vector<int> &nums, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ COUNT SUBARRAYS WITH MAX == K
 
@@ -437,7 +437,7 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ CORPORATE FLIGHT BOOKINGS / RANGE UPDATE (LC-1109)
 

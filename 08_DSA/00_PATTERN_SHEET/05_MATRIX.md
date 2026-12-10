@@ -21,7 +21,7 @@
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SET MATRIX ZEROES (LC-73)
 
@@ -83,7 +83,7 @@ void setZeroes(vector<vector<int>> &matrix) {   // in-place, 2 marker array, O(m
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ COUNT SERVERS THAT COMMUNICATE (LC-1267, JP)
 
@@ -181,7 +181,7 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SPIRAL MATRIX (LC-54)
 
@@ -287,7 +287,7 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ TRANSPOSE MATRIX (LC-867)
 

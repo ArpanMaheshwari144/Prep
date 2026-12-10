@@ -38,7 +38,7 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: FAST/SLOW (slow 1 kadam, fast 2 kadam ya gap; middle / cycle / palindrome / nth-from-end) ──
 
@@ -96,7 +96,7 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ DETECT CYCLE (LC-141)
 
@@ -172,7 +172,7 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ LINKED LIST CYCLE II (LC-142)
 
@@ -261,7 +261,7 @@ ListNode *detectCycle(ListNode *head) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ FIND DUPLICATE NUMBER (LC-287)
 
@@ -343,7 +343,7 @@ int findDuplicate(vector<int> &nums) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ PALINDROME LL (LC-234)
 
@@ -419,7 +419,7 @@ bool isPalindrome(Node *head) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ REMOVE NTH FROM END (LC-19)
 
@@ -490,7 +490,7 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: DUMMY node (nakli head + tail; naye node jodte jao; ans = dummy->next; head ka case apne aap) ──
 
@@ -565,7 +565,7 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MERGE TWO SORTED (LC-21)
 
@@ -654,7 +654,7 @@ Node *mergeTwoLists(Node *a, Node *b) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ ADD TWO NUMBERS (LC-2)
 
@@ -743,7 +743,7 @@ Node *addTwoNumbers(Node *a, Node *b) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SWAP NODES IN PAIRS (LC-24)
 
@@ -821,7 +821,7 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: REVERSE (3-pointer: prev / curr / next se link ulta; reverse khud + palindrome ka 2nd half) ──
 
@@ -884,7 +884,7 @@ Node *reverseList(Node *head) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ REVERSE NODES IN K-GROUP (LC-25)
 
@@ -986,7 +986,7 @@ Node *reverseKGroup(Node *head, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: HASHMAP-AS-GLUE (map<old*, new*> = purane node ko naye se jodne wala gond; LRU me bhi) ──
 
@@ -1092,7 +1092,7 @@ Node *copyRandomList(Node *head) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ REORDER LIST (LC-143)
 

@@ -10,7 +10,7 @@
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: slow/fast OVERWRITE (fast scan, rakhne wala slow pe; teeno same skeleton) ──
 
@@ -65,7 +65,7 @@ void moveZeroes(vector<int> &nums) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ REMOVE DUP (SORTED) (LC-26)
 
@@ -129,7 +129,7 @@ int removeDuplicates(vector<int> &nums) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ REMOVE ELEMENT (LC-27)
 
@@ -192,7 +192,7 @@ int removeElement(vector<int> &nums, int val) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: left/right COMPARE-CONVERGE (dono chhor se andar, har step compare) ──
 
@@ -243,7 +243,7 @@ bool isPalindrome(string s) {               // sirf lowercase letters wala aasan
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ VALID PALINDROME (FULL, LC-125)
 
@@ -312,7 +312,7 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ VALID PALINDROME II (LC-680)
 
@@ -372,7 +372,7 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ REVERSE VOWELS (LC-345)
 
@@ -447,7 +447,7 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: left/right by-VALUE decision (sum / area ki value dekh ke kaunsa pointer chale) ──
 
@@ -530,7 +530,7 @@ int maxArea(vector<int> &height) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ TWO SUM II (SORTED) (LC-167)
 
@@ -597,7 +597,7 @@ vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hash
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SUM OF SQUARE NUMBERS (LC-633)
 
@@ -662,7 +662,7 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ 3SUM (LC-15)
 
@@ -768,7 +768,7 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: fill-from-END (result peeche se bharo, bada element end me) ──
 
@@ -827,7 +827,7 @@ vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MERGE SORTED ARRAY (LC-88)
 
@@ -926,7 +926,7 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: PARTITION / swap-in-place (category me baanto, galat jagah pe swap) ──
 
@@ -999,7 +999,7 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SORT ARRAY BY PARITY (LC-905)
 
@@ -1066,7 +1066,7 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ IS SUBSEQUENCE (LC-392)
 
@@ -1122,7 +1122,7 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ TRAPPING RAIN WATER (LC-42)
 
@@ -1259,7 +1259,7 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ PALINDROMIC SUBSTRINGS (LC-647)
 

@@ -23,7 +23,7 @@
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ ISOMORPHIC STRINGS (LC-205)
 
@@ -90,7 +90,7 @@ bool isIsomorphic(string s, string t) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ WORD PATTERN (LC-290)
 
@@ -171,7 +171,7 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ TWO SUM (LC-1)
 
@@ -219,7 +219,7 @@ vector<int> twoSum(vector<int> &nums, int target) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ COUNT DIVISIBLE PAIRS
 
@@ -318,7 +318,7 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ VALID ANAGRAM (LC-242)
 
@@ -370,7 +370,7 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ GROUP ANAGRAMS (LC-49)
 
@@ -437,7 +437,7 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SUBARRAY SUM = K (LC-560)
 
@@ -515,7 +515,7 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ LONGEST SUBARRAY SUM
 
@@ -614,7 +614,7 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ LONGEST CONSECUTIVE SEQ (LC-128)
 
@@ -691,7 +691,7 @@ int longestConsecutive(vector<int> &nums) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
 
@@ -748,7 +748,7 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ FIND DISAPPEARED NUMBERS (LC-448)
 
@@ -833,7 +833,7 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 
 
 
-████████████████
+████████████████████████████████
 
 #### ── FAMILY: PER-KEY STREAK (log line todo -> har KEY ki apni chalti ginti; Wise OA 27-Oct) ──
 
@@ -910,7 +910,7 @@ int countAlerts(vector<string> &logs) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ CSV MARKS TOTAL  (03/13)
 
@@ -971,7 +971,7 @@ map<string, int> totalMarks(vector<string> &lines) {
 
 
 
-████████████████
+████████████████████████████████
 
 ### ▸ SHIFT MINUTES  (03/14, HH:MM)
 
