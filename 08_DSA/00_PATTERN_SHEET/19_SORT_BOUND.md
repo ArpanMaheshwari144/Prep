@@ -5,9 +5,9 @@
 > Bound ki ungli table + "pehle khatam / baad shuru" = [03_TRICKS](00_SHURUAAT/03_TRICKS.md). Pehchaan ka tareeka = [02_BRUTE](00_SHURUAAT/02_BRUTE.md).
 > Pehla sawaal: MAXIMUM TEAM SIZE (Walmart OA). Aur aise sawaal aayein to yahin judenge.
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)  = EK BANDA brute (har bande ko X) + [TRICK 2](00_SHURUAAT/03_TRICKS.md) (bound, ulti list)
+### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)
 
 Code: [19_SORT_BOUND/01_maximum_team_size.cpp](../19_SORT_BOUND/01_maximum_team_size.cpp). Na intervals ka sawaal, na two pointer: har bande pe khade hoke ginti, ginti tez = sort + bound.
 
@@ -15,6 +15,7 @@ Code: [19_SORT_BOUND/01_maximum_team_size.cpp](../19_SORT_BOUND/01_maximum_team_
 
 - **e.g.** `start = [1,6,4,3,1], end = [2,7,5,8,2] -> 3`
 - **kyun:** banda [3,8] baaki [4,5] aur [6,7] se baat karta -> team {3,8}, {4,5}, {6,7} = 3
+- **aur e.g.** `start = [1,2], end = [3,4] -> 2` · `start = [1,5], end = [2,6] -> 1`
 
 ```
 time:  1  2  3  4  5  6  7  8
@@ -25,7 +26,9 @@ time:  1  2  3  4  5  6  7  8
 1                     [==]         6 -> 7
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana: upar wali time-line, har banda ek line.
 >

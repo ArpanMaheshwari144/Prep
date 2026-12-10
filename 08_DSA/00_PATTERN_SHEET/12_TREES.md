@@ -69,7 +69,7 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
 ### ▸ 3 DFS TRAVERSALS (LC-144 / 94 / 145)
 
@@ -77,6 +77,7 @@
 
 - **e.g.** `[1,2,3,4,5] -> pre 1 2 4 5 3 · in 4 2 5 1 3 · post 4 5 2 3 1`
 - **kyun:** pre = root pehle (1, phir 2 ka subtree 2 4 5, phir 3); in = left-root-right; post = root sabse baad
+- **aur e.g.** `[1,null,2,3] -> pre 1 2 3 · in 1 3 2 · post 3 2 1` · `[] -> teeno []`
 
 ```
       1
@@ -87,7 +88,9 @@
 sirf 1 (node) kab likha, wahi badalta: pehle (pre) · 2 ke subtree ke baad (in) · sabse aakhir (post)
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -131,18 +134,21 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 }                                           // ★ teeno SAME recursion, sirf VISIT ki JAGAH badalti
 ```
 
+**Milte-julte (mann ho to):** LC-589 N-ary Tree Preorder Traversal · LC-590 N-ary Tree Postorder Traversal
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: recurse + COMBINE (answer = return-value; jo combine karo wahi return) ──
 
-### ▸ MAX DEPTH (LC-104)  = recurse + COMBINE ka BASE (1 + max)
+### ▸ MAX DEPTH (LC-104)
 
 **SAWAAL** Binary tree ka root diya hai. Root se sabse door wale leaf tak raste me kitne node aate hain, wo lautao. Khaali tree pe 0.
 
 - **e.g.** `[3,9,20,null,null,15,7] -> 3`
 - **kyun:** sabse lamba rasta 3 -> 20 -> 15 (ya 7) = 3 node
+- **aur e.g.** `[1,null,2] -> 2` · `[] -> 0`
 
 ```
     3
@@ -153,7 +159,9 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 sabse lamba: 3 -> 20 -> 15 = 3 NODE (edge nahi gine)
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -182,16 +190,19 @@ int maxDepth(TreeNode *root) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-559 Maximum Depth of N-ary Tree
 
 
-████████████████████████████████████████████████
 
-### ▸ INVERT TREE (LC-226)  = recurse + swap(left, right)
+████████████████
+
+### ▸ INVERT TREE (LC-226)
 
 **SAWAAL** Binary tree ka root diya hai. Har node ke left aur right bachche aapas me badal do (tree ka aaina), aur root lautao.
 
 - **e.g.** `[4,2,7,1,3,6,9] -> [4,7,2,9,6,3,1]`
 - **kyun:** 4 ke bachche 2,7 -> 7,2; 2 ke 1,3 -> 3,1; 7 ke 6,9 -> 9,6
+- **aur e.g.** `[2,1,3] -> [2,3,1]` · `[] -> []`
 
 ```
      4                  4
@@ -201,7 +212,9 @@ int maxDepth(TreeNode *root) {
 1   3 6   9        9   6 3   1
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -240,16 +253,19 @@ TreeNode *invertTree(TreeNode *root) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-951 Flip Equivalent Binary Trees
 
 
-████████████████████████████████████████████████
 
-### ▸ SAME TREE (LC-100)  = dono tree saath recurse, COMBINE = &&
+████████████████
+
+### ▸ SAME TREE (LC-100)
 
 **SAWAAL** Do binary tree p aur q diye hain. Kya dono ka dhaancha aur har node ki value bilkul ek jaisi hai? true ya false lautao.
 
 - **e.g.** `p=[1,2], q=[1,null,2] -> false`
 - **kyun:** values same (1,2) par p me 2 LEFT child, q me RIGHT child; structure alag
+- **aur e.g.** `p=[1,2,3], q=[1,2,3] -> true` · `p=[1,2,1], q=[1,1,2] -> false`
 
 ```
 p:   1          q:   1
@@ -258,7 +274,9 @@ p:   1          q:   1
 values same, par 2 ek me LEFT, doosre me RIGHT -> false
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -301,16 +319,19 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-572 Subtree of Another Tree
 
 
-████████████████████████████████████████████████
 
-### ▸ SYMMETRIC TREE (LC-101)  = SAME-TREE + CROSS
+████████████████
+
+### ▸ SYMMETRIC TREE (LC-101)  = SAME TREE ka bhai
 
 **SAWAAL** Binary tree ka root diya hai. Kya tree beech se aaine jaisa hai, matlab left hissa right hisse ka ulta roop hai? true ya false lautao.
 
 - **e.g.** `[1,2,2,3,4,4,3] -> true`
 - **kyun:** left 2 ke bachche 3,4 aur right 2 ke 4,3; bahar-bahar 3=3, andar-andar 4=4
+- **aur e.g.** `[1,2,2,null,3,null,3] -> false` · `[1] -> true`
 
 ```
        1
@@ -321,7 +342,13 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 bahar-bahar 3 = 3, andar-andar 4 = 4 -> true
 ```
 
-> [!TIP]
+**JOD ↑** upar SAME TREE ka bhai.
+- Same Tree me do alag ped the aur left se left, right se right milaya. Yahan ped ek hi hai: milaan kin do hisson ka, aur kaunsa bachcha kisse milega?
+- copy pe [1,2,2,3,4,4,3] bana: left 2 ka left (3) right 2 ke kis bachche se milna chahiye taaki aaina bane?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -364,16 +391,17 @@ bool isSymmetric(TreeNode *root) {
 
 
 
-████████████████████████████████████████████████
+████████████████
 
 #### ── FAMILY: return-ONE + track-ANOTHER (parent ko HEIGHT return, asli ANSWER global / ref me; post-order) ──
 
-### ▸ DIAMETER (LC-543)  = MAX-DEPTH + 1 line
+### ▸ DIAMETER (LC-543)  = MAX DEPTH ka bhai
 
 **SAWAAL** Binary tree diya hai. Kinhi bhi do node ke beech sabse lamba rasta kitna hai, wo edges ki ginti me lautao. Rasta root se guzre, ye zaroori nahi.
 
 - **e.g.** `[1,2,3,4,5] -> 3`
 - **kyun:** path 4 -> 2 -> 1 -> 3 = 3 edge; isse lamba koi rasta nahi
+- **aur e.g.** `[1,2] -> 1` · `[1,2,null,3,4,5,null,null,6] -> 4` (rasta 5-3-2-4-6, root 1 se nahi guzarta)
 
 ```
       1
@@ -384,7 +412,9 @@ bool isSymmetric(TreeNode *root) {
 4 - 2 - 1 - 3 = 3 EDGE (node nahi gine)
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -435,16 +465,19 @@ int diameterOfBinaryTree(TreeNode *root) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-687 Longest Univalue Path
 
 
-████████████████████████████████████████████████
 
-### ▸ MAX PATH SUM (LC-124, Hard)  = DIAMETER ka SUM-version
+████████████████
+
+### ▸ MAX PATH SUM (LC-124, Hard)  = DIAMETER ka bhai
 
 **SAWAAL** Binary tree diya hai (values minus bhi). Koi bhi juda hua rasta chuno (kam se kam ek node, root se guzarna zaroori nahi). Raste ke nodes ka sabse bada jod lautao.
 
 - **e.g.** `[-10,9,20,null,null,15,7] -> 42`
 - **kyun:** 15 + 20 + 7 = 42; root -10 jodne se sum ghatta, isliye chhoda
+- **aur e.g.** `[1,2,3] -> 6` · `[-3] -> -3` · `[2,-1] -> 2`
 
 ### DIAMETER vs MAX PATH SUM (line-by-line)
 
@@ -480,7 +513,13 @@ return 1 + max(left,right)           return root->val + max(left,right)         
     @-10: maxSum = max(42, 9 + (-10) + 35) = 42 ;   return -10 + max(9,35) = 25
 ```
 
-> [!TIP]
+**JOD ↑** upar DIAMETER ka bhai.
+- Diameter me har node pe edge gine the aur upar height bheji thi. Yahan edge ki jagah kya jodna hai, aur upar kya bhejoge?
+- copy pe 2 ke neeche -5 wala chhota ped bana: diameter jaisa hi joda to -5 wali baah se jod badha ya ghata?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -529,119 +568,19 @@ int maxPathSum(TreeNode *root) {
 }
 ```
 
-
-
-████████████████████████████████████████████████
-
-### ▸ BUILD TREE from PREORDER + INORDER (LC-105)  = preorder se ROOT, inorder me todo (map), recurse
-
-**SAWAAL** Ek binary tree ka preorder aur inorder kram diya hai (saari values alag). Inse wapas wahi tree banao aur root lautao.
-
-- **e.g.** `pre=[3,9,20,15,7], in=[9,3,15,20,7] -> [3,9,20,null,null,15,7]`
-- **kyun:** pre[0]=3 root; inorder me 3 ke baaye [9] = left, daaye [15,20,7] = right; right ka root 20 (agla pre)
-
-**SAAR**
-```
-VISUAL:   preorder  [3] 9 20 15 7        inorder  9 | 3 | 15 20 7
-                   ^root                           L  root   R
-        -> tree:       3
-                      / \
-                     9   20
-                        /  \
-                      15    7
-```
-
-### DRY-RUN
-
-```
-DRY-RUN (rootIndex aage badhta, pivot = inorder me root):
-  solve(0,4): rootIndex=0 -> root=3,  pivot=1 | L=solve(0,0)   R=solve(2,4)
-    solve(0,0): rootIndex=1 -> root=9,  pivot=0 | NULL, NULL   (leaf 9)
-    solve(2,4): rootIndex=2 -> root=20, pivot=3 | L=solve(2,2)   R=solve(4,4)
-      solve(2,2): rootIndex=3 -> root=15, pivot=2 | leaf 15
-      solve(4,4): rootIndex=4 -> root=7,  pivot=4 | leaf 7
-```
-
-### BF (linear scan) vs OPTIMIZE (map)
-
-```
-BF (linear scan)  O(n^2)                    OPTIMIZE (map)  O(n) -- sirf jaha badla
------------------------------------------   -----------------------------------------
-solve(int& rootIndex, l, r):
-  int pivot = l;                            int pivot = mp[preorder[rootIndex]];
-  while (inorder[pivot]                       // while-scan HATA -> map O(1)
-        != preorder[rootIndex]) pivot++;
-buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek baar
-```
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> pehle copy pe ye bana:
->
-> ```
-> idx :  0   1   2   3   4
-> pre :  3   9  20  15   7
-> in  :  9   3  15  20   7
-> ```
->
-> 1. pre = [3,9,20,15,7], in = [9,3,15,20,7] ki line bana, index likh. inorder me root dhoondhne ke liye har baar poori line padhoge ya ek baar kuch bana loge? bana
-> 2. preorder pe ek ungli (rootIndex), shuru kahan? solve(0,4) ka box: ungli wala root kaun? inorder me pivot nikaal; ungli kab aage badhaoge? naya node bana
-> 3. left box ki range nikaal (l se kahan tak?) aur right box ki (kahan se r tak?); pivot khud kis taraf?
-> 4. pehle kaunsa box chalaoge, left ya right? preorder ka kram dekh ke chun. left box solve(0,0): is range me kitne value, node banna chahiye? range khaali kab maanoge, base ki shart khud likh
-> 5. doosra box chala: ungli (rootIndex) ab kahan hai, root kaun mila? ungli har box ki apni copy hoti to kya milta?
-> 6. saare box ke lautaye node jod ke ped bana; har box ka (rootIndex, root, pivot, range) sheet ke DRY-RUN se milao, dekh
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `int rootIndex` (value-pass)
->   **Copy pe:** rootIndex copy me jaata maan ke chalao: left call ne 9 liya, right call ko rootIndex kitna mila, preorder me wahan kaun? right ka root 20 aaya? dekh
-> - Pehle likha tha: base `l >= r`
->   **Copy pe:** leaf 9 ki call solve(0,0) pe base `l >= r` lagao: 9 bana? ped me 9 dikha, dekh
-> - Pehle likha tha: `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya
->   **Copy pe:** pre = [3,9,20], in = [9,3,20] pe pivot = 1: left 0 .. pivot aur right pivot .. 2 likh ke dekho kaunsa index dono me aaya, aur wo kaun hai? wo pehle hi ban chuka tha kya, dekh
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `int rootIndex` (value-pass)  ->  **Sahi:** `int &rootIndex` (by-reference)  **Kyun:** copy jaati, LEFT ka `rootIndex++` RIGHT tak nahi pahunchta, RIGHT ko galat root milta.
-> - base `l >= r`  ->  **Sahi:** base `l > r`  **Kyun:** `l == r` pe ek node banana hai.
-> - `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya  ->  **Sahi:** LEFT = `l .. pivot-1`, RIGHT = `pivot+1 .. r`  **Kyun:** `pivot` = root khud hai, wo `newNode` ban chuka. Isliye dono taraf se use chhod do: left uske pehle tak, right uske baad se.
->
-> </details>
-
-**CODE**
-```cpp
-TreeNode *solve(int &rootIndex, vector<int> &preorder, vector<int> &inorder, int l, int r,
-                unordered_map<int, int> &mp) {   // &rootIndex: ek pointer SAB calls me shared (neeche)
-    if (l > r)
-        return NULL;                        // > (>= nahi): l==r pe ek node bacha, wo banana hai
-    int pivot = mp[preorder[rootIndex]];    // inorder me root kahan (map = O(1))
-    rootIndex++;                            // ★ ++ turant: agla preorder element = agla root
-    TreeNode *newNode = new TreeNode(inorder[pivot]);
-    newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);    // ★ LEFT pehle: preorder
-    newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);   //   = Root, Left, Right
-    return newNode;
-}
-
-TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
-    int rootIndex = 0;                      // 0: preorder ka pehla = root
-    unordered_map<int, int> mp;
-    for (int i = 0; i < inorder.size(); i++)
-        mp[inorder[i]] = i;                 // value -> inorder index (ek baar)
-    return solve(rootIndex, preorder, inorder, 0, inorder.size() - 1, mp);   // 0..n-1 = poora inorder
-}
-// rootIndex by-REFERENCE (&): LEFT poora consume hone ke BAAD hi RIGHT ko sahi agla root milta.
-//   value-pass -> copy -> galat tree. pre [3,9,20,15,7] in [9,3,15,20,7] -> 3 (9) (20 (15) (7))
-```
+**Milte-julte (mann ho to):** LC-2246 Longest Path With Different Adjacent Characters
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ BALANCED TREE (LC-110)  = MAX-DEPTH + (-1 SENTINEL)
+### ▸ BALANCED TREE (LC-110)  = MAX DEPTH ka bhai
 
 **SAWAAL** Binary tree diya hai. Kya har node pe uske left aur right subtree ki unchai ka farak 1 ya usse kam hai? true ya false lautao.
 
 - **e.g.** `[1,2,2,3,3,null,null,4,4] -> false`
 - **kyun:** root pe left height 3 (2 -> 3 -> 4), right height 1; farak 2 > 1
+- **aur e.g.** `[3,9,20,null,null,15,7] -> true` · `[] -> true` · `[1,null,2,null,3] -> false`
 
 ```
         1
@@ -654,7 +593,13 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 root pe: left height 3, right height 1 -> farak 2 > 1 -> false
 ```
 
-> [!TIP]
+**JOD ↑** upar MAX DEPTH ka bhai.
+- Max Depth me har node apni height upar bhejta tha. Yahan "ped toota" ki khabar bhi upar jaani hai: ek hi lautaye number me dono kaise jaayenge?
+- copy pe [1,null,2,null,3] bana: har node pe left aur right height likh, kis node pe farak 1 se zyada hua?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -715,16 +660,125 @@ bool isBalanced(TreeNode *root) {
 
 
 
-████████████████████████████████████████████████
+████████████████
+
+### ▸ BUILD TREE from PREORDER + INORDER (LC-105)
+
+**SAWAAL** Ek binary tree ka preorder aur inorder kram diya hai (saari values alag). Inse wapas wahi tree banao aur root lautao.
+
+- **e.g.** `pre=[3,9,20,15,7], in=[9,3,15,20,7] -> [3,9,20,null,null,15,7]`
+- **kyun:** pre[0]=3 root; inorder me 3 ke baaye [9] = left, daaye [15,20,7] = right; right ka root 20 (agla pre)
+- **aur e.g.** `pre=[-1], in=[-1] -> [-1]` · `pre=[1,2], in=[2,1] -> [1,2]`
+
+**SAAR**
+```
+VISUAL:   preorder  [3] 9 20 15 7        inorder  9 | 3 | 15 20 7
+                   ^root                           L  root   R
+        -> tree:       3
+                      / \
+                     9   20
+                        /  \
+                      15    7
+```
+
+### DRY-RUN
+
+```
+DRY-RUN (rootIndex aage badhta, pivot = inorder me root):
+  solve(0,4): rootIndex=0 -> root=3,  pivot=1 | L=solve(0,0)   R=solve(2,4)
+    solve(0,0): rootIndex=1 -> root=9,  pivot=0 | NULL, NULL   (leaf 9)
+    solve(2,4): rootIndex=2 -> root=20, pivot=3 | L=solve(2,2)   R=solve(4,4)
+      solve(2,2): rootIndex=3 -> root=15, pivot=2 | leaf 15
+      solve(4,4): rootIndex=4 -> root=7,  pivot=4 | leaf 7
+```
+
+### BF (linear scan) vs OPTIMIZE (map)
+
+```
+BF (linear scan)  O(n^2)                    OPTIMIZE (map)  O(n) -- sirf jaha badla
+-----------------------------------------   -----------------------------------------
+solve(int& rootIndex, l, r):
+  int pivot = l;                            int pivot = mp[preorder[rootIndex]];
+  while (inorder[pivot]                       // while-scan HATA -> map O(1)
+        != preorder[rootIndex]) pivot++;
+buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek baar
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> idx :  0   1   2   3   4
+> pre :  3   9  20  15   7
+> in  :  9   3  15  20   7
+> ```
+>
+> 1. pre = [3,9,20,15,7], in = [9,3,15,20,7] ki line bana, index likh. inorder me root dhoondhne ke liye har baar poori line padhoge ya ek baar kuch bana loge? bana
+> 2. preorder pe ek ungli (rootIndex), shuru kahan? solve(0,4) ka box: ungli wala root kaun? inorder me pivot nikaal; ungli kab aage badhaoge? naya node bana
+> 3. left box ki range nikaal (l se kahan tak?) aur right box ki (kahan se r tak?); pivot khud kis taraf?
+> 4. pehle kaunsa box chalaoge, left ya right? preorder ka kram dekh ke chun. left box solve(0,0): is range me kitne value, node banna chahiye? range khaali kab maanoge, base ki shart khud likh
+> 5. doosra box chala: ungli (rootIndex) ab kahan hai, root kaun mila? ungli har box ki apni copy hoti to kya milta?
+> 6. saare box ke lautaye node jod ke ped bana; har box ka (rootIndex, root, pivot, range) sheet ke DRY-RUN se milao, dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `int rootIndex` (value-pass)
+>   **Copy pe:** rootIndex copy me jaata maan ke chalao: left call ne 9 liya, right call ko rootIndex kitna mila, preorder me wahan kaun? right ka root 20 aaya? dekh
+> - Pehle likha tha: base `l >= r`
+>   **Copy pe:** leaf 9 ki call solve(0,0) pe base `l >= r` lagao: 9 bana? ped me 9 dikha, dekh
+> - Pehle likha tha: `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya
+>   **Copy pe:** pre = [3,9,20], in = [9,3,20] pe pivot = 1: left 0 .. pivot aur right pivot .. 2 likh ke dekho kaunsa index dono me aaya, aur wo kaun hai? wo pehle hi ban chuka tha kya, dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `int rootIndex` (value-pass)  ->  **Sahi:** `int &rootIndex` (by-reference)  **Kyun:** copy jaati, LEFT ka `rootIndex++` RIGHT tak nahi pahunchta, RIGHT ko galat root milta.
+> - base `l >= r`  ->  **Sahi:** base `l > r`  **Kyun:** `l == r` pe ek node banana hai.
+> - `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya  ->  **Sahi:** LEFT = `l .. pivot-1`, RIGHT = `pivot+1 .. r`  **Kyun:** `pivot` = root khud hai, wo `newNode` ban chuka. Isliye dono taraf se use chhod do: left uske pehle tak, right uske baad se.
+>
+> </details>
+
+**CODE**
+```cpp
+TreeNode *solve(int &rootIndex, vector<int> &preorder, vector<int> &inorder, int l, int r,
+                unordered_map<int, int> &mp) {   // &rootIndex: ek pointer SAB calls me shared (neeche)
+    if (l > r)
+        return NULL;                        // > (>= nahi): l==r pe ek node bacha, wo banana hai
+    int pivot = mp[preorder[rootIndex]];    // inorder me root kahan (map = O(1))
+    rootIndex++;                            // ★ ++ turant: agla preorder element = agla root
+    TreeNode *newNode = new TreeNode(inorder[pivot]);
+    newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);    // ★ LEFT pehle: preorder
+    newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);   //   = Root, Left, Right
+    return newNode;
+}
+
+TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
+    int rootIndex = 0;                      // 0: preorder ka pehla = root
+    unordered_map<int, int> mp;
+    for (int i = 0; i < inorder.size(); i++)
+        mp[inorder[i]] = i;                 // value -> inorder index (ek baar)
+    return solve(rootIndex, preorder, inorder, 0, inorder.size() - 1, mp);   // 0..n-1 = poora inorder
+}
+// rootIndex by-REFERENCE (&): LEFT poora consume hone ke BAAD hi RIGHT ko sahi agla root milta.
+//   value-pass -> copy -> galat tree. pre [3,9,20,15,7] in [9,3,15,20,7] -> 3 (9) (20 (15) (7))
+```
+
+**Milte-julte (mann ho to):** LC-106 Construct Binary Tree from Inorder and Postorder Traversal · LC-889 Construct Binary Tree from Preorder and Postorder Traversal
+
+
+
+████████████████
 
 #### ── FAMILY: search + BUBBLE-UP (jise dhundh rahe wo mila -> UPAR return; DONO taraf se mila = answer) ──
 
-### ▸ LCA -- Lowest Common Ancestor (LC-236)  = search + BUBBLE-UP (dono taraf mila = answer)
+### ▸ LCA -- Lowest Common Ancestor (LC-236)
 
 **SAWAAL** Binary tree ka root aur do node p, q diye hain. Wo sabse neeche wala node lautao jiske neeche p aur q dono aate hain. Node khud bhi p ya q ho sakta hai.
 
 - **e.g.** `[3,5,1,6,2,0,8,null,null,7,4], p=5, q=4 -> 5`
 - **kyun:** 4 to 5 ke subtree me hai (5 -> 2 -> 4); 5 khud p hai, to 5 hi sabse gehra common
+- **aur e.g.** `same tree, p=5, q=1 -> 3` · `[1,2], p=1, q=2 -> 1`
 
 ```
         3
@@ -737,7 +791,9 @@ bool isBalanced(TreeNode *root) {
 p=5, q=4: 4 to 5 ke neeche hi hai -> sabse neeche wala common = 5 khud
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -790,18 +846,21 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 }
 ```
 
+**Milte-julte (mann ho to):** LC-235 Lowest Common Ancestor of a Binary Search Tree · LC-865 Smallest Subtree with all the Deepest Nodes
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: carry-value DOWN + root-to-LEAF (target ghatao, LEAF pe check, combine = OR) ──
 
-### ▸ PATH SUM (LC-112)  = target NEECHE carry, LEAF pe check, COMBINE = ||
+### ▸ PATH SUM (LC-112)
 
 **SAWAAL** Binary tree ka root aur ek targetSum diya hai. Kya root se kisi leaf tak aisa rasta hai jiske nodes ka jod targetSum ke barabar ho? true ya false lautao.
 
 - **e.g.** `[5,4,8,11,null,13,4], target=20 -> true`
 - **kyun:** 5 + 4 + 11 = 20 aur 11 leaf hai; baaki paths 26 (5,8,13) aur 17 (5,8,4)
+- **aur e.g.** `[1,2,3], target=5 -> false` · `[1,2,3], target=4 -> true` · `[], target=0 -> false`
 
 ```
       5
@@ -812,7 +871,9 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 root se LEAF tak poora rasta: 5+4+11 = 20 -> true
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -852,18 +913,21 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 }
 ```
 
+**Milte-julte (mann ho to):** LC-113 Path Sum II · LC-129 Sum Root to Leaf Numbers
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: BFS / LEVEL-ORDER (QUEUE FIFO, recursion nahi; while ka ek chakkar = ek LEVEL) ──
 
-### ▸ LEVEL ORDER (LC-102)  = BFS ka BASE (queue, ek chakkar = ek level)
+### ▸ LEVEL ORDER (LC-102)
 
 **SAWAAL** Binary tree ka root diya hai. Har level ke nodes ko left se right, alag-alag list me lautao (list of lists).
 
 - **e.g.** `[3,9,20,null,null,15,7] -> [[3],[9,20],[15,7]]`
 - **kyun:** level 0 = 3, level 1 = 9,20, level 2 = 15,7
+- **aur e.g.** `[1] -> [[1]]` · `[] -> []` · `[1,2,3,4,null,null,5] -> [[1],[2,3],[4,5]]`
 
 ```
   3          level 0: [3]
@@ -873,7 +937,9 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
  15    7     level 2: [15,7]
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -932,16 +998,19 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 // TEMPLATE: right view · level average · zigzag · min depth -> isi skeleton pe, bas "level me kya"
 ```
 
+**Milte-julte (mann ho to):** LC-107 Binary Tree Level Order Traversal II · LC-637 Average of Levels in Binary Tree
 
 
-████████████████████████████████████████████████
 
-### ▸ RIGHT SIDE VIEW (LC-199)  = LEVEL-ORDER + 1 line
+████████████████
+
+### ▸ RIGHT SIDE VIEW (LC-199)  = LEVEL ORDER ka bhai
 
 **SAWAAL** Binary tree ke daayi taraf khade ho ke upar se neeche dekho. Jo nodes dikhte hain wo lautao, matlab har level ka sabse daayi wala node.
 
 - **e.g.** `[1,2,3,null,5,null,4] -> [1,3,4]`
 - **kyun:** level 0 = 1; level 1 = 2,3 me right 3; level 2 = 5,4 me right 4
+- **aur e.g.** `[1,null,3] -> [1,3]` · `[] -> []` · `[1,2,3,4] -> [1,3,4]`
 
 ```
   1       <- dikhta 1
@@ -951,7 +1020,13 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
   5   4   <- dikhta 4 (5 uske peeche chhup gaya)
 ```
 
-> [!TIP]
+**JOD ↑** upar LEVEL ORDER ka bhai.
+- Level Order me har level ke saare node list me daale the. Yahan har level se kitne node chahiye, aur kaunsa?
+- copy pe [1,2,3,4] bana: har level ki list likh, phir daayein khade hoke dekh, har list se kaun dikha?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -1005,16 +1080,19 @@ vector<int> rightSideView(TreeNode *root) { // daaye se har level ka SIRF right-
 }
 ```
 
+**Milte-julte (mann ho to):** LC-515 Find Largest Value in Each Tree Row · LC-513 Find Bottom Left Tree Value
 
 
-████████████████████████████████████████████████
 
-### ▸ ZIGZAG LEVEL ORDER (LC-103)  = LEVEL-ORDER + reverse
+████████████████
+
+### ▸ ZIGZAG LEVEL ORDER (LC-103)  = LEVEL ORDER ka bhai
 
 **SAWAAL** Level order jaisa hi, par disha har level pe badalti hai: level 0 left se right, level 1 right se left, level 2 phir left se right, aise hi.
 
 - **e.g.** `[3,9,20,null,null,15,7] -> [[3],[20,9],[15,7]]`
 - **kyun:** level 1 ka [9,20] ulta = [20,9]; level 2 seedha [15,7]
+- **aur e.g.** `[1] -> [[1]]` · `[] -> []` · `[1,2,3,4,5,6,7] -> [[1],[3,2],[4,5,6,7]]`
 
 ```
   3          level 0: 3            -> [3]
@@ -1024,7 +1102,13 @@ vector<int> rightSideView(TreeNode *root) { // daaye se har level ka SIRF right-
  15    7     level 2: 15 7 seedha  -> [15,7]
 ```
 
-> [!TIP]
+**JOD ↑** upar LEVEL ORDER ka bhai.
+- Level Order me har level left se right likha tha. Yahan kaunse level pe kram badalna hai?
+- copy pe [1,2,3,4,5,6,7] bana: har level ki list likh, kaunsi list ulti karni padi?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -1082,16 +1166,19 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
 }
 ```
 
+**Milte-julte (mann ho to):** LC-2415 Reverse Odd Levels of Binary Tree
 
 
-████████████████████████████████████████████████
 
-### ▸ MINIMUM DEPTH (LC-111)   = LEVEL-ORDER + EARLY-STOP
+████████████████
+
+### ▸ MINIMUM DEPTH (LC-111)  = LEVEL ORDER ka bhai
 
 **SAWAAL** Binary tree ka root diya hai. Root se sabse paas wale leaf tak raste me kitne node hain, wo lautao. Leaf = jiske dono bachche null. Khaali tree pe 0.
 
 - **e.g.** `[3,9,20,null,null,15,7] -> 2`
 - **kyun:** 3 -> 9, aur 9 leaf hai = 2 node; 20 wali taraf 3 node lagte
+- **aur e.g.** `[2,null,3,null,4,null,5,null,6] -> 5` · `[1,2] -> 2`
 
 ```
     3
@@ -1102,7 +1189,13 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
 sabse PAAS wala leaf maanga: 3 -> 9 = 2 node
 ```
 
-> [!TIP]
+**JOD ↑** upar LEVEL ORDER ka bhai.
+- Level Order me saare level poore ghoome the. Yahan sabse paas wala leaf chahiye: poora ped ghoomna zaroori, ya kahin pehle ruk sakte?
+- copy pe [1,2,3,4] bana: level-level chal, pehla leaf kis level pe mila?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -1164,16 +1257,17 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 
 
 
-████████████████████████████████████████████████
+████████████████
 
 #### ── FAMILY: BST (left < node < right; INORDER = SORTED -> "sorted / kth chahiye? -> INORDER") ──
 
-### ▸ KTH SMALLEST IN BST (LC-230)  = BST ka INORDER = sorted list, uska k-1 index
+### ▸ KTH SMALLEST IN BST (LC-230)
 
 **SAWAAL** Ek BST aur ek number k diya hai. Tree ki values me k-va sabse chhota number lautao (k 1 se gina jaata hai).
 
 - **e.g.** `[5,3,6,2,4,null,null,1], k=3 -> 3`
 - **kyun:** inorder (sorted) = 1,2,3,4,5,6; teesra = 3
+- **aur e.g.** `[3,1,4,null,2], k=1 -> 1` · `[5,3,6,2,4,null,null,1], k=6 -> 6`
 
 ```
         5
@@ -1186,7 +1280,9 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 chhote se bade: 1 2 3 4 5 6 -> teesra = 3
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -1232,16 +1328,19 @@ int kthSmallest(TreeNode *root, int k) {
 }                                           // optimize: counter, k-va node pe EARLY-STOP
 ```
 
+**Milte-julte (mann ho to):** LC-530 Minimum Absolute Difference in BST · LC-783 Minimum Distance Between BST Nodes
 
 
-████████████████████████████████████████████████
 
-### ▸ VALIDATE BST (LC-98)  = RANGE carry-DOWN
+████████████████
+
+### ▸ VALIDATE BST (LC-98)  = KTH SMALLEST ka bhai
 
 **SAWAAL** Binary tree diya hai. Kya ye sahi BST hai? Har node pe uske poore left subtree ki saari values usse chhoti aur poore right subtree ki saari values usse badi honi chahiye (barabar nahi chalega).
 
 - **e.g.** `[5,4,6,null,null,3,7] -> false`
 - **kyun:** 3 node 6 ke left me (3 \< 6 theek), par 6 to 5 ke right me, to 3 > 5 hona chahiye tha
+- **aur e.g.** `[2,1,3] -> true` · `[5,1,4,null,null,3,6] -> false` · `[2,2,2] -> false`
 
 ```
      5
@@ -1252,7 +1351,13 @@ int kthSmallest(TreeNode *root, int k) {
 3 < 6 theek, par 3 bhi 5 ke RIGHT hisse me hai -> 5 se bada chahiye tha -> false
 ```
 
-> [!TIP]
+**JOD ↑** upar KTH SMALLEST ka bhai.
+- Kth Smallest me BST ka inorder sorted mila tha. Yahan ped BST hai ya nahi, ye kaise pakka karoge, sirf parent-bachche dekh ke kaafi?
+- copy pe [5,4,6,null,null,3,7] bana: inorder line likh, kya wo sorted hai? 3 kis node ke hisaab se galat baitha?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -1303,5 +1408,7 @@ bool isValidBST(TreeNode *root) {
 }                                           //   khud INT_MAX ho ([2147483647]) -> strict = galat false
 // alt: inorder strictly increasing? -> BST (kth smallest ka near-transfer)
 ```
+
+**Milte-julte (mann ho to):** LC-99 Recover Binary Search Tree
 
 

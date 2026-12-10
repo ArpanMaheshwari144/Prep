@@ -24,7 +24,7 @@
                           (index == n -> loop chalta hi nahi -> khud ruk jaata)
 ```
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - Beech me return: n = 2 jodi bracket. ye do line copy pe likho aur "" se ped chalao:
 > ```
@@ -48,7 +48,7 @@
 >
 > </details>
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - else if: n = 2 jodi bracket, "(" pe khade ho (open 1, close 0). ye code chalao:
 > ```
@@ -75,7 +75,7 @@
 > [!IMPORTANT]
 > **KAB:** "SAARE" subsets / permutations / combinations · grid me word dhoondo · N-queens
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - Grid me wapas aate cell ka kya: board ek row B A A, word "AAB" likho, neeche vis F F F. beech wale A se chalo, cell pe pahunchte hi vis T, aage dekho. raasta fail hua, wapas aaye par vis T hi chhoda. ab aakhri A se chalo: beech wale A pe ja sakte? AAB mila? wapas aate kya karna tha? dekh.
 >
@@ -87,16 +87,19 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ SUBSETS (LC-78)  = har element pe 2 choice (INCLUDE / EXCLUDE)
+### ▸ SUBSETS (LC-78)
 
 **SAWAAL** Ek array diya hai (sab number alag). Iske saare subsets (khaali bhi) lautao, kram kuch bhi chalega.
 
 - **e.g.** `[1,2] -> [], [1], [2], [1,2]`
 - **kyun:** har element lo ya chhodo -> 2 x 2 = 4 subset
+- **aur e.g.** `[0] -> [], [0]` · `[1,2,3] -> [], [1], [2], [3], [1,2], [1,3], [2,3], [1,2,3]`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -187,87 +190,19 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
 //   pe branch
 ```
 
-
-
-████████████████████████████████████████████████
-
-### ▸ PERMUTATIONS (LC-46)  = used[] + FULL-LENGTH base (har position pe koi bhi bacha)
-
-**SAWAAL** Ek array diya hai (sab number alag). In numbers ko jitne alag-alag kram me laga sakte ho, wo saare kram (permutations) lautao.
-
-- **e.g.** `[1,2,3] -> [1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]`
-- **kyun:** pehli jagah 3 choice, doosri 2, teesri 1 -> 3x2x1 = 6
-
-```
-jagah1    jagah2    jagah3
-  1   ->    2   ->    3       [1,2,3]
-      ->    3   ->    2       [1,3,2]
-  2   ->    1   ->    3       [2,1,3]
-      ->    3   ->    1       [2,3,1]
-  3   ->    1   ->    2       [3,1,2]
-      ->    2   ->    1       [3,2,1]
-Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Kram badla = naya jawab.
-```
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> pehle copy pe ye bana:
->
-> ```
-> nums = [1,2,3]        used = [F, F, F]
-> jagah1    jagah2    jagah3
->  [ ]       [ ]       [ ]
-> ```
->
-> 1. sheet wala input: nums = [1,2,3]. temp = [], used = [F,F,F] likho.
-> 2. pehla khaana: loop kahan se? jo used F hai use daalo, used T karo, neeche.
-> 3. neeche ka loop kahan se shuru? used T wale ka kya?
-> 4. temp kitna lamba ho to record?
-> 5. wapas aate kya-kya undo karna, sirf pop kaafi? used kataar dekho.
-> 6. sab raaste chalao, sheet ki jagah1-jagah2-jagah3 kataar se milao. dekh.
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: un-choose me sirf `temp.pop_back()`
->   **Copy pe:** nums = [1,2]: [1,2] bana, wapas aaye, sirf pop kiye. used = [T,T] hi raha. ab pehle khaane me 2 rakha, doosre me 1 aa sakta? [2,1] bana?
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - un-choose me sirf `temp.pop_back()`  ->  **Sahi:** `temp.pop_back()` + `used[i] = false` dono  **Kyun:** `used` true hi reh gaya to aage ke arrangements me wo element band.
->
-> </details>
-
-**CODE**
-```cpp
-void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vector<int>> &ans) {
-    if (temp.size() == nums.size()) {       // base = full length (poora arrangement)
-        ans.push_back(temp);
-        return;
-    }
-    for (int i = 0; i < nums.size(); i++) {  // ★ 0 se, start NAHI: order matter, peeche wala bhi kisi
-                                            //   position pe
-        if (used[i])
-            continue;                       // already liya -> skip
-        temp.push_back(nums[i]);            // CHOOSE
-        used[i] = true;
-        solve(nums, temp, used, ans);       // EXPLORE (i+1 nahi -> phir 0 se, used skip karta)
-        temp.pop_back();                    // UN-CHOOSE: DONO undo
-        used[i] = false;                    // ★   used false bhi: warna aage ke arrangements me ye band
-    }
-}
-// caller: temp + used(n, false) BAHAR bana ke by-ref -> solve(nums, temp, used, ans). n! permutations.
-// SUBSETS = 'start' (sirf AAGE, [1,2]==[2,1] repeat nahi) · PERMUTATION = used[] + loop 0 se, start NAHI
-```
+**Milte-julte (mann ho to):** LC-1863 Sum of All Subset XOR Totals · LC-2044 Count Number of Maximum Bitwise-OR Subsets
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ COMBINATIONS (LC-77)  = SUBSETS ka start-loop, bas base size==k
+### ▸ COMBINATIONS (LC-77)  = SUBSETS ka bhai
 
 **SAWAAL** Do number n aur k diye hain. 1 se n tak ke numbers me se k number chunne ke saare tareeke lautao. Kram matter nahi karta, [1,2] aur [2,1] ek hi hain.
 
 - **e.g.** `n=4, k=2 -> [1,2],[1,3],[1,4],[2,3],[2,4],[3,4]`
 - **kyun:** [2,1] = [1,2] same -> sirf aage wale chuno -> C(4,2) = 6
+- **aur e.g.** `n=1, k=1 -> [1]` · `n=3, k=2 -> [1,2],[1,3],[2,3]` · `n=3, k=3 -> [1,2,3]`
 
 ```
 1 -> 2, 3, 4      [1,2] [1,3] [1,4]
@@ -277,7 +212,13 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 Sirf aage wala chuna, isliye [2,1] kabhi nahi banta -> 3 + 2 + 1 = 6
 ```
 
-> [!TIP]
+**JOD ↑** upar SUBSETS ka bhai.
+- Subsets me har node pe record kiya tha. Yahan har node record karoge, ya kisi khaas node pe?
+- copy pe n = 3, k = 2 chala: subsets wala ped banao (numbers 1, 2, 3). kaun se node jawab hain, kaun se nahi?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -325,16 +266,19 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 // SUBSETS = start-aage, har node · COMBINATIONS = start-aage, size==k · PERM = used[] + loop 0, size==n
 ```
 
+**Milte-julte (mann ho to):** LC-216 Combination Sum III
 
 
-████████████████████████████████████████████████
 
-### ▸ COMBINATION SUM (LC-39)  = REUSE allowed + TARGET-base
+████████████████
+
+### ▸ COMBINATION SUM (LC-39)  = COMBINATIONS ka bhai
 
 **SAWAAL** candidates[] (sab alag, sab positive) aur ek target diya hai. Wo saare alag combination lautao jinka jod target ke barabar ho. Ek number kitni bhi baar le sakte ho.
 
 - **e.g.** `[2,3,6,7], target=7 -> [[2,2,3],[7]]`
 - **kyun:** 2+2+3 = 7 (2 dobara liya) · 7 akela = 7
+- **aur e.g.** `[2,3,5], target=8 -> [2,2,2,2],[2,3,3],[3,5]` · `[2], target=1 -> []`
 
 ```
 7 = 2 + 2 + 3        lo
@@ -344,7 +288,13 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 [2,3,2], [3,2,2] = wahi [2,2,3] -> ek hi baar. Jawab = 2 combination.
 ```
 
-> [!TIP]
+**JOD ↑** upar COMBINATIONS ka bhai.
+- Combinations me har number ek hi baar, aur size k pe ruke. Yahan number dobara le sakte: rukna kab, aur agli call kahan se?
+- copy pe [2,3], target = 4 chala: combinations jaisa i + 1 bheja to [2,2] bana?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -440,18 +390,27 @@ baaki do side bhi bilkul aise hi (upar wali call ka i 0 -> 1 -> 2):
 ans = [2,2,2], [2,4], [3,3]
 ```
 
+**Milte-julte (mann ho to):** LC-377 Combination Sum IV · LC-518 Coin Change II (ginti, DP me)
 
 
-████████████████████████████████████████████████
 
-### ▸ COMBINATION SUM II (LC-40)  = COMBINATION SUM ka bhai, bas har number EK baar + DUPE skip
+████████████████
+
+### ▸ COMBINATION SUM II (LC-40)  = COMBINATION SUM ka bhai
 
 **SAWAAL** candidates[] (dohraaye number ho sakte hain) aur ek target diya hai. Saare ALAG combination lautao jinka jod target ho. Har index ek combination me zyada se zyada EK baar.
 
 - **e.g.** `[10,1,2,7,6,1,5], target=8 -> [1,1,6], [1,2,5], [1,7], [2,6]`
 - **kyun:** dono 1 alag index hain, isliye `[1,1,6]` chalega. Par `[1,7]` sirf EK baar (pehle 1 se ho ya doosre 1 se, combination wahi).
+- **aur e.g.** `[2,5,2,1,2], target=5 -> [1,2,2], [5]` · `[1,1], target=2 -> [1,1]`
 
-> [!TIP]
+**JOD ↑** upar COMBINATION SUM ka bhai.
+- Combination Sum me number kitni bhi baar le sakte the, aur sab number alag the. Yahan dono baatein badli: kya-kya badlega?
+- copy pe [1,1,2], target = 3 chala: combination sum wala code lagao, [1,2] kitni baar bana? dohra kaise rokoge?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -532,18 +491,27 @@ i=2 ↓+2 ↑pop2 i=3 ↓+5 ↑pop5 i=4 ↓+6 ↑pop6     i=3 ↓+5 ↑pop5
 ans = [1,1,6], [1,2,5], [1,7], [2,6]
 ```
 
+**Milte-julte (mann ho to):** LC-47 Permutations II (wahi dohra skip)
 
 
-████████████████████████████████████████████████
 
-### ▸ SUBSETS II (LC-90)  = SUBSETS ka for-loop form + COMBINATION SUM II wala DUPE skip
+████████████████
+
+### ▸ SUBSETS II (LC-90)  = SUBSETS / COMBINATION SUM II ka bhai
 
 **SAWAAL** nums[] (dohraaye number ho sakte hain). Saare ALAG subsets lautao (khaali bhi). Ek hi subset do baar nahi.
 
 - **e.g.** `[1,2,2] -> [], [1], [1,2], [1,2,2], [2], [2,2]`
 - **kyun:** dono 2 alag index hain, isliye `[2,2]` chalega. Par `[1,2]` sirf EK baar (pehle 2 se ho ya doosre 2 se, subset wahi).
+- **aur e.g.** `[0] -> [], [0]` · `[2,2] -> [], [2], [2,2]`
 
-> [!TIP]
+**JOD ↑** upar SUBSETS aur COMBINATION SUM II ka bhai.
+- Subsets me sab number alag the. Yahan [1,2,2] pe subsets wala code chalao to kaunse subset do baar aate?
+- copy pe [2,2] chala: Combination Sum II wala dohra rokne ka tareeka yahan lagao, [2,2] bachta ya kat jaata?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -609,18 +577,101 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 }
 ```
 
+**Milte-julte (mann ho to):** LC-491 Non-decreasing Subsequences
 
 
-████████████████████████████████████████████████
+
+████████████████
+
+### ▸ PERMUTATIONS (LC-46)  = SUBSETS ka bhai
+
+**SAWAAL** Ek array diya hai (sab number alag). In numbers ko jitne alag-alag kram me laga sakte ho, wo saare kram (permutations) lautao.
+
+- **e.g.** `[1,2,3] -> [1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]`
+- **kyun:** pehli jagah 3 choice, doosri 2, teesri 1 -> 3x2x1 = 6
+- **aur e.g.** `[0,1] -> [0,1],[1,0]` · `[1] -> [1]`
+
+```
+jagah1    jagah2    jagah3
+  1   ->    2   ->    3       [1,2,3]
+      ->    3   ->    2       [1,3,2]
+  2   ->    1   ->    3       [2,1,3]
+      ->    3   ->    1       [2,3,1]
+  3   ->    1   ->    2       [3,1,2]
+      ->    2   ->    1       [3,2,1]
+Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Kram badla = naya jawab.
+```
+
+**JOD ↑** upar SUBSETS ka bhai.
+- Subsets me [1,2] aur [2,1] ek hi gine. Yahan dono alag hain: to har jagah pe kaun-kaun se number aa sakte?
+- copy pe [1,2] pe subsets wala loop (index se aage) chala: [2,1] bana? pehli jagah 2 rakha to doosri jagah kaun bacha, ye kaise pata chalega?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> nums = [1,2,3]        used = [F, F, F]
+> jagah1    jagah2    jagah3
+>  [ ]       [ ]       [ ]
+> ```
+>
+> 1. sheet wala input: nums = [1,2,3]. temp = [], used = [F,F,F] likho.
+> 2. pehla khaana: loop kahan se? jo used F hai use daalo, used T karo, neeche.
+> 3. neeche ka loop kahan se shuru? used T wale ka kya?
+> 4. temp kitna lamba ho to record?
+> 5. wapas aate kya-kya undo karna, sirf pop kaafi? used kataar dekho.
+> 6. sab raaste chalao, sheet ki jagah1-jagah2-jagah3 kataar se milao. dekh.
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: un-choose me sirf `temp.pop_back()`
+>   **Copy pe:** nums = [1,2]: [1,2] bana, wapas aaye, sirf pop kiye. used = [T,T] hi raha. ab pehle khaane me 2 rakha, doosre me 1 aa sakta? [2,1] bana?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - un-choose me sirf `temp.pop_back()`  ->  **Sahi:** `temp.pop_back()` + `used[i] = false` dono  **Kyun:** `used` true hi reh gaya to aage ke arrangements me wo element band.
+>
+> </details>
+
+**CODE**
+```cpp
+void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vector<int>> &ans) {
+    if (temp.size() == nums.size()) {       // base = full length (poora arrangement)
+        ans.push_back(temp);
+        return;
+    }
+    for (int i = 0; i < nums.size(); i++) {  // ★ 0 se, start NAHI: order matter, peeche wala bhi kisi
+                                            //   position pe
+        if (used[i])
+            continue;                       // already liya -> skip
+        temp.push_back(nums[i]);            // CHOOSE
+        used[i] = true;
+        solve(nums, temp, used, ans);       // EXPLORE (i+1 nahi -> phir 0 se, used skip karta)
+        temp.pop_back();                    // UN-CHOOSE: DONO undo
+        used[i] = false;                    // ★   used false bhi: warna aage ke arrangements me ye band
+    }
+}
+// caller: temp + used(n, false) BAHAR bana ke by-ref -> solve(nums, temp, used, ans). n! permutations.
+// SUBSETS = 'start' (sirf AAGE, [1,2]==[2,1] repeat nahi) · PERMUTATION = used[] + loop 0 se, start NAHI
+```
+
+**Milte-julte (mann ho to):** LC-47 Permutations II · LC-1079 Letter Tile Possibilities
+
+
+
+████████████████
 
 #### ── FAMILY: GRID PATH (element choose / skip nahi, grid pe raasta: mark -> recurse -> un-mark) ──
 
-### ▸ WORD SEARCH (LC-79)  = grid-DFS + BACKTRACKING
+### ▸ WORD SEARCH (LC-79)
 
 **SAWAAL** Aksharon ki ek grid aur ek word diya hai. Kya grid me paas-paas wale cells (upar, neeche, daayein, baayein) se chalte hue ye word ban sakta hai? Ek cell ek hi baar use hoga. true ya false lautao.
 
 - **e.g.** `board ABCE/SFCS/ADEE: "ABCCED" -> true, "ABCB" -> false`
 - **kyun:** A,B,C (row 0) -> C neeche -> E neeche -> D left · ABCB me wahi B dobara lagta
+- **aur e.g.** `board ABCE/SFCS/ADEE: "SEE" -> true` · `board a: "a" -> true`
 
 ```
 [A][B][C] E           ABCCED: A -> B -> C -> C (neeche) -> E (neeche) -> D (left) = true
@@ -629,7 +680,9 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 [ ] = ABCCED ka raasta. Teda-meda chal sakte, bas paas wala cell aur ek cell ek baar.
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -718,20 +771,25 @@ bool exist(vector<vector<char>> &board, string word) {
 // islands-DFS se FARAK: islands = fill / count. word search = mark + recurse + UN-mark + return-bubble
 ```
 
+**Milte-julte (mann ho to):** LC-212 Word Search II · LC-1219 Path with Maximum Gold
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: CONSTRAINT / LEVEL choices (har step pe choice, rule ya level se) ──
 
-### ▸ GENERATE PARENTHESES (LC-22)  = CONSTRAINT-guided (open / close count)
+### ▸ GENERATE PARENTHESES (LC-22)
 
 **SAWAAL** Ek number n diya hai (n jode bracket). n jodon se banne wale saare sahi (balanced) bracket strings lautao.
 
 - **e.g.** `n=2 -> ["(())", "()()"]`
 - **kyun:** 2 '(' + 2 ')' ke sirf yahi 2 jahan ')' kabhi '(' se aage nahi nikalta ("())(" galat)
+- **aur e.g.** `n=1 -> ["()"]` · `n=3 -> ["((()))","(()())","(())()","()(())","()()()"]`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -776,18 +834,23 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 // caller: solve(0, 0, "", ans, n). n=3 -> 5, n=4 -> 14 (kam aaye = koi branch kat rahi)
 ```
 
+**Milte-julte (mann ho to):** LC-301 Remove Invalid Parentheses
 
 
-████████████████████████████████████████████████
 
-### ▸ LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)  = FOR-LOOP backtracking, har digit pe uske letters (index == n pe record)
+████████████████
+
+### ▸ LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
 
 **SAWAAL** 2 se 9 tak ke ankon ki ek string di hai. Phone keypad pe har ank ke kuch akshar hote hain (2 = abc, 3 = def ...). In ankon se banne wale saare shabd lautao. Khaali string pe khaali list.
 
 - **e.g.** `"23" -> [ad,ae,af,bd,be,bf,cd,ce,cf]`
 - **kyun:** 2 = abc, 3 = def -> har akshar ke saath har akshar = 3 x 3 = 9
+- **aur e.g.** `"" -> []` · `"2" -> [a,b,c]`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -845,5 +908,7 @@ vector<string> letterCombinations(string digits) {
     return ans;
 }
 ```
+
+**Milte-julte (mann ho to):** LC-784 Letter Case Permutation
 
 

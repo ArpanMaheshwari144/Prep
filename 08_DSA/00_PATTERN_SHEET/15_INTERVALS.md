@@ -15,7 +15,7 @@
      "kitne ek-SAATH / MIN rooms chahiye"    -> LINE-SWEEP (start +1, end -1, running-count ka MAX)
 ```
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - Takraav pe kaunsa rakho: A[1,10] B[2,3] C[4,5] number line pe banao, start se sort karo. pehle takraav pe hamesha pehla wala (A) rakh ke chalo: B, C ka kya hua, kitne bache? ab takraav pe jiska END chhota use rakh ke chalo: kitne bache? kis tarah zyada fit hue, aur kyun? dekh.
 >
@@ -39,14 +39,15 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ MERGE INTERVALS (LC-56)  = sort-by-start + merge
+### ▸ MERGE INTERVALS (LC-56)
 
 **SAWAAL** intervals[] me [start, end] diye hain. Jo intervals aapas me overlap karte hain (ya bas chhoote hain), unhe jod ke ek kar do. Jude hue intervals ki list lautao.
 
 - **e.g.** `[[1,3],[2,6],[8,10],[15,18]] -> [[1,6],[8,10],[15,18]]`
 - **kyun:** 2 \<= 3 -> [1,3] aur [2,6] overlap -> [1,6]; baaki alag
+- **aur e.g.** `[[1,4],[4,5]] -> [[1,5]]` · `[[1,4],[0,4]] -> [[0,4]]` · `[[1,4],[2,3]] -> [[1,4]]`
 
 ```
           1 2 3     6   8   10        15    18
@@ -61,7 +62,9 @@ ans = [1,3]
 [15,18] :  15 <= 10 ? nahi       ->  naya                        ->  ans = [1,6] [8,10] [15,18]
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -110,16 +113,19 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
 }   // [[1,3],[2,6],[8,10],[15,18]] -> [[1,6],[8,10],[15,18]]
 ```
 
+**Milte-julte (mann ho to):** LC-986 Interval List Intersections · LC-1288 Remove Covered Intervals
 
 
-████████████████████████████████████████████████
 
-### ▸ MEETING ROOMS (LC-252, Easy)  = Merge ka SAME template, bas action alag
+████████████████
+
+### ▸ MEETING ROOMS (LC-252, Easy)  = MERGE ka bhai
 
 **SAWAAL** meetings[] me [start, end] diye hain. Kya ek insaan saari meetings attend kar sakta hai, matlab koi do meeting takraati nahi? true ya false lautao.
 
 - **e.g.** `[[0,30],[5,10],[15,20]] -> false`
 - **kyun:** 5-10 shuru hui jab 0-30 abhi chal rahi (5 \< 30) -> overlap
+- **aur e.g.** `[[7,10],[2,4]] -> true` · `[[1,3],[2,4],[5,6]] -> false`
 
 ```
           0    5   10   15   20        30
@@ -131,7 +137,13 @@ ans = [0,30]
 [5,10]  :  5 < 30  (ans ka end)  ->  takraayi  ->  return false
 ```
 
-> [!TIP]
+**JOD ↑** upar MERGE ka bhai.
+- Merge me takraav mila to jod diya tha. Yahan takraav mila to kya lautana hai, aur baaki dekhna zaroori?
+- copy pe [[2,4],[4,7]] bana: Merge me ye dono jude the. Yahan 4 pe chhoone ko takraav ginoge ya nahi?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -180,16 +192,19 @@ bool canAttendMeetings(vector<vector<int>> &intervals) {
 }   // boundary farak: Merge touching = MERGE (<=) · Meeting touching = OK (<)
 ```
 
+**Milte-julte (mann ho to):** LC-729 My Calendar I
 
 
-████████████████████████████████████████████████
 
-### ▸ INSERT INTERVAL (LC-57)  = already-SORTED -> 3 phase (no sort)
+████████████████
+
+### ▸ INSERT INTERVAL (LC-57)  = MERGE ka bhai
 
 **SAWAAL** intervals[] pehle se sorted hain aur aapas me overlap nahi karte. Ek newInterval daalna hai (overlap ho to jod do). Nayi sorted list lautao.
 
 - **e.g.** `[[1,3],[6,9]], new=[2,5] -> [[1,5],[6,9]]`
 - **kyun:** [2,5] aur [1,3] overlap -> [1,5]; [6,9] 5 ke baad -> alag
+- **aur e.g.** `[[1,2],[3,5],[6,7],[8,10],[12,16]], new=[4,8] -> [[1,2],[3,10],[12,16]]` · `[], new=[5,7] -> [[5,7]]` · `[[1,5]], new=[6,8] -> [[1,5],[6,8]]`
 
 ```
           1   2   3   4   5   6   7   8   9
@@ -203,7 +218,13 @@ new = [2,5]
 ans = [1,5] [6,9]
 ```
 
-> [!TIP]
+**JOD ↑** upar MERGE ka bhai.
+- Merge me pehle sort kiya tha. Yahan list pehle se sorted hai, to sort chahiye? naya daanda kahan baithega?
+- copy pe [[1,2],[3,5],[8,10]], new = [4,9] bana: kaunse purane new se pehle khatam, kaunse takraaye, kaunse baad me?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -264,20 +285,25 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 }
 ```
 
+**Milte-julte (mann ho to):** LC-352 Data Stream as Disjoint Intervals
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: SWEEP LINE (events + running count: kitna overlap, sirf "hai?" nahi) ──
 
-### ▸ MEETING ROOMS II (LC-253)  = SWEEP LINE / event-count
+### ▸ MEETING ROOMS II (LC-253)  = MEETING ROOMS ka bhai
 
 **SAWAAL** start[] aur end[] me meetings ke shuru aur khatam hone ka time diya hai. Kam se kam kitne room chahiye, wo lautao. Ek meeting ka end aur doosri ka start same time ho, to wahi room chal jaata hai.
 
 - **e.g.** `start=[2,9,6], end=[4,12,10] -> 2`
 - **kyun:** t=9 pe [9,12] aur [6,10] dono chal rahi -> 2 room
+- **aur e.g.** `start=[0,5,15], end=[30,10,20] -> 2` · `start=[7,2], end=[10,4] -> 1` · `start=[1,2,3], end=[5,6,7] -> 3`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -354,4 +380,6 @@ int minMeetingRooms(vector<int> &start, vector<int> &end) {
 // FAMILY: max-concurrent, CPU-load, planes-in-sky. SAGAA BHAI = DIFFERENCE ARRAY (LC-1109)
 //   -> PATTERN 4: map ki jagah ARRAY · end ki jagah END+1 (inclusive) · max ki jagah POORA array
 ```
+
+**Milte-julte (mann ho to):** LC-1094 Car Pooling · LC-732 My Calendar III
 

@@ -81,7 +81,7 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
         GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'2').
 ```
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - BFS me nishaan (visited) kab lagaye: triangle 0-1-2 (0-1, 1-2, 2-0), 0 se BFS. queue aur vis ki line bana. pehle vis NIKAALTE waqt laga ke dry run kar: 1 nikla tab 2 ka vis kya tha, 2 queue me kitni baar gaya? ab DAALTE waqt laga ke wahi kar: 2 kitni baar gaya? dekh.
 >
@@ -92,7 +92,7 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 >
 > </details>
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - queue / stack / heap se nikaalte waqt ka jaal: ye code copy pe likh:
 >   ```cpp
@@ -132,14 +132,15 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ PATH EXISTS (LC-1971)  = single BFS (reachability)
+### ▸ PATH EXISTS (LC-1971)
 
 **SAWAAL** n node (0 se n-1), bina disha wale (undirected) edges, ek source aur ek destination diye hain. Kya source se destination tak koi rasta hai? true ya false lautao.
 
 - **e.g.** `n=6, edges=[[0,1],[0,2],[3,5],[5,4],[4,3]], src=0, dst=5 -> false`
 - **kyun:** 0 ke saath sirf 1,2 jude; 5 alag group {3,4,5} me, beech me koi edge nahi
+- **aur e.g.** `n=3, edges=[[0,1],[1,2],[2,0]], src=0, dst=2 -> true` · `n=1, edges=[], src=0, dst=0 -> true`
 
 ```
 0 --- 1        3 --- 5
@@ -148,7 +149,9 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -209,18 +212,21 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-841 Keys and Rooms
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: COUNT components (outer-loop + FLOOD each; Islands = grid, CC = adj-list, bas neighbour badla) ──
 
-### ▸ NUMBER OF ISLANDS (LC-200)  = Connected-Components on a GRID
+### ▸ NUMBER OF ISLANDS (LC-200)
 
 **SAWAAL** Ek grid di hai jisme '1' = zameen aur '0' = paani. Upar, neeche, daayein, baayein (4 disha) se jude '1' milke ek island bante hain. Kitne island hain, wo ginti lautao.
 
 - **e.g.** `[[1,1,0],[1,0,0],[0,0,1]] -> 2`
 - **kyun:** (0,0),(0,1),(1,0) ek group; (2,2) akela, uske 4 padosi paani; to 2
+- **aur e.g.** `[[1,1,1,1,0],[1,1,0,1,0],[1,1,0,0,0],[0,0,0,0,0]] -> 1` · `[[1,0,1,0,1]] -> 3`
 
 ```
 1 1 0        A A .
@@ -229,7 +235,9 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 A aur B do alag tukde (4 disha se jude nahi) -> 2
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -289,23 +297,32 @@ int numIslands(vector<vector<char>> &grid) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1254 Number of Closed Islands · LC-733 Flood Fill
 
 
-████████████████████████████████████████████████
 
-### ▸ CONNECTED COMPONENTS (LC-323)  = ISLANDS par ADJ-LIST graph (grid nahi) + BFS
+████████████████
+
+### ▸ CONNECTED COMPONENTS (LC-323)  = ISLANDS ka bhai
 
 **SAWAAL** n node (0 se n-1) aur bina disha wale edges diye hain. Graph me kitne alag-alag group (connected components) hain, wo ginti lautao.
 
 - **e.g.** `n=5, edges=[[0,1],[1,2],[3,4]] -> 2`
 - **kyun:** {0,1,2} ek group, {3,4} doosra; dono ke beech koi edge nahi
+- **aur e.g.** `n=5, edges=[[0,1],[1,2],[2,3],[3,4]] -> 1` · `n=3, edges=[] -> 3`
 
 ```
 0 --- 1 --- 2        3 --- 4
 do tukde, beech me koi edge nahi -> 2
 ```
 
-> [!TIP]
+**JOD ↑** upar ISLANDS ka bhai.
+- Islands me padosi grid ke 4 khaane the. Yahan grid nahi, padosi kahan se milenge?
+- copy pe n=4, edges [[0,1],[2,3]] bana: Islands jaisa outer loop chalao, naya group kab gina?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -366,16 +383,19 @@ int countComponents(int n, vector<vector<int>> &edges) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-547 Number of Provinces
 
 
-████████████████████████████████████████████████
 
-### ▸ MAX AREA OF ISLAND (LC-695)  = Islands, par MAX AREA (count nahi)
+████████████████
+
+### ▸ MAX AREA OF ISLAND (LC-695)  = ISLANDS ka bhai
 
 **SAWAAL** Ek grid di hai jisme 1 = zameen aur 0 = paani (4 disha se jude 1 = ek island). Sabse bade island me kitne cell hain, wo lautao. Koi island na ho to 0.
 
 - **e.g.** `[[1,1,0],[1,0,0],[0,0,1]] -> 3`
 - **kyun:** island {(0,0),(0,1),(1,0)} = 3 cell, island {(2,2)} = 1 cell; max 3
+- **aur e.g.** `[[0,0,0,0,0]] -> 0` · `[[1,1],[1,0]] -> 3`
 
 ```
 1 1 0        A A .
@@ -383,7 +403,13 @@ int countComponents(int n, vector<vector<int>> &edges) {
 0 0 1        . . B      kitne island nahi, sabse bade ka SIZE maanga -> 3
 ```
 
-> [!TIP]
+**JOD ↑** upar ISLANDS ka bhai.
+- Islands me kitne tukde hain wo gina tha. Yahan har tukde ka kya ginna hai, aur DFS ko kya lautana padega?
+- copy pe [[1,1],[1,0]] bana: (0,0) se dubaate hue har cell pe kitna juda, ant me kitna aaya?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -438,18 +464,21 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1020 Number of Enclaves
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: MULTI-SOURCE / level-BFS (saare sources EK saath queue; sz-snapshot = ek level = ek minute) ──
 
-### ▸ ROTTING ORANGES (LC-994)  = grid MULTI-SOURCE BFS + levels
+### ▸ ROTTING ORANGES (LC-994)
 
 **SAWAAL** Ek grid me 0 = khaali, 1 = taaza santra, 2 = sada santra. Har minute har sada santra apne 4 taraf ke taaze santron ko sada deta hai. Saare santre sadne me kam se kam kitne minute lagenge, wo lautao. Kabhi na sad paayein to -1.
 
 - **e.g.** `[[2,1,1],[1,1,0],[0,1,1]] -> 4`
 - **kyun:** min 1: (0,1),(1,0) · min 2: (0,2),(1,1) · min 3: (2,1) · min 4: (2,2); sab sad gaye
+- **aur e.g.** `[[2,1,1],[0,1,1],[1,0,1]] -> -1` · `[[0,2]] -> 0`
 
 ```
 shuru         kis minute me sada
@@ -459,7 +488,9 @@ shuru         kis minute me sada
 sabse der se sadne wala (2,2) minute 4 pe -> 4
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -533,20 +564,138 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 }                                           //   mins = 0 -> mins-1 = -1 galat, sahi 0
 ```
 
+**Milte-julte (mann ho to):** LC-542 01 Matrix · LC-1162 As Far from Land as Possible
 
 
-████████████████████████████████████████████████
+
+████████████████
+
+### ▸ WORD LADDER (LC-127)  = ROTTING ORANGES ka bhai
+
+**SAWAAL** beginWord, endWord aur ek wordList di hai. Har kadam pe sirf ek akshar badal sakte ho, aur beech ka har word wordList me hona chahiye. beginWord se endWord tak sabse chhote raste me kitne word aate hain (beginWord bhi gino), wo lautao. Na pahunch sako to 0.
+
+- **e.g.** `hit -> cog, list=[hot,dot,dog,lot,log,cog] -> 5`
+- **kyun:** hit -> hot -> dot -> dog -> cog = 5 word (begin aur end dono gine)
+- **aur e.g.** `hit -> cog, list=[hot,dot,dog,lot,log] -> 0` · `a -> c, list=[a,b,c] -> 2`
+
+### EXAMPLE (hit -> cog, level-wise)
+
+```
+★★ EXAMPLE (yahi yaad -> poora recall flash):  begin=hit, end=cog, dict={hot,dot,dog,lot,log,cog}
+    Level 1:  hit
+    Level 2:  hot                    (hit->hot)
+    Level 3:  dot, lot               (hot->dot, hot->lot)
+    Level 4:  dog, log               (dot->dog, lot->log)
+    Level 5:  cog == endWord -> 5    [hit hot dot dog cog = 5 WORDS]
+```
+
+### TEMPLATE: TERA (steps PAIR me) vs MERA (size-loop)
+
+```
+   TERA (level PAIR me)                              │  MERA (per-layer SIZE-loop)
+   ──────────────────────────────────────────────────┼──────────────────────────────────────
+   st = {wordList}   (lookup + visited)              │  st = {wordList}
+   q<pair<string,int>>;  push {beginWord,1}          │  q<string>;  push beginWord;  level=1  // + st.erase(beginWord): begin dobara na aaye
+   while(!q):                                        │  while(!q):
+     word = front.first; steps = front.second; pop   │    sz = q.size();  repeat sz baar:
+     word==endWord -> return steps                   │      word = pop
+     for pos i:  original = word[i]                  │      word==endWord -> return level
+       for ch 'a'..'z':  word[i] = ch                │      for pos i:  original = word[i]
+         word in st? erase(word) +                   │        for ch 'a'..'z':  word[i] = ch
+                     push {word, steps+1}            │          word in st? erase(word) + push word
+       word[i] = original   (RESTORE)                │        word[i] = original   (RESTORE)
+   return 0                                          │    level++   (poora layer khatam)
+                                                     │  return 0
+   FARAK sirf level-track: TERA steps PAIR me (push me steps+1) · MERA size-loop + baad me level++.
+```
+
+**JOD ↑** upar ROTTING ORANGES ka bhai.
+- Rotting me padosi grid ke 4 khaane the aur har level = ek minute. Yahan padosi kaun hai, aur level kya gin raha?
+- copy pe a -> c, list = [a,b,c] chala: level 1 me kaun, level 2 me kaun? c kis level pe mila?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> pehle copy pe ye bana:
+>
+> ```
+> begin: hit                    end: cog
+> list : hot  dot  dog  lot  log  cog
+> ```
+>
+> 1. hit -> cog, list = [hot,dot,dog,lot,log,cog]: st me list daal; beginWord ka kya? queue me {hit, ?}, hit khud gina?
+> 2. pop: word, steps; endWord hai?
+> 3. har position i: original likh, 'a'..'z' badal, st me mila to queue me daal (steps kitna?). ye word dobara queue me na aaye, iske liye alag visited set banaoge ya st se hi kuch karoge?
+> 4. position khatam: word[i] ka kya karoge? phir agli position
+> 5. queue khaali ya end tak dohra, har level ke word likh
+> 6. kya lautaya? sheet ke EXAMPLE (Level 1-5) se milao, dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `word[i]` restore nahi
+>   **Copy pe:** hit pe position 0 me 'a'..'z' badlo aur wapas 'h' mat karo: position 1 pe kis word se shuru kiya? hot mila? dekh
+> - Pehle likha tha: `st.erase(beginWord)` nahi
+>   **Copy pe:** list me hit bhi ho aur use erase mat karo: hot se ek akshar badal ke kya wapas mila? queue me hit dobara aaya? dekh
+> - Pehle likha tha: `q.push({beginWord, 0})`
+>   **Copy pe:** hit -> hot, list=[hot] pe begin {hit, 0} se chalao: hot nikla to steps kitna? hit aur hot milake kitne word? dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `word[i]` restore nahi  ->  **Sahi:** har position ke baad `word[i] = original`  **Kyun:** warna word bigad jaata, agli position galat word pe badalti.
+> - `st.erase(beginWord)` nahi  ->  **Sahi:** shuru me `st.erase(beginWord)`  **Kyun:** begin dobara queue me na aaye.
+> - `q.push({beginWord, 0})`  ->  **Sahi:** `q.push({beginWord, 1})`  **Kyun:** begin khud ek word gina jaata.
+>
+> </details>
+
+> [!IMPORTANT]
+> **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
+
+**CODE**
+```cpp
+int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
+    unordered_set<string> st(begin(wordList), end(wordList));   // dict = lookup + visited dono
+    queue<pair<string, int>> q;
+    q.push({beginWord, 1});                 // begin = 1 word
+    st.erase(beginWord);                    // begin dobara na aaye
+    while (!q.empty()) {
+        string word = q.front().first;
+        int steps = q.front().second;
+        q.pop();
+        if (word == endWord)
+            return steps;
+        for (int i = 0; i < word.size(); i++) {
+            char original = word[i];
+            for (char ch = 'a'; ch <= 'z'; ch++) {
+                word[i] = ch;
+                if (st.find(word) != st.end()) {
+                    st.erase(word);         // ★ use karte hi ERASE = visited, alag visited-set nahi
+                    q.push({word, steps + 1});
+                }
+            }
+            word[i] = original;             // ★ RESTORE zaroori (warna word bigad jaata)
+        }
+    }
+    return 0;                               // endWord dict me nahi -> 0
+}
+```
+
+**Milte-julte (mann ho to):** LC-433 Minimum Genetic Mutation · LC-126 Word Ladder II
+
+
+
+████████████████
 
 #### ── FAMILY: TOPO-SORT / cycle-detect (DIRECTED; prereq + can-finish -> Kahn's = BFS + indegree) ──
 
 **★★ OA ME 2 BAAR AAYA (Lenskart, Neuron7) — OA se pehle ek nazar zaroor.**
 
-### ▸ COURSE SCHEDULE (LC-207)  = TOPO-SORT (Kahn's), cycle-detect
+### ▸ COURSE SCHEDULE (LC-207)
 
 **SAWAAL** numCourses courses aur prerequisites diye hain, [a, b] ka matlab: a padhne se pehle b padhna zaroori hai. Kya saare course poore kiye ja sakte hain? true ya false lautao.
 
 - **e.g.** `numCourses=2, prereq=[[1,0],[0,1]] -> false`
 - **kyun:** 1 ke liye 0 pehle, 0 ke liye 1 pehle = CYCLE; dono ek doosre ka wait karte
+- **aur e.g.** `numCourses=2, prereq=[[1,0]] -> true` · `numCourses=3, prereq=[[1,0],[2,1],[0,2]] -> false`
 
 ```
 0 ----> 1
@@ -556,7 +705,9 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> false
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -613,17 +764,20 @@ bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
 }                                           //   nahi -> size < n -> false
 ```
 
+**Milte-julte (mann ho to):** LC-210 Course Schedule II · LC-802 Find Eventual Safe States
 
 
-████████████████████████████████████████████████
 
-### ▸ BUILD ORDER — ready me se SABSE CHHOTA pehle  = COURSE SCHEDULE (Kahn's) + queue ki jagah MIN-HEAP
+████████████████
+
+### ▸ BUILD ORDER — ready me se SABSE CHHOTA pehle  = COURSE SCHEDULE ka bhai
 
 **SAWAAL** n module hain (0 se n-1). [a -> b] ka matlab: a banne ke baad hi b ban sakta hai. Ek baar me ek hi module banta hai. Jo module ready hain (jinki saari dependency ban chuki), unme se sabse chhote number wala pehle banao. Poora kram lautao. Cycle ho to khaali list.
 
 - **e.g.** `n=4, [0->1]  ->  0 1 2 3`
 - **kyun:** shuru me ready = {0, 2, 3} (1 ko 0 chahiye) -> sabse chhota 0 -> ab 1 bhi ready = {1, 2, 3} -> 1 -> 2 -> 3
 - (queue lagate to 0 2 3 1 aata: 1 baad me ready hua to line me peeche lagta)
+- **aur e.g.** `n=3, [2->0, 1->0]  ->  1 2 0` · `n=4, [3->1, 2->1, 1->0]  ->  2 3 1 0` · `n=2, [0->1, 1->0]  ->  []`
 
 ```
 0 ----> 1        2        3
@@ -650,7 +804,13 @@ daala : +0      +2      +3      phir +1
 ans = 0 1 2 3
 ```
 
-> [!TIP]
+**JOD ↑** upar COURSE SCHEDULE ka bhai.
+- Course Schedule me ready course queue me jis kram me aaye usi kram me nikle. Yahan ready me se kaun pehle nikalna hai?
+- copy pe n=4, [3->1, 2->1, 1->0] bana: shuru me ready kaun, unme se pehle kaun banega? 1 kab ready hua?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -715,16 +875,17 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 
 
 
-████████████████████████████████████████████████
+████████████████
 
 #### ── FAMILY: CLONE / deep-copy (BFS + map purana -> naya; map = cycle-rok + clone-dhundo) ──
 
-### ▸ CLONE GRAPH (LC-133)  = BFS/DFS + map(old->new)
+### ▸ CLONE GRAPH (LC-133)
 
 **SAWAAL** Ek juda hua (connected), bina disha wala graph ka ek node diya hai. Poore graph ki nayi copy (deep copy) banao: naye node aur naye neighbours, aur copy ka wahi node lautao.
 
 - **e.g.** `adjList [[2,4],[1,3],[2,4],[1,3]] -> [[2,4],[1,3],[2,4],[1,3]] (sab naye node)`
 - **kyun:** square 1-2-3-4-1; har node ka naya clone, aur clone ke neighbours bhi clone hi, purane nahi
+- **aur e.g.** `adjList [[]] -> [[]]` · `adjList [] -> []` · `adjList [[2],[1]] -> [[2],[1]]` (sab naye node)
 
 ```
 purana:  1 --- 2        copy:  1' --- 2'
@@ -742,7 +903,9 @@ VISUAL (A-B graph):
     => naya deep-copy graph  A'-B'  taiyaar
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -800,18 +963,21 @@ Node *cloneGraph(Node *node) {
 // DFS: recursion + same map -> map me hai? return; nahi -> clone + map -> har nbr recurse + jodo
 ```
 
+**Milte-julte (mann ho to):** LC-138 Copy List with Random Pointer
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: GRAPH-COLOURING / bipartite (2 group me baant sakte? odd-cycle? -> 2-COLOUR BFS) ──
 
-### ▸ IS BIPARTITE (LC-785)  = 2-colour BFS + outer-loop (CC jaisa)
+### ▸ IS BIPARTITE (LC-785)
 
 **SAWAAL** Adjacency list wala graph diya hai. Kya saare nodes ko do group me aise baant sakte hain ki har edge ke dono sire alag group me hon? true ya false lautao.
 
 - **e.g.** `[[1,2,3],[0,2],[0,1,3],[0,2]] -> false`
 - **kyun:** 0-1-2 triangle: 0 red, 1 blue, 2 dono ka padosi, koi rang nahi bachta
+- **aur e.g.** `[[1],[0],[3],[2]] -> true` · `[[1,2],[0,2],[0,1]] -> false`
 
 **SAAR**
 ```
@@ -827,7 +993,9 @@ DRY-RUN (triangle 0-1-2):
     node 1 (rang 1) ka padosi node 2 bhi rang 1 -> SAME -> false        (odd cycle pakda gaya)
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -894,18 +1062,21 @@ bool isBipartite(vector<vector<int>> &graph) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-886 Possible Bipartition
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: WEIGHTED shortest-path (edges pe weight -> Dijkstra; kam edges != kam weight, BFS kaafi nahi) ──
 
-### ▸ DIJKSTRA  = BFS template + 2 swap + relaxation
+### ▸ DIJKSTRA
 
 **SAWAAL** n node, bina disha wale weight wale edges {u, v, w} aur ek source diya hai. Source se har node tak pahunchne ka sabse kam kul weight lautao.
 
 - **e.g.** `n=4, edges 0-1(4), 0-2(1), 1-2(2), 1-3(1), 2-3(5), src=0 -> [0,3,1,4]`
 - **kyun:** node 1: seedha 4 se sasta 0->2->1 = 3; node 3: 0->2->1->3 = 4 (0->2->3 = 6)
+- **aur e.g.** `n=3, edges 0-1(1), 1-2(1), 0-2(5), src=0 -> [0,1,2]` · `n=2, edges 0-1(7), src=1 -> [7,0]`
 
 ```
        4
@@ -944,7 +1115,9 @@ purana = wt > dist[node], pop karke chhoda
 ans = dist [0,3,1,4]
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -1036,16 +1209,19 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-743 Network Delay Time · LC-1514 Path with Maximum Probability
 
 
-████████████████████████████████████████████████
 
-### ▸ CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)  = DIJKSTRA ka bhai, par heap ki jagah SAADI QUEUE {stops, node, dist}
+████████████████
+
+### ▸ CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)  = DIJKSTRA ka bhai
 
 **SAWAAL** n shehar, flights {from, to, price} (ek taraf). src se dst sabse sasta kiraya, beech me ZYADA SE ZYADA k stop. Raasta nahi -> -1.
 
 - **e.g.** `n=4, flights 0->1(100), 1->2(100), 2->0(100), 1->3(600), 2->3(200), src=0, dst=3, k=1 -> 700`
 - **kyun:** 0->1->3 = 700 (beech me 1 stop). 0->1->2->3 = 400 sasta hai, par beech me 2 stop (1, 2) > k
+- **aur e.g.** `n=3, flights 0->1(100), 1->2(100), 0->2(500), src=0, dst=2, k=1 -> 200` · `same, k=0 -> 500`
 
 ```
    0 --100--> 1 --600--> 3
@@ -1070,7 +1246,13 @@ nikla {2, 3, 700} -> stops 2 > 1 -> continue
 ans = dist[3] = 700
 ```
 
-> [!TIP]
+**JOD ↑** upar DIJKSTRA ka bhai.
+- Dijkstra me bas sabse sasta rasta chahiye tha. Yahan ek aur shart kya hai, aur wo shart har entry ke saath kaise chalegi?
+- copy pe n=3, 0->1(100), 1->2(100), 0->2(500), src 0, dst 2, k=0 chala: sabse sasta rasta kaunsa, beech me kitne stop? k=0 pe kaunsa bacha?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. sheet ka input n=4, 0->1(100), 1->2(100), 2->0(100), 1->3(600), 2->3(200), src 0, dst 3, k=1. pehle copy pe ye graph bana, phir adj likh (sirf ek taraf):
 >
@@ -1156,18 +1338,21 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1928 Minimum Cost to Reach Destination in Time
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: DSU / Union-Find (groups / same-set + edges ek-ek MERGE; BFS = pura traverse, DSU = incremental) ──
 
-### ▸ DSU (Union-Find)  = parent[] + find + unite
+### ▸ DSU (Union-Find)  = CONNECTED COMPONENTS ka bhai
 
 **SAWAAL** n node (0 se n-1) aur bina disha wale edges diye hain. Union-Find (DSU) se batao ki kitne alag group hain.
 
 - **e.g.** `n=5, edges=[[0,1],[1,2],[3,4]] -> 2`
 - **kyun:** unite 0-1, 1-2 -> ek leader; 3-4 -> doosra leader; parent[i]==i wale 2 bache
+- **aur e.g.** `n=4, edges=[[0,1],[2,3],[1,2]] -> 1` · `n=3, edges=[] -> 3`
 
 ```
 0 --- 1 --- 2        3 --- 4
@@ -1175,7 +1360,9 @@ leader 0              leader 3
 parent[i] == i sirf 0 aur 3 ka -> 2 group
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -1250,110 +1437,6 @@ int countComponents(int n, vector<vector<int>> &edges) {
 }
 ```
 
-
-
-████████████████████████████████████████████████
-
-### ▸ WORD LADDER (LC-127)  = BFS shortest-path (unweighted)
-
-**SAWAAL** beginWord, endWord aur ek wordList di hai. Har kadam pe sirf ek akshar badal sakte ho, aur beech ka har word wordList me hona chahiye. beginWord se endWord tak sabse chhote raste me kitne word aate hain (beginWord bhi gino), wo lautao. Na pahunch sako to 0.
-
-- **e.g.** `hit -> cog, list=[hot,dot,dog,lot,log,cog] -> 5`
-- **kyun:** hit -> hot -> dot -> dog -> cog = 5 word (begin aur end dono gine)
-
-### EXAMPLE (hit -> cog, level-wise)
-
-```
-★★ EXAMPLE (yahi yaad -> poora recall flash):  begin=hit, end=cog, dict={hot,dot,dog,lot,log,cog}
-    Level 1:  hit
-    Level 2:  hot                    (hit->hot)
-    Level 3:  dot, lot               (hot->dot, hot->lot)
-    Level 4:  dog, log               (dot->dog, lot->log)
-    Level 5:  cog == endWord -> 5    [hit hot dot dog cog = 5 WORDS]
-```
-
-### TEMPLATE: TERA (steps PAIR me) vs MERA (size-loop)
-
-```
-   TERA (level PAIR me)                              │  MERA (per-layer SIZE-loop)
-   ──────────────────────────────────────────────────┼──────────────────────────────────────
-   st = {wordList}   (lookup + visited)              │  st = {wordList}
-   q<pair<string,int>>;  push {beginWord,1}          │  q<string>;  push beginWord;  level=1  // + st.erase(beginWord): begin dobara na aaye
-   while(!q):                                        │  while(!q):
-     word = front.first; steps = front.second; pop   │    sz = q.size();  repeat sz baar:
-     word==endWord -> return steps                   │      word = pop
-     for pos i:  original = word[i]                  │      word==endWord -> return level
-       for ch 'a'..'z':  word[i] = ch                │      for pos i:  original = word[i]
-         word in st? erase(word) +                   │        for ch 'a'..'z':  word[i] = ch
-                     push {word, steps+1}            │          word in st? erase(word) + push word
-       word[i] = original   (RESTORE)                │        word[i] = original   (RESTORE)
-   return 0                                          │    level++   (poora layer khatam)
-                                                     │  return 0
-   FARAK sirf level-track: TERA steps PAIR me (push me steps+1) · MERA size-loop + baad me level++.
-```
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> pehle copy pe ye bana:
->
-> ```
-> begin: hit                    end: cog
-> list : hot  dot  dog  lot  log  cog
-> ```
->
-> 1. hit -> cog, list = [hot,dot,dog,lot,log,cog]: st me list daal; beginWord ka kya? queue me {hit, ?}, hit khud gina?
-> 2. pop: word, steps; endWord hai?
-> 3. har position i: original likh, 'a'..'z' badal, st me mila to queue me daal (steps kitna?). ye word dobara queue me na aaye, iske liye alag visited set banaoge ya st se hi kuch karoge?
-> 4. position khatam: word[i] ka kya karoge? phir agli position
-> 5. queue khaali ya end tak dohra, har level ke word likh
-> 6. kya lautaya? sheet ke EXAMPLE (Level 1-5) se milao, dekh
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `word[i]` restore nahi
->   **Copy pe:** hit pe position 0 me 'a'..'z' badlo aur wapas 'h' mat karo: position 1 pe kis word se shuru kiya? hot mila? dekh
-> - Pehle likha tha: `st.erase(beginWord)` nahi
->   **Copy pe:** list me hit bhi ho aur use erase mat karo: hot se ek akshar badal ke kya wapas mila? queue me hit dobara aaya? dekh
-> - Pehle likha tha: `q.push({beginWord, 0})`
->   **Copy pe:** hit -> hot, list=[hot] pe begin {hit, 0} se chalao: hot nikla to steps kitna? hit aur hot milake kitne word? dekh
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `word[i]` restore nahi  ->  **Sahi:** har position ke baad `word[i] = original`  **Kyun:** warna word bigad jaata, agli position galat word pe badalti.
-> - `st.erase(beginWord)` nahi  ->  **Sahi:** shuru me `st.erase(beginWord)`  **Kyun:** begin dobara queue me na aaye.
-> - `q.push({beginWord, 0})`  ->  **Sahi:** `q.push({beginWord, 1})`  **Kyun:** begin khud ek word gina jaata.
->
-> </details>
-
-> [!IMPORTANT]
-> **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
-
-**CODE**
-```cpp
-int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
-    unordered_set<string> st(begin(wordList), end(wordList));   // dict = lookup + visited dono
-    queue<pair<string, int>> q;
-    q.push({beginWord, 1});                 // begin = 1 word
-    st.erase(beginWord);                    // begin dobara na aaye
-    while (!q.empty()) {
-        string word = q.front().first;
-        int steps = q.front().second;
-        q.pop();
-        if (word == endWord)
-            return steps;
-        for (int i = 0; i < word.size(); i++) {
-            char original = word[i];
-            for (char ch = 'a'; ch <= 'z'; ch++) {
-                word[i] = ch;
-                if (st.find(word) != st.end()) {
-                    st.erase(word);         // ★ use karte hi ERASE = visited, alag visited-set nahi
-                    q.push({word, steps + 1});
-                }
-            }
-            word[i] = original;             // ★ RESTORE zaroori (warna word bigad jaata)
-        }
-    }
-    return 0;                               // endWord dict me nahi -> 0
-}
-```
+**Milte-julte (mann ho to):** LC-684 Redundant Connection · LC-547 Number of Provinces
 
 

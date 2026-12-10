@@ -83,7 +83,7 @@ list.sort(cmp);                                              // ya
 PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 ```
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - Sort wala comparator heap me: carol 60, bob 30, alice 60 likho. comparator "time bada pehle, time barabar to naam ABC" se sort karo, list likho. ab wahi comparator priority_queue me daalo: heap upar wo uthata jo sort list me AAKHIR me hota. sort list ka aakhri kaun hai? pehle kaun nikla, aur pehle kise nikalna tha? dono shart ka kya karna padega? dekh.
 >
@@ -97,7 +97,7 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 
 ### 3 EDGE
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - Top k ke liye kaunsa dabba: nums = [5,1,9,3], k = 2 likho. pehle sab ko max dabbe me daal ke 2 nikaalo: dabbe me ek saath kitne baithe? ab sirf k jagah ka dabba banao, bhara to ek bahar: kaun bahar jaana chahiye taaki 2 sabse bade bachein, to upar kaun? dono tareeke me dabba kitna bada hua? dekh.
 > - Comparator ki disha: `return a < b;` aur `return a > b;` likho. a = 3, b = 7 rakh ke dono chalao. jab true aaye to b upar jaata (b ki priority zyada). dono me upar 7 aaya ya 3? b kis taraf pada tha? dekh.
@@ -126,14 +126,15 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ LAST STONE WEIGHT (LC-1046, Easy)  = MAX-HEAP smash
+### ▸ LAST STONE WEIGHT (LC-1046, Easy)
 
 **SAWAAL** stones[] me pattharon ka wazan diya hai. Har baari do sabse bhaari patthar takraate hain: barabar hon to dono khatam, warna bhaari wala farak jitna bachta hai. Aakhir me jo patthar bache uska wazan lautao, koi na bache to 0.
 
 - **e.g.** `[3,7,2] -> 2`
 - **kyun:** 7,3 -> 4 bacha · 4,2 -> 2 bacha · ek hi bacha = 2
+- **aur e.g.** `[2,7,4,1,8,1] -> 1` · `[1] -> 1` · `[2,2] -> 0`
 
 ```
 MAX-heap: sabse bada upar
@@ -151,7 +152,9 @@ daala : +3      +7      +2      phir +4   phir +2   bacha
 ans = 2 (ek hi bacha)
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -199,16 +202,19 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 }   // heap kyun (sort nahi): smash ke baad set BADALTA -> baar-baar "2 max"
 ```
 
+**Milte-julte (mann ho to):** LC-2558 Take Gifts From the Richest Pile · LC-1962 Remove Stones to Minimize the Total
 
 
-████████████████████████████████████████████████
 
-### ▸ KTH LARGEST ELEMENT (LC-215, Medium)  = MIN-HEAP of size k
+████████████████
+
+### ▸ KTH LARGEST ELEMENT (LC-215, Medium)
 
 **SAWAAL** Ek array aur ek number k diya hai. Array ka k-va sabse bada number lautao.
 
 - **e.g.** `[3,2,1,5,6,4], k=2 -> 5`
 - **kyun:** bade se gino 6, 5 -> 2nd = 5
+- **aur e.g.** `[3,2,3,1,2,4,5,5,6], k=4 -> 4` · `[1], k=1 -> 1`
 
 ```
 MIN-heap: sabse chhota upar (size > k pe top bahar)
@@ -226,7 +232,9 @@ daala : +3      +2      +1      +5      +6      +4      bache
 top = 5 = ans
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -258,16 +266,19 @@ int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
 }   // O(n log k) (sort O(n log n) se behtar)
 ```
 
+**Milte-julte (mann ho to):** LC-703 Kth Largest Element in a Stream · LC-414 Third Maximum Number
 
 
-████████████████████████████████████████████████
 
-### ▸ K CLOSEST POINTS TO ORIGIN (LC-973, Medium)  = MAX-HEAP of size k
+████████████████
+
+### ▸ K CLOSEST POINTS TO ORIGIN (LC-973, Medium)  = KTH LARGEST ka bhai
 
 **SAWAAL** points[] me [x, y] points diye hain aur ek number k. Origin (0, 0) ke sabse paas wale k points lautao. Doori = x\*x + y\*y, aur jawab kisi bhi kram me chalega.
 
 - **e.g.** `[[1,3],[-2,2]], k=1 -> [[-2,2]]`
 - **kyun:** [1,3] = 1+9 = 10, [-2,2] = 4+4 = 8 -> 8 chhota
+- **aur e.g.** `[[3,3],[5,-1],[-2,4]], k=2 -> [[3,3],[-2,4]]` · `[[0,1],[1,0]], k=2 -> [[0,1],[1,0]]`
 
 ```
 MAX-heap {dist, point}: sabse door upar
@@ -284,7 +295,13 @@ daala : +10 [1,3]     +8 [-2,2]     bacha = ans
 ans = [[-2,2]]
 ```
 
-> [!TIP]
+**JOD ↑** upar KTH LARGEST ka bhai.
+- Kth Largest me k sabse BADE rakhne the. Yahan k sabse PAAS rakhne hain: dabbe me upar kaun rahe, aur tulna kis number pe?
+- copy pe [[3,3],[5,-1],[-2,4]], k=2 bana: har point ki doori likh, dabba 2 tak bhara to bahar kaun gaya?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -335,16 +352,19 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-658 Find K Closest Elements
 
 
-████████████████████████████████████████████████
 
-### ▸ TOP K FREQUENT ELEMENTS (LC-347, Medium)  = MIN-HEAP size k on FREQUENCY
+████████████████
+
+### ▸ TOP K FREQUENT ELEMENTS (LC-347, Medium)  = KTH LARGEST ka bhai
 
 **SAWAAL** Ek array aur ek number k diya hai. Wo k numbers lautao jo array me sabse zyada baar aate hain. Kram kuch bhi chalega.
 
 - **e.g.** `[1,1,1,2,2,3], k=2 -> [1,2]`
 - **kyun:** 1 -> 3 baar, 2 -> 2 baar, 3 -> 1 baar -> top 2 = 1, 2
+- **aur e.g.** `[1], k=1 -> [1]` · `[1,2,1,2,1,2,3,1,3,2], k=2 -> [1,2]`
 
 ```
 MIN-heap {freq, num}: sabse kam freq upar
@@ -363,7 +383,13 @@ daala : +{1,3}     +{2,2}     +{3,1}     bache = ans
 ans = 2 1 (kram kuch bhi chalega)
 ```
 
-> [!TIP]
+**JOD ↑** upar KTH LARGEST ka bhai.
+- Kth Largest me number khud tulna ki cheez tha. Yahan tulna kis cheez pe hai, aur wo pehle kahan se laoge?
+- copy pe [1,2,1,2,1,2,3,1,3,2], k=2: har number kitni baar aaya likh, dabba 2 tak rakha to bahar kaun gaya?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -415,18 +441,21 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 }   // O(n log k). max-heap me saare push -> k baar pop = O(n log n), slow
 ```
 
+**Milte-julte (mann ho to):** LC-692 Top K Frequent Words · LC-451 Sort Characters By Frequency
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: MIN-heap of current candidates (har baar sabse chhota nikaalo, uska agla daalo) ──
 
-### ▸ MERGE K SORTED LISTS (LC-23, Hard)  = MIN-HEAP of current heads
+### ▸ MERGE K SORTED LISTS (LC-23, Hard)
 
 **SAWAAL** k sorted linked list di hain. Sabko jod ke ek sorted linked list banao aur uska head lautao.
 
 - **e.g.** `[[1,4,5],[1,3,4],[2,6]] -> [1,1,2,3,4,4,5,6]`
 - **kyun:** har baar teeno ke current head me sabse chhota uthao: 1,1,2,3,4,4,5,6
+- **aur e.g.** `[] -> []` · `[[]] -> []` · `[[2],[1,3]] -> [1,2,3]`
 
 ```
 L1:  1 -> 4 -> 5
@@ -460,7 +489,9 @@ daala :
 ans = 1 1 2 3 4 4 5 6
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -522,16 +553,19 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 }   // heap me max k node (1 per list) -> O(N log k)
 ```
 
+**Milte-julte (mann ho to):** LC-21 Merge Two Sorted Lists · LC-378 Kth Smallest Element in a Sorted Matrix
 
 
-████████████████████████████████████████████████
 
-### ▸ SORT NEARLY-SORTED (k-sorted) ARRAY  = MIN-HEAP size k+1 (sliding buffer)
+████████████████
+
+### ▸ SORT NEARLY-SORTED (k-sorted) ARRAY  = KTH LARGEST ka bhai
 
 **SAWAAL** Ek array diya hai jisme har number apni sahi (sorted) jagah se zyada se zyada k khaane door hai. Poora sorted array lautao.
 
 - **e.g.** `[6,5,3,2,8,10,9], k=3 -> [2,3,5,6,8,9,10]`
 - **kyun:** 2 abhi index 3 pe, sahi jagah index 0 -> 3 door = k ke andar
+- **aur e.g.** `[3,2,1,5,4], k=2 -> [1,2,3,4,5]` · `[2,1,4,3,6,5], k=1 -> [1,2,3,4,5,6]`
 
 ```
 index :   0  1  2  3  4  5  6
@@ -558,7 +592,13 @@ daala : +6      +5      +3      +2      +8      +10     +9       khatam
 ans = 2 3 5 6 8 9 10
 ```
 
-> [!TIP]
+**JOD ↑** upar KTH LARGEST ka bhai.
+- Kth Largest me dabba k tak rakha aur ant me sirf top chahiye tha. Yahan har kadam pe kya nikalna hai, aur dabba kitna bada?
+- copy pe [3,2,1,5,4], k=2 bana: index 0 ka sahi number arr ke pehle kitne khaano me mil jaata hai?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -620,16 +660,17 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 
 
 
-████████████████████████████████████████████████
+████████████████
 
 #### ── FAMILY: TWO-HEAPS (do team, dono top = beech ke border) ──
 
-### ▸ FIND MEDIAN FROM DATA STREAM (LC-295)  = TWO-HEAPS balanced
+### ▸ FIND MEDIAN FROM DATA STREAM (LC-295)
 
 **SAWAAL** Numbers ek-ek karke aate hain (addNum). Kabhi bhi findMedian() bulaya jaaye to ab tak aaye saare numbers ka median lautao. Odd ginti pe beech wala, even pe beech ke do ka average.
 
 - **e.g.** `add 5, 15, 1, 3 -> findMedian = 4.0`
 - **kyun:** sorted 1,3,5,15 -> beech ke do 3,5 -> (3+5)/2 = 4
+- **aur e.g.** `add 1, 2 -> 1.5` · `add 1, 2, 3 -> 2.0` · `add 6, 10, 2, 6, 5 -> 6.0`
 
 ```
 maxH = MAX-heap (chhoti team, sabse bada upar) · minH = MIN-heap (badi team, sabse chhota upar)
@@ -658,7 +699,9 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
        dono top = beech ke 2 border -> median inhi se.
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -748,18 +791,21 @@ public:
 };   // 5 -> 5 · 15 -> 10 · 1 -> 5 · 3 -> farak 2, 5 minHeap me -> {3,1} {5,15} -> 4
 ```
 
+**Milte-julte (mann ho to):** LC-480 Sliding Window Median
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: MAX-heap + greedy (har round sabse zyada wala lagao) ──
 
-### ▸ REORGANIZE STRING (LC-767)  = MAX-HEAP + POP-TWO-AT-A-TIME (TOP K FREQUENT ka cousin)
+### ▸ REORGANIZE STRING (LC-767)  = TOP K FREQUENT ka bhai
 
 **SAWAAL** Ek string s di hai. Uske akshar aise lagao ki koi bhi do paas-paas wale akshar same na hon. Koi bhi ek sahi string lautao, aisa na ban sake to khaali string "".
 
 - **e.g.** `"aab" -> "aba" · "aaab" -> ""`
 - **kyun:** aab: b dono a ke beech · aaab: 3 a alag karne 2 diwaar chahiye, b sirf 1
+- **aur e.g.** `"aaabc" -> "abaca"` · `"vvvlo" -> "vlvov"` · `"aaaabc" -> ""` (koi bhi sahi string chalegi)
 
 ```
 MAX-heap {count, char}: sabse zyada count upar
@@ -786,7 +832,9 @@ daala : +{1,b}     +{3,a}     phir +{2,a}   akela {2,a}: 2 > 1 -> ""
 ans: "aab" -> "aba" · "aaab" -> ""
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -877,18 +925,21 @@ string reorganizeString(string s) {
 }   // "aaabbb" -> ba, baba, bababa · "aaab" -> ab, (2,a) akela count 2 -> ""
 ```
 
+**Milte-julte (mann ho to):** LC-1054 Distant Barcodes · LC-621 Task Scheduler
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: MIN-heap + vis[] (lazy delete) ──
 
-### ▸ THROTTLING — MIN UTHAO, PADOSI HATAO (Amazon OA)  = MIN-HEAP {val,idx} + vis[] (lazy skip)
+### ▸ THROTTLING — MIN UTHAO, PADOSI HATAO (Amazon OA)
 
 **SAWAAL** responseTimes[] diya hai. Har kadam pe bache hue numbers me se sabse chhota uthao (barabar ho to chhota index), use jawab me jodo, aur use aur uske dono padosi (i-1, i+1, jo bache hon) hata do. Ant me kul jod lautao.
 
 - **e.g.** `[4,2,9,1,7,3] -> 6`
 - **kyun:** 1 uthaya (9,7 hate) · 2 uthaya (4 hata) · 3 uthaya -> 1+2+3 = 6
+- **aur e.g.** `[2,1,3,4,5,2] -> 7` · `[1,2,3] -> 4` · `[5,5,5] -> 10`
 
 ```
 index:   0   1   2   3   4   5
@@ -929,7 +980,9 @@ hata hua = vis true tha, pop karke chhoda
 ans = 1 + 2 + 3 = 6
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -991,5 +1044,7 @@ long long totalResponseTime(vector<int> &responseTimes) {
     return ans;
 }   // O(n log n). heap se beech ka element nikaal nahi sakte -> vis[] se pop pe skip
 ```
+
+**Milte-julte (mann ho to):** LC-2593 Find Score of an Array After Marking All Elements
 
 

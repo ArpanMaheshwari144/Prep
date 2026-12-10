@@ -12,14 +12,15 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ ASSIGN COOKIES (LC-455)  = greedy intro (sort + 2-pointer)
+### ▸ ASSIGN COOKIES (LC-455)
 
 **SAWAAL** g[] me har bachche ki bhookh (greed) aur s[] me har cookie ka size diya hai. Bachcha khush tab hota hai jab cookie ka size uski bhookh se kam na ho, aur ek bachche ko zyada se zyada ek cookie milti hai. Zyada se zyada kitne bachche khush kar sakte ho, wo lautao.
 
 - **e.g.** `g=[1,2,3], s=[1,1] -> 1`
 - **kyun:** dono cookie size 1 -> sirf greed-1 wala khush
+- **aur e.g.** `g=[1,2], s=[1,2,3] -> 2` · `g=[10,9,8,7], s=[5,6,7,8] -> 2`
 
 ```
 bachche (bhookh):  1    2    3
@@ -27,7 +28,9 @@ cookie (size)   :  1    1
 cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi -> 1
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. sheet wala input: g = [1,2,3], s = [1,1]. pehle kya karoge dono ka? karke likho.
 > 2. bachcha pointer aur cookie pointer pehle pe, count 0.
@@ -69,16 +72,19 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-881 Boats to Save People · LC-2410 Maximum Matching of Players With Trainers
 
 
-████████████████████████████████████████████████
 
-### ▸ JUMP GAME (LC-55)  = greedy REACHABILITY (farthest-reach track)
+████████████████
+
+### ▸ JUMP GAME (LC-55)
 
 **SAWAAL** nums[i] batata hai ki index i se zyada se zyada kitne kadam aage kood sakte ho. Index 0 se shuru karke kya aakhri index tak pahunch sakte ho? true ya false lautao.
 
 - **e.g.** `[2,3,1,1,4] -> true · [3,2,1,0,4] -> false`
 - **kyun:** 0->1->4 pahunche · doosre me har raasta index 3 (value 0) pe atakta
+- **aur e.g.** `[0] -> true` · `[1,0,1] -> false`
 
 ```
 [2,3,1,1,4]   index:  0  1  2  3  4
@@ -89,7 +95,9 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
               i+nums: 3  3  3  3      -> sab 3 pe rukte, 4 tak koi nahi -> false
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 >
 > **FARTHEST YAAD NA AAYE TO: BRUTE SE SEEDHI** (Arpan, 7-Dec raat)
@@ -142,16 +150,19 @@ bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte
 //   rang)
 ```
 
+**Milte-julte (mann ho to):** LC-1306 Jump Game III · LC-1871 Jump Game VII
 
 
-████████████████████████████████████████████████
 
-### ▸ JUMP GAME II (LC-45)  = JUMP GAME ka bhai: farthest wahi, par RANGE (l, r) me chalo, har range = ek jump
+████████████████
+
+### ▸ JUMP GAME II (LC-45)  = JUMP GAME ka bhai
 
 **SAWAAL** nums[i] batata hai ki index i se zyada se zyada kitne kadam aage kood sakte ho. Index 0 se aakhri index tak KAM SE KAM kitni chhalaang lagti hai? (pahunchna pakka hai.)
 
 - **e.g.** `[2,3,1,1,4] -> 2` (copy wala: `[2,3,1,4,1,1,1,2] -> 3`)
 - **kyun:** 0 se 1 pe, 1 se seedha 4 (last) pe = 2 chhalaang
+- **aur e.g.** `[2,3,0,1,4] -> 2` · `[0] -> 0` · `[1,2,3] -> 2`
 
 **Jump game I se farak:** wahan har index pe sirf `maxReach` badhaya. Yahan har `i` pe `jumps++` kiya to har khaana gin jaayega (`[2,3,1,1,4]` pe 4-5, jawab 2). Ek chhalaang = ek RANGE: jitne index ek jump me pahunch sakte, wo sab ek saath.
 
@@ -170,7 +181,13 @@ index:   0 | 1  2 | 3  4 | 5  6  7
        shuru  jump 1  jump 2  jump 3
 ```
 
-> [!TIP]
+**JOD ↑** upar JUMP GAME ka bhai.
+- Jump game me sirf haan / na tha. Yahan ginti chahiye: har index pe jumps++ kiya to kya ginega?
+- copy pe [2,3,1,1,4] chala: pehli chhalaang me kaun-kaun se index pahunch me aaye? doosri chhalaang kahan se kahan tak?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. sheet wala input: [2,3,1,4,1,1,1,2]. index aur nums likho. har index pe chhalaang gino to kitna aata?
 > 2. shuru ki range likho (l, r), jumps 0.
@@ -195,16 +212,19 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1326 Minimum Number of Taps to Open to Water a Garden · LC-1024 Video Stitching
 
 
-████████████████████████████████████████████████
 
-### ▸ NON-OVERLAPPING INTERVALS (LC-435)  = greedy interval-scheduling (keep SMALLER-END) · MERGE INTERVALS ka bhai (sort + overlap check)
+████████████████
+
+### ▸ NON-OVERLAPPING INTERVALS (LC-435)  = MERGE INTERVALS ka bhai
 
 **SAWAAL** intervals[] diye hain. Kam se kam kitne interval hatane padenge taaki bache hue koi bhi do interval overlap na karein, wo lautao. Sirf chhoona (ek ka end = doosre ka start) overlap nahi maana jaata.
 
 - **e.g.** `[[1,2],[2,3],[3,4],[1,3]] -> 1`
 - **kyun:** [1,3] hatao -> [1,2],[2,3],[3,4] sirf chhoote, overlap nahi
+- **aur e.g.** `[[1,2],[1,2],[1,2]] -> 2` · `[[1,2],[2,3]] -> 0`
 
 ```
 time:    1   2   3   4
@@ -214,7 +234,9 @@ time:    1   2   3   4
 [1,3]    |-------|        <- [1,2] aur [2,3] dono se takraata, ise hatao -> 1
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -289,16 +311,19 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 //   (alt: END pe sort -> pehla wala hamesha chhota-end -> ye if gayab)
 ```
 
+**Milte-julte (mann ho to):** LC-452 Minimum Number of Arrows to Burst Balloons · LC-646 Maximum Length of Pair Chain
 
 
-████████████████████████████████████████████████
 
-### ▸ GAS STATION (LC-134)  = greedy running-tank + reset-start
+████████████████
+
+### ▸ GAS STATION (LC-134)
 
 **SAWAAL** N petrol pump gol ghere me hain. gas[i] = pump i pe milne wala petrol, cost[i] = pump i se agle pump tak ka kharcha. Kis pump se shuru karke poora chakkar laga sakte ho, wo index lautao. Na laga sako to -1.
 
 - **e.g.** `gas=[1,2,3,4,5], cost=[3,4,5,1,2] -> 3`
 - **kyun:** index 3 se tank 3, 6, 4, 2, 0 -> kabhi minus nahi, chakkar poora
+- **aur e.g.** `gas=[2,3,4], cost=[3,4,3] -> -1` · `gas=[5,1,2,3,4], cost=[4,4,1,5,1] -> 4`
 
 **DRY-RUN**
 ```
@@ -314,7 +339,9 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
    kyeNegativeHua 0 >= 0 -> return index = 3
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. sheet wala input: gas = [1,2,3,4,5], cost = [3,4,5,1,2]. har pump ka net likho.
 > 2. start index 0, tank 0. aur kya jaanna padega ki chakkar kisi bhi start se ho sakta ya bilkul nahi? kitne jod rakhoge, khud soch.
@@ -356,16 +383,19 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 // cookies / jump / interval se FARAK: sort NAHI. circular + 2 accumulator (possible? + start kahan)
 ```
 
+**Milte-julte (mann ho to):** LC-53 Maximum Subarray (wahi minus pe reset)
 
 
-████████████████████████████████████████████████
 
-### ▸ TASK SCHEDULER (LC-621)  = greedy IDLE-SLOTS (most-frequent frame)
+████████████████
+
+### ▸ TASK SCHEDULER (LC-621)
 
 **SAWAAL** tasks me kaam diye hain (har akshar ek kaam, har kaam 1 unit time). Ek hi kaam dobara karne se pehle beech me kam se kam n unit ka gap chahiye (khaali baith sakte ho). Saare kaam khatam karne me kam se kam kitna kul time lagega (khaali time bhi milake), wo lautao.
 
 - **e.g.** `[A,A,A,B,B,B], n=2 -> 8`
 - **kyun:** A B idle A B idle A B = 8 unit
+- **aur e.g.** `[A,C,A,B,D,B], n=1 -> 6` · `[A,A,A,B,B,B], n=3 -> 10`
 
 ### DRY-RUN
 
@@ -392,7 +422,9 @@ tasks=[A,A,A,B,B,B], n=2
    GALAT:  A _ _ A _ _ A _ _     (aakhri A ke baad gadda NAHI)
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: tasks = [A,A], n = 2 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -444,18 +476,22 @@ int leastInterval(vector<char> &tasks, int n) {
 // alt: max-heap by freq + cooldown-queue (jab "actual schedule" poochein)
 ```
 
+**Milte-julte (mann ho to):** LC-767 Reorganize String · LC-358 Rearrange String k Distance Apart
 
 
-████████████████████████████████████████████████
 
-### ▸ PARTITION LABELS (LC 763)
+████████████████
+
+### ▸ PARTITION LABELS (LC-763)
 
 **SAWAAL** String s (a-z). Jitne zyada tukde ho sakein utne kaato, shart: har akshar sirf EK tukde me aaye. Har tukde ki lambai lautao, kram me.
 
 - **e.g.** `"ababcbacadefegdehijhklij" -> [9,7,8] · "eccbbbbdec" -> [10] · "abac" -> [3,1]`
 - **kyun:** "ababcbaca" | "defegde" | "hijhklij" (a, b, c sirf pehle me) · e shuru me bhi aakhir me bhi -> poori ek
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. sheet wala input: s = "ababcc". index aur s likho. pehla 'a' jis tukde me hai, wo tukda kam se kam kahan tak khinchega taaki a kisi aur tukde me na jaaye? har akshar ke baare me kya pehle se pata ho to ye turant bata do?
 > 2. pehla tukda kam se kam kahan tak jaayega?
@@ -515,3 +551,5 @@ tukda 2: i=4, end = mp[c] = 5
 
 ans = [4, 2]
 ```
+
+**Milte-julte (mann ho to):** LC-56 Merge Intervals
