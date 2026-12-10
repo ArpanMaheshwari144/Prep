@@ -64,11 +64,16 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
         totalSum += it;                     // pehle poora total
     for (int i = 0; i < nums.size(); i++) {
         int rightSum = totalSum - leftSum - nums[i];   // ★ right = total - left - khud
-                                                       //   e.g. [1,7,3,6,5,6], i=3: 28 - 11 - 6 = 11 = left 11 -> jawab 3
+                                                       //   e.g. [1,7,3,6,5,6]  (sahi jawab 3), totalSum = 28:
+                                                       //     i=2: leftSum 1+7 = 8, rightSum = 28 - 8 - 3 = 17 -> barabar nahi
+                                                       //     i=3: leftSum 8+3 = 11, rightSum = 28 - 11 - 6 = 11 -> barabar -> 3
+                                                       //     nums[i] nahi ghataya: i=3 pe rightSum = 28 - 11 = 17 != 11, aage bhi nahi -> -1 (GALAT)
         if (leftSum == rightSum)
             return i;                       // pehla aisa index
         leftSum += nums[i];                 // ★ leftSum BAAD me: check ke baad hi khud ko left me jodo
-                                            //   e.g. [2,1,-1]: i=0 pe left 0, right 2-0-2 = 0 -> 0 sahi. Pehle joda to left 2 != right 0 -> -1
+                                            //   e.g. [2,1,-1]  (sahi jawab 0), totalSum = 2:
+                                            //     i=0: leftSum 0 (left me koi nahi), rightSum = 2 - 0 - 2 = 0 -> barabar -> 0
+                                            //     pehle joda: i=0 pe leftSum 2, rightSum 2 - 2 - 2 = -2 -> nahi; aage bhi nahi -> -1 (GALAT)
     }
     return -1;
 }
@@ -136,7 +141,11 @@ vector<int> productExceptSelf(vector<int> &nums) {
     for (int i = 0; i < n; i++) {
         left[i] = prod;                     // ★ ASSIGN PEHLE
         prod *= nums[i];                    // ★ UPDATE BAAD: warna khud ka element bhi product me
-                                            //   e.g. [1,2,3,4]: left = [1,1,2,6] (khud ke bina); pehle guna kiya to [1,2,6,24] = khud bhi andar
+                                            //   e.g. [1,2,3,4]  (sahi left = [1,1,2,6]):
+                                            //     i=0: left[0] = prod 1, phir prod = 1*1 = 1
+                                            //     i=1: left[1] = 1, prod = 1*2 = 2
+                                            //     i=2: left[2] = 2, prod = 2*3 = 6  ·  i=3: left[3] = 6
+                                            //     pehle guna: left = [1,2,6,24] -> khud bhi andar (GALAT)
     }
     prod = 1;                               // reset: left-pass ka bacha product saath mat lao
     for (int i = n - 1; i >= 0; i--) {      // peeche se: n-1 se 0 tak
@@ -259,7 +268,11 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
     for (auto &it : nums) {
         sum += it;                          // pehle sum += , PHIR rem nikaalo
         int rem = ((sum) % k + k) % k;      // ★ +k phir %k: negative sum ka % negative aata
-                                            //   e.g. [-1,2], k=2: sum -1 -> rem 1, sum 1 -> rem 1 -> [2] gina = 1. Fix bina rem -1 aur 1 alag -> 0
+                                            //   e.g. [-1,2], k=2  (sahi jawab 1: [2]):
+                                            //     shuru: mp[0] = 1
+                                            //     sum = -1: rem = (-1 % 2 + 2) % 2 = 1 -> mp[1] = 0 -> count 0, mp[1] = 1
+                                            //     sum = 1: rem 1 -> mp[1] = 1 -> count 1 ([2])
+                                            //     +k nahi: pehla rem -1, doosra 1 -> match nahi -> 0 (GALAT)
         count += mp[rem];                   // = subarray-sum-k, bas KEY = remainder (sum ki jagah)
         mp[rem]++;
     }
@@ -318,7 +331,11 @@ int subarrayXorK(vector<int> &nums, int k) {
     for (auto &it : nums) {
         xorr ^= it;                         // abhi tak ka XOR
         count += mp[xorr ^ k];              // ★ pichhla XOR jo chahiye, kitni baar dikha
-                                            //   e.g. [5,6], k=6: i=1 pe xorr 3, 3^6 = 5 -> pehle 5 dikha tha -> [6] gina (a ^ b = k  <=>  a = b ^ k)
+                                            //   e.g. [5,6], k=6  (sahi jawab 1: [6]):
+                                            //     shuru: mp[0] = 1
+                                            //     it=5: xorr 5, xorr ^ k = 5^6 = 3 -> mp[3] = 0 -> count 0, mp[5] = 1
+                                            //     it=6: xorr 5^6 = 3, 3^6 = 5 -> mp[5] = 1 -> count 1  (a ^ b = k  <=>  a = b ^ k)
+                                            //     mp[xorr] dekha: mp[5] = 0, mp[3] = 0 -> 0 (GALAT)
         mp[xorr]++;                         // abhi wala map me, lookup ke BAAD
     }
     return count;
@@ -432,9 +449,16 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
         if (arr[i] == K)
             lastK = i;
         if (lastK > lastWall)               // ★ guard: warna lastK - lastWall NEGATIVE ([5,3,5] pe dikhta)
-                                            //   e.g. [5,3,5], K=3: i=2 pe lastWall=2, lastK=1 -> 1-2 = -1. Guard bina total -1 (sahi 1)
+                                            //   e.g. [5,3,5], K=3  (sahi jawab 1: [3]):
+                                            //     i=0 (5): lastWall 0, lastK -1 -> lastK < lastWall -> kuch nahi
+                                            //     i=1 (3): lastK 1 -> 1 - 0 = 1 -> count 1
+                                            //     i=2 (5): lastWall 2 -> lastK 1 < lastWall 2 -> kuch nahi
+                                            //     guard nahi: -1 + 1 + -1 = -1 (GALAT)
             count += lastK - lastWall;      // start choices = lastWall+1 .. lastK
-                                            //   e.g. [1,3,2], K=3: i=2 pe lastWall=-1, lastK=1 -> start 0,1 = 2 ([1,3,2],[3,2]). Poora 4 (brute se bhi 4)
+                                            //   e.g. [1,3,2], K=3  (sahi jawab 4):
+                                            //     i=1 (3): lastWall -1, lastK 1 -> 1 - (-1) = 2 ([1,3], [3]) -> count 2
+                                            //     i=2 (2): lastK 1 -> 2 ([1,3,2], [3,2]) -> count 4
+                                            //     i - lastWall gina: 1 + 2 + 3 = 6 ([1], [2] bhi gin liye, unka max 3 nahi) (GALAT)
     }
     return count;
 }
@@ -516,7 +540,10 @@ vector<int> corpFlightBookings(vector<vector<int>> &bookings, int n) {
         int count = it[2];
         diff[start] += count;               // yahan se shuru
         diff[end + 1] -= count;             // ★ +1: last din bhi inclusive, uske AGLE din se hatao
-                                            //   e.g. [[1,2,10]], n=3: diff[1]+=10, diff[3]-=10 -> [10,10,0]; diff[2] pe ghataya to din 2 chhoot jaata
+                                            //   e.g. bookings [[1,2,10]], n=3  (sahi jawab [10,10,0]):
+                                            //     diff[1] += 10, diff[3] -= 10 -> diff = [0,10,0,-10,0]
+                                            //     cummSum: flight 1 = 10, flight 2 = 10, flight 3 = 0
+                                            //     diff[end] (2) pe ghataya: [10,0,0] -> flight 2 chhoot gayi (GALAT)
     }
     vector<int> ans;
     int cummSum = 0;                        // chalti-sum abhi khaali

@@ -117,7 +117,11 @@ int removeDuplicates(vector<int> &nums) {
     while (fast < nums.size()) {
         if (nums[slow] != nums[fast]) {     // naya unique mila (compare nums[slow] se)
             slow++;                         // ★ slow++ PEHLE: duplicate slot pe (move zeroes se ULTA)
-                                            //   e.g. [1,1,2]: fast=2 pe naya 2. slow++ pehle -> nums[1]=2 -> [1,2,2]. Overwrite pehle kiya to nums[0] mita -> [2,1,2]
+                                            //   e.g. [1,1,2]  (sahi: nums = [1,2,..], jawab 2):
+                                            //     shuru: slow=0 (nums[0] = 1)
+                                            //     fast=1 (1): same -> kuch nahi
+                                            //     fast=2 (2): naya -> slow++ -> slow=1, nums[1] = 2 -> [1,2,2]
+                                            //     ulta (pehle likho, phir slow++): nums[0] = 2 -> [2,1,2], pehla 1 mit gaya (GALAT)
             nums[slow] = nums[fast];        // overwrite BAAD
         }
         fast++;                             // fast har baar
@@ -362,7 +366,11 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
     while (left <= right) {
         if (s[left] != s[right])            // mismatch: left delete YA right delete, koi ek bane -> true
             return isPalindrome(s, left + 1, right) || isPalindrome(s, left, right - 1);
-                                            //   e.g. "aab": a != b. left delete -> "ab" nahi; right delete -> "aa" haan. "baa" me ulta: sirf left delete chalta
+                                            //   e.g. "aab"  (sahi jawab true):
+                                            //     left=0 (a), right=2 (b): alag
+                                            //     left delete -> left+1..right = "ab": palindrome nahi
+                                            //     right delete -> left..right-1 = "aa": palindrome -> true
+                                            //     sirf left delete dekha -> false (GALAT). "baa" me ulta: wahan sirf left delete bachata
         left++;
         right--;
     }
@@ -522,7 +530,11 @@ int maxArea(vector<int> &height) {
         int area = width * min(height[low], height[high]);   // area = chhoti height x width
         max_area = max(max_area, area);
         if (height[low] < height[high])     // ★ CHHOTI height wala andar (wahi bottleneck)
-                                            //   e.g. [1,8,6,8]: chhoti (1) hatao -> 8..8 = 8*2 = 16. Ulta badi hatai to 16 kabhi nahi milta, jawab 3
+                                            //   e.g. [1,8,6,8]  (sahi jawab 16):
+                                            //     low=0 (1), high=3 (8): area = width 3 * chhoti 1 = 3 -> 1 chhoti, low++
+                                            //     low=1 (8), high=3 (8): area = 2 * 8 = 16  <- jawab
+                                            //     low=1 (8), high=2 (6): area = 1 * 6 = 6
+                                            //     ulta (badi hatao): high 3 -> 2 -> 1, area 3, 2, 1 -> jawab 3 (GALAT)
             low++;
         else                                // barabar height -> high-- (else)
             high--;
@@ -743,7 +755,10 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
     for (int i = 0; i < nums.size(); i++) { // har number ek baar FIX
         if (i > 0 && nums[i] == nums[i - 1])
             continue;                       // ★ skip 1/3: duplicate FIXED (i>0 pehle, warna nums[-1])
-                                            //   e.g. [-1,-1,0,1]: skip nahi to i=0 aur i=1 dono -1 fix karke [-1,0,1] DO baar
+                                            //   e.g. [-1,-1,0,1] (sorted)  (sahi jawab [[-1,0,1]]):
+                                            //     i=0 (-1) fix: low/high me 0 + 1 = 1 mila -> [-1,0,1]
+                                            //     i=1 (-1): nums[1] == nums[0] -> continue (skip)
+                                            //     skip nahi: i=1 pe bhi 0 + 1 mila -> [-1,0,1] DO baar (GALAT)
         int low = i + 1, high = nums.size() - 1, sum = -nums[i];   // low=i+1 : fixed ke baad wale hi
         while (low < high) {                // < : low==high ek element; sum=-fixed = 2SUM-II
             if (nums[low] + nums[high] == sum) {
@@ -914,13 +929,20 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
         }
     }
     while (i >= 0) {                        // optional: nums1 ke bache pehle se apni jagah pe hain
-                                            //   e.g. [1,2,3,0,0,0] + [4,5,6]: loop ke baad j=-1, i=2 -> 1,2,3 pehle se apni jagah
+                                            //   e.g. nums1=[1,2,3,0,0,0], nums2=[4,5,6]  (sahi jawab [1,2,3,4,5,6]):
+                                            //     main loop: 6, 5, 4 peeche likhe -> j = -1 pe ruka, i = 2 baaki
+                                            //     ye loop: 3, 2, 1 apni hi jagah pe dobara likhe -> kuch nahi badla
+                                            //     ye loop hatao: tab bhi [1,2,3,4,5,6] (galat nahi, isliye optional)
         nums1[k] = nums1[i];
         i--;
         k--;
     }
     while (j >= 0) {                        // ★ zaroori: nums2[j] (nums1[j] NAHI), ye abhi copy nahi hue
-                                            //   e.g. [4,5,6,0,0,0] + [1,2,3]: main loop ke baad i=-1, j=2 (1,2,3 baaki). Ye loop nahi to [4,5,6,4,5,6]
+                                            //   e.g. nums1=[4,5,6,0,0,0], nums2=[1,2,3]  (sahi jawab [1,2,3,4,5,6]):
+                                            //     main loop: 6, 5, 4 peeche gaye -> i = -1 pe ruka
+                                            //     j = 2 abhi baaki: 1, 2, 3 copy hi nahi hue
+                                            //     ye loop: 3, 2, 1 aage ke khaali slot me -> [1,2,3,4,5,6]
+                                            //     ye loop nahi: [4,5,6,4,5,6] (GALAT)
         nums1[k] = nums2[j];
         j--;
         k--;
@@ -996,7 +1018,11 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
         else if (nums[mid] == 2) {
             swap(nums[mid], nums[high]);
             high--;                         // ★ mid++ NAHI: high se aaya element unknown, dobara check
-                                            //   e.g. [1,2,0]: mid=1 pe 2 <-> 0 swap -> [1,0,2]; mid++ kiya to 0 bina dekhe chhoot gaya -> [1,0,2] (sahi [0,1,2])
+                                            //   e.g. [1,2,0]  (sahi jawab [0,1,2]):
+                                            //     mid=0 (1): sirf mid++
+                                            //     mid=1 (2): high=2 (0) se swap -> [1,0,2], high=1, mid wahi 1
+                                            //     mid=1 (0): low=0 se swap -> [0,1,2]
+                                            //     mid++ kiya: mid=2 > high=1, loop band, 0 dekha hi nahi -> [1,0,2] (GALAT)
         }
     }
 }
@@ -1338,7 +1364,11 @@ void solve(int i, int j, const string &s, int &count) {   // ★ &count : warna 
         i--;                                // dono taraf phailo
         j++;
         count++;                            // ★ HAR match = ek naya palindrome (ant me ek baar nahi)
-                                            //   e.g. "aaa", center i=1: "a" +1, phir "aaa" +1 -> do. Poora "aaa" = 6
+                                            //   e.g. "aaa"  (sahi jawab 6):
+                                            //     i=0: odd "a" -> count 1  ·  even "aa" -> count 2
+                                            //     i=1: odd "a" -> 3, phail ke "aaa" -> 4  ·  even "aa" -> 5
+                                            //     i=2: odd "a" -> 6
+                                            //     har center pe ant me ek hi count++: "aaa" chhoot gaya -> 5 (GALAT)
     }
 }
 
