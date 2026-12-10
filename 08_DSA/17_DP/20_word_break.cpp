@@ -25,9 +25,46 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+bool solve(int index, string s, unordered_set<string> &st, vector<int> &dp)
+{
+    if (index >= s.size())
+    {
+        return true;
+    }
+
+    if (st.find(s) != st.end())
+    {
+        return dp[index] = true;
+    }
+
+    if (dp[index] != -1)
+    {
+        return dp[index];
+    }
+
+    for (int i = 1; i <= s.size(); i++)
+    {
+        string temp = s.substr(index, i);
+        if (st.find(temp) != st.end() && solve(index + i, s, st, dp))
+        {
+            return dp[index] = true;
+        }
+    }
+    return dp[index] = false;
+}
+
 bool wordBreak(string s, vector<string> &wordDict)
 {
-    
+    int n = s.size();
+    unordered_set<string> st;
+    for (auto &it : wordDict)
+    {
+        st.insert(it);
+    }
+
+    vector<int> dp(n + 1, -1);
+
+    return solve(0, s, st, dp);
 }
 
 // ---------- checker (ise mat chhed) ----------
