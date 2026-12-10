@@ -6,7 +6,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 ```
 SAFAR (March: khaali folder)  ->  aaj (10-Dec)
   Java + Spring poora · LLD 11 · 6 project
-  HLD: 24/24 design POORA (main file + hand notes, sabka round + API; aakhri 11 docs 6-Dec) · har file: Ek nazar -> FR / NFR / Numbers / API -> kadam · 19 foundation · 7 hands-on · agla NAYA design: Google Maps
+  HLD: 24/24 design POORA (main file + hand notes, sabka round + API; aakhri 11 docs 6-Dec) · har file: Ek nazar -> FR / NFR / Numbers / API -> kadam · 19 foundation · 7 hands-on · NAYA: 25 Google Maps (10-Dec, 4 kadam)
   DSA: 19 pattern + OA ginti · 199 problem + 187 REDO = 386 .cpp · pattern sheet (23 file, 194 sawaal) · CODE KA DHAANCHA (8-Dec)
   STAR 12 kahani · PR review framework · DB internals
 
@@ -46,8 +46,8 @@ ROZ KA KRAM (10-Dec se)
 
 ---
 
-# 2. [HLD](04_HLD) — tera strong zone · 24/24 design POORA
-**Kya:** 24 poore design (scene-mock se bane, hand notes = sach, main file unse; cross-question usi kadam me) + neev (19 foundations) + hands-on demo. &nbsp; **Kyu:** JP ka pura ek round; tera favourite — yahan sabse confident.
+# 2. [HLD](04_HLD) — tera strong zone · 24/24 design POORA + 25 Google Maps (naya)
+**Kya:** 24 poore design + naya Google Maps (scene-mock se bane, hand notes = sach, main file unse; cross-question usi kadam me) + neev (19 foundations) + hands-on demo. &nbsp; **Kyu:** JP ka pura ek round; tera favourite — yahan sabse confident.
 
 - ★★ **MAIN FILE** ([SYSTEM_DESIGNS](04_HLD/SYSTEM_DESIGNS)) — poora design: Ek nazar (box dhaancha + chain) -> FR / NFR / Numbers / API -> kadam (round ke cross-Q apne kadam me "Ek aur jawab"), diagram. **POORA** = FR se ant tak + API.
   - [01 url-shortener](04_HLD/SYSTEM_DESIGNS/01_url_shortener/01_url_shortener.md) — **POORA** (FR se ant tak + API)
@@ -74,6 +74,7 @@ ROZ KA KRAM (10-Dec se)
   - [22 Where Is My Train (bina net / GPS ke train kahan)](04_HLD/SYSTEM_DESIGNS/22_where_is_my_train/22_where_is_my_train.md) — **POORA** (FR se ant tak + API)
   - [23 Yelp search (5 km ke andar burger)](04_HLD/SYSTEM_DESIGNS/23_yelp_search/23_yelp_search.md) — **POORA** (FR se ant tak + API)
   - [24 Zomato (Whitefield ke PG se Burger Singh)](04_HLD/SYSTEM_DESIGNS/24_zomato/24_zomato.md) — **POORA** (FR se ant tak + API)
+  - [★25 Google Maps (Whitefield se Wilson Garden, NAYA 10-Dec)](04_HLD/SYSTEM_DESIGNS/25_google_maps/25_google_maps.md) — padhai + FR / NFR / API + 4 kadam (Silk Board ka truck, 50 lakh phone, metro upar jam neeche, galat mod)
 
 - ★★ **HAND NOTES** — Arpan ke shabd, revision yahin se.
   - [01 URL (token counter)](04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
@@ -100,6 +101,7 @@ ROZ KA KRAM (10-Dec se)
   - [22 Where Is My Train (patri, tower)](04_HLD/SYSTEM_DESIGNS/22_where_is_my_train/TRAIN_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [23 Yelp (5 km ke andar burger)](04_HLD/SYSTEM_DESIGNS/23_yelp_search/YELP_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [24 Zomato (Whitefield ke PG se Burger Singh)](04_HLD/SYSTEM_DESIGNS/24_zomato/ZOMATO_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
+  - [25 Google Maps (Silk Board, metro, galat mod)](04_HLD/SYSTEM_DESIGNS/25_google_maps/GOOGLE_MAPS_HAND_NOTES.md) — FR / NFR / API + 4 kadam (10-Dec)
 
 
 - **[FOUNDATIONS](04_HLD/FOUNDATIONS)** — building-blocks (har design inhi se bante) — [01 hld-kya-hai](04_HLD/FOUNDATIONS/01_hld_kya_hai.md) · [02 capacity-estimation](04_HLD/FOUNDATIONS/02_capacity_estimation.md) · [03 load-balancing](04_HLD/FOUNDATIONS/03_load_balancing.md) · [04 caching](04_HLD/FOUNDATIONS/04_caching.md) · [05 replication](04_HLD/FOUNDATIONS/05_database_replication.md) · [06 sharding](04_HLD/FOUNDATIONS/06_database_sharding.md) · [07 message-queues](04_HLD/FOUNDATIONS/07_message_queues.md) · [08 CAP](04_HLD/FOUNDATIONS/08_cap_theorem.md) · [09 db-what-when](04_HLD/FOUNDATIONS/09_databases_what_when.md) · [10 ms-communication](04_HLD/FOUNDATIONS/10_ms_communication.md) · [11 reliability/SPOF](04_HLD/FOUNDATIONS/11_reliability_spof_cloud.md) · [12 elasticsearch](04_HLD/FOUNDATIONS/12_elasticsearch_search.md) · [13 snowflake-id](04_HLD/FOUNDATIONS/13_distributed_id_snowflake.md) · [14 jab-ilaaj-hi-bimari-bane](04_HLD/FOUNDATIONS/14_jab_ilaaj_hi_bimari_bane.md) · [15 CDN](04_HLD/FOUNDATIONS/15_cdn.md) · [16 DNS](04_HLD/FOUNDATIONS/16_dns.md) · [17 WAF](04_HLD/FOUNDATIONS/17_waf.md) · [18 monitoring](04_HLD/FOUNDATIONS/18_monitoring.md) · [19 url-browser-journey](04_HLD/FOUNDATIONS/19_url_browser_journey.md)

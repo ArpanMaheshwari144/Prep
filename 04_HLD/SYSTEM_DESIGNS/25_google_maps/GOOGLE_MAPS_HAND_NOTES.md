@@ -6,6 +6,41 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 
 ████████████████████████████████████████████████
 
+## Ek nazar: dhaancha + dikkat chain
+
+Round me sabse pehle ye, phir FR / NFR isi se. (Pehle se aaya: shehar ke hisse = Uber; Kafka + worker = Kafka; S3 + CDN = YouTube / Netflix.)
+
+```
+                         POST /route (from, to)
+  +------------------+ ------------------------> +-----------------+     +------------------------------+
+  | Arpan ka phone   |                           |  Route server   | --> | Graph: chauraha + sadak      |
+  | (Whitefield)     | <------------------------ |  2-3 raaste,    |     | + pehle se bane SHORTCUT     |
+  |                  |   2-3 raaste + ETA        |  ETA se sort    |     | wazan = abhi ka waqt         |
+  |                  |                           +-----------------+     +------------------------------+
+  |                  |                                                                ^
+  |                  |  har kuch sec: location + speed                                | har sadak ki
+  |                  | ---------------> +-------+    +---------------------------+    | speed -> wazan
+  |                  |                  | Kafka | -> | Worker: cell ke hisaab se |----+
+  |                  |                  +-------+    | jodo, metro / jam alag,   |
+  |                  |                               | + pichhle hafton ka pattern|
+  |                  |   GET /tile/{zoom}/{x}/{y}    +---------------------------+
+  |                  | <------- CDN <------- S3 (pehle se bane tile)
+  +------------------+
+
+ 0a  har request pe aadha shehar ghoomna (Dijkstra)   ->  pehle se SHORTCUT, request pe sirf bade road (Contraction Hierarchies)
+ 0b  2-3 raaste kaise                                 ->  pehla raasta mehenga karo, phir dhoondho; milte-julte hatao; ETA se sort
+ 0c  map ki tasveer kahan se                          ->  zoom ke chaukor TILE, pehle se bane, S3 -> CDN (YouTube jaisa)
+ 0d  laal / hara aur ETA                              ->  phone ki live speed -> sadak ka wazan + pichhle hafton ka pattern
+ 1   Silk Board pe truck palta, raat ka shortcut purana ->  dost ko itla: fase phone ki live speed se wazan abhi badlo
+ 2   50 lakh phone, har 2 sec chitthi                  ->  shehar ke hisse (cell) · laal batti / highway pe kam bhejo · Kafka + worker batch
+ 3   upar metro 60 km/h, neeche jam                    ->  metro me jam nahi lagta: chaal se group alag (mode detection) + line se milao
+ 4   baaton me galat mod, Domlur ki gali               ->  lagaataar location se pakdo, aakhri point se naya raasta (rerouting)
+```
+
+**Arpan ka nichod:** "Google Maps sach me itna hi hai; andar koi itna gehra nahi jaayega kyunki algo public hi nahi. HLD me daava koi nahi kar sakta, company ka design public nahi, isliye sahi jawab ek nahi."
+
+████████████████████████████████████████████████
+
 ## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 Google Maps pe chala ke (Arpan, 10-Dec):
