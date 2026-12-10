@@ -738,7 +738,12 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
         else if (candidate != nums[i]) {
             count--;                        // != candidate -> count--
             if (count == 0) {               // ★ 0 pe RESET (chhoda to -1 me jaata, reset kabhi nahi = BUG)
-                                            //   e.g. [2,2,1,1,1]: 1,2,1,0 -> reset, candidate 1 -> 1. Reset nahi to count -1 me, candidate 2 hi (galat)
+                                            //   e.g. [2,2,1,1,1]  (sahi jawab 1):
+                                            //     shuru: candidate 2, count 1
+                                            //     i=1 (2): same -> count 2  ·  i=2 (1): alag -> count 1
+                                            //     i=3 (1): alag -> count 0 -> RESET: candidate = 1, count = 1
+                                            //     i=4 (1): same -> count 2  ->  jawab 1
+                                            //     reset na ho: i=3 pe count 0, i=4 pe -1, candidate 2 hi reh gaya -> jawab 2 (GALAT)
                 candidate = nums[i];
                 count = 1;
             }
