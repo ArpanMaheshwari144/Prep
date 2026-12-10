@@ -442,10 +442,11 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
         }
         if (!mp.count(sum))                 // ★ override se bachao: PEHLA index hi rakho,
             mp[sum] = i;                    //   baad wala likh diya to tukda chhota ho jaayega
+                                            //   e.g. [0,0,0], k=0 (sahi 3): sum har baar 0. Guard NAHI to mp[0] = 0, phir 1, phir 2 likhta;
+                                            //        i=2 pe lambai 2 - 1 = 1 (galat). Guard HAI to mp[0] = -1 hi rehta; i=2 pe 2 - (-1) = 3
     }
     return ans;
 }
-// [0,0,0], k=0 -> 3: mp[0] = -1 pe hi ruka rehta (guard), i=2 pe 2 - (-1) = 3
 ```
 
 
