@@ -100,9 +100,17 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [1,2] (sheet band, copy khol, pen utha)
-> 1. temp ek hi kaagaz: kahan banaoge, helper ke andar ya bahar? ans khaali.
-> 2. Ped ki har call ka khaali bhar, jab tak saari call khatam na hon:
+> **Arpan bhai, copy nikaal.** Ye array likh: `[1, 2]`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** subset = kuch number chuno (koi nahi bhi chalega, sab bhi), kram se fark nahi. Saare subset lautao.
+> e.g. [2] ek subset (1 chhoda, 2 liya). [] bhi ek (kuch nahi liya).
+>
+> **2. Lo / chhodo wala ped: har index pe do raaste. Ek hi temp (kaagaz) pe daalte-nikaalte chalenge.** Ab ped bana, solve(index 0) se. Har call pe:
+> - index aakhir tak pahuncha (index == n) -> temp ki copy ans me (record), wapas
+> - LO: nums[index] temp me daal, solve(index + 1)
+> - wapas aake nikaal (pop), phir CHHODO: solve(index + 1)
+>
+> Ped ki har call ka khaali bhar:
 >
 > ```
 > solve(index 0)  temp [ ]
@@ -114,8 +122,11 @@
 > ans = ___
 > ```
 >
-> 3. solve(index 1) me pop wali line hata ke chala: "chhodo" wali daal pe temp me kya hota, record kya hota?
-> 4. Saari call khatam pe ans me kitne subset? Ab neeche code se mila.
+> **3.** solve(index 1) (temp [1]) me pop wali line bhool gaya: "chhodo 2" wali daal pe temp me kya pada hai, record kya hua? Aur pop "chhodo" ke BAAD kiya to?
+>
+> **4.** temp solve ke ANDAR banaya (har call ka apna naya khaali temp): solve(index 1) ko upar wale ka [1] dikhega? Record me kya aata?
+>
+> **5.** Saari call ke baad ans me kitne subset, likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `temp.pop_back()` EXCLUDE call ke baad / bhool gaya (exclude me chipka rehta) · `temp` helper ke andar banaya (har call naya kaagaz)
 
@@ -214,9 +225,16 @@ upar SUBSETS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · n = 3, k = 2 (sheet band, copy khol, pen utha)
-> 1. numbers kahan se kahan tak? caller ka index kya? loop i kahan tak chalega (n shaamil)?
-> 2. Ped ki har call ka khaali bhar, jab tak saari call khatam na hon:
+> **Arpan bhai, copy nikaal.** n = 3, k = 2 (numbers 1, 2, 3)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** 1 se n tak me se k number chuno, saare tareeke. Kram se fark nahi: [1,2] aur [2,1] ek hi.
+> e.g. [1,3] ek tareeka (1 aur 3 chune).
+>
+> **2. Subsets wala loop form: loop i index se aage, lo -> solve(i + 1) -> nikaal. Record sirf jab temp me k ho jaayein.** Ab ped bana, pehli call solve(index ___) se (numbers kahan se shuru, step 4). Har call pe:
+> - temp me k number? -> record, wapas
+> - warna loop i = index se aage (kahan tak, step 3): i daal, solve(i + 1), wapas aake nikaal
+>
+> Ped ki har call ka khaali bhar:
 >
 > ```
 > solve(index ___)  temp [ ]
@@ -228,8 +246,11 @@ upar SUBSETS ka bhai.
 > ans = ___
 > ```
 >
-> 3. Loop `i < n` hota to i kaun-kaun bante? [1,3] aur [2,3] bante?
-> 4. Saari call khatam pe ans kya bacha? Ab neeche code se mila.
+> **3.** Loop `i < n` (n = 3) chalaya: i kaun-kaun bane? 3 kabhi daala gaya? [1,3] aur [2,3] bane?
+>
+> **4.** Pehli call solve(index 0) se ki: sabse pehle kaunsa number daala gaya? 0 to numbers me hai hi nahi.
+>
+> **5.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `i < n` (n khud chhoot jaata) · caller `solve(n, k, ans, 0, temp)` (numbers 1..n hain)
 
@@ -285,9 +306,18 @@ upar COMBINATIONS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · candidates = [2,3,6,7], target = 7 (sheet band, copy khol, pen utha)
-> 1. temp = [], ans khaali. Har call pe bacha target likho. minus pe kya, 0 pe kya, aur ye check kahan?
-> 2. Upar wale CODE (lo / chhodo) ka ped bhar, sirf 2 wali side poori, baaki khud:
+> **Arpan bhai, copy nikaal.** Ye likh: candidates = `[2, 3, 6, 7]`, target = 7
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** aise number chuno jinka jod target ho. Ek number kitni bhi baar le sakte. Ek combination ek hi baar: kram badalne se naya nahi.
+> e.g. [3, 2, 2] aur [2, 2, 3] ek hi combination, ek baar gino.
+>
+> **2. Upar wale CODE ka lo / chhodo ped, har call me bacha target t saath chalega.** Ab ped bana, solve(index 0, t 7) se. Har call pe:
+> - t minus me gaya -> wapas (ye jaanch kahan, step 4)
+> - index aakhir tak -> t 0 hai to record, wapas
+> - LO: nums[index] temp me daal, solve(___, t - nums[index]) (agli call kis index se, step 3)
+> - wapas aake nikaal, phir CHHODO: solve(index + 1, t)
+>
+> Ped bhar, sirf 2 wali side poori, baaki khud:
 >
 > ```
 > solve(index 0, t 7)  temp [ ]
@@ -300,9 +330,11 @@ upar COMBINATIONS ka bhai.
 > ans = ___
 > ```
 >
-> 3. "lo 2" ke baad agli call me `index + 1` bhejte to [2,2,3] ban paata?
-> 4. temp [2,2,2,2] pe t = -1: `target < 0` check sabse upar na ho, to "lo" wali call (index wahi) kab rukti?
-> 5. Saari call khatam pe ans kya bacha? Ab neeche code se mila.
+> **3.** "lo 2" ke baad agli call `index + 1` se bheji: 2 dobara le paate? [2, 2, 3] ban paata?
+>
+> **4.** temp [2, 2, 2, 2] pe t = -1. "t minus" wali jaanch sabse upar nahi, sirf "index aakhir tak" ke andar hoti: "lo" wali call index wahi rakh ke t ghataati rehti, kab rukti?
+>
+> **5.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* recurse me `i + 1` (2 dobara nahi, [2,2,3] chhoota) · `target < 0` prune neeche (bekaar gehra)
 
@@ -344,7 +376,7 @@ void solve2(vector<int> &candidates, int target, vector<vector<int>> &ans, int i
 
 ```
 ── RECURSION TREE (for-loop wala, candidates = [2,3,4], target = 6) ── t = bacha target, sirf 2 wali side poori
-   ↓+2 = neeche jaate push · ↑pop2 = wapas aate wahi pop · ek dabbe ke teer bayein se daayein = usi call ka i++ (0 -> 1 -> 2)
+   ↓+2 = neeche jaate push · ↑pop2 = wapas aate wahi pop · ek dabbe ke teer bayein se right = usi call ka i++ (0 -> 1 -> 2)
    i hi bheja (i+1 nahi) -> wahi number dobara le sakte
 
                                                               [ ]  t=6
@@ -397,9 +429,16 @@ upar COMBINATION SUM ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · candidates = [10,1,2,7,6,1,5], target = 8 (sheet band, copy khol, pen utha)
-> 1. Loop se pehle candidates ka kya karoge, kyun? karke likho.
-> 2. Ped ki har call ka khaali bhar (har call ka index aur loop ka i likhte chalo), sirf 1 wali side poori:
+> **Arpan bhai, copy nikaal.** Ye likh: candidates = `[10, 1, 2, 7, 6, 1, 5]`, target = 8
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** jod target ho. Yahan number dohraaye ho sakte (do 1 hain); har INDEX ek combination me ek hi baar. Same combination do baar nahi.
+> e.g. [1, 7]: pehle 1 se bane ya doosre 1 se, combination wahi -> ek hi baar gino.
+>
+> **2. Combination Sum wala loop form, par har index ek hi baar, to agli call i + 1 se.** Ab ped bana, solve(index 0, t 8) se. Har call pe:
+> - t minus -> wapas · t 0 -> record, wapas
+> - loop i = index se aage: kuch i chhodne padenge (kaunse, step 3 aur 4); warna candidates[i] daal, solve(i + 1, t - candidates[i]), wapas aake nikaal
+>
+> Ped bhar (har call ka index aur loop ka i likhte chalo), sirf 1 wali side poori:
 >
 > ```
 > sorted = [___]
@@ -412,8 +451,11 @@ upar COMBINATION SUM ka bhai.
 > ans = ___
 > ```
 >
-> 3. [1] wali call (index 1) me i=1 wala 1 skip nahi hua, root (index 0) pe i=1 wala 1 skip hua: dono me farak kya tha? `i > 0` likhte to [1,1,6] bachta?
-> 4. Saari call khatam pe ans kya bacha, koi dohra? Ab neeche code se mila.
+> **3.** Jaisa diya waisa (bina kuch kiye) chala: index 1 ka 1 + index 3 ka 7 = [1, 7]. Root pe i = 3 (7) se chalo to aage index 5 ka 1 milta: [7, 1]. Ye do alag combination hain? Dono 1 paas-paas baithe hote to dohra pakadna aasaan hota? Loop se pehle candidates ka kya karoge?
+>
+> **4.** Sort ke baad [1, 1, 2, 5, 6, 7, 10]. [1] wali call (index 1) me i = 1 wala 1: lena hai ya chhodna? Root (index 0) pe i = 1 wala 1? Dono me farak kya tha? Chhodne ki shart `i > 0` likhi to [1, 1, 6] bachta?
+>
+> **5.** ans likh, koi dohra? Ab neeche code se mila.
 
 **CODE**
 ```cpp
@@ -451,7 +493,7 @@ vector<vector<int>> combinationSum2(vector<int> &candidates, int target)
 
 ```
 ── RECURSION TREE (sorted [1,1,2,5,6,7,10], target = 8) ── t = bacha target, sirf 1 wali side poori
-   ↓+1 = neeche jaate push · ↑pop1 = wapas aate wahi pop · ek dabbe ke teer bayein se daayein = usi call ka i++
+   ↓+1 = neeche jaate push · ↑pop1 = wapas aate wahi pop · ek dabbe ke teer bayein se right = usi call ka i++
    pop USI call me hota jisne daala tha, phir USI call ka i++ (ek pop = ek hi kadam peeche)
    [1] ke andar i=1 pe 1 SKIP nahi (i == index, pehla number) · upar root pe i=1 wala 1 SKIP (i > index)
 
@@ -504,9 +546,16 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [1,2,2] (sheet band, copy khol, pen utha)
-> 1. sorted hai? record kab: har node pe ya neeche? ans khaali.
-> 2. Ped ki har call ka khaali bhar (har call ka index aur loop ka i likhte chalo):
+> **Arpan bhai, copy nikaal.** Ye array likh: `[1, 2, 2]` (sorted hai)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** saare ALAG subset (khaali bhi). Dono 2 alag index pe hain, par ek hi subset do baar nahi.
+> e.g. [1, 2]: pehle 2 se bane ya doosre 2 se, subset wahi -> ek hi baar. [2, 2] chalega (dono 2 liye).
+>
+> **2. Subsets wala loop form (HAR call pe temp record) + Combination Sum II jaisa dohra chhodna.** Ab ped bana, solve(index 0) se. Har call pe:
+> - temp record
+> - loop i = index se aage: dohra ho to chhodo (kab, step 3); warna nums[i] daal, solve(i + 1), wapas aake nikaal
+>
+> Ped ki har call ka khaali bhar (har call ka index aur loop ka i likhte chalo):
 >
 > ```
 > solve(index 0): record [ ]
@@ -519,8 +568,11 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 > ans = ___
 > ```
 >
-> 3. solve(index 2) me i=2 dekh: `i != index` ki jagah `i > 0` likhte to yahan skip hota? [2,2] bachta?
-> 4. Saari call khatam pe ans me kitne subset, koi dohra? Ab neeche code se mila.
+> **3.** solve(index 2) me i = 2 dekh (ye call do baar aati: temp [1, 2] ke saath, aur [2] ke saath): pichhla bhi 2 hai. Chhodne ki shart `i != index` ki jagah `i > 0` likhi to yahan chhoot jaata? [2, 2] aur [1, 2, 2] bachte? Root pe i = 2 ka kya?
+>
+> **4.** Loop ke andar `temp.push_back(nums[index])` likha (nums[i] nahi): root pe i = 0, 1, 2 teeno chakkar me kaunsa number gaya?
+>
+> **5.** ans likh: kitne subset, koi dohra? Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* loop ke andar `temp.push_back(nums[index])` (har chakkar wahi pehla number)
 
@@ -600,9 +652,18 @@ upar SUBSETS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [1,2,3] (sheet band, copy khol, pen utha)
-> 1. temp = [], used = ? khud likh. loop kahan se shuru hoga?
-> 2. Ped ki har call ka khaali bhar, pehli do record tak:
+> **Arpan bhai, copy nikaal.** Ye array likh: `[1, 2, 3]`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** saare KRAM (permutation). Yahan kram badla = naya jawab: [1,2,3] aur [2,1,3] alag.
+> e.g. pehli jagah 2, doosri 1, teesri 3 -> [2, 1, 3].
+>
+> **2. Har jagah pe koi bhi number aa sakta jo abhi tak nahi liya, to loop har baar 0 se, aur used kataar (kaun le chuke).** Ab ped bana. Har call pe:
+> - temp me n number -> record, wapas
+> - loop i = 0 se: used[i]? -> chhodo
+> - warna nums[i] temp me daal, used[i] = T, solve
+> - wapas aake undo (kya-kya, step 3)
+>
+> Ped ki har call ka khaali bhar, pehli do record tak:
 >
 > ```
 > solve  temp [ ]  used [F,F,F]
@@ -615,8 +676,9 @@ upar SUBSETS ka bhai.
 > ans = ___
 > ```
 >
-> 3. [1,2,3] record ke baad wapas aaye: sirf pop kiya, `used[2] = false` nahi kiya. [1,3,2] me 2 daal paate?
-> 4. Saari call khatam pe ans me kitne kram? Ab neeche code se mila.
+> **3.** [1, 2, 3] record ke baad wapas aaye: sirf temp se pop kiya, used T hi chhoda. Ab [1, 3, ...] wali daal me 2 daal paate? [1, 3, 2] bana?
+>
+> **4.** ans me kitne kram, likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* un-choose me sirf `temp.pop_back()` (`used` true hi reh gaya, aage band)
 
@@ -652,7 +714,7 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 
 ### ▸ WORD SEARCH (LC-79)
 
-**SAWAAL** Aksharon ki ek grid aur ek word diya hai. Kya grid me paas-paas wale cells (upar, neeche, daayein, baayein) se chalte hue ye word ban sakta hai? Ek cell ek hi baar use hoga. true ya false lautao.
+**SAWAAL** Aksharon ki ek grid aur ek word diya hai. Kya grid me paas-paas wale cells (upar, neeche, right, left) se chalte hue ye word ban sakta hai? Ek cell ek hi baar use hoga. true ya false lautao.
 
 - **e.g.** `board ABCE/SFCS/ADEE: "ABCCED" -> true, "ABCB" -> false`
 - **kyun:** A,B,C (row 0) -> C neeche -> E neeche -> D left · ABCB me wahi B dobara lagta
@@ -668,9 +730,25 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · board ABCE / SFCS / ADEE, word = "ABCCED" (sheet band, copy khol, pen utha)
-> 1. grid aur vis grid (shuru me?) copy pe bana. exist ka loop kis cell se solve() bulayega?
-> 2. Har solve() call ki ek line bhar (4 taraf ka kram: neeche, right, upar, left), jab tak true / false wapas na pahunche:
+> **Arpan bhai, copy nikaal.** Ye board bana, word = "ABCCED":
+>
+> ```
+>       c0 c1 c2 c3
+>  r0 [ A  B  C  E ]
+>  r1 [ S  F  C  S ]
+>  r2 [ A  D  E  E ]
+> ```
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** board pe paas-paas wale cell (upar, neeche, left, right) pe chalte hue word ke akshar kram se mil jaayein? Ek raaste me ek cell ek hi baar. true ya false.
+> e.g. "ABCB": A, B, C mil gaye, ab B chahiye, par paas wala B wahi jo pehle le chuke -> nahi chalega.
+>
+> **2. Grid DFS + vis: cell pe aao -> vis T (mark) -> 4 taraf aage -> wapas jaate vis F (un-mark). Bahar ka loop har cell se try karta.** Ab har solve(i, j, index) pe:
+> - bahar / vis T / akshar word[index] se alag -> false
+> - mark, index + 1, 4 taraf (neeche, right, upar, left): koi true laya -> true
+> - chaaron false -> un-mark, aur lautao ___ (kya, step 3)
+> - bahar ka loop: kisi start se true -> true (false aaye to? step 4)
+>
+> Har solve() call ki ek line bhar, jab tak true / false wapas na pahunche:
 >
 > ```
 > solve(i,j) | board[i][j] vs word[index] | vis T? | index | 4 taraf me koi true? | lautaya
@@ -680,9 +758,13 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 >            |                            |        |       |                      |
 > ```
 >
-> 3. D wali call: chaaro taraf false aayi (word khatam). Aakhri line `return index == word.size()` ki jagah `return false` hoti, to kya lautta?
-> 4. Neeche DRY-RUN "AAB" (CAA / AAA / BCD) dekh: (0,1) wala A fail hua. exist me `if (solve(...) == false) return false;` hota to (1,1) wala A try hota?
-> 5. Kya lautaya? Ab neeche code se mila.
+> **3.** D wali call (2,1) pe ruk: index ab 6 = word ki lambai, chaaron taraf false aayi. Aakhri line `return false` hoti to kya lautta, aur poora jawab? Word to poora mil gaya tha na?
+>
+> **4.** Neeche DRY-RUN "AAB" (CAA / AAA / BCD) dekh: (0,1) wala A fail hua. Bahar ke loop me `if (solve(...) == false) return false;` hota to (1,1) wala A try hota? Aur loop ke ant me `return true` hota to "Z" jaisa word (board me hai hi nahi) kya lautata?
+>
+> **5.** Un-mark (vis F) bhool gaya: upar "poore pattern" wale dabbe ki row B A A, word "AAB" pe chala. Beech wale A se gaya raasta fail hua aur cells T chhod gaya. Ab aakhri A se chalte waqt beech wala A le paate?
+>
+> **6.** Kya lautaya? Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* loop me `if (solve(...) == false) return false;` (baaki start chhoote) · `exist()` ke end me `return true` (Z bhi "mila") · `vis[i][j] = false` (un-mark) nahi (cell band reh jaata)
 
@@ -758,9 +840,17 @@ bool exist(vector<vector<char>> &board, string word) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · n = 2 (sheet band, copy khol, pen utha)
-> 1. Shuru me open, close, path kya? '(' kab tak daal sakte, ')' kab?
-> 2. Ped ki har call ka khaali bhar, jab tak saari call khatam na hon:
+> **Arpan bhai, copy nikaal.** n = 2 (do jodi bracket)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** 2 '(' aur 2 ')' se saari SAHI (balanced) string. Sahi = left se padhte hue kabhi band, khule se zyada na ho, aur ant me sab band.
+> e.g. "())(" galat: teesre akshar pe band 2 ho gaye, khule sirf 1.
+>
+> **2. Ped: har call me open (kitne '(' daale), close (kitne ')' daale), path. Har call pe do alag daal ho sakti hain.** Ab ped bana, solve(0, 0, "") se. Har call pe:
+> - open aur close dono n -> path record
+> - '(' daal sakte (open < n)? -> solve(open + 1, close, path + '(')
+> - ')' daal sakte (close < open)? -> solve(open, close + 1, path + ')')
+>
+> Ped ki har call ka khaali bhar:
 >
 > ```
 > solve(0, 0, "")
@@ -771,9 +861,13 @@ bool exist(vector<vector<char>> &board, string word) {
 > ans = ___
 > ```
 >
-> 3. "(" pe (open 1, close 0) dono shart sach: `else if` hota to kaunsi daal katti?
-> 4. `close < open` ki jagah `close < n` likhte to "" pe hi ')' lagta? kaunsi galat string banti?
-> 5. Saari call khatam pe ans kya bacha? Ab neeche code se mila.
+> **3.** "(" pe ruk (open 1, close 0): dono daal khuli. Doosri `if` ki jagah `else if` likha: kaunsi daal kati? Ant me kitni string bani?
+>
+> **4.** Dono daal pe `return solve(...)` likha: '(' wali line pe return hua, ')' wali line tak kabhi pahunche?
+>
+> **5.** `close < open` ki jagah `close < n` likha: "" pe hi ')' lag jaata? Kaunsi galat string banti?
+>
+> **6.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `else if` likha (doosri daal kati) · dono branch pe `return solve(...)` (pehle return pe function khatam)
 
@@ -809,9 +903,16 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · digits = "23" (sheet band, copy khol, pen utha)
-> 1. digits khaali ho to kya lautaoge? mp me 2 aur 3 ke akshar likh. ans kahan banaoge?
-> 2. Ped ki har call ka khaali bhar, jab tak saari call khatam na hon:
+> **Arpan bhai, copy nikaal.** digits = "23". Keypad likh: 2 = "abc", 3 = "def".
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** har ank se uska ek akshar chuno, kram se jodo. Saare shabd lautao. digits khaali ho to khaali list.
+> e.g. 2 se 'b', 3 se 'e' -> "be".
+>
+> **2. Ped: index = kaunsa ank chal raha. Us ank ke har akshar pe ek daal.** Ab ped bana, solve(index 0) se. Har call pe:
+> - index == digits ki lambai -> temp record, wapas
+> - warna str = us ank ke akshar; har akshar: temp me daal, solve(index + 1), wapas aake nikaal
+>
+> Ped ki har call ka khaali bhar:
 >
 > ```
 > solve(index 0)  temp ""   str = mp[digits[0]] = "___"
@@ -822,8 +923,11 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 > ans = ___
 > ```
 >
-> 3. digits = "" pe upar wala `if` na ho: solve(index 0) seedha base pe, kya push hota? jawab kya banta?
-> 4. Saari call khatam pe ans me kitne shabd? Ab neeche code se mila.
+> **3.** digits = "" pe upar wala `if` na ho: solve(index 0) seedha record pe, ans me kya gaya? Jawab kya chahiye tha?
+>
+> **4.** ans GLOBAL rakha (function ke bahar): pehle "2" pe bulaya, phir "3" pe. Doosre jawab me kitne shabd aaye, hone kitne the?
+>
+> **5.** ans me kitne shabd, likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `ans` GLOBAL rakha (do baar bulaane pe pichhle jud jaate) · `digits == ""` pe `[""]` (khaali list chahiye)
 
