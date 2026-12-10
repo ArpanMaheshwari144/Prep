@@ -53,3 +53,13 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 
 **Technical me:** fase hue phone ki live speed = crowd-sourced traffic -> us sadak ka wazan abhi badla -> naya raasta abhi ke wazan se. Raat ka shortcut = sirf dhaancha; wazan live se bharte (CH ka "customizable" roop).
 
+
+████████████████████████████████████████████████
+
+### Kadam 2: 50 lakh phone, har 2 sec chitthi, server baith jaayega (CUE: laal batti pe khade ko baar-baar mat poochho)
+
+**Scene:** Somvaar 9 baje Bangalore me 50 lakh log Maps khol ke chal rahe, har phone har 2 sec "main yahan, is speed se" bhej raha. Server kaise na baithe?
+
+**Arpan:** "Zomato me ye pehle kar chuke: seedha DB me update nahi. Server ke upar ek ladka baitha, neeche lakhon gaadiyan pelam pel bhej rahi, server phat gaya. (1) Shehar ko chhote hisson me baanto: Silk Board alag, Whitefield alag, Whitefield ke andar aur chhote, Koramangala bhi. (2) Laal batti 1 minute ki, 100-200 gaadi khadi, har 4 sec bhej rahi = bekaar; gaadi hil hi nahi rahi, pata hai jam hai, laal dikha do, ab 10-30 sec me poochho. 5 minute se truck ke peeche 1000 gaadi khadi, wahi baat. (3) Seedha highway, 10 km, dost saamne se seedha aa raha, use khade hoke dekhta nahi rahunga; har 1 km pe ek baar bata de, 10 km me 10 baar. (4) Sab ek saath server pe nahi: kahin likh lo, Kafka me daalo, peeche worker / consumer batch me update karein; ya Cassandra jaisa DB jo bahut likhna jhel sake. Par 100 crore DAU pe Cassandra bhi kitna jhelega pata nahi, aur bekaar ka bojh kyun badhana. Google ke ek nahi, lakhon server."
+
+**Technical me:** hisse = geo sharding (geohash / cell, Uber jaisa) · kam bhejo jab kuch badla nahi = adaptive sampling (jam / highway pe kam) · Kafka + worker batch = stream processing, har sadak ki speed ek jagah jod ke.
