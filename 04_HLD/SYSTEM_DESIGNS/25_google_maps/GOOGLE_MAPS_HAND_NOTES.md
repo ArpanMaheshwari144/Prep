@@ -63,3 +63,13 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 **Arpan:** "Zomato me ye pehle kar chuke: seedha DB me update nahi. Server ke upar ek ladka baitha, neeche lakhon gaadiyan pelam pel bhej rahi, server phat gaya. (1) Shehar ko chhote hisson me baanto: Silk Board alag, Whitefield alag, Whitefield ke andar aur chhote, Koramangala bhi. (2) Laal batti 1 minute ki, 100-200 gaadi khadi, har 4 sec bhej rahi = bekaar; gaadi hil hi nahi rahi, pata hai jam hai, laal dikha do, ab 10-30 sec me poochho. 5 minute se truck ke peeche 1000 gaadi khadi, wahi baat. (3) Seedha highway, 10 km, dost saamne se seedha aa raha, use khade hoke dekhta nahi rahunga; har 1 km pe ek baar bata de, 10 km me 10 baar. (4) Sab ek saath server pe nahi: kahin likh lo, Kafka me daalo, peeche worker / consumer batch me update karein; ya Cassandra jaisa DB jo bahut likhna jhel sake. Par 100 crore DAU pe Cassandra bhi kitna jhelega pata nahi, aur bekaar ka bojh kyun badhana. Google ke ek nahi, lakhon server."
 
 **Technical me:** hisse = geo sharding (geohash / cell, Uber jaisa) · kam bhejo jab kuch badla nahi = adaptive sampling (jam / highway pe kam) · Kafka + worker batch = stream processing, har sadak ki speed ek jagah jod ke.
+
+████████████████████████████████████████████████
+
+### Kadam 3: Silk Board ke upar metro, 800 phone 60 km/h, neeche jam (CUE: metro me jam nahi lagta)
+
+**Scene:** Silk Board ke upar Namma Metro, neeche gaadiyan 5 km/h. Metro me 800 log, phone jeb me, sirf location on, Maps nahi khola. Google ko dikhta "Silk Board pe 800 phone 60 km/h", sadak hari dikhne lagi.
+
+**Arpan:** "Jisne Maps me mode chuna (car / metro / paidal), Google ko pata hai; metro wale ki speed sadak me nahi ginegi. Jinhone kuch nahi chuna: metro me jam lag hi nahi sakta, jam sirf gaadi me (na plane, na rail, na metro). Do dost: ek gaadi me, ek metro me, dono Silk Board pe. Gaadi wale ki location 4-5 sec me hil hi nahi rahi, 5 minute ek jagah = pakka sadak pe jam. Metro wala 10 sec me Silk Board paar. Google ka server dono ko alag-alag dekh raha: jo ek saath tez nikal gaye wo metro, jo khade wo sadak. Metro hi kharab ho jaaye wo alag baat."
+
+**Technical me:** chaal se group alag karna = mode detection (activity recognition) · point ko naqshe ki line (sadak ya metro track) se milaana = map matching.
