@@ -50,18 +50,27 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · put("a",1) put("b",2) put("a",5) get("a") size() remove("b") get("b") (sheet band, copy khol, pen utha)
-> 1. cap jitne buckets ka khamba bana (sab khaali). hash bahut bada number: cap dabbon me kaise laoge? count shuru kitna? maan lo "a" aur "b" dono ek hi index pe (collision), taaki chain dikhe.
-> 2. Har call ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye calls ek-ek karke chala: `put("a",1)  put("b",2)  put("a",5)  get("a")  size()  remove("b")  get("b")`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** apna map: put = key nayi to jodo, purani to sirf VALUE badlo (dohri key nahi). get = value, na ho to -1. remove = key hatao. size = kitni key.
+> e.g. `put("x",1) put("x",2)`: x ek hi baar, value 2 -> size 1.
+>
+> **2. Buckets ka array (cap = 16 khaane, sab khaali), har khaane me ek CHAIN (linked list). key ka khaana = hash(key) % cap.** Maan lo "a" aur "b" dono ek hi khaane me gaye (collision), taaki chain dikhe. count = 0. Har call pe:
+> - key ka khaana nikaal
+> - put: chain pe ungli chala; key mili -> value badlo; chain khatam -> aakhir me naya node jodo, count +1
+> - get: chain pe chala, mili to value, warna -1
+> - remove: chain pe chala (curr, aur uske peeche prev); mili -> peeche wale ko aage wale se jodo, count -1
+>
+> Har call ki ek line bhar:
 >
 > ```
-> call | index | chain (head se) | count | lautaya
-> -----+-------+-----------------+-------+--------
->      |       |                 |       |
->      |       |                 |       |
+> call | khaana | chain (head se) | count | lautaya
+> -----+--------+-----------------+-------+--------
+>      |        |                 |       |
+>      |        |                 |       |
 > ```
 >
-> 3. remove("b") me har kadam ki ungli likh, prev shuru me kahan?
+> remove("b") ki har ungli ki ek line:
 >
 > ```
 > curr | prev | key mili? | kaun kisse juda | phir prev, curr kahan?
@@ -69,8 +78,11 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 >      |      |           |                 |
 > ```
 >
-> 4. put("a",5) wali line dekh: key mili, value badli. wahin `return` na hota to ungli aage b pe jaati, b->next NULL: kya jud jaata, count kitna hota?
-> 5. Aakhri get("b") pe kya lauta, size kitna? Ab neeche code se mila.
+> **3.** put("a",5) wali line pe ruk: a mili, value 5 kar di. Ab ungli wahin roki ya chain pe aage chalti rahi? Chalti rahi to b pe pahunchi, b ke aage NULL: wahan kya jud jaata, count kitna hota?
+>
+> **4.** remove("b") me: prev shuru me kahan (head ke peeche koi nahi)? a pe key nahi mili, prev ko aage kaise khiskaoge? `prev = prev->next` likha to prev abhi kya hai, uska next kya?
+>
+> **5.** Aakhri get("b") aur size likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* put me key MILI, update kiya par `return` nahi (end pe duplicate node) · remove me `prev = prev->next` (NULL->next crash)
 
@@ -184,9 +196,18 @@ upar HASHMAP ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · add("apple") add("banana") add("apple") contains("apple") size() remove("apple") contains("apple") (sheet band, copy khol, pen utha)
-> 1. buckets ka khamba bana, sz shuru kitna? maan lo "apple" aur "banana" ek hi index pe, taaki chain dikhe.
-> 2. Har call ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye calls ek-ek karke chala: `add("apple")  add("banana")  add("apple")  contains("apple")  size()  remove("apple")  contains("apple")`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** apna set: sirf key, value nahi. add = key daalo, par dohri nahi. contains = hai to true. remove = hatao. size = kitni key.
+> e.g. `add("a") add("a")`: a ek hi baar -> size 1.
+>
+> **2. Upar HASHMAP wala hi dhaancha: buckets ka array, har khaane me chain, khaana = hash(key) % cap.** Maan lo "apple" aur "banana" ek hi khaane me, taaki chain dikhe. sz = 0. Har call pe:
+> - key ka khaana nikaal
+> - add: chain pe chala; key mili -> kya karna, step 3; chain khatam -> aakhir me naya node, sz +1
+> - contains: chain pe chala, mili to true, warna false
+> - remove: chain pe chala (curr aur prev); mili -> peeche wale ko aage wale se jodo, sz -1
+>
+> Har call ki ek line bhar:
 >
 > ```
 > call | chain (head se) | key mili? | sz | lautaya
@@ -195,8 +216,11 @@ upar HASHMAP ka bhai.
 >      |                 |           |    |
 > ```
 >
-> 3. Isi chain pe remove("banana") hota: curr apple pe key nahi mili, ab prev ko aage kaise khiskaoge? `prev = prev->next` likhta to prev abhi kya hai, uska next?
-> 4. Aakhri contains("apple") pe kya lauta, sz kitna? Ab neeche code se mila.
+> **3.** Doosre add("apple") pe ruk: apple chain me mil gayi. Ab kya karoge? Chain pe aage chalte rahe to aakhir me kya jud jaata, sz kitna?
+>
+> **4.** Isi chain pe remove("banana") hota: curr apple pe key nahi mili, prev ko aage kaise khiskaoge? `prev = prev->next` likha to prev abhi kya hai, uska next?
+>
+> **5.** Aakhri contains("apple") aur sz likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* remove me `prev = prev->next` (prev NULL, crash)
 
@@ -307,19 +331,36 @@ VISUAL:                     Node = | key | val | prev | next |
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · cap = 2: put(1,100) put(2,200) get(1) put(3,300) get(2) (sheet band, copy khol, pen utha)
-> 1. Map ka dabba aur list bana: `[HEAD] <-> [TAIL]`, dono nakli. taaza kis taraf rakhoge, purana kis taraf? addFront me pehle kaunsa link pakad ke rakhoge ki aage wala haath se na chhoote? khud soch.
-> 2. Har call ki ek line bhar:
+> **Arpan bhai, copy nikaal.** cap = 2. Ye calls ek-ek karke chala: `put(1,100)  put(2,200)  get(1)  put(3,300)  get(2)`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** cache me sirf cap jitni key. Bhar gaya aur nayi key aayi to wo key hatao jise sabse LAMBE samay se haath nahi lagaya (**LRU** = least recently used). get bhi "haath lagana" hai. get aur put dono O(1).
+> e.g. cap 2: put(1) put(2) get(1): ab sabse purana 2 hai (1 ko abhi chhua).
+>
+> **2. Do cheez: map (key -> list ka node, dhoondhna O(1)) + doubly list (kram). List: `[HEAD] <-> [TAIL]`, dono nakli. Taaza HEAD ke paas, purana TAIL ke paas.** Har call pe:
+> - get: map me hai? -> node list se nikaal, HEAD ke turant baad laga (taaza), value lautao; nahi to -1
+> - put, key pehle se: value badlo, node ko taaza karo
+> - put, nayi key: bhara hai? -> TAIL ke paas wala (sabse purana) list se bhi hatao, map se bhi. Phir naya node HEAD ke baad, map me likh
+>
+> Har call ki ek line bhar:
 >
 > ```
-> call | map me? | full? | kaun nikla | list (HEAD -> TAIL) | map keys | lautaya
-> -----+---------+-------+------------+---------------------+----------+--------
->      |         |       |            |                     |          |
->      |         |       |            |                     |          |
+> call | map me? | bhara? | kaun nikla | list (HEAD -> TAIL) | map keys | lautaya
+> -----+---------+--------+------------+---------------------+----------+--------
+>      |         |        |            |                     |          |
+>      |         |        |            |                     |          |
 > ```
 >
-> 3. put(3,300) wali line dekh: nikle node ko map se `mp.erase(node->val)` se hataata, to map se kya hatta? phir get(2) kya deta?
-> 4. Aakhri get(2) pe kya lauta, list me kaun bache? Ab neeche code se mila.
+> **3.** put(3,300) wali line pe ruk: TAIL ke paas kaun nikla? Use map se hatane ke liye `mp.erase(node->val)` diya: map se kya hata? Phir get(2) kya lautata, sahi kya?
+>
+> **4.** HEAD ke baad node lagate waqt pehle `head->next = node` likh diya. Ab node->next me kya daaloge? Jo node pehle HEAD ke baad tha, wo ab kaise milega? Kis cheez ko pehle pakad ke rakhna tha?
+>
+> **5.** Key hai ya nahi, ye `if (mp[5])` se jaancha (5 kabhi daala hi nahi): map me ab kya ban gaya, mp.size() kitna? "bhara?" wala hisaab sahi rahega?
+>
+> **6.** `put(1,100) put(2,200) put(1,10) put(3,300) get(1)` pe chala: put(1,10) me node ko sirf HEAD ke baad laga diya, purani jagah se nikaala nahi. Teer bana ke dekh: put(3,300) pe TAIL ke paas kaun mila, get(1) kya deta? Sahi 10.
+>
+> **7.** Constructor me `int cap = capacity;` likha: class wala cap kya reh gaya?
+>
+> **8.** Saare lautaye likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* key check ke liye `mp[key]` (khaali entry ban jaati) · DLL rewire me seedha overwrite, `nxt` pehle nahi pakda (aage wala chhoota) · constructor me `int cap = capacity;` (naya local, shadowing) · put me key pehle se ho to sirf `addFront` (`removeNode` bhoola) · `mp.erase(lru->val)` (key se nahi)
 

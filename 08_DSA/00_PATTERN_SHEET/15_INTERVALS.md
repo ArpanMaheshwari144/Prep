@@ -65,19 +65,29 @@ ans = [1,3]
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · intervals = [[1,3],[2,6],[8,10],[15,18]] (sheet band, copy khol, pen utha)
-> 1. Pehle kya karoge taaki paas wale daande paas aayein? ans me shuru me kya? khud soch.
-> 2. Har i ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Number line bana aur ye daande us pe khinch: `[[1,3], [2,6], [8,10], [15,18]]` (har daanda = [shuru, end])
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** jo daande ek-doosre pe chadhe (**OVERLAP**) ya bas chhoote, unhe jod ke ek lamba daanda bana do. Jude hue daande lautao.
+> e.g. `[1,4]` aur `[4,5]`: 4 pe chhoote -> ek `[1,5]`.
+>
+> **2. Intervals ka pehla kaam: SORT shuru pe. Phir ans me pehla daanda, aur har agle ko ans ke AAKHRI se milao.** Ab loop chala, i = 1 se aage. Har i pe:
+> - abhi wala ans ke aakhri se milta hai (chadha ya chhoota)? -> jod do, aakhri ka end aage badhao
+> - nahi -> alag hai, ans me naya daal
+>
+> Har i ki ek line bhar:
 >
 > ```
-> i | intervals[i] | ans.back() | overlap? | ans (is line ke baad)
-> --+--------------+------------+----------+----------------------
->   |              |            |          |
->   |              |            |          |
+> i | intervals[i] | ans ka aakhri | milta? | ans (is line ke baad)
+> --+--------------+---------------+--------+----------------------
+>   |              |               |        |
+>   |              |               |        |
 > ```
 >
-> 3. Ab [[1,4],[0,4]] pe sort KE BINA chala: pehla ans [1,4], phir [0,4] aaya: kya bana? sahi jawab kya hona tha?
-> 4. Loop khatam pe ans kya bacha? Ab neeche code se mila.
+> **3.** `[[1,10], [2,3]]` pe chala: jodte waqt aakhri ka end = abhi wale ka end (3) likh diya: ans kya bana? [1,10] ka 4 se 10 wala hissa kahan gaya? End kya hona chahiye?
+>
+> **4.** `[[1,4], [4,5]]` pe "milta?" ki shart `aakhri ka end > abhi ka shuru` likhi: 4 > 4? jude? Sawaal chhoone wale ko jodna maangta?
+>
+> **5.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `ans.back()[1] = intervals[i][1]` (bina `max`, [1,10],[2,3] pe 3) · `>` (chhoone wale nahi jude)
 
@@ -135,19 +145,29 @@ upar MERGE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · meetings = [[1,3],[2,4],[5,6]] (sheet band, copy khol, pen utha)
-> 1. List khaali ho to sabse pehle kya? sort kis pe? khud soch.
-> 2. Har i ki ek line bhar, jab tak loop khatam na ho (ya return):
+> **Arpan bhai, copy nikaal.** Number line bana aur ye meetings khinch: `[[1,3], [2,4], [5,6]]` (har meeting = [shuru, end])
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** ek hi insaan saari meetings me ja sakta? Koi do meeting ek saath chal rahi hon (takraav) to nahi -> false. Ek khatam usi pal doosri shuru = chalta hai.
+> e.g. `[[7,10], [2,4]]`: 2-4 khatam, phir 7-10 -> true.
+>
+> **2. Upar MERGE wala hi: pehle SORT shuru pe, phir har meeting ko pichhli se milao.** Ab loop chala, i = 1 se. Har i pe:
+> - abhi wali meeting pichhli ke khatam hone se PEHLE shuru ho gayi? -> takraav, wahin false
+> - nahi -> aage
+>
+> Har i ki ek line bhar:
 >
 > ```
-> i | intervals[i] | ans.back() | start < end? | ab kya?
-> --+--------------+------------+--------------+--------
->   |              |            |              |
->   |              |            |              |
+> i | meeting | pichhli | pichhli khatam hone se pehle shuru? | ab kya?
+> --+---------+---------+------------------------------------+--------
+>   |         |         |                                    |
+>   |         |         |                                    |
 > ```
 >
-> 3. Ab [[1,5],[5,8]] pe chala (5 pe ek khatam, usi pal doosri shuru): `<=` lagata to kya lautata? insaan dono attend kar sakta?
-> 4. Loop khatam (ya return) pe kya lauta? Ab neeche code se mila.
+> **3.** `[[1,5], [5,8]]` pe chala: 5 pe ek khatam, usi pal doosri shuru. Shart `shuru <= pichhli ka end` likhi to kya lautaya? Insaan dono me ja sakta?
+>
+> **4.** meetings = `[]` (koi meeting nahi): pehli meeting `intervals[0]` uthane gaya to kya hua? Sabse pehle kya jaanchna tha, aur jawab kya?
+>
+> **5.** Jawab likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `<=` (chhoona takraav gina) · `intervals.empty()` check nahi (`intervals[0]` crash)
 
@@ -208,19 +228,35 @@ upar MERGE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], new = [4,8] (sheet band, copy khol, pen utha)
-> 1. List pehle se sorted hai: sort chahiye? count shuru kitna, wo kya ginta? khud soch.
-> 2. Har i ki ek line bhar, jab tak loop ruke nahi:
+> **Arpan bhai, copy nikaal.** Number line bana aur ye daande khinch: `[[1,2], [3,5], [6,7], [8,10], [12,16]]`, naya = `[4,8]` (naye ko alag rang se)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** purane daande pehle se SORTED aur aapas me alag. Naya daal: jinse takraaye (ya chhoo jaaye) unhe naye me mila ke ek kar. Nayi list bhi sorted aur bina takraav.
+> e.g. `[[1,3], [6,9]]`, naya `[2,5]` -> [1,3] se takraaya -> `[[1,5], [6,9]]`.
+>
+> **2. List pehle se sorted, to sort nahi. Har purane daande ko naye ke hisaab se teen me se ek:** Ab loop chala. Har i pe:
+> - naye ke SHURU hone se pehle hi khatam -> seedha ans me
+> - naye ke KHATAM hone ke baad shuru -> ruk jao (aage sab door)
+> - warna takraav -> naye ko phaila do taaki dono dhak jaayein
+> - (jo daande dekh liye, unki ginti count +1)
+>
+> Loop ruka to: naya ans me, phir bache hue purane.
+>
+> Har i ki ek line bhar:
 >
 > ```
-> i | intervals[i] | new se pehle khatam? | new ke aage? | newInterval | count | ans
-> --+--------------+----------------------+--------------+-------------+-------+----
->   |              |                      |              |             |       |
->   |              |                      |              |             |       |
+> i | daanda | pehle khatam? | baad me shuru? | naya (is line ke baad) | count | ans
+> --+--------+---------------+----------------+------------------------+-------+----
+>   |        |               |                |                        |       |
+>   |        |               |                |                        |       |
 > ```
 >
-> 3. Loop jahan ruka, us line pe `count++` hua? to count kis interval pe khada hai? doosra loop 0 se chalata to ans me kya dobara aata?
-> 4. new daal, phir count se baaki: ans kya bana? Ab neeche code se mila.
+> **3.** [8,10] wali line pe ruk: naya abhi [3,8] hai. Phailaya to naya kya bana? Sirf shuru chhota kiya, end naye ka hi (8) rakha to 9-10 kahan gaya?
+>
+> **4.** `[[1,2]]`, naya `[2,5]`: 2 pe chhoote. "pehle khatam" ki shart `end <= naye ka shuru` likhi to ans kya bana? Chhoone wale jude?
+>
+> **5.** Loop [12,16] pe ruka. Bache hue daalne wala doosra loop kahan se chalaoge? 0 se chalaya to ans me kya dobara aaya? Kaunsi ginti yaad rakhni thi?
+>
+> **6.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `<=` / `>=` (chhoona merge nahi hua) · overlap pe end me `max` nahi (aage ka hissa gaya) · doosra loop `count` se nahi
 
@@ -280,19 +316,32 @@ upar / pichhle hisse ke MEETING ROOMS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · start = [0,5,15], end = [30,10,20] (sheet band, copy khol, pen utha)
-> 1. Meeting shuru pe kya likhoge, khatam pe kya? time ke kram me padhna hai: kaunsa map wo kram khud deta? overlap shuru kitna? khud soch.
-> 2. Har time (map ki key, kram me) ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Number line bana aur ye meetings khinch: start = `[0, 5, 15]`, end = `[30, 10, 20]` (meeting i = [start[i], end[i]])
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** kam se kam kitne ROOM chahiye ki saari meetings ho jaayein. Yaani kisi pal sabse zyada kitni meetings ek saath chal rahi. Ek ka end aur doosri ka start same time ho to wahi room chal jaata.
+> e.g. `[2,4]` aur `[6,10]`: kabhi saath nahi -> 1 room.
+>
+> **2. SWEEP LINE: meeting shuru = +1, khatam = -1. Time ke kram me chalo, chalti ginti ka sabse bada = rooms.** Map me time -> ginti likhenge. Har meeting pe:
+> - start time pe +1, end time pe -1
+>
+> Phir map ko time ke kram me padh. Har time t pe:
+> - chalti ginti me mp[t] jodo
+> - sabse badi chalti ginti yaad rakh
+>
+> Har time ki ek line bhar:
 >
 > ```
-> t | mp[t] | overlap | maxOverlap
-> --+-------+---------+-----------
->   |       |         |
->   |       |         |
+> t | mp[t] | chalti ginti | sabse badi
+> --+-------+--------------+-----------
+>   |       |              |
+>   |       |              |
 > ```
 >
-> 3. Ab start = [1,5], end = [5,10] pe soch: 5 pe ek khatam usi pal doosri shuru. -1 ko 5 ki jagah 6 pe likhta to t = 5 pe overlap kitna, rooms kitne aate?
-> 4. Loop khatam pe maxOverlap kya bacha? Ab neeche code se mila.
+> **3.** Map `unordered_map` liya: time kis kram me niklenge? 30 pehle nikal aaya to shuru me chalti ginti kya bani? Kaunsa map time ko khud kram me rakhta?
+>
+> **4.** start = `[1, 5]`, end = `[5, 10]` pe chala: 5 pe ek khatam, usi pal doosri shuru. -1 ko end + 1 (6) pe likha to t = 5 pe chalti ginti kitni, rooms kitne? Sahi kitne?
+>
+> **5.** Rooms likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* rooms ko object bana ke ginna (bas `+1` / `-1` ginti) · `unordered_map` (time ka kram nahi) · end ka `-1` `end + 1` pe (room reuse nahi)
 

@@ -37,20 +37,32 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [1,7,3,6,5,6] (sheet band, copy khol, pen utha)
-> 1. totalSum khud nikaal. leftSum kis se shuru?
-> 2. Har i ki ek line bhar, jab tak mil na jaaye:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 7, 3, 6, 5, 6]` (har number ke neeche uska index)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** aisa index dhoondh jiske LEFT ke saare numbers ka jod = RIGHT ke saare numbers ka jod. Us index ka apna number kisi taraf nahi gina jaata. Pehla aisa index lautao, na mile to -1.
+> e.g. index 2 (3): left 1 + 7 = 8, right 6 + 5 + 6 = 17 -> barabar nahi.
+>
+> **2. Prefix sum: pehle poore array ka jod (totalSum) nikaal. leftSum 0 se (index 0 ke left koi nahi).** Ab loop chala, i = 0 se aage. Har i pe:
+> - rightSum nikaal (totalSum aur leftSum se, kaise: step 3)
+> - leftSum == rightSum? -> i lautao
+> - nums[i] ko leftSum me jod (agle index ke liye)
+>
+> Har i ki ek line bhar:
 >
 > ```
-> i | nums[i] | leftSum | rightSum | barabar? | leftSum (check ke baad)
-> --+---------+---------+----------+----------+------------------------
->   |         |         |          |          |
->   |         |         |          |          |
->   |         |         |          |          |
+> i (nums[i]) | leftSum | rightSum | barabar? | leftSum (jodne ke baad)
+> ------------+---------+----------+----------+------------------------
+>             |         |          |          |
+>             |         |          |          |
 > ```
 >
-> 3. Table me i = 3 pe dekh: rightSum me nums[i] na ghatate to kitna aata, barabar hota?
-> 4. Kya lautaya? kahin barabar na ho to? Ab neeche code se mila.
+> **3.** i = 3 (6) wali line pe ruk: left me 1, 7, 3, right me 5, 6. rightSum ko totalSum aur leftSum se kaise nikaaloge? nums[3] khud kahan gaya, usko bhi hataya?
+>
+> **4.** Isi i = 3 pe: nums[3] ko leftSum me check se PEHLE jod deta to leftSum kitna, rightSum kitna, barabar hota?
+>
+> **5.** `[1, 2, 3]` pe chala: kahin barabar mila? Kya lautaoge?
+>
+> **6.** Jawab likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `leftSum += nums[i]` check se pehle (khud left me gina)
 
@@ -98,28 +110,36 @@ upar PIVOT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [1,2,3,4] (sheet band, copy khol, pen utha)
-> 1. prod kis se shuru (index 0 ke baayi kaun)? khud soch.
-> 2. Left pass, har i ki ek line:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 2, 3, 4]` (har number ke neeche uska index)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** har index pe baaki SAARE numbers ka guna likh (khud ko chhod ke). Bhaag (/) lagana mana.
+> e.g. index 1 (2): baaki 1 x 3 x 4 = 12.
+>
+> **2. Har index ka jawab = LEFT walon ka guna x RIGHT walon ka guna. Do loop: left pass i = 0 se aage, right pass peeche se (i = n-1 se). prod 1 se shuru (index 0 ke left koi nahi).** Left pass me har i pe:
+> - left[i] me abhi ka prod likh
+> - prod me nums[i] guna kar
+>
+> Right pass me har i pe (peeche se) wahi, bas right[i] me. Dono table bhar:
 >
 > ```
-> i | left[i] = prod | prod *= nums[i]
-> --+----------------+----------------
->   |                |
->   |                |
+> i (nums[i]) | left[i] = prod | prod (guna ke baad)
+> ------------+----------------+--------------------
+>             |                |
+>             |                |
 > ```
 >
-> 3. Right pass se pehle prod ka kya karoge? Peeche se har i ki ek line:
->
 > ```
-> i | right[i] = prod | prod *= nums[i]
-> --+-----------------+----------------
->   |                 |
->   |                 |
+> i (nums[i]) | right[i] = prod | prod (guna ke baad)
+> ------------+-----------------+--------------------
+>             |                 |
+>             |                 |
 > ```
 >
-> 4. Pehle `prod *= nums[i]` karte, phir left[i] likhte, to left[0] kya aata?
-> 5. Har i pe left[i] x right[i] = ? Ab neeche code se mila.
+> **3.** Left pass me i = 1 wali line pe ruk: pehle prod me nums[1] guna kar deta, phir left[1] likhta, to left[1] kitna aata? 2 ke left to sirf 1 hai.
+>
+> **4.** Right pass shuru karne se pehle prod me kya pada hai? Waise hi chala diya to right[3] kitna aaya? 4 ke right to koi nahi.
+>
+> **5.** Har i pe left[i] x right[i] likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* pehle `prod *= nums[i]`, phir `left[i] = prod` · right pass se pehle `prod = 1` nahi (left ka bacha saath)
 
@@ -170,20 +190,27 @@ vector<int> productExceptSelf(vector<int> &nums) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · gain = [-5,1,5,0,-7] (sheet band, copy khol, pen utha)
-> 1. Cyclist kis altitude se shuru? sum aur maxi kis se shuru, khud soch.
-> 2. Har i ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[-5, 1, 5, 0, -7]` (gain: har number = agle point tak altitude kitni badhi (+) ya ghati (-))
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** cyclist altitude 0 se shuru karta. Har point pe altitude = pichhli altitude + gain. Raste me (shuru ka 0 bhi milake) sabse unchi altitude kitni thi?
+> e.g. 0 -> gain -5 -> -5 -> gain 1 -> -4.
+>
+> **2. Prefix sum: chalta jod (sum) = us point ki altitude.** Ab loop chala, i = 0 se aage. Har i pe:
+> - sum me gain[i] jod (nayi altitude)
+> - maxi me sabse unchi yaad rakh
+>
+> Har i ki ek line bhar:
 >
 > ```
-> i | gain[i] | sum | maxi
-> --+---------+-----+-----
->   |         |     |
->   |         |     |
->   |         |     |
+> i (gain[i]) | sum (altitude) | maxi
+> ------------+----------------+-----
+>             |                |
+>             |                |
 > ```
 >
-> 3. gain = [-2,-3] pe chala: maxi INT_MIN se shuru karte to kya aata? shuru wala 0 gina?
-> 4. Loop khatam pe maxi kya bacha? Ab neeche code se mila.
+> **3.** `[-2, -3]` pe chala: maxi kis se shuru kiya? INT_MIN se shuru karta to jawab kya aata? Shuru ka 0 wala point bhi raste me tha ya nahi?
+>
+> **4.** Saari line bhar, maxi likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `maxi = INT_MIN` (shuru ki altitude 0 chhooti)
 
@@ -227,23 +254,36 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
+> **Arpan bhai, copy nikaal.** Ye array bana: `[2, -3, 1]`, k = 3 (har number ke neeche uska index)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** kitne lagaatar tukde hain jinka jod k se POORA kat jaaye (jod % k == 0; jod 0 bhi chalega). Number minus bhi ho sakte. Jawab = ginti.
+> e.g. `[-3]`: -3 = 3 x (-1) -> kat-ta, gino. `[2, -3]`: jod -1 -> nahi.
+>
 > **MATHS (pattern nahi, pehle se pata):** bacha hamesha 0 se k-1: `(x % k + k) % k`.
 > C++ me `-1 % 3` = -1 deta; fix se `(-1 + 3) % 3` = 2 (-1 aur 2, dono 3 ke guna se utne hi door).
 >
-> **COPY PE DRY RUN** · nums = [2,-3,1], k = 3 (sheet band, copy khol, pen utha)
-> 1. mp me shuru me kya rakhoge? sum, count kis se shuru, khud soch.
-> 2. Har number ki ek line bhar, jab tak loop khatam na ho:
+> **2. Prefix sum + map (03 HASHING ke SUBARRAY SUM = K jaisa): chalta jod (sum) rakhenge, map me peeche ka kuch gin ke rakhenge (kya, step 3).** Ab loop chala, i = 0 se aage. Har i pe:
+> - sum me nums[i] jod
+> - sum ka k wala bacha nikaal (upar MATHS wala)
+> - map me jo dhoondhna hai, wo pehle kitni baar aaya? -> count me jodo
+> - abhi wala map me daal
+>
+> Har i ki ek line bhar:
 >
 > ```
-> it | sum | rem | mp[rem] (count me) | count | mp
-> ---+-----+-----+--------------------+-------+---
->    |     |     |                    |       |
->    |     |     |                    |       |
->    |     |     |                    |       |
+> i (nums[i]) | sum | bacha | map me mila (count me) | count | map
+> ------------+-----+-------+------------------------+-------+----
+>             |     |       |                        |       |
+>             |     |       |                        |       |
 > ```
 >
-> 3. Aakhri line pe sum 0, rem 0. `mp[0] = 1` na daalte to count me kya judta? poora [2,-3,1] gina jaata?
-> 4. Loop khatam pe count kya bacha? Ab neeche code se mila.
+> **3.** i = 1 (-3) wali line pe ruk: `[-3]` khud 3 se kat-ta hai. Abhi sum -1, pichhla sum 2: dono ka farak -3 = yahi tukda. Dono ke bache dekh (MATHS wale): kya dikha? To map me sum rakhoge ya kuch aur, aur dhoondhoge kya?
+>
+> **4.** Aakhri line (i = 2) pe sum 0, bacha 0. Map shuru me bilkul khaali tha to count me kya juda? Poora `[2, -3, 1]` (jod 0) gina gaya? Map me shuru me kya rakhna padega?
+>
+> **5.** Bacha seedha `sum % k` se nikaala: i = 1 pe sum -1, C++ kya deta? Wo pichhle bache 2 se milta?
+>
+> **6.** Saari line bhar, count likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `mp[0] = 1` nahi daala · `rem = sum % k` (minus sum pe minus bacha)
 
@@ -294,23 +334,35 @@ upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
+> **Arpan bhai, copy nikaal.** Ye array bana: `[4, 2, 2, 6, 4]`, k = 6 (har number ke neeche uska index)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** kitne lagaatar tukde hain jinke saare numbers ka XOR theek k ho. Jawab = ginti.
+> e.g. `[4, 2]`: 4 ^ 2 = 6 -> gino. `[2, 2]`: 2 ^ 2 = 0 -> nahi.
+>
 > **MATHS (pattern nahi, pehle se pata):** `x ^ x = 0`, aur `a ^ b = k` ho to `a = b ^ k`.
 > 4 ^ 2 = 6 -> 4 = 2 ^ 6.
 >
-> **COPY PE DRY RUN** · nums = [4,2,2,6,4], k = 6 (sheet band, copy khol, pen utha)
-> 1. mp me shuru me kya rakhoge? xorr, count kis se shuru, khud soch.
-> 2. Har number ki ek line bhar, jab tak loop khatam na ho:
+> **2. Upar DIVISIBLE BY K wala hi dhaancha: chalta XOR (xorr) rakhenge, map me peeche ke xorr ki ginti.** Ab loop chala, i = 0 se aage. Har i pe:
+> - xorr me nums[i] ka XOR kar
+> - kaunsa pichhla xorr chahiye ki beech ka XOR k bane (MATHS se)? map me wo kitni baar? -> count me jodo
+> - abhi wala xorr map me daal
+>
+> Har i ki ek line bhar:
 >
 > ```
-> it | xorr | xorr ^ k | mp[xorr ^ k] (count me) | count | mp
-> ---+------+----------+-------------------------+-------+---
->    |      |          |                         |       |
->    |      |          |                         |       |
->    |      |          |                         |       |
+> i (nums[i]) | xorr | chahiye (pichhla) | map me mila | count | map
+> ------------+------+-------------------+-------------+-------+----
+>             |      |                   |             |       |
+>             |      |                   |             |       |
 > ```
 >
-> 3. nums = [5], k = 0 pe chala: `mp[xorr]++` lookup se PEHLE kar dete to count kitna aata, sahi kya?
-> 4. Loop khatam pe count kya bacha? Ab neeche code se mila.
+> **3.** i = 3 (6) wali line pe ruk: xorr = 2. Beech ka XOR 6 chahiye: pichhla xorr kya hona chahiye? Map me wo kitni baar? Kaun-kaun se tukde bane?
+>
+> **4.** Map shuru me bilkul khaali rakha to `[4]`, k = 4 pe count kitna aata? `[4]` khud k hai na? Map me shuru me kya rakhna padega?
+>
+> **5.** `[5]`, k = 0 pe chala: abhi wala xorr map me PEHLE daal diya, phir dhoondha: count kitna aaya, sahi kya?
+>
+> **6.** Saari line bhar, count likh. Ab neeche code se mila.
 
 > [!IMPORTANT]
 > **x ^ x = 0** (same number khud se XOR = gayab)
@@ -396,20 +448,34 @@ answer = 4
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · arr = [2,3,4,3,1], K = 3 (sheet band, copy khol, pen utha)
-> 1. lastWall aur lastK me value rakhoge ya index, kis se shuru? count ka type? khud soch.
-> 2. Har i ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[2, 3, 4, 3, 1]`, K = 3 (har number ke neeche uska index)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** kitne lagaatar tukde hain jinka sabse BADA number theek K ho (na zyada, na kam). Jawab = ginti.
+> e.g. `[2, 3]`: max 3 -> gino. `[3, 4]`: max 4 -> nahi. `[2]`: max 2 -> nahi.
+>
+> **2. Ye SW / stack / heap nahi, ek seedha scan (upar tasveer: K se bada = DEEWAR).** i = 0 se aage chal, do cheez yaad rakh: aakhri deewar (lastWall) aur aakhri K (lastK). Kya yaad rakhoge, number ya uski jagah, aur shuru me kya, step 3. Har i pe:
+> - arr[i] > K? -> lastWall badal
+> - arr[i] == K? -> lastK badal
+> - i pe KHATAM hone wale kitne tukde theek hain (deewar ke baad shuru, K tak pahunche)? -> count me jodo
+>
+> Har i ki ek line bhar:
 >
 > ```
-> i | arr[i] | lastWall | lastK | lastK > lastWall? | count += | count
-> --+--------+----------+-------+-------------------+----------+------
->   |        |          |       |                   |          |
->   |        |          |       |                   |          |
->   |        |          |       |                   |          |
+> i (arr[i]) | lastWall | lastK | count += | count
+> -----------+----------+-------+----------+------
+>            |          |       |          |
+>            |          |       |          |
 > ```
 >
-> 3. Table me i = 2 pe dekh: guard (`lastK > lastWall`) na hota to count me kya judta?
-> 4. Loop khatam pe count kya bacha? Ab neeche code se mila.
+> **3.** i = 3 (3) wali line pe ruk: i pe khatam hone wale tukde likh: `[3]`, `[4, 3]`, ... Kaunse theek hain? Shuru kahan-kahan se ho sakta? Ye ginti lastWall aur lastK se kaise niklegi? lastWall me number 4 rakha hota to kya aata?
+>
+> **4.** i = 2 (4) wali line pe: deewar abhi aayi, aakhri K uske pehle. Seedha lastK - lastWall joda to kya juda? Ginti minus ho sakti hai? Jodne se pehle kya dekhna?
+>
+> **5.** i = 1 (3) pe PEHLE count joda, phir lastK badla: kitna juda, sahi kitna?
+>
+> **6.** Array 1 lakh lamba, saare number K: count kitna bada hoga (lagbhag n x n / 2)? `int` me aayega?
+>
+> **7.** Saari line bhar, count likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* "subarray" dekh ke SW, "max" dekh ke stack, "count" dekh ke PQ (simple scan kaafi) · `lastWall = arr[i]` (value, index chahiye) · teesri `if (lastK > lastWall)` chhodi (minus judta) · `int count` (n²/2, `long long`) · pehle count, phir `lastWall` / `lastK` update
 
@@ -456,29 +522,40 @@ upar / pichhle hisse ke MEETING ROOMS II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · n = 3, bookings = [[1,2,10],[2,3,5]] (sheet band, copy khol, pen utha)
-> 1. diff ka size khud soch: end + 1 sabse bada kitna ho sakta?
-> 2. Har booking ki ek line:
+> **Arpan bhai, copy nikaal.** n = 3 flights (1, 2, 3), bookings: `[[1, 2, 10], [2, 3, 5]]`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** har booking [first, last, seats] = flight first se last tak (DONO shamil) har flight me itni seats book. Saari bookings ke baad har flight ki kul seats ka array.
+> e.g. `[1, 2, 10]` akela: flight 1 me 10, flight 2 me 10, flight 3 me kuch nahi.
+>
+> **2. Difference array + prefix sum: har booking pe poori range mat bhar, sirf do khaane: shuru pe +seats, aur jahan booking ka asar khatam ho wahan -seats (theek kaunsa khaana, step 3). Phir chalta jod = har flight ka jawab.** Har booking pe:
+> - diff[first] += seats
+> - asar khatam hone wale khaane me -= seats
+>
+> Har booking ki ek line:
 >
 > ```
-> booking | diff[start] += | diff[end + 1] -= | diff
+> booking | diff[first] += | kis khaane me -= | diff
 > --------+----------------+------------------+-----
 >         |                |                  |
 >         |                |                  |
 > ```
 >
-> 3. Ab chalti-sum, har flight ki ek line:
+> Phir chalta jod, i = 1 se n tak. Har flight pe:
+> - cummSum me diff[i] jod
+> - cummSum = us flight ka jawab, ans me daal
 >
 > ```
 > i | diff[i] | cummSum | ans
 > --+---------+---------+----
 >   |         |         |
 >   |         |         |
->   |         |         |
 > ```
 >
-> 4. `diff[end]` pe ghata dete to flight 2 pe kitne aate? booking [1,2,10] me flight 2 thi?
-> 5. Loop khatam pe ans kya bana? Ab neeche code se mila.
+> **3.** Booking `[1, 2, 10]` ka minus `diff[2]` me daala to chalte jod me flight 2 pe ye 10 juda? Booking me flight 2 thi ya nahi? To minus kis khaane me?
+>
+> **4.** diff kitna bada banaoge? Booking `[2, 3, 5]` ka minus kis khaane me gaya? `n + 1` (4) size ke diff me wo khaana hai?
+>
+> **5.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `vector<int> diff(n + 1)` (end + 1 pe crash) · `diff[end] -= count` (aakhri flight chhooti)
 
