@@ -32,4 +32,24 @@ phone aur Maps lagaataar real time baat karte. Shayad WebSocket (chat jaisa), pa
 andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag cheez, us pe nahi gaye.
 ```
 
-(Aage: design ke kadam padhai ke baad, scene-mock se.)
+████████████████████████████████████████████████
+
+## Padhai (10-Dec, chat me)
+
+- Shehar = graph: chauraha = node, sadak ka tukda = edge, wazan = waqt (doori nahi). Seedha Dijkstra paani jaisa chaaron taraf failta, crore log ek saath = Maps load hi hota rahe (S + L toot-te).
+- Tez kaise: pehle se SHORTCUT (chhota chauraha B hatao, A -> C seedha 5 min). Request pe dono taraf se sirf bade road / shortcut pe. Kitaabi naam: Contraction Hierarchies. Google andar kya chalata = public nahi, "aisa ho sakta".
+- 2-3 raaste: sabse tez nikaalo -> us raaste ki sadak mehengi (jaise jam) -> phir dhoondho; bahut milte-julte hatao; ETA se sort.
+- Map ki tasveer = TILE (zoom ke hisaab se chaukor tukde), GET /tile/{zoom}/{x}/{y}; pehle se bane -> S3 -> CDN -> phone (YouTube video jaisa). Aajkal data wala tile (vector), phone khud banata.
+- Naqsha BANANA (data kahan se) = Street View gaadi + satellite (Gobi jaisi jagah) + log. BHEJNA = tile.
+- Traffic / ETA: phone har kuch sec location + speed -> har sadak ki speed -> edge ka wazan -> laal / hara + ETA; saath me pichhle hafton ka pattern (DeepMind: 20-30 min aage ka andaza).
+
+████████████████████████████████████████████████
+
+### Kadam 1: Silk Board pe truck palta, raat ka shortcut purana (CUE: dost ko itla)
+
+**Scene:** Somvaar 9 baje Silk Board pe truck palta, 2 min pehle. Raat ke shortcut me Silk Board = 5 min, asal me 40 min. Maps Arpan ko Silk Board wala raasta na de, kaise?
+
+**Arpan:** "Gali me shaadi ka band aa gaya, jam lag gaya. Main bheed se nikal ke doosre kone pe pahuncha, dekha mera dost bhi aa raha, aur log bhi aa rahe; ye bekaar me fasenge. Inhe PEHLE ITLA kar dun: bhai yahan se mat aana. Wahan jo log pehle se fase hain unke phone Maps se jude hain; phone se le lo: gaadi ruk gayi, bahut jam, laal dikha do. Ab peeche se kisi ne Maps khola, laal dikha, doosra raasta chun liya. Google phone se har second baat kar raha. Raat me map update hua ya nahi, koi dikkat nahi. Ho sakta Maps band ho tab bhi Google phone se data leta ho (setting me allow kiya), ye public nahi, na main haan bol sakta na tu."
+
+**Technical me:** fase hue phone ki live speed = crowd-sourced traffic -> us sadak ka wazan abhi badla -> naya raasta abhi ke wazan se. Raat ka shortcut = sirf dhaancha; wazan live se bharte (CH ka "customizable" roop).
+
