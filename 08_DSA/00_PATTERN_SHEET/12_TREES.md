@@ -325,7 +325,7 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 
 ████████████████
 
-### ▸ SYMMETRIC TREE (LC-101)  = SAME TREE ka bhai
+### ▸ SYMMETRIC TREE (LC-101)
 
 **SAWAAL** Binary tree ka root diya hai. Kya tree beech se aaine jaisa hai, matlab left hissa right hisse ka ulta roop hai? true ya false lautao.
 
@@ -342,9 +342,15 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 bahar-bahar 3 = 3, andar-andar 4 = 4 -> true
 ```
 
-**JOD ↑** upar SAME TREE ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SAME TREE ka bhai.
 - Same Tree me do alag ped the aur left se left, right se right milaya. Yahan ped ek hi hai: milaan kin do hisson ka, aur kaunsa bachcha kisse milega?
 - copy pe [1,2,2,3,4,4,3] bana: left 2 ka left (3) right 2 ke kis bachche se milna chahiye taaki aaina bane?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -395,7 +401,7 @@ bool isSymmetric(TreeNode *root) {
 
 #### ── FAMILY: return-ONE + track-ANOTHER (parent ko HEIGHT return, asli ANSWER global / ref me; post-order) ──
 
-### ▸ DIAMETER (LC-543)  = MAX DEPTH ka bhai
+### ▸ DIAMETER (LC-543)
 
 **SAWAAL** Binary tree diya hai. Kinhi bhi do node ke beech sabse lamba rasta kitna hai, wo edges ki ginti me lautao. Rasta root se guzre, ye zaroori nahi.
 
@@ -411,6 +417,14 @@ bool isSymmetric(TreeNode *root) {
   4   5
 4 - 2 - 1 - 3 = 3 EDGE (node nahi gine)
 ```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar / pichhle hisse ke MAX DEPTH ka bhai.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -471,7 +485,7 @@ int diameterOfBinaryTree(TreeNode *root) {
 
 ████████████████
 
-### ▸ MAX PATH SUM (LC-124, Hard)  = DIAMETER ka bhai
+### ▸ MAX PATH SUM (LC-124, Hard)
 
 **SAWAAL** Binary tree diya hai (values minus bhi). Koi bhi juda hua rasta chuno (kam se kam ek node, root se guzarna zaroori nahi). Raste ke nodes ka sabse bada jod lautao.
 
@@ -513,9 +527,15 @@ return 1 + max(left,right)           return root->val + max(left,right)         
     @-10: maxSum = max(42, 9 + (-10) + 35) = 42 ;   return -10 + max(9,35) = 25
 ```
 
-**JOD ↑** upar DIAMETER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar DIAMETER ka bhai.
 - Diameter me har node pe edge gine the aur upar height bheji thi. Yahan edge ki jagah kya jodna hai, aur upar kya bhejoge?
 - copy pe 2 ke neeche -5 wala chhota ped bana: diameter jaisa hi joda to -5 wali baah se jod badha ya ghata?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -574,7 +594,7 @@ int maxPathSum(TreeNode *root) {
 
 ████████████████
 
-### ▸ BALANCED TREE (LC-110)  = MAX DEPTH ka bhai
+### ▸ BALANCED TREE (LC-110)
 
 **SAWAAL** Binary tree diya hai. Kya har node pe uske left aur right subtree ki unchai ka farak 1 ya usse kam hai? true ya false lautao.
 
@@ -593,9 +613,15 @@ int maxPathSum(TreeNode *root) {
 root pe: left height 3, right height 1 -> farak 2 > 1 -> false
 ```
 
-**JOD ↑** upar MAX DEPTH ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MAX DEPTH ka bhai.
 - Max Depth me har node apni height upar bhejta tha. Yahan "ped toota" ki khabar bhi upar jaani hai: ek hi lautaye number me dono kaise jaayenge?
 - copy pe [1,null,2,null,3] bana: har node pe left aur right height likh, kis node pe farak 1 se zyada hua?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1004,7 +1030,7 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 
 ████████████████
 
-### ▸ RIGHT SIDE VIEW (LC-199)  = LEVEL ORDER ka bhai
+### ▸ RIGHT SIDE VIEW (LC-199)
 
 **SAWAAL** Binary tree ke daayi taraf khade ho ke upar se neeche dekho. Jo nodes dikhte hain wo lautao, matlab har level ka sabse daayi wala node.
 
@@ -1020,9 +1046,15 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
   5   4   <- dikhta 4 (5 uske peeche chhup gaya)
 ```
 
-**JOD ↑** upar LEVEL ORDER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar LEVEL ORDER ka bhai.
 - Level Order me har level ke saare node list me daale the. Yahan har level se kitne node chahiye, aur kaunsa?
 - copy pe [1,2,3,4] bana: har level ki list likh, phir daayein khade hoke dekh, har list se kaun dikha?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1086,7 +1118,7 @@ vector<int> rightSideView(TreeNode *root) { // daaye se har level ka SIRF right-
 
 ████████████████
 
-### ▸ ZIGZAG LEVEL ORDER (LC-103)  = LEVEL ORDER ka bhai
+### ▸ ZIGZAG LEVEL ORDER (LC-103)
 
 **SAWAAL** Level order jaisa hi, par disha har level pe badalti hai: level 0 left se right, level 1 right se left, level 2 phir left se right, aise hi.
 
@@ -1102,9 +1134,15 @@ vector<int> rightSideView(TreeNode *root) { // daaye se har level ka SIRF right-
  15    7     level 2: 15 7 seedha  -> [15,7]
 ```
 
-**JOD ↑** upar LEVEL ORDER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar LEVEL ORDER ka bhai.
 - Level Order me har level left se right likha tha. Yahan kaunse level pe kram badalna hai?
 - copy pe [1,2,3,4,5,6,7] bana: har level ki list likh, kaunsi list ulti karni padi?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1172,7 +1210,7 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
 
 ████████████████
 
-### ▸ MINIMUM DEPTH (LC-111)  = LEVEL ORDER ka bhai
+### ▸ MINIMUM DEPTH (LC-111)
 
 **SAWAAL** Binary tree ka root diya hai. Root se sabse paas wale leaf tak raste me kitne node hain, wo lautao. Leaf = jiske dono bachche null. Khaali tree pe 0.
 
@@ -1189,9 +1227,15 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
 sabse PAAS wala leaf maanga: 3 -> 9 = 2 node
 ```
 
-**JOD ↑** upar LEVEL ORDER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar LEVEL ORDER ka bhai.
 - Level Order me saare level poore ghoome the. Yahan sabse paas wala leaf chahiye: poora ped ghoomna zaroori, ya kahin pehle ruk sakte?
 - copy pe [1,2,3,4] bana: level-level chal, pehla leaf kis level pe mila?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1334,7 +1378,7 @@ int kthSmallest(TreeNode *root, int k) {
 
 ████████████████
 
-### ▸ VALIDATE BST (LC-98)  = KTH SMALLEST ka bhai
+### ▸ VALIDATE BST (LC-98)
 
 **SAWAAL** Binary tree diya hai. Kya ye sahi BST hai? Har node pe uske poore left subtree ki saari values usse chhoti aur poore right subtree ki saari values usse badi honi chahiye (barabar nahi chalega).
 
@@ -1351,9 +1395,15 @@ int kthSmallest(TreeNode *root, int k) {
 3 < 6 theek, par 3 bhi 5 ke RIGHT hisse me hai -> 5 se bada chahiye tha -> false
 ```
 
-**JOD ↑** upar KTH SMALLEST ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar KTH SMALLEST ka bhai.
 - Kth Smallest me BST ka inorder sorted mila tha. Yahan ped BST hai ya nahi, ye kaise pakka karoge, sirf parent-bachche dekh ke kaafi?
 - copy pe [5,4,6,null,null,3,7] bana: inorder line likh, kya wo sorted hai? 3 kis node ke hisaab se galat baitha?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

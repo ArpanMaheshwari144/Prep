@@ -272,7 +272,7 @@ int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
 
 ████████████████
 
-### ▸ K CLOSEST POINTS TO ORIGIN (LC-973, Medium)  = KTH LARGEST ka bhai
+### ▸ K CLOSEST POINTS TO ORIGIN (LC-973, Medium)
 
 **SAWAAL** points[] me [x, y] points diye hain aur ek number k. Origin (0, 0) ke sabse paas wale k points lautao. Doori = x\*x + y\*y, aur jawab kisi bhi kram me chalega.
 
@@ -295,9 +295,15 @@ daala : +10 [1,3]     +8 [-2,2]     bacha = ans
 ans = [[-2,2]]
 ```
 
-**JOD ↑** upar KTH LARGEST ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar KTH LARGEST ka bhai.
 - Kth Largest me k sabse BADE rakhne the. Yahan k sabse PAAS rakhne hain: dabbe me upar kaun rahe, aur tulna kis number pe?
 - copy pe [[3,3],[5,-1],[-2,4]], k=2 bana: har point ki doori likh, dabba 2 tak bhara to bahar kaun gaya?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -358,7 +364,7 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
 
 ████████████████
 
-### ▸ TOP K FREQUENT ELEMENTS (LC-347, Medium)  = KTH LARGEST ka bhai
+### ▸ TOP K FREQUENT ELEMENTS (LC-347, Medium)
 
 **SAWAAL** Ek array aur ek number k diya hai. Wo k numbers lautao jo array me sabse zyada baar aate hain. Kram kuch bhi chalega.
 
@@ -383,9 +389,15 @@ daala : +{1,3}     +{2,2}     +{3,1}     bache = ans
 ans = 2 1 (kram kuch bhi chalega)
 ```
 
-**JOD ↑** upar KTH LARGEST ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar KTH LARGEST ka bhai.
 - Kth Largest me number khud tulna ki cheez tha. Yahan tulna kis cheez pe hai, aur wo pehle kahan se laoge?
 - copy pe [1,2,1,2,1,2,3,1,3,2], k=2: har number kitni baar aaya likh, dabba 2 tak rakha to bahar kaun gaya?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -559,7 +571,7 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 
 ████████████████
 
-### ▸ SORT NEARLY-SORTED (k-sorted) ARRAY  = KTH LARGEST ka bhai
+### ▸ SORT NEARLY-SORTED (k-sorted) ARRAY
 
 **SAWAAL** Ek array diya hai jisme har number apni sahi (sorted) jagah se zyada se zyada k khaane door hai. Poora sorted array lautao.
 
@@ -592,9 +604,15 @@ daala : +6      +5      +3      +2      +8      +10     +9       khatam
 ans = 2 3 5 6 8 9 10
 ```
 
-**JOD ↑** upar KTH LARGEST ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar KTH LARGEST ka bhai.
 - Kth Largest me dabba k tak rakha aur ant me sirf top chahiye tha. Yahan har kadam pe kya nikalna hai, aur dabba kitna bada?
 - copy pe [3,2,1,5,4], k=2 bana: index 0 ka sahi number arr ke pehle kitne khaano me mil jaata hai?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -799,7 +817,7 @@ public:
 
 #### ── FAMILY: MAX-heap + greedy (har round sabse zyada wala lagao) ──
 
-### ▸ REORGANIZE STRING (LC-767)  = TOP K FREQUENT ka bhai
+### ▸ REORGANIZE STRING (LC-767)
 
 **SAWAAL** Ek string s di hai. Uske akshar aise lagao ki koi bhi do paas-paas wale akshar same na hon. Koi bhi ek sahi string lautao, aisa na ban sake to khaali string "".
 
@@ -831,6 +849,14 @@ daala : +{1,b}     +{3,a}     phir +{2,a}   akela {2,a}: 2 > 1 -> ""
 
 ans: "aab" -> "aba" · "aaab" -> ""
 ```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar / pichhle hisse ke TOP K FREQUENT ka bhai.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

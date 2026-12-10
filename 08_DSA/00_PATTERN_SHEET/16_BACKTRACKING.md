@@ -196,7 +196,7 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
 
 ████████████████
 
-### ▸ COMBINATIONS (LC-77)  = SUBSETS ka bhai
+### ▸ COMBINATIONS (LC-77)
 
 **SAWAAL** Do number n aur k diye hain. 1 se n tak ke numbers me se k number chunne ke saare tareeke lautao. Kram matter nahi karta, [1,2] aur [2,1] ek hi hain.
 
@@ -212,9 +212,15 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
 Sirf aage wala chuna, isliye [2,1] kabhi nahi banta -> 3 + 2 + 1 = 6
 ```
 
-**JOD ↑** upar SUBSETS ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SUBSETS ka bhai.
 - Subsets me har node pe record kiya tha. Yahan har node record karoge, ya kisi khaas node pe?
 - copy pe n = 3, k = 2 chala: subsets wala ped banao (numbers 1, 2, 3). kaun se node jawab hain, kaun se nahi?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -272,7 +278,7 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 
 ████████████████
 
-### ▸ COMBINATION SUM (LC-39)  = COMBINATIONS ka bhai
+### ▸ COMBINATION SUM (LC-39)
 
 **SAWAAL** candidates[] (sab alag, sab positive) aur ek target diya hai. Wo saare alag combination lautao jinka jod target ke barabar ho. Ek number kitni bhi baar le sakte ho.
 
@@ -288,9 +294,15 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 [2,3,2], [3,2,2] = wahi [2,2,3] -> ek hi baar. Jawab = 2 combination.
 ```
 
-**JOD ↑** upar COMBINATIONS ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar COMBINATIONS ka bhai.
 - Combinations me har number ek hi baar, aur size k pe ruke. Yahan number dobara le sakte: rukna kab, aur agli call kahan se?
 - copy pe [2,3], target = 4 chala: combinations jaisa i + 1 bheja to [2,2] bana?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -396,7 +408,7 @@ ans = [2,2,2], [2,4], [3,3]
 
 ████████████████
 
-### ▸ COMBINATION SUM II (LC-40)  = COMBINATION SUM ka bhai
+### ▸ COMBINATION SUM II (LC-40)
 
 **SAWAAL** candidates[] (dohraaye number ho sakte hain) aur ek target diya hai. Saare ALAG combination lautao jinka jod target ho. Har index ek combination me zyada se zyada EK baar.
 
@@ -404,9 +416,15 @@ ans = [2,2,2], [2,4], [3,3]
 - **kyun:** dono 1 alag index hain, isliye `[1,1,6]` chalega. Par `[1,7]` sirf EK baar (pehle 1 se ho ya doosre 1 se, combination wahi).
 - **aur e.g.** `[2,5,2,1,2], target=5 -> [1,2,2], [5]` · `[1,1], target=2 -> [1,1]`
 
-**JOD ↑** upar COMBINATION SUM ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar COMBINATION SUM ka bhai.
 - Combination Sum me number kitni bhi baar le sakte the, aur sab number alag the. Yahan dono baatein badli: kya-kya badlega?
 - copy pe [1,1,2], target = 3 chala: combination sum wala code lagao, [1,2] kitni baar bana? dohra kaise rokoge?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -497,7 +515,7 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 
 ████████████████
 
-### ▸ SUBSETS II (LC-90)  = SUBSETS / COMBINATION SUM II ka bhai
+### ▸ SUBSETS II (LC-90)
 
 **SAWAAL** nums[] (dohraaye number ho sakte hain). Saare ALAG subsets lautao (khaali bhi). Ek hi subset do baar nahi.
 
@@ -505,9 +523,15 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 - **kyun:** dono 2 alag index hain, isliye `[2,2]` chalega. Par `[1,2]` sirf EK baar (pehle 2 se ho ya doosre 2 se, subset wahi).
 - **aur e.g.** `[0] -> [], [0]` · `[2,2] -> [], [2], [2,2]`
 
-**JOD ↑** upar SUBSETS aur COMBINATION SUM II ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SUBSETS aur COMBINATION SUM II ka bhai.
 - Subsets me sab number alag the. Yahan [1,2,2] pe subsets wala code chalao to kaunse subset do baar aate?
 - copy pe [2,2] chala: Combination Sum II wala dohra rokne ka tareeka yahan lagao, [2,2] bachta ya kat jaata?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -583,7 +607,7 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 
 ████████████████
 
-### ▸ PERMUTATIONS (LC-46)  = SUBSETS ka bhai
+### ▸ PERMUTATIONS (LC-46)
 
 **SAWAAL** Ek array diya hai (sab number alag). In numbers ko jitne alag-alag kram me laga sakte ho, wo saare kram (permutations) lautao.
 
@@ -602,9 +626,15 @@ jagah1    jagah2    jagah3
 Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Kram badla = naya jawab.
 ```
 
-**JOD ↑** upar SUBSETS ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SUBSETS ka bhai.
 - Subsets me [1,2] aur [2,1] ek hi gine. Yahan dono alag hain: to har jagah pe kaun-kaun se number aa sakte?
 - copy pe [1,2] pe subsets wala loop (index se aage) chala: [2,1] bana? pehli jagah 2 rakha to doosri jagah kaun bacha, ye kaise pata chalega?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

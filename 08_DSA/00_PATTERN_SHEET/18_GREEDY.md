@@ -156,7 +156,7 @@ bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte
 
 ████████████████
 
-### ▸ JUMP GAME II (LC-45)  = JUMP GAME ka bhai
+### ▸ JUMP GAME II (LC-45)
 
 **SAWAAL** nums[i] batata hai ki index i se zyada se zyada kitne kadam aage kood sakte ho. Index 0 se aakhri index tak KAM SE KAM kitni chhalaang lagti hai? (pahunchna pakka hai.)
 
@@ -181,9 +181,15 @@ index:   0 | 1  2 | 3  4 | 5  6  7
        shuru  jump 1  jump 2  jump 3
 ```
 
-**JOD ↑** upar JUMP GAME ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar JUMP GAME ka bhai.
 - Jump game me sirf haan / na tha. Yahan ginti chahiye: har index pe jumps++ kiya to kya ginega?
 - copy pe [2,3,1,1,4] chala: pehli chhalaang me kaun-kaun se index pahunch me aaye? doosri chhalaang kahan se kahan tak?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -218,7 +224,7 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 
 ████████████████
 
-### ▸ NON-OVERLAPPING INTERVALS (LC-435)  = MERGE INTERVALS ka bhai
+### ▸ NON-OVERLAPPING INTERVALS (LC-435)
 
 **SAWAAL** intervals[] diye hain. Kam se kam kitne interval hatane padenge taaki bache hue koi bhi do interval overlap na karein, wo lautao. Sirf chhoona (ek ka end = doosre ka start) overlap nahi maana jaata.
 
@@ -233,6 +239,14 @@ time:    1   2   3   4
 [3,4]            |---|
 [1,3]    |-------|        <- [1,2] aur [2,3] dono se takraata, ise hatao -> 1
 ```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar / pichhle hisse ke MERGE INTERVALS ka bhai.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

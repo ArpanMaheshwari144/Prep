@@ -119,7 +119,7 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
 
 ████████████████
 
-### ▸ MEETING ROOMS (LC-252, Easy)  = MERGE ka bhai
+### ▸ MEETING ROOMS (LC-252, Easy)
 
 **SAWAAL** meetings[] me [start, end] diye hain. Kya ek insaan saari meetings attend kar sakta hai, matlab koi do meeting takraati nahi? true ya false lautao.
 
@@ -137,9 +137,15 @@ ans = [0,30]
 [5,10]  :  5 < 30  (ans ka end)  ->  takraayi  ->  return false
 ```
 
-**JOD ↑** upar MERGE ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MERGE ka bhai.
 - Merge me takraav mila to jod diya tha. Yahan takraav mila to kya lautana hai, aur baaki dekhna zaroori?
 - copy pe [[2,4],[4,7]] bana: Merge me ye dono jude the. Yahan 4 pe chhoone ko takraav ginoge ya nahi?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -198,7 +204,7 @@ bool canAttendMeetings(vector<vector<int>> &intervals) {
 
 ████████████████
 
-### ▸ INSERT INTERVAL (LC-57)  = MERGE ka bhai
+### ▸ INSERT INTERVAL (LC-57)
 
 **SAWAAL** intervals[] pehle se sorted hain aur aapas me overlap nahi karte. Ek newInterval daalna hai (overlap ho to jod do). Nayi sorted list lautao.
 
@@ -218,9 +224,15 @@ new = [2,5]
 ans = [1,5] [6,9]
 ```
 
-**JOD ↑** upar MERGE ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MERGE ka bhai.
 - Merge me pehle sort kiya tha. Yahan list pehle se sorted hai, to sort chahiye? naya daanda kahan baithega?
 - copy pe [[1,2],[3,5],[8,10]], new = [4,9] bana: kaunse purane new se pehle khatam, kaunse takraaye, kaunse baad me?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -293,13 +305,21 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 
 #### ── FAMILY: SWEEP LINE (events + running count: kitna overlap, sirf "hai?" nahi) ──
 
-### ▸ MEETING ROOMS II (LC-253)  = MEETING ROOMS ka bhai
+### ▸ MEETING ROOMS II (LC-253)
 
 **SAWAAL** start[] aur end[] me meetings ke shuru aur khatam hone ka time diya hai. Kam se kam kitne room chahiye, wo lautao. Ek meeting ka end aur doosri ka start same time ho, to wahi room chal jaata hai.
 
 - **e.g.** `start=[2,9,6], end=[4,12,10] -> 2`
 - **kyun:** t=9 pe [9,12] aur [6,10] dono chal rahi -> 2 room
 - **aur e.g.** `start=[0,5,15], end=[30,10,20] -> 2` · `start=[7,2], end=[10,4] -> 1` · `start=[1,2,3], end=[5,6,7] -> 3`
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar / pichhle hisse ke MEETING ROOMS ka bhai.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

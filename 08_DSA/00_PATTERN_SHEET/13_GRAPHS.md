@@ -303,7 +303,7 @@ int numIslands(vector<vector<char>> &grid) {
 
 ████████████████
 
-### ▸ CONNECTED COMPONENTS (LC-323)  = ISLANDS ka bhai
+### ▸ CONNECTED COMPONENTS (LC-323)
 
 **SAWAAL** n node (0 se n-1) aur bina disha wale edges diye hain. Graph me kitne alag-alag group (connected components) hain, wo ginti lautao.
 
@@ -316,9 +316,15 @@ int numIslands(vector<vector<char>> &grid) {
 do tukde, beech me koi edge nahi -> 2
 ```
 
-**JOD ↑** upar ISLANDS ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar ISLANDS ka bhai.
 - Islands me padosi grid ke 4 khaane the. Yahan grid nahi, padosi kahan se milenge?
 - copy pe n=4, edges [[0,1],[2,3]] bana: Islands jaisa outer loop chalao, naya group kab gina?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -389,7 +395,7 @@ int countComponents(int n, vector<vector<int>> &edges) {
 
 ████████████████
 
-### ▸ MAX AREA OF ISLAND (LC-695)  = ISLANDS ka bhai
+### ▸ MAX AREA OF ISLAND (LC-695)
 
 **SAWAAL** Ek grid di hai jisme 1 = zameen aur 0 = paani (4 disha se jude 1 = ek island). Sabse bade island me kitne cell hain, wo lautao. Koi island na ho to 0.
 
@@ -403,9 +409,15 @@ int countComponents(int n, vector<vector<int>> &edges) {
 0 0 1        . . B      kitne island nahi, sabse bade ka SIZE maanga -> 3
 ```
 
-**JOD ↑** upar ISLANDS ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar ISLANDS ka bhai.
 - Islands me kitne tukde hain wo gina tha. Yahan har tukde ka kya ginna hai, aur DFS ko kya lautana padega?
 - copy pe [[1,1],[1,0]] bana: (0,0) se dubaate hue har cell pe kitna juda, ant me kitna aaya?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -570,7 +582,7 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 
 ████████████████
 
-### ▸ WORD LADDER (LC-127)  = ROTTING ORANGES ka bhai
+### ▸ WORD LADDER (LC-127)
 
 **SAWAAL** beginWord, endWord aur ek wordList di hai. Har kadam pe sirf ek akshar badal sakte ho, aur beech ka har word wordList me hona chahiye. beginWord se endWord tak sabse chhote raste me kitne word aate hain (beginWord bhi gino), wo lautao. Na pahunch sako to 0.
 
@@ -609,9 +621,15 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
    FARAK sirf level-track: TERA steps PAIR me (push me steps+1) · MERA size-loop + baad me level++.
 ```
 
-**JOD ↑** upar ROTTING ORANGES ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar ROTTING ORANGES ka bhai.
 - Rotting me padosi grid ke 4 khaane the aur har level = ek minute. Yahan padosi kaun hai, aur level kya gin raha?
 - copy pe a -> c, list = [a,b,c] chala: level 1 me kaun, level 2 me kaun? c kis level pe mila?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -770,7 +788,7 @@ bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
 
 ████████████████
 
-### ▸ BUILD ORDER — ready me se SABSE CHHOTA pehle  = COURSE SCHEDULE ka bhai
+### ▸ BUILD ORDER — ready me se SABSE CHHOTA pehle
 
 **SAWAAL** n module hain (0 se n-1). [a -> b] ka matlab: a banne ke baad hi b ban sakta hai. Ek baar me ek hi module banta hai. Jo module ready hain (jinki saari dependency ban chuki), unme se sabse chhote number wala pehle banao. Poora kram lautao. Cycle ho to khaali list.
 
@@ -804,9 +822,15 @@ daala : +0      +2      +3      phir +1
 ans = 0 1 2 3
 ```
 
-**JOD ↑** upar COURSE SCHEDULE ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar COURSE SCHEDULE ka bhai.
 - Course Schedule me ready course queue me jis kram me aaye usi kram me nikle. Yahan ready me se kaun pehle nikalna hai?
 - copy pe n=4, [3->1, 2->1, 1->0] bana: shuru me ready kaun, unme se pehle kaun banega? 1 kab ready hua?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1215,7 +1239,7 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
 
 ████████████████
 
-### ▸ CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)  = DIJKSTRA ka bhai
+### ▸ CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
 
 **SAWAAL** n shehar, flights {from, to, price} (ek taraf). src se dst sabse sasta kiraya, beech me ZYADA SE ZYADA k stop. Raasta nahi -> -1.
 
@@ -1246,9 +1270,15 @@ nikla {2, 3, 700} -> stops 2 > 1 -> continue
 ans = dist[3] = 700
 ```
 
-**JOD ↑** upar DIJKSTRA ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar DIJKSTRA ka bhai.
 - Dijkstra me bas sabse sasta rasta chahiye tha. Yahan ek aur shart kya hai, aur wo shart har entry ke saath kaise chalegi?
 - copy pe n=3, 0->1(100), 1->2(100), 0->2(500), src 0, dst 2, k=0 chala: sabse sasta rasta kaunsa, beech me kitne stop? k=0 pe kaunsa bacha?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1346,7 +1376,7 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 
 #### ── FAMILY: DSU / Union-Find (groups / same-set + edges ek-ek MERGE; BFS = pura traverse, DSU = incremental) ──
 
-### ▸ DSU (Union-Find)  = CONNECTED COMPONENTS ka bhai
+### ▸ DSU (Union-Find)
 
 **SAWAAL** n node (0 se n-1) aur bina disha wale edges diye hain. Union-Find (DSU) se batao ki kitne alag group hain.
 
@@ -1359,6 +1389,14 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 leader 0              leader 3
 parent[i] == i sirf 0 aur 3 ka -> 2 group
 ```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar / pichhle hisse ke CONNECTED COMPONENTS ka bhai.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

@@ -92,7 +92,7 @@ bool isIsomorphic(string s, string t) {
 
 ████████████████
 
-### ▸ WORD PATTERN (LC-290)  = ISOMORPHIC ka bhai
+### ▸ WORD PATTERN (LC-290)
 
 **SAWAAL** Ek pattern (akshar) aur ek string s (space se alag words) di hai. Kya pattern ka har akshar hamesha ek hi word se juda hai, aur har word hamesha ek hi akshar se? Isomorphic jaisa hi, bas akshar ki jagah word. true ya false lautao.
 
@@ -100,9 +100,15 @@ bool isIsomorphic(string s, string t) {
 - **kyun:** a->dog, b->cat; a b b a = dog cat cat dog, mapping kahin nahi tooti
 - **aur e.g.** `"abba", "dog cat cat fish" -> false` · `"aaaa", "dog cat cat dog" -> false`
 
-**JOD ↑** upar ISOMORPHIC ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar ISOMORPHIC ka bhai.
 - Isomorphic me akshar <-> akshar ka joda tha. Yahan joda kis-kis ka, aur s ko tukdon me kaise todoge?
 - copy pe "abba", "dog cat cat fish" chala: dono column bana, clash kahan dikha?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -215,7 +221,7 @@ vector<int> twoSum(vector<int> &nums, int target) {
 
 ████████████████
 
-### ▸ COUNT DIVISIBLE PAIRS  = TWO SUM ka bhai
+### ▸ COUNT DIVISIBLE PAIRS
 
 **SAWAAL** Ek array aur ek number k diya hai. Kitne jode (i \< j) hain jinka jod k se poora kat jaaye, matlab (nums[i] + nums[j]) % k == 0. Wo ginti lautao.
 
@@ -223,9 +229,15 @@ vector<int> twoSum(vector<int> &nums, int target) {
 - **kyun:** 1+2=3, 1+5=6, 2+4=6, 4+5=9 -> chaaron 3 se divide; baaki pair nahi
 - **aur e.g.** `[2,2,1,7,5,3], k=4 -> 5` · `[5,5,5], k=5 -> 3`
 
-**JOD ↑** upar TWO SUM ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar TWO SUM ka bhai.
 - Two sum me har number pe uska partner (target - number) map me dhoondha. Yahan jod k se kat-na chahiye: partner kaise pehchanoge?
 - copy pe [2,2,1,7,5,3], k = 4 chala: har number pe map me kya rakha aur kitne jode bane, likh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -360,7 +372,7 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 
 ████████████████
 
-### ▸ GROUP ANAGRAMS (LC-49)  = VALID ANAGRAM ka bhai
+### ▸ GROUP ANAGRAMS (LC-49)
 
 **SAWAAL** Strings ka ek array diya hai. Jo strings aapas me anagram hain (same akshar, kram alag), unhe ek group me daalo. Saare group lautao.
 
@@ -368,9 +380,15 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 - **kyun:** sorted key: eat/tea/ate = "aet", tan/nat = "ant", bat = "abt" -> 3 key = 3 group
 - **aur e.g.** `[""] -> [""]` · `["a"] -> ["a"]`
 
-**JOD ↑** upar VALID ANAGRAM ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar VALID ANAGRAM ka bhai.
 - Valid anagram me do string milayi. Yahan bahut saari string hain: har jodi milaoge to kitne compare? kam kaise ho?
 - copy pe ["ab","ba","b"] chala: kaun-kaun ek group me, aur unme kya same hai?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -499,7 +517,7 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 
 ████████████████
 
-### ▸ LONGEST SUBARRAY SUM = K (LC-325)  (03/15)  = SUBARRAY SUM = K ka bhai
+### ▸ LONGEST SUBARRAY SUM
 
 **SAWAAL** Ek array aur ek number k diya hai (minus number bhi ho sakte hain). Sabse lamba lagaatar subarray dhoondo jiska jod theek k ho, aur uski lambai lautao. Koi na mile to 0.
 
@@ -507,9 +525,15 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 - **kyun:** [-1,4,-2,2,1] ka jod 4 hai aur lambai 5; [4] bhi 4 hai par lambai sirf 1
 - **aur e.g.** `[1,-1,5,-2,3], k=3 -> 4` · `[-2,-1,2,1], k=1 -> 2`
 
-**JOD ↑** upar SUBARRAY SUM = K ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SUBARRAY SUM = K ka bhai.
 - Upar jod k wale tukde gine. Yahan sabse lamba chahiye: map me ginti ki jagah kya rakhna kaam aayega?
 - copy pe [2,-2,3], k = 3 chala: har i pe sum, sum - k aur tukde ki lambai likh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -888,7 +912,7 @@ int countAlerts(vector<string> &logs) {
 
 ████████████████
 
-### ▸ CSV MARKS TOTAL  (03/13)  = SERVER ERROR STREAK ka bhai
+### ▸ CSV MARKS TOTAL  (03/13)
 
 **SAWAAL** Lines di hain, har line "naam,subject,marks". Har student ke kul marks nikaalo, aur naam ke alphabet kram me lautao.
 
@@ -896,9 +920,15 @@ int countAlerts(vector<string> &logs) {
 - **kyun:** ravi 40 + 35 = 75, priya 55 + 30 = 85
 - **aur e.g.** `["amit,maths,10"] -> amit 10` · `["zoya,eng,20","amit,eng,30","zoya,sci,5"] -> amit 30, zoya 25`
 
-**JOD ↑** upar SERVER ERROR STREAK ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SERVER ERROR STREAK ka bhai.
 - Server error me line ko space pe toda aur har server ki apni ginti rakhi. Yahan line kis pe tootegi, aur har naam ke saath kya rakhoge?
 - copy pe ["zoya,eng,20","amit,eng,30","zoya,sci,5"] chala: har line ke baad map likh, aur ant me naam kis kram me aaye?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -943,7 +973,7 @@ map<string, int> totalMarks(vector<string> &lines) {
 
 ████████████████
 
-### ▸ SHIFT MINUTES  (03/14, HH:MM)  = CSV MARKS ka bhai
+### ▸ SHIFT MINUTES  (03/14, HH:MM)
 
 **SAWAAL** Guard ki shift ka start aur end "HH:MM" (24 ghante ki ghadi) me diya hai. Shift raat 12 ke paar bhi ja sakti hai. Shift kitne minute ki hai, wo lautao.
 
@@ -964,9 +994,15 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
   minus nahi:   1050 - 540 = 510 -> +1440 = 1950 -> %1440 = 510   (% se extra din wapas hata)
 ```
 
-**JOD ↑** upar CSV MARKS ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar CSV MARKS ka bhai.
 - CSV me line ko comma pe toda. Yahan "HH:MM" kis pe todoge, aur tukdon ka kya karoge ki ghatana aasaan ho?
 - copy pe "22:00", "02:00" chala: ghadi pe gin ke kitne minute, aur seedha ghatane pe kya aata?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

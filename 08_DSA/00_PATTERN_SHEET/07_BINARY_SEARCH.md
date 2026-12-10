@@ -118,7 +118,7 @@ int search(vector<int> &nums, int target) {
 
 ████████████████
 
-### ▸ SEARCH INSERT POSITION (LC-35)  = BASIC BS ka bhai
+### ▸ SEARCH INSERT POSITION (LC-35)
 
 **SAWAAL** Ek SORTED array (sab alag number) aur ek target diya hai. target mile to uska index lautao. Na mile to wo index lautao jahan target daalne se array sorted bana rahe.
 
@@ -126,9 +126,15 @@ int search(vector<int> &nums, int target) {
 - **kyun:** 2 na mila, 1 aur 3 ke beech jaayega -> index 1
 - **aur e.g.** `[1,3,5,6], target=5 -> 2` · `target=7 -> 4` · `target=0 -> 0`
 
-**JOD ↑** upar BASIC BS ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar BASIC BS ka bhai.
 - Basic me target na mile to -1 lautaya tha. Yahan na mile to kya lautana hai?
 - copy pe [1,3,5,6], target 2 chala: loop khatam hone pe low aur high kahan khade hain? inme se kaunsa "daalne ki jagah" hai?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -173,7 +179,7 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
 
 ████████████████
 
-### ▸ FIRST & LAST POSITION (LC-34)  = BASIC BS ka bhai
+### ▸ FIRST & LAST POSITION (LC-34)
 
 **SAWAAL** Ek SORTED array (number dohraye ho sakte hain) aur ek target diya hai. target jahan pehli baar aur aakhri baar aata hai, wo dono index lautao. Na mile to {-1, -1}. O(log n) me karna hai.
 
@@ -196,9 +202,15 @@ DRY-RUN ([5,7,7,8,8,10], target 8):
   -> {3,4}
 ```
 
-**JOD ↑** upar BASIC BS ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar BASIC BS ka bhai.
 - Basic me mila to turant return. Yahan mila aur ruk gaye to pehla 8 mila ya aakhri?
 - copy pe [5,7,7,8,8,10], target 8: pehla mid kis 8 pe aaya? pehla 8 chahiye to phir kidhar chalna padega, aakhri chahiye to kidhar?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -269,7 +281,7 @@ vector<int> searchRange(vector<int> &nums, int target) {
 
 ████████████████
 
-### ▸ LOWER / UPPER BOUND (C++ STL)  = FIRST & LAST ka bhai
+### ▸ LOWER / UPPER BOUND (C++ STL)
 
 Sirf SORTED list pe. Andar se BS (log n). Normal BS: "x hai ya nahi"; bound: x na bhi ho to bata deta x kahan baithta.
 C++: `lower_bound(v.begin(), v.end(), x) - v.begin()` · upper_bound same. x se bada koi nahi -> jawab n (kabhi -1 nahi).
@@ -291,9 +303,15 @@ sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
 > **Galti:** "5 se chhote ya barabar" me upper_bound = 4 sahi nikaala, phir usme se n ghataya -> **Sahi:** "chhote" = baayein = index seedha. **Kyun:** n - index sirf daayein (bade) ke liye.
 > **Galti (10-Dec test):** "barabar aaye to hamesha lower_bound" bola -> **Sahi:** [1,3,5,5,5,8,10] pe "5 se CHHOTE YA BARABAR" = 5, lower_bound(5) = 2 deta (galat), upper_bound(5) = 5. **Kyun:** "barabar" kis TARAF hai (chhote ke saath ya bade ke saath) wahi bound tay karta; shak ho to copy pe ungli chala ke dekh (Arpan: "table ratt ke nahi, hamesha dry run").
 
-**JOD ↑** upar FIRST & LAST ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar FIRST & LAST ka bhai.
 - First & Last me "pehla 8" aur "aakhri 8" dhoondha tha. lower_bound(8) aur upper_bound(8) un dono se kaise jude?
 - copy pe [5,7,7,8,8,10] pe dono ungli rakh ke dekh: kaunsi ungli pehle 8 pe, kaunsi aakhri 8 ke theek baad?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -325,7 +343,7 @@ sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
 
 
 
-### ▸ TIME BASED KEY-VALUE STORE (LC-981)  = FIRST & LAST / BOUND ka bhai
+### ▸ TIME BASED KEY-VALUE STORE (LC-981)
 
 **SAWAAL** Ek class TimeMap: `set(key, value, timestamp)` us waqt pe value rakhe; `get(key, timestamp)` us key ki wo value de jiska waqt `<= timestamp` ho, kai ho to SABSE BADE waqt wali; na mile to `""`. set me waqt hamesha badhta jaata hai.
 
@@ -362,9 +380,15 @@ sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
    get("baz",5):  "baz" map me hi nahi                     ->  ""
 ```
 
-**JOD ↑** upar FIRST & LAST / upper_bound ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar FIRST & LAST / upper_bound ka bhai.
 - Yahan "waqt <= timestamp me SABSE BADA" chahiye. First & Last ka pehla wala chahiye ya aakhri wala? ya kaunsa bound, phir ek peeche?
 - copy pe waqt [1,4], get(5) aur get(3) pe ungli rakh ke dekh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -511,7 +535,7 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 
 ████████████████
 
-### ▸ FIND MIN IN ROTATED (LC-153)  = ROTATED ka bhai
+### ▸ FIND MIN IN ROTATED (LC-153)
 
 **SAWAAL** Ek sorted array (sab alag number) ko kisi jagah se ghuma diya gaya hai. Usme sabse chhota number lautao. O(log n) me.
 
@@ -519,9 +543,15 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 - **kyun:** 3,4,5 badhte gaye, 1 pe gira -> wahi ghumne ki jagah, wahi min
 - **aur e.g.** `[4,5,6,7,0,1,2] -> 0` · `[11,13,15,17] -> 11` (ghuma hi nahi) · `[2,1] -> 1`
 
-**JOD ↑** upar ROTATED ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar ROTATED ka bhai.
 - Wahan har mid pe dekha tha kaunsa aadha sorted hai. Yahan target hi nahi, sabse chhota chahiye: mid ko kisse milaoge, low se ya high se?
 - copy pe [3,4,5,1,2] aur [11,13,15,17] dono pe chala ke dekh, kaunsi tulna dono me sahi baithti hai.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -704,7 +734,7 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 ████████████████
 
-### ▸ SHIP WITHIN D DAYS (LC-1011)  = KOKO ka bhai
+### ▸ SHIP WITHIN D DAYS (LC-1011)
 
 **SAWAAL** weights[] me packet ka wazan diya hai. Inhe isi kram me D din me bhejna hai, aur ek din ka kul wazan jahaaz ki capacity se zyada nahi ho sakta. Sabse kam capacity kitni chahiye, wo lautao.
 
@@ -712,10 +742,16 @@ int minEatingSpeed(vector<int> &piles, int h) {
 - **kyun:** 6 se [3,2] [2,4] [1,4] = 3 din · 5 se [3,2] [2] [4,1] [4] = 4 din, zyada
 - **aur e.g.** `[1,2,3,4,5,6,7,8,9,10], D=5 -> 15` · `[1,2,3,1,1], D=4 -> 3`
 
-**JOD ↑** upar KOKO ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar KOKO ka bhai.
 - Koko ka poora dhaancha (range, mid, "chalega?" pe chhota try) yahan bhi chalega?
 - neeche ka peela dabba range nikalwayega: Koko jaisi hi hai ya badli? kyun?
 - socho: solve() me Koko me ghante gine the, yahan kya ginoge?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -797,7 +833,7 @@ int shipWithinDays(vector<int> &weights, int days) {
 
 ████████████████
 
-### ▸ SPLIT ARRAY LARGEST SUM (LC-410)  = SHIP ka bhai
+### ▸ SPLIT ARRAY LARGEST SUM (LC-410)
 
 **SAWAAL** Ek array ko k lagaatar hisson me todna hai. Har tareeke me sabse bade hisse ka jod dekho. Aisa todo ki ye sabse bada jod jitna ho sake chhota ho, aur wo jod lautao.
 
@@ -814,9 +850,15 @@ int shipWithinDays(vector<int> &weights, int days) {
 
 cost 25, 23, 18, 24 -> sabse chhoti 18 -> jawab 18. 14 aur 18 do alag jawab nahi, EK hi split ke do tukde; us split ki cost 18 hi ginegi, 14 kabhi nahi.
 
-**JOD ↑** upar SHIP ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SHIP ka bhai.
 - Ship me din aur capacity the; yahan hisse aur sabse bada jod. Kaun kiski jagah baitha?
 - Ship ka solve() yahan bina badle chalega? copy pe [7,2,5,10,8], k=2 pe ek mid leke dekh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -973,7 +1015,7 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 
 ████████████████
 
-### ▸ SINGLE ELEMENT IN SORTED ARRAY (LC-540)  = PEAK ka bhai
+### ▸ SINGLE ELEMENT IN SORTED ARRAY (LC-540)
 
 **SAWAAL** Ek SORTED array me har number theek do baar aata hai, sirf ek number akela (ek baar) hai. Wo akela number lautao. O(log n) me.
 
@@ -981,9 +1023,15 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 - **kyun:** 1,1 jodi · 2 ka jodidaar nahi · baaki 3,3 4,4 8,8 jodi -> 2
 - **aur e.g.** `[3,3,7,7,10,11,11] -> 10` · `[1] -> 1`
 
-**JOD ↑** upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 - Peak me mid ko padosi se milaya tha. Yahan mid ko kisse milaoge?
 - copy pe index likh ke dekh: akele number se PEHLE jodiyan kis index se shuru hoti hain (even / odd), aur BAAD me?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1080,7 +1128,7 @@ int singleNonDuplicate(vector<int> &nums) {
 
 #### ── FAMILY: 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
 
-### ▸ SEARCH 2D MATRIX (LC-74)  = BASIC BS ka bhai
+### ▸ SEARCH 2D MATRIX (LC-74)
 
 **SAWAAL** Ek matrix di hai jiski har row sorted hai, aur har row ka pehla number pichhli row ke aakhri number se bada hai (matlab poori matrix ek lambi sorted line hai). Batao target matrix me hai ya nahi, true ya false.
 
@@ -1095,9 +1143,15 @@ int singleNonDuplicate(vector<int> &nums) {
 3 = line ka index 1 = row 0, col 1 -> true
 ```
 
-**JOD ↑** upar BASIC BS ka bhai, bas array 2D me.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar BASIC BS ka bhai, bas array 2D me.
 - Basic me low = 0, high = n-1 tha. Poori matrix ko ek line maano: high kya hoga?
 - mid ek number hai; usse row aur column kaise nikaloge? copy pe 3x4 matrix ke index 0..11 likh ke dekh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

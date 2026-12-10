@@ -159,15 +159,21 @@ int lengthOfLongestSubstring(string s) {
 
 ████████████████
 
-### ▸ CHAR REPLACEMENT (LONGEST) (LC-424)  = NO-REPEAT ka bhai
+### ▸ CHAR REPLACEMENT (LONGEST) (LC-424)
 **SAWAAL**  `"AABABBA", k=1 -> 4`. Max k char badal ke sabse lambi window jisme sab same.
 
 kyun: "AABA" (index 0..3) me ek B ko A banao -> "AAAA" = 4
 - **aur e.g.** `"ABAB", k=2 -> 4` · `"AAAB", k=0 -> 3`
 
-**JOD ↑** upar NO-REPEAT ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar NO-REPEAT ka bhai.
 - No-repeat me window kab kharab hoti thi? Yahan k akshar badal sakte ho, to window kab kharab maanoge?
 - copy pe "ABAB", k = 1 chala: har j pe window likh, usme kitne akshar badalne padte, aur kab window chhoti karni padi?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -236,15 +242,21 @@ int characterReplacement(string s, int k) {
 
 ████████████████
 
-### ▸ MAX CONSECUTIVE ONES III (LC-1004)  = NO-REPEAT ka bhai
+### ▸ MAX CONSECUTIVE ONES III (LC-1004)
 **SAWAAL**  `[1,1,1,0,0,0,1,1,1,1,0], k=2 -> 6`. Max k zero ko 1 bana ke sabse lambi 1 ki line.
 
 kyun: index 4..9 = 0,0,1,1,1,1: do zero flip -> 6 lagaatar 1
 - **aur e.g.** `[0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k=3 -> 10` · `[0,0,0], k=0 -> 0`
 
-**JOD ↑** upar NO-REPEAT ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar NO-REPEAT ka bhai.
 - No-repeat me map me akshar gine. Yahan window kharab hai ya nahi, ye jaanne ke liye kya ginna kaafi hai?
 - copy pe [1,0,1,0,1], k = 1 chala: har j pe window aur ab tak ki sabse lambi lambai likh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -312,15 +324,21 @@ int longestOnes(vector<int> &nums, int k) {
 
 ████████████████
 
-### ▸ FRUIT INTO BASKETS (LC-904)  = NO-REPEAT ka bhai
+### ▸ FRUIT INTO BASKETS (LC-904)
 **SAWAAL**  `[1,2,3,2,2] -> 4`. 2 basket, har basket me ek type. Lagaatar pedon ki sabse lambi line.
 
 kyun: [2,3,2,2] me sirf 2 type (2,3) = 4; shuru wala 1 jodo to 3 type ho jaate
 - **aur e.g.** `[1,2,1] -> 3` · `[0,1,2,2] -> 3`
 
-**JOD ↑** upar NO-REPEAT ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar NO-REPEAT ka bhai.
 - No-repeat me window tab kharab jab ek akshar do baar aaya. Yahan kharab kab, aur wo map se kaise dikhega?
 - copy pe [0,1,2,2] chala: kis j pe teesra type aaya, aur left se kitne nikaalne pade?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -386,15 +404,21 @@ int totalFruit(vector<int> &fruits) {
 
 ████████████████
 
-### ▸ LONGEST AT-MOST-K DISTINCT (LC-340)  = FRUIT ka bhai
+### ▸ LONGEST AT-MOST-K DISTINCT (LC-340)
 **SAWAAL**  `"eceba", k=2 -> 3`. Sabse lambi substring jisme zyada se zyada k alag char.
 
 kyun: "ece" me sirf e,c (2 alag) = 3; "eceb" me 3 alag ho jaate
 - **aur e.g.** `"aa", k=1 -> 2` · `"abaccc", k=2 -> 4`
 
-**JOD ↑** upar FRUIT ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar FRUIT ka bhai.
 - Fruit me zyada se zyada 2 type. Yahan k type: code me kya badlega, kya wahi rahega?
 - copy pe "aabcb", k = 2 chala: har j pe window aur usme alag akshar ki ginti likh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -448,7 +472,7 @@ int longestKDistinct(string s, int k) {
 
 ████████████████
 
-### ▸ SUBARRAYS WITH EXACTLY K DISTINCT (LC-992)  = FRUIT ka bhai
+### ▸ SUBARRAYS WITH EXACTLY K DISTINCT (LC-992)
 **SAWAAL**  `[1,2,1,2,3], k=2 -> 7`. Kitne lagaatar subarray hain jinme theek k alag number hon.
 - **aur e.g.** `[1,2,1,3,4], k=3 -> 3` · `[1,1,1], k=1 -> 6`
 
@@ -457,9 +481,15 @@ int longestKDistinct(string s, int k) {
    atMostK = fruit ka code, bas max ki jagah COUNT (ans += j-i+1).
 ```
 
-**JOD ↑** upar FRUIT / AT-MOST-K ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar FRUIT / AT-MOST-K ka bhai.
 - Upar "zyada se zyada k alag" wali sabse lambi window thi. Yahan "theek k alag" wale kitne: kis j pe window chhoti karni hai, ye theek k pe saaf tay hota hai?
 - copy pe [1,2,1], k = 2: saare subarray haath se likh, har ek ke alag number gin. "zyada se zyada 2" wale kitne, "theek 2" wale kitne?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -551,7 +581,7 @@ int subarraysWithKDistinct(vector<int> &nums, int k) {
 
 ████████████████
 
-### ▸ EQUAL SUBSTRING WITHIN BUDGET (LC-1208)  = MAX CONSECUTIVE ONES III ka bhai
+### ▸ EQUAL SUBSTRING WITHIN BUDGET (LC-1208)
 **SAWAAL**  `s="abcd", t="bcdf", maxCost=3 -> 3`. s ke char ko t me badalne ki cost `|s[i]-t[i]|`. Kul cost budget ke andar, sabse lambi window.
 
 kyun: cost = [1,1,1,2]; pehle 3 ka 1+1+1 = 3 <= 3; chaaron ka 5 > 3
@@ -569,9 +599,15 @@ e.g. s="abcd", t="cdef", maxCost=3 -> 1
   t="cdef": cost 2 2 2 2 -> do saath = 4 > 3, akela 2 hi chalta -> 1
 ```
 
-**JOD ↑** upar MAX CONSECUTIVE ONES III ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MAX CONSECUTIVE ONES III ka bhai.
 - Wahan window me zero gine aur k se milaya. Yahan window me kya jodoge, aur kis se milaoge?
 - copy pe s = "ab", t = "cd", maxCost = 2 chala: pehle cost ki line bana, phir window chala.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -755,7 +791,7 @@ int maxSumK(vector<int> &nums, int k) {
 
 ████████████████
 
-### ▸ MAX POINTS FROM CARDS (LC-1423)  = MAX SUM OF K ka bhai
+### ▸ MAX POINTS FROM CARDS (LC-1423)
 **SAWAAL**  `[1,2,3,4,5,6,1], k=3 -> 12` (peeche se 5+6+1). Dono kinaron se kul k card lo, sum sabse bada.
 
 kyun: back se 3 = 1+6+5 = 12; front 3 = 6, mix (1+2+1 = 4, 1+1+6 = 8) kam
@@ -766,9 +802,15 @@ kyun: back se 3 = 1+6+5 = 12; front 3 = 6, mix (1+2+1 = 4, 1+1+6 = 8) kam
 Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 ```
 
-**JOD ↑** upar MAX SUM OF K ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MAX SUM OF K ka bhai.
 - Max sum of k me lagaatar k ka sabse bada jod tha. Yahan liye hue card lagaatar hain? jo nahi liye, wo kaise pade hain?
 - copy pe [5,1,1,5], k = 2 chala: kinaron se 2 lene ke saare tarike likh, har tarike me bache card kahan aur kitne?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -881,16 +923,22 @@ int maxScore(vector<int> &nums, int k) {
 
 ████████████████
 
-### ▸ CONTAINS DUPLICATE II (LC-219)  = MAX SUM OF K ka bhai
+### ▸ CONTAINS DUPLICATE II (LC-219)
 **SAWAAL**  `[1,2,3,1], k=3 -> true`. Do barabar number jinka index ka farak <= k.
 
 kyun: index 0 aur 3 dono pe 1, farak 3 <= 3
   k=0: |i-j|<=0 matlab same index, jodi ban hi nahi sakti
 - **aur e.g.** `[1,0,1,1], k=1 -> true` · `[1,2,3,1,2,3], k=2 -> false`
 
-**JOD ↑** upar MAX SUM OF K ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MAX SUM OF K ka bhai.
 - Max sum of k me window ka sum rakha. Yahan window me kya rakhoge ki "ye number pichhle k me dikha?" turant pata chale?
 - copy pe [1,2,1], k = 1 chala: har j pe window me kaun-kaun hai, likh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1132,15 +1180,21 @@ string minWindow(string s, string t) {
 
 ████████████████
 
-### ▸ SUBSTRINGS WITH ALL THREE (a, b, c) (LC-1358)  = MIN WINDOW ka bhai
+### ▸ SUBSTRINGS WITH ALL THREE (a, b, c) (LC-1358)
 **SAWAAL**  `"abcabc" -> 10`. Kitne substring jinme a, b, c teeno.
 
 e.g. "aaacb" -> 3 · kyun: "aaacb", "aacb", "acb" me teeno; "cb" ya usse chhote me a nahi = 3
 - **aur e.g.** `"abc" -> 1`
 
-**JOD ↑** upar MIN WINDOW ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MIN WINDOW ka bhai.
 - Min window me t ke saare akshar wali sabse chhoti window chahiye thi. Yahan t kya hai, aur jawab lambai hai ya ginti?
 - copy pe "abc" chala: shrink ke baad i kahan khada, aur kaunse start wale substring me teeno the?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1229,7 +1283,7 @@ int numberOfSubstrings(string s) {
 
 ████████████████
 
-### ▸ FIND ALL ANAGRAMS (LC-438)  = MIN WINDOW ka bhai
+### ▸ FIND ALL ANAGRAMS (LC-438)
 **SAWAAL**  `s="cbaebabacd", p="abc" -> [0,6]`. s me p ke saare anagram ki start index.
 
 kyun: s[0..2]="cba" aur s[6..8]="bac" dono "abc" ke anagram
@@ -1239,6 +1293,14 @@ kyun: s[0..2]="cba" aur s[6..8]="bac" dono "abc" ke anagram
 ```
 LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badhao; yahan DO map.
 ```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar / pichhle hisse ke MIN WINDOW ka bhai.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1313,15 +1375,21 @@ vector<int> findAnagrams(string s, string p) {
 
 ████████████████
 
-### ▸ PERMUTATION IN STRING (LC-567)  = FIND ALL ANAGRAMS ka bhai
+### ▸ PERMUTATION IN STRING (LC-567)
 **SAWAAL**  `s1="ab", s2="eidbaooo" -> true`. Kya s2 me s1 ka koi anagram (permutation) lagaatar substring ban ke maujood hai? true ya false.
 
 kyun: s2[3..4]="ba" = "ab" ka permutation
 - **aur e.g.** `s1="ab", s2="eidboaoo" -> false`
 
-**JOD ↑** upar FIND ALL ANAGRAMS ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar FIND ALL ANAGRAMS ka bhai.
 - Find all anagrams me har mile pe start index jodte gaye. Yahan kya lautana hai, aur mila to aage chalna zaroori hai?
 - copy pe s1 = "ab", s2 = "eidboaoo" chala: har window ki ginti s1 ki ginti se mili?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

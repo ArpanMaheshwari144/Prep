@@ -160,7 +160,7 @@ public:
 
 ████████████████
 
-### ▸ DESIGN HASHSET (LLD)  = HASHMAP ka bhai
+### ▸ DESIGN HASHSET (LLD)
 
 **SAWAAL** Built-in set use kiye bina apna HashSet banao (sirf string key). add(key): dohrav nahi daalna. contains(key): hai to true, warna false. remove(key): hatao.
 
@@ -168,9 +168,15 @@ public:
 - **kyun:** doosra "apple" pehle se tha, kuch nahi juda -> 2 key · remove ke baad apple gayab
 - **aur e.g.** `add("a") add("b") remove("a") · contains("a") -> false · contains("b") -> true · size() -> 1`
 
-**JOD ↑** upar HASHMAP ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar HASHMAP ka bhai.
 - HashMap me har node me key aur value dono the. Set me value ka kya karoge, aur dohri key aaye to put jaisa update karoge ya kuch aur?
 - copy pe add("apple") add("apple") chala: chain me kitne node bane, size kitna?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

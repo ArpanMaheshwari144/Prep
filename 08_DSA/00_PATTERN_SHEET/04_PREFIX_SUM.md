@@ -78,7 +78,7 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 
 ████████████████
 
-### ▸ PRODUCT EXCEPT SELF (LC-238)  = PIVOT ka bhai
+### ▸ PRODUCT EXCEPT SELF (LC-238)
 
 **SAWAAL** Ek array diya hai. Har index i ke liye ans[i] = baaki sabhi numbers ka guna (nums[i] ko chhod ke). Bhaag (division) nahi lagana, O(n) me karna hai.
 
@@ -86,9 +86,15 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 - **kyun:** ans[1] = left 1 x right 3x4=12 -> 12; ans[0] = 2x3x4 = 24
 - **aur e.g.** `[-1,1,0,-3,3] -> [0,0,9,0,0]` · `[2,3] -> [3,2]`
 
-**JOD ↑** upar PIVOT ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar PIVOT ka bhai.
 - Pivot me left ka jod rakha aur khud ko check ke baad joda. Yahan left aur right ka guna chahiye: khud ko kab milaoge?
 - copy pe [2,3] chala: har index pe left ka guna aur right ka guna alag-alag likh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -196,7 +202,7 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 
 ████████████████
 
-### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)  = SUBARRAY SUM = K ka bhai
+### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)
 
 **SAWAAL** Ek array (plus aur minus dono) aur ek number k diya hai. Kitne lagaatar subarray hain jinka jod k se poora kat jaaye (sum % k == 0), wo ginti lautao.
 
@@ -204,9 +210,15 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 - **kyun:** [3]=3, [1,2]=3, [1,2,3]=6 -> teeno 3 se divide; [1],[2],[2,3]=5 nahi
 - **aur e.g.** `[4,5,0,-2,-3,1], k=5 -> 7` · `[5], k=9 -> 0`
 
-**JOD ↑** 03 HASHING ke SUBARRAY SUM = K ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+03 HASHING ke SUBARRAY SUM = K ka bhai.
 - Wahan map me sum rakha aur sum - k dhoondha. Yahan "k se poora kate" chahiye: map me kya rakhoge, kya dhoondhoge?
 - copy pe [4,5,0], k = 5 chala: har i pe sum aur uska 5 wala bacha likh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -257,7 +269,7 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 
 ████████████████
 
-### ▸ COUNT SUBARRAYS WITH XOR = K  = SUBARRAY SUM = K ka bhai
+### ▸ COUNT SUBARRAYS WITH XOR
 
 **SAWAAL** Ek array aur ek number k diya hai. Kitne lagaatar subarray hain jinke saare numbers ka XOR theek k ke barabar ho, wo ginti lautao.
 
@@ -265,9 +277,15 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 - **kyun:** [4,2]=6, [2,2,6]=6, [6]=6, [4,2,2,6,4]=6 (4^4 aur 2^2 kat gaye) = 4
 - **aur e.g.** `[5,6,7,8,9], k=5 -> 2` · `[1,1,1], k=1 -> 4`
 
-**JOD ↑** upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
 - Subarray sum = k me beech ka jod = abhi ka sum - peeche ka sum. XOR me ye "ghatana" kaise hoga?
 - copy pe [4,2,2], k = 2 chala: har i pe abhi tak ka XOR likh, phir dekh kaunse tukdon ka XOR 2 hai.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -421,13 +439,21 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 ████████████████
 
-### ▸ CORPORATE FLIGHT BOOKINGS / RANGE UPDATE (LC-1109)  = MEETING ROOMS II ka bhai
+### ▸ CORPORATE FLIGHT BOOKINGS / RANGE UPDATE (LC-1109)
 
 **SAWAAL** n flights hain (1 se n). Har booking [first, last, seats] ka matlab: first se last tak har flight me itni seats book hui. Saari bookings ke baad har flight ki kul booked seats ka array lautao.
 
 - **e.g.** `n=5, [[1,2,10],[2,3,20],[2,5,25]] -> [10,55,45,25,25]`
 - **kyun:** flight 2 = 10+20+25 = 55; flight 3 = 20+25 = 45; flight 4, 5 = sirf 25
 - **aur e.g.** `n=2, [[1,2,10],[2,2,15]] -> [10,25]`
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar / pichhle hisse ke MEETING ROOMS II ka bhai.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

@@ -132,7 +132,7 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 
 #### ── FAMILY: flip ho to MIN bhi + 3 candidate + FREEZE (temp) · 53 sum · 152 product · 1749 abs ──
 
-### ▸ MAX PRODUCT SUBARRAY (LC-152)  = MAX SUBARRAY ka bhai
+### ▸ MAX PRODUCT SUBARRAY (LC-152)
 
 **SAWAAL** Ek array diya hai. Lagaatar numbers ka aisa subarray chuno jiska guna sabse bada ho, aur wo guna lautao. Minus numbers bhi ho sakte hain.
 
@@ -149,9 +149,15 @@ pehle maxi=mini=nums[0], ans=0, loop 1 se tha -> nums[0] AKELA kabhi ans me nahi
 -> [4,-3] pe 0 aata (sahi 4). niyam: loop 1 se ho to ans bhi nums[0] se; loop 0 se to 1 / INT_MIN se.
 ```
 
-**JOD ↑** upar MAX SUBARRAY ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MAX SUBARRAY ka bhai.
 - Max subarray me jod minus hua to use bojh maan ke chhod diya tha. Guna me minus wale ko chhod doge to aage kya kho sakte ho?
 - copy pe [-2,3,-4] chala: -4 aane se pehle sabse chhota guna kya tha, aur -4 se guna karke wo kya bana?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -199,7 +205,7 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
 
 ████████████████
 
-### ▸ MAX ABSOLUTE SUM (LC-1749)  = MAX PRODUCT ka bhai
+### ▸ MAX ABSOLUTE SUM (LC-1749)
 
 **SAWAAL** Ek array diya hai. Kisi bhi lagaatar subarray ka jod lo aur uska absolute value (minus hata ke) dekho. Sabse bada absolute jod lautao.
 
@@ -216,9 +222,15 @@ pehle maxi=mini=nums[0], ans=0, loop 1 se -> nums[0] akela chhoot jaata ([9,-6] 
 aur n==1 pe abs nahi tha ([-7] pe -7, sahi 7).
 ```
 
-**JOD ↑** upar MAX PRODUCT ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MAX PRODUCT ka bhai.
 - Max product me har kadam pe bada aur chhota dono rakhe the. Yahan guna ki jagah jod, aur jawab |jod|: bada aur chhota dono ab bhi chahiye?
 - copy pe [2,-5,1,-4] chala: sabse bada jod kitna, sabse chhota jod kitna? |jod| kis se bada aaya?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -274,7 +286,7 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 
 ████████████████
 
-### ▸ MAX SUM CIRCULAR SUBARRAY (LC-918)  = MAX SUBARRAY ka bhai
+### ▸ MAX SUM CIRCULAR SUBARRAY (LC-918)
 
 **SAWAAL** Ek gol (circular) array diya hai, matlab end ke baad shuru wala number aata hai. Lagaatar numbers ka sabse bada jod lautao (gol ghoom ke bhi le sakte ho, khaali nahi chalega).
 
@@ -287,6 +299,14 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
        [5  | 5]            -> 5 + 5 = 10, lagaatar hai, beech ka -3 chhoot gaya
 bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
 ```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar / pichhle hisse ke MAX SUBARRAY ka bhai.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -356,7 +376,7 @@ int maxSubarraySumCircular(vector<int> &nums) {
 
 ████████████████
 
-### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)  = MAX SUBARRAY ka bhai
+### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)
 
 **SAWAAL** Ek array diya hai. Do subarray chuno jo lagaatar hon, khaali na hon, aur ek-doosre ko na chhuein (non-overlapping). Dono ke jod ko milake sabse bada total lautao.
 
@@ -487,9 +507,15 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
      isliye: left = [0..i], right = [i+1..n-1] -> ek AAGE shift -> index 3 dono me nahi. (ya left [0..i-1], right [i..n-1])
 ```
 
-**JOD ↑** upar MAX SUBARRAY ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MAX SUBARRAY ka bhai.
 - Max subarray me ek hi tukda chahiye tha. Yahan do tukde jo ek-doosre ko na chhuein: beech me deewar kahan-kahan khadi ho sakti hai?
 - copy pe [1,2,-7,8,6,-4] me deewar idx 1 ke baad khadi kar: baayein ka sabse bada tukda kitna, daayein ka kitna? har deewar pe ye dobara poora dhoondhoge?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

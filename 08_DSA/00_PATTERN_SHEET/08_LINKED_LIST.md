@@ -98,7 +98,7 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 
 ████████████████
 
-### ▸ DETECT CYCLE (LC-141)  = MIDDLE ka bhai
+### ▸ DETECT CYCLE (LC-141)
 
 **SAWAAL** Linked list ka head diya hai. Agar list me cycle hai (koi node wapas kisi pichhle node pe point karta hai) to true, warna false.
 
@@ -113,9 +113,15 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 aage chalte raho, NULL kabhi nahi aata -> cycle hai -> true
 ```
 
-**JOD ↑** upar MIDDLE ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MIDDLE ka bhai.
 - Middle me slow 1, fast 2 chale aur fast NULL pe ruka. Yahan chakkar ho to fast kabhi NULL pe pahunchega? to kab rukoge?
 - copy pe 1->2->3->4 (4 wapas 2 pe) aur bina chakkar wali 1->2->3, dono pe slow / fast chala ke dekh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -168,7 +174,7 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 
 ████████████████
 
-### ▸ LINKED LIST CYCLE II (LC-142)  = DETECT CYCLE ka bhai
+### ▸ LINKED LIST CYCLE II (LC-142)
 
 **SAWAAL** Linked list ka head diya hai. Agar cycle hai to wo node lautao jahan se cycle shuru hoti hai, warna NULL.
 
@@ -183,9 +189,15 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 3 chakkar ke bahar; head se chalo to chakkar me pehla node 2 -> wahi lautao (true / false nahi)
 ```
 
-**JOD ↑** upar DETECT CYCLE ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar DETECT CYCLE ka bhai.
 - Detect me sirf milna dekha tha. Yahan chakkar SHURU kahan hota hai, wo chahiye.
 - milne ke baad kya karoge? copy pe 3->2->0->-4 (-4 se 2) pe milne ki jagah nikaal, phir head se aur milne ki jagah se ginti kar ke dekh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -251,7 +263,7 @@ ListNode *detectCycle(ListNode *head) {
 
 ████████████████
 
-### ▸ FIND DUPLICATE NUMBER (LC-287)  = CYCLE II ka bhai
+### ▸ FIND DUPLICATE NUMBER (LC-287)
 
 **SAWAAL** Array me n+1 number hain aur har value 1 se n ke beech hai, isliye ek number zaroor dohraya gaya hai. Wo number lautao. Extra jagah O(1) aur array ko badalna mana hai.
 
@@ -259,9 +271,15 @@ ListNode *detectCycle(ListNode *head) {
 - **kyun:** n=4, values 1..4 me 2 do baar aaya
 - **aur e.g.** `[3,1,3,4,2] -> 3`
 
-**JOD ↑** upar CYCLE II ka bhai, bas list nahi array.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar CYCLE II ka bhai, bas list nahi array.
 - array ko list kaise maanoge: index i ka "next" kya hoga?
 - copy pe [1,3,4,2,2] me 0 se teer khinch ke dekh: chakkar banta hai? chakkar ka darwaza kaun?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -327,7 +345,7 @@ int findDuplicate(vector<int> &nums) {
 
 ████████████████
 
-### ▸ PALINDROME LL (LC-234)  = MIDDLE + REVERSE ka bhai
+### ▸ PALINDROME LL (LC-234)
 
 **SAWAAL** Linked list ka head diya hai. Agar list aage se aur peeche se ek jaisi padhi jaati hai to true, warna false.
 
@@ -335,9 +353,15 @@ int findDuplicate(vector<int> &nums) {
 - **kyun:** 1,2,2,1 ulta bhi 1,2,2,1 · 1,2,3 ulta 3,2,1 alag
 - **aur e.g.** `1->2 -> false` · `1->2->3->2->1 -> true`
 
-**JOD ↑** upar MIDDLE ka bhai (aur neeche wale REVERSE ka).
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MIDDLE ka bhai (aur neeche wale REVERSE ka).
 - pehle aadhe ko doosre aadhe se milana hai: beech kaise pakdoge?
 - doosra aadha peeche se kaise padhoge, bina extra jagah ke?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -397,7 +421,7 @@ bool isPalindrome(Node *head) {
 
 ████████████████
 
-### ▸ REMOVE NTH FROM END (LC-19)  = MIDDLE ka bhai
+### ▸ REMOVE NTH FROM END (LC-19)
 
 **SAWAAL** Linked list ka head aur ek number n diya hai. List ke end se gina hua n-va node hatao aur naya head lautao.
 
@@ -405,9 +429,15 @@ bool isPalindrome(Node *head) {
 - **kyun:** end se gino 5 (1st), 4 (2nd) -> 4 hata
 - **aur e.g.** `1, n=1 -> khaali` · `1->2, n=1 -> 1`
 
-**JOD ↑** upar MIDDLE ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MIDDLE ka bhai.
 - Middle me fast slow se dugna tez tha. Yahan dono ki raftaar ek, bas fast ko pehle kitna aage bhejoge?
 - fast aakhri pe ho tab slow kahan khada hona chahiye taaki hatana aasaan ho? copy pe 1->2->3->4->5, n=2 chala. aur 1, n=1 pe kya hua?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -464,7 +494,7 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 
 #### ── FAMILY: DUMMY node (nakli head + tail; naye node jodte jao; ans = dummy->next; head ka case apne aap) ──
 
-### ▸ REMOVE ELEMENTS (LC-203)  = REMOVE NTH ka bhai
+### ▸ REMOVE ELEMENTS (LC-203)
 
 **SAWAAL** Linked list ka head aur ek number val diya hai. Jitne bhi node ki value val hai, sab hatao (head bhi ho sakta hai). Naya head lautao.
 
@@ -472,9 +502,15 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 - **kyun:** dono 6 wale node (beech wala aur aakhri) nikal gaye, baaki kram waisa hi
 - **aur e.g.** `7->7->7->7, val=7 -> khaali` · `khaali, val=1 -> khaali`
 
-**JOD ↑** upar REMOVE NTH ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar REMOVE NTH ka bhai.
 - wahan ek node hataya tha (pichhle ka next aage). Yahan kai node, aur pehla (head) bhi hat sakta hai.
 - head khud hat gaya to naya head kaun bachayega? copy pe 7->7->7 chala.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -531,7 +567,7 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 
 ████████████████
 
-### ▸ MERGE TWO SORTED (LC-21)  = REMOVE ELEMENTS ka bhai
+### ▸ MERGE TWO SORTED (LC-21)
 
 **SAWAAL** Do SORTED linked list di hain. Dono ko jod ke ek sorted list banao aur uska head lautao.
 
@@ -539,9 +575,15 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 - **kyun:** har baar dono ke aage wale me se chhota uthao: 1,1,2,3,4,4
 - **aur e.g.** `khaali + khaali -> khaali` · `khaali + 0 -> 0`
 
-**JOD ↑** upar REMOVE ELEMENTS ka bhai (nakli head wala).
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar REMOVE ELEMENTS ka bhai (nakli head wala).
 - wahan nakli head ke peeche bache hue node jode the. Yahan do list me se chhota utha ke jodna hai: nakli head aur tail kahan?
 - ek list khatam ho jaaye aur doosri me bache hon to unka kya? copy pe 1->2->4 aur 1->3->4.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -614,7 +656,7 @@ Node *mergeTwoLists(Node *a, Node *b) {
 
 ████████████████
 
-### ▸ ADD TWO NUMBERS (LC-2)  = MERGE TWO ka bhai
+### ▸ ADD TWO NUMBERS (LC-2)
 
 **SAWAAL** Do linked list di hain, har node me ek digit hai aur number ulta rakha hai (ikai wala digit pehle). Dono numbers jodo aur jawab bhi isi ulte tareeke se list me lautao.
 
@@ -631,9 +673,15 @@ Node *mergeTwoLists(Node *a, Node *b) {
 ikai pehle hai, isliye left se hi jodte chalo, carry daayi taraf jaata
 ```
 
-**JOD ↑** upar MERGE TWO ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MERGE TWO ka bhai.
 - Merge me nakli head + tail se naya list banaya tha. Yahan bhi wahi, bas har naye dabbe me kya daaloge?
 - dono list khatam, par haath me abhi bhi kuch bacha ho to? copy pe 9->9 + 1 chala.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -697,7 +745,7 @@ Node *addTwoNumbers(Node *a, Node *b) {
 
 ████████████████
 
-### ▸ SWAP NODES IN PAIRS (LC-24)  = MERGE TWO ka bhai
+### ▸ SWAP NODES IN PAIRS (LC-24)
 
 **SAWAAL** Linked list di hai. Har do paas-paas wale node ki jodi aapas me badal do. Value nahi badalni, node ki jagah badalni hai. Naya head lautao.
 
@@ -705,9 +753,15 @@ Node *addTwoNumbers(Node *a, Node *b) {
 - **kyun:** (1,2) -> 2,1 · (3,4) -> 4,3 · 5 akela, waise hi
 - **aur e.g.** `1->2->3->4 -> 2->1->4->3` · `1 -> 1` · `khaali -> khaali`
 
-**JOD ↑** upar MERGE TWO ka bhai (nakli head).
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MERGE TWO ka bhai (nakli head).
 - yahan head khud badal jaata hai (2 aage aata): nakli head kaise madad karega?
 - ek jodi palatne me kitne teer badalne padenge, kis kram me? copy pe 1->2->3->4.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -832,7 +886,7 @@ Node *reverseList(Node *head) {
 
 ████████████████
 
-### ▸ REVERSE NODES IN K-GROUP (LC-25)  = REVERSE ka bhai
+### ▸ REVERSE NODES IN K-GROUP (LC-25)
 
 **SAWAAL** Linked list aur ek number k diya hai. Har k node ke group ko ulta karo (node badalne hain, value nahi). Aakhir me k se kam node bachein to unhe waise hi chhod do.
 
@@ -856,9 +910,15 @@ VISUAL ( 1 -> 2 -> 3 -> 4 -> 5 ,  k=2 ):
    JODO:  2 -> 1 -> 4 -> 3 -> 5
 ```
 
-**JOD ↑** upar REVERSE ka bhai (aur SWAP PAIRS = k 2 wala).
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar REVERSE ka bhai (aur SWAP PAIRS = k 2 wala).
 - Reverse me poori list ulti ki thi; yahan sirf k ka tukda. Kitne ulte karoge, aur ulte tukde ko agle tukde se kaun jodega?
 - k se kam bache to? copy pe 1->2->3->4->5, k=3.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1034,7 +1094,7 @@ Node *copyRandomList(Node *head) {
 
 ████████████████
 
-### ▸ REORDER LIST (LC-143)  = PALINDROME ka bhai
+### ▸ REORDER LIST (LC-143)
 
 **SAWAAL** List di hai L0 -> L1 -> ... -> Ln. Use L0 -> Ln -> L1 -> Ln-1 -> ... banao (node idhar-udhar karne hain, value nahi). Kuch lautana nahi.
 
@@ -1109,9 +1169,15 @@ AAKHIR   (K khatam)
    list:   1 -> 4 -> 2 -> 3 -> NULL   =  answer
 ```
 
-**JOD ↑** upar PALINDROME ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar PALINDROME ka bhai.
 - wahan bhi peeche se padhna tha. Yahan aage se ek, peeche se ek, baari-baari: peeche wale node kaise milenge?
 - kitne node jodne ke baad rukoge? copy pe 1->2->3->4 aur 1->2->3->4->5 dono.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

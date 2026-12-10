@@ -174,7 +174,7 @@ vector<int> nextGreater(vector<int> &nums) {
 
 ████████████████
 
-### ▸ DAILY TEMPERATURES (LC-739)  = NEXT GREATER ka bhai
+### ▸ DAILY TEMPERATURES (LC-739)
 
 **SAWAAL** temps[] me har din ka taapmaan diya hai. Har din ke liye batao ki kitne din baad pehla usse garam din aata hai. Garam din kabhi na aaye to 0.
 
@@ -202,9 +202,15 @@ daala : +4:69     +5:72      +6:76     +7:73
 bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
 ```
 
-**JOD ↑** upar NEXT GREATER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar NEXT GREATER ka bhai.
 - Next greater me pop karte waqt ans me bade wale ki VALUE likhi thi. Yahan sawaal kya maangta hai, aur wo nikaalne ke liye haath me kya hona chahiye?
 - copy pe [73,74,75] chala: 74 aaya to 73 ka jawab kya likhoge, aur wo ginti kis se banayi?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -264,7 +270,7 @@ vector<int> dailyTemperatures(vector<int> &temps) {
 
 ████████████████
 
-### ▸ NEXT GREATER ELEMENT II (LC-503)  = NEXT GREATER ka bhai
+### ▸ NEXT GREATER ELEMENT II (LC-503)
 
 **SAWAAL** Ek gol (circular) array diya hai, matlab aakhri number ke baad phir pehla number aata hai. Har number ka agla bada number lautao, na mile to -1.
 
@@ -302,9 +308,15 @@ daala :  +0:1     +1:2      +2:3      +3:4     +4:3
 ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
 ```
 
-**JOD ↑** upar NEXT GREATER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar NEXT GREATER ka bhai.
 - Next greater me loop ek baar chala aur aakhri wale ka jawab -1 reh gaya. Yahan aakhri ke baad phir pehla aata hai: uska jawab kab milega?
 - copy pe [1,2,1] chala: ek chakkar ke baad dabbe me kaun bacha? aage chalate raho to index kaise likhoge ki array ke bahar na jaaye?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -373,7 +385,7 @@ vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka gr
 
 ████████████████
 
-### ▸ NEXT SMALLER ELEMENT  = NEXT GREATER ka bhai
+### ▸ NEXT SMALLER ELEMENT
 
 **SAWAAL** Ek array diya hai. Har number ke liye uske daayi taraf jo pehla usse chhota (strictly) number hai, wo lautao. Koi na mile to -1.
 
@@ -394,9 +406,15 @@ daala :  +0:4    +1:5     +2:2    +3:10      +4:8
 bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
 ```
 
-**JOD ↑** upar NEXT GREATER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar NEXT GREATER ka bhai.
 - Next greater me curr BADA aaya tab top ka jawab mila tha. Yahan chhota dhoondh rahe: top ka jawab kab milega?
 - copy pe [4,5,2] chala: 2 aaya to dabbe se kaun-kaun nikle, kis kram me?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -444,7 +462,7 @@ vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition
 
 ████████████████
 
-### ▸ PREVIOUS SMALLER ELEMENT  = NEXT SMALLER ka bhai
+### ▸ PREVIOUS SMALLER ELEMENT
 
 **SAWAAL** Ek array diya hai. Har number ke liye uske baayi taraf jo pehla usse chhota (strictly) number hai, wo lautao. Koi na mile to -1.
 
@@ -465,9 +483,15 @@ daala :  +4:8   +3:10      +2:2      +1:5     +0:4
 bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
 ```
 
-**JOD ↑** upar NEXT SMALLER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar NEXT SMALLER ka bhai.
 - Next smaller me jawab daayein baitha tha. Yahan baayein: shart wahi rakhi to kya badalna padega?
 - copy pe [4,5,2] pe dono disha se chala ke dekh: 5 ka baayein wala chhota 4 kis disha me mila?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -513,7 +537,7 @@ vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA
 
 ████████████████
 
-### ▸ NEXT SMALLER + PREV GREATER  = NEXT / PREVIOUS SMALLER ka bhai
+### ▸ NEXT SMALLER + PREV GREATER
 
 **SAWAAL** Do function likhne hain (dono VALUE lautayein, na mile to -1, strictly):
 
@@ -556,9 +580,15 @@ daala :  +4:8    +3:10      +2:2      +1:5     +0:4
 ans = [-1, -1, 5, -1, 10]
 ```
 
-**JOD ↑** upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 - Upar har sawaal me ek hi cheez badli thi (shart ya disha). Yahan do function: har ek me kaunsi disha aur kaunsi shart?
 - copy pe [4,5,2] pe prevGreater chala: 2 ka jawab 5 hai, to 5 dabbe me 2 se pehle aana chahiye ya baad me? loop kis taraf se?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -632,7 +662,7 @@ vector<int> prevGreater(vector<int> &nums)
 
 ████████████████
 
-### ▸ LARGEST RECTANGLE IN HISTOGRAM (LC-84)  = NEXT SMALLER + PREVIOUS SMALLER ka bhai
+### ▸ LARGEST RECTANGLE IN HISTOGRAM (LC-84)
 
 **SAWAAL** heights[] me bars ki unchai di hai, har bar ki chaudai 1 hai. Lagaatar bars pe jo sabse bada rectangle ban sakta hai, uska area lautao.
 
@@ -669,9 +699,15 @@ bache (1, 0) -> -1  ·  PS = [-1, -1, 1, 2, 1, 4]
 max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 ```
 
-**JOD ↑** upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 - Upar har number ka agla / pichhla chhota nikaala tha. Ek bar ka rectangle baayein-daayein kahan tak phailta hai, aur wo jagah un dono se kaise judi?
 - copy pe [2,1,5,6,2,3] me bar 5 (idx 2) pe khade ho: dono taraf kahan ruke? beech me kitne bar aaye, wo ginti kis se nikalegi?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -899,7 +935,7 @@ int largestRectangleArea(vector<int> &heights) {
 
 ████████████████
 
-### ▸ MAXIMAL RECTANGLE (LC-85)  = HISTOGRAM ka bhai
+### ▸ MAXIMAL RECTANGLE (LC-85)
 
 **SAWAAL** 0 aur 1 ki 2D matrix di hai. Sirf 1 se bhara hua sabse bada rectangle kitna bada hai, uska area lautao.
 
@@ -916,9 +952,15 @@ int largestRectangleArea(vector<int> &heights) {
 [ ] wala seedha dabba = 6. Saare 1 jude hue hain (13), par wo dabba nahi, tedha tukda hai -> nahi ginte
 ```
 
-**JOD ↑** upar HISTOGRAM ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar HISTOGRAM ka bhai.
 - Histogram me ek line ke khambe diye the. Yahan 2D grid hai: har row tak aate-aate har column me khamba kitna ooncha bana?
 - copy pe [[1,0],[1,1]] chala: row 1 tak khambe kya bane? beech me 0 aa jaaye to us column ke khambe ka kya hoga?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1001,7 +1043,7 @@ int maximalRectangle(vector<vector<int>> &matrix) {
 
 ████████████████
 
-### ▸ ONLINE STOCK SPAN (LC-901)  = DAILY TEMPERATURES ka bhai
+### ▸ ONLINE STOCK SPAN (LC-901)
 
 **SAWAAL** Share ke daam ek-ek karke aate hain (next(price) call). Har call pe span lautao: aaj ko milake peeche kitne lagaatar din ka daam aaj ke daam se kam ya barabar tha.
 
@@ -1034,9 +1076,15 @@ span :    1          4          6
 lautaya = [1, 1, 1, 2, 1, 4, 6]
 ```
 
-**JOD ↑** upar DAILY TEMPERATURES ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar DAILY TEMPERATURES ka bhai.
 - Daily temperatures me poora array haath me tha aur AAGE ke din gine. Yahan din ek-ek karke aate hain: kis taraf ke din gin rahe ho?
 - copy pe next: 5, 5, 6 chala: 6 aaya to peeche ke dono 5 kahan se ginoge, wo abhi tak kahin bache hain?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1195,7 +1243,7 @@ bool isValid(string s) {
 
 ████████████████
 
-### ▸ MIN ADD TO MAKE PARENTHESES VALID (LC-921)  = VALID PARENTHESES ka bhai
+### ▸ MIN ADD TO MAKE PARENTHESES VALID (LC-921)
 
 **SAWAAL** Ek string me sirf '(' aur ')' hain. Kam se kam kitne bracket jodne padenge taaki string valid ho jaaye, wo ginti lautao.
 
@@ -1203,9 +1251,15 @@ bool isValid(string s) {
 - **kyun:** pehla () theek · agle do ')' ka koi '(' nahi -> 2 · aakhri do '(' band nahi hue -> 2 · total 4
 - **aur e.g.** `"())" -> 1` · `"(((" -> 3` · `"()" -> 0`
 
-**JOD ↑** upar VALID PARENTHESES ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar VALID PARENTHESES ka bhai.
 - Valid parentheses me sirf haan / na batana tha. Yahan ginti chahiye, aur bracket sirf ( ) hain: poora dabba chahiye ya kisi aur cheez se kaam chalega?
 - copy pe "())(" chala: kaunse bracket akele bache, kaun kis taraf ka?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

@@ -67,7 +67,7 @@ void moveZeroes(vector<int> &nums) {
 
 ████████████████
 
-### ▸ REMOVE DUP (SORTED) (LC-26)  = MOVE ZEROES ka bhai
+### ▸ REMOVE DUP (SORTED) (LC-26)
 
 **SAWAAL** Ek SORTED array diya hai jisme kuch number dohraye gaye hain. Har number sirf ek baar rakhna hai, isi array me (in-place). Kitne unique number bache (k), wo lautao. Array ke pehle k khaane me wahi unique number hone chahiye.
 
@@ -75,9 +75,15 @@ void moveZeroes(vector<int> &nums) {
 - **kyun:** alag numbers sirf 0,1,2,3,4 = 5. sorted hai to dohra hamesha bagal me hota
 - **aur e.g.** `[1,1,2] -> k=2, [1,2,...]` · `[1,2,3] -> k=3, [1,2,3]`
 
-**JOD ↑** upar MOVE ZEROES ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MOVE ZEROES ka bhai.
 - Move zeroes me fast ne 0 chhoda aur non-zero slow pe rakha. Yahan fast kise chhodega, aur "naya number" kis se milake pehchanoge?
 - copy pe [1,1,2] chala: naya number mila tab slow kis khaane pe khada hai, wahan likhne se kya mitega?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -125,7 +131,7 @@ int removeDuplicates(vector<int> &nums) {
 
 ████████████████
 
-### ▸ REMOVE ELEMENT (LC-27)  = MOVE ZEROES ka bhai
+### ▸ REMOVE ELEMENT (LC-27)
 
 **SAWAAL** Ek array aur ek number val diya hai. Array me se val ke saare number hatane hain, isi array me (in-place). Kitne number bache (k), wo lautao. Pehle k khaane me val nahi hona chahiye, unka kram kuch bhi chalega.
 
@@ -133,9 +139,15 @@ int removeDuplicates(vector<int> &nums) {
 - **kyun:** teen 2 hate, baaki 5 bache
 - **aur e.g.** `[3,2,2,3], val=3 -> k=2, {2,2}` · `[1], val=1 -> k=0`
 
-**JOD ↑** upar MOVE ZEROES aur REMOVE DUP ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar MOVE ZEROES aur REMOVE DUP ka bhai.
 - Move zeroes me 0 chhoda, yahan val chhodna hai. Remove dup me slow kis cheez pe khada rehta tha, yahan kis pe khada rahega?
 - copy pe [3,2,2,3], val = 3 chala: ant me slow ki value aur bache number ki ginti, dono likh ke milao.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -233,7 +245,7 @@ bool isPalindrome(string s) {               // sirf lowercase letters wala aasan
 
 ████████████████
 
-### ▸ VALID PALINDROME (FULL, LC-125)  = VALID PALINDROME (SIMPLE) ka bhai
+### ▸ VALID PALINDROME (FULL, LC-125)
 
 **SAWAAL** Ek string di hai jisme kuch bhi ho sakta hai: space, comma, bade akshar, digit. Sirf letter aur digit gino, aur bade-chhote akshar ko ek jaisa maano. Inhe gin ke string palindrome banti hai ya nahi, true ya false lautao.
 
@@ -241,9 +253,15 @@ bool isPalindrome(string s) {               // sirf lowercase letters wala aasan
 - **kyun:** filter + lower = "amanaplanacanalpanama" (palindrome) · "raceacar" (nahi)
 - **aur e.g.** `" " -> true` · `"0P" -> false`
 
-**JOD ↑** upar VALID PALINDROME (SIMPLE) ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar VALID PALINDROME (SIMPLE) ka bhai.
 - Simple me har akshar gina aur mismatch pe seedha false. Yahan space, comma, bada akshar aaye to kya badlega?
 - copy pe "Ab,a" chala: ',' pe ungli ka kya karoge, aur 'A' aur 'a' ko kaise milaoge?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -296,7 +314,7 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
 
 ████████████████
 
-### ▸ VALID PALINDROME II (LC-680)  = VALID PALINDROME (SIMPLE) ka bhai
+### ▸ VALID PALINDROME II (LC-680)
 
 **SAWAAL** Ek string di hai. Batao ki ye palindrome hai, ya zyada se zyada EK akshar hata ke palindrome ban sakti hai. true ya false lautao.
 
@@ -304,9 +322,15 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
 - **kyun:** abca se 'c' hatao -> "aba". abc se koi bhi ek hatao, palindrome nahi banta
 - **aur e.g.** `"aba" -> true` · `"abcca" -> true` · `"abcda" -> false`
 
-**JOD ↑** upar VALID PALINDROME (SIMPLE) ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar VALID PALINDROME (SIMPLE) ka bhai.
 - Simple me pehle mismatch pe seedha false. Yahan ek akshar hata sakte ho, to pehle mismatch pe kitne raaste khulte hain?
 - copy pe "abcca" chala: pehla mismatch kis index pe, aur har raaste ka bacha hissa kya bana?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -350,7 +374,7 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 
 ████████████████
 
-### ▸ REVERSE VOWELS (LC-345)  = VALID PALINDROME (FULL) ka bhai
+### ▸ REVERSE VOWELS (LC-345)
 
 **SAWAAL** Ek string di hai. Usme sirf vowels (a e i o u, bade bhi) ka kram ulta karna hai. Baaki saare akshar apni jagah pe hi rehne chahiye. Nayi string lautao.
 
@@ -358,9 +382,15 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 - **kyun:** vowels e, o -> ulte o, e. h l l jahan the wahin
 - **aur e.g.** `"leetcode" -> "leotcede"` · `"IceCreAm" -> "AceCreIm"`
 
-**JOD ↑** upar VALID PALINDROME (FULL) ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar VALID PALINDROME (FULL) ka bhai.
 - FULL me jo akshar ginti me nahi tha, uski ungli aage badhi. Yahan kaun ginti me nahi, aur dono ungli kaam ke akshar pe hon to milane ki jagah kya karna hai?
 - copy pe "leetcode" chala: har kadam left aur right kis akshar pe ruke, likh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -502,7 +532,7 @@ int maxArea(vector<int> &height) {
 
 ████████████████
 
-### ▸ TWO SUM II (SORTED) (LC-167)  = CONTAINER ka bhai
+### ▸ TWO SUM II (SORTED) (LC-167)
 
 **SAWAAL** Ek SORTED array aur ek target diya hai. Wo do number dhoondho jinka jod target ke barabar ho, aur unke index lautao. Index 1 se gine jaate hain (1-based), 0 se nahi.
 
@@ -510,9 +540,15 @@ int maxArea(vector<int> &height) {
 - **kyun:** 2 + 7 = 9, wo 1st aur 2nd number hain
 - **aur e.g.** `[2,3,4], target=6 -> [1,3]` · `[-1,0], target=-1 -> [1,2]`
 
-**JOD ↑** upar CONTAINER ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar CONTAINER ka bhai.
 - Container me area dekh ke tay kiya ki kaunsi ungli hile. Yahan kya dekh ke tay karoge?
 - copy pe [2,3,4], target = 6 chala: jod chhota aaya to kaunsi ungli hilane se jod badhta hai, badi wali ya chhoti wali?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -563,7 +599,7 @@ vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hash
 
 ████████████████
 
-### ▸ SUM OF SQUARE NUMBERS (LC-633)  = TWO SUM II ka bhai
+### ▸ SUM OF SQUARE NUMBERS (LC-633)
 
 **SAWAAL** Ek number c diya hai. Batao ki kya aise do poore number a aur b hain jinke liye a\*a + b\*b = c ho. true ya false lautao.
 
@@ -571,9 +607,15 @@ vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hash
 - **kyun:** 5 = 1\*1 + 2\*2. 3 kisi bhi do square ka jod nahi
 - **aur e.g.** `4 -> true` · `11 -> false`
 
-**JOD ↑** upar TWO SUM II ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar TWO SUM II ka bhai.
 - Two sum II me ungliyan array ke dono sire pe thi. Yahan array diya hi nahi: dono ungli kis number line pe, kahan se kahan tak?
 - copy pe c = 10 chala: har kadam low, high aur unke square ka jod likh, kahan mila?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -622,7 +664,7 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 
 ████████████████
 
-### ▸ 3SUM (LC-15)  = TWO SUM II ka bhai
+### ▸ 3SUM (LC-15)
 
 **SAWAAL** Ek array diya hai. Aise saare teen numbers ke group [a, b, c] lautao jinka jod 0 ho. Ek hi group do baar nahi aana chahiye, chahe array me number dohraye gaye hon.
 
@@ -630,9 +672,15 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 - **kyun:** -1 do baar hai, par [-1,0,1] sirf ek baar likhna hai
 - **aur e.g.** `[0,1,1] -> []` · `[0,0,0] -> [0,0,0]`
 
-**JOD ↑** upar TWO SUM II ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar TWO SUM II ka bhai.
 - Two sum II me do number ka jod dhoondha. Yahan teen number: kitne pakke karke baaki ka kaam two sum II ko de sakte ho?
 - copy pe [-1,0,1,2,-1,-4] chala: ek hi group do baar kahan se aa sakta hai? two sum II me ye dikkat thi?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -781,7 +829,7 @@ vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor
 
 ████████████████
 
-### ▸ MERGE SORTED ARRAY (LC-88)  = SQUARES ka bhai
+### ▸ MERGE SORTED ARRAY (LC-88)
 
 **SAWAAL** Do sorted array hain. nums1 me pehle m asli number hain aur peeche n khaali jagah (0). nums2 me n number hain. nums2 ko nums1 me hi milana hai (in-place), taaki poora nums1 sorted ho jaaye.
 
@@ -796,9 +844,15 @@ peeche se rakhte gaye: 6, 5, 3, 2, 2, 1
 nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
 ```
 
-**JOD ↑** upar SQUARES OF SORTED ARR ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SQUARES OF SORTED ARR ka bhai.
 - Squares me ans ko kis sire se bhara tha, aur kyun? Yahan nums1 me khaali jagah kahan hai?
 - copy pe nums1 = [4,5,_,_] (m = 2), nums2 = [1,2] chala: har kadam kaunsa number kis khaane me gaya, likh.
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -947,16 +1001,22 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 
 ████████████████
 
-### ▸ SORT ARRAY BY PARITY (LC-905)  = SORT COLORS ka bhai
+### ▸ SORT ARRAY BY PARITY (LC-905)
 
 **SAWAAL** Ek array diya hai. Saare even number pehle aur saare odd number baad me rakhne hain. Even aapas me ya odd aapas me kis kram me hain, isse farak nahi padta.
 
 - **e.g.** `[3,1,2,4] -> [2,4,3,1] (ya [4,2,1,3], koi bhi jisme even pehle)`
 - **aur e.g.** `[0] -> [0]` · `[1,2] -> [2,1]`
 
-**JOD ↑** upar SORT COLORS ka bhai.
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SORT COLORS ka bhai.
 - Sort colors me teen hisse the, teen ungli. Yahan kitne hisse, to kitni ungli kaafi?
 - copy pe [1,3,2,4] chala: kis jodi pe adla-badli ki, aur kis pe sirf ek ungli hili?
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
