@@ -17,7 +17,7 @@
 >
 > KHUD-ANSWER (find-peak / find-min-rotated, koi target nahi)  -> high = mid    + while (low < high)
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - high = mid ho to loop ki shart: nums = [2,1], peak dhoondhna (find peak wala logic: dhalaan pe high = mid). low, high, mid ke dabbe bana, while (low <= high) se dry run kar: har chakkar me low, high, mid likh. range chhoti ho rahi? loop kab rukega? ab while (low < high) se chala ke dekh.
 >
@@ -35,7 +35,7 @@
 >
 > jahan mid==target pehle hi return ho gaya -> < ya <= farak nahi. galat >/< = off-by-one -> chhota dry-run.
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - Answer wali BS me range kahan se kahan: weights = [3,10], D = 2 (ship within D days). capacity ki line bana, low = 0 aur high = jod se dry run kar: har mid pe din gin, kis capacity pe haan aaya aur kya jawab nikla? 10 wala packet us capacity me chadh sakta hai? to sabse chhoti capacity kya ho sakti thi, sabse badi kya? dekh.
 >
@@ -54,7 +54,7 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
 ### ▸ BINARY SEARCH (BASIC)
 
@@ -62,8 +62,11 @@
 
 - **e.g.** `[-1,0,3,5,9,12], target=9 -> 4`
 - **kyun:** 9 index 4 pe baitha hai (-1,0,3,5 ke baad)
+- **aur e.g.** `[-1,0,3,5,9,12], target=2 -> -1` · `[5], target=5 -> 0`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [5], target = 5 (jawab 0). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -109,9 +112,11 @@ int search(vector<int> &nums, int target) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-374 Guess Number Higher or Lower · LC-278 First Bad Version
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 ### ▸ SEARCH INSERT POSITION  = BASIC BS, na mile to low (daalne ki jagah)
 
@@ -119,8 +124,15 @@ int search(vector<int> &nums, int target) {
 
 - **e.g.** `[1,3,5,6], target=2 -> 1`
 - **kyun:** 2 na mila, 1 aur 3 ke beech jaayega -> index 1
+- **aur e.g.** `[1,3,5,6], target=5 -> 2` · `target=7 -> 4` · `target=0 -> 0`
 
-> [!TIP]
+**JOD ↑** upar BASIC BS ka bhai.
+- Basic me target na mile to -1 lautaya tha. Yahan na mile to kya lautana hai?
+- copy pe [1,3,5,6], target 2 chala: loop khatam hone pe low aur high kahan khade hain? inme se kaunsa "daalne ki jagah" hai?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [1,3], target = 2 (jawab 1). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -155,9 +167,11 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
 }
 ```
 
+**Milte-julte (mann ho to):** LC-744 Find Smallest Letter Greater Than Target
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 ### ▸ FIRST & LAST POSITION (LC-34)  = BASIC BS x2, mila to ruko mat (ek taraf aur chalo)
 
@@ -165,6 +179,7 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
 
 - **e.g.** `[5,7,7,8,8,10], target=8 -> {3,4}`
 - **kyun:** 8 index 3 aur 4 pe hai -> pehla 3, aakhri 4
+- **aur e.g.** `[5,7,7,8,8,10], target=6 -> {-1,-1}` · `[], target=0 -> {-1,-1}` · `[1], target=1 -> {0,0}`
 
 ### DRY-RUN ([5,7,7,8,8,10], target 8)
 
@@ -181,7 +196,13 @@ DRY-RUN ([5,7,7,8,8,10], target 8):
   -> {3,4}
 ```
 
-> [!TIP]
+**JOD ↑** upar BASIC BS ka bhai.
+- Basic me mila to turant return. Yahan mila aur ruk gaye to pehla 8 mila ya aakhri?
+- copy pe [5,7,7,8,8,10], target 8: pehla mid kis 8 pe aaya? pehla 8 chahiye to phir kidhar chalna padega, aakhri chahiye to kidhar?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [8,8,8], target = 8 (jawab [0,2]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -242,9 +263,11 @@ vector<int> searchRange(vector<int> &nums, int target) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-2089 Find Target Indices After Sorting Array
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 ### ▸ LOWER / UPPER BOUND (C++ STL, taiyaar BS) = FIRST & LAST ka bhai (7-Dec, copy pe 3 list)
 
@@ -268,7 +291,13 @@ sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
 > **Galti:** "5 se chhote ya barabar" me upper_bound = 4 sahi nikaala, phir usme se n ghataya -> **Sahi:** "chhote" = baayein = index seedha. **Kyun:** n - index sirf daayein (bade) ke liye.
 > **Galti (10-Dec test):** "barabar aaye to hamesha lower_bound" bola -> **Sahi:** [1,3,5,5,5,8,10] pe "5 se CHHOTE YA BARABAR" = 5, lower_bound(5) = 2 deta (galat), upper_bound(5) = 5. **Kyun:** "barabar" kis TARAF hai (chhote ke saath ya bade ke saath) wahi bound tay karta; shak ho to copy pe ungli chala ke dekh (Arpan: "table ratt ke nahi, hamesha dry run").
 
-> [!TIP]
+**JOD ↑** upar FIRST & LAST ka bhai.
+- First & Last me "pehla 8" aur "aakhri 8" dhoondha tha. lower_bound(8) aur upper_bound(8) un dono se kaise jude?
+- copy pe [5,7,7,8,8,10] pe dono ungli rakh ke dekh: kaunsi ungli pehle 8 pe, kaunsi aakhri 8 ke theek baad?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (7-Dec ki 3 list; sheet band, har ek pe ungli rakh ke)
 >
 > ```
@@ -290,6 +319,8 @@ sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
 > - list 3: bade 5 = 7 - ub(5)=7-5=2 · chhote 5 = lb(5)=2 · bade ya barabar 10 = 7 - lb(10)=7-6=1 (upper_bound se bhi 1 aaya, par sirf isliye ki 10 list me hai hi nahi)
 >
 > </details>
+
+**Milte-julte (mann ho to):** LC-2300 Successful Pairs of Spells and Potions · LC-1351 Count Negative Numbers in a Sorted Matrix
 
 
 
@@ -331,7 +362,13 @@ sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
    get("baz",5):  "baz" map me hi nahi                     ->  ""
 ```
 
-> [!TIP]
+**JOD ↑** upar FIRST & LAST / upper_bound ka bhai.
+- Yahan "waqt <= timestamp me SABSE BADA" chahiye. First & Last ka pehla wala chahiye ya aakhri wala? ya kaunsa bound, phir ek peeche?
+- copy pe waqt [1,4], get(5) aur get(3) pe ungli rakh ke dekh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: set(foo,bar,1), set(foo,bar2,4), get(foo,5) (jawab "bar2"). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -387,9 +424,11 @@ public:
 };
 ```
 
+**Milte-julte (mann ho to):** LC-1146 Snapshot Array
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: ROTATED (ek comparison se kaunsa half sorted / pivot kidhar, wahi half rakho) ──
 
@@ -399,6 +438,7 @@ public:
 
 - **e.g.** `[4,5,6,7,0,1,2], target=0 -> 4`
 - **kyun:** [0,1,2,4,5,6,7] ghum ke [4,5,6,7,0,1,2] bana, 0 ab index 4 pe hai
+- **aur e.g.** `[4,5,6,7,0,1,2], target=3 -> -1` · `[1], target=0 -> -1` · `[5,1,3], target=3 -> 2`
 
 ```
 idx:  0  1  2  3 | 4  5  6
@@ -407,7 +447,9 @@ val:  4  5  6  7 | 0  1  2
 do sorted tukde; 0 doosre tukde ke shuru me, index 4
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [3,1], target = 1 (jawab 1). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -463,9 +505,11 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 }
 ```
 
+**Milte-julte (mann ho to):** LC-81 Search in Rotated Sorted Array II (dohraaye number)
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 ### ▸ FIND MIN IN ROTATED  = ROTATED ka KHUD-ANSWER wala (mid vs HIGH, high = mid, low < high)
 
@@ -473,8 +517,15 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 
 - **e.g.** `[3,4,5,1,2] -> 1`
 - **kyun:** 3,4,5 badhte gaye, 1 pe gira -> wahi ghumne ki jagah, wahi min
+- **aur e.g.** `[4,5,6,7,0,1,2] -> 0` · `[11,13,15,17] -> 11` (ghuma hi nahi) · `[2,1] -> 1`
 
-> [!TIP]
+**JOD ↑** upar ROTATED ka bhai.
+- Wahan har mid pe dekha tha kaunsa aadha sorted hai. Yahan target hi nahi, sabse chhota chahiye: mid ko kisse milaoge, low se ya high se?
+- copy pe [3,4,5,1,2] aur [11,13,15,17] dono pe chala ke dekh, kaunsi tulna dono me sahi baithti hai.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [3,1,2] (jawab 1). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -560,9 +611,11 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
                                "max" maanga hai -> HAAN pe BADA try (ans = mid, low = mid + 1)  range 1 .. max - min
 ```
 
+**Milte-julte (mann ho to):** LC-154 Find Minimum in Rotated Sorted Array II
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 ### ▸ KOKO BANANAS (LC-875) -- min eating-speed
 
@@ -570,6 +623,7 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 
 - **e.g.** `piles=[3,6,7,11], h=8 -> 4`
 - **kyun:** k=4 -> 1+2+2+3 = 8 ghante, chal gaya · k=3 -> 1+2+3+4 = 10 > 8, nahi chalega
+- **aur e.g.** `[30,11,23,4,20], h=5 -> 30` · `[30,11,23,4,20], h=6 -> 23`
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -644,11 +698,11 @@ int minEatingSpeed(vector<int> &piles, int h) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1283 Find the Smallest Divisor Given a Threshold · LC-1482 Minimum Number of Days to Make m Bouquets
+
 
 
 ████████████████
-
-**JOD ↓** neeche SHIP = upar KOKO wala hi (jawab ki range pe BS, "chalega?" pe chhota try). Farak sirf do: range `low = max(weights)`, `high = jod`; aur solve me ghante ki jagah DIN gino.
 
 ### ▸ SHIP WITHIN D DAYS (LC-1011) -- min capacity  = KOKO wala shell, sirf range + solve alag
 
@@ -656,8 +710,16 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 - **e.g.** `weights=[3,2,2,4,1,4], D=3 -> 6`
 - **kyun:** 6 se [3,2] [2,4] [1,4] = 3 din · 5 se [3,2] [2] [4,1] [4] = 4 din, zyada
+- **aur e.g.** `[1,2,3,4,5,6,7,8,9,10], D=5 -> 15` · `[1,2,3,1,1], D=4 -> 3`
 
-> [!IMPORTANT]
+**JOD ↑** upar KOKO ka bhai.
+- Koko ka poora dhaancha (range, mid, "chalega?" pe chhota try) yahan bhi chalega?
+- neeche ka peela dabba range nikalwayega: Koko jaisi hi hai ya badli? kyun?
+- socho: solve() me Koko me ghante gine the, yahan kya ginoge?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **PEHLE RANGE (low, high) COPY PE** · weights = [3,10,2], D = 2
 > 1. Capacity 3 ho to 10 wala packet jahaaz pe chadhega? to sabse kam capacity kitni ho sakti (low)?
 > 2. Sab packet EK hi din me bhejo to kitni capacity? usse zyada ki zaroorat kabhi padegi (high)?
@@ -669,7 +731,7 @@ int minEatingSpeed(vector<int> &piles, int h) {
 >
 > </details>
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: weights = [3,10], D = 2 (jawab 10). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -729,15 +791,18 @@ int shipWithinDays(vector<int> &weights, int days) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-2064 Minimized Maximum of Products Distributed to Any Store
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 ### ▸ SPLIT ARRAY LARGEST SUM (LC-410) -- min largest part-sum  = SHIP WITHIN D DAYS hi (D din = k hisse)
 
 **SAWAAL** Ek array ko k lagaatar hisson me todna hai. Har tareeke me sabse bade hisse ka jod dekho. Aisa todo ki ye sabse bada jod jitna ho sake chhota ho, aur wo jod lautao.
 
 - **e.g.** `[7,2,5,10,8], k=2 -> 18`
+- **aur e.g.** `[1,2,3,4,5], k=2 -> 9` · `[1,4,4], k=3 -> 4`
 - saare split (har split ki cost = uske tukdon me sabse bada sum):
 
 ```
@@ -749,7 +814,13 @@ int shipWithinDays(vector<int> &weights, int days) {
 
 cost 25, 23, 18, 24 -> sabse chhoti 18 -> jawab 18. 14 aur 18 do alag jawab nahi, EK hi split ke do tukde; us split ki cost 18 hi ginegi, 14 kabhi nahi.
 
-> [!IMPORTANT]
+**JOD ↑** upar SHIP ka bhai.
+- Ship me din aur capacity the; yahan hisse aur sabse bada jod. Kaun kiski jagah baitha?
+- Ship ka solve() yahan bina badle chalega? copy pe [7,2,5,10,8], k=2 pe ek mid leke dekh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **PEHLE RANGE (low, high) COPY PE** · nums = [7,2,5,10,8], k = 2
 > 1. Koi bhi hissa kam se kam kitna bada hoga? 10 akela kisi na kisi hisse me jaayega na? to low?
 > 2. Poora array EK hissa ho to jod kitna? usse bada jawab kabhi ho sakta (high)?
@@ -761,7 +832,7 @@ cost 25, 23, 18, 24 -> sabse chhoti 18 -> jawab 18. 14 aur 18 do alag jawab nahi
 >
 > </details>
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [2,2,2], k = 2 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -819,9 +890,11 @@ int splitArray(vector<int> &nums, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** GFG Allocate Minimum Pages (Book Allocation) · GFG Painter's Partition
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: HALF-DISCARD (array pura sorted nahi, phir bhi ek comparison se aadha safe discard) ──
 
@@ -832,6 +905,7 @@ int splitArray(vector<int> &nums, int k) {
 - SHART (LC-162): do padosi kabhi barabar nahi (nums[i] != nums[i+1]). Isi se teesra case (barabar) aata hi nahi; [1,1] pe loop atak jaata
 - **e.g.** `[1,2,1,3,5,6,4] -> 5 (ya 1)`
 - **kyun:** index 5 pe 6 -> padosi 5 aur 4 dono chhote · index 1 pe 2 bhi (1 aur 1 se bada)
+- **aur e.g.** `[1,2,3,1] -> 2` · `[1] -> 0`
 
 ```
 idx:   0   1   2   3   4   5   6
@@ -841,7 +915,9 @@ val:   1   2   1   3   5   6   4
 sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [1,3,2] (jawab 1). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -891,9 +967,11 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 }
 ```
 
+**Milte-julte (mann ho to):** LC-852 Peak Index in a Mountain Array · LC-1901 Find a Peak Element II
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 ### ▸ SINGLE ELEMENT (SORTED, LC-540)  = INDEX-PARITY binary search
 
@@ -901,8 +979,15 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 
 - **e.g.** `[1,1,2,3,3,4,4,8,8] -> 2`
 - **kyun:** 1,1 jodi · 2 ka jodidaar nahi · baaki 3,3 4,4 8,8 jodi -> 2
+- **aur e.g.** `[3,3,7,7,10,11,11] -> 10` · `[1] -> 1`
 
-> [!TIP]
+**JOD ↑** upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
+- Peak me mid ko padosi se milaya tha. Yahan mid ko kisse milaoge?
+- copy pe index likh ke dekh: akele number se PEHLE jodiyan kis index se shuru hoti hain (even / odd), aur BAAD me?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [1,1,2] (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -987,9 +1072,11 @@ int singleNonDuplicate(vector<int> &nums) {
 }                                           // [1,1,2,3,3,4,4,8,8]: mid 4 -> 1 -> 2 -> 3 -> high=2 -> 2
 ```
 
+**Milte-julte (mann ho to):** LC-136 Single Number (bina sorted, XOR)
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
 
@@ -999,6 +1086,7 @@ int singleNonDuplicate(vector<int> &nums) {
 
 - **e.g.** `[[1,3,5,7],[10,11,16,20],[23,30,34,60]], target=3 -> true`
 - **kyun:** 3 pehli row me index 1 pe mil gaya · target=13 hota to 11 aur 16 ke beech, nahi -> false
+- **aur e.g.** `same matrix, target=60 -> true` · `target=0 -> false`
 
 ```
 [  1   3   5   7 ]
@@ -1007,7 +1095,13 @@ int singleNonDuplicate(vector<int> &nums) {
 3 = line ka index 1 = row 0, col 1 -> true
 ```
 
-> [!TIP]
+**JOD ↑** upar BASIC BS ka bhai, bas array 2D me.
+- Basic me low = 0, high = n-1 tha. Poori matrix ko ek line maano: high kya hoga?
+- mid ek number hai; usse row aur column kaise nikaloge? copy pe 3x4 matrix ke index 0..11 likh ke dekh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > pehle copy pe ye bana:
 >
@@ -1054,9 +1148,11 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-240 Search a 2D Matrix II (dhaancha alag: kone se seedhi chaal)
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: BS-on-PARTITION / CUT (value pe nahi, 2 sorted array me CUT-position pe BS) ──
 
@@ -1066,6 +1162,7 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 
 - **e.g.** `A=[1,3,8,9,15], B=[7,11,18,19,21,25] -> 11.0`
 - **kyun:** mila ke 1,3,7,8,9,11,15,18,19,21,25 = 11 number -> beech wala (6th) = 11
+- **aur e.g.** `[1,3], [2] -> 2.0` · `[1,2], [3,4] -> 2.5`
 
 ### DRY RUN: A=[1,3,8,9,15], B=[7,11,18,19,21,25] -> 11
 
@@ -1097,7 +1194,9 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
    kul 11 = odd  ->  median = max(x1, x2) = max(9, 11) = 11
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: A = [2], B = [1,3] (jawab 2.0). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
