@@ -56,7 +56,7 @@
 
 ████████████████
 
-### ▸ BINARY SEARCH (BASIC)
+### ▸ BINARY SEARCH (LC-704)
 
 **SAWAAL** Ek SORTED array aur ek target diya hai. target kis index pe hai wo lautao, na mile to -1. O(log n) me karna hai.
 
@@ -118,7 +118,7 @@ int search(vector<int> &nums, int target) {
 
 ████████████████
 
-### ▸ SEARCH INSERT POSITION  = BASIC BS, na mile to low (daalne ki jagah)
+### ▸ SEARCH INSERT POSITION (LC-35)  = BASIC BS ka bhai
 
 **SAWAAL** Ek SORTED array (sab alag number) aur ek target diya hai. target mile to uska index lautao. Na mile to wo index lautao jahan target daalne se array sorted bana rahe.
 
@@ -173,7 +173,7 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
 
 ████████████████
 
-### ▸ FIRST & LAST POSITION (LC-34)  = BASIC BS x2, mila to ruko mat (ek taraf aur chalo)
+### ▸ FIRST & LAST POSITION (LC-34)  = BASIC BS ka bhai
 
 **SAWAAL** Ek SORTED array (number dohraye ho sakte hain) aur ek target diya hai. target jahan pehli baar aur aakhri baar aata hai, wo dono index lautao. Na mile to {-1, -1}. O(log n) me karna hai.
 
@@ -269,7 +269,7 @@ vector<int> searchRange(vector<int> &nums, int target) {
 
 ████████████████
 
-### ▸ LOWER / UPPER BOUND (C++ STL, taiyaar BS) = FIRST & LAST ka bhai (7-Dec, copy pe 3 list)
+### ▸ LOWER / UPPER BOUND (C++ STL)  = FIRST & LAST ka bhai
 
 Sirf SORTED list pe. Andar se BS (log n). Normal BS: "x hai ya nahi"; bound: x na bhi ho to bata deta x kahan baithta.
 C++: `lower_bound(v.begin(), v.end(), x) - v.begin()` · upper_bound same. x se bada koi nahi -> jawab n (kabhi -1 nahi).
@@ -325,7 +325,7 @@ sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
 
 
 
-### ▸ TIME BASED KEY-VALUE STORE (LC-981)  = FIRST & LAST ka bhai: mila to ruko mat, aur RIGHT (aakhri waqt <= timestamp)
+### ▸ TIME BASED KEY-VALUE STORE (LC-981)  = FIRST & LAST / BOUND ka bhai
 
 **SAWAAL** Ek class TimeMap: `set(key, value, timestamp)` us waqt pe value rakhe; `get(key, timestamp)` us key ki wo value de jiska waqt `<= timestamp` ho, kai ho to SABSE BADE waqt wali; na mile to `""`. set me waqt hamesha badhta jaata hai.
 
@@ -432,7 +432,7 @@ public:
 
 #### ── FAMILY: ROTATED (ek comparison se kaunsa half sorted / pivot kidhar, wahi half rakho) ──
 
-### ▸ SEARCH IN ROTATED (LC-33)  = rotated sorted array me target, O(log n)
+### ▸ SEARCH IN ROTATED (LC-33)
 
 **SAWAAL** Ek sorted array (sab alag number) ko kisi jagah se ghuma diya gaya hai, jaise [4,5,6,7,0,1,2]. Usme target ka index lautao, na mile to -1. O(log n) me.
 
@@ -511,7 +511,7 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 
 ████████████████
 
-### ▸ FIND MIN IN ROTATED  = ROTATED ka KHUD-ANSWER wala (mid vs HIGH, high = mid, low < high)
+### ▸ FIND MIN IN ROTATED (LC-153)  = ROTATED ka bhai
 
 **SAWAAL** Ek sorted array (sab alag number) ko kisi jagah se ghuma diya gaya hai. Usme sabse chhota number lautao. O(log n) me.
 
@@ -617,7 +617,7 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 
 ████████████████
 
-### ▸ KOKO BANANAS (LC-875) -- min eating-speed
+### ▸ KOKO BANANAS (LC-875)
 
 **SAWAAL** piles[] me kelon ke dher hain aur h ghante hain. Koko har ghante ek dher se k kele khaati hai (dher me kam bache hon to bas wahi). Saare kele h ghante me khatam karne ke liye sabse kam speed k kitni chahiye, wo lautao.
 
@@ -704,7 +704,7 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 ████████████████
 
-### ▸ SHIP WITHIN D DAYS (LC-1011) -- min capacity  = KOKO wala shell, sirf range + solve alag
+### ▸ SHIP WITHIN D DAYS (LC-1011)  = KOKO ka bhai
 
 **SAWAAL** weights[] me packet ka wazan diya hai. Inhe isi kram me D din me bhejna hai, aur ek din ka kul wazan jahaaz ki capacity se zyada nahi ho sakta. Sabse kam capacity kitni chahiye, wo lautao.
 
@@ -797,7 +797,7 @@ int shipWithinDays(vector<int> &weights, int days) {
 
 ████████████████
 
-### ▸ SPLIT ARRAY LARGEST SUM (LC-410) -- min largest part-sum  = SHIP WITHIN D DAYS hi (D din = k hisse)
+### ▸ SPLIT ARRAY LARGEST SUM (LC-410)  = SHIP ka bhai
 
 **SAWAAL** Ek array ko k lagaatar hisson me todna hai. Har tareeke me sabse bade hisse ka jod dekho. Aisa todo ki ye sabse bada jod jitna ho sake chhota ho, aur wo jod lautao.
 
@@ -973,7 +973,7 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 
 ████████████████
 
-### ▸ SINGLE ELEMENT (SORTED, LC-540)  = INDEX-PARITY binary search
+### ▸ SINGLE ELEMENT IN SORTED ARRAY (LC-540)  = PEAK ka bhai
 
 **SAWAAL** Ek SORTED array me har number theek do baar aata hai, sirf ek number akela (ek baar) hai. Wo akela number lautao. O(log n) me.
 
@@ -1080,7 +1080,7 @@ int singleNonDuplicate(vector<int> &nums) {
 
 #### ── FAMILY: 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
 
-### ▸ SEARCH 2D MATRIX  = BASIC BS, poori matrix ek 1D sorted array (index -> row, col)
+### ▸ SEARCH 2D MATRIX (LC-74)  = BASIC BS ka bhai
 
 **SAWAAL** Ek matrix di hai jiski har row sorted hai, aur har row ka pehla number pichhli row ke aakhri number se bada hai (matlab poori matrix ek lambi sorted line hai). Batao target matrix me hai ya nahi, true ya false.
 
@@ -1156,7 +1156,7 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 
 #### ── FAMILY: BS-on-PARTITION / CUT (value pe nahi, 2 sorted array me CUT-position pe BS) ──
 
-### ▸ MEDIAN OF 2 SORTED ARRAYS (LC-4, Hard)  = BS-on-ANSWER ka cousin, par VALUE nahi CUT-position pe
+### ▸ MEDIAN OF 2 SORTED ARRAYS (LC-4, Hard)
 
 **SAWAAL** Do SORTED array A aur B diye hain. Dono ko milake jo poora sorted array banega, uska median lautao. Kul number odd hon to beech wala, even hon to beech ke do ka average. O(log) me karna hai.
 
