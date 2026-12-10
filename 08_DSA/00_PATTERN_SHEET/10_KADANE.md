@@ -33,9 +33,17 @@ daam:  7   1   5   3   6   4
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · prices = [7,1,5,3,6,4] (sheet band, copy khol, pen utha)
-> 1. minSoFar aur ans shuru me kya rakhoge, khud soch.
-> 2. Har din ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[7, 1, 5, 3, 6, 4]` (har number = us din share ka daam, din 0 se)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** ek din kharido, uske BAAD kisi din becho. Munafa = bechne ka daam - kharidne ka. Sabse zyada munafa kitna? Munafa ho hi na to 0.
+> e.g. din 1 pe 1 me kharida, din 4 pe 6 me becha -> munafa 5. Din 0 ka 7 sabse mehenga, par usse pehle kuch kharida hi nahi, wahan bech nahi sakte.
+>
+> **2. Kadane: ek cheez aage carry karo, har din max update. Yahan carry = ab tak ka sabse SASTA daam (minSoFar).** Ab loop chala, din pe aage badh. Har din pe:
+> - minSoFar ko aaj ke daam se milao, chhota rakho
+> - aaj becha to munafa = aaj ka daam - minSoFar
+> - ans = ab tak ka sabse bada munafa
+>
+> Har din ki ek line bhar:
 >
 > ```
 > i | prices[i] | minSoFar | prices[i] - minSoFar | ans
@@ -44,8 +52,11 @@ daam:  7   1   5   3   6   4
 >   |           |          |                      |
 > ```
 >
-> 3. Table me i = 0 dekh: minSoFar ko update karne se PEHLE diff nikaalta, to prices[0] - minSoFar kya aata? Wo kis din kharida, kis din becha?
-> 4. Loop khatam hone pe ans kya bacha? Ab neeche code se mila.
+> **3.** minSoFar aur ans shuru me kya? minSoFar = 0 rakha: kabhi kisi daam se chhota hua? ans kya aaya? 0 rupaye ka share kis din tha?
+>
+> **4.** `[7, 6, 4, 3, 1]` (daam girte hi gaye) pe chala, par har din PEHLE munafa nikaal, PHIR minSoFar badal: din 1 ka munafa kya aaya, aakhri ans kya? Seedha ans lautaya to sawaal ka jawab mila?
+>
+> **5.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* diff pehle, `minSoFar` update baad · `minSoFar = 0` (min kabhi nahi badla) · seedha `return ans` (girte daam pe minus)
 
@@ -81,9 +92,17 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [-2,1,-3,4,-1,2,1,-5,4] (sheet band, copy khol, pen utha)
-> 1. sum aur maxSum shuru me kya rakhoge, khud soch.
-> 2. Har number ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[-2, 1, -3, 4, -1, 2, 1, -5, 4]`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** lagaatar numbers ka tukda chuno (kam se kam ek number) jiska JOD sabse bada ho. Wo jod lautao.
+> e.g. [4, -1, 2, 1] = 6. Peeche ke -2, 1, -3 saath liye to jod ghatega.
+>
+> **2. Kadane: running sum aage carry karo, har number pe maxSum update. Pichhla jod minus ho gaya to wo bojh hai: phenk do, sum phir 0 se.** Ab loop chala. Har number pe:
+> - sum me aaj ka number jod
+> - maxSum ko sum se milao, bada rakho
+> - sum minus ho gaya? -> sum = 0 (agle ke liye)
+>
+> Har number ki ek line bhar:
 >
 > ```
 > it | sum += it | maxSum | sum < 0? | sum (agle ke liye)
@@ -92,8 +111,11 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 >    |           |        |          |
 > ```
 >
-> 3. Ab [-3,-1,-2] pe yahi table chala, par `sum < 0` wala reset maxSum se PEHLE kar: maxSum kya bana? Kisi subarray ka jod wo hai?
-> 4. Loop khatam hone pe maxSum kya bacha? Ab neeche code se mila.
+> **3.** `[-3, -1, -2]` (sab minus) pe chala, par minus wala reset maxSum se PEHLE kar: maxSum kya bana? Kisi tukde ka jod wo hai? Sahi -1.
+>
+> **4.** maxSum shuru me 0 rakha: `[-1]` pe kya lautaya? Kam se kam ek number to lena hi hai.
+>
+> **5.** maxSum likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `sum < 0` reset pehle, max baad (all-negative pe 0) · `maxSum = 0` (`[-1]` pe 0)
 
@@ -150,9 +172,17 @@ upar MAX SUBARRAY ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [-2,3,-4] (sheet band, copy khol, pen utha)
-> 1. mini, maxi, ans shuru me kya, aur loop kis index se: khud soch.
-> 2. Har i ki ek line bhar (teeno umeedwar pehle, phir temp / mini / maxi):
+> **Arpan bhai, copy nikaal.** Ye array bana: `[-2, 3, -4]`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** lagaatar numbers ka tukda chuno jiska GUNA sabse bada ho. Minus number bhi hain.
+> e.g. -2 x 3 = -6 (sabse chhota), phir -6 x -4 = 24 -> poora array, jawab 24.
+>
+> **2. Kadane, par guna me minus x minus = bada. Isliye har i pe do cheez carry: maxi (i pe khatam hone wala sabse bada guna) aur mini (sabse chhota).** Ab loop chala. Har i pe:
+> - teen umeedwar likh: nums[i] akela, mini x nums[i], maxi x nums[i]
+> - teeno me sabse bada = naya maxi, sabse chhota = naya mini
+> - ans = ab tak ka sabse bada maxi
+>
+> Har i ki ek line bhar (teeno umeedwar pehle, phir temp / mini / maxi):
 >
 > ```
 > i | nums[i] | mini * nums[i] | maxi * nums[i] | temp | mini | maxi | ans
@@ -161,8 +191,11 @@ upar MAX SUBARRAY ka bhai.
 >   |         |                |                |      |      |      |
 > ```
 >
-> 3. Ab [-3,-3,-3] pe chala, par temp ke bina: maxi PEHLE badal, phir mini usi naye maxi se. i = 1 pe mini kya bana, i = 2 pe maxi kya? Sahi jawab 9 se mila.
-> 4. Loop khatam hone pe ans kya bacha? Ab neeche code se mila.
+> **3.** mini, maxi, ans shuru me kya, aur loop kis i se? Ek tareeka: maxi = mini = nums[0], ans = 0, loop 1 se. `[4, -3]` pe chala: ans kya aaya? 4 akela bhi to tukda hai, wo kabhi ans me gaya?
+>
+> **4.** `[-3, -3, -3]` pe chala, par naya maxi PEHLE likh diya, phir mini ke teen umeedwar usi NAYE maxi se banaye: i = 1 pe mini kya bana, i = 2 pe maxi kya? Sahi jawab 9 se mila. mini banate waqt kaunsa maxi chahiye tha, purana ya naya?
+>
+> **5.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* `maxi` pehle update, phir `mini` naye `maxi` se · `maxi = mini = nums[0]`, `ans = 0`, loop 1 se (`[4,-3]` pe 0)
 
@@ -218,9 +251,17 @@ upar MAX PRODUCT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [2,-5,1,-4,3,-2] (sheet band, copy khol, pen utha)
-> 1. mini, maxi, ans shuru me kya, loop kis index se, aur n == 1 pe kya lautaoge: khud soch.
-> 2. Har i ki ek line bhar, jab tak loop khatam na ho:
+> **Arpan bhai, copy nikaal.** Ye array bana: `[2, -5, 1, -4, 3, -2]`
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** kisi bhi lagaatar tukde ka jod lo, phir minus hata ke dekho (absolute). Sabse bada absolute jod lautao.
+> e.g. [-5, 1, -4] = -8, minus hata ke 8. Sabse bada plus wala tukda sirf 3, to yahan minus wala jeeta.
+>
+> **2. Upar MAX PRODUCT wala hi dhaancha: har i pe maxi (i pe khatam sabse bada JOD) aur mini (sabse chhota jod), guna ki jagah jod.** Ab loop chala. Har i pe:
+> - teen umeedwar: nums[i] akela, mini + nums[i], maxi + nums[i]
+> - sabse bada = naya maxi, sabse chhota = naya mini (product jaisa, purane se hi)
+> - ans update kar (kis se, wo step 3)
+>
+> Har i ki ek line bhar:
 >
 > ```
 > i | nums[i] | temp | mini | maxi | abs(mini) | abs(maxi) | ans
@@ -229,8 +270,13 @@ upar MAX PRODUCT ka bhai.
 >   |         |      |      |      |           |           |
 > ```
 >
-> 3. Table bhar ke dekh: ans sirf abs(maxi) se banta to aakhir me kitna aata? 8 kis khaane se aaya?
-> 4. Loop khatam hone pe ans kya bacha? Ab neeche code se mila.
+> **3.** ans sirf abs(maxi) se banaya: aakhir me kitna aaya? 8 table ke kis khaane me dikha tha?
+>
+> **4.** mini, maxi, ans shuru me kya, loop kis i se? Ek tareeka: maxi = mini = nums[0], ans = 0, loop 1 se. `[9, -6]` pe chala: kya aaya? Sahi 9. 9 akela kabhi ans me gaya?
+>
+> **5.** `[-7]` (ek hi number) pe seedha nums[0] lautaya: kya aaya? Sawaal kya maangta hai?
+>
+> **6.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* sirf `abs(maxi)` · `maxi = mini = nums[0]`, `ans = 0`, loop 1 se (`[9,-6]` pe 6) · `n == 1` pe seedha `nums[0]` (`[-7]` pe -7)
 
@@ -286,9 +332,16 @@ upar / pichhle hisse ke MAX SUBARRAY ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [5,-3,5] (sheet band, copy khol, pen utha)
-> 1. totalSum khud nikaal. maxKadaneK aur minKadaneK me sum aur maxSum / minSum shuru me kya, loop kis index se: khud soch.
-> 2. Dono Kadane saath-saath, har i ki ek line:
+> **Arpan bhai, copy nikaal.** Ye array bana, GOL: `[5, -3, 5]` (aakhri 5 ke baad phir pehla 5 aata hai)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** lagaatar tukda chuno (gol ghoom ke bhi le sakte, khaali nahi chalega) jiska jod sabse bada ho.
+> e.g. aakhri 5 ke baad ghoom ke pehla 5: [5 | 5] = 10, lagaatar hai.
+>
+> **2. Do raaste: (a) bina ghoome = upar wala Kadane, max wala. (b) ghoom ke = kaise, wo step 3. Uske liye ek Kadane MIN wala bhi (sabse chhota jod), aur poore array ka jod (totalSum).** Pehle totalSum nikaal. Ab loop chala, dono Kadane saath-saath. Har i pe:
+> - max wala: aaj pichhle tukde me judo ya akela naya shuru, jo BADA; maxSum update
+> - min wala: wahi, par jo CHHOTA; minSum update
+>
+> Har i ki ek line bhar:
 >
 > ```
 > i | nums[i] | sum (max) | maxSum | sum (min) | minSum
@@ -297,10 +350,17 @@ upar / pichhle hisse ke MAX SUBARRAY ka bhai.
 >   |         |           |        |           |
 > ```
 >
-> 3. circularSum = totalSum - minSum kitna aaya? maxSum > 0 hai? To kya lautaya?
-> 4. Ab [-3,-2,-3] pe yahi chala: circularSum kitna aaya, aur wo kis tukde ka jod hai (usme kitne number bache)? `maxSum > 0` wala check na hota to kya lautta?
-> 5. maxKadaneK me `max(sum + nums[i], nums[i])` ki jagah sirf `sum + nums[i]` hota, to [-3,4,-1,2] pe maxSum kya aata? Sahi 5 se mila.
-> 6. Ab neeche code se mila.
+> **3.** Ghoom ke wala tukda [5 | 5] liya to beech ka kaunsa tukda chhoot gaya? totalSum me se wo chhoota tukda ghatao to kya bacha? To ghoom ke sabse bada jod chahiye to kaisa tukda chhodna sabse achha? circularSum kitna aaya, aur kya lautaya?
+>
+> **4.** `[-3, -2, -3]` (sab minus) pe chala: circularSum kitna aaya? Wo kis tukde ka jod hai, usme kitne number bache? Sahi -2. To circularSum pe kab bharosa nahi?
+>
+> **5.** `[5, -3, 5]` pe bina ghoome: -3 ko beech se nikaal ke 5 + 5 = 10 le sakte? Wo lagaatar hai?
+>
+> **6.** minSum ko prefix jod se nikaala (5, 2, 7 me sabse chhota): kya aaya? -3 akela bhi to ek tukda hai, wo mila?
+>
+> **7.** max wale me "judo ya naya shuru" ki jagah hamesha judo: `[-3, 4, -1, 2]` pe maxSum kya aaya? Sahi 5.
+>
+> **8.** Jawab likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* all-negative pe bhi `max(maxK, total - minK)` (khaali tukda) · `[5,-3,5]` pe maxK = 10 socha (-3 skip) · minK prefix-sum se (min bhi Kadane)
 
@@ -490,9 +550,18 @@ upar MAX SUBARRAY ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **COPY PE DRY RUN** · nums = [5,-1,5] (sheet band, copy khol, pen utha)
-> 1. Chaaron helper ka base kis index pe, kaunsa aage se aur kaunsa peeche se chalega, aur ans shuru me kya: khud soch.
-> 2. Code ke kram me bhar (pehle maxEndingAtForLeft ka khaana, phir bestLeftPrefix, phir maxEndingAtForRight, phir bestRightPrefix):
+> **Arpan bhai, copy nikaal.** Ye array bana: `[5, -1, 5]` (neeche index 0, 1, 2)
+>
+> **1. Pehle sawaal dekh, kya maang raha hai:** do lagaatar tukde chuno, dono khaali nahi, aur ek-doosre ko CHHUEIN nahi (koi index dono me nahi). Dono ke jod milake sabse bada total.
+> e.g. [5] aur [5], beech ka -1 chhoda: 5 + 5 = 10.
+>
+> **2. Beech me ek DEEWAR: deewar ke left ka sabse bada tukda + right ka sabse bada tukda. Har deewar pe dobara dhoondhna mehenga, isliye pehle Kadane se chaar khaane bhar lo:**
+> - maxEndingAtForLeft[i] = jo tukda i pe KHATAM ho, uska sabse bada jod (Kadane, aage se)
+> - bestLeftPrefix[i] = 0..i me KAHIN bhi sabse bada (upar wale ka running max)
+> - maxEndingAtForRight[i] = jo tukda i se SHURU ho, uska sabse bada jod (Kadane, peeche se)
+> - bestRightPrefix[i] = i..n-1 me KAHIN bhi sabse bada (peeche se running max)
+>
+> Code ke kram me bhar (pehle maxEndingAtForLeft ka khaana, phir bestLeftPrefix, phir maxEndingAtForRight, phir bestRightPrefix):
 >
 > ```
 > i | nums[i] | maxEndingAtForLeft | bestLeftPrefix | maxEndingAtForRight | bestRightPrefix
@@ -502,7 +571,10 @@ upar MAX SUBARRAY ka bhai.
 > 2 |         |                    |                |                     |
 > ```
 >
-> 3. Ab deewar khadi kar, har i ki ek line:
+> Ab deewar chala. Har i pe:
+> - deewar i ke theek BAAD khadi kar: left = 0..i, right = deewar ke baad ka hissa
+> - left ka best + right ka best jod
+> - ans = sabse bada jod
 >
 > ```
 > i | bestForleft[i] | bestForRight[i + 1] | jod | ans
@@ -511,9 +583,15 @@ upar MAX SUBARRAY ka bhai.
 >   |                |                     |     |
 > ```
 >
-> 4. i = 0 pe `bestForRight[i + 1]` ki jagah `bestForRight[i]` jodta to kitna aata? Index 0 ka 5 kitni baar gina?
-> 5. Loop i = 2 tak chalaata to `bestForRight[i + 1]` kaunsa index padhta, array me hai?
-> 6. Loop khatam hone pe ans kya bacha? Ab neeche code se mila.
+> **3.** Chaaron helper ka pehla khaana (base) kis index pe bharoge, aur loop kis taraf chalega? ans shuru me kya?
+>
+> **4.** i = 0 pe `bestForRight[i + 1]` ki jagah `bestForRight[i]` joda: kitna aaya? Index 0 ka 5 kitni baar gina gaya?
+>
+> **5.** Deewar ka loop i = 2 tak chalaya: `bestForRight[i + 1]` kaunsa index padhta, array me hai? Aakhri deewar kahan khadi ho sakti hai?
+>
+> **6.** ans shuru me 0 rakha: `[-3, -1, -2]` pe kya aaya? Sahi -3.
+>
+> **7.** ans likh. Ab neeche code se mila.
 >
 > *Pehle yahan fisla tha:* sheet dekh ke seedha code (pehle copy) · aakhri loop ki had pe atka · `bestLeft[i] + bestRight[i]` (ek index do baar) · `ans = 0` (sab minus pe galat)
 
