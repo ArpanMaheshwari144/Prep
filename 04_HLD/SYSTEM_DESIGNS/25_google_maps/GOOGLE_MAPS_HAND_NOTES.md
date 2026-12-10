@@ -12,18 +12,20 @@ Round me sabse pehle ye, phir FR / NFR isi se. (Pehle se aaya: shehar ke hisse =
 
 ```
                          POST /route (from, to)
-  +------------------+ ------------------------> +-----------------+     +------------------------------+
-  | Arpan ka phone   |                           |  Route server   | --> | Graph: chauraha + sadak      |
-  | (Whitefield)     | <------------------------ |  2-3 raaste,    |     | + pehle se bane SHORTCUT     |
-  |                  |   2-3 raaste + ETA        |  ETA se sort    |     | wazan = abhi ka waqt         |
-  |                  |                           +-----------------+     +------------------------------+
+  +------------------+ ------------------------> +==== Google ka server (3-4, replica) =====================+
+  | Arpan ka phone   |                           | +-----------------+     +------------------------------+ |
+  | (Whitefield)     | <------------------------ | | Route algo      | --> | Graph: chauraha + sadak      | |
+  |                  |   2-3 raaste + ETA,       | | 2-3 raaste,     |     | + pehle se bane SHORTCUT     | |
+  |                  |   raasta update hota rahe | | ETA se sort     |     | wazan = abhi ka waqt         | |
+  |                  |                           | +-----------------+     +------------------------------+ |
+  |                  |                           +==========================================================+
   |                  |                                                                ^
   |                  |  har kuch sec: location + speed                                | har sadak ki
-  |                  | ---------------> +-------+    +---------------------------+    | speed -> wazan
-  |                  |                  | Kafka | -> | Worker: cell ke hisaab se |----+
-  |                  |                  +-------+    | jodo, metro / jam alag,   |
-  |                  |                               | + pichhle hafton ka pattern|
-  |                  |   GET /tile/{zoom}/{x}/{y}    +---------------------------+
+  |                  | ---------------> +-------+    +----------------------------+   | speed -> wazan
+  |                  |                  | Kafka | -> | Worker: cell ke hisaab se  |---+
+  |                  |                  +-------+    | jodo, metro / jam alag,    |
+  |                  |                               | + pichhle hafton ka pattern |
+  |                  |   GET /tile/{zoom}/{x}/{y}    +----------------------------+
   |                  | <------- CDN <------- S3 (pehle se bane tile)
   +------------------+
 

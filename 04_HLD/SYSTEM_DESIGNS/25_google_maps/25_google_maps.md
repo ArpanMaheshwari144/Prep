@@ -17,18 +17,20 @@ hai" bolna, daava nahi. Arpan: "HLD me daava koi nahi kar sakta; company ka desi
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
                          POST /route (from, to)
-  +------------------+ ------------------------> +-----------------+     +------------------------------+
-  | Arpan ka phone   |                           |  Route server   | --> | Graph: chauraha + sadak      |
-  | (Whitefield)     | <------------------------ |  2-3 raaste,    |     | + pehle se bane SHORTCUT     |
-  |                  |   2-3 raaste + ETA        |  ETA se sort    |     | wazan = abhi ka waqt         |
-  |                  |                           +-----------------+     +------------------------------+
+  +------------------+ ------------------------> +==== Google ka server (3-4, replica) =====================+
+  | Arpan ka phone   |                           | +-----------------+     +------------------------------+ |
+  | (Whitefield)     | <------------------------ | | Route algo      | --> | Graph: chauraha + sadak      | |
+  |                  |   2-3 raaste + ETA,       | | 2-3 raaste,     |     | + pehle se bane SHORTCUT     | |
+  |                  |   raasta update hota rahe | | ETA se sort     |     | wazan = abhi ka waqt         | |
+  |                  |                           | +-----------------+     +------------------------------+ |
+  |                  |                           +==========================================================+
   |                  |                                                                ^
   |                  |  har kuch sec: location + speed                                | har sadak ki
-  |                  | ---------------> +-------+    +---------------------------+    | speed -> wazan
-  |                  |                  | Kafka | -> | Worker: cell ke hisaab se |----+
-  |                  |                  +-------+    | jodo, metro / jam alag,   |
-  |                  |                               | + pichhle hafton ka pattern|
-  |                  |   GET /tile/{zoom}/{x}/{y}    +---------------------------+
+  |                  | ---------------> +-------+    +----------------------------+   | speed -> wazan
+  |                  |                  | Kafka | -> | Worker: cell ke hisaab se  |---+
+  |                  |                  +-------+    | jodo, metro / jam alag,    |
+  |                  |                               | + pichhle hafton ka pattern |
+  |                  |   GET /tile/{zoom}/{x}/{y}    +----------------------------+
   |                  | <------- CDN <------- S3 (pehle se bane tile)
   +------------------+
 
@@ -320,8 +322,13 @@ se naya raasta.
 
 ```mermaid
 flowchart LR
-    A(["Arpan ka phone<br/>Whitefield"]):::pill -- "POST /route" --> RS["Route server<br/>2-3 raaste, ETA se sort"]:::card
-    RS --> G[("Graph + pehle se shortcut<br/>wazan = abhi ka waqt")]:::new
+    subgraph GS["GOOGLE KA SERVER (3-4, replica)<br/>andar algo"]
+        RS["Route algo<br/>2-3 raaste, ETA se sort"]:::card
+        G[("Graph + pehle se shortcut<br/>wazan = abhi ka waqt")]:::new
+        RS --> G
+    end
+    A(["Arpan ka phone<br/>Whitefield"]):::pill -- "POST /route" --> RS
+    RS -- "raaste + ETA,<br/>update hota rahe" --> A
     A -- "har kuch sec<br/>location + speed" --> K["Kafka<br/>(cell ke hisaab se)"]:::card
     K --> W["Worker: har sadak ki speed<br/>metro / jam alag + pattern"]:::card
     W -- "wazan badlo" --> G
@@ -331,6 +338,7 @@ flowchart LR
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
     classDef pill fill:#f5c542,stroke:#f5c542,color:#000
     classDef new fill:#f5c542,stroke:#c99a10,color:#000
+    style GS fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
 ---
