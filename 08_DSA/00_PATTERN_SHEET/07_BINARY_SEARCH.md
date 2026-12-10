@@ -678,48 +678,23 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **PEHLE RANGE (low, high) COPY PE** · piles = [3,6,7,11], h = 8
-> 1. Sabse KAM speed kitni ho sakti? 0 lo to ek ghante me kitne kele khaaye? to low kya?
-> 2. Sabse ZYADA speed ki zaroorat kitni? 11 se zyada speed se kuch fayda, jab ek ghante me ek hi dher?
-> 3. Teeno (Koko / Ship / Split) ki range ek saath milao: kahan 1, kahan max, kahan jod? kyun?
+> **MATHS (pattern nahi, pehle se pata):** ek dher ke ghante = kele / speed, UPAR ki taraf round.
+> 7 kele, speed 3 -> 3 ghante (`7 / 3` int me 2 deta, par aakhri 1 kele ka bhi ek ghanta lagta).
 >
-> <details><summary>Nikaal liya? Ab milao</summary>
+> **COPY PE DRY RUN** · piles = [3,6,7,11], h = 8 (sheet band, copy khol, pen utha)
+> 1. low aur high khud nikaal.
+> 2. Har round ki ek line bhar, jab tak loop khatam na ho:
 >
-> low = 1 (speed 0 = kuch nahi khaata, upar se divide by zero) · high = 11 = max(piles) (ek ghante me sabse badi dheri bhi khatam; isse tez ka fayda nahi)
->
-> </details>
-
-> [!WARNING]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: piles = [3,6,7,11], h = 8 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
 > ```
-> low = 0  ya  1,  high = max(piles)          <- low 0 pe piles[i] / mid?
-> ans = -1
-> while (low <= high)
->     mid
->     solve(mid): hours (int  ya  long long) += ceil(piles[i] / mid)  ya  (piles[i] + mid - 1) / mid
->                                             <- speed 3 pe 7 kele: 7 / 3 int me pehle hi kya bana?
->     haan -> ans = mid, high = mid-1 (chhota try)
->     nahi -> low = mid+1
+> low | high | mid | har dher ke ghante | kul | <= 8? | ans | ab kidhar?
+> ----+------+-----+--------------------+-----+-------+-----+-----------
+>     |      |     |                    |     |       |     |
+>     |      |     |                    |     |       |     |
 > ```
 >
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `low = 0`
->   **Copy pe:** piles = [1], h = 1 pe low = 0, high = 1: pehla mid kya aaya? 1 / mid kya hai, speed 0 se kele khatam honge? dekh.
-> - Pehle likha tha: `ceil(piles[i] / mid)`
->   **Copy pe:** speed 3 pe 7 kele: 7 / 3 int me kya aaya, ceil ne us pe kya kiya? haath se 7 kele 3 ki speed se kitne ghante? dekh.
-> - Pehle likha tha: hours `int`
->   **Copy pe:** paper pe nahi dikhega: arab kele wale bahut saare dher ho to ghanton ka jod hours ke type me samaata? dekh.
+> 3. Loop khatam hone pe ans kya bacha? Ab neeche code se mila.
 >
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `low = 0`  ->  **Sahi:** `low = 1`  **Kyun:** 0 pe `piles[i] / mid` divide by zero.
-> - `ceil(piles[i] / mid)`  ->  **Sahi:** `ceil((double)piles[i] / mid)` ya `(piles[i] + mid - 1) / mid`  **Kyun:** int / int pehle hi floor (`7/3 = 2`), ceil ko kuch milta hi nahi.
-> - hours `int`  ->  **Sahi:** `long long`  **Kyun:** bade piles pe ghante ka jod int se bahar.
->
-> </details>
+> *Pehle yahan fisla tha:* `low = 0` · `ceil(piles[i] / mid)` (int / int pehle hi neeche) · hours `int` (bade piles pe `long long`, copy pe nahi dikhta)
 
 **CODE**
 ```cpp
