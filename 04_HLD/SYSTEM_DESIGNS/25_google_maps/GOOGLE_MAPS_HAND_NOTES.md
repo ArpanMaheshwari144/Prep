@@ -120,3 +120,14 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 **Arpan:** "Phone aur Google ka server lagaataar baat kar rahe, tabhi location taaza milti. Maps kabhi nahi bolta 'tu galat mud gaya'. Mera ghar ek chaukor gher me, teen gali, sab judi hui; ghar doosri gali ke beech. Dost baaton me pehli gali me ghus gaya; main bolunga ya to peeche jaake doosri gali le, ya aage chal, aage se doosri le liyo, baat ek hi. Sadak judi hai, to Google mere aakhri point se turant raasta dobara nikaalega (server pe, unka algo public nahi) aur aage dikhane lagega; right mudna tha aur aage nikal gaya to 'koi baat nahi, aage se U-turn, wahin pahunch jaayega'."
 
 **Technical me:** raaste se hatna pakadna = off-route detection · aakhri point se naya raasta = rerouting (server pe, wahi route algo).
+
+████████████████████████████████████████████████
+
+### Kadam 5: Wilson Garden pe "paas ka petrol pump", 50 lakh log ek saath (CUE: har ek ka apna gola)
+
+**Scene:** Wilson Garden pahunch ke Maps me "paas ka petrol pump" dhoondha. Usi waqt Bangalore me 50 lakh log paas ka petrol pump / ATM / chai dhoondh rahe, har ek ka "paas" alag.
+
+**Arpan:** "Ye Uber jaisa hai. Main SRV Agadi hospital ke paas khada, mere 2 km me ek pump. Doosra banda Wilson Garden bus stand pe, 1.5 km door, uske 500 m me pump. Google ke paas do raaste: ya poore Wilson Garden ka ek bada gola, dono ko same dikhao; ya chhote-chhote tukde. Bada gola galat: mujhe bus stand wala dikhega jo 2 km se zyada pad jaata. To shehar ko chhote tukdon me todo, aur har user ki apni location se sabse paas wala dikhao: is bande ko 500 m wala, us ko 200 m wala. Sabse paas kaise nikaala (Dijkstra ya kuch aur), wo Google ka algo, hume nahi pata."
+
+**Technical me:** chhote tukde = geohash / cell (Uber, Yelp jaisa) · user ke cell + padosi cell me hi dhoondho, phir doori se sort = nearby search. Raaste ki doori (sadak se) aur seedhi doori alag; "paas" sadak wali doori se tay ho sakta.
+

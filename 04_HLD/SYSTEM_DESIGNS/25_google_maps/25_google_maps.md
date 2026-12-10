@@ -42,6 +42,7 @@ hai" bolna, daava nahi. Arpan: "HLD me daava koi nahi kar sakta; company ka desi
  2   50 lakh phone, har 2 sec chitthi                  ->  shehar ke hisse (cell) · laal batti / highway pe kam bhejo · Kafka + worker batch
  3   upar metro 60 km/h, neeche jam                    ->  metro me jam nahi lagta: chaal se group alag (mode detection) + line se milao
  4   baaton me galat mod, Domlur ki gali               ->  lagaataar location se pakdo, aakhri point se naya raasta (rerouting)
+ 5   Wilson Garden pe paas ka petrol pump, 50 lakh log  ->  shehar ke chhote tukde (cell), apne cell + padosi me dhoondho, doori se sort
 ```
 
 ---
@@ -308,13 +309,39 @@ flowchart LR
 
 ---
 
+## 5. Wilson Garden pe "paas ka petrol pump" (har ek ka apna gola)
+
+Wilson Garden pahunch ke "paas ka petrol pump" dhoondha; usi waqt 50 lakh log paas ka pump / ATM / chai dhoondh rahe, har ek
+ka "paas" alag. Tu SRV Agadi hospital ke paas, tere 2 km me ek pump; doosra banda bus stand pe (1.5 km door), uske 500 m me.
+Poore Wilson Garden ka ek bada gola banake dono ko same dikhaya to tujhe bus stand wala milega jo 2 km se zyada pad jaata.
+Isliye shehar ko chhote tukdon me todo; har user ke apne tukde aur padosi tukdon me hi dhoondho, phir doori se sort.
+Sabse paas kaise nikla (sadak ki doori, Dijkstra jaisa ya kuch aur) = Google ka algo, public nahi.
+
+**Asli naam:** geohash / cell (Uber, Yelp jaisa) · nearby search (apna cell + padosi cell, phir doori se sort).
+
+```mermaid
+flowchart LR
+    X["Ek bada gola poore Wilson Garden ka:<br/>dono ko same pump, ek ke liye door"]:::bad
+    U(["Arpan: SRV Agadi ke paas"]):::pill --> C["Uska cell +<br/>padosi cell"]:::pill
+    C --> S["Unme ke pump,<br/>doori se sort"]:::card
+    S --> O["Sabse paas wala<br/>(2 km)"]:::good
+    X -.-> C
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+```
+
+---
+
 ## Wrap
 
 Shehar = graph (chauraha, sadak, wazan = waqt) -> seedha Dijkstra dheema, isliye pehle se shortcut, request pe sirf bade road
 -> 2-3 raaste: pehla mehenga karo, phir dhoondho, ETA se sort -> tasveer = tile, S3 -> CDN -> laakhon phone ki live speed se
 sadak ka wazan, laal / hara, ETA (+ pichhle hafton ka pattern) -> truck palta to fase phone se abhi wazan badlo -> 50 lakh
 phone: cell me baanto, jam / highway pe kam bhejo, Kafka + worker -> metro wale chaal se alag -> galat mod pe aakhri point
-se naya raasta.
+se naya raasta -> paas ka pump: apna cell + padosi cell, doori se sort.
 
 ---
 
