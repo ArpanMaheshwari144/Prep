@@ -169,14 +169,19 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
         else
             high = mid - 1;
     }
-    return low;                             // ★ na mila: low = pehla nums >= target = insert jagah
-                                            //   e.g. [1,3,5,6], target 2  (sahi jawab 1):
-                                            //     low 0, high 3 -> mid 1 (3): 3 > 2 -> high = 0
-                                            //     mid 0 (1): 1 < 2 -> low = 1
-                                            //     low 1 > high 0 -> loop khatam -> return low = 1
-                                            //     return high likha: 0 -> 2 ko 1 se pehle daal diya (GALAT)
+    return low;                             // ★ na mila: low = pehla nums >= target = insert jagah   [e.g. 1]
 }
 ```
+
+<details><summary>e.g. 1: [1,3,5,6], target 2</summary>
+
+sahi jawab 1
+
+- `low 0, high 3 -> mid 1 (3): 3 > 2 -> high = 0`
+- `mid 0 (1): 1 < 2 -> low = 1`
+- `low 1 > high 0 -> loop khatam -> return low = 1`
+- `return high likha: 0 -> 2 ko 1 se pehle daal diya (GALAT)`
+</details>
 
 **Milte-julte (mann ho to):** LC-744 Find Smallest Letter Greater Than Target
 
@@ -598,15 +603,20 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
             low = mid + 1;                  // mid bada -> min right me, mid khud nahi
         else
             high = mid;                     // ★ high=MID (mid-1 NAHI): mid khud min ho sakta
-    }                                       //   ([3,1,2] pe mid-1 se galat 3 aata)
-                                            //   e.g. [3,1,2]  (sahi jawab 1):
-                                            //     low 0, high 2 -> mid 1: nums[1] = 1 > nums[2] = 2? nahi -> high = 1
-                                            //     mid 0: nums[0] = 3 > nums[1] = 1 -> low = 1
-                                            //     low 1 == high 1 -> loop ruka -> nums[1] = 1
-                                            //     <= likha: low = high = 1 pe mid 1, 1 > 1 nahi -> high = 1 -> wahi baar-baar (INFINITE, GALAT)
+    }                                       //   ([3,1,2] pe mid-1 se galat 3 aata)   [e.g. 1]
     return nums[low];
 }
 ```
+
+<details><summary>e.g. 1: [3,1,2]</summary>
+
+sahi jawab 1
+
+- `low 0, high 2 -> mid 1: nums[1] = 1 > nums[2] = 2? nahi -> high = 1`
+- `mid 0: nums[0] = 3 > nums[1] = 1 -> low = 1`
+- `low 1 == high 1 -> loop ruka -> nums[1] = 1`
+- `<= likha: low = high = 1 pe mid 1, 1 > 1 nahi -> high = 1 -> wahi baar-baar (INFINITE, GALAT)`
+</details>
 
 
 #### ── FAMILY: BS-on-ANSWER (koko · ship · split: SHELL same, sirf RANGE + solve(mid) alag) ──
@@ -808,12 +818,7 @@ upar KOKO ka bhai.
 **CODE**
 ```cpp
 bool solve(vector<int> &weights, int D, int mid) {
-    int days = 1;                           // ★ day=1: aakhri din ka load bhi gino
-                                            //   e.g. weights [3,2,2,4,1,4], mid 6  (sahi: 3 din):
-                                            //     3 -> sum 3 · 2 -> sum 5 · 2: 5 + 2 = 7 > 6 -> days 2, sum 2
-                                            //     4 -> sum 6 · 1: 6 + 1 = 7 > 6 -> days 3, sum 1 · 4 -> sum 5
-                                            //     loop khatam -> days 3 (pehla din shuru se gina)
-                                            //     days = 0 se: 2 aata -> D = 2 me bhi "ho jaayega" (GALAT)
+    int days = 1;                           // ★ day=1: aakhri din ka load bhi gino   [e.g. 1]
     int sum = 0;
     for (auto &w : weights) {
         if (sum + w > mid) {                // aaj w chadhaya to capacity tooti -> agla din
@@ -826,12 +831,7 @@ bool solve(vector<int> &weights, int D, int mid) {
 }
 
 int shipWithinDays(vector<int> &weights, int days) {
-    int low = *max_element(begin(weights), end(weights));   // ★ low=max: sabse bhaari packet akela chadhe
-                                                            //   e.g. weights [1,10], days 2  (sahi jawab 10):
-                                                            //     low = max = 10 -> 10 se kam capacity kabhi try hi nahi
-                                                            //     low = 1 likha: mid 1 -> 1: sum 1 · 10: 1 + 10 > 1 -> days 2, sum = 10
-                                                            //     (capacity 1 ki naav pe 10 chadh gaya) -> days 2 <= 2 -> "feasible"
-                                                            //     -> jawab 1 (GALAT)
+    int low = *max_element(begin(weights), end(weights));   // ★ low=max: sabse bhaari packet akela chadhe   [e.g. 2]
     int high = accumulate(begin(weights), end(weights), 0); // high=sum: ek din me sab
     int ans = -1;
     while (low <= high) {                   // SHELL wahi
@@ -846,6 +846,26 @@ int shipWithinDays(vector<int> &weights, int days) {
     return ans;
 }
 ```
+
+<details><summary>e.g. 1: weights [3,2,2,4,1,4], mid 6</summary>
+
+sahi: 3 din
+
+- `3 -> sum 3 · 2 -> sum 5 · 2: 5 + 2 = 7 > 6 -> days 2, sum 2`
+- `4 -> sum 6 · 1: 6 + 1 = 7 > 6 -> days 3, sum 1 · 4 -> sum 5`
+- `loop khatam -> days 3 (pehla din shuru se gina)`
+- `days = 0 se: 2 aata -> D = 2 me bhi "ho jaayega" (GALAT)`
+</details>
+
+<details><summary>e.g. 2: weights [1,10], days 2</summary>
+
+sahi jawab 10
+
+- `low = max = 10 -> 10 se kam capacity kabhi try hi nahi`
+- `low = 1 likha: mid 1 -> 1: sum 1 · 10: 1 + 10 > 1 -> days 2, sum = 10`
+- `(capacity 1 ki naav pe 10 chadh gaya) -> days 2 <= 2 -> "feasible"`
+- `-> jawab 1 (GALAT)`
+</details>
 
 **Milte-julte (mann ho to):** LC-2064 Minimized Maximum of Products Distributed to Any Store
 
@@ -929,12 +949,7 @@ bool solve(vector<int> &nums, int k, int mid) {
         sum += nums[i];
         if (sum > mid) {
             count++;
-            sum = nums[i];                  // ★ sum = x (0 nahi): limit todne wala x naye tukde ka pehla
-                                            //   e.g. [7,2,5,10,8], k 2, mid 15  (sahi: 15 nahi chalega, jawab 18):
-                                            //     7 -> sum 7 · 2 -> 9 · 5 -> 14 · 10 -> 24 > 15 -> count 2, sum = 10
-                                            //     8 -> sum 18 > 15 -> count 3, sum = 8
-                                            //     count 3 > k 2 -> 15 fail
-                                            //     sum = 0 likha: 24 pe sum 0 (10 gayab) -> 8 -> count 2 -> 15 "chalega" -> jawab 14 (GALAT)
+            sum = nums[i];                  // ★ sum = x (0 nahi): limit todne wala x naye tukde ka pehla   [e.g. 1]
         }
     }
     return count <= k;
@@ -956,6 +971,16 @@ int splitArray(vector<int> &nums, int k) {
     return ans;
 }
 ```
+
+<details><summary>e.g. 1: [7,2,5,10,8], k 2, mid 15</summary>
+
+sahi: 15 nahi chalega, jawab 18
+
+- `7 -> sum 7 · 2 -> 9 · 5 -> 14 · 10 -> 24 > 15 -> count 2, sum = 10`
+- `8 -> sum 18 > 15 -> count 3, sum = 8`
+- `count 3 > k 2 -> 15 fail`
+- `sum = 0 likha: 24 pe sum 0 (10 gayab) -> 8 -> count 2 -> 15 "chalega" -> jawab 14 (GALAT)`
+</details>
 
 **Milte-julte (mann ho to):** GFG Allocate Minimum Pages (Book Allocation) · GFG Painter's Partition
 
@@ -1028,16 +1053,21 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
         if (nums[mid] < nums[mid + 1])
             low = mid + 1;                  // CHADHAAI -> peak RIGHT me (mid peak nahi, right bada)
         else if (nums[mid] > nums[mid + 1])
-            high = mid;                     // ★ DHALAAN -> mid KHUD ya left: high = mid (mid-1 NAHI)
-                                            //   e.g. [1,3,2,1]  (sahi jawab 1):
-                                            //     low 0, high 3 -> mid 1: nums[1] = 3 > nums[2] = 2 -> dhalaan -> high = 1
-                                            //     mid 0: nums[0] = 1 < nums[1] = 3 -> low = 1
-                                            //     low 1 == high 1 -> jawab 1
-                                            //     high = mid - 1 likha: mid 1 pe high = 0 -> jawab 0, nums[0] = 1 peak nahi (GALAT)
+            high = mid;                     // ★ DHALAAN -> mid KHUD ya left: high = mid (mid-1 NAHI)   [e.g. 1]
     }
     return low;                             // low==high pe converge = peak, edges apne aap
 }
 ```
+
+<details><summary>e.g. 1: [1,3,2,1]</summary>
+
+sahi jawab 1
+
+- `low 0, high 3 -> mid 1: nums[1] = 3 > nums[2] = 2 -> dhalaan -> high = 1`
+- `mid 0: nums[0] = 1 < nums[1] = 3 -> low = 1`
+- `low 1 == high 1 -> jawab 1`
+- `high = mid - 1 likha: mid 1 pe high = 0 -> jawab 0, nums[0] = 1 peak nahi (GALAT)`
+</details>
 
 **Milte-julte (mann ho to):** LC-852 Peak Index in a Mountain Array · LC-1901 Find a Peak Element II
 
@@ -1325,12 +1355,7 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
     int low = 0, high = m;                  // high=m: A ke 0 se m tak kitne bhi left me
     while (low <= high) {                   // <= : Px=low==high wala cut bhi try
         int Px = low + (high - low) / 2;    // Px = A-left count (BS isi pe)
-        int Py = ((m + n + 1) / 2) - Px;    // ★ +1: odd total pe left me ek zyada
-                                            //   e.g. A [1,3], B [2]  (sahi jawab 2):
-                                            //     chhota A pe BS: A = [2] (m 1), B = [1,3] (n 2), left me (3 + 1) / 2 = 2
-                                            //     Px 0, Py 2: x2 = 3 > x3 = 2 -> low = 1
-                                            //     Px 1, Py 1: x1 2, x2 1, x3 INF, x4 3 -> valid -> odd -> max(2,1) = 2
-                                            //     +1 bina: left me 3 / 2 = 1 -> Px 0, Py 1 -> max(-INF, 1) = 1 (GALAT)
+        int Py = ((m + n + 1) / 2) - Px;    // ★ +1: odd total pe left me ek zyada   [e.g. 1]
         int x1 = (Px == 0) ? INT_MIN : A[Px - 1];   // left khaali -> -INF (A[-1] bahar)
         int x2 = (Py == 0) ? INT_MIN : B[Py - 1];
         int x3 = (Px == m) ? INT_MAX : A[Px];       // right khaali -> +INF (A[m] bahar)
@@ -1349,5 +1374,15 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
     return 0.0;
 }
 ```
+
+<details><summary>e.g. 1: A [1,3], B [2]</summary>
+
+sahi jawab 2
+
+- `chhota A pe BS: A = [2] (m 1), B = [1,3] (n 2), left me (3 + 1) / 2 = 2`
+- `Px 0, Py 2: x2 = 3 > x3 = 2 -> low = 1`
+- `Px 1, Py 1: x1 2, x2 1, x3 INF, x4 3 -> valid -> odd -> max(2,1) = 2`
+- `+1 bina: left me 3 / 2 = 1 -> Px 0, Py 1 -> max(-INF, 1) = 1 (GALAT)`
+</details>
 
 
