@@ -462,6 +462,7 @@ int leastInterval(vector<char> &tasks, int n) {
 > 3. tukde ke andar chalte hue koi akshar mila jiska aakhri aur aage: tukde ka end?
 > 4. end pe pahunche to tukda kitna lamba, agla kahan se?
 > 5. dohrao, ans likho. sheet ke DRY RUN se milao. dekh.
+> 6. ★ Jaal: end ko max kyun, seedha end = mp[s[j]] kyun nahi? s = "abca" (sahi [4]) pe BINA max chala: j = 1 pe b ka aakhri kahan? end kitna bana, tukda kahan kat gaya? dekh.
 
 **CODE**
 ```cpp

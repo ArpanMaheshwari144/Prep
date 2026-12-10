@@ -840,6 +840,7 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 > - i = 0 pe jodi mili, skip ke baad low / high kis index pe? wahin se chala to kya hoga?
 > - skip ke while me do shartein: kaunsi pehle, aur kyun? (low aakhri index pe ho to?)
 > - i = 1 bhi -2: use bhi pakka kiya to kya hua?
+> - nums = [-1,0,1,2,-1,-4] BINA sort: dono -1 index 0 aur 4 pe, door-door. "pichhle jaisa hai to continue" inhe kaise pakdega? sort ke baad ye kahan aaye? dekh.
 >
 > **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
 > - Pehle likha tha: match pe sirf skip loop, uske baad `low++` / `high--` nahi
