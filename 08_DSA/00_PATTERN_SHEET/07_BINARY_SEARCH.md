@@ -573,7 +573,7 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
-> [!IMPORTANT]
+> [!WARNING]
 > **PEHLE RANGE (low, high) COPY PE** · piles = [3,6,7,11], h = 8
 > 1. Sabse KAM speed kitni ho sakti? 0 lo to ek ghante me kitne kele khaaye? to low kya?
 > 2. Sabse ZYADA speed ki zaroorat kitni? 11 se zyada speed se kuch fayda, jab ek ghante me ek hi dher?
@@ -646,7 +646,8 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 
 
-████████████████████████████████████████████████
+> [!CAUTION]
+> **SAWAAL KHATAM: KOKO BANANAS**  ·  neeche naya sawaal
 
 ### ▸ SHIP WITHIN D DAYS (LC-1011) -- min capacity  = KOKO wala shell, sirf range + solve alag
 
