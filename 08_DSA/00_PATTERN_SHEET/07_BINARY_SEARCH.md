@@ -571,6 +571,8 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 - **e.g.** `piles=[3,6,7,11], h=8 -> 4`
 - **kyun:** k=4 -> 1+2+2+3 = 8 ghante, chal gaya · k=3 -> 1+2+3+4 = 10 > 8, nahi chalega
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
 > [!IMPORTANT]
 > **PEHLE RANGE (low, high) COPY PE** · piles = [3,6,7,11], h = 8
 > 1. Sabse KAM speed kitni ho sakti? 0 lo to ek ghante me kitne kele khaaye? to low kya?
@@ -583,7 +585,7 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 >
 > </details>
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: piles = [3,6,7,11], h = 8 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
