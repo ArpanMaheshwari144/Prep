@@ -353,6 +353,7 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
     unordered_map<int, int> mp;
     int sum = 0, count = 0;
     mp[0] = 1;                              // ★ START zaroori: jab sum khud == k, tab prefix-0 chahiye
+                                            //   e.g. [1,1,1], k=2: i=1 pe sum 2, sum-k = 0 -> mp[0] na ho to [1,1] (din 0-1) chhoot jaata, jawab 1 aata (sahi 2)
     for (int i = 0; i < nums.size(); i++) {
         sum += nums[i];                     // running sum
         count += mp[sum - k];               // ★ sum - k (k - sum NAHI): abhi 15 km - aakhri tukda 5 =
@@ -431,6 +432,7 @@ i=5: sum 7, 7 - 4 = 3 -> 3 index 0 pe pada -> index 0 ke baad se yahan tak jod 4
 int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -> pehla index}
     unordered_map<int, int> mp;
     mp[0] = -1;                             // ★ index -1: shuru se hi jod k ho to lambai i - (-1) = i + 1
+                                            //   e.g. [1,2,3], k=3: i=1 pe sum 3, sum-k = 0 -> mp[0] = -1 se lambai 1-(-1) = 2 ([1,2]); bina iske sirf [3] = 1
     int sum = 0;
     int ans = 0;
     for (int i = 0; i < nums.size(); i++) {

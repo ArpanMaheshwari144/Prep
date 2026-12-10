@@ -214,6 +214,7 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
     unordered_map<int, int> mp;
     int sum = 0, count = 0;
     mp[0] = 1;                              // ★ SEED (khaali prefix): shuru se hi divisible wala bhi gino
+                                            //   e.g. [5], k=5: sum 5, remainder 0 -> mp[0] na ho to [5] gina hi nahi, jawab 0 aata (sahi 1)
     for (auto &it : nums) {
         sum += it;                          // pehle sum += , PHIR rem nikaalo
         int rem = ((sum) % k + k) % k;      // ★ +k phir %k: negative sum ka % negative aata
@@ -255,6 +256,7 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 int subarrayXorK(vector<int> &nums, int k) {
     unordered_map<int, int> mp;
     mp[0] = 1;                              // shuru se hi XOR == k wala subarray bhi gino
+                                            //   e.g. [4], k=4: xor 4, 4^k = 0 -> mp[0] na ho to [4] chhoot jaata, jawab 0 aata (sahi 1)
     int xorr = 0, count = 0;
     for (auto &it : nums) {
         xorr ^= it;                         // abhi tak ka XOR
