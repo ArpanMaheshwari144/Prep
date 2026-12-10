@@ -6,7 +6,7 @@
 >
 > **KAB:** node / next diya · middle · cycle · ulta karo · nth from end · do list jodo
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - head khud badal jaaye tab: [6]->[1]->NULL me se val 6 wale dabbe hatane hain. dabbe aur teer bana, bina kisi extra dabbe ke dry run kar: head ke liye alag `if` likhna pada? ab sabse aage ek nakli dabba [0] laga ke wahi kar: alag `if` bacha? aakhir me asli head kahan se padhoge? dekh.
 >
@@ -38,19 +38,24 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 
 
 
-████████████████████████████████████████████████
+████████████████
 
 #### ── FAMILY: FAST/SLOW (slow 1 kadam, fast 2 kadam ya gap; middle / cycle / palindrome / nth-from-end) ──
 
-### ▸ MIDDLE OF LIST  = FAST/SLOW ka BASE (slow 1, fast 2)
+### ▸ MIDDLE OF LIST (LC-876)
 
 **SAWAAL** Linked list ka head diya hai. Beech wala node lautao. Agar list ki lambai even hai aur do beech wale node hain, to doosra wala lautao.
 
 - **e.g.** `1->2->3->4->5->6 -> 4`
 - **kyun:** 6 node me beech ke do 3 aur 4 -> doosra = 4 (odd 1->2->3->4->5 hota to 3)
+- **aur e.g.** `1->2->3->4->5 -> 3` · `1 -> 1`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -87,16 +92,19 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 }
 ```
 
+**Milte-julte (mann ho to):** LC-2095 Delete the Middle Node of a Linked List
 
 
-████████████████████████████████████████████████
 
-### ▸ DETECT CYCLE  = MIDDLE wala fast/slow, milte hi cycle (Floyd)
+████████████████
+
+### ▸ DETECT CYCLE (LC-141)  = MIDDLE ka bhai
 
 **SAWAAL** Linked list ka head diya hai. Agar list me cycle hai (koi node wapas kisi pichhle node pe point karta hai) to true, warna false.
 
 - **e.g.** `3->2->0->-4, aur -4 ka next = 2 wala node -> true`
 - **kyun:** -4 ke baad phir 2 pe aa gaye -> 2,0,-4,2,... chakkar kabhi NULL nahi aata
+- **aur e.g.** `1->2, koi chakkar nahi -> false` · `1 (akela) -> false`
 
 ```
 3 -> 2 -> 0 -> -4
@@ -105,8 +113,16 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 aage chalte raho, NULL kabhi nahi aata -> cycle hai -> true
 ```
 
-> [!TIP]
+**JOD ↑** upar MIDDLE ka bhai.
+- Middle me slow 1, fast 2 chale aur fast NULL pe ruka. Yahan chakkar ho to fast kabhi NULL pe pahunchega? to kab rukoge?
+- copy pe 1->2->3->4 (4 wapas 2 pe) aur bina chakkar wali 1->2->3, dono pe slow / fast chala ke dekh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -146,81 +162,19 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 }
 ```
 
-
-
-████████████████████████████████████████████████
-
-### ▸ FIND DUPLICATE NUMBER (LC-287)   [= DETECT CYCLE ka ARRAY-application]
-
-**SAWAAL** Array me n+1 number hain aur har value 1 se n ke beech hai, isliye ek number zaroor dohraya gaya hai. Wo number lautao. Extra jagah O(1) aur array ko badalna mana hai.
-
-- **e.g.** `[1,3,4,2,2] -> 2`
-- **kyun:** n=4, values 1..4 me 2 do baar aaya
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> pehle copy pe ye bana:
->
-> ```
-> index: [0] [1] [2] [3] [4]
-> nums :  1   3   4   2   2
-> ```
->
-> 1. nums = [1,3,4,2,2] (sheet ka input): index dabbe 0..4 bana. list banani hai: har dabbe se ek teer, kis dabbe pe? dabbe ki value kya bata sakti? teer kheench, duplicate 2 pe kya dikha?
-> 2. "slow" aur "fast" naam dabbe 0 pe; while (slow != fast) abhi chalega? to loop se pehle kya karna pada?
-> 3. wo pehla kadam kar: slow ek teer, fast do teer; naam nayi jagah
-> 4. PHASE-1: jab tak alag, slow ek teer, fast do teer, har baar naam likh; kahan mile?
-> 5. PHASE-2: entry dhoondhni hai. kis naam ko 0 pe bhejoge, doosra kahan rahe? ab fast kitne teer chale, 1 ya 2? dono tareeke chala ke dekh, kis tareeke se jis dabbe pe mile us pe do teer aate hain
-> 6. jawab dabba likh; apni copy sheet ke PHASE-1 / PHASE-2 trace se milao, dekh
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: seedha `while (slow != fast)`
->   **Copy pe:** [2,2,1] pe slow = fast = 0 rakh ke seedha `while (slow != fast)` likho: loop ek baar bhi chala? dekh
-> - Pehle likha tha: PHASE-2 me dono 0 pe
->   **Copy pe:** PHASE-1 ke baad slow aur fast dono 0 pe rakh do: PHASE-2 ka while chalega? kya lautega? 0 kisi ki value hai bhi? ek ko kahan se chalna chahiye tha, dekh
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - seedha `while (slow != fast)`  ->  **Sahi:** loop se PEHLE ek kadam (`slow = nums[slow], fast = nums[nums[fast]]`)  **Kyun:** dono 0 pe hain, while chalta hi nahi.
-> - PHASE-2 me dono 0 pe  ->  **Sahi:** sirf `slow = 0`, fast meet point pe hi rahe  **Kyun:** entry tabhi milti jab ek shuru se aur ek meet point se chale.
->
-> </details>
-
-> [!IMPORTANT]
-> values 1..n + n+1 slot -> koi value 2 baar point -> loop; cycle ki ENTRY = duplicate
-> [1,3,4,2,2]: 0->1->3->2->4->2->4... (loop 2, 4; entry 2 = dup)
->
-> PHASE-1: slow 1, 3, 2, 4 · fast 3, 4, 4, 4 -> 4 pe mile
-> PHASE-2: slow 0 -> 1 -> 3 -> 2 · fast 4 -> 2 -> 4 -> 2 -> 2 pe mile = jawab 2
-
-**CODE**
-```cpp
-int findDuplicate(vector<int> &nums) {
-    int slow = 0, fast = 0;                 // 0 se: value 1..n, koi 0 pe point nahi -> 0 cycle ke bahar
-    slow = nums[slow], fast = nums[nums[fast]];   // ★ PEHLE ek kadam: 0 pe hi rahe to loop chalega nahi
-    while (slow != fast) {                  // PHASE-1: cycle me tez-dheema milne tak
-        slow = nums[slow];
-        fast = nums[nums[fast]];
-    }
-    slow = 0;                               // ★ sirf slow wapas 0 pe, fast meet point pe hi rahe
-    while (slow != fast) {                  // PHASE-2 entry: ab fast bhi 1 kadam, 2 nahi
-        slow = nums[slow];                  //   (meet se aur 0 se entry tak doori BARABAR = Floyd)
-        fast = nums[fast];
-    }
-    return slow;                            // jahan mile wahi cycle entry = duplicate
-}
-```
+**Milte-julte (mann ho to):** LC-202 Happy Number (number me chakkar, wahi slow / fast)
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ LINKED LIST CYCLE II (LC-142)   [= DETECT CYCLE + phase-2 ENTRY]
+### ▸ LINKED LIST CYCLE II (LC-142)  = DETECT CYCLE ka bhai
 
 **SAWAAL** Linked list ka head diya hai. Agar cycle hai to wo node lautao jahan se cycle shuru hoti hai, warna NULL.
 
 - **e.g.** `3->2->0->-4, aur -4 ka next = 2 wala node -> node 2`
 - **kyun:** chakkar 2,0,-4,2,... hai, bahar se andar pehla kadam 2 pe padta -> entry 2
+- **aur e.g.** `1->2, aur 2 ka next = 1 -> node 1` · `1 (koi chakkar nahi) -> NULL`
 
 ```
 3 -> [2] -> 0 -> -4
@@ -229,8 +183,16 @@ int findDuplicate(vector<int> &nums) {
 3 chakkar ke bahar; head se chalo to chakkar me pehla node 2 -> wahi lautao (true / false nahi)
 ```
 
-> [!TIP]
+**JOD ↑** upar DETECT CYCLE ka bhai.
+- Detect me sirf milna dekha tha. Yahan chakkar SHURU kahan hota hai, wo chahiye.
+- milne ke baad kya karoge? copy pe 3->2->0->-4 (-4 se 2) pe milne ki jagah nikaal, phir head se aur milne ki jagah se ginti kar ke dekh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -283,19 +245,106 @@ ListNode *detectCycle(ListNode *head) {
 }                                           // detect cycle + find dup + cycle II = teeno wahi Floyd
 ```
 
+**Milte-julte (mann ho to):** LC-160 Intersection of Two Linked Lists
 
 
-████████████████████████████████████████████████
 
-### ▸ PALINDROME LL (LC-234)  = MIDDLE + REVERSE (2nd half) + compare
+████████████████
+
+### ▸ FIND DUPLICATE NUMBER (LC-287)  = CYCLE II ka bhai
+
+**SAWAAL** Array me n+1 number hain aur har value 1 se n ke beech hai, isliye ek number zaroor dohraya gaya hai. Wo number lautao. Extra jagah O(1) aur array ko badalna mana hai.
+
+- **e.g.** `[1,3,4,2,2] -> 2`
+- **kyun:** n=4, values 1..4 me 2 do baar aaya
+- **aur e.g.** `[3,1,3,4,2] -> 3`
+
+**JOD ↑** upar CYCLE II ka bhai, bas list nahi array.
+- array ko list kaise maanoge: index i ka "next" kya hoga?
+- copy pe [1,3,4,2,2] me 0 se teer khinch ke dekh: chakkar banta hai? chakkar ka darwaza kaun?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
+> pehle copy pe ye bana:
+>
+> ```
+> index: [0] [1] [2] [3] [4]
+> nums :  1   3   4   2   2
+> ```
+>
+> 1. nums = [1,3,4,2,2] (sheet ka input): index dabbe 0..4 bana. list banani hai: har dabbe se ek teer, kis dabbe pe? dabbe ki value kya bata sakti? teer kheench, duplicate 2 pe kya dikha?
+> 2. "slow" aur "fast" naam dabbe 0 pe; while (slow != fast) abhi chalega? to loop se pehle kya karna pada?
+> 3. wo pehla kadam kar: slow ek teer, fast do teer; naam nayi jagah
+> 4. PHASE-1: jab tak alag, slow ek teer, fast do teer, har baar naam likh; kahan mile?
+> 5. PHASE-2: entry dhoondhni hai. kis naam ko 0 pe bhejoge, doosra kahan rahe? ab fast kitne teer chale, 1 ya 2? dono tareeke chala ke dekh, kis tareeke se jis dabbe pe mile us pe do teer aate hain
+> 6. jawab dabba likh; apni copy sheet ke PHASE-1 / PHASE-2 trace se milao, dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: seedha `while (slow != fast)`
+>   **Copy pe:** [2,2,1] pe slow = fast = 0 rakh ke seedha `while (slow != fast)` likho: loop ek baar bhi chala? dekh
+> - Pehle likha tha: PHASE-2 me dono 0 pe
+>   **Copy pe:** PHASE-1 ke baad slow aur fast dono 0 pe rakh do: PHASE-2 ka while chalega? kya lautega? 0 kisi ki value hai bhi? ek ko kahan se chalna chahiye tha, dekh
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - seedha `while (slow != fast)`  ->  **Sahi:** loop se PEHLE ek kadam (`slow = nums[slow], fast = nums[nums[fast]]`)  **Kyun:** dono 0 pe hain, while chalta hi nahi.
+> - PHASE-2 me dono 0 pe  ->  **Sahi:** sirf `slow = 0`, fast meet point pe hi rahe  **Kyun:** entry tabhi milti jab ek shuru se aur ek meet point se chale.
+>
+> </details>
+
+> [!IMPORTANT]
+> values 1..n + n+1 slot -> koi value 2 baar point -> loop; cycle ki ENTRY = duplicate
+> [1,3,4,2,2]: 0->1->3->2->4->2->4... (loop 2, 4; entry 2 = dup)
+>
+> PHASE-1: slow 1, 3, 2, 4 · fast 3, 4, 4, 4 -> 4 pe mile
+> PHASE-2: slow 0 -> 1 -> 3 -> 2 · fast 4 -> 2 -> 4 -> 2 -> 2 pe mile = jawab 2
+
+**CODE**
+```cpp
+int findDuplicate(vector<int> &nums) {
+    int slow = 0, fast = 0;                 // 0 se: value 1..n, koi 0 pe point nahi -> 0 cycle ke bahar
+    slow = nums[slow], fast = nums[nums[fast]];   // ★ PEHLE ek kadam: 0 pe hi rahe to loop chalega nahi
+    while (slow != fast) {                  // PHASE-1: cycle me tez-dheema milne tak
+        slow = nums[slow];
+        fast = nums[nums[fast]];
+    }
+    slow = 0;                               // ★ sirf slow wapas 0 pe, fast meet point pe hi rahe
+    while (slow != fast) {                  // PHASE-2 entry: ab fast bhi 1 kadam, 2 nahi
+        slow = nums[slow];                  //   (meet se aur 0 se entry tak doori BARABAR = Floyd)
+        fast = nums[fast];
+    }
+    return slow;                            // jahan mile wahi cycle entry = duplicate
+}
+```
+
+**Milte-julte (mann ho to):** LC-442 Find All Duplicates in an Array (yahan tareeka alag: index pe nishaan)
+
+
+
+████████████████
+
+### ▸ PALINDROME LL (LC-234)  = MIDDLE + REVERSE ka bhai
 
 **SAWAAL** Linked list ka head diya hai. Agar list aage se aur peeche se ek jaisi padhi jaati hai to true, warna false.
 
 - **e.g.** `1->2->2->1 -> true · 1->2->3 -> false`
 - **kyun:** 1,2,2,1 ulta bhi 1,2,2,1 · 1,2,3 ulta 3,2,1 alag
+- **aur e.g.** `1->2 -> false` · `1->2->3->2->1 -> true`
 
-> [!TIP]
+**JOD ↑** upar MIDDLE ka bhai (aur neeche wale REVERSE ka).
+- pehle aadhe ko doosre aadhe se milana hai: beech kaise pakdoge?
+- doosra aadha peeche se kaise padhoge, bina extra jagah ke?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -342,19 +391,30 @@ bool isPalindrome(Node *head) {
 }   // list badalti hai: 2nd half ulta (2->next = NULL); check ke liye theek. Na todni ho to dummy copy pe chalao
 ```
 
+**Milte-julte (mann ho to):** LC-143 Reorder List (wahi beech + ulta, neeche)
 
 
-████████████████████████████████████████████████
 
-### ▸ REMOVE NTH FROM END  = FAST/SLOW ka GAP wala (fast n aage, dummy nahi)
+████████████████
+
+### ▸ REMOVE NTH FROM END (LC-19)  = MIDDLE ka bhai
 
 **SAWAAL** Linked list ka head aur ek number n diya hai. List ke end se gina hua n-va node hatao aur naya head lautao.
 
 - **e.g.** `1->2->3->4->5, n=2 -> 1->2->3->5`
 - **kyun:** end se gino 5 (1st), 4 (2nd) -> 4 hata
+- **aur e.g.** `1, n=1 -> khaali` · `1->2, n=1 -> 1`
 
-> [!TIP]
+**JOD ↑** upar MIDDLE ka bhai.
+- Middle me fast slow se dugna tez tha. Yahan dono ki raftaar ek, bas fast ko pehle kitna aage bhejoge?
+- fast aakhri pe ho tab slow kahan khada hona chahiye taaki hatana aasaan ho? copy pe 1->2->3->4->5, n=2 chala. aur 1, n=1 pe kya hua?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -396,19 +456,32 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 }
 ```
 
+**Milte-julte (mann ho to):** LC-61 Rotate List · LC-1721 Swapping Nodes in a Linked List
 
 
-████████████████████████████████████████████████
 
-### ▸ REMOVE ELEMENTS (delete by val, LC-203)
+████████████████
+
+#### ── FAMILY: DUMMY node (nakli head + tail; naye node jodte jao; ans = dummy->next; head ka case apne aap) ──
+
+### ▸ REMOVE ELEMENTS (LC-203)  = REMOVE NTH ka bhai
 
 **SAWAAL** Linked list ka head aur ek number val diya hai. Jitne bhi node ki value val hai, sab hatao (head bhi ho sakta hai). Naya head lautao.
 
 - **e.g.** `1->2->6->3->4->5->6, val=6 -> 1->2->3->4->5`
 - **kyun:** dono 6 wale node (beech wala aur aakhri) nikal gaye, baaki kram waisa hi
+- **aur e.g.** `7->7->7->7, val=7 -> khaali` · `khaali, val=1 -> khaali`
 
-> [!TIP]
+**JOD ↑** upar REMOVE NTH ka bhai.
+- wahan ek node hataya tha (pichhle ka next aage). Yahan kai node, aur pehla (head) bhi hat sakta hai.
+- head khud hat gaya to naya head kaun bachayega? copy pe 7->7->7 chala.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -452,21 +525,30 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 }
 ```
 
+**Milte-julte (mann ho to):** LC-83 Remove Duplicates from Sorted List · LC-237 Delete Node in a Linked List
 
 
-████████████████████████████████████████████████
 
-#### ── FAMILY: DUMMY node (nakli head + tail; naye node jodte jao; ans = dummy->next; head ka case apne aap) ──
+████████████████
 
-### ▸ MERGE TWO SORTED (LC-21)
+### ▸ MERGE TWO SORTED (LC-21)  = REMOVE ELEMENTS ka bhai
 
 **SAWAAL** Do SORTED linked list di hain. Dono ko jod ke ek sorted list banao aur uska head lautao.
 
 - **e.g.** `a: 1->2->4, b: 1->3->4 -> 1->1->2->3->4->4`
 - **kyun:** har baar dono ke aage wale me se chhota uthao: 1,1,2,3,4,4
+- **aur e.g.** `khaali + khaali -> khaali` · `khaali + 0 -> 0`
 
-> [!TIP]
+**JOD ↑** upar REMOVE ELEMENTS ka bhai (nakli head wala).
+- wahan nakli head ke peeche bache hue node jode the. Yahan do list me se chhota utha ke jodna hai: nakli head aur tail kahan?
+- ek list khatam ho jaaye aur doosri me bache hon to unka kya? copy pe 1->2->4 aur 1->3->4.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -526,16 +608,19 @@ Node *mergeTwoLists(Node *a, Node *b) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-88 Merge Sorted Array · LC-23 Merge k Sorted Lists (HEAP pattern me)
 
 
-████████████████████████████████████████████████
 
-### ▸ ADD TWO NUMBERS  = MERGE TWO jaisa DUMMY + tail, bas carry
+████████████████
+
+### ▸ ADD TWO NUMBERS (LC-2)  = MERGE TWO ka bhai
 
 **SAWAAL** Do linked list di hain, har node me ek digit hai aur number ulta rakha hai (ikai wala digit pehle). Dono numbers jodo aur jawab bhi isi ulte tareeke se list me lautao.
 
 - **e.g.** `2->4->3 + 5->6->4 -> 7->0->8`
 - **kyun:** 342 + 465 = 807 · 2+5=7, 4+6=10 (0, carry 1), 3+4+1=8
+- **aur e.g.** `0 + 0 -> 0` · `9->9->9->9->9->9->9 + 9->9->9->9 -> 8->9->9->9->0->0->0->1`
 
 ```
    2 -> 4 -> 3      (padho ulta = 342)
@@ -546,8 +631,16 @@ Node *mergeTwoLists(Node *a, Node *b) {
 ikai pehle hai, isliye left se hi jodte chalo, carry daayi taraf jaata
 ```
 
-> [!TIP]
+**JOD ↑** upar MERGE TWO ka bhai.
+- Merge me nakli head + tail se naya list banaya tha. Yahan bhi wahi, bas har naye dabbe me kya daaloge?
+- dono list khatam, par haath me abhi bhi kuch bacha ho to? copy pe 9->9 + 1 chala.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -598,19 +691,30 @@ Node *addTwoNumbers(Node *a, Node *b) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-445 Add Two Numbers II
 
 
-████████████████████████████████████████████████
 
-### ▸ SWAP NODES IN PAIRS  = DUMMY + 3-player rewire (order + temp-save)
+████████████████
+
+### ▸ SWAP NODES IN PAIRS (LC-24)  = MERGE TWO ka bhai
 
 **SAWAAL** Linked list di hai. Har do paas-paas wale node ki jodi aapas me badal do. Value nahi badalni, node ki jagah badalni hai. Naya head lautao.
 
 - **e.g.** `1->2->3->4->5 -> 2->1->4->3->5`
 - **kyun:** (1,2) -> 2,1 · (3,4) -> 4,3 · 5 akela, waise hi
+- **aur e.g.** `1->2->3->4 -> 2->1->4->3` · `1 -> 1` · `khaali -> khaali`
 
-> [!TIP]
+**JOD ↑** upar MERGE TWO ka bhai (nakli head).
+- yahan head khud badal jaata hai (2 aage aata): nakli head kaise madad karega?
+- ek jodi palatne me kitne teer badalne padenge, kis kram me? copy pe 1->2->3->4.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -659,21 +763,28 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 }
 ```
 
+**Milte-julte (mann ho to):** LC-25 Reverse Nodes in k-Group (k = 2 wala yahi)
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: REVERSE (3-pointer: prev / curr / next se link ulta; reverse khud + palindrome ka 2nd half) ──
 
-### ▸ REVERSE LINKED LIST  = 3-pointer (prev / curr / next) ka BASE
+### ▸ REVERSE LINKED LIST (LC-206)
 
 **SAWAAL** Linked list ka head diya hai. Poori list ulti karo aur naya head lautao.
 
 - **e.g.** `1->2->3->4->5 -> 5->4->3->2->1`
 - **kyun:** har node ka teer ulta, purana aakhri (5) naya head
+- **aur e.g.** `1->2 -> 2->1` · `khaali -> khaali`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -715,16 +826,19 @@ Node *reverseList(Node *head) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-92 Reverse Linked List II
 
 
-████████████████████████████████████████████████
 
-### ▸ REVERSE NODES IN K-GROUP (LC-25)  = REVERSE-LL (3-ptr) + RECURSION
+████████████████
+
+### ▸ REVERSE NODES IN K-GROUP (LC-25)  = REVERSE ka bhai
 
 **SAWAAL** Linked list aur ek number k diya hai. Har k node ke group ko ulta karo (node badalne hain, value nahi). Aakhir me k se kam node bachein to unhe waise hi chhod do.
 
 - **e.g.** `1->2->3->4->5, k=3 -> 3->2->1->4->5`
 - **kyun:** pehla group 1,2,3 -> 3,2,1 · bache 4,5 sirf 2 (\< 3) -> waise hi
+- **aur e.g.** `1->2->3->4->5, k=2 -> 2->1->4->3->5` · `1->2, k=2 -> 2->1`
 
 ### VISUAL (k=2)
 
@@ -742,8 +856,16 @@ VISUAL ( 1 -> 2 -> 3 -> 4 -> 5 ,  k=2 ):
    JODO:  2 -> 1 -> 4 -> 3 -> 5
 ```
 
-> [!TIP]
+**JOD ↑** upar REVERSE ka bhai (aur SWAP PAIRS = k 2 wala).
+- Reverse me poori list ulti ki thi; yahan sirf k ka tukda. Kitne ulte karoge, aur ulte tukde ko agle tukde se kaun jodega?
+- k se kam bache to? copy pe 1->2->3->4->5, k=3.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -800,18 +922,21 @@ Node *reverseKGroup(Node *head, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-24 Swap Nodes in Pairs · LC-92 Reverse Linked List II
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: HASHMAP-AS-GLUE (map<old*, new*> = purane node ko naye se jodne wala gond; LRU me bhi) ──
 
-### ▸ COPY LIST w/ RANDOM POINTER (LC-138) = HASHMAP old->new + 2 PASS
+### ▸ COPY LIST WITH RANDOM POINTER (LC-138)
 
 **SAWAAL** Linked list ke har node me val, next aur ek random pointer hai (kisi bhi node pe ya NULL). Iski poori nayi copy (deep copy) banao. Copy ke random pointer copy wale node pe hi hone chahiye, purani list pe nahi.
 
 - **e.g.** `vals=[7,13,11,10,1], random index=[-1,0,4,2,0] -> naye node, wahi structure`
 - **kyun:** copy ke 13 ka random copy wale 7 pe (original 7 pe nahi) · 7 ka random NULL hi
+- **aur e.g.** `[[1,1],[2,1]] -> nayi copy, wahi dhaancha` · `khaali -> khaali`
 
 **SAAR**
 ```
@@ -832,8 +957,12 @@ VISUAL ( [x]=node · -> next · ~> random ):
   => saare copy-random COPY ke andar (original pe nahi) = DEEP
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -897,13 +1026,15 @@ Node *copyRandomList(Node *head) {
 }   // O(1) space alt = interleave A->A'->B->B' clone (optional, code nahi)
 ```
 
+**Milte-julte (mann ho to):** LC-133 Clone Graph (wahi purana -> naya ka map)
 
 
 
 
-████████████████████████████████████████████████
 
-### ▸ REORDER LIST (LC-143)  = STACK (peeche wale node) + JODTE JAO
+████████████████
+
+### ▸ REORDER LIST (LC-143)  = PALINDROME ka bhai
 
 **SAWAAL** List di hai L0 -> L1 -> ... -> Ln. Use L0 -> Ln -> L1 -> Ln-1 -> ... banao (node idhar-udhar karne hain, value nahi). Kuch lautana nahi.
 
@@ -978,8 +1109,16 @@ AAKHIR   (K khatam)
    list:   1 -> 4 -> 2 -> 3 -> NULL   =  answer
 ```
 
-> [!TIP]
+**JOD ↑** upar PALINDROME ka bhai.
+- wahan bhi peeche se padhna tha. Yahan aage se ek, peeche se ek, baari-baari: peeche wale node kaise milenge?
+- kitne node jodne ke baad rukoge? copy pe 1->2->3->4 aur 1->2->3->4->5 dono.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 0. Sabse pehle sawaal ek baar aur padh aur ek line me bol: kya maang raha hai? (koi node lautana? list badal ke naya head? true / false?)
+>
 > pehle copy pe ye bana:
 >
 > ```
@@ -1037,3 +1176,5 @@ void reorderList(Node *head)
     curr->next = NULL;        // ★ ye na ho to list gol ghoomti rehti (dry run me 3 -> 3)
 }
 ```
+
+**Milte-julte (mann ho to):** LC-234 Palindrome Linked List
