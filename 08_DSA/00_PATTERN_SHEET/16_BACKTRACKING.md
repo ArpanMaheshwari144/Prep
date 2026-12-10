@@ -140,7 +140,11 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
     temp.push_back(nums[index]);            // INCLUDE: le liya
     solve(nums, ans, index + 1, temp);      // index+1: agle element pe faisla
     temp.pop_back();  // ★ UN-CHOOSE, exclude se PEHLE: warna exclude me bhi chipka rehta
-                                            //   e.g. [1,2]: pop na ho -> [1,2] [1,2] [1,2,2] [1,2,2] (sahi: [1,2] [1] [2] [])
+                                            //   e.g. [1,2]  (sahi jawab [1,2] [1] [2] []):
+                                            //     solve(0): push 1 -> temp [1] -> solve(1): push 2 -> [1,2] -> record [1,2]
+                                            //     wapas solve(1): pop -> [1] -> exclude -> record [1]
+                                            //     wapas solve(0): pop -> [] -> exclude -> [2] record, pop -> [] record
+                                            //     pop na ho: temp saaf nahi hota -> [1,2] [1,2] [1,2,2] [1,2,2] (GALAT)
     solve(nums, ans, index + 1, temp);      // EXCLUDE: element chhod ke aage
 }
 
@@ -351,7 +355,12 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
     }
     temp.push_back(nums[index]);            // INCLUDE
     solve(nums, ans, index, temp, target - nums[index]);   // ★ index SAME: yahi element dobara le sakte
-                                                           //   e.g. [2,3,6,7] T=7: index same -> [2,2,3], [7] · index+1 likho -> sirf [7] (2 dobara nahi le paaya)
+                                                           //   e.g. [2,3,6,7], target 7  (sahi jawab [2,2,3], [7]):
+                                                           //     solve(index 0, target 7): 2 liya -> solve(index 0, target 5)  (index SAME: 2 phir le sakte)
+                                                           //     solve(index 0, target 5): 2 liya -> solve(index 0, target 3)
+                                                           //     target 3 pe 2 chhoda -> index 1: 3 liya -> target 0 -> [2,2,3] record
+                                                           //     2, 3, 6 sab chhode -> index 3: 7 liya -> target 0 -> [7] record
+                                                           //     index+1 likho: har number ek hi baar -> [2,2,3] kabhi nahi banta -> sirf [7] (GALAT)
     temp.pop_back();                        // exclude se pehle undo: warna exclude path me bhi rehta
     solve(nums, ans, index + 1, temp, target);   // EXCLUDE: is candidate ko ab chhod diya
 }
@@ -465,7 +474,12 @@ void solve(vector<int> &candidates, int target, vector<vector<int>> &ans, int in
     for (int i = index; i < candidates.size(); i++)
     {
         if (i > index && candidates[i] == candidates[i - 1])
-                                                                     //   e.g. [1,1,2] T=3: skip na ho -> [1,2] do baar · 'i > 0' likho -> [1,1,6] T=8 gaayab (doosra 1 chahiye)
+                                                                     //   e.g. [1,1,2], target 3  (sahi jawab [1,2]):
+                                                                     //     solve(index 0): i=0 (pehla 1) liya -> solve(index 1, target 2)
+                                                                     //     solve(index 1): i=1 (doosra 1) -> target 1, aage nahi banta · i=2 (2) -> target 0 -> [1,2] record
+                                                                     //     wapas solve(index 0): i=1 (doosra 1): i > index aur pichhle jaisa -> SKIP
+                                                                     //     skip na ho: i=1 wala 1 + 2 -> [1,2] phir se -> [1,2], [1,2] (GALAT)
+                                                                     //     'i > 0' likho: [1,1,6] target 8 me doosra 1 bhi skip -> [1,1,6] gaayab (GALAT)
             continue;
         temp.push_back(candidates[i]);                               // CHOOSE
         solve(candidates, target - candidates[i], ans, i + 1, temp); // EXPLORE (i + 1 -> ek baar)
@@ -587,8 +601,12 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
     for (int i = index; i < nums.size(); i++)
     {
         if (i != index && nums[i] == nums[i - 1])         // us call ka pehla number kabhi skip nahi
-                                                          //   e.g. [1,2,2]: skip na ho -> [1,2] aur [2] do-do baar · 'i > 0' likho -> [2,2], [1,2,2] gaayab
-                                                          //        (us call ka PEHLA 2 lena hai, sirf usi call ka doosra 2 skip)
+                                                          //   e.g. [1,2,2]  (sahi jawab [] [1] [1,2] [1,2,2] [2] [2,2]):
+                                                          //     solve(index 0): [] record · i=0: 1 liya -> solve(index 1): [1] record
+                                                          //     solve(index 1): i=1 (pehla 2) -> [1,2], [1,2,2] record · i=2 (doosra 2): i != index, same -> SKIP
+                                                          //     wapas solve(index 0): i=1 (pehla 2) -> [2], [2,2] record · i=2: SKIP
+                                                          //     skip na ho: doosra 2 bhi chalta -> [1,2] aur [2] dobara -> 8 subset (GALAT)
+                                                          //     'i > 0' likho: solve(index 2) me i=2 bhi skip -> [1,2,2], [2,2] gaayab (GALAT)
             continue;
         temp.push_back(nums[i]);                          // CHOOSE (i, index nahi)
         solve(nums, ans, i + 1, temp);                    // EXPLORE (for loop me i + 1)
@@ -782,8 +800,12 @@ bool solve(vector<vector<char>> &board, const string &word, int index, int i, in
         return true;
     vis[i][j] = false;                      // ★ BACKTRACK (un-mark): doosre raaste ke liye cell free
     return index == word.size() ? true : false;   // base: aakhri char match tabhi == size
-                                                  //   e.g. board [A B], word "AB": A match, index=1 -> B match, index=2 -> padosi koi '\0' nahi = sab false
-                                                  //        -> un-mark, return 2 == 2 = true. "AC": C pe pehli if hi false
+                                                  //   e.g. board [A B] (ek row), word "AB"  (sahi jawab true):
+                                                  //     solve(index 0, cell A): A == word[0] -> vis, index = 1 -> right wale B pe solve(index 1)
+                                                  //     solve(index 1, cell B): B == word[1] -> vis, index = 2
+                                                  //     B ke padosi: bahar / A visited -> sab false (word[2] = '\0', koi cell match nahi)
+                                                  //     sab false -> un-mark B, return index 2 == word.size() 2 -> true -> A tak true wapas
+                                                  //     yahan 'return false' ho: aakhri B match hoke bhi false -> "AB" nahi mila (GALAT)
 }
 
 bool exist(vector<vector<char>> &board, string word) {
@@ -867,7 +889,10 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
         solve(open + 1, close, path + '(', ans, n);
     if (close < open)                       // ★ ')' : band utne hi jitne khule. ALAG if, else if NAHI:
         solve(open, close + 1, path + ')', ans, n);   //   dono sach ho sakti, tab DONO chalni chahiye
-                                                      //   e.g. n=1: 'close < n' likho -> ")(" bhi banta (galat)
+                                                      //   e.g. n = 1  (sahi jawab "()"):
+                                                      //     solve(open 0, close 0, ""): open 0 < 1 -> '(' · close 0 < open 0? nahi -> ')' nahi
+                                                      //     solve(open 1, close 0, "("): close 0 < open 1 -> ')' -> "()" record
+                                                      //     'close < n' likho: pehle step pe 0 < 1 -> ')' -> phir '(' -> ")(" bhi record (GALAT)
 }  // return solve(..) MAT: '(' ke return se ')' branch kabhi nahi
 // caller: solve(0, 0, "", ans, n). n=3 -> 5, n=4 -> 14 (kam aaye = koi branch kat rahi)
 ```

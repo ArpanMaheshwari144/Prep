@@ -212,7 +212,12 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
         }
         l = r + 1;                          // agli range purani ke theek baad se
         r = farthest;                       //   aur farthest tak
-                                            //   e.g. [2,3,1,1,4]: [0,0] -> far 2 -> [1,2] jump 1 · [1,2] -> far max(1+3, 2+1) = 4 -> [3,4] jump 2 · r=4 last -> 2
+                                            //   e.g. [2,3,1,1,4]  (sahi jawab 2):
+                                            //     shuru: l 0, r 0, jumps 0
+                                            //     range [0,0]: farthest = 0+2 = 2 -> l 1, r 2, jumps 1
+                                            //     range [1,2]: farthest = max(1+3, 2+1) = 4 -> l 3, r 4, jumps 2
+                                            //     r 4 = last index -> loop band -> jawab 2
+                                            //     sirf r se koodo (r = r + nums[r]): 0 -> 2 -> 3 -> 4 = 3 jumps (GALAT)
         jumps++;                            // ek range = ek chhalaang
     }
     return jumps;                           // [2,3,1,4,1,1,1,2] -> 3. O(n): har index ek hi range me
