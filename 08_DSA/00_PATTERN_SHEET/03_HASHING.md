@@ -497,9 +497,8 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 >
 > **2. Sum jodte chalenge (shuru se yahan tak ka jod), aur map me peeche ke sum rakhenge: kaunsa sum kitni baar aaya.** Ab loop chala, array pe aage badh. Har i pe:
 > - sum me nums[i] jodo
-> - jo tukda yahan khatam ho aur jod k ho, wo peeche ke kis sum ke baad shuru hua? wo sum nikaal
-> - wo sum map me jitni baar, utne tukde count me jodo
-> - aaj ka sum map me daal
+> - map me `sum - k` dhoondh: jitni baar mila, utne tukde count me jodo (peeche wahan tak ka sum, aage ka jod k)
+> - aaj ka sum map me daal (uski ginti +1)
 >
 > Har i ki ek line bhar:
 >
@@ -512,7 +511,7 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 >
 > **3.** i = 1 wali line pe ruk: sum 2, aur tukda [1, 1] (shuru se) ka jod 2. Ye tukda ginne ke liye peeche ka kaunsa sum map me hona chahiye? Shuru me map khaali rakha to wo kahan se aayega? Map shuru me khaali rakhna kaafi hai, ya kuch pehle se daalna padega?
 >
-> **4.** i = 2 pe: `sum - k` aur `k - sum` dono nikaal. Kaunsa map me milta? Tukda [1, 1] (khaane 1-2) kis se gina jaata?
+> **4.** Two sum jaisa ulta `k - sum` dhoondhta to i = 2 pe kya milta? Tukda [1, 1] (khaane 1-2) gina jaata?
 >
 > **5.** count likh. Ab neeche code se mila.
 >

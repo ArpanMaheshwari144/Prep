@@ -735,7 +735,7 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 > **MATHS (pattern nahi, pehle se pata):** ek dher ke ghante = kele / speed, UPAR ki taraf round.
 > 7 kele, speed 3 -> 3 ghante (`7 / 3` int me 2 deta, par aakhri 1 kele ka bhi ek ghanta lagta).
 >
-> **2. BS on answer: array pe nahi, SPEED ki line pe BS. low = sabse dheemi speed jo ho sakti, high = sabse tez jiski kabhi zaroorat pade (dono khud nikaal).** Ab loop chala. Har round pe:
+> **2. BS on answer: array pe nahi, SPEED ki line pe BS. low aur high tu khud nikaal: speed kitni se kitni tak ho sakti?** Ab loop chala. Har round pe:
 > - mid = ek speed, ise try kar
 > - har dher ke ghante nikaal (upar MATHS), sab jod
 > - kul <= 8? -> chal gaya, ans = mid, ab aur dheemi try kar (high ko mid ke peeche)
@@ -820,7 +820,7 @@ upar KOKO ka bhai.
 > **1. Pehle sawaal dekh, kya maang raha hai:** roz ek jahaaz jaata, ek din ka kul wazan uski capacity se zyada nahi. Packet kram se hi chadhenge. Sabse KAM capacity kitni ki 3 din me saare chale jaayein?
 > e.g. capacity 6: [3, 2] [2, 4] [1, 4] -> 3 din -> chal gaya.
 >
-> **2. Upar KOKO wala BS on answer: CAPACITY ki line pe BS. low = sabse chhoti capacity jo ho sakti, high = sabse badi jiski kabhi zaroorat pade (dono khud nikaal).** Ab loop chala. Har round pe:
+> **2. Upar KOKO wala BS on answer: CAPACITY ki line pe BS. low aur high tu khud nikaal: capacity kitni se kitni tak ho sakti?** Ab loop chala. Har round pe:
 > - mid = ek capacity, try kar
 > - packet kram se chadha; agla packet daalne se capacity tootti -> naya din, wo packet naye din me
 > - din gin: <= 3? -> chal gaya, ans = mid, aur chhoti try kar (high ko mid ke peeche)
@@ -916,7 +916,7 @@ upar SHIP ka bhai.
 > **1. Pehle sawaal dekh, kya maang raha hai:** array ko 2 lagaatar tukdon me todo. Har todne ke tareeke me sabse BHAARI tukde ka jod dekho. Aisa todo ki ye bhaari jod jitna ho sake chhota ho, wahi jod lautao.
 > e.g. [7, 2, 5] | [10, 8] -> 14 aur 18, bhaari 18. [7, 2] | [5, 10, 8] -> bhaari 23. Sabse achha 18.
 >
-> **2. Upar SHIP wala BS on answer: din = tukde, capacity = ek tukde ki had (limit). low = sabse chhoti had jo ho sakti, high = sabse badi (dono khud nikaal).** Ab loop chala. Har round pe:
+> **2. Upar SHIP wala BS on answer: din = tukde, capacity = ek tukde ki had (limit). low aur high tu khud nikaal: had kitni se kitni tak ho sakti?** Ab loop chala. Har round pe:
 > - mid = ek had, try kar
 > - number kram se jodta ja; jod had se upar gaya -> naya tukda, wo number naye tukde me
 > - tukde gin: <= 2? -> chal gaya, ans = mid, aur chhoti had try kar (high ko mid ke peeche)
