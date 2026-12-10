@@ -503,6 +503,16 @@ int leastInterval(vector<char> &tasks, int n) {
 - **e.g.** `"ababcbacadefegdehijhklij" -> [9,7,8] · "eccbbbbdec" -> [10] · "abac" -> [3,1]`
 - **kyun:** "ababcbaca" | "defegde" | "hijhklij" (a, b, c sirf pehle me) · e shuru me bhi aakhir me bhi -> poori ek
 
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door ja sakte, wahi chaal").
+- Jump Game II me ek pahunch (end) rakhi aur chalte-chalte use aage khincha. Yahan end kis cheez se khinchega?
+- wahan end pe pahunche to ek chhalaang gini. Yahan end pe pahunche to kya gina / kaata? copy pe "ababcc" chala.
+
+</details>
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
