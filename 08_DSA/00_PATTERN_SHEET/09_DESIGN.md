@@ -95,6 +95,7 @@ public:
 
     void put(string key, int val) {
         int index = hash<string>{}(key) % cap;   // ★ % cap: hash bada number, slot 0..cap-1 me laana
+                                                 //   e.g. hash 1234567 % 16 = 7 -> slot 7
         Entry *node = new Entry(key, val);
         if (buckets[index] == nullptr) {    // khaali slot: naya node hi chain ka head
             buckets[index] = node;
@@ -372,6 +373,7 @@ public:
 
     void addFront(Node *node) {
         Node *nxt = head->next;             // ★ nxt PEHLE pakdo: head->next overwrite se pehle (TRAP)
+                                            //   e.g. [H]<->A<->[T], addFront(B) nxt bina: head->next=B, phir B->next = head->next = B khud -> B->B gol
         head->next = node;
         node->prev = head;
 
@@ -399,6 +401,7 @@ public:
         else {
             if (mp.size() == cap) {         // ★ FULL: pehle evict, phir naya (check add se PEHLE)
                 Node *toBeRemoved = tail->prev;     // tail->prev = sabse purana (tail khud dummy)
+                                                    //   e.g. cap 2: put1 put2 get1 -> [H] 1 2 [T] -> put3: tail->prev = 2 nikla -> get(2) = -1
                 removeNode(toBeRemoved);
                 mp.erase(toBeRemoved->key); // ★ KEY se (->val NAHI: wo key hi nahi,
             }                               //   kuch nahi hatta; test me key != val, 1,100)

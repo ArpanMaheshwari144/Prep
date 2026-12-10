@@ -193,6 +193,8 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
         int temp = max({nums[i], mini * nums[i], maxi * nums[i]});   // ★ 3 candidate, temp me:
         mini = min({nums[i], mini * nums[i], maxi * nums[i]});       // FREEZE: min purane max se
         maxi = temp;                        // ★ max min ke BAAD
+                                            //   e.g. [-3,-3,-3]: temp bina 2nd -3 pe maxi=9 pehle badla -> mini = 9*-3 = -27 (jhootha)
+                                            //   -> 3rd pe maxi = 81 (sahi 9)
         ans = max(ans, maxi);
     }
     return ans;
@@ -341,6 +343,7 @@ int maxKadaneK(vector<int> &nums) {
     int maxSum = nums[0];
     for (int i = 1; i < nums.size(); i++) {
         sum = max(sum + nums[i], nums[i]);
+                                            //   e.g. [-3,4,-1,2]: sum -3 -> max(1,4)=4 naya shuru -> 3 -> 5 = jawab
         maxSum = max(maxSum, sum);
     }
     return maxSum;
@@ -366,6 +369,7 @@ int maxSubarraySumCircular(vector<int> &nums) {
     if (maxSum > 0)
         return max(circularSum, maxSum);    // normal: dono me bada. [5,-3,5]: 7, 7-(-3)=10 -> 10
     return maxSum;                          // ★ sab non-positive: total-min = 0 = EMPTY, galat
+                                            //   e.g. [-3,-2,-3]: total -8, min -8 -> circular 0 (empty) -> sahi maxSum = -2
 }
 // house robber II jaisa "circular twist", par mechanism alag (HR-II = pehla / aakhri chhodo)
 ```

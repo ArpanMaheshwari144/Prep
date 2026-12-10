@@ -50,6 +50,7 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
     int XORR = nums[0];                     // nums[0] se shuru, isliye loop 1 se
     for (int i = 1; i < nums.size(); i++)
         XORR ^= nums[i];                    // ★ a^a = 0 pair kat jaata, a^0 = a
+                                            //   e.g. [4,1,2,1,2]: 4 -> ^1=5 -> ^2=7 -> ^1=6 -> ^2=4 (1,1 aur 2,2 kat gaye) -> 4
     return XORR;                            // O(n), O(1), koi map nahi
 }
 ```

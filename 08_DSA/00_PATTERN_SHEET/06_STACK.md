@@ -257,6 +257,7 @@ vector<int> dailyTemperatures(vector<int> &temps) {
             int tp = st.top();
             st.pop();
             ans[tp] = i - tp;               // ★ VALUE nahi, DISTANCE (kitne din baad)
+                                            //   e.g. [73,74,75,71,69,72,76]: 75 (i=2) ko 76 (i=6) mila -> 6-2 = 4 din (temps[i] likha to 76)
         }
         st.push(i);
     }
@@ -891,6 +892,7 @@ vector<int> nextSmaller(vector<int> &heights) {
     vector<int> ans(n, n);                  // ★ default n (-1 NAHI): right ki bahar deewar
     for (int i = 0; i < n; i++) {
         while (!st.empty() && heights[st.top()] > heights[i]) {   // ★ > strict: [3,3,3,3] >= -> 3, > -> 12
+                                                                  //   (3 tabhi jab NS aur PS DONO me >= ho; sirf ek me >= ho to bhi 12)
             int tp = st.top();
             st.pop();
             ans[tp] = i;                    // INDEX store, value nahi: width index se banti
@@ -922,6 +924,7 @@ int largestRectangleArea(vector<int> &heights) {
     int ans = INT_MIN;                      // INT_MIN: pehla area bhi max me aaye (0 bhi chalega)
     for (int i = 0; i < n; i++) {           // har bar pe khade ho: wahi is rectangle ki height
         int width = ns[i] - ps[i] - 1;      // ★ bars ps+1 .. ns-1; stopper khud andar nahi
+                                            //   e.g. [2,1,5,6,2,3], bar 5 (i=2): ps=1, ns=4 -> width 4-1-1 = 2 (bar 5,6) -> 5*2 = 10
         ans = max(ans, heights[i] * width); // heights[i] : range me ye bar sabse chhota
     }
     return ans;
@@ -1030,6 +1033,7 @@ int maximalRectangle(vector<vector<int>> &matrix) {
                 heights[j] += 1;            // upar wale 1s ke saath build-up
             else
                 heights[j] = 0;             // ★ column toot gaya -> RESET
+                                            //   e.g. [[1],[0],[1]]: reset bina teesri row pe height 2 -> area 2 (sahi 1)
         }
         maxi = max(maxi, largestRectangleArea(heights));   // ★ call j-loop ke BAHAR, har row ke baad
     }
@@ -1134,6 +1138,7 @@ public:
     int next(int price) {
         int span = 1;                       // 1 se: aaj ka din khud bhi span me
         while (!st.empty() && st.top().first <= price) {   // ★ <= : barabar price wala din bhi span me
+                                                           //   e.g. [100,80,80]: teesra 80 pe < likha to span 1, <= se 2 (pichhla 80 bhi gina)
             span += st.top().second;        // ★ pop wale ka span JODO: wo apne peeche ke din nigal chuka
             st.pop();
         }
@@ -1299,6 +1304,7 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
                 close_needed--;             // pending open se MATCH = 0 insertion ("(())" -> 0)
             else
                 open_needed++;              // ★ koi open nahi -> ye ')' extra
+                                            //   e.g. "())(": ')' extra -> open 1, aakhri '(' akela -> close 1 -> 1+1 = 2
         }
     }
     return open_needed + close_needed;      // ★ dono bache = utne insert
@@ -1465,6 +1471,7 @@ public:
 
     int peek() {
         if (output.empty()) {               // TRAP: output me kuch bacha ho tab palta -> kram toot jaata
+                                            //   e.g. push1 push2 pop(=1, output=[2]) push3 peek: har baar palto to 3 upar -> peek 3 (sahi 2)
             while (!input.empty()) {
                 output.push(input.top());
                 input.pop();
@@ -1646,12 +1653,15 @@ int carFleet(int target, vector<int> &position, vector<int> &speed) {
         cars.push_back({position[i], speed[i]});
     sort(begin(cars), end(cars), greater<pair<int, int>>());   // manzil ke paas wali pehle
     stack<double> st;                                           // ★ double, int nahi
+                                                                //   e.g. target 10, (7,2)=1.5, (5,3)=1.67: int me dono 1 -> 1 fleet (sahi 2, peeche wali dheemi)
     for (auto &it : cars) {
         int pos = it.first;
         int speed = it.second;
         double timeTaken = (double)(target - pos) / speed;
         if (st.empty() || timeTaken > st.top())   // aage wale se zyada waqt = pakad nahi paayi = naya fleet
             st.push(timeTaken);                   // kam ya barabar = aage wale me mil gayi, push nahi
+                                                  //   e.g. target 12, pos [10,8,0,5,3], speed [2,4,1,1,3]: time 1,1,7,3,12 -> push 1,7,12 = 3
+                                                  //   >= likha to 10 aur 8 (dono 1 pe) alag gine -> 4 (sahi 3)
     }
     return st.size();
 }

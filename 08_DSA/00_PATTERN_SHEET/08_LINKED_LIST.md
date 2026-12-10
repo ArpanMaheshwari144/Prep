@@ -250,6 +250,7 @@ ListNode *detectCycle(ListNode *head) {
         return NULL;                        //   1 node pe loop chalta hi nahi, dono head pe = galat head
     slow = head;                            // sirf slow head pe, fast meet point pe
     while (slow != fast) {                  // PHASE-2: dono 1-1 kadam (meet aur head se entry barabar)
+                                            //   e.g. 3->2->0->-4->(wapas 2): mile -4 pe; slow=head(3), fast=-4 -> ek kadam -> dono 2 = entry
         slow = slow->next;
         fast = fast->next;
     }
@@ -326,6 +327,7 @@ upar CYCLE II ka bhai, bas list nahi array.
 int findDuplicate(vector<int> &nums) {
     int slow = 0, fast = 0;                 // 0 se: value 1..n, koi 0 pe point nahi -> 0 cycle ke bahar
     slow = nums[slow], fast = nums[nums[fast]];   // ★ PEHLE ek kadam: 0 pe hi rahe to loop chalega nahi
+                                                  //   e.g. [1,3,4,2,2]: slow=nums[0]=1, fast=nums[nums[0]]=3 -> mile 4 pe -> slow 0 se: 1,3,2 / fast 2,4,2 -> 2
     while (slow != fast) {                  // PHASE-1: cycle me tez-dheema milne tak
         slow = nums[slow];
         fast = nums[nums[fast]];
@@ -477,7 +479,10 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
         fast = fast->next;                  // fast n kadam aage -> dono me n ka gap
     if (fast == NULL)
         return head->next;                  // ★ fast list se bahar = head hi hatana hai
+                                            //   e.g. [1,2], n=2: fast 2 kadam = NULL -> head (1) hi hatana -> [2]
     while (fast->next != NULL) {            // ★ fast AAKHRI node pe ruke -> slow hatane wale ke PEHLE
+                                            //   e.g. [1,2,3,4,5], n=2: fast 3 pe; fast->next tak -> slow 3 pe -> 4 hata = [1,2,3,5]
+                                            //   fast != NULL likha to slow 4 pe ruka -> 5 hata (galat)
         slow = slow->next;                  // dono saath, gap wahi
         fast = fast->next;
     }
@@ -812,6 +817,8 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
         prev->next = second;                // prev -> 2 (= is jodi ka naya head)
         prev = first;                       // ★ ADVANCE: prev = purana first
         first = temp;                       //   first = agli jodi ka pehla
+                                            //   e.g. dummy->1->2->3->4: temp=3, 2->1, 1->3, dummy->2 => 2,1,3,4 · prev=1, first=3
+                                            //   agla round: 4->3, 3->NULL, 1->4 => 2,1,4,3
     }                                       // har iteration SIRF ek jodi; rewire ORDER + temp = crux
     return dummy->next;                     // naya head = pehli jodi ka second
 }
@@ -978,6 +985,7 @@ Node *reverseKGroup(Node *head, int k) {
     }
     if (nextt != NULL)                      // (3) head ab is group ka TAIL -> baaki pe RECURSE + stitch
         head->next = reverseKGroup(nextt, k);   // ★ nextt = agle group ka head
+                                                //   e.g. [1,2,3,4,5], k=2: [2,1] bana, head (1) ab tail -> 1->next = recurse(3) -> 2,1,4,3,5
     return prev;                            // prev = is group ka naya head
 }
 ```
@@ -1228,6 +1236,7 @@ void reorderList(Node *head)
 
     // 1->2->3->4 stack mei daalo and copy per likho apne aap pata chal jayega kya karna hai
     int K = size / 2;
+    //   e.g. 1->2->3->4: K=2 -> 1,4,2,3 · 1..5: K=2 -> 1,5,2,4,3 (beech wala 3 akela end pe)
     curr = head;
     while (K--)
     {

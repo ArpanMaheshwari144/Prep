@@ -170,6 +170,7 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
             high = mid - 1;
     }
     return low;                             // ★ na mila: low = pehla nums >= target = insert jagah
+                                            //   e.g. [1,3,5,6], 2: mid=1 (3>2) high=0 · mid=0 (1<2) low=1 -> loop khatam, low=1 = jagah
 }
 ```
 
@@ -594,6 +595,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
         else
             high = mid;                     // ★ high=MID (mid-1 NAHI): mid khud min ho sakta
     }                                       //   ([3,1,2] pe mid-1 se galat 3 aata)
+                                            //   e.g. [3,1,2]: <= likha to low=high=1, mid=1, 1>1 nahi -> high=1 -> wahi atka (infinite)
     return nums[low];
 }
 ```
@@ -799,6 +801,7 @@ upar KOKO ka bhai.
 ```cpp
 bool solve(vector<int> &weights, int D, int mid) {
     int days = 1;                           // ★ day=1: aakhri din ka load bhi gino
+                                            //   e.g. [3,2,2,4,1,4], mid=6: [3,2] [2,4] [1,4] = 3 din. days=0 se 2 gine (aakhri din chhoota)
     int sum = 0;
     for (auto &w : weights) {
         if (sum + w > mid) {                // aaj w chadhaya to capacity tooti -> agla din
@@ -812,6 +815,7 @@ bool solve(vector<int> &weights, int D, int mid) {
 
 int shipWithinDays(vector<int> &weights, int days) {
     int low = *max_element(begin(weights), end(weights));   // ★ low=max: sabse bhaari packet akela chadhe
+                                                            //   e.g. [1,10], D=2: low=1 se mid=1 bhi "feasible" (10 akela din 2 pe) -> jawab 1 (sahi 10)
     int high = accumulate(begin(weights), end(weights), 0); // high=sum: ek din me sab
     int ans = -1;
     while (low <= high) {                   // SHELL wahi
@@ -910,6 +914,8 @@ bool solve(vector<int> &nums, int k, int mid) {
         if (sum > mid) {
             count++;
             sum = nums[i];                  // ★ sum = x (0 nahi): limit todne wala x naye tukde ka pehla
+                                            //   e.g. [7,2,5,10,8], mid=15: 7+2+5+10=24 tooti -> sum=10 -> +8=18 tooti -> count 3
+                                            //   sum=0 likha to 10 gayab, count 2 -> 15 "feasible" -> jawab 14 (sahi 18)
         }
     }
     return count <= k;
@@ -1004,6 +1010,7 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
             low = mid + 1;                  // CHADHAAI -> peak RIGHT me (mid peak nahi, right bada)
         else if (nums[mid] > nums[mid + 1])
             high = mid;                     // ★ DHALAAN -> mid KHUD ya left: high = mid (mid-1 NAHI)
+                                            //   e.g. [1,3,2,1]: mid=1 dhalaan -> mid-1 likha to high=0 -> jawab 0 (1 peak nahi), high=mid se 1
     }
     return low;                             // low==high pe converge = peak, edges apne aap
 }
@@ -1296,6 +1303,7 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
     while (low <= high) {                   // <= : Px=low==high wala cut bhi try
         int Px = low + (high - low) / 2;    // Px = A-left count (BS isi pe)
         int Py = ((m + n + 1) / 2) - Px;    // ★ +1: odd total pe left me ek zyada
+                                            //   e.g. [1,3] + [2], total 3: (3+1)/2 = 2 left me [1,2] -> max 2. +1 bina left 1 -> jawab 1 (sahi 2)
         int x1 = (Px == 0) ? INT_MIN : A[Px - 1];   // left khaali -> -INF (A[-1] bahar)
         int x2 = (Py == 0) ? INT_MIN : B[Py - 1];
         int x3 = (Px == m) ? INT_MAX : A[Px];       // right khaali -> +INF (A[m] bahar)

@@ -69,6 +69,7 @@ void setZeroes(vector<vector<int>> &matrix) {   // in-place, 2 marker array, O(m
     for (int i = 0; i < row; i++)           // ★ pass-1: sirf MARK karo
         for (int j = 0; j < col; j++)
             if (matrix[i][j] == 0) {        // 2 pass: ek hi pass me 0 kiya to naye 0 bhi mark ho jaate
+                                            //   e.g. [[0,1,1],[1,1,1]]: ek pass me turant 0 -> naye 0 phaile, sab 0 (sahi [[0,0,0],[0,1,1]])
                 zeroRow[i] = 0;
                 zeroCol[j] = 0;
             }
@@ -173,6 +174,7 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
         for (int j = 0; j < n; j++)
             if (grid[i][j] == 1 && (rowCount[i] > 1 || colCount[j] > 1))   // ★ >1 : khud ke alawa koi aur
                 count++;                    // || : row ya col koi ek kaafi
+                                            //   e.g. [[1,0],[0,1]]: dono akele (count 1) -> 0. >=1 likha to 2 aata (khud ko gin liya)
     return count;                           // O(m*n)
 }
 ```
@@ -270,10 +272,12 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
             ans.push_back(matrix[i][right]);   // right col T->B : [i][right]
         right--;                            // turant: bottom row wala loop ye corner dobara na le
         if (top <= bottom)                  // ★ GUARD: bottom row bachi? (ek hi row -> ulti dobara)
+                                            //   e.g. [[1,2,3]] (ek row): guard bina bottom row ulti dobara -> [1,2,3,2,1] (sahi [1,2,3])
             for (int i = right; i >= left; i--)
                 ans.push_back(matrix[bottom][i]);   // bottom row R->L : [bottom][i]
         bottom--;
         if (left <= right)                  // ★ GUARD: left col bachi? (ek hi col -> dobara)
+                                            //   e.g. [[1],[2],[3]] (ek col): guard bina left col dobara -> [1,2,3,2] (sahi [1,2,3])
             for (int i = bottom; i >= top; i--)
                 ans.push_back(matrix[i][left]);     // left col B->T : [i][left]
         left++;
