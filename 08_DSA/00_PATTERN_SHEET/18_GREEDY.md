@@ -478,9 +478,12 @@ int leastInterval(vector<char> &tasks, int n) {
                                             // koi agla A nahi -> cooldown kisi ko nahi rokta (maxFreq
                                             //   NAHI)
     int idleSlotes = n * gadde;             // har gadde me n slot. gadda (gap) alag, slot (1 unit) alag
+                                            //   e.g. [A,A,A,B,B,B] n=2:  A [_ _] A [_ _] A   -> gadde = 2, idle = 2 * 2 = 4
     for (int i = 24; i >= 0; i--)           // 24 se: 25 = maxFreq khud, use chhodo
         idleSlotes -= min(mp[i], gadde);  // ★ ek task har gadde me SIRF EK copy (2 = apna cooldown toota)
                                             //   -> max gadde slots bhar sakta; kam copies -> utne hi
+                                            //   e.g. B (3 copy) aaya:  A [B _] A [B _] A   -> gadde sirf 2, B bhare min(3,2) = 2, idle 4 - 2 = 2
+                                            //        teesra B gadde me nahi ghusa, aakhri A ke baad:  A B _ A B _ A B  = 6 + 2 = 8
     if (idleSlotes > 0)
         return tasks.size() + idleSlotes;   // kuch gap sach me KHAALI -> length + idle
     return tasks.size();                    // ★ <= 0: saare gap bhar gaye -> LENGTH wins
