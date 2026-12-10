@@ -147,6 +147,7 @@ int lengthOfLongestSubstring(string s) {
             i++;
         }
         ans = max(ans, j - i + 1);          // valid window length (shrink ke BAAD record)
+                                            //   e.g. i=1, j=3 -> dabbe 1,2,3 = 3 (j-i = 2 ek kam)
         j++;
     }
     return ans == INT_MIN ? 0 : ans;        // khaali string -> INT_MIN reh jaata -> 0
@@ -223,6 +224,7 @@ int characterReplacement(string s, int k) {
         maxFreq = max(maxFreq, mp[s[j]]);   // maxFreq update PEHLE, phir windowLen - maxFreq check
         // ★ length - sabse zyada wala = kitne badalne padenge
         while (j - i + 1 - maxFreq > k) {   // INVALID: k se zyada badalne padenge -> left shrink
+                                            //   e.g. "AABABBA", k=1: "AABA" 4-3 = 1 badlo, theek. "AABAB" 5-3 = 2 > 1 -> i aage -> "ABAB"
             mp[s[i]]--;
             if (mp[s[i]] == 0)
                 mp.erase(s[i]);             // 0 hua to key hatao (DISTINCT gino to zaroori)
@@ -563,6 +565,7 @@ int atMostK(vector<int> &fruits, int k) {
             i++;
         }
         count += j - i + 1;                 // is j pe khatam hone wale valid subarray
+                                            //   e.g. [1,2,1], k=2: j=2, i=0 -> [1], [2,1], [1,2,1] = 3 naye (poora 1+2+3 = 6)
         j++;                                // count jodne ke BAAD aage badho
     }
     return count;
@@ -706,6 +709,7 @@ int minSubArrayLen(int target, vector<int> &nums) {
         sum += nums[j];                     // window add (expand)
         // ★ ULTA: theek hai tab tak chhota karo, ans ANDAR nikaalne se pehle
         while (sum >= target) {             // VALID hote hi -> record + SHRINK (aur chhota dhoondo)
+                                            //   e.g. target=4, [1,1,1,4]: j=3 pe sum 7. while -> 1,1,1 teeno nikle, [4] = 1. if hota to ek hi nikalta, jawab 4
             size = min(size, j - i + 1);    //   record ANDAR (shrink loop ke andar)
             sum -= nums[i];                 //   left shrink
             i++;
@@ -913,6 +917,7 @@ int maxScore(vector<int> &nums, int k) {
         return Total;                       // saare card liye
     // ★ jo NAHI liye wo beech ki lagaatar window (size n-k)
     int minSum = minSumK(nums, nums.size() - k);
+                                            //   e.g. [1,2,3,4,5,6,1], k=3: total 22, beech ki 4-size sabse chhoti 1+2+3+4 = 10 -> 22-10 = 12
     return Total - minSum;
 }
 ```
@@ -987,6 +992,7 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
         if (st.count(nums[j]) > 0)
             return true;                    // check PEHLE
         if (j - i + 1 > k) {
+                                            //   e.g. [1,2,1], k=2: j=2 pe set {1,2} me 1 mila -> true. >= likha to j=1 pe hi 1 nikal jaata -> false
             st.erase(nums[i]);
             i++;
         }
@@ -1156,6 +1162,7 @@ string minWindow(string s, string t) {
             count--;                        // t-char mila -> ek zaroorat puri
         // ★ IF ke BAHAR: t me na hone wale char bhi minus me, warna shrink pe count++ galat
         mp[s[j]]--;                         //   (andar rakha to D-ASYMMETRY BUG)
+                                            //   e.g. s="xa", t="a": andar rakha to x ka mp 0 hi raha; shrink pe ++ -> 1 > 0 -> count++ galat -> "xa" (sahi "a")
         while (count == 0) {                // INNER: VALID -> shrink + SAVE (chhota wala: theek hai tab tak)
             int len = j - i + 1;
             if (len < minLen) {             // record PEHLE: abhi [i..j] valid, i++ ke baad shayad nahi
@@ -1262,6 +1269,7 @@ int minWindow(string s, string t) {
         }
         // ★ j-i+1 NAHI. while ke baad start 0..i-1 sab theek the -> i
         ans += i;                           // outer ke ANDAR, inner-while ke BAAD -> har j pe
+                                            //   e.g. "abcabc", j=3 ("abca"): shrink ke baad i=2 -> start 0,1 = "abca","bca" = 2. Poora = 0+0+1+2+3+4 = 10
         j++;
     }
     return ans;
@@ -1360,6 +1368,7 @@ vector<int> findAnagrams(string s, string p) {
                 ans.push_back(i);
             mp2[s[i] - 'a']--;              // ★ i gaya -> -1
             if (mp2[s[i] - 'a'] == 0)       // ★ 0 hua to ERASE, warna 0 wali key padi rehti aur mp1 == mp2 kabhi nahi
+                                            //   e.g. s="xab", p="ab": x gaya to {x:0} pada raha; "ab" pe {x:0,a:1,b:1} != {a:1,b:1} -> [] (sahi [1])
                 mp2.erase(s[i] - 'a');
             i++;
         }
@@ -1552,6 +1561,7 @@ vector<int> maxSlidingWindow(vector<int> &nums, int k) {
             dq.pop_back();                  // <= : barabar wala purana bhi bekaar, naya zyada der tikega
         dq.push_back(i);
         if (i >= k - 1)                     // 3) record. kram 1 -> 2 -> 3 hi (k-1 = pehle poore window ka aakhri index)
+                                            //   e.g. k=3: i=2 pe pehli poori window [0..2] -> record shuru; i=3 pe index 0 (= 3-3) bahar
             ans.push_back(nums[dq.front()]);
     }
     return ans;

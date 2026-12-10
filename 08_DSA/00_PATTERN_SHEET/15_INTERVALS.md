@@ -100,6 +100,8 @@ ans = [1,3]
 ```cpp
 vector<vector<int>> merge(vector<vector<int>> &intervals) {
     sort(begin(intervals), end(intervals)); // ★ default FIRST element (start) se. HAMESHA pehla step
+                                            //   e.g. [[8,10],[1,3],[2,6]] sort bina: baseline [8,10], 10 >= 1 -> [1,3] usme "merge"
+                                            //        -> [[8,10]] GALAT. sort se [[1,6],[8,10]]
     vector<vector<int>> ans;
     ans.push_back(intervals[0]);            // pehla baseline
     for (int i = 1; i < intervals.size(); i++) {   // 1 se: [0] pehle hi ans me
@@ -390,6 +392,8 @@ int minMeetingRooms(vector<int> &start, vector<int> &end) {
     for (int i = 0; i < n; i++) {
         mp[start[i]]++;                     // shuru = +1 (room bhara)
         mp[end[i]]--;                       // ★ khatam = -1. same time pe +1 -1 kat -> room REUSE
+                                            //   e.g. [1,5],[5,10]: map {1:+1, 5:+1-1=0, 10:-1} -> peak 1 room (sahi).
+                                            //        alag event, start pehle -> 5 pe 2 ho jaata (GALAT)
     }
     int overlap = 0, maxOverlap = 0;        // 0 se: shuru me koi meeting nahi
     for (auto &it : mp) {                   // keys sorted -> time ke order me

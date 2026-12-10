@@ -204,6 +204,8 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
         for (auto &it : adj[node]) {
             if (!vis[it]) {
                 vis[it] = true;             // ★ push ke saath hi mark: warna ek node queue me do baar
+                                            //   e.g. square 0-1, 0-2, 1-3, 2-3: pop pe mark kiya to 3 ko 1 bhi push kare,
+                                            //        2 bhi -> 3 queue me DO baar. Push pe mark -> ek baar
                 q.push(it);
             }
         }
@@ -574,6 +576,8 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
     }
     return mins == 0 ? mins : mins - 1;     // ★ last level extra -> -1. EDGE: koi santra hi nahi ->
 }                                           //   mins = 0 -> mins-1 = -1 galat, sahi 0
+                                            //   e.g. [[2,1,1]]: level {2} -> {1} -> {1} -> khaali = mins 3, par
+                                            //        aakhri santra sadne ke baad wala loop kuch nahi sadata -> 3 - 1 = 2
 ```
 
 **Milte-julte (mann ho to):** LC-542 01 Matrix · LC-1162 As Far from Land as Possible
@@ -1066,6 +1070,8 @@ bool BFS(vector<vector<int>> &graph, vector<int> &color, int node) {
             }
             else {
                 if (color[it] == color[node])   // (b) pehle se rang + SAME = conflict
+                                                //   e.g. triangle 0-1-2: 0 = rang 0 -> 1, 2 = rang 1. Phir 1 pop: padosi 2 bhi
+                                                //        rang 1 = SAME -> false (triangle = odd cycle, 2 rang me nahi bantta)
                     return false;
             }
         }
@@ -1348,6 +1354,8 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
         q.pop();
 
         if (stops > k)                     // ★ k se zyada stop -> aage nahi
+                                           //   e.g. 0->1 (1), 0->2 (5), 1->2 (1), 2->3 (1), src 0 dst 3, k=1:
+                                           //        check bina 0-1-2-3 = 3 (2 stop, GALAT). check se 0-2-3 = 6 (sahi)
         {
             continue;
         }
@@ -1444,9 +1452,13 @@ public:
         if (x == parent[x])
             return x;                       // khud ka parent = ROOT, yahin ruko
         return parent[x] = find(parent[x]); // ★ PATH COMPRESSION: agli baar seedha root
+                                            //   e.g. chain 3->2->1->0 (parent = 0 0 1 2): find(3) ke baad parent = 0 0 0 0
+                                            //        -> agli baar 3 seedha 0 pe, 3 chhalaang nahi
     }
     void unite(int x, int y) {
         int u_x = find(x);                  // ★ ROOT jodo, x-y khud nahi: warna group toot jaata
+                                            //   e.g. {0,1} (parent[1]=0), unite(1,2) seedha parent[1]=2 -> 1 ka 0 se rishta
+                                            //        TOOTA: find(0)=0, find(1)=2. Root jodo -> teeno find = 0
         int u_y = find(y);
         if (u_x == u_y)
             return;                         // already same set

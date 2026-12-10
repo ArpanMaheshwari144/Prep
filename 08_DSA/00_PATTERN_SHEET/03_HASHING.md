@@ -210,6 +210,7 @@ vector<int> twoSum(vector<int> &nums, int target) {
         if (mp.find(target - nums[i]) != mp.end())   // ★ CHECK pehle: (target - num) pehle dekha?
             return {mp[target - nums[i]], i};        // mila -> dono index
         mp[nums[i]] = i;                    // ★ daalo BAAD: taaki num khud se match na kare
+                                            //   e.g. [3,2,4], t=6: pehle daala to i=0 pe 6-3 = 3 khud mil gaya -> [0,0] (sahi [1,2])
     }
     return {-1, -1};
 }
@@ -306,6 +307,7 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
     long long count = 0;
     for (auto &it : nums) {
         int rem = (((it % k) + k) % k);     // ★ +k phir %k: C++ me negative ka % negative aata, key galat
+                                            //   e.g. it=-1, k=3: C++ me -1 % 3 = -1 (key -1 galat); (-1+3) % 3 = 2 sahi
         count += mp[(k - rem) % k];         // ★ partner rem: it=1,k=3 -> 1+? = 3 -> 2. rem=0 -> 3%3 = 0
                                             //   isliye (k-rem)%k. mp[2] jitne = utne pair
         mp[rem]++;                          // lookup PEHLE, insert BAAD: khud-se-pair na gine
@@ -360,6 +362,7 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
         mp[it]--;                           // t se --
     for (auto &it : mp) {
         if (it.second != 0)                 // ★ != 0 (sirf > 0 nahi, -ve bhi aata)
+                                            //   (lambai pehle jaanchi hai, isliye > 0 bhi kaafi; != 0 bhi sahi)
             return false;
     }
     return true;                            // sab ZERO -> anagram
@@ -735,6 +738,7 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
         else if (candidate != nums[i]) {
             count--;                        // != candidate -> count--
             if (count == 0) {               // ★ 0 pe RESET (chhoda to -1 me jaata, reset kabhi nahi = BUG)
+                                            //   e.g. [2,2,1,1,1]: 1,2,1,0 -> reset, candidate 1 -> 1. Reset nahi to count -1 me, candidate 2 hi (galat)
                 candidate = nums[i];
                 count = 1;
             }
@@ -813,6 +817,7 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
     vector<int> ans;
     for (int i = 0; i < nums.size(); i++) {
         int index = abs(nums[i]) - 1;       // ★ abs(): value pehle hi -ve ho chuki ho sakti
+                                            //   e.g. [2,1]: i=0 pe nums[1] = -1 bana; i=1 pe abs bina index = -1-1 = -2 -> crash
         // ★ >0 guard: duplicate dobara aaye to -(-x) = +ve wapas -> wo index 'missing' dikhega.
         //   [2,2] pe guard ke bina [1,2] (sahi [1])
         if (nums[index] > 0)
@@ -894,12 +899,14 @@ int countAlerts(vector<string> &logs) {
         if (msg == "error") {               // faisla msg se (code kuch bhi ho sakta)
             mp[server]++;
             if (mp[server] >= 3) {          // ★ 3 pura -> alert, aur ginti 0 (warna 4th, 5th bhi ginta)
+                                            //   e.g. s1 ke 4 error lagaataar: reset -> 1 alert. Reset nahi to 4th pe bhi >= 3 -> 2 (galat)
                 count++;
                 mp[server] = 0;
             }
         }
         else if (msg == "success")
             mp[server] = 0;                 // ★ = 0, -- NAHI (lagaataar TOOTA, ghata nahi)
+                                            //   e.g. error,error,success,error,error: = 0 -> 1,2,0,1,2 = 0 alert. -- se 1,2,1,2,3 -> 1 alert (galat)
     }
     return count;
 }
@@ -1041,6 +1048,7 @@ int shiftMinutes(string start, string end) {
     int mins1 = stoi(HH1) * 60 + stoi(MM1);
     int mins2 = stoi(HH2) * 60 + stoi(MM2);
     return (mins2 - mins1 + 1440) % 1440;   // ★ +1440 phir %1440 (Caesar ka +26 %26). start == end -> 0
+                                            //   e.g. "22:00" -> "02:00": 120 - 1320 = -1200; +1440 -> 240 (4 ghante)
 }
 ```
 

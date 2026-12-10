@@ -117,6 +117,7 @@ int removeDuplicates(vector<int> &nums) {
     while (fast < nums.size()) {
         if (nums[slow] != nums[fast]) {     // naya unique mila (compare nums[slow] se)
             slow++;                         // ★ slow++ PEHLE: duplicate slot pe (move zeroes se ULTA)
+                                            //   e.g. [1,1,2]: fast=2 pe naya 2. slow++ pehle -> nums[1]=2 -> [1,2,2]. Overwrite pehle kiya to nums[0] mita -> [2,1,2]
             nums[slow] = nums[fast];        // overwrite BAAD
         }
         fast++;                             // fast har baar
@@ -361,6 +362,7 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
     while (left <= right) {
         if (s[left] != s[right])            // mismatch: left delete YA right delete, koi ek bane -> true
             return isPalindrome(s, left + 1, right) || isPalindrome(s, left, right - 1);
+                                            //   e.g. "aab": a != b. left delete -> "ab" nahi; right delete -> "aa" haan. "baa" me ulta: sirf left delete chalta
         left++;
         right--;
     }
@@ -520,6 +522,7 @@ int maxArea(vector<int> &height) {
         int area = width * min(height[low], height[high]);   // area = chhoti height x width
         max_area = max(max_area, area);
         if (height[low] < height[high])     // ★ CHHOTI height wala andar (wahi bottleneck)
+                                            //   e.g. [1,8,6,8]: chhoti (1) hatao -> 8..8 = 8*2 = 16. Ulta badi hatai to 16 kabhi nahi milta, jawab 3
             low++;
         else                                // barabar height -> high-- (else)
             high--;
@@ -740,6 +743,7 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
     for (int i = 0; i < nums.size(); i++) { // har number ek baar FIX
         if (i > 0 && nums[i] == nums[i - 1])
             continue;                       // ★ skip 1/3: duplicate FIXED (i>0 pehle, warna nums[-1])
+                                            //   e.g. [-1,-1,0,1]: skip nahi to i=0 aur i=1 dono -1 fix karke [-1,0,1] DO baar
         int low = i + 1, high = nums.size() - 1, sum = -nums[i];   // low=i+1 : fixed ke baad wale hi
         while (low < high) {                // < : low==high ek element; sum=-fixed = 2SUM-II
             if (nums[low] + nums[high] == sum) {
@@ -910,11 +914,13 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
         }
     }
     while (i >= 0) {                        // optional: nums1 ke bache pehle se apni jagah pe hain
+                                            //   e.g. [1,2,3,0,0,0] + [4,5,6]: loop ke baad j=-1, i=2 -> 1,2,3 pehle se apni jagah
         nums1[k] = nums1[i];
         i--;
         k--;
     }
     while (j >= 0) {                        // ★ zaroori: nums2[j] (nums1[j] NAHI), ye abhi copy nahi hue
+                                            //   e.g. [4,5,6,0,0,0] + [1,2,3]: main loop ke baad i=-1, j=2 (1,2,3 baaki). Ye loop nahi to [4,5,6,4,5,6]
         nums1[k] = nums2[j];
         j--;
         k--;
@@ -990,6 +996,7 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
         else if (nums[mid] == 2) {
             swap(nums[mid], nums[high]);
             high--;                         // ★ mid++ NAHI: high se aaya element unknown, dobara check
+                                            //   e.g. [1,2,0]: mid=1 pe 2 <-> 0 swap -> [1,0,2]; mid++ kiya to 0 bina dekhe chhoot gaya -> [1,0,2] (sahi [0,1,2])
         }
     }
 }
@@ -1331,6 +1338,7 @@ void solve(int i, int j, const string &s, int &count) {   // ★ &count : warna 
         i--;                                // dono taraf phailo
         j++;
         count++;                            // ★ HAR match = ek naya palindrome (ant me ek baar nahi)
+                                            //   e.g. "aaa", center i=1: "a" +1, phir "aaa" +1 -> do. Poora "aaa" = 6
     }
 }
 

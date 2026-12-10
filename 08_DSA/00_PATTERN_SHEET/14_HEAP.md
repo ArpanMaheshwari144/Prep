@@ -261,6 +261,8 @@ int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
         pq.push(it);
         if (pq.size() > k)
             pq.pop();                       // sabse chhota nikaalo -> sirf k SABSE BADE bache
+                                            //   e.g. [3,2,1,5,6,4], k=2: {3} {2,3} {1,2,3}->1 out {2,3} · 5 -> 2 out {3,5}
+                                            //        · 6 -> {5,6} · 4 -> 4 out {5,6} -> top 5 = 2nd largest
     }
     return pq.top();                        // k bade me se sabse chhota = k-th largest
 }   // O(n log k) (sort O(n log n) se behtar)
@@ -348,6 +350,7 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
                                             // dist = x²+y², √ NAHI (order same)
         if (maxHeap.size() > k)
             maxHeap.pop();                  // sabse door EVICT -> k paas bache
+                                            //   e.g. [[1,3],[-2,2]], k=1: dist 10, 8 -> size 2 > 1 -> top 10 (door) bahar -> [-2,2] bacha
     }
     vector<vector<int>> ans;
     while (maxHeap.size() > 0) {
@@ -440,6 +443,7 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
                                             // MIN: size>k pe sabse KAM freq bahar
     for (auto &it : mp) {
         minHeap.push({it.second, it.first});   // ★ {freq, num}: freq PEHLE -> heap freq pe sort
+                                               //   e.g. [1,1,1,2,2,3], k=2: {3,1} {2,2} {1,3} -> size 3 > 2 -> {1,3} (freq 1) bahar -> [2,1]
         if (minHeap.size() > k)
             minHeap.pop();                  // chhoti freq EVICT -> top-k bache
     }
@@ -543,6 +547,7 @@ ans = 1 1 2 3 4 4 5 6
 struct Compare {                            // ListNode* ko khud compare karna nahi aata
     bool operator()(ListNode *a, ListNode *b) {
         return a->val > b->val;             // ★ > likha to MIN-heap (pq ka comparator ulta chalta)
+                                            //   e.g. 5, 2, 9 push: ">" se top = 2. pq ka niyam: true = a NEECHE jaaye -> 5 > 2 true -> 5 neeche
     }
 };
 
@@ -662,6 +667,7 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
     for (int i = 0; i < arr.size(); i++) {
         pq.push(arr[i]);                    // pehle daalo, phir size dekho
         if (pq.size() > k + 1) {            // ★ k+1 se bada: tab tak sahi MIN buffer me aa chuka
+                                            //   (note: > k bhi har baar sahi aata hai; k+1 = ek bada buffer, zaroori nahi)
             int tp = pq.top();
             pq.pop();
             ans.push_back(tp);              // buffer bhara -> MIN nikaal
@@ -1059,6 +1065,8 @@ long long totalResponseTime(vector<int> &responseTimes) {
         int index = pq.top().second;        // .second = index (first sirf sort ke liye)
         pq.pop();
         if (vis[index] == false) {          // ★ hat chuka -> chhodo (LAZY delete, Dijkstra stale-skip)
+                                            //   e.g. [3,1,2,4]: 1 (idx1) liya -> idx 0, 2 bhi hate. Phir 2, 3 pop -> vis -> skip
+                                            //        · 4 liya -> ans 1 + 4 = 5
             ans += responseTimes[index];
             vis[index] = true;              // khud bhi hatao, dobara na uthe
             if (index - 1 >= 0)             // >=0: pehle ka left padosi nahi

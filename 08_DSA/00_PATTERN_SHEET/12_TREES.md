@@ -469,6 +469,8 @@ int height(TreeNode *root, int &maxDia) {   // max-depth ka height(), maxDia by-
     int right = height(root->right, maxDia);
     maxDia = max(maxDia, left + right);     // ★ EXTRA line: is node se guzarti diameter = leftH + rightH
                                             //   MAX (overwrite NAHI: test pass != code sahi)
+                                            //   e.g. 1 -> L 2; 2 -> (3, 4); 3 -> L 5; 4 -> R 6:
+                                            //        @root 1: 3 + 0 = 3 · @2: 2 + 2 = 4 (5-3-2-4-6) -> answer 4, root se nahi guzarta
     return 1 + max(left, right);            // ★ HEIGHT return (parent ko yahi chahiye)
 }
 
@@ -576,6 +578,7 @@ int maxDepth(TreeNode *root, int &maxSum) {
     if (!root)
         return 0;                           // base: null -> 0
     int left = max(0, maxDepth(root->left, maxSum));     // ★ (3) minus arm -> 0 (lene se sum ghatta)
+                                                         //   e.g. [2,-1]: max(0) bina @2 -> 2 + (-1) = 1. max(0) se -1 chhoda -> 2 (sahi)
     int right = max(0, maxDepth(root->right, maxSum));
     maxSum = max(maxSum, root->val + left + right);      // ★ (2) answer: junction pe DONO sadak + node
     return root->val + max(left, right);    // ★ (1) parent ko: node + EK sadak (upar ek hi ja sakti)
@@ -667,6 +670,8 @@ int maxDepth(TreeNode *root) {              // return = HEIGHT, ya -1 (neeche ka
     int left = maxDepth(root->left);
     if (left == -1)
         return -1;                          // ★ left me imbalance -> -1 UPAR bhejo, aage mat dekho
+                                            //   e.g. 1 -> L 2 -> L 3 -> L 4: @2 = -1. Ye if na ho to @1: left -1, right 0,
+                                            //        abs(-1 - 0) = 1 pass -> 1 + max(-1,0) = 1 -> "balanced" GALAT
     int right = maxDepth(root->right);
     if (right == -1)
         return -1;                          // right me imbalance -> turant -1 upar
@@ -934,6 +939,8 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
         return false;                       // base: null -> false
     if (!root->left && !root->right)        // ★ LEAF = ACTUAL bachche (root->left), recursion-result nahi
         return root->val == targetSum;      // leaf pe hi check: beech me mile to path adhoora
+                                            //   e.g. [1,2], target 1: null pe check kiya to 1 ka khaali RIGHT -> 1-1 = 0 -> true GALAT
+                                            //        (1 leaf nahi). Leaf pe check -> 1+2 = 3 != 1 -> false (sahi)
     return hasPathSum(root->left, targetSum - root->val) ||    // value NEECHE carry (target ghatao)
            hasPathSum(root->right, targetSum - root->val);     // || : koi ek path bana de to kaafi
 }
@@ -1008,6 +1015,8 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
     while (!q.empty()) {
         int sz = q.size();                  // ★ SNAPSHOT for se PEHLE: loop me push se size badalta,
         vector<int> temp;                   //   warna agle level ke node is level me ghus jaate
+                                            //   e.g. [1,2,3]: snapshot bina (i < q.size()): 1 pop, 2,3 push -> size 2, i=1 pe 2 bhi
+                                            //        isi level me -> [[1,2],[3]] GALAT. sz se -> [[1],[2,3]]
         for (int i = 0; i < sz; i++) {      // sirf sz baar: isi level ke node
             TreeNode *curr = q.front();
             q.pop();
@@ -1102,6 +1111,8 @@ vector<int> rightSideView(TreeNode *root) { // daaye se har level ka SIRF right-
             if (i == sz - 1)                // ★ level ka LAST: FIFO me L-to-R -> aakhri = sabse RIGHT
                 ans.push_back(curr->val);   //   (1-based "position sz" = 0-based i == sz-1)
                                             //   left side view: i == 0
+                                            //   e.g. [1,2,3,_,5]: level 2 me sirf 5 (2 ka RIGHT, left subtree me) -> wahi aakhri
+                                            //        -> [1,3,5]. Right child nahi, LEVEL ka aakhri
             if (curr->left != NULL)
                 q.push(curr->left);
             if (curr->right != NULL)
@@ -1449,6 +1460,8 @@ bool solve(TreeNode *root, long long mini, long long maxi) {
     if (root->val <= mini || root->val >= maxi)
         return false;                       // <= aur >= : barabar bhi galat (BST me duplicate nahi)
     bool left = solve(root->left, mini, root->val);    // ★ LEFT jao -> maxi = val (chhota hona)
+                                                       //   e.g. [5,4,6,_,_,3,7]: 3 apne parent 6 se chhota (parent-check pass),
+                                                       //        par 5 ke RIGHT me hai -> range (5,6), 3 <= 5 -> false. Sahi = false
     bool right = solve(root->right, root->val, maxi);  // RIGHT jao -> mini = val (bada hona)
     return left && right;                   // && : dono subtree valid tabhi valid
 }
