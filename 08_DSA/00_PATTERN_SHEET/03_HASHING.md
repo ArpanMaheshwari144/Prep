@@ -23,9 +23,9 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ ISOMORPHIC STRINGS
+### ▸ ISOMORPHIC STRINGS (LC-205)
 
 **SAWAAL** Do barabar lambai ki string s aur t di hain. Kya s ke har akshar ko kisi ek pakke akshar se badal ke t ban sakti hai? Ek akshar hamesha ek hi akshar banega, aur do alag akshar ek hi akshar nahi ban sakte (one-to-one). true ya false lautao.
 
@@ -41,7 +41,9 @@
 - i=1: o ke a, a ke o -> theek
 - i=2: o pehle se hai, mp1[o] = a, par t me aaya r -> a != r, clash -> false
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "egg" upar, t = "add" neeche likh; kaunsa akshar kis se juda, kaise yaad rakhoge? "ab" / "aa" pe bhi soch: ek hi taraf ka joda yaad rakha to clash pakda jaata? kitne column chahiye, khud bana
 > 2. i = 0: s[i] ka joda pehle likha hai? t[i] ka? apne column me dekh
@@ -84,18 +86,27 @@ bool isIsomorphic(string s, string t) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-890 Find and Replace Pattern
 
 
-████████████████████████████████████████████████
 
-### ▸ WORD PATTERN  = ISOMORPHIC ka bhai (char <-> WORD)
+████████████████
+
+### ▸ WORD PATTERN (LC-290)  = ISOMORPHIC ka bhai
 
 **SAWAAL** Ek pattern (akshar) aur ek string s (space se alag words) di hai. Kya pattern ka har akshar hamesha ek hi word se juda hai, aur har word hamesha ek hi akshar se? Isomorphic jaisa hi, bas akshar ki jagah word. true ya false lautao.
 
 - **e.g.** `"abba", "dog cat cat dog" -> true`
 - **kyun:** a->dog, b->cat; a b b a = dog cat cat dog, mapping kahin nahi tooti
+- **aur e.g.** `"abba", "dog cat cat fish" -> false` · `"aaaa", "dog cat cat dog" -> false`
 
-> [!TIP]
+**JOD ↑** upar ISOMORPHIC ka bhai.
+- Isomorphic me akshar <-> akshar ka joda tha. Yahan joda kis-kis ka, aur s ko tukdon me kaise todoge?
+- copy pe "abba", "dog cat cat fish" chala: dono column bana, clash kahan dikha?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. pattern = "abba" likh; s = "dog cat cat dog" ko words me tod (kis pe todoge?)
 > 2. do column bana: akshar -> word, word -> akshar
@@ -146,22 +157,27 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 }                                           //   warna "a","dog cat" galat true
 ```
 
+**Milte-julte (mann ho to):** LC-291 Word Pattern II (backtracking, dhaancha alag)
+
 ---
 
 ── (STANDALONE — apni alag trick) ──
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ TWO SUM
+### ▸ TWO SUM (LC-1)
 
 **SAWAAL** Ek array aur ek target diya hai. Wo do index lautao jin pe rakhe numbers ka jod target ke barabar ho. Jawab hamesha ek hi hai, aur ek hi number do baar nahi le sakte.
 
 - **e.g.** `[2,7,11,15], target=9 -> [0,1]`
 - **kyun:** nums[0] + nums[1] = 2 + 7 = 9
+- **aur e.g.** `[3,2,4], target=6 -> [1,2]` · `[3,3], target=6 -> [0,1]`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [11,2,15,7], target = 9 likh. sorted hai? ungli wala faisla chalega?
 > 2. ungli nahi chalti to pichhle number kaise yaad rakhoge? jawab me index chahiye, dhoondhna number se hai: kis cheez me rakhoge ki number se seedha index mile? likh
@@ -193,274 +209,27 @@ vector<int> twoSum(vector<int> &nums, int target) {
 }
 ```
 
-
-
-████████████████████████████████████████████████
-
-### ▸ VALID ANAGRAM
-
-**SAWAAL** Do string s aur t di hain. Kya t, s ka anagram hai, matlab dono me same akshar utni hi baar hain, bas kram alag ho sakta hai? true ya false lautao.
-
-- **e.g.** `"anagram", "nagaram" -> true`
-- **kyun:** dono me a=3, n=1, g=1, r=1, m=1
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. s = "abb", t = "bab" likh. lambai alag hoti to poora ginna zaroori tha?
-> 2. "abb" aur "bab" me kya same hai jo anagram banata? s ke baare me kya likh ke rakhoge ki t se mila sako? likh
-> 3. ab t ke akshaaron se ye ginti aise badlo ki anagram ho to ant me sab barabar ho jaaye. har akshar pe kya karoge?
-> 4. ant me har key ki value dekh: anagram ke liye kya honi chahiye?
-> 5. s = "ab", t = "aa" pe chala: kaunsi values gadbad batati hain? sirf ek taraf ki gadbad dekhoge to chalega? dekh
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `if (it.second > 0)`
->   **Copy pe:** s = "ab", t = "aa": column chalao: a kitna, b kitna? sirf > 0 dekha to a wala pakda? dekh kaunse value bhi gadbad bata rahe.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `if (it.second > 0)`  ->  **Sahi:** `if (it.second != 0)`  **Kyun:** t me zyada aaya char minus me jaata, wo bhi pakadna hai.
->
-> </details>
-
-**CODE**
-```cpp
-bool isAnagram(string s, string t) {        // har char ka count barabar? (count[26] ya map)
-    if (s.size() != t.size())
-        return 0;                           // length alag -> turant false
-    unordered_map<char, int> mp;
-    for (auto &it : s)
-        mp[it]++;                           // s se ++
-    for (auto &it : t)
-        mp[it]--;                           // t se --
-    for (auto &it : mp) {
-        if (it.second != 0)                 // ★ != 0 (sirf > 0 nahi, -ve bhi aata)
-            return false;
-    }
-    return true;                            // sab ZERO -> anagram
-}
-```
+**Milte-julte (mann ho to):** LC-1679 Max Number of K-Sum Pairs · LC-2006 Count Number of Pairs With Absolute Difference K
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ GROUP ANAGRAMS
-
-**SAWAAL** Strings ka ek array diya hai. Jo strings aapas me anagram hain (same akshar, kram alag), unhe ek group me daalo. Saare group lautao.
-
-- **e.g.** `["eat","tea","tan","ate","nat","bat"] -> [eat,tea,ate] [tan,nat] [bat]`
-- **kyun:** sorted key: eat/tea/ate = "aet", tan/nat = "ant", bat = "abt" -> 3 key = 3 group
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. strs = ["eat","tea","tan","ate"] likh
-> 2. eat, tea, ate me kya same hai? har word ke liye aisi pehchaan (key) bana jo teeno ke liye same aaye. kya karoge?
-> 3. key banate waqt asli word hi badal diya to group me kya likha jaayega? to kis pe kaam karoge?
-> 4. same key wale kaunse? map bana: key me kya, value me kya?
-> 5. map ki har list ek group: likh
-> 6. har jodi aapas me milaate (brute) to kitne compare lagte? dekh
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: asli word sort kiya
->   **Copy pe:** strs = ["tea","eat"]: "tea" ko hi sort kar diya, phir mp[key].push_back(it). group me kya gaya, "tea" ya "aet"? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - asli word sort kiya  ->  **Sahi:** `string key = it` copy pe sort  **Kyun:** group me "aet" chala jaata, "tea" nahi.
->
-> </details>
-
-> [!IMPORTANT]
-> brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
-
-**CODE**
-```cpp
-vector<vector<string>> groupAnagrams(vector<string> &strs) {
-    unordered_map<string, vector<string>> mp;   // KEY = sorted(word) -> us group ke words
-    for (auto &it : strs) {
-        string key = it;                    // ★ copy lo: asli word sort hua to group me galat word jaata
-        sort(begin(key), end(key));         // ★ "tea" -> "aet"
-        mp[key].push_back(it);              // same key = same group
-    }
-    vector<vector<string>> ans;
-    for (auto &it : mp)
-        ans.push_back(it.second);           // map ki har list = ek group
-    return ans;
-}
-// KEY ka doosra roop (sirf a-z): 26 ki ginti "1#0#0#...#" -> sort nahi, O(n · k)
-//   (separator "#" zaroori: bina uske a=1,b=11 aur a=11,b=1 dono "111")
-// "" (khaali string) bhi chalta: sorted("") = "" -> ek hi group
-```
-
-
-
-████████████████████████████████████████████████
-
-### ▸ SUBARRAY SUM = K  = prefix-sum + hashmap {prefixSum -> count}
-
-**SAWAAL** Ek array aur ek number k diya hai. Kitne lagaatar subarray hain jinka jod theek k ke barabar ho, wo ginti lautao. Array me minus number bhi ho sakte hain.
-
-- **e.g.** `[1,2,3], k=3 -> 2`
-- **kyun:** [1,2] = 3 aur [3] = 3; baaki [1],[2],[2,3],[1,2,3] nahi
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [1,2,3], k = 3 (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
-> ```
-> mp, sum, count;  mp[0] = 1 shuru me?       <- [1,2] shuru se: uska peeche ka sum kya?
-> for i
->     sum += nums[i]
->     count += mp[sum - k]  ya  mp[k - sum]  <- i = 2: sum 6, [3] ke peeche ka sum kitna tha?
->     mp[sum]++  dhoondhne se pehle ya baad?
-> ```
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `mp[0] = 1` nahi daala
->   **Copy pe:** nums = [3], k = 3: map khaali se shuru. i = 0 pe sum 3, dhoondha 0: map me tha? par [3] khud k hai. shuru se wale tukde ka "peeche ka sum" kya hai? dekh.
-> - Pehle likha tha: `mp[k - sum]` (two sum jaisa)
->   **Copy pe:** nums = [1,2,3], k = 3: i = 2 pe sum 6. k - sum = -3 dhoondha: mila? [3] ka jod k hai na, uske peeche ka sum kitna tha? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `mp[0] = 1` nahi daala  ->  **Sahi:** shuru me `mp[0] = 1`  **Kyun:** sum khud == k wala (shuru se) tukda gina hi nahi jaata.
-> - `mp[k - sum]` (two sum jaisa)  ->  **Sahi:** `mp[sum - k]`  **Kyun:** peeche ka sum = abhi ka sum - tukda k.
->
-> </details>
-
-### SUM - K KYUN CHALTA HAI
-
-```
-Hum dhadadhad aage chalte hain aur sum jodte jaate hain. sum = yahan tak ka poora jod.
-sum - k nikaalte hain: agar wo peeche kahin sum ban ke map me pada hai,
-to wahan ke BAAD se yahan tak ka jod theek k hai.
-
-[1,2,3], k=3      shuru: mp = {0:1}
-  i=0: sum = 1       1 - 3 = -2   map me nahi
-  i=1: sum = 1+2 = 3 3 - 3 =  0   map me hai -> yahan tak ka sum 3 hai, aur sum me se 3 ghataya
-                                    tabhi 0 aaya -> [1,2] ka jod 3              count = 1
-  i=2: sum = 6       6 - 3 =  3   map me hai (i=1 pe sum 3 tha) -> uske baad se yahan tak = [3]
-                                    ka jod 3                                     count = 2
-
-Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho.
-Tukda = abhi ka sum - peeche ka sum. To peeche ka sum = sum - k. Wahi map me dhoondte hain.
-```
-
-**CODE**
-```cpp
-int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -> count}
-    unordered_map<int, int> mp;
-    int sum = 0, count = 0;
-    mp[0] = 1;                              // ★ START zaroori: jab sum khud == k, tab prefix-0 chahiye
-                                            //   e.g. [1,1,1], k=2: i=1 pe sum 2, sum-k = 0 -> mp[0] na ho to [1,1] (din 0-1) chhoot jaata, jawab 1 aata (sahi 2)
-    for (int i = 0; i < nums.size(); i++) {
-        sum += nums[i];                     // running sum
-        count += mp[sum - k];               // ★ sum - k (k - sum NAHI): abhi 15 km - aakhri tukda 5 =
-                                            //   10 pe tukda shuru -> "10 kitni baar dikha?" BADA pehle
-                                            //   (two sum ka "target - x" ulta yahan mat lagao)
-        mp[sum]++;                          // check ke BAAD daalo
-    }
-    return count;
-}
-```
-
-
-
-████████████████████████████████████████████████
-
-### ▸ LONGEST SUBARRAY SUM = K  (03/15)  = SUBARRAY SUM = K ka bhai, GINTI ki jagah LAMBAI
-
-**SAWAAL** Ek array aur ek number k diya hai (minus number bhi ho sakte hain). Sabse lamba lagaatar subarray dhoondo jiska jod theek k ho, aur uski lambai lautao. Koi na mile to 0.
-
-- **e.g.** `[3,-1,4,-2,2,1], k=4 -> 5`
-- **kyun:** [-1,4,-2,2,1] ka jod 4 hai aur lambai 5; [4] bhi 4 hai par lambai sirf 1
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [0,0,0], k = 0 (jawab 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
->
-> **Arpan bhai, upar SUBARRAY SUM = K hi.** Ginti ki jagah lambai, to map me ab INDEX:
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
-> ```
-> mp[0] = 1  ya  -1                          <- shuru se wale tukde ke peeche ka index?
-> ans = max(ans, i - mp[sum-k]  ya  +1)      <- [3], k = 3: lambai 1 aayi?
-> mp[sum] = i  har baar  ya  sirf pehli baar? <- sabse lamba kitna aaya?
-> ```
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: har baar `mp[sum] = i`
->   **Copy pe:** nums = [0,0,0], k = 0: har baar mp[sum] = i likho. i = 2 pe mp[0] kitna, lambai kitni aayi? sabse lamba tukda kitna tha? dekh.
-> - Pehle likha tha: lambai `i - mp[sum - k] + 1`
->   **Copy pe:** nums = [3], k = 3: index -1 pe 0, index 0 pe 3. tukda [3] ki lambai kitni? i - mp[sum - k] + 1 se kitna aaya? wo -1 wala index tukde me hai? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - har baar `mp[sum] = i`  ->  **Sahi:** `if (!mp.count(sum)) mp[sum] = i`  **Kyun:** baad wala index likh diya to tukda chhota.
-> - lambai `i - mp[sum - k] + 1`  ->  **Sahi:** `i - mp[sum - k]`  **Kyun:** wo index tukde me nahi.
->
-> </details>
-
-> [!IMPORTANT]
-> **FARAK (subarray sum = k se):**
-> start: mp[0] = 1 ki jagah mp[0] = -1   (index -1: shuru se i tak ka tukda, lambai = i + 1)
-
-### SUM - K KYUN CHALTA HAI (upar SUBARRAY SUM = K wali hi trick)
-
-```
-Wahi trick: dhadadhad chalo, sum jodo, sum - k map me dhoondo. Mila to wahan ke baad se yahan tak jod = k.
-Bas yahan map me PEHLA index rakha, to lambai = i - mp[sum - k].
-
-[3,-1,4,-2,2,1], k=4      shuru: mp = {0:-1}
-
-i  num  sum  sum-k  map me?          lambai        ans   map me daala
-0   3    3    -1    nahi             -             0     3:0
-1  -1    2    -2    nahi             -             0     2:1
-2   4    6     2    haan, index 1    2-1 = 1       1     6:2
-3  -2    4     0    haan, index -1   3-(-1) = 4    4     4:3
-4   2    6     2    haan, index 1    4-1 = 3       4     (6 pehle se, skip)
-5   1    7     3    haan, index 0    5-0 = 5       5     7:5
-
-i=3: sum 4, 4 - 4 = 0 -> shuru se yahan tak jod 4 -> [3,-1,4,-2], lambai 4
-i=5: sum 7, 7 - 4 = 3 -> 3 index 0 pe pada -> index 0 ke baad se yahan tak jod 4
-     -> [-1,4,-2,2,1], lambai 5 - 0 = 5
-```
-
-**CODE**
-```cpp
-int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -> pehla index}
-    unordered_map<int, int> mp;
-    mp[0] = -1;                             // ★ index -1: shuru se hi jod k ho to lambai i - (-1) = i + 1
-                                            //   e.g. [1,2,3], k=3: i=1 pe sum 3, sum-k = 0 -> mp[0] = -1 se lambai 1-(-1) = 2 ([1,2]); bina iske sirf [3] = 1
-    int sum = 0;
-    int ans = 0;
-    for (int i = 0; i < nums.size(); i++) {
-        sum += nums[i];                     // running sum
-        if (mp.count(sum - k)) {            // sum - k pehle dikha? to wahan ke baad se i tak jod = k
-            ans = max(ans, i - mp[sum - k]);// ★ lambai = i - us index (+1 nahi, wo index tukde me nahi)
-        }
-        if (!mp.count(sum))                 // ★ override se bachao: PEHLA index hi rakho,
-            mp[sum] = i;                    //   baad wala likh diya to tukda chhota ho jaayega
-                                            //   e.g. [0,0,0], k=0 (sahi 3): sum har baar 0. Guard NAHI to mp[0] = 0, phir 1, phir 2 likhta;
-                                            //        i=2 pe lambai 2 - 1 = 1 (galat). Guard HAI to mp[0] = -1 hi rehta; i=2 pe 2 - (-1) = 3
-    }
-    return ans;
-}
-```
-
-
-
-████████████████████████████████████████████████
-
-### ▸ COUNT DIVISIBLE PAIRS  = two-sum/hashmap-complement, par KEY = REMAINDER
+### ▸ COUNT DIVISIBLE PAIRS  = TWO SUM ka bhai
 
 **SAWAAL** Ek array aur ek number k diya hai. Kitne jode (i \< j) hain jinka jod k se poora kat jaaye, matlab (nums[i] + nums[j]) % k == 0. Wo ginti lautao.
 
 - **e.g.** `[1,2,3,4,5], k=3 -> 4`
 - **kyun:** 1+2=3, 1+5=6, 2+4=6, 4+5=9 -> chaaron 3 se divide; baaki pair nahi
+- **aur e.g.** `[2,2,1,7,5,3], k=4 -> 5` · `[5,5,5], k=5 -> 3`
 
-> [!TIP]
+**JOD ↑** upar TWO SUM ka bhai.
+- Two sum me har number pe uska partner (target - number) map me dhoondha. Yahan jod k se kat-na chahiye: partner kaise pehchanoge?
+- copy pe [2,2,1,7,5,3], k = 4 chala: har number pe map me kya rakha aur kitne jode bane, likh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [3,6], k = 3 (jawab 1). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -533,18 +302,307 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1010 Pairs of Songs With Total Durations Divisible by 60 · LC-1497 Check If Array Pairs Are Divisible by k
 
 
-████████████████████████████████████████████████
 
-### ▸ LONGEST CONSECUTIVE SEQ (LC-128)  = SET + har chain sirf START se gino
+████████████████
+
+### ▸ VALID ANAGRAM (LC-242)
+
+**SAWAAL** Do string s aur t di hain. Kya t, s ka anagram hai, matlab dono me same akshar utni hi baar hain, bas kram alag ho sakta hai? true ya false lautao.
+
+- **e.g.** `"anagram", "nagaram" -> true`
+- **kyun:** dono me a=3, n=1, g=1, r=1, m=1
+- **aur e.g.** `"rat", "car" -> false` · `"a", "ab" -> false`
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. s = "abb", t = "bab" likh. lambai alag hoti to poora ginna zaroori tha?
+> 2. "abb" aur "bab" me kya same hai jo anagram banata? s ke baare me kya likh ke rakhoge ki t se mila sako? likh
+> 3. ab t ke akshaaron se ye ginti aise badlo ki anagram ho to ant me sab barabar ho jaaye. har akshar pe kya karoge?
+> 4. ant me har key ki value dekh: anagram ke liye kya honi chahiye?
+> 5. s = "ab", t = "aa" pe chala: kaunsi values gadbad batati hain? sirf ek taraf ki gadbad dekhoge to chalega? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `if (it.second > 0)`
+>   **Copy pe:** s = "ab", t = "aa": column chalao: a kitna, b kitna? sirf > 0 dekha to a wala pakda? dekh kaunse value bhi gadbad bata rahe.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `if (it.second > 0)`  ->  **Sahi:** `if (it.second != 0)`  **Kyun:** t me zyada aaya char minus me jaata, wo bhi pakadna hai.
+>
+> </details>
+
+**CODE**
+```cpp
+bool isAnagram(string s, string t) {        // har char ka count barabar? (count[26] ya map)
+    if (s.size() != t.size())
+        return 0;                           // length alag -> turant false
+    unordered_map<char, int> mp;
+    for (auto &it : s)
+        mp[it]++;                           // s se ++
+    for (auto &it : t)
+        mp[it]--;                           // t se --
+    for (auto &it : mp) {
+        if (it.second != 0)                 // ★ != 0 (sirf > 0 nahi, -ve bhi aata)
+            return false;
+    }
+    return true;                            // sab ZERO -> anagram
+}
+```
+
+**Milte-julte (mann ho to):** LC-383 Ransom Note · LC-1347 Minimum Number of Steps to Make Two Strings Anagram
+
+
+
+████████████████
+
+### ▸ GROUP ANAGRAMS (LC-49)  = VALID ANAGRAM ka bhai
+
+**SAWAAL** Strings ka ek array diya hai. Jo strings aapas me anagram hain (same akshar, kram alag), unhe ek group me daalo. Saare group lautao.
+
+- **e.g.** `["eat","tea","tan","ate","nat","bat"] -> [eat,tea,ate] [tan,nat] [bat]`
+- **kyun:** sorted key: eat/tea/ate = "aet", tan/nat = "ant", bat = "abt" -> 3 key = 3 group
+- **aur e.g.** `[""] -> [""]` · `["a"] -> ["a"]`
+
+**JOD ↑** upar VALID ANAGRAM ka bhai.
+- Valid anagram me do string milayi. Yahan bahut saari string hain: har jodi milaoge to kitne compare? kam kaise ho?
+- copy pe ["ab","ba","b"] chala: kaun-kaun ek group me, aur unme kya same hai?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. strs = ["eat","tea","tan","ate"] likh
+> 2. eat, tea, ate me kya same hai? har word ke liye aisi pehchaan (key) bana jo teeno ke liye same aaye. kya karoge?
+> 3. key banate waqt asli word hi badal diya to group me kya likha jaayega? to kis pe kaam karoge?
+> 4. same key wale kaunse? map bana: key me kya, value me kya?
+> 5. map ki har list ek group: likh
+> 6. har jodi aapas me milaate (brute) to kitne compare lagte? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: asli word sort kiya
+>   **Copy pe:** strs = ["tea","eat"]: "tea" ko hi sort kar diya, phir mp[key].push_back(it). group me kya gaya, "tea" ya "aet"? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - asli word sort kiya  ->  **Sahi:** `string key = it` copy pe sort  **Kyun:** group me "aet" chala jaata, "tea" nahi.
+>
+> </details>
+
+> [!IMPORTANT]
+> brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
+
+**CODE**
+```cpp
+vector<vector<string>> groupAnagrams(vector<string> &strs) {
+    unordered_map<string, vector<string>> mp;   // KEY = sorted(word) -> us group ke words
+    for (auto &it : strs) {
+        string key = it;                    // ★ copy lo: asli word sort hua to group me galat word jaata
+        sort(begin(key), end(key));         // ★ "tea" -> "aet"
+        mp[key].push_back(it);              // same key = same group
+    }
+    vector<vector<string>> ans;
+    for (auto &it : mp)
+        ans.push_back(it.second);           // map ki har list = ek group
+    return ans;
+}
+// KEY ka doosra roop (sirf a-z): 26 ki ginti "1#0#0#...#" -> sort nahi, O(n · k)
+//   (separator "#" zaroori: bina uske a=1,b=11 aur a=11,b=1 dono "111")
+// "" (khaali string) bhi chalta: sorted("") = "" -> ek hi group
+```
+
+**Milte-julte (mann ho to):** LC-249 Group Shifted Strings
+
+
+
+████████████████
+
+### ▸ SUBARRAY SUM = K (LC-560)
+
+**SAWAAL** Ek array aur ek number k diya hai. Kitne lagaatar subarray hain jinka jod theek k ke barabar ho, wo ginti lautao. Array me minus number bhi ho sakte hain.
+
+- **e.g.** `[1,2,3], k=3 -> 2`
+- **kyun:** [1,2] = 3 aur [3] = 3; baaki [1],[2],[2,3],[1,2,3] nahi
+- **aur e.g.** `[1,1,1], k=2 -> 2` · `[1,-1,0], k=0 -> 3`
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> Copy pe likh: nums = [1,2,3], k = 3 (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp, sum, count;  mp[0] = 1 shuru me?       <- [1,2] shuru se: uska peeche ka sum kya?
+> for i
+>     sum += nums[i]
+>     count += mp[sum - k]  ya  mp[k - sum]  <- i = 2: sum 6, [3] ke peeche ka sum kitna tha?
+>     mp[sum]++  dhoondhne se pehle ya baad?
+> ```
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `mp[0] = 1` nahi daala
+>   **Copy pe:** nums = [3], k = 3: map khaali se shuru. i = 0 pe sum 3, dhoondha 0: map me tha? par [3] khud k hai. shuru se wale tukde ka "peeche ka sum" kya hai? dekh.
+> - Pehle likha tha: `mp[k - sum]` (two sum jaisa)
+>   **Copy pe:** nums = [1,2,3], k = 3: i = 2 pe sum 6. k - sum = -3 dhoondha: mila? [3] ka jod k hai na, uske peeche ka sum kitna tha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `mp[0] = 1` nahi daala  ->  **Sahi:** shuru me `mp[0] = 1`  **Kyun:** sum khud == k wala (shuru se) tukda gina hi nahi jaata.
+> - `mp[k - sum]` (two sum jaisa)  ->  **Sahi:** `mp[sum - k]`  **Kyun:** peeche ka sum = abhi ka sum - tukda k.
+>
+> </details>
+
+### SUM - K KYUN CHALTA HAI
+
+```
+Hum dhadadhad aage chalte hain aur sum jodte jaate hain. sum = yahan tak ka poora jod.
+sum - k nikaalte hain: agar wo peeche kahin sum ban ke map me pada hai,
+to wahan ke BAAD se yahan tak ka jod theek k hai.
+
+[1,2,3], k=3      shuru: mp = {0:1}
+  i=0: sum = 1       1 - 3 = -2   map me nahi
+  i=1: sum = 1+2 = 3 3 - 3 =  0   map me hai -> yahan tak ka sum 3 hai, aur sum me se 3 ghataya
+                                    tabhi 0 aaya -> [1,2] ka jod 3              count = 1
+  i=2: sum = 6       6 - 3 =  3   map me hai (i=1 pe sum 3 tha) -> uske baad se yahan tak = [3]
+                                    ka jod 3                                     count = 2
+
+Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho.
+Tukda = abhi ka sum - peeche ka sum. To peeche ka sum = sum - k. Wahi map me dhoondte hain.
+```
+
+**CODE**
+```cpp
+int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -> count}
+    unordered_map<int, int> mp;
+    int sum = 0, count = 0;
+    mp[0] = 1;                              // ★ START zaroori: jab sum khud == k, tab prefix-0 chahiye
+                                            //   e.g. [1,1,1], k=2: i=1 pe sum 2, sum-k = 0 -> mp[0] na ho to [1,1] (din 0-1) chhoot jaata, jawab 1 aata (sahi 2)
+    for (int i = 0; i < nums.size(); i++) {
+        sum += nums[i];                     // running sum
+        count += mp[sum - k];               // ★ sum - k (k - sum NAHI): abhi 15 km - aakhri tukda 5 =
+                                            //   10 pe tukda shuru -> "10 kitni baar dikha?" BADA pehle
+                                            //   (two sum ka "target - x" ulta yahan mat lagao)
+        mp[sum]++;                          // check ke BAAD daalo
+    }
+    return count;
+}
+```
+
+**Milte-julte (mann ho to):** LC-930 Binary Subarrays With Sum · LC-437 Path Sum III
+
+
+
+████████████████
+
+### ▸ LONGEST SUBARRAY SUM = K (LC-325)  (03/15)  = SUBARRAY SUM = K ka bhai
+
+**SAWAAL** Ek array aur ek number k diya hai (minus number bhi ho sakte hain). Sabse lamba lagaatar subarray dhoondo jiska jod theek k ho, aur uski lambai lautao. Koi na mile to 0.
+
+- **e.g.** `[3,-1,4,-2,2,1], k=4 -> 5`
+- **kyun:** [-1,4,-2,2,1] ka jod 4 hai aur lambai 5; [4] bhi 4 hai par lambai sirf 1
+- **aur e.g.** `[1,-1,5,-2,3], k=3 -> 4` · `[-2,-1,2,1], k=1 -> 2`
+
+**JOD ↑** upar SUBARRAY SUM = K ka bhai.
+- Upar jod k wale tukde gine. Yahan sabse lamba chahiye: map me ginti ki jagah kya rakhna kaam aayega?
+- copy pe [2,-2,3], k = 3 chala: har i pe sum, sum - k aur tukde ki lambai likh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> Copy pe likh: nums = [0,0,0], k = 0 (jawab 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
+>
+> **Arpan bhai, upar SUBARRAY SUM = K hi.** Ginti ki jagah lambai, to map me ab INDEX:
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> mp[0] = 1  ya  -1                          <- shuru se wale tukde ke peeche ka index?
+> ans = max(ans, i - mp[sum-k]  ya  +1)      <- [3], k = 3: lambai 1 aayi?
+> mp[sum] = i  har baar  ya  sirf pehli baar? <- sabse lamba kitna aaya?
+> ```
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: har baar `mp[sum] = i`
+>   **Copy pe:** nums = [0,0,0], k = 0: har baar mp[sum] = i likho. i = 2 pe mp[0] kitna, lambai kitni aayi? sabse lamba tukda kitna tha? dekh.
+> - Pehle likha tha: lambai `i - mp[sum - k] + 1`
+>   **Copy pe:** nums = [3], k = 3: index -1 pe 0, index 0 pe 3. tukda [3] ki lambai kitni? i - mp[sum - k] + 1 se kitna aaya? wo -1 wala index tukde me hai? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - har baar `mp[sum] = i`  ->  **Sahi:** `if (!mp.count(sum)) mp[sum] = i`  **Kyun:** baad wala index likh diya to tukda chhota.
+> - lambai `i - mp[sum - k] + 1`  ->  **Sahi:** `i - mp[sum - k]`  **Kyun:** wo index tukde me nahi.
+>
+> </details>
+
+> [!IMPORTANT]
+> **FARAK (subarray sum = k se):**
+> start: mp[0] = 1 ki jagah mp[0] = -1   (index -1: shuru se i tak ka tukda, lambai = i + 1)
+
+### SUM - K KYUN CHALTA HAI (upar SUBARRAY SUM = K wali hi trick)
+
+```
+Wahi trick: dhadadhad chalo, sum jodo, sum - k map me dhoondo. Mila to wahan ke baad se yahan tak jod = k.
+Bas yahan map me PEHLA index rakha, to lambai = i - mp[sum - k].
+
+[3,-1,4,-2,2,1], k=4      shuru: mp = {0:-1}
+
+i  num  sum  sum-k  map me?          lambai        ans   map me daala
+0   3    3    -1    nahi             -             0     3:0
+1  -1    2    -2    nahi             -             0     2:1
+2   4    6     2    haan, index 1    2-1 = 1       1     6:2
+3  -2    4     0    haan, index -1   3-(-1) = 4    4     4:3
+4   2    6     2    haan, index 1    4-1 = 3       4     (6 pehle se, skip)
+5   1    7     3    haan, index 0    5-0 = 5       5     7:5
+
+i=3: sum 4, 4 - 4 = 0 -> shuru se yahan tak jod 4 -> [3,-1,4,-2], lambai 4
+i=5: sum 7, 7 - 4 = 3 -> 3 index 0 pe pada -> index 0 ke baad se yahan tak jod 4
+     -> [-1,4,-2,2,1], lambai 5 - 0 = 5
+```
+
+**CODE**
+```cpp
+int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -> pehla index}
+    unordered_map<int, int> mp;
+    mp[0] = -1;                             // ★ index -1: shuru se hi jod k ho to lambai i - (-1) = i + 1
+                                            //   e.g. [1,2,3], k=3: i=1 pe sum 3, sum-k = 0 -> mp[0] = -1 se lambai 1-(-1) = 2 ([1,2]); bina iske sirf [3] = 1
+    int sum = 0;
+    int ans = 0;
+    for (int i = 0; i < nums.size(); i++) {
+        sum += nums[i];                     // running sum
+        if (mp.count(sum - k)) {            // sum - k pehle dikha? to wahan ke baad se i tak jod = k
+            ans = max(ans, i - mp[sum - k]);// ★ lambai = i - us index (+1 nahi, wo index tukde me nahi)
+        }
+        if (!mp.count(sum))                 // ★ override se bachao: PEHLA index hi rakho,
+            mp[sum] = i;                    //   baad wala likh diya to tukda chhota ho jaayega
+                                            //   e.g. [0,0,0], k=0 (sahi 3): sum har baar 0. Guard NAHI to mp[0] = 0, phir 1, phir 2 likhta;
+                                            //        i=2 pe lambai 2 - 1 = 1 (galat). Guard HAI to mp[0] = -1 hi rehta; i=2 pe 2 - (-1) = 3
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-525 Contiguous Array
+
+
+
+████████████████
+
+### ▸ LONGEST CONSECUTIVE SEQ (LC-128)
 
 **SAWAAL** Ek bina sort kiya hua array diya hai. Usme lagaatar numbers ki sabse lambi chain kitni lambi hai (jaise 1, 2, 3, 4), wo lautao. Sort nahi karna, O(n) me karna hai.
 
 - **e.g.** `[100,4,200,1,3,2] -> 4`
 - **kyun:** 1,2,3,4 sab maujood = chain 4; 100 aur 200 akele
+- **aur e.g.** `[0,3,7,2,5,8,4,6,0,1] -> 9` · `[] -> 0` · `[1,0,1,2] -> 3`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [1,1,2] (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -605,18 +663,23 @@ int longestConsecutive(vector<int> &nums) {
 }                                           // 100 START(1) · 4 skip · 200 START(1) · 1 -> 1,2,3,4 = 4
 ```
 
+**Milte-julte (mann ho to):** LC-2501 Longest Square Streak in an Array
 
 
-████████████████████████████████████████████████
 
-### ▸ MAJORITY ELEMENT (LC-169, >n/2)  = BOYER-MOORE VOTING (do alag cancel)
+████████████████
+
+### ▸ MAJORITY ELEMENT (LC-169, >n/2)
 
 **SAWAAL** Ek array me ek number aadhe se zyada baar (n/2 se zyada) aata hai, aur aisa number hamesha hota hai. Wo number lautao.
 
 - **e.g.** `[2,2,1,1,1,2,2] -> 2`
 - **kyun:** n = 7, 2 aaya 4 baar > 7/2 = 3
+- **aur e.g.** `[3,2,3] -> 3` · `[1] -> 1`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [2,1,1,2,2] likh; candidate aur count ka column. shuru kya?
 > 2. agla number candidate jaisa hai to count?
@@ -657,18 +720,23 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 }
 ```
 
+**Milte-julte (mann ho to):** LC-229 Majority Element II
 
 
-████████████████████████████████████████████████
 
-### ▸ FIND DISAPPEARED NUMBERS (LC-448)  = ARRAY-KHUD-hashmap · index-negation, O(1) space
+████████████████
+
+### ▸ FIND DISAPPEARED NUMBERS (LC-448)
 
 **SAWAAL** n size ka array hai, har value 1 se n ke beech hai aur kuch number dohraye gaye hain. 1 se n tak ke jo number array me nahi hain, wo sab lautao. Extra jagah O(1) honi chahiye.
 
 - **e.g.** `[4,3,2,7,8,2,3,1] -> [5,6]`
 - **kyun:** n = 8, maujood 1,2,3,4,7,8; 5 aur 6 kahin nahi
+- **aur e.g.** `[1,1] -> [2]` · `[1,2,3] -> []`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [2,2] (jawab [1]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -737,9 +805,11 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 //   (array modify NA kar sakte -> Floyd cycle)
 ```
 
+**Milte-julte (mann ho to):** LC-442 Find All Duplicates in an Array · LC-41 First Missing Positive
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: PER-KEY STREAK (log line todo -> har KEY ki apni chalti ginti; Wise OA 27-Oct) ──
 
@@ -749,6 +819,7 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 
 - **e.g.** `["s1 500 error","s2 200 success","s1 500 error","s3 500 error","s1 500 error"] -> 1`
 - **kyun:** s1 ke 3 error (s2, s3 beech me aaye par s1 ki ginti nahi todte) -> 1 alert; s3 ka sirf 1 error
+- **aur e.g.** `["a 500 error","a 500 error","a 200 success","a 500 error","a 500 error","a 500 error"] -> 1` · `["x 500 error"] (6 baar) -> 2`
 
 ```
 line               s1   s2   s3        (har server ki apni ginti)
@@ -760,7 +831,9 @@ s1 500 error        3 -> alert, s1 = 0
 kul alert = 1
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. logs = ["s1 500 error","s2 200 success","s1 500 error","s3 500 error","s1 500 error"]: pehli line ko tod, kis pe? kitne tukde, kaunse dabbe me?
 > 2. har server ka apna column bana (s1, s2, s3)
@@ -809,18 +882,27 @@ int countAlerts(vector<string> &logs) {
 // SAME shakal: "user ke lagaataar 3 galat password -> lock", "card ke lagaataar fail" -> key = user / card
 ```
 
+**Milte-julte (mann ho to):** LC-1604 Alert Using Same Key-Card Three or More Times in a One Hour Period
 
 
-████████████████████████████████████████████████
 
-### ▸ CSV MARKS TOTAL  (03/13)
+████████████████
+
+### ▸ CSV MARKS TOTAL  (03/13)  = SERVER ERROR STREAK ka bhai
 
 **SAWAAL** Lines di hain, har line "naam,subject,marks". Har student ke kul marks nikaalo, aur naam ke alphabet kram me lautao.
 
 - **e.g.** `["ravi,maths,40","priya,maths,55","ravi,sci,35","priya,sci,30"] -> priya 85, ravi 75`
 - **kyun:** ravi 40 + 35 = 75, priya 55 + 30 = 85
+- **aur e.g.** `["amit,maths,10"] -> amit 10` · `["zoya,eng,20","amit,eng,30","zoya,sci,5"] -> amit 30, zoya 25`
 
-> [!TIP]
+**JOD ↑** upar SERVER ERROR STREAK ka bhai.
+- Server error me line ko space pe toda aur har server ki apni ginti rakhi. Yahan line kis pe tootegi, aur har naam ke saath kya rakhoge?
+- copy pe ["zoya,eng,20","amit,eng,30","zoya,sci,5"] chala: har line ke baad map likh, aur ant me naam kis kram me aaye?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. lines = ["ravi,maths,40","priya,maths,55","ravi,sci,35"]: pehli line likh, kis cheez pe todoge? tukde teen dabbon me
 > 2. marks string hai: jodne se pehle kya karna?
@@ -855,16 +937,19 @@ map<string, int> totalMarks(vector<string> &lines) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1086 High Five
 
 
-████████████████████████████████████████████████
 
-### ▸ SHIFT MINUTES  (03/14, HH:MM)
+████████████████
+
+### ▸ SHIFT MINUTES  (03/14, HH:MM)  = CSV MARKS ka bhai
 
 **SAWAAL** Guard ki shift ka start aur end "HH:MM" (24 ghante ki ghadi) me diya hai. Shift raat 12 ke paar bhi ja sakti hai. Shift kitne minute ki hai, wo lautao.
 
 - **e.g.** `"22:30", "01:15" -> 165`
 - **kyun:** 22:30 se 24:00 = 90 minute, 00:00 se 01:15 = 75 minute, 90 + 75 = 165
+- **aur e.g.** `"10:00", "10:00" -> 0` · `"23:59", "00:01" -> 2`
 
 **SAAR**
 ```
@@ -879,7 +964,13 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
   minus nahi:   1050 - 540 = 510 -> +1440 = 1950 -> %1440 = 510   (% se extra din wapas hata)
 ```
 
-> [!TIP]
+**JOD ↑** upar CSV MARKS ka bhai.
+- CSV me line ko comma pe toda. Yahan "HH:MM" kis pe todoge, aur tukdon ka kya karoge ki ghatana aasaan ho?
+- copy pe "22:00", "02:00" chala: ghadi pe gin ke kitne minute, aur seedha ghatane pe kya aata?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. "22:30" aur "01:15" likh; HH aur MM me tod (kis pe?)
 > 2. dono ko minute me badal
@@ -930,4 +1021,6 @@ string ans = (H < 10 ? "0" : "") + to_string(H) + ":" + (M < 10 ? "0" : "") + to
 // "00:10", m = -20 :  (10 - 20 + 1440) % 1440 = 1430 -> 1430/60 = 23, 1430%60 = 50 -> "23:50"
 // "23:45", m = +30 :  (1425 + 30 + 1440) % 1440 = 15 -> 15/60 = 0, 15%60 = 15     -> "00:15"
 ```
+
+**Milte-julte (mann ho to):** LC-539 Minimum Time Difference · LC-2224 Minimum Number of Operations to Convert Time
 

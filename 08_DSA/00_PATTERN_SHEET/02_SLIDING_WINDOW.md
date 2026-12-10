@@ -13,7 +13,7 @@
 >
 > · SIZE condition pe (sum/distinct/repeat/product) -> WHILE (jab tak invalid, ek se zyada nikal sakte).  [baaki sab]
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - dono sawaal me k ek hi cheez hai: Max-Sum-of-K me nums = [2,1,5], k = 2 · Product < K me nums = [1,1,10], k = 10. dono me window ki bracket bana ke dry run kar: pehle me window kitni badi rehti, k se kya rishta? doosre me k se kya milate ho, lambai ya guna? j = 2 pe kitne nikaalne pade? dekh kahan ek nikalna kaafi aur kahan baar-baar.
 >
@@ -58,7 +58,7 @@
 
 ### Kab NAHI, aur ek edge
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - jab number minus bhi hon, sum wali window: nums = [4,-2,1], sabse lambi subarray jiska sum <= 3. window chala, sum 3 se bada hote hi left se nikaal: kitni lambai mili? ab saare subarray ka sum haath se likh: [4,-2,1] ka sum kitna? window ne kya chhoda, baad me aaya -2 sum ko kya kar deta hai? dekh.
 > - size fix ho to bhi toot-ta hai kya: wahi nums = [4,-2,1], size 2 ki window ka sabse bada sum dry run kar, haath se nikaale jawab se milao. dekh.
@@ -70,7 +70,7 @@
 >
 > </details>
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - shrink me ginti 0 ho jaaye to map me us key ka kya: fruits = [1,2,3], zyada se zyada 2 alag type. mp ka column bana, dry run kar: j = 2 pe left se 1 nikla, mp me 1 ki ginti kitni bachi? ab mp.size() kitna dikhata, aur window me asal me kitne alag type? dekh.
 >
@@ -86,14 +86,17 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ LC-3 LONGEST SUBSTRING NO-REPEAT  = variable window + freq-map
+### ▸ LONGEST SUBSTRING NO-REPEAT (LC-3)
 
 **SAWAAL**  `"abcabcbb" -> 3`. Sabse lambi substring jisme koi char repeat na ho.
 kyun: "abc" me teeno alag = 3; agla a aate hi repeat, isse lamba koi substring nahi
+- **aur e.g.** `"bbbbb" -> 1` · `"pwwkew" -> 3` · `"" -> 0`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: s = "abba" (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -150,16 +153,25 @@ int lengthOfLongestSubstring(string s) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1695 Maximum Erasure Value
 
 
-████████████████████████████████████████████████
 
-### ▸ LC-424 CHAR REPLACEMENT (LONGEST)  = variable window + freq-map (k badal sakte)
+████████████████
+
+### ▸ CHAR REPLACEMENT (LONGEST) (LC-424)  = NO-REPEAT ka bhai
 **SAWAAL**  `"AABABBA", k=1 -> 4`. Max k char badal ke sabse lambi window jisme sab same.
 
 kyun: "AABA" (index 0..3) me ek B ko A banao -> "AAAA" = 4
+- **aur e.g.** `"ABAB", k=2 -> 4` · `"AAAB", k=0 -> 3`
 
-> [!TIP]
+**JOD ↑** upar NO-REPEAT ka bhai.
+- No-repeat me window kab kharab hoti thi? Yahan k akshar badal sakte ho, to window kab kharab maanoge?
+- copy pe "ABAB", k = 1 chala: har j pe window likh, usme kitne akshar badalne padte, aur kab window chhoti karni padi?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: s = "AABABBA", k = 1 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -218,16 +230,25 @@ int characterReplacement(string s, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-2024 Maximize the Confusion of an Exam
 
 
-████████████████████████████████████████████████
 
-### ▸ LC-1004 MAX CONSECUTIVE ONES III  = LC-3 ka bhai: variable window + zeros-count (k flips)
+████████████████
+
+### ▸ MAX CONSECUTIVE ONES III (LC-1004)  = NO-REPEAT ka bhai
 **SAWAAL**  `[1,1,1,0,0,0,1,1,1,1,0], k=2 -> 6`. Max k zero ko 1 bana ke sabse lambi 1 ki line.
 
 kyun: index 4..9 = 0,0,1,1,1,1: do zero flip -> 6 lagaatar 1
+- **aur e.g.** `[0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k=3 -> 10` · `[0,0,0], k=0 -> 0`
 
-> [!TIP]
+**JOD ↑** upar NO-REPEAT ka bhai.
+- No-repeat me map me akshar gine. Yahan window kharab hai ya nahi, ye jaanne ke liye kya ginna kaafi hai?
+- copy pe [1,0,1,0,1], k = 1 chala: har j pe window aur ab tak ki sabse lambi lambai likh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [1,0,0,1], k = 1 (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -285,16 +306,25 @@ int longestOnes(vector<int> &nums, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-485 Max Consecutive Ones · LC-1493 Longest Subarray of 1's After Deleting One Element
 
 
-████████████████████████████████████████████████
 
-### ▸ FRUIT INTO BASKETS  = longest subarray with AT MOST 2 DISTINCT
+████████████████
+
+### ▸ FRUIT INTO BASKETS (LC-904)  = NO-REPEAT ka bhai
 **SAWAAL**  `[1,2,3,2,2] -> 4`. 2 basket, har basket me ek type. Lagaatar pedon ki sabse lambi line.
 
 kyun: [2,3,2,2] me sirf 2 type (2,3) = 4; shuru wala 1 jodo to 3 type ho jaate
+- **aur e.g.** `[1,2,1] -> 3` · `[0,1,2,2] -> 3`
 
-> [!TIP]
+**JOD ↑** upar NO-REPEAT ka bhai.
+- No-repeat me window tab kharab jab ek akshar do baar aaya. Yahan kharab kab, aur wo map se kaise dikhega?
+- copy pe [0,1,2,2] chala: kis j pe teesra type aaya, aur left se kitne nikaalne pade?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: fruits = [1,2,1,3] (jawab 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -350,16 +380,25 @@ int totalFruit(vector<int> &fruits) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-159 Longest Substring with At Most Two Distinct Characters
 
 
-████████████████████████████████████████████████
 
-### ▸ LONGEST AT-MOST-K DISTINCT  = FRUIT ka GENERAL version (2 ki jagah k)
+████████████████
+
+### ▸ LONGEST AT-MOST-K DISTINCT (LC-340)  = FRUIT ka bhai
 **SAWAAL**  `"eceba", k=2 -> 3`. Sabse lambi substring jisme zyada se zyada k alag char.
 
 kyun: "ece" me sirf e,c (2 alag) = 3; "eceb" me 3 alag ho jaate
+- **aur e.g.** `"aa", k=1 -> 2` · `"abaccc", k=2 -> 4`
 
-> [!TIP]
+**JOD ↑** upar FRUIT ka bhai.
+- Fruit me zyada se zyada 2 type. Yahan k type: code me kya badlega, kya wahi rahega?
+- copy pe "aabcb", k = 2 chala: har j pe window aur usme alag akshar ki ginti likh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "eceba" likh; mp ka column
 > 2. fruit wala kadam-kadam chala, zyada se zyada 2 alag
@@ -403,19 +442,28 @@ int longestKDistinct(string s, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-2958 Length of Longest Subarray With at Most K Frequency
 
 
-████████████████████████████████████████████████
 
-### ▸ LC-992 SUBARRAYS WITH EXACTLY K DISTINCT  = FRUIT (atMost-k) x2, ghata do  [exactly-K trick]
+████████████████
+
+### ▸ SUBARRAYS WITH EXACTLY K DISTINCT (LC-992)  = FRUIT ka bhai
 **SAWAAL**  `[1,2,1,2,3], k=2 -> 7`. Kitne lagaatar subarray hain jinme theek k alag number hon.
+- **aur e.g.** `[1,2,1,3,4], k=3 -> 3` · `[1,1,1], k=1 -> 6`
 
 **SAAR**
 ```
    atMostK = fruit ka code, bas max ki jagah COUNT (ans += j-i+1).
 ```
 
-> [!TIP]
+**JOD ↑** upar FRUIT / AT-MOST-K ka bhai.
+- Upar "zyada se zyada k alag" wali sabse lambi window thi. Yahan "theek k alag" wale kitne: kis j pe window chhoti karni hai, ye theek k pe saaf tay hota hai?
+- copy pe [1,2,1], k = 2: saare subarray haath se likh, har ek ke alag number gin. "zyada se zyada 2" wale kitne, "theek 2" wale kitne?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [1,2,1,2,3], k = 2 (jawab 7). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -497,16 +545,19 @@ int subarraysWithKDistinct(vector<int> &nums, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-930 Binary Subarrays With Sum · LC-1248 Count Number of Nice Subarrays
 
 
-████████████████████████████████████████████████
 
-### ▸ LC-1208 EQUAL SUBSTRING WITHIN BUDGET  = longest-subarray-sum <= k (string ke bhes me)
+████████████████
+
+### ▸ EQUAL SUBSTRING WITHIN BUDGET (LC-1208)  = MAX CONSECUTIVE ONES III ka bhai
 **SAWAAL**  `s="abcd", t="bcdf", maxCost=3 -> 3`. s ke char ko t me badalne ki cost `|s[i]-t[i]|`. Kul cost budget ke andar, sabse lambi window.
 
 kyun: cost = [1,1,1,2]; pehle 3 ka 1+1+1 = 3 <= 3; chaaron ka 5 > 3
 
 e.g. s="abcd", t="cdef", maxCost=3 -> 1
+- **aur e.g.** `s="abcd", t="acde", maxCost=0 -> 1` · `s="krrgw", t="zjxss", maxCost=19 -> 2`
 
 ```
   s      a  b  c  d
@@ -518,7 +569,13 @@ e.g. s="abcd", t="cdef", maxCost=3 -> 1
   t="cdef": cost 2 2 2 2 -> do saath = 4 > 3, akela 2 hi chalta -> 1
 ```
 
-> [!TIP]
+**JOD ↑** upar MAX CONSECUTIVE ONES III ka bhai.
+- Wahan window me zero gine aur k se milaya. Yahan window me kya jodoge, aur kis se milaoge?
+- copy pe s = "ab", t = "cd", maxCost = 2 chala: pehle cost ki line bana, phir window chala.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "abcd" aur t = "bcdf" ek ke neeche ek likh
 > 2. teesri line: har jagah ka cost nikaal (s aur t ka farak)
@@ -552,14 +609,17 @@ int equalSubstring(string s, string t, int maxCost) {
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ LC-209 MIN SUBARRAY LEN (>=TARGET)  = SHORTEST window (longest se ULTA)
+### ▸ MIN SUBARRAY LEN (>=TARGET) (LC-209)
 **SAWAAL**  `target=7, [2,3,1,2,4,3] -> 2` ([4,3]). Positive numbers, sum >= target wala sabse chhota subarray.
 
 kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
+- **aur e.g.** `target=4, [1,4,4] -> 1` · `target=11, [1,1,1,1,1,1,1,1] -> 0`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [1,2,1], target = 3 (jawab 2). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -620,6 +680,8 @@ int minSubArrayLen(int target, vector<int> &nums) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-862 Shortest Subarray with Sum at Least K (minus number, dhaancha alag)
+
 ---
 
 
@@ -627,14 +689,17 @@ int minSubArrayLen(int target, vector<int> &nums) {
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ MAX SUM OF K (FIXED)  = fixed window size-k + running sum
+### ▸ MAX SUM OF K (FIXED)
 **SAWAAL**  `[2,1,5,1,3,2], k=3 -> 9`. Har size-k window ka sum, sabse bada.
 
 kyun: window sums 8, 7, 9, 6 -> max 9 (5+1+3)
+- **aur e.g.** `[1,9,-1,-2,7,3,-1,2], k=4 -> 13` · `[5], k=1 -> 5`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [-1,-2,-3], k = 2 (jawab -3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -684,21 +749,30 @@ int maxSumK(vector<int> &nums, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-643 Maximum Average Subarray I · LC-1343 Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold
 
 
-████████████████████████████████████████████████
 
-### ▸ LC-1423 MAX POINTS FROM CARDS  = MAX-SUM-SIZE-K (01) + COMPLEMENT-twist
+████████████████
+
+### ▸ MAX POINTS FROM CARDS (LC-1423)  = MAX SUM OF K ka bhai
 **SAWAAL**  `[1,2,3,4,5,6,1], k=3 -> 12` (peeche se 5+6+1). Dono kinaron se kul k card lo, sum sabse bada.
 
 kyun: back se 3 = 1+6+5 = 12; front 3 = 6, mix (1+2+1 = 4, 1+1+6 = 8) kam
+- **aur e.g.** `[2,2,2], k=2 -> 4` · `[9,7,7,9,7,7,9], k=7 -> 55` · `[1,1000,1], k=1 -> 1`
 
 **SAAR**
 ```
 Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 ```
 
-> [!TIP]
+**JOD ↑** upar MAX SUM OF K ka bhai.
+- Max sum of k me lagaatar k ka sabse bada jod tha. Yahan liye hue card lagaatar hain? jo nahi liye, wo kaise pade hain?
+- copy pe [5,1,1,5], k = 2 chala: kinaron se 2 lene ke saare tarike likh, har tarike me bache card kahan aur kitne?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [1,2,3,4,5,6,1], k = 3 (jawab 12). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -801,17 +875,26 @@ int maxScore(vector<int> &nums, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1658 Minimum Operations to Reduce X to Zero
 
 
-████████████████████████████████████████████████
 
-### ▸ LC-219 CONTAINS DUPLICATE II  = fixed-window (size k) + HashSet
+████████████████
+
+### ▸ CONTAINS DUPLICATE II (LC-219)  = MAX SUM OF K ka bhai
 **SAWAAL**  `[1,2,3,1], k=3 -> true`. Do barabar number jinka index ka farak <= k.
 
 kyun: index 0 aur 3 dono pe 1, farak 3 <= 3
   k=0: |i-j|<=0 matlab same index, jodi ban hi nahi sakti
+- **aur e.g.** `[1,0,1,1], k=1 -> true` · `[1,2,3,1,2,3], k=2 -> false`
 
-> [!TIP]
+**JOD ↑** upar MAX SUM OF K ka bhai.
+- Max sum of k me window ka sum rakha. Yahan window me kya rakhoge ki "ye number pichhle k me dikha?" turant pata chale?
+- copy pe [1,2,1], k = 1 chala: har j pe window me kaun-kaun hai, likh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [1,2,3,1], k = 2 (jawab true). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -867,6 +950,8 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-217 Contains Duplicate · LC-220 Contains Duplicate III
+
 ---
 
 
@@ -874,14 +959,17 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ SUBARRAY PRODUCT < K  = variable window + COUNT (running product)
+### ▸ SUBARRAY PRODUCT < K (LC-713)
 **SAWAAL**  `[10,5,2,6], k=100 -> 8`. Positive numbers, kitne subarray jinka guna k se kam.
 
 kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam nahi
+- **aur e.g.** `[1,2,3], k=0 -> 0` · `[1,1,1], k=2 -> 6`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [10,5,2,6], k = 100 (jawab 8). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -952,6 +1040,8 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-2302 Count Subarrays With Score Less Than K
+
 ---
 
 
@@ -959,17 +1049,20 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ LC-76 MIN WINDOW SUBSTRING (Hard)  -- need-map + COUNT, answer = MIN-track, loop ke ANDAR
+### ▸ MIN WINDOW SUBSTRING (LC-76, Hard)
 **SAWAAL**  `s="ADOBECODEBANC", t="ABC" -> "BANC"`. s ki sabse chhoti window jisme t ke saare akshar utni hi baar hon jitni baar t me hain (count ke saath; t="AA" ho to do A chahiye). Na mile to "".
 
 kyun: "ADOBEC" (6) bhi A,B,C rakhta, par "BANC" (4) sabse chhota
+- **aur e.g.** `s="a", t="a" -> "a"` · `s="a", t="aa" -> ""`
 
 **FAMILY** need-map + COUNT (t ke SAARE char chahiye -- --/++ MIRROR):
 LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-ANDAR · LC-1358 loop-BAAD).
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: s = "DA", t = "A" (jawab "A"). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -1033,16 +1126,25 @@ string minWindow(string s, string t) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1234 Replace the Substring for Balanced String
 
 
-████████████████████████████████████████████████
 
-### ▸ LC-1358 SUBSTRINGS WITH ALL THREE (a, b, c)  = LC-76 ka SAME code, answer = COUNT, loop ke BAAD
+████████████████
+
+### ▸ SUBSTRINGS WITH ALL THREE (a, b, c) (LC-1358)  = MIN WINDOW ka bhai
 **SAWAAL**  `"abcabc" -> 10`. Kitne substring jinme a, b, c teeno.
 
 e.g. "aaacb" -> 3 · kyun: "aaacb", "aacb", "acb" me teeno; "cb" ya usse chhote me a nahi = 3
+- **aur e.g.** `"abc" -> 1`
 
-> [!TIP]
+**JOD ↑** upar MIN WINDOW ka bhai.
+- Min window me t ke saare akshar wali sabse chhoti window chahiye thi. Yahan t kya hai, aur jawab lambai hai ya ginti?
+- copy pe "abc" chala: shrink ke baad i kahan khada, aur kaunse start wale substring me teeno the?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: s = "aaacb" (jawab 3). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -1116,6 +1218,8 @@ int numberOfSubstrings(string s) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-2962 Count Subarrays Where Max Element Appears at Least K Times
+
 ---
 
 
@@ -1123,19 +1227,22 @@ int numberOfSubstrings(string s) {
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ LC-438 FIND ALL ANAGRAMS  = FIXED window (p ki length) + do map ki ginti (PARENT)  = LC-76 ka bhai
+### ▸ FIND ALL ANAGRAMS (LC-438)  = MIN WINDOW ka bhai
 **SAWAAL**  `s="cbaebabacd", p="abc" -> [0,6]`. s me p ke saare anagram ki start index.
 
 kyun: s[0..2]="cba" aur s[6..8]="bac" dono "abc" ke anagram
+- **aur e.g.** `s="abab", p="ab" -> [0,1,2]`
 
 **SAAR**
 ```
 LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badhao; yahan DO map.
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: s = "cab", p = "ab" (jawab [1]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -1200,16 +1307,25 @@ vector<int> findAnagrams(string s, string p) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-30 Substring with Concatenation of All Words
 
 
-████████████████████████████████████████████████
 
-### ▸ LC-567 PERMUTATION IN STRING  = FIND-ALL-ANAGRAMS ka EXACT same code
+████████████████
+
+### ▸ PERMUTATION IN STRING (LC-567)  = FIND ALL ANAGRAMS ka bhai
 **SAWAAL**  `s1="ab", s2="eidbaooo" -> true`. Kya s2 me s1 ka koi anagram (permutation) lagaatar substring ban ke maujood hai? true ya false.
 
 kyun: s2[3..4]="ba" = "ab" ka permutation
+- **aur e.g.** `s1="ab", s2="eidboaoo" -> false`
 
-> [!TIP]
+**JOD ↑** upar FIND ALL ANAGRAMS ka bhai.
+- Find all anagrams me har mile pe start index jodte gaye. Yahan kya lautana hai, aur mila to aage chalna zaroori hai?
+- copy pe s1 = "ab", s2 = "eidboaoo" chala: har window ki ginti s1 ki ginti se mili?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: s1 = "ab", s2 = "xba" (jawab true). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -1268,10 +1384,11 @@ bool checkInclusion(string s1, string s2) {
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ LC-239 SLIDING WINDOW MAXIMUM  = monotonic DEQUE of INDICES (monotonic stack + front-expiry)
+### ▸ SLIDING WINDOW MAXIMUM (LC-239)
 **SAWAAL**  `[1,3,-1,-3,5,3,6,7], k=3 -> [3,3,5,5,6,7]`. Har k size ki window ka sabse bada number lautao.
+- **aur e.g.** `[1], k=1 -> [1]` · `[9,11], k=2 -> [11]` · `[4,-2], k=2 -> [4]`
 
 ```
   [1   3  -1] -3   5   3   6   7      max 3
@@ -1309,7 +1426,9 @@ front (baaye) se purana nikalta  ·  back (daaye) se chhote nikalte, naya aata
 ans = [3, 3, 5, 5, 6, 7]
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [3,1,2], k = 2 (jawab [3,2]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -1370,5 +1489,7 @@ vector<int> maxSlidingWindow(vector<int> &nums, int k) {
     return ans;
 }
 ```
+
+**Milte-julte (mann ho to):** LC-1438 Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit
 
 

@@ -10,7 +10,7 @@
 
 ### 2 EDGE
 
-> [!TIP]
+> [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - Sabse pehle map me kya rakhna: nums = [3], K = 3. map ka dabba aur sum ka dabba bana, map bilkul khaali se shuru kar, dry run kar: sum 3 hua, sum - K map me mila? count kitna aaya, aur [3] khud K hai ya nahi? ab map me pehle se 0 ek baar likh ke chala. dekh.
 >
@@ -24,16 +24,19 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ PIVOT INDEX
+### ▸ PIVOT INDEX (LC-724)
 
 **SAWAAL** Ek array diya hai. Wo pehla index lautao jahan uske baayi taraf ke sabhi numbers ka jod, daayi taraf ke sabhi numbers ke jod ke barabar ho. Us index ka apna number kisi bhi taraf nahi gina jaata. Aisa index na mile to -1.
 
 - **e.g.** `[1,7,3,6,5,6] -> 3`
 - **kyun:** index 3 (6): left 1+7+3 = 11, right 5+6 = 11
+- **aur e.g.** `[1,2,3] -> -1` · `[2,1,-1] -> 0`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,2,1] ke teen dabbe bana, neeche index likh.
 > 2. har i pe left ka jod aur right ka jod chahiye. har i pe dono dobara ginoge? kaunsi cheez ek baar pehle nikaal lo ki right bina gine mil jaaye? shuru me left me kuch hai?
@@ -69,18 +72,27 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1991 Find the Middle Index in Array
 
 
-████████████████████████████████████████████████
 
-### ▸ PRODUCT EXCEPT SELF (LC-238)  = PIVOT jaisa "assign PEHLE, update BAAD", 2 pass
+████████████████
+
+### ▸ PRODUCT EXCEPT SELF (LC-238)  = PIVOT ka bhai
 
 **SAWAAL** Ek array diya hai. Har index i ke liye ans[i] = baaki sabhi numbers ka guna (nums[i] ko chhod ke). Bhaag (division) nahi lagana, O(n) me karna hai.
 
 - **e.g.** `[1,2,3,4] -> [24,12,8,6]`
 - **kyun:** ans[1] = left 1 x right 3x4=12 -> 12; ans[0] = 2x3x4 = 24
+- **aur e.g.** `[-1,1,0,-3,3] -> [0,0,9,0,0]` · `[2,3] -> [3,2]`
 
-> [!TIP]
+**JOD ↑** upar PIVOT ka bhai.
+- Pivot me left ka jod rakha aur khud ko check ke baad joda. Yahan left aur right ka guna chahiye: khud ko kab milaoge?
+- copy pe [2,3] chala: har index pe left ka guna aur right ka guna alag-alag likh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [2,3,4] likh. neeche left[] ke teen khaali dabbe aur prod ka dabba bana. index 0 ke baayi kaun hai, to prod kis se shuru?
 > 2. i = 0: left[0] me kya aana chahiye (sirf baayi walon ka guna)? prod me nums[0] kab milaoge, left[0] likhne se pehle ya baad? dono kram chala ke dekh.
@@ -128,22 +140,27 @@ vector<int> productExceptSelf(vector<int> &nums) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-2574 Left and Right Sum Differences
+
 ---
 
 ── (STANDALONE — apni alag trick) ──
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ HIGHEST ALTITUDE  = running sum + max (simple prefix)
+### ▸ HIGHEST ALTITUDE (LC-1732)
 
 **SAWAAL** Ek cyclist 0 altitude se shuru karta hai. gain[i] batata hai ki agle point tak altitude kitni badhi ya ghati. Raste me sabse unchi altitude kitni thi, wo lautao.
 
 - **e.g.** `[-5,1,5,0,-7] -> 1`
 - **kyun:** altitude 0, -5, -4, 1, 1, -6 -> max 1
+- **aur e.g.** `[-4,-3,-2,-1,4,3,2] -> 0` · `[1,2] -> 3`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. gain = [-2,3] likh. sum aur maxi ke do dabbe bana. cyclist kis altitude se shuru karta, dono dabbe kis se shuru?
 > 2. i = 0: sum me gain[0] jod, maxi me dono me bada rakh.
@@ -173,18 +190,27 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1480 Running Sum of 1d Array
 
 
-████████████████████████████████████████████████
 
-### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)  = SUBARRAY-SUM-K + REMAINDER-key
+████████████████
+
+### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)  = SUBARRAY SUM = K ka bhai
 
 **SAWAAL** Ek array (plus aur minus dono) aur ek number k diya hai. Kitne lagaatar subarray hain jinka jod k se poora kat jaaye (sum % k == 0), wo ginti lautao.
 
 - **e.g.** `[1,2,3], k=3 -> 3`
 - **kyun:** [3]=3, [1,2]=3, [1,2,3]=6 -> teeno 3 se divide; [1],[2],[2,3]=5 nahi
+- **aur e.g.** `[4,5,0,-2,-3,1], k=5 -> 7` · `[5], k=9 -> 0`
 
-> [!TIP]
+**JOD ↑** 03 HASHING ke SUBARRAY SUM = K ka bhai.
+- Wahan map me sum rakha aur sum - k dhoondha. Yahan "k se poora kate" chahiye: map me kya rakhoge, kya dhoondhoge?
+- copy pe [4,5,0], k = 5 chala: har i pe sum aur uska 5 wala bacha likh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [2,-3], k = 3 (jawab 1). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -225,18 +251,27 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 }
 ```
 
+**Milte-julte (mann ho to):** LC-523 Continuous Subarray Sum
 
 
-████████████████████████████████████████████████
 
-### ▸ COUNT SUBARRAYS WITH XOR = K  = SUBARRAY-SUM-K, bas + ki jagah ^
+████████████████
+
+### ▸ COUNT SUBARRAYS WITH XOR = K  = SUBARRAY SUM = K ka bhai
 
 **SAWAAL** Ek array aur ek number k diya hai. Kitne lagaatar subarray hain jinke saare numbers ka XOR theek k ke barabar ho, wo ginti lautao.
 
 - **e.g.** `[4,2,2,6,4], k=6 -> 4`
 - **kyun:** [4,2]=6, [2,2,6]=6, [6]=6, [4,2,2,6,4]=6 (4^4 aur 2^2 kat gaye) = 4
+- **aur e.g.** `[5,6,7,8,9], k=5 -> 2` · `[1,1,1], k=1 -> 4`
 
-> [!TIP]
+**JOD ↑** upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
+- Subarray sum = k me beech ka jod = abhi ka sum - peeche ka sum. XOR me ye "ghatana" kaise hoga?
+- copy pe [4,2,2], k = 2 chala: har i pe abhi tak ka XOR likh, phir dekh kaunse tukdon ka XOR 2 hai.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [5], k = 0 (jawab 0). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -267,11 +302,13 @@ int subarrayXorK(vector<int> &nums, int k) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1442 Count Triplets That Can Form Two Arrays of Equal XOR
 
 
-████████████████████████████████████████████████
 
-### ▸ COUNT SUBARRAYS WITH MAX == K  = BOUNDARY-index (2 pointer track, NO stack/SW)
+████████████████
+
+### ▸ COUNT SUBARRAYS WITH MAX == K
 
 **SAWAAL** Ek array aur ek number K diya hai. Kitne lagaatar subarray hain jinka sabse bada number theek K ho (na zyada, na kam), wo ginti lautao.
 
@@ -281,6 +318,7 @@ int subarrayXorK(vector<int> &nums, int k) {
 - **kyun:** 5 = deewar, array do kamron me toota: [3,1] aur [3,2].
 - pehle kamre se [3], [3,1]; doosre se [3], [3,2]  (= 4). [1] aur [2] me 3 hai hi nahi, max kam.
 - koi tukda deewar ke paar nahi jaata -> window chhoti-badi karne ka sawaal hi nahi, har kamra alag gino.
+- **aur e.g.** `[3,3], K=3 -> 3` · `[1,2], K=3 -> 0`
 
 ### tasveer (K se bada = DEEWAR)
 
@@ -322,7 +360,9 @@ answer = 4
 ★ 7-Nov REDO_2 ki galti: lastWall = arr[i] likha (8, 4...)  ->  INDEX chahiye (0, 4...), ginti index se banti
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: arr = [3,1,5,3,2], K = 3 (jawab 4). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -375,18 +415,23 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-795 Number of Subarrays with Bounded Maximum
 
 
-████████████████████████████████████████████████
 
-### ▸ DIFFERENCE ARRAY / RANGE UPDATE (LC-1109 Corporate Flight Bookings)  = prefix-sum ka ULTA · SWEEP-LINE (MEETING ROOMS II) ka sagaa bhai
+████████████████
+
+### ▸ CORPORATE FLIGHT BOOKINGS / RANGE UPDATE (LC-1109)  = MEETING ROOMS II ka bhai
 
 **SAWAAL** n flights hain (1 se n). Har booking [first, last, seats] ka matlab: first se last tak har flight me itni seats book hui. Saari bookings ke baad har flight ki kul booked seats ka array lautao.
 
 - **e.g.** `n=5, [[1,2,10],[2,3,20],[2,5,25]] -> [10,55,45,25,25]`
 - **kyun:** flight 2 = 10+20+25 = 55; flight 3 = 20+25 = 45; flight 4, 5 = sirf 25
+- **aur e.g.** `n=2, [[1,2,10],[2,2,15]] -> [10,25]`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: n = 2, bookings = [[1,2,5]] (jawab [5,5]). Pehle khud bol: sawaal me kaunsi shart, aur us shart ke liye kya chahiye?
 >
@@ -459,5 +504,7 @@ vector<int> corpFlightBookings(vector<vector<int>> &bookings, int n) {
 // FAMILY: range-add · range-flip · car-pooling · "kitne ek-saath"
 //   (JP OA bank me 3-4 baar: "Interval Flip Operations", "Minimum Cores", "Maximum Concurrent Tasks")
 ```
+
+**Milte-julte (mann ho to):** LC-1094 Car Pooling · LC-370 Range Addition
 
 

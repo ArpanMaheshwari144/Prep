@@ -10,18 +10,21 @@
 
 
 
-████████████████████████████████████████████████
+████████████████
 
 #### ── FAMILY: slow/fast OVERWRITE (fast scan, rakhne wala slow pe; teeno same skeleton) ──
 
-### ▸ MOVE ZEROES
+### ▸ MOVE ZEROES (LC-283)
 
 **SAWAAL** Ek array diya hai. Saare 0 ko array ke end me bhejna hai, aur baaki numbers jis kram me the usi kram me rehne chahiye. Naya array nahi banana, isi array me badlaav karna hai (in-place).
 
 - **e.g.** `[0,1,0,3,12] -> [1,3,12,0,0]`
 - **kyun:** non-zero 1,3,12 usi kram me aage aa gaye, dono 0 peeche
+- **aur e.g.** `[0] -> [0]` · `[4,0,5,0,0,6] -> [4,5,6,0,0,0]`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [0,1,0,3] likh, neeche index
 > 2. do ungli bana, slow aur fast. dono shuru me kis khaane pe? likh
@@ -58,18 +61,27 @@ void moveZeroes(vector<int> &nums) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-2460 Apply Operations to an Array · LC-1089 Duplicate Zeros
 
 
-████████████████████████████████████████████████
 
-### ▸ REMOVE DUP (SORTED)  = MOVE ZEROES ka bhai (yahan slow++ PEHLE, overwrite BAAD)
+████████████████
+
+### ▸ REMOVE DUP (SORTED) (LC-26)  = MOVE ZEROES ka bhai
 
 **SAWAAL** Ek SORTED array diya hai jisme kuch number dohraye gaye hain. Har number sirf ek baar rakhna hai, isi array me (in-place). Kitne unique number bache (k), wo lautao. Array ke pehle k khaane me wahi unique number hone chahiye.
 
 - **e.g.** `[0,0,1,1,1,2,2,3,3,4] -> k=5, [0,1,2,3,4,...]`
 - **kyun:** alag numbers sirf 0,1,2,3,4 = 5. sorted hai to dohra hamesha bagal me hota
+- **aur e.g.** `[1,1,2] -> k=2, [1,2,...]` · `[1,2,3] -> k=3, [1,2,3]`
 
-> [!TIP]
+**JOD ↑** upar MOVE ZEROES ka bhai.
+- Move zeroes me fast ne 0 chhoda aur non-zero slow pe rakha. Yahan fast kise chhodega, aur "naya number" kis se milake pehchanoge?
+- copy pe [1,1,2] chala: naya number mila tab slow kis khaane pe khada hai, wahan likhne se kya mitega?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,1,2,3] likh, neeche index
 > 2. pehla number khud unique hai, wahi apni jagah. slow ki ungli usi pe rakh; fast kahan se? likh
@@ -107,18 +119,27 @@ int removeDuplicates(vector<int> &nums) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-80 Remove Duplicates from Sorted Array II
 
 
-████████████████████████████████████████████████
 
-### ▸ REMOVE ELEMENT  = MOVE ZEROES ka bhai (write PEHLE, slow++ BAAD)
+████████████████
+
+### ▸ REMOVE ELEMENT (LC-27)  = MOVE ZEROES ka bhai
 
 **SAWAAL** Ek array aur ek number val diya hai. Array me se val ke saare number hatane hain, isi array me (in-place). Kitne number bache (k), wo lautao. Pehle k khaane me val nahi hona chahiye, unka kram kuch bhi chalega.
 
 - **e.g.** `[0,1,2,2,3,0,4,2], val=2 -> k=5, {0,1,3,0,4}`
 - **kyun:** teen 2 hate, baaki 5 bache
+- **aur e.g.** `[3,2,2,3], val=3 -> k=2, {2,2}` · `[1], val=1 -> k=0`
 
-> [!TIP]
+**JOD ↑** upar MOVE ZEROES aur REMOVE DUP ka bhai.
+- Move zeroes me 0 chhoda, yahan val chhodna hai. Remove dup me slow kis cheez pe khada rehta tha, yahan kis pe khada rahega?
+- copy pe [3,2,2,3], val = 3 chala: ant me slow ki value aur bache number ki ginti, dono likh ke milao.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [3,2,2,3], val = 3 likh, neeche index, val wale khaanon pe gola
 > 2. slow aur fast shuru me kahan? likh
@@ -155,9 +176,11 @@ int removeElement(vector<int> &nums, int val) {
 }
 ```
 
+**Milte-julte (mann ho to):** LC-203 Remove Linked List Elements
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: left/right COMPARE-CONVERGE (dono chhor se andar, har step compare) ──
 
@@ -167,8 +190,11 @@ int removeElement(vector<int> &nums, int val) {
 
 - **e.g.** `"racecar" -> true   "abca" -> false`
 - **kyun:** abca: pehla 'a' = aakhri 'a', par 'b' != 'c'
+- **aur e.g.** `"a" -> true` · `"ab" -> false`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "abca" likh, neeche index, size gin ke likh
 > 2. left kahan se shuru? right aakhri akshar pe: uska index size se nikaal
@@ -201,18 +227,27 @@ bool isPalindrome(string s) {               // sirf lowercase letters wala aasan
 }
 ```
 
+**Milte-julte (mann ho to):** LC-9 Palindrome Number · LC-2108 Find First Palindromic String in the Array
 
 
-████████████████████████████████████████████████
 
-### ▸ VALID PALINDROME (FULL, LC-125)  = SIMPLE wala + sirf alnum, case ignore
+████████████████
+
+### ▸ VALID PALINDROME (FULL, LC-125)  = VALID PALINDROME (SIMPLE) ka bhai
 
 **SAWAAL** Ek string di hai jisme kuch bhi ho sakta hai: space, comma, bade akshar, digit. Sirf letter aur digit gino, aur bade-chhote akshar ko ek jaisa maano. Inhe gin ke string palindrome banti hai ya nahi, true ya false lautao.
 
 - **e.g.** `"A man, a plan, a canal: Panama" -> true     "race a car" -> false`
 - **kyun:** filter + lower = "amanaplanacanalpanama" (palindrome) · "raceacar" (nahi)
+- **aur e.g.** `" " -> true` · `"0P" -> false`
 
-> [!TIP]
+**JOD ↑** upar VALID PALINDROME (SIMPLE) ka bhai.
+- Simple me har akshar gina aur mismatch pe seedha false. Yahan space, comma, bada akshar aaye to kya badlega?
+- copy pe "Ab,a" chala: ',' pe ungli ka kya karoge, aur 'A' aur 'a' ko kaise milaoge?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "a, A" likh, har char ek khaane me, index nikaal. right kis index se shuru?
 > 2. left aur right chhor pe rakh
@@ -255,18 +290,27 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
 }
 ```
 
+**Milte-julte (mann ho to):** LC-917 Reverse Only Letters
 
 
-████████████████████████████████████████████████
 
-### ▸ VALID PALINDROME II  = SIMPLE wala + mismatch pe EK delete (left YA right)
+████████████████
+
+### ▸ VALID PALINDROME II (LC-680)  = VALID PALINDROME (SIMPLE) ka bhai
 
 **SAWAAL** Ek string di hai. Batao ki ye palindrome hai, ya zyada se zyada EK akshar hata ke palindrome ban sakti hai. true ya false lautao.
 
 - **e.g.** `"abca" -> true    "abc" -> false`
 - **kyun:** abca se 'c' hatao -> "aba". abc se koi bhi ek hatao, palindrome nahi banta
+- **aur e.g.** `"aba" -> true` · `"abcca" -> true` · `"abcda" -> false`
 
-> [!TIP]
+**JOD ↑** upar VALID PALINDROME (SIMPLE) ka bhai.
+- Simple me pehle mismatch pe seedha false. Yahan ek akshar hata sakte ho, to pehle mismatch pe kitne raaste khulte hain?
+- copy pe "abcca" chala: pehla mismatch kis index pe, aur har raaste ka bacha hissa kya bana?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "abca" likh, neeche index
 > 2. left/right chhor pe; same hain to dono andar, jab tak same
@@ -300,18 +344,27 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1216 Valid Palindrome III
 
 
-████████████████████████████████████████████████
 
-### ▸ REVERSE VOWELS
+████████████████
+
+### ▸ REVERSE VOWELS (LC-345)  = VALID PALINDROME (FULL) ka bhai
 
 **SAWAAL** Ek string di hai. Usme sirf vowels (a e i o u, bade bhi) ka kram ulta karna hai. Baaki saare akshar apni jagah pe hi rehne chahiye. Nayi string lautao.
 
 - **e.g.** `"hello" -> "holle"`
 - **kyun:** vowels e, o -> ulte o, e. h l l jahan the wahin
+- **aur e.g.** `"leetcode" -> "leotcede"` · `"IceCreAm" -> "AceCreIm"`
 
-> [!TIP]
+**JOD ↑** upar VALID PALINDROME (FULL) ka bhai.
+- FULL me jo akshar ginti me nahi tha, uski ungli aage badhi. Yahan kaun ginti me nahi, aur dono ungli kaam ke akshar pe hon to milane ki jagah kya karna hai?
+- copy pe "leetcode" chala: har kadam left aur right kis akshar pe ruke, likh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "hEllo" likh, neeche index
 > 2. sawaal padh: kaun-kaun vowel hain? 'E' bada hai, us pe gola lagega? gola laga
@@ -360,18 +413,21 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 }
 ```
 
+**Milte-julte (mann ho to):** LC-344 Reverse String · LC-541 Reverse String II
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 #### ── FAMILY: left/right by-VALUE decision (sum / area ki value dekh ke kaunsa pointer chale) ──
 
-### ▸ CONTAINER MOST WATER
+### ▸ CONTAINER MOST WATER (LC-11)
 
 **SAWAAL** height[] me khadi lines ki unchai di hai. Koi bhi do line chuno. Unke beech jitna paani rukega wo = chhoti line ki unchai x dono ke beech ki doori. Sabse zyada kitna paani rok sakte ho, wo lautao.
 
 - **e.g.** `[1,8,6,2,5,4,8,3,7] -> 49`
 - **kyun:** index 1 (8) aur index 8 (7): min 7 x doori 7 = 49
+- **aur e.g.** `[1,1] -> 1` · `[4,3,2,1,4] -> 16`
 
 
 ```
@@ -390,7 +446,9 @@ sirf do line (1 aur 8) chuni, beech wali lines paani nahi rokti (wo bas khadi ha
 paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 >
 > Copy pe likh: height = [1,5,4,5] (jawab 10). Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
@@ -442,16 +500,23 @@ int maxArea(vector<int> &height) {
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ TWO SUM II (SORTED)  = left/right by-VALUE (unsorted two sum = hashmap)
+### ▸ TWO SUM II (SORTED) (LC-167)  = CONTAINER ka bhai
 
 **SAWAAL** Ek SORTED array aur ek target diya hai. Wo do number dhoondho jinka jod target ke barabar ho, aur unke index lautao. Index 1 se gine jaate hain (1-based), 0 se nahi.
 
 - **e.g.** `[2,7,11,15], target=9 -> [1,2]`
 - **kyun:** 2 + 7 = 9, wo 1st aur 2nd number hain
+- **aur e.g.** `[2,3,4], target=6 -> [1,3]` · `[-1,0], target=-1 -> [1,2]`
 
-> [!TIP]
+**JOD ↑** upar CONTAINER ka bhai.
+- Container me area dekh ke tay kiya ki kaunsi ungli hile. Yahan kya dekh ke tay karoge?
+- copy pe [2,3,4], target = 6 chala: jod chhota aaya to kaunsi ungli hilane se jod badhta hai, badi wali ya chhoti wali?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. nums = [1,3,4,6], target = 9 likh, upar 0-based index, neeche 1-based
 > 2. left aur right kahan se? likh
@@ -492,18 +557,27 @@ vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hash
 }
 ```
 
+**Milte-julte (mann ho to):** LC-1 Two Sum · LC-653 Two Sum IV - Input is a BST
 
 
-████████████████████████████████████████████████
 
-### ▸ SUM OF SQUARE NUMBERS  = TWO SUM II jaisa (2 number ki jodi), low=0 high=sqrt(c)
+████████████████
+
+### ▸ SUM OF SQUARE NUMBERS (LC-633)  = TWO SUM II ka bhai
 
 **SAWAAL** Ek number c diya hai. Batao ki kya aise do poore number a aur b hain jinke liye a\*a + b\*b = c ho. true ya false lautao.
 
 - **e.g.** `5 -> true    3 -> false`
 - **kyun:** 5 = 1\*1 + 2\*2. 3 kisi bhi do square ka jod nahi
+- **aur e.g.** `4 -> true` · `11 -> false`
 
-> [!TIP]
+**JOD ↑** upar TWO SUM II ka bhai.
+- Two sum II me ungliyan array ke dono sire pe thi. Yahan array diya hi nahi: dono ungli kis number line pe, kahan se kahan tak?
+- copy pe c = 10 chala: har kadam low, high aur unke square ka jod likh, kahan mila?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. c = 5: high kahan tak ja sakta? c ka sqrt nikaal, line pe 0 se wahan tak number likh
 > 2. low aur high kahan? likh
@@ -542,276 +616,27 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 }
 ```
 
-
-
-████████████████████████████████████████████████
-
-#### ── FAMILY: fill-from-END (result peeche se bharo, bada element end me) ──
-
-### ▸ SQUARES OF SORTED ARR
-
-**SAWAAL** Ek SORTED array diya hai jisme minus number bhi ho sakte hain. Har number ka square nikaalo, aur jawab wala array bhi sorted hona chahiye. Dobara sort() nahi lagana, ek hi baar me (O(n)) karna hai.
-
-- **e.g.** `[-4,-1,0,3,10] -> [0,1,9,16,100]`
-- **kyun:** -4 ka square 16 hai, isliye sabse bade square dono SIRE pe hote, beech me nahi
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [-4,-1,0,3] likh, neeche har ka square nikaal
-> 2. sabse bada square kahan hai, chhor pe ya beech me? dekh
-> 3. ans ke 4 khaali dabbe bana. sabse bada kis dabbe me jaayega? k kahan se shuru, likh
-> 4. left/right chhor pe: dono ke square milao. ans[k] me kaunsa jaayega? rakhne ke baad kaun-kaun hile, k kidhar, kaunsi ungli? chala ke dekh
-> 5. har kadam ans dobara likh
-> 6. left == right pe bhi ek number bacha? chalaana hai? ans[0] me kya aaya, dekh
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `left < right`
->   **Copy pe:** nums = [-1,2]: ans ke do khaane. 4 rakhne ke baad left = right = 0. < se ruk gaye: ans[0] me kya hai? -1 ka square gaya kahan? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `left < right`  ->  **Sahi:** `left <= right`  **Kyun:** left==right wala aakhri element bhi `ans[0]` me jaana, `<` se `ans[0]` khaali (`[-1,2] -> [-1,4]`, sahi `[1,4]`).
->
-> </details>
-
-**CODE**
-```cpp
-vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor pe (negative)
-    vector<int> ans(nums.size(), -1);       // size n pehle se: k-- se index pe likho; O(n), sort nahi
-    int left = 0, right = nums.size() - 1, k = nums.size() - 1;   // ★ k = n-1 : sabse bada aakhri slot me
-    // ★ <= (< nahi): left==right wala aakhri element bhi ans[0] me jaana. < se ans[0] khaali ([-1,2] -> [-1,4], sahi [1,4])
-    while (left <= right) {
-        if (nums[left] * nums[left] <= nums[right] * nums[right]) {
-            ans[k] = nums[right] * nums[right];   // bada square aakhri khaali slot pe
-            right--;
-            k--;                            // likho, phir peeche
-        }
-        else {
-            ans[k] = nums[left] * nums[left];     // left bada (negative tha), uska square peeche
-            left++;
-            k--;
-        }
-    }
-    return ans;
-}
-```
+**Milte-julte (mann ho to):** LC-367 Valid Perfect Square
 
 
 
-████████████████████████████████████████████████
+████████████████
 
-### ▸ MERGE SORTED ARRAY  = SQUARES jaisa fill-from-END
-
-**SAWAAL** Do sorted array hain. nums1 me pehle m asli number hain aur peeche n khaali jagah (0). nums2 me n number hain. nums2 ko nums1 me hi milana hai (in-place), taaki poora nums1 sorted ho jaaye.
-
-- **e.g.** `nums1=[1,2,3,0,0,0] m=3, nums2=[2,5,6] -> nums1=[1,2,2,3,5,6]`
-- **kyun:** peeche se bharo (khaali jagah peeche hai), sabse bada pehle rakh do
-
-```
-nums1:  1  2  3  _  _  _      _ = khaali jagah (abhi 0 likha, m=3 ke baad n=3)
-nums2:  2  5  6
-peeche se rakhte gaye: 6, 5, 3, 2, 2, 1
-nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
-```
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums1 = [2,3,_] (m = 2), nums2 = [1] (n = 1), jawab [1,2,3]. Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
->
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> khaali jagah peeche hai -> peeche se bharo, bada wala pehle rakho
->
-> </details>
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
-> ```
-> i, j, k                              <- i = m-1, j = n-1, k = m*n-1 ya m+n-1? [2,3,_] me aakhri khaali khaana?
-> while (i >= 0  &&  ya  ||  j >= 0)   <- 3, 2 rakhne ke baad i = -1: || se nums1[-1] padhega?
->     bada wala nums1[k] me, uski ungli--, k--
-> while (i >= 0) ...                   <- zaroori hai? nums1 ke bache kahan pade hain?
-> while (j >= 0)  nums1[k] = nums1[j] ya nums2[j]   <- 1 kis array me bacha tha?
-> ```
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `k = m*n - 1`
->   **Copy pe:** nums1 = [2,3,_], m = 2, n = 1: m*n - 1 kitna? us khaane me abhi kya hai? wahan likha to 3 ka kya hoga? aakhri khaali khaana ka index m aur n se kaise banega? dekh.
-> - Pehle likha tha: `while (i >= 0 || j >= 0)`
->   **Copy pe:** nums1 = [2,3,_], nums2 = [1]: 3 aur 2 rakhne ke baad i = -1, j = 0. || se loop phir chalta: nums1[i] = nums1[-1], wo khaana hai bhi? dekh kab rukna chahiye.
-> - Pehle likha tha: aakhri loop me `nums1[k] = nums1[j]`
->   **Copy pe:** wahi example: loop ke baad nums2 ka 1 bacha, khaana 0 bharna hai. nums1[0] = nums1[j] likha to kya aaya? 1 kis array se aana chahiye tha? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `k = m*n - 1`  ->  **Sahi:** `k = m + n - 1`  **Kyun:** nums1 ka aakhri index `m + n - 1` hai.
-> - `while (i >= 0 || j >= 0)`  ->  **Sahi:** `while (i >= 0 && j >= 0)`  **Kyun:** `||` se koi ek -1 pe pahunch ke bhi padha jaata, -1 index crash.
-> - aakhri loop me `nums1[k] = nums1[j]`  ->  **Sahi:** `nums1[k] = nums2[j]`  **Kyun:** nums2 ke bache abhi copy nahi hue.
->
-> </details>
-
-**CODE**
-```cpp
-void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke end me n khaali
-    int i = m - 1;
-    int j = n - 1;
-    int k = m + n - 1;                      // ★ k = m+n-1 (m*n-1 NAHI) : nums1 ka aakhri index
-    while (i >= 0 && j >= 0) {              // && (|| nahi -> -1 index crash)
-        if (nums1[i] < nums2[j]) {          // jo bada wahi peeche (aage se bharo to zinda element mitta)
-            nums1[k] = nums2[j];
-            j--;
-            k--;
-        }
-        else {                              // nums1[i] bada ya barabar -> wahi aakhri khaali slot pe
-            nums1[k] = nums1[i];
-            i--;
-            k--;
-        }
-    }
-    while (i >= 0) {                        // optional: nums1 ke bache pehle se apni jagah pe hain
-        nums1[k] = nums1[i];
-        i--;
-        k--;
-    }
-    while (j >= 0) {                        // ★ zaroori: nums2[j] (nums1[j] NAHI), ye abhi copy nahi hue
-        nums1[k] = nums2[j];
-        j--;
-        k--;
-    }
-}                                           // in-place: naya array nahi -> O(1) extra, O(m+n)
-```
-
-
-
-████████████████████████████████████████████████
-
-#### ── FAMILY: PARTITION / swap-in-place (category me baanto, galat jagah pe swap) ──
-
-### ▸ SORT COLORS (0,1,2)
-
-**SAWAAL** Ek array me sirf 0, 1 aur 2 hain. Inhe isi array me sort karna hai (pehle saare 0, phir 1, phir 2). sort() nahi lagana, ek hi pass me karna hai.
-
-- **e.g.** `[2,0,2,1,1,0] -> [0,0,1,1,2,2]`
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> Copy pe likh: nums = [1,2,0] (jawab [0,1,2]). Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
->
-> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
->
-> teen hisse banane: 0 aage bhejo, 2 peeche bhejo, 1 beech me rehne do -> teen ungli
->
-> </details>
->
-> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
-> ```
-> low, mid, high                       <- kahan se?
-> while (mid < high  ya  <=)           <- [1,2,0]: mid = high = 1 pe 0 pada hai, wo dekha gaya?
->     if (0)        swap(low, mid), low++, mid++
->     else if (1)   mid++
->     else (2)      swap(mid, high), high--, mid++ karein ya nahi?
->                                      <- high se jo aaya, use kisne dekha?
-> ```
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: `while (mid < high)`
->   **Copy pe:** nums = [2,0,1]: mid < high se chalao. ant me array kya bana? mid aur high ek hi khaane pe the, tab wo khaana dekha gaya? dekh.
-> - Pehle likha tha: 2 pe swap ke baad `mid++`
->   **Copy pe:** nums = [1,2,0]: mid 1 pe 2 -> swap(mid, high) -> [1,0,2], high = 1. ab mid++ kiya to mid = 2: khaana 1 pe jo 0 aaya, use kisne dekha? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - `while (mid < high)`  ->  **Sahi:** `while (mid <= high)`  **Kyun:** high wala cell abhi unknown, use bhi check; `<` se `[2,0,1]` pe `[1,0,2]` reh jaata.
-> - 2 pe swap ke baad `mid++`  ->  **Sahi:** sirf `high--`, `mid` wahin  **Kyun:** high se aaya element unknown, dobara check.
->
-> </details>
-
-**CODE**
-```cpp
-void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
-    int low = 0;
-    int mid = 0;
-    int high = nums.size() - 1;
-    // ★ <= (< nahi): high wala cell abhi UNKNOWN, use bhi check. [2,0,1] pe < se [1,0,2] reh jaata
-    while (mid <= high) {
-        if (nums[mid] == 0) {
-            swap(nums[low], nums[mid]);
-            low++;
-            mid++;                          // mid++ bhi: low se aaya element pehle hi check ho chuka
-        }
-        else if (nums[mid] == 1)
-            mid++;                          // sirf mid++
-        else if (nums[mid] == 2) {
-            swap(nums[mid], nums[high]);
-            high--;                         // ★ mid++ NAHI: high se aaya element unknown, dobara check
-        }
-    }
-}
-```
-
-
-
-████████████████████████████████████████████████
-
-### ▸ SORT ARRAY BY PARITY  = SORT COLORS ka 2-category wala (left/right swap)
-
-**SAWAAL** Ek array diya hai. Saare even number pehle aur saare odd number baad me rakhne hain. Even aapas me ya odd aapas me kis kram me hain, isse farak nahi padta.
-
-- **e.g.** `[3,1,2,4] -> [2,4,3,1] (ya [4,2,1,3], koi bhi jisme even pehle)`
-
-> [!TIP]
-> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
-> 1. nums = [3,1,2,4] likh, even pe gola
-> 2. left aur right chhor pe
-> 3. har jodi pe dekh: left wala apni sahi taraf hai ya galat? right wala? kab adla-badli karoge, aur uske baad kaun-kaun hile? chala ke dekh
-> 4. left even hai to kaun hile? warna kaun?
-> 5. left even aur right odd ho to swap karke dekh: kya hua?
-> 6. sort colors (3 category, 3 ungli) se milao: yahan kitni category, kitni ungli kaafi? dekh
->
-> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
-> - Pehle likha tha: left even + right odd pe bhi swap
->   **Copy pe:** nums = [2,1]: left 2 even, right 1 odd. swap kiya to array kya bana? pehle sahi tha ya ab? dekh swap kab chahiye.
->
-> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
->
-> - left even + right odd pe bhi swap  ->  **Sahi:** swap sirf jab left odd aur right even  **Kyun:** left even + right odd dono sahi jagah hain, swap se ulta ho jaata.
->
-> </details>
-
-**CODE**
-```cpp
-vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aapas ka order koi bhi)
-    int left = 0;
-    int right = nums.size() - 1;
-    while (left < right) {
-        if (nums[left] % 2 != 0 && nums[right] % 2 == 0) {   // dono galat jagah -> swap + dono andar
-            swap(nums[left], nums[right]);
-            left++;
-            right--;
-        }
-        else if (nums[left] % 2 == 0)       // left even = sahi -> left aage
-            left++;
-        else                                // warna right peeche
-            right--;
-    }                                       // ★ TRAP: left even + right odd = dono sahi, swap MAT
-    return nums;
-}
-```
-
-
-── (STANDALONE — apni alag trick) ──
-
-
-
-████████████████████████████████████████████████
-
-### ▸ 3SUM (LC-15)  = SORT + ek fix + baaki 2-pointer (+ duplicate skip)
+### ▸ 3SUM (LC-15)  = TWO SUM II ka bhai
 
 **SAWAAL** Ek array diya hai. Aise saare teen numbers ke group [a, b, c] lautao jinka jod 0 ho. Ek hi group do baar nahi aana chahiye, chahe array me number dohraye gaye hon.
 
 - **e.g.** `[-1,0,1,2,-1,-4] -> [-1,-1,2], [-1,0,1]`
 - **kyun:** -1 do baar hai, par [-1,0,1] sirf ek baar likhna hai
+- **aur e.g.** `[0,1,1] -> []` · `[0,0,0] -> [0,0,0]`
 
-> [!TIP]
+**JOD ↑** upar TWO SUM II ka bhai.
+- Two sum II me do number ka jod dhoondha. Yahan teen number: kitne pakke karke baaki ka kaam two sum II ko de sakte ho?
+- copy pe [-1,0,1,2,-1,-4] chala: ek hi group do baar kahan se aa sakta hai? two sum II me ye dikkat thi?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: nums = [-2,-2,0,2,2]. Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
 >
@@ -891,18 +716,309 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 }
 ```
 
+**Milte-julte (mann ho to):** LC-16 3Sum Closest · LC-18 4Sum
 
 
-████████████████████████████████████████████████
 
-### ▸ IS SUBSEQUENCE
+████████████████
+
+#### ── FAMILY: fill-from-END (result peeche se bharo, bada element end me) ──
+
+### ▸ SQUARES OF SORTED ARR (LC-977)
+
+**SAWAAL** Ek SORTED array diya hai jisme minus number bhi ho sakte hain. Har number ka square nikaalo, aur jawab wala array bhi sorted hona chahiye. Dobara sort() nahi lagana, ek hi baar me (O(n)) karna hai.
+
+- **e.g.** `[-4,-1,0,3,10] -> [0,1,9,16,100]`
+- **kyun:** -4 ka square 16 hai, isliye sabse bade square dono SIRE pe hote, beech me nahi
+- **aur e.g.** `[-7,-3,2,3,11] -> [4,9,9,49,121]`
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [-4,-1,0,3] likh, neeche har ka square nikaal
+> 2. sabse bada square kahan hai, chhor pe ya beech me? dekh
+> 3. ans ke 4 khaali dabbe bana. sabse bada kis dabbe me jaayega? k kahan se shuru, likh
+> 4. left/right chhor pe: dono ke square milao. ans[k] me kaunsa jaayega? rakhne ke baad kaun-kaun hile, k kidhar, kaunsi ungli? chala ke dekh
+> 5. har kadam ans dobara likh
+> 6. left == right pe bhi ek number bacha? chalaana hai? ans[0] me kya aaya, dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `left < right`
+>   **Copy pe:** nums = [-1,2]: ans ke do khaane. 4 rakhne ke baad left = right = 0. < se ruk gaye: ans[0] me kya hai? -1 ka square gaya kahan? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `left < right`  ->  **Sahi:** `left <= right`  **Kyun:** left==right wala aakhri element bhi `ans[0]` me jaana, `<` se `ans[0]` khaali (`[-1,2] -> [-1,4]`, sahi `[1,4]`).
+>
+> </details>
+
+**CODE**
+```cpp
+vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor pe (negative)
+    vector<int> ans(nums.size(), -1);       // size n pehle se: k-- se index pe likho; O(n), sort nahi
+    int left = 0, right = nums.size() - 1, k = nums.size() - 1;   // ★ k = n-1 : sabse bada aakhri slot me
+    // ★ <= (< nahi): left==right wala aakhri element bhi ans[0] me jaana. < se ans[0] khaali ([-1,2] -> [-1,4], sahi [1,4])
+    while (left <= right) {
+        if (nums[left] * nums[left] <= nums[right] * nums[right]) {
+            ans[k] = nums[right] * nums[right];   // bada square aakhri khaali slot pe
+            right--;
+            k--;                            // likho, phir peeche
+        }
+        else {
+            ans[k] = nums[left] * nums[left];     // left bada (negative tha), uska square peeche
+            left++;
+            k--;
+        }
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-360 Sort Transformed Array
+
+
+
+████████████████
+
+### ▸ MERGE SORTED ARRAY (LC-88)  = SQUARES ka bhai
+
+**SAWAAL** Do sorted array hain. nums1 me pehle m asli number hain aur peeche n khaali jagah (0). nums2 me n number hain. nums2 ko nums1 me hi milana hai (in-place), taaki poora nums1 sorted ho jaaye.
+
+- **e.g.** `nums1=[1,2,3,0,0,0] m=3, nums2=[2,5,6] -> nums1=[1,2,2,3,5,6]`
+- **kyun:** peeche se bharo (khaali jagah peeche hai), sabse bada pehle rakh do
+- **aur e.g.** `nums1=[1] m=1, nums2=[] n=0 -> [1]` · `nums1=[0] m=0, nums2=[1] n=1 -> [1]`
+
+```
+nums1:  1  2  3  _  _  _      _ = khaali jagah (abhi 0 likha, m=3 ke baad n=3)
+nums2:  2  5  6
+peeche se rakhte gaye: 6, 5, 3, 2, 2, 1
+nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
+```
+
+**JOD ↑** upar SQUARES OF SORTED ARR ka bhai.
+- Squares me ans ko kis sire se bhara tha, aur kyun? Yahan nums1 me khaali jagah kahan hai?
+- copy pe nums1 = [4,5,_,_] (m = 2), nums2 = [1,2] chala: har kadam kaunsa number kis khaane me gaya, likh.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> Copy pe likh: nums1 = [2,3,_] (m = 2), nums2 = [1] (n = 1), jawab [1,2,3]. Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> khaali jagah peeche hai -> peeche se bharo, bada wala pehle rakho
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> i, j, k                              <- i = m-1, j = n-1, k = m*n-1 ya m+n-1? [2,3,_] me aakhri khaali khaana?
+> while (i >= 0  &&  ya  ||  j >= 0)   <- 3, 2 rakhne ke baad i = -1: || se nums1[-1] padhega?
+>     bada wala nums1[k] me, uski ungli--, k--
+> while (i >= 0) ...                   <- zaroori hai? nums1 ke bache kahan pade hain?
+> while (j >= 0)  nums1[k] = nums1[j] ya nums2[j]   <- 1 kis array me bacha tha?
+> ```
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `k = m*n - 1`
+>   **Copy pe:** nums1 = [2,3,_], m = 2, n = 1: m*n - 1 kitna? us khaane me abhi kya hai? wahan likha to 3 ka kya hoga? aakhri khaali khaana ka index m aur n se kaise banega? dekh.
+> - Pehle likha tha: `while (i >= 0 || j >= 0)`
+>   **Copy pe:** nums1 = [2,3,_], nums2 = [1]: 3 aur 2 rakhne ke baad i = -1, j = 0. || se loop phir chalta: nums1[i] = nums1[-1], wo khaana hai bhi? dekh kab rukna chahiye.
+> - Pehle likha tha: aakhri loop me `nums1[k] = nums1[j]`
+>   **Copy pe:** wahi example: loop ke baad nums2 ka 1 bacha, khaana 0 bharna hai. nums1[0] = nums1[j] likha to kya aaya? 1 kis array se aana chahiye tha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `k = m*n - 1`  ->  **Sahi:** `k = m + n - 1`  **Kyun:** nums1 ka aakhri index `m + n - 1` hai.
+> - `while (i >= 0 || j >= 0)`  ->  **Sahi:** `while (i >= 0 && j >= 0)`  **Kyun:** `||` se koi ek -1 pe pahunch ke bhi padha jaata, -1 index crash.
+> - aakhri loop me `nums1[k] = nums1[j]`  ->  **Sahi:** `nums1[k] = nums2[j]`  **Kyun:** nums2 ke bache abhi copy nahi hue.
+>
+> </details>
+
+**CODE**
+```cpp
+void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke end me n khaali
+    int i = m - 1;
+    int j = n - 1;
+    int k = m + n - 1;                      // ★ k = m+n-1 (m*n-1 NAHI) : nums1 ka aakhri index
+    while (i >= 0 && j >= 0) {              // && (|| nahi -> -1 index crash)
+        if (nums1[i] < nums2[j]) {          // jo bada wahi peeche (aage se bharo to zinda element mitta)
+            nums1[k] = nums2[j];
+            j--;
+            k--;
+        }
+        else {                              // nums1[i] bada ya barabar -> wahi aakhri khaali slot pe
+            nums1[k] = nums1[i];
+            i--;
+            k--;
+        }
+    }
+    while (i >= 0) {                        // optional: nums1 ke bache pehle se apni jagah pe hain
+        nums1[k] = nums1[i];
+        i--;
+        k--;
+    }
+    while (j >= 0) {                        // ★ zaroori: nums2[j] (nums1[j] NAHI), ye abhi copy nahi hue
+        nums1[k] = nums2[j];
+        j--;
+        k--;
+    }
+}                                           // in-place: naya array nahi -> O(1) extra, O(m+n)
+```
+
+**Milte-julte (mann ho to):** LC-21 Merge Two Sorted Lists
+
+
+
+████████████████
+
+#### ── FAMILY: PARTITION / swap-in-place (category me baanto, galat jagah pe swap) ──
+
+### ▸ SORT COLORS (0,1,2) (LC-75)
+
+**SAWAAL** Ek array me sirf 0, 1 aur 2 hain. Inhe isi array me sort karna hai (pehle saare 0, phir 1, phir 2). sort() nahi lagana, ek hi pass me karna hai.
+
+- **e.g.** `[2,0,2,1,1,0] -> [0,0,1,1,2,2]`
+- **aur e.g.** `[2,0,1] -> [0,1,2]` · `[1,0,2,1,0] -> [0,0,1,1,2]`
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> Copy pe likh: nums = [1,2,0] (jawab [0,1,2]). Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
+>
+> <details><summary>Kya dikha (pehle khud bol, phir khol)</summary>
+>
+> teen hisse banane: 0 aage bhejo, 2 peeche bhejo, 1 beech me rehne do -> teen ungli
+>
+> </details>
+>
+> **Code ka dhaancha** (jahan do raaste, dono likhe hain; isi example pe copy pe chala ke chuno):
+> ```
+> low, mid, high                       <- kahan se?
+> while (mid < high  ya  <=)           <- [1,2,0]: mid = high = 1 pe 0 pada hai, wo dekha gaya?
+>     if (0)        swap(low, mid), low++, mid++
+>     else if (1)   mid++
+>     else (2)      swap(mid, high), high--, mid++ karein ya nahi?
+>                                      <- high se jo aaya, use kisne dekha?
+> ```
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: `while (mid < high)`
+>   **Copy pe:** nums = [2,0,1]: mid < high se chalao. ant me array kya bana? mid aur high ek hi khaane pe the, tab wo khaana dekha gaya? dekh.
+> - Pehle likha tha: 2 pe swap ke baad `mid++`
+>   **Copy pe:** nums = [1,2,0]: mid 1 pe 2 -> swap(mid, high) -> [1,0,2], high = 1. ab mid++ kiya to mid = 2: khaana 1 pe jo 0 aaya, use kisne dekha? dekh.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - `while (mid < high)`  ->  **Sahi:** `while (mid <= high)`  **Kyun:** high wala cell abhi unknown, use bhi check; `<` se `[2,0,1]` pe `[1,0,2]` reh jaata.
+> - 2 pe swap ke baad `mid++`  ->  **Sahi:** sirf `high--`, `mid` wahin  **Kyun:** high se aaya element unknown, dobara check.
+>
+> </details>
+
+**CODE**
+```cpp
+void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
+    int low = 0;
+    int mid = 0;
+    int high = nums.size() - 1;
+    // ★ <= (< nahi): high wala cell abhi UNKNOWN, use bhi check. [2,0,1] pe < se [1,0,2] reh jaata
+    while (mid <= high) {
+        if (nums[mid] == 0) {
+            swap(nums[low], nums[mid]);
+            low++;
+            mid++;                          // mid++ bhi: low se aaya element pehle hi check ho chuka
+        }
+        else if (nums[mid] == 1)
+            mid++;                          // sirf mid++
+        else if (nums[mid] == 2) {
+            swap(nums[mid], nums[high]);
+            high--;                         // ★ mid++ NAHI: high se aaya element unknown, dobara check
+        }
+    }
+}
+```
+
+**Milte-julte (mann ho to):** LC-2161 Partition Array According to Given Pivot
+
+
+
+████████████████
+
+### ▸ SORT ARRAY BY PARITY (LC-905)  = SORT COLORS ka bhai
+
+**SAWAAL** Ek array diya hai. Saare even number pehle aur saare odd number baad me rakhne hain. Even aapas me ya odd aapas me kis kram me hain, isse farak nahi padta.
+
+- **e.g.** `[3,1,2,4] -> [2,4,3,1] (ya [4,2,1,3], koi bhi jisme even pehle)`
+- **aur e.g.** `[0] -> [0]` · `[1,2] -> [2,1]`
+
+**JOD ↑** upar SORT COLORS ka bhai.
+- Sort colors me teen hisse the, teen ungli. Yahan kitne hisse, to kitni ungli kaafi?
+- copy pe [1,3,2,4] chala: kis jodi pe adla-badli ki, aur kis pe sirf ek ungli hili?
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **COPY PE CHALAO** (sheet band, copy khol, pen utha)
+> 1. nums = [3,1,2,4] likh, even pe gola
+> 2. left aur right chhor pe
+> 3. har jodi pe dekh: left wala apni sahi taraf hai ya galat? right wala? kab adla-badli karoge, aur uske baad kaun-kaun hile? chala ke dekh
+> 4. left even hai to kaun hile? warna kaun?
+> 5. left even aur right odd ho to swap karke dekh: kya hua?
+> 6. sort colors (3 category, 3 ungli) se milao: yahan kitni category, kitni ungli kaafi? dekh
+>
+> **Yahan tu pehle FISLA tha** (jawab mat dekh, pehle copy pe chala):
+> - Pehle likha tha: left even + right odd pe bhi swap
+>   **Copy pe:** nums = [2,1]: left 2 even, right 1 odd. swap kiya to array kya bana? pehle sahi tha ya ab? dekh swap kab chahiye.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao (Sahi + Kyun)</summary>
+>
+> - left even + right odd pe bhi swap  ->  **Sahi:** swap sirf jab left odd aur right even  **Kyun:** left even + right odd dono sahi jagah hain, swap se ulta ho jaata.
+>
+> </details>
+
+**CODE**
+```cpp
+vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aapas ka order koi bhi)
+    int left = 0;
+    int right = nums.size() - 1;
+    while (left < right) {
+        if (nums[left] % 2 != 0 && nums[right] % 2 == 0) {   // dono galat jagah -> swap + dono andar
+            swap(nums[left], nums[right]);
+            left++;
+            right--;
+        }
+        else if (nums[left] % 2 == 0)       // left even = sahi -> left aage
+            left++;
+        else                                // warna right peeche
+            right--;
+    }                                       // ★ TRAP: left even + right odd = dono sahi, swap MAT
+    return nums;
+}
+```
+
+**Milte-julte (mann ho to):** LC-922 Sort Array By Parity II
+
+
+── (STANDALONE — apni alag trick) ──
+
+
+
+████████████████
+
+### ▸ IS SUBSEQUENCE (LC-392)
 
 **SAWAAL** Do string s aur t di hain. Batao ki kya t me se kuch akshar hata ke (baaki ka kram badle bina) s ban sakti hai. true ya false lautao.
 
 - **e.g.** `s="abc", t="ahbgdc" -> true     s="axc" -> false`
 - **kyun:** a..b..c t me usi kram me mil gaye. 'x' t me hai hi nahi
+- **aur e.g.** `s="", t="ahbgdc" -> true` · `s="acb", t="abc" -> false`
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > 1. s = "ace" upar, t = "abcde" neeche likh, i aur j shuru pe
 > 2. s[i] aur t[j] milao
@@ -942,9 +1058,11 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 }
 ```
 
+**Milte-julte (mann ho to):** LC-792 Number of Matching Subsequences · LC-2486 Append Characters to String to Make Subsequence
 
 
-████████████████████████████████████████████████
+
+████████████████
 
 ### ▸ TRAPPING RAIN WATER (LC-42)
 
@@ -952,11 +1070,14 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 
 - **e.g.** `[4,2,0,3,2,5] -> 9`
 - **kyun:** beech wale bars ke upar paani = min(left ka max, right ka max) - apni height. 2+4+1+2 = 9
+- **aur e.g.** `[0,1,0,2,1,0,1,3,2,1,2,1] -> 6` · `[2,0,2] -> 2`
 
 
 **SAAR**
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 >
 > **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [0,1,0,2,1,0,1,3,2,1,2,1] me index 5 (oonchai 0) pe khade ho: paani kitna rukega? kis-kis ko dekhna pada, kis taraf? pehle bar (index 0) pe kya? har bar pe yahi dobara karoge to kitna kaam? kya pehle se rakh loge?
@@ -1074,16 +1195,19 @@ paani leftMax se kyun kata: right pe 5 wali badi deewar pakki khadi hai, to paan
 rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baar bhi nahi chala.
 ```
 
+**Milte-julte (mann ho to):** LC-11 Container With Most Water · LC-407 Trapping Rain Water II (2D, dhaancha alag)
 
 
-████████████████████████████████████████████████
 
-### ▸ PALINDROMIC SUBSTRINGS (LC-647)  = EXPAND AROUND CENTER
+████████████████
+
+### ▸ PALINDROMIC SUBSTRINGS (LC-647)
 
 **SAWAAL** Ek string di hai. Usme kitni substrings (lagaatar akshar) palindrome hain, wo gino. Akela akshar bhi palindrome gina jaata hai, aur alag jagah wali same substring alag gini jaati hai.
 
 - **e.g.** `"aaa" -> 6`
 - **kyun:** a, a, a (3) + aa, aa (2) + aaa (1) = 6
+- **aur e.g.** `"abc" -> 3` · `"abba" -> 6`
 
 **SAAR**
 
@@ -1098,7 +1222,9 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
     => ek hi center se 3 palindrome mile -> har phailav pe count++
 ```
 
-> [!TIP]
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
 > **COPY PE CHALAO** (sheet band, copy khol, pen utha)
 > Copy pe likh: s = "aaa" (jawab 6). Pehle khud bol: sawaal ki shart kya, uske liye kya chahiye?
 >
@@ -1157,4 +1283,6 @@ int countSubstrings(string s) {
     return count;                           // O(n²), O(1); DP nahi: substring contiguous, choice nahi
 }
 ```
+
+**Milte-julte (mann ho to):** LC-5 Longest Palindromic Substring
 
