@@ -27,6 +27,9 @@ uth jaata hai (spurious wakeup), to uthne ke baad shart dobara dekhni padti hai.
 Bas thodi der rukna ho (polling, retry ka gap) to `sleep()`. Ek thread ko doosre ke signal ka intezaar ho (producer-consumer,
 file 12) to `wait()`.
 
+**Arpan ki misaal (11-Dec):** sleep = kaam karte-karte jhapki le li, par paper haath se nahi chhoda; jise paper chahiye wo
+rukega jab tak main uth na jaaun. wait = paper-pen desk pe rakh ke bed pe so gaya; paper ab koi bhi utha sakta.
+
 **Tere HLD se jod (payment 6b):** chhotu PSP se baar-baar status poochhta, beech me thoda gap leta; wo gap `sleep` hai.
 Bas wo `sleep` transaction ke andar nahi hona chahiye, neeche trap dekh.
 
