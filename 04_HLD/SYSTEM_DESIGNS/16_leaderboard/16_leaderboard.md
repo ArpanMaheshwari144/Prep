@@ -68,7 +68,7 @@ saath me:
  6   mere aage-peeche ke 5, alag dabbon me       ->  apne score ke aas-paas scan, sab mila ke sort (score range)
  6b  kis dabbe me dekhun                         ->  pehle poochho 5000 wale kis dabbe me, sirf wahi (shard map)
  6c  world contest me aage-peeche 5 + 5          ->  poora world board: UTC, sawaal, waqt, ms, naam; apne aap dikhe
- 6d  chalte contest me aage-peeche 10            ->  dabbe score range se, coordinator ka thappa; galat jawab bhi gine
+ 6d  chalte contest me aage-peeche 10            ->  dabbe desh + GINTI se (rank se nahi), ant me rank ka thappa; galat jawab bhi gine
  6e  1 crore contest aur tez                     ->  A > C; sign-up se pata kitne, jagah baanto, IP se shehar
  6f  har region se range maango                  ->  chalega, par har user pe bhaari, isliye ek world board
  6g  10 lakh me meri 5,000 kaise mile            ->  range ka thappa, seedha Delhi wala dabba (range partition)
@@ -418,6 +418,9 @@ aas-paas, to seedha Delhi, New York, Stockholm wale dabbe; Bangalore, Mumbai ko 
 Ye andaze wali rank, galat hogi; rank sirf time se nahi, galat jawab / retry bhi ginte (pehle khatam par 3 galat < 1 minute baad bina galti).
 Sabka khatam hote-hote rank theek, asli rank contest poora hone pe.
 **Asli naam:** range partitioning (score range pe shard), coordinator = shard map / router, sirf matching shard pe range query, estimated rank, penalty (LeetCode: har galat submission pe 5 minute).
+
+**Ek aur jawab (Arpan, 11-Dec scene-mock):** shehar / rank range se mat baanto, rank beech me badalti (4,500 se 900). Desh se baanto (India, USA), andar GINTI se dabbe: 10 lakh -> 5 lakh -> 2.5 lakh. Contest khatam pe har dabba apni rank banaye, jod ke thappa.
+**Asli naam:** shard by region + capacity (score se nahi), live = estimated rank, ant me merge karke final rank.
 **Aur tez (Arpan):** chalte contest me availability zyada, consistency kam (sahi rank waise bhi ant me). Sign-up pehle hota, to pehle se pata India 50,000,
 US 30,000, Europe 20,000: usi hisaab se jagah baant do (ye rank nahi, bas baantna, jaise URL me server ko counter ki range). Desh ke andar IP se shehar, har desh ka
 coordinator; ek dabbe pe kai thappe ho sakte. Query 1 crore nahi dekhti. Asli rank world board pe.
