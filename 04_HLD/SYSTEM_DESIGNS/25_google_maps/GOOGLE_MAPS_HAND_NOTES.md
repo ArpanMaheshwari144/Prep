@@ -59,7 +59,7 @@ NFR  S  scalable: ek banda nahi, crore log ek saath chala rahe
      A  24/7 chale
      L  zaroori: gaadi me baitha hoon, Maps load hi hota ja raha, raasta dikh nahi raha = kis kaam ka
 
-Numbers  ~100 crore log roz (DAU, mota andaza); bahut bada system. China, Russia jaise desh me band, koi baat nahi.
+Numbers  ~100 crore log roz (DAU, mota andaza); bahut bada system. China, Russia jaise desh me band, koi baat nahi. (Jaancha 11-Dec: China me band, Russia me nahi; wahan Maps chalta hai.)
 ```
 
 API (Arpan, 10-Dec):
