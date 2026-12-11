@@ -49,6 +49,8 @@
 - **kyun:** 2 \<= 3 -> [1,3] aur [2,6] overlap -> [1,6]; baaki alag
 - **aur e.g.** `[[1,4],[4,5]] -> [[1,5]]` · `[[1,4],[0,4]] -> [[0,4]]` · `[[1,4],[2,3]] -> [[1,4]]`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
           1 2 3     6   8   10        15    18
 [1,3]     |---|
@@ -61,6 +63,8 @@ ans = [1,3]
 [8,10]  :  8 <= 6 ?   nahi       ->  naya                        ->  ans = [1,6] [8,10]
 [15,18] :  15 <= 10 ? nahi       ->  naya                        ->  ans = [1,6] [8,10] [15,18]
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -126,6 +130,8 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
 - **kyun:** 5-10 shuru hui jab 0-30 abhi chal rahi (5 \< 30) -> overlap
 - **aur e.g.** `[[7,10],[2,4]] -> true` · `[[1,3],[2,4],[5,6]] -> false`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
           0    5   10   15   20        30
 [0,30]    |-----------------------------|
@@ -135,6 +141,8 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
 ans = [0,30]
 [5,10]  :  5 < 30  (ans ka end)  ->  takraayi  ->  return false
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -212,6 +220,8 @@ bool canAttendMeetings(vector<vector<int>> &intervals) {
 - **kyun:** [2,5] aur [1,3] overlap -> [1,5]; [6,9] 5 ke baad -> alag
 - **aur e.g.** `[[1,2],[3,5],[6,7],[8,10],[12,16]], new=[4,8] -> [[1,2],[3,10],[12,16]]` · `[], new=[5,7] -> [[5,7]]` · `[[1,5]], new=[6,8] -> [[1,5],[6,8]]`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
           1   2   3   4   5   6   7   8   9
 [1,3]     |-------|
@@ -223,6 +233,8 @@ new = [2,5]
 [6,9]  :  start 6 > 5 (new ka end)               ->  BREAK
 ans = [1,5] [6,9]
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -271,8 +283,12 @@ upar MERGE ka bhai.
 >
 > </details>
 
+<details><summary>SORTED YA NAHI (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > **SORTED YA NAHI:** sorted mila to sort mat karo, seedha ek baar chal ke merge (n). Unsorted mila to pehle sort karna hi padega, phir MERGE INTERVALS (n log n). Dono me koi dikkat nahi. Interviewer aksar unsorted hi dega.
+
+</details>
 
 **CODE**
 ```cpp
@@ -363,8 +379,12 @@ upar / pichhle hisse ke MEETING ROOMS ka bhai.
 >
 > </details>
 
+<details><summary>FARAK merge se (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > **FARAK merge se:** merge/meeting-I = "kya overlap?" (join/bool). MR-II = "KITNA overlap?" (peak count) -> sweep.
+
+</details>
 
 <details><summary>SWEEP VISUAL (dry run ke baad khol)</summary>
 

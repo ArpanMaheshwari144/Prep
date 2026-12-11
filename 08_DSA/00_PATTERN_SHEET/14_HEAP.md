@@ -136,6 +136,8 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 - **kyun:** 7,3 -> 4 bacha · 4,2 -> 2 bacha · ek hi bacha = 2
 - **aur e.g.** `[2,7,4,1,8,1] -> 1` · `[1] -> 1` · `[2,2] -> 0`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 MAX-heap: sabse bada upar
 stones :  3  7  2
@@ -151,6 +153,8 @@ daala : +3      +7      +2      phir +4   phir +2   bacha
 
 ans = 2 (ek hi bacha)
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -218,6 +222,8 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 - **kyun:** bade se gino 6, 5 -> 2nd = 5
 - **aur e.g.** `[3,2,3,1,2,4,5,5,6], k=4 -> 4` · `[1], k=1 -> 1`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 MIN-heap: sabse chhota upar (size > k pe top bahar)
 nums :  3  2  1  5  6  4      k = 2
@@ -233,6 +239,8 @@ daala : +3      +2      +1      +5      +6      +4      bache
 
 top = 5 = ans
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -287,6 +295,8 @@ int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
 - **kyun:** [1,3] = 1+9 = 10, [-2,2] = 4+4 = 8 -> 8 chhota
 - **aur e.g.** `[[3,3],[5,-1],[-2,4]], k=2 -> [[3,3],[-2,4]]` · `[[0,1],[1,0]], k=2 -> [[0,1],[1,0]]`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 MAX-heap {dist, point}: sabse door upar
 points :  [1,3]  [-2,2]      k = 1
@@ -301,6 +311,8 @@ daala : +10 [1,3]     +8 [-2,2]     bacha = ans
 
 ans = [[-2,2]]
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -382,6 +394,8 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
 - **kyun:** 1 -> 3 baar, 2 -> 2 baar, 3 -> 1 baar -> top 2 = 1, 2
 - **aur e.g.** `[1], k=1 -> [1]` · `[1,2,1,2,1,2,3,1,3,2], k=2 -> [1,2]`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 MIN-heap {freq, num}: sabse kam freq upar
 freq :  1 -> 3,  2 -> 2,  3 -> 1      k = 2   (map jis kram me de)
@@ -398,6 +412,8 @@ daala : +{1,3}     +{2,2}     +{3,1}     bache = ans
 
 ans = 2 1 (kram kuch bhi chalega)
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -481,6 +497,8 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 - **kyun:** har baar teeno ke current head me sabse chhota uthao: 1,1,2,3,4,4,5,6
 - **aur e.g.** `[] -> []` · `[[]] -> []` · `[[2],[1,3]] -> [1,2,3]`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 L1:  1 -> 4 -> 5
 L2:  1 -> 3 -> 4
@@ -512,6 +530,8 @@ daala :
 
 ans = 1 1 2 3 4 4 5 6
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -591,6 +611,8 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 - **kyun:** 2 abhi index 3 pe, sahi jagah index 0 -> 3 door = k ke andar
 - **aur e.g.** `[3,2,1,5,4], k=2 -> [1,2,3,4,5]` · `[2,1,4,3,6,5], k=1 -> [1,2,3,4,5,6]`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 index :   0  1  2  3  4  5  6
 arr   :   6  5  3  2  8 10  9
@@ -615,6 +637,8 @@ daala : +6      +5      +3      +2      +8      +10     +9       khatam
 
 ans = 2 3 5 6 8 9 10
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -703,6 +727,8 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 - **kyun:** sorted 1,3,5,15 -> beech ke do 3,5 -> (3+5)/2 = 4
 - **aur e.g.** `add 1, 2 -> 1.5` · `add 1, 2, 3 -> 2.0` · `add 6, 10, 2, 6, 5 -> 6.0`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 maxH = MAX-heap (chhoti team, sabse bada upar) · minH = MIN-heap (badi team, sabse chhota upar)
 add 5, 15, 1, 3
@@ -721,7 +747,9 @@ med   : 5             10            5                           4
 ans = findMedian = (3 + 5) / 2 = 4
 ```
 
-### CHAAL (do team)
+</details>
+
+<details><summary>CHAAL (do team) (dry run ke baad khol)</summary>
 
 ```
 CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me baanto:
@@ -729,6 +757,8 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
        minHeap = BADI team     top = bado ka SABSE CHHOTA
        dono top = beech ke 2 border -> median inhi se.
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -836,6 +866,8 @@ public:
 - **kyun:** aab: b dono a ke beech · aaab: 3 a alag karne 2 diwaar chahiye, b sirf 1
 - **aur e.g.** `"aaabc" -> "abaca"` · `"vvvlo" -> "vlvov"` · `"aaaabc" -> ""` (koi bhi sahi string chalegi)
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 MAX-heap {count, char}: sabse zyada count upar
 s = "aab"
@@ -860,6 +892,8 @@ daala : +{1,b}     +{3,a}     phir +{2,a}   akela {2,a}: 2 > 1 -> ""
 
 ans: "aab" -> "aba" · "aaab" -> ""
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -976,6 +1010,8 @@ string reorganizeString(string s) {
 - **kyun:** 1 uthaya (9,7 hate) · 2 uthaya (4 hata) · 3 uthaya -> 1+2+3 = 6
 - **aur e.g.** `[2,1,3,4,5,2] -> 7` · `[1,2,3] -> 4` · `[5,5,5] -> 10`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 index:   0   1   2   3   4   5
 val  :   4   2   9   1   7   3
@@ -1015,6 +1051,8 @@ hata hua = vis true tha, pop karke chhoda
 ans = 1 + 2 + 3 = 6
 ```
 
+</details>
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1048,9 +1086,13 @@ ans = 1 + 2 + 3 = 6
 >
 > </details>
 
+<details><summary>BURST BALLOONS NAHI (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
 > yahan niyam tay (hamesha min) + ORIGINAL padosi -> koi choice nahi -> heap se simulate
+
+</details>
 
 **CODE**
 ```cpp

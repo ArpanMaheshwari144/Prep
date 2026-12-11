@@ -79,6 +79,8 @@
 - **kyun:** pre = root pehle (1, phir 2 ka subtree 2 4 5, phir 3); in = left-root-right; post = root sabse baad
 - **aur e.g.** `[1,null,2,3] -> pre 1 2 3 · in 1 3 2 · post 3 2 1` · `[] -> teeno []`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
       1
      / \
@@ -87,6 +89,8 @@
   4   5
 sirf 1 (node) kab likha, wahi badalta: pehle (pre) · 2 ke subtree ke baad (in) · sabse aakhir (post)
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -159,6 +163,8 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 - **kyun:** sabse lamba rasta 3 -> 20 -> 15 (ya 7) = 3 node
 - **aur e.g.** `[1,null,2] -> 2` · `[] -> 0`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
     3
    / \
@@ -167,6 +173,8 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
    15    7
 sabse lamba: 3 -> 20 -> 15 = 3 NODE (edge nahi gine)
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -225,6 +233,8 @@ int maxDepth(TreeNode *root) {
 - **kyun:** 4 ke bachche 2,7 -> 7,2; 2 ke 1,3 -> 3,1; 7 ke 6,9 -> 9,6
 - **aur e.g.** `[2,1,3] -> [2,3,1]` · `[] -> []`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
      4                  4
    /   \              /   \
@@ -232,6 +242,8 @@ int maxDepth(TreeNode *root) {
  / \   / \          / \   / \
 1   3 6   9        9   6 3   1
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -297,12 +309,16 @@ TreeNode *invertTree(TreeNode *root) {
 - **kyun:** values same (1,2) par p me 2 LEFT child, q me RIGHT child; structure alag
 - **aur e.g.** `p=[1,2,3], q=[1,2,3] -> true` · `p=[1,2,1], q=[1,1,2] -> false`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 p:   1          q:   1
     /                 \
    2                   2
 values same, par 2 ek me LEFT, doosre me RIGHT -> false
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -369,6 +385,8 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 - **kyun:** left 2 ke bachche 3,4 aur right 2 ke 4,3; bahar-bahar 3=3, andar-andar 4=4
 - **aur e.g.** `[1,2,2,null,3,null,3] -> false` · `[1] -> true`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
        1
      /   \
@@ -377,6 +395,8 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
   3   4 4   3
 bahar-bahar 3 = 3, andar-andar 4 = 4 -> true
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -453,6 +473,8 @@ bool isSymmetric(TreeNode *root) {
 - **kyun:** path 4 -> 2 -> 1 -> 3 = 3 edge; isse lamba koi rasta nahi
 - **aur e.g.** `[1,2] -> 1` · `[1,2,null,3,4,5,null,null,6] -> 4` (rasta 5-3-2-4-6, root 1 se nahi guzarta)
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
       1
      / \
@@ -461,6 +483,8 @@ bool isSymmetric(TreeNode *root) {
   4   5
 4 - 2 - 1 - 3 = 3 EDGE (node nahi gine)
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -544,7 +568,7 @@ int diameterOfBinaryTree(TreeNode *root) {
 - **kyun:** 15 + 20 + 7 = 42; root -10 jodne se sum ghatta, isliye chhoda
 - **aur e.g.** `[1,2,3] -> 6` · `[-3] -> -3` · `[2,-1] -> 2`
 
-### DIAMETER vs MAX PATH SUM (line-by-line)
+<details><summary>DIAMETER vs MAX PATH SUM (line-by-line) (dry run ke baad khol)</summary>
 
 ```
 DIAMETER (upar)                      MAX PATH SUM
@@ -555,7 +579,9 @@ maxDia = max(maxDia, left+right)     maxSum = max(maxSum, left + root->val + rig
 return 1 + max(left,right)           return root->val + max(left,right)           <- val, 1 nahi
 ```
 
-### VISUAL (junction)
+</details>
+
+<details><summary>VISUAL (junction) (dry run ke baad khol)</summary>
 
 ```
          root
@@ -564,7 +590,9 @@ return 1 + max(left,right)           return root->val + max(left,right)         
                         answer me : L + root + R      [junction pe DONO sadak, upar nahi]
 ```
 
-### DRY-RUN
+</details>
+
+<details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
 ```
            -10
@@ -577,6 +605,8 @@ return 1 + max(left,right)           return root->val + max(left,right)         
     @9  -> return 9
     @-10: maxSum = max(42, 9 + (-10) + 35) = 42 ;   return -10 + max(9,35) = 25
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -656,6 +686,8 @@ int maxPathSum(TreeNode *root) {
 - **kyun:** root pe left height 3 (2 -> 3 -> 4), right height 1; farak 2 > 1
 - **aur e.g.** `[3,9,20,null,null,15,7] -> true` · `[] -> true` · `[1,null,2,null,3] -> false`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
         1
        / \
@@ -666,6 +698,8 @@ int maxPathSum(TreeNode *root) {
   4   4
 root pe: left height 3, right height 1 -> farak 2 > 1 -> false
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -755,7 +789,8 @@ bool isBalanced(TreeNode *root) {
 - **kyun:** pre[0]=3 root; inorder me 3 ke left [9] = left, right [15,20,7] = right; right ka root 20 (agla pre)
 - **aur e.g.** `pre=[-1], in=[-1] -> [-1]` · `pre=[1,2], in=[2,1] -> [1,2]`
 
-**SAAR**
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
 ```
 VISUAL:   preorder  [3] 9 20 15 7        inorder  9 | 3 | 15 20 7
                    ^root                           L  root   R
@@ -766,7 +801,9 @@ VISUAL:   preorder  [3] 9 20 15 7        inorder  9 | 3 | 15 20 7
                       15    7
 ```
 
-### DRY-RUN
+</details>
+
+<details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
 ```
 DRY-RUN (rootIndex aage badhta, pivot = inorder me root):
@@ -777,7 +814,9 @@ DRY-RUN (rootIndex aage badhta, pivot = inorder me root):
       solve(4,4): rootIndex=4 -> root=7,  pivot=4 | leaf 7
 ```
 
-### BF (linear scan) vs OPTIMIZE (map)
+</details>
+
+<details><summary>BF (linear scan) vs OPTIMIZE (map) (dry run ke baad khol)</summary>
 
 ```
 BF (linear scan)  O(n^2)                    OPTIMIZE (map)  O(n) -- sirf jaha badla
@@ -788,6 +827,8 @@ solve(int& rootIndex, l, r):
         != preorder[rootIndex]) pivot++;
 buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek baar
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -867,6 +908,8 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 - **kyun:** 4 to 5 ke subtree me hai (5 -> 2 -> 4); 5 khud p hai, to 5 hi sabse gehra common
 - **aur e.g.** `same tree, p=5, q=1 -> 3` · `[1,2], p=1, q=2 -> 1`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
         3
       /   \
@@ -877,6 +920,8 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
      7   4
 p=5, q=4: 4 to 5 ke neeche hi hai -> sabse neeche wala common = 5 khud
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -957,6 +1002,8 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 - **kyun:** 5 + 4 + 11 = 20 aur 11 leaf hai; baaki paths 26 (5,8,13) aur 17 (5,8,4)
 - **aur e.g.** `[1,2,3], target=5 -> false` · `[1,2,3], target=4 -> true` · `[], target=0 -> false`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
       5
      / \
@@ -965,6 +1012,8 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
   11  13  4
 root se LEAF tak poora rasta: 5+4+11 = 20 -> true
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1032,6 +1081,8 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 - **kyun:** level 0 = 3, level 1 = 9,20, level 2 = 15,7
 - **aur e.g.** `[1] -> [[1]]` · `[] -> []` · `[1,2,3,4,null,null,5] -> [[1],[2,3],[4,5]]`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
   3          level 0: [3]
  / \
@@ -1039,6 +1090,8 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
    /  \
  15    7     level 2: [15,7]
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1117,6 +1170,8 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 - **kyun:** level 0 = 1; level 1 = 2,3 me right 3; level 2 = 5,4 me right 4
 - **aur e.g.** `[1,null,3] -> [1,3]` · `[] -> []` · `[1,2,3,4] -> [1,3,4]`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
   1       <- dikhta 1
  / \
@@ -1124,6 +1179,8 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
  \   \
   5   4   <- dikhta 4 (5 uske peeche chhup gaya)
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1210,6 +1267,8 @@ vector<int> rightSideView(TreeNode *root) { // right se har level ka SIRF right-
 - **kyun:** level 1 ka [9,20] ulta = [20,9]; level 2 seedha [15,7]
 - **aur e.g.** `[1] -> [[1]]` · `[] -> []` · `[1,2,3,4,5,6,7] -> [[1],[3,2],[4,5,6,7]]`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
   3          level 0: 3            -> [3]
  / \
@@ -1217,6 +1276,8 @@ vector<int> rightSideView(TreeNode *root) { // right se har level ka SIRF right-
    /  \
  15    7     level 2: 15 7 seedha  -> [15,7]
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1307,6 +1368,8 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
 - **kyun:** 3 -> 9, aur 9 leaf hai = 2 node; 20 wali taraf 3 node lagte
 - **aur e.g.** `[2,null,3,null,4,null,5,null,6] -> 5` · `[1,2] -> 2`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
     3
    / \
@@ -1315,6 +1378,8 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
    15    7
 sabse PAAS wala leaf maanga: 3 -> 9 = 2 node
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1403,6 +1468,8 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 - **kyun:** inorder (sorted) = 1,2,3,4,5,6; teesra = 3
 - **aur e.g.** `[3,1,4,null,2], k=1 -> 1` · `[5,3,6,2,4,null,null,1], k=6 -> 6`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
         5
        / \
@@ -1413,6 +1480,8 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
   1
 chhote se bade: 1 2 3 4 5 6 -> teesra = 3
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1482,6 +1551,8 @@ int kthSmallest(TreeNode *root, int k) {
 - **kyun:** 3 node 6 ke left me (3 \< 6 theek), par 6 to 5 ke right me, to 3 > 5 hona chahiye tha
 - **aur e.g.** `[2,1,3] -> true` · `[5,1,4,null,null,3,6] -> false` · `[2,2,2] -> false`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
      5
     / \
@@ -1490,6 +1561,8 @@ int kthSmallest(TreeNode *root, int k) {
      3   7
 3 < 6 theek, par 3 bhi 5 ke RIGHT hisse me hai -> 5 se bada chahiye tha -> false
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 

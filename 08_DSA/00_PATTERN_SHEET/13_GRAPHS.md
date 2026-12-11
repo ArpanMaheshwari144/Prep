@@ -142,12 +142,16 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 - **kyun:** 0 ke saath sirf 1,2 jude; 5 alag group {3,4,5} me, beech me koi edge nahi
 - **aur e.g.** `n=3, edges=[[0,1],[1,2],[2,0]], src=0, dst=2 -> true` · `n=1, edges=[], src=0, dst=0 -> true`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 0 --- 1        3 --- 5
 |               \   /
 2                 4
 src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -229,12 +233,16 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 - **kyun:** (0,0),(0,1),(1,0) ek group; (2,2) akela, uske 4 padosi paani; to 2
 - **aur e.g.** `[[1,1,1,1,0],[1,1,0,1,0],[1,1,0,0,0],[0,0,0,0,0]] -> 1` · `[[1,0,1,0,1]] -> 3`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 1 1 0        A A .
 1 0 0   ->   A . .
 0 0 1        . . B
 A aur B do alag tukde (4 disha se jude nahi) -> 2
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -315,10 +323,14 @@ int numIslands(vector<vector<char>> &grid) {
 - **kyun:** {0,1,2} ek group, {3,4} doosra; dono ke beech koi edge nahi
 - **aur e.g.** `n=5, edges=[[0,1],[1,2],[2,3],[3,4]] -> 1` · `n=3, edges=[] -> 3`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 0 --- 1 --- 2        3 --- 4
 do tukde, beech me koi edge nahi -> 2
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -413,11 +425,15 @@ int countComponents(int n, vector<vector<int>> &edges) {
 - **kyun:** island {(0,0),(0,1),(1,0)} = 3 cell, island {(2,2)} = 1 cell; max 3
 - **aur e.g.** `[[0,0,0,0,0]] -> 0` · `[[1,1],[1,0]] -> 3`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 1 1 0        A A .
 1 0 0   ->   A . .      A = 3 cell, B = 1 cell
 0 0 1        . . B      kitne island nahi, sabse bade ka SIZE maanga -> 3
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -510,6 +526,8 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 - **kyun:** min 1: (0,1),(1,0) · min 2: (0,2),(1,1) · min 3: (2,1) · min 4: (2,2); sab sad gaye
 - **aur e.g.** `[[2,1,1],[0,1,1],[1,0,1]] -> -1` · `[[0,2]] -> 0`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 shuru         kis minute me sada
 2 1 1         0 1 2
@@ -517,6 +535,8 @@ shuru         kis minute me sada
 0 1 1         . 3 4
 sabse der se sadne wala (2,2) minute 4 pe -> 4
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -609,7 +629,7 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 - **kyun:** hit -> hot -> dot -> dog -> cog = 5 word (begin aur end dono gine)
 - **aur e.g.** `hit -> cog, list=[hot,dot,dog,lot,log] -> 0` · `a -> c, list=[a,b,c] -> 2`
 
-### EXAMPLE (hit -> cog, level-wise)
+<details><summary>EXAMPLE (hit -> cog, level-wise) (dry run ke baad khol)</summary>
 
 ```
 ★★ EXAMPLE (yahi yaad -> poora recall flash):  begin=hit, end=cog, dict={hot,dot,dog,lot,log,cog}
@@ -620,7 +640,9 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
     Level 5:  cog == endWord -> 5    [hit hot dot dog cog = 5 WORDS]
 ```
 
-### TEMPLATE: TERA (steps PAIR me) vs MERA (size-loop)
+</details>
+
+<details><summary>TEMPLATE: TERA (steps PAIR me) vs MERA (size-loop) (dry run ke baad khol)</summary>
 
 ```
    TERA (level PAIR me)                              │  MERA (per-layer SIZE-loop)
@@ -639,6 +661,8 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
                                                      │  return 0
    FARAK sirf level-track: TERA steps PAIR me (push me steps+1) · MERA size-loop + baad me level++.
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -679,8 +703,12 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 >
 > </details>
 
+<details><summary>★ VISITED trick (Arpan) (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
+
+</details>
 
 **CODE**
 ```cpp
@@ -729,6 +757,8 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 - **kyun:** 1 ke liye 0 pehle, 0 ke liye 1 pehle = CYCLE; dono ek doosre ka wait karte
 - **aur e.g.** `numCourses=2, prereq=[[1,0]] -> true` · `numCourses=3, prereq=[[1,0],[2,1],[0,2]] -> false`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 0 ----> 1
 ^       |
@@ -736,6 +766,8 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 0 ko 1 chahiye, 1 ko 0 chahiye.
 Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> false
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -818,6 +850,8 @@ bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
 - (queue lagate to 0 2 3 1 aata: 1 baad me ready hua to line me peeche lagta)
 - **aur e.g.** `n=3, [2->0, 1->0]  ->  1 2 0` · `n=4, [3->1, 2->1, 1->0]  ->  2 3 1 0` · `n=2, [0->1, 1->0]  ->  []`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 0 ----> 1        2        3
 (1 ko 0 chahiye, 2 aur 3 pe koi shart nahi)
@@ -842,6 +876,8 @@ daala : +0      +2      +3      phir +1
 
 ans = 0 1 2 3
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -931,6 +967,8 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 - **kyun:** square 1-2-3-4-1; har node ka naya clone, aur clone ke neighbours bhi clone hi, purane nahi
 - **aur e.g.** `adjList [[]] -> [[]]` · `adjList [] -> []` · `adjList [[2],[1]] -> [[2],[1]]` (sab naye node)
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 purana:  1 --- 2        copy:  1' --- 2'
          |     |               |      |
@@ -938,7 +976,10 @@ purana:  1 --- 2        copy:  1' --- 2'
 copy ke node naye; 1' ke padosi 2', 4' (purane 2, 4 nahi)
 ```
 
-**SAAR**
+</details>
+
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
 ```
 VISUAL (A-B graph):
     original:  A --- B
@@ -946,6 +987,8 @@ VISUAL (A-B graph):
     (2) clones ko JODO:      A' --- B'                    // mp[A]->neighbors += mp[B]
     => naya deep-copy graph  A'-B'  taiyaar
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1027,7 +1070,8 @@ Node *cloneGraph(Node *node) {
 - **kyun:** 0-1-2 triangle: 0 red, 1 blue, 2 dono ka padosi, koi rang nahi bachta
 - **aur e.g.** `[[1],[0],[3],[2]] -> true` · `[[1,2],[0,2],[0,1]] -> false`
 
-**SAAR**
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
 ```
 INPUT: graph[i] = node i ke saare neighbours (adj-list KHUD di hai, banani nahi)
     [[1,3],[0,2],[1,3],[0,2]]  -> true        [[1,2,3],[0,2],[0,1,3],[0,2]] -> false
@@ -1040,6 +1084,8 @@ DRY-RUN (triangle 0-1-2):
     padosi node 1, 2, 3 -> rang 1
     node 1 (rang 1) ka padosi node 2 bhi rang 1 -> SAME -> false        (odd cycle pakda gaya)
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1128,6 +1174,8 @@ bool isBipartite(vector<vector<int>> &graph) {
 - **kyun:** node 1: seedha 4 se sasta 0->2->1 = 3; node 3: 0->2->1->3 = 4 (0->2->3 = 6)
 - **aur e.g.** `n=3, edges 0-1(1), 1-2(1), 0-2(5), src=0 -> [0,1,2]` · `n=2, edges 0-1(7), src=1 -> [7,0]`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
        4
   0 ------- 1
@@ -1164,6 +1212,8 @@ nikla : purana     lo         purana
 purana = wt > dist[node], pop karke chhoda
 ans = dist [0,3,1,4]
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1206,9 +1256,13 @@ ans = dist [0,3,1,4]
 >
 > </details>
 
+<details><summary>PEHCHAAN / SAAR (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** visited kyun nahi: dist[] + STALE-skip = visited ka kaam; strict relax -> undirected me bhi loop nahi
 > negative weight -> Dijkstra FAIL (dist ghatta rehta) -> Bellman-Ford.
+
+</details>
 
 <details><summary>{node, dist} ULTA likha to (trace) (dry run ke baad khol)</summary>
 
@@ -1277,6 +1331,8 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
 - **kyun:** 0->1->3 = 700 (beech me 1 stop). 0->1->2->3 = 400 sasta hai, par beech me 2 stop (1, 2) > k
 - **aur e.g.** `n=3, flights 0->1(100), 1->2(100), 0->2(500), src=0, dst=2, k=1 -> 200` · `same, k=0 -> 500`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
    0 --100--> 1 --600--> 3
    ^          |          ^
@@ -1299,6 +1355,8 @@ nikla {2, 3, 700} -> stops 2 > 1 -> continue
 
 ans = dist[3] = 700
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1339,8 +1397,12 @@ upar DIJKSTRA ka bhai.
 >
 > **Ab code likh, neeche wale code se mila.**
 
+<details><summary>PEHCHAAN / SAAR (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** shart = STOPS ki had, sirf sasta nahi. Queue me har cheez stops +1 se aati, isliye queue apne aap stops ke kram me chalti (level = stops), heap ki zaroorat hi nahi. dist[] sirf faltu push rokta.
+
+</details>
 
 <details><summary>HEAP (dist se) lagaya to kyun toota (trace) (dry run ke baad khol)</summary>
 
@@ -1423,11 +1485,15 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 - **kyun:** unite 0-1, 1-2 -> ek leader; 3-4 -> doosra leader; parent[i]==i wale 2 bache
 - **aur e.g.** `n=4, edges=[[0,1],[2,3],[1,2]] -> 1` · `n=3, edges=[] -> 3`
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
 ```
 0 --- 1 --- 2        3 --- 4
 leader 0              leader 3
 parent[i] == i sirf 0 aur 3 ka -> 2 group
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
