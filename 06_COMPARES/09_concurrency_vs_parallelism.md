@@ -20,6 +20,13 @@ Parallelism = teen chef, teen dish: sach me teeno ek pal me ban rahi
 
 ---
 
+## Arpan ki misaal (11-Dec)
+
+Tomcat ke 200 thread 8 core pe = concurrency: 8 core me 200 request baant ke baari-baari. Concurrency = ek hi banda sab
+baari-baari sambhale (chai me patti daali, ye kiya, wo kiya). Parallelism = 3-5 aadmi, sab dhada-dhad ek saath kaam kar rahe.
+
+---
+
 ## Tere project se
 
 - **Tomcat ke 200 thread:** zyadatar request DB / doosri service ka intezaar karti; intezaar me CPU khaali, isliye 8 core pe
