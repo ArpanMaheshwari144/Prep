@@ -375,7 +375,7 @@ upar / pichhle hisse ke MEETING ROOMS ka bhai.
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> rooms ko object bana ke ginna (bas `+1` / `-1` ginti) · `unordered_map` (time ka kram nahi) · end ka `-1` `end + 1` pe (room reuse nahi)
+> rooms ko object bana ke ginna (bas `+1` / `-1` ginti) · `unordered_map` (time ka kram nahi) · end ka `-1` `end + 1` pe (room reuse nahi) · grill 11-Dec: pehle non-overlapping (greedy) samjha; ye wo nahi, yahan ek time pe kitne ek saath chal rahe wo ginna (`[[1,5],[2,6],[3,7]]` pe 3)
 >
 > </details>
 
