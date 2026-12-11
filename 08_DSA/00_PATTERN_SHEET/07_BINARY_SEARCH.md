@@ -67,33 +67,34 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, target = 5: `[-1, 0, 3, 5, 9, 12]` (sorted hai, neeche index 0 se 5 likh)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** 5 array me kis index pe baitha hai? Na mile to -1. Ek-ek karke dekhna mana, har baar aadha kaatna hai (O(log n)).
-> e.g. target 9 hota: 9 index 4 pe baitha -> jawab 4.
->
-> **2. Basic BS: low = pehla index, high = aakhri index, beech wala (mid) dekho, aadha phenko.** Ab loop chala. Har round pe:
-> - mid = low aur high ke beech
-> - nums[mid] == 5? -> mil gaya, mid lautao
-> - nums[mid] 5 se chhota? -> 5 right me hai, low ko mid ke aage le jao
-> - bada? -> 5 left me hai, high ko mid ke peeche le jao
->
-> Har round ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, target = 5:
 >
 > ```
-> low | high | mid | nums[mid] | == / < / > 5? | ab kidhar?
-> ----+------+-----+-----------+---------------+-----------
->     |      |     |           |               |
->     |      |     |           |               |
+> index:   0  1  2  3  4   5
+> nums :  -1  0  3  5  9  12
 > ```
 >
-> **3.** Ab `[5]`, target 5 pe chala: low = high = 0. Loop "low < high" tak chalaya to ek baar bhi chala? Kya lautaya? To loop kab tak chalna chahiye?
+> **Sawaal:** sorted array me 5 kis index pe baitha hai? Na mile to -1. Ek-ek karke dekhna mana, har baar aadha kaatna hai (O(log n)).
+> Jawab 3 hona chahiye: 5 index 3 pe hai.
 >
-> **4.** low aur high dono bahut bade hon (dono 2 arab ke paas): mid ke liye `(low + high) / 2` kiya to ye jod int me samaayega? mid aise kaise nikaaloge ki ye bada jod banana hi na pade?
+> **Chal, saath chalte hain.** Range = poora array, index 0 se 5. Har round beech wala dekh.
 >
-> **5.** Kya lautaya, likh. Ab neeche code se mila.
+> **round 1:** beech index 2, value 3. 3 < 5, aur array sorted hai, to index 0, 1, 2 sab 5 se chhote: phenk do. Range ab 3 se 5.
 >
-> *Pehle yahan fisla tha:* `while (low < high)` ([5] pe loop hi nahi) · `mid = (low + high) / 2` (bade low + high pe overflow, copy pe nahi dikhta)
+> **round 2:** beech index 4, value 9. 9 > 5, to index 4, 5 bhi gaye. Range ab 3 se 3.
+>
+> **round 3:** range me ek hi index bacha, 3 (low = high). Loop yahan ruk jaaye ya ek baar aur chale? Ruk gaya to kya lautaoge?
+>
+> **Dekha?** Har round ek hi sawaal: beech wala chhota hai ya bada, kaunsa aadha phenkun. Loop ki shart aisi kya ho ki low = high wala aakhri index bhi dekha jaaye? `[5]`, target 5 pe soch.
+> Aur low, high dono 2 arab ke paas hon to `low + high` int me samaayega? Beech aise kaise nikaaloge ki ye jod banana hi na pade?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `while (low < high)` ([5] pe loop hi nahi) · `mid = (low + high) / 2` (bade low + high pe overflow, copy pe nahi dikhta)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -140,33 +141,34 @@ upar BASIC BS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, target = 2: `[1, 3, 5, 6]` (sorted, sab alag, neeche index 0 se 3)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** 2 mile to uska index. Na mile to wo index jahan 2 ko DAALNE se array sorted bana rahe.
-> e.g. target 7 hota: sabse bada hai, aakhir me baithega -> index 4. Target 5 hota: mil gaya -> 2.
->
-> **2. Upar BASIC BS hi hubahu chalega (low = 0, high = n - 1, low <= high).** Ab loop chala. Har round pe:
-> - mid nikaal
-> - nums[mid] == 2? -> mil gaya, mid lautao
-> - chhota? -> low ko mid ke aage, bada? -> high ko mid ke peeche
-> - loop khatam ho gaya, 2 nahi mila -> kya lautana hai, wo step 3
->
-> Har round ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, target = 2:
 >
 > ```
-> low | high | mid | nums[mid] | == / < / > 2? | ab kidhar?
-> ----+------+-----+-----------+---------------+-----------
->     |      |     |           |               |
->     |      |     |           |               |
+> index:  0  1  2  3
+> nums :  1  3  5  6
 > ```
 >
-> **3.** Loop khatam wali line pe ruk: low aur high kis index pe khade? 2 ko index 1 pe daalna tha (1 aur 3 ke beech). Wo low ke paas hai ya high ke? Basic jaisa -1 lautaya to sawaal ka jawab mila?
+> **Sawaal:** sorted array (sab alag) me 2 mile to uska index. Na mile to wo index jahan 2 ko DAALNE se array sorted bana rahe.
+> Jawab 1 hona chahiye: 2 nahi hai, 1 aur 3 ke beech baithega, yaani index 1.
 >
-> **4.** Target 7 aur target 0 pe bhi chala: loop khatam pe low kahan ruka? Daalne ki jagah se mila?
+> **Chal, saath chalte hain.** Upar BASIC BS hi hubahu chala, range index 0 se 3.
 >
-> **5.** Kya lautaya, likh. Ab neeche code se mila.
+> **round 1:** beech index 1, value 3. 3 > 2, to index 1, 2, 3 phenko. Range ab 0 se 0.
 >
-> *Pehle yahan fisla tha:* na mile to `return -1` (sawaal daalne ki jagah maangta)
+> **round 2:** beech index 0, value 1. 1 < 2, to index 0 bhi gaya. Ab low 1, high 0: range khaali, loop khatam. 2 mila hi nahi.
+>
+> **loop ke baad:** 2 ko index 1 pe daalna tha. Abhi low kis index pe khada, high kis pe? Dono me se kaun daalne ki jagah pe hai? Basic jaisa -1 lautaya to sawaal ka jawab mila?
+>
+> **Dekha?** Loop wahi basic BS hai, farak sirf loop ke baad: 2 na mile to kaunsi ungli hamesha daalne ki jagah pe rukti hai?
+> Target 7 (sabse bada, jagah 4) aur target 0 (sabse chhota, jagah 0) pe bhi chala: wahi ungli wahan bhi sahi jagah pe ruki?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> na mile to `return -1` (sawaal daalne ki jagah maangta)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -227,36 +229,35 @@ upar BASIC BS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, target = 8: `[8, 8, 8]` (neeche index 0, 1, 2)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** 8 jahan PEHLI baar aata aur jahan AAKHRI baar, dono index lautao. Na mile to {-1, -1}. O(log n).
-> e.g. `[5, 7, 7, 8, 8, 10]` me 8 index 3 aur 4 pe -> jawab {3, 4}.
->
-> **2. Basic BS do baar chalega: PASS 1 pehla 8 dhoondhega, PASS 2 aakhri 8.** Jawab ke liye ans me do khaane: ans[0] pehla, ans[1] aakhri. Ab har pass me loop chala. Har round pe:
-> - mid nikaal
-> - 8 mila? -> pass ke khaane me mid likh, par ruk mat: PASS 1 me aur left dekh (pehla chahiye), PASS 2 me aur right
-> - 8 se chhota / bada? -> basic jaisa aadha phenk
->
-> PASS 1 aur PASS 2, har round ki ek line:
+> **Arpan bhai, copy nikaal.** Ye array bana, target = 8:
 >
 > ```
-> pass | low | high | mid | nums[mid] == 8? | ans[0] | ans[1] | kaunsi ungli hili?
-> -----+-----+------+-----+-----------------+--------+--------+-------------------
->   1  |     |      |     |                 |        |        |
->   1  |     |      |     |                 |        |        |
->   2  |     |      |     |                 |        |        |
->   2  |     |      |     |                 |        |        |
+> index:  0  1  2
+> nums :  8  8  8
 > ```
 >
-> **3.** PASS 1 me mid 1 pe 8 mila. Aur left dekhne ke liye low aur high DONO hila diye: bacha range kya, index 0 kabhi dekha gaya? Pehla 8 kahan tha? To kitni ungli hilaani thi?
+> **Sawaal:** 8 jahan PEHLI baar aata aur jahan AAKHRI baar, dono index lautao. Na mile to {-1, -1}. O(log n).
+> Jawab {0, 2} hona chahiye: pehla 8 index 0 pe, aakhri index 2 pe.
 >
-> **4.** PASS 1 khatam: low, high kahan khade? PASS 2 unhi se shuru kiya to loop chala? ans[1] kya aaya?
+> **Chal, saath chalte hain.** Pehle PEHLA 8 dhoondh, range index 0 se 2.
 >
-> **5.** ans ko khaali rakh ke har mile 8 pe usme naya number jodte gaye: dono pass ke baad ans me kitne number aaye? Sawaal kitne maangta, aur 8 mile hi na to ans me kya hona chahiye?
+> **round 1:** beech index 1, value 8. Mil gaya! Par index 0 pe bhi 8 hai, aur sawaal PEHLA maangta. Basic jaisa yahin ruk gaye to jawab 1, galat.
+> Index 1 bhi jawab ho sakta tha, use kahin likh ke rakhoge? Ab aage kis taraf dekhna hai? Range chhoti karne ke liye low aur high DONO hilaoge ya ek? Dono hilaaye to index 0 range me bacha?
 >
-> **6.** Dono index likh. Ab neeche code se mila.
+> **pehli khoj ka ant:** sahi ungli hila ke chala, pehla 8 index 0 pe mila. Is waqt low aur high kahan khade hain, copy pe likh.
 >
-> *Pehle yahan fisla tha:* PASS 2 se pehle `low`, `high` reset nahi · mila to dono pointer hilaaye (idx 0 chhoot jaata) · `ans.push_back(mid)` (har mile pe naya number)
+> **aakhri 8 ki khoj:** inhi low, high se shuru ki to loop ek baar bhi chalega? Kahan se shuru honi chahiye?
+>
+> **Dekha?** Dono khoj basic BS hi hain, farak ek: 8 milne pe ruke nahi, aur kis taraf gaye.
+> Jawab me hamesha kitne number chahiye? 8 mile hi na to un dono me kya hona chahiye? To jawab ka dabba shuru me khaali banaoge ya pehle se taiyaar?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> PASS 2 se pehle `low`, `high` reset nahi · mila to dono pointer hilaaye (idx 0 chhoot jaata) · `ans.push_back(mid)` (har mile pe naya number)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -331,23 +332,38 @@ upar FIRST & LAST ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye teen sorted list bana (7-Dec wali), har number ke neeche uska index (0 se):
+> **Arpan bhai, copy nikaal.** Ye list bana, x = 4:
+>
+> ```
+> index:  0  1  2  3  4
+> list :  2  4  4  7  9
+> ```
+>
+> **Sawaal:** lower_bound(4) = ungli us PEHLE number pe jo 4 se bada YA BARABAR ho. upper_bound(4) = ungli us PEHLE number pe jo 4 se sirf BADA ho. Jawab = ungli ka index.
+> Jawab lower_bound(4) = 1, upper_bound(4) = 3 hona chahiye.
+>
+> **Chal, saath chalte hain.** Ungli index 0 se aage chala.
+>
+> **index 0:** 2. 4 se bada ya barabar? Nahi. Dono ungli aage.
+>
+> **index 1:** 4, barabar! lower_bound ki ungli yahin ruki: 1. upper_bound ko sirf BADA chahiye, wo aage.
+>
+> **index 2:** 4, phir barabar. upper_bound aage.
+>
+> **index 3:** 7 > 4, upper_bound yahin ruki: 3. Ungli ke left 3 number (2, 4, 4), right 2 (7, 9).
+> "4 se BADE kitne?" aur "4 se CHHOTE YA BARABAR kitne?": kaunsi ungli kaam aayi, aur ginti left se ya right se?
+>
+> **ek aur, lower_bound(10):** har number 10 se chhota, koi bada ya barabar nahi. Ungli kahan rukegi, aakhri number pe ya list ke theek bahar? -1 likhoge? 10 se chhote kitne hain, aur ungli ka index kya bata raha?
+>
+> **Dekha?** Har sawaal me ek hi baat: "barabar" kis taraf hai, chhote ke saath ya bade ke saath, wahi ungli chunta hai. Left wale gine to jawab index hi; right wale ginne hon to index se kaise niklega?
+>
+> **Ab ye bhi kar** (7-Dec wali teen list, har number ke neeche index 0 se):
 >
 > ```
 > list 1:  [2, 4, 4, 7, 9]
 > list 2:  [1, 3, 3, 3, 6, 8]
 > list 3:  [2, 2, 5, 5, 5, 9, 12]
 > ```
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** lower_bound(x) = ungli us PEHLE number pe jo x se bada YA BARABAR ho. upper_bound(x) = ungli us PEHLE number pe jo x se sirf BADA ho. Jawab = ungli ka index. Ungli ke left jitne number, right jitne number, unse ginti.
-> e.g. list 1 me lower_bound(4): pehla 4 index 1 pe -> 1. Ungli ke left 1 number (2), wo 4 se chhota.
->
-> **2. Upar UNGLI KI TABLE se chal.** Har sawaal pe:
-> - kaunsa bound, kis number pe, tay kar ("barabar" kis taraf hai, chhote ke saath ya bade ke saath)
-> - list pe ungli chala, jahan ruke uska index likh
-> - jawab = index seedha (chhote = left), ya n - index (bade = right)
->
-> Sawaal ye hain:
 >
 > ```
 > list 1:  lower_bound(7)?  lower_bound(1)?  lower_bound(10)?
@@ -365,13 +381,10 @@ upar FIRST & LAST ka bhai.
 >      |        |                 |                |
 > ```
 >
-> **3.** list 1 me lower_bound(10) wali line pe ruk: 10 se bada ya barabar koi hai hi nahi. Ungli kahan rukegi, aakhri number pe ya list ke theek bahar? -1 likhoge? 10 se chhote kitne hain, aur ungli ka index kya bata raha?
+> list 1 pe upper_bound(3): 3 list me hai hi nahi. 3 se bada PEHLA number kaunsa hai? Ungli uspe rakh ke index padh.
+> list 3 me "10 se BADE YA BARABAR" pe upper_bound lagaya to bhi jawab sahi aaya? 10 list me hota (jaise `[2, 5, 10, 12]`) tab bhi aata?
 >
-> **4.** list 1 pe upper_bound(3): 3 list me hai hi nahi. 3 se bada PEHLA number kaunsa hai? Ungli uspe rakh ke index padh.
->
-> **5.** list 3 me "10 se BADE YA BARABAR" pe upper_bound lagaya to bhi jawab sahi aaya? 10 list me hota (jaise `[2, 5, 10, 12]`) tab bhi aata?
->
-> **6.** Saare jawab likh. Yahan code nahi, isliye neeche band dabba khol ke mila.
+> **Yahan code nahi, isliye neeche band dabba khol ke mila.**
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
 >
@@ -381,7 +394,11 @@ upar FIRST & LAST ka bhai.
 >
 > </details>
 >
-> *Pehle yahan fisla tha:* `lower_bound(10)` pe atka ("5 likhun ya -1?") · `upper_bound(3)` jaldi me "index 3" bola
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `lower_bound(10)` pe atka ("5 likhun ya -1?") · `upper_bound(3)` jaldi me "index 3" bola
+>
+> </details>
 
 **Milte-julte (mann ho to):** LC-2300 Successful Pairs of Spells and Potions · LC-1351 Count Negative Numbers in a Sorted Matrix
 
@@ -438,36 +455,29 @@ upar FIRST & LAST / upper_bound ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** foo ke liye ye 6 set kar: `(1, "a") (2, "b") (3, "c") (5, "d") (7, "e") (8, "f")` (pehla = waqt, doosra = value), phir `get(foo, 6)` puchha.
+> **Arpan bhai, copy nikaal.** foo ke liye ye 6 set kar (pehla = waqt, doosra = value), phir `get(foo, 6)` puchha:
 >
 > ```
-> foo ->  idx :   0     1     2     3     4     5
->         waqt:   1     2     3     5     7     8
->         value: "a"   "b"   "c"   "d"   "e"   "f"
+> index:   0    1    2    3    4    5
+> waqt :   1    2    3    5    7    8
+> value:  "a"  "b"  "c"  "d"  "e"  "f"
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** get(foo, 6) = foo ki wo value jiska waqt 6 ya usse PEHLE ka ho. Aise kai hon to sabse NAYA (sabse bada waqt). Koi na ho to "".
-> e.g. get(foo, 4): waqt 1, 2, 3 chalenge (4 se pehle), sabse naya 3 -> "c".
+> **Sawaal:** get(foo, 6) = foo ki wo value jiska waqt 6 ya usse PEHLE ka ho. Aise kai hon to sabse NAYA (sabse bada waqt). Koi na ho to "". set me waqt hamesha badhta aata, to list apne aap sorted.
+> Jawab "d" hona chahiye: 6 se pehle ke waqt 1, 2, 3, 5, sabse naya 5 (index 3).
 >
-> **2. set me waqt hamesha badhta aata, to foo ki list apne aap sorted: waqt pe basic BS.** ans shuru me "". Ab loop chala. Har round pe:
-> - mid nikaal, uska waqt dekh
-> - waqt <= 6? -> ye chal sakta hai, ans me iski value likh (iske baad kidhar, wo step 3)
-> - waqt > 6? -> bahut naya, high ko mid ke peeche le jao
+> **Chal, saath chalte hain.** Waqt pe basic BS, range index 0 se 5, ans shuru me "".
 >
-> Har round ki ek line bhar:
+> **round 1:** beech index 2, waqt 3. 3 <= 6, to "c" chal sakta hai. Yahin ruk gaye to jawab "c".
+> Par 6 se pehle ka sabse NAYA waqt 3 hai? "c" ko ans me likh ke rakh, phir aage kis taraf dekhoge?
 >
-> ```
-> low | high | mid | waqt | <= 6? | ans | ab kidhar?
-> ----+------+-----+------+-------+-----+-----------
->     |      |     |      |       |     |
->     |      |     |      |       |     |
-> ```
+> **aage ke round khud bhar:** waqt 6 se bada mila to kis taraf phenkoge? Chhota ya barabar mila to ans ka kya? Aakhir me ans "d" bacha?
 >
-> **3.** mid 2 wali line pe ruk: waqt 3 <= 6, ans = "c". Yahin ruk jaate to jawab "c". Par 6 se pehle ka sabse NAYA waqt kaunsa hai? To "chal sakta" milne ke baad ruke ya aage dekhe, aur kis taraf?
+> **ek aur:** `get(bar, 6)`: bar kabhi set hi nahi hua. Uski list dhoondhne se pehle kya jaanchoge, kya lautaoge?
 >
-> **4.** `get(bar, 6)`: bar kabhi set hi nahi hua. Uski list dhoondhne se pehle kya jaanchoge, kya lautaoge?
+> **Dekha?** Har round ek hi sawaal: ye waqt chal gaya, to kya iske baad wala aur naya bhi chal sakta hai? Upar kahan dekha tha "mil gaya, par ruko mat"?
 >
-> **5.** ans likh. Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 
 **CODE**
 ```cpp
@@ -543,32 +553,36 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, target = 0: `[4, 5, 6, 7, 0, 1, 2]` (neeche index 0 se 6)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** sorted array `[0, 1, 2, 4, 5, 6, 7]` ko ghuma diya: shuru ka tukda uthake peeche laga diya. Isme 0 ka index chahiye, na mile to -1. O(log n).
-> e.g. 7 ke baad seedha 0 aaya = yahi GHUMNE ki jagah. Uske left tukda 4..7 sorted, right tukda 0..2 sorted.
->
-> **2. Basic BS hi chalega, bas mid pe ek kaam zyada: mid ke do aadhe (low se mid, mid se high) me se ek hamesha poora sorted hota.** Ab loop chala. Har round pe:
-> - mid nikaal, nums[mid] == 0? -> mil gaya
-> - dekh kaunsa aadha sorted hai (us aadhe ke dono sire ke number milake)
-> - 0 us sorted aadhe ki range me (dono sire ke beech) aata hai? -> usi aadhe me jao, warna doosre aadhe me
->
-> Har round ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, target = 0:
 >
 > ```
-> low | high | mid | nums[mid] | kaunsa aadha sorted? | target us aadhe me? | ab kidhar?
-> ----+------+-----+-----------+----------------------+---------------------+-----------
->     |      |     |           |                      |                     |
->     |      |     |           |                      |                     |
+> index:  0  1  2  3  4  5  6
+> nums :  4  5  6  7  0  1  2
 > ```
 >
-> **3.** `[3, 1]`, target 1 pe chala: pehle round me low = mid = 0, to left aadha = sirf ek number 3. Akela number sorted hai ya nahi? Sorted aadha "nums[low] < nums[mid]" se jaancha to kaunsa aadha sorted maana, kya lautaya? Sahi jawab 1.
+> **Sawaal:** sorted array `[0, 1, 2, 4, 5, 6, 7]` ko ghuma diya (shuru ka tukda uthake peeche laga diya). Isme 0 ka index chahiye, na mile to -1. O(log n).
+> Jawab 4 hona chahiye: 0 index 4 pe hai.
 >
-> **4.** Wapas `[4, 5, 6, 7, 0, 1, 2]`, ab target 4: mid 3 pe left aadha 4..7 sorted. Range ki shart "target > nums[low]" likhi (4 > 4?) to kaunsa aadha phenka? 4 mila?
+> **Chal, saath chalte hain.** Range index 0 se 6. Array ghuma hua hai, to "mid chhota / bada" se seedha aadha nahi phenk sakte.
 >
-> **5.** Kya lautaya, likh. Ab neeche code se mila.
+> **round 1:** beech index 3, value 7, 0 nahi. Index 0 se 3: 4, 5, 6, 7, seedha badh raha. 0 is tukde me (4 se 7 ke beech) nahi aata, to ye tukda phenko. Range ab 4 se 6.
+> Ye "seedha badh raha" tune poora tukda padh ke dekha. BS me poora nahi padh sakte: sirf kaunse do number dekh ke bata doge ki tukda seedha hai?
 >
-> *Pehle yahan fisla tha:* `nums[low] < nums[mid]` (akela dabba bhi sorted) · range me `target > nums[low]` (target low pe ho sakta)
+> **round 2:** beech index 5, value 1. Index 4 se 5: 0, 1, seedha. 0 is tukde me aata hai, to yahin raho. Range ab 4 se 4.
+>
+> **round 3:** index 4, value 0. Mil gaya, jawab 4.
+>
+> **Dekha?** Har round ek hi sawaal: mid ke dono taraf me se kaunsa tukda seedha hai, aur target us tukde ke dono sire ke beech aata hai ya nahi.
+> `[3, 1]`, target 1: pehle round me low = mid = 0, left tukda sirf ek number 3. Akela number seedha maanoge? Tulna me dono number barabar aaye to?
+> Target 4 hota: round 1 me tukda 4..7, aur 4 khud tukde ka sira hai. Tune "beech" ki shart me sira shaamil kiya?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `nums[low] < nums[mid]` (akela dabba bhi sorted) · range me `target > nums[low]` (target low pe ho sakta)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -625,32 +639,35 @@ upar ROTATED ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[4, 5, 6, 7, 0, 1, 2]` (neeche index 0 se 6)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** sorted array ghumaya hua hai. Sabse CHHOTA number lautao. Target koi nahi. O(log n).
-> e.g. `[3, 4, 5, 1, 2]`: 5 ke baad 1 pe gira = ghumne ki jagah = wahi sabse chhota -> 1.
->
-> **2. Upar ROTATED jaisa BS, par target nahi: mid ko aakhri number (nums[high]) se milao.** Ab loop chala. Har round pe:
-> - mid nikaal
-> - nums[mid] > nums[high]? -> mid girne se pehle wale tukde me hai, sabse chhota mid ke right kahin, low ko mid ke aage le jao
-> - warna -> sabse chhota mid pe ya uske left; high ko kahan laaoge, wo step 3
->
-> Har round ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana:
 >
 > ```
-> low | high | mid | nums[mid] | nums[high] | nums[mid] > nums[high]? | ab kidhar?
-> ----+------+-----+-----------+------------+-------------------------+-----------
->     |      |     |           |            |                         |
->     |      |     |           |            |                         |
+> index:  0  1  2
+> nums :  3  1  2
 > ```
 >
-> **3.** `[3, 1, 2]` pe chala: mid 1 (value 1) pe "warna" wala raasta. high = mid - 1 kiya to 1 range me bacha? Aakhir me kya lautaya? 1 khud kya tha?
+> **Sawaal:** sorted array ghumaya hua hai (`[1, 2, 3]` ghum ke `[3, 1, 2]`). Sabse CHHOTA number lautao. Target koi nahi. O(log n).
+> Jawab 1 hona chahiye: 3 ke baad 1 pe gira, wahi ghumne ki jagah, wahi sabse chhota (index 1).
 >
-> **4.** Isi `[3, 1, 2]` pe sahi high ke saath low = high = 1 tak aa. Loop "low <= high" tak chalaya to agla mid kya, high kya bana? Range chhoti hui? To loop kab rukna chahiye?
+> **Chal, saath chalte hain.** Range index 0 se 2. Target nahi, to mid ko kisi sire se milana padega. Right sire se mila ke dekh.
 >
-> **5.** Loop khatam pe nums[low] likh. Ab neeche code se mila.
+> **round 1:** beech index 1, value 1. Right sire (index 2) pe 2. 1 < 2: index 1 se 2 seedha badh raha, girne ki jagah yahan nahi. To sabse chhota 1 khud ya uske left. Right wala 2 kabhi jawab nahi.
+> Ab high ko kahan laaoge, index 1 pe ya 0 pe? 0 pe laaya to 1 range me bacha?
 >
-> *Pehle yahan fisla tha:* `high = mid - 1` (mid khud min ho sakta) · `while (low <= high)` (high = mid ke saath atakta)
+> **round 2:** (high 1 pe) range 0 se 1, beech index 0, value 3, right sire pe 1. 3 > 1: yahan gira, to sabse chhota mid ke right. 3 khud kabhi nahi. low ab 1.
+>
+> **round 3:** low = high = 1. Loop ek baar aur chala to: beech index 1, right sire bhi index 1, 1 > 1 nahi, to high phir 1. Range chhoti hui? To loop kab rukna chahiye?
+>
+> **Dekha?** Har round ek hi sawaal: mid apne right sire se bada hai (gira yahan se aage) ya nahi. Jab mid khud jawab ho sakta ho to high usi pe rukta, aur tab loop ki shart kya?
+> Bina ghuma `[11, 13, 15]` pe soch: mid ko LEFT sire se milaate to kaunsa aadha phenkte, 11 bachta?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `high = mid - 1` (mid khud min ho sakta) · `while (low <= high)` (high = mid ke saath atakta)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -727,38 +744,40 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye dher bana, h = 8 ghante: `[3, 6, 7, 11]` (har number = ek dher me kitne kele)
+> **Arpan bhai, copy nikaal.** Ye dher bana, h = 8 ghante:
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** Koko ek ghante me ek hi dher se k kele khaati (dher me kam bache to bas wahi, baaki ghanta khaali). Sabse KAM speed k kitni ki saare dher 8 ghante me khatam?
-> e.g. k = 4: dher 3 -> 1 ghanta, 6 -> 2, 7 -> 2, 11 -> 3 -> kul 8 -> chal gaya.
+> ```
+> dher:  0  1  2   3
+> kele:  3  6  7  11
+> ```
+>
+> **Sawaal:** Koko ek ghante me ek hi dher se k kele khaati (dher me kam bache to bas wahi, baaki ghanta khaali). Sabse KAM speed k kitni ki saare dher 8 ghante me khatam?
+> Jawab 4 hona chahiye: speed 4 pe 1 + 2 + 2 + 3 = 8 ghante. Speed 3 pe 1 + 2 + 3 + 4 = 10, zyada.
 >
 > **MATHS (pattern nahi, pehle se pata):** ek dher ke ghante = kele / speed, UPAR ki taraf round.
 > 7 kele, speed 3 -> 3 ghante (`7 / 3` int me 2 deta, par aakhri 1 kele ka bhi ek ghanta lagta).
 >
-> **2. BS on answer: array pe nahi, SPEED ki line pe BS. low aur high tu khud nikaal: speed kitni se kitni tak ho sakti?** Ab loop chala. Har round pe:
-> - mid = ek speed, ise try kar
-> - har dher ke ghante nikaal (upar MATHS), sab jod
-> - kul <= 8? -> chal gaya, ans = mid, ab aur dheemi try kar (high ko mid ke peeche)
-> - nahi chala? -> isse dheemi bhi nahi chalegi, low ko mid ke aage
+> **Chal, saath chalte hain.** Array pe nahi, SPEED ki line pe khoj.
 >
-> Har round ki ek line bhar:
+> **pehle range:** speed sabse kam kitni ho sakti? low kitne se shuru karega, speed 0 ka matlab kya? Aur sabse zyada kitni chahiye, 11 se tez kabhi?
 >
-> ```
-> low | high | mid | har dher ke ghante | kul | <= 8? | ans | ab kidhar?
-> ----+------+-----+--------------------+-----+-------+-----+-----------
->     |      |     |                    |     |       |     |
->     |      |     |                    |     |       |     |
-> ```
+> **speed 6:** 3 -> 1 ghanta, 6 -> 1, 7 -> 2, 11 -> 2. Kul 6 <= 8, chal gaya.
+> Ab 7, 8, ... 11 pe check karne ki zaroorat hai? Sabse KAM chahiye, to 6 likh ke rakh, aur ab kis taraf ki speed dekhoge?
 >
-> **3.** low = 0 se shuru kiya: `[1]`, h = 5 pe chala. low = 0, high = 1 -> mid kya aaya? 1 / mid kya hua? Speed 0 ka matlab bhi kya hai?
+> **speed 3:** 1 + 2 + 3 + 4 = 10 > 8, nahi chala. 2 aur 1 pe dekhna padega?
 >
-> **4.** 7 kele, speed 3 pe code me `ceil(7 / 3)` likha: pehle `7 / 3` int me kitna bana, phir ceil ne kya kiya? Ghante sahi aaye?
+> **speed 4:** 1 + 2 + 2 + 3 = 8 <= 8, chal gaya. 4 likh. Ab dekhne ko koi speed bachi?
 >
-> **5.** 10 dher, har dher me 1 arab kele, speed 1: kul ghante int me samaayenge?
+> **Dekha?** Har round ek hi sawaal: is speed se 8 ghante me ho gaya ya nahi, aur uske hisaab se aage wali saari speed ka kya, peeche wali ka kya.
+> Code me `7 / 3` likh ke ceil lagaya to ceil ko kya mila (upar MATHS)? Aur 10 dher, har dher me 1 arab kele, speed 1: kul ghante int me samaayenge?
 >
-> **6.** Loop khatam pe ans likh. Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* `low = 0` · `ceil(piles[i] / mid)` (int / int pehle hi neeche) · hours `int` (bade piles pe `long long`, copy pe nahi dikhta)
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `low = 0` · `ceil(piles[i] / mid)` (int / int pehle hi neeche) · hours `int` (bade piles pe `long long`, copy pe nahi dikhta)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -815,33 +834,35 @@ upar KOKO ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye packet bana, D = 3 din: `[3, 2, 2, 4, 1, 4]` (har number = packet ka wazan, isi kram me jaayenge)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** roz ek jahaaz jaata, ek din ka kul wazan uski capacity se zyada nahi. Packet kram se hi chadhenge. Sabse KAM capacity kitni ki 3 din me saare chale jaayein?
-> e.g. capacity 6: [3, 2] [2, 4] [1, 4] -> 3 din -> chal gaya.
->
-> **2. Upar KOKO wala BS on answer: CAPACITY ki line pe BS. low aur high tu khud nikaal: capacity kitni se kitni tak ho sakti?** Ab loop chala. Har round pe:
-> - mid = ek capacity, try kar
-> - packet kram se chadha; agla packet daalne se capacity tootti -> naya din, wo packet naye din me
-> - din gin: <= 3? -> chal gaya, ans = mid, aur chhoti try kar (high ko mid ke peeche)
-> - nahi -> low ko mid ke aage
->
-> Har round ki ek line bhar (din ke dabbe = har din kaunse packet gaye):
+> **Arpan bhai, copy nikaal.** Ye packet bana, D = 3 din (isi kram me jaayenge):
 >
 > ```
-> low | high | mid | din ke dabbe | days | <= 3? | ans | ab kidhar?
-> ----+------+-----+--------------+------+-------+-----+-----------
->     |      |     |              |      |       |     |
->     |      |     |              |      |       |     |
+> index:  0  1  2  3  4  5
+> wazan:  3  2  2  4  1  4
 > ```
 >
-> **3.** mid = 6 wali line pe ruk: din ginna 0 se shuru kiya aur sirf "naya din" pe +1 kiya to kitne din aaye? Dabbe gin ke dekh, asli kitne? D = 2 hota to 6 ko "chal gaya" bol dete?
+> **Sawaal:** roz ek jahaaz jaata, ek din ka kul wazan uski capacity se zyada nahi. Packet kram se hi chadhenge. Sabse KAM capacity kitni ki 3 din me saare chale jaayein?
+> Jawab 6 hona chahiye: [3, 2] [2, 4] [1, 4] = 3 din. Capacity 5 pe 4 din lagte.
 >
-> **4.** `[3, 10]`, D = 2 pe low = 0 (ya Koko jaisa 1) se chala: kya jawab aaya? Us capacity pe 10 wala packet jahaaz pe chadhega? To sabse chhoti capacity kya ho sakti thi, aur saare ek hi din me bhejo to kitni?
+> **Chal, saath chalte hain.** Upar KOKO jaisa, CAPACITY ki line pe khoj.
 >
-> **5.** ans likh. Ab neeche code se mila.
+> **pehle range:** capacity sabse kam kitni ho sakti? `[3, 10]`, D = 2 soch: capacity 3 (ya Koko jaisa 1) rakhi to 10 wala packet jahaaz pe chadhega? Aur sabse zyada kitni ki ek hi din me sab chala jaaye?
 >
-> *Pehle yahan fisla tha:* `days = 0` (aakhri din chhoot jaata) · `low = 0` (bhaari packet chadhta hi nahi)
+> **capacity 6:** din 1 me 3, 2 (5; agla 2 daala to 7 > 6, nahi chadha). Din 2 me 2, 4. Din 3 me 1, 4. Teen din, chal gaya.
+> Ab yahi code jaisa gin: din ginna 0 se shuru kiya aur sirf "agla packet nahi chadha, naya din" pe +1 kiya to kitne aaye? Asli kitne the?
+>
+> **capacity 5:** [3, 2] [2] [4, 1] [4] = 4 din > 3, nahi chala.
+>
+> **Dekha?** Har round ek hi sawaal: is capacity se 3 din me ho gaya, to isse badi capacity se? Koko ka hi dhaancha hai na?
+> Farak sirf do: range kahan se kahan (sabse bhaari packet ka kya), aur solve me kya gina.
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `days = 0` (aakhri din chhoot jaata) · `low = 0` (bhaari packet chadhta hi nahi)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -911,33 +932,36 @@ upar SHIP ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, k = 2: `[7, 2, 5, 10, 8]`
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** array ko 2 lagaatar tukdon me todo. Har todne ke tareeke me sabse BHAARI tukde ka jod dekho. Aisa todo ki ye bhaari jod jitna ho sake chhota ho, wahi jod lautao.
-> e.g. [7, 2, 5] | [10, 8] -> 14 aur 18, bhaari 18. [7, 2] | [5, 10, 8] -> bhaari 23. Sabse achha 18.
->
-> **2. Upar SHIP wala BS on answer: din = tukde, capacity = ek tukde ki had (limit). low aur high tu khud nikaal: had kitni se kitni tak ho sakti?** Ab loop chala. Har round pe:
-> - mid = ek had, try kar
-> - number kram se jodta ja; jod had se upar gaya -> naya tukda, wo number naye tukde me
-> - tukde gin: <= 2? -> chal gaya, ans = mid, aur chhoti had try kar (high ko mid ke peeche)
-> - nahi -> low ko mid ke aage
->
-> Har round ki ek line bhar (tukde = har tukde me kaunse number):
+> **Arpan bhai, copy nikaal.** Ye array bana, k = 2:
 >
 > ```
-> low | high | mid | tukde | count | <= 2? | ans | ab kidhar?
-> ----+------+-----+-------+-------+-------+-----+-----------
->     |      |     |       |       |       |     |
->     |      |     |       |       |       |     |
+> index:  0  1  2   3  4
+> nums :  7  2  5  10  8
 > ```
 >
-> **3.** mid = 15 wali line pe ruk: 7 + 2 + 5 = 14, phir 10 aaya to 24 > 15, naya tukda. Naye tukde ka jod 0 se shuru kiya to 10 kis tukde me gina gaya? count kitna aaya, 15 "chalega" bol diya? Tukde haath se gin ke dekh, asli kitne?
+> **Sawaal:** array ko 2 lagaatar tukdon me todo. Har todne ke tareeke me sabse BHAARI tukde ka jod dekho. Aisa todo ki ye bhaari jod jitna ho sake chhota ho, wahi jod lautao.
+> Jawab 18 hona chahiye: [7, 2, 5] | [10, 8] -> 14 aur 18, bhaari 18. Baaki har tareeke me bhaari isse bada.
 >
-> **4.** mid = 21 pe count 0 se shuru kiya aur sirf naya tukda banne pe +1: kitne aaye? Asli kitne tukde hain?
+> **Chal, saath chalte hain.** Upar SHIP jaisa: ek tukde ke jod ki HAD (limit) ki line pe khoj.
 >
-> **5.** ans likh. Ab neeche code se mila.
+> **had 15:** 7 + 2 + 5 = 14, chal raha. 10 joda to 24 > 15: had tooti, naya tukda.
+> Naye tukde ka jod kitne se shuru? 0 se kiya to 10 kis tukde me gina gaya?
 >
-> *Pehle yahan fisla tha:* `count = 0` (aakhri tukda chhoot jaata) · limit tootne pe `sum = 0` (todne wala number gayab)
+> **had 15, aage:** (sahi shuru se) 10 + 8 = 18 > 15, phir tooti, teesra tukda [8]. Tukde [7, 2, 5] [10] [8] = 3 > 2, nahi chala.
+> Tukde code jaisa gine: 0 se shuru aur sirf "had tooti" pe +1, to kitne aaye? 15 ko "chalega" bol dete?
+>
+> **had 18:** [7, 2, 5] = 14, 10 aaya to 24 > 18, naya tukda; [10, 8] = 18. 2 tukde, chal gaya.
+>
+> **Dekha?** Ship me din the, yahan tukde; capacity thi, yahan had. Har round wahi sawaal: is had me k tukde ban gaye, to badi had me?
+> Had sabse kam kitni ho sakti, sabse zyada kitni? Ship wali range yahan bhi baithti hai?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `count = 0` (aakhri tukda chhoot jaata) · limit tootne pe `sum = 0` (todne wala number gayab)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -998,37 +1022,44 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 2, 1, 3, 5, 6, 4]` (neeche index 0 se 6)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** PEAK = jo number apne dono padosiyon se bada ho (array ke bahar = minus infinity). Koi bhi EK peak ka index lautao. O(log n). Array sorted nahi hai.
-> e.g. index 1 pe 2: padosi 1 aur 1, dono chhote -> peak. Index 5 pe 6 bhi (padosi 5 aur 4).
->
-> **2. Sorted nahi, phir bhi BS: mid pe khade hoke right wala padosi dekho, chadhaai hai ya dhalaan.** Ab loop chala. Har round pe:
-> - mid nikaal, nums[mid] aur nums[mid + 1] dekh
-> - chadhaai (right bada)? -> upar chadhte jao to choti right me pakka milegi, mid khud peak nahi: low ko mid ke aage
-> - dhalaan (right chhota)? -> choti mid pe ya uske left; high kahan, wo step 4
->
-> Har round ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana:
 >
 > ```
-> low | high | mid | nums[mid] | nums[mid+1] | chadhaai / dhalaan? | ab kidhar?
-> ----+------+-----+-----------+-------------+---------------------+-----------
->     |      |     |           |             |                     |
->     |      |     |           |             |                     |
+> index:  0  1  2  3  4  5  6
+> nums :  1  2  1  3  5  6  4
 > ```
 >
-> **3.** O(log n) dekh ke pehle array sort kar diya: `[1, 1, 2, 3, 4, 5, 6]` me peak kis index pe aaya? Asli array me us index pe kaunsa number hai, wo peak hai?
+> **Sawaal:** PEAK = jo number apne dono padosiyon se bada ho (array ke bahar = minus infinity). Koi bhi EK peak ka index lautao. O(log n). Array sorted nahi hai.
+> Jawab 1 ya 5: index 1 pe 2 (padosi 1, 1), index 5 pe 6 (padosi 5, 4). Neeche wala code 5 dega.
 >
-> **4.** `[1, 3, 2, 1]` pe chala: mid 1 (value 3) pe dhalaan. high = mid - 1 kiya to aakhir me kya lautaya? Wo peak hai? 3 khud kya tha?
+> **Chal, saath chalte hain.** Pehle ek baat: O(log n) dekh ke array sort kar diya to `[1, 1, 2, 3, 4, 5, 6]`, peak index 6 pe. Asli array me index 6 pe 4: wo peak hai?
+> Sort nahi. Range index 0 se 6, mid pe khade hoke right padosi dekh.
 >
-> **5.** `[1, 2]` pe chala, loop "low <= high" tak: low = high = 1 pe mid = 1, to nums[mid + 1] kahan hai?
+> **round 1:** beech index 3, value 3, right padosi 5, bada: chadhaai.
+> Chadhte jao to kabhi na kabhi rukna padega (bahar minus infinity): choti kis taraf pakki milegi? Index 3 khud peak ho sakta?
 >
-> **6.** Loop khatam pe low likh. Ab neeche code se mila.
+> **round 2:** (chadhaai ki taraf) range 4 se 6, beech index 5, value 6, right padosi 4, chhota: dhalaan.
+> 6 khud peak ho sakta? high ko index 5 pe rakhoge ya 4 pe? 4 pe rakha to 6 range me bacha?
 >
-> *Pehle yahan fisla tha:* O(log n) dekh ke pehle sort (index badal jaate) · `high = mid - 1` (mid khud peak) · `while (low <= high)` (`nums[mid + 1]` bahar)
+> **round 3:** (high 5 pe) range 4 se 5, beech index 4, value 5, right padosi 6 bada: chadhaai, low 5. Ab low = high = 5, jawab 5.
+>
+> **Dekha?** Har round ek hi sawaal: mid ke right me chadhaai hai ya dhalaan, choti kis taraf pakki.
+> `[1, 2]` pe loop "low <= high" tak chalaya: low = high = 1 pe mid 1, to `nums[mid + 1]` kahan hai? Loop kab rukna chahiye?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> O(log n) dekh ke pehle sort (index badal jaate) · `high = mid - 1` (mid khud peak) · `while (low <= high)` (`nums[mid + 1]` bahar)
+>
+> </details>
+
+<details><summary>PEHCHAAN (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **PEHCHAAN:** array SORTED NAHI, phir bhi O(log n) maanga = binary search. Mid pe dekh ke ek aadha phenk sako (chadhaai -> choti right me pakka) to BS lagta hai, sorted hona zaroori nahi.
+
+</details>
 
 **CODE**
 ```cpp
@@ -1073,37 +1104,38 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[3, 3, 7, 7, 10, 11, 11]` (neeche index 0 se 6)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** sorted array, har number theek do baar, sirf ek number AKELA. Wo akela lautao. O(log n).
-> e.g. `[1, 1, 2, 3, 3]`: 1, 1 jodi, 3, 3 jodi, 2 ka jodidaar nahi -> 2.
->
-> **2. BS: mid pe ek tulna se pata chale akela left hai ya right.** Pehle har jodi ke neeche uske do index likh, aur dekh (even, odd) hai ya (odd, even): akele se PEHLE wali jodiyan kaisi, BAAD wali kaisi? Ab loop chala. Har round pe:
-> - mid nikaal, mid even hai ya odd likh
-> - nums[mid] aur nums[mid - 1] same hain? dekh
-> - mid ki jodi PEHLE wali shakal me (sab theek)? -> akela aage, low ko mid ke aage
-> - BAAD wali shakal me (gadbad ho chuki)? -> akela peeche, high ko mid ke peeche
->
-> Har round ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana:
 >
 > ```
-> low | high | mid | even / odd? | nums[mid] vs nums[mid-1] | single kidhar? | ab kidhar?
-> ----+------+-----+-------------+--------------------------+----------------+-----------
->     |      |     |             |                          |                |
->     |      |     |             |                          |                |
+> index:  0  1  2  3   4   5   6
+> nums :  3  3  7  7  10  11  11
 > ```
 >
-> **3.** Loop khatam wali line pe ruk: low aur high kis index pe khade? nums[low] lautaya to kya aaya? Akela 10 kis index pe hai, kaun us pe khada?
+> **Sawaal:** sorted array, har number theek do baar, sirf ek number AKELA. Wo akela lautao. O(log n).
+> Jawab 10 hona chahiye: index 4 pe, uska jodidaar nahi.
 >
-> **4.** `[2, 3, 3]` pe chala: kabhi mid = 0 aaya? Wahan nums[mid - 1] kya padhega?
+> **Chal, saath chalte hain.** Pehle har jodi ke index dekh: (3, 3) index 0, 1. (7, 7) index 2, 3. 10 akela, index 4. (11, 11) index 5, 6.
+> Akele se PEHLE wali jodi (even, odd) pe hai ya (odd, even) pe? BAAD wali? Kya badla?
 >
-> **5.** `[7]`: sirf ek number. BS chalaane ki zaroorat hai? Kya lautaoge?
+> **round 1:** range 0 se 6, beech index 3 (odd), value 7, peeche wala (index 2) bhi 7. Ye jodi (2, 3). Akela left me ya right me?
 >
-> **6.** Kya lautaya, likh. Ab neeche code se mila.
+> **round 2:** (akele ki taraf) range 4 se 6, beech index 5 (odd), value 11, peeche wala (index 4) 10, alag. Is jodi ka saathi peeche nahi. Akela kidhar?
 >
-> *Pehle yahan fisla tha:* `return nums[low]` (low single ke aage nikal jaata) · `mid == 0` pe bhi `nums[mid - 1]` (array ke bahar) · size 1 ka check nahi
+> **round 3:** range 4 se 4, beech index 4 (even), value 10, peeche wala 7, alag, to low 5. Loop khatam: low 5, high 4.
+> nums[low] = 11, par jawab 10. Kaunsi ungli akele pe khadi hai?
+>
+> **Dekha?** Har round ek hi sawaal: mid ki jodi abhi bhi PEHLE wali shakal me hai ya badal chuki. Loop khatam pe kaunsi ungli lautaoge?
+> `[2, 3, 3]` pe chala: kabhi mid = 0 aaya? Wahan peeche wala (index -1) kya padhega? Aur `[7]`, sirf ek number: BS ki zaroorat hai?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `return nums[low]` (low single ke aage nikal jaata) · `mid == 0` pe bhi `nums[mid - 1]` (array ke bahar) · size 1 ka check nahi
+>
+> </details>
 
-### TASVEER: [1,1,2,3,3,4,4,8,8] -> 2
+<details><summary>TASVEER: [1,1,2,3,3,4,4,8,8] -> 2 (dry run ke baad khol)</summary>
 
 ```
    idx:    0  1  |  2   |  3  4  |  5  6  |  7  8
@@ -1122,6 +1154,8 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
    low = 3, high = 3  ->  mid = 3 (ODD)   ->  nums[3] = 3, nums[2] = 2 alag  ->  high = 2
    low = 3 > high = 2  ->  ruko  ->  nums[high] = nums[2] = 2
 ```
+
+</details>
 
 **CODE**
 ```cpp
@@ -1197,28 +1231,34 @@ upar BASIC BS ka bhai, bas array 2D me.
 >  r2 [ 23  30  34  60 ]
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** har row sorted, aur har row ka pehla number pichhli row ke aakhri se bada. 3 grid me hai ya nahi: true / false.
-> e.g. r0 ka aakhri 7, r1 ka pehla 10: 7 < 10. Matlab row ke peeche row jodte jao to ek lambi sorted line: 1 3 5 7 10 11 ...
+> **Sawaal:** har row sorted, aur har row ka pehla number pichhli row ke aakhri se bada. 3 grid me hai ya nahi: true / false.
+> Jawab true: 3 row 0, column 1 pe hai.
 >
-> **2. Basic BS hi, poori grid ko ek lambi line maan ke.** Grid ke neeche ye line likh, har number ke neeche index 0 se 11. Ab loop chala. Har round pe:
-> - mid = line ka ek index
-> - us index ko grid ka cell (row, col) bana: kaise, khud nikaal (index 5 grid me kahan hai, ungli se gin ke dekh)
-> - us cell ki value == / < / > 3 -> basic BS jaisa
->
-> Har round ki ek line bhar:
+> **Chal, saath chalte hain.** r0 ka aakhri 7, r1 ka pehla 10: row ke peeche row jodo to ek lambi sorted line. Grid ke neeche likh:
 >
 > ```
-> low | high | mid | cell (r, c) | value | == / < / > 3? | ab kidhar?
-> ----+------+-----+-------------+-------+---------------+-----------
->     |      |     |             |       |               |
->     |      |     |             |       |               |
+> index:  0  1  2  3   4   5   6   7   8   9  10  11
+> line :  1  3  5  7  10  11  16  20  23  30  34  60
 > ```
 >
-> **3.** `[[1, 2, 3], [4, 5, 6]]` (2 row, 3 column), target 5: mid 4 ko `[mid / row][mid % row]` se khola to kaunsa cell bana, grid me hai bhi? Ek row me kitne dabbe hain?
+> **round 1:** range 0 se 11, beech index 5. Line pe index 5 = 11. Grid me 11 kahan? row 1, column 1.
+> Index 5 se (1, 1) kaise bana? Ek row me kitne dabbe hain? Wahi kaam index 9 pe kar: grid me kahan?
+> 11 > 3, to range 0 se 4.
 >
-> **4.** Kya lautaya, likh. Ab neeche code se mila.
+> **round 2:** beech index 2 = 5 (row 0, column 2). 5 > 3, range 0 se 1.
 >
-> *Pehle yahan fisla tha:* `matrix[mid / row][mid % row]` (ek row me col dabbe)
+> **round 3:** beech index 0 = 1 < 3, range 1 se 1. Index 1 = 3, mil gaya: true.
+>
+> **Dekha?** Basic BS hi hai, bas har round line ka index grid ke cell me badalna. Row aur column nikaalne me kis ginti se bhaag doge: rows kitni hain wo, ya ek row me dabbe kitne?
+> `[[1, 2, 3], [4, 5, 6]]` (2 row, 3 column) me index 4 pe soch: 2 se bhaag diya to kaunsa cell, grid me hai bhi? 3 se?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `matrix[mid / row][mid % row]` (ek row me col dabbe)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1289,40 +1329,40 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do sorted array bana: A = `[1, 2]`, B = `[3, 4, 5]`
+> **Arpan bhai, copy nikaal.** Ye do sorted array bana:
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** dono ko milake ek sorted line banti. Uska MEDIAN = beech wala number (kul odd ho to); kul even ho to beech ke do ka average. Sach me milaana mana, O(log).
-> e.g. A = [1, 3], B = [2]: milake [1, 2, 3], beech wala 2 -> median 2.
+> ```
+> A:  1  2          m = 2
+> B:  3  4  5       n = 3
+> ```
+>
+> **Sawaal:** dono ko milake ek sorted line banti. Uska MEDIAN = beech wala number (kul odd ho to); kul even ho to beech ke do ka average. Sach me milaana mana, O(log).
+> Jawab 3 hona chahiye: milake [1, 2, 3, 4, 5], beech wala 3.
 >
 > **MATHS (pattern nahi, pehle se pata):** int / int neeche kat jaata.
 > `(2 + 3) / 2` = 2, par `(2 + 3) / 2.0` = 2.5.
 >
-> **2. BS on CUT: ek array me deewar (cut) lagao, deewar ke left Px number. Doosre array ki deewar (Py) khud tay ho jaati, taaki dono ke left milake kul ka aadha bane.** Deewar ke chaar padosi: x1 = pehle array me deewar ke left wala, x3 = right wala; x2 = doosre me left wala, x4 = right wala. Ab loop chala. Har round pe:
-> - Px = low aur high ke beech, Py = left me chahiye utne - Px
-> - x1, x2, x3, x4 likh
-> - x1 <= x4 aur x2 <= x3? -> sahi deewar, median nikaal
-> - x1 > x4? -> pehle ne zyada diya, deewar left (high ko neeche); warna kam diya, deewar right (low ko upar)
+> **Chal, saath chalte hain.** Milaana mana, to dono array me ek-ek DEEWAR laga: deewar ke left wale number "left aadha", right wale "right aadha".
 >
-> Har round ki ek line bhar:
+> **pehle:** kul 5 number. Beech wala 3 left aadhe ka sabse bada bane, to left me kitne number chahiye? `(m + n) / 2` se kitne aate, aur chahiye kitne?
 >
-> ```
-> low | high | Px | Py | x1 | x2 | x3 | x4 | x1 <= x4 && x2 <= x3? | ab kidhar?
-> ----+------+----+----+----+----+----+----+-----------------------+-----------
->     |      |    |    |    |    |    |    |                       |
->     |      |    |    |    |    |    |    |                       |
-> ```
+> **round 1:** A me deewar 1 number ke baad: A-left [1]. Left me 3 chahiye, to B se 2: B-left [3, 4].
+> Left = 1, 3, 4. Right = 2, 5. Left ka 4 right ke 2 se bada: galat deewar. A ne kam diya ya zyada? A ki deewar kidhar khiskegi?
 >
-> **3.** Kul 5 number, beech wala (3) left me rahe: to left me kitne chahiye? Py = (m + n) / 2 - Px se chalaya: left me kitne aaye, max(x1, x2) kya nikla? Sahi 3.
+> **round 2:** A me deewar 2 ke baad (A poora left): A-left [1, 2], B-left [3]. Left = 1, 2, 3. Right = 4, 5. Sahi!
+> Par A ki deewar ke right me koi number nahi, `A[2]` array ke bahar. Khaali kinaare ko kya maanoge ki tulna me rukawat na bane? Deewar A ke shuru pe hoti (A-left khaali) to?
 >
-> **4.** Px = 2 = m (A poora left me) wali line pe ruk: x3 = A[2] kahan hai? Px = 0 hota to x1 = A[-1]? Khaali kinaare ko kya maanoge ki tulna me rukawat na bane?
+> **Dekha?** Har round ek hi sawaal: deewar ke left wale sab right walon se chhote hain ya nahi. Iske liye kaunse 4 number milane kaafi hain?
+> A = `[1, 2, 3, 4, 5]`, B = `[6]` me deewar bade array (A) pe chalayi: A-left 4 hue to B se kitne lene padte? Deewar kis array pe chalaoge?
+> A = `[1, 2]`, B = `[3, 4]` (kul 4, even): median `(2 + 3) / 2` likha to? (upar MATHS)
 >
-> **5.** A = `[1, 2, 3, 4, 5]`, B = `[6]` pe deewar BADE array (A) pe chalayi: Px = 4 pe Py kya aaya? B me minus jagah pe deewar? To deewar kis array pe?
+> **Ab code likh, neeche wale code se mila.**
 >
-> **6.** A = `[1, 2]`, B = `[3, 4]` (kul 4, even): median `(2 + 3) / 2` likha to kya aaya? Sahi kya? (upar MATHS)
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> **7.** A = `[1, 2]`, B = `[3, 4, 5]` ka median likh. Ab neeche code se mila.
+> bade array pe BS (Py minus) · kinaare pe seedha `A[Px-1]` / `A[Px]` (array ke bahar) · even me `/ 2` (.5 kat jaata) · `Py = (m + n) / 2 - Px` (beech wala right me)
 >
-> *Pehle yahan fisla tha:* bade array pe BS (Py minus) · kinaare pe seedha `A[Px-1]` / `A[Px]` (array ke bahar) · even me `/ 2` (.5 kat jaata) · `Py = (m + n) / 2 - Px` (beech wala right me)
+> </details>
 
 **CODE**
 ```cpp

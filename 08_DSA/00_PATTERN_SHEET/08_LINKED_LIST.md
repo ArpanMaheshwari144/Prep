@@ -59,32 +59,28 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 > [1]->[2]->[3]->[4]->[5]->[6]->NULL
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** list ka BEECH wala dabba lautana hai (dabba, sirf value nahi). Dabbe even hon to beech me do aate hain: tab doosra wala.
-> e.g. 1->2->3->4->5 me beech 3. Upar 6 dabbe: beech me 3 aur 4 dono, to doosra = 4.
+> **Sawaal:** list ka BEECH wala dabba lautana hai (dabba, sirf value nahi). Dabbe even hon to beech me do aate: tab doosra wala.
+> Jawab dabba 4 hona chahiye: 6 dabbe, beech me 3 aur 4, doosra 4.
 >
-> **2. FAST / SLOW: slow 1 teer chalega, fast 2 teer, dono head (1) se.** Fast list ke end tak pahunchega tab tak slow aadha hi chala hoga. Ab pointer chala. Har chakkar pe:
-> - pehle dekh: fast aage 2 teer ja sakta hai? nahi ja sakta to ruk (kya-kya dekhna, step 3)
-> - slow 1 teer aage
-> - fast 2 teer aage
+> **Chal, saath chalte hain.** Do ungli dabba 1 pe: slow har baar 1 teer chalegi, fast 2 teer.
 >
-> Har chakkar ki ek line bhar:
+> **chakkar 1:** slow 2 pe, fast 3 pe.
 >
-> ```
-> chakkar | slow | fast | aage chal sakte?
-> --------+------+------+-----------------
->    0    |  1   |  1   |
->    1    |      |      |
->    2    |      |      |
->    3    |      |      |
-> ```
+> **chakkar 2:** slow 3 pe, fast 5 pe.
 >
-> **3.** Aakhri line pe ruk: fast kahan khada hai, kisi dabbe pe ya NULL pe? Shart me pehle `fast->next` padha to NULL ka `->next` kya dega? Shart me kya-kya, kis kram me jaanchna padega?
+> **chakkar 3:** slow 4 pe, fast 5 se 2 teer: 6, phir NULL. Fast list ke bahar, slow 4 pe = jawab.
+> Ab rukna hai. Shart me pehle `fast->next` padha to NULL ka `->next` kya dega? Kya-kya, kis kram me jaanchoge?
 >
-> **4.** 1->2->3->4->5 pe bhi chala: fast 5 pe ruka. Shart me sirf "fast NULL nahi" dekha to loop ek baar aur chalta: agla `fast->next->next` kya padhta?
+> **Dekha?** Har chakkar ek hi sawaal: fast aage 2 teer ja sakta hai ya nahi.
+> 1->2->3->4->5 pe soch: fast 5 pe ruka, slow 3 pe. Shart me sirf "fast NULL nahi" dekha to loop ek baar aur chalta: `fast->next->next` kya padhta?
 >
-> **5.** Loop khatam pe slow kis dabbe pe? Gol kar. Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* while me sirf ek check (ya `fast->next` pehle)
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> while me sirf ek check (ya `fast->next` pehle)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -141,32 +137,28 @@ upar MIDDLE ka bhai.
 >       +----------+
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** list me CHAKKAR hai ya nahi, true / false. Chakkar = aage chalte-chalte koi teer wapas kisi pichhle dabbe pe le aaye, to NULL kabhi nahi aata.
-> e.g. upar 3, 2, 0, -4, phir 2, 0, -4, 2 ... ghoomte raho, NULL aaya hi nahi -> chakkar hai.
+> **Sawaal:** list me CHAKKAR hai ya nahi, true / false. Chakkar = aage chalte-chalte koi teer wapas pichhle dabbe pe le aaye, to NULL kabhi nahi aata.
+> Jawab true hona chahiye: 3, 2, 0, -4, phir 2, 0, -4 ... NULL aata hi nahi.
 >
-> **2. FAST / SLOW: slow 1 teer, fast 2 teer, dono head (3) se.** Chakkar ho to fast ghoom ke peeche se slow ko pakad lega; na ho to fast NULL tak pahunch jaayega. Ab pointer chala. Har chakkar pe:
-> - fast aage 2 teer ja sakta hai? nahi to ruk: chakkar nahi
-> - slow 1 teer, fast 2 teer aage
-> - dono ek hi dabbe pe aa gaye? -> mil gaye (ye kab poochhna, step 3)
+> **Chal, saath chalte hain.** Do ungli dabba 3 pe: slow 1 teer, fast 2 teer.
 >
-> Har chakkar ki ek line bhar:
+> **shuru:** dono 3 pe, ek hi dabba. Abhi "dono ek dabbe pe?" poochh liya to jawab haan, chakkar hai. 1->2->NULL (chakkar nahi) pe bhi shuru me yahi aata. To ye sawaal chalne se pehle poochhna hai ya baad?
 >
-> ```
-> chakkar | slow | fast | ek dabbe pe?
-> --------+------+------+-------------
->    0    |  3   |  3   |
->    1    |      |      |
->    2    |      |      |
->    3    |      |      |
-> ```
+> **chakkar 1:** slow 2 pe, fast 0 pe.
 >
-> **3.** Chakkar 0 wali line pe ruk: chalne se pehle bhi dono ek hi dabbe (3) pe hain. "Ek dabbe pe?" chalne se PEHLE poochha to kya jawab aata? 1->2->NULL (chakkar nahi) pe bhi yahi aata? To ye sawaal chalne se pehle poochhna hai ya baad?
+> **chakkar 2:** slow 0 pe, fast -4 se wapas 2 pe.
 >
-> **4.** 1->2->NULL pe poora chala: loop kab ruka, kya lautaya?
+> **chakkar 3:** slow -4 pe, fast 2 se 0, phir -4 pe. Dono -4 pe, mil gaye!
 >
-> **5.** Upar wali list me kis chakkar me mile, kis dabbe pe? Ab neeche code se mila.
+> **Dekha?** Chakkar me fast kabhi NULL tak nahi pahunchta, to rukne ka sawaal kya hai? Chakkar na ho to 1->2->NULL pe loop kab ruka, kya lautaya?
 >
-> *Pehle yahan fisla tha:* `slow == fast` check move se PEHLE
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `slow == fast` check move se PEHLE
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -225,40 +217,27 @@ upar DETECT CYCLE ka bhai.
 >       +----------+
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** chakkar ho to wo dabba lautao jahan se chakkar SHURU hota hai (chakkar ka DARWAZA). Chakkar na ho to NULL.
-> e.g. upar 3 chakkar ke bahar hai; 3 se chalo to chakkar me pehla kadam 2 pe padta -> darwaza 2.
+> **Sawaal:** chakkar ho to wo dabba lautao jahan se chakkar SHURU hota hai (chakkar ka DARWAZA). Chakkar na ho to NULL.
+> Jawab dabba 2 hona chahiye: 3 chakkar ke bahar, 3 se chalo to chakkar me pehla kadam 2 pe.
 >
-> **2. Do hisse. PHASE-1 = upar DETECT CYCLE wala hi:** slow 1 teer, fast 2 teer, dono head (3) se, ek dabbe pe aaye to ruk. Chakkar mila ya nahi, ek flag `cycle` me likh (shuru me false). Har chakkar pe:
-> - fast aage 2 teer ja sakta hai? nahi to ruk
-> - slow 1 teer, fast 2 teer aage
-> - ek dabbe pe aa gaye? -> `cycle = true`, ruk
+> **Chal, saath chalte hain.** Pehle upar DETECT CYCLE wala milan: slow 1 teer, fast 2 teer, dono 3 se.
 >
-> **PHASE-2 (sirf chakkar mila ho to):** slow wapas head (3) pe, fast jahan mila wahin khada. Har chakkar pe:
-> - slow aage, fast aage (fast kitne teer, step 3)
-> - ek dabbe pe aa gaye? -> ruk, wahi jawab
+> **milan:** chakkar 1: slow 2, fast 0. Chakkar 2: slow 0, fast 2. Chakkar 3: slow -4, fast -4. Mil gaye -4 pe. Par -4 darwaza nahi, darwaza 2 hai.
 >
-> Dono phase ki line bhar:
+> **ginti:** -4 se darwaze (2) tak kitne teer? Head 3 se darwaze tak kitne? Kuch dikha?
+> Ab ek ungli head 3 pe, ek -4 pe. Dono ko kitne-kitne teer chalaoge ki 2 pe saath milein? Fast ko pehle jaisa 2 teer chalaya to kahan mile?
 >
-> ```
-> PHASE-1:  chakkar | slow | fast | mile? | cycle
->           --------+------+------+-------+------
->              1    |      |      |       |
->              2    |      |      |       |
->              3    |      |      |       |
+> **[1]->NULL pe:** milan wala loop ek baar bhi chala? Loop ke baad slow aur fast dono kahan? "slow aur fast alag hain to chakkar nahi" se faisla kiya to kya lautta? Sahi NULL hai.
 >
-> PHASE-2:  slow | fast | mile?
->           -----+------+------
->                |      |
->                |      |
-> ```
+> **Dekha?** Milan ki jagah se darwaza, aur head se darwaza: doori ka kya rishta dikha? Aur milan hua ya nahi, ye loop ke baad kaise yaad rakhoge (pointer dekh ke nahi)?
 >
-> **3.** PHASE-2 me fast ko pehle jaisa 2 teer chalaya: kahan mile? Wo dabba chakkar ka darwaza hai? Ab dono ko 1-1 teer chala ke dekh: kahan mile?
+> **Ab code likh, neeche wale code se mila.**
 >
-> **4.** Akela [1]->NULL pe chala: PHASE-1 ka loop ek baar bhi chala? Loop ke baad slow aur fast kahan khade hain? Faisla "slow aur fast alag hain to chakkar nahi" se kiya to kya lautta? Sahi kya hai?
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> **5.** Upar wali list me kahan mile? Ab neeche code se mila.
+> loop ke baad `if (slow != fast) return NULL` (1 node pe galat head)
 >
-> *Pehle yahan fisla tha:* loop ke baad `if (slow != fast) return NULL` (1 node pe galat head)
+> </details>
 
 **CODE**
 ```cpp
@@ -314,48 +293,36 @@ upar CYCLE II ka bhai, bas list nahi array.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[3, 1, 3, 4, 2]` (5 number, har number 1 se 4 ke beech)
+> **Arpan bhai, copy nikaal.** Ye array bana (5 number, har number 1 se 4 ke beech):
 >
 > ```
-> index: [0] [1] [2] [3] [4]
-> nums :  3   1   3   4   2
+> index:  0  1  2  3  4
+> nums :  3  1  3  4  2
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** n + 1 number hain aur sab 1 se n ke beech, to koi ek number dohraaya hi gaya hai. Wo number lautao. Extra jagah nahi, array badalna bhi mana.
-> e.g. `[1, 1, 2]`: 1 do baar -> jawab 1.
+> **Sawaal:** n + 1 number, sab 1 se n ke beech, to koi ek number dohraaya hi gaya. Wo number lautao. Extra jagah nahi, array badalna bhi mana.
+> Jawab 3 hona chahiye: 3 do baar (index 0 aur 2).
 >
-> **2. Array ko list maano: har index ek dabba, dabba i ka teer index `nums[i]` pe** (0 -> 3, 1 -> 1, ...). Copy pe saare teer khinch: kahin chakkar bana? Uska darwaza kaun? Ab upar CYCLE II wala Floyd: slow 1 teer (`slow = nums[slow]`), fast 2 teer (`fast = nums[nums[fast]]`), dono 0 se.
+> **Chal, saath chalte hain.** Array ko list maan: index i ka teer index `nums[i]` pe. Copy pe teer khinch: 0 -> 3, 1 -> 1, 2 -> 3, 3 -> 4, 4 -> 2.
 >
-> **PHASE-1:** har chakkar pe:
-> - slow 1 teer, fast 2 teer aage
-> - ek dabbe pe aa gaye? -> ruk (loop ki shart: jab tak alag hain, chalo)
+> **0 se chal:** 0 -> 3 -> 4 -> 2 -> 3 -> 4 -> 2 ... chakkar! Chakkar me pehla kadam index 3 pe padta: darwaza 3.
+> Dabba 3 pe kis-kis ka teer aata? Do teer ek dabbe pe kyun aaye, ye kis number ki wajah se?
 >
-> **PHASE-2:** slow wapas 0 pe, fast jahan mila wahin. Har chakkar pe:
-> - dono 1-1 teer aage
-> - ek dabbe pe aa gaye? -> ruk, wahi jawab
+> **ab bina teer khinche:** darwaza upar CYCLE II me dhoondha tha (slow 1 teer = `slow = nums[slow]`, fast 2 teer = `fast = nums[nums[fast]]`, dono 0 se). Loop ki shart "jab tak alag hain, chalo". Shart pehli baar dekhi, dono 0 pe: loop chala? Kya lautta?
 >
-> Dono phase ki line bhar:
+> **milne ke baad:** darwaza dhoondhne wale hisse me slow ke saath fast ko bhi 0 pe rakh diya: while chalta? 0 kisi dabbe ki value hai bhi?
 >
-> ```
-> PHASE-1:  slow | fast | mile?
->           -----+------+------
->             0  |  0   |
->                |      |
->                |      |
+> **Dekha?** Dohraaya number aur chakkar ka darwaza, dono ka kya rishta? Darwaza to CYCLE II wala hi tareeka dhoondhta. Loop se pehle kya karna padega ki shart pehli baar me hi na toote?
 >
-> PHASE-2:  slow (0 se) | fast | mile?
->           ------------+------+------
->                       |      |
->                       |      |
-> ```
+> **Ab code likh, neeche wale code se mila.**
 >
-> **3.** PHASE-1 ki pehli line pe ruk: dono 0 pe khade, aur shart hai "jab tak alag hain, chalo". Shart pehli baar dekhi to kya mila? Loop chala? Kya lautta? To loop se pehle kya karna padega?
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> **4.** PHASE-2 me slow ke saath fast ko bhi 0 pe rakh diya: while chalta? Kya lautta? 0 kisi dabbe ki value hai bhi?
+> seedha `while (slow != fast)` (pehla kadam nahi) · PHASE-2 me dono 0 pe
 >
-> **5.** Kahan mile? Wo index dohraaya hua number hai? Ab neeche code se mila.
->
-> *Pehle yahan fisla tha:* seedha `while (slow != fast)` (pehla kadam nahi) · PHASE-2 me dono 0 pe
+> </details>
+
+<details><summary>TEER KA CHAKKAR (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > values 1..n + n+1 slot -> koi value 2 baar point -> loop; cycle ki ENTRY = duplicate
@@ -363,6 +330,8 @@ upar CYCLE II ka bhai, bas list nahi array.
 >
 > PHASE-1: slow 1, 3, 2, 4 · fast 3, 4, 4, 4 -> 4 pe mile
 > PHASE-2: slow 0 -> 1 -> 3 -> 2 · fast 4 -> 2 -> 4 -> 2 -> 2 pe mile = jawab 2
+
+</details>
 
 **CODE**
 ```cpp
@@ -415,38 +384,28 @@ upar MIDDLE ka bhai (aur neeche wale REVERSE ka).
 > [1]->[2]->[2]->[1]->NULL
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** list aage se padho aur peeche se padho, dono ek jaisi? true / false (PALINDROME).
-> e.g. 1->2->3: aage se 1, 2, 3, peeche se 3, 2, 1 -> alag -> false.
+> **Sawaal:** list aage se padho aur peeche se padho, dono ek jaisi? true / false (PALINDROME).
+> Jawab true: aage se 1, 2, 2, 1, peeche se bhi 1, 2, 2, 1.
 >
-> **2. Upar ke do tool:** MIDDLE (slow / fast) se beech ka dabba, phir REVERSE (prev / curr / nextt) se wahan se doosra aadha ulta. Phir dono aadhe saath chala ke milao. Ab pointer chala:
-> - middle chala: mid kis dabbe pe ruka, gol kar
-> - mid se reverse chala, har chakkar ek line (jo naya head mila = rev)
-> - head aur rev ek saath: dono ki value same? -> dono 1 teer aage; alag -> false
-> - jab tak milaana ho sake, karte raho (kab rukna, step 4)
+> **Chal, saath chalte hain.** Peeche se padhna hai, par list peeche nahi chalti. Upar ke do tool yaad kar: MIDDLE aur REVERSE.
 >
-> Dono ki line bhar:
+> **beech:** MIDDLE chala: slow doosre 2 pe ruka (4 dabbe, beech ke do me doosra).
 >
-> ```
-> REVERSE:  prev | curr | nextt
->           -----+------+------
->           NULL |      |
->                |      |
+> **doosra aadha ulta:** wahan se REVERSE chala: 2 -> 1 ab 1 -> 2 -> NULL, rev = 1. Pehle 2 ka teer abhi bhi doosre 2 pe. Tasveer dobara bana.
 >
-> MILAO:    head | rev | value same?
->           -----+-----+------------
->                |     |
->                |     |
-> ```
+> **milao:** head 1 aur rev 1 same, dono aage. head 2 aur rev 2 same, dono aage. Ab rev NULL, head doosre 2 pe.
+> Ek baar aur milaya to `rev->val` kya padhega? Shart me "dono bache hon" ya "koi ek bacha ho"?
 >
-> **3.** Reverse ke baad tasveer dobara bana: pehle 2 ka teer ab kahan hai, doosra 2 ka kahan? Rev (naya head) se padho to list kya hai?
+> **Dekha?** Har kadam ek hi sawaal: aage wale aur peeche wale ki value same hai ya nahi, aur kab tak milana.
+> Check ke baad asli head se list padh: 1->2->2->1 poori bachi? Kitne dabbe dikhe?
 >
-> **4.** Milaan ki shart "head NULL nahi YA rev NULL nahi" (`||`) rakhi: rev NULL hone ke baad agla compare `rev->val` kya padhta? Kab rukna chahiye?
+> **Ab code likh, neeche wale code se mila.**
 >
-> **5.** Check ke baad asli head se list padh: 1->2->2->1 poori bachi? Kitne dabbe dikhe?
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> **6.** Kya lautaya? Ab neeche code se mila.
+> while me `||` · asli list pe reverse, list wapas nahi
 >
-> *Pehle yahan fisla tha:* while me `||` · asli list pe reverse, list wapas nahi
+> </details>
 
 **CODE**
 ```cpp
@@ -501,34 +460,28 @@ upar MIDDLE ka bhai.
 > [1]->[2]->[3]->[4]->[5]->NULL      n = 2
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** list ke END se gin ke n-va dabba hatao, naya head lautao.
-> e.g. upar end se gino: 5 pehla, 4 doosra -> n = 2 pe 4 hatega.
+> **Sawaal:** list ke END se gin ke n-va dabba hatao, naya head lautao.
+> Jawab 1->2->3->5: end se 5 pehla, 4 doosra, to 4 hatega.
 >
-> **2. FAST / SLOW, par GAP wala: dono 1-1 teer chalte, bas fast pehle se aage nikla hota hai. Dono head (1) se.** Dabba hatane ke liye slow ko hatane wale ke theek PEHLE khada hona hai (tab slow ka teer ek dabba kood ke jod do). Ab pointer chala:
-> - pehle fast ko n teer aage bhej, slow head pe hi
-> - fast kahan pahuncha? (step 4)
-> - phir dono saath 1-1 teer aage, jab tak slow hatane wale ke theek pehle na aa jaaye (fast se shart, step 3)
-> - loop ke baad: slow ka teer agle ko chhod ke uske aage wale pe
+> **Chal, saath chalte hain.** 4 hatane ke liye 3 ka teer 5 pe jodna hai, to slow ko 3 pe rukna hai. Do ungli 1 pe, dono 1-1 teer chalengi, bas fast pehle se aage nikli hogi.
+> Fast kitni aage ho ki jab slow 3 pe ho, fast aakhri dabbe (5) pe ho?
 >
-> Har chakkar ki ek line bhar:
+> **fast aage:** fast ko 2 teer aage bheja: fast 3 pe, slow 1 pe.
 >
-> ```
-> fast ke n teer ke baad:  slow = ?   fast = ?
+> **chakkar 1:** slow 2, fast 4. **chakkar 2:** slow 3, fast 5. Slow 3 pe aa gaya.
+> Fast abhi aakhri dabbe pe hai, NULL pe nahi. To loop ki shart fast ke baare me kya? `fast != NULL` likhi to ek chakkar aur: slow kahan, kaunsa dabba hat-ta?
 >
-> slow | fast | aage chalna hai?
-> -----+------+-----------------
->      |      |
->      |      |
->      |      |
-> ```
+> **1->2, n = 2 pe:** fast 2 teer aage = NULL. Hatana kise tha? Ab loop me `fast->next` padhoge to? Loop se pehle kya jaanchna padega?
 >
-> **3.** Slow ko 3 pe rukna hai: us waqt fast kahan khada hai? Shart `fast != NULL` likhi to ek chakkar aur chalta: slow kahan rukta, kaunsa dabba hat-ta?
+> **Dekha?** Har chakkar ek hi sawaal: fast aakhri dabbe pe pahuncha ya nahi. Aur fast pehle hi list ke bahar nikal gaya to iska matlab kaunsa dabba hat-ta hai?
 >
-> **4.** 1->2, n = 2 pe chala: fast 2 teer aage kahan pahuncha? Ab `fast->next` padhoge to kya milega? Hatana kise tha? Loop se pehle kya jaanchna padega?
+> **Ab code likh, neeche wale code se mila.**
 >
-> **5.** Slow ka teer jod ke head se padh. Ab neeche code se mila.
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> *Pehle yahan fisla tha:* `fast == NULL` ka check nahi (ya while ke baad)
+> `fast == NULL` ka check nahi (ya while ke baad)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -583,31 +536,29 @@ upar REMOVE NTH ka bhai.
 > [6]->[1]->[6]->[6]->[2]->NULL      val = 6
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** jitne dabbe me value 6 hai, sab hatao. Head khud bhi 6 ho sakta hai. Naya head lautao.
-> e.g. 1->6->2, val 6: beech ka 6 gaya -> 1->2.
+> **Sawaal:** jitne dabbe me value 6 hai, sab hatao. Head khud bhi 6 ho sakta hai. Naya head lautao.
+> Jawab 1->2: teeno 6 gaye.
 >
-> **2. Teen cheez pakad: curr (abhi wala dabba), prev (curr se pichhla BACHA hua dabba), head.** Shuru me curr = head, prev = NULL (head ke peeche koi dabba nahi). Ab pointer chala, list pe aage badh. Har curr pe:
-> - curr 6 hai aur prev NULL hai (yaani head hi 6) -> head ek aage
-> - curr 6 hai aur prev hai -> prev ka teer curr ke aage wale pe jod do (curr bahar)
-> - curr 6 nahi -> rakhna hai, kuch mat kaat
-> - prev ko kab hilana hai, step 3
-> - curr ek aage
+> **Chal, saath chalte hain.** curr = abhi wala dabba, prev = curr se pichhla BACHA hua dabba (shuru me koi nahi, NULL).
 >
-> Har curr ki ek line bhar:
+> **curr 6 (head):** hatana hai, peeche koi nahi: head hi aage, head ab 1.
 >
-> ```
-> curr | 6 hai? | prev hai? | kya kiya (head aage / kiska teer badla) | prev | head
-> -----+--------+-----------+-----------------------------------------+------+-----
->      |        |           |                                         |      |
->      |        |           |                                         |      |
->      |        |           |                                         |      |
-> ```
+> **curr 1:** rakhna hai. prev = 1.
 >
-> **3.** Har dabbe ke baad prev ko curr pe le aaya (chahe curr hata ho ya nahi): doosre 6 ke baad prev kis dabbe pe hota? Teesre 6 pe kiska teer badalta, wo dabba abhi list me hai? Head se padh, list kya bachti? To prev kab hilna chahiye?
+> **curr 6 (doosra):** hatana hai, prev 1 hai: 1 ka teer teesre 6 pe. List: 1->6->2.
+> prev ab kis pe? Hata hua doosra 6 prev bana diya to agle curr (teesra 6) pe kiska teer badlega, wo dabba list me hai? Head se padh, list kya bachti?
 >
-> **4.** Sahi tareeke se poori line bhar, head se padh. Ab neeche code se mila.
+> **curr 6 (teesra) aur 2:** sahi prev se chala, head se padh: 1->2 aaya?
 >
-> *Pehle yahan fisla tha:* har case me `prev = curr` (hata hua dabba prev ban jaata)
+> **Dekha?** Har curr pe ek hi sawaal: ise rakhna hai ya hatana, aur hataya to peeche wala kaun jo ab bhi list me hai. prev kab hilna chahiye?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> har case me `prev = curr` (hata hua dabba prev ban jaata)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -663,33 +614,27 @@ upar REMOVE ELEMENTS ka bhai (nakli head wala).
 > b: [1]->[3]->[4]->NULL
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** dono sorted list ko jod ke EK sorted list banao (naye dabbe nahi, yahi dabbe jodne hain), uska head lautao.
-> e.g. a: 1->5, b: 2 -> 1->2->5.
+> **Sawaal:** dono sorted list ko jod ke EK sorted list banao (naye dabbe nahi, yahi dabbe jodne hain), uska head lautao.
+> Jawab 1->1->2->3->4->4.
 >
-> **2. DUMMY wala: ek nakli dabba [0] bana, tail us pe.** Nayi list ke dabbe tail ke peeche jodte jaayenge. Ab pointer chala. Har chakkar pe:
-> - a aur b ke aage wale dabbe dekh: chhota kaun?
-> - chhote ko tail ke peeche jod
-> - jiska joda, wo list 1 teer aage; tail bhi 1 teer aage
-> - kab tak? shart khud likh (step 3)
-> - loop ke baad: jo list bachi, uske bache dabbe tail ke peeche
+> **Chal, saath chalte hain.** Head kaun banega abhi pata nahi, to aage ek nakli dabba [0] bana, tail us pe. Har baar a aur b ke aage wale me se chhota tail ke peeche.
 >
-> Har chakkar ki ek line bhar:
+> **round 1-2:** a ka 1 vs b ka 1: a ka 1 joda, a 2 pe. 2 vs 1: b ka 1 joda, b 3 pe. List: 0->1->1.
 >
-> ```
-> dummy: [0]
+> **round 3-5:** 2 vs 3: a ka 2. 4 vs 3: b ka 3. 4 vs 4: a ka 4, a NULL. List: 0->1->1->2->3->4.
+> a khatam, b me 4 bacha. Loop me "koi ek bhi bacha ho to chalo" rakha to agle round `a->val` kya padhta? Kab rukna tha?
 >
-> a | b | chhota kaun? | tail->next | tail
-> --+---+--------------+------------+-----
->   |   |              |            |
->   |   |              |            |
->   |   |              |            |
-> ```
+> **loop ke baad:** b ka bacha 4 tail ke peeche. Nakli dabbe se padh: 0->1->1->2->3->4->4. Ye 0 kaun hai, a ya b me tha? Kya lautaoge?
 >
-> **3.** Kaun pehle NULL hua, a ya b? Shart "a ya b koi bhi bacha ho to chalo" (`||`) rakhi: agle chakkar me NULL ka `->val` padhte to kya hota?
+> **Dekha?** Har round ek hi sawaal: dono ke aage wale me chhota kaun. Ek list khatam hote hi kya, aur jawab nakli dabbe se padhoge ya uske aage se?
 >
-> **4.** Sab jod ke dummy se padh: pehla number 0 kaun hai, wo a ya b me tha? Kya lautaoge? Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* `while` me `||` · `return dummy`
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `while` me `||` · `return dummy`
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -761,37 +706,32 @@ upar MERGE TWO ka bhai.
 > **Arpan bhai, copy nikaal.** Ye do list bana (har dabba ek digit, number ULTA rakha hai):
 >
 > ```
-> a: [2]->[4]->[3]->NULL      (ulta padho = 342)
-> b: [5]->[6]->[4]->NULL      (ulta padho = 465)
+> a: [9]->[9]->NULL      (ulta padho = 99)
+> b: [1]->NULL           (ulta padho = 1)
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** dono number jodo, jawab bhi isi ulte tareeke se list me (ikai wala digit pehle).
-> e.g. a: [5], b: [7] -> 5 + 7 = 12 -> list 2->1 (ikai 2 pehle, phir 1).
+> **Sawaal:** dono number jodo, jawab bhi isi ulte tareeke se list me (ikai wala digit pehle).
+> Jawab 0->0->1 hona chahiye: 99 + 1 = 100, ulta 0, 0, 1.
 >
-> **2. Upar MERGE jaisa DUMMY + tail, aur haath me ek CARRY (shuru 0).** Ab pointer chala, dono list pe saath aage badh. Har chakkar pe:
-> - sum = 0; a hai to uska digit jodo, a aage; b hai to uska digit jodo, b aage
-> - pichhla carry bhi sum me jodo
-> - sum ka aakhri digit (`sum % 10`) naya dabba bana ke tail ke peeche, tail aage
-> - carry = `sum / 10`
-> - kab tak chalana? shart khud likh (step 3)
+> **Chal, saath chalte hain.** Upar MERGE jaisa nakli dabba + tail, aur haath me CARRY (shuru 0). Dono list pe saath aage.
 >
-> Har chakkar ki ek line bhar:
+> **round 1:** 9 + 1 + carry 0 = 10. Naya dabba 0, haath me 1. a, b dono aage.
 >
-> ```
-> dummy: [0]
+> **round 2:** 9 + (b khatam, 0) + carry 1 = 10. Naya dabba 0, haath me 1. a bhi khatam.
 >
-> a ka digit | b ka digit | carry (pehle) | sum | naya dabba | carry (baad)
-> -----------+------------+---------------+-----+------------+-------------
->            |            |               |     |            |
->            |            |               |     |            |
->            |            |               |     |            |
-> ```
+> **round 3:** a aur b dono khatam. Haath me abhi 1 hai.
+> Loop sirf "a ya b bacha hai" tak chala to ye 1 kahan gaya? List 0->0 = 00, sahi 100. Loop ko aur kab tak chalna chahiye?
 >
-> **3.** a: [9], b: [1] pe bhi chala. Shart sirf "a ya b bacha hai" rakhi: pehle chakkar ke baad loop chalta? Carry 1 kahan gaya? 9 + 1 = 10 ki jagah list me kya bana?
+> **Dekha?** Har round ek hi sawaal: is ghar ka digit kya, aur agle ghar me kya le jaana. Dono list khatam hone ke baad bhi haath me kuch bacha ho to?
+> Upar wala `[2]->[4]->[3]` + `[5]->[6]->[4]` bhi chala: 7->0->8 aaya (342 + 465 = 807)?
 >
-> **4.** Upar wali list ka jawab dummy->next se padh, ulta padh ke 342 + 465 se mila. Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* while me sirf `l1 || l2` (bacha carry gum)
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> while me sirf `l1 || l2` (bacha carry gum)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -851,33 +791,27 @@ upar MERGE TWO ka bhai (nakli head).
 > [1]->[2]->[3]->[4]->NULL
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** har do paas-paas wale dabbon ki JODI aapas me palto (dabbe palatne hain, value nahi). Naya head lautao.
-> e.g. 1->2->3: jodi (1, 2) palti -> 2->1, 3 akela waise hi -> 2->1->3.
+> **Sawaal:** har do paas-paas wale dabbon ki JODI aapas me palto (dabbe palatne hain, value nahi). Naya head lautao.
+> Jawab 2->1->4->3.
 >
-> **2. DUMMY aage laga** (head khud badlega, 2 aage aayega). prev = jodi se PEHLE wala dabba (shuru me dummy), first = jodi ka pehla (1), second = first ke aage wala. Ab pointer chala. Har jodi pe:
-> - second = first ka agla
-> - teen teer badalne hain: second -> first, first -> agli jodi, prev -> second (kis kram me, aur kya pehle bacha ke rakhna, step 3)
-> - phir prev aur first ko agli jodi ke liye aage le jao (prev kaun banega, step 4)
-> - kab tak? jab tak poori jodi bachi ho, shart khud likh
+> **Chal, saath chalte hain.** Head khud badlega (2 aage aayega), to aage nakli dabba [d] laga: d->1->2->3->4. prev = jodi se PEHLE wala (d), first = 1, second = 2.
 >
-> Har jodi ki ek line bhar, aur har line ke baad dummy se list padh:
+> **jodi 1 (1, 2):** teen teer badalne: 2 -> 1, 1 -> 3, d -> 2.
+> Sabse pehle 2 -> 1 kar diya: ab 3 tak kaise pahunchoge, koi teer 3 pe bacha? To kya pehle bacha ke rakhna tha?
 >
-> ```
-> [dummy]->[1]->[2]->[3]->[4]->NULL
+> **jodi 1 ke baad:** (3 bacha ke) list d->2->1->3->4.
 >
-> prev | first | second | temp | teen teer kaise badle | list ab (dummy se)
-> -----+-------+--------+------+-----------------------+-------------------
->      |       |        |      |                       |
->      |       |        |      |                       |
-> ```
+> **jodi 2 (3, 4):** iske PEHLE wala dabba kaun hai jiska teer ab 4 pe jaana chahiye? 2 ko prev maan liya to 2 -> 4: d se padh, list d->2->4->3, 1 kahan gaya?
 >
-> **3.** Jodi 1 pe sabse pehle `second->next = first` kar diya (2 -> 1). Ab 3 tak kaise pahunchoge, koi teer bacha jo 3 pe ho? To kya pehle bacha ke rakhna tha?
+> **Dekha?** Har jodi pe ek hi sawaal: teer kis kram me badlein ki raasta gum na ho, aur agli jodi ke peeche ab kaun khada hai.
 >
-> **4.** Jodi 1 ke baad prev = second (2) rakha: jodi 2 me `prev->next = second` (4) kis dabbe ka teer badalta? Dummy se padh, 1 kahan gaya?
+> **Ab code likh, neeche wale code se mila.**
 >
-> **5.** Sahi tareeke se dummy->next se padh. Ab neeche code se mila.
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> *Pehle yahan fisla tha:* `second->next = first` pehle, `temp` baad me · advance me `prev = second`
+> `second->next = first` pehle, `temp` baad me · advance me `prev = second`
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -926,30 +860,27 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 > NULL   [1]->[2]->[3]->NULL
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** poori list ULTI: har teer ulti disha me, purana aakhri dabba naya head. Naya head lautao.
-> e.g. 1->2 -> 2->1 (ab 2 head, 1 ka teer NULL pe).
+> **Sawaal:** poori list ULTI: har teer ulti disha me, purana aakhri dabba naya head. Naya head lautao.
+> Jawab 3->2->1->NULL, naya head 3.
 >
-> **2. REVERSE ka 3-pointer: prev (shuru NULL), curr (shuru head 1), nextt.** Ab pointer chala, list pe aage badh. Har chakkar pe:
-> - curr ka teer prev ki taraf ulta karna hai
-> - par ulta karte hi curr ke aage ka raasta gum ho sakta hai (kya pehle karna, step 3)
-> - prev aur curr dono 1 kadam aage
-> - jab tak curr NULL na ho
+> **Chal, saath chalte hain.** prev = NULL, curr = 1. Har round curr ka teer prev ki taraf.
 >
-> Har chakkar ki ek line bhar, har line ke baad tasveer dobara:
+> **round 1 (curr 1):** 1 ka teer NULL ki taraf palta: 1 -> NULL.
+> Palatte hi 1 ka 2 wala teer gaya. Ab 2 tak kaise pahunchoge? Palatne se pehle kya karna tha?
 >
-> ```
-> chakkar | nextt | curr->next ab | prev | curr
-> --------+-------+---------------+------+-----
->    1    |       |               |      |
->    2    |       |               |      |
->    3    |       |               |      |
-> ```
+> **round 2 (curr 2):** (2 bacha ke) 2 -> 1. **round 3 (curr 3):** 3 -> 2.
 >
-> **3.** Chakkar 1 pe pehle `curr->next = prev` kiya, nextt baad me `curr->next` se liya: nextt kya aaya? 2 tak kaise pahunchoge?
+> **ant:** curr NULL pe, prev 3 pe. Naya head kaun, kise lautaoge?
 >
-> **4.** Loop khatam pe curr kahan, prev kahan? Naya head kaun hai, kise lautaoge? Ab neeche code se mila.
+> **Dekha?** Har round ek hi sawaal: teer palatne se pehle aage ka raasta kaun pakde. Aur loop khatam pe kaunsi ungli asli dabbe pe khadi hai?
 >
-> *Pehle yahan fisla tha:* `curr->next = prev` pehle, `nextt` baad me · `return curr`
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `curr->next = prev` pehle, `nextt` baad me · `return curr`
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1016,31 +947,26 @@ upar REVERSE ka bhai (aur SWAP PAIRS = k 2 wala).
 > [1]->[2]->[3]->[4]->[5]->NULL      k = 3
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** list ko k-k dabbon ke TUKDON me baant, har poora tukda ulta karo. Aakhir me k se kam dabbe bachein to unhe waise hi chhod do. Naya head lautao.
-> e.g. 1->2->3->4, k = 2: (1, 2) ulta 2->1, (3, 4) ulta 4->3 -> 2->1->4->3.
+> **Sawaal:** list ko k-k dabbon ke TUKDON me baant, har poora tukda ulta karo. Aakhir me k se kam dabbe bachein to waise hi chhod do. Naya head lautao.
+> Jawab 3->2->1->4->5: (1, 2, 3) ulta, 4, 5 sirf do, waise hi.
 >
-> **2. Upar REVERSE wala 3-pointer, bas sirf k dabbe ulte; baaki list pe yahi function dobara (recursion).** Har call (head) pe:
-> - 3-pointer se k dabbe ulte kar (prev / curr / nextt, count < k tak)
-> - ab is tukde ka purana head (yahan 1) tukde ka TAIL ban gaya: use baaki list se jodna hai (kab aur kahan, step 4)
-> - is tukde ka naya head (prev) lautao
-> - ulta shuru karne se pehle kya pata hona chahiye? (step 3)
+> **Chal, saath chalte hain.** Upar REVERSE wala 3-pointer, bas k dabbe; baaki list pe yahi function dobara.
 >
-> Har call ki ek line bhar:
+> **call 1 (head 1):** 1, 2, 3 ulte: 3->2->1. 1 ab tukde ka AAKHRI dabba.
+> 1 ka teer abhi kahan? Baaki list (4 se) ka jawab 1 ke peeche na joda to 3 se padho to list kahan tak?
 >
-> ```
-> call (head) | kitne dabbe bache | k se kam? | ulte ke baad prev / nextt | head->next = ? | return
-> ------------+-------------------+-----------+---------------------------+----------------+-------
->             |                   |           |                           |                |
->             |                   |           |                           |                |
-> ```
+> **call 2 (head 4):** 4->5, sirf do dabbe. Seedha ulta chala diya to 5->4 ban gaya, par sawaal k se kam wale tukde ke liye kya kehta?
+> Ulta shuru karne se pehle kya pata hona chahiye?
 >
-> **3.** Doosri call [4]->[5] pe seedha k = 3 wala ulta chala diya: kya bana? Sawaal k se kam wale tukde ke liye kya kehta? To ulta shuru karne se pehle kya karna padega?
+> **Dekha?** Har call ek hi sawaal: k dabbe poore hain ya nahi, aur ulte tukde ka aakhri dabba kisse judega.
 >
-> **4.** Pehli call me ulte ke baad 1 ka teer kahan hai? Baaki list (4 se) ki call ka jawab 1 ke teer pe na joda to head (3) se list kahan tak padhi jaati?
+> **Ab code likh, neeche wale code se mila.**
 >
-> **5.** Poori list padh. Ab neeche code se mila.
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> *Pehle yahan fisla tha:* bina gine ulta shuru · recurse / stitch galat jagah
+> bina gine ulta shuru · recurse / stitch galat jagah
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1110,50 +1036,34 @@ VISUAL ( [x]=node · -> next · ~> random ):
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye list bana; upar `->` = next, aur `~>` = random teer (alag rang se bana):
+> **Arpan bhai, copy nikaal.** Ye list bana; `->` = next, aur `~>` = random teer (alag rang se bana):
 >
 > ```
 > [7]->[13]->[11]->NULL
 > random:  7~>11   13~>7   11~>NULL
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** har dabbe me val, next aur ek RANDOM teer (kisi bhi dabbe pe ya NULL). Poori NAYI list banao (DEEP COPY): naye dabbe, aur naye dabbon ke next aur random bhi naye dabbon pe hi. Purani list pe ek bhi teer nahi.
-> e.g. naye 13' ka random naye 7' pe jaayega, purane 7 pe nahi.
+> **Sawaal:** har dabbe me val, next aur ek RANDOM teer (kisi bhi dabbe pe ya NULL). Poori NAYI list banao (DEEP COPY): naye dabbe, aur naye dabbon ke next aur random bhi naye dabbon pe hi. Purani list pe ek bhi teer nahi.
+> Jawab: 7'->13'->11', random 7'~>11', 13'~>7', 11'~>NULL.
 >
-> **2. HASHMAP-AS-GLUE: `mp[purana] = naya`, do pass.** Neeche nayi line banegi, bagal me mp ka dabba.
+> **Chal, saath chalte hain.** Purani list pe aage badh, neeche nayi line bana.
 >
-> **PASS 1** (curr purani list pe aage badhe). Har curr pe:
-> - curr ki val ka naya dabba bana
-> - mp me likh: curr => naya
-> - pehla naya ho to wahi newHead, warna pichhle naye (prev) ke peeche jod; prev = naya
-> - curr aage
+> **dabba 7:** naya 7' banaya. 7 ka random 11 hai, to 7' ka random 11' pe jaana chahiye. 11' abhi bana hai?
 >
-> **PASS 2** (curr purani list ke head se, currRand nayi list ke head se, saath-saath). Har jodi pe:
-> - naye dabbe (currRand) ka random lagana hai: NULL ho to NULL
-> - warna mp se dhoondh ke lagao (kiska random padhoge, step 3)
-> - dono aage
+> **dabba 13, 11:** 13', 11' bane, next jode: 7'->13'->11'. Ab saare naye hain.
+> Wapas 7' ka random: purane 7 ka random 11 hai. Purane 11 se naya 11' kaise dhoondhoge?
 >
-> Har dabbe ki ek line bhar:
+> **random lagate waqt:** random kiska padhoge, purane 7 ka ya naye 7' ka? 7' ka random abhi kya hai?
 >
-> ```
-> PASS 1:  curr | naya dabba | mp me | newHead | prev
->          -----+------------+-------+---------+-----
->               |            |       |         |
->               |            |       |         |
+> **Dekha?** Har dabbe pe ek hi sawaal: purane dabbe ka naya kaun. Aisa kaunsa DS jo "purana -> naya" yaad rakhe? Aur ek hi pass me random lagana kyun nahi chala?
 >
-> PASS 2:  curr | currRand | kiska random padha | mp me se mila | currRand->random
->          -----+----------+--------------------+---------------+-----------------
->               |          |                    |               |
->               |          |                    |               |
-> ```
+> **Ab code likh, neeche wale code se mila.**
 >
-> **3.** PASS 2 ki pehli line pe ruk: 7' ka random lagana hai. Random kiska padhoge, purane 7 ka ya naye 7' ka? 7' ka random abhi kya hai? `mp[currRand->random]` likha to mp me kya dhoondha?
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> **4.** Ek hi pass me 7' banate waqt random bhi lagata: 7 ka random 11 hai. Kya 11' tab tak bana tha? `mp[11]` me kya milta?
+> `mp[currRand->random]` · 1 pass me next aur random dono
 >
-> **5.** Neeche ki nayi line ke saare teer (next aur random) dekh: koi upar purani line pe gaya? Ab neeche code se mila.
->
-> *Pehle yahan fisla tha:* `mp[currRand->random]` · 1 pass me next aur random dono
+> </details>
 
 **CODE**
 ```cpp
@@ -1293,33 +1203,28 @@ upar PALINDROME ka bhai.
 > [1]->[2]->[3]->[4]->[5]->NULL
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** list ko aise jamao: pehla, aakhri, doosra, second-last, ... (aage se ek, peeche se ek, baari-baari). Dabbe hilane hain, value nahi; kuch lautana nahi.
-> e.g. 1->2->3->4 -> 1->4->2->3.
+> **Sawaal:** list ko aise jamao: pehla, aakhri, doosra, second-last, ... (aage se ek, peeche se ek, baari-baari). Dabbe hilane hain, value nahi; kuch lautana nahi.
+> Jawab 1->5->2->4->3.
 >
-> **2. Peeche se dabbe chahiye -> STACK:** saare dabbe push kar (top pe aakhri wala), aur size gin. Bagal me stack bana. Ab curr = head se chala. Har chakkar pe:
-> - stack ka top pop kar (topNode)
-> - curr ka purana agla bacha le (temp)
-> - curr -> topNode, topNode -> temp
-> - curr = temp
-> - kitne chakkar (K)? khud nikaal (step 3)
+> **Chal, saath chalte hain.** Peeche se dabbe chahiye: saare dabbe stack me daal (top pe 5), size 5. curr = 1.
 >
-> Har chakkar ki ek line bhar, har line ke baad head se list padh:
+> **chakkar 1 (curr 1):** top 5 nikala. 1 ka purana agla 2 bacha ke, 1 -> 5, 5 -> 2. curr 2. List: 1->5->2->3->4 (aur 4 abhi bhi 5 pe).
 >
-> ```
-> stack (upar se): 5 4 3 2 1      size = 5
+> **chakkar 2 (curr 2):** top 4 nikala. 2 -> 4, 4 -> 3. curr 3. List: 1->5->2->4->3 (aur 3 abhi bhi purane 4 pe).
 >
-> K bacha | curr | topNode (pop) | temp | teer badle | curr aage
-> --------+------+---------------+------+------------+----------
->         |      |               |      |            |
->         |      |               |      |            |
->         |      |               |      |            |
-> ```
+> **kitne chakkar?** 5 dabbe me ab tak 2 chakkar. Teesra chalaya (curr 3, top 3) to kya hota, koi dabba gum? Aage ke kitne dabbon ke peeche kuch chipakna tha?
 >
-> **3.** K = (5 + 1) / 2 = 3 le liya: teesre chakkar me top kaun, curr kaun? List kya bachti, koi dabba gum? Sahi K kitna?
+> **ant:** curr 3, uska teer abhi 4 pe. Head se padhte jao: 1, 5, 2, 4, 3, 4, 3 ... kab rukte ho? Kya karna padega?
 >
-> **4.** K khatam: curr kaun hai, uska teer abhi kis pe hai? Head se padhte jao, kab rukte ho? Kya karna padega? Ab neeche code se mila.
+> **Dekha?** Har chakkar ek hi sawaal: aage wale dabbe ke peeche stack ka kaunsa top chipke, aur kitni baar. Aakhri dabbe ka teer kahan jaana chahiye?
 >
-> *Pehle yahan fisla tha:* loop ke baad `curr->next = NULL` bhool gaya
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> loop ke baad `curr->next = NULL` bhool gaya
+>
+> </details>
 
 **CODE**
 ```cpp
