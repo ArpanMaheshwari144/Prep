@@ -13,15 +13,15 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 ```
    +-------------+      +----+      +------------------------+      +------------------------+
    |    User     | ---> | LB | ---> |  Chat server           | ---> |  DB: Cassandra         |
-   | (phone me   |      +----+      |  (5-6 lagaye, replica, |      |  (replica, shard, ring |
+   | (phone me   |      +----+      |  (bahut saare, replica,|      |  (replica, shard, ring |
    | local cache)|                  |   local cache)         |      |   khud sambhalta)      |
    +-------------+                  +------------------------+      +------------------------+
                                         |              ^
                                         v              |
-                              +------------------------------+          +-------+
-                              |  Redis pub/sub + map         |          |  CDN  |
-                              |  (Ravi kis server pe, TTL,   |          +-------+
-                              |   replica)                   |
+                              +------------------------------+          +--------------+
+                              |  Redis pub/sub + map         |          | S3 + CDN     |
+                              |  (Ravi kis server pe, TTL,   |          | (photo/video)|
+                              |   replica)                   |          +--------------+
                               +------------------------------+
 
 saath me:
