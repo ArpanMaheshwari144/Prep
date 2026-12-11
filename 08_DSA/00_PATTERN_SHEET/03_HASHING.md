@@ -490,32 +490,29 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 1, 1]`, k = 2 (khaane 0, 1, 2)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** **SUBARRAY** = LAGAATAAR khaano ka tukda. Kitne tukde aise hain jinka jod theek k ho? Minus number bhi aa sakte, to SW nahi chalega.
-> e.g. `[1, 2, 3]`, k = 3: [1, 2] aur [3] -> 2 tukde.
->
-> **2. Sum jodte chalenge (shuru se yahan tak ka jod), aur map me peeche ke sum rakhenge: kaunsa sum kitni baar aaya.** Ab loop chala, array pe aage badh. Har i pe:
-> - sum me nums[i] jodo
-> - map me `sum - k` dhoondh: jitni baar mila, utne tukde count me jodo (peeche wahan tak ka sum, aage ka jod k)
-> - aaj ka sum map me daal (uski ginti +1)
->
-> Har i ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, k = 3:
 >
 > ```
-> i (nums[i]) | sum | peeche ka kaunsa sum | map me kitni baar | count | map (is line ke baad)
-> ------------+-----+----------------------+-------------------+-------+----------------------
->             |     |                      |                   |       |
->             |     |                      |                   |       |
+> index:  0  1  2
+> nums :  1  2  3
 > ```
 >
-> **3.** i = 1 wali line pe ruk: sum 2, aur tukda [1, 1] (shuru se) ka jod 2. Ye tukda ginne ke liye peeche ka kaunsa sum map me hona chahiye? Shuru me map khaali rakha to wo kahan se aayega? Map shuru me khaali rakhna kaafi hai, ya kuch pehle se daalna padega?
+> **Sawaal:** lagaataar indexon ka tukda (patti) jiska jod k ho. Kitni patti? Minus number bhi aa sakte, isliye SW nahi.
+> Jawab 2 hona chahiye: `[1, 2]` (index 0-1) aur `[3]` (index 2).
 >
-> **4.** Two sum jaisa ulta `k - sum` dhoondhta to i = 2 pe kya milta? Tukda [1, 1] (khaane 1-2) gina jaata?
+> **1.** Brute me tu har index pe khada hoke peeche ki taraf patti jodta. Ab ek hi baar aage chalna hai, peeche mud ke nahi.
 >
-> **5.** count likh. Ab neeche code se mila.
+> **2.** Index 2 pe khada hai (number 3). Shuru se yahan tak poora jod kitna? Aakhri patti `[3]` ka jod k = 3 ho, iske liye PEECHE (index 1 tak) ka jod kitna hona chahiye? Copy pe likh ke dekh.
 >
-> *Pehle yahan fisla tha:* `mp[0] = 1` nahi daala (shuru wala tukda chhoota) · `mp[k - sum]` (two sum jaisa ulta)
+> **3.** Ab wahi index 1 pe soch: shuru se yahan tak jod 3, aur patti `[1, 2]` khud poori ki poori k hai. Iske liye peeche ka jod kitna hona chahiye? Wo peeche kahin likha hai, ya tujhe pehle se rakhna padega?
+>
+> **4.** Tareeka ban gaya. Ab code likh, neeche wale code se mila.
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `mp[0] = 1` nahi daala (shuru wala tukda chhoota) · `mp[k - sum]` (two sum jaisa ulta)
+>
+> </details>
 
 ### SUM - K KYUN CHALTA HAI
 
