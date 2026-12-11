@@ -150,8 +150,8 @@ the: ya to chhoti parchi, kaat ke nayi jagah likho; ya bada dabba jo likhne me t
 (Redis) pe, kaat ke nayi: guddi chalta dikhe, driver neeche pahuncha ye wahi se. Poora raasta bada bhai me, jo isi
 kaam ke liye bana hai, apni copies khud rakhta; mahine bhar ka raasta = pattern (achhe raaste, kahan ride zyada, concert).
 
-**Asli naam:** bada bhai = Cassandra (likhai tez, apni copies, machine jodo to badhta; andar ring = consistent hashing, nayi machine jude to sirf paas ka hissa hile). Driver ki row driver_id pe,
-nayi jagah aate hi upar likh do (sirf taaza chahiye).
+**Asli naam:** bada bhai = Cassandra (likhai tez, apni copies, machine jodo to badhta; andar ring = consistent hashing, nayi machine jude to sirf paas ka hissa hile). Cassandra me raasta: driver_id pe,
+har nayi jagah waqt ke saath nayi line (judti jaaye). Kaat ke nayi likhna (sirf taaza) = Redis wali parchi.
 
 **Aur neeche (Zomato wali reel se):** location DB me likhna faltu; DB me sirf kaam ki cheez (order delivered, pending).
 Abhi ki jagah ek parchi (Redis) pe, har 4 second purani kaat ke nayi, delivery ke baad hata do. Company ko poora raasta

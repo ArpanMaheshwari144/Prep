@@ -161,7 +161,7 @@ flowchart TB
     style DB fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 2. Sale, ek row pe 2 lakh "Pay" (stock ko dabbon me baanto)
+## 2. Sale, ek row pe 50-60 hazaar "Pay" (stock ko dabbon me baanto)
 
 Diwali se pehle Delhi godown me 1000 naye iPhone aaye. Diwali sale, raat 12 baje, ek second me 50-60 hazaar log "Pay", sab ek hi row pe "ek kam karo". DB us
 row pe taala laga ke ek-ek ko line me chalata hai, log 20 second se spinner dekh rahe. Ek counter pe lambi line lagi
@@ -187,7 +187,7 @@ phone kisi dabbe ka nahi. Wapas aaya to stock me +1 (koi bhi dabba), "Out of sto
 
 ```mermaid
 flowchart TB
-    X["2 lakh Pay,<br/>ek row pe taala"]:::bad
+    X["50-60 hazaar Pay,<br/>ek row pe taala"]:::bad
     subgraph BK["1000 IPHONE, 5 DABBE (bucketing)"]
         B1(["Dabba 1: 200<br/>(bucket)"]):::pill
         B2(["Dabba 2: 200<br/>(bucket)"]):::pill

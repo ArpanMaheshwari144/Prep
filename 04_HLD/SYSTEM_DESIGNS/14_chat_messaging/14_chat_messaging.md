@@ -465,7 +465,7 @@ bas ek number, 4.9 lakh ki jagah 500 number. Neeli tick tab jab sabka number >= 
 ```mermaid
 flowchart TB
     X["Har message x har member:<br/>980 x 500 = 4.9 lakh line"]:::bad
-    M["Arpan ka #980: kisne padha?"]:::card
+    M["Arpan ka #975: kisne padha?"]:::card
     subgraph NG["NUMBER GHATA LO (har member ka ek number)"]
         S[("Sita: 978")]:::good
         R[("Ravi: 968")]:::bad

@@ -189,7 +189,7 @@ Aas-paas 5 km ke driver: 10 km bahut door, 3 km kam, 5 km sweet spot. Driver ne 
 
 ████████████████████████████████████████████████
 
-**4. Burger 7:30 pe ready, sabse paas wala driver 5 km door, aane me 15 min. Tab tak burger counter pe thanda ho raha. NFR me khana garam likha tha. Driver ko kab bulayega?**
+**4. Burger 7:30 pe ready, sabse paas wala driver 5 km door, aane me 15 min. Tab tak burger counter pe thanda ho raha. Driver ko kab bulayega?**
 
 **▸ Arpan ka jawab**
 
