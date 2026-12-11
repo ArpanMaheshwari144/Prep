@@ -113,38 +113,37 @@ DRY-RUN [2,1,2,4,3]:
 >
 > </details>
 >
-> **Arpan bhai, copy nikaal.** Ye array bana: `[2, 1, 2, 4, 3]`
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** har number se RIGHT taraf chal, jo PEHLA number usse bada mile, wahi uska jawab. Bada mile hi nahi to -1.
-> e.g. 1 wale ke right pehla number 2 hai, 2 > 1 -> ruko -> jawab 2.
->
-> **2. Stack me wo rakhenge jinka jawab abhi nahi mila.** NEXT wala sawaal hai, to loop i = 0 se aage chalega (PREVIOUS hota to peeche se, n-1 se). Ab loop chala, array pe aage badh. Har i pe:
-> - stack ke upar wala aaj (nums[i]) se chhota hai? -> uska jawab mil gaya = nums[i], pop karo, ans me likho
-> - jab tak aisa milta rahe, karte raho
-> - phir aaj ko push karo (ab ye apne jawab ka intezaar karega)
->
-> Har i ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana:
 >
 > ```
-> i (nums[i]) | kaun pop hua | ans me kya likha | stack (upar se)
-> ------------+--------------+------------------+----------------
->             |              |                  |
->             |              |                  |
+> index:  0  1  2  3  4
+> nums :  2  1  2  4  3
 > ```
 >
-> **3.** i = 2 wali line pe ruk: 1 pop hua, uska jawab 2. Ab ans ke KIS khaane me likhoge? Stack me sirf number "1" rakha tha, to wo khaana kaise pata chalega (`[1, 1]` jaisa array ho to)? Stack me sirf number rakhna kaafi hai, ya kuch aur rakhna padega?
+> **Sawaal:** har number ke RIGHT me jo PEHLA number usse bada ho, wahi uska jawab. Bada mile hi nahi to -1.
+> Jawab `[4, 2, 4, -1, -1]` hona chahiye: index 0 ke 2 ko 4 mila, 1 ko 2, index 2 ke 2 ko 4, aur 4, 3 ko koi bada nahi.
 >
-> **4.** Isi i = 2 pe: purana 2 (i = 0) bhi stack me baitha, naya bhi 2. "chhota" ki jagah "chhota ya barabar" pe pop karta to ans[0] kya aata? 2 ke right pehla BADA kaun hai?
+> **Chal, saath chalte hain.** Har index pe dekh: kiska jawab mila, aur kaun abhi bhi intezaar me baitha hai.
 >
-> **5.** i = 2 pe aaj ko PEHLE push kar deta, phir upar wala dekhta: upar kaun milta? 1 ka jawab milta?
+> **index 0:** 2 aaya. Right me abhi kuch dekha hi nahi, iska jawab pata nahi. Intezaar me: 2.
 >
-> **6.** i = 3 pe pehle pop kar diya, phir upar wala padh ke uske khaane me likha: jawab kiske khaane me gaya?
+> **index 1:** 1 aaya. 1 bada nahi, to 2 ka jawab nahi mila. 1 ka bhi abhi pata nahi. Intezaar me (baad wala upar): 1, 2.
 >
-> **7.** i = 0 pe stack khaali hai: upar wala dekhne se pehle kya jaanchoge? Aur loop 4 se 0 ki taraf chalaya to ans[4] (3 ka) kya aaya? 3 ke right to kuch hai hi nahi.
+> **index 2:** 2 aaya. Upar wala 1 isse chhota: 1 ka jawab 2 mil gaya. Uske neeche index 0 wala 2 baitha hai: naya 2 uske liye bada hai?
 >
-> **8.** Loop khatam: stack me jo bache, unka jawab kya? Poora ans likh. Ab neeche code se mila.
+> **index 3:** 4 aaya. Intezaar walon me kaun-kaun 4 se chhote, aur kis kram me unka jawab mila? Unka jawab `ans` ke kis index me likhoge?
 >
-> *Pehle yahan fisla tha:* `nums[st.top()] <= nums[i]` · seedha `st.top()` (khaali pe crash) · pop ke baad `st.top()` padha · loop `n-1` se `0` (PREV ban jaata) · `push(i)` while se pehle
+> **Dekha?** Har index pe ek hi sawaal: intezaar walon me UPAR se kaun-kaun naye number se chhota hai. Jo sabse baad me aaya, wahi sabse pehle dekha: ye kaunsa DS?
+> Us DS me number rakhoge ya kuch aur, taaki `ans` ke sahi index me likh sako (`[1, 1]` socho)?
+> Index 0 pe intezaar me koi nahi tha: upar dekhne se pehle kya jaanchoge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `nums[st.top()] <= nums[i]` · seedha `st.top()` (khaali pe crash) · pop ke baad `st.top()` padha · loop `n-1` se `0` (PREV ban jaata) · `push(i)` while se pehle
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -210,34 +209,37 @@ upar NEXT GREATER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[73, 74, 75, 71, 69, 72, 76, 73]` (har number = us din ka taapmaan, din 0 se gin)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** har din se aage chal, pehla din dhoondh jo aaj se GARAM ho (zyada taapmaan). Jawab = kitne din baad aaya. Kabhi na aaye to 0.
-> e.g. 75 (din 2): aage 71, 69, 72 thande, 76 (din 6) garam -> 4 din baad -> jawab 4.
->
-> **2. Stack me wo din rakhenge jinka garam din abhi nahi aaya.** Agla garam din = NEXT wala, to loop i = 0 se aage. Ab loop chala, din pe aage badh. Har din i pe:
-> - stack ke upar wala din aaj se thanda hai? -> uska garam din aaj aa gaya, pop karo, ans me uska jawab likho
-> - jab tak aisa milta rahe, karte raho
-> - aaj ko push karo
->
-> Har din ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana (har number = us din ka taapmaan):
 >
 > ```
-> din (temp) | kaun pop hua | ans me kya likha | stack (upar se)
-> -----------+--------------+------------------+----------------
->            |              |                  |
->            |              |                  |
+> index:  0   1   2   3
+> temps: 71  69  69  72
 > ```
 >
-> **3.** din 6 (76) wali line pe ruk: 75 wala din pop hua. ans me 76 likhoge? Sawaal garmi maangta ya kitne din? Wo ginti kin do cheezon se banegi?
+> **Sawaal:** har din se aage chal, pehla din dhoondh jo aaj se GARAM ho (zyada taapmaan, barabar nahi). Jawab = kitne din baad aaya. Kabhi na aaye to 0.
+> Jawab `[3, 2, 1, 0]` hona chahiye: din 0 (71) ko garam din 3 (72) pe mila = 3 din baad, din 1 ko 2 din baad, din 2 ko 1 din baad, din 3 ko kabhi nahi.
 >
-> **4.** din 7 (73) ko kabhi garam din nahi mila: uska khaana kya hona chahiye? ans shuru me kis se bhara tha, wahi bacha?
+> **Chal, saath chalte hain.** Har din pe dekh: kiska garam din aaya, aur kaun abhi bhi intezaar me hai.
 >
-> **5.** `[70, 70]` pe chala: doosra 70 pehle se garam hai? "thanda" ki jagah "thanda ya barabar" pe pop karta to ans[0] kya aata?
+> **index 0:** 71. Aage abhi kuch dekha nahi. Intezaar me: din 0.
 >
-> **6.** Saare jawab likh. Ab neeche code se mila.
+> **index 1:** 69, thanda. Din 0 ka garam din nahi aaya. Intezaar me (baad wala upar): din 1, din 0.
 >
-> *Pehle yahan fisla tha:* `ans(n, -1)` · `temps[st.top()] <= temps[i]` (barabar garam nahi)
+> **index 2:** 69 phir. Din 1 ka bhi 69 tha: kya ye uske liye GARAM din hai?
+>
+> **index 3:** 72 aaya. Intezaar walon me kaun-kaun isse thande, kis kram me? Din 0 ke khaane me 72 likhoge? Sawaal garmi maangta ya kitne din? Wo ginti kin do cheezon se banegi?
+>
+> **Dekha?** Upar NEXT GREATER wala hi sawaal: intezaar walon me UPAR se kaun-kaun aaj se thanda hai.
+> Intezaar me din ka taapmaan rakhoge ya kuch aur, ki "kitne din baad" nikal sake?
+> Din 3 ko kabhi garam din nahi mila: uske khaane me kya bachna chahiye, `ans` shuru me kis se bharoge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `ans(n, -1)` · `temps[st.top()] <= temps[i]` (barabar garam nahi)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -314,37 +316,37 @@ upar NEXT GREATER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, GOL: `[5, 4, 3, 2, 1]` (aakhri 1 ke baad phir 5 aata hai)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** har number ka agla BADA number, par array gol hai: aakhri tak na mile to shuru se ghoom ke dekh. Kahin na mile to -1.
-> e.g. 4 ke aage 3, 2, 1 chhote, aakhri pe pahunch ke ghoom: 5 bada -> jawab 5.
->
-> **2. Upar NEXT GREATER wala hi stack (jinka jawab abhi nahi mila).** Ab loop chala, i aage badha, aakhri ke baad bhi ruk mat, ghoom ke shuru se. Har i pe:
-> - pehle asli khaana nikaal (gol ghoom ke array ka kaunsa number hai)
-> - stack ke upar wala usse chhota? -> jawab mila, pop karo, ans me likho
-> - jab tak aisa milta rahe, karte raho
-> - push karo
->
-> Har i ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, GOL (aakhri ke baad phir index 0 aata hai):
 >
 > ```
-> i | asli khaana (number) | kaun pop hua | ans me kya likha | stack (upar se)
-> --+----------------------+--------------+------------------+----------------
->   |                      |              |                  |
->   |                      |              |                  |
+> index:  0  1  2
+> nums :  3  1  2
 > ```
 >
-> **3.** i = 4 (aakhri 1) ke baad ruk: loop yahin khatam karta to ans kya bachta? 4 ka jawab 5 hai, wo kis i pe mila? To loop kab tak chalana padega?
+> **Sawaal:** har number ka agla BADA number, par array gol hai: aakhri tak na mile to shuru se ghoom ke dekh. Kahin na mile to -1.
+> Jawab `[-1, 2, 3]` hona chahiye: 3 se bada koi nahi, 1 ko 2 mila, aur 2 ko ghoom ke index 0 ka 3 mila.
 >
-> **4.** i = 5 pe stack me kya daala, 5 ya asli khaana 0? 5 daala to aage upar wala padhte waqt array ka kaunsa khaana dhoondhoge?
+> **Chal, saath chalte hain.** Upar NEXT GREATER jaisa: har index pe dekh kiska jawab mila, kaun intezaar me hai.
 >
-> **5.** ans kitne khaane ka banaya? i = 7 jaisa khaana ans me chahiye bhi?
+> **index 0:** 3. Intezaar me: 3.
 >
-> **6.** Jawab kiska mila, aaj wale (i) ka ya jo pop hua uska? ans ke kis khaane me likha?
+> **index 1:** 1, bada nahi. Intezaar me (upar se): 1, 3.
 >
-> **7.** Saare jawab likh. Ab neeche code se mila.
+> **index 2:** 2 aaya. 1 ka jawab 2 mil gaya. Intezaar me (upar se): 2, 3.
 >
-> *Pehle yahan fisla tha:* `st.push(i)` (i >= n pe bahar) · `ans` size `2n` · `ans[i] = ...` (jawab top ka) · loop `n` tak
+> **Loop khatam.** Par 2 ka jawab 3 hai, jo ghoom ke index 0 pe baitha. Wo dekhne ke liye loop aage chalaya: agla i = 3, ye array ka kaunsa index hai? Ab 2 ka jawab mila?
+>
+> **Dekha?** Ek chakkar me aakhri walon ka jawab reh jaata, shuru wale unhe dikhe hi nahi. Loop kab tak chalaoge?
+> i = 3, 4, 5 pe array ka asli index kaise nikaaloge? Intezaar me i daaloge ya asli index?
+> `ans` kitne khaane ka banega, aur jawab kiske khaane me likhoge, aaj wale (i) ke ya jo intezaar se nikla uske?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `st.push(i)` (i >= n pe bahar) · `ans` size `2n` · `ans[i] = ...` (jawab top ka) · loop `n` tak
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -407,32 +409,35 @@ upar NEXT GREATER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[5, 3, 4, 1]`
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** har number se RIGHT chal, jo pehla number usse CHHOTA ho (barabar nahi), wahi jawab. Na mile to -1.
-> e.g. 4 ke right pehla 1, 1 < 4 -> jawab 1.
->
-> **2. Upar NEXT GREATER wala hi dhaancha, bas ab chhota dhoondh rahe.** NEXT wala hai, to loop i = 0 se aage. Ab loop chala, array pe aage badh. Har i pe:
-> - stack ke upar wale ka jawab aaj (nums[i]) ban sakta hai, yaani aaj usse chhota hai? -> pop karo, ans me nums[i] likho
-> - jab tak aisa milta rahe, karte raho
-> - aaj ko push karo
->
-> Har i ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana:
 >
 > ```
-> i (nums[i]) | kaun pop hua | ans me kya likha | stack (upar se)
-> ------------+--------------+------------------+----------------
->             |              |                  |
->             |              |                  |
+> index:  0  1  2
+> nums :  4  4  2
 > ```
 >
-> **3.** i = 1 (3) wali line pe ruk: 5 pop hua kyunki 3 < 5. Ab `[2, 2, 2]` pe chala: doosra 2 aaya, pehle 2 ko pop karoge? 2 se 2 chhota hai? "bada ya barabar" pe pop karta to ans kya aata?
+> **Sawaal:** har number ke RIGHT me jo pehla number usse CHHOTA ho (barabar nahi), wahi jawab. Na mile to -1.
+> Jawab `[2, 2, -1]` hona chahiye: dono 4 ko 2 mila, 2 ke right kuch nahi.
 >
-> **4.** Loop 3 se 0 ki taraf chala ke dekh: ans[2] (4 ka) kya aaya? Wo number 4 ke right baitha hai ya left?
+> **Chal, saath chalte hain.** Upar NEXT GREATER jaisa: har index pe dekh kiska jawab mila, kaun intezaar me hai.
 >
-> **5.** Saare jawab likh. Ab neeche code se mila.
+> **index 0:** 4. Intezaar me: 4.
 >
-> *Pehle yahan fisla tha:* `nums[st.top()] >= nums[i]` · loop `n-1` se `0` (PREV smaller ban jaata)
+> **index 1:** 4 phir. Index 0 ka 4 bhi 4: kya ye uske liye CHHOTA hai? Intezaar me (upar se): 4 (index 1), 4 (index 0).
+>
+> **index 2:** 2 aaya. Intezaar walon me kaun-kaun isse bade, kis kram me unka jawab mila?
+>
+> **Dekha?** Upar NEXT GREATER wala hi sawaal, bas ab ulta: intezaar walon me UPAR se kaun-kaun naye number se BADA hai.
+> Barabar (index 1 pe 4 aur 4) pe intezaar se nikaloge?
+> Loop kis taraf chalaoge ki jawab RIGHT wala mile?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `nums[st.top()] >= nums[i]` · loop `n-1` se `0` (PREV smaller ban jaata)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -491,30 +496,34 @@ upar NEXT SMALLER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[3, 1, 2]`
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** har number se LEFT (peeche) chal, jo pehla number usse CHHOTA ho, wahi jawab. Na mile to -1.
-> e.g. 2 ke left pehla 1, 1 < 2 -> jawab 1. 3 ke left kuch nahi -> -1.
->
-> **2. Upar NEXT SMALLER wala hi stack, shart bhi wahi (upar wala aaj se bada -> pop).** Par ye PREVIOUS wala hai, to loop peeche se chalega: i = n-1 se 0 tak. Ab loop chala. Har i pe:
-> - stack ke upar wala nums[i] se bada? -> uska jawab nums[i], pop karo, ans me likho
-> - jab tak aisa milta rahe, karte raho
-> - aaj ko push karo
->
-> Har i ki ek line bhar, loop ke kram me:
+> **Arpan bhai, copy nikaal.** Ye array bana:
 >
 > ```
-> i (nums[i]) | kaun pop hua | ans me kya likha | stack (upar se)
-> ------------+--------------+------------------+----------------
->             |              |                  |
->             |              |                  |
+> index:  0  1  2
+> nums :  3  1  2
 > ```
 >
-> **3.** Loop 0 se chalaya? ans[0] kya aaya? 3 ke left to kuch hai hi nahi, ye jawab kahan se aaya? Aur 2 ko apna 1 mila? Jawab LEFT wala chahiye, to kya badloge?
+> **Sawaal:** har number ke LEFT (peeche) me jo pehla number usse CHHOTA ho, wahi jawab. Na mile to -1.
+> Jawab `[-1, -1, 1]` hona chahiye: 3 ke left kuch nahi, 1 ke left 3 bada, 2 ke left pehla chhota 1.
 >
-> **4.** Sahi taraf se dobara chala, saare jawab likh. Ab neeche code se mila.
+> **Chal, saath chalte hain.** Upar NEXT SMALLER wala hi dhaancha (shart bhi wahi), pehle seedha index 0 se chala ke dekh.
 >
-> *Pehle yahan fisla tha:* loop `0` se `n-1` (NEXT ban jaata)
+> **index 0:** 3. Intezaar me: 3.
+>
+> **index 1:** 1 aaya, 3 se chhota. Dhaancha bolta: 3 ka jawab 1. Par 1 to 3 ke RIGHT me baitha hai, left me nahi. Sahi jawab -1.
+>
+> **index 2:** 2 aaya. 1 isse chhota nahi, 2 intezaar me. Loop khatam: 2 ka jawab -1 reh gaya, jabki left me 1 baitha hai. Gadbad kahan hai?
+>
+> **Dekha?** Dhaancha aur shart wahi. Bas jawab dene wala naya number hamesha jawab wali taraf (LEFT) se aana chahiye.
+> To loop kis taraf chalaoge? Us taraf se dobara chala, `[-1, -1, 1]` aaya?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> loop `0` se `n-1` (NEXT ban jaata)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -596,35 +605,43 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 3, 2]` (do kaam: nextSmaller aur prevGreater)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** NEXT smaller = har number ke RIGHT pehla CHHOTA. PREV greater = har number ke LEFT pehla BADA. Barabar dono me nahi chalega. Na mile to -1.
-> e.g. 3 ka nextSmaller: right 2, 2 < 3 -> 2. 2 ka prevGreater: left 3, 3 > 2 -> 3.
->
-> **2. Upar wala monotonic stack, do baar: NEXT smaller -> loop i = 0 se aage, PREV greater -> loop peeche se (i = n-1 se). Shart har function ki tu tay kar.** Har function ka loop chala. Har i pe:
-> - stack ke upar wale ka jawab nums[i] ban sakta hai? -> pop karo, ans me nums[i] likho
-> - jab tak aisa milta rahe, karte raho
-> - aaj ko push karo
->
-> Do table bhar, nextSmaller ki aur prevGreater ki, loop ke kram me:
+> **Arpan bhai, copy nikaal.** Ye array bana (do kaam: nextSmaller aur prevGreater):
 >
 > ```
-> i (nums[i]) | kaun pop hua | ans me kya likha | stack (upar se)
-> ------------+--------------+------------------+----------------
->             |              |                  |
->             |              |                  |
+> index:  0  1  2
+> nums :  1  3  2
 > ```
 >
-> **3.** prevGreater ko 0 se chalaya? ans[0] (1 ka) kya aaya? 1 ke left to kuch hai hi nahi. Aur 2 ko apna 3 mila? Left wala chahiye to loop kis taraf se?
+> **Sawaal:** NEXT smaller = har number ke RIGHT pehla CHHOTA. PREV greater = har number ke LEFT pehla BADA. Barabar dono me nahi chalega. Na mile to -1.
+> Jawab: nextSmaller `[-1, 2, -1]` (sirf 3 ko right me 2 mila), prevGreater `[-1, -1, 3]` (sirf 2 ko left me 3 mila).
 >
-> **4.** `[2, 2]` pe prevGreater "bada ya barabar" pe pop karke chala: ans[1] kya aaya? Pehla 2 doosre 2 se bada hai?
+> **Chal, saath chalte hain.** Pehle nextSmaller, upar wala dhaancha: kiska jawab mila, kaun intezaar me.
 >
-> **5.** Dono ans likh. Ab neeche code se mila.
+> **index 0:** 1. Intezaar me: 1.
 >
-> *Pehle yahan fisla tha:* disha ulti (NEXT `n-1 -> 0` ya PREV `0 -> n-1`) · `<=` / `>=` (barabar na chhota na bada)
+> **index 1:** 3, 1 se chhota nahi. Intezaar me (upar se): 3, 1.
+>
+> **index 2:** 2 aaya. 3 se chhota: 3 ka jawab 2. 1 se chhota nahi, 1 baitha raha.
+>
+> **Ab prevGreater:** 2 ka jawab 3 hai, aur 3 baitha hai 2 ke LEFT me. Jawab dene wala (3) intezaar wale (2) ke BAAD aana chahiye: loop kis taraf? Aur naya number top se bada ho tab nikaaloge ya chhota?
+>
+> **Dekha?** Dono me ek hi dhaancha: jawab dene wala naya aata, intezaar wale upar se nikalte. Har function me sirf do cheez tay kar: disha aur shart.
+> `[2, 2]` pe prevGreater: doosre 2 ka jawab pehla 2 hai? Barabar pe nikaaloge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> disha ulti (NEXT `n-1 -> 0` ya PREV `0 -> n-1`) · `<=` / `>=` (barabar na chhota na bada)
+>
+> </details>
+
+<details><summary>SMALLER / GREATER ki SHART (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > SMALLER: naya `nums[i]` top se CHHOTA -> `nums[i] < nums[st.top()]`. GREATER: naya top se BADA -> `nums[i] > nums[st.top()]`. Pop karo, `ans[tp] = nums[i]`.
+
+</details>
 
 **CODE**
 ```cpp
@@ -730,9 +747,12 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >
 > </details>
 >
-> **Arpan bhai, copy nikaal.** Ye bars bana: `[4, 2, 0, 3, 2, 5]` (har number = bar ki oonchai, har bar 1 chauda)
+> **Arpan bhai, copy nikaal.** Ye bars bana (har number = bar ki oonchai, har bar 1 chauda):
 >
 > ```
+> index :  0  1  2  3  4  5
+> height:  4  2  0  3  2  5
+>
 > 5 |                 #
 > 4 |  #              #
 > 3 |  #        #     #
@@ -742,51 +762,39 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >      0  1  2  3  4  5
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** lagaatar bars ke upar ek rectangle bana. Uski oonchai = un bars me sabse CHHOTA bar (usse upar gaya to hawa me). Area = oonchai x kitne bar. Sabse bada area chahiye.
-> e.g. bar 0 aur 1 (4, 2): oonchai 2, chaudai 2 -> area 4.
+> **Sawaal:** lagaatar bars ke upar ek rectangle bana. Uski oonchai = un bars me sabse CHHOTA bar (usse upar gaya to hawa me). Area = oonchai x kitne bar. Sabse bada area chahiye.
+> Jawab 6 hona chahiye: index 3 se 5 (3, 2, 5), oonchai 2 x 3 bar = 6.
 >
-> **2. Har bar pe khade hoke dono taraf ka pehla CHHOTA bar chahiye: left = PS, right = NS. Upar NEXT SMALLER / PREV SMALLER wala stack.** Pehle NS ka loop chala (NEXT -> i = 0 se aage), phir PS ka (PREV -> peeche se, i = n-1 se). Har i pe:
-> - stack ke upar wala bar aaj se UNCHA hai? -> aaj uska rokne wala, pop karo, uska jawab likho
-> - jab tak aisa milta rahe, karte raho
-> - aaj ko push karo
+> **Chal, saath chalte hain.** Har bar pe khada ho, uski oonchai ka rectangle dono taraf kahan tak phailta hai, dekh.
 >
-> NS aur PS ki alag table:
+> **index 0 (4):** left me kuch nahi. Right me index 1 (2) chhota, wahan ruk gaye. Sirf index 0: 4 x 1 = 4.
 >
-> ```
-> i (oonchai) | kaun pop hua | uska jawab | stack (upar se)
-> ------------+--------------+------------+----------------
->             |              |            |
->             |              |            |
-> ```
+> **index 1 (2):** left me index 0 (4) ooncha, phail gaye, aage array khatam. Right me index 2 (0) chhota, ruk. Index 0-1: 2 x 2 = 4.
 >
-> Phir har bar pe khade ho: PS aur NS ke BEECH jitne bar, utni chaudai. Area = oonchai x chaudai, sabse bada yaad rakh:
+> **index 4 (2):** left me index 3 (3) ooncha, phail; index 2 (0) chhota, ruk. Right me index 5 (5) ooncha, phail, aage array khatam. Index 3-5: 2 x 3 = 6.
+> Left ka rukne wala index 2 hai. Right me koi chhota mila hi nahi: right ki deewar ko kaunsa index doge? Dono rukne wale index se chaudai 3 kaise banegi, rukne wale bar khud rectangle me aate hain?
 >
-> ```
-> i | oonchai | PS | NS | chaudai | area | ab tak max
-> --+---------+----+----+---------+------+-----------
->   |         |    |    |         |      |
->   |         |    |    |         |      |
-> ```
+> **Dekha?** Har bar pe do hi sawaal: left me pehla CHHOTA kahan, right me pehla CHHOTA kahan. Ye upar kis sawaal me nikaala tha?
+> Wahan jawab me oonchai likhi thi. Yahan chaudai ginni hai: jawab me kya likhoge?
+> `[3, 3, 3, 3]` pe barabar wala bar rokta hai ya phailne deta?
 >
-> **3.** NS table me jawab kya likha, rokne wale bar ki OONCHAI ya uska NUMBER (i)? Chaudai ginni hai: kis se ginoge? Aur jinka rokne wala kabhi nahi mila (stack me bache), unka khaana kab bharoge, shuru me ya baad me?
+> **Ab code likh, neeche wale code se mila.**
 >
-> **4.** i = 4 (oonchai 2) wali line pe ruk: right koi chhota nahi. NS me -1 likha to chaudai kitni aayi, area kitna, aur poora jawab kitna? Right ki deewar kahan honi chahiye?
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> **5.** Isi i = 4 pe PS aur NS ke beech kaun-kaun se bar hain, tasveer pe haath se gin. Chaudai me sirf `NS - PS` likha to area kitna aaya? Rokne wale bar khud rectangle me aate hain?
+> stack me VALUE store · nS ka default `-1` · `heights[st.top()] >= heights[i]` (`[3,3,3,3]` pe 3) · width `ns - ps - 1 - 1` · PS ka loop `0 -> n-1` · shart ulti `heights[i] > heights[top]` (next GREATER ban gaya) · "2 ka jawab abhi kahan se laaun, stack to khaali hai?" (default pehle se bhara) · "pop karke bharo" aur "pehle bekaar nikaalo, phir top hi jawab" dono tareeke mila diye
 >
-> **6.** `[3, 3, 3, 3]` pe dono loop "uncha ya barabar" pe pop karke chala: jawab kitna aaya? Chaaron bar milake rectangle kitna banta?
->
-> **7.** PS ka loop 0 se chalaya: i = 1 (2) pe bar 0 (4) pop hua, uske khaane me 1 likha gaya. Bar 1 bar 0 ke left hai ya right?
->
-> **8.** Sabse bada area likh. Ab neeche code se mila.
->
-> *Pehle yahan fisla tha:* stack me VALUE store · nS ka default `-1` · `heights[st.top()] >= heights[i]` (`[3,3,3,3]` pe 3) · width `ns - ps - 1 - 1` · PS ka loop `0 -> n-1` · shart ulti `heights[i] > heights[top]` (next GREATER ban gaya) · "2 ka jawab abhi kahan se laaun, stack to khaali hai?" (default pehle se bhara) · "pop karke bharo" aur "pehle bekaar nikaalo, phir top hi jawab" dono tareeke mila diye
+> </details>
+
+<details><summary>width = NS-PS-1 KYUN (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > width = NS-PS-1 KYUN: stopper khud andar NAHI -> bars PS+1 se NS-1 tak -> idx 2 (5): PS = 1, NS = 4 -> bars 2 se 3 tak
 > count = (NS-1)-(PS+1)+1 = NS-PS-1 -> (4-1)-(1+1)+1 = 4-1-1 = 2
 
-### nS default `n` kyun (misaal [2,4])
+</details>
+
+<details><summary>nS default n kyun (misaal [2,4]) (dry run ke baad khol)</summary>
 
 ```
      KYUN: -1 aur n = array ke BAHAR ki nakli deewar
@@ -834,6 +842,8 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 
      FAYDA: NS - PS - 1 kinare wale bar pe bhi sahi, alag if-else nahi.
 ```
+
+</details>
 
 ### DRY-RUN
 
@@ -980,34 +990,30 @@ upar HISTOGRAM ka bhai.
 >  r3  [ 1  0  0  1  0 ]
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** sirf 1 se bhara SEEDHA dabba (rectangle) dhoondh, sabse bada area. Jude hue 1 ka tedha tukda nahi chalega, chaaron kone wala dabba.
-> e.g. c0 me r0 se r3 tak chaaron 1 -> 4 row x 1 col = 4. r2 poori 1 -> 1 x 5 = 5.
+> **Sawaal:** sirf 1 se bhara SEEDHA dabba (rectangle) dhoondh, sabse bada area. Jude hue 1 ka tedha tukda nahi chalega, chaaron kone wala dabba.
+> Jawab 6 hona chahiye: r1 aur r2 me c2, c3, c4 = 2 row x 3 column.
 >
-> **2. Upar HISTOGRAM wala function seedha use karenge: har row ko zameen maano, us tak har column me 1 ka khamba.** Ab row-row loop chala. Har row pe:
-> - har column j pe: 1 hai to us column ka khamba ek ooncha (0 hai to kya, wo step 3 me)
-> - poori row ke khambe ban gaye to histogram se area nikaal
-> - sabse bada area yaad rakh
+> **Chal, saath chalte hain.** Har row ko zameen maan, aur har column me us row tak lagaatar 1 gin: wo us column ka khamba.
 >
-> Har row ki ek line bhar:
+> **r0 tak:** khambe `[1, 0, 1, 0, 0]`. Sabse bada rectangle 1.
 >
-> ```
-> row | khambe (row ke baad) | histogram ka area | ab tak max
-> ----+----------------------+-------------------+-----------
->     |                      |                   |
->     |                      |                   |
-> ```
+> **r1 tak:** khambe `[2, 0, 2, 1, 1]`. Sabse bada 3 (c2 se c4, oonchai 1).
 >
-> **3.** r3 wali line pe ruk: c2 me 0 aaya, c2 ka khamba pichhli row tak 3 tha. Ab kitna? `[[1], [0], [1]]` pe chala ke dekh: beech ke 0 pe khamba waisa hi chhod diya to aakhri row pe khamba kitna, area kitna? Matrix me itna ooncha 1 ka dabba hai?
+> **r2 tak:** khambe kya bane? Un khambon pe sabse bada rectangle kitna?
 >
-> **4.** Khambe kitne, row jitne ya column jitne? Is matrix me 4 row, 5 column.
+> **r3:** c2 me 0 aaya. c2 ka khamba r2 tak 3 tha: ab kitna? Waisa hi chhod diya to `[[1], [0], [1]]` jaisa matrix aakhri row pe kitna area batata?
 >
-> **5.** Histogram kab bulaoge, har column ke baad ya poori row ke baad? r1 me c0 ke baad hi bulaya to c3, c4 ke khambe me kya pada hai?
+> **Dekha?** Har row pe ek hi sawaal: in khambon pe sabse bada rectangle. Ye upar kaunsa sawaal tha?
+> Use kab bulaoge, har column ke baad ya poori row ke baad? Khambe kitne, row jitne ya column jitne?
+> LeetCode pe matrix me `'1'` (char) hota hai: `== 1` se milaya to khamba kabhi badhega?
 >
-> **6.** LeetCode pe matrix me `'1'` (char) hota hai, number 1 nahi. `== 1` se milaya to khamba kabhi badhega?
+> **Ab code likh, neeche wale code se mila.**
 >
-> **7.** Saari row ke baad max likh. Ab neeche code se mila.
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> *Pehle yahan fisla tha:* grid + 1 / 0 dekh ke DFS (rectangle nahi, jude 1) · LeetCode pe `int` matrix aur `== 1` (wahan `'1'`) · 0 aane pe `heights[j]` reset nahi · `largestRectangleArea` j-loop ke andar · `heights(row, 0)`
+> grid + 1 / 0 dekh ke DFS (rectangle nahi, jude 1) · LeetCode pe `int` matrix aur `== 1` (wahan `'1'`) · 0 aane pe `heights[j]` reset nahi · `largestRectangleArea` j-loop ke andar · `heights(row, 0)`
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1081,33 +1087,39 @@ upar DAILY TEMPERATURES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[100, 80, 60, 70, 60, 75, 85]` (har number = us din ka daam)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** har din ke liye, aaj se peeche ki taraf gin, lagaataar kitne din (aaj ko milake) daam aaj se kam ya barabar tha. Yahi ginti = **SPAN**.
-> e.g. 75 wale din: peeche 60, 70, 60 teeno 75 se chhote, 80 bada -> ruko -> span 4.
->
-> **2. Stack me peeche ke din rakhenge (daam to rakhna hi hai).** Ab loop chala, array pe aage badh. Har din pe:
-> - aaj ka span 1 se shuru (aaj khud)
-> - stack ke upar wala din aaj se kam ya barabar hai? -> pop karo, span badhao
-> - jab tak aisa milta rahe, karte raho
-> - aaj ko push karo
->
-> Har din ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana (har number = us din ka daam, ek-ek din aata hai):
 >
 > ```
-> din (daam) | kaun pop hua | span | stack (upar se)
-> -----------+--------------+------+----------------
->            |              |      |
->            |              |      |
+> index:  0   1   2   3   4
+> daam : 80  60  70  60  75
 > ```
 >
-> **3.** 75 wali line pe ruk: stack me 70 hai, par 70 wale din ne pehle 60 ko pop kar diya tha, wo ab stack me nahi. To 75 ka span 4 kaise aayega? Har pop pe sirf +1 kaafi hai? Stack me sirf daam rakhna kaafi hai, ya kuch aur bhi rakhna padega?
+> **Sawaal:** har din ke liye, aaj se peeche ki taraf gin: lagaatar kitne din (aaj ko milake) daam aaj se kam ya barabar tha. Yahi ginti = **SPAN**.
+> Jawab `[1, 1, 2, 1, 4]` hona chahiye: jaise 75 wale din peeche 60, 70, 60 teeno chhote, phir 80 bada = 4 din (75 ko milake).
 >
-> **4.** `[100, 80, 80]` pe chala, "kam ya barabar" ki jagah sirf "kam" se: doosre 80 ka span kya aaya?
+> **Chal, saath chalte hain.** Har din pe peeche dekh, aur peeche ke din kahin rakhta ja.
 >
-> **5.** Saare span likh. Ab neeche code se mila.
+> **index 0:** 80. Peeche kuch nahi, span 1. Rakhe hue: 80.
 >
-> *Pehle yahan fisla tha:* `st.top().first < price` · `span = 0` (aaj ka din bhi gina) · pop pe `span += st.top().second` bhool gaya
+> **index 1:** 60. Peeche 80 bada, span 1. Rakhe hue (upar se): 60, 80.
+>
+> **index 2:** 70. Peeche 60 chhota, phir 80 bada: span 2. 60 ab rakhe hue se nikal gaya. Rakhe hue (upar se): 70, 80.
+>
+> **index 3:** 60. Peeche 70 bada, span 1. Rakhe hue (upar se): 60, 70, 80.
+>
+> **index 4:** 75. Upar se 60 chhota, 70 chhota, 80 bada. Rakhe hue me sirf ye do nikle, har nikle pe +1 kiya to span 3 aata. Par sahi 4 hai: pehla 60 (index 1) kahan gaya, uski ginti kaise jodoge?
+>
+> **Dekha?** Har din pe ek hi sawaal: peeche lagaatar kitne din aaj se kam ya barabar. Jo nikal gaye, unki ginti kahin bachi rehni chahiye.
+> Rakhe hue me daam ke saath aur kya rakhoge?
+> `[80, 80]` pe doosre 80 ka span kitna? Barabar wala din span me aata hai?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `st.top().first < price` · `span = 0` (aaj ka din bhi gina) · pop pe `span += st.top().second` bhool gaya
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1168,31 +1180,35 @@ aaya :   (       [        )
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do string likh: `"{[]}"` aur `"([)]"`
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** har khulne wala bracket apne hi TYPE ke band wale se band ho, aur KRAM se: jo sabse baad me khula, wo sabse pehle band. Sab theek -> true, warna false.
-> e.g. `"([)]"`: ( khula, [ khula, ab ) aaya, par sabse baad me khula tha [ -> kram toota -> false.
->
-> **2. Stack me khule bracket rakhenge.** Ab loop chala, string pe aage badh. Har bracket pe:
-> - khulne wala ( [ { -> push karo
-> - band wala ) ] } -> stack ka upar wala nikaal, dono ki jodi banti hai? nahi to wahin false
->
-> Dono string ki alag table, har bracket ki ek line:
+> **Arpan bhai, copy nikaal.** Ye string likh:
 >
 > ```
-> bracket | upar se nikla | jodi bani? | stack (upar se)
-> --------+---------------+------------+----------------
->         |               |            |
->         |               |            |
+> index:  0  1  2  3
+> s    :  (  [  )  ]
 > ```
 >
-> **3.** `")"` pe chala: pehla hi band wala aaya, stack khaali. Upar wala nikaalne gaya to kya milega? Pehle kya dekhna tha?
+> **Sawaal:** har khulne wala bracket apne hi TYPE ke band wale se band ho, aur KRAM se: jo sabse baad me khula, wo sabse pehle band. Sab theek -> true, warna false.
+> Jawab false hona chahiye (`"{[]}"` pe true).
 >
-> **4.** `"("` pe loop khatam ho gaya, koi galat jodi nahi mili. Stack me kya bacha? Seedha true lautata to sahi hota?
+> **Chal, saath chalte hain.** Har bracket pe dekh: khula ya band, aur band wala kis se jodi banata hai.
 >
-> **5.** Dono string ka jawab likh. Ab neeche code se mila.
+> **index 0:** ( khula. Khule (baad wala upar): (.
 >
-> *Pehle yahan fisla tha:* closing pe seedha `st.top()` (khaali pe crash) · end me `return true` (`"("` pe galat)
+> **index 1:** [ khula. Khule (upar se): [, (.
+>
+> **index 2:** ) band wala aaya. Sabse baad me khula kaun tha? Uski jodi ) se banti hai?
+>
+> **Dekha?** Har band wale pe ek hi sawaal: sabse BAAD me khula kaun. Jo baad me aaya wo pehle nikle: ye kaunsa DS?
+> `")"` pe pehla hi band wala aaya, kuch khula hi nahi: upar dekhne se pehle kya jaanchoge?
+> `"("` pe loop khatam, koi galat jodi nahi mili: seedha true lautaoge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> closing pe seedha `st.top()` (khaali pe crash) · end me `return true` (`"("` pe galat)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1243,31 +1259,36 @@ upar VALID PARENTHESES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh: `"()))(("` (har bracket ke neeche uska number, 0 se 5)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** kam se kam kitne bracket JODNE padenge taaki har ( ki apni ) ho, aur har ) ka apna pehle wala (.
-> e.g. `"())"`: pehla () jodi, aakhri ) akela -> uske liye ek ( jodo -> jawab 1.
->
-> **2. Valid parentheses jaisa hi, par yahan sirf ek type ( ) hai, to dabbe ki jagah khule ( ki GINTI kaafi.** Ab loop chala, string pe aage badh. Har bracket pe:
-> - ( aaya -> khule ki ginti +1 (iski ) aage aani chahiye)
-> - ) aaya -> koi khula ( intezaar me hai? -> jodi bani, ginti -1
->
-> Har bracket ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye string likh:
 >
 > ```
-> bracket | khule ( (intezaar me) | kya hua
-> --------+-----------------------+--------
->         |                       |
->         |                       |
+> index:  0  1  2  3  4  5
+> s    :  (  )  )  )  (  (
 > ```
 >
-> **3.** Bracket 2 (doosra `)`) wali line pe ruk: khule ki ginti 0 hai, koi ( intezaar me nahi. Ye ) kis se jodi banayega? Seedha -1 kar diya to ginti kahan gayi, aur aakhir me jawab kitna aaya? Is akele ) ko kahin ginna padega ya nahi?
+> **Sawaal:** kam se kam kitne bracket JODNE padenge taaki har ( ki apni ) ho, aur har ) ka apna pehle wala (.
+> Jawab 4 hona chahiye: index 2, 3 ke ) ke liye do (, aur index 4, 5 ke ( ke liye do ).
 >
-> **4.** String khatam: khule ( kitne bache, akele ) kitne mile? Jawab inme se ek, ya dono?
+> **Chal, saath chalte hain.** Har bracket pe dekh: kaun intezaar me hai, kiski jodi bani.
 >
-> **5.** Jawab likh. Ab neeche code se mila.
+> **index 0:** ( khula, iski ) aage aani chahiye. Intezaar me: 1 khula.
 >
-> *Pehle yahan fisla tha:* `)` pe hamesha `close_needed--` (minus me gaya) · answer akela ek counter (dono taraf bache)
+> **index 1:** ) aaya, khule ( se jodi bani. Intezaar me: 0.
+>
+> **index 2:** ) aaya, par koi ( intezaar me nahi. Ye ) kis se jodi banayega? Ise kahin ginna padega ya nahi?
+>
+> **index 4, 5:** do ( khule, string khatam. Inki ) kabhi nahi aayi.
+>
+> **Dekha?** Do tarah ke akele bache: ) jiska ( pehle tha hi nahi, aur ( jiska ) aaya hi nahi.
+> Sirf ek type ka bracket hai: poora DS chahiye ya ginti se kaam chalega? Jawab inme se ek se banega ya dono se?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `)` pe hamesha `close_needed--` (minus me gaya) · answer akela ek counter (dono taraf bache)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1328,30 +1349,30 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye kaam ek-ek karke chala: `push(2)  push(0)  push(3)  push(0)  getMin()  pop()  getMin()  pop()  pop()  getMin()`
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** ek stack jisme push, pop, top ke saath getMin() bhi ho: stack me ABHI jo pade hain unme sabse chhota. Aur getMin poora stack dekh ke nahi, turant (O(1)).
-> e.g. push(5) push(3): min 3. pop() (3 gaya): ab min wapas 5.
+> **Sawaal:** ek stack jisme push, pop, top ke saath getMin() bhi ho: stack me ABHI jo pade hain unme sabse chhota. Aur getMin poora stack dekh ke nahi, turant (O(1)), neeche jhaankna mana.
+> Jawab: teeno getMin -> `0, 0, 2`.
 >
-> **2. Ek stack lenge, par getMin ke liye neeche jhaankna mana.** Ab har kaam pe:
-> - push -> upar daal
-> - pop -> upar wala nikaal
-> - getMin -> abhi ka sabse chhota bata, bina neeche jhaanke
+> **Chal, saath chalte hain.** Har kaam pe stack aur abhi ka min dekh.
 >
-> Har kaam ki ek line bhar:
+> **push(2), push(0), push(3), push(0):** stack (upar se) 0, 3, 0, 2. Min 0.
 >
-> ```
-> kaam | stack (upar se) | lautaya
-> -----+-----------------+--------
->      |                 |
->      |                 |
-> ```
+> **getMin():** 0.
 >
-> **3.** Pehle ek akela `mn` variable rakh ke chala: push(0) pe mn = 0. Aakhri getMin() tak dono 0 nikal chuke, stack me sirf 2 bacha. mn kya bata raha, sahi kya hai? Purana min wapas kahan se aayega? Har dabbe me sirf number rakhna kaafi hai, ya kuch aur bhi rakhna padega?
+> **pop():** upar ka 0 gaya. Neeche ek aur 0 hai, getMin() phir 0.
 >
-> **4.** Pehla push(2): stack khaali hai. Upar wale se kuch milaane gaya to kya milega?
+> **pop(), pop():** 3 aur 0 gaye. Stack me sirf 2. getMin() 2 hona chahiye. Ek akela `mn` variable rakha tha to usme abhi bhi 0 pada hai. 2 wapas kahan se aayega, neeche jhaanke bina?
 >
-> **5.** Saare lautaye likh. Ab neeche code se mila.
+> **Dekha?** Har pop ke baad ek hi sawaal: ab jo bache unme sabse chhota kaun.
+> Har dabbe me number ke saath aur kya rakh doge ki ye turant mil jaaye?
+> Pehla push(2) pe stack khaali tha: upar wale se milaane gaya to kya milega?
 >
-> *Pehle yahan fisla tha:* `push` me seedha `min(st.top().second, val)` (khaali pe top nahi) · ek single `min` variable (pop pe purana min wapas nahi)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `push` me seedha `min(st.top().second, val)` (khaali pe top nahi) · ek single `min` variable (pop pe purana min wapas nahi)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1391,30 +1412,29 @@ public:
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye kaam ek-ek karke chala: `push(5)  push(6)  push(7)  pop()  push(8)  pop()  peek()  empty()`
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** queue = line jaisa, jo PEHLE aaya wo pehle nikle. Par haath me sirf stack hai, jo ulta karta (baad wala pehle).
-> e.g. push(5) push(6) pop(): queue 5 deta, akela stack 6 deta.
+> **Sawaal:** queue = line jaisa, jo PEHLE aaya wo pehle nikle. Par haath me sirf stack hai, jo ulta karta (baad wala pehle).
+> Jawab: `pop() -> 5`, `pop() -> 6`, `peek() -> 7`, `empty() -> false`.
 >
-> **2. Do stack lenge: input (push yahan) aur output (pop / peek yahan se). Ek stack ko doosre me palto to kram ulta ho jaata.** Har kaam pe:
-> - push -> input me daal
-> - pop / peek -> output ke upar se lo; zaroorat pade to input ko poora palat ke output me daal
-> - empty -> dono dekh
+> **Chal, saath chalte hain.** Do stack: input (push yahan) aur output (pop / peek yahan se).
 >
-> Har kaam ki ek line bhar:
+> **push(5), push(6), push(7):** input (upar se) 7, 6, 5. Output khaali.
 >
-> ```
-> kaam | input (upar se) | output (upar se) | lautaya
-> -----+-----------------+------------------+--------
->      |                 |                  |
->      |                 |                  |
-> ```
+> **pop():** queue 5 maangti, par 5 input me sabse neeche. Input ko poora palat ke output me daala: output (upar se) 5, 6, 7. 5 nikla. Output: 6, 7.
 >
-> **3.** push(8) ke baad wale pop() pe ruk: output me abhi kya pada hai? Input ka 8 abhi palat deta to output ke upar kaun aata, kya nikalta? Queue me agla kaun hona chahiye? To palatna kab?
+> **push(8):** input: 8.
 >
-> **4.** Pehle pop() me output se pehle nikaal diya, phir upar wala padh ke lautaya: kya lauta?
+> **pop():** output me 6, 7 pade hain, input me 8. Abhi 8 bhi palat deta to output ke upar kaun aata? Queue me agla kaun hona chahiye?
 >
-> **5.** Saare lautaye likh. Ab neeche code se mila.
+> **Dekha?** Har pop / peek pe ek hi sawaal: queue me sabse pehle aaya kaun, aur wo output ke upar hai ya nahi. To palatna kab?
+> pop() me upar wala pehle bachaoge ya pehle nikaaloge, kya lautega?
 >
-> *Pehle yahan fisla tha:* `output` me kuch bacha ho tab bhi `input` palta · `pop` me pehle `output.pop()`, phir top (agla lautaya)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `output` me kuch bacha ho tab bhi `input` palta · `pop` me pehle `output.pop()`, phir top (agla lautaya)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1504,30 +1524,31 @@ ans = 6  (pehle nikla = b)
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye tokens likh: `["4", "13", "5", "/", "+"]`
+> **Arpan bhai, copy nikaal.** Ye tokens likh:
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** yahan operator apne dono number ke BAAD aata hai. Operator aaya -> theek pehle wale do number pe laga, jawab un dono ki jagah baith jaata. Aakhir me ek number bachega, wahi jawab.
-> e.g. `["2", "1", "+"]` = 2 + 1 = 3.
+> ```
+> index :  0    1     2    3    4
+> tokens: "4"  "13"  "5"  "/"  "+"
+> ```
+>
+> **Sawaal:** yahan operator apne dono number ke BAAD aata hai. Operator aaya -> theek pehle wale do number pe laga, jawab un dono ki jagah baith jaata. Aakhir me ek number bachega, wahi jawab.
+> Jawab 6 hona chahiye: 13 / 5 = 2, phir 4 + 2 = 6.
 >
 > **MATHS (pattern nahi, pehle se pata):** C++ me int `/` zero ki taraf kaatta hai.
 > 13 / 5 = 2 · -7 / 2 = -3 (-4 nahi).
 >
-> **2. Stack me number rakhenge.** Ab loop chala, tokens pe aage badh. Har token pe:
-> - number -> push karo
-> - operator -> upar se do number nikaal, hisaab kar, jawab push karo
+> **Chal, saath chalte hain.** Har token pe dekh: number hai ya operator.
 >
-> Har token ki ek line bhar:
+> **index 0, 1, 2:** teeno number, rakhte gaye. Rakhe hue (baad wala upar): 5, 13, 4.
 >
-> ```
-> token | pehle nikla | phir nikla | hisaab | stack (upar se)
-> ------+-------------+------------+--------+----------------
->       |             |            |        |
->       |             |            |        |
-> ```
+> **index 3:** "/" aaya. Theek pehle wale do number: upar se pehle 5 nikla, phir 13. Hisaab 13 / 5 hai ya 5 / 13? Pehle nikla wala operator ke left baithta ya right?
 >
-> **3.** "/" wali line pe ruk: pehle 5 nikla, phir 13. Hisaab 13 / 5 hai ya 5 / 13? Ulta kiya to aakhri jawab kitna aaya? Pehle nikla wala operator ke left baithta ya right?
+> **index 4:** "+" aaya. Ab upar kaun do number? Jawab kitna?
 >
-> **4.** Loop khatam: stack me kya bacha? Ab neeche code se mila.
+> **Dekha?** Har operator pe ek hi sawaal: sabse BAAD me aaye do number kaun. Jo baad me rakha wo pehle nikle: ye kaunsa DS?
+> Hisaab ka jawab wapas kahan baithega? Loop khatam pe kya bacha?
+>
+> **Ab code likh, neeche wale code se mila.**
 
 **CODE**
 ```cpp
@@ -1610,35 +1631,32 @@ st.size() = 3 fleet
 >
 > (position = [10, 8, 0, 5, 3], speed = [2, 4, 1, 1, 3])
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** ek hi lane, overtake mana. Peeche wali tez gaadi aage wali ko pakad le to uske peeche usi ki speed se chalti: dono milke ek **FLEET**. Manzil pe kitne fleet pahunchenge?
-> e.g. 3 wali (speed 3) akeli 3 ghante me pahunchti, par aage 5 wali (speed 1) 7 ghante leti: raste me pakad ke atak gayi -> dono ek fleet.
+> **Sawaal:** ek hi lane, overtake mana. Peeche wali tez gaadi aage wali ko pakad le to uske peeche usi ki speed se chalti: dono milke ek **FLEET**. Manzil pe kitne fleet pahunchenge?
+> Jawab 3 hona chahiye: {10, 8} saath, {5, 3} saath (3 wali 5 wali ko raste me pakad leti), {0} akeli.
 >
 > **MATHS (pattern nahi, pehle se pata):** waqt = doori / speed, double me.
 > target 10, gaadi 7 pe, speed 2 -> (10 - 7) / 2 = 1.5 ghante (int me 1 ban jaata).
 >
-> **2. Stack me har fleet ka manzil tak ka waqt rakhenge.** Ab gaadiyon pe loop chala (kis kram me, wo step 3). Har gaadi pe:
-> - akeli chale to manzil tak waqt nikaal
-> - stack ke upar wale fleet ke waqt se ZYADA? -> pakad nahi paayi, naya fleet, push karo
-> - warna -> aage wale fleet me mil gayi, push nahi
+> **Chal, saath chalte hain.** Diye kram me har gaadi ka akele manzil tak waqt nikaal, aur dekh kaun kise pakadti.
 >
-> Har gaadi ki ek line bhar:
+> **gaadi (10, 2):** 1 ghanta.
 >
-> ```
-> gaadi (pos, speed) | waqt | upar wala | naya fleet? | stack (upar se)
-> -------------------+------+-----------+-------------+----------------
->                    |      |           |             |
->                    |      |           |             |
-> ```
+> **gaadi (8, 4):** 1 ghanta. Aage wali bhi 1 ghante me: manzil pe saath pahunchi, ek fleet.
 >
-> **3.** Pehle diye kram me chala (10, 8, 0, 5, 3): 0 wali ke baad 5 wali aayi. 5 wali kya 0 wali ke peeche hai? Kitne fleet aaye? Kaunsi gaadi pehle dekhni chahiye, taaki "upar wala" hamesha theek aage wali ho?
+> **gaadi (0, 1):** 12 ghante.
 >
-> **4.** (8, 4) wali line: uska waqt aur upar wala barabar. Manzil pe saath pahunchi to ek fleet ya do? "zyada" ki jagah "zyada ya barabar" pe push karta to kitne fleet aate?
+> **gaadi (5, 1):** 7 ghante. Ye kya 0 wali ke peeche hai? Kis kram me gaadiyan dekhoge ki "theek aage wali" hamesha pichhli dekhi hui ho?
 >
-> **5.** target 10, position [7, 4], speed [2, 5] pe stack me waqt int me rakh ke chala: 1.5 dabbe me kya baitha, 1.2 usse zyada nikla? Kitne fleet bane, sahi kitne?
+> **Dekha?** Har gaadi pe ek hi sawaal: aage wale fleet ko pakad leti (waqt kam ya barabar) ya nahi (naya fleet).
+> Har fleet ka waqt kahan rakhoge, aur kis type me? target 10, position `[8, 7]`, speed `[2, 2]` pe waqt 1 aur 1.5: int me rakha to kitne fleet aate, sahi kitne?
 >
-> **6.** Stack me kitne bache? Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* `stack<int>` (1.5 kat ke 1)
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `stack<int>` (1.5 kat ke 1)
+>
+> </details>
 
 **CODE**
 ```cpp
