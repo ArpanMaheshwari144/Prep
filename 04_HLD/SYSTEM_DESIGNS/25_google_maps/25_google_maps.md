@@ -75,7 +75,7 @@ NFR  S  scalable: ek banda nahi, crore log ek saath
      L  zaroori: gaadi me baitha hoon, Maps load hi hota ja raha = kis kaam ka
 ```
 
-**Numbers (Arpan):** ~100 crore log roz (DAU, mota andaza), bahut bada system. China, Russia jaise desh me band, koi baat nahi. (Jaancha 11-Dec: China me band, Russia me nahi; wahan Maps chalta hai.)
+**Numbers (Arpan):** ~100 crore log roz (DAU, mota andaza), bahut bada system.
 
 **API (Arpan):** "Google ko Whitefield / Wilson Garden ka naam nahi, coordinate pata hote hain. Beech ki baat (yahan traffic,
 laal dikha do) API nahi, phone aur Maps lagaataar baat karte; shayad WebSocket (chat jaisa), Google andar kya use karta pata nahi."
