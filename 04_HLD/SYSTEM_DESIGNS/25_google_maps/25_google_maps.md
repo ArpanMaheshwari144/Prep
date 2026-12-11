@@ -16,8 +16,8 @@ batch me = [Kafka](../12_message_queue_kafka/12_message_queue_kafka.md) · pehle
   +------------------+ ------------------------> +==== Google ka server (3-4, replica) =====================+
   | Arpan ka phone   |                           | +-----------------+     +------------------------------+ |
   | (Whitefield)     | <------------------------ | | Route algo      | --> | Graph: chauraha + sadak      | |
-  |                  |   2-3 raaste + ETA,       | | 2-3 raaste,     |     | + pehle se bane SHORTCUT     | |
-  |                  |   raasta update hota rahe | | ETA se sort     |     | wazan = abhi ka waqt         | |
+  | [raasta + tile   |   2-3 raaste + ETA,       | | 2-3 raaste,     |     | + pehle se bane SHORTCUT     | |
+  |  pehle se rakha] |   raasta update hota rahe | | ETA se sort     |     | wazan = abhi ka waqt         | |
   |                  |                           | +-----------------+     +------------------------------+ |
   |                  |                           +==========================================================+
   |                  |                                                                ^
@@ -29,6 +29,12 @@ batch me = [Kafka](../12_message_queue_kafka/12_message_queue_kafka.md) · pehle
   |                  |   GET /tile/{zoom}/{x}/{y}    +----------------------------+
   |                  | <------- CDN <------- S3 (pehle se bane tile)
   +------------------+
+
+  phone ki location ---> +------------------------------+
+                         | Naya raasta pakdo: traces se | ---> Graph me naya edge
+                         | shak, satellite / bahut log  |
+                         | = pakka                      |
+                         +------------------------------+
 
  0a  har request pe aadha shehar ghoomna (Dijkstra)   ->  pehle se SHORTCUT, request pe sirf bade road (Contraction Hierarchies)
  0b  2-3 raaste kaise                                 ->  pehla raasta mehenga karo, phir dhoondho; milte-julte hatao; ETA se sort
