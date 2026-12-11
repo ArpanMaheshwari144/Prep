@@ -83,7 +83,7 @@ NFR  S  1 billion user, India me 20 lakh ek saath + baaki duniya
 ```
 
 ```
-Numbers poori duniya me 1 billion user, 10-20 million roz (DAU) (round me Arpan)
+Numbers poori duniya me 1 billion user, 10-20 crore roz (DAU) (round me Arpan)
         · scene: India me 20 lakh log ek saath, saath me baaki duniya -> ek jagah se sabko video nahi bhej sakte
         · har film kai size me -> poora maal kisi ek dabbe me nahi samaata
 ```
