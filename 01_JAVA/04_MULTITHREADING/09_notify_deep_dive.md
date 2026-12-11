@@ -25,6 +25,12 @@ Har object ke paas do cheezein hoti hain: uska lock, aur uska wait set (wo threa
 chalega jab notify karne wala `synchronized` se bahar nikle. Jaagne ke baad thread `wait()` ki agli line se chalta hai, aur tab
 tak shelf phir bhar chuki ho sakti hai, isiliye `while` me shart dobara dekhni padti hai.
 
+**Arpan ki misaal (11-Dec, MT 08 ke paper-pen se aage):** main bed pe so gaya (`wait`). Kisi ne jagaya "utho, kaam pe lag jao"
+(`notify`). Utha to dekha desk pe abhi koi baitha hai, to peeche khada ho gaya; wo uthega tab main baithunga. notify ka kaam
+jagana hai, kaam dena nahi.
+
+**HLD se jod (payment 6b):** chhotu baar-baar poochhe = sleep wala polling; PSP khud bata de (webhook) = wait + notify jaisa.
+
 ## Prod wala trap
 
 Kai ladke aur kai cashier, aur sab `notify()` use kar rahe hain. Ek cashier ne awaaz di, par galti se doosra cashier jaag gaya,
