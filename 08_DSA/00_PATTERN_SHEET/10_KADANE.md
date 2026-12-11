@@ -22,6 +22,8 @@
 - **kyun:** din 1 pe 1 me kharida, din 4 pe 6 me becha = 5; pehle-chhota baad-bada ka isse bada farak nahi
 - **aur e.g.** `[7,6,4,3,1] -> 0` · `[2,4,1] -> 2` · `[1,2] -> 1`
 
+<details><summary>Daam ki tasveer (dry run ke baad khol)</summary>
+
 ```
 din:   0   1   2   3   4   5
 daam:  7   1   5   3   6   4
@@ -29,6 +31,8 @@ daam:  7   1   5   3   6   4
         kharido      becho      -> 6 - 1 = 5
 7 sabse mehenga par din 0 pe, kharidne se PEHLE -> wahan bech hi nahi sakte
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -160,7 +164,7 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 - **kyun:** -2 x 3 = -6 (sabse chhota), phir x -4 = 24; neg x neg = bada, isliye min bhi saath rakhna
 - **aur e.g.** `[2,3,-2,4] -> 6` · `[-2,0,-1] -> 0` · `[-1,-2,-3] -> 6`
 
-### shuruaat + purani galti (24-Sep theek kiya)
+<details><summary>shuruaat + purani galti (24-Sep theek kiya) (dry run ke baad khol)</summary>
 
 ```
 ★ SHURUAAT (24-Sep theek kiya):  maxi = 1, mini = 1, ans = INT_MIN, loop i = 0 se
@@ -168,6 +172,8 @@ ans INT_MIN kyun: 0 se [-2] pe 0 aata, sahi -2
 pehle maxi=mini=nums[0], ans=0, loop 1 se tha -> nums[0] AKELA kabhi ans me nahi gaya
 -> [4,-3] pe 0 aata (sahi 4). niyam: loop 1 se ho to ans bhi nums[0] se; loop 0 se to 1 / INT_MIN se.
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -242,7 +248,7 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
 - **kyun:** [-5,1,-4] = -8, |-8| = 8; sabse bada positive tukda sirf 3, to bada-negative jeeta
 - **aur e.g.** `[1,-3,2,3,-4] -> 5` · `[3,-1,-1] -> 3`
 
-### shuruaat + purani galti (24-Sep theek kiya)
+<details><summary>shuruaat + purani galti (24-Sep theek kiya) (dry run ke baad khol)</summary>
 
 ```
 ★ SHURUAAT (24-Sep theek kiya): maxi = 0, mini = 0, ans = 0, loop i = 0 se · n==1 -> return abs(nums[0])
@@ -250,6 +256,8 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
 pehle maxi=mini=nums[0], ans=0, loop 1 se -> nums[0] akela chhoot jaata ([9,-6] pe 6, sahi 9);
 aur n==1 pe abs nahi tha ([-7] pe -7, sahi 7).
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -331,11 +339,15 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 - **kyun:** wrap: last 5 + first 5 = 10; total 7 - min-subarray (-3) = 10
 - **aur e.g.** `[1,-2,3,-2] -> 3` · `[-3,-2,-3] -> -2` · `[3,-1,2,-1] -> 4`
 
+<details><summary>Gol array ki tasveer (dry run ke baad khol)</summary>
+
 ```
 5  -3   5  | 5  -3   5     (gol: aakhri 5 ke baad phir pehla 5)
        [5  | 5]            -> 5 + 5 = 10, lagaatar hai, beech ka -3 chhoot gaya
 bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -430,7 +442,8 @@ int maxSubarraySumCircular(vector<int> &nums) {
 - **kyun:** [1,2] = 3 aur [8,6] = 14, beech ka -7 chhoda; 3 + 14 = 17
 - **aur e.g.** `[5,-1,5] -> 10` · `[1,1,1] -> 3` · `[-3,-1,-2] -> -3`
 
-**SAAR**
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
 ```
 nums = [ 1 , 2 , -7 , 8 , 6 , -4 ]      jawab = 17
 index    0   1    2   3   4    5
@@ -543,7 +556,9 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
   jawab = 17   ([1,2] = 3  +  [8,6] = 14)
 ```
 
-### overlap dekh (index 3)
+</details>
+
+<details><summary>overlap dekh (index 3) (dry run ke baad khol)</summary>
 
 ```
      val       : [  1   2  -7   8   6  -4 ]
@@ -552,6 +567,8 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
      overlap dekh: index 3 pe bestLeft ka 8 AUR bestRight ka 14 -- dono me index 3 COMMON = do baar count (jhootha).
      isliye: left = [0..i], right = [i+1..n-1] -> ek AAGE shift -> index 3 dono me nahi. (ya left [0..i-1], right [i..n-1])
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 

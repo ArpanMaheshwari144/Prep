@@ -21,7 +21,7 @@
 - **kyun:** "a" dobara aaya to naya node nahi, value 5 ho gayi -> keys sirf a,b = 2 · b hata to -1
 - **aur e.g.** `put("x",1) get("y") -> -1 · put("x",2) get("x") -> 2 · size() -> 1`
 
-### VISUAL
+<details><summary>VISUAL (dry run ke baad khol)</summary>
 
 ```
 VISUAL:                                      Entry = | key | value | next |
@@ -36,7 +36,9 @@ VISUAL:                                      Entry = | key | value | next |
    buckets[i] = us chain ka HEAD (ya NULL).
 ```
 
-### REMOVE head vs beech
+</details>
+
+<details><summary>REMOVE head vs beech (dry run ke baad khol)</summary>
 
 ```
 REMOVE head (prev==null):            REMOVE beech (prev exist):
@@ -46,6 +48,8 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
    => buckets[i]->[B]->NULL             => [A]->[C]->NULL
 (redo ke liye poora code: file 08_DSA/09_DESIGN/01_hashmap.cpp)
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -318,7 +322,7 @@ public:
 - **kyun:** get(1) se 1 taaza, put(3) pe 2 sabse purana -> hata · put(4) pe ab 1 purana -> hata, bache 3,4
 - **aur e.g.** `cap=1: put(2,1) get(2) -> 1 · put(3,2) get(2) -> -1 · get(3) -> 2` · `cap=2: put(2,1) put(2,2) get(2) -> 2 · put(1,1) put(4,1) get(2) -> -1`
 
-### VISUAL
+<details><summary>VISUAL (dry run ke baad khol)</summary>
 
 ```
 VISUAL:                     Node = | key | val | prev | next |
@@ -328,6 +332,8 @@ VISUAL:                     Node = | key | val | prev | next |
     [HEAD]<->|1|<->|3|<->[TAIL]
     (dummy)  MRU   LRU   (dummy)
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

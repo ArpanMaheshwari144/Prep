@@ -66,6 +66,8 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 - **kyun:** 2 ke aage pehla bada 4 · 1 ke aage 2 · 2 ke aage 4 · 4 aur 3 ke aage koi bada nahi -> -1
 - **aur e.g.** `[1,3,2,4] -> [3,4,4,-1]` · `[5,4,3] -> [-1,-1,-1]`
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 2   1   2   4   3
 2 ----------> 4         (1 chhota, 2 barabar = bada nahi, aage chalo)
@@ -88,7 +90,9 @@ daala :  +0:2    +1:1     +2:2      +3:4     +4:3
 bache (3:4, 4:3) = koi bada nahi -> -1  ·  ans = [4, 2, 4, -1, -1]
 ```
 
-### DRY-RUN [2,1,2,4,3]
+</details>
+
+<details><summary>DRY-RUN [2,1,2,4,3] (dry run ke baad khol)</summary>
 
 ```
 DRY-RUN [2,1,2,4,3]:
@@ -101,6 +105,8 @@ DRY-RUN [2,1,2,4,3]:
 ```
 
 **FAMILY:** monotonic-stack ka BASE. Next-Smaller / Prev-Smaller = isi ka DELTA (neeche).
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -176,6 +182,8 @@ vector<int> nextGreater(vector<int> &nums) {
 - **kyun:** 75 (din 2) ke baad pehla zyada 76 din 6 pe -> 6-2 = 4 · 76 ke baad koi zyada nahi -> 0
 - **aur e.g.** `[30,40,50,60] -> [1,1,1,0]` · `[30,60,90] -> [1,1,0]`
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 dabba me INDEX:temp  ·  (nikla)=kitne din baad (i - tp)
 
@@ -195,6 +203,8 @@ daala : +4:69     +5:72      +6:76     +7:73
 
 bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -273,6 +283,8 @@ vector<int> dailyTemperatures(vector<int> &temps) {
 - **kyun:** aakhri 3 ke aage kuch nahi, ghoom ke shuru me 1,2,3,4 -> pehla bada 4 · 4 se bada kahin nahi -> -1
 - **aur e.g.** `[5,4,3,2,1] -> [-1,5,5,5,5]` · `[3,3] -> [-1,-1]`
 
+<details><summary>Gol array + dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 1 -> 2 -> 3 -> 4 -> 3 --+
 ^                       |
@@ -302,6 +314,8 @@ daala :  +0:1     +1:2      +2:3      +3:4     +4:3
 
 ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -383,6 +397,8 @@ vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka gr
 - **kyun:** 4 aur 5 ke aage pehla chhota 2 · 2 ke aage sab bade -> -1 · 10 ke aage 8 · 8 aakhri -> -1
 - **aur e.g.** `[5,3,4,1] -> [3,1,1,-1]` · `[1,2,3] -> [-1,-1,-1]`
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 dabba me INDEX:value  ·  (nikla)=uska jawab
 
@@ -395,6 +411,8 @@ daala :  +0:4    +1:5     +2:2    +3:10      +4:8
 
 bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -470,6 +488,8 @@ vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition
 - **kyun:** 4 ke peeche kuch nahi · 5 ke peeche 4 · 2 ke peeche 4,5 bade -> -1 · 10 aur 8 ke peeche pehla chhota 2
 - **aur e.g.** `[3,1,2] -> [-1,-1,1]` · `[1,2,3] -> [-1,1,2]`
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 loop ULTA (i = 4 -> 0)  ·  dabba me INDEX:value  ·  (nikla)=uska jawab
 
@@ -482,6 +502,8 @@ daala :  +4:8   +3:10      +2:2      +1:5     +0:4
 
 bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -566,6 +588,8 @@ vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA
 
 - **aur e.g.** `[1,3,2] -> NS [-1,2,-1], PG [-1,-1,3]` · `[5,4,3] -> NS [4,3,-1], PG [-1,5,4]`
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 dabba me INDEX:value  ·  (nikla)=uska jawab
 
@@ -591,6 +615,8 @@ daala :  +4:8    +3:10      +2:2      +1:5     +0:4
 
 ans = [-1, -1, 5, -1, 10]
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -698,6 +724,8 @@ vector<int> prevGreater(vector<int> &nums)
 - **aur e.g.** `[6,2,5,4,5,1,6] -> 12` · `[4,2,0,3,2,5] -> 6` · `[1] -> 1`
 
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 dabba me INDEX:height  ·  (nikla)=uska INDEX jawab
 
@@ -725,6 +753,8 @@ daala :  +5:3     +4:2     +3:6     +2:5      +1:1     +0:2
 bache (1, 0) -> -1  ·  PS = [-1, -1, 1, 2, 1, 4]
 max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -845,7 +875,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 
 </details>
 
-### DRY-RUN
+<details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
 ```
 DRY-RUN (h=[2,1,5,6,2,3]):
@@ -874,7 +904,9 @@ DRY-RUN (h=[2,1,5,6,2,3]):
 **FAMILY:** next-GREATER se NAHI (rectangle bade bar ko andar leta, CHHOTE pe rukta).
         2D bhai = MAXIMAL RECTANGLE (har row = histogram, isi ko call).
 
-### PS ko 0 se chalaya to? (Arpan ne 9-Nov raat khud chala ke dekha)
+</details>
+
+<details><summary>PS ko 0 se chalaya to? (Arpan ne 9-Nov raat khud chala ke dekha) (dry run ke baad khol)</summary>
 
 ```
 PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
@@ -885,7 +917,9 @@ PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
   ans[0] = 2, ans[1] = 2   (sahi: -1, -1)
 ```
 
-### copy-pen [2,1,5,6,2,3], NS
+</details>
+
+<details><summary>copy-pen [2,1,5,6,2,3], NS (dry run ke baad khol)</summary>
 
 ```
   copy-pen [2,1,5,6,2,3], NS:
@@ -896,6 +930,8 @@ PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
     i5(3): line me.  bache index (1, 4, 5) -> NS = n = 6
     NS = [1, 6, 4, 4, 6, 6]
 ```
+
+</details>
 
 **CODE**
 ```cpp
@@ -958,6 +994,8 @@ int largestRectangleArea(vector<int> &heights) {
 - **kyun:** row 1 aur row 2 me col 2,3,4 sab 1 -> 2 row x 3 col = 6
 - **aur e.g.** `[[0]] -> 0` · `[[1]] -> 1` · `[[1,1,1],[1,1,0]] -> 4`
 
+<details><summary>Matrix ki tasveer (dry run ke baad khol)</summary>
+
 ```
        c0 c1 c2 c3 c4
  r0  [ 1  0  1  0  0 ]
@@ -966,6 +1004,8 @@ int largestRectangleArea(vector<int> &heights) {
  r3  [ 1  0  0  1  0 ]
 [ ] wala seedha dabba = 6. Saare 1 jude hue hain (13), par wo dabba nahi, tedha tukda hai -> nahi ginte
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1049,6 +1089,8 @@ int maximalRectangle(vector<vector<int>> &matrix) {
 - **kyun:** 75 aaya -> peeche 60,70,60 sab \<= 75, phir 80 bada -> ruk -> 75,60,70,60 = 4
 - **aur e.g.** `next: 31,41,48,59,79 -> 1,2,3,4,5` · `next: 10,9,8 -> 1,1,1`
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 dabba me {price,span}  ·  (nikla) ka span jud gaya
 
@@ -1073,6 +1115,8 @@ span :    1          4          6
 
 lautaya = [1, 1, 1, 2, 1, 4, 6]
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1155,6 +1199,8 @@ public:
 - **kyun:** "([)]" me ( khula, [ khula, par ) aaya jabki sabse upar [ khula hai -> match nahi
 - **aur e.g.** `"()[]{}" -> true` · `"(]" -> false`
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 "{[]}":
 
@@ -1176,6 +1222,8 @@ aaya :   (       [        )
 
 ) aaya par upar [ tha -> false
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1325,6 +1373,8 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 - **kyun:** -3 pop hone ke baad stack me [-2,0] bacha -> upar 0, sabse chhota -2
 - **aur e.g.** `push(2) push(0) push(3) push(0) getMin() -> 0 · pop() getMin() -> 0 · pop() pop() getMin() -> 2`
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 dabba me {val, yahan tak ka MIN}
 
@@ -1343,6 +1393,8 @@ kaam :  pop()     top=0    getMin=-2
 
 getMin -> -3 · top -> 0 · getMin -> -2
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1494,6 +1546,8 @@ public:
 - **kyun:** (2 + 1) \* 3 = 9 · 4 + (13 / 5) = 4 + 2 = 6
 - **aur e.g.** `["10","6","9","3","+","-11","*","/","*","17","+","5","+"] -> 22` · `["3","4","-"] -> -1`
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
 ```
 ["2","1","+","3","*"]:
 
@@ -1520,6 +1574,8 @@ daala :   +4     +13      +5      +2       +6
 
 ans = 6  (pehle nikla = b)
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1597,6 +1653,8 @@ int evalRPN(vector<string> &tokens) {
 - **kyun:** 7 wali 1.5, 4 wali 1.2 -> peeche wali pakad leti -> ek
 - **aur e.g.** `target=10, position=[3], speed=[3] -> 1` · `target=100, position=[0,2,4], speed=[4,2,1] -> 1`
 
+<details><summary>Sadak ki tasveer (dry run ke baad khol)</summary>
+
 ```
 sadak:  0 -------- 3 ----- 5 -------- 8 ----- 10 ---- 12 (manzil)
 speed:  1          3       1          4       2
@@ -1618,6 +1676,8 @@ daala :   +1      nahi     +7     nahi    +12
 
 st.size() = 3 fleet
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1679,7 +1739,8 @@ int carFleet(int target, vector<int> &position, vector<int> &speed) {
 }
 ```
 
-**DRY RUN: target=12, position=[10,8,0,5,3], speed=[2,4,1,1,3]**
+<details><summary>DRY RUN: target=12, position=[10,8,0,5,3], speed=[2,4,1,1,3] (dry run ke baad khol)</summary>
+
 ```
 pair banao {pos, speed}:  (10,2) (8,4) (0,1) (5,1) (3,3)
 sort DESC (manzil ke paas wali pehle):  (10,2) (8,4) (5,1) (3,3) (0,1)
@@ -1694,5 +1755,7 @@ formula: time = (target - pos) / speed
 
 st.size() = 3 fleet
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1776 Car Fleet II

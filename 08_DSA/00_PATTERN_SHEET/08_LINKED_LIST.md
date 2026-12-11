@@ -109,12 +109,16 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 - **kyun:** -4 ke baad phir 2 pe aa gaye -> 2,0,-4,2,... chakkar kabhi NULL nahi aata
 - **aur e.g.** `1->2, koi chakkar nahi -> false` · `1 (akela) -> false`
 
+<details><summary>Cycle ki tasveer (dry run ke baad khol)</summary>
+
 ```
 3 -> 2 -> 0 -> -4
      ^          |
      +----------+
 aage chalte raho, NULL kabhi nahi aata -> cycle hai -> true
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -189,12 +193,16 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 - **kyun:** chakkar 2,0,-4,2,... hai, bahar se andar pehla kadam 2 pe padta -> entry 2
 - **aur e.g.** `1->2, aur 2 ka next = 1 -> node 1` · `1 (koi chakkar nahi) -> NULL`
 
+<details><summary>Cycle entry ki tasveer (dry run ke baad khol)</summary>
+
 ```
 3 -> [2] -> 0 -> -4
       ^           |
       +-----------+
 3 chakkar ke bahar; head se chalo to chakkar me pehla node 2 -> wahi lautao (true / false nahi)
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -681,6 +689,8 @@ Node *mergeTwoLists(Node *a, Node *b) {
 - **kyun:** 342 + 465 = 807 · 2+5=7, 4+6=10 (0, carry 1), 3+4+1=8
 - **aur e.g.** `0 + 0 -> 0` · `9->9->9->9->9->9->9 + 9->9->9->9 -> 8->9->9->9->0->0->0->1`
 
+<details><summary>Jod ki tasveer (dry run ke baad khol)</summary>
+
 ```
    2 -> 4 -> 3      (padho ulta = 342)
  + 5 -> 6 -> 4      (padho ulta = 465)
@@ -689,6 +699,8 @@ Node *mergeTwoLists(Node *a, Node *b) {
        carry 1 agle node me
 ikai pehle hai, isliye left se hi jodte chalo, carry daayi taraf jaata
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -912,7 +924,7 @@ Node *reverseList(Node *head) {
 - **kyun:** pehla group 1,2,3 -> 3,2,1 · bache 4,5 sirf 2 (\< 3) -> waise hi
 - **aur e.g.** `1->2->3->4->5, k=2 -> 2->1->4->3->5` · `1->2, k=2 -> 2->1`
 
-### VISUAL (k=2)
+<details><summary>VISUAL (k=2) (dry run ke baad khol)</summary>
 
 k=2 liya taaki do group + bacha hua dikhe
 
@@ -927,6 +939,8 @@ VISUAL ( 1 -> 2 -> 3 -> 4 -> 5 ,  k=2 ):
    GRP3 [5]:    count=1 < 2 -> return 5      (leftover, waise hi)
    JODO:  2 -> 1 -> 4 -> 3 -> 5
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1014,7 +1028,8 @@ Node *reverseKGroup(Node *head, int k) {
 - **kyun:** copy ke 13 ka random copy wale 7 pe (original 7 pe nahi) · 7 ka random NULL hi
 - **aur e.g.** `[[1,1],[2,1]] -> nayi copy, wahi dhaancha` · `khaali -> khaali`
 
-**SAAR**
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
 ```
 VISUAL ( [x]=node · -> next · ~> random ):
   ORIG:  [7] -> [13] -> [11] -> [10] -> [1]
@@ -1032,6 +1047,8 @@ VISUAL ( [x]=node · -> next · ~> random ):
      7' ~>  NULL
   => saare copy-random COPY ke andar (original pe nahi) = DEEP
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1116,7 +1133,7 @@ Node *copyRandomList(Node *head) {
 - **e.g.** `1->2->3->4 -> 1->4->2->3` · `1->2->3->4->5 -> 1->5->2->4->3`
 - **kyun:** aage se ek, peeche se ek, baari-baari. Peeche wala chahiye = stack ka top.
 
-### DRY RUN (1 -> 2 -> 3 -> 4)
+<details><summary>DRY RUN (1 -> 2 -> 3 -> 4) (dry run ke baad khol)</summary>
 
 ```
 SHURU
@@ -1183,6 +1200,8 @@ AAKHIR   (K khatam)
 
    list:   1 -> 4 -> 2 -> 3 -> NULL   =  answer
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 

@@ -201,7 +201,7 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
 - **kyun:** 8 index 3 aur 4 pe hai -> pehla 3, aakhri 4
 - **aur e.g.** `[5,7,7,8,8,10], target=6 -> {-1,-1}` · `[], target=0 -> {-1,-1}` · `[1], target=1 -> {0,0}`
 
-### DRY-RUN ([5,7,7,8,8,10], target 8)
+<details><summary>DRY-RUN ([5,7,7,8,8,10], target 8) (dry run ke baad khol)</summary>
 
 ```
 DRY-RUN ([5,7,7,8,8,10], target 8):
@@ -215,6 +215,8 @@ DRY-RUN ([5,7,7,8,8,10], target 8):
           l5 h5 mid5 (10>8) -> h=4             -> ruk -> LAST 4
   -> {3,4}
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -302,6 +304,8 @@ vector<int> searchRange(vector<int> &nums, int target) {
 Sirf SORTED list pe. Andar se BS (log n). Normal BS: "x hai ya nahi"; bound: x na bhi ho to bata deta x kahan baithta.
 C++: `lower_bound(v.begin(), v.end(), x) - v.begin()` · upper_bound same. x se bada koi nahi -> jawab n (kabhi -1 nahi).
 
+<details><summary>UNGLI KI TABLE + purani galti (dry run ke baad khol)</summary>
+
 ```
 UNGLI KI TABLE (ungli kahan rukti + ungli ke left / right kya)
 
@@ -318,6 +322,8 @@ sawaal me "chhote" -> left -> index seedha     "bade" -> right -> n - index
 > **Galti:** "10 se bade ya barabar" pe upper_bound lagaya, jawab theek aaya kyunki list me 10 tha hi nahi -> **Sahi:** table dekh ke bound chuno; "barabar" kis taraf hai wahi tay karta. **Kyun:** list me 10 hota to upper_bound use chhod deta, ginti ek kam.
 > **Galti:** "5 se chhote ya barabar" me upper_bound = 4 sahi nikaala, phir usme se n ghataya -> **Sahi:** "chhote" = left side = index seedha. **Kyun:** n - index sirf right side (bade) ke liye.
 > **Galti (10-Dec test):** "barabar aaye to hamesha lower_bound" bola -> **Sahi:** [1,3,5,5,5,8,10] pe "5 se CHHOTE YA BARABAR" = 5, lower_bound(5) = 2 deta (galat), upper_bound(5) = 5. **Kyun:** "barabar" kis TARAF hai (chhote ke saath ya bade ke saath) wahi bound tay karta; shak ho to copy pe ungli chala ke dekh (Arpan: "table ratt ke nahi, hamesha dry run").
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -412,7 +418,7 @@ upar FIRST & LAST ka bhai.
 - **e.g.** `set(foo,bar,1) · get(foo,3) -> "bar" · set(foo,bar2,4) · get(foo,5) -> "bar2" · get(foo,0) -> ""`
 - **kyun:** 3 se pehle sirf waqt 1 · 5 se pehle waqt 1 aur 4, sabse bada 4 · 0 se pehle kuch nahi
 
-### DRY-RUN (map me daalte hue + har get pe BS)
+<details><summary>DRY-RUN (map me daalte hue + har get pe BS) (dry run ke baad khol)</summary>
 
 ```
 1) set("foo","bar",1)
@@ -441,6 +447,8 @@ upar FIRST & LAST ka bhai.
 
    get("baz",5):  "baz" map me hi nahi                     ->  ""
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -543,12 +551,16 @@ public:
 - **kyun:** [0,1,2,4,5,6,7] ghum ke [4,5,6,7,0,1,2] bana, 0 ab index 4 pe hai
 - **aur e.g.** `[4,5,6,7,0,1,2], target=3 -> -1` · `[1], target=0 -> -1` · `[5,1,3], target=3 -> 2`
 
+<details><summary>Ghume array ki tasveer (dry run ke baad khol)</summary>
+
 ```
 idx:  0  1  2  3 | 4  5  6
 val:  4  5  6  7 | 0  1  2
       4 se 7 tak | gira, phir 0 se 2
 do sorted tukde; 0 doosre tukde ke shuru me, index 4
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1011,6 +1023,8 @@ int splitArray(vector<int> &nums, int k) {
 - **kyun:** index 5 pe 6 -> padosi 5 aur 4 dono chhote · index 1 pe 2 bhi (1 aur 1 se bada)
 - **aur e.g.** `[1,2,3,1] -> 2` · `[1] -> 0`
 
+<details><summary>Peak ki tasveer (dry run ke baad khol)</summary>
+
 ```
 idx:   0   1   2   3   4   5   6
 val:   1   2   1   3   5   6   4
@@ -1018,6 +1032,8 @@ val:   1   2   1   3   5   6   4
      peak (1 < 2 > 1)       peak (5 < 6 > 4)
 sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1202,12 +1218,16 @@ int singleNonDuplicate(vector<int> &nums) {
 - **kyun:** 3 pehli row me index 1 pe mil gaya · target=13 hota to 11 aur 16 ke beech, nahi -> false
 - **aur e.g.** `same matrix, target=60 -> true` · `target=0 -> false`
 
+<details><summary>Matrix = ek lambi line (tasveer) (dry run ke baad khol)</summary>
+
 ```
 [  1   3   5   7 ]
 [ 10  11  16  20 ]   ->   1  3  5  7 | 10 11 16 20 | 23 30 34 60   (ek lambi sorted line)
 [ 23  30  34  60 ]        0  1  2  3    4  5  6  7    8  9 10 11
 3 = line ka index 1 = row 0, col 1 -> true
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1296,7 +1316,7 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 - **kyun:** mila ke 1,3,7,8,9,11,15,18,19,21,25 = 11 number -> beech wala (6th) = 11
 - **aur e.g.** `[1,3], [2] -> 2.0` · `[1,2], [3,4] -> 2.5`
 
-### DRY RUN: A=[1,3,8,9,15], B=[7,11,18,19,21,25] -> 11
+<details><summary>DRY RUN: A=[1,3,8,9,15], B=[7,11,18,19,21,25] -> 11 (dry run ke baad khol)</summary>
 
 ```
 A:   1   3   8   9   15            m = 5 (chhota, BS isi pe)
@@ -1325,6 +1345,8 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
     9 <= 18 haan,  11 <= 15 haan  ->  sahi cut
    kul 11 = odd  ->  median = max(x1, x2) = max(9, 11) = 11
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
