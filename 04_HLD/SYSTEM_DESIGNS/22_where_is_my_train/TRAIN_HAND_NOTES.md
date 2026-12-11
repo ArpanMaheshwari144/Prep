@@ -58,7 +58,7 @@ NFR  A  net / GPS band ho tab bhi chale (tower se andaza, list phone me)
 
 ████████████████████████████████████████████████
 
-## Round: Arpan ke shabd + API
+## Tasveer + API
 
 **Tasveer (patri, tower, train):**
 
@@ -98,7 +98,6 @@ Yahan WebSocket nahi, yahan cellular tower hai.
 
 Isliye Where Is My Train me kabhi train aa jaati hai par app dikhata hai abhi nahi aayi: wo andaza lagata hai ki train is 10 ya 5 km ke dayre me kahin bhi ho sakti hai, kyunki tower train se kitni door hai wo nahi pata.
 
-Where Is My Train niche likhta bhi hai ki ye cellular se aa raha.
 GPS kyun nahi: pehle socha GPS se connect kar dete hain, dikkat kya hai. Phir dekha GPS on-off hota rehta, battery ke saath chalta, gaon me pahunch gaye to dikkat, kahin net nahi. Tower to bhar-bhar ke aa rahe. Mujhe bas range chahiye, pakki jagah nahi: ye is station se pehle hai, to log taiyaar rahein. Train chalti hai to GPS aur net hilte-julte rehte hain, aur train lohe ka dabba hai, uske andar satellite ka signal achhe se aata hi nahi.
 
 *Technical me:* "kaunsa tower juda" = cell ID (har tower ki pehchaan, bina net / GPS ke phone ko pata), "5-10 km ke dayre me" = tower ki range, pakki jagah nahi (accuracy trade-off), GPS = battery + band jagah pe kamzor. · lohe ka dabba = GPS signal kamzor.
@@ -156,7 +155,7 @@ Wo information app me daalni padegi, warna app chal hi nahi sakta. Mil gayi to m
 
 **Arpan:** Koi bhi patri ke aas-paas tower lagayega to rail department se permission leni padegi; tum aise hi rail ki property ke paas tower install nahi kar sakte.
 
-To kisi authority ke paas ye jaankari pehle se hogi: kaunsa tower naya laga, kaunsa kahan gaya. Wo authority kaun hai, isme deep nahi jaayenge, wo design ka part nahi.
+To kisi authority ke paas ye jaankari pehle se hogi: kaunsa tower naya laga, kaunsa kahan gaya.
 
 Maan le railway ke paas hai: main railway ke paas gaya, meeting ki, "mujhe ek app banana hai jo train ke liye; mujhe data chahiye, kis station ke beech kitne tower aur kahan, bas".
 

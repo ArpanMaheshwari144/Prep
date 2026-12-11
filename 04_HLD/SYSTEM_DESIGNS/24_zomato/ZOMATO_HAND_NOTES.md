@@ -23,9 +23,6 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                                    | order  + replica           |
                                    +----------------------------+
 
-   Auto-accept: restaurant ka POS (UrbanPiper jaisa) Zomato se juda; andar ka hissa design se bahar
-   Address hamesha bhara hota hai (use my location), design pe iska asar nahi
-
 saath me:
   · Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restaurant list, TTL); menu / khula-band badle to DB se update
   · AWS RDS Postgres (2 replica) <-- ek counter: Burger Singh ke aaj ke burger
@@ -126,13 +123,13 @@ To DB se cache me job chala denge: DB me menu change hua to wo cache me update k
 
 **▸ Arpan ka jawab**
 
-App khula, location on karwao (off hai to popup), GPS se latitude longitude aa jaayega, GPS ka hisaab alag cheez, uske peeche nahi jaata.
+App khula, location on karwao (off hai to popup), GPS se latitude longitude aa jaayega.
 
 Lat / long se uske aas-paas 15 km ka gola banao, gole ke andar jitne restaurant, maan lo 10, unme 8 open 2 closed; 8 dikha do, 2 pe closed ka mark laga do. Band restaurant list se hatenge nahi, closed dikhenge.
 
 Khula / band onboarding pe hi pata hota: restaurant Zomato pe aate waqt batata hai ki is window me khulta, 5 PM pe band; Arpan ne 5:30 pe khola to closed dikhe.
 
-Aur 8 PM pe band hona hai, kisi ne 7:30 pe khola, to banner dikha do "jaldi order karo, band ho raha"; ye UI ka hissa, alag baat.
+Aur 8 PM pe band hona hai, kisi ne 7:30 pe khola, to banner dikha do "jaldi order karo, band ho raha".
 
 **Arpan (har baar DB kyun):** Whitefield ke 15 km me jo restaurant hain wahi hain, ab Arpan ho chahe Rahul neeche wale kamre me, chahe Neha ya Ravi alag PG me, sabko wahi list.
 
@@ -178,7 +175,7 @@ Zomato pe restaurant onboard hota hai to sab baat hoti: roz ki capacity kitni, k
 
 Burger out of stock ho to restaurant ko app me out of stock update karna padega. Arpan ka order Burger Singh pe gaya, unhone dekha Whitefield se order aaya, Uber jaisa accept kiya.
 
-Mere phone pe notification / webhook: tumhara order ho gaya. Cash on delivery ya pay, wo alag; pay to Google Pay, PhonePe, PSP hi hai, uspe faltu sawaal ka maza nahi.
+Mere phone pe notification / webhook: tumhara order ho gaya. Cash on delivery ya pay, wo alag; pay to Google Pay, PhonePe, PSP hi hai.
 
 Order ban raha, usi waqt restaurant aas-paas ke driver ki request bhejta: Whitefield ka order, le jao. Driver magic se nahi aata, bulane pe aata; mujhe lagta restaurant hi bulata jab khana ready ho ya hone wala ho.
 
@@ -199,7 +196,7 @@ Restaurant khud dekhe: ek burger hai, 10-15 min lagenge, to driver bula lo "aa j
 
 Jab restaurant Zomato ke app se driver bulata, mujhe lagta wo quantity aur time bhi bhejta hoga: "15 burger, Whitefield, 20 min lagenge"; "1 burger, 5 min". Driver usi hisaab se aayega.
 
-30 burger mangaye to user ko bhi pata, time lagega, kuch thande bhi honge; ekdum perfect system nahi ki bilkul thanda na ho. Traffic design ka part nahi.
+30 burger mangaye to user ko bhi pata, time lagega, kuch thande bhi honge; ekdum perfect system nahi ki bilkul thanda na ho.
 
 *Technical me:* "quantity se ready time, driver ko wahi time" = prep-time estimate se driver dispatch (driver tab pahunche jab khana ready).
 
@@ -235,7 +232,7 @@ Kafka ki zaroorat hi nahi padi: DB transaction milli second me hota, Postgres / 
 
 Order placed tabhi dikhao jab stock ho: stock tha to order placed, khatam. Burger Singh ke app me "Arpan ka order aaya, taiyaar karo, driver bulao". Accept ka button nahi: 100 ek saath aaye to wo 100 baar dabayega? Stock hai to order hoga hi, Burger Singh cancel nahi kar sakta; stock nahi to out of stock apne aap, use cancel ka mauka hi nahi. Maal khatam to restaurant app me out of stock laga de.
 
-*Technical me:* "har order pe ginti dekho, ek kam" = atomic conditional update (`UPDATE ... SET qty = qty - 1 WHERE qty > 0`), "300 hi andar" = capacity gate, "stock tha to order placed, button nahi" = auto-accept (asal Zomato partner app me accept hota, kai restaurant POS se auto-accept lagaate), "Kafka nahi" = is scale pe queue ki zaroorat nahi (zaroori nahi, galat nahi).
+*Technical me:* "har order pe ginti dekho, ek kam" = atomic conditional update (`UPDATE ... SET qty = qty - 1 WHERE qty > 0`), "300 hi andar" = capacity gate, "stock tha to order placed, button nahi" = auto-accept, "Kafka nahi" = is scale pe queue ki zaroorat nahi (zaroori nahi, galat nahi).
 
 
 ████████████████████████████████████████████████
@@ -258,7 +255,7 @@ Dono bilkul ek hi pal me aaye (bahut rare) to bhi ek ko hi milega, jo lucky; tra
 
 ████████████████████████████████████████████████
 
-**8. Raat 9:00:10 pe Burger Singh ka aakhri burger bik gaya. Redis ka menu abhi "burger available" (TTL 9:03 tak). 9:01 pe Ravi app kholta, burger dikhta, order dabata. "Out of stock pehle hi dikhe" wala FR kaise bachega?**
+**8. Raat 9:00:10 pe Burger Singh ka aakhri burger bik gaya. Redis ka menu abhi "burger available" (TTL 9:03 tak). 9:01 pe Ravi app kholta, burger dikhta, order dabata. Ravi ko out of stock pehle hi kaise dikhe?**
 
 **▸ Arpan ka jawab**
 

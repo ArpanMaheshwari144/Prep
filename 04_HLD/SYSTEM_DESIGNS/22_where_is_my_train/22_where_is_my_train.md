@@ -197,7 +197,7 @@ hai. Ye list app me daalni padegi, warna app chal hi nahi sakta.
 **Maan lo akele saalon lagenge, aur naya tower lage to list purani:** patri ke paas tower lagane ke liye permission
 leni padti, to kisi authority ke paas jaankari pehle se hogi. Railway se meeting: "kis station ke beech kitne tower,
 bas" (isme kisi ki private information nahi). List mili, app me daali; tower hata ya laga to wo mail pe bhejte rahein,
-app me update. Authority kaun, isme deep nahi, wo design ka part nahi.
+app me update.
 **Asli naam:** data partner (permission ka record), updates se list taaza (data refresh).
 
 **Maan lo railway bole "ye data hamare paas nahi, kuch tower private zameen pe":** tower permissible height se upar

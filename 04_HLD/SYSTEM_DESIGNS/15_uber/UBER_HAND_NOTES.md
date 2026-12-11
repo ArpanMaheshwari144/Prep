@@ -23,7 +23,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 saath me:
   · Raju (phone har 4 sec) --> Location Service --> Redis (abhi ki jagah, geohash dabbe) + Kafka -> raasta batch me Cassandra
   · Arpan "Book" --> matching: apna + aas-paas ke dabbe, sadak ki doori (ETA), 15-20 sec ki booking saath (batch)
-  · driver pe parchi (hold, 15 sec umar, ghadi server ki)
+  · request aas-paas ke saare KHAALI driver ko, jo pehle accept kare uski (umar 30 sec, ghadi server ki)
   · bheed me line + surge
   · Raju live dikhe: WebSocket + pub/sub
   · trip khatam: kiraya jo dikhaya, poora kaato
@@ -39,7 +39,7 @@ saath me:
  4b  normal din gole me koi cab nahi             ->  gola dheere-dheere bada (expanding ring)
  4c  driver aate-jaate, kisko bajao              ->  sirf khaali ka phone bajao, request umar 30 sec (broadcast, TTL)
  4d  nadi ke us paar 500 m, pul 4 km             ->  sadak se asli doori / der, gole ke kuch driver pe (ETA)
- 5   Raju pe ek second me do ride                ->  parchi, khaali ho tabhi, ek kadam me (hold / lock), 15 sec umar
+ 5   Raju pe ek second me do ride                ->  parchi, khaali ho tabhi, ek kadam me (hold / lock), request umar 30 sec
  5b  pehle dekha khaali, phir alag book          ->  select + update ek kadam (atomic conditional update, WHERE FREE)
  5c  net atka, Book do baar                      ->  wahi booking ID, server reject (idempotency)
  6   concert khatam, 50 hazaar, cab 500          ->  500 andar baaki line (virtual queue) + kiraya badhao (surge)
@@ -234,7 +234,7 @@ Raju akela tha aur dabbe se nikal gaya to Arpan ko us waqt koi nahi dikhega, jai
 
 **▸ Arpan ka jawab**
 
-BMS wali parchi: "Raju khaali hai to Arpan ka" ek kadam me. Jiski pehle pahunchi uski parchi, doosre ko "Raju chala gaya", uske liye agla driver. Parchi ki umar: Raju 15 sec me accept na kare to parchi hatao, agla driver.
+BMS wali parchi: "Raju khaali hai to Arpan ka" ek kadam me. Jiski pehle pahunchi uski parchi, doosre ko "Raju chala gaya", uske liye agla driver. Request ki umar 30 sec: is beech koi accept na kare to Arpan ko "driver nahi mila".
 
 *Technical me:* "parchi" = driver pe hold / lock (atomic, sirf FREE ho to), "umar" = TTL.
 
@@ -321,6 +321,12 @@ Jaise mere paas ek aakhri ice-cream bachi, do bachche daude; ek ne pehle shuru k
 Emotion me keh sakte ruk jaao, par technically ice-cream usko jo pehle mere paas aaya. Raju ko ye nahi bolenge "tumhari request nahi pahunchi", bas "tumse pehle kisi aur ne le li".
 
 *Technical me:* "server ne pehle dekha" = server pe jo accept pehle pahuncha wo jeeta (first-write-wins / conditional update), "kisi aur ne le li" = Raju ko ride taken / expired message.
+
+**▸ Arpan ka faisla (11-Dec): kaunsa tareeka**
+
+**Arpan:** Main Uber banata to aam taur pe aas-paas ke saare KHAALI driver ko request bhejta, jo pehle accept kare ride uski. Ek-ek karke bhejunga to dikkat ho jaayegi. Scale badha to phir ek-ek driver pe soch sakta hoon.
+
+*Technical me:* "saare khaali ko, jo pehle accept" = broadcast dispatch (Uber ka Trip Radar jaisa). Ek aur raasta (Uber ka aam): ek-ek driver ko ~15 sec ka mauka, na le to agle ko (sequential offer). Back-to-back: jiski ride khatam hone wali aur drop paas, use bhi nayi request ja sakti.
 
 **▸ Maan lo ek-ek driver ko 15 sec dene ki jagah kuch aur karna ho?**
 

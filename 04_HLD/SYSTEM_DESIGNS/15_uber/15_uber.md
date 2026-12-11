@@ -23,7 +23,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 saath me:
   · Raju (phone har 4 sec) --> Location Service --> Redis (abhi ki jagah, geohash dabbe) + Kafka -> raasta batch me Cassandra
   · Arpan "Book" --> matching: apna + aas-paas ke dabbe, sadak ki doori (ETA), 15-20 sec ki booking saath (batch)
-  · driver pe parchi (hold, 15 sec umar, ghadi server ki)
+  · request aas-paas ke saare KHAALI driver ko, jo pehle accept kare uski (umar 30 sec, ghadi server ki)
   · bheed me line + surge
   · Raju live dikhe: WebSocket + pub/sub
   · trip khatam: kiraya jo dikhaya, poora kaato
@@ -39,7 +39,7 @@ saath me:
  4b  normal din gole me koi cab nahi             ->  gola dheere-dheere bada (expanding ring)
  4c  driver aate-jaate, kisko bajao              ->  sirf khaali ka phone bajao, request umar 30 sec (broadcast, TTL)
  4d  nadi ke us paar 500 m, pul 4 km             ->  sadak se asli doori / der, gole ke kuch driver pe (ETA)
- 5   Raju pe ek second me do ride                ->  parchi, khaali ho tabhi, ek kadam me (hold / lock), 15 sec umar
+ 5   Raju pe ek second me do ride                ->  parchi, khaali ho tabhi, ek kadam me (hold / lock), request umar 30 sec
  5b  pehle dekha khaali, phir alag book          ->  select + update ek kadam (atomic conditional update, WHERE FREE)
  5c  net atka, Book do baar                      ->  wahi booking ID, server reject (idempotency)
  6   concert khatam, 50 hazaar, cab 500          ->  500 andar baaki line (virtual queue) + kiraya badhao (surge)
@@ -226,8 +226,8 @@ peeche wala 2 km, to Arpan ko peeche wala. Achanak jaam alag baat, wo pehle se n
 
 Gole me ek khaali driver Raju. Arpan aur Priya ne ek hi second me "Book" dabaya, aur Raju ke phone pe do ride aa gayi.
 BMS wali parchi lagao: "Raju khaali hai to Arpan ka", ek kadam me. Jiski pehle pahunchi uski parchi, doosre ko "Raju
-chala gaya" aur uske liye agla driver. Parchi ki umar rakho: Raju 15 sec me accept na kare to parchi hatao, agla
-driver.
+chala gaya" aur uske liye agla driver. Request ki umar 30 sec: is beech koi accept na kare to Arpan ko "driver nahi
+mila".
 
 **Asli naam:** parchi = driver pe hold / lock (atomic: sirf FREE ho to lagao), umar = TTL. Taala har driver ka alag,
 to bheed me bhi sab ek taale pe nahi toot-te.
@@ -248,7 +248,7 @@ flowchart TB
     end
     OK["Arpan: Raju mila"]:::good
     N["Priya: Raju chala gaya,<br/>agla driver"]:::card
-    T["15 sec me accept nahi:<br/>parchi hatao (TTL)"]:::bad
+    T["30 sec me koi accept nahi:<br/>request khatam (TTL)"]:::bad
     A --> R
     Pr --> R
     R --> OK
@@ -322,6 +322,11 @@ Isi pe ek aur raasta (sabke paas ek saath, jo pehle pahuncha): aakhri ice-cream,
 Server pe Suresh ka accept pehle aaya to ride Suresh ki. Raju ko "request nahi pahunchi" nahi, bas "tumse pehle kisi aur
 ne le li".
 **Asli naam:** server pe pehle pahuncha accept jeeta (first-write-wins), Raju ko ride taken message.
+
+**Arpan ka faisla (11-Dec):** aam taur pe aas-paas ke saare KHAALI driver ko request, jo pehle accept kare uski; ek-ek
+karke bhejna dikkat; scale badha to ek-ek pe soch sakte. **Ek aur raasta (Uber ka aam):** ek-ek driver ko ~15 sec, na le
+to agle ko. **Back-to-back:** jiski ride khatam hone wali aur drop paas, use bhi nayi request.
+**Asli naam:** broadcast dispatch (Trip Radar jaisa) · sequential offer · back-to-back trips.
 
 **Maan lo ek-ek driver ki jagah aas-paas ke saare driver ke phone ek saath bajao:** jo pehle accept kare uski ride.
 **Asli naam:** broadcast dispatch; do ne ek saath accept kiya to BMS wali parchi, jo server pe pehle pahuncha wo jeeta.
@@ -737,7 +742,7 @@ flowchart TB
     LS --> R[("Redis: abhi ki jagah,<br/>geohash dabbe")]:::pill
     LS --> K["Kafka -> raasta batch me Cassandra"]:::card
     AS --> R
-    AS --> H["Driver pe parchi (hold, 15 sec)<br/>bheed me line + surge"]:::card
+    AS --> H["Saare khaali driver ko request (30 sec)<br/>bheed me line + surge"]:::card
     H --> L(["Live: WebSocket + pub/sub,<br/>trip khatam: kiraya kaato"]):::good
     linkStyle default stroke:#8fa3c7,stroke-width:2px
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5

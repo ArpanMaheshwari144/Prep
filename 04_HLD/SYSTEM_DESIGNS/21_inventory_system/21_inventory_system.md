@@ -29,8 +29,6 @@ ginti apne aap me poora system hai, saare godown ke saath.
                    +------------------------+
 
    30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
-   Amazon me bhi USA ki listing India me nahi dikhti;
-   bahar wale bhi chahiye to thoda alag system aur CDN lagega
 
 saath me:
   · order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti 5 dabbon me baanti
@@ -246,7 +244,7 @@ flowchart TB
 ## 4. Bangalore khaali, Delhi aur Mumbai me maal (pehle apna shehar, phir main warehouse)
 
 Ravi Bangalore me iPhone order karta hai. Bangalore godown khaali, Delhi godown me 50, Mumbai godown me 10. Ek main warehouse hota
-hai; Amazon jaisi company ka maal asal me wahin se aata hai, phir chhote godown tak pahunchta hai. Pehle dekho Bangalore
+hai; maal asal me wahin se aata hai, phir chhote godown tak pahunchta hai. Pehle dekho Bangalore
 me iPhone hai kya, hai to wahin se. Nahi to main warehouse dekho, wahan hai to wahan se utha ke Bangalore bhej do, Ravi
 ko out of stock nahi dikhega. Mumbai ka iPhone Bangalore bhejna ya nahi, ye FR tay karega. FR bole "maal hai to order
 poora karo", to Delhi ya Mumbai se bhejo. FR bole har shehar ka maal usi shehar ke liye, to main warehouse aur
@@ -289,7 +287,7 @@ kharidna ho tab andar aao. Ya chhotu ko baar-baar andar bhejne ki jagah chhotu e
 copy saamne khol ke bata do. Chhotu aaram se ice cream kha raha, DB pe koi nahi ja raha.
 
 **Asli naam:** banner / copy = cache (Redis): "kitne bache" ka jod cache me, har kuch second taaza. Page pe thodi
-purani ginti chalti hai (NFR 2), asli jaanch Pay pe DB me (kadam 1).
+purani ginti chalti hai (NFR C), asli jaanch Pay pe DB me (kadam 1).
 
 **Ek aur misaal (Arpan, round):** Koi garam cheez aayi, jaise iPhone launch hua: log bas daam dekhne aate hain (1.5 lakh ka hai) aur chale jaate hain, aur ek dukaan pe bheed badh gayi. To bahar ek dabba rakh do, ya iPhone ko alag dabbe me nikaal do, jisse dukaan me bheed na badhe. Wo dabba = Redis; use beech me kahin rakh lenge (local cache bhi), taaki DB ko baar-baar ye sab na dekhna pade.
 

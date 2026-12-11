@@ -23,7 +23,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                                        ^  event       +------------------------+
                                        +-- badlaav aate hi
 
-   CDN: restaurant ki photos / menu paas ke shehar se (US bhi bahut bada)
+   CDN: restaurant ki photos / menu paas ke shehar se
    Writes kam hain, trillion writes nahi; isliye NoSQL ki zaroorat nahi, AWS RDS Postgres lenge
 
 saath me:
@@ -95,9 +95,9 @@ API     POST search   -> "burger" + Ravi ke coordinates (lat / long)
 
 **▸ Arpan ka jawab**
 
-Ravi ne burger likha, to uske aas-paas ka, geohash, uska latitude longitude hoga, aur uske aas-paas ke jitne restaurant me burger hai wo dikha denge. Ye wahi cheez hai jo Uber me karte, same. Ab usne "burger" nahi "burgr" likha, to Elasticsearch hai, ek cheez jo kuch bhi likho sahi option de degi: burger. Almost easy hai, pehle se padha hua.
+Ravi ne burger likha, to uske aas-paas ka, geohash, uska latitude longitude hoga, aur uske aas-paas ke jitne restaurant me burger hai wo dikha denge. Ye wahi cheez hai jo Uber me karte, same. Ab usne "burger" nahi "burgr" likha, to Elasticsearch hai, ek cheez jo kuch bhi likho sahi option de degi: burger.
 
-*Technical me:* "aas-paas ke restaurant, latitude longitude" = geo filter (geohash / radius), "kuch bhi likho sahi option" = Elasticsearch (inverted index) + fuzzy search (typo tolerance). (bana-banaya: AWS OpenSearch / Elastic Cloud; hum sirf sikhate kya aur kaise dhoondhna, Foundations 12)
+*Technical me:* "aas-paas ke restaurant, latitude longitude" = geo filter (geohash / radius), "kuch bhi likho sahi option" = Elasticsearch (inverted index) + fuzzy search (typo tolerance).
 
 
 ████████████████████████████████████████████████
@@ -144,10 +144,6 @@ Rating wale upar aayenge, par ye depend karta hai. Frontend pe sort ka option la
 Pehle dekho maalik ne khud time daala hai ya nahi; Yelp me dukaan wala apna page claim karke time badal sakta hai. Maalik ne likha to wahi sach: DB me likho, event bhejo, Elasticsearch update. Na 10 users sahi, na 1 user. Maalik ne nahi likha to 2023, 2024, 2025, 2026 ke saare review dekho, kya pata sardi me jaldi band karta ho; jo sabse theek lage wo time dikhao.
 
 *Technical me:* source ki priority (owner-verified > crowdsourced), review history se time nikalna.
-
-**Ek aur jawab (Arpan, round):** Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte hain.
-
-**Yelp me do raaste:** (1) maalik apna page claim karta hai, phone / email se verify hota hai, uske baad time aur menu khud badal sakta hai, jab chahe dobara. (2) jis page ko maalik ne claim nahi kiya, uspe users "Edit Business" se badlaav bhejte hain.
 
 &nbsp;
 

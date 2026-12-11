@@ -87,6 +87,9 @@ Numbers global, 1-10 crore user, roz ~5 crore aate.
         · lakhon video roz, ek video 100-200 GB tak -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
+
+DB      likhai bahut (view, like ek saath) to Cassandra jaisa (ya Google ka apna); user aur video ki jaankari
+        (metadata) Postgres jaisa SQL; aur storage box.
 ```
 
 Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah sasti par laane me der
@@ -137,7 +140,7 @@ ki video aur lakhon creator, app server baith jaayega; seedha bade godown me.
 ```mermaid
 flowchart TB
     subgraph C["CREATOR: Arpan ka phone"]
-        F["Goa vlog, 2 GB"]:::card
+        F["Goa vlog, 40 GB"]:::card
     end
     subgraph A["APP SERVER"]
         P(["sirf parchi deta<br/>(pre-signed URL)"]):::pill
@@ -263,7 +266,7 @@ WAF me daal do = WAF ban, worker / consumer pattern dekhe = fraud detection work
 3 wali stream padh ke).
 
 **Isi pe ek aur misaal (round me: gate pe bouncer):** API gateway = gate pe bouncer: ek view / like wala andar, 10,000
-ya script wala gate pe hi bahar, line me ghuse hi nahi. YouTube ke paas lakhon pattern pehle se.
+ya script wala gate pe hi bahar, line me ghuse hi nahi.
 
 ```mermaid
 flowchart TB
@@ -301,7 +304,7 @@ Jo ladka roz file lene aata hai, uski file apne paas; jo mahine me ek baar aata 
 jaake le aao.
 
 **Asli naam:** garam / thanda storage = hot / cold storage tiering (lifecycle policy: itne din koi nahi dekha to sasti
-jagah; original file, saari quality ban jaane ke baad cold me), pehle se India ke CDN pe = popular video ko pehle se regional CDN pe.
+jagah), pehle se India ke CDN pe = popular video ko pehle se regional CDN pe.
 
 ```mermaid
 flowchart TB
@@ -311,7 +314,6 @@ flowchart TB
     end
     subgraph COLD["THANDA (sasta, laane me der)"]
         O1["10 saal purani video"]:::card
-        O2["har video ki original file"]:::card
     end
     A1 --> CDN
     A1 -. "itne din koi nahi dekha<br/>(lifecycle)" .-> O1

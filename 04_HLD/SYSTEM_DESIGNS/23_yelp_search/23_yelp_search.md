@@ -23,7 +23,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                                        ^  event       +------------------------+
                                        +-- badlaav aate hi
 
-   CDN: restaurant ki photos / menu paas ke shehar se (US bhi bahut bada)
+   CDN: restaurant ki photos / menu paas ke shehar se
    Writes kam hain, trillion writes nahi; isliye NoSQL ki zaroorat nahi, AWS RDS Postgres lenge
 
 saath me:
@@ -87,7 +87,7 @@ Abhi sirf Postgres hai, 50 lakh restaurant, har ek ke naam aur menu me "burger" 
 aur "burgr" likha to ek bhi result nahi. Ravi ka latitude longitude lo, uske aas-paas ke restaurant hi dekho, jaise Uber
 me karte. Text dhoondhna Elasticsearch ka kaam: kuch bhi likho, sahi option de deta, "burgr" pe bhi burger.
 
-**Asli naam:** aas-paas = geo filter (geohash / radius), text = Elasticsearch (inverted index) (bana-banaya: AWS OpenSearch / Elastic Cloud; hum sirf sikhate kya aur kaise dhoondhna, Foundations 12), galat spelling pe bhi =
+**Asli naam:** aas-paas = geo filter (geohash / radius), text = Elasticsearch (inverted index), galat spelling pe bhi =
 fuzzy search (typo tolerance).
 
 ```mermaid
@@ -190,10 +190,6 @@ sirf aakhri ek user ya zyada users pe mat jao: 2023 se 2026 tak ke saare review 
 bhi), jo sabse theek lage wo time dikhao.
 
 **Asli naam:** source ki priority (owner-verified > crowdsourced), review history se time nikalna.
-
-**Ek aur jawab (Arpan, round):** Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte hain.
-
-**Yelp me do raaste:** (1) maalik apna page claim karta hai, phone / email se verify hota hai, uske baad time aur menu khud badal sakta hai, jab chahe dobara. (2) jis page ko maalik ne claim nahi kiya, uspe users "Edit Business" se badlaav bhejte hain.
 
 ```mermaid
 flowchart TB

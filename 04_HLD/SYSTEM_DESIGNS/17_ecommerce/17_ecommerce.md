@@ -99,7 +99,7 @@ Pehle sawaal: sale scope me? (seemit maal, sale me ek user ko ek hi; kadam 3, 7,
 Numbers Diwali 8 baje: 50 hazaar log, ghee sirf 500 · zyadatar log dekhne / cart me daalne aate, pay kam
 ```
 
-Arpan: E-commerce ka matlab: stock dekho aur screen pe dikhao, phir cart me daalo, pay karo, order pakka. Stock pehle aana chahiye. "Ek order me kai cheez, ek khatam to baaki bhejo" FR me nahi, usse design nahi badalta (Hello Interview: FR / NFR me wahi jo design me farak laaye); sale wale se badalta hai. Sale me 500 hai to 500 ko hi (Apple store wali kahani, apni banayi isliye aaj bhi yaad).
+Arpan: E-commerce ka matlab: stock dekho aur screen pe dikhao, phir cart me daalo, pay karo, order pakka. Stock pehle aana chahiye. "Ek order me kai cheez, ek khatam to baaki bhejo" FR me nahi, usse design nahi badalta; sale wale se badalta hai. Sale me 500 hai to 500 ko hi.
 Technical me: FR = browse / stock -> cart -> checkout -> order; NFR = consistency (oversell nahi), alag sale service, payment latka na rahe.
 
 **Isi pe ek aur raasta (round me scope):**
@@ -139,12 +139,12 @@ se phir aa jaata hai. Godown me dabba hai to Ravi ko dikhega, nahi to out of sto
 **Asli naam:** har raaste (channel) ka alag stock. Online = godown ki ginti, counter = shelf ki. Dono kabhi ek dabbe
 pe nahi takraate.
 
+**Aur neeche (shelf khaali ho gayi to):** Shelf pe ek hi tha aur aunty le gayi, shelf khaali. Aunty ko mana nahi karenge: inventory me pada hai to laake de denge. Shelf khaali ho to alert laga do; inventory me hai to chhotu wahan se laake shelf pe rakh de, nahi hai to koi dikkat nahi. Shelf pe isliye chahiye kyunki dukaan me maal tabhi bikta jab shelf pe ho, warna grahak chala jaayega.
+**Asli naam:** shelf khaali = alert (restock), inventory se shelf pe laana + likhna = kadam 2 wala ek kaam.
+
 **Maan lo Lucknow ka store khaali, Kanpur me 20 dabbe:** Lucknow wale ko Lucknow ka store dikhega. Dark store ka
 matlab hi aas-paas ka store. Whitefield me baithe ko Koramangala wala thodi dikhega.
 **Asli naam:** har store ka apna stock (store_id + item), app location dekh ke paas wala store chunta.
-
-**Aur neeche (shelf khaali ho gayi to):** Shelf pe ek hi tha aur aunty le gayi, shelf khaali. Aunty ko mana nahi karenge: inventory me pada hai to laake de denge. Shelf khaali ho to alert laga do; inventory me hai to chhotu wahan se laake shelf pe rakh de, nahi hai to koi dikkat nahi. Shelf pe isliye chahiye kyunki dukaan me maal tabhi bikta jab shelf pe ho, warna grahak chala jaayega.
-**Asli naam:** shelf khaali = alert (restock), inventory se shelf pe laana + likhna = kadam 2 wala ek kaam.
 
 ```mermaid
 flowchart TB
@@ -300,7 +300,7 @@ Myntra pe joota daal ke mahine baad aao to bhi wahin, Blinkit pe mummy se list b
 nahi hona chahiye. Galle pe panni le ke khada aadmi: jab tak paisa nahi diya aur bill nahi bana, maal uska nahi. Cart me 10 daalo, 30 daalo, 50 daalo, stock kabhi kam nahi hoga. Ravi ne cart me daala aur masti kar raha, itne me Arpan aaya, dhadadhad pay karke sab le gaya; Ravi lauta to out of stock. Stock tab kam jab pay ho, maal pe thappa lag jaaye "ye Arpan ka hai, is address pe jaayega", aur maal inventory se nikal jaaye.
 
 **Asli naam:** cart = sirf list, koi reserve / TTL nahi. Stock pay ke waqt katta. Pay fail to ginti wapas (atomic DB
-query). Cart purana ho to checkout pe abhi ka daam + abhi ka stock dobara check ("price changed / out of stock").
+query).
 
 **Maan lo ek order me ghee, aata, daal, aur aata khatam:** poora order mat roko. Jo hai wo bhejo, aate pe out of
 stock dikha do. Wo chahe to baaki do le le.
@@ -311,13 +311,11 @@ flowchart TB
     X["500 cart me, ginti kat gayi,<br/>60 ne pay hi nahi kiya"]:::bad
     C["Cart = sirf list<br/>(kabhi khaali nahi, ginti nahi katti)"]:::card
     subgraph PP["GINTI PAY PE KATE"]
-        K(["Checkout: abhi ka daam + stock<br/>dobara dekho"]):::pill
         S[("Pay hua: ginti ghatao<br/>(fail to wapas)")]:::pill
     end
     O["Jo hai wo bhejo, khatam wale pe<br/>out of stock (adhoora order)"]:::good
     X -.-> C
-    C --> K
-    K --> S
+    C --> S
     S --> O
     linkStyle default stroke:#8fa3c7,stroke-width:2px
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
@@ -338,19 +336,19 @@ chahe baad me. Asli hal business ka: sale ke liye stock pehle se zyada mangwao (
 API). Doosra raasta: Pay dabaate hi dabba ghadi (10 min) ke saath rok do (BMS jaisa hold), Pay page tabhi khule jab
 dabba mila; refund kam, par dabba ghadi tak kisi ke kaam nahi aata. Dono ki keemat: refund ya ruka dabba.
 
+**Aur neeche (line Pay se pehle kyun):** 3000 logon ko seedha pay nahi karne dunga; paise kaat liye aur saamaan nahi bheja to consumer court me ghaseet lenge. Isliye pehle line, ek-ek karke.
+**Asli naam:** oversell = kanooni / bharose ka khatra, isliye gate Pay se pehle.
+
 **Ghadi wale ki ek aur keemat:** hold ke beech stock me +1 dikhaya to ek hi dabba cart me bhi, stock me bhi, do jagah.
 
 **Maan lo sabko nahi mil sakta:** Amazon, Flipkart bhi sale pe book karke baad me cancel karte; poora hal nahi, jitna stock
 utne log andar ya turant out of stock. **Asli naam:** available vs reserved stock, oversell ka 100% hal nahi.
 
-**Isi pe ek aur raasta (stock tab kaato jab paisa kate, par andar sirf 500):** Mere raaste: (1) sabko line me lagao, ek ke baad ek, 499, 498; consistency rahegi, ek bhi zyada nahi bikega, bas user ko thoda time lagega. Kafka bhi laga sakte, par itni bheed me Kafka achhi cheez nahi. (2) bina line ke: har request ek hi transaction me dekhe ">= 1 hai?" aur -1 kare; ye sabse badhiya, kisi ko intezaar nahi, race kabhi nahi. Isliye SQL DB, jahan consistency aur transaction chahiye: 10 thread aaye to lock lagega, ek ek karke 499, 498. -1 tab hoga jab PSP se event aaye ki paisa kat gaya; cart me daalne ya Pay dabane se nahi. Par 3000 ko PSP pe jaane hi mat do: 500 hai to 500 ko andar lao, PSP pe 500 request hi jaayengi; Apple store Mumbai jaisa, kuch log andar, phir agla batch. 10-15 ka pay fail hua ya 50 log kuch nahi kar rahe (450 bike), to agle 50 bulao. Jo pehle pay kare use milega, ye general rule hai, Amazon Flipkart sab yahi karte. 0 hua to out of stock dikhao aur Pay ka button hata do. UI pe kya dikhana aur PSP andar kaise chalta, ye HLD ka hissa nahi.
+**Isi pe ek aur raasta (stock tab kaato jab paisa kate, par andar sirf 500):** Mere raaste: (1) sabko line me lagao, ek ke baad ek, 499, 498; consistency rahegi, ek bhi zyada nahi bikega, bas user ko thoda time lagega. Kafka bhi laga sakte, par itni bheed me Kafka achhi cheez nahi. (2) bina line ke: har request ek hi transaction me dekhe ">= 1 hai?" aur -1 kare; ye sabse badhiya, kisi ko intezaar nahi, race kabhi nahi. Isliye SQL DB, jahan consistency aur transaction chahiye: 10 thread aaye to lock lagega, ek ek karke 499, 498. -1 tab hoga jab PSP se event aaye ki paisa kat gaya; cart me daalne ya Pay dabane se nahi. Par 3000 ko PSP pe jaane hi mat do: 500 hai to 500 ko andar lao, PSP pe 500 request hi jaayengi; Apple store Mumbai jaisa, kuch log andar, phir agla batch. 10-15 ka pay fail hua ya 50 log kuch nahi kar rahe (450 bike), to agle 50 bulao. Jo pehle pay kare use milega, ye general rule hai, Amazon Flipkart sab yahi karte. 0 hua to out of stock dikhao aur Pay ka button hata do.
 **Asli naam:** line = queue · ">= 1 to -1 ek transaction me" = conditional atomic update (stock >= 1 ho tabhi -1) · SQL = transaction + row lock · andar sirf stock jitne, phir agla batch = sale gate · paisa katne pe -1 = webhook pe kaatna.
 
-**Aur neeche (line Pay se pehle kyun):** 3000 logon ko seedha pay nahi karne dunga; paise kaat liye aur saamaan nahi bheja to consumer court me ghaseet lenge. Isliye pehle line, ek-ek karke.
-**Asli naam:** oversell = kanooni / bharose ka khatra, isliye gate Pay se pehle.
-
-**Maan lo search aur product ki details bhi scope me ho, DB kaunsa:** Search aaye to Elasticsearch, alag cheez. Par pehle se MongoDB nahi; shuru me sab SQL (AWS RDS, Postgres). Product 10,000 se 1 crore hue, page bhaari, to indexing, replica, data baantna. Phir Myntra jitne hue aur data dekha ki ek hi shirt bas rang / size alag, sab alag row me, ye to JSON me likh sakte, tab DynamoDB (AWS khud sambhalta). Amazon jitna scale, likhai bahut, tab Cassandra. System dheere-dheere badhta, koi shuru me hi DynamoDB / Cassandra nahi thokta.
-**Asli naam:** pehle SQL, zaroorat dikhe tab naya DB = polyglot persistence · alag-alag dhaanche wala product = document DB (DynamoDB / MongoDB) · search = Elasticsearch (inverted index) · bhaari likhai = Cassandra.
+**Maan lo search aur product ki details bhi scope me ho, DB kaunsa:** Hamara design stock, sale aur cart ka tha, isliye SQL. Search scope me aata to Elasticsearch, alag cheez (Yelp me dekha tha). Par pehle se MongoDB nahi chun sakte. Shuru me sab SQL me daalunga (AWS RDS, Postgres), cart ho ya product. 100 product se 10,000 hue, SQL sambhal lega. 10 lakh, 50 lakh, 1 crore hue, page bhaari, query dheemi, to indexing lagaunga, replica, data baantna. Phir Myntra jitne ho gaye to apna data dekhunga: ek hi shirt, bas rang / size alag, sab alag-alag row me pade; ye to JSON me likh sakte (shirt, category, rang, size). JSON jaisa data shuru me nahi dikhta, badhne pe dikhta. Tab DynamoDB lunga, MongoDB nahi, kyunki AWS khud sambhalta. Aur Amazon jitna scale, likhai bahut, product bahut, tab Cassandra. System aise dheere-dheere badhta, koi shuru me hi DynamoDB / Cassandra nahi thokta.
+**Asli naam:** pehle SQL, zaroorat dikhe tab naya DB = polyglot persistence (har kaam ka alag DB) · pehle index + replica + sharding · alag-alag dhaanche wala product = document DB (DynamoDB / MongoDB) · search = Elasticsearch (inverted index) · bhaari likhai = Cassandra.
 
 ```mermaid
 flowchart TB
@@ -387,6 +385,9 @@ ghee guzarne hain, to dikkat hi khatam.
 deta jitna stock (Redis DECR), card fail / chala gaya = agla batch. Gate ke bahar walon ka paisa kabhi katta hi nahi,
 aur koi dabba bina bike nahi padta. Gate ek baar banta, har sale pe sirf list badalti (item + ginti + waqt).
 
+**Aur neeche (ek order me sale ka ghee + normal aata):** Kisi ne ek order me ghee aur aata dono liya to line nahi todunga. Checkout ek hi; ghee sale ka maal hai to sale counter se katega, aata normal counter se. Har sale pe naya counter nahi, bas us din kaunsa maal sale me hai wo badalta.
+**Asli naam:** har item ka raasta alag (sale item Redis gate se, baaki DB stock se), checkout ek.
+
 **Maan lo Ravi ne 4 tab khole, Buy now 4 baar:** Gate pe user id hi key: ek user ka ek hi ghee rukega, Ravi ka pehle se ruka hai to wahi lauta do, naya mat roko. User id ek hai, to 4 tab ho, 5 ya 10, ek hi katega, 4 nahi. Ek tab se Buy now karke pay kar diya to baaki saare tab me cart 0: "order successful", khatam. Cart ko hamesha sync rakho; ye login, sign up aur user id ka khel hai.
 **Asli naam:** idempotency key (wahi ID dobara aaye to chhodo). · cart server pe user id pe (tab pe nahi), sab tab sync.
 
@@ -403,9 +404,6 @@ agla andar.
 andar Pay daba diya aur PSP dheema to hamari zimmedari.
 **Asli naam:** Pay pe reservation zinda hai ya nahi check (expiry check), chhota grace period, andar dabaya to
 PAYMENT_PENDING aur hold ruk jaata (kadam 8 / BMS jaisa).
-
-**Aur neeche (ek order me sale ka ghee + normal aata):** Kisi ne ek order me ghee aur aata dono liya to line nahi todunga. Checkout ek hi; ghee sale ka maal hai to sale counter se katega, aata normal counter se. Har sale pe naya counter nahi, bas us din kaunsa maal sale me hai wo badalta.
-**Asli naam:** har item ka raasta alag (sale item Redis gate se, baaki DB stock se), checkout ek.
 
 ```mermaid
 flowchart TB
@@ -438,9 +436,12 @@ kiya to wahan BMS wali cheez hi leni padegi. Paisa kata to zimmedari hamari, PSP
 **Asli naam:** PAYMENT_PENDING (BMS jaisa) + status job PSP se poochta rahe. Paisa kata mila to dabba uska; dabba na
 bacha ho to refund. Perfect design koi nahi, bas kitne refund.
 
+**Isi pe ek aur raasta (paisa kata to maal dena hamari zimmedari):** Ravi ke paise kat gaye to use ghee dena hamari zimmedari, PSP se hum baat kar lenge, dabbe pe chipka do "ye Ravi ka hai". Bahut companies "stock khatam" bol ke der se refund karti, par kabhi order cancel dikh bhi gaya to bolunga "tera order cancel nahi hua, ye apne paise pakdo, ghee free me de denge".
+**Asli naam:** payment success = order nibhao; muavza = business ka faisla.
+
 **Maan lo PSP 30-50 second chup, Myntra ko pata nahi Ravi ka paisa kata ya nahi:** Order ki khabar Myntra ki apni hai: Pay dabate hi apne paas order PENDING aur payment INITIATED likh diya, stock rok liya. Paisa kata ya nahi, ye PSP hi batayega, Myntra Ravi ka bank nahi dekh sakta. Razorpay kitni der lega, hamare haath me nahi; zyada der Ravi ko nahi rok sakte. Isliye ghadi hamari: 30-50 second, uske baad Ravi ko "time out, paisa kata to wapas aa jaayega, dobara pay karo" dikhao; dobara pay kare to Razorpay ki jagah doosre PSP pe bhejo, kyunki pata hai Razorpay abhi dheema hai. Baad me pata chala Razorpay pe bhi kata tha, to Razorpay ko bolo "lautao". Google Pay se itni baar pay kiya, 0 se 60 second me jawab aa hi jaata: ya fail, ya paisa kata; zyadatar 2 second me. Isliye had 60 second: peeche chhotu lagao jo PSP se poochhe, ya PSP ko bolo paisa katte hi event bhej de. 60 second me jawab nahi to DB me "payment fail" likh do, usse zyada wait nahi. PSP 2 minute baad bole paisa kat gaya, to ek alag column me likho kitni der me kata aur kitna, aur refund shuru karo.
 
-**Asli naam:** order PENDING + payment INITIATED (Myntra ka apna DB), paise ki khabar sirf PSP se (webhook / status API), hamara client timeout (50 sec), der se "success" aaya to DB me REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe -> isliye dobara pay doosre PSP pe chal jaata (PSP failover), do baar kata to ek wapas.
+**Asli naam:** order PENDING + payment INITIATED (Myntra ka apna DB), paise ki khabar sirf PSP se (webhook / status API), hamara client timeout (50 sec), der se "success" aaya to DB me REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe · dobara pay doosre PSP pe (PSP failover), do baar kata to ek wapas.
 
 **Payment fail hua to cart:** cart khaali mat karo. Amazon cart tabhi khaali karta jab payment
 SUCCESS ho; fail hua to cart wahin, bas "dobara pay kar do". Raaste kai: dobara QR doosre PSP pe, net banking, ya cash on
@@ -455,10 +456,7 @@ delivery. Ek hi raasta nahi.
 
 **Asli naam:** idempotency key (wahi ID dobara aaye to chhodo).
 
-**Isi pe ek aur raasta (paisa kata to maal dena hamari zimmedari):** Ravi ke paise kat gaye to use ghee dena hamari zimmedari, PSP se hum baat kar lenge, dabbe pe chipka do "ye Ravi ka hai". Bahut companies "stock khatam" bol ke der se refund karti, par kabhi order cancel dikh bhi gaya to bolunga "tera order cancel nahi hua, ye apne paise pakdo, ghee free me de denge". Amazon shuru me aisa hi karta hoga.
-**Asli naam:** payment success = order nibhao; muavza = business ka faisla.
-
-**Maan lo aakhri ek iPhone pe Ravi aur Arpan dono ne pay kar diya:** Do raaste. Pehla: doosre store ki inventory dekho, Delhi me nahi to Haryana-Punjab wale store se mangwa ke Ravi ko de do, kyunki Ravi ko kya pata hamare paas ek hi tha. Doosra: kahin nahi hai to "out of stock" bol ke refund, bank ki timeline pe 2-7 din. Amazon jaisi badi company ko ek customer ke naraaz hone se farak nahi padta, wo cancel + refund karti; par chhota store hai ya naam banana hai to main kahin na kahin se arrange karke dunga.
+**Maan lo aakhri ek iPhone pe Ravi aur Arpan dono ne pay kar diya:** Do raaste. Pehla: doosre store ki inventory dekho, Delhi me nahi to Haryana-Punjab wale store se mangwa ke Ravi ko de do, kyunki Ravi ko kya pata hamare paas ek hi tha. Doosra: kahin nahi hai to "out of stock" bol ke refund, bank ki timeline pe 2-7 din. Amazon jaisi badi company cancel + refund karti; par chhota store hai ya naam banana hai to main kahin na kahin se arrange karke dunga.
 **Asli naam:** oversell = doosre store se pura karo (cross-store fulfilment), warna cancel + refund; business ka faisla.
 
 ```mermaid
@@ -506,9 +504,9 @@ gayab. Ek raasta: B, C ko kahani se hata do, aage D, E hi poora karein; par kal 
 aate hi bole "tum gire the, D ne sambhala, ye Rahul ka iPhone, rakh lo", phir D apni copy chhod de. Upar se ek job
 sab almari milaati rahe, taaki jo parchi kho jaaye wo bhi pakdi jaaye.
 
-**Asli naam:** hinted handoff (D ke paas maal + hint ki ye B, C ka), anti-entropy / read repair (peeche milaan).
+**Asli naam:** hinted handoff (D ke paas maal + hint ki ye B, C ka), anti-entropy (peeche milaan ki job).
 
-**Padhai (reel, R aur W ka dial):** N = 10 pe W1 R1 = tez par purana mil sakta; W6 R5 = 11 > 10 pakka, par 5 almari giri to
+**Padhai (reel, R aur W ka dial):** maan lo 10 copy (N = 10): W1 R1 = tez par purana mil sakta; W6 R5 = 11 > 10 pakka, par 5 almari giri to
 likhna ruk jaata (6 chahiye). Balance = R aur W dono N ke aadhe ke paas. Yahi dial consistency aur availability ke beech chunne deta.
 
 **Isi pe ek aur raasta (B, C ka purana saaf, kaam D, E ke paas):** Ek chhotu bitha do jo dekhe B aur C wapas aaye ya nahi, warna kal B, C khade ho jaayein aur bagawat pe utar aayein to dikkat. Aaye to chhotu halla macha de aur unhe batao: tum thodi der band the, tumhara kaam D aur E ko de diya, tum chup raho; tumhare paas Rahul ka jo purana tha (cart me 10 iPhone ho to bhi) use 0 kar do. Ab line me aage khade ho jao, koi naya aayega to tumhe agla kaam milega. Jaise company: ek employee chala gaya to company nahi rukti, doosre se kaam karwa lete.

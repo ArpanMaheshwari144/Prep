@@ -110,7 +110,7 @@ API     POST /videos              -> upload (upload ki parchi = presigned URL)
         nayi video ki khabar = API nahi, server ka push (Android: Firebase FCM, iPhone: Apple APNs)
 ```
 
-**API (round me):** POST upload (main API). GET saari video (home page khola to sab ek saath). Video pe click: POST, phir GET wo ek video. POST view. GET recommendation (bahut video dekh li to suggestion). POST subscribe, phir GET se pata ki subscribe ho gaya. Nayi video aayi to notification: YouTube apni taraf se push karta (fan-out); push ko API me kya kehte, pata nahi tha.
+**API (round me):** POST upload (main API). GET saari video (home page khola to sab ek saath). Video pe click: POST, phir GET wo ek video. POST view. GET recommendation (bahut video dekh li to suggestion). POST subscribe, phir GET se pata ki subscribe ho gaya. Nayi video aayi to notification: YouTube apni taraf se push karta (fan-out).
 
 &nbsp;
 
@@ -172,7 +172,7 @@ Ye fraud hai. Aisa view ginti me gino hi mat. API gateway pe hi rok do, request 
 
 *Technical me:* "gateway pe rok do" = rate limit per user / IP / video, "WAF me daal do" = WAF ban, "worker / consumer pattern dekhe" = fraud detection worker / consumer (bot / repeat view ginti se pehle filter).
 
-**▸ Arpan ki ek aur misaal (round me: gate pe bouncer)** YouTube ke paas lakhon pattern pehle se hain. API gateway = gate pe bouncer: Arpan ek like / view leke aaya, andar jao; Ravi 10,000 leke aaya, ya koi 1000 / 1 lakh ki script leke aaya, gate pe hi rok do, line me ghuse hi nahi.
+**▸ Arpan ki ek aur misaal (round me: gate pe bouncer)** API gateway = gate pe bouncer: Arpan ek like / view leke aaya, andar jao; Ravi 10,000 leke aaya, ya koi 1000 / 1 lakh ki script leke aaya, gate pe hi rok do, line me ghuse hi nahi.
 
 
 ████████████████████████████████████████████████
@@ -244,7 +244,7 @@ Ek aadmi roz wahi kitaab padhne aata, main har baar andar se laane jaata; to tho
 
 **▸ Maan lo Ravi metro me mobile data pe hai, 1.5 GB ka pack. Zyadatar reels 1 second me skip karta, par app har baar aage ki 5 reels poori, achhi quality me utaar raha. Shaam 4 baje pack khatam.**
 
-**Arpan:** Dekho uska net kaisa hai. Net itna badiya nahi chal raha to reels kam quality ki laao, faltu me zyada quality kyun; 240p bahut hai (Instagram me 480p bhi phone pe bahut HD lagti).
+**Arpan:** Dekho uska net kaisa hai. Net itna badiya nahi chal raha to reels kam quality ki laao, faltu me zyada quality kyun; 240p bahut hai.
 
 Net slow to pehle thodi blur dikhegi; net theek chala to saaf. Net ke hisaab se 240p, 480p ya 1080p.
 

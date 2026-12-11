@@ -27,8 +27,6 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                    +------------------------+
 
    30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
-   Amazon me bhi USA ki listing India me nahi dikhti;
-   bahar wale bhi chahiye to thoda alag system aur CDN lagega
 
 saath me:
   · order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti 5 dabbon me baanti
@@ -130,7 +128,7 @@ Do raaste: ya to kahin se arrange karke doosra iPhone de do; Delhi ki inventory 
 
 Doosra case, kahin bhi iPhone nahi hai, to bolo "tumhare paise kat gaye, iPhone ka stock khatam ho gaya, out of stock tha", aur paise refund kar do; 2, 3 ya 7 din, jo bhi bank ki timeline ho.
 
-Amazon jaisi badi company ko ek customer naraaz ho to farak nahi padta, order cancel, refund aa raha.
+Amazon jaisi badi company: order cancel, refund aa raha.
 
 Par main chhota store hoon, ya abhi apni popularity badhana chahta hoon, to kahin na kahin se iPhone arrange karke dunga; Ravi ke paise kat gaye, Ravi ko nahi pata mere paas ek hi iPhone tha, use lena-dena nahi.
 
@@ -187,7 +185,7 @@ Phir bhi kabhi fark aaya to register me sab likha hai, dekh lenge ki 2 iPhone bi
 
 **▸ Arpan ka jawab**
 
-Ek main warehouse hota hai, Amazon jaisi company ka maal asal me wahin se aata hai, phir chhote godown tak pahunchta hai. Pehle dekhunga Bangalore me iPhone hai kya, hai to wahin se.
+Ek main warehouse hota hai, maal asal me wahin se aata hai, phir chhote godown tak pahunchta hai. Pehle dekhunga Bangalore me iPhone hai kya, hai to wahin se.
 
 Nahi hai to main warehouse dekhunga, wahan hai to wahan se utha ke Bangalore bhej do, Ravi ko out of stock nahi dikhega. Mumbai ka iPhone Bangalore bhejna, ye FR pe hai.
 
@@ -216,7 +214,7 @@ Ya chhotu ko baar-baar andar bhej raha "bata ye kitne hain", chhotu bina matlab 
 
 Chhotu aaram se ice cream kha raha, main bhi, DB pe koi nahi ja raha.
 
-*Technical me:* chhotu = har baar DB se ginti poochhna · banner / copy = cache (Redis), page pe thodi purani ginti chalti hai, asli jaanch Pay pe (NFR 2).
+*Technical me:* chhotu = har baar DB se ginti poochhna · banner / copy = cache (Redis), page pe thodi purani ginti chalti hai, asli jaanch Pay pe (NFR C).
 
 **Ek aur misaal (Arpan, round):** Koi garam cheez aayi, jaise iPhone launch hua: log bas daam dekhne aate hain (1.5 lakh ka hai) aur chale jaate hain, aur ek dukaan pe bheed badh gayi. To bahar ek dabba rakh do, ya iPhone ko alag dabbe me nikaal do, jisse dukaan me bheed na badhe. Wo dabba = Redis; use beech me kahin rakh lenge (local cache bhi), taaki DB ko baar-baar ye sab na dekhna pade.
 

@@ -103,7 +103,7 @@ Numbers Diwali 8 baje: 50 hazaar log, ghee sirf 500 · zyadatar log dekhne / car
 
 **▸ Arpan ne round me aise bola**
 
-**Arpan:** E-commerce ka matlab: stock dekho aur screen pe dikhao, phir cart me daalo, pay karo, order pakka. Stock pehle aana chahiye. "Ek order me kai cheez, ek khatam to baaki bhejo" FR me nahi, usse design nahi badalta (Hello Interview: FR / NFR me wahi jo design me farak laaye); sale wale se badalta hai. Sale me 500 hai to 500 ko hi (Apple store wali kahani, apni banayi isliye aaj bhi yaad).
+**Arpan:** E-commerce ka matlab: stock dekho aur screen pe dikhao, phir cart me daalo, pay karo, order pakka. Stock pehle aana chahiye. "Ek order me kai cheez, ek khatam to baaki bhejo" FR me nahi, usse design nahi badalta; sale wale se badalta hai. Sale me 500 hai to 500 ko hi.
 
 *Technical me:* FR = browse / stock -> cart -> checkout -> order; NFR = consistency (oversell nahi), alag sale service, payment latka na rahe.
 
@@ -281,6 +281,7 @@ Pay ki request hamare server pe aati hai, wahan line lagao: jo pehle aaya wo peh
 Asli hal: sale ke liye stock pehle se zyada mangwao. Samsung pe discount lagaunga to 500 nahi, 10-20 hazaar laaunga.
 
 *Technical me:* paisa aane pe server pe ek-ek karke ginti kaato, 500 ke baad aaye paise ka refund (rollback). Doosra raasta: Pay dabaate hi dabba ghadi (10 min) ke saath rok do, refund kam, par dabba ghadi tak ruka. Dono ki keemat.
+
 **▸ Neeche gaye: line Pay se pehle kyun**
 
 **Arpan:** 3000 logon ko seedha pay nahi karne dunga; paise kaat liye aur saamaan nahi bheja to consumer court me ghaseet lenge. Isliye pehle line, ek-ek karke.
@@ -308,8 +309,6 @@ Isliye SQL DB, jahan consistency aur transaction chahiye: 10 thread aaye to lock
 Par 3000 ko PSP pe jaane hi mat do: 500 hai to 500 ko andar lao, PSP pe 500 request hi jaayengi; Apple store Mumbai jaisa, kuch log andar, phir agla batch.
 
 10-15 ka pay fail hua ya 50 log kuch nahi kar rahe (450 bike), to agle 50 bulao. Jo pehle pay kare use milega, ye general rule hai, Amazon Flipkart sab yahi karte. 0 hua to out of stock dikhao aur Pay ka button hata do.
-
-UI pe kya dikhana aur PSP andar kaise chalta, ye HLD ka hissa nahi.
 
 *Technical me:* line = queue · ">= 1 to -1 ek transaction me" = conditional atomic update (stock >= 1 ho tabhi -1) · SQL = transaction + row lock · andar sirf stock jitne, phir agla batch = sale gate · paisa katne pe -1 = webhook pe kaatna.
 
@@ -389,7 +388,7 @@ Design har jagah se thoda toot-ta hai. Chahe 10 minute rok lo, chahe paisa aane 
 
 **▸ Arpan ka doosra jawab (paisa kata to maal dena hamari zimmedari)**
 
-**Arpan:** Ravi ke paise kat gaye to use ghee dena hamari zimmedari, PSP se hum baat kar lenge, dabbe pe chipka do "ye Ravi ka hai". Bahut companies "stock khatam" bol ke der se refund karti, par kabhi order cancel dikh bhi gaya to bolunga "tera order cancel nahi hua, ye apne paise pakdo, ghee free me de denge". Amazon shuru me aisa hi karta hoga.
+**Arpan:** Ravi ke paise kat gaye to use ghee dena hamari zimmedari, PSP se hum baat kar lenge, dabbe pe chipka do "ye Ravi ka hai". Bahut companies "stock khatam" bol ke der se refund karti, par kabhi order cancel dikh bhi gaya to bolunga "tera order cancel nahi hua, ye apne paise pakdo, ghee free me de denge".
 
 *Technical me:* payment success = order nibhao; muavza = business ka faisla.
 
@@ -407,7 +406,7 @@ Isliye had 60 second: peeche chhotu lagao jo PSP se poochhe, ya PSP ko bolo pais
 
 PSP 2 minute baad bole paisa kat gaya, to ek alag column me likho kitni der me kata aur kitna, aur refund shuru karo.
 
-*Technical me:* ghadi = hamara timeout · order PENDING + payment INITIATED (Myntra ka apna DB), paise ki khabar sirf PSP se (webhook / status API), hamara client timeout (50 sec), der se "success" aaya to DB me REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe -> isliye dobara pay doosre PSP pe chal jaata (PSP failover), do baar kata to ek wapas.
+*Technical me:* ghadi = hamara timeout · order PENDING + payment INITIATED (Myntra ka apna DB), paise ki khabar sirf PSP se (webhook / status API), hamara client timeout (50 sec), der se "success" aaya to DB me REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe · dobara pay doosre PSP pe (PSP failover), do baar kata to ek wapas.
 
 **Arpan:** Payment fail hua to cart khaali mat karo. Amazon cart tabhi khaali karta jab payment SUCCESS ho; fail hua to cart wahin pada, bas bol do "dobara pay kar do". Raaste kai: dobara QR khulwa do doosre PSP pe, ya net banking, ya cash on delivery. Ek hi raasta nahi, bahut alag-alag ho sakte.
 
@@ -427,11 +426,11 @@ PSP 2 minute baad bole paisa kat gaya, to ek alag column me likho kitni der me k
 
 **▸ Maan lo aakhri ek iPhone pe Ravi aur Arpan dono ne pay kar diya**
 
-**Arpan:** Do raaste. Pehla: doosre store ki inventory dekho, Delhi me nahi to Haryana-Punjab wale store se mangwa ke Ravi ko de do, kyunki Ravi ko kya pata hamare paas ek hi tha. Doosra: kahin nahi hai to "out of stock" bol ke refund, bank ki timeline pe 2-7 din. Amazon jaisi badi company ko ek customer ke naraaz hone se farak nahi padta, wo cancel + refund karti; par chhota store hai ya naam banana hai to main kahin na kahin se arrange karke dunga.
+**Arpan:** Do raaste. Pehla: doosre store ki inventory dekho, Delhi me nahi to Haryana-Punjab wale store se mangwa ke Ravi ko de do, kyunki Ravi ko kya pata hamare paas ek hi tha. Doosra: kahin nahi hai to "out of stock" bol ke refund, bank ki timeline pe 2-7 din. Amazon jaisi badi company cancel + refund karti; par chhota store hai ya naam banana hai to main kahin na kahin se arrange karke dunga.
 
 *Technical me:* oversell = doosre store se pura karo (cross-store fulfilment), warna cancel + refund; business ka faisla.
 
-**URL 10 / Twitter 19 se aaya:** teen copy A, B, C, do me likho do se padho (quorum, R + W > N). Neeche sirf naya. (Reel se: Amazon Dynamo, leader hi nahi.)
+**URL 10 / Twitter 19 se aaya:** teen copy A, B, C, do me likho do se padho (quorum, R + W > N). Neeche sirf naya.
 
 ```
  ring pe 10 almari, Rahul ka cart = A, B, C      N = 3 · W = 2 · R = 2 (2 + 2 > 3)
@@ -479,7 +478,7 @@ Beech me ek chhotu laga denge: dekhega B aur C wapas aaye ya nahi; aa gaye to D 
 
 Upar se ek job chal jaayegi jo sabko sync karti rahe, poora picture.
 
-*Technical me:* almari = DB ki machine (node) · "D ka chhotu B, C ke wapas aate hi unhe Rahul ka iPhone de aaye" = hinted handoff (D ke paas maal + parchi / hint ki ye asal me B, C ka hai), "sabko sync karne wali job" = anti-entropy / read repair.
+*Technical me:* almari = DB ki machine (node) · "D ka chhotu B, C ke wapas aate hi unhe Rahul ka iPhone de aaye" = hinted handoff (D ke paas maal + parchi / hint ki ye asal me B, C ka hai), "sabko sync karne wali job" = anti-entropy (peeche milaan ki job).
 
 **▸ Arpan ka doosra jawab (B, C ka purana saaf, kaam D, E ke paas)**
 
@@ -491,7 +490,7 @@ Ab line me aage khade ho jao, koi naya aayega to tumhe agla kaam milega. Jaise c
 
 *Technical me:* chhotu = wapas aaye machine ko pakadne wali job · purana 0 + kaam D, E pe = ownership D, E ko (purani copy hatao).
 
-**Padhai (reel se, R aur W ka dial):** N = 10 pe W1 R1 = bahut tez, par purana bhi mil sakta (1 + 1 < 10). W6 R5 = 11 > 10, pakka naya, par 5 almari giri to likhna ruk jaata (6 chahiye), 6 giri to padhna bhi. Isliye balance tab jab R aur W dono N ke aadhe ke paas. Yahi dial consistency aur availability ke beech khud chunne deta (C side ya A side).
+**Padhai (reel se, R aur W ka dial):** maan lo 10 copy (N = 10): W1 R1 = bahut tez, par purana bhi mil sakta (1 + 1 < 10). W6 R5 = 11 > 10, pakka naya, par 5 almari giri to likhna ruk jaata (6 chahiye), 6 giri to padhna bhi. Isliye balance tab jab R aur W dono N ke aadhe ke paas. Yahi dial consistency aur availability ke beech khud chunne deta (C side ya A side).
 
 &nbsp;
 

@@ -59,7 +59,7 @@ FR   user ne daala "Whitefield se Wilson Garden" -> use poora raasta dikhe (2-3 
 
 NFR  S  scalable: ek banda nahi, crore log ek saath chala rahe
      C  raasta sahi ho: 2-3 raaste, sabse chhota dikhe, traffic ho to pehle pata lage (laal ho jaaye);
-        100% sahi nahi ho sakta: Bangalore, Delhi, Gurgaon jaise shehar me ho sakta, gaon me nahi (wahan Google ki gaadi nahi gayi)
+        100% sahi nahi ho sakta: Bangalore, Delhi, Gurgaon jaise shehar me ho sakta, gaon me nahi
      A  24/7 chale
      L  zaroori: gaadi me baitha hoon, Maps load hi hota ja raha, raasta dikh nahi raha = kis kaam ka
 
@@ -93,7 +93,7 @@ Offline map download alag cheez, us pe nahi gaye.
 
 **Scene:** Somvaar 9 baje Silk Board pe truck palta, 2 min pehle. Raat ke shortcut me Silk Board = 5 min, asal me 40 min. Maps Arpan ko Silk Board wala raasta na de, kaise?
 
-**Arpan:** "Gali me shaadi ka band aa gaya, jam lag gaya. Main bheed se nikal ke doosre kone pe pahuncha, dekha mera dost bhi aa raha, aur log bhi aa rahe; ye bekaar me fasenge. Inhe PEHLE ITLA kar dun: bhai yahan se mat aana. Wahan jo log pehle se fase hain unke phone Maps se jude hain; phone se le lo: gaadi ruk gayi, bahut jam, laal dikha do. Ab peeche se kisi ne Maps khola, laal dikha, doosra raasta chun liya. Google phone se har second baat kar raha. Raat me map update hua ya nahi, koi dikkat nahi. Ho sakta Maps band ho tab bhi Google phone se data leta ho (setting me allow kiya), ye public nahi, na main haan bol sakta na tu."
+**Arpan:** "Gali me shaadi ka band aa gaya, jam lag gaya. Main bheed se nikal ke doosre kone pe pahuncha, dekha mera dost bhi aa raha, aur log bhi aa rahe; ye bekaar me fasenge. Inhe PEHLE ITLA kar dun: bhai yahan se mat aana. Wahan jo log pehle se fase hain unke phone Maps se jude hain; phone se le lo: gaadi ruk gayi, bahut jam, laal dikha do. Ab peeche se kisi ne Maps khola, laal dikha, doosra raasta chun liya. Google phone se har second baat kar raha. Raat me map update hua ya nahi, koi dikkat nahi."
 
 **Technical me:** fase hue phone ki live speed = crowd-sourced traffic -> us sadak ka wazan abhi badla -> naya raasta abhi ke wazan se. Raat ka shortcut = sirf dhaancha; wazan live se bharte (CH ka "customizable" roop).
 
@@ -104,7 +104,7 @@ Offline map download alag cheez, us pe nahi gaye.
 
 **Scene:** Somvaar 9 baje Bangalore me 50 lakh log Maps khol ke chal rahe, har phone har 2 sec "main yahan, is speed se" bhej raha. Server kaise na baithe?
 
-**Arpan:** "Zomato me ye pehle kar chuke: seedha DB me update nahi. Server ke upar ek ladka baitha, neeche lakhon gaadiyan pelam pel bhej rahi, server phat gaya. (1) Shehar ko chhote hisson me baanto: Silk Board alag, Whitefield alag, Whitefield ke andar aur chhote, Koramangala bhi. (2) Laal batti 1 minute ki, 100-200 gaadi khadi, har 4 sec bhej rahi = bekaar; gaadi hil hi nahi rahi, pata hai jam hai, laal dikha do, ab 10-30 sec me poochho. 5 minute se truck ke peeche 1000 gaadi khadi, wahi baat. (3) Seedha highway, 10 km, dost saamne se seedha aa raha, use khade hoke dekhta nahi rahunga; har 1 km pe ek baar bata de, 10 km me 10 baar. (4) Sab ek saath server pe nahi: kahin likh lo, Kafka me daalo, peeche worker / consumer batch me update karein; ya Cassandra jaisa DB jo bahut likhna jhel sake. Par 100 crore DAU pe Cassandra bhi kitna jhelega pata nahi, aur bekaar ka bojh kyun badhana. Google ke ek nahi, lakhon server."
+**Arpan:** "Zomato me ye pehle kar chuke: seedha DB me update nahi. Server ke upar ek ladka baitha, neeche lakhon gaadiyan pelam pel bhej rahi, server phat gaya. (1) Shehar ko chhote hisson me baanto: Silk Board alag, Whitefield alag, Whitefield ke andar aur chhote, Koramangala bhi. (2) Laal batti 1 minute ki, 100-200 gaadi khadi, har 4 sec bhej rahi = bekaar; gaadi hil hi nahi rahi, pata hai jam hai, laal dikha do, ab 10-30 sec me poochho. 5 minute se truck ke peeche 1000 gaadi khadi, wahi baat. (3) Seedha highway, 10 km, dost saamne se seedha aa raha, use khade hoke dekhta nahi rahunga; har 1 km pe ek baar bata de, 10 km me 10 baar. (4) Sab ek saath server pe nahi: kahin likh lo, Kafka me daalo, peeche worker / consumer batch me update karein; ya Cassandra jaisa DB jo bahut likhna jhel sake. Par 100 crore DAU pe Cassandra bhi kitna jhelega pata nahi, aur bekaar ka bojh kyun badhana."
 
 **Technical me:** hisse = geo sharding (geohash / cell, Uber jaisa) · kam bhejo jab kuch badla nahi = adaptive sampling (jam / highway pe kam) · Kafka + worker batch = stream processing, har sadak ki speed ek jagah jod ke.
 
@@ -124,7 +124,7 @@ Offline map download alag cheez, us pe nahi gaye.
 
 **Scene:** Maps ke raaste pe Old Airport Road pe tha, baatein karte galat mod, Domlur ki gali me. Maps ko kaise pata, naya raasta kaun banaye: phone ya server?
 
-**Arpan:** "Phone aur Google ka server lagaataar baat kar rahe, tabhi location taaza milti. Maps kabhi nahi bolta 'tu galat mud gaya'. Mera ghar ek chaukor gher me, teen gali, sab judi hui; ghar doosri gali ke beech. Dost baaton me pehli gali me ghus gaya; main bolunga ya to peeche jaake doosri gali le, ya aage chal, aage se doosri le liyo, baat ek hi. Sadak judi hai, to Google mere aakhri point se turant raasta dobara nikaalega (server pe, unka algo public nahi) aur aage dikhane lagega; right mudna tha aur aage nikal gaya to 'koi baat nahi, aage se U-turn, wahin pahunch jaayega'."
+**Arpan:** "Phone aur Google ka server lagaataar baat kar rahe, tabhi location taaza milti. Maps kabhi nahi bolta 'tu galat mud gaya'. Mera ghar ek chaukor gher me, teen gali, sab judi hui; ghar doosri gali ke beech. Dost baaton me pehli gali me ghus gaya; main bolunga ya to peeche jaake doosri gali le, ya aage chal, aage se doosri le liyo, baat ek hi. Sadak judi hai, to Google mere aakhri point se turant raasta dobara nikaalega (server pe) aur aage dikhane lagega; right mudna tha aur aage nikal gaya to 'koi baat nahi, aage se U-turn, wahin pahunch jaayega'."
 
 **Technical me:** raaste se hatna pakadna = off-route detection (phone pe ho sakta, raasta uske paas) · aakhri point se naya raasta = rerouting (server pe, wahi route algo).
 
@@ -150,11 +150,11 @@ Offline map download alag cheez, us pe nahi gaye.
 
 ████████████████████████████████████████████████
 
-### Kadam 7: Bellandur me naya flyover, map me hai hi nahi (CUE: Gobi desert, Google har jagah gaadi nahi bhejta)
+### Kadam 7: Bellandur me naya flyover, map me hai hi nahi (CUE: Google har jagah gaadi nahi bhejta)
 
 **Scene:** Bellandur me kal naya flyover khula. Map me abhi wo hai hi nahi; log us pe chal rahe, par Maps unhe neeche jam wali sadak pe dikha raha aur raasta bhi purana bata raha. Map me flyover kaise aayega, kisi ke haath se daale bina? Aur sirf 2 gaadi us line pe chali to utne pe hi daal de?
 
-**Arpan:** "Google har baar apni gaadi nahi bhejta. Phones lagaataar coordinates bhejte rehte. Ek gaadi pul ke neeche ruki khadi, ek usi coordinate pe thoda upar tez chal rahi; Google dono dekhta hai. Wilson Garden se Koramangala pehle 30 minute lagte the, ab kuch log 15 minute me pahunch gaye: ye kaise? kuch naya khula hai. Par ETA tabhi nikalega jab raasta graph me ho. Raat 2 baje 2 gaadi tez nikli to seedha nahi daal sakte; pehle 'shak' (naya raasta ho sakta hai), phir pakka karo: ya apni gaadi bhejo, ya satellite ki tasveer, ya aas-paas ke aur logon ke phone us line pe chalte dikhein. Pehle server / log bhi dekh lo ki koi gadbad to nahi. Gobi desert me bhi Google gaadi nahi bhejta, satellite se tasveer bana deta."
+**Arpan:** "Google har baar apni gaadi nahi bhejta. Phones lagaataar coordinates bhejte rehte. Ek gaadi pul ke neeche ruki khadi, ek usi coordinate pe thoda upar tez chal rahi; Google dono dekhta hai. Wilson Garden se Koramangala pehle 30 minute lagte the, ab kuch log 15 minute me pahunch gaye: ye kaise? kuch naya khula hai. Par ETA tabhi nikalega jab raasta graph me ho. Raat 2 baje 2 gaadi tez nikli to seedha nahi daal sakte; pehle 'shak' (naya raasta ho sakta hai), phir pakka karo: ya apni gaadi bhejo, ya satellite ki tasveer, ya aas-paas ke aur logon ke phone us line pe chalte dikhein. Pehle server / log bhi dekh lo ki koi gadbad to nahi."
 
 **Technical me:** phones ke coordinates = GPS traces (probe data) · un se naya raasta pakadna = map inference · 2 gaadi = sirf shak (candidate), bahut saare traces + satellite / Street View gaadi se pakka hone par hi graph me naya edge · edge aane ke baad hi us raaste ka ETA / routing.
 
@@ -164,6 +164,6 @@ Offline map download alag cheez, us pe nahi gaye.
 
 **Scene:** Raat 11 baje match khatam, 40,000 log ek saath nikle, zyadatar Indiranagar / Koramangala. Sabse tez MG Road (20 min), Cubbon Park wala 25 min. Sab MG Road pe gaye, 10 minute baad MG Road laal, ETA 50 min, Cubbon Park khaali.
 
-**Arpan:** "Google ka kaam raasta dikhana hai; jam Google ki galti nahi, sadak pe kaun kaise chala (kisi ne pee rakhi thi, gaadi thok di) wo insaan ki baat. 40,000 log ek saath MG Road pe nahi pahunchte: koi tez chalata, koi aaram se, koi kohli ki century yaad karta. Jaise hi gaadiyan ruki, Google ko phones se pata chalta: bahut saare phone ek jagah khade, to wahan laal. Jo abhi raaste me hain unke liye ETA dobara nikalta aur doosra raasta dikhata, '10 min faster' wala, touch karo to wahi raasta. Jaise mera dost peeche aa raha, main jaam me fasa to usse phone karta: 'is road pe jam, Maps pe doosra raasta dekh, wahan se nikal'. Jo MG Road pe ghus chuke wo U-turn le ke upar se nikal sakte."
+**Arpan:** "Google ka kaam raasta dikhana hai; jam Google ki galti nahi, sadak pe kaun kaise chala wo insaan ki baat. 40,000 log ek saath MG Road pe nahi pahunchte: koi tez chalata, koi aaram se. Jaise hi gaadiyan ruki, Google ko phones se pata chalta: bahut saare phone ek jagah khade, to wahan laal. Jo abhi raaste me hain unke liye ETA dobara nikalta aur doosra raasta dikhata, '10 min faster' wala, touch karo to wahi raasta. Jaise mera dost peeche aa raha, main jaam me fasa to usse phone karta: 'is road pe jam, Maps pe doosra raasta dekh, wahan se nikal'. Jo MG Road pe ghus chuke wo U-turn le ke upar se nikal sakte."
 
 **Technical me:** phones ki live speed se jam pakadna = live traffic · raaste me chal rahe logon ka ETA dobara + "X min faster" wala doosra raasta = dynamic rerouting (Kadam 1 jaisa, ab bheed wale scene pe).

@@ -86,7 +86,7 @@ Numbers poori duniya me 1 billion user, 10-20 million roz (DAU) (round me Arpan)
         · har film kai size me -> poora maal kisi ek dabbe me nahi samaata
 ```
 
-Arpan: "Buffering nahi" NFR galat hai. User ka net bahut mandda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi. FR / NFR ki bhasha wahi jo neeche design me likhi, alag shabd ("tere liye" jaisa) nahi.
+Arpan: "Buffering nahi" NFR galat hai. User ka net bahut mandda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi.
 Technical me: NFR = jaldi shuru (low start-up time) + adaptive bitrate (ABR), buffering zero ka vaada nahi.
 
 **Isi pe ek aur raasta (round me: scope, DB):**
@@ -232,7 +232,7 @@ flowchart TB
     subgraph HG["HOSPITAL KA GUARD (hamara server)"]
         S(["Pata hai kis dabbe me kya:<br/>mod dega (steering)"]):::pill
     end
-    D3[("Dabba 3: Money Heist, khaali<br/>(CDN box)")]:::good
+    D3[("Dabba 5: Money Heist, khaali<br/>(CDN box)")]:::good
     D7[("Dabba 7: saans phooli<br/>(CDN box)")]:::bad
     M["Garam season zyada dabbon me,<br/>10 dost, sab nikaal-nikaal ke do<br/>(CDN box)"]:::card
     R --> S
@@ -255,6 +255,9 @@ pehchaan liya. TV, phone, kahin bhi khole, yaad wahi. Parchi DB me.
 
 **Asli naam:** account se yaad = watch position user ke account pe server me, device me nahi. Parchi DB me = persistent
 store.
+
+**Aur neeche (parchi cache me ya DB me):** Parchi cache me nahi, DB me rakhunga. Main Netflix hota to yahi karta.
+**Asli naam:** dekhne ki jagah = DB (pakka), cache sirf tez padhne ke liye.
 
 **Isi pe ek aur raasta (round me: apna cache uda do tab bhi 27):** Netflix account banwata hai, sign in karwata hai, matlab account me bahut kuch rakhta: is ladke ne kya-kya kahan tak dekha, kya dekh raha, kya recommendation. Arpan ne phone pe 27 minute dekha to server ko pata laga, aur wo bahar jaake chilla deta: Arpan ne 27 tak dekh liya, jahan-jahan iska account hai sab sync kar lo. Ab account kahin bhi khule, TV, laptop, phone, London ho ya India, 27 se chalega. Parchi account pe hai. Apne phone ka cache uda diya to bhi Netflix ke paas 27 hi rahega: wo tera cache hai, Netflix ka apna alag. Hum bas itna bolenge: account pe sync.
 **Asli naam:** watch position server pe account ke saath (asli sach), device ka cache sirf apni copy.
@@ -317,13 +320,13 @@ flowchart TB
 ## 6. App khola, pasand wali list banane me 6 second (pehle se bana ke rakho)
 
 App khola to server pasand wali list banane baitha: 3 saal ka itihaas, karodon logon se milaan, aur 6 second khaali
-screen. Game parlour wala jaanta hai Arpan 3 baje aata hai, to GTA pehle se laga ke rakhta hai. Ravi ka 3 saal ka
+screen. Game parlour wala: ek din nahi gaya to doosre din bola "tumhara game intezaar karta tha, maine sab chala rakha tha; main hamesha tumhare liye taiyaar cheez rakhunga taaki wait na karna pade". Ravi ka 3 saal ka
 pattern hai, kya dekha, kya search kiya. App khole to tayaar cheez saamne. Ye Twitter ki feed jaisa hai, pehle se push.
 
-**Asli naam:** pehle se laga ke rakhta = line raat ko pehle se banti (batch job). App khole to saamne = cache se
+**Asli naam:** pehle se taiyaar rakhta = list raat ko pehle se banti (batch job). App khole to saamne = cache se
 uthao, us waqt sochna nahi (precomputed recommendations).
 
-**Maan lo line raat 2 baje bani, Ravi ne 11 baje Dhurandhar khatam ki, 11:05 pe sabse upar wahi:** dekhi hui cheez
+**Maan lo list raat 2 baje bani, Ravi ne 11 baje Dhurandhar khatam ki, 11:05 pe sabse upar wahi:** dekhi hui cheez
 turant parchi pe likh lo. List kab bhi bane, dikhate waqt parchi milao, lal patti lag jaati hai. Dobara dikhana galti
 nahi, Netflix ka dhandha tujhe app pe rokna hai.
 **Asli naam:** turant parchi = abhi ka dekha alag fast store me. Dikhate waqt milao = pehle se bani list + abhi ki baat
@@ -342,7 +345,7 @@ game hai, khelo. India me hai to India ka garam maal dikhao. Dheere-dheere lat l
 ```mermaid
 flowchart TB
     X["App khola: 3 saal ka itihaas,<br/>6 second khaali screen"]:::bad
-    subgraph GP["GAME PARLOUR WALA: GTA PEHLE SE LAGA KE"]
+    subgraph GP["GAME PARLOUR WALA: TAIYAAR CHEEZ PEHLE SE"]
         L[("Raat ko list bana ke rakho<br/>(batch, Twitter feed jaisa)")]:::pill
     end
     N(["Abhi dekhi Dhurandhar: turant parchi,<br/>dikhate waqt milao, lal patti<br/>(fast store)"]):::card
@@ -421,6 +424,7 @@ Doodh wala subah se pehle fridge bhar deta, maangne ka intezaar nahi karta.
 
 AWS chhoda nahi. Login, browse, pasand wali list, aur play dabane pe kaunsa paas wala dabba video dega, ye sab AWS pe.
 Sirf video ke bytes Open Connect se.
+`tu play dabata -> AWS (login, kaunsa episode, kaunsa paas wala dabba) -> ISP ke andar Netflix ka dabba -> video ke tukde`
 **Asli naam:** AWS = login / browse / recommendation / steering (control plane), Open Connect = sirf video ke bytes.
 
 ## P3. Ek video ke kai size: Twitter wala Ferrari / Alto, teen twist ke saath
@@ -473,9 +477,10 @@ flowchart TB
 ## P4. Pasand wali list ke baaki tukde
 
 Mohalle ka chaiwala tujhe roz dekhta, tere aane se pehle jaanta tu adrak wali kam cheeni maangega. Isme do itihaas judte hain: Ravi ka apna (kitna dekha, beech me kahan chhoda bhi) aur Ravi jaise logon ka ("jinhone
-Money Heist dekha, unhone Squid Game bhi dekha"). App khola to list uthao aur thoda abhi ke
+Money Heist dekha, unhone Squid Game bhi dekha"). Raat ko badi machines har user ki list bana ke rakh deti. App khola to list uthao aur thoda abhi ke
 hisaab se badlo: "abhi raat hai to thriller upar", "tu TV pe hai". Tasveer bhi teri: ek film ki 5-6 tasveer, Ravi action
 dekhta to Money Heist ki goli wali, koi romance dekhta to usi film ki pyaar wali. Film wahi, darwaza alag.
+`tera dekhna / chhodna / search -> Kafka -> raat ka batch: har user ki list; app khola -> list uthao (cache) + thoda abhi ka mod`
 
 **Asli naam:** tera + tere jaise logon ka itihaas = batch recommendation, thoda abhi ka mod = online halka re-rank,
 apni tasveer = personalized thumbnail, dekhna / chhodna / search = events Kafka se batch tak.
@@ -486,7 +491,9 @@ apni tasveer = personalized thumbnail, dekhna / chhodna / search = events Kafka 
 
 ```mermaid
 flowchart TB
-    TV(["Ravi ka TV"]):::pill --> AWS["AWS: login, list, pasand,<br/>kaunsa dabba (steering)"]:::card
+    TV(["Ravi ka TV"]):::pill --> LB["LB"]:::card --> AWS["App server (AWS, bahut saare): login, list,<br/>pasand, kaunsa dabba (steering)"]:::card
+    AWS --> LC["Local cache"]:::card --> RD[("Redis")]:::card --> DB[("DB: Postgres (RDS)<br/>user, recommendation, roz kya dekhta<br/>(ya Neo4j)")]:::card
+    S3[("S3 jaisa: video yahan<br/>(DB me video nahi)")]:::card --> OC
     AWS --> WP[("Watch position: cache,<br/>DB kabhi-kabhi")]:::card
     AWS --> RC["Pasand: raat ka batch + abhi ki parchi"]:::card
     TV -- "video bytes" --> OC[("ISP ke andar Netflix ke dabbe<br/>(Open Connect)")]:::pill

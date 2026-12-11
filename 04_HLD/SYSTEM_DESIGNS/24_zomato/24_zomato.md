@@ -25,9 +25,6 @@ atomic ghatana = [Banking](../13_banking_system/13_banking_system.md), [Inventor
                                    | order  + replica           |
                                    +----------------------------+
 
-   Auto-accept: restaurant ka POS (UrbanPiper jaisa) Zomato se juda; andar ka hissa design se bahar
-   Address hamesha bhara hota hai (use my location), design pe iska asar nahi
-
 saath me:
   · Arpan (Whitefield) --> Zomato app --> server --> Redis (menu + area ki restaurant list, TTL); menu / khula-band badle to DB se update
   · AWS RDS Postgres (2 replica) <-- ek counter: Burger Singh ke aaj ke burger
@@ -135,7 +132,7 @@ backup khud sambhal leta. Cassandra / MongoDB / DynamoDB ki zaroorat nahi, wo it
 App khula, location on, GPS se lat / long aaya. Uske chaaron taraf 15 km ka gola, gole ke andar ke restaurant dikhao; band
 wale list se hatte nahi, "closed" dikhte hain (khula / band ka waqt onboarding pe hi pata). Whitefield me Arpan, Rahul, Neha,
 Ravi sabko wahi list; har baar DB pe jaana bekaar, to list ek dabbe me rakho, TTL ke saath. DB me kuch badla (restaurant
-achanak band) to dabbe me use "closed" mark karo. Dabba expire ho to ek hi server lock leke DB se laaye, baaki wahi le lein.
+achanak band) to dabbe me use "closed" mark karo. Cache gira to replica; stale ho gaya to TTL. Dabba expire ho to ek hi server lock leke DB se laaye, baaki wahi le lein.
 Band hone wala ho to banner "jaldi order karo".
 
 **Asli naam:** geo / radius search, area list cache (Redis) + TTL, write pe cache update, cache stampede pe lock, fan-out
@@ -219,8 +216,8 @@ flowchart TB
 
 ## 4. Burger ready, driver 15 min door (prep-time se bulao)
 
-Driver ka aana order ki quantity pe depend karta. Restaurant jaanta hai kitni der lagegi (1 burger 5 min, 30 burger 1
-ghanta), aur driver ko request ke saath quantity aur ready time bhejta; driver usi hisaab se aata hai, taaki khana ready
+Driver ka aana order ki quantity pe depend karta. Restaurant jaanta hai kitni der lagegi (1 burger 5 min, 15 burger 20
+min), aur driver ko request ke saath quantity aur ready time bhejta; driver usi hisaab se aata hai, taaki khana ready
 hote hi utha le. 30 burger me user ko pata hai time lagega, kuch thande bhi ho sakte; perfect system nahi.
 
 **Asli naam:** prep-time estimate se driver dispatch.
@@ -228,7 +225,7 @@ hote hi utha le. 30 burger me user ko pata hai time lagega, kuch thande bhi ho s
 ```mermaid
 flowchart TB
     X["Burger ready, driver 15 min door:<br/>burger thanda"]:::bad
-    Q["Quantity: 1 burger 5 min,<br/>30 burger 1 ghanta"]:::card
+    Q["Quantity: 1 burger 5 min,<br/>15 burger 20 min"]:::card
     subgraph G["PREP-TIME SE BULAO"]
         D(["Driver ko request + ready time,<br/>khana ready hote hi pahunche"]):::pill
     end
@@ -279,8 +276,7 @@ milli second me kar leta, 1 lakh pe bhi; Kafka tab jab 10-20 million ek saath. S
 Singh ke app me "Arpan ka order, taiyaar karo, driver bulao". Accept ka button nahi (100 ek saath aaye to 100 baar
 dabayega?): stock hai to order hoga hi, Burger Singh cancel nahi kar sakta. Maal khatam to restaurant out of stock laga de.
 
-**Asli naam:** capacity gate, atomic conditional update (`UPDATE ... SET qty = qty - 1 WHERE qty > 0`), auto-accept (asal
-Zomato partner app me accept hota, kai restaurant POS se auto-accept lagaate); is scale pe queue (Kafka) zaroori nahi.
+**Asli naam:** capacity gate, atomic conditional update (`UPDATE ... SET qty = qty - 1 WHERE qty > 0`), auto-accept; is scale pe queue (Kafka) zaroori nahi.
 
 ```mermaid
 flowchart TB
@@ -375,9 +371,9 @@ restaurant + driver ka.
 
 ```mermaid
 flowchart LR
-    A(["Arpan: Whitefield"]):::pill --> S["Server"]:::card
-    S --> R[("Redis<br/>menu + area list, TTL")]:::new
-    S --> P[("Postgres (RDS)<br/>order, status, stock counter")]:::card
+    A(["Arpan: Whitefield"]):::pill --> LB["LB"]:::card --> S["App server (2-3)"]:::card
+    S --> LC["Local cache"]:::card --> R[("Redis<br/>menu + area list, TTL")]:::new
+    S --> P[("Postgres (RDS) + replica<br/>menu, order, status, stock counter")]:::card
     P -- "menu / khula-band badla<br/>cache update" --> R
     S -- "stock tha: order placed<br/>(ginti atomic ghati)" --> B["Burger Singh ka app<br/>taiyaar karo, driver bulao"]:::card
     B -- "ready time ke saath" --> D(["Driver 5 km"]):::pill

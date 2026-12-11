@@ -29,7 +29,6 @@ second me Whitefield namumkin" = kadam 4. Neeche sirf naya.
 
    Yahan main cheez client hai: client ne guddi chalayi to guddi aage gayi,
    gaadi chalayi, goli maari.
-   CDN nahi liya (design me koi aapatti nahi). AWS ka CDN to har jagah chalta hi hoga.
 
 saath me:
   · Phone --> khula taar (WebSocket / UDP) --> LB --> India ka game server (ek match, 100 log)
@@ -87,9 +86,9 @@ Pehle sawaal: hacker ka case chahiye? (chahiye to beech match me kya karna, kada
 Numbers raat 9 baje lakhon log · ek match 100 log, 8 km x 8 km
         · server second me (maan lo) 20 baar sabki jagah -> 100 x 99 khabar har baar, sabko sab nahi bhej sakte
         · raat 10 baje hazaron match ek saath khatam -> lakhon likhai ek pal me
-        · kul 1 crore user, roz ~5 million khelte (5 million sweet spot; roz 1 crore bahut zyada).
+        · kul 1 crore user, roz ~5 million khelte.
 
-DB      likhai bahut (har goli, har kadam ke coordinate, America, India, China, Australia sab jagah), isliye
+DB      likhai bahut (har goli, har kadam ke coordinate), isliye
         Cassandra pehli pasand.
         User ki profile ke liye seedha SQL, Postgres jaisa.
         Kuch rakhna pada to Redis cache.
@@ -129,7 +128,7 @@ Raat 9 baje 1 lakh log ek saath "Start" dabate hain. Arpan ke match me abhi 37 l
 aaya jiska Mumbai server tak ping (maan lo) 300 ms hai. America wala ladka America ke server pe jaayega, uska yahan matlab nahi;
 design India tak, India ke servers pe. PUBG me log 4-4 ke squad me baithte: tere 4 dost hain to tere 4 jud jaayenge.
 Akela hai to kisi aise squad me daal do jahan 3 log pehle se hain. 4 zaroori bhi nahi, 2 ya 3 ka squad bhi match shuru
-kar sakta. Raat 3 baje 37 pe atka match: matchmaking ki baat, main design ye nahi.
+kar sakta.
 
 **Asli naam:** America wala America ke server pe = region-based matchmaking (har desh ka apna server, ping kam),
 akele ko 3 wale squad me = squad fill, 2-3 ka squad bhi = flexible squad size.
@@ -264,8 +263,7 @@ Phone ne Arpan ko turant 3 kadam aage dikha diya. 120 ms baad server ka jawab: u
 thi, Arpan ruk gaya tha. Maano server ki, wahi sach hai: 3 kadam aage chale to 3 kadam peeche. Claude ne Arpan ko
 dekha, Arpan uske dekhne ke baad aage badh gaya, aur Claude ne goli chalayi. Server scene recreate karta: goli kahan se
 chali, Arpan us waqt kahan tha. Server Arpan ko (delay jitna) peeche karke dekhta; us pal Arpan goli ke saamne tha to
-goli lagi, bhale wo aage chala gaya. Isi se kabhi bhaag ke deewar ke peeche pahunch ke bhi mar jaate ho (PUBG, GTA,
-bahut game me). Server ki aankhen nahi, wo ping se baat karta. Goli deewar pe lagti to server mana karta (kadam 3).
+goli lagi, bhale wo aage chala gaya. Isi se kabhi bhaag ke deewar ke peeche pahunch ke bhi mar jaate ho. Server ki aankhen nahi, wo ping se baat karta. Goli deewar pe lagti to server mana karta (kadam 3).
 
 **Asli naam:** server ki maano, 3 kadam peeche = server reconciliation, jhatke se peeche = rubber banding, server
 scene peeche ghuma ke dekhe = lag compensation (server rewind, goli wale ke ping jitna),
@@ -314,7 +312,7 @@ reject), update phenko = server ki jagah sach, agli baar ghusne mat do = anti-ch
 - Case 1, server ne dekh liya: iske liye pattern nahi chahiye, server khud pakad lega: pehla ping Pochinki se, doosra
   School se = namumkin, hacker. Server ne poora raasta dekha to wo maanega hi nahi; hum hote to Arpan ko marne nahi
   dete, kill nullify, count nahi hoga.
-- Case 2, server andha: hacker Pochinki se School pahuncha, usi waqt server thoda andha tha (ping late aaya). Hacker School me normal khelta raha aur Arpan ko maar diya. Server ko baad me pata chal bhi jaaye (logs me dekha, ya alarm: ye seedha School pahunch gaya), par us match me Arpan mar chuka; kill discard karna PUBG me shayad nahi hota. Isliye hacker ko pehle hi roko: agle match me ghusne hi mat do. Server akela sab nahi pakad sakta: users jaldi pakadte ("ye banda kahan se aa gaya, mujhe maar diya"); 5-10 match me kai log report karein, to hum logs / location check karke ban. Client (user) bhi batata hai.
+- Case 2, server andha: hacker Pochinki se School pahuncha, usi waqt server thoda andha tha (ping late aaya). Hacker School me normal khelta raha aur Arpan ko maar diya. Server ko baad me pata chal bhi jaaye (logs me dekha, ya alarm: ye seedha School pahunch gaya), par us match me Arpan mar chuka. Isliye hacker ko pehle hi roko: agle match me ghusne hi mat do. Server akela sab nahi pakad sakta: users jaldi pakadte ("ye banda kahan se aa gaya, mujhe maar diya"); 5-10 match me kai log report karein, to hum logs / location check karke ban. Client (user) bhi batata hai.
 - Pehli soch: server ko pata lagne tak ho sakta hai hacker Arpan ko maar bhi de aur Arpan mar bhi jaaye. Par sab logs
   me likha ja raha; isse hamare paas pattern aa gaya (logs, Cassandra me); wo save kar lenge, aur agli baar us hacker
   ko match se disqualify. Baad me dekhenge: uske kills radd, agle din phir aaya to phir radd, kuch din baad match me
@@ -427,7 +425,7 @@ flowchart LR
     JUDGE --> R
     R -- "batch" --> K
     K --> C
-    LB --> PG
+    MM --> PG
     linkStyle default stroke:#8fa3c7,stroke-width:2px
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
     classDef pill fill:#f5c542,stroke:#f5c542,color:#000

@@ -25,7 +25,6 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 
    Yahan main cheez client hai: client ne guddi chalayi to guddi aage gayi,
    gaadi chalayi, goli maari.
-   CDN nahi liya (design me koi aapatti nahi). AWS ka CDN to har jagah chalta hi hoga.
 
 saath me:
   · Phone --> khula taar (WebSocket / UDP) --> LB --> India ka game server (ek match, 100 log)
@@ -85,9 +84,9 @@ Pehle sawaal: hacker ka case chahiye? (chahiye to beech match me kya karna, kada
 Numbers raat 9 baje lakhon log · ek match 100 log, 8 km x 8 km
         · server second me (maan lo) 20 baar sabki jagah -> 100 x 99 khabar har baar, sabko sab nahi bhej sakte
         · raat 10 baje hazaron match ek saath khatam -> lakhon likhai ek pal me
-        · kul 1 crore user, roz ~5 million khelte (5 million sweet spot; roz 1 crore bahut zyada).
+        · kul 1 crore user, roz ~5 million khelte.
 
-DB      likhai bahut (har goli, har kadam ke coordinate, America, India, China, Australia sab jagah), isliye
+DB      likhai bahut (har goli, har kadam ke coordinate), isliye
         Cassandra pehli pasand.
         User ki profile ke liye seedha SQL, Postgres jaisa.
         Kuch rakhna pada to Redis cache.
@@ -131,11 +130,11 @@ Match shuru = POST (Start dabaya, match me jodo). Match ke andar har baar POST n
 
 **▸ Arpan ka jawab**
 
-America wala ladka America ke server pe jaayega, uska yahan matlab nahi. PUBG me aisa hota bhi nahi ki bahar se log aayein; online bhi kholo to India ke log hi judenge. Design India tak, India ke servers pe.
+America wala ladka America ke server pe jaayega, uska yahan matlab nahi. Design India tak, India ke servers pe.
 
 PUBG me log hamesha 4-4 ke squad me baithte hain: tere 4 dost hain to tere 4 jud jaayenge. Akela hai aur match chahiye to kisi random squad me daal do jahan 3 log pehle se hain.
 
-4 zaroori bhi nahi, 2 ya 3 ka squad bhi match shuru kar sakta hai. (Raat 3 baje 37 pe atka match: ye matchmaking ki baat hai, main design ye nahi, aage badho.)
+4 zaroori bhi nahi, 2 ya 3 ka squad bhi match shuru kar sakta hai.
 
 *Technical me:* "America wala America ke server pe" = region-based matchmaking (har desh ka apna server, ping kam), "akele ko 3 wale squad me" = squad fill, "2-3 ka squad bhi chalega" = flexible squad size.
 
@@ -219,7 +218,7 @@ Server is scene ko recreate karega: goli kahan se chali, Arpan us waqt kahan tha
 
 2-3 millisecond ka delay hoga, server replay karega; agar main us waqt goli ke bilkul saamne khada tha to goli mujhe lagti hui nazar aayegi, bhale main 3 kadam aage chala gaya.
 
-Ek aur scene: saamne se goliyan chal rahi, main bhaag ke ekdum deewar ke peeche gaya, phir bhi mar gaya. Bahut baar hua, PUBG kya, GTA jaise bahut game me hota. Server ki aankhen thodi hain, wo API se, ping se baat kar raha.
+Ek aur scene: saamne se goliyan chal rahi, main bhaag ke ekdum deewar ke peeche gaya, phir bhi mar gaya. Bahut baar hua. Server ki aankhen thodi hain, wo API se, ping se baat kar raha.
 
 Goli seedhi line me chali; deewar pe lagti to server mana karta, wo deewar wala scene pata hai. Par server mujhe (delay jitna) peeche karke dekhega aur goli aayi; agar main wahan tha to goli seedhi mujhe lagi, khatam kahani.
 
@@ -245,7 +244,7 @@ Is baar ghus gaya to ghus gaya, uski koi baat mat maano, aur agli baar match me 
 **▸ Arpan ka doosra jawab (round me: ping chhoot gaya to)**
 - Pochinki se School 5-6 minute ka raasta, ye 1 second me pahunch gaya.
 - Case 1, server ne dekh liya: iske liye pattern nahi chahiye, server khud pakad lega: pehla ping Pochinki se, doosra School se = namumkin, hacker. Server ne poora raasta dekha to wo maanega hi nahi; hum hote to Arpan ko marne nahi dete, kill nullify, count nahi hoga.
-- Case 2, server andha: hacker Pochinki se School pahuncha, usi waqt server thoda andha tha (ping late aaya). Hacker School me normal khelta raha aur Arpan ko maar diya. Server ko baad me pata chal bhi jaaye (logs me dekha, ya alarm: ye seedha School pahunch gaya), par us match me Arpan mar chuka; kill discard karna PUBG me shayad nahi hota. Isliye hacker ko pehle hi roko: agle match me ghusne hi mat do. Server akela sab nahi pakad sakta: users jaldi pakadte ("ye banda kahan se aa gaya, mujhe maar diya"); 5-10 match me kai log report karein, to hum logs / location check karke ban. Client (user) bhi batata hai.
+- Case 2, server andha: hacker Pochinki se School pahuncha, usi waqt server thoda andha tha (ping late aaya). Hacker School me normal khelta raha aur Arpan ko maar diya. Server ko baad me pata chal bhi jaaye (logs me dekha, ya alarm: ye seedha School pahunch gaya), par us match me Arpan mar chuka. Isliye hacker ko pehle hi roko: agle match me ghusne hi mat do. Server akela sab nahi pakad sakta: users jaldi pakadte ("ye banda kahan se aa gaya, mujhe maar diya"); 5-10 match me kai log report karein, to hum logs / location check karke ban. Client (user) bhi batata hai.
 - Pehli soch: server ko pata lagne tak ho sakta hai hacker Arpan ko maar bhi de aur Arpan mar bhi jaaye. Par sab logs me likha ja raha; isse hamare paas pattern aa gaya (logs, Cassandra me); wo save kar lenge, aur agli baar us hacker ko match se disqualify. Baad me dekhenge: uske kills radd, agle din phir aaya to phir radd, kuch din baad match me ghusne hi mat do.
 
 *Technical me:* "server khud pakde, maane hi nahi" = server-side movement validation (server authoritative), "ping chhoota to chhalaang dikhi hi nahi" = packet loss se beech ka gap, "baad me logs dekh ke radd + ban" = offline cheat review + ban.

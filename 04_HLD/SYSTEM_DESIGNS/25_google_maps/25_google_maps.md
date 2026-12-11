@@ -44,7 +44,7 @@ batch me = [Kafka](../12_message_queue_kafka/12_message_queue_kafka.md) · pehle
  2   50 lakh phone, har 2 sec chitthi                  ->  shehar ke hisse (cell) · laal batti / highway pe kam bhejo · Kafka + worker batch
  3   upar metro 60 km/h, neeche jam                    ->  metro me jam nahi lagta: chaal se group alag (mode detection) + line se milao
  4   baaton me galat mod, Domlur ki gali               ->  lagaataar location se pakdo, aakhri point se naya raasta (rerouting)
- 5   Wilson Garden pe paas ka petrol pump, 50 lakh log  ->  shehar ke chhote tukde (cell), apne cell + padosi me dhoondho, doori se sort
+ 5   Wilson Garden pe paas ka petrol pump              ->  apna cell + padosi cell, doori se sort
  6   Hebbal underpass me net gaya                      ->  raasta + tile pehle se phone pe, guddi (GPS gaya to andaze se), net aate hi wahin se
  7   naya flyover map me nahi                          ->  phones ke traces se shak, bahut traces / satellite se pakka, tab naya edge
  8   IPL ke baad MG Road laal                          ->  jam phones se, raaste walon ka ETA dobara + "X min faster" doosra raasta
@@ -72,7 +72,7 @@ FR   user ne daala "Whitefield se Wilson Garden" -> poora raasta dikhe (2-3 raas
 
 NFR  S  scalable: ek banda nahi, crore log ek saath
      C  raasta sahi ho: sabse chhota dikhe, traffic ho to pehle pata lage (laal);
-        100% nahi ho sakta: Bangalore, Delhi, Gurgaon me haan, gaon me nahi (wahan Google ki gaadi nahi gayi)
+        100% nahi ho sakta: Bangalore, Delhi, Gurgaon me haan, gaon me nahi
      A  24/7 chale
      L  zaroori: gaadi me baitha hoon, Maps load hi hota ja raha = kis kaam ka
 ```
@@ -228,7 +228,7 @@ flowchart LR
 
 Somvaar 9 baje Bangalore me 50 lakh phone, har 2 sec ek chitthi = har second ~25 lakh. Server ke upar ek ladka baitha, neeche
 lakhon gaadi pelam pel bhej rahi, server phat gaya. Teen kaam:
-1. Shehar ko chhote hisson me baanto: Silk Board alag, Whitefield alag, Whitefield ke andar aur chhote. Har hissa alag server.
+1. Shehar ko chhote hisson me baanto: Silk Board alag, Whitefield alag, Whitefield ke andar aur chhote.
 2. Kuch badla hi nahi to kam bhejo: laal batti pe 100-200 gaadi khadi, 5 minute se truck ke peeche 1000 gaadi, hil hi nahi
    rahi; pata hai jam hai, laal dikha do, ab 10-30 sec me poochho. Seedha 10 km highway, dost seedha aa raha, use khade hoke
    nahi dekhta; har 1 km pe ek baar.
@@ -263,8 +263,7 @@ speed sadak me nahi ginni chahiye. Jinhone nahi chuna: metro me jam lag hi nahi 
 4-5 sec me hil hi nahi rahi, 5 minute ek jagah = sadak pe jam; metro wala 10 sec me Silk Board paar. Jo ek saath tez nikle
 wo metro, jo khade wo sadak; sadak ki speed sirf sadak walon se. (Metro hi kharab ho jaaye, wo alag baat.)
 
-**Asli naam:** mode detection (chaal se group alag) · map matching (point ko sadak ki line ya metro track se milaana; naya
-tukda, Claude ne joda).
+**Asli naam:** mode detection (chaal se group alag) · map matching (point ko sadak ki line ya metro track se milaana).
 
 ```mermaid
 flowchart TB
@@ -315,7 +314,7 @@ ka "paas" alag. Tu SRV Agadi hospital ke paas, tere 2 km me ek pump; doosra band
 Poore Wilson Garden ka ek bada gola banake dono ko same dikhaya to tujhe bus stand wala milega jo 2 km se zyada pad jaata.
 Isliye shehar ko chhote tukdon me todo; har user ke apne tukde aur padosi tukdon me hi dhoondho, phir doori se sort.
 
-**Asli naam:** geohash / cell (Uber, Yelp jaisa) · nearby search (apna cell + padosi cell, phir doori se sort).
+**Asli naam:** geohash / cell (Uber, Yelp jaisa) · nearby search (apna cell + padosi cell, phir doori se sort). Raaste ki doori (sadak se) aur seedhi doori alag; "paas" sadak wali doori se tay ho sakta.
 
 ```mermaid
 flowchart LR
@@ -360,7 +359,7 @@ flowchart LR
 
 ---
 
-## 7. Bellandur me naya flyover, map me hai hi nahi (Gobi desert)
+## 7. Bellandur me naya flyover, map me hai hi nahi (Google har jagah gaadi nahi bhejta)
 
 Kal naya flyover khula; map me nahi, Maps log ko neeche jam wali sadak pe dikha raha. Google har jagah apni gaadi nahi
 bhejta: phones lagaataar coordinates bhejte, neeche gaadi ruki khadi, usi coordinate pe thoda upar
@@ -392,7 +391,7 @@ flowchart LR
 Raat 11 baje Chinnaswamy se 40,000 log nikle, sabse tez MG Road (20 min) dikha, Cubbon Park 25 min. Sab MG Road gaye, 10
 minute baad wahan laal, ETA 50 min. Jam Google ki galti nahi, Google ka kaam raasta dikhana; sab ek saath pahunchte bhi
 nahi (koi tez, koi aaram se). Gaadiyan ruki to phones se turant pata: bahut saare phone ek jagah khade = laal. Jo abhi raaste
-me hain unka ETA dobara, aur "25 min faster" wala doosra raasta (Cubbon Park, 25 vs 50) dikhao; jo MG Road me ghus gaye wo U-turn le
+me hain unka ETA dobara, aur "X min faster" wala doosra raasta (Cubbon Park, 25 vs 50) dikhao; jo MG Road me ghus gaye wo U-turn le
 ke nikal sakte. Jaise peeche aate dost ko phone: "is road pe jam, doosra le".
 
 **Asli naam:** live traffic (phones ki speed) · dynamic rerouting + alternate route ("X min faster").
@@ -402,7 +401,7 @@ flowchart LR
     M["40,000 log, sab<br/>MG Road (20 min)"]:::pill --> J["MG Road laal<br/>ETA 50 min"]:::bad
     J --> P["Phones: bahut saare<br/>ek jagah khade"]:::card
     P --> E["Raaste walon ka<br/>ETA dobara"]:::card
-    E --> A["Doosra raasta dikhao:<br/>Cubbon Park, 25 min faster"]:::good
+    E --> A["Doosra raasta dikhao:<br/>Cubbon Park, X min faster"]:::good
     linkStyle default stroke:#8fa3c7,stroke-width:2px
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
     classDef pill fill:#f5c542,stroke:#f5c542,color:#000
@@ -439,7 +438,7 @@ flowchart LR
     A -- "har kuch sec<br/>location + speed" --> K["Kafka<br/>(cell ke hisaab se)"]:::card
     K --> W["Worker: har sadak ki speed<br/>metro / jam alag + pattern"]:::card
     W -- "wazan badlo" --> G
-    K --> NR["Worker: naya raasta?<br/>shak -> pakka (satellite / gaadi)"]:::card
+    A -- "phone ki location" --> NR["Naya raasta pakdo: traces se shak,<br/>satellite / bahut log = pakka"]:::card
     NR -- "naya edge" --> G
     S3[("S3: tile")]:::card --> CDN["CDN"]:::card
     CDN -- "GET /tile/z/x/y" --> A
