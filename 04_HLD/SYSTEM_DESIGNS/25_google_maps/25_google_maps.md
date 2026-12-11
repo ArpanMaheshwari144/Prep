@@ -68,12 +68,12 @@ NFR  System kaise chale? SCALD:
 
 Google Maps pe chala ke (Arpan, 10-Dec):
 ```
-FR   user ne daala "Whitefield se Wilson Garden" -> poora raasta dikhe (2-3 raaste)
+FR   user ne daala "Whitefield se Wilson Garden" -> use sabse tez, sabse kam traffic wala raasta dikhe (2-3 raaste)
 
-NFR  S  scalable: ek banda nahi, crore log ek saath
-     C  raasta sahi ho: sabse chhota dikhe, traffic ho to pehle pata lage (laal);
-        100% nahi ho sakta: Bangalore, Delhi, Gurgaon me haan, gaon me nahi
-     A  24/7 chale
+NFR  S  scalable: billion user pe na toote, crore log ek saath chala rahe
+     C  "raasta hamesha sahi" ka vaada nahi (log Google ke raaste pe kahin aur pahunche, news me aata);
+        C ka matlab: jo raasta dikhe usme sach me tezi ho, traffic kam ho, traffic ho to pehle pata lage (laal)
+     A  24/7 chale, gola ghoomta na rahe
      L  zaroori: gaadi me baitha hoon, Maps load hi hota ja raha = kis kaam ka
 ```
 

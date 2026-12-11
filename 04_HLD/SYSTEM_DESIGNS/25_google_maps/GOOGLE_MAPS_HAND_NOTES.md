@@ -55,12 +55,12 @@ Round me sabse pehle ye, phir FR / NFR isi se. (Pehle se aaya: shehar ke hisse =
 
 Google Maps pe chala ke (Arpan, 10-Dec):
 ```
-FR   user ne daala "Whitefield se Wilson Garden" -> use poora raasta dikhe (2-3 raaste)
+FR   user ne daala "Whitefield se Wilson Garden" -> use sabse tez, sabse kam traffic wala raasta dikhe (2-3 raaste)
 
-NFR  S  scalable: ek banda nahi, crore log ek saath chala rahe
-     C  raasta sahi ho: 2-3 raaste, sabse chhota dikhe, traffic ho to pehle pata lage (laal ho jaaye);
-        100% sahi nahi ho sakta: Bangalore, Delhi, Gurgaon jaise shehar me ho sakta, gaon me nahi
-     A  24/7 chale
+NFR  S  scalable: billion user pe na toote, crore log ek saath chala rahe
+     C  "raasta hamesha sahi" ka vaada nahi (log Google ke raaste pe kahin aur pahunche, news me aata);
+        C ka matlab: jo raasta dikhe usme sach me tezi ho, traffic kam ho, traffic ho to pehle pata lage (laal)
+     A  24/7 chale, gola ghoomta na rahe
      L  zaroori: gaadi me baitha hoon, Maps load hi hota ja raha, raasta dikh nahi raha = kis kaam ka
 
 Numbers  ~100 crore log roz (DAU, mota andaza); bahut bada system.
