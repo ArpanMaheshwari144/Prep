@@ -53,14 +53,11 @@ scan chahiye? Jo "haan" aaye wahi tukda bolo.
         | parchi    |     sync job: DB vs S3 milao, bina parchi wali file S3 se hatao
         +-----------+
 
-India ka app hai, isliye CDN ki baat nahi.
-
  1   server khud sab kare, 10 min spinner  ->  chai pi aao: line (Kafka + worker), status DB; magic bytes + scan
  1b  bheed badhi, kahan tootega            ->  LB + server; DB pe cache + index pehle, shard aakhri (mehnga)
  2   2 TB hamare server se, net gaya       ->  seedha S3, tukdon me, sirf baaki dobara; safai (multipart, lifecycle)
  3   S3 kaise maane ye hamara user         ->  receptionist JWT dekh ke token de (presigned URL); size had
  3b  10 GB upload, token beech me khatam   ->  har tukde ka apna token (presigned per part)
- 3c  scan upload ke baad hi? pehle kyun nahi ->  token se pehle chhota check (naam / type / size / quota); asli scan S3 ki temp jagah pe, CLEAN pe asli
  4   file S3 me aayi, server ko pata nahi  ->  S3 bataye "aa gayi" -> DB status + Kafka me scan (event notification)
  4b  UPLOADED likha, scan se pehle gira    ->  UPLOADED ke saath vasiyat (outbox = DB table, + relay)
  4c  S3 ne "aa gayi" do baar / ulta        ->  parchi + apna thappa (idempotency, sequencer / version)
@@ -80,6 +77,7 @@ India ka app hai, isliye CDN ki baat nahi.
  8b  bahar wala scanner 1 ghante se chup   ->  ruk ke dobara, phir insaan ko alert (retry + backoff, DLQ); link band
  8c  ek aur raasta: scanner pe nazar       ->  har 5-10 sec health check, 3 fail = dead, doosra scanner + alert
  8d  complete kabhi aaya hi nahi           ->  pehle temp jagah, pass pe asli; bekaar files lifecycle / sweeper hataye
+ 8e  scan upload ke baad hi? pehle kyun nahi ->  token se pehle chhota check (naam / type / size / quota); asli scan S3 ki temp jagah pe, CLEAN pe asli
  9   ek hi file lakhon baar, bill double   ->  file ke maal se number, register me ho to upload nahi (content hash, dedup)
  9b  S3 khud dedup kyun nahi karta         ->  S3 ka bill GB pe, uska fayda; dedup hamari zimmedari
  9c  Priya wahi meme, list me nahi dikha   ->  upload mat roko, uske naam row, purani file pe bhejo (cross-user dedup)
@@ -124,8 +122,8 @@ Numbers 50 million user, 25 million roz, file 5-20 GB -> ye data hamare server /
 
 ```
 API     POST   /files                -> fileId + presigned URL (tukdon ke); pehle naam / type / size check
-        GET    /files/{id}/status    -> UPLOADING / SCANNING / CLEAN
-        GET    /files/{id}/download  -> link sirf CLEAN pe, sirf maalik ko
+        GET    /files/{id}/status    -> UPLOADING / UPLOADED / VALIDATING / CLEAN / INFECTED
+        GET    /files/{id}/download  -> link sirf CLEAN pe, sirf maalik / jisse share hui
         DELETE /files/{id}           -> sirf apni parchi hatao
 ```
 
@@ -435,13 +433,13 @@ lo hi mat = INFECTED -> file hatao (quarantine / delete) + user ko batao.
 **Maan lo bahar wala scanner 1 ghante se jawab hi nahi de raha, Ravi ki file "scan baaki" pe atki:** Ye wahi Notification wali company ki kahani hai. Scanner hamara nahi, bahar ka hai, to wo chup bhi ho sakta hai. Thodi der ruk ke dobara bhejo; do-teen baar bhi chup rahe to file ko dead letter queue me daal do aur insaan ko alert, investigate karo, taaki baaki files ki line na atke. Tab tak file "scan baaki" pe hi rahegi aur link band rahega, kyunki bina scan ke file kisi ko dena khatra hai. Ravi ko app pe dikhao "file jaanch me hai".
 **Asli naam:** dobara try = retry with backoff, dead letter queue = DLQ + alert (scan wali tez line se alag), link band = CLEAN tak download nahi (fail-closed).
 
-**Maan lo complete aaya hi nahi:** file pehle temporary jagah, pass ho tab asli jagah.
-**Asli naam:** quarantine / temp prefix.
+**Maan lo complete aaya hi nahi:** file pehle temporary jagah, pass ho tab asli jagah. Aur S3 ka lifecycle rule purani temporary aur adhoori multipart files apne aap clean kar dega, ya sweeper job bekaar files hata de.
+**Asli naam:** quarantine / temp prefix, lifecycle rule / sweeper.
 
 **Ek aur jawab (Arpan, 5-Dec round): scan upload ke baad hi? pehle thoda scan nahi kar sakte, third party pehle bata de?:** Saath me nikla: (1) token dene se pehle chhota check: phone naam / type / size batata, server wahi dekh ke turant mana kar de (had se badi, exe allowed nahi, quota khatam); sasta, par phone jhooth bol sakta, isliye akela kaafi nahi; asli scan file aane ke baad hi. (2) asli scan ke liye file S3 ki temporary jagah me; CLEAN aaya to asli jagah + link khule, virus nikla to wahin se hatao. Ye Arpan ka hi purana jawab (kadam 8: "pehle temporary jagah, pass ho tab asli"). Bahar ke scanner pe upload se PEHLE bhejna = 10 GB pehle uske server se guzre, wahi 2 TB wali dikkat.
 **Asli naam:** pre-upload validation (metadata / quota) + quarantine prefix, CLEAN pe promote.
 
-**Isi pe ek aur raasta (scanner pe health check):** Scanner pe health check lagao, jaise LB me karte the: har 5-10 second dekho wo theek hai ya nahi. Teen baar jawab nahi aaya to use dead maan lo aur doosre scanner pe bhejo, taaki ek scanner pe sab na tike. Scanner wali company ko alert bhejo, aur kyun gira wo logs (CloudWatch / Papertrail) se pata chalega.
+**Isi pe ek aur raasta (scanner pe health check):** Scanner pe health check lagao, jaise LB me karte the: har 5-10 second dekho wo theek hai ya nahi. Teen baar jawab nahi aaya to use dead maan lo aur doosre scanner pe bhejo, taaki ek scanner pe sab na tike. Scanner wali company ko alert bhejo, aur kyun gira wo logs se pata chalega.
 **Asli naam:** health check + had (3 fail = dead), backup scanner, alert + logs.
 
 ```mermaid
@@ -475,6 +473,9 @@ ya server), wo alag baat; design ko bas ek number chahiye jisse pata chale file 
 
 **Asli naam:** file ke maal se number = content hash (jaise SHA-256), register me milaan = deduplication.
 
+**Maan lo S3 khud dedup kyun nahi karta:** S3 ka paisa GB pe, jitna GB utna bill, uska to fayda hi hai.
+**Asli naam:** S3 ka bill = jitni jagah (GB-month), dedup hamari zimmedari.
+
 **Maan lo Priya wahi viral meme daalti hai jo Ravi sabse pehle daal chuka, number register me mila, upload ruka, par Priya ki list me meme nahi:** Priya
 alag user hai (alag login, alag userId), uska upload mana nahi. Pehle uske hisaab me dekho, usne ye file kabhi daali? Nahi.
 Phir poore DB me: file pehle se hai. To Priya ko "upload ho gaya" dikhao, aur download pe usi purani meme pe bhej do.
@@ -489,16 +490,11 @@ ka, ye Priya ka). Ravi delete kare to sirf Ravi ki row jaaye; pehle dekho file a
 to file rahe. Aakhri wala (Priya) bhi delete kare tab S3 se.
 **Asli naam:** reference counting (kitne user is file ko pakde hain; ginti 0 tabhi S3 se safai).
 
-**Ek aur jawab (Arpan, 5-Dec round): Maan lo Ravi ne apna meme delete kiya:** Sirf Ravi ki parchi DB se hatao, ab Ravi ko meme nahi dikhega. Priya, Preeti, Amit, Jaya, sabki pasand Nirma: unke liye file wahin rahegi.
+**Ek aur jawab (Arpan, 5-Dec round): Maan lo Ravi ne apna meme delete kiya:** Sirf Ravi ki parchi DB se hatao, ab Ravi ko meme nahi dikhega. Priya, Preeti, Amit, Jaya: unke liye file wahin rahegi.
 **Asli naam:** sirf us user ki row (kadam 9d).
 
 **Ek aur jawab (Arpan, 5-Dec round): Maan lo saare 10 lakh ne delete kar diya, file S3 me padi, bill lag raha:** S3 khud kuch nahi jaanta, wo bas ek dabba hai, use batana padta hai. Har 7-10-25 din me ek sync job (cron job) chalao: DB ki list dekho aur S3 se milao; jis file ki DB me koi parchi nahi, use S3 se hatao. Mall jaisa hai: 3-4 logon ko list deke bhejo, wo maal milaayein, aur jo nahi hona chahiye wo hatayein.
 **Asli naam:** sync job = orphan cleanup (ek aur raasta; pehle wala = reference counting, kadam 9d).
-
----
-
-**Maan lo S3 khud dedup kyun nahi karta:** S3 ka paisa GB pe, double rakhe to double bill, business model wahi.
-**Asli naam:** S3 billing = GB-month.
 
 ```mermaid
 flowchart TB

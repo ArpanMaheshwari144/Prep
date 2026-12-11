@@ -99,7 +99,7 @@ NFR  System kaise chale? SCALD:
 Twitter pe chala ke:
 ```
 FR   tweet karo (text, photo / video) · jinko follow karte unke tweet feed me · kisi ko follow karo
-NFR  S  50 crore user, Virat ke 10 crore follower, tab bhi feed chale
+NFR  S  50 crore user, Virat ke 27 crore follower, tab bhi feed chale
      C  net gaya, dobara dabaya, to bhi tweet ek hi baar post ho
      A L  feed hamesha khule aur tez; naya tweet 2-5 sec baad dikhe to chalega
      D  tweet post hua to kabhi na khoye
@@ -123,9 +123,7 @@ API     POST  tweet        -> tweet / photo / video
 
 Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua.
 
-Instagram bhi yahi karta: main kisi ko follow nahi karta tha phir bhi bahut kuch aata; GTA 6 baar-baar search kiya to GTA 6 aane laga.
-
-*Technical me:* "khaali page nahi, trending dikhao" = cold start / recommendation (follow ke alawa), "jo search kiya wahi aane laga" = interest se ranking, "scroll me dohrav nahi" = cursor (kadam 18).
+*Technical me:* "khaali page nahi, trending dikhao" = cold start / recommendation (follow ke alawa), "scroll me dohrav nahi" = cursor (kadam 18).
 
 
 &nbsp;
@@ -178,7 +176,7 @@ Baar-baar DB jaana padta. Mere 10 dost hain, wo 10 dost 3 logon ko follow kar ra
 
 **▸ Ek aur misaal (Arpan, 2-Dec round)**
 
-**Arpan:** Mere 100 follower hain to sabki feed me daal do, ye chutkiyon ka kaam hai. Papa bolein 10 ghar khabar pahunchao to pahuncha dunga; 1000 ghar bolein to ek group bana dunga, sab wahin se padh lein. Virat ke 10 crore follower hain: wahan fan-out mat karo, ek jagah likh do, jo khole wahin se padhe.
+**Arpan:** Mere 100 follower hain to sabki feed me daal do, ye chutkiyon ka kaam hai. Papa bolein 10 ghar khabar pahunchao to pahuncha dunga; 1000 ghar bolein to ek group bana dunga, sab wahin se padh lein. Virat ke 27 crore follower hain: wahan fan-out mat karo, ek jagah likh do, jo khole wahin se padhe.
 
 
 ████████████████████████████████████████████████
@@ -233,7 +231,7 @@ Us waqt wo cheez famous ho gayi to log aayenge. Use alag-alag machine pe baant d
 
 **▸ Ek aur jawab (Arpan, 2-Dec round)**
 
-**Arpan:** Virat ke 10 crore follower hain: ek Redis itna nahi jhelega, to uski kai copy rakho. India me fan zyada hain to paas ke edge pe rakho. Edge chhote hote hain, isliye wahan sirf garam cheez rakho (world cup wala tweet); saal purana tweet koi maange to use le aao.
+**Arpan:** Virat ke 27 crore follower hain: ek Redis itna nahi jhelega, to uski kai copy rakho. India me fan zyada hain to paas ke edge pe rakho. Edge chhote hote hain, isliye wahan sirf garam cheez rakho (world cup wala tweet); saal purana tweet koi maange to use le aao.
 
 **▸ Maan lo Kohli ne "Inida" likh ke 10 second me "India" kar diya, kuch copies purana dikha rahi.**
 
@@ -396,7 +394,7 @@ To 2-3 chhotu extra bhej do, madad kar lein, feed taiyaar ho jaayegi aur log sub
 
 **Arpan:** Har chhotu ke paas ek parchi hogi: mera kaam yahan tak ho gaya. Sabko bol diya "apne kaam ka hamesha track rakho", kyunki kisi din bimaar pad gaye, ekdum kuch ho gaya, to main aaunga, kaise dekhunga kaam kahan tak hua.
 
-Wo track DB me, Redis me, kahin bhi; technical naam me nahi jaate, problem kaise samajh rahe wo dekhte hain. Kisi ne 5 kiye, kisi ne 7, kisi ne 10, sab likhte gaye. Worker / consumer 7 ne likh diya "30 khatam".
+Wo track DB me, Redis me, kahin bhi. Kisi ne 5 kiye, kisi ne 7, kisi ne 10, sab likhte gaye. Worker / consumer 7 ne likh diya "30 khatam".
 
 Naye chhotu ko kaha pehle iski parchi dekho, isne kahan tak khatam kiya; 31 pe lag jaao, 10 tu sambhal, 10 tu sambhal, kaam jaldi nipta do.
 
@@ -419,7 +417,7 @@ Naye chhotu ko kaha pehle iski parchi dekho, isne kahan tak khatam kiya; 31 pe l
 
 *Technical me:* "bas file" = tukde CDN se seedhe (static), "bookmark" = phone ka player khud yaad rakhta kahan hai, "51 khud palto" = manifest se agle tukde ka link, server sirf shuru me ek baar (manifest + link).
 
-**Arpan:** Baat 10-20 crore ki nahi. AWS jaise server bahut kuch sambhal lete hain, dikkat wo nahi. Baat ye hai ki kaam kahan aasaan ho sakta hai. Yahan phone pe aasaan ho gaya to wahin kar diya. Kisi ne phone ka socha hi na hota to wahi bachche wala tareeka chal raha hota. Dikkat aayi, solution ban gaya.
+**Arpan:** Baat ye hai ki kaam kahan aasaan ho sakta hai. Yahan phone pe aasaan ho gaya to wahin kar diya.
 
 *Technical me:* "kahan aasaan" = kaam wahan karo jahan sabse sasta + seedha (yahan client), server pe bojh + kharcha bina wajah nahi.
 
@@ -448,7 +446,7 @@ Samundar paar kyun? Europe wala dost bole "video mere Europe me aa jaaye". Iski 
 
 **▸ Maan lo tukde CDN se seedha jaate hain, CDN ko allow list pata hi nahi, aur link leak ho gaya.**
 
-**Arpan:** CDN ke paas bhi taala-chaabi ho, har request US tak nahi jaayegi. In 10 ki user id do: ye 10 aayein to link do, nahi to mat do. Aur link ki umar 5 minute, uske baad kisi ke liye nahi khulega. Leak bhi hua to 11wa nahi ghusega. Mohar kaise jaanchi jaati, wo AWS ka kaam.
+**Arpan:** CDN ke paas bhi taala-chaabi ho, har request US tak nahi jaayegi. In 10 ki user id do: ye 10 aayein to link do, nahi to mat do. Aur link ki umar 5 minute, uske baad kisi ke liye nahi khulega. Leak bhi hua to 11wa nahi ghusega.
 
 *Technical me:* "CDN ke paas bhi taala" = CDN signature jaanchta (signed URL / cookie), "10 user id" = server allow list dekh ke hi link deta, "5 minute umar" = short expiry. Hamara faisla: kisko aur kitni der ka.
 
@@ -469,12 +467,6 @@ Mere paas ek mota register hai, sab likha hua. 1,00,000 page me dhoondhna time l
 
 *Technical me:* tweet store me deleted flag (soft delete); kuch second purana dikhna = eventual consistency; "deleted" ki patti = tombstone; 8000 dabbe saaf nahi karne padte.
 
-**▸ Arpan ki ek aur misaal (Elon)**
-
-**Arpan:** Elon kabhi tweet karta hai, phir delete kar deta hai; thodi der ke liye dikh jaata hai, isi beech log screenshot le lete hain. Yahi hota hai.
-
-*Technical me:* delete ke baad kuch der dikhna = eventual consistency.
-
 
 ████████████████████████████████████████████████
 
@@ -482,7 +474,7 @@ Mere paas ek mota register hai, sab likha hua. 1,00,000 page me dhoondhna time l
 
 **▸ Arpan ka jawab**
 
-Ye ek tarah recommendation hi hai. Peeche kaunsa algorithm / machine learning, wo design ka hissa nahi. Par main roz Amit ki photo like kar raha, baaki 40 ko bas dekh ke chhod deta. Instagram roz dekh raha ki ye ladka Amit ko like karta, to pehli photo Amit ki dikhayega. YouTube me bhi same: MrBeast ki video roz dekhun to wahi suggest karega. Unka kaam hi yahi: main jitni der rahun, unki kamaai badhe.
+Ye ek tarah recommendation hi hai. Peeche kaunsa algorithm / machine learning, wo design ka hissa nahi. Par main roz Amit ki photo like kar raha, baaki 40 ko bas dekh ke chhod deta. Instagram roz dekh raha ki ye ladka Amit ko like karta, to pehli photo Amit ki dikhayega.
 
 *Technical me:* "jisse zyada judta wo pehle" = ranking (kisse baat karta, post kitni nayi, likes), "algorithm design ka hissa nahi" = ranking model alag; hum list dete, ranked list lete. Netflix 6 ("tere liye") se juda.
 
@@ -511,7 +503,7 @@ Refresh pe purani post dobara aa sakti hai, Instagram ka kaam hi engage rakhna, 
 Sabse pehle to ye bolunga ki thodi der leader se padhwa do. Interviewer cross-question karega: leader pe bahut bojh padega, phir? To phir neeche wala (do pe likho, do se padho).
 
 *Technical me:* "thodi der leader se padhwa do" = naya likhne ke baad kuch der read leader se (read-your-writes / leader read), "leader pe bojh" = trade-off: saari read leader pe = leader garam, isliye phir quorum.
-"Thodi der" kitni: andaza nahi; copy khud bataye kahan tak pahunchi, uski likhai tak aa gayi to copy se, nahi to leader se (banking kadam 9).
+"Thodi der" kitni: copy khud bataye kahan tak pahunchi, uski likhai tak aa gayi to copy se, nahi to leader se (banking kadam 9).
 
 **Arpan (phir):** Ye to pehle kar rakha hai: do pe likho, do se padho. 3 copy hain, update kisi me bhi ja sakta hai. Maan le DB shard karke ek leader aur neeche 3 copy rakhi. Leader ne "mast DP" likha, wo copy pe jaa raha.
 
@@ -520,7 +512,7 @@ Jab tak leader aur kisi 2 copy ne rakh nahi liya, tab tak usko pura mano hi mat.
 Aur Twitter me to humne Cassandra lagaya hai, Cassandra ye apne aap karta hai (andar consistent hashing bhi).
 Instagram pe bhi yahi hota: profile photo update ki, turant refresh kiya to purani photo dikhi, thodi der baad nayi.
 
-*Technical me:* "do pe likho, do se padho" = quorum (3 copy me W = 2, R = 2, W + R > 3, isliye padhne wali do me se ek me naya reply zaroor), "leader aur 2 copy ne rakh liya tabhi pura mano" = write tabhi OK jab 2 copy ne haan bola (ack), "Cassandra apne aap karta" = Cassandra me koi leader nahi, quorum ka level khud set hota (QUORUM read / write), URL kadam 9-10 wala hi. Instagram me "photo update ki, refresh pe purani" = replication lag (nayi photo leader me, refresh pe padhna copy se jo abhi peeche).
+*Technical me:* "do pe likho, do se padho" = quorum (3 copy me W = 2, R = 2, W + R > 3, isliye padhne wali do me se ek me naya reply zaroor), "leader aur 2 copy ne rakh liya tabhi pura mano" = write tabhi OK jab 2 copy ne haan bola (ack), "Cassandra apne aap karta" = Cassandra me koi leader nahi; quorum ka level hum query pe set karte (QUORUM read / write), phir ye kaam wo khud karta, URL kadam 9-10 wala hi. Instagram me "photo update ki, refresh pe purani" = replication lag (nayi photo leader me, refresh pe padhna copy se jo abhi peeche).
 
 
 ████████████████████████████████████████████████
@@ -534,8 +526,6 @@ Twitter engagement ke hisaab se dekhna hai. Koi banda naya-naya join kiya, kisi 
 Use trending dikhaunga: aaj ye hua, wo hua, jisse engagement bane.
 
 Instagram bhi same karta: main kisi ko follow nahi karta, phir bhi bahut cheezein aati hain; jaise-jaise engagement hua, maine follow karna shuru kiya, ab wahi dikhata. Google pe GTA 6 baar-baar search kiya to GTA 6 ka aane laga.
-
-Twitter aur Instagram almost same algorithm pe: engagement rakhna.
 
 Ek ko follow kiya, uska ek hi tweet dikha diya to Twitter ka revenue kat jaayega; us waqt Elon Musk, Bill Gates kisi ka bhi suggest karunga, beech-beech me random tweet bhi.
 Ravi ka case alag: wo 1000 logon ko follow karta, unke tweet kabhi khatam nahi, wo apna dekhta rahega. Baat unki hai jo 1-2 logon ko follow karte aur jinhone 1-2 tweet kiye.

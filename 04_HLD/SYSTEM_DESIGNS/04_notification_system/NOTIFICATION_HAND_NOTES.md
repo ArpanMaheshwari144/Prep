@@ -66,7 +66,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 
 ████████████████████████████████████████████████
 
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -242,10 +242,10 @@ OTP nahi hai, festive sale ka message hai, to thoda ruk jao, 15-30 second late g
 *Technical me:* "30 second me haan / na, uptime kitna" = SLA + timeout threshold, "timeout = pata nahi gaya ya nahi" (error nahi), "OTP turant doosri company" = failover, "2 OTP chalega, ek hi code" = idempotent OTP (same code dono SMS me), "sale wala ruk sakta" = priority ke hisaab se retry.
 Aur agar company (business) ko pakka ek hi OTP chahiye?
 
-Onboarding pe SMS company se terms me hi tay kar lo, jaise AWS ka SLA hota (uptime kam hua to paisa credit): "30 second me jawab chahiye; 30 second me nahi bheja to tum apni taraf fail maan lo, mat bhejna, aur hume fail wapas bata do, taaki main turant doosri company pe bhej sakun." Yahan cheez hamare haath me kam hai, baat SMS company ke server pe ho rahi, to unse pehle hi sab maalum kar lo.
+Onboarding pe SMS company se terms me hi tay kar lo: "30 second me jawab chahiye; 30 second me nahi bheja to tum apni taraf fail maan lo, mat bhejna, aur hume fail wapas bata do, taaki main turant doosri company pe bhej sakun." Yahan cheez hamare haath me kam hai, baat SMS company ke server pe ho rahi, to unse pehle hi sab maalum kar lo.
 
-*Technical me:* "30 second me nahi bheja to mat bhejna" = message validity period (TTL / expiry), "terms me tay, paisa credit" = SLA, "fail wapas bata do" = failure callback.
-Par perfect system nahi banta. Company ki line me pada SMS khud fail ho jaayega, par agar wo aage Jio / Airtel tak chala gaya, to wahan hum kuch nahi kar sakte, wo hamara area nahi, out of scope. Ya to Google jaisa sab apne paas rakho, ya third party rakho to kahin na kahin kuch tootega, isliye "2 OTP chalega, ek hi code" bhi saath rakho.
+*Technical me:* "30 second me nahi bheja to mat bhejna" = message validity period (TTL / expiry), "terms me tay" = SLA, "fail wapas bata do" = failure callback.
+Company ki line me pada SMS khud fail ho jaayega, par agar wo aage Jio / Airtel tak chala gaya, to wahan hum kuch nahi kar sakte; isliye "2 OTP chalega, ek hi code" bhi saath rakho.
 
 *Technical me:* message ki umar (TTL): itni der line me pada raha to bhejo hi mat; carrier tak chala gaya to wapas nahi aata.
 
@@ -343,9 +343,9 @@ Jaise mere paas 10 log hain, maine kaam diya: tu iske ghar jaa, tu iske ghar. Pa
 
 *Technical me:* "serious ki line alag" = OTP / order ki alag high-priority line (topic) aur uske alag worker / consumer, "parchi wale apni line me" = promo ka alag topic. Promo ki line kitni bhi lambi ho, OTP ki line pe asar nahi.
 
-**Arpan (Kafka me kaise):** Kafka me priority hoti nahi, isliye alag topic, alag worker pool. Java ki PriorityBlockingQueue sirf ek process ke andar chalti, distributed me nahi. Warna OTP SMS peeche atkenge.
+**Arpan (Kafka me kaise):** Kafka me priority hoti nahi, isliye alag topic, alag worker pool. Warna OTP SMS peeche atkenge.
 
-*Technical me:* Kafka me message priority nahi -> priority = alag topic + alag consumer group; PriorityBlockingQueue = ek JVM tak.
+*Technical me:* Kafka me message priority nahi -> priority = alag topic + alag consumer group.
 
 
 ████████████████████████████████████████████████
@@ -355,7 +355,7 @@ Jaise mere paas 10 log hain, maine kaam diya: tu iske ghar jaa, tu iske ghar. Pa
 **▸ Arpan ka jawab**
 
 Wo baar-baar wahi cheez padh raha hai, use apne paas rakh lo. Diwali pe sabko ek hi offer jaata hai, "Diwali 50% off", sabko wahi message. Mote register pe baar-baar kyun jaun? Main apne paas rakh lunga: le, ye ek hi tera hai, isme bas naam badalna hai, bhejta ja.
-User ki pasand uski settings hai, wo DB me hai, DB se hi uthayenge. Hamari company bhi aise hi karti hai, email template banate waqt code DB se khud padh leta hai. Crore users hain, sabki setting cache me kaise rakhenge. OTP itna late nahi hoga, kyunki OTP ki priority pehle se set hai, worker / consumer bhi hain, rate limit bhi hai. Baad me kabhi lage ki faltu queries bahut badh gayi, tab sochunga cache me rakhun, aur tab har user ke liye.
+User ki pasand uski settings hai, wo DB me hai, DB se hi uthayenge. Crore users hain, sabki setting cache me kaise rakhenge. OTP itna late nahi hoga, kyunki OTP ki priority pehle se set hai, worker / consumer bhi hain, rate limit bhi hai. Baad me kabhi lage ki faltu queries bahut badh gayi, tab sochunga cache me rakhun, aur tab har user ke liye.
 
 *Technical me:* mota register = DB · "ek hi saancha apne paas, bas naam badlo" = template cache, "settings DB se hi" = user preference DB se, "OTP ki priority pehle se" = OTP ki alag line, "queries badhi tab cache" = naap ke hi preference cache.
 

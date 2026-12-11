@@ -179,7 +179,7 @@ Koi dabba "khatam" nahi hota, nayi key purane me bhi aati rehti hai, aur dhoondh
 
 (Mera do kamre wala tareeka bhi kahin chalta hai, par beech wale aadmi ko crore key ka hisaab yaad rakhna padega, aur har request ek kadam extra.)
 
-*Technical me:* dabba = cache ki ek machine · "bank locker, ek-ek karke bharna + beech ka aadmi" = range partitioning + lookup / directory, "saare ek saath bharte" = hash se barabar baant.
+*Technical me:* dabba = cache ki ek machine · "bank locker, ek-ek karke bharna + beech ka aadmi" = lookup / directory se baantna, "saare ek saath bharte" = hash se barabar baant.
 
 **▸ Maan lo ring ke saare dabbe phir bhar gaye**
 
@@ -253,9 +253,9 @@ Nahi aaya to unme se ek aadmi pakdunga: ae bhai tu idhar aa, mote register pe ja
 
 **▸ Maan lo wo ek chhotu DB pe jaake atak gaya, DB zinda hai par bojh se bahut dheema, 2 minute ho gaye. Baaki 9,999 kab tak rukenge?**
 
-**Arpan:** Yahan dikkat chhotu ki nahi, DB ki hai, to ilaaj bhi DB ka. 10-15 chhotu aur bhejne ka fayda nahi, wo bhi dheeme DB pe atkenge. Padhne wale zyada hain to DB ki 2-3 copy bana do: ek primary jo likhta hai, baaki padhne ke liye. Chhotu ne dekha ye copy dheemi hai, to use chhod ke doosri pe jaaye, wahan se jaldi jawab mila, cache me rakha, aur 9,999 sab free, cache se utha ke le gaye. Copy sync karna AWS (RDS) ka kaam hai, hamara nahi.
+**Arpan:** Yahan dikkat chhotu ki nahi, DB ki hai, to ilaaj bhi DB ka. 10-15 chhotu aur bhejne ka fayda nahi, wo bhi dheeme DB pe atkenge. Padhne wale zyada hain to DB ki 2-3 copy bana do: ek primary jo likhta hai, baaki padhne ke liye. Chhotu ne dekha ye copy dheemi hai, to use chhod ke doosri pe jaaye, wahan se jaldi jawab mila, cache me rakha, aur 9,999 sab free, cache se utha ke le gaye.
 
-*Technical me:* "DB ki copy, padhne ke liye" = read replica, "dheemi copy chhod ke doosri pe" = timeout + retry on another replica, "sync AWS ka kaam" = managed replication (RDS).
+*Technical me:* "DB ki copy, padhne ke liye" = read replica, "dheemi copy chhod ke doosri pe" = timeout + retry on another replica.
 
 Isi Maan lo me aur neeche (saari copy bhi dheemi): Pehle replica se serve karne ki koshish. Wo bhi dheemi, to thodi der ke liye purani (stale) jaankari dikha do.
 
@@ -287,7 +287,7 @@ Range ke andar wala, jaise 500, nahi mila to null de do; null ka kya karna wo us
 
 **Arpan:** Beech ki row delete ho gayi (user ne account hataya, ya save fail hua to number chhoot gaya) to ye normal hai, galti nahi; wahi null wala raasta, parchi pe "500 = null".
 
-*Technical me:* auto-increment, isliye range check chalta; beech ka delete = data fix.
+*Technical me:* auto-increment, isliye range check chalta; beech ka delete = normal gap (wahi null wala raasta).
 
 
 ████████████████████████████████████████████████

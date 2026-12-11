@@ -78,7 +78,11 @@ saath me:
  6g2 refund ke do event                            ->  "shuru" = REFUND_PENDING, "poora" = REFUNDED
 ```
 
-Arpan: FR me wo jo BookMyShow karta hai: seat book karna, pay karna, ek seat do ko nahi. NFR wo jo hum engineer ki tarah dekhte: Redis, replica, kai server, load balancer, kuch atke nahi; koi line me aaya aur bahut der khada raha, uski parchi khatam ho gayi aur bina pay kiye chala gaya, 8 minute khade rehne ka fayda hi nahi hua, aisa na ho. Paisa lautana PSP ka kaam hai; hamara kaam bas refund maangna aur DB me hisaab rakhna (REFUND_PENDING, pakka jawab pe REFUNDED).
+Arpan: NFR wo jo hum engineer ki tarah dekhte: Redis, replica, kai server, load balancer, kuch atke nahi; koi line me aaya aur bahut der khada raha, uski parchi khatam ho gayi aur bina pay kiye chala gaya, 8 minute khade rehne ka fayda hi nahi hua, aisa na ho. Paisa lautana PSP ka kaam hai; hamara kaam bas refund maangna aur DB me hisaab rakhna (REFUND_PENDING, pakka jawab pe REFUNDED).
+
+**Shard pe (Arpan):** BookMyShow me shard nahi, partition kar do. Shard ki ek keemat hai, shard karna matlab apni aisi-taisi karwana. AWS jaise bahut bade platform, ya bank jo sab jagah faila hai, wahan shard keh sakte. BookMyShow India me bahut bada bhi ho to partition kar lo, thoda indexing laga do. Shard bahut alag duniya hai; hum aise hi bol dete "shard kar do", par companiyan 10 baar sochti hain.
+
+**FR dobara, chain dekh ke (Arpan):** FR wo jo BookMyShow asal me karta hai. Chain me har baar seat dekhna, rokna, pay karna, book karna hi ho raha. To FR ke liye dikkat dekhne ki zaroorat nahi: seat dekho, seat hai to book karo, book kiya to paise kaato, paise kate to seat do, bas.
 
 ## FR / NFR / Numbers (interview me pehle 2 minute)
 
@@ -113,7 +117,7 @@ Shard   nahi: shard ki keemat badi hai, companiyan 10 baar sochti hain. Bada ho 
 API     (Arpan: "teen API bahut hai, aur kuch to hai nahi")
         GET  seat map   -> poori seat mapping lo (kaun khaali, kaun bhari)          (FR 1)
         POST seat book  -> kaunsi seat book ki (seat roko, parchi lagi)             (FR 2)
-        POST payment    -> paisa kaato (PSP), kata to seat do                       (FR 3, 4)
+        POST payment    -> paisa kaato (PSP), kata to seat do                       (FR 3)
 ```
 
 ---
@@ -129,8 +133,8 @@ ye Arpan ko milegi, kisi aur ko nahi." Doosra counter wala dekhta hai "achha, ya
 bech nahi sakta", aur ladke ko bol deta hai "tu ja bhai, seat book ho gayi".
 
 **Asli naam:** dekhna aur parchi ek saath = ek hi query `UPDATE seats SET status = HELD ... WHERE seat = D5 AND
-status = FREE`, parchi = hold, doosre counter ko mana = uski query me 0 row badli, "seat chali gayi". Ye banking wali
-kahani se aaya (wahan `WHERE balance >= 500`, yahan `WHERE status = FREE`). Register = SQL DB (Postgres): data chhota,
+status = FREE`, parchi = hold, doosre counter ko mana = uski query me 0 row badli, "seat chali gayi".
+Register = SQL DB (Postgres): data chhota,
 aur pay hua to seat + booking + payment teeno ek saath badlein ya koi nahi, ye transaction SQL ka seedha kaam hai.
 
 **Maan lo Arpan ko family ke saath D5, D6, D7 teeno chahiye; counter wale ne D5, D6 pe parchi lagayi, D7 tak pahuncha to usi second doosre counter wale ne D7 pe Priya ki parchi laga di:** Ye almost same hai. D5 D6 D7 ka kaam ek saath hi hoga, alag-alag nahi: dekhna aur rokna teeno ka ek hi baar, beech me koi nahi aa sakta. Agar teeno available hain tabhi book karo. Maan lo mujhe D1 se D10 poora block chahiye, to main beech me khada hoke bolunga "sab sun lo, D1 se D10 meri", ek parchi pe likh dunga aur sab counter wale usi parchi se padhenge. Jaise ek chhotu board leke khada ho gaya: "D1 se D10 book hai, ise koi book nahi karega".
@@ -326,19 +330,22 @@ do.
 **Asli naam:** status likh lo = HELD -> PAYMENT_PENDING (Pay dabate hi), umar badha do = is status pe hold expire nahi
 hota (na query na safai job isko chhoote). PSP ka SUCCESS -> BOOKED.
 
+**Maan lo network glitch, Pay do baar daba:** Key client hi banayega, server nahi, kyunki request client ki taraf se aa rahi; jaise GPay ke server key banake saath bhejte, hum us key ke hisaab se aage process karte. Wahi key dobara aaye to "process ho rahi" ya "ho chuki" lauta do.
+**Asli naam:** client idempotency key (app banaye), server pe key dekh ke purana jawab.
+
 ### 6b. Maan lo chhotu (PSP) jawab hi nahi de raha, 1-2 baar jagaya phir bhi chup
 
 PSP do hi haal me hota: haan bola to BOOKED. Dheema hai to 1-2 baar ping, phir bhi chup to booking FAILED dikha do, kyunki
 peeche line lagi hai. Par seat mat chhodo: user to pay kar raha, dikkat Razorpay / bank ki taraf se, seat chhodi to galti
-hamari. Seat parchi ki bachi umar tak Arpan ki HELD (1-Dec: zyada se zyada popup ka time, 1-2 minute; neeche 'seat kitni der'), wo dobara pay kare (doosre PSP pe); popup pe Naa dabaya to
+hamari. Seat parchi ki bachi umar tak Arpan ki HELD (zyada se zyada popup ka time, 1-2 minute; neeche 'seat kitni der'), wo dobara pay kare (doosre PSP pe); popup pe Naa dabaya to
 seat turant agle ki. Jaise do ladke: ek baar-baar mana kar raha, to "chhod, doosra ladka tu ja": ab jo bhi naya pay karne aaye, doosre
 PSP pe. Agar dheeme wale ne peeche se paisa kaat liya tha, to wo hamari id se pata chalega (user seedha PSP se baat nahi
 karta, beech me hum hain). User ko bolo "paisa kata ho to wapas aa jaayega, dobara pay kar le", baad me kata nikla to
-paisa wapas. IRCTC, GPay, Paytm roz yahi karte. Hum perfect system ke peeche nahi: PSP hamare bas me nahi, perfect
+paisa wapas. Hum perfect system ke peeche nahi: PSP hamare bas me nahi, perfect
 consistency maango to ticket bik hi nahi sakte; bas user se saaf baat aur paisa wapas.
 
 **Asli naam:** 1-2 baar ping = status check retry (timeout), payment FAILED dikha do, seat mat chhodo = payment attempt FAILED, booking HELD thodi der (popup ka time, FAILED wale update me nayi hold_until), Naa ya time khatam = EXPIRED,
-naye log doosre PSP pe = circuit breaker -> PSP-2, hamari id = payment id (idempotency key), baad me kata nikla to wapas
+naye log doosre PSP pe = circuit breaker -> PSP-2, hamari id = payment id, baad me kata nikla to wapas
 = reconciliation job + refund.
 
 **Ghadi pakki:** ghadi lagbhag 1 minute, 30-55 second + 5 second ka buffer: Razorpay ki taraf hum baithe nahi
@@ -348,8 +355,8 @@ andar paisa kata to seat BOOKED, refund nahi. 1 minute ho gaya aur jawab nahi, t
 aa jaayega, seat abhi bhi tumhari hai". Saath me UI pe popup:
 "pehla payment fail hua, dikkat ho to refund kar denge ya reach out karo; isi seat ko book karna hai to dobara pay karo,
 Haan / Naa". Haan = QR dobara khule, is baar doosre PSP ka (Razorpay jaisi doosri service), pay hua to BOOKED. Naa = seat turant khali,
-apni jagah wapas. Seat ki umar (TTL) ab nahi badhate (1-Dec: fail ke baad seat sirf popup ke time, 1-2 minute, phir khali), seedha user se poochh lo; 99% Haan dabayega kyunki galti hamari taraf
-ki. Har cheez backend se nahi, UI bhi kaam karta. (Bank ka server hi down ho to wo HLD ke bahar.) DB me likho: booking fail, paisa kata ho to refund; Razorpay ko bolo "kata ho to
+apni jagah wapas. Seat ki umar (TTL) ab nahi badhate (fail ke baad seat sirf popup ke time, 1-2 minute, phir khali), seedha user se poochh lo; 99% Haan dabayega kyunki galti hamari taraf
+ki. Har cheez backend se nahi, UI bhi kaam karta. DB me likho: booking fail, paisa kata ho to refund; Razorpay ko bolo "kata ho to
 lautao", wo jawab dega "process kar diya", tab hum REFUNDED likhte. 1 minute ke baad aaya "paisa kat gaya" = refund.
 **Asli naam:** client timeout ~60 sec, PAYMENT_PENDING UI message + status poll, 1 minute ke andar SUCCESS = BOOKED, baad me
 = attempt FAILED + booking HELD + UI popup "dobara pay?" (Haan = PSP-2 ka QR, Naa = turant EXPIRED, hold_until = abhi + popup ka time), der se SUCCESS = REFUND_PENDING + refund API, dobara pay = PSP-2.
@@ -357,12 +364,6 @@ lautao", wo jawab dega "process kar diya", tab hum REFUNDED likhte. 1 minute ke 
 **Arpan (seat kitni der, 1-Dec):** Payment fail ke baad seat thodi der hi rukti, popup ka time (lagbhag 1-2 minute), 1-10 minute nahi; uske baad seat doosre ke liye khul jaati. Jaise Amazon cart: cart me daala matlab tumhara nahi, thodi der baad out of stock dikh sakta.
 
 **Asli naam:** payment FAILED wale update me hi hold_until = abhi + popup ka time (ek hi ghadi); Haan dabaya to usi ke andar dobara pay, Naa ya time khatam = seat khali (EXPIRED).
-
-**Maan lo Pay do baar daba:** key client banaye, wahi key dobara aaye to "process ho rahi / ho chuki".
-**Asli naam:** client idempotency key.
-
-**Maan lo PSP chup:** 30-55 sec ke baad FAILED; der se kata to webhook / poll se pata chalega. Alag column "kitni der baad kata" = refund job + raat ke milaan ke liye.
-**Asli naam:** polling vs webhook, late debit column.
 
 **Aur neeche (doosre PSP pe seedha kyun nahi):** Doosre PSP pe bhejne me paisa do baar kat sakta, use pata nahi pehla pending hai; isliye pehla FAILED likho, baad me kata to refund.
 **Asli naam:** failover me double charge ka khatra -> FAILED + der se kata to refund.
@@ -405,15 +406,18 @@ peeche picture ki line lagi hai aur log 1 minute bhi nahi rukte, par dikkat hama
 
 Pehla payment DB me FAILED likh do (booking nahi, wo HELD rehti). Peeche hum khud Razorpay se poochte rahenge, aur uska event bhi aayega (paisa katte hi,
 jaise S3 bhejta), hum "mil gaya" bol dete. Baad me pata chala paisa kata tha, to Razorpay ko bolo "is user ka paisa
-lautao"; kata tha to wo wapas karega; pakka jawab aaye tab REFUNDED. Bank se poochhne ka haq Razorpay ka hai, BookMyShow ka nahi;
-paisa Razorpay ne kaata, lautayega bhi wahi. Badi film pe 3-4 company (Razorpay jaisi doosri service) line me.
+lautao"; kata tha to wo wapas karega; pakka jawab aaye tab REFUNDED.
+Paisa Razorpay ne kaata, lautayega bhi wahi. Badi film pe 3-4 company (Razorpay jaisi doosri service) line me.
+
+**Aur neeche (kitni der baad kat-ta, pata kaise):** 30-55 sec hamare liye hai: itni der peeche chhotu Razorpay se poochhta rahe, phir bhi jawab nahi to payment FAILED maano. User ko zyada nahi latka sakte; Razorpay ne 5 minute baad event bheja to 5 minute khade thodi rahenge. Aise der se katna bahut kam hota hai, aam taur pe 1 minute ke andar jawab aa jaata hai. Baad me paisa kata to Razorpay event bhejega; table me alag column "kitni der baad kata" (jaise Uber me). Isse roz ka pattern dikhega (10 me se 5 user ke har baar 2 minute baad kate).
+**Asli naam:** "chhotu poochhe" = status polling, "Razorpay khud bataye" = webhook; "kitni der baad kata" = late debit column (reconciliation).
 
 Aur neeche (UPI app ka apna gola, user back daba de to): GPay se pay kar raha hoon. GPay ka gola hamare server pe nahi, to 1 minute ho ya 10
 minute, wo sawaal hi nahi. Back dabaya aur paise kate hi nahi = user khush. Do haal: (1) user app me ruka, 10 second me
 "fail" aaya -> wahin popup "seat tumhari, dobara pay karo", dobara pay doosre PSP pe. (2) user ne back daba ke app band
 kar diya: 1 minute rokenge (6b wali ghadi), chhotu peeche dekhta, kata to seat book; uske baad khatam (peeche bheed, chhotu 10 minute
 busy nahi reh sakta), payment FAILED (booking HELD rehti). Popup phir bhi bhejo, kyunki backend ko pata hi nahi app band hai:
-"booking fail, paise kate to wapas, seat abhi tumhari, dobara pay karo". Popup pe timer (1, 2 ya 5 minute, train booking
+"booking fail, paise kate to wapas, seat abhi tumhari, dobara pay karo". Popup pe timer (1-2 minute (andaza), train booking
 jaisa), utni der seat uski; pay kiya to normal booking (Razorpay ne kaata to seat book), timer khatam to seat chhodo.
 Paise 2 minute, 10 minute ya 1 ghante baad kate: DB me likh lo, Razorpay ko bolo "kata ho to refund karo", aur user agli
 baar app khole tab dikhao "booking fail, paise kate to wapas aa jaayenge".
@@ -477,8 +481,7 @@ minute pe event: "Arpan ka paisa kat gaya".
 Razorpay kitni der leta, wo hamara design nahi. Hamare haath me itna: Pay dabate hi ek chhotu Razorpay se har kuch
 second poochta rahe, jawab aaye to bata de. Window khatam to seat khul gayi, Priya ne book kar li, ye theek hai. 12-13
 minute pe "paisa kat gaya" aaya, to DB me likho: paisa kata, seat nahi, refund dena hai. UI pe "booking fail, paisa 2-3
-din me wapas". Raat ki sync job saare baaki refund karegi, warna Razorpay ko bolo "lautao"; bank se Razorpay baat karta
-hai, BookMyShow nahi.
+din me wapas". Raat ki sync job saare baaki refund karegi, warna Razorpay ko bolo "lautao".
 
 **Asli naam:** window khatam = 30-55 sec pe payment FAILED, phir popup pe Naa to seat turant khuli (EXPIRED), chhotu poochta = status poll job, paisa kata seat nahi = payment SUCCESS + booking FAILED (do alag
 haalat), refund dena = REFUND_PENDING, raat ki sync job = refund / reconciliation job, lautao = refund API.

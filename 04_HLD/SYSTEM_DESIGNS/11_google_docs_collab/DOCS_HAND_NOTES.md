@@ -106,8 +106,6 @@ API     (likhai = WebSocket pe op aate-jaate: insert / delete; uske liye API nah
 
 **FR / NFR kahan se:** hawa se nahi aate. Upar ki dikkat chain dekh ke nikale (likhna = kadam 1, 3, 4 · turant = kadam 2 · Saved na ude = kadam 5 · haq = kadam 6).
 
-**Arpan (round, naam pe):** "naam ke peeche mat bhaago, kahani se tolo; rata hua naam pakad ke atkunga to naya kuch bol hi nahi paunga."
-
 &nbsp;
 
 
@@ -121,7 +119,7 @@ Dono ka text dikhao, kisi ko gayab kyun karna. Ye to last write wins wali situat
 
 Poora text nahi bhej sakte, poora bhejenge to overwrite ho jaayega. Operation bhej do: insert, delete, add. Maine likha "Goa jaayenge", Ravi ne kuch kiya to uska operation bhejenge: is letter ke baad add kar do.
 
-Main Ravi ka operation laaunga: isne ye likha to "Goa jaayenge" ke baad budget likh dunga, ya neeche, ya beech me kahin. Google andar se kaise karta, wahan jaana bhi nahi chahta, main khud kaise karunga wo dekh raha.
+Main Ravi ka operation laaunga: isne ye likha to "Goa jaayenge" ke baad budget likh dunga, ya neeche, ya beech me kahin.
 
 *Technical me:* "last write wins nahi" = dono ka badlaav bache, "poora text nahi, operation bhej do: insert, delete" = operation (op) bhejna, "is letter ke baad add kar do" = op me jagah (position).
 
@@ -160,11 +158,11 @@ Sab save DB pe jaayenge kya, kitna DB write karega, Cassandra ki bhi haalat ho j
 
 *Technical me:* poore doc ki photo = snapshot, photo + baad ke op = snapshot + op log replay.
 
-**Ek aur jawab (Arpan, 6-Dec round):** Ye banking operation jaisa hai. Doc dheere-dheere bada hota ja raha hai, to hum snapshot save karte jaayenge: DB me parat-dar-parat, step by step. Shuru me likha "aaj Manali jaayenge", phir dheere-dheere Chandigarh aaya, aur 6 mahine me poora doc ban gaya; 31 Nov ko doc yahan tha, 25 Dec ke baad yahan pahuncha. Snapshot 15 din pe ek, phir 20 din pe, 50 din pe; ya har mahine ki ek (Jan, Feb, Mar); jahan kaam kam tha wahan Apr-May ki ek, Aug-Sep ki ek, Oct-Nov-Dec ki ek. Jis din bhi koi doc khole, Google saare op ek saath dobara nahi karega; snapshot pehle se pada hai, wahi chiz wahin se de dega, saare op dobara karne ki zaroorat nahi.
+**Ek aur jawab (Arpan, 6-Dec round):** Ye banking operation jaisa hai. Doc dheere-dheere bada hota ja raha hai, to hum snapshot save karte jaayenge: DB me parat-dar-parat, step by step. Shuru me likha "aaj Manali jaayenge", phir dheere-dheere Chandigarh aaya, aur 6 mahine me poora doc ban gaya; 30 Nov ko doc yahan tha, 25 Dec ke baad yahan pahuncha. Snapshot 15 din pe ek, phir 20 din pe, 50 din pe; ya har mahine ki ek (Jan, Feb, Mar); jahan kaam kam tha wahan Apr-May ki ek, Aug-Sep ki ek, Oct-Nov-Dec ki ek. Jis din bhi koi doc khole, Google saare op ek saath dobara nahi karega; snapshot pehle se pada hai, wahi chiz wahin se de dega, saare op dobara karne ki zaroorat nahi.
 
-**Ek aur misaal (Arpan, 6-Dec round):** meri library me ek aadmi 2 saal se roz aata hai aur kitaab le jaata hai. Library ke afsar aaye aur poochha: "isne total kitni li?" To kya main unke saamne jodne baithunga? Nahi; main note karta gaya: Jan 30, Feb 40, Mar 10, Apr 1, May 4; 6 mahine baad sabka jod kar liya, 60. Aug se Dec 50; to saal ke 110. Agle saal Jan-Jun 50, Jul-Dec 50, yaani 100. 2-3 saal baad koi bhi poochhe, mere paas jod pehle se hai: turant 210.
+**Ek aur misaal (Arpan, 6-Dec round):** meri library me ek aadmi 2 saal se roz aata hai aur kitaab le jaata hai. Library ke afsar aaye aur poochha: "isne total kitni li?" To kya main unke saamne jodne baithunga? Nahi; main note karta gaya: Jan 30, Feb 40, Mar 10, Apr 1, May 4, Jun 15; 6 mahine baad sabka jod kar liya, 100. Jul se Dec 50; to saal ke 150. Agle saal Jan-Jun 50, Jul-Dec 50, yaani 100. 2-3 saal baad koi bhi poochhe, mere paas jod pehle se hai: turant 250.
 
-*Technical me:* parat = snapshot, sabse nayi photo + uske baad ke thode op (kadam 2b; wahan ka "master register" wala jawab bhi Arpan ka).
+*Technical me:* parat = snapshot, sabse nayi photo + uske baad ke thode op (kadam 2b).
 
 **DB kaunsa:**
 
@@ -191,7 +189,7 @@ Maine likha "Hum Goa jaayenge", usne likha "Goa kal jaayenge", to poora ban jaay
 
 *Technical me:* wahi OT: Ravi ka "B hatao" pehle laga, to Arpan ke E ki jagah ek peeche khisak gayi, dono jagah A E C D.
 ```
-             ARPAN (US)                          RAVI (India)
+             ARPAN (India)                       RAVI (US)
 
 shuru        0  A                                0  A
              1  B                                1  B
@@ -226,7 +224,7 @@ OT ke saath                                      delete jagah 1 pe hua, insert j
 
 Wahi baat hogi ki YouTube pe video upload karne gaya aur YouTube ne pehle hi mana kar diya. Taala laga ke baith jaoge to doosra banda bas dekhta rahega, jo galat hai.
 
-Google Docs me taala jaisa koi feature ho sakta hai, par usme hum nahi jaate, wo design ka part nahi. Tum likho, Google Docs apne hisaab se use aage-peeche karta hai.
+Tum likho, Google Docs apne hisaab se use aage-peeche karta hai.
 
 *Technical me:* taala = locking (ek likhe, baaki ruke), mil ke likhne wale doc me nahi chalta; OT me sab ek saath likhte, kram server tay karta.
 
@@ -262,7 +260,7 @@ Upar se aajkal Docs me har likhne wale ki rang wali vertical line (cursor) dikht
 
 *Technical me:* "centralized system, ek hi version" = ek jagah kram aur OT, "har doc ka alag centralized system, uska maalik" = har doc ka ek owner server.
 
-**Ek aur jawab (Arpan, 6-Dec round: Arpan server 1 pe, Ravi server 7 pe, OT kaun kare?):** Wo kahin bhi kuch bhi likh sakte hain. Arpan ne ABC likha, Ravi ne usi waqt X. Ab Google Doc na server 1 ki sunega, na server 7 ki; hum apna operation lagayenge: ye saari request ek central server ke paas aayengi. Google Docs ki andar ki bhasha me use kya bolte hain, usse hume lena-dena nahi; naam pata ho to notes me jod denge. Ho sakta hai Google Ravi ka op Arpan ke server pe push kare, ya Arpan ka Ravi ke server pe; andar ka design unka hai, main Google ke andar nahi gaya. Dono op centre me gaye: X position 0 pe insert -> XABC; phir Arpan ne C mitaya -> dono ko XAB.
+**Ek aur jawab (Arpan, 6-Dec round: Arpan server 1 pe, Ravi server 7 pe, OT kaun kare?):** Wo kahin bhi kuch bhi likh sakte hain. Arpan ne ABC likha, Ravi ne usi waqt X. Ab Google Doc na server 1 ki sunega, na server 7 ki; hum apna operation lagayenge: ye saari request ek central server ke paas aayengi. Dono op centre me gaye: X position 0 pe insert -> XABC; phir Arpan ne C mitaya -> dono ko XAB.
 
 **Aur neeche (Arpan, 6-Dec round: lakhon doc, sabka ek hi centre?):** Nahi, ek hi centre server nahi hoga; Google ke paas anek server hain. Arpan, Ravi, Priya hain; company ke 100 log hain; aur bhi log hain. Arpan-Ravi-Priya ka likha company ke 100 logon wale server pe kyun bhejoge? Unka alag dabba, alag maalik; un 100 ka alag maalik; baaki ka alag. 5 log India me, 5 US me, 5 EU me likh rahe hain; sabka ek hi server karoge to pata kaise padega kaun kya likh raha hai. Isliye bahut saare centre server chahiye, alag-alag operation maintain karne ke liye.
 
@@ -311,7 +309,7 @@ Use ek chhoti memory me likh de. Chal maan le mere paas ek dabba hai, us dabbe m
 
 **▸ Maan lo dabba aur uski copy dono gir gaye, system restart, batch abhi DB me nahi gaya tha?**
 
-**Arpan:** Dabba apni disk pe bhi likh de, memory me bhi aur disk pe bhi; gire to disk se wapas aa jaayega, jaise Kafka me line disk pe rehti. Phir bhi sab gira diya to haan, kuch second ki lines chhoot sakti hain, user dobara likh lega. Aisa sochenge to design hi nahi banega: poori consistency chahiye to 2 kyun, 500 copy rakho, aur 500 ka paisa bhi do. Interviewer dekhna chahta hai main sochta kaise hoon, har copy girana design nahi.
+**Arpan:** Dabba apni disk pe bhi likh de, memory me bhi aur disk pe bhi; gire to disk se wapas aa jaayega, jaise Kafka me line disk pe rehti. Phir bhi sab gira diya to haan, kuch second ki lines chhoot sakti hain, user dobara likh lega. Aisa sochenge to design hi nahi banega: poori consistency chahiye to 2 kyun, 500 copy rakho, aur 500 ka paisa bhi do.
 
 *Technical me:* "disk pe bhi likh de" = Redis AOF (persistence), "kuch second chhoot sakti" = chhota data loss window, trade-off: zyada durability = zyada copy / zyada paisa.
 

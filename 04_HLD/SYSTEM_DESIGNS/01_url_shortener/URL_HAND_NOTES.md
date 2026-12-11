@@ -136,7 +136,7 @@ Uska token ek line wala kar do. Jaise abhi number hai 9, to agla 10. Matlab ek l
 
 **▸ Arpan ka jawab**
 
-Uske peeche kuch laga do, kuch aisi algorithm set kar do ki wo number apna bhi chhota kar de. Technical terms me kuch hota hoga. Jaise DL 3C, phir agla aa jaayega 4C, 5C, phir 5D, phir A, AB ke baad CB, ye aata rahega. 1 2 3 4 ki jagah 1 2 4 3 ya 1 3 2 4, aisa kuch, hum combination bana sakte hain. 7 character hain to kaafi combination ho sakte hain.
+Uske peeche kuch laga do, kuch aisi algorithm set kar do ki wo number apna bhi chhota kar de. Jaise DL 3C, phir agla aa jaayega 4C, 5C, phir 5D, phir A, AB ke baad CB, ye aata rahega. 1 2 3 4 ki jagah 1 2 4 3 ya 1 3 2 4, aisa kuch, hum combination bana sakte hain. 7 character hain to kaafi combination ho sakte hain.
 
 *Technical me:* "number plate jaise akshar bhi, combination" = base62 (0-9, a-z, A-Z), "7 character, kaafi combination" = 62^7, ~3.5 lakh crore code.
 
@@ -242,7 +242,7 @@ Shard kar do, chhote-chhote tukde bana do. 90 TB kab tak sambhaal loge, wo bhart
 
 *Technical me:* key-value + bahut likhai + saalon ka data = Cassandra (wide-column, apne aap replica + scale). Cassandra kyun: data key-value, likhai bahut, aur data me bank jaisi consistency (paisa nikaalna, transaction) chahiye hi nahi.
 
-**▸ Maan lo almari phir kam padi, 10vi lagani hai** Cassandra khud sambhalta: token ke hash se tukda wahi tay karta, nayi machine lagao to apne aap thoda data baant deta. Uska andar ka kaam, hamara faisla nahi.
+**▸ Maan lo almari phir kam padi, 10vi lagani hai** Cassandra khud sambhalta: token ke hash se tukda wahi tay karta, nayi machine lagao to apne aap thoda data baant deta.
 
 **Arpan (jab 9 almari bhar gayi, 10vi aayi):** Hum mod karte the na, to mod se ab har cheez badal jaayegi. To aisa karo ki in sabko gol chakkar me bitha do. Token ka hash aaya, maan lo 5vi aur 6vi ke beech gira, to jo sabse paas wali almari hai wahan chala jaayega.
 
@@ -254,7 +254,7 @@ Shard kar do, chhote-chhote tukde bana do. 90 TB kab tak sambhaal loge, wo bhart
 
 Par ab 3 register hain, kisi ko data kahan milega, teeno me dhoondhne me pagal ho jaayenge. To baantte waqt har register ke upar thappa laga do ki isme ye pattern hai.
 
-Register baantna achhi baat, par trade-off: dhoondhne me samay lagega, isliye tabhi jab sach me bahut zaroorat ho; aur shard karna AWS ka kaam, hum utna gehra nahi padhte.
+Register baantna achhi baat, par trade-off: dhoondhne me samay lagega, isliye tabhi jab sach me bahut zaroorat ho.
 
 Scene: mote register pe Delhi, Ambala, Chandigarh, Punjab sab ke log aa rahe. To Delhi wali information kaat ke Delhi ke office me rakh do, Punjab wali Punjab me, UP ki East UP aur West UP me.
 
@@ -371,7 +371,7 @@ Chhotu gir gaya to ek aur chhotu laga do: yaar ye to 2 second ka kaam hai, use 1
 
 Ek chhotu gira to server nahi gira, baaki counter to chal rahe hain.
 
-*Technical me:* (jawab me "counter 7" = photocopy 7, "10 counter pe baant do" = 10 photocopy, "chhotu" = kadam 5 wala ladka.) "umar badhate raho" = hot key TTL extend (refresh-ahead), "photocopy ki umar alag" = TTL jitter, "chupchaap doosri parchi" = stale copy (soft / hard TTL, stale-while-revalidate; kadam 6 wali purani information yahi), "counter ki parchi chhoti umar" = local cache short TTL, "10 na aayein tab backoff" = backoff: ladka bheja, nahi aaya, thoda ruko, doosra bheja, nahi aaya, ab thoda zyada ruko, teesra bheja; har baar intezaar badhta (1, 2, 4 sec), mote register pe bombard nahi. 10 me se ek bhi na aaye tab maano mota register (DB) gira. Jitter iska hissa nahi: jitter upar wala "photocopy ki umar alag" hai, photocopy ki umar me thoda +1, +2 jod do taaki sab ek saath na mitein.
+*Technical me:* (jawab me "counter 7" = photocopy 7, "10 counter pe baant do" = 10 photocopy, "chhotu" = kadam 5 wala ladka.) "umar badhate raho" = hot key TTL extend (refresh-ahead), "photocopy ki umar alag" = TTL jitter, "chupchaap doosri parchi" = stale copy (soft / hard TTL, stale-while-revalidate; kadam 6 wali purani information yahi), "counter ki parchi chhoti umar" = local cache short TTL, "10 na aayein tab backoff" = backoff: ladka bheja, nahi aaya, thoda ruko, doosra bheja, nahi aaya, ab thoda zyada ruko, teesra bheja; har baar intezaar badhta (1, 2, 4 sec), mote register pe bombard nahi. 10 me se ek bhi na aaye tab maano mota register (DB) gira. Is kahani me jitter = upar wala "photocopy ki umar alag": photocopy ki umar me thoda +1, +2 jod do taaki sab ek saath na mitein (retry ke intezaar me bhi thoda aage-peeche jod sakte).
 
 **▸ Maan lo 50 counter hain, log kabhi kisi counter pe, kabhi kisi pe (LB). Photocopy 7 pe token nahi mila, to har counter wale ne apna-apna ladka bhej diya. Mote register pe ek ki jagah 50 ladke.**
 

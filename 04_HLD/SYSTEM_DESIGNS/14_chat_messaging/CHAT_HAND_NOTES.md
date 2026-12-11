@@ -99,7 +99,7 @@ DB      likhai bahut -> Cassandra (shard, replica, ring khud sambhalta)
 
 **▸ Arpan ne round me aise bola**
 
-Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar lenge. Waise bhejna koi badi baat nahi, AWS S3 hai, CDN hai, aur ho sakta hai Meta ne apne CDN bhi bana rakhe hon. FR: 1-to-1 chat hogi, group chat hogi, ek taar se message jaayega aur doosre pe milega. NFR: koi message do baar na dikhe, aur message ka kram sahi ho. Par ek baat NFR me hi saaf kar do: agar user khud do baar "hi" bheje (jaise main papa ko "hi" do baar bhej doon), to dono jaayenge; dohra sirf tab rokna hai jab server ya app khud dobara bheje.
+Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar lenge. Waise bhejna koi badi baat nahi, AWS S3 hai, CDN hai. FR: 1-to-1 chat hogi, group chat hogi, ek taar se message jaayega aur doosre pe milega. NFR: koi message do baar na dikhe, aur message ka kram sahi ho. Par ek baat NFR me hi saaf kar do: agar user khud do baar "hi" bheje (jaise main papa ko "hi" do baar bhej doon), to dono jaayenge; dohra sirf tab rokna hai jab server ya app khud dobara bheje.
 
 50 crore user, 10 crore DAU maan lo (WhatsApp global app hai, 10 crore bhi kam bol raha). Likhai bahut hai, log dhadadhad message bhej rahe, main Ravi ko, Ravi mujhe; crore likhai, jiski koi had nahi, pelam-pel. Isliye Cassandra jaisa DB lunga: shard, replica, ring, ye sab wo khud karta hai, us se hume lena-dena nahi.
 
@@ -191,7 +191,7 @@ Ravi online hai, hume pata hai wo kis server pe. Maan le saamne 10 ladke khade, 
 
 **Arpan:** Main server 1 pe khada hoon, Ravi server 100 pe; ek server pe nahi hain, to baat kaise ho? Maan le mere saamne 10 log khade hain, main unme se Ravi ko jaanta hoon. Maine chhotu bulaya: "dekh, saamne blue shirt wala ladka hai, use ye message pahuncha de." "Aur kisi ko jaanna hai?" "Nahi, bas use pahuncha de, aage wo dekh lega." Matlab ek aisi cheez rakh lo jise pata ho Ravi kahan hai: map rakh lo, Redis rakh lo, kuch bhi. Redis me TTL rakh do, Ravi ping karta rahega ki online hai. Arpan server 1, Ravi server 100, map me likha hai, to "Ravi kis taar pe hai, ja wahan pahuncha".
 
-Ye bilkul YouTube jaisa hai. Maine CarryMinati ko subscribe kar rakha hai, 500 logon ne kar rakha hai; video aayega to unhi ko jaayega. Maan le 100 log saamne khade, maine poochha "kise CarryMinati ki video chahiye?", 50 ne haath uthaya, bas unhi 50 ko video de do; peeche 1 crore khade hon, mujhe unse kya. (YouTube ne andar apni alag algorithm bana rakhi hogi, par upar se yahi.)
+Ye bilkul YouTube jaisa hai. Maine CarryMinati ko subscribe kar rakha hai, 500 logon ne kar rakha hai; video aayega to unhi ko jaayega. Maan le 100 log saamne khade, maine poochha "kise CarryMinati ki video chahiye?", 50 ne haath uthaya, bas unhi 50 ko video de do; peeche 1 crore khade hon, mujhe unse kya.
 
 *Technical me:* "jise pata ho Ravi kahan" = session map (Redis, TTL), "jinhone haath uthaya unhe do" = Redis pub/sub (channel subscribe kiya, usi pe message).
 
@@ -311,7 +311,7 @@ Doosra aaya, same person ko ja raha aur key same hai, to mana kar do: "ye messag
 
 **▸ Maan lo ulta: Ravi ke phone ka "mil gaya" kho gaya, server ne message dobara bheja.**
 
-**Arpan:** ("ID jodna bas, sab me ID jodna; same ID to idempotency, server reject kar dega; bas chhota connect rakh.") Wahi key, lene wale ke phone pe: Ravi ka phone message ka number (seq / clientMsgId) dekhe, pehle aa chuka to dobara mat dikhao.
+**Arpan:** Wahi key, lene wale ke phone pe: Ravi ka phone message ka number (seq / clientMsgId) dekhe, pehle aa chuka to dobara mat dikhao.
 
 *Technical me:* idempotency key (wahi ID dobara aaye to chhodo).
 
@@ -337,7 +337,7 @@ Numbering kar do: jisne pehle bheja uska pehla aayega, saaf seedhi baat. Phone n
 
 Aur "server dheema ho gaya to number peeche" WhatsApp jaise app ke liye bolna ajeeb hai: ek dheema hua to doosra turant kaam le lega.
 
-*Technical me:* phone ki ghadi pe bharosa nahi (clock skew, timezone) -> server ka number (Snowflake / sequence).
+*Technical me:* phone ki ghadi pe bharosa nahi (clock skew) -> server ka number (Snowflake / sequence).
 
 **▸ Maan lo "kal party" ko #980 mila par DB me save hone me atka, Ravi ka "kahan?" #981 pehle pahunch gaya. Ravi ka phone yaad rakhe "aakhri #981", net gaya, wapas aaya, "#981 ke baad do" bola. #980 chhoot gaya?**
 
@@ -366,7 +366,7 @@ To 2 bhej do, 1 aate hi turant 1 bhej do. Chat me thodi der pehla message baad m
 
 Ek ginti rakh lo, Redis me ya map me ya DB me: Ravi ne itne message padh liye. 50 padh liye, ab neeche 12 aur hain, to 12 ke 12 turant uske phone me daal do.
 
-*Technical me:* "ek ginti rakh lo, Ravi ne itne padh liye" = read count (har member ka har chat me ek ginti), "12 aur hain" = unread = chat ke kul message - Ravi ke padhe (980 - 968 = 12). Ginti hai, message ka ID nahi ghatate.
+*Technical me:* "ek ginti rakh lo, Ravi ne itne padh liye" = read count (har member ka har chat me ek ginti), "12 aur hain" = unread = chat ke kul message - Ravi ke padhe (980 - 968 = 12).
 
 
 ████████████████████████████████████████████████
@@ -463,9 +463,9 @@ Aur S1 bahut dheema ho to S2 wale ko rok ke nahi rakhenge, message to jaana hi h
 
 Aur time kaunsi ghadi ka? Har group ka apna ek server hota hai: mera 500 logon ka group hai to wo hamesha server 7 pe jaayega, to number server 7 ki ghadi se lagega. Aisa nahi ki ek group ke do message alag-alag server pe chale jaayein, wo to badi dikkat ho jaayegi. Maan lo 10 din baad us group ke message server 20 pe chale gaye, to ab server 20 ki ghadi lagegi.
 
-Zyada gehra pooche to ek ID rakh lo. Par "ye number kabhi khatam nahi hoga" jaisa daava nahi karunga. Daava kiya to interviewer kahega "maan lo crore log dhadadhad message kar rahe, 50 saal me bhar gaya to?", aur mujhe apna point wapas lena padega. Interviewer bhi insaan hai, wahi poochega jo use pata hai; main bahas nahi karunga. Isliye seedha dhaancha bolunga: har message ko ek kram number, phone usi se lagata hai.
+Zyada gehra pooche to ek ID rakh lo. Par "ye number kabhi khatam nahi hoga" jaisa daava nahi karunga. Daava kiya to interviewer kahega "maan lo crore log dhadadhad message kar rahe, 50 saal me bhar gaya to?", aur mujhe apna point wapas lena padega. Isliye seedha dhaancha bolunga: har message ko ek kram number, phone usi se lagata hai.
 
-*Technical me:* "time ko hi number" = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), "har group ka apna server, ghadi usi ki" = ek chat hamesha ek hi server pe (chat id se server tay), isliye usi server ki ghadi aur counter se kram theek; server 20 pe gaya to wahan number pichhle aakhri number ke aage se shuru. "ek ID" = har chat ka sequence number. Kamzor jawab = number / had ka daava ("long ki had itni, kabhi nahi bharega"), kyunki interviewer use kheench sakta. Mazboot jawab = sirf dhaancha. Had yaad aa gayi to bonus line: long (64-bit) me lagbhag 9.2 x 10^18 (9 ke baad 18 zero), aur counter har chat ka alag. Range jaisa kuch aur pooche to: "padhte waqt dekha tha isliye yaad hai, baaki net se dekh lete".
+*Technical me:* "time ko hi number" = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), "har group ka apna server, ghadi usi ki" = ek chat hamesha ek hi server pe (chat id se server tay), isliye usi server ki ghadi aur counter se kram theek; server 20 pe gaya to wahan number pichhle aakhri number ke aage se shuru. "ek ID" = har chat ka sequence number.
 
 **▸ Arpan ka teesra jawab (number Redis se)**
 

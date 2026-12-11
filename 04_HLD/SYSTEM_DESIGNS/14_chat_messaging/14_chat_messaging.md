@@ -90,15 +90,16 @@ NFR  S  10 crore ek saath online, roz ~400 crore message
 Pehle sawaal: photo / video scope me? (bhejna badi baat nahi: S3 + CDN, kadam 10) · history kab tak? (1 saal / hamesha; DB ka size isi se, kadam 2) · E2E encryption, call scope se bahar
 
 ```
-Numbers 50 crore user, ek waqt ~10 crore online = 10 crore khule taar -> ~100 chat server
+Numbers 50 crore user, ~10 crore DAU (ek waqt ~10 crore online) = 10 crore khule taar -> ~100 chat server
         roz ~400 crore message = ~46,000 likhai / sec, ek message ~300 byte -> roz ~1.2 TB
+DB      likhai bahut -> Cassandra (shard, replica, ring khud sambhalta)
 ```
 
 **FR / NFR -> kadam:** 1-to-1 + group = 1, 3, 4, 5, 12c · offline ho to baad me
 mile = 2, 7b · tick + unread = 8, 9 · photo / video = 10 · online / last seen = 11, 11b · NFR turant = 1, 3, 4 · kabhi na khoye =
 2, 5b · kram na bigde = 5e, 7, 7b, 12, 12b · do baar na dikhe = 5c, 5d, 6, 6b.
 
-**Round me Arpan (FR / NFR, scope):** Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar lenge. Waise bhejna koi badi baat nahi, AWS S3 hai, CDN hai, aur ho sakta hai Meta ne apne CDN bhi bana rakhe hon. FR: 1-to-1 chat hogi, group chat hogi, ek taar se message jaayega aur doosre pe milega. NFR: koi message do baar na dikhe, aur message ka kram sahi ho. Par ek baat NFR me hi saaf kar do: agar user khud do baar "hi" bheje (jaise main papa ko "hi" do baar bhej doon), to dono jaayenge; dohra sirf tab rokna hai jab server ya app khud dobara bheje.
+**Round me Arpan (FR / NFR, scope):** Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar lenge. Waise bhejna koi badi baat nahi, AWS S3 hai, CDN hai. FR: 1-to-1 chat hogi, group chat hogi, ek taar se message jaayega aur doosre pe milega. NFR: koi message do baar na dikhe, aur message ka kram sahi ho. Par ek baat NFR me hi saaf kar do: agar user khud do baar "hi" bheje (jaise main papa ko "hi" do baar bhej doon), to dono jaayenge; dohra sirf tab rokna hai jab server ya app khud dobara bheje.
 
 **Round me Arpan (numbers + DB):** 50 crore user, 10 crore DAU maan lo (WhatsApp global app hai, 10 crore bhi kam bol raha). Likhai bahut hai, log dhadadhad message bhej rahe, main Ravi ko, Ravi mujhe; crore likhai, jiski koi had nahi, pelam-pel. Isliye Cassandra jaisa DB lunga: shard, replica, ring, ye sab wo khud karta hai, us se hume lena-dena nahi.
 
@@ -252,7 +253,7 @@ flowchart TB
 
 **Arpan:** Main server 1 pe khada hoon, Ravi server 100 pe; ek server pe nahi hain, to baat kaise ho? Maan le mere saamne 10 log khade hain, main unme se Ravi ko jaanta hoon. Maine chhotu bulaya: "dekh, saamne blue shirt wala ladka hai, use ye message pahuncha de." "Aur kisi ko jaanna hai?" "Nahi, bas use pahuncha de, aage wo dekh lega." Matlab ek aisi cheez rakh lo jise pata ho Ravi kahan hai: map rakh lo, Redis rakh lo, kuch bhi. Redis me TTL rakh do, Ravi ping karta rahega ki online hai. Arpan server 1, Ravi server 100, map me likha hai, to "Ravi kis taar pe hai, ja wahan pahuncha".
 
-Ye bilkul YouTube jaisa hai. Maine CarryMinati ko subscribe kar rakha hai, 500 logon ne kar rakha hai; video aayega to unhi ko jaayega. Maan le 100 log saamne khade, maine poochha "kise CarryMinati ki video chahiye?", 50 ne haath uthaya, bas unhi 50 ko video de do; peeche 1 crore khade hon, mujhe unse kya. (YouTube ne andar apni alag algorithm bana rakhi hogi, par upar se yahi.)
+Ye bilkul YouTube jaisa hai. Maine CarryMinati ko subscribe kar rakha hai, 500 logon ne kar rakha hai; video aayega to unhi ko jaayega. Maan le 100 log saamne khade, maine poochha "kise CarryMinati ki video chahiye?", 50 ne haath uthaya, bas unhi 50 ko video de do; peeche 1 crore khade hon, mujhe unse kya.
 
 *Technical me:* "jise pata ho Ravi kahan" = session map (Redis, TTL), "jinhone haath uthaya unhe do" = Redis pub/sub (channel subscribe kiya, usi pe message).
 
@@ -424,16 +425,16 @@ flowchart TB
 
 Aur "server dheema ho gaya to number peeche" WhatsApp jaise app ke liye bolna ajeeb hai: ek dheema hua to doosra turant kaam le lega.
 
-*Technical me:* phone ki ghadi pe bharosa nahi (clock skew, timezone) -> server ka number (Snowflake / sequence).
+*Technical me:* phone ki ghadi pe bharosa nahi (clock skew) -> server ka number (Snowflake / sequence).
 
 ## 8. "12 naye message" (ek ginti)
 
 Ravi ko unread ginti dikhani hai, "12 naye message", group me 980 message, 500 member. To ek ginti rakh lo, Redis me ya
-map me ya DB me: Ravi ne itne message padh liye. 968 tak padh liye, aakhri 980 hai, to neeche 12 aur hain, wo 12 ke 12
+map me ya DB me: Ravi ne itne message padh liye. 50 padh liye, ab neeche 12 aur hain, to 12 ke 12
 turant uske phone me daal do.
 
 **Asli naam:** ginti = read count (har member ka har chat me ek ginti), 12 aur hain = unread = chat ke kul message
-minus Ravi ke padhe (980 - 968 = 12). Ginti hai, message ka ID nahi ghatate.
+minus Ravi ke padhe (980 - 968 = 12).
 
 ```mermaid
 flowchart TB
@@ -610,9 +611,7 @@ wapas lena padta hai. Seedha dhaancha bolo: har message ko ek kram number, phone
 
 **Asli naam:** time se
 number = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), ya har chat ka sequence number; ek chat hamesha ek hi server pe (chat id se server tay), server
-badle to wahan number pichhle aakhri number ke aage se shuru. Had yaad ho
-to bonus: long (64-bit) me lagbhag 9.2 x 10^18 (9 ke baad 18 zero), counter har chat ka alag; warna "padhte waqt
-dekha tha, baaki net se dekh lete".
+badle to wahan number pichhle aakhri number ke aage se shuru.
 
 **Maan lo group me 500 log, har message pe 500 logon ka server dhoondhna padega:** 500 baar kyun bhejna. Ek taar-server
 se 10 log jude hon ya 500, chat server us server pe message ek hi baar bhejta hai, aage wo server apne jude logon ko de

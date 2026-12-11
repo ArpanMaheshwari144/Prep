@@ -20,8 +20,6 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                                                                                 | DB replica  |
                                                                                 +-------------+
 
-   CDN / S3 nahi (koi lena-dena nahi, koi badi file nahi) · Redis kahan lagega, aage dekhenge
-
 saath me:
   · Raju (phone har 4 sec) --> Location Service --> Redis (abhi ki jagah, geohash dabbe) + Kafka -> raasta batch me Cassandra
   · Arpan "Book" --> matching: apna + aas-paas ke dabbe, sadak ki doori (ETA), 15-20 sec ki booking saath (batch)
@@ -34,7 +32,7 @@ saath me:
  2   1.25 lakh update / sec, DB ghuta            ->  abhi ki jagah parchi pe kaat ke nayi (Redis), raasta Cassandra
  2b  DB me nayi line jud rahi, map dheema        ->  DB me sirf order status; raasta Kafka se batch me alag dabbe
  2c  matching ko abhi chahiye, Kafka me der      ->  matching Redis se; bhare ka raasta Cassandra (SOS), khaali alag
- 3   5 lakh driver ka fasla naap raha            ->  naksha dabbon me, sirf apna dabba (geohash; jaankari: H3)
+ 3   5 lakh driver ka fasla naap raha            ->  naksha dabbon me, sirf apna dabba (geohash)
  3b  gole ke teeno driver booked                 ->  thodi der wait, zabardasti koi gaadi nahi
  3c  gola hi bahut bada (Whitefield)             ->  chhote hisse (cell: ITPL, Agrahara); bheed pe chhota-bada (6)
  4   dabbe ke kinare, bagal me driver            ->  gola khincho, chhoote dabbe bhi (aas-paas ke cell)
@@ -108,9 +106,12 @@ Pehle sawaal: concert / match ki bheed lein? (haan to surge, kiraya pehle hi dik
 Numbers 5 lakh driver, har 4 sec jagah -> ~1.25 lakh likhai / sec · booking shaam ko hazaaron / sec
         -> likhai bahut zyada (jagah), booking pe paas wale jaldi chhaantne hain
         ~50 million user · peak (concert) 50-60 hazaar ek saath, normal din me bheed badi baat nahi
+```
+
+```
 API     GET  aas-paas ke driver  -> app khulte hi naksha pe    (FR driver ki jagah, paas ka khaali)
-                       POST book                -> kahan jaana, kiraya dikhe  (NFR ek driver do jagah nahi, FR kiraya pehle)
-                       POST pay                 -> trip khatam pe paisa       (FR trip khatam pe pay)
+        POST book                -> kahan jaana, kiraya dikhe  (NFR ek driver do jagah nahi, FR kiraya pehle)
+        POST pay                 -> trip khatam pe paisa       (FR trip khatam pe pay)
         driver ki jagah = phone ka har 4 sec wala bhejna, pehle se design me (kadam 1)
 ```
 
@@ -153,7 +154,7 @@ kaam ke liye bana hai, apni copies khud rakhta; mahine bhar ka raasta = pattern 
 **Asli naam:** bada bhai = Cassandra (likhai tez, apni copies, machine jodo to badhta; andar ring = consistent hashing, nayi machine jude to sirf paas ka hissa hile). Cassandra me raasta: driver_id pe,
 har nayi jagah waqt ke saath nayi line (judti jaaye). Kaat ke nayi likhna (sirf taaza) = Redis wali parchi.
 
-**Aur neeche (Zomato wali reel se):** location DB me likhna faltu; DB me sirf kaam ki cheez (order delivered, pending).
+**Aur neeche (har nayi jagah DB me nayi line):** location DB me likhna faltu; DB me sirf kaam ki cheez (order delivered, pending).
 Abhi ki jagah ek parchi (Redis) pe, har 4 second purani kaat ke nayi, delivery ke baad hata do. Company ko poora raasta
 chahiye to saari location Kafka me (bheed ka jawab), wahan se batch me alag storage box me ("10 minute yahan khada tha").
 **Asli naam:** Redis me sirf aakhri jagah (overwrite), history = Kafka -> batch write alag storage, DB = sirf status.
@@ -190,8 +191,6 @@ khaali wo Arpan ko. Baaki 5 lakh kahin bhi ghoomein, lena-dena nahi.
 
 **Asli naam:** naksha dabbon me = geohash (grid), sirf apna dabba = 5 lakh ki jagah gine-chune driver.
 
-**Jaankari:** geohash = square khaane, H3 = hexagon khaane (Uber ka).
-
 **21-Nov round (Whitefield):** Whitefield bada; ITPL, Agrahara, Nexus Forum mall alag-alag chhote hisse. Lakhon cab phone pe
 dikhana namumkin, sirf apna hissa. Bheed wali jagah dabba chhota-bada baad me (6c).
 **Asli naam:** geohash cell, adaptive cell size.
@@ -216,7 +215,7 @@ sabka phone bajao ("ITPL se airport"), request ki umar ~30 sec, jo accept kare u
 
 (Yahan se kadam 6 ke Maan lo tak ke pehle wale scene Lucknow ke (21-Nov round wale Bangalore ke): Gomti nadi, Ekana stadium. Shehar badla, Uber ki baat wahi.)
 
-**Maan lo (reel se aaya) seedhi lakeer pe sabse paas Raju 500 meter, par Gomti nadi ke us paar, pul 4 km door; isi kinare Shyam 1.5 km:** Sirf map pe kaun paas
+**Maan lo seedhi lakeer pe sabse paas Raju 500 meter, par Gomti nadi ke us paar, pul 4 km door; isi kinare Shyam 1.5 km:** Sirf map pe kaun paas
 dikh raha ye nahi dekhna. Gole ke driver ki asli doori nikaalo: sadak se kitni door, kitni der lagegi. Nadi wala sadak se 8 km,
 peeche wala 2 km, to Arpan ko peeche wala. Achanak jaam alag baat, wo pehle se nahi pata.
 **Asli naam:** map pe paas = seedhi lakeer (straight-line) doori, sadak se kitni door = road distance / ETA (routing se, sirf gole ke kuch paas wale driver pe).
@@ -237,7 +236,7 @@ to bheed me bhi sab ek taale pe nahi toot-te.
 Dekhna + book ek saath (lock, select + update ek kadam). Alag-alag tod ke kiya to server faltu chakkar, din me hazaron baar.
 **Asli naam:** atomic conditional update / lock (WHERE driver FREE), read-then-write race se bachao.
 
-**Maan lo net atka, Arpan ne Book do baar daba diya:** Payment wali idempotency key: phone Book dabate hi booking id banaye, dono request me wahi. Server pehle id dekhe, pehle aa chuki to server apne aap reject kar dega, nayi ride nahi.
+**Maan lo net atka, Arpan ne Book do baar daba diya:** ID jodna bas, sab me ID jodna. Booking ID jaayegi, same hi ID hai na, to wo idempotency ki ho jaayegi, server apne aap reject kar dega. Yahan booking ID hogi, wahan koi aur ID hogi; bas chhota connect rakh.
 **Asli naam:** idempotency key (wahi ID dobara aaye to chhodo).
 
 ```mermaid
@@ -295,7 +294,7 @@ flowchart TB
     style BL fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-**Maan lo (reel se aaya) Ekana stadium me match khatam, 2 minute me 15,000 booking ek hi dabbe se, us dabbe wale server ka CPU 100%, baaki
+**Maan lo Ekana stadium me match khatam, 2 minute me 15,000 booking ek hi dabbe se, us dabbe wale server ka CPU 100%, baaki
 shehar ke server khaali:** Driver kam pade to gola bada karo, Gomti Nagar, Chinhat se gaadi aaye. Server ka bojh: us ilaake ke liye 2-3
 dabbe extra, load ek machine pe na rahe. Stadium, Connaught Place jaise hotspot pata hain, wahan pehle se 2-3 extra dabbe; 40-50 hazaar
 booking ki had paar ho to system apne aap dabbe badha de.
@@ -533,8 +532,8 @@ flowchart TB
 
 ## 14. (Socha hua) Ride ke beech Raju ka phone band (location timeout + support)
 
-Ride ke beech Raju ka phone switch off, GPS bhi band, naksha pe Raju gayab. Ride khatam kaun karega? Phone band hona
-Uber ke haath me nahi, ye design ki dikkat nahi. Phone apni location khud bhejta hai, server poochhta nahi. Location
+Ride ke beech Raju ka phone switch off, GPS bhi band, naksha pe Raju gayab. Ride khatam kaun karega?
+Phone apni location khud bhejta hai, server poochhta nahi. Location
 aani band hui to server ek-do baar dekhega, phir apni taraf se bhi band. Jahan tak aaye utne paise Arpan ki app me
 dikhenge, wo de do. Phir Uber support ko phone: "driver ka phone band ho gaya". Support wahan se ride band kar dega,
 DB me update, Raju kahin nahi dikhega.
@@ -647,7 +646,7 @@ flowchart TB
 
 ## 16. Arpan ke map pe Raju ki gaadi live (adaptive ping, map matching, dead reckoning)
 
-Ye Zomato wali reel se aaya (Aman ki biryani, Raju ki bike), par Uber me bhi wahi: Arpan map pe Raju ki gaadi apni taraf
+Arpan map pe Raju ki gaadi apni taraf
 aati dekhta hai. Raju signal pe 15-20 minute khada hai aur phone phir bhi har 4 second wahi jagah bhej raha, battery 15%.
 Driver hil hi nahi raha to baar-baar location ka kya kaam; jaise sote aadmi ke kamre me baar-baar nahi jaate, jagega tab
 jaate. Khada dikhe to 4 second ki jagah 10, 15-20 second pe bhejo; location band nahi, bas der se. Gaadi chali to phir

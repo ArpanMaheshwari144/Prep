@@ -99,11 +99,11 @@ API     POST  /send     -> message line me daalo (producer)
 
 **▸ Kafka khud kahan rehta, uska data kahan? (2-Dec)**
 
-**Arpan:** Main Kafka ke andar LB, server, DB lagane laga tha. Asal me Apache Kafka ek third party middleware hai, Postgres jaisa software: alag machines pe install karo (ya AWS ka banaya MSK lo), wahi Kafka ke server. Log file unhi machines ki disk pe ek file hai, har naya message aakhir me judta. Koi alag DB nahi, Kafka khud hi apna DB hai; copy doosri machine ki disk pe. Service seedha Kafka ko bhejti, beech me LB nahi.
+**Arpan:** Apache Kafka ek third party middleware hai, Postgres jaisa software: alag machines pe install karo (ya AWS ka banaya MSK lo), wahi Kafka ke server. Log file unhi machines ki disk pe ek file hai, har naya message aakhir me judta. Koi alag DB nahi, Kafka khud hi apna DB hai; copy doosri machine ki disk pe. Service seedha Kafka ko bhejti, beech me LB nahi.
 
 *Technical me:* Kafka machines = brokers · disk pe append-only log (har partition ki apni file) · copy = replica doosre broker pe · producer seedha partition ke leader broker ko bhejta (LB nahi).
 
-**Arpan (Kafka hai kya, 2-Dec):** Kafka ek register hai jisme bas likhte jao, pel ke likhte jao; jise jo chahiye wo apni jagah (offset) se le le. Arpan ka order hua, email bhejna, SMS bhejna, sab likha jaata, offset aage badhta. Kahin gadbad hui to offset peeche karke dobara chala lo (replay). Kafka ke andar LB nahi hota; banane me lage honge, par andar nahi, Postgres jaisa.
+**Arpan (Kafka hai kya, 2-Dec):** Kafka ek register hai jisme bas likhte jao, pel ke likhte jao; jise jo chahiye wo apni jagah (offset) se le le. Arpan ka order hua, email bhejna, SMS bhejna, sab likha jaata, offset aage badhta. Kahin gadbad hui to offset peeche karke dobara chala lo (replay). Kafka ke andar LB nahi hota.
 
 *Technical me:* distributed append-only log · consumer group apne offset se padhta · padhne se mitta nahi, isliye replay.
 
@@ -301,7 +301,7 @@ Bheed bahut hai, wo akela admin nahi sambhal pa raha, to inke liye aur gate khad
 
 Bhai "likh di" aise bolna ki uski copy aur bana, aur wo likh de, tab "likh di". Matlab replica hai, replica ne bol diya "likh liya", sab bolein, tab. Ye raha connection.
 
-*Technical me:* "copy bhi likh de, tab likh di" = acks=all, "replica ne bol diya likh liya" = in-sync replica ki haan (min.insync.replicas = 2). Dono copy gir jaayein aur sirf leader bache: min.insync.replicas = 2 ho to Kafka likhna mana kar deta (khabar khone se behtar rukna), 1 ho to leader akela likh leta. Ye config ki setting hai, scene nahi.
+*Technical me:* "copy bhi likh de, tab likh di" = acks=all, "replica ne bol diya likh liya" = in-sync replica ki haan (min.insync.replicas = 2). Dono copy gir jaayein aur sirf leader bache: min.insync.replicas = 2 ho to Kafka likhna mana kar deta (khabar khone se behtar rukna), 1 ho to leader akela likh leta.
 
 
 ████████████████████████████████████████████████

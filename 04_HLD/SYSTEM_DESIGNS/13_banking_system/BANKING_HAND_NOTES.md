@@ -22,7 +22,6 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                                    | + replica                  |
                                    | ledger, outbox = tables    |
                                    +----------------------------+
-   CDN nahi (bank me koi kaam nahi)
 saath me:
   · kai counter (app server) --> DB (khaate, row lock) --sync copy--> laptop (replica, Multi-AZ)
   · photocopy (read replica)
@@ -47,7 +46,7 @@ saath me:
  4c  ledger kahan, RBI ko kya                      ->  usi DB ki table, balance ke saath ek commit; RBI format report
  5   khabar dene se pehle bijli gayi               ->  likh lo (outbox = DB table, relay)
  5b  outbox me kya likha                           ->  row "sms_sent = false", relay bheje + true (at-least-once)
- 6   salary ka din, ek cashier                     ->  10 counter + LB; dheema chalega, galat nahi (CP)
+ 6   salary ka din, line sadak tak                 ->  10 counter + LB; dheema chalega, galat nahi (CP)
  7   register jal gaya                             ->  laptop pe copy, ghar le jaao (replica, Multi-AZ)
  7b  laptop pe shaam ko ek baar save               ->  likhte hi turant copy, tabhi pakka (sync replica)
  8   sab balance dekhne aaye                       ->  photocopy alag desk (read replica), likhna main pe
@@ -99,11 +98,10 @@ NFR  C  paisa na gum ho na bane, sab kate sab jude · do baar na kate, poori kos
      salary ke din ki bheed = NFR nahi, design me
 ```
 
-Pehle sawaal: statement bhi chahiye? (bank ka andar ka kaam, RBI se juda; haan to kadam 11-20) · doosra bank scope me? (nahi: ek bank = seedha transaction, saga nahi)
+Pehle sawaal: statement bhi chahiye? (bank ka andar ka kaam, RBI se juda; haan to kadam 14-20) · doosra bank scope me? (nahi: ek bank = seedha transaction, saga nahi)
 
 ```
 Numbers 80-90 lakh user, 30-40 lakh DAU (Arpan, round): ek hi bank ke liye ye bahut hai, koi dikkat nahi
-        (pehle likha tha: 50 lakh account, roz 1 crore transaction = ~120 likhai / sec, padhna isse kahin zyada)
         -> bheed chhoti, asli dikkat SAHI hona: ek SQL DB kaafi, shard nahi
 ```
 
@@ -184,7 +182,7 @@ Wo dekhega: "abe yaar ye to same hi hai, ise kyun wapas bhejna, hatao." Matlab e
 
 **▸ Arpan ka jawab**
 
-Ise ek hi kram me kar lo, dekhna aur kaatna ek hi kram me. Jisne pehle 600 dekha, wo pehle kaat de: Netflix ke 500 turant kat gaye, ab account me 100 rupaye hain, to agla counter 600 nahi, 100 dekhega. Technical terms me jo bhi kehte hain wo mujhe pata nahi, lekin ek kar do, aur doosre wale ko 600 dikhne nahi chahiye.
+Ise ek hi kram me kar lo, dekhna aur kaatna ek hi kram me. Jisne pehle 600 dekha, wo pehle kaat de: Netflix ke 500 turant kat gaye, ab account me 100 rupaye hain, to agla counter 600 nahi, 100 dekhega. Ek kar do, aur doosre wale ko 600 dikhne nahi chahiye.
 
 *Technical me:* counter = do alag request (server) · "dekhna aur kaatna ek kram me" = ek query me check + kaato (`balance - 500 WHERE balance >= 500`), "doosre ko 600 dikhne nahi chahiye" = row lock.
 
@@ -278,7 +276,7 @@ Cashier badha do. Ek cashier tha, 10 cashier kar do, 10 counter kar do. Bheed ba
 
 *Technical me:* "10 cashier, 10 counter" = kai service machine, "doosre counter pe jaate" = LB khaali machine pe bheje.
 
-**Arpan (dheema chalega, galat nahi):** Bank ke server kabhi-kabhi down rehte, HDFC bank down; dheema chalta hai lekin consistent rahe. Aisa nahi ki system available rakhein aur kuch bhi, kahin bhi dikha dein.
+**Arpan (dheema chalega, galat nahi):** Bank ke server kabhi-kabhi down rehte; dheema chalta hai lekin consistent rahe. Aisa nahi ki system available rakhein aur kuch bhi, kahin bhi dikha dein.
 
 *Technical me:* consistency > availability (CP), bheed pe dheema / "baad me try" chalega, galat balance nahi.
 
@@ -366,7 +364,7 @@ Chhotu ho to wo turant pakad lega "replica jawab nahi de raha, mar gaya, replica
 
 *Technical me:* Redis vs read replica = dono read scaling ke raaste (trade-off, galat koi nahi) · replica = failover + read.
 
-*Ek baat pakki (Claude ki line, Arpan ne haan kaha):* paisa KAATTE waqt balance Redis se kabhi nahi; "600 hai ya nahi" DB me lock ke saath (kadam 3). Redis sirf app pe balance DIKHANE ke liye. Is scale pe akela read replica (kadam 8) bhi chal jaata; Redis us ke upar ek parat.
+*Ek baat pakki:* paisa KAATTE waqt balance Redis se kabhi nahi; "600 hai ya nahi" DB me lock ke saath (kadam 3). Redis sirf app pe balance DIKHANE ke liye. Is scale pe akela read replica (kadam 8) bhi chal jaata; Redis us ke upar ek parat.
 
 
 ████████████████████████████████████████████████
@@ -381,7 +379,7 @@ Use main ledger se milwao na. Asli to ledger hai. Arpan ka balance koi bhi haath
 
 **▸ Neeche gaye: milaan me farak mila to**
 
-**Arpan:** Har raat ek job chalao, wo bhi replica pe taaki main register pe bojh na pade. Har account ka balance uske ledger ki saari plus-minus line jodke milao; poore bank ka jod zero aana chahiye. Farak mila to job khud theek nahi karegi: pehle alert bajao, us account ko roko, dekho kyun hua, aur aakhir me hamesha ledger hi jeetega, kyunki column to koi bhi galti se badal sakta hai. Scam me dekha, isliye har mahine audit hota.
+**Arpan:** Har raat ek job chalao, wo bhi replica pe taaki main register pe bojh na pade. Har account ka balance uske ledger ki saari plus-minus line jodke milao; poore bank ka jod zero aana chahiye. Farak mila to job khud theek nahi karegi: pehle alert bajao, us account ko roko, dekho kyun hua, aur aakhir me hamesha ledger hi jeetega, kyunki column to koi bhi galti se badal sakta hai.
 
 *Technical me:* replica pe reconciliation job, jod = 0 check; farak = alert + account freeze + jaanch (khud theek nahi); ledger = sach.
 
@@ -434,7 +432,7 @@ Maan le wo ek tarah se kohinoor heera hai: na koi chhoo sakta, na chhed sakta, n
 
 ## Mahine ki statement (billions of records)
 
-(Ye alag sawaal hai, bade bank ka: crore khaate, arbon transaction. Upar wala 50 lakh account ka design yahan bada ho jaata.)
+(Ye alag sawaal hai, bade bank ka: crore khaate, arbon transaction. Upar wala ek bank ka design yahan bada ho jaata.)
 
 **Scene:** Bank ke crore khaate, arbon transaction. Har customer ki har mahine ki statement banni hai, aur 31 March ko sab ek saath maangte hain. Peeche kaam karne wale = chhotu.
 
@@ -522,7 +520,7 @@ Iska jawab pehle bahut jagah de chuka hoon. Chhotu photocopy se padhein, main re
 
 **▸ Arpan ka jawab**
 
-Sabse pehle dekho Rahul ne khaata kahan khulwaya tha, maan lo Mumbai me. Bank multi region hai (JP Morgan jaisa: Australia, Frankfurt, Delhi, Mumbai), har jagah hai. Dikkat kyun hui?
+Sabse pehle dekho Rahul ne khaata kahan khulwaya tha, maan lo Mumbai me. Bank multi region hai, har jagah hai. Dikkat kyun hui?
 
 Ek hi time pe yahan bhi aaya, wahan bhi aaya, na tune mujhe bataya na maine tujhe. Ek raasta: har baar dono ek doosre ko phone karke milaa lein (sync).
 
@@ -532,7 +530,7 @@ Frankfurt me koi Rahul ke khaate se paisa nikaale to Frankfurt apni request Mumb
 
 Usi waqt Frankfurt ne request bheji, Mumbai ne kaha "0 hai, mat nikalne de, koi Mumbai me nikaal ke le gaya".
 
-*Technical me:* "do branch, dono likh sakti, raat ko milaan" = multi-leader replication, "har baar phone karke milao" = synchronous replication (dheema, line tooti to atka), "jahan khaata khula, wahi har kaam kare, baaki request aage bhejein" = write affinity / home region, "raat ko dono mile, -1000" = write conflict (business rule ka, AWS nahi pakadta).
+*Technical me:* "do branch, dono likh sakti, raat ko milaan" = multi-leader replication, "har baar phone karke milao" = synchronous replication (dheema, line tooti to atka), "jahan khaata khula, wahi har kaam kare, baaki request aage bhejein" = write affinity / home region, "raat ko dono mile, -1000" = write conflict (business rule ka takraav).
 
 &nbsp;
 

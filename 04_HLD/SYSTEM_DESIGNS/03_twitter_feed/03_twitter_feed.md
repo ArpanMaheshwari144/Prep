@@ -81,9 +81,6 @@ saath me:
  20  naya user, 2 tweet ke baad khaali       ->  trending + suggested, engagement se apni pasand (cold start)
 ```
 
-Arpan: Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua. Instagram bhi yahi karta: main kisi ko follow nahi karta tha phir bhi bahut kuch aata; GTA 6 baar-baar search kiya to GTA 6 aane laga.
-Technical me: "khaali page nahi, trending dikhao" = cold start / recommendation (follow ke alawa), "jo search kiya wahi aane laga" = interest se ranking, "scroll me dohrav nahi" = cursor (kadam 18).
-
 ## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
@@ -101,7 +98,7 @@ NFR  System kaise chale? SCALD:
 Twitter pe chala ke:
 ```
 FR   tweet karo (text, photo / video) · jinko follow karte unke tweet feed me · kisi ko follow karo
-NFR  S  50 crore user, Virat ke 10 crore follower, tab bhi feed chale
+NFR  S  50 crore user, Virat ke 27 crore follower, tab bhi feed chale
      C  net gaya, dobara dabaya, to bhi tweet ek hi baar post ho
      A L  feed hamesha khule aur tez; naya tweet 2-5 sec baad dikhe to chalega
      D  tweet post hua to kabhi na khoye
@@ -120,6 +117,9 @@ API     POST  tweet        -> tweet / photo / video
         GET   feed         -> home feed
         GET   user/{id}    -> kisi ke tweet (Virat ke)
 ```
+
+Arpan: Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua.
+Technical me: "khaali page nahi, trending dikhao" = cold start / recommendation (follow ke alawa), "scroll me dohrav nahi" = cursor (kadam 18).
 
 ---
 
@@ -178,7 +178,7 @@ di. Na DB, na kuch, 27 crore yahin se padh lenge.
 followers ki had se do raaste, ek chhoti parchi, sab yahin se padhein = celeb ka tweet uski apni list me, feed khulne
 pe wahan se (fanout on read). Dono saath = hybrid fanout.
 
-**Ek aur misaal (Arpan, 2-Dec round):** Mere 100 follower hain to sabki feed me daal do, ye chutkiyon ka kaam hai. Papa bolein 10 ghar khabar pahunchao to pahuncha dunga; 1000 ghar bolein to ek group bana dunga, sab wahin se padh lein. Virat ke 10 crore follower hain: wahan fan-out mat karo, ek jagah likh do, jo khole wahin se padhe.
+**Ek aur misaal (Arpan, 2-Dec round):** Mere 100 follower hain to sabki feed me daal do, ye chutkiyon ka kaam hai. Papa bolein 10 ghar khabar pahunchao to pahuncha dunga; 1000 ghar bolein to ek group bana dunga, sab wahin se padh lein. Virat ke 27 crore follower hain: wahan fan-out mat karo, ek jagah likh do, jo khole wahin se padhe.
 
 ```mermaid
 flowchart TB
@@ -290,7 +290,7 @@ bhi ye copy le, sabko padhwa. Bheed badh rahi to baant do, copiyan bana do, clon
 **Asli naam:** famous ho gayi, log aayenge = hot key, 10-15 copy alag machine pe = key ki replicas, baant do = read
 unme bant-ta.
 
-**Ek aur jawab (Arpan, 2-Dec round):** Virat ke 10 crore follower hain: ek Redis itna nahi jhelega, to uski kai copy rakho. India me fan zyada hain to paas ke edge pe rakho. Edge chhote hote hain, isliye wahan sirf garam cheez rakho (world cup wala tweet); saal purana tweet koi maange to use le aao.
+**Ek aur jawab (Arpan, 2-Dec round):** Virat ke 27 crore follower hain: ek Redis itna nahi jhelega, to uski kai copy rakho. India me fan zyada hain to paas ke edge pe rakho. Edge chhote hote hain, isliye wahan sirf garam cheez rakho (world cup wala tweet); saal purana tweet koi maange to use le aao.
 
 **Maan lo Kohli ne "Inida" likh ke 10 second me "India" kar diya, aur kuch copies purana dikha rahi:** thodi der galat
 dikhega na. Peeche ek job chala do, ek ladka laga do, wo jaldi-jaldi sabko theek information pass kar dega, kuch second
@@ -547,6 +547,9 @@ shuru se.
 **Asli naam:** har worker / consumer ka status = DB me hisson ki ginti, tu hai kya = heartbeat, naya banda = job dobara (retry),
 yahan tak parchi = checkpoint.
 
+**Isi pe ek aur raasta (jo khaali hai wahi utha le):** Ya naya banda lao, ya jo 9 apna kaam khatam kar chuke unme se ek ko bhejo; wo parchi dekh ke wahin se uthaye jahan 7 ruka tha.
+**Asli naam:** khaali worker kaam utha le (work stealing), checkpoint se aage.
+
 **Maan lo worker / consumer 7 zinda hai, heartbeat aa rahi, par 1 ghante se ek hissa bana raha, baaki 2 minute me khatam:** uski
 wajah se mera kaam ruk raha. "Tu thoda rest le, ye tera replacement, bata kahan tak chhoda, ye wahin se karke dega."
 **Asli naam:** atka to replacement = timeout pe slow worker / consumer ka hissa doosre ko, kahan tak chhoda = checkpoint.
@@ -554,9 +557,6 @@ wajah se mera kaam ruk raha. "Tu thoda rest le, ye tera replacement, bata kahan 
 Isi Maan lo me aur neeche ("zinda hoon" kaafi nahi): "zinda hoon" kaafi nahi, poochho kaam kahan tak hua. Ek chhotu ke paas 50 newspaper aa gaye, baaki ke
 10-20; 2-3 chhotu extra bhejo, madad karein. Naye chhotu pehle uski parchi dekhein ("30 khatam") aur 31 se lagein.
 **Asli naam:** heartbeat + progress report, bada chunk = data skew, madad = work stealing / split, parchi = checkpoint (DB / Redis).
-
-**Isi pe ek aur raasta (jo khaali hai wahi utha le):** Ya naya banda lao, ya jo 9 apna kaam khatam kar chuke unme se ek ko bhejo; wo parchi dekh ke wahin se uthaye jahan 7 ruka tha.
-**Asli naam:** khaali worker kaam utha le (work stealing), checkpoint se aage.
 
 ```mermaid
 flowchart TB
@@ -593,9 +593,7 @@ hoon to 51 khud palat leta. Sab client side, server pe aane ki zaroorat hi nahi.
 **Asli naam:** bas file = tukde CDN se seedhe (static), bookmark = phone ka player khud yaad rakhta kahan hai, 51 khud
 palto = manifest se agle tukde ka link, server sirf shuru me ek baar (manifest + link).
 
-Baat 10-20 crore ki nahi, AWS jaise server bahut kuch sambhal lete hain, dikkat wo nahi. Baat ye hai ki kaam kahan
-aasaan ho sakta hai. Yahan phone pe aasaan ho gaya to wahin kar diya. Kisi ne phone ka socha hi na hota to wahi bachche
-wala tareeka chal raha hota. Dikkat aayi, solution ban gaya.
+Baat ye hai ki kaam kahan aasaan ho sakta hai. Yahan phone pe aasaan ho gaya to wahin kar diya.
 **Asli naam:** kahan aasaan = kaam wahan karo jahan sabse sasta aur seedha (yahan client), server pe bojh aur kharcha
 bina wajah nahi.
 
@@ -633,9 +631,8 @@ nahi).
 
 **Maan lo tukde CDN se seedha jaate hain, CDN ko allow list pata hi nahi, aur link leak ho gaya:** CDN ke paas bhi
 taala-chaabi ho, har request US tak nahi jaayegi. In 10 ki user id do: ye 10 aayein to link do, nahi to mat do. Aur
-link ki umar 5 minute, uske baad kisi ke liye nahi khulega. Leak bhi hua to 11wa nahi ghusega. Mohar kaise jaanchi
-jaati, wo AWS ka kaam.
-**Asli naam:** CDN ke paas bhi taala = CDN signature jaanchta (signed URL / cookie, AWS ka kaam), 10 user id = server allow list dekh
+link ki umar 5 minute, uske baad kisi ke liye nahi khulega. Leak bhi hua to 11wa nahi ghusega.
+**Asli naam:** CDN ke paas bhi taala = CDN signature jaanchta (signed URL / cookie), 10 user id = server allow list dekh
 ke hi link deta, 5 minute umar = short expiry. Hamara faisla: kisko aur kitni der ka.
 
 **Isi pe ek aur misaal (ghar ke darwaze pe papa):** Ghar mera, par main US me hoon, aur CDN bhai Mumbai me darwaze pe khada hai; log mere paas aayenge hi nahi. Isliye papa (CDN) ko bol diya: ye 10 dost andar aane do, saath aaye 100 nahi.
@@ -672,7 +669,6 @@ number se tweet), photo CDN se = post me CDN link, mota
 register = tweet store (Cassandra), like count saath me. Dabbe me sirf ID isliye, taaki dabba chhota rahe (kadam 6).
 
 **Maan lo Arpan ne tweet delete kar diya, par 8000 logon ke dabbe me uska number (ID) abhi bhi pada hai:** Tweet feed me push ho chuka tha to Ravi ko kuch second ke liye dikh sakta hai; Twitter ko baad me pata chala user ne delete kar diya, to wahan likh dega "the user has deleted this post". Ye aasaan cheez hai.
-**Isi pe ek aur misaal (Arpan):** Elon kabhi tweet karta hai, phir delete kar deta hai; thodi der ke liye dikh jaata hai, isi beech log screenshot le lete hain. Yahi hota hai: kuch der purana dikhna chalta hai.
 
 **Asli naam:** tweet store me deleted flag (soft delete), kuch second purana dikhna = eventual consistency, patti = tombstone, 8000 dabbe saaf nahi karne padte.
 
@@ -705,8 +701,7 @@ flowchart TB
 Ravi roz dost Amit ke tweet pe like / comment karta. Amit ka tweet 3 ghante pehle aaya, uske baad 40 aur, Amit ka
 neeche dab gaya; upar wo jinhe Ravi kholta bhi nahi. Ye ek tarah recommendation hi hai. Peeche kaunsa algorithm /
 machine learning, wo design ka hissa nahi. Par main roz Amit ki photo like kar raha, baaki 40 ko bas dekh ke chhod
-deta. Instagram roz dekh raha ki ye ladka Amit ko like karta, to pehli photo Amit ki dikhayega. YouTube me bhi same:
-MrBeast ki video roz dekhun to wahi suggest karega. Unka kaam hi yahi: main jitni der rahun, unki kamaai badhe.
+deta. Instagram roz dekh raha ki ye ladka Amit ko like karta, to pehli photo Amit ki dikhayega.
 
 **Asli naam:** jisse zyada judta wo pehle = ranking (kisse baat karta, post kitni nayi, likes), algorithm design ka
 hissa nahi = ranking model alag; hum dabbe ki list dete, ranked list lete, phir kadam 16 se poori post. Netflix kadam
@@ -784,9 +779,9 @@ leader nahi), wo ye khud karta hai.
 Instagram pe bhi yahi hota: profile photo update ki, turant refresh kiya to purani photo dikhi, thodi der baad nayi.
 
 **Asli naam:** do pe likho, do se padho = quorum (N = 3, W = 2, R = 2, W + R > N, isliye padhi gayi do copy me se ek me
-naya likha zaroor), thodi der leader se padho = leader read / read-your-writes (trade-off: leader pe bojh), 2 ne rakha tabhi pura = write ack, Cassandra = leaderless, QUORUM read / write (URL kadam 9-10).
+naya likha zaroor), thodi der leader se padho = leader read / read-your-writes (trade-off: leader pe bojh), 2 ne rakha tabhi pura = write ack, Cassandra = leaderless, level hum set karte: QUORUM read / write (URL kadam 9-10).
 Instagram me "photo update ki, refresh pe purani" = replication lag (nayi photo leader me, refresh pe padhna copy se jo abhi peeche).
-"Thodi der" kitni: andaza nahi; copy khud bataye kahan tak pahunchi, uski likhai tak aa gayi to copy se, nahi to leader se (banking kadam 9).
+"Thodi der" kitni: copy khud bataye kahan tak pahunchi, uski likhai tak aa gayi to copy se, nahi to leader se (banking kadam 9).
 
 ```mermaid
 flowchart TB

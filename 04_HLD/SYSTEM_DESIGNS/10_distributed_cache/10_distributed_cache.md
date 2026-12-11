@@ -136,8 +136,7 @@ lakhon log uska profile khol rahe, par uske liye jagah nahi. Aur dabbe me 3 saal
 se kisi ne nahi khola. To RAM ko thoda khaali karo: jo purana hai, jo kam use ho raha hai, use nikaal do, use
 lena-dena hi nahi. Jo ab use nahi ho raha aur RAM me pada hai, wo befaltu ki jagah ghere hai.
 
-**Asli naam:** RAM khaali karo = eviction, jo purana aur kam use ho raha wo nikaalo = LRU (Least Recently Used; Redis
-me `maxmemory-policy allkeys-lru`, andaze wala LRU; khud banao to HashMap + doubly linked list, LC 146).
+**Asli naam:** RAM khaali karo = eviction, jo purana aur kam use ho raha wo nikaalo = LRU (Least Recently Used).
 
 **Aur neeche (LRU kyun, LFU kyun nahi):** LRU chunta hoon, LFU nahi, kyunki banana aasaan aur jo der se nahi chhua wo kaam ka nahi.
 **Asli naam:** LRU = haal me kab chhua, LFU = kitni baar chhua.
@@ -224,13 +223,12 @@ key ko ring pe kahin bhi giraata hai, to saare dabbe ek saath, barabar bharte ha
 key purane me bhi aati rehti hai, aur dhoondhne ke liye bhi wahi ring chahiye. Sab bharne lage to naya dabba lagao, wo
 paas wale ka kuch hissa le leta hai, dono me jagah. (Do kamre wala tareeka bhi kahin chalta hai, par beech wale aadmi
 ko crore key ka hisaab yaad rakhna padta, aur har request ek kadam extra.)
-**Asli naam:** bank locker, ek-ek karke bharna = range partitioning; beech ka aadmi = lookup / directory; saare dabbe
+**Asli naam:** bank locker, ek-ek karke bharna + beech ka aadmi = lookup / directory se baantna; saare dabbe
 ek saath bharte = hash se barabar baant.
 
 **Maan lo ring ke saare dabbe phir bhar gaye:** ring me aur dabbe jodte jao. Ring bada hona dikkat nahi: ring koi
 kamra nahi, ek niyam hai; dabbe 10 ho ya lakh, key dhoondhna ek hi hisaab, ring pe ghoomna nahi padta. Har naya dabba
-bas paas wale ka thoda hissa leta hai. Consistent hashing ye khud sambhal leta hai, interview me naam kaafi. Cassandra
-bhi andar yahi karta hai.
+bas paas wale ka thoda hissa leta hai. Consistent hashing ye khud sambhal leta hai, interview me naam kaafi.
 **Asli naam:** dabbe jodte jao = scale out (nayi node ring me), ek hi hisaab = ring pe lookup.
 
 ![Gol ring: key jahan giri, ghadi ki disha me aage ka sabse paas wala dabba](../00_IMG/10_cache_ring_kadam4.svg)
@@ -329,7 +327,7 @@ parchi (Redis) me rakhna majboori hai, warna har refresh DB pe. Lambi umar galat
 
 **Maan lo wo chhotu DB pe atak gaya, DB zinda par bojh se dheema, 2 minute ho gaye:** dikkat chhotu ki nahi, DB ki hai.
 Aur chhotu bhejne ka fayda nahi. Padhne ke liye DB ki 2-3 copy rakho; chhotu ek copy dheemi dekhe to doosri pe jaaye,
-jawab cache me rakhe, aur 9,999 cache se le jaayein. Copy sync karna AWS (RDS) ka kaam.
+jawab cache me rakhe, aur 9,999 cache se le jaayein.
 
 **Asli naam:** DB ki copy = read replica, dheemi chhod ke doosri pe = timeout + retry on another replica.
 
@@ -338,7 +336,7 @@ UI pe "peeche update ho rahi hai". Purani jaankari local cache me 30-45 sec ki u
 na aaye. DB theek hote hi chhotu naya laaye, umar khatam, sab naya le jaayein.
 **Asli naam:** serve stale (stale-while-revalidate), local cache short TTL, background refresh.
 
-**Maan lo parchi bhar gayi:** ek request laaye, cache bhare, phir normal traffic thoda slow wapas, warna phir gire.
+**Maan lo chhotu parchi bhar laaya, ab baaki bheed ka kya:** ek request laaye, cache bhare, phir normal traffic thoda slow wapas, warna phir gire.
 **Asli naam:** ramp-up after refill.
 
 **Maan lo ek bot har second 10,000 aise user id maang raha jo hain hi nahi (50 crore, 70 crore, 99 crore...). Cache me kuch nahi, DB me bhi kuch nahi, cache me rakhne ko kuch nahi, to har baar seedha DB.**
@@ -351,7 +349,7 @@ Range ke andar wala, jaise 500, nahi mila to null de do; null ka kya karna wo us
 **Asli naam:** "nakli id, har baar andar (DB) bhaagna" = cache penetration. "parchi pe range, bahar wala wahin wapas" = request aate hi id range check (input validation), cache aur DB se pehle; galat id na cache tak pahunchti na DB tak. (Yahan parchi = range ki parchi, cache wali key nahi.) Range ke andar par nahi mila = null ko bhi cache me rakho (negative caching, thodi der ki umar), taaki baar-baar wahi nakli id DB tak na pahunche.
 
 **Aur neeche (beech ki id delete ho gayi to):** Beech ki row delete ho gayi (user ne account hataya, ya save fail hua to number chhoot gaya) to ye normal hai, galti nahi; wahi null wala raasta, parchi pe "500 = null".
-**Asli naam:** auto-increment, isliye range check chalta; beech ka delete = data fix.
+**Asli naam:** auto-increment, isliye range check chalta; beech ka delete = normal gap (wahi null wala raasta).
 
 ```mermaid
 flowchart TB
@@ -440,7 +438,7 @@ flowchart TB
 flowchart TB
     U(["Ravi"]):::pill --> S["Server"]:::card
     S --> C[("Cache (Redis, RAM)<br/>tukdon me, ring pe")]:::pill
-    C -. "miss" .-> DB[("DB (asli sach)")]:::card
+    S -. "miss: DB se lao" .-> DB[("DB (asli sach)")]:::card
     C --> H["Garam key ki copy ·<br/>bhara to LRU · TTL + jitter"]:::card
     DB -- "naam badla: parchi kaato + sync job" --> C
     S --> L["Bheed pe ek chhotu<br/>(single flight / lock)"]:::card

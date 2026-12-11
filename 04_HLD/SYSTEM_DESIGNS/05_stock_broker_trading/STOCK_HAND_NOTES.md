@@ -41,9 +41,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
        |
        +----- bhaav push: WebSocket + Redis pub/sub (sab GET karein to server baith jaaye)
 
-User app pe aaya, onboard hua, uski KYC ho gayi. Design chhota rakha, kyunki app itna bada nahi hai.
 Matching engine IndMoney ke andar hi hai, aur IndMoney ke kai server hain (replica).
-India ka app hai, isliye CDN se koi lena-dena nahi.
 
  1   Arpan Ravi ko jaanta nahi, kaun milaye  ->  beech me ek aadmi, dono ka bhaav theek to sauda (matching engine)
  1b  book dikhti kaisi                       ->  bechne me sabse sasta upar, kharidne me sabse mehenga (best ask / bid)
@@ -333,9 +331,9 @@ Parchi apne paas rakh lo. 10-15 minute baad DB wapas aaya: "le ye meri parchi, y
 
 **▸ Arpan ka jawab**
 
-Iska design hum upar (chat me) karke aa chuke hain, dobara bolne ka fayda nahi, ho gaya.
+Iska design hum Chat me karke aa chuke hain.
 
-*Technical me:* "upar kar chuke" = chat wala hi: khula taar (WebSocket) + Redis pub/sub.
+*Technical me:* "Chat me kar chuke" = chat wala hi: khula taar (WebSocket) + Redis pub/sub.
 
 **Arpan (kahani):** Ye Twitter, Instagram jaisa hai: tum Salman Khan ke tweet dekhne nahi jaate, follow kar rakha hai to wo apne aap tumhari feed pe aa jaata, Instagram pehle se push kar deta. Same yahan: server pe bhaav badla to WebSocket se apne aap feed pe push.
 

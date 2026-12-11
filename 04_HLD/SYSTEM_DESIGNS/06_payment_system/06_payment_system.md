@@ -13,7 +13,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 ```
 1  user ka paisa PSP se aaye      kadam 1, 2, 3, 3b, 4-4e, 5, 6, 6b, 6c
    pehle DB me likho (INITIATED + outbox) -> PSP ko bhejo (payment id = key) -> webhook / chhotu poochhe
-   -> PSP chup 4-5 baar to doosra PSP -> kata to DB me likh ke refund. PSP black box, iske aage kuch nahi.
+   -> PSP chup 3-4 baar to doosra PSP -> kata to DB me likh ke refund.
 2  wallet se dukaan ke bank me     kadam 7, 8, 9
    beech me hold (paisa gayab na dikhe) -> fail to saga (sab ulta) -> 2PC nahi (dheema dost rokta).
 3  bheed                           kadam 10, 11
@@ -70,7 +70,7 @@ saath me:
 ```
 
 Arpan: PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara PSP nahi). FR me ek cheez poochh sakte: sab ek bank me rakhein ya do bank me. Ek hi bank me sab ho to wahan transaction, do bank me ho to saga. Hamara design do bank wala, isliye saga likha.
-Arpan (do baar katna): Do baar katta hai bhai, GPay, PhonePe, Paytm sab pe hota. PSP / Razorpay ke chakkar me: wahan se jawab na aaye, doosre PSP pe bhej diya, paise kat gaye; ye hum rok nahi sakte. Kabhi user ka net, kabhi Razorpay ka, kabhi bank ka. Isliye "do baar nahi katega" bolna zyada ho jaayega, interview me cross-Q ban jaayega; bolo hi mat.
+Arpan (do baar katna): Do baar katta hai bhai. PSP / Razorpay ke chakkar me: wahan se jawab na aaye, doosre PSP pe bhej diya, paise kat gaye; ye hum rok nahi sakte. Kabhi user ka net, kabhi Razorpay ka, kabhi bank ka. Isliye "do baar nahi katega" bolna zyada ho jaayega.
 Technical me: ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam ka ulta kadam), 2PC nahi (kadam 9). Double debit = idempotency se kam, par zero ka vaada nahi; reconciliation + auto refund.
 
 ## FR / NFR / Numbers / API (interview me pehle 2 minute)
@@ -103,15 +103,11 @@ Pehle sawaal: dono khaate ek jagah ya alag? (ek = seedha transaction, alag = sag
 ```
 Numbers ~1 crore user (50 lakh DAU), aam din kuch sau payment / sec, Diwali pe ~3,000 / sec
         -> aam din bheed badi dikkat nahi, sahi hona badi dikkat · Diwali ka 3,000 / sec ek register nahi jhelega (kadam 10)
+        likhai karodon me nahi
+DB      SQL: consistency chahiye, likhai bahut nahi, rollback chahiye; do bank = saga
 ```
 
-**Round (FR se ant tak, Arpan ne khud bola; dhaancha upar Ek nazar me):**
-
-**Scope (Arpan):** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte. Credit card scope se bahar. PSP se hamara lena-dena nahi, wo bank aur NPCI ke saath apna dekhta.
-
-**Numbers (Arpan):** 1 crore user, 50 lakh DAU. Likhai karodon me nahi.
-
-**API (Arpan):** "API design ka hissa nahi hai, wo simple hi hogi."
+**Scope (Arpan, round):** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte.
 
 ```
 API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir SUCCESS / FAILED
@@ -161,7 +157,7 @@ parchi rakho, jisse dekh sakein PSP pe kya ho raha. Pay dabaya, to parchi pe lik
 parchi pe likhte raho kya-kya hua: PSP ne ye kara, ab ye kara. Fail hua to FAIL mark, pass hua to PASS mark.
 
 **Asli naam:** parchi = payment table me status, INITIATED / PENDING jab tak pata nahi, pakka jawab aane pe hi SUCCESS
-/ FAILED.
+/ FAILED (PSP bahut der chup rahe to kya, wo kadam 6b).
 
 ```mermaid
 flowchart TB
@@ -297,7 +293,7 @@ Naa to paise wapas = refund (naa aaya to FAILED; baad me kata nikla to refund).
 **Maan lo PSP-1 chup hai, Ravi ko ghanton nahi rok sakte, aur PSP-2 pe bhejne se darr hai ki do baar na kat jaaye
 (BookMyShow 6c wala hi jawab)**
 
-PSP-1 kitni der lega, wo hamare haath me nahi, uska design hai. Zyada der Ravi ko nahi
+PSP-1 kitni der lega, wo hamare haath me nahi. Zyada der Ravi ko nahi
 rok sakte. To 30 se 55 second rukte hain, phir Ravi ko saaf bolo: "payment abhi ho nahi pa raha, paisa kata hoga to
 apne aap wapas aa jaayega, dobara karo". Dobara wala PSP-2 pe. Pehla DB me FAILED, peeche PSP-1 se poochte raho aur
 uska event bhi aayega. Baad me pata chala PSP-1 pe bhi kata tha, to PSP-1 ko bolo "is user ka paisa lautao"; bank se
@@ -312,8 +308,6 @@ status poll + webhook, kata nikla to lautao = REFUND_PENDING + raat ki refund jo
 
 **Ek aur raasta (round):** 3-4 baar poochha, PSP-1 chup, to use dead mark, agli request PSP-2 pe. User ko gola zyada der nahi ghumate: fail dikhao, "kata hoga to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me "do baar kata" likh ke Razorpay ko bolo pehla lautao.
 **Asli naam:** circuit breaker OPEN + fallback PSP, REFUND_PENDING + refund API, reconciliation.
-
-**Ek aur jawab (Arpan, round):** Gola 1 minute bhi nahi ghoomta; PSP dheema ho to user ko fail dikha do, aur paisa kata hoga to wapas kar denge.
 
 ```mermaid
 flowchart TB

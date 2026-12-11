@@ -28,8 +28,6 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                         |                       |   |  DynamoDB                      |
                         +-----------------------+   +--------------------------------+
 
-Hum rate limiter bana rahe hain; kaunsi company ise kahan lagaye, wo uska faisla hai.
-AWS dabbe deta hai, unhe jodna hamara kaam.
 LB is box me nahi: hum rate limiter bana rahe, LB aage-peeche kahin bhi ho sakta.
 SMS company bhi nahi: wo alag cheez, sirf deep dive me.
 
@@ -155,7 +153,7 @@ Maan le mere paas 5 aadmi khade, har ek bol raha "abhi had me hai, ek aur bhej s
 
 **▸ Arpan ka jawab**
 
-Iska answer mujhe pehle se pata hai, padha tha tabhi ban pa raha. Had ek dabbe me rakh lete hain, har bande ke liye: is dabbe se token nikaalo aur aage badh jaao. Dabbe pe ek had hoti hai, 5 second me ek token ya 3 second me ek token. Wo apni raftaar se badhega, user apni raftaar se aayega. User aaye nahi to uske paas bahut saare token, to burst allow hai, koi dikkat nahi. Ye token bucket naam ka algorithm hai.
+Had ek dabbe me rakh lete hain, har bande ke liye: is dabbe se token nikaalo aur aage badh jaao. Dabbe pe ek had hoti hai, 5 second me ek token ya 3 second me ek token. Wo apni raftaar se badhega, user apni raftaar se aayega. User aaye nahi to uske paas bahut saare token, to burst allow hai, koi dikkat nahi. Ye token bucket naam ka algorithm hai.
 
 *Technical me:* "dabbe se token nikaalo, aage badho" = token bucket, "apni raftaar se badhega" = refill rate (OTP pe: max 5, har 2 minute me 1, aam raftaar 10 min me 5, khaali baitha user ek saath 5 le sakta), "user aaye nahi to bahut token" = burst allow.
 
@@ -178,7 +176,7 @@ Iska answer mujhe pehle se pata hai, padha tha tabhi ban pa raha. Had ek dabbe m
 
 **▸ Arpan ka jawab**
 
-Pehle bola: Ravi ko 10 alag server pe jaane hi mat do, uska ek home server, wahi se jaaye. Phir: Redis single thread application hai, wo ek waqt me ek hi chalata. Iska answer bhi pata hai: Lua script. Ye sab cheez ek hi baari me kar de, andar koi ghus hi na paaye. Jaise banking me update aur check ek hi me karte hain, wahi Lua script kar degi.
+Pehle bola: Ravi ko 10 alag server pe jaane hi mat do, uska ek home server, wahi se jaaye. Phir: Redis single thread application hai, wo ek waqt me ek hi chalata. Lua script: ye sab cheez ek hi baari me kar de, andar koi ghus hi na paaye. Jaise banking me update aur check ek hi me karte hain, wahi Lua script kar degi.
 
 *Technical me:* "Redis single thread" = Redis ek command ek waqt (par alag-alag GET aur DECR ke beech doosra server ghus sakta, isliye single thread akela kaafi nahi), "sab ek hi baari me, andar koi ghus na paaye" = Lua script (check + nikaalna atomic; Lua kai command ko ek command bana deta, Redis use ek baar me chalata; sirf DECR ho to wo khud ek command, Lua nahi chahiye), "banking me update aur check ek me" = wahi atomic check-and-update.
 
@@ -223,8 +221,6 @@ Redis gira hai, API gateway (bouncer) thodi gira. Redis ki to ek copy (replica) 
 OTP band nahi kar sakte: kisi ka zaroori bank transfer ho raha, OTP nahi aaya to wo kya karega, rate limiter ka kaam ye nahi. Feed band karna bhi galat, koi zaroori reel upload kar raha ho. To dono khule rakho.
 
 Bouncer bahar khada hai, use bol do "ek saath 1000 andar mat bhejna, 5-5 karke bhejna".
-
-Interviewer poochhe "OTP kyun band kiya, mera bank transfer atka", to wo jawab galat lagega.
 
 **Arpan (aage):** OTP band karne ka matlab sabke liye band nahi. Shaq wala kaun, ye dekho: kisi ne 2-3 second me 5 OTP maang liye to wo suspicious, sirf uske liye gate band. Jo apni time range me baith ke OTP maang raha, use mana nahi kar sakte, warna dikkat. Interviewer poochhe "OTP kaise band kar doge, mera bank transaction atka", to bolo: sir sabka nahi, sirf usi ka jisne ek second me 3-4 maang liye.
 
@@ -276,7 +272,7 @@ Ek banda roz hazaar baar password reset kar raha, kal dekha phir hazaar, ye insa
 
 Office me hazaar log hain par hazaar log ek saath password nahi bhoolte, bhoole bhi to ek-do din, isliye pattern notice karte hain. Ek second me login button pe 10,000 request, ek office WiFi bhi ye nahi kar sakta.
 
-1 lakh me 50,000 bhool gaye to aisa to main har design tod dun, perfect design koi nahi, aaj bhi Google, YouTube toot-ta hai.
+1 lakh me 50,000 bhool gaye to aisa to main har design tod dun, perfect design koi nahi.
 
 *Technical me:* "login ke baad userId hamare paas" = userId pe kadi had, "login pe dheeli had" = login se pehle IP pe dheeli had, "insaan hazaar baar nahi, pattern notice" = script pattern pakadna, "IP ko WAF me daal do" = WAF.
 

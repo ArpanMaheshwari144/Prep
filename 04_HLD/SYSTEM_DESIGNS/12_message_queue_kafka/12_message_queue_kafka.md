@@ -98,6 +98,9 @@ API     POST  /send     -> message line me daalo (producer)
 **Kafka khud kahan rehta (2-Dec):** Apache Kafka ek third party middleware, Postgres jaisa software: alag machines pe install (ya AWS MSK), wahi Kafka ke server. Log unhi machines ki disk pe ek file, har message aakhir me judta; koi alag DB nahi, copy doosri machine ki disk pe; service seedha Kafka ko bhejti, beech me LB nahi.
 **Asli naam:** brokers · disk pe append-only log (har partition ki file) · replica doosre broker pe · producer seedha leader broker ko.
 
+**Arpan (Kafka hai kya, 2-Dec):** Kafka ek register hai jisme bas likhte jao, pel ke likhte jao; jise jo chahiye wo apni jagah (offset) se le le. Arpan ka order hua, email bhejna, SMS bhejna, sab likha jaata, offset aage badhta. Kahin gadbad hui to offset peeche karke dobara chala lo (replay). Kafka ke andar LB nahi hota.
+**Asli naam:** distributed append-only log · consumer group apne offset se padhta · padhne se mitta nahi, isliye replay.
+
 **▸ Stadium ki tasveer: bada gola, chhota gola (Arpan, 2-Dec)**
 
 ```
@@ -174,7 +177,7 @@ Stadium ke bahar bahut bheed, sab ek saath andar ghusna chahte hain. To ek admin
 jao, seat mili to baith jao. Bas yahi hai Kafka mere
 liye: bheed ko kaabu karne wala banda, bheed ko rokne wala. Spike aaya, usne rok diya.
 
-**Asli naam:** bheed ko kaabu karne wala = Kafka (beech ki queue / broker), line = topic (`order-events`), fan =
+**Asli naam:** bheed ko kaabu karne wala = Kafka (beech ki queue / broker), line = topic (`orders`), fan =
 khabar (event), ticket counter = producer (Order Service), andar ke counter = consumer (SMS, Fraud). Line banao,
 ek-ek karke jao = khabar line me, padhne wale apni raftaar se (async). Spike aaya, rok diya = spike / load sambhalna (buffer). Khabar disk pe likhi jaati hai aur padhne se mit-ti nahi,
 isliye ek hi khabar SMS aur Fraud dono padh lete hain, aur peeche ja ke dobara bhi padh sakte hain (RabbitMQ me ack
@@ -353,8 +356,7 @@ replica hai, replica ne bol diya "likh liya", sab bolein, tab.
 
 **Asli naam:** copy bhi likh de, tab likh di = `acks=all`, replica ne bol diya likh liya = in-sync replica ki haan
 (`min.insync.replicas = 2`). Vasiyat ki copy = replica (har partition ki 3 copy, alag broker pe), admin gira to in-sync
-replica leader ban jaati. 2 pakki copy na hon to likhna band: khabar khone se behtar thodi der rukna. Ye `min.insync.replicas` ki setting hai:
-2 ho to sirf leader bachne pe Kafka likhna mana kar deta, 1 ho to leader akela likh leta.
+replica leader ban jaati. 2 pakki copy na hon to likhna band: khabar khone se behtar thodi der rukna.
 
 ```mermaid
 flowchart TB

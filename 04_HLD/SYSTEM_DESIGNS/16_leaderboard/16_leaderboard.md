@@ -110,7 +110,7 @@ NFR  S  1 crore khiladi, har second lakhon match khatam, dekhne wale usse bhi zy
      L  board / rank jaldi dikhe
 ```
 
-Pehle sawaal (jawab se FR badle): top kitne? (10 / 50 / 100) · board kiska: har contest, mahina, all-time? (kadam 5, 5b) · duniya ka ya India ka? (kadam 3, 4, 6b) · contest ka waqt kis time zone me (UTC)? (kadam 5, 6b)
+Pehle sawaal (jawab se FR badle): top kitne? (10 / 50 / 100) · board kiska: har contest, mahina, all-time? (kadam 5, 5b) · duniya ka ya India ka? (kadam 3, 4, 6b) · contest ka waqt kis time zone me (UTC)? (kadam 5f, 6c)
 
 ```
 Numbers 1 crore khiladi · har second lakhon match khatam -> likhai bahut · board dekhne wale usse bhi zyada
@@ -132,12 +132,11 @@ jao, aur wo apne aap sort karke rakhe. Top 10 chahiye to upar se 10 utha lo, ran
 kaunse number pe khada hai. Ye priority queue jaisa hi hai, bas wahan sirf upar wala pakka hota (parent-child), yahan
 poori line sorted hai.
 
-**Asli naam:** apne aap sort wala dabba = Redis sorted set. Score daalna / badalna (`ZADD`; kadam 2 ke baad naya pack kiya number `ZADD` se, `ZINCRBY` nahi, kyunki time wala hissa bhi badalna hai), top 10 (`ZRANGE 0 9 REV`),
-mera rank (`ZREVRANK`) teeno log N: 1 crore me ~24 kadam. Commands interview me bolni nahi padti, bas "sorted set,
-score ke kram me".
+**Asli naam:** apne aap sort wala dabba = Redis sorted set. Score daalna / badalna (kadam 2 ke baad poora naya pack kiya number likho, sirf +50 jodna nahi, kyunki time wala hissa bhi badalna hai), top 10,
+mera rank teeno log N: 1 crore me ~24 kadam.
 (Redis khud chhote se bade ke kram me rakhta; leaderboard me ulta (reverse) padhte, bade se chhote, taaki sabse zyada score upar.)
 
-**Maan lo (reel se) kisi ne kaha Redis kyun, SQL index laga do:** score pe SQL index lagaya to top 10 turant, par rank ke liye har block me jaake
+**Maan lo kisi ne kaha Redis kyun, SQL index laga do:** score pe SQL index lagaya to top 10 turant, par rank ke liye har block me jaake
 "mere upar kitne" gin-na padta, 1 crore me time badhta. Aur score har second badal raha, to har likhai pe index bhi
 badlega; jahan likhai zyada wahan index ka utna fayda nahi. Isliye sorted set, jo andar hi sort rakhta.
 **Asli naam:** index se bhi count scan, write-heavy pe index ka bojh, isliye Redis sorted set (log N).
@@ -217,7 +216,7 @@ dabbe na khatkhataye.
 **Asli naam:** baantna = shard (har khiladi ek hi dabbe me), har dabbe se le ke milana = scatter-gather, chhotu =
 aggregator, badi screen = global top 10 ka cache.
 
-**Aur neeche (kitne Redis, kaunse region, top 10 kaise jude):** 10 lakh register, aate maan lo 1 lakh, 1-2 Redis kaafi; region se baanto: EU, USA + Canada,
+**Aur neeche (kitne Redis, kaunse region, top 10 kaise jude):** 1 crore register aur aate, 1-2 Redis kaafi; region se baanto: EU, USA + Canada,
 Russia + Belarus, India, Australia + NZ; India bada to aur baanto. Top 10: har dabbe se 10, 5 dabbe = 50, unme se top 10
 (5 priority queue jaisa). **Asli naam:** shard, scatter-gather, merge k sorted (heap).
 
@@ -231,7 +230,7 @@ judega. **Asli naam:** idempotency key + outbox (DB ki table, relay baad me bhej
 **Asli naam:** score + outbox (hamare DB ki table) ek DB transaction me (atomic).
 
 **Aur neeche (parchi pe kya likha, dobara aayi to):** Parchi pe likho "Ravi, contest 003, +40". Parchi raste me kho gayi, server ne dobara bheji, phir purani bhi ghoom ke pahunchi, to dekho Ravi ka contest 003 wala score lag chuka, us parchi ko phaad ke phenk do.
-**Asli naam:** idempotency key = user id + contest id (UNIQUE).
+**Asli naam:** idempotency key = user id + contest id (har sawaal alag submit ho to + sawaal id) (UNIQUE).
 
 ```mermaid
 flowchart TB
@@ -327,7 +326,7 @@ bhejo, ya doosre server pe. Bahut bheed ho to beech me Kafka, worker ek-ek karke
 to Kafka ka matlab nahi. **Asli naam:** event time, parchi = outbox (DB ki table), Kafka = buffer / queue.
 
 **Maan lo contest 11 baje shuru, 1-3 baje khatam:** contest ka din = shuru wala din (9 tareekh). Leaderboard duniya bhar ke
-online contest ka, to ek hi time zone UTC, IST / Europe alag-alag nahi (ek room wala elite contest alag cheez, yahan nahi).
+online contest ka, to ek hi time zone UTC, IST / Europe alag-alag nahi.
 **Asli naam:** reset = naya key / overwrite, contest date = start date, ek time zone.
 
 **Isi pe ek aur misaal (bank ki nayi kitaab):** Jaise bank me roz ka hisaab nayi kitaab me likhte aur bhari kitaab phenkte nahi, waise kal ka register side me rakh do, aaj naye pe likho.
@@ -370,6 +369,9 @@ wale maango, 4000 aur 6000 wale nahi. Jaise highway pe gaadi 300-350 km jaayegi 
 se aaye log mila ke sort, mere upar ke 5 aur neeche ke 5. (Yahi soch cache kadam 4 me: key ring pe paas ke dabbe me.)
 
 **Asli naam:** har shard se score range query (mere score ke thoda upar aur neeche, `ZRANGE BYSCORE REV`), merge, 5 + 5.
+
+**Isi pe ek aur raasta (shehar ke dabbe, pehle poochho kis dabbe me):** 1 crore ko ek saath rank karna mushkil hai, to shard me baant do: New York, California, Bangalore, Mumbai, Delhi. Mujhe 5200 ke aas-paas wale chahiye to pehle India wale se poochho 5000 wale kis dabbe me hain. Wo bolega Bangalore aur Mumbai, to sirf un dono me dekho.
+**Asli naam:** shard map / router, score range sirf milte shard pe.
 
 **Khiladi alag region me (Arpan):** FR ke hisaab se poora world board se (neeche wala "Maan lo dabbe region ke hisaab se"); leaderboard ki
 nazar se sochna, sirf Arpan ki nahi.
@@ -420,6 +422,9 @@ Sabka khatam hote-hote rank theek, asli rank contest poora hone pe.
 US 30,000, Europe 20,000: usi hisaab se jagah baant do (ye rank nahi, bas baantna, jaise URL me server ko counter ki range). Desh ke andar IP se shehar, har desh ka
 coordinator; ek dabbe pe kai thappe ho sakte. Query 1 crore nahi dekhti. Asli rank world board pe.
 **Asli naam:** AP + eventual consistency, capacity planning / pre-partition (sign-up count se), jagah ke hisaab se gole (geo partitioning: Delhi ke gole me Haryana, UP bhi; dabbe pe range ka thappa, query seedha us dabbe pe), shard map me har shard ki kai range, partition key != rank.
+
+**Isi pe ek aur raasta (har region se range maango):** Ek raasta: bada bhai har region (India, US, Europe) se poochhe, "Arpan 50,000 pe hai, tere paas 49,500 se 50,500 me kaun hai?" Jiske paas upar wale hain wo upar wale de, jiske paas neeche wale wo neeche wale, sab mila ke Arpan ki screen pe. Par har user ke liye har baar har region se maangna bhaari, isliye doosra raasta behtar: ek world board, rank dheere-dheere theek ho.
+**Asli naam:** har shard pe range query + merge (scatter-gather); har request pe sab shard = bhaari, isliye global aggregator behtar.
 
 **Aur neeche (range se baantne ka matlab saaf):** India se 10 lakh log, meri rank 5,000 dekhni hai to 10 lakh me kahan dhoondhoge.
 Dabbe score ki range se, naam bas shehar ke gole jaise (Delhi, Mumbai, Bangalore, Chennai, Gujarat). Har dabbe pe range ka

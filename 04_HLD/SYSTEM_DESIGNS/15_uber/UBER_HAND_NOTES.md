@@ -20,8 +20,6 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                                                                                 | DB replica  |
                                                                                 +-------------+
 
-   CDN / S3 nahi (koi lena-dena nahi, koi badi file nahi) · Redis kahan lagega, aage dekhenge
-
 saath me:
   · Raju (phone har 4 sec) --> Location Service --> Redis (abhi ki jagah, geohash dabbe) + Kafka -> raasta batch me Cassandra
   · Arpan "Book" --> matching: apna + aas-paas ke dabbe, sadak ki doori (ETA), 15-20 sec ki booking saath (batch)
@@ -34,7 +32,7 @@ saath me:
  2   1.25 lakh update / sec, DB ghuta            ->  abhi ki jagah parchi pe kaat ke nayi (Redis), raasta Cassandra
  2b  DB me nayi line jud rahi, map dheema        ->  DB me sirf order status; raasta Kafka se batch me alag dabbe
  2c  matching ko abhi chahiye, Kafka me der      ->  matching Redis se; bhare ka raasta Cassandra (SOS), khaali alag
- 3   5 lakh driver ka fasla naap raha            ->  naksha dabbon me, sirf apna dabba (geohash; jaankari: H3)
+ 3   5 lakh driver ka fasla naap raha            ->  naksha dabbon me, sirf apna dabba (geohash)
  3b  gole ke teeno driver booked                 ->  thodi der wait, zabardasti koi gaadi nahi
  3c  gola hi bahut bada (Whitefield)             ->  chhote hisse (cell: ITPL, Agrahara); bheed pe chhota-bada (6)
  4   dabbe ke kinare, bagal me driver            ->  gola khincho, chhoote dabbe bhi (aas-paas ke cell)
@@ -143,7 +141,7 @@ Ya to chhoti parchi, kaat ke nayi jagah likho; ya bada dabba jo likhne me tez ho
 
 *Technical me:* chhoti parchi = Redis (kaat ke nayi likho = overwrite) · "bada dabba" = Cassandra (likhai tez, apni copies, machine jodo to badhta; andar ring = consistent hashing).
 
-**▸ Neeche gaye (Zomato wali reel se): Raju ki har nayi jagah DB me nayi line ban ke jud rahi. Arpan ke map ko sirf abhi ki jagah chahiye, par DB laakhon purani lines me se sabse nayi dhoondh raha, map dheema. Aur company ko baad me poora raasta bhi chahiye (kis raaste gaya, kahan ruka), purani lines phenk nahi sakte.**
+**▸ Neeche gaye: Raju ki har nayi jagah DB me nayi line ban ke jud rahi. Arpan ke map ko sirf abhi ki jagah chahiye, par DB laakhon purani lines me se sabse nayi dhoondh raha, map dheema. Aur company ko baad me poora raasta bhi chahiye (kis raaste gaya, kahan ruka), purani lines phenk nahi sakte.**
 
 **Arpan:** DB me location likhne ka koi matlab nahi, ye to faltu ki cheez ho gayi. DB me to bas wo likhenge jo kaam ki hai: haan bhai tumhara driver pahunch gaya, order delivered, order pending.
 
@@ -181,8 +179,6 @@ Aage Uber purane raaste padh ke ye bhi nikaal sakta: airport jaane ke 10 raste, 
 Connaught Place pe khade ko ISBT ka driver kyun? Sirf 8-9 km ke andar wale chahiye. Aur 5 lakh me se chhaanto mat: naksha pehle se dabbon me kata ho, server sirf usi dabbe me dekhe jahan Arpan khada. Usme 3 driver, unme jo khaali wo Arpan ko. Baaki 5 lakh kahin bhi ghoomein, lena-dena nahi.
 
 *Technical me:* "naksha dabbon me" = geohash (grid), "sirf apna dabba" = 5 lakh ki jagah gine-chune driver.
-
-*Technical me:* geohash = square khaane, H3 = hexagon khaane (Uber ka).
 
 **▸ Maan lo gole ke teeno driver booked**
 
@@ -271,7 +267,7 @@ BMS jaisa: 500 cab hain to 500 log andar, baaki line me, agli baari. 50 hazaar k
 
 **21-Nov round (Palace Grounds pe Arijit Singh ka concert, 50-60 hazaar log cab se aaye the, ab sab ek saath book kar rahe):**
 
-**Arpan:** Sab ki request ek server pe aayi to server baith jaayega, to us garam jagah pe thodi der ke liye server badha do (autoscale, Kubernetes / AWS khud karte, uski andar ki baat design ka hissa nahi).
+**Arpan:** Sab ki request ek server pe aayi to server baith jaayega, to us garam jagah pe thodi der ke liye server badha do (autoscale).
 
 Cab 150-200 hain, log 50-60 hazaar, to dayra badhao: 5 km ki jagah 20-30, phir 50 km; Sankey Tank, idhar-udhar door se driver bulao, aur door se aane ka kiraya badhao (aane ka + jaane ka), warna driver tel phoonk ke aayega aur Uber ka bhi bhada nahi niklega.
 
@@ -426,7 +422,7 @@ Kaatna hai to poora kaato, aadha mat kaato: 40 kaat ke chhod diya to log jaan-bo
 
 **▸ Maan lo 250 kaatne gaye, gateway chup, pata nahi kata ya nahi.**
 
-**Arpan:** ("ID jodna bas, sab me ID jodna; same ID to idempotency, server reject kar dega; bas chhota connect rakh.") Dobara kaatne pe ride id hi key: gateway pehchaan lega ki ye wahi charge hai, do baar nahi katega. Dobara bhejne se pehle gateway se poochh lo kya hua (Payment wala status job).
+**Arpan:** Dobara kaatne pe ride id hi key: gateway pehchaan lega ki ye wahi charge hai, do baar nahi katega. Dobara bhejne se pehle gateway se poochh lo kya hua (Payment wala status job).
 
 *Technical me:* idempotency key (wahi ID dobara aaye to chhodo).
 
@@ -448,7 +444,7 @@ Arpan ne cash de diya aur 5 minute baad GPay se bhi 1400 kat gaye, to Razorpay e
 
 Kaise diya wo bhi rakho: cash (transaction id nahi, driver likhega) ya GPay (transaction id). Refund 5 din me na aaye to Arpan transaction id se bank se poochh sake.
 
-Arpan ke wallet se kat gaya aur Razorpay ka event aa gaya to Arpan ko mat roko, ride poori; Uber ke account me der se aaye wo Uber aur bank ki dikkat. Gateway / bank ke andar kya hua wo PSP ka kaam, design ka hissa nahi.
+Arpan ke wallet se kat gaya aur Razorpay ka event aa gaya to Arpan ko mat roko, ride poori; Uber ke account me der se aaye wo Uber aur bank ki dikkat.
 
 *Technical me:* "30 sec" = client timeout -> FAILED, "wallet / doosra PSP / cash" = fallback + PSP failover, "kitni der baad kata" = late debit ka alag column (raat ki reconciliation job ke liye), "kaise diya" = payment method + transaction id, "event aaya to mat roko" = webhook SUCCESS pe ride complete.
 
@@ -459,7 +455,7 @@ Arpan ke wallet se kat gaya aur Razorpay ka event aa gaya to Arpan ko mat roko, 
 
 **▸ Arpan ka jawab**
 
-Phone band hona Uber ke haath me nahi, design ki dikkat nahi. Phone apni location khud bhejta hai, server poochhta nahi. Location aani band hui to server ek-do baar dekhega, phir apni taraf se bhi band. Jahan tak aaye utne paise Arpan ki app me dikhenge, wo de do. Phir Uber support ko phone: "driver ka phone band ho gaya". Support wahan se ride band kar dega, DB me update, Raju kahin nahi dikhega.
+Phone apni location khud bhejta hai, server poochhta nahi. Location aani band hui to server ek-do baar dekhega, phir apni taraf se bhi band. Jahan tak aaye utne paise Arpan ki app me dikhenge, wo de do. Phir Uber support ko phone: "driver ka phone band ho gaya". Support wahan se ride band kar dega, DB me update, Raju kahin nahi dikhega.
 
 *Technical me:* "location aani band, ek-do baar dekha" = location timeout (phone push karta, server sirf intezaar karta), "utne paise" = jahan tak ka kiraya / jo dikhaya, "support ride band kare" = manual close, ride status DB me update, driver available list se bahar.
 
@@ -501,7 +497,7 @@ Aur ek baar driver ne accept kar liya to gaadi pakki, use todna nahi; driver khu
 
 *Technical me:* "dono ko saath milao, kul doori kam" = batch matching (kai booking aur kai gaadi ek saath, sabka milake pickup kam).
 
-**▸ Neeche gaye: asli Uber accept ke baad nahi todta**
+**▸ Neeche gaye: accept ke baad gaadi badlegi?**
 
 **Arpan:** Main Uber banata to accept se pehle dono ki doori dekh ke gaadiyan badal deta.
 
@@ -532,7 +528,7 @@ Uber crore customer sambhalta, sabka dekhna hai: 30 second ke baad bhi Arpan ko 
 
 ████████████████████████████████████████████████
 
-**16. (Zomato wali reel se aaya: Aman ki biryani, Raju ki bike) Arpan map pe Raju ki gaadi apni taraf aati dekh raha hai. Raju signal pe 15-20 minute khada, phone phir bhi har 4 second wahi jagah bhej raha, battery 15% pe.**
+**16. Arpan map pe Raju ki gaadi apni taraf aati dekh raha hai. Raju signal pe 15-20 minute khada, phone phir bhi har 4 second wahi jagah bhej raha, battery 15% pe.**
 
 **▸ Arpan ka jawab**
 
@@ -546,7 +542,7 @@ Location mujhe kab chahiye? Driver bahut der se hil hi nahi raha to baar-baar lo
 
 *Technical me:* "paas wali sadak pe chipka do" = map matching (GPS ka galat point sabse paas ki sadak pe, Raju ke raaste ke hisaab se).
 
-**▸ Neeche gaye (Zomato wali reel se, GPS ek second me nadi paar): Raju sadak pe chal raha, achanak GPS ne galat point bheja aur Arpan ke map pe bike 1 second me 2 km door nadi ke us paar dikh gayi, agle second phir sadak pe.**
+**▸ Neeche gaye (GPS ek second me nadi paar): Raju sadak pe chal raha, achanak GPS ne galat point bheja aur Arpan ke map pe bike 1 second me 2 km door nadi ke us paar dikh gayi, agle second phir sadak pe.**
 
 **Arpan:** Ho sakta hai kuch second ke liye Raju building ke upar, nadi ke upar ya nadi ke us paar dikhe: network theek nahi aaya aur app ne use kahin phenk diya.
 
@@ -566,7 +562,7 @@ Par flyover ke neeche Raju ne U-turn le liya, hum to gudde ko aage chala rahe th
 
 *Technical me:* "gudde ko andaze se aage chalao" = dead reckoning (speed + sadak dekh ke andaza), "nayi aayi to sahi jagah" = correction, "U-turn pe kooda" = andaza galat nikla, isliye jump.
 
-**▸ Neeche gaye (Zomato wali reel se, tunnel me net gaya): Raju raaste me tunnel me ghusa, net 1 minute chala gaya. Is beech phone ne 15 jagah note ki, par bhej nahi paaya. Arpan ke map pe bike 1 minute se ek hi jagah khadi, Arpan soch raha Raju ruk gaya. (Basement alag hai: wahan Raju pahunch chuka, yahan abhi raaste me hai aur tunnel se nikal ke aage aayega.)**
+**▸ Neeche gaye (tunnel me net gaya): Raju raaste me tunnel me ghusa, net 1 minute chala gaya. Is beech phone ne 15 jagah note ki, par bhej nahi paaya. Arpan ke map pe bike 1 minute se ek hi jagah khadi, Arpan soch raha Raju ruk gaya. (Basement alag hai: wahan Raju pahunch chuka, yahan abhi raaste me hai aur tunnel se nikal ke aage aayega.)**
 
 **Arpan:** Tunnel me net strong nahi to Raju wahi dikhega, koi dikkat nahi, main thodi der refresh karunga. Jaise hi Raju tunnel se nikla, uski information aayi, Redis me bilkul aakhri wali information likh di.
 
@@ -579,7 +575,7 @@ Aur wo 15 jagah: net nahi chal raha to request aayegi kaise, phone net aayega ta
 
 Pattern / location chahiye to Kafka me daal do, worker / consumer ek tasveer bana dega ki ek line me ye kiya, Raju 15 minute yahan ruka tha.
 
-Location update ke liye 15 se lena-dena nahi, mujhe wahi chahiye jab wo tunnel se bahar nikla, wahi gudda tunnel ke bahar dikhayega. Net hi band ho to wo infra ki cheez, usme hum nahi jaate.
+Location update ke liye 15 se lena-dena nahi, mujhe wahi chahiye jab wo tunnel se bahar nikla, wahi gudda tunnel ke bahar dikhayega.
 
 Aur aakhri information kahin ruki hui hai to location 4 ki jagah 8 second me kar do, warna phone ki battery drain ho jaayegi.
 Flyover aur tunnel dono almost same hain, gudde ko waise hi dikhana. Net poori tarah chala gaya, tunnel ke andar chala gaya, to driver wahi ruka dikhega; use chalta nahi dikha sakte, kyunki hamein pata hi nahi driver kya kar raha.

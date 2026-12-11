@@ -35,14 +35,11 @@ Round me sabse pehle ye, phir FR / NFR isi se.
         | parchi    |     sync job: DB vs S3 milao, bina parchi wali file S3 se hatao
         +-----------+
 
-India ka app hai, isliye CDN ki baat nahi.
-
  1   server khud sab kare, 10 min spinner  ->  chai pi aao: line (Kafka + worker), status DB; magic bytes + scan
  1b  bheed badhi, kahan tootega            ->  LB + server; DB pe cache + index pehle, shard aakhri (mehnga)
  2   2 TB hamare server se, net gaya       ->  seedha S3, tukdon me, sirf baaki dobara; safai (multipart, lifecycle)
  3   S3 kaise maane ye hamara user         ->  receptionist JWT dekh ke token de (presigned URL); size had
  3b  10 GB upload, token beech me khatam   ->  har tukde ka apna token (presigned per part)
- 3c  scan upload ke baad hi? pehle kyun nahi ->  token se pehle chhota check (naam / type / size / quota); asli scan S3 ki temp jagah pe, CLEAN pe asli
  4   file S3 me aayi, server ko pata nahi  ->  S3 bataye "aa gayi" -> DB status + Kafka me scan (event notification)
  4b  UPLOADED likha, scan se pehle gira    ->  UPLOADED ke saath vasiyat (outbox = DB table, + relay)
  4c  S3 ne "aa gayi" do baar / ulta        ->  parchi + apna thappa (idempotency, sequencer / version)
@@ -62,6 +59,7 @@ India ka app hai, isliye CDN ki baat nahi.
  8b  bahar wala scanner 1 ghante se chup   ->  ruk ke dobara, phir insaan ko alert (retry + backoff, DLQ); link band
  8c  ek aur raasta: scanner pe nazar       ->  har 5-10 sec health check, 3 fail = dead, doosra scanner + alert
  8d  complete kabhi aaya hi nahi           ->  pehle temp jagah, pass pe asli; bekaar files lifecycle / sweeper hataye
+ 8e  scan upload ke baad hi? pehle kyun nahi ->  token se pehle chhota check (naam / type / size / quota); asli scan S3 ki temp jagah pe, CLEAN pe asli
  9   ek hi file lakhon baar, bill double   ->  file ke maal se number, register me ho to upload nahi (content hash, dedup)
  9b  S3 khud dedup kyun nahi karta         ->  S3 ka bill GB pe, uska fayda; dedup hamari zimmedari
  9c  Priya wahi meme, list me nahi dikha   ->  upload mat roko, uske naam row, purani file pe bhejo (cross-user dedup)
@@ -106,8 +104,8 @@ Numbers 50 million user, 25 million roz, file 5-20 GB -> ye data hamare server /
 
 ```
 API     POST   /files                -> fileId + presigned URL (tukdon ke); pehle naam / type / size check
-        GET    /files/{id}/status    -> UPLOADING / SCANNING / CLEAN
-        GET    /files/{id}/download  -> link sirf CLEAN pe, sirf maalik ko
+        GET    /files/{id}/status    -> UPLOADING / UPLOADED / VALIDATING / CLEAN / INFECTED
+        GET    /files/{id}/download  -> link sirf CLEAN pe, sirf maalik / jisse share hui
         DELETE /files/{id}           -> sirf apni parchi hatao
 ```
 
@@ -224,11 +222,11 @@ S3 ka event kabhi do baar ya ulte kram me aa sakta (AWS docs).
 
 *Technical me:* atke VALIDATING (purana updated_at) pe retry job.
 
-**DB kaunsa:** Arpan (21-Nov): File upload me main kaam to S3 karta hai, file wahin jaati hai. DB me hamein metadata chahiye: file ka naam, type (PDF, EXE, document), kab aur kitne baje upload hui, kitne GB ki, status.
+**DB kaunsa:** Arpan: File upload me main kaam to S3 karta hai, file wahin jaati hai. DB me hamein metadata chahiye: file ka naam, type (PDF, EXE, document), kab aur kitne baje upload hui, kitne GB ki, status.
 
 Iske liye NoSQL ka koi point nahi banta: JSON me kya store karna, MongoDB, DynamoDB, Cassandra ki zaroorat nahi, Cassandra to bahut badi baat. Requirement me bhi kya badlega.
 
-Isliye lean aaj bhi ACID / SQL wala: AWS RDS (Postgres / MySQL), jo chahiye wo SQL me mil jaata. (4-Oct bhi yahi: tracking aur status consistent chahiye.)
+Isliye lean aaj bhi ACID / SQL wala: AWS RDS (Postgres / MySQL), jo chahiye wo SQL me mil jaata.
 
 *Technical me:* file = S3, metadata + status = SQL (RDS Postgres), seedhi row + consistency, NoSQL ki zaroorat nahi.
 
@@ -251,7 +249,7 @@ Folder ka hisaab alag, apne server me. Ek parent, baaki uske child, tree jaisa (
 
 **Arpan:** S3 se kaam hatana user ka nahi. Hum apna DB theek kar denge, S3 se hum hata denge. File mere mote store (kamre) me padi, uska saaraansh mere DB me. User bola file delete karni, maine uske saamne faad ke phenk di.
 
-Bahut log nahi jaante peeche S3 hai, wo sochte file bas hamare paas hai. To S3 pe abhi request nahi bhejenge.
+S3 pe abhi request nahi bhejenge.
 
 Do raaste: ya delete pe ek event jaaye jo S3 ko bole in files ko delete kar do, ya baad me ek sync job chale: DB me nahi hai to S3 se hata do.
 
@@ -348,7 +346,7 @@ Saath me nikla: (1) token dene se pehle chhota check: phone naam / type / size b
 
 **▸ Arpan ka doosra jawab (scanner pe health check)**
 
-**Arpan:** Scanner pe health check lagao, jaise LB me karte the: har 5-10 second dekho wo theek hai ya nahi. Teen baar jawab nahi aaya to use dead maan lo aur doosre scanner pe bhejo, taaki ek scanner pe sab na tike. Scanner wali company ko alert bhejo, aur kyun gira wo logs (CloudWatch / Papertrail) se pata chalega.
+**Arpan:** Scanner pe health check lagao, jaise LB me karte the: har 5-10 second dekho wo theek hai ya nahi. Teen baar jawab nahi aaya to use dead maan lo aur doosre scanner pe bhejo, taaki ek scanner pe sab na tike. Scanner wali company ko alert bhejo, aur kyun gira wo logs se pata chalega.
 
 *Technical me:* health check + had (3 fail = dead), backup scanner, alert + logs.
 
@@ -379,7 +377,7 @@ Number ka roop kuch bhi (string, number); mote register me rakho, pehle se hai t
 
 **▸ Maan lo pooche S3 khud dedup kyun nahi karta**
 
-**Arpan:** S3 ko to paise chahiye na. Tumne jitna GB use kiya uske hisaab se paise katenge, uske liye to fayda hi hai. Andar wo override bhi kar de, tab bhi tumse double charge karega, kyunki S3 ka business model wahi hai.
+**Arpan:** S3 ko to paise chahiye na. Tumne jitna GB use kiya uske hisaab se paise katenge, uske liye to fayda hi hai.
 
 *Technical me:* S3 ka bill = jitni jagah (GB-month), dedup hamari zimmedari.
 
@@ -391,7 +389,7 @@ Agar app me login hi na hota to dekhte; par yahan login hai, Priya ki alag userI
 
 Pehle Priya ke hisaab me dekhenge: kya Priya ne ye file kabhi upload ki thi? Nahi. Phir poore DB me dekha: ye file pehle se uploaded hai.
 
-To Priya ko bolo ki file upload ho gayi, aur jab Priya kabhi download kare to usi meme pe redirect kar denge, meme download ho jaayega, dikkat hi nahi. S3 andar duplicate ka kya karta, wo S3 jaane.
+To Priya ko bolo ki file upload ho gayi, aur jab Priya kabhi download kare to usi meme pe redirect kar denge, meme download ho jaayega, dikkat hi nahi.
 
 *Technical me:* "Priya ka upload mat roko, pehle uske hisaab me dekho" = hash + userId pe check, "poore DB me hai to usi pe redirect" = Priya ke naam nayi row jo purani S3 file ki taraf ishaara kare (reference / pointer, ek file kai maalik), alag users ke beech = cross-user dedup.
 
@@ -413,7 +411,7 @@ Ravi ne hataya to Ravi ki userId se khatam, Priya ki userId me hai to Priya ke p
 
 **▸ Ek aur jawab (Arpan, 5-Dec round): Maan lo Ravi ne apna meme delete kiya**
 
-**Arpan:** Sirf Ravi ki parchi DB se hatao, ab Ravi ko meme nahi dikhega. Priya, Preeti, Amit, Jaya, sabki pasand Nirma: unke liye file wahin rahegi.
+**Arpan:** Sirf Ravi ki parchi DB se hatao, ab Ravi ko meme nahi dikhega. Priya, Preeti, Amit, Jaya: unke liye file wahin rahegi.
 
 *Technical me:* sirf us user ki row (kadam 9d).
 

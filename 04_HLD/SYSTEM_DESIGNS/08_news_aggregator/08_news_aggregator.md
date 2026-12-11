@@ -57,7 +57,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 10   A me khabar, refresh pe B se gayab            ->  do me likho, do se padho (quorum: 3 me W=2, R=2)
 11   DB me likhi, parchi se pehle worker mara      ->  status rakh, agla adhoora kaam poora kare (state, outbox)
 12   6 mahine, table mota, purani koi nahi padhta  ->  FR me kab tak; raddi nikaal ke alag (retention, archival S3)
-13   "Kohli century" pe 8 sec gola                 ->  Elasticsearch: alag dabba (inverted index), andar uska kaam
+13   "Kohli century" pe 8 sec gola                 ->  Elasticsearch: alag dabba (inverted index)
 13b  ES kya deta                                   ->  likhte hi index update (async); ES sirf id, khabar DB se
 13c  headline alag-alag shabdon me                 ->  sabki jad nikaalo (analyzer), 5 paper ek saath (clustering)
 13d  feed me dikhi, search me 20 sec nahi          ->  dual write ya peeche (async indexing); fail to alert + reindex
@@ -99,7 +99,6 @@ Pehle sawaal (notes se): purani khabar kab tak rakhni hai (kadam 12).
 ```
 Numbers 1 crore user, 40-50 lakh roz (Arpan) · subah ~6000 / sec, badi khabar (iPhone launch) pe 10 lakh / sec (kadam 9)
         nayi khabar ~1 / sec = roz ~86 hazaar -> padhna bahut zyada, likhna kam: padhne ka raasta tez, likhna peeche chal sakta
-        (Arpan: number tabhi bolunga jab seedha ho; ulta hisaab beech me nahi)
 ```
 
 ```
@@ -154,10 +153,16 @@ ke kram me, aakhri 500).
 
 **Ek aur misaal (Arpan, 5-Dec round):** Ek chhotu se kaam nahi chalega: 10 site hain to 3-4-5 chhotu rakho, kal 20 site ho gayi to aur chhotu.
 
+**Maan lo koi site band / bahut dheemi:** har site ka fetch parallel, timeout + circuit breaker, peeche queue backlog jhele.
+**Asli naam:** per-source timeout + circuit breaker.
+
+**Aur neeche (site wapas aayi to):** Site 10 minute baad wapas aayi to ekdam poora load nahi daalna; pehle thodi-thodi request, chal gayi to dheere-dheere poora. Tab tak doosre source se khabar le aao.
+**Asli naam:** circuit breaker half-open, dheere-dheere load badhao.
+
 **DB kaunsa, ek aur jawab (Arpan, 5-Dec round):** Shuruaat Postgres (AWS RDS) se; user ki login aur pasand Postgres me. Khabar badhe (10 se 100, 100 se 200 site) aur likhai bahut ho jaaye to JSON me rakho: DynamoDB (AWS khud sambhale) / MongoDB, aur bahut zyada likhai pe Cassandra.
 
 **Ek aur jawab (Arpan, 5-Dec round): maan lo har second ek khabar aaye, subah 50 lakh padhein: likhna zyada ya padhna? DB kab badle?**
-User ki taraf se padhna hi padhna hai (Netflix jaisa, wo kuch daal nahi sakta), uske liye Redis. Hamari taraf likhna hai. Shuruaat me 100 site hain, Postgres aaram se le lega; Cassandra chalana mehnga hai. Site 5000-10,000 ho jaayein (NY, Russia, Australia ki khabar) aur likhai sach me bahut ho, tab DynamoDB / Cassandra; wo data pe depend karta hai. Aur saal purani khabar (2022 ki Kohli century) koi nahi padhta: use delete nahi karna, S3 me archive karo aur DB se hata do.
+User ki taraf se padhna hi padhna hai (Netflix jaisa, wo kuch daal nahi sakta), uske liye Redis. Hamari taraf likhna hai. Shuruaat me 100 site hain, Postgres aaram se le lega; Cassandra chalana mehnga hai. Site 5000-10,000 ho jaayein aur likhai sach me bahut ho, tab DynamoDB / Cassandra; wo data pe depend karta hai. Aur saal purani khabar (2022 ki Kohli century) koi nahi padhta: use delete nahi karna, S3 me archive karo aur DB se hata do.
 **Asli naam:** read-heavy (user) + Redis; 1 khabar / sec = roz ~86 hazaar, Postgres le leta; Cassandra tab jab likhai hazaron / sec · archival S3 (kadam 12).
 
 **Maan lo chhotu 7 ke paas 100 site thi, aur wo beech me mar gaya:** Ye Twitter ke worker / consumer 7 jaisa hai. Har chhotu thodi-thodi der me bolta rahe "main zinda hoon". Kuch der tak awaaz nahi aayi to main samajh jaata hoon chhotu 7 gaya, aur uski 100 site baaki chhotuon me baant deta hoon. Is tarah koi site bina dekhe nahi chhoot-ti.
@@ -167,12 +172,6 @@ User ki taraf se padhna hi padhna hai (Netflix jaisa, wo kuch daal nahi sakta), 
 ekdam se mat do, thodi der ruko, net aaya to chhotu 7 wapas. Nahi aaya to chhotu 12 aage chalaye, aur chhotu 7 laute to
 wo dobara malik nahi, leader wali baat (purana leader wapas aaye to leader nahi banta).
 **Asli naam:** lease / heartbeat timeout + fencing (naye malik ka bada number / epoch, purane ki baat nahi maani jaati).
-
-**Maan lo koi site band / bahut dheemi:** har site ka fetch parallel, timeout + circuit breaker, peeche queue backlog jhele.
-**Asli naam:** per-source timeout + circuit breaker.
-
-**Aur neeche (site wapas aayi to):** Site 10 minute baad wapas aayi to ekdam poora load nahi daalna; pehle thodi-thodi request, chal gayi to dheere-dheere poora. Tab tak doosre source se khabar le aao.
-**Asli naam:** circuit breaker half-open, dheere-dheere load badhao.
 
 ```mermaid
 flowchart TB
@@ -206,7 +205,7 @@ dono me Kohli, century, India, jeeta hai, to same khabar, hata do; nahi to rakh 
 (SimHash). Perfect nahi, trade-off maana (matlab se milana = ML, scope se bahar).
 
 **Doosri baat:** paanch source pe ek khabar to ek hi laao; Bloom filter se repetition rokna, category tag.
-**Asli naam:** Bloom filter (dedup), tags.
+**Asli naam:** Bloom filter (dedup; kabhi-kabhi galat "haan" deta, isliye "haan" aaye to DB / link se pakka karo), tags.
 
 **Maan lo do chhotu wahi link laaye (Arpan, 5-Dec):** link hi key, dono same to ek baar feed me, doosri phenko.
 **Asli naam:** URL dedup (url UNIQUE).
@@ -385,7 +384,7 @@ liye nahi. 50 lakh alag parchi bekaar. Saari tech khabar ek parchi me, app khule
 ki pasand se. Har user ki alag feed (twitter jaisi fan-out) yahan faltu.
 
 **Ek aur jawab (Arpan, 5-Dec round): maan lo 50 lakh tech wale, har ek ki apni feed, har minute 20 khabar: kitni likhai?**
-Do raaste hain. Ek, Twitter jaisa har user ki feed me push; doosra, khabar ek jagah likh do aur sab wahin se padhein, kyunki Ravi aur Priya dono tech wale hain, iPhone 18 ki khabar dono ke liye same hai. Twitter me har ek ki follow list alag hoti hai, isliye wahan har ek ki apni feed; news me category sabki same. Pehle seedha raasta (push) sochte hain, phir numbers dekh ke neeche aate hain: 100, 1000, 1 lakh log tak push aaram se chalta; bheed 50 lakh hui to 50 lakh x 20 = 10 crore likhai har minute, tab Redis me ek parchi. Sab companiyan aise hi badalti hain.
+Do raaste hain. Ek, Twitter jaisa har user ki feed me push; doosra, khabar ek jagah likh do aur sab wahin se padhein, kyunki Ravi aur Priya dono tech wale hain, iPhone 18 ki khabar dono ke liye same hai. Twitter me har ek ki follow list alag hoti hai, isliye wahan har ek ki apni feed; news me category sabki same. Pehle seedha raasta (push) sochte hain, phir numbers dekh ke neeche aate hain: 100, 1000, 1 lakh log tak push aaram se chalta; bheed 50 lakh hui to 50 lakh x 20 = 10 crore likhai har minute, tab Redis me ek parchi.
 **Asli naam:** 50 lakh x 20 = 10 crore likhai / minute (har user push) vs 20 (category feed, ek key); fan-out on write (chhoti bheed) -> category feed (badi bheed).
 
 ```mermaid
@@ -537,7 +536,7 @@ flowchart TB
 
 Ravi ne search me "Kohli century" likha. Server mote register me 7 din ki lakhon khabron ki poori likhai me ek-ek karke
 "Kohli" dhoondh raha, Ravi 8 second se gola dekh raha. To Elasticsearch add karo: wo apne aap me alag design hai, search
-index bana ke khud dhoondh leta. Andar kaise kaam karta wo Elasticsearch jaane, uska design hum nahi bana rahe.
+index bana ke khud dhoondh leta.
 
 **Maan lo headline alag-alag shabdon me** ("Kohli ne century maari", "aaj Kohli ki shatakiya paari"): hamari company khabar
 banati nahi, bahar se laati hai, sabki headline alag. Sabki jad nikaalo: Kohli century. 10 paper me 5 me wahi baat,
@@ -549,10 +548,10 @@ aaye to register me likho aur Elasticsearch me bhi bhar do; (2) feed turant, Ela
 second der (user 20 second ruk lega). Dono sahi; kitni der chalegi, FR me tay. Sync job fail ho to alert, failover ya
 dobara bharo.
 
-Ek aur raasta: pehle dono ko sync karo (30-40 sec), phir hi feed me dikhao, to search me bhi turant mile. Kaunsa, ye
-requirement se: user kitne second ruk sakta.
+Ek aur raasta: pehle dono ko sync karo (30-40 sec), phir hi feed me dikhao, to search me bhi turant mile. Ya search pe gola ghuma do
+(user 10-15 sec ruk leta), peeche sync chalta rahe, sync hua aur result aa gaya. Kaunsa, ye requirement se: user kitne second ruk sakta.
 
-**Asli naam:** Elasticsearch = alag search index (black box, PSP jaisa) (bana-banaya: AWS OpenSearch / Elastic Cloud; hum sirf sikhate kya aur kaise dhoondhna, Foundations 12); koi pooche to: har shabd ke saamne khabar ki list,
+**Asli naam:** Elasticsearch = alag search index (bana-banaya: AWS OpenSearch / Elastic Cloud; hum sirf sikhate kya aur kaise dhoondhna, Foundations 12); koi pooche to: har shabd ke saamne khabar ki list,
 jaise kitaab ke peeche ka index ("Kohli" -> khabar 3, 7, 9), isliye poori likhai nahi padhni padti (inverted index); sabki jad = stemming / synonyms (analyzer); ek baat
 ke 5 paper = clustering (kadam 3 jaisa); dono me ek saath = dual write; peeche-peeche = async indexing (eventual
 consistency); sync fail = alert + reindex.

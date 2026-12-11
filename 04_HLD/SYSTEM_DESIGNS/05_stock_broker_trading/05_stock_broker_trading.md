@@ -41,9 +41,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
        |
        +----- bhaav push: WebSocket + Redis pub/sub (sab GET karein to server baith jaaye)
 
-User app pe aaya, onboard hua, uski KYC ho gayi. Design chhota rakha, kyunki app itna bada nahi hai.
 Matching engine IndMoney ke andar hi hai, aur IndMoney ke kai server hain (replica).
-India ka app hai, isliye CDN se koi lena-dena nahi.
 
  1   Arpan Ravi ko jaanta nahi, kaun milaye  ->  beech me ek aadmi, dono ka bhaav theek to sauda (matching engine)
  1b  book dikhti kaisi                       ->  bechne me sabse sasta upar, kharidne me sabse mehenga (best ask / bid)
@@ -185,8 +183,18 @@ nahi kar paayega, INFY wala order lagta hi nahi.
 **Asli naam:** paisa hold = funds block (available se ghata ke blocked me, check aur kaatna ek query me), kharch na kar
 paaye = doosra order reject.
 
+**Aur neeche (dekhna aur rokna ek hi query me):** "Paise hain?" dekhna aur hold karna ek hi query me, taaki beech me doosra order na ghuse.
+**Asli naam:** UPDATE ... available -= 35000, blocked += 35000 WHERE available >= 35000; 0 row = reject.
+**Isi pe ek aur misaal (IndMoney):** Maine IndMoney pe Adani ke share kharide; paisa hold dikha, "order processing", aur share agle din mile.
+**Asli naam:** funds block + PENDING, asli app me.
+**DB kaunsa: SQL ya NoSQL?** Paisa aur share ka mamla hai, consistent chahiye: paise kate to share aaye, dono saath, credit hoga to debit bhi. Isliye ACID wala DB; gire to replica.
+**Asli naam:** ACID = SQL (Postgres / MySQL); book RAM me tezi ke liye, sach trade DB me.
+**Ek aur jawab (Arpan, 3-Dec round):** DB hi sach hai, isliye ACID wala DB chahiye jisme rollback ho sake: Postgres (AWS RDS).
+
 **Maan lo Arpan ko 10 TCS chahiye, 35,000 hold; Ravi sirf 4 bech raha, 4 mile, 6 baaki:** Main beech me baitha hoon. Arpan bola 10 TCS chahiye, Ravi sirf 4 bech raha. Yahan design choice hai, FR dekho: kya Arpan ko 10 abhi turant chahiye? Haan to 4 bhi mat do, sauda hi nahi, aur uska hold wapas kar do. Intezaar kar sakta hai to Ravi ke 4 abhi de do, baaki 6 ka hold rehne do; jab koi aur 6 bechne aayega, main use de dunga, Arpan ko kuch karna nahi.
 **Asli naam:** "4 abhi, 6 baad me" = partial fill (order PARTIALLY_FILLED, baaki 6 order book me), "10 turant warna nahi" = all-or-nothing (Fill-or-Kill, hold wapas), FR tay kare. Partial me 4 ka paisa kata (14,000), baaki 6 ka hold (21,000) jaari.
+**Isi pe ek aur misaal (Maggi ke 10 packet):** Dukaan pe 10 Maggi maangi, mere paas 4 hain. Turant 10 chahiye to "mere se mat le, kisi aur se le", hold wapas; intezaar kar sakta hai to "4 le ja, 6 aayenge to bata dunga".
+**Asli naam:** partial fill vs Fill-or-Kill.
 
 **Maan lo Arpan ne 3500 pe 10 TCS ka order daala, TCS 3600 pe hi raha, 3:30 baje market band, order bika nahi, Arpan cancel bhool gaya:** Main beech me baitha hoon. Bechne wale sab TCS 3600 maang rahe, Arpan bola mujhe 3500 ka chahiye, jab koi 3500 pe bechne aaye mujhe de dena. Theek hai, par pehle paise de ja, warna har koi aake bolega "mere liye rakh lena". Din bhar koi 3500 pe nahi aaya, koi baat nahi, paisa hold pe hi rahega, kyunki app usi liye bana hai. Wo order daal ke so gaya to bhi theek. Agle din TCS 4000 pe chala gaya, to saaf baat: lena hai to le, nahi lena to order cancel kar, paisa wapas tere paas. 3500 pe koi bechne aaya to tab de dunga.
 **Asli naam:** "jab tak cancel na kare order khula, paisa hold" = GTC (Good Till Cancelled) order, cancel pe hold wapas available me.
@@ -198,13 +206,6 @@ paaye = doosra order reject.
 cancel karo (poore 35,000 wapas, phir nikaalo), ya modify karke chhota karo (15,000 ka order, 20,000 free). Paisa uska hai, cancel ka raasta hamesha khula.
 **Asli naam:** withdraw sirf available se (balance - blocked), warna reject; cancel = hold wapas available me; modify order = hold chhota.
 
-**Isi pe ek aur misaal (IndMoney):** Maine IndMoney pe Adani ke share kharide; paisa hold dikha, "order processing", aur share agle din mile.
-**Asli naam:** funds block + PENDING, asli app me.
-**DB kaunsa: SQL ya NoSQL?** Paisa aur share ka mamla hai, consistent chahiye: paise kate to share aaye, dono saath, credit hoga to debit bhi. Isliye ACID wala DB; gire to replica.
-**Asli naam:** ACID = SQL (Postgres / MySQL); book RAM me tezi ke liye, sach trade DB me.
-**Ek aur jawab (Arpan, 3-Dec round):** DB hi sach hai, isliye ACID wala DB chahiye jisme rollback ho sake: Postgres (AWS RDS).
-**Isi pe ek aur misaal (Maggi ke 10 packet):** Dukaan pe 10 Maggi maangi, mere paas 4 hain. Turant 10 chahiye to "mere se mat le, kisi aur se le", hold wapas; intezaar kar sakta hai to "4 le ja, 6 aayenge to bata dunga".
-**Asli naam:** partial fill vs Fill-or-Kill.
 
 ```mermaid
 flowchart TB
@@ -387,11 +388,11 @@ flowchart TB
 ## 8. TCS ka bhaav 10 lakh screen pe (chat wala khula taar)
 
 TCS ka bhaav har second badal raha (3500, 3501, 3499), 10 lakh logon ki screen pe live chahiye. Har app har second
-poochhe to 10 lakh request har second. Iska design chat me kar chuke, dobara bolne ka fayda nahi, ho gaya: chat wala hi, app ka taar khula
+poochhe to 10 lakh request har second. Iska design chat me kar chuke: chat wala hi, app ka taar khula
 rakho aur bhaav khud bhejo.
 
 **Asli naam:** chat wala hi: khula taar = WebSocket (push), bhaav sab machine tak = Redis pub/sub (channel "TCS"), Price Service = trades
-se har share ka ek bhaav / sec. Bhaav kho bhi jaaye to agle second naya, isliye yahan Kafka nahi.
+se har share ka ek bhaav / sec. Bhaav kho bhi jaaye to agle second naya, isliye app tak pahunchane me Kafka nahi, pub/sub (Price Service ko trades Kafka se hi milte, kadam 6).
 
 **Kahani:** Salman ka tweet dekhne nahi jaate, follow kiya to khud aata; bhaav bhi WebSocket se khud push.
 **Asli naam:** push / pub-sub.
@@ -399,7 +400,7 @@ se har share ka ek bhaav / sec. Bhaav kho bhi jaaye to agle second naya, isliye 
 ```mermaid
 flowchart TB
     P["TCS ka bhaav har second"]:::card
-    subgraph CW["CHAT WALA HI (upar kar chuke)"]
+    subgraph CW["CHAT WALA HI"]
         R(["Redis pub/sub"]):::pill
         W(["Khula taar<br/>(WebSocket)"]):::pill
     end

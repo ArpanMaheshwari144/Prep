@@ -100,7 +100,7 @@ NFR  S  1 crore khiladi, har second lakhon match khatam, dekhne wale usse bhi zy
      L  board / rank jaldi dikhe
 ```
 
-Pehle sawaal (jawab se FR badle): top kitne? (10 / 50 / 100) · board kiska: har contest, mahina, all-time? (kadam 5, 5b) · duniya ka ya India ka? (kadam 3, 4, 6b) · contest ka waqt kis time zone me (UTC)? (kadam 5, 6b)
+Pehle sawaal (jawab se FR badle): top kitne? (10 / 50 / 100) · board kiska: har contest, mahina, all-time? (kadam 5, 5b) · duniya ka ya India ka? (kadam 3, 4, 6b) · contest ka waqt kis time zone me (UTC)? (kadam 5f, 6c)
 
 ```
 Numbers 1 crore khiladi · har second lakhon match khatam -> likhai bahut · board dekhne wale usse bhi zyada
@@ -147,7 +147,7 @@ Ek aisa dabba jisme khiladi aur score daalte jao, wo apne aap sort karke de deta
 
 *Technical me:* "apne aap sort wala dabba" = Redis sorted set (har khiladi + score, kram me; daalna, top 10, rank sab log N). (Redis khud chhote se bade ke kram me rakhta; leaderboard me ulta (reverse) padhte, bade se chhote, taaki sabse zyada score upar.)
 
-**▸ Maan lo (reel se) kisi ne kaha Redis kyun, SQL me score pe index laga do. Index laga diya, top 10 ab turant, par Arpan ka rank (45,23,118) abhi bhi 3 second leta hai.**
+**▸ Maan lo kisi ne kaha Redis kyun, SQL me score pe index laga do. Index laga diya, top 10 ab turant, par Arpan ka rank (45,23,118) abhi bhi 3 second leta hai.**
 
 **Arpan:** 1 crore khiladi pe index kaise lagega: maan lo 5 lakh ka ek block, phir 5 lakh ka, phir 5 lakh ka.
 
@@ -177,7 +177,7 @@ Isliye Redis sorted set: andar hi andar sort karta rehta, top 500 aur rank dono 
 LeetCode jaisa: pehle score dekho, score same ho to time dekho, jaise streams me thenComparing padha tha. Jisne ek second, ya 0.01 milli second, pehle submit dabaya wo upar: Ravi ne pehle khatam kiya to Ravi upar, Priya ek second bhi late to neeche.
 
 *Technical me:* dabba har khiladi ke saath ek hi number leta, to "score phir time" ek number me pack: aage score, point ke baad time (jo pehle aaya uska hissa bada). Ravi 9800.95, Priya 9800.90.
-Jaankari (reel se): time na jodo to score barabar hone pe Redis khud naam ke alphabet se kram lagata (Aditi pehle, Zoya baad me), pehle pahunchne wala nahi; isliye time jodte hain.
+Jaankari: time na jodo to score barabar hone pe Redis khud naam ke alphabet se kram lagata, pehle pahunchne wala nahi; isliye time jodte hain.
 
 **▸ Maan lo pooche: time ko number bana ke score me jodo, to baad wale ka number bada; Ravi 10:00 = 9800 + 5 = 9805, Priya 10:05 = 9800 + 5.15 = 9805.15. Board pe sabse zyada score upar dikhana hai, to upar Priya aa jaayegi?**
 
@@ -198,13 +198,13 @@ Ek Redis kyun? Alag-alag kar do, region ke hisaab se baant do: India ke, Europe 
 
 **▸ Neeche gaye: kitne Redis chahiye, kaunse region, top 10 kaise jude**
 
-**Arpan:** 10 lakh register karte, aate maan lo 1 lakh, uske liye 1-2 Redis kaafi. World level pe region se baanto: EU alag, USA + Canada alag, Russia + Belarus alag, India alag, Australia + NZ alag; India me log zyada to India ka aur baant do. Top 10: saare dabbe sorted hain, har dabbe se top 10 lo, 5 dabbe = 50, jaise 5 priority queue me bikhre number, unme se duniya ke top 10.
+**Arpan:** 1 crore register karte aur aate, uske liye 1-2 Redis kaafi. World level pe region se baanto: EU alag, USA + Canada alag, Russia + Belarus alag, India alag, Australia + NZ alag; India me log zyada to India ka aur baant do. Top 10: saare dabbe sorted hain, har dabbe se top 10 lo, 5 dabbe = 50, jaise 5 priority queue me bikhre number, unme se duniya ke top 10.
 
 *Technical me:* region se baanto = shard, har dabbe se lo = scatter-gather, 5 sorted list milana = merge k sorted (heap).
 
 **▸ Maan lo match ka +50 retry se do baar pahuncha.**
 
-**Arpan:** ("ID jodna bas, sab me ID jodna; same ID to idempotency, server reject kar dega; bas chhota connect rakh.") Match id hi key: is match ka score pehle jud chuka to dobara mat jodo. +100 nahi, +50.
+**Arpan:** Match id hi key: is match ka score pehle jud chuka to dobara mat jodo. +100 nahi, +50.
 
 *Technical me:* idempotency key (wahi ID dobara aaye to chhodo).
 
@@ -212,7 +212,7 @@ Ek Redis kyun? Alag-alag kar do, region ke hisaab se baant do: India ke, Europe 
 
 **Arpan:** Parchi pe likho "Ravi, contest 003, +40". Parchi raste me kho gayi, server ne dobara bheji, phir purani bhi ghoom ke pahunchi, to dekho Ravi ka contest 003 wala score lag chuka, us parchi ko phaad ke phenk do.
 
-*Technical me:* idempotency key = user id + contest id (UNIQUE).
+*Technical me:* idempotency key = user id + contest id (har sawaal alag submit ho to + sawaal id) (UNIQUE).
 
 **Isi Maan lo me aur neeche (server atka to? parchi pe likh lo):**
 
@@ -304,7 +304,7 @@ Agar Ravi aaj ka (10 tarikh ka) board khol ke baitha hai, to UI pe saaf likh do 
 
 **▸ Maan lo contest raat 11 baje shuru, 1-3 baje khatam**
 
-**Arpan:** 9 tareekh raat 11 baje shuru hua, to hamare leaderboard pe wo contest 9 tareekh ka. Ye leaderboard duniya bhar ke online contest (LeetCode jaisa) ka hai, to ek hi time zone rakho, UTC jo aajkal standard hai; aisa nahi ki India ka IST, Europe ka alag. Ek room me bulaya elite contest (Gennady jaise top coder) alag cheez hai, wo yahan ki baat nahi.
+**Arpan:** 9 tareekh raat 11 baje shuru hua, to hamare leaderboard pe wo contest 9 tareekh ka. Ye leaderboard duniya bhar ke online contest (LeetCode jaisa) ka hai, to ek hi time zone rakho, UTC jo aajkal standard hai; aisa nahi ki India ka IST, Europe ka alag.
 
 *Technical me:* contest ka din = shuru hone ki tareekh (contest id ke saath); duniya bhar ka online contest = ek hi time zone UTC.
 
@@ -349,7 +349,7 @@ Jisne pehle poora kiya use upar lao, jo baad me khatam kare use neeche; board th
 
 Arpan ne khatam kiya to thodi der rank upar dikhegi, abhi baaki khatam kar rahe; US wala aaya to uska waqt Arpan se milao, pehle khatam kiya to upar, nahi to neeche. Rank hilti rahegi, ye sabko pata.
 
-Contest poora hua to board bana, usme upar ke 5 aur neeche ke 5 apne aap dikh jaate, alag dikhane ki zaroorat nahi. Cheating pakadna FR ki baat, is design ka hissa nahi.
+Contest poora hua to board bana, usme upar ke 5 aur neeche ke 5 apne aap dikh jaate, alag dikhane ki zaroorat nahi.
 
 (Farak: kadam 6 game hai, chalta rehta hai aur har match pe score badalta, wahan aage-peeche 5 har waqt dikhana alag cheez hai.)
 

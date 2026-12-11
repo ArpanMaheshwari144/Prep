@@ -58,7 +58,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 10   A me khabar, refresh pe B se gayab            ->  do me likho, do se padho (quorum: 3 me W=2, R=2)
 11   DB me likhi, parchi se pehle worker mara      ->  status rakh, agla adhoora kaam poora kare (state, outbox)
 12   6 mahine, table mota, purani koi nahi padhta  ->  FR me kab tak; raddi nikaal ke alag (retention, archival S3)
-13   "Kohli century" pe 8 sec gola                 ->  Elasticsearch: alag dabba (inverted index), andar uska kaam
+13   "Kohli century" pe 8 sec gola                 ->  Elasticsearch: alag dabba (inverted index)
 13b  ES kya deta                                   ->  likhte hi index update (async); ES sirf id, khabar DB se
 13c  headline alag-alag shabdon me                 ->  sabki jad nikaalo (analyzer), 5 paper ek saath (clustering)
 13d  feed me dikhi, search me 20 sec nahi          ->  dual write ya peeche (async indexing); fail to alert + reindex
@@ -100,7 +100,6 @@ Pehle sawaal (notes se): purani khabar kab tak rakhni hai (kadam 12).
 ```
 Numbers 1 crore user, 40-50 lakh roz (Arpan) · subah ~6000 / sec, badi khabar (iPhone launch) pe 10 lakh / sec (kadam 9)
         nayi khabar ~1 / sec = roz ~86 hazaar -> padhna bahut zyada, likhna kam: padhne ka raasta tez, likhna peeche chal sakta
-        (Arpan: number tabhi bolunga jab seedha ho; ulta hisaab beech me nahi)
 ```
 
 ```
@@ -152,7 +151,7 @@ Bahut saare chhotu rakh le. Aur khabar pehle se taiyaar rakh, ek chhoti parchi m
 
 *Technical me:* circuit breaker half-open, dheere-dheere load badhao.
 
-**DB kaunsa:** Arpan (21-Nov): News me consistency honi chahiye: khabar kahan se laa rahe, title, URL, category, time, ye sab theek chahiye. Isliye shuruaat Postgres (ya MySQL) se karunga, Cassandra ekdum se nahi ghusa sakta.
+**DB kaunsa:** Arpan: News me consistency honi chahiye: khabar kahan se laa rahe, title, URL, category, time, ye sab theek chahiye. Isliye shuruaat Postgres (ya MySQL) se karunga, Cassandra ekdum se nahi ghusa sakta.
 
 Kaunsa DB, iska jawab FR se milega: interviewer bole "likhai bahut hai, 50,000 fetcher, har fetcher 100-1000 khabar laa raha, har minute DB me update", tab write-heavy hai aur Cassandra ka sense banta.
 
@@ -166,7 +165,7 @@ Bole "padhai zyada, likhai me itni dikkat nahi", to Cassandra lunga hi nahi, Pos
 
 **Ek aur jawab (Arpan, 5-Dec round): maan lo har second ek khabar aaye, subah 50 lakh padhein: likhna zyada ya padhna? DB kab badle?**
 
-**Arpan:** User ki taraf se padhna hi padhna hai (Netflix jaisa, wo kuch daal nahi sakta), uske liye Redis. Hamari taraf likhna hai. Shuruaat me 100 site hain, Postgres aaram se le lega; Cassandra chalana mehnga hai. Site 5000-10,000 ho jaayein (NY, Russia, Australia ki khabar) aur likhai sach me bahut ho, tab DynamoDB / Cassandra; wo data pe depend karta hai. Aur saal purani khabar (2022 ki Kohli century) koi nahi padhta: use delete nahi karna, S3 me archive karo aur DB se hata do.
+**Arpan:** User ki taraf se padhna hi padhna hai (Netflix jaisa, wo kuch daal nahi sakta), uske liye Redis. Hamari taraf likhna hai. Shuruaat me 100 site hain, Postgres aaram se le lega; Cassandra chalana mehnga hai. Site 5000-10,000 ho jaayein aur likhai sach me bahut ho, tab DynamoDB / Cassandra; wo data pe depend karta hai. Aur saal purani khabar (2022 ki Kohli century) koi nahi padhta: use delete nahi karna, S3 me archive karo aur DB se hata do.
 
 *Technical me:* read-heavy (user) + Redis; 1 khabar / sec = roz ~86 hazaar, Postgres le leta; Cassandra tab jab likhai hazaron / sec (kadam 2d) · archival S3 (kadam 12).
 
@@ -197,7 +196,7 @@ Chhotu ke paas ek bada aadmi rakh: "ye dobara hai, hatao, pehle aa chuki". Par "
 
 **Arpan:** Ek hi khabar baar-baar repeat ho rahi to duplicate hata sakte, dedup: paanch source pe ek hi khabar ho to ek hi laao. Jaise Bloom filter use kar sakte, usse repetition nahi hogi; aur category me baant sakte, tag: sports, politics.
 
-*Technical me:* Bloom filter = "ye pehle dekha?" ka tez jawab (thodi jagah me; kabhi-kabhi galat "haan", "nahi" hamesha sahi), category tag.
+*Technical me:* Bloom filter = "ye pehle dekha?" ka tez jawab (thodi jagah me; kabhi-kabhi galat "haan", "nahi" hamesha sahi; isliye "haan" aaye to DB / link se pakka karo, warna nayi khabar dupe samajh ke chhoot jaayegi), category tag.
 
 **Ek aur misaal (Arpan, 5-Dec round):** do chhotu ek hi Cricbuzz se wahi link laaye: link hi key, dono same to ek baar feed me, doosri phenko.
 
@@ -298,7 +297,7 @@ Worker / consumer pe faltu load kyun? Sab tech wale hain, sabko same khabar; Tes
 
 **Ek aur jawab (Arpan, 5-Dec round): maan lo 50 lakh tech wale, har ek ki apni feed, har minute 20 khabar: kitni likhai?**
 
-**Arpan:** Do raaste hain. Ek, Twitter jaisa har user ki feed me push; doosra, khabar ek jagah likh do aur sab wahin se padhein, kyunki Ravi aur Priya dono tech wale hain, iPhone 18 ki khabar dono ke liye same hai. Twitter me har ek ki follow list alag hoti hai, isliye wahan har ek ki apni feed; news me category sabki same. Pehle seedha raasta (push) sochte hain, phir numbers dekh ke neeche aate hain: 100, 1000, 1 lakh log tak push aaram se chalta; bheed 50 lakh hui to 50 lakh x 20 = 10 crore likhai har minute, tab Redis me ek parchi. Sab companiyan aise hi badalti hain.
+**Arpan:** Do raaste hain. Ek, Twitter jaisa har user ki feed me push; doosra, khabar ek jagah likh do aur sab wahin se padhein, kyunki Ravi aur Priya dono tech wale hain, iPhone 18 ki khabar dono ke liye same hai. Twitter me har ek ki follow list alag hoti hai, isliye wahan har ek ki apni feed; news me category sabki same. Pehle seedha raasta (push) sochte hain, phir numbers dekh ke neeche aate hain: 100, 1000, 1 lakh log tak push aaram se chalta; bheed 50 lakh hui to 50 lakh x 20 = 10 crore likhai har minute, tab Redis me ek parchi.
 
 *Technical me:* 50 lakh x 20 = 10 crore likhai / minute (har user push) vs 20 (category feed, ek key) (kadam 8); fan-out on write (chhoti bheed) -> category feed (badi bheed).
 
@@ -367,7 +366,7 @@ Ek saal purani khabar kaun padhega? Use mote register se nikaalo, panna nikaal k
 
 **▸ Arpan ka jawab**
 
-Main Elasticsearch add kar dunga. Elasticsearch apne aap me alag design hai. 7 din me sach me bahut khabar, Kohli ki dhoondhne me bahut time lagega; aisa nahi ki har din ka partition karo. Elasticsearch search index bana ke khud dhoondh lega. Andar kaise kaam karta wo Elasticsearch jaane, uska design hum nahi bana rahe.
+Main Elasticsearch add kar dunga. Elasticsearch apne aap me alag design hai. 7 din me sach me bahut khabar, Kohli ki dhoondhne me bahut time lagega; aisa nahi ki har din ka partition karo. Elasticsearch search index bana ke khud dhoondh lega.
 
 **▸ Neeche gaye: ES kya deta**
 
@@ -379,7 +378,7 @@ Main Elasticsearch add kar dunga. Elasticsearch apne aap me alag design hai. 7 d
 
 **Arpan:** Koi "Kohli ne century maari", koi "aaj Kohli ki shatakiya paari". Hamari company khabar banati nahi, bahar se laati hai, aur sabki headline alag. To sabki jad nikaalo: Kohli century. Mere paas 10 paper aaye, 5 me almost wahi baat, likhne ka andaaz alag. Koi aaya "Kohli ki century?", maine kaha haan maari, ye le 5 paper, isme sab likha hai kab maari.
 
-*Technical me:* Elasticsearch = alag search index (black box, PSP jaisa) (bana-banaya: AWS OpenSearch / Elastic Cloud; hum sirf sikhate kya aur kaise dhoondhna, Foundations 12); koi pooche to: har shabd ke saamne khabar ki list, jaise kitaab ke peeche ka index ("Kohli" -> khabar 3, 7, 9), isliye poori likhai nahi padhni padti (inverted index); "sabki jad" = stemming / synonyms (analyzer), "ek baat ke 5 paper ek saath" = milti-julti khabar ka group (clustering, kadam 3 jaisa).
+*Technical me:* Elasticsearch = alag search index (bana-banaya: AWS OpenSearch / Elastic Cloud; hum sirf sikhate kya aur kaise dhoondhna, Foundations 12); koi pooche to: har shabd ke saamne khabar ki list, jaise kitaab ke peeche ka index ("Kohli" -> khabar 3, 7, 9), isliye poori likhai nahi padhni padti (inverted index); "sabki jad" = stemming / synonyms (analyzer), "ek baat ke 5 paper ek saath" = milti-julti khabar ka group (clustering, kadam 3 jaisa).
 
 **▸ Maan lo headline me ekdum "Kohli century" likha, khabar 9:00 pe register me gayi, feed me turant dikhi. Ravi ne 9:00:20 pe search kiya, kuch nahi mila; 9:02 pe mil gayi.**
 
@@ -391,13 +390,13 @@ Do raaste: (1) register aur Elasticsearch ko sync me rakho, khabar aaye to regis
 
 Sync job fail ho jaaye to alert lagao, failover karo ya dobara bharo.
 
-**Arpan (phir, wahi baat khol ke):** Pehle mujhe laga Elasticsearch bas ek API service hai; diagram dekh ke pata chala ye alag dabba hai aur feed alag dabba, tab jawab apne aap aa gaya.
+**Arpan (phir, wahi baat khol ke):** Elasticsearch alag dabba hai aur feed alag dabba.
 
 Do raaste: (1) pehle dono ko sync me rakho, phir feed dikhao; 30-40 sec me dono sync, to khabar khulte hi search me bhi turant.
 
 (2) search pe gola ghuma do (user 10-15 sec ruk leta), peeche sync chalta rahe, sync hua aur result aa gaya. Kaunsa, ye requirement: user kitne second ruk sakta.
 
-Elasticsearch ko hum batate hain kya aur kaise dhoondhna; andar kaise karta, wo Elasticsearch jaane.
+Elasticsearch ko hum batate hain kya aur kaise dhoondhna.
 
 *Technical me:* mota register = DB, alag dabba = Elasticsearch · "dono me ek saath bharo" = dual write, "peeche-peeche" = async indexing (eventual consistency), "kitni der chalegi, FR me" = search lag tay, "sync fail to alert" = alert + reindex.
 

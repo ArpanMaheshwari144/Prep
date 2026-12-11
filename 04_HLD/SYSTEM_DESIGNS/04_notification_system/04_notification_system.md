@@ -65,10 +65,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
  9b  OTP worker bhi pasand padhne DB pe            ->  OTP seedha bhejo, pasand sirf promo pe
 ```
 
-Arpan: FR wo jo app ka kaam hai. OTP jaisa zaroori pehle jaaye, umar khatam ho to mat bhejo, crore logon ko ek saath offer, ye sab NFR hain: pehle FR bani, FR me dikkat aayi, aur wo cheez NFR me jodi.
-Technical me: FR = kya karta (functional), NFR = kitna achha / kis shart pe karta (priority, TTL, delivery tracking).
-
-## FR / NFR / Numbers (interview me pehle 2 minute)
+## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
 ```
 FR / NFR (ratna nahi, har baar khud nikaalo; dono chhote, max 3-4):
@@ -108,6 +105,9 @@ PUT  /users/{id}/preferences      pasand badlo / unsubscribe
 POST /provider/sms                bahar ki SMS company ko bhejna (worker)
 POST /webhook/delivery            company batati: sent / fail (kadam 7)
 ```
+
+Arpan: FR wo jo app ka kaam hai. OTP jaisa zaroori pehle jaaye, umar khatam ho to mat bhejo, crore logon ko ek saath offer, ye sab NFR hain: pehle FR bani, FR me dikkat aayi, aur wo cheez NFR me jodi.
+Technical me: FR = kya karta (functional), NFR = kitna achha / kis shart pe karta (priority, TTL, delivery tracking).
 
 ---
 
@@ -189,13 +189,13 @@ Dobara chala, Kafka ne wahi khabar phir di, SMS do baar. OTP ya "5000 debited" p
 parchi rakh lo apne paas. Kaam ho gaya to likh liya aur kahin rakh liya. 10 din baad wahi khabar dobara aayi, parchi
 dekhi: ye to ho chuka, chhod do. Kabhi bhi kuch ho jaaye, parchi hai.
 
-**Asli naam:** parchi = idempotency. Khabar ki id (jaise 999:sms) ka "ho gaya" record Tracking DB me (id pe `IF NOT EXISTS`, wahi row jisme baad me ACCEPTED / DELIVERED), bhejne se
+**Asli naam:** parchi = idempotency. Khabar ki id (jaise 999:sms) ka "ho gaya" record Tracking DB me (id pe unique: Postgres me unique constraint, Cassandra me `IF NOT EXISTS`; wahi row jisme baad me ACCEPTED / DELIVERED), bhejne se
 pehle check, mila to skip. Ek chhoti khidki fir bhi bachti: SMS chala gaya aur "ho gaya" likhne se pehle hi crash, to wo
 ek baar dobara ja sakta. Parchi is khidki ko bahut chhota kar deti, poora band nahi karti; ye kabhi-kabhar wala dohra
 maan ke chalte.
 
-**Parchi kahan:** Redis me map jaisa, chhota TTL; map me hai to skip. **Maan lo Redis gira:** DB me event id pe `IF NOT EXISTS`, Redis sirf tez raasta, single point of failure nahi.
-**Asli naam:** Redis SET NX + TTL, DB me IF NOT EXISTS (asli pehra).
+**Parchi kahan:** Redis me map jaisa, chhota TTL; map me hai to skip. **Maan lo Redis gira:** replica, aur DB me event id pe unique constraint (dobara aaya to DB reject); Redis sirf tez raasta, single point of failure nahi.
+**Asli naam:** Redis SET NX + TTL, DB me event id pe unique constraint (asli pehra; Cassandra ho to IF NOT EXISTS).
 
 **Maan lo worker ne Kafka se OTP uthaya aur bhejne se pehle hi gir gaya:** Kafka ek surang hai, use nahi pata andar ki bike ka kya hua; wo kahin aur kuch likhta nahi, bas log rakhta hai. Worker OTP uthaye, bheje, TAB commit kare. Beech me gira to commit hua hi nahi, Kafka wahi OTP agle worker ko de dega. Ek aur raasta: DB me `sent = false / true`, chhotu der se false wale dobara bheje.
 **Asli naam:** Kafka broker sirf log rakhta (bahar call nahi) · offset commit processing ke BAAD (at-least-once) · do baar gaya to parchi (idempotency) · chhotu = reconciliation job.
@@ -287,7 +287,7 @@ Aur pakka ek hi OTP chahiye to company se terms me tay: "30 second me nahi bheja
 aur hume fail wapas bata do", phir hum turant doosri company pe.
 **Asli naam:** SLA + timeout threshold, failover, idempotent OTP (same code dono SMS me), priority ke hisaab se retry;
 ek hi OTP chahiye = message validity period (TTL) + failure callback. Par ye rok sirf
-company ki line tak: SMS Jio / Airtel tak chala gaya to wapas nahi, wo hamara area nahi; isliye "ek hi code" bhi saath.
+company ki line tak: SMS Jio / Airtel tak chala gaya to wapas nahi; isliye "ek hi code" bhi saath.
 
 ```mermaid
 flowchart TB
@@ -414,12 +414,11 @@ rokti: isko bhej diya tha? Haan, to dobara nahi.
 **Maan lo 5 crore promo usi line me, aur ek user ka OTP uske peeche, 40 minute late:** hospital jaisa, serious patient
 100 logon ki line me peeche khada. Serious ki line alag karo, parchi wale apni line me aaram se aate rahein.
 **Asli naam:** OTP / order ki alag priority line (topic + apne worker / consumer), promo alag topic; promo kitna bhi lamba ho, OTP pe asar nahi
-(kadam 5 wali VIP line).
+(kadam 5 wali VIP line). Kafka me message priority nahi hoti, isliye priority = alag topic + alag consumer group, warna OTP SMS peeche atkenge.
 
 **Maan lo campaign ka button hi atka:** campaign service turant 202, DB me campaign row (id, kisko, template), 10 hazaar
-ke tukde Kafka me, kai fan-out worker parallel, opt-out hatao, provider ki raftaar se. Kafka me priority nahi hoti, isliye
-OTP ki alag topic + alag worker pool (Java PriorityBlockingQueue sirf ek process me).
-**Asli naam:** 202 Accepted, chunked fan-out, priority = alag topic.
+ke tukde Kafka me, kai fan-out worker parallel, opt-out hatao, provider ki raftaar se.
+**Asli naam:** 202 Accepted, chunked fan-out.
 
 ```mermaid
 flowchart TB

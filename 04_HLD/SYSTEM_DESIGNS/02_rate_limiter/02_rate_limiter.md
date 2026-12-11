@@ -28,8 +28,6 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                         |                       |   |  DynamoDB                      |
                         +-----------------------+   +--------------------------------+
 
-Hum rate limiter bana rahe hain; kaunsi company ise kahan lagaye, wo uska faisla hai.
-AWS dabbe deta hai, unhe jodna hamara kaam.
 LB is box me nahi: hum rate limiter bana rahe, LB aage-peeche kahin bhi ho sakta.
 SMS company bhi nahi: wo alag cheez, sirf deep dive me.
 
@@ -148,7 +146,7 @@ mujhe bata, phir main bataunga kitni request hain. Ek ne bataya 1, doosre ne 2, 
 4. Hisaab-kitaab main apne paas rakhunga.
 
 **Asli naam:** hisaab main rakhunga = central counter (Redis), har request pe ek hi jagah ginti +1. Redis isliye ki
-RAM me hai, ~1 ms, aur data sirf 500 MB.
+RAM me hai: limiter har request ke aage khada hai, turant haan ya na chahiye, aur DB disk pe hai (dheema).
 
 **Isi pe ek aur misaal (mall ka bodyguard, diary):** Aakhri had server tay nahi karta, peeche ek aadmi ki diary karti hai: har request pe ek ghatao, 0 hua to bas.
 **Asli naam:** sab server ek hi jagah shared atomic DECR.
@@ -183,7 +181,7 @@ user apni raftaar se aata. User der tak nahi aaya to uska dabba poora bhara
 
 **Asli naam:** ghadi ka khaata = fixed window (kinare pe dugni), token ka dabba = token bucket, apni raftaar se bhare =
 refill rate (OTP: max 5, har 2 minute me 1, aam raftaar 10 min me 5, request aane pe hi hisaab = lazy refill), der baad aaya to bahut token =
-burst allow. Sirf 2 number rakhne padte (kitne bache, aakhri baar kab), wahi 500 MB.
+burst allow. Sirf 2 number rakhne padte (kitne bache, aakhri baar kab).
 
 **Maan lo aur tareeke:** fixed window, sliding window, leaky bucket bhi hain; token bucket popular, burst allow, simple.
 **Asli naam:** fixed / sliding window, leaky bucket, token bucket.
@@ -299,7 +297,7 @@ Aur suspicious kaun, ye dekhna rate limiter ka kaam nahi: limiter ne apna kaam k
 kaun ye system ka alag hissa dekhe.
 
 **Asli naam:** dono khule = fail-open; bouncer 5-5 karke bheje = har gateway apni memory me kachchi ginti se had lagaye
-(local fallback limiter: Redis jitni sahi nahi, thodi dheeli, par darwaza poora khula nahi). Redis ki replica pehle bachav. Shaq wala (2-3 sec me 5 OTP) = sirf us user pe block, sab pe nahi.
+(local fallback limiter: Redis jitni sahi nahi, thodi dheeli, par darwaza poora khula nahi). Redis ki replica pehle bachav. Shaq wala (2-3 sec me 5 OTP) = sirf us user pe block, sab pe nahi. Local fallback me har gateway ko had / N (100 / 5 gateway = 20), warna user 5 gateway ghoom ke 500 le jaata.
 
 **Isi pe ek aur misaal (club ka bodyguard):** Redis gira to bodyguard ko bolo: VIP ne reservation karwa rakha hai, unhe mat roko; aira-gaira nathu-khaira ko roko.
 **Asli naam:** had ke andar wala jaata, sirf shaq wala rukta.
@@ -372,7 +370,7 @@ karta, karega to intention theek nahi. Ek banda roz hazaar baar password reset k
 insaan ke liye possible nahi, to us IP ko WAF me daal do. Office me hazaar log hain par hazaar log ek saath password
 nahi bhoolte, bhoole bhi to ek-do din, isliye pattern notice karte hain. Ek second me login button pe 10,000 request
 ek office WiFi bhi nahi kar sakta. Aur 1 lakh me 50,000 bhool gaye to aisa to main har design tod dun, perfect design
-koi nahi, aaj bhi Google, YouTube toot-te hain.
+koi nahi.
 
 **Asli naam:** login ke baad userId hamare paas = userId pe kadi had, login pe dheeli had = login se pehle IP pe
 dheeli had, insaan hazaar baar nahi, pattern notice = script pattern pakadna, IP ko WAF me daal do = WAF block.

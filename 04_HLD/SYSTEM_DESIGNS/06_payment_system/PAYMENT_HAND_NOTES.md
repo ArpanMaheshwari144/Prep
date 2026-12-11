@@ -62,7 +62,7 @@ saath me:
 ```
 1  user ka paisa PSP se aaye      kadam 1, 2, 3, 3b, 4-4e, 5, 6, 6b, 6c
    pehle DB me likho (INITIATED + outbox) -> PSP ko bhejo (payment id = key) -> webhook / chhotu poochhe
-   -> PSP chup 4-5 baar to doosra PSP -> kata to DB me likh ke refund. PSP black box, iske aage kuch nahi.
+   -> PSP chup 3-4 baar to doosra PSP -> kata to DB me likh ke refund.
 2  wallet se dukaan ke bank me     kadam 7, 8, 9
    beech me hold (paisa gayab na dikhe) -> fail to saga (sab ulta) -> 2PC nahi (dheema dost rokta).
 3  bheed                           kadam 10, 11
@@ -110,21 +110,17 @@ API     POST pay          -> kisko, kitna, idempotency key   -> INITIATED, phir 
         GET  balance      -> khaata                          -> abhi ka balance (Redis, na mile to DB)
 ```
 
-**▸ Arpan (API)**
-
-"API design ka hissa nahi hai, wo simple hi hogi."
-
 **▸ Arpan ne aise bola**
 
 PSP ka FR / NFR se kuch lena-dena nahi, PSP alag cheez hai (HDFC hamara PSP nahi). FR me ek cheez poochh sakte: sab ek bank me rakhein ya do bank me. Ek hi bank me sab ho to wahan transaction, do bank me ho to saga. Hamara design do bank wala, isliye saga likha.
 
-**Do baar katna:** Do baar katta hai bhai, GPay, PhonePe, Paytm sab pe hota. PSP / Razorpay ke chakkar me: wahan se jawab na aaye, doosre PSP pe bhej diya, paise kat gaye; ye hum rok nahi sakte. Kabhi user ka net, kabhi Razorpay ka, kabhi bank ka. Isliye "do baar nahi katega" bolna zyada ho jaayega, interview me cross-Q ban jaayega; bolo hi mat.
+**Do baar katna:** Do baar katta hai bhai. PSP / Razorpay ke chakkar me: wahan se jawab na aaye, doosre PSP pe bhej diya, paise kat gaye; ye hum rok nahi sakte. Kabhi user ka net, kabhi Razorpay ka, kabhi bank ka. Isliye "do baar nahi katega" bolna zyada ho jaayega.
 
 *Technical me:* ek jagah = ek DB transaction (ACID), alag jagah = saga (har kadam ka ulta kadam), 2PC nahi (kadam 9). Double debit = idempotency se kam, par zero ka vaada nahi; reconciliation + auto refund.
 
 **▸ Arpan ne round me aise bola** (FR se ant tak, Arpan ne khud bola)
 
-**Scope:** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte. PSP se hamara lena-dena nahi, wo bank aur NPCI ke saath apna dekhta.
+**Scope:** Payment almost banking jaisa, bas yahan alag-alag bank ho sakte.
 
 &nbsp;
 
@@ -154,7 +150,7 @@ Ek aisa system bana do, aisi API jo ye kaam khud kare. Har cheez ke liye alag-al
 
 Hum apne paas ek parchi rakh lein, jisse dekh sakein PSP pe kya ho raha. Pay dabaya, to maine apne paas parchi rakh di: INITIATED ho gaya. Parchi pe likha rahega kya-kya hua: PSP ne ye kara, ab ye kara. Fail ho gaya to FAIL mark kar do, pass ho gaya to PASS mark kar do.
 
-*Technical me:* "apne paas ek parchi" = payment table me status, "INITIATED ho gaya" = INITIATED status, "fail hua to FAIL, pass hua to PASS mark" = pakka jawab aane pe hi SUCCESS / FAILED.
+*Technical me:* "apne paas ek parchi" = payment table me status, "INITIATED ho gaya" = INITIATED status, "fail hua to FAIL, pass hua to PASS mark" = pakka jawab aane pe hi SUCCESS / FAILED (PSP bahut der chup rahe to kya, wo kadam 6b).
 
 
 ████████████████████████████████████████████████
@@ -190,7 +186,7 @@ Beech me ek register rakho, usme likh lo "initiate hua". Server gira to aake dek
 
 *Technical me:* "parchi + main table ek transaction" = transactional outbox · "naya server parchi dekh ke bhejega" = outbox poller / relay · "PSP ke paas key" = payment id hi PSP ki idempotency key.
 
-**▸ Neeche gaye: har kadam pe likho, round 29-Nov, Arpan** Server, DB aur PSP teen cheez hain. Server kabhi bhi gir sakta hai, isliye har kadam pe likh lo: bhejne se pehle likho "bhejna hai", bhejne ke baad likho "bhej diya". Kram ye: pehle DB me INITIATED, phir PSP ko bheja to PENDING, phir PSP ka jawab (webhook) aaya to DB me SUCCESS / FAILED. Kahan likhna, wo hamari marzi: DB me, outbox table me (ek hi transaction), Redis me thodi der ki parchi, logs me. Server gira to likha hua padha hai; naya server aayega, parchi padhega, wahi se aage badhega. PSP ke andar kya hua, wo uska HLD; hamare paas bolne ko DB, outbox, Redis, ye sab hai.
+**▸ Neeche gaye: har kadam pe likho, round 29-Nov, Arpan** Server, DB aur PSP teen cheez hain. Server kabhi bhi gir sakta hai, isliye har kadam pe likh lo: bhejne se pehle likho "bhejna hai", bhejne ke baad likho "bhej diya". Kram ye: pehle DB me INITIATED, phir PSP ko bheja to PENDING, phir PSP ka jawab (webhook) aaya to DB me SUCCESS / FAILED. Kahan likhna, wo hamari marzi: DB me, outbox table me (ek hi transaction), Redis me thodi der ki parchi, logs me. Server gira to likha hua padha hai; naya server aayega, parchi padhega, wahi se aage badhega.
 
 ```
 Pay dabaya -> DB: INITIATED (+ outbox "PSP ko bhejna hai", ek transaction)
@@ -243,7 +239,7 @@ Koi perfect raasta nahi hai, par Ravi ko bekaar me ghanton atka ke nahi rakhna.
 
 **▸ Maan lo PSP-1 chup hai, Ravi ko ghanton nahi rok sakte, aur PSP-2 pe bhejne se darr hai ki do baar na kat jaaye.** (BookMyShow 6c wala hi jawab)
 
-**Arpan:** PSP-1 kitni der lega, wo hamare haath me nahi, uska design hai. Zyada der Ravi ko nahi rok sakte.
+**Arpan:** PSP-1 kitni der lega, wo hamare haath me nahi. Zyada der Ravi ko nahi rok sakte.
 
 To 30 se 55 second rukte hain, phir Ravi ko saaf bolo: "payment abhi ho nahi pa raha, paisa kata hoga to apne aap wapas aa jaayega, dobara karo". Dobara wala PSP-2 pe.
 
@@ -254,7 +250,7 @@ Diwali jaisi badi sale ho to 3-4 company (Razorpay jaisi doosri service) line me
 
 **Ek aur raasta (round, PSP-1 chup, Ravi ko 40 sec baad FAILED, PSP-2 se ho gaya, 10 min baad PSP-1 bola "kata tha"):**
 
-**Arpan:** 3-4 baar poochha, PSP ne jawab nahi diya, to us PSP ko apne system me dead mark kar do, us pe koi request nahi jaayegi, agli PSP-2 pe. User ko gola zyada der nahi ghumate, koi app 1 minute bhi nahi ghumata: fail dikhao, "paise kate honge to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me likh lo "do baar kata", Razorpay ko bolo pehla wala lautao. Hamara DB saaf, PSP saaf. Rollback koi galat kaam nahi, bank me ye bahut common.
+**Arpan:** 3-4 baar poochha, PSP ne jawab nahi diya, to us PSP ko apne system me dead mark kar do, us pe koi request nahi jaayegi, agli PSP-2 pe. User ko gola zyada der nahi ghumate, koi app 1 minute bhi nahi ghumata: fail dikhao, "paise kate honge to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me likh lo "do baar kata", Razorpay ko bolo pehla wala lautao. Hamara DB saaf, PSP saaf.
 
 *Technical me:* "3-4 baar chup to dead mark" = circuit breaker OPEN · "do baar kata likh lo, pehla lautao" = REFUND_PENDING + refund API · milaan = reconciliation.
 

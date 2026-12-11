@@ -89,6 +89,12 @@ Numbers 1 saal ~1 TB -> system badhega -> 4-5 saal ~60-90 TB (andaza) -> ek alma
 DB      Postgres -> had paar to DynamoDB -> likhai bahut to Cassandra (JSON hona wajah nahi; neeche Arpan ka tareeka)
 ```
 
+**Numbers (Arpan, interview me aise bolunga):** Seedha "90 TB" nahi bolunga, wo poochhega "ye number kahan se aaya?". Pehle: "sir, ek saal me ~1 TB maan raha hoon". Wo haan bole, phir: "system dheere-dheere scale karega, har saal user badhenge, to 4-5 saal me 60-90 TB tak soch raha hoon". Wo kahin theek kare to theek, haan bole to badhiya; andaza hai, high level. Phir poochhunga: "sir, padhna aur likhna kis ratio me, 100 : 1 ya 50 : 1?". Wo bole 100 : 1, to main kahunga "aap keh rahe padhna bahut zyada hai, to main isliye ye chunta hoon": apni soch bataunga, seedha jawab nahi.
+
+**DB (Arpan):** Data key-value hai, JSON type, ye shuru se pata. Par isse seedha MongoDB / DynamoDB lene ka matlab nahi, Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, koi jhanjhat nahi). Data shuru me 1 TB nahi aata: 50 lakh, phir 1 crore, 10 crore, 50 crore. Badha, replica / sharding kab tak, ek had ke baad Postgres kam pada to DynamoDB; wo bhi kam pada, likhai bahut, to Cassandra. Cassandra apne aap me bahut bada DB, apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe Cassandra le ke baithe to dikkat.
+
+**Asli naam:** scope sawaal = malicious URL check (poochho) · read : write ratio poochho · Postgres JSONB · data / likhai badhne pe hi DB badlo (Postgres -> DynamoDB -> Cassandra), shuru me nahi.
+
 ```
 API     POST  lamba URL          -> chhota token
         GET   /{token}           -> 302, lamba URL pe bhejo
@@ -332,12 +338,12 @@ to is tukde pe gaya, phir same aaya to phir usi tukde pe.
 **Asli naam:** chhote tukde, alag almari = shard, hash se baant do, same aaye to usi tukde pe = code ke hash se
 machine tay.
 
-**Maan lo almari phir kam padi, 10vi lagani hai:** ye Cassandra khud sambhalta hai. Token ke hash se tukda wahi tay
-karta, nayi machine lagao to apne aap thoda data baant deta, baaki apni jagah. Ye uska andar ka kaam hai, hamara
-faisla nahi; interview me "Cassandra, partition key = token, machine jodte jao" kaafi.
+**DB kaunsa:** Cassandra, kyunki likhai bahut hai; link pelam pel ban rahe, aur yahan poori consistency chahiye bhi nahi, nature of data hi aisa hai: key-value pair (token -> lamba link). MongoDB, DynamoDB, Cassandra jaisa; Cassandra 90 TB ke liye bhi aaram se scale ho jaayega, saalon tak dikkat nahi. Aur Cassandra apne andar copy (replica) aur node wali consistency khud sambhalta, hamein zyada lena-dena nahi.
+**Asli naam:** key-value + bahut likhai + saalon ka data = Cassandra (wide-column, apne aap replica + scale). Cassandra kyun: data key-value, likhai bahut, aur data me bank jaisi consistency (paisa nikaalna, transaction) chahiye hi nahi.
 
-**Maan lo 10vi almari:** mod se sab token idhar-udhar ho jaate, isliye almariyan gol chakkar me; hash jahan gire, uske
-sabse paas wali almari.
+**Maan lo almari phir kam padi, 10vi lagani hai:** ye Cassandra khud sambhalta hai. Token ke hash se tukda wahi tay
+karta, nayi machine lagao to apne aap thoda data baant deta, baaki apni jagah. Mod se sab token idhar-udhar ho jaate,
+isliye almariyan gol chakkar me; hash jahan gire, uske sabse paas wali almari.
 **Asli naam:** hash % N ki dikkat -> consistent hashing (ring).
 
 **Isi pe ek aur misaal (toofan me paas wala shelter):** Gaadi chala raha hoon, toofan aaya, to sabse paas wala shelter dhoondhunga. Waise hi token ring pe ghoom ke sabse paas wali almari me jaata hai. 10vi almari aayi to sirf uske aas-paas ke token hilte hain, saari almari dobara nahi baantni padti.
@@ -366,7 +372,7 @@ flowchart TB
 ```
 
 **Isi pe ek aur raasta (hash ki jagah state ke hisaab se):** mote register ko state ke hisaab se kaato (Delhi, Punjab, UP), har register pe
-thappa. Token me state ka chhupa code (01 = Delhi); beech ka bada bhai shuru ke 2 digit list se mila ke sahi register
+thappa. Trade-off: dhoondhne me samay lagega, isliye tabhi jab sach me bahut zaroorat ho. Token me state ka chhupa code (01 = Delhi); beech ka bada bhai shuru ke 2 digit list se mila ke sahi register
 pe bheje.
 **Asli naam:** geo-partition, shard id ID ke andar, router / shard map.
 
@@ -462,11 +468,13 @@ nayi laaye to purani phaad do. Counter wale ki apni parchi pe chhoti umar. Ladka
 ladke bhi na aayein (mota register gira).
 **Asli naam:** hot key TTL extend (refresh-ahead), TTL jitter, stale copy (soft / hard TTL, stale-while-revalidate; kadam 6
 wali purani information yahi), local cache short TTL, DB down pe retry with backoff (ladka gira to thoda ruk ke
-doosra, phir thoda zyada ruk ke teesra, 1, 2, 4 sec; bombard nahi). Jitter = upar wali "photocopy ki umar alag" (+1, +2), backoff se alag.
+doosra, phir thoda zyada ruk ke teesra, 1, 2, 4 sec; bombard nahi). Jitter = upar wali "photocopy ki umar alag" (+1, +2); retry ke intezaar me bhi thoda aage-peeche jod sakte.
 
 **Maan lo 50 counter, har counter wale ne apna ladka bheja, mote register pe 50 ladke:** saamne ek banda sabko rokta,
 sirf ek ladka jaata, ek hi information to laani hai.
 **Asli naam:** distributed lock (saajha lock, Redis me ek key: SET NX + umar); kadam 5 ka ladka ek counter ka ho to 50 ladke jaate.
+**Isi ki doosri kahani:** 3-4 counter phans gaye to ek chhotu jaaye, information laake baaki chhotuon ke kaan me daal de, wo apne register me khud update kar lein; 3 chhotu ek saath nahi jaayenge.
+**Asli naam:** request coalescing (ek fetch, baaki ko wahi jawab), saajha lock ke saath.
 
 ```mermaid
 flowchart TB
@@ -491,9 +499,9 @@ flowchart TB
 ```
 
 **Isi pe ek aur raasta (Redis tak aane hi mat do: local cache + alag dabba):** garam link server ke paas (local cache), aur uska alag Redis dabba + 1-2 copy, taaki
-IPL ki bheed me baaki logon ke link na atkein. 3-4 counter phanse to ek chhotu laake sabke kaan me daale.
+IPL ki bheed me baaki logon ke link na atkein.
 Ye consistent hashing nahi: link badal nahi raha, bas Redis ki copiyan ek ring me, aas-paas koi gira to agli copy pe.
-**Asli naam:** hot key isolation, hot key replicas, request coalescing.
+**Asli naam:** hot key isolation, hot key replicas.
 
 ## 12. Dhokhe wala pata, log phone se seedha (token radd + phone me likhne mat do)
 
