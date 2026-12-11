@@ -107,6 +107,8 @@ flowchart TB
     style G fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
+**Ek aur jawab (Arpan, 27-Nov round):** Ravi se lat / long aaya, aas-paas ke dabbe hexagon (Uber jaisa); kam restaurant mile to hexagon ka ghera bada karte raho, phir rating se sort.
+
 ## 2. Burger Singh band, search me abhi bhi (Postgres -> ES sync, "Closed" dikhao)
 
 Burger Singh ne aaj ke liye dukaan band ki (chhutti), Postgres me "closed", par ES ke paas purani jaankari. Postgres aur ES ko sync karo.

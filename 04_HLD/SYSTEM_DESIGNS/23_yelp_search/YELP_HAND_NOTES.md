@@ -99,6 +99,8 @@ Ravi ne burger likha, to uske aas-paas ka, geohash, uska latitude longitude hoga
 
 *Technical me:* "aas-paas ke restaurant, latitude longitude" = geo filter (geohash / radius), "kuch bhi likho sahi option" = Elasticsearch (inverted index) + fuzzy search (typo tolerance).
 
+**Ek aur jawab (Arpan, 27-Nov round):** Ravi se lat / long aaya, aas-paas ke dabbe hexagon (Uber jaisa); kam restaurant mile to hexagon ka ghera bada karte raho, phir rating se sort.
+
 
 ████████████████████████████████████████████████
 
