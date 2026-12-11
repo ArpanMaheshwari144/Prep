@@ -27,6 +27,9 @@ uth jaata hai (spurious wakeup), to uthne ke baad shart dobara dekhni padti hai.
 Bas thodi der rukna ho (polling, retry ka gap) to `sleep()`. Ek thread ko doosre ke signal ka intezaar ho (producer-consumer,
 file 12) to `wait()`.
 
+**Tere HLD se jod (payment 6b):** chhotu PSP se baar-baar status poochhta, beech me thoda gap leta; wo gap `sleep` hai.
+Bas wo `sleep` transaction ke andar nahi hona chahiye, neeche trap dekh.
+
 ## Prod wala trap
 
 ```java
