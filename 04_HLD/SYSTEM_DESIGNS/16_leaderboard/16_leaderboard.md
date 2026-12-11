@@ -66,12 +66,12 @@ saath me:
  5e  aakhri sawaal pe server gira                ->  parchi se baad me (outbox); bheed me Kafka, worker uthaye
  5f  contest raat 11 shuru, 1-3 khatam           ->  shuru ki tareekh ka contest, duniya bhar ka ek time zone UTC
  6   mere aage-peeche ke 5, alag dabbon me       ->  apne score ke aas-paas scan, sab mila ke sort (score range)
- 6b  kis dabbe me dekhun                         ->  pehle poochho 5000 wale kis dabbe me, sirf wahi (shard map)
+ 6b  kis dabbe me dekhun                         ->  contest ke beech har dabbe se (kadam 6); khatam ke baad thappa se seedha
  6c  world contest me aage-peeche 5 + 5          ->  poora world board: UTC, sawaal, waqt, ms, naam; apne aap dikhe
  6d  chalte contest me aage-peeche 10            ->  dabbe desh + GINTI se (rank se nahi), ant me rank ka thappa; galat jawab bhi gine
- 6e  1 crore contest aur tez                     ->  A > C; sign-up se pata kitne, jagah baanto, IP se shehar
+ 6e  1 crore contest aur tez                     ->  A > C; sign-up se pata kitne, desh + ginti se dabbe (shehar nahi)
  6f  har region se range maango                  ->  chalega, par har user pe bhaari, isliye ek world board
- 6g  10 lakh me meri 5,000 kaise mile            ->  range ka thappa, seedha Delhi wala dabba (range partition)
+ 6g  10 lakh me meri 5,000 kaise mile            ->  contest khatam pe thappa, tab seedha; beech me har dabbe se (6d)
  7   Redis gira                                  ->  clone, clone, teeno gaye to DB se bharo (replica, DB sach)
  7b  kitni copy rakhein                          ->  job Redis se DB me likhe; pakka chahiye to parchi + 2-3 copy
 ```
@@ -372,6 +372,7 @@ se aaye log mila ke sort, mere upar ke 5 aur neeche ke 5. (Yahi soch cache kadam
 
 **Isi pe ek aur raasta (shehar ke dabbe, pehle poochho kis dabbe me):** 1 crore ko ek saath rank karna mushkil hai, to shard me baant do: New York, California, Bangalore, Mumbai, Delhi. Mujhe 5200 ke aas-paas wale chahiye to pehle India wale se poochho 5000 wale kis dabbe me hain. Wo bolega Bangalore aur Mumbai, to sirf un dono me dekho.
 **Asli naam:** shard map / router, score range sirf milte shard pe.
+**Ab (11-Dec):** dabbe ginti se hain, rank / score range se nahi; contest ke beech "5000 wala kahan" koi ek dabba nahi bata sakta, har dabbe se apne score ke aas-paas maango (kadam 6); khatam ke baad thappa lag gaya to seedha.
 
 **Khiladi alag region me (Arpan):** FR ke hisaab se poora world board se (neeche wala "Maan lo dabbe region ke hisaab se"); leaderboard ki
 nazar se sochna, sirf Arpan ki nahi.
@@ -425,6 +426,7 @@ Sabka khatam hote-hote rank theek, asli rank contest poora hone pe.
 US 30,000, Europe 20,000: usi hisaab se jagah baant do (ye rank nahi, bas baantna, jaise URL me server ko counter ki range). Desh ke andar IP se shehar, har desh ka
 coordinator; ek dabbe pe kai thappe ho sakte. Query 1 crore nahi dekhti. Asli rank world board pe.
 **Asli naam:** AP + eventual consistency, capacity planning / pre-partition (sign-up count se), jagah ke hisaab se gole (geo partitioning: Delhi ke gole me Haryana, UP bhi; dabbe pe range ka thappa, query seedha us dabbe pe), shard map me har shard ki kai range, partition key != rank.
+**Ab (11-Dec):** shehar / IP se nahi, desh se baanto, desh ke andar GINTI se dabbe (10 lakh -> 5 lakh -> 2.5 lakh), kadam 6d.
 
 **Isi pe ek aur raasta (har region se range maango):** Ek raasta: bada bhai har region (India, US, Europe) se poochhe, "Arpan 50,000 pe hai, tere paas 49,500 se 50,500 me kaun hai?" Jiske paas upar wale hain wo upar wale de, jiske paas neeche wale wo neeche wale, sab mila ke Arpan ki screen pe. Par har user ke liye har baar har region se maangna bhaari, isliye doosra raasta behtar: ek world board, rank dheere-dheere theek ho.
 **Asli naam:** har shard pe range query + merge (scatter-gather); har request pe sab shard = bhaari, isliye global aggregator behtar.
@@ -433,6 +435,7 @@ coordinator; ek dabbe pe kai thappe ho sakte. Query 1 crore nahi dekhti. Asli ra
 Dabbe score ki range se, naam bas shehar ke gole jaise (Delhi, Mumbai, Bangalore, Chennai, Gujarat). Har dabbe pe range ka
 thappa: Delhi pe 4,000 se 5,000, to seedha Delhi ke dabbe pe; Bangalore, Mumbai se lena-dena nahi.
 **Asli naam:** range partitioning (score range pe shard, naam sirf pehchaan), shard map (kis shard me kaunsi range), query sirf us ek shard pe.
+**Ab (11-Dec):** "range ka thappa, seedha Delhi wala dabba" contest ke beech nahi chalta, rank badalti rehti; contest khatam hone par har dabba rank banaye, jod ke thappa, tab seedha (kadam 6d).
 Bolne ki line: "FR ke hisaab se poora world board. Ek time zone (UTC). Pehle sawaal gino, paanchon wale pehle; ek jitne sawaal me jo pehle
 khatam kare wo upar, phir milli second, phir naam. Result aate jaayein, board banta jaaye, rank thodi der me theek."
 **Asli naam:** global leaderboard (aggregator, sab region mila ke ek sorted board), sort key = solved desc, finish time asc, ms, naam (composite score, kadam 2), solved count ke hisaab se bucket, rank thodi der purani = eventual consistency.

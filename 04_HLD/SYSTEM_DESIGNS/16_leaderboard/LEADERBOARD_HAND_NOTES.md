@@ -65,12 +65,12 @@ saath me:
  5e  aakhri sawaal pe server gira                ->  parchi se baad me (outbox); bheed me Kafka, worker uthaye
  5f  contest raat 11 shuru, 1-3 khatam           ->  shuru ki tareekh ka contest, duniya bhar ka ek time zone UTC
  6   mere aage-peeche ke 5, alag dabbon me       ->  apne score ke aas-paas scan, sab mila ke sort (score range)
- 6b  kis dabbe me dekhun                         ->  pehle poochho 5000 wale kis dabbe me, sirf wahi (shard map)
+ 6b  kis dabbe me dekhun                         ->  contest ke beech har dabbe se (kadam 6); khatam ke baad thappa se seedha
  6c  world contest me aage-peeche 5 + 5          ->  poora world board: UTC, sawaal, waqt, ms, naam; apne aap dikhe
  6d  chalte contest me aage-peeche 10            ->  dabbe desh + GINTI se (rank se nahi), ant me rank ka thappa; galat jawab bhi gine
- 6e  1 crore contest aur tez                     ->  A > C; sign-up se pata kitne, jagah baanto, IP se shehar
+ 6e  1 crore contest aur tez                     ->  A > C; sign-up se pata kitne, desh + ginti se dabbe (shehar nahi)
  6f  har region se range maango                  ->  chalega, par har user pe bhaari, isliye ek world board
- 6g  10 lakh me meri 5,000 kaise mile            ->  range ka thappa, seedha Delhi wala dabba (range partition)
+ 6g  10 lakh me meri 5,000 kaise mile            ->  contest khatam pe thappa, tab seedha; beech me har dabbe se (6d)
  7   Redis gira                                  ->  clone, clone, teeno gaye to DB se bharo (replica, DB sach)
  7b  kitni copy rakhein                          ->  job Redis se DB me likhe; pakka chahiye to parchi + 2-3 copy
 ```
@@ -324,6 +324,7 @@ Mera score 5200 hai, to mujhe 10,000 wale se kya lena-dena. Bheed me main apne a
 **Arpan:** 1 crore ko ek saath rank karna mushkil hai, to shard me baant do: New York, California, Bangalore, Mumbai, Delhi. Mujhe 5200 ke aas-paas wale chahiye to pehle India wale se poochho 5000 wale kis dabbe me hain. Wo bolega Bangalore aur Mumbai, to sirf un dono me dekho.
 
 *Technical me:* shard map / router, score range sirf milte shard pe.
+**Ab (11-Dec):** dabbe ginti se hain, rank / score range se nahi; contest ke beech "5000 wala kahan" koi ek dabba nahi bata sakta, har dabbe se apne score ke aas-paas maango (kadam 6); khatam ke baad thappa lag gaya to seedha.
 
 **▸ Maan lo dabbe region ke hisaab se: India, US, Europe. Is Sunday ke world contest me Arpan ki rank 50,000 (game wali 4,52,318 alag hai). World me uske upar ke 5 aur neeche ke 5 kaise?**
 
@@ -382,6 +383,7 @@ Desh bada hai, sab ek jagah bharoge to dikkat, isliye desh ke andar IP se Bangal
 Ek dabbe pe kai thappe ho sakte (Bangalore me 500 se 1,000, 10,000 se 20,000, 50,000 ke paas). Query ko 1 crore nahi chahiye, range se apne dabbe. Asli rank upar wala world board banata.
 
 *Technical me:* "availability zyada, rank baad me theek" = AP + eventual consistency, "sign-up se pehle pata kitne aayenge" = capacity planning / pre-partition, "IP se desh, shehar" = jagah ke hisaab se baantna (geo partitioning; shehar IP / profile se), "ek dabbe pe kai thappe" = shard map me har shard ki kai score range, "ye rank nahi, bas baantna" = partition key, rank global board pe.
+**Ab (11-Dec):** shehar / IP se nahi, desh se baanto, desh ke andar GINTI se dabbe (10 lakh -> 5 lakh -> 2.5 lakh), kadam 6d.
 
 **▸ Arpan ka teesra jawab (har region se range maango)**
 
@@ -402,6 +404,7 @@ Mujhe Arpan ki 5,000 wali rank chahiye, upar se dekha kis dabbe me hai: Delhi pe
 
 
 *Technical me:* "dabbe range se, naam shehar ke" = range partitioning (score range pe shard, naam sirf pehchaan), "dabbe pe range ka thappa" = shard map (kis shard me kaunsi range), "seedha Delhi ke dabbe pe" = query sirf us ek shard pe, poore 10 lakh pe nahi.
+**Ab (11-Dec):** "range ka thappa, seedha Delhi wala dabba" contest ke beech nahi chalta, rank badalti rehti; contest khatam hone par har dabba rank banaye, jod ke thappa, tab seedha (kadam 6d).
 Bolne ki line: "FR ke hisaab se poora world board. Contest ek time zone me (UTC). Pehle sawaal gino, paanchon wale pehle; ek jitne sawaal me jo pehle khatam kare wo upar, phir milli second, phir naam. Result aate jaayein, board banta jaaye, rank thodi der me theek."
 
 *Technical me:* poora world board = global leaderboard (aggregator sab region ke result mila ke ek sorted board), "pehle sawaal gino, phir waqt, ms, naam" = sort key (solved desc, finish time asc, ms, naam) = composite score (kadam 2), "paanchon wale pehle, baaki baad me" = solved count ke hisaab se bucket, "rank dheere theek" = eventual consistency.
