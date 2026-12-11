@@ -35,6 +35,8 @@ saath me:
   · ledger me hold
   · saga se ulta karo, 2PC nahi
   · "pehle invalidate phir bharo" = cache-aside
+  · Redis balance (banking jaisa, Arpan 28-Nov): bahut log sirf balance dekhte, har baar DB nahi; balance badla to pehle
+    Redis invalidate, phir DB se dobara bharo. Paisa kaatna-jodna hamesha DB me.
 
  1   HDFC hamari sunta hi nahi             ->  beech ka bada, uski API (PSP: Razorpay / Juspay)
  1b  DB kaunsa                             ->  paisa = ACID, SQL (Postgres); scale: replica + index pehle, shard aakhir
