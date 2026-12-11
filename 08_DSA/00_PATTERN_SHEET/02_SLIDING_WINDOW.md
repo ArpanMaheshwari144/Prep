@@ -97,32 +97,35 @@ kyun: "abc" me teeno alag = 3; agla a aate hi repeat, isse lamba koi substring n
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh: `"abba"` (har akshar ke neeche uska number, 0 se 3)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** string ka sabse lamba LAGAATAR tukda (substring) dhoondh jisme koi akshar do baar na aaye. Jawab = uski lambai.
-> e.g. `"ab"`: a, b alag -> chalega, lambai 2. `"abb"`: b do baar -> nahi chalega.
->
-> **2. Window i..j rakhenge, map me window ke har akshar ki ginti.** SW: j aage badhta, window kharab hui to i aage. Ab loop chala, string pe aage badh. Har j pe:
-> - s[j] ko window me daal, map me uski ginti +1
-> - s[j] ki ginti 1 se zyada (window me repeat)? -> left se s[i] nikaal, uski ginti -1, i aage
-> - window ki lambai (j - i + 1) nikaal, ans me sabse badi yaad rakh
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye string likh:
 >
 > ```
-> j (s[j]) | kaun nikla, i | window | lambai | ans
-> ---------+---------------+--------+--------+----
->          |               |        |        |
->          |               |        |        |
+> index:  0  1  2  3
+> s    :  a  b  b  a
 > ```
 >
-> **3.** j = 2 (doosra b) wali line pe ruk: left se a nikla, i = 1. Ab window me b kitni baar? Window theek hui? Ek nikaalna kaafi tha? Ek hi nikaal ke ruk jaata to j = 3 pe lambai kitni likhta?
+> **Sawaal:** sabse lamba lagaataar substring jisme koi akshar do baar na aaye. Jawab = uski lambai.
+> Jawab 2 hona chahiye: `"ab"` (index 0-1) ya `"ba"` (index 2-3).
 >
-> **4.** Isi j = 2 pe: ans PEHLE likh deta, nikaalna baad me, to kis window ki lambai likhi jaati? Usme repeat tha?
+> **Chal, saath chalte hain.** Window ka left aur right dekhta ja, aur window me kaun akshar kitni baar hai.
 >
-> **5.** Saari line bhar, ans likh. Ab neeche code se mila.
+> **index 0:** a aaya. Window `"a"`, sab alag. Lambai 1.
 >
-> *Pehle yahan fisla tha:* `if (mp[s[j]] > 1)` (shrink me, ek se zyada nikalte) · `ans` shrink se pehle (window me repeat)
+> **index 1:** b aaya. Window `"ab"`, sab alag. Lambai 2.
+>
+> **index 2:** b aaya. Window `"abb"`, b do baar, window kharab. Left se a nikla: `"bb"`. b abhi bhi do baar.
+> Ek nikaal ke ruk jaaye to? Isi `"bb"` ke saath index 3 pe a daal: window `"bba"`, lambai kitni likhi jaati? Jawab to 2 hai.
+>
+> **Dekha?** Har index pe ek hi sawaal: naya akshar aaya, koi do baar ho gaya, to left se kab TAK nikaalna? Aur lambai kab likhoge, window theek hone se pehle ya baad?
+> Window me kaun akshar kitni baar hai, ye kis DS me rakhoge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `if (mp[s[j]] > 1)` (shrink me, ek se zyada nikalte) · `ans` shrink se pehle (window me repeat)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -171,31 +174,36 @@ upar NO-REPEAT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh: `"AABABBA"`, k = 1 (har akshar ke neeche uska number, 0 se 6)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** zyada se zyada k akshar BADAL sakte ho (koi bhi akshar kuch bhi ban sakta). Sabse lamba lagaatar tukda chahiye jo badalne ke baad poora EK hi akshar ka ho jaaye. Jawab = uski lambai.
-> e.g. `"AABA"` (0 se 3): ek B ko A bana -> `"AAAA"`, 1 badla, k = 1 -> chalega, lambai 4.
->
-> **2. Window i..j rakhenge, map me window ke akshar ki ginti, aur maxFreq = window me sabse zyada aane wale akshar ki ginti.** SW: j aage badhta, window kharab hui to i aage. Ab loop chala, string pe aage badh. Har j pe:
-> - s[j] window me daal, ginti +1, maxFreq update kar
-> - window me kitne akshar badalne padenge, gin (kaise, step 3)
-> - k se zyada? -> left se s[i] nikaal, ginti -1, i aage; jab tak theek na ho
-> - lambai nikaal, maxLen me sabse badi
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye string likh, k = 1:
 >
 > ```
-> j (s[j]) | window | maxFreq | badalne padenge | kaun nikla, i | maxLen
-> ---------+--------+---------+-----------------+---------------+-------
->          |        |         |                 |               |
->          |        |         |                 |               |
+> index:  0  1  2  3  4
+> s    :  A  A  B  A  B
 > ```
 >
-> **3.** j = 3 wali line pe ruk: window `"AABA"`, A 3 baar. Kitne badalne padenge? Har window pe gin-gin ke nahi: lambai aur maxFreq se ek seedha hisaab kya banta?
+> **Sawaal:** zyada se zyada k akshar BADAL sakte ho (koi bhi akshar kuch bhi ban sakta). Sabse lamba lagaataar substring chahiye jo badalne ke baad poora EK hi akshar ka ho jaaye. Jawab = uski lambai.
+> Jawab 4 hona chahiye: `"AABA"` (index 0-3), ek B ko A bana -> `"AAAA"`.
 >
-> **4.** j = 4 wali line pe ruk: B joda, k se zyada badalne pade, A nikla, i = 1, window `"ABAB"`. Isme asli sabse zyada 2 baar, par maxFreq 3 hi pada hai. Ghata ke 2 karta to aur chhota karna padta? Na ghataya to aage kisi line pe maxLen galat BADA hua? Poori table dekh: ghatana zaroori hai?
+> **Chal, saath chalte hain.** Window dekhta ja, usme kaun akshar kitni baar, aur kitne badalne padenge.
 >
-> **5.** Saari line bhar, maxLen likh. Ab neeche code se mila.
+> **index 0:** A. Window `"A"`, kuch nahi badalna. Lambai 1.
+>
+> **index 1:** A. Window `"AA"`, kuch nahi badalna. Lambai 2.
+>
+> **index 2:** B. Window `"AAB"`, A 2 baar, B ko A bana: 1 badla, k = 1, chalega. Lambai 3.
+>
+> **index 3:** A. Window `"AABA"`, A 3 baar, phir 1 badla. Lambai 4.
+> Har window pe gin-gin ke nahi: lambai 4 aur sabse zyada wala 3, inse "kitne badalne" seedha kaise niklega?
+>
+> **index 4:** B. Window `"AABAB"`, 2 badalne padenge, k se zyada. Left se A nikla: `"ABAB"`, ab A 2 aur B 2.
+> Sabse zyada wala tu ab bhi 3 maan ke chala to kya hua, aur 2 karke chala to kya? Kisi bhi tarah jawab 4 se upar gaya?
+>
+> **Dekha?** Har index pe ek hi sawaal: is window me kitne badalne padenge, aur wo k se zyada to left se kab tak nikaalna.
+> Aisa kaunsa DS jo window ke har akshar ki ginti rakhe? Aur "sabse zyada wala" ek alag number me rakhoge, to nikalte waqt usko ghatana zaroori hai?
+>
+> **Ab code likh, neeche wale code se mila.**
+
+<details><summary>CORE TRICK (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **CORE TRICK (non-obvious):** maxFreq kabhi GHATAO mat (shrink pe recompute nahi). window best-length
@@ -210,6 +218,8 @@ upar NO-REPEAT ka bhai.
   window 4 se chhoti hoti hi nahi -> purana maxFreq maxLen ko galat bada nahi karta
   maxLen 5 tabhi banega jab koi char sach me 4 baar aaye (maxFreq = 4)
 ```
+
+</details>
 
 **CODE**
 ```cpp
@@ -259,30 +269,37 @@ upar NO-REPEAT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 0, 0, 1, 1]`, k = 1 (har number ke neeche uska index)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** zyada se zyada k zero ko 1 bana sakte ho. Sabse lambi LAGAATAR 1 ki line kitni ban sakti?
-> e.g. index 2 se 4 `[0, 1, 1]`: ek 0 palta -> `[1, 1, 1]`, lambai 3. Index 1 se 3 `[0, 0, 1]`: do zero, k = 1 -> nahi chalega.
->
-> **2. Window i..j rakhenge, aur window me kitne zero hain (zeroCount).** SW: j aage badhta, window kharab hui to i aage. Ab loop chala, array pe aage badh. Har j pe:
-> - nums[j] window me; zero hai to zeroCount +1
-> - zeroCount k se zyada? -> left se nums[i] nikaal, i aage (zeroCount ka kya karna, tu dekh); jab tak theek na ho
-> - lambai (j - i + 1) nikaal, ans me sabse badi
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, k = 1:
 >
 > ```
-> j (nums[j]) | zeroCount | kaun nikla, i | lambai | ans
-> ------------+-----------+---------------+--------+----
->             |           |               |        |
->             |           |               |        |
+> index:  0  1  2  3  4
+> nums :  1  0  0  1  1
 > ```
 >
-> **3.** j = 2 wali line pe ruk: zeroCount 2 > 1. Left se pehle nums[0] = 1 nikla. zeroCount ghataya? Window me asal me ab kitne zero bache? Har nikle number pe ghatana sahi hai? Har baar ghatata to aakhir me ans kitna aata?
+> **Sawaal:** zyada se zyada k zero ko 1 bana sakte ho. Sabse lamba lagaataar 1 wala subarray kitna ban sakta?
+> Jawab 3 hona chahiye: `[0, 1, 1]` (index 2-4), ek 0 palta -> `[1, 1, 1]`.
 >
-> **4.** Saari line bhar, ans likh. Ab neeche code se mila.
+> **Chal, saath chalte hain.** Window dekhta ja, aur usme kitne zero hain.
 >
-> *Pehle yahan fisla tha:* `zeroCount--` har baar shrink pe (sirf `nums[i] == 0` pe)
+> **index 0:** 1. Window `[1]`, zero 0. Lambai 1.
+>
+> **index 1:** 0. Window `[1, 0]`, ek zero, k = 1, chalega. Lambai 2.
+>
+> **index 2:** 0. Window `[1, 0, 0]`, do zero, kharab. Left se index 0 wala 1 nikla: `[0, 0]`, abhi bhi do zero.
+> Wo 1 nikla tab zero ki ginti ghatayi? Kab ghategi? Aur kab tak nikaalna?
+>
+> **index 3, 4:** khud chala. Lambai 3 tak pahunchi?
+>
+> **Dekha?** Har index pe ek hi sawaal: window me zero k se zyada ho gaye to left se kab tak nikaalna, aur nikalte waqt ginti kab ghategi.
+> Yahan window ke liye map chahiye, ya ek ginti kaafi?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `zeroCount--` har baar shrink pe (sirf `nums[i] == 0` pe)
+>
+> </details>
 
 > [!IMPORTANT]
 > **CORE LEARNING:** ans UNCONDITIONAL update (bina kisi shart ke).
@@ -335,32 +352,37 @@ upar NO-REPEAT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 2, 1, 3]` (ped ek line me, har number = us ped ke fal ka TYPE)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** tere paas 2 tokri, har tokri me sirf EK type ka fal. Kisi ped se shuru kar, right ki taraf lagaatar har ped se ek fal tod. Teesra type aaya to ruk. Zyada se zyada kitne fal?
-> e.g. `[1, 2, 1]`: type 1 aur 2, do tokri me aa gaye -> 3. Poora `[1, 2, 1, 3]`: 3 type, teesri tokri nahi -> nahi chalega.
->
-> **2. Window i..j rakhenge, map me window ke har type ki ginti.** SW: j aage badhta, window kharab hui to i aage. Ab loop chala, array pe aage badh. Har j pe:
-> - fruits[j] window me, map me uski ginti +1
-> - window me ALAG type 2 se zyada? (map se kaise dikhega, step 3) -> left se fruits[i] nikaal, ginti -1, i aage; jab tak theek na ho
-> - lambai nikaal, ans me sabse badi
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ped ek line me, har number = us ped ke fal ka TYPE:
 >
 > ```
-> j (fruits[j]) | map (type: ginti) | alag type | kaun nikla, i | lambai | ans
-> --------------+-------------------+-----------+---------------+--------+----
->               |                   |           |               |        |
->               |                   |           |               |        |
+> index :  0  1  2  3
+> fruits:  1  2  1  3
 > ```
 >
-> **3.** j = 2 wali line pe ruk: map {1: 2, 2: 1}. Alag type kitne? Map ki kaunsi cheez ye batati: kisi key ki ginti, ya kuch aur?
+> **Sawaal:** tere paas 2 tokri, har tokri me sirf EK type ka fal. Kisi ped se shuru kar, right ki taraf lagaataar har ped se ek fal tod. Teesra type aaya to ruk. Zyada se zyada kitne fal?
+> Jawab 3 hona chahiye: `[1, 2, 1]` (index 0-2), type 1 aur 2.
 >
-> **4.** j = 3 (3 aaya) wali line pe ruk: map {1: 2, 2: 1, 3: 1}, 3 type. Left se 1 nikla (1: 1), phir 2 nikla, 2 ki ginti 0. Ab map me kitni key dikhti? Tokri me asal me kitne type? 0 ginti wali key padi rahi to while kab rukta, i kahan tak bhaagta?
+> **Chal, saath chalte hain.** Window dekhta ja, aur usme har type kitni baar.
 >
-> **5.** Saari line bhar, ans likh. Ab neeche code se mila.
+> **index 0:** type 1. Tokri: 1 ek baar. Lambai 1.
 >
-> *Pehle yahan fisla tha:* ginti 0 pe `mp.erase` nahi (0 wali key bhi `mp.size()` me)
+> **index 1:** type 2. Tokri: 1 ek, 2 ek. Do type, chalega. Lambai 2.
+>
+> **index 2:** type 1. Tokri: 1 do baar, 2 ek. Abhi bhi do type. Lambai 3.
+>
+> **index 3:** type 3. Teen type, kharab. Left se 1 nikla: 1 ab ek baar, abhi bhi teen type. Left se 2 nikla: 2 ki ginti 0.
+> Ab tokri me asal me kitne type? Tera likha "2: 0" bhi gina gaya to kitne dikhenge, aur tu kab tak nikaalta rahega?
+>
+> **Dekha?** Har index pe ek hi sawaal: window me ALAG type kitne.
+> Aisa kaunsa DS jo type aur uski ginti dono rakhe, aur jisse alag type seedha gine ja sakein? Ginti 0 wale type ka us DS me kya karoge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> ginti 0 pe `mp.erase` nahi (0 wali key bhi `mp.size()` me)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -410,32 +432,39 @@ upar FRUIT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh: `"eceba"`, k = 2 (har akshar ke neeche uska number, 0 se 4)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** sabse lamba lagaatar tukda jisme zyada se zyada k ALAG akshar hon (ek akshar kitni bhi baar aa sakta). Jawab = uski lambai.
-> e.g. `"ece"`: e, c = 2 alag -> chalega, lambai 3. `"eceb"`: e, c, b = 3 alag -> nahi chalega.
->
-> **2. Upar FRUIT wala hi tareeka, bas 2 tokri ki jagah k.** Window i..j, map me har akshar ki ginti. Ab loop chala, string pe aage badh. Har j pe:
-> - s[j] window me, ginti +1
-> - alag akshar k se zyada? -> left se s[i] nikaal, ginti -1, i aage; jab tak theek na ho
-> - lambai nikaal, ans me sabse badi
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye string likh, k = 2:
 >
 > ```
-> j (s[j]) | map | alag kitne | kaun nikla, i | lambai | ans
-> ---------+-----+------------+---------------+--------+----
->          |     |            |               |        |
->          |     |            |               |        |
+> index:  0  1  2  3  4
+> s    :  e  c  e  b  a
 > ```
 >
-> **3.** j = 3 (b aaya) wali line pe ruk: e, c, b = 3 alag. Left se e nikla (e: 1), abhi bhi 3. Phir c nikla, c ki ginti 0. Map ki key gin: c wali key ka kya kiya, tabhi alag 2 dikhenge?
+> **Sawaal:** sabse lamba lagaataar substring jisme zyada se zyada k ALAG akshar hon (ek akshar kitni bhi baar aa sakta). Jawab = uski lambai.
+> Jawab 3 hona chahiye: `"ece"` (index 0-2), sirf e aur c.
 >
-> **4.** k = 1 se ek baar aur chala: jawab kya aaya?
+> **Chal, saath chalte hain.** Window dekhta ja, aur usme har akshar kitni baar.
 >
-> **5.** Saari line bhar, ans likh. Ab neeche code se mila.
+> **index 0:** e. 1 alag. Lambai 1.
 >
-> *Pehle yahan fisla tha:* ginti 0 pe `mp.erase` nahi (alag akshar galat gine)
+> **index 1:** c. e, c = 2 alag. Lambai 2.
+>
+> **index 2:** e. e 2 baar, c 1. Abhi bhi 2 alag. Lambai 3.
+>
+> **index 3:** b. e, c, b = 3 alag, kharab. Left se e nikla (e: 1), abhi bhi 3 alag. Left se c nikla, c ki ginti 0.
+> Ab alag kitne? c wali entry padi rahi to kitne gine jaayenge?
+>
+> **index 4:** khud chala. Jawab 3 se upar gaya?
+>
+> **Dekha?** Upar FRUIT wala hi sawaal, bas 2 ki jagah k: window me ALAG kitne.
+> Wahi DS, aur ginti 0 wali entry ka wahi kaam? k = 1 se ek baar aur chala: kya aaya?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> ginti 0 pe `mp.erase` nahi (alag akshar galat gine)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -490,36 +519,38 @@ upar FRUIT / AT-MOST-K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 2, 1, 2, 3]`, k = 2 (har number ke neeche uska index)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** kitne LAGAATAR tukde (subarray) hain jinme THEEK k alag number hon (na kam, na zyada). Jawab = ginti.
-> e.g. `[1, 2, 1]`: alag 1, 2 = 2 -> gino. `[1]`: sirf 1 alag -> nahi. `[1, 2, 3]` (2 se 4): 3 alag -> nahi.
->
-> **2. SW seedha "zyada se zyada k alag" wale tukde gin leta (upar FRUIT / AT-MOST-K wali window).** Pehle wahi chala, atMost(nums, 2): window i..j, map me ginti. Ab loop chala, array pe aage badh. Har j pe:
-> - nums[j] window me, ginti +1
-> - alag 2 se zyada? -> left se nums[i] nikaal (ginti 0 ho to key hata), i aage; jab tak theek na ho
-> - ab j pe KHATAM hone wale kitne tukde theek hain? wo ginti count me jodo (kitne, step 4)
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, k = 2:
 >
 > ```
-> j (nums[j]) | window i..j | j pe khatam hone wale theek tukde | count
-> ------------+-------------+-----------------------------------+------
->             |             |                                   |
->             |             |                                   |
+> index:  0  1  2
+> nums :  1  2  1
 > ```
 >
-> **3.** Ab sawaal "THEEK 2" maangta. atMost(2) ki ginti me kaun-kaun se tukde aa gaye jo theek 2 nahi (`[1]`, `[2]` jaise)? Unhe kaise hataoge? Wahi table ek aur baar, kis k ke saath bharna padega? Bhar.
+> **Sawaal:** kitne subarray hain jinme THEEK k alag number hon (na kam, na zyada). Jawab = ginti.
+> Jawab 3 hona chahiye: `[1, 2]` (index 0-1), `[2, 1]` (index 1-2), `[1, 2, 1]` (index 0-2).
 >
-> **4.** j = 2 pe window `[1, 2, 1]`: j pe khatam hone wale saare tukde likh (`[1]`, `[2, 1]`, ...), kitne bane? count me sirf 1 jodta to?
+> **Chal, saath chalte hain.** Upar AT-MOST-K wali window chala, aur har index pe dekh ki yahan KHATAM hone wale kaun se subarray bane.
 >
-> **5.** count kis se shuru kiya? INT_MIN se shuru karta to atMost ka jawab sahi aata?
+> **index 0:** 1. Window `[1]`. Yahan khatam: `[1]`.
 >
-> **6.** k = 1 hota to doosra table kis k ka banta? Usme har j pe kya hota, count kitna? Uske liye alag if likhna padega?
+> **index 1:** 2. Window `[1, 2]`, 2 alag, theek. Yahan khatam: `[2]`, `[1, 2]`.
 >
-> **7.** Dono count likh, jawab nikaal. Ab neeche code se mila.
+> **index 2:** 1. Window `[1, 2, 1]`, abhi bhi 2 alag. Yahan khatam: `[1]`, `[2, 1]`, `[1, 2, 1]`.
+> Har index pe kitne subarray khatam hue, aur window ki lambai se kya rishta? Inme kaun theek 2 wale, aur kaun sirf "zyada se zyada 2" wale?
 >
-> *Pehle yahan fisla tha:* `atMostK` me `count = INT_MIN` (ginti 0 se) · k=1 ke liye alag special-case (`atMost(0)` khud 0)
+> **Dekha?** Ye window seedha "zyada se zyada k alag" wale gin leti, "theek k" wale nahi.
+> Jo 1 alag wale (`[1]`, `[2]`, `[1]`) bhi gine gaye, unhe kaise hataoge? Wahi window kis k se ek baar aur chalaoge?
+> Ginti kis se shuru karoge? Aur k = 1 hota to wo doosri window kis k se chalti, uske liye alag if chahiye?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `atMostK` me `count = INT_MIN` (ginti 0 se) · k=1 ke liye alag special-case (`atMost(0)` khud 0)
+>
+> </details>
+
+<details><summary>CHAAL (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **CHAAL:** "exactly K" seedha SW se count ganda (boundary saaf nahi).
@@ -530,7 +561,9 @@ upar FRUIT / AT-MOST-K ka bhai.
 > atMost(k-1) = wahi bina aakhri layer.  ghata do -> sirf (distinct=k) bacha (baaki cancel).
 > jaise bade dabbe me se chhota nikaalo -> extra layer = exactly k.
 
-### DRY [1,2,1,2,3], k=2
+</details>
+
+<details><summary>DRY [1,2,1,2,3], k=2 (dry run ke baad khol)</summary>
 
 ```
 DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
@@ -540,6 +573,8 @@ DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
            atMost(1) = 5           (sirf distinct=1)
            12 - 5 = 7 ✓            (distinct=1 dono me tha -> cancel, sirf exactly-2 bache)
 ```
+
+</details>
 
 **FAMILY:** fruit-into-baskets · longest-k-distinct · (koi bhi "exactly K" -> atMost(k)-atMost(k-1))
 
@@ -606,28 +641,32 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do string ek ke neeche ek likh: s = `"abcd"`, t = `"bcdf"`, maxCost = 3
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** s ke har akshar ko t ke USI jagah wale akshar me badalna hai. Ek jagah ka cost = dono akshar ka farak (a -> b = 1, a -> d = 3). Lagaatar tukda chuno jiska kul cost maxCost tak ho. Sabse lamba kitna?
-> e.g. jagah 0: a -> b, cost 1. Jagah 3: d -> f, cost 2.
->
-> **2. Pehle teesri line me har jagah ka cost likh. Ab us cost ki line pe window i..j, aur window ka kul cost.** SW: j aage badhta, window kharab hui to i aage. Ab loop chala. Har j pe:
-> - cost[j] window ke jod me
-> - jod maxCost se zyada? -> left ka cost[i] jod se ghata, i aage; jab tak theek na ho
-> - lambai nikaal, ans me sabse badi
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye do string ek ke neeche ek likh, maxCost = 3:
 >
 > ```
-> j (cost[j]) | jod | kaun nikla, i | lambai | ans
-> ------------+-----+---------------+--------+----
->             |     |               |        |
->             |     |               |        |
+> index:  0  1  2  3
+> s    :  a  b  c  d
+> t    :  b  c  d  f
 > ```
 >
-> **3.** j = 3 wali line pe ruk: jod kitna hua? Kaun-kaun nikla, i kahan ruka? Ab sirf cost ki line dekh: ye kaunsa purana sawaal hai, bas bhes badla?
+> **Sawaal:** s ke har akshar ko t ke USI index wale akshar me badalna hai. Ek index ka cost = dono akshar ka farak (a -> b = 1, d -> f = 2). Lagaataar substring chuno jiska kul cost maxCost tak ho. Sabse lamba kitna?
+> Jawab 3 hona chahiye: index 0-2, cost 1 + 1 + 1 = 3.
 >
-> **4.** Saari line bhar, ans likh. Ab neeche code se mila.
+> **Chal, saath chalte hain.** Har index ka cost likh, aur window ka kul cost dekhta ja.
+>
+> **index 0:** a -> b, cost 1. Window ka jod 1. Lambai 1.
+>
+> **index 1:** b -> c, cost 1. Jod 2. Lambai 2.
+>
+> **index 2:** c -> d, cost 1. Jod 3, budget ke andar. Lambai 3.
+>
+> **index 3:** d -> f, cost 2. Jod 5, kharab. Left se index 0 ka 1 nikla: jod 4, abhi bhi 3 se zyada.
+> Kab tak nikaalega? Left kahan ruka?
+>
+> **Dekha?** Har index pe ek hi sawaal: jod budget ke andar hai, nahi to left se kab tak.
+> Ab sirf cost wali line dekh: ye upar ka kaunsa sawaal hai, bas bhes badla? Usme window ke liye kya rakha tha?
+>
+> **Ab code likh, neeche wale code se mila.**
 
 **CODE**
 ```cpp
@@ -665,31 +704,38 @@ kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[2, 3, 1, 2, 4, 3]`, target = 7 (har number ke neeche uska index)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** sabse CHHOTA lagaatar tukda dhoondh jiska jod target (7) ya usse zyada ho. Jawab = uski lambai. Koi tukda na bane to 0. Saare number plus.
-> e.g. `[2, 3, 1, 2]`: jod 8 >= 7 -> chalega, lambai 4. `[1, 2, 4]`: jod 7 -> lambai 3.
->
-> **2. Window i..j, aur window ka jod. Yahan CHHOTA chahiye:** j aage badhta, window THEEK (jod >= 7) hote hi lambai likho, aur left se nikaal ke aur chhoti karke dekho. Ab loop chala, array pe aage badh. Har j pe:
-> - nums[j] jod me
-> - jod >= 7? -> abhi ki lambai likh (size me chhoti wali rakh), left se nums[i] ghata, i aage
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, target = 7:
 >
 > ```
-> j (nums[j]) | jod | lambai likhi | kaun nikla, i | size
-> ------------+-----+--------------+---------------+-----
->             |     |              |               |
->             |     |              |               |
+> index:  0  1  2
+> nums :  1  1  6
 > ```
 >
-> **3.** j = 4 (4) wali line pe ruk: jod 10. Ek nikaal ke ruk gaya: ab jod kitna, abhi bhi >= 7? Ek nikaalna kaafi tha? Har j pe ek hi nikaal ke rukta to aakhir me size kitna aata?
+> **Sawaal:** sabse CHHOTA lagaataar subarray jiska jod target ya usse zyada ho. Jawab = uski lambai, koi na bane to 0. Saare number plus.
+> Jawab 2 hona chahiye: `[1, 6]` (index 1-2), jod 7.
 >
-> **4.** `[1, 1, 1]`, target = 11 pe chala: koi window bani? size me kya pada reh gaya? Seedha wahi lauta diya to?
+> **Chal, saath chalte hain.** Window dekhta ja aur uska jod.
 >
-> **5.** Saari line bhar, size likh. Ab neeche code se mila.
+> **index 0:** 1. Jod 1, 7 se kam.
 >
-> *Pehle yahan fisla tha:* seedha `return size` (koi window na bani to `INT_MAX`)
+> **index 1:** 1. Jod 2, kam.
+>
+> **index 2:** 6. Jod 8, window `[1, 1, 6]` theek, lambai 3. Left se 1 nikla: `[1, 6]`, jod 7, abhi bhi theek.
+> Ek nikaal ke ruk jaata to jawab kya aata? Kab tak nikaaloge, aur lambai kab-kab likhoge?
+>
+> **Dekha?** Har index pe ek hi sawaal: window theek ho gayi, to aur chhoti ho sakti hai?
+> Upar LAMBA wale sawaalon me lambai kahan likhi thi, yahan kahan likhoge?
+> `[1, 1, 1]`, target = 11 pe koi window bani hi nahi: jo size bacha, wahi lauta doge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> seedha `return size` (koi window na bani to `INT_MAX`)
+>
+> </details>
+
+<details><summary>LONGEST vs SHORTEST (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **LONGEST vs SHORTEST (yahi confusion ki JAD -- window BADA chahiye ya CHHOTA):**
@@ -699,6 +745,8 @@ kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
 >
 > SHORTEST (ye / min-window):  window CHHOTA chahiye -> VALID hote hi record + shrink (chhota karte jao jab tak valid) ->
 > record ANDAR (shrink loop ke andar, har step).   <- YE wahi.
+
+</details>
 
 **CODE**
 ```cpp
@@ -740,29 +788,35 @@ kyun: window sums 8, 7, 9, 6 -> max 9 (5+1+3)
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[2, 1, 5, 1, 3, 2]`, k = 3 (har number ke neeche uska index)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** har k = 3 lambe lagaatar tukde ka jod nikaal. Sabse bada jod chahiye.
-> e.g. `[2, 1, 5]` = 8. `[1, 5, 1]` = 7.
->
-> **2. Size fix (k) hai, to IF wali window:** j aage badhta, window k ki hote hi jod likho aur left se ek nikaalo. Ab loop chala, array pe aage badh. Har j pe:
-> - nums[j] jod me
-> - window ki lambai k ho gayi? -> jod maxSum se mila (bada rakh), left se nums[i] ghata, i aage
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, k = 2:
 >
 > ```
-> j (nums[j]) | jod | window poori? | maxSum | kaun nikla, i
-> ------------+-----+---------------+--------+--------------
->             |     |               |        |
->             |     |               |        |
+> index:  0   1   2
+> nums : -1  -2  -3
 > ```
 >
-> **3.** `[-1, -2, -3]`, k = 2 pe chala: maxSum kis se shuru kiya? 0 se shuru karta to aakhir me kya aata? Sahi jawab kya hai?
+> **Sawaal:** har k lambe lagaataar subarray ka jod nikaal. Sabse bada jod chahiye.
+> Jawab -3 hona chahiye: `[-1, -2]` (index 0-1).
 >
-> **4.** Saari line bhar, maxSum likh. Ab neeche code se mila.
+> **Chal, saath chalte hain.** Window dekhta ja aur uska jod.
 >
-> *Pehle yahan fisla tha:* `maxSum = 0` (sab negative pe 0 aata)
+> **index 0:** -1. Jod -1. Window abhi 1 ki, k = 2 poori nahi.
+>
+> **index 1:** -2. Jod -3. Window `[-1, -2]` poori, pehla jod -3.
+>
+> **index 2:** -3 juda, window 3 ki ho jaati, to left se -1 nikla. Window `[-2, -3]`, jod -5.
+> Sabse bada -3. Tu sabse bade ko kis number se shuru karta? 0 se shuru kiya to aakhir me kya bacha?
+>
+> **Dekha?** Size fix hai: har index pe ek juda, ek nikla. Upar ki tarah baar-baar nikaalna padta hai, ya ek kaafi?
+> Window poori kab maanoge, aur jod kab likhoge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `maxSum = 0` (sab negative pe 0 aata)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -814,35 +868,37 @@ upar MAX SUM OF K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye card line me bana: `[1, 2, 3, 4, 5, 6, 1]` (har number = card ke point), k = 3
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** har baar sirf KINARE se ek card utha sakte: ya shuru se, ya aakhri se. Kul k = 3 card uthane hain (dono kinare milake 3, har kinare se 3 nahi). Uthaye card ke point ka jod sabse bada chahiye.
-> e.g. shuru se 1, phir aakhri se 1, phir aakhri se 6 -> 1 + 1 + 6 = 8.
->
-> **2. Fixed size window lagegi (MAX SUM OF K wali, IF), par uthaye card lagaatar nahi baithe (kuch shuru me, kuch aakhri me), un pe seedha window nahi chalti.** Pehle saare tarike likh: shuru se 3 / shuru 2 + aakhri 1 / shuru 1 + aakhri 2 / aakhri se 3. Har tarike me jo card BACHE, unhe gol kar: kahan baithe, kitne, lagaatar hain?
->
-> **3.** Ab jo lagaatar hai, us pe window chala (size wahi jo step 2 me dikha). Har j pe:
-> - card[j] jod me
-> - window poori hui? -> jod likh (sabse bada rakhoge ya sabse chhota, step 4), left se card[i] ghata, i aage
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye card line me bana (har number = card ke point), k = 2:
 >
 > ```
-> j (card) | jod | window poori? | ab tak rakha | kaun nikla, i
-> ---------+-----+---------------+--------------+--------------
->          |     |               |              |
->          |     |               |              |
+> index:  0  1  2  3
+> card :  5  1  1  2
 > ```
 >
-> **4.** Saare card ka jod (Total) nikaal. Bache card ka jod + uthaye card ka jod = ? Uthaye ka jod sabse BADA chahiye, to bache ka jod sabse bada chahiye ya sabse chhota?
+> **Sawaal:** har baar sirf KINARE se ek card utha sakte: ya shuru se, ya aakhri se. Kul k card uthane hain (dono kinare milake k, har kinare se k nahi). Uthaye card ka jod sabse bada chahiye.
+> Jawab 7 hona chahiye: shuru se 5, aakhri se 2.
 >
-> **5.** Har kinare se 3 utha liye (shuru 3 + aakhri 3 = 6 card) to window kitni bachi? Sawaal kul 3 maangta ya har taraf 3?
+> **Chal, saath chalte hain.** Har tarika likh: kaun se card liye, aur kaun se BACHE.
 >
-> **6.** `[5, 1, 1, 2]`, k = 2 pe sirf aakhri se 2 uthaye to kitna aaya? Saare tarike gin ke sahi kitna?
+> **tarika 1:** shuru se 2: `[5, 1]` liye, jod 6. Bache `[1, 2]` (index 2-3).
 >
-> **7.** Jawab Total aur window wale jod se likh. Ab neeche code se mila.
+> **tarika 2:** shuru 1 + aakhri 1: `5` aur `2` liye, jod 7. Bache `[1, 1]` (index 1-2).
 >
-> *Pehle yahan fisla tha:* sirf peeche se k card (aage + peeche mila ke) · har kinare se k, window `L - 2k` (kul k hi) · liye hue card pe seedha SW (wo lagaatar nahi)
+> **tarika 3:** aakhri se 2: `[1, 2]` liye, jod 3. Bache `[5, 1]` (index 0-1).
+> Teeno me bache card dekh: kahan baithe, kitne, lagaataar hain? Saare card ka jod 9 hai: liye + bache = 9. Liye sabse bada chahiye, to bache ka jod kaisa chahiye?
+>
+> **Dekha?** Liye card lagaataar nahi baithe, un pe seedha window nahi chalti. Bache card jis shakal me baithe hain, us pe upar ki kaunsi window chalti?
+> Usme sabse bada dhoondhoge ya sabse chhota? Aur saare card le liye (k = poori lambai) to window kitni bachi?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> sirf peeche se k card (aage + peeche mila ke) · har kinare se k, window `L - 2k` (kul k hi) · liye hue card pe seedha SW (wo lagaatar nahi)
+>
+> </details>
+
+<details><summary>RECOGNITION + DRY RUN (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **★ RECOGNITION (jab question AISE sound kare):** "dono end se k cards lo, sum MAX" -> ye SIGNAL hai.
@@ -878,6 +934,8 @@ answer = Total - minSum = 22 - 10 = 12   (tarika 4: peeche ke 5 + 6 + 1)
 > [!IMPORTANT]
 > = MAX-SUM-SIZE-K (pattern-01) ka cousin -- SAME fixed-window mechanic, bas 3 DELTA:
 > (a) window size = L-k  (b) MAX ki jagah MIN dhundo  (c) answer = Total - min.
+
+</details>
 
 **FAMILY:** fixed-size SW + COMPLEMENT trick ("kya NAHI liya" gino). trap = k cards TOTAL (dono end milake), na har end se k.
 
@@ -937,34 +995,36 @@ upar MAX SUM OF K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[1, 2, 1]`, k = 2 (har number ke neeche uska index)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** do BARABAR number dhoondh (do alag index pe) jinke index ka farak k ya usse kam ho. Mile to true, warna false.
-> e.g. `[1, 2, 3, 1]`, k = 2: index 0 aur 3 pe 1, farak 3 > 2 -> ye jodi nahi chalegi.
->
-> **2. Window me pichhle k number rakhenge, set me (turant pata chale "ye number pehle dikha?"). Size fix k -> IF wali window.** Ab loop chala, array pe aage badh. Har j pe:
-> - nums[j] set me pehle se hai? -> true lautao
-> - window i..j (nums[j] ko milake) k se lambi ho gayi? -> left wala nums[i] set se nikaal, i aage
-> - nums[j] set me daal
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, k = 2:
 >
 > ```
-> j (nums[j]) | set me mila? | kaun nikla, i | set (daalne ke baad)
-> ------------+--------------+---------------+--------------------
->             |              |               |
->             |              |               |
+> index:  0  1  2
+> nums :  1  2  1
 > ```
 >
-> **3.** j = 1 wali line pe ruk: window ki lambai kitni, k kitna? Nikaalne ki shart `j - i + 1 > k` likhi ya `>= k`? `>= k` se chala to j = 2 pe 1 set me milta?
+> **Sawaal:** do BARABAR number dhoondh (do alag index pe) jinke index ka farak k ya usse kam ho. Mile to true, warna false.
+> Jawab true hona chahiye: index 0 aur 2 pe 1, farak 2.
 >
-> **4.** j = 0 pe pehle nums[0] set me daal diya, phir dekha "set me hai?": kya mila? Kisse mila?
+> **Chal, saath chalte hain.** Har index pe dekh: ye number pichhle k number me dikha?
 >
-> **5.** `[4, 4]`, k = 0 pe isi loop se chala: kya lautaya? Farak 0 matlab same index, do alag jagah ki jodi ban sakti? Loop se pehle kya dekhna padega?
+> **index 0:** 1. Peeche kuch nahi.
 >
-> **6.** Kis j pe kya lautaya, likh. Ab neeche code se mila.
+> **index 1:** 2. Peeche sirf 1, 2 nahi dikha.
 >
-> *Pehle yahan fisla tha:* `k = 0` alag nahi sambhala (`[4,4], k=0` pe true) · pehle `insert`, phir `count` (khud se hi match)
+> **index 2:** 1. Peeche 2 tak: index 0 aur 1. Index 0 pe 1 mila, true.
+> Index 0 pe tu 1 ko PEHLE rakh deta, phir dekhta "1 pehle dikha?", to kya milta? Kab dekhoge, kab rakhoge?
+>
+> **Dekha?** Har index pe ek hi sawaal: ye number pichhle k me dikha? Aisa kaunsa DS jo turant bataye "pehle dikha ya nahi"?
+> `[1, 2, 3, 1]`, k = 2 pe index 3 tak index 0 wala 1 bahar hona chahiye: kab nikaaloge, window kitni lambi hone pe?
+> Aur `[4, 4]`, k = 0: farak 0 matlab same index, do alag index ki jodi ban sakti?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `k = 0` alag nahi sambhala (`[4,4], k=0` pe true) · pehle `insert`, phir `count` (khud se hi match)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1008,40 +1068,46 @@ kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[10, 5, 2, 6]`, k = 100 (har number ke neeche uska index)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** kitne lagaatar tukde hain jinka GUNA k se KAM ho (barabar nahi chalega). Saare number plus. Jawab = ginti.
-> e.g. `[5, 2]`: 5 x 2 = 10 < 100 -> gino. `[10, 5, 2]`: 100, barabar -> nahi.
->
-> **2. Window i..j, aur window ka guna (prod).** SW: j aage badhta, window kharab (guna >= k) hui to i aage. Ab loop chala, array pe aage badh. Har j pe:
-> - prod me nums[j] guna kar (prod kis se shuru, tu soch)
-> - prod >= k? -> left wale nums[i] se prod me bhaag de, i aage; jab tak theek na ho
-> - j pe KHATAM hone wale kitne theek tukde? count me jodo
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, k = 100:
 >
 > ```
-> j (nums[j]) | prod | kaun nikla, i | j pe khatam hone wale | count
-> ------------+------+---------------+-----------------------+------
->             |      |               |                       |
->             |      |               |                       |
+> index:   0  1  2
+> nums :  10  5  2
 > ```
 >
-> **3.** j = 3 (6) wali line pe ruk: window `[5, 2, 6]`. j pe khatam hone wale tukde likh: `[6]`, `[2, 6]`, ... kitne? Sab theek? Window ki lambai se kya rishta?
+> **Sawaal:** kitne lagaataar subarray hain jinka GUNA k se KAM ho (barabar nahi chalega). Saare number plus. Jawab = ginti.
+> Jawab 5 hona chahiye: `[10]`, `[5]`, `[2]`, `[10, 5]`, `[5, 2]`.
 >
-> **4.** `[1]`, k = 1 pe chala: prod 1 >= 1, 1 nikla, prod phir 1, i = 1. prod abhi bhi >= 1: agla kaun nikalta? Array me kuch bacha hai? Rukne ke liye aur kya dekhna padega?
+> **Chal, saath chalte hain.** Window dekhta ja, uska guna, aur har index pe yahan KHATAM hone wale theek subarray.
 >
-> **5.** `[1, 2, 3]`, k = 0: koi guna 0 se kam ho sakta? Loop chalane se pehle hi jawab pata hai?
+> **index 0:** 10. Guna 10 < 100. Yahan khatam: `[10]`.
 >
-> **6.** Saari line bhar, count likh. Ab neeche code se mila.
+> **index 1:** 5. Guna 50. Yahan khatam: `[5]`, `[10, 5]`.
 >
-> *Pehle yahan fisla tha:* shrink ki shart sirf `prod >= k` (`i <= j` bina) · `k = 0` ka check nahi
+> **index 2:** 2. Guna 100, kharab. Left se 10 nikla: guna 10, window `[5, 2]`.
+> Yahan khatam hone wale theek subarray likh: `[2]`, `[5, 2]` ... kitne? Window ki lambai se kya rishta? Har index ka jodta ja: 5 aaya?
+>
+> **Dekha?** Har index pe ek hi sawaal: window theek hone ke baad, yahan khatam hone wale theek kitne. Guna kis number se shuru kiya?
+> `[1]`, k = 1: 1 nikla, guna phir 1, abhi bhi kharab. Ab nikaalne ko kuch bacha? Rukne ke liye aur kya dekhna?
+> `[1, 2, 3]`, k = 0: koi guna 0 se kam ho sakta?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> shrink ki shart sirf `prod >= k` (`i <= j` bina) · `k = 0` ka check nahi
+>
+> </details>
+
+<details><summary>GINTI KYUN (j-i+1) (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **GINTI KYUN (j-i+1):**  window [i..j] valid hai, to j pe KHATAM hone wale ye sab bhi valid:
 > [j], [j-1..j], ... [i..j]  =  j-i+1 subarray  (ye ginti bahut count-Q me lagti)
 
-### DRY-RUN
+</details>
+
+<details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
 ```
 DRY-RUN [10,5,2,6], k=100:
@@ -1050,6 +1116,8 @@ DRY-RUN [10,5,2,6], k=100:
     j=2  prod 100 >= 100 -> 10 hatao, prod 10       +2   count 5   ([5,2],[2])
     j=3  prod 60               window [5,2,6]       +3   count 8
 ```
+
+</details>
 
 **CODE**
 ```cpp
@@ -1096,32 +1164,38 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do string likh: s = `"BDAB"`, t = `"AB"` (s ke har akshar ke neeche uska number, 0 se 3)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** s ka sabse CHHOTA lagaatar tukda dhoondh jisme t ke saare akshar hon, utni hi baar jitni t me (t = "AA" ho to do A chahiye). Na mile to "".
-> e.g. `"BDA"` (0 se 2): B, A dono -> chalega, lambai 3. `"BD"`: A nahi -> nahi chalega.
->
-> **2. Zaroorat wala map: mp me t ki ginti (A: 1, B: 1), count = abhi kitne akshar chahiye (shuru me t ki lambai). CHHOTA chahiye, to MIN SUBARRAY jaisa: window theek hote hi lambai likho aur left se chhota karte jao.** Ab loop chala, s pe aage badh. Har j pe:
-> - s[j] t ka abhi-zaroori akshar hai (mp me ginti > 0)? -> count -1
-> - mp me s[j] ki ginti ghata (sirf zaroori wale ki, ya har akshar ki? step 3)
-> - count 0 (sab mil gaye)? -> lambai likh (chhoti mili to minLen aur shuru index yaad), left se s[i] nikaal: mp me +1, ab wo zaroori ban gaya (> 0) to count +1, i aage; jab tak count 0 rahe
->
-> Har j ki line bhar, while ka har chakkar alag line:
+> **Arpan bhai, copy nikaal.** Ye string likh, t = `"AB"`:
 >
 > ```
-> j (s[j]) | mp (A, B, D) | count | lambai, minLen, index | kaun nikla, i
-> ---------+--------------+-------+-----------------------+--------------
->          |              |       |                       |
->          |              |       |                       |
+> index:  0  1  2  3
+> s    :  B  D  A  B
 > ```
 >
-> **3.** j = 1 (D) wali line pe ruk: D t me hai hi nahi. mp[D] ghataya ya chhod diya? Dono tarah aage chala: j = 3 pe shrink me D nikla, mp[D] +1 hua -> kitna bana, > 0? count badha? D kabhi zaroori tha? Dono tarah ka jawab likh, kaunsa sahi?
+> **Sawaal:** s ka sabse CHHOTA lagaataar substring jisme t ke saare akshar hon, utni hi baar jitni t me (t = "AA" ho to do A chahiye). Na mile to "".
+> Jawab `"AB"` hona chahiye (index 2-3).
 >
-> **4.** Loop khatam: minLen aur index se string bana. `s = "a"`, `t = "aa"` pe koi window bani? Tab kya lautaoge?
+> **Chal, saath chalte hain.** Dekhta ja: t ke kaun se akshar abhi bhi chahiye, aur kitne.
 >
-> **5.** Jawab likh. Ab neeche code se mila.
+> **index 0:** B. B chahiye tha, mil gaya. Ab sirf A chahiye.
 >
-> *Pehle yahan fisla tha:* `mp[s[j]]--` `if` ke andar (t me na hone wala bhi minus)
+> **index 1:** D. t me D hai hi nahi.
+>
+> **index 2:** A. A bhi mil gaya, ab kuch nahi chahiye. Window `"BDA"` theek, lambai 3. Chhota karke dekh: left se B nikla, B phir chahiye. Window `"DA"`.
+>
+> **index 3:** B. Mil gaya, window `"DAB"` theek, lambai 3. Left se D nikla: `"AB"`, abhi bhi theek, lambai 2. Left se A nikla: A phir chahiye.
+> D nikla tab "chahiye" wali ginti badhi? D kabhi chahiye tha? Index 1 pe D aaya tab uski zaroorat me kuch likha tha, ya chhod diya? Dono tarah chala: nikalte waqt D "chahiye" ban jaata hai?
+>
+> **Dekha?** Har index pe ek hi sawaal: abhi bhi kuch chahiye? Window theek hote hi kab tak chhota karna, aur lambai kab likhni?
+> Aisa kaunsa DS jo t ke har akshar ki baaki zaroorat rakhe? Jo akshar t me hai hi nahi, uski entry ka kya karoge?
+> s = `"a"`, t = `"aa"`: koi window bani hi nahi, tab kya lautaoge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `mp[s[j]]--` `if` ke andar (t me na hone wala bhi minus)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1178,30 +1252,37 @@ upar MIN WINDOW ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh: `"aaacb"` (har akshar ke neeche uska number, 0 se 4)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** kitne lagaatar tukde (substring) hain jinme a, b, c teeno kam se kam ek-ek baar hon. Jawab = ginti.
-> e.g. `"acb"` (2 se 4): teeno -> gino. `"cb"`: a nahi -> nahi.
->
-> **2. Upar MIN WINDOW wali hi machine, t = "abc" (mp me a: 1, b: 1, c: 1, count = 3).** Ab loop chala, string pe aage badh. Har j pe:
-> - s[j] zaroori tha to count -1, mp me uski ginti ghata
-> - count 0 (teeno mil gaye)? -> left se s[i] nikaal (mp +1, zaroori ban gaya to count +1), i aage; jab tak count 0 rahe
-> - ab ans me jodo (kitna, step 3)
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye string likh:
 >
 > ```
-> j (s[j]) | count | kaun nikla | i kahan ruka | ans += | ans
-> ---------+-------+------------+--------------+--------+----
->          |       |            |              |        |
->          |       |            |              |        |
+> index:  0  1  2  3  4
+> s    :  a  a  a  c  b
 > ```
 >
-> **3.** j = 4 (b) wali line pe ruk: shrink ke baad i kahan ruka? j pe khatam hone wale saare tukde likh: shuru 0 se, 1 se, ... 4 se. Kin me teeno hain: shuru 0 se i-1 tak wale, ya i se j tak wale? To ans me kitna jodoge, `j - i + 1` ya kuch aur?
+> **Sawaal:** kitne lagaataar substring hain jinme a, b, c teeno kam se kam ek-ek baar hon. Jawab = ginti.
+> Jawab 3 hona chahiye: `"aaacb"` (0-4), `"aacb"` (1-4), `"acb"` (2-4).
 >
-> **4.** Saari line bhar, ans likh. Ab neeche code se mila.
+> **Chal, saath chalte hain.** Dekhta ja: a, b, c me se abhi kya chahiye.
 >
-> *Pehle yahan fisla tha:* `ans += j - i + 1` (product < k wala)
+> **index 0, 1, 2:** a, a, a. b aur c abhi bhi chahiye.
+>
+> **index 3:** c. Ab sirf b chahiye.
+>
+> **index 4:** b. Teeno mil gaye, window `"aaacb"`. Chhota kar: a nikla, `"aacb"` theek. a nikla, `"acb"` theek. a nikla, `"cb"`, a gaya, kharab. Left ab index 3 pe ruka.
+> Index 4 pe khatam hone wale substring: shuru 0, 1, 2, 3, 4 se. Kin me teeno hain? Left jahan ruka, us index se kya rishta?
+>
+> **Dekha?** Upar MIN WINDOW wali hi machine, t = "abc". Bas yahan lambai nahi, ginti chahiye.
+> Kharab hone tak chhota kiya, to theek wale shuru kahan the? PRODUCT < K me `j - i + 1` joda tha, yahan bhi wahi?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `ans += j - i + 1` (product < k wala)
+>
+> </details>
+
+<details><summary>WHY ans += i (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **WHY ans += i:** shrink window INVALID tak le jaata -> ab [0..i-1] SAARE valid left-starts -> ginti = i.
@@ -1217,6 +1298,8 @@ upar MIN WINDOW ka bhai.
   j=5 'c' -> i = 4 -> +4 -> "abcabc", "bcabc", "cabc", "abc"
   ans = 0 + 0 + 1 + 2 + 3 + 4 = 10
 ```
+
+</details>
 
 **CODE**
 ```cpp
@@ -1280,31 +1363,37 @@ upar / pichhle hisse ke MIN WINDOW ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do string likh: s = `"cbab"`, p = `"ab"` (s ke har akshar ke neeche uska number, 0 se 3)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** ANAGRAM = wahi akshar, utni hi baar, kram kuch bhi (`"ba"` = `"ab"` ka anagram). s me jahan-jahan p ka anagram lagaatar baitha ho, uska SHURU index lautao.
-> e.g. 0 se 1 `"cb"`: c to p me hai hi nahi -> nahi. 1 se 2 `"ba"` -> haan, index 1.
->
-> **2. Window ka size fix = p ki lambai (2) -> IF wali window. mp1 = p ki ginti (ek baar), mp2 = window ki ginti.** Ab loop chala, s pe aage badh. Har j pe:
-> - s[j] mp2 me +1
-> - window 2 ki hui? -> mp1 == mp2 to i ans me likh; phir left wala s[i] mp2 me -1, i aage
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye string likh, p = `"ab"`:
 >
 > ```
-> j (s[j]) | mp2 | window poori? | mp1 == mp2? | ans | kaun nikla, i
-> ---------+-----+---------------+-------------+-----+--------------
->          |     |               |             |     |
->          |     |               |             |     |
+> index:  0  1  2  3
+> s    :  c  b  a  b
 > ```
 >
-> **3.** j = 1 ke baad c nikla, mp2 me c ki ginti 0. j = 2 pe mp2 me kya-kya pada hai? mp1 = {a: 1, b: 1} se barabar hoga? 0 wali key ka kya karna padega?
+> **Sawaal:** ANAGRAM = wahi akshar, utni hi baar, kram kuch bhi (`"ba"` = `"ab"` ka anagram). s me jahan-jahan p ka anagram lagaataar baitha ho, uska SHURU index lautao.
+> Jawab `[1, 2]` hona chahiye: `"ba"` (index 1-2) aur `"ab"` (index 2-3).
 >
-> **4.** Har window ka substring bana ke anagram check karta to har window pe kitna kaam? s 1 lakh lambi, p 50 hazaar ho to?
+> **Chal, saath chalte hain.** Window ki lambai fix = p ki lambai (2). p ki ginti: a 1, b 1. Window ki ginti saath likhta ja.
 >
-> **5.** Saari line bhar, ans likh. Ab neeche code se mila.
+> **index 0:** c. Window `"c"`, abhi 2 ki nahi.
 >
-> *Pehle yahan fisla tha:* har window ka `substr` bana ke `isAnagram` (TLE) · ginti 0 pe `mp2.erase` nahi (`mp1 == mp2` kabhi nahi)
+> **index 1:** b. Window `"cb"`: c 1, b 1. p ki ginti se nahi mili. Left se c nikla, c ki ginti 0.
+>
+> **index 2:** a. Window `"ba"`: c 0, b 1, a 1.
+> p ki ginti {a: 1, b: 1} se barabar hai? "c: 0" wali entry ka kya?
+>
+> **index 3:** khud chala, index 2 juda?
+>
+> **Dekha?** Har index pe ek hi sawaal: window ki ginti p ki ginti se mili?
+> Har window ka substring bana ke check karta, s 1 lakh aur p 50 hazaar lamba ho to kitna kaam? Do aise DS jinko seedha `==` se mila sako, aur 0 wali entry ka kya karoge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> har window ka `substr` bana ke `isAnagram` (TLE) · ginti 0 pe `mp2.erase` nahi (`mp1 == mp2` kabhi nahi)
+>
+> </details>
 
 > [!IMPORTANT]
 > **★ FIXED window = WHILE nahi, ek IF kaafi:** window poori (p.size()) hote hi usi if me i++, neeche j++ ->
@@ -1360,31 +1449,35 @@ upar FIND ALL ANAGRAMS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do string likh: s1 = `"ab"`, s2 = `"xba"`
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** s2 me kahin s1 ka koi anagram (wahi akshar, utni hi baar, kram kuch bhi) LAGAATAR baitha hai? Haan to true, warna false.
-> e.g. s2 = `"bxa"` hota: b aur a dono hain, par beech me x, lagaatar nahi -> false.
->
-> **2. Upar FIND ALL ANAGRAMS wali hi window: fixed size, mp1 = ek string ki ginti, mp2 = window ki ginti (0 hui to key hata).** Window kis string pe chalegi aur size kitna, tu tay kar (step 3). Ab loop chala. Har j pe:
-> - naya akshar mp2 me +1
-> - window poori? -> mp1 == mp2? (mila to kya karna, step 4); left wala mp2 se -1 (0 ho to hata), i aage
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye do string likh, s1 = `"ab"`:
 >
 > ```
-> j (akshar) | mp2 | window poori? | mp1 == mp2? | kaun nikla, i
-> -----------+-----+---------------+-------------+--------------
->            |     |               |             |
->            |     |               |             |
+> index:  0  1  2
+> s2   :  x  b  a
 > ```
 >
-> **3.** Window kis string pe chalayi? s1 = "ab" pe chalata to kya dhoondh raha hota, aur dhoondhna kahan hai? mp1 kiski ginti, window ka size kitna?
+> **Sawaal:** s2 me kahin s1 ka koi anagram (wahi akshar, utni hi baar, kram kuch bhi) LAGAATAAR baitha hai? Haan to true, warna false.
+> Jawab true hona chahiye: `"ba"` (s2 ke index 1-2).
 >
-> **4.** Find all anagrams me mila to index push kiya tha. Yahan kya lautana hai? Mila to aage chalna zaroori?
+> **Chal, saath chalte hain.** Window ki lambai fix (kitni?), aur window ki ginti saath likhta ja.
 >
-> **5.** Kis j pe kya lautaya, likh. Ab neeche code se mila.
+> **index 0:** x. Window `"x"`.
 >
-> *Pehle yahan fisla tha:* window s1 pe chalayi (dhoondhna s2 me hai)
+> **index 1:** b. Window `"xb"`, s1 ki ginti {a: 1, b: 1} se nahi mili. Left se x nikla.
+>
+> **index 2:** a. Window `"ba"`, mil gayi!
+> Ab aage chalna zaroori hai? Kya lautaoge? Upar FIND ALL ANAGRAMS me mila to kya kiya tha?
+>
+> **Dekha?** Upar wali hi window: har index pe ek hi sawaal, window ki ginti s1 ki ginti se mili?
+> Window kis string pe chalayi, s1 pe ya s2 pe? s1 pe chalata to kya dhoondh raha hota, aur dhoondhna kahan hai?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> window s1 pe chalayi (dhoondhna s2 me hai)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1462,38 +1555,45 @@ ans = [3, 3, 5, 5, 6, 7]
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[3, 1, 2, 0]`, k = 3 (har number ke neeche uska index)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** k = 3 lambi window shuru se aakhri tak ek-ek khisak. Har window ka sabse BADA number lautao.
-> e.g. pehli window `[3, 1, 2]` -> 3.
->
-> **2. Deque rakhenge (dono taraf se nikaal sakte): front pe window ka max, peeche ke chhote bekaar (aaj wala jab tak window me hai, wo max ban hi nahi sakte).** Deque me kya rakhoge, number ya kuch aur, step 3. Ab loop chala, i = 0 se aage. Har i pe:
-> - front wala window se bahar chala gaya? -> pop_front
-> - back wala nums[i] se chhota (ya barabar)? -> pop_back; jab tak aisa milta rahe
-> - i wala back pe daal
-> - pehli poori window ban chuki? -> front wala ans me likh
->
-> Har i ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana, k = 3:
 >
 > ```
-> i (nums[i]) | front se nikla | back se nikle | deque (front -> back) | ans me likha
-> ------------+----------------+---------------+-----------------------+-------------
->             |                |               |                       |
->             |                |               |                       |
+> index:  0  1  2  3
+> nums :  3  1  2  0
 > ```
 >
-> **3.** i = 3 wali line pe ruk: front pe 3 (index 0 wala). Window `[1, 2, 0]` me wo hai? Kaise pata chalega ki front wala bahar chala gaya? `[3, 3, 1, 0]`, k = 3 pe deque me sirf number rakh ke chala: i = 3 pe bahar jaane wala (index 0) bhi 3, front pe bhi 3. Front nikaal diya to ans me kya gaya? Window `[3, 1, 0]` ka max kya hai? Sirf number kaafi, ya kuch aur rakhna padega?
+> **Sawaal:** k lambi window shuru se aakhri tak ek-ek khisak. Har window ka sabse BADA number lautao.
+> Jawab `[3, 2]` hona chahiye: `[3, 1, 2]` (index 0-2) ka 3, `[1, 2, 0]` (index 1-3) ka 2.
 >
-> **4.** i = 0 se hi har i pe ans me likh diya to ans kitna lamba bana? Pehli poori window kis i pe banti hai, k se kya rishta?
+> **Chal, saath chalte hain.** Ek line rakh jisme sirf wo number hon jo aage chal ke max ban sakte; front pe sabse bada.
 >
-> **5.** Kram ulta: i = 3 pe PEHLE ans likh diya, phir bahar wala nikaala aur 0 daala: ans me kya gaya, sahi kya?
+> **index 0:** 3. Line: 3.
 >
-> **6.** Saari line bhar, ans likh. Ab neeche code se mila.
+> **index 1:** 1. 3 se chhota, par 3 window se jaane ke baad max ban sakta. Line: 3, 1.
 >
-> *Pehle yahan fisla tha:* record pehle, ya kram ulta (1 -> 2 -> 3) · deque me value (index chahiye) · har `i` pe record (`i >= k - 1` bina)
+> **index 2:** 2. 1 se bada: ab 1 kabhi max nahi banega, kyunki 2 uske baad tak window me rahega. 1 line se gaya. Line: 3, 2. Pehli window `[3, 1, 2]` poori: max 3.
+>
+> **index 3:** 0. Window `[1, 2, 0]`. Line ke front pe 3 khada hai.
+> Wo 3 window me hai? Kaise pata chalega ki front wala window se bahar chala gaya? `[3, 3, 1, 0]` pe line me sirf number rakhe to front wala 3 kaunsa, bahar wala ya andar wala?
+>
+> **Dekha?** Har index pe ek hi sawaal: kaun bekaar hua (peeche se), kaun window se bahar (front se), aur window poori hui to front.
+> Aisa kaunsa DS jo dono taraf se nikaal sake? Usme number rakhoge ya kuch aur?
+> Pehli poori window kis index pe bani, k se kya rishta? Aur index 3 pe pehle ans likh diya, phir bahar wala nikaala, to kya gaya?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> record pehle, ya kram ulta (1 -> 2 -> 3) · deque me value (index chahiye) · har `i` pe record (`i >= k - 1` bina)
+>
+> </details>
+
+<details><summary>CORE (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **CORE :** nums[i] aaya -> usse CHHOTE back-wale BEKAAR (jab tak nums[i] zinda, wo max ban hi nahi sakte) -> pop_back.
+
+</details>
 
 **FAMILY:** MIN chahiye -> pop_back condition ULTA (nums[back] >= nums[i]).
 
