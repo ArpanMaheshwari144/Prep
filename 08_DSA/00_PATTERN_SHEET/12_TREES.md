@@ -377,6 +377,90 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 
 ████████████████████████████████
 
+### ▸ SUBTREE OF ANOTHER TREE (LC-572)
+
+**SAWAAL** Do binary tree diye hain: root aur subRoot. Kya root ke andar koi node aisa hai jahan se neeche ka POORA ped (us node ke saare bachche, aakhri leaf tak) subRoot jaisa ho? Dhaancha bhi same, values bhi same. true ya false lautao.
+
+- **e.g.** `root=[3,4,5,1,2], subRoot=[4,1,2] -> true`
+- **kyun:** root ka 4 wala hissa 4 -> (1, 2) hai, subRoot bhi bilkul wahi
+- **aur e.g.** `root=[3,4,5,1,2,null,null,null,null,0], subRoot=[4,1,2] -> false` (2 ke neeche 0 bhi hai, poora same nahi) · `root=[12], subRoot=[2] -> false`
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SAME TREE ka bhai.
+- Same tree me do ped ko jodi-jodi milaaya tha. Yahan wo milaana kis-kis node se shuru karna padega?
+- Milaan fail hua to aage kahan dhoondhoge: root ke bachchon me, ya subRoot ke bachchon me?
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, copy nikaal.** Ye do ped bana:
+>
+> ```
+> root:      3              subRoot:   4
+>           / \                       / \
+>          4   5                     1   2
+>         / \
+>        1   2
+> ```
+>
+> **Sawaal:** root ke andar koi node aisa hai jahan se neeche ka poora ped subRoot jaisa ho?
+> Jawab true hona chahiye: root ka 4 wala hissa.
+>
+> **Chal, saath chalte hain.** Har root node pe khade hoke dekh: yahan se neeche ka ped subRoot jaisa hai?
+>
+> **node 3:** 3 aur subRoot ka 4, value hi alag. Yahan se nahi mila.
+> Ab kahan dhoondhoge: root ke left / right me, ya subRoot ke left / right me?
+>
+> **node 4:** 4 = 4. Ab neeche bhi jodi-jodi milao: (1, 1), (2, 2), aur sabke neeche NULL-NULL. Poora mila: true.
+> Ye "poora milaana" upar kis sawaal me kiya tha?
+>
+> **Dekha?** Har root node pe ek hi sawaal: yahan se poora ped same hai? Nahi to root ka left aur right dekho, subRoot wahi ka wahi poora rehta hai.
+> Root khatam ho gaya (NULL) aur kahin nahi mila to?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Arpan ka nikala (11-Dec, pehli baar)</summary>
+>
+> Neeche wale recursion me sirf ROOT ka left / right jaata hai, subRoot ka nahi. Kyun? Agar subRoot ka bhi left / right kar diya to wo (4 ki jagah) 1 aur 2 pe chala jaayega, aur poora subRoot kabhi milega hi nahi. Main tree pe left / right chal sakte, subRoot pe nahi; subRoot ke left / right tabhi jab milaan shuru ho chuka ho (isIdentical ke andar). Same tree ka hi bhai hai, almost identical.
+>
+> </details>
+
+**CODE**
+```cpp
+bool isIdentical(TreeNode *root, TreeNode *subRoot) {   // = SAME TREE
+    if (root == NULL && subRoot == NULL)
+        return true;
+    if (root == NULL || subRoot == NULL)
+        return false;
+    if (root->val == subRoot->val)
+        return isIdentical(root->left, subRoot->left) && isIdentical(root->right, subRoot->right);
+    return false;
+}
+
+bool isSubtree(TreeNode *root, TreeNode *subRoot) {
+    if (subRoot == NULL)
+        return true;
+    if (root == NULL)
+        return false;                       // root khatam, kahin nahi mila
+    if (isIdentical(root, subRoot))
+        return true;                        // yahan se poora ped same
+    return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
+                                            // ★ sirf ROOT ka left / right; subRoot POORA wahi rehta (uska left / right
+                                            //   kiya to 1, 2 pe chala jaata, poora kabhi milta hi nahi)
+}
+```
+
+**Milte-julte (mann ho to):** LC-1367 Linked List in Binary Tree
+
+
+
+████████████████████████████████
+
 ### ▸ SYMMETRIC TREE (LC-101)
 
 **SAWAAL** Binary tree ka root diya hai. Kya tree beech se aaine jaisa hai, matlab left hissa right hisse ka ulta roop hai? true ya false lautao.
