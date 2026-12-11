@@ -90,7 +90,8 @@ NFR  System kaise chale? SCALD:
 
 Banking pe chala ke:
 ```
-FR   paisa daalo / nikaalo · balance + history dekho · transfer A se B (isi bank me) · paisa aate hi Ravi ko khabar
+FR   balance dekho · transfer A se B (isi bank me) · dono ko khabar: Arpan ko "kata", Ravi ko "aaya"
+     (daalo / nikaalo / history scope se bahar; statement poochhe to kadam 14-20)
 NFR  C  paisa na gum ho na bane, sab kate sab jude · do baar na kate, poori koshish (idempotency); kata to milaan se wapas
      CAP  C > A: galat balance dikhane se behtar thoda dheema ya kuch der band
      L  balance dekhna tez
