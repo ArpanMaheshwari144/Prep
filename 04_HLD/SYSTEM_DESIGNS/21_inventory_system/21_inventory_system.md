@@ -24,11 +24,11 @@ ginti apne aap me poora system hai, saare godown ke saath.
                               | dekhne wale                   |                    |
                               v                               v                    v
                    +------------------------+        +----------------+    +-------------+
-                   | Redis = bahar ka dabba |        |  DB replica    |    |  Delivery   |
+                   | Redis = bahar ka dabba |        |  DB replica    |    |  Delivery   |  (scope se bahar; poochhe to kadam 4b)
                    | (local cache bhi)      |        +----------------+    +-------------+
                    +------------------------+
 
-   30-40 lakh DAU = itni baar DB pe · CDN nahi (sirf India, AWS pe hosted)
+   30-40 lakh DAU = itni baar DB pe
 
 saath me:
   · order / Pay --> server --> DB: "1 kam karo sirf tab jab 1 ho" (ek hi kaam), sale me ginti 5 dabbon me baanti
@@ -255,6 +255,8 @@ chahiye.
 (FR se tay: pehle paas wala godown, phir hub, phir doosra shehar sirf agar FR maange).
 
 **Aur neeche (Delhi se Bangalore pahunchega kaise):** Maal Delhi se Bangalore kaise pahunchega, delivery ki baat yahan nahi karenge; delivery scope se bahar rakhte hain, kyunki ye design sirf inventory ka hai.
+**Ek aur jawab (Arpan, 11-Dec):** Delivery koi badi cheez nahi jo na ho; scope se bahar isliye ki aam taur pe company delivery ke liye third party / alag delivery partner leti hai, wo unka kaam.
+
 **Asli naam:** delivery / logistics = alag system, inventory design ke scope se bahar.
 
 ```mermaid
