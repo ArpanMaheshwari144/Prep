@@ -7,7 +7,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 SAFAR (March: khaali folder)  ->  aaj (11-Dec)
   Java + Spring poora · LLD 11 · 6 project
   HLD: 24/24 design POORA (main file + hand notes, sabka round + API; aakhri 11 docs 6-Dec) · har file: Ek nazar -> FR / NFR / Numbers / API -> kadam · 19 foundation · 7 hands-on · NAYA: 25 Google Maps (10-11 Dec, 8 kadam) · 11-Dec Fable audit: 25 design se design na badalne wali lines hati
-  DSA: 19 pattern + OA ginti · 200 problem + 188 REDO = 388 .cpp · pattern sheet (23 file, 195 sawaal) · COPY DABBA saath chalta (11-Dec), dry run band <details> me
+  DSA: 19 pattern + OA ginti · 198 problem + 190 REDO = 388 .cpp · pattern sheet (23 file, 195 sawaal) · COPY DABBA saath chalta (11-Dec), dry run band <details> me
   STAR 12 kahani · PR review framework · DB internals
 
 ROZ KA KRAM (10-Dec se)
@@ -21,7 +21,7 @@ ROZ KA KRAM (10-Dec se)
 
 ---
 
-# 1. [DSA](08_DSA) — 19 pattern · 200 problem + 188 REDO = 388 .cpp
+# 1. [DSA](08_DSA) — 19 pattern · 198 problem + 190 REDO = 388 .cpp
 **Kya:** pattern-wise solved problems (C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya content nahi: REVISE + redo + code, har sawaal pe pehle copy.
 
 - ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 23 file, 195 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (ek example + band "Kya dikha" + **CODE KA DHAANCHA**: for / if / while code ke hi naam se, jahan do raaste wahan dono vikalp "is example pe copy pe chala"; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
@@ -32,9 +32,9 @@ ROZ KA KRAM (10-Dec se)
 
 | # | Pattern (sheet) | Problems (code) | REDO | | # | Pattern (sheet) | Problems (code) | REDO |
 |---|---------|----------|------|---|---|---------|----------|------|
-| 01 | [TWO_POINTER](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) | [18](08_DSA/01_TWO_POINTER) | 12 | | 10 | [KADANE](08_DSA/00_PATTERN_SHEET/10_KADANE.md) | [9](08_DSA/10_KADANE) | 13 |
+| 01 | [TWO_POINTER](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) | [18](08_DSA/01_TWO_POINTER) | 12 | | 10 | [KADANE](08_DSA/00_PATTERN_SHEET/10_KADANE.md) | [8](08_DSA/10_KADANE) | 14 |
 | 02 | [SLIDING_WINDOW](08_DSA/00_PATTERN_SHEET/02_SLIDING_WINDOW.md) | [17](08_DSA/02_SLIDING_WINDOW) | 13 | | 11 | [BIT_MANIPULATION](08_DSA/00_PATTERN_SHEET/11_BIT_MANIPULATION.md) | [1](08_DSA/11_BIT_MANIPULATION) | 2 |
-| 03 | [HASHING](08_DSA/00_PATTERN_SHEET/03_HASHING.md) | [16](08_DSA/03_HASHING) | 18 | | 12 | [TREES](08_DSA/00_PATTERN_SHEET/12_TREES.md) | [18](08_DSA/12_TREES) | 7 |
+| 03 | [HASHING](08_DSA/00_PATTERN_SHEET/03_HASHING.md) | [15](08_DSA/03_HASHING) | 19 | | 12 | [TREES](08_DSA/00_PATTERN_SHEET/12_TREES.md) | [18](08_DSA/12_TREES) | 7 |
 | 04 | [PREFIX_SUM](08_DSA/00_PATTERN_SHEET/04_PREFIX_SUM.md) | [7](08_DSA/04_PREFIX_SUM) | 11 | | 13 | [GRAPHS](08_DSA/00_PATTERN_SHEET/13_GRAPHS.md) | [13](08_DSA/13_GRAPHS) | 12 |
 | 05 | [MATRIX](08_DSA/00_PATTERN_SHEET/05_MATRIX.md) | [4](08_DSA/05_MATRIX) | 7 | | 14 | [HEAP](08_DSA/00_PATTERN_SHEET/14_HEAP.md) | [9](08_DSA/14_HEAP) | 8 |
 | 06 | [STACK](08_DSA/00_PATTERN_SHEET/06_STACK.md) | [15](08_DSA/06_STACK) | 9 | | 15 | [INTERVALS](08_DSA/00_PATTERN_SHEET/15_INTERVALS.md) | [4](08_DSA/15_INTERVALS) | 6 |
