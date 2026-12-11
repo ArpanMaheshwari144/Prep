@@ -222,7 +222,7 @@ Redis gira hai, API gateway (bouncer) thodi gira. Redis ki to ek copy (replica) 
 
 OTP band nahi kar sakte: kisi ka zaroori bank transfer ho raha, OTP nahi aaya to wo kya karega, rate limiter ka kaam ye nahi. Feed band karna bhi galat, koi zaroori reel upload kar raha ho. To dono khule rakho.
 
-Bouncer bahar khada hai, use bol do "ek saath 1000 andar mat bhejna, 5-5 karke bhejna". Gateway ke andar ka kaam mujhe pata nahi, par aisa kuch kar sakte.
+Bouncer bahar khada hai, use bol do "ek saath 1000 andar mat bhejna, 5-5 karke bhejna".
 
 Interviewer poochhe "OTP kyun band kiya, mera bank transfer atka", to wo jawab galat lagega.
 
@@ -298,7 +298,7 @@ Office me hazaar log hain par hazaar log ek saath password nahi bhoolte, bhoole 
 
 Iska koi permanent solution nahi: IP pe lagao to wahan dikkat, na lagao to bahut dikkat.
 
-Jahan tak mujhe lagta hai perfect solution passkeys aur Google / Microsoft Authenticator hai: code uske paas hai hi nahi, to bot chhathi baar koshish hi nahi kar sakta. Aajkal har company yahi karti hai.
+Jahan tak mujhe lagta hai perfect solution passkeys aur Google / Microsoft Authenticator hai: code uske paas hai hi nahi, to bot chhathi baar koshish hi nahi kar sakta.
 
 *Technical me:* "had asli user pe bhaari" = false positive (lockout), "passkeys / Authenticator" = MFA / passwordless (password guess ka raasta hi band), had + MFA saath.
 

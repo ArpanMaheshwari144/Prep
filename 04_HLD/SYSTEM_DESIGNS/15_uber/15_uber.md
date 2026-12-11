@@ -316,7 +316,7 @@ dikhti hai.
 **Asli naam:** ghadi server ki = TTL ka faisla server pe, der se aaya accept reject.
 
 **21-Nov round:** umar 30 sec; 29.3 pe accept par server dheema, 30 nikla -> ride nahi, agla driver (lakhon me ek). Ya
-jab tak koi accept na kare sabka phone bajta rahe. Uber asal me kaise, pakka nahi pata; dono raaste.
+jab tak koi accept na kare sabka phone bajta rahe.
 **Asli naam:** request TTL (server ki ghadi), re-dispatch, TTL ke bina broadcast.
 
 Isi pe ek aur raasta (sabke paas ek saath, jo pehle pahuncha): aakhri ice-cream, do bachche daude, pehle shuru karne wala gir gaya; ice-cream usko jo pehle pahuncha.
@@ -449,8 +449,7 @@ flowchart TB
 
 Book pe ₹250 dikha, Arpan ne haan kiya. Ride ke beech surge 2 guna, aakhir me ₹500 kate. Arpan: "maine 250 dekh ke
 haan kiya tha." Jo dikhaya wahi lena meri zimmedari: 250 hi lo. Traffic me phase aur driver ki mehnat zyada lagi to
-rider ki marzi pe tip, 50-100 de de, na de to jitna dikhaya utna. (Uber / Rapido asal me badha deti hain, par main
-banata to aise.)
+rider ki marzi pe tip, 50-100 de de, na de to jitna dikhaya utna.
 
 **Asli naam:** jo dikhaya wahi = upfront fare: quote ride ke saath save (lock), aakhir me wahi kaato; zyada mehnat =
 tip alag, rider ki marzi.
@@ -596,7 +595,7 @@ warna parchi khatam aur line me peeche. Sabka dekhna hai: 30 second ke baad bhi 
 nuksaan; cancel Arpan ne kiya, to peeche lagna uski galti ka nateeja, baaki koi pareshaan nahi.
 **Asli naam:** parchi = Redis me pehle tap ka waqt (intezaar pehle tap se gino), umar = TTL.
 
-**Aur neeche (asli Uber accept ke baad nahi todta):** Asli Uber ka design public nahi. Customer ke naate itna dekha ki accept ke baad hamesha "driver ne cancel kiya" aata, "Uber ne cancel kiya" kabhi nahi; matlab accept ke baad Uber khud nahi todta. Par main Uber banata to accept se pehle dono ki doori dekh ke gaadiyan badal deta; ye do alag nazar hain, takraav nahi.
+**Aur neeche (accept se pehle gaadi badlo):** Main Uber banata to accept se pehle dono ki doori dekh ke gaadiyan badal deta.
 **Asli naam:** accept ke baad assignment pakka; batch se badalna sirf accept se pehle.
 
 ```mermaid

@@ -371,7 +371,7 @@ Kuch din baad wahi file dobara le aaya, phir bhej di; 3-4 baar aa raha. To uski 
 
 Number hash hoga: file ka content dekh ke koi bhi algorithm chalao, number nikla ABC123. Wahi file dobara aayi to dobara number nikala, wahi ABC123 nikla kyunki same file hai; to wo file upload nahi hone denge.
 
-Number phone nikaale ya server, wo design ka hissa nahi; hamein bas ek number chahiye jisse pata chale ye file pehle se hai ya nahi. Presigned URL me number jod sakte, par pata nahi wahan hota hai ya nahi, to wahan nahi.
+Number phone nikaale ya server, wo design ka hissa nahi; hamein bas ek number chahiye jisse pata chale ye file pehle se hai ya nahi.
 
 Number ka roop kuch bhi (string, number); mote register me rakho, pehle se hai to theek, nahi to nahi.
 

@@ -46,7 +46,7 @@ saath me:
  8   aakhri burger bika, Redis menu purana        ->  ginti sirf DB me; event se Redis parchi phaad + milaan job (cache invalidation)
 ```
 
-**Arpan ka nichod:** "Yahan do system design hain: ek user ke order ka (Arpan wala), ek restaurant aur driver ka (Zomato andar wala). User ko driver kaun hai ye sab nahi dikhta, restaurant ko dekhna padta. Zomato andar kya karta mujhe nahi pata, docs padh ke jawab nahi dunga; main hota to ye karta."
+**Arpan ka nichod:** "Yahan do system design hain: ek user ke order ka (Arpan wala), ek restaurant aur driver ka (Zomato andar wala). User ko driver kaun hai ye sab nahi dikhta, restaurant ko dekhna padta. Main hota to ye karta."
 
 ████████████████████████████████████████████████
 
@@ -201,8 +201,6 @@ Jab restaurant Zomato ke app se driver bulata, mujhe lagta wo quantity aur time 
 
 30 burger mangaye to user ko bhi pata, time lagega, kuch thande bhi honge; ekdum perfect system nahi ki bilkul thanda na ho. Traffic design ka part nahi.
 
-Zomato andar kya karta mujhe nahi pata, jaanna bhi nahi, docs padh ke jawab nahi dunga.
-
 *Technical me:* "quantity se ready time, driver ko wahi time" = prep-time estimate se driver dispatch (driver tab pahunche jab khana ready).
 
 
@@ -218,7 +216,7 @@ Order 2-3 min (ya 1-1.5 min, bahut hai) unki screen pe rahega, user ko gola ghoo
 
 Order place tabhi hota jab restaurant accept kare, to paise kate hi nahi; kate hain to refund wapas. App hi band hai to wo order hum kar hi nahi paayenge.
 
-Zomato ki terms andar kya hain mujhe nahi pata, wo net pe bhi nahi milti; main hota to ye karta.
+Main hota to ye karta.
 
 *Technical me:* "2-3 min window, phir fail" = accept timeout + auto-cancel, "paisa tabhi jab accept" = accept ke baad hi paisa (warna refund).
 

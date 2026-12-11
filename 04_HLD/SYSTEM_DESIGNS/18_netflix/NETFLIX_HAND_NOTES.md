@@ -24,7 +24,6 @@ Round me sabse pehle ye, phir FR / NFR isi se.
    |  Open Connect, paas ke       |       |  (DB me video nahi)      |      +------------------------+
    |  server pe video)            |       +--------------------------+
    +------------------------------+
-   Video kahan rakhta hai, wo Netflix ka andar ka system hai; usse hamara lena-dena nahi.
    CDN paas ke server pe video rakhta hai, taaki kam se kam time me dikhe.
    Neo4j = graph DB (kaun kis jaisa dekhta).
 
@@ -99,12 +98,10 @@ Numbers poori duniya me 1 billion user, 10-20 million roz (DAU) (round me Arpan)
 ```
 Pehle scope saaf karo: recommendation chahiye ya nahi, kitna chahiye.
 
-DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shayad mushkil, par kisi use case ke
-         liye wo bhi kar le; mere hisaab se Postgres theek, kyunki writes bahut nahi: Netflix pe
+DB       Mere hisaab se Postgres theek, kyunki writes bahut nahi: Netflix pe
          hum user video upload nahi karte, Netflix rights khareed ke khud daalta.
          Postgres me user ki jaankari, uski recommendations, wo roz kya dekhta.
          Ya recommendation ke liye Neo4j bhi le sakta hoon.
-         Netflix ka design public nahi, andar kya use karta pata nahi.
 ```
 
 **API (round me):**
@@ -153,7 +150,7 @@ Jab pata hai log kis liye aa rahe, to wo cheez pehle se laa ke rakh lo. Pen driv
 
 **▸ Arpan ka doosra jawab (round me: kahan maang, Netflix ko pata)**
 
-**Arpan:** Netflix ko pata hai bada season aa raha aur kahan-kahan maang zyada hogi: Spain jaise desh me (Money Heist wahi bani), India, Australia, New Zealand.
+**Arpan:** Netflix ko pata hai bada season aa raha aur kahan-kahan maang zyada hogi: Spain jaise desh me, India, Australia, New Zealand.
 
 Har baar maangne pe laana Netflix ke liye bahut dikkat: Spain me lakhon dekhenge tab laao, India dekhe tab laao, Australia dekhe tab.
 
@@ -237,7 +234,7 @@ Ravi ka account hai, Netflix account se yaad rakhta. Jaise kisi ke 10,000 rakhe,
 
 **▸ Neeche gaye: parchi cache me ya DB me**
 
-**Arpan:** Parchi cache me nahi, DB me rakhunga. Netflix andar kya use karta mujhe nahi pata, par main Netflix hota to yahi karta.
+**Arpan:** Parchi cache me nahi, DB me rakhunga. Main Netflix hota to yahi karta.
 
 *Technical me:* dekhne ki jagah = DB (pakka), cache sirf tez padhne ke liye.
 
@@ -249,7 +246,7 @@ Arpan ne phone pe 27 minute dekha to server ko pata laga, aur wo bahar jaake chi
 
 Ab account kahin bhi khule, TV, laptop, phone, London ho ya India, 27 se chalega. Parchi account pe hai. Apne phone ka cache uda diya to bhi Netflix ke paas 27 hi rahega: wo tera cache hai, Netflix ka apna alag.
 
-Netflix andar kaise sync karta wo public nahi, hum bas itna bolenge: account pe sync.
+Hum bas itna bolenge: account pe sync.
 
 *Technical me:* watch position server pe account ke saath (asli sach), device ka cache sirf apni copy.
 

@@ -119,7 +119,7 @@ Postgres aur Elasticsearch ko sync kar do: Burger Singh close ho gaya to close d
 
 Koi badlaav hua to ek single job chala do. Raat ko jo job chalegi wo to chalegi, par badlaav ho rahe to jaise hi Postgres me aaye, ek event bhej do Elasticsearch ko: ye bhi aa gaya, ye bhi kar de. Jaise S3 me hota hai, same jawab.
 
-**Arpan (Kafka kab):** Kafka numbers dekh ke decide karunga. Zomato jaise food delivery me ek saath zyada se zyada 20 hazaar order maano, wo seedha sambhal leta, Kafka ka matlab nahi. Haan, ekdum peak pe 1 lakh log ek saath aa gaye to gola ghoomta dikhao, "order place ho gaya", Kafka peeche sambhal lega. Amazon jaise ke liye Kafka soch sakta; Yelp kahan chalta (US / Europe) pata nahi, to wo alag baat.
+**Arpan (Kafka kab):** Kafka numbers dekh ke decide karunga. Zomato jaise food delivery me ek saath zyada se zyada 20 hazaar order maano, wo seedha sambhal leta, Kafka ka matlab nahi. Haan, ekdum peak pe 1 lakh log ek saath aa gaye to gola ghoomta dikhao, "order place ho gaya", Kafka peeche sambhal lega. Amazon jaise ke liye Kafka soch sakta.
 
 *Technical me:* "badlaav pe event" = change event (Postgres me badlaav hua to event), "raat wali job bhi" = reconciliation job (jo event chhoota wo pakde).
 

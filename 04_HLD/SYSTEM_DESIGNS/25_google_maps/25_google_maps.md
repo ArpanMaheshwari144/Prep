@@ -10,8 +10,6 @@ batch me = [Kafka](../12_message_queue_kafka/12_message_queue_kafka.md) · pehle
 [YouTube](../19_youtube/19_youtube.md), [Netflix](../18_netflix/18_netflix.md) · bahut saare phone ki lagaataar location =
 [Uber](../15_uber/15_uber.md). Neeche sirf naya.
 
-Arpan: "HLD me daava koi nahi kar sakta; company ka design public nahi, isliye sahi jawab ek nahi."
-
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
                          POST /route (from, to)
@@ -76,7 +74,7 @@ NFR  S  scalable: ek banda nahi, crore log ek saath
 **Numbers (Arpan):** ~100 crore log roz (DAU, mota andaza), bahut bada system.
 
 **API (Arpan):** "Google ko Whitefield / Wilson Garden ka naam nahi, coordinate pata hote hain. Beech ki baat (yahan traffic,
-laal dikha do) API nahi, phone aur Maps lagaataar baat karte; shayad WebSocket (chat jaisa), Google andar kya use karta pata nahi."
+laal dikha do) API nahi, phone aur Maps lagaataar baat karte; shayad WebSocket (chat jaisa)."
 
 ```
 API     POST /route                 -> { from: (lat, long), to: (lat, long) }
@@ -160,7 +158,7 @@ khud map banata, ghumao / zoom pe dhundhla nahi.
 
 ```mermaid
 flowchart LR
-    D["Banana: Street View gaadi<br/>+ satellite + log"]:::card --> T["Pehle se bane tile<br/>(zoom / x / y)"]:::pill
+    T["Pehle se bane tile<br/>(zoom / x / y)"]:::pill
     T --> S3[("S3 jaisa store")]:::card
     S3 --> CDN["CDN<br/>(Bangalore ke paas)"]:::good
     CDN -- "GET /tile/15/x/y<br/>sirf screen wale" --> P(["Arpan ka phone"]):::pill
@@ -205,9 +203,6 @@ dhaancha, wazan abhi ka.
 
 **Asli naam:** crowd-sourced traffic · live wazan se dobara raasta (shortcut ka dhaancha pehle se, wazan baar-baar bharo =
 Customizable Contraction Hierarchies).
-
-**Arpan:** "Ho sakta Maps band ho tab bhi Google phone se data leta ho (setting me allow kiya), ye public nahi; na main haan
-bol sakta, na tu."
 
 ```mermaid
 flowchart LR
@@ -313,7 +308,6 @@ Wilson Garden pahunch ke "paas ka petrol pump" dhoondha; usi waqt 50 lakh log pa
 ka "paas" alag. Tu SRV Agadi hospital ke paas, tere 2 km me ek pump; doosra banda bus stand pe (1.5 km door), uske 500 m me.
 Poore Wilson Garden ka ek bada gola banake dono ko same dikhaya to tujhe bus stand wala milega jo 2 km se zyada pad jaata.
 Isliye shehar ko chhote tukdon me todo; har user ke apne tukde aur padosi tukdon me hi dhoondho, phir doori se sort.
-Sabse paas kaise nikla (sadak ki doori, Dijkstra jaisa ya kuch aur) = Google ka algo, public nahi.
 
 **Asli naam:** geohash / cell (Uber, Yelp jaisa) · nearby search (apna cell + padosi cell, phir doori se sort).
 

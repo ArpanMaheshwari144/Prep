@@ -220,7 +220,7 @@ SMS company down hai to DB me likh lo "abhi gaya nahi", company wapas aayi to do
 
 **▸ Arpan ka jawab**
 
-Ek company nahi, teen-chaar company extra rakh lo apne paas, ek band to doosri mil gayi. Aur OTP important hote hain: bank OTP, transfer OTP, Uber ka OTP. Unki priority set kar do. Mandiron me VIP hote hain, VIP ko jaldi darshan karwane hain, Ambani sahab India ke VIP hain.
+Ek company nahi, teen-chaar company extra rakh lo apne paas, ek band to doosri mil gayi. Aur OTP important hote hain: bank OTP, transfer OTP, Uber ka OTP. Unki priority set kar do. Mandiron me VIP hote hain, VIP ko jaldi darshan karwane hain.
 Band hai kaise samjhun: SMS bheja, fail. Jo fail hua uska note down karo, DB me, apni parchi me. Doosra bheja fail, teesra fail. Ab jo fail hua use backup se bhejta hoon.
 
 Backup ne bhej diya, 2-3, 5-6 baar try kara, matlab main company band hai. Pehle jinke nahi gaye unhe bhejo, ab traffic backup se guzaaro.

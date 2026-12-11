@@ -174,14 +174,14 @@ Isliye Redis sorted set: andar hi andar sort karta rehta, top 500 aur rank dono 
 
 **▸ Arpan ka jawab**
 
-LeetCode jaisa: pehle score dekho, score same ho to time dekho, jaise streams me thenComparing padha tha. Jisne ek second, ya 0.01 milli second, pehle submit dabaya wo upar: Ravi ne pehle khatam kiya to Ravi upar, Priya ek second bhi late to neeche. LeetCode andar kaunsa hisaab lagata public nahi; number jodo, ghatao ya baad me ulta kar do, wo andar ki baat.
+LeetCode jaisa: pehle score dekho, score same ho to time dekho, jaise streams me thenComparing padha tha. Jisne ek second, ya 0.01 milli second, pehle submit dabaya wo upar: Ravi ne pehle khatam kiya to Ravi upar, Priya ek second bhi late to neeche.
 
 *Technical me:* dabba har khiladi ke saath ek hi number leta, to "score phir time" ek number me pack: aage score, point ke baad time (jo pehle aaya uska hissa bada). Ravi 9800.95, Priya 9800.90.
 Jaankari (reel se): time na jodo to score barabar hone pe Redis khud naam ke alphabet se kram lagata (Aditi pehle, Zoya baad me), pehle pahunchne wala nahi; isliye time jodte hain.
 
 **▸ Maan lo pooche: time ko number bana ke score me jodo, to baad wale ka number bada; Ravi 10:00 = 9800 + 5 = 9805, Priya 10:05 = 9800 + 5.15 = 9805.15. Board pe sabse zyada score upar dikhana hai, to upar Priya aa jaayegi?**
 
-**Arpan:** Ravi upar hi aayega, Priya kaise aa jaayegi. Wo number sirf misaal tha. Redis sorted rakhta hai 1, 2, 3, matlab sabse chhota upar. Hume jo upar chahiye us hisaab se ulta (reverse) kar do: sabse zyada score upar chahiye to reverse karke padho. Number jodo, ghatao ya reverse karo, dikkat kya hai; LeetCode andar kaunsa hisaab lagata wo public nahi. Baat itni: pehle score, barabar to time, pehle khatam wala upar.
+**Arpan:** Ravi upar hi aayega, Priya kaise aa jaayegi. Wo number sirf misaal tha. Redis sorted rakhta hai 1, 2, 3, matlab sabse chhota upar. Hume jo upar chahiye us hisaab se ulta (reverse) kar do: sabse zyada score upar chahiye to reverse karke padho. Number jodo, ghatao ya reverse karo, dikkat kya hai. Baat itni: pehle score, barabar to time, pehle khatam wala upar.
 
 *Technical me:* jo pehle aaya uska hissa bada rakho (ya time ko ulta karke jodo), tabhi bade-se-chhote padhne pe pehle wala upar = composite score; misaal ka number sirf misaal.
 
@@ -245,7 +245,7 @@ Upar se ranking dheere-dheere tay hoti aayegi; ho sakta Arpan ki rank thodi der 
 
 **▸ Neeche gaye: world rank turant kyun nahi niklegi**
 
-**Arpan:** World rank ekdum nahi niklegi, LeetCode bhi khatam hone ke baad thoda time leta. Pehle Arpan ko koi andaze wali rank dikhegi (maan lo 5000); jaise-jaise US, EU wale khatam karte, board pe judte, rank upar-neeche hoti, sab khatam hone ke 5-10 minute baad theek. Mujhe Arpan se lena-dena nahi, board sabka banta. LeetCode andar wo number kaise nikalta, mujhe nahi pata, aur galat nahi bolunga.
+**Arpan:** World rank ekdum nahi niklegi, LeetCode bhi khatam hone ke baad thoda time leta. Pehle Arpan ko koi andaze wali rank dikhegi (maan lo 5000); jaise-jaise US, EU wale khatam karte, board pe judte, rank upar-neeche hoti, sab khatam hone ke 5-10 minute baad theek. Mujhe Arpan se lena-dena nahi, board sabka banta.
 
 *Technical me:* andaze wali rank = estimated rank, sab region mila ke board = aggregator / global board, rank dheere theek = eventual consistency.
 

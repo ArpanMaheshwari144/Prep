@@ -81,7 +81,7 @@ saath me:
  20  naya user, 2 tweet ke baad khaali       ->  trending + suggested, engagement se apni pasand (cold start)
 ```
 
-Arpan: Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua, Elon ne SpaceX me ye kiya, SpaceX aur Tesla ka merger. Instagram bhi yahi karta: main kisi ko follow nahi karta tha phir bhi bahut kuch aata; GTA 6 baar-baar search kiya to GTA 6 aane laga.
+Arpan: Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua. Instagram bhi yahi karta: main kisi ko follow nahi karta tha phir bhi bahut kuch aata; GTA 6 baar-baar search kiya to GTA 6 aane laga.
 Technical me: "khaali page nahi, trending dikhao" = cold start / recommendation (follow ke alawa), "jo search kiya wahi aane laga" = interest se ranking, "scroll me dohrav nahi" = cursor (kadam 18).
 
 ## FR / NFR / Numbers / API (interview me pehle 2 minute)
@@ -807,8 +807,8 @@ flowchart TB
 ## 20. Priya naya user, 2 tweet dekh liye, neeche khaali (trending + suggested)
 
 Priya ne kal hi Twitter join kiya, sirf 2 logon ko follow karti, un dono ne 2 hi tweet kiye. Dono dekh liye, ab neeche
-khaali page? Nahi. Twitter engagement pe chalta: naye user ko trending dikhao (aaj ye hua, Elon Musk ne SpaceX ka ye
-kiya), beech-beech me suggested / random tweet. Instagram bhi yahi karta: follow kisi ko nahi, phir bhi cheezein aati;
+khaali page? Nahi. Twitter engagement pe chalta: naye user ko trending dikhao (aaj ye hua),
+beech-beech me suggested / random tweet. Instagram bhi yahi karta: follow kisi ko nahi, phir bhi cheezein aati;
 engagement badha to wahi dikhane laga (GTA 6 search kiya to GTA 6 aane laga). Ek ka ek tweet dikha ke chhod diya to
 revenue kata. Ravi 1000 ko follow karta, uske tweet khatam hi nahi hote; baat 1-2 follow wale ki hai.
 

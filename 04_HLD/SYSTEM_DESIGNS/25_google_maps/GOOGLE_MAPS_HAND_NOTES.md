@@ -43,8 +43,6 @@ Round me sabse pehle ye, phir FR / NFR isi se. (Pehle se aaya: shehar ke hisse =
  8   IPL ke baad MG Road laal                          ->  jam phones se, raaste walon ka ETA dobara + "X min faster" doosra raasta
 ```
 
-**Arpan ka nichod:** "Google Maps sach me itna hi hai; andar koi itna gehra nahi jaayega kyunki algo public hi nahi. HLD me daava koi nahi kar sakta, company ka design public nahi, isliye sahi jawab ek nahi."
-
 ████████████████████████████████████████████████
 
 ## FR / NFR / Numbers / API (interview me pehle 2 minute)
@@ -69,8 +67,8 @@ POST /route     { from: (lat, long), to: (lat, long) }
 GET  /route     raasta wapas; 2 raaste dikhaye to dono isi se aayenge
 
 Beech ki baat (yahan traffic hai to laal, ye raasta zyada jaata hai) API nahi:
-phone aur Maps lagaataar real time baat karte. Shayad WebSocket (chat jaisa), par Google
-andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag cheez, us pe nahi gaye.
+phone aur Maps lagaataar real time baat karte. Shayad WebSocket (chat jaisa).
+Offline map download alag cheez, us pe nahi gaye.
 ```
 
 ████████████████████████████████████████████████
@@ -81,7 +79,6 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 - Tez kaise: pehle se SHORTCUT (chhota chauraha B hatao, A -> C seedha 5 min). Request pe dono taraf se sirf bade road / shortcut pe. Kitaabi naam: Contraction Hierarchies.
 - 2-3 raaste: sabse tez nikaalo -> us raaste ki sadak mehengi (jaise jam) -> phir dhoondho; bahut milte-julte hatao; ETA se sort.
 - Map ki tasveer = TILE (zoom ke hisaab se chaukor tukde), GET /tile/{zoom}/{x}/{y}; pehle se bane -> S3 -> CDN -> phone (YouTube video jaisa). Aajkal data wala tile (vector), phone khud banata.
-- Naqsha BANANA (data kahan se) = Street View gaadi + satellite (Gobi jaisi jagah) + log. BHEJNA = tile.
 - Traffic / ETA: phone har kuch sec location + speed -> har sadak ki speed -> edge ka wazan -> laal / hara + ETA; saath me pichhle hafton ka pattern.
 
 ████████████████████████████████████████████████
@@ -131,7 +128,7 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 
 **Scene:** Wilson Garden pahunch ke Maps me "paas ka petrol pump" dhoondha. Usi waqt Bangalore me 50 lakh log paas ka petrol pump / ATM / chai dhoondh rahe, har ek ka "paas" alag.
 
-**Arpan:** "Ye Uber jaisa hai. Main SRV Agadi hospital ke paas khada, mere 2 km me ek pump. Doosra banda Wilson Garden bus stand pe, 1.5 km door, uske 500 m me pump. Google ke paas do raaste: ya poore Wilson Garden ka ek bada gola, dono ko same dikhao; ya chhote-chhote tukde. Bada gola galat: mujhe bus stand wala dikhega jo 2 km se zyada pad jaata. To shehar ko chhote tukdon me todo, aur har user ki apni location se sabse paas wala dikhao: is bande ko 500 m wala, us ko 200 m wala. Sabse paas kaise nikaala (Dijkstra ya kuch aur), wo Google ka algo, hume nahi pata."
+**Arpan:** "Ye Uber jaisa hai. Main SRV Agadi hospital ke paas khada, mere 2 km me ek pump. Doosra banda Wilson Garden bus stand pe, 1.5 km door, uske 500 m me pump. Google ke paas do raaste: ya poore Wilson Garden ka ek bada gola, dono ko same dikhao; ya chhote-chhote tukde. Bada gola galat: mujhe bus stand wala dikhega jo 2 km se zyada pad jaata. To shehar ko chhote tukdon me todo, aur har user ki apni location se sabse paas wala dikhao: is bande ko 500 m wala, us ko 200 m wala."
 
 **Technical me:** chhote tukde = geohash / cell (Uber, Yelp jaisa) · user ke cell + padosi cell me hi dhoondho, phir doori se sort = nearby search. Raaste ki doori (sadak se) aur seedhi doori alag; "paas" sadak wali doori se tay ho sakta.
 

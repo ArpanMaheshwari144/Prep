@@ -271,7 +271,7 @@ Message bheja to apni parchi pe tick laga diya, kaam khatam. Chhotu gir bhi jaay
 
 Do chhotu ko thode time antar pe bhejo, aisa nahi ki dono ek hi time pe pahunchein. Aur 500 logon tak ek chhotu message nahi pahuncha sakta, to bahar ek aadmi khada kar do jo un 500 logon ko dekh raha.
 
-(WhatsApp ke andar 500 ko ek saath bhej deta hai, uske paas kuch hoga, wo hamein nahi pata.) Chhotu parchi dekh ke us aadmi ke paas jaata: "hello bhai, ye message hai, ye tumhe 500 logon ko bhejna hai".
+Chhotu parchi dekh ke us aadmi ke paas jaata: "hello bhai, ye message hai, ye tumhe 500 logon ko bhejna hai".
 
 Usne parchi dekhi, "achha ye message hai", aur 500 ko bhej diya. Ab same time pe doosra chhotu bhi wahan se chal pada tha, wo bhi wahi message le ke aaya.
 
@@ -333,9 +333,9 @@ Numbering kar do: jisne pehle bheja uska pehla aayega, saaf seedhi baat. Phone n
 
 **▸ Arpan ka doosra jawab (round me aaya)**
 
-**Arpan:** Number kai cheezon ka jod hai, jaise Snowflake ID: usme timestamp hota hai aur aur bhi cheezein; Snowflake andar apna kaam karti hai. Phone ki ghadi pe chhoda to dikkat: maan le Ravi New Zealand me hai, New Zealand ki ghadi India se aage hai, to Ravi ka message hamesha pehle lagega, chahe maine 1:02 pe bheja aur Ravi ne 1:03 pe. Isliye server tay karega, jaise PUBG me server tay karta hai. Server ki apni ghadi hai, ek jaisa time (UTC jaisa). Arpan ka pehle aaya to Arpan pehla, Ravi doosra.
+**Arpan:** Number kai cheezon ka jod hai, jaise Snowflake ID: usme timestamp hota hai aur aur bhi cheezein; Snowflake andar apna kaam karti hai. Phone ki ghadi pe chhoda to dikkat: maan le Ravi New Zealand me hai, wahan ki ghadi India se aage hai, to maine 1:02 pe bheja aur Ravi ne 1:03 pe, phir bhi Ravi ke phone ka time aage hone se kram ulta-pulta ho jaayega. Isliye server tay karega, jaise PUBG me server tay karta hai. Server ki apni ghadi hai, ek jaisa time (UTC jaisa). Arpan ka pehle aaya to Arpan pehla, Ravi doosra.
 
-Aur "server dheema ho gaya to number peeche" WhatsApp jaise app ke liye bolna ajeeb hai: lakhon server hain, replica hain, ek dheema hua to doosra turant kaam le lega (AWS pe ho to wo khud hata dega). Geography se bhi baant rakha hoga, aur Arpan Europe ya Australia me kisi se bhi baat kar sakta hai, global app hai.
+Aur "server dheema ho gaya to number peeche" WhatsApp jaise app ke liye bolna ajeeb hai: ek dheema hua to doosra turant kaam le lega.
 
 *Technical me:* phone ki ghadi pe bharosa nahi (clock skew, timezone) -> server ka number (Snowflake / sequence).
 

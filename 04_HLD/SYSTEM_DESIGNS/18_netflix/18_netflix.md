@@ -24,7 +24,6 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
    |  Open Connect, paas ke       |       |  (DB me video nahi)      |      +------------------------+
    |  server pe video)            |       +--------------------------+
    +------------------------------+
-   Video kahan rakhta hai, wo Netflix ka andar ka system hai; usse hamara lena-dena nahi.
    CDN paas ke server pe video rakhta hai, taaki kam se kam time me dikhe.
    Neo4j = graph DB (kaun kis jaisa dekhta).
 
@@ -94,12 +93,10 @@ Technical me: NFR = jaldi shuru (low start-up time) + adaptive bitrate (ABR), bu
 ```
 Pehle scope saaf karo: recommendation chahiye ya nahi, kitna chahiye.
 
-DB       Netflix andar bahut saare DB use kar sakta, Cassandra / NoSQL type shayad mushkil, par kisi use case ke
-         liye wo bhi kar le; mere hisaab se Postgres theek, kyunki writes bahut nahi: Netflix pe
+DB       Mere hisaab se Postgres theek, kyunki writes bahut nahi: Netflix pe
          hum user video upload nahi karte, Netflix rights khareed ke khud daalta.
          Postgres me user ki jaankari, uski recommendations, wo roz kya dekhta.
          Ya recommendation ke liye Neo4j bhi le sakta hoon.
-         Netflix ka design public nahi, andar kya use karta pata nahi.
 ```
 
 **API (round me):** POST wala video upload nahi chahiye, kyunki video Netflix ke andar hi daali jaati, hum upload nahi karte. GET filmein / series: kitni filmein, kitni series, Netflix ke server se jo data aa raha. GET recommendation: poori pasand wali list. GET dekhi hui: 3 saal purane user ne jo dekh rakhi (Stranger Things, Money Heist). POST search. POST payment wali. Ye 4-5 main API, jin pe system tika hai.
@@ -158,7 +155,7 @@ Aur ye cheez ban gayi hai, ab badlegi nahi, isliye rakhne me koi dikkat nahi.
 **Asli naam:** pehle se laa ke rakhna = release se pehle raat ko dabba bharna (proactive fill / pre-positioning).
 Badlegi nahi = video static hai, isliye CDN pe rakhna safe.
 
-**Isi pe ek aur raasta (round me: kahan maang, Netflix ko pata):** Netflix ko pata hai bada season aa raha aur kahan-kahan maang zyada hogi: Spain jaise desh me (Money Heist wahi bani), India, Australia, New Zealand. Har baar maangne pe laana Netflix ke liye bahut dikkat: Spain me lakhon dekhenge tab laao, India dekhe tab laao, Australia dekhe tab. Isliye Mumbai ke server pe pehle se laga ke rakh do; ek baar laao, rakh lo, phir sabko serve karte raho. Main roz CA se sign karwane doosre shehar kyun jaaun, dost roz aata-jaata hai, wahi le aayega. Video ek baar bani to badalne ki nahi, isliye rakhne me dikkat nahi.
+**Isi pe ek aur raasta (round me: kahan maang, Netflix ko pata):** Netflix ko pata hai bada season aa raha aur kahan-kahan maang zyada hogi: Spain jaise desh me, India, Australia, New Zealand. Har baar maangne pe laana Netflix ke liye bahut dikkat: Spain me lakhon dekhenge tab laao, India dekhe tab laao, Australia dekhe tab. Isliye Mumbai ke server pe pehle se laga ke rakh do; ek baar laao, rakh lo, phir sabko serve karte raho. Main roz CA se sign karwane doosre shehar kyun jaaun, dost roz aata-jaata hai, wahi le aayega. Video ek baar bani to badalne ki nahi, isliye rakhne me dikkat nahi.
 **Asli naam:** region ke hisaab se maang pata = kis desh ke dabbe me kya pehle se bharna (proactive fill per region).
 
 ```mermaid
@@ -259,7 +256,7 @@ pehchaan liya. TV, phone, kahin bhi khole, yaad wahi. Parchi DB me.
 **Asli naam:** account se yaad = watch position user ke account pe server me, device me nahi. Parchi DB me = persistent
 store.
 
-**Isi pe ek aur raasta (round me: apna cache uda do tab bhi 27):** Netflix account banwata hai, sign in karwata hai, matlab account me bahut kuch rakhta: is ladke ne kya-kya kahan tak dekha, kya dekh raha, kya recommendation. Arpan ne phone pe 27 minute dekha to server ko pata laga, aur wo bahar jaake chilla deta: Arpan ne 27 tak dekh liya, jahan-jahan iska account hai sab sync kar lo. Ab account kahin bhi khule, TV, laptop, phone, London ho ya India, 27 se chalega. Parchi account pe hai. Apne phone ka cache uda diya to bhi Netflix ke paas 27 hi rahega: wo tera cache hai, Netflix ka apna alag. Netflix andar kaise sync karta wo public nahi, hum bas itna bolenge: account pe sync.
+**Isi pe ek aur raasta (round me: apna cache uda do tab bhi 27):** Netflix account banwata hai, sign in karwata hai, matlab account me bahut kuch rakhta: is ladke ne kya-kya kahan tak dekha, kya dekh raha, kya recommendation. Arpan ne phone pe 27 minute dekha to server ko pata laga, aur wo bahar jaake chilla deta: Arpan ne 27 tak dekh liya, jahan-jahan iska account hai sab sync kar lo. Ab account kahin bhi khule, TV, laptop, phone, London ho ya India, 27 se chalega. Parchi account pe hai. Apne phone ka cache uda diya to bhi Netflix ke paas 27 hi rahega: wo tera cache hai, Netflix ka apna alag. Hum bas itna bolenge: account pe sync.
 **Asli naam:** watch position server pe account ke saath (asli sach), device ka cache sirf apni copy.
 
 **Maan lo TV ka net gaya, TV ne "27:00" apne paas rakh liya. Subah phone pe 37 tak dekha, shaam ko TV on hote hi purana 27 pahuncha aur 37 ke upar likh gaya:** Netflix phone, laptop, TV sab me sync rehta, alag nahi ho sakta. Main Netflix ka server hoon: tukde main hi bhej raha, to 27 ke baad agla tukda nahi maanga matlab 25-27 ke aas-paas band kiya. Phir usne phone pe 27 se 37 dekh liya, naya point 37, parchi pe 37. Shaam ko TV khula aur purana 27 aaya: nahi, isne to 37 tak dekh liya, 27 purana hai, discard; 37 se chalao. Account ek hi hai, kahin se bhi login karo wahi dikhe; TV khulte hi net se account ka sach padhta hai, apna purana nahi thopta. Naya 37 aaya to purana 27 kaat ke 37 likh do.

@@ -82,7 +82,7 @@ NFR  S  roz ~5 crore user · viral video pe ginti DB na giraye
 Pehle sawaal: poora YouTube (sign-up se logout) nahi, scope = upload, jaldi live, dekhna, view count, khabar, shorts · download scope me? (nahi) · search / recommendation chahiye? (maange to Elasticsearch; recommendation ki algorithm / ML design ka hissa nahi, kadam 8)
 
 ```
-Numbers YouTube global hai (Russia, China chhod ke), maan lo 1 se 10 crore user, roz ~5 crore (50 million)
+Numbers YouTube global hai, maan lo 1 se 10 crore user, roz ~5 crore (50 million)
         · lakhon video roz, ek video 100-200 GB tak -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
@@ -98,7 +98,7 @@ Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah s
 
 **Arpan (FR / NFR pe):** nakli view FR nahi, NFR hai. "Bina buffering" jhootha vaada, Netflix jaisa: net ke hisaab se buffering hogi. Net alag-alag (gaon me 5-10 MB, shahar me WiFi 1 GB/s), isliye 144p se 4K; kharab net pe thodi rukegi ya blur, "kabhi na ruke" vaada nahi kar sakte, net dekh ke quality.
 
-**Arpan (round me: storage, CDN):** YouTube Google ka hai, wo AWS ka S3 nahi chalata; apna storage box (S3 / Google Cloud Storage jaisa). YouTube ka zyada hissa Netflix jaisa, bas isme video upload ka system alag. Garam cheez garam jagah, thandi thandi; Google ke apne CDN (Mumbai, Dubai, Europe ...), Delhi se dekh raha to har baar US nahi jaata. CDN pe poori 10 ghante ki video nahi, chhote tukde: pehle 4 minute, phir 5, phir aage; YouTube ki safed patti = itna aa chuka, net band karo tab bhi utna chalega.
+**Arpan (round me: storage, CDN):** Apna storage box (S3 / Google Cloud Storage jaisa). YouTube ka zyada hissa Netflix jaisa, bas isme video upload ka system alag. Garam cheez garam jagah, thandi thandi; Google ke apne CDN (Mumbai, Dubai, Europe ...), Delhi se dekh raha to har baar US nahi jaata. CDN pe poori 10 ghante ki video nahi, chhote tukde: pehle 4 minute, phir 5, phir aage; YouTube ki safed patti = itna aa chuka, net band karo tab bhi utna chalega.
 
 ```
 API     POST /videos              -> upload (upload ki parchi = presigned URL)
@@ -213,7 +213,7 @@ Roz ginti dekho: 50 lakh, 16 lakh, 10 lakh, 5 lakh... trend khatam, wapas thande
 
 **▸ Arpan ka jawab**
 
-Ye wahi subscriber wala fan-out hai jo Twitter me kiya: jisne subscribe kiya hai, sabko notification push kar do, jaise Instagram / Twitter pe follow karte hain to feed me aata hai. YouTube asal me kaise karta hai, unka design public nahi, par fan-out jaisa hi kuch hoga. Ye pehle ho chuka hai.
+Ye wahi subscriber wala fan-out hai jo Twitter me kiya: jisne subscribe kiya hai, sabko notification push kar do, jaise Instagram / Twitter pe follow karte hain to feed me aata hai. Ye pehle ho chuka hai.
 
 *Technical me:* "sab subscribers ko push" = fan-out (Twitter design) + notification system. Ghanti ke liye pull nahi chalta (user ko pata hi nahi kuch aaya), isliye bade creator pe bhi push; crore subscribers ko queue me daal ke workers / consumers thoda-thoda bhejte (Notification design). Home feed me video dikhana alag baat: wahan Twitter wala hybrid (bade creator ka pull) chalta.
 
@@ -246,7 +246,7 @@ Ek aadmi roz wahi kitaab padhne aata, main har baar andar se laane jaata; to tho
 
 **Arpan:** Dekho uska net kaisa hai. Net itna badiya nahi chal raha to reels kam quality ki laao, faltu me zyada quality kyun; 240p bahut hai (Instagram me 480p bhi phone pe bahut HD lagti).
 
-Net slow to pehle thodi blur dikhegi; net theek chala to saaf. Net ke hisaab se 240p, 480p ya 1080p. Battery ke hisaab se Instagram kya karta hai, wo unki policy hai, hamein nahi pata, us pe faltu tippani nahi kar sakte.
+Net slow to pehle thodi blur dikhegi; net theek chala to saaf. Net ke hisaab se 240p, 480p ya 1080p.
 
 Aur Instagram ka main funda engagement hai: kisi reel pe meri engagement 1 second hai to wo reel ab dikhane ka nahi; kisi me 30 second gujaar diye to samajh jaayega ye dekhna chah raha.
 

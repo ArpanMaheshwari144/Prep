@@ -83,7 +83,7 @@ NFR  S  roz ~5 crore user · viral video pe ginti DB na giraye
 Pehle sawaal: poora YouTube (sign-up se logout) nahi, scope = upload, jaldi live, dekhna, view count, khabar, shorts · download scope me? (nahi) · search / recommendation chahiye? (maange to Elasticsearch; recommendation ki algorithm / ML design ka hissa nahi, kadam 8)
 
 ```
-Numbers global (Russia, China chhod ke), 1-10 crore user, roz ~5 crore aate.
+Numbers global, 1-10 crore user, roz ~5 crore aate.
         · lakhon video roz, ek video 100-200 GB tak -> app server se nahi guzar sakti
         · viral video pe ek minute me lakhon view -> ek row pe +1 nahi chalega
         · saalon ki videos x kai quality -> sab tez storage me nahi rakh sakte
@@ -96,7 +96,7 @@ Trade-off: view count thodi der se badhta (DB bachane ke liye) · thandi jagah s
 
 **Isi pe ek aur raasta (round me: storage, CDN):**
 ```
-YouTube Google ka hai, AWS ka S3 nahi chalata; apna storage box (S3 / Google Cloud Storage jaisa).
+Apna storage box (S3 / Google Cloud Storage jaisa).
 Zyada hissa Netflix jaisa, bas video upload ka system alag.
 Quality net ke hisaab se ("kabhi na ruke" wala vaada nahi).
 Google ke apne CDN hain (Mumbai, Dubai, Europe); unpe poori video nahi, chhote tukde jaate hain
@@ -356,7 +356,7 @@ flowchart LR
 
 Arpan ka vlog chal gaya, par asli bojh tab jab MrBeast jaisa bada YouTuber nayi video daale. MrBeast ne nayi video daali, uske crore subscribers ko turant pata chalna chahiye. Ye wahi subscriber wala fan-out hai
 jo Twitter me kiya: jisne subscribe kiya hai, sabko notification push kar do, jaise Instagram / Twitter pe follow karte
-hain to feed me aata hai. YouTube asal me kaise karta hai, unka design public nahi, par fan-out jaisa hi kuch hoga.
+hain to feed me aata hai.
 
 **Asli naam:** sab subscribers ko push = fan-out ([Twitter](../03_twitter_feed/03_twitter_feed.md)) + [Notification](../04_notification_system/04_notification_system.md)
 system. Ghanti ke liye pull nahi chalta (user ko pata hi nahi kuch aaya), isliye bade creator pe bhi push; crore
@@ -403,8 +403,8 @@ nahi, Mumbai ke CDN se; ek dekhi to agli 3-4 saath mangwa ke rakh lo. Roz wahi k
 counter pe rakh do.
 
 **Maan lo Ravi mobile data pe, zyadatar reels 1 second me skip, app 5 reels poori achhi quality me utaar raha, pack
-shaam tak khatam:** Net dekho: kamzor hai to kam quality laao (240p bahut, pehle blur phir saaf). Battery pe Instagram
-kya karta, public nahi. Aur jis reel pe engagement 1 second, wo aage dikhane ka nahi; jisme 30 second guzaare, wahi
+shaam tak khatam:** Net dekho: kamzor hai to kam quality laao (240p bahut, pehle blur phir saaf).
+Aur jis reel pe engagement 1 second, wo aage dikhane ka nahi; jisme 30 second guzaare, wahi
 dekhna chah raha. Library jaisa: 10 log roz aate, unka pattern samajh ke wahi kitaabein zyada aur alag-alag variety rakh di.
 **Asli naam:** ABR (adaptive bitrate), recommendation ka engagement signal (kitni der dekhi).
 

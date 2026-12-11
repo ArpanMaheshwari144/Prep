@@ -174,7 +174,7 @@ Ab train Delhi se Jaipur chali, list se mila lunga: yahan 4 tower, yahan 5; towe
 
 To har jagah koi na koi central authority hogi: Delhi me MCD ke paas jaankari hogi kahan tower lag raha, Mumbai me BMC, Bangalore, Lucknow me unki authority.
 
-2-3 case le raha hoon; kaunsa asal me chalta, ye hamein bhi nahi pata aur tujhe bhi nahi, kyunki wo data public nahi hota. Jio se poochh sakte hain ki tower kahan-kahan lagaye: de diya to well and good, mana kar diya to wo raasta.
+2-3 case le raha hoon. Jio se poochh sakte hain ki tower kahan-kahan lagaye: de diya to well and good, mana kar diya to wo raasta.
 
 Railway ne 50% di to baaki 50% ke liye shehar ki central authority pe chala jaunga. Ya to Jio dega, ya local authorities se milegi, bas ye 2 jagah.
 

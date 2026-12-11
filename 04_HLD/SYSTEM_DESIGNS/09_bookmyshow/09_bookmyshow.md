@@ -54,7 +54,7 @@ saath me:
  2c  umar Redis TTL me kyun nahi                   ->  DB column (ek sach); Redis = ek aur system sambhalo, baad me
  3   parchi phaadne wala chhutti pe                ->  backup job / umar query me hi (FREE ya hold_until nikla)
  4   10 baje 10 lakh log, seat 50 hazaar           ->  server + read replica + line me lagao (virtual queue, token)
- 4b  bheed ek saath aaye hi kyun                   ->  mahina pehle booking khol do (Doomsday, GTA 6 pre-load)
+ 4b  bheed ek saath aaye hi kyun                   ->  mahina pehle booking / pre-download khol do
  4c  bahut log sirf seat dekhte                    ->  seat map Redis se + sync job; faisla hamesha SQL query
  5   token 10 min, parchi bachi                    ->  do ghadi: token = gate, parchi = seat
  5b  9:59 pe seat chuni, 1 min hi mila             ->  4-5 min grace (hold ki apni umar, token se nahi kat-ti)
@@ -240,9 +240,8 @@ aur replica wali cheez. Aur thode-thode log andar jaao, zyada nahi. Sabse pehli 
 utne log andar. Maan lo mere hall me 1000 ki jagah aur saamne 5000 khade, to 1000 andar jaao, baaki 4000 ghar jaao. Aur
 wo line me lago: "le bhai, ye teri parchi, tu jaayega, phir agla number tera."
 
-Isi pe ek aur raasta (ek saath aane hi mat do, booking pehle se khol do): bheed ko aane se pehle baant do. Avengers Doomsday 17 December ko aa rahi hai, par uski
-booking 17 November ko hi khul gayi, to log mahine bhar me dheere-dheere seat lete hain. GTA 6 ka pre-download release
-(19 November) se 9 din pehle khula, taaki release ke din server pe ek saath download na aaye. Interview me: "Sir, hum
+Isi pe ek aur raasta (ek saath aane hi mat do, booking pehle se khol do): bheed ko aane se pehle baant do. Badi film / game me booking ya download pehle khol dete,
+to log mahine bhar me dheere-dheere seat lete hain, aur release ke din server pe ek saath bheed nahi aati. Interview me: "Sir, hum
 mahina pehle booking khol dete hain, to itna shor aata hi nahi."
 
 **Asli naam:** counter / server badhao = kai BMS Service machine (load balancer ke peeche), kuch hilane wali diary =

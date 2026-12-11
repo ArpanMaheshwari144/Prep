@@ -314,8 +314,6 @@ Ghadi server ki. 15 sec tak ruka, phir chala gaya; der se aaya to uski parchi ph
 
 Agla driver le lega; ye sanyog lakhon me ek baar, Arpan ki cab agle driver se lag jaayegi. Doosra raasta: jab tak koi accept na kare, sabka phone bajta rahe, umar hi nahi.
 
-Uber asal me kaise karta (1 minute, 1.5, 3, ya jab tak driver dayre me), pakka nahi pata; dono notes me.
-
 *Technical me:* "30 second, phir nahi" = request TTL, server ki ghadi; "agla driver" = re-dispatch; "bajta rahe" = TTL ke bina broadcast jab tak accept.
 
 **▸ Arpan ka doosra jawab (ek-ek driver nahi, sabke paas ek saath)** Main server pe baitha hoon. Uber me ride ek driver ko nahi, aas-paas ke jitne khaali driver hain sabke paas jaati.
@@ -389,7 +387,7 @@ Server poochh kyun raha, poochne ka mauka hi mat do. Ek aisa dabba bitha do ki R
 
 **▸ Arpan ka jawab**
 
-Jo dikhaya wahi lena meri zimmedari. 250 hi lo. Traffic me phase aur driver ki mehnat zyada lagi to rider ki marzi pe tip: 50-100 de de, na de to jitna dikhaya utna. (Uber / Rapido asal me badha deti hain, par main banata to aise.)
+Jo dikhaya wahi lena meri zimmedari. 250 hi lo. Traffic me phase aur driver ki mehnat zyada lagi to rider ki marzi pe tip: 50-100 de de, na de to jitna dikhaya utna.
 
 *Technical me:* "jo dikhaya wahi" = upfront fare: quote ride ke saath save (lock), aakhir me wahi kaato; "zyada mehnat" = tip alag, rider ki marzi.
 
@@ -505,7 +503,7 @@ Aur ek baar driver ne accept kar liya to gaadi pakki, use todna nahi; driver khu
 
 **▸ Neeche gaye: asli Uber accept ke baad nahi todta**
 
-**Arpan:** Asli Uber ka design public nahi. Customer ke naate itna dekha ki accept ke baad hamesha "driver ne cancel kiya" aata, "Uber ne cancel kiya" kabhi nahi; matlab accept ke baad Uber khud nahi todta. Par main Uber banata to accept se pehle dono ki doori dekh ke gaadiyan badal deta; ye do alag nazar hain, takraav nahi.
+**Arpan:** Main Uber banata to accept se pehle dono ki doori dekh ke gaadiyan badal deta.
 
 *Technical me:* accept ke baad assignment pakka; batch se badalna sirf accept se pehle.
 

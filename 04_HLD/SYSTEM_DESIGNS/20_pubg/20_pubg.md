@@ -319,7 +319,6 @@ reject), update phenko = server ki jagah sach, agli baar ghusne mat do = anti-ch
   me likha ja raha; isse hamare paas pattern aa gaya (logs, Cassandra me); wo save kar lenge, aur agli baar us hacker
   ko match se disqualify. Baad me dekhenge: uske kills radd, agle din phir aaya to phir radd, kuch din baad match me
   ghusne hi mat do.
-- PUBG asal me kya karta (nullify ya ban), wo unke docs me hoga, mujhe nahi pata.
 **Asli naam:** "server khud pakde, maane hi nahi" = server-side movement validation (server authoritative), "ping
 chhoota to chhalaang dikhi hi nahi" = packet loss se beech ka gap, "baad me logs dekh ke radd + ban" = offline cheat
 review + ban.

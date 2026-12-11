@@ -204,7 +204,7 @@ User ko kabhi pata nahi chalta: DB khud tod deta hai, app dobara chala deta hai,
 
 Aisa nahi ki sab meri line ke peeche khade ho; yahan ek group, yahan ek group. Sabke kaam 50 counter pe dhadadhad chalenge, koi kisi ko nahi kaat raha.
 
-Maan le main papa ko paise bhej raha aur papa mujhe, bilkul saath me: bank andar kya karega, hold karega, kya karta hai nahi pata, bank ke andar ke document hamare paas nahi.
+Maan le main papa ko paise bhej raha aur papa mujhe, bilkul saath me.
 
 Online me bank kya karta hoga: Arpan ke paas papa ko bhejne ke utne paise hain to uske chale jaayenge, papa ke paas Arpan ko bhejne ke utne hain to wo bhi; dono ke turant ja sakte hain.
 
@@ -217,7 +217,7 @@ Ek counter pe do group ki line bhi lag sakti hai, aur group me teen bhi ho sakte
 
 Counter hisaab-kitaab se chalega; aisa nahi ki ek-ek group ka karke baithe raho, itne counter kaun bithayega.
 
-Online me bank andar ye kaise karta, wo system hamein pata nahi, wahan nahi jaana; hum dekh rahe ki andar system kaise kaam karega.
+Hum dekh rahe ki andar system kaise kaam karega.
 
 *Technical me:* "counter pe group ki line, kaam khatam to agla" = thode workers / consumers, har group ek counter pe (account ke hisaab se counter tay, queue per counter), counter ek group pe bandha nahi (worker / consumer pool).
 

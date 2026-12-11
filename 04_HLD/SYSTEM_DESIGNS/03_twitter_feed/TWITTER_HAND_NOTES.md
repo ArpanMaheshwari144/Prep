@@ -121,7 +121,7 @@ API     POST  tweet        -> tweet / photo / video
 
 **▸ Arpan ne aise bola**
 
-Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua, Elon ne SpaceX me ye kiya, SpaceX aur Tesla ka merger.
+Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow nahi karta, to khaali page nahi dikhaunga; trending dikhaunga: aaj ye hua.
 
 Instagram bhi yahi karta: main kisi ko follow nahi karta tha phir bhi bahut kuch aata; GTA 6 baar-baar search kiya to GTA 6 aane laga.
 
@@ -531,7 +531,7 @@ Instagram pe bhi yahi hota: profile photo update ki, turant refresh kiya to pura
 
 Twitter engagement ke hisaab se dekhna hai. Koi banda naya-naya join kiya, kisi ko follow nahi karta, to kya khaali page dikhaunga? Nahi.
 
-Use trending dikhaunga: aaj ye hua, wo hua, Elon Musk ne SpaceX ka ye kiya, SpaceX aur Tesla ka merger hua, jisse engagement bane.
+Use trending dikhaunga: aaj ye hua, wo hua, jisse engagement bane.
 
 Instagram bhi same karta: main kisi ko follow nahi karta, phir bhi bahut cheezein aati hain; jaise-jaise engagement hua, maine follow karna shuru kiya, ab wahi dikhata. Google pe GTA 6 baar-baar search kiya to GTA 6 ka aane laga.
 

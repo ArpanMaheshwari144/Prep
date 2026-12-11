@@ -133,7 +133,7 @@ kaunse number pe khada hai. Ye priority queue jaisa hi hai, bas wahan sirf upar 
 poori line sorted hai.
 
 **Asli naam:** apne aap sort wala dabba = Redis sorted set. Score daalna / badalna (`ZADD`; kadam 2 ke baad naya pack kiya number `ZADD` se, `ZINCRBY` nahi, kyunki time wala hissa bhi badalna hai), top 10 (`ZRANGE 0 9 REV`),
-mera rank (`ZREVRANK`) teeno log N: 1 crore me ~24 kadam. (Andar se sorted set = skip list + hash table: highway ki express lane jaisa, upar ki lane se bhaago, sahi jagah neeche utro.) Commands interview me bolni nahi padti, bas "sorted set,
+mera rank (`ZREVRANK`) teeno log N: 1 crore me ~24 kadam. Commands interview me bolni nahi padti, bas "sorted set,
 score ke kram me".
 (Redis khud chhote se bade ke kram me rakhta; leaderboard me ulta (reverse) padhte, bade se chhote, taaki sabse zyada score upar.)
 
@@ -169,8 +169,8 @@ flowchart TB
 ## 2. Ravi aur Priya dono 9800 (score phir time, ek number me)
 
 LeetCode jaisa: score barabar ho to jisne pehle banaya, chahe 0.01 milli second pehle, wo upar. Pehle score dekho,
-same ho to time, jaise streams me thenComparing (Ravi pehle khatam to Ravi upar, Priya ek second bhi late to neeche). LeetCode
-andar kaunsa hisaab lagata public nahi; number jodo, ghatao ya ulta karo, wo andar ki baat. Par dabba har khiladi ke saath sirf EK number rakhta hai. To dono
+same ho to time, jaise streams me thenComparing (Ravi pehle khatam to Ravi upar, Priya ek second bhi late to neeche).
+Par dabba har khiladi ke saath sirf EK number rakhta hai. To dono
 cheez ek number me pack karo: aage ka hissa score, point ke baad ka hissa time, aur jo pehle aaya uska ye hissa bada.
 
 ```
@@ -267,8 +267,8 @@ chhotu ka kaam, har kuch minute me sab dabbe mila ke ek bada board. Referee ke l
 jo snapshot banata.
 
 **Aur neeche (world rank turant kyun nahi niklegi):** world rank ekdum nahi niklegi; pehle andaze wali (maan lo 5000), jaise-jaise US, EU wale khatam karte,
-board pe judte, rank hilti, sab khatam hone ke 5-10 minute baad theek. Board sabka banta, kisi ek ka nahi. LeetCode andar
-kaise karta nahi pata, galat nahi bolunga. **Asli naam:** estimated rank, aggregator, eventual consistency.
+board pe judte, rank hilti, sab khatam hone ke 5-10 minute baad theek. Board sabka banta, kisi ek ka nahi.
+**Asli naam:** estimated rank, aggregator, eventual consistency.
 
 ```mermaid
 flowchart TB

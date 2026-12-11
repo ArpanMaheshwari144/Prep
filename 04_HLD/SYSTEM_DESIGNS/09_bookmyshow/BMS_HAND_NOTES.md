@@ -54,7 +54,7 @@ saath me:
  2c  umar Redis TTL me kyun nahi                   ->  DB column (ek sach); Redis = ek aur system sambhalo, baad me
  3   parchi phaadne wala chhutti pe                ->  backup job / umar query me hi (FREE ya hold_until nikla)
  4   10 baje 10 lakh log, seat 50 hazaar           ->  server + read replica + line me lagao (virtual queue, token)
- 4b  bheed ek saath aaye hi kyun                   ->  mahina pehle booking khol do (Doomsday, GTA 6 pre-load)
+ 4b  bheed ek saath aaye hi kyun                   ->  mahina pehle booking / pre-download khol do
  4c  bahut log sirf seat dekhte                    ->  seat map Redis se + sync job; faisla hamesha SQL query
  5   token 10 min, parchi bachi                    ->  do ghadi: token = gate, parchi = seat
  5b  9:59 pe seat chuni, 1 min hi mila             ->  4-5 min grace (hold ki apni umar, token se nahi kat-ti)
@@ -230,9 +230,9 @@ Aur wo line me lago: "le bhai, ye teri parchi, tu jaayega, phir agla number tera
 
 **▸ Arpan ka doosra jawab (ek saath aane hi mat do, booking pehle se khol do) (Arpan)** Hum bolte hain ek saath traffic aayega, par aajkal log smart ho gaye, ek saath traffic aane hi nahi dete.
 
-Avengers Doomsday 17 December ko aa rahi hai, mahina bhar baaki hai, par uske ticket kal raat (17 November) hi khul gaye, taaki saare user ek saath na aayein, dheere-dheere apni-apni seat book kar lein.
+Badi film aa rahi hai, mahina bhar baaki hai, par uske ticket pehle hi khul gaye, taaki saare user ek saath na aayein, dheere-dheere apni-apni seat book kar lein.
 
-Rockstar ne GTA 6 me bhi yahi kiya: release (19 November) se 9 din pehle pre-download khol diya, taaki release ke din server download na jhel paaye aisa na ho.
+Bade game me bhi yahi: release se pehle pre-download khol diya, taaki release ke din server download na jhel paaye aisa na ho.
 
 Interview me bol sakte: "Sir, aap ek saath bheed bol rahe ho, par hum mahina bhar pehle booking khol dete hain, to itna shor aata hi nahi."
 

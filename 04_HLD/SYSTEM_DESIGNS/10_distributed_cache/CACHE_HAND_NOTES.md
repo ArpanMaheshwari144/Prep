@@ -261,7 +261,7 @@ Isi Maan lo me aur neeche (saari copy bhi dheemi): Pehle replica se serve karne 
 
 Logon ko pata hi nahi ki Priya ne kya badla; Priya ne naam badla to baaki refresh karein to purana naam dikhega, koi baat nahi, ye sirf Priya ko, hamare server ko aur hume pata hai.
 
-Priya ko UI pe dikha do "tumhari jaankari peeche update ho rahi hai". DB kyun dheema, wo HLD ke bahar. Purani jaankari local cache me rakh do, saath me TTL (jaise 30-45 second), taaki baar-baar Redis tak bhi na aayein.
+Priya ko UI pe dikha do "tumhari jaankari peeche update ho rahi hai". Purani jaankari local cache me rakh do, saath me TTL (jaise 30-45 second), taaki baar-baar Redis tak bhi na aayein.
 
 DB theek hua, chhotu dobara gaya, nayi jaankari Redis me daali, local ka TTL khatam hua, sab dobara aake naya le gaye.
 

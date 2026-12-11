@@ -310,7 +310,7 @@ maalik hoga, sab uske hisaab se chalega.
 **Asli naam:** centralized system, ek hi version = ek jagah kram aur OT, har doc ka alag centralized system, uska
 maalik = har doc ka ek owner server (LB `docId` dekh ke ring pe owner chunta = consistent hashing, server jude / gire to sirf paas ke doc hilein, ek doc ke saare editor wahin).
 
-**Ek aur jawab (Arpan, 6-Dec round: Arpan India se, Ravi US se):** Maalik se mujhe itna lena-dena nahi; lena-dena bas isliye hai ki sab kaam maalik hi kar raha hai, par end me user ko sahi information dikhani hai. Arpan duniya ke kisi kone me hai, Ravi kisi aur kone me (India ho ya Pakistan, server 1 ho ya server Z); dono ko end me apna likha dikhna chahiye: Arpan ne ABC likha, Ravi ne DEF -> ABCDEF. Mujhe itna pata hai ki Google ke data center zyadatar US me hain, to zyadatar op US me hote honge, par saare US me hi hote hain, ye bhi nahi keh sakta; yahan edge server aate hain. Maan lo maalik US ka data center hai: Arpan ka op pehle uske edge server pe gaya, edge se US ke centre pe, wahan OT hua, phir wapas edge pe, aur Arpan ko; Ravi New York me ho ya Alaska me, same. Agar dono centre hon (India ka, US ka) to wo aapas me baat bhi karenge: op merge honge, OT hoga, aur dono ko dikhega. Google andar kahan aur kaise OT karta hai, na tujhe pata na mujhe; hum Google Docs ka server copy nahi kar rahe, design kar rahe hain; main tark de raha hoon ki "hum aise karenge". Isliye main dab nahi raha, mera jawab galat nahi hai.
+**Ek aur jawab (Arpan, 6-Dec round: Arpan India se, Ravi US se):** Maalik se mujhe itna lena-dena nahi; lena-dena bas isliye hai ki sab kaam maalik hi kar raha hai, par end me user ko sahi information dikhani hai. Arpan duniya ke kisi kone me hai, Ravi kisi aur kone me (India ho ya Pakistan, server 1 ho ya server Z); dono ko end me apna likha dikhna chahiye: Arpan ne ABC likha, Ravi ne DEF -> ABCDEF. Yahan edge server aate hain. Maan lo maalik US ka data center hai: Arpan ka op pehle uske edge server pe gaya, edge se US ke centre pe, wahan OT hua, phir wapas edge pe, aur Arpan ko; Ravi New York me ho ya Alaska me, same. Agar dono centre hon (India ka, US ka) to wo aapas me baat bhi karenge: op merge honge, OT hoga, aur dono ko dikhega. Hum Google Docs ka server copy nahi kar rahe, design kar rahe hain; main tark de raha hoon ki "hum aise karenge". Isliye main dab nahi raha, mera jawab galat nahi hai.
 
 *Technical me:* edge = paas wala server (sirf jodne ki jagah), centre = owner; do centre ka milaan bhaari, isliye maalik jagah se nahi DOC se chuno (upar wala docId), phir milaan ki zaroorat nahi.
 
@@ -406,7 +406,7 @@ flowchart TB
 ```
 
 **Maan lo poore data center ki bijli gayi, dabba aur copy dono ek hi jagah the:** ek jagah mat rakho. Arpan ka data
-Mumbai me, copy Delhi ke data center me; Mumbai gaya to Delhi se. (Infra ka sawaal, kam hi hota.)
+Mumbai me, copy Delhi ke data center me; Mumbai gaya to Delhi se.
 **Asli naam:** multi-region replica (alag data center me copy).
 
 ## 6. Ravi hata, phir bhi 2 minute likhta raha (memory me note + tez bhaagne wala bachcha)

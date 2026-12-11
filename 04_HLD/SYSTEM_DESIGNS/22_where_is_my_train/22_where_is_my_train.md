@@ -202,7 +202,7 @@ app me update. Authority kaun, isme deep nahi, wo design ka part nahi.
 
 **Maan lo railway bole "ye data hamare paas nahi, kuch tower private zameen pe":** tower permissible height se upar
 hota hai, private zameen pe bhi permission chahiye, to har shehar ki central authority: Delhi me MCD, Mumbai me BMC.
-Railway ne 50% di to baaki 50% wahan se; Jio de de to well and good. Kaunsa raasta asal me chalta, wo data public nahi.
+Railway ne 50% di to baaki 50% wahan se; Jio de de to well and good.
 **Asli naam:** kai source se list jodna (railway + shehar ki authority + operator).
 
 **Reel me ek aur raasta:** doston ke phone me GPS aur tower ID dono saath
