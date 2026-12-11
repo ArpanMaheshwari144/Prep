@@ -4,10 +4,10 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 **Har heading/link click → seedha wahi note ya folder khul jaata.** Har section ke saath **Kya hai** + **Kyu matter karta** likha hai — kholne se pehle hi pata chal jaaye.
 
 ```
-SAFAR (March: khaali folder)  ->  aaj (10-Dec)
+SAFAR (March: khaali folder)  ->  aaj (11-Dec)
   Java + Spring poora · LLD 11 · 6 project
-  HLD: 24/24 design POORA (main file + hand notes, sabka round + API; aakhri 11 docs 6-Dec) · har file: Ek nazar -> FR / NFR / Numbers / API -> kadam · 19 foundation · 7 hands-on · NAYA: 25 Google Maps (10-Dec, 4 kadam)
-  DSA: 19 pattern + OA ginti · 199 problem + 187 REDO = 386 .cpp · pattern sheet (23 file, 194 sawaal) · CODE KA DHAANCHA (8-Dec)
+  HLD: 24/24 design POORA (main file + hand notes, sabka round + API; aakhri 11 docs 6-Dec) · har file: Ek nazar -> FR / NFR / Numbers / API -> kadam · 19 foundation · 7 hands-on · NAYA: 25 Google Maps (10-11 Dec, 8 kadam) · 11-Dec Fable audit: 25 design se design na badalne wali lines hati
+  DSA: 19 pattern + OA ginti · 200 problem + 188 REDO = 388 .cpp · pattern sheet (23 file, 195 sawaal) · COPY DABBA saath chalta (11-Dec), dry run band <details> me
   STAR 12 kahani · PR review framework · DB internals
 
 ROZ KA KRAM (10-Dec se)
@@ -21,10 +21,10 @@ ROZ KA KRAM (10-Dec se)
 
 ---
 
-# 1. [DSA](08_DSA) — 19 pattern · 199 problem + 187 REDO = 386 .cpp
+# 1. [DSA](08_DSA) — 19 pattern · 200 problem + 188 REDO = 388 .cpp
 **Kya:** pattern-wise solved problems (C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya content nahi: REVISE + redo + code, har sawaal pe pehle copy.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 23 file, 194 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (ek example + band "Kya dikha" + **CODE KA DHAANCHA**: for / if / while code ke hi naam se, jahan do raaste wahan dono vikalp "is example pe copy pe chala"; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 23 file, 195 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (ek example + band "Kya dikha" + **CODE KA DHAANCHA**: for / if / while code ke hi naam se, jahan do raaste wahan dono vikalp "is example pe copy pe chala"; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
   - **Shuru yahan:** [01 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/01_SHURU.md) (PEHLE YE, "n kitna?" se shuru · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
   - **Pattern nahi baja / galat baja:** [02 BRUTE](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/02_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna; 6-Dec)
   - **Chhoti tricks:** [03 TRICKS](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/03_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list; 7-Dec) · naya pattern [19 SORT + BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (maximum team size)
@@ -32,9 +32,9 @@ ROZ KA KRAM (10-Dec se)
 
 | # | Pattern (sheet) | Problems (code) | REDO | | # | Pattern (sheet) | Problems (code) | REDO |
 |---|---------|----------|------|---|---|---------|----------|------|
-| 01 | [TWO_POINTER](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) | [18](08_DSA/01_TWO_POINTER) | 11 | | 10 | [KADANE](08_DSA/00_PATTERN_SHEET/10_KADANE.md) | [9](08_DSA/10_KADANE) | 13 |
+| 01 | [TWO_POINTER](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) | [18](08_DSA/01_TWO_POINTER) | 12 | | 10 | [KADANE](08_DSA/00_PATTERN_SHEET/10_KADANE.md) | [9](08_DSA/10_KADANE) | 13 |
 | 02 | [SLIDING_WINDOW](08_DSA/00_PATTERN_SHEET/02_SLIDING_WINDOW.md) | [17](08_DSA/02_SLIDING_WINDOW) | 13 | | 11 | [BIT_MANIPULATION](08_DSA/00_PATTERN_SHEET/11_BIT_MANIPULATION.md) | [1](08_DSA/11_BIT_MANIPULATION) | 2 |
-| 03 | [HASHING](08_DSA/00_PATTERN_SHEET/03_HASHING.md) | [16](08_DSA/03_HASHING) | 18 | | 12 | [TREES](08_DSA/00_PATTERN_SHEET/12_TREES.md) | [17](08_DSA/12_TREES) | 7 |
+| 03 | [HASHING](08_DSA/00_PATTERN_SHEET/03_HASHING.md) | [16](08_DSA/03_HASHING) | 18 | | 12 | [TREES](08_DSA/00_PATTERN_SHEET/12_TREES.md) | [18](08_DSA/12_TREES) | 7 |
 | 04 | [PREFIX_SUM](08_DSA/00_PATTERN_SHEET/04_PREFIX_SUM.md) | [7](08_DSA/04_PREFIX_SUM) | 11 | | 13 | [GRAPHS](08_DSA/00_PATTERN_SHEET/13_GRAPHS.md) | [13](08_DSA/13_GRAPHS) | 12 |
 | 05 | [MATRIX](08_DSA/00_PATTERN_SHEET/05_MATRIX.md) | [4](08_DSA/05_MATRIX) | 7 | | 14 | [HEAP](08_DSA/00_PATTERN_SHEET/14_HEAP.md) | [9](08_DSA/14_HEAP) | 8 |
 | 06 | [STACK](08_DSA/00_PATTERN_SHEET/06_STACK.md) | [15](08_DSA/06_STACK) | 9 | | 15 | [INTERVALS](08_DSA/00_PATTERN_SHEET/15_INTERVALS.md) | [4](08_DSA/15_INTERVALS) | 6 |
@@ -74,7 +74,7 @@ ROZ KA KRAM (10-Dec se)
   - [22 Where Is My Train (bina net / GPS ke train kahan)](04_HLD/SYSTEM_DESIGNS/22_where_is_my_train/22_where_is_my_train.md) — **POORA** (FR se ant tak + API)
   - [23 Yelp search (5 km ke andar burger)](04_HLD/SYSTEM_DESIGNS/23_yelp_search/23_yelp_search.md) — **POORA** (FR se ant tak + API)
   - [24 Zomato (Whitefield ke PG se Burger Singh)](04_HLD/SYSTEM_DESIGNS/24_zomato/24_zomato.md) — **POORA** (FR se ant tak + API)
-  - [★25 Google Maps (Whitefield se Wilson Garden, NAYA 10-Dec)](04_HLD/SYSTEM_DESIGNS/25_google_maps/25_google_maps.md) — padhai + FR / NFR / API + 4 kadam (Silk Board ka truck, 50 lakh phone, metro upar jam neeche, galat mod)
+  - [★25 Google Maps (Whitefield se Wilson Garden, NAYA 10-11 Dec)](04_HLD/SYSTEM_DESIGNS/25_google_maps/25_google_maps.md) — padhai + FR / NFR / API + 8 kadam (Silk Board ka truck, 50 lakh phone, metro upar jam neeche, galat mod, petrol pump, Hebbal underpass, Bellandur flyover, IPL ke baad MG Road)
 
 - ★★ **HAND NOTES** — Arpan ke shabd, revision yahin se.
   - [01 URL (token counter)](04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
@@ -101,7 +101,7 @@ ROZ KA KRAM (10-Dec se)
   - [22 Where Is My Train (patri, tower)](04_HLD/SYSTEM_DESIGNS/22_where_is_my_train/TRAIN_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [23 Yelp (5 km ke andar burger)](04_HLD/SYSTEM_DESIGNS/23_yelp_search/YELP_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
   - [24 Zomato (Whitefield ke PG se Burger Singh)](04_HLD/SYSTEM_DESIGNS/24_zomato/ZOMATO_HAND_NOTES.md) — **POORA** (FR se ant tak + API)
-  - [25 Google Maps (Silk Board, metro, galat mod)](04_HLD/SYSTEM_DESIGNS/25_google_maps/GOOGLE_MAPS_HAND_NOTES.md) — FR / NFR / API + 4 kadam (10-Dec)
+  - [25 Google Maps (Silk Board, metro, galat mod)](04_HLD/SYSTEM_DESIGNS/25_google_maps/GOOGLE_MAPS_HAND_NOTES.md) — FR / NFR / API + 8 kadam (10-11 Dec)
 
 
 - **[FOUNDATIONS](04_HLD/FOUNDATIONS)** — building-blocks (har design inhi se bante) — [01 hld-kya-hai](04_HLD/FOUNDATIONS/01_hld_kya_hai.md) · [02 capacity-estimation](04_HLD/FOUNDATIONS/02_capacity_estimation.md) · [03 load-balancing](04_HLD/FOUNDATIONS/03_load_balancing.md) · [04 caching](04_HLD/FOUNDATIONS/04_caching.md) · [05 replication](04_HLD/FOUNDATIONS/05_database_replication.md) · [06 sharding](04_HLD/FOUNDATIONS/06_database_sharding.md) · [07 message-queues](04_HLD/FOUNDATIONS/07_message_queues.md) · [08 CAP](04_HLD/FOUNDATIONS/08_cap_theorem.md) · [09 db-what-when](04_HLD/FOUNDATIONS/09_databases_what_when.md) · [10 ms-communication](04_HLD/FOUNDATIONS/10_ms_communication.md) · [11 reliability/SPOF](04_HLD/FOUNDATIONS/11_reliability_spof_cloud.md) · [12 elasticsearch](04_HLD/FOUNDATIONS/12_elasticsearch_search.md) · [13 snowflake-id](04_HLD/FOUNDATIONS/13_distributed_id_snowflake.md) · [14 jab-ilaaj-hi-bimari-bane](04_HLD/FOUNDATIONS/14_jab_ilaaj_hi_bimari_bane.md) · [15 CDN](04_HLD/FOUNDATIONS/15_cdn.md) · [16 DNS](04_HLD/FOUNDATIONS/16_dns.md) · [17 WAF](04_HLD/FOUNDATIONS/17_waf.md) · [18 monitoring](04_HLD/FOUNDATIONS/18_monitoring.md) · [19 url-browser-journey](04_HLD/FOUNDATIONS/19_url_browser_journey.md)
