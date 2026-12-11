@@ -386,6 +386,31 @@ flowchart LR
 
 ---
 
+## 8. IPL ke baad 40,000 log ek saath, MG Road laal (dost ko phone: "doosra le")
+
+Raat 11 baje Chinnaswamy se 40,000 log nikle, sabse tez MG Road (20 min) dikha, Cubbon Park 25 min. Sab MG Road gaye, 10
+minute baad wahan laal, ETA 50 min. Jam Google ki galti nahi, Google ka kaam raasta dikhana; sab ek saath pahunchte bhi
+nahi (koi tez, koi aaram se). Gaadiyan ruki to phones se turant pata: bahut saare phone ek jagah khade = laal. Jo abhi raaste
+me hain unka ETA dobara, aur "10 min faster" wala doosra raasta (Cubbon Park) dikhao; jo MG Road me ghus gaye wo U-turn le
+ke nikal sakte. Jaise peeche aate dost ko phone: "is road pe jam, doosra le".
+
+**Asli naam:** live traffic (phones ki speed) · dynamic rerouting + alternate route ("X min faster").
+
+```mermaid
+flowchart LR
+    M["40,000 log, sab<br/>MG Road (20 min)"]:::pill --> J["MG Road laal<br/>ETA 50 min"]:::bad
+    J --> P["Phones: bahut saare<br/>ek jagah khade"]:::card
+    P --> E["Raaste walon ka<br/>ETA dobara"]:::card
+    E --> A["Doosra raasta dikhao:<br/>Cubbon Park, 10 min faster"]:::good
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+```
+
+---
+
 ## Wrap
 
 Shehar = graph (chauraha, sadak, wazan = waqt) -> seedha Dijkstra dheema, isliye pehle se shortcut, request pe sirf bade road
@@ -394,7 +419,8 @@ sadak ka wazan, laal / hara, ETA (+ pichhle hafton ka pattern) -> truck palta to
 phone: cell me baanto, jam / highway pe kam bhejo, Kafka + worker -> metro wale chaal se alag -> galat mod pe aakhri point
 se naya raasta -> paas ka pump: apna cell + padosi cell, doori se sort -> underpass me net gaya: raasta + tile
 pehle se phone pe, guddi andaze se, net aate hi wahin se -> naya flyover: phones ke traces se shak, bahut traces /
-satellite se pakka, tab graph me naya edge.
+satellite se pakka, tab graph me naya edge -> IPL ke baad bheed: jam phones se pakdo, raaste walon ka ETA
+dobara + "X min faster" doosra raasta.
 
 ---
 

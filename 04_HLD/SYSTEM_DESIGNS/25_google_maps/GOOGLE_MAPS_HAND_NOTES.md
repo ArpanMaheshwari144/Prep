@@ -150,3 +150,13 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 **Arpan:** "Google har baar apni gaadi nahi bhejta. Phones lagaataar coordinates bhejte rehte. Flyover pe gaadi tez chal rahi, neeche wali sadak pe jam; dono ke coordinates alag. Wilson Garden se Koramangala pehle 30 minute lagte the, ab kuch log 15 minute me pahunch gaye: ye kaise? kuch naya khula hai. Par ETA tabhi nikalega jab raasta graph me ho. Raat 2 baje 2 gaadi tez nikli to seedha nahi daal sakte; pehle 'shak' (naya raasta ho sakta hai), phir pakka karo: ya apni gaadi bhejo, ya satellite ki tasveer, ya aas-paas ke aur logon ke phone us line pe chalte dikhein. Pehle server / log bhi dekh lo ki koi gadbad to nahi. Gobi desert me bhi Google gaadi nahi bhejta, satellite se tasveer bana deta."
 
 **Technical me:** phones ke coordinates = GPS traces (probe data) · un se naya raasta pakadna = map inference · 2 gaadi = sirf shak (candidate), bahut saare traces + satellite / Street View gaadi se pakka hone par hi graph me naya edge · edge aane ke baad hi us raaste ka ETA / routing.
+
+████████████████████████████████████████████████
+
+### Kadam 8: IPL ke baad Chinnaswamy se 40,000 log ek saath, MG Road laal (CUE: dost ko phone, "is road pe jam, doosra le")
+
+**Scene:** Raat 11 baje match khatam, 40,000 log ek saath nikle, zyadatar Indiranagar / Koramangala. Sabse tez MG Road (20 min), Cubbon Park wala 25 min. Sab MG Road pe gaye, 10 minute baad MG Road laal, ETA 50 min, Cubbon Park khaali.
+
+**Arpan:** "Google ka kaam raasta dikhana hai; jam Google ki galti nahi, sadak pe kaun kaise chala (kisi ne pee rakhi thi, gaadi thok di) wo insaan ki baat. 40,000 log ek saath MG Road pe nahi pahunchte: koi tez chalata, koi aaram se, koi kohli ki century yaad karta. Jaise hi gaadiyan ruki, Google ko phones se pata chalta: bahut saare phone ek jagah khade, to wahan laal. Jo abhi raaste me hain unke liye ETA dobara nikalta aur doosra raasta dikhata, '10 min faster' wala, touch karo to wahi raasta. Jaise mera dost peeche aa raha, main jaam me fasa to usse phone karta: 'is road pe jam, Maps pe doosra raasta dekh, wahan se nikal'. Jo MG Road pe ghus chuke wo U-turn le ke upar se nikal sakte."
+
+**Technical me:** phones ki live speed se jam pakadna = live traffic · raaste me chal rahe logon ka ETA dobara + "X min faster" wala doosra raasta = dynamic rerouting (Kadam 1 jaisa, ab bheed wale scene pe).
