@@ -41,8 +41,10 @@ Round me sabse pehle ye, phir FR / NFR isi se.
    DB: row wala consistent data, JSON jaisa kuch nahi, isliye SQL / Postgres
 
 saath me:
+  · aam din 1-2 Redis kaafi; bheed 100 guna ho to region / ginti ke dabbe (kadam 3, 6d)
   · match khatam (+50, match id) --> server --> Redis sorted set (apne aap sort) --clone--> replica, DB sach
-  · region ke dabbe (India / US / Europe), chhotu mila ke world board (scatter-gather)
+  · desh / region ke dabbe (India / US / Europe), andar ginti se; ant me merge karke thappa
+  · chhotu mila ke world board (scatter-gather)
   · aaj / hafta / all-time = teen alag dabbe (key me tareekh)
   · referee board = snapshot job
 
@@ -65,12 +67,12 @@ saath me:
  5e  aakhri sawaal pe server gira                ->  parchi se baad me (outbox); bheed me Kafka, worker uthaye
  5f  contest raat 11 shuru, 1-3 khatam           ->  shuru ki tareekh ka contest, duniya bhar ka ek time zone UTC
  6   mere aage-peeche ke 5, alag dabbon me       ->  apne score ke aas-paas scan, sab mila ke sort (score range)
- 6b  kis dabbe me dekhun                         ->  contest ke beech har dabbe se (kadam 6); khatam ke baad thappa se seedha
+ 6b  kis dabbe me dekhun                         ->  beech me andaze wali rank (world board, 4b); thappa ant me (6d)
  6c  world contest me aage-peeche 5 + 5          ->  poora world board: UTC, sawaal, waqt, ms, naam; apne aap dikhe
  6d  chalte contest me aage-peeche 10            ->  dabbe desh + GINTI se (rank se nahi), ant me rank ka thappa; galat jawab bhi gine
- 6e  1 crore contest aur tez                     ->  A > C; sign-up se pata kitne, desh + ginti se dabbe (shehar nahi)
+ 6e  bahut bada contest aur tez                  ->  A > C; sign-up se pata kitne, desh + ginti se dabbe (shehar nahi)
  6f  har region se range maango                  ->  chalega, par har user pe bhaari, isliye ek world board
- 6g  10 lakh me meri 5,000 kaise mile            ->  contest khatam pe thappa, tab seedha; beech me har dabbe se (6d)
+ 6g  10 lakh me meri 5,000 kaise mile            ->  contest khatam pe thappa, tab seedha; beech me andaze wali rank (4b)
  7   Redis gira                                  ->  clone, clone, teeno gaye to DB se bharo (replica, DB sach)
  7b  kitni copy rakhein                          ->  job Redis se DB me likhe; pakka chahiye to parchi + 2-3 copy
 ```
@@ -94,16 +96,16 @@ NFR  System kaise chale? SCALD:
 Leaderboard pe chala ke:
 ```
 FR   match khatam, score update · scoreboard: sab ek board pe, har user apni rank dekhe
-NFR  S  1 crore khiladi, har second lakhon match khatam, dekhne wale usse bhi zyada
+NFR  S  1 crore khiladi (game), har second hazaaron match khatam; contest me ~40-50 hazaar; dekhne wale usse zyada
      C  score barabar to jo us score pe pehle pahuncha (waqt se) wo upar (contest me: pehle khatam wala, phir milli second, phir naam) · ek match ka score ek hi baar jude (match id)
      A  A > C: board thodi der purana chalega, asli rank contest khatam hone ke baad
      L  board / rank jaldi dikhe
 ```
 
-Pehle sawaal (jawab se FR badle): top kitne? (10 / 50 / 100) · board kiska: har contest, mahina, all-time? (kadam 5, 5b) · duniya ka ya India ka? (kadam 3, 4, 6b) · contest ka waqt kis time zone me (UTC)? (kadam 5f, 6c)
+Pehle sawaal (jawab se FR badle): top kitne? (10 / 50 / 100) · board kiska: har contest, mahina, all-time? (kadam 5, 5b) · duniya ka ya India ka? (kadam 3, 4, 6c) · contest ka waqt kis time zone me (UTC)? (kadam 5f, 6c)
 
 ```
-Numbers 1 crore khiladi · har second lakhon match khatam -> likhai bahut · board dekhne wale usse bhi zyada
+Numbers 1 crore khiladi (game) · har second hazaaron match -> likhai bahut · contest hafte me 2 (weekly, bi-weekly), ek me ~40-50 hazaar (LeetCode asal me ~42 hazaar) · board dekhne wale usse bhi zyada
         -> har baar 1 crore sort / ginti nahi chal sakti
 ```
 
@@ -188,7 +190,7 @@ Jaankari: time na jodo to score barabar hone pe Redis khud naam ke alphabet se k
 
 ████████████████████████████████████████████████
 
-**3. Har second lakhon match khatam, saare score update ek hi Redis pe.**
+**3. (Maan lo bheed 100 guna, interviewer scale badhaye) Har second lakhon match khatam, saare score update ek hi Redis pe.**
 
 **▸ Arpan ka jawab**
 
@@ -198,7 +200,7 @@ Ek Redis kyun? Alag-alag kar do, region ke hisaab se baant do: India ke, Europe 
 
 **▸ Neeche gaye: kitne Redis chahiye, kaunse region, top 10 kaise jude**
 
-**Arpan:** 1 crore register karte aur aate, uske liye 1-2 Redis kaafi. World level pe region se baanto: EU alag, USA + Canada alag, Russia + Belarus alag, India alag, Australia + NZ alag; India me log zyada to India ka aur baant do. Top 10: saare dabbe sorted hain, har dabbe se top 10 lo, 5 dabbe = 50, jaise 5 priority queue me bikhre number, unme se duniya ke top 10.
+**Arpan:** Contest me ~40-50 hazaar register karte aur aate, uske liye 1-2 Redis kaafi. World level pe region se baanto: EU alag, USA + Canada alag, Russia + Belarus alag, India alag, Australia + NZ alag; India me log zyada to India ka aur baant do. Top 10: saare dabbe sorted hain, har dabbe se top 10 lo, 5 dabbe = 50, jaise 5 priority queue me bikhre number, unme se duniya ke top 10.
 
 *Technical me:* region se baanto = shard, har dabbe se lo = scatter-gather, 5 sorted list milana = merge k sorted (heap).
 
@@ -270,7 +272,7 @@ Teeno ka kram alag hoga: aaj koi aur upar, hafte me koi aur, all-time me koi aur
 
 **Arpan:** Mita mat, overwrite kar de. Aaj Arpan ke 10, Priya ke 10. Kal Arpan aaya +10, Priya nahi aayi to uska 0. Ya to ek alag register me rakh ke purana poora register discard kar de, ya overwrite kar de; ek-ek ko zero karne nahi baithna.
 
-*Technical me:* reset = naya key (din ki tareekh se) ya agla score aate hi overwrite; 80 lakh ko ek-ek zero karna nahi.
+*Technical me:* reset = naya key (din ki tareekh se) ya agla score aate hi overwrite; 80 lakh ko ek-ek zero karna nahi; discard = live Redis se hatao, history DB me.
 
 **▸ Arpan ki ek aur misaal (class ke 10 bachche)**
 
@@ -324,9 +326,9 @@ Mera score 5200 hai, to mujhe 10,000 wale se kya lena-dena. Bheed me main apne a
 **Arpan:** 1 crore ko ek saath rank karna mushkil hai, to shard me baant do: New York, California, Bangalore, Mumbai, Delhi. Mujhe 5200 ke aas-paas wale chahiye to pehle India wale se poochho 5000 wale kis dabbe me hain. Wo bolega Bangalore aur Mumbai, to sirf un dono me dekho.
 
 *Technical me:* shard map / router, score range sirf milte shard pe.
-**Ab (11-Dec):** dabbe ginti se hain, rank / score range se nahi; contest ke beech "5000 wala kahan" koi ek dabba nahi bata sakta, har dabbe se apne score ke aas-paas maango (kadam 6); khatam ke baad thappa lag gaya to seedha.
+**Ab (11-Dec):** dabbe ginti se hain, rank / score range se nahi; contest ke beech "5000 wala kahan" koi ek dabba nahi bata sakta; contest ke beech andaze wali rank (world board / 4b), thappa ant me (6d); khatam ke baad thappa lag gaya to seedha.
 
-**▸ Maan lo dabbe region ke hisaab se: India, US, Europe. Is Sunday ke world contest me Arpan ki rank 50,000 (game wali 4,52,318 alag hai). World me uske upar ke 5 aur neeche ke 5 kaise?**
+**▸ Maan lo dabbe region ke hisaab se: India, US, Europe. Is Sunday ke world contest me 50 hazaar me Arpan ki rank 25,000 (game wali 4,52,318 alag hai). World me uske upar ke 5 aur neeche ke 5 kaise?**
 
 **Arpan:** Ye ek sawaal nahi, pehle tod ke dekho kya maanga. Jaisa FR me tay kiya, kaam POORA world leaderboard banana hai; Arpan ke aas-paas wale to isi board ka ek hissa, Arpan jo dekhega wahi.
 
@@ -354,7 +356,9 @@ Contest poora hua to board bana, usme upar ke 5 aur neeche ke 5 apne aap dikh ja
 
 (Farak: kadam 6 game hai, chalta rehta hai aur har match pe score badalta, wahan aage-peeche 5 har waqt dikhana alag cheez hai.)
 
-**Arpan (contest chalte waqt aage-peeche 10):** Dabbe rank ki range se baanto: Bangalore wale bachchon ki rank 10,000 range pe, Mumbai 50,000, Delhi 5,000; ek dabbe me kai range ho sakti.
+*(6d / 6e: maan lo contest bahut bada, interviewer scale badhaye. Aam contest ~40-50 hazaar = 1-2 Redis kaafi, kadam 3b.)*
+
+**Arpan (contest chalte waqt aage-peeche 10) (pehle wala jawab, 13-Nov):** Dabbe rank ki range se baanto: Bangalore wale bachchon ki rank 10,000 range pe, Mumbai 50,000, Delhi 5,000; ek dabbe me kai range ho sakti.
 
 Har desh ka ek coordinator har dabbe pe thappa lagata hai ki isme yahan se yahan tak ki range hai; US aur Europe ke liye bhi same.
 
@@ -366,7 +370,7 @@ Contest chal raha hai to ye andaze wali rank hai, galat hogi, sabko pata; rank s
 
 Jaise-jaise sabka khatam hota, rank theek hoti rehti; asli rank contest poora hone pe.
 
-*Technical me:* "dabbe score ki range se" = range partitioning (score range pe shard), "coordinator ka thappa" = shard map / router jo batata kaunsi range kis shard me, "seedha Delhi wale dabbe pe" = sirf matching shard pe range query (baaki shard skip), "andaze wali rank" = estimated rank, "galat jawab bhi ginte" = penalty (LeetCode: har galat submission pe 5 minute).
+*Technical me:* "dabbe rank ki range se" = range partitioning (score range pe shard), "coordinator ka thappa" = shard map / router jo batata kaunsi range kis shard me, "seedha Delhi wale dabbe pe" = sirf matching shard pe range query (baaki shard skip), "andaze wali rank" = estimated rank, "galat jawab bhi ginte" = penalty (LeetCode: har galat submission pe 5 minute).
 
 **Ek aur jawab (Arpan, 11-Dec scene-mock: Arpan contest ke beech 4,500 se 900 pe aaya, Delhi ka dabba "4,000-5,000" likha):** Shehar ke andar baantna ajeeb hai; desh se baanto: India alag, USA alag. India me maan lo 30 lakh aaye, ek saath 30 lakh ki rank banana mushkil, to dabbe rank se nahi, GINTI (capacity) se baanto: 10-10 lakh ke dabbe, unke andar 5-5 lakh, phir 2.5 lakh. LeetCode ko pata nahi kaun pehla aayega, rank beech me badalti (10,000 wala 1-2 sawaal kar ke 900 pe), isliye dabbe pe rank ka thappa mat lagao, warna galat dabbe me pada rahega. Contest khatam: har dabba apni rank banaye, phir sab jod ke thappa; ek baar ban gayi to badlegi nahi.
 
@@ -383,7 +387,7 @@ Desh bada hai, sab ek jagah bharoge to dikkat, isliye desh ke andar IP se Bangal
 Ek dabbe pe kai thappe ho sakte (Bangalore me 500 se 1,000, 10,000 se 20,000, 50,000 ke paas). Query ko 1 crore nahi chahiye, range se apne dabbe. Asli rank upar wala world board banata.
 
 *Technical me:* "availability zyada, rank baad me theek" = AP + eventual consistency, "sign-up se pehle pata kitne aayenge" = capacity planning / pre-partition, "IP se desh, shehar" = jagah ke hisaab se baantna (geo partitioning; shehar IP / profile se), "ek dabbe pe kai thappe" = shard map me har shard ki kai score range, "ye rank nahi, bas baantna" = partition key, rank global board pe.
-**Ab (11-Dec):** shehar / IP se nahi, desh se baanto, desh ke andar GINTI se dabbe (10 lakh -> 5 lakh -> 2.5 lakh), kadam 6d.
+**Ab (11-Dec):** shehar / IP se nahi, desh se baanto, desh ke andar GINTI se dabbe (10 lakh -> 5 lakh -> 2.5 lakh), kadam 6d. Kai thappe / range se apna dabba bhi contest ke beech nahi; thappa ant me (6d).
 
 **▸ Arpan ka teesra jawab (har region se range maango)**
 
@@ -404,7 +408,7 @@ Mujhe Arpan ki 5,000 wali rank chahiye, upar se dekha kis dabbe me hai: Delhi pe
 
 
 *Technical me:* "dabbe range se, naam shehar ke" = range partitioning (score range pe shard, naam sirf pehchaan), "dabbe pe range ka thappa" = shard map (kis shard me kaunsi range), "seedha Delhi ke dabbe pe" = query sirf us ek shard pe, poore 10 lakh pe nahi.
-**Ab (11-Dec):** "range ka thappa, seedha Delhi wala dabba" contest ke beech nahi chalta, rank badalti rehti; contest khatam hone par har dabba rank banaye, jod ke thappa, tab seedha (kadam 6d).
+**Ab (11-Dec):** "range ka thappa, seedha Delhi wala dabba" contest ke beech nahi chalta, rank badalti rehti; beech me andaze wali rank (world board / 4b); contest khatam hone par har dabba rank banaye, jod ke thappa, tab seedha (kadam 6d).
 Bolne ki line: "FR ke hisaab se poora world board. Contest ek time zone me (UTC). Pehle sawaal gino, paanchon wale pehle; ek jitne sawaal me jo pehle khatam kare wo upar, phir milli second, phir naam. Result aate jaayein, board banta jaaye, rank thodi der me theek."
 
 *Technical me:* poora world board = global leaderboard (aggregator sab region ke result mila ke ek sorted board), "pehle sawaal gino, phir waqt, ms, naam" = sort key (solved desc, finish time asc, ms, naam) = composite score (kadam 2), "paanchon wale pehle, baaki baad me" = solved count ke hisaab se bucket, "rank dheere theek" = eventual consistency.
@@ -424,7 +428,7 @@ Ekdum DB pe nahi bhaagunga. Pehle koshish ki gire hi na; gira to uska clone, wo 
 
 **Arpan:** Ek Redis nahi, uski copy bhi. Peeche ek job Redis se DB me likhti rahe, contest ka data nahi khona. Redis gaya to aakhri kuch minute ki dikkat ho sakti; consistency kitni chahiye wo dekhenge. Kitni consistency chahiye us hisaab se: bilkul pakka to pehle parchi, phir Redis, phir 2-3 copy; thoda chhoot sakta to ek Redis + ek copy, gira to server copy se baat kar lega.
 
-*Technical me:* copy = Redis replica, peeche DB me likhna = DB sach (Redis wahan se dobara), pehle parchi = log / outbox (DB ki table), kitni copy = consistency ka faisla.
+*Technical me:* copy = Redis replica, peeche DB me likhna = 7b: Redis pehle, DB peeche (aakhri kuch minute kho sakte); pakka chahiye to 3f wala: DB + parchi pehle. Pehle parchi = log / outbox (DB ki table), kitni copy = consistency ka faisla.
 
 &nbsp;
 
