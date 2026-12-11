@@ -194,7 +194,7 @@ Ek burger banne me maan lo 15 min, chhota order. Bada order hai, 10, 20, 30 burg
 
 Restaurant khud dekhe: ek burger hai, 10-15 min lagenge, to driver bula lo "aa jao, 15 min me ready rakh denge"; 2 burger hain to ek ban gaya phir bulao.
 
-Jab restaurant Zomato ke app se driver bulata, mujhe lagta wo quantity aur time bhi bhejta hoga: "15 burger, Whitefield, 20 min lagenge"; "1 burger, 5 min". Driver usi hisaab se aayega.
+Jab restaurant Zomato ke app se driver bulata, mujhe lagta wo quantity aur time bhi bhejta hoga: "15 burger, Whitefield, 20 min lagenge"; "1 burger, 15 min". Driver usi hisaab se aayega.
 
 30 burger mangaye to user ko bhi pata, time lagega, kuch thande bhi honge; ekdum perfect system nahi ki bilkul thanda na ho.
 
