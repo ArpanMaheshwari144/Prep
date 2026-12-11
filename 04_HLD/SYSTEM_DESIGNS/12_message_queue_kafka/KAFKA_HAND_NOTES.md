@@ -23,7 +23,7 @@ saath me:
   · Order Service --> DB + vasiyat (outbox) --> Kafka (stadium: gate = partition, line = topic)
   · admin "likh di" tabhi jab copy bhi likhi (acks=all)
   · order id se gate (partition key) -> ek order ka kram pakka
-  · SMS / Fraud / Analytics alag room (consumer group)
+  · har worker (Email, Inventory, SMS, Fraud, Analytics) apna alag room (consumer group)
   · parchi / bookmark (offset)
   · pakki id se dohra phenko
   · kharab ticket DLQ
