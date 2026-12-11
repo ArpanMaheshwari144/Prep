@@ -31,31 +31,37 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do array bana: bhookh g = `[10, 9, 8, 7]`, cookie s = `[5, 6, 7, 8]`
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** bachcha khush jab cookie ka size uski bhookh se kam NA ho. Ek bachcha ek hi cookie. Zyada se zyada kitne bachche khush?
-> e.g. g = `[1, 2]`, s = `[1, 2, 3]`: 1 ko 1, 2 ko 2 -> dono khush -> 2.
->
-> **2. Greedy: dono SORT, sabse chhoti bhookh ko sabse chhoti chalne wali cookie. i = bachcha, j = cookie, dono 0 se.** Ab loop chala, jab tak koi ek khatam na ho. Har round pe:
-> - cookie j bachche i ke liye kaafi? -> khush, dono aage, count +1
-> - chhoti? -> ye cookie is bachche ke kaam ki nahi, agli cookie (j aage)
->
-> Har round ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye do array bana:
 >
 > ```
-> i (bhookh) | j (cookie) | kaafi? | count | kaun aage?
-> -----------+------------+--------+-------+-----------
->            |            |        |       |
->            |            |        |       |
+> index:  0  1  2  3
+> g    :  1  2  4
+> s    :  1  2  3  5
 > ```
 >
-> **3.** Jahan cookie chhoti padi, wahan bachche ko bhi aage kar diya (i bhi badhaya): count kitna aaya? Wo bachcha agli badi cookie se khush ho sakta tha?
+> **Sawaal:** g = har bachche ki bhookh, s = har cookie ka size. Bachcha khush jab cookie ka size uski bhookh se kam NA ho. Ek bachcha ek hi cookie. Zyada se zyada kitne bachche khush?
+> Jawab 3 hona chahiye: bhookh 1 ko cookie 1, bhookh 2 ko cookie 2, bhookh 4 ko cookie 5.
 >
-> **4.** "kaafi?" ki shart `cookie > bhookh` likhi: 7 ki cookie 7 bhookh wale ko mili? count kitna aaya?
+> **Chal, saath chalte hain.** Har bachche ko ek-ek cookie dikha:
 >
-> **5.** count likh. Ab neeche code se mila.
+> **bachcha 0 (1), cookie 0 (1):** 1, 1 se kam nahi. Khush, count 1. Dono aage.
 >
-> *Pehle yahan fisla tha:* cookie chhoti pade to `i++` bhi (bachcha wait nahi kiya) · `s[j] > g[i]` (barabar size chhooti)
+> **bachcha 1 (2), cookie 1 (2):** khush, count 2. Dono aage.
+>
+> **bachcha 2 (4), cookie 2 (3):** 3 < 4, cookie chhoti. Bachcha khush nahi.
+> Ab kaun aage badhe: bachcha, cookie, ya dono? Ye cookie aage kisi ke kaam ki? Aur bachcha 2 agli cookie (5) se khush ho sakta?
+>
+> **Dekha?** Har round pe ek hi sawaal: ye cookie is bachche ke liye kaafi hai?
+> Yahan dono array chhote se bade the. g = `[10, 9, 8, 7]`, s = `[5, 6, 7, 8]` jaisa ulta mile to pehle kya karoge?
+> Aur 7 ki cookie 7 bhookh wale ko (cookie 0 jaisa barabar): shart me barabar aayega ya nahi?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> cookie chhoti pade to `i++` bhi (bachcha wait nahi kiya) · `s[j] > g[i]` (barabar size chhooti)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -114,31 +120,39 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > - [3,2,1,0,4]: max ghoom-phir ke 3 pe hi. i = 4 pe for loop pahuncha hai, max nahi. i max se aage nikal gaya to return false.
 > - pattern pehle se dimaag me tha tabhi nikla. DP se seedha for loop invent karna mere liye impossible.
 >
-> **Arpan bhai, copy nikaal.** Ye array bana: `[3, 2, 1, 0, 4]` (khaane 0 se 4, har number = us khaane se zyada se zyada kitne kadam)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** khaana 0 se shuru, har khaane se utne ya kam kadam kood sakte. Aakhri khaane tak pahunch sakte ho? haan / na.
-> e.g. `[2, 0, 0]`: 0 se 2 kadam -> khaana 2 (aakhri) -> true.
->
-> **2. FARTHEST wala for loop: maxReach = ab tak sabse door kaunsa khaana pahunch me (shuru 0).** Ab loop chala, i = 0 se aage. Har i pe:
-> - pehle dekh: khaana i tak pahunch bhi sakte? nahi to wahin false
-> - i se kitna door ja sakte, maxReach badhao
->
-> Har i ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana (har number = us index se zyada se zyada kitne kadam):
 >
 > ```
-> i (nums[i]) | i tak pahunche? | i se kahan tak | maxReach (is line ke baad)
-> ------------+-----------------+----------------+--------------------------
->             |                 |                |
->             |                 |                |
+> index:  0  1  2  3  4
+> nums :  3  2  1  0  4
 > ```
 >
-> **3.** i = 1 wali line: nums[1] = 2 matlab 2 KADAM. maxReach me 2 likha ya kuch aur? Khaana 1 se 2 kadam = kaunsa khaana? `[1, 1, 1]` pe maxReach me sirf nums[i] liya to jawab kya aata? Sahi true.
+> **Sawaal:** index 0 se shuru, har index se utne ya kam kadam kood sakte. Aakhri index tak pahunch sakte ho? haan / na.
+> Jawab false hona chahiye: sab raaste index 3 (value 0) pe atakte, 4 tak koi nahi.
 >
-> **4.** i = 4 pe ruk: pehle maxReach badha diya, PHIR "i tak pahunche?" jaancha: kya hua, jawab kya aaya? Khaana 4 tak sach me pahunch sakte the?
+> **Chal, saath chalte hain.** Har index pe dekh, yahan se sabse door kaunsa index:
 >
-> **5.** Jawab likh. Ab neeche code se mila.
+> **index 0:** 3 kadam -> index 3 tak.
 >
-> *Pehle yahan fisla tha:* `max(maxReach, nums[i])` (kadam ko index maana) · `i > maxReach` check update ke baad (na pahunche index ka jump gina)
+> **index 1:** 2 kadam -> index 1 + 2 = 3 tak. Ab tak sabse door 3.
+>
+> **index 2:** 1 kadam -> index 3. Sabse door ab bhi 3.
+>
+> **index 3:** 0 kadam. Kahin nahi. Sabse door 3.
+>
+> **index 4:** 4 kadam. Par index 4 tak sach me pahunche bhi? Sabse door to 3 tha. Iske 4 kadam gin loge to?
+>
+> **Dekha?** Har index pe ek hi sawaal: kya main yahan tak pahunch bhi sakta, aur yahan se sabse door kahan tak.
+> Iske liye ek hi number yaad rakhna kaafi: kaunsa?
+> Index 4 pe "pahunche?" ki jaanch pehle karoge ya sabse door badhane ke baad? Aur index 1 ke "2 kadam" ko seedha 2 likh dete (index nahi) to?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `max(maxReach, nums[i])` (kadam ko index maana) · `i > maxReach` check update ke baad (na pahunche index ka jump gina)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -200,32 +214,30 @@ upar JUMP GAME ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[2, 3, 0, 1, 4]` (khaane 0 se 4, har number = us khaane se zyada se zyada kitne kadam)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** khaana 0 se aakhri tak KAM SE KAM kitni chhalaang? Pahunchna pakka hai.
-> e.g. `[1, 2, 3]`: 0 -> 1 -> 2 (aakhri) -> 2 chhalaang.
->
-> **2. Ek chhalaang = ek RANGE [l, r]: jitne khaane ek chhalaang me pahunch me aaye, sab ek saath. Shuru range sirf khaana 0 (l = r = 0), jumps = 0.** Ab loop chala, jab tak r aakhri khaane tak na pahunche. Har chhalaang pe:
-> - range l..r ke har khaane se sabse door kahan tak (farthest)
-> - agli range: purani ke theek baad se farthest tak
-> - jumps +1
->
-> Har chhalaang ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye array bana (har number = us index se zyada se zyada kitne kadam):
 >
 > ```
-> jumps | l | r | range ke khaane | farthest | naya l, r
-> ------+---+---+-----------------+----------+----------
->       |   |   |                 |          |
->       |   |   |                 |          |
+> index:  0  1  2  3  4
+> nums :  2  3  0  1  4
 > ```
 >
-> **3.** Range ki jagah har khaane pe jumps +1 kiya: is array pe kitna aata? Sahi kitna?
+> **Sawaal:** index 0 se aakhri index tak KAM SE KAM kitni chhalaang? Pahunchna pakka hai.
+> Jawab 2 hona chahiye: 0 -> 1 -> 4.
 >
-> **4.** Range ki jagah sirf r se koodta (`r = r + nums[r]`): isi array pe r kahan-kahan jaata? Kahin atakta?
+> **Chal, saath chalte hain.** Har chhalaang me kaun-kaun se index pahunch me aate, wo dekh:
 >
-> **5.** `[0]` pe: loop chalta bhi? jumps kitna?
+> **shuru:** index 0 pe khade. 0 chhalaang.
 >
-> **6.** jumps likh. Ab neeche code se mila.
+> **chhalaang 1:** index 0 se 2 kadam: index 1 bhi, index 2 bhi. Dono ek hi chhalaang ki pahunch.
+>
+> **chhalaang 2:** index 1 se 3 kadam -> index 4. Index 2 se 0 kadam -> kahin nahi. Index 4 = aakhri. 2 chhalaang.
+> Index 1 aur 2 pe alag-alag chhalaang gini, ya dono ek saath? Har index pe +1 karte to kitna aata?
+>
+> **Dekha?** Har chhalaang pe ek hi sawaal: abhi ki pahunch (ek range) ke har index se sabse door kahan tak, wahi agli range.
+> Range ke liye kitne number yaad rakhoge, aur agli range kahan se shuru hogi?
+> Aur `[0]` (pehle se hi aakhri pe khade) pe loop chalega bhi?
+>
+> **Ab code likh, neeche wale code se mila.**
 
 **CODE**
 ```cpp
@@ -277,33 +289,36 @@ upar / pichhle hisse ke MERGE INTERVALS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Number line bana aur ye daande khinch: `[[1,2], [2,3], [3,4], [1,3]]` (har daanda = [shuru, end])
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** kam se kam kitne daande HATAO ki bache hue me koi do overlap na karein. Sirf chhoona (2 pe ek khatam, usi pal doosra shuru) overlap nahi.
-> e.g. `[[1,2], [1,2]]`: dono ek saath -> ek hatao -> 1.
->
-> **2. Pehle SORT shuru pe. start = abhi rakha hua daanda, end = agla candidate. count = kitne hataye.** Ab loop chala, candidate pe aage badh. Har candidate pe:
-> - rakhe hue se takraata nahi? -> candidate ab rakha hua, agla candidate
-> - takraata -> ek hatana hi padega, count +1; dono me se kaunsa rakhna, step 3; agla candidate
->
-> Har round ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Number line bana aur ye intervals khinch (har ek = [shuru, end]):
 >
 > ```
-> rakha hua | candidate | takraav? | count | ab kaun rakha?
-> ----------+-----------+----------+-------+---------------
->           |           |          |       |
->           |           |          |       |
+> index    :  0        1      2
+> intervals:  [1,100]  [2,3]  [3,4]
 > ```
 >
-> **3.** `[[1,100], [2,3], [3,4]]` pe chala: takraav pe hamesha pehle wala (rakha hua) hi rakha to count kitna aaya? Kaunsa rakhte to kam hatana padta? Dono daando me kya dekh ke chunoge?
+> **Sawaal:** kam se kam kitne intervals HATAO ki bache hue me koi do overlap na karein. Sirf chhoona (ek ka end = doosre ka shuru) overlap nahi.
+> Jawab 1 hona chahiye: [1,100] hatao, [2,3] aur [3,4] sirf 3 pe chhoote.
 >
-> **4.** `[[1,2], [2,3]]`: 2 pe sirf chhoote. "takraata nahi" ki shart `rakhe ka end < candidate ka shuru` likhi to count kitna? Sahi kitna?
+> **Chal, saath chalte hain.** Shuru ke kram me (yahan pehle se laga hai) ek rakha hua interval aur agla candidate dekh:
 >
-> **5.** Is copy wale input pe ek saath sabse zyada kitne daande chal rahe (MEETING ROOMS II jaisa)? Aur hatane kitne pade? Sawaal kaunsa maangta?
+> **index 0:** [1,100]. Rakha.
 >
-> **6.** count likh. Ab neeche code se mila.
+> **index 1:** [2,3]. [1,100] se takraata. Ek hatana hi padega, count 1. Maan lo [1,100] hi rakha.
 >
-> *Pehle yahan fisla tha:* LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab (sawaal "kitne HATAO") · no-overlap check `<` (chhoona takraav gina) · overlap pe blindly `start` wala rakha (END compare nahi)
+> **index 2:** [3,4]. [1,100] se phir takraaya, count 2.
+> Par index 1 pe [2,3] rakhte to [3,4] sirf 3 pe chhoota, count 1 hi rehta. Takraav pe dono me se kise rakhna tha, aur kya dekh ke: shuru ya end?
+>
+> **Dekha?** Har interval pe ek hi sawaal: rakhe hue se takraata hai? Takraaya to ek gaya, bacha kaun.
+> Iske liye kitne pointer chahiye?
+> Index 2 pe 3 aur 3 barabar: takraav ginoge? Aur MEETING ROOMS II jaisa "ek saath kitne chal rahe" ginte to yahan kya aata, sawaal wo maangta hai?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab (sawaal "kitne HATAO") · no-overlap check `<` (chhoona takraav gina) · overlap pe blindly `start` wala rakha (END compare nahi)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -361,31 +376,41 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Gol ghera bana, 5 pump (0 se 4): gas = `[5, 1, 2, 3, 4]`, cost = `[4, 4, 1, 5, 1]` (pump i pe gas[i] petrol milta, agle pump tak jaane me cost[i] lagta)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** kis pump se khaali tank shuru karke poora chakkar laga sakte, tank kabhi minus na ho? Wo pump lautao, na ho sake to -1.
-> e.g. pump 0 se: tank 5 - 4 = 1, pump 1 pahunche. Wahan 1 + 1 - 4 = -2 -> pump 2 tak nahi pahunche.
->
-> **2. Tank (meriGaddiKaTank) chala ke dekh: jahan tank minus hua, us start se aage nahi ja sakte -> tank khaali karke naya start.** start = 0, tank = 0. Ab loop chala, pump pe aage badh. Har pump i pe:
-> - tank me gas[i] - cost[i] jodo
-> - tank minus? -> is start se nahi hoga: tank 0, naya start (kaunsa, step 3)
->
-> Har pump ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Gol ghera bana, 5 pump (pump i pe gas[i] petrol milta, agle pump tak jaane me cost[i] lagta):
 >
 > ```
-> i | gas - cost | tank | minus? | start
-> --+------------+------+--------+------
->   |            |      |        |
->   |            |      |        |
+> index:  0  1  2  3  4
+> gas  :  5  1  2  3  4
+> cost :  4  4  1  5  1
 > ```
 >
-> **3.** i = 1 pe tank minus hua. Naya start pump 1 rakha: pump 1 se chal ke dekh, pehla kadam (1 - 4) bhi poora hota? Naya start kaunsa hona chahiye?
+> **Sawaal:** kis pump se khaali tank shuru karke poora chakkar laga sakte, tank kabhi minus na ho? Wo index lautao, na ho sake to -1.
+> Jawab 4 hona chahiye.
 >
-> **4.** gas = `[2, 3, 4]`, cost = `[3, 4, 3]` pe isi tarah chala: ant me kaunsa start bacha? Us pump se chakkar sach me poora hota? Chakkar mumkin hai bhi ya nahi, ye kis hisaab se pata chalega, aur wo hisaab bhi reset karta to?
+> **Chal, saath chalte hain.** Index 0 se shuru, tank me gas - cost jodta ja:
 >
-> **5.** Jawab likh. Ab neeche code se mila.
+> **index 0:** 5 - 4 = +1. Tank 1.
 >
-> *Pehle yahan fisla tha:* reset pe `index = i` (fail wala hi start) · `total` bhi reset (possible? ka hisaab gaya)
+> **index 1:** 1 - 4 = -3. Tank -2. Minus! Index 0 se shuru karke index 2 tak nahi pahunche. Naya start kaunsa: index 1 (jahan fail hua) ya uske aage?
+>
+> **index 2:** khaali tank se: 2 - 1 = +1. Tank 1.
+>
+> **index 3:** 3 - 5 = -2. Tank -1. Phir minus, phir naya start.
+>
+> **index 4:** khaali tank se: 4 - 1 = +3. Tank 3. Start bacha index 4.
+> Ab pakka kaise ki index 4 se poora chakkar hota bhi hai, bina dobara ghoome? Saare gas - cost ka jod kitna aaya?
+>
+> **Dekha?** Har index pe do sawaal: abhi ke start se tank minus to nahi hua, aur poore chakkar ka hisaab kya.
+> Dono ke liye do alag jod chahiye: kaunsa minus pe reset hoga, kaunsa kabhi nahi?
+> gas = `[2, 3, 4]`, cost = `[3, 4, 3]` pe ant me jo start bachta, usse chakkar hota hai?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> reset pe `index = i` (fail wala hi start) · `total` bhi reset (possible? ka hisaab gaya)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -449,34 +474,35 @@ tasks=[A,A,A,B,B,B], n=2
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye kaam likh: `[A, C, A, B, D, B]`, n = 1 (har kaam 1 unit time)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** ek hi kaam dobara karne se pehle beech me kam se kam n unit (koi aur kaam ya khaali baithna). Saare kaam me kam se kam kul kitna time (khaali milake)?
-> e.g. `[A, A]`, n = 2: A _ _ A -> 4 unit.
->
-> **2. Sabse zyada aane wale kaam (maxFreq) ka DHAANCHA: A _ A _ A ... , beech ke GADDE baaki kaamon se bharo.** Har kaam ki ginti nikaal. Phir:
-> - sabse zyada wala kaam, uska dhaancha bana, gadde gin, khaali slot gin (har gadde me n slot)
-> - baaki har kaam se khaali slot bharo
-> - jitne khaali bache, kul time = kaam + khaali
->
-> Baaki har kaam ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye kaam likh, n = 2 (har kaam 1 unit time):
 >
 > ```
-> kaam | ginti | kitne slot bhare | khaali bache
-> -----+-------+------------------+-------------
->      |       |                  |
->      |       |                  |
+> tasks:  A  A  A  B  C
 > ```
 >
-> **3.** Gadde kitne? `A _ _ A _ _ A` me gin. Aakhri A ke baad bhi gadda gin liya (gadde = maxFreq): `[A, A, A, B, B, B]`, n = 2 pe kitna aaya? Sahi 8.
+> **Sawaal:** ek hi kaam dobara karne se pehle beech me kam se kam n unit (koi aur kaam ya khaali baithna). Saare kaam me kam se kam kul kitna time (khaali milake)?
+> Jawab 7 hona chahiye: `A B C A _ _ A`.
 >
-> **4.** Isi `[A, A, A, B, B, B]`, n = 2 pe: B ki 3 copy, gadde 2. B ek gadde me kitni copy daal sakta (apna gap bhi to chahiye)? Kitne slot bhare?
+> **Chal, saath chalte hain.** Pehle har kaam gin: A 3, B 1, C 1. Sabse zyada A.
 >
-> **5.** Copy wale input pe ant me khaali slot minus aaya: `kaam + khaali` hi lautaya to kitna? 6 kaam itne time me ho sakte? Minus ka matlab kya?
+> **A:** A teen baar, beech me 2-2 ka gap: `A _ _ A _ _ A`.
 >
-> **6.** Jawab likh. Ab neeche code se mila.
+> **B:** pehle gap me: `A B _ A _ _ A`.
 >
-> *Pehle yahan fisla tha:* `gadde = maxFreq` (`n * maxFreq`, aakhri A ke baad gadda) · idle negative pe bhi `size + idle` (length jeetti)
+> **C:** `A B C A _ _ A`. 2 khaali bache. 5 kaam + 2 khaali = 7.
+> Gap (gadde) kitne the? Aakhri A ke baad gadda kyun nahi? Aur shuru me khaali slot kitne the?
+>
+> **Dekha?** Har kaam pe ek hi sawaal: is kaam ki copies kitne gaddo me ghus sakti, aur kitne khaali bache.
+> Ek gadde me ek kaam ki kitni copy ja sakti (uska apna gap bhi to chahiye)? `[A, A, A, B, B, B]`, n = 2 me B ki 3 copy, gadde 2: kitne bhare?
+> Aur `[A, C, A, B, D, B]`, n = 1 me khaali slot minus ho jaate: tab kul time kya?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `gadde = maxFreq` (`n * maxFreq`, aakhri A ke baad gadda) · idle negative pe bhi `size + idle` (length jeetti)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -531,30 +557,31 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh, har akshar ke neeche uska index: `"abac"` (0 se 3)
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** string ko zyada se zyada tukdon me kaat, shart: har akshar sirf EK tukde me aaye. Har tukde ki lambai lautao, kram me.
-> e.g. `"aab"`: a dono pehle 2 me, b alag -> "aa" | "b" -> `[2, 1]`.
->
-> **2. Upar JUMP GAME II wali chaal: tukda i se shuru, uska end aage khinchta jaata.** Ab loop chala. Har j pe:
-> - s[j] string me AAKHRI baar kahan aata? tukda kam se kam wahan tak
-> - zaroorat ho to tukde ka end aage khiska
-> - j end tak pahuncha -> tukda kaat, lambai likh, agla tukda j + 1 se
->
-> Har j ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye string likh:
 >
 > ```
-> j | s[j] | s[j] ka aakhri | end | tukda kata? (lambai)
-> --+------+----------------+-----+---------------------
->   |      |                |     |
->   |      |                |     |
+> index:  0  1  2  3  4
+> s    :  a  b  a  b  c
 > ```
 >
-> **3.** "s[j] ka aakhri" har baar string me aage dhoond ke nikaala: lambi string pe kitna kaam? Loop se PEHLE hi kya bana ke rakh lo ki turant mil jaaye?
+> **Sawaal:** string ko zyada se zyada tukdon me kaat, shart: har akshar sirf EK tukde me aaye. Har tukde ki lambai lautao, kram me.
+> Jawab `[4, 1]` hona chahiye: "abab" | "c".
 >
-> **4.** `"abca"` (sahi `[4]`) pe end ko seedha s[j] ka aakhri bana diya (bada wala rakhe bina): j = 1 pe b ka aakhri kahan, end kitna bana? Tukda kahan kata, ans kya aaya?
+> **Chal, saath chalte hain.** Har index pe dekh, ye akshar string me AAKHRI baar kahan aata, tukda kam se kam wahan tak:
 >
-> **5.** ans likh. Ab neeche code se mila.
+> **index 0:** a. a aakhri baar index 2 pe. Tukda kam se kam 2 tak.
+>
+> **index 1:** b. b aakhri baar index 3 pe. b ko bhi isi tukde me rehna hai: tukda 3 tak khincha.
+>
+> **index 2:** a. a ka aakhri to 2 hai. Tukde ka end 2 kar diya to? b index 3 pe phir aata hai. End kaunsa rakhna: a ka 2 ya pehle wala 3?
+>
+> Ab index 3 aur 4 khud chala, tukde kaat.
+>
+> **Dekha?** Har index pe ek hi sawaal: is akshar ki aakhri jagah kahan, aur tukda kahan tak khinchna.
+> "Aakhri jagah" har baar string me aage dhoondhoge, ya loop se pehle kuch bana ke rakhoge?
+> Tukda kaatne ka pal kaunsa (index 3 pe kya dikhega)? Upar JUMP GAME II me range ka end kaise khinchta tha?
+>
+> **Ab code likh, neeche wale code se mila.**
 
 **CODE**
 ```cpp

@@ -50,41 +50,38 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye calls ek-ek karke chala: `put("a",1)  put("b",2)  put("a",5)  get("a")  size()  remove("b")  get("b")`
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** apna map: put = key nayi to jodo, purani to sirf VALUE badlo (dohri key nahi). get = value, na ho to -1. remove = key hatao. size = kitni key.
-> e.g. `put("x",1) put("x",2)`: x ek hi baar, value 2 -> size 1.
->
-> **2. Buckets ka array (cap = 16 khaane, sab khaali), har khaane me ek CHAIN (linked list). key ka khaana = hash(key) % cap.** Maan lo "a" aur "b" dono ek hi khaane me gaye (collision), taaki chain dikhe. count = 0. Har call pe:
-> - key ka khaana nikaal
-> - put: chain pe ungli chala; key mili -> value badlo; chain khatam -> aakhir me naya node jodo, count +1
-> - get: chain pe chala, mili to value, warna -1
-> - remove: chain pe chala (curr, aur uske peeche prev); mili -> peeche wale ko aage wale se jodo, count -1
->
-> Har call ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye calls ek-ek karke chala:
 >
 > ```
-> call | khaana | chain (head se) | count | lautaya
-> -----+--------+-----------------+-------+--------
->      |        |                 |       |
->      |        |                 |       |
+> put("a",1)  put("b",2)  put("a",5)  get("a")  size()  remove("b")  get("b")
 > ```
 >
-> remove("b") ki har ungli ki ek line:
+> **Sawaal:** apna map: put = key nayi to jodo, purani to sirf VALUE badlo (dohri key nahi). get = value, na ho to -1. remove = key hatao. size = kitni key.
+> Jawab: get("a") = 5, size = 2, aakhri get("b") = -1.
 >
-> ```
-> curr | prev | key mili? | kaun kisse juda | phir prev, curr kahan?
-> -----+------+-----------+-----------------+-----------------------
->      |      |           |                 |
-> ```
+> **Chal, saath chalte hain.** 16 bucket ka array, har bucket me ek chain (linked list), bucket = hash(key) % 16. Maan lo "a" aur "b" dono ek hi bucket me gaye, taaki chain dikhe:
 >
-> **3.** put("a",5) wali line pe ruk: a mili, value 5 kar di. Ab ungli wahin roki ya chain pe aage chalti rahi? Chalti rahi to b pe pahunchi, b ke aage NULL: wahan kya jud jaata, count kitna hota?
+> **put("a",1):** bucket khaali. a hi chain ka head. count 1.
 >
-> **4.** remove("b") me: prev shuru me kahan (head ke peeche koi nahi)? a pe key nahi mili, prev ko aage kaise khiskaoge? `prev = prev->next` likha to prev abhi kya hai, uska next kya?
+> **put("b",2):** chain pe ungli: a pe key nahi mili, aage NULL. b aakhir me juda: a -> b. count 2.
 >
-> **5.** Aakhri get("b") aur size likh. Ab neeche code se mila.
+> **put("a",5):** ungli pehle hi node pe: a mil gaya, value 5. Ab ungli aage chalti rahi to b ke baad NULL pe kya ho jaata, count kitna?
 >
-> *Pehle yahan fisla tha:* put me key MILI, update kiya par `return` nahi (end pe duplicate node) · remove me `prev = prev->next` (NULL->next crash)
+> **get("a"), size():** 5, 2.
+>
+> **remove("b"):** ungli (curr) a pe, uske peeche koi nahi. a pe key nahi mili, curr b pe aaya. b hatane ke liye a ko b ke aage wale se jodna hai: a kahan se milega?
+>
+> **Dekha?** Har call pe ek hi kaam: key ka bucket nikaal, chain pe ungli chala, key mili ya chain khatam.
+> put me key milte hi kya karoge? remove me peeche wala node (prev) curr ke saath-saath kaise khiskega, jab shuru me peeche koi hai hi nahi (`prev = prev->next` likha to)?
+> Aur pehle hi node pe key mil jaati (peeche koi nahi) to kisko badalna padega?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> put me key MILI, update kiya par `return` nahi (end pe duplicate node) · remove me `prev = prev->next` (NULL->next crash)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -196,33 +193,37 @@ upar HASHMAP ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye calls ek-ek karke chala: `add("apple")  add("banana")  add("apple")  contains("apple")  size()  remove("apple")  contains("apple")`
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** apna set: sirf key, value nahi. add = key daalo, par dohri nahi. contains = hai to true. remove = hatao. size = kitni key.
-> e.g. `add("a") add("a")`: a ek hi baar -> size 1.
->
-> **2. Upar HASHMAP wala hi dhaancha: buckets ka array, har khaane me chain, khaana = hash(key) % cap.** Maan lo "apple" aur "banana" ek hi khaane me, taaki chain dikhe. sz = 0. Har call pe:
-> - key ka khaana nikaal
-> - add: chain pe chala; key mili -> kya karna, step 3; chain khatam -> aakhir me naya node, sz +1
-> - contains: chain pe chala, mili to true, warna false
-> - remove: chain pe chala (curr aur prev); mili -> peeche wale ko aage wale se jodo, sz -1
->
-> Har call ki ek line bhar:
+> **Arpan bhai, copy nikaal.** Ye calls ek-ek karke chala:
 >
 > ```
-> call | chain (head se) | key mili? | sz | lautaya
-> -----+-----------------+-----------+----+--------
->      |                 |           |    |
->      |                 |           |    |
+> add("apple")  add("banana")  add("apple")  contains("apple")  size()  remove("apple")  contains("apple")
 > ```
 >
-> **3.** Doosre add("apple") pe ruk: apple chain me mil gayi. Ab kya karoge? Chain pe aage chalte rahe to aakhir me kya jud jaata, sz kitna?
+> **Sawaal:** apna set: sirf key, value nahi. add = key daalo, par dohri nahi. contains = hai to true. remove = hatao. size = kitni key.
+> Jawab: contains("apple") = true, size = 2, remove ke baad contains("apple") = false.
 >
-> **4.** Isi chain pe remove("banana") hota: curr apple pe key nahi mili, prev ko aage kaise khiskaoge? `prev = prev->next` likha to prev abhi kya hai, uska next?
+> **Chal, saath chalte hain.** Upar HASHMAP wala hi dhaancha: bucket ka array, har bucket me chain. Maan lo "apple" aur "banana" ek hi bucket me:
 >
-> **5.** Aakhri contains("apple") aur sz likh. Ab neeche code se mila.
+> **add("apple"):** bucket khaali. apple head. sz 1.
 >
-> *Pehle yahan fisla tha:* remove me `prev = prev->next` (prev NULL, crash)
+> **add("banana"):** apple pe key nahi mili, aage NULL. banana aakhir me juda: apple -> banana. sz 2.
+>
+> **add("apple"):** pehle hi node pe apple mil gaya. Set me dohri nahi chahiye, aur badalne ko value bhi nahi. Ab kya karoge?
+>
+> **contains("apple"), size():** true, 2.
+>
+> **remove("apple"):** apple head hai, peeche koi nahi. Ise hataya to bucket ka head kaun banega?
+>
+> **Dekha?** HashMap wala hi chakkar: bucket, chain, ungli. Bas add me key mil jaaye to kya karna, ye naya.
+> remove me prev curr ke peeche-peeche kaise chalega? banana hatana hota to curr apple pe nahi mila, aur prev abhi NULL hai: `prev = prev->next` likha to?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> remove me `prev = prev->next` (prev NULL, crash)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -331,38 +332,39 @@ VISUAL:                     Node = | key | val | prev | next |
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** cap = 2. Ye calls ek-ek karke chala: `put(1,100)  put(2,200)  get(1)  put(3,300)  get(2)`
->
-> **1. Pehle sawaal dekh, kya maang raha hai:** cache me sirf cap jitni key. Bhar gaya aur nayi key aayi to wo key hatao jise sabse LAMBE samay se haath nahi lagaya (**LRU** = least recently used). get bhi "haath lagana" hai. get aur put dono O(1).
-> e.g. cap 2: put(1) put(2) get(1): ab sabse purana 2 hai (1 ko abhi chhua).
->
-> **2. Do cheez: map (key -> list ka node, dhoondhna O(1)) + doubly list (kram). List: `[HEAD] <-> [TAIL]`, dono nakli. Taaza HEAD ke paas, purana TAIL ke paas.** Har call pe:
-> - get: map me hai? -> node list se nikaal, HEAD ke turant baad laga (taaza), value lautao; nahi to -1
-> - put, key pehle se: value badlo, node ko taaza karo
-> - put, nayi key: bhara hai? -> TAIL ke paas wala (sabse purana) list se bhi hatao, map se bhi. Phir naya node HEAD ke baad, map me likh
->
-> Har call ki ek line bhar:
+> **Arpan bhai, copy nikaal.** cap = 2. Ye calls ek-ek karke chala:
 >
 > ```
-> call | map me? | bhara? | kaun nikla | list (HEAD -> TAIL) | map keys | lautaya
-> -----+---------+--------+------------+---------------------+----------+--------
->      |         |        |            |                     |          |
->      |         |        |            |                     |          |
+> put(1,100)  put(2,200)  get(1)  put(3,300)  get(2)
 > ```
 >
-> **3.** put(3,300) wali line pe ruk: TAIL ke paas kaun nikla? Use map se hatane ke liye `mp.erase(node->val)` diya: map se kya hata? Phir get(2) kya lautata, sahi kya?
+> **Sawaal:** cache me sirf cap jitni key. Bhar gaya aur nayi key aayi to wo key hatao jise sabse LAMBE samay se haath nahi lagaya (**LRU** = least recently used). get bhi "haath lagana" hai. get aur put dono O(1).
+> Jawab: get(1) = 100, get(2) = -1 (put(3) pe 2 nikal gaya).
 >
-> **4.** HEAD ke baad node lagate waqt pehle `head->next = node` likh diya. Ab node->next me kya daaloge? Jo node pehle HEAD ke baad tha, wo ab kaise milega? Kis cheez ko pehle pakad ke rakhna tha?
+> **Chal, saath chalte hain.** Har call ke baad kram likh: taaza left, purana right:
 >
-> **5.** Key hai ya nahi, ye `if (mp[5])` se jaancha (5 kabhi daala hi nahi): map me ab kya ban gaya, mp.size() kitna? "bhara?" wala hisaab sahi rahega?
+> **put(1,100):** kram [1].
 >
-> **6.** `put(1,100) put(2,200) put(1,10) put(3,300) get(1)` pe chala: put(1,10) me node ko sirf HEAD ke baad laga diya, purani jagah se nikaala nahi. Teer bana ke dekh: put(3,300) pe TAIL ke paas kaun mila, get(1) kya deta? Sahi 10.
+> **put(2,200):** kram [2, 1]. 1 ab purana.
 >
-> **7.** Constructor me `int cap = capacity;` likha: class wala cap kya reh gaya?
+> **get(1):** 100 lautaya. 1 ko chhua, to 1 beech se utha ke left: kram [1, 2].
 >
-> **8.** Saare lautaye likh. Ab neeche code se mila.
+> **put(3,300):** bhar gaya (2 key). Sabse purana right wala 2 nikla. Kram [3, 1].
 >
-> *Pehle yahan fisla tha:* key check ke liye `mp[key]` (khaali entry ban jaati) · DLL rewire me seedha overwrite, `nxt` pehle nahi pakda (aage wala chhoota) · constructor me `int cap = capacity;` (naya local, shadowing) · put me key pehle se ho to sirf `addFront` (`removeNode` bhoola) · `mp.erase(lru->val)` (key se nahi)
+> **get(2):** -1.
+> get(1) pe 1 ko beech se nikaal ke left lagaya, put(3) pe right wala nikaala. Dono O(1) me kaise? Key se uski jagah turant kaise mile, aur beech se nikaal ke left kaise lage?
+>
+> **Dekha?** Har call pe do sawaal: key kahan hai (turant), aur kram me sabse taaza / sabse purana kaun. Ek DS dono nahi deta: kaunse do milke?
+> Kram wali list me beech se nikaalne ke liye node ko apne aage AUR peeche wale dono pata hone chahiye: kaunsi list?
+> Aur put(3) pe nikaalte waqt map se kya hataoge: key 2 ya value 200? Aur put(1,10) jaisi purani key aaye to node ko purani jagah se nikaaloge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> key check ke liye `mp[key]` (khaali entry ban jaati) · DLL rewire me seedha overwrite, `nxt` pehle nahi pakda (aage wala chhoota) · constructor me `int cap = capacity;` (naya local, shadowing) · put me key pehle se ho to sirf `addFront` (`removeNode` bhoola) · `mp.erase(lru->val)` (key se nahi)
+>
+> </details>
 
 **CODE**
 ```cpp
