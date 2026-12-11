@@ -412,8 +412,8 @@ nahi (LeetCode bhi time poora hone pe theek karta). Happy New Year film ka board
 upar. Rassi jaisa: chhoti baandhi, phir badi, dheere-dheere apne aap lambi.
 **Contest me aage-peeche (Arpan):** contest chal raha ho to "aage ke 5, peeche ke 5" ka alag feature ka matlab nahi; rank hilti rahegi,
 ye sabko pata. Contest poora hua to board bana, usme upar-neeche wale apne aap. (Game alag: chalta rehta, wahan aage-peeche har waqt, kadam 6.)
-Chalte contest me Arpan ne khatam kiya to bhi dikhana ho: dabbe **score ki range se** baanto (naam shehar ke: Bangalore = 10,000 wali range,
-Mumbai = 50,000, Delhi = 5,000). Har desh ka coordinator har dabbe pe thappa lagata ki isme kahan se kahan tak; US, Europe same. Arpan 5200 ke
+Chalte contest me Arpan ne khatam kiya to bhi dikhana ho: dabbe **rank ki range se** baanto (Bangalore wale bachchon ki rank 10,000 range pe,
+Mumbai 50,000, Delhi 5,000; ek dabbe me kai range ho sakti). Har desh ka coordinator har dabbe pe thappa lagata ki isme kahan se kahan tak; US, Europe same. Arpan 5200 ke
 aas-paas, to seedha Delhi, New York, Stockholm wale dabbe; Bangalore, Mumbai ko poochha bhi nahi. Wahan se upar ke 10, neeche ke 10, Arpan beech me.
 Ye andaze wali rank, galat hogi; rank sirf time se nahi, galat jawab / retry bhi ginte (pehle khatam par 3 galat < 1 minute baad bina galti).
 Sabka khatam hote-hote rank theek, asli rank contest poora hone pe.
@@ -443,7 +443,7 @@ likha hai, wahan se dobara bhar do.
 **Asli naam:** clone = Redis replica (primary gira to replica primary banti, failover). Teeno gaye to DB = sach, Redis
 wahan se rebuild.
 
-**Aur neeche (kitni consistency chahiye, uske hisaab se kitni copy):** Redis ki copy saath; peeche job Redis se DB me likhti rahe (contest ka data nahi khona). Bilkul pakka chahiye
+**Aur neeche (kitni consistency chahiye, uske hisaab se kitni copy):** Redis ki copy saath; peeche job Redis se DB me likhti rahe (contest ka data nahi khona); Redis gaya to aakhri kuch minute ki dikkat ho sakti. Bilkul pakka chahiye
 to pehle parchi, phir Redis, phir 2-3 copy; thoda chhoot sakta to ek Redis + ek copy. **Asli naam:** replica, DB sach,
 log / outbox (DB ki table), consistency ka faisla.
 

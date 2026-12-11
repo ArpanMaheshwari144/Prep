@@ -249,7 +249,7 @@ Bech diya, mere paas zero, copy ko kaha apne zero kar le. Ab Mohan aaya, bola 10
 
 RAM me kyun rakh raha, sabko kisi permanent dabbe me rakh lo. Wo dheema pade to us dabbe ki 3-4 copy bana ke rakh lo, kal gira to doosri ya teesri copy hai.
 
-Kaata-jodi RAM me rakhna mujhe galat lag raha, kaata-jodi main DB me, primary DB me. Zyada bheed hai, zyada writes hain, to DB ko alag-alag shard kar do. Ye paise ki cheez hai, RAM me karna risky hai, RAM udi to kya karoge.
+Kaata-jodi RAM me rakhna mujhe galat lag raha, kaata-jodi main DB me, primary DB me. Zyada bheed hai, zyada writes hain, to DB ko alag-alag shard kar do. Ye paise ki cheez hai, RAM me karna risky hai, RAM udi to kya karoge. Ya phir chalo, RAM me rakh bhi dete hain, to main DB me tab likho jab sauda poora ho jaaye. RAM me ho ya kahin bhi, mujhe farak nahi padta, jab sab DB me bhi hai to theek hai.
 
 Humne upar numbers discuss nahi kiye; numbers dekho to itni bheed nahi aati ki ek shard ya ek thread jhel na paaye.
 Aur adhoora order: bag pack kar raha, saara saamaan aaya nahi, to poora bag khaali karo aur dobara jamao. Subah ek parchi banayi, Bangalore ja raha, 10 kapde rakhne hain, 5 ye, 3 ye. Jo rakha us pe tick, to-do ki tarah. Bag se nikaalna ho to sab hata do, par wo parchi mere paas utni ki utni hai. Wo parchi dekh ke dobara jama lo.

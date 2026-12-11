@@ -89,7 +89,7 @@ API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas
 
 **▸ Arpan (API)**
 
-"Koi khaas API nahi. WebSocket ki zaroorat nahi, kuch khula nahi rehta. Lat / long jaata hai, aas-paas ke restaurant aate hain."
+"Koi khaas API nahi. WebSocket ki zaroorat nahi, kuch khula nahi rehta. Lat / long jaata hai, aas-paas ke restaurant aate hain." (search / menu / pay ke liye; driver tracking Uber wali)
 
 &nbsp;
 

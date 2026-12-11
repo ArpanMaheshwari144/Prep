@@ -267,7 +267,8 @@ flowchart TB
 Tez chalne ko TCS ki book RAM me rakhi. 10:30 baje machine mar gayi, saare order, Arpan ka adhoora 3500 wala order
 bhi, RAM ke saath ud gaye. RAM me kyun rakh raha? Ye paise ki cheez hai, RAM udi to kya karoge. Sabko permanent dabbe
 me rakho, kaata-jodi main DB me karunga, primary DB me. Wo dheema pade to uski 3-4 copy bana ke rakho, gira to doosri
-ya teesri copy hai. Zyada bheed, zyada likhai ho to DB ko alag-alag shard kar do. Aur pehle numbers dekho: aam din
+ya teesri copy hai. Zyada bheed, zyada likhai ho to DB ko alag-alag shard kar do. Ya phir RAM me rakh bhi dete hain, to
+main DB me tab likho jab sauda poora ho; RAM ho ya kahin, farak nahi, jab sab DB me bhi hai. Aur pehle numbers dekho: aam din
 250 / sec, 9:15 pe bhi bheed saare share me bati hui, itni nahi ki ek shard ya ek thread jhel na paaye.
 
 Aur adhoora order: bag pack kar raha, saara saamaan aaya nahi, to poora bag khaali karo aur dobara jamao. Subah ek

@@ -257,7 +257,7 @@ Nahi aaya to unme se ek aadmi pakdunga: ae bhai tu idhar aa, mote register pe ja
 
 *Technical me:* "DB ki copy, padhne ke liye" = read replica, "dheemi copy chhod ke doosri pe" = timeout + retry on another replica.
 
-Isi Maan lo me aur neeche (saari copy bhi dheemi): Pehle replica se serve karne ki koshish. Wo bhi dheemi, to thodi der ke liye purani (stale) jaankari dikha do.
+Isi Maan lo me aur neeche (saari copy bhi dheemi): Pehle replica se serve karne ki koshish. Wo bhi dheemi, to thodi der ke liye purani (stale) jaankari dikha do. (Parchi mit gayi to purani kahan se: kadam 7f, doosri parchi / app cache.)
 
 Logon ko pata hi nahi ki Priya ne kya badla; Priya ne naam badla to baaki refresh karein to purana naam dikhega, koi baat nahi, ye sirf Priya ko, hamare server ko aur hume pata hai.
 

@@ -161,6 +161,8 @@ Maan le railway ke paas hai: main railway ke paas gaya, meeting ki, "mujhe ek ap
 
 Isme kisi ki private information nahi, wo to Jio ke paas hogi, wo hamein chahiye bhi nahi. Unhone de di, maine list app me daal di.
 
+Ya to ye jaankari Jio de sakta hai, ya local authority (MCD, BMC). Jio ne de di to sabse badhiya (tower ID usi ke paas); nahi di to railway / local authority wala raasta.
+
 Phir kaha "kabhi tower hata ya laga to mujhe wo list bhi chahiye", wo mail pe bhejte rahenge, main app me update karta rahunga.
 
 Ab train Delhi se Jaipur chali, list se mila lunga: yahan 4 tower, yahan 5; tower ID nikaali, dekha yahan khadi, to Jaipur se abhi 25 km door.

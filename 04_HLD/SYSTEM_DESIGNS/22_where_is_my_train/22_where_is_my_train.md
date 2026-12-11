@@ -196,7 +196,8 @@ hai. Ye list app me daalni padegi, warna app chal hi nahi sakta.
 
 **Maan lo akele saalon lagenge, aur naya tower lage to list purani:** patri ke paas tower lagane ke liye permission
 leni padti, to kisi authority ke paas jaankari pehle se hogi. Railway se meeting: "kis station ke beech kitne tower,
-bas" (isme kisi ki private information nahi). List mili, app me daali; tower hata ya laga to wo mail pe bhejte rahein,
+bas" (isme kisi ki private information nahi). Jio de de to sabse badhiya (tower ID usi ke paas), warna railway / local
+authority (MCD, BMC). List mili, app me daali; tower hata ya laga to wo mail pe bhejte rahein,
 app me update.
 **Asli naam:** data partner (permission ka record), updates se list taaza (data refresh).
 

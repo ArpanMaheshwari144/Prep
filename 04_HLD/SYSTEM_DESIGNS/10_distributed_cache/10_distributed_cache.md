@@ -333,7 +333,8 @@ jawab cache me rakhe, aur 9,999 cache se le jaayein.
 
 **Maan lo saari copy dheemi:** thodi der purani jaankari dikha do; baaki logon ko pata hi nahi Priya ne kya badla, Priya ko
 UI pe "peeche update ho rahi hai". Purani jaankari local cache me 30-45 sec ki umar ke saath, taaki Redis pe bhi bheed
-na aaye. DB theek hote hi chhotu naya laaye, umar khatam, sab naya le jaayein.
+na aaye. DB theek hote hi chhotu naya laaye, umar khatam, sab naya le jaayein. (Parchi mit gayi to purani kahan se:
+kadam 7, doosri parchi / app cache.)
 **Asli naam:** serve stale (stale-while-revalidate), local cache short TTL, background refresh.
 
 **Maan lo chhotu parchi bhar laaya, ab baaki bheed ka kya:** ek request laaye, cache bhare, phir normal traffic thoda slow wapas, warna phir gire.

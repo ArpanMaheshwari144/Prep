@@ -78,7 +78,7 @@ Pehle sawaal: restaurant khud accept kare ya stock dekh ke auto-accept? (hamara:
 ~50 hazaar ek saath. Bahut bada scale nahi, isliye NoSQL / Cassandra nahi: simple Postgres (AWS RDS, 2 replica).
 Har shehar ka alag; 10-20 lakh order bhi AWS RDS sambhal leta hai.
 
-**API (Arpan):** "Koi khaas API nahi. WebSocket ki zaroorat nahi, kuch khula nahi rehta. Lat / long jaata hai, aas-paas ke restaurant aate hain."
+**API (Arpan):** "Koi khaas API nahi. WebSocket ki zaroorat nahi, kuch khula nahi rehta. Lat / long jaata hai, aas-paas ke restaurant aate hain." (search / menu / pay ke liye; driver tracking Uber wali)
 
 ```
 API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas-paas ke restaurant

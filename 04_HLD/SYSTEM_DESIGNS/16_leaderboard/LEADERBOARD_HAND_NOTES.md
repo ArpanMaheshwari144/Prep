@@ -353,7 +353,7 @@ Contest poora hua to board bana, usme upar ke 5 aur neeche ke 5 apne aap dikh ja
 
 (Farak: kadam 6 game hai, chalta rehta hai aur har match pe score badalta, wahan aage-peeche 5 har waqt dikhana alag cheez hai.)
 
-**Arpan (contest chalte waqt aage-peeche 10):** Dabbe score ki range se baanto, naam chahe shehar ke ho: Bangalore wala dabba = 10,000 wali range, Mumbai = 50,000, Delhi = 5,000.
+**Arpan (contest chalte waqt aage-peeche 10):** Dabbe rank ki range se baanto: Bangalore wale bachchon ki rank 10,000 range pe, Mumbai 50,000, Delhi 5,000; ek dabbe me kai range ho sakti.
 
 Har desh ka ek coordinator har dabbe pe thappa lagata hai ki isme yahan se yahan tak ki range hai; US aur Europe ke liye bhi same.
 
@@ -415,7 +415,7 @@ Ekdum DB pe nahi bhaagunga. Pehle koshish ki gire hi na; gira to uska clone, wo 
 
 **▸ Neeche gaye: kitni consistency chahiye, uske hisaab se kitni copy**
 
-**Arpan:** Ek Redis nahi, uski copy bhi. Peeche ek job Redis se DB me likhti rahe, contest ka data nahi khona. Kitni consistency chahiye us hisaab se: bilkul pakka to pehle parchi, phir Redis, phir 2-3 copy; thoda chhoot sakta to ek Redis + ek copy, gira to server copy se baat kar lega.
+**Arpan:** Ek Redis nahi, uski copy bhi. Peeche ek job Redis se DB me likhti rahe, contest ka data nahi khona. Redis gaya to aakhri kuch minute ki dikkat ho sakti; consistency kitni chahiye wo dekhenge. Kitni consistency chahiye us hisaab se: bilkul pakka to pehle parchi, phir Redis, phir 2-3 copy; thoda chhoot sakta to ek Redis + ek copy, gira to server copy se baat kar lega.
 
 *Technical me:* copy = Redis replica, peeche DB me likhna = DB sach (Redis wahan se dobara), pehle parchi = log / outbox (DB ki table), kitni copy = consistency ka faisla.
 

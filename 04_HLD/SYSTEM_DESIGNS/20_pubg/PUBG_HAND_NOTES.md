@@ -43,7 +43,7 @@ saath me:
  4   1 second me 500 meter                         ->  Koramangala se Whitefield namumkin: update phenk do (movement validation)
  4b  ping chhoota, server andha, Arpan mar gaya    ->  logs + users ki report se pakdo: kills radd, agle match ban (offline review)
  5   chicken dinner pe lakhon likhai, DB ghuta     ->  match me parchi, end pe line + copy, dheere DB (batch, Kafka, Cassandra)
- 5b  har coordinate kyun likhna                    ->  hacker ka pattern: parchi (Redis) aakhri jagah -> Kafka batch -> Cassandra
+ 5b  har coordinate kyun likhna                    ->  hacker ka pattern: saare coordinate Kafka batch -> Cassandra; Redis me sirf aakhri jagah
  5c  match khatam pe kya dikhana                   ->  sirf kills + aakhir tak bachi team = winner; damage / rank nahi
  5d  user ki profile kahan                         ->  seedha SQL (Postgres); kuch rakhna pade to Redis cache
 ```
@@ -270,7 +270,8 @@ Phir sab parchiyan le jao aur DB me bharo, DB pe achanak itna bojh nahi.
 - Cassandra me aise hi kuch bhi nahi likh dete.
 - Likhai isliye bahut, kyunki hacker ek din me nahi pakda jaata, pattern chahiye: ek second me Koramangala, agle second Whitefield, namumkin.
 - Sirf aakhri coordinate likha to ye pata hi nahi chalega.
-- Har user ko seedha DB pe nahi likhwaana: pehle parchi (Redis) me "iska aakhri coordinate ye", jaldi milta; phir Kafka me batch, line lagwa ke Cassandra.
+- Sab Redis me likh ke wahan se DB update karun to galat hoga. Saare coordinate Kafka me batch, line lagwa ke seedha Cassandra (pattern ke liye).
+- Har user ko seedha DB pe nahi likhwaana: Redis (parchi) me alag se sirf "iska aakhri coordinate ye", jaldi padhne ke liye.
 - Match khatam pe har kisi ke stats nahi chahiye, damage / rank points kuch nahi; sirf kills (Arpan ne 4, isne 8, usne 9) aur aakhir tak kaunsi team bachi, wahi winner.
 - Damage ka matlab nahi, heal lagake aadmi theek ho jaata. Rank = world leaderboard wali, bahut saare match khel ke bani; har match me hum kills hi dekhte, aur aakhir me jo team bachi wo jeeti.
 - Coordinate sirf pattern ke liye, taaki hacker dikhe aur game sudhaar sakein.
