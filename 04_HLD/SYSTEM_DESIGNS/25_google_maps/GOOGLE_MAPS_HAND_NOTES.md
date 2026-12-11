@@ -12,7 +12,7 @@ Round me sabse pehle ye, phir FR / NFR isi se. (Pehle se aaya: shehar ke hisse =
 
 ```
                          POST /route (from, to)
-  +------------------+ ------------------------> +==== Google ka server (3-4, replica) =====================+
+  +------------------+ ------------------------> +==== Google ka server (bahut saare, replica) =============+
   | Arpan ka phone   |                           | +-----------------+     +------------------------------+ |
   | (Whitefield)     | <------------------------ | | Route algo      | --> | Graph: chauraha + sadak      | |
   | [raasta + tile   |   2-3 raaste + ETA,       | | 2-3 raaste,     |     | + pehle se bane SHORTCUT     | |

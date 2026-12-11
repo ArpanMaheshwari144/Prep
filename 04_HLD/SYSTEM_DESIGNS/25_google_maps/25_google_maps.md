@@ -13,7 +13,7 @@ batch me = [Kafka](../12_message_queue_kafka/12_message_queue_kafka.md) · pehle
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
                          POST /route (from, to)
-  +------------------+ ------------------------> +==== Google ka server (3-4, replica) =====================+
+  +------------------+ ------------------------> +==== Google ka server (bahut saare, replica) =============+
   | Arpan ka phone   |                           | +-----------------+     +------------------------------+ |
   | (Whitefield)     | <------------------------ | | Route algo      | --> | Graph: chauraha + sadak      | |
   | [raasta + tile   |   2-3 raaste + ETA,       | | 2-3 raaste,     |     | + pehle se bane SHORTCUT     | |
@@ -428,7 +428,7 @@ dobara + "X min faster" doosra raasta.
 
 ```mermaid
 flowchart LR
-    subgraph GS["GOOGLE KA SERVER (3-4, replica)<br/>andar algo"]
+    subgraph GS["GOOGLE KA SERVER (bahut saare, replica)<br/>andar algo"]
         RS["Route algo<br/>2-3 raaste, ETA se sort"]:::card
         G[("Graph + pehle se shortcut<br/>wazan = abhi ka waqt")]:::new
         RS --> G
