@@ -50,7 +50,7 @@ saath me:
  4   8,000 dabbe, Post ka button ghoome      ->  had ke upar celeb raasta; Kafka, "post ho gaya" turant (acks=all)
  4b  worker gira, tweet dobara bheja         ->  har dabbe me tweet ID dekh ke mana (idempotency, dedupe)
  4c  Cassandra me likha, Kafka ko nahi       ->  Kafka pehle, do consumer group (save + fan-out); partition badhao, DLQ
- 4d  ID dabbe me, tweet abhi save nahi       ->  pehle save phir push; ek key ek partition = kram pakka
+ 4d  ID dabbe me, tweet abhi save nahi       ->  pehle save phir push: ek key ek partition = kram pakka · jitne save, unhe turant push
  5   six pe 5 crore, parchi machine hili     ->  10-15 copy, baant do (hot key replica)
  5b  "Inida" se "India", copy purani         ->  thodi der galat, peeche ladka theek kare (eventual consistency)
  6   3 saal ke tweet, 30 crore soye          ->  last 500 bas, purane S3; 30 din nahi aaya to kuch nahi, lautne pe DB se
@@ -253,8 +253,9 @@ likh lo "abhi pahunchana baaki". Line lambi to partition badhao, baar-baar fail 
 **Asli naam:** Kafka pehle (do consumer group) · status = outbox ki soch · partitions · DLQ.
 
 **Maan lo dabbe wala worker tez nikla, Ravi ke dabbe me ID aa gayi par tweet Cassandra me abhi likha nahi:** pehle
-Cassandra me save, uske baad hi feed me push. Ek key ek partition me, to kram pakka: pehle save, phir push.
-**Asli naam:** partition key se ordering · write pakka hone ke baad hi fan-out.
+do raaste, dono saath: (1) ek key ek partition me, us partition me kram pakka: pehle save, phir push. (2) Jab tak
+Cassandra me save nahi hua tab tak push nahi; jitne save ho jaayein, unhe turant feed me push.
+**Asli naam:** partition key se ordering · save hone ke baad hi fan-out (save wala worker push ko batata).
 
 ```mermaid
 flowchart TB

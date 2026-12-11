@@ -49,7 +49,7 @@ saath me:
  4   8,000 dabbe, Post ka button ghoome      ->  had ke upar celeb raasta; Kafka, "post ho gaya" turant (acks=all)
  4b  worker gira, tweet dobara bheja         ->  har dabbe me tweet ID dekh ke mana (idempotency, dedupe)
  4c  Cassandra me likha, Kafka ko nahi       ->  Kafka pehle, do consumer group (save + fan-out); partition badhao, DLQ
- 4d  ID dabbe me, tweet abhi save nahi       ->  pehle save phir push; ek key ek partition = kram pakka
+ 4d  ID dabbe me, tweet abhi save nahi       ->  pehle save phir push: ek key ek partition = kram pakka · jitne save, unhe turant push
  5   six pe 5 crore, parchi machine hili     ->  10-15 copy, baant do (hot key replica)
  5b  "Inida" se "India", copy purani         ->  thodi der galat, peeche ladka theek kare (eventual consistency)
  6   3 saal ke tweet, 30 crore soye          ->  last 500 bas, purane S3; 30 din nahi aaya to kuch nahi, lautne pe DB se
@@ -216,9 +216,9 @@ Sabse pehle ek threshold rakho, itne followers paar gaye to inbox me push nahi, 
 
 **▸ Maan lo dabbe bharne wala worker tez nikla. Ravi ke dabbe me Arpan ke tweet ki ID aa gayi, Ravi ne poora tweet kholna chaha, par Cassandra wala worker abhi peeche hai, tweet likha hi nahi gaya.**
 
-**Arpan:** Pehle Cassandra me tweet save, uske baad hi Ravi ki feed me push; jab tak save nahi hua tab tak push nahi, kyunki tweet save hona sabse zaroori hai. Ek key pe ek hi partition me jaata, to ek partition me kram pakka: pehle save, phir push. Push to pehle ho chuka hota hai, aisa nahi ki Ravi feed khole aur gola ghoome; wo scroll karta jaayega, tweet dikhte rahenge.
+**Arpan:** Do raaste, dono saath le ke chalunga. Pehla: ek key pe ek hi partition me jaata, us partition me kram pakka: pehle Cassandra me save, phir Ravi ki feed me push. Doosra: jab tak tweet Cassandra me save nahi hua tab tak push nahi, kyunki tweet save hona sabse zaroori hai; jitne save ho jaayein, unhe turant Ravi ki feed me push kar do. Push to pehle ho chuka hota hai, aisa nahi ki Ravi feed khole aur gola ghoome; wo scroll karta jaayega, tweet dikhte rahenge.
 
-*Technical me:* "ek key ek partition, kram pakka" = partition key se ordering · "pehle save phir push" = write pakka hone ke baad hi fan-out.
+*Technical me:* "ek key ek partition, kram pakka" = partition key se ordering · "jitne save ho jaayein unhe turant push" = save hone ke baad hi fan-out (save wala worker push ko batata; asli taala yahi).
 
 
 ████████████████████████████████████████████████
