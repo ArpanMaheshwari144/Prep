@@ -147,6 +147,8 @@ vector<vector<int>> subsets(vector<int> &nums) {
 }
 ```
 
+<details><summary>RECURSION TREE (nums=[1,2]) (dry run ke baad khol)</summary>
+
 ```
 ── RECURSION TREE (nums=[1,2]) ── upar wale CODE ka: har element pe 2 raaste · ↓neeche = PUSH · ↑wapas = POP · RECORD sirf neeche (index >= n)
 
@@ -165,11 +167,17 @@ kram:  push 1 -> push 2 -> [1,2] record -> pop 2 -> [1] record
 ans = [1,2], [1], [2], []
 ```
 
+</details>
+
+<details><summary>OLD FORM vs ALT FORM (loop me doosri solve kyun nahi) (dry run ke baad khol)</summary>
+
 ```
 OLD FORM jaisa hi hai: wahan "chhodo" ke liye doosri solve(i+1) call thi,
 yahan wahi kaam i++ karta hai (pop ke baad agla number = pichhla chhoda).
 Isliye loop me doosri solve nahi likhte. Dono se wahi 8 subset.
 ```
+
+</details>
 
 ```cpp
 // ALT FORM (start-loop), same output:
@@ -200,6 +208,8 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
 - **kyun:** [2,1] = [1,2] same -> sirf aage wale chuno -> C(4,2) = 6
 - **aur e.g.** `n=1, k=1 -> [1]` · `n=3, k=2 -> [1,2],[1,3],[2,3]` · `n=3, k=3 -> [1,2,3]`
 
+<details><summary>TASVEER (combinations e.g.) (dry run ke baad khol)</summary>
+
 ```
 1 -> 2, 3, 4      [1,2] [1,3] [1,4]
 2 -> 3, 4         [2,3] [2,4]
@@ -207,6 +217,8 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
 4 -> aage koi nahi
 Sirf aage wala chuna, isliye [2,1] kabhi nahi banta -> 3 + 2 + 1 = 6
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -278,6 +290,8 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 - **kyun:** 2+2+3 = 7 (2 dobara liya) · 7 akela = 7
 - **aur e.g.** `[2,3,5], target=8 -> [2,2,2,2],[2,3,3],[3,5]` · `[2], target=1 -> []`
 
+<details><summary>TASVEER (combination sum e.g.) (dry run ke baad khol)</summary>
+
 ```
 7 = 2 + 2 + 3        lo
 7 = 7                lo
@@ -285,6 +299,8 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 6 + ? = 7 ke liye 1 chahiye, hai hi nahi
 [2,3,2], [3,2,2] = wahi [2,2,3] -> ek hi baar. Jawab = 2 combination.
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -361,6 +377,8 @@ void solve2(vector<int> &candidates, int target, vector<vector<int>> &ans, int i
 // caller: solve(nums, ans, 0, temp, target)  ya  solve2(candidates, target, ans, 0, temp)
 ```
 
+<details><summary>RECURSION TREE (candidates = [2,3,4], target = 6) (dry run ke baad khol)</summary>
+
 ```
 ── RECURSION TREE (for-loop wala, candidates = [2,3,4], target = 6) ── t = bacha target, sirf 2 wali side poori
    ↓+2 = neeche jaate push · ↑pop2 = wapas aate wahi pop · ek dabbe ke teer bayein se right = usi call ka i++ (0 -> 1 -> 2)
@@ -388,6 +406,8 @@ baaki do side bhi bilkul aise hi (upar wali call ka i 0 -> 1 -> 2):
 
 ans = [2,2,2], [2,4], [3,3]
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-377 Combination Sum IV · LC-518 Coin Change II (ginti, DP me)
 
@@ -470,6 +490,8 @@ vector<vector<int>> combinationSum2(vector<int> &candidates, int target)
 }
 ```
 
+<details><summary>RECURSION TREE (sorted [1,1,2,5,6,7,10], target = 8) (dry run ke baad khol)</summary>
+
 ```
 ── RECURSION TREE (sorted [1,1,2,5,6,7,10], target = 8) ── t = bacha target, sirf 1 wali side poori
    ↓+1 = neeche jaate push · ↑pop1 = wapas aate wahi pop · ek dabbe ke teer bayein se right = usi call ka i++
@@ -497,6 +519,8 @@ i=2 ↓+2 ↑pop2 i=3 ↓+5 ↑pop5 i=4 ↓+6 ↑pop6     i=3 ↓+5 ↑pop5
 
 ans = [1,1,6], [1,2,5], [1,7], [2,6]
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-47 Permutations II (wahi dohra skip)
 
@@ -551,6 +575,8 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 >
 > </details>
 
+<details><summary>i aur index ALAG (debugger se dekha) (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > **i aur index ALAG (debugger se dekha):**
 > ```
@@ -563,6 +589,8 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 > // for loop wale form me recurse `i + 1` (jo number abhi liya uske aage se). `index + 1` tab, jab for loop nahi (include / exclude form).
 > // dupe check `i != index` isliye: loop khud i badha raha, index ko nahi chhoona; us call ka pehla number (i == index) kabhi skip nahi.
 > // `i != index` (yahan) aur `i > index` (combination sum II) = EK HI cheez: i hamesha index se shuru hota, kabhi chhota nahi, to "barabar nahi" = "bada". Jo yaad aaye wo likho.
+
+</details>
 
 **CODE**
 ```cpp
@@ -603,6 +631,8 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 - **kyun:** pehli jagah 3 choice, doosri 2, teesri 1 -> 3x2x1 = 6
 - **aur e.g.** `[0,1] -> [0,1],[1,0]` · `[1] -> [1]`
 
+<details><summary>TASVEER (permutations e.g.) (dry run ke baad khol)</summary>
+
 ```
 jagah1    jagah2    jagah3
   1   ->    2   ->    3       [1,2,3]
@@ -613,6 +643,8 @@ jagah1    jagah2    jagah3
       ->    2   ->    1       [3,2,1]
 Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Kram badla = naya jawab.
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -691,12 +723,16 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 - **kyun:** A,B,C (row 0) -> C neeche -> E neeche -> D left · ABCB me wahi B dobara lagta
 - **aur e.g.** `board ABCE/SFCS/ADEE: "SEE" -> true` · `board a: "a" -> true`
 
+<details><summary>TASVEER (word search board) (dry run ke baad khol)</summary>
+
 ```
 [A][B][C] E           ABCCED: A -> B -> C -> C (neeche) -> E (neeche) -> D (left) = true
  S  F [C] S
  A [D][E] E           ABCB: C ke baad B chahiye, paas wala B wahi pehle wala -> dobara nahi -> false
 [ ] = ABCCED ka raasta. Teda-meda chal sakte, bas paas wala cell aur ek cell ek baar.
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -735,7 +771,7 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 >
 > </details>
 
-### DRY-RUN "AAB"
+<details><summary>DRY-RUN "AAB" (dry run ke baad khol)</summary>
 
 ```
          C A A        loop pehle (0,1) wala A -> paas me B nahi -> fail -> purana code yahin FALSE
@@ -743,11 +779,15 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
          B C D
 ```
 
-### purani atak (Aug sheet)
+</details>
+
+<details><summary>purani atak (Aug sheet) (dry run ke baad khol)</summary>
 
 ```
 ★ PURANI ATAK (Aug sheet): GALTI yahi atkaata tha: 4 DFS ko || me jodna (ek direction true -> baaki call hi nahi) + visited check bounds / mismatch ke saath EK hi if me.
 ```
+
+</details>
 
 **CODE**
 ```cpp

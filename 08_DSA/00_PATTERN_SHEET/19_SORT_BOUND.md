@@ -17,6 +17,8 @@ Code: [19_SORT_BOUND/01_maximum_team_size.cpp](../19_SORT_BOUND/01_maximum_team_
 - **kyun:** banda [3,8] baaki [4,5] aur [6,7] se baat karta -> team {3,8}, {4,5}, {6,7} = 3
 - **aur e.g.** `start = [1,2], end = [3,4] -> 2` · `start = [1,5], end = [2,6] -> 1`
 
+<details><summary>TASVEER (bande ki timeline) (dry run ke baad khol)</summary>
+
 ```
 time:  1  2  3  4  5  6  7  8
 0      [==]                        1 -> 2
@@ -25,6 +27,8 @@ time:  1  2  3  4  5  6  7  8
 2               [==]               4 -> 5
 1                     [==]         6 -> 7
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

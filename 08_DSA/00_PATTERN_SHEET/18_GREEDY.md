@@ -22,11 +22,15 @@
 - **kyun:** dono cookie size 1 -> sirf greed-1 wala khush
 - **aur e.g.** `g=[1,2], s=[1,2,3] -> 2` · `g=[10,9,8,7], s=[5,6,7,8] -> 2`
 
+<details><summary>TASVEER (cookie wala e.g.) (dry run ke baad khol)</summary>
+
 ```
 bachche (bhookh):  1    2    3
 cookie (size)   :  1    1
 cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi -> 1
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -98,6 +102,8 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 - **kyun:** 0->1->4 pahunche · doosre me har raasta index 3 (value 0) pe atakta
 - **aur e.g.** `[0] -> true` · `[1,0,1] -> false`
 
+<details><summary>TASVEER (dono e.g. pe i+nums) (dry run ke baad khol)</summary>
+
 ```
 [2,3,1,1,4]   index:  0  1  2  3  4
               nums :  2  3  1  1  4
@@ -106,6 +112,8 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
               nums :  3  2  1  0  4
               i+nums: 3  3  3  3      -> sab 3 pe rukte, 4 tak koi nahi -> false
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -184,9 +192,14 @@ bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte
 - **kyun:** 0 se 1 pe, 1 se seedha 4 (last) pe = 2 chhalaang
 - **aur e.g.** `[2,3,0,1,4] -> 2` · `[0] -> 0` · `[1,2,3] -> 2`
 
+<details><summary>Jump game I se farak (dry run ke baad khol)</summary>
+
 **Jump game I se farak:** wahan har index pe sirf `maxReach` badhaya. Yahan har `i` pe `jumps++` kiya to har khaana gin jaayega (`[2,3,1,1,4]` pe 4-5, jawab 2). Ek chhalaang = ek RANGE: jitne index ek jump me pahunch sakte, wo sab ek saath.
 
-**DRY RUN (copy wala, tere variable naam):**
+</details>
+
+<details><summary>DRY RUN (copy wala, tere variable naam) (dry run ke baad khol)</summary>
+
 ```
 index :  0  1  2  3  4  5  6  7
 nums  :  2  3  1  4  1  1  1  2
@@ -200,6 +213,8 @@ index:   0 | 1  2 | 3  4 | 5  6  7
          [ ]  [    ] [    ] [       ]
        shuru  jump 1  jump 2  jump 3
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -270,6 +285,8 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 - **kyun:** [1,3] hatao -> [1,2],[2,3],[3,4] sirf chhoote, overlap nahi
 - **aur e.g.** `[[1,2],[1,2],[1,2]] -> 2` · `[[1,2],[2,3]] -> 0`
 
+<details><summary>TASVEER (intervals time line pe) (dry run ke baad khol)</summary>
+
 ```
 time:    1   2   3   4
 [1,2]    |---|
@@ -277,6 +294,8 @@ time:    1   2   3   4
 [3,4]            |---|
 [1,3]    |-------|        <- [1,2] aur [2,3] dono se takraata, ise hatao -> 1
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -359,7 +378,8 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 - **kyun:** index 3 se tank 3, 6, 4, 2, 0 -> kabhi minus nahi, chakkar poora
 - **aur e.g.** `gas=[2,3,4], cost=[3,4,3] -> -1` · `gas=[5,1,2,3,4], cost=[4,4,1,5,1] -> 4`
 
-**DRY-RUN**
+<details><summary>DRY-RUN (dry run ke baad khol)</summary>
+
 ```
 gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
    meriGaddiKaTank = tank (abhi wale start se) · kyeNegativeHua = total (poore chakkar ka)
@@ -372,6 +392,8 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
    p4: meriGaddiKaTank +6 -> kyeNegativeHua 0
    kyeNegativeHua 0 >= 0 -> return index = 3
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -446,7 +468,7 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 - **kyun:** A B idle A B idle A B = 8 unit
 - **aur e.g.** `[A,C,A,B,D,B], n=1 -> 6` · `[A,A,A,B,B,B], n=3 -> 10`
 
-### DRY-RUN
+<details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
 ```
 tasks=[A,A,A,B,B,B], n=2
@@ -459,7 +481,9 @@ tasks=[A,A,A,B,B,B], n=2
    picture:  A B idle A B idle A B    // 2 idle bache = wahi idleSlotes
 ```
 
-### TERMS: slot vs gadda (SAHI / GALAT tasveer)
+</details>
+
+<details><summary>TERMS: slot vs gadda (SAHI / GALAT tasveer) (dry run ke baad khol)</summary>
 
 ```
    TERMS (mix mat kar — yahi confuse hua tha):
@@ -470,6 +494,8 @@ tasks=[A,A,A,B,B,B], n=2
    SAHI :  A _ _ A _ _ A         (3 A -> gadde sirf BEECH me -> 2 = maxFreq-1)
    GALAT:  A _ _ A _ _ A _ _     (aakhri A ke baad gadda NAHI)
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -609,7 +635,8 @@ vector<int> partitionLabels(string s) {
 }
 ```
 
-**DRY RUN: "ababcc"**
+<details><summary>DRY RUN: "ababcc" (dry run ke baad khol)</summary>
+
 ```
 index:   0 1 2 3 4 5
 s:       a b a b c c
@@ -634,5 +661,7 @@ tukda 2: i=4, end = mp[c] = 5
 
 ans = [4, 2]
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-56 Merge Intervals
