@@ -29,6 +29,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                         +-----------------------+   +--------------------------------+
 
 LB is box me nahi: hum rate limiter bana rahe, LB aage-peeche kahin bhi ho sakta.
+Niyam ka DB (Arpan, 11-Dec): kis user ko kitne token, ye user ki jaankari Postgres me (kam badalti); token bucket me sirf chalti ginti. Har cheez bucket me nahi rakh sakte (1 crore user). Limiter har request pe DB nahi jaata: niyam limiter ki memory / Redis me, badle to refresh; chalti ginti sirf Redis me.
 SMS company bhi nahi: wo alag cheez, sirf deep dive me.
 
 saath me: check + token nikaalna EK saath (Lua script) · had paar -> 429 + "itne second baad aana"
