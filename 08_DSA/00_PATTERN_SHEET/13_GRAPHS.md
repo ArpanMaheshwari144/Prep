@@ -161,32 +161,27 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 >        2
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** src se edges pe chalte-chalte dst tak pahunch sakte ho? true ya false. Edge bina disha ki hai: 0-1 ka matlab 0 se 1 bhi ja sakte, 1 se 0 bhi.
-> e.g. 0 se 1 gaye, 1 se 2 gaye -> dst mil gaya -> true.
+> **Sawaal:** src se edges pe chalte-chalte dst tak pahunch sakte ho? Edge bina disha ki hai: 0-1 ka matlab 0 se 1 bhi, 1 se 0 bhi.
+> Jawab true hona chahiye: 0 aur 2 ke beech seedha edge hai.
 >
-> **2. BFS chalayenge: adj list (har edge dono taraf likh), queue, aur vis (kaun pehle aa chuka).** Shuru me src queue me. Ab BFS chala. Har pop pe:
-> - queue ke aage se node nikaal: ye dst hai? -> true
-> - uske har padosi pe: pehle aa chuka? -> chhodo
-> - naya hai -> queue me daal (vis me kab likhna, wo step 3)
-> - queue khaali ho gayi -> rasta nahi mila
+> **Chal, saath chalte hain.** Har edge dono taraf likh (0: 1, 2 · 1: 0, 2 · 2: 1, 0). Queue me src 0.
 >
-> Har pop ki ek line bhar:
+> **pop 0:** dst nahi. Padosi 1 aur 2, dono pehli baar dikhe. Dono queue me: [1, 2].
 >
-> ```
-> pop node | dst hai? | padosi: naya / pehle aa chuka | q (aage se) | vis
-> ---------+----------+-------------------------------+-------------+----
->          |          |                               |             |
->          |          |                               |             |
->          |          |                               |             |
-> ```
+> **pop 1:** dst nahi. Padosi 0 aur 2. 0 abhi-abhi nikla, 2 queue me baitha hai. Dono ko "naya" maan ke phir daaloge? "Pehle aa chuka" kab se maanoge: queue me daalte hi, ya nikalte waqt? Aur 0 ka naam kab likha tha?
 >
-> **3.** 1 wali pop pe ruk. vis tab likha jab node pop hua (push pe nahi): 2 abhi queue me baitha hai, phir bhi 1 ka padosi 2 "naya" dikha? 2 queue me kitni baar gaya? Aur src 0 ko vis me likha hi nahi, to 1 ka padosi 0 kaisa dikha? To vis kab likhna chahiye, aur src ka kya?
+> **pop 2:** ye dst hai -> true.
 >
-> **4.** n = 1, edges `[]`, src = 0, dst = 0 pe chala. "dst hai?" wali jaanch pop pe nahi, padosi push karte waqt ki: 0 ka koi padosi hi nahi, to kya lautta? src khud hi dst hai na?
+> **Dekha?** Har padosi pe ek hi sawaal: ye pehle aa chuka ya naya. Wo yaad kis cheez me rakhoge, aur usme naam kab likhoge (src ka bhi)?
+> Ab n = 1, edges `[]`, src = dst = 0 soch: 0 ka koi padosi hi nahi. "dst mila?" wali jaanch kahan rakhoge ki ye bhi pakda jaaye?
 >
-> **5.** Kya lautaya, likh. Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* `vis` pop pe mark, source mark nahi (cycle se dobara push) · `== destination` padosi push karte waqt (src == dst chhoota)
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `vis` pop pe mark, source mark nahi (cycle se dobara push) · `== destination` padosi push karte waqt (src == dst chhoota)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -253,32 +248,29 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 >  r2 [ 0  0  1 ]
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** island = 1 ka aisa tukda jo upar / neeche / left / right se juda ho (tircha nahi gina). Kitne island hain?
-> e.g. (2,2) wala 1: uske chaaron taraf paani ya grid ka kinara -> wo akela hi ek island.
+> **Sawaal:** island = 1 ka aisa tukda jo upar / neeche / left / right se juda ho (tircha nahi gina). Kitne island?
+> Jawab 2 hona chahiye: (0,0), (0,1), (1,0) ek island, aur (2,2) akela doosra.
 >
-> **2. Outer loop har cell pe chalega; jo island mila use DFS se poora dubo denge ('0' bana denge) taaki dobara na gine.** Ab grid pe loop chala, r0 se, left se right. Har cell pe:
-> - '1' mila -> naya island, count +1, us cell se DFS
-> - DFS(i, j) me: grid ke bahar hai ya paani hai -> wapas (dono me pehle kya dekhna, step 3)
-> - warna is cell ko '0' bana do, phir 4 taraf DFS: neeche, upar, right, left
-> - '0' mila -> aage badh
+> **Chal, saath chalte hain.** Grid pe r0 se, left se right, har cell dekh.
 >
-> Har cell ki ek line bhar:
+> **cell (0,0):** 1 hai. Naya island, count 1. Isse jude saare 1 dhoondh: right (0,1), neeche (1,0). Teeno ek island.
 >
-> ```
-> cell (i,j) | grid[i][j] | '1'? DFS | is DFS me kaun-kaun '0' bane | count
-> -----------+------------+----------+------------------------------+------
->            |            |          |                              |
->            |            |          |                              |
->            |            |          |                              |
-> ```
+> **cell (0,1):** 1 hai. Par ye to abhi (0,0) wale island me aa chuka. Yahan phir count + 1? Grid dekh ke kaise pata chalega ki ye pehle gina ja chuka?
 >
-> **3.** DFS(0,0) ne upar wala DFS(-1,0) bulaya. Base me pehle `grid[i][j] == '0'` padha, bounds baad me: grid[-1][0] kya hai, grid me row -1 hai bhi? Pehle kya dekhna chahiye tha?
+> **cell (0,2), (1,1), (1,2), (2,0), (2,1):** paani, aage.
 >
-> **4.** Base me sirf bounds dekhe, paani wali jaanch nahi: DFS(0,1) ne right DFS(0,2) bulaya (paani). Wahan rukta? Aur jab DFS ghoom ke (0,0) pe wapas aaya, jo pehle hi '0' ban chuka, wahan rukta?
+> **cell (2,2):** 1, chaaron taraf paani ya kinara. Naya island, count 2.
 >
-> **5.** Saari cell ke baad count likh. Ab neeche code se mila.
+> **Dekha?** Har 1 pe ek hi sawaal: ye kisi pichhle island me aa chuka, ya naya hai. Alag vis banaoge, ya grid me hi kuch kar doge?
+> (0,0) se upar (-1,0) dekhne gaye: grid[-1][0] padhne se pehle kya dekhna hoga? Aur paani wale cell pe pahunch ke rukna hai ya aage?
 >
-> *Pehle yahan fisla tha:* `grid[i][j] == '0'` bounds se pehle (bahar index padha) · base me `'0'` check nahi (poora grid kha jaata)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `grid[i][j] == '0'` bounds se pehle (bahar index padha) · base me `'0'` check nahi (poora grid kha jaata)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -347,30 +339,31 @@ upar ISLANDS ka bhai.
 > 0 --- 1 --- 2        3 --- 4
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** group = nodes jo edges se aapas me jude hain (seedhe, ya beech wale node se ho ke). Kitne alag group hain?
-> e.g. 0 aur 2 seedhe nahi jude, par 1 ke through jude -> dono ek hi group.
+> **Sawaal:** group = nodes jo edges se aapas me jude hain (seedhe, ya beech wale node se ho ke). Kitne alag group?
+> Jawab 2 hona chahiye: {0, 1, 2} aur {3, 4}.
 >
-> **2. Path Exists wala BFS hi, bas upar ek outer loop har node pe: jo node pehle kisi BFS me nahi aaya, wahan se naya BFS.** adj list (dono taraf), vis line. Ab outer loop chala, i = 0 se n-1. Har i pe:
-> - i pehle aa chuka (vis)? -> chhodo
-> - naya hai -> naya group, count +1, i se BFS chala: jo-jo pahunche sab vis
+> **Chal, saath chalte hain.** Node 0 se 4 tak ek-ek dekh. Har edge dono taraf likh.
 >
-> Har i ki ek line bhar:
+> **i = 0:** abhi tak kuch nahi dekha. Naya group, count 1. 0 se BFS: 0 -> 1 -> 2 pahunche.
 >
-> ```
-> i | pehle aa chuka? | count | BFS: pop -> push (kaun-kaun) | vis line
-> --+-----------------+-------+------------------------------+---------
->   |                 |       |                              |
->   |                 |       |                              |
->   |                 |       |                              |
-> ```
+> **i = 1:** 1 to i = 0 wale BFS me aa chuka. Yahan count badhega? Yahan se BFS phir chalega?
 >
-> **3.** i = 1 wali line pe ruk: 1 to i = 0 ke BFS me aa chuka. `count++` agar vis wale `if` ke BAHAR hota (har i pe), to yahan count kitna hota, aur ant me kitna? Group kitne hain?
+> **i = 2:** wahi baat, aa chuka.
 >
-> **4.** i = 0 pe 0 queue me daala, par vis me nahi likha. 1 pop hua: uska padosi 0 naya dikha? 0 dobara queue me gaya?
+> **i = 3:** kisi BFS me nahi aaya. Naya group, count 2. BFS: 3 -> 4.
 >
-> **5.** Loop khatam, count likh. Ab neeche code se mila.
+> **i = 4:** aa chuka. Count 2.
 >
-> *Pehle yahan fisla tha:* `count++` / BFS `if (!vis[i])` ke bahar (har node gina = n) · start node mark nahi (start dobara q me)
+> **Dekha?** Har i pe ek hi sawaal: ye kisi pichhle BFS me aa chuka? Count aur BFS dono us jaanch ke andar ya bahar?
+> Aur i = 0 se BFS shuru kiya: 0 ka naam kab likha, warna 1 pop hone pe padosi 0 kaisa dikhega?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `count++` / BFS `if (!vis[i])` ke bahar (har node gina = n) · start node mark nahi (start dobara q me)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -448,34 +441,31 @@ upar ISLANDS ka bhai.
 >  r2 [ 0  0  1 ]
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** island ka AREA = us tukde me kitne cell. Sabse bade island ka area chahiye (kitne island hain, wo nahi). Koi island na ho to 0.
-> e.g. (2,2) wala akela 1 -> us island ka area 1.
+> **Sawaal:** island ka AREA = us tukde me kitne cell. Sabse bade island ka area chahiye (kitne island, wo nahi). Koi island na ho to 0.
+> Jawab 3 hona chahiye: (0,0), (0,1), (1,0) wala island 3 cell, (2,2) wala 1 cell.
 >
-> **2. Islands wala hi DFS, par ab DFS ek number lautayega: is cell se shuru karke kitne cell dube.** Ab grid pe loop chala. Har cell pe:
-> - 1 mila -> DFS chala, jo area laute usse ans = max(ans, area)
-> - DFS(i, j) me: grid ke bahar ya paani -> 0 lautao
-> - warna is cell ko 0 bana do (dub gaya), 4 taraf DFS bulao (neeche, upar, right, left), jo-jo laute jodo (bas itna hi lautana, ya kuch aur bhi? step 3)
+> **Chal, saath chalte hain.** Islands wala hi dubana, bas ab har DFS batayega: yahan se kitne cell dube.
 >
-> Pehle island ki har call bhar (bahar / paani = 0), phir scan ki line:
+> **cell (0,0):** 1 hai, DFS(0,0). Ise duba diya (0 bana). Neeche (1,0) gaya.
 >
-> ```
-> DFS(0,0) = ___ + neeche ___ + upar ___ + right ___ + left ___ = ___
->   neeche DFS(1,0) = ___
->   right  DFS(0,1) = ___
+> **DFS(1,0):** neeche paani, upar (0,0) ab dub chuka, right paani, left kinara. Chaaron 0 laute. Par (1,0) khud zameen thi. To DFS(1,0) kitna lautaye: chaaron ka jod 0, ya kuch aur?
 >
-> cell (i,j) | 1 hai? | DFS lautaya | ans
-> -----------+--------+-------------+----
->            |        |             |
->            |        |             |
-> ```
+> **DFS(0,1):** (0,0) ka right. Iske chaaron taraf bhi paani, kinara, ya duba hua. DFS(1,0) jaisa hi.
 >
-> **3.** DFS(1,0) wali line pe ruk: uske chaaron padosi 0 laute. To DFS(1,0) kya lautaye? Sirf chaaron ka jod lautata to kitna aata, aur DFS(0,0) kitna? (0,0), (0,1), (1,0) teen cell ka island, aur area 0?
+> **Wapas DFS(0,0):** neeche se aaya, right se aaya. Island 3 cell ka hai, to DFS(0,0) 3 lautaye, kaise?
 >
-> **4.** DFS(0,0) ne upar DFS(-1,0) bulaya. Base me pehle `grid[i][j] == 0` padha, bounds baad me: grid[-1][0] grid me hai bhi?
+> **cell (2,2):** akela, area 1. Sabse bada 3.
 >
-> **5.** Scan khatam, ans likh. Ab neeche code se mila.
+> **Dekha?** Har DFS ek hi sawaal ka jawab deta: is cell se shuru karke kitne cell dube. Chaaron taraf ka jod to aa gaya, ye cell khud kahan gina?
+> Aur DFS(0,0) ne upar DFS(-1,0) bulaya: grid[-1][0] padhne se pehle kya dekhna hai?
 >
-> *Pehle yahan fisla tha:* `grid[i][j] == 0` bounds se pehle (bahar index padha)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `grid[i][j] == 0` bounds se pehle (bahar index padha)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -540,33 +530,29 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 >  r2 [ 0  1  1 ]
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** har minute har sada santra apne upar / neeche / left / right ke taaze santron ko sada deta hai. Saare santre sadne me kam se kam kitne minute? Koi taaza kabhi na sad paaye to -1.
-> e.g. minute 1 me (0,0) wala sada santra (0,1) aur (1,0) ko sada deta hai.
+> **Sawaal:** har minute har sada santra apne upar / neeche / left / right ke taaze santre sada deta hai. Saare sadne me kam se kam kitne minute? Koi taaza kabhi na sade to -1.
+> Jawab 4 hona chahiye: minute 1 me (0,1), (1,0) · minute 2 me (0,2), (1,1) · minute 3 me (2,1) · minute 4 me (2,2).
 >
-> **2. Saare sade santre EK saath sadana shuru karte hain, to shuru me saare 2 queue me (multi-source). Level-BFS: ek level = ek minute.** Ab BFS chala. Har level pe:
-> - sz = abhi queue me kitne (ye sab isi minute wale)
-> - sz baar: santra nikaal, uske 4 taraf ke taaze (1) ko queue me daal (unhe 2 kab likhna, step 3)
-> - level khatam -> mins +1
+> **Chal, saath chalte hain.** Saare sade santre ek saath shuru karte hain. Queue me abhi sirf (0,0).
 >
-> Har level ki ek line bhar:
+> **level 1:** (0,0) nikla. Right (0,1) aur neeche (1,0) taaze -> sade, queue me. Ek minute beeta.
 >
-> ```
-> sz | is level me nikle | naye sade (push) | q (level ke baad) | mins
-> ---+-------------------+------------------+-------------------+-----
->    |                   |                  |                   |
->    |                   |                  |                   |
->    |                   |                  |                   |
-> ```
+> **level 2:** (0,1) nikla: right (0,2) aur neeche (1,1) taaze. Phir (1,0) nikla: right me wahi (1,1). (1,1) ko dono dekh rahe: queue me kitni baar jaaye? Use "sada" kab likhoge ki doosra use dobara na daale?
 >
-> **3.** Doosre level pe ruk: (0,1) aur (1,0) dono nikle, aur (1,1) dono ka padosi. 2 tab likha jab santra queue se NIKLA (push pe nahi): (1,1) queue me kitni baar gaya? 2 kab likhna chahiye?
+> **level 3, 4:** (0,2) aur (1,1) nikle, (2,1) sada. Phir (2,1) nikla, (2,2) sada.
 >
-> **4.** `mins++` level ke baad nahi, har santra nikalne pe kiya (`while (sz--)` ke andar): doosre level ke baad mins kitna hota, aur hona kitna chahiye?
+> **level 5:** (2,2) nikla, kisi ko nahi sadaya. Queue khaali. Kitne level chale, aur jawab kitna chahiye? Aur `[[0]]` pe queue shuru se khaali: ek bhi level nahi chala, jawab?
 >
-> **5.** Aakhri level me (2,2) nikla, usne kisi ko nahi sadaya, phir bhi mins +1 hua. Loop ke baad mins kitna, aur jawab kitna chahiye? Kya karoge? Ab `[[0]]` pe chala: queue shuru se khaali, mins kitna, tera tareeka kya lautata, sahi kya hai?
+> **Dekha?** Ek level = ek minute. Ginti level ke baad badhe ya har santre pe? Aakhri level kisi ko nahi sadata, uska kya karoge ki `[[0]]` jaisa khaali case na toote?
+> Aur loop ke baad grid me koi taaza bacha to?
 >
-> **6.** Loop ke baad grid me koi 1 bacha? Jawab likh. Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* `mins++` `while (sz--)` ke andar (har santra = ek minute) · end me sirf `return mins - 1` (`[[0]]` pe -1) · `grid = 2` pop pe (do baar push)
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `mins++` `while (sz--)` ke andar (har santra = ek minute) · end me sirf `return mins - 1` (`[[0]]` pe -1) · `grid = 2` pop pe (do baar push)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -669,33 +655,29 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye likh: beginWord = "hit", endWord = "cog", wordList = `["hot", "dot", "dog", "lot", "log", "cog"]`
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** ek kadam = word ka sirf EK akshar badlo, aur naya word list me hona chahiye. hit se cog tak sabse chhote raste me kitne WORD aate (hit aur cog dono gine)? Raasta na ho to 0.
-> e.g. hit -> hot: beech ka i badla, hot list me hai -> ek kadam chal liye. hit -> hat: hat list me nahi -> wahan nahi ja sakte.
+> **Sawaal:** ek kadam = word ka sirf EK akshar badlo, aur naya word list me ho. hit se cog tak sabse chhote raaste me kitne WORD (hit aur cog dono gine)? Raasta na ho to 0.
+> Jawab 5 hona chahiye: hit -> hot -> dot -> dog -> cog.
 >
-> **2. BFS chalayenge, har queue entry {word, ab tak kitne word}. Padosi kahin likhe nahi: word ki har jagah pe 'a' se 'z' rakh ke dekho, jo set (list) me mile wahi padosi. Set se use karte hi hata do (= visited).** Ab BFS chala. Har pop pe:
-> - {word, steps} nikaal: ye endWord hai? -> steps lautao
-> - har jagah i pe: 'a' se 'z' tak rakh ke dekh, set me mila? -> set se hata, queue me {naya word, steps + 1}
-> - jagah i pe 'z' tak ghuma liya -> agli jagah (word ka kya haal hai? step 4)
+> **Chal, saath chalte hain.** Queue me hit. Padosi kahin likhe nahi: har jagah pe 'a' se 'z' rakh ke dekh, list me mila to padosi.
 >
-> Har pop ki ek line bhar:
+> **pop hit:** jagah 0 pe a..z ghumaya: ait, bit, ... zit, koi list me nahi. Ab jagah 1 pe 'o' rakh ke "hot" banana hai. Par word abhi "zit" pada hai: jagah 1 badli to kya banega? Jagah 0 ke baad word ka kya karna tha?
 >
-> ```
-> pop {word, steps} | endWord? | mila (set se hata, push) | set me bacha
-> ------------------+----------+--------------------------+------------
->                   |          |                          |
->                   |          |                          |
->                   |          |                          |
-> ```
+> **pop hot:** dot aur lot mile, list se hata ke queue me.
 >
-> **3.** Pehli line: q me {hit, 0} daala. cog wali line pe steps kitna aaya? Sawaal kitne word ginta, hit bhi? To shuru me steps kitne se?
+> **pop dot, lot:** dog aur log mile. **pop dog:** cog mila. **pop log:** cog to pehle hi list se hat chuka.
 >
-> **4.** hit pe jagah 0 me 'a' se 'z' ghumaya, aur khatam pe word "zit" hi chhod diya (wapas 'h' nahi kiya). Jagah 1 ab "zit" se ghumegi: hot milta?
+> **pop cog:** endWord. hit ke saath ginti kitne se shuru ki thi ki yahan 5 aaye?
 >
-> **5.** "a" -> "c", list `["a", "b", "c"]` pe chala: yahan beginWord khud list me hai. Shuru me "a" set se nahi hataya: "a" pop hua, jagah 0 pe 'a' rakha, set me mila? "a" dobara queue me gaya?
+> **Dekha?** Har pop pe ek hi sawaal: is word ke kaun-kaun padosi list me abhi bache hain. Mila to list se hata diya, wahi visited ka kaam.
+> Ab "a" -> "c", list `["a", "b", "c"]` soch: "a" khud list me hai. Wo dobara queue me na aaye, iske liye shuru me kya?
 >
-> **6.** Jawab likh. Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* `word[i]` restore nahi (word bigad jaata) · `st.erase(beginWord)` nahi (begin dobara q me) · `q.push({beginWord, 0})` (begin bhi ek word)
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `word[i]` restore nahi (word bigad jaata) · `st.erase(beginWord)` nahi (begin dobara q me) · `q.push({beginWord, 0})` (begin bhi ek word)
+>
+> </details>
 
 > [!IMPORTANT]
 > **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
@@ -766,30 +748,29 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 > (0)          (1)          <- dono course, teer tu lagayega
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** [a, b] ka matlab: a padhne se PEHLE b padhna zaroori. Kya saare course poore ho sakte? true ya false.
-> e.g. [1, 0]: course 1 padhne baitho, usse pehle course 0 khatam hona chahiye.
+> **Sawaal:** [a, b] ka matlab: a padhne se PEHLE b padhna zaroori. Saare course poore ho sakte? true ya false.
+> Jawab: A true (pehle 0, phir 1), B false (0 ko 1 chahiye, 1 ko 0).
 >
-> **2. Kahn's BFS: teer "pehle wala -> baad wala", indegree = kisi course ke kitne prereq abhi bache. Jiska indegree 0, wo ready, queue me.** Ab BFS chala. Har pop pe:
-> - course nikaal, padh liya -> ans me daal
-> - is course se jin-jin pe teer jaata, unka indegree -1
-> - kisi ka 0 hua -> wo bhi ready, queue me
+> **Chal, saath chalte hain.** Teer "pehle wala -> baad wala". Indegree = kisi course ke kitne prereq abhi bache.
 >
-> Har input ki alag table, har pop ki ek line:
+> **A, teer banate waqt:** [1, 0] padha. Teer 0 -> 1 ya 1 -> 0? Indegree kiska 1 hona chahiye, yaani kise abhi rukna hai? [a, b] me se kaun pehle wala?
 >
-> ```
-> pop | ans | teer wale: indegree -1 | 0 hua? queue me | q
-> ----+-----+------------------------+-----------------+--
->     |     |                        |                 |
->     |     |                        |                 |
-> ```
+> **A, shuru:** indegree [0, 1]. Course 0 ka koi prereq nahi, ready, queue me.
 >
-> **3.** A ki pehli line se pehle ruk: [1,0] se teer bana. `u = it[0]`, `v = it[1]` liye to teer kis se kis par gaya, indegree kiska 1 hua, sabse pehle kaun padha gaya? Sawaal ke hisaab se pehle kaun padhna tha?
+> **A, pop 0:** padh liya. 0 ka teer 1 pe: 1 ka indegree 0, ab 1 ready. **pop 1:** padh liya. 2 course, 2 padhe.
 >
-> **4.** B pe chala: indegree line kya bani, shuru me queue me kaun? Loop ke baad ans me kitne course, numCourses kitna? To true / false kis baat se tay karoge?
+> **B, shuru:** indegree [1, 1]. Kisi ka 0 nahi, queue khaali. Ek bhi course nahi padha.
 >
-> **5.** Dono ka jawab likh. Ab neeche code se mila.
+> **Dekha?** Har pop pe ek hi sawaal: kiska aakhri prereq ab poora hua, wo ready. B me koi shuru hi nahi hua.
+> To true / false kis ginti se tay karoge?
 >
-> *Pehle yahan fisla tha:* `u = it[0]`, `v = it[1]` (ulti disha, indegree galat course pe)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `u = it[0]`, `v = it[1]` (ulti disha, indegree galat course pe)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -881,33 +862,27 @@ upar COURSE SCHEDULE ka bhai.
 > (0) ----> (1)          (2)          (3)
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** 0 -> 1 ka matlab: 0 banne ke baad hi 1 ban sakta. Ek baar me ek module. READY = jiski saari dependency ban chuki. Ready wale me se SABSE CHHOTE number wala pehle banao. Poora kram lautao; cycle ho to khaali.
-> e.g. shuru me 1 ready nahi (0 abhi bana nahi); 0, 2, 3 ready hain.
+> **Sawaal:** 0 -> 1 ka matlab: 0 banne ke baad hi 1 ban sakta. READY = jiski saari dependency ban chuki. Ready wale me se SABSE CHHOTE number wala pehle banao. Poora kram lautao; cycle ho to khaali.
+> Jawab `0 1 2 3` hona chahiye.
 >
-> **2. Course Schedule wala Kahn's hi: indegree, aur ready wale ek dabbe me.** Ab loop chala. Har baar:
-> - dabbe se agla ready module nikaal, ans me daal (dabba kaisa ho, step 3)
-> - jin pe iska teer, unka indegree -1
-> - kisi ka 0 hua -> ready, dabbe me
+> **Chal, saath chalte hain.** Course Schedule wala hi: indegree, aur ready wale ek dabbe me.
 >
-> Har nikale ki ek line bhar:
+> **shuru:** indegree [0, 1, 0, 0]. Ready: 0, 2, 3. Sabse chhota 0 bana. ans [0].
 >
-> ```
-> nikla | ans | teer wale: indegree -1 | 0 hua? daala | dabba
-> ------+-----+------------------------+--------------+------
->       |     |                        |              |
->       |     |                        |              |
->       |     |                        |              |
-> ```
+> **0 ke baad:** 1 ka indegree 0, ab 1 bhi ready. Dabbe me 2, 3, aur ab 1. Agla kaun banna chahiye? Dabba queue hota to 1 line me 2, 3 ke peeche lagta: agla kaun nikalta?
 >
-> **3.** 0 nikla, ab 1 bhi ready hua. Dabba queue hota to 1 line me kahan lagta, 2 aur 3 ke aage ya peeche? Agla kaun nikalta? Sawaal agla kaun maangta? To dabba kaisa chahiye, aur usme se agla padhne ka function kya hai (`front()` chalega)?
+> **phir:** 2 bana, phir 3. ans `0 1 2 3`, 4 module, 4 bane.
 >
-> **4.** C++ me `priority_queue<int>` likh ke 0, 2, 3 daale: upar kaun aata? Chahiye kaun?
+> **Dekha?** Har baar ek hi sawaal: ready me sabse chhota kaun. Aisa kaunsa DS jo daalne ka kram bhool ke sabse chhota upar rakhe? C++ me uska seedha `<int>` wala kaunsa upar rakhta, aur upar wala padhne ka function `front()` hai?
+> Aur ant me ans ka size n se milana hai: ans kis size se shuru karoge?
 >
-> **5.** ans `vector<int> ans(n, 0)` se banaya, phir `push_back` karta gaya: ant me ans ka size kitna? `ans.size() == n` sach hua? Kya lautaya?
+> **Ab code likh, neeche wale code se mila.**
 >
-> **6.** ans likh. Ab neeche code se mila.
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> *Pehle yahan fisla tha:* `vector<int> ans(n, 0)` + `push_back` (size 2n, hamesha `{}`) · `priority_queue<int>` (max-heap) · `front()` (heap me `top()`)
+> `vector<int> ans(n, 0)` + `push_back` (size 2n, hamesha `{}`) · `priority_queue<int>` (max-heap) · `front()` (heap me `top()`)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -983,31 +958,29 @@ VISUAL (A-B graph):
 > naya:     1'        2'      <- yahan banenge, abhi khaali
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** DEEP COPY = har node ka NAYA node banao (1', 2'), aur naye node ki padosi list me bhi NAYE node hon. Naye graph se koi teer purane graph pe nahi jaana chahiye.
-> e.g. copy me 1' ka padosi 2' hona chahiye; 1' ki list me purana 2 aa gaya to galat.
+> **Sawaal:** DEEP COPY = har node ka NAYA node (1', 2'), aur naye node ki padosi list me bhi NAYE node. Naye graph se koi teer purane graph pe nahi jaana chahiye.
+> Jawab: 1' -- 2' (1' ka padosi 2', 2' ka padosi 1'), aur 1' lautao.
 >
-> **2. BFS chalayenge, saath me map: purana -> uska naya (A -> A'). Shuru me 1 ka clone banao, 1 queue me.** Ab BFS chala. Har pop curr pe, uske har padosi it pe:
-> - it ka clone map me hai? nahi -> naya clone bana, map me likh, it ko queue me daal
-> - curr' ki list me it' jodo (kab jodna, step 3)
+> **Chal, saath chalte hain.** Ek map: purana -> uska naya. Queue me purane node.
 >
-> Har padosi ki ek line bhar:
+> **shuru:** 1 ka clone 1' bana. 1 queue me. 1' ka naam map me likha? Na likha to aage kya hoga, soch.
 >
-> ```
-> pop curr | padosi it | map me? (nahi -> naya clone, push) | kiski list me kaun joda | map | q
-> ---------+-----------+-------------------------------------+-------------------------+-----+--
->          |           |                                     |                         |     |
->          |           |                                     |                         |     |
-> ```
+> **pop 1:** padosi 2. 2 ka clone abhi nahi bana -> 2' bana, map me 2 -> 2', 2 queue me. 1' ki list me 2' juda.
 >
-> **3.** pop 2 wali line pe ruk: padosi 1 ka clone pehle se map me hai. "Jodo" wala kaam agar sirf naya clone banne pe (us `if` ke andar) hota, to 2' ki list me 1' judta? Copy me 2' ka padosi kaun bacha?
+> **pop 2:** padosi 1. 1 ka clone pehle se bana hai, naya clone nahi chahiye. Par 2' ki list me 1' judna hai ya nahi? Agar 1' map me hota hi nahi, to yahan kya hota?
 >
-> **4.** Shuru me 1 ka clone banaya, par map me nahi likha. pop 1 pe 1' ki list me jodna hai: map se 1 ka clone milta? Aur pop 2 pe padosi 1 map me nahi mila to kya karte, 1 ka ek aur clone?
+> **queue khaali:** 1' -- 2' taiyaar.
 >
-> **5.** "Map me hai?" `mp[it]` padh ke dekha (`find` se nahi): C++ me map ka `[ ]` padhte hi, jo key nahi thi uska kya ho jaata? Agli baar wahi jaanch kya bolegi?
+> **Dekha?** Har padosi pe do alag kaam: (1) iska clone bana hua hai? nahi to banao (2) curr' ki list me iska clone jodo. Pehla kabhi-kabhi, doosra kab-kab?
+> Aur "clone bana hua hai?" map se kaise poochhoge ki poochhne se hi khaali entry na ban jaaye?
 >
-> **6.** Loop khatam: kya lautaya? Naye graph se koi teer purane pe gaya? Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* start node ka seed `mp[node] = clone` nahi (doosra clone ban jaata) · check `mp[it]` se (khaali entry ban jaati, `find` se)
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> start node ka seed `mp[node] = clone` nahi (doosra clone ban jaata) · check `mp[it]` se (khaali entry ban jaati, `find` se)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1081,32 +1054,27 @@ DRY-RUN (triangle 0-1-2):
 >   3 ------- 2
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** har node ko do me se ek rang do (0 ya 1), aise ki har edge ke dono sire ALAG rang ke hon. Ho sakta hai? true ya false.
-> e.g. edge 0-1: 0 ko rang 0 diya to 1 ko rang 1 hi dena padega.
+> **Sawaal:** har node ko do me se ek rang (0 ya 1), aise ki har edge ke dono sire ALAG rang ke hon. Ho sakta hai?
+> Jawab false hona chahiye: 0, 1, 2 triangle hai, teesre ko koi rang nahi bachta.
 >
-> **2. color line, -1 = abhi koi rang nahi. Outer loop har node pe (graph toota hua ho sakta): bina rang wale node se BFS.** Ab BFS chala. Har pop pe, uske har padosi pe:
-> - padosi bina rang -> node ka ULTA rang do, queue me daal
-> - padosi ka rang node jaisa hi -> takraav, false
-> - alag rang -> theek, aage
-> - (BFS ke start node ko rang kab dena, step 3)
+> **Chal, saath chalte hain.** color line, -1 = abhi koi rang nahi: [-1, -1, -1, -1].
 >
-> Har padosi ki ek line bhar:
+> **BFS 0 se:** 0 queue me. 0 ka rang -1 hi chhoda to padosi ka ulta rang `1 - color[0]` kitna aata? Rang to 0 aur 1 hi hain na? 0 ko kab rang doge?
 >
-> ```
-> pop node | uska rang | padosi | padosi ka rang pehle | kya kiya (rang diya / theek / takraav)
-> ---------+-----------+--------+----------------------+--------------------------------------
->          |           |        |                      |
->          |           |        |                      |
->          |           |        |                      |
-> ```
+> **pop 0 (rang 0):** padosi 1, 2, 3 bina rang -> teeno ko ulta rang 1, queue me.
 >
-> **3.** BFS shuru: 0 queue me daala, color[0] = -1 hi chhoda. pop 0: padosi 1 ko ulta rang `1 - color[0]` se diya, kitna aaya? Rang to 0 aur 1 hi hain na?
+> **pop 1 (rang 1):** padosi 0 rang 0, alag, theek. Padosi 2 rang 1, aur 1 bhi rang 1. Ek edge ke dono sire same rang -> false.
 >
-> **4.** Ab `[[1],[0],[3],[2]]` pe chala (0-1 aur 2-3). i = 0 ka BFS 0 aur 1 ko rang de chuka. i = 1 pe -1 wali jaanch na hoti aur BFS phir chalta (1 ko rang 0 de ke): padosi 0 se takraata? Jawab kya aata?
+> **Dekha?** Har padosi pe ek hi sawaal: bina rang (ulta rang do) / alag rang (theek) / same rang (takraav).
+> Ab `[[1],[0],[3],[2]]` soch (0-1 aur 2-3 alag tukde): 0 se BFS 2 tak pahunchega? Aur i = 1 pe, jo pehle se rangeen hai, BFS phir chalaya (1 ko rang 0 de ke) to kya hota? BFS kis-kis node se shuru karoge?
 >
-> **5.** Dono graph ka jawab likh. Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* BFS shuru me `color[node] = 0` nahi (flip `1 - (-1)` = 2) · outer loop me har node pe BFS (purana rang badal deta)
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> BFS shuru me `color[node] = 0` nahi (flip `1 - (-1)` = 2) · outer loop me har node pe BFS (purana rang badal deta)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1212,38 +1180,37 @@ ans = dist [0,3,1,4]
 >        5
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** src se har node tak sabse KAM kul weight (raaste ke saare edge ka jod). Kam edge wala raasta zaroori nahi sasta ho.
-> e.g. 0 se 3: 0 -> 2 -> 3 = 1 + 5 = 6, par 0 -> 1 -> 3 = 4 + 1 = 5 isse sasta. (Aur raaste bhi hain, dekh.)
+> **Sawaal:** src se har node tak sabse KAM kul weight (raaste ke saare edge ka jod). Kam edge wala raasta zaroori nahi sasta ho.
+> Jawab `[0, 3, 1, 4]` hona chahiye: node 1 tak 0 -> 2 -> 1 = 3 (seedha 4 se sasta), node 3 tak 0 -> 2 -> 1 -> 3 = 4.
 >
-> **2. Dijkstra: dist line (shuru me sab INF, src = 0), min-heap me pair (dist aur node, kis kram me, step 4). Sabse kam dist wali entry pehle nikalti.** Ab loop chala, jab tak heap khaali na ho. Har pop pe:
-> - entry nikaal: purani hai (dist[node] isse kam ho chuka)? -> chhodo (purani kab maanna, step 3)
-> - warna har padosi pe: entry ki dist + edge weight < dist[padosi]? -> dist[padosi] update, heap me daal
+> **Chal, saath chalte hain.** dist line = abhi tak ka sabse sasta. dist[0] = 0, baaki abhi koi raasta nahi mila (kis number se bharoge, soch). Ek dabba jisme se sabse kam dist wali entry pehle nikle.
 >
-> Har pop ki ek line bhar:
+> **pop (dist 0, node 0):** padosi 1 tak 0 + 4 = 4, padosi 2 tak 0 + 1 = 1. Dono sabse saste, dabbe me.
 >
-> ```
-> pop (dist, node) | purani? chhodo | padosi: sasta mila? | dist | heap (chhota upar)
-> -----------------+----------------+---------------------+------+-------------------
->                  |                |                     |      |
->                  |                |                     |      |
->                  |                |                     |      |
-> ```
+> **agla pop:** dabbe me (4, node 1) aur (1, node 2). Pehle kaun nikalna chahiye? Node 1 ki 4 abhi pakki hai?
 >
-> **3.** Pehli pop (0, node 0) pe ruk: dist[0] = 0, entry ki dist bhi 0. "Purani" tab maana jab entry ki dist `>=` dist[node]: ye entry chhoot gayi? dist line ant me kya bachti? Barabar wali entry purani hai ya taazi?
+> **pop (1, node 2):** 2 se 1 tak 1 + 2 = 3, pehle wale 4 se sasta: dist[1] = 3, dabbe me. 2 se 3 tak 1 + 5 = 6.
 >
-> **4.** Heap me {node, dist} daala (node pehle): pop 0 ke baad heap me {1, 4} aur {2, 1}. Pehle kaun nikla? node 1 ki 4 us waqt pakki thi? Poore run me node 1 kitni baar khula?
+> **pop (3, node 1):** 1 se 3 tak 3 + 1 = 4, 6 se sasta: dist[3] = 4. Dabbe me abhi (4, node 1) bhi pada hai.
 >
-> **5.** dist line shuru me 0 se bhari: kisi padosi pe "sasta mila?" kabhi sach hua?
+> **pop (4, node 1):** node 1 ki dist ab 3 hai, ye entry purani. Isse aage chaloge? Aur pehli pop (0, node 0) bhi to dist[0] ke barabar thi: "purani" ki jaanch barabar pe bhi lagti to src hi chhoot jaata?
 >
-> **6.** dist line likh. Ab neeche code se mila.
+> **Dekha?** Har pop pe do sawaal: ye entry taazi hai ya purani, aur padosi ko sasta raasta mila? Dabbe me pair kis kram me rakhoge ki sabse kam dist upar aaye?
+> Aur dist line kis se bharoge ki pehla mila raasta hamesha "sasta" lage?
 >
-> *Pehle yahan fisla tha:* heap me `{node, dist}` (node baar-baar khulta) · stale skip `wt >= dist[node]` (src khud skip, sab INF) · `dist[]` 0 se (relax kabhi sach nahi)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> heap me `{node, dist}` (node baar-baar khulta) · stale skip `wt >= dist[node]` (src khud skip, sab INF) · `dist[]` 0 se (relax kabhi sach nahi)
+>
+> </details>
 
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** visited kyun nahi: dist[] + STALE-skip = visited ka kaam; strict relax -> undirected me bhi loop nahi
 > negative weight -> Dijkstra FAIL (dist ghatta rehta) -> Bellman-Ford.
 
-### {node, dist} ULTA likha to (trace)
+<details><summary>{node, dist} ULTA likha to (trace) (dry run ke baad khol)</summary>
 
 ```
   upar wale e.g. pe:
@@ -1259,6 +1226,8 @@ ans = dist [0,3,1,4]
        (3, node1) nikla, sirf EK baar, seedha sahi
        (4, node3) nikla -> khatam
 ```
+
+</details>
 
 **CODE**
 ```cpp
@@ -1344,7 +1313,7 @@ upar DIJKSTRA ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye flights bana (ek taraf, number = kiraya), n = 3, src = 0, dst = 2. Pehle k = 1, phir k = 0:
+> **Arpan bhai, copy nikaal.** Ye flights bana (ek taraf, number = kiraya), n = 3, src = 0, dst = 2. Pehle k = 0, phir k = 1:
 >
 > ```
 >   0 --100--> 1 --100--> 2
@@ -1352,34 +1321,28 @@ upar DIJKSTRA ka bhai.
 >   +---------500---------+
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** src se dst ka sabse sasta kiraya, par beech me zyada se zyada k STOP. Stop = beech me jahan utre (src aur dst nahi gine). Raasta na ho to -1.
-> e.g. 0 -> 1 -> 2 me beech me shehar 1 pe utre -> 1 stop. 0 -> 2 seedha -> 0 stop.
+> **Sawaal:** src se dst ka sabse sasta kiraya, par beech me zyada se zyada k STOP. Stop = beech me jahan utre (src aur dst nahi gine). Raasta na ho to -1.
+> Jawab: k = 0 pe 500 (seedha 0 -> 2), k = 1 pe 200 (0 -> 1 -> 2, beech me 1 stop).
 >
-> **2. Queue ki har entry apni kahani saath le ke chalegi: {stops, node, is raaste ka kiraya}. dist line (sab INF, src = 0) sirf faltu push rokne ke liye.** Ab BFS chala. Har pop pe:
-> - entry nikaal: iske stops k se zyada? -> aage nahi, chhodo
-> - warna node se har flight -> v: naya kiraya = ___ + flight ka kiraya (kiska kiraya jodna, step 4)
-> - naya kiraya < dist[v]? -> dist[v] update, queue me {stops + 1, v, naya kiraya}
+> **Chal, saath chalte hain.** Queue ki har entry apni kahani saath le ke chalti: {stops, node, is raaste ka kiraya}. dist line sirf faltu push rokne ke liye.
 >
-> Har input pe, har pop ki ek line bhar:
+> **k = 0, pop {0, node 0, 0}:** 0 -> 1 = 100, 0 -> 2 = 500. Dono queue me, stops 1 ke saath.
 >
-> ```
-> pop {stops, node, kiraya} | stops > k? | flight: sasta? | dist | q
-> --------------------------+------------+----------------+------+--
->                           |            |                |      |
->                           |            |                |      |
->                           |            |                |      |
-> ```
+> **pop {1, node 1, 100}:** 1 -> 2 kare to 200, 500 se sasta. Par 0 -> 1 -> 2 me beech me kitne stop, k kitna hai? Ye entry aage chale?
 >
-> **3.** k = 0 pe chala. {1, 1, 100} nikla: stops wali jaanch na hoti to dist[2] kya ban jaata? Us raaste me beech me kitne stop the, k kitna hai?
+> **pop {1, node 2, 500}:** dst pe aa chuke. dist[2] = 500.
 >
-> **4.** Neeche HEAP trace wala input (n = 4, 0->1(1), 0->2(5), 1->2(1), 2->3(1), k = 1) pe chala. {1, 2, 5} nikla tab dist[2] kitna ho chuka tha? 2->3 ke liye entry ka apna kiraya 5 jodo, ya dist[2]: dono tareeke se kitna banta? dist[2] wala kiraya kis raaste ka hai, usme kitne stop?
+> **k = 1:** wahi {1, node 1, 100} ab aage chal sakti: dist[2] = 200.
 >
-> **5.** Dono k pe dist[dst] likh. Ab neeche code se mila.
+> **Dekha?** Har pop pe ek hi sawaal: is entry ke stops had me hain? Aur aage ka kiraya jodte waqt kis kiraye me jodoge: entry ka apna, ya dist[node]?
+> Ye input soch: n = 4, 0->1(1), 0->2(5), 1->2(1), 2->3(1), dst = 3, k = 1. {1 stop, node 2, 5} nikla tab dist[2] = 2 ho chuka (par wo 2 stop wala raasta). 2 -> 3 ke liye kaunsa jodoge? Aur entries sabse saste kram se nikalein, ya stops ke kram se?
+>
+> **Ab code likh, neeche wale code se mila.**
 
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** shart = STOPS ki had, sirf sasta nahi. Queue me har cheez stops +1 se aati, isliye queue apne aap stops ke kram me chalti (level = stops), heap ki zaroorat hi nahi. dist[] sirf faltu push rokta.
 
-### HEAP (dist se) lagaya to kyun toota (trace)
+<details><summary>HEAP (dist se) lagaya to kyun toota (trace) (dry run ke baad khol)</summary>
 
 ```
   n=4, 0->1(1), 0->2(5), 1->2(1), 2->3(1), src=0, dst=3, k=1  -> sahi jawab 6 (0->2->3)
@@ -1398,6 +1361,8 @@ upar DIJKSTRA ka bhai.
      {2,2,2} -> stops 2 > 1, chhoda
      ans 6
 ```
+
+</details>
 
 **CODE**
 ```cpp
@@ -1483,31 +1448,29 @@ upar / pichhle hisse ke CONNECTED COMPONENTS ka bhai.
 > rnk    :  0  0  0  0  0
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** edges se jude nodes ek group. Kitne group? DSU me har group ka ek LEADER (root): har node ka parent uske upar wala, aur root ka parent khud wahi.
-> e.g. parent = [0, 0, ...] ka matlab: 1 ka parent 0, aur 0 ka parent 0 khud -> 0 leader, 0 aur 1 ek group.
+> **Sawaal:** edges se jude nodes ek group. Kitne group? DSU me har group ka ek LEADER (root): har node ka parent uske upar wala, aur root ka parent khud wahi.
+> Jawab 2 hona chahiye: {0, 1, 2} aur {3, 4}.
 >
-> **2. DSU: find(x) = parent pe chadhte jao jab tak node khud apna parent na ho (wahi root); lautte waqt raaste ke har node me seedha root likh do. unite(x, y) = dono ke root nikaal; chhoti rnk wala root badi rnk wale ke neeche; barabar ho to y ka root x ke root ke neeche, aur x ke root ki rnk +1.** Ab har edge pe unite chala:
-> - find(x), find(y) nikaal
-> - dono ek hi? -> kuch nahi
-> - warna rnk dekh ke ek root ko doosre ke neeche lagao, parent / rnk line badlo
+> **Chal, saath chalte hain.** Har edge pe unite. Chhoti rnk wala bade ke neeche; barabar ho to y wala x wale ke neeche, aur x wale ki rnk + 1.
 >
-> Har unite ki ek line bhar:
+> **unite(0,1):** 0 aur 1 dono khud leader, rnk barabar. 1 ko 0 ke neeche. parent [0, 0, 2, 3, 4], rnk[0] = 1.
 >
-> ```
-> unite(x,y) | find(x) | find(y) | kaun kiske neeche | parent | rnk
-> -----------+---------+---------+-------------------+--------+----
->            |         |         |                   |        |
->            |         |         |                   |        |
->            |         |         |                   |        |
-> ```
+> **unite(1,2):** 1 ko 2 se jodna. Seedha 1 ko 2 ke neeche laga do (parent[1] = 2)? Tab 0 kahan gaya, 0 aur 2 ek group dikhte? Kise kiske neeche lagana chahiye?
 >
-> **3.** unite(1,2) wali line pe ruk. Root ki jagah seedha 1 ko 2 ke neeche lagaya (parent[1] = 2): ab find(0) aur find(1) kya aate? 0, 1, 2 ek group dikhte?
+> **unite(3,4):** 3 aur 4 dono khud leader, 4 ko 3 ke neeche.
 >
-> **4.** parent = [0, 0, 1] maan (2 -> 1 -> 0). find(2) chala: lautte waqt parent[2] me kya likha gaya? Find chalaye bina (isi [0, 0, 1] pe) `parent[2] == parent[0]` poochhte to kya aata? 2 aur 0 ek group ke hain ya nahi?
+> **ek group?** maan parent [0, 0, 1] hai (2 -> 1 -> 0). `parent[2] == parent[0]` kya kehta? 2 aur 0 ek group ke hain ya nahi?
 >
-> **5.** Saare unite ke baad: kitne i pe `find(i) == i`? count likh. Ab neeche code se mila.
+> **Dekha?** Har unite aur har "ek group?" pe ek hi sawaal: is node ka asli leader kaun. Wo kaise nikaaloge, aur raaste me jo node chadhe unhe agli baar ke liye kya likh doge?
+> Aur ant me group kaise ginoge?
 >
-> *Pehle yahan fisla tha:* `unite` me `x`-`y` khud joda (root nahi, group toota) · same group? `parent[x] == parent[y]` (`find(x) == find(y)` chahiye)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `unite` me `x`-`y` khud joda (root nahi, group toota) · same group? `parent[x] == parent[y]` (`find(x) == find(y)` chahiye)
+>
+> </details>
 
 **CODE**
 ```cpp

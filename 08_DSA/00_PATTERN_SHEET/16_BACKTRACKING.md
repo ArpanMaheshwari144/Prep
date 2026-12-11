@@ -102,33 +102,29 @@
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye array likh: `[1, 2]`
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** subset = kuch number chuno (koi nahi bhi chalega, sab bhi), kram se fark nahi. Saare subset lautao.
-> e.g. [2] ek subset (1 chhoda, 2 liya). [] bhi ek (kuch nahi liya).
+> **Sawaal:** subset = kuch number chuno (koi nahi bhi chalega, sab bhi), kram se fark nahi. Saare subset lautao.
+> Jawab 4 subset hone chahiye: `[1, 2]`, `[1]`, `[2]`, `[]`.
 >
-> **2. Lo / chhodo wala ped: har index pe do raaste. Ek hi temp (kaagaz) pe daalte-nikaalte chalenge.** Ab ped bana, solve(index 0) se. Har call pe:
-> - index aakhir tak pahuncha (index == n) -> temp ki copy ans me (record), wapas
-> - LO: nums[index] temp me daal, solve(index + 1)
-> - wapas aake nikaal (pop), phir CHHODO: solve(index + 1)
+> **Chal, saath chalte hain.** Har index pe do daal: lo, ya chhodo. Ek hi temp (kaagaz) pe likhte-mitaate chal.
 >
-> Ped ki har call ka khaali bhar:
+> **index 0:** temp [ ]. 1 lo -> temp [1], index 1 pe chalo.
 >
-> ```
-> solve(index 0)  temp [ ]
->   push ___ -> solve(index 1)  temp [___]
->     push ___ -> solve(index 2) -> record [___]
->     pop -> temp [___] -> chhodo -> solve(index 2) -> record [___]
->   pop -> temp [___] -> chhodo -> solve(index 1)  temp [___]
->     ... (yahan se khud aage)
-> ans = ___
-> ```
+> **index 1:** 2 lo -> temp [1, 2], index 2 = aakhir. Record [1, 2].
 >
-> **3.** solve(index 1) (temp [1]) me pop wali line bhool gaya: "chhodo 2" wali daal pe temp me kya pada hai, record kya hua? Aur pop "chhodo" ke BAAD kiya to?
+> **wapas index 1:** ab 2 CHHODO wali daal, record [1] aana chahiye. Kaagaz pe abhi kya likha hai? Chhodne se pehle kya karna hoga?
 >
-> **4.** temp solve ke ANDAR banaya (har call ka apna naya khaali temp): solve(index 1) ko upar wale ka [1] dikhega? Record me kya aata?
+> **wapas index 0:** ab 1 CHHODO. Kaagaz [ ] hona chahiye, phir [2] aur [ ] record.
 >
-> **5.** Saari call ke baad ans me kitne subset, likh. Ab neeche code se mila.
+> **Dekha?** Har daal pe ek hi kaam: lo, aage jao, wapas aake jo liya wo mitao, phir chhodo. Mitaana chhodo wali daal se pehle ya baad?
+> Aur ye kaagaz sab calls ka EK hai ya har call ka apna? Kahan banaoge?
 >
-> *Pehle yahan fisla tha:* `temp.pop_back()` EXCLUDE call ke baad / bhool gaya (exclude me chipka rehta) · `temp` helper ke andar banaya (har call naya kaagaz)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `temp.pop_back()` EXCLUDE call ke baad / bhool gaya (exclude me chipka rehta) · `temp` helper ke andar banaya (har call naya kaagaz)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -227,32 +223,29 @@ upar SUBSETS ka bhai.
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** n = 3, k = 2 (numbers 1, 2, 3)
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** 1 se n tak me se k number chuno, saare tareeke. Kram se fark nahi: [1,2] aur [2,1] ek hi.
-> e.g. [1,3] ek tareeka (1 aur 3 chune).
+> **Sawaal:** 1 se n tak me se k number chuno, saare tareeke. Kram se fark nahi: [1,2] aur [2,1] ek hi.
+> Jawab 3 hone chahiye: `[1, 2]`, `[1, 3]`, `[2, 3]`.
 >
-> **2. Subsets wala loop form: loop i index se aage, lo -> solve(i + 1) -> nikaal. Record sirf jab temp me k ho jaayein.** Ab ped bana, pehli call solve(index ___) se (numbers kahan se shuru, step 4). Har call pe:
-> - temp me k number? -> record, wapas
-> - warna loop i = index se aage (kahan tak, step 3): i daal, solve(i + 1), wapas aake nikaal
+> **Chal, saath chalte hain.** Subsets wala loop form: har call apne se aage wale numbers pe daal kholta.
 >
-> Ped ki har call ka khaali bhar:
+> **pehli call:** numbers 1, 2, 3 hain. Loop kis number se shuru? 0 se shuru kiya to sabse pehle kaunsa daala jaata?
 >
-> ```
-> solve(index ___)  temp [ ]
->   i=___: push ___ -> solve(index ___)  temp [___]
->     i=___: push ___ -> temp [___] -> size == k? ___
->     i=___: push ___ -> temp [___] -> size == k? ___
->   i=___: push ___ -> solve(index ___)  temp [___]
->     ... (yahan se khud aage)
-> ans = ___
-> ```
+> **1 lo:** temp [1]. Aage se 2 lo -> [1, 2], 2 number = k, record. 2 hatao, 3 lo -> [1, 3], record. Par loop 3 tak pahunchta? `i < n` me n = 3 khud aata?
 >
-> **3.** Loop `i < n` (n = 3) chalaya: i kaun-kaun bane? 3 kabhi daala gaya? [1,3] aur [2,3] bane?
+> **1 hatao, 2 lo:** temp [2]. Aage 3 -> [2, 3], record.
 >
-> **4.** Pehli call solve(index 0) se ki: sabse pehle kaunsa number daala gaya? 0 to numbers me hai hi nahi.
+> **2 hatao, 3 lo:** temp [3]. Aage koi number nahi, kuch record nahi.
 >
-> **5.** ans likh. Ab neeche code se mila.
+> **Dekha?** Har call pe ek hi sawaal: k ho gaye? record. Warna aage wale numbers me se ek-ek lo. Aage wale hi kyun liye, [2, 1] kyun nahi bana?
+> Loop kis se kis tak chalega, aur pehli call kis number se?
 >
-> *Pehle yahan fisla tha:* `i < n` (n khud chhoot jaata) · caller `solve(n, k, ans, 0, temp)` (numbers 1..n hain)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `i < n` (n khud chhoot jaata) · caller `solve(n, k, ans, 0, temp)` (numbers 1..n hain)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -308,35 +301,29 @@ upar COMBINATIONS ka bhai.
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye likh: candidates = `[2, 3, 6, 7]`, target = 7
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** aise number chuno jinka jod target ho. Ek number kitni bhi baar le sakte. Ek combination ek hi baar: kram badalne se naya nahi.
-> e.g. [3, 2, 2] aur [2, 2, 3] ek hi combination, ek baar gino.
+> **Sawaal:** aise number chuno jinka jod target ho. Ek number kitni bhi baar le sakte. Ek combination ek hi baar: kram badalne se naya nahi.
+> Jawab 2 hone chahiye: `[2, 2, 3]` aur `[7]`.
 >
-> **2. Upar wale CODE ka lo / chhodo ped, har call me bacha target t saath chalega.** Ab ped bana, solve(index 0, t 7) se. Har call pe:
-> - t minus me gaya -> wapas (ye jaanch kahan, step 4)
-> - index aakhir tak -> t 0 hai to record, wapas
-> - LO: nums[index] temp me daal, solve(___, t - nums[index]) (agli call kis index se, step 3)
-> - wapas aake nikaal, phir CHHODO: solve(index + 1, t)
+> **Chal, saath chalte hain.** Upar wale CODE ka lo / chhodo ped, har call me bacha target t saath chalega.
 >
-> Ped bhar, sirf 2 wali side poori, baaki khud:
+> **index 0 (2), t 7:** 2 lo -> temp [2], t 5. 2 dobara le sakte hain na. Agli call kis index se: wahi 0, ya 1? Agar 1 se gaye to [2, 2, 3] ban paata?
 >
-> ```
-> solve(index 0, t 7)  temp [ ]
->   lo 2 -> solve(index ___, t ___)  temp [2]
->     lo 2 -> solve(index ___, t ___)  temp [2,2]
->       lo 2 -> solve(index ___, t ___) -> ___
->       pop -> chhodo -> solve(index ___, t ___) -> lo 3 -> t ___ -> ___
->     pop -> chhodo -> solve(index ___, t ___) ...
->   pop -> chhodo 2 -> solve(index ___, t 7) ... (yahan se khud aage)
-> ans = ___
-> ```
+> **temp [2, 2], t 3:** 2 phir lo -> t 1, phir 2 -> t -1. Minus me gaya, yahan rukna hai. Ye jaanch sabse upar ho, ya sirf "index aakhir tak" wale `if` ke andar? "Lo" wali call index wahi rakhti hai: andar hoti to ye kab rukti?
 >
-> **3.** "lo 2" ke baad agli call `index + 1` se bheji: 2 dobara le paate? [2, 2, 3] ban paata?
+> **temp [2, 2], t 3:** 2 chhodo -> index 1 (3): 3 lo -> t 0. Baaki (6, 7) chhodte hue index aakhir tak, t 0 -> record [2, 2, 3].
 >
-> **4.** temp [2, 2, 2, 2] pe t = -1. "t minus" wali jaanch sabse upar nahi, sirf "index aakhir tak" ke andar hoti: "lo" wali call index wahi rakh ke t ghataati rehti, kab rukti?
+> **[7]:** 2, 3, 6 chhodo, 7 lo -> t 0, record.
 >
-> **5.** ans likh. Ab neeche code se mila.
+> **Dekha?** Har call pe ek hi sawaal: ye number lo, ya chhod ke agle pe jao. Lene ke baad index badle ya na badle?
+> Aur t minus hote hi kahan rokoge?
 >
-> *Pehle yahan fisla tha:* recurse me `i + 1` (2 dobara nahi, [2,2,3] chhoota) · `target < 0` prune neeche (bekaar gehra)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> recurse me `i + 1` (2 dobara nahi, [2,2,3] chhoota) · `target < 0` prune neeche (bekaar gehra)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -431,31 +418,23 @@ upar COMBINATION SUM ka bhai.
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye likh: candidates = `[10, 1, 2, 7, 6, 1, 5]`, target = 8
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** jod target ho. Yahan number dohraaye ho sakte (do 1 hain); har INDEX ek combination me ek hi baar. Same combination do baar nahi.
-> e.g. [1, 7]: pehle 1 se bane ya doosre 1 se, combination wahi -> ek hi baar gino.
+> **Sawaal:** jod target ho. Yahan number dohraaye ho sakte (do 1 hain); har INDEX ek combination me ek hi baar. Same combination do baar nahi.
+> Jawab 4 hone chahiye: `[1, 1, 6]`, `[1, 2, 5]`, `[1, 7]`, `[2, 6]`.
 >
-> **2. Combination Sum wala loop form, par har index ek hi baar, to agli call i + 1 se.** Ab ped bana, solve(index 0, t 8) se. Har call pe:
-> - t minus -> wapas · t 0 -> record, wapas
-> - loop i = index se aage: kuch i chhodne padenge (kaunse, step 3 aur 4); warna candidates[i] daal, solve(i + 1, t - candidates[i]), wapas aake nikaal
+> **Chal, saath chalte hain.** Combination Sum wala loop form, par har index ek hi baar, to agli call i + 1 se.
 >
-> Ped bhar (har call ka index aur loop ka i likhte chalo), sirf 1 wali side poori:
+> **bina kuch kiye:** index 1 ka 1 + index 3 ka 7 = [1, 7]. Root pe 7 (index 3) se chalo to aage index 5 ka 1: [7, 1]. Ye alag combination hai? Dono 1 paas-paas baithe hote to dohra pakadna aasaan hota? Loop se pehle candidates ka kya karoge?
 >
-> ```
-> sorted = [___]
-> solve(index 0, t 8)
->   i=0: lo 1 -> solve(index ___, t ___)
->     i=1: 1 (i == index?) -> lo / skip? ___ -> solve(index ___, t ___) ...
->     i=___: lo ___ -> ...
->   i=1: 1 (i > index aur pichhla bhi 1) -> ___
->   i=___: lo 2 -> ... (yahan se khud aage)
-> ans = ___
-> ```
+> **ab [1, 1, 2, 5, 6, 7, 10]. root, i = 0:** pehla 1 lo -> [1], t 7, agli call index 1.
 >
-> **3.** Jaisa diya waisa (bina kuch kiye) chala: index 1 ka 1 + index 3 ka 7 = [1, 7]. Root pe i = 3 (7) se chalo to aage index 5 ka 1 milta: [7, 1]. Ye do alag combination hain? Dono 1 paas-paas baithe hote to dohra pakadna aasaan hota? Loop se pehle candidates ka kya karoge?
+> **[1] wali call, i = 1:** doosra 1. Lo to [1, 1] -> aage [1, 1, 6]. Ye chahiye.
 >
-> **4.** Sort ke baad [1, 1, 2, 5, 6, 7, 10]. [1] wali call (index 1) me i = 1 wala 1: lena hai ya chhodna? Root (index 0) pe i = 1 wala 1? Dono me farak kya tha? Chhodne ki shart `i > 0` likhi to [1, 1, 6] bachta?
+> **wapas root, i = 1:** doosra 1 phir. Lo to [1, 2, 5], [1, 7] dobara banenge, jo i = 0 wale 1 se ban chuke. Upar [1] wali call me isi 1 ko liya, yahan nahi lena: dono me farak kya hai?
 >
-> **5.** ans likh, koi dohra? Ab neeche code se mila.
+> **Dekha?** Har chakkar pe ek hi sawaal: ye number isi call me pichhle chakkar jaisa hai? Isi call ka pehla chakkar ho to? Baad wala ho to?
+> Shart `i > 0` likhi to [1, 1, 6] bachta?
+>
+> **Ab code likh, neeche wale code se mila.**
 
 **CODE**
 ```cpp
@@ -548,33 +527,29 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye array likh: `[1, 2, 2]` (sorted hai)
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** saare ALAG subset (khaali bhi). Dono 2 alag index pe hain, par ek hi subset do baar nahi.
-> e.g. [1, 2]: pehle 2 se bane ya doosre 2 se, subset wahi -> ek hi baar. [2, 2] chalega (dono 2 liye).
+> **Sawaal:** saare ALAG subset (khaali bhi). Dono 2 alag index pe hain, par ek hi subset do baar nahi.
+> Jawab 6 hone chahiye: `[]`, `[1]`, `[1, 2]`, `[1, 2, 2]`, `[2]`, `[2, 2]`.
 >
-> **2. Subsets wala loop form (HAR call pe temp record) + Combination Sum II jaisa dohra chhodna.** Ab ped bana, solve(index 0) se. Har call pe:
-> - temp record
-> - loop i = index se aage: dohra ho to chhodo (kab, step 3); warna nums[i] daal, solve(i + 1), wapas aake nikaal
+> **Chal, saath chalte hain.** Subsets wala loop form: HAR call pe temp record, phir aage wale numbers pe daal.
 >
-> Ped ki har call ka khaali bhar (har call ka index aur loop ka i likhte chalo):
+> **root (index 0):** record [ ]. i = 0: 1 lo -> call index 1, record [1].
 >
-> ```
-> solve(index 0): record [ ]
->   i=0: lo ___ -> solve(index ___): record [___]
->     i=1: lo ___ -> solve(index ___): record [___] -> i=2: ___
->     i=2: 2, i != index aur pichhla bhi 2 -> ___
->   i=1: lo ___ -> solve(index ___): record [___]
->     i=2: i == index -> lo / skip? ___
->   i=2: ___
-> ans = ___
-> ```
+> **index 1 wali call:** i = 1: 2 lo -> call index 2, record [1, 2]. Uske andar i = 2: 2 lo -> record [1, 2, 2].
 >
-> **3.** solve(index 2) me i = 2 dekh (ye call do baar aati: temp [1, 2] ke saath, aur [2] ke saath): pichhla bhi 2 hai. Chhodne ki shart `i != index` ki jagah `i > 0` likhi to yahan chhoot jaata? [2, 2] aur [1, 2, 2] bachte? Root pe i = 2 ka kya?
+> **wapas index 1 wali call, i = 2:** doosra 2. Lo to [1, 2] phir banega. Ye chakkar is call ka pehla nahi, aur pichhla bhi 2: lena hai?
 >
-> **4.** Loop ke andar `temp.push_back(nums[index])` likha (nums[i] nahi): root pe i = 0, 1, 2 teeno chakkar me kaunsa number gaya?
+> **wapas root, i = 1:** 2 lo -> record [2]. Andar i = 2 (us call ka pehla chakkar): 2 lo -> record [2, 2]. **root, i = 2:** phir 2?
 >
-> **5.** ans likh: kitne subset, koi dohra? Ab neeche code se mila.
+> **Dekha?** Har chakkar pe Combination Sum II wala hi sawaal: isi call me pichhle chakkar jaisa number?
+> Aur loop ke andar temp me kaun jaata: is chakkar ka number, ya call ka shuru wala?
 >
-> *Pehle yahan fisla tha:* loop ke andar `temp.push_back(nums[index])` (har chakkar wahi pehla number)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> loop ke andar `temp.push_back(nums[index])` (har chakkar wahi pehla number)
+>
+> </details>
 
 > [!IMPORTANT]
 > **i aur index ALAG (debugger se dekha):**
@@ -654,33 +629,29 @@ upar SUBSETS ka bhai.
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** Ye array likh: `[1, 2, 3]`
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** saare KRAM (permutation). Yahan kram badla = naya jawab: [1,2,3] aur [2,1,3] alag.
-> e.g. pehli jagah 2, doosri 1, teesri 3 -> [2, 1, 3].
+> **Sawaal:** saare KRAM (permutation). Kram badla = naya jawab: [1,2,3] aur [2,1,3] alag.
+> Jawab 6 hone chahiye: `[1,2,3]`, `[1,3,2]`, `[2,1,3]`, `[2,3,1]`, `[3,1,2]`, `[3,2,1]`.
 >
-> **2. Har jagah pe koi bhi number aa sakta jo abhi tak nahi liya, to loop har baar 0 se, aur used kataar (kaun le chuke).** Ab ped bana. Har call pe:
-> - temp me n number -> record, wapas
-> - loop i = 0 se: used[i]? -> chhodo
-> - warna nums[i] temp me daal, used[i] = T, solve
-> - wapas aake undo (kya-kya, step 3)
+> **Chal, saath chalte hain.** Har jagah pe koi bhi number jo abhi tak nahi liya. used kataar: kaun le chuke.
 >
-> Ped ki har call ka khaali bhar, pehli do record tak:
+> **pehli jagah:** temp [ ], used [F, F, F]. 1 lo -> temp [1], used [T, F, F].
 >
-> ```
-> solve  temp [ ]  used [F,F,F]
->   i=0: lo 1 -> temp [1]  used [___]
->     i=0: used? ___ · i=1: lo ___ -> temp [___]  used [___]
->       i=___: lo ___ -> temp [___] -> size 3? record
->     wapas: pop + used[___] = ___ -> i=2: lo ___ -> temp [___]  used [___]
->       i=___: lo ___ -> temp [___] -> record
->   ... (yahan se khud aage)
-> ans = ___
-> ```
+> **doosri jagah:** 1 le chuke, chhodo. 2 lo -> [1, 2], used [T, T, F]. Teesri jagah sirf 3 bacha -> [1, 2, 3], record.
 >
-> **3.** [1, 2, 3] record ke baad wapas aaye: sirf temp se pop kiya, used T hi chhoda. Ab [1, 3, ...] wali daal me 2 daal paate? [1, 3, 2] bana?
+> **wapas doosri jagah:** ab 3 lo -> [1, 3]. Teesri jagah 2 lena hai: used[1] abhi kya hai? Wapas aate waqt temp se 2 hataya tha, used me kya kiya?
 >
-> **4.** ans me kitne kram, likh. Ab neeche code se mila.
+> **aage:** [1, 3, 2] record. Phir pehli jagah 2, phir 3 se.
 >
-> *Pehle yahan fisla tha:* un-choose me sirf `temp.pop_back()` (`used` true hi reh gaya, aage band)
+> **Dekha?** Har jagah pe ek hi sawaal: kaun-kaun abhi tak nahi liya. Loop kahan se chalega (peeche wala number bhi aa sakta)?
+> Aur wapas aate waqt kitni cheezein undo karni hain?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> un-choose me sirf `temp.pop_back()` (`used` true hi reh gaya, aage band)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -739,34 +710,30 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 >  r2 [ A  D  E  E ]
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** board pe paas-paas wale cell (upar, neeche, left, right) pe chalte hue word ke akshar kram se mil jaayein? Ek raaste me ek cell ek hi baar. true ya false.
-> e.g. "ABCB": A, B, C mil gaye, ab B chahiye, par paas wala B wahi jo pehle le chuke -> nahi chalega.
+> **Sawaal:** board pe paas-paas wale cell (upar, neeche, left, right) pe chalte hue word ke akshar kram se mil jaayein? Ek raaste me ek cell ek hi baar.
+> Jawab true hona chahiye: A (0,0) -> B (0,1) -> C (0,2) -> C (1,2) -> E (2,2) -> D (2,1).
 >
-> **2. Grid DFS + vis: cell pe aao -> vis T (mark) -> 4 taraf aage -> wapas jaate vis F (un-mark). Bahar ka loop har cell se try karta.** Ab har solve(i, j, index) pe:
-> - bahar / vis T / akshar word[index] se alag -> false
-> - mark, index + 1, 4 taraf (neeche, right, upar, left): koi true laya -> true
-> - chaaron false -> un-mark, aur lautao ___ (kya, step 3)
-> - bahar ka loop: kisi start se true -> true (false aaye to? step 4)
+> **Chal, saath chalte hain.** Har cell pe aate hi mark (is raaste me le liya), phir 4 taraf aage.
 >
-> Har solve() call ki ek line bhar, jab tak true / false wapas na pahunche:
+> **(0,0) A:** word[0], mark. Neeche S nahi, right B haan.
 >
-> ```
-> solve(i,j) | board[i][j] vs word[index] | vis T? | index | 4 taraf me koi true? | lautaya
-> -----------+----------------------------+--------+-------+----------------------+--------
-> (0,0)      |                            |        |       |                      |
->            |                            |        |       |                      |
->            |                            |        |       |                      |
-> ```
+> **(0,1) B, (0,2) C, neeche (1,2) C, neeche (2,2) E:** sab mile, sab mark.
 >
-> **3.** D wali call (2,1) pe ruk: index ab 6 = word ki lambai, chaaron taraf false aayi. Aakhri line `return false` hoti to kya lautta, aur poora jawab? Word to poora mil gaya tha na?
+> **(2,2) se left (2,1) D:** word[5], mark. Index ab 6 = word ki lambai. Aage koi akshar bacha hi nahi, chaaron taraf false. Ye call kya lautaye? Word to poora mil gaya.
 >
-> **4.** Neeche DRY-RUN "AAB" (CAA / AAA / BCD) dekh: (0,1) wala A fail hua. Bahar ke loop me `if (solve(...) == false) return false;` hota to (1,1) wala A try hota? Aur loop ke ant me `return true` hota to "Z" jaisa word (board me hai hi nahi) kya lautata?
+> **board CAA / AAA / BCD, word "AAB":** bahar ka loop pehle (0,1) wala A try karta, wo fail. Loop yahin false lauta de? (1,1) -> (1,0) -> (2,0) = A A B bacha tha. Aur jo word board me hai hi nahi ("Z"), loop ke ant me kya lautaoge?
 >
-> **5.** Un-mark (vis F) bhool gaya: upar "poore pattern" wale dabbe ki row B A A, word "AAB" pe chala. Beech wale A se gaya raasta fail hua aur cells T chhod gaya. Ab aakhri A se chalte waqt beech wala A le paate?
+> **row B A A, word "AAB":** beech wale A se gaya raasta fail, cells marked hi chhod diye. Ab aakhri A se chalte waqt beech wala A le paate?
 >
-> **6.** Kya lautaya? Ab neeche code se mila.
+> **Dekha?** Har call: mark, aage, aur fail ho ke wapas aate waqt kya? Bahar ka loop: KOI EK start mila to bas. False kab bolna?
 >
-> *Pehle yahan fisla tha:* loop me `if (solve(...) == false) return false;` (baaki start chhoote) · `exist()` ke end me `return true` (Z bhi "mila") · `vis[i][j] = false` (un-mark) nahi (cell band reh jaata)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> loop me `if (solve(...) == false) return false;` (baaki start chhoote) · `exist()` ke end me `return true` (Z bhi "mila") · `vis[i][j] = false` (un-mark) nahi (cell band reh jaata)
+>
+> </details>
 
 ### DRY-RUN "AAB"
 
@@ -842,34 +809,27 @@ bool exist(vector<vector<char>> &board, string word) {
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** n = 2 (do jodi bracket)
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** 2 '(' aur 2 ')' se saari SAHI (balanced) string. Sahi = left se padhte hue kabhi band, khule se zyada na ho, aur ant me sab band.
-> e.g. "())(" galat: teesre akshar pe band 2 ho gaye, khule sirf 1.
+> **Sawaal:** 2 '(' aur 2 ')' se saari SAHI (balanced) string. Sahi = left se padhte hue kabhi band, khule se zyada na ho, aur ant me sab band.
+> Jawab 2 hone chahiye: `"(())"` aur `"()()"`.
 >
-> **2. Ped: har call me open (kitne '(' daale), close (kitne ')' daale), path. Har call pe do alag daal ho sakti hain.** Ab ped bana, solve(0, 0, "") se. Har call pe:
-> - open aur close dono n -> path record
-> - '(' daal sakte (open < n)? -> solve(open + 1, close, path + '(')
-> - ')' daal sakte (close < open)? -> solve(open, close + 1, path + ')')
+> **Chal, saath chalte hain.** Har call me open (kitne '(' daale), close (kitne ')' daale), path.
 >
-> Ped ki har call ka khaali bhar:
+> **"" (0, 0):** sirf '(' lag sakta, band karne ko kuch khula nahi. -> "(".
 >
-> ```
-> solve(0, 0, "")
->   open < n? ___ -> solve(___, ___, "___")
->     open < n? ___ -> solve(___, ___, "___") -> ...
->     close < open? ___ -> solve(___, ___, "___") -> ...
->   close < open? ___
-> ans = ___
-> ```
+> **"(" (1, 0):** '(' bhi lag sakta (2 se kam), ')' bhi (ek khula hai). Dono daal chalni chahiye. Doosri `if` ki jagah `else if` likha, ya pehli pe `return solve(...)`: ')' wali daal tak pahunchte?
 >
-> **3.** "(" pe ruk (open 1, close 0): dono daal khuli. Doosri `if` ki jagah `else if` likha: kaunsi daal kati? Ant me kitni string bani?
+> **"((" -> "(()" -> "(())":** record. **"()" -> "()(" -> "()()":** record.
 >
-> **4.** Dono daal pe `return solve(...)` likha: '(' wali line pe return hua, ')' wali line tak kabhi pahunche?
+> **Dekha?** Har call pe do alag sawaal: '(' lag sakta? ')' lag sakta? Dono aazaad: dono sach to dono daal.
+> ')' ki shart kis se tulna: n se, ya khule se? "" pe hi ')' lag jaata to kya banta?
 >
-> **5.** `close < open` ki jagah `close < n` likha: "" pe hi ')' lag jaata? Kaunsi galat string banti?
+> **Ab code likh, neeche wale code se mila.**
 >
-> **6.** ans likh. Ab neeche code se mila.
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> *Pehle yahan fisla tha:* `else if` likha (doosri daal kati) · dono branch pe `return solve(...)` (pehle return pe function khatam)
+> `else if` likha (doosri daal kati) · dono branch pe `return solve(...)` (pehle return pe function khatam)
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -905,31 +865,29 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 > [!WARNING]
 > **Arpan bhai, copy nikaal.** digits = "23". Keypad likh: 2 = "abc", 3 = "def".
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** har ank se uska ek akshar chuno, kram se jodo. Saare shabd lautao. digits khaali ho to khaali list.
-> e.g. 2 se 'b', 3 se 'e' -> "be".
+> **Sawaal:** har ank se uska ek akshar chuno, kram se jodo. Saare shabd lautao. digits khaali ho to khaali list.
+> Jawab 9 shabd: ad, ae, af, bd, be, bf, cd, ce, cf.
 >
-> **2. Ped: index = kaunsa ank chal raha. Us ank ke har akshar pe ek daal.** Ab ped bana, solve(index 0) se. Har call pe:
-> - index == digits ki lambai -> temp record, wapas
-> - warna str = us ank ke akshar; har akshar: temp me daal, solve(index + 1), wapas aake nikaal
+> **Chal, saath chalte hain.** index = kaunsa ank chal raha. Us ank ke har akshar pe ek daal.
 >
-> Ped ki har call ka khaali bhar:
+> **index 0:** ank '2', akshar "abc". 'a' lo -> temp "a", index 1.
 >
-> ```
-> solve(index 0)  temp ""   str = mp[digits[0]] = "___"
->   '___' -> solve(index 1)  temp "___"   str = "___"
->     '___' -> solve(index 2) -> record "___"
->     '___' -> ...
->   '___' -> ... (yahan se khud aage)
-> ans = ___
-> ```
+> **index 1:** ank '3', akshar "def". 'd' -> "ad", index 2 = lambai, record. Hatao, 'e' -> "ae", 'f' -> "af".
 >
-> **3.** digits = "" pe upar wala `if` na ho: solve(index 0) seedha record pe, ans me kya gaya? Jawab kya chahiye tha?
+> **wapas index 0:** 'a' hatao, 'b' -> bd, be, bf. 'c' -> cd, ce, cf. 9 shabd.
 >
-> **4.** ans GLOBAL rakha (function ke bahar): pehle "2" pe bulaya, phir "3" pe. Doosre jawab me kitne shabd aaye, hone kitne the?
+> **digits = "":** solve(index 0) pe index 0 = lambai 0, seedha record "" -> ans `[""]`. Sawaal kya maangta hai?
 >
-> **5.** ans me kitne shabd, likh. Ab neeche code se mila.
+> **Dekha?** Har call pe: is ank ke har akshar ki ek daal. Khaali digits ka kya alag karoge?
+> Aur ans kahan banaoge ki function do baar bulaane pe pichhla jawab na jude?
 >
-> *Pehle yahan fisla tha:* `ans` GLOBAL rakha (do baar bulaane pe pichhle jud jaate) · `digits == ""` pe `[""]` (khaali list chahiye)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `ans` GLOBAL rakha (do baar bulaane pe pichhle jud jaate) · `digits == ""` pe `[""]` (khaali list chahiye)
+>
+> </details>
 
 **CODE**
 ```cpp
