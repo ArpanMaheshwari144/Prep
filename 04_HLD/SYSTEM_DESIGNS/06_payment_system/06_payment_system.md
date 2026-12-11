@@ -130,7 +130,7 @@ kare. Hum bas uski cheez use karein.
 **Asli naam:** centralized authority = PSP (Razorpay, Juspay), uski cheez use karna = PSP ki API.
 Hamara paise ka hisaab = SQL DB (Postgres; dono taraf ek saath badle = ACID).
 
-**DB kaunsa:** jhukaav consistency pe; SQL ACID deta, NoSQL key-value ACID nahi -> MySQL / Postgres. Scale pehle replica
+**DB kaunsa:** jhukaav consistency pe; SQL ACID deta, yahan NoSQL ki maang nahi (data consistency maangta hai) -> MySQL / Postgres. Scale pehle replica
 + index, shard baad me. **Asli naam:** ACID = SQL, scale ka kram.
 **Arpan (round):** DB SQL hoga: consistency chahiye, likhai bahut zyada nahi hai, aur rollback chahiye. Aisa nahi ki NoSQL rollback nahi kar sakta, par is data ki maang yahi hai.
 

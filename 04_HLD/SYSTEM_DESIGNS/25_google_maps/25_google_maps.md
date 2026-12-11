@@ -43,6 +43,9 @@ hai" bolna, daava nahi. Arpan: "HLD me daava koi nahi kar sakta; company ka desi
  3   upar metro 60 km/h, neeche jam                    ->  metro me jam nahi lagta: chaal se group alag (mode detection) + line se milao
  4   baaton me galat mod, Domlur ki gali               ->  lagaataar location se pakdo, aakhri point se naya raasta (rerouting)
  5   Wilson Garden pe paas ka petrol pump, 50 lakh log  ->  shehar ke chhote tukde (cell), apne cell + padosi me dhoondho, doori se sort
+ 6   Hebbal underpass me net gaya                      ->  raasta + tile pehle se phone pe, guddi (GPS gaya to andaze se), net aate hi wahin se
+ 7   naya flyover map me nahi                          ->  phones ke traces se shak, bahut traces / satellite se pakka, tab naya edge
+ 8   IPL ke baad MG Road laal                          ->  jam phones se, raaste walon ka ETA dobara + "X min faster" doosra raasta
 ```
 
 ---
@@ -179,7 +182,7 @@ flowchart LR
 Gaadi me Maps khula hai to phone har kuch second chupchaap bhejta: "main yahan, is speed se". Laakhon phone. Old Airport Road
 pe 200 phone 8 km/h = laal; ORR pe 150 phone 40 km/h = hara. Isse har sadak (edge) ka wazan badalta: laal / hara dikhta, ETA
 nikalta, raasta badal sakta ("aage jam, ye 5 min tez"). Saath me pichhle hafton ka pattern: "har somvaar 9 baje Old Airport
-Road jam"; DeepMind: aage 20-30 min ka traffic ka andaza.
+Road jam"; DeepMind: drive ke 10, 20, 50 min aage ke traffic ka andaza.
 
 **Asli naam:** crowd-sourced traffic (probe data) · live edge weights · ETA prediction (DeepMind: GNN, "supersegments").
 
@@ -260,7 +263,7 @@ flowchart LR
 
 Silk Board ke upar Namma Metro, neeche gaadiyan 5 km/h. Metro me 800 log, phone jeb me, sirf location on. Google ko dikhta
 "Silk Board pe 800 phone 60 km/h", sadak hari, log jam me phans gaye. Jisne Maps me mode chuna (car / metro / paidal), uski
-speed sadak me nahi ginti. Jinhone nahi chuna: metro me jam lag hi nahi sakta, jam sirf gaadi me. Gaadi wale ki location
+speed sadak me nahi ginni chahiye. Jinhone nahi chuna: metro me jam lag hi nahi sakta, jam sirf gaadi me. Gaadi wale ki location
 4-5 sec me hil hi nahi rahi, 5 minute ek jagah = sadak pe jam; metro wala 10 sec me Silk Board paar. Jo ek saath tez nikle
 wo metro, jo khade wo sadak; sadak ki speed sirf sadak walon se. (Metro hi kharab ho jaaye, wo alag baat.)
 
@@ -291,13 +294,13 @@ chaukor gher me, teen gali judi hui, ghar doosri ke beech; dost pehli me ghus ga
 aage chal, aage se le liyo, baat ek hi. Sadak judi hai, to server tere aakhri point se turant naya raasta nikaalta: "aage se
 U-turn, wahin pahunch jaayega".
 
-**Asli naam:** off-route detection · rerouting (aakhri point se, server pe, wahi route algo).
+**Asli naam:** off-route detection (phone pe ho sakta, raasta uske paas hai) · rerouting (aakhri point se, server pe, wahi route algo).
 
 ```mermaid
 flowchart LR
     X["Domlur ki gali:<br/>raaste se hat gaya"]:::bad
-    P(["Phone: lagaataar location"]):::pill --> D["Server: raaste se<br/>door hai"]:::card
-    D --> N["Aakhri point se<br/>naya raasta"]:::pill
+    P(["Phone: lagaataar location"]):::pill --> D["Phone: apne raaste ki<br/>line se door hoon"]:::card
+    D --> N["Server: aakhri point se<br/>naya raasta"]:::pill
     N --> O["Aage se U-turn,<br/>wahin pahunch"]:::good
     X -.-> D
     linkStyle default stroke:#8fa3c7,stroke-width:2px
@@ -339,11 +342,13 @@ flowchart LR
 
 Navigation chal rahi thi, Hebbal ke neeche lamba underpass aaya, 2-3 minute koi signal nahi. Us waqt phone aur server baat
 nahi kar sakte, ye pakka. Par raasta shuru hote hi Google raasta aur uske aas-paas ke map tukde phone pe bhej chuka hota hai,
-isliye screen khaali nahi hoti; guddi aakhri speed aur disha se seedha aage chalti rehti hai. Jaise dost ko pehle bata do
-"tunnel me net jaayega, seedha rehna"; jis tunnel me roz net jaata hai, uska chhota patch pehle hi phone me. Bahar (B) aate
+isliye screen khaali nahi hoti. Underpass me do cheez jaati: NET (server se baat band) aur GPS (satellite ka signal chhat
+ke neeche nahi aata). Sirf net jaaye aur GPS ho to guddi asli jagah pe hi chalti; GPS bhi gaya to aakhri speed + disha
+(+ phone ke sensor) se andaze se aage. Jaise dost ko pehle bata do
+"tunnel me net jaayega, seedha rehna"; jis tunnel me roz net jaata hai, uska chhota patch pehle hi phone me ho sakta. Bahar (B) aate
 hi phone location bhejta, server wahin se aage ka raasta + ETA deta. Offline map chahiye ya nahi, ye FR me pehle hi saaf.
 
-**Asli naam:** prefetch / cache (raasta + tile phone pe) · dead reckoning (andaze se guddi) · reconnect + reroute.
+**Asli naam:** prefetch / cache (raasta + tile phone pe) · dead reckoning (GPS gaya to andaze se guddi) · reconnect + reroute.
 
 ```mermaid
 flowchart LR
@@ -369,6 +374,7 @@ pakka tab jab aur bahut log us line pe chalein, satellite ki tasveer dikhaye, ya
 edge, phir us pe routing + ETA.
 
 **Asli naam:** GPS traces (probe data) · map inference (traces se naya raasta) · candidate -> verify (bahut traces / satellite / Street View) -> naya edge.
+Google ne public me bola: imagery + sarkari / partner data + log; traces se naya raasta = kitaabi tareeka, Google karta ya nahi, public nahi.
 
 ```mermaid
 flowchart LR
@@ -391,7 +397,7 @@ flowchart LR
 Raat 11 baje Chinnaswamy se 40,000 log nikle, sabse tez MG Road (20 min) dikha, Cubbon Park 25 min. Sab MG Road gaye, 10
 minute baad wahan laal, ETA 50 min. Jam Google ki galti nahi, Google ka kaam raasta dikhana; sab ek saath pahunchte bhi
 nahi (koi tez, koi aaram se). Gaadiyan ruki to phones se turant pata: bahut saare phone ek jagah khade = laal. Jo abhi raaste
-me hain unka ETA dobara, aur "10 min faster" wala doosra raasta (Cubbon Park) dikhao; jo MG Road me ghus gaye wo U-turn le
+me hain unka ETA dobara, aur "25 min faster" wala doosra raasta (Cubbon Park, 25 vs 50) dikhao; jo MG Road me ghus gaye wo U-turn le
 ke nikal sakte. Jaise peeche aate dost ko phone: "is road pe jam, doosra le".
 
 **Asli naam:** live traffic (phones ki speed) · dynamic rerouting + alternate route ("X min faster").
@@ -401,7 +407,7 @@ flowchart LR
     M["40,000 log, sab<br/>MG Road (20 min)"]:::pill --> J["MG Road laal<br/>ETA 50 min"]:::bad
     J --> P["Phones: bahut saare<br/>ek jagah khade"]:::card
     P --> E["Raaste walon ka<br/>ETA dobara"]:::card
-    E --> A["Doosra raasta dikhao:<br/>Cubbon Park, 10 min faster"]:::good
+    E --> A["Doosra raasta dikhao:<br/>Cubbon Park, 25 min faster"]:::good
     linkStyle default stroke:#8fa3c7,stroke-width:2px
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
     classDef pill fill:#f5c542,stroke:#f5c542,color:#000

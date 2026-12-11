@@ -348,7 +348,7 @@ Chhotu gir gaya to ek aur chhotu laga do: yaar ye to 2 second ka kaam hai, use 1
 
 Ek chhotu gira to DB nahi gira, baaki counter to chal rahe hain.
 
-*Technical me:* "chupchaap doosri parchi, thodi der purana" = stale copy (soft / hard TTL: soft umar nikli to purana turant do aur peeche se naya lao = stale-while-revalidate), "app / browser ka purana, chhoti umar" = local cache pe chhota TTL, "ek gira to doosra chhotu" = retry, "10 na aayein tab backoff" = backoff: chhotu bheja, nahi aaya, thoda ruko, doosra bheja, nahi aaya, ab thoda zyada ruko, teesra bheja; har baar intezaar badhta (1, 2, 4 sec), mote register pe bombard nahi. 10 me se ek bhi na aaye tab maano mota register (DB) gira. Jitter yahan nahi: jitter kadam 7 wala hai (chain me 7c), counter / copies ki umar me thoda +1, +2 jod do taaki sab ek saath na mitein.
+*Technical me:* "chupchaap doosri parchi, thodi der purana" = stale copy (soft / hard TTL: soft umar nikli to purana turant do aur peeche se naya lao = stale-while-revalidate), "app / browser ka purana, chhoti umar" = local cache pe chhota TTL, "ek gira to doosra chhotu" = retry, "10 na aayein tab backoff" = backoff: chhotu bheja, nahi aaya, thoda ruko, doosra bheja, nahi aaya, ab thoda zyada ruko, teesra bheja; har baar intezaar badhta (1, 2, 4 sec), mote register pe bombard nahi. 10 me se ek bhi na aaye tab maano mota register (DB) gira. Jitter yahan nahi: jitter kadam 7 wala hai (chain me 7e), counter / copies ki umar me thoda +1, +2 jod do taaki sab ek saath na mitein.
 
 **▸ Maan lo machine 8 tak log seedhe nahi aate, hamare 50 server ke raaste aate hain. Har server ne dekha parchi nahi hai, har server ne apna-apna chhotu bhej diya. Mote register pe ek ki jagah 50 chhotu khade.**
 

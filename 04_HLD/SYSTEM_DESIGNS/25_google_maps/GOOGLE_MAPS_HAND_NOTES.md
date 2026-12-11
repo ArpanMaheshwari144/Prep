@@ -37,6 +37,10 @@ Round me sabse pehle ye, phir FR / NFR isi se. (Pehle se aaya: shehar ke hisse =
  2   50 lakh phone, har 2 sec chitthi                  ->  shehar ke hisse (cell) · laal batti / highway pe kam bhejo · Kafka + worker batch
  3   upar metro 60 km/h, neeche jam                    ->  metro me jam nahi lagta: chaal se group alag (mode detection) + line se milao
  4   baaton me galat mod, Domlur ki gali               ->  lagaataar location se pakdo, aakhri point se naya raasta (rerouting)
+ 5   Wilson Garden pe paas ka petrol pump              ->  apna cell + padosi cell, doori se sort
+ 6   Hebbal underpass me net gaya                      ->  raasta + tile pehle se phone pe, guddi (GPS gaya to andaze se), net aate hi wahin se
+ 7   naya flyover map me nahi                          ->  phones ke traces se shak, bahut traces / satellite se pakka, tab naya edge
+ 8   IPL ke baad MG Road laal                          ->  jam phones se, raaste walon ka ETA dobara + "X min faster" doosra raasta
 ```
 
 **Arpan ka nichod:** "Google Maps sach me itna hi hai; andar koi itna gehra nahi jaayega kyunki algo public hi nahi. HLD me daava koi nahi kar sakta, company ka design public nahi, isliye sahi jawab ek nahi."
@@ -78,7 +82,7 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 - 2-3 raaste: sabse tez nikaalo -> us raaste ki sadak mehengi (jaise jam) -> phir dhoondho; bahut milte-julte hatao; ETA se sort.
 - Map ki tasveer = TILE (zoom ke hisaab se chaukor tukde), GET /tile/{zoom}/{x}/{y}; pehle se bane -> S3 -> CDN -> phone (YouTube video jaisa). Aajkal data wala tile (vector), phone khud banata.
 - Naqsha BANANA (data kahan se) = Street View gaadi + satellite (Gobi jaisi jagah) + log. BHEJNA = tile.
-- Traffic / ETA: phone har kuch sec location + speed -> har sadak ki speed -> edge ka wazan -> laal / hara + ETA; saath me pichhle hafton ka pattern (DeepMind: 20-30 min aage ka andaza).
+- Traffic / ETA: phone har kuch sec location + speed -> har sadak ki speed -> edge ka wazan -> laal / hara + ETA; saath me pichhle hafton ka pattern (DeepMind: drive ke 10, 20, 50 min aage ka andaza).
 
 ████████████████████████████████████████████████
 
@@ -119,7 +123,7 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 
 **Arpan:** "Phone aur Google ka server lagaataar baat kar rahe, tabhi location taaza milti. Maps kabhi nahi bolta 'tu galat mud gaya'. Mera ghar ek chaukor gher me, teen gali, sab judi hui; ghar doosri gali ke beech. Dost baaton me pehli gali me ghus gaya; main bolunga ya to peeche jaake doosri gali le, ya aage chal, aage se doosri le liyo, baat ek hi. Sadak judi hai, to Google mere aakhri point se turant raasta dobara nikaalega (server pe, unka algo public nahi) aur aage dikhane lagega; right mudna tha aur aage nikal gaya to 'koi baat nahi, aage se U-turn, wahin pahunch jaayega'."
 
-**Technical me:** raaste se hatna pakadna = off-route detection · aakhri point se naya raasta = rerouting (server pe, wahi route algo).
+**Technical me:** raaste se hatna pakadna = off-route detection (phone pe ho sakta, raasta uske paas) · aakhri point se naya raasta = rerouting (server pe, wahi route algo).
 
 ████████████████████████████████████████████████
 
@@ -139,7 +143,7 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 
 **Arpan:** "Net chala gaya to ye Google ke server ki galti nahi; offline map milega ya nahi, ye FR me pehle hi saaf kar lete. Net nahi hai to phone aur Google ka server us waqt baat nahi kar paate, ye 100% pakka. Par jo raasta shuru me phone pe aa chuka, us pe guddi seedha chalta reh sakta hai (Zomato me padha tha). Jaise dost mere ghar aa raha aur beech me badi tunnel hai, main pehle hi bol deta: 'tunnel me net jaayega, ghabrana mat, seedha rehna'. Waise hi Google ko pata hai ki is tunnel me roz net jaata hai (roz 10-15 hazaar gaadi nikalti), to wo chhota sa patch pehle hi phone me daal de: yahan seedha jaana hai. Tunnel A pe net gaya, B pe wapas aaya; A se B ka Google ko kuch nahi pata. B pe net aate hi phone location bhejega, tar jud gaya, server wahin se aage ka raasta aur ETA de dega."
 
-**Technical me:** raasta + aas-paas ke map tukde navigation shuru hote hi phone pe = prefetch / cache (isliye chalti navigation me screen khaali nahi hoti; net band karke NAYA search karo to "can't reach internet") · aakhri speed + disha se guddi aage chalana = dead reckoning · net aate hi location bhej ke wahin se raasta / ETA = reconnect + reroute.
+**Technical me:** raasta + aas-paas ke map tukde navigation shuru hote hi phone pe = prefetch / cache (isliye chalti navigation me screen khaali nahi hoti; net band karke NAYA search karo to "can't reach internet") · underpass me NET (server se baat) aur GPS (satellite, chhat ke neeche nahi aata) dono ja sakte; sirf net gaya to guddi asli GPS se, GPS bhi gaya to aakhri speed + disha (+ sensor) se guddi aage = dead reckoning · net aate hi location bhej ke wahin se raasta / ETA = reconnect + reroute.
 
 ████████████████████████████████████████████████
 
