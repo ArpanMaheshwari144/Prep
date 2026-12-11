@@ -11,10 +11,15 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-   +-----------+     +------+     +-------+     +------------------+     +--------------------+
-   |  User     | --> |  LB  | --> |  CDN  | --> |  Server          | --> |  DB: stock dekha   |
-   |  (app)    |     +------+     +-------+     |  (kai, ek nahi)  |     +--------------------+
-   +-----------+                                +------------------+
+                     +-------+
+          photo / -->|  CDN  |   (sabse aage, LB se pehle)
+          static  |  +-------+
+   +-----------+  |
+   |  User     |--+  stock / cart / pay
+   |  (app)    | ----------------> +------+     +------------------+     +--------------------+
+   +-----------+                   |  LB  | --> |  Server          | --> |  DB: stock dekha   |
+                                   +------+     |  (kai, ek nahi)  |     +--------------------+
+                                                +------------------+
                                                    |            |
                                                    v            v
                                      +---------------+   +-------------------+     +------------------+
@@ -539,8 +544,9 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    R(["Ravi (app)"]):::pill --> LB["LB"]:::card --> CDN["CDN"]:::card
-    CDN --> N["Server (kai): normal dukaan (aata, daal)"]:::card
+    R(["Ravi (app)"]):::pill -->|photo / static| CDN["CDN"]:::card
+    R --> LB["LB"]:::card
+    LB --> N["Server (kai): normal dukaan (aata, daal)"]:::card
     LB --> SL["Sale ki alag dukaan (ghee 500)"]:::pill
     N --> DB[("DB: stock dekha, order<br/>ek kaam me uthana")]:::card
     N --> C["Cart (har user ka apna)"]:::card
