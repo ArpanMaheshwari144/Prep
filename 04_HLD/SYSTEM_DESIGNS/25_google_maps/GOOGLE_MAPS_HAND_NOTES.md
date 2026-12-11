@@ -131,3 +131,22 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 
 **Technical me:** chhote tukde = geohash / cell (Uber, Yelp jaisa) · user ke cell + padosi cell me hi dhoondho, phir doori se sort = nearby search. Raaste ki doori (sadak se) aur seedhi doori alag; "paas" sadak wali doori se tay ho sakta.
 
+████████████████████████████████████████████████
+
+### Kadam 6: Hebbal underpass me net gaya, 2-3 minute (CUE: dost ko pehle se "tunnel me ghabrana mat, seedha rehna")
+
+**Scene:** Whitefield se Wilson Garden, Maps chal raha. Hebbal flyover ke neeche lamba underpass, phone me 2-3 minute koi signal nahi. Screen pe map / raasta dikhe ya khaali? Bahar nikalte hi aage ka raasta aur ETA kahan se? Beech me phone ko kaise pata ki tu kahan hai?
+
+**Arpan:** "Net chala gaya to ye Google ke server ki galti nahi; offline map milega ya nahi, ye FR me pehle hi saaf kar lete. Net nahi hai to phone aur Google ka server us waqt baat nahi kar paate, ye 100% pakka. Par jo raasta shuru me phone pe aa chuka, us pe guddi seedha chalta reh sakta hai (Zomato me padha tha). Jaise dost mere ghar aa raha aur beech me badi tunnel hai, main pehle hi bol deta: 'tunnel me net jaayega, ghabrana mat, seedha rehna'. Waise hi Google ko pata hai ki is tunnel me roz net jaata hai (roz 10-15 hazaar gaadi nikalti), to wo chhota sa patch pehle hi phone me daal de: yahan seedha jaana hai. Tunnel A pe net gaya, B pe wapas aaya; A se B ka Google ko kuch nahi pata. B pe net aate hi phone location bhejega, tar jud gaya, server wahin se aage ka raasta aur ETA de dega."
+
+**Technical me:** raasta + aas-paas ke map tukde navigation shuru hote hi phone pe = prefetch / cache (isliye chalti navigation me screen khaali nahi hoti; net band karke NAYA search karo to "can't reach internet") · aakhri speed + disha se guddi aage chalana = dead reckoning · net aate hi location bhej ke wahin se raasta / ETA = reconnect + reroute.
+
+████████████████████████████████████████████████
+
+### Kadam 7: Bellandur me naya flyover, map me hai hi nahi (CUE: Gobi desert, Google har jagah gaadi nahi bhejta)
+
+**Scene:** Bellandur me kal naya flyover khula. Map me abhi wo hai hi nahi; log us pe chal rahe, par Maps unhe neeche jam wali sadak pe dikha raha aur raasta bhi purana bata raha. Map me flyover kaise aayega, kisi ke haath se daale bina? Aur sirf 2 gaadi us line pe chali to utne pe hi daal de?
+
+**Arpan:** "Google har baar apni gaadi nahi bhejta. Phones lagaataar coordinates bhejte rehte. Flyover pe gaadi tez chal rahi, neeche wali sadak pe jam; dono ke coordinates alag. Wilson Garden se Koramangala pehle 30 minute lagte the, ab kuch log 15 minute me pahunch gaye: ye kaise? kuch naya khula hai. Par ETA tabhi nikalega jab raasta graph me ho. Raat 2 baje 2 gaadi tez nikli to seedha nahi daal sakte; pehle 'shak' (naya raasta ho sakta hai), phir pakka karo: ya apni gaadi bhejo, ya satellite ki tasveer, ya aas-paas ke aur logon ke phone us line pe chalte dikhein. Pehle server / log bhi dekh lo ki koi gadbad to nahi. Gobi desert me bhi Google gaadi nahi bhejta, satellite se tasveer bana deta."
+
+**Technical me:** phones ke coordinates = GPS traces (probe data) · un se naya raasta pakadna = map inference · 2 gaadi = sirf shak (candidate), bahut saare traces + satellite / Street View gaadi se pakka hone par hi graph me naya edge · edge aane ke baad hi us raaste ka ETA / routing.

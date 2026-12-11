@@ -335,13 +335,66 @@ flowchart LR
 
 ---
 
+## 6. Hebbal underpass me net gaya (dost ko pehle se "seedha rehna")
+
+Navigation chal rahi thi, Hebbal ke neeche lamba underpass aaya, 2-3 minute koi signal nahi. Us waqt phone aur server baat
+nahi kar sakte, ye pakka. Par raasta shuru hote hi Google raasta aur uske aas-paas ke map tukde phone pe bhej chuka hota hai,
+isliye screen khaali nahi hoti; guddi aakhri speed aur disha se seedha aage chalti rehti hai. Jaise dost ko pehle bata do
+"tunnel me net jaayega, seedha rehna"; jis tunnel me roz net jaata hai, uska chhota patch pehle hi phone me. Bahar (B) aate
+hi phone location bhejta, server wahin se aage ka raasta + ETA deta. Offline map chahiye ya nahi, ye FR me pehle hi saaf.
+
+**Asli naam:** prefetch / cache (raasta + tile phone pe) · dead reckoning (andaze se guddi) · reconnect + reroute.
+
+```mermaid
+flowchart LR
+    S["Raasta shuru:<br/>raasta + aas-paas ke tukde phone pe"]:::pill --> T["Underpass: net gaya<br/>(server se baat band)"]:::bad
+    T --> D["Phone khud: aakhri speed + disha<br/>se guddi seedha chale"]:::card
+    D --> B["B pe net wapas:<br/>location bhejo"]:::card
+    B --> R["Server: wahin se<br/>raasta + ETA"]:::good
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+```
+
+---
+
+## 7. Bellandur me naya flyover, map me hai hi nahi (Gobi desert)
+
+Kal naya flyover khula; map me nahi, Maps log ko neeche jam wali sadak pe dikha raha. Google har jagah apni gaadi nahi
+bhejta: phones lagaataar coordinates bhejte, flyover wale tez aur neeche wale jam me, dono ke coordinates alag. Pehle 30 min,
+ab kuch log 15 min me pahunch gaye = kuch naya khula. Par ETA tabhi jab raasta graph me ho. Raat ko 2 gaadi = sirf shak;
+pakka tab jab aur bahut log us line pe chalein, satellite ki tasveer dikhaye, ya apni gaadi jaake dekhe. Tab graph me naya
+edge, phir us pe routing + ETA.
+
+**Asli naam:** GPS traces (probe data) · map inference (traces se naya raasta) · candidate -> verify (bahut traces / satellite / Street View) -> naya edge.
+
+```mermaid
+flowchart LR
+    P(["Phones: lagaataar<br/>coordinates"]):::pill --> N["Map me sadak nahi,<br/>phir bhi tez chal rahe"]:::bad
+    N --> C["Shak: naya raasta?<br/>(2 gaadi kaafi nahi)"]:::card
+    C --> V["Pakka karo: bahut log +<br/>satellite + apni gaadi"]:::card
+    V --> E["Graph me naya edge"]:::good
+    E --> R["Ab routing + ETA<br/>flyover se"]:::good
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+```
+
+---
+
 ## Wrap
 
 Shehar = graph (chauraha, sadak, wazan = waqt) -> seedha Dijkstra dheema, isliye pehle se shortcut, request pe sirf bade road
 -> 2-3 raaste: pehla mehenga karo, phir dhoondho, ETA se sort -> tasveer = tile, S3 -> CDN -> laakhon phone ki live speed se
 sadak ka wazan, laal / hara, ETA (+ pichhle hafton ka pattern) -> truck palta to fase phone se abhi wazan badlo -> 50 lakh
 phone: cell me baanto, jam / highway pe kam bhejo, Kafka + worker -> metro wale chaal se alag -> galat mod pe aakhri point
-se naya raasta -> paas ka pump: apna cell + padosi cell, doori se sort.
+se naya raasta -> paas ka pump: apna cell + padosi cell, doori se sort -> underpass me net gaya: raasta + tile
+pehle se phone pe, guddi andaze se, net aate hi wahin se -> naya flyover: phones ke traces se shak, bahut traces /
+satellite se pakka, tab graph me naya edge.
 
 ---
 
@@ -354,11 +407,13 @@ flowchart LR
         G[("Graph + pehle se shortcut<br/>wazan = abhi ka waqt")]:::new
         RS --> G
     end
-    A(["Arpan ka phone<br/>Whitefield"]):::pill -- "POST /route" --> RS
+    A(["Arpan ka phone<br/>Whitefield<br/>(raasta + tile cache)"]):::pill -- "POST /route" --> RS
     RS -- "raaste + ETA,<br/>update hota rahe" --> A
     A -- "har kuch sec<br/>location + speed" --> K["Kafka<br/>(cell ke hisaab se)"]:::card
     K --> W["Worker: har sadak ki speed<br/>metro / jam alag + pattern"]:::card
     W -- "wazan badlo" --> G
+    K --> NR["Worker: naya raasta?<br/>shak -> pakka (satellite / gaadi)"]:::card
+    NR -- "naya edge" --> G
     S3[("S3: tile")]:::card --> CDN["CDN"]:::card
     CDN -- "GET /tile/z/x/y" --> A
     linkStyle default stroke:#8fa3c7,stroke-width:2px
