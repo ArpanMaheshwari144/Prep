@@ -497,16 +497,24 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 > nums :  1  2  3
 > ```
 >
-> **Sawaal:** lagaataar indexon ka tukda (patti) jiska jod k ho. Kitni patti? Minus number bhi aa sakte, isliye SW nahi.
+> **Sawaal:** lagaataar indexon ka subarray jiska jod k ho. Aise kitne subarray? Minus number bhi aa sakte, isliye SW nahi.
 > Jawab 2 hona chahiye: `[1, 2]` (index 0-1) aur `[3]` (index 2).
 >
-> **1.** Brute me tu har index pe khada hoke peeche ki taraf patti jodta. Ab ek hi baar aage chalna hai, peeche mud ke nahi.
+> **Chal, saath chalte hain. Shuru se jod likhta ja:**
 >
-> **2.** Index 2 pe khada hai (number 3). Shuru se yahan tak poora jod kitna? Aakhri patti `[3]` ka jod k = 3 ho, iske liye PEECHE (index 1 tak) ka jod kitna hona chahiye? Copy pe likh ke dekh.
+> **index 0:** jod 1. Abhi koi subarray k nahi bana.
 >
-> **3.** Ab wahi index 1 pe soch: shuru se yahan tak jod 3, aur patti `[1, 2]` khud poori ki poori k hai. Iske liye peeche ka jod kitna hona chahiye? Wo peeche kahin likha hai, ya tujhe pehle se rakhna padega?
+> **index 1:** jod 1 + 2 = 3. Arre, 3 = k! Subarray `[1, 2]` mil gaya.
+> Ye shuru se poora ka poora hai, yaani peeche kuch nahi chhoda: peeche ka jod **0** tha, tabhi poora 3 bana.
 >
-> **4.** Tareeka ban gaya. Ab code likh, neeche wale code se mila.
+> **index 2:** jod 6. Ab `[3]` ka jod bhi k hai.
+> Poore 6 me se peeche kitna chhodna pada ki 3 bache? Wo jod pehle kabhi aaya tha? Kis index pe?
+>
+> **Dekha?** Har index pe ek hi sawaal: abhi ke jod me se peeche ka kaunsa jod chhodein ki k bache, aur wo peeche kitni baar aaya.
+> Count nikaalna hai, to aisa kaunsa DS jo "jod" aur "wo kitni baar aaya" dono rakh le?
+> Index 1 wala **0** bhi us DS me kaise aayega, ye bhi soch.
+>
+> **Ab code likh, neeche wale code se mila.**
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
