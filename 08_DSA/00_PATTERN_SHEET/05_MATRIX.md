@@ -34,36 +34,33 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye matrix bana (3 row, 4 column):
+> **Arpan bhai, copy nikaal.** Ye matrix bana (2 row, 2 column):
 >
 > ```
->        c0 c1 c2 c3
->  r0  [ 0  1  2  0 ]
->  r1  [ 3  4  5  2 ]
->  r2  [ 1  3  1  5 ]
+>        c0 c1
+>  r0  [ 0  1 ]
+>  r1  [ 1  1 ]
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** jis cell me 0 hai, uski POORI row aur POORA column 0 kar do. Naya matrix nahi, isi me.
-> e.g. `[[1, 0], [1, 1]]`: 0 (r0, c1) pe -> row 0 aur col 1 zero -> `[[0, 0], [1, 0]]`.
+> **Sawaal:** jis cell me 0 hai, uski POORI row aur POORA column 0 kar do. Naya matrix nahi, isi me.
+> Jawab `[[0, 0], [0, 1]]` hona chahiye: 0 sirf (r0, c0) pe, to row 0 aur col 0 zero. (r1, c1) 1 hi rahega.
 >
-> **2. Do nishaan ki list: zeroRow (har row ke liye), zeroCol (har col ke liye). Shuru me koi nishaan nahi.** Ab poori matrix pe loop chala. Har cell pe:
-> - 0 hai? -> uski row aur uske col pe nishaan
-> - un row / col ke khaane 0 kab karne, abhi ya baad me, wo step 3
+> **Chal, saath chalte hain.** Har cell padhta ja.
 >
-> Har 0 ki ek line bhar:
+> **(r0, c0):** 0 mila. Row 0 aur col 0 zero karne hain. Turant kar diya: `[[0, 0], [0, 1]]`.
 >
-> ```
-> (r, c) jahan 0 | zeroRow | zeroCol
-> ---------------+---------+--------
->                |         |
->                |         |
-> ```
+> **(r0, c1):** ab yahan 0 dikh raha. Ye asli 0 tha, ya abhi tune banaya? Iski bhi row / col zero kar di to (r1, c1) ka kya hua? Jawab se mila?
 >
-> **3.** (r0, c0) pe pehla 0 mila: wahin turant row 0 aur col 0 ke saare khaane 0 kar diye. Ab (r0, c1) pe pahuncha to kya mila? Wo asli 0 tha? Aise hi chalta raha to ant me matrix kitni 0 bani? To 0 kab bharna chahiye?
+> **Dekha?** Har cell pe ek hi sawaal: ye ASLI 0 hai?
+> To pehle kya karna, aur zero kab bharna? Kaunsi row / col zero karni hai, wo yaad kahan rakhoge?
 >
-> **4.** Ant me grid likh. Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* ek hi pass me mark bhi aur 0 bhi
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> ek hi pass me mark bhi aur 0 bhi
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -129,35 +126,34 @@ upar SET MATRIX ZEROES ka bhai.
 >  r2  [ 0  0  1 ]
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** do server baat kar sakte jab ek hi row ya ek hi col me hon. Kitne server kisi DOOSRE server se baat kar sakte?
-> e.g. (r0, c0): row 0 me (r0, c1) bhi server -> baat karta, gina. (r2, c2): row 2 me akela, col 2 me bhi akela -> nahi gina.
+> **Sawaal:** do server baat kar sakte jab ek hi row ya ek hi col me hon. Kitne server kisi DOOSRE server se baat kar sakte?
+> Jawab 2 hona chahiye: (r0, c0) aur (r0, c1), dono row 0 me saath. (r2, c2) akela.
 >
-> **2. Upar SET ZEROES jaisa row / col ka hisaab, par nishaan ki jagah GINTI: rowCount (har row me kitne server), colCount (har col me). Shuru me sab 0.** Ab grid pe loop chala. Har cell pe:
-> - server (1) hai? -> uski row ki ginti +1, col ki ginti +1
-> - is server ki row ya col me koi AUR server? -> count +1
-> - ginti aur ye jaanch ek saath ya alag, wo step 3
+> **Chal, saath chalte hain.** Har server pe khada ho, dekh uski row ya col me koi aur server hai.
 >
-> Har server ki ek line bhar:
+> **(r0, c0):** row 0 me (r0, c1) bhi server hai. Par tu abhi (r0, c0) pe khada, (r0, c1) tak pahuncha hi nahi. Row 0 me kitne server hain, ye abhi pata hai?
 >
-> ```
-> (r, c) server | rowCount[r] | colCount[c] | koi aur? | count
-> --------------+-------------+-------------+----------+------
->               |             |             |          |
->               |             |             |          |
-> ```
+> **(r0, c1):** row 0 me (r0, c0) hai. Baat karta, gina.
 >
-> **3.** (r0, c0) wali line pe ruk: ginti ke saath-saath turant jaancha. Us waqt rowCount[0] kitna tha? (r0, c1) gina ja chuka tha? (r0, c0) gina gaya, jabki iska saathi hai?
+> **(r2, c2):** row 2 me sirf ye khud, col 2 me bhi sirf ye. Row 2 me "koi server hai?" poochha to haan, khud. Gina jaaye?
 >
-> **4.** (r2, c2) wali line pe: "koi aur" ki jagah "koi bhi" (`>= 1`) jaancha to ye server gina gaya? Iska saathi hai?
+> **Dekha?** Har server pe ek hi sawaal: iski row ya col me KHUD ke alawa koi aur?
+> To har row aur har col me kitne server, ye pehle se pata hona chahiye: aisa kya rakhoge jo har row / col ki ginti de?
+> Ginti aur jaanch ek hi baar me ki, to (r0, c0) pe kya hua?
 >
-> **5.** count likh. Ab neeche code se mila.
+> **Ab code likh, neeche wale code se mila.**
 >
-> *Pehle yahan fisla tha:* `rowCount[i] >= 1` (khud ko gin liya) · ginti aur check ek hi pass me
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `rowCount[i] >= 1` (khud ko gin liya) · ginti aur check ek hi pass me
+>
+> </details>
 
 > [!IMPORTANT]
 > [[1,0],[1,1]] -> 3  ·  [[1,0],[0,1]] -> 0
 
-**SAAR**
+<details><summary>SAAR: DRY-RUN [[1,0],[1,1]] (dry run ke baad khol)</summary>
+
 ```
 DRY-RUN [[1,0],[1,1]]:
     pass-1:  rowCount=[1,2]  colCount=[2,1]
@@ -165,6 +161,8 @@ DRY-RUN [[1,0],[1,1]]:
     (1,0): row1=2>1          -> YES
     (1,1): row1=2>1          -> YES     => 3
 ```
+
+</details>
 
 **CODE**
 ```cpp
@@ -241,36 +239,35 @@ PATTERN — har chakkar ke 4 kadam:
 > **Arpan bhai, copy nikaal.** Ye matrix bana (3 row, 4 column):
 >
 > ```
->  [  1   2   3   4 ]
->  [  5   6   7   8 ]
->  [  9  10  11  12 ]
+>        c0  c1  c2  c3
+>  r0  [  1   2   3   4 ]
+>  r1  [  5   6   7   8 ]
+>  r2  [  9  10  11  12 ]
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** saare number SPIRAL kram me: bahar ka gola pehle (ghadi ki sui ki disha), phir andar ka.
-> e.g. `[[1, 2], [3, 4]]`: upar 1, 2 -> right col neeche 4 -> neeche ulta 3 -> `[1, 2, 4, 3]`.
+> **Sawaal:** saare number SPIRAL kram me: bahar ka gola pehle (ghadi ki sui ki disha), phir andar ka.
+> Jawab `[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]` hona chahiye.
 >
-> **2. Chaar deewar: top = 0, bottom = aakhri row, left = 0, right = aakhri col.** Ab chakkar chala, jab tak top <= bottom aur left <= right. Har chakkar ke 4 kadam:
-> - top row: left se right, phir top++
-> - right col: top se bottom, phir right--
-> - bottom row: right se left, phir bottom--
-> - left col: bottom se top, phir left++
+> **Chal, saath chalte hain.** Chaar deewar yaad rakh: upar ki row, right ka col, neeche ki row, left ka col.
 >
-> Har kadam ki ek line bhar:
+> **Chakkar 1:** upar row 0: 1 2 3 4, upar deewar ab row 1. Right col 3: 8 12, right deewar ab col 2. Neeche row 2 (ulta): 11 10 9, neeche deewar ab row 1. Left col 0 (upar ko): 5, left deewar ab col 1.
 >
-> ```
-> kadam | top | bottom | left | right | ans me jude
-> ------+-----+--------+------+-------+------------
->       |     |        |      |       |
->       |     |        |      |       |
-> ```
+> **Chakkar 2, upar row 1:** col 1 se 2: 6 7. Upar deewar ab row 2.
 >
-> **3.** Doosre chakkar me bottom row wale kadam se pehle ruk: top aur bottom kitne? Neeche wali row bachi bhi hai? Bina jaanche chala diya to kaunsa number dobara chhapa?
+> **Chakkar 2, right col 2:** row 2 se row 1 tak: kuch nahi. Right deewar ab col 1.
 >
-> **4.** `[[1], [2], [3]]` (ek column) pe chala: left col wale kadam pe left aur right kitne? Bina jaanche chalaya to kya dobara aaya?
+> **Chakkar 2, neeche row:** upar deewar row 2, neeche deewar row 1. Koi row bachi bhi hai? Bina dekhe row 1 chhaap di (col 1 se 1) to kya chhapa? Wo pehle aa chuka?
 >
-> **5.** ans likh. Ab neeche code se mila.
+> **Dekha?** Har kadam ek hi kaam: ek deewar chhaapo, andar khisko.
+> Pehle do kadam ko kaun bachata hai, aur teesre-chauthe ko kaun? `[[1], [2], [3]]` (ek column) pe left col wale kadam pe left aur right kitne hain?
 >
-> *Pehle yahan fisla tha:* 3rd / 4th loop bina guard
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> 3rd / 4th loop bina guard
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -320,31 +317,34 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 > **Arpan bhai, copy nikaal.** Ye matrix bana (2 row, 3 column):
 >
 > ```
->  [ 1  2  3 ]
->  [ 4  5  6 ]
+>        c0 c1 c2
+>  r0  [ 1  2  3 ]
+>  r1  [ 4  5  6 ]
 > ```
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** TRANSPOSE = row ko column bana do: pehli row naye ka pehla column. matrix[i][j] naye me [j][i] pe jaata.
-> e.g. `[[1, 2]]` (1 row, 2 col) -> `[[1], [2]]` (2 row, 1 col).
+> **Sawaal:** TRANSPOSE = row ko column bana do: pehli row naye ka pehla column. matrix[i][j] naye me [j][i] pe jaata.
+> Jawab `[[1, 4], [2, 5], [3, 6]]` hona chahiye (3 row, 2 column).
 >
-> **2. Naya ans bana (kitni row, kitne col, wo step 3), phir do loop se har khaana bhar.** Ab loop chala. Har (i, j) pe:
-> - matrix[j][i] padh
-> - ans[i][j] me likh
+> **Chal, saath chalte hain.** Har cell padh, dekh naye me kahan jaata.
 >
-> Har khaane ki ek line bhar:
+> **(r0, c0) = 1:** naye me (0, 0).
 >
-> ```
-> i | j | matrix[j][i] | ans[i][j]
-> --+---+--------------+----------
->   |   |              |
->   |   |              |
-> ```
+> **(r0, c1) = 2:** naye me (1, 0).
 >
-> **3.** ans ko matrix jitna hi (2 row x 3 col) bana diya: 3 (matrix[0][2]) ko ans[2][0] me jaana hai. ans me row 2 hai? To ans kitni row, kitne col ka?
+> **(r0, c2) = 3:** naye me (2, 0). Naya matrix purane jitna (2 row x 3 col) banaya hota to row 2 hai? To naya kitni row, kitne col ka?
 >
-> **4.** ans likh. Ab neeche code se mila.
+> **(r1, c0) = 4:** naye me (0, 1). Baaki khud bhar.
 >
-> *Pehle yahan fisla tha:* `ans` ka size `row x col` (non-square pe bahar)
+> **Dekha?** Har cell pe ek hi sawaal: (i, j) naye me kahan?
+> Loop naye ke size pe chalaoge to naye ke har (i, j) me purane ka kaunsa cell aayega?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `ans` ka size `row x col` (non-square pe bahar)
+>
+> </details>
 
 **CODE**
 ```cpp

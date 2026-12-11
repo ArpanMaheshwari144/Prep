@@ -28,32 +28,38 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana: `[4, 1, 2, 1, 2]`
+> **Arpan bhai, copy nikaal.** Ye array bana:
 >
-> **1. Pehle sawaal dekh, kya maang raha hai:** har number do baar aata, sirf ek number akela (ek baar). Wo akela dhoondho, bina map / extra jagah ke.
-> e.g. `[2, 2, 1]`: 2 do baar, 1 ek baar -> jawab 1.
+> ```
+> index:  0  1  2  3  4
+> nums :  4  1  2  1  2
+> ```
+>
+> **Sawaal:** har number do baar aata, sirf ek number akela (ek baar). Wo akela dhoondho, bina map / extra jagah ke.
+> Jawab 4 hona chahiye: 1 aur 2 do-do baar, 4 akela.
 >
 > **MATHS (pattern nahi, pehle se pata):** `a ^ a = 0` aur `a ^ 0 = a`.
 > 5 ^ 5 -> 101 ^ 101 = 000 = 0 · 5 ^ 0 -> 101 ^ 000 = 101 = 5.
 >
-> **2. Ek XORR variable, saare number usme XOR karte jao (jodi apne aap kat jaayegi). Kahan se shuru, wo step 3.** Ab loop chala, array pe aage badh. Har i pe:
-> - XORR aur nums[i] binary me likh
-> - XORR = XORR ^ nums[i]
+> **Chal, saath chalte hain.** Har index pe dekh, ye number pehle aaya tha ya nahi.
 >
-> Har i ki ek line bhar:
+> **index 0, 1, 2:** 4, 1, 2. Teeno pehli baar dikhe.
 >
-> ```
-> i (nums[i]) | XORR (binary) | XORR
-> ------------+---------------+-----
->             |               |
->             |               |
-> ```
+> **index 3:** 1 phir aaya. 1 ^ 1 kitna?
 >
-> **3.** XORR = nums[0] (4) se shuru kiya aur loop bhi i = 0 se: 4 kitni baar XOR hua? Aakhir me kya bacha? nums[0] se shuru karna hai to loop kahan se?
+> **index 4:** 2 phir aaya. 2 ^ 2 kitna? Jodiyan kat gayi, to akela kaun bacha?
 >
-> **4.** XORR likh. Ab neeche code se mila.
+> **Dekha?** Har index pe ek hi sawaal: ye number pehle aaya tha? Par map me likhna mana hai (extra jagah nahi).
+> To ek hi variable me sab ko kaise milaoge ki jodi khud kat jaaye?
+> Wo variable nums[0] (4) se shuru kiya aur loop bhi index 0 se chalaya, to 4 kitni baar mila, aakhir me kya bacha? nums[0] se shuru karna hai to loop kahan se?
 >
-> *Pehle yahan fisla tha:* `XORR = nums[0]` aur loop `i = 0` se (nums[0] khud kat jaata)
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `XORR = nums[0]` aur loop `i = 0` se (nums[0] khud kat jaata)
+>
+> </details>
 
 **CODE**
 ```cpp
