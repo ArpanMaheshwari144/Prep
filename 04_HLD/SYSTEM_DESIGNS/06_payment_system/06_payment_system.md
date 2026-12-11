@@ -308,6 +308,7 @@ status poll + webhook, kata nikla to lautao = REFUND_PENDING + raat ki refund jo
 
 **Ek aur raasta (round):** 3-4 baar poochha, PSP-1 chup, to use dead mark, agli request PSP-2 pe. User ko gola zyada der nahi ghumate: fail dikhao, "kata hoga to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me "do baar kata" likh ke Razorpay ko bolo pehla lautao.
 **Asli naam:** circuit breaker OPEN + fallback PSP, REFUND_PENDING + refund API, reconciliation.
+**Peeche kab tak (Arpan 11-Dec, Razorpay docs se jaancha):** user ko 60 sec pe jawab de do. Peeche chhotu / webhook bhi hamesha nahi baithta: bank 10 minute tak chup rahe to Razorpay khud payment ko Failed (timeout) bol deta, to final jawab ~10 min me aata hi hai. Uske baad bhi "kata" aaya (late authorisation) to refund. Webhook ko 5 sec me 2xx, kaam peeche; maal sirf payment.captured / order.paid pe. Bank / NPCI ke andar kya hua = Razorpay ka kaam, hamein uska jawab chahiye.
 
 ```mermaid
 flowchart TB

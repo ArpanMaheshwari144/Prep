@@ -253,6 +253,7 @@ Diwali jaisi badi sale ho to 3-4 company (Razorpay jaisi doosri service) line me
 **Arpan:** 3-4 baar poochha, PSP ne jawab nahi diya, to us PSP ko apne system me dead mark kar do, us pe koi request nahi jaayegi, agli PSP-2 pe. User ko gola zyada der nahi ghumate, koi app 1 minute bhi nahi ghumata: fail dikhao, "paise kate honge to 3-5 din me wapas". Baad me PSP-1 bola kata tha, to DB me likh lo "do baar kata", Razorpay ko bolo pehla wala lautao. Hamara DB saaf, PSP saaf.
 
 *Technical me:* "3-4 baar chup to dead mark" = circuit breaker OPEN · "do baar kata likh lo, pehla lautao" = REFUND_PENDING + refund API · milaan = reconciliation.
+**Peeche kab tak (Arpan 11-Dec, Razorpay docs se jaancha):** user ko 60 sec pe jawab de do. Peeche chhotu / webhook bhi hamesha nahi baithta: bank 10 minute tak chup rahe to Razorpay khud payment ko Failed (timeout) bol deta, to final jawab ~10 min me aata hi hai. Uske baad bhi "kata" aaya (late authorisation) to refund. Webhook ko 5 sec me 2xx, kaam peeche; maal sirf payment.captured / order.paid pe. Bank / NPCI ke andar kya hua = Razorpay ka kaam, hamein uska jawab chahiye.
 
 
 ████████████████████████████████████████████████

@@ -407,6 +407,7 @@ Isliye had 60 second: peeche chhotu lagao jo PSP se poochhe, ya PSP ko bolo pais
 PSP 2 minute baad bole paisa kat gaya, to ek alag column me likho kitni der me kata aur kitna, aur refund shuru karo.
 
 *Technical me:* ghadi = hamara timeout · order PENDING + payment INITIATED (Myntra ka apna DB), paise ki khabar sirf PSP se (webhook / status API), hamara client timeout (had 60 sec), der se "success" aaya to DB me REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe · dobara pay doosre PSP pe (PSP failover), do baar kata to ek wapas.
+**Peeche kab tak (Arpan 11-Dec, Razorpay docs se jaancha):** user ko 60 sec pe jawab de do. Peeche chhotu / webhook bhi hamesha nahi baithta: bank 10 minute tak chup rahe to Razorpay khud payment ko Failed (timeout) bol deta, to final jawab ~10 min me aata hi hai. Uske baad bhi "kata" aaya (late authorisation) to refund. Webhook ko 5 sec me 2xx, kaam peeche; maal sirf payment.captured / order.paid pe. Bank / NPCI ke andar kya hua = Razorpay ka kaam, hamein uska jawab chahiye.
 
 **Arpan:** Payment fail hua to cart khaali mat karo. Amazon cart tabhi khaali karta jab payment SUCCESS ho; fail hua to cart wahin pada, bas bol do "dobara pay kar do". Raaste kai: dobara QR khulwa do doosre PSP pe, ya net banking, ya cash on delivery. Ek hi raasta nahi, bahut alag-alag ho sakte.
 
