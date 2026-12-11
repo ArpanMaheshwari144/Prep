@@ -152,7 +152,7 @@ ROZ KA KRAM (10-Dec se)
 
 - **[08_TESTING](01_JAVA/08_TESTING)** — [unit testing (JUnit + Mockito)](01_JAVA/08_TESTING/01_unit_testing_mockito.md)
 
-- **[09_SYSTEM_WRITE](01_JAVA/09_SYSTEM_WRITE)** — CodeSignal / Airbnb jaisa round: class ke method likho, tests pass karo — [L1 Wallet](01_JAVA/09_SYSTEM_WRITE/L1_Wallet.java) · [Autodesk Banking](01_JAVA/09_SYSTEM_WRITE/Autodesk_Banking.java) · [Autodesk Working Hours](01_JAVA/09_SYSTEM_WRITE/Autodesk_WorkingHours.java) · [Working Hours L2](01_JAVA/09_SYSTEM_WRITE/Autodesk_WorkingHours_L2.java) · syntax sheet = [19 OA syntax (C++ + Java)](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md)
+- **[09_SYSTEM_WRITE](01_JAVA/09_SYSTEM_WRITE)** — CodeSignal / Airbnb jaisa round: class ke method likho, tests pass karo — [L1 Wallet](01_JAVA/09_SYSTEM_WRITE/L1_Wallet.java) · [Autodesk Banking](01_JAVA/09_SYSTEM_WRITE/Autodesk_Banking.java) · [Autodesk Working Hours](01_JAVA/09_SYSTEM_WRITE/Autodesk_WorkingHours.java) · [Working Hours L2](01_JAVA/09_SYSTEM_WRITE/Autodesk_WorkingHours_L2.java) · syntax sheet = [OA syntax (C++ + Java)](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md)
 
 
 - **[00_NOTES_BOOK](01_JAVA/00_NOTES_BOOK)** — poore Java notes ek kitaab me ([PDF](01_JAVA/00_NOTES_BOOK/Arpan_Java_Notes_V90.pdf) · [DOCX](01_JAVA/00_NOTES_BOOK/Arpan_Java_Notes_V90.docx)).
