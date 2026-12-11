@@ -393,6 +393,9 @@ Video ke liye alag taar jod do. Aaj 200 MB, kal koi 500 MB ya 1 GB bhi bhej sakt
 **Arpan:** Video seedha S3 me, DB me uska presigned URL; jisko chahiye use URL bhejo, thumbnail bhi store kar sakte. Saath me server ki apni secret key, jisse video ka link thode time baad expire bhi ho jaaye.
 
 *Technical me:* presigned URL (server ki key se sign, chhoti umar), thumbnail alag.
+**Ek aur jawab (Arpan, 11-Dec scene-mock: Ravi 2 ghante baad aaya, "link expired"):** Video S3 me hai, S3 se hata nahi sakte, wo user ki video hai. Link expire hona hamari security hai, warna link khula rahega to sab dekhte rahenge. Dikkat link expire hona nahi, dikkat ye ki kitni jaldi expire karna (5, 10, 30 min), wo interviewer se poochh sakte. Ravi dobara app pe aaya / refresh kiya, pehle authorize (wo is chat me hai?), phir naya link mil gaya, kaam khatam.
+
+*Technical me:* naya link tab banao jab koi maange (sign at read time), pehle access check; link ki umar = config.
 
 
 ████████████████████████████████████████████████

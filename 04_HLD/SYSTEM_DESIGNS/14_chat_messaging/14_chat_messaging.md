@@ -499,6 +499,8 @@ me sirf link, wahin se dekh lenge = video S3 / CDN se. 500 log dekhein to bhi vi
 
 **Link ki umar:** presigned URL server ki secret key se, thode time baad expire; thumbnail alag.
 **Asli naam:** short-lived presigned URL.
+**Ek aur jawab (Arpan, 11-Dec scene-mock):** Ravi 2 ghante baad aaya, link expired. Video S3 me hi hai; expire hona security hai, kitni jaldi wo interviewer se poochho. Ravi app pe aaya to pehle authorize, phir naya link.
+**Asli naam:** sign at read time (naya presigned URL jab koi maange), access check pehle.
 
 ```mermaid
 flowchart TB
