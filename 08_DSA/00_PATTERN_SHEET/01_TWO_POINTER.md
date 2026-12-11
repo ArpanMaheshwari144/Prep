@@ -536,6 +536,8 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 - **aur e.g.** `[1,1] -> 1` · `[4,3,2,1,4] -> 16`
 
 
+<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
+
 ```
 unchai
   8 |     #              #
@@ -551,6 +553,8 @@ index  0  1  2  3  4  5  6  7  8
 sirf do line (1 aur 8) chuni, beech wali lines paani nahi rokti (wo bas khadi hain).
 paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -921,12 +925,16 @@ vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor
 - **kyun:** peeche se bharo (khaali jagah peeche hai), sabse bada pehle rakh do
 - **aur e.g.** `nums1=[1] m=1, nums2=[] n=0 -> [1]` · `nums1=[0] m=0, nums2=[1] n=1 -> [1]`
 
+<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
+
 ```
 nums1:  1  2  3  _  _  _      _ = khaali jagah (abhi 0 likha, m=3 ke baad n=3)
 nums2:  2  5  6
 peeche se rakhte gaye: 6, 5, 3, 2, 2, 1
 nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1348,7 +1356,8 @@ int trap(vector<int> &height) {             // O(1) space, two pointer
 }
 ```
 
-**TASVEER + DRY RUN: [4,2,0,3,2,5] -> 9**
+<details><summary>TASVEER + DRY RUN: [4,2,0,3,2,5] -> 9 (dry run ke baad khol)</summary>
+
 ```
 unchai 5 |                 #
 unchai 4 |  #  ~  ~  ~  ~  #        # = deewar (building)
@@ -1375,6 +1384,8 @@ paani leftMax se kyun kata: right pe 5 wali badi deewar pakki khadi hai, to paan
 rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baar bhi nahi chala.
 ```
 
+</details>
+
 **Milte-julte (mann ho to):** LC-11 Container With Most Water · LC-407 Trapping Rain Water II (2D, dhaancha alag)
 
 
@@ -1389,7 +1400,7 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 - **kyun:** a, a, a (3) + aa, aa (2) + aaa (1) = 6
 - **aur e.g.** `"abc" -> 3` · `"abba" -> 6`
 
-**SAAR**
+<details><summary>SAAR (dry run ke baad khol)</summary>
 
 ### misaal "abcba"
 
@@ -1401,6 +1412,8 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
     ^  ^  ^  ^  ^      "abcba"    <- aur phaila (a==a)
     => ek hi center se 3 palindrome mile -> har phailav pe count++
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1435,9 +1448,13 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 >
 > </details>
 
+<details><summary>ARPAN-LINE (jisse ye derive hua) (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > **★ ARPAN-LINE (jisse ye derive hua):** "beech wala khada ho ke dono taraf poochta --
 > 'tum dono same ho? aa jao mere paas'. same hue -> palindrome bana -> phir agli jodi se poochta."
+
+</details>
 
 **CODE**
 ```cpp

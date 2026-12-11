@@ -297,14 +297,18 @@ upar NO-REPEAT ka bhai.
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> `zeroCount--` har baar shrink pe (sirf `nums[i] == 0` pe)
+> `zeroCount--` har baar shrink pe (sirf `nums[i] == 0` pe) · grill 11-Dec: pehle LC-424 wala "max frequency" socha; yahan sirf 0 ki ginti (`[0,0,0,1]`, k=1 pe max frequency 3 deti, sahi 2)
 >
 > </details>
+
+<details><summary>CORE LEARNING: ans bina shart update (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **CORE LEARNING:** ans UNCONDITIONAL update (bina kisi shart ke).
 >
 > kyun: upar while(zeroCount>k) shrink ke BAAD window HAMESHA valid (<=k) -> yahan pahunchte hi valid -> condition faltu.
+
+</details>
 
 **CODE**
 ```cpp
@@ -501,10 +505,13 @@ int longestKDistinct(string s, int k) {
 **SAWAAL**  `[1,2,1,2,3], k=2 -> 7`. Kitne lagaatar subarray hain jinme theek k alag number hon.
 - **aur e.g.** `[1,2,1,3,4], k=3 -> 3` · `[1,1,1], k=1 -> 6`
 
-**SAAR**
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
 ```
    atMostK = fruit ka code, bas max ki jagah COUNT (ans += j-i+1).
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -576,7 +583,11 @@ DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
 
 </details>
 
+<details><summary>FAMILY note (dry run ke baad khol)</summary>
+
 **FAMILY:** fruit-into-baskets · longest-k-distinct · (koi bhi "exactly K" -> atMost(k)-atMost(k-1))
+
+</details>
 
 **CODE**
 ```cpp
@@ -618,6 +629,8 @@ kyun: cost = [1,1,1,2]; pehle 3 ka 1+1+1 = 3 <= 3; chaaron ka 5 > 3
 e.g. s="abcd", t="cdef", maxCost=3 -> 1
 - **aur e.g.** `s="abcd", t="acde", maxCost=0 -> 1` · `s="krrgw", t="zjxss", maxCost=19 -> 2`
 
+<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
+
 ```
   s      a  b  c  d
   t      b  c  d  f
@@ -627,6 +640,8 @@ e.g. s="abcd", t="cdef", maxCost=3 -> 1
         [1  1  1  2]       jod 5 >  3  -> nahi
   t="cdef": cost 2 2 2 2 -> do saath = 4 > 3, akela 2 hi chalta -> 1
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -850,10 +865,13 @@ int maxSumK(vector<int> &nums, int k) {
 kyun: back se 3 = 1+6+5 = 12; front 3 = 6, mix (1+2+1 = 4, 1+1+6 = 8) kam
 - **aur e.g.** `[2,2,2], k=2 -> 4` · `[9,7,7,9,7,7,9], k=7 -> 55` · `[1,1000,1], k=1 -> 1`
 
-**SAAR**
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
 ```
 Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -937,7 +955,11 @@ answer = Total - minSum = 22 - 10 = 12   (tarika 4: peeche ke 5 + 6 + 1)
 
 </details>
 
+<details><summary>FAMILY note (dry run ke baad khol)</summary>
+
 **FAMILY:** fixed-size SW + COMPLEMENT trick ("kya NAHI liya" gino). trap = k cards TOTAL (dono end milake), na har end se k.
+
+</details>
 
 **CODE**
 ```cpp
@@ -1158,8 +1180,12 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 kyun: "ADOBEC" (6) bhi A,B,C rakhta, par "BANC" (4) sabse chhota
 - **aur e.g.** `s="a", t="a" -> "a"` · `s="a", t="aa" -> ""`
 
+<details><summary>FAMILY note (dry run ke baad khol)</summary>
+
 **FAMILY** need-map + COUNT (t ke SAARE char chahiye -- --/++ MIRROR):
 LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-ANDAR · LC-1358 loop-BAAD).
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1347,10 +1373,13 @@ int numberOfSubstrings(string s) {
 kyun: s[0..2]="cba" aur s[6..8]="bac" dono "abc" ke anagram
 - **aur e.g.** `s="abab", p="ab" -> [0,1,2]`
 
-**SAAR**
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
 ```
 LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badhao; yahan DO map.
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1395,9 +1424,13 @@ upar / pichhle hisse ke MIN WINDOW ka bhai.
 >
 > </details>
 
+<details><summary>FIXED window: WHILE nahi, ek IF kaafi (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > **★ FIXED window = WHILE nahi, ek IF kaafi:** window poori (p.size()) hote hi usi if me i++, neeche j++ ->
 > window hamesha p.size() ki rehti, isse badi kabhi nahi. isliye map banaya: dono barabar size, seedha mp1 == mp2.
+
+</details>
 
 **CODE**
 ```cpp
@@ -1516,6 +1549,8 @@ bool checkInclusion(string s1, string s2) {
 **SAWAAL**  `[1,3,-1,-3,5,3,6,7], k=3 -> [3,3,5,5,6,7]`. Har k size ki window ka sabse bada number lautao.
 - **aur e.g.** `[1], k=1 -> [1]` · `[9,11], k=2 -> [11]` · `[4,-2], k=2 -> [4]`
 
+<details><summary>Tasveer + deque dry run (dry run ke baad khol)</summary>
+
 ```
   [1   3  -1] -3   5   3   6   7      max 3
    1  [3  -1  -3]  5   3   6   7      max 3
@@ -1551,6 +1586,8 @@ front (left) se purana nikalta  ·  back (right) se chhote nikalte, naya aata
 
 ans = [3, 3, 5, 5, 6, 7]
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1595,7 +1632,11 @@ ans = [3, 3, 5, 5, 6, 7]
 
 </details>
 
+<details><summary>FAMILY note (dry run ke baad khol)</summary>
+
 **FAMILY:** MIN chahiye -> pop_back condition ULTA (nums[back] >= nums[i]).
+
+</details>
 
 **CODE**
 ```cpp

@@ -96,6 +96,8 @@ void setZeroes(vector<vector<int>> &matrix) {   // in-place, 2 marker array, O(m
 - **kyun:** (0,0)-(0,1) row 0, (1,2)-(2,2) col 2, (2,3)-(2,2) row 2 -> paanchon ka saathi = 5
 - **aur e.g.** `[[1,1,0],[0,0,0],[0,0,1]] -> 2` · `[[1,0,0],[0,1,0],[0,0,1]] -> 0` · `[[1,1,1]] -> 3`
 
+<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
+
 ```
        c0 c1 c2 c3
  r0  [ 1  1  0  0 ]    r0 me do server -> dono ka saathi
@@ -103,6 +105,8 @@ void setZeroes(vector<vector<int>> &matrix) {   // in-place, 2 marker array, O(m
  r2  [ 0  0  1  1 ]    r2 me do server
 jis server ki row aur col dono me koi doosra nahi, sirf wahi ginti se bahar (yahan aisa koi nahi -> 5)
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -149,8 +153,12 @@ upar SET MATRIX ZEROES ka bhai.
 >
 > </details>
 
+<details><summary>Aur test examples (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > [[1,0],[1,1]] -> 3  ·  [[1,0],[0,1]] -> 0
+
+</details>
 
 <details><summary>SAAR: DRY-RUN [[1,0],[1,1]] (dry run ke baad khol)</summary>
 
@@ -200,6 +208,8 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 - **kyun:** upar 1,2,3 -> right col 6,9 -> neeche ulta 8,7 -> left col upar 4 -> beech 5
 - **aur e.g.** `[[1,2,3,4],[5,6,7,8],[9,10,11,12]] -> [1,2,3,4,8,12,11,10,9,5,6,7]` · `[[1,2],[3,4]] -> [1,2,4,3]`
 
+<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
+
 ```
 1 -> 2 -> 3
           |
@@ -209,7 +219,10 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 bahar ka gola pehle (1 2 3 6 9 8 7 4), phir andar ka (5)
 ```
 
-**SAAR**
+</details>
+
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
 ```
 PATTERN — har chakkar ke 4 kadam:
    TOP row     left -> right    phir top++
@@ -218,7 +231,9 @@ PATTERN — har chakkar ke 4 kadam:
    LEFT col    bottom -> top    phir left++     (if left <= right)
 ```
 
-### misaal: ek row · ek col
+</details>
+
+<details><summary>misaal: ek row · ek col (dry run ke baad khol)</summary>
 
 ```
    [[1,2,3]]  ek row
@@ -232,6 +247,8 @@ PATTERN — har chakkar ke 4 kadam:
       bottom row: guard paas, par (i=-1..0) kuch nahi  ->  bottom=1
       left col?    left <= right ?  0 <= -1 NO  -> skip   (warna 2 dobara)
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

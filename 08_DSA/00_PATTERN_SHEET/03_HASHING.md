@@ -31,6 +31,9 @@
 
 - **e.g.** `"paper", "title" -> true`
 - **kyun:** p->t, a->i, e->l, r->e: har jagah wahi mapping, do char ek hi char pe nahi gaye
+
+<details><summary>TRUE / FALSE wala chal ke (dry run ke baad khol)</summary>
+
 - TRUE wala chal ke: "egg", "add"
 - i=0: e aur a dono naye -> e ke a, a ke e (mp1[e]=a, mp2[a]=e)
 - i=1: g aur d dono naye -> g ke d, d ke g
@@ -40,6 +43,8 @@
 - i=0: f ke b, b ke f -> theek
 - i=1: o ke a, a ke o -> theek
 - i=2: o pehle se hai, mp1[o] = a, par t me aaya r -> a != r, clash -> false
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -306,9 +311,13 @@ upar TWO SUM ka bhai.
 >
 > </details>
 
+<details><summary>Brute se hashmap CACHE, A[i] kyun (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > pairs (i<j): (A[i]+A[j])%k==0. brute O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n)
 > A[i] KYUN, prefix NAHI: pair = 2 ALAG element (contiguous range nahi) -> har element ka apna rem
+
+</details>
 
 <details><summary>SAAR (dry run ke baad khol)</summary>
 
@@ -482,8 +491,12 @@ upar VALID ANAGRAM ka bhai.
 >
 > </details>
 
+<details><summary>Brute se KEY ka CACHE (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
+
+</details>
 
 **CODE**
 ```cpp
@@ -651,9 +664,13 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > </details>
 
+<details><summary>FARAK (subarray sum = k se) (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > **FARAK (subarray sum = k se):**
 > start: mp[0] = 1 ki jagah mp[0] = -1   (index -1: shuru se i tak ka tukda, lambai = i + 1)
+
+</details>
 
 <details><summary>SUM - K KYUN CHALTA HAI (upar SUBARRAY SUM = K wali hi trick) (dry run ke baad khol)</summary>
 
@@ -837,8 +854,12 @@ int longestConsecutive(vector<int> &nums) {
 >
 > </details>
 
+<details><summary>Map wala seedha tareeka (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > map se: mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
+
+</details>
 
 **CODE**
 ```cpp
@@ -975,6 +996,8 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 - **kyun:** s1 ke 3 error (s2, s3 beech me aaye par s1 ki ginti nahi todte) -> 1 alert; s3 ka sirf 1 error
 - **aur e.g.** `["a 500 error","a 500 error","a 200 success","a 500 error","a 500 error","a 500 error"] -> 1` · `["x 500 error"] (6 baar) -> 2`
 
+<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
+
 ```
 line               s1   s2   s3        (har server ki apni ginti)
 s1 500 error        1    .    .
@@ -984,6 +1007,8 @@ s3 500 error        2    0    1
 s1 500 error        3 -> alert, s1 = 0
 kul alert = 1
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1023,8 +1048,12 @@ kul alert = 1
 >
 > </details>
 
+<details><summary>Pench: KISKA lagaataar (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > pench: beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)
+
+</details>
 
 **CODE**
 ```cpp
@@ -1140,18 +1169,23 @@ map<string, int> totalMarks(vector<string> &lines) {
 - **kyun:** 22:30 se 24:00 = 90 minute, 00:00 se 01:15 = 75 minute, 90 + 75 = 165
 - **aur e.g.** `"10:00", "10:00" -> 0` · `"23:59", "00:01" -> 2`
 
-**SAAR**
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
 ```
 dono time ko MINUTE me badlo, phir ghatao. ghante aur minute alag ghatao to MM ka udhaar lena padta, ulajh jaata.
 ```
 
-### KYUN 1440
+</details>
+
+<details><summary>KYUN 1440 (dry run ke baad khol)</summary>
 
 ```
 KYUN 1440: din me 24 * 60 = 1440 minute.
   minus aaya:   75 - 1350 = -1275 -> +1440 = 165                  (raat 12 paar)
   minus nahi:   1050 - 540 = 510 -> +1440 = 1950 -> %1440 = 510   (% se extra din wapas hata)
 ```
+
+</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1213,7 +1247,7 @@ int shiftMinutes(string start, string end) {
 }
 ```
 
-### ULTA: minute -> wapas "HH:MM" (grill 10-Nov, library me naya)
+<details><summary>ULTA: minute -> wapas "HH:MM" (grill 10-Nov, library me naya) (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **Twist:** time ko `m` minute aage / peeche karo (`m` minus bhi). Upar wali `+1440 %1440` hi, bas end me minute ko wapas ghadi banao: ghante = `total / 60`, minute = `total % 60`.
@@ -1226,6 +1260,8 @@ string ans = (H < 10 ? "0" : "") + to_string(H) + ":" + (M < 10 ? "0" : "") + to
 // "00:10", m = -20 :  (10 - 20 + 1440) % 1440 = 1430 -> 1430/60 = 23, 1430%60 = 50 -> "23:50"
 // "23:45", m = +30 :  (1425 + 30 + 1440) % 1440 = 15 -> 15/60 = 0, 15%60 = 15     -> "00:15"
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-539 Minimum Time Difference · LC-2224 Minimum Number of Operations to Convert Time
 

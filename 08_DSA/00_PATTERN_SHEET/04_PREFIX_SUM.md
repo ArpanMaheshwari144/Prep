@@ -141,8 +141,12 @@ upar PIVOT ka bhai.
 >
 > </details>
 
+<details><summary>O(1) extra (follow-up) (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > O(1) extra (follow-up): left ko seedha ans me likho, right-pass me ans[i] *= prod (alag right[] nahi)
+
+</details>
 
 **CODE**
 ```cpp
@@ -293,8 +297,12 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 >
 > </details>
 
+<details><summary>PREFIX kyun, single A[i] nahi (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > PREFIX kyun, single A[i] nahi: subarray CONTIGUOUS range -> do prefix ka farak = wahi subarray
+
+</details>
 
 **CODE**
 ```cpp
@@ -414,7 +422,7 @@ int subarrayXorK(vector<int> &nums, int k) {
 - koi tukda deewar ke paar nahi jaata -> window chhoti-badi karne ka sawaal hi nahi, har kamra alag gino.
 - **aur e.g.** `[3,3], K=3 -> 3` · `[1,2], K=3 -> 0`
 
-### tasveer (K se bada = DEEWAR)
+<details><summary>tasveer (K se bada = DEEWAR) (dry run ke baad khol)</summary>
 
 ```
 [8, 2, 1, 3, 4, 5, 1, 10],  K = 3      (K se bada = DEEWAR)
@@ -448,11 +456,15 @@ i=4 (2):  kuch nahi badla, lastK = 3, lastWall = 2  ->  count += 1  ->  count = 
 answer = 4
 ```
 
-### purani galti (7-Nov REDO_2)
+</details>
+
+<details><summary>purani galti (7-Nov REDO_2) (dry run ke baad khol)</summary>
 
 ```
 ★ 7-Nov REDO_2 ki galti: lastWall = arr[i] likha (8, 4...)  ->  INDEX chahiye (0, 4...), ginti index se banti
 ```
+
+</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -562,8 +574,12 @@ upar / pichhle hisse ke MEETING ROOMS II ka bhai.
 >
 > </details>
 
+<details><summary>KAB: har range pe ADD (dry run ke baad khol)</summary>
+
 > [!IMPORTANT]
 > KAB: har RANGE pe kuch ADD karo, 20,000 range. seedha = O(range x length), chahiye O(n + ranges)
+
+</details>
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -580,7 +596,11 @@ DRY-RUN  n=5, bookings=[[1,2,10],[2,3,20],[2,5,25]]:
 
 </details>
 
+<details><summary>SWEEP-LINE se rishta (note) (dry run ke baad khol)</summary>
+
 **★★ SWEEP-LINE se RISHTA** (Arpan ne khud jod diya — "dono same hain, bas do farak"): code ke neeche comment me.
+
+</details>
 
 **CODE**
 ```cpp
