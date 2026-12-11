@@ -368,7 +368,8 @@ flowchart LR
 ## 7. Bellandur me naya flyover, map me hai hi nahi (Gobi desert)
 
 Kal naya flyover khula; map me nahi, Maps log ko neeche jam wali sadak pe dikha raha. Google har jagah apni gaadi nahi
-bhejta: phones lagaataar coordinates bhejte, flyover wale tez aur neeche wale jam me, dono ke coordinates alag. Pehle 30 min,
+bhejta: phones lagaataar coordinates bhejte, neeche gaadi ruki khadi, usi coordinate pe thoda upar
+gaadi tez chal rahi. Pehle 30 min,
 ab kuch log 15 min me pahunch gaye = kuch naya khula. Par ETA tabhi jab raasta graph me ho. Raat ko 2 gaadi = sirf shak;
 pakka tab jab aur bahut log us line pe chalein, satellite ki tasveer dikhaye, ya apni gaadi jaake dekhe. Tab graph me naya
 edge, phir us pe routing + ETA.
