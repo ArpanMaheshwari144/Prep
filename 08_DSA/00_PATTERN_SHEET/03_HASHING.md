@@ -514,7 +514,7 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 >
 > </details>
 
-### SUM - K KYUN CHALTA HAI
+<details><summary>SUM - K KYUN CHALTA HAI (dry run ke baad khol)</summary>
 
 ```
 Hum dhadadhad aage chalte hain aur sum jodte jaate hain. sum = yahan tak ka poora jod.
@@ -531,6 +531,8 @@ to wahan ke BAAD se yahan tak ka jod theek k hai.
 Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho.
 Tukda = abhi ka sum - peeche ka sum. To peeche ka sum = sum - k. Wahi map me dhoondte hain.
 ```
+
+</details>
 
 **CODE**
 ```cpp
