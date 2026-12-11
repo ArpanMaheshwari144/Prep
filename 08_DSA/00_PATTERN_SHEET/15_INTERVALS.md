@@ -377,6 +377,8 @@ upar / pichhle hisse ke MEETING ROOMS ka bhai.
 >
 > rooms ko object bana ke ginna (bas `+1` / `-1` ginti) · `unordered_map` (time ka kram nahi) · end ka `-1` `end + 1` pe (room reuse nahi) · grill 11-Dec: pehle non-overlapping (greedy) samjha; ye wo nahi, yahan ek time pe kitne ek saath chal rahe wo ginna (`[[1,5],[2,6],[3,7]]` pe 3)
 >
+> **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, end se sort) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
+>
 > </details>
 
 <details><summary>FARAK merge se (dry run ke baad khol)</summary>

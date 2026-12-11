@@ -337,6 +337,8 @@ upar / pichhle hisse ke MERGE INTERVALS ka bhai.
 >
 > LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab (sawaal "kitne HATAO") · no-overlap check `<` (chhoona takraav gina) · overlap pe blindly `start` wala rakha (END compare nahi)
 >
+> **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, end se sort) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
+>
 > </details>
 
 **CODE**

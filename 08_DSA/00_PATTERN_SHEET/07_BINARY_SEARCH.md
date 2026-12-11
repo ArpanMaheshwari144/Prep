@@ -875,6 +875,12 @@ upar KOKO ka bhai.
 > `days = 0` (aakhri din chhoot jaata) · `low = 0` (bhaari packet chadhta hi nahi)
 >
 > </details>
+>
+> <details><summary>Arpan ka nikala: range (grill 11-Dec)</summary>
+>
+> low = 1 socha, par capacity 1 pe ek bhi packet nahi chadhta, sawaal hi toot jaata. Kam se kam ek packet to jaaye, aur sabse bhaari bhi jaana chahiye: low = sabse bada packet (yahan 4). Zyada se zyada saare packet ek hi din me: high = poore array ka jod (16).
+>
+> </details>
 
 **CODE**
 ```cpp
