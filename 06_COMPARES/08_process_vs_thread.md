@@ -22,6 +22,13 @@ Thread  = ek ghar ke kamre: fridge saajha, ek ne doodh nikala to sabko turant pa
 
 ---
 
+## Arpan ki misaal (11-Dec)
+
+Phone me Zomato ek app = ek process: apni memory, apna poora system. Uske andar mera order ek thread pe chal sakta;
+process ke andar ke kaam karne wale = thread.
+
+---
+
 ## Tere project se
 
 - **Spring Boot app** = ek process (JVM). Andar Tomcat ke thread (default 200), har request ek thread sambhalta; saath me GC ke
