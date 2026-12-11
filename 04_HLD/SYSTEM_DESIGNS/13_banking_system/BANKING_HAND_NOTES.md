@@ -342,7 +342,7 @@ Main poochhun "kahan tak padha?", main 500 page padh chuka, wo bole 450, koi dik
 
 Maan le DB abhi 1000 pe hai aur replica bole "main 980 pe hoon", to pata lag gaya 20 peeche hai; agli baar poocha to 30 peeche, 40 peeche, bas yahi.
 
-*Technical me:* register = primary DB · "replica bataye kahan tak pahunchi, 1000 me 980 = 20 peeche" = replication lag (replica apni position batati), "mujhe apna 100 chahiye" = Arpan ki likhai tak pahunchi to replica se, nahi to primary se (andaza nahi, seedha check). Log aur uska number DB apne andar khud rakhta, wo design ka hissa nahi.
+*Technical me:* register = primary DB · "replica bataye kahan tak pahunchi, 1000 me 980 = 20 peeche" = replication lag (replica apni position batati), "mujhe apna 100 chahiye" = Arpan ki likhai tak pahunchi to replica se, nahi to primary se (andaza nahi, seedha check).
 
 **▸ Maan lo aur neeche chalein: photocopy khud "980 tak" bataye, ya chhotu poochhta rahe, dono me kaunsa? Photocopy hi atak gayi to?**
 

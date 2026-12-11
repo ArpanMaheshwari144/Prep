@@ -78,11 +78,11 @@ andar kya use karta, pata nahi; galat bhi ho sakta. Offline map download alag ch
 ## Padhai (10-Dec, chat me)
 
 - Shehar = graph: chauraha = node, sadak ka tukda = edge, wazan = waqt (doori nahi). Seedha Dijkstra paani jaisa chaaron taraf failta, crore log ek saath = Maps load hi hota rahe (S + L toot-te).
-- Tez kaise: pehle se SHORTCUT (chhota chauraha B hatao, A -> C seedha 5 min). Request pe dono taraf se sirf bade road / shortcut pe. Kitaabi naam: Contraction Hierarchies. Google andar kya chalata = public nahi, "aisa ho sakta".
+- Tez kaise: pehle se SHORTCUT (chhota chauraha B hatao, A -> C seedha 5 min). Request pe dono taraf se sirf bade road / shortcut pe. Kitaabi naam: Contraction Hierarchies.
 - 2-3 raaste: sabse tez nikaalo -> us raaste ki sadak mehengi (jaise jam) -> phir dhoondho; bahut milte-julte hatao; ETA se sort.
 - Map ki tasveer = TILE (zoom ke hisaab se chaukor tukde), GET /tile/{zoom}/{x}/{y}; pehle se bane -> S3 -> CDN -> phone (YouTube video jaisa). Aajkal data wala tile (vector), phone khud banata.
 - Naqsha BANANA (data kahan se) = Street View gaadi + satellite (Gobi jaisi jagah) + log. BHEJNA = tile.
-- Traffic / ETA: phone har kuch sec location + speed -> har sadak ki speed -> edge ka wazan -> laal / hara + ETA; saath me pichhle hafton ka pattern (DeepMind: drive ke 10, 20, 50 min aage ka andaza).
+- Traffic / ETA: phone har kuch sec location + speed -> har sadak ki speed -> edge ka wazan -> laal / hara + ETA; saath me pichhle hafton ka pattern.
 
 ████████████████████████████████████████████████
 

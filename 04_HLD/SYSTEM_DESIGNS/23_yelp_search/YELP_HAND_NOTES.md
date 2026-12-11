@@ -147,7 +147,7 @@ Pehle dekho maalik ne khud time daala hai ya nahi; Yelp me dukaan wala apna page
 
 **Ek aur jawab (Arpan, round):** Yelp Google reviews jaisa hai: users rating aur review se jaankari theek karte rehte hain.
 
-**Yelp me do raaste (net se jaancha):** (1) maalik apna page claim karta hai, phone / email se verify hota hai, uske baad time aur menu khud badal sakta hai, jab chahe dobara. (2) jis page ko maalik ne claim nahi kiya, uspe users "Edit Business" se badlaav bhejte hain.
+**Yelp me do raaste:** (1) maalik apna page claim karta hai, phone / email se verify hota hai, uske baad time aur menu khud badal sakta hai, jab chahe dobara. (2) jis page ko maalik ne claim nahi kiya, uspe users "Edit Business" se badlaav bhejte hain.
 
 &nbsp;
 

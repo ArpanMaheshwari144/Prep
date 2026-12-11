@@ -252,7 +252,7 @@ Aur Instagram ka main funda engagement hai: kisi reel pe meri engagement 1 secon
 
 Library jaisa: 10 log roz aa rahe, unka pattern samajh gaya ki ye log ye padhne aate hain, to wahi kitaabein zyada aur alag-alag variety rakh di.
 
-*Technical me:* "net ke hisaab se quality" = ABR (adaptive bitrate, pehle blur phir saaf), "1 second wali reel ab nahi" = recommendation ka engagement signal (kitni der dekhi), battery wala hissa public nahi.
+*Technical me:* "net ke hisaab se quality" = ABR (adaptive bitrate, pehle blur phir saaf), "1 second wali reel ab nahi" = recommendation ka engagement signal (kitni der dekhi).
 
 **▸ Maan lo Ravi ka net achha, reels 1080p me aa rahi, par 5 me se 4 reels 1 second me skip. App ne har reel poori 30 second ki pehle hi utaar li thi, skip hui reel ke 29 second ka data bekaar.**
 

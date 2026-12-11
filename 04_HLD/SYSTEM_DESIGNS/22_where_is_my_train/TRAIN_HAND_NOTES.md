@@ -28,7 +28,7 @@ phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (o
  4   tower ki list kahan se                       ->  route ke hisaab se tukdon me jodo, list phone me (offline lookup)
  4b  5 bande saalon, Jio naya tower lagaye        ->  railway ke paas permission ka record: list + mail pe updates (data partner)
  4c  railway ke paas sab nahi                     ->  shehar ki authority (MCD / BMC) ya Jio, jo mile jodo (kai source)
- 4d  reel ka raasta (jaancha nahi)                ->  doston ke phone me GPS + tower ID saath record, logon ke safar se naqsha
+ 4d  reel ka raasta                               ->  doston ke phone me GPS + tower ID saath record, logon ke safar se naqsha
 ```
 
 ████████████████████████████████████████████████
@@ -178,9 +178,9 @@ To har jagah koi na koi central authority hogi: Delhi me MCD ke paas jaankari ho
 
 Railway ne 50% di to baaki 50% ke liye shehar ki central authority pe chala jaunga. Ya to Jio dega, ya local authorities se milegi, bas ye 2 jagah.
 
-*Technical me:* kai source se list jodna (railway + shehar ki authority + operator), jo mile wahi; asal me kaise bani wo public nahi.
+*Technical me:* kai source se list jodna (railway + shehar ki authority + operator), jo mile wahi.
 
-**Reel me ek aur raasta tha (reel ka daava, kahin aur se jaancha nahi):** founder ne doston ke phone me GPS aur tower ID dono saath record karwaye, map pe tower ne patri ki line kheench di, phir logon ke safar se poore desh ka naqsha, sirf 7-8 MB. Patri ek line hai, to tower badla matlab train aage badhi; station pe tower ghane, wahan andaza lagbhag GPS jitna. App 2015 me Bangalore ki Sigmoid Labs ne banaya, 2018 me Google ne kharida.
+**Reel me ek aur raasta tha:** founder ne doston ke phone me GPS aur tower ID dono saath record karwaye, map pe tower ne patri ki line kheench di, phir logon ke safar se poore desh ka naqsha. Patri ek line hai, to tower badla matlab train aage badhi; station pe tower ghane, wahan andaza lagbhag GPS jitna.
 
 &nbsp;
 

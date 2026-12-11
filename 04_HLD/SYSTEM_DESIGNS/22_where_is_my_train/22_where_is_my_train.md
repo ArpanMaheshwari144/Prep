@@ -7,7 +7,7 @@ faltu. 100 me se ek app hoga jo ye karta, baaki har jagah net chalta. Kaam ki ch
 Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (interview me yahi shabd) -> tasveer
 (kahani ka shabd, bracket me asli naam).
 
-App 2015 me Bangalore ki Sigmoid Labs ne banaya, 2018 me Google ne kharida. Uber se farak: Uber
+Uber se farak: Uber
 bina net ke chalta hi nahi, yahan poora design tower pe tika hai.
 
 ---
@@ -27,7 +27,7 @@ phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (o
  4   tower ki list kahan se                       ->  route ke hisaab se tukdon me jodo, list phone me (offline lookup)
  4b  5 bande saalon, Jio naya tower lagaye        ->  railway ke paas permission ka record: list + mail pe updates (data partner)
  4c  railway ke paas sab nahi                     ->  shehar ki authority (MCD / BMC) ya Jio, jo mile jodo (kai source)
- 4d  reel ka raasta (jaancha nahi)                ->  doston ke phone me GPS + tower ID saath record, logon ke safar se naqsha
+ 4d  reel ka raasta                               ->  doston ke phone me GPS + tower ID saath record, logon ke safar se naqsha
 ```
 
 ## FR / NFR (interview me pehle 2 minute)
@@ -205,8 +205,8 @@ hota hai, private zameen pe bhi permission chahiye, to har shehar ki central aut
 Railway ne 50% di to baaki 50% wahan se; Jio de de to well and good. Kaunsa raasta asal me chalta, wo data public nahi.
 **Asli naam:** kai source se list jodna (railway + shehar ki authority + operator).
 
-**Reel me ek aur raasta (reel ka daava, kahin aur se jaancha nahi):** doston ke phone me GPS aur tower ID dono saath
-record, map pe tower ne patri ki line kheench di, phir logon ke safar se poora naqsha, sirf 7-8 MB. Patri ek line hai,
+**Reel me ek aur raasta:** doston ke phone me GPS aur tower ID dono saath
+record, map pe tower ne patri ki line kheench di, phir logon ke safar se poora naqsha. Patri ek line hai,
 to tower badla matlab train aage badhi; station pe tower ghane, wahan andaza lagbhag GPS jitna.
 
 ```mermaid
@@ -239,9 +239,6 @@ Phone hamesha kisi tower se juda (cell ID), net / GPS band bhi -> phone me list 
 ki range jitna andaza (pakki jagah nahi) -> timetable phone me, asli khabar jeete (delayed by X, expected time) -> dekhne walon
 tak khabar un logon se jinka net chalu (server, push) -> list khud tukdon me ya permission wali authority se, updates se
 taaza.
-
-**Sach kitna pakka:** cell tower + offline timetable + logon se data = app ka apna bayaan aur Wikipedia. Andar ki list
-kaise bani, wo public nahi; doston ke phone wali baat reel ka daava hai.
 
 ---
 

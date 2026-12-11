@@ -10,9 +10,7 @@ batch me = [Kafka](../12_message_queue_kafka/12_message_queue_kafka.md) · pehle
 [YouTube](../19_youtube/19_youtube.md), [Netflix](../18_netflix/18_netflix.md) · bahut saare phone ki lagaataar location =
 [Uber](../15_uber/15_uber.md). Neeche sirf naya.
 
-**Sach (jaancha 8-Dec):** Google andar exactly kaunsa routing algo chalata hai, wo public NAHI. Public = DeepMind ka traffic /
-ETA blog (candidate raaste, ETA se rank). Routing ka kitaabi tareeka = Contraction Hierarchies. Interview me "aisa ho sakta
-hai" bolna, daava nahi. Arpan: "HLD me daava koi nahi kar sakta; company ka design public nahi, isliye sahi jawab ek nahi."
+Arpan: "HLD me daava koi nahi kar sakta; company ka design public nahi, isliye sahi jawab ek nahi."
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
@@ -103,8 +101,7 @@ Beech me sirf bade road. Graph me yahi = SHORTCUT, aur ye pehle se bante hain, r
 hatao, A -> C seedha (2 + 3 = 5 min). Request aane pe dono taraf se (Whitefield se upar, Wilson Garden se upar) sirf bade
 chauraahon / shortcut pe chalo, beech me milo. Aadhe Bangalore ki jagah kuch hazaar node.
 
-**Asli naam:** graph (node, edge, wazan) · Dijkstra · Contraction Hierarchies (shortcut + dono taraf se Dijkstra). Google ka
-exact algo public nahi.
+**Asli naam:** graph (node, edge, wazan) · Dijkstra · Contraction Hierarchies (shortcut + dono taraf se Dijkstra).
 
 ```mermaid
 flowchart LR
@@ -134,7 +131,7 @@ nikaalo (Old Airport Road, 35 min) -> us raaste ki sadkon ka wazan badha do (jai
 42 min) -> phir badhao, phir dhoondho. Jo raasta pichhle se 80-90% same ho, hata do. Bache 2-3 ko ETA se sort, sabse upar
 neela, baaki dhoosar.
 
-**Asli naam:** alternative routes (penalty method) · DeepMind blog: candidate raaste aate, unhe ETA se rank karte.
+**Asli naam:** alternative routes (penalty method) · candidate raaste aate, unhe ETA se rank karte.
 
 ```mermaid
 flowchart LR
@@ -159,8 +156,6 @@ khiskaya to kinare ke naye. Tile roz nahi badalte, isliye pehle se bana ke S3 ja
 (YouTube / Netflix ka video jaisa). Aajkal aksar tasveer ki jagah DATA wala tile (yahan sadak, itni chaudi, ye naam), phone
 khud map banata, ghumao / zoom pe dhundhla nahi.
 
-Naqsha BANANA alag baat (data kahan se): Street View ki gaadiyan aaj bhi ghoomti, jahan gaadi nahi jaati (Gobi) wahan satellite.
-
 **Asli naam:** map tiles (z / x / y) · vector tile · CDN · object store (S3).
 
 ```mermaid
@@ -182,9 +177,9 @@ flowchart LR
 Gaadi me Maps khula hai to phone har kuch second chupchaap bhejta: "main yahan, is speed se". Laakhon phone. Old Airport Road
 pe 200 phone 8 km/h = laal; ORR pe 150 phone 40 km/h = hara. Isse har sadak (edge) ka wazan badalta: laal / hara dikhta, ETA
 nikalta, raasta badal sakta ("aage jam, ye 5 min tez"). Saath me pichhle hafton ka pattern: "har somvaar 9 baje Old Airport
-Road jam"; DeepMind: drive ke 10, 20, 50 min aage ke traffic ka andaza.
+Road jam".
 
-**Asli naam:** crowd-sourced traffic (probe data) · live edge weights · ETA prediction (DeepMind: GNN, "supersegments").
+**Asli naam:** crowd-sourced traffic (probe data) · live edge weights · ETA prediction.
 
 ```mermaid
 flowchart LR
@@ -375,7 +370,6 @@ pakka tab jab aur bahut log us line pe chalein, satellite ki tasveer dikhaye, ya
 edge, phir us pe routing + ETA.
 
 **Asli naam:** GPS traces (probe data) · map inference (traces se naya raasta) · candidate -> verify (bahut traces / satellite / Street View) -> naya edge.
-Google ne public me bola: imagery + sarkari / partner data + log; traces se naya raasta = kitaabi tareeka, Google karta ya nahi, public nahi.
 
 ```mermaid
 flowchart LR

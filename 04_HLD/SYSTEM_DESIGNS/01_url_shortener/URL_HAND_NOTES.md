@@ -305,7 +305,7 @@ Hamare paas arabon number hain, ek-do number aise bekaar ho bhi jaayein to dikka
 
 Beech me ek central authority rakh dunga: jo bhi aaye pehle uske paas, wo apne paas likhe aur phir ISBT, Kashmiri Gate ko pass on kare. Wo bhi kabhi gir jaaye to uski jagah uski ek aur copy rakh do. Peeche kaam chalta rahega, copiyan update hoti rahengi.
 
-*Technical me:* "copy alag-alag jagah" = replica (alag zone), "central authority pehle likhe phir bheje" = coordinator (jo request leta, ring me aas-paas ki copies ko aage bhejta), "copy peeche chale, baad me update" = async replication lag (save fail to user ko "dobara banao", number bekaar gaya to naya number, arabon hain), "authority ki bhi copy" = wo gire to koi aur coordinator ban jaaye. Cassandra andar se kaise karta, wo uska kaam, design ka hissa nahi.
+*Technical me:* "copy alag-alag jagah" = replica (alag zone), "central authority pehle likhe phir bheje" = coordinator (jo request leta, ring me aas-paas ki copies ko aage bhejta), "copy peeche chale, baad me update" = async replication lag (save fail to user ko "dobara banao", number bekaar gaya to naya number, arabon hain), "authority ki bhi copy" = wo gire to koi aur coordinator ban jaaye.
 
 
 ████████████████████████████████████████████████

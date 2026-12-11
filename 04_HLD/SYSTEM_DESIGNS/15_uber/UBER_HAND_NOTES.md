@@ -182,9 +182,7 @@ Connaught Place pe khade ko ISBT ka driver kyun? Sirf 8-9 km ke andar wale chahi
 
 *Technical me:* "naksha dabbon me" = geohash (grid), "sirf apna dabba" = 5 lakh ki jagah gine-chune driver.
 
-**Jaankari (sirf jaankari hai, design wahi; reel se):** Uber ke khaane square nahi, chhatte jaise 6-kone wale (hexagon), naam H3, Uber ne khud banaya. Square kyun nahi: square me bagal wale padosi paas, kone wale ~40% zyada door; hexagon me 6 ke 6 padosi barabar door, to har disha me ek jaisa dhoondhna. Apna khaana + 6 padosi = 7, driver na mile to ek ring aur (19). Bade khaane ke andar chhote khaane (16 level, har level ~7 guna chhota) = wahi jo Arpan ne 3c me bola "bheed pe dabba chhota-bada". Dharti gol, sirf hexagon se poori nahi dhakti, isliye 12 paanch-kone wale khaane, wo bhi samundar me rakhe (Uber blog: https://www.uber.com/us/en/blog/h3/).
-
-*Technical me:* geohash = square khaane, H3 = hexagon khaane.
+*Technical me:* geohash = square khaane, H3 = hexagon khaane (Uber ka).
 
 **▸ Maan lo gole ke teeno driver booked**
 

@@ -436,8 +436,7 @@ likhai ka number rakho. 100 likhai aayi, Arpan ki 100vi me 500. Photocopy 99 tak
 padho; 100 tak pahunchi to aa gaya, photocopy se padho. Mujhe apna 100 chahiye, peeche Ravi, Priya kuch bhi kar rahe ho, lena-dena
 nahi. Jaise main 500 page padh chuka, photocopy wala 450 pe, koi baat nahi, padhta rahe. DB 1000 pe, photocopy bole 980 = 20 peeche.
 **Asli naam:** photocopy bataye kahan tak pahunchi, 1000 me 980 = replication lag (replica apni position batati). Arpan ki
-likhai tak pahunchi to replica se, nahi to primary se (andaza nahi, seedha check). Log aur uska number DB apne andar khud
-rakhta, wo design ka hissa nahi.
+likhai tak pahunchi to replica se, nahi to primary se (andaza nahi, seedha check).
 
 **Maan lo aur neeche: photocopy khud bataye ya chhotu poochhe, dono me kaunsa; photocopy hi atak gayi to?** dono sahi. Photocopy khud bataye "980 tak" = ek kadam kam, par photocopy
 atki / beemar ho to chup, main register samjhega sab theek. Chhotu poochhe = ek kadam zyada (aur chhotu ki bhi backup), par
