@@ -258,7 +258,7 @@ Phir usne phone pe 27 se 37 dekh liya, naya point 37, parchi pe 37. Shaam ko TV 
 
 Account ek hi hai, kahin se bhi login karo wahi dikhe; TV khulte hi net se account ka sach padhta hai, apna purana nahi thopta. Naya 37 aaya to purana 27 kaat ke 37 likh do.
 
-*Technical me:* "naya point jeete, purana 27 discard" = har position ke saath uska waqt (timestamp), baad wala jeete (last-write-wins, event time se, aane ke waqt se nahi), "main Netflix hoon, tukde main hi bhej raha" = ISP wala dabba bhi Netflix ka (Open Connect), agla tukda nahi maanga to andaza 25-27 ke aas-paas.
+*Technical me:* "naya point jeete, purana 27 discard" = har position ke saath uska waqt (timestamp), baad wala jeete (last-write-wins, event time se, aane ke waqt se nahi), "main Netflix hoon, tukde main hi bhej raha" = ISP wala dabba bhi Netflix ka (Open Connect), agla tukda nahi maanga to andaza 25-27 ke aas-paas. (Tukde se sirf andaza; asli position TV khud bhejta "26:50 pe hoon", kadam 5d / 5f.)
 
 **▸ Arpan ki ek aur misaal (round me: librarian)**
 
