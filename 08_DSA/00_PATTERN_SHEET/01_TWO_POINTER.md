@@ -800,7 +800,7 @@ upar TWO SUM II ka bhai.
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> match pe sirf skip loop, uske baad `low++` / `high--` nahi · `nums[low] == nums[low + 1] && low < high` (range pehle) · `nums[i] == nums[i - 1]` bina `i > 0`
+> match pe sirf skip loop, uske baad `low++` / `high--` nahi · `nums[low] == nums[low + 1] && low < high` (range pehle) · `nums[i] == nums[i - 1]` bina `i > 0` · jodi milne pe `low++` / `high--` ki jagah `continue` (REDO_4, copy pe pakda)
 >
 > </details>
 
