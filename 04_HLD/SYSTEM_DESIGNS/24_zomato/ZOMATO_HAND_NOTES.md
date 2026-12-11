@@ -249,7 +249,7 @@ Dono bilkul ek hi pal me aaye (bahut rare) to bhi ek ko hi milega, jo lucky; tra
 
 (Waise 50,000 ke liye alag-alag server mujhe theek nahi lagta, AWS jaisa server itna jhel leta, par chalo kai server maan liye.)
 
-*Technical me:* "ek counter, check + ghatao ek saath" = atomic decrement (Redis DECR / Lua, ya `UPDATE ... SET bacha = bacha - 1 WHERE bacha >= 1`), pehle wale ko = first come first served; banking ke do counter aur inventory ke aakhri iPhone jaisa.
+*Technical me:* "ek counter, check + ghatao ek saath" = atomic decrement: ginti DB me (kadam 8), `UPDATE ... SET bacha = bacha - 1 WHERE bacha >= 1`; ginti Redis me hoti to DECR / Lua, pehle wale ko = first come first served; banking ke do counter aur inventory ke aakhri iPhone jaisa.
 
 
 

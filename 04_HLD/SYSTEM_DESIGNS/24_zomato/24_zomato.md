@@ -304,7 +304,7 @@ Diwali pe kai server; dono server ne ginti 299 ek hi pal me padhi aur dono andar
 bacha = bacha - 1 WHERE bacha >= 1`. Jo pehle pahuncha usko burger, doosre ko "out of stock". Bilkul ek pal me aaye to
 bhi ek ko hi milega, kismat se.
 
-**Asli naam:** atomic decrement / conditional update (Redis DECR / Lua), first come first served.
+**Asli naam:** atomic decrement / conditional update: ginti DB me (kadam 8), `UPDATE ... WHERE bacha >= 1`; Redis me hoti to DECR / Lua. First come first served.
 
 ```mermaid
 flowchart TB
