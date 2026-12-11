@@ -40,5 +40,14 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 ## 06 Payment
 - Razorpay: UPI payment fail kyun hote: https://razorpay.com/blog/tackling-upi-payment-failures-with-razorpay/
 
+## 02 Rate limiter
+- Honeybadger: fixed rate limit hata ke CPU dekh ke load shedding (85% pe shuru, 65% pe sab wapas), jiska traffic pichhle minute se sabse zyada badha wo pehle bahar (Dec 2026): https://www.honeybadger.io/blog/load-shedding/
+
+## 11 Google Docs
+- Cloudflare: har Git repo apna Durable Object (andar apna SQLite), ek waqt me ek hi likhai, to ek branch pe do push aaye to ek jeete, doosra saaf mana, lock service ki zaroorat nahi; 90 din me 4 crore+ repo (Dec 2026): https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/
+
+## Deploy / rollout (har design ka "deploy kaise karoge" wala sawaal)
+- LinkedIn (InfoQ pe, LinkedIn ki talk se): 5 lakh+ bare-metal server pe apna Kubernetes; har data centre 20 zone me, badlav ek-ek zone, galti ho to sirf ~5% pe asar (Dec 2026): https://infoq.com/news/2026/12/linkedin-kubernetes-bare-metal
+
 ## Design se bahar (jaankari)
 - TOTP: authenticator ka number bina net ke kaise chalta (chaabi + ghadi): https://datatracker.ietf.org/doc/html/rfc6238
