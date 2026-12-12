@@ -46,6 +46,7 @@ int solve(int index, int buy, vector<int> &prices, vector<vector<int>> &dp)
         return dp[index][buy];
     }
 
+    // dono case me ek hi khel (Arpan): buy wale din = khareedo ya skip; sell wale din = becho ya skip; jo zyada de (max)
     int profit = 0;
     if (buy)
     {
@@ -53,8 +54,8 @@ int solve(int index, int buy, vector<int> &prices, vector<vector<int>> &dp)
         // -prices[index] KYUN: khareeda to paisa gaya. [7,1,5,3,6,4]: 7 pe liya, 5 pe becha = 5 - 7 = -2, minus profit.
         //   mehenga lena faltu, isliye neeche skip ka raasta bhi, dono me max (7 pe skip, 1 pe lo).
         int buyKaro = -prices[index] + solve(index + 1, 0, prices, dp); // take: ab haath me share (buy = 0)
-        int sellKaro = 0 + solve(index + 1, 1, prices, dp); // not take: aaj mat khareedo (naam sellKaro, kaam skip)
-        profit = max(buyKaro, sellKaro);
+        int skipKaro = 0 + solve(index + 1, 1, prices, dp); // not take: aaj mat khareedo, skip
+        profit = max(buyKaro, skipKaro);
     }
     else
     {
