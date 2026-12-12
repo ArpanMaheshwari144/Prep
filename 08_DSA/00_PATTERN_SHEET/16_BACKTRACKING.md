@@ -713,6 +713,105 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 
 ████████████████████████████████
 
+### ▸ PALINDROME PARTITIONING (LC-131)
+
+**SAWAAL** string s ko TUKDON me kaato, har tukda PALINDROME ho. Aise SAARE tareeke lautao (har tareeka = tukdon ki list).
+
+- **e.g.** `"aab" -> [a, a, b], [aa, b]`
+- **kyun:** `a`, `a`, `b` teeno palindrome; `aa` bhi palindrome. `aab` / `ab` nahi, isliye un pe kaat nahi.
+- **aur e.g.** `"a" -> [a]` · `"aaa" -> [a,a,a], [a,aa], [aa,a], [aaa]` · `"abbab" -> 4 tareeke`
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SUBSETS (for loop wala form) ka bhai.
+- Subsets me har chakkar pe ek NUMBER uthaya. Yahan har chakkar pe kya uthaoge, aur uthane se pehle kaunsi jaanch?
+- Agli call kahan se shuru hogi: `index + 1` ya `i + 1`?
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, copy nikaal.** Ye string likh, index ke saath:
+>
+> ```
+> index:  0  1  2
+> s    :  a  a  b
+> ```
+>
+> **Sawaal:** saare tareeke jisme har tukda palindrome ho. Jawab 2: `[a, a, b]` aur `[aa, b]`.
+>
+> **Chal, saath chalte hain.** Call index 0 se shuru, loop `i` index se aage badhta, har `i` pe tukda = `index` se `i` tak.
+>
+> **call index 0, i = 0:** tukda `a`, palindrome. Lo -> call index 1.
+>
+> **call index 1, i = 1:** tukda `a`. Lo -> call index 2 -> tukda `b` lo -> index 3 = string khatam, ek tareeka mila `[a, a, b]`.
+>
+> **wapas call index 1:** pop hua. Ab is call ka `i` kahan khada hai? Agla tukda kaunsa banega, aur wo palindrome hai?
+>
+> **wapas call index 0:** iska `i` ab kahan? Tukda `aa` bana, palindrome. Lo -> agli call kahan se?
+>
+> **Dekha?** Wapas aane pe us call ka `i` peeche gaya ya wahin se `i++`?
+> Aur `index` se `i` tak ka tukda nikaalne me `substr` ko lambai kitni doge?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> - **Galti:** backtrack ke baad `i` ko PEECHE le jaana socha -> **Sahi:** us call ka `i` wahin khada milta, bas `i++` (peeche jaane ki koi line hi nahi). **Kyun:** `i` us call ka LOCAL hai; pop ke baad wapas usi call me, wahi `i`. (12-Dec, video me dekh ke pakda; 30-Nov subsets me bhi yahi)
+> - **Galti:** `s.substr(index, index - i + 1)` -> **Sahi:** `s.substr(index, i - index + 1)`. **Kyun:** doosra hissa LAMBAI hai, aur `i` aage hota hai. Galat wale pe ginti sahi aayi par lambe tukde KHAALI string ban gaye (`"bb"` -> `["",""]`). (12-Dec)
+>
+> </details>
+
+**CODE**
+```cpp
+bool isPalindrome(string &s, int l, int r)
+{
+    while (l <= r)
+    {
+        if (s[l] != s[r])
+            return false;
+        l++;
+        r--;
+    }
+    return true;
+}
+
+void solve(string &s, int index, vector<string> curr, vector<vector<string>> &ans)
+{
+    if (index >= s.size())                                // poori string kat gayi = ek tareeka
+    {
+        ans.push_back(curr);
+        return;
+    }
+    for (int i = index; i < s.size(); i++)                // tukda = index se i tak, har lambai try
+    {
+        if (isPalindrome(s, index, i))                    // palindrome hai tabhi kaat
+        {
+            curr.push_back(s.substr(index, i - index + 1));   // ★ lambai = i - index + 1
+            solve(s, i + 1, curr, ans);                   // agla tukda i ke baad se
+            curr.pop_back();                              // ★ wapas aaye: isi call ka i wahin, phir i++
+        }
+    }
+}
+
+vector<vector<string>> partition(string s)
+{
+    vector<vector<string>> ans;
+    vector<string> curr;
+    solve(s, 0, curr, ans);
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-93 Restore IP Addresses
+
+
+
+████████████████████████████████
+
 #### ── FAMILY: GRID PATH (element choose / skip nahi, grid pe raasta: mark -> recurse -> un-mark) ──
 
 ### ▸ WORD SEARCH (LC-79)
