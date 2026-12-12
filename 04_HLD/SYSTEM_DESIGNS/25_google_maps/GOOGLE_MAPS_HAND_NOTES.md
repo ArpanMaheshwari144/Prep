@@ -53,6 +53,16 @@ Round me sabse pehle ye, phir FR / NFR isi se. (Pehle se aaya: shehar ke hisse =
 
 ## FR / NFR / Numbers / API (interview me pehle 2 minute)
 
+**Bolne ke shabd (12-Dec round, Arpan: "main Google kaise karta hoga bolta hoon, ye nahi ki MAIN kaise karunga"):**
+```
+"Google karta hoga / hota hoga"        -> "main aisa karunga" / "my design: ..."
+"ek algorithm hai, naam nahi pata"     -> "main shortcut pehle se bana ke rakhunga"
+maan ke chalna                         -> "I'm going to assume ... (100 crore user)"
+do raaste ho                           -> "do option hain: X, Y. Main Y lunga, kyunki ..."
+jo pata nahi                           -> "andar ka pata nahi, main aise design karunga"
+```
+Shabd ka source: "System Design Interview Fundamentals" kitaab ki misaalein ("I'm going to assume..." / "I would choose option 2 since...").
+
 Google Maps pe chala ke (Arpan, 10-Dec):
 ```
 FR   user ne daala "Whitefield se Wilson Garden" -> use sabse tez, sabse kam traffic wala raasta dikhe (2-3 raaste)
