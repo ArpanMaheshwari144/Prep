@@ -21,6 +21,7 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 - Kafka docs, design wala hissa (Kafka khud kuch nahi karta, padhne wala commit karta): https://kafka.apache.org/documentation/#design
 - LinkedIn: Kafka kaise chalate (100+ cluster, 7 trillion message roz): https://engineering.linkedin.com/teams/data/data-infrastructure/streams/kafka
 - LinkedIn: Running Kafka at scale: https://engineering.linkedin.com/kafka/running-kafka-scale
+- Canva: queue worker har message ke baad success/fail ginta hai; fail rate set point (unke dashboard pe 5%) se upar to ek saath kam message uthata hai, theek hote hi wapas full speed; 32.5 ghante ke overload me 6.3 crore message hue, DLQ me sirf 22 ("consumer ke neeche wali service down ho to?") (Sep 2026): https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/
 
 ## 14 Chat
 - Discord: trillions message kaise rakhe (Cassandra se ScyllaDB): https://discord.com/blog/how-discord-stores-trillions-of-messages
@@ -28,6 +29,7 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 
 ## 15 Uber
 - Uber H3 (sheher ko hexagon ke dabbon me baanto): https://www.uber.com/us/en/blog/h3/
+- Uber Muttloader: prod ka asli traffic kam instance pe mod ke dekhte hain ki failover ka load jhel paayegi ya nahi; Oct 2020 me ek region ka DB gira, failover wala region bhi overload ho gaya ("ek region gir jaaye to?") (Dec 2026): https://www.uber.com/us/en/blog/validating-production-failovers/
 
 ## Elasticsearch (Foundations 12 · Yelp / news / e-com / YouTube)
 - Uber: Search platform kaise bana (Elasticsearch se shuru): https://www.uber.com/ca/en/blog/evolution-of-ubers-search-platform/
@@ -39,6 +41,7 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 
 ## 06 Payment
 - Razorpay: UPI payment fail kyun hote: https://razorpay.com/blog/tackling-upi-payment-failures-with-razorpay/
+- Stripe idempotency key: client har charge ke saath ek unique key bheje, retry pe wahi key, server pichhla result lauta de, paisa ek hi baar kate; retry me backoff (2^n) + jitter ("double charge kaise rokoge?") (2017): https://stripe.com/blog/idempotency
 
 ## 02 Rate limiter
 - Honeybadger: fixed rate limit hata ke CPU dekh ke load shedding (85% pe shuru, 65% pe sab wapas), jiska traffic pichhle minute se sabse zyada badha wo pehle bahar (Dec 2026): https://www.honeybadger.io/blog/load-shedding/
@@ -48,6 +51,9 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 
 ## Deploy / rollout (har design ka "deploy kaise karoge" wala sawaal)
 - LinkedIn (InfoQ pe, LinkedIn ki talk se): 5 lakh+ bare-metal server pe apna Kubernetes; har data centre 20 zone me, badlav ek-ek zone, galti ho to sirf ~5% pe asar (Dec 2026): https://infoq.com/news/2026/12/linkedin-kubernetes-bare-metal
+
+## 01 URL shortener · 03 Twitter feed
+- Twitter Snowflake: 64-bit ID = time + worker number + sequence; bina central DB ke har second hazaaron ID, time se lagbhag sorted ("unique ID kaise banaoge?") (2010): https://blog.x.com/en/engineering/announcing-snowflake
 
 ## Design se bahar (jaankari)
 - TOTP: authenticator ka number bina net ke kaise chalta (chaabi + ghadi): https://datatracker.ietf.org/doc/html/rfc6238
