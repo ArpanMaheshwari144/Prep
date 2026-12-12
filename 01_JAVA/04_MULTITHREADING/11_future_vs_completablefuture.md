@@ -18,6 +18,12 @@ teeno saath:        user+orders+recs    305 ms
 recs atka (5 sec):  user+recs-khaali    503 ms    <- 500 ms pe chhoda, page phir bhi khula
 ```
 
+**Arpan ki misaal (dukaan pe ladka):** purana ladka (`Future` + `get()`) ek dukaan se saamaan laake mujhe deta, phir doosri
+dukaan jaata, phir mere paas, phir teesri. Jo kaam 1 minute ka tha wo 10 minute ka, aur main beech me khada intezaar karta raha.
+Smart ladka pehli dukaan se seedha doosri, phir teesri, phir mere paas = `thenCompose` / `thenApply` (jab agli dukaan ko
+pichhli ka saamaan chahiye). Aur teeno dukaan ek doosre pe tiki nahi, to teen ladke bhejo, teeno ek saath laut aayein =
+`allOf` / `thenCombine` (907 ms -> 310 ms). Shart: teen ladke FREE hon = apna pool (MT 10), warna `commonPool` ke gine-chune ladke.
+
 Kaam ke chaar shabd: `thenApply` result ko badalta hai. `thenCompose` tab lagta hai jab agle call ko pichhle ka result chahiye
 (Stream ke `flatMap` jaisa, CF ke andar CF nahi banta). `thenCombine` / `allOf` alag-alag call saath chalake jodte hain. Aur
 `exceptionally` error aane pe fallback value deta hai. `get()` checked exception deta hai aur `join()` unchecked, isliye lambda
