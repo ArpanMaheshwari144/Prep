@@ -8,7 +8,7 @@
 
 ---
 
-#### ── FAMILY: XOR-cancel (pair khud kat, akela / missing bacha = ans; Missing-Number bhi; Single-Number-II ALAG: wahan baaki 3 baar aate, XOR se nahi katte -> har bit ki ginti % 3) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): XOR-cancel (pair khud kat, akela / missing bacha = ans; Missing-Number bhi; Single-Number-II ALAG: wahan baaki 3 baar aate, XOR se nahi katte -> har bit ki ginti % 3) ──
 
 > [!IMPORTANT]
 > **KAB:** har number 2 baar, ek akela · extra memory nahi

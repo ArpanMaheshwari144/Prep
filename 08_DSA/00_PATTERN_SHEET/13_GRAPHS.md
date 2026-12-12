@@ -128,7 +128,7 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 > [!IMPORTANT]
 > **visited HAMESHA (cycle rok) -> push/enter ke waqt mark.**
 
-#### ── FAMILY: single-source traversal (ek source se ek BFS, target mila? koi OUTER-loop nahi) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): single-source traversal (ek source se ek BFS, target mila? koi OUTER-loop nahi) ──
 
 
 
@@ -221,9 +221,22 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 
 
 
-████████████████████████████████
+<br>
 
-#### ── FAMILY: COUNT components (outer-loop + FLOOD each; Islands = grid, CC = adj-list, bas neighbour badla) ──
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: COUNT COMPONENTS  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Number of Islands -> Connected Components -> Max Area of Island.**
+> Saancha (tera hi code):
+> ```
+> islands     if (grid[i][j] == '1') { DFS(grid, i, j, m, n);   count++; }
+>             grid[i][j] = '0';   DFS(grid, i + 1, j, m, n);   DFS(grid, i - 1, j, m, n);   DFS(grid, i, j + 1, m, n);   DFS(grid, i, j - 1, m, n);
+> components  if (!vis[i]) { q.push(i);   vis[i] = true;   count++; }
+>             for (auto &it : adj[node])  if (!vis[it]) { vis[it] = true;   q.push(it); }
+> max area    if (grid[i][j] == 1)  ans = max(ans, DFS(grid, i, j, m, n));
+>             grid[i][j] = 0;   return 1 + left + right + upar + neeche;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ NUMBER OF ISLANDS (LC-200)
 
@@ -514,9 +527,25 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 
 
 
-████████████████████████████████
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: COUNT COMPONENTS  ────────────</b></p>
 
-#### ── FAMILY: MULTI-SOURCE / level-BFS (saare sources EK saath queue; sz-snapshot = ek level = ek minute) ──
+<br>
+<br>
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MULTI-SOURCE / LEVEL BFS  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Rotting Oranges -> Word Ladder.**
+> Saancha (tera hi code):
+> ```
+> rotting      if (grid[i][j] == 2)  q.push({i, j});   int sz = q.size();   while (sz--)   mins++;
+>              if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1) { grid[nR][nC] = 2;   q.push({nR, nC}); }
+> word ladder  q.push({beginWord, 1});   st.erase(beginWord);
+>              if (st.find(word) != st.end()) { st.erase(word);   q.push({word, steps + 1}); }
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ ROTTING ORANGES (LC-994)
 
@@ -743,11 +772,31 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MULTI-SOURCE / LEVEL BFS  ────────────</b></p>
+
+<br>
+<br>
+
 ████████████████████████████████
 
-#### ── FAMILY: TOPO-SORT / cycle-detect (DIRECTED; prereq + can-finish -> Kahn's = BFS + indegree) ──
-
 **★★ OA ME 2 BAAR AAYA (Lenskart, Neuron7) — OA se pehle ek nazar zaroor.**
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: TOPO SORT  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Course Schedule -> Build Order.**
+> Saancha (tera hi code):
+> ```
+> course schedule  queue<int> q;   if (indegree[i] == 0)  q.push(i);   int node = q.front();
+>                  indegree[it]--;   if (indegree[it] == 0)  q.push(it);
+>                  return ans.size() == numCourses;
+> build order      priority_queue<int, vector<int>, greater<int>> pq;   if (indegree[i] == 0)  pq.push(i);   int node = pq.top();
+>                  indegree[it]--;   if (indegree[it] == 0)  pq.push(it);
+>                  if (ans.size() == n)  return ans;   return {};
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ COURSE SCHEDULE (LC-207)
 
@@ -955,9 +1004,14 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: TOPO SORT  ────────────</b></p>
+
+<br>
+<br>
+
 ████████████████████████████████
 
-#### ── FAMILY: CLONE / deep-copy (BFS + map purana -> naya; map = cycle-rok + clone-dhundo) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): CLONE / deep-copy (BFS + map purana -> naya; map = cycle-rok + clone-dhundo) ──
 
 ### ▸ CLONE GRAPH (LC-133)
 
@@ -1060,7 +1114,7 @@ Node *cloneGraph(Node *node) {
 
 ████████████████████████████████
 
-#### ── FAMILY: GRAPH-COLOURING / bipartite (2 group me baant sakte? odd-cycle? -> 2-COLOUR BFS) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): GRAPH-COLOURING / bipartite (2 group me baant sakte? odd-cycle? -> 2-COLOUR BFS) ──
 
 ### ▸ IS BIPARTITE (LC-785)
 
@@ -1162,9 +1216,21 @@ bool isBipartite(vector<vector<int>> &graph) {
 
 
 
-████████████████████████████████
+<br>
 
-#### ── FAMILY: WEIGHTED shortest-path (edges pe weight -> Dijkstra; kam edges != kam weight, BFS kaafi nahi) ──
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: WEIGHTED SHORTEST PATH  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Dijkstra -> Cheapest Flights Within K Stops.**
+> Saancha (tera hi code):
+> ```
+> dijkstra  pq.push({0, src});   if (wt > dist[node])  continue;
+>           if (wt + it.second < dist[it.first]) { dist[it.first] = wt + it.second;   pq.push({wt + it.second, it.first}); }
+> flights   q.push({0, {src, 0}});   if (stops > k)  continue;
+>           if (distance + adjEdgeDistance < dist[v] && stops <= k)
+>           { dist[v] = distance + adjEdgeDistance;   q.push({stops + 1, {v, distance + adjEdgeDistance}}); }
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ DIJKSTRA
 
@@ -1473,9 +1539,14 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: WEIGHTED SHORTEST PATH  ────────────</b></p>
+
+<br>
+<br>
+
 ████████████████████████████████
 
-#### ── FAMILY: DSU / Union-Find (groups / same-set + edges ek-ek MERGE; BFS = pura traverse, DSU = incremental) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): DSU / Union-Find (groups / same-set + edges ek-ek MERGE; BFS = pura traverse, DSU = incremental) ──
 
 ### ▸ DSU (Union-Find)
 

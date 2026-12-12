@@ -70,8 +70,6 @@
 >
 > </details>
 
-#### ── FAMILY: SUBSETS-family (start-aage = kaunse; used[] = kis order) ──
-
 > [!IMPORTANT]
 > **KAB:** "SAARE" subsets / permutations / combinations · grid me word dhoondo · N-queens
 
@@ -87,7 +85,26 @@
 
 
 
-████████████████████████████████
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: SUBSETS  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Subsets -> Combinations -> Combination Sum -> Combination Sum II -> Subsets II -> Permutations -> Palindrome Partitioning.**
+> Saancha (tera hi code):
+> ```
+> subsets       temp.push_back(nums[index]);   solve(nums, ans, index + 1, temp);   temp.pop_back();   solve(nums, ans, index + 1, temp);
+> combinations  for (int i = index; i <= n; i++)   solve(n, k, ans, i + 1, temp);   (if (temp.size() == k) pe ans.push_back(temp))
+> comb sum      solve(nums, ans, index, temp, target - nums[index]);   temp.pop_back();   solve(nums, ans, index + 1, temp, target);
+> comb sum II   if (i > index && candidates[i] == candidates[i - 1])  continue;
+>               solve(candidates, target - candidates[i], ans, i + 1, temp);
+> subsets II    ans.push_back(temp);   if (i != index && nums[i] == nums[i - 1])  continue;   solve(nums, ans, i + 1, temp);
+> permutations  for (int i = 0; i < nums.size(); i++)   if (used[i])  continue;
+>               used[i] = true;   solve(nums, temp, used, ans);   used[i] = false;
+> palindrome    if (isPalindrome(s, index, i))
+>               { curr.push_back(s.substr(index, i - index + 1));   solve(s, i + 1, curr, ans);   curr.pop_back(); }
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ SUBSETS (LC-78)
 
@@ -810,9 +827,14 @@ vector<vector<string>> partition(string s)
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: SUBSETS  ────────────</b></p>
+
+<br>
+<br>
+
 ████████████████████████████████
 
-#### ── FAMILY: GRID PATH (element choose / skip nahi, grid pe raasta: mark -> recurse -> un-mark) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): GRID PATH (element choose / skip nahi, grid pe raasta: mark -> recurse -> un-mark) ──
 
 ### ▸ WORD SEARCH (LC-79)
 
@@ -931,9 +953,20 @@ bool exist(vector<vector<char>> &board, string word) {
 
 
 
-████████████████████████████████
+<br>
 
-#### ── FAMILY: CONSTRAINT / LEVEL choices (har step pe choice, rule ya level se) ──
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: CONSTRAINT / LEVEL CHOICES  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Generate Parentheses -> Letter Combinations.**
+> Saancha (tera hi code):
+> ```
+> parentheses  if (open < n)  solve(open + 1, close, path + '(', ans, n);
+>              if (close < open)  solve(open, close + 1, path + ')', ans, n);
+> letter comb  string str = mp[digits[index]];   for (int i = 0; i < str.size(); i++)
+>              temp.push_back(str[i]);   solve(index + 1, temp, mp, ans, digits);   temp.pop_back();
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ GENERATE PARENTHESES (LC-22)
 
@@ -1060,3 +1093,5 @@ vector<string> letterCombinations(string digits) {
 **Milte-julte (mann ho to):** LC-784 Letter Case Permutation
 
 
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: CONSTRAINT / LEVEL CHOICES  ────────────</b></p>

@@ -119,14 +119,26 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 
 ---
 
-#### ── FAMILY: heap of size k / top-K (size > k pe top EVICT, k bache) ──
-
 > [!IMPORTANT]
 > **KAB:** top K / k-th sabse bada ya chhota · baar-baar min / max aur data badal raha · merge K list · median stream
 
 
 
-████████████████████████████████
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: HEAP OF SIZE K / TOP-K  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Last Stone Weight -> Kth Largest -> K Closest Points -> Top K Frequent.**
+> Saancha (tera hi code):
+> ```
+> last stone   priority_queue<int> pq;   while (pq.size() > 1)   int diff = abs(y - x);   if (diff > 0)  pq.push(diff);
+> kth largest  pq.push(it);   if (pq.size() > k)  pq.pop();   return pq.top();
+> k closest    maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
+>              if (maxHeap.size() > k)  maxHeap.pop();
+> top k freq   minHeap.push({it.second, it.first});   if (minHeap.size() > k)  minHeap.pop();
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ LAST STONE WEIGHT (LC-1046, Easy)
 
@@ -485,9 +497,24 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 
 
 
-████████████████████████████████
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: HEAP OF SIZE K / TOP-K  ────────────</b></p>
 
-#### ── FAMILY: MIN-heap of current candidates (har baar sabse chhota nikaalo, uska agla daalo) ──
+<br>
+<br>
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MIN-HEAP OF CANDIDATES  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Merge K Sorted Lists -> Sort Nearly-Sorted Array.**
+> Saancha (tera hi code):
+> ```
+> merge k lists  ListNode *curr = minHeap.top();   minHeap.pop();   tail->next = curr;   tail = curr;
+>                if (curr->next)  minHeap.push(curr->next);
+> k-sorted       pq.push(arr[i]);   if (pq.size() > k + 1) { int tp = pq.top();   pq.pop();   ans.push_back(tp); }
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ MERGE K SORTED LISTS (LC-23, Hard)
 
@@ -715,9 +742,14 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MIN-HEAP OF CANDIDATES  ────────────</b></p>
+
+<br>
+<br>
+
 ████████████████████████████████
 
-#### ── FAMILY: TWO-HEAPS (do team, dono top = beech ke border) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): TWO-HEAPS (do team, dono top = beech ke border) ──
 
 ### ▸ FIND MEDIAN FROM DATA STREAM (LC-295)
 
@@ -856,7 +888,7 @@ public:
 
 ████████████████████████████████
 
-#### ── FAMILY: MAX-heap + greedy (har round sabse zyada wala lagao) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): MAX-heap + greedy (har round sabse zyada wala lagao) ──
 
 ### ▸ REORGANIZE STRING (LC-767)
 
@@ -1000,7 +1032,7 @@ string reorganizeString(string s) {
 
 ████████████████████████████████
 
-#### ── FAMILY: MIN-heap + vis[] (lazy delete) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): MIN-heap + vis[] (lazy delete) ──
 
 ### ▸ THROTTLING — MIN UTHAO, PADOSI HATAO (Amazon OA)
 

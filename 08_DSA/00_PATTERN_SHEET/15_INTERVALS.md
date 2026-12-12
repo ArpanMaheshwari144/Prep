@@ -32,14 +32,28 @@
 
 ---
 
-#### ── FAMILY: sort-by-start + overlap check (bas overlap pe ACTION aur boundary < / <= badalta) ──
-
 > [!IMPORTANT]
 > **KAB:** [start, end] diye · merge · meeting · kitne room · insert
 
 
 
-████████████████████████████████
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: SORT + OVERLAP CHECK  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Merge Intervals -> Meeting Rooms -> Insert Interval.**
+> Saancha (tera hi code):
+> ```
+> merge    if (ans.back()[1] >= intervals[i][0])  ans.back()[1] = max(ans.back()[1], intervals[i][1]);
+>          else  ans.push_back(intervals[i]);
+> meeting  if (intervals[i][0] < ans.back()[1])  return false;
+>          else  ans.push_back(intervals[i]);
+> insert   if (intervals[i][1] < newInterval[0])  ans.push_back(intervals[i]);
+>          else if (intervals[i][0] > newInterval[1])  break;
+>          else { newInterval[0] = min(newInterval[0], intervals[i][0]);   newInterval[1] = max(newInterval[1], intervals[i][1]); }
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ MERGE INTERVALS (LC-56)
 
@@ -320,9 +334,14 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: SORT + OVERLAP CHECK  ────────────</b></p>
+
+<br>
+<br>
+
 ████████████████████████████████
 
-#### ── FAMILY: SWEEP LINE (events + running count: kitna overlap, sirf "hai?" nahi) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): SWEEP LINE (events + running count: kitna overlap, sirf "hai?" nahi) ──
 
 ### ▸ MEETING ROOMS II (LC-253)
 

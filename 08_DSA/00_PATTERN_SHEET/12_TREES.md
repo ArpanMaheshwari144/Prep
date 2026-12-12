@@ -151,9 +151,23 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 
 
 
-████████████████████████████████
+<br>
 
-#### ── FAMILY: recurse + COMBINE (answer = return-value; jo combine karo wahi return) ──
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: RECURSE + COMBINE  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Max Depth -> Invert Tree -> Same Tree -> Subtree of Another Tree -> Symmetric Tree.**
+> Saancha (tera hi code):
+> ```
+> max depth  int left = maxDepth(root->left);   int right = maxDepth(root->right);   return 1 + max(left, right);
+> invert     invertTree(root->left);   invertTree(root->right);   swap(root->left, root->right);
+> same tree  return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
+> subtree    if (isIdentical(root, subRoot))  return true;        (isIdentical = SAME TREE ka hi code)
+>            return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
+> symmetric  return isSameTree(p->left, q->right) && isSameTree(p->right, q->left);
+>            return isSameTree(root->left, root->right);
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ MAX DEPTH (LC-104)
 
@@ -545,9 +559,29 @@ bool isSymmetric(TreeNode *root) {
 
 
 
-████████████████████████████████
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: RECURSE + COMBINE  ────────────</b></p>
 
-#### ── FAMILY: return-ONE + track-ANOTHER (parent ko HEIGHT return, asli ANSWER global / ref me; post-order) ──
+<br>
+<br>
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: RETURN ONE + TRACK ANOTHER  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Diameter -> Max Path Sum -> Balanced Tree -> Build Tree.**
+> Saancha (tera hi code):
+> ```
+> diameter      maxDia = max(maxDia, left + right);   return 1 + max(left, right);
+> max path sum  int left = max(0, maxDepth(root->left, maxSum));   int right = max(0, maxDepth(root->right, maxSum));
+>               maxSum = max(maxSum, root->val + left + right);    return root->val + max(left, right);
+> balanced      if (left == -1)  return -1;   if (right == -1)  return -1;   if (abs(left - right) > 1)  return -1;
+>               int result = 1 + max(left, right);
+> build tree    int pivot = mp[preorder[rootIndex]];   rootIndex++;
+>               newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);
+>               newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ DIAMETER (LC-543)
 
@@ -980,9 +1014,14 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: RETURN ONE + TRACK ANOTHER  ────────────</b></p>
+
+<br>
+<br>
+
 ████████████████████████████████
 
-#### ── FAMILY: search + BUBBLE-UP (jise dhundh rahe wo mila -> UPAR return; DONO taraf se mila = answer) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): search + BUBBLE-UP (jise dhundh rahe wo mila -> UPAR return; DONO taraf se mila = answer) ──
 
 ### ▸ LCA -- Lowest Common Ancestor (LC-236)
 
@@ -1076,7 +1115,7 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 
 ████████████████████████████████
 
-#### ── FAMILY: carry-value DOWN + root-to-LEAF (target ghatao, LEAF pe check, combine = OR) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): carry-value DOWN + root-to-LEAF (target ghatao, LEAF pe check, combine = OR) ──
 
 ### ▸ PATH SUM (LC-112)
 
@@ -1153,9 +1192,22 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 
 
 
-████████████████████████████████
+<br>
 
-#### ── FAMILY: BFS / LEVEL-ORDER (QUEUE FIFO, recursion nahi; while ka ek chakkar = ek LEVEL) ──
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BFS / LEVEL ORDER  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Level Order -> Right Side View -> Zigzag Level Order -> Minimum Depth.**
+> Saancha (tera hi code):
+> ```
+> int sz = q.size();   for (int i = 0; i < sz; i++)   TreeNode *curr = q.front();   q.pop();
+> if (curr->left != NULL)  q.push(curr->left);   if (curr->right != NULL)  q.push(curr->right);
+> level order  temp.push_back(curr->val);   ans.push_back(temp);
+> right view   if (i == sz - 1)  ans.push_back(curr->val);
+> zigzag       if (levelCounter % 2 != 0)  reverse(begin(temp), end(temp));   levelCounter++;
+> min depth    if (!curr->left && !curr->right)  return depth + 1;   depth++;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ LEVEL ORDER (LC-102)
 
@@ -1540,9 +1592,24 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 
 
 
-████████████████████████████████
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: BFS / LEVEL ORDER  ────────────</b></p>
 
-#### ── FAMILY: BST (left < node < right; INORDER = SORTED -> "sorted / kth chahiye? -> INORDER") ──
+<br>
+<br>
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BST  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Kth Smallest in BST -> Validate BST.**
+> Saancha (tera hi code):
+> ```
+> kth smallest  inorder(root->left, res);   res.push_back(root->val);   inorder(root->right, res);   return ans[k - 1];
+> validate      if (root->val <= mini || root->val >= maxi)  return false;
+>               bool left = solve(root->left, mini, root->val);   bool right = solve(root->right, root->val, maxi);
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ KTH SMALLEST IN BST (LC-230)
 
@@ -1715,3 +1782,5 @@ bool isValidBST(TreeNode *root) {
 **Milte-julte (mann ho to):** LC-99 Recover Binary Search Tree
 
 
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: BST  ────────────</b></p>

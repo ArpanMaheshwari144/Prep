@@ -152,9 +152,24 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 
 
 
-████████████████████████████████
+<br>
 
-#### ── FAMILY: flip ho to MIN bhi + 3 candidate + FREEZE (temp) · 53 sum · 152 product · 1749 abs ──
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: KADANE MIN + MAX  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Max Product -> Max Absolute Sum -> Max Sum Circular -> 2 Non-Overlapping.**
+> Saancha (tera hi code):
+> ```
+> max product    int temp = max({nums[i], mini * nums[i], maxi * nums[i]});
+>                mini = min({nums[i], mini * nums[i], maxi * nums[i]});   maxi = temp;   ans = max(ans, maxi);
+> max abs sum    int temp = max({nums[i], mini + nums[i], maxi + nums[i]});
+>                mini = min({nums[i], mini + nums[i], maxi + nums[i]});   maxi = temp;   ans = max(ans, max(abs(mini), abs(maxi)));
+> circular       sum = max(sum + nums[i], nums[i]);   (maxKadaneK)       sum = min(sum + nums[i], nums[i]);   (minKadaneK)
+>                int circularSum = totalSum - minSum;   return max(circularSum, maxSum);   (jab maxSum > 0)
+> 2 non-overlap  ans[i] = max(ans[i - 1] + nums[i], nums[i]);   (maxEndingAtForLeft)
+>                ans = max(ans, bestForleft[i] + bestForRight[i + 1]);
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ MAX PRODUCT SUBARRAY (LC-152)
 
@@ -669,3 +684,5 @@ int maxTwoNonOverlap(vector<int> &nums) {   // STEP 5: WALL
 **Milte-julte (mann ho to):** LC-1031 Maximum Sum of Two Non-Overlapping Subarrays · LC-689 Maximum Sum of 3 Non-Overlapping Subarrays
 
 
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: KADANE MIN + MAX  ────────────</b></p>
