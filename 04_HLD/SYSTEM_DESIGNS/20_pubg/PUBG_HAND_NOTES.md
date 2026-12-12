@@ -138,6 +138,12 @@ PUBG me log hamesha 4-4 ke squad me baithte hain: tere 4 dost hain to tere 4 jud
 
 *Technical me:* "America wala America ke server pe" = region-based matchmaking (har desh ka apna server, ping kam), "akele ko 3 wale squad me" = squad fill, "2-3 ka squad bhi chalega" = flexible squad size.
 
+**▸ Maan lo net 3 sec gaya, wapas juda to LB ne server B pe bhej diya; match 7 server A ki memory me (12-Dec scene)**
+
+**Arpan:** Main hota to match banate hi ek key bana deta, secret hash, aur match ke logon me baant deta; server ko pata hai is key ka banda isi match me aana chahiye. Arpan ka net chala gaya, par key to uske paas hai. Wapas aaya to request key ke saath aayi; mapping dekho, "ye to server 7 pe tha", turant wahin jod do. Usne match khud band kiya to key chheen lo, bahar khada kar do.
+
+*Technical me:* key = match id / session token, "mapping" = match -> server map, usi server pe jodna = sticky routing (game server stateful), reconnect.
+
 
 ████████████████████████████████████████████████
 

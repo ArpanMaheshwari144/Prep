@@ -133,6 +133,9 @@ kar sakta.
 **Asli naam:** America wala America ke server pe = region-based matchmaking (har desh ka apna server, ping kam),
 akele ko 3 wale squad me = squad fill, 2-3 ka squad bhi = flexible squad size.
 
+**Maan lo net 3 sec gaya, wapas juda to LB ne server B pe bhej diya, match 7 server A ki memory me (Arpan, 12-Dec scene):** match banate hi uski ek key (secret hash) bana ke match ke logon ko de do, aur hamare paas mapping: ye key = server 7. Net gaya to bhi phone ke paas key hai; wapas aaya to request key ke saath aayegi, mapping dekh ke usi server 7 pe jodo. Match khud chhod diya to key chheen lo, bahar khada kar do.
+**Asli naam:** match id / session token + match -> server mapping = sticky routing (stateful game server), reconnect usi server pe.
+
 ```mermaid
 flowchart TB
     S(["1 lakh log: Start"]):::pill
