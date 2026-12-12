@@ -134,6 +134,8 @@ Mere net band hone se farak nahi, par dost ka net on hona chahiye, kyunki update
 
 *Technical me:* tower ka data operator (Jio) ke paas, bahar nahi aata; khabar = train me jinka net chalu unka app server ko bheje (crowdsourcing), server se dekhne walon ke phone pe push (unka net chahiye). Mera apna hisaab mere phone pe offline.
 
+**Kai phone alag jagah bataayein to (Arpan ka Maps 0d jawab, 12-Dec, wahi pattern):** "ek gaadi ruki to laal nahi; 100-200 ruke tab." = bahut saare phone ek saath jo bolein wahi maano, akela alag wala chhod do.
+
 
 ████████████████████████████████████████████████
 

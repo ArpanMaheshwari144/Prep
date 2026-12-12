@@ -167,6 +167,8 @@ chala jaayega. Mere net band hone se farak nahi, par dekhne wale ka net on hona 
 bheje "is train ka phone yahan hai" (net + GPS on walon ki location, crowdsourcing), server se dekhne walon ke phone pe push. Mera apna hisaab mere phone pe
 offline.
 
+**Maan lo kai phone alag-alag jagah bataayein (koi platform pe khada "train yahan" bole):** Arpan ka wahi jawab jo Maps 0d me (12-Dec): "ek gaadi ruki to laal nahi karenge; 100-200 ke phone ek saath ruke, tab." Yahan bhi ek akela phone = uski marzi; train me 50 phone ek saath ek hi raftaar se chal rahe = wahi train ki jagah, alag wala chhod do.
+
 ```mermaid
 flowchart LR
     ME["Arpan: net band<br/>(apna hisaab phone pe)"]:::card
