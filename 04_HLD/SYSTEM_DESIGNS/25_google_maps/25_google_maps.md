@@ -189,6 +189,8 @@ Road jam".
 
 **Ek aur jawab (Arpan, 12-Dec round):** ek gaadi ruki (chai pe, petrol pe) to ek gaadi ke liye raasta laal nahi karenge. Dheere-dheere aur gaadi aayengi, 100 phir 200 khadi, unke saare phone ruke pade, tab laal kar do. Akela phone = uski marzi, bahut saare ek saath = sadak.
 
+**Ek aur jawab (Arpan, 12-Dec round), jam failna + pehle se dikhana:** ek poori sadak jam ho gayi to log aas-paas ki sadkon pe jaayenge, to wo bhi jam ho sakti hain; isliye aas-paas ki sadak pe bhi "jam ki sambhavna" dikha do. Aur jo roz hota hai wo pehle se: Gurgaon highway pe shaam 4-5 baje office chhutti ka jam, Saturday nahi; kisi sadak pe kaam chal raha ho to wo bhi. "It's all about prediction."
+
 ```mermaid
 flowchart LR
     P(["Laakhon phone"]):::pill -- "location + speed" --> G["Google: har sadak<br/>ki speed"]:::card
@@ -373,6 +375,8 @@ pakka tab jab aur bahut log us line pe chalein, satellite ki tasveer dikhaye, ya
 edge, phir us pe routing + ETA.
 
 **Asli naam:** GPS traces (probe data) · map inference (traces se naya raasta) · candidate -> verify (bahut traces / satellite / Street View) -> naya edge.
+
+**Ek aur jawab (Arpan, 12-Dec round), poore desh ki nayi sadkein:** Mongolia jaise desh me ek saath bahut saari nayi sadkein bani. Wahan 10-15 ki jagah 100-200 apni gaadiyan utaar do, saath me satellite ki tasveer. Itna saara naya raasta ek saath aayega, to peeche Kafka + workers: naya raasta bana ke dheere-dheere algorithm (graph) me daalte rahein.
 
 ```mermaid
 flowchart LR

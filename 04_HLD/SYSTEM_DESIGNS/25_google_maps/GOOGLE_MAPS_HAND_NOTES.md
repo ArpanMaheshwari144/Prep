@@ -88,6 +88,7 @@ Offline map download alag cheez, us pe nahi gaye.
 - Map ki tasveer = TILE (zoom ke hisaab se chaukor tukde), GET /tile/{zoom}/{x}/{y}; pehle se bane -> S3 -> CDN -> phone (YouTube video jaisa). Aajkal data wala tile (vector), phone khud banata.
 - Traffic / ETA: phone har kuch sec location + speed -> har sadak ki speed -> edge ka wazan -> laal / hara + ETA; saath me pichhle hafton ka pattern.
 - Ek phone ruka = jam nahi (Arpan, 12-Dec round; reel se juda): "ek gaadi ruki to ek gaadi ke liye raasta laal nahi karenge. Dheere-dheere aur gaadi aayengi, 100 phir 200 khadi, unke saare phone ruke pade, tab laal kar do."
+- Jam failna + pehle se (Arpan, 12-Dec round): "poori sadak jam to log aas-paas jaayenge, to aas-paas bhi jam ki sambhavna dikhao. Gurgaon highway pe shaam 4-5 office chhutti ka jam, Saturday nahi; sadak pe kaam chal raha ho to wo bhi pehle se. It's all about prediction."
 
 ████████████████████████████████████████████████
 
@@ -159,6 +160,8 @@ Offline map download alag cheez, us pe nahi gaye.
 **Arpan:** "Google har baar apni gaadi nahi bhejta. Phones lagaataar coordinates bhejte rehte. Ek gaadi pul ke neeche ruki khadi, ek usi coordinate pe thoda upar tez chal rahi; Google dono dekhta hai. Wilson Garden se Koramangala pehle 30 minute lagte the, ab kuch log 15 minute me pahunch gaye: ye kaise? kuch naya khula hai. Par ETA tabhi nikalega jab raasta graph me ho. Raat 2 baje 2 gaadi tez nikli to seedha nahi daal sakte; pehle 'shak' (naya raasta ho sakta hai), phir pakka karo: ya apni gaadi bhejo, ya satellite ki tasveer, ya aas-paas ke aur logon ke phone us line pe chalte dikhein. Pehle server / log bhi dekh lo ki koi gadbad to nahi."
 
 **Technical me:** phones ke coordinates = GPS traces (probe data) · un se naya raasta pakadna = map inference · 2 gaadi = sirf shak (candidate), bahut saare traces + satellite / Street View gaadi se pakka hone par hi graph me naya edge · edge aane ke baad hi us raaste ka ETA / routing.
+
+**Ek aur jawab (Arpan, 12-Dec round):** "Mongolia jaise desh me bahut saari nayi sadkein; wahan 10-15 ki jagah 100-200 gaadi utaar do, satellite bhi. Itna naya data ek saath, to peeche Kafka workers laga do jo raasta bana ke algorithm me daal dein."
 
 ████████████████████████████████████████████████
 
