@@ -174,13 +174,16 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 > max product    int temp = max({nums[i], mini * nums[i], maxi * nums[i]});
 >                mini = min({nums[i], mini * nums[i], maxi * nums[i]});   maxi = temp;
 >                ans = max(ans, maxi);
+>
 > max abs sum    int temp = max({nums[i], mini + nums[i], maxi + nums[i]});
 >                mini = min({nums[i], mini + nums[i], maxi + nums[i]});   maxi = temp;
 >                ans = max(ans, max(abs(mini), abs(maxi)));
+>
 > circular       sum = max(sum + nums[i], nums[i]);   (maxKadaneK)
 >                sum = min(sum + nums[i], nums[i]);   (minKadaneK)
 >                int circularSum = totalSum - minSum;   return max(circularSum, maxSum);
 >                (jab maxSum > 0)
+>
 > 2 non-overlap  ans[i] = max(ans[i - 1] + nums[i], nums[i]);   (maxEndingAtForLeft)
 >                ans = max(ans, bestForleft[i] + bestForRight[i + 1]);
 > ```

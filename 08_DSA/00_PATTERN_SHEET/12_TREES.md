@@ -173,10 +173,14 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 > ```
 > max depth  int left = maxDepth(root->left);   int right = maxDepth(root->right);
 >            return 1 + max(left, right);
+>
 > invert     invertTree(root->left);   invertTree(root->right);   swap(root->left, root->right);
+>
 > same tree  return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
+>
 > subtree    if (isIdentical(root, subRoot))  return true;   (isIdentical = SAME TREE ka hi code)
 >            return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
+>
 > symmetric  return isSameTree(p->left, q->right) && isSameTree(p->right, q->left);
 >            return isSameTree(root->left, root->right);
 > ```
@@ -592,13 +596,16 @@ bool isSymmetric(TreeNode *root) {
 > Saancha (tera hi code):
 > ```
 > diameter      maxDia = max(maxDia, left + right);   return 1 + max(left, right);
+>
 > max path sum  int left = max(0, maxDepth(root->left, maxSum));
 >               int right = max(0, maxDepth(root->right, maxSum));
 >               maxSum = max(maxSum, root->val + left + right);
 >               return root->val + max(left, right);
+>
 > balanced      if (left == -1)  return -1;   if (right == -1)  return -1;
 >               if (abs(left - right) > 1)  return -1;
 >               int result = 1 + max(left, right);
+>
 > build tree    int pivot = mp[preorder[rootIndex]];   rootIndex++;
 >               newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);
 >               newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);
@@ -1244,11 +1251,15 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 > **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Level Order -> Right Side View -> Zigzag Level Order -> Minimum Depth.**
 > Saancha (tera hi code):
 > ```
-> int sz = q.size();   for (int i = 0; i < sz; i++)   TreeNode *curr = q.front();   q.pop();
-> if (curr->left != NULL)  q.push(curr->left);   if (curr->right != NULL)  q.push(curr->right);
+> sabka       int sz = q.size();   for (int i = 0; i < sz; i++)   TreeNode *curr = q.front();   q.pop();
+>             if (curr->left != NULL)  q.push(curr->left);   if (curr->right != NULL)  q.push(curr->right);
+>
 > level order  temp.push_back(curr->val);   ans.push_back(temp);
+>
 > right view   if (i == sz - 1)  ans.push_back(curr->val);
+>
 > zigzag       if (levelCounter % 2 != 0)  reverse(begin(temp), end(temp));   levelCounter++;
+>
 > min depth    if (!curr->left && !curr->right)  return depth + 1;   depth++;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".

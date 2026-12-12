@@ -63,10 +63,14 @@
 > Saancha (tera hi code):
 > ```
 > binary search   if (nums[mid] == target)   return mid;   return -1;
+>
 > search insert   if (nums[mid] == target)   return mid;   return low;
+>
 > first & last    ans[0] = mid;   high = mid - 1;
 >                 ans[1] = mid;   low = mid + 1;
+>
 > lower / upper   (sheet me iska code nahi, C++ STL)
+>
 > time map        if (temp[mid].first <= timestamp)   ans = temp[mid].second;   low = mid + 1;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
@@ -788,9 +792,11 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 > ```
 > koko    int low = 1;   int high = *max_element(begin(piles), end(piles));
 >         hours += ceil((double)piles[i] / mid);   return hours <= h;
+>
 > ship    int low = *max_element(begin(weights), end(weights));
 >         int high = accumulate(begin(weights), end(weights), 0);
 >         if (sum + w > mid)   days++;   sum = 0;   return days <= D;
+>
 > split   int low = *max_element(begin(nums), end(nums));
 >         int high = accumulate(begin(nums), end(nums), 0);
 >         if (sum > mid)   count++;   sum = nums[i];   return count <= k;

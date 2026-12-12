@@ -50,11 +50,16 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 > ```
 > middle       while (fast != NULL && fast->next != NULL)   slow = slow->next;
 >              fast = fast->next->next;
+>
 > cycle        if (slow == fast)   return true;
+>
 > cycle II     slow = head;   while (slow != fast)   slow = slow->next;   fast = fast->next;
+>
 > find dup     slow = nums[slow];   fast = nums[nums[fast]];   slow = 0;   fast = nums[fast];
+>
 > palindrome   Node *mid = middleNode(head);     <- upar wala MIDDLE
 >              Node *rev = reverseList(mid);     <- neeche wala REVERSE LINKED LIST
+>
 > remove nth   for (int i = 1; i <= n; i++)   fast = fast->next;   while (fast->next != NULL)
 >              slow->next = slow->next->next;
 > ```
@@ -545,10 +550,13 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 > Saancha (tera hi code):
 > ```
 > remove elem   prev->next = curr->next;   else   prev = curr;
+>
 > merge two     Node *dummy = new Node(0);   Node *tail = dummy;   tail->next = a;
 >               tail = tail->next;   return dummy->next;
+>
 > add two       while (a != NULL || b != NULL || carry > 0)   tail->next = new Node(sum % 10);
 >               carry = sum / 10;
+>
 > swap pairs    Node *prev = dummy;   second->next = first;   first->next = temp;
 >               prev->next = second;
 > ```

@@ -805,8 +805,10 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 > Saancha (tera hi code):
 > ```
 > consecutive   if (!st.count(num - 1)) { while (st.count(currNum + 1)) { currNum++;   count++; } }
+>
 > majority      if (candidate == nums[i]) count++;
 >               else { count--;   if (count == 0) { candidate = nums[i];   count = 1; } }
+>
 > disappeared   int index = abs(nums[i]) - 1;   if (nums[index] > 0) nums[index] = -nums[index];
 >               if (nums[i] > 0) ans.push_back(i + 1);
 > ```
@@ -1086,7 +1088,9 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 > Saancha (tera hi code):
 > ```
 > streak   ss >> server >> code >> msg;   mp[server]++;   mp[server] = 0;
+>
 > csv      getline(ss, name, ',');   int t = stoi(marks);   mp[name] += t;
+>
 > shift    getline(ss1, HH1, ':');   int mins1 = stoi(HH1) * 60 + stoi(MM1);
 >          return (mins2 - mins1 + 1440) % 1440;
 > ```
