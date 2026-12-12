@@ -34,9 +34,9 @@ saath me:
  1   phone har second "kuch aaya?"               ->  taar khula rakho, server khud bheje (WebSocket), polling band
  2   Ravi ka phone band, 2 ghante                ->  pehle DB me rakh lo, online hote hi bhejo (message store)
  2b  message baanto kis se                       ->  chat id se, user id se nahi (partition key)
- 2c  DB kaunsa                                   ->  likhai roz TB: Cassandra (append-only, chat_id, 3 copy RF 3)
+ 2c  DB kaunsa                                   ->  likhai roz TB: Cassandra (chat_id, 3 copy RF 3)
  3   100 server, Ravi kis pe                     ->  DSA wala map, O(1) (session map Redis: userId -> server)
- 3b  karodon taar, ek server ki memory           ->  kai chat server + LB, kam thread bahut taar (event loop, Netty)
+ 3b  karodon taar, ek server ki memory           ->  kai chat server + LB, kam thread bahut taar (event loop)
  3c  server gira, 1 lakh ek saath judne aaye     ->  thoda-thoda, har phone alag waqt (backoff + jitter)
  4   har server baaki 99 se taar jode?           ->  chhotu address le ke jaaye (Redis pub/sub); map me TTL
  5   group ke 500, ek message 500 kaam           ->  ek dabbe me ek baar (DB, chat_id), 500 copy nahi
@@ -151,7 +151,7 @@ Server se bol do, ise thodi der apne paas rakh le, aisi jagah jahan baad me dekh
 
 **Arpan:** Chat me likhai bahut hai, roz TB ke hisaab se, to data todna padega. Isliye Cassandra: wo disk pe bas neeche likhta jaata, likhai me bahut tez, aur khud hi machine pe baant deta. Chat id se baantunga, to ek chat ke saare message ek machine pe saath rahenge, aur har cheez ki 3 copy.
 
-*Technical me:* Cassandra = likhai bhaari (append-only commit log), partition key chat_id, 3 copy (RF 3).
+*Technical me:* Cassandra = likhai bhaari, partition key chat_id, 3 copy (RF 3).
 
 
 ████████████████████████████████████████████████
@@ -168,7 +168,7 @@ Ek map rakh le apne paas, DSA wala map: ye is server pe hai, ye us server pe. Dh
 
 **Arpan:** Subah sabne ek saath app khol li, karodon taar khule hain, ek server ki memory jawab de degi. To bahut saare chat server laga do aur aage LB khada kar do. Har server pe bhi har taar ke liye alag aadmi nahi bithana: event loop jaisa, kuch hi thread hain aur jis taar pe message aaya bas usi ko sambhalte.
 
-*Technical me:* event loop (Netty: kam thread, bahut connection) + LB ke peeche kai WebSocket server.
+*Technical me:* event loop (kam thread, bahut connection) + LB ke peeche kai WebSocket server.
 
 **▸ Maan lo ek server gira, uske 1 lakh log ek second me dobara judne aaye**
 

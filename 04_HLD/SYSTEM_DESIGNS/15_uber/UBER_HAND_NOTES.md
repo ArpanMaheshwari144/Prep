@@ -59,7 +59,7 @@ saath me:
 13   wallet me 40, payment fail                  ->  poora kaato, aadha nahi; GPay / cash; tab tak PAYMENT_PENDING
 13b  gateway chup, kata ya nahi                  ->  ride id hi key, dobara se pehle status poochho (idempotency)
 13c  gateway ka jawab aaye hi na                 ->  hamari ghadi 30-55 sec, webhook; baad me kata to REFUND_PENDING
-13d  cash diya, 5 min baad GPay se bhi kata      ->  30 sec FAILED; wallet / doosra PSP / cash; der column, raat job
+13d  cash diya, 5 min baad GPay se bhi kata      ->  30 sec FAILED; wallet / doosra PSP / cash; der se kata to raat job
 14   Raju ka phone band, naksha pe gayab         ->  ek-do baar dekho phir band (location timeout); support ride band
 15   Car A Arpan se 2 km, Ravi se 1 km           ->  sab saath milao, kul doori km me kam (batch matching)
 15b  accept ke baad gaadi badlegi?               ->  nahi, accept ke baad pakka; badalna sirf accept se pehle
@@ -452,7 +452,7 @@ Kaise diya wo bhi rakho: cash (transaction id nahi, driver likhega) ya GPay (tra
 
 Arpan ke wallet se kat gaya aur Razorpay ka event aa gaya to Arpan ko mat roko, ride poori; Uber ke account me der se aaye wo Uber aur bank ki dikkat.
 
-*Technical me:* "30 sec" = client timeout -> FAILED, "wallet / doosra PSP / cash" = fallback + PSP failover, "kitni der baad kata" = late debit ka alag column (raat ki reconciliation job ke liye), "kaise diya" = payment method + transaction id, "event aaya to mat roko" = webhook SUCCESS pe ride complete.
+*Technical me:* "30 sec" = client timeout -> FAILED, "wallet / doosra PSP / cash" = fallback + PSP failover, "kitni der baad kata" = late debit (raat ki reconciliation job pakde), "event aaya to mat roko" = webhook SUCCESS pe ride complete.
 
 
 ████████████████████████████████████████████████

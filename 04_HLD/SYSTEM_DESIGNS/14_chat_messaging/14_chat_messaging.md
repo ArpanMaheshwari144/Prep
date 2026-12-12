@@ -34,9 +34,9 @@ saath me:
  1   phone har second "kuch aaya?"               ->  taar khula rakho, server khud bheje (WebSocket), polling band
  2   Ravi ka phone band, 2 ghante                ->  pehle DB me rakh lo, online hote hi bhejo (message store)
  2b  message baanto kis se                       ->  chat id se, user id se nahi (partition key)
- 2c  DB kaunsa                                   ->  likhai roz TB: Cassandra (append-only, chat_id, 3 copy RF 3)
+ 2c  DB kaunsa                                   ->  likhai roz TB: Cassandra (chat_id, 3 copy RF 3)
  3   100 server, Ravi kis pe                     ->  DSA wala map, O(1) (session map Redis: userId -> server)
- 3b  karodon taar, ek server ki memory           ->  kai chat server + LB, kam thread bahut taar (event loop, Netty)
+ 3b  karodon taar, ek server ki memory           ->  kai chat server + LB, kam thread bahut taar (event loop)
  3c  server gira, 1 lakh ek saath judne aaye     ->  thoda-thoda, har phone alag waqt (backoff + jitter)
  4   har server baaki 99 se taar jode?           ->  chhotu address le ke jaaye (Redis pub/sub); map me TTL
  5   group ke 500, ek message 500 kaam           ->  ek dabbe me ek baar (DB, chat_id), 500 copy nahi
@@ -121,7 +121,7 @@ do. Kisi ne kuch bheja to seedha bhej do, bas kaam khatam. Beech me aisa dabba r
 doosre bande ko bhej de. Phone band, net nahi, aise pench aage dekhte.
 
 **Asli naam:** har second poochhna = polling (band), beech ka dabba = taar wala server (kadam 12 me isko WebSocket gateway kehte), khula taar = WebSocket (ek baar
-khula, band nahi hota, server khud push karta). Server pe har khula taar memory khaata hai, isliye event loop (Netty):
+khula, band nahi hota, server khud push karta). Server pe har khula taar memory khaata hai, isliye event loop:
 kuch hi thread, sirf jis taar pe message aaya use sambhalo.
 
 ```mermaid
@@ -163,7 +163,7 @@ message ek machine pe, kram me.
 **Maan lo pooche baantoge kis cheez se:** chat id se, user id se nahi.
 
 **Aur neeche (DB kaunsa, Cassandra kyun):** Chat me likhai bahut hai, roz TB ke hisaab se, to data todna padega. Isliye Cassandra: wo disk pe bas neeche likhta jaata, likhai me bahut tez, aur khud hi machine pe baant deta. Chat id se baantunga, to ek chat ke saare message ek machine pe saath rahenge, aur har cheez ki 3 copy.
-**Asli naam:** Cassandra = likhai bhaari (append-only commit log), partition key chat_id, 3 copy (RF 3).
+**Asli naam:** Cassandra = likhai bhaari, partition key chat_id, 3 copy (RF 3).
 
 ```mermaid
 flowchart TB
@@ -201,7 +201,7 @@ lookup. Taar toota to server 71 map se Ravi ki entry mita deta.
 **Asli naam:** reconnect storm, backoff + jitter.
 
 **Aur neeche (karodon taar, ek server ki memory):** Subah sabne ek saath app khol li, karodon taar khule hain, ek server ki memory jawab de degi. To bahut saare chat server laga do aur aage LB khada kar do. Har server pe bhi har taar ke liye alag aadmi nahi bithana: event loop jaisa, kuch hi thread hain aur jis taar pe message aaya bas usi ko sambhalte.
-**Asli naam:** event loop (Netty: kam thread, bahut connection) + LB ke peeche kai WebSocket server.
+**Asli naam:** event loop (kam thread, bahut connection) + LB ke peeche kai WebSocket server.
 
 ```mermaid
 flowchart TB

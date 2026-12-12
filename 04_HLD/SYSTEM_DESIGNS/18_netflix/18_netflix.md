@@ -53,7 +53,7 @@ saath me:
  P1  bahar ka CDN kyun nahi                      ->  per-GB bill; ISP ke andar apna fridge, raat ko pehle se bharo
  P2  phir AWS kis kaam ka                        ->  login, list, kaunsa dabba = AWS; video bytes Open Connect se
  P3  ek video ke kai size                        ->  per-title ladder, kai roop (codec), AWS pe ek baar batch encode
- P4  pasand wali list ke baaki tukde             ->  itihaas -> Kafka -> raat ka batch + abhi ka mod; apni tasveer
+ P4  pasand wali list ke baaki tukde             ->  itihaas -> Kafka -> raat ka batch + abhi ka mod
 ```
 
 ## FR / NFR / Numbers / API (interview me pehle 2 minute)
@@ -478,12 +478,11 @@ flowchart TB
 
 Mohalle ka chaiwala tujhe roz dekhta, tere aane se pehle jaanta tu adrak wali kam cheeni maangega. Isme do itihaas judte hain: Ravi ka apna (kitna dekha, beech me kahan chhoda bhi) aur Ravi jaise logon ka ("jinhone
 Money Heist dekha, unhone Squid Game bhi dekha"). Raat ko badi machines har user ki list bana ke rakh deti. App khola to list uthao aur thoda abhi ke
-hisaab se badlo: "abhi raat hai to thriller upar", "tu TV pe hai". Tasveer bhi teri: ek film ki 5-6 tasveer, Ravi action
-dekhta to Money Heist ki goli wali, koi romance dekhta to usi film ki pyaar wali. Film wahi, darwaza alag.
+hisaab se badlo.
 `tera dekhna / chhodna / search -> Kafka -> raat ka batch: har user ki list; app khola -> list uthao (cache) + thoda abhi ka mod`
 
 **Asli naam:** tera + tere jaise logon ka itihaas = batch recommendation, thoda abhi ka mod = online halka re-rank,
-apni tasveer = personalized thumbnail, dekhna / chhodna / search = events Kafka se batch tak.
+dekhna / chhodna / search = events Kafka se batch tak.
 
 ---
 

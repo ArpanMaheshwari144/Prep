@@ -53,7 +53,7 @@ saath me:
  P1  bahar ka CDN kyun nahi                      ->  per-GB bill; ISP ke andar apna fridge, raat ko pehle se bharo
  P2  phir AWS kis kaam ka                        ->  login, list, kaunsa dabba = AWS; video bytes Open Connect se
  P3  ek video ke kai size                        ->  per-title ladder, kai roop (codec), AWS pe ek baar batch encode
- P4  pasand wali list ke baaki tukde             ->  itihaas -> Kafka -> raat ka batch + abhi ka mod; apni tasveer
+ P4  pasand wali list ke baaki tukde             ->  itihaas -> Kafka -> raat ka batch + abhi ka mod
 ```
 
 ████████████████████████████████████████████████
@@ -434,12 +434,10 @@ Mohalle ka chaiwala tujhe roz dekhta, tere aane se pehle jaanta tu adrak wali ka
 
 Netflix tera itihaas leta (kya dekha, kitna dekha, beech me chhoda, kya search kiya) aur tere jaise logon ka bhi ("jinhone Money Heist dekha, unhone Squid Game bhi dekha"). Raat ko badi machines har user ki list bana ke rakh deti.
 
-App khola to list uthao aur thoda abhi ke hisaab se badlo: "abhi raat hai to thriller upar", "tu TV pe hai".
-
-Tasveer bhi teri: ek film ki 5-6 tasveer, tu action zyada dekhta to Money Heist ki goli wali, koi romance dekhta to usi film ki pyaar wali. Film wahi, darwaza alag.
+App khola to list uthao aur thoda abhi ke hisaab se badlo.
 `tera dekhna / chhodna / search -> Kafka -> raat ka batch: har user ki list; app khola -> list uthao (cache) + thoda abhi ka mod`
 
-*Technical me:* chaiwala = offline / batch recommendation (tera + tere jaise logon ka itihaas), thoda abhi ka mod = online halka re-rank, apni tasveer = personalized thumbnail, dekhna -> Kafka = events ka stream batch tak.
+*Technical me:* chaiwala = offline / batch recommendation (tera + tere jaise logon ka itihaas), thoda abhi ka mod = online halka re-rank, dekhna -> Kafka = events ka stream batch tak.
 
 &nbsp;
 

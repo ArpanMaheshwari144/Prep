@@ -59,7 +59,7 @@ saath me:
 13   wallet me 40, payment fail                  ->  poora kaato, aadha nahi; GPay / cash; tab tak PAYMENT_PENDING
 13b  gateway chup, kata ya nahi                  ->  ride id hi key, dobara se pehle status poochho (idempotency)
 13c  gateway ka jawab aaye hi na                 ->  hamari ghadi 30-55 sec, webhook; baad me kata to REFUND_PENDING
-13d  cash diya, 5 min baad GPay se bhi kata      ->  30 sec FAILED; wallet / doosra PSP / cash; der column, raat job
+13d  cash diya, 5 min baad GPay se bhi kata      ->  30 sec FAILED; wallet / doosra PSP / cash; der se kata to raat job
 14   Raju ka phone band, naksha pe gayab         ->  ek-do baar dekho phir band (location timeout); support ride band
 15   Car A Arpan se 2 km, Ravi se 1 km           ->  sab saath milao, kul doori km me kam (batch matching)
 15b  accept ke baad gaadi badlegi?               ->  nahi, accept ke baad pakka; badalna sirf accept se pehle
@@ -509,9 +509,9 @@ to gateway ko bolo "lautao".
 lautao = REFUND_PENDING + raat ki refund job (BMS 6e) + refund API (Razorpay ko bolo lautao), REFUNDED sirf pakke jawab pe.
 
 **Maan lo 30 second jawab nahi, Arpan ne cash de diya, 5 minute baad GPay se bhi kat gaya:** DB me FAILED,
-raaste: Uber wallet / doosra PSP / cash. Table me "kitni der baad kata" column, raat ki cron job pakde aur Razorpay ko bole
-lautao. Kaise diya (cash / GPay + transaction id) bhi rakho. Wallet se kat gaya aur event aa gaya to Arpan ko mat roko.
-**Asli naam:** client timeout -> FAILED, PSP failover + cash fallback, late debit column -> reconciliation job, payment method + transaction id.
+raaste: Uber wallet / doosra PSP / cash. Der se kata paisa raat ki cron job pakde aur Razorpay ko bole
+lautao. Wallet se kat gaya aur event aa gaya to Arpan ko mat roko.
+**Asli naam:** client timeout -> FAILED, PSP failover + cash fallback, late debit -> reconciliation job.
 
 **Isi pe ek aur misaal (Uber me kaun Pay dabata):** Uber me app apne aap paisa nahi kaatta, trip khatam pe rider khud Pay dabata. Jab tak pay nahi hua, driver utarne hi nahi dega.
 **Asli naam:** rider khud payment shuru kare, SUCCESS tak PAYMENT_PENDING.

@@ -322,8 +322,8 @@ board:4-Nov  -> live se hata, history me (dekhna ho to wahi register khol do)
 **Isi pe ek aur misaal (class ke 10 bachche):** Class me 10 bachche, kal sabke 10 the. Aaj test me kisi ke 10 aaye to usi waqt pichhla 10 minus karo, aaj ka 10 plus. Aisa nahi ki pehle saare bachchon ko line me laga ke zero karun, phir class me bithaun.
 **Asli naam:** lazy reset, sabko ek saath zero nahi.
 
-**Aur neeche (game nahi, contest ho to board kaise):** contest 437 ka board alag, DB me pada; agla Sunday 438 naya. UI pe link: "437 ki rank
-yahan, 438 me register yahan". Mahine ka board = har contest ka score jod ke formula se rank; contest nahi diya to +0.
+**Aur neeche (game nahi, contest ho to board kaise):** contest 437 ka board alag, DB me pada; agla Sunday 438 naya.
+Mahine ka board = har contest ka score jod ke formula se rank; contest nahi diya to +0.
 **Asli naam:** key me contest id, purana = history, mahina = sab contest ka jod (aggregate).
 
 **Maan lo Priya aaj khelti hi nahi:** agar requirement hai ki naam dikhe to 0 ke saath dikha do, nahi hai to wo aaj
