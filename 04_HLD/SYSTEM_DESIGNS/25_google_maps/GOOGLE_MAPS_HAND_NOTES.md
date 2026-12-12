@@ -83,6 +83,7 @@ Offline map download alag cheez, us pe nahi gaye.
 
 - Shehar = graph: chauraha = node, sadak ka tukda = edge, wazan = waqt (doori nahi). Seedha Dijkstra paani jaisa chaaron taraf failta, crore log ek saath = Maps load hi hota rahe (S + L toot-te).
 - Tez kaise: pehle se SHORTCUT (chhota chauraha B hatao, A -> C seedha 5 min). Request pe dono taraf se sirf bade road / shortcut pe. Kitaabi naam: Contraction Hierarchies.
+  Arpan (12-Dec round): "roz wahi 10 km, har baar algorithm kyun chale? beech me point Z: A se Z aur Z se B pehle se bana lo, A se B jud gaya; chhote hisse dekho, pehle se bane."
 - 2-3 raaste: sabse tez nikaalo -> us raaste ki sadak mehengi (jaise jam) -> phir dhoondho; bahut milte-julte hatao; ETA se sort.
 - Map ki tasveer = TILE (zoom ke hisaab se chaukor tukde), GET /tile/{zoom}/{x}/{y}; pehle se bane -> S3 -> CDN -> phone (YouTube video jaisa). Aajkal data wala tile (vector), phone khud banata.
 - Traffic / ETA: phone har kuch sec location + speed -> har sadak ki speed -> edge ka wazan -> laal / hara + ETA; saath me pichhle hafton ka pattern.

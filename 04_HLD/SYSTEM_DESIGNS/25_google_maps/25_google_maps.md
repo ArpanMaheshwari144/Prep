@@ -107,6 +107,8 @@ chauraahon / shortcut pe chalo, beech me milo. Aadhe Bangalore ki jagah kuch haz
 
 **Asli naam:** graph (node, edge, wazan) · Dijkstra · Contraction Hierarchies (shortcut + dono taraf se Dijkstra).
 
+**Ek aur misaal (Arpan, 12-Dec round):** main roz wahi 10 km jaata hoon, to har baar poora algorithm kyun chale? A se seedha B mat dekho. Beech me ek point Z maan lo: A se Z ka raasta aur Z se B ka raasta pehle se bana ke rakho, to A se B jud gaya. Google ko poora raasta nahi, chhote hisse dekhne hain, aur wo hisse pehle se bane hon.
+
 ```mermaid
 flowchart LR
     X["Seedha Dijkstra:<br/>paani jaisa chaaron taraf,<br/>aadha shehar ghooma"]:::bad
