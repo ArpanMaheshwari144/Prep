@@ -441,6 +441,14 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 > Bache hisse ko jaanchne ka kaam kaun karega? Upar wala SIMPLE dobara kaam aa sakta?
 >
 > **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> Pehle 2-pass wala ulajha code likha, phir khud bola: "mera code do baar palindrome check kar raha, left ka skip aur right ka skip". Wahi saaf version bana.
+>
+> `"abcdba"` pe Claude ka test galat tha (false likha), tune trace karke pakda: `c` hatao -> `"abdba"` = true.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -1141,6 +1149,8 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 >
 > `while (mid < high)` · 2 pe swap ke baad `mid++` (high se aaya bina dekhe)
 >
+> Apne 5 test pass the, par `[1,2,0]` pe `1 0 2` aaya: 2 aane pe bhi `mid++` kar diya tha. Copy pe dry run kiya tab pakda: 2 ke swap ke baad `mid++` NAHI (aaya hua number abhi dekha nahi).
+>
 > </details>
 
 **CODE**
@@ -1530,6 +1540,8 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `int count` (bina `&`) · `count++` loop ke baad ek baar · `s[i] == s[j] && i >= 0 && j < s.size()` (range pehle)
+>
+> Pehle recursion ki khushboo aayi; substring lagaatar hai, skip nahi, to choice nahi. Phir tera nikala: odd length ka ek mid, even ke do mid (`"abba"` me `bb` centre).
 >
 > </details>
 

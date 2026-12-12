@@ -321,6 +321,8 @@ upar NO-REPEAT ka bhai.
 >
 > `zeroCount--` har baar shrink pe (sirf `nums[i] == 0` pe) · grill 11-Dec: pehle LC-424 wala "max frequency" socha; yahan sirf 0 ki ginti (`[0,0,0,1]`, k=1 pe max frequency 3 deti, sahi 2)
 >
+> Purani line `if (zeroCount == k)`: `[1,1,0]`, k=2 pe 0 aaya, sahi 3. Zero k tak ho sakte hain, k se ZYADA hon tabhi chhota karo.
+>
 > </details>
 
 <details><summary>CORE LEARNING: ans bina shart update (dry run ke baad khol)</summary>
@@ -773,6 +775,8 @@ kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
 >
 > seedha `return size` (koi window na bani to `INT_MAX`)
 >
+> Shrink me `sum -= nums[i]` bhool gaya: sum kabhi ghata nahi, loop kabhi ruka nahi. Mujhe bataane se mana kiya tha, dry run se khud pakda.
+>
 > </details>
 
 <details><summary>LONGEST vs SHORTEST (dry run ke baad khol)</summary>
@@ -1162,6 +1166,8 @@ kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam 
 >
 > shrink ki shart sirf `prod >= k` (`i <= j` bina) · `k = 0` ka check nahi
 >
+> "Isme while hai, par ye to fixed lagta, if kyun nahi?" Window ka size fixed nahi: prod >= k hai tab tak chhota karte jao = while.
+>
 > </details>
 
 <details><summary>GINTI KYUN (j-i+1) (dry run ke baad khol)</summary>
@@ -1363,6 +1369,8 @@ upar MIN WINDOW ka bhai.
 >
 > `ans += j - i + 1` (product < k wala)
 >
+> `ans += i` while ke ANDAR likhna chaha. Sahi: while ke BAAD. Shrink poora hone ke baad hi start 0..i-1 sab theek hote hain (`"ababcc"` pe chala ke dekh).
+>
 > </details>
 
 <details><summary>WHY ans += i (dry run ke baad khol)</summary>
@@ -1494,6 +1502,8 @@ upar / pichhle hisse ke MIN WINDOW ka bhai.
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > har window ka `substr` bana ke `isAnagram` (TLE) · ginti 0 pe `mp2.erase` nahi (`mp1 == mp2` kabhi nahi)
+>
+> Pehla version: `if (j - i + 1 == p.size() && isAnagram(s.substr(i, j - i + 1), p))`, har window pe naya substr + poora check. Phir map me +1 / -1 wala bana.
 >
 > </details>
 

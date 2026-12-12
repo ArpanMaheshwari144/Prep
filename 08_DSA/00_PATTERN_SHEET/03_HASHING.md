@@ -167,6 +167,8 @@ upar ISOMORPHIC ka bhai.
 >
 > ant me seedha `return true` (words ginna bhoola) · `j++` `if` ke andar (extra word nahi gina) · bina guard `pattern[i]` padha (words zyada, bahar padha)
 >
+> `while (ss >> word && ss2 >> word2)` dono string pe: pattern `"abba"` me space hi nahi, `>>` se tootega nahi. Pattern pe index `i` se chalo.
+>
 > </details>
 
 **CODE**
@@ -342,6 +344,8 @@ upar TWO SUM ka bhai.
 >
 > `rem = it % k` (minus pe minus key) · partner `k - rem` (rem 0 pe k) · `int count` (n²/2 jode, overflow)
 >
+> `[3,6]` pe dono ka rem 0, par map me 0 ki entry bani hi nahi thi. Rem 0 ka partner bhi 0. Aur pairs me `mp[0]` pehle se mat bharo (wo subarray sum wala hai).
+>
 > </details>
 
 <details><summary>Brute se hashmap CACHE, A[i] kyun (dry run ke baad khol)</summary>
@@ -452,6 +456,8 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `if (it.second > 0)` (minus wala chhoota)
+>
+> Tera nikala chhota raasta: length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
 >
 > </details>
 
