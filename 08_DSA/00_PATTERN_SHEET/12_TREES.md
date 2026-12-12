@@ -71,6 +71,15 @@
 
 #### ── AKELA SAWAAL (koi parivaar nahi): pre / in / post, bas print ki jagah badli ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: teeno ek hi recursion, sirf VISIT ki jagah badli.**
+> Saancha (tera hi code):
+> ```
+> pre    if (!root) return;   res.push_back(root->val);   left;   right;
+> in     if (!root) return;   left;   res.push_back(root->val);   right;
+> post   if (!root) return;   left;   right;   res.push_back(root->val);
+> ```
+
 
 ████████████████████████████████
 
@@ -1040,6 +1049,15 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 
 #### ── AKELA SAWAAL (koi parivaar nahi): search + BUBBLE-UP (jise dhundh rahe wo mila -> UPAR return; DONO taraf se mila = answer) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: mila to UPAR bhejo.**
+> Saancha (tera hi code):
+> ```
+> LCA   if (!root) return NULL;   if (root == p || root == q) return root;
+>       left = LCA(root->left, p, q);   right = LCA(root->right, p, q);
+>       if (left == NULL) return right;   else if (right == NULL) return left;   return root;
+> ```
+
 ### ▸ LCA -- Lowest Common Ancestor (LC-236)
 
 **SAWAAL** Binary tree ka root aur do node p, q diye hain. Wo sabse neeche wala node lautao jiske neeche p aur q dono aate hain. Node khud bhi p ya q ho sakta hai.
@@ -1133,6 +1151,15 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 ████████████████████████████████
 
 #### ── AKELA SAWAAL (koi parivaar nahi): carry-value DOWN + root-to-LEAF (target ghatao, LEAF pe check, combine = OR) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: target NEECHE le jao, leaf pe check.**
+> Saancha (tera hi code):
+> ```
+> path sum   if (!root) return false;
+>            if (!root->left && !root->right) return root->val == targetSum;
+>            return hasPathSum(root->left, targetSum - root->val) || hasPathSum(root->right, targetSum - root->val);
+> ```
 
 ### ▸ PATH SUM (LC-112)
 

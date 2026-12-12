@@ -223,6 +223,16 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 
 #### ── AKELA SAWAAL (koi parivaar nahi): top / bottom / left / right ki chaar deewar, har round andar khisko ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: chaar deewar.**
+> Saancha (tera hi code):
+> ```
+> spiral   while (top <= bottom && left <= right) {
+>              top row L->R;   top++;     right col T->B;   right--;
+>              if (top <= bottom) bottom row R->L;   bottom--;
+>              if (left <= right) left col B->T;     left++; }
+> ```
+
 
 ████████████████████████████████
 
@@ -345,6 +355,13 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): ans[i][j] = matrix[j][i], naya col x row ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: transpose.**
+> Saancha (tera hi code):
+> ```
+> transpose   vector<vector<int>> ans(col, vector<int>(row, -1));   ans[i][j] = matrix[j][i];
+> ```
 
 
 ████████████████████████████████

@@ -1288,6 +1288,21 @@ public:
 
 #### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
+> [!CAUTION]
+> **Arpan bhai, neeche 6 AKELE, har ek ki apni trick.**
+> Saancha (tera hi code):
+> ```
+> valid paren   band aaya: if (st.empty()) return false;   char ch = st.top();   st.pop();   jodi nahi -> false
+>               return st.empty();
+> min add       ')' pe: if (close_needed > 0) close_needed--; else open_needed++;
+>               return open_needed + close_needed;
+> min stack     int minVal = st.empty() ? val : min(st.top().second, val);   st.push({val, minVal});
+> queue         if (output.empty()) { while (!input.empty()) { output.push(input.top());   input.pop(); } }
+> RPN           int b = st.top(); st.pop();   int a = st.top(); st.pop();   st.push(solve(a, b, token));
+> car fleet     sort(begin(cars), end(cars), greater<pair<int, int>>());   stack<double> st;
+>               if (st.empty() || timeTaken > st.top()) st.push(timeTaken);   return st.size();
+> ```
+
 
 
 ████████████████████████████████

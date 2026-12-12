@@ -194,6 +194,14 @@ vector<int> productExceptSelf(vector<int> &nums) {
 
 #### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: seedha running sum.**
+> Saancha (tera hi code):
+> ```
+> altitude   int sum = 0;   int maxi = 0;          (shuru ki 0 bhi gino)
+>            sum += gain[i];   maxi = max(maxi, sum);
+> ```
+
 
 
 ████████████████████████████████
@@ -449,6 +457,16 @@ int subarrayXorK(vector<int> &nums, int k) {
 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): neeche ke dono, har ek ki apni alag trick ──
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 AKELE, har ek ki apni trick.**
+> Saancha (tera hi code):
+> ```
+> max == K    if (arr[i] > K) lastWall = i;   if (arr[i] == K) lastK = i;
+>             if (lastK > lastWall) count += lastK - lastWall;
+> flights     diff[start] += count;   diff[end + 1] -= count;
+>             cummSum += diff[i];   ans.push_back(cummSum);
+> ```
 
 
 ████████████████████████████████

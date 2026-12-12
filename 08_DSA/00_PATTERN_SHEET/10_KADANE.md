@@ -14,6 +14,14 @@
 
 #### ── AKELA SAWAAL (koi parivaar nahi): running min / running sum, Kadane ki neev ──
 
+> [!CAUTION]
+> **Arpan bhai, neeche 2 AKELE, Kadane ki neev.**
+> Saancha (tera hi code):
+> ```
+> buy / sell     minSoFar = min(minSoFar, prices[i]);   ans = max(ans, prices[i] - minSoFar);
+> max subarray   sum += it;   maxSum = max(maxSum, sum);   if (sum < 0) sum = 0;   (max PEHLE, reset BAAD)
+> ```
+
 
 ████████████████████████████████
 

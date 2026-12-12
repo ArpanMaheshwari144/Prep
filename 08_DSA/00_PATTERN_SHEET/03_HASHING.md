@@ -412,6 +412,14 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 
 #### ── AKELA SAWAAL (koi parivaar nahi): dono me akshar ki ginti, par tareeka alag (++ / -- vs sorted key) ──
 
+> [!CAUTION]
+> **Arpan bhai, neeche 2 AKELE, tareeka alag.**
+> Saancha (tera hi code):
+> ```
+> valid anagram   s pe mp[it]++;   t pe mp[it]--;   if (it.second != 0) return false;
+> group anagrams  string key = it;   sort(begin(key), end(key));   mp[key].push_back(it);
+> ```
+
 
 ████████████████████████████████
 
@@ -791,6 +799,17 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): neeche ke teeno, har ek ki apni alag trick ──
+
+> [!CAUTION]
+> **Arpan bhai, neeche 3 AKELE, har ek ki apni trick.**
+> Saancha (tera hi code):
+> ```
+> consecutive   if (!st.count(num - 1)) { while (st.count(currNum + 1)) { currNum++;   count++; } }
+> majority      if (candidate == nums[i]) count++;
+>               else { count--;   if (count == 0) { candidate = nums[i];   count = 1; } }
+> disappeared   int index = abs(nums[i]) - 1;   if (nums[index] > 0) nums[index] = -nums[index];
+>               if (nums[i] > 0) ans.push_back(i + 1);
+> ```
 
 
 ████████████████████████████████

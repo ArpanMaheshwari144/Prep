@@ -10,6 +10,13 @@
 
 #### ── AKELA SAWAAL (koi parivaar nahi): XOR-cancel (pair khud kat, akela / missing bacha = ans; Missing-Number bhi; Single-Number-II ALAG: wahan baaki 3 baar aate, XOR se nahi katte -> har bit ki ginti % 3) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: XOR.**
+> Saancha (tera hi code):
+> ```
+> single   int XORR = nums[0];   XORR ^= nums[i];   (a ^ a = 0, a ^ 0 = a)
+> ```
+
 > [!IMPORTANT]
 > **KAB:** har number 2 baar, ek akela · extra memory nahi
 

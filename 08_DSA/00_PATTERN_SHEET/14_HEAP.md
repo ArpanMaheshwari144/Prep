@@ -756,6 +756,16 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 
 #### ── AKELA SAWAAL (koi parivaar nahi): TWO-HEAPS (do team, dono top = beech ke border) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: do team, max heap me chhote, min heap me bade.**
+> Saancha (tera hi code):
+> ```
+> daalo     if (maxHeap.empty() || maxHeap.top() >= num) maxHeap.push(num); else minHeap.push(num);
+> balance   if (maxHeap.size() < minHeap.size()) min ka top -> max me
+>           else if (maxHeap.size() > minHeap.size() + 1) max ka top -> min me
+> median    size barabar -> (maxHeap.top() + minHeap.top()) / 2.0,   warna maxHeap.top()
+> ```
+
 ### ▸ FIND MEDIAN FROM DATA STREAM (LC-295)
 
 **SAWAAL** Numbers ek-ek karke aate hain (addNum). Kabhi bhi findMedian() bulaya jaaye to ab tak aaye saare numbers ka median lautao. Odd ginti pe beech wala, even pe beech ke do ka average.
@@ -894,6 +904,15 @@ public:
 ████████████████████████████████
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MAX-heap + greedy (har round sabse zyada wala lagao) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: har round DO alag nikaalo.**
+> Saancha (tera hi code):
+> ```
+> reorganize   priority_queue<pair<int, char>> maxHeap;   {count, char}
+>              while (maxHeap.size() > 1) { it1, it2 = do top;   ans += dono;   dono -1;   >= 1 to wapas }
+>              bacha aur maxHeap.top().first > 1 -> return "";
+> ```
 
 ### ▸ REORGANIZE STRING (LC-767)
 
@@ -1040,6 +1059,15 @@ string reorganizeString(string s) {
 ████████████████████████████████
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MIN-heap + vis[] (lazy delete) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: min uthao, padosi hatao.**
+> Saancha (tera hi code):
+> ```
+> throttling   min pq me pq.push({responseTimes[i], i});
+>              if (vis[index] == false) { ans += responseTimes[index];   vis[index] = true;
+>                                         vis[index - 1] = true;   vis[index + 1] = true; }   (bounds ke saath)
+> ```
 
 ### ▸ THROTTLING — MIN UTHAO, PADOSI HATAO (Amazon OA)
 

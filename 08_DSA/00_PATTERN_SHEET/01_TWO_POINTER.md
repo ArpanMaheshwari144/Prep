@@ -1261,6 +1261,18 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 
 #### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
+> [!CAUTION]
+> **Arpan bhai, neeche 3 AKELE, har ek ki apni trick.**
+> Saancha (tera hi code):
+> ```
+> is subseq     if (s[i] == t[j]) { i++; j++; } else j++;        return i >= s.size();
+> trapping      if (height[left] <= height[right]) {              (DEEWAR pe faisla)
+>                   if (leftMax > height[left]) ans += leftMax - height[left];
+>                   else leftMax = height[left];   left++; }
+> palindromic   solve(i, i, s, count);   solve(i, i + 1, s, count);   (odd ek mid, even do mid)
+>               while (i >= 0 && j < s.size() && s[i] == s[j]) { i--; j++; count++; }
+> ```
+
 
 
 ████████████████████████████████

@@ -845,6 +845,17 @@ vector<vector<string>> partition(string s)
 
 #### ── AKELA SAWAAL (koi parivaar nahi): GRID PATH (element choose / skip nahi, grid pe raasta: mark -> recurse -> un-mark) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: grid pe raasta, mark -> 4 taraf -> un-mark.**
+> Saancha (tera hi code):
+> ```
+> word search   if (bahar || vis[i][j] || board[i][j] != word[index]) return false;
+>               vis[i][j] = true;   index++;
+>               if (4 calls || se jude) return true;
+>               vis[i][j] = false;                 (BACKTRACK)
+>               bahar: har cell pe if (board[i][j] == word[0]) solve(...)
+> ```
+
 ### ▸ WORD SEARCH (LC-79)
 
 **SAWAAL** Aksharon ki ek grid aur ek word diya hai. Kya grid me paas-paas wale cells (upar, neeche, right, left) se chalte hue ye word ban sakta hai? Ek cell ek hi baar use hoga. true ya false lautao.

@@ -14,6 +14,13 @@
 
 #### ── AKELA SAWAAL (koi parivaar nahi): sort + do pointer (chhoti cookie chhote bachhe ko) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: dono sort, do pointer.**
+> Saancha (tera hi code):
+> ```
+> cookies   sort(g);   sort(s);   if (s[j] >= g[i]) { i++;   j++;   count++; } else j++;
+> ```
+
 
 ████████████████████████████████
 
@@ -300,6 +307,21 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): neeche ke chaaron, har greedy ki apni alag chaal ──
+
+> [!CAUTION]
+> **Arpan bhai, neeche 4 AKELE, har greedy ki apni chaal.**
+> Saancha (tera hi code):
+> ```
+> non-overlap   if (intervals[start][1] <= intervals[end][0]) { start = end; }
+>               else { count++;   if (intervals[start][1] > intervals[end][1]) start = end; }   end++;
+> gas station   meriGaddiKaTank += gas[i] - cost[i];   kyeNegativeHua += gas[i] - cost[i];
+>               if (meriGaddiKaTank < 0) { meriGaddiKaTank = 0;   index = i + 1; }
+>               return kyeNegativeHua < 0 ? -1 : index;
+> task sched    int gadde = maxFreq - 1;   int idleSlotes = n * gadde;   idleSlotes -= min(mp[i], gadde);
+>               idleSlotes > 0 ? tasks.size() + idleSlotes : tasks.size();
+> partition     mp[s[i] - 'a'] = i;   (har char ka last)   end = max(end, mp[s[j] - 'a']);
+>               ans.push_back(j - i + 1);   i = j + 1;
+> ```
 
 
 ████████████████████████████████

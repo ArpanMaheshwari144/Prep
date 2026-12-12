@@ -130,6 +130,16 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): single-source traversal (ek source se ek BFS, target mila? koi OUTER-loop nahi) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: ek source se ek BFS.**
+> Saancha (tera hi code):
+> ```
+> adj      adj[u].push_back(v);   adj[v].push_back(u);       (undirected -> dono taraf)
+> shuru    q.push(source);   vis[source] = true;
+> loop     if (node == destination) return true;             (pop pe check)
+>          if (!vis[it]) { vis[it] = true;   q.push(it); }    (push ke saath hi mark)
+> ```
+
 
 
 ████████████████████████████████
@@ -1022,6 +1032,15 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 
 #### ── AKELA SAWAAL (koi parivaar nahi): CLONE / deep-copy (BFS + map purana -> naya; map = cycle-rok + clone-dhundo) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: CLONE = map me clone bana, phir clones JOD.**
+> Saancha (tera hi code):
+> ```
+> seed     mp[node] = clone;   q.push(node);
+> banana   if (mp.find(it) == mp.end()) { newClone ...;   mp[it] = newClone;   q.push(it); }
+> jodna    mp[curr]->neighbors.push_back(mp[it]);         (clone pehle se ho tab bhi)
+> ```
+
 ### ▸ CLONE GRAPH (LC-133)
 
 **SAWAAL** Ek juda hua (connected), bina disha wala graph ka ek node diya hai. Poore graph ki nayi copy (deep copy) banao: naye node aur naye neighbours, aur copy ka wahi node lautao.
@@ -1124,6 +1143,16 @@ Node *cloneGraph(Node *node) {
 ████████████████████████████████
 
 #### ── AKELA SAWAAL (koi parivaar nahi): GRAPH-COLOURING / bipartite (2 group me baant sakte? odd-cycle? -> 2-COLOUR BFS) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: 2 rang wala BFS.**
+> Saancha (tera hi code):
+> ```
+> bahar    vector<int> color(m, -1);   for (i) if (color[i] == -1) BFS(...);   (graph toota ho sakta)
+> shuru    color[node] = 0;
+> loop     if (color[it] == -1) { color[it] = 1 - color[node];   q.push(it); }
+>          else if (color[it] == color[node]) return false;
+> ```
 
 ### ▸ IS BIPARTITE (LC-785)
 
@@ -1560,6 +1589,18 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 ████████████████████████████████
 
 #### ── AKELA SAWAAL (koi parivaar nahi): DSU / Union-Find (groups / same-set + edges ek-ek MERGE; BFS = pura traverse, DSU = incremental) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, alag family: DSU.** Groups banane hain, edge ek-ek aati hai aur do group jodti hai.
+> Saancha (tera hi code):
+> ```
+> shuru    parent[i] = i;                                 (har node khud apna leader)
+> find     if (x == parent[x]) return x;   return parent[x] = find(parent[x]);
+> unite    int u_x = find(x);   int u_y = find(y);   if (u_x == u_y) return;
+>          if (rnk[u_x] < rnk[u_y]) parent[u_x] = u_y;      (chhota bade ke neeche)
+>          barabar rank -> parent[u_y] = u_x;   rnk[u_x]++;
+> ginti    if (dsu.find(i) == i) count++;                 (sirf root apna parent khud)
+> ```
 
 ### ▸ DSU (Union-Find)
 

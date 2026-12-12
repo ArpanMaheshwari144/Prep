@@ -1080,6 +1080,17 @@ Node *reverseKGroup(Node *head, int k) {
 
 #### ── AKELA SAWAAL (koi parivaar nahi): HASHMAP-AS-GLUE (map<old*, new*> = purane node ko naye se jodne wala gond; LRU me bhi) ──
 
+> [!CAUTION]
+> **Arpan bhai, neeche 2 AKELE.**
+> Saancha (tera hi code):
+> ```
+> copy random   pass 1: Node *temp = new Node(curr->val);   mp[curr] = temp;   next jodo
+>               pass 2: currRand->random = mp[curr->random];   (original ka random, uska naya)
+> reorder       saare st.push(curr);   int K = size / 2;
+>               topNode = st.top(); st.pop();   temp = curr->next;   curr->next = topNode;
+>               topNode->next = temp;   curr = temp;        ant me curr->next = NULL;
+> ```
+
 ### ▸ COPY LIST WITH RANDOM POINTER (LC-138)
 
 **SAWAAL** Linked list ke har node me val, next aur ek random pointer hai (kisi bhi node pe ya NULL). Iski poori nayi copy (deep copy) banao. Copy ke random pointer copy wale node pe hi hone chahiye, purani list pe nahi.

@@ -7,6 +7,16 @@
 
 #### ── AKELA SAWAAL (koi parivaar nahi): sort + lower / upper bound se ginti ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: sort + bound se ginti.**
+> Saancha (tera hi code):
+> ```
+> team size   sort(s);   sort(e);
+>             int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();       (pehle khatam)
+>             int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());   (baad me shuru)
+>             ans = max(ans, n - up - lb);
+> ```
+
 
 ████████████████████████████████
 

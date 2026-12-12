@@ -348,6 +348,14 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 
 #### ── AKELA SAWAAL (koi parivaar nahi): SWEEP LINE (events + running count: kitna overlap, sirf "hai?" nahi) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: khadi line, ek pal me kitni meeting.**
+> Saancha (tera hi code):
+> ```
+> rooms II   map<int, int> mp;   mp[start[i]]++;   mp[end[i]]--;
+>            for (auto &it : mp) { overlap += it.second;   maxOverlap = max(maxOverlap, overlap); }
+> ```
+
 ### ▸ MEETING ROOMS II (LC-253)
 
 **SAWAAL** start[] aur end[] me meetings ke shuru aur khatam hone ka time diya hai. Kam se kam kitne room chahiye, wo lautao. Ek meeting ka end aur doosri ka start same time ho, to wahi room chal jaata hai.

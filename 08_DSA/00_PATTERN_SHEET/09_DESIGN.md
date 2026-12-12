@@ -340,6 +340,16 @@ public:
 
 #### ── AKELA SAWAAL (koi parivaar nahi): LRU (hashmap = KAHAN + doubly linked list = ORDER) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: map (kahan) + doubly linked list (kram).**
+> Saancha (tera hi code):
+> ```
+> dhaancha   unordered_map<int, Node *> mp;   dummy head <-> ... <-> dummy tail
+> remove     node->next->prev = node->prev;   node->prev->next = node->next;
+> addFront   Node *nxt = head->next;   head->next = node;   node->prev = head;   node->next = nxt;   nxt->prev = node;
+> get / put  mila -> removeNode + addFront.   bhara -> toBeRemoved = tail->prev;   mp.erase(toBeRemoved->key);
+> ```
+
 
 ████████████████████████████████
 

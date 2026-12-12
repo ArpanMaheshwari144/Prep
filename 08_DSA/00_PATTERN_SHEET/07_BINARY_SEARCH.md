@@ -1291,6 +1291,13 @@ int singleNonDuplicate(vector<int> &nums) {
 
 #### ── AKELA SAWAAL (koi parivaar nahi): 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: poore matrix ko ek lambi sorted line maano.**
+> Saancha (tera hi code):
+> ```
+> 2D search   int low = 0, high = row * col - 1;   matrix[mid / col][mid % col]
+> ```
+
 ### ▸ SEARCH 2D MATRIX (LC-74)
 
 **SAWAAL** Ek matrix di hai jiski har row sorted hai, aur har row ka pehla number pichhli row ke aakhri number se bada hai (matlab poori matrix ek lambi sorted line hai). Batao target matrix me hai ya nahi, true ya false.
@@ -1388,6 +1395,17 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 ████████████████████████████████
 
 #### ── AKELA SAWAAL (koi parivaar nahi): BS-on-PARTITION / CUT (value pe nahi, 2 sorted array me CUT-position pe BS) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: dono array me line, 4 number ka tedha milaan.**
+> Saancha (tera hi code):
+> ```
+> median   if (m > n) return findMedianSortedArrays(B, A);   (chhote pe BS)
+>          int Px = low + (high - low) / 2;   int Py = ((m + n + 1) / 2) - Px;
+>          x1 = A[Px - 1]   x2 = B[Py - 1]   x3 = A[Px]   x4 = B[Py]   (khaali -> INT_MIN / INT_MAX)
+>          if (x1 <= x4 && x2 <= x3) -> odd max(x1, x2), even (max + min) / 2.0
+>          if (x1 > x4) high = Px - 1; else low = Px + 1;
+> ```
 
 ### ▸ MEDIAN OF 2 SORTED ARRAYS (LC-4, Hard)
 

@@ -733,6 +733,15 @@ int equalSubstring(string s, string t, int maxCost) {
 
 #### ── AKELA SAWAAL (koi parivaar nahi): CHHOTA wala (theek rahe tab tak chhota karo, ans while ke ANDAR = min) ──
 
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: CHHOTA wala, theek hai tab tak chhota karo.**
+> Saancha (tera hi code):
+> ```
+> min len   sum += nums[j];
+>           while (sum >= target) { size = min(size, j - i + 1);   sum -= nums[i];   i++; }
+>           return size == INT_MAX ? 0 : size;
+> ```
+
 
 
 ████████████████████████████████
@@ -1123,6 +1132,15 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): KITNE (ginti, length nahi) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: KITNE (ginti, length nahi).**
+> Saancha (tera hi code):
+> ```
+> product   if (k == 0) return 0;   prod *= nums[j];
+>           while (prod >= k && i <= j) { prod /= nums[i];   i++; }
+>           count += j - i + 1;                           (j pe khatam hone wale saare)
+> ```
 
 
 
@@ -1626,6 +1644,15 @@ bool checkInclusion(string s1, string s2) {
 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): WINDOW KA MAX (deque) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai: deque, do alag hatana.**
+> Saancha (tera hi code):
+> ```
+> 1 bahar   if (!dq.empty() && dq.front() == i - k) dq.pop_front();
+> 2 bekaar  while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();
+> 3 record  dq.push_back(i);   if (i >= k - 1) ans.push_back(nums[dq.front()]);
+> ```
 
 
 
