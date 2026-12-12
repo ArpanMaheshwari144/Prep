@@ -35,7 +35,7 @@ saath me:
  5   naam badla, cache me purana "Ravi"            ->  pehle parchi kaato, phir DB; chhed = sync job + lamba TTL
  5b  TTL, delete, sync job: kaunsa                 ->  teen raaste (TTL / delete / sync job), jagah dekh ke chuno
  5c  pehle DB phir kaato, ulta kyun nahi           ->  chhed chhota; kaatna fail to retry; pakka = version / lock
- 5d  1 TB me sync job kaunsi key dekhe             ->  pichhle ghante ki update (updated_at index), window chhoti-badi
+ 5d  1 TB me sync job kaunsi key dekhe             ->  sirf pichhle ghante me badli row, window chhoti-badi
  5e  naam badla, turant khola, purana dikha        ->  naam 30 sec, photo 10-30 min (per-key TTL)
  6   Priya viral, 10,000 miss, sab DB pe           ->  ek chhotu jaaye, baaki ruko (single flight); backup bheed se ek
  6b  aur raaste?                                   ->  do chhotu, hot key lambi umar, 3 copy alag expire (TTL jitter)
@@ -257,7 +257,7 @@ bhi hai (dheemi read purana laake likh sakti). Isliye peeche wala banda dono kra
 
 **Maan lo cache me 1 TB, sync job ko kaise pata kaunsi key dekhni hai:** wahi jo update hui. Job ko time do: pichhle ek
 ghante me DB me jo row badli, sirf unki parchi milao. Ek saath 1 TB nahi badalta. Dikkat lage to 2-3 ghante ya ek din ka kar do.
-**Asli naam:** DB me `updated_at` pe query (index), sirf badli key ka cache theek, chhoti time window.
+**Asli naam:** sirf pichhle ghante me badli row ki key ka cache theek, chhoti time window.
 
 **Maan lo TTL laga ke chhod dein:** TTL alag cheez hai. Sync job tab lagaunga jab data baar-baar update hota ho (din me
 100-200 baar). TTL tab jab data thodi der ke liye hi rakhna ho, jaise koi form bhar raha: chhota TTL
@@ -350,7 +350,7 @@ Range ke andar wala, jaise 500, nahi mila to null de do; null ka kya karna wo us
 **Asli naam:** "nakli id, har baar andar (DB) bhaagna" = cache penetration. "parchi pe range, bahar wala wahin wapas" = request aate hi id range check (input validation), cache aur DB se pehle; galat id na cache tak pahunchti na DB tak. (Yahan parchi = range ki parchi, cache wali key nahi.) Range ke andar par nahi mila = null ko bhi cache me rakho (negative caching, thodi der ki umar), taaki baar-baar wahi nakli id DB tak na pahunche.
 
 **Aur neeche (beech ki id delete ho gayi to):** Beech ki row delete ho gayi (user ne account hataya, ya save fail hua to number chhoot gaya) to ye normal hai, galti nahi; wahi null wala raasta, parchi pe "500 = null".
-**Asli naam:** auto-increment, isliye range check chalta; beech ka delete = normal gap (wahi null wala raasta).
+**Asli naam:** beech ka delete = normal gap (wahi null wala raasta).
 
 ```mermaid
 flowchart TB

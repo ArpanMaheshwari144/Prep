@@ -54,9 +54,9 @@ Round me sabse pehle ye, phir FR / NFR isi se.
  4b  owner server kaun                             ->  docId se ring pe baanto (consistent hashing)
  4c  badlaav doosre server tak kaise               ->  Redis pub/sub saare WebSocket server pe (fan-out)
  4d  ek doc pe 1000 log                            ->  OT sirf editors ka, viewer bas sunte (broadcast)
- 5   "Saved" dikhaya, DB se pehle server gira      ->  dabba + copy (Redis replica), copy likhe tab "Saved" (WAIT)
+ 5   "Saved" dikhaya, DB se pehle server gira      ->  dabba + copy (Redis replica), copy likhe tab "Saved"
  5b  maalik server gira                            ->  standby owner, state Redis buffer + DB se
- 5c  dabba + copy dono gire                        ->  disk pe bhi (Redis AOF); phir bhi gire to kuch second chhoot
+ 5c  dabba + copy dono gire                        ->  disk pe bhi; phir bhi gire to kuch second chhoot
  5d  "Saved" se pehle Redis gira                   ->  bhejne wala op id se dobara bheje (1b wala niyam)
  5e  poore data center ki bijli gayi               ->  copy doosre shehar (multi-region)
  5f  Redis gira, thodi der kahan                   ->  server ke local me rakho, phir Redis me (temp local buffer)
@@ -299,7 +299,7 @@ Upar se aajkal Docs me har likhne wale ki rang wali vertical line (cursor) dikht
 
 Use ek chhoti memory me likh de. Chal maan le mere paas ek dabba hai, us dabbe me saari information store kar raha. Kal wo dabba mar jaaye ya gir jaaye, to us dabbe ki ek aur copy bana dunga. Ya main dabbe ko bolunga: ye meri information tu bhi store kar le. Kal mujhe kuch ho jaaye to tu hai, tujhe kuch ho jaaye to main hoon.
 
-*Technical me:* "ek dabba, saari information store" = Redis buffer, "us dabbe ki ek aur copy" = Redis ki copy (replica), "Saved" tab jab copy ne bhi likh liya (Redis copy apne aap thodi der baad likhti; "copy ne bhi likh liya" pakka karne ke liye WAIT); "mujhe kuch ho to tu hai" = owner gira to naya owner usi copy se uthaaye. DB (Cassandra) me batch waise hi.
+*Technical me:* "ek dabba, saari information store" = Redis buffer, "us dabbe ki ek aur copy" = Redis ki copy (replica), "Saved" tab jab copy ne bhi likh liya; "mujhe kuch ho to tu hai" = owner gira to naya owner usi copy se uthaaye. DB (Cassandra) me batch waise hi.
 
 **▸ Neeche gaye: maalik server gira**
 
@@ -311,7 +311,7 @@ Use ek chhoti memory me likh de. Chal maan le mere paas ek dabba hai, us dabbe m
 
 **Arpan:** Dabba apni disk pe bhi likh de, memory me bhi aur disk pe bhi; gire to disk se wapas aa jaayega, jaise Kafka me line disk pe rehti. Phir bhi sab gira diya to haan, kuch second ki lines chhoot sakti hain, user dobara likh lega. Aisa sochenge to design hi nahi banega: poori consistency chahiye to 2 kyun, 500 copy rakho, aur 500 ka paisa bhi do.
 
-*Technical me:* "disk pe bhi likh de" = Redis AOF (persistence), "kuch second chhoot sakti" = chhota data loss window, trade-off: zyada durability = zyada copy / zyada paisa.
+*Technical me:* "disk pe bhi likh de" = dabba (Redis) memory ke saath disk pe bhi likhe, "kuch second chhoot sakti" = chhota data loss window, trade-off: zyada durability = zyada copy / zyada paisa.
 
 **▸ Neeche gaye: "Saved" se pehle Redis gira**
 

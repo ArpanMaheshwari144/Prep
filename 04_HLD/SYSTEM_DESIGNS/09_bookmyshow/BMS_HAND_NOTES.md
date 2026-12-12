@@ -65,7 +65,7 @@ saath me:
  6b3 fail ke baad seat kitni der                   ->  sirf popup ka time 1-2 min (Amazon cart), umar nahi badhate
  6b4 seedha doosre PSP pe kyun nahi                ->  paisa do baar kat sakta: pehla FAILED, der se kata to refund
  6c  back daba diya, baad me paisa kata            ->  poll + webhook; der se kata = REFUND_PENDING + refund API
- 6c2 kitni der baad kat-ta, pata kaise             ->  alag column "kitni der baad kata" (late debit, roz ka pattern)
+ 6c2 kitni der baad kat-ta, pata kaise             ->  "kitni der baad kata" likh lo (late debit, roz ka pattern)
  6c3 GPay ka apna gola, user ne app band kiya      ->  popup hamesha (backend app nahi dekhta); popup timer = seat umar
  6c4 paisa 1 ghante baad kata, user app me nahi    ->  DB me likho, Razorpay se refund; agli baar app khole tab batao
  6d  SUCCESS likha, ticket se pehle server gira    ->  SUCCESS + parchi ek saath (outbox, DB table) + relay
@@ -362,7 +362,7 @@ Baad me paisa kata to Razorpay event bhejega; table me alag column "kitni der ba
 
 Isse roz ka pattern dikhega (10 me se 5 user ke har baar 2 minute baad kate).
 
-*Technical me:* "chhotu poochhe" = status polling, "Razorpay khud bataye" = webhook; "kitni der baad kata" = late debit column (reconciliation).
+*Technical me:* "chhotu poochhe" = status polling, "Razorpay khud bataye" = webhook; "kitni der baad kata" = late debit likh lo (reconciliation).
 
 **▸ Neeche gaye (UPI app ka apna gola, user back daba de to)**
 

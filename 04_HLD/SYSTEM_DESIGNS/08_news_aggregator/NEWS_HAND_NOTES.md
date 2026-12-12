@@ -24,9 +24,9 @@ Round me sabse pehle ye, phir FR / NFR isi se.
                            v            v             v
                 +----------------+ +-----------+ +---------------+
                 | DB: khabar     | | Redis:    | | Elasticsearch |
-                | Postgres ->    | | har       | | (search)      |
-                | likhai badhi   | | category  | +---------------+
-                | to Cassandra   | | ki parchi |
+                | (Postgres)     | | har       | | (search)      |
+                |                | | category  | +---------------+
+                |                | | ki parchi |
                 +----------------+ +-----------+
                    |                    ^
      saal purani -> S3 archive          |

@@ -54,9 +54,9 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
  4b  owner server kaun                             ->  docId se ring pe baanto (consistent hashing)
  4c  badlaav doosre server tak kaise               ->  Redis pub/sub saare WebSocket server pe (fan-out)
  4d  ek doc pe 1000 log                            ->  OT sirf editors ka, viewer bas sunte (broadcast)
- 5   "Saved" dikhaya, DB se pehle server gira      ->  dabba + copy (Redis replica), copy likhe tab "Saved" (WAIT)
+ 5   "Saved" dikhaya, DB se pehle server gira      ->  dabba + copy (Redis replica), copy likhe tab "Saved"
  5b  maalik server gira                            ->  standby owner, state Redis buffer + DB se
- 5c  dabba + copy dono gire                        ->  disk pe bhi (Redis AOF); phir bhi gire to kuch second chhoot
+ 5c  dabba + copy dono gire                        ->  disk pe bhi; phir bhi gire to kuch second chhoot
  5d  "Saved" se pehle Redis gira                   ->  bhejne wala op id se dobara bheje (1b wala niyam)
  5e  poore data center ki bijli gayi               ->  copy doosre shehar (multi-region)
  5f  Redis gira, thodi der kahan                   ->  server ke local me rakho, phir Redis me (temp local buffer)
@@ -370,14 +370,14 @@ jaun ya tabiyat kharab ho to thode din tu sambhal lena, tu meri copy hai. Aur do
 **Asli naam (maalik gira):** standby owner, state Redis buffer + DB se.
 
 **Asli naam:** ek dabba, saari information store = Redis buffer, us dabbe ki ek aur copy = Redis ki copy (replica),
-"Saved" tab jab copy ne bhi likh liya (Redis copy apne aap thodi der baad likhti; "copy ne bhi likh liya" pakka karne ke liye WAIT); mujhe kuch ho to tu hai = owner gira to naya owner usi copy se uthaaye. DB
+"Saved" tab jab copy ne bhi likh liya; mujhe kuch ho to tu hai = owner gira to naya owner usi copy se uthaaye. DB
 (Cassandra) me batch waise hi.
 
 **Maan lo dabba aur copy dono gir gaye, batch abhi DB me nahi gaya:** dabba memory ke saath apni disk pe bhi likhe, gire
 to disk se wapas (Kafka jaisa, line disk pe). Phir bhi sab gira to kuch second ki lines chhoot sakti hain, user dobara
 likh lega. Aisa sochenge to design hi nahi banega: poori consistency chahiye to 2 kyun, 500 copy rakho, aur 500 ka
 paisa bhi do.
-**Asli naam:** disk pe bhi = Redis AOF (persistence), kuch second chhoot = chhota data loss window, durability vs cost trade-off.
+**Asli naam:** disk pe bhi = dabba (Redis) memory ke saath disk pe bhi likhe, kuch second chhoot = chhota data loss window, durability vs cost trade-off.
 
 **Aur neeche ("Saved" se pehle Redis gira):** Saved se pehle Redis gira to bhi kho nahi jaata, bhejne wale ke paas op id hai, Redis aaye to wahi dobara bhej dega; dobara aaya to 1b wala niyam.
 **Asli naam:** bina ack ke op dobara bhejo, op id se idempotency.

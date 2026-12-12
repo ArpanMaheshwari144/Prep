@@ -35,7 +35,7 @@ saath me:
  5   naam badla, cache me purana "Ravi"            ->  pehle parchi kaato, phir DB; chhed = sync job + lamba TTL
  5b  TTL, delete, sync job: kaunsa                 ->  teen raaste (TTL / delete / sync job), jagah dekh ke chuno
  5c  pehle DB phir kaato, ulta kyun nahi           ->  chhed chhota; kaatna fail to retry; pakka = version / lock
- 5d  1 TB me sync job kaunsi key dekhe             ->  pichhle ghante ki update (updated_at index), window chhoti-badi
+ 5d  1 TB me sync job kaunsi key dekhe             ->  sirf pichhle ghante me badli row, window chhoti-badi
  5e  naam badla, turant khola, purana dikha        ->  naam 30 sec, photo 10-30 min (per-key TTL)
  6   Priya viral, 10,000 miss, sab DB pe           ->  ek chhotu jaaye, baaki ruko (single flight); backup bheed se ek
  6b  aur raaste?                                   ->  do chhotu, hot key lambi umar, 3 copy alag expire (TTL jitter)
@@ -213,7 +213,7 @@ Wo bhi chalta hai, beech ka chhed thoda chhota hota hai, par chhed wahan bhi hai
 
 **Arpan:** Wahi key dekho jo update hui, baaki se lena-dena nahi. Ek saath 1 TB update nahi hota. Sync job ko time de do: pichhle ek ghante me kaunsi row update hui, sirf unki parchi DB se milao. Phir agla ghanta. Dikkat lage to 2-3 ghante ya ek din ka kar do.
 
-*Technical me:* "pichhle ghante me update hui" = DB me updated_at pe query (index), sirf un key ka cache milao / theek karo; "time badha do" = window chhoti-badi.
+*Technical me:* "pichhle ghante me update hui" = sirf un badli row ki key ka cache milao / theek karo; "time badha do" = window chhoti-badi.
 
 **Ek aur jawab (Arpan, round):** LRU se alag hai TTL: Ravi ne DB me naam badla, par cache me abhi bhi purana naam pada hai; thodi der purana dikhega (isliye NFR me "thoda purana chalega"), phir TTL se apne aap hat jaayega, mujhe kuch nahi karna; agli request DB se naya naam laake cache me rakhegi, phir saari request cache pe jaayengi.
 *Technical me:* purana khud hate = TTL.
@@ -287,7 +287,7 @@ Range ke andar wala, jaise 500, nahi mila to null de do; null ka kya karna wo us
 
 **Arpan:** Beech ki row delete ho gayi (user ne account hataya, ya save fail hua to number chhoot gaya) to ye normal hai, galti nahi; wahi null wala raasta, parchi pe "500 = null".
 
-*Technical me:* auto-increment, isliye range check chalta; beech ka delete = normal gap (wahi null wala raasta).
+*Technical me:* beech ka delete = normal gap (wahi null wala raasta).
 
 
 ████████████████████████████████████████████████

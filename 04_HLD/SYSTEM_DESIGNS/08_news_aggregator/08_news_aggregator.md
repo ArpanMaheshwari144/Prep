@@ -23,9 +23,9 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
                            v            v             v
                 +----------------+ +-----------+ +---------------+
                 | DB: khabar     | | Redis:    | | Elasticsearch |
-                | Postgres ->    | | har       | | (search)      |
-                | likhai badhi   | | category  | +---------------+
-                | to Cassandra   | | ki parchi |
+                | (Postgres)     | | har       | | (search)      |
+                |                | | category  | +---------------+
+                |                | | ki parchi |
                 +----------------+ +-----------+
                    |                    ^
      saal purani -> S3 archive          |

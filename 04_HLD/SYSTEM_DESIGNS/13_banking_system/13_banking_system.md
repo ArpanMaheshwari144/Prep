@@ -43,10 +43,10 @@ saath me:
  3c  1 crore transfer, sab ek line me              ->  sirf takrane walon ka group (per-account lock), counter pool
  3d  Netflix + UPI alag server pe                  ->  sticky nahi; lock lagao, ek-ek karke (SELECT FOR UPDATE)
  4   "500 mile hi nahi", saabit kaise              ->  alag diary, kaato mat (ledger, double-entry +500 / -500)
- 4b  ledger kaunsi dikkat solve karta              ->  audit record; RBI ko DB nahi, ledger ki copy
- 4c  ledger kahan, RBI ko kya                      ->  usi DB ki table, balance ke saath ek commit; RBI format report
+ 4b  ledger kaunsi dikkat solve karta              ->  audit record (append-only audit trail)
+ 4c  ledger kahan, RBI ko kya                      ->  usi DB ki table, balance ke saath ek commit
  5   khabar dene se pehle bijli gayi               ->  likh lo (outbox = DB table, relay)
- 5b  outbox me kya likha                           ->  row "sms_sent = false", relay bheje + true (at-least-once)
+ 5b  outbox me kya likha                           ->  outbox row, relay bheje + nishaan lagaye (at-least-once)
  6   salary ka din, line sadak tak                 ->  10 counter + LB; dheema chalega, galat nahi (CP)
  7   register jal gaya                             ->  laptop pe copy, ghar le jaao (replica, Multi-AZ)
  7b  laptop pe shaam ko ek baar save               ->  likhte hi turant copy, tabhi pakka (sync replica)
@@ -61,8 +61,8 @@ saath me:
 10b  milaan me farak mila                          ->  raat ki job replica pe, jod = 0; farak = alert + account roko
 11   5 saal ki line roz jodna bhaari               ->  mahine-mahine tod do (partition) + mahine ka total (snapshot)
 12   almari me jagah nahi, 10 saal                 ->  head office bhejo (S3 archive)
-13   godown me -500 ko -50                         ->  kai copy milao + version lock (S3 Object Lock)
-13b  godown me koi bhi ghuse                       ->  pehla taala ijazat (IAM), andar wale ko Object Lock
+13   godown me -500 ko -50                         ->  kai copy milao + version lock (koi badal na sake)
+13b  godown me koi bhi ghuse                       ->  pehla taala ijazat (access control), andar wale ko lock
 14   31 March 1 crore ek saath                     ->  pehle se bana ke rakho (precompute, batch job)
 15   28 Feb ka transaction der se aaya             ->  nayi statement (revised) ya thodi der se banao (cutoff + grace)
 16   chhotu aadha kaam karke gira                  ->  wahin se utha le (checkpoint, idempotency)
@@ -255,7 +255,7 @@ ke liye. Dono usi transaction me likhe jaate hain, ledger isi DB ki ek alag tabl
 apna audit milaate. **Asli naam:** append-only audit trail.
 
 **Aur neeche (ledger kahan, RBI ko kya):** Ledger koi alag duniya nahi, isi DB me ek alag table hai, aur balance ke saath usi commit me likhi jaati hai. RBI ko na DB ki copy dete, na seedha +500 / -500 wali line; jaise teacher batata hai assignment kaisa banna chahiye, waise RBI ki guideline hoti hai, aur us format ki report ledger se bana ke dete hain.
-**Asli naam:** ledger = usi DB me append-only table, same transaction; RBI report ledger se, RBI ke format me.
+**Asli naam:** ledger = usi DB me append-only table, same transaction.
 
 ```mermaid
 flowchart TB
@@ -282,8 +282,8 @@ chali gayi: ladke ko pata hi nahi ki kisko khabar deni hai. Jo kisi ko yaad nahi
 yahan likh rahe hain kyunki mujhe kal yaad nahi hoga, same to same cashier ke saath hai. Ab cashier kabhi bhi aaye ya
 jaaye, wo likha hai, agli baar koi bhi ladka aayega to wo pahuncha hi dega.
 
-**Asli naam:** likh lo = outbox (hamare DB ki table: khabar paise ke saath usi transaction me, `sms_sent = false`; bijli gaye to bhi row bachi), ladka = relay (outbox se utha
-ke SMS Service ko bheje, gaya to `sms_sent = true`, SMS gira to dobara try). Transfer SMS pe nahi atakta, aur SMS khota
+**Asli naam:** likh lo = outbox (hamare DB ki table: khabar paise ke saath usi transaction me, outbox row; bijli gaye to bhi row bachi), ladka = relay (outbox se utha
+ke SMS Service ko bheje, gaya to row pe nishaan, SMS gira to dobara try). Transfer SMS pe nahi atakta, aur SMS khota
 bhi nahi.
 
 ```mermaid
@@ -463,7 +463,7 @@ flowchart TB
 
 **Arpan:** Redis rakhna sahi, har baar balance DB se nahi la sakte. Koi din me 10 baar balance dekhe to 10 query maarne ka kya fayda. Update aaye to cache invalidate karo, cache khaali, khatam; phir DB me transaction, phir naya balance Redis me rakh do, agli request cache se hit. Balance har pal thodi badalta, isliye ye chal jaata. 30 sec baad TTL udega, dobara bharega. Padhna zyada ho to cache lagao, likhna zyada ho to Redis ka fayda nahi; banking me dono hain, par balance dekhne wale bahut zyada. 30-40 lakh me 15 lakh roz sirf balance dekhte, wo Redis se gaye to din me 15 lakh query DB pe kam. 1 tareekh ko 1 lakh me se 70 hazaar sirf salary dekhne aaye to 70 hazaar query DB pe kyun; Redis me rakho, wahin se do. Kuch log kahenge primary se padh lo; AWS RDS ke liye ye kuch nahi, par wo kaam karna hi kyun.
 
-*Technical me:* "pehle cache khaali, phir DB, phir naya cache me" = write pe cache invalidation + refill (Spring me @CacheEvict / @CachePut jaisa) · "padhna zyada to cache" = read-heavy pe cache · TTL = safety · balance Redis me TTL = cache-aside.
+*Technical me:* "pehle cache khaali, phir DB, phir naya cache me" = write pe cache invalidation + refill · "padhna zyada to cache" = read-heavy pe cache · TTL = safety · balance Redis me TTL = cache-aside.
 
 **Maan lo interviewer bole "Redis ki zaroorat hi nahi, kyun le rahe ho?":**
 
@@ -573,10 +573,10 @@ isne chhedchhaad ki. Aur ek aur: version ka lock laga do, ki wo file koi change 
 na koi chhoo sakta, na chhed sakta, na badal sakta. Use taala maar do, wo chupchap wahin pada rahega.
 
 **Asli naam:** kai copy chhupa ke, milao = copies doosri jagah (doosra region) se chhedchhaad pakadna, version ka lock
-= versioning, kohinoor, koi badal na sake = S3 Object Lock (compliance mode, 10 saal, admin bhi badal ya mita na sake).
+= versioning, kohinoor, koi badal na sake = purana ledger badla na ja sake (write-once lock).
 
 **Aur neeche (godown ka pehla taala):** Pehla taala: godown me har koi nahi ghusega, sirf jiske paas ijazat hai. Par ijazat wala bhi badal sakta hai, isliye upar wala copies + version lock.
-**Asli naam:** pehle access control (IAM), andar wale ko Object Lock / versioning rokta.
+**Asli naam:** pehle access control, andar wale ko write-once lock / versioning rokta.
 
 ```mermaid
 flowchart TB
@@ -587,7 +587,7 @@ flowchart TB
         C3[("Copy 3: -500")]:::card
     end
     M["Saari milao: ek me hi -50,<br/>chhedchhaad pakdi"]:::good
-    K(["Kohinoor: version ka taala,<br/>koi badal na sake (Object Lock)"]):::pill
+    K(["Kohinoor: version ka taala,<br/>koi badal na sake (write-once lock)"]):::pill
     A --> C1
     C1 --> M
     C2 --> M

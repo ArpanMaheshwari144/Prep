@@ -33,7 +33,7 @@ saath me:
  1b  Order Service khud SMS, Fraud ko call         ->  ek dheema to sab dheema; beech me line (decouple)
  1c  app ke andar async thread kyun nahi           ->  thread gira to kaam gaya; Kafka disk pe + offset
  1d  RabbitMQ jaisi aam queue kyun nahi            ->  wahan padha to hata (ticket phaad); Kafka me khabar rehti
- 1e  Kafka kab nahi                                ->  jawab turant chahiye (REST); AWS pe broker / copy AWS ka (MSK)
+ 1e  Kafka kab nahi                                ->  jawab turant chahiye (REST)
  2   line me ek aadmi nikla, sab atke              ->  seat booked, wahi baithega (offset)
  2b  Fraud me bug, 2 din galat kaam                ->  khabar 7 din disk pe, bookmark 2 din peeche (replay)
  3   ek admin se nahi sambhal rahi                 ->  aur gate, har gate ki apni line (partition), gate hash se
@@ -212,7 +212,7 @@ Kafka mere liye ek aisa banda hai jo bheed ko kaabu karta hai. Stadium ke bahar 
 
 **Arpan:** Kafka AWS me hai to broker, copy sab AWS manage karega, hum nahi.
 
-*Technical me:* producer -> topic -> consumer (tube), in-process async thread = crash pe kaam gaya (durable nahi), RabbitMQ = padha to hata (ticket phaad), Kafka = log disk pe + offset, turant jawab chahiye = sync REST, managed Kafka (MSK) me broker / replica AWS ka kaam.
+*Technical me:* producer -> topic -> consumer (tube), in-process async thread = crash pe kaam gaya (durable nahi), RabbitMQ = padha to hata (ticket phaad), Kafka = log disk pe + offset, turant jawab chahiye = sync REST, managed Kafka.
 
 **Ek aur misaal (Arpan, 2-Dec round):** Kafka ek tube hai, beech ki line. Amazon pe order kiya to SMS, email, confirmation ke liye hum app pe baithe nahi rehte, wo peeche se aata rehta hai; wahi Kafka hai. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match hai, lakhon log ek gate pe: Kafka ne bola, line lagao.
 

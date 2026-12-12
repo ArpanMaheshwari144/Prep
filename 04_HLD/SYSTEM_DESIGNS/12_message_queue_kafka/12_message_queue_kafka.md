@@ -33,7 +33,7 @@ saath me:
  1b  Order Service khud SMS, Fraud ko call         ->  ek dheema to sab dheema; beech me line (decouple)
  1c  app ke andar async thread kyun nahi           ->  thread gira to kaam gaya; Kafka disk pe + offset
  1d  RabbitMQ jaisi aam queue kyun nahi            ->  wahan padha to hata (ticket phaad); Kafka me khabar rehti
- 1e  Kafka kab nahi                                ->  jawab turant chahiye (REST); AWS pe broker / copy AWS ka (MSK)
+ 1e  Kafka kab nahi                                ->  jawab turant chahiye (REST)
  2   line me ek aadmi nikla, sab atke              ->  seat booked, wahi baithega (offset)
  2b  Fraud me bug, 2 din galat kaam                ->  khabar 7 din disk pe, bookmark 2 din peeche (replay)
  3   ek admin se nahi sambhal rahi                 ->  aur gate, har gate ki apni line (partition), gate hash se
