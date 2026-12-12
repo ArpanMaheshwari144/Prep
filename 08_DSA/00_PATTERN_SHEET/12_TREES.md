@@ -537,6 +537,12 @@ upar SAME TREE ka bhai.
 > Aur pehli jodi kaun si, root khud, ya uske dono bachche?
 >
 > **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> Tera nikala: "beech me se cut karo to dono taraf same hona chahiye", bas Same Tree ka cross (left ka left vs right ka right).
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -776,6 +782,10 @@ upar DIAMETER ka bhai.
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `maxSum = 0` ([-3] pe galat) · arm seedha `left` / `right` (minus baah bhi li)
+>
+> 0 se clamp (`max(0, ...)`) dry run nahi kiya isliye nahi nikla, sheet se dekhna pada. Ye sochne se nahi, dry run se nikalta hai.
+>
+> Leaf ko recursion ke jawab se pehchaana, asli leaf check (`!root->left && !root->right`) nahi kiya: `5 -> 3`, target 5 pe galat true.
 >
 > </details>
 
@@ -1767,6 +1777,8 @@ upar KTH SMALLEST ka bhai.
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > sirf turant child se compare · `< mini || > maxi` (barabar bhi galat) · `solve(root, INT_MIN, INT_MAX)` ([2147483647] pe)
+>
+> Bahar-ki-window wali shart me `&&` / `||` me phisla (`[5,4,6,N,N,3,7]` pe: 3 right subtree me hai, par 5 se chhota -> false).
 >
 > </details>
 

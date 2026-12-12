@@ -495,6 +495,8 @@ upar ISLANDS ka bhai.
 >
 > `grid[i][j] == 0` bounds se pehle (bahar index padha)
 >
+> `ans = INT_MIN` se shuru kiya (aadat). Area kabhi minus nahi, `ans = 0` hi.
+>
 > </details>
 
 **CODE**
@@ -731,6 +733,8 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `word[i]` restore nahi (word bigad jaata) · `st.erase(beginWord)` nahi (begin dobara q me) · `q.push({beginWord, 0})` (begin bhi ek word)
+>
+> Grill me pehle backtracking dimaag me aaya. Par kam se kam kadam = level by level = BFS (hit -> hot -> dot ...).
 >
 > </details>
 
@@ -969,6 +973,8 @@ upar COURSE SCHEDULE ka bhai.
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `vector<int> ans(n, 0)` + `push_back` (size 2n, hamesha `{}`) · `priority_queue<int>` (max-heap) · `front()` (heap me `top()`)
+>
+> "4 5 0 1" socha: 1 tab hi aa sakta jab 4 AUR 3 dono ho chuke. Indegree 0 hone se pehle koi nahi nikalta.
 >
 > </details>
 
@@ -1324,6 +1330,8 @@ ans = dist [0,3,1,4]
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > heap me `{node, dist}` (node baar-baar khulta) · stale skip `wt >= dist[node]` (src khud skip, sab INF) · `dist[]` 0 se (relax kabhi sach nahi)
+>
+> Undirected graph me sirf `adj[u]` me daala, `adj[v]` me nahi ("ohhhh shit"). Haath se trace kiya tab pakda.
 >
 > </details>
 
