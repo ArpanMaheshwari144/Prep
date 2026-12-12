@@ -103,6 +103,8 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 >
 > put me key MILI, update kiya par `return` nahi (end pe duplicate node) · remove me `prev = prev->next` (NULL->next crash)
 >
+> Head pe jodne ka tareeka bhi nikala tha: `node->next = buckets[index]; buckets[index] = node;` ("main ulta soch raha tha, ab ye head bana"). Sheet ka code end pe jodta hai, dono chalte.
+>
 > </details>
 
 **CODE**

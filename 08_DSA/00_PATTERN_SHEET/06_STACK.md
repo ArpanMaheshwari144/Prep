@@ -293,6 +293,8 @@ upar NEXT GREATER ka bhai.
 >
 > `ans(n, -1)` · `temps[st.top()] <= temps[i]` (barabar garam nahi)
 >
+> Pehle `if` socha (ek hi baar pop). Par ek garam din aate hi peeche ke KAI din ek saath garam milte, isliye `while`.
+>
 > </details>
 
 **CODE**
@@ -855,24 +857,27 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > **Arpan bhai, sab bhool ja. Copy pe likh (har number = ek bar ki oonchai, har bar 1 chauda):**
 >
 > ```
-> heights :  2   4   2   1
+> heights :  2   1   5   6   2   3
 >
-> 4 |     #
-> 3 |     #
-> 2 | #   #   #
-> 1 | #   #   #   #
->   +-------------
->     0   1   2   3
+> 6 |             #
+> 5 |         #   #
+> 4 |         #   #
+> 3 |         #   #       #
+> 2 | #       #   #   #   #
+> 1 | #   #   #   #   #   #
+>   +-----------------------
+>     0   1   2   3   4   5
 > ```
 >
-> **Aankh se dekh:** sabse bada rectangle = 6 (index 0 se 2, oonchai 2 x 3 bar).
+> **Aankh se dekh:** sabse bada rectangle = 10 (index 2, 3 pe oonchai 5 x 2 bar).
 >
-> **Ab har bar ko us rectangle ki oonchai maan ke chal:**
+> **Ab 5 wale bar (index 2) pe khada ho, uski oonchai ki line dono taraf kheench:**
 >
 > ```
-> bar 1 (4)   left me pehla chhota: index 0   right me pehla chhota: index 2   -> beech sirf bar 1 -> 4 x 1 = 4
-> bar 0 (2)   left me koi nahi                right me pehla chhota: index 3   -> bar 0 se 2      -> 2 x 3 = 6
->             (index 2 ka 2 barabar hai, chhota nahi, rokta nahi)
+> left  me chala :  index 1 (oonchai 1) chhota          -> line yahin ruki
+> right me chala :  index 3 (6) bada, line chalti rahi
+>                   index 4 (2) chhota                  -> line yahin ruki
+> beech me       :  index 2, 3                          -> 5 x 2 = 10
 > ```
 >
 > **Pattern aaya?** Haan -> seedha code likh.

@@ -679,6 +679,8 @@ upar REMOVE ELEMENTS ka bhai (nakli head wala).
 >
 > `while` me `||` · `return dummy`
 >
+> Dono barabar (`1` aur `1`) pe fasa: shart me barabar wala case bhi lena padta (`<=`), warna ek hi list se aage nahi badhta.
+>
 > </details>
 
 **CODE**
