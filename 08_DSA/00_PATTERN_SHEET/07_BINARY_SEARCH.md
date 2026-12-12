@@ -1031,6 +1031,8 @@ upar SHIP ka bhai.
 >
 > `count = 0` (aakhri tukda chhoot jaata) · limit tootne pe `sum = 0` (todne wala number gayab)
 >
+> Grill me "lagaataar tukde" padh ke SW bol diya. Asli chaabi: sabse bade tukde ko CHHOTA karna (max ko minimize) = BS on answer.
+>
 > </details>
 
 **CODE**

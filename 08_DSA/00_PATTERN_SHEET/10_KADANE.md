@@ -411,6 +411,8 @@ upar / pichhle hisse ke MAX SUBARRAY ka bhai.
 >
 > all-negative pe bhi `max(maxK, total - minK)` (khaali tukda) · `[5,-3,5]` pe maxK = 10 socha (-3 skip) · minK prefix-sum se (min bhi Kadane)
 >
+> Tera jod: ye 1423 (max points from cards, L-k) jaisa hai: beech ka MIN nikaalo, to bahar wala apne aap MAX. Total me se min ghata diya.
+>
 > </details>
 
 **CODE**
