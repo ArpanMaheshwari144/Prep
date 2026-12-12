@@ -255,6 +255,21 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 
 
 
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PREFIX + MAP (ginti)  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Subarray Sums Divisible by K -> Count Subarrays with XOR.**
+> (03 HASHING ke Subarray Sum = K ka hi saancha, bas KEY badli)
+> Saancha (tera hi code):
+> ```
+> div by k   mp[0] = 1;   sum += it;   int rem = ((sum) % k + k) % k;   count += mp[rem];   mp[rem]++;
+> xor        mp[0] = 1;   xorr ^= it;   count += mp[xorr ^ k];   mp[xorr]++;   <- upar wala, + ki jagah ^
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
+
+
 ████████████████████████████████
 
 ### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)
@@ -422,6 +437,15 @@ int subarrayXorK(vector<int> &nums, int k) {
 
 **Milte-julte (mann ho to):** LC-1442 Count Triplets That Can Form Two Arrays of Equal XOR
 
+
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: PREFIX + MAP (ginti)  ────────────</b></p>
+
+<br>
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): neeche ke dono, har ek ki apni alag trick ──
 
 
 ████████████████████████████████

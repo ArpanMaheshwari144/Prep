@@ -5,6 +5,9 @@
 > Bound ki ungli table + "pehle khatam / baad shuru" = [03_TRICKS](00_SHURUAAT/03_TRICKS.md). Pehchaan ka tareeka = [02_BRUTE](00_SHURUAAT/02_BRUTE.md).
 > Pehla sawaal: MAXIMUM TEAM SIZE (Walmart OA). Aur aise sawaal aayein to yahin judenge.
 
+#### ── AKELA SAWAAL (koi parivaar nahi): sort + lower / upper bound se ginti ──
+
+
 ████████████████████████████████
 
 ### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)

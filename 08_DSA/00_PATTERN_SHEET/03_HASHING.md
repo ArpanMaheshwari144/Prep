@@ -204,8 +204,21 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 
 ---
 
-#### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
+
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PARTNER PEHLE DEKHA? (check pehle, daalo baad)  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Two Sum -> Count Divisible Pairs.**
+> Saancha (tera hi code):
+> ```
+> two sum     if (mp.find(target - nums[i]) != mp.end()) return {mp[target - nums[i]], i};   mp[nums[i]] = i;
+> divisible   int rem = (((it % k) + k) % k);   count += mp[(k - rem) % k];   mp[rem]++;   <- upar wala, partner = (k - rem) % k
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 
 ████████████████████████████████
@@ -385,6 +398,15 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: PARTNER PEHLE DEKHA? (check pehle, daalo baad)  ────────────</b></p>
+
+<br>
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): dono me akshar ki ginti, par tareeka alag (++ / -- vs sorted key) ──
+
+
 ████████████████████████████████
 
 ### ▸ VALID ANAGRAM (LC-242)
@@ -537,6 +559,20 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 
 **Milte-julte (mann ho to):** LC-249 Group Shifted Strings
 
+
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PREFIX SUM + MAP  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Subarray Sum = K -> Longest Subarray Sum.**
+> Saancha (tera hi code):
+> ```
+> subarray k   mp[0] = 1;    sum += nums[i];   count += mp[sum - k];   mp[sum]++;
+> longest      mp[0] = -1;   if (mp.count(sum - k)) ans = max(ans, i - mp[sum - k]);   if (!mp.count(sum)) mp[sum] = i;   <- upar wala, ginti ki jagah PEHLA index
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 
 ████████████████████████████████
@@ -737,6 +773,15 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 
 **Milte-julte (mann ho to):** LC-525 Contiguous Array
 
+
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: PREFIX SUM + MAP  ────────────</b></p>
+
+<br>
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): neeche ke teeno, har ek ki apni alag trick ──
 
 
 ████████████████████████████████

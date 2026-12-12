@@ -12,6 +12,9 @@
 
 
 
+#### ── AKELA SAWAAL (koi parivaar nahi): running min / running sum, Kadane ki neev ──
+
+
 ████████████████████████████████
 
 ### ▸ BUY/SELL STOCK (LC-121)
@@ -340,7 +343,6 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 
 ---
 
-#### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
 
 
