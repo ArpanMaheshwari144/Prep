@@ -127,7 +127,7 @@ Uska token ek line wala kar do. Jaise abhi number hai 9, to agla 10. Matlab ek l
 
 **Arpan:** Ek aur pehra laga do: DB me code pe unique constraint, "insert if not exist". Ye DB me apne aap atomic kaam hai, do baar same code likha hi nahi jaayega.
 
-*Technical me:* "insert if not exist" = unique index / constraint on code (counter ke upar aakhri pehra; Cassandra me ye INSERT ... IF NOT EXISTS).
+*Technical me:* "insert if not exist" = unique index / constraint on code (counter ke upar aakhri pehra).
 
 
 ████████████████████████████████████████████████
@@ -385,7 +385,7 @@ Ek counter ka chhotu bulaya: bhai chhotu sun, ye sab pagal hain, inki baat na su
 
 50 chhotu ko jaane ki zaroorat hi nahi, 50 ki jagah 1 chhotu bhi kaam kar lega. Ek information hi to laani hai yaar, 50 chhotu kyun bhejne? Ek chhotu jaayega, 50 ka apne aap update ho jaayega.
 
-*Technical me:* (yahan "counter" = counter wala, yaani hamara server; "chhotu" = us counter ka ladka.) "sabke saamne ek banda, sirf ek ladka" = distributed lock (saajha lock, Redis me ek key: SET NX + umar). Kadam 5 ka ladka sirf ek counter ka ho to 50 counter ke 50 ladke jaate, isliye lock saajha.
+*Technical me:* (yahan "counter" = counter wala, yaani hamara server; "chhotu" = us counter ka ladka.) "sabke saamne ek banda, sirf ek ladka" = distributed lock (saajha lock, Redis me ek key + umar). Kadam 5 ka ladka sirf ek counter ka ho to 50 counter ke 50 ladke jaate, isliye lock saajha.
 **Isi ki doosri kahani:**
 
 **Arpan:** 3-4 counter phans gaye to unke chhotu ko bol do: ek chhotu jaayega, information laake teeno chhotuon ke kaan me daal dega, wo apne register me khud update kar lenge; 3 chhotu ek saath nahi jaayenge. Waise 5-10 chhotu ek saath mote register pe jaayein to utna wo sambhal lega, AWS ke server itna sambhalte hain; dikkat ho tabhi.

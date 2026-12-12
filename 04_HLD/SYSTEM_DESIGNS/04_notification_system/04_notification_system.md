@@ -102,7 +102,6 @@ API
 POST /order                       ghatna (order) -> DB + outbox (Order Service)
 GET  /users/{id}/preferences      pasand: SMS / email / push, unsubscribe
 PUT  /users/{id}/preferences      pasand badlo / unsubscribe
-POST /provider/sms                bahar ki SMS company ko bhejna (worker)
 POST /webhook/delivery            company batati: sent / fail (kadam 7)
 ```
 
@@ -189,13 +188,13 @@ Dobara chala, Kafka ne wahi khabar phir di, SMS do baar. OTP ya "5000 debited" p
 parchi rakh lo apne paas. Kaam ho gaya to likh liya aur kahin rakh liya. 10 din baad wahi khabar dobara aayi, parchi
 dekhi: ye to ho chuka, chhod do. Kabhi bhi kuch ho jaaye, parchi hai.
 
-**Asli naam:** parchi = idempotency. Khabar ki id (jaise 999:sms) ka "ho gaya" record Tracking DB me (id pe unique: Postgres me unique constraint, Cassandra me `IF NOT EXISTS`; wahi row jisme baad me ACCEPTED / DELIVERED), bhejne se
+**Asli naam:** parchi = idempotency. Khabar ki id (jaise 999:sms) ka "ho gaya" record Tracking DB me (id pe unique; wahi row jisme baad me ACCEPTED / DELIVERED), bhejne se
 pehle check, mila to skip. Ek chhoti khidki fir bhi bachti: SMS chala gaya aur "ho gaya" likhne se pehle hi crash, to wo
 ek baar dobara ja sakta. Parchi is khidki ko bahut chhota kar deti, poora band nahi karti; ye kabhi-kabhar wala dohra
 maan ke chalte.
 
 **Parchi kahan:** Redis me map jaisa, chhota TTL; map me hai to skip. **Maan lo Redis gira:** replica, aur DB me event id pe unique constraint (dobara aaya to DB reject); Redis sirf tez raasta, single point of failure nahi.
-**Asli naam:** Redis SET NX + TTL, DB me event id pe unique constraint (asli pehra; Cassandra ho to IF NOT EXISTS).
+**Asli naam:** Redis me key + TTL (pehle se hai to skip), DB me event id pe unique constraint (asli pehra).
 
 **Maan lo worker ne Kafka se OTP uthaya aur bhejne se pehle hi gir gaya:** Kafka ek surang hai, use nahi pata andar ki bike ka kya hua; wo kahin aur kuch likhta nahi, bas log rakhta hai. Worker OTP uthaye, bheje, TAB commit kare. Beech me gira to commit hua hi nahi, Kafka wahi OTP agle worker ko de dega. Ek aur raasta: DB me `sent = false / true`, chhotu der se false wale dobara bheje.
 **Asli naam:** Kafka broker sirf log rakhta (bahar call nahi) · offset commit processing ke BAAD (at-least-once) · do baar gaya to parchi (idempotency) · chhotu = reconciliation job.
@@ -287,7 +286,7 @@ Aur pakka ek hi OTP chahiye to company se terms me tay: "30 second me nahi bheja
 aur hume fail wapas bata do", phir hum turant doosri company pe.
 **Asli naam:** SLA + timeout threshold, failover, idempotent OTP (same code dono SMS me), priority ke hisaab se retry;
 ek hi OTP chahiye = message validity period (TTL) + failure callback. Par ye rok sirf
-company ki line tak: SMS Jio / Airtel tak chala gaya to wapas nahi; isliye "ek hi code" bhi saath.
+company ki line tak; isliye "ek hi code" bhi saath.
 
 ```mermaid
 flowchart TB

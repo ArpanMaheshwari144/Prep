@@ -97,7 +97,6 @@ NFR  S  Diwali pe ~3,000 / sec, ek register nahi jhelega
      CAP  C > A: galat hisaab se behtar thoda dheema ya kuch der band
      L  user gola zyada der na dekhe: PSP chup to fail dikhao, kata to wapas
      D  har paisa trace ho, kabhi gayab na dikhe
-     PSP ka andar = hamare haath me nahi, NFR nahi
 ```
 
 Pehle sawaal: dono khaate ek jagah ya alag? (ek = seedha transaction, alag = saga; hamara alag, kadam 7, 9, 11) · PSP (Razorpay jaisa) ka timeout kitna? · credit card scope se bahar
@@ -352,7 +351,7 @@ liye the, ise wapas kar raha hoon, aur sab wapas paise bhej dunga.
 Aur neeche (wallet se 2000 Ravi ke ICICI me, ICICI ne FAILED bola): Wallet (hamara DB) aur ICICI alag-alag,
 to ek transaction nahi ban sakta: saga, payment nahi hua to peeche jaate-jaate sab rollback. Agar dono ek hi jagah
 hote (jaise dono HDFC me), tab ek transaction, fail hua to apne aap rollback.
-**Asli naam:** ek DB ke andar = @Transactional / ACID rollback, alag DB = saga (compensation).
+**Asli naam:** ek DB ke andar = ek transaction / ACID rollback, alag DB = saga (compensation).
 
 ```mermaid
 flowchart TB

@@ -195,7 +195,7 @@ S3 ko bol do: "jab file aa jaaye, mujhe bata dena". Hum DB me mark kar denge aur
 
 **Arpan:** Do baar aa sakta hai, koi dikkat nahi. Parchi rakho: is file ka kaam ho gaya, likh liya; dobara aaya to dekha ho gaya, chhod do. Ulta aaya to dekho kaunsa naya hai, purana aaya to chhod do.
 Maan lo resume me v1 phir v2 aaye aur event ulte pahunche. Arpan: Apna thappa lagao, pehli = current, doosri = updated. V1 / V2 ke naam se nahi, apne thappe se faisla; purana thappa baad me aaya to phenk do.
-S3 ka event kabhi do baar ya ulte kram me aa sakta (AWS docs).
+S3 ka event kabhi do baar ya ulte kram me aa sakta.
 
 *Technical me:* "parchi" = idempotency (file id + version pe ek hi baar), "kaunsa naya" / "apna thappa" = S3 event ka `sequencer` ya hamara version number (bada = baad wala, usi file ke liye).
 

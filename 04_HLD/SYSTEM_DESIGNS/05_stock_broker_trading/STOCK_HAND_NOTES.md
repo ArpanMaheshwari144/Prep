@@ -13,7 +13,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 ```
 +-------------+     +-----+     +--------------------------------+
 | Arpan / Ravi| --> | LB  | --> | order server (IndMoney, kai)   |
-| (app, KYC)  |     +-----+     | paisa / share hold             |
+| (app)       |     +-----+     | paisa / share hold             |
 +-------------+                 | idempotency key                |
        ^                        +--------------------------------+
        |                                       |   (ek aur raasta: IPO bheed pe yahan Kafka, peeche worker)

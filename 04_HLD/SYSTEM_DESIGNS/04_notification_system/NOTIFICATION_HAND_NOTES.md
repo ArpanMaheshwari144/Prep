@@ -103,7 +103,6 @@ API
 POST /order                       ghatna (order) -> DB + outbox (Order Service)
 GET  /users/{id}/preferences      pasand: SMS / email / push, unsubscribe
 PUT  /users/{id}/preferences      pasand badlo / unsubscribe
-POST /provider/sms                bahar ki SMS company ko bhejna (worker)
 POST /webhook/delivery            company batati: sent / fail (kadam 7)
 ```
 
@@ -160,7 +159,7 @@ Parchi rakh le apne paas. Ye kaam ho gaya, to maine likh liya aur likh ke kahin 
 
 **Arpan:** Replica laga sakte hain, aur DB me bhi unique constraint hai: event id pe unique daal do, event ho gaya to dobara process nahi hoga, DB dekh ke reject kar dega. Redis yahan sirf fast raasta hai, single point of failure nahi; wo gira to DB hai.
 
-*Technical me:* "map me hai to skip" = Redis SET NX eventId + chhota TTL, "DB me unique" = event id pe unique constraint (asli pehra), Redis = tez pehli jaanch.
+*Technical me:* "map me hai to skip" = Redis me eventId ki key + chhota TTL, "DB me unique" = event id pe unique constraint (asli pehra), Redis = tez pehli jaanch.
 
 **▸ Maan lo worker ne Kafka se Arpan ka OTP uthaya aur bhejne se pehle hi gir gaya.**
 

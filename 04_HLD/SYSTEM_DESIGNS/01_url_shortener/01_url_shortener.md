@@ -118,7 +118,7 @@ code mil sakta, har baar DB me jaanchna padta; counter me ye dikkat hi nahi.
 
 **Maan lo do log ek hi pal me aayein:** upar se ek pehra aur: DB me code pe unique, "insert if not exist", jo DB me
 apne aap atomic hai.
-**Asli naam:** unique index / constraint on code (Cassandra me ye INSERT ... IF NOT EXISTS).
+**Asli naam:** unique index / constraint on code.
 
 **Maan lo do log same lamba link chhota karein (Delhi, Mumbai):** dono ko alag code, ek ke do link chalte, dikkat nahi;
 counter aage hi chalega.
@@ -472,7 +472,7 @@ doosra, phir thoda zyada ruk ke teesra, 1, 2, 4 sec; bombard nahi). Jitter = upa
 
 **Maan lo 50 counter, har counter wale ne apna ladka bheja, mote register pe 50 ladke:** saamne ek banda sabko rokta,
 sirf ek ladka jaata, ek hi information to laani hai.
-**Asli naam:** distributed lock (saajha lock, Redis me ek key: SET NX + umar); kadam 5 ka ladka ek counter ka ho to 50 ladke jaate.
+**Asli naam:** distributed lock (saajha lock, Redis me ek key + umar); kadam 5 ka ladka ek counter ka ho to 50 ladke jaate.
 **Isi ki doosri kahani:** 3-4 counter phans gaye to ek chhotu jaaye, information laake baaki chhotuon ke kaan me daal de, wo apne register me khud update kar lein; 3 chhotu ek saath nahi jaayenge.
 **Asli naam:** request coalescing (ek fetch, baaki ko wahi jawab), saajha lock ke saath.
 
