@@ -88,7 +88,7 @@ API     POST /route                 -> { from: (lat, long), to: (lat, long) }
         GET  /tile/{zoom}/{x}/{y}   -> screen pe dikhne wale tukde (CDN se)
 
         (phone -> Google: har kuch sec location + speed = lagaataar baat, alag API nahi)
-        (offline map download alag cheez, design me nahi)
+        (offline map: area ka graph + shortcut CDN se phone pe, 0a)
 ```
 
 ---
