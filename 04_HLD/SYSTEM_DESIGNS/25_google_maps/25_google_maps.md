@@ -109,6 +109,8 @@ chauraahon / shortcut pe chalo, beech me milo. Aadhe Bangalore ki jagah kuch haz
 
 **Ek aur misaal (Arpan, 12-Dec round):** main roz wahi 10 km jaata hoon, to har baar poora algorithm kyun chale? A se seedha B mat dekho. Beech me ek point Z maan lo: A se Z ka raasta aur Z se B ka raasta pehle se bana ke rakho, to A se B jud gaya. Google ko poora raasta nahi, chhote hisse dekhne hain, aur wo hisse pehle se bane hon.
 
+**Ek aur jawab (Arpan, 12-Dec round), pehle se bana maal kahan:** sadak kal bhi 4 km thi, aaj bhi, parson bhi; raaton-raat nahi badalti. To jo nahi badalta (sadak, doori, shortcut) wo ek baar bana ke CDN se phone tak bhej do, har baar server pe calculate mat karo. Google ke **offline maps** yahi karte: area download, poora raasta usi area me ho to phone khud raasta nikaal leta. Jo har minute badalta (jam, ETA, "10 min faster" wala doosra raasta) wo live wazan se server pe; offline me Google bhi traffic aur alternate route nahi deta ([Google Maps Help](https://support.google.com/maps/answer/6291838)). Roz ka pattern (shaam 6 baje yahan jam) bahut saare purane data se AI pehle se nikaal ke rakhta.
+
 ```mermaid
 flowchart LR
     X["Seedha Dijkstra:<br/>paani jaisa chaaron taraf,<br/>aadha shehar ghooma"]:::bad
