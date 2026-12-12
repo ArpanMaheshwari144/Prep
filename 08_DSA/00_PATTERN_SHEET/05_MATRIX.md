@@ -17,8 +17,22 @@
 
 ---
 
-#### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni index-navigation) ──
 
+
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ROW / COL KE DO ARRAY (2 pass)  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Set Matrix Zeroes -> Count Servers That Communicate.**
+> (pass-1 me har row / col ka hisaab do array me, pass-2 me usse faisla)
+> Saancha (tera hi code):
+> ```
+> set zeroes     if (matrix[i][j] == 0) { zeroRow[i] = 0; zeroCol[j] = 0; }   ...   if (zeroRow[i] == 0 || zeroCol[j] == 0) matrix[i][j] = 0;
+> count servers  if (grid[i][j] == 1) { rowCount[i]++; colCount[j]++; }   ...   if (grid[i][j] == 1 && (rowCount[i] > 1 || colCount[j] > 1)) count++;   <- upar wala, MARK ki jagah COUNT
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 
 ████████████████████████████████
@@ -198,6 +212,15 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ROW / COL KE DO ARRAY (2 pass)  ────────────</b></p>
+
+<br>
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): top / bottom / left / right ki chaar deewar, har round andar khisko ──
+
+
 ████████████████████████████████
 
 ### ▸ SPIRAL MATRIX (LC-54)
@@ -316,6 +339,9 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 
 **Milte-julte (mann ho to):** LC-59 Spiral Matrix II · LC-885 Spiral Matrix III
 
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): ans[i][j] = matrix[j][i], naya col x row ──
 
 
 ████████████████████████████████
