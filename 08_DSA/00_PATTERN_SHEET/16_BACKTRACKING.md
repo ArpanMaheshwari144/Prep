@@ -163,6 +163,28 @@
 **CODE**
 ```cpp
 void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp) {
+    ans.push_back(temp);                    // HAR node = ek subset (alag base-case NAHI)
+    for (int i = index; i < nums.size(); i++) {   // index se: peeche wale dobara nahi
+        temp.push_back(nums[i]);            // CHOOSE
+        solve(nums, ans, i + 1, temp);      // EXPLORE: i+1 -> agla aage se
+        temp.pop_back();                    // UN-CHOOSE agle i se pehle: wahi jagah agle element ko mile
+    }
+}
+
+vector<vector<int>> subsets(vector<int> &nums) {
+    vector<vector<int>> ans;
+    vector<int> temp;  // ★ BAHAR banao, by-ref pass: helper me banate to har call naya
+    solve(nums, ans, 0, temp);              //   (ek SHARED path pe push / pop -> tabhi backtrack chalta)
+    return ans;                             // 2^n subsets
+}
+// tree [1,2,3]: har edge pe neeche jaate PUSH, wapas aate POP. undo na karo -> galat subset
+// ([1,2,3] -> pop3 -> [1,2] -> pop2 -> [1] -> loop aage +3 -> [1,3]). right side patli: node sirf aage pe branch
+```
+
+<details><summary>PURANA TAREEKA: lo / chhodo (ab nahi chalate, sirf yaad ke liye) (khol)</summary>
+
+```cpp
+void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp) {
     if (index >= nums.size()) {             // har element pe faisla ho gaya -> ek poora subset
         ans.push_back(temp);
         return;
@@ -172,16 +194,11 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
     temp.pop_back();  // ★ UN-CHOOSE, exclude se PEHLE: warna exclude me bhi chipka rehta
     solve(nums, ans, index + 1, temp);      // EXCLUDE: element chhod ke aage
 }
-
-vector<vector<int>> subsets(vector<int> &nums) {
-    vector<vector<int>> ans;
-    vector<int> temp;  // ★ BAHAR banao, by-ref pass: helper me banate to har call naya
-    solve(nums, ans, 0, temp);              //   (ek SHARED path pe push / pop -> tabhi backtrack chalta)
-    return ans;                             // 2^n subsets (har element in / out = power set)
-}
 ```
 
-<details><summary>RECURSION TREE (nums=[1,2]) (dry run ke baad khol)</summary>
+</details>
+
+<details><summary>RECURSION TREE purane lo / chhodo wale ka (nums=[1,2]) (khol)</summary>
 
 ```
 ── RECURSION TREE (nums=[1,2]) ── upar wale CODE ka: har element pe 2 raaste · ↓neeche = PUSH · ↑wapas = POP · RECORD sirf neeche (index >= n)
@@ -212,21 +229,6 @@ Isliye loop me doosri solve nahi likhte. Dono se wahi 8 subset.
 ```
 
 </details>
-
-```cpp
-// ALT FORM (start-loop), same output:
-void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp) {
-    ans.push_back(temp);                    // HAR node = ek subset (alag base-case NAHI)
-    for (int i = index; i < nums.size(); i++) {   // index se: peeche wale dobara nahi
-        temp.push_back(nums[i]);            // CHOOSE
-        solve(nums, ans, i + 1, temp);      // EXPLORE: i+1 -> agla aage se
-        temp.pop_back();                    // UN-CHOOSE agle i se pehle: wahi jagah agle element ko mile
-    }
-}
-// tree [1,2,3]: har edge pe neeche jaate PUSH, wapas aate POP. undo na karo -> galat subset
-// ([1,2,3] -> pop3 -> [1,2] -> pop2 -> [1] -> loop aage +3 -> [1,3]). right side patli: node sirf aage
-//   pe branch
-```
 
 **Milte-julte (mann ho to):** LC-1863 Sum of All Subset XOR Totals · LC-2044 Count Number of Maximum Bitwise-OR Subsets
 
@@ -377,21 +379,6 @@ upar COMBINATIONS ka bhai.
 
 **CODE**
 ```cpp
-void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp, int target) {
-    if (target < 0)
-        return;                             // overshoot: aage jaana bekaar (prune)
-    if (index >= nums.size()) {             // end pe check
-        if (target == 0)
-            ans.push_back(temp);
-        return;
-    }
-    temp.push_back(nums[index]);            // INCLUDE
-    solve(nums, ans, index, temp, target - nums[index]);   // ★ index SAME: yahi element dobara le sakte
-    temp.pop_back();                        // exclude se pehle undo: warna exclude path me bhi rehta
-    solve(nums, ans, index + 1, temp, target);   // EXCLUDE: is candidate ko ab chhod diya
-}
-
-// ALT FORM (for-loop), same output:
 void solve2(vector<int> &candidates, int target, vector<vector<int>> &ans, int index,
             vector<int> &temp) {
     if (target < 0)
@@ -408,8 +395,28 @@ void solve2(vector<int> &candidates, int target, vector<vector<int>> &ans, int i
 }
 // combinations se FARAK: (1) recurse 'i' na i+1 (2) base = target (0 = record, <0 = prune), size==k nahi
 // candidates positive -> target ghatta -> infinite nahi
-// caller: solve(nums, ans, 0, temp, target)  ya  solve2(candidates, target, ans, 0, temp)
+// caller: solve2(candidates, target, ans, 0, temp)
 ```
+
+<details><summary>PURANA TAREEKA: lo / chhodo (ab nahi chalate, sirf yaad ke liye) (khol)</summary>
+
+```cpp
+void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp, int target) {
+    if (target < 0)
+        return;                             // overshoot: aage jaana bekaar (prune)
+    if (index >= nums.size()) {             // end pe check
+        if (target == 0)
+            ans.push_back(temp);
+        return;
+    }
+    temp.push_back(nums[index]);            // INCLUDE
+    solve(nums, ans, index, temp, target - nums[index]);   // ★ index SAME: yahi element dobara le sakte
+    temp.pop_back();                        // exclude se pehle undo: warna exclude path me bhi rehta
+    solve(nums, ans, index + 1, temp, target);   // EXCLUDE: is candidate ko ab chhod diya
+}
+```
+
+</details>
 
 <details><summary>RECURSION TREE (candidates = [2,3,4], target = 6) (dry run ke baad khol)</summary>
 
