@@ -210,6 +210,12 @@ server gira kisi bhi beech  -> naya server likha hua padh ke wahi se aage
 
 *Technical me:* "atomic check then act" = key pe unique constraint (INSERT ... ek hi jeetega), doosri ko "process ho rahi / ho chuki" lautao.
 
+**▸ Maan lo ek wallet se do ALAG payment ek saath (600 me 500 + 500, alag key)**
+
+**Arpan (banking kadam 3, wahi dikkat):** Ise ek hi kram me kar lo, dekhna aur kaatna ek hi kram me. Jisne pehle 600 dekha, wo pehle kaat de; ab 100 bache, doosre ko 600 dikhne nahi chahiye.
+
+*Technical me:* alag key = unique constraint nahi rokega; ek query me check + kaato (`balance - 500 WHERE balance >= 500`) = row lock.
+
 
 ████████████████████████████████████████████████
 
