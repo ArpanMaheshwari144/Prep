@@ -12,7 +12,7 @@ batch me = [Kafka](../12_message_queue_kafka/12_message_queue_kafka.md) · pehle
 
 **Ek nazar: dhaancha + dikkat chain (round me sabse pehle ye, phir FR / NFR isi se):**
 ```
-                         POST /route (from, to)
+                         POST /route (from, to) -> LB
   +------------------+ ------------------------> +==== Google ka server (bahut saare, replica) =============+
   | Arpan ka phone   |                           | +-----------------+     +------------------------------+ |
   | (Whitefield)     | <------------------------ | | Route algo      | --> | Graph: chauraha + sadak      | |
@@ -27,13 +27,15 @@ batch me = [Kafka](../12_message_queue_kafka/12_message_queue_kafka.md) · pehle
   |                  |                  +-------+    | jodo, metro / jam alag,    |
   |                  |                               | + pichhle hafton ka pattern |
   |                  |   GET /tile/{zoom}/{x}/{y}    +----------------------------+
-  |                  | <------- CDN <------- S3 (pehle se bane tile)
+  |                  | <------- CDN <------- S3 (pehle se bane tile + area ka graph / shortcut = offline download)
   +------------------+
 
   phone ki location ---> +------------------------------+
                          | Naya raasta pakdo: traces se | ---> Graph me naya edge
                          | shak, satellite / bahut log  |
                          | = pakka                      |
+                         | (naya desh, bahut saara =    |
+                         |  Kafka workers)              |
                          +------------------------------+
 
  0a  har request pe aadha shehar ghoomna (Dijkstra)   ->  pehle se SHORTCUT, request pe sirf bade road (Contraction Hierarchies)
@@ -111,7 +113,7 @@ chauraahon / shortcut pe chalo, beech me milo. Aadhe Bangalore ki jagah kuch haz
 
 **Ek aur jawab (Arpan, 12-Dec round), pehle se bana maal kahan:** sadak kal bhi 4 km thi, aaj bhi, parson bhi; raaton-raat nahi badalti. To jo nahi badalta (sadak, doori, shortcut) wo ek baar bana ke CDN se phone tak bhej do, har baar server pe calculate mat karo. Google ke **offline maps** yahi karte: area download, poora raasta usi area me ho to phone khud raasta nikaal leta. Jo har minute badalta (jam, ETA, "10 min faster" wala doosra raasta) wo live wazan se server pe; offline me Google bhi traffic aur alternate route nahi deta ([Google Maps Help](https://support.google.com/maps/answer/6291838)). Roz ka pattern (shaam 6 baje yahan jam) bahut saare purane data se AI pehle se nikaal ke rakhta.
 
-Arpan: "har baari algorithm process thodi karega; ek baar bana ke CDN me daal diya, CDN se serve." Offline map aakhir me phone me rehta, par aata CDN se (YouTube ka download bhi phone me rehta, aata CDN se). Google andar kis CDN se bhejta, public nahi; ye hamara design.
+Arpan: "har baari algorithm process thodi karega; ek baar bana ke CDN me daal diya, CDN se serve." Offline map aakhir me phone me rehta, par aata CDN se (YouTube ka download bhi phone me rehta, aata CDN se).
 
 ```
 sadak-graph + shortcut (pehle se bana, roz nahi badalta)

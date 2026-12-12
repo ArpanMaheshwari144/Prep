@@ -86,7 +86,7 @@ GET  /route     raasta wapas; 2 raaste dikhaye to dono isi se aayenge
 
 Beech ki baat (yahan traffic hai to laal, ye raasta zyada jaata hai) API nahi:
 phone aur Maps lagaataar real time baat karte. Shayad WebSocket (chat jaisa).
-Offline map download alag cheez, us pe nahi gaye.
+Offline map: area ka graph + shortcut CDN se phone pe (0a, 12-Dec round).
 ```
 
 ████████████████████████████████████████████████
