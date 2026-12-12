@@ -118,6 +118,8 @@ saath" jaisa hi.
 `UPDATE stock SET qty = qty - 1 WHERE product = X AND godown = Y AND qty >= 1`. Ek row badli to order pakka, zero row
 badli to "out of stock".
 
+**Maan lo net dheema, Pay do baar daba, ginti do ghati (Arpan, 12-Dec):** "wahi key wali baat (idempotency key), payment me ho chuka": har Pay ke saath ek key, wahi key dobara aayi to reject, ginti ek hi baar ghate.
+
 **Ek aur jawab (Arpan, round):** Ravi ne iPhone book kiya, to dekhna aur ghatana ek hi atomic transaction me hoga: ek ne dekha, atomic hua, khatam, ginti zero, aur sabko (cart me bhi) out of stock dikha; aisa nahi ki ek iPhone do logon ko chala jaaye. Cart me daalne se ginti kam nahi hoti: 10 iPhone pade hain, kisi ne cart me daal diye, to bhi wo abhi inventory me hi hain.
 
 **Maan lo Ravi aur Arpan dono ne ek hi second me aakhri iPhone ka pay kar diya, Arpan jeeta, Ravi ka paisa kat chuka:**

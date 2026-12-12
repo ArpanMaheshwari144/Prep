@@ -112,6 +112,10 @@ Payment hua nahi matlab wo cheez uske cart me hi hai, kharidi nahi gayi. Cart me
 
 *Technical me:* ginti Buy pe nahi, payment pe ghate (koi reserve nahi). Ghatana ek hi kaam: "ek kam karo, sirf tab jab kam se kam 1 ho" (`UPDATE ... SET qty = qty - 1 WHERE ... AND qty >= 1`, atomic conditional update), do log ek saath aayein to ek ko mila, doosre ko "nahi hai".
 
+**Arpan (12-Dec), Pay do baar daba to:** Wahi key wali baat, idempotency key; payment me ho chuka. Wahi key dobara aayi to reject.
+
+*Technical me:* har order / Pay pe idempotency key, ginti ek hi baar ghate (payment kadam 4e jaisa).
+
 **Ek aur jawab (Arpan, round):** Ravi ne iPhone book kiya, to dekhna aur ghatana ek hi atomic transaction me hoga: ek ne dekha, atomic hua, khatam, ginti zero, aur sabko (cart me bhi) out of stock dikha; aisa nahi ki ek iPhone do logon ko chala jaaye. Cart me daalne se ginti kam nahi hoti: 10 iPhone pade hain, kisi ne cart me daal diye, to bhi wo abhi inventory me hi hain.
 
 **Ek aur kahani (pay ho gaya, parcel kal niklega):**
