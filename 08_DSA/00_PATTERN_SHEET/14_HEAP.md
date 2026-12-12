@@ -134,9 +134,12 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 > ```
 > last stone   priority_queue<int> pq;   while (pq.size() > 1)   int diff = abs(y - x);
 >              if (diff > 0)  pq.push(diff);
+>
 > kth largest  pq.push(it);   if (pq.size() > k)  pq.pop();   return pq.top();
+>
 > k closest    maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
 >              if (maxHeap.size() > k)  maxHeap.pop();
+>
 > top k freq   minHeap.push({it.second, it.first});   if (minHeap.size() > k)  minHeap.pop();
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".

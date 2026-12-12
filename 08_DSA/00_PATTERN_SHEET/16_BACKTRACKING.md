@@ -95,18 +95,24 @@
 > ```
 > subsets       ans.push_back(temp);   for (int i = index; i < nums.size(); i++)
 >               { temp.push_back(nums[i]);   solve(nums, ans, i + 1, temp);   temp.pop_back(); }
+>
 > combinations  for (int i = index; i <= n; i++)   solve(n, k, ans, i + 1, temp);
 >               (if (temp.size() == k) pe ans.push_back(temp))
+>
 > comb sum      if (target == 0) { ans.push_back(temp); return; }   for (int i = index; ...)
 >               solve2(candidates, target - candidates[i], ans, i, temp);    <- upar subsets, bas i + 1 ki jagah i (dobara le sakte)
+>
 > comb sum II   ??? (input me ek hi number do baar aa sakta hai: loop se PEHLE kya karoge?)
 >               if (i > index && candidates[i] == candidates[i - 1])  continue;
 >               solve(candidates, target - candidates[i], ans, i + 1, temp);
+>
 > subsets II    ??? (yahan bhi wahi baat, loop se PEHLE?)
 >               ans.push_back(temp);   if (i != index && nums[i] == nums[i - 1])  continue;
 >               solve(nums, ans, i + 1, temp);
+>
 > permutations  for (int i = 0; i < nums.size(); i++)   if (used[i])  continue;
 >               used[i] = true;   solve(nums, temp, used, ans);   used[i] = false;
+>
 > palindrome    if (isPalindrome(s, index, i))
 >               { curr.push_back(s.substr(index, i - index + 1));   solve(s, i + 1, curr, ans);
 >               curr.pop_back(); }

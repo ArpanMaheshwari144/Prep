@@ -47,8 +47,10 @@
 > ```
 > merge    if (ans.back()[1] >= intervals[i][0])  ans.back()[1] = max(ans.back()[1], intervals[i][1]);
 >          else  ans.push_back(intervals[i]);
+>
 > meeting  if (intervals[i][0] < ans.back()[1])  return false;
 >          else  ans.push_back(intervals[i]);
+>
 > insert   if (intervals[i][1] < newInterval[0])  ans.push_back(intervals[i]);
 >          else if (intervals[i][0] > newInterval[1])  break;
 >          else { newInterval[0] = min(newInterval[0], intervals[i][0]);
