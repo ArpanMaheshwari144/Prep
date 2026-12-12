@@ -12,6 +12,9 @@
 
 
 
+#### ── AKELA SAWAAL (koi parivaar nahi): sort + do pointer (chhoti cookie chhote bachhe ko) ──
+
+
 ████████████████████████████████
 
 ### ▸ ASSIGN COOKIES (LC-455)
@@ -90,6 +93,20 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 
 **Milte-julte (mann ho to):** LC-881 Boats to Save People · LC-2410 Maximum Matching of Players With Trainers
 
+
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: JUMP GAME (i + nums[i] = kahan tak)  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Jump Game -> Jump Game II.**
+> Saancha (tera hi code):
+> ```
+> jump I    if (i > maxReach) return false;   maxReach = max(maxReach, i + nums[i]);
+> jump II   for (int i = l; i <= r; i++) farthest = max(farthest, i + nums[i]);   l = r + 1;   r = farthest;   jumps++;   <- upar wala i + nums[i], range me
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 
 ████████████████████████████████
@@ -273,6 +290,15 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 
 **Milte-julte (mann ho to):** LC-1326 Minimum Number of Taps to Open to Water a Garden · LC-1024 Video Stitching
 
+
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: JUMP GAME (i + nums[i] = kahan tak)  ────────────</b></p>
+
+<br>
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): neeche ke chaaron, har greedy ki apni alag chaal ──
 
 
 ████████████████████████████████
