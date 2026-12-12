@@ -144,39 +144,40 @@ DRY-RUN [2,1,2,4,3]:
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [2,1,2,4,3] pe 2 aaya: jawab abhi pata? nahi to kahan rakhoge? 1 aaya: kya hua? i = 2 pe 2 aaya: rakhe huon me kiska jawab mila, kis KRAM me nikaala? ye kram kaun rakhta hai?
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
-> <details><summary>Nikal liya? Ab milao (Arpan ka nikala)</summary>
+> ```
+> nums :  2   1   2   4
+> ```
 >
+> **Aankh se dekh, har number ke RIGHT me pehla bada:**
+>
+> ```
+> 2 -> 4      1 -> 2      2 -> 4      4 -> -1
+> ```
+>
+> **Ab code ki tarah ek-ek karke chal:**
+>
+> ```
+> i = 0   aaya 2   jawab abhi nahi dikha            -> 2 rakh lo        rakhe: 2
+> i = 1   aaya 1   1 > 2 ? nahi                     -> 1 bhi rakh lo    rakhe: 2, 1
+> i = 2   aaya 2   2 > 1 ? haan  -> 1 ka jawab 2    -> 1 hata do        rakhe: 2
+> ```
+>
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. 1 hata, aur wo sabse baad me rakha tha. Rakhe huon ko kis DS me rakhoge?
+> 2. DS me number rakhoge ya index? (jawab `ans` me kahan likhoge?)
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **stack:** jo sabse baad me rakha, wahi sabse pehle hata.
+> - **index:** `ans[st.top()] = nums[i]`, number se pata nahi chalta `ans` me kahan likhna.
+> - **`<` (`<=` nahi):** `[2, 2]` me doosra 2 pehle 2 se bada nahi, uska jawab -1 hi rahe.
+> - **loop ke baad** jo stack me bache, unhe koi bada mila hi nahi = -1.
 > - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): [2,1,2,4,3] pe index aage bhaagta, jinka jawab abhi nahi mila (pehle 2, phir 1) unhe kahin RAKHNA padega. i = 2 pe 2 aaya to sabse pehle 1 ka jawab mila = jo ABHI daala wahi pehle chahiye = stack. (Pattern pehle se dimaag me tha isliye seedha stack pe kooda; kabhi kiya hi na ho to array / deque pe bhatakte.)
 >
 > </details>
->
-> **Arpan bhai, copy nikaal.** Ye array bana:
->
-> ```
-> index:  0  1  2  3  4
-> nums :  2  1  2  4  3
-> ```
->
-> **Sawaal:** har number ke RIGHT me jo PEHLA number usse bada ho, wahi uska jawab. Bada mile hi nahi to -1.
-> Jawab `[4, 2, 4, -1, -1]` hona chahiye: index 0 ke 2 ko 4 mila, 1 ko 2, index 2 ke 2 ko 4, aur 4, 3 ko koi bada nahi.
->
-> **Chal, saath chalte hain.** Har index pe dekh: kiska jawab mila, aur kaun abhi bhi intezaar me baitha hai.
->
-> **index 0:** 2 aaya. Right me abhi kuch dekha hi nahi, iska jawab pata nahi. Intezaar me: 2.
->
-> **index 1:** 1 aaya. 1 bada nahi, to 2 ka jawab nahi mila. 1 ka bhi abhi pata nahi. Intezaar me (baad wala upar): 1, 2.
->
-> **index 2:** 2 aaya. Upar wala 1 isse chhota: 1 ka jawab 2 mil gaya. Uske neeche index 0 wala 2 baitha hai: naya 2 uske liye bada hai?
->
-> **index 3:** 4 aaya. Intezaar walon me kaun-kaun 4 se chhote, aur kis kram me unka jawab mila? Unka jawab `ans` ke kis index me likhoge?
->
-> **Dekha?** Har index pe ek hi sawaal: intezaar walon me UPAR se kaun-kaun naye number se chhota hai. Jo sabse baad me aaya, wahi sabse pehle dekha: ye kaunsa DS?
-> Us DS me number rakhoge ya kuch aur, taaki `ans` ke sahi index me likh sako (`[1, 1]` socho)?
-> Index 0 pe intezaar me koi nahi tha: upar dekhne se pehle kya jaanchoge?
->
-> **Ab code likh, neeche wale code se mila.**
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
