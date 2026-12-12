@@ -48,13 +48,28 @@
 
 **3 broad trick:** BS-on-ANSWER (koko) · sorted-half-check (rotated) · 2D-index-map (matrix).
 
-#### ── FAMILY: BASIC / BOUNDARY (target ko mid se compare, low<=high, mid±1; mila to ruko mat = boundary) ──
-
 **KAB:** SORTED + ek jagah / threshold dhoondhna · "MIN / MAX value jisme condition sach" (answer pe BS)
 
 
 
 ████████████████████████████████
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BASIC / BOUNDARY  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Binary Search -> Search Insert Position -> First & Last Position -> Lower / Upper Bound -> Time Based Key-Value Store.**
+> Saancha (tera hi code):
+> ```
+> binary search   if (nums[mid] == target)   return mid;   return -1;
+> search insert   if (nums[mid] == target)   return mid;   return low;
+> first & last    ans[0] = mid;   high = mid - 1;
+>                 ans[1] = mid;   low = mid + 1;
+> lower / upper   (sheet me iska code nahi, C++ STL)
+> time map        if (temp[mid].first <= timestamp)   ans = temp[mid].second;   low = mid + 1;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ BINARY SEARCH (LC-704)
 
@@ -539,9 +554,23 @@ public:
 
 
 
-████████████████████████████████
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: BASIC / BOUNDARY  ────────────</b></p>
 
-#### ── FAMILY: ROTATED (ek comparison se kaunsa half sorted / pivot kidhar, wahi half rakho) ──
+<br>
+<br>
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ROTATED  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Search in Rotated -> Find Min in Rotated.**
+> Saancha (tera hi code):
+> ```
+> search     if (nums[low] <= nums[mid])   if (target >= nums[low] && target <= nums[mid])   high = mid - 1;
+> find min   while (low < high)   if (nums[mid] > nums[high])   low = mid + 1;   else   high = mid;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ SEARCH IN ROTATED (LC-33)
 
@@ -697,7 +726,10 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 ```
 
 
-#### ── FAMILY: BS-on-ANSWER (koko · ship · split: SHELL same, sirf RANGE + solve(mid) alag) ──
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ROTATED  ────────────</b></p>
+
+<br>
+<br>
 
 ```
      // array nahi, ANSWER-range pe BS. solve(mid) feasible? -> chhota try (high=mid-1), warna low=mid+1
@@ -744,6 +776,23 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 
 
 ████████████████████████████████
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BS ON ANSWER  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Koko Bananas -> Ship Within D Days -> Split Array Largest Sum.**
+> Saancha (tera hi code):
+> ```
+> koko    int low = 1;   int high = *max_element(begin(piles), end(piles));
+>         hours += ceil((double)piles[i] / mid);   return hours <= h;
+> ship    int low = *max_element(begin(weights), end(weights));   int high = accumulate(begin(weights), end(weights), 0);
+>         if (sum + w > mid)   days++;   sum = 0;   return days <= D;
+> split   int low = *max_element(begin(nums), end(nums));   int high = accumulate(begin(nums), end(nums), 0);
+>         if (sum > mid)   count++;   sum = nums[i];   return count <= k;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ KOKO BANANAS (LC-875)
 
@@ -1016,9 +1065,23 @@ int splitArray(vector<int> &nums, int k) {
 
 
 
-████████████████████████████████
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: BS ON ANSWER  ────────────</b></p>
 
-#### ── FAMILY: HALF-DISCARD (array pura sorted nahi, phir bhi ek comparison se aadha safe discard) ──
+<br>
+<br>
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: HALF-DISCARD  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find Peak Element -> Single Element in Sorted Array.**
+> Saancha (tera hi code):
+> ```
+> peak     if (nums[mid] < nums[mid + 1])   low = mid + 1;   else if (nums[mid] > nums[mid + 1])   high = mid;
+> single   if (mid % 2 == 0)   if (nums[mid] == nums[mid - 1])   high = mid - 1;   else   low = mid + 1;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ FIND PEAK ELEMENT (LC-162)
 
@@ -1212,9 +1275,14 @@ int singleNonDuplicate(vector<int> &nums) {
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: HALF-DISCARD  ────────────</b></p>
+
+<br>
+<br>
+
 ████████████████████████████████
 
-#### ── FAMILY: 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
 
 ### ▸ SEARCH 2D MATRIX (LC-74)
 
@@ -1312,7 +1380,7 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 
 ████████████████████████████████
 
-#### ── FAMILY: BS-on-PARTITION / CUT (value pe nahi, 2 sorted array me CUT-position pe BS) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): BS-on-PARTITION / CUT (value pe nahi, 2 sorted array me CUT-position pe BS) ──
 
 ### ▸ MEDIAN OF 2 SORTED ARRAYS (LC-4, Hard)
 

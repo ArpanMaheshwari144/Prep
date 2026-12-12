@@ -40,7 +40,23 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 
 ████████████████████████████████
 
-#### ── FAMILY: FAST/SLOW (slow 1 kadam, fast 2 kadam ya gap; middle / cycle / palindrome / nth-from-end) ──
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FAST / SLOW  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 6 sawaal EK HI PARIVAAR ke: Middle of List -> Detect Cycle -> Linked List Cycle II -> Find Duplicate Number -> Palindrome LL -> Remove Nth From End.**
+> Saancha (tera hi code):
+> ```
+> middle       while (fast != NULL && fast->next != NULL)   slow = slow->next;   fast = fast->next->next;
+> cycle        if (slow == fast)   return true;
+> cycle II     slow = head;   while (slow != fast)   slow = slow->next;   fast = fast->next;
+> find dup     slow = nums[slow];   fast = nums[nums[fast]];   slow = 0;   fast = nums[fast];
+> palindrome   Node *mid = middleNode(head);     <- upar wala MIDDLE
+>              Node *rev = reverseList(mid);     <- neeche wala REVERSE LINKED LIST
+> remove nth   for (int i = 1; i <= n; i++)   fast = fast->next;   while (fast->next != NULL)   slow->next = slow->next->next;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ MIDDLE OF LIST (LC-876)
 
@@ -513,9 +529,25 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 
 
 
-████████████████████████████████
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: FAST / SLOW  ────────────</b></p>
 
-#### ── FAMILY: DUMMY node (nakli head + tail; naye node jodte jao; ans = dummy->next; head ka case apne aap) ──
+<br>
+<br>
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: DUMMY NODE  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Remove Elements -> Merge Two Sorted -> Add Two Numbers -> Swap Nodes in Pairs.**
+> Saancha (tera hi code):
+> ```
+> remove elem   prev->next = curr->next;   else   prev = curr;
+> merge two     Node *dummy = new Node(0);   Node *tail = dummy;   tail->next = a;   tail = tail->next;   return dummy->next;
+> add two       while (a != NULL || b != NULL || carry > 0)   tail->next = new Node(sum % 10);   carry = sum / 10;
+> swap pairs    Node *prev = dummy;   second->next = first;   first->next = temp;   prev->next = second;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ REMOVE ELEMENTS (LC-203)
 
@@ -851,9 +883,23 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 
 
 
-████████████████████████████████
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: DUMMY NODE  ────────────</b></p>
 
-#### ── FAMILY: REVERSE (3-pointer: prev / curr / next se link ulta; reverse khud + palindrome ka 2nd half) ──
+<br>
+<br>
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: REVERSE  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Reverse Linked List -> Reverse Nodes in K-Group.**
+> Saancha (tera hi code):
+> ```
+> reverse   while (curr != NULL)   nextt = curr->next;   curr->next = prev;   prev = curr;   curr = nextt;
+> k-group   while (curr && count < k)   nextt = curr->next;   curr->next = prev;   count++;   head->next = reverseKGroup(nextt, k);
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ REVERSE LINKED LIST (LC-206)
 
@@ -1016,9 +1062,14 @@ Node *reverseKGroup(Node *head, int k) {
 
 
 
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: REVERSE  ────────────</b></p>
+
+<br>
+<br>
+
 ████████████████████████████████
 
-#### ── FAMILY: HASHMAP-AS-GLUE (map<old*, new*> = purane node ko naye se jodne wala gond; LRU me bhi) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): HASHMAP-AS-GLUE (map<old*, new*> = purane node ko naye se jodne wala gond; LRU me bhi) ──
 
 ### ▸ COPY LIST WITH RANDOM POINTER (LC-138)
 

@@ -41,8 +41,6 @@ sign (< ya >) copy-pen pe ek dry run me pakad aata ("chhota aaya to kise pop?").
 **★ YAHAN NAHI MILEGI:** generate parentheses   ->  PATTERN 16 (BACKTRACKING)
 valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choose)
 
-#### ── FAMILY: MONOTONIC stack (INDEX stack, curr vs top compare -> pop + us index ka ans) ──
-
 ### SKELETON (ek hi, 3 cheez badalti)
 
 ```
@@ -57,6 +55,28 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 
 
 ████████████████████████████████
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MONOTONIC STACK  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 9 sawaal EK HI PARIVAAR ke: Next Greater -> Daily Temperatures -> Next Greater II -> Next Smaller -> Previous Smaller -> Next Smaller + Prev Greater -> Histogram -> Maximal Rectangle -> Online Stock Span.**
+> Saancha (tera hi code):
+> ```
+> next greater   while (!st.empty() && nums[st.top()] < nums[i])   ans[topp] = nums[i];
+> daily temp     while (!st.empty() && temps[st.top()] < temps[i])   ans[tp] = i - tp;
+> greater II     for (int i = 0; i < 2 * n; i++)   while (!st.empty() && nums[st.top()] < nums[i % n])   ans[tp] = nums[i % n];   st.push(i % n);
+> next smaller   while (!st.empty() && nums[st.top()] > nums[i])   ans[topp] = nums[i];
+> prev smaller   for (int i = nums.size() - 1; i >= 0; i--)   while (!st.empty() && nums[st.top()] > nums[i])
+> NS + PG        for (int i = 0; i < n; i++)   while (!st.empty() && nums[i] < nums[st.top()])
+>                for (int i = n - 1; i >= 0; i--)   while (!st.empty() && nums[i] > nums[st.top()])
+> histogram      ans[tp] = i;   vector<int> ns = nextSmaller(heights);   vector<int> ps = prevSmaller(heights);
+>                int width = ns[i] - ps[i] - 1;   ans = max(ans, heights[i] * width);
+> maximal rect   heights[j] += 1;   heights[j] = 0;   maxi = max(maxi, largestRectangleArea(heights));   <- upar wala HISTOGRAM
+> stock span     while (!st.empty() && st.top().first <= price)   span += st.top().second;   st.push({price, span});
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ NEXT GREATER ELEMENT
 
@@ -1184,6 +1204,11 @@ public:
 };
 // 75 aaya, top pe ...60,70,60: 60 -> span 2 · 70 -> span 4 · 80 > 75 ruko -> push {75,4}
 ```
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MONOTONIC STACK  ────────────</b></p>
+
+<br>
+<br>
 
 ── (STANDALONE — apni alag trick) ──
 

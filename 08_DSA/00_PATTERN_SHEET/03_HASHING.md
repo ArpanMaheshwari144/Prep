@@ -19,11 +19,24 @@
     // longest-consec = set-membership. ye skeleton sirf "seen/complement/count" family ke liye.
 ```
 
-#### ── FAMILY: 2-MAP BIJECTION (mp1 + mp2 dono taraf; koi ek clash -> false, ek map kaafi nahi) ──
-
 
 
 ████████████████████████████████
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: 2-MAP BIJECTION  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Isomorphic Strings -> Word Pattern.**
+> Saancha (tera hi code):
+> ```
+> isomorphic   if ((mp1.count(s[i]) == 1 && mp1[s[i]] != t[i]) ||
+>              (mp2.count(t[i]) == 1 && mp2[t[i]] != s[i]))   return false;
+> pattern      if ((mp1.count(pattern[i]) == 1 && mp1[pattern[i]] != word) ||
+>              (mp2.count(word) == 1 && mp2[word] != pattern[i]))   return false;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ ISOMORPHIC STRINGS (LC-205)
 
@@ -183,6 +196,11 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 ```
 
 **Milte-julte (mann ho to):** LC-291 Word Pattern II (backtracking, dhaancha alag)
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: 2-MAP BIJECTION  ────────────</b></p>
+
+<br>
+<br>
 
 ---
 
@@ -986,7 +1004,19 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 
 ████████████████████████████████
 
-#### ── FAMILY: PER-KEY STREAK (log line todo -> har KEY ki apni chalti ginti; Wise OA 27-Oct) ──
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PER-KEY STREAK  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Server Error Streak -> CSV Marks Total -> Shift Minutes.**
+> Saancha (tera hi code):
+> ```
+> streak   ss >> server >> code >> msg;   mp[server]++;   mp[server] = 0;
+> csv      getline(ss, name, ',');   int t = stoi(marks);   mp[name] += t;
+> shift    getline(ss1, HH1, ':');   int mins1 = stoi(HH1) * 60 + stoi(MM1);   return (mins2 - mins1 + 1440) % 1440;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ SERVER ERROR STREAK  (03/11)
 
@@ -1265,3 +1295,6 @@ string ans = (H < 10 ? "0" : "") + to_string(H) + ":" + (M < 10 ? "0" : "") + to
 
 **Milte-julte (mann ho to):** LC-539 Minimum Time Difference · LC-2224 Minimum Number of Operations to Convert Time
 
+
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: PER-KEY STREAK  ────────────</b></p>

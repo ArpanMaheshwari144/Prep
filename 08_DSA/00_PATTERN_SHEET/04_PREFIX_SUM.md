@@ -20,11 +20,22 @@
 >
 > </details>
 
-#### ── FAMILY: "assign PEHLE, update BAAD" (pehle current index ka result rakho, PHIR running value badlo) ──
-
 
 
 ████████████████████████████████
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ASSIGN PEHLE, UPDATE BAAD  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Pivot Index -> Product Except Self.**
+> Saancha (tera hi code):
+> ```
+> pivot     int rightSum = totalSum - leftSum - nums[i];   if (leftSum == rightSum)   return i;   leftSum += nums[i];
+> product   left[i] = prod;   prod *= nums[i];
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ PIVOT INDEX (LC-724)
 
@@ -172,6 +183,11 @@ vector<int> productExceptSelf(vector<int> &nums) {
 ```
 
 **Milte-julte (mann ho to):** LC-2574 Left and Right Sum Differences
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ASSIGN PEHLE, UPDATE BAAD  ────────────</b></p>
+
+<br>
+<br>
 
 ---
 
