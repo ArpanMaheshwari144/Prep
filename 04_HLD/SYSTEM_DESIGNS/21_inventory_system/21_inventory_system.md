@@ -53,9 +53,9 @@ saath me:
  5b  andar bik gaye, Nattu kaka ki parchi pe 3   ->  Bagha bhejo: ginti badli to parchi phaado (cache invalidation)
  5c  Bagha pahuncha nahi, Priya ne Pay dabaya    ->  faisla Jethalal ka: Pay pe andar pooch lo (DB atomic), parchi sirf dekhne ko
  6   return aate hi +1, tooti screen Priya ko    ->  jaanch darwaze pe, ginti sirf bechne layak ki, kharab alag (damaged)
- 7   5 se kam, ab kya                            ->  grahak mat roko, saare godown ka jod; alert line me (Kafka), email / SMS
+ 7   5 se kam, ab kya                            ->  grahak mat roko, saare godown ka jod; alert alag se (order nahi rukta), email / SMS
  7b  naya stock kab                              ->  jaldi aaye to order lo (backorder), der = out of stock; mangwana = purchase team
- 7c  email server down                           ->  2-3 email server + SMS, siren; manager se CTO tak (escalation, failover)
+ 7c  email server down                           ->  doosra email server + SMS (kai raaste, failover)
 ```
 
 ## FR / NFR / Numbers / API (interview me pehle 2 minute)
@@ -358,20 +358,20 @@ gaya to out of stock, aur alert "inventory khaali, jahan se deal karte ho wahan 
 hai, wo manager / purchase team tay karegi; is design ka kaam ginti sahi rakhna aur batana hai. Naya stock jaldi aa
 raha ho to order lete raho, 1 mahina lagega to out of stock dikhao.
 
-**Asli naam:** had pe alert = low stock / reorder point alert, line me = Kafka event (async, order nahi rukta), kai
+**Asli naam:** had pe alert = low stock / reorder point alert, alag se = async (order nahi rukta), kai
 raaste = email, SMS, WhatsApp + backup provider. Saare godown ka jod = available to promise across warehouses (kitne
 godown = FR). Maal mangwana = purchase / procurement system, scope se bahar. Jaldi aane wala maal = backorder, der =
 out of stock (restock lead time, FR tay kare).
 
-**Email down:** kuch second ruko, siren + SMS, doosra email server; alert manager se upar CTO tak.
-**Asli naam:** escalation + multi-channel alert.
+**Email down:** doosra email server, SMS bhi.
+**Asli naam:** multi-channel alert (failover).
 
 ```mermaid
 flowchart TB
     O["Order aaya: Delhi me 5 se kam"]:::card
     J{{"Saari inventory me hai?<br/>(apna shehar, main warehouse)"}}:::pill
     OK["Order chalta rahe,<br/>grahak nahi rukta"]:::good
-    K(["Line me khabar: low stock<br/>(Kafka event)"]):::pill
+    K(["Alag se khabar: low stock<br/>(async, order nahi rukta)"]):::pill
     AL["Alert kai raaston se:<br/>email, SMS, WhatsApp, siren"]:::good
     OS["Sab khaali: out of stock<br/>+ 'jahan se deal karte, wahan se'"]:::bad
     PT["Kahan se mangwana:<br/>purchase team (scope se bahar)"]:::card

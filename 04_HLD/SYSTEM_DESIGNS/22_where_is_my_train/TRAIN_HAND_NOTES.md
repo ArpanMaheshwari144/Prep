@@ -26,8 +26,8 @@ phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (o
  2   outer pe 25 min ruki, timetable bole aage    ->  timetable = andaza; asli khabar jeete, "delayed by X min" + expected (ETA)
  3   Arpan ka net band, Jio data nahi deta        ->  jinka net chalu wo bhejein, server push; dekhne wale ka net chahiye (crowdsourcing)
  4   tower ki list kahan se                       ->  route ke hisaab se tukdon me jodo, list phone me (offline lookup)
- 4b  5 bande saalon, Jio naya tower lagaye        ->  railway ke paas permission ka record: list + mail pe updates (data partner)
- 4c  railway ke paas sab nahi                     ->  shehar ki authority (MCD / BMC) ya Jio, jo mile jodo (kai source)
+ 4b  5 bande saalon, Jio naya tower lagaye        ->  railway ke paas permission ka record: list + updates (data partner)
+ 4c  railway ke paas sab nahi                     ->  shehar ki authority ya Jio, jo mile jodo (kai source)
  4d  reel ka raasta                               ->  doston ke phone me GPS + tower ID saath record, logon ke safar se naqsha
 ```
 

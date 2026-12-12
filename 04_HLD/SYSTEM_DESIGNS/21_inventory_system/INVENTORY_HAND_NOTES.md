@@ -51,9 +51,9 @@ saath me:
  5b  andar bik gaye, Nattu kaka ki parchi pe 3   ->  Bagha bhejo: ginti badli to parchi phaado (cache invalidation)
  5c  Bagha pahuncha nahi, Priya ne Pay dabaya    ->  faisla Jethalal ka: Pay pe andar pooch lo (DB atomic), parchi sirf dekhne ko
  6   return aate hi +1, tooti screen Priya ko    ->  jaanch darwaze pe, ginti sirf bechne layak ki, kharab alag (damaged)
- 7   5 se kam, ab kya                            ->  grahak mat roko, saare godown ka jod; alert line me (Kafka), email / SMS
+ 7   5 se kam, ab kya                            ->  grahak mat roko, saare godown ka jod; alert alag se (order nahi rukta), email / SMS
  7b  naya stock kab                              ->  jaldi aaye to order lo (backorder), der = out of stock; mangwana = purchase team
- 7c  email server down                           ->  2-3 email server + SMS, siren; manager se CTO tak (escalation, failover)
+ 7c  email server down                           ->  doosra email server + SMS (kai raaste, failover)
 ```
 
 ████████████████████████████████████████████████
@@ -266,11 +266,11 @@ Khatam ho gaya to out of stock, aur alert "inventory khaali, jahan se deal karte
 
 Naya stock jaldi aa raha ho to order lete raho, 1 mahina lagega to out of stock dikhao.
 
-*Technical me:* had pe alert (low stock / reorder point alert), line me, order nahi rukta (Kafka event, async), kai raaste (email, SMS, WhatsApp, backup provider). Order lene se pehle saare godown ka jod (available to promise across warehouses), kitne godown = FR. Maal mangwana = purchase / procurement system, inventory ke scope se bahar. Jaldi aane wala maal ho to order lete raho (backorder), der ho to out of stock (restock lead time, FR tay kare).
+*Technical me:* had pe alert (low stock / reorder point alert), alag se, order nahi rukta (async), kai raaste (email, SMS, WhatsApp, backup provider). Order lene se pehle saare godown ka jod (available to promise across warehouses), kitne godown = FR. Maal mangwana = purchase / procurement system, inventory ke scope se bahar. Jaldi aane wala maal ho to order lete raho (backorder), der ho to out of stock (restock lead time, FR tay kare).
 
 **Arpan (email server down ho to):** Kuch second ruko aur alert bajwa do, poore godown me siren; 2-3 email server, ek down to doosra; SMS bhi bhej do. Alert store ke manager se upar, CTO tak bhi chala jaaye. Ek khidki band ho to darwaza.
 
-*Technical me:* alert ki seedhi (escalation: manager -> upar), kai channel failover.
+*Technical me:* kai channel failover.
 
 &nbsp;
 

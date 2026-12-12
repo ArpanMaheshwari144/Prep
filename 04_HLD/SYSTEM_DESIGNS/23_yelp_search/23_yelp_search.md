@@ -186,7 +186,7 @@ flowchart TB
 
 ## 5. Burger Singh ka time: 10 users "11 baje", 1 user "9 baje" (pehle maalik, phir review history)
 
-Yelp me dukaan wala apna page claim karke (phone / email se verify) time aur menu khud badal sakta hai. Maalik ne time
+Yelp me dukaan wala apna page claim karke time khud badal sakta hai. Maalik ne time
 daala hai to wahi sach: DB me likho, change event, Elasticsearch update; users ki baat peeche. Maalik ne nahi daala to
 sirf aakhri ek user ya zyada users pe mat jao: 2023 se 2026 tak ke saare review dekho (sardi me jaldi band jaisa farak
 bhi), jo sabse theek lage wo time dikhao.

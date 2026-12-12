@@ -133,7 +133,6 @@ App khula, location on, GPS se lat / long aaya. Uske chaaron taraf 15 km ka gola
 wale list se hatte nahi, "closed" dikhte hain (khula / band ka waqt onboarding pe hi pata). Whitefield me Arpan, Rahul, Neha,
 Ravi sabko wahi list; har baar DB pe jaana bekaar, to list ek dabbe me rakho, TTL ke saath. DB me kuch badla (restaurant
 achanak band) to dabbe me use "closed" mark karo. Cache gira to replica; stale ho gaya to TTL. Dabba expire ho to ek hi server lock leke DB se laaye, baaki wahi le lein.
-Band hone wala ho to banner "jaldi order karo".
 
 **Asli naam:** geo / radius search, area list cache (Redis) + TTL, write pe cache update, cache stampede pe lock, fan-out
 (list app me push, ek aur raasta).
@@ -189,7 +188,7 @@ flowchart TB
 
 ## 3. Order Burger Singh tak (order status flow)
 
-Onboarding pe restaurant se sab tay: roz ki capacity, out of stock ho to app me update karna. Arpan ka order Burger Singh
+Restaurant roz ki capacity batata, out of stock ho to app me update karta. Arpan ka order Burger Singh
 ke app pe gaya, unhone accept kiya, Arpan ko notification. Khana ban raha to restaurant 5 km ke andar ke driver bulata
 (10 km door, 3 km kam). Driver ne accept kiya, pickup kiya, status "delivering". Tracking Uber wali. Pay = PSP, uspe yahan
 kuch naya nahi.

@@ -265,9 +265,9 @@ dekha, Arpan uske dekhne ke baad aage badh gaya, aur Claude ne goli chalayi. Ser
 chali, Arpan us waqt kahan tha. Server Arpan ko (delay jitna) peeche karke dekhta; us pal Arpan goli ke saamne tha to
 goli lagi, bhale wo aage chala gaya. Isi se kabhi bhaag ke deewar ke peeche pahunch ke bhi mar jaate ho. Server ki aankhen nahi, wo ping se baat karta. Goli deewar pe lagti to server mana karta (kadam 3).
 
-**Asli naam:** server ki maano, 3 kadam peeche = server reconciliation, jhatke se peeche = rubber banding, server
+**Asli naam:** server ki maano, 3 kadam peeche = server reconciliation, server
 scene peeche ghuma ke dekhe = lag compensation (server rewind, goli wale ke ping jitna),
-deewar ke peeche marna iska asar, corner se nikal ke maarne wale ko fayda = peeker's advantage.
+deewar ke peeche marna iska asar.
 
 **Isi pe ek aur misaal (round me: dost aage nikal gaya phir bhi mara):** Dost chal ke ja raha tha, saamne se goli
 aayi, wo 1-2 second aage nikal chuka tha phir bhi mar gaya. Kyunki goli chali to server ne scene dobara banaya aur

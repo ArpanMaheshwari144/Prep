@@ -25,8 +25,8 @@ phone (net / GPS band)  --kaunsa tower juda (cell ID)-->  phone me tower list (o
  2   outer pe 25 min ruki, timetable bole aage    ->  timetable = andaza; asli khabar jeete, "delayed by X min" + expected (ETA)
  3   Arpan ka net band, Jio data nahi deta        ->  jinka net chalu wo bhejein, server push; dekhne wale ka net chahiye (crowdsourcing)
  4   tower ki list kahan se                       ->  route ke hisaab se tukdon me jodo, list phone me (offline lookup)
- 4b  5 bande saalon, Jio naya tower lagaye        ->  railway ke paas permission ka record: list + mail pe updates (data partner)
- 4c  railway ke paas sab nahi                     ->  shehar ki authority (MCD / BMC) ya Jio, jo mile jodo (kai source)
+ 4b  5 bande saalon, Jio naya tower lagaye        ->  railway ke paas permission ka record: list + updates (data partner)
+ 4c  railway ke paas sab nahi                     ->  shehar ki authority ya Jio, jo mile jodo (kai source)
  4d  reel ka raasta                               ->  doston ke phone me GPS + tower ID saath record, logon ke safar se naqsha
 ```
 
@@ -197,12 +197,11 @@ hai. Ye list app me daalni padegi, warna app chal hi nahi sakta.
 **Maan lo akele saalon lagenge, aur naya tower lage to list purani:** patri ke paas tower lagane ke liye permission
 leni padti, to kisi authority ke paas jaankari pehle se hogi. Railway se meeting: "kis station ke beech kitne tower,
 bas" (isme kisi ki private information nahi). Jio de de to sabse badhiya (tower ID usi ke paas), warna railway / local
-authority (MCD, BMC). List mili, app me daali; tower hata ya laga to wo mail pe bhejte rahein,
+authority. List mili, app me daali; tower hata ya laga to wo bhejte rahein,
 app me update.
 **Asli naam:** data partner (permission ka record), updates se list taaza (data refresh).
 
-**Maan lo railway bole "ye data hamare paas nahi, kuch tower private zameen pe":** tower permissible height se upar
-hota hai, private zameen pe bhi permission chahiye, to har shehar ki central authority: Delhi me MCD, Mumbai me BMC.
+**Maan lo railway bole "ye data hamare paas nahi, kuch tower private zameen pe":** private zameen pe bhi permission chahiye, to har shehar ki central authority.
 Railway ne 50% di to baaki 50% wahan se; Jio de de to well and good.
 **Asli naam:** kai source se list jodna (railway + shehar ki authority + operator).
 
@@ -214,7 +213,7 @@ to tower badla matlab train aage badhi; station pe tower ghane, wahan andaza lag
 flowchart TB
     R["Railway: route ka data<br/>(kaunsi train kahan)"]:::card
     K["Khud safar: station ke beech<br/>5, 3, 4 tower (tukdon me)"]:::card
-    A["Authority: railway, MCD, BMC<br/>(permission ka record)"]:::card
+    A["Authority: railway, shehar ki<br/>(permission ka record)"]:::card
     J["Jio / Airtel:<br/>de de to well and good"]:::card
     subgraph LS["LIST, PHONE ME"]
         L[("tower ID -> patri pe jagah")]:::pill
