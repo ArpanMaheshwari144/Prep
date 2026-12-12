@@ -93,12 +93,12 @@
 > **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Subsets -> Combinations -> Combination Sum -> Combination Sum II -> Subsets II -> Permutations -> Palindrome Partitioning.**
 > Saancha (tera hi code):
 > ```
-> subsets       temp.push_back(nums[index]);   solve(nums, ans, index + 1, temp);
->               temp.pop_back();   solve(nums, ans, index + 1, temp);
+> subsets       ans.push_back(temp);   for (int i = index; i < nums.size(); i++)
+>               { temp.push_back(nums[i]);   solve(nums, ans, i + 1, temp);   temp.pop_back(); }
 > combinations  for (int i = index; i <= n; i++)   solve(n, k, ans, i + 1, temp);
 >               (if (temp.size() == k) pe ans.push_back(temp))
-> comb sum      solve(nums, ans, index, temp, target - nums[index]);   temp.pop_back();
->               solve(nums, ans, index + 1, temp, target);
+> comb sum      if (target == 0) { ans.push_back(temp); return; }   for (int i = index; ...)
+>               solve2(candidates, target - candidates[i], ans, i, temp);    <- upar subsets, bas i + 1 ki jagah i (dobara le sakte)
 > comb sum II   ??? (input me ek hi number do baar aa sakta hai: loop se PEHLE kya karoge?)
 >               if (i > index && candidates[i] == candidates[i - 1])  continue;
 >               solve(candidates, target - candidates[i], ans, i + 1, temp);

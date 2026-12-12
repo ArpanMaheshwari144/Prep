@@ -35,11 +35,25 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
     solve(nums, ans, index + 1, temp);
 }
 
+// FORM 2 — FOR-LOOP (start-loop), REDO_1 se (12-Dec merge): YAHI CHALTA HAI, poora parivaar isi shakal me.
+//   har node = ek subset (pehli line record) -> for(i = index..): CHOOSE -> EXPLORE (i + 1) -> UN-CHOOSE
+void solve2(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp)
+{
+    ans.push_back(temp);
+    for (int i = index; i < nums.size(); i++)
+    {
+        temp.push_back(nums[i]);
+        solve2(nums, ans, i + 1, temp);
+        temp.pop_back(); // undo
+    }
+}
+
 vector<vector<int>> subsets(vector<int> &nums)
 {
     vector<vector<int>> ans;
     vector<int> temp; // ye BAHAR hi banega -- agar helper me banate to har call naya banta (backtrack toot jaata)
-    solve(nums, ans, 0, temp);
+    // solve(nums, ans, 0, temp);   // FORM 1 (lo / chhodo), purana
+    solve2(nums, ans, 0, temp);
     return ans;
 }
 

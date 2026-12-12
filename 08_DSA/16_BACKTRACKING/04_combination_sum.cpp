@@ -67,8 +67,8 @@ vector<vector<int>> combinationSum(vector<int> &candidates, int target)
     vector<int> temp;
 
 
-    solve(candidates, target, ans, 0, temp);
-    // solve2(candidates, target, ans, 0, temp);
+    // solve(candidates, target, ans, 0, temp);   // FORM 1 (lo / chhodo), purana
+    solve2(candidates, target, ans, 0, temp);       // FOR-LOOP: yahi chalta hai (12-Dec)
     
     return ans;
 }
