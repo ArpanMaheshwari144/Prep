@@ -99,10 +99,10 @@
 >               (if (temp.size() == k) pe ans.push_back(temp))
 > comb sum      solve(nums, ans, index, temp, target - nums[index]);   temp.pop_back();
 >               solve(nums, ans, index + 1, temp, target);
-> comb sum II   sort(begin(candidates), end(candidates));         (PEHLE sort: same number paas-paas)
+> comb sum II   ??? (input me ek hi number do baar aa sakta hai: loop se PEHLE kya karoge?)
 >               if (i > index && candidates[i] == candidates[i - 1])  continue;
 >               solve(candidates, target - candidates[i], ans, i + 1, temp);
-> subsets II    sort(begin(nums), end(nums));                     (PEHLE sort)
+> subsets II    ??? (yahan bhi wahi baat, loop se PEHLE?)
 >               ans.push_back(temp);   if (i != index && nums[i] == nums[i - 1])  continue;
 >               solve(nums, ans, i + 1, temp);
 > permutations  for (int i = 0; i < nums.size(); i++)   if (used[i])  continue;
