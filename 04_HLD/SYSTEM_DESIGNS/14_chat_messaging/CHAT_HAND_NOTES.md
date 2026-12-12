@@ -470,6 +470,12 @@ Zyada gehra pooche to ek ID rakh lo. Par "ye number kabhi khatam nahi hoga" jais
 
 *Technical me:* "time ko hi number" = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), "har group ka apna server, ghadi usi ki" = ek chat hamesha ek hi server pe (chat id se server tay), isliye usi server ki ghadi aur counter se kram theek; server 20 pe gaya to wahan number pichhle aakhri number ke aage se shuru. "ek ID" = har chat ka sequence number.
 
+**▸ Maan lo number Snowflake hai (701 Office, 702-703 Family, 704 Office ...), Ravi ke unread kaise ginoge (12-Dec scene)**
+
+**Arpan:** Hamein is number se lena-dena nahi. Server ko pata hai Ravi kahan tak gaya. Ravi offline hai to uske liye parchi apne paas rakhte jao: pehli, doosri, teesri ... 15. Jitni parchi rakhi, utne unread. Ravi online aaya to 15 ki 15 ek saath bhej do.
+
+*Technical me:* `aakhri Snowflake - padha` saare groups gin leta; unread = har user + har chat ki alag ginti (counter, store-and-forward), Snowflake sirf message ka kram / id.
+
 **▸ Arpan ka teesra jawab (number Redis se)**
 
 **Arpan:** Number Redis se le lo, har chat ka ek counter, 44 ke baad 45. Redis ek baar me ek hi number deta, to do message ko same number kabhi nahi milega. Message pe jo time dikhta hai wo server ki ghadi ka, par kram usi number se lagega.

@@ -615,6 +615,8 @@ wapas lena padta hai. Seedha dhaancha bolo: har message ko ek kram number, phone
 number = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), ya har chat ka sequence number; ek chat hamesha ek hi server pe (chat id se server tay), server
 badle to wahan number pichhle aakhri number ke aage se shuru.
 
+**Maan lo number Snowflake hai, Ravi ke unread kaise ginoge (Arpan, 12-Dec scene):** ek number machine Office aur Family dono group ko number de rahi (701 Office, 702-703 Family, 704 Office ...), to `aakhri - padha` saare groups gin leta. Arpan: "is number se lena-dena nahi. Server ko pata hai Ravi kahan tak gaya; Ravi offline hai to uske liye parchi rakhte jao, 1, 2, 3 ... 15. Jitni parchi rakhi, utne unread; online aaya to saari ek saath bhej do." = unread ki ginti har user + har chat ki alag (counter), Snowflake sirf message ka kram / id.
+
 **Maan lo group me 500 log, har message pe 500 logon ka server dhoondhna padega:** 500 baar kyun bhejna. Ek taar-server
 se 10 log jude hon ya 500, chat server us server pe message ek hi baar bhejta hai, aage wo server apne jude logon ko de
 deta hai. Do alag dabbe: taar wala server = WebSocket gateway (jahan phone juda), group wala server = chat server (jo
