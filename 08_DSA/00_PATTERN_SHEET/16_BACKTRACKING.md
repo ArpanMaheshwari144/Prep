@@ -93,6 +93,8 @@
 > **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Subsets -> Combinations -> Combination Sum -> Combination Sum II -> Subsets II -> Permutations -> Palindrome Partitioning.**
 > Saancha (tera hi code):
 > ```
+> (tera nikala: for-loop me index bahar jaane ki fikr nahi, `i < n` har baar khud check karta, alag base case nahi)
+>
 > subsets       ans.push_back(temp);   for (int i = index; i < nums.size(); i++)
 >               { temp.push_back(nums[i]);   solve(nums, ans, i + 1, temp);   temp.pop_back(); }
 >
