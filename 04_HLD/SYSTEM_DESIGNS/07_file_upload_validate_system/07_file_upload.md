@@ -485,6 +485,8 @@ pointer (ek file, kai maalik), cross-user dedup.
 **Ek aur jawab (Arpan, 5-Dec round): Maan lo wahi meme 10 lakh log daal dein, S3 me 10 lakh copy, bill GB pe:** Ek hi meme ki 20 million copy rakhna bekaar hai. Ek copy rakho, sabko dikhao "upload ho gaya", aur DB me sabki parchi usi ek link ki taraf ho. User ko isse kya lena, use apna meme chahiye; Ravi, Amit, Priya, jo bhi download kare, sabko wahi ek copy de do.
 **Asli naam:** content hash + har user ki row jo ek S3 file ki taraf (cross-user dedup, kadam 9c).
 
+**Hash kaun nikaale (Arpan, 18-Nov grill):** 2 GB ka hash nikaalne me time aur server ki mehnat lagti hai, aur file hamare server se guzarti nahi; to hash S3 event ke baad worker banaye. Phone ka bheja hash nahi maante, warna koi jhootha hash bhej ke kisi aur ki file pe pointer le le.
+
 **Maan lo Ravi ne meme delete kiya, safai ne S3 se file hata di, Priya ka download toota:** har user ki apni row (ye Ravi
 ka, ye Priya ka). Ravi delete kare to sirf Ravi ki row jaaye; pehle dekho file aur kisi ke naam bhi hai? Priya ke naam hai
 to file rahe. Aakhri wala (Priya) bhi delete kare tab S3 se.

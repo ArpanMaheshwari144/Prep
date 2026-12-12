@@ -399,6 +399,10 @@ To Priya ko bolo ki file upload ho gayi, aur jab Priya kabhi download kare to us
 
 *Technical me:* content hash + har user ki row jo ek S3 file ki taraf (cross-user dedup, kadam 9c).
 
+**Arpan (18-Nov grill), hash kaun nikaale:** 2 GB ka hash nikaalne me time aur server ki mehnat lagti hai; file hamare server se guzarti nahi, to hash S3 event ke baad banao.
+
+*Technical me:* worker S3 se padh ke hash nikaale (phone ka bheja hash nahi maante, warna jhootha hash = kisi aur ki file).
+
 **▸ Maan lo Ravi ne wo meme delete kiya, peeche ki safai ne S3 se file hata di. Agle din Priya ne download dabaya, uska redirect usi file pe tha, error aaya.**
 
 **Arpan:** Har user ki alag copy rakh sakte, jagah nahi gherti, ek chhoti copy: ye Ravi ka hai, ye Priya ka. Ravi ne delete kiya, par dekh lo aur kisi user ka bhi hai kya; Priya ka nikla.
