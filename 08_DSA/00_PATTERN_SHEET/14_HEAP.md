@@ -132,7 +132,8 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 > **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Last Stone Weight -> Kth Largest -> K Closest Points -> Top K Frequent.**
 > Saancha (tera hi code):
 > ```
-> last stone   priority_queue<int> pq;   while (pq.size() > 1)   int diff = abs(y - x);   if (diff > 0)  pq.push(diff);
+> last stone   priority_queue<int> pq;   while (pq.size() > 1)   int diff = abs(y - x);
+>              if (diff > 0)  pq.push(diff);
 > kth largest  pq.push(it);   if (pq.size() > k)  pq.pop();   return pq.top();
 > k closest    maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
 >              if (maxHeap.size() > k)  maxHeap.pop();
@@ -510,9 +511,11 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Merge K Sorted Lists -> Sort Nearly-Sorted Array.**
 > Saancha (tera hi code):
 > ```
-> merge k lists  ListNode *curr = minHeap.top();   minHeap.pop();   tail->next = curr;   tail = curr;
+> merge k lists  ListNode *curr = minHeap.top();   minHeap.pop();   tail->next = curr;
+>                tail = curr;
 >                if (curr->next)  minHeap.push(curr->next);
-> k-sorted       pq.push(arr[i]);   if (pq.size() > k + 1) { int tp = pq.top();   pq.pop();   ans.push_back(tp); }
+> k-sorted       pq.push(arr[i]);   if (pq.size() > k + 1) { int tp = pq.top();   pq.pop();
+>                ans.push_back(tp); }
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

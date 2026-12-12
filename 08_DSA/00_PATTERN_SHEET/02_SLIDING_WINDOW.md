@@ -92,12 +92,17 @@
 > Saancha (tera hi code):
 > ```
 > no-repeat     mp[s[j]]++;   while (mp[s[j]] > 1) { mp[s[i]]--; i++; }   ans = max(ans, j - i + 1);
-> char replace  mp[s[j]]++;   maxFreq = max(maxFreq, mp[s[j]]);   while (j - i + 1 - maxFreq > k) { mp[s[i]]--; i++; }
-> max ones III  if (nums[j] == 0) zeroCount++;   while (zeroCount > k) { if (nums[i] == 0) zeroCount--; i++; }
-> fruit         mp[fruits[j]]++;   while (mp.size() > 2) { mp[fruits[i]]--; if (mp[fruits[i]] == 0) mp.erase(fruits[i]); i++; }
-> at-most-k     while (mp.size() > k)                                  <- upar wala fruit, 2 ki jagah k
-> exactly k     count += j - i + 1;   return atMostK(nums, k) - atMostK(nums, k - 1);   <- upar wala at-most-k
-> budget        cost += abs(s[j] - t[j]);   while (cost > maxCost) { cost -= abs(s[i] - t[i]); i++; }
+> char replace  mp[s[j]]++;   maxFreq = max(maxFreq, mp[s[j]]);
+>               while (j - i + 1 - maxFreq > k) { mp[s[i]]--; i++; }
+> max ones III  if (nums[j] == 0) zeroCount++;
+>               while (zeroCount > k) { if (nums[i] == 0) zeroCount--; i++; }
+> fruit         mp[fruits[j]]++;
+>               while (mp.size() > 2) { mp[fruits[i]]--; if (mp[fruits[i]] == 0) mp.erase(fruits[i]); i++; }
+> at-most-k     while (mp.size() > k)   <- upar wala fruit, 2 ki jagah k
+> exactly k     count += j - i + 1;   return atMostK(nums, k) - atMostK(nums, k - 1);
+>               <- upar wala at-most-k
+> budget        cost += abs(s[j] - t[j]);
+>               while (cost > maxCost) { cost -= abs(s[i] - t[i]); i++; }
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -817,9 +822,11 @@ int minSubArrayLen(int target, vector<int> &nums) {
 > (while ki jagah IF)
 > Saancha (tera hi code):
 > ```
-> max sum k     sum += nums[j];   if (j - i + 1 >= k) { maxSum = max(maxSum, sum); sum -= nums[i]; i++; }
+> max sum k     sum += nums[j];
+>               if (j - i + 1 >= k) { maxSum = max(maxSum, sum); sum -= nums[i]; i++; }
 > cards         return Total - minSumK(nums, nums.size() - k);        <- upar wala, max ki jagah min
-> contains II   if (st.count(nums[j]) > 0) return true;   if (j - i + 1 > k) { st.erase(nums[i]); i++; }   st.insert(nums[j]);
+> contains II   if (st.count(nums[j]) > 0) return true;
+>               if (j - i + 1 > k) { st.erase(nums[i]); i++; }   st.insert(nums[j]);
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -1213,8 +1220,10 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 > (t ke saare char chahiye: aaya to --, gaya to ++)
 > Saancha (tera hi code):
 > ```
-> min window    if (mp[s[j]] > 0) count--;   mp[s[j]]--;   while (count == 0) { len record; mp[s[i]]++; if (mp[s[i]] > 0) count++; i++; }
-> all three     ans += i;   return minWindow(s, "abc");                <- upar wala min window, record ki jagah ginti
+> min window    if (mp[s[j]] > 0) count--;   mp[s[j]]--;
+>               while (count == 0) { len record; mp[s[i]]++; if (mp[s[i]] > 0) count++; i++; }
+> all three     ans += i;   return minWindow(s, "abc");
+>               <- upar wala min window, record ki jagah ginti
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -1421,8 +1430,9 @@ int numberOfSubstrings(string s) {
 > (fixed size = p ki length)
 > Saancha (tera hi code):
 > ```
-> anagrams      mp2[s[j] - 'a'] += 1;   if (j - i + 1 == p.size()) { if (mp1 == mp2) ans.push_back(i); mp2[s[i] - 'a']--; i++; }
-> permutation   if (mp1 == mp2) return true;                          <- upar wala, push ki jagah return true
+> anagrams      mp2[s[j] - 'a'] += 1;
+>               if (j - i + 1 == p.size()) { if (mp1 == mp2) ans.push_back(i); mp2[s[i] - 'a']--; i++; }
+> permutation   if (mp1 == mp2) return true;   <- upar wala, push ki jagah return true
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

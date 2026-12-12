@@ -51,7 +51,8 @@
 >          else  ans.push_back(intervals[i]);
 > insert   if (intervals[i][1] < newInterval[0])  ans.push_back(intervals[i]);
 >          else if (intervals[i][0] > newInterval[1])  break;
->          else { newInterval[0] = min(newInterval[0], intervals[i][0]);   newInterval[1] = max(newInterval[1], intervals[i][1]); }
+>          else { newInterval[0] = min(newInterval[0], intervals[i][0]);
+>          newInterval[1] = max(newInterval[1], intervals[i][1]); }
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

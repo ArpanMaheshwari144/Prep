@@ -162,10 +162,11 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 > **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Max Depth -> Invert Tree -> Same Tree -> Subtree of Another Tree -> Symmetric Tree.**
 > Saancha (tera hi code):
 > ```
-> max depth  int left = maxDepth(root->left);   int right = maxDepth(root->right);   return 1 + max(left, right);
+> max depth  int left = maxDepth(root->left);   int right = maxDepth(root->right);
+>            return 1 + max(left, right);
 > invert     invertTree(root->left);   invertTree(root->right);   swap(root->left, root->right);
 > same tree  return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
-> subtree    if (isIdentical(root, subRoot))  return true;        (isIdentical = SAME TREE ka hi code)
+> subtree    if (isIdentical(root, subRoot))  return true;   (isIdentical = SAME TREE ka hi code)
 >            return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
 > symmetric  return isSameTree(p->left, q->right) && isSameTree(p->right, q->left);
 >            return isSameTree(root->left, root->right);
@@ -576,9 +577,12 @@ bool isSymmetric(TreeNode *root) {
 > Saancha (tera hi code):
 > ```
 > diameter      maxDia = max(maxDia, left + right);   return 1 + max(left, right);
-> max path sum  int left = max(0, maxDepth(root->left, maxSum));   int right = max(0, maxDepth(root->right, maxSum));
->               maxSum = max(maxSum, root->val + left + right);    return root->val + max(left, right);
-> balanced      if (left == -1)  return -1;   if (right == -1)  return -1;   if (abs(left - right) > 1)  return -1;
+> max path sum  int left = max(0, maxDepth(root->left, maxSum));
+>               int right = max(0, maxDepth(root->right, maxSum));
+>               maxSum = max(maxSum, root->val + left + right);
+>               return root->val + max(left, right);
+> balanced      if (left == -1)  return -1;   if (right == -1)  return -1;
+>               if (abs(left - right) > 1)  return -1;
 >               int result = 1 + max(left, right);
 > build tree    int pivot = mp[preorder[rootIndex]];   rootIndex++;
 >               newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);
@@ -1608,9 +1612,11 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Kth Smallest in BST -> Validate BST.**
 > Saancha (tera hi code):
 > ```
-> kth smallest  inorder(root->left, res);   res.push_back(root->val);   inorder(root->right, res);   return ans[k - 1];
+> kth smallest  inorder(root->left, res);   res.push_back(root->val);   inorder(root->right, res);
+>               return ans[k - 1];
 > validate      if (root->val <= mini || root->val >= maxi)  return false;
->               bool left = solve(root->left, mini, root->val);   bool right = solve(root->right, root->val, maxi);
+>               bool left = solve(root->left, mini, root->val);
+>               bool right = solve(root->right, root->val, maxi);
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

@@ -21,7 +21,8 @@
 > Saancha (tera hi code):
 > ```
 > move zeroes   if (nums[fast] != 0)   swap(nums[slow], nums[fast]);   slow++;
-> remove dup    if (nums[slow] != nums[fast])   slow++;   nums[slow] = nums[fast];   return slow + 1;
+> remove dup    if (nums[slow] != nums[fast])   slow++;   nums[slow] = nums[fast];
+>               return slow + 1;
 > remove elem   if (nums[fast] != val)   nums[slow] = nums[fast];   slow++;   return slow;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
@@ -249,9 +250,12 @@ int removeElement(vector<int> &nums, int val) {
 > Saancha (tera hi code):
 > ```
 > simple   while (left <= right)   if (s[left] != s[right])   return false;
-> full     if (tolower(s[left]) == tolower(s[right]))   else if (!isalnum(s[left]))   left++;   else if (!isalnum(s[right]))   right--;
-> pal II   if (s[left] != s[right])   return isPalindrome(s, left + 1, right) || isPalindrome(s, left, right - 1);
-> vowels   while (left < right)   if (isVowel(s[left]) && isVowel(s[right]))   swap(s[left], s[right]);   else if (!isVowel(s[left]))   left++;
+> full     if (tolower(s[left]) == tolower(s[right]))   else if (!isalnum(s[left]))   left++;
+>          else if (!isalnum(s[right]))   right--;
+> pal II   if (s[left] != s[right])
+>          return isPalindrome(s, left + 1, right) || isPalindrome(s, left, right - 1);
+> vowels   while (left < right)   if (isVowel(s[left]) && isVowel(s[right]))
+>          swap(s[left], s[right]);   else if (!isVowel(s[left]))   left++;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -566,8 +570,10 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 > ```
 > container     if (height[low] < height[high])   low++;   else   high--;
 > two sum II    else if (nums[left] + nums[right] < target)   left++;   else   right--;
-> sum squares   long long ans = (long long)low * low + (long long)high * high;   else if (ans < c)   low++;   else   high--;
-> 3sum          int low = i + 1, high = nums.size() - 1, sum = -nums[i];   else if (nums[low] + nums[high] < sum)   low++;   else   high--;
+> sum squares   long long ans = (long long)low * low + (long long)high * high;   else if (ans < c)
+>               low++;   else   high--;
+> 3sum          int low = i + 1, high = nums.size() - 1, sum = -nums[i];
+>               else if (nums[low] + nums[high] < sum)   low++;   else   high--;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -901,7 +907,8 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Squares of Sorted Arr -> Merge Sorted Array.**
 > Saancha (tera hi code):
 > ```
-> squares   if (nums[left] * nums[left] <= nums[right] * nums[right])   ans[k] = nums[right] * nums[right];   right--;   k--;
+> squares   if (nums[left] * nums[left] <= nums[right] * nums[right])
+>           ans[k] = nums[right] * nums[right];   right--;   k--;
 > merge     if (nums1[i] < nums2[j])   nums1[k] = nums2[j];   j--;   k--;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
@@ -1089,7 +1096,8 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 > ```
 > colors   if (nums[mid] == 0)   swap(nums[low], nums[mid]);   low++;   mid++;
 >          else if (nums[mid] == 2)   swap(nums[mid], nums[high]);   high--;
-> parity   if (nums[left] % 2 != 0 && nums[right] % 2 == 0)   swap(nums[left], nums[right]);   left++;   right--;
+> parity   if (nums[left] % 2 != 0 && nums[right] % 2 == 0)   swap(nums[left], nums[right]);
+>          left++;   right--;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

@@ -29,8 +29,11 @@
 > (pass-1 me har row / col ka hisaab do array me, pass-2 me usse faisla)
 > Saancha (tera hi code):
 > ```
-> set zeroes     if (matrix[i][j] == 0) { zeroRow[i] = 0; zeroCol[j] = 0; }   ...   if (zeroRow[i] == 0 || zeroCol[j] == 0) matrix[i][j] = 0;
-> count servers  if (grid[i][j] == 1) { rowCount[i]++; colCount[j]++; }   ...   if (grid[i][j] == 1 && (rowCount[i] > 1 || colCount[j] > 1)) count++;   <- upar wala, MARK ki jagah COUNT
+> set zeroes     if (matrix[i][j] == 0) { zeroRow[i] = 0; zeroCol[j] = 0; }   ...
+>                if (zeroRow[i] == 0 || zeroCol[j] == 0) matrix[i][j] = 0;
+> count servers  if (grid[i][j] == 1) { rowCount[i]++; colCount[j]++; }   ...
+>                if (grid[i][j] == 1 && (rowCount[i] > 1 || colCount[j] > 1)) count++;
+>                <- upar wala, MARK ki jagah COUNT
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

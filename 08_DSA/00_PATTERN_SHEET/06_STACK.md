@@ -64,17 +64,30 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 > **Arpan bhai, neeche 9 sawaal EK HI PARIVAAR ke: Next Greater -> Daily Temperatures -> Next Greater II -> Next Smaller -> Previous Smaller -> Next Smaller + Prev Greater -> Histogram -> Maximal Rectangle -> Online Stock Span.**
 > Saancha (tera hi code):
 > ```
-> next greater   while (!st.empty() && nums[st.top()] < nums[i])   ans[topp] = nums[i];
-> daily temp     while (!st.empty() && temps[st.top()] < temps[i])   ans[tp] = i - tp;
-> greater II     for (int i = 0; i < 2 * n; i++)   while (!st.empty() && nums[st.top()] < nums[i % n])   ans[tp] = nums[i % n];   st.push(i % n);
-> next smaller   while (!st.empty() && nums[st.top()] > nums[i])   ans[topp] = nums[i];
-> prev smaller   for (int i = nums.size() - 1; i >= 0; i--)   while (!st.empty() && nums[st.top()] > nums[i])
-> NS + PG        for (int i = 0; i < n; i++)   while (!st.empty() && nums[i] < nums[st.top()])
->                for (int i = n - 1; i >= 0; i--)   while (!st.empty() && nums[i] > nums[st.top()])
-> histogram      ans[tp] = i;   vector<int> ns = nextSmaller(heights);   vector<int> ps = prevSmaller(heights);
->                int width = ns[i] - ps[i] - 1;   ans = max(ans, heights[i] * width);
-> maximal rect   heights[j] += 1;   heights[j] = 0;   maxi = max(maxi, largestRectangleArea(heights));   <- upar wala HISTOGRAM
-> stock span     while (!st.empty() && st.top().first <= price)   span += st.top().second;   st.push({price, span});
+> next greater   while (!st.empty() && nums[st.top()] < nums[i])
+>                ans[topp] = nums[i];
+> daily temp     while (!st.empty() && temps[st.top()] < temps[i])
+>                ans[tp] = i - tp;                              <- upar wala, value ki jagah doori
+> greater II     for (int i = 0; i < 2 * n; i++)
+>                while (!st.empty() && nums[st.top()] < nums[i % n])
+>                ans[tp] = nums[i % n];   st.push(i % n);       <- upar wala, 2 chakkar
+> next smaller   while (!st.empty() && nums[st.top()] > nums[i])
+>                ans[topp] = nums[i];                           <- next greater, < ki jagah >
+> prev smaller   for (int i = nums.size() - 1; i >= 0; i--)    <- next smaller, loop ulta
+>                while (!st.empty() && nums[st.top()] > nums[i])
+> NS + PG        for (int i = 0; i < n; i++)
+>                while (!st.empty() && nums[i] < nums[st.top()])
+>                for (int i = n - 1; i >= 0; i--)
+>                while (!st.empty() && nums[i] > nums[st.top()])
+> histogram      vector<int> ans(n, n);   ans[tp] = i;          (default n, aur INDEX store)
+>                vector<int> ns = nextSmaller(heights);         <- upar wala next smaller
+>                vector<int> ps = prevSmaller(heights);         <- upar wala prev smaller
+>                int width = ns[i] - ps[i] - 1;
+>                ans = max(ans, heights[i] * width);
+> maximal rect   if (matrix[i][j] == 1) heights[j] += 1;   else heights[j] = 0;
+>                maxi = max(maxi, largestRectangleArea(heights));   <- upar wala HISTOGRAM
+> stock span     while (!st.empty() && st.top().first <= price)
+>                span += st.top().second;   st.push({price, span});
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

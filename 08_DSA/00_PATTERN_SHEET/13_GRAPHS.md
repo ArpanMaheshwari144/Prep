@@ -230,7 +230,8 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 > Saancha (tera hi code):
 > ```
 > islands     if (grid[i][j] == '1') { DFS(grid, i, j, m, n);   count++; }
->             grid[i][j] = '0';   DFS(grid, i + 1, j, m, n);   DFS(grid, i - 1, j, m, n);   DFS(grid, i, j + 1, m, n);   DFS(grid, i, j - 1, m, n);
+>             grid[i][j] = '0';   DFS(grid, i + 1, j, m, n);   DFS(grid, i - 1, j, m, n);
+>             DFS(grid, i, j + 1, m, n);   DFS(grid, i, j - 1, m, n);
 > components  if (!vis[i]) { q.push(i);   vis[i] = true;   count++; }
 >             for (auto &it : adj[node])  if (!vis[it]) { vis[it] = true;   q.push(it); }
 > max area    if (grid[i][j] == 1)  ans = max(ans, DFS(grid, i, j, m, n));
@@ -541,7 +542,8 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 > Saancha (tera hi code):
 > ```
 > rotting      if (grid[i][j] == 2)  q.push({i, j});   int sz = q.size();   while (sz--)   mins++;
->              if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1) { grid[nR][nC] = 2;   q.push({nR, nC}); }
+>              if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1) { grid[nR][nC] = 2;
+>              q.push({nR, nC}); }
 > word ladder  q.push({beginWord, 1});   st.erase(beginWord);
 >              if (st.find(word) != st.end()) { st.erase(word);   q.push({word, steps + 1}); }
 > ```
@@ -792,7 +794,8 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 > course schedule  queue<int> q;   if (indegree[i] == 0)  q.push(i);   int node = q.front();
 >                  indegree[it]--;   if (indegree[it] == 0)  q.push(it);
 >                  return ans.size() == numCourses;
-> build order      priority_queue<int, vector<int>, greater<int>> pq;   if (indegree[i] == 0)  pq.push(i);   int node = pq.top();
+> build order      priority_queue<int, vector<int>, greater<int>> pq;
+>                  if (indegree[i] == 0)  pq.push(i);   int node = pq.top();
 >                  indegree[it]--;   if (indegree[it] == 0)  pq.push(it);
 >                  if (ans.size() == n)  return ans;   return {};
 > ```
@@ -1225,10 +1228,12 @@ bool isBipartite(vector<vector<int>> &graph) {
 > Saancha (tera hi code):
 > ```
 > dijkstra  pq.push({0, src});   if (wt > dist[node])  continue;
->           if (wt + it.second < dist[it.first]) { dist[it.first] = wt + it.second;   pq.push({wt + it.second, it.first}); }
+>           if (wt + it.second < dist[it.first]) { dist[it.first] = wt + it.second;
+>           pq.push({wt + it.second, it.first}); }
 > flights   q.push({0, {src, 0}});   if (stops > k)  continue;
 >           if (distance + adjEdgeDistance < dist[v] && stops <= k)
->           { dist[v] = distance + adjEdgeDistance;   q.push({stops + 1, {v, distance + adjEdgeDistance}}); }
+>           { dist[v] = distance + adjEdgeDistance;
+>           q.push({stops + 1, {v, distance + adjEdgeDistance}}); }
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

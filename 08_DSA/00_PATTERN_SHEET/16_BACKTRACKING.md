@@ -93,16 +93,21 @@
 > **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Subsets -> Combinations -> Combination Sum -> Combination Sum II -> Subsets II -> Permutations -> Palindrome Partitioning.**
 > Saancha (tera hi code):
 > ```
-> subsets       temp.push_back(nums[index]);   solve(nums, ans, index + 1, temp);   temp.pop_back();   solve(nums, ans, index + 1, temp);
-> combinations  for (int i = index; i <= n; i++)   solve(n, k, ans, i + 1, temp);   (if (temp.size() == k) pe ans.push_back(temp))
-> comb sum      solve(nums, ans, index, temp, target - nums[index]);   temp.pop_back();   solve(nums, ans, index + 1, temp, target);
+> subsets       temp.push_back(nums[index]);   solve(nums, ans, index + 1, temp);
+>               temp.pop_back();   solve(nums, ans, index + 1, temp);
+> combinations  for (int i = index; i <= n; i++)   solve(n, k, ans, i + 1, temp);
+>               (if (temp.size() == k) pe ans.push_back(temp))
+> comb sum      solve(nums, ans, index, temp, target - nums[index]);   temp.pop_back();
+>               solve(nums, ans, index + 1, temp, target);
 > comb sum II   if (i > index && candidates[i] == candidates[i - 1])  continue;
 >               solve(candidates, target - candidates[i], ans, i + 1, temp);
-> subsets II    ans.push_back(temp);   if (i != index && nums[i] == nums[i - 1])  continue;   solve(nums, ans, i + 1, temp);
+> subsets II    ans.push_back(temp);   if (i != index && nums[i] == nums[i - 1])  continue;
+>               solve(nums, ans, i + 1, temp);
 > permutations  for (int i = 0; i < nums.size(); i++)   if (used[i])  continue;
 >               used[i] = true;   solve(nums, temp, used, ans);   used[i] = false;
 > palindrome    if (isPalindrome(s, index, i))
->               { curr.push_back(s.substr(index, i - index + 1));   solve(s, i + 1, curr, ans);   curr.pop_back(); }
+>               { curr.push_back(s.substr(index, i - index + 1));   solve(s, i + 1, curr, ans);
+>               curr.pop_back(); }
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

@@ -567,7 +567,8 @@ public:
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Search in Rotated -> Find Min in Rotated.**
 > Saancha (tera hi code):
 > ```
-> search     if (nums[low] <= nums[mid])   if (target >= nums[low] && target <= nums[mid])   high = mid - 1;
+> search     if (nums[low] <= nums[mid])   if (target >= nums[low] && target <= nums[mid])
+>            high = mid - 1;
 > find min   while (low < high)   if (nums[mid] > nums[high])   low = mid + 1;   else   high = mid;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
@@ -787,9 +788,11 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 > ```
 > koko    int low = 1;   int high = *max_element(begin(piles), end(piles));
 >         hours += ceil((double)piles[i] / mid);   return hours <= h;
-> ship    int low = *max_element(begin(weights), end(weights));   int high = accumulate(begin(weights), end(weights), 0);
+> ship    int low = *max_element(begin(weights), end(weights));
+>         int high = accumulate(begin(weights), end(weights), 0);
 >         if (sum + w > mid)   days++;   sum = 0;   return days <= D;
-> split   int low = *max_element(begin(nums), end(nums));   int high = accumulate(begin(nums), end(nums), 0);
+> split   int low = *max_element(begin(nums), end(nums));
+>         int high = accumulate(begin(nums), end(nums), 0);
 >         if (sum > mid)   count++;   sum = nums[i];   return count <= k;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
@@ -1078,8 +1081,10 @@ int splitArray(vector<int> &nums, int k) {
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find Peak Element -> Single Element in Sorted Array.**
 > Saancha (tera hi code):
 > ```
-> peak     if (nums[mid] < nums[mid + 1])   low = mid + 1;   else if (nums[mid] > nums[mid + 1])   high = mid;
-> single   if (mid % 2 == 0)   if (nums[mid] == nums[mid - 1])   high = mid - 1;   else   low = mid + 1;
+> peak     if (nums[mid] < nums[mid + 1])   low = mid + 1;   else if (nums[mid] > nums[mid + 1])
+>          high = mid;
+> single   if (mid % 2 == 0)   if (nums[mid] == nums[mid - 1])   high = mid - 1;   else
+>          low = mid + 1;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

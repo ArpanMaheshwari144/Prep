@@ -215,8 +215,10 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Two Sum -> Count Divisible Pairs.**
 > Saancha (tera hi code):
 > ```
-> two sum     if (mp.find(target - nums[i]) != mp.end()) return {mp[target - nums[i]], i};   mp[nums[i]] = i;
-> divisible   int rem = (((it % k) + k) % k);   count += mp[(k - rem) % k];   mp[rem]++;   <- upar wala, partner = (k - rem) % k
+> two sum     if (mp.find(target - nums[i]) != mp.end()) return {mp[target - nums[i]], i};
+>             mp[nums[i]] = i;
+> divisible   int rem = (((it % k) + k) % k);   count += mp[(k - rem) % k];   mp[rem]++;
+>             <- upar wala, partner = (k - rem) % k
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -570,7 +572,8 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 > Saancha (tera hi code):
 > ```
 > subarray k   mp[0] = 1;    sum += nums[i];   count += mp[sum - k];   mp[sum]++;
-> longest      mp[0] = -1;   if (mp.count(sum - k)) ans = max(ans, i - mp[sum - k]);   if (!mp.count(sum)) mp[sum] = i;   <- upar wala, ginti ki jagah PEHLA index
+> longest      mp[0] = -1;   if (mp.count(sum - k)) ans = max(ans, i - mp[sum - k]);
+>              if (!mp.count(sum)) mp[sum] = i;   <- upar wala, ginti ki jagah PEHLA index
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -1059,7 +1062,8 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 > ```
 > streak   ss >> server >> code >> msg;   mp[server]++;   mp[server] = 0;
 > csv      getline(ss, name, ',');   int t = stoi(marks);   mp[name] += t;
-> shift    getline(ss1, HH1, ':');   int mins1 = stoi(HH1) * 60 + stoi(MM1);   return (mins2 - mins1 + 1440) % 1440;
+> shift    getline(ss1, HH1, ':');   int mins1 = stoi(HH1) * 60 + stoi(MM1);
+>          return (mins2 - mins1 + 1440) % 1440;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

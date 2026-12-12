@@ -32,7 +32,8 @@
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Pivot Index -> Product Except Self.**
 > Saancha (tera hi code):
 > ```
-> pivot     int rightSum = totalSum - leftSum - nums[i];   if (leftSum == rightSum)   return i;   leftSum += nums[i];
+> pivot     int rightSum = totalSum - leftSum - nums[i];   if (leftSum == rightSum)   return i;
+>           leftSum += nums[i];
 > product   left[i] = prod;   prod *= nums[i];
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
@@ -264,8 +265,10 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 > (03 HASHING ke Subarray Sum = K ka hi saancha, bas KEY badli)
 > Saancha (tera hi code):
 > ```
-> div by k   mp[0] = 1;   sum += it;   int rem = ((sum) % k + k) % k;   count += mp[rem];   mp[rem]++;
-> xor        mp[0] = 1;   xorr ^= it;   count += mp[xorr ^ k];   mp[xorr]++;   <- upar wala, + ki jagah ^
+> div by k   mp[0] = 1;   sum += it;   int rem = ((sum) % k + k) % k;   count += mp[rem];
+>            mp[rem]++;
+> xor        mp[0] = 1;   xorr ^= it;   count += mp[xorr ^ k];   mp[xorr]++;
+>            <- upar wala, + ki jagah ^
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

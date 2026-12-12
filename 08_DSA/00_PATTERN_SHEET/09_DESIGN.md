@@ -20,9 +20,11 @@
 > (array of buckets, har bucket ek chain; index = hash % cap)
 > Saancha (tera hi code):
 > ```
-> hashmap   int index = hash<string>{}(key) % cap;   while (curr != NULL) { if (curr->key == key) { curr->value = val; return; } ... }
-> hashset   if (curr->key == key) return;                             <- upar wala put(), bas value nahi
-> remove    if (prev != NULL) prev->next = curr->next; else buckets[index] = curr->next;   (dono me same)
+> hashmap   int index = hash<string>{}(key) % cap;
+>           while (curr != NULL) { if (curr->key == key) { curr->value = val; return; } ... }
+> hashset   if (curr->key == key) return;   <- upar wala put(), bas value nahi
+> remove    if (prev != NULL) prev->next = curr->next; else buckets[index] = curr->next;
+>           (dono me same)
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 

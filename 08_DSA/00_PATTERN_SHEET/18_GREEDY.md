@@ -104,7 +104,8 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > Saancha (tera hi code):
 > ```
 > jump I    if (i > maxReach) return false;   maxReach = max(maxReach, i + nums[i]);
-> jump II   for (int i = l; i <= r; i++) farthest = max(farthest, i + nums[i]);   l = r + 1;   r = farthest;   jumps++;   <- upar wala i + nums[i], range me
+> jump II   for (int i = l; i <= r; i++) farthest = max(farthest, i + nums[i]);   l = r + 1;
+>           r = farthest;   jumps++;   <- upar wala i + nums[i], range me
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
