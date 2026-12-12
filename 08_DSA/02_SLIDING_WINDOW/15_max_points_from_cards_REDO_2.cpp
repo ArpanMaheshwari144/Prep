@@ -38,10 +38,38 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+int minSumK(vector<int> &nums, int k)
+{
+    int i = 0, j = 0, sum = 0, minSum = INT_MAX;
+    while (j < nums.size())
+    {
+        sum += nums[j];
+        if (j - i + 1 >= k)
+        {
+            minSum = min(minSum, sum);
+            sum -= nums[i];
+            i++;
+        }
+        j++;
+    }
+    return minSum;
+}
+
 int maxScore(vector<int> &cardPoints, int k)
 {
-    // yahan likh
-    return 0;
+    int totalSum = 0;
+    for (auto &it : cardPoints)
+    {
+        totalSum += it;
+    }
+
+    if (cardPoints.size() - k <= 0)
+    {
+        return totalSum;
+    }
+
+    int minSum = minSumK(cardPoints, cardPoints.size() - k);
+    return totalSum - minSum;
 }
 
 // ---- test helper (ise mat chhed) ----
