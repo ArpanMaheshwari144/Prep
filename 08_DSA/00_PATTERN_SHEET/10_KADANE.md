@@ -340,7 +340,7 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 
 ---
 
-── (STANDALONE — apni alag trick) ──
+#### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
 
 

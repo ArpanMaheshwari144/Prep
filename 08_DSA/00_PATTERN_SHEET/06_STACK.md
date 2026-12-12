@@ -1210,7 +1210,7 @@ public:
 <br>
 <br>
 
-── (STANDALONE — apni alag trick) ──
+#### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
 
 

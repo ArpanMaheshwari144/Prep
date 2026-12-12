@@ -17,7 +17,7 @@
 
 ---
 
-── (STANDALONE — har ek apni index-navigation) ──
+#### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni index-navigation) ──
 
 
 

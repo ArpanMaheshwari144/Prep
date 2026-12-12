@@ -1241,7 +1241,7 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 <br>
 <br>
 
-── (STANDALONE — apni alag trick) ──
+#### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
 
 
@@ -1323,7 +1323,6 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 - **aur e.g.** `[0,1,0,2,1,0,1,3,2,1,2,1] -> 6` · `[2,0,2] -> 2`
 
 
-**SAAR**
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
