@@ -21,8 +21,10 @@
 > Saancha (tera hi code):
 > ```
 > move zeroes   if (nums[fast] != 0)   swap(nums[slow], nums[fast]);   slow++;
+>
 > remove dup    if (nums[slow] != nums[fast])   slow++;   nums[slow] = nums[fast];
 >               return slow + 1;
+>
 > remove elem   if (nums[fast] != val)   nums[slow] = nums[fast];   slow++;   return slow;
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
@@ -250,10 +252,13 @@ int removeElement(vector<int> &nums, int val) {
 > Saancha (tera hi code):
 > ```
 > simple   while (left <= right)   if (s[left] != s[right])   return false;
+>
 > full     if (tolower(s[left]) == tolower(s[right]))   else if (!isalnum(s[left]))   left++;
 >          else if (!isalnum(s[right]))   right--;
+>
 > pal II   if (s[left] != s[right])
 >          return isPalindrome(s, left + 1, right) || isPalindrome(s, left, right - 1);
+>
 > vowels   while (left < right)   if (isVowel(s[left]) && isVowel(s[right]))
 >          swap(s[left], s[right]);   else if (!isVowel(s[left]))   left++;
 > ```
@@ -577,9 +582,12 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 > Saancha (tera hi code):
 > ```
 > container     if (height[low] < height[high])   low++;   else   high--;
+>
 > two sum II    else if (nums[left] + nums[right] < target)   left++;   else   right--;
+>
 > sum squares   long long ans = (long long)low * low + (long long)high * high;   else if (ans < c)
 >               low++;   else   high--;
+>
 > 3sum          int low = i + 1, high = nums.size() - 1, sum = -nums[i];
 >               else if (nums[low] + nums[high] < sum)   low++;   else   high--;
 > ```
@@ -1266,9 +1274,11 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 > Saancha (tera hi code):
 > ```
 > is subseq     if (s[i] == t[j]) { i++; j++; } else j++;        return i >= s.size();
+>
 > trapping      if (height[left] <= height[right]) {              (DEEWAR pe faisla)
 >                   if (leftMax > height[left]) ans += leftMax - height[left];
 >                   else leftMax = height[left];   left++; }
+>
 > palindromic   solve(i, i, s, count);   solve(i, i + 1, s, count);   (odd ek mid, even do mid)
 >               while (i >= 0 && j < s.size() && s[i] == s[j]) { i--; j++; count++; }
 > ```

@@ -92,15 +92,21 @@
 > Saancha (tera hi code):
 > ```
 > no-repeat     mp[s[j]]++;   while (mp[s[j]] > 1) { mp[s[i]]--; i++; }   ans = max(ans, j - i + 1);
+>
 > char replace  mp[s[j]]++;   maxFreq = max(maxFreq, mp[s[j]]);
 >               while (j - i + 1 - maxFreq > k) { mp[s[i]]--; i++; }
+>
 > max ones III  if (nums[j] == 0) zeroCount++;
 >               while (zeroCount > k) { if (nums[i] == 0) zeroCount--; i++; }
+>
 > fruit         mp[fruits[j]]++;
 >               while (mp.size() > 2) { mp[fruits[i]]--; if (mp[fruits[i]] == 0) mp.erase(fruits[i]); i++; }
+>
 > at-most-k     while (mp.size() > k)   <- upar wala fruit, 2 ki jagah k
+>
 > exactly k     count += j - i + 1;   return atMostK(nums, k) - atMostK(nums, k - 1);
 >               <- upar wala at-most-k
+>
 > budget        cost += abs(s[j] - t[j]);
 >               while (cost > maxCost) { cost -= abs(s[i] - t[i]); i++; }
 > ```
@@ -837,7 +843,9 @@ int minSubArrayLen(int target, vector<int> &nums) {
 > ```
 > max sum k     sum += nums[j];
 >               if (j - i + 1 >= k) { maxSum = max(maxSum, sum); sum -= nums[i]; i++; }
+>
 > cards         return Total - minSumK(nums, nums.size() - k);        <- upar wala, max ki jagah min
+>
 > contains II   if (st.count(nums[j]) > 0) return true;
 >               if (j - i + 1 > k) { st.erase(nums[i]); i++; }   st.insert(nums[j]);
 > ```
