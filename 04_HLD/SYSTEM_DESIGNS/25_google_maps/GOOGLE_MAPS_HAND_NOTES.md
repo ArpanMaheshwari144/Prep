@@ -11,7 +11,7 @@ Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpa
 Round me sabse pehle ye, phir FR / NFR isi se. (Pehle se aaya: shehar ke hisse = Uber; Kafka + worker = Kafka; S3 + CDN = YouTube / Netflix.)
 
 ```
-                         POST /route (from, to)
+                         POST /route (from, to) -> LB
   +------------------+ ------------------------> +==== Google ka server (bahut saare, replica) =============+
   | Arpan ka phone   |                           | +-----------------+     +------------------------------+ |
   | (Whitefield)     | <------------------------ | | Route algo      | --> | Graph: chauraha + sadak      | |
@@ -26,13 +26,15 @@ Round me sabse pehle ye, phir FR / NFR isi se. (Pehle se aaya: shehar ke hisse =
   |                  |                  +-------+    | jodo, metro / jam alag,    |
   |                  |                               | + pichhle hafton ka pattern |
   |                  |   GET /tile/{zoom}/{x}/{y}    +----------------------------+
-  |                  | <------- CDN <------- S3 (pehle se bane tile)
+  |                  | <------- CDN <------- S3 (pehle se bane tile + area ka graph / shortcut = offline download)
   +------------------+
 
   phone ki location ---> +------------------------------+
                          | Naya raasta pakdo: traces se | ---> Graph me naya edge
                          | shak, satellite / bahut log  |
                          | = pakka                      |
+                         | (naya desh, bahut saara =    |
+                         |  Kafka workers)              |
                          +------------------------------+
 
  0a  har request pe aadha shehar ghoomna (Dijkstra)   ->  pehle se SHORTCUT, request pe sirf bade road (Contraction Hierarchies)

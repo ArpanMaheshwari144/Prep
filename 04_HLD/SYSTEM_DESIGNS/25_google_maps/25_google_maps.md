@@ -451,15 +451,16 @@ flowchart LR
         G[("Graph + pehle se shortcut<br/>wazan = abhi ka waqt")]:::new
         RS --> G
     end
-    A(["Arpan ka phone<br/>Whitefield<br/>(raasta + tile cache)"]):::pill -- "POST /route" --> RS
+    A(["Arpan ka phone<br/>Whitefield<br/>(raasta + tile cache)"]):::pill -- "POST /route" --> LB["LB"]:::card
+    LB --> RS
     RS -- "raaste + ETA,<br/>update hota rahe" --> A
     A -- "har kuch sec<br/>location + speed" --> K["Kafka<br/>(cell ke hisaab se)"]:::card
     K --> W["Worker: har sadak ki speed<br/>metro / jam alag + pattern"]:::card
     W -- "wazan badlo" --> G
-    A -- "phone ki location" --> NR["Naya raasta pakdo: traces se shak,<br/>satellite / bahut log = pakka"]:::card
+    A -- "phone ki location" --> NR["Naya raasta pakdo: traces se shak,<br/>satellite / bahut log = pakka<br/>(naya desh, bahut saara = Kafka workers)"]:::card
     NR -- "naya edge" --> G
-    S3[("S3: tile")]:::card --> CDN["CDN"]:::card
-    CDN -- "GET /tile/z/x/y" --> A
+    S3[("S3: tile + area ka graph / shortcut")]:::card --> CDN["CDN"]:::card
+    CDN -- "GET /tile/z/x/y<br/>+ offline area download" --> A
     linkStyle default stroke:#8fa3c7,stroke-width:2px
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
     classDef pill fill:#f5c542,stroke:#f5c542,color:#000
