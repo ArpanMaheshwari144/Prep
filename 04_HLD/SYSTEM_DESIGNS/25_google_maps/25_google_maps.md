@@ -185,6 +185,8 @@ Road jam".
 
 **Asli naam:** crowd-sourced traffic (probe data) · live edge weights · ETA prediction.
 
+**Ek aur jawab (Arpan, 12-Dec round):** ek gaadi ruki (chai pe, petrol pe) to ek gaadi ke liye raasta laal nahi karenge. Dheere-dheere aur gaadi aayengi, 100 phir 200 khadi, unke saare phone ruke pade, tab laal kar do. Akela phone = uski marzi, bahut saare ek saath = sadak.
+
 ```mermaid
 flowchart LR
     P(["Laakhon phone"]):::pill -- "location + speed" --> G["Google: har sadak<br/>ki speed"]:::card
