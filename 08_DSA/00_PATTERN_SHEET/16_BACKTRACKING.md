@@ -99,9 +99,11 @@
 >               (if (temp.size() == k) pe ans.push_back(temp))
 > comb sum      solve(nums, ans, index, temp, target - nums[index]);   temp.pop_back();
 >               solve(nums, ans, index + 1, temp, target);
-> comb sum II   if (i > index && candidates[i] == candidates[i - 1])  continue;
+> comb sum II   sort(begin(candidates), end(candidates));         (PEHLE sort: same number paas-paas)
+>               if (i > index && candidates[i] == candidates[i - 1])  continue;
 >               solve(candidates, target - candidates[i], ans, i + 1, temp);
-> subsets II    ans.push_back(temp);   if (i != index && nums[i] == nums[i - 1])  continue;
+> subsets II    sort(begin(nums), end(nums));                     (PEHLE sort)
+>               ans.push_back(temp);   if (i != index && nums[i] == nums[i - 1])  continue;
 >               solve(nums, ans, i + 1, temp);
 > permutations  for (int i = 0; i < nums.size(); i++)   if (used[i])  continue;
 >               used[i] = true;   solve(nums, temp, used, ans);   used[i] = false;
