@@ -32,10 +32,45 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+bool isPalindrome(string &s, int l, int r)
+{
+    while (l <= r)
+    {
+        if (s[l] != s[r])
+        {
+            return false;
+        }
+        l++;
+        r--;
+    }
+    return true;
+}
+
+void solve(string &s, int index, vector<string> curr, vector<vector<string>> &ans)
+{
+    if (index >= s.size())
+    {
+        ans.push_back(curr);
+        return;
+    }
+
+    for (int i = index; i < s.size(); i++)
+    {
+        if (isPalindrome(s, index, i))
+        {
+            curr.push_back(s.substr(index, i - index + 1));
+            solve(s, i + 1, curr, ans);
+            curr.pop_back();
+        }
+    }
+}
+
 vector<vector<string>> partition(string s)
 {
-    // yahan likh
-    return {};
+    vector<vector<string>> ans;
+    vector<string> curr;
+    solve(s, 0, curr, ans);
+    return ans;
 }
 
 // ---- test helper (ise mat chhed) ----
@@ -55,12 +90,17 @@ vector<vector<string>> brute(const string &s)
             {
                 string r = cur;
                 reverse(r.begin(), r.end());
-                if (r != cur) { ok = false; break; }
+                if (r != cur)
+                {
+                    ok = false;
+                    break;
+                }
                 parts.push_back(cur);
                 cur = "";
             }
         }
-        if (ok) res.push_back(parts);
+        if (ok)
+            res.push_back(parts);
     }
     return res;
 }
