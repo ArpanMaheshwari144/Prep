@@ -371,6 +371,8 @@ upar KTH LARGEST ka bhai.
 >
 > `{point, dist}` (pair first pe compare) · `sqrt(x*x + y*y)`
 >
+> Teen cheez ek saath push karni thi (doori, x, y): `{d, x, y}` seedha nahi chala. Pair ke andar pair: `{d, {x, y}}`.
+>
 > </details>
 
 **CODE**
@@ -963,6 +965,8 @@ upar / pichhle hisse ke TOP K FREQUENT ka bhai.
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `while (!maxHeap.empty())` · aakhri bacha seedha jod diya (count > 1 dekha nahi)
+>
+> Grill me pura pattern bhool gaya: ek nikaala aur turant wapas daal diya -> `"abb"` pe `"bb"`. Sahi: DO alag nikaalo, dono lagao, phir dono ki ginti -1 karke wapas.
 >
 > </details>
 

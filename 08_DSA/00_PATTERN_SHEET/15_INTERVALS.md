@@ -112,6 +112,8 @@ ans = [1,3]
 >
 > `ans.back()[1] = intervals[i][1]` (bina `max`, [1,10],[2,3] pe 3) · `>` (chhoone wale nahi jude)
 >
+> `ans[0][1]` se milaya, jabki milana `ans.back()` se tha (aakhri juda hua interval).
+>
 > </details>
 
 **CODE**
@@ -295,6 +297,8 @@ upar MERGE ka bhai.
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `<=` / `>=` (chhoona merge nahi hua) · overlap pe end me `max` nahi (aage ka hissa gaya) · doosra loop `count` se nahi
+>
+> Pehli do shart ulti kar di: pehle wale = `intervals[i][1] < newInterval[0]`, baad wale (break) = `intervals[i][0] > newInterval[1]`. Aur pehle walon me `intervals[i]` ki jagah `newInterval` push kar diya.
 >
 > </details>
 
