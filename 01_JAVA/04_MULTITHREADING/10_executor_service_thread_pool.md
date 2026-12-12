@@ -31,6 +31,12 @@ customer 8 -> REJECT
 Kram ulta lagta hai par sahi hai, kyunki line me khada karna lagbhag muft hai, jabki naya thread mehnga hai (har thread ka
 ~1 MB stack, aur OS ka kaam).
 
+**Arpan ki misaal (restaurant):** maine restaurant khola, 2 pakke waiter hain, 10 kursiyan. Extra waiter laaunga to use
+tankhwah deni padegi, kaam ho ya na ho. Kursi meri apni hai, customer ko bithane ka koi charge nahi. To chhatha customer aaya
+aur dono waiter busy hain, to bolunga "tu baith ja, waiter aa hi jaayega". Jab 10 kursiyan bhi bhar gayin, tab majboori me
+extra waiter uthaunga. Wo bhi max tak bhar gaye, to reject.
+(Pehle ulta socha tha: pehle saare waiter uthao, phir line. Java aisa nahi karta.)
+
 ## Dikkat aur hal
 
 `newFixedThreadPool` me line ki koi had nahi hoti. Line kabhi bharti hi nahi, isliye temp cashier kabhi aata hi nahi, laakhon
