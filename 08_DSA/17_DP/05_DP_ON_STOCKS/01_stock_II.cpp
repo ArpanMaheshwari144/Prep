@@ -34,10 +34,45 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+int solve(int index, int buy, vector<int> &prices, vector<vector<int>> &dp)
+{
+    if (index == prices.size())
+    {
+        return 0;
+    }
+
+    if (dp[index][buy] != -1)
+    {
+        return dp[index][buy];
+    }
+
+    int profit = 0;
+    if (buy)
+    {
+        // buy = 1: haath khaali, khareed sakta hoon
+        // -prices[index] KYUN: khareeda to paisa gaya. [7,1,5,3,6,4]: 7 pe liya, 5 pe becha = 5 - 7 = -2, minus profit.
+        //   mehenga lena faltu, isliye neeche skip ka raasta bhi, dono me max (7 pe skip, 1 pe lo).
+        int buyKaro = -prices[index] + solve(index + 1, 0, prices, dp); // take: ab haath me share (buy = 0)
+        int sellKaro = 0 + solve(index + 1, 1, prices, dp); // not take: aaj mat khareedo (naam sellKaro, kaam skip)
+        profit = max(buyKaro, sellKaro);
+    }
+    else
+    {
+        // buy = 0: haath me share, bech sakta hoon
+        // +prices[index]: becha to paisa aaya. 5 pe liya, 6 pe becha = -5 + 6 = +1 profit.
+        int sellKaro = prices[index] + solve(index + 1, 1, prices, dp); // take: becha, ab phir khareed sakta (buy = 1)
+        int skipKaro = 0 + solve(index + 1, 0, prices, dp); // not take: aaj mat becho, share haath me rakho
+        // bechna ya rukna, dono me jo zyada de wahi (max)
+        profit = max(sellKaro, skipKaro);
+    }
+    return dp[index][buy] = profit;
+}
+
 int maxProfit(vector<int> &prices)
 {
-    // yahan likh
-    return 0;
+    int n = prices.size();
+    vector<vector<int>> dp(n + 1, vector<int>(2, -1));
+    return solve(0, 1, prices, dp);
 }
 
 // ---- test helper (ise mat chhed) ----
