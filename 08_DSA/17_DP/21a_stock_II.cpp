@@ -44,8 +44,7 @@ int maxProfit(vector<int> &prices)
 void check(int got, int exp, const string &label)
 {
     cout << label << " -> got " << got << " | exp " << exp
-         << (got == exp ? "   PASS" : "   *** FAIL ***") << "
-";
+         << (got == exp ? "   PASS" : "   *** FAIL ***") << "\n";
 }
 
 int main()
