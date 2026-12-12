@@ -1432,38 +1432,61 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do sorted array bana:
+> **Arpan bhai, sab bhool ja. Dono array ek ke neeche ek likh:**
 >
 > ```
-> A:  1  2          m = 2
-> B:  3  4  5       n = 3
+> A :  1   3   8   9   15
+> B :  7  11  18  19   21   25
 > ```
 >
-> **Sawaal:** dono ko milake ek sorted line banti. Uska MEDIAN = beech wala number (kul odd ho to); kul even ho to beech ke do ka average. Sach me milaana mana, O(log).
-> Jawab 3 hona chahiye: milake [1, 2, 3, 4, 5], beech wala 3.
+> **Aankh se dekh:** milake 11 number, beech wala (6th) = **11**.
 >
-> **MATHS (pattern nahi, pehle se pata):** int / int neeche kat jaata.
-> `(2 + 3) / 2` = 2, par `(2 + 3) / 2.0` = 2.5.
+> **MATHS (pattern nahi, pehle se pata):** int / int neeche kat jaata. `(2 + 3) / 2` = 2, par `(2 + 3) / 2.0` = 2.5.
 >
-> **Chal, saath chalte hain.** Milaana mana, to dono array me ek-ek DEEWAR laga: deewar ke left wale number "left aadha", right wale "right aadha".
+> **Ab code ki tarah chal:**
 >
-> **pehle:** kul 5 number. Beech wala 3 left aadhe ka sabse bada bane, to left me kitne number chahiye? `(m + n) / 2` se kitne aate, aur chahiye kitne?
+> ```
+> low = 0, high = 5  ->  mid = Px = 2  ->  A me 2 number ke baad line
+> Py = 4                               ->  B me 4 number ke baad line      (left me 6, right me 5)
 >
-> **round 1:** A me deewar 1 number ke baad: A-left [1]. Left me 3 chahiye, to B se 2: B-left [3, 4].
-> Left = 1, 3, 4. Right = 2, 5. Left ka 4 right ke 2 se bada: galat deewar. A ne kam diya ya zyada? A ki deewar kidhar khiskegi?
+> A :  1   3 |  8   9   15
+> B :  7  11  18  19 | 21   25
+> ```
 >
-> **round 2:** A me deewar 2 ke baad (A poora left): A-left [1, 2], B-left [3]. Left = 1, 2, 3. Right = 4, 5. Sahi!
-> Par A ki deewar ke right me koi number nahi, `A[2]` array ke bahar. Khaali kinaare ko kya maanoge ki tulna me rukawat na bane? Deewar A ke shuru pe hoti (A-left khaali) to?
+> **Sahi line ki shart:** line ke left wale SAARE number, right wale saare numbers se chhote.
 >
-> **Dekha?** Har round ek hi sawaal: deewar ke left wale sab right walon se chhote hain ya nahi. Iske liye kaunse 4 number milane kaafi hain?
-> A = `[1, 2, 3, 4, 5]`, B = `[6]` me deewar bade array (A) pe chalayi: A-left 4 hue to B se kitne lene padte? Deewar kis array pe chalaoge?
-> A = `[1, 2]`, B = `[3, 4]` (kul 4, even): median `(2 + 3) / 2` likha to? (upar MATHS)
+> ```
+> 1. A ke andar:  3 | 8     ->  A sorted hai, 3 < 8 apne aap.     Ise dekhna hi nahi.
+> 2. B ke andar: 19 | 21    ->  B sorted hai, 19 < 21 apne aap.   Ise bhi nahi.
+> 3. Bacha sirf TEDHA milaan (ek array ka left, doosre ka right):
+>       A ka left 3   vs  B ka right 21   ->  3 <= 21 ?  haan
+>       B ka left 19  vs  A ka right 8    ->  19 <= 8 ?  NAHI
+> 4. 19 left me galat baitha: B se zyada aa gaye, A se kam  ->  A ki line aage  ->  low = Px + 1
+> ```
 >
-> **Ab code likh, neeche wale code se mila.**
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye sawaal copy pe likh:
+> 1. Agle mid pe line kahan lagi? Kaunse 4 number aaye?
+> 2. Sahi line mil gayi: jawab in 4 number me se kaise nikla (kul odd hai)?
+> 3. Line A ke bilkul shuru ya aakhir pe lagi, to ek taraf number hi nahi: use kya maanoge?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **code ke naam:** `x1 = A[Px - 1]` (A ka left), `x2 = B[Py - 1]` (B ka left), `x3 = A[Px]` (A ka right), `x4 = B[Py]` (B ka right). Px ek GINTI hai (left me kitne), index nahi, isliye left wala `Px - 1`.
+> - **Py:** `(m + n + 1) / 2 - Px`, +1 taaki odd me beech wala left me aaye.
+> - **sahi line:** `x1 <= x4 && x2 <= x3`. Odd -> `max(x1, x2)`. Even -> `(max(x1, x2) + min(x3, x4)) / 2.0`.
+> - **galat line:** `x1 > x4` -> A ne zyada liya, `high = Px - 1`. Warna `low = Px + 1`.
+> - **khaali taraf:** left khaali -> `INT_MIN`, right khaali -> `INT_MAX`.
+> - **BS chhote array pe** (`m > n` ho to palat do), warna Py minus.
+> - Agla mid Px = 4: `1 3 8 9 | 15` aur `7 11 | 18 19 21 25` -> 9 <= 18, 11 <= 15, sahi -> `max(9, 11)` = 11.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > bade array pe BS (Py minus) · kinaare pe seedha `A[Px-1]` / `A[Px]` (array ke bahar) · even me `/ 2` (.5 kat jaata) · `Py = (m + n) / 2 - Px` (beech wala right me)
+>
+> Pehli baar line ke size pe 10-15 min atka (1, 3, 7 / 7, 11 wali line try ki). Even me bracket chhoota: 3.5 aaya, sahi 2.5. REDO me sahi line wala `if (x1 <= x4 && x2 <= x3)` hi bhool gaya. "Px - 1 kyun?" -> Px ginti hai, index nahi.
 >
 > </details>
 
