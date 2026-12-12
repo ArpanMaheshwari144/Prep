@@ -82,7 +82,24 @@
 
 ---
 
-## LAMBA wale (kharab hote hi chhota karo, while ke BAAD ans = max)
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: LAMBA WALE  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: No-Repeat -> Char Replacement -> Max Ones III -> Fruit Baskets -> At-Most-K Distinct -> Exactly K Distinct -> Equal Substring Budget.**
+> (kharab hote hi chhota karo, while ke BAAD ans = max)
+> Saancha (tera hi code):
+> ```
+> no-repeat     mp[s[j]]++;   while (mp[s[j]] > 1) { mp[s[i]]--; i++; }   ans = max(ans, j - i + 1);
+> char replace  mp[s[j]]++;   maxFreq = max(maxFreq, mp[s[j]]);   while (j - i + 1 - maxFreq > k) { mp[s[i]]--; i++; }
+> max ones III  if (nums[j] == 0) zeroCount++;   while (zeroCount > k) { if (nums[i] == 0) zeroCount--; i++; }
+> fruit         mp[fruits[j]]++;   while (mp.size() > 2) { mp[fruits[i]]--; if (mp[fruits[i]] == 0) mp.erase(fruits[i]); i++; }
+> at-most-k     while (mp.size() > k)                                  <- upar wala fruit, 2 ki jagah k
+> exactly k     count += j - i + 1;   return atMostK(nums, k) - atMostK(nums, k - 1);   <- upar wala at-most-k
+> budget        cost += abs(s[j] - t[j]);   while (cost > maxCost) { cost -= abs(s[i] - t[i]); i++; }
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 
 
@@ -701,10 +718,13 @@ int equalSubstring(string s, string t, int maxCost) {
 }
 ```
 
----
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: LAMBA WALE  ────────────</b></p>
+
+<br>
+<br>
 
 
-## CHHOTA wala (theek rahe tab tak chhota karo, ans while ke ANDAR = min)
+#### ── AKELA SAWAAL (koi parivaar nahi): CHHOTA wala (theek rahe tab tak chhota karo, ans while ke ANDAR = min) ──
 
 
 
@@ -788,7 +808,20 @@ int minSubArrayLen(int target, vector<int> &nums) {
 ---
 
 
-## FIXED size k (while ki jagah IF)
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FIXED SIZE K  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Max Sum of K -> Max Points from Cards -> Contains Duplicate II.**
+> (while ki jagah IF)
+> Saancha (tera hi code):
+> ```
+> max sum k     sum += nums[j];   if (j - i + 1 >= k) { maxSum = max(maxSum, sum); sum -= nums[i]; i++; }
+> cards         return Total - minSumK(nums, nums.size() - k);        <- upar wala, max ki jagah min
+> contains II   if (st.count(nums[j]) > 0) return true;   if (j - i + 1 > k) { st.erase(nums[i]); i++; }   st.insert(nums[j]);
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 
 
@@ -1072,10 +1105,13 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 
 **Milte-julte (mann ho to):** LC-217 Contains Duplicate · LC-220 Contains Duplicate III
 
----
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: FIXED SIZE K  ────────────</b></p>
+
+<br>
+<br>
 
 
-## KITNE (ginti, length nahi)
+#### ── AKELA SAWAAL (koi parivaar nahi): KITNE (ginti, length nahi) ──
 
 
 
@@ -1168,7 +1204,19 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 ---
 
 
-## ZAROORAT WALA MAP (t ke saare char chahiye; code me ye `mp` hai: t ke har char ki ginti, window me aaya to --, gaya to ++)
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ZAROORAT WALA MAP  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Min Window Substring -> Substrings With All Three.**
+> (t ke saare char chahiye: aaya to --, gaya to ++)
+> Saancha (tera hi code):
+> ```
+> min window    if (mp[s[j]] > 0) count--;   mp[s[j]]--;   while (count == 0) { len record; mp[s[i]]++; if (mp[s[i]] > 0) count++; i++; }
+> all three     ans += i;   return minWindow(s, "abc");                <- upar wala min window, record ki jagah ginti
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 
 
@@ -1358,10 +1406,25 @@ int numberOfSubstrings(string s) {
 
 **Milte-julte (mann ho to):** LC-2962 Count Subarrays Where Max Element Appears at Least K Times
 
----
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ZAROORAT WALA MAP  ────────────</b></p>
+
+<br>
+<br>
 
 
-## ANAGRAM (fixed size = p ki length)
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ANAGRAM  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find All Anagrams -> Permutation in String.**
+> (fixed size = p ki length)
+> Saancha (tera hi code):
+> ```
+> anagrams      mp2[s[j] - 'a'] += 1;   if (j - i + 1 == p.size()) { if (mp1 == mp2) ans.push_back(i); mp2[s[i] - 'a']--; i++; }
+> permutation   if (mp1 == mp2) return true;                          <- upar wala, push ki jagah return true
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 
 
@@ -1536,10 +1599,13 @@ bool checkInclusion(string s1, string s2) {
 }
 ```
 
----
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ANAGRAM  ────────────</b></p>
+
+<br>
+<br>
 
 
-## WINDOW KA MAX (deque)
+#### ── AKELA SAWAAL (koi parivaar nahi): WINDOW KA MAX (deque) ──
 
 
 
