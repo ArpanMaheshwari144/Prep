@@ -90,7 +90,7 @@
 >
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye do sawaal copy pe likh:
-> 1. "akshar -> uska joda" kis DS me? Tere test "ab", "aa" pe sirf s ki taraf dekha to kuch pakda? Kitne chahiye?
+> 1. "akshar -> uska joda" kis DS me rakhoge? Sirf s ki taraf ka kaafi, ya t ki taraf ka bhi?
 > 2. Joda pehle jaanchoge ya pehle likhoge? i = 2 pe pehle `o -> r` likh diya, phir milaya, to?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -274,7 +274,7 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye do sawaal copy pe likh:
 > 1. "number" aur "uska index" dono rakhe, aur turant bata de: kaunsa DS?
-> 2. Tera test [3,3], t = 6: i = 0 pe 3 ko PEHLE yaad rakh liya, phir 3 dhoondha. Kya milta?
+> 2. Pehle map me dhoondhoge ya pehle apna number daaloge? Ulta kiya to kya bigad sakta?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -355,8 +355,8 @@ vector<int> twoSum(vector<int> &nums, int target) {
 >
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye do sawaal copy pe likh:
-> 1. Ant me kya dhoondhoge? Tera test "aacc", "ccac" pe c kitna bachta, kis taraf? Sirf plus wale dekhe to pakda jaata?
-> 2. Tera test "a", "ab": ginti shuru karne se pehle hi kya dekh ke false bol sakte the?
+> 1. Saara kaatne ke baad map me kya dekhoge? Sab 0 hone chahiye, ya sirf plus wale?
+> 2. Ginti shuru karne se pehle dono string me kya dekh lo to seedha false bol sakte ho?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -899,7 +899,7 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye do sawaal copy pe likh:
 > 1. Kaise pata chale ki number chain ka SHURU hai, beech ka nahi? (1 aur 4 me kya alag?)
-> 2. "Hai ya nahi" kis DS se dekhoge? Tera test [1,2,0,1] me 1 do baar: ghoomoge kis pe ki dobara na gine?
+> 2. "Hai ya nahi" kis DS se turant dekhoge? Aur ghoomoge nums pe ya us DS pe?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >

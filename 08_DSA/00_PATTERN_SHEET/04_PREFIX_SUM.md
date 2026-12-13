@@ -72,7 +72,7 @@
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye do sawaal copy pe likh:
 > 1. Right ko har index pe gin-gin ke nikaala? Poora jod 28, left, aur khud: inse right kaise banega?
-> 2. i = 1 pe left 1 hai, 8 nahi: 7 left me kab judega, check se pehle ya baad? `[2, 1, -1]` pe pehle jodta to kya aata?
+> 2. i = 1 pe left 1 hai, 8 nahi: 7 left me kab judega, check se pehle ya baad?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -257,7 +257,7 @@ vector<int> productExceptSelf(vector<int> &nums) {
 >
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye do sawaal copy pe likh:
-> 1. Sabse unchi ko kis number se shuru karoge? Saare gain minus hote (`[-4, -3, -2, -1]`) aur INT_MIN se shuru kiya, to jawab kya aata, sahi kya?
+> 1. Sabse unchi ko kis number se shuru karoge? Shuru ki altitude 0 bhi ek point hai ya nahi?
 > 2. Altitude yaad rakhne ko array chahiye, ya kuch aur?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
