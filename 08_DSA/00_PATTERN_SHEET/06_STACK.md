@@ -155,26 +155,27 @@ DRY-RUN [2,1,2,4,3]:
 > **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> nums :  2   1   2   4
+> nums :  4   5   2   10   8
 > ```
 >
 > **Aankh se dekh, har number ke RIGHT me pehla bada:**
 >
 > ```
-> 2 -> 4      1 -> 2      2 -> 4      4 -> -1
+> 4 -> 5      5 -> 10      2 -> 10      10 -> -1      8 -> -1
 > ```
 >
 > **Ab code ki tarah ek-ek karke chal:**
 >
 > ```
-> i = 0   aaya 2   jawab abhi nahi dikha            -> 2 rakh lo        rakhe: 2
-> i = 1   aaya 1   1 > 2 ? nahi                     -> 1 bhi rakh lo    rakhe: 2, 1
-> i = 2   aaya 2   2 > 1 ? haan  -> 1 ka jawab 2    -> 1 hata do        rakhe: 2
+> i = 0   aaya 4    jawab abhi nahi dikha              -> 4 rakh lo        rakhe: 4
+> i = 1   aaya 5    5 > 4 ? haan   -> 4 ka jawab 5     -> 4 hata, 5 rakh   rakhe: 5
+> i = 2   aaya 2    2 > 5 ? nahi                       -> 2 bhi rakh lo    rakhe: 5, 2
+> i = 3   aaya 10   10 > 2 ? haan  -> 2 ka jawab 10    -> 2 hata do        rakhe: 5
 > ```
 >
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye do sawaal copy pe likh:
-> 1. 1 hata, aur wo sabse baad me rakha tha. Rakhe huon ko kis DS me rakhoge?
+> 1. 2 hata, aur wo sabse baad me rakha tha. Rakhe huon ko kis DS me rakhoge?
 > 2. DS me number rakhoge ya index? (jawab `ans` me kahan likhoge?)
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -184,12 +185,15 @@ DRY-RUN [2,1,2,4,3]:
 > - **`<` (`<=` nahi):** `[2, 2]` me doosra 2 pehle 2 se bada nahi, uska jawab -1 hi rahe.
 > - **loop ke baad** jo stack me bache, unhe koi bada mila hi nahi = -1.
 > - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): [2,1,2,4,3] pe index aage bhaagta, jinka jawab abhi nahi mila (pehle 2, phir 1) unhe kahin RAKHNA padega. i = 2 pe 2 aaya to sabse pehle 1 ka jawab mila = jo ABHI daala wahi pehle chahiye = stack. (Pattern pehle se dimaag me tha isliye seedha stack pe kooda; kabhi kiya hi na ho to array / deque pe bhatakte.)
+> - **Arpan (8-Apr, pehla solve, isi [4,5,2,10,8] pe):** "dry run karke pata chala ki `if` ki jagah `while` laga, aur stack me index daalo, `ans[st ka index] = nums[i]`."
 >
 > </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `nums[st.top()] <= nums[i]` · seedha `st.top()` (khaali pe crash) · pop ke baad `st.top()` padha · loop `n-1` se `0` (PREV ban jaata) · `push(i)` while se pehle
+>
+> 8-Apr pehla solve: stack me VALUE daali, index nahi, aur jawab `ans[i]` me likha (jawab top wale ka tha) · `if` (ek hi pop): i = 3 pe 10 aaya, 2 nikla par 5 reh gaya -> `while` · poochha "2 to 5 se chhota, use daalo hi kyun?" -> 2 ka jawab bhi aage (10) milta, har number push
 >
 > </details>
 
@@ -264,22 +268,21 @@ upar NEXT GREATER ka bhai.
 > **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> temps :  71   69   69   72
+> temps :  73   74   75   71   69   72   76   73
 > ```
 >
 > **Aankh se dekh, har din ke baad kitne din me pehla GARAM din:**
 >
 > ```
-> 71 -> 3      69 -> 2      69 -> 1      72 -> 0
+> 73 -> 1   74 -> 1   75 -> 4   71 -> 2   69 -> 1   72 -> 1   76 -> 0   73 -> 0
 > ```
 >
 > **Ab code ki tarah chal (upar NEXT GREATER jaisa):**
 >
 > ```
-> i = 0   aaya 71                                   -> din 0 rakh lo    rakhe: 0
-> i = 1   aaya 69   69 > 71 ? nahi                  -> din 1 rakh lo    rakhe: 0, 1
-> i = 2   aaya 69   69 > 69 ? nahi (barabar)        -> din 2 rakh lo    rakhe: 0, 1, 2
-> i = 3   aaya 72   72 > 69 ? haan -> din 2 ka jawab 3 - 2 = 1 -> din 2 hata do
+> i = 0   aaya 73                                   -> din 0 rakh lo    rakhe: 0
+> i = 1   aaya 74   74 > 73 ? haan -> din 0 ka jawab 1 - 0 = 1 -> din 0 hata, din 1 rakh   rakhe: 1
+> i = 2   aaya 75   75 > 74 ? haan -> din 1 ka jawab 2 - 1 = 1 -> din 1 hata, din 2 rakh   rakhe: 2
 > ```
 >
 > **Pattern aaya?** Haan -> seedha code likh.
@@ -294,6 +297,7 @@ upar NEXT GREATER ka bhai.
 > - **index rakho:** din ka farak index se hi nikalta, taapmaan se nahi.
 > - **`ans(n, 0)`:** garam din na mile to 0 (yahan -1 nahi).
 > - **`<` (`<=` nahi):** barabar taapmaan garam nahi.
+> - **Arpan (19-Jun):** "for loop chala, bada element aaye to chhota pop kar do, koi chhota element nahi rakhna." · "73 ke liye 73 warmer nahi, bada hi milna hai."
 >
 > </details>
 >
@@ -387,28 +391,28 @@ upar NEXT GREATER ka bhai.
 > **Arpan bhai, sab bhool ja. Copy pe likh (array GOL hai, aakhri ke baad phir index 0):**
 >
 > ```
-> nums :  3   1   2
+> nums :  1   2   1
 > ```
 >
 > **Aankh se dekh, har number ka agla BADA (ghoom ke bhi):**
 >
 > ```
-> 3 -> -1      1 -> 2      2 -> 3   (ghoom ke index 0 ka 3)
+> 1 -> 2      2 -> -1      1 -> 2   (ghoom ke index 1 ka 2)
 > ```
 >
 > **Ab code ki tarah chal:**
 >
 > ```
-> i = 0   aaya 3                                    -> rakh lo          rakhe: 3
-> i = 1   aaya 1   1 > 3 ? nahi                     -> rakh lo          rakhe: 3, 1
-> i = 2   aaya 2   2 > 1 ? haan -> 1 ka jawab 2     -> 1 hata do        rakhe: 3, 2
-> loop khatam. 2 ka jawab 3 hai, par wo shuru me baitha. 2 abhi bhi rakhe me.
+> i = 0   aaya 1                                    -> rakh lo          rakhe: 1
+> i = 1   aaya 2   2 > 1 ? haan -> pehle 1 ka jawab 2  -> 1 hata do     rakhe: 2
+> i = 2   aaya 1   1 > 2 ? nahi                     -> rakh lo          rakhe: 2, 1
+> loop khatam. aakhri 1 ka jawab 2 hai, par wo shuru me (index 1) baitha. 1 abhi bhi rakhe me.
 > ```
 >
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye sawaal copy pe likh:
-> 1. Loop kab tak chalaoge ki 2 ko 3 dikhe?
-> 2. i = 3 pe array ka asli index kaise nikaaloge? Rakhe me i daaloge ya asli index?
+> 1. Loop kab tak chalaoge ki aakhri 1 ko 2 dikhe?
+> 2. i = 4 pe array ka asli index kaise nikaaloge? Rakhe me i daaloge ya asli index?
 > 3. `ans` kitne khaane ka?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -417,12 +421,15 @@ upar NEXT GREATER ka bhai.
 > - **`nums[i % n]`:** i = 3 asal me index 0.
 > - **`st.push(i % n)`:** asli index rakho, i nahi (i >= n pe bahar).
 > - **`ans` size n:** jawab `ans[tp]` me, aaj wale (i) me nahi.
+> - **Arpan (15-Jul):** "circular hai, mujhe bus mod samajh aa raha, mod se circular kar sakte hai?" · sheet dekh ke: "loop 2 baar hai, i % mod hai, bus khatam."
 >
 > </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `st.push(i)` (i >= n pe bahar) · `ans` size `2n` · `ans[i] = ...` (jawab top ka) · loop `n` tak
+>
+> 15-Jul pehla solve: `mod` lagaya par loop sirf `n` tak, to `i % n` kabhi ghooma hi nahi (i hamesha n se chhota)
 >
 > </details>
 
@@ -494,33 +501,34 @@ upar NEXT GREATER ka bhai.
 > **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> nums :  4   4   2
+> nums :  4   5   2   10   8
 > ```
 >
 > **Aankh se dekh, har number ke RIGHT me pehla CHHOTA:**
 >
 > ```
-> 4 -> 2      4 -> 2      2 -> -1
+> 4 -> 2      5 -> 2      2 -> -1      10 -> 8      8 -> -1
 > ```
 >
 > **Ab code ki tarah chal (upar NEXT GREATER jaisa):**
 >
 > ```
 > i = 0   aaya 4                                    -> rakh lo          rakhe: 4
-> i = 1   aaya 4   4 < 4 ? nahi (barabar)           -> rakh lo          rakhe: 4, 4
-> i = 2   aaya 2   2 < 4 ? haan -> doosre 4 ka jawab 2 -> hata do
->                  2 < 4 ? haan -> pehle 4 ka jawab 2  -> hata do       rakhe: 2
+> i = 1   aaya 5   5 < 4 ? nahi                     -> rakh lo          rakhe: 4, 5
+> i = 2   aaya 2   2 < 5 ? haan -> 5 ka jawab 2     -> hata do
+>                  2 < 4 ? haan -> 4 ka jawab 2     -> hata do          rakhe: 2
 > ```
 >
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye sawaal copy pe likh:
 > 1. NEXT GREATER ke code me kaunsi ek cheez ulti hui?
-> 2. Barabar (4 aur 4) pe hataoge?
+> 2. Aage 10 aur 8 chala: 8 aaya to 10 hata, 2 kyun nahi hata? Loop khatam pe rakhe me kaun bache, unka jawab kya?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **sirf shart ulti:** `nums[st.top()] > nums[i]`. Loop, push, `ans[topp]` sab NEXT GREATER jaisa.
-> - **`>` (`>=` nahi):** barabar 4 chhota nahi, rakhe me hi rahe.
+> - **bache (2, 8) = -1:** unke right me koi chhota aaya hi nahi.
+> - **`>` (`>=` nahi):** barabar chhota nahi, rakhe me hi rahe (tere file ka test `[2,2,2]` -> saare -1).
 >
 > </details>
 >
@@ -594,28 +602,29 @@ upar NEXT SMALLER ka bhai.
 > **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> nums :  3   1   2
+> nums :  4   5   2   10   8
 > ```
 >
 > **Aankh se dekh, har number ke LEFT (peeche) me pehla CHHOTA:**
 >
 > ```
-> 3 -> -1      1 -> -1      2 -> 1
+> 4 -> -1      5 -> 4      2 -> -1      10 -> 2      8 -> 2
 > ```
 >
 > **Ab upar NEXT SMALLER ka code jaisa ka taisa chala ke dekh:**
 >
 > ```
-> i = 0   aaya 3                                    -> rakh lo          rakhe: 3
-> i = 1   aaya 1   1 < 3 ? haan -> 3 ka jawab 1 ?
+> i = 0   aaya 4                                    -> rakh lo          rakhe: 4
+> i = 1   aaya 5   5 < 4 ? nahi                     -> rakh lo          rakhe: 4, 5
+> i = 2   aaya 2   2 < 5 ? haan -> 5 ka jawab 2 ?
 > ```
 >
-> Par 1 to 3 ke RIGHT me hai. 3 ka sahi jawab -1 hai. Gadbad yahin hai.
+> Par 2 to 5 ke RIGHT me hai. 5 ka sahi jawab 4 hai. Gadbad yahin hai.
 >
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye sawaal copy pe likh:
 > 1. Jawab dene wala naya number kis taraf se aana chahiye?
-> 2. To loop kis taraf chalaoge? Us taraf se chala ke `[-1, -1, 1]` aaya?
+> 2. To loop kis taraf chalaoge? Us taraf se chala ke `[-1, 4, -1, 2, 2]` aaya?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -1379,6 +1388,8 @@ aaya :   (       [        )
 >
 > closing pe seedha `st.top()` (khaali pe crash) · end me `return true` (`"("` pe galat)
 >
+> 8-Apr pehla solve, `"(]"` pe: jodi nahi bani to `return false` likha hi nahi, loop chalta raha aur true aaya · pop pehle kar diya, `!st.empty()` check baad me
+>
 > </details>
 
 **CODE**
@@ -1474,12 +1485,15 @@ upar VALID PARENTHESES ka bhai.
 > - **do ginti, stack nahi:** `close_needed` (khule `(`), `open_needed` (akele `)`).
 > - **`)` aaya:** khula hai to `close_needed--`, nahi to `open_needed++`.
 > - **jawab:** `open_needed + close_needed`.
+> - **Arpan (13-Jul):** "stack to lenge na isme? ... tune stack me dala isliye main stack se kar raha, warna counter wala bahut easy hai."
 >
 > </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `)` pe hamesha `close_needed--` (minus me gaya) · answer akela ek counter (dono taraf bache)
+>
+> 13-Jul: pehle valid parentheses wala code, end me `st.empty()` (true / false) lautaya, jabki ginti chahiye thi · 6/6 pass ke baad bhi chhupa bug: match hua `)` bhi `open_needed` me gina, `"(())"` pe 0 nahi aaya
 >
 > </details>
 
@@ -1563,37 +1577,40 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > **Arpan bhai, sab bhool ja. Copy pe ye kaam chala:**
 >
 > ```
-> push(2)  push(0)  push(3)  pop()  pop()  getMin()
+> push(5)  push(3)  push(7)  getMin()  pop()  getMin()  pop()  getMin()
 > ```
 >
-> **Aankh se dekh:** aakhir me sirf 2 bacha, getMin() = 2.
+> **Aankh se dekh:** getMin() = 3, 7 gaya to bhi 3, 3 gaya to 5.
 >
 > **Ab ek akela `mn` variable rakh ke chal:**
 >
 > ```
-> push(2)   mn = 2        stack: 2
-> push(0)   mn = 0        stack: 2, 0
-> push(3)   mn = 0        stack: 2, 0, 3
-> pop()     pop()                         stack: 2      par mn me abhi bhi 0
+> push(5)   mn = 5        stack: 5
+> push(3)   mn = 3        stack: 5, 3
+> push(7)   mn = 3        stack: 5, 3, 7
+> pop()     pop()                         stack: 5      par mn me abhi bhi 3
 > ```
 >
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye sawaal copy pe likh:
-> 1. 0 hata to purana min 2 wapas kahan se aaye, neeche jhaanke bina?
+> 1. 3 hata to purana min 5 wapas kahan se aaye, neeche jhaanke bina?
 > 2. Har dabbe me number ke saath aur kya rakhoge?
-> 3. Pehla push(2) pe stack khaali: upar se milaane jaoge to?
+> 3. Pehla push(5) pe stack khaali: upar se milaane jaoge to?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **pair `{val, yahan tak ka min}`:** pop pe neeche wale ka min apne aap sahi.
 > - **push:** `int minVal = st.empty() ? val : min(st.top().second, val);`
 > - **getMin:** `st.top().second`, koi loop nahi.
+> - **Arpan (8-Apr, isi 5, 3, 7 pe copy pe):** "5, 3 ab 7 aaya to 3 chahiye usko rahe, 7 koi nahi."
 >
 > </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `push` me seedha `min(st.top().second, val)` (khaali pe top nahi) · ek single `min` variable (pop pe purana min wapas nahi)
+>
+> 8-Apr (do stack wala): `top()` me min wale stack ka top lautaya · min stack me sirf `val > st2.top()` pe push, chhota aaya to kuch nahi gaya · ek push upar aur ek if / else me (double push, getMin 3 ki jagah 7)
 >
 > </details>
 
@@ -1820,6 +1837,14 @@ ans = 6  (pehle nikla = b)
 > - **stack:** sabse baad wale do number.
 > - **pehle nikla = `b` (right), phir `a` (left):** `solve(a, b, token)` -> 13 / 5.
 > - **jawab wapas `st.push(ans)`, end me `st.top()`.**
+> - **Arpan (19-Jun):** "token aaya to hum b aur a nikalenge aur usko evaluate karenge, aur koi string aayi to integer me convert karke stack me daalenge."
+> - **Arpan (26-Nov):** "ye copy pen se nikla, 13 aur 5 wala case galat banta, wo ho jaata. Easy hai."
+>
+> </details>
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> koi galti nahi mili: 19-Jun aur 26-Nov dono baar saare test pehli baar me pass. a / b ka ulta kram copy pe 13 / 5 chala ke pehle hi pakad liya (26-Nov).
 >
 > </details>
 

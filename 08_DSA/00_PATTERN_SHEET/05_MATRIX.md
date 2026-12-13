@@ -51,31 +51,44 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye matrix bana (2 row, 2 column):
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
->        c0 c1
->  r0  [ 0  1 ]
->  r1  [ 1  1 ]
+>        c0 c1 c2
+>  r0  [ 1  1  1 ]
+>  r1  [ 1  0  1 ]
+>  r2  [ 1  1  1 ]
 > ```
 >
-> **Sawaal:** jis cell me 0 hai, uski POORI row aur POORA column 0 kar do. Naya matrix nahi, isi me.
-> Jawab `[[0, 0], [0, 1]]` hona chahiye: 0 sirf (r0, c0) pe, to row 0 aur col 0 zero. (r1, c1) 1 hi rahega.
+> **Aankh se dekh:** 0 sirf (r1, c1) pe. Row 1 aur col 1 poore 0 -> `[[1,0,1],[0,0,0],[1,0,1]]`.
 >
-> **Chal, saath chalte hain.** Har cell padhta ja.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **(r0, c0):** 0 mila. Row 0 aur col 0 zero karne hain. Turant kar diya: `[[0, 0], [0, 1]]`.
+> ```
+> (r0, c0) se (r1, c0) tak   sab 1                 -> kuch nahi
+> (r1, c1)   0 mila          -> row 1, col 1 turant 0 kar di
+> (r1, c2)   ab yahan 0 dikh raha                  -> ye ASLI 0 hai?
+> ```
 >
-> **(r0, c1):** ab yahan 0 dikh raha. Ye asli 0 tha, ya abhi tune banaya? Iski bhi row / col zero kar di to (r1, c1) ka kya hua? Jawab se mila?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. (r1, c2) ka 0 asli tha ya abhi tune banaya? Iski bhi row / col 0 kar di to (r0, c2) aur (r2, c2) ka kya hua? Jawab se mila?
+> 2. To asli 0 kahan-kahan the, wo pehle kahan yaad rakhoge, aur 0 kab bharoge?
 >
-> **Dekha?** Har cell pe ek hi sawaal: ye ASLI 0 hai?
-> To pehle kya karna, aur zero kab bharna? Kaunsi row / col zero karni hai, wo yaad kahan rakhoge?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **2 pass:** pass-1 me sirf yaad (`zeroRow[i]`, `zeroCol[j]`), matrix ko haath nahi. Pass-2 me har cell: row ya col marked -> 0.
+> - **`||`:** row ya col koi ek bhi marked ho to 0.
+> - **map nahi:** sirf "ye row / col marked hai ya nahi" chahiye, do vector kaafi.
+> - **Arpan (12-Jun):** "pehle traverse, matrix ki 0 ko yaad rakho, and then phir dobara traverse, jo yaad rakha hai usko 0 kar do."
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > ek hi pass me mark bhi aur 0 bhi
+>
+> pass-2 ki condition galat: poori matrix 0 ho gayi (12-Jun, copy pe (0,0) wale 1 pe condition chala ke khud pakda)
 >
 > </details>
 
@@ -138,35 +151,45 @@ upar SET MATRIX ZEROES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye grid bana (1 = server):
+> **Arpan bhai, sab bhool ja. Copy pe likh (1 = server):**
 >
 > ```
->        c0 c1 c2
->  r0  [ 1  1  0 ]
->  r1  [ 0  0  0 ]
->  r2  [ 0  0  1 ]
+>        c0 c1 c2 c3
+>  r0  [ 1  1  0  0 ]
+>  r1  [ 0  0  1  0 ]
+>  r2  [ 0  0  1  1 ]
 > ```
 >
-> **Sawaal:** do server tabhi baat kar sakte hain jab ek hi row ya ek hi col me hon. Kitne server kisi DOOSRE server se baat kar sakte?
-> Jawab 2 hona chahiye: (r0, c0) aur (r0, c1), dono row 0 me saath. (r2, c2) akela.
+> **Aankh se dekh:** 5. (r0, c0) aur (r0, c1) row 0 me saath · (r1, c2) aur (r2, c2) col 2 me saath · (r2, c3) row 2 me (r2, c2) ke saath. Akela koi nahi.
 >
-> **Chal, saath chalte hain.** Har server pe khada ho, dekh ki uski row ya col me koi aur server hai ya nahi.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **(r0, c0):** row 0 me (r0, c1) bhi server hai. Par tu abhi (r0, c0) pe khada, (r0, c1) tak pahuncha hi nahi. Row 0 me kitne server hain, ye abhi pata hai?
+> ```
+> (r0, c0)   row 0 me aur koi?   (r0, c1) haan      -> gina 1
+> (r0, c1)   row 0 me aur koi?   (r0, c0) haan      -> gina 2
+> (r1, c2)   row 1 me akela. col 2 me aur koi?      -> poora col 2 ghoomna padega?
+> ```
 >
-> **(r0, c1):** row 0 me (r0, c0) hai. Baat karta, gina.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Har server pe uski poori row aur poora col ghoomna bhaari hai. Pehle se kya gin ke rakhoge ki seedha bata sako "row 1 me kitne, col 2 me kitne"?
+> 2. (r1, c2) ki row 1 ki ginti 1 aayi: wo 1 kaun hai? To "saathi hai" bolne ke liye ginti kitni honi chahiye?
 >
-> **(r2, c2):** row 2 me sirf ye khud, col 2 me bhi sirf ye. Row 2 me "koi server hai?" poochha to haan, khud. Gina jaaye?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har server pe ek hi sawaal: iski row ya col me KHUD ke alawa koi aur?
-> To har row aur har col me kitne server, ye pehle se pata hona chahiye: aisa kya rakhoge jo har row / col ki ginti de?
-> Ginti aur jaanch ek hi baar me ki, to (r0, c0) pe kya hua?
+> - **pass-1 ginti:** `rowCount[i]++`, `colCount[j]++` har server pe. Pass-2 me check.
+> - **`> 1`:** ginti me server khud bhi hai, isliye 1 = akela.
+> - **`||`:** row ya col, koi ek me saathi kaafi.
+> - **ginti SERVERS ki:** row 0 ke dono alag-alag gine jaate, jodi ko ek nahi -> 5.
+> - **Arpan (28-Aug):** "ek col ya ek row me ek se zyada server hai to answer hua wo... ye easy problem nikla agar aise dikhe." · "sunne me hard tha, lekin waise hard nahi."
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `rowCount[i] >= 1` (khud ko gin liya) · ginti aur check ek hi pass me
+>
+> grill (19-Nov): row 0 ke do server ko ek jodi maan ke 1 gina, isliye 4 ki jagah 3 bola. Ginti har server ki hoti hai, jodi ki nahi.
 >
 > </details>
 
@@ -289,36 +312,46 @@ PATTERN — har chakkar ke 4 kadam:
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye matrix bana (3 row, 4 column):
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
->        c0  c1  c2  c3
->  r0  [  1   2   3   4 ]
->  r1  [  5   6   7   8 ]
->  r2  [  9  10  11  12 ]
+>        c0 c1 c2
+>  r0  [ 1  2  3 ]
+>  r1  [ 4  5  6 ]
+>  r2  [ 7  8  9 ]
 > ```
 >
-> **Sawaal:** saare number SPIRAL kram me: bahar ka gola pehle (ghadi ki sui ki disha), phir andar ka.
-> Jawab `[1, 2, 3, 4, 8, 12, 11, 10, 9, 5, 6, 7]` hona chahiye.
+> **Aankh se dekh:** `[1, 2, 3, 6, 9, 8, 7, 4, 5]`. Bahar ka gola pehle, beech ka 5 aakhir me.
 >
-> **Chal, saath chalte hain.** Chaar deewar yaad rakh: upar ki row, right ka col, neeche ki row, left ka col.
+> **Ab code ki tarah ek-ek karke chal (chaar deewar: top, right, bottom, left):**
 >
-> **Chakkar 1:** upar row 0: 1 2 3 4, upar deewar ab row 1. Right col 3: 8 12, right deewar ab col 2. Neeche row 2 (ulta): 11 10 9, neeche deewar ab row 1. Left col 0 (upar ko): 5, left deewar ab col 1.
+> ```
+> top row 0      1 2 3     -> top = 1
+> right col 2    6 9       -> right = 1
+> bottom row 2   8 7       -> bottom = 1
+> left col 0     4         -> left = 1          5 abhi bacha
+> ```
 >
-> **Chakkar 2, upar row 1:** col 1 se 2: 6 7. Upar deewar ab row 2.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Chaar loop ek baar chale, 5 reh gaya. 5 kaise aayega: chaaron loop dobara chalane padenge? Kab tak (top, bottom, left, right kya bolte hain)?
+> 2. Doosre chakkar me top = bottom = left = right = 1. 5 chhapa, top = 2 hua. Ab kaunsi do deewar cross ho gayi jo bolti hain "ruk jaao"?
 >
-> **Chakkar 2, right col 2:** row 2 se row 1 tak: kuch nahi. Right deewar ab col 1.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Chakkar 2, neeche row:** upar deewar row 2, neeche deewar row 1. Koi row bachi bhi hai? Bina dekhe row 1 chhaap di (col 1 se 1) to kya chhapa? Wo pehle aa chuka?
+> - **`while (top <= bottom && left <= right)`:** loop ek baar nahi, har gole pe ek baar. 3x3 = 2 gole.
+> - **har deewar chhaapo, turant andar khisko:** `top++`, `right--`, `bottom--`, `left++`.
+> - **3rd / 4th loop pe guard:** `if (top <= bottom)`, `if (left <= right)`. 3x3 pe bina guard bhi chal jaata, tera 3x4 (`m2`) pe bina guard 6 dobara chhapa tha (8-Jul).
+> - **Arpan (12-Jun):** "top chala le upar wali row ke liye, phir last column, last row and first col, aise ghumate."
+> - **Arpan (8-Jul):** "ye loop do baar chala, maine ek baar dry run karke chala gaya likhne... easy tha, bus haath se dry run karna tha." · "10 page kharab kiye is question ke liye, tab pata chala."
 >
-> **Dekha?** Har kadam ek hi kaam: ek deewar chhaapo, andar khisko.
-> Pehle do kadam ko kaun bachata hai, aur teesre-chauthe ko kaun? `[[1], [2], [3]]` (ek column) pe left col wale kadam pe left aur right kitne hain?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > 3rd / 4th loop bina guard
+>
+> function ko void samjha, `return ans;` nahi -> crash (12-Jun) · sirf top row `1 2 3` aayi, baaki loop chale hi nahi (12-Jun) · 4 loop bina while, index range galat: `1 2 4 2`, aur beech ka 5 chhoot raha tha (12-Jun) · dimaag me loop ek hi baar chalaya (ek gola), `m2` 3x4 pe guard bina 6 dobara (8-Jul)
 >
 > </details>
 
@@ -402,6 +435,12 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 > Loop naye ke size pe chalaoge to naye ke har (i, j) me purane ka kaunsa cell aayega?
 >
 > **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **Arpan (8-Jul), copy pe index se pattern khud nikla:** "0,0 -> 0,0 · 0,1 -> 1,0 · 1,0 -> 0,1 · 0,2 -> 2,0" = (i, j) naye me (j, i).
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
