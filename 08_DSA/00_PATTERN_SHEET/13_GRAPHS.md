@@ -150,11 +150,33 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 
 ### ▸ PATH EXISTS (LC-1971)
 
-**SAWAAL** n node (0 se n-1), bina disha wale (undirected) edges, ek source aur ek destination diye hain. Kya source se destination tak koi rasta hai? true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `n=6, edges=[[0,1],[0,2],[3,5],[5,4],[4,3]], src=0, dst=5 -> false`
-- **kyun:** 0 ke saath sirf 1,2 jude; 5 alag group {3,4,5} me, beech me koi edge nahi
-- **aur e.g.** `n=3, edges=[[0,1],[1,2],[2,0]], src=0, dst=2 -> true` · `n=1, edges=[], src=0, dst=0 -> true`
+n node (0 se n-1), bina disha wale (undirected) edges, ek source aur ek destination diye hain.
+Kya source se destination tak koi rasta hai? true ya false lautao.
+
+**Example 1**
+```
+Input:  n = 6, edges = [[0,1],[0,2],[3,5],[5,4],[4,3]], source = 0, destination = 5
+Output: false
+Kyun:   0 ke saath sirf 1, 2 jude hain: group {0, 1, 2}.
+        5 doosre group {3, 4, 5} me hai.
+        dono group ke beech koi edge nahi, to 0 se 5 tak koi rasta nahi.
+```
+
+**Example 2**
+```
+Input:  n = 3, edges = [[0,1],[1,2],[2,0]], source = 0, destination = 2
+Output: true
+Kyun:   edge [2,0] seedha 0 aur 2 ko jodta hai (bina disha ka, dono taraf chalta). Rasta hai.
+```
+
+**Example 3**
+```
+Input:  n = 1, edges = [], source = 0, destination = 0
+Output: true
+Kyun:   source aur destination ek hi node hai. Wahin khade ho, pahunch gaye.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -269,11 +291,40 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 
 ### ▸ NUMBER OF ISLANDS (LC-200)
 
-**SAWAAL** Ek grid di hai jisme '1' = zameen aur '0' = paani. Upar, neeche, right, left (4 disha) se jude '1' milke ek island bante hain. Kitne island hain, wo ginti lautao.
+**SAWAAL**
 
-- **e.g.** `[[1,1,0],[1,0,0],[0,0,1]] -> 2`
-- **kyun:** (0,0),(0,1),(1,0) ek group; (2,2) akela, uske 4 padosi paani; to 2
-- **aur e.g.** `[[1,1,1,1,0],[1,1,0,1,0],[1,1,0,0,0],[0,0,0,0,0]] -> 1` · `[[1,0,1,0,1]] -> 3`
+Ek grid di hai jisme '1' = zameen aur '0' = paani.
+Upar, neeche, right, left (4 disha) se jude '1' milke ek island bante hain.
+Kitne island hain, wo ginti lautao.
+
+**Example 1**
+```
+Input:  grid = [[1,1,0],[1,0,0],[0,0,1]]
+Output: 2
+Kyun:   1 1 0
+        1 0 0
+        0 0 1
+        (0,0), (0,1), (1,0) aapas me jude: ek island.
+        (2,2) akela, uske 4 padosi paani: doosra island. Kul 2.
+```
+
+**Example 2**
+```
+Input:  grid = [[1,1,1,1,0],[1,1,0,1,0],[1,1,0,0,0],[0,0,0,0,0]]
+Output: 1
+Kyun:   1 1 1 1 0
+        1 1 0 1 0
+        1 1 0 0 0
+        0 0 0 0 0
+        saari zameen ek doosre se judi hai ((1,3) upar (0,3) se juda). Ek hi island.
+```
+
+**Example 3**
+```
+Input:  grid = [[1,0,1,0,1]]
+Output: 3
+Kyun:   teeno '1' ke beech paani hai, koi kisi se juda nahi. 3 alag island.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -372,11 +423,32 @@ int numIslands(vector<vector<char>> &grid) {
 
 ### ▸ CONNECTED COMPONENTS (LC-323)
 
-**SAWAAL** n node (0 se n-1) aur bina disha wale edges diye hain. Graph me kitne alag-alag group (connected components) hain, wo ginti lautao.
+**SAWAAL**
 
-- **e.g.** `n=5, edges=[[0,1],[1,2],[3,4]] -> 2`
-- **kyun:** {0,1,2} ek group, {3,4} doosra; dono ke beech koi edge nahi
-- **aur e.g.** `n=5, edges=[[0,1],[1,2],[2,3],[3,4]] -> 1` · `n=3, edges=[] -> 3`
+n node (0 se n-1) aur bina disha wale edges diye hain.
+Graph me kitne alag-alag group (connected components) hain, wo ginti lautao.
+
+**Example 1**
+```
+Input:  n = 5, edges = [[0,1],[1,2],[3,4]]
+Output: 2
+Kyun:   0-1-2 ek group, 3-4 doosra group.
+        dono ke beech koi edge nahi. Kul 2.
+```
+
+**Example 2**
+```
+Input:  n = 5, edges = [[0,1],[1,2],[2,3],[3,4]]
+Output: 1
+Kyun:   0-1-2-3-4 ek hi lambi line me jude hain. Ek hi group.
+```
+
+**Example 3**
+```
+Input:  n = 3, edges = []
+Output: 3
+Kyun:   koi edge nahi, har node akela apna group: {0}, {1}, {2}. Kul 3.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -487,11 +559,38 @@ int countComponents(int n, vector<vector<int>> &edges) {
 
 ### ▸ MAX AREA OF ISLAND (LC-695)
 
-**SAWAAL** Ek grid di hai jisme 1 = zameen aur 0 = paani (4 disha se jude 1 = ek island). Sabse bade island me kitne cell hain, wo lautao. Koi island na ho to 0.
+**SAWAAL**
 
-- **e.g.** `[[1,1,0],[1,0,0],[0,0,1]] -> 3`
-- **kyun:** island {(0,0),(0,1),(1,0)} = 3 cell, island {(2,2)} = 1 cell; max 3
-- **aur e.g.** `[[0,0,0,0,0]] -> 0` · `[[1,1],[1,0]] -> 3`
+Ek grid di hai jisme 1 = zameen aur 0 = paani (4 disha se jude 1 = ek island).
+Sabse bade island me kitne cell hain, wo lautao.
+Koi island na ho to 0.
+
+**Example 1**
+```
+Input:  grid = [[1,1,0],[1,0,0],[0,0,1]]
+Output: 3
+Kyun:   1 1 0
+        1 0 0
+        0 0 1
+        island {(0,0), (0,1), (1,0)} = 3 cell, island {(2,2)} = 1 cell.
+        ginti nahi, sabse bade ka size maanga: 3.
+```
+
+**Example 2**
+```
+Input:  grid = [[0,0,0,0,0]]
+Output: 0
+Kyun:   poori grid paani, koi island hi nahi. Isliye 0.
+```
+
+**Example 3**
+```
+Input:  grid = [[1,1],[1,0]]
+Output: 3
+Kyun:   1 1
+        1 0
+        teeno 1 aapas me jude: ek hi island, 3 cell.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -617,11 +716,40 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 
 ### ▸ ROTTING ORANGES (LC-994)
 
-**SAWAAL** Ek grid me 0 = khaali, 1 = taaza santra, 2 = sada santra. Har minute har sada santra apne 4 taraf ke taaze santron ko sada deta hai. Saare santre sadne me kam se kam kitne minute lagenge, wo lautao. Kabhi na sad paayein to -1.
+**SAWAAL**
 
-- **e.g.** `[[2,1,1],[1,1,0],[0,1,1]] -> 4`
-- **kyun:** min 1: (0,1),(1,0) · min 2: (0,2),(1,1) · min 3: (2,1) · min 4: (2,2); sab sad gaye
-- **aur e.g.** `[[2,1,1],[0,1,1],[1,0,1]] -> -1` · `[[0,2]] -> 0`
+Ek grid me 0 = khaali, 1 = taaza santra, 2 = sada santra.
+Har minute har sada santra apne 4 taraf ke taaze santron ko sada deta hai.
+Saare santre sadne me kam se kam kitne minute lagenge, wo lautao. Kabhi na sad paayein to -1.
+
+**Example 1**
+```
+Input:  grid = [[2,1,1],[1,1,0],[0,1,1]]
+Output: 4
+Kyun:   2 1 1
+        1 1 0
+        0 1 1
+        min 1: (0,1), (1,0) sade · min 2: (0,2), (1,1) · min 3: (2,1) · min 4: (2,2).
+        4 minute me sab sad gaye.
+```
+
+**Example 2**
+```
+Input:  grid = [[2,1,1],[0,1,1],[1,0,1]]
+Output: -1
+Kyun:   2 1 1
+        0 1 1
+        1 0 1
+        (2,0) wala santra: upar (1,0) khaali, right (2,1) khaali. Sadan kabhi pahunchti hi nahi.
+        ek santra hamesha taaza rahega, isliye -1.
+```
+
+**Example 3**
+```
+Input:  grid = [[0,2]]
+Output: 0
+Kyun:   koi taaza santra hai hi nahi. Kuch sadana baaki nahi, 0 minute.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -735,11 +863,34 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 
 ### ▸ WORD LADDER (LC-127)
 
-**SAWAAL** beginWord, endWord aur ek wordList di hai. Har kadam pe sirf ek akshar badal sakte ho, aur beech ka har word wordList me hona chahiye. beginWord se endWord tak sabse chhote raste me kitne word aate hain (beginWord bhi gino), wo lautao. Na pahunch sako to 0.
+**SAWAAL**
 
-- **e.g.** `hit -> cog, list=[hot,dot,dog,lot,log,cog] -> 5`
-- **kyun:** hit -> hot -> dot -> dog -> cog = 5 word (begin aur end dono gine)
-- **aur e.g.** `hit -> cog, list=[hot,dot,dog,lot,log] -> 0` · `a -> c, list=[a,b,c] -> 2`
+beginWord, endWord aur ek wordList di hai.
+Har kadam pe sirf ek akshar badal sakte ho, aur beech ka har word wordList me hona chahiye.
+beginWord se endWord tak sabse chhote raste me kitne word aate hain (beginWord bhi gino), wo lautao.
+Na pahunch sako to 0.
+
+**Example 1**
+```
+Input:  beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]
+Output: 5
+Kyun:   hit -> hot -> dot -> dog -> cog: har kadam pe ek akshar badla.
+        begin aur end dono gine to 5 word. Isse chhota koi rasta nahi.
+```
+
+**Example 2**
+```
+Input:  beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log"]
+Output: 0
+Kyun:   "cog" wordList me hai hi nahi. Aakhri kadam kabhi nahi le sakte, isliye 0.
+```
+
+**Example 3**
+```
+Input:  beginWord = "a", endWord = "c", wordList = ["a","b","c"]
+Output: 2
+Kyun:   a -> c seedha ek akshar badal ke. 2 word (a aur c).
+```
 
 <details><summary>EXAMPLE (hit -> cog, level-wise) (dry run ke baad khol)</summary>
 
@@ -901,11 +1052,33 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 
 ### ▸ COURSE SCHEDULE (LC-207)
 
-**SAWAAL** numCourses courses aur prerequisites diye hain, [a, b] ka matlab: a padhne se pehle b padhna zaroori hai. Kya saare course poore kiye ja sakte hain? true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `numCourses=2, prereq=[[1,0],[0,1]] -> false`
-- **kyun:** 1 ke liye 0 pehle, 0 ke liye 1 pehle = CYCLE; dono ek doosre ka wait karte
-- **aur e.g.** `numCourses=2, prereq=[[1,0]] -> true` · `numCourses=3, prereq=[[1,0],[2,1],[0,2]] -> false`
+numCourses courses aur prerequisites diye hain, [a, b] ka matlab: a padhne se pehle b padhna zaroori hai.
+Kya saare course poore kiye ja sakte hain? true ya false lautao.
+
+**Example 1**
+```
+Input:  numCourses = 2, prerequisites = [[1,0],[0,1]]
+Output: false
+Kyun:   1 ke liye 0 pehle chahiye, aur 0 ke liye 1 pehle chahiye = CYCLE.
+        dono ek doosre ka wait karte rahenge, koi shuru hi nahi hoga.
+```
+
+**Example 2**
+```
+Input:  numCourses = 2, prerequisites = [[1,0]]
+Output: true
+Kyun:   pehle 0 padho (use kuch nahi chahiye), phir 1. Dono ho gaye.
+```
+
+**Example 3**
+```
+Input:  numCourses = 3, prerequisites = [[1,0],[2,1],[0,2]]
+Output: false
+Kyun:   1 ko 0 chahiye, 2 ko 1 chahiye, 0 ko 2 chahiye: 0 -> 1 -> 2 -> 0 gol chakkar (CYCLE).
+        teeno me se kisi ko bina shart shuru nahi kar sakte.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1011,12 +1184,44 @@ bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
 
 ### ▸ BUILD ORDER — ready me se SABSE CHHOTA pehle
 
-**SAWAAL** n module hain (0 se n-1). [a -> b] ka matlab: a banne ke baad hi b ban sakta hai. Ek baar me ek hi module banta hai. Jo module ready hain (jinki saari dependency ban chuki), unme se sabse chhote number wala pehle banao. Poora kram lautao. Cycle ho to khaali list.
+**SAWAAL**
 
-- **e.g.** `n=4, [0->1]  ->  0 1 2 3`
-- **kyun:** shuru me ready = {0, 2, 3} (1 ko 0 chahiye) -> sabse chhota 0 -> ab 1 bhi ready = {1, 2, 3} -> 1 -> 2 -> 3
-- (queue lagate to 0 2 3 1 aata: 1 baad me ready hua to line me peeche lagta)
-- **aur e.g.** `n=3, [2->0, 1->0]  ->  1 2 0` · `n=4, [3->1, 2->1, 1->0]  ->  2 3 1 0` · `n=2, [0->1, 1->0]  ->  []`
+n module hain (0 se n-1). [a -> b] ka matlab: a banne ke baad hi b ban sakta hai.
+Ek baar me ek hi module banta hai.
+Jo module ready hain (jinki saari dependency ban chuki), unme se sabse chhote number wala pehle banao.
+Poora kram lautao. Cycle ho to khaali list.
+
+**Example 1**
+```
+Input:  n = 4, edges = [0->1]
+Output: 0 1 2 3
+Kyun:   shuru me ready = {0, 2, 3} (1 ko 0 chahiye). Sabse chhota 0 bana.
+        ab 1 bhi ready: {1, 2, 3}. Sabse chhota 1, phir 2, phir 3.
+        (queue lagate to 0 2 3 1 aata: 1 baad me ready hua to line me peeche lagta)
+```
+
+**Example 2**
+```
+Input:  n = 3, edges = [2->0, 1->0]
+Output: 1 2 0
+Kyun:   0 ko 1 aur 2 dono chahiye. Shuru me ready = {1, 2}.
+        sabse chhota 1, phir 2. Ab 0 ki saari dependency ban gayi, 0 aakhri.
+```
+
+**Example 3**
+```
+Input:  n = 4, edges = [3->1, 2->1, 1->0]
+Output: 2 3 1 0
+Kyun:   1 ko 2 aur 3 chahiye, 0 ko 1 chahiye. Shuru me ready = {2, 3}.
+        2 bana (1 abhi bhi 3 ka wait kar raha), phir 3. Ab 1 ready, phir 0.
+```
+
+**Example 4**
+```
+Input:  n = 2, edges = [0->1, 1->0]
+Output: []
+Kyun:   0 ko 1 chahiye, 1 ko 0 chahiye = CYCLE. Koi ready hi nahi, khaali list.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1162,11 +1367,41 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 
 ### ▸ CLONE GRAPH (LC-133)
 
-**SAWAAL** Ek juda hua (connected), bina disha wala graph ka ek node diya hai. Poore graph ki nayi copy (deep copy) banao: naye node aur naye neighbours, aur copy ka wahi node lautao.
+**SAWAAL**
 
-- **e.g.** `adjList [[2,4],[1,3],[2,4],[1,3]] -> [[2,4],[1,3],[2,4],[1,3]] (sab naye node)`
-- **kyun:** square 1-2-3-4-1; har node ka naya clone, aur clone ke neighbours bhi clone hi, purane nahi
-- **aur e.g.** `adjList [[]] -> [[]]` · `adjList [] -> []` · `adjList [[2],[1]] -> [[2],[1]]` (sab naye node)
+Ek juda hua (connected), bina disha wala graph ka ek node diya hai.
+Poore graph ki nayi copy (deep copy) banao: naye node aur naye neighbours.
+Copy ka wahi node lautao.
+
+**Example 1**
+```
+Input:  adjList = [[2,4],[1,3],[2,4],[1,3]]
+Output: [[2,4],[1,3],[2,4],[1,3]]   (sab naye node)
+Kyun:   square 1-2-3-4-1: node 1 ke padosi 2, 4 · node 2 ke 1, 3 · node 3 ke 2, 4 · node 4 ke 1, 3.
+        shakal wahi dikhegi, par har node ka naya clone,
+        aur clone ke neighbours bhi clone hi, purane nahi.
+```
+
+**Example 2**
+```
+Input:  adjList = [[]]
+Output: [[]]
+Kyun:   ek hi node 1, koi padosi nahi. Uska ek naya clone, padosi list khaali.
+```
+
+**Example 3**
+```
+Input:  adjList = []
+Output: []
+Kyun:   graph khaali, node hi nahi mila (null). Copy bhi khaali.
+```
+
+**Example 4**
+```
+Input:  adjList = [[2],[1]]
+Output: [[2],[1]]   (sab naye node)
+Kyun:   1 aur 2 ek doosre ke padosi. Dono ke naye clone, aur 1' ka padosi 2' (purana 2 nahi).
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1293,11 +1528,34 @@ Node *cloneGraph(Node *node) {
 
 ### ▸ IS BIPARTITE (LC-785)
 
-**SAWAAL** Adjacency list wala graph diya hai. Kya saare nodes ko do group me aise baant sakte hain ki har edge ke dono sire alag group me hon? true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `[[1,2,3],[0,2],[0,1,3],[0,2]] -> false`
-- **kyun:** 0-1-2 triangle: 0 red, 1 blue, 2 dono ka padosi, koi rang nahi bachta
-- **aur e.g.** `[[1],[0],[3],[2]] -> true` · `[[1,2],[0,2],[0,1]] -> false`
+Adjacency list wala graph diya hai.
+Kya saare nodes ko do group me aise baant sakte hain ki har edge ke dono sire alag group me hon?
+true ya false lautao.
+
+**Example 1**
+```
+Input:  graph = [[1,2,3],[0,2],[0,1,3],[0,2]]
+Output: false
+Kyun:   0-1-2 triangle hai: 0 red, 1 blue (0 ka padosi).
+        2 ka padosi 0 (red) bhi hai aur 1 (blue) bhi. 2 ke liye koi rang nahi bachta.
+```
+
+**Example 2**
+```
+Input:  graph = [[1],[0],[3],[2]]
+Output: true
+Kyun:   edges sirf 0-1 aur 2-3. Group A = {0, 2}, group B = {1, 3}.
+        har edge ke dono sire alag group me. Ho gaya.
+```
+
+**Example 3**
+```
+Input:  graph = [[1,2],[0,2],[0,1]]
+Output: false
+Kyun:   0-1-2 seedha triangle: 0 red, 1 blue, 2 dono ka padosi, koi rang nahi bachta.
+```
 
 <details><summary>SAAR (dry run ke baad khol)</summary>
 
@@ -1424,11 +1682,33 @@ bool isBipartite(vector<vector<int>> &graph) {
 
 ### ▸ DIJKSTRA
 
-**SAWAAL** n node, bina disha wale weight wale edges {u, v, w} aur ek source diya hai. Source se har node tak pahunchne ka sabse kam kul weight lautao.
+**SAWAAL**
 
-- **e.g.** `n=4, edges 0-1(4), 0-2(1), 1-2(2), 1-3(1), 2-3(5), src=0 -> [0,3,1,4]`
-- **kyun:** node 1: seedha 4 se sasta 0->2->1 = 3; node 3: 0->2->1->3 = 4 (0->2->3 = 6)
-- **aur e.g.** `n=3, edges 0-1(1), 1-2(1), 0-2(5), src=0 -> [0,1,2]` · `n=2, edges 0-1(7), src=1 -> [7,0]`
+n node, bina disha wale weight wale edges {u, v, w} aur ek source diya hai.
+Source se har node tak pahunchne ka sabse kam kul weight lautao.
+
+**Example 1**
+```
+Input:  n = 4, edges = 0-1(4), 0-2(1), 1-2(2), 1-3(1), 2-3(5), src = 0
+Output: [0,3,1,4]
+Kyun:   node 2: seedha 0->2 = 1.
+        node 1: seedha 0->1 = 4, par 0->2->1 = 1 + 2 = 3 sasta. To 3.
+        node 3: 0->2->1->3 = 1 + 2 + 1 = 4, jabki 0->2->3 = 1 + 5 = 6. To 4.
+```
+
+**Example 2**
+```
+Input:  n = 3, edges = 0-1(1), 1-2(1), 0-2(5), src = 0
+Output: [0,1,2]
+Kyun:   node 2: seedha 0->2 = 5, par 0->1->2 = 1 + 1 = 2 sasta. To 2.
+```
+
+**Example 3**
+```
+Input:  n = 2, edges = 0-1(7), src = 1
+Output: [7,0]
+Kyun:   source 1 hai, to node 1 tak 0. Node 0 tak sirf ek edge, weight 7.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1597,11 +1877,35 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
 
 ### ▸ CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
 
-**SAWAAL** n shehar, flights {from, to, price} (ek taraf). src se dst sabse sasta kiraya, beech me ZYADA SE ZYADA k stop. Raasta nahi -> -1.
+**SAWAAL**
 
-- **e.g.** `n=4, flights 0->1(100), 1->2(100), 2->0(100), 1->3(600), 2->3(200), src=0, dst=3, k=1 -> 700`
-- **kyun:** 0->1->3 = 700 (beech me 1 stop). 0->1->2->3 = 400 sasta hai, par beech me 2 stop (1, 2) > k
-- **aur e.g.** `n=3, flights 0->1(100), 1->2(100), 0->2(500), src=0, dst=2, k=1 -> 200` · `same, k=0 -> 500`
+n shehar, flights {from, to, price} (ek taraf).
+src se dst sabse sasta kiraya, beech me ZYADA SE ZYADA k stop.
+Raasta nahi -> -1.
+
+**Example 1**
+```
+Input:  n = 4, flights = 0->1(100), 1->2(100), 2->0(100), 1->3(600), 2->3(200), src = 0, dst = 3, k = 1
+Output: 700
+Kyun:   0->1->3 = 100 + 600 = 700, beech me 1 stop (1). Chalega.
+        0->1->2->3 = 100 + 100 + 200 = 400 sasta hai, par beech me 2 stop (1, 2) > k. Nahi chalega.
+        isliye 700.
+```
+
+**Example 2**
+```
+Input:  n = 3, flights = 0->1(100), 1->2(100), 0->2(500), src = 0, dst = 2, k = 1
+Output: 200
+Kyun:   0->1->2 = 100 + 100 = 200, beech me 1 stop. Seedha 0->2 = 500 se sasta.
+```
+
+**Example 3**
+```
+Input:  n = 3, flights = 0->1(100), 1->2(100), 0->2(500), src = 0, dst = 2, k = 0
+Output: 500
+Kyun:   k = 0: beech me koi stop nahi chalega, to 0->1->2 band.
+        bacha sirf seedha 0->2 = 500.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1791,11 +2095,33 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 
 ### ▸ DSU (Union-Find)
 
-**SAWAAL** n node (0 se n-1) aur bina disha wale edges diye hain. Union-Find (DSU) se batao ki kitne alag group hain.
+**SAWAAL**
 
-- **e.g.** `n=5, edges=[[0,1],[1,2],[3,4]] -> 2`
-- **kyun:** unite 0-1, 1-2 -> ek leader; 3-4 -> doosra leader; parent[i]==i wale 2 bache
-- **aur e.g.** `n=4, edges=[[0,1],[2,3],[1,2]] -> 1` · `n=3, edges=[] -> 3`
+n node (0 se n-1) aur bina disha wale edges diye hain.
+Union-Find (DSU) se batao ki kitne alag group hain.
+
+**Example 1**
+```
+Input:  n = 5, edges = [[0,1],[1,2],[3,4]]
+Output: 2
+Kyun:   0-1, 1-2 jude: group {0, 1, 2}, ek leader.
+        3-4 jude: group {3, 4}, doosra leader. Dono ke beech koi edge nahi. Kul 2.
+```
+
+**Example 2**
+```
+Input:  n = 4, edges = [[0,1],[2,3],[1,2]]
+Output: 1
+Kyun:   pehle {0, 1} aur {2, 3} do group bane.
+        phir edge 1-2 ne dono group jod diye: {0, 1, 2, 3}. Ek hi group.
+```
+
+**Example 3**
+```
+Input:  n = 3, edges = []
+Output: 3
+Kyun:   koi edge nahi, har node akela apna leader: {0}, {1}, {2}. Kul 3.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 

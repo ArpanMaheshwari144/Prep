@@ -146,11 +146,43 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 
 ### ▸ LAST STONE WEIGHT (LC-1046, Easy)
 
-**SAWAAL** stones[] me pattharon ka wazan diya hai. Har baari do sabse bhaari patthar takraate hain: barabar hon to dono khatam, warna bhaari wala farak jitna bachta hai. Aakhir me jo patthar bache uska wazan lautao, koi na bache to 0.
+**SAWAAL**
 
-- **e.g.** `[3,7,2] -> 2`
-- **kyun:** 7,3 -> 4 bacha · 4,2 -> 2 bacha · ek hi bacha = 2
-- **aur e.g.** `[2,7,4,1,8,1] -> 1` · `[1] -> 1` · `[2,2] -> 0`
+stones[] me pattharon ka wazan diya hai.
+Har baari do sabse bhaari patthar takraate hain: barabar hon to dono khatam, warna bhaari wala farak jitna bachta hai.
+Aakhir me jo patthar bache uska wazan lautao, koi na bache to 0.
+
+**Example 1**
+```
+Input:  stones = [3,7,2]
+Output: 2
+Kyun:   7 aur 3 takraaye -> 7 - 3 = 4 bacha. Ab [4, 2].
+        4 aur 2 takraaye -> 4 - 2 = 2 bacha. Ek hi patthar bacha = 2.
+```
+
+**Example 2**
+```
+Input:  stones = [2,7,4,1,8,1]
+Output: 1
+Kyun:   8, 7 -> 1 bacha   [2, 4, 1, 1, 1]
+        4, 2 -> 2 bacha   [2, 1, 1, 1]
+        2, 1 -> 1 bacha   [1, 1, 1]
+        1, 1 -> dono khatam [1]. Bacha 1.
+```
+
+**Example 3**
+```
+Input:  stones = [1]
+Output: 1
+Kyun:   ek hi patthar, takraane ko koi nahi. Wahi bacha: 1.
+```
+
+**Example 4**
+```
+Input:  stones = [2,2]
+Output: 0
+Kyun:   2 aur 2 barabar, dono khatam. Kuch nahi bacha, isliye 0.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -246,11 +278,32 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 
 ### ▸ KTH LARGEST ELEMENT (LC-215, Medium)
 
-**SAWAAL** Ek array aur ek number k diya hai. Array ka k-va sabse bada number lautao.
+**SAWAAL**
 
-- **e.g.** `[3,2,1,5,6,4], k=2 -> 5`
-- **kyun:** bade se gino 6, 5 -> 2nd = 5
-- **aur e.g.** `[3,2,3,1,2,4,5,5,6], k=4 -> 4` · `[1], k=1 -> 1`
+Ek array aur ek number k diya hai.
+Array ka k-va sabse bada number lautao.
+
+**Example 1**
+```
+Input:  nums = [3,2,1,5,6,4], k = 2
+Output: 5
+Kyun:   bade se gino: 6 (1st), 5 (2nd). 2nd sabse bada = 5.
+```
+
+**Example 2**
+```
+Input:  nums = [3,2,3,1,2,4,5,5,6], k = 4
+Output: 4
+Kyun:   bade se gino: 6, 5, 5, 4. Dono 5 alag-alag gine jaate hain.
+        4th sabse bada = 4.
+```
+
+**Example 3**
+```
+Input:  nums = [1], k = 1
+Output: 1
+Kyun:   ek hi number, wahi sabse bada: 1.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -335,11 +388,36 @@ int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
 
 ### ▸ K CLOSEST POINTS TO ORIGIN (LC-973, Medium)
 
-**SAWAAL** points[] me [x, y] points diye hain aur ek number k. Origin (0, 0) ke sabse paas wale k points lautao. Doori = x\*x + y\*y, aur jawab kisi bhi kram me chalega.
+**SAWAAL**
 
-- **e.g.** `[[1,3],[-2,2]], k=1 -> [[-2,2]]`
-- **kyun:** [1,3] = 1+9 = 10, [-2,2] = 4+4 = 8 -> 8 chhota
-- **aur e.g.** `[[3,3],[5,-1],[-2,4]], k=2 -> [[3,3],[-2,4]]` · `[[0,1],[1,0]], k=2 -> [[0,1],[1,0]]`
+points[] me [x, y] points diye hain aur ek number k.
+Origin (0, 0) ke sabse paas wale k points lautao.
+Doori = x\*x + y\*y, aur jawab kisi bhi kram me chalega.
+
+**Example 1**
+```
+Input:  points = [[1,3],[-2,2]], k = 1
+Output: [[-2,2]]
+Kyun:   [1,3]  = 1 + 9 = 10
+        [-2,2] = 4 + 4 = 8   -> 8 chhota, yahi sabse paas.
+```
+
+**Example 2**
+```
+Input:  points = [[3,3],[5,-1],[-2,4]], k = 2
+Output: [[3,3],[-2,4]]
+Kyun:   [3,3]  = 9 + 9  = 18
+        [5,-1] = 25 + 1 = 26
+        [-2,4] = 4 + 16 = 20
+        sabse chhote do: 18 aur 20. [5,-1] (26) sabse door, bahar.
+```
+
+**Example 3**
+```
+Input:  points = [[0,1],[1,0]], k = 2
+Output: [[0,1],[1,0]]
+Kyun:   2 hi points hain aur k = 2. Dono lautao (dono ki doori 1).
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -452,11 +530,34 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
 
 ### ▸ TOP K FREQUENT ELEMENTS (LC-347, Medium)
 
-**SAWAAL** Ek array aur ek number k diya hai. Wo k numbers lautao jo array me sabse zyada baar aate hain. Kram kuch bhi chalega.
+**SAWAAL**
 
-- **e.g.** `[1,1,1,2,2,3], k=2 -> [1,2]`
-- **kyun:** 1 -> 3 baar, 2 -> 2 baar, 3 -> 1 baar -> top 2 = 1, 2
-- **aur e.g.** `[1], k=1 -> [1]` · `[1,2,1,2,1,2,3,1,3,2], k=2 -> [1,2]`
+Ek array aur ek number k diya hai.
+Wo k numbers lautao jo array me sabse zyada baar aate hain.
+Kram kuch bhi chalega.
+
+**Example 1**
+```
+Input:  nums = [1,1,1,2,2,3], k = 2
+Output: [1,2]
+Kyun:   1 -> 3 baar, 2 -> 2 baar, 3 -> 1 baar.
+        sabse zyada wale 2: 1 aur 2.
+```
+
+**Example 2**
+```
+Input:  nums = [1], k = 1
+Output: [1]
+Kyun:   ek hi number hai, wahi sabse zyada baar: 1.
+```
+
+**Example 3**
+```
+Input:  nums = [1,2,1,2,1,2,3,1,3,2], k = 2
+Output: [1,2]
+Kyun:   1 -> 4 baar, 2 -> 4 baar, 3 -> 2 baar.
+        top 2: 1 aur 2. 3 peeche reh gaya.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -585,11 +686,39 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 
 ### ▸ MERGE K SORTED LISTS (LC-23, Hard)
 
-**SAWAAL** k sorted linked list di hain. Sabko jod ke ek sorted linked list banao aur uska head lautao.
+**SAWAAL**
 
-- **e.g.** `[[1,4,5],[1,3,4],[2,6]] -> [1,1,2,3,4,4,5,6]`
-- **kyun:** har baar teeno ke current head me sabse chhota uthao: 1,1,2,3,4,4,5,6
-- **aur e.g.** `[] -> []` · `[[]] -> []` · `[[2],[1,3]] -> [1,2,3]`
+k sorted linked list di hain.
+Sabko jod ke ek sorted linked list banao aur uska head lautao.
+
+**Example 1**
+```
+Input:  lists = [[1,4,5],[1,3,4],[2,6]]
+Output: [1,1,2,3,4,4,5,6]
+Kyun:   1->4->5,  1->3->4,  2->6: teeno ke saare 8 number ek line me, chhote se bade.
+        har baar teeno ke current head me sabse chhota uthao: 1,1,2,3,4,4,5,6.
+```
+
+**Example 2**
+```
+Input:  lists = []
+Output: []
+Kyun:   koi list hi nahi di. Jodne ko kuch nahi, khaali.
+```
+
+**Example 3**
+```
+Input:  lists = [[]]
+Output: []
+Kyun:   ek list hai par wo khud khaali. Jawab bhi khaali.
+```
+
+**Example 4**
+```
+Input:  lists = [[2],[1,3]]
+Output: [1,2,3]
+Kyun:   2 aur 1->3 ko milao: 1 (doosri se), 2 (pehli se), 3 (doosri se).
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -715,11 +844,35 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 
 ### ▸ SORT NEARLY-SORTED (k-sorted) ARRAY
 
-**SAWAAL** Ek array diya hai jisme har number apni sahi (sorted) jagah se zyada se zyada k khaane door hai. Poora sorted array lautao.
+**SAWAAL**
 
-- **e.g.** `[6,5,3,2,8,10,9], k=3 -> [2,3,5,6,8,9,10]`
-- **kyun:** 2 abhi index 3 pe, sahi jagah index 0 -> 3 door = k ke andar
-- **aur e.g.** `[3,2,1,5,4], k=2 -> [1,2,3,4,5]` · `[2,1,4,3,6,5], k=1 -> [1,2,3,4,5,6]`
+Ek array diya hai jisme har number apni sahi (sorted) jagah se zyada se zyada k index door hai.
+Poora sorted array lautao.
+
+**Example 1**
+```
+Input:  arr = [6,5,3,2,8,10,9], k = 3
+Output: [2,3,5,6,8,9,10]
+Kyun:   index  :  0  1  2  3  4   5   6
+        arr    :  6  5  3  2  8  10   9
+        sorted :  2  3  5  6  8   9  10
+        2 abhi index 3 pe, sahi jagah index 0: 3 door = k ke andar. 6 bhi 0 -> 3, 3 door.
+```
+
+**Example 2**
+```
+Input:  arr = [3,2,1,5,4], k = 2
+Output: [1,2,3,4,5]
+Kyun:   3 index 0 pe, sahi jagah index 2: 2 door. 1 index 2 pe, sahi jagah index 0: 2 door.
+        koi bhi 2 se zyada door nahi.
+```
+
+**Example 3**
+```
+Input:  arr = [2,1,4,3,6,5], k = 1
+Output: [1,2,3,4,5,6]
+Kyun:   har jodi bas aapas me ulti (2,1 · 4,3 · 6,5). Har number sirf 1 door.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -861,11 +1014,40 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 
 ### ▸ FIND MEDIAN FROM DATA STREAM (LC-295)
 
-**SAWAAL** Numbers ek-ek karke aate hain (addNum). Kabhi bhi findMedian() bulaya jaaye to ab tak aaye saare numbers ka median lautao. Odd ginti pe beech wala, even pe beech ke do ka average.
+**SAWAAL**
 
-- **e.g.** `add 5, 15, 1, 3 -> findMedian = 4.0`
-- **kyun:** sorted 1,3,5,15 -> beech ke do 3,5 -> (3+5)/2 = 4
-- **aur e.g.** `add 1, 2 -> 1.5` · `add 1, 2, 3 -> 2.0` · `add 6, 10, 2, 6, 5 -> 6.0`
+Numbers ek-ek karke aate hain (addNum).
+Kabhi bhi findMedian() bulaya jaaye to ab tak aaye saare numbers ka median lautao.
+Odd ginti pe beech wala, even pe beech ke do ka average.
+
+**Example 1**
+```
+Input:  addNum 5, 15, 1, 3  ->  findMedian()
+Output: 4.0
+Kyun:   ab tak aaye, sorted: 1, 3, 5, 15 (4 number, even).
+        beech ke do: 3 aur 5 -> (3 + 5) / 2 = 4.0
+```
+
+**Example 2**
+```
+Input:  addNum 1, 2  ->  findMedian()
+Output: 1.5
+Kyun:   sorted: 1, 2 (even). Beech ke do 1 aur 2 -> (1 + 2) / 2 = 1.5
+```
+
+**Example 3**
+```
+Input:  addNum 1, 2, 3  ->  findMedian()
+Output: 2.0
+Kyun:   sorted: 1, 2, 3 (odd). Beech wala = 2.
+```
+
+**Example 4**
+```
+Input:  addNum 6, 10, 2, 6, 5  ->  findMedian()
+Output: 6.0
+Kyun:   sorted: 2, 5, 6, 6, 10 (odd). Beech wala (3rd) = 6.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1030,11 +1212,47 @@ public:
 
 ### ▸ REORGANIZE STRING (LC-767)
 
-**SAWAAL** Ek string s di hai. Uske akshar aise lagao ki koi bhi do paas-paas wale akshar same na hon. Koi bhi ek sahi string lautao, aisa na ban sake to khaali string "".
+**SAWAAL**
 
-- **e.g.** `"aab" -> "aba" · "aaab" -> ""`
-- **kyun:** aab: b dono a ke beech · aaab: 3 a alag karne ko 2 diwaar chahiye, b sirf 1
-- **aur e.g.** `"aaabc" -> "abaca"` · `"vvvlo" -> "vlvov"` · `"aaaabc" -> ""` (koi bhi sahi string chalegi)
+Ek string s di hai.
+Uske akshar aise lagao ki koi bhi do paas-paas wale akshar same na hon.
+Koi bhi ek sahi string lautao, aisa na ban sake to khaali string "". (koi bhi sahi string chalegi)
+
+**Example 1**
+```
+Input:  s = "aab"
+Output: "aba"
+Kyun:   b dono a ke beech: a b a. Koi do paas-paas same nahi.
+```
+
+**Example 2**
+```
+Input:  s = "aaab"
+Output: ""
+Kyun:   3 a alag karne ko beech me 2 diwaar chahiye (a _ a _ a), b sirf 1.
+        do a kahin na kahin chipkenge, isliye "".
+```
+
+**Example 3**
+```
+Input:  s = "aaabc"
+Output: "abaca"
+Kyun:   3 a ke beech 2 diwaar chahiye, b aur c do hain: a b a c a. Ban gaya.
+```
+
+**Example 4**
+```
+Input:  s = "vvvlo"
+Output: "vlvov"
+Kyun:   3 v ke beech 2 diwaar chahiye, l aur o do hain: v l v o v. Ban gaya.
+```
+
+**Example 5**
+```
+Input:  s = "aaaabc"
+Output: ""
+Kyun:   4 a ke beech 3 diwaar chahiye (a _ a _ a _ a), par b aur c sirf 2. Nahi banta, "".
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1205,11 +1423,47 @@ string reorganizeString(string s) {
 
 ### ▸ THROTTLING — MIN UTHAO, PADOSI HATAO (Amazon OA)
 
-**SAWAAL** responseTimes[] diya hai. Har kadam pe bache hue numbers me se sabse chhota uthao (barabar ho to chhota index), use jawab me jodo, aur use aur uske dono padosi (i-1, i+1, jo bache hon) hata do. Ant me kul jod lautao.
+**SAWAAL**
 
-- **e.g.** `[4,2,9,1,7,3] -> 6`
-- **kyun:** 1 uthaya (9,7 hate) · 2 uthaya (4 hata) · 3 uthaya -> 1+2+3 = 6
-- **aur e.g.** `[2,1,3,4,5,2] -> 7` · `[1,2,3] -> 4` · `[5,5,5] -> 10`
+responseTimes[] diya hai.
+Har kadam pe bache hue numbers me se sabse chhota uthao (barabar ho to chhota index), use jawab me jodo.
+Use aur uske dono padosi (i-1, i+1, jo bache hon) hata do.
+Ant me kul jod lautao.
+
+**Example 1**
+```
+Input:  responseTimes = [4,2,9,1,7,3]
+Output: 6
+Kyun:   index :  0  1  2  3  4  5
+        val   :  4  2  9  1  7  3
+        1 (index 3) uthaya, padosi 9, 7 hate · 2 (index 1) uthaya, padosi 4 hata · 3 (index 5) uthaya.
+        1 + 2 + 3 = 6.
+```
+
+**Example 2**
+```
+Input:  responseTimes = [2,1,3,4,5,2]
+Output: 7
+Kyun:   index :  0  1  2  3  4  5
+        val   :  2  1  3  4  5  2
+        1 (index 1) uthaya, 2 (index 0) aur 3 hate · 2 (index 5) uthaya, 5 hata · 4 (index 3) bacha, uthaya.
+        1 + 2 + 4 = 7.
+```
+
+**Example 3**
+```
+Input:  responseTimes = [1,2,3]
+Output: 4
+Kyun:   1 uthaya, padosi 2 hata · 3 bacha, uthaya. 1 + 3 = 4.
+```
+
+**Example 4**
+```
+Input:  responseTimes = [5,5,5]
+Output: 10
+Kyun:   teeno barabar, to chhota index pehle: index 0 ka 5 uthaya, index 1 hata.
+        index 2 ka 5 bacha, uthaya. 5 + 5 = 10.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 

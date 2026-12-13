@@ -10,14 +10,13 @@
 
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): running min / running sum, Kadane ki neev ──
+#### ── AKELA SAWAAL (koi parivaar nahi): BUY / SELL, running min ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 AKELE, Kadane ki neev.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: ab tak ka sabse sasta din yaad rakho, aaj bechne ka munafa usi se.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > buy / sell     minSoFar = min(minSoFar, prices[i]);   ans = max(ans, prices[i] - minSoFar);
-> max subarray   sum += it;   maxSum = max(maxSum, sum);   if (sum < 0) sum = 0;   (max PEHLE, reset BAAD)
 > ```
 
 
@@ -151,6 +150,15 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 
 <br>
 
+#### ── AKELA SAWAAL (koi parivaar nahi): MAX SUBARRAY, running sum (Kadane ki neev) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: chalta jod rakho, pehle max me lo, jod minus hua to 0 se phir shuru.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> max subarray   sum += it;   maxSum = max(maxSum, sum);   if (sum < 0) sum = 0;   (max PEHLE, reset BAAD)
+> ```
+
 ### ▸ MAX SUBARRAY SUM (LC-53)
 
 **SAWAAL**
@@ -261,7 +269,7 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: KADANE MIN + MAX  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Max Product -> Max Absolute Sum -> Max Sum Circular -> 2 Non-Overlapping.**
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Max Product -> Max Absolute Sum -> Max Sum Circular.**
 > Saancha (tera hi code):
 > ```
 > max product    int temp = max({nums[i], mini * nums[i], maxi * nums[i]});
@@ -276,9 +284,6 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 >                sum = min(sum + nums[i], nums[i]);   (minKadaneK)
 >                int circularSum = totalSum - minSum;   return max(circularSum, maxSum);
 >                (jab maxSum > 0)
->
-> 2 non-overlap  ans[i] = max(ans[i - 1] + nums[i], nums[i]);   (maxEndingAtForLeft)
->                ans = max(ans, bestForleft[i] + bestForRight[i + 1]);
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -690,11 +695,22 @@ int maxSubarraySumCircular(vector<int> &nums) {
 
 
 
-<br>
-
-<p align="center">████████████████</p>
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: KADANE MIN + MAX  ────────────</b></p>
 
 <br>
+<br>
+<br>
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): 2 NON-OVERLAPPING, bestLeft + bestRight ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski apni trick: left se "0..i me kahin bhi sabse bada", right se "i..n-1 me kahin bhi sabse bada", phir har i pe left[i] + right[i + 1].** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> 2 non-overlap  ans[i] = max(ans[i - 1] + nums[i], nums[i]);   (maxEndingAtForLeft)
+>                ans = max(ans, bestForleft[i] + bestForRight[i + 1]);
+> ```
 
 ### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)
 
@@ -974,7 +990,3 @@ int maxTwoNonOverlap(vector<int> &nums) {   // STEP 5: WALL
 ```
 
 **Milte-julte (mann ho to):** LC-1031 Maximum Sum of Two Non-Overlapping Subarrays · LC-689 Maximum Sum of 3 Non-Overlapping Subarrays
-
-
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: KADANE MIN + MAX  ────────────</b></p>

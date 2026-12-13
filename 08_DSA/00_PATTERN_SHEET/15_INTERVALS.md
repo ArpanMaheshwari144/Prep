@@ -60,11 +60,40 @@
 
 ### ▸ MERGE INTERVALS (LC-56)
 
-**SAWAAL** intervals[] me [start, end] diye hain. Jo intervals aapas me overlap karte hain (ya bas chhoote hain), unhe jod ke ek kar do. Jude hue intervals ki list lautao.
+**SAWAAL**
 
-- **e.g.** `[[1,3],[2,6],[8,10],[15,18]] -> [[1,6],[8,10],[15,18]]`
-- **kyun:** 2 \<= 3 -> [1,3] aur [2,6] overlap -> [1,6]; baaki alag
-- **aur e.g.** `[[1,4],[4,5]] -> [[1,5]]` · `[[1,4],[0,4]] -> [[0,4]]` · `[[1,4],[2,3]] -> [[1,4]]`
+intervals[] me [start, end] diye hain.
+Jo intervals aapas me overlap karte hain (ya bas chhoote hain), unhe jod ke ek kar do.
+Jude hue intervals ki list lautao.
+
+**Example 1**
+```
+Input:  intervals = [[1,3],[2,6],[8,10],[15,18]]
+Output: [[1,6],[8,10],[15,18]]
+Kyun:   [2,6] 2 pe shuru, jab [1,3] abhi 3 tak chal raha (2 <= 3): overlap -> jod ke [1,6].
+        [8,10] aur [15,18] kisi se nahi takraate, alag rahe.
+```
+
+**Example 2**
+```
+Input:  intervals = [[1,4],[4,5]]
+Output: [[1,5]]
+Kyun:   [1,4] 4 pe khatam, [4,5] 4 pe shuru: bas chhoote hain, wo bhi jodna hai -> [1,5].
+```
+
+**Example 3**
+```
+Input:  intervals = [[1,4],[0,4]]
+Output: [[0,4]]
+Kyun:   [0,4] pehle shuru hota hai aur [1,4] poora uske andar. Jod ke [0,4].
+```
+
+**Example 4**
+```
+Input:  intervals = [[1,4],[2,3]]
+Output: [[1,4]]
+Kyun:   [2,3] poora [1,4] ke andar. Jodne pe end 4 hi rahega (3 nahi): [1,4].
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -160,11 +189,33 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
 
 ### ▸ MEETING ROOMS (LC-252, Easy)
 
-**SAWAAL** meetings[] me [start, end] diye hain. Kya ek insaan saari meetings attend kar sakta hai, matlab koi do meeting takraati nahi? true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `[[0,30],[5,10],[15,20]] -> false`
-- **kyun:** 5-10 shuru hui jab 0-30 abhi chal rahi (5 \< 30) -> overlap
-- **aur e.g.** `[[7,10],[2,4]] -> true` · `[[1,3],[2,4],[5,6]] -> false`
+meetings[] me [start, end] diye hain.
+Kya ek insaan saari meetings attend kar sakta hai, matlab koi do meeting takraati nahi?
+true ya false lautao.
+
+**Example 1**
+```
+Input:  meetings = [[0,30],[5,10],[15,20]]
+Output: false
+Kyun:   5-10 shuru hui jab 0-30 abhi chal rahi (5 < 30): takraav.
+        ek insaan dono me ek saath nahi baith sakta.
+```
+
+**Example 2**
+```
+Input:  meetings = [[7,10],[2,4]]
+Output: true
+Kyun:   time ke kram me: pehle 2-4, phir 7-10. 4 pe khatam, 7 pe shuru, koi takraav nahi.
+```
+
+**Example 3**
+```
+Input:  meetings = [[1,3],[2,4],[5,6]]
+Output: false
+Kyun:   2-4 shuru hui jab 1-3 abhi chal rahi (2 < 3): takraav. Ek bhi takraav = false.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -263,11 +314,41 @@ bool canAttendMeetings(vector<vector<int>> &intervals) {
 
 ### ▸ INSERT INTERVAL (LC-57)
 
-**SAWAAL** intervals[] pehle se sorted hain aur aapas me overlap nahi karte. Ek newInterval daalna hai (overlap ho to jod do). Nayi sorted list lautao.
+**SAWAAL**
 
-- **e.g.** `[[1,3],[6,9]], new=[2,5] -> [[1,5],[6,9]]`
-- **kyun:** [2,5] aur [1,3] overlap -> [1,5]; [6,9] 5 ke baad -> alag
-- **aur e.g.** `[[1,2],[3,5],[6,7],[8,10],[12,16]], new=[4,8] -> [[1,2],[3,10],[12,16]]` · `[], new=[5,7] -> [[5,7]]` · `[[1,5]], new=[6,8] -> [[1,5],[6,8]]`
+intervals[] pehle se sorted hain aur aapas me overlap nahi karte.
+Ek newInterval daalna hai (overlap ho to jod do).
+Nayi sorted list lautao.
+
+**Example 1**
+```
+Input:  intervals = [[1,3],[6,9]], newInterval = [2,5]
+Output: [[1,5],[6,9]]
+Kyun:   [2,5] aur [1,3] overlap (2 <= 3) -> jod ke [1,5].
+        [6,9] 5 ke baad shuru, alag raha.
+```
+
+**Example 2**
+```
+Input:  intervals = [[1,2],[3,5],[6,7],[8,10],[12,16]], newInterval = [4,8]
+Output: [[1,2],[3,10],[12,16]]
+Kyun:   [4,8] teeno se takraata hai: [3,5], [6,7], [8,10] (8 pe chhoota bhi gina).
+        sab jod ke [3,10]. [1,2] pehle khatam, [12,16] baad me shuru: dono alag.
+```
+
+**Example 3**
+```
+Input:  intervals = [], newInterval = [5,7]
+Output: [[5,7]]
+Kyun:   list khaali thi, bas naya wala daal do.
+```
+
+**Example 4**
+```
+Input:  intervals = [[1,5]], newInterval = [6,8]
+Output: [[1,5],[6,8]]
+Kyun:   [1,5] 5 pe khatam, [6,8] 6 pe shuru (6 > 5): overlap nahi. Peeche alag jod do.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -400,11 +481,42 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 
 ### ▸ MEETING ROOMS II (LC-253)
 
-**SAWAAL** start[] aur end[] me meetings ke shuru aur khatam hone ka time diya hai. Kam se kam kitne room chahiye, wo lautao. Ek meeting ka end aur doosri ka start same time ho, to wahi room chal jaata hai.
+**SAWAAL**
 
-- **e.g.** `start=[2,9,6], end=[4,12,10] -> 2`
-- **kyun:** t=9 pe [9,12] aur [6,10] dono chal rahi -> 2 room
-- **aur e.g.** `start=[0,5,15], end=[30,10,20] -> 2` · `start=[7,2], end=[10,4] -> 1` · `start=[1,2,3], end=[5,6,7] -> 3`
+start[] aur end[] me meetings ke shuru aur khatam hone ka time diya hai.
+Kam se kam kitne room chahiye, wo lautao.
+Ek meeting ka end aur doosri ka start same time ho, to wahi room chal jaata hai.
+
+**Example 1**
+```
+Input:  start = [2,9,6], end = [4,12,10]
+Output: 2
+Kyun:   meetings: [2,4], [9,12], [6,10].
+        t = 9 pe [9,12] aur [6,10] dono chal rahi: 2 room chahiye. 3 ek saath kabhi nahi.
+```
+
+**Example 2**
+```
+Input:  start = [0,5,15], end = [30,10,20]
+Output: 2
+Kyun:   meetings: [0,30], [5,10], [15,20].
+        [0,30] poore time chal rahi; uske saath ek waqt pe ek hi aur (5-10, phir 15-20). 2 room.
+```
+
+**Example 3**
+```
+Input:  start = [7,2], end = [10,4]
+Output: 1
+Kyun:   meetings: [7,10], [2,4]. 2-4 khatam, phir 7-10: kabhi saath nahi. 1 room kaafi.
+```
+
+**Example 4**
+```
+Input:  start = [1,2,3], end = [5,6,7]
+Output: 3
+Kyun:   meetings: [1,5], [2,6], [3,7].
+        t = 3 pe teeno chal rahi (koi 5 se pehle khatam nahi). 3 room.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 

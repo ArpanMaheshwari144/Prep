@@ -28,11 +28,38 @@
 
 Code: [19_SORT_BOUND/01_maximum_team_size.cpp](../19_SORT_BOUND/01_maximum_team_size.cpp). Na intervals ka sawaal, na two pointer: har bande pe khade hoke ginti, ginti tez = sort + bound.
 
-**SAWAAL** n employees, i-th `startTime[i]` se `endTime[i]` tak kaam karta hai. Do employee tabhi baat kar sakte hain jab unke working hours OVERLAP karein. Team tabhi banti jab team ka KAM SE KAM EK employee baaki SAB se baat kar sake. Aisi team ka maximum size lautao.
+**SAWAAL**
 
-- **e.g.** `start = [1,6,4,3,1], end = [2,7,5,8,2] -> 3`
-- **kyun:** banda [3,8] baaki [4,5] aur [6,7] se baat karta -> team {3,8}, {4,5}, {6,7} = 3
-- **aur e.g.** `start = [1,2], end = [3,4] -> 2` · `start = [1,5], end = [2,6] -> 1`
+n employees, i-th `startTime[i]` se `endTime[i]` tak kaam karta hai.
+Do employee tabhi baat kar sakte hain jab unke working hours OVERLAP karein.
+Team tabhi banti jab team ka KAM SE KAM EK employee baaki SAB se baat kar sake.
+Aisi team ka maximum size lautao.
+
+**Example 1**
+```
+Input:  start = [1,6,4,3,1], end = [2,7,5,8,2]
+Output: 3
+Kyun:   index :   0      1      2      3      4
+        banda : [1,2]  [6,7]  [4,5]  [3,8]  [1,2]
+        banda [3,8] ke ghanton me [4,5] aur [6,7] aate -> team {[3,8], [4,5], [6,7]} = 3.
+        dono [1,2] to 3 se pehle hi khatam, [3,8] se baat nahi. unki apni team sirf 2.
+```
+
+**Example 2**
+```
+Input:  start = [1,2], end = [3,4]
+Output: 2
+Kyun:   [1,3] aur [2,4] dono 2 se 3 tak saath kaam karte, baat ho jaati.
+        dono ek team = 2.
+```
+
+**Example 3**
+```
+Input:  start = [1,5], end = [2,6]
+Output: 1
+Kyun:   [1,2] 2 pe khatam, [5,6] 5 pe shuru. kabhi saath nahi, baat nahi.
+        team me sirf ek banda = 1.
+```
 
 <details><summary>TASVEER (bande ki timeline) (dry run ke baad khol)</summary>
 

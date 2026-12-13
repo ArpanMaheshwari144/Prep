@@ -30,11 +30,37 @@
 
 ### ▸ ASSIGN COOKIES (LC-455)
 
-**SAWAAL** g[] me har bachche ki bhookh (greed) aur s[] me har cookie ka size diya hai. Bachcha khush tab hota hai jab cookie ka size uski bhookh se kam na ho, aur ek bachche ko zyada se zyada ek cookie milti hai. Zyada se zyada kitne bachche khush kar sakte ho, wo lautao.
+**SAWAAL**
 
-- **e.g.** `g=[1,2,3], s=[1,1] -> 1`
-- **kyun:** dono cookie size 1 -> sirf greed-1 wala khush
-- **aur e.g.** `g=[1,2], s=[1,2,3] -> 2` · `g=[10,9,8,7], s=[5,6,7,8] -> 2`
+g[] me har bachche ki bhookh (greed) aur s[] me har cookie ka size diya hai.
+Bachcha khush tab hota hai jab cookie ka size uski bhookh se kam na ho,
+aur ek bachche ko zyada se zyada ek cookie milti hai.
+Zyada se zyada kitne bachche khush kar sakte ho, wo lautao.
+
+**Example 1**
+```
+Input:  g = [1,2,3], s = [1,1]
+Output: 1
+Kyun:   dono cookie size 1 ki hain.
+        bhookh 1 wala ek cookie se khush. bhookh 2 aur 3 ko 1 size kam padta.
+        doosri cookie kisi kaam ki nahi, isliye sirf 1.
+```
+
+**Example 2**
+```
+Input:  g = [1,2], s = [1,2,3]
+Output: 2
+Kyun:   bhookh 1 ko cookie 1, bhookh 2 ko cookie 2. dono khush.
+        bachche hi 2 hain, isse zyada ho hi nahi sakta.
+```
+
+**Example 3**
+```
+Input:  g = [10,9,8,7], s = [5,6,7,8]
+Output: 2
+Kyun:   bhookh 7 ko cookie 7, bhookh 8 ko cookie 8.
+        bhookh 9 aur 10 ke liye koi cookie itni badi nahi (sabse badi 8).
+```
 
 <details><summary>TASVEER (cookie wala e.g.) (dry run ke baad khol)</summary>
 
@@ -137,11 +163,45 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 
 ### ▸ JUMP GAME (LC-55)
 
-**SAWAAL** nums[i] batata hai ki index i se zyada se zyada kitne kadam aage kood sakte ho. Index 0 se shuru karke kya aakhri index tak pahunch sakte ho? true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `[2,3,1,1,4] -> true · [3,2,1,0,4] -> false`
-- **kyun:** 0->1->4 pahunche · doosre me har raasta index 3 (value 0) pe atakta
-- **aur e.g.** `[0] -> true` · `[1,0,1] -> false`
+nums[i] batata hai ki index i se zyada se zyada kitne kadam aage kood sakte ho.
+Index 0 se shuru karke kya aakhri index tak pahunch sakte ho?
+true ya false lautao.
+
+**Example 1**
+```
+Input:  nums = [2,3,1,1,4]
+Output: true
+Kyun:   index :  0  1  2  3  4
+        nums  :  2  3  1  1  4
+        index 0 se 1 kadam -> index 1. wahan se 3 kadam -> index 4 (aakhri).
+```
+
+**Example 2**
+```
+Input:  nums = [3,2,1,0,4]
+Output: false
+Kyun:   index :  0  1  2  3  4
+        nums  :  3  2  1  0  4
+        0, 1, 2 kahin se bhi kooddo, sab index 3 tak hi pahunchte.
+        index 3 pe 0 kadam, aage nahi ja sakte. index 4 tak koi raasta nahi.
+```
+
+**Example 3**
+```
+Input:  nums = [0]
+Output: true
+Kyun:   ek hi index hai, wahi aakhri. shuru me hi pahunche hue ho, koodna hi nahi.
+```
+
+**Example 4**
+```
+Input:  nums = [1,0,1]
+Output: false
+Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
+        index 2 tak nahi pahunche.
+```
 
 <details><summary>TASVEER (dono e.g. pe i+nums) (dry run ke baad khol)</summary>
 
@@ -241,11 +301,54 @@ bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte
 
 ### ▸ JUMP GAME II (LC-45)
 
-**SAWAAL** nums[i] batata hai ki index i se zyada se zyada kitne kadam aage kood sakte ho. Index 0 se aakhri index tak KAM SE KAM kitni chhalaang lagti hai? (pahunchna pakka hai.)
+**SAWAAL**
 
-- **e.g.** `[2,3,1,1,4] -> 2` (copy wala: `[2,3,1,4,1,1,1,2] -> 3`)
-- **kyun:** 0 se 1 pe, 1 se seedha 4 (last) pe = 2 chhalaang
-- **aur e.g.** `[2,3,0,1,4] -> 2` · `[0] -> 0` · `[1,2,3] -> 2`
+nums[i] batata hai ki index i se zyada se zyada kitne kadam aage kood sakte ho.
+Index 0 se aakhri index tak KAM SE KAM kitni chhalaang lagti hai?
+(pahunchna pakka hai.)
+
+**Example 1**
+```
+Input:  nums = [2,3,1,1,4]
+Output: 2
+Kyun:   index :  0  1  2  3  4
+        nums  :  2  3  1  1  4
+        0 se 1 pe, 1 se seedha 4 (aakhri) pe = 2 chhalaang.
+        1 chhalaang me nahi hota: index 0 se sirf 2 tak pahunch.
+```
+
+**Example 2** (copy wala)
+```
+Input:  nums = [2,3,1,4,1,1,1,2]
+Output: 3
+Kyun:   index :  0  1  2  3  4  5  6  7
+        nums  :  2  3  1  4  1  1  1  2
+        0 -> 1 -> 3 -> 7 = 3 chhalaang.
+        2 me nahi hota: 2 chhalaang me sabse door index 4 tak hi pahunchte.
+```
+
+**Example 3**
+```
+Input:  nums = [2,3,0,1,4]
+Output: 2
+Kyun:   0 se 1 pe, 1 se 3 kadam seedha 4 (aakhri) pe = 2 chhalaang.
+        index 2 pe 0 hai, par us pe jaana hi nahi.
+```
+
+**Example 4**
+```
+Input:  nums = [0]
+Output: 0
+Kyun:   ek hi index hai, wahi aakhri. shuru me hi pahunche, chhalaang 0.
+```
+
+**Example 5**
+```
+Input:  nums = [1,2,3]
+Output: 2
+Kyun:   index 0 se sirf 1 kadam -> index 1. wahan se 2 kadam -> index 2 (aakhri).
+        index 0 se seedha 2 nahi pahunch sakte, isliye 2 chhalaang.
+```
 
 <details><summary>Jump game I se farak (dry run ke baad khol)</summary>
 
@@ -366,11 +469,34 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 
 ### ▸ NON-OVERLAPPING INTERVALS (LC-435)
 
-**SAWAAL** intervals[] diye hain. Kam se kam kitne interval hatane padenge taaki bache hue koi bhi do interval overlap na karein, wo lautao. Sirf chhoona (ek ka end = doosre ka start) overlap nahi maana jaata.
+**SAWAAL**
 
-- **e.g.** `[[1,2],[2,3],[3,4],[1,3]] -> 1`
-- **kyun:** [1,3] hatao -> [1,2],[2,3],[3,4] sirf chhoote, overlap nahi
-- **aur e.g.** `[[1,2],[1,2],[1,2]] -> 2` · `[[1,2],[2,3]] -> 0`
+intervals[] diye hain.
+Kam se kam kitne interval hatane padenge taaki bache hue koi bhi do interval overlap na karein, wo lautao.
+Sirf chhoona (ek ka end = doosre ka start) overlap nahi maana jaata.
+
+**Example 1**
+```
+Input:  intervals = [[1,2],[2,3],[3,4],[1,3]]
+Output: 1
+Kyun:   [1,3] hatao -> [1,2], [2,3], [3,4] bache. ye sirf ek-doosre ko chhoote, overlap nahi.
+        0 se kaam nahi chalta: [1,3] to [1,2] aur [2,3] dono se takraata.
+```
+
+**Example 2**
+```
+Input:  intervals = [[1,2],[1,2],[1,2]]
+Output: 2
+Kyun:   teeno bilkul ek jaise, har jodi takraati.
+        sirf ek bacha sakte, baaki 2 hatane padenge.
+```
+
+**Example 3**
+```
+Input:  intervals = [[1,2],[2,3]]
+Output: 0
+Kyun:   dono sirf 2 pe chhoote hain, overlap nahi. kuch hatana nahi.
+```
 
 <details><summary>TASVEER (intervals time line pe) (dry run ke baad khol)</summary>
 
@@ -503,11 +629,38 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 
 ### ▸ GAS STATION (LC-134)
 
-**SAWAAL** N petrol pump gol ghere me hain. gas[i] = pump i pe milne wala petrol, cost[i] = pump i se agle pump tak ka kharcha. Kis pump se shuru karke poora chakkar laga sakte ho, wo index lautao. Na laga sako to -1.
+**SAWAAL**
 
-- **e.g.** `gas=[1,2,3,4,5], cost=[3,4,5,1,2] -> 3`
-- **kyun:** index 3 se tank 3, 6, 4, 2, 0 -> kabhi minus nahi, chakkar poora
-- **aur e.g.** `gas=[2,3,4], cost=[3,4,3] -> -1` · `gas=[5,1,2,3,4], cost=[4,4,1,5,1] -> 4`
+N petrol pump gol ghere me hain.
+gas[i] = pump i pe milne wala petrol, cost[i] = pump i se agle pump tak ka kharcha.
+Kis pump se shuru karke poora chakkar laga sakte ho, wo index lautao. Na laga sako to -1.
+
+**Example 1**
+```
+Input:  gas = [1,2,3,4,5], cost = [3,4,5,1,2]
+Output: 3
+Kyun:   index :  0  1  2  3  4
+        gas   :  1  2  3  4  5
+        cost  :  3  4  5  1  2
+        index 3 se: tank 4-1 = 3, phir +5-2 = 6, +1-3 = 4, +2-4 = 2, +3-5 = 0.
+        tank kabhi minus nahi hua, chakkar poora.
+```
+
+**Example 2**
+```
+Input:  gas = [2,3,4], cost = [3,4,3]
+Output: -1
+Kyun:   kul petrol 2+3+4 = 9, kul kharcha 3+4+3 = 10.
+        petrol hi kam hai, kahin se bhi shuru karo chakkar poora nahi hoga.
+```
+
+**Example 3**
+```
+Input:  gas = [5,1,2,3,4], cost = [4,4,1,5,1]
+Output: 4
+Kyun:   index 4 se: tank 4-1 = 3, phir +5-4 = 4, +1-4 = 1, +2-1 = 2, +3-5 = 0.
+        tank kabhi minus nahi hua, chakkar poora.
+```
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -624,11 +777,35 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 
 ### ▸ TASK SCHEDULER (LC-621)
 
-**SAWAAL** tasks me kaam diye hain (har akshar ek kaam, har kaam 1 unit time). Ek hi kaam dobara karne se pehle beech me kam se kam n unit ka gap chahiye (khaali baith sakte ho). Saare kaam khatam karne me kam se kam kitna kul time lagega (khaali time bhi milake), wo lautao.
+**SAWAAL**
 
-- **e.g.** `[A,A,A,B,B,B], n=2 -> 8`
-- **kyun:** A B idle A B idle A B = 8 unit
-- **aur e.g.** `[A,C,A,B,D,B], n=1 -> 6` · `[A,A,A,B,B,B], n=3 -> 10`
+tasks me kaam diye hain (har akshar ek kaam, har kaam 1 unit time).
+Ek hi kaam dobara karne se pehle beech me kam se kam n unit ka gap chahiye (khaali baith sakte ho).
+Saare kaam khatam karne me kam se kam kitna kul time lagega (khaali time bhi milake), wo lautao.
+
+**Example 1**
+```
+Input:  tasks = [A,A,A,B,B,B], n = 2
+Output: 8
+Kyun:   A B idle A B idle A B = 8 unit.
+        do A ke beech 2 ka gap chahiye; B se ek bhara, ek khaali hi rehta.
+```
+
+**Example 2**
+```
+Input:  tasks = [A,C,A,B,D,B], n = 1
+Output: 6
+Kyun:   A B A B C D = 6 unit.
+        dono A ke beech 1 kaam, dono B ke beech 1 kaam. koi khaali time nahi.
+```
+
+**Example 3**
+```
+Input:  tasks = [A,A,A,B,B,B], n = 3
+Output: 10
+Kyun:   A B idle idle A B idle idle A B = 10 unit.
+        ab do A ke beech 3 ka gap chahiye; B se ek bhara, do khaali.
+```
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -762,10 +939,36 @@ int leastInterval(vector<char> &tasks, int n) {
 
 ### ▸ PARTITION LABELS (LC-763)
 
-**SAWAAL** String s (a-z). Jitne zyada tukde ho sakein utne kaato, shart: har akshar sirf EK tukde me aaye. Har tukde ki lambai lautao, kram me.
+**SAWAAL**
 
-- **e.g.** `"ababcbacadefegdehijhklij" -> [9,7,8] · "eccbbbbdec" -> [10] · "abac" -> [3,1]`
-- **kyun:** "ababcbaca" | "defegde" | "hijhklij" (a, b, c sirf pehle me) · e shuru me bhi aakhir me bhi -> poori ek
+String s (a-z). Jitne zyada tukde ho sakein utne kaato,
+shart: har akshar sirf EK tukde me aaye.
+Har tukde ki lambai lautao, kram me.
+
+**Example 1**
+```
+Input:  s = "ababcbacadefegdehijhklij"
+Output: [9,7,8]
+Kyun:   "ababcbaca" | "defegde" | "hijhklij"
+        a, b, c sirf pehle tukde me; d, e, f, g sirf doosre me; h, i, j, k, l sirf teesre me.
+        aur chhota kaato to koi akshar do tukdon me bat jaata.
+```
+
+**Example 2**
+```
+Input:  s = "eccbbbbdec"
+Output: [10]
+Kyun:   e index 0 pe bhi, 8 pe bhi. c index 1 pe bhi, 9 (aakhri) pe bhi.
+        to shuru se aakhir tak sab ek hi tukde me, poori string = 10.
+```
+
+**Example 3**
+```
+Input:  s = "abac"
+Output: [3,1]
+Kyun:   a index 0 aur 2 pe, to "aba" saath rehna hi chahiye. c sirf index 3 pe.
+        "aba" | "c" = [3,1].
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
