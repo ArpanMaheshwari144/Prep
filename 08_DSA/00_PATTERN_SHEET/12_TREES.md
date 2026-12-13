@@ -987,6 +987,8 @@ upar MAX DEPTH se milta-julta (neeche se height upar laana).
 >
 > `maxDia = left + right` (max nahi, overwrite) · diameter return (height bhejni thi)
 >
+> (14-Dec, sheet jaanch) `2 - 1 - 3` ka diameter 3 bola: dabbe gine, lakeerein (edges) nahi. 2 lakeer = 2 = `left + right` (1 + 1), `+ 1` nahi.
+>
 > </details>
 
 **CODE**
