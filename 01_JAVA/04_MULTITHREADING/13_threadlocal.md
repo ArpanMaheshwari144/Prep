@@ -46,3 +46,15 @@ JWT filter request khatam hone pe SecurityContext saaf karta hai, wo saaf karna 
 Kaam `@Async` ya `CompletableFuture` pe bheja (file 10, 11), to wo doosre cashier ke paas gaya, aur uska locker khaali hai.
 Isiliye async me `SecurityContextHolder` khaali aata hai aur log se traceId gaayab ho jaata hai. Ilaaj: value pehle nikaal ke
 pass karo, ya Spring ka `TaskDecorator` lagao jo context naye thread me copy kar de.
+
+Thread ka naam print karke chalaya (13-Dec):
+
+```
+[main] locker me: Arpan                                <- cashier 1 ne set() kiya
+[ForkJoinPool.commonPool-worker-1] locker me: null     <- runAsync = doosra thread = apna khaali locker
+[ForkJoinPool.commonPool-worker-1] parchi me:  Arpan   <- String naam = locker.get(); naam saath bheja
+```
+
+Naam gaayab nahi hua, wo cashier 1 ke locker me hi pada hai; cashier 2 ko bas dikhta nahi.
+
+**Arpan (13-Dec):** "mera dost bank gaya, use mere locker me ghusne nahi dunga, warna sab dikh jaayega. Cashier chupchaap locker se cheez nikaale aur dost ke haath me thama de. Dost ko locker kholne ki zaroorat hi nahi."
