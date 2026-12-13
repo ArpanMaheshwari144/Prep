@@ -35,32 +35,37 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index:  0  1  2  3  4
-> nums :  4  1  2  1  2
+> index:  0  1  2
+> nums :  2  2  1
 > ```
 >
-> **Sawaal:** har number do baar aata, sirf ek number akela (ek baar). Wo akela dhoondho, bina map / extra jagah ke.
-> Jawab 4 hona chahiye: 1 aur 2 do-do baar, 4 akela.
+> **Aankh se dekh:** 1. 2 do baar, 1 akela.
 >
 > **MATHS (pattern nahi, pehle se pata):** `a ^ a = 0` aur `a ^ 0 = a`.
 > 5 ^ 5 -> 101 ^ 101 = 000 = 0 · 5 ^ 0 -> 101 ^ 000 = 101 = 5.
 >
-> **Chal, saath chalte hain.** Har index pe dekh, ye number pehle aaya tha ya nahi.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **index 0, 1, 2:** 4, 1, 2. Teeno pehli baar dikhe.
+> ```
+> XORR = nums[0] = 2
+> i 1    2 ^ 2 = 0        jodi kat gayi
+> i 2    0 ^ 1 = ?
+> ```
 >
-> **index 3:** 1 phir aaya. 1 ^ 1 kitna?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. i 2 pe 0 ^ 1 kitna? Aakhir me jo bacha wo kaun hai, aur map kyun nahi laga?
+> 2. XORR nums[0] (2) se shuru kiya aur loop bhi index 0 se chalaya, to 2 kitni baar mila, aakhir me kya bacha? Loop kahan se chalna chahiye?
 >
-> **index 4:** 2 phir aaya. 2 ^ 2 kitna? Jodiyan kat gayi, to akela kaun bacha?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har index pe ek hi sawaal: ye number pehle aaya tha? Par map me likhna mana hai (extra jagah nahi).
-> To ek hi variable me sab ko kaise milaoge ki jodi khud kat jaaye?
-> Agar wo variable nums[0] (4) se shuru kiya aur loop bhi index 0 se chalaya, to 4 kitni baar mila, aakhir me kya bacha? nums[0] se shuru karna hai to loop kahan se?
+> - **ek variable me sab ka XOR:** jodi khud kat jaati (2 ^ 2 = 0), akela bachta (0 ^ 1 = 1). O(n), O(1).
+> - **`XORR = nums[0]` to loop `i = 1` se.** Loop 0 se chalaya to 2 teen baar mila: 2 ^ 2 ^ 2 ^ 1 = 3, galat.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >

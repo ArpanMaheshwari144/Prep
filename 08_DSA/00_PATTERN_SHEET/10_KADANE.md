@@ -112,31 +112,37 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index:  0   1  2   3  4
-> nums :  2  -3  4  -1  2
+> index:   0  1   2  3   4  5  6   7  8
+> nums :  -2  1  -3  4  -1  2  1  -5  4
 > ```
 >
-> **Sawaal:** lagaatar numbers ka subarray chuno (kam se kam ek number) jiska JOD sabse bada ho. Wo jod lautao.
-> Jawab 5 hona chahiye: `[4, -1, 2]` (index 2-4).
+> **Aankh se dekh:** 6. `[4, -1, 2, 1]` (index 3 se 6).
 >
-> **Chal, saath chalte hain.** Shuru se jod likhta ja, aur ab tak ka sabse bada jod yaad rakh.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **index 0:** jod 2. Sabse bada 2.
+> ```
+> i 0   -2    jod -2                      sabse bada -2     jod minus. Aage saath le jaaun?
+> i 1    1    -2 saath = -1,  akela = 1   sabse bada 1
+> i 2   -3    1 + (-3) = -2               sabse bada 1      jod phir minus
+> i 3    4    -2 saath = 2,   akela = 4   -> ?
+> ```
 >
-> **index 1:** 2 + (-3) = -1. Sabse bada abhi bhi 2.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Pichhla jod minus ho to use saath le jaane se kabhi fayda hai? Code me use "chhodoge" kaise?
+> 2. Sabse bada kab likhoge, jod chhodne se PEHLE ya BAAD? i 0 pe -2 tha: sabse bada shuru me kya rakhoge?
 >
-> **index 2:** 4 aaya. Pichhla jod -1 saath liya to 3, akela 4. Pichhla minus jod saath rakhne se kabhi fayda hai?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **index 3, 4:** 4 + (-1) = 3, phir 3 + 2 = 5. Sabse bada 5.
+> - **minus jod = bojh:** `sum += x`, phir `if (sum < 0) sum = 0` (naye sire se).
+> - **max PEHLE, reset BAAD:** `maxSum = max(maxSum, sum)` pehle, warna sab minus wale array pe 0 aata.
+> - **`maxSum = INT_MIN`:** kam se kam ek number lena hai; 0 se shuru kiya to i 0 ka -2 kabhi jawab nahi ban sakta.
+> - Yahan: i 3 se jod 4, 3, 5, 6 -> sabse bada 6.
 >
-> **Dekha?** Har index pe ek hi sawaal: pichhla jod saath le jaaun ya chhod doon.
-> Sabse bada kab update karoge, chhodne se PEHLE ya BAAD? `[-3, -1, -2]` pe chala, sahi -1.
-> Sabse bada shuru me kya rakhoge (`[-1]` socho, kam se kam ek number to lena hai)?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -248,6 +254,8 @@ upar MAX SUBARRAY ka bhai.
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `maxi` pehle update, phir `mini` naye `maxi` se · `maxi = mini = nums[0]`, `ans = 0`, loop 1 se (`[4,-3]` pe 0)
+>
+> (22-Jul) `[2,-5,-2,-4,3]` pe 20 aaya (sahi 24): ek chalta `prod *= nums[i]` rakha. Wo -4 pe naye sire se shuru hi nahi kar sakta; har index pe max / min teen umeedwar se dobara banao
 >
 > </details>
 
@@ -617,29 +625,36 @@ upar MAX SUBARRAY ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index:  0   1  2
-> nums :  5  -1  5
+> index:  0  1    2  3  4
+> nums :  2  1  -99  3  3
 > ```
 >
-> **Sawaal:** do lagaatar subarray chuno, dono khaali nahi, aur ek-doosre ko CHHUEIN nahi (koi index dono me nahi). Dono ke jod milake sabse bada total.
-> Jawab 10 hona chahiye: `[5]` (index 0) aur `[5]` (index 2), beech ka -1 chhoda.
+> **Aankh se dekh:** 9. `[2, 1]` = 3 aur `[3, 3]` = 6, beech ka -99 chhoda.
 >
-> **Chal, saath chalte hain.** Beech me ek DEEWAR khadi kar: left ka sabse bada subarray + right ka sabse bada.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **deewar index 0 ke baad:** left `[5]` = 5. Right me `[-1]`, `[5]`, `[-1, 5]`: sabse bada 5. Total 10.
+> ```
+> deewar index 0 ke baad    left (2) me sabse bada 2       right (-99 3 3) me sabse bada 6    total 8
+> deewar index 1 ke baad    left (2 1) me sabse bada 3     right (-99 3 3) me sabse bada 6    total 9
+> har deewar pe dono taraf saare subarray dobara ginu?
+> ```
 >
-> **deewar index 1 ke baad:** left me `[5]`, `[-1]`, `[5, -1]`: sabse bada 5. Right `[5]` = 5. Total 10.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Dobara na ginna pade, to har index ke liye pehle se kya bhar ke rakhoge: left se "0..i me KAHIN bhi sabse bada", aur right se? Ye ek kadam me banega, ya pehle "yahin KHATAM hone wala" chahiye?
+> 2. Deewar index 1 ke baad right ka hissa kis index se shuru hota hai? Right wala array us index ka padhoge ya ek aage ka? Deewar aakhri index 4 ke baad bhi khadi ho sakti?
 >
-> **deewar index 2 ke baad:** right me kya bacha?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har deewar pe do sawaal: 0..i me KAHIN bhi sabse bada subarray, aur i+1 ke baad KAHIN bhi. Har deewar pe dobara saare subarray ginoge? Pehle har index ke liye bhar ke rakh lo to (yahan KHATAM wala aur KAHIN bhi wala, dono taraf se)?
-> Right wala `bestForRight[i]` se liya to index i kitni baar gina?
-> `ans` shuru me 0 rakha: `[-3, -1, -2]` pe kya aaya? Sahi -3.
+> - **left:** pehle Kadane "i pe KHATAM" (`ans[i] = max(ans[i - 1] + nums[i], nums[i])`), phir uska chalta max = bestLeft `[2, 3, 3, 3, 6]`.
+> - **right:** wahi ulta, peeche se = bestRight `[6, 6, 6, 6, 3]`.
+> - **deewar:** `ans = max(ans, bestLeft[i] + bestRight[i + 1])`, i = 0 se n - 2. `i + 1` taaki koi index dono me na aaye. Yahan i 1 pe 3 + 6 = 9.
+> - **`ans = INT_MIN`:** sab minus wale array pe 0 galat.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >

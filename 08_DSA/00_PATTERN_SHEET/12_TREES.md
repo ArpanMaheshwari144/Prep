@@ -107,30 +107,38 @@ sirf 1 (node) kab likha, wahi badalta: pehle (pre) · 2 ke subtree ke baad (in) 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye chhota ped bana:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
 >       1
 >      / \
 >     2   3
+>    / \
+>   4   5
 > ```
 >
-> **Sawaal:** ped ke saare node ki values ek line me, teen kram me. PRE = node, left, right. IN = left, node, right. POST = left, right, node.
-> Jawab: pre `1 2 3` · in `2 1 3` · post `2 3 1`.
+> **Aankh se dekh:** pre `1 2 4 5 3` · in `4 2 5 1 3` · post `4 5 2 3 1`.
 >
-> **Chal, saath chalte hain.** Har node pe ek box khulta hai; NULL ka box kuch nahi karta, seedha wapas. Teeno line ek saath bhar.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **node 1:** box khula. 1 ke paas teen kaam: left box kholna, right box kholna, apna 1 likhna.
+> ```
+> 1 ka box khula   -> left box kholo
+> 2 ka box khula   -> left box kholo
+> 4 ka box khula   -> left NULL, right NULL -> 4 band, wapas 2 pe
+> 2 pe wapas       -> right box kholo (5) ...
+> ```
 >
-> **node 2:** 1 ne left box khola, 2 aaya. 2 ke dono bachche NULL, dono box turant wapas. 2 ka box band, wapas 1 pe.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Box khulne-band hone ka safar teeno kram me same hai ya alag? Phir 1 PRE me pehle, IN me beech, POST me aakhir kaise aaya?
+> 2. NULL ka box khula to wahan kya karoge?
 >
-> **node 3:** 1 ne right box khola, 3 aaya, wahi kahani. 3 band, phir 1 band.
-> Box khulne-band hone ka kram teeno me ek hi tha: 1 -> 2 -> 3. To PRE me 1 kab likha, IN me kab, POST me kab?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Teeno me box ka safar bilkul same, sirf ek sawaal badla: apna val bachchon se pehle likhna, beech me, ya baad me?
-> Ab upar wala bada ped (1, 2, 3, 4, 5) pe teeno line khud likh.
+> - **teeno ek hi recursion:** left box, right box, apna val likhna. Sirf `res.push_back(root->val)` ki JAGAH badalti: pehle (pre), beech (in), baad (post).
+> - **NULL pe:** kuch nahi, seedha `return;`.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 
 **CODE**
 ```cpp
@@ -210,34 +218,38 @@ sabse lamba: 3 -> 20 -> 15 = 3 NODE (edge nahi gine)
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye ped bana:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
->     1
+>     3
 >    / \
->   2   3
->      /
->     4
+>   9   20
+>      /  \
+>    15    7
 > ```
 >
-> **Sawaal:** root se sabse DOOR wale leaf tak raste me kitne node aate hain (leaf = jiske dono bachche NULL). Khaali ped pe 0.
-> Jawab 3 hona chahiye: rasta 1 -> 3 -> 4.
+> **Aankh se dekh:** sabse lamba rasta 3 -> 20 -> 15 = 3 node. Jawab 3.
 >
-> **Chal, saath chalte hain.** Har node apne left aur right se unka jawab maangta hai, jawab neeche se upar aata hai.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **node 2:** left NULL, right NULL, dono taraf se 0. 2 se neeche ka sabse lamba rasta = sirf 2 khud = 1 node.
+> ```
+> 9    left NULL, right NULL                 -> upar bheja 1
+> 15   left NULL, right NULL                 -> upar bheja 1
+> 7    wahi                                  -> upar bheja 1
+> 20   left se 1, right se 1                 -> upar kya bhejega?
+> ```
 >
-> **node 4:** wahi: left 0, right 0, rasta sirf 4 = 1 node.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. 20 pe left 1, right 1 aaya: in dono se aur khud se 20 upar kitna bheje? Phir 3 pe kya bana?
+> 2. NULL kya lautaye, ki 9 jaise leaf pe bhi 1 hi bane?
 >
-> **node 3:** left se 1 aaya (4 wala), right NULL se 0. 3 se neeche ka sabse lamba rasta 3 -> 4 = 2 node.
-> Ye 2, left ke 1 aur right ke 0 se kaise bana?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **node 1:** left se 1 (2 wala), right se 2 (3 wala). 1 upar kya bhejega?
+> - **har node:** `1 + max(left, right)`. 20 -> 2, 3 -> 1 + max(1, 2) = 3.
+> - **NULL -> 0:** tab leaf = 1 + max(0, 0) = 1.
 >
-> **Dekha?** Har node pe ek hi sawaal: dono taraf se jo aaya unme se kaunsa lena, aur khud ko kaise ginna.
-> NULL kya lautaye, ki leaf pe bhi hisaab sahi baithe?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 
 **CODE**
 ```cpp
@@ -768,40 +780,46 @@ upar DIAMETER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye ped bana (values minus bhi hain):
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
->      1
->     / \
->   -5   3
+>      -10
+>     /   \
+>    9     20
+>         /  \
+>       15    7
 > ```
 >
-> **Sawaal:** koi bhi juda hua rasta chuno (kam se kam ek node, root se guzarna zaroori nahi). Raste ke node ki values jodo, sabse bada jod chahiye.
-> Jawab 4 hona chahiye: 1 + 3. Akele [-3] pe jawab -3.
+> **Aankh se dekh:** 15 + 20 + 7 = 42. -10 jodne se jod ghatta, isliye chhoda. Jawab 42.
 >
-> **Chal, saath chalte hain.** Upar DIAMETER jaisa: har node neeche se left aur right "baah" (us taraf se sabse achha jod) leta hai.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **node -5:** leaf. Isse guzarta rasta = sirf -5. Upar baah -5 gayi.
+> ```
+> 15   leaf   -> upar baah 15
+> 7    leaf   -> upar baah 7
+> 20   left baah 15, right baah 7   -> 20 se guzarta rasta 15 + 20 + 7 = 42, yaad rakh
+>             -> upar -10 ko kya bheje?
+> ```
 >
-> **node 3:** leaf. Rasta 3, upar baah 3.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. 20 upar -10 ko 42 bhejega ya 35? -10 se guzarte raste me 20 ki dono baah ek saath aa sakti?
+> 2. -10 pe 9 + (-10) + 35 = 34 bana. Jawab 42 kahan se aaya, aur -10 upar kya lautayega?
 >
-> **node 1:** left baah -5, right baah 3. Dono baah leke 1 se guzarta rasta: -5 + 1 + 3 = -1. Par sirf 1 + 3 = 4 bada hai.
-> -5 wali baah lene se jod badha ya ghata? Jo baah ghataye, use kya maan ke jodoge?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **akela [-3]:** ek hi node, jawab -3. Sabse bada jod yaad rakhne wala 0 se shuru kiya to kya lautega?
+> - **Diameter wale hi do kaam:** upar EK baah: `root->val + max(left, right)` (20 -> 35). Yaad rakho dono baah: `maxSum = max(maxSum, left + root->val + right)` (20 pe 42).
+> - **minus baah -> 0:** `max(0, ...)`, lene se jod ghatta.
+> - **`maxSum = INT_MIN`:** akela [-3] pe jawab -3 hona chahiye, 0 nahi.
+> - Arpan (30-Aug): "bahut easy, ye question kuch bhi nahi, LC hard bas ek tag hai."
 >
-> **Dekha?** Har node pe Diameter wale hi do kaam: upar EK baah bhejo, is node se guzarta rasta yaad rakho. Edge ki jagah ab kya jud raha?
-> Do naye sawaal: minus baah ka kya karoge, aur yaad rakhne wala shuru me kya ho ki akela -3 bhi jeet sake?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > `maxSum = 0` ([-3] pe galat) · arm seedha `left` / `right` (minus baah bhi li)
 >
 > 0 se clamp (`max(0, ...)`) dry run nahi kiya isliye nahi nikla, sheet se dekhna pada. Ye sochne se nahi, dry run se nikalta hai.
->
-> Leaf ko recursion ke jawab se pehchaana, asli leaf check (`!root->left && !root->right`) nahi kiya: `5 -> 3`, target 5 pe galat true.
 >
 > </details>
 
@@ -865,37 +883,41 @@ upar MAX DEPTH ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye ped bana:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
 >         1
 >        / \
->       2   3
+>       2   2
 >      /     \
->     4       6
->    /
->   5
+>     3       3
+>    /         \
+>   4           4
 > ```
 >
-> **Sawaal:** HAR node pe left hisse ki unchai aur right hisse ki unchai ka farak 1 ya usse kam hai? Sab pe ho to true (BALANCED). Unchai = MAX DEPTH wali.
-> Jawab false hona chahiye: node 2 pe farak 2.
+> **Aankh se dekh:** root pe left 3, right 3, theek dikhta. Par left wale 2 pe: left 2, right 0, farak 2. Jawab false.
 >
-> **Chal, saath chalte hain.** Har node pe Max Depth wali height dono taraf se aati hai (NULL ki 0).
+> **Ab code ki tarah ek-ek karke chal:** (har node pe Max Depth wali height, NULL ki 0)
 >
-> **node 5:** leaf, height 1. **node 4:** left 1, right 0, farak 1, theek. Height 2.
+> ```
+> 4 (left)   leaf                    -> height 1
+> 3 (left)   left 1, right 0         -> farak 1, theek, height 2
+> 2 (left)   left 2, right 0         -> farak 2, yahin TOOTA. Upar kya bheje?
+> ```
 >
-> **node 2:** left 2, right 0. Farak 2: yahin toota!
-> Ye "toota" ki khabar upar kaise jaayegi, jab return me sirf ek number jaata hai? Aisa kaunsa number jo kabhi asli height na ho?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Left wala 2 asli height 3 hi upar bhej de, to root pe left 3, right 3: jawab kya aata? "Toota" ki khabar ek hi lautaye number me kaise jaaye?
+> 2. Root ko left se wo "toota" wala number mila, to right wala hissa khologe ya turant upar bhej doge?
 >
-> **node 3:** left 0, right 1 (6). Farak 1, theek. Height 2.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **node 1:** maan lo 2 ne asli height 3 hi upar bhej di. Left 3, right 2, farak 1: root pe sab theek dikha.
-> Sirf root pe jaancha to jawab kya aata?
+> - **Max Depth + `-1`:** toota to `-1` lautao (asli height kabhi -1 nahi hoti). Warna `1 + max(left, right)`.
+> - **left / right `-1` aaya -> turant `-1` upar,** aage hisaab nahi.
+> - **har node pe `abs(left - right) > 1` check,** sirf root pe nahi: isi ped me root balanced dikhta hai.
+> - Arpan (25-Jul): "aisi trick turant dimaag me aani mushkil, isliye hum problem kar rahe. 20 din baad karunga to trick recall nahi hogi, isliye revision important."
 >
-> **Dekha?** Har node pe Max Depth wali height, aur ek sawaal: is node pe farak 1 se zyada?
-> "Toota" ka number left se aaya, to aage hisaab karoge ya turant upar bhej doge?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -984,33 +1006,45 @@ buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do kram bana (ek hi ped ke):
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index:  0  1  2  3
-> pre  :  1  2  4  3
-> in   :  4  2  1  3
+> index:  0  1   2   3  4
+> pre  :  3  9  20  15  7
+> in   :  9  3  15  20  7
 > ```
 >
-> **Sawaal:** ek ped ke do kram diye: PREORDER (node, left, right) aur INORDER (left, node, right). Saari values alag. Inse wahi ped wapas banao, root lautao.
-> Jawab: 1 upar, left 2, right 3; aur 2 ke left 4.
+> **Aankh se dekh:** pre ka pehla 3 = root. Inorder me 3 ke left [9], right [15, 20, 7]. Right ka root 20, uske left 15, right 7.
 >
-> **Chal, saath chalte hain.** Har call ko inorder ki ek range milti (l se r tak), us range ka ped banana hai. Pre pe ek counter "agla root kaun" aage badhta.
+> ```
+>     3
+>    / \
+>   9   20
+>      /  \
+>    15    7
+> ```
 >
-> **call (0, 3):** poora inorder. pre ka pehla 1 = root. Inorder me 1 index 2 pe: left me 4, 2, right me 3.
-> Left range 0 se kahan tak, right range kahan se 3 tak? 1 khud kisi range me aana chahiye?
+> **Ab code ki tarah ek-ek karke chal:** (har call ko inorder ki range l se r milti, pre pe counter "agla root kaun")
 >
-> **left call:** pre me agla 2 = root. Inorder me 2 index 1 pe: left me sirf 4, right khaali.
+> ```
+> call (0, 4)   pre se 3 = root    inorder me 3 index 1 pe   -> left range ?, right range ?
+> call (0, 0)   pre se 9 = root    akela 9                    -> leaf
+> right call    pre se agla kaun?  20
+> ```
 >
-> **call (0, 0):** sirf 4 bacha, l aur r barabar. Ye range khaali hai ya ek node? Range khaali kab maanoge?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. 3 index 1 pe mila: left range 0 se kahan tak, right range kahan se 4 tak? call (0, 0) khaali hai ya ek node?
+> 2. Right call pe pre ka counter 20 pe kaise pahuncha? Counter har call ka apna copy hota to yahan kya dikhta?
 >
-> **right call (3, 3):** pre me 1, 2, 4 use ho chuke, ab 3 chahiye. Par counter left hisse ke andar badha tha.
-> Counter har call ka apna copy hota to yahan kitna dikhta, root kaun banta?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har call pe ek hi kaam: pre se agla root uthao, inorder me use dhoondh ke range do hisson me kaato.
-> Do sawaal: pre ka counter saari calls me ek hi kaise rahe? Aur inorder me root dhoondhna har baar O(1) kaise ho?
+> - **range:** left `(l, pivot - 1)`, right `(pivot + 1, r)`. Khaali sirf `l > r` pe; `l == r` = ek node.
+> - **`int &rootIndex`:** ek hi counter saari calls me (left hisse me badha, right ko wahi dikhe). Root uthate hi `++`.
+> - **map {inorder value -> index}:** root dhoondhna O(1).
+> - Arpan (1-Sep): "preorder se root, wo inorder me do, bas left root - 1 tak aur root + 1 se right, recursion. Bas ye tha isme, aur kuch nahi."
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1224,6 +1258,8 @@ root se LEAF tak poora rasta: 5+4+11 = 20 -> true
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > beech ke node pe / recursion-result se leaf maan ke check
+>
+> Leaf ko recursion ke jawab se pehchaana, asli leaf check (`!root->left && !root->right`) nahi kiya: `5 -> 3`, target 5 pe galat true.
 >
 > </details>
 
@@ -1614,6 +1650,8 @@ upar LEVEL ORDER ka bhai.
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > DFS `1 + min(leftD, rightD)` (NULL ko depth 0) · `depth++` for ke andar
+>
+> Leaf mila to `return curr->val` (leaf ki VALUE) lautayi, depth nahi (`return depth + 1`). Test bhi galat expected se "pass" dikh raha tha (26-Jul).
 >
 > </details>
 

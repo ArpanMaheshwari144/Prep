@@ -958,27 +958,37 @@ upar COURSE SCHEDULE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** n = 4, dependency `[0 -> 1]`
+> **Arpan bhai, sab bhool ja. Copy pe likh:** n = 6, `[5->2, 5->0, 4->0, 4->1, 2->3, 3->1]`
 >
 > ```
-> (0) ----> (1)          (2)          (3)
+> 5 ---> 2 ---> 3 ---> 1
+> 5 ---> 0
+> 4 ---> 0
+> 4 ---> 1
 > ```
 >
-> **Sawaal:** 0 -> 1 ka matlab: 0 banne ke baad hi 1 ban sakta. READY = jiski saari dependency ban chuki. Ready wale me se SABSE CHHOTE number wala pehle banao. Poora kram lautao; cycle ho to khaali.
-> Jawab `0 1 2 3` hona chahiye.
+> **Aankh se dekh:** shuru me sirf 4, 5 pe koi shart nahi. Jawab `4 5 0 2 3 1`.
 >
-> **Chal, saath chalte hain.** Course Schedule wala hi: indegree, aur ready wale ek dabbe me.
+> **Ab code ki tarah ek-ek karke chal:** (Course Schedule wala indegree)
 >
-> **shuru:** indegree [0, 1, 0, 0]. Ready: 0, 2, 3. Sabse chhota 0 bana. ans [0].
+> ```
+> indegree   0:2  1:2  2:1  3:1  4:0  5:0     ready {4, 5}
+> 4 bana     0:1  1:1                         ready {5}
+> 5 bana     2:0  0:0                         ready {2, 0}   -> agla kaun?
+> ```
 >
-> **0 ke baad:** 1 ka indegree 0, ab 1 bhi ready. Dabbe me 2, 3, aur ab 1. Agla kaun banna chahiye? Dabba queue hota to 1 line me 2, 3 ke peeche lagta: agla kaun nikalta?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. 5 ke baad dabbe me 2 aur 0 aaye. Dabba queue hota to agla kaun nikalta, aur poora kram kya banta? Sahi `4 5 0 2 3 1` se mila?
+> 2. 1 dabbe me kab aaya? 4 ke baad hi kyun nahi?
 >
-> **phir:** 2 bana, phir 3. ans `0 1 2 3`, 4 module, 4 bane.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har baar ek hi sawaal: ready me sabse chhota kaun. Aisa kaunsa DS jo daalne ka kram bhool ke sabse chhota upar rakhe? C++ me uska seedha `<int>` wala kaunsa upar rakhta, aur upar wala padhne ka function `front()` hai?
-> Aur ant me ans ka size n se milana hai: ans kis size se shuru karoge?
+> - **min-heap:** `priority_queue<int, vector<int>, greater<int>>`, daalne ka kram bhool ke sabse chhota `top()` pe. Queue hota to `4 5 2 0 3 1` (galat).
+> - **1 tab hi** jab 4 AUR 3 dono ban chuke (indegree 0).
+> - **`vector<int> ans;` khaali se,** ant me `ans.size() == n` nahi to cycle -> `{}`.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1105,6 +1115,8 @@ VISUAL (A-B graph):
 >
 > start node ka seed `mp[node] = clone` nahi (doosra clone ban jaata) · check `mp[it]` se (khaali entry ban jaati, `find` se)
 >
+> Grill (24-Nov): "deep copy" padhte hi LC-138 Copy List with Random Pointer pe chala gaya, "graph" shabd chhoot gaya. Map wali baat sahi thi. Pehle dekh node me `neighbors` hai ya `next + random`.
+>
 > </details>
 
 **CODE**
@@ -1182,31 +1194,37 @@ DRY-RUN (triangle 0-1-2):
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye graph bana: `[[1,2,3],[0,2],[0,1,3],[0,2]]` (graph[i] = node i ke padosi)
+> **Arpan bhai, sab bhool ja. Copy pe likh:** `[[1,3],[0,2],[1,3],[0,2]]` (graph[i] = node i ke padosi)
 >
 > ```
 >   0 ------- 1
->   | \       |
->   |   \     |
->   |     \   |
+>   |         |
+>   |         |
 >   3 ------- 2
 > ```
 >
-> **Sawaal:** har node ko do me se ek rang (0 ya 1), aise ki har edge ke dono sire ALAG rang ke hon. Ho sakta hai?
-> Jawab false hona chahiye: 0, 1, 2 triangle hai, teesre ko koi rang nahi bachta.
+> **Aankh se dekh:** 0, 2 ek rang; 1, 3 doosra rang. Har edge ke dono sire alag. Jawab true.
 >
-> **Chal, saath chalte hain.** color line, -1 = abhi koi rang nahi: [-1, -1, -1, -1].
+> **Ab code ki tarah ek-ek karke chal:** (color [-1, -1, -1, -1], -1 = abhi koi rang nahi)
 >
-> **BFS 0 se:** 0 queue me. 0 ka rang -1 hi chhoda to padosi ka ulta rang `1 - color[0]` kitna aata? Rang to 0 aur 1 hi hain na? 0 ko kab rang doge?
+> ```
+> BFS 0 se    0 ko rang ?
+> pop 0       padosi 1, 3 bina rang   -> ulta rang 1, queue me
+> pop 1       padosi 0 rang 0, alag theek · padosi 2 bina rang -> rang 0
+> pop 3       padosi 2 pehle se rang 0, 3 ka rang 1 -> ?
+> ```
 >
-> **pop 0 (rang 0):** padosi 1, 2, 3 bina rang -> teeno ko ulta rang 1, queue me.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. 0 ka rang -1 hi chhoda to padosi 1 ka ulta rang `1 - color[0]` kitna aata? 0 ko rang kab doge?
+> 2. pop 3 pe padosi 2 pehle se rangeen mila: use naya rang doge, ya sirf milaoge? Kab false bolna hai?
 >
-> **pop 1 (rang 1):** padosi 0 rang 0, alag, theek. Padosi 2 rang 1, aur 1 bhi rang 1. Ek edge ke dono sire same rang -> false.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har padosi pe ek hi sawaal: bina rang (ulta rang do) / alag rang (theek) / same rang (takraav).
-> Ab `[[1],[0],[3],[2]]` soch (0-1 aur 2-3 alag tukde): 0 se BFS 2 tak pahunchega? Aur i = 1 pe, jo pehle se rangeen hai, BFS phir chalaya (1 ko rang 0 de ke) to kya hota? BFS kis-kis node se shuru karoge?
+> - **BFS + color:** shuru node ko `color[node] = 0`, phir har padosi pe teen raaste: bina rang -> `1 - color[node]` + push · alag rang -> theek · SAME rang -> `return false`.
+> - **bahar loop:** `for (i) if (color[i] == -1) BFS(...)`, graph tukdon me ho sakta; pehle se rangeen pe dobara BFS nahi.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1479,31 +1497,46 @@ upar DIJKSTRA ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye flights bana (ek taraf, number = kiraya), n = 3, src = 0, dst = 2. Pehle k = 0, phir k = 1:
+> **Arpan bhai, sab bhool ja. Copy pe likh:** n = 4, src = 0, dst = 3, k = 1
 >
 > ```
->   0 --100--> 1 --100--> 2
->   |                     ^
->   +---------500---------+
+>   0 --100--> 1 --600--> 3
+>   ^          |          ^
+>  100        100        200
+>   |          v          |
+>   +--------- 2 ---------+
 > ```
 >
-> **Sawaal:** src se dst ka sabse sasta kiraya, par beech me zyada se zyada k STOP. Stop = beech me jahan utre (src aur dst nahi gine). Raasta na ho to -1.
-> Jawab: k = 0 pe 500 (seedha 0 -> 2), k = 1 pe 200 (0 -> 1 -> 2, beech me 1 stop).
+> **Aankh se dekh:** 0 -> 1 -> 2 -> 3 = 400 sasta, par beech me 2 stop (1, 2) > k. 0 -> 1 -> 3 = 700, beech me 1 stop. Jawab 700.
 >
-> **Chal, saath chalte hain.** Queue ki har entry apni kahani saath le ke chalti: {stops, node, is raaste ka kiraya}. dist line sirf faltu push rokne ke liye.
+> **Ab code ki tarah ek-ek karke chal:** (queue {stops, node, kiraya}, dist [0, INF, INF, INF])
 >
-> **k = 0, pop {0, node 0, 0}:** 0 -> 1 = 100, 0 -> 2 = 500. Dono queue me, stops 1 ke saath.
+> ```
+> nikla {0, 0, 0}     0->1 = 100              -> daala {1, 1, 100}
+> nikla {1, 1, 100}   1->2 = 200, 1->3 = 700  -> daala {2, 2, 200}, {2, 3, 700}
+> nikla {2, 2, 200}   yahan se 2->3 = 400 banta -> ?
+> ```
 >
-> **pop {1, node 1, 100}:** 1 -> 2 kare to 200, 500 se sasta. Par 0 -> 1 -> 2 me beech me kitne stop, k kitna hai? Ye entry aage chale?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. {2, 2, 200} nikla: ise aage chalne doge? Kis cheez se rokoge?
+> 2. Queue me entries kis kram me nikli: sabse saste kiraye ke, ya stops ke? Heap (sabse sasta pehle) chahiye?
 >
-> **pop {1, node 2, 500}:** dst pe aa chuke. dist[2] = 500.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **k = 1:** wahi {1, node 1, 100} ab aage chal sakti: dist[2] = 200.
+> - **`if (stops > k) continue;`** {2, 2, 200} yahin rukta, 400 wala raasta nahi banta.
+> - **plain queue, heap nahi:** har entry stops + 1 se aati, queue apne aap stops ke kram me. Kiraya jodo entry ki apni dist se, `dist[node]` se nahi.
+> - Arpan (29-Nov): "stops +1 me hi aata, priority queue ka koi matlab nahi, hum distance nahi rakh rahe. Distance pe chalo to priority queue usko rakhne se mana kar deta."
 >
-> **Dekha?** Har pop pe ek hi sawaal: is entry ke stops had me hain? Aur aage ka kiraya jodte waqt kis kiraye me jodoge: entry ka apna, ya dist[node]?
-> Ye input soch: n = 4, 0->1(1), 0->2(5), 1->2(1), 2->3(1), dst = 3, k = 1. {1 stop, node 2, 5} nikla tab dist[2] = 2 ho chuka (par wo 2 stop wala raasta). 2 -> 3 ke liye kaunsa jodoge? Aur entries sabse saste kram se nikalein, ya stops ke kram se?
+> </details>
 >
-> **Ab code likh, neeche wale code se mila.**
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> Pehli baar (29-Nov) 11/11, par code LeetCode se uthaya tha, phir dry run maanga.
+>
+> Darr (7-Dec): "priority queue ki jagah queue laga dun, ya k stops me kuch aur laga dun." Pehchaan: stops ki had = queue, sirf sasta = Dijkstra heap.
+>
+> </details>
 
 <details><summary>PEHCHAAN / SAAR (dry run ke baad khol)</summary>
 
