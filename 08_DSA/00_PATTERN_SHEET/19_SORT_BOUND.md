@@ -17,13 +17,6 @@
 >             ans = max(ans, n - up - lb);
 > ```
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)
 
 Code: [19_SORT_BOUND/01_maximum_team_size.cpp](../19_SORT_BOUND/01_maximum_team_size.cpp). Na intervals ka sawaal, na two pointer: har bande pe khade hoke ginti, ginti tez = sort + bound.

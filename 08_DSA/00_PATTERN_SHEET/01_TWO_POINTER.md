@@ -1879,14 +1879,6 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 > is subseq     if (s[i] == t[j]) { i++; j++; } else j++;        return i >= s.size();
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ IS SUBSEQUENCE (LC-392)
 
 **SAWAAL**
@@ -2011,14 +2003,6 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 >                   if (leftMax > height[left]) ans += leftMax - height[left];
 >                   else leftMax = height[left];   left++; }
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ TRAPPING RAIN WATER (LC-42)
 
@@ -2219,14 +2203,6 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 > palindromic   solve(i, i, s, count);   solve(i, i + 1, s, count);   (odd ek mid, even do mid)
 >               while (i >= 0 && j < s.size() && s[i] == s[j]) { i--; j++; count++; }
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ PALINDROMIC SUBSTRINGS (LC-647)
 

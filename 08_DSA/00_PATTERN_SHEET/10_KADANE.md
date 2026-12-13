@@ -19,13 +19,6 @@
 > buy / sell     minSoFar = min(minSoFar, prices[i]);   ans = max(ans, prices[i] - minSoFar);
 > ```
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ BUY/SELL STOCK (LC-121)
 
 **SAWAAL**

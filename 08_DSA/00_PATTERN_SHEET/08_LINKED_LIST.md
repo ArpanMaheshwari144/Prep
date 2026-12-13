@@ -1740,14 +1740,6 @@ Node *copyRandomList(Node *head) {
 >               topNode->next = temp;   curr = temp;        ant me curr->next = NULL;
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ REORDER LIST (LC-143)
 
 **SAWAAL**

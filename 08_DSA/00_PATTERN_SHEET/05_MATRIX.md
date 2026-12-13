@@ -37,13 +37,6 @@
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ SET MATRIX ZEROES (LC-73)
 
 **SAWAAL**
@@ -334,13 +327,6 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 >              if (left <= right) left col B->T;     left++; }
 > ```
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ SPIRAL MATRIX (LC-54)
 
 **SAWAAL**
@@ -508,13 +494,6 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 > ```
 > transpose   vector<vector<int>> ans(col, vector<int>(row, -1));   ans[i][j] = matrix[j][i];
 > ```
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ TRANSPOSE MATRIX (LC-867)
 

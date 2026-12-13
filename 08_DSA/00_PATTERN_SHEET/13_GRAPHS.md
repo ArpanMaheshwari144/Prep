@@ -140,14 +140,6 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 >          if (!vis[it]) { vis[it] = true;   q.push(it); }    (push ke saath hi mark)
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ PATH EXISTS (LC-1971)
 
 **SAWAAL**

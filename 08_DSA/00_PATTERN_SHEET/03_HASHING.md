@@ -294,13 +294,6 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 >             mp[nums[i]] = i;
 > ```
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ TWO SUM (LC-1)
 
 **SAWAAL**
@@ -410,13 +403,6 @@ vector<int> twoSum(vector<int> &nums, int target) {
 > ```
 > valid anagram   s pe mp[it]++;   t pe mp[it]--;   if (it.second != 0) return false;
 > ```
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ VALID ANAGRAM (LC-242)
 
@@ -533,14 +519,6 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 > ```
 > group anagrams  string key = it;   sort(begin(key), end(key));   mp[key].push_back(it);
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ GROUP ANAGRAMS (LC-49)
 
@@ -675,13 +653,6 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 >              <- subarray k jaisa, bas sum ki jagah rem, partner = (k - rem) % k, mp[0] pehle se nahi
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ SUBARRAY SUM = K (LC-560)
 
@@ -1120,13 +1091,6 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 > consecutive   if (!st.count(num - 1)) { while (st.count(currNum + 1)) { currNum++;   count++; } }
 > ```
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ LONGEST CONSECUTIVE SEQ (LC-128)
 
 **SAWAAL**
@@ -1269,14 +1233,6 @@ int longestConsecutive(vector<int> &nums) {
 >               else { count--;   if (count == 0) { candidate = nums[i];   count = 1; } }
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
 
 **SAWAAL**
@@ -1399,14 +1355,6 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 > disappeared   int index = abs(nums[i]) - 1;   if (nums[index] > 0) nums[index] = -nums[index];
 >               if (nums[i] > 0) ans.push_back(i + 1);
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ FIND DISAPPEARED NUMBERS (LC-448)
 
@@ -1557,14 +1505,6 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 > encode/decode encoded += to_string(it.size());   encoded += '#';   encoded += it;
 >               while (s[i] != '#') { len = len * 10 + (s[i] - '0');   i++; }   i++;   s.substr(i, len);   i += len;
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ ENCODE AND DECODE STRINGS (LC-271)
 

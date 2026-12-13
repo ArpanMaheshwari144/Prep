@@ -21,13 +21,6 @@
 > cookies   sort(g);   sort(s);   if (s[j] >= g[i]) { i++;   j++;   count++; } else j++;
 > ```
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ ASSIGN COOKIES (LC-455)
 
 **SAWAAL**
@@ -154,13 +147,6 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 >           r = farthest;   jumps++;   <- upar wala i + nums[i], range me
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ JUMP GAME (LC-55)
 
@@ -461,13 +447,6 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 >               else { count++;   if (intervals[start][1] > intervals[end][1]) start = end; }   end++;
 > ```
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ NON-OVERLAPPING INTERVALS (LC-435)
 
 **SAWAAL**
@@ -620,14 +599,6 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 >               return kyeNegativeHua < 0 ? -1 : index;
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ GAS STATION (LC-134)
 
 **SAWAAL**
@@ -767,14 +738,6 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 > task sched    int gadde = maxFreq - 1;   int idleSlotes = n * gadde;   idleSlotes -= min(mp[i], gadde);
 >               idleSlotes > 0 ? tasks.size() + idleSlotes : tasks.size();
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ TASK SCHEDULER (LC-621)
 
@@ -929,14 +892,6 @@ int leastInterval(vector<char> &tasks, int n) {
 > partition     mp[s[i] - 'a'] = i;   (har char ka last)   end = max(end, mp[s[j] - 'a']);
 >               ans.push_back(j - i + 1);   i = j + 1;
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ PARTITION LABELS (LC-763)
 

@@ -76,13 +76,6 @@
 > post   if (!root) return;   left;   right;   res.push_back(root->val);
 > ```
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ 3 DFS TRAVERSALS (LC-144 / 94 / 145)
 
 **SAWAAL**

@@ -1593,14 +1593,6 @@ public:
 >               return st.empty();
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ VALID PARENTHESES (LC-20)
 
 **SAWAAL**
@@ -1753,14 +1745,6 @@ bool isValid(string s) {
 >               return open_needed + close_needed;
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ MIN ADD TO MAKE PARENTHESES VALID (LC-921)
 
 **SAWAAL**
@@ -1896,14 +1880,6 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 > ```
 > min stack     int minVal = st.empty() ? val : min(st.top().second, val);   st.push({val, minVal});
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ MIN STACK (LC-155)
 
@@ -2041,14 +2017,6 @@ public:
 > queue         if (output.empty()) { while (!input.empty()) { output.push(input.top());   input.pop(); } }
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ QUEUE USING STACKS (LC-232, Walmart R2)
 
 **SAWAAL**
@@ -2180,14 +2148,6 @@ public:
 > ```
 > RPN           int b = st.top(); st.pop();   int a = st.top(); st.pop();   st.push(solve(a, b, token));
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ EVALUATE REVERSE POLISH NOTATION (LC-150)
 
@@ -2358,14 +2318,6 @@ int evalRPN(vector<string> &tokens) {
 > car fleet     sort(begin(cars), end(cars), greater<pair<int, int>>());   stack<double> st;
 >               if (st.empty() || timeTaken > st.top()) st.push(timeTaken);   return st.size();
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ CAR FLEET (LC-853)
 

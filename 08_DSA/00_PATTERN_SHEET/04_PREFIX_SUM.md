@@ -277,14 +277,6 @@ vector<int> productExceptSelf(vector<int> &nums) {
 >            sum += gain[i];   maxi = max(maxi, sum);
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ HIGHEST ALTITUDE (LC-1732)
 
 **SAWAAL**
@@ -390,13 +382,6 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 >            <- upar wala, + ki jagah ^
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)
 
@@ -647,13 +632,6 @@ int subarrayXorK(vector<int> &nums, int k) {
 >             if (lastK > lastWall) count += lastK - lastWall;
 > ```
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ COUNT SUBARRAYS WITH MAX == K
 
 **SAWAAL**
@@ -821,14 +799,6 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 > flights     diff[start] += count;   diff[end + 1] -= count;
 >             cummSum += diff[i];   ans.push_back(cummSum);
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ CORPORATE FLIGHT BOOKINGS / RANGE UPDATE (LC-1109)
 

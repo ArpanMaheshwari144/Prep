@@ -20,14 +20,6 @@
 > [!IMPORTANT]
 > **KAB:** har number 2 baar, ek akela · extra memory nahi
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ SINGLE NUMBER (LC-136)
 
 **SAWAAL**

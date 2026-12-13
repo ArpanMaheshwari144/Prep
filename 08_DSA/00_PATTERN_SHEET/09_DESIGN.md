@@ -28,13 +28,6 @@
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ DESIGN HASHMAP (LLD)
 
 **SAWAAL**
@@ -411,13 +404,6 @@ public:
 > addFront   Node *nxt = head->next;   head->next = node;   node->prev = head;   node->next = nxt;   nxt->prev = node;
 > get / put  mila -> removeNode + addFront.   bhara -> toBeRemoved = tail->prev;   mp.erase(toBeRemoved->key);
 > ```
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ LRU CACHE (LC-146)
 

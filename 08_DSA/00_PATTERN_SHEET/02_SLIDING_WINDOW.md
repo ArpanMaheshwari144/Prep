@@ -112,14 +112,6 @@
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ LONGEST SUBSTRING NO-REPEAT (LC-3)
 
 **SAWAAL**
@@ -1025,14 +1017,6 @@ int equalSubstring(string s, string t, int maxCost) {
 >           return size == INT_MAX ? 0 : size;
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ MIN SUBARRAY LEN (>=TARGET) (LC-209)
 **SAWAAL**
 
@@ -1162,14 +1146,6 @@ int minSubArrayLen(int target, vector<int> &nums) {
 > cards         return Total - minSumK(nums, nums.size() - k);        <- upar wala, max ki jagah min
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ MAX SUM OF K (FIXED)
 **SAWAAL**
@@ -1592,14 +1568,6 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 >           count += j - i + 1;                           (j pe khatam hone wale saare)
 > ```
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ SUBARRAY PRODUCT < K (LC-713)
 **SAWAAL**
 
@@ -1739,14 +1707,6 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 >               <- upar wala min window, record ki jagah ginti
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ MIN WINDOW SUBSTRING (LC-76, Hard)
 **SAWAAL**
@@ -2027,14 +1987,6 @@ int numberOfSubstrings(string s) {
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 ### ▸ FIND ALL ANAGRAMS (LC-438)
 **SAWAAL**
 
@@ -2282,14 +2234,6 @@ bool checkInclusion(string s1, string s2) {
 > 2 bekaar  while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();
 > 3 record  dq.push_back(i);   if (i >= k - 1) ans.push_back(nums[dq.front()]);
 > ```
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
 
 ### ▸ SLIDING WINDOW MAXIMUM (LC-239)
 **SAWAAL**
