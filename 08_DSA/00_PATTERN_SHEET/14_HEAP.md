@@ -408,7 +408,7 @@ upar KTH LARGEST ka bhai.
 >
 > `{point, dist}` (pair first pe compare) · `sqrt(x*x + y*y)`
 >
-> Teen cheez ek saath push karni thi (doori, x, y): `{d, x, y}` seedha nahi chala. Pair ke andar pair: `{d, {x, y}}`.
+> Teen cheez ek saath push karni thi (doori, x, y): `{d, x, y}` seedha nahi chala. Pair me doori + poora point: `{d, points[i]}` (`pair<int, vector<int>>`).
 >
 > </details>
 
@@ -784,7 +784,7 @@ upar KTH LARGEST ka bhai.
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> buffer size `k` · size check pehle, push baad
+> buffer size `k` (`>= k` pe nikaala: dabbe me k+1 nahi, sirf k, isliye [6,5,3,2,...] pe pehle 3 nikla, 2 nahi) · size check pehle, push baad
 >
 > (13-Aug) poora array min-heap me daal diya ("apne aap sort ho jaayega"): jawab sahi, par O(n log n), k wali baat bekaar. Sahi: dabba sirf k+1 ka.
 >
