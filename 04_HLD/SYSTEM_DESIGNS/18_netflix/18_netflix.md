@@ -86,7 +86,7 @@ Numbers poori duniya me 1 billion user, 10-20 crore roz (DAU) (round me Arpan)
         · har film kai size me -> poora maal kisi ek dabbe me nahi samaata
 ```
 
-Arpan: "Buffering nahi" NFR galat hai. User ka net bahut mandda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi.
+Arpan: "Buffering nahi" NFR galat hai. User ka net bahut manda hai, 144p pe bhi nahi chal raha, to buffering hogi hi; quality 180p se 720p ya 360p badalti hai tab bhi hoti hai, Netflix me buffering hoti hai. Net ke hisaab se hogi.
 Technical me: NFR = jaldi shuru (low start-up time) + adaptive bitrate (ABR), buffering zero ka vaada nahi.
 
 **Isi pe ek aur raasta (round me: scope, DB):**
@@ -321,7 +321,7 @@ flowchart TB
 
 App khola to server pasand wali list banane baitha: 3 saal ka itihaas, karodon logon se milaan, aur 6 second khaali
 screen. Game parlour wala: ek din nahi gaya to doosre din bola "tumhara game intezaar karta tha, maine sab chala rakha tha; main hamesha tumhare liye taiyaar cheez rakhunga taaki wait na karna pade". Ravi ka 3 saal ka
-pattern hai, kya dekha, kya search kiya. App khole to tayaar cheez saamne. Ye Twitter ki feed jaisa hai, pehle se push.
+pattern hai, kya dekha, kya search kiya. App khole to taiyaar cheez saamne. Ye Twitter ki feed jaisa hai, pehle se push.
 
 **Asli naam:** pehle se taiyaar rakhta = list raat ko pehle se banti (batch job). App khole to saamne = cache se
 uthao, us waqt sochna nahi (precomputed recommendations).

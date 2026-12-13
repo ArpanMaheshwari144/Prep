@@ -128,7 +128,7 @@ Jio ka tower hai aur Where Is My Train alag app; Jio ka tower apne users ki info
 
 Ek-do-teen aadmiyon ne bhi net aur GPS on kar rakha hai to Where Is My Train ko wahi chahiye, unse location update kar lega aur info pass on kar dega.
 
-Jahan-jahan log is station pe app khol ke pooch rahe, unke app me update chala jaayega ki train abhi yahan khadi hai.
+Jahan-jahan log is station pe app khol ke poochh rahe, unke app me update chala jaayega ki train abhi yahan khadi hai.
 
 Mere net band hone se farak nahi, par dost ka net on hona chahiye, kyunki update push hoga; dost bhi net band kare to use location nahi dikhegi.
 
@@ -147,7 +147,7 @@ Ye information hum apne aap se kar sakte hain. App ek jhatke me nahi banta, tukd
 
 Railway se hamein train ka bahut data mil sakta hai: kaunsa route kahan ja raha, kaunsi train kahan chalti. Phir maan le main Delhi se Jaipur gaya, dekh raha hoon is station ke beech 5 tower, us station ke beech 3, us ke beech 4.
 
-Information gather karni padegi: ya to kisi online resource se, ya khud se, ya apne bande laga ke. Jahan station ke paas jaal zyada hai wahan badiya, koi dikkat nahi; gaon ke beech kam jaal hai, wahan dekhna kahan tower hai.
+Information gather karni padegi: ya to kisi online resource se, ya khud se, ya apne bande laga ke. Jahan station ke paas jaal zyada hai wahan badhiya, koi dikkat nahi; gaon ke beech kam jaal hai, wahan dekhna kahan tower hai.
 
 Wo information app me daalni padegi, warna app chal hi nahi sakta. Mil gayi to main ise feed kar lun, to ye precisely location bata sakta hai.
 

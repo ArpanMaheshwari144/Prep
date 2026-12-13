@@ -258,7 +258,7 @@ Upar se ranking dheere-dheere tay hoti aayegi; ho sakta Arpan ki rank thodi der 
 
 **▸ Arpan ka jawab**
 
-Teeno ka kram alag hoga: aaj koi aur upar, hafte me koi aur, all-time me koi aur. Ek-ek ka score zero karne ka koi matlab nahi. Ek alag register me rakh lo, aur kal wala register side me rakh do, phekna nahi. Priya aaj nahi khelti: agar requirement hai ki naam dikhe to 0 ke saath dikha do, nahi hai to wo aaj ke register me hi nahi.
+Teeno ka kram alag hoga: aaj koi aur upar, hafte me koi aur, all-time me koi aur. Ek-ek ka score zero karne ka koi matlab nahi. Ek alag register me rakh lo, aur kal wala register side me rakh do, phenkna nahi. Priya aaj nahi khelti: agar requirement hai ki naam dikhe to 0 ke saath dikha do, nahi hai to wo aaj ke register me hi nahi.
 
 *Technical me:* match jeeta to score teeno dabbon me jodo. "Alag register" = har din ka alag dabba, naam me tareekh (board:5-Nov, board:week-45, board:all-time). "Kal wala side me" = live Redis se TTL se hat sakta, par board history me rehta; 80 lakh ko ek-ek chhuna nahi padta.
 
@@ -292,7 +292,7 @@ Teeno ka kram alag hoga: aaj koi aur upar, hafte me koi aur, all-time me koi aur
 
 Request server tak late aayi to koi baat nahi, parchi me sab likha hai: ye is din ka contest tha, itne baje khatam hua, to usi din ke register me daalo. Jo register kar ke aaye nahi, unka 0.
 
-Beech me LeetCode crash bhi ho jaaye to parchi hamare paas hai, wapas aate hi mote register me daal do. Purana register phekna nahi, side me rakh do; Ravi ko 7 Nov ka dekhna hai to wahi register khol ke dikha do.
+Beech me LeetCode crash bhi ho jaaye to parchi hamare paas hai, wapas aate hi mote register me daal do. Purana register phenkna nahi, side me rakh do; Ravi ko 7 Nov ka dekhna hai to wahi register khol ke dikha do.
 
 Agar Ravi aaj ka (10 tarikh ka) board khol ke baitha hai, to UI pe saaf likh do "ye 10 tarikh ka contest hai, kal wale ka result is link pe".
 
@@ -399,7 +399,7 @@ Ek dabbe pe kai thappe ho sakte (Bangalore me 500 se 1,000, 10,000 se 20,000, 50
 
 **Arpan:** Maan le India se 10 lakh log. Meri rank 5,000 dekhni hai to 10 lakh me kahan dhoondhega.
 
-Isliye data aisa baanto ki dhoondhna aasaan ho (upar jaisa): dabbe score ki range se, naam bas shehar ke gole jaise, Delhi, Mumbai, Bangalore, Chennai, Darjeeling, Gujarat. Desh kai tukdon me bat gaya.
+Isliye data aisa baanto ki dhoondhna aasaan ho (upar jaisa): dabbe score ki range se, naam bas shehar ke gole jaise, Delhi, Mumbai, Bangalore, Chennai, Darjeeling, Gujarat. Desh kai tukdon me bant gaya.
 
 Har dabbe pe range ka thappa: Delhi me is range se is range tak.
 

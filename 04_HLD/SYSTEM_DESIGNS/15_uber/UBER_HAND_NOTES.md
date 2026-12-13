@@ -165,7 +165,7 @@ Ride book hui, Arpan cab me baith gaya, tab raasta thos chahiye: driver kahin au
 
 Isliye DB / Cassandra me wo rakho jo important hai. Khaali ghoomne wala aur bhara (sawari wala) driver alag: bhare ka raasta zaroori, Kafka se batch me Cassandra; khaali ka bhi chahiye to alag Cassandra, padhai ke liye.
 
-Aage Uber purane raaste padh ke ye bhi nikaal sakta: airport jaane ke 10 raste, sabse achha 9va, to zyada driver ko wahi dikhao.
+Aage Uber purane raaste padh ke ye bhi nikaal sakta: airport jaane ke 10 raaste, sabse achha 9va, to zyada driver ko wahi dikhao.
 
 *Technical me:* "jaldi ke liye parchi" = matching Redis se (abhi ki jagah, overwrite), "pakka raasta" = trip location history (Kafka -> batch -> Cassandra) for SOS / support / audit, "khaali vs bhara alag" = idle aur on-trip location alag store, "9va raasta" = purani trips se raaste ki padhai (routing / ETA).
 
@@ -271,11 +271,11 @@ BMS jaisa: 500 cab hain to 500 log andar, baaki line me, agli baari. 50 hazaar k
 
 Cab 150-200 hain, log 50-60 hazaar, to dayra badhao: 5 km ki jagah 20-30, phir 50 km; Sankey Tank, idhar-udhar door se driver bulao, aur door se aane ka kiraya badhao (aane ka + jaane ka), warna driver tel phoonk ke aayega aur Uber ka bhi bhada nahi niklega.
 
-Palace Grounds ko chhote khaano me kaato, upar ke 5 khaane ek server pe, neeche ke 5 doosre pe, taaki 50-60 hazaar ek hi server pe dhaava na bolein. Jo cab Kormangala chhod ke laut aayi wo turant phir available.
+Palace Grounds ko chhote khaano me kaato, upar ke 5 khaane ek server pe, neeche ke 5 doosre pe, taaki 50-60 hazaar ek hi server pe dhaava na bolein. Jo cab Koramangala chhod ke laut aayi wo turant phir available.
 
 Bagal wale khaane me cab khaali ghoom rahi aur Arpan ke khaane me koi nahi, to Arpan ka dayra ek khaana aur badhao.
 
-Aur sach: 50-60 hazaar ko turant cab namumkin, intezaar hoga hi, ek-do ghanta bhi; main ITPL se normal din me bhi 45 minute gola ghumte dekhta hoon.
+Aur sach: 50-60 hazaar ko turant cab namumkin, intezaar hoga hi, ek-do ghanta bhi; main ITPL se normal din me bhi 45 minute gola ghoomte dekhta hoon.
 
 *Technical me:* "server badhao" = autoscaling, "dayra badhao" = search radius badhana, "door ka kiraya" = surge pricing, "khaano me kaato, alag server" = cell / shard ke hisaab se baantna, thundering herd se bachao, "bagal ka khaana" = scatter-gather (kadam 6c), "laut ke turant available" = driver free after trip, "intezaar hoga" = NFR me saaf: bheed me turant cab ka vaada nahi.
 
@@ -389,7 +389,7 @@ Server poochh kyun raha, poochne ka mauka hi mat do. Ek aisa dabba bitha do ki R
 
 **▸ Arpan ka jawab**
 
-Jo dikhaya wahi lena meri zimmedari. 250 hi lo. Traffic me phase aur driver ki mehnat zyada lagi to rider ki marzi pe tip: 50-100 de de, na de to jitna dikhaya utna.
+Jo dikhaya wahi lena meri zimmedari. 250 hi lo. Traffic me phanse aur driver ki mehnat zyada lagi to rider ki marzi pe tip: 50-100 de de, na de to jitna dikhaya utna.
 
 *Technical me:* "jo dikhaya wahi" = upfront fare: quote ride ke saath save (lock), aakhir me wahi kaato; "zyada mehnat" = tip alag, rider ki marzi.
 
@@ -401,7 +401,7 @@ Driver 1.5 ghanta traffic me khada raha, utne me 3-4 ride kar leta ya ek airport
 
 Customer ka gussa jaayaz, use 1400 dene pade.
 
-Par aage ka traffic pehle se nahi pata, Bangalore chhota bhida shahar hai, Chandigarh jaisa khula nahi; pehle hi 1400 bol diya aur traffic laga hi nahi to bezzati, bharosa gaya, isliye frontend pe pehle nahi dikha sakte.
+Par aage ka traffic pehle se nahi pata, Bangalore chhota bhida shahar hai, Chandigarh jaisa khula nahi; pehle hi 1400 bol diya aur traffic laga hi nahi to beizzati, bharosa gaya, isliye frontend pe pehle nahi dikha sakte.
 
 Normal laal batti pe nahi badhao (30-50 second, har shahar me), thoda buffer rakho, warna log seedha auto le lenge.
 

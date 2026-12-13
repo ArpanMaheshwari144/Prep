@@ -277,7 +277,7 @@ Usne parchi dekhi, "achha ye message hai", aur 500 ko bhej diya. Ab same time pe
 
 Aadmi bolega: "ye message to abhi chala gaya yaar, ise dobara kyun bhejna, discard karo." 2, 3, 5 chhotu bhi ek saath aayein to aadmi sambhal lega, kyunki use pata hai ye message 500 logon ke paas chala gaya; dobara wali parchi phaad ke wahin phenk dega.
 
-*Technical me:* parchi = outbox ki row · bahar wala aadmi = fan-out service (group ke 500 ko bhejne wala), message ka number #980 = idempotency key, wahi number dobara aaye to discard (dedup fan-out pe). Kadam 6 wali key ki hi doosri kahani: wahan phone pe key, yahan bhejne wale aadmi pe. "Time antar" = chhotu alag-alag waqt pe utheinge, par asli bachav aadmi ka "ye chala gaya" wala check hai.
+*Technical me:* parchi = outbox ki row · bahar wala aadmi = fan-out service (group ke 500 ko bhejne wala), message ka number #980 = idempotency key, wahi number dobara aaye to discard (dedup fan-out pe). Kadam 6 wali key ki hi doosri kahani: wahan phone pe key, yahan bhejne wale aadmi pe. "Time antar" = chhotu alag-alag waqt pe uthenge, par asli bachav aadmi ka "ye chala gaya" wala check hai.
 
 
 ████████████████████████████████████████████████
@@ -307,7 +307,7 @@ Doosra aaya, same person ko ja raha aur key same hai, to mana kar do: "ye messag
 
 **▸ Arpan ka doosra jawab (round me aaya)**
 
-**Arpan:** Server dheema tha, ya mujhe laga "hi" gaya nahi, ya server ne retry kar diya, kuch bhi ho sakta hai, aur do message aa gaye. Har message ke paas ek key hogi. Server dekhega "ye 'hi' to abhi aaya tha, ye dobara kyun aa raha?" Same key hai to discard. Par main khud papa ko "hi" do baar bheju to dono jaayenge, wo theek hai; sirf retry wala dohra rukta hai.
+**Arpan:** Server dheema tha, ya mujhe laga "hi" gaya nahi, ya server ne retry kar diya, kuch bhi ho sakta hai, aur do message aa gaye. Har message ke paas ek key hogi. Server dekhega "ye 'hi' to abhi aaya tha, ye dobara kyun aa raha?" Same key hai to discard. Par main khud papa ko "hi" do baar bhejun to dono jaayenge, wo theek hai; sirf retry wala dohra rukta hai.
 
 **▸ Maan lo ulta: Ravi ke phone ka "mil gaya" kho gaya, server ne message dobara bheja.**
 
@@ -429,7 +429,7 @@ WhatsApp mujhe notification bhej ke thodi batayega ki dost online hai. Jisne Rav
 
 Jaise gaon me 500 log aur ek dukaan. Electronics ki dukaan pe nayi LED aayi, to dukaan wala 500 logon ke ghar thodi jaayega, ya bahar board laga ke raah chalte ko thodi dikhayega.
 
-Jo dukaan ke andar aaya, "aaiye sir, ye nayi LED aayi hai", usi ko dikhayega. Aur main server se baar-baar poochta nahi ki Ravi online hai. Taar to pehle se khula hai (1).
+Jo dukaan ke andar aaya, "aaiye sir, ye nayi LED aayi hai", usi ko dikhayega. Aur main server se baar-baar poochhta nahi ki Ravi online hai. Taar to pehle se khula hai (1).
 
 Maine chat kholi to bas server ko pata lag gaya, ab wo usi khule taar pe mujhe khud bata dega. Dono taraf se taar khula hai.
 

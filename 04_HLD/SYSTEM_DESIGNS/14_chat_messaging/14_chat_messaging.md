@@ -369,7 +369,7 @@ flowchart TB
 
 **Isi pe ek aur jawab (round me):**
 
-**Arpan:** Server dheema tha, ya mujhe laga "hi" gaya nahi, ya server ne retry kar diya, kuch bhi ho sakta hai, aur do message aa gaye. Har message ke paas ek key hogi. Server dekhega "ye 'hi' to abhi aaya tha, ye dobara kyun aa raha?" Same key hai to discard. Par main khud papa ko "hi" do baar bheju to dono jaayenge, wo theek hai; sirf retry wala dohra rukta hai.
+**Arpan:** Server dheema tha, ya mujhe laga "hi" gaya nahi, ya server ne retry kar diya, kuch bhi ho sakta hai, aur do message aa gaye. Har message ke paas ek key hogi. Server dekhega "ye 'hi' to abhi aaya tha, ye dobara kyun aa raha?" Same key hai to discard. Par main khud papa ko "hi" do baar bhejun to dono jaayenge, wo theek hai; sirf retry wala dohra rukta hai.
 
 ## 7. Group me "kahan?" pehle dikha, "kal party" baad me (server lagayega number)
 
@@ -564,7 +564,7 @@ har minute online / offline hote, har baar 500-500 khabar ka toofan, aur 500 me 
 screen pe dekha hi nahi. WhatsApp mujhe notification bhej ke thodi batayega ki dost online hai. Jisne Ravi ki chat
 khol rakhi hai, bas use dikhao: 500 me se 10 ne chat kholi, to 10 ko. Jaise gaon me 500 log aur ek electronics ki
 dukaan. Nayi LED aayi, to dukaan wala 500 ke ghar nahi jaata, na bahar board laga ke raah chalte ko dikhata. Jo dukaan
-ke andar aaya, "aaiye sir, ye nayi LED aayi hai", usi ko dikhata hai. Aur main server se baar-baar poochta nahi ki Ravi
+ke andar aaya, "aaiye sir, ye nayi LED aayi hai", usi ko dikhata hai. Aur main server se baar-baar poochhta nahi ki Ravi
 online hai. Taar to pehle se khula hai (kadam 1). Maine chat kholi to bas server ko pata lag gaya, ab wo usi khule
 taar pe mujhe khud bata dega. Dono taraf se taar khula hai.
 

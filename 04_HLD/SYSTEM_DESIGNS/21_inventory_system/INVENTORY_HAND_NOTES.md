@@ -226,13 +226,13 @@ Chhotu aaram se ice cream kha raha, main bhi, DB pe koi nahi ja raha.
 
 **Ek aur kahani (Nattu kaka ki parchi, Bagha):**
 
-**Arpan:** Asli ginti dukaan ke andar hai. Nattu kaka iPhone ki parchi le ke bahar khade: "stock me 3". Andar mere (Jethalal) paas phone aaya, teeno iPhone phone pe hi bik gaye, par Nattu kaka ki parchi pe ab bhi 3; koi aaya to wo bolenge "haan 3 hai, paise de do". To Bagha ko bhejunga: jaldi ja, teeno bik gaye, Nattu kaka parchi phaad ke fenk dein aur andar aa jaayein.
+**Arpan:** Asli ginti dukaan ke andar hai. Nattu kaka iPhone ki parchi le ke bahar khade: "stock me 3". Andar mere (Jethalal) paas phone aaya, teeno iPhone phone pe hi bik gaye, par Nattu kaka ki parchi pe ab bhi 3; koi aaya to wo bolenge "haan 3 hai, paise de do". To Bagha ko bhejunga: jaldi ja, teeno bik gaye, Nattu kaka parchi phaad ke phenk dein aur andar aa jaayein.
 
 **▸ Maan lo Bagha pahuncha bhi nahi, usi beech Priya ne parchi pe "3" dekh ke paise de diye (Pay dabaya)**
 
-**Arpan:** Faisla hamesha Jethalal hi karega. Nattu kaka ko pehle se bol dunga: dukaan ke andar phone aa ke iPhone bik sakta hai aur tujhe bahar pata na chale; to jab bhi koi iPhone ka hisaab karne aaye, ek baar chupchaap dukaan me phone karke pooch le, ya bahar se chilla de "seth ji, iPhone hai?". Main bolunga nahi bhai, teeno ka order ho gaya. Nattu kaka "sorry behen ji, iPhone khatam" bol ke parchi wahin phaad dega, Priya chali jaayegi, kisi ka galat iPhone book nahi.
+**Arpan:** Faisla hamesha Jethalal hi karega. Nattu kaka ko pehle se bol dunga: dukaan ke andar phone aa ke iPhone bik sakta hai aur tujhe bahar pata na chale; to jab bhi koi iPhone ka hisaab karne aaye, ek baar chupchaap dukaan me phone karke poochh le, ya bahar se chilla de "seth ji, iPhone hai?". Main bolunga nahi bhai, teeno ka order ho gaya. Nattu kaka "sorry behen ji, iPhone khatam" bol ke parchi wahin phaad dega, Priya chali jaayegi, kisi ka galat iPhone book nahi.
 
-*Technical me:* parchi = cache (Redis), Bagha = ginti badalte hi cache ko turant bata do (cache invalidation), "pehle andar pooch lo" = Pay pe asli jaanch DB me (kadam 1 ka atomic update); cache sirf dekhne ke liye.
+*Technical me:* parchi = cache (Redis), Bagha = ginti badalte hi cache ko turant bata do (cache invalidation), "pehle andar poochh lo" = Pay pe asli jaanch DB me (kadam 1 ka atomic update); cache sirf dekhne ke liye.
 
 
 ████████████████████████████████████████████████

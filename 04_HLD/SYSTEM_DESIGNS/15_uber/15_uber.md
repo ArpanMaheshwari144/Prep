@@ -452,7 +452,7 @@ flowchart TB
 ## 12. 250 dikha, 500 kate (jo dikhaya wahi + tip)
 
 Book pe ₹250 dikha, Arpan ne haan kiya. Ride ke beech surge 2 guna, aakhir me ₹500 kate. Arpan: "maine 250 dekh ke
-haan kiya tha." Jo dikhaya wahi lena meri zimmedari: 250 hi lo. Traffic me phase aur driver ki mehnat zyada lagi to
+haan kiya tha." Jo dikhaya wahi lena meri zimmedari: 250 hi lo. Traffic me phanse aur driver ki mehnat zyada lagi to
 rider ki marzi pe tip, 50-100 de de, na de to jitna dikhaya utna.
 
 **Asli naam:** jo dikhaya wahi = upfront fare: quote ride ke saath save (lock), aakhir me wahi kaato; zyada mehnat =

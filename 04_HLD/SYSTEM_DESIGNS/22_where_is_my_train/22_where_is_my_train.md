@@ -160,7 +160,7 @@ flowchart TB
 Arpan ka net band, station pe log khade, unka net chal raha. Unke app ko khabar chahiye "ye train outer pe ruki
 hai". Jio ka tower hai aur Where Is My Train alag app; Jio apne users ki information bahar share nahi karega. To train
 me aur logon ka net bhi khula hoga aur GPS bhi; 500 me se 499 ka net band nahi. Ek-do-teen aadmiyon ka bhi net on hai
-to unse location update ho jaayegi aur info pass on. Jo log is station pe app khol ke pooch rahe, unke app me update
+to unse location update ho jaayegi aur info pass on. Jo log is station pe app khol ke poochh rahe, unke app me update
 chala jaayega. Mere net band hone se farak nahi, par dekhne wale ka net on hona chahiye, kyunki update push hoga.
 
 **Asli naam:** tower ka data operator ke paas, bahar nahi aata. Khabar = train me jinka net chalu, unka app server ko

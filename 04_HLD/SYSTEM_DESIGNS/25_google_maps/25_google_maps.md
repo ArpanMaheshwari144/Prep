@@ -99,7 +99,7 @@ API     POST /route                 -> { from: (lat, long), to: (lat, long) }
 
 Maps ke liye Bangalore ek graph hai: har chauraha ek node, do chauraahon ke beech ka sadak ka tukda ek edge, aur edge ka
 wazan = us tukde pe lagne wala WAQT (doori nahi; jam me 1 km bhi 20 min). Seedha Dijkstra Whitefield se paani ki tarah
-chaaron taraf failta hai, ulti disha (Hoskote) bhi, aur tab rukta hai jab Wilson Garden mile. Delhi se Mumbai maango to aadha
+chaaron taraf phailta hai, ulti disha (Hoskote) bhi, aur tab rukta hai jab Wilson Garden mile. Delhi se Mumbai maango to aadha
 Bharat. Crore log ek saath = Maps load hi hota rahega (S aur L dono toote).
 
 Zindagi me tu har gali nahi sochta: ghar ki gali -> bada road -> Old Airport Road -> Richmond Road -> Wilson Garden ki gali.

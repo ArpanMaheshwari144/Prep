@@ -134,7 +134,7 @@ To file main nahi leta, use parchi deta hoon jisme sab likha hai: parchi le ke b
 
 ████████████████████████████████████████████████
 
-**2. Video storage me aa gayi. Ab 360p, 720p, 1080p, 4K banana hai. Ek machine poori video ek-ek quality me bana rahi, 3 ghante lag rahe, subscribers pooch rahe "video kab?".**
+**2. Video storage me aa gayi. Ab 360p, 720p, 1080p, 4K banana hai. Ek machine poori video ek-ek quality me bana rahi, 3 ghante lag rahe, subscribers poochh rahe "video kab?".**
 
 **▸ Arpan ka jawab**
 
@@ -244,7 +244,7 @@ Ek aadmi roz wahi kitaab padhne aata, main har baar andar se laane jaata; to tho
 
 **▸ Maan lo Ravi metro me mobile data pe hai, 1.5 GB ka pack. Zyadatar reels 1 second me skip karta, par app har baar aage ki 5 reels poori, achhi quality me utaar raha. Shaam 4 baje pack khatam.**
 
-**Arpan:** Dekho uska net kaisa hai. Net itna badiya nahi chal raha to reels kam quality ki laao, faltu me zyada quality kyun; 240p bahut hai.
+**Arpan:** Dekho uska net kaisa hai. Net itna badhiya nahi chal raha to reels kam quality ki laao, faltu me zyada quality kyun; 240p bahut hai.
 
 Net slow to pehle thodi blur dikhegi; net theek chala to saaf. Net ke hisaab se 240p, 480p ya 1080p.
 

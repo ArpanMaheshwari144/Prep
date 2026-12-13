@@ -298,7 +298,7 @@ purani ginti chalti hai (NFR C), asli jaanch Pay pe DB me (kadam 1).
 **Ek aur kahani (Nattu kaka ki parchi, Bagha):** asli ginti dukaan ke andar. Nattu kaka bahar parchi le ke khade "stock
 me 3"; andar Jethalal ke phone pe teeno bik gaye. Jethalal Bagha ko bhejta: Nattu kaka parchi phaad ke andar aa jaayein.
 Bagha pahunche usse pehle Priya ne parchi dekh ke paise de diye? Faisla hamesha Jethalal ka: Nattu kaka ko pehle se
-bola hai ki bechne se pehle ek baar andar pooch le "seth ji, iPhone hai?". Jawab "nahi" -> "sorry, khatam", parchi phaad
+bola hai ki bechne se pehle ek baar andar poochh le "seth ji, iPhone hai?". Jawab "nahi" -> "sorry, khatam", parchi phaad
 do, kisi ka galat iPhone book nahi.
 **Asli naam:** parchi = cache (Redis), Bagha = ginti badalte hi cache theek karo (cache invalidation), "andar pooch lo"
 = Pay pe asli jaanch DB me (kadam 1 ka atomic update); cache sirf dekhne ke liye.

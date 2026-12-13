@@ -376,11 +376,11 @@ flowchart TB
     style SL fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 7b. Rollback me bhi pech, ghadi me bhi (Apple store jaisa sale gate)
+## 7b. Rollback me bhi pench, ghadi me bhi (Apple store jaisa sale gate)
 
 (Normal cart pe kadam 6 wahi: ginti pay pe. Sirf sale wale item pe gate ginti pehle kaatta, isliye yahan ghadi aur wapas jodna.)
 
-Rollback me bhi pech hai aur 10 minute wale me bhi, to koi screwdriver? Apple store dekho: 500 iPhone, bahar 3000
+Rollback me bhi pench hai aur 10 minute wale me bhi, to koi screwdriver? Apple store dekho: 500 iPhone, bahar 3000
 log. Jitne phone utne log andar, baaki bahar. Kisi ka card decline hua ya koi chala gaya to agla batch bulao, jitne
 bache utne. 3000 ko andar bula ke kya fayda. App pe poora app to rok nahi sakte, aata-daal wale bhi hain. To ghee ke
 liye ek alag counter lagao: sale wala maal us gate se guzrega, normal checkout chalta rahega. Us counter se sirf 500

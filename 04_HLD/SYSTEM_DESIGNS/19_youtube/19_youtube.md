@@ -161,7 +161,7 @@ flowchart TB
     style S fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 2. Ek machine, 3 ghante, subscribers pooch rahe "video kab?" (tod ke kai log, chhoti quality pehle)
+## 2. Ek machine, 3 ghante, subscribers poochh rahe "video kab?" (tod ke kai log, chhoti quality pehle)
 
 Video storage me aa gayi. Ab use 360p, 720p, 1080p aur 4K me banana hai, taaki har phone aur net pe chale. Ek machine
 poori video ek-ek quality me bana rahi hai, 3 ghante lag rahe hain. Ye isliye hua kyunki saara kaam ek ke sar pe hai. To

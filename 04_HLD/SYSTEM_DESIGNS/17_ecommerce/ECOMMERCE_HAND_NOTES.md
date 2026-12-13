@@ -326,7 +326,7 @@ Par 3000 ko PSP pe jaane hi mat do: 500 hai to 500 ko andar lao, PSP pe 500 requ
 
 ████████████████████████████████████████████████
 
-**7b. Rollback me bhi pech, 10 minute wale me bhi pech. Koi screwdriver?**
+**7b. Rollback me bhi pench, 10 minute wale me bhi pech. Koi screwdriver?**
 (Yahan se sale ka maal ghee ki jagah iPhone: mausi ke mart me Diwali sale pe 500 iPhone aaye, Apple store jaisa, bahar 3000 log. Ghee ho ya iPhone, baat wahi: maal kam, log zyada.)
 
 **▸ Arpan ka jawab**
@@ -457,7 +457,7 @@ PSP 2 minute baad bole paisa kat gaya, to ek alag column me likho kitni der me k
 
 **▸ Arpan ka jawab**
 
-A, B, C teen hamare paas hain, to do me likho, do se hi poochho: kuch bhi likha to main 2 me likhunga, A aur B me; padhte waqt B aur C se poochunga, hamesha 2 pe, koi na koi common.
+A, B, C teen hamare paas hain, to do me likho, do se hi poochho: kuch bhi likha to main 2 me likhunga, A aur B me; padhte waqt B aur C se poochhunga, hamesha 2 pe, koi na koi common.
 
 Tune B aur C dono maar di, A akeli reh gayi; Rahul ki ek almari haan bol sakti, par condition poori nahi ho rahi. Ek raasta: B aur C ki ek copy bana do, A ki copy, B ki copy, sabki copy, to koi mar bhi jaaye to peeche chalta rahe.
 
