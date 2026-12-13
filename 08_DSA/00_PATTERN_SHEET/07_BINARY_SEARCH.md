@@ -1430,18 +1430,15 @@ int splitArray(vector<int> &nums, int k) {
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: HALF-DISCARD  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): FIND PEAK, mid ko mid + 1 se milao (chadhai / utraai) ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find Peak Element -> Single Element in Sorted Array.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: mid aur mid + 1 ki tulna, chadhai pe right, utraai pe left.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > peak     if (nums[mid] < nums[mid + 1])   low = mid + 1;   else if (nums[mid] > nums[mid + 1])
 >          high = mid;
-> single   if (mid % 2 == 0)   if (nums[mid] == nums[mid - 1])   high = mid - 1;   else
->          low = mid + 1;
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ FIND PEAK ELEMENT (LC-162)
 
@@ -1560,6 +1557,16 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 <p align="center">████████████████</p>
 
 <br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): SINGLE ELEMENT, mid % 2 se jodi ka saathi ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: mid even ya odd dekh ke uska jodidaar kidhar hona chahiye, wahi aadha phenko.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> single   if (mid % 2 == 0)   if (nums[mid] == nums[mid - 1])   high = mid - 1;   else
+>          low = mid + 1;
+> ```
 
 ### ▸ SINGLE ELEMENT IN SORTED ARRAY (LC-540)
 
@@ -1701,11 +1708,10 @@ int singleNonDuplicate(vector<int> &nums) {
 
 
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: HALF-DISCARD  ────────────</b></p>
+<br>
 
-<br>
-<br>
-<br>
+<p align="center">████████████████</p>
+
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
