@@ -49,28 +49,38 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index:  0  1  2
-> nums :  1  2  1
+> nums :  1   7   3   6   5   6
 > ```
 >
-> **Sawaal:** wo pehla index jiske LEFT ke saare numbers ka jod = RIGHT ke saare numbers ka jod. Us index ka apna number kisi taraf nahi gina jaata. Na mile to -1.
-> Jawab 1 hona chahiye: index 1 (2) pe left 1, right 1.
+> **Aankh se dekh, wo pehla index jiske left ka jod = right ka jod (khud kisi taraf nahi):**
 >
-> **Chal, saath chalte hain.** Pehle poore array ka jod likh: 4. Ab har index pe left ka jod aur right ka jod.
+> ```
+> index 3 (6):  left 1 + 7 + 3 = 11,  right 5 + 6 = 11   -> jawab 3
+> ```
 >
-> **index 0:** left me koi nahi: 0. Right: 2 + 1 = 3. Barabar nahi.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **index 1:** left: 1. Right: 1. Barabar, jawab 1.
-> Right ko har baar gin-gin ke nikaala. Poora jod 4, left 1, aur khud 2: inse right seedha kaise niklega?
-> Aur index 1 pe check se PEHLE 2 ko left me jod deta to left kitna aata, barabar milta?
+> ```
+> pehle poora jod:  1 + 7 + 3 + 6 + 5 + 6 = 28
+> i = 0   aaya 1   left 0   right 27   barabar ? nahi
+> i = 1   aaya 7   left 1   right 20   barabar ? nahi
+> ```
 >
-> **Dekha?** Har index pe ek hi sawaal: left ka jod kitna, right ka kitna.
-> Left chalte-chalte kaise banega, aur khud wala number usme kab judega, check se pehle ya baad? `[1, 2, 3]` pe kya lautaoge?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Right ko har index pe gin-gin ke nikaala? Poora jod 28, left, aur khud: inse right kaise banega?
+> 2. i = 1 pe left 1 hai, 8 nahi: 7 left me kab judega, check se pehle ya baad? `[2, 1, -1]` pe pehle jodta to kya aata?
 >
-> **Ab code likh, neeche wale code se mila.**
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **left chalta jod, 0 se shuru:** index 0 ke left me koi nahi.
+> - **right = total - left - khud:** right ka alag loop nahi.
+> - **`leftSum += nums[i]` check ke BAAD:** khud kisi taraf nahi gina jaata. Pehle jodta to `[2, 1, -1]` pe -1 aata (sahi 0).
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -122,30 +132,38 @@ upar PIVOT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana:
+> **Arpan bhai, sab bhool ja. Copy pe likh (bhaag `/` mana):**
 >
 > ```
-> index:  0  1  2
-> nums :  2  3  4
+> nums :  1   2   3   4
 > ```
 >
-> **Sawaal:** har index pe baaki SAARE numbers ka guna (khud ko chhod ke). Bhaag (/) lagana mana.
-> Jawab `[12, 8, 6]` hona chahiye: index 0 pe 3 x 4, index 1 pe 2 x 4, index 2 pe 2 x 3.
+> **Aankh se dekh, har index pe baaki sabka guna:**
 >
-> **Chal, saath chalte hain.** Har index pe LEFT walon ka guna aur RIGHT walon ka guna alag likh.
+> ```
+> 1 -> 2 x 3 x 4 = 24    2 -> 1 x 3 x 4 = 12    3 -> 1 x 2 x 4 = 8    4 -> 1 x 2 x 3 = 6
+> ```
 >
-> **index 0:** left me koi nahi: guna kitna maanoge? Right: 3 x 4 = 12. Jawab 12.
+> **Ab code ki tarah ek-ek karke chal (left se, prod = 1):**
 >
-> **index 1:** left: 2. Right: 4. Jawab 8.
+> ```
+> i = 0   aaya 1   left[0] = 1 likho      -> prod = 1 x 1 = 1
+> i = 1   aaya 2   left[1] = 1 likho      -> prod = 1 x 2 = 2
+> i = 2   aaya 3   left[2] = 2 likho      -> prod = 2 x 3 = 6
+> ```
 >
-> **index 2:** left: 2 x 3 = 6. Right me koi nahi. Jawab 6.
-> Left ka guna chalte-chalte banta: index 1 ka left 2, index 2 ka 2 x 3. Index 1 ka apna 3 kab guna karoge, left likhne se pehle ya baad?
-> Right peeche se chalaoge: shuru me guna kitna hona chahiye? Left wala bacha guna saath le gaye to index 2 ka right kitna aata?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. i = 1 pe pehle prod *= 2 karta, phir likhta, to left[1] kitna aata? Sahi hai?
+> 2. Right walon ka guna kis disha se chaloge, aur prod kis number se shuru hoga?
 >
-> **Dekha?** Har index pe ek hi sawaal: left ka guna kitna, right ka kitna, phir dono ka guna.
-> Dono chalte-chalte kaise banaoge, kitne loop, kis disha me?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **do pass:** left -> right me left guna, right -> left me right guna, `ans = left x right`.
+> - **ASSIGN PEHLE, UPDATE BAAD:** warna khud bhi guna me aa jaata.
+> - **right pass se pehle `prod = 1`:** left pass ka bacha 24 saath mat le jao.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -217,29 +235,37 @@ vector<int> productExceptSelf(vector<int> &nums) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye gain ka array bana (har number = agle point tak altitude kitni badhi (+) ya ghati (-)):
+> **Arpan bhai, sab bhool ja. Copy pe likh (cyclist altitude 0 se shuru):**
 >
 > ```
-> index:  0   1
-> gain : -2  -3
+> gain :  -5   1   5   0   -7
 > ```
 >
-> **Sawaal:** cyclist altitude 0 se shuru karta. Har point pe altitude = pichhli altitude + gain. Raste me sabse unchi altitude kitni thi?
-> Jawab 0 hona chahiye: shuru wala point hi sabse uncha.
+> **Aankh se dekh, raste me sabse unchi altitude:**
 >
-> **Chal, saath chalte hain.** Har point ki altitude likhta ja.
+> ```
+> 0 -> -5 -> -4 -> 1 -> 1 -> -6      sabse unchi 1
+> ```
 >
-> **shuru:** altitude 0.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **index 0:** gain -2. Altitude -2.
+> ```
+> shuru           altitude 0
+> i = 0   gain -5   altitude 0 + (-5) = -5
+> i = 1   gain 1    altitude -5 + 1 = -4
+> ```
 >
-> **index 1:** gain -3. Altitude -5.
-> Sabse unchi kaunsi thi? Shuru wala 0 gina? Sabse unchi ko tu kis number se shuru karta, INT_MIN se? Tab jawab kya aata?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Sabse unchi ko kis number se shuru karoge? Saare gain minus hote (`[-4, -3, -2, -1]`) aur INT_MIN se shuru kiya, to jawab kya aata, sahi kya?
+> 2. Altitude yaad rakhne ko array chahiye, ya kuch aur?
 >
-> **Dekha?** Har index pe altitude = pichhli + gain: ye kaunsa chalta hua jod hai?
-> Sabse unchi wali ginti me shuru ka point kaise aayega?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **ek chalta jod:** `sum += gain[i]`, array nahi.
+> - **`maxi = 0`:** shuru ki altitude 0 bhi ek point hai; sab minus ho to jawab 0.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -304,34 +330,41 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, k = 3:
+> **Arpan bhai, sab bhool ja. Copy pe likh, k = 3:**
 >
 > ```
-> index:  0   1  2
-> nums :  2  -3  1
+> nums :  1   2   3
 > ```
 >
-> **Sawaal:** kitne lagaataar subarray hain jinka jod k se POORA kat jaaye (jod % k == 0; jod 0 bhi chalega). Number minus bhi ho sakte. Jawab = ginti.
-> Jawab 2 hona chahiye: `[-3]` (index 1) aur `[2, -3, 1]` (index 0-2, jod 0).
+> **Aankh se dekh, kaunse subarray ka jod 3 se poora kat-ta:**
 >
-> **MATHS (pattern nahi, pehle se pata):** bacha hamesha 0 se k-1: `(x % k + k) % k`.
-> C++ me `-1 % 3` = -1 deta; fix se `(-1 + 3) % 3` = 2 (-1 aur 2, dono 3 ke guna se utne hi door).
+> ```
+> [3]     [1, 2]     [1, 2, 3]     -> 3
+> ```
 >
-> **Chal, saath chalte hain.** Shuru se jod likhta ja, aur har jod ka 3 wala bacha (MATHS wala).
+> **MATHS (pattern nahi, pehle se pata):** bacha hamesha 0 se k-1: `(x % k + k) % k`. C++ me `-1 % 3` = -1, fix se 2.
 >
-> **index 0:** jod 2, bacha 2. Abhi koi subarray nahi kata.
+> **Ab code ki tarah ek-ek karke chal (shuru se jod, uska bacha):**
 >
-> **index 1:** jod -1, bacha 2. Arre, `[-3]` khud 3 se kat-ta hai. Pichhla jod 2 tha, ab -1: farak -3, yahi subarray.
-> Dono ke bache dekh: kya dikha?
+> ```
+> i = 0   aaya 1   jod 1   bacha 1
+> i = 1   aaya 2   jod 3   bacha 0   [1, 2] kata
+> i = 2   aaya 3   jod 6   bacha 0   -> ye bacha i = 1 pe bhi tha!
+> ```
 >
-> **index 2:** jod 0, bacha 0. Poora `[2, -3, 1]` kat-ta hai, shuru se, peeche kuch nahi chhoda.
-> Is bache 0 jaisa bacha peeche kab tha?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. "Ye bacha peeche kitni baar aaya": ye kis DS me rakhoge?
+> 2. i = 2 pe teen me se do kat-te hain (`[3]`, `[1, 2, 3]`), par bacha 0 peeche ek hi baar aaya. Doosra kahan se ginoge? Aur i = 1 pe `[1, 2]` kaise gina?
 >
-> **Dekha?** Har index pe ek hi sawaal: abhi ke bache jaisa bacha peeche kitni baar aaya.
-> Aisa kaunsa DS jo "bacha" aur "wo kitni baar aaya" dono rakh le? Index 2 wala shuru ka 0 bhi us DS me kaise aayega?
-> Aur bacha seedha `sum % k` se nikaala to index 1 pe C++ kya deta, index 0 ke 2 se milta?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **map<bacha, kitni baar>:** do jod ka bacha same = beech ka subarray k se kata.
+> - **`mp[0] = 1`:** shuru se poora kata wala subarray (khaali shuru ka bacha 0).
+> - **jod ka bacha, `A[i]` ka nahi:** subarray lagaataar hai, do jod ka farak = wahi subarray.
+> - **`count += mp[rem]` PEHLE, phir `mp[rem]++`.**
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -390,34 +423,41 @@ upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, k = 6:
+> **Arpan bhai, sab bhool ja. Copy pe likh, k = 6:**
 >
 > ```
-> index:  0  1  2
-> nums :  4  2  6
+> nums :  4   2   2   6   4
 > ```
 >
-> **Sawaal:** kitne lagaataar subarray hain jinke saare numbers ka XOR theek k ho. Jawab = ginti.
-> Jawab 2 hona chahiye: `[4, 2]` (index 0-1) aur `[6]` (index 2).
+> **Aankh se dekh, kaunse subarray ka XOR theek 6:**
 >
-> **MATHS (pattern nahi, pehle se pata):** `x ^ x = 0`, aur `a ^ b = k` ho to `a = b ^ k`.
-> 4 ^ 2 = 6 -> 4 = 2 ^ 6.
+> ```
+> [4, 2]     [2, 2, 6]     [6]     [4, 2, 2, 6, 4]     -> 4
+> ```
 >
-> **Chal, saath chalte hain.** Shuru se XOR likhta ja.
+> **MATHS (pattern nahi, pehle se pata):** `x ^ x = 0` (same number khud se kat jaata), aur `a ^ b = k` ho to `a = b ^ k`.
 >
-> **index 0:** XOR 4. Abhi koi subarray k nahi bana.
+> **Ab code ki tarah ek-ek karke chal (shuru se XOR):**
 >
-> **index 1:** XOR 4 ^ 2 = 6. Arre, 6 = k! Subarray `[4, 2]` mil gaya.
-> Ye shuru se poora hai, yaani peeche kuch nahi hataya: peeche ka XOR **0** tha, tabhi poora 6 bana.
+> ```
+> i = 0   aaya 4   xor 4
+> i = 1   aaya 2   xor 4 ^ 2 = 6   = k ! [4, 2] mila (peeche ka xor 0 tha)
+> i = 2   aaya 2   xor 6 ^ 2 = 4   (phir 4: beech wala [2, 2] kat gaya)
+> ```
 >
-> **index 2:** XOR 6 ^ 6 = 0. Ab `[6]` ka XOR bhi k hai.
-> Abhi ke 0 me se peeche ka kaunsa XOR hatao (MATHS wala) ki 6 bache? Wo pehle kabhi aaya tha? Kis index pe?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. i = 3 pe 6 aaya, xor 2. Peeche ka kaunsa XOR hatao ki 6 bache (`2 ^ k`)? Wo peeche kitni baar aaya, aur kaunse subarray bane?
+> 2. "Peeche wo XOR kitni baar aaya": kis DS me? Aur i = 1 wala peeche ka 0 us DS me kahan se aayega?
 >
-> **Dekha?** Har index pe ek hi sawaal: abhi ke XOR me se peeche ka kaunsa XOR hatao ki k bache, aur wo peeche kitni baar aaya.
-> Count nikaalna hai, to aisa kaunsa DS jo "XOR" aur "wo kitni baar aaya" dono rakh le?
-> Index 1 wala **0** bhi us DS me kaise aayega? Aur abhi wala XOR DS me PEHLE daal ke dhoondha to `[5]`, k = 0 pe kya milta?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **map<xor, kitni baar>:** abhi ^ peeche = beech ka XOR (common hissa `x ^ x = 0` se kata).
+> - **dhoondo `xorr ^ k`:** wahi peeche ka XOR jo chahiye.
+> - **`mp[0] = 1`:** shuru se poora wala subarray.
+> - **lookup PEHLE, `mp[xorr]++` BAAD:** `[5]`, k = 0 pe pehle daalta to khud se juda, 1 galat ginta.
+>
+> </details>
 
 <details><summary>x ^ x = 0 (dry run ke baad khol)</summary>
 
@@ -528,32 +568,39 @@ answer = 4
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, K = 3:
+> **Arpan bhai, sab bhool ja. Copy pe likh, K = 3:**
 >
 > ```
-> index:  0  1  2  3
-> arr  :  2  3  4  3
+> arr :  8   2   1   3   4   5   1   10
 > ```
 >
-> **Sawaal:** kitne lagaataar subarray hain jinka sabse BADA number theek K ho (na zyada, na kam). Jawab = ginti.
-> Jawab 3 hona chahiye: `[2, 3]` (index 0-1), `[3]` (index 1), `[3]` (index 3).
+> **Aankh se dekh, kaunse subarray ka sabse bada theek 3:**
 >
-> **Chal, saath chalte hain.** Har index pe dekh: yahan KHATAM hone wale kaun se subarray hain jinka max theek 3 hai.
+> ```
+> [2, 1, 3]     [1, 3]     [3]     -> 3
+> ```
 >
-> **index 0:** 2. `[2]` ka max 2. Kuch nahi.
+> **Ab code ki tarah ek-ek karke chal (har index = subarray yahan KHATAM):**
 >
-> **index 1:** 3. `[3]`, `[2, 3]`: dono ka max 3. 2 mile.
+> ```
+> i = 0       aaya 8      8 > 3 -> WALL (deewar)                count 0
+> i = 1, 2    aaye 2, 1   3 abhi aaya hi nahi                   count 0
+> i = 3       aaya 3      [3], [1, 3], [2, 1, 3] theek, 8 ke paar nahi   count 3
+> ```
 >
-> **index 2:** 4. 4 > 3: jis subarray me 4 aaya, uska max 3 reh hi nahi sakta. Kuch nahi. Ye DEEWAR hai.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. i = 3 pe 3 kin do cheezon se nikla? Unka number yaad rakhoge ya index?
+> 2. i = 4 pe 4 aaya: un do ko seedha ghataya to kya aata? Jodne se pehle kya dekhoge?
 >
-> **index 3:** 3. `[3]` theek. `[4, 3]` nahi, `[3, 4, 3]` nahi, `[2, 3, 4, 3]` nahi. 1 mila.
-> Index 1 pe shuru 0 ya 1 se ho sakta tha, index 3 pe sirf 3 se. Shuru kis cheez pe ruka, aur kahan tak gaya? Ye ginti kin do cheezon se niklegi? Unka number yaad rakhoge ya index?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har index pe ek hi sawaal: yahan khatam hone wale kitne subarray deewar ke paar nahi gaye aur 3 tak pahunche.
-> Index 2 pe deewar abhi aayi, aakhri 3 uske pehle: dono ko seedha ghataya to kya juda? Jodne se pehle kya dekhna? Kram kya: pehle jodna, ya pehle yaad rakhna?
-> Array 1 lakh lamba, saare number K: ginti kitni badi, `int` me aayegi?
+> - **K se bada = DEEWAR:** `lastWall` = aakhri index jahan `> K`, `lastK` = aakhri index jahan `== K`, dono -1 se.
+> - **pehle update, phir `if (lastK > lastWall) count += lastK - lastWall`:** i = 4 pe 3 - 4 = -1, guard bina minus judta.
+> - **`long long count`:** saare K ho to ginti n²/2.
+> - **simple scan:** SW / stack / PQ nahi.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -621,28 +668,40 @@ upar / pichhle hisse ke MEETING ROOMS II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** n = 3 flights (1, 2, 3), bookings: `[[1, 2, 10], [2, 3, 5]]`
+> **Arpan bhai, sab bhool ja. Copy pe likh, n = 5 flights (1 se 5):**
 >
 > ```
-> flight :  1   2   3
+> bookings :  [1, 2, 10]   [2, 3, 20]   [2, 5, 25]      (first se last tak, DONO shamil)
 > ```
 >
-> **Sawaal:** har booking [first, last, seats] = flight first se last tak (DONO shamil) har flight me itni seats book. Saari bookings ke baad har flight ki kul seats ka array.
-> Jawab `[10, 15, 5]` hona chahiye: flight 1 me 10, flight 2 me 10 + 5, flight 3 me 5.
+> **Aankh se dekh, har flight ki kul seats:**
 >
-> **Chal, saath chalte hain.** Har booking pe poori range mat bhar: sirf nishaan laga ki asar kahan shuru hua, kahan khatam. Phir flight 1 se chalta jod.
+> ```
+> flight 1 -> 10   flight 2 -> 10 + 20 + 25 = 55   flight 3 -> 20 + 25 = 45   flight 4, 5 -> 25
+> ```
 >
-> **booking [1, 2, 10]:** flight 1 pe +10. Asar flight 2 tak.
+> **Ab code ki tarah ek-ek karke chal (poori range mat bhar, sirf shuru pe nishaan, phir chalta jod):**
 >
-> **booking [2, 3, 5]:** flight 2 pe +5. Asar flight 3 tak.
+> ```
+> booking [1, 2, 10]   flight 1 pe +10
+> booking [2, 3, 20]   flight 2 pe +20
+> booking [2, 5, 25]   flight 2 pe +25
+> chalta jod           flight 1 = 10,  flight 2 = 55,  flight 3 = 55 ?  (sahi 45)
+> ```
 >
-> **chalta jod:** flight 1: 10. Flight 2: 10 + 5 = 15. Flight 3: pehli booking ka 10 abhi bhi jod me baitha hai.
-> Wo 10 flight 3 me tha? Pehli booking ka minus kis flight pe lagana tha, 2 pe ya 3 pe? Doosri booking ka minus kahan gaya?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Flight 3 me pehli booking ka 10 kyun aa gaya? Uska minus kis flight pe lagaoge, 2 pe ya 3 pe? Aur 20 wali ka?
+> 2. 25 wali booking flight 5 tak hai: uska minus kahan jaayega, aur nishaan wali cheez kitni badi honi chahiye?
 >
-> **Dekha?** Har booking pe ek hi sawaal: asar kahan shuru, kahan khatam, aur minus theek kis flight pe.
-> Nishaan kis cheez me rakhoge, aur wo kitni badi ho ki aakhri flight ki booking ka minus bhi samaye?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **diff array:** `diff[start] += count`, `diff[end + 1] -= count` (last bhi shamil, isliye AGLE se hatao).
+> - **size `n + 2`:** end + 1 sabse bada n + 1.
+> - **chalta jod `i = 1` se `n` tak = jawab:** flight 1 se shuru, `diff[0]` me kuch nahi jaata.
+> - **line sweep se rishta (Arpan, 19-Sep):** "same line sweep hai, bas wahan map tha yahan array, wahan end tha yahan end + 1".
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
