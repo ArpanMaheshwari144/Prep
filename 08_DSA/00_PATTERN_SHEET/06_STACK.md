@@ -152,19 +152,21 @@ DRY-RUN [2,1,2,4,3]:
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums :  4   5   2   10   8
 > ```
 >
-> **Aankh se dekh, har number ke RIGHT me pehla bada:**
+> **▸ AANKH SE DEKH** (har number ke RIGHT me pehla bada)
 >
 > ```
 > 4 -> 5      5 -> 10      2 -> 10      10 -> -1      8 -> -1
 > ```
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > i = 0   aaya 4    jawab abhi nahi dikha              -> 4 rakh lo        rakhe: 4
@@ -173,8 +175,7 @@ DRY-RUN [2,1,2,4,3]:
 > i = 3   aaya 10   10 > 2 ? haan  -> 2 ka jawab 10    -> 2 hata do        rakhe: 5
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. 2 hata, aur wo sabse baad me rakha tha. Rakhe huon ko kis DS me rakhoge?
 > 2. DS me number rakhoge ya index? (jawab `ans` me kahan likhoge?)
 >
@@ -265,19 +266,21 @@ upar NEXT GREATER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > temps :  73   74   75   71   69   72   76   73
 > ```
 >
-> **Aankh se dekh, har din ke baad kitne din me pehla GARAM din:**
+> **▸ AANKH SE DEKH** (har din ke baad kitne din me pehla GARAM din)
 >
 > ```
 > 73 -> 1   74 -> 1   75 -> 4   71 -> 2   69 -> 1   72 -> 1   76 -> 0   73 -> 0
 > ```
 >
-> **Ab code ki tarah chal (upar NEXT GREATER jaisa):**
+> **▸ CODE KI TARAH CHAL** (upar NEXT GREATER jaisa)
 >
 > ```
 > i = 0   aaya 73                                   -> din 0 rakh lo    rakhe: 0
@@ -285,8 +288,7 @@ upar NEXT GREATER ka bhai.
 > i = 2   aaya 75   75 > 74 ? haan -> din 1 ka jawab 2 - 1 = 1 -> din 1 hata, din 2 rakh   rakhe: 2
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. NEXT GREATER se kya badla: `ans` me garmi likhi ya kuch aur?
 > 2. Rakhe me taapmaan rakha ya din (index)? Kyun?
 > 3. Jise kabhi garam din na mile, uske `ans` me kya?
@@ -388,19 +390,21 @@ upar NEXT GREATER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (array GOL hai, aakhri ke baad phir index 0):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (array GOL hai, aakhri ke baad phir index 0)
 >
 > ```
 > nums :  1   2   1
 > ```
 >
-> **Aankh se dekh, har number ka agla BADA (ghoom ke bhi):**
+> **▸ AANKH SE DEKH** (har number ka agla BADA, ghoom ke bhi)
 >
 > ```
 > 1 -> 2      2 -> -1      1 -> 2   (ghoom ke index 1 ka 2)
 > ```
 >
-> **Ab code ki tarah chal:**
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > i = 0   aaya 1                                    -> rakh lo          rakhe: 1
@@ -409,8 +413,7 @@ upar NEXT GREATER ka bhai.
 > loop khatam. aakhri 1 ka jawab 2 hai, par wo shuru me (index 1) baitha. 1 abhi bhi rakhe me.
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. Loop kab tak chalaoge ki aakhri 1 ko 2 dikhe?
 > 2. i = 4 pe array ka asli index kaise nikaaloge? Rakhe me i daaloge ya asli index?
 > 3. `ans` kitne khaane ka?
@@ -498,19 +501,21 @@ upar NEXT GREATER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums :  4   5   2   10   8
 > ```
 >
-> **Aankh se dekh, har number ke RIGHT me pehla CHHOTA:**
+> **▸ AANKH SE DEKH** (har number ke RIGHT me pehla CHHOTA)
 >
 > ```
 > 4 -> 2      5 -> 2      2 -> -1      10 -> 8      8 -> -1
 > ```
 >
-> **Ab code ki tarah chal (upar NEXT GREATER jaisa):**
+> **▸ CODE KI TARAH CHAL** (upar NEXT GREATER jaisa)
 >
 > ```
 > i = 0   aaya 4                                    -> rakh lo          rakhe: 4
@@ -519,8 +524,7 @@ upar NEXT GREATER ka bhai.
 >                  2 < 4 ? haan -> 4 ka jawab 2     -> hata do          rakhe: 2
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. NEXT GREATER ke code me kaunsi ek cheez ulti hui?
 > 2. Aage 10 aur 8 chala: 8 aaya to 10 hata, 2 kyun nahi hata? Loop khatam pe rakhe me kaun bache, unka jawab kya?
 >
@@ -599,19 +603,21 @@ upar NEXT SMALLER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums :  4   5   2   10   8
 > ```
 >
-> **Aankh se dekh, har number ke LEFT (peeche) me pehla CHHOTA:**
+> **▸ AANKH SE DEKH** (har number ke LEFT, peeche, me pehla CHHOTA)
 >
 > ```
 > 4 -> -1      5 -> 4      2 -> -1      10 -> 2      8 -> 2
 > ```
 >
-> **Ab upar NEXT SMALLER ka code jaisa ka taisa chala ke dekh:**
+> **▸ CODE KI TARAH CHAL** (upar NEXT SMALLER ka code jaisa ka taisa chala ke dekh)
 >
 > ```
 > i = 0   aaya 4                                    -> rakh lo          rakhe: 4
@@ -621,8 +627,7 @@ upar NEXT SMALLER ka bhai.
 >
 > Par 2 to 5 ke RIGHT me hai. 5 ka sahi jawab 4 hai. Gadbad yahin hai.
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. Jawab dene wala naya number kis taraf se aana chahiye?
 > 2. To loop kis taraf chalaoge? Us taraf se chala ke `[-1, 4, -1, 2, 2]` aaya?
 >
@@ -723,20 +728,22 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (do kaam: nextSmaller aur prevGreater):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (do kaam: nextSmaller aur prevGreater)
 >
 > ```
 > nums :  1   3   2
 > ```
 >
-> **Aankh se dekh:**
+> **▸ AANKH SE DEKH**
 >
 > ```
 > nextSmaller (RIGHT me pehla chhota) :   1 -> -1     3 -> 2      2 -> -1
 > prevGreater (LEFT me pehla bada)    :   1 -> -1     3 -> -1     2 -> 3
 > ```
 >
-> **Upar ka dhaancha wahi hai. Har function me sirf do cheez tay karni hain: disha aur shart.**
+> **▸ CODE KI TARAH CHAL** Upar ka dhaancha wahi hai. Har function me sirf do cheez tay karni hain: disha aur shart.
 > Ye table copy pe bhar:
 >
 > ```
@@ -745,8 +752,7 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 > prevGreater    ______              ______
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. Jawab RIGHT se chahiye to naya number kahan se aayega? LEFT se chahiye to?
 > 2. `[2, 2]` pe prevGreater: doosre 2 ka jawab pehla 2 hai?
 >
@@ -871,7 +877,9 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (har number = ek bar ki oonchai, har bar 1 chauda):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (har number = ek bar ki oonchai, har bar 1 chauda)
 >
 > ```
 > heights :  2   1   5   6   2   3
@@ -886,9 +894,13 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >     0   1   2   3   4   5
 > ```
 >
-> **Aankh se dekh:** sabse bada rectangle = 10 (index 2, 3 pe oonchai 5 x 2 bar).
+> **▸ AANKH SE DEKH**
 >
-> **Ab 5 wale bar (index 2) pe khada ho, uski oonchai ki line dono taraf kheench:**
+> ```
+> sabse bada rectangle = 10 (index 2, 3 pe oonchai 5 x 2 bar).
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (5 wale bar, index 2, pe khada ho, uski oonchai ki line dono taraf kheench)
 >
 > ```
 > left  me chala :  index 1 (oonchai 1) chhota          -> line yahin ruki
@@ -897,8 +909,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > beech me       :  index 2, 3                          -> 5 x 2 = 10
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. "left me pehla chhota", "right me pehla chhota": ye upar kin do sawaalon me nikaala?
 > 2. Koi chhota mile hi nahi to deewar kaunsa index: left me? right me?
 > 3. Dono deewar ke index se chaudai kaise niklegi? Deewar khud rectangle me hai?
@@ -1123,7 +1134,9 @@ upar HISTOGRAM ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 >        c0 c1 c2 c3 c4
@@ -1133,17 +1146,20 @@ upar HISTOGRAM ka bhai.
 >  r3  [ 1  0  0  1  0 ]
 > ```
 >
-> **Aankh se dekh:** sabse bada 1 ka seedha dabba = 6 (r1, r2 me c2 se c4).
+> **▸ AANKH SE DEKH**
 >
-> **Ab har row ko zameen maan, har column me us row tak lagaatar 1 gin (khamba):**
+> ```
+> sabse bada 1 ka seedha dabba = 6 (r1, r2 me c2 se c4).
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (har row ko zameen maan, har column me us row tak lagaatar 1 gin: khamba)
 >
 > ```
 > r0 tak khambe :  1  0  1  0  0
 > r1 tak khambe :  2  0  2  1  1      -> in khambon pe sabse bada rectangle = 3
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. "Khambon pe sabse bada rectangle": ye upar kaunsa sawaal hai?
 > 2. r3 me c2 pe 0 aaya: c2 ka khamba kitna hoga?
 > 3. Upar wala function har column ke baad bulaoge ya poori row ke baad?
@@ -1238,19 +1254,21 @@ upar DAILY TEMPERATURES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (ek-ek din daam aata hai):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (ek-ek din daam aata hai)
 >
 > ```
 > daam :  80   60   70   60   75
 > ```
 >
-> **Aankh se dekh, SPAN = aaj se peeche lagaatar kitne din daam aaj se kam ya barabar (aaj ko milake):**
+> **▸ AANKH SE DEKH** (SPAN = aaj se peeche lagaatar kitne din daam aaj se kam ya barabar, aaj ko milake)
 >
 > ```
 > 80 -> 1      60 -> 1      70 -> 2      60 -> 1      75 -> 4
 > ```
 >
-> **Ab code ki tarah chal:**
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > din 0   aaya 80                                     span 1   rakhe: 80
@@ -1258,8 +1276,7 @@ upar DAILY TEMPERATURES ka bhai.
 > din 2   aaya 70   60 <= 70 ? haan -> 60 hata do     span 2   rakhe: 80, 70
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. Din 4 pe 75 aaya: 60 aur 70 hatenge. Par span 4 hai, 3 nahi. Pehle hate hue 60 ki ginti kahan se aayegi?
 > 2. Rakhe me daam ke saath aur kya rakhoge?
 > 3. Barabar daam wala din span me aata hai?
@@ -1354,15 +1371,21 @@ aaya :   (       [        )
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s :  (   [   )   ]
 > ```
 >
-> **Aankh se dekh:** false. `[` khula hai aur pehle `)` aa gaya.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah chal:**
+> ```
+> false. [ khula hai aur pehle ) aa gaya.
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > i = 0   aaya (   khula                            -> rakh lo          rakhe: (
@@ -1370,8 +1393,7 @@ aaya :   (       [        )
 > i = 2   aaya )   band. sabse baad wala [ . [ aur ) jodi ? nahi        -> false
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. Band wale ko hamesha sabse BAAD wala khula chahiye: kaunsa DS?
 > 2. `")"` me band aaya aur rakhe khaali: kya karoge?
 > 3. `"("` me loop khatam, koi galat jodi nahi: true?
@@ -1458,15 +1480,21 @@ upar VALID PARENTHESES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s :  (   )   )   )   (   (
 > ```
 >
-> **Aankh se dekh:** 4 jodne padenge. Do `)` ka `(` nahi, do `(` ka `)` nahi.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah chal:**
+> ```
+> 4 jodne padenge. Do ) ka ( nahi, do ( ka ) nahi.
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > i = 0   aaya (                                    -> khule: 1
@@ -1474,8 +1502,7 @@ upar VALID PARENTHESES ka bhai.
 > i = 2   aaya )   khula hai ? nahi                 -> ye ) akela, gin lo     akele ): 1
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. Bracket ek hi type ka hai: poora DS chahiye ya ginti se kaam chalega?
 > 2. String khatam pe jo `(` khule bache, unka kya?
 > 3. Jawab kin do ginti se banega?
@@ -1574,15 +1601,21 @@ getMin -> -3 · top -> 0 · getMin -> -2
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe ye kaam chala:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (ye kaam chala)
 >
 > ```
 > push(5)  push(3)  push(7)  getMin()  pop()  getMin()  pop()  getMin()
 > ```
 >
-> **Aankh se dekh:** getMin() = 3, 7 gaya to bhi 3, 3 gaya to 5.
+> **▸ AANKH SE DEKH**
 >
-> **Ab ek akela `mn` variable rakh ke chal:**
+> ```
+> getMin() = 3, 7 gaya to bhi 3, 3 gaya to 5.
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (ek akela `mn` variable rakh ke chal)
 >
 > ```
 > push(5)   mn = 5        stack: 5
@@ -1591,8 +1624,7 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > pop()     pop()                         stack: 5      par mn me abhi bhi 3
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. 3 hata to purana min 5 wapas kahan se aaye, neeche jhaanke bina?
 > 2. Har dabbe me number ke saath aur kya rakhoge?
 > 3. Pehla push(5) pe stack khaali: upar se milaane jaoge to?
@@ -1666,15 +1698,21 @@ public:
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe ye kaam chala (queue = jo pehle aaya wo pehle nikle):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (ye kaam chala; queue = jo pehle aaya wo pehle nikle)
 >
 > ```
 > push(5)  push(6)  push(7)  pop()  push(8)  pop()
 > ```
 >
-> **Aankh se dekh:** pehla pop -> 5, doosra pop -> 6.
+> **▸ AANKH SE DEKH**
 >
-> **Ab do stack rakh ke chal, input (push yahan) aur output (pop yahan se):**
+> ```
+> pehla pop -> 5, doosra pop -> 6.
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (do stack rakh ke chal, input = push yahan, output = pop yahan se)
 >
 > ```
 > push 5, 6, 7    input: 5 6 7 (7 upar)     output: khaali
@@ -1682,8 +1720,7 @@ public:
 > push(8)         input: 8                  output: 7 6 (6 upar)
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. Ab pop() aaya. 8 ko bhi abhi palat diya to output ke upar kaun aata? Kise aana chahiye?
 > 2. To input palatna kab hai?
 > 3. pop() me upar wala pehle bachaoge ya pehle nikaaloge?
@@ -1809,25 +1846,30 @@ ans = 6  (pehle nikla = b)
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (operator apne dono number ke BAAD aata hai):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (operator apne dono number ke BAAD aata hai)
 >
 > ```
 > tokens :  4   13   5   /   +
 > ```
 >
-> **Aankh se dekh:** 13 / 5 = 2, phir 4 + 2 = **6**.
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 13 / 5 = 2, phir 4 + 2 = 6.
+> ```
 >
 > **MATHS (pattern nahi, pehle se pata):** C++ me int `/` zero ki taraf kaatta hai. 13 / 5 = 2 · -7 / 2 = -3 (-4 nahi).
 >
-> **Ab code ki tarah chal:**
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > 4, 13, 5   number              -> rakh lo                   rakhe: 4, 13, 5
 > /          operator            -> do nikaalo: pehle 5, phir 13 -> 13 / 5 = 2 -> 2 rakh lo   rakhe: 4, 2
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. Pehle nikla 5: wo operator ke left baitha ya right?
 > 2. Sabse baad wale do number chahiye: kaunsa DS?
 > 3. Loop khatam pe jawab kahan pada hai?
@@ -1941,18 +1983,24 @@ st.size() = 3 fleet
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (manzil = 12, ek lane, overtake mana):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (manzil = 12, ek lane, overtake mana)
 >
 > ```
 > position :  10   8   0   5   3
 > speed    :   2   4   1   1   3
 > ```
 >
-> **Aankh se dekh:** 3 fleet. {10, 8} saath, {5, 3} saath (3 wali raste me 5 ko pakad leti), {0} akeli.
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 3 fleet. {10, 8} saath, {5, 3} saath (3 wali raste me 5 ko pakad leti), {0} akeli.
+> ```
 >
 > **MATHS (pattern nahi, pehle se pata):** waqt = (manzil - position) / speed, double me. (10 - 7) / 2 = 1.5 (int me 1 ban jaata).
 >
-> **Ab manzil ke paas wali gaadi se shuru karke chal:**
+> **▸ CODE KI TARAH CHAL** (manzil ke paas wali gaadi se shuru karke chal)
 >
 > ```
 > gaadi 10   waqt (12 - 10) / 2 = 1                      -> naya fleet      waqt: 1
@@ -1960,8 +2008,7 @@ st.size() = 3 fleet
 > gaadi 5    waqt (12 - 5) / 1 = 7    7 <= 1 ? nahi      -> naya fleet      waqt: 1, 7
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. Gaadiyan kis kram me dekhoge? Diye kram me kyun nahi?
 > 2. Har fleet ka waqt kahan rakhoge, kis type me?
 > 3. Naya fleet kab banta hai?

@@ -49,19 +49,21 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums :  1   7   3   6   5   6
 > ```
 >
-> **Aankh se dekh, wo pehla index jiske left ka jod = right ka jod (khud kisi taraf nahi):**
+> **▸ AANKH SE DEKH** (wo pehla index jiske left ka jod = right ka jod, khud kisi taraf nahi)
 >
 > ```
 > index 3 (6):  left 1 + 7 + 3 = 11,  right 5 + 6 = 11   -> jawab 3
 > ```
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > pehle poora jod:  1 + 7 + 3 + 6 + 5 + 6 = 28
@@ -69,8 +71,7 @@
 > i = 1   aaya 7   left 1   right 20   barabar ? nahi
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Right ko har index pe gin-gin ke nikaala? Poora jod 28, left, aur khud: inse right kaise banega?
 > 2. i = 1 pe left 1 hai, 8 nahi: 7 left me kab judega, check se pehle ya baad?
 >
@@ -132,19 +133,21 @@ upar PIVOT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (bhaag `/` mana):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (bhaag `/` mana)
 >
 > ```
 > nums :  1   2   3   4
 > ```
 >
-> **Aankh se dekh, har index pe baaki sabka guna:**
+> **▸ AANKH SE DEKH** (har index pe baaki sabka guna)
 >
 > ```
 > 1 -> 2 x 3 x 4 = 24    2 -> 1 x 3 x 4 = 12    3 -> 1 x 2 x 4 = 8    4 -> 1 x 2 x 3 = 6
 > ```
 >
-> **Ab code ki tarah ek-ek karke chal (left se, prod = 1):**
+> **▸ CODE KI TARAH CHAL** (left se, prod = 1)
 >
 > ```
 > i = 0   aaya 1   left[0] = 1 likho      -> prod = 1 x 1 = 1
@@ -152,8 +155,7 @@ upar PIVOT ka bhai.
 > i = 2   aaya 3   left[2] = 2 likho      -> prod = 2 x 3 = 6
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. i = 1 pe pehle prod *= 2 karta, phir likhta, to left[1] kitna aata? Sahi hai?
 > 2. Right walon ka guna kis disha se chaloge, aur prod kis number se shuru hoga?
 >
@@ -235,19 +237,21 @@ vector<int> productExceptSelf(vector<int> &nums) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (cyclist altitude 0 se shuru):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (cyclist altitude 0 se shuru)
 >
 > ```
 > gain :  -5   1   5   0   -7
 > ```
 >
-> **Aankh se dekh, raste me sabse unchi altitude:**
+> **▸ AANKH SE DEKH** (raste me sabse unchi altitude)
 >
 > ```
 > 0 -> -5 -> -4 -> 1 -> 1 -> -6      sabse unchi 1
 > ```
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > shuru           altitude 0
@@ -255,8 +259,7 @@ vector<int> productExceptSelf(vector<int> &nums) {
 > i = 1   gain 1    altitude -5 + 1 = -4
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Sabse unchi ko kis number se shuru karoge? Shuru ki altitude 0 bhi ek point hai ya nahi?
 > 2. Altitude yaad rakhne ko array chahiye, ya kuch aur?
 >
@@ -330,13 +333,15 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh, k = 3:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** k = 3
 >
 > ```
 > nums :  1   2   3
 > ```
 >
-> **Aankh se dekh, kaunse subarray ka jod 3 se poora kat-ta:**
+> **▸ AANKH SE DEKH** (kaunse subarray ka jod 3 se poora kat-ta)
 >
 > ```
 > [3]     [1, 2]     [1, 2, 3]     -> 3
@@ -344,7 +349,7 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 >
 > **MATHS (pattern nahi, pehle se pata):** bacha hamesha 0 se k-1: `(x % k + k) % k`. C++ me `-1 % 3` = -1, fix se 2.
 >
-> **Ab code ki tarah ek-ek karke chal (shuru se jod, uska bacha):**
+> **▸ CODE KI TARAH CHAL** (shuru se jod, uska bacha)
 >
 > ```
 > i = 0   aaya 1   jod 1   bacha 1
@@ -352,8 +357,7 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 > i = 2   aaya 3   jod 6   bacha 0   -> ye bacha i = 1 pe bhi tha!
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. "Ye bacha peeche kitni baar aaya": ye kis DS me rakhoge?
 > 2. i = 2 pe teen me se do kat-te hain (`[3]`, `[1, 2, 3]`), par bacha 0 peeche ek hi baar aaya. Doosra kahan se ginoge? Aur i = 1 pe `[1, 2]` kaise gina?
 >
@@ -423,13 +427,15 @@ upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh, k = 6:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** k = 6
 >
 > ```
 > nums :  4   2   2   6   4
 > ```
 >
-> **Aankh se dekh, kaunse subarray ka XOR theek 6:**
+> **▸ AANKH SE DEKH** (kaunse subarray ka XOR theek 6)
 >
 > ```
 > [4, 2]     [2, 2, 6]     [6]     [4, 2, 2, 6, 4]     -> 4
@@ -437,7 +443,7 @@ upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
 >
 > **MATHS (pattern nahi, pehle se pata):** `x ^ x = 0` (same number khud se kat jaata), aur `a ^ b = k` ho to `a = b ^ k`.
 >
-> **Ab code ki tarah ek-ek karke chal (shuru se XOR):**
+> **▸ CODE KI TARAH CHAL** (shuru se XOR)
 >
 > ```
 > i = 0   aaya 4   xor 4
@@ -445,8 +451,7 @@ upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
 > i = 2   aaya 2   xor 6 ^ 2 = 4   (phir 4: beech wala [2, 2] kat gaya)
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. i = 3 pe 6 aaya, xor 2. Peeche ka kaunsa XOR hatao ki 6 bache (`2 ^ k`)? Wo peeche kitni baar aaya, aur kaunse subarray bane?
 > 2. "Peeche wo XOR kitni baar aaya": kis DS me? Aur i = 1 wala peeche ka 0 us DS me kahan se aayega?
 >
@@ -568,19 +573,21 @@ answer = 4
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh, K = 3:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** K = 3
 >
 > ```
 > arr :  8   2   1   3   4   5   1   10
 > ```
 >
-> **Aankh se dekh, kaunse subarray ka sabse bada theek 3:**
+> **▸ AANKH SE DEKH** (kaunse subarray ka sabse bada theek 3)
 >
 > ```
 > [2, 1, 3]     [1, 3]     [3]     -> 3
 > ```
 >
-> **Ab code ki tarah ek-ek karke chal (har index = subarray yahan KHATAM):**
+> **▸ CODE KI TARAH CHAL** (har index = subarray yahan KHATAM)
 >
 > ```
 > i = 0       aaya 8      8 > 3 -> WALL (deewar)                count 0
@@ -588,8 +595,7 @@ answer = 4
 > i = 3       aaya 3      [3], [1, 3], [2, 1, 3] theek, 8 ke paar nahi   count 3
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. i = 3 pe 3 kin do cheezon se nikla? Unka number yaad rakhoge ya index?
 > 2. i = 4 pe 4 aaya: un do ko seedha ghataya to kya aata? Jodne se pehle kya dekhoge?
 >
@@ -668,19 +674,21 @@ upar / pichhle hisse ke MEETING ROOMS II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh, n = 5 flights (1 se 5):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** n = 5 flights (1 se 5)
 >
 > ```
 > bookings :  [1, 2, 10]   [2, 3, 20]   [2, 5, 25]      (first se last tak, DONO shamil)
 > ```
 >
-> **Aankh se dekh, har flight ki kul seats:**
+> **▸ AANKH SE DEKH** (har flight ki kul seats)
 >
 > ```
 > flight 1 -> 10   flight 2 -> 10 + 20 + 25 = 55   flight 3 -> 20 + 25 = 45   flight 4, 5 -> 25
 > ```
 >
-> **Ab code ki tarah ek-ek karke chal (poori range mat bhar, sirf shuru pe nishaan, phir chalta jod):**
+> **▸ CODE KI TARAH CHAL** (poori range mat bhar, sirf shuru pe nishaan, phir chalta jod)
 >
 > ```
 > booking [1, 2, 10]   flight 1 pe +10
@@ -689,8 +697,7 @@ upar / pichhle hisse ke MEETING ROOMS II ka bhai.
 > chalta jod           flight 1 = 10,  flight 2 = 55,  flight 3 = 55 ?  (sahi 45)
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Flight 3 me pehli booking ka 10 kyun aa gaya? Uska minus kis flight pe lagaoge, 2 pe ya 3 pe? Aur 20 wali ka?
 > 2. 25 wali booking flight 5 tak hai: uska minus kahan jaayega, aur nishaan wali cheez kitni badi honi chahiye?
 >

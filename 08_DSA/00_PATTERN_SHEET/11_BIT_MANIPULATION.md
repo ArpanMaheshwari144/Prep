@@ -35,19 +35,25 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index:  0  1  2
 > nums :  2  2  1
 > ```
 >
-> **Aankh se dekh:** 1. 2 do baar, 1 akela.
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 1. 2 do baar, 1 akela.
+> ```
 >
 > **MATHS (pattern nahi, pehle se pata):** `a ^ a = 0` aur `a ^ 0 = a`.
 > 5 ^ 5 -> 101 ^ 101 = 000 = 0 · 5 ^ 0 -> 101 ^ 000 = 101 = 5.
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > XORR = nums[0] = 2
@@ -55,8 +61,7 @@
 > i 2    0 ^ 1 = ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. i 2 pe 0 ^ 1 kitna? Aakhir me jo bacha wo kaun hai, aur map kyun nahi laga?
 > 2. XORR nums[0] (2) se shuru kiya aur loop bhi index 0 se chalaya, to 2 kitni baar mila, aakhir me kya bacha? Loop kahan se chalna chahiye?
 >

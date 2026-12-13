@@ -71,16 +71,22 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s :  f  o  o
 > t :  b  a  r
 > ```
 >
-> **Aankh se dekh:** false. o pehle a bana, ab r banna chahta.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> false. o pehle a bana, ab r banna chahta.
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > i = 0   f aur b dono naye        -> joda f <-> b      jode: f-b
@@ -88,8 +94,7 @@
 > i = 2   o phir aaya, neeche r    -> o pehle kiska tha?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. "akshar -> uska joda" kis DS me rakhoge? Sirf s ki taraf ka kaafi, ya t ki taraf ka bhi?
 > 2. Joda pehle jaanchoge ya pehle likhoge? i = 2 pe pehle `o -> r` likh diya, phir milaya, to?
 >
@@ -153,16 +158,22 @@ upar ISOMORPHIC ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > pattern :  a    b    b    a
 > s       :  dog  cat  cat  dog
 > ```
 >
-> **Aankh se dekh:** true. a = dog, b = cat, kahin joda nahi toota.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> true. a = dog, b = cat, kahin joda nahi toota.
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > word dog   pattern[0] = a   dono naye   -> joda a <-> dog     jode: a-dog
@@ -170,8 +181,7 @@ upar ISOMORPHIC ka bhai.
 > word cat   pattern[2] = b   b pehle cat ka, word bhi cat  -> theek
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. s se ek-ek word kaise nikaaloge? Aur pattern "abba" pe kaise chaloge, jisme space hi nahi?
 > 2. s me ek word aur hota ("dog cat cat dog fish"): wo kaise gina jaaye, aur ant me kis-kis ko milaoge?
 >
@@ -256,23 +266,28 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** target = 9
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** target = 9
 >
 > ```
 > nums :  2   7   11   15
 > ```
 >
-> **Aankh se dekh:** 2 + 7 = 9 -> `[0, 1]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 2 + 7 = 9 -> [0, 1].
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > i = 0   aaya 2   chahiye 9 - 2 = 7   peeche? koi nahi     -> 2 yaad rakh
 > i = 1   aaya 7   chahiye 2           peeche? kis index pe?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. "number" aur "uska index" dono rakhe, aur turant bata de: kaunsa DS?
 > 2. Pehle map me dhoondhoge ya pehle apna number daaloge? Ulta kiya to kya bigad sakta?
 >
@@ -336,16 +351,22 @@ vector<int> twoSum(vector<int> &nums, int target) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s :  a n a g r a m
 > t :  n a g a r a m
 > ```
 >
-> **Aankh se dekh:** true. Dono me a 3, n 1, g 1, r 1, m 1.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> true. Dono me a 3, n 1, g 1, r 1, m 1.
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > s padha          -> a: 3   n: 1   g: 1   r: 1   m: 1
@@ -353,8 +374,7 @@ vector<int> twoSum(vector<int> &nums, int target) {
 > t ka a   kaata   -> a: 2   ... aise hi saare kaat
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Saara kaatne ke baad map me kya dekhoge? Sab 0 hone chahiye, ya sirf plus wale?
 > 2. Ginti shuru karne se pehle dono string me kya dekh lo to seedha false bol sakte ho?
 >
@@ -436,15 +456,21 @@ upar VALID ANAGRAM ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > words :  eat   tea   tan   ate   nat   bat
 > ```
 >
-> **Aankh se dekh:** `[eat, tea, ate]  [tan, nat]  [bat]`
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> [eat, tea, ate]  [tan, nat]  [bat]
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > eat   akshar kram se: a e t   -> naya group "aet":  [eat]
@@ -452,8 +478,7 @@ upar VALID ANAGRAM ka bhai.
 > tan   akshar kram se: ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. "pehchaan" aur "us group ke words" dono kis DS me?
 > 2. Pehchaan banate waqt word ko hi sort kar diya, to group me kya jaayega: tea ya aet?
 >
@@ -534,15 +559,21 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** k = 3
 >
 > ```
 > nums :  1   2   3
 > ```
 >
-> **Aankh se dekh:** 2 subarray: `[1, 2]` aur `[3]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (shuru se jod likhta ja):**
+> ```
+> 2 subarray: [1, 2] aur [3].
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (shuru se jod likhta ja)
 >
 > ```
 > i = 0   jod 1                    k abhi nahi
@@ -550,8 +581,7 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 > i = 2   jod 6   [3] bhi k        6 me se peeche ka kitna chhoda? wo jod kab aaya tha?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. "peeche ka jod" aur "wo kitni baar aaya" kis DS me? i = 1 wala 0 usme kaise aayega?
 > 2. Dhoondhoge `sum - k` ya `k - sum`? i = 2 pe dono nikaal ke dekh.
 >
@@ -636,15 +666,21 @@ upar SUBARRAY SUM = K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3 (tera 13-Dec wala)
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** k = 3 (tera 13-Dec wala)
 >
 > ```
 > nums :  1   -1   5   -2   3
 > ```
 >
-> **Aankh se dekh:** 4. `[1, -1, 5, -2]`. (`[5, -2]` bhi 3 hai, par lambai 2.)
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (shuru se jod likhta ja):**
+> ```
+> 4. [1, -1, 5, -2]. ([5, -2] bhi 3 hai, par lambai 2.)
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (shuru se jod likhta ja)
 >
 > ```
 > i = 0   jod 1
@@ -653,8 +689,7 @@ upar SUBARRAY SUM = K ka bhai.
 > i = 3   jod 3 = k    3 - 3 = 0 -> kaunsa 0? shuru se pehle wala: lambai 4 · i = 1 wala: lambai 2
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Map me jod ke saath kya rakhoge ki lambai nikle? Ek jod do baar aaye to pehla rakhoge ya baad wala?
 > 2. "Shuru se pehle" wala 0 kis index pe maanoge ki i = 3 pe lambai theek 4 aaye?
 >
@@ -754,17 +789,23 @@ upar SUBARRAY SUM = K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** k = 3
 >
 > ```
 > nums :  1   2   3   4   5
 > ```
 >
-> **Aankh se dekh:** 4 jodi: 1 + 2, 1 + 5, 2 + 4, 4 + 5.
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 4 jodi: 1 + 2, 1 + 5, 2 + 4, 4 + 5.
+> ```
 >
 > **MATHS (pattern nahi, pehle se pata):** C++ me `-1 % 3 = -1`. Fix: `(x % k + k) % k`.
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > i = 0   aaya 1   bacha 1   partner ka bacha 2 chahiye   peeche? koi nahi
@@ -772,8 +813,7 @@ upar SUBARRAY SUM = K ka bhai.
 > i = 2   aaya 3   bacha 0   partner ka bacha?  3 - 0 = 3, par bacha 3 hota hi nahi
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. "bacha" aur "wo kitni baar aaya" kis DS me? i = 4 pe 5 ke do partner (1 aur 4) ek saath kaise gine?
 > 2. Bacha 0 ka partner kahan? Ek hi formula se 1 ka partner 2 aur 3 ka 0 kaise niklega?
 >
@@ -879,15 +919,21 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums :  100   4   200   1   3   2
 > ```
 >
-> **Aankh se dekh:** 4. Chain 1, 2, 3, 4. (100, 200 akele.)
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (har number se aage gin):**
+> ```
+> 4. Chain 1, 2, 3, 4. (100, 200 akele.)
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (har number se aage gin)
 >
 > ```
 > 100   101 hai? nahi            -> chain 1
@@ -896,8 +942,7 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 > 1     2 hai, 3 hai, 4 hai      -> chain 4
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Kaise pata chale ki number chain ka SHURU hai, beech ka nahi? (1 aur 4 me kya alag?)
 > 2. "Hai ya nahi" kis DS se turant dekhoge? Aur ghoomoge nums pe ya us DS pe?
 >
@@ -986,15 +1031,21 @@ int longestConsecutive(vector<int> &nums) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** (tera 21-Jul wala)
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (tera 21-Jul wala)
 >
 > ```
 > nums :  3   2   3
 > ```
 >
-> **Aankh se dekh:** 3 (do baar, n = 3 me aadhe se zyada).
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (candidate pakad, vote gin):**
+> ```
+> 3 (do baar, n = 3 me aadhe se zyada).
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (candidate pakad, vote gin)
 >
 > ```
 > i = 0   aaya 3   candidate 3, vote 1
@@ -1002,8 +1053,7 @@ int longestConsecutive(vector<int> &nums) {
 > i = 2   aaya 3   candidate ab kaun? vote kitna?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Vote 0 hua tab kya karoge? Naya candidate vote 0 se shuru kare ya 1 se?
 > 2. Map nahi lena (O(1) jagah). Kitne variable kaafi hain?
 >
@@ -1083,16 +1133,22 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** n = 8, har value 1 se 8
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** n = 8, har value 1 se 8
 >
 > ```
 > index :  0  1  2  3  4  5  6  7
 > nums  :  4  3  2  7  8  2  3  1
 > ```
 >
-> **Aankh se dekh:** `[5, 6]`. 5 aur 6 kahin nahi.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (value ka ghar = index value - 1):**
+> ```
+> [5, 6]. 5 aur 6 kahin nahi.
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (value ka ghar = index value - 1)
 >
 > ```
 > i = 0   value 4    ghar index 3 -> nishaan: minus     nums: 4  3  2 -7  8  2  3  1
@@ -1100,8 +1156,7 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 > i = 2   padha -2   asli value kya? ghar kaunsa?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Index 2 pe -2 padha. Usse ghar kaise nikaaloge?
 > 2. i = 5 pe 2 phir aayega, ghar pe phir minus lagaya to nishaan bacha?
 >
@@ -1205,22 +1260,30 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja, copy pe likh.** Ye list:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** Ye list:
 >
 > ```
 > ["Hello", "World"]
 > ```
 >
-> **Dekh, lambai kya ban rahi:** "Hello" ki 5, "World" ki bhi 5.
+> **▸ AANKH SE DEKH** (lambai kya ban rahi)
 >
-> **Code ki tarah chal:**
-> - Har string ke aage uski lambai likh, phir `#`, phir string. "Hello" ke aage kya likha? "World" ke aage?
-> - Poori encoded string copy pe likh, index ke saath.
+> ```
+> "Hello" ki 5, "World" ki bhi 5.
+> ```
 >
-> **Pattern aaya?** Haan -> seedha code.
-> Nahi -> copy pe `5#Hello5#World` likh ke dekh:
-> - `i` index 0 pe khada hai, `5` padha. `#` tak pahuncha, phir `i` kahan khada hoga?
-> - Wahan se kitne akshar uthayega, aur uske baad `i` kahan koodega?
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> Har string ke aage uski lambai likh, phir #, phir string. "Hello" ke aage kya likha? "World" ke aage?
+> Poori encoded string copy pe likh, index ke saath.
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> copy pe `5#Hello5#World` likh ke dekh:
+> 1. `i` index 0 pe khada hai, `5` padha. `#` tak pahuncha, phir `i` kahan khada hoga?
+> 2. Wahan se kitne akshar uthayega, aur uske baad `i` kahan koodega?
 >
 > <details><summary>Dry run (Arpan, 13-Dec; copy ke baad khol)</summary>
 >
@@ -1319,7 +1382,9 @@ kul alert = 1
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > line 0:  s1 500 error
@@ -1329,9 +1394,13 @@ kul alert = 1
 > line 4:  s1 500 error
 > ```
 >
-> **Aankh se dekh:** 1 alert (s1 ke line 0, 2, 4; s2, s3 ne s1 ko nahi toda).
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 1 alert (s1 ke line 0, 2, 4; s2, s3 ne s1 ko nahi toda).
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > line 0   s1 error     s1: 1
@@ -1341,8 +1410,7 @@ kul alert = 1
 > line 4   s1 error     s1: 3 -> alert, kul 1
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. "server" aur "uski lagaatar ginti" kis DS me?
 > 2. Alert ke baad s1 ki ginti kya? Aur s1 ka success aaye (ginti 2 pe) to ek ghataoge ya kuch aur?
 >
@@ -1419,7 +1487,9 @@ upar SERVER ERROR STREAK ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > line 0:  ravi,maths,40
@@ -1428,9 +1498,13 @@ upar SERVER ERROR STREAK ka bhai.
 > line 3:  priya,sci,30
 > ```
 >
-> **Aankh se dekh:** priya 85, ravi 75 (naam alphabet kram me).
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> priya 85, ravi 75 (naam alphabet kram me).
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > line 0   tukde: ravi | maths | "40"     ravi: 40
@@ -1438,8 +1512,7 @@ upar SERVER ERROR STREAK ka bhai.
 > line 2   tukde: ravi | sci | "35"       ravi: ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Line comma pe kaise todoge? `ss >> name` kis pe rukta, aur "40" string ka kya karoge?
 > 2. ravi pehle aaya, par jawab me priya pehle chahiye. Ye kram kaun lagayega?
 >
@@ -1519,18 +1592,24 @@ upar CSV MARKS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > start :  22:30
 > end   :  01:15
 > ```
 >
-> **Aankh se dekh:** 165. (22:30 -> 24:00 = 90, 00:00 -> 01:15 = 75)
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 165. (22:30 -> 24:00 = 90, 00:00 -> 01:15 = 75)
+> ```
 >
 > **MATHS (pattern nahi, pehle se pata):** "HH:MM" -> HH * 60 + MM. Din me 24 * 60 = 1440 minute.
 >
-> **Ab code ki tarah ek-ek karke chal (':' pe tod, minute bana, ghata):**
+> **▸ CODE KI TARAH CHAL** (':' pe tod, minute bana, ghata)
 >
 > ```
 > start   22 | 30   -> 1350
@@ -1538,8 +1617,7 @@ upar CSV MARKS ka bhai.
 > end - start       -> 75 - 1350 = -1275 ?   ghadi pe to 165
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. -1275 aur 165 me farak kitna? Wo number kahan dekha?
 > 2. Jo jodoge, wahi tere test "09:00", "17:30" pe bhi jod ke dekh: 510 aaya? Ek hi line me dono case kaise?
 >
