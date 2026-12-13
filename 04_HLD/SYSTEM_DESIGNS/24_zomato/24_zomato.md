@@ -47,7 +47,7 @@ saath me:
 
 **Arpan ka nichod:** "Yahan do system design hain: ek user ke order ka (Arpan wala), ek restaurant aur driver ka (Zomato andar wala). User ko driver kaun hai ye sab nahi dikhta, restaurant ko dekhna padta. Main hota to ye karta."
 
-**FR / NFR kahan se:** food delivery ka main kaam hi requirement (Arpan). "Driver tez aaye" FR / NFR me nahi, wo design
+**FR / NFR kahan se:** food delivery ka main kaam hi requirement hai (Arpan). "Driver tez aaye" FR / NFR me nahi, wo design
 ka part nahi; door se aa raha to late aayega. Rating / doori se sort aur 15 km tak = interviewer se poocha.
 
 **FR / NFR (interview me pehle 2 minute):**
@@ -125,7 +125,7 @@ flowchart TB
 ### DB kaunsa: SQL ya NoSQL?
 Data kya: restaurant, menu, order, order ka status, aaj ka stock. Kaam kya: order aur stock ki ginti sahi rahe (do log
 aakhri burger na le jaayein), aur scale itna bada nahi. Isliye SQL (Postgres, AWS RDS): transaction, aur RDS replica /
-backup khud sambhal leta. Cassandra / MongoDB / DynamoDB ki zaroorat nahi, wo itne bade likhne ke liye bane hain jo yahan nahi.
+backup khud sambhal leta hai. Cassandra / MongoDB / DynamoDB ki zaroorat nahi, wo itne bade likhne ke liye bane hain jo yahan nahi.
 
 ## 1. 15 km ke restaurant kaise (area ki ek list cache me)
 
@@ -188,8 +188,8 @@ flowchart TB
 
 ## 3. Order Burger Singh tak (order status flow)
 
-Restaurant roz ki capacity batata, out of stock ho to app me update karta. Arpan ka order Burger Singh
-ke app pe gaya, unhone accept kiya, Arpan ko notification. Khana ban raha to restaurant 5 km ke andar ke driver bulata
+Restaurant roz ki capacity batata hai, out of stock ho to app me update karta hai. Arpan ka order Burger Singh
+ke app pe gaya, unhone accept kiya, Arpan ko notification. Khana ban raha hai to restaurant 5 km ke andar ke driver bulata hai
 (10 km door, 3 km kam). Driver ne accept kiya, pickup kiya, status "delivering". Tracking Uber wali. Pay = PSP, uspe yahan
 kuch naya nahi.
 
@@ -215,9 +215,9 @@ flowchart TB
 
 ## 4. Burger ready, driver 15 min door (prep-time se bulao)
 
-Driver ka aana order ki quantity pe depend karta. Restaurant jaanta hai kitni der lagegi (1 burger 5 min, 15 burger 20
-min), aur driver ko request ke saath quantity aur ready time bhejta; driver usi hisaab se aata hai, taaki khana ready
-hote hi utha le. 30 burger me user ko pata hai time lagega, kuch thande bhi ho sakte; perfect system nahi.
+Driver ka aana order ki quantity pe depend karta hai. Restaurant jaanta hai kitni der lagegi (1 burger 5 min, 15 burger 20
+min), aur driver ko request ke saath quantity aur ready time bhejta hai; driver usi hisaab se aata hai, taaki khana ready
+hote hi utha le. 30 burger me user ko pata hai time lagega, kuch thande bhi ho sakte hain; perfect system nahi.
 
 **Asli naam:** prep-time estimate se driver dispatch.
 
@@ -242,7 +242,7 @@ flowchart TB
 
 (Jab FR me restaurant khud accept dabaye; auto-accept wale design me ye scene nahi banta.)
 Na accept, na reject. User ko atka ke nahi rakh sakte: order 2-3 min (ya 1-1.5 min) restaurant ki screen pe, user ko gola
-"abhi final nahi". Window me accept nahi to order fail, "dobara try karo". Order place tabhi jab restaurant accept kare, to
+"abhi final nahi". Window me accept nahi to order fail, "dobara try karo". Order place tabhi hota hai jab restaurant accept kare, to
 paisa kata hi nahi; kata hai to refund. Restaurant ka app hi band ho to order hota hi nahi.
 
 **Asli naam:** accept timeout + auto-cancel, accept ke baad hi paisa (warna refund).
@@ -269,9 +269,9 @@ flowchart TB
 ## 6. Diwali, 300 burger, 2 min me 800 log (capacity gate, Kafka nahi)
 
 Subah Burger Singh ne app me bataya aaj 300 burger; 9 baje 2 min me 800 log order dabate. Onboarding pe aur roz
-restaurant batata aaj kitni capacity, to 300 hi andar. Har order pe ginti dekho: hai to atomic transaction me ek kam
+restaurant batata hai aaj kitni capacity, to 300 hi andar. Har order pe ginti dekho: hai to atomic transaction me ek kam
 (300 -> 299 -> ... -> 0); 0 hote hi agle ko out of stock, order hi nahi. Kafka ki zaroorat nahi: Postgres / AWS RDS ye
-milli second me kar leta, 1 lakh pe bhi; Kafka tab jab 10-20 million ek saath. Stock tha to usi pal order placed, Burger
+milli second me kar leta hai, 1 lakh pe bhi; Kafka tab jab 10-20 million ek saath. Stock tha to usi pal order placed, Burger
 Singh ke app me "Arpan ka order, taiyaar karo, driver bulao". Accept ka button nahi (100 ek saath aaye to 100 baar
 dabayega?): stock hai to order hoga hi, Burger Singh cancel nahi kar sakta. Maal khatam to restaurant out of stock laga de.
 
@@ -299,7 +299,7 @@ flowchart TB
 ## 7. 299 pe Arpan + Rahul ek pal me (atomic decrement)
 
 Diwali pe kai server; dono server ne ginti 299 ek hi pal me padhi aur dono andar, 301. Ilaaj: ginti ka counter ek hi
-(Redis ya Postgres), aur padhna + ghatana ek hi kaam me. Redis ek baar me ek command chalata; Postgres me `UPDATE ... SET
+(Redis ya Postgres), aur padhna + ghatana ek hi kaam me. Redis ek baar me ek command chalata hai; Postgres me `UPDATE ... SET
 bacha = bacha - 1 WHERE bacha >= 1`. Jo pehle pahuncha usko burger, doosre ko "out of stock". Bilkul ek pal me aaye to
 bhi ek ko hi milega, kismat se.
 
@@ -326,10 +326,10 @@ flowchart TB
 
 ## 8. Aakhri burger bik gaya, Redis ka menu abhi "available" (event se parchi phaad)
 
-9:00:10 pe aakhri burger bika, Redis ka menu TTL 9:03 tak "available" dikhata. Ginti Redis me nahi rakhte, sirf menu;
-ginti DB me (bahut saare restaurant ki ginti Redis me = Redis bahut bada). DB me out of stock hote hi event jaata,
-chhotu Redis ko bolta parchi phaad de: menu hatao ya out of stock karo. Peeche ek job Redis aur DB ka milaan karti;
-TTL khatam pe naya menu aa hi jaata. Ravi ne beech me dabaya bhi to DB ka atomic check (kadam 7) order rok deta.
+9:00:10 pe aakhri burger bika, Redis ka menu TTL 9:03 tak "available" dikhata hai. Ginti Redis me nahi rakhte, sirf menu;
+ginti DB me (bahut saare restaurant ki ginti Redis me = Redis bahut bada). DB me out of stock hote hi event jaata hai,
+chhotu Redis ko bolta hai parchi phaad de: menu hatao ya out of stock karo. Peeche ek job Redis aur DB ka milaan karti hai;
+TTL khatam pe naya menu aa hi jaata hai. Ravi ne beech me dabaya bhi to DB ka atomic check (kadam 7) order rok deta hai.
 
 **Asli naam:** cache invalidation (event se), source of truth DB, reconciliation job.
 

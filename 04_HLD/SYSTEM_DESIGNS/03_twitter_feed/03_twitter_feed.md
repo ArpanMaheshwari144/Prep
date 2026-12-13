@@ -668,7 +668,7 @@ to kaam aasaan. Photo / video CDN se aa jaayegi, baaki mote register se.
 number se tweet), photo CDN se = post me CDN link, mota
 register = tweet store (Cassandra), like count saath me. Dabbe me sirf ID isliye, taaki dabba chhota rahe (kadam 6).
 
-**Maan lo Arpan ne tweet delete kar diya, par 8000 logon ke dabbe me uska number (ID) abhi bhi pada hai:** Tweet feed me push ho chuka tha to Ravi ko kuch second ke liye dikh sakta hai; Twitter ko baad me pata chala user ne delete kar diya, to wahan likh dega "the user has deleted this post". Ye aasaan cheez hai.
+**Maan lo Arpan ne tweet delete kar diya, par 8000 logon ke dabbe me uska number (ID) abhi bhi pada hai:** Tweet feed me push ho chuka tha to Ravi ko kuch second ke liye dikh sakta hai; Twitter ko baad me pata chalega ki user ne delete kar diya, to wahan likh dega "the user has deleted this post". Ye aasaan cheez hai.
 
 **Asli naam:** tweet store me deleted flag (soft delete), kuch second purana dikhna = eventual consistency, patti = tombstone, 8000 dabbe saaf nahi karne padte.
 
@@ -805,7 +805,7 @@ Priya ne kal hi Twitter join kiya, sirf 2 logon ko follow karti, un dono ne 2 hi
 khaali page? Nahi. Twitter engagement pe chalta: naye user ko trending dikhao (aaj ye hua),
 beech-beech me suggested / random tweet. Instagram bhi yahi karta: follow kisi ko nahi, phir bhi cheezein aati;
 engagement badha to wahi dikhane laga (GTA 6 search kiya to GTA 6 aane laga). Ek ka ek tweet dikha ke chhod diya to
-revenue kata. Ravi 1000 ko follow karta, uske tweet khatam hi nahi hote; baat 1-2 follow wale ki hai.
+revenue kat jaayega. Ravi 1000 ko follow karta, uske tweet khatam hi nahi hote; baat 1-2 follow wale ki hai.
 
 **Asli naam:** naya user / follow wale khatam = trending + suggested (cold start), engagement se apni pasand
 (personalized feed); following feed ke neeche doosron ke tweet.

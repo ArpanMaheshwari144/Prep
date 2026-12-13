@@ -118,7 +118,7 @@ API     WebSocket           -> message bhejna / aana (taar khula hai, iske liye 
 Arpan ne Ravi ko "kahan hai?" bheja. Ravi ka phone har second server se poochhta "mere liye kuch aaya?". 10 crore log
 aise poochh rahe, 99% baar jawab "kuch nahi", server poochne walon se hi dab gaya. To server ko poochne ka mauka hi na
 do. Kisi ne kuch bheja to seedha bhej do, bas kaam khatam. Beech me aisa dabba rakh do jo jaise hi kuch aaya, turant
-doosre bande ko bhej de. Phone band, net nahi, aise pench aage dekhte.
+doosre bande ko bhej de. Phone band, net nahi, aise pench aage dekhte hain.
 
 **Asli naam:** har second poochhna = polling (band), beech ka dabba = taar wala server (kadam 12 me isko WebSocket gateway kehte), khula taar = WebSocket (ek baar
 khula, band nahi hota, server khud push karta). Server pe har khula taar memory khaata hai, isliye event loop:
@@ -200,7 +200,7 @@ lookup. Taar toota to server 71 map se Ravi ki entry mita deta.
 **Maan lo server gira, 1 lakh log ek saath judne aaye:** backoff + jitter, thodi-thodi request, warna server phir gire.
 **Asli naam:** reconnect storm, backoff + jitter.
 
-**Aur neeche (karodon taar, ek server ki memory):** Subah sabne ek saath app khol li, karodon taar khule hain, ek server ki memory jawab de degi. To bahut saare chat server laga do aur aage LB khada kar do. Har server pe bhi har taar ke liye alag aadmi nahi bithana: event loop jaisa, kuch hi thread hain aur jis taar pe message aaya bas usi ko sambhalte.
+**Aur neeche (karodon taar, ek server ki memory):** Subah sabne ek saath app khol li, karodon taar khule hain, ek server ki memory jawab de degi. To bahut saare chat server laga do aur aage LB khada kar do. Har server pe bhi har taar ke liye alag aadmi nahi bithana: event loop jaisa, kuch hi thread hain aur jis taar pe message aaya bas usi ko sambhalte hain.
 **Asli naam:** event loop (kam thread, bahut connection) + LB ke peeche kai WebSocket server.
 
 ```mermaid
@@ -457,7 +457,7 @@ flowchart TB
 
 Arpan ne #975 "kal party" bheja, Info me dekhna kis-kis ne padha. Har message x har member ki line = 980 x 500 = 4.9
 lakh entry. Group me double tick aata hai, Info me jaake dekhte hain kisne padha. Sita ka number 978, iska matlab Sita
-ne 975 padha, tabhi uski ginti 978 hui. Ravi ka 968, matlab wo bahut der se offline hai, ya pahuncha to usne ye message
+ne 975 padha, tabhi uski ginti 978 hui. Ravi ka 968, matlab wo bahut der se offline hai, ya pahuncha to bhi usne ye message
 read nahi kiya. Number ghata lo, isse pata pad jaayega kisne padha, kisne nahi.
 
 **Asli naam:** ginti 978 matlab 975 padha = read watermark (number >= 975 to padha), number ghata lo = har member ka

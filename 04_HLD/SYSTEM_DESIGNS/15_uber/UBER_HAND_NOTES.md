@@ -137,19 +137,19 @@ Location to phone me khud hai, GPS ka latitude-longitude. Phone khud bhejega, ha
 
 **▸ Arpan ka jawab**
 
-Ya to chhoti parchi, kaat ke nayi jagah likho; ya bada dabba jo likhne me tez ho. Abhi ki aakhri jagah chhoti parchi (Redis) pe, kaat ke nayi; guddi chalta dikhana ho ya driver building ke neeche pahuncha, ye wahi se pata. Poora raasta bada bhai me, jo likhne ke liye hi bana hai, apni copies khud rakhta: Cassandra. Uber naya chala to pattern nahi; mahine bhar ka raasta Cassandra me hua to pata chalega kahan achhe raaste, Whitefield me ride zyada, kahan concert hote, driver wahan rakho.
+Ya to chhoti parchi, kaat ke nayi jagah likho; ya bada dabba jo likhne me tez ho. Abhi ki aakhri jagah chhoti parchi (Redis) pe, kaat ke nayi; gudda chalta dikhana ho ya driver building ke neeche pahuncha, ye wahin se pata chalta. Poora raasta bada bhai me, jo likhne ke liye hi bana hai, apni copies khud rakhta: Cassandra. Uber naya chala to pattern nahi; mahine bhar ka raasta Cassandra me hua to pata chalega kahan achhe raaste, Whitefield me ride zyada, kahan concert hote, driver wahan rakho.
 
 *Technical me:* chhoti parchi = Redis (kaat ke nayi likho = overwrite) · "bada dabba" = Cassandra (likhai tez, apni copies, machine jodo to badhta; andar ring = consistent hashing).
 
 **▸ Neeche gaye: Raju ki har nayi jagah DB me nayi line ban ke jud rahi. Arpan ke map ko sirf abhi ki jagah chahiye, par DB laakhon purani lines me se sabse nayi dhoondh raha, map dheema. Aur company ko baad me poora raasta bhi chahiye (kis raaste gaya, kahan ruka), purani lines phenk nahi sakte.**
 
-**Arpan:** DB me location likhne ka koi matlab nahi, ye to faltu ki cheez ho gayi. DB me to bas wo likhenge jo kaam ki hai: haan bhai tumhara driver pahunch gaya, order delivered, order pending.
+**Arpan:** DB me location likhne ka koi matlab nahi, ye to faltu ki cheez ho gayi. DB me to bas wo likhenge jo kaam ka hai: haan bhai tumhara driver pahunch gaya, order delivered, order pending.
 
 Location to ek parchi pe daal do: 4 second baad request aayi, purani kaat ke nayi likh di, kaat ke likh di, jisse parchi bhi na bhare. Delivery ho jaaye to Redis se hata do, use rakhne ka koi matlab nahi.
 
 Ab maan le company ko ye sab chahiye, to wo kahin aur lagega, apne alag storage box me. Aur ye cheez bahut zyada aa sakti hai, bheed lag sakti hai; bheed ka jawab hamare paas pehle se hai, Kafka.
 
-Jitne bhi driver ki saari location har 4 second, Kafka me daal do, aur batch me alag storage box me daalte jao: 4 second baad driver yahan pahuncha, 4 second baad yahan, 10 minute se yahan khada tha, 20 minute yahan cigarette phooki, matlab jo bhi kiya (cigarette to map nahi dikhayega), cheezein alag-alag.
+Jitne bhi driver hain, unki saari location har 4 second Kafka me daal do, aur batch me alag storage box me daalte jao: 4 second baad driver yahan pahuncha, 4 second baad yahan, 10 minute se yahan khada tha, 20 minute yahan cigarette phooki, matlab jo bhi kiya (cigarette to map nahi dikhayega), cheezein alag-alag.
 
 Har 4 second ki location seedhi main DB (order wale) me daali to DB pata nahi kitne guna bada karna padega, aur fayda bhi nahi; isliye Kafka se batch me alag dabbe (Cassandra) me.
 

@@ -122,7 +122,7 @@ bol deta.
 async, order turant.
 
 **Maan lo DB me order likh diya, Kafka me daalne se pehle server gira:** order ho gaya, SMS kabhi nahi aayega. To Kafka
-wala outbox: order ke saath hi likh do "ye khabar daalni hai", jaise baap marne se pehle vasiyat likh jaata. Beech me
+wala outbox: order ke saath hi likh do "ye khabar daalni hai", jaise baap marne se pehle vasiyat likh ke jaata. Beech me
 gira to baad me koi utha ke Kafka me daal dega.
 **Asli naam:** outbox (hamare DB ki table; order + khabar ek hi DB transaction me, server gire to bhi row bachi), relay (runner) outbox se Kafka ko bhejta.
 
@@ -235,7 +235,7 @@ Dikkat aayi to likh lo, kahin daal do = queue / parchi / retry ka ek hi pattern.
 OTP retry line me gaya matlab kuch toota: turant alert, aur Arpan ke phone pe "hamari taraf se gadbad, theek kar rahe". Teen baar thode antar pe
 try, phir doosri SMS company (failover, kadam 5).
 
-**Maan lo "Order placed" SMS bheed me atka (retry line), aur "Shipped" push jaane ko taiyaar hai; aise hi gaya to Arpan ko pehle Shipped dikhega:** Ek parchi rakhunga: Arpan ka order placed, chhotu ko bheja. Chhotu wapas nahi aaya, to parchi pe likha SMS abhi gaya nahi. Order pack hokar ship hua, parchi pe likha, par mujhe pata hai placed abhi gaya nahi. Chhotu aaya, bola SMS company bheed me hai. To ek saath bhej do: "aapka order placed aur ship ho gaya". Interviewer bole alag-alag dikhao, to retry mat karwao, placed wala doosri SMS company ko de do, phir shipped. SMS nahi ja raha to bagal me email wala khada hai, confirmation ek baar to chala jaayega.
+**Maan lo "Order placed" SMS bheed me atka (retry line), aur "Shipped" push jaane ko taiyaar hai; aise hi gaya to Arpan ko pehle Shipped dikhega:** Ek parchi rakhunga: Arpan ka order placed, chhotu ko bheja. Chhotu wapas nahi aaya, to parchi pe likha: SMS abhi gaya nahi. Order pack hokar ship hua, parchi pe likha, par mujhe pata hai placed abhi gaya nahi. Chhotu aaya, bola SMS company bheed me hai. To ek saath bhej do: "aapka order placed aur ship ho gaya". Interviewer bole alag-alag dikhao, to retry mat karwao, placed wala doosri SMS company ko de do, phir shipped. SMS nahi ja raha to bagal me email wala khada hai, confirmation ek baar to chala jaayega.
 **Asli naam:** "order ki parchi" = har order ka status (order id pe), "pehle wala gaya nahi to dono saath" = khabar milana (coalesce, kram bachao), "doosri SMS company" = failover (kadam 5), "email wala" = channel fallback.
 
 Isi pe ek aur raasta (ek company nahi, teen-chaar, phir WhatsApp / email): SMS company ek nahi, teen-chaar; ek fail to doosri, teesri. Sab fail to WhatsApp se, wo
@@ -281,7 +281,7 @@ DLQ (dead letter queue).
 **Maan lo SMS company 30 second tak chup (timeout), backup se bheja, par pehli ne bhi bhej diya tha:** timeout = pata
 nahi gaya ya nahi, error nahi. Company se pehle hi tay: 30 second me haan / na, uptime kitna; kam hai to doosri company,
 aur backup. Phir bhi timeout to faisla lo: OTP hai to turant backup se, 2 OTP chale gaye to chalega, bas dono me ek hi
-code. Sale ka message hai to thoda ruk jao, 15-30 second late se kiska kya chhoota.
+code. Sale ka message hai to thoda ruk jao, 15-30 second late gaya to kiska kya chhoota.
 Aur pakka ek hi OTP chahiye to company se terms me tay: "30 second me nahi bheja to apni taraf fail maan lo, mat bhejna,
 aur hume fail wapas bata do", phir hum turant doosri company pe.
 **Asli naam:** SLA + timeout threshold, failover, idempotent OTP (same code dono SMS me), priority ke hisaab se retry;

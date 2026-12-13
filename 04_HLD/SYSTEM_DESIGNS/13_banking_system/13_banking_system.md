@@ -431,7 +431,7 @@ khud bata de "main sync ho gaya, mujh pe bhejo", ya ek chhotu poochhta rahe "tu 
 
 **Maan lo main register kabhi band nahi hota (Priya, Ravi lagaatar likh rahe), photocopy kabhi "poori sync" nahi:** to har
 likhai ka number rakho. 100 likhai aayi, Arpan ki 100vi me 500. Photocopy 99 tak pahunchi to Arpan ka 500 abhi nahi, main se
-padho; 100 tak pahunchi to aa gaya, photocopy se padho. Mujhe apna 100 chahiye, peeche Ravi, Priya kuch bhi kar rahe ho, lena-dena
+padho; 100 tak pahunchi to aa gaya, photocopy se padho. Mujhe apna 100 chahiye, peeche Ravi, Priya kuch bhi kar rahe hon, lena-dena
 nahi. Jaise main 500 page padh chuka, photocopy wala 450 pe, koi baat nahi, padhta rahe. DB 1000 pe, photocopy bole 980 = 20 peeche.
 **Asli naam:** photocopy bataye kahan tak pahunchi, 1000 me 980 = replication lag (replica apni position batati). Arpan ki
 likhai tak pahunchi to replica se, nahi to primary se (andaza nahi, seedha check).
@@ -510,7 +510,7 @@ flowchart TB
 Arpan ka khaata 5 saal purana, diary me hazaaron line. Har raat milaan ke liye 5 saal ki line shuru se jodna bhaari,
 raat khatam par jod poora nahi. To data tod do: 5 saal purana data thodi badlega. Maine 10 mahine pehle 10,000 ka
 kharcha kiya, wo ab badlega thodi. Mahine ke mahine tod do: January se March tak itna kharch kiya, jud gaya, mil gaya,
-likh do. March se April tak itna, use jod do. Pichhle mahine ka khaata change nahi hota, agle mahine ka hota rehta hai.
+likh do. March se April tak itna, use jod do. Pichhle mahine ka khaata change nahi hota, agle mahine ka badalta rehta hai.
 
 **Asli naam:** mahine ke mahine tod do = ledger ke mahine ke partition, pichhla jud gaya, likh do = snapshot (mahine
 ka total; balance = pichhla snapshot + uske baad ki lines), purana data badlega nahi = purani line immutable.

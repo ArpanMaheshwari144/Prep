@@ -155,7 +155,7 @@ Bahut saare chhotu rakh le. Aur khabar pehle se taiyaar rakh, ek chhoti parchi m
 
 Kaunsa DB, iska jawab FR se milega: interviewer bole "likhai bahut hai, 50,000 fetcher, har fetcher 100-1000 khabar laa raha, har minute DB me update", tab write-heavy hai aur Cassandra ka sense banta.
 
-Bole "padhai zyada, likhai me itni dikkat nahi", to Cassandra lunga hi nahi, Postgres se kaam chal jaayega. Badi companiyan dono rakh sakti: ACID wala bhi aur NoSQL bhi (key-value / JSON me khabar ka title, khabar).
+Bole "padhai zyada, likhai me itni dikkat nahi", to Cassandra lunga hi nahi, Postgres se kaam chal jaayega. Badi companiyan dono rakh sakti hain: ACID wala bhi aur NoSQL bhi (key-value / JSON me khabar ka title, khabar).
 
 *Technical me:* shuruaat = Postgres (row: title, url, category, time, consistency); FR me write-heavy aaye = Cassandra; dono saath = polyglot persistence.
 
@@ -240,7 +240,7 @@ Khabar aayi, maine apna algorithm chala ke chhaant liya: ye tech ki, ye cricket 
 
 Khabar to sabki ek hi hai: AI launch hua to poori duniya ke liye, Rahul aur Priya ko alag khabar thodi.
 
-Pasand dekh ke us category ki parchi se khabar (har user ki alag feed nahi, sabki ek category parchi, kadam 8), taaki app kholte hi turant dikhe; neeche scroll karo to apne aap load.
+Pasand dekh ke us category ki parchi se khabar do (har user ki alag feed nahi, sabki ek category parchi, kadam 8), taaki app kholte hi turant dikhe; neeche scroll karo to apne aap load.
 
 Login hai to pasand ke hisaab se, category chunne ka option; login nahi to bas normal khabar. Ye FR me likh sakte.
 

@@ -142,7 +142,7 @@ Uska token ek line wala kar do. Jaise abhi number hai 9, to agla 10. Matlab ek l
 
 **▸ Arpan ka jawab**
 
-Uske peeche kuch laga do, kuch aisi algorithm set kar do ki wo number apna bhi chhota kar de. Jaise DL 3C, phir agla aa jaayega 4C, 5C, phir 5D, phir A, AB ke baad CB, ye aata rahega. 1 2 3 4 ki jagah 1 2 4 3 ya 1 3 2 4, aisa kuch, hum combination bana sakte hain. 7 character hain to kaafi combination ho sakte hain.
+Uske peeche kuch laga do, kuch aisi algorithm set kar do ki wo number ko bhi chhota kar de. Jaise DL 3C, phir agla aa jaayega 4C, 5C, phir 5D, phir A, AB ke baad CB, ye aata rahega. 1 2 3 4 ki jagah 1 2 4 3 ya 1 3 2 4, aisa kuch, hum combination bana sakte hain. 7 character hain to kaafi combination ho sakte hain.
 
 *Technical me:* "number plate jaise akshar bhi, combination" = base62 (0-9, a-z, A-Z), "7 character, kaafi combination" = 62^7, ~3.5 lakh crore code.
 
@@ -282,7 +282,7 @@ Ab Punjab ke log Punjab ke register pe, Delhi ke Delhi me, UP ke UP me; dhoondhn
 
 **▸ Arpan ki ek aur misaal (10 logon ki chain, 13-Dec round)**
 
-**Arpan:** Mod se bantoge to har nayi machine pe phir se mod, phir sab dobara dekhna; data to badhta hi rahega, kitni baar karoge. Isliye machine ko gol chakkar me bitha do (A, B, C, D). Jaise 10 log haath pakad ke chain banaye khade hain: 10ve aur 1st ke beech ek naya aadmi aaya, to bas wo do log haath chhodte hain, naya beech me jud jaata hai, poori chain disturb nahi hoti. Waise hi E ko D aur A ke beech lagaya to sirf wahi do machine hilti hain. Aur naya link B aur C ke beech gira to chupchaap wahin baith jaata hai.
+**Arpan:** Mod se baantoge to har nayi machine pe phir se mod, phir sab dobara dekhna; data to badhta hi rahega, kitni baar karoge. Isliye machine ko gol chakkar me bitha do (A, B, C, D). Jaise 10 log haath pakad ke chain banaye khade hain: 10ve aur 1st ke beech ek naya aadmi aaya, to bas wo do log haath chhodte hain, naya beech me jud jaata hai, poori chain disturb nahi hoti. Waise hi E ko D aur A ke beech lagaya to sirf wahi do machine hilti hain. Aur naya link B aur C ke beech gira to chupchaap wahin baith jaata hai.
 
 *Technical me:* "gol chakkar" = hash ring, "sirf do log hilte" = nayi node aane pe sirf pados ki keys move.
 
@@ -349,7 +349,7 @@ Humne A, B pe likha na, to token ko do se hi padhwao. Agar do likh rahe hain to 
 
 **▸ Arpan ka jawab**
 
-Sabko wahi token chahiye. To us chhote register ko bahut saaron me baant do. Ek hi kyun hai wo register, 10 register bana de, uski photocopy bana de aur divide kar de. Ek hi chhote register pe ek saath itne log nahi aa rahe, wo bant gaya. 10 kar do, 100 kar do.
+Sabko wahi token chahiye. To us chhote register ko bahut saaron me baant do. Ek hi kyun hai wo register, 10 register bana de, uski photocopy bana de aur divide kar de. Ab ek hi chhote register pe ek saath itne log nahi aayenge, wo bant gaya. 10 kar do, 100 kar do.
 
 *Technical me:* "chhote register ki photocopy, divide" = Redis replica (padhai copies me bantna).
 
@@ -357,7 +357,7 @@ Sabko wahi token chahiye. To us chhote register ko bahut saaron me baant do. Ek 
 
 **Arpan:** Us counter wale ko bol: ye information tu rakh le, baar-baar uth ke kyun ja raha hai. Ek chhoti parchi le, uska token aur information apne paas rakh.
 
-Maan le roz 100 log aaye, ek hi information maang rahe, aur wo mere se pachaas kadam door hai, mujhe har baar wahin jaana padta. Main wo information utha ke apne paas ek page pe likh lunga, aur apni kursi pe baith gaya.
+Maan le roz 100 log aaye, ek hi information maang rahe, aur wo mere se pachaas kadam door hai, mujhe har baar wahin jaana padta. Main wo information utha ke apne paas ek page pe likh lunga, aur apni kursi pe baith jaaunga.
 
 Ab koi poochhe to "le bhai, teri information ye rahi". Mujhe dobara kahin jaana nahi padta.
 
@@ -371,7 +371,7 @@ To main us pe nazar rakhunga: chhotu dekh, sun idhar aa, iski umar abhi 20 secon
 
 Aur 10 lakh log aa rahe to ek counter pe nahi, 10 pe baant do, aur sabki umar ek saath khatam nahi hogi, kisi me thoda jitter, kisi ki 20 second me, kisi ki 30 me, kisi ki 50 me.
 
-Maan lo kuch der ke liye meri nazar hat gayi aur counter 7 ki umar khatam ho gayi, wahan ek saath ek lakh request aa gayi. Kya wo ek lakh DB pe jaayengi? Nahi.
+Maan lo kuch der ke liye meri nazar hat gayi aur counter 7 ki umar khatam ho gayi, wahan ek saath ek lakh request aa gayin. Kya wo ek lakh DB pe jaayengi? Nahi.
 
 Mote register pe bheed lag jaayegi, aur bhi log wahan apna kaam kar rahe, unke liye dikkat hogi. To main bolunga: sab ruko, chupchaap, ekdam shaanti.
 

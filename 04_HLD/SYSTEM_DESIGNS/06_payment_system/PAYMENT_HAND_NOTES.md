@@ -312,7 +312,7 @@ Us register ko kaat do, chhote-chhote tukde kar do. "Le bhai, tu yahan likh, tu 
 
 **▸ Maan lo Diwali sale pe sirf DB nahi, sab pe pel**
 
-**Arpan:** Load balancer plus read replica, aur hum server badha denge, koi dikkat nahi. Alag-alag server hain to saga hi hamare paas.
+**Arpan:** Load balancer plus read replica, aur hum server badha denge, koi dikkat nahi. Alag-alag server hain to saga hi hamare paas hai.
 
 *Technical me:* app server scale + LB, padhai read replica pe, likhai shard pe.
 

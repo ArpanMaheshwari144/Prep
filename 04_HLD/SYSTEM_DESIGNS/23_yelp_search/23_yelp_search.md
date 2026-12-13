@@ -69,7 +69,7 @@ NFR  S  bahut saare user aayein to app na gire
      jhootha review = hamare haath me nahi, NFR nahi
 ```
 
-**Numbers (Arpan):** Zomato jaisa aas-paas dhoondhne wala app, worldwide nahi (US me). Ek area me 10-20 hazaar log ek saath search,
+**Numbers (Arpan):** Zomato jaisa aas-paas dhoondhne wala app, worldwide nahi (US me). Ek area me 10-20 hazaar log ek saath search karein,
 itna server sambhal leta; 5 lakh faltu number.
 
 **API (Arpan):** "API yahan koi lambi kahani nahi: user search POST karega, saath me uske coordinates; GET se apne result."
@@ -83,9 +83,9 @@ API     POST search   -> "burger" + Ravi ke coordinates (lat / long)
 
 ## 1. "burger" pe 8 second, "burgr" pe zero (aas-paas + Elasticsearch)
 
-Abhi sirf Postgres hai, 50 lakh restaurant, har ek ke naam aur menu me "burger" dhoondhna (LIKE '%burger%') 8 second,
+Abhi sirf Postgres hai, 50 lakh restaurant, har ek ke naam aur menu me "burger" dhoondhne me (LIKE '%burger%') 8 second,
 aur "burgr" likha to ek bhi result nahi. Ravi ka latitude longitude lo, uske aas-paas ke restaurant hi dekho, jaise Uber
-me karte. Text dhoondhna Elasticsearch ka kaam: kuch bhi likho, sahi option de deta, "burgr" pe bhi burger.
+me karte hain. Text dhoondhna Elasticsearch ka kaam: kuch bhi likho, sahi option de deta hai, "burgr" pe bhi burger.
 
 **Asli naam:** aas-paas = geo filter (geohash / radius), text = Elasticsearch (inverted index), galat spelling pe bhi =
 fuzzy search (typo tolerance).
@@ -136,7 +136,7 @@ flowchart TB
 
 ## 3. Dopahar ka naya burger, ES ko raat 2 baje pata (badlaav pe event)
 
-Sync job raat 2 baje chalti; paas wale Burger Point ne dopahar 1 baje joda "Paneer Burger", shaam 8 baje search me nahi. Postgres me badlaav aate hi
+Sync job raat 2 baje chalti hai; paas wale Burger Point ne dopahar 1 baje "Paneer Burger" joda, shaam 8 baje search me nahi aata. Postgres me badlaav aate hi
 ek event bhejo jo ES ko update kare, jaise S3 ka "file aa gayi" event. Raat wali job bhi chalti rahe, jo event chhoota
 wo pakde. Yahan queue / Kafka nahi; Kafka numbers dekh ke: ek saath ~20 hazaar seedha sambhal jaata, Kafka tab
 jab peak pe lakh log ek saath aayein (Arpan).

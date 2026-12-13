@@ -199,11 +199,11 @@ Kafka mere liye ek aisa banda hai jo bheed ko kaabu karta hai. Stadium ke bahar 
 
 **▸ Maan lo pooche app ke andar hi async thread kyun nahi**
 
-**Arpan:** Kaam disk pe rehna chahiye. Thread hai aur kuch gir gaya to thread sab kho dega, wo hum afford nahi kar sakte; email kisko gaya, kya gaya, kuch pata nahi lagega. Kafka apni cheez disk pe rakhta, consumer kahan tak hai, offset hai.
+**Arpan:** Kaam disk pe rehna chahiye. Thread hai aur kuch gir gaya to thread sab kho dega, wo hum afford nahi kar sakte; email kisko gaya, kya gaya, kuch pata nahi lagega. Kafka apni cheez disk pe rakhta hai, aur consumer kahan tak hai, uska offset hai.
 
 **▸ Maan lo pooche RabbitMQ jaisi aam queue kyun nahi**
 
-**Arpan:** Server ki memory me list rakhi to restart pe saari khabar gaayab. RabbitMQ jaisi aam queue me ek ne khabar padhi aur wo line se hata degi, jaise pehle cinema me ticket le ke line me lagte, gate wala ticket phaad deta taaki us ticket pe koi doosra na ghuse. Hamein aisa chahiye jisme khabar hate na, isliye Kafka: khabar disk pe, mitegi nahi; har service apna bookmark rakhti.
+**Arpan:** Server ki memory me list rakhi to restart pe saari khabar gaayab. RabbitMQ jaisi aam queue me ek ne khabar padhi aur wo line se hat jaayegi, jaise pehle cinema me ticket le ke line me lagte, gate wala ticket phaad deta taaki us ticket pe koi doosra na ghuse. Hamein aisa chahiye jisme khabar hate na, isliye Kafka: khabar disk pe, mitegi nahi; har service apna bookmark rakhti.
 
 **▸ Maan lo pooche Kafka kab nahi chahiye**
 
@@ -229,7 +229,7 @@ Maan le stadium me line hai, ek aadmi ruk gaya, wahin se peeche sab disturb ho g
 
 **▸ Maan lo Fraud me bug tha, 2 din galat kaam kiya.**
 
-**Arpan:** Khabar 7 din disk pe padi rehti, bug theek karo, Fraud ka bookmark 2 din peeche, dobara padh lega; baaki ka apna bookmark, nayi service shuru se padh legi.
+**Arpan:** Khabar 7 din disk pe padi rehti, bug theek karo, Fraud ka bookmark 2 din peeche karo, wo dobara padh lega; baaki ka apna bookmark, nayi service shuru se padh legi.
 
 *Technical me:* retention ke andar offset reset (replay).
 
@@ -276,7 +276,7 @@ Bheed bahut hai, wo akela admin nahi sambhal pa raha, to inke liye aur gate khad
 
 **▸ Arpan ka jawab**
 
-3 punch ho gaya hai. To aise kar de, un saalon ko mila de, ek bana de, ek kamre me hi baitha de. Is kamre me 3 baithe hain, koi bhi aaye, bas in 3 me se ek pe bhej. Jisne punch kar diya, baaki 2 usko dekhe hi nahi.
+3 baar punch ho gaya hai. To aise kar de, un saalon ko mila de, ek bana de, ek kamre me hi baitha de. Is kamre me 3 baithe hain, koi bhi aaye, bas in 3 me se ek pe bhej. Jisne punch kar diya, baaki 2 usko dekhe hi nahi.
 
 *Technical me:* "ek kamre me baitha de, ek bana de" = consumer group, "3 me se ek pe bhej" = ek partition group me ek hi consumer ko, "baaki 2 dekhe hi nahi" = group me ek khabar ek hi checker ke paas (par commit se pehle gira to dobara aa sakti, [kadam 6](12_message_queue_kafka.md#6-checker-register-me-likhne-se-pehle-gira-pehle-aaya-dekh-lo)).
 
@@ -299,7 +299,7 @@ Bheed bahut hai, wo akela admin nahi sambhal pa raha, to inke liye aur gate khad
 
 **▸ Arpan ka jawab**
 
-Bhai "likh di" tab bolna jab uski ek aur copy bane aur wo bhi likh de. Matlab replica hai, replica ne bol diya "likh liya", sab bolein, tab. Ye raha connection.
+Bhai "likh di" tab bolna jab uski ek aur copy bane aur wo bhi likh de. Matlab replica hai; jab replica bol de "likh liya", sab bol dein, tab. Ye raha connection.
 
 *Technical me:* "copy bhi likh de, tab likh di" = acks=all, "replica ne bol diya likh liya" = in-sync replica ki haan (min.insync.replicas = 2). Dono copy gir jaayein aur sirf leader bache: min.insync.replicas = 2 ho to Kafka likhna mana kar deta (khabar khone se behtar rukna), 1 ho to leader akela likh leta.
 
@@ -310,7 +310,7 @@ Bhai "likh di" tab bolna jab uski ek aur copy bane aur wo bhi likh de. Matlab re
 
 **▸ Arpan ka jawab**
 
-Idempotency check kar le ki wo pehle aaya hai. Bas, samajh ja.
+Idempotency check kar le ki wo pehle aaya hai ya nahi. Bas, samajh ja.
 
 *Technical me:* "check kar le ki pehle aaya hai" = idempotency (eventId se dobara wali khabar pakad ke chhodna).
 

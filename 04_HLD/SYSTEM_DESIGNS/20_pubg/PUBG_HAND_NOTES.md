@@ -226,7 +226,7 @@ Server is scene ko recreate karega: goli kahan se chali, Arpan us waqt kahan tha
 
 Ek aur scene: saamne se goliyan chal rahi, main bhaag ke ekdum deewar ke peeche gaya, phir bhi mar gaya. Bahut baar hua. Server ki aankhen thodi hain, wo API se, ping se baat kar raha.
 
-Goli seedhi line me chali; deewar pe lagti to server mana karta, wo deewar wala scene pata hai. Par server mujhe (delay jitna) peeche karke dekhega aur goli aayi; agar main wahan tha to goli seedhi mujhe lagi, khatam kahani.
+Goli seedhi line me chali; deewar pe lagti to server mana karta, wo deewar wala scene pata hai. Par server mujhe (delay jitna) peeche karke dekhega ki goli aayi; agar main wahan tha to goli seedhi mujhe lagi, khatam kahani.
 
 *Technical me:* "server ki maano, 3 kadam peeche" = server reconciliation, "server scene recreate / replay kare, mujhe peeche karke dekhe" = lag compensation (server rewind: goli wale ke ping jitna duniya peeche), "deewar ke peeche phir bhi mara" = lag compensation ka asar.
 

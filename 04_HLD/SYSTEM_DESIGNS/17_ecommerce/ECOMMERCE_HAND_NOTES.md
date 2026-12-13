@@ -195,7 +195,7 @@ Manager ko bola: iPhone alag dabbe me, alag dukaan me le jao, wahan becho; yahan
 
 Mausi ke mart me ghee pe yahi: ghee ki alag line, line aati jaaye, paise dete jaayein, nikalte jaayein; aata-daal wale normal me, faltu bheed nahi.
 
-Har bikri pe -1 ek hi transaction me, beech me race nahi: aakhri dabba pe do log aaye to jo pehle aaya usko, doosre ko "stock nahi". Customer naraaz hoga, ye mat bolna: 500 hai to 500 hi bikenge, 1000 ya 20,000 kahan se laayenge.
+Har bikri pe -1 ek hi transaction me, beech me race nahi: aakhri dabbe pe do log aaye to jo pehle aaya usko, doosre ko "stock nahi". Customer naraaz hoga, ye mat bolna: 500 hai to 500 hi bikenge, 1000 ya 20,000 kahan se laayenge.
 
 *Technical me:* board / gali = sale traffic ko alag service pe route karna · -1 ek transaction me = atomic decrement.
 
@@ -490,7 +490,7 @@ Upar se ek job chal jaayegi jo sabko sync karti rahe, poora picture.
 
 **Arpan:** Ek chhotu bitha do jo dekhe B aur C wapas aaye ya nahi, warna kal B, C khade ho jaayein aur bagawat pe utar aayein to dikkat.
 
-Aaye to chhotu halla macha de aur unhe batao: tum thodi der band the, tumhara kaam D aur E ko de diya, tum chup raho; tumhare paas Rahul ka jo purana tha (cart me 10 iPhone ho to bhi) use 0 kar do.
+Aaye to chhotu halla macha de aur unhe bataye: tum thodi der band the, tumhara kaam D aur E ko de diya, tum chup raho; tumhare paas Rahul ka jo purana tha (cart me 10 iPhone ho to bhi) use 0 kar do.
 
 Ab line me aage khade ho jao, koi naya aayega to tumhe agla kaam milega. Jaise company: ek employee chala gaya to company nahi rukti, doosre se kaam karwa lete.
 

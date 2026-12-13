@@ -135,7 +135,7 @@ Twitter ko engagement ke hisaab se dekhna hai. Naya banda aaya, kisi ko follow n
 
 **▸ Arpan ka jawab**
 
-Baar-baar DB jaana padta. Mere 10 dost hain, wo 10 dost 3 logon ko follow kar rahe, roz din ka hisaab maang rahe. Har baar un teeno ke paas kyun jaun jab roz yahi karna hai? Main kahunga tum teeno idhar aao, mujhe apna de do, main apne paas rakhunga aur apne paas se bhej dunga. Dobara DB hit nahi. Unhone app khola, unhe turant mila. Har baar mote register me nahi jaana pada.
+Baar-baar DB jaana padta. Mere 10 dost hain, wo 10 dost 3 logon ko follow kar rahe, roz din ka hisaab maang rahe. Har baar un teeno ke paas kyun jaun jab roz yahi karna hai? Main kahunga tum teeno idhar aao, mujhe apna de do, main apne paas rakhunga aur apne paas se bhej dunga. Dobara DB hit nahi. Unhone app khola, unhe turant mila. Har baar mote register me nahi jaana padega.
 
 *Technical me:* mota register = DB · "apne paas rakhunga, apne paas se bhej dunga" = har user ka pehle se bana inbox (Redis), "dost apna mujhe de do" = tweet aate hi followers ke inbox me (fanout on write), "dobara DB hit nahi" = feed seedha inbox se.
 
@@ -214,7 +214,7 @@ Sabse pehle ek threshold rakho, itne followers paar gaye to inbox me push nahi, 
 
 **▸ Maan lo dabbe bharne wala worker tez nikla. Ravi ke dabbe me Arpan ke tweet ki ID aa gayi, Ravi ne poora tweet kholna chaha, par Cassandra wala worker abhi peeche hai, tweet likha hi nahi gaya.**
 
-**Arpan:** Do raaste, dono saath le ke chalunga. Pehla: ek key pe ek hi partition me jaata, us partition me kram pakka: pehle Cassandra me save, phir Ravi ki feed me push. Doosra: jab tak tweet Cassandra me save nahi hua tab tak push nahi, kyunki tweet save hona sabse zaroori hai; jitne save ho jaayein, unhe turant Ravi ki feed me push kar do. Push to pehle ho chuka hota hai, aisa nahi ki Ravi feed khole aur gola ghoome; wo scroll karta jaayega, tweet dikhte rahenge.
+**Arpan:** Do raaste, dono saath le ke chalunga. Pehla: ek key ek hi partition me jaati, us partition me kram pakka: pehle Cassandra me save, phir Ravi ki feed me push. Doosra: jab tak tweet Cassandra me save nahi hua tab tak push nahi, kyunki tweet save hona sabse zaroori hai; jitne save ho jaayein, unhe turant Ravi ki feed me push kar do. Push to pehle ho chuka hota hai, aisa nahi ki Ravi feed khole aur gola ghoome; wo scroll karta jaayega, tweet dikhte rahenge.
 
 *Technical me:* "ek key ek partition, kram pakka" = partition key se ordering · "jitne save ho jaayein unhe turant push" = save hone ke baad hi fan-out (save wala worker push ko batata; asli taala yahi).
 
@@ -382,7 +382,7 @@ Har worker / consumer ka status. 9 ne bata diya, ek nahi bata paaya to dekhunga,
 
 **Isi Maan lo me aur neeche ("zinda hoon" kaafi nahi, kaam kahan tak hua):**
 
-**Arpan:** "zinda hoon" kaafi nahi. Chhotu tu zinda hai na? Haan. Kaam kahan tak hua? "Main zinda hoon, kaam kar raha hoon." Mujhe ye bata kaam kahan tak hua. "Abhi kuch feed reh rahi." In 10 ne kaam kar liya, tere paas aisa kya kaam?
+**Arpan:** "zinda hoon" kaafi nahi. Chhotu tu zinda hai na? Haan. Kaam kahan tak hua? "Main zinda hoon, kaam kar raha hoon." Mujhe ye bata kaam kahan tak hua. "Abhi kuch feed reh gayi hai." In 10 ne kaam kar liya, tere paas aisa kya kaam?
 
 Ek aur chhotu ko bhej ke dekho: "Arpan bhai, iske paas bahut bada chunk hai, akele sambhal nahi pa raha, thak chuka." Kisi ke paas 10 newspaper the, kisi ke 20, is bande ke paas 50 aa gaye.
 
@@ -463,7 +463,7 @@ Mere paas ek mota register hai, sab likha hua. 1,00,000 page me dhoondhna time l
 
 **▸ Maan lo Arpan ne tweet delete kar diya, par 8000 logon ke dabbe me uska number (ID) abhi bhi pada hai.**
 
-**Arpan:** Tweet feed me push ho chuka tha to Ravi ko kuch second ke liye dikh sakta hai; Twitter ko baad me pata chala user ne delete kar diya, to wahan likh dega "the user has deleted this post". Ye aasaan cheez hai.
+**Arpan:** Tweet feed me push ho chuka tha to Ravi ko kuch second ke liye dikh sakta hai; Twitter ko baad me pata chalega ki user ne delete kar diya, to wahan likh dega "the user has deleted this post". Ye aasaan cheez hai.
 
 *Technical me:* tweet store me deleted flag (soft delete); kuch second purana dikhna = eventual consistency; "deleted" ki patti = tombstone; 8000 dabbe saaf nahi karne padte.
 
@@ -521,7 +521,7 @@ Instagram pe bhi yahi hota: profile photo update ki, turant refresh kiya to pura
 
 **▸ Arpan ka jawab**
 
-Twitter engagement ke hisaab se dekhna hai. Koi banda naya-naya join kiya, kisi ko follow nahi karta, to kya khaali page dikhaunga? Nahi.
+Twitter engagement ke hisaab se dekhna hai. Koi banda naya-naya join kare, kisi ko follow nahi karta, to kya khaali page dikhaunga? Nahi.
 
 Use trending dikhaunga: aaj ye hua, wo hua, jisse engagement bane.
 

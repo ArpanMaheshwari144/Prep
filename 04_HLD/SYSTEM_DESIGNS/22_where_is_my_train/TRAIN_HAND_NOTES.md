@@ -92,11 +92,11 @@ Mera phone, maan le Delhi se kahin ja raha hoon. Where Is My Train dekhega mere 
 
 Jaise-jaise train chali, mere cellular me dande aa rahe; mere paas ka koi tower hai to mera phone aur aas-paas ka tower aapas me continuous baat kar rahe.
 
-Usne (app ne) mere cellular data se nikaal liya ki train aas-paas yahan kahin ho sakti hai. Mere phone ka net band hai, usse farak nahi padta; mera sim ka cellular tower connected hai, train ko wahi chahiye.
+Usne (app ne) mere cellular data se nikaal liya ki train aas-paas yahan kahin ho sakti hai. Mere phone ka net band hai, usse farak nahi padta; mera sim cellular tower se connected hai, train ko wahi chahiye.
 
 Yahan WebSocket nahi, yahan cellular tower hai.
 
-Isliye Where Is My Train me kabhi train aa jaati hai par app dikhata hai abhi nahi aayi: wo andaza lagata hai ki train is 10 ya 5 km ke dayre me kahin bhi ho sakti hai, kyunki tower train se kitni door hai wo nahi pata.
+Isliye Where Is My Train me kabhi train aa jaati hai par app dikhata hai abhi nahi aayi: wo andaza lagata hai ki train is 10 ya 5 km ke dayre me kahin bhi ho sakti hai, kyunki tower train se kitna door hai wo nahi pata.
 
 GPS kyun nahi: pehle socha GPS se connect kar dete hain, dikkat kya hai. Phir dekha GPS on-off hota rehta, battery ke saath chalta, gaon me pahunch gaye to dikkat, kahin net nahi. Tower to bhar-bhar ke aa rahe. Mujhe bas range chahiye, pakki jagah nahi: ye is station se pehle hai, to log taiyaar rahein. Train chalti hai to GPS aur net hilte-julte rehte hain, aur train lohe ka dabba hai, uske andar satellite ka signal achhe se aata hi nahi.
 
@@ -113,7 +113,7 @@ Main train me baitha, train bahar outer pe khadi, aur station pe mera dost khada
 
 Aas-paas ka tower app pakad lega aur info update kar dega: ye abhi pahunchi nahi, abhi yahan khadi hai, aur neeche "train is delayed by 10 minutes", expected time 10 baje tha, ab 10:15 / 10:30.
 
-Zaroori nahi jo train ka data humne store kar rakha, train wahi pahunch jaaye; wo cheez hum update karenge jab train chalegi. Dost ko dikhega train ruki hui hai bahar outer pe, aur expected time, confirm time nahi.
+Zaroori nahi ki jo train ka data humne store kar rakha hai, train wahin pahunch jaaye; wo cheez hum update karenge jab train chalegi. Dost ko dikhega train ruki hui hai bahar outer pe, aur expected time, confirm time nahi.
 
 *Technical me:* timetable = shuruaat ka andaza (offline, phone me), asli khabar jeetti hai: "delayed by X min" + expected time (ETA, pakka nahi).
 
@@ -130,7 +130,7 @@ Ek-do-teen aadmiyon ne bhi net aur GPS on kar rakha hai to Where Is My Train ko 
 
 Jahan-jahan log is station pe app khol ke poochh rahe, unke app me update chala jaayega ki train abhi yahan khadi hai.
 
-Mere net band hone se farak nahi, par dost ka net on hona chahiye, kyunki update push hoga; dost bhi net band kare to use location nahi dikhegi.
+Mera net band hone se farak nahi padta, par dost ka net on hona chahiye, kyunki update push hoga; dost bhi net band kare to use location nahi dikhegi.
 
 *Technical me:* tower ka data operator (Jio) ke paas, bahar nahi aata; khabar = train me jinka net chalu unka app server ko bheje (crowdsourcing), server se dekhne walon ke phone pe push (unka net chahiye). Mera apna hisaab mere phone pe offline.
 
@@ -143,11 +143,11 @@ Mere net band hone se farak nahi, par dost ka net on hona chahiye, kyunki update
 
 **▸ Arpan ka jawab**
 
-Ye information hum apne aap se kar sakte hain. App ek jhatke me nahi banta, tukdon me: pehle UP ka, phir Delhi ka, phir iska, phir usko, phir joda.
+Ye information hum apne aap se kar sakte hain. App ek jhatke me nahi banta, tukdon me: pehle UP ka, phir Delhi ka, phir iska, phir uska, phir joda.
 
 Railway se hamein train ka bahut data mil sakta hai: kaunsa route kahan ja raha, kaunsi train kahan chalti. Phir maan le main Delhi se Jaipur gaya, dekh raha hoon is station ke beech 5 tower, us station ke beech 3, us ke beech 4.
 
-Information gather karni padegi: ya to kisi online resource se, ya khud se, ya apne bande laga ke. Jahan station ke paas jaal zyada hai wahan badhiya, koi dikkat nahi; gaon ke beech kam jaal hai, wahan dekhna kahan tower hai.
+Information gather karni padegi: ya to kisi online resource se, ya khud se, ya apne bande laga ke. Jahan station ke paas jaal zyada hai wahan badhiya, koi dikkat nahi; gaon ke beech kam jaal hai, wahan dekhna padega kahan tower hai.
 
 Wo information app me daalni padegi, warna app chal hi nahi sakta. Mil gayi to main ise feed kar lun, to ye precisely location bata sakta hai.
 
@@ -159,7 +159,7 @@ Wo information app me daalni padegi, warna app chal hi nahi sakta. Mil gayi to m
 
 To kisi authority ke paas ye jaankari pehle se hogi: kaunsa tower naya laga, kaunsa kahan gaya.
 
-Maan le railway ke paas hai: main railway ke paas gaya, meeting ki, "mujhe ek app banana hai jo train ke liye; mujhe data chahiye, kis station ke beech kitne tower aur kahan, bas".
+Maan le railway ke paas hai: main railway ke paas gaya, meeting ki, "mujhe ek app banana hai jo train ke liye hai; mujhe data chahiye, kis station ke beech kitne tower aur kahan, bas".
 
 Isme kisi ki private information nahi, wo to Jio ke paas hogi, wo hamein chahiye bhi nahi. Unhone de di, maine list app me daal di.
 

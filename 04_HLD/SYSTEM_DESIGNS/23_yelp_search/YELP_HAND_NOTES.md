@@ -75,7 +75,7 @@ Koi bhi kuch dhoondhe to use aas-paas ka search milna chahiye, jaise Zomato kart
 
 *Technical me:* FR = geo search (fuzzy bhi) + sort; NFR = DB aur search ka sync (Closed badge, change event + raat ki job).
 
-**Numbers:** Zomato jaisa aas-paas dhoondhne wala app, worldwide nahi (US me chalta). Ek area me 5 lakh log ek saath "pizza" faltu number hai; 10-20 hazaar maano, itna server sambhal leta, iske liye alag hal nahi chahiye.
+**Numbers:** Zomato jaisa aas-paas dhoondhne wala app, worldwide nahi (US me chalta). Ek area me 5 lakh log ek saath "pizza" dhoondhein, ye faltu number hai; 10-20 hazaar maano, itna server sambhal leta, iske liye alag hal nahi chahiye.
 
 ```
 API     POST search   -> "burger" + Ravi ke coordinates (lat / long)
@@ -95,7 +95,7 @@ API     POST search   -> "burger" + Ravi ke coordinates (lat / long)
 
 **▸ Arpan ka jawab**
 
-Ravi ne burger likha, to uske aas-paas ka, geohash, uska latitude longitude hoga, aur uske aas-paas ke jitne restaurant me burger hai wo dikha denge. Ye wahi cheez hai jo Uber me karte, same. Ab usne "burger" nahi "burgr" likha, to Elasticsearch hai, ek cheez jo kuch bhi likho sahi option de degi: burger.
+Ravi ne burger likha, to uske aas-paas ka dekhenge: geohash, uska latitude longitude hoga, aur uske aas-paas ke jitne restaurant me burger hai wo dikha denge. Ye wahi cheez hai jo Uber me karte hain, same. Ab usne "burger" nahi "burgr" likha, to Elasticsearch hai, ek cheez jo kuch bhi likho sahi option de degi: burger.
 
 *Technical me:* "aas-paas ke restaurant, latitude longitude" = geo filter (geohash / radius), "kuch bhi likho sahi option" = Elasticsearch (inverted index) + fuzzy search (typo tolerance).
 
@@ -108,7 +108,7 @@ Ravi ne burger likha, to uske aas-paas ka, geohash, uska latitude longitude hoga
 
 **▸ Arpan ka jawab**
 
-Postgres aur Elasticsearch ko sync kar do: Burger Singh close ho gaya to close dikha do. Ye thodi hoga ki Burger Singh search me aana hi band; Zomato me restaurant aate hain, bas Closed dikhta hai, dikkat kya hai. To Postgres aur Elasticsearch ke beech sync job chala do: ye ab close ho chuka, to close.
+Postgres aur Elasticsearch ko sync kar do: Burger Singh close ho gaya to close dikha do. Ye thodi hoga ki Burger Singh search me aana hi band ho jaaye; Zomato me restaurant aate hain, bas Closed dikhta hai, dikkat kya hai. To Postgres aur Elasticsearch ke beech sync job chala do: ye ab close ho chuka, to close.
 
 *Technical me:* "Postgres aur ES sync" = DB -> search index sync (Postgres sach, ES search ki copy), "band dukaan Closed dikhe" = status field (filter / badge), thodi der ES peeche = eventual consistency.
 
@@ -121,7 +121,7 @@ Postgres aur Elasticsearch ko sync kar do: Burger Singh close ho gaya to close d
 
 Koi badlaav hua to ek single job chala do. Raat ko jo job chalegi wo to chalegi, par badlaav ho rahe to jaise hi Postgres me aaye, ek event bhej do Elasticsearch ko: ye bhi aa gaya, ye bhi kar de. Jaise S3 me hota hai, same jawab.
 
-**Arpan (Kafka kab):** Kafka numbers dekh ke decide karunga. Zomato jaise food delivery me ek saath zyada se zyada 20 hazaar order maano, wo seedha sambhal leta, Kafka ka matlab nahi. Haan, ekdum peak pe 1 lakh log ek saath aa gaye to gola ghoomta dikhao, "order place ho gaya", Kafka peeche sambhal lega. Amazon jaise ke liye Kafka soch sakta.
+**Arpan (Kafka kab):** Kafka numbers dekh ke decide karunga. Zomato jaise food delivery me ek saath zyada se zyada 20 hazaar order maano, wo seedha sambhal leta, Kafka ka matlab nahi. Haan, ekdum peak pe 1 lakh log ek saath aa gaye to gola ghoomta dikhao, "order place ho gaya", Kafka peeche sambhal lega. Amazon jaise ke liye Kafka soch sakta hoon.
 
 *Technical me:* "badlaav pe event" = change event (Postgres me badlaav hua to event), "raat wali job bhi" = reconciliation job (jo event chhoota wo pakde).
 
@@ -132,7 +132,7 @@ Koi badlaav hua to ek single job chala do. Raat ko jo job chalegi wo to chalegi,
 
 **▸ Arpan ka jawab**
 
-Rating wale upar aayenge, par ye depend karta hai. Frontend pe sort ka option laga sakte: kilometer se sort ya rating se, user jo chune wo upar. Server ke paas saare restaurant rahenge, phone ke paas wahi jaayenge jo sort hue. Burger likha to saare aate hain: Burger King, naam me burger, menu me burger, neeche hi sahi par aate. Ravi ne "rating se sort" kiya to rating wale upar, chahe 4 km ho, 10 km ya 15 km.
+Rating wale upar aayenge, par ye depend karta hai. Frontend pe sort ka option laga sakte hain: kilometer se sort ya rating se, user jo chune wo upar. Server ke paas saare restaurant rahenge, phone ke paas wahi jaayenge jo sort hue. Burger likha to saare aate hain: Burger King, naam me burger, menu me burger, neeche hi sahi par aate hain. Ravi ne "rating se sort" kiya to rating wale upar, chahe 4 km ho, 10 km ya 15 km.
 
 *Technical me:* "sort ka option user chune" = sort param (rating / doori), "server ke paas saare, phone ko sorted pehle 10" = server-side sort (Elasticsearch me) + pagination.
 

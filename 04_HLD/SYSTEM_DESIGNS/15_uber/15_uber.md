@@ -148,7 +148,7 @@ flowchart TB
 
 Har 4 sec, 5 lakh driver = 1.25 lakh update / sec. Normal DB ghut gaya, aur jagah 30 sec peeche chal rahi. Do raaste
 the: ya to chhoti parchi, kaat ke nayi jagah likho; ya bada dabba jo likhne me tez ho. Abhi ki aakhri jagah chhoti parchi
-(Redis) pe, kaat ke nayi: guddi chalta dikhe, driver neeche pahuncha ye wahi se. Poora raasta bada bhai me, jo isi
+(Redis) pe, kaat ke nayi: gudda chalta dikhe, driver neeche pahuncha, ye wahin se pata. Poora raasta bada bhai me, jo isi
 kaam ke liye bana hai, apni copies khud rakhta; mahine bhar ka raasta = pattern (achhe raaste, kahan ride zyada, concert).
 
 **Asli naam:** bada bhai = Cassandra (likhai tez, apni copies, machine jodo to badhta; andar ring = consistent hashing, nayi machine jude to sirf paas ka hissa hile). Cassandra me raasta: driver_id pe,

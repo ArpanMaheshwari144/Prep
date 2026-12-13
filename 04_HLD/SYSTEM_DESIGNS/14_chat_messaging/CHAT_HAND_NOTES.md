@@ -122,7 +122,7 @@ WebSocket hai to message ke aadan-pradan ki koi API nahi, wo taar pe hi. Purani 
 
 **▸ Arpan ka jawab**
 
-Server ko poochne ka mauka hi na do. Ravi ne kuch bheja to seedha bhej do, bas kaam khatam. Naam kya hai, technology kya hai, wo hogi koi. Bas beech me aisa dabba rakh do jo jaise hi kuch aaya, turant doosre bande ko bhej de. Kuch scene honge jahan pench phans sakta, jaise phone band hai, net nahi hai, wo aage dekhte.
+Server ko poochne ka mauka hi na do. Ravi ne kuch bheja to seedha bhej do, bas kaam khatam. Naam kya hai, technology kya hai, wo hogi koi. Bas beech me aisa dabba rakh do jo jaise hi kuch aaya, turant doosre bande ko bhej de. Kuch scene honge jahan pench phans sakta, jaise phone band hai, net nahi hai, wo aage dekhte hain.
 
 *Technical me:* "poochne ka mauka hi na do" = polling band, "beech ka dabba jo aate hi turant bhej de" = WebSocket (khula taar, server khud push kare).
 
@@ -166,7 +166,7 @@ Ek map rakh le apne paas, DSA wala map: ye is server pe hai, ye us server pe. Dh
 
 **▸ Neeche gaye: karodon taar, ek server ki memory**
 
-**Arpan:** Subah sabne ek saath app khol li, karodon taar khule hain, ek server ki memory jawab de degi. To bahut saare chat server laga do aur aage LB khada kar do. Har server pe bhi har taar ke liye alag aadmi nahi bithana: event loop jaisa, kuch hi thread hain aur jis taar pe message aaya bas usi ko sambhalte.
+**Arpan:** Subah sabne ek saath app khol li, karodon taar khule hain, ek server ki memory jawab de degi. To bahut saare chat server laga do aur aage LB khada kar do. Har server pe bhi har taar ke liye alag aadmi nahi bithana: event loop jaisa, kuch hi thread hain aur jis taar pe message aaya bas usi ko sambhalte hain.
 
 *Technical me:* event loop (kam thread, bahut connection) + LB ke peeche kai WebSocket server.
 
@@ -375,7 +375,7 @@ Ek ginti rakh lo, Redis me ya map me ya DB me: Ravi ne itne message padh liye. 5
 
 **▸ Arpan ka jawab**
 
-Group me double tick aata hai, Info me jaake dekhte hain kisne padha. Ravi ne nahi padha, Sita ne padh liya. Maine 975 bheja, Sita ka 978, iska matlab Sita ne 975 padha, tabhi uski ginti 978 hui. Ravi ne 968 padha, matlab wo bahut der se offline hai, ya pahuncha to usne ye message read nahi kiya. Number ghata lo, isse pata pad jaayega kisne padha, kisne nahi.
+Group me double tick aata hai, Info me jaake dekhte hain kisne padha. Ravi ne nahi padha, Sita ne padh liya. Maine 975 bheja, Sita ka 978, iska matlab Sita ne 975 padha, tabhi uski ginti 978 hui. Ravi ne 968 padha, matlab wo bahut der se offline hai, ya pahuncha to bhi usne ye message read nahi kiya. Number ghata lo, isse pata pad jaayega kisne padha, kisne nahi.
 
 *Technical me:* "ginti 978, matlab 975 padha" = read watermark (number >= 975 to padha), "number ghata lo" = har member ka bas ek number, 4.9 lakh ki jagah 500.
 

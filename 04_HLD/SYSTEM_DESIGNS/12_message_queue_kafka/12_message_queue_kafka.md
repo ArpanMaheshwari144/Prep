@@ -228,7 +228,7 @@ offset (har padhne wale ka bookmark), line dobara shuru, koi gum nahi = restart 
 khabar padhne se mit-ti nahi, 7 din disk pe rehti hai (retention). Fraud dheema hua to bas wo peeche rahega, SMS nahi
 rukega.
 
-**Maan lo Fraud me bug tha, 2 din galat kaam kiya:** Khabar 7 din disk pe padi rehti, bug theek karo, Fraud ka bookmark 2 din peeche, dobara padh lega; baaki ka apna bookmark, nayi service shuru se padh legi.
+**Maan lo Fraud me bug tha, 2 din galat kaam kiya:** Khabar 7 din disk pe padi rehti, bug theek karo, Fraud ka bookmark 2 din peeche karo, wo dobara padh lega; baaki ka apna bookmark, nayi service shuru se padh legi.
 **Asli naam:** retention ke andar offset reset (replay).
 
 **Ek aur misaal (Arpan, 2-Dec round):** 42 andar chale gaye to bookmark 43 pe rehta hai (offset), aur har room ka apna bookmark.
@@ -352,7 +352,7 @@ flowchart TB
 Admin ne ticket counter ko "likh di" bol diya, phir wo gira, aur uski jagah lene wale admin ke paas aakhri kuch
 logon ki list hi nahi thi. Jaise baap ne vasiyat ek hi copy me likhi, ghar walon ko bol diya "likh di", phir wo copy
 jal gayi. To "likh di" tab bolna jab pehle uski ek aur copy bane aur copy wala bhi likh de. Matlab
-replica hai, replica ne bol diya "likh liya", sab bolein, tab.
+replica hai; jab replica bol de "likh liya", sab bol dein, tab.
 
 **Asli naam:** copy bhi likh de, tab likh di = `acks=all`, replica ne bol diya likh liya = in-sync replica ki haan
 (`min.insync.replicas = 2`). Vasiyat ki copy = replica (har partition ki 3 copy, alag broker pe), admin gira to in-sync
@@ -384,7 +384,7 @@ flowchart TB
 
 Checker ne fan ka ticket punch karke seat pe baitha diya, par register me "ye fan ho gaya" likhne se pehle gir gaya.
 Naya checker register dekhta, wahan abhi purana hi likha hai, to wahi fan dobara bhejega. To idempotency check kar le
-ki ye pehle aaya hai. Aa chuka to chhod do. Bas, samajh ja.
+ki ye pehle aaya hai ya nahi. Aa chuka to chhod do. Bas, samajh ja.
 
 **Asli naam:** register me likhna = offset commit, wahi fan dobara = pehle kaam phir commit, to khabar khoti nahi par
 kabhi dobara aati (at-least-once). Check kar le ki pehle aaya hai = idempotency (`eventId` se dobara wali khabar pakad

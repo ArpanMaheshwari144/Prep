@@ -201,7 +201,7 @@ User ko kabhi pata nahi chalta: DB khud tod deta hai, app dobara chala deta hai,
 
 **Arpan:** Ek counter thodi hai, bank me hazaron counter hain. Jo do account ek doosre ke saath kar rahe, unko alag-alag kar dunga: Arpan-Ravi ek saath aa jaao, Priya-Amit ek saath, ye ek saath, ye ek saath.
 
-Aisa nahi ki sab meri line ke peeche khade ho; yahan ek group, yahan ek group. Sabke kaam 50 counter pe dhadadhad chalenge, koi kisi ko nahi kaat raha.
+Aisa nahi ki sab meri line ke peeche khade hon; yahan ek group, yahan ek group. Sabke kaam 50 counter pe dhadadhad chalenge, koi kisi ko nahi kaat raha.
 
 Maan le main papa ko paise bhej raha aur papa mujhe, bilkul saath me.
 
@@ -212,7 +212,7 @@ Offline me group wali cheez: sab group tod do, Arpan-Ravi ek saath, Priya-Amit e
 *Technical me:* "jo do takra rahe sirf unki line" = taala sirf un khaaton pe (per-account lock, row lock), baaki transfer saath-saath; kaam account ke hisaab se baanto (partition by account).
 Aur counter ek group ke liye nahi bana: Arpan aur Ravi ka kaam ek counter pe khatam hua to usi counter pe agla group aa jaayega, Priya-Amit aa jaao.
 
-Ek counter pe do group ki line bhi lag sakti hai, aur group me teen bhi ho sakte hain (Arpan, Ravi, Priya ek doosre ko bhej rahe ho).
+Ek counter pe do group ki line bhi lag sakti hai, aur group me teen bhi ho sakte hain (Arpan, Ravi, Priya ek doosre ko bhej rahe hon).
 
 Counter hisaab-kitaab se chalega; aisa nahi ki ek-ek group ka karke baithe raho, itne counter kaun bithayega.
 
@@ -277,7 +277,7 @@ Cashier badha do. Ek cashier tha, 10 cashier kar do, 10 counter kar do. Bheed ba
 
 *Technical me:* "10 cashier, 10 counter" = kai service machine, "doosre counter pe jaate" = LB khaali machine pe bheje.
 
-**Arpan (dheema chalega, galat nahi):** Bank ke server kabhi-kabhi down rehte; dheema chalta hai lekin consistent rahe. Aisa nahi ki system available rakhein aur kuch bhi, kahin bhi dikha dein.
+**Arpan (dheema chalega, galat nahi):** Bank ke server kabhi-kabhi down rehte; dheema chale lekin consistent rahe. Aisa nahi ki system available rakhein aur kuch bhi, kahin bhi dikha dein.
 
 *Technical me:* consistency > availability (CP), bheed pe dheema / "baad me try" chalega, galat balance nahi.
 
@@ -393,7 +393,7 @@ Use main ledger se milwao na. Asli to ledger hai. Arpan ka balance koi bhi haath
 
 Data tod do na bhai. 5 saal purana data thodi badlega, wo same hi rahega. Maan liya maine ek mahine me 10,000 ka kharcha kiya, wo 10 mahine purana hai, ab wo badlega thodi. Mahine ke mahine me tod do, kaam khatam.
 
-Arpan ne January se March tak itna kharch kiya, jud gaya, mil gaya. March se April tak itna kiya, use jod do. Pichhle mahine ka khaata thodi change kar sakte hain, agle mahine ka khaata hota rehta hai. Pichhle ka dekh ke tod do, tod ke likh do, dikkat khatam.
+Arpan ne January se March tak itna kharch kiya, jud gaya, mil gaya. March se April tak itna kiya, use jod do. Pichhle mahine ka khaata thodi change kar sakte hain, agle mahine ka khaata badalta rehta hai. Pichhle ka dekh ke tod do, tod ke likh do, dikkat khatam.
 
 *Technical me:* "mahine ke mahine tod do" = mahine ke partition, "pichhla jud gaya, likh do" = snapshot (mahine ka total), "purana data badlega nahi" = purani line immutable.
 

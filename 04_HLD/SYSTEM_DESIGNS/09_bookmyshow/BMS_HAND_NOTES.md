@@ -255,7 +255,7 @@ Humne use token diya, wo andar aa gaya. Iska matlab wo authenticate ho chuka, ab
 
 *Technical me:* "token diya, andar aa gaya, authenticate ho chuka" = token sirf gate ka pass, "seat ruk gayi, allot hue time me payment" = pay ka faisla hold ki ghadi (hold_until) karti. Do alag ghadiyan: token = gate, hold = seat.
 
-**▸ Arpan ka doosra jawab (der se seat chuni to 4-5 min ka grace)** Isme Arpan ki galti nahi. Koi har baar 9:59 pe seat chune to use 1 minute hi milega, ye galat baat. To andar aake seat chuni to thoda grace period de do, 4-5 minute, taaki pay kar le. 9ve minute pe chuni to 9 + 5 = 14 minute tak; usme pay ho gaya to theek, nahi to bahar.
+**▸ Arpan ka doosra jawab (der se seat chuni to 4-5 min ka grace)** Isme Arpan ki galti nahi. Koi har baar 9:59 pe seat chune to use 1 minute hi milega, ye galat baat hai. To andar aake seat chuni to thoda grace period de do, 4-5 minute, taaki pay kar le. 9ve minute pe chuni to 9 + 5 = 14 minute tak; usme pay ho gaya to theek, nahi to bahar.
 
 *Technical me:* "seat chuni to grace" = hold ki apni umar (hold_until), token khatam hone se nahi kat-ti.
 

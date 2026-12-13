@@ -138,7 +138,7 @@ To file main nahi leta, use parchi deta hoon jisme sab likha hai: parchi le ke b
 
 **▸ Arpan ka jawab**
 
-Badi file hai to 20-25 log lagao. File tod do, chhote-chhote hisse, sab apna hissa fatafat banao, jab sab ho jaaye to poori file ek jagah jod do. Upload ho jaaye to storage mujhe ek khabar bhej de ki ho gaya. Phir pehle sabse chhoti, theek-thaak quality bana do. Jaise dulha-dulhan ko apni shaadi ki video jaldi dekhni hai: pehle chhoti quality de do, ek baar dekh ke santusht ho jaayenge, aur peeche hamare log 720p, 4K banate rahenge.
+Badi file hai to 20-25 log lagao. File tod do, chhote-chhote hisse, sab apna hissa fatafat banayein, jab sab ho jaaye to poori file ek jagah jod do. Upload ho jaaye to storage mujhe ek khabar bhej de ki ho gaya. Phir pehle sabse chhoti, theek-thaak quality bana do. Jaise dulha-dulhan ko apni shaadi ki video jaldi dekhni hai: pehle chhoti quality de do, ek baar dekh ke santusht ho jaayenge, aur peeche hamare log 720p, 4K banate rahenge.
 
 *Technical me:* "upload ho gaya, khabar bhejo" = storage event, queue, "file tod do, 20-25 log" = segment me kaat ke parallel encoding (har tukda, har quality), "phir jod do" = merge, "pehle chhoti quality" = 360p pehle publish, baaki baad me.
 

@@ -335,7 +335,7 @@ denge: tu ab kahin nahi ja sakta, yahan se hil hi nahi sakta, is site ke liye tu
 ban list, permanent band = ban wala gate pe bina gine lautta.
 
 **Aur neeche (bouncer bhi roz 1000 se uljha, to pattern dekho):** pehle 1-2 baar chot khaayi to bouncer API gateway pe khada kiya. Ab bouncer bhi roz
-1000 logon se uljha hai. To pattern dekho: ye banda roz-roz aa ke yahi kar raha? Haan to ban karo, WAF me daal do,
+1000 logon se uljhta hai. To pattern dekho: ye banda roz-roz aa ke yahi kar raha? Haan to ban karo, WAF me daal do,
 block, kahani khatam.
 **Asli naam:** roz ka pattern = abuse pattern, WAF me daal do = WAF block list (gateway tak bhi nahi pahunchta).
 

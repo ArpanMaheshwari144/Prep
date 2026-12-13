@@ -82,7 +82,7 @@ NFR  S  scalable: billion user pe na toote, crore log ek saath chala rahe
 **Numbers (Arpan):** ~100 crore log roz (DAU, mota andaza), bahut bada system.
 
 **API (Arpan):** "Google ko Whitefield / Wilson Garden ka naam nahi, coordinate pata hote hain. Beech ki baat (yahan traffic,
-laal dikha do) API nahi, phone aur Maps lagaataar baat karte; shayad WebSocket (chat jaisa)."
+laal dikha do) API nahi, phone aur Maps lagaataar baat karte hain; shayad WebSocket (chat jaisa)."
 
 ```
 API     POST /route                 -> { from: (lat, long), to: (lat, long) }
@@ -111,7 +111,7 @@ chauraahon / shortcut pe chalo, beech me milo. Aadhe Bangalore ki jagah kuch haz
 
 **Ek aur misaal (Arpan, 12-Dec round):** main roz wahi 10 km jaata hoon, to har baar poora algorithm kyun chale? A se seedha B mat dekho. Beech me ek point Z maan lo: A se Z ka raasta aur Z se B ka raasta pehle se bana ke rakho, to A se B jud gaya. Google ko poora raasta nahi, chhote hisse dekhne hain, aur wo hisse pehle se bane hon.
 
-**Ek aur jawab (Arpan, 12-Dec round), pehle se bana maal kahan:** sadak kal bhi 4 km thi, aaj bhi, parson bhi; raaton-raat nahi badalti. To jo nahi badalta (sadak, doori, shortcut) wo ek baar bana ke CDN se phone tak bhej do, har baar server pe calculate mat karo. Google ke **offline maps** yahi karte: area download, poora raasta usi area me ho to phone khud raasta nikaal leta. Jo har minute badalta (jam, ETA, "10 min faster" wala doosra raasta) wo live wazan se server pe; offline me Google bhi traffic aur alternate route nahi deta ([Google Maps Help](https://support.google.com/maps/answer/6291838)). Roz ka pattern (shaam 6 baje yahan jam) bahut saare purane data se AI pehle se nikaal ke rakhta.
+**Ek aur jawab (Arpan, 12-Dec round), pehle se bana maal kahan:** sadak kal bhi 4 km thi, aaj bhi, parson bhi; raaton-raat nahi badalti. To jo nahi badalta (sadak, doori, shortcut) wo ek baar bana ke CDN se phone tak bhej do, har baar server pe calculate mat karo. Google ke **offline maps** yahi karte: area download, poora raasta usi area me ho to phone khud raasta nikaal leta. Jo har minute badalta (jam, ETA, "10 min faster" wala doosra raasta) wo live wazan se server pe; offline me Google bhi traffic aur alternate route nahi deta ([Google Maps Help](https://support.google.com/maps/answer/6291838)). Roz ka pattern (shaam 6 baje yahan jam) bahut saare purane data se AI pehle se nikaal ke rakhta hai.
 
 Arpan: "har baari algorithm process thodi karega; ek baar bana ke CDN me daal diya, CDN se serve." Offline map aakhir me phone me rehta, par aata CDN se (YouTube ka download bhi phone me rehta, aata CDN se).
 
@@ -149,7 +149,7 @@ nikaalo (Old Airport Road, 35 min) -> us raaste ki sadkon ka wazan badha do (jai
 42 min) -> phir badhao, phir dhoondho. Jo raasta pichhle se 80-90% same ho, hata do. Bache 2-3 ko ETA se sort, sabse upar
 neela, baaki dhoosar.
 
-**Asli naam:** alternative routes (penalty method) · candidate raaste aate, unhe ETA se rank karte.
+**Asli naam:** alternative routes (penalty method) · candidate raaste aate hain, unhe ETA se rank karte hain.
 
 ```mermaid
 flowchart LR
@@ -169,10 +169,10 @@ flowchart LR
 ## 0c. Map ki tasveer kahan se (tile, S3, CDN)
 
 Poori duniya ki ek tasveer phone pe bhejna bekaar. Duniya ko chaukor tukdon (TILE) me kaato: zoom 0 = 1 tile, har zoom pe
-har tukda 4 me, zoom 15 pe ek tile = kuch galiyan. Phone sirf screen wale tile maangta: GET /tile/{zoom}/{x}/{y}; ungli se
+har tukda 4 me, zoom 15 pe ek tile = kuch galiyan. Phone sirf screen wale tile maangta hai: GET /tile/{zoom}/{x}/{y}; ungli se
 khiskaya to kinare ke naye. Tile roz nahi badalte, isliye pehle se bana ke S3 jaise store me, aur Bangalore ke paas CDN se
 (YouTube / Netflix ka video jaisa). Aajkal aksar tasveer ki jagah DATA wala tile (yahan sadak, itni chaudi, ye naam), phone
-khud map banata, ghumao / zoom pe dhundhla nahi.
+khud map banata hai, ghumao / zoom pe dhundhla nahi.
 
 **Asli naam:** map tiles (z / x / y) · vector tile · CDN · object store (S3).
 
@@ -192,7 +192,7 @@ flowchart LR
 
 ## 0d. Laal / hara aur ETA (phone se lagaataar baat)
 
-Gaadi me Maps khula hai to phone har kuch second chupchaap bhejta: "main yahan, is speed se". Laakhon phone. Old Airport Road
+Gaadi me Maps khula hai to phone har kuch second chupchaap bhejta hai: "main yahan, is speed se". Laakhon phone. Old Airport Road
 pe 200 phone 8 km/h = laal; ORR pe 150 phone 40 km/h = hara. Isse har sadak (edge) ka wazan badalta: laal / hara dikhta, ETA
 nikalta, raasta badal sakta ("aage jam, ye 5 min tez"). Saath me pichhle hafton ka pattern: "har somvaar 9 baje Old Airport
 Road jam".
@@ -275,7 +275,7 @@ flowchart LR
 
 ## 3. Upar metro 60 km/h, neeche jam (metro me jam nahi lagta)
 
-Silk Board ke upar Namma Metro, neeche gaadiyan 5 km/h. Metro me 800 log, phone jeb me, sirf location on. Google ko dikhta
+Silk Board ke upar Namma Metro, neeche gaadiyan 5 km/h. Metro me 800 log, phone jeb me, sirf location on. Google ko dikhta hai
 "Silk Board pe 800 phone 60 km/h", sadak hari, log jam me phans gaye. Jisne Maps me mode chuna (car / metro / paidal), uski
 speed sadak me nahi ginni chahiye. Jinhone nahi chuna: metro me jam lag hi nahi sakta, jam sirf gaadi me. Gaadi wale ki location
 4-5 sec me hil hi nahi rahi, 5 minute ek jagah = sadak pe jam; metro wala 10 sec me Silk Board paar. Jo ek saath tez nikle
@@ -304,7 +304,7 @@ flowchart TB
 Maps ke raaste pe Old Airport Road pe tha, baatein karte galat mod, Domlur ki gali me. Phone aur server lagaataar baat kar
 rahe, location taaza hai, isliye pata chal gaya ki tu raaste se hat gaya. Maps kabhi nahi bolta "tu galat mud gaya". Ghar
 chaukor ghere me, teen gali judi hui, ghar doosri ke beech; dost pehli me ghus gaya to bolunga: peeche jaake doosri le, ya
-aage chal, aage se le liyo, baat ek hi. Sadak judi hai, to server tere aakhri point se turant naya raasta nikaalta: "aage se
+aage chal, aage se le liyo, baat ek hi. Sadak judi hai, to server tere aakhri point se turant naya raasta nikaalta hai: "aage se
 U-turn, wahin pahunch jaayega".
 
 **Asli naam:** off-route detection (phone pe ho sakta, raasta uske paas hai) · rerouting (aakhri point se, server pe, wahi route algo).
@@ -329,7 +329,7 @@ flowchart LR
 
 Wilson Garden pahunch ke "paas ka petrol pump" dhoondha; usi waqt 50 lakh log paas ka pump / ATM / chai dhoondh rahe, har ek
 ka "paas" alag. Tu SRV Agadi hospital ke paas, tere 2 km me ek pump; doosra banda bus stand pe (1.5 km door), uske 500 m me.
-Poore Wilson Garden ka ek bada gola banake dono ko same dikhaya to tujhe bus stand wala milega jo 2 km se zyada pad jaata.
+Poore Wilson Garden ka ek bada gola banake dono ko same dikhaya to tujhe bus stand wala milega jo 2 km se zyada pad jaata hai.
 Isliye shehar ko chhote tukdon me todo; har user ke apne tukde aur padosi tukdon me hi dhoondho, phir doori se sort.
 
 **Asli naam:** geohash / cell (Uber, Yelp jaisa) · nearby search (apna cell + padosi cell, phir doori se sort). Raaste ki doori (sadak se) aur seedhi doori alag; "paas" sadak wali doori se tay ho sakta.
@@ -354,11 +354,11 @@ flowchart LR
 
 Navigation chal rahi thi, Hebbal ke neeche lamba underpass aaya, 2-3 minute koi signal nahi. Us waqt phone aur server baat
 nahi kar sakte, ye pakka. Par raasta shuru hote hi Google raasta aur uske aas-paas ke map tukde phone pe bhej chuka hota hai,
-isliye screen khaali nahi hoti. Underpass me do cheez jaati: NET (server se baat band) aur GPS (satellite ka signal chhat
-ke neeche nahi aata). Sirf net jaaye aur GPS ho to guddi asli jagah pe hi chalti; GPS bhi gaya to aakhri speed + disha
+isliye screen khaali nahi hoti. Underpass me do cheezein jaati hain: NET (server se baat band) aur GPS (satellite ka signal chhat
+ke neeche nahi aata). Sirf net jaaye aur GPS ho to guddi asli jagah pe hi chalti hai; GPS bhi gaya to aakhri speed + disha
 (+ phone ke sensor) se andaze se aage. Jaise dost ko pehle bata do
-"tunnel me net jaayega, seedha rehna"; jis tunnel me roz net jaata hai, uska chhota patch pehle hi phone me ho sakta. Bahar (B) aate
-hi phone location bhejta, server wahin se aage ka raasta + ETA deta. Offline map chahiye ya nahi, ye FR me pehle hi saaf.
+"tunnel me net jaayega, seedha rehna"; jis tunnel me roz net jaata hai, uska chhota patch pehle hi phone me ho sakta hai. Bahar (B) aate
+hi phone location bhejta hai, server wahin se aage ka raasta + ETA deta hai. Offline map chahiye ya nahi, ye FR me pehle hi saaf kar lete hain.
 
 **Asli naam:** prefetch / cache (raasta + tile phone pe) · dead reckoning (GPS gaya to andaze se guddi) · reconnect + reroute.
 
@@ -380,7 +380,7 @@ flowchart LR
 ## 7. Bellandur me naya flyover, map me hai hi nahi (Google har jagah gaadi nahi bhejta)
 
 Kal naya flyover khula; map me nahi, Maps logon ko neeche jam wali sadak pe dikha raha. Google har jagah apni gaadi nahi
-bhejta: phones lagaataar coordinates bhejte, neeche gaadi ruki khadi, usi coordinate pe thoda upar
+bhejta: phones lagaataar coordinates bhejte hain, neeche gaadi ruki khadi, usi coordinate pe thoda upar
 gaadi tez chal rahi. Pehle 30 min,
 ab kuch log 15 min me pahunch gaye = kuch naya khula. Par ETA tabhi jab raasta graph me ho. Raat ko 2 gaadi = sirf shak;
 pakka tab jab aur bahut log us line pe chalein, satellite ki tasveer dikhaye, ya apni gaadi jaake dekhe. Tab graph me naya
@@ -412,7 +412,7 @@ Raat 11 baje Chinnaswamy se 40,000 log nikle, sabse tez MG Road (20 min) dikha, 
 minute baad wahan laal, ETA 50 min. Jam Google ki galti nahi, Google ka kaam raasta dikhana; sab ek saath pahunchte bhi
 nahi (koi tez, koi aaram se). Gaadiyan ruki to phones se turant pata: bahut saare phone ek jagah khade = laal. Jo abhi raaste
 me hain unka ETA dobara, aur "X min faster" wala doosra raasta (Cubbon Park, 25 vs 50) dikhao; jo MG Road me ghus gaye wo U-turn le
-ke nikal sakte. Jaise peeche aate dost ko phone: "is road pe jam, doosra le".
+ke nikal sakte hain. Jaise peeche aate dost ko phone: "is road pe jam, doosra le".
 
 **Asli naam:** live traffic (phones ki speed) · dynamic rerouting + alternate route ("X min faster").
 

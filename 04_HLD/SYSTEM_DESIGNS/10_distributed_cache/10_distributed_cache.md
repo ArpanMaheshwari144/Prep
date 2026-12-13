@@ -252,7 +252,7 @@ kuch second Ravi dikhe, par ye koi paisa thodi hai jo ekdum consistency chahiye.
 Ravi dikhe, paisa nahi = eventual consistency chalegi.
 
 **Maan lo poochhe "pehle DB phir parchi kaato, ulta kyun nahi?":** wo bhi chalta, chhed thoda chhota, par chhed wahan
-bhi hai (dheemi read purana laake likh sakti). Isliye peeche wala banda dono kram me chahiye; kaatna fail to dobara kaato.
+bhi hai (dheemi read purana laake likh sakti hai). Isliye peeche wala banda dono kram me chahiye; kaatna fail to dobara kaato.
 **Asli naam:** write-then-invalidate, invalidation retry, pakka chahiye to version check / lock.
 
 **Maan lo cache me 1 TB, sync job ko kaise pata kaunsi key dekhni hai:** wahi jo update hui. Job ko time do: pichhle ek

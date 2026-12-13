@@ -91,7 +91,7 @@ Numbers product lakhon, godown kuch hi · aam din ek product pe second me 1-2 or
 
 **▸ Arpan ne round me aise bola**
 
-CAP wala kuch nahi lagana: inventory ka ek hi hub hai, apne paas nahi to peeche main warehouse / head office se poochhe, wahan bhi nahi to out of stock, jaise Amazon me hota. Stock hi khatam to availability bol ke koi matlab nahi.
+CAP wala kuch nahi lagana: inventory ka ek hi hub hai, apne paas nahi to peeche main warehouse / head office se poochhe, wahan bhi nahi to out of stock, jaise Amazon me hota. Stock hi khatam to availability bolne ka koi matlab nahi.
 
 ```
 API     GET  product id se   -> kaunsa product, kitne bache        (app me dikhao, out of stock dikhao)
@@ -112,7 +112,7 @@ Payment hua nahi matlab wo cheez uske cart me hi hai, kharidi nahi gayi. Cart me
 
 *Technical me:* ginti Buy pe nahi, payment pe ghate (koi reserve nahi). Ghatana ek hi kaam: "ek kam karo, sirf tab jab kam se kam 1 ho" (`UPDATE ... SET qty = qty - 1 WHERE ... AND qty >= 1`, atomic conditional update), do log ek saath aayein to ek ko mila, doosre ko "nahi hai".
 
-**Arpan (12-Dec), Pay do baar daba to:** Wahi key wali baat, idempotency key; payment me ho chuka. Wahi key dobara aayi to reject.
+**Arpan (12-Dec), Pay do baar dabaya to:** Wahi key wali baat, idempotency key; ye payment me ho chuka. Wahi key dobara aayi to reject.
 
 *Technical me:* har order / Pay pe idempotency key, ginti ek hi baar ghate (payment kadam 4e jaisa).
 
@@ -174,7 +174,7 @@ Ek counter pe lambi line lagi hai aur itna saamaan hi nahi. To 1000 ko baant do,
 
 **▸ Arpan ka jawab**
 
-Jaise-jaise iPhone bikta rahe, bill banta rahe, register me likhta jaun: Ravi ne ek iPhone liya, bill ban gaya. Usi waqt system me bhi chadha do.
+Jaise-jaise iPhone bikta jaaye, bill banta jaaye, register me likhta jaaun: Ravi ne ek iPhone liya, bill ban gaya. Usi waqt system me bhi chadha do.
 
 Ya raat ko dukaan pe chhotu chhod jao: "ye aaj ke bill hain, dekh kisne kya kharida aur system me kitne bache." Sab sync rakho.
 

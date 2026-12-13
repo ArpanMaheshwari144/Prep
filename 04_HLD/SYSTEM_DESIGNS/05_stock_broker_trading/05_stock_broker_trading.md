@@ -268,7 +268,7 @@ Tez chalne ko TCS ki book RAM me rakhi. 10:30 baje machine mar gayi, saare order
 bhi, RAM ke saath ud gaye. RAM me kyun rakh raha? Ye paise ki cheez hai, RAM udi to kya karoge. Sabko permanent dabbe
 me rakho, kaata-jodi main DB me karunga, primary DB me. Wo dheema pade to uski 3-4 copy bana ke rakho, gira to doosri
 ya teesri copy hai. Zyada bheed, zyada likhai ho to DB ko alag-alag shard kar do. Ya phir RAM me rakh bhi dete hain, to
-main DB me tab likho jab sauda poora ho; RAM ho ya kahin, farak nahi, jab sab DB me bhi hai. Aur pehle numbers dekho: aam din
+main DB me tab likhunga jab sauda poora ho; RAM ho ya kahin, farak nahi, jab sab DB me bhi hai. Aur pehle numbers dekho: aam din
 250 / sec, 9:15 pe bhi bheed saare share me banti hui, itni nahi ki ek shard ya ek thread jhel na paaye.
 
 Aur adhoora order: bag pack kar raha, saara saamaan aaya nahi, to poora bag khaali karo aur dobara jamao. Subah ek
@@ -320,7 +320,7 @@ flowchart TB
 Arpan aur Ravi ka sauda ho gaya. Khabar kai jagah jaani: dono ke portfolio, paise ka hisaab, SMS, bhaav ki screen.
 Engine khud ek-ek ko call kare to SMS dheema hua to engine bhi ruka, 9:15 ki line atki. To main apne paas 10 ladke
 ikatthe karunga: tu aa, tu aa, le ye information, sab pakad ke aa ja. Main khud kuch nahi karunga, bas baith ke
-instruction di. Tu ye kar, tu ye kar, jab sab ho jaaye to mujhe bata dena.
+instruction de di. Tu ye kar, tu ye kar, jab sab ho jaaye to mujhe bata dena.
 
 **Asli naam:** 10 ladkon ki fauj = Kafka (trades topic), har ladka apna kaam = har service ka alag consumer group
 (settlement, notification, audit, Price Service), main khud kuch nahi = engine sauda ek baar daal ke aage, line nahi

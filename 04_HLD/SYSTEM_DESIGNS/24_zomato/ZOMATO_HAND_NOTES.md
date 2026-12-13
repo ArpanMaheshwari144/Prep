@@ -74,7 +74,7 @@ Pehle sawaal: restaurant khud accept kare ya stock dekh ke auto-accept? (hamara:
 
 **▸ Arpan ne round me aise bola**
 
-**FR / NFR kahan se:** Food delivery ka main kaam hi requirement hai. Koi bhi aadmi food order kar raha, uske aas-paas ke restaurant dikhenge. "Driver tez aaye" FR / NFR me nahi daal sakte, wo design ka part hi nahi; 15 km door se aa raha to late aayega, jaldi ka scope nahi. Rating / doori se sort aur 15 km tak = interviewer se poocha (rating aur doori dono se; 15 km tak).
+**FR / NFR kahan se:** Food delivery ka main kaam hi requirement hai. Koi bhi aadmi food order kar raha hai, to uske aas-paas ke restaurant dikhenge. "Driver tez aaye" FR / NFR me nahi daal sakte, wo design ka part hi nahi; 15 km door se aa raha to late aayega, jaldi ka scope nahi. Rating / doori se sort aur 15 km tak = interviewer se poocha (rating aur doori dono se; 15 km tak).
 
 **Numbers:** bahut bada scale nahi. Bangalore me ~5,000, average 8-10 hazaar DAU; India level pe 60-80 hazaar ya 1 lakh tak. Diwali / Navratri pe peak, maan lo 50 hazaar ek saath. Isliye NoSQL / Cassandra / MongoDB / DynamoDB ki zaroorat nahi: Cassandra "big bull" hai, use laana hi nahi, laaye to use sambhalne me ladai karni padegi. Simple Postgres, AWS RDS le liya (wo replica, backup sab sambhal leta), 2 replica bahut. Har shehar ka alag; 10-20 lakh order bhi AWS RDS sambhal leta hai.
 
@@ -100,7 +100,7 @@ API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas
 
 **▸ Arpan ka jawab**
 
-Zomato pe restaurant bahut hain, area wise depend karta; main Whitefield me rehta hoon to wahan thode kam, Electronic City jaise kahin aur zyada. Har restaurant ka ek menu hota hai, Burger Singh ka ek.
+Zomato pe restaurant bahut hain, area wise depend karta hai; main Whitefield me rehta hoon to wahan thode kam, Electronic City jaise kahin aur zyada. Har restaurant ka ek menu hota hai, Burger Singh ka ek.
 
 Isko kahin aisi jagah store kar doon, cache ya Redis me, jisse baar-baar meri DB query hit na ho.
 
@@ -108,7 +108,7 @@ Menu update ho sakta hai, par menu roz update nahi hota; Navratri, Diwali pe ala
 
 To DB se cache me job chala denge: DB me menu change hua to wo cache me update kar denge. Itna cache pe kyun?
 
-5,000 user to DB aaram se sambhal leta, par Diwali sale pe 50,000 ho gaye to bekaar ki bheed, DB bojh utha raha sirf menu dikhane ke liye. Menu ko ek dabbe me rakh do, Redis me, DB se aage ek dabba.
+5,000 user to DB aaram se sambhal leta hai, par Diwali sale pe 50,000 ho gaye to bekaar ki bheed, DB bojh utha raha sirf menu dikhane ke liye. Menu ko ek dabbe me rakh do, Redis me, DB se aage ek dabba.
 
 *Technical me:* "menu ek dabbe me, DB se aage" = cache (Redis), "DB me menu badla to cache update" = write pe cache update (writes kam, reads zyada).
 
@@ -127,7 +127,7 @@ App khula, location on karwao (off hai to popup), GPS se latitude longitude aa j
 
 Lat / long se uske aas-paas 15 km ka gola banao, gole ke andar jitne restaurant, maan lo 10, unme 8 open 2 closed; 8 dikha do, 2 pe closed ka mark laga do. Band restaurant list se hatenge nahi, closed dikhenge.
 
-Khula / band onboarding pe hi pata hota: restaurant Zomato pe aate waqt batata hai ki is window me khulta, 5 PM pe band; Arpan ne 5:30 pe khola to closed dikhe.
+Khula / band onboarding pe hi pata hota hai: restaurant Zomato pe aate waqt batata hai ki is window me khulta hai, 5 PM pe band; Arpan ne 5:30 pe khola to closed dikhe.
 
 Aur 8 PM pe band hona hai, kisi ne 7:30 pe khola, to banner dikha do "jaldi order karo, band ho raha".
 
@@ -135,7 +135,7 @@ Aur 8 PM pe band hona hai, kisi ne 7:30 pe khola, to banner dikha do "jaldi orde
 
 Arpan ne app khola DB hit, Rahul ne khola DB hit, Neha, Ravi: 4 baar DB hit aur list ek hi nikli, koi fayda nahi. Use ek dabbe me daal do, DB se aage, sab wahin se lo.
 
-Dabbe ka TTL, thodi der baad list expire ho jaaye kyunki restaurant ne kuch badla ho sakta. Aur DB me kuch badla (restaurant achanak band hua) to DB dabbe ko bole, wo dabbe me use closed mark kar de, hatana nahi.
+Dabbe ka TTL rakho, thodi der baad list expire ho jaaye kyunki restaurant ne kuch badla ho sakta hai. Aur DB me kuch badla (restaurant achanak band hua) to DB dabbe ko bole, wo dabbe me use closed mark kar de, hatana nahi.
 
 Cache gira to replica; stale ho gaya to TTL; expire hone pe ek hi server lock leke DB se laaye aur dabbe me rakhe, baaki ruk ke wahi le lein.
 
@@ -160,7 +160,7 @@ Jo bhi location hai uske lat / long se 15 km wali list ban jaayegi, uske app me 
 
 Aur Whitefield bahut bada area hai: ek chhor ITPL, doosra, teesra. ITPL pe 4 user, doosre pe 3, teesre pe 8; har user ki alag list nahi. Teen area kaate to teen list: ITPL ki, doosre ki, teesre ki. Cache ek hi, par area wise alag.
 
-Area ke andar area, jaise Uber me poora area kaata phir uske andar bhi.
+Area ke andar area, jaise Uber me poora area kaata, phir uske andar bhi kaata.
 
 *Technical me:* "area ke andar area, har ek ki list" = grid / geohash cell (Uber jaisa), har cell ki list cache me; "har user ki alag nahi" = cell ke naam pe key.
 
@@ -171,13 +171,13 @@ Area ke andar area, jaise Uber me poora area kaata phir uske andar bhi.
 
 **▸ Arpan ka jawab**
 
-Zomato pe restaurant onboard hota hai to sab baat hoti: roz ki capacity kitni, kitna serve kar sakte; jaise Uber driver ke liye license chahiye.
+Zomato pe restaurant onboard hota hai to sab baat hoti hai: roz ki capacity kitni, kitna serve kar sakte; jaise Uber driver ke liye license chahiye.
 
 Burger out of stock ho to restaurant ko app me out of stock update karna padega. Arpan ka order Burger Singh pe gaya, unhone dekha Whitefield se order aaya, Uber jaisa accept kiya.
 
 Mere phone pe notification / webhook: tumhara order ho gaya. Cash on delivery ya pay, wo alag; pay to Google Pay, PhonePe, PSP hi hai.
 
-Order ban raha, usi waqt restaurant aas-paas ke driver ki request bhejta: Whitefield ka order, le jao. Driver magic se nahi aata, bulane pe aata; mujhe lagta restaurant hi bulata jab khana ready ho ya hone wala ho.
+Order ban raha hai, usi waqt restaurant aas-paas ke driver ko request bhejta hai: Whitefield ka order, le jao. Driver magic se nahi aata, bulane pe aata; mujhe lagta restaurant hi bulata jab khana ready ho ya hone wala ho.
 
 Aas-paas 5 km ke driver: 10 km bahut door, 3 km kam, 5 km sweet spot. Driver ne accept kiya, aaya, order liya, status "delivering" DB me update. Phir map pe aata hai, wahi tunnel / ghost bike wala case, Uber me ho chuka. Neeche aaya, phone kiya, order de diya.
 
@@ -190,13 +190,13 @@ Aas-paas 5 km ke driver: 10 km bahut door, 3 km kam, 5 km sweet spot. Driver ne 
 
 **▸ Arpan ka jawab**
 
-Ek burger banne me maan lo 15 min, chhota order. Bada order hai, 10, 20, 30 burger, to driver ko turant nahi bula sakte, 15 min me 10 burger nahi bante. Matlab driver ka aana order ki quantity pe depend karta.
+Ek burger banne me maan lo 15 min, chhota order. Bada order hai, 10, 20, 30 burger, to driver ko turant nahi bula sakte, 15 min me 10 burger nahi bante. Matlab driver ka aana order ki quantity pe depend karta hai.
 
 Restaurant khud dekhe: ek burger hai, 10-15 min lagenge, to driver bula lo "aa jao, 15 min me ready rakh denge"; 2 burger hain to ek ban gaya phir bulao.
 
-Jab restaurant Zomato ke app se driver bulata, mujhe lagta wo quantity aur time bhi bhejta hoga: "15 burger, Whitefield, 20 min lagenge"; "1 burger, 15 min". Driver usi hisaab se aayega.
+Jab restaurant Zomato ke app se driver bulata hai, mujhe lagta wo quantity aur time bhi bhejta hoga: "15 burger, Whitefield, 20 min lagenge"; "1 burger, 15 min". Driver usi hisaab se aayega.
 
-30 burger mangaye to user ko bhi pata, time lagega, kuch thande bhi honge; ekdum perfect system nahi ki bilkul thanda na ho.
+30 burger mangaye to user ko bhi pata hai, time lagega, kuch thande bhi honge; ekdum perfect system nahi ki bilkul thanda na ho.
 
 *Technical me:* "quantity se ready time, driver ko wahi time" = prep-time estimate se driver dispatch (driver tab pahunche jab khana ready).
 
@@ -211,7 +211,7 @@ Yahan jawab hamare paksh ya vipaksh me nahi. Onboarding pe poochh lenge kitni de
 
 Order 2-3 min (ya 1-1.5 min, bahut hai) unki screen pe rahega, user ko gola ghoomta dikhega "abhi final nahi hua". Window me accept nahi hua to user ko bol do order fail ho gaya, dobara try karo, kya pata is baar screen pe koi ho.
 
-Order place tabhi hota jab restaurant accept kare, to paise kate hi nahi; kate hain to refund wapas. App hi band hai to wo order hum kar hi nahi paayenge.
+Order place tabhi hota hai jab restaurant accept kare, to paise kate hi nahi; kate hain to refund wapas. App hi band hai to wo order hum kar hi nahi paayenge.
 
 Main hota to ye karta.
 
@@ -224,11 +224,11 @@ Main hota to ye karta.
 
 **▸ Arpan ka jawab**
 
-Pehli baat quantity: onboarding pe aur roz restaurant batata aaj kitni capacity, kitni dish bana sakta. Burger Singh ne kaha 300, to 300 hi andar.
+Pehli baat quantity: onboarding pe aur roz restaurant batata hai aaj kitni capacity, kitni dish bana sakta hai. Burger Singh ne kaha 300, to 300 hi andar.
 
 Ek aaya, quantity dekhi, hai, to atomic transaction me ek kam: 300 -> 299 -> 298 ... -> 1 -> 0. 0 hote hi khatam, agle ko order hi nahi hoga, out of stock.
 
-Kafka ki zaroorat hi nahi padi: DB transaction milli second me hota, Postgres / AWS RDS ke liye chutkiyon ka kaam, 1 lakh pe bhi. Kafka wahan jahan 10-20 million log ek saath aa rahe; 1 lakh order ke liye Kafka lagaya to design bekaar me complex.
+Kafka ki zaroorat hi nahi padi: DB transaction milli second me hota hai, Postgres / AWS RDS ke liye chutkiyon ka kaam, 1 lakh pe bhi. Kafka wahan jahan 10-20 million log ek saath aa rahe; 1 lakh order ke liye Kafka lagaya to design bekaar me complex ho jaayega.
 
 Order placed tabhi dikhao jab stock ho: stock tha to order placed, khatam. Burger Singh ke app me "Arpan ka order aaya, taiyaar karo, driver bulao". Accept ka button nahi: 100 ek saath aaye to wo 100 baar dabayega? Stock hai to order hoga hi, Burger Singh cancel nahi kar sakta; stock nahi to out of stock apne aap, use cancel ka mauka hi nahi. Maal khatam to restaurant app me out of stock laga de.
 
@@ -241,13 +241,13 @@ Order placed tabhi dikhao jab stock ho: stock tha to order placed, khatam. Burge
 
 **▸ Arpan ka jawab**
 
-Ginti ka counter ek hi hai, chahe Redis me chahe kisi me; dono server usi se baat kar rahe. Redis ek baar me ek hi command chalata, do ko ek saath nahi le sakta.
+Ginti ka counter ek hi hai, chahe Redis me chahe kisi me; dono server usi se baat kar rahe. Redis ek baar me ek hi command chalata hai, do ko ek saath nahi le sakta.
 
 Postgres me rakho to bhi same, transaction DB hai: update maaro "bacha >= 1 hai? haan, ek ghatao", 0 ho gaya. Jiski request ek millisecond bhi pehle pahunchi usko mil gaya, doosre ko 0 dikha: "out of stock, order nahi ho paaya".
 
-Dono bilkul ek hi pal me aaye (bahut rare) to bhi ek ko hi milega, jo lucky; trade-off ye hai ki kaun Arpan kaun Ravi, kismat.
+Dono bilkul ek hi pal me aaye (bahut rare) to bhi ek ko hi milega, jo lucky ho; trade-off ye hai ki kaun Arpan kaun Ravi, kismat.
 
-(Waise 50,000 ke liye alag-alag server mujhe theek nahi lagta, AWS jaisa server itna jhel leta, par chalo kai server maan liye.)
+(Waise 50,000 ke liye alag-alag server mujhe theek nahi lagta, AWS jaisa server itna jhel leta hai, par chalo kai server maan liye.)
 
 *Technical me:* "ek counter, check + ghatao ek saath" = atomic decrement: ginti DB me (kadam 8), `UPDATE ... SET bacha = bacha - 1 WHERE bacha >= 1`; ginti Redis me hoti to DECR / Lua, pehle wale ko = first come first served; banking ke do counter aur inventory ke aakhri iPhone jaisa.
 
@@ -259,7 +259,7 @@ Dono bilkul ek hi pal me aaye (bahut rare) to bhi ek ko hi milega, jo lucky; tra
 
 **▸ Arpan ka jawab**
 
-Redis me ginti rakhta hi nahi, sirf menu; ginti DB me. Ginti bhi Redis me rakhi to bahut saare restaurant, Redis bahut bada. DB me out of stock hua to event jaaye, chhotu Redis ko bole parchi phaad de: menu hata do ya out of stock kar do. Peeche ek job Redis aur DB ka milaan karti rahe; TTL khatam pe naya menu aa hi jaayega.
+Redis me ginti rakhta hi nahi, sirf menu; ginti DB me. Ginti bhi Redis me rakhi to bahut saare restaurant hain, Redis bahut bada ho jaayega. DB me out of stock hua to event jaaye, chhotu Redis ko bole parchi phaad de: menu hata do ya out of stock kar do. Peeche ek job Redis aur DB ka milaan karti rahe; TTL khatam pe naya menu aa hi jaayega.
 
 *Technical me:* cache invalidation (event se, TTL ka intezaar nahi), source of truth DB, reconciliation job.
 

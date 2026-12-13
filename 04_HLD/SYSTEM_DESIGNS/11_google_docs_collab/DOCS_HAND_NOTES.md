@@ -115,7 +115,7 @@ API     (likhai = WebSocket pe op aate-jaate: insert / delete; uske liye API nah
 
 **▸ Arpan ka jawab**
 
-Dono ka text dikhao, kisi ko gayab kyun karna. Ye to last write wins wali situation ho rahi, Google Docs me last write wins nahi chalne ka, warna Google Docs ka matlab hi khatam.
+Dono ka text dikhao, kisi ko gayab kyun karna. Ye to last write wins wali situation ho rahi hai, aur Google Docs me last write wins nahi chalne ka, warna Google Docs ka matlab hi khatam.
 
 Poora text nahi bhej sakte, poora bhejenge to overwrite ho jaayega. Operation bhej do: insert, delete, add. Maine likha "Goa jaayenge", Ravi ne kuch kiya to uska operation bhejenge: is letter ke baad add kar do.
 
@@ -129,7 +129,7 @@ Main Ravi ka operation laaunga: isne ye likha to "Goa jaayenge" ke baad budget l
 
 *Technical me:* idempotency key (wahi ID dobara aaye to chhodo).
 
-**Arpan (misaal):** Har operation version number ke saath jaata, jaise Atlassian me: save karne jaate to mana kar deta "abhi yahan kuch change hua hai"; Jira comment me bhi kai baar comment save nahi hota, wo bhi version number se hota hai.
+**Arpan (misaal):** Har operation version number ke saath jaata hai, jaise Atlassian me: save karne jaate to wo mana kar deta hai "abhi yahan kuch change hua hai"; Jira comment me bhi kai baar comment save nahi hota, wo bhi version number se hota hai.
 
 **▸ Maan lo Ravi ko Arpan ka likha dikh hi nahi raha, refresh pe bhi nahi**
 

@@ -80,7 +80,7 @@ saath me:
 
 Arpan: Score update FR hai. Top 10 FR nahi ho sakta, scoreboard aise kaam nahi karta: poochho top 10, 50 ya 100. "Mere aage-peeche ke 5" FR nahi, board sabke hisaab se banta, ye kisi ek user ka hai. Aaj / hafta / all-time, UTC, world ya India ka board: ye sab FR se pehle sawaal hain, pehle requirement clear kar lo, phir uske hisaab se FR me daalo. Score barabar to pehle wala upar = NFR. Rank milli second, score kuch second, Redis gira: inka yahan matlab nahi; asli rank to contest khatam hone ke baad hi pata chalti, beech me thodi purani chalegi.
 Technical me: pehle sawaal = scope / requirement clarification, FR = score update + scoreboard, NFR = tie-break + eventual consistency (contest ke beech).
-Arpan (FR pakka): Top 10 FR nahi ho sakta; LeetCode me top 10 / top 15 jaisa koi feature nahi, wo rank pe chalta, top 10 pe koi inaam nahi. Top 10 feature to top 11, top 100 bhi feature, iska matlab nahi. Feature = scoreboard: sab usi board pe dikhte, apni rank bhi usi me.
+Arpan (FR pakka): Top 10 FR nahi ho sakta; LeetCode me top 10 / top 15 jaisa koi feature nahi, wo rank pe chalta, top 10 pe koi inaam nahi. Top 10 feature hai to top 11, top 100 bhi feature hoga, iska koi matlab nahi. Feature = scoreboard: sab usi board pe dikhte, apni rank bhi usi me.
 Technical me: FR = score update + scoreboard (har user usi board me apni rank dekhe); "top kitne dikhane" sirf pehle sawaal (a), FR nahi.
 
 **Pehla sawaal (round me) (Arpan):**
@@ -221,7 +221,7 @@ dabbe na khatkhataye.
 **Asli naam:** baantna = shard (har khiladi ek hi dabbe me), har dabbe se le ke milana = scatter-gather, chhotu =
 aggregator, badi screen = global top 10 ka cache.
 
-**Aur neeche (kitne Redis, kaunse region, top 10 kaise jude):** contest me ~40-50 hazaar register aur aate, 1-2 Redis kaafi; region se baanto: EU, USA + Canada,
+**Aur neeche (kitne Redis, kaunse region, top 10 kaise jude):** contest me ~40-50 hazaar register karte aur aate, 1-2 Redis kaafi; region se baanto: EU, USA + Canada,
 Russia + Belarus, India, Australia + NZ; India bada to aur baanto. Top 10: har dabbe se 10, 5 dabbe = 50, unme se top 10
 (5 priority queue jaisa). **Asli naam:** shard, scatter-gather, merge k sorted (heap).
 

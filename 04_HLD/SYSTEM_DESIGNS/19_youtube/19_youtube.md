@@ -165,7 +165,7 @@ flowchart TB
 
 Video storage me aa gayi. Ab use 360p, 720p, 1080p aur 4K me banana hai, taaki har phone aur net pe chale. Ek machine
 poori video ek-ek quality me bana rahi hai, 3 ghante lag rahe hain. Ye isliye hua kyunki saara kaam ek ke sar pe hai. To
-badi file hai to 20-25 log lagao: file tod do, chhote-chhote hisse, sab apna hissa fatafat banao, jab sab ho jaaye to
+badi file hai to 20-25 log lagao: file tod do, chhote-chhote hisse, sab apna hissa fatafat banayein, jab sab ho jaaye to
 ek jagah jod do. Upload hote hi storage khud khabar bhej de ki ho gaya. Aur pehle sabse chhoti, theek-thaak quality
 banao. Jaise dulha-dulhan ko apni shaadi ki video jaldi dekhni hai: pehle chhoti quality de do, ek baar dekh ke
 santusht ho jaayenge, aur peeche hamare log 720p aur 4K banate rahenge.
@@ -363,7 +363,7 @@ hain to feed me aata hai.
 **Asli naam:** sab subscribers ko push = fan-out ([Twitter](../03_twitter_feed/03_twitter_feed.md)) + [Notification](../04_notification_system/04_notification_system.md)
 system. Ghanti ke liye pull nahi chalta (user ko pata hi nahi kuch aaya), isliye bade creator pe bhi push; crore
 subscribers ko queue me daal ke workers / consumers thoda-thoda bhejte. Home feed me video dikhana alag baat: wahan Twitter wala
-hybrid (bade creator ka pull: feed kholne pe uski nayi video khinch lo).
+hybrid (bade creator ka pull: feed kholne pe uski nayi video khinch lo) chalta.
 
 ```mermaid
 flowchart TB
@@ -411,7 +411,7 @@ dekhna chah raha. Library jaisa: 10 log roz aate, unka pattern samajh ke wahi ki
 **Asli naam:** ABR (adaptive bitrate), recommendation ka engagement signal (kitni der dekhi).
 
 **Maan lo net achha, par 5 me se 4 reel 1 second me skip, har reel poori 30 second pehle hi aa chuki:** Poori 10
-reel laana bewakoofi; shuru ke kuch chunks lo, achha laga to baaki. Chhotu ko sirf 3-4 page laane bolo, poora padha to
+reel laana bewakoofi; shuru ke kuch chunks lo, achha laga to baaki. Chhotu ko sirf 3-4 page laane ko bolo, poora padha to
 baaki chupchaap aa jaayenge. Par 1-2 page dekh ke kitaab mat hatao; 1-2 din pattern dekh ke laana kam karo.
 **Asli naam:** pre-fetch me sirf pehle kuch second, kitna laana = user ke pattern se. Trade-off: zyada laaye to data aur
 battery, kam laaye to spinner. Data saver on ho to pehle se laana band.

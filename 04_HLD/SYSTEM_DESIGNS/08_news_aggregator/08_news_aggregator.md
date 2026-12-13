@@ -501,8 +501,8 @@ flowchart TB
 
 App ko 6 mahine ho gaye. Roz 5000 site se ~1 khabar / sec, photo ke saath. "Khabar" table mota, disk ka bill har mahine
 badh raha, feed banate waqt itne bade table me chhaantna dheema. Par Ravi aur Priya 2-3 din se purani khabar kholte hi
-nahi. Sabse pehle FR me tay karo ki purani khabar kab tak rahegi. Ghar me akhbaar jama hote, aaj ka padh liya to
-dheere-dheere raddi, raddi me bech dete, ghar me nahi rakhte. Same yahan: purani khabar mote register se nikaalo, alag
+nahi. Sabse pehle FR me tay karo ki purani khabar kab tak rahegi. Ghar me akhbaar jama hote hain, aaj ka padh liya to
+dheere-dheere raddi ban jaata, raddi me bech dete, ghar me nahi rakhte. Same yahan: purani khabar mote register se nikaalo, alag
 rakh do. Shard / partition sense nahi banata: shard tab jab dono hisse ka data kaam me aa raha ho; jo khabar koi padhta
 hi nahi, wo DB me padi rahe to matlab nahi.
 

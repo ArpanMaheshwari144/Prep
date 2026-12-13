@@ -519,7 +519,7 @@ Ye consistent hashing nahi: link badal nahi raha, bas Redis ki copiyan ek ring m
 **Asli naam:** hot key isolation, hot key replicas.
 
 **Isi pe ek aur misaal (bank ke bahar RBI ka notice, Arpan 13-Dec round):** RBI ka notice aaya, sabko pata chala "bank jaake
-padh lo". Jahan 100 log hone the wahan laakhon aa gaye, bank chhota sa, aur notice badal hi nahi raha. Bank manager main
+padh lo". Jahan 100 log hone chahiye the wahan laakhon aa gaye, bank chhota sa, aur notice badal hi nahi raha. Bank manager main
 notice ki 10-15 copy bank ke bahar deewar pe chipka dunga, asli copy andar. Log gate pe hi padh ke chale jaayenge.
 **Asli naam:** local cache / server cache (Redis tak bhi mat aane do); link badalta nahi (immutable), isliye copy safe.
 

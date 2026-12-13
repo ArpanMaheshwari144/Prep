@@ -205,7 +205,7 @@ TTL alag cheez hai. Sync job tab lagaunga jab cache baar-baar update hota ho (di
 *Technical me:* TTL (samay pe khud mite) / delete (likhte waqt hum kaatein) / sync job (peeche se milaye) = teen raaste, jagah dekh ke chuno.
 
 **▸ Maan lo poochhe: pehle DB likho phir parchi kaato, ulta kyun nahi?**
-Wo bhi chalta hai, beech ka chhed thoda chhota hota hai, par chhed wahan bhi hai: ek dheemi read purana naam laake parchi pe likh sakti. Isliye peeche wala banda dono kram me chahiye; kaatna fail hua to dobara kaato. Bilkul pakka chahiye to wahi lock / version check.
+Wo bhi chalta hai, beech ka chhed thoda chhota hota hai, par chhed wahan bhi hai: ek dheemi read purana naam laake parchi pe likh sakti hai. Isliye peeche wala banda dono kram me chahiye; kaatna fail hua to dobara kaato. Bilkul pakka chahiye to wahi lock / version check.
 
 *Technical me:* "pehle DB phir kaato" = write-then-invalidate, "kaatna fail to dobara" = invalidation retry, "pakka chahiye" = version check / lock.
 
@@ -302,7 +302,7 @@ Baaki machine pe baant de. Machine 4 ka replica bana de, teen jagah ho gayi, to 
 
 **▸ Maan lo pehle se pata hai bheed kab aayegi (Diwali flash sale, iPhone launch, World Cup)**
 
-**Arpan:** Ye predicted hai; website ko pehle se pata hota, isliye wo sab taiyaar karke rakh dete. Twitter ko bhi pata World Cup kab hai. Isliye ye cheez bahut kam hoti: sale kab hai, dev ko pehle se pata hota.
+**Arpan:** Ye predicted hai; website ko pehle se pata hota, isliye wo sab taiyaar karke rakh dete. Twitter ko bhi pata hai World Cup kab hai. Isliye ye cheez bahut kam hoti: sale kab hai, dev ko pehle se pata hota.
 
 *Technical me:* cache pre-warm (event se pehle garam key cache me bhar do), capacity pehle se badhao.
 

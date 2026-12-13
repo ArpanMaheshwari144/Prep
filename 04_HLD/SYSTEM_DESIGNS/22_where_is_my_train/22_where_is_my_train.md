@@ -96,9 +96,9 @@ flowchart TB
 
 Train me Arpan ka net band, GPS band. Phir bhi app ko batana hai train kahan hai. Where Is My Train dekhega mere phone
 se kaunsa tower juda hai. Jaise-jaise train chali, mere cellular me dande aa rahe; mere paas ka tower aur mera phone
-aapas me continuous baat kar rahe. Net band hai, usse farak nahi padta; mera sim ka cellular tower connected hai, train
+aapas me continuous baat kar rahe. Net band hai, usse farak nahi padta; mera sim cellular tower se connected hai, train
 ko wahi chahiye. Yahan WebSocket nahi, cellular tower hai. Isliye kabhi train aa jaati hai par app dikhata hai abhi
-nahi aayi: wo andaza lagata hai ki train is 5-10 km ke dayre me kahin bhi, kyunki tower train se kitni door hai wo nahi
+nahi aayi: wo andaza lagata hai ki train is 5-10 km ke dayre me kahin bhi hai, kyunki tower train se kitna door hai wo nahi
 pata.
 
 **Asli naam:** har tower ki pehchaan = cell ID (bina net / GPS ke phone ko pata, calls ke liye phone hamesha kisi
@@ -134,7 +134,7 @@ flowchart TB
 Train Rewari se nikli, agla station 40 km door, beech me outer pe 25 minute ruki, phone poore 25 minute ek hi tower se
 juda. Timetable ke hisaab se is waqt tak agle station pahunch jaani thi. Aas-paas ka tower app pakad lega aur update kar
 dega: ye abhi pahunchi nahi, outer pe khadi hai, aur neeche "train is delayed by 10 minutes", expected time 10 baje tha,
-ab 10:15 / 10:30. Zaroori nahi jo train ka data humne store kar rakha, train wahi pahunch jaaye; wo hum update karenge jab
+ab 10:15 / 10:30. Zaroori nahi ki jo train ka data humne store kar rakha hai, train wahin pahunch jaaye; wo hum update karenge jab
 train chalegi. Dekhne wale ko expected time dikhega, confirm time nahi.
 
 **Asli naam:** timetable = shuruaat ka andaza (poora timetable phone me offline), train abhi kahan hai aur kahan honi
@@ -160,8 +160,8 @@ flowchart TB
 Arpan ka net band, station pe log khade, unka net chal raha. Unke app ko khabar chahiye "ye train outer pe ruki
 hai". Jio ka tower hai aur Where Is My Train alag app; Jio apne users ki information bahar share nahi karega. To train
 me aur logon ka net bhi khula hoga aur GPS bhi; 500 me se 499 ka net band nahi. Ek-do-teen aadmiyon ka bhi net on hai
-to unse location update ho jaayegi aur info pass on. Jo log is station pe app khol ke poochh rahe, unke app me update
-chala jaayega. Mere net band hone se farak nahi, par dekhne wale ka net on hona chahiye, kyunki update push hoga.
+to unse location update ho jaayegi aur info pass on ho jaayegi. Jo log is station pe app khol ke poochh rahe, unke app me update
+chala jaayega. Mera net band hone se farak nahi padta, par dekhne wale ka net on hona chahiye, kyunki update push hoga.
 
 **Asli naam:** tower ka data operator ke paas, bahar nahi aata. Khabar = train me jinka net chalu, unka app server ko
 bheje "is train ka phone yahan hai" (net + GPS on walon ki location, crowdsourcing), server se dekhne walon ke phone pe push. Mera apna hisaab mere phone pe
@@ -190,8 +190,8 @@ flowchart LR
 
 App ko "tower 40817 = Jaipur se 25 km pehle" jaisi list chahiye. Railway ke paas tower ki list nahi, Jio / Airtel nahi
 dete. Ye information hum apne aap se kar sakte hain. App ek jhatke me nahi banta, tukdon me: pehle UP ka, phir Delhi ka,
-phir joda. Railway se route ka data mil jaata (kaunsi train kahan chalti). Phir Delhi se Jaipur jaate dekho: is station
-ke beech 5 tower, us ke beech 3, us ke beech 4. Station ke paas jaal zyada, gaon ke beech kam, wahan dekhna kahan tower
+phir joda. Railway se route ka data mil jaata hai (kaunsi train kahan chalti). Phir Delhi se Jaipur jaate dekho: is station
+ke beech 5 tower, us ke beech 3, us ke beech 4. Station ke paas jaal zyada, gaon ke beech kam, wahan dekhna padega kahan tower
 hai. Ye list app me daalni padegi, warna app chal hi nahi sakta.
 
 **Asli naam:** route-wise data collection, tower -> patri ki jagah wali list phone me offline (lookup).

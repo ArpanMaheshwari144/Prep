@@ -248,7 +248,7 @@ Aur suspicious kaun, ye dekhna rate limiter ka kaam hi nahi; rate limiter ne apn
 
 Ek baar mana kiya, do baar mana kiya, teesri baar bhi aaya. "Ravi bhai, tum yahan aao, mere is dabbe se jaake baat karo, wo kuch samjhaayega, chhoti si toffee dega." Us dabbe me Ravi ka gala pakad ke wahin bitha denge: tu ab kahin nahi ja sakta, yahan se hil hi nahi sakta, is site ke liye tu permanent band.
 
-Arpan (aur neeche: bouncer bhi roz 1000 se uljha, to pattern dekho): Pehle 1-2 baar chot khaayi to bouncer API gateway pe khada kiya. Ab bouncer bhi roz 1000 logon se uljha hai. To pattern dekho: ye banda roz-roz aa ke yahi kar raha? Haan to ban karo, WAF me daal do, block, kahani khatam.
+Arpan (aur neeche: bouncer bhi roz 1000 se uljha, to pattern dekho): Pehle 1-2 baar chot khaayi to bouncer API gateway pe khada kiya. Ab bouncer bhi roz 1000 logon se uljhta hai. To pattern dekho: ye banda roz-roz aa ke yahi kar raha? Haan to ban karo, WAF me daal do, block, kahani khatam.
 
 *Technical me:* "ek baar, do baar, teesri baar" = baar-baar had todne ka pattern, "alag dabba, yahan se hil nahi sakta" = ban list, "permanent band" = ban wala gate pe bina gine lautta.
 
@@ -366,7 +366,7 @@ Hamari team pehle se soche ki Redis bhar sakta hai: jo product page logon ne dek
 
 Jo nahi dekha uska TTL wahi, dheere-dheere wo bhi nikalta jaayega. Product page to DB se bhi la sakte hain, thodi loading zyada dikhegi, par Redis theek chalega. Redis gira to replica hai.
 
-Phir bhi zyada dikkat hui to sabse baad me Redis tod do: product page ka Redis alag, Ravi (OTP) ka alag. Thodi peak DB aur Redis se sambhal li, Diwali thandi padi, phir Redis se sab hata denge, baaki chalta rahega.
+Phir bhi zyada dikkat hui to sabse baad me Redis tod do: product page ka Redis alag, Ravi (OTP) ka alag. Thodi peak DB aur Redis se sambhal lenge, Diwali thandi padi to phir Redis se sab hata denge, baaki chalta rahega.
 
 *Technical me:* "dekh liya to TTL kam kar do" = cache pe chhota TTL (bheed me jaldi expire), "product page DB se, thodi loading" = cache miss pe DB, thoda dheema chalega (graceful degradation), "Ravi ka dabba nahi phenk sakte" = sach wali key kabhi evict nahi, "sabse baad me Redis tod do" = sach aur cache alag Redis.
 

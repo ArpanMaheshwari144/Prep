@@ -118,14 +118,14 @@ saath" jaisa hi.
 `UPDATE stock SET qty = qty - 1 WHERE product = X AND godown = Y AND qty >= 1`. Ek row badli to order pakka, zero row
 badli to "out of stock".
 
-**Maan lo net dheema, Pay do baar daba, ginti do ghati (Arpan, 12-Dec):** "wahi key wali baat (idempotency key), payment me ho chuka": har Pay ke saath ek key, wahi key dobara aayi to reject, ginti ek hi baar ghate.
+**Maan lo net dheema, Pay do baar dabaya, ginti do baar ghati (Arpan, 12-Dec):** "wahi key wali baat (idempotency key), payment me ho chuka": har Pay ke saath ek key, wahi key dobara aayi to reject, ginti ek hi baar ghate.
 
 **Ek aur jawab (Arpan, round):** Ravi ne iPhone book kiya, to dekhna aur ghatana ek hi atomic transaction me hoga: ek ne dekha, atomic hua, khatam, ginti zero, aur sabko (cart me bhi) out of stock dikha; aisa nahi ki ek iPhone do logon ko chala jaaye. Cart me daalne se ginti kam nahi hoti: 10 iPhone pade hain, kisi ne cart me daal diye, to bhi wo abhi inventory me hi hain.
 
 **Maan lo Ravi aur Arpan dono ne ek hi second me aakhri iPhone ka pay kar diya, Arpan jeeta, Ravi ka paisa kat chuka:**
 ya to doosri inventory (Haryana, Punjab) se iPhone de do, Ravi ko to iPhone chahiye; kahin nahi hai to "stock khatam",
-order cancel aur paise refund (bank ki timeline, 2-7 din). Amazon jaisi badi company seedha refund karti; chhota store
-ya jise naam banana hai, wo kahin se arrange karke deta. Ravi ko nahi pata tha ek hi bacha tha.
+order cancel aur paise refund (bank ki timeline, 2-7 din). Amazon jaisi badi company seedha refund karti hai; chhota store
+ya jise naam banana hai, wo kahin se arrange karke deta hai. Ravi ko nahi pata tha ek hi bacha tha.
 **Asli naam:** doosre godown se sourcing, nahi to order cancel + refund (E-com wala), kaunsa = business rule.
 
 **Ek aur kahani (pay ho gaya, parcel kal niklega):** inventory me ek iPhone, Ravi ne pay kar diya, parcel kal niklega.
@@ -212,7 +212,7 @@ flowchart TB
 ## 3. Rack pe 48, system me 50 (register + raat ka chhotu)
 
 Mahine ke ant me manager rack pe ginta hai: 48 iPhone. System bolta 50. "Ye 2 kab gaye, kis order me, ya kabhi aaye hi
-nahi?" Aur hamare paas sirf ek number, kitne = 50. To jaise-jaise iPhone bikta rahe, bill banta rahe, register me
+nahi?" Aur hamare paas sirf ek number, kitne = 50. To jaise-jaise iPhone bikta jaaye, bill banta jaaye, register me
 likhte jao: Ravi ne ek iPhone liya, bill ban gaya, usi waqt system me bhi chadha do. Raat ko dukaan pe chhotu chhod
 jao: "ye aaj ke bill hain, dekh kisne kya kharida aur system me kitne bache." Phir bhi kabhi fark aaya to register me
 sab likha hai: 2 iPhone bike par likhe nahi gaye, ya likha kuch aur gaya. Gadbad dono taraf ho sakti hai, isliye
@@ -296,7 +296,7 @@ purani ginti chalti hai (NFR C), asli jaanch Pay pe DB me (kadam 1).
 **Ek aur misaal (Arpan, round):** Koi garam cheez aayi, jaise iPhone launch hua: log bas daam dekhne aate hain (1.5 lakh ka hai) aur chale jaate hain, aur ek dukaan pe bheed badh gayi. To bahar ek dabba rakh do, ya iPhone ko alag dabbe me nikaal do, jisse dukaan me bheed na badhe. Wo dabba = Redis; use beech me kahin rakh lenge (local cache bhi), taaki DB ko baar-baar ye sab na dekhna pade.
 
 **Ek aur kahani (Nattu kaka ki parchi, Bagha):** asli ginti dukaan ke andar. Nattu kaka bahar parchi le ke khade "stock
-me 3"; andar Jethalal ke phone pe teeno bik gaye. Jethalal Bagha ko bhejta: Nattu kaka parchi phaad ke andar aa jaayein.
+me 3"; andar Jethalal ke phone pe teeno bik gaye. Jethalal Bagha ko bhejta hai: Nattu kaka parchi phaad ke andar aa jaayein.
 Bagha pahunche usse pehle Priya ne parchi dekh ke paise de diye? Faisla hamesha Jethalal ka: Nattu kaka ko pehle se
 bola hai ki bechne se pehle ek baar andar poochh le "seth ji, iPhone hai?". Jawab "nahi" -> "sorry, khatam", parchi phaad
 do, kisi ka galat iPhone book nahi.

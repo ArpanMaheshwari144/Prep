@@ -208,7 +208,7 @@ liye aaya wo wahin aaye, wahin se nikle, badi dukaan me ghuse hi nahi.
 **Asli naam:** sale ka alag raasta / alag service (Flash Sale Service, apne server). Uski bheed normal orders tak nahi
 pahunchti, ek gira to doosra chalta.
 
-**Isi pe ek aur misaal (iPhone 50,000 ka 25,000 me):** Maine dukaan kholi, iPhone 50,000 ka 25,000 me. Socha 100-200 log aayenge, aa gaye 1000, dukaan chhoti. Jisko TV lena tha wo bhi bheed me atka. Dukaan me 150 log, unme 100 iPhone ke liye khade. Manager ko bola: iPhone alag dabbe me, alag dukaan me le jao, wahan becho; yahan TV, fridge bikega. Koi iPhone maange to bol do wahan hai, ya board laga do "iPhone lena hai to is gali me". Mausi ke mart me ghee pe yahi: ghee ki alag line, line aati jaaye, paise dete jaayein, nikalte jaayein; aata-daal wale normal me, faltu bheed nahi. Har bikri pe -1 ek hi transaction me, beech me race nahi: aakhri dabba pe do log aaye to jo pehle aaya usko, doosre ko "stock nahi". Customer naraaz hoga, ye mat bolna: 500 hai to 500 hi bikenge, 1000 ya 20,000 kahan se laayenge.
+**Isi pe ek aur misaal (iPhone 50,000 ka 25,000 me):** Maine dukaan kholi, iPhone 50,000 ka 25,000 me. Socha 100-200 log aayenge, aa gaye 1000, dukaan chhoti. Jisko TV lena tha wo bhi bheed me atka. Dukaan me 150 log, unme 100 iPhone ke liye khade. Manager ko bola: iPhone alag dabbe me, alag dukaan me le jao, wahan becho; yahan TV, fridge bikega. Koi iPhone maange to bol do wahan hai, ya board laga do "iPhone lena hai to is gali me". Mausi ke mart me ghee pe yahi: ghee ki alag line, line aati jaaye, paise dete jaayein, nikalte jaayein; aata-daal wale normal me, faltu bheed nahi. Har bikri pe -1 ek hi transaction me, beech me race nahi: aakhri dabbe pe do log aaye to jo pehle aaya usko, doosre ko "stock nahi". Customer naraaz hoga, ye mat bolna: 500 hai to 500 hi bikenge, 1000 ya 20,000 kahan se laayenge.
 **Asli naam:** board / gali = sale traffic ko alag service pe route · -1 ek transaction me = atomic decrement.
 
 ```mermaid
@@ -334,7 +334,7 @@ flowchart TB
 
 8:00-8:01 me 3000 log Pay dabaate, sabko 500 dikh raha. Pay ki request pehle hamare server pe aati hai, to wahan line
 lagao: jo pehle aaya wo pehle paaya. Jiska paisa aaya, ginti kaato, dabba uska. 500 khatam hone ke baad jiska paisa
-aaya uska turant rollback, do minute me paisa wapas, aur "out of stock". Out of stock to dikhna hi hai, pehle dikhe
+aaya uska turant rollback, do minute me paisa wapas, aur "out of stock". Out of stock to dikhna hi hai, chahe pehle dikhe
 chahe baad me. Asli hal business ka: sale ke liye stock pehle se zyada mangwao (500 nahi, 10-20 hazaar).
 
 **Asli naam:** server pe queue, paisa aane pe ek-ek karke `DECR`. 500 ke baad aaye paise = refund (rollback, PSP refund
@@ -515,7 +515,7 @@ sab almari milaati rahe, taaki jo parchi kho jaaye wo bhi pakdi jaaye.
 **Padhai (reel, R aur W ka dial):** maan lo 10 copy (N = 10): W1 R1 = tez par purana mil sakta; W6 R5 = 11 > 10 pakka, par 5 almari giri to
 likhna ruk jaata (6 chahiye). Balance = R aur W dono N ke aadhe ke paas. Yahi dial consistency aur availability ke beech chunne deta.
 
-**Isi pe ek aur raasta (B, C ka purana saaf, kaam D, E ke paas):** Ek chhotu bitha do jo dekhe B aur C wapas aaye ya nahi, warna kal B, C khade ho jaayein aur bagawat pe utar aayein to dikkat. Aaye to chhotu halla macha de aur unhe batao: tum thodi der band the, tumhara kaam D aur E ko de diya, tum chup raho; tumhare paas Rahul ka jo purana tha (cart me 10 iPhone ho to bhi) use 0 kar do. Ab line me aage khade ho jao, koi naya aayega to tumhe agla kaam milega. Jaise company: ek employee chala gaya to company nahi rukti, doosre se kaam karwa lete.
+**Isi pe ek aur raasta (B, C ka purana saaf, kaam D, E ke paas):** Ek chhotu bitha do jo dekhe B aur C wapas aaye ya nahi, warna kal B, C khade ho jaayein aur bagawat pe utar aayein to dikkat. Aaye to chhotu halla macha de aur unhe bataye: tum thodi der band the, tumhara kaam D aur E ko de diya, tum chup raho; tumhare paas Rahul ka jo purana tha (cart me 10 iPhone ho to bhi) use 0 kar do. Ab line me aage khade ho jao, koi naya aayega to tumhe agla kaam milega. Jaise company: ek employee chala gaya to company nahi rukti, doosre se kaam karwa lete.
 **Asli naam:** chhotu = wapas aaye machine ko pakadne wali job · purana 0 + kaam D, E pe = ownership D, E ko (purani copy hatao).
 
 ```mermaid
