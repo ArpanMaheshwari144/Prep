@@ -31,11 +31,33 @@
 
 ### ▸ MOVE ZEROES (LC-283)
 
-**SAWAAL** Ek array diya hai. Saare 0 ko array ke end me bhejna hai, aur baaki numbers jis kram me the usi kram me rehne chahiye. Naya array nahi banana, isi array me badlaav karna hai (in-place).
+**SAWAAL**
 
-- **e.g.** `[0,1,0,3,12] -> [1,3,12,0,0]`
-- **kyun:** non-zero 1,3,12 usi kram me aage aa gaye, dono 0 peeche
-- **aur e.g.** `[0] -> [0]` · `[4,0,5,0,0,6] -> [4,5,6,0,0,0]`
+Ek array diya hai. Saare 0 ko array ke end me bhejna hai,
+aur baaki numbers jis kram me the usi kram me rehne chahiye.
+Naya array nahi banana, isi array me badlaav karna hai (in-place).
+
+**Example 1**
+```
+Input:  nums = [0,1,0,3,12]
+Output: [1,3,12,0,0]
+Kyun:   non-zero 1, 3, 12 usi kram me aage aa gaye (1 pehle, phir 3, phir 12).
+        dono 0 end me chale gaye.
+```
+
+**Example 2**
+```
+Input:  nums = [0]
+Output: [0]
+Kyun:   ek hi number hai, wahi 0. Kuch hilane ko nahi.
+```
+
+**Example 3**
+```
+Input:  nums = [4,0,5,0,0,6]
+Output: [4,5,6,0,0,0]
+Kyun:   non-zero 4, 5, 6 usi kram me aage, teeno 0 end me.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -110,11 +132,35 @@ void moveZeroes(vector<int> &nums) {
 
 ### ▸ REMOVE DUP (SORTED) (LC-26)
 
-**SAWAAL** Ek SORTED array diya hai jisme kuch number dohraye gaye hain. Har number sirf ek baar rakhna hai, isi array me (in-place). Kitne unique number bache (k), wo lautao. Array ke pehle k khaane me wahi unique number hone chahiye.
+**SAWAAL**
 
-- **e.g.** `[0,0,1,1,1,2,2,3,3,4] -> k=5, [0,1,2,3,4,...]`
-- **kyun:** alag numbers sirf 0,1,2,3,4 = 5. sorted hai to dohra hamesha bagal me hota
-- **aur e.g.** `[1,1,2] -> k=2, [1,2,...]` · `[1,2,3] -> k=3, [1,2,3]`
+Ek SORTED array diya hai jisme kuch number dohraye gaye hain.
+Har number sirf ek baar rakhna hai, isi array me (in-place).
+Kitne unique number bache (k), wo lautao.
+Array ke pehle k index pe wahi unique number hone chahiye.
+
+**Example 1**
+```
+Input:  nums = [0,0,1,1,1,2,2,3,3,4]
+Output: k = 5, [0,1,2,3,4,...]
+Kyun:   alag numbers sirf 0, 1, 2, 3, 4 = 5.
+        sorted hai, to dohra number hamesha bagal me hi hota hai.
+        pehle 5 index pe 0,1,2,3,4; peeche kya bacha, farak nahi padta.
+```
+
+**Example 2**
+```
+Input:  nums = [1,1,2]
+Output: k = 2, [1,2,...]
+Kyun:   1 do baar tha, ek rakha. alag numbers 1, 2 = 2.
+```
+
+**Example 3**
+```
+Input:  nums = [1,2,3]
+Output: k = 3, [1,2,3]
+Kyun:   koi dohra hai hi nahi, teeno rehte hain.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -198,11 +244,34 @@ int removeDuplicates(vector<int> &nums) {
 
 ### ▸ REMOVE ELEMENT (LC-27)
 
-**SAWAAL** Ek array aur ek number val diya hai. Array me se val ke saare number hatane hain, isi array me (in-place). Kitne number bache (k), wo lautao. Pehle k khaane me val nahi hona chahiye, unka kram kuch bhi chalega.
+**SAWAAL**
 
-- **e.g.** `[0,1,2,2,3,0,4,2], val=2 -> k=5, {0,1,3,0,4}`
-- **kyun:** teen 2 hate, baaki 5 bache
-- **aur e.g.** `[3,2,2,3], val=3 -> k=2, {2,2}` · `[1], val=1 -> k=0`
+Ek array aur ek number val diya hai.
+Array me se val ke saare number hatane hain, isi array me (in-place).
+Kitne number bache (k), wo lautao.
+Pehle k index pe val nahi hona chahiye, unka kram kuch bhi chalega.
+
+**Example 1**
+```
+Input:  nums = [0,1,2,2,3,0,4,2], val = 2
+Output: k = 5, {0,1,3,0,4}
+Kyun:   8 number me teen 2 the, wo hate. baaki 0,1,3,0,4 = 5 bache.
+        kram kuch bhi ho, bas pehle 5 me koi 2 na ho.
+```
+
+**Example 2**
+```
+Input:  nums = [3,2,2,3], val = 3
+Output: k = 2, {2,2}
+Kyun:   dono 3 hate, do 2 bache.
+```
+
+**Example 3**
+```
+Input:  nums = [1], val = 1
+Output: k = 0
+Kyun:   ek hi number tha aur wahi val, hat gaya. kuch nahi bacha.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -307,11 +376,42 @@ int removeElement(vector<int> &nums, int val) {
 
 ### ▸ VALID PALINDROME (SIMPLE)
 
-**SAWAAL** Ek string di hai jisme sirf chhote akshar (lowercase) hain. Batao ki ye aage se aur peeche se ek jaisi padhi jaati hai ya nahi (palindrome). true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `"racecar" -> true   "abca" -> false`
-- **kyun:** abca: pehla 'a' = aakhri 'a', par 'b' != 'c'
-- **aur e.g.** `"a" -> true` · `"ab" -> false`
+Ek string di hai jisme sirf chhote akshar (lowercase) hain.
+Batao ki ye aage se aur peeche se ek jaisi padhi jaati hai ya nahi (palindrome).
+true ya false lautao.
+
+**Example 1**
+```
+Input:  s = "racecar"
+Output: true
+Kyun:   aage se: r a c e c a r
+        peeche se: r a c e c a r
+        dono ek jaisi.
+```
+
+**Example 2**
+```
+Input:  s = "abca"
+Output: false
+Kyun:   pehla 'a' = aakhri 'a', par 'b' != 'c'.
+        peeche se "acba" padhi jaati hai, "abca" nahi.
+```
+
+**Example 3**
+```
+Input:  s = "a"
+Output: true
+Kyun:   ek hi akshar, aage-peeche dono se "a".
+```
+
+**Example 4**
+```
+Input:  s = "ab"
+Output: false
+Kyun:   peeche se "ba" banta hai, "ab" nahi.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -383,11 +483,43 @@ bool isPalindrome(string s) {               // sirf lowercase letters wala aasan
 
 ### ▸ VALID PALINDROME (FULL, LC-125)
 
-**SAWAAL** Ek string di hai jisme kuch bhi ho sakta hai: space, comma, bade akshar, digit. Sirf letter aur digit gino, aur bade-chhote akshar ko ek jaisa maano. Inhe gin ke string palindrome banti hai ya nahi, true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `"A man, a plan, a canal: Panama" -> true     "race a car" -> false`
-- **kyun:** filter + lower = "amanaplanacanalpanama" (palindrome) · "raceacar" (nahi)
-- **aur e.g.** `" " -> true` · `"0P" -> false`
+Ek string di hai jisme kuch bhi ho sakta hai: space, comma, bade akshar, digit.
+Sirf letter aur digit gino, aur bade-chhote akshar ko ek jaisa maano.
+Inhe gin ke string palindrome banti hai ya nahi, true ya false lautao.
+
+**Example 1**
+```
+Input:  s = "A man, a plan, a canal: Panama"
+Output: true
+Kyun:   space, comma, ':' hatao, sab chhota karo = "amanaplanacanalpanama".
+        ye aage-peeche dono se same, palindrome.
+```
+
+**Example 2**
+```
+Input:  s = "race a car"
+Output: false
+Kyun:   space hatao = "raceacar". peeche se "racaecar".
+        beech me 'e' aur 'a' ulte, palindrome nahi.
+```
+
+**Example 3**
+```
+Input:  s = " "
+Output: true
+Kyun:   space hatane ke baad kuch nahi bacha (khaali string).
+        khaali string palindrome maani jaati hai.
+```
+
+**Example 4**
+```
+Input:  s = "0P"
+Output: false
+Kyun:   '0' digit hai, 'P' letter: dono gine jaate hain.
+        chhota karke "0p", peeche se "p0". '0' != 'p', palindrome nahi.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -476,11 +608,50 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
 
 ### ▸ VALID PALINDROME II (LC-680)
 
-**SAWAAL** Ek string di hai. Batao ki ye palindrome hai, ya zyada se zyada EK akshar hata ke palindrome ban sakti hai. true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `"abca" -> true    "abc" -> false`
-- **kyun:** abca se 'c' hatao -> "aba". abc se koi bhi ek hatao, palindrome nahi banta
-- **aur e.g.** `"aba" -> true` · `"abcca" -> true` · `"abcda" -> false`
+Ek string di hai.
+Batao ki ye palindrome hai, ya zyada se zyada EK akshar hata ke palindrome ban sakti hai.
+true ya false lautao.
+
+**Example 1**
+```
+Input:  s = "abca"
+Output: true
+Kyun:   abca khud palindrome nahi ('b' != 'c').
+        'c' hatao -> "aba", palindrome ban gayi. ek hi hataya, chalega.
+```
+
+**Example 2**
+```
+Input:  s = "abc"
+Output: false
+Kyun:   koi bhi ek hatao: "bc", "ac", "ab". teeno palindrome nahi.
+```
+
+**Example 3**
+```
+Input:  s = "aba"
+Output: true
+Kyun:   pehle se palindrome hai, kuch hatana hi nahi pada.
+```
+
+**Example 4**
+```
+Input:  s = "abcca"
+Output: true
+Kyun:   bahar ke 'a' = 'a'. andar 'b' != 'c'.
+        'b' hatao -> "acca", palindrome. ek hi hataya, chalega.
+```
+
+**Example 5**
+```
+Input:  s = "abcda"
+Output: false
+Kyun:   bahar ke 'a' = 'a'. andar 'b' != 'd'.
+        'b' hatao -> beech me "cd" bacha, palindrome nahi.
+        'd' hatao -> beech me "bc" bacha, ye bhi nahi. ek se zyada hatana padega.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -574,11 +745,37 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 
 ### ▸ REVERSE VOWELS (LC-345)
 
-**SAWAAL** Ek string di hai. Usme sirf vowels (a e i o u, bade bhi) ka kram ulta karna hai. Baaki saare akshar apni jagah pe hi rehne chahiye. Nayi string lautao.
+**SAWAAL**
 
-- **e.g.** `"hello" -> "holle"`
-- **kyun:** vowels e, o -> ulte o, e. h l l jahan the wahin
-- **aur e.g.** `"leetcode" -> "leotcede"` · `"IceCreAm" -> "AceCreIm"`
+Ek string di hai.
+Usme sirf vowels (a e i o u, bade bhi) ka kram ulta karna hai.
+Baaki saare akshar apni jagah pe hi rehne chahiye. Nayi string lautao.
+
+**Example 1**
+```
+Input:  s = "hello"
+Output: "holle"
+Kyun:   vowels kram se: e, o. ulta: o, e.
+        h l l jahan the wahin; vowel ki jagah pe ulte vowel baith gaye.
+```
+
+**Example 2**
+```
+Input:  s = "leetcode"
+Output: "leotcede"
+Kyun:   index : 0 1 2 3 4 5 6 7
+        s     : l e e t c o d e
+        vowels (1,2,5,7): e, e, o, e. ulta: e, o, e, e.
+        unhi index pe wapas: l e o t c e d e.
+```
+
+**Example 3**
+```
+Input:  s = "IceCreAm"
+Output: "AceCreIm"
+Kyun:   vowels kram se: I, e, e, A (bade bhi gine). ulta: A, e, e, I.
+        c C r m apni jagah, bane "AceCreIm".
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -694,11 +891,36 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 
 ### ▸ CONTAINER MOST WATER (LC-11)
 
-**SAWAAL** height[] me khadi lines ki unchai di hai. Koi bhi do line chuno. Unke beech jitna paani rukega wo = chhoti line ki unchai x dono ke beech ki doori. Sabse zyada kitna paani rok sakte ho, wo lautao.
+**SAWAAL**
 
-- **e.g.** `[1,8,6,2,5,4,8,3,7] -> 49`
-- **kyun:** index 1 (8) aur index 8 (7): min 7 x doori 7 = 49
-- **aur e.g.** `[1,1] -> 1` · `[4,3,2,1,4] -> 16`
+height[] me khadi lines ki unchai di hai. Koi bhi do line chuno.
+Unke beech jitna paani rukega wo = chhoti line ki unchai x dono ke beech ki doori.
+Sabse zyada kitna paani rok sakte ho, wo lautao.
+
+**Example 1**
+```
+Input:  height = [1,8,6,2,5,4,8,3,7]
+Output: 49
+Kyun:   index :  0  1  2  3  4  5  6  7  8
+        height:  1  8  6  2  5  4  8  3  7
+        index 1 (8) aur index 8 (7): chhoti 7 x doori 7 = 49.
+        index 1 (8) aur index 6 (8): 8 x doori 5 = 40, kam hai.
+```
+
+**Example 2**
+```
+Input:  height = [1,1]
+Output: 1
+Kyun:   do hi line: chhoti 1 x doori 1 = 1.
+```
+
+**Example 3**
+```
+Input:  height = [4,3,2,1,4]
+Output: 16
+Kyun:   dono sire wale 4 (index 0 aur 4): chhoti 4 x doori 4 = 16.
+        beech ki koi bhi jodi chhoti hai ya paas hai, isse kam.
+```
 
 
 <details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
@@ -796,11 +1018,35 @@ int maxArea(vector<int> &height) {
 
 ### ▸ TWO SUM II (SORTED) (LC-167)
 
-**SAWAAL** Ek SORTED array aur ek target diya hai. Wo do number dhoondho jinka jod target ke barabar ho, aur unke index lautao. Index 1 se gine jaate hain (1-based), 0 se nahi.
+**SAWAAL**
 
-- **e.g.** `[2,7,11,15], target=9 -> [1,2]`
-- **kyun:** 2 + 7 = 9, wo 1st aur 2nd number hain
-- **aur e.g.** `[2,3,4], target=6 -> [1,3]` · `[-1,0], target=-1 -> [1,2]`
+Ek SORTED array aur ek target diya hai.
+Wo do number dhoondho jinka jod target ke barabar ho, aur unke index lautao.
+Index 1 se gine jaate hain (1-based), 0 se nahi.
+
+**Example 1**
+```
+Input:  numbers = [2,7,11,15], target = 9
+Output: [1,2]
+Kyun:   index (1 se):  1  2  3   4
+        numbers     :  2  7  11  15
+        2 + 7 = 9. wo 1st aur 2nd number hain.
+```
+
+**Example 2**
+```
+Input:  numbers = [2,3,4], target = 6
+Output: [1,3]
+Kyun:   2 + 4 = 6. 2 pehla, 4 teesra number.
+        (3 + 3 nahi chalega, 3 ek hi baar hai.)
+```
+
+**Example 3**
+```
+Input:  numbers = [-1,0], target = -1
+Output: [1,2]
+Kyun:   -1 + 0 = -1. dono hi number, 1st aur 2nd.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -883,11 +1129,41 @@ vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hash
 
 ### ▸ SUM OF SQUARE NUMBERS (LC-633)
 
-**SAWAAL** Ek number c diya hai. Batao ki kya aise do poore number a aur b hain jinke liye a\*a + b\*b = c ho. true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `5 -> true    3 -> false`
-- **kyun:** 5 = 1\*1 + 2\*2. 3 kisi bhi do square ka jod nahi
-- **aur e.g.** `4 -> true` · `11 -> false`
+Ek number c diya hai.
+Batao ki kya aise do poore number a aur b hain jinke liye a\*a + b\*b = c ho.
+true ya false lautao.
+
+**Example 1**
+```
+Input:  c = 5
+Output: true
+Kyun:   5 = 1*1 + 2*2 = 1 + 4.
+```
+
+**Example 2**
+```
+Input:  c = 3
+Output: false
+Kyun:   3 se chhote square: 0, 1. kisi bhi do ka jod 3 nahi banta
+        (0+0=0, 0+1=1, 1+1=2).
+```
+
+**Example 3**
+```
+Input:  c = 4
+Output: true
+Kyun:   4 = 0*0 + 2*2. a = 0 bhi chalta hai.
+```
+
+**Example 4**
+```
+Input:  c = 11
+Output: false
+Kyun:   11 se chhote square: 0, 1, 4, 9.
+        11-9 = 2, 11-4 = 7, 11-1 = 10, 11-0 = 11: inme koi square nahi.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -971,11 +1247,34 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 
 ### ▸ 3SUM (LC-15)
 
-**SAWAAL** Ek array diya hai. Aise saare teen numbers ke group [a, b, c] lautao jinka jod 0 ho. Ek hi group do baar nahi aana chahiye, chahe array me number dohraye gaye hon.
+**SAWAAL**
 
-- **e.g.** `[-1,0,1,2,-1,-4] -> [-1,-1,2], [-1,0,1]`
-- **kyun:** -1 do baar hai, par [-1,0,1] sirf ek baar likhna hai
-- **aur e.g.** `[0,1,1] -> []` · `[0,0,0] -> [0,0,0]`
+Ek array diya hai.
+Aise saare teen numbers ke group [a, b, c] lautao jinka jod 0 ho.
+Ek hi group do baar nahi aana chahiye, chahe array me number dohraye gaye hon.
+
+**Example 1**
+```
+Input:  nums = [-1,0,1,2,-1,-4]
+Output: [-1,-1,2], [-1,0,1]
+Kyun:   -1 + -1 + 2 = 0  aur  -1 + 0 + 1 = 0.
+        -1 do baar hai, to [-1,0,1] do tarah se ban sakta hai,
+        par group same hai, sirf ek baar likhna hai.
+```
+
+**Example 2**
+```
+Input:  nums = [0,1,1]
+Output: []
+Kyun:   teen hi number, ek hi group: 0 + 1 + 1 = 2, 0 nahi. kuch nahi mila.
+```
+
+**Example 3**
+```
+Input:  nums = [0,0,0]
+Output: [0,0,0]
+Kyun:   0 + 0 + 0 = 0. ek hi group.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1089,11 +1388,29 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 
 ### ▸ SQUARES OF SORTED ARR (LC-977)
 
-**SAWAAL** Ek SORTED array diya hai jisme minus number bhi ho sakte hain. Har number ka square nikaalo, aur jawab wala array bhi sorted hona chahiye. Dobara sort() nahi lagana, ek hi baar me (O(n)) karna hai.
+**SAWAAL**
 
-- **e.g.** `[-4,-1,0,3,10] -> [0,1,9,16,100]`
-- **kyun:** -4 ka square 16 hai, isliye sabse bade square dono SIRE pe hote, beech me nahi
-- **aur e.g.** `[-7,-3,2,3,11] -> [4,9,9,49,121]`
+Ek SORTED array diya hai jisme minus number bhi ho sakte hain.
+Har number ka square nikaalo, aur jawab wala array bhi sorted hona chahiye.
+Dobara sort() nahi lagana, ek hi baar me (O(n)) karna hai.
+
+**Example 1**
+```
+Input:  nums = [-4,-1,0,3,10]
+Output: [0,1,9,16,100]
+Kyun:   nums    : -4  -1  0  3  10
+        square  : 16   1  0  9  100
+        -4 ka square 16, 3 ke 9 se bada. isliye sabse bade square
+        dono SIRE pe hote hain, beech me nahi. sorted karke [0,1,9,16,100].
+```
+
+**Example 2**
+```
+Input:  nums = [-7,-3,2,3,11]
+Output: [4,9,9,49,121]
+Kyun:   square: 49, 9, 4, 9, 121.
+        sorted karke [4,9,9,49,121]. (-3 aur 3 dono ka 9, isliye 9 do baar.)
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1172,11 +1489,35 @@ vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor
 
 ### ▸ MERGE SORTED ARRAY (LC-88)
 
-**SAWAAL** Do sorted array hain. nums1 me pehle m asli number hain aur peeche n khaali jagah (0). nums2 me n number hain. nums2 ko nums1 me hi milana hai (in-place), taaki poora nums1 sorted ho jaaye.
+**SAWAAL**
 
-- **e.g.** `nums1=[1,2,3,0,0,0] m=3, nums2=[2,5,6] -> nums1=[1,2,2,3,5,6]`
-- **kyun:** peeche se bharo (khaali jagah peeche hai), sabse bada pehle rakh do
-- **aur e.g.** `nums1=[1] m=1, nums2=[] n=0 -> [1]` · `nums1=[0] m=0, nums2=[1] n=1 -> [1]`
+Do sorted array hain. nums1 me pehle m asli number hain aur peeche n khaali jagah (0).
+nums2 me n number hain.
+nums2 ko nums1 me hi milana hai (in-place), taaki poora nums1 sorted ho jaaye.
+
+**Example 1**
+```
+Input:  nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3
+Output: nums1 = [1,2,2,3,5,6]
+Kyun:   asli number: nums1 se 1,2,3 aur nums2 se 2,5,6 (peeche ke teen 0 sirf khaali jagah).
+        sab milake sorted: 1,2,2,3,5,6. ye nums1 me hi bharna hai.
+        khaali jagah peeche hai, isliye peeche se bharo, sabse bada pehle.
+```
+
+**Example 2**
+```
+Input:  nums1 = [1], m = 1, nums2 = [], n = 0
+Output: [1]
+Kyun:   nums2 khaali, milane ko kuch nahi. nums1 waisa hi.
+```
+
+**Example 3**
+```
+Input:  nums1 = [0], m = 0, nums2 = [1], n = 1
+Output: [1]
+Kyun:   m = 0: nums1 me koi asli number nahi, wo 0 sirf khaali jagah hai.
+        nums2 ka 1 usme baith gaya.
+```
 
 <details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
 
@@ -1304,10 +1645,32 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 
 ### ▸ SORT COLORS (0,1,2) (LC-75)
 
-**SAWAAL** Ek array me sirf 0, 1 aur 2 hain. Inhe isi array me sort karna hai (pehle saare 0, phir 1, phir 2). sort() nahi lagana, ek hi pass me karna hai.
+**SAWAAL**
 
-- **e.g.** `[2,0,2,1,1,0] -> [0,0,1,1,2,2]`
-- **aur e.g.** `[2,0,1] -> [0,1,2]` · `[1,0,2,1,0] -> [0,0,1,1,2]`
+Ek array me sirf 0, 1 aur 2 hain.
+Inhe isi array me sort karna hai (pehle saare 0, phir 1, phir 2).
+sort() nahi lagana, ek hi pass me karna hai.
+
+**Example 1**
+```
+Input:  nums = [2,0,2,1,1,0]
+Output: [0,0,1,1,2,2]
+Kyun:   array me do 0, do 1, do 2 hain. pehle saare 0, phir 1, phir 2.
+```
+
+**Example 2**
+```
+Input:  nums = [2,0,1]
+Output: [0,1,2]
+Kyun:   ek-ek 0, 1, 2. kram se 0, 1, 2.
+```
+
+**Example 3**
+```
+Input:  nums = [1,0,2,1,0]
+Output: [0,0,1,1,2]
+Kyun:   do 0, do 1, ek 2. pehle 0 0, phir 1 1, phir 2.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1391,10 +1754,33 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 
 ### ▸ SORT ARRAY BY PARITY (LC-905)
 
-**SAWAAL** Ek array diya hai. Saare even number pehle aur saare odd number baad me rakhne hain. Even aapas me ya odd aapas me kis kram me hain, isse farak nahi padta.
+**SAWAAL**
 
-- **e.g.** `[3,1,2,4] -> [2,4,3,1] (ya [4,2,1,3], koi bhi jisme even pehle)`
-- **aur e.g.** `[0] -> [0]` · `[1,2] -> [2,1]`
+Ek array diya hai.
+Saare even number pehle aur saare odd number baad me rakhne hain.
+Even aapas me ya odd aapas me kis kram me hain, isse farak nahi padta.
+
+**Example 1**
+```
+Input:  nums = [3,1,2,4]
+Output: [2,4,3,1]   (ya [4,2,1,3], koi bhi jisme even pehle)
+Kyun:   even: 2, 4.  odd: 3, 1.
+        pehle dono even, phir dono odd. even / odd ka aapas ka kram kuch bhi chalega.
+```
+
+**Example 2**
+```
+Input:  nums = [0]
+Output: [0]
+Kyun:   0 even hai, akela hai. waisa hi.
+```
+
+**Example 3**
+```
+Input:  nums = [1,2]
+Output: [2,1]
+Kyun:   2 even, aage. 1 odd, peeche.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1497,11 +1883,42 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 
 ### ▸ IS SUBSEQUENCE (LC-392)
 
-**SAWAAL** Do string s aur t di hain. Batao ki kya t me se kuch akshar hata ke (baaki ka kram badle bina) s ban sakti hai. true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `s="abc", t="ahbgdc" -> true     s="axc" -> false`
-- **kyun:** a..b..c t me usi kram me mil gaye. 'x' t me hai hi nahi
-- **aur e.g.** `s="", t="ahbgdc" -> true` · `s="acb", t="abc" -> false`
+Do string s aur t di hain.
+Batao ki kya t me se kuch akshar hata ke (baaki ka kram badle bina) s ban sakti hai.
+true ya false lautao.
+
+**Example 1**
+```
+Input:  s = "abc", t = "ahbgdc"
+Output: true
+Kyun:   t :  a  h  b  g  d  c
+             a     b        c
+        h, g, d hatao -> "abc". a..b..c t me usi kram me mil gaye.
+```
+
+**Example 2**
+```
+Input:  s = "axc", t = "ahbgdc"
+Output: false
+Kyun:   'x' t me hai hi nahi. kuch bhi hatao, "axc" nahi banegi.
+```
+
+**Example 3**
+```
+Input:  s = "", t = "ahbgdc"
+Output: true
+Kyun:   t ke saare akshar hata do, khaali string ban gayi.
+```
+
+**Example 4**
+```
+Input:  s = "acb", t = "abc"
+Output: false
+Kyun:   a, c, b teeno t me hain, par t me 'b' pehle aata hai, 'c' baad me.
+        hatane se kram nahi badalta, to "acb" nahi ban sakti.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1599,11 +2016,38 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 
 ### ▸ TRAPPING RAIN WATER (LC-42)
 
-**SAWAAL** height[] me buildings ki unchai di hai, har building ki chaudai 1 hai. Baarish ke baad buildings ke beech ke gaddhon me kul kitna paani rukega, wo lautao.
+**SAWAAL**
 
-- **e.g.** `[4,2,0,3,2,5] -> 9`
-- **kyun:** beech wale bars ke upar paani = min(left ka max, right ka max) - apni height. 2+4+1+2 = 9
-- **aur e.g.** `[0,1,0,2,1,0,1,3,2,1,2,1] -> 6` · `[2,0,2] -> 2`
+height[] me buildings ki unchai di hai, har building ki chaudai 1 hai.
+Baarish ke baad buildings ke beech ke gaddhon me kul kitna paani rukega, wo lautao.
+
+**Example 1**
+```
+Input:  height = [4,2,0,3,2,5]
+Output: 9
+Kyun:   index  :  0  1  2  3  4  5
+        height :  4  2  0  3  2  5
+        paani  :  0  2  4  1  2  0
+        har building ke upar paani = min(left ka sabse uncha, right ka sabse uncha) - apni height.
+        yahan left me 4, right me 5: chhota 4 tak paani bharega. 2+4+1+2 = 9.
+```
+
+**Example 2**
+```
+Input:  height = [0,1,0,2,1,0,1,3,2,1,2,1]
+Output: 6
+Kyun:   index  :  0  1  2  3  4  5  6  7  8  9  10  11
+        height :  0  1  0  2  1  0  1  3  2  1  2   1
+        paani  :  0  0  1  0  1  2  1  0  0  1  0   0
+        1+1+2+1+1 = 6.
+```
+
+**Example 3**
+```
+Input:  height = [2,0,2]
+Output: 2
+Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
+```
 
 
 
@@ -1780,11 +2224,36 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 
 ### ▸ PALINDROMIC SUBSTRINGS (LC-647)
 
-**SAWAAL** Ek string di hai. Usme kitni substrings (lagaatar akshar) palindrome hain, wo gino. Akela akshar bhi palindrome gina jaata hai, aur alag jagah wali same substring alag gini jaati hai.
+**SAWAAL**
 
-- **e.g.** `"aaa" -> 6`
-- **kyun:** a, a, a (3) + aa, aa (2) + aaa (1) = 6
-- **aur e.g.** `"abc" -> 3` · `"abba" -> 6`
+Ek string di hai. Usme kitni substrings (lagaatar akshar) palindrome hain, wo gino.
+Akela akshar bhi palindrome gina jaata hai,
+aur alag jagah wali same substring alag gini jaati hai.
+
+**Example 1**
+```
+Input:  s = "aaa"
+Output: 6
+Kyun:   lambai 1: a, a, a        -> 3
+        lambai 2: aa, aa         -> 2   (index 0-1 aur 1-2, alag jagah = alag gine)
+        lambai 3: aaa            -> 1
+        3 + 2 + 1 = 6.
+```
+
+**Example 2**
+```
+Input:  s = "abc"
+Output: 3
+Kyun:   sirf akele akshar a, b, c palindrome. ab, bc, abc nahi. = 3.
+```
+
+**Example 3**
+```
+Input:  s = "abba"
+Output: 6
+Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
+        ab, ba, abb, bba nahi. 4 + 1 + 1 = 6.
+```
 
 <details><summary>SAAR (dry run ke baad khol)</summary>
 

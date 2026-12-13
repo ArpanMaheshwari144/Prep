@@ -122,9 +122,40 @@
 
 ### ▸ LONGEST SUBSTRING NO-REPEAT (LC-3)
 
-**SAWAAL**  `"abcabcbb" -> 3`. Sabse lambi substring jisme koi char repeat na ho.
-kyun: "abc" me teeno alag = 3; agla a aate hi repeat, isse lamba koi substring nahi
-- **aur e.g.** `"bbbbb" -> 1` · `"pwwkew" -> 3` · `"" -> 0`
+**SAWAAL**
+
+Sabse lambi substring jisme koi char repeat na ho.
+Uski lambai lautao.
+
+**Example 1**
+```
+Input:  s = "abcabcbb"
+Output: 3
+Kyun:   "abc" me teeno alag = 3.
+        "abca" lo to 'a' do baar, repeat. isse lamba koi substring bina repeat nahi.
+```
+
+**Example 2**
+```
+Input:  s = "bbbbb"
+Output: 1
+Kyun:   har jagah 'b' hi hai. "bb" lete hi repeat, isliye akela "b" = 1.
+```
+
+**Example 3**
+```
+Input:  s = "pwwkew"
+Output: 3
+Kyun:   "wke" me teeno alag = 3.
+        "pwke" substring nahi (lagaatar nahi, beech me w chhoot gaya), wo subsequence hai.
+```
+
+**Example 4**
+```
+Input:  s = ""
+Output: 0
+Kyun:   khaali string, koi substring hi nahi.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -202,10 +233,34 @@ int lengthOfLongestSubstring(string s) {
 <br>
 
 ### ▸ CHAR REPLACEMENT (LONGEST) (LC-424)
-**SAWAAL**  `"AABABBA", k=1 -> 4`. Max k char badal ke sabse lambi window jisme sab same.
+**SAWAAL**
 
-kyun: "AABA" (index 0..3) me ek B ko A banao -> "AAAA" = 4
-- **aur e.g.** `"ABAB", k=2 -> 4` · `"AAAB", k=0 -> 3`
+Max k char badal ke sabse lambi window jisme sab same.
+Uski lambai lautao.
+
+**Example 1**
+```
+Input:  s = "AABABBA", k = 1
+Output: 4
+Kyun:   index : 0 1 2 3 4 5 6
+        s     : A A B A B B A
+        "AABA" (index 0..3) me ek B ko A banao -> "AAAA" = 4.
+        5 lambi koi bhi window lo, usme 2 char badalne padenge, k = 1 se zyada.
+```
+
+**Example 2**
+```
+Input:  s = "ABAB", k = 2
+Output: 4
+Kyun:   dono B ko A banao -> "AAAA". poori string = 4.
+```
+
+**Example 3**
+```
+Input:  s = "AAAB", k = 0
+Output: 3
+Kyun:   k = 0, kuch badal nahi sakte. pehle se same wali sabse lambi "AAA" = 3.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -314,10 +369,35 @@ int characterReplacement(string s, int k) {
 <br>
 
 ### ▸ MAX CONSECUTIVE ONES III (LC-1004)
-**SAWAAL**  `[1,1,1,0,0,0,1,1,1,1,0], k=2 -> 6`. Max k zero ko 1 bana ke sabse lambi 1 ki line.
+**SAWAAL**
 
-kyun: index 4..9 = 0,0,1,1,1,1: do zero flip -> 6 lagaatar 1
-- **aur e.g.** `[0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k=3 -> 10` · `[0,0,0], k=0 -> 0`
+Max k zero ko 1 bana ke sabse lambi 1 ki line.
+Uski lambai lautao.
+
+**Example 1**
+```
+Input:  nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2
+Output: 6
+Kyun:   index : 0 1 2 3 4 5 6 7 8 9 10
+        nums  : 1 1 1 0 0 0 1 1 1 1 0
+        index 4..9 = 0,0,1,1,1,1: do zero flip -> 6 lagaatar 1.
+        shuru ke 1,1,1 se jodna ho to beech ke teeno 0 flip karne padenge, k = 2 se zyada.
+```
+
+**Example 2**
+```
+Input:  nums = [0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k = 3
+Output: 10
+Kyun:   index 2..11 = 1,1,0,0,1,1,1,0,1,1: isme teen zero (index 4, 5, 9).
+        teeno flip -> 10 lagaatar 1.
+```
+
+**Example 3**
+```
+Input:  nums = [0,0,0], k = 0
+Output: 0
+Kyun:   koi 1 hai hi nahi, aur k = 0, ek bhi zero flip nahi kar sakte. = 0.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -414,10 +494,33 @@ int longestOnes(vector<int> &nums, int k) {
 <br>
 
 ### ▸ FRUIT INTO BASKETS (LC-904)
-**SAWAAL**  `[1,2,3,2,2] -> 4`. 2 basket, har basket me ek type. Lagaatar pedon ki sabse lambi line.
+**SAWAAL**
 
-kyun: [2,3,2,2] me sirf 2 type (2,3) = 4; shuru wala 1 jodo to 3 type ho jaate
-- **aur e.g.** `[1,2,1] -> 3` · `[0,1,2,2] -> 3`
+2 basket, har basket me ek type.
+Lagaatar pedon ki sabse lambi line.
+
+**Example 1**
+```
+Input:  fruits = [1,2,3,2,2]
+Output: 4
+Kyun:   [2,3,2,2] me sirf 2 type (2, 3) = 4.
+        shuru wala 1 jodo to 3 type ho jaate, 2 basket me nahi aayenge.
+```
+
+**Example 2**
+```
+Input:  fruits = [1,2,1]
+Output: 3
+Kyun:   sirf 2 type (1, 2), poori line le lo = 3.
+```
+
+**Example 3**
+```
+Input:  fruits = [0,1,2,2]
+Output: 3
+Kyun:   [1,2,2] me 2 type = 3.
+        poori line [0,1,2,2] me 3 type, nahi chalega.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -506,10 +609,33 @@ int totalFruit(vector<int> &fruits) {
 <br>
 
 ### ▸ LONGEST AT-MOST-K DISTINCT (LC-340)
-**SAWAAL**  `"eceba", k=2 -> 3`. Sabse lambi substring jisme zyada se zyada k alag char.
+**SAWAAL**
 
-kyun: "ece" me sirf e,c (2 alag) = 3; "eceb" me 3 alag ho jaate
-- **aur e.g.** `"aa", k=1 -> 2` · `"abaccc", k=2 -> 4`
+Sabse lambi substring jisme zyada se zyada k alag char.
+Uski lambai lautao.
+
+**Example 1**
+```
+Input:  s = "eceba", k = 2
+Output: 3
+Kyun:   "ece" me sirf e, c (2 alag) = 3.
+        "eceb" lo to e, c, b = 3 alag ho jaate, k = 2 se zyada.
+```
+
+**Example 2**
+```
+Input:  s = "aa", k = 1
+Output: 2
+Kyun:   sirf ek alag char 'a', poori string chalegi = 2.
+```
+
+**Example 3**
+```
+Input:  s = "abaccc", k = 2
+Output: 4
+Kyun:   "accc" me a, c (2 alag) = 4.
+        "aba" me bhi 2 alag par lambai 3. "baccc" me b, a, c = 3 alag, nahi chalega.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -601,8 +727,33 @@ int longestKDistinct(string s, int k) {
 <br>
 
 ### ▸ SUBARRAYS WITH EXACTLY K DISTINCT (LC-992)
-**SAWAAL**  `[1,2,1,2,3], k=2 -> 7`. Kitne lagaatar subarray hain jinme theek k alag number hon.
-- **aur e.g.** `[1,2,1,3,4], k=3 -> 3` · `[1,1,1], k=1 -> 6`
+**SAWAAL**
+
+Kitne lagaatar subarray hain jinme theek k alag number hon.
+
+**Example 1**
+```
+Input:  nums = [1,2,1,2,3], k = 2
+Output: 7
+Kyun:   theek 2 alag wale:
+        [1,2] [2,1] [1,2] [2,3]  [1,2,1] [2,1,2]  [1,2,1,2]   = 7.
+        [1,2,3] me 3 alag, nahi gina.
+```
+
+**Example 2**
+```
+Input:  nums = [1,2,1,3,4], k = 3
+Output: 3
+Kyun:   theek 3 alag wale: [1,2,1,3] [2,1,3] [1,3,4] = 3.
+```
+
+**Example 3**
+```
+Input:  nums = [1,1,1], k = 1
+Output: 6
+Kyun:   har subarray me sirf 1 hai (1 alag), to saare gine:
+        lambai 1: 3,  lambai 2: 2,  lambai 3: 1.  3 + 2 + 1 = 6.
+```
 
 <details><summary>SAAR (dry run ke baad khol)</summary>
 
@@ -734,12 +885,44 @@ int subarraysWithKDistinct(vector<int> &nums, int k) {
 <br>
 
 ### ▸ EQUAL SUBSTRING WITHIN BUDGET (LC-1208)
-**SAWAAL**  `s="abcd", t="bcdf", maxCost=3 -> 3`. s ke char ko t me badalne ki cost `|s[i]-t[i]|`. Kul cost budget ke andar, sabse lambi window.
+**SAWAAL**
 
-kyun: cost = [1,1,1,2]; pehle 3 ka 1+1+1 = 3 <= 3; chaaron ka 5 > 3
+s ke char ko t me badalne ki cost `|s[i]-t[i]|`.
+Kul cost budget ke andar, sabse lambi window.
 
-e.g. s="abcd", t="cdef", maxCost=3 -> 1
-- **aur e.g.** `s="abcd", t="acde", maxCost=0 -> 1` · `s="krrgw", t="zjxss", maxCost=19 -> 2`
+**Example 1**
+```
+Input:  s = "abcd", t = "bcdf", maxCost = 3
+Output: 3
+Kyun:   index : 0 1 2 3
+        s     : a b c d
+        t     : b c d f
+        cost  : 1 1 1 2
+        pehle 3 ka 1+1+1 = 3 <= 3, chalega. chaaron ka 5 > 3, nahi.
+```
+
+**Example 2**
+```
+Input:  s = "abcd", t = "cdef", maxCost = 3
+Output: 1
+Kyun:   cost: 2 2 2 2. ek akela = 2 <= 3. koi bhi do = 4 > 3. isliye 1.
+```
+
+**Example 3**
+```
+Input:  s = "abcd", t = "acde", maxCost = 0
+Output: 1
+Kyun:   cost: 0 1 1 1. budget 0, sirf index 0 ('a' = 'a', cost 0) chalega = 1.
+```
+
+**Example 4**
+```
+Input:  s = "krrgw", t = "zjxss", maxCost = 19
+Output: 2
+Kyun:   cost: k->z 15, r->j 8, r->x 6, g->s 12, w->s 4.
+        do-do ke jod: 23, 14, 18, 16. 14 <= 19 chalega.
+        teen-teen ke jod: 29, 26, 22, sab 19 se zyada. isliye 2.
+```
 
 <details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
 
@@ -851,10 +1034,32 @@ int equalSubstring(string s, string t, int maxCost) {
 <br>
 
 ### ▸ MIN SUBARRAY LEN (>=TARGET) (LC-209)
-**SAWAAL**  `target=7, [2,3,1,2,4,3] -> 2` ([4,3]). Positive numbers, sum >= target wala sabse chhota subarray.
+**SAWAAL**
 
-kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
-- **aur e.g.** `target=4, [1,4,4] -> 1` · `target=11, [1,1,1,1,1,1,1,1] -> 0`
+Positive numbers.
+sum >= target wala sabse chhota subarray, uski lambai lautao.
+
+**Example 1**
+```
+Input:  target = 7, nums = [2,3,1,2,4,3]
+Output: 2
+Kyun:   [4,3] = 7 >= 7, lambai 2.
+        akela koi number 7 tak nahi pahunchta, to 1 lambai ka nahi milega.
+```
+
+**Example 2**
+```
+Input:  target = 4, nums = [1,4,4]
+Output: 1
+Kyun:   akela [4] = 4 >= 4, lambai 1. isse chhota ho hi nahi sakta.
+```
+
+**Example 3**
+```
+Input:  target = 11, nums = [1,1,1,1,1,1,1,1]
+Output: 0
+Kyun:   poore array ka sum bhi 8 hai, 11 tak nahi pahunchta. koi subarray nahi = 0.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -970,10 +1175,32 @@ int minSubArrayLen(int target, vector<int> &nums) {
 <br>
 
 ### ▸ MAX SUM OF K (FIXED)
-**SAWAAL**  `[2,1,5,1,3,2], k=3 -> 9`. Har size-k window ka sum, sabse bada.
+**SAWAAL**
 
-kyun: window sums 8, 7, 9, 6 -> max 9 (5+1+3)
-- **aur e.g.** `[1,9,-1,-2,7,3,-1,2], k=4 -> 13` · `[5], k=1 -> 5`
+Har size-k window ka sum, sabse bada.
+
+**Example 1**
+```
+Input:  nums = [2,1,5,1,3,2], k = 3
+Output: 9
+Kyun:   [2,1,5] = 8,  [1,5,1] = 7,  [5,1,3] = 9,  [1,3,2] = 6.
+        sabse bada 9 (5+1+3).
+```
+
+**Example 2**
+```
+Input:  nums = [1,9,-1,-2,7,3,-1,2], k = 4
+Output: 13
+Kyun:   size-4 window ke sum: 7, 13, 7, 7, 11.
+        sabse bada 13 = [9,-1,-2,7].
+```
+
+**Example 3**
+```
+Input:  nums = [5], k = 1
+Output: 5
+Kyun:   ek hi window [5], sum 5.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1050,10 +1277,41 @@ int maxSumK(vector<int> &nums, int k) {
 <br>
 
 ### ▸ MAX POINTS FROM CARDS (LC-1423)
-**SAWAAL**  `[1,2,3,4,5,6,1], k=3 -> 12` (peeche se 5+6+1). Dono kinaron se kul k card lo, sum sabse bada.
+**SAWAAL**
 
-kyun: back se 3 = 1+6+5 = 12; front 3 = 6, mix (1+2+1 = 4, 1+1+6 = 8) kam
-- **aur e.g.** `[2,2,2], k=2 -> 4` · `[9,7,7,9,7,7,9], k=7 -> 55` · `[1,1000,1], k=1 -> 1`
+Dono kinaron se kul k card lo, sum sabse bada.
+
+**Example 1**
+```
+Input:  cardPoints = [1,2,3,4,5,6,1], k = 3
+Output: 12
+Kyun:   front se 3:            1+2+3 = 6
+        front 2 + back 1:      1+2+1 = 4
+        front 1 + back 2:      1+6+1 = 8
+        back se 3:             5+6+1 = 12   <- sabse bada
+```
+
+**Example 2**
+```
+Input:  cardPoints = [2,2,2], k = 2
+Output: 4
+Kyun:   koi bhi 2 card lo, 2+2 = 4.
+```
+
+**Example 3**
+```
+Input:  cardPoints = [9,7,7,9,7,7,9], k = 7
+Output: 55
+Kyun:   k = poori lambai, saare card lene padenge. kul jod = 55.
+```
+
+**Example 4**
+```
+Input:  cardPoints = [1,1000,1], k = 1
+Output: 1
+Kyun:   sirf kinare se le sakte: pehla 1 ya aakhri 1.
+        beech ka 1000 kinare pe nahi, use nahi le sakte.
+```
 
 <details><summary>SAAR (dry run ke baad khol)</summary>
 
@@ -1202,11 +1460,33 @@ int maxScore(vector<int> &nums, int k) {
 <br>
 
 ### ▸ CONTAINS DUPLICATE II (LC-219)
-**SAWAAL**  `[1,2,3,1], k=3 -> true`. Do barabar number jinka index ka farak <= k.
+**SAWAAL**
 
-kyun: index 0 aur 3 dono pe 1, farak 3 <= 3
-  k=0: |i-j|<=0 matlab same index, jodi ban hi nahi sakti
-- **aur e.g.** `[1,0,1,1], k=1 -> true` · `[1,2,3,1,2,3], k=2 -> false`
+Do barabar number jinka index ka farak <= k.
+Aisi jodi hai to true, warna false.
+
+**Example 1**
+```
+Input:  nums = [1,2,3,1], k = 3
+Output: true
+Kyun:   index 0 aur 3 dono pe 1, farak 3 <= 3.
+        (k = 0 hota to |i-j| <= 0 matlab same index, jodi ban hi nahi sakti.)
+```
+
+**Example 2**
+```
+Input:  nums = [1,0,1,1], k = 1
+Output: true
+Kyun:   index 2 aur 3 dono pe 1, farak 1 <= 1.
+```
+
+**Example 3**
+```
+Input:  nums = [1,2,3,1,2,3], k = 2
+Output: false
+Kyun:   1 (index 0, 3), 2 (index 1, 4), 3 (index 2, 5): har jodi ka farak 3.
+        3 > 2, koi jodi nahi chalti.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1314,10 +1594,35 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 <br>
 
 ### ▸ SUBARRAY PRODUCT < K (LC-713)
-**SAWAAL**  `[10,5,2,6], k=100 -> 8`. Positive numbers, kitne subarray jinka guna k se kam.
+**SAWAAL**
 
-kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam nahi
-- **aur e.g.** `[1,2,3], k=0 -> 0` · `[1,1,1], k=2 -> 6`
+Positive numbers.
+Kitne subarray jinka guna k se kam.
+
+**Example 1**
+```
+Input:  nums = [10,5,2,6], k = 100
+Output: 8
+Kyun:   4 akele: [10] [5] [2] [6]
+        do wale: [10,5]=50, [5,2]=10, [2,6]=12
+        teen wala: [5,2,6]=60
+        4 + 3 + 1 = 8.  [10,5,2]=100, 100 se kam nahi, nahi gina.
+```
+
+**Example 2**
+```
+Input:  nums = [1,2,3], k = 0
+Output: 0
+Kyun:   positive numbers ka guna kam se kam 1, kabhi 0 se kam nahi. = 0.
+```
+
+**Example 3**
+```
+Input:  nums = [1,1,1], k = 2
+Output: 6
+Kyun:   har subarray ka guna 1 < 2, saare gine:
+        lambai 1: 3,  lambai 2: 2,  lambai 3: 1.  = 6.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1437,10 +1742,32 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 <br>
 
 ### ▸ MIN WINDOW SUBSTRING (LC-76, Hard)
-**SAWAAL**  `s="ADOBECODEBANC", t="ABC" -> "BANC"`. s ki sabse chhoti window jisme t ke saare akshar utni hi baar hon jitni baar t me hain (count ke saath; t="AA" ho to do A chahiye). Na mile to "".
+**SAWAAL**
 
-kyun: "ADOBEC" (6) bhi A,B,C rakhta, par "BANC" (4) sabse chhota
-- **aur e.g.** `s="a", t="a" -> "a"` · `s="a", t="aa" -> ""`
+s ki sabse chhoti window jisme t ke saare akshar utni hi baar hon jitni baar t me hain
+(count ke saath; t="AA" ho to do A chahiye).
+Na mile to "".
+
+**Example 1**
+```
+Input:  s = "ADOBECODEBANC", t = "ABC"
+Output: "BANC"
+Kyun:   "ADOBEC" (6) bhi A, B, C rakhta hai, par "BANC" (4) sabse chhota.
+```
+
+**Example 2**
+```
+Input:  s = "a", t = "a"
+Output: "a"
+Kyun:   poori s hi t hai, "a".
+```
+
+**Example 3**
+```
+Input:  s = "a", t = "aa"
+Output: ""
+Kyun:   t me do 'a' chahiye, s me ek hi 'a' hai. window ban hi nahi sakti = "".
+```
 
 <details><summary>FAMILY note (dry run ke baad khol)</summary>
 
@@ -1533,10 +1860,35 @@ string minWindow(string s, string t) {
 <br>
 
 ### ▸ SUBSTRINGS WITH ALL THREE (a, b, c) (LC-1358)
-**SAWAAL**  `"abcabc" -> 10`. Kitne substring jinme a, b, c teeno.
+**SAWAAL**
 
-e.g. "aaacb" -> 3 · kyun: "aaacb", "aacb", "acb" me teeno; "cb" ya usse chhote me a nahi = 3
-- **aur e.g.** `"abc" -> 1`
+Kitne substring jinme a, b, c teeno.
+
+**Example 1**
+```
+Input:  s = "abcabc"
+Output: 10
+Kyun:   index 2 pe khatam:  "abc"                                -> 1
+        index 3 pe khatam:  "abca", "bca"                        -> 2
+        index 4 pe khatam:  "abcab", "bcab", "cab"               -> 3
+        index 5 pe khatam:  "abcabc", "bcabc", "cabc", "abc"     -> 4
+        1 + 2 + 3 + 4 = 10.
+```
+
+**Example 2**
+```
+Input:  s = "aaacb"
+Output: 3
+Kyun:   "aaacb", "aacb", "acb" me teeno.
+        "cb" ya usse chhote me 'a' nahi. = 3.
+```
+
+**Example 3**
+```
+Input:  s = "abc"
+Output: 1
+Kyun:   sirf poori string "abc" me teeno hain. = 1.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1677,10 +2029,26 @@ int numberOfSubstrings(string s) {
 <br>
 
 ### ▸ FIND ALL ANAGRAMS (LC-438)
-**SAWAAL**  `s="cbaebabacd", p="abc" -> [0,6]`. s me p ke saare anagram ki start index.
+**SAWAAL**
 
-kyun: s[0..2]="cba" aur s[6..8]="bac" dono "abc" ke anagram
-- **aur e.g.** `s="abab", p="ab" -> [0,1,2]`
+s me p ke saare anagram ki start index.
+
+**Example 1**
+```
+Input:  s = "cbaebabacd", p = "abc"
+Output: [0,6]
+Kyun:   index : 0 1 2 3 4 5 6 7 8 9
+        s     : c b a e b a b a c d
+        s[0..2] = "cba" aur s[6..8] = "bac", dono "abc" ke anagram.
+        baaki 3 lambi window me ya to 'e' / 'd' hai, ya koi akshar do baar.
+```
+
+**Example 2**
+```
+Input:  s = "abab", p = "ab"
+Output: [0,1,2]
+Kyun:   s[0..1] = "ab", s[1..2] = "ba", s[2..3] = "ab": teeno "ab" ke anagram.
+```
 
 <details><summary>SAAR (dry run ke baad khol)</summary>
 
@@ -1788,10 +2156,27 @@ vector<int> findAnagrams(string s, string p) {
 <br>
 
 ### ▸ PERMUTATION IN STRING (LC-567)
-**SAWAAL**  `s1="ab", s2="eidbaooo" -> true`. Kya s2 me s1 ka koi anagram (permutation) lagaatar substring ban ke maujood hai? true ya false.
+**SAWAAL**
 
-kyun: s2[3..4]="ba" = "ab" ka permutation
-- **aur e.g.** `s1="ab", s2="eidboaoo" -> false`
+Kya s2 me s1 ka koi anagram (permutation) lagaatar substring ban ke maujood hai?
+true ya false.
+
+**Example 1**
+```
+Input:  s1 = "ab", s2 = "eidbaooo"
+Output: true
+Kyun:   index : 0 1 2 3 4 5 6 7
+        s2    : e i d b a o o o
+        s2[3..4] = "ba" = "ab" ka permutation.
+```
+
+**Example 2**
+```
+Input:  s1 = "ab", s2 = "eidboaoo"
+Output: false
+Kyun:   'b' (index 3) aur 'a' (index 5) dono hain, par beech me 'o' hai, lagaatar nahi.
+        koi bhi 2 lambi substring "ab" ya "ba" nahi.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1900,8 +2285,42 @@ bool checkInclusion(string s1, string s2) {
 <br>
 
 ### ▸ SLIDING WINDOW MAXIMUM (LC-239)
-**SAWAAL**  `[1,3,-1,-3,5,3,6,7], k=3 -> [3,3,5,5,6,7]`. Har k size ki window ka sabse bada number lautao.
-- **aur e.g.** `[1], k=1 -> [1]` · `[9,11], k=2 -> [11]` · `[4,-2], k=2 -> [4]`
+**SAWAAL**
+
+Har k size ki window ka sabse bada number lautao.
+
+**Example 1**
+```
+Input:  nums = [1,3,-1,-3,5,3,6,7], k = 3
+Output: [3,3,5,5,6,7]
+Kyun:   [1,3,-1]  -> 3
+        [3,-1,-3] -> 3
+        [-1,-3,5] -> 5
+        [-3,5,3]  -> 5
+        [5,3,6]   -> 6
+        [3,6,7]   -> 7
+```
+
+**Example 2**
+```
+Input:  nums = [1], k = 1
+Output: [1]
+Kyun:   ek hi window [1], bada 1.
+```
+
+**Example 3**
+```
+Input:  nums = [9,11], k = 2
+Output: [11]
+Kyun:   ek hi window [9,11], bada 11.
+```
+
+**Example 4**
+```
+Input:  nums = [4,-2], k = 2
+Output: [4]
+Kyun:   ek hi window [4,-2], bada 4.
+```
 
 <details><summary>Tasveer + deque dry run (dry run ke baad khol)</summary>
 

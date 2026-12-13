@@ -49,10 +49,22 @@
 
 ### ▸ ISOMORPHIC STRINGS (LC-205)
 
-**SAWAAL** Do barabar lambai ki string s aur t di hain. Kya s ke har akshar ko kisi ek pakke akshar se badal ke t ban sakti hai? Ek akshar hamesha ek hi akshar banega, aur do alag akshar ek hi akshar nahi ban sakte (one-to-one). true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `"paper", "title" -> true`
-- **kyun:** p->t, a->i, e->l, r->e: har jagah wahi mapping, do char ek hi char pe nahi gaye
+Do barabar lambai ki string s aur t di hain.
+Kya s ke har akshar ko kisi ek pakke akshar se badal ke t ban sakti hai?
+Ek akshar hamesha ek hi akshar banega, aur do alag akshar ek hi akshar nahi ban sakte (one-to-one).
+true ya false lautao.
+
+**Example 1**
+```
+Input:  s = "paper", t = "title"
+Output: true
+Kyun:   s :  p  a  p  e  r
+        t :  t  i  t  l  e
+        p->t, a->i, e->l, r->e. dono 'p' dono baar 't' bane, har jagah wahi mapping.
+        do alag char ek hi char pe nahi gaye.
+```
 
 <details><summary>TRUE / FALSE wala chal ke (dry run ke baad khol)</summary>
 
@@ -143,11 +155,35 @@ bool isIsomorphic(string s, string t) {
 
 ### ▸ WORD PATTERN (LC-290)
 
-**SAWAAL** Ek pattern (akshar) aur ek string s (space se alag words) di hai. Kya pattern ka har akshar hamesha ek hi word se juda hai, aur har word hamesha ek hi akshar se? Isomorphic jaisa hi, bas akshar ki jagah word. true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `"abba", "dog cat cat dog" -> true`
-- **kyun:** a->dog, b->cat; a b b a = dog cat cat dog, mapping kahin nahi tooti
-- **aur e.g.** `"abba", "dog cat cat fish" -> false` · `"aaaa", "dog cat cat dog" -> false`
+Ek pattern (akshar) aur ek string s (space se alag words) di hai.
+Kya pattern ka har akshar hamesha ek hi word se juda hai, aur har word hamesha ek hi akshar se?
+Isomorphic jaisa hi, bas akshar ki jagah word. true ya false lautao.
+
+**Example 1**
+```
+Input:  pattern = "abba", s = "dog cat cat dog"
+Output: true
+Kyun:   pattern :  a    b    b    a
+        s       :  dog  cat  cat  dog
+        a->dog, b->cat. mapping kahin nahi tooti.
+```
+
+**Example 2**
+```
+Input:  pattern = "abba", s = "dog cat cat fish"
+Output: false
+Kyun:   pehle 'a' -> dog bana. aakhri 'a' pe "fish" aaya.
+        ek akshar do alag word se juda, mapping tooti.
+```
+
+**Example 3**
+```
+Input:  pattern = "aaaa", s = "dog cat cat dog"
+Output: false
+Kyun:   'a' pehle dog, phir cat se juda. ek akshar ek hi word se judna chahiye tha.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -267,11 +303,35 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 
 ### ▸ TWO SUM (LC-1)
 
-**SAWAAL** Ek array aur ek target diya hai. Wo do index lautao jin pe rakhe numbers ka jod target ke barabar ho. Jawab hamesha ek hi hai, aur ek hi number do baar nahi le sakte.
+**SAWAAL**
 
-- **e.g.** `[2,7,11,15], target=9 -> [0,1]`
-- **kyun:** nums[0] + nums[1] = 2 + 7 = 9
-- **aur e.g.** `[3,2,4], target=6 -> [1,2]` · `[3,3], target=6 -> [0,1]`
+Ek array aur ek target diya hai.
+Wo do index lautao jin pe rakhe numbers ka jod target ke barabar ho.
+Jawab hamesha ek hi hai, aur ek hi number do baar nahi le sakte.
+
+**Example 1**
+```
+Input:  nums = [2,7,11,15], target = 9
+Output: [0,1]
+Kyun:   index :  0  1  2   3
+        nums  :  2  7  11  15
+        nums[0] + nums[1] = 2 + 7 = 9.
+```
+
+**Example 2**
+```
+Input:  nums = [3,2,4], target = 6
+Output: [1,2]
+Kyun:   2 + 4 = 6 (index 1, 2).
+        3 + 3 bhi 6 hota, par index 0 ka 3 do baar nahi le sakte.
+```
+
+**Example 3**
+```
+Input:  nums = [3,3], target = 6
+Output: [0,1]
+Kyun:   do alag index pe 3: 3 + 3 = 6. alag index hain, to chalega.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -360,11 +420,32 @@ vector<int> twoSum(vector<int> &nums, int target) {
 
 ### ▸ VALID ANAGRAM (LC-242)
 
-**SAWAAL** Do string s aur t di hain. Kya t, s ka anagram hai, matlab dono me same akshar utni hi baar hain, bas kram alag ho sakta hai? true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `"anagram", "nagaram" -> true`
-- **kyun:** dono me a=3, n=1, g=1, r=1, m=1
-- **aur e.g.** `"rat", "car" -> false` · `"a", "ab" -> false`
+Do string s aur t di hain.
+Kya t, s ka anagram hai, matlab dono me same akshar utni hi baar hain, bas kram alag ho sakta hai?
+true ya false lautao.
+
+**Example 1**
+```
+Input:  s = "anagram", t = "nagaram"
+Output: true
+Kyun:   dono me a=3, n=1, g=1, r=1, m=1. bas kram alag.
+```
+
+**Example 2**
+```
+Input:  s = "rat", t = "car"
+Output: false
+Kyun:   s me 't' hai, t me nahi. t me 'c' hai, s me nahi.
+```
+
+**Example 3**
+```
+Input:  s = "a", t = "ab"
+Output: false
+Kyun:   lambai hi alag (1 aur 2). t me 'b' extra hai.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -463,11 +544,35 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 
 ### ▸ GROUP ANAGRAMS (LC-49)
 
-**SAWAAL** Strings ka ek array diya hai. Jo strings aapas me anagram hain (same akshar, kram alag), unhe ek group me daalo. Saare group lautao.
+**SAWAAL**
 
-- **e.g.** `["eat","tea","tan","ate","nat","bat"] -> [eat,tea,ate] [tan,nat] [bat]`
-- **kyun:** sorted key: eat/tea/ate = "aet", tan/nat = "ant", bat = "abt" -> 3 key = 3 group
-- **aur e.g.** `[""] -> [""]` · `["a"] -> ["a"]`
+Strings ka ek array diya hai.
+Jo strings aapas me anagram hain (same akshar, kram alag), unhe ek group me daalo.
+Saare group lautao.
+
+**Example 1**
+```
+Input:  strs = ["eat","tea","tan","ate","nat","bat"]
+Output: [eat,tea,ate] [tan,nat] [bat]
+Kyun:   eat / tea / ate: teeno me a, e, t (sorted "aet").
+        tan / nat: dono me a, n, t (sorted "ant").
+        bat: a, b, t (sorted "abt"), iska koi saathi nahi, akela.
+        3 alag akshar-set = 3 group.
+```
+
+**Example 2**
+```
+Input:  strs = [""]
+Output: [""]
+Kyun:   ek hi string (khaali), apna group khud.
+```
+
+**Example 3**
+```
+Input:  strs = ["a"]
+Output: ["a"]
+Kyun:   ek hi string, apna group khud.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -580,11 +685,34 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 
 ### ▸ SUBARRAY SUM = K (LC-560)
 
-**SAWAAL** Ek array aur ek number k diya hai. Kitne lagaatar subarray hain jinka jod theek k ke barabar ho, wo ginti lautao. Array me minus number bhi ho sakte hain.
+**SAWAAL**
 
-- **e.g.** `[1,2,3], k=3 -> 2`
-- **kyun:** [1,2] = 3 aur [3] = 3; baaki [1],[2],[2,3],[1,2,3] nahi
-- **aur e.g.** `[1,1,1], k=2 -> 2` · `[1,-1,0], k=0 -> 3`
+Ek array aur ek number k diya hai.
+Kitne lagaatar subarray hain jinka jod theek k ke barabar ho, wo ginti lautao.
+Array me minus number bhi ho sakte hain.
+
+**Example 1**
+```
+Input:  nums = [1,2,3], k = 3
+Output: 2
+Kyun:   [1,2] = 3 aur [3] = 3.
+        baaki [1]=1, [2]=2, [2,3]=5, [1,2,3]=6, koi 3 nahi.
+```
+
+**Example 2**
+```
+Input:  nums = [1,1,1], k = 2
+Output: 2
+Kyun:   [1,1] (index 0-1) aur [1,1] (index 1-2). alag jagah = alag gine. = 2.
+```
+
+**Example 3**
+```
+Input:  nums = [1,-1,0], k = 0
+Output: 3
+Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
+        (minus number ki wajah se lamba subarray bhi 0 pe wapas aa jaata hai.)
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -681,11 +809,35 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 
 ### ▸ LONGEST SUBARRAY SUM
 
-**SAWAAL** Ek array aur ek number k diya hai (minus number bhi ho sakte hain). Sabse lamba lagaatar subarray dhoondo jiska jod theek k ho, aur uski lambai lautao. Koi na mile to 0.
+**SAWAAL**
 
-- **e.g.** `[3,-1,4,-2,2,1], k=4 -> 5`
-- **kyun:** [-1,4,-2,2,1] ka jod 4 hai aur lambai 5; [4] bhi 4 hai par lambai sirf 1
-- **aur e.g.** `[1,-1,5,-2,3], k=3 -> 4` · `[-2,-1,2,1], k=1 -> 2`
+Ek array aur ek number k diya hai (minus number bhi ho sakte hain).
+Sabse lamba lagaatar subarray dhoondo jiska jod theek k ho, aur uski lambai lautao.
+Koi na mile to 0.
+
+**Example 1**
+```
+Input:  nums = [3,-1,4,-2,2,1], k = 4
+Output: 5
+Kyun:   [-1,4,-2,2,1] ka jod 4, lambai 5.
+        [4] bhi 4 hai par lambai sirf 1. poora array 7 hai, 4 nahi.
+```
+
+**Example 2**
+```
+Input:  nums = [1,-1,5,-2,3], k = 3
+Output: 4
+Kyun:   [1,-1,5,-2] ka jod 3, lambai 4.
+        [5,-2] bhi 3 par lambai 2. poora array 6 hai, 3 nahi.
+```
+
+**Example 3**
+```
+Input:  nums = [-2,-1,2,1], k = 1
+Output: 2
+Kyun:   [-1,2] ka jod 1, lambai 2. [1] bhi 1 par lambai 1.
+        3 ya 4 lambi koi bhi window ka jod 1 nahi banta.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -808,11 +960,34 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 
 ### ▸ COUNT DIVISIBLE PAIRS
 
-**SAWAAL** Ek array aur ek number k diya hai. Kitne jode (i \< j) hain jinka jod k se poora kat jaaye, matlab (nums[i] + nums[j]) % k == 0. Wo ginti lautao.
+**SAWAAL**
 
-- **e.g.** `[1,2,3,4,5], k=3 -> 4`
-- **kyun:** 1+2=3, 1+5=6, 2+4=6, 4+5=9 -> chaaron 3 se divide; baaki pair nahi
-- **aur e.g.** `[2,2,1,7,5,3], k=4 -> 5` · `[5,5,5], k=5 -> 3`
+Ek array aur ek number k diya hai.
+Kitne jode (i \< j) hain jinka jod k se poora kat jaaye, matlab (nums[i] + nums[j]) % k == 0.
+Wo ginti lautao.
+
+**Example 1**
+```
+Input:  nums = [1,2,3,4,5], k = 3
+Output: 4
+Kyun:   1+2=3, 1+5=6, 2+4=6, 4+5=9 -> chaaron 3 se kat jaate.
+        baaki jode (1+3=4, 2+3=5, 3+4=7, ...) nahi katte.
+```
+
+**Example 2**
+```
+Input:  nums = [2,2,1,7,5,3], k = 4
+Output: 5
+Kyun:   2+2=4, 1+7=8, 1+3=4, 7+5=12, 5+3=8 -> paanchon 4 se kat jaate.
+```
+
+**Example 3**
+```
+Input:  nums = [5,5,5], k = 5
+Output: 3
+Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, teesra).
+        har jod 10, 5 se kat jaata. = 3.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -954,11 +1129,41 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 
 ### ▸ LONGEST CONSECUTIVE SEQ (LC-128)
 
-**SAWAAL** Ek bina sort kiya hua array diya hai. Usme lagaatar numbers ki sabse lambi chain kitni lambi hai (jaise 1, 2, 3, 4), wo lautao. Sort nahi karna, O(n) me karna hai.
+**SAWAAL**
 
-- **e.g.** `[100,4,200,1,3,2] -> 4`
-- **kyun:** 1,2,3,4 sab maujood = chain 4; 100 aur 200 akele
-- **aur e.g.** `[0,3,7,2,5,8,4,6,0,1] -> 9` · `[] -> 0` · `[1,0,1,2] -> 3`
+Ek bina sort kiya hua array diya hai.
+Usme lagaatar numbers ki sabse lambi chain kitni lambi hai (jaise 1, 2, 3, 4), wo lautao.
+Sort nahi karna, O(n) me karna hai.
+
+**Example 1**
+```
+Input:  nums = [100,4,200,1,3,2]
+Output: 4
+Kyun:   1, 2, 3, 4 sab maujood = chain 4 (array me kahin bhi hon, jagah se farak nahi).
+        100 aur 200 akele: 99, 101, 199, 201 nahi hain.
+```
+
+**Example 2**
+```
+Input:  nums = [0,3,7,2,5,8,4,6,0,1]
+Output: 9
+Kyun:   0 se 8 tak sab maujood: 0,1,2,3,4,5,6,7,8 = 9.
+        0 do baar hai, par chain me ek hi baar gina.
+```
+
+**Example 3**
+```
+Input:  nums = []
+Output: 0
+Kyun:   khaali array, koi chain nahi.
+```
+
+**Example 4**
+```
+Input:  nums = [1,0,1,2]
+Output: 3
+Kyun:   0, 1, 2 = chain 3. dohra 1 chain lambi nahi karta.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1074,11 +1279,32 @@ int longestConsecutive(vector<int> &nums) {
 
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
 
-**SAWAAL** Ek array me ek number aadhe se zyada baar (n/2 se zyada) aata hai, aur aisa number hamesha hota hai. Wo number lautao.
+**SAWAAL**
 
-- **e.g.** `[2,2,1,1,1,2,2] -> 2`
-- **kyun:** n = 7, 2 aaya 4 baar > 7/2 = 3
-- **aur e.g.** `[3,2,3] -> 3` · `[1] -> 1`
+Ek array me ek number aadhe se zyada baar (n/2 se zyada) aata hai,
+aur aisa number hamesha hota hai. Wo number lautao.
+
+**Example 1**
+```
+Input:  nums = [2,2,1,1,1,2,2]
+Output: 2
+Kyun:   n = 7. 2 aaya 4 baar, 1 aaya 3 baar.
+        4 > 7/2 = 3, to 2 hi aadhe se zyada.
+```
+
+**Example 2**
+```
+Input:  nums = [3,2,3]
+Output: 3
+Kyun:   n = 3. 3 aaya 2 baar > 3/2 = 1.
+```
+
+**Example 3**
+```
+Input:  nums = [1]
+Output: 1
+Kyun:   ek hi number, 1 baar > 1/2 = 0.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1184,11 +1410,34 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 
 ### ▸ FIND DISAPPEARED NUMBERS (LC-448)
 
-**SAWAAL** n size ka array hai, har value 1 se n ke beech hai aur kuch number dohraye gaye hain. 1 se n tak ke jo number array me nahi hain, wo sab lautao. Extra jagah O(1) honi chahiye.
+**SAWAAL**
 
-- **e.g.** `[4,3,2,7,8,2,3,1] -> [5,6]`
-- **kyun:** n = 8, maujood 1,2,3,4,7,8; 5 aur 6 kahin nahi
-- **aur e.g.** `[1,1] -> [2]` · `[1,2,3] -> []`
+n size ka array hai, har value 1 se n ke beech hai aur kuch number dohraye gaye hain.
+1 se n tak ke jo number array me nahi hain, wo sab lautao.
+Extra jagah O(1) honi chahiye.
+
+**Example 1**
+```
+Input:  nums = [4,3,2,7,8,2,3,1]
+Output: [5,6]
+Kyun:   n = 8, to 1 se 8 tak dekhna hai.
+        maujood: 1,2,3,4,7,8 (2 aur 3 do-do baar).
+        5 aur 6 kahin nahi.
+```
+
+**Example 2**
+```
+Input:  nums = [1,1]
+Output: [2]
+Kyun:   n = 2, 1 se 2 tak. 1 do baar hai, 2 gayab.
+```
+
+**Example 3**
+```
+Input:  nums = [1,2,3]
+Output: []
+Kyun:   n = 3, 1, 2, 3 teeno maujood. kuch gayab nahi.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1319,11 +1568,49 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 
 ### ▸ ENCODE AND DECODE STRINGS (LC-271)
 
-**SAWAAL** Strings ki ek list di hai. Do function likhne hain: `encode` sabko jod ke EK string banaye (taar pe bhejne ke liye), aur `decode` us ek string se wahi list wapas banaye, bilkul waisi. Strings me koi bhi akshar ho sakta hai: `#`, `,`, number, space, khaali string bhi.
+**SAWAAL**
 
-- **e.g.** `["Hello","World"] -> encode -> ek string -> decode -> ["Hello","World"]`
-- **kyun:** jodte waqt aisa nishaan chahiye jisse wapas todte waqt pata chale kahan ek string khatam, kahan agli shuru
-- **aur e.g.** `["a#b","#","##"]` · `["",""]` · `[]` · `["12#ab","3"]` (sab wapas waise hi)
+Strings ki ek list di hai. Do function likhne hain:
+`encode` sabko jod ke EK string banaye (taar pe bhejne ke liye),
+aur `decode` us ek string se wahi list wapas banaye, bilkul waisi.
+Strings me koi bhi akshar ho sakta hai: `#`, `,`, number, space, khaali string bhi.
+
+**Example 1**
+```
+Input:  ["Hello","World"]
+Output: ["Hello","World"]   (encode -> ek string -> decode)
+Kyun:   jodte waqt aisa nishaan chahiye jisse wapas todte waqt pata chale
+        kahan ek string khatam, kahan agli shuru.
+        seedha jodo to "HelloWorld": ab pata nahi "Hello" + "World" tha ya "Hell" + "oWorld".
+```
+
+**Example 2**
+```
+Input:  ["a#b","#","##"]
+Output: ["a#b","#","##"]
+Kyun:   strings ke andar khud '#' hai. nishaan aisa ho ki andar wala '#' usse gadbad na kare.
+```
+
+**Example 3**
+```
+Input:  ["",""]
+Output: ["",""]
+Kyun:   do khaali string. wapas bhi do khaali aani chahiye, na ek, na zero.
+```
+
+**Example 4**
+```
+Input:  ["12#ab","3"]
+Output: ["12#ab","3"]
+Kyun:   string ke andar number aur '#' dono. wapas bilkul waisi hi aani chahiye.
+```
+
+**Example 5**
+```
+Input:  []
+Output: []
+Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1427,11 +1714,37 @@ vector<string> decode(string s) {
 
 ### ▸ SERVER ERROR STREAK  (03/11)
 
-**SAWAAL** Logs ki lines di hain, har line "\<server> \<code> \<msg>". Kisi server ke lagaatar 3 "error" aayein to ek alert gino aur us server ki ginti 0 kar do. Beech me "success" aaya to us server ki ginti 0. Kul kitne alert hue, wo lautao.
+**SAWAAL**
 
-- **e.g.** `["s1 500 error","s2 200 success","s1 500 error","s3 500 error","s1 500 error"] -> 1`
-- **kyun:** s1 ke 3 error (s2, s3 beech me aaye par s1 ki ginti nahi todte) -> 1 alert; s3 ka sirf 1 error
-- **aur e.g.** `["a 500 error","a 500 error","a 200 success","a 500 error","a 500 error","a 500 error"] -> 1` · `["x 500 error"] (6 baar) -> 2`
+Logs ki lines di hain, har line "\<server> \<code> \<msg>".
+Kisi server ke lagaatar 3 "error" aayein to ek alert gino aur us server ki ginti 0 kar do.
+Beech me "success" aaya to us server ki ginti 0.
+Kul kitne alert hue, wo lautao.
+
+**Example 1**
+```
+Input:  ["s1 500 error","s2 200 success","s1 500 error","s3 500 error","s1 500 error"]
+Output: 1
+Kyun:   s1 ke 3 error (line 1, 3, 5) -> 1 alert.
+        s2, s3 beech me aaye par wo doosre server hain, s1 ki ginti nahi todte.
+        s3 ka sirf 1 error, alert nahi.
+```
+
+**Example 2**
+```
+Input:  ["a 500 error","a 500 error","a 200 success","a 500 error","a 500 error","a 500 error"]
+Output: 1
+Kyun:   pehle 2 error, phir success: ginti 0.
+        uske baad 3 error lagaatar -> 1 alert.
+```
+
+**Example 3**
+```
+Input:  ["x 500 error"] (6 baar)
+Output: 2
+Kyun:   error 1, 2, 3 -> alert, ginti 0.
+        error 4, 5, 6 -> phir alert. kul 2.
+```
 
 <details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
 
@@ -1540,11 +1853,33 @@ int countAlerts(vector<string> &logs) {
 
 ### ▸ CSV MARKS TOTAL  (03/13)
 
-**SAWAAL** Lines di hain, har line "naam,subject,marks". Har student ke kul marks nikaalo, aur naam ke alphabet kram me lautao.
+**SAWAAL**
 
-- **e.g.** `["ravi,maths,40","priya,maths,55","ravi,sci,35","priya,sci,30"] -> priya 85, ravi 75`
-- **kyun:** ravi 40 + 35 = 75, priya 55 + 30 = 85
-- **aur e.g.** `["amit,maths,10"] -> amit 10` · `["zoya,eng,20","amit,eng,30","zoya,sci,5"] -> amit 30, zoya 25`
+Lines di hain, har line "naam,subject,marks".
+Har student ke kul marks nikaalo, aur naam ke alphabet kram me lautao.
+
+**Example 1**
+```
+Input:  ["ravi,maths,40","priya,maths,55","ravi,sci,35","priya,sci,30"]
+Output: priya 85, ravi 75
+Kyun:   ravi 40 + 35 = 75, priya 55 + 30 = 85.
+        alphabet kram me 'p' pehle, 'r' baad: priya, phir ravi.
+```
+
+**Example 2**
+```
+Input:  ["amit,maths,10"]
+Output: amit 10
+Kyun:   ek hi line, amit ke 10.
+```
+
+**Example 3**
+```
+Input:  ["zoya,eng,20","amit,eng,30","zoya,sci,5"]
+Output: amit 30, zoya 25
+Kyun:   zoya 20 + 5 = 25, amit 30.
+        input me zoya pehle aayi, par alphabet me amit pehle.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1631,11 +1966,34 @@ map<string, int> totalMarks(vector<string> &lines) {
 
 ### ▸ SHIFT MINUTES  (03/14, HH:MM)
 
-**SAWAAL** Guard ki shift ka start aur end "HH:MM" (24 ghante ki ghadi) me diya hai. Shift raat 12 ke paar bhi ja sakti hai. Shift kitne minute ki hai, wo lautao.
+**SAWAAL**
 
-- **e.g.** `"22:30", "01:15" -> 165`
-- **kyun:** 22:30 se 24:00 = 90 minute, 00:00 se 01:15 = 75 minute, 90 + 75 = 165
-- **aur e.g.** `"10:00", "10:00" -> 0` · `"23:59", "00:01" -> 2`
+Guard ki shift ka start aur end "HH:MM" (24 ghante ki ghadi) me diya hai.
+Shift raat 12 ke paar bhi ja sakti hai.
+Shift kitne minute ki hai, wo lautao.
+
+**Example 1**
+```
+Input:  start = "22:30", end = "01:15"
+Output: 165
+Kyun:   22:30 se 24:00 = 90 minute.
+        00:00 se 01:15 = 75 minute.
+        90 + 75 = 165.
+```
+
+**Example 2**
+```
+Input:  start = "10:00", end = "10:00"
+Output: 0
+Kyun:   start aur end same, shift 0 minute.
+```
+
+**Example 3**
+```
+Input:  start = "23:59", end = "00:01"
+Output: 2
+Kyun:   23:59 se 24:00 = 1 minute, 00:00 se 00:01 = 1 minute. 1 + 1 = 2.
+```
 
 <details><summary>SAAR (dry run ke baad khol)</summary>
 
