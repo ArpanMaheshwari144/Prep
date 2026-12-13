@@ -1630,18 +1630,15 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PARTITION / SWAP IN PLACE  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): SORT COLORS, teen ungli (low, mid, high) ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Sort Colors -> Sort Array by Parity.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: mid chalta hai; 0 mila to low se swap (dono aage), 2 mila to high se swap (high peeche, mid wahin).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > colors   if (nums[mid] == 0)   swap(nums[low], nums[mid]);   low++;   mid++;
 >          else if (nums[mid] == 2)   swap(nums[mid], nums[high]);   high--;
-> parity   if (nums[left] % 2 != 0 && nums[right] % 2 == 0)   swap(nums[left], nums[right]);
->          left++;   right--;
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ SORT COLORS (0,1,2) (LC-75)
 
@@ -1752,6 +1749,16 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 
 <br>
 
+#### ── AKELA SAWAAL (koi parivaar nahi): SORT BY PARITY, do ungli aamne-saamne ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: left pe odd aur right pe even ho tabhi swap, phir dono andar.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> parity   if (nums[left] % 2 != 0 && nums[right] % 2 == 0)   swap(nums[left], nums[right]);
+>          left++;   right--;
+> ```
+
 ### ▸ SORT ARRAY BY PARITY (LC-905)
 
 **SAWAAL**
@@ -1857,11 +1864,10 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 **Milte-julte (mann ho to):** LC-922 Sort Array By Parity II
 
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: PARTITION / SWAP IN PLACE  ────────────</b></p>
+<br>
 
-<br>
-<br>
-<br>
+<p align="center">████████████████</p>
+
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): IS SUBSEQUENCE, match hua to dono aage, warna sirf j ──

@@ -146,6 +146,7 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Jump Game -> Jump Game II.**
+> Dhyaan: naam same, chaal alag. Dono me `i + nums[i]` hai, par II me `l`, `r` ki range aur jumps ki ginti hai. Jump Game padh ke Jump Game II apne aap nahi banega, iska apna copy dry run chahiye.
 > Saancha (tera hi code):
 > ```
 > jump I    if (i > maxReach) return false;   maxReach = max(maxReach, i + nums[i]);

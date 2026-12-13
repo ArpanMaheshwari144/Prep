@@ -785,24 +785,14 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: DUMMY NODE  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): REMOVE ELEMENTS, prev sirf no-match pe aage ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Remove Elements -> Merge Two Sorted -> Add Two Numbers -> Swap Nodes in Pairs.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: match pe prev->next = curr->next (prev wahin), no-match pe prev = curr; head wala alag if.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > remove elem   prev->next = curr->next;   else   prev = curr;
->
-> merge two     Node *dummy = new Node(0);   Node *tail = dummy;   tail->next = a;
->               tail = tail->next;   return dummy->next;
->
-> add two       while (a != NULL || b != NULL || carry > 0)   tail->next = new Node(sum % 10);
->               carry = sum / 10;
->
-> swap pairs    Node *prev = dummy;   second->next = first;   first->next = temp;
->               prev->next = second;
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ REMOVE ELEMENTS (LC-203)
 
@@ -916,6 +906,16 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 <p align="center">████████████████</p>
 
 <br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): MERGE TWO SORTED, nakli head + tail ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: nakli head (dummy) banao, tail us pe; dono me chhota tail ke peeche jodo; ant me dummy->next.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> merge two     Node *dummy = new Node(0);   Node *tail = dummy;   tail->next = a;
+>               tail = tail->next;   return dummy->next;
+> ```
 
 ### ▸ MERGE TWO SORTED (LC-21)
 
@@ -1043,6 +1043,16 @@ Node *mergeTwoLists(Node *a, Node *b) {
 <p align="center">████████████████</p>
 
 <br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): ADD TWO NUMBERS, carry ke saath jodo ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono list ya carry bacha ho tab tak chalo; naya node = sum % 10, carry = sum / 10.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> add two       while (a != NULL || b != NULL || carry > 0)   tail->next = new Node(sum % 10);
+>               carry = sum / 10;
+> ```
 
 ### ▸ ADD TWO NUMBERS (LC-2)
 
@@ -1176,6 +1186,16 @@ Node *addTwoNumbers(Node *a, Node *b) {
 
 <br>
 
+#### ── AKELA SAWAAL (koi parivaar nahi): SWAP PAIRS, prev / first / second / temp ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: prev, first, second, temp (aage wala) pakdo; second -> first -> temp, aur prev -> second.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> swap pairs    Node *prev = dummy;   second->next = first;   first->next = temp;
+>               prev->next = second;
+> ```
+
 ### ▸ SWAP NODES IN PAIRS (LC-24)
 
 **SAWAAL**
@@ -1293,13 +1313,9 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 
 
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: DUMMY NODE  ────────────</b></p>
-
 <br>
 <br>
 <br>
-<br>
-
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: REVERSE  ════════</h2>
