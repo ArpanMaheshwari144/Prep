@@ -138,7 +138,7 @@ Na Arpan ne Ravi ko jaana na Ravi ne Arpan ko, unka kaam ho gaya, beech me ek aa
 
 **▸ Arpan ka jawab**
 
-Ek key laga de iske saath, jisse wo dobara ho na. Order server pe aaya, saath me ek chaabi le aaya. Main server hoon, maine us chaabi ka taala khareeda, sab taale me band kiya aur chaabi apne paas rakh li. 5 minute baad wahi chaabi leke wo dobara aaya "10 TCS". Maine dekha, ye to wahi hai jo mere paas hai, iska to maine taala khareed liya, kuch ghapla hai. Bhai tu nikal is building se, ye chaabi is building me nahi chalegi.
+Ek key laga de iske saath, jisse wo dobara na ho. Order server pe aaya, saath me ek chaabi le aaya. Main server hoon, maine us chaabi ka taala khareeda, sab taale me band kiya aur chaabi apne paas rakh li. 5 minute baad wahi chaabi leke wo dobara aaya "10 TCS". Maine dekha, ye to wahi hai jo mere paas hai, iska to maine taala khareed liya, kuch ghapla hai. Bhai tu nikal is building se, ye chaabi is building me nahi chalegi.
 
 *Technical me:* "ek key laga de" = idempotency key (client_order_id), "chaabi ka taala khareed liya" = pehli baar wali key DB me save (UNIQUE), "wahi chaabi dobara aayi to nikal" = duplicate order reject.
 
@@ -149,7 +149,7 @@ Ek key laga de iske saath, jisse wo dobara ho na. Order server pe aaya, saath me
 
 **▸ Arpan ka jawab**
 
-Arpan ko ye paise kharch karne hi na de. Bank me EMI bharte hain na, bahut log bolte "bank ne mera paisa hold kar rakha, na kharch kar sakta na kahin kar sakta". Salary account pe EMI daal rakhi to wo paisa hold ho jaata hai. Same to same yahin kar lo, paisa hold kar lo, wo kahin bhi kharch nahi kar paayega.
+Arpan ko ye paise kharch karne hi na de. Bank me EMI bharte hain na, bahut log bolte "bank ne mera paisa hold kar rakha, na kharch kar sakta na kahin bhej sakta". Salary account pe EMI daal rakhi to wo paisa hold ho jaata hai. Same to same yahin kar lo, paisa hold kar lo, wo kahin bhi kharch nahi kar paayega.
 
 *Technical me:* "paisa hold kar lo, jaise EMI me bank" = funds block (available se kam, blocked me), "kharch hi na kar paaye" = doosra order reject.
 

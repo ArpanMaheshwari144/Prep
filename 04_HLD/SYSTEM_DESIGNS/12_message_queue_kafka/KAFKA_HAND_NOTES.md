@@ -299,7 +299,7 @@ Bheed bahut hai, wo akela admin nahi sambhal pa raha, to inke liye aur gate khad
 
 **▸ Arpan ka jawab**
 
-Bhai "likh di" aise bolna ki uski copy aur bana, aur wo likh de, tab "likh di". Matlab replica hai, replica ne bol diya "likh liya", sab bolein, tab. Ye raha connection.
+Bhai "likh di" tab bolna jab uski ek aur copy bane aur wo bhi likh de. Matlab replica hai, replica ne bol diya "likh liya", sab bolein, tab. Ye raha connection.
 
 *Technical me:* "copy bhi likh de, tab likh di" = acks=all, "replica ne bol diya likh liya" = in-sync replica ki haan (min.insync.replicas = 2). Dono copy gir jaayein aur sirf leader bache: min.insync.replicas = 2 ho to Kafka likhna mana kar deta (khabar khone se behtar rukna), 1 ho to leader akela likh leta.
 
@@ -407,7 +407,7 @@ Wahan bheed bahut zyada hai, aur checker daalo wahan. Use itna peeche rehne hi m
 
 **▸ Neeche gaye: 10 checker par gate ek**
 
-**Arpan:** Ek gate pe 10 checker bekaar, gate bhi baanto, 10 gate har pe ek checker, bahar admin sabko apne gate bheje.
+**Arpan:** Ek gate pe 10 checker bekaar, gate bhi baanto, 10 gate, har gate pe ek checker, bahar admin sabko apne gate bheje.
 
 *Technical me:* ek group me ek partition ek consumer; 1 partition + 10 consumer = 9 khaali.
 

@@ -215,7 +215,7 @@ SMS company down hai to DB me likh lo "abhi gaya nahi", company wapas aayi to do
 
 ████████████████████████████████████████████████
 
-**5. SMS company poori band. Har call 30 second latke phir fail, saare worker / consumer atke, retry line phoolti ja rahi, Arpan ka OTP nahi aaya. (Sawaal: kab tay karega ki main company ko call band karo, seedha backup, aur kaise pata chalega ki wo wapas theek ho gayi?)**
+**5. SMS company poori band. Har call 30 second latke phir fail, saare worker / consumer atke, retry line phoolti ja rahi, Arpan ka OTP nahi aaya. (Sawaal: kab tay karoge ki company ko call band karni hai, seedha backup, aur kaise pata chalega ki wo wapas theek ho gayi?)**
 
 **▸ Arpan ka jawab**
 

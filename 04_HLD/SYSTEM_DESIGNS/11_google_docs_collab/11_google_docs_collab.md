@@ -153,7 +153,7 @@ flowchart TB
 ## 2. Har chhota badlaav DB pe (chhota register, kuch der baad DB)
 
 Hazaron-laakhon log dhadadhad save kar rahe, aur har chhota badlaav DB pe jaaye to kitna DB write karega, Cassandra ki
-bhi haalat ho jaayegi. Main hi Google Docs hoon: log baar-baar hata rahe, badal rahe, check kar rahe. To main apna ek
+bhi haalat kharab ho jaayegi. Main hi Google Docs hoon: log baar-baar hata rahe, badal rahe, check kar rahe. To main apna ek
 chhota register bana lunga, unki saari baatein usme likhta rahunga, phir kuch der baad DB me save kar dunga. Har write
 pe DB query nahi maarunga, warna DB baith jaayega.
 

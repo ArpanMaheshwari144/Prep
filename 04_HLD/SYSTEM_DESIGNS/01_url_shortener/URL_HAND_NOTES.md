@@ -92,7 +92,7 @@ DB      Postgres -> had paar to DynamoDB -> likhai bahut to Cassandra (JSON hona
 
 **Numbers (Arpan, interview me aise bolunga):** Seedha "90 TB" nahi bolunga, wo poochhega "ye number kahan se aaya?". Pehle: "sir, ek saal me ~1 TB maan raha hoon". Wo haan bole, phir: "system dheere-dheere scale karega, har saal user badhenge, to 4-5 saal me 60-90 TB tak soch raha hoon". Wo kahin theek kare to theek, haan bole to badhiya; andaza hai, high level. Phir poochhunga: "sir, padhna aur likhna kis ratio me, 100 : 1 ya 50 : 1?". Wo bole 100 : 1, to main kahunga "aap keh rahe padhna bahut zyada hai, to main isliye ye chunta hoon": apni soch bataunga, seedha jawab nahi.
 
-**DB (Arpan):** Data key-value hai, JSON type, ye shuru se pata. Par isse seedha MongoDB / DynamoDB lene ka matlab nahi, Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, koi jhanjhat nahi). Data shuru me 1 TB nahi aata: 50 lakh, phir 1 crore, 10 crore, 50 crore. Badha, replica / sharding kab tak, ek had ke baad Postgres kam pada to DynamoDB; wo bhi kam pada, likhai bahut, to Cassandra. Cassandra apne aap me bahut bada DB, apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe Cassandra le ke baithe to dikkat.
+**DB (Arpan):** Data key-value hai, JSON type, ye shuru se pata. Par isse seedha MongoDB / DynamoDB lene ka matlab nahi, Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, koi jhanjhat nahi). Data shuru me 1 TB nahi aata: 50 lakh, phir 1 crore, 10 crore, 50 crore. Data badha to replica / sharding, par kab tak; ek had ke baad Postgres kam pada to DynamoDB; wo bhi kam pada, likhai bahut, to Cassandra. Cassandra apne aap me bahut bada DB, apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe Cassandra le ke baithe to dikkat.
 
 *Technical me:* scope sawaal = malicious URL check (poochho) · read : write ratio poochho · Postgres JSONB · data / likhai badhne pe hi DB badlo (Postgres -> DynamoDB -> Cassandra), shuru me nahi.
 
@@ -311,7 +311,7 @@ Ek almari mat rakho, unhi ki copy bana do. 3 number ki almari gir gayi to uski e
 
 **Arpan:** Delhi me aag lage to Delhi ka register jal jaaye, pagal thodi hain.
 
-Copy alag-alag rakh do: building me Delhi ka register hai, mujhe pata wo bahut important hai, to socho is floor pe ya building me aag lag gayi to dikkat; isliye copy Lajpat Nagar, ISBT, Kashmiri Gate rakh do.
+Copy alag-alag rakh do: building me Delhi ka register hai, mujhe pata wo bahut important hai, to socho is floor pe ya building me aag lag gayi to dikkat; isliye copy Lajpat Nagar, ISBT, Kashmiri Gate me rakh do.
 
 Trade-off: copy peeche chal sakti hai, ek link copy tak pahunchte-pahunchte beech me gir gaya; koi baat nahi.
 
@@ -349,7 +349,7 @@ Humne A, B pe likha na, to token ko do se hi padhwao. Agar do likh rahe hain to 
 
 **▸ Arpan ka jawab**
 
-Sabko wahi token chahiye. To us chhote register ko bahut saaron me baant do. Ek hi kyun hai wo register, 10 register bana de, uski photocopy bana de aur divide kar de. Ek hi chhote register pe ek saath itne log nahi aa rahe, wo bat gaya. 10 kar do, 100 kar do.
+Sabko wahi token chahiye. To us chhote register ko bahut saaron me baant do. Ek hi kyun hai wo register, 10 register bana de, uski photocopy bana de aur divide kar de. Ek hi chhote register pe ek saath itne log nahi aa rahe, wo bant gaya. 10 kar do, 100 kar do.
 
 *Technical me:* "chhote register ki photocopy, divide" = Redis replica (padhai copies me bantna).
 
@@ -414,11 +414,11 @@ Ek counter ka chhotu bulaya: bhai chhotu sun, ye sab pagal hain, inki baat na su
 
 **Arpan:** Sabse pehle, link badal nahi raha, to use local cache aur server ke cache me daal dunga, Redis tak aane hi nahi dunga. Redis dheema hua to copiyan jod do.
 
-Aur us link ke naam ka ek alag dabba, alag Redis rakh do: bheed wo jhelta rahe, apna baaki kaam chalta rahe. Saath rakha to kuch log apna important mail ya kaam dekh rahe, IPL ki request ke peeche unki dikkat ho jaayegi.
+Aur us link ke naam ka ek alag dabba, alag Redis rakh do: bheed wo jhelta rahe, apna baaki kaam chalta rahe. Saath rakha to kuch log apna important mail ya kaam dekh rahe, IPL ki request ki wajah se unhe dikkat ho jaayegi.
 
 1 crore log aa rahe to ek alag dabba, wo yahin aayenge. Uski 1-2 copy aur rakh do, kharcha badhega, par DB ya poora app girne se bacha lenge.
 
-Ye consistent hashing nahi hai, isliye uska yahan koi matlab nahi: link update nahi ho raha, bas match dekhne ke liye.
+Ye consistent hashing nahi hai, isliye uska yahan koi matlab nahi: link update nahi ho raha, log bas match dekhne aa rahe.
 
 Main bas Redis ki copiyan ek ring me rakhta hoon: ek copy yahan, ek yahan, ek yahan; aas-paas koi gira to agli copy pe aake information pass on kar dega.
 

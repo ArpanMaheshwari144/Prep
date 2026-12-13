@@ -330,7 +330,7 @@ do.
 **Asli naam:** status likh lo = HELD -> PAYMENT_PENDING (Pay dabate hi), umar badha do = is status pe hold expire nahi
 hota (na query na safai job isko chhoote). PSP ka SUCCESS -> BOOKED.
 
-**Maan lo network glitch, Pay do baar daba:** Key client hi banayega, server nahi, kyunki request client ki taraf se aa rahi; jaise GPay ke server key banake saath bhejte, hum us key ke hisaab se aage process karte. Wahi key dobara aaye to "process ho rahi" ya "ho chuki" lauta do.
+**Maan lo network glitch, Pay do baar dabaya:** Key client hi banayega, server nahi, kyunki request client ki taraf se aa rahi; jaise GPay ke server key banake saath bhejte, hum us key ke hisaab se aage process karte. Wahi key dobara aaye to "process ho rahi" ya "ho chuki" lauta do.
 **Asli naam:** client idempotency key (app banaye), server pe key dekh ke purana jawab.
 
 ### 6b. Maan lo chhotu (PSP) jawab hi nahi de raha, 1-2 baar jagaya phir bhi chup

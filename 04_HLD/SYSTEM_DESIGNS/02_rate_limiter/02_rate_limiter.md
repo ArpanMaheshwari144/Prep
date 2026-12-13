@@ -114,7 +114,7 @@ API     POST  check          -> jaane do ya 429 (+ kitne second baad aana)
 
 Mera ek app hai, ek service hai jiska main roz bill de raha. Ravi ne aake script chala di, ab dhadadhad SMS ja rahe,
 bematlab, server dab gaya aur SMS company ka bill chadh raha. To limit lagao. Aisa nahi ki 1000 hai, 10,000 hai, 20,000
-chal le; ek bande ke liye ek threshold hona chahiye. Rate limit ka kaam yahi hai, limit lagana.
+chala le; ek bande ke liye ek threshold hona chahiye. Rate limit ka kaam yahi hai, limit lagana.
 
 **Asli naam:** ek bande ka threshold = rate limit per user, had paar to mana = 429 (saath me Retry-After: kitni der
 baad aao).

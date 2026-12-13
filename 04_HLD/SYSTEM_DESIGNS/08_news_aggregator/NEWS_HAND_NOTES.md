@@ -291,7 +291,7 @@ Nayi khabar aate hi tech walon ki feed me daal do. Aur milaan: har tech wale ki 
 
 **▸ Arpan ka jawab**
 
-Worker / consumer pe faltu load kyun? Sab tech wale hain, sabko same khabar; Tesla launch hua to sabke liye hai, aisa nahi Arpan ke liye hai Ravi ke liye nahi. 50 lakh alag parchi bekaar. Saari tech khabar ek parchi me, app khule to wahin se.
+Worker / consumer pe faltu load kyun? Sab tech wale hain, sabko same khabar; Tesla launch hua to sabke liye hai, aisa nahi ki Arpan ke liye hai, Ravi ke liye nahi. 50 lakh alag parchi bekaar. Saari tech khabar ek parchi me, app khule to wahin se.
 
 *Technical me:* "ek tech parchi" = category ka ek feed (ek key), likhna ek baar, padhte waqt user ki pasand se.
 

@@ -120,7 +120,7 @@ API     POST  check          -> jaane do ya 429 (+ kitne second baad aana)
 
 **▸ Arpan ka jawab**
 
-Mera ek app hai, ek service hai jiska main per din bill de raha. Kisi bande ne aake kuch chala diya, ab dhadadhad SMS ja rahe, bematlab. To limit lagao. Aisa nahi ki 1000 hai, 10,000 hai, 20,000 chal le. Ek bande ke liye kuch threshold hona chahiye. Rate limit ka kaam yahi hai, limit lagana.
+Mera ek app hai, ek service hai jiska main per din bill de raha. Kisi bande ne aake kuch chala diya, ab dhadadhad SMS ja rahe, bematlab. To limit lagao. Aisa nahi ki 1000 hai, 10,000 hai, 20,000 chala le. Ek bande ke liye kuch threshold hona chahiye. Rate limit ka kaam yahi hai, limit lagana.
 
 *Technical me:* "ek bande ke liye threshold" = rate limit per user, "limit lagao" = had paar to mana (429).
 
@@ -177,7 +177,7 @@ Had ek dabbe me rakh lete hain, har bande ke liye: is dabbe se token nikaalo aur
 
 **▸ Arpan ka jawab**
 
-Pehle bola: Ravi ko 10 alag server pe jaane hi mat do, uska ek home server, wahi se jaaye. Phir: Redis single thread application hai, wo ek waqt me ek hi chalata. Lua script: ye sab cheez ek hi baari me kar de, andar koi ghus hi na paaye. Jaise banking me update aur check ek hi me karte hain, wahi Lua script kar degi.
+Pehle bola: Ravi ko 10 alag server pe jaane hi mat do, uska ek home server, wahi se jaaye. Phir: Redis single thread application hai, wo ek waqt me ek hi command chalata. Lua script: ye sab cheez ek hi baari me kar de, andar koi ghus hi na paaye. Jaise banking me update aur check ek hi me karte hain, wahi Lua script kar degi.
 
 *Technical me:* "Redis single thread" = Redis ek command ek waqt (par alag-alag GET aur DECR ke beech doosra server ghus sakta, isliye single thread akela kaafi nahi), "sab ek hi baari me, andar koi ghus na paaye" = Lua script (check + nikaalna atomic; Lua kai command ko ek command bana deta, Redis use ek baar me chalata; sirf DECR ho to wo khud ek command, Lua nahi chahiye), "banking me update aur check ek me" = wahi atomic check-and-update.
 
@@ -285,7 +285,7 @@ Office me hazaar log hain par hazaar log ek saath password nahi bhoolte, bhoole 
 
 **▸ Maan lo login ki had aur baaki ki had ek hi?**
 
-**Arpan:** Har user ki had: login pe uski apni had ki kitna login kar sakta, aur baaki pe baaki doosri had. Had paar hui to 429, thodi der baad aana.
+**Arpan:** Har user ki had: login pe uski apni had ki kitni baar login kar sakta, aur baaki pe baaki doosri had. Had paar hui to 429, thodi der baad aana.
 
 *Technical me:* per-endpoint limit (login ki alag kadi had, baaki API ki alag), had paar = 429 + Retry-After.
 

@@ -351,7 +351,7 @@ flowchart TB
 
 Admin ne ticket counter ko "likh di" bol diya, phir wo gira, aur uski jagah lene wale admin ke paas aakhri kuch
 logon ki list hi nahi thi. Jaise baap ne vasiyat ek hi copy me likhi, ghar walon ko bol diya "likh di", phir wo copy
-jal gayi. To "likh di" aise bolna ki pehle uski copy aur bana, aur copy wala bhi likh de, tab "likh di". Matlab
+jal gayi. To "likh di" tab bolna jab pehle uski ek aur copy bane aur copy wala bhi likh de. Matlab
 replica hai, replica ne bol diya "likh liya", sab bolein, tab.
 
 **Asli naam:** copy bhi likh de, tab likh di = `acks=all`, replica ne bol diya likh liya = in-sync replica ki haan
@@ -549,7 +549,7 @@ peeche kyun ja raha hai."
 **Doosri baat:** bookmark aage mat khiskao; retention se pehle khabar kahin aur daal do, ya retention badhao.
 **Asli naam:** offset skip nahi, archive / alag topic, retention.ms.
 
-**Aur neeche (10 checker par gate ek):** Ek gate pe 10 checker bekaar, gate bhi baanto, 10 gate har pe ek checker, bahar admin sabko apne gate bheje.
+**Aur neeche (10 checker par gate ek):** Ek gate pe 10 checker bekaar, gate bhi baanto, 10 gate, har gate pe ek checker, bahar admin sabko apne gate bheje.
 **Asli naam:** ek group me ek partition ek consumer; 1 partition + 10 consumer = 9 khaali.
 
 ```mermaid

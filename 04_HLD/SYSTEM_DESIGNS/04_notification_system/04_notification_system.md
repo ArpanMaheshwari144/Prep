@@ -407,7 +407,7 @@ ghar ja, tu iske ghar, parchi pe likhte raho ye ghar ho gaya. Kal koi bimaar pad
 backup tu aa ja, baaki 3 tu bhej de.
 
 **Asli naam:** tod ke range = campaign tukde (chunks), turant DB me mark = checkpoint (DB), baaki 3 backup = crash pe
-wahin se. Mark ke baad aur marne ke beech wale kuch log dobara aa jaayein, to kadam 3 wali parchi (idempotency)
+wahin se. Aakhri mark aur crash ke beech wale kuch log dobara aa jaayein, to kadam 3 wali parchi (idempotency)
 rokti: isko bhej diya tha? Haan, to dobara nahi.
 
 **Maan lo 5 crore promo usi line me, aur ek user ka OTP uske peeche, 40 minute late:** hospital jaisa, serious patient

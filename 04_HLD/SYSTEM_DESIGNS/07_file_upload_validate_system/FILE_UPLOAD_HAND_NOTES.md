@@ -247,7 +247,7 @@ Folder ka hisaab alag, apne server me. Ek parent, baaki uske child, tree jaisa (
 
 **▸ Maan lo Arpan ne "Goa trip" folder delete kiya. DB me folder aur 500 file ki rows "deleted", app me folder gayab. Par S3 me 500 photo abhi bhi padi, jagah aur paisa.**
 
-**Arpan:** S3 se kaam hatana user ka nahi. Hum apna DB theek kar denge, S3 se hum hata denge. File mere mote store (kamre) me padi, uska saaraansh mere DB me. User bola file delete karni, maine uske saamne faad ke phenk di.
+**Arpan:** S3 se file hatana user ka kaam nahi. Hum apna DB theek kar denge, S3 se hum hata denge. File mere mote store (kamre) me padi, uska saaraansh mere DB me. User bola file delete karni, maine uske saamne faad ke phenk di.
 
 S3 pe abhi request nahi bhejenge.
 

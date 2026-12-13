@@ -274,7 +274,7 @@ Time ke andar Pay dabaya to seat Arpan ki, Priya ko nahi; humne vaada kar diya, 
 
 *Technical me:* parchi = seat ka hold, ghadi = client timeout · "status likh lo" = HELD -> PAYMENT_PENDING (Pay dabate hi), "umar badha do" = is status pe hold expire nahi hota (query aur safai job isko nahi chhoote).
 
-**▸ Maan lo network glitch, Pay do baar daba**
+**▸ Maan lo network glitch, Pay do baar dabaya**
 
 **Arpan:** Key client hi banayega, server nahi, kyunki request client ki taraf se aa rahi; jaise GPay ke server key banake saath bhejte, hum us key ke hisaab se aage process karte. Wahi key dobara aaye to "process ho rahi" ya "ho chuki" lauta do.
 
@@ -457,7 +457,7 @@ Tu bol sakta hai server dheema ho jaayega; to ID me rakh lo, numbering kar do: h
 
 PENDING pehle pahunch gaya to badhiya; SUCCESS pehle aa gaya to server dekhega "ye to 2 hai, isse pehle wala abhi aaya nahi", process nahi karega jab tak 1 na aaye, phir dono saath.
 
-Saare anklon (server) ko bol do: sab number se aayega, 2 pehle aaya to 1 ka intezaar. Chat me hum phone pe sort kar dete, par yahan seat aur paisa hai, grahak ko dikkat ho jaayegi.
+Saare ankal ji (server) ko bol do: sab number se aayega, 2 pehle aaya to 1 ka intezaar. Chat me hum phone pe sort kar dete, par yahan seat aur paisa hai, grahak ko dikkat ho jaayegi.
 Maan lo PENDING (1) hum tak aaya hi nahi: ankal ji bolenge "SUCCESS ki parchi aa gayi, PENDING ki nahi". 1-2 second dekhenge, nahi aayi to ek chhotu ko Razorpay ke paas bhejo: "paisa kata ya nahi?" Kata hai to ankal ji iska sab kar do, raaste me koi server dheema hoga isliye wo aaya nahi.
 
 *Technical me:* parchi = DB me status, mota register = DB (sach) · "khabar pe number, 2 ruke jab tak 1" = sequence number + ordering (out-of-order hold), "1 aaya hi nahi to chhotu Razorpay se pooche" = timeout ke baad status poll.

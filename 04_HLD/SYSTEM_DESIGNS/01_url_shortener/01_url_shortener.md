@@ -91,7 +91,7 @@ DB      Postgres -> had paar to DynamoDB -> likhai bahut to Cassandra (JSON hona
 
 **Numbers (Arpan, interview me aise bolunga):** Seedha "90 TB" nahi bolunga, wo poochhega "ye number kahan se aaya?". Pehle: "sir, ek saal me ~1 TB maan raha hoon". Wo haan bole, phir: "system dheere-dheere scale karega, har saal user badhenge, to 4-5 saal me 60-90 TB tak soch raha hoon". Wo kahin theek kare to theek, haan bole to badhiya; andaza hai, high level. Phir poochhunga: "sir, padhna aur likhna kis ratio me, 100 : 1 ya 50 : 1?". Wo bole 100 : 1, to main kahunga "aap keh rahe padhna bahut zyada hai, to main isliye ye chunta hoon": apni soch bataunga, seedha jawab nahi.
 
-**DB (Arpan):** Data key-value hai, JSON type, ye shuru se pata. Par isse seedha MongoDB / DynamoDB lene ka matlab nahi, Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, koi jhanjhat nahi). Data shuru me 1 TB nahi aata: 50 lakh, phir 1 crore, 10 crore, 50 crore. Badha, replica / sharding kab tak, ek had ke baad Postgres kam pada to DynamoDB; wo bhi kam pada, likhai bahut, to Cassandra. Cassandra apne aap me bahut bada DB, apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe Cassandra le ke baithe to dikkat.
+**DB (Arpan):** Data key-value hai, JSON type, ye shuru se pata. Par isse seedha MongoDB / DynamoDB lene ka matlab nahi, Postgres bhi JSON rakh leta. Shuru me Postgres (AWS RDS, koi jhanjhat nahi). Data shuru me 1 TB nahi aata: 50 lakh, phir 1 crore, 10 crore, 50 crore. Data badha to replica / sharding, par kab tak; ek had ke baad Postgres kam pada to DynamoDB; wo bhi kam pada, likhai bahut, to Cassandra. Cassandra apne aap me bahut bada DB, apna cluster, apni machine, sambhalna bada jhanjhat; 50 lakh user pe Cassandra le ke baithe to dikkat.
 
 **Asli naam:** scope sawaal = malicious URL check (poochho) · read : write ratio poochho · Postgres JSONB · data / likhai badhne pe hi DB badlo (Postgres -> DynamoDB -> Cassandra), shuru me nahi.
 
@@ -423,7 +423,7 @@ flowchart TB
     style CP fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-**Aur neeche (poori building / shehar me aag to; central authority):** copy Lajpat Nagar, ISBT, Kashmiri Gate; beech ki authority pehle likhe phir sabko bheje,
+**Aur neeche (poori building / shehar me aag to; central authority):** copy Lajpat Nagar, ISBT, Kashmiri Gate me; beech ki authority pehle likhe phir sabko bheje,
 uski bhi ek copy. Copy peeche chale to baad me update. Save hi fail ho gaya (crash, rollback) to user ko "link bana nahi, dobara banao"; ek-do number bekaar gaye to naya number, arabon hain.
 **Asli naam:** central authority = coordinator (request leta, ring me aas-paas ki copies ko bhejta), copy peeche = async
 lag, authority gire to koi aur coordinator.
@@ -465,7 +465,7 @@ flowchart TB
 
 Cricket match ka token viral, 1 crore log ek saath. Sab counter wale us token ke liye ek hi chhote register ki taraf
 bhaag rahe, aur wo itna dheema ki uske baaki token bhi atke. Sabko wahi token chahiye, to ek hi register kyun? Uski
-photocopy bana do aur divide kar do, 10 kar do, 100 kar do, bheed bat jaayegi.
+photocopy bana do aur divide kar do, 10 kar do, 100 kar do, bheed bant jaayegi.
 
 **Asli naam:** chhote register ki photocopy, divide = Redis replica (garam key ki padhai copies me bant-ti).
 

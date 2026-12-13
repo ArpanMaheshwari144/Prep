@@ -377,7 +377,7 @@ flowchart TB
 ## 8. 50 lakh tech wale, sabki alag parchi (ek tech parchi)
 
 50 lakh tech wale, har ek ki apni parchi, har minute 20 khabar = 10 crore likhna, workers / consumers peeche. Worker / consumer pe faltu load
-kyun? Sab tech wale hain, sabko same khabar; Tesla launch hua to sabke liye hai, aisa nahi Arpan ke liye hai Ravi ke
+kyun? Sab tech wale hain, sabko same khabar; Tesla launch hua to sabke liye hai, aisa nahi ki Arpan ke liye hai, Ravi ke
 liye nahi. 50 lakh alag parchi bekaar. Saari tech khabar ek parchi me, app khule to wahin se.
 
 **Asli naam:** ek tech parchi = category ka ek feed (har category ki ek key, ~20 key), likhna ek baar, padhte waqt user
