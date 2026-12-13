@@ -53,11 +53,6 @@
 
 
 <br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BASIC / BOUNDARY  ════════</h2>
@@ -850,12 +845,6 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 
 <br>
 
-<p align="center">████████████████</p>
-
-<br>
-
-<br>
-
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BS ON ANSWER  ════════</h2>
 
 > [!CAUTION]
@@ -1482,12 +1471,6 @@ int singleNonDuplicate(vector<int> &nums) {
 <br>
 <br>
 <br>
-<br>
-
-<br>
-
-<p align="center">████████████████</p>
-
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
