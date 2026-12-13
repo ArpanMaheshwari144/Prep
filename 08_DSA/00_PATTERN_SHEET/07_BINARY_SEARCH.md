@@ -1510,7 +1510,7 @@ upar BASIC BS ka bhai, bas array 2D me.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Index 5 se (1, 1) kaise bana? Ek row me kitne dabbe hain? Wahi kaam index 9 pe kar: grid me kahan?
-> 2. Row aur column nikaalne me kis ginti se bhaag doge: rows kitni hain wo, ya ek row me dabbe kitne? `[[1, 2, 3], [4, 5, 6]]` (2 row, 3 column) me index 4 pe soch: 2 se bhaag diya to kaunsa cell, grid me hai bhi? 3 se?
+> 2. Row aur column nikaalne me kis ginti se bhaag doge: rows kitni hain wo (3), ya ek row me dabbe kitne (4)? Index 5 pe dono se bhaag de ke dekh, kaunsa sahi cell deta hai?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -1518,9 +1518,9 @@ upar BASIC BS ka bhai, bas array 2D me.
 > - **`matrix[mid / col][mid % col]`:** dono jagah COL (ek row me dabbe), row nahi. 3x4, mid 5 -> [1][1].
 > - aage ke round: index 2 = 5 > 3 -> range 0 se 1 · index 0 = 1 < 3 -> range 1 se 1 · index 1 = 3, mil gaya: true.
 >
-> </details>
->
 > **(Arpan, 12-Jul)** "`[mid / col][mid % col]` isme bas yahi trick hai; mid ko theek se copy pe karoge to apne aap saaf ho jaayega."
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
