@@ -40,11 +40,36 @@
 
 ### ▸ PIVOT INDEX (LC-724)
 
-**SAWAAL** Ek array diya hai. Wo pehla index lautao jahan uske left ke sabhi numbers ka jod, right ke sabhi numbers ke jod ke barabar ho. Us index ka apna number kisi bhi taraf nahi gina jaata. Aisa index na mile to -1.
+**SAWAAL**
 
-- **e.g.** `[1,7,3,6,5,6] -> 3`
-- **kyun:** index 3 (6): left 1+7+3 = 11, right 5+6 = 11
-- **aur e.g.** `[1,2,3] -> -1` · `[2,1,-1] -> 0`
+Ek array diya hai.
+Wo pehla index lautao jahan uske left ke sabhi numbers ka jod, right ke sabhi numbers ke jod ke barabar ho.
+Us index ka apna number kisi bhi taraf nahi gina jaata.
+Aisa index na mile to -1.
+
+**Example 1**
+```
+Input:  nums = [1,7,3,6,5,6]
+Output: 3
+Kyun:   index :  0  1  2  3  4  5
+        nums  :  1  7  3  6  5  6
+        index 3 (6): left 1+7+3 = 11, right 5+6 = 11. Barabar, aur isse pehle koi index barabar nahi.
+```
+
+**Example 2**
+```
+Input:  nums = [1,2,3]
+Output: -1
+Kyun:   index 0: left 0, right 5.  index 1: left 1, right 3.  index 2: left 3, right 0.
+        kahin barabar nahi, isliye -1.
+```
+
+**Example 3**
+```
+Input:  nums = [2,1,-1]
+Output: 0
+Kyun:   index 0 (2): left me kuch nahi = 0, right 1 + (-1) = 0. Barabar, isliye 0.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -118,11 +143,35 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 
 ### ▸ PRODUCT EXCEPT SELF (LC-238)
 
-**SAWAAL** Ek array diya hai. Har index i ke liye ans[i] = baaki sabhi numbers ka guna (nums[i] ko chhod ke). Bhaag (division) nahi lagana, O(n) me karna hai.
+**SAWAAL**
 
-- **e.g.** `[1,2,3,4] -> [24,12,8,6]`
-- **kyun:** ans[1] = left 1 x right 3x4=12 -> 12; ans[0] = 2x3x4 = 24
-- **aur e.g.** `[-1,1,0,-3,3] -> [0,0,9,0,0]` · `[2,3] -> [3,2]`
+Ek array diya hai.
+Har index i ke liye ans[i] = baaki sabhi numbers ka guna (nums[i] ko chhod ke).
+Bhaag (division) nahi lagana, O(n) me karna hai.
+
+**Example 1**
+```
+Input:  nums = [1,2,3,4]
+Output: [24,12,8,6]
+Kyun:   ans[0] = 2 x 3 x 4 = 24      (1 ko chhod ke)
+        ans[1] = left 1 x right 3x4 = 12
+        ans[2] = 1 x 2 x 4 = 8,  ans[3] = 1 x 2 x 3 = 6
+```
+
+**Example 2**
+```
+Input:  nums = [-1,1,0,-3,3]
+Output: [0,0,9,0,0]
+Kyun:   index 2 pe 0 hai. Jo bhi index 0 ko saath gine, uska guna 0.
+        sirf ans[2] me 0 chhoot-ta hai: -1 x 1 x -3 x 3 = 9.
+```
+
+**Example 3**
+```
+Input:  nums = [2,3]
+Output: [3,2]
+Kyun:   ans[0] = baaki sirf 3,  ans[1] = baaki sirf 2.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -238,11 +287,34 @@ vector<int> productExceptSelf(vector<int> &nums) {
 
 ### ▸ HIGHEST ALTITUDE (LC-1732)
 
-**SAWAAL** Ek cyclist 0 altitude se shuru karta hai. gain[i] batata hai ki agle point tak altitude kitni badhi ya ghati. Raste me sabse unchi altitude kitni thi, wo lautao.
+**SAWAAL**
 
-- **e.g.** `[-5,1,5,0,-7] -> 1`
-- **kyun:** altitude 0, -5, -4, 1, 1, -6 -> max 1
-- **aur e.g.** `[-4,-3,-2,-1,4,3,2] -> 0` · `[1,2] -> 3`
+Ek cyclist 0 altitude se shuru karta hai.
+gain[i] batata hai ki agle point tak altitude kitni badhi ya ghati.
+Raste me sabse unchi altitude kitni thi, wo lautao.
+
+**Example 1**
+```
+Input:  gain = [-5,1,5,0,-7]
+Output: 1
+Kyun:   altitude :  0  -5  -4   1   1  -6
+        sabse unchi 1.
+```
+
+**Example 2**
+```
+Input:  gain = [-4,-3,-2,-1,4,3,2]
+Output: 0
+Kyun:   altitude :  0  -4  -7  -9  -10  -6  -3  -1
+        aage sab neeche hi rahi, sabse unchi shuru wali 0.
+```
+
+**Example 3**
+```
+Input:  gain = [1,2]
+Output: 3
+Kyun:   altitude :  0  1  3. Sabse unchi 3.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -328,11 +400,33 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 
 ### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)
 
-**SAWAAL** Ek array (plus aur minus dono) aur ek number k diya hai. Kitne lagaatar subarray hain jinka jod k se poora kat jaaye (sum % k == 0), wo ginti lautao.
+**SAWAAL**
 
-- **e.g.** `[1,2,3], k=3 -> 3`
-- **kyun:** [3]=3, [1,2]=3, [1,2,3]=6 -> teeno 3 se divide; [1],[2],[2,3]=5 nahi
-- **aur e.g.** `[4,5,0,-2,-3,1], k=5 -> 7` · `[5], k=9 -> 0`
+Ek array (plus aur minus dono) aur ek number k diya hai.
+Kitne lagaatar subarray hain jinka jod k se poora kat jaaye (sum % k == 0), wo ginti lautao.
+
+**Example 1**
+```
+Input:  nums = [1,2,3], k = 3
+Output: 3
+Kyun:   [3] = 3,  [1,2] = 3,  [1,2,3] = 6   -> teeno 3 se kat-te
+        [1] = 1,  [2] = 2,    [2,3] = 5     -> nahi kat-te
+```
+
+**Example 2**
+```
+Input:  nums = [4,5,0,-2,-3,1], k = 5
+Output: 7
+Kyun:   [5], [5,0], [5,0,-2,-3], [0], [0,-2,-3], [-2,-3], [4,5,0,-2,-3,1]
+        in saaton ka jod 5, 5, 0, 0, -5, -5, 5: sab 5 se kat-te.
+```
+
+**Example 3**
+```
+Input:  nums = [5], k = 9
+Output: 0
+Kyun:   ek hi subarray [5], jod 5, 9 se nahi kat-ta.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -426,11 +520,33 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 
 ### ▸ COUNT SUBARRAYS WITH XOR
 
-**SAWAAL** Ek array aur ek number k diya hai. Kitne lagaatar subarray hain jinke saare numbers ka XOR theek k ke barabar ho, wo ginti lautao.
+**SAWAAL**
 
-- **e.g.** `[4,2,2,6,4], k=6 -> 4`
-- **kyun:** [4,2]=6, [2,2,6]=6, [6]=6, [4,2,2,6,4]=6 (4^4 aur 2^2 kat gaye) = 4
-- **aur e.g.** `[5,6,7,8,9], k=5 -> 2` · `[1,1,1], k=1 -> 4`
+Ek array aur ek number k diya hai.
+Kitne lagaatar subarray hain jinke saare numbers ka XOR theek k ke barabar ho, wo ginti lautao.
+
+**Example 1**
+```
+Input:  nums = [4,2,2,6,4], k = 6
+Output: 4
+Kyun:   [4,2] = 6,  [2,2,6] = 6,  [6] = 6,  [4,2,2,6,4] = 6
+        (poore me 4^4 aur 2^2 kat gaye, bacha 6). Kul 4.
+```
+
+**Example 2**
+```
+Input:  nums = [5,6,7,8,9], k = 5
+Output: 2
+Kyun:   [5] = 5, aur poora [5,6,7,8,9] = 5 (5^6=3, ^7=4, ^8=12, ^9=5).
+        baaki kisi subarray ka XOR 5 nahi aata.
+```
+
+**Example 3**
+```
+Input:  nums = [1,1,1], k = 1
+Output: 4
+Kyun:   teen akele [1], aur [1,1,1] = 1.  [1,1] = 0, wo nahi gina.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -540,15 +656,42 @@ int subarrayXorK(vector<int> &nums, int k) {
 
 ### ▸ COUNT SUBARRAYS WITH MAX == K
 
-**SAWAAL** Ek array aur ek number K diya hai. Kitne lagaatar subarray hain jinka sabse bada number theek K ho (na zyada, na kam), wo ginti lautao.
+**SAWAAL**
 
-- **e.g.** `[8,2,1,3,4,5,1,10], K=3 -> 3`
-- **kyun:** [2,1,3], [1,3], [3]; 8 aur 4 K se bade = deewar, unhe chhoo nahi sakte
-- **e.g.** `[3,1,5,3,2], K=3 -> 4`
-- **kyun:** 5 = deewar, array do kamron me toota: [3,1] aur [3,2].
-- pehle kamre se [3], [3,1]; doosre se [3], [3,2]  (= 4). [1] aur [2] me 3 hai hi nahi, max kam.
-- koi tukda deewar ke paar nahi jaata -> window chhoti-badi karne ka sawaal hi nahi, har kamra alag gino.
-- **aur e.g.** `[3,3], K=3 -> 3` · `[1,2], K=3 -> 0`
+Ek array aur ek number K diya hai.
+Kitne lagaatar subarray hain jinka sabse bada number theek K ho (na zyada, na kam), wo ginti lautao.
+
+**Example 1**
+```
+Input:  nums = [8,2,1,3,4,5,1,10], K = 3
+Output: 3
+Kyun:   [2,1,3], [1,3], [3]
+        8 aur 4 K se bade = deewar, unhe chhoo nahi sakte.
+        4 ke baad 5, 1, 10: wahan 3 hai hi nahi, kuch nahi bana.
+```
+
+**Example 2**
+```
+Input:  nums = [3,1,5,3,2], K = 3
+Output: 4
+Kyun:   5 = deewar, array do kamron me toota: [3,1] aur [3,2].
+        pehle kamre se [3], [3,1]; doosre se [3], [3,2]  (= 4). [1] aur [2] me 3 hai hi nahi, max kam.
+        koi tukda deewar ke paar nahi jaata, har kamra alag gino.
+```
+
+**Example 3**
+```
+Input:  nums = [3,3], K = 3
+Output: 3
+Kyun:   [3] (pehla), [3] (doosra), [3,3]. Teeno ka max 3.
+```
+
+**Example 4**
+```
+Input:  nums = [1,2], K = 3
+Output: 0
+Kyun:   3 kahin hai hi nahi, kisi subarray ka max 3 nahi ban sakta.
+```
 
 <details><summary>tasveer (K se bada = DEEWAR) (dry run ke baad khol)</summary>
 
@@ -689,11 +832,28 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 ### ▸ CORPORATE FLIGHT BOOKINGS / RANGE UPDATE (LC-1109)
 
-**SAWAAL** n flights hain (1 se n). Har booking [first, last, seats] ka matlab: first se last tak har flight me itni seats book hui. Saari bookings ke baad har flight ki kul booked seats ka array lautao.
+**SAWAAL**
 
-- **e.g.** `n=5, [[1,2,10],[2,3,20],[2,5,25]] -> [10,55,45,25,25]`
-- **kyun:** flight 2 = 10+20+25 = 55; flight 3 = 20+25 = 45; flight 4, 5 = sirf 25
-- **aur e.g.** `n=2, [[1,2,10],[2,2,15]] -> [10,25]`
+n flights hain (1 se n).
+Har booking [first, last, seats] ka matlab: first se last tak har flight me itni seats book hui.
+Saari bookings ke baad har flight ki kul booked seats ka array lautao.
+
+**Example 1**
+```
+Input:  n = 5, bookings = [[1,2,10],[2,3,20],[2,5,25]]
+Output: [10,55,45,25,25]
+Kyun:   flight 1 = sirf 10
+        flight 2 = 10 + 20 + 25 = 55
+        flight 3 = 20 + 25 = 45
+        flight 4, 5 = sirf 25
+```
+
+**Example 2**
+```
+Input:  n = 2, bookings = [[1,2,10],[2,2,15]]
+Output: [10,25]
+Kyun:   flight 1 = sirf 10.  flight 2 = 10 + 15 = 25.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 

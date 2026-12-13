@@ -46,11 +46,36 @@
 
 ### ▸ SET MATRIX ZEROES (LC-73)
 
-**SAWAAL** m x n matrix di hai. Jis cell me 0 hai, uski poori row aur poora column 0 kar do. Isi matrix me badlaav karna hai (in-place).
+**SAWAAL**
 
-- **e.g.** `[[1,1,1],[1,0,1],[1,1,1]] -> [[1,0,1],[0,0,0],[1,0,1]]`
-- **kyun:** 0 cell (1,1) pe -> row 1 aur col 1 poore 0, baaki same
-- **aur e.g.** `[[0,1,2,0],[3,4,5,2],[1,3,1,5]] -> [[0,0,0,0],[0,4,5,0],[0,3,1,0]]` · `[[1,0]] -> [[0,0]]`
+m x n matrix di hai.
+Jis cell me 0 hai, uski poori row aur poora column 0 kar do.
+Isi matrix me badlaav karna hai (in-place).
+
+**Example 1**
+```
+Input:  matrix = [[1,1,1],[1,0,1],[1,1,1]]
+Output: [[1,0,1],[0,0,0],[1,0,1]]
+Kyun:   1 1 1        1 0 1
+        1 0 1   ->   0 0 0
+        1 1 1        1 0 1
+        0 cell (1,1) pe -> row 1 aur col 1 poore 0, baaki same.
+```
+
+**Example 2**
+```
+Input:  matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]]
+Output: [[0,0,0,0],[0,4,5,0],[0,3,1,0]]
+Kyun:   0 do jagah: (0,0) aur (0,3).
+        row 0 poori 0, col 0 aur col 3 poore 0. Beech ke 4,5 / 3,1 bache.
+```
+
+**Example 3**
+```
+Input:  matrix = [[1,0]]
+Output: [[0,0]]
+Kyun:   0 row 0 me hai, aur row 0 hi poori matrix hai -> sab 0.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -133,11 +158,43 @@ void setZeroes(vector<vector<int>> &matrix) {   // in-place, 2 marker array, O(m
 
 ### ▸ COUNT SERVERS THAT COMMUNICATE (LC-1267, JP)
 
-**SAWAAL** Ek grid di hai jisme 1 = server. Do server baat kar sakte hain agar wo ek hi row ya ek hi column me hon. Kitne server kisi doosre server se baat kar sakte hain, wo ginti lautao.
+**SAWAAL**
 
-- **e.g.** `[[1,1,0,0],[0,0,1,0],[0,0,1,1]] -> 5`
-- **kyun:** (0,0)-(0,1) row 0, (1,2)-(2,2) col 2, (2,3)-(2,2) row 2 -> paanchon ka saathi = 5
-- **aur e.g.** `[[1,1,0],[0,0,0],[0,0,1]] -> 2` · `[[1,0,0],[0,1,0],[0,0,1]] -> 0` · `[[1,1,1]] -> 3`
+Ek grid di hai jisme 1 = server.
+Do server baat kar sakte hain agar wo ek hi row ya ek hi column me hon.
+Kitne server kisi doosre server se baat kar sakte hain, wo ginti lautao.
+
+**Example 1**
+```
+Input:  grid = [[1,1,0,0],[0,0,1,0],[0,0,1,1]]
+Output: 5
+Kyun:   1 1 0 0
+        0 0 1 0
+        0 0 1 1
+        (0,0)-(0,1) row 0, (1,2)-(2,2) col 2, (2,3)-(2,2) row 2 -> paanchon ka saathi = 5
+```
+
+**Example 2**
+```
+Input:  grid = [[1,1,0],[0,0,0],[0,0,1]]
+Output: 2
+Kyun:   (0,0)-(0,1) row 0 me saath -> 2.
+        (2,2) ki row aur col me koi aur server nahi -> akela, nahi gina.
+```
+
+**Example 3**
+```
+Input:  grid = [[1,0,0],[0,1,0],[0,0,1]]
+Output: 0
+Kyun:   teeno server alag row aur alag col me. Kisi ka saathi nahi.
+```
+
+**Example 4**
+```
+Input:  grid = [[1,1,1]]
+Output: 3
+Kyun:   teeno ek hi row me, sab ek-doosre se baat kar sakte.
+```
 
 <details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
 
@@ -286,11 +343,37 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 
 ### ▸ SPIRAL MATRIX (LC-54)
 
-**SAWAAL** m x n matrix di hai. Uske saare numbers spiral kram me (bahar se andar ki taraf, ghadi ki sui ki disha me) ek list me lautao.
+**SAWAAL**
 
-- **e.g.** `[[1,2,3],[4,5,6],[7,8,9]] -> [1,2,3,6,9,8,7,4,5]`
-- **kyun:** upar 1,2,3 -> right col 6,9 -> neeche ulta 8,7 -> left col upar 4 -> beech 5
-- **aur e.g.** `[[1,2,3,4],[5,6,7,8],[9,10,11,12]] -> [1,2,3,4,8,12,11,10,9,5,6,7]` · `[[1,2],[3,4]] -> [1,2,4,3]`
+m x n matrix di hai.
+Uske saare numbers spiral kram me (bahar se andar ki taraf, ghadi ki sui ki disha me) ek list me lautao.
+
+**Example 1**
+```
+Input:  matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [1,2,3,6,9,8,7,4,5]
+Kyun:   1 2 3
+        4 5 6
+        7 8 9
+        upar 1,2,3 -> right col 6,9 -> neeche ulta 8,7 -> left col upar 4 -> beech 5
+```
+
+**Example 2**
+```
+Input:  matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]
+Output: [1,2,3,4,8,12,11,10,9,5,6,7]
+Kyun:   1   2   3   4
+        5   6   7   8
+        9  10  11  12
+        upar 1,2,3,4 -> right col 8,12 -> neeche ulta 11,10,9 -> left col upar 5 -> beech 6,7
+```
+
+**Example 3**
+```
+Input:  matrix = [[1,2],[3,4]]
+Output: [1,2,4,3]
+Kyun:   upar 1,2 -> right col 4 -> neeche ulta 3. Beech me kuch nahi bacha.
+```
 
 <details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
 
@@ -435,11 +518,35 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 
 ### ▸ TRANSPOSE MATRIX (LC-867)
 
-**SAWAAL** m x n matrix di hai. Uska transpose lautao, matlab row ko column bana do: matrix[i][j] naye matrix me res[j][i] pe jaayega (naya size n x m).
+**SAWAAL**
 
-- **e.g.** `[[1,2,3],[4,5,6]] -> [[1,4],[2,5],[3,6]]`
-- **kyun:** pehli row 1,2,3 ban gayi pehla col; 2x3 se 3x2
-- **aur e.g.** `[[1,2,3],[4,5,6],[7,8,9]] -> [[1,4,7],[2,5,8],[3,6,9]]` · `[[5]] -> [[5]]`
+m x n matrix di hai.
+Uska transpose lautao, matlab row ko column bana do: matrix[i][j] naye matrix me res[j][i] pe jaayega (naya size n x m).
+
+**Example 1**
+```
+Input:  matrix = [[1,2,3],[4,5,6]]
+Output: [[1,4],[2,5],[3,6]]
+Kyun:   1 2 3          1 4
+        4 5 6    ->    2 5
+                       3 6
+        pehli row 1,2,3 ban gayi pehla col; 2x3 se 3x2.
+```
+
+**Example 2**
+```
+Input:  matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [[1,4,7],[2,5,8],[3,6,9]]
+Kyun:   har row ek col ban gayi: 1,2,3 pehla col, 4,5,6 doosra, 7,8,9 teesra.
+        3x3 ka size 3x3 hi rehta.
+```
+
+**Example 3**
+```
+Input:  matrix = [[5]]
+Output: [[5]]
+Kyun:   ek hi cell (0,0), ulta karne pe bhi (0,0).
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

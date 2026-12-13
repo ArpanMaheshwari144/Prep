@@ -101,11 +101,35 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 
 ### ▸ NEXT GREATER ELEMENT
 
-**SAWAAL** Ek array diya hai. Har number ke liye uske right me jo pehla usse bada number hai, wo lautao. Koi bada na mile to -1.
+**SAWAAL**
 
-- **e.g.** `[2,1,2,4,3] -> [4,2,4,-1,-1]`
-- **kyun:** 2 ke aage pehla bada 4 · 1 ke aage 2 · 2 ke aage 4 · 4 aur 3 ke aage koi bada nahi -> -1
-- **aur e.g.** `[1,3,2,4] -> [3,4,4,-1]` · `[5,4,3] -> [-1,-1,-1]`
+Ek array diya hai.
+Har number ke liye uske right me jo pehla usse bada number hai, wo lautao.
+Koi bada na mile to -1.
+
+**Example 1**
+```
+Input:  nums = [2,1,2,4,3]
+Output: [4,2,4,-1,-1]
+Kyun:   index :  0  1  2  3  4
+        nums  :  2  1  2  4  3
+        2 ke aage pehla bada 4 (1 chhota, 2 barabar, bada nahi) · 1 ke aage 2 · 2 ke aage 4
+        4 aur 3 ke aage koi bada nahi -> -1
+```
+
+**Example 2**
+```
+Input:  nums = [1,3,2,4]
+Output: [3,4,4,-1]
+Kyun:   1 ke aage 3 · 3 ke aage 2 chhota, phir 4 · 2 ke aage 4 · 4 aakhri -> -1
+```
+
+**Example 3**
+```
+Input:  nums = [5,4,3]
+Output: [-1,-1,-1]
+Kyun:   ghat-ta hua array: har number ke aage sab chhote, kisi ka bada nahi.
+```
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -227,11 +251,36 @@ vector<int> nextGreater(vector<int> &nums) {
 
 ### ▸ DAILY TEMPERATURES (LC-739)
 
-**SAWAAL** temps[] me har din ka taapmaan diya hai. Har din ke liye batao ki kitne din baad pehla usse garam din aata hai. Garam din kabhi na aaye to 0.
+**SAWAAL**
 
-- **e.g.** `[73,74,75,71,69,72,76,73] -> [1,1,4,2,1,1,0,0]`
-- **kyun:** 75 (din 2) ke baad pehla zyada 76 din 6 pe -> 6-2 = 4 · 76 ke baad koi zyada nahi -> 0
-- **aur e.g.** `[30,40,50,60] -> [1,1,1,0]` · `[30,60,90] -> [1,1,0]`
+temps[] me har din ka taapmaan diya hai.
+Har din ke liye batao ki kitne din baad pehla usse garam din aata hai.
+Garam din kabhi na aaye to 0.
+
+**Example 1**
+```
+Input:  temps = [73,74,75,71,69,72,76,73]
+Output: [1,1,4,2,1,1,0,0]
+Kyun:   din   :  0   1   2   3   4   5   6   7
+        temps : 73  74  75  71  69  72  76  73
+        75 (din 2) ke baad pehla zyada 76 din 6 pe -> 6-2 = 4
+        71 (din 3) ke baad pehla zyada 72 din 5 pe -> 5-3 = 2
+        76 aur aakhri 73 ke baad koi zyada nahi -> 0
+```
+
+**Example 2**
+```
+Input:  temps = [30,40,50,60]
+Output: [1,1,1,0]
+Kyun:   har din ke agle hi din zyada garmi -> 1. Aakhri din ke baad koi din nahi -> 0.
+```
+
+**Example 3**
+```
+Input:  temps = [30,60,90]
+Output: [1,1,0]
+Kyun:   30 ke agle din 60, 60 ke agle din 90 -> 1, 1. 90 ke baad kuch nahi -> 0.
+```
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -345,11 +394,34 @@ vector<int> dailyTemperatures(vector<int> &temps) {
 
 ### ▸ NEXT GREATER ELEMENT II (LC-503)
 
-**SAWAAL** Ek gol (circular) array diya hai, matlab aakhri number ke baad phir pehla number aata hai. Har number ka agla bada number lautao, na mile to -1.
+**SAWAAL**
 
-- **e.g.** `[1,2,3,4,3] -> [2,3,4,-1,4]`
-- **kyun:** aakhri 3 ke aage kuch nahi, ghoom ke shuru me 1,2,3,4 -> pehla bada 4 · 4 se bada kahin nahi -> -1
-- **aur e.g.** `[5,4,3,2,1] -> [-1,5,5,5,5]` · `[3,3] -> [-1,-1]`
+Ek gol (circular) array diya hai, matlab aakhri number ke baad phir pehla number aata hai.
+Har number ka agla bada number lautao, na mile to -1.
+
+**Example 1**
+```
+Input:  nums = [1,2,3,4,3]
+Output: [2,3,4,-1,4]
+Kyun:   1 ke aage 2 · 2 ke aage 3 · 3 ke aage 4
+        4 se bada kahin nahi -> -1
+        aakhri 3 ke aage kuch nahi, ghoom ke shuru me 1,2,3,4 -> pehla bada 4
+```
+
+**Example 2**
+```
+Input:  nums = [5,4,3,2,1]
+Output: [-1,5,5,5,5]
+Kyun:   5 sabse bada -> -1.
+        4,3,2,1 ke aage sab chhote, par ghoom ke shuru me 5 milta -> sabka 5.
+```
+
+**Example 3**
+```
+Input:  nums = [3,3]
+Output: [-1,-1]
+Kyun:   ghoom ke bhi sirf doosra 3 milta, barabar hai, bada nahi -> dono -1.
+```
 
 <details><summary>Gol array + dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -477,11 +549,35 @@ vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka gr
 
 ### ▸ NEXT SMALLER ELEMENT
 
-**SAWAAL** Ek array diya hai. Har number ke liye uske right me jo pehla usse chhota (strictly) number hai, wo lautao. Koi na mile to -1.
+**SAWAAL**
 
-- **e.g.** `[4,5,2,10,8] -> [2,2,-1,8,-1]`
-- **kyun:** 4 aur 5 ke aage pehla chhota 2 · 2 ke aage sab bade -> -1 · 10 ke aage 8 · 8 aakhri -> -1
-- **aur e.g.** `[5,3,4,1] -> [3,1,1,-1]` · `[1,2,3] -> [-1,-1,-1]`
+Ek array diya hai.
+Har number ke liye uske right me jo pehla usse chhota (strictly) number hai, wo lautao.
+Koi na mile to -1.
+
+**Example 1**
+```
+Input:  nums = [4,5,2,10,8]
+Output: [2,2,-1,8,-1]
+Kyun:   index :  0  1  2   3  4
+        nums  :  4  5  2  10  8
+        4 aur 5 ke aage pehla chhota 2 · 2 ke aage sab bade -> -1
+        10 ke aage 8 · 8 aakhri -> -1
+```
+
+**Example 2**
+```
+Input:  nums = [5,3,4,1]
+Output: [3,1,1,-1]
+Kyun:   5 ke aage 3 · 3 ke aage 4 bada, phir 1 · 4 ke aage 1 · 1 aakhri -> -1
+```
+
+**Example 3**
+```
+Input:  nums = [1,2,3]
+Output: [-1,-1,-1]
+Kyun:   badhta hua array: har number ke aage sab bade, chhota kisi ka nahi.
+```
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -583,11 +679,35 @@ vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition
 
 ### ▸ PREVIOUS SMALLER ELEMENT
 
-**SAWAAL** Ek array diya hai. Har number ke liye uske left me jo pehla usse chhota (strictly) number hai, wo lautao. Koi na mile to -1.
+**SAWAAL**
 
-- **e.g.** `[4,5,2,10,8] -> [-1,4,-1,2,2]`
-- **kyun:** 4 ke peeche kuch nahi · 5 ke peeche 4 · 2 ke peeche 4,5 bade -> -1 · 10 aur 8 ke peeche pehla chhota 2
-- **aur e.g.** `[3,1,2] -> [-1,-1,1]` · `[1,2,3] -> [-1,1,2]`
+Ek array diya hai.
+Har number ke liye uske left me jo pehla usse chhota (strictly) number hai, wo lautao.
+Koi na mile to -1.
+
+**Example 1**
+```
+Input:  nums = [4,5,2,10,8]
+Output: [-1,4,-1,2,2]
+Kyun:   index :  0  1  2   3  4
+        nums  :  4  5  2  10  8
+        4 ke peeche kuch nahi -> -1 · 5 ke peeche 4 · 2 ke peeche 4,5 bade -> -1
+        10 ke peeche pehla chhota 2 · 8 ke peeche 10 bada, phir 2
+```
+
+**Example 2**
+```
+Input:  nums = [3,1,2]
+Output: [-1,-1,1]
+Kyun:   3 ke peeche kuch nahi · 1 ke peeche 3 bada -> -1 · 2 ke peeche 1
+```
+
+**Example 3**
+```
+Input:  nums = [1,2,3]
+Output: [-1,1,2]
+Kyun:   badhta hua array: har number ke theek peeche wala hi usse chhota. Pehle ke peeche kuch nahi.
+```
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -849,11 +969,42 @@ vector<int> prevGreater(vector<int> &nums)
 
 ### ▸ LARGEST RECTANGLE IN HISTOGRAM (LC-84)
 
-**SAWAAL** heights[] me bars ki unchai di hai, har bar ki chaudai 1 hai. Lagaatar bars pe jo sabse bada rectangle ban sakta hai, uska area lautao.
+**SAWAAL**
 
-- **e.g.** `[2,1,5,6,2,3] -> 10`
-- **kyun:** bars 5 aur 6 -> height min(5,6)=5 x width 2 = 10, baaki koi bada nahi banta
-- **aur e.g.** `[6,2,5,4,5,1,6] -> 12` · `[4,2,0,3,2,5] -> 6` · `[1] -> 1`
+heights[] me bars ki unchai di hai, har bar ki chaudai 1 hai.
+Lagaatar bars pe jo sabse bada rectangle ban sakta hai, uska area lautao.
+
+**Example 1**
+```
+Input:  heights = [2,1,5,6,2,3]
+Output: 10
+Kyun:   bars 5 aur 6 -> height min(5,6) = 5 x width 2 = 10
+        [5,6,2,3] -> height 2 x width 4 = 8.  [2,1,5,6,2,3] -> 1 x 6 = 6.
+        baaki koi 10 se bada nahi banta.
+```
+
+**Example 2**
+```
+Input:  heights = [6,2,5,4,5,1,6]
+Output: 12
+Kyun:   bars 5,4,5 -> height 4 x width 3 = 12
+        [6,2,5,4,5] -> 2 x 5 = 10.  poora -> 1 x 7 = 7.  12 sabse bada.
+```
+
+**Example 3**
+```
+Input:  heights = [4,2,0,3,2,5]
+Output: 6
+Kyun:   0 wali bar ke paar koi rectangle nahi jaata.
+        right wale [3,2,5] -> height 2 x width 3 = 6.  left wale [4,2] -> max 4.
+```
+
+**Example 4**
+```
+Input:  heights = [1]
+Output: 1
+Kyun:   ek hi bar, 1 x 1 = 1.
+```
 
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
@@ -1130,11 +1281,45 @@ int largestRectangleArea(vector<int> &heights) {
 
 ### ▸ MAXIMAL RECTANGLE (LC-85)
 
-**SAWAAL** 0 aur 1 ki 2D matrix di hai. Sirf 1 se bhara hua sabse bada rectangle kitna bada hai, uska area lautao.
+**SAWAAL**
 
-- **e.g.** `[[1,0,1,0,0],[1,0,1,1,1],[1,1,1,1,1],[1,0,0,1,0]] -> 6`
-- **kyun:** row 1 aur row 2 me col 2,3,4 sab 1 -> 2 row x 3 col = 6
-- **aur e.g.** `[[0]] -> 0` · `[[1]] -> 1` · `[[1,1,1],[1,1,0]] -> 4`
+0 aur 1 ki 2D matrix di hai.
+Sirf 1 se bhara hua sabse bada rectangle kitna bada hai, uska area lautao.
+
+**Example 1**
+```
+Input:  matrix = [[1,0,1,0,0],[1,0,1,1,1],[1,1,1,1,1],[1,0,0,1,0]]
+Output: 6
+Kyun:   1 0 1 0 0
+        1 0 1 1 1
+        1 1 1 1 1
+        1 0 0 1 0
+        row 1 aur row 2 me col 2,3,4 sab 1 -> 2 row x 3 col = 6
+        (col 0 poora 1 hai, par 4 x 1 = 4 hi bana)
+```
+
+**Example 2**
+```
+Input:  matrix = [[0]]
+Output: 0
+Kyun:   koi 1 hai hi nahi, rectangle nahi banta.
+```
+
+**Example 3**
+```
+Input:  matrix = [[1]]
+Output: 1
+Kyun:   ek hi 1, 1 x 1 = 1.
+```
+
+**Example 4**
+```
+Input:  matrix = [[1,1,1],[1,1,0]]
+Output: 4
+Kyun:   1 1 1
+        1 1 0
+        col 0,1 dono row me 1 -> 2 x 2 = 4.  upar wali poori row -> 1 x 3 = 3. 4 bada.
+```
 
 <details><summary>Matrix ki tasveer (dry run ke baad khol)</summary>
 
@@ -1238,11 +1423,33 @@ int maximalRectangle(vector<vector<int>> &matrix) {
 
 ### ▸ ONLINE STOCK SPAN (LC-901)
 
-**SAWAAL** Share ke daam ek-ek karke aate hain (next(price) call). Har call pe span lautao: aaj ko milake peeche kitne lagaatar din ka daam aaj ke daam se kam ya barabar tha.
+**SAWAAL**
 
-- **e.g.** `next: 100,80,60,70,60,75,85 -> 1,1,1,2,1,4,6`
-- **kyun:** 75 aaya -> peeche 60,70,60 sab \<= 75, phir 80 bada -> ruk -> 75,60,70,60 = 4
-- **aur e.g.** `next: 31,41,48,59,79 -> 1,2,3,4,5` · `next: 10,9,8 -> 1,1,1`
+Share ke daam ek-ek karke aate hain (next(price) call).
+Har call pe span lautao: aaj ko milake peeche kitne lagaatar din ka daam aaj ke daam se kam ya barabar tha.
+
+**Example 1**
+```
+Input:  next: 100, 80, 60, 70, 60, 75, 85
+Output: 1, 1, 1, 2, 1, 4, 6
+Kyun:   70 aaya -> peeche 60 <= 70, phir 80 bada -> ruk -> 70,60 = 2
+        75 aaya -> peeche 60,70,60 sab <= 75, phir 80 bada -> ruk -> 75,60,70,60 = 4
+        85 aaya -> peeche 75,60,70,60,80 sab <= 85, phir 100 bada -> ruk -> 6
+```
+
+**Example 2**
+```
+Input:  next: 31, 41, 48, 59, 79
+Output: 1, 2, 3, 4, 5
+Kyun:   daam har din badh raha: aaj ka daam peeche ke sab dino se bada, span har baar +1.
+```
+
+**Example 3**
+```
+Input:  next: 10, 9, 8
+Output: 1, 1, 1
+Kyun:   daam har din ghat raha: kal ka daam aaj se bada, span sirf aaj ka 1.
+```
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -1374,11 +1581,38 @@ public:
 
 ### ▸ VALID PARENTHESES (LC-20)
 
-**SAWAAL** Ek string me sirf ( ) [ ] { } hain. true lautao agar har khulne wala bracket sahi type ke bracket se aur sahi kram me band hota hai, warna false.
+**SAWAAL**
 
-- **e.g.** `"{[]}" -> true · "([)]" -> false`
-- **kyun:** "([)]" me ( khula, [ khula, par ) aaya jabki sabse upar [ khula hai -> match nahi
-- **aur e.g.** `"()[]{}" -> true` · `"(]" -> false`
+Ek string me sirf ( ) [ ] { } hain.
+true lautao agar har khulne wala bracket sahi type ke bracket se aur sahi kram me band hota hai, warna false.
+
+**Example 1**
+```
+Input:  s = "{[]}"
+Output: true
+Kyun:   { khula, [ khula, ] ne sabse naya khula [ band kiya, } ne { band kiya. Sab sahi kram me.
+```
+
+**Example 2**
+```
+Input:  s = "([)]"
+Output: false
+Kyun:   ( khula, [ khula, par ) aaya jabki sabse upar [ khula hai -> match nahi.
+```
+
+**Example 3**
+```
+Input:  s = "()[]{}"
+Output: true
+Kyun:   har jodi turant band: () phir [] phir {}.
+```
+
+**Example 4**
+```
+Input:  s = "(]"
+Output: false
+Kyun:   ( khula, par ] se band karne ki koshish -> type alag.
+```
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -1507,11 +1741,39 @@ bool isValid(string s) {
 
 ### ▸ MIN ADD TO MAKE PARENTHESES VALID (LC-921)
 
-**SAWAAL** Ek string me sirf '(' aur ')' hain. Kam se kam kitne bracket jodne padenge taaki string valid ho jaaye, wo ginti lautao.
+**SAWAAL**
 
-- **e.g.** `"()))((" -> 4`
-- **kyun:** pehla () theek · agle do ')' ka koi '(' nahi -> 2 · aakhri do '(' band nahi hue -> 2 · total 4
-- **aur e.g.** `"())" -> 1` · `"(((" -> 3` · `"()" -> 0`
+Ek string me sirf '(' aur ')' hain.
+Kam se kam kitne bracket jodne padenge taaki string valid ho jaaye, wo ginti lautao.
+
+**Example 1**
+```
+Input:  s = "()))(("
+Output: 4
+Kyun:   pehla () theek · agle do ')' ka koi '(' nahi -> 2 '(' jodne padenge
+        aakhri do '(' band nahi hue -> 2 ')' jodne padenge · total 4
+```
+
+**Example 2**
+```
+Input:  s = "())"
+Output: 1
+Kyun:   () theek, aakhri ')' ka koi '(' nahi -> ek '(' jodo.
+```
+
+**Example 3**
+```
+Input:  s = "((("
+Output: 3
+Kyun:   teeno '(' khule reh gaye -> teen ')' jodo.
+```
+
+**Example 4**
+```
+Input:  s = "()"
+Output: 0
+Kyun:   pehle se valid, kuch nahi jodna.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1623,11 +1885,27 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 
 ### ▸ MIN STACK (LC-155)
 
-**SAWAAL** Ek stack banao jisme push(val), pop(), top() aur getMin() chaaron O(1) me chalein. getMin() stack me abhi ka sabse chhota number deta hai.
+**SAWAAL**
 
-- **e.g.** `push(-2) push(0) push(-3) getMin() -> -3 · pop() · top() -> 0 · getMin() -> -2`
-- **kyun:** -3 pop hone ke baad stack me [-2,0] bacha -> upar 0, sabse chhota -2
-- **aur e.g.** `push(2) push(0) push(3) push(0) getMin() -> 0 · pop() getMin() -> 0 · pop() pop() getMin() -> 2`
+Ek stack banao jisme push(val), pop(), top() aur getMin() chaaron O(1) me chalein.
+getMin() stack me abhi ka sabse chhota number deta hai.
+
+**Example 1**
+```
+Input:  push(-2) push(0) push(-3) getMin() pop() top() getMin()
+Output: getMin() -> -3,  top() -> 0,  getMin() -> -2
+Kyun:   stack [-2,0,-3] me sabse chhota -3.
+        -3 pop hone ke baad stack me [-2,0] bacha -> upar 0, sabse chhota -2.
+```
+
+**Example 2**
+```
+Input:  push(2) push(0) push(3) push(0) getMin() pop() getMin() pop() pop() getMin()
+Output: getMin() -> 0,  getMin() -> 0,  getMin() -> 2
+Kyun:   stack [2,0,3,0] -> chhota 0.
+        ek pop -> [2,0,3]: upar wala 0 gaya, par neeche ek 0 abhi baaki -> chhota 0.
+        do pop -> [2] -> chhota 2.
+```
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -1751,11 +2029,26 @@ public:
 
 ### ▸ QUEUE USING STACKS (LC-232, Walmart R2)
 
-**SAWAAL** Sirf stack (push, pop, top, empty) ka use karke ek queue (pehle aaya, pehle gaya) banao: push(x) peeche daalta hai, pop() aage wala nikaalta hai, peek() aur empty() bhi chahiye.
+**SAWAAL**
 
-- **e.g.** `push(1) push(2) peek() -> 1 · pop() -> 1 · push(3) pop() -> 2 · pop() -> 3 · empty() -> true`
-- **kyun:** queue me jo pehle aaya wahi pehle nikalta -> 1, phir 2, phir 3, ab khaali
-- **aur e.g.** `push(5) push(6) push(7) pop() -> 5 · push(8) pop() -> 6 · peek() -> 7 · empty() -> false`
+Sirf stack (push, pop, top, empty) ka use karke ek queue (pehle aaya, pehle gaya) banao.
+push(x) peeche daalta hai, pop() aage wala nikaalta hai, peek() aur empty() bhi chahiye.
+
+**Example 1**
+```
+Input:  push(1) push(2) peek() pop() push(3) pop() pop() empty()
+Output: peek() -> 1,  pop() -> 1,  pop() -> 2,  pop() -> 3,  empty() -> true
+Kyun:   queue me jo pehle aaya wahi pehle nikalta -> 1, phir 2, phir 3, ab khaali.
+        3 baad me aaya, isliye 2 ke baad hi nikla.
+```
+
+**Example 2**
+```
+Input:  push(5) push(6) push(7) pop() push(8) pop() peek() empty()
+Output: pop() -> 5,  pop() -> 6,  peek() -> 7,  empty() -> false
+Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
+        aage 7 khada, aur 7, 8 abhi bache -> khaali nahi.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1876,11 +2169,40 @@ public:
 
 ### ▸ EVALUATE REVERSE POLISH NOTATION (LC-150)
 
-**SAWAAL** String ka array tokens: har token ek number (minus wala bhi, "-11") ya operator (+ - \* /). Operator apne dono number ke BAAD aata hai. Poore hisaab ka jawab lautao; "/" zero ki taraf kaato.
+**SAWAAL**
 
-- **e.g.** `["2","1","+","3","*"] -> 9 · ["4","13","5","/","+"] -> 6`
-- **kyun:** (2 + 1) \* 3 = 9 · 4 + (13 / 5) = 4 + 2 = 6
-- **aur e.g.** `["10","6","9","3","+","-11","*","/","*","17","+","5","+"] -> 22` · `["3","4","-"] -> -1`
+String ka array tokens: har token ek number (minus wala bhi, "-11") ya operator (+ - \* /).
+Operator apne dono number ke BAAD aata hai.
+Poore hisaab ka jawab lautao; "/" zero ki taraf kaato.
+
+**Example 1**
+```
+Input:  tokens = ["2","1","+","3","*"]
+Output: 9
+Kyun:   (2 + 1) * 3 = 9
+```
+
+**Example 2**
+```
+Input:  tokens = ["4","13","5","/","+"]
+Output: 6
+Kyun:   4 + (13 / 5) = 4 + 2 = 6      (13 / 5 = 2.6, zero ki taraf kaata -> 2)
+```
+
+**Example 3**
+```
+Input:  tokens = ["10","6","9","3","+","-11","*","/","*","17","+","5","+"]
+Output: 22
+Kyun:   9 + 3 = 12  ->  12 * -11 = -132  ->  6 / -132 = 0 (zero ki taraf kaata)
+        ->  10 * 0 = 0  ->  0 + 17 = 17  ->  17 + 5 = 22
+```
+
+**Example 4**
+```
+Input:  tokens = ["3","4","-"]
+Output: -1
+Kyun:   3 - 4 = -1. Pehla number 3 hai, doosra 4 (ulta nahi: 4 - 3 nahi).
+```
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -2025,12 +2347,43 @@ int evalRPN(vector<string> &tokens) {
 
 ### ▸ CAR FLEET (LC-853)
 
-**SAWAAL** Ek-lane sadak, manzil target pe. Gaadi i position[i] pe hai aur speed[i] se chalti hai. Overtake nahi hota: tez gaadi aage wali dheemi ko pakad le to uske peeche usi speed se chalti hai = ek FLEET (manzil pe saath pahunche to bhi ek). Kitne fleet pahunchenge?
+**SAWAAL**
 
-- **e.g.** `target=12, position=[10,8,0,5,3], speed=[2,4,1,1,3] -> 3 · target=10, [7,4], [2,5] -> 1`
-- **kyun:** 10 aur 8 dono 1 ghante -> ek · 0 akela 12 ghante · 5 aur 3 dono 7 ghante -> ek
-- **kyun:** 7 wali 1.5, 4 wali 1.2 -> peeche wali pakad leti -> ek
-- **aur e.g.** `target=10, position=[3], speed=[3] -> 1` · `target=100, position=[0,2,4], speed=[4,2,1] -> 1`
+Ek-lane sadak, manzil target pe. Gaadi i position[i] pe hai aur speed[i] se chalti hai.
+Overtake nahi hota: tez gaadi aage wali dheemi ko pakad le to uske peeche usi speed se chalti hai = ek FLEET (manzil pe saath pahunche to bhi ek).
+Kitne fleet pahunchenge?
+
+**Example 1**
+```
+Input:  target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3]
+Output: 3
+Kyun:   akele chalein to manzil tak ghante:  10 -> 1,  8 -> 1,  5 -> 7,  3 -> 3,  0 -> 12
+        10 aur 8 dono 1 ghante -> saath pahunche -> ek fleet
+        3 wali akeli 3 ghante leti, par aage wali 5 (7 ghante) ko pakad leti -> ek fleet
+        0 akela 12 ghante, kisi ko nahi pakadta -> ek fleet.  Kul 3.
+```
+
+**Example 2**
+```
+Input:  target = 10, position = [7,4], speed = [2,5]
+Output: 1
+Kyun:   7 wali 1.5 ghante, 4 wali 1.2 ghante -> peeche wali pakad leti -> ek
+```
+
+**Example 3**
+```
+Input:  target = 10, position = [3], speed = [3]
+Output: 1
+Kyun:   ek hi gaadi = ek fleet.
+```
+
+**Example 4**
+```
+Input:  target = 100, position = [0,2,4], speed = [4,2,1]
+Output: 1
+Kyun:   akele ghante:  4 -> 96,  2 -> 49,  0 -> 25
+        sabse aage 4 sabse dheemi (96). Peeche wali dono pehle pahunchti, to pakad leti -> ek.
+```
 
 <details><summary>Sadak ki tasveer (dry run ke baad khol)</summary>
 

@@ -82,11 +82,31 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 
 ### ▸ MIDDLE OF LIST (LC-876)
 
-**SAWAAL** Linked list ka head diya hai. Beech wala node lautao. Agar list ki lambai even hai aur do beech wale node hain, to doosra wala lautao.
+**SAWAAL**
 
-- **e.g.** `1->2->3->4->5->6 -> 4`
-- **kyun:** 6 node me beech ke do 3 aur 4 -> doosra = 4 (odd 1->2->3->4->5 hota to 3)
-- **aur e.g.** `1->2->3->4->5 -> 3` · `1 -> 1`
+Linked list ka head diya hai. Beech wala node lautao.
+Agar list ki lambai even hai aur do beech wale node hain, to doosra wala lautao.
+
+**Example 1**
+```
+Input:  head = 1->2->3->4->5->6
+Output: 4
+Kyun:   6 node me beech ke do 3 aur 4 -> doosra = 4
+```
+
+**Example 2**
+```
+Input:  head = 1->2->3->4->5
+Output: 3
+Kyun:   5 node, odd: 3 ke left me do (1,2), right me do (4,5) -> beech 3.
+```
+
+**Example 3**
+```
+Input:  head = 1
+Output: 1
+Kyun:   ek hi node, wahi beech.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -156,11 +176,31 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 
 ### ▸ DETECT CYCLE (LC-141)
 
-**SAWAAL** Linked list ka head diya hai. Agar list me cycle hai (koi node wapas kisi pichhle node pe point karta hai) to true, warna false.
+**SAWAAL**
 
-- **e.g.** `3->2->0->-4, aur -4 ka next = 2 wala node -> true`
-- **kyun:** -4 ke baad phir 2 pe aa gaye -> 2,0,-4,2,... chakkar kabhi NULL nahi aata
-- **aur e.g.** `1->2, koi chakkar nahi -> false` · `1 (akela) -> false`
+Linked list ka head diya hai.
+Agar list me cycle hai (koi node wapas kisi pichhle node pe point karta hai) to true, warna false.
+
+**Example 1**
+```
+Input:  head = 3->2->0->-4, aur -4 ka next = 2 wala node
+Output: true
+Kyun:   -4 ke baad phir 2 pe aa gaye -> 2,0,-4,2,... chakkar kabhi NULL nahi aata
+```
+
+**Example 2**
+```
+Input:  head = 1->2, koi chakkar nahi
+Output: false
+Kyun:   1 -> 2 -> NULL. List khatam ho gayi, wapas kahin nahi gaye.
+```
+
+**Example 3**
+```
+Input:  head = 1 (akela)
+Output: false
+Kyun:   1 ka next NULL, chakkar banne ko koi node hi nahi.
+```
 
 <details><summary>Cycle ki tasveer (dry run ke baad khol)</summary>
 
@@ -260,11 +300,32 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 
 ### ▸ LINKED LIST CYCLE II (LC-142)
 
-**SAWAAL** Linked list ka head diya hai. Agar cycle hai to wo node lautao jahan se cycle shuru hoti hai, warna NULL.
+**SAWAAL**
 
-- **e.g.** `3->2->0->-4, aur -4 ka next = 2 wala node -> node 2`
-- **kyun:** chakkar 2,0,-4,2,... hai, bahar se andar pehla kadam 2 pe padta -> entry 2
-- **aur e.g.** `1->2, aur 2 ka next = 1 -> node 1` · `1 (koi chakkar nahi) -> NULL`
+Linked list ka head diya hai.
+Agar cycle hai to wo node lautao jahan se cycle shuru hoti hai, warna NULL.
+
+**Example 1**
+```
+Input:  head = 3->2->0->-4, aur -4 ka next = 2 wala node
+Output: node 2
+Kyun:   chakkar 2,0,-4,2,... hai. 3 chakkar ke bahar hai.
+        bahar se andar pehla kadam 2 pe padta -> entry 2
+```
+
+**Example 2**
+```
+Input:  head = 1->2, aur 2 ka next = 1
+Output: node 1
+Kyun:   chakkar 1,2,1,2,... head khud chakkar me hai -> entry 1
+```
+
+**Example 3**
+```
+Input:  head = 1 (koi chakkar nahi)
+Output: NULL
+Kyun:   chakkar hi nahi, to shuru hone wala node bhi nahi.
+```
 
 <details><summary>Cycle entry ki tasveer (dry run ke baad khol)</summary>
 
@@ -373,11 +434,25 @@ ListNode *detectCycle(ListNode *head) {
 
 ### ▸ FIND DUPLICATE NUMBER (LC-287)
 
-**SAWAAL** Array me n+1 number hain aur har value 1 se n ke beech hai, isliye ek number zaroor dohraya gaya hai. Wo number lautao. Extra jagah O(1) aur array ko badalna mana hai.
+**SAWAAL**
 
-- **e.g.** `[1,3,4,2,2] -> 2`
-- **kyun:** n=4, values 1..4 me 2 do baar aaya
-- **aur e.g.** `[3,1,3,4,2] -> 3`
+Array me n+1 number hain aur har value 1 se n ke beech hai, isliye ek number zaroor dohraya gaya hai.
+Wo number lautao.
+Extra jagah O(1) aur array ko badalna mana hai.
+
+**Example 1**
+```
+Input:  nums = [1,3,4,2,2]
+Output: 2
+Kyun:   5 number, to n = 4: values 1..4 me 2 do baar aaya
+```
+
+**Example 2**
+```
+Input:  nums = [3,1,3,4,2]
+Output: 3
+Kyun:   5 number, n = 4: 1, 2, 4 ek-ek baar, 3 do baar (index 0 aur index 2 pe).
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -474,11 +549,38 @@ int findDuplicate(vector<int> &nums) {
 
 ### ▸ PALINDROME LL (LC-234)
 
-**SAWAAL** Linked list ka head diya hai. Agar list aage se aur peeche se ek jaisi padhi jaati hai to true, warna false.
+**SAWAAL**
 
-- **e.g.** `1->2->2->1 -> true · 1->2->3 -> false`
-- **kyun:** 1,2,2,1 ulta bhi 1,2,2,1 · 1,2,3 ulta 3,2,1 alag
-- **aur e.g.** `1->2 -> false` · `1->2->3->2->1 -> true`
+Linked list ka head diya hai.
+Agar list aage se aur peeche se ek jaisi padhi jaati hai to true, warna false.
+
+**Example 1**
+```
+Input:  head = 1->2->2->1
+Output: true
+Kyun:   1,2,2,1 ulta bhi 1,2,2,1
+```
+
+**Example 2**
+```
+Input:  head = 1->2->3
+Output: false
+Kyun:   1,2,3 ulta 3,2,1, alag
+```
+
+**Example 3**
+```
+Input:  head = 1->2
+Output: false
+Kyun:   1,2 ulta 2,1, alag
+```
+
+**Example 4**
+```
+Input:  head = 1->2->3->2->1
+Output: true
+Kyun:   1,2,3,2,1 ulta bhi 1,2,3,2,1 (beech ka 3 akela, apne aap se hi milta)
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -568,11 +670,31 @@ bool isPalindrome(Node *head) {
 
 ### ▸ REMOVE NTH FROM END (LC-19)
 
-**SAWAAL** Linked list ka head aur ek number n diya hai. List ke end se gina hua n-va node hatao aur naya head lautao.
+**SAWAAL**
 
-- **e.g.** `1->2->3->4->5, n=2 -> 1->2->3->5`
-- **kyun:** end se gino 5 (1st), 4 (2nd) -> 4 hata
-- **aur e.g.** `1, n=1 -> khaali` · `1->2, n=1 -> 1`
+Linked list ka head aur ek number n diya hai.
+List ke end se gina hua n-va node hatao aur naya head lautao.
+
+**Example 1**
+```
+Input:  head = 1->2->3->4->5, n = 2
+Output: 1->2->3->5
+Kyun:   end se gino 5 (1st), 4 (2nd) -> 4 hata
+```
+
+**Example 2**
+```
+Input:  head = 1, n = 1
+Output: khaali
+Kyun:   end se 1st = khud 1 (head hi). Wahi hata, kuch nahi bacha.
+```
+
+**Example 3**
+```
+Input:  head = 1->2, n = 1
+Output: 1
+Kyun:   end se 1st = 2 -> 2 hata, bacha 1.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -684,11 +806,32 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 
 ### ▸ REMOVE ELEMENTS (LC-203)
 
-**SAWAAL** Linked list ka head aur ek number val diya hai. Jitne bhi node ki value val hai, sab hatao (head bhi ho sakta hai). Naya head lautao.
+**SAWAAL**
 
-- **e.g.** `1->2->6->3->4->5->6, val=6 -> 1->2->3->4->5`
-- **kyun:** dono 6 wale node (beech wala aur aakhri) nikal gaye, baaki kram waisa hi
-- **aur e.g.** `7->7->7->7, val=7 -> khaali` · `khaali, val=1 -> khaali`
+Linked list ka head aur ek number val diya hai.
+Jitne bhi node ki value val hai, sab hatao (head bhi ho sakta hai).
+Naya head lautao.
+
+**Example 1**
+```
+Input:  head = 1->2->6->3->4->5->6, val = 6
+Output: 1->2->3->4->5
+Kyun:   dono 6 wale node (beech wala aur aakhri) nikal gaye, baaki kram waisa hi
+```
+
+**Example 2**
+```
+Input:  head = 7->7->7->7, val = 7
+Output: khaali
+Kyun:   har node 7 hai, head bhi. Sab hat gaye, kuch nahi bacha.
+```
+
+**Example 3**
+```
+Input:  head = khaali, val = 1
+Output: khaali
+Kyun:   list me koi node hi nahi, hatane ko kuch nahi.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -776,11 +919,31 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 
 ### ▸ MERGE TWO SORTED (LC-21)
 
-**SAWAAL** Do SORTED linked list di hain. Dono ko jod ke ek sorted list banao aur uska head lautao.
+**SAWAAL**
 
-- **e.g.** `a: 1->2->4, b: 1->3->4 -> 1->1->2->3->4->4`
-- **kyun:** har baar dono ke aage wale me se chhota uthao: 1,1,2,3,4,4
-- **aur e.g.** `khaali + khaali -> khaali` · `khaali + 0 -> 0`
+Do SORTED linked list di hain.
+Dono ko jod ke ek sorted list banao aur uska head lautao.
+
+**Example 1**
+```
+Input:  a = 1->2->4, b = 1->3->4
+Output: 1->1->2->3->4->4
+Kyun:   dono ke saare number milake sorted: 1,1,2,3,4,4
+```
+
+**Example 2**
+```
+Input:  a = khaali, b = khaali
+Output: khaali
+Kyun:   dono me kuch nahi, jodne ko kuch nahi.
+```
+
+**Example 3**
+```
+Input:  a = khaali, b = 0
+Output: 0
+Kyun:   a khaali hai, to jawab bas b ka 0.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -883,11 +1046,33 @@ Node *mergeTwoLists(Node *a, Node *b) {
 
 ### ▸ ADD TWO NUMBERS (LC-2)
 
-**SAWAAL** Do linked list di hain, har node me ek digit hai aur number ulta rakha hai (ikai wala digit pehle). Dono numbers jodo aur jawab bhi isi ulte tareeke se list me lautao.
+**SAWAAL**
 
-- **e.g.** `2->4->3 + 5->6->4 -> 7->0->8`
-- **kyun:** 342 + 465 = 807 · 2+5=7, 4+6=10 (0, carry 1), 3+4+1=8
-- **aur e.g.** `0 + 0 -> 0` · `9->9->9->9->9->9->9 + 9->9->9->9 -> 8->9->9->9->0->0->0->1`
+Do linked list di hain, har node me ek digit hai aur number ulta rakha hai (ikai wala digit pehle).
+Dono numbers jodo aur jawab bhi isi ulte tareeke se list me lautao.
+
+**Example 1**
+```
+Input:  l1 = 2->4->3, l2 = 5->6->4
+Output: 7->0->8
+Kyun:   asli number 342 aur 465. 342 + 465 = 807 -> ulta likho 7->0->8
+        2+5 = 7, 4+6 = 10 (0, carry 1), 3+4+1 = 8
+```
+
+**Example 2**
+```
+Input:  l1 = 0, l2 = 0
+Output: 0
+Kyun:   0 + 0 = 0
+```
+
+**Example 3**
+```
+Input:  l1 = 9->9->9->9->9->9->9, l2 = 9->9->9->9
+Output: 8->9->9->9->0->0->0->1
+Kyun:   asli number 9999999 aur 9999. Jod = 10009998 -> ulta likho 8,9,9,9,0,0,0,1
+        aakhri carry 1 ka naya node bana, isliye jawab 8 digit ka.
+```
 
 <details><summary>Jod ki tasveer (dry run ke baad khol)</summary>
 
@@ -993,11 +1178,39 @@ Node *addTwoNumbers(Node *a, Node *b) {
 
 ### ▸ SWAP NODES IN PAIRS (LC-24)
 
-**SAWAAL** Linked list di hai. Har do paas-paas wale node ki jodi aapas me badal do. Value nahi badalni, node ki jagah badalni hai. Naya head lautao.
+**SAWAAL**
 
-- **e.g.** `1->2->3->4->5 -> 2->1->4->3->5`
-- **kyun:** (1,2) -> 2,1 · (3,4) -> 4,3 · 5 akela, waise hi
-- **aur e.g.** `1->2->3->4 -> 2->1->4->3` · `1 -> 1` · `khaali -> khaali`
+Linked list di hai. Har do paas-paas wale node ki jodi aapas me badal do.
+Value nahi badalni, node ki jagah badalni hai.
+Naya head lautao.
+
+**Example 1**
+```
+Input:  head = 1->2->3->4->5
+Output: 2->1->4->3->5
+Kyun:   (1,2) -> 2,1 · (3,4) -> 4,3 · 5 akela, waise hi
+```
+
+**Example 2**
+```
+Input:  head = 1->2->3->4
+Output: 2->1->4->3
+Kyun:   (1,2) -> 2,1 · (3,4) -> 4,3. Koi akela nahi bacha.
+```
+
+**Example 3**
+```
+Input:  head = 1
+Output: 1
+Kyun:   ek hi node, jodi banti hi nahi, waise hi.
+```
+
+**Example 4**
+```
+Input:  head = khaali
+Output: khaali
+Kyun:   koi node nahi, badalne ko kuch nahi.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1104,11 +1317,31 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 
 ### ▸ REVERSE LINKED LIST (LC-206)
 
-**SAWAAL** Linked list ka head diya hai. Poori list ulti karo aur naya head lautao.
+**SAWAAL**
 
-- **e.g.** `1->2->3->4->5 -> 5->4->3->2->1`
-- **kyun:** har node ka teer ulta, purana aakhri (5) naya head
-- **aur e.g.** `1->2 -> 2->1` · `khaali -> khaali`
+Linked list ka head diya hai.
+Poori list ulti karo aur naya head lautao.
+
+**Example 1**
+```
+Input:  head = 1->2->3->4->5
+Output: 5->4->3->2->1
+Kyun:   har node ka teer ulta, purana aakhri (5) naya head
+```
+
+**Example 2**
+```
+Input:  head = 1->2
+Output: 2->1
+Kyun:   2 ka teer 1 ki taraf, 1 ka teer NULL. Naya head 2.
+```
+
+**Example 3**
+```
+Input:  head = khaali
+Output: khaali
+Kyun:   ulta karne ko koi node nahi.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1180,11 +1413,32 @@ Node *reverseList(Node *head) {
 
 ### ▸ REVERSE NODES IN K-GROUP (LC-25)
 
-**SAWAAL** Linked list aur ek number k diya hai. Har k node ke group ko ulta karo (node badalne hain, value nahi). Aakhir me k se kam node bachein to unhe waise hi chhod do.
+**SAWAAL**
 
-- **e.g.** `1->2->3->4->5, k=3 -> 3->2->1->4->5`
-- **kyun:** pehla group 1,2,3 -> 3,2,1 · bache 4,5 sirf 2 (\< 3) -> waise hi
-- **aur e.g.** `1->2->3->4->5, k=2 -> 2->1->4->3->5` · `1->2, k=2 -> 2->1`
+Linked list aur ek number k diya hai.
+Har k node ke group ko ulta karo (node badalne hain, value nahi).
+Aakhir me k se kam node bachein to unhe waise hi chhod do.
+
+**Example 1**
+```
+Input:  head = 1->2->3->4->5, k = 3
+Output: 3->2->1->4->5
+Kyun:   pehla group 1,2,3 -> 3,2,1 · bache 4,5 sirf 2 (< 3) -> waise hi
+```
+
+**Example 2**
+```
+Input:  head = 1->2->3->4->5, k = 2
+Output: 2->1->4->3->5
+Kyun:   group 1,2 -> 2,1 · group 3,4 -> 4,3 · bacha 5 akela (< 2) -> waise hi
+```
+
+**Example 3**
+```
+Input:  head = 1->2, k = 2
+Output: 2->1
+Kyun:   poori list hi ek group (1,2) -> 2,1. Kuch nahi bacha.
+```
 
 <details><summary>VISUAL (k=2) (dry run ke baad khol)</summary>
 
@@ -1310,11 +1564,36 @@ Node *reverseKGroup(Node *head, int k) {
 
 ### ▸ COPY LIST WITH RANDOM POINTER (LC-138)
 
-**SAWAAL** Linked list ke har node me val, next aur ek random pointer hai (kisi bhi node pe ya NULL). Iski poori nayi copy (deep copy) banao. Copy ke random pointer copy wale node pe hi hone chahiye, purani list pe nahi.
+**SAWAAL**
 
-- **e.g.** `vals=[7,13,11,10,1], random index=[-1,0,4,2,0] -> naye node, wahi structure`
-- **kyun:** copy ke 13 ka random copy wale 7 pe (original 7 pe nahi) · 7 ka random NULL hi
-- **aur e.g.** `[[1,1],[2,1]] -> nayi copy, wahi dhaancha` · `khaali -> khaali`
+Linked list ke har node me val, next aur ek random pointer hai (kisi bhi node pe ya NULL).
+Iski poori nayi copy (deep copy) banao.
+Copy ke random pointer copy wale node pe hi hone chahiye, purani list pe nahi.
+
+**Example 1**
+```
+Input:  vals = [7,13,11,10,1], random index = [-1,0,4,2,0]
+Output: naye node, wahi structure
+Kyun:   index  :  0   1   2   3   4
+        val    :  7  13  11  10   1
+        random : -1   0   4   2   0
+        copy ke 13 ka random copy wale 7 pe (original 7 pe nahi) · 7 ka random NULL hi
+```
+
+**Example 2**
+```
+Input:  [[1,1],[2,1]]   (har jodi = [val, random index])
+Output: nayi copy, wahi dhaancha
+Kyun:   1 ka random index 1 = node 2, aur 2 ka random bhi index 1 = khud 2.
+        copy me bhi naye 1 ka random naye 2 pe, naye 2 ka random naye 2 pe.
+```
+
+**Example 3**
+```
+Input:  khaali
+Output: khaali
+Kyun:   copy karne ko koi node nahi.
+```
 
 <details><summary>SAAR (dry run ke baad khol)</summary>
 
@@ -1455,10 +1734,25 @@ Node *copyRandomList(Node *head) {
 
 ### ▸ REORDER LIST (LC-143)
 
-**SAWAAL** List di hai L0 -> L1 -> ... -> Ln. Use L0 -> Ln -> L1 -> Ln-1 -> ... banao (node idhar-udhar karne hain, value nahi). Kuch lautana nahi.
+**SAWAAL**
 
-- **e.g.** `1->2->3->4 -> 1->4->2->3` · `1->2->3->4->5 -> 1->5->2->4->3`
-- **kyun:** aage se ek, peeche se ek, baari-baari. Peeche wala chahiye = stack ka top.
+List di hai L0 -> L1 -> ... -> Ln.
+Use L0 -> Ln -> L1 -> Ln-1 -> ... banao (node idhar-udhar karne hain, value nahi).
+Kuch lautana nahi.
+
+**Example 1**
+```
+Input:  head = 1->2->3->4
+Output: 1->4->2->3
+Kyun:   aage se ek, peeche se ek, baari-baari: 1 (aage), 4 (peeche), 2 (aage), 3 (peeche).
+```
+
+**Example 2**
+```
+Input:  head = 1->2->3->4->5
+Output: 1->5->2->4->3
+Kyun:   1 (aage), 5 (peeche), 2 (aage), 4 (peeche), beech ka 3 aakhir me.
+```
 
 <details><summary>DRY RUN (1 -> 2 -> 3 -> 4) (dry run ke baad khol)</summary>
 
