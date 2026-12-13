@@ -1,5 +1,14 @@
 ## PATTERN 3 — HASHING
 
+> [!CAUTION]
+> ## Arpan bhai, ye HASHING hai. Ek chaal jo baar-baar aati hai, ise yaad rakh:
+>
+> **Pehle map me partner DEKHO, phir apna DAALO.**
+> Ulta kiya to number khud se hi jodi bana lega. Two Sum me yahi fisla tha: `mp[nums[i]] = i` check se pehle likh diya.
+>
+> **Yaad hai?** Aaj (13-Dec) longest subarray sum ke redo me `[1,-1,5,-2,3]`, k = 3 pe tune khud pakda tha ki `mp[0] = -1` kyun:
+> index 0 se 3 tak jod 3, tukda 4 lamba. `mp[0] = 0` rakha to 3 - 0 = 3 aata, sahi 4 hai.
+
 
 > [!IMPORTANT]
 > **BROAD IDEA:** hashmap/hashset = O(1) lookup. "pehle dekha?" / "complement hai?" / count -> O(n).
