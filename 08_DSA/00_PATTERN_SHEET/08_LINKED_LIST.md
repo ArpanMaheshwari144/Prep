@@ -1,5 +1,20 @@
 ## PATTERN 8 — LINKED LIST
 
+> [!CAUTION]
+> ## Arpan bhai, ye LINKED LIST hai. Yahan pattern kam, COPY zyada.
+>
+> **Copy aur pen saath le ke baith.** Copy pe dabbe aur teer nahi bana sakta, to aaj ye file mat khol, chhod de. Kal copy ke saath aana.
+>
+> Teen-chaar chaal hain (fast / slow, reverse, dummy node), bas. Baaki sab copy pe teer kheench ke nikalta hai.
+>
+> **Yaad hai?**
+> - **Reverse k-group:** copy pe ek-ek node ghuma ke 3rd, 2nd, 1st kiya tha, tab bana tha. Aur wahin tune khud pakda tha: pehle soch, `curr` ko rokna kahan hai.
+> - **Reorder list:** `size / 2` aur stack ka top node, dono tune copy pe hi nikaale the.
+> - **Copy random pointer:** "random / deep copy" sunte hi dimaag bola MAP. Phir copy pe purane aur naye dabbe ki jodi bana ke dekha.
+> - **Swap pairs:** dekhte hi yaad aaya. first, second pakdo, phir reverse wala loop.
+>
+> Bina copy ke ye sawaal sirf ratta hain. Copy pe chalaya to code apne aap aata hai.
+
 
 > [!IMPORTANT]
 > **BROAD IDEA:** pointer manipulation. 3 broad-trick: FAST/SLOW · REVERSE (3-pointer) · DUMMY node.
