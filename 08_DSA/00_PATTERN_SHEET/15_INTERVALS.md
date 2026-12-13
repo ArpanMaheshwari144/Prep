@@ -191,29 +191,30 @@ upar MERGE ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (tera pehla test; number line pe kheench, har ek = [shuru, end])
+> **▸ COPY PE LIKH** (number line pe kheench, har ek = [shuru, end])
 >
 > ```
-> index   :  0       1       2
-> meetings:  [0,30]  [5,10]  [15,20]
+> index   :  0      1      2
+> meetings:  [3,5]  [1,3]  [4,6]
 > ```
 >
 > **▸ AANKH SE DEKH**
 >
 > ```
-> false   ->  [5,10] shuru hui jab [0,30] abhi chal rahi thi
+> false   ->  [4,6] shuru hui jab [3,5] abhi chal rahi thi
 > ```
 >
 > **▸ CODE KI TARAH CHAL** (number line pe left se right)
 >
 > ```
-> [0,30]   pehli meeting                          rakhe: [0,30]
-> [5,10]   5 pe shuru, [0,30] abhi 30 tak chal rahi  -> ?
+> [1,3]   pehli meeting                          rakhe: [1,3]
+> [3,5]   3 pe [1,3] khatam, usi pal ye shuru    -> ?
+> [4,6]   4 pe shuru, [3,5] 5 tak chal rahi      -> ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Yahan array pehle se left se right tha. Meetings ulte kram me aati to code me ye kram kaise laoge? Aur [5,10] ko kis se milaya: sirf pichhli se, ya sabse?
-> 2. [0,30] thik 30 pe khatam ho aur agli thik 30 pe shuru, to takraav ginoge? Shart me `<` likhoge ya `<=`?
+> 1. Number line ka left se right wala kram code me kaise aayega (array me to [3,5] pehle diya)? [4,6] ko kis-kis se milaya, [1,3] se bhi zaroori tha?
+> 2. [3,5] pe 3 aur 3 barabar the: takraav ginoge ya nahi? Shart me `<` likhoge ya `<=`?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
