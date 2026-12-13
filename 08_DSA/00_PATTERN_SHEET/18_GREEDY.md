@@ -397,6 +397,7 @@ upar / pichhle hisse ke MERGE INTERVALS ka bhai.
 > **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, end se sort) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
 >
 > (18-Aug) khud se nikal nahi raha tha, dimaag INSERT INTERVAL wale pattern pe chala gaya. Ye insert nahi: yahan "kitne HATAO", takraav pe chhota END rakho.
+> Tere shabd (13-Dec): "non-overlapping me har baar dimaag wahin insert interval pe jaata, ye to hamesha ki baat hai." Isliye yahan rukna: insert = ek naya JODO, ye = kitne HATAO.
 >
 > </details>
 
