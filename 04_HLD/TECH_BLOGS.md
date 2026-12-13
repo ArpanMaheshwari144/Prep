@@ -48,6 +48,7 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 
 ## 11 Google Docs
 - Cloudflare: har Git repo apna Durable Object (andar apna SQLite), ek waqt me ek hi likhai, to ek branch pe do push aaye to ek jeete, doosra saaf mana, lock service ki zaroorat nahi; 90 din me 4 crore+ repo (Dec 2026): https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/
+- Figma multiplayer: har document ka apna server process (client WebSocket se judte), har object ki har property alag; ek hi property do log badlein to jo value server tak aakhri pahunchi wo jeeti (server hi order tay karta, timestamp nahi chahiye); OT nahi liya (unke kaam ke liye zyada complex), CRDT se prerit par asli CRDT nahi kyunki beech me server hai; offline edits reconnect pe dobara lagte. Interview sawaal "OT ya CRDT, conflict kaise suljhaoge?" (Evan Wallace ka Figma blog post, uski site pe copy) (Oct 2019): https://madebyevan.com/figma/how-figmas-multiplayer-technology-works/
 
 ## Deploy / rollout (har design ka "deploy kaise karoge" wala sawaal)
 - LinkedIn (InfoQ pe, LinkedIn ki talk se): 5 lakh+ bare-metal server pe apna Kubernetes; har data centre 20 zone me, badlav ek-ek zone, galti ho to sirf ~5% pe asar (Dec 2026): https://infoq.com/news/2026/12/linkedin-kubernetes-bare-metal
