@@ -74,6 +74,8 @@ time:  1  2  3  4  5  6  7  8
 >
 > start / end dekhte hi intervals family, line sweep pe kooda (2 aaya, chahiye 3) · sirf sabse bada dabba X banaya · `lower_bound` STARTS pe, `upper_bound` ENDS pe (test 4 `[1,3] [2,4]` pe 1) · `upper_bound(201) = 0` bola (index aur ginti mila di)
 >
+> (6-Dec, pehli baar) sorted starts `[1,2,4,6,8]` pe socha `upper_bound(3)` "4 6 8" dega, yaani bade wale / unki ginti. Asal me wo INDEX deta: 2. Bade kitne = n - index = 5 - 2 = 3. `lower_bound` = pehla index jahan `>=`, `upper_bound` = pehla index jahan `>`.
+>
 > </details>
 
 <details><summary>DRY RUN (start = [1,6,4,3,1], end = [2,7,5,8,2], n = 5) (dry run ke baad khol)</summary>

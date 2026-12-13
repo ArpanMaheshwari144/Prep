@@ -132,25 +132,36 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array likh: `[1, 2]`
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
-> **Sawaal:** subset = kuch number chuno (koi nahi bhi chalega, sab bhi), kram se fark nahi. Saare subset lautao.
-> Jawab 4 subset hone chahiye: `[1, 2]`, `[1]`, `[2]`, `[]`.
+> ```
+> nums :  1   2   3
+> ```
 >
-> **Chal, saath chalte hain.** Har index pe do daal: lo, ya chhodo. Ek hi temp (kaagaz) pe likhte-mitaate chal.
+> **Aankh se dekh:** 8 subset: `[]  [1]  [2]  [3]  [1,2]  [1,3]  [2,3]  [1,2,3]`.
 >
-> **index 0:** temp [ ]. 1 lo -> temp [1], index 1 pe chalo.
+> **Ab code ki tarah ek-ek karke chal (ped bana, har node pe record, ek hi kaagaz pe likhte-mitaate):**
 >
-> **index 1:** 2 lo -> temp [1, 2], index 2 = aakhir. Record [1, 2].
+> ```
+> [ ]                      record
+>  └─ +1  [1]              record
+>          └─ +2  [1,2]     record
+>                  └─ +3  [1,2,3]   record
+>                  ... ab [1,3] chahiye
+> ```
 >
-> **wapas index 1:** ab 2 CHHODO wali daal, record [1] aana chahiye. Kaagaz pe abhi kya likha hai? Chhodne se pehle kya karna hoga?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. [1,2,3] ke baad [1,3] tak kaise pahunche: kaagaz se kya mitaya, aur kab?
+> 2. [2] ke neeche 1 dobara kyun nahi aaya? Har call ka loop kis index se shuru hua?
 >
-> **wapas index 0:** ab 1 CHHODO. Kaagaz [ ] hona chahiye, phir [2] aur [ ] record.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har daal pe ek hi kaam: lo, aage jao, wapas aake jo liya wo mitao, phir chhodo. Mitaana chhodo wali daal se pehle ya baad?
-> Aur ye kaagaz sab calls ka EK hai ya har call ka apna? Kahan banaoge?
+> - **har call ki PEHLI line `ans.push_back(temp)`:** har node ek subset.
+> - **`for (i = index ...)`:** push -> `solve(i + 1)` -> pop (wapas aake mitao, agle i ko wahi jagah mile).
+> - **`temp` bahar banao, by-ref:** sab calls ka EK kaagaz.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -271,25 +282,34 @@ upar SUBSETS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** n = 3, k = 2 (numbers 1, 2, 3)
+> **Arpan bhai, sab bhool ja. Copy pe likh:** n = 4, k = 2 (numbers 1, 2, 3, 4)
 >
-> **Sawaal:** 1 se n tak me se k number chuno, saare tareeke. Kram se fark nahi: [1,2] aur [2,1] ek hi.
-> Jawab 3 hone chahiye: `[1, 2]`, `[1, 3]`, `[2, 3]`.
+> **Aankh se dekh:** 6: `[1,2]  [1,3]  [1,4]  [2,3]  [2,4]  [3,4]`.
 >
-> **Chal, saath chalte hain.** Subsets wala loop form: har call apne se aage wale numbers pe daal kholta.
+> **Ab code ki tarah ek-ek karke chal (subsets wala ped, record sirf jab size = k):**
 >
-> **pehli call:** numbers 1, 2, 3 hain. Loop kis number se shuru? 0 se shuru kiya to sabse pehle kaunsa daala jaata?
+> ```
+> [ ]
+>  ├─ +1  [1]
+>  │       ├─ +2  [1,2]   size 2 = k, record
+>  │       ├─ +3  [1,3]   record
+>  │       └─ +4  [1,4]   record
+>  └─ +2  [2]
+>          └─ ?
+> ```
 >
-> **1 lo:** temp [1]. Aage se 2 lo -> [1, 2], 2 number = k, record. 2 hatao, 3 lo -> [1, 3], record. Par loop 3 tak pahunchta? `i < n` me n = 3 khud aata?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Pehli call ka loop kis number se shuru, aur kis tak? 4 khud loop me aata?
+> 2. [2] ke neeche 1 kyun nahi liya? [2,1] kyun nahi bana?
 >
-> **1 hatao, 2 lo:** temp [2]. Aage 3 -> [2, 3], record.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **2 hatao, 3 lo:** temp [3]. Aage koi number nahi, kuch record nahi.
+> - **base: `temp.size() == k` -> record, return** (subsets me har node, yahan sirf size k).
+> - **`for (i = index; i <= n; i++)`:** numbers 1..n, `<=` se n bhi aata.
+> - **caller `solve(n, k, ans, 1, temp)`**, aur andar `i + 1`: sirf aage wale, isliye [2,1] nahi banta.
 >
-> **Dekha?** Har call pe ek hi sawaal: k ho gaye? record. Warna aage wale numbers me se ek-ek lo. Aage wale hi kyun liye, [2, 1] kyun nahi bana?
-> Loop kis se kis tak chalega, aur pehli call kis number se?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >

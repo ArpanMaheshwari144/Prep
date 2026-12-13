@@ -175,29 +175,34 @@ ans = 2 (ek hi bacha)
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye patthar likh (har number = patthar ka wazan):
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index :  0  1  2  3
-> stones:  2  7  4  1
+> stones :  2   7   4   1   8   1
 > ```
 >
-> **Sawaal:** har baari do sabse BHAARI patthar takraate. Barabar hon to dono khatam; warna halka khatam aur bhaari ka farak jitna bachta, wo wapas dher me. Aakhir me jo bacha uska wazan, koi na bacha to 0.
-> Jawab 0 hona chahiye: sab khatam ho jaate.
+> **Aankh se dekh:** 1. (8,7 -> 1 · 4,2 -> 2 · 2,1 -> 1 · 1,1 -> 0 · ek 1 bacha)
 >
-> **Chal, saath chalte hain.** Har round dher dekh.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **round 1:** sabse bhaari 7 aur 4. Farak 3 bacha, wapas dher me: dher [2, 1, 3].
+> ```
+> dher 2 7 4 1 8 1    sabse bhaari do? 8, 7   farak 1 wapas  -> dher 2 4 1 1 1
+> dher 2 4 1 1 1      sabse bhaari do? 4, 2   farak 2 wapas  -> dher 2 1 1 1
+> ```
 >
-> **round 2:** sabse bhaari 3 aur 2. Farak 1: dher [1, 1].
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Har round dher badal gaya (farak wapas aaya). Sabse bhaari do har baar turant kaun dega?
+> 2. Is dher pe loop kab rukega: ek patthar bacha tab, ya khaali hua tab? Dono pe kya lautaoge?
 >
-> **round 3:** 1 aur 1 barabar, dono khatam. Dher khaali.
-> Ab "jo patthar bacha" padhne gaye to kya padhoge?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har round ek hi sawaal: abhi ke dher me sabse bhaari do kaun? Dher har round badalta (farak wapas aata), to sort ek baar karke kaam nahi chalega.
-> Aisa kaunsa DS jo har baar sabse bhaari turant de? Loop kab tak chalega, aur khaali dher pe jawab kya?
+> - **MAX-heap** (`priority_queue<int>`): sort ek baar ka hai, yahan dher har round badalta.
+> - **`while (pq.size() > 1)`:** takraane ko 2 chahiye.
+> - **farak 0 ho to wapas mat daalo** (`if (diff > 0)`).
+> - **ant me `pq.empty() ? 0 : pq.top()`:** sab khatam ho sakte (tera test [1,1] -> 0).
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -571,37 +576,44 @@ ans = 1 1 2 3 4 4 5 6
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye teen list bana (teesri khaali):
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> L1:  1 -> 4
-> L2:  2 -> 3
-> L3:  (khaali)
+> L1:  1 -> 4 -> 5
+> L2:  1 -> 3 -> 4
+> L3:  2 -> 6
 > ```
 >
-> **Sawaal:** saari sorted list ko jod ke ek hi sorted list banao, uska head lautao.
-> Jawab `1 -> 2 -> 3 -> 4` hona chahiye.
+> **Aankh se dekh:** `1 -> 1 -> 2 -> 3 -> 4 -> 4 -> 5 -> 6`.
 >
-> **Chal, saath chalte hain.** Har list ka sirf aage wala node dekh.
+> **Ab code ki tarah ek-ek karke chal (har list ka sirf AAGE wala node):**
 >
-> **shuru:** aage wale: 1 (L1), 2 (L2), aur L3 khaali.
-> Khaali list ka aage wala kya hai? Use bhi sabke saath rakh diya to baad me uska val padhte waqt kya hota?
+> ```
+> aage wale  1(L1)  1(L2)  2(L3)    chhota 1 (L1) -> jodo, L1 ka agla 4 aage
+> aage wale  4(L1)  1(L2)  2(L3)    chhota 1 (L2) -> jodo, L2 ka agla 3 aage
+> aage wale  4(L1)  3(L2)  2(L3)    chhota ?
+> ```
 >
-> **kadam 1:** sabse chhota 1. Jawab me joda. L1 me ab 4 aage aaya. Aage wale: 4, 2.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Har kadam "teeno aage walon me sabse chhota": kaunsa DS turant de? Usme `ListNode*` rakha to val pe tulna kaise sikhaoge?
+> 2. L3 me 6 ke baad kuch nahi. 6 jodne ke baad uska "agla" (NULL) us DS me daaloge?
 >
-> **kadam 2:** sabse chhota 2, joda. L2 me ab 3 aage. **kadam 3:** 3 joda.
-> L2 me 3 ke baad kuch nahi. Uska "agla" bhi rakhna hai?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **kadam 4:** 4 joda. Sab khatam.
+> - **MIN-heap of ListNode\***, comparator `a->val > b->val` (b ko dekho: b chhota -> MIN).
+> - heap me har list ka sirf ek node -> size max k.
+> - **NULL kabhi push nahi:** shuru me khaali list skip, beech me `if (curr->next)`.
+> - merge-2-lists jaisa **dummy + tail**, ant me `dummy->next`.
+> - Ye sawaal **HEAP ke khaane me** hai, LL ke nahi: tool = heap, list sirf data.
 >
-> **Dekha?** Har kadam ek hi sawaal: sab list ke aage wale node me sabse chhota kaun? Kaunsa DS ye turant de?
-> Wo DS `ListNode*` rakhega: val pe tulna kaise sikhaoge (b ko dekho)? Aur khaali / khatam list ka NULL?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > NULL push · `priority_queue<ListNode*>` bina comparator
+>
+> (17-Sep grill) "linked list" sunte hi LL ke khaane me dhoondha, nahi mila to maan liya "ki hi nahi". Arpan: "LL ka section dekha, nahi mila, maan liya nahi hua, lekin wo heap me tha".
 >
 > </details>
 
@@ -688,33 +700,42 @@ upar KTH LARGEST ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, k = 2:
+> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3
 >
 > ```
-> index:  0  1  2  3  4
-> arr  :  3  2  1  5  4
+> index :  0   1   2   3   4   5   6
+> arr   :  6   5   3   2   8  10   9
 > ```
 >
-> **Sawaal:** har number apni sorted jagah se zyada se zyada k index door hai. Poora sorted array lautao.
-> Jawab `[1, 2, 3, 4, 5]` hona chahiye.
+> **Aankh se dekh:** `[2, 3, 5, 6, 8, 9, 10]`.
 >
-> **Chal, saath chalte hain.** Aage badhte ja, aur dekh ans ka agla number kab pakka hota hai.
+> **Ab code ki tarah ek-ek karke chal (ans ka agla number kab pakka?):**
 >
-> **index 0, 1:** 3, 2 aaye. ans[0] me sabse chhota (1) chahiye, wo abhi aaya hi nahi.
+> ```
+> index 0   6 aaya          ans[0] pakka?  nahi, 2 abhi aaya hi nahi
+> index 3   6 5 3 2 dekhe   ans[0] = 2 pakka   (2 apni jagah se 3 door = k)
+> index 4   8 aaya          bache 6 5 3 8 -> ans[1] = ?
+> ```
 >
-> **index 2:** 1 aaya. 1 ko index 0 pe jaana hai, wo 0 se 2 door tak hi ho sakta tha.
-> ans[0] ka number array ke pehle kitne index me pakka mil jaata hai? To pehla nikaalne se pehle kitne number dekhne zaroori?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. ans[0] ke liye arr ke pehle kitne number dekhne pade (k se jod ke)? To dabbe me saara arr chahiye ya utne hi?
+> 2. Har baar "ab tak dekhe hue me sabse chhota": kaunsa DS, aur kitna bhara tab nikaaloge?
 >
-> **index 3, 4:** 5, 4 aaye. ans me 1, 2, 3, 4, 5 ek-ek karke pakke hote gaye.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har index pe ek hi sawaal: ab tak dekhe hue me sabse chhota kaun? Kaunsa DS sabse chhota turant de?
-> Kitne bhare tab nikaalna safe? Aur ulta kram: daalne se PEHLE dekha "2 pe bhara?", bhara to nikaala, phir daala: index 2 pe 1 aane se pehle kaun nikal jaata?
+> - **MIN-heap, size k+1 tak:** index 0 ka sahi number pehle k+1 me pakka hai.
+> - **pehle push, phir `if (pq.size() > k + 1)` -> top nikaal ke ans me.**
+> - loop ke baad bache hue sab pop karke ans me (wo sorted tail).
+> - poora arr heap me = O(n log n), sort jitna hi. k+1 ka dabba = O(n log k).
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > buffer size `k` · size check pehle, push baad
+>
+> (13-Aug) poora array min-heap me daal diya ("apne aap sort ho jaayega"): jawab sahi, par O(n log n), k wali baat bekaar. Sahi: dabba sirf k+1 ka.
 >
 > </details>
 
@@ -838,6 +859,8 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
 > bada num -> `maxHeap` (naam pe gaya, team pe nahi) · `maxHeap.top() >= num` akela (empty check nahi) · ek hi balance-`if`
+>
+> (25-Aug) shuru me yahi clear nahi tha ki "2 heap le kyu rahe". Khula tab jab stream ko do hisse me baanta: chhote maxHeap me, bade minHeap me, dono top = beech ke border.
 >
 > </details>
 
@@ -965,24 +988,33 @@ upar / pichhle hisse ke TOP K FREQUENT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh: `"aaabc"`
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
-> **Sawaal:** akshar aise lagao ki koi do paas-paas wale same na hon. Koi bhi ek sahi string lautao; na ban sake to "".
-> Jawab: koi bhi sahi, jaise `"acaba"`. Aur `"aaab"` pe "".
+> ```
+> s = "aab"      s = "aaab"
+> ```
 >
-> **Chal, saath chalte hain.** Pehle gin: a 3, b 1, c 1.
+> **Aankh se dekh:** `"aab" -> "aba"` · `"aaab" -> ""` (teen a ko alag karne ko 2 diwaar chahiye, b sirf 1).
 >
-> **round 1:** sabse zyada a (3), a lagaya. Turant agla a nahi ho sakta: b aur c me se c lagaya. "ac". a ke 2 bache, c khatam.
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **round 2:** ab bhi sabse zyada a (2): a lagaya, phir b. "acab". a ka 1 bacha, b khatam.
+> ```
+> "aab"    gin: a 2, b 1    round 1: sabse zyada a, saath b -> "ab"   bacha: a 1
+> "aaab"   gin: a 3, b 1    round 1: sabse zyada a, saath b -> "ab"   bacha: a 2
+> ```
 >
-> **bacha:** sirf a, 1 baar. Saath dene ko koi nahi. Jod sakte ho?
-> Ab `"aaab"` pe: round 1 "ab", bacha a 2 baar. Ab jodoge to?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Har round DO alag akshar kyun nikaale? Sabse zyada ginti wala har baar turant kaun dega?
+> 2. Dono me akela a bacha: "aab" me jod diya, "aaab" me nahi. Kis ginti pe jodna safe hai?
 >
-> **Dekha?** Har round ek hi sawaal: abhi sabse zyada kaun bacha, aur uske saath kaun? Har round 2 ALAG kyun? Kaunsa DS jo har baar sabse zyada ginti wala de?
-> Loop kab tak (sirf 1 bacha to doosra kahan se)? Aur akela bacha: kis ginti pe jodna safe hai?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **MAX-heap `{count, char}`** (count pehle, us pe tulna). Ginti pehle map me.
+> - **`while (maxHeap.size() > 1)`:** har round 2 ALAG nikaalo, dono lagao, dono -1, bacha (>= 1) to wapas.
+> - **akela bacha:** count 1 -> jodo, count > 1 -> `""`.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
