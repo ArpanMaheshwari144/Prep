@@ -213,26 +213,15 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: RECURSE + COMBINE  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): MAX DEPTH, dono taraf ki height, 1 + bada ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Max Depth -> Invert Tree -> Same Tree -> Subtree of Another Tree -> Symmetric Tree.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: left ki height, right ki height, apni = 1 + dono me bada.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega. Aage Diameter, Max Path Sum, Balanced isi code me EK line jod ke bante hain.
 > Saancha (tera hi code):
 > ```
 > max depth  int left = maxDepth(root->left);   int right = maxDepth(root->right);
 >            return 1 + max(left, right);
->
-> invert     invertTree(root->left);   invertTree(root->right);   swap(root->left, root->right);
->
-> same tree  return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
->
-> subtree    if (isIdentical(root, subRoot))  return true;   (isIdentical = SAME TREE ka hi code)
->            return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
->
-> symmetric  return isSameTree(p->left, q->right) && isSameTree(p->right, q->left);
->            return isSameTree(root->left, root->right);
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ MAX DEPTH (LC-104)
 
@@ -342,6 +331,15 @@ int maxDepth(TreeNode *root) {
 <p align="center">████████████████</p>
 
 <br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): INVERT TREE, har node pe left-right swap ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono taraf neeche jao, phir apne do bachche aapas me badlo (pointer swap).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> invert     invertTree(root->left);   invertTree(root->right);   swap(root->left, root->right);
+> ```
 
 ### ▸ INVERT TREE (LC-226)
 
@@ -454,10 +452,25 @@ TreeNode *invertTree(TreeNode *root) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
+<br>
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: RECURSE + COMBINE  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Same Tree -> Subtree of Another Tree -> Symmetric Tree.**
+> Saancha (tera hi code):
+> ```
+> same tree  return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
+>
+> subtree    if (isIdentical(root, subRoot))  return true;   (isIdentical = SAME TREE ka hi code)
+>            return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
+>
+> symmetric  return isSameTree(p->left, q->right) && isSameTree(p->right, q->left);
+>            return isSameTree(root->left, root->right);
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ SAME TREE (LC-100)
 
@@ -852,7 +865,7 @@ bool isSymmetric(TreeNode *root) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: RETURN ONE + TRACK ANOTHER  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Diameter -> Max Path Sum -> Balanced Tree -> Build Tree.**
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Diameter -> Max Path Sum -> Balanced Tree (teeno = upar MAX DEPTH ka code + ek line).**
 > Saancha (tera hi code):
 > ```
 > diameter      maxDia = max(maxDia, left + right);   return 1 + max(left, right);
@@ -865,10 +878,6 @@ bool isSymmetric(TreeNode *root) {
 > balanced      if (left == -1)  return -1;   if (right == -1)  return -1;
 >               if (abs(left - right) > 1)  return -1;
 >               int result = 1 + max(left, right);
->
-> build tree    int pivot = mp[preorder[rootIndex]];   rootIndex++;
->               newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);
->               newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -1334,11 +1343,23 @@ bool isBalanced(TreeNode *root) {
 
 
 
-<br>
-
-<p align="center">████████████████</p>
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: RETURN ONE + TRACK ANOTHER  ────────────</b></p>
 
 <br>
+<br>
+<br>
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): BUILD TREE, preorder se root, inorder me pivot ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski apni trick: preorder ka agla = root, inorder me uska index (map) = pivot, pivot ke left wale left subtree, right wale right.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> build tree    int pivot = mp[preorder[rootIndex]];   rootIndex++;
+>               newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);
+>               newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);
+> ```
 
 ### ▸ BUILD TREE from PREORDER + INORDER (LC-105)
 
@@ -1497,11 +1518,10 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 
 
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: RETURN ONE + TRACK ANOTHER  ────────────</b></p>
+<br>
 
-<br>
-<br>
-<br>
+<p align="center">████████████████</p>
+
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): search + BUBBLE-UP (jise dhundh rahe wo mila -> UPAR return; DONO taraf se mila = answer) ──
@@ -2385,19 +2405,15 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BST  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): KTH SMALLEST IN BST, inorder = sorted ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Kth Smallest in BST -> Validate BST.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder (left, root, right) apne aap sorted aata hai, usme k-1 index.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > kth smallest  inorder(root->left, res);   res.push_back(root->val);   inorder(root->right, res);
 >               return ans[k - 1];
-> validate      if (root->val <= mini || root->val >= maxi)  return false;
->               bool left = solve(root->left, mini, root->val);
->               bool right = solve(root->right, root->val, maxi);
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ KTH SMALLEST IN BST (LC-230)
 
@@ -2523,6 +2539,17 @@ int kthSmallest(TreeNode *root, int k) {
 <p align="center">████████████████</p>
 
 <br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): VALIDATE BST, min / max ki range neeche bhejo ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har node ko ek range (mini, maxi) milti, left me jaate maxi = root, right me jaate mini = root.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> validate      if (root->val <= mini || root->val >= maxi)  return false;
+>               bool left = solve(root->left, mini, root->val);
+>               bool right = solve(root->right, root->val, maxi);
+> ```
 
 ### ▸ VALIDATE BST (LC-98)
 
@@ -2658,7 +2685,3 @@ bool isValidBST(TreeNode *root) {
 ```
 
 **Milte-julte (mann ho to):** LC-99 Recover Binary Search Tree
-
-
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: BST  ────────────</b></p>

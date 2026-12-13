@@ -123,11 +123,36 @@
 
 ### ▸ SUBSETS (LC-78)
 
-**SAWAAL** Ek array diya hai (sab number alag). Iske saare subsets (khaali bhi) lautao, kram kuch bhi chalega.
+**SAWAAL**
 
-- **e.g.** `[1,2] -> [], [1], [2], [1,2]`
-- **kyun:** har element lo ya chhodo -> 2 x 2 = 4 subset
-- **aur e.g.** `[0] -> [], [0]` · `[1,2,3] -> [], [1], [2], [3], [1,2], [1,3], [2,3], [1,2,3]`
+Ek array diya hai (sab number alag).
+Iske saare subsets (khaali bhi) lautao.
+Kram kuch bhi chalega.
+
+**Example 1**
+```
+Input:  nums = [1,2]
+Output: [[],[1],[2],[1,2]]
+Kyun:   har number pe do raaste: lo ya chhodo.
+        1 chhodo, 2 chhodo -> []      1 lo, 2 chhodo -> [1]
+        1 chhodo, 2 lo     -> [2]     1 lo, 2 lo     -> [1,2]
+        2 x 2 = 4 subset.
+```
+
+**Example 2**
+```
+Input:  nums = [0]
+Output: [[],[0]]
+Kyun:   ek hi number: chhodo -> [], lo -> [0]. 2 subset.
+```
+
+**Example 3**
+```
+Input:  nums = [1,2,3]
+Output: [[],[1],[2],[3],[1,2],[1,3],[2,3],[1,2,3]]
+Kyun:   3 number, har ek lo ya chhodo -> 2 x 2 x 2 = 8 subset.
+        khaali 1, akele 3, do-do wale 3, teeno wala 1 = 8.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -260,11 +285,41 @@ Isliye loop me doosri solve nahi likhte. Dono se wahi 8 subset.
 
 ### ▸ COMBINATIONS (LC-77)
 
-**SAWAAL** Do number n aur k diye hain. 1 se n tak ke numbers me se k number chunne ke saare tareeke lautao. Kram matter nahi karta, [1,2] aur [2,1] ek hi hain.
+**SAWAAL**
 
-- **e.g.** `n=4, k=2 -> [1,2],[1,3],[1,4],[2,3],[2,4],[3,4]`
-- **kyun:** [2,1] = [1,2] same -> sirf aage wale chuno -> C(4,2) = 6
-- **aur e.g.** `n=1, k=1 -> [1]` · `n=3, k=2 -> [1,2],[1,3],[2,3]` · `n=3, k=3 -> [1,2,3]`
+Do number n aur k diye hain.
+1 se n tak ke numbers me se k number chunne ke saare tareeke lautao.
+Kram matter nahi karta, [1,2] aur [2,1] ek hi hain.
+
+**Example 1**
+```
+Input:  n = 4, k = 2
+Output: [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]
+Kyun:   1,2,3,4 me se 2 chuno.
+        1 ke saath: [1,2] [1,3] [1,4]    2 ke saath: [2,3] [2,4]    3 ke saath: [3,4]
+        [2,1] alag nahi gina, wo [1,2] hi hai. Kul C(4,2) = 6.
+```
+
+**Example 2**
+```
+Input:  n = 1, k = 1
+Output: [[1]]
+Kyun:   sirf 1 hai, 1 chunna hai -> ek hi tareeka [1].
+```
+
+**Example 3**
+```
+Input:  n = 3, k = 2
+Output: [[1,2],[1,3],[2,3]]
+Kyun:   1,2,3 me se 2: [1,2] [1,3] [2,3]. [2,1] / [3,1] / [3,2] wahi hain, dobara nahi.
+```
+
+**Example 4**
+```
+Input:  n = 3, k = 3
+Output: [[1,2,3]]
+Kyun:   3 me se 3 chunne hain -> sab lo, ek hi tareeka.
+```
 
 <details><summary>TASVEER (combinations e.g.) (dry run ke baad khol)</summary>
 
@@ -364,11 +419,36 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 
 ### ▸ COMBINATION SUM (LC-39)
 
-**SAWAAL** candidates[] (sab alag, sab positive) aur ek target diya hai. Wo saare alag combination lautao jinka jod target ke barabar ho. Ek number kitni bhi baar le sakte ho.
+**SAWAAL**
 
-- **e.g.** `[2,3,6,7], target=7 -> [[2,2,3],[7]]`
-- **kyun:** 2+2+3 = 7 (2 dobara liya) · 7 akela = 7
-- **aur e.g.** `[2,3,5], target=8 -> [2,2,2,2],[2,3,3],[3,5]` · `[2], target=1 -> []`
+candidates[] (sab alag, sab positive) aur ek target diya hai.
+Wo saare alag combination lautao jinka jod target ke barabar ho.
+Ek number kitni bhi baar le sakte ho.
+
+**Example 1**
+```
+Input:  candidates = [2,3,6,7], target = 7
+Output: [[2,2,3],[7]]
+Kyun:   2 + 2 + 3 = 7   (2 do baar liya, chalega)
+        7         = 7   (akela)
+        [2,3,2] / [3,2,2] wahi [2,2,3] hai, dobara nahi.
+```
+
+**Example 2**
+```
+Input:  candidates = [2,3,5], target = 8
+Output: [[2,2,2,2],[2,3,3],[3,5]]
+Kyun:   2 + 2 + 2 + 2 = 8
+        2 + 3 + 3     = 8
+        3 + 5         = 8
+```
+
+**Example 3**
+```
+Input:  candidates = [2], target = 1
+Output: []
+Kyun:   sirf 2 hai, wo akela hi 1 se bada. Koi jod 1 nahi banta.
+```
 
 <details><summary>TASVEER (combination sum e.g.) (dry run ke baad khol)</summary>
 
@@ -523,11 +603,36 @@ ans = [2,2,2], [2,4], [3,3]
 
 ### ▸ COMBINATION SUM II (LC-40)
 
-**SAWAAL** candidates[] (dohraaye number ho sakte hain) aur ek target diya hai. Saare ALAG combination lautao jinka jod target ho. Har index ek combination me zyada se zyada EK baar.
+**SAWAAL**
 
-- **e.g.** `[10,1,2,7,6,1,5], target=8 -> [1,1,6], [1,2,5], [1,7], [2,6]`
-- **kyun:** dono 1 alag index hain, isliye `[1,1,6]` chalega. Par `[1,7]` sirf EK baar (pehle 1 se ho ya doosre 1 se, combination wahi).
-- **aur e.g.** `[2,5,2,1,2], target=5 -> [1,2,2], [5]` · `[1,1], target=2 -> [1,1]`
+candidates[] (dohraaye number ho sakte hain) aur ek target diya hai.
+Saare ALAG combination lautao jinka jod target ho.
+Har index ek combination me zyada se zyada EK baar.
+
+**Example 1**
+```
+Input:  candidates = [10,1,2,7,6,1,5], target = 8
+Output: [[1,1,6],[1,2,5],[1,7],[2,6]]
+Kyun:   index :  0   1  2  3  4  5  6
+        value : 10   1  2  7  6  1  5
+        1 do hain (index 1 aur 5), dono alag index -> [1,1,6] chalega (1+1+6 = 8).
+        Par [1,7] sirf EK baar: index 1 wala 1 lo ya index 5 wala, combination wahi.
+        Baaki: 1+2+5 = 8, 2+6 = 8.
+```
+
+**Example 2**
+```
+Input:  candidates = [2,5,2,1,2], target = 5
+Output: [[1,2,2],[5]]
+Kyun:   1 + 2 + 2 = 5 (teen 2 me se koi bhi do, combination ek hi) · 5 akela = 5.
+```
+
+**Example 3**
+```
+Input:  candidates = [1,1], target = 2
+Output: [[1,1]]
+Kyun:   dono 1 alag index -> 1 + 1 = 2. Ek hi combination.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -655,11 +760,36 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 
 ### ▸ SUBSETS II (LC-90)
 
-**SAWAAL** nums[] (dohraaye number ho sakte hain). Saare ALAG subsets lautao (khaali bhi). Ek hi subset do baar nahi.
+**SAWAAL**
 
-- **e.g.** `[1,2,2] -> [], [1], [1,2], [1,2,2], [2], [2,2]`
-- **kyun:** dono 2 alag index hain, isliye `[2,2]` chalega. Par `[1,2]` sirf EK baar (pehle 2 se ho ya doosre 2 se, subset wahi).
-- **aur e.g.** `[0] -> [], [0]` · `[2,2] -> [], [2], [2,2]`
+nums[] (dohraaye number ho sakte hain).
+Saare ALAG subsets lautao (khaali bhi).
+Ek hi subset do baar nahi.
+
+**Example 1**
+```
+Input:  nums = [1,2,2]
+Output: [[],[1],[1,2],[1,2,2],[2],[2,2]]
+Kyun:   index :  0  1  2
+        nums  :  1  2  2
+        dono 2 alag index -> [2,2] chalega.
+        Par [1,2] sirf EK baar: index 1 wala 2 lo ya index 2 wala, subset wahi.
+        Isliye 2 x 2 x 2 = 8 nahi, sirf 6.
+```
+
+**Example 2**
+```
+Input:  nums = [0]
+Output: [[],[0]]
+Kyun:   ek number: chhodo -> [], lo -> [0].
+```
+
+**Example 3**
+```
+Input:  nums = [2,2]
+Output: [[],[2],[2,2]]
+Kyun:   [2] ek hi baar (pehla 2 ho ya doosra, wahi). Dono lo -> [2,2].
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -771,11 +901,34 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 
 ### ▸ PERMUTATIONS (LC-46)
 
-**SAWAAL** Ek array diya hai (sab number alag). In numbers ko jitne alag-alag kram me laga sakte ho, wo saare kram (permutations) lautao.
+**SAWAAL**
 
-- **e.g.** `[1,2,3] -> [1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]`
-- **kyun:** pehli jagah 3 choice, doosri 2, teesri 1 -> 3x2x1 = 6
-- **aur e.g.** `[0,1] -> [0,1],[1,0]` · `[1] -> [1]`
+Ek array diya hai (sab number alag).
+In numbers ko jitne alag-alag kram me laga sakte ho, wo saare kram (permutations) lautao.
+
+**Example 1**
+```
+Input:  nums = [1,2,3]
+Output: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]
+Kyun:   pehli jagah koi bhi 3 me se, doosri pe bache 2 me se, teesri pe bacha 1.
+        1 pehle -> [1,2,3] [1,3,2]
+        2 pehle -> [2,1,3] [2,3,1]
+        3 pehle -> [3,1,2] [3,2,1]      3 x 2 x 1 = 6.
+```
+
+**Example 2**
+```
+Input:  nums = [0,1]
+Output: [[0,1],[1,0]]
+Kyun:   0 pehle ya 1 pehle: 2 x 1 = 2 kram.
+```
+
+**Example 3**
+```
+Input:  nums = [1]
+Output: [[1]]
+Kyun:   ek hi number, ek hi kram.
+```
 
 <details><summary>TASVEER (permutations e.g.) (dry run ke baad khol)</summary>
 
@@ -882,11 +1035,43 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 
 ### ▸ PALINDROME PARTITIONING (LC-131)
 
-**SAWAAL** string s ko TUKDON me kaato, har tukda PALINDROME ho. Aise SAARE tareeke lautao (har tareeka = tukdon ki list).
+**SAWAAL**
 
-- **e.g.** `"aab" -> [a, a, b], [aa, b]`
-- **kyun:** `a`, `a`, `b` teeno palindrome; `aa` bhi palindrome. `aab` / `ab` nahi, isliye un pe kaat nahi.
-- **aur e.g.** `"a" -> [a]` · `"aaa" -> [a,a,a], [a,aa], [aa,a], [aaa]` · `"abbab" -> 4 tareeke`
+string s ko TUKDON me kaato, har tukda PALINDROME ho.
+Aise SAARE tareeke lautao (har tareeka = tukdon ki list).
+
+**Example 1**
+```
+Input:  s = "aab"
+Output: [["a","a","b"],["aa","b"]]
+Kyun:   a | a | b  -> a, a, b teeno palindrome     -> chalega
+        aa | b     -> aa palindrome, b bhi          -> chalega
+        a | ab     -> ab palindrome nahi            -> nahi
+        aab        -> palindrome nahi               -> nahi
+```
+
+**Example 2**
+```
+Input:  s = "a"
+Output: [["a"]]
+Kyun:   ek akshar, khud palindrome. Ek hi tareeka.
+```
+
+**Example 3**
+```
+Input:  s = "aaa"
+Output: [["a","a","a"],["a","aa"],["aa","a"],["aaa"]]
+Kyun:   sab akshar same, to har tukda palindrome. Jaise bhi kaato chalega:
+        a|a|a,  a|aa,  aa|a,  aaa = 4 tareeke.
+```
+
+**Example 4**
+```
+Input:  s = "abbab"
+Output: 4 tareeke: [a,b,b,a,b], [a,bb,a,b], [a,b,bab], [abba,b]
+Kyun:   palindrome tukde: har akela akshar, "bb", "bab", "abba".
+        "ab", "bba", "abbab" palindrome nahi, un pe tukda nahi banta.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1013,11 +1198,43 @@ vector<vector<string>> partition(string s)
 
 ### ▸ WORD SEARCH (LC-79)
 
-**SAWAAL** Aksharon ki ek grid aur ek word diya hai. Kya grid me paas-paas wale cells (upar, neeche, right, left) se chalte hue ye word ban sakta hai? Ek cell ek hi baar use hoga. true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `board ABCE/SFCS/ADEE: "ABCCED" -> true, "ABCB" -> false`
-- **kyun:** A,B,C (row 0) -> C neeche -> E neeche -> D left · ABCB me wahi B dobara lagta
-- **aur e.g.** `board ABCE/SFCS/ADEE: "SEE" -> true` · `board a: "a" -> true`
+Aksharon ki ek grid aur ek word diya hai.
+Kya grid me paas-paas wale cells (upar, neeche, right, left) se chalte hue ye word ban sakta hai?
+Ek cell ek hi baar use hoga. true ya false lautao.
+
+**Example 1**
+```
+Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"
+Output: true
+Kyun:   A B C E
+        S F C S
+        A D E E
+        A, B, C (row 0) -> C neeche (row 1) -> E neeche (row 2) -> D left. Poora word ban gaya.
+```
+
+**Example 2**
+```
+Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCB"
+Output: false
+Kyun:   A, B, C (row 0) ke baad phir B chahiye. C ke paas sirf wahi B hai jo pehle le chuke.
+        Ek cell do baar nahi, to word nahi banta.
+```
+
+**Example 3**
+```
+Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "SEE"
+Output: true
+Kyun:   S (row 1, last col) -> E neeche -> E left. Ban gaya.
+```
+
+**Example 4**
+```
+Input:  board = [["a"]], word = "a"
+Output: true
+Kyun:   ek hi cell "a", word bhi "a".
+```
 
 <details><summary>TASVEER (word search board) (dry run ke baad khol)</summary>
 
@@ -1155,11 +1372,34 @@ bool exist(vector<vector<char>> &board, string word) {
 
 ### ▸ GENERATE PARENTHESES (LC-22)
 
-**SAWAAL** Ek number n diya hai (n jode bracket). n jodon se banne wale saare sahi (balanced) bracket strings lautao.
+**SAWAAL**
 
-- **e.g.** `n=2 -> ["(())", "()()"]`
-- **kyun:** 2 '(' + 2 ')' ke sirf yahi 2 jahan ')' kabhi '(' se aage nahi nikalta ("())(" galat)
-- **aur e.g.** `n=1 -> ["()"]` · `n=3 -> ["((()))","(()())","(())()","()(())","()()()"]`
+Ek number n diya hai (n jode bracket).
+n jodon se banne wale saare sahi (balanced) bracket strings lautao.
+
+**Example 1**
+```
+Input:  n = 2
+Output: ["(())","()()"]
+Kyun:   2 '(' aur 2 ')' ko 6 tarah laga sakte ho. Sahi sirf wo jahan left se padhte hue
+        ')' ki ginti kabhi '(' se aage na nikle:
+        (())  ()()        -> sahi
+        ())(  )(()  )()(  ))((  -> galat (kahin ')' pehle aage nikal gaya)
+```
+
+**Example 2**
+```
+Input:  n = 1
+Output: ["()"]
+Kyun:   ek jodi: "()" sahi, ")(" galat.
+```
+
+**Example 3**
+```
+Input:  n = 3
+Output: ["((()))","(()())","(())()","()(())","()()()"]
+Kyun:   3 '(' aur 3 ')' ke jitne kram me ')' kabhi '(' se aage nahi nikalta, wo yahi 5 hain.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1232,11 +1472,35 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 
 ### ▸ LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
 
-**SAWAAL** 2 se 9 tak ke ankon ki ek string di hai. Phone keypad pe har ank ke kuch akshar hote hain (2 = abc, 3 = def ...). In ankon se banne wale saare shabd lautao. Khaali string pe khaali list.
+**SAWAAL**
 
-- **e.g.** `"23" -> [ad,ae,af,bd,be,bf,cd,ce,cf]`
-- **kyun:** 2 = abc, 3 = def -> har akshar ke saath har akshar = 3 x 3 = 9
-- **aur e.g.** `"" -> []` · `"2" -> [a,b,c]`
+2 se 9 tak ke ankon ki ek string di hai.
+Phone keypad pe har ank ke kuch akshar hote hain (2 = abc, 3 = def ...).
+In ankon se banne wale saare shabd lautao.
+Khaali string pe khaali list.
+
+**Example 1**
+```
+Input:  digits = "23"
+Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
+Kyun:   2 = abc, 3 = def. Pehla akshar 2 se, doosra 3 se:
+        a -> ad ae af     b -> bd be bf     c -> cd ce cf
+        3 x 3 = 9 shabd.
+```
+
+**Example 2**
+```
+Input:  digits = ""
+Output: []
+Kyun:   koi ank nahi, to koi shabd nahi: khaali list.
+```
+
+**Example 3**
+```
+Input:  digits = "2"
+Output: ["a","b","c"]
+Kyun:   sirf 2 = abc, har akshar ek shabd.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
