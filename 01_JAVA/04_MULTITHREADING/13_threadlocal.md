@@ -37,6 +37,8 @@ finally { customer.remove(); }   // pool me wapas jaane se pehle locker saaf
 ```
 
 JWT filter request khatam hone pe SecurityContext saaf karta hai, wo saaf karna yahi `remove()` hai.
+
+**Arpan (13-Dec):** "purane bank me account band karwaya, par cashier ne register nahi kaata, to agla customer dekh lega 'Arpan ke paas itne paise the'. Pehle saaf karo, phir agla customer aaram se use kare."
 ([ThreadLocalDemo](practical/ThreadLocalDemo.java) me bhi DEMO 2a / 2b yahi dikhata hai.)
 
 ## Trap 2: async
