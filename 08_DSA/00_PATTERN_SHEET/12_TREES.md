@@ -8,6 +8,8 @@
 > **KAB:** TreeNode diya · depth / height / path / same / mirror · level-wise · BST
 >
 > **★ DHYAAN:** BST ka inorder = sorted
+>
+> **★ LAMBAI = LAKEEREIN (edges), DABBE (nodes) NAHI:** `1 - 2` ki lambai 1 (beech me ek lakeer). `2 - 1 - 3` = 2. Diameter / path ki ginti pe pehle socho: lakeer gin raha ya dabbe? (14-Dec, sheet jaanch me "2 1 3" ke dabbe gine the)
 
 ### Recurse PEHLE ya baad?
 
