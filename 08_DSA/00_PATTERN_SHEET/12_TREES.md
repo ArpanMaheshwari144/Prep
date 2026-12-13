@@ -884,6 +884,21 @@ Binary tree diya hai.
 Kinhi bhi do node ke beech sabse lamba rasta kitna hai, wo edges ki ginti me lautao.
 Rasta root se guzre, ye zaroori nahi.
 
+> [!CAUTION]
+> **Arpan bhai, RUK. Yahan tu phisla tha (14-Dec).**
+>
+> ```
+>       1
+>      / \
+>     2   3          2 - 1 - 3  ka diameter?
+> ```
+>
+> Tune bola **3**. Tune DABBE gine (2, 1, 3).
+> Ye sawaal **LAKEEREIN** ginta hai: `2 - 1` ek, `1 - 3` do. Jawab **2**.
+>
+> Isiliye code me `left + right` (1 + 1), `+ 1` nahi.
+> Ginti shuru karne se pehle khud se poochh: **"lakeer gin raha hoon ya dabbe?"**
+
 **Example 1**
 ```
 Input:  root = [1,2,3,4,5]
