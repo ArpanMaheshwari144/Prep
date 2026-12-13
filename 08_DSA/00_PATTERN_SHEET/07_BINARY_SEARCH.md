@@ -76,11 +76,33 @@
 
 ### ▸ BINARY SEARCH (LC-704)
 
-**SAWAAL** Ek SORTED array aur ek target diya hai. target kis index pe hai wo lautao, na mile to -1. O(log n) me karna hai.
+**SAWAAL**
 
-- **e.g.** `[-1,0,3,5,9,12], target=9 -> 4`
-- **kyun:** 9 index 4 pe baitha hai (-1,0,3,5 ke baad)
-- **aur e.g.** `[-1,0,3,5,9,12], target=2 -> -1` · `[5], target=5 -> 0`
+Ek SORTED array aur ek target diya hai.
+target kis index pe hai wo lautao, na mile to -1. O(log n) me karna hai.
+
+**Example 1**
+```
+Input:  nums = [-1,0,3,5,9,12], target = 9
+Output: 4
+Kyun:   index :  0  1  2  3  4  5
+        nums  : -1  0  3  5  9  12
+        9 index 4 pe baitha hai.
+```
+
+**Example 2**
+```
+Input:  nums = [-1,0,3,5,9,12], target = 2
+Output: -1
+Kyun:   0 ke baad seedha 3 hai, 2 kahin nahi. Mila hi nahi, isliye -1.
+```
+
+**Example 3**
+```
+Input:  nums = [5], target = 5
+Output: 0
+Kyun:   ek hi number hai, wahi 5, index 0 pe.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -158,11 +180,41 @@ int search(vector<int> &nums, int target) {
 
 ### ▸ SEARCH INSERT POSITION (LC-35)
 
-**SAWAAL** Ek SORTED array (sab alag number) aur ek target diya hai. target mile to uska index lautao. Na mile to wo index lautao jahan target daalne se array sorted bana rahe.
+**SAWAAL**
 
-- **e.g.** `[1,3,5,6], target=2 -> 1`
-- **kyun:** 2 na mila, 1 aur 3 ke beech jaayega -> index 1
-- **aur e.g.** `[1,3,5,6], target=5 -> 2` · `target=7 -> 4` · `target=0 -> 0`
+Ek SORTED array (sab alag number) aur ek target diya hai.
+target mile to uska index lautao.
+Na mile to wo index lautao jahan target daalne se array sorted bana rahe.
+
+**Example 1**
+```
+Input:  nums = [1,3,5,6], target = 2
+Output: 1
+Kyun:   index :  0  1  2  3
+        nums  :  1  3  5  6
+        2 nahi mila. 1 aur 3 ke beech baithega, yaani 3 ki jagah: index 1.
+```
+
+**Example 2**
+```
+Input:  nums = [1,3,5,6], target = 5
+Output: 2
+Kyun:   5 mil gaya, index 2 pe.
+```
+
+**Example 3**
+```
+Input:  nums = [1,3,5,6], target = 7
+Output: 4
+Kyun:   7 sabse bada, sabse aakhir me baithega: 6 ke baad, index 4.
+```
+
+**Example 4**
+```
+Input:  nums = [1,3,5,6], target = 0
+Output: 0
+Kyun:   0 sabse chhota, sabse pehle baithega: index 0.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -247,11 +299,34 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
 
 ### ▸ FIRST & LAST POSITION (LC-34)
 
-**SAWAAL** Ek SORTED array (number dohraye ho sakte hain) aur ek target diya hai. target jahan pehli baar aur aakhri baar aata hai, wo dono index lautao. Na mile to {-1, -1}. O(log n) me karna hai.
+**SAWAAL**
 
-- **e.g.** `[5,7,7,8,8,10], target=8 -> {3,4}`
-- **kyun:** 8 index 3 aur 4 pe hai -> pehla 3, aakhri 4
-- **aur e.g.** `[5,7,7,8,8,10], target=6 -> {-1,-1}` · `[], target=0 -> {-1,-1}` · `[1], target=1 -> {0,0}`
+Ek SORTED array (number dohraye ho sakte hain) aur ek target diya hai.
+target jahan PEHLI baar aur AAKHRI baar aata hai, wo dono index lautao.
+Na mile to {-1, -1}. O(log n) me karna hai.
+
+**Example 1**
+```
+Input:  nums = [5,7,7,8,8,10], target = 8
+Output: {3, 4}
+Kyun:   index :  0  1  2  3  4  5
+        nums  :  5  7  7  8  8  10
+        8 pehli baar index 3 pe aaya, aakhri baar index 4 pe. Isliye {3, 4}.
+```
+
+**Example 2**
+```
+Input:  nums = [5,7,7,8,8,10], target = 6
+Output: {-1, -1}
+Kyun:   5 ke baad seedha 7 hai, 6 kahin nahi. Mila hi nahi, isliye {-1, -1}.
+```
+
+**Example 3**
+```
+Input:  nums = [1], target = 1
+Output: {0, 0}
+Kyun:   ek hi 1 hai, index 0 pe. Wahi pehla, wahi aakhri.
+```
 
 <details><summary>DRY-RUN ([5,7,7,8,8,10], target 8) (dry run ke baad khol)</summary>
 
@@ -486,8 +561,26 @@ upar FIRST & LAST ka bhai.
 
 **SAWAAL** Ek class TimeMap: `set(key, value, timestamp)` us waqt pe value rakhe; `get(key, timestamp)` us key ki wo value de jiska waqt `<= timestamp` ho, kai ho to SABSE BADE waqt wali; na mile to `""`. set me waqt hamesha badhta jaata hai.
 
-- **e.g.** `set(foo,bar,1) · get(foo,3) -> "bar" · set(foo,bar2,4) · get(foo,5) -> "bar2" · get(foo,0) -> ""`
-- **kyun:** 3 se pehle sirf waqt 1 · 5 se pehle waqt 1 aur 4, sabse bada 4 · 0 se pehle kuch nahi
+**Example 1**
+```
+Input:  set(foo, bar, 1)  ->  get(foo, 3)
+Output: "bar"
+Kyun:   foo ke paas sirf waqt 1 wali value hai. 1 <= 3, to "bar".
+```
+
+**Example 2**
+```
+Input:  set(foo, bar, 1)  ·  set(foo, bar2, 4)  ->  get(foo, 5)
+Output: "bar2"
+Kyun:   5 se pehle do waqt hain: 1 aur 4. Sabse bada 4, to uski value "bar2".
+```
+
+**Example 3**
+```
+Input:  set(foo, bar, 1)  ->  get(foo, 0)
+Output: ""
+Kyun:   0 se pehle (ya 0 pe) koi waqt nahi. Waqt 1 baad me aaya, isliye khaali.
+```
 
 <details><summary>DRY-RUN (map me daalte hue + har get pe BS) (dry run ke baad khol)</summary>
 
@@ -652,11 +745,33 @@ public:
 
 ### ▸ SEARCH IN ROTATED (LC-33)
 
-**SAWAAL** Ek sorted array (sab alag number) ko kisi jagah se ghuma diya gaya hai, jaise [4,5,6,7,0,1,2]. Usme target ka index lautao, na mile to -1. O(log n) me.
+**SAWAAL**
 
-- **e.g.** `[4,5,6,7,0,1,2], target=0 -> 4`
-- **kyun:** [0,1,2,4,5,6,7] ghum ke [4,5,6,7,0,1,2] bana, 0 ab index 4 pe hai
-- **aur e.g.** `[4,5,6,7,0,1,2], target=3 -> -1` · `[1], target=0 -> -1` · `[5,1,3], target=3 -> 2`
+Ek sorted array (sab alag number) ko kisi jagah se ghuma diya gaya hai, jaise [4,5,6,7,0,1,2].
+Usme target ka index lautao, na mile to -1. O(log n) me.
+
+**Example 1**
+```
+Input:  nums = [4,5,6,7,0,1,2], target = 0
+Output: 4
+Kyun:   index :  0  1  2  3  4  5  6
+        nums  :  4  5  6  7  0  1  2
+        asli [0,1,2,4,5,6,7] tha, ghum ke ye bana. 0 ab index 4 pe hai.
+```
+
+**Example 2**
+```
+Input:  nums = [4,5,6,7,0,1,2], target = 3
+Output: -1
+Kyun:   3 array me hai hi nahi.
+```
+
+**Example 3**
+```
+Input:  nums = [5,1,3], target = 3
+Output: 2
+Kyun:   3 index 2 pe hai (asli [1,3,5] tha, ghum ke [5,1,3] bana).
+```
 
 <details><summary>Ghume array ki tasveer (dry run ke baad khol)</summary>
 
@@ -756,11 +871,31 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 
 ### ▸ FIND MIN IN ROTATED (LC-153)
 
-**SAWAAL** Ek sorted array (sab alag number) ko kisi jagah se ghuma diya gaya hai. Usme sabse chhota number lautao. O(log n) me.
+**SAWAAL**
 
-- **e.g.** `[3,4,5,1,2] -> 1`
-- **kyun:** 3,4,5 badhte gaye, 1 pe gira -> wahi ghumne ki jagah, wahi min
-- **aur e.g.** `[4,5,6,7,0,1,2] -> 0` · `[11,13,15,17] -> 11` (ghuma hi nahi) · `[2,1] -> 1`
+Ek sorted array (sab alag number) ko kisi jagah se ghuma diya gaya hai.
+Usme sabse chhota number lautao. O(log n) me.
+
+**Example 1**
+```
+Input:  nums = [3,4,5,1,2]
+Output: 1
+Kyun:   3, 4, 5 badhte gaye, phir 1 pe gira. Jahan gira wahi ghumne ki jagah, wahi sabse chhota.
+```
+
+**Example 2**
+```
+Input:  nums = [4,5,6,7,0,1,2]
+Output: 0
+Kyun:   7 ke baad 0 pe gira. 0 sabse chhota.
+```
+
+**Example 3**
+```
+Input:  nums = [11,13,15,17]
+Output: 11
+Kyun:   kahin gira hi nahi (ghuma hi nahi), to pehla hi sabse chhota.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -912,9 +1047,30 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 
 **SAWAAL** piles[] me kelon ke dher hain aur h ghante hain. Koko har ghante ek dher se k kele khaati hai (dher me kam bache hon to bas wahi). Saare kele h ghante me khatam karne ke liye sabse kam speed k kitni chahiye, wo lautao.
 
-- **e.g.** `piles=[3,6,7,11], h=8 -> 4`
-- **kyun:** k=4 -> 1+2+2+3 = 8 ghante, chal gaya · k=3 -> 1+2+3+4 = 10 > 8, nahi chalega
-- **aur e.g.** `[30,11,23,4,20], h=5 -> 30` · `[30,11,23,4,20], h=6 -> 23`
+**Example 1**
+```
+Input:  piles = [3,6,7,11], h = 8
+Output: 4
+Kyun:   k = 4:  3 -> 1 ghanta, 6 -> 2, 7 -> 2, 11 -> 3.  kul 8 ghante, chal gaya.
+        k = 3:  3 -> 1, 6 -> 2, 7 -> 3, 11 -> 4.         kul 10 > 8, nahi chalega.
+        isliye sabse kam 4.
+```
+
+**Example 2**
+```
+Input:  piles = [30,11,23,4,20], h = 5
+Output: 30
+Kyun:   5 dher, 5 ghante: har dher EK hi ghante me khatam karna padega.
+        sabse bada dher 30, to speed 30 chahiye.
+```
+
+**Example 3**
+```
+Input:  piles = [30,11,23,4,20], h = 6
+Output: 23
+Kyun:   k = 23:  30 -> 2, 11 -> 1, 23 -> 1, 4 -> 1, 20 -> 1.  kul 6, chal gaya.
+        k = 22:  30 -> 2, 11 -> 1, 23 -> 2, 4 -> 1, 20 -> 1.  kul 7 > 6, nahi chalega.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1006,9 +1162,29 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 **SAWAAL** weights[] me packet ka wazan diya hai. Inhe isi kram me D din me bhejna hai, aur ek din ka kul wazan jahaaz ki capacity se zyada nahi ho sakta. Sabse kam capacity kitni chahiye, wo lautao.
 
-- **e.g.** `weights=[3,2,2,4,1,4], D=3 -> 6`
-- **kyun:** 6 se [3,2] [2,4] [1,4] = 3 din · 5 se [3,2] [2] [4,1] [4] = 4 din, zyada
-- **aur e.g.** `[1,2,3,4,5,6,7,8,9,10], D=5 -> 15` · `[1,2,3,1,1], D=4 -> 3`
+**Example 1**
+```
+Input:  weights = [3,2,2,4,1,4], D = 3
+Output: 6
+Kyun:   capacity 6:  [3,2] [2,4] [1,4]       = 3 din, chal gaya.
+        capacity 5:  [3,2] [2] [4,1] [4]     = 4 din, zyada.
+```
+
+**Example 2**
+```
+Input:  weights = [1,2,3,4,5,6,7,8,9,10], D = 5
+Output: 15
+Kyun:   capacity 15:  [1,2,3,4,5] [6,7] [8] [9] [10]       = 5 din, chal gaya.
+        capacity 14:  [1,2,3,4] [5,6] [7] [8] [9] [10]     = 6 din, zyada.
+```
+
+**Example 3**
+```
+Input:  weights = [1,2,3,1,1], D = 4
+Output: 3
+Kyun:   capacity 3:  [1,2] [3] [1,1]  = 3 din (4 se kam, chalega).
+        capacity 2:  3 wala packet hi nahi chadhega.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1117,8 +1293,30 @@ int shipWithinDays(vector<int> &weights, int days) {
 
 **SAWAAL** Ek array ko k lagaatar hisson me todna hai. Har tareeke me sabse bade hisse ka jod dekho. Aisa todo ki ye sabse bada jod jitna ho sake chhota ho, aur wo jod lautao.
 
-- **e.g.** `[7,2,5,10,8], k=2 -> 18`
-- **aur e.g.** `[1,2,3,4,5], k=2 -> 9` · `[1,4,4], k=3 -> 4`
+**Example 1**
+```
+Input:  nums = [7,2,5,10,8], k = 2
+Output: 18
+Kyun:   2 tukde ke saare tareeke, har ek ka SABSE BADA jod:
+        [7] | [2,5,10,8]     ->  7, 25   -> bada 25
+        [7,2] | [5,10,8]     ->  9, 23   -> bada 23
+        [7,2,5] | [10,8]     -> 14, 18   -> bada 18   <- sabse chhota
+        [7,2,5,10] | [8]     -> 24, 8    -> bada 24
+```
+
+**Example 2**
+```
+Input:  nums = [1,2,3,4,5], k = 2
+Output: 9
+Kyun:   [1,2,3] | [4,5]  ->  6, 9  -> bada 9.  [1,2,3,4] | [5] -> bada 10.  baaki aur bade. 9 sabse chhota.
+```
+
+**Example 3**
+```
+Input:  nums = [1,4,4], k = 3
+Output: 4
+Kyun:   3 tukde = har number akela: [1] [4] [4]. Sabse bada 4.
+```
 - saare split (har split ki cost = uske tukdon me sabse bada sum):
 
 ```
@@ -1250,9 +1448,29 @@ int splitArray(vector<int> &nums, int k) {
 **SAWAAL** Ek array diya hai. Peak wo number hai jo apne dono padosiyon se bada ho (array ke bahar ko minus infinity maano). Kisi bhi ek peak ka index lautao. O(log n) me.
 
 - SHART (LC-162): do padosi kabhi barabar nahi (nums[i] != nums[i+1]). Isi se teesra case (barabar) aata hi nahi; [1,1] pe loop atak jaata
-- **e.g.** `[1,2,1,3,5,6,4] -> 5 (ya 1)`
-- **kyun:** index 5 pe 6 -> padosi 5 aur 4 dono chhote · index 1 pe 2 bhi (1 aur 1 se bada)
-- **aur e.g.** `[1,2,3,1] -> 2` · `[1] -> 0`
+**Example 1**
+```
+Input:  nums = [1,2,1,3,5,6,4]
+Output: 5   (ya 1, dono sahi)
+Kyun:   index :  0  1  2  3  4  5  6
+        nums  :  1  2  1  3  5  6  4
+        index 5 pe 6: padosi 5 aur 4 dono chhote -> peak.
+        index 1 pe 2: padosi 1 aur 1 dono chhote -> ye bhi peak.
+```
+
+**Example 2**
+```
+Input:  nums = [1,2,3,1]
+Output: 2
+Kyun:   index 2 pe 3: padosi 2 aur 1 dono chhote.
+```
+
+**Example 3**
+```
+Input:  nums = [1]
+Output: 0
+Kyun:   akela number, dono taraf bahar = minus infinity. Wahi peak.
+```
 
 <details><summary>Peak ki tasveer (dry run ke baad khol)</summary>
 
@@ -1347,9 +1565,26 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 
 **SAWAAL** Ek SORTED array me har number theek do baar aata hai, sirf ek number akela (ek baar) hai. Wo akela number lautao. O(log n) me.
 
-- **e.g.** `[1,1,2,3,3,4,4,8,8] -> 2`
-- **kyun:** 1,1 jodi · 2 ka jodidaar nahi · baaki 3,3 4,4 8,8 jodi -> 2
-- **aur e.g.** `[3,3,7,7,10,11,11] -> 10` · `[1] -> 1`
+**Example 1**
+```
+Input:  nums = [1,1,2,3,3,4,4,8,8]
+Output: 2
+Kyun:   1,1 jodi · 2 akela · 3,3  4,4  8,8 jodi.  isliye 2.
+```
+
+**Example 2**
+```
+Input:  nums = [3,3,7,7,10,11,11]
+Output: 10
+Kyun:   3,3  7,7 jodi · 10 akela · 11,11 jodi.
+```
+
+**Example 3**
+```
+Input:  nums = [1]
+Output: 1
+Kyun:   ek hi number, wahi akela.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1486,9 +1721,29 @@ int singleNonDuplicate(vector<int> &nums) {
 
 **SAWAAL** Ek matrix di hai jiski har row sorted hai, aur har row ka pehla number pichhli row ke aakhri number se bada hai (matlab poori matrix ek lambi sorted line hai). Batao target matrix me hai ya nahi, true ya false.
 
-- **e.g.** `[[1,3,5,7],[10,11,16,20],[23,30,34,60]], target=3 -> true`
-- **kyun:** 3 pehli row me index 1 pe mil gaya · target=13 hota to 11 aur 16 ke beech, nahi -> false
-- **aur e.g.** `same matrix, target=60 -> true` · `target=0 -> false`
+**Example 1**
+```
+Input:  matrix = [[1,3,5,7],[10,11,16,20],[23,30,34,60]], target = 3
+Output: true
+Kyun:   [  1   3   5   7 ]
+        [ 10  11  16  20 ]
+        [ 23  30  34  60 ]
+        3 pehli row me, column 1 pe mil gaya.
+```
+
+**Example 2**
+```
+Input:  same matrix, target = 13
+Output: false
+Kyun:   13 hota to doosri row me 11 aur 16 ke beech. Wahan nahi hai.
+```
+
+**Example 3**
+```
+Input:  same matrix, target = 60
+Output: true
+Kyun:   60 aakhri row ka aakhri number.
+```
 
 <details><summary>Matrix = ek lambi line (tasveer) (dry run ke baad khol)</summary>
 
@@ -1608,9 +1863,27 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 
 **SAWAAL** Do SORTED array A aur B diye hain. Dono ko milake jo poora sorted array banega, uska median lautao. Kul number odd hon to beech wala, even hon to beech ke do ka average. O(log) me karna hai.
 
-- **e.g.** `A=[1,3,8,9,15], B=[7,11,18,19,21,25] -> 11.0`
-- **kyun:** mila ke 1,3,7,8,9,11,15,18,19,21,25 = 11 number -> beech wala (6th) = 11
-- **aur e.g.** `[1,3], [2] -> 2.0` · `[1,2], [3,4] -> 2.5`
+**Example 1**
+```
+Input:  A = [1,3,8,9,15], B = [7,11,18,19,21,25]
+Output: 11.0
+Kyun:   mila ke: 1 3 7 8 9 11 15 18 19 21 25  = 11 number (odd).
+        beech wala = 6th = 11.
+```
+
+**Example 2**
+```
+Input:  A = [1,3], B = [2]
+Output: 2.0
+Kyun:   mila ke: 1 2 3 = 3 number (odd). beech wala 2.
+```
+
+**Example 3**
+```
+Input:  A = [1,2], B = [3,4]
+Output: 2.5
+Kyun:   mila ke: 1 2 3 4 = 4 number (even). beech ke do: 2 aur 3, average 2.5.
+```
 
 <details><summary>DRY RUN: A=[1,3,8,9,15], B=[7,11,18,19,21,25] -> 11 (dry run ke baad khol)</summary>
 
