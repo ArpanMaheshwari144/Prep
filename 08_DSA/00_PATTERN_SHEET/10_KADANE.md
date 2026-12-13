@@ -6,8 +6,6 @@
 >
 > **KAB:** subarray ka MAX sum / product · stock ka ek baar kharido-becho
 
-### Circular ka edge
-
 **★ MILTE-JULTE (max sum vs count sum == K):** 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.
 
 

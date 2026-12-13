@@ -200,7 +200,7 @@ upar SET MATRIX ZEROES ka bhai.
 >
 > `rowCount[i] >= 1` (khud ko gin liya) · ginti aur check ek hi pass me
 >
-> grill (19-Nov): row 0 ke do server ko ek jodi maan ke 1 gina, isliye 4 ki jagah 3 bola. Ginti har server ki hoti hai, jodi ki nahi.
+> grill (19-Nov, alag grid: row 0 me 2 server, column 2 me 2, ek kone me akela -> sahi 4): jodi ko ek maan ke gina, isliye 4 ki jagah 3 bola. Ginti har server ki hoti hai, jodi ki nahi.
 >
 > </details>
 

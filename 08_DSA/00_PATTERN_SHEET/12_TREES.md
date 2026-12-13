@@ -65,10 +65,6 @@
     -> null pe BASE -> phir jawab neeche se upar chadhta -> root pe final.
 ```
 
-### Ek edge
-
-
-
 #### ── AKELA SAWAAL (koi parivaar nahi): pre / in / post, bas print ki jagah badli ──
 
 > [!CAUTION]
