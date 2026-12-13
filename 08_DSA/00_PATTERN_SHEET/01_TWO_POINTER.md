@@ -1574,9 +1574,8 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 > **▸ CODE KI TARAH CHAL** (ek ungli left se, ek right se, har round EK taraf ka bar niptao)
 >
 > ```
-> left 0 (4)   right 3 (1)   right deewar chhoti -> right niptao, paani 0, rightMax 1
-> left 0 (4)   right 2 (4)   barabar -> left niptao, khud deewar, leftMax 4
-> left 1 (1)   right 2 (4)   leftMax 4, right me 4 ki deewar khadi -> index 1 pe paani kitna?
+> left 0 (4)   right 3 (1)   leftMax 0, rightMax 0
+>                            ek round me EK hi taraf ka bar niptana hai: kaunsi taraf, aur kis cheez ko dekh ke?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
