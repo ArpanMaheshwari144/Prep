@@ -1,5 +1,12 @@
 # Producer-Consumer
 
+```
+Koi poochhe to aise bolo:
+Ek thread maal banata hai (producer), doosra khaata hai (consumer), beech me ek
+seemit jagah (buffer). Bhara ho to producer ruke, khaali ho to consumer ruke.
+Java me BlockingQueue ye rukna khud karti hai: put() aur take().
+```
+
 ## Scene: ladka shelf bharta, customer uthata
 
 Ladka godown se shelf bharta hai (producer), aur customer shelf se uthata hai (consumer). Shelf me sirf 5 dabbe ki jagah hai.
@@ -7,11 +14,14 @@ Shelf bhar jaaye to ladka khada intezaar karta hai, aur khaali ho jaaye to custo
 jagah) ke saath:
 
 ```
-ladka ne dabba 1-5 rakha   (5 ms tak, shelf=5)     <- jhat se bhar diya
-ladka ne dabba 6 rakha     (1004 ms, shelf=5)      <- put() apne aap ruka, customer ke uthane tak
-ladka ne dabba 7 rakha     (1306 ms)
-ladka ne dabba 8 rakha     (1607 ms)
+ladka ne dabba 1 rakha   (   3 ms, shelf=1)
+ladka ne dabba 5 rakha   (  20 ms, shelf=5)      <- 20 ms me shelf bhar gayi
+        customer ne dabba 1 uthaya (1005 ms)
+ladka ne dabba 6 rakha   (1005 ms, shelf=5)      <- 1 second ruka raha, customer ke uthate hi rakha
+        customer ne dabba 2 uthaya (1306 ms)
+ladka ne dabba 7 rakha   (1306 ms, shelf=5)      <- jaise hi jagah bani, tabhi
 ```
+(13-Dec chala ke: customer 1 second baad aata, har 300 ms me ek uthata.)
 
 Ladke ne koi `wait` ya `notify` nahi likha. `put()` bhari shelf pe khud ruk jaata hai, aur `take()` khaali shelf pe khud ruk
 jaata hai. File 09 wala "galat thread jag gaya" jhanjhat bhi nahi.
@@ -41,3 +51,5 @@ Saada `Queue` ya `LinkedList` sirf ek thread ke liye hai, jaise BFS me. Kai thre
 
 File 10 ke pool ki line yahi hai, `@Async` yahi hai, aur bade level pe Kafka yahi hai: producer, topic (shelf), aur consumer
 group. Stadium wali Kafka kahani bhi yahi thi, bas kai server pe phaili hui.
+
+**Arpan (13-Dec):** "ye Kafka ka hi to hai: beech me broker line sambhalta, usme partition bhi kar sakte; producer kya produce karega, consumer kya consume karega. BlockingQueue = ek JVM ke andar ka chhota Kafka."
