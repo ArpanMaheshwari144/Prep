@@ -24,6 +24,18 @@
                           (index == n -> loop chalta hi nahi -> khud ruk jaata)
 ```
 
+> [!TIP]
+> **FOR-LOOP me "CHHODO" kahan gaya? (Arpan, 13-Dec)** "for loop bhi to lo / chhodo hi hai. i aage badhega to pichhla apne aap skip ho jaata, alag se likhna nahi padta."
+> ```
+>   [1, 2, 3], start = 0:
+>     i = 0  ->  1 liya                       temp: [1]  ... andar jaake aage
+>     i = 1  ->  seedha 2 liya                1 apne aap CHHOOT gaya   temp: [2]
+>     i = 2  ->  seedha 3 liya                1 aur 2 dono chhoot gaye  temp: [3]
+>     kuch nahi liya (call ki shuru me hi)    sab chhode = []
+>   agla i lena hi "chhodo" hai.
+> ```
+> Dhyaan: PERMUTATIONS me loop har baar 0 se + `used[]` (ye "aage badho, pichhla chhodo" nahi lagta). COMBINATION SUM me recurse `i` (wahi dobara le sakte), baaki me `i + 1`.
+
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
 > - Beech me return: n = 2 jodi bracket. ye do line copy pe likho aur "" se ped chalao:
