@@ -1152,7 +1152,7 @@ int minSubArrayLen(int target, vector<int> &nums) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FIXED SIZE K  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Max Sum of K -> Max Points from Cards -> Contains Duplicate II.**
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Max Sum of K -> Max Points from Cards.**
 > (while ki jagah IF)
 > Saancha (tera hi code):
 > ```
@@ -1160,9 +1160,6 @@ int minSubArrayLen(int target, vector<int> &nums) {
 >               if (j - i + 1 >= k) { maxSum = max(maxSum, sum); sum -= nums[i]; i++; }
 >
 > cards         return Total - minSumK(nums, nums.size() - k);        <- upar wala, max ki jagah min
->
-> contains II   if (st.count(nums[j]) > 0) return true;
->               if (j - i + 1 > k) { st.erase(nums[i]); i++; }   st.insert(nums[j]);
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -1453,11 +1450,22 @@ int maxScore(vector<int> &nums, int k) {
 
 
 
-<br>
-
-<p align="center">████████████████</p>
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: FIXED SIZE K  ────────────</b></p>
 
 <br>
+<br>
+<br>
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): CONTAINS DUPLICATE II, k ki window me set ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski apni trick: k ki window ka set; naya number set me pehle se mila = true; window k se badi hui to purana set se nikalo; check ke BAAD daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> contains II   if (st.count(nums[j]) > 0) return true;
+>               if (j - i + 1 > k) { st.erase(nums[i]); i++; }   st.insert(nums[j]);
+> ```
 
 ### ▸ CONTAINS DUPLICATE II (LC-219)
 **SAWAAL**
@@ -1566,11 +1574,10 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 
 **Milte-julte (mann ho to):** LC-217 Contains Duplicate · LC-220 Contains Duplicate III
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: FIXED SIZE K  ────────────</b></p>
+<br>
 
-<br>
-<br>
-<br>
+<p align="center">████████████████</p>
+
 <br>
 
 
