@@ -21,7 +21,11 @@
 > ```
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ BUY/SELL STOCK (LC-121)
 
@@ -109,7 +113,11 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MAX SUBARRAY SUM (LC-53)
 
@@ -305,7 +313,11 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MAX ABSOLUTE SUM (LC-1749)
 
@@ -405,7 +417,11 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MAX SUM CIRCULAR SUBARRAY (LC-918)
 
@@ -522,7 +538,11 @@ int maxSubarraySumCircular(vector<int> &nums) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)
 

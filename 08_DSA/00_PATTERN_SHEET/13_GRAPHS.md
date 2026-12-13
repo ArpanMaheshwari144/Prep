@@ -142,7 +142,11 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ PATH EXISTS (LC-1971)
 
@@ -360,7 +364,11 @@ int numIslands(vector<vector<char>> &grid) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ CONNECTED COMPONENTS (LC-323)
 
@@ -471,7 +479,11 @@ int countComponents(int n, vector<vector<int>> &edges) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MAX AREA OF ISLAND (LC-695)
 
@@ -582,6 +594,8 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: COUNT COMPONENTS  ────────────</b></p>
 
+<br>
+<br>
 <br>
 <br>
 
@@ -713,7 +727,11 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ WORD LADDER (LC-127)
 
@@ -858,8 +876,8 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 
 <br>
 <br>
-
-████████████████████████████████
+<br>
+<br>
 
 **★★ OA ME 2 BAAR AAYA (Lenskart, Neuron7) — OA se pehle ek nazar zaroor.**
 
@@ -985,7 +1003,11 @@ bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ BUILD ORDER — ready me se SABSE CHHOTA pehle
 
@@ -1124,8 +1146,8 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 
 <br>
 <br>
-
-████████████████████████████████
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): CLONE / deep-copy (BFS + map purana -> naya; map = cycle-rok + clone-dhundo) ──
 
@@ -1251,7 +1273,11 @@ Node *cloneGraph(Node *node) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): GRAPH-COLOURING / bipartite (2 group me baant sakte? odd-cycle? -> 2-COLOUR BFS) ──
 
@@ -1563,7 +1589,11 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
 
@@ -1742,8 +1772,8 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 
 <br>
 <br>
-
-████████████████████████████████
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): DSU / Union-Find (groups / same-set + edges ek-ek MERGE; BFS = pura traverse, DSU = incremental) ──
 

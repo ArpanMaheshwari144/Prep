@@ -18,7 +18,11 @@
 > ```
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)
 

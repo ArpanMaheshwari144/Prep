@@ -53,7 +53,7 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 
 
 
-████████████████████████████████
+<br>
 
 <br>
 
@@ -148,7 +148,11 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ DETECT CYCLE (LC-141)
 
@@ -248,7 +252,11 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ LINKED LIST CYCLE II (LC-142)
 
@@ -357,7 +365,11 @@ ListNode *detectCycle(ListNode *head) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ FIND DUPLICATE NUMBER (LC-287)
 
@@ -454,7 +466,11 @@ int findDuplicate(vector<int> &nums) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ PALINDROME LL (LC-234)
 
@@ -544,7 +560,11 @@ bool isPalindrome(Node *head) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ REMOVE NTH FROM END (LC-19)
 
@@ -636,6 +656,8 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: FAST / SLOW  ────────────</b></p>
 
+<br>
+<br>
 <br>
 <br>
 
@@ -746,7 +768,11 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MERGE TWO SORTED (LC-21)
 
@@ -849,7 +875,11 @@ Node *mergeTwoLists(Node *a, Node *b) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ ADD TWO NUMBERS (LC-2)
 
@@ -955,7 +985,11 @@ Node *addTwoNumbers(Node *a, Node *b) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SWAP NODES IN PAIRS (LC-24)
 
@@ -1050,6 +1084,8 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 
 <br>
 <br>
+<br>
+<br>
 
 <br>
 
@@ -1136,7 +1172,11 @@ Node *reverseList(Node *head) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ REVERSE NODES IN K-GROUP (LC-25)
 
@@ -1255,8 +1295,8 @@ Node *reverseKGroup(Node *head, int k) {
 
 <br>
 <br>
-
-████████████████████████████████
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): COPY RANDOM POINTER, HASHMAP-AS-GLUE (map<old*, new*> = purane node ko naye se jodne wala gond; LRU me bhi) ──
 
@@ -1385,7 +1425,11 @@ Node *copyRandomList(Node *head) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1403,7 +1447,11 @@ Node *copyRandomList(Node *head) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ REORDER LIST (LC-143)
 

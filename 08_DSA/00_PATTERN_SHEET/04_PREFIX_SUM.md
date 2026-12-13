@@ -22,7 +22,7 @@
 
 
 
-████████████████████████████████
+<br>
 
 <br>
 
@@ -110,7 +110,11 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ PRODUCT EXCEPT SELF (LC-238)
 
@@ -209,6 +213,8 @@ vector<int> productExceptSelf(vector<int> &nums) {
 
 <br>
 <br>
+<br>
+<br>
 
 ---
 
@@ -224,7 +230,11 @@ vector<int> productExceptSelf(vector<int> &nums) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ HIGHEST ALTITUDE (LC-1732)
 
@@ -310,7 +320,11 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)
 
@@ -404,7 +418,11 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ COUNT SUBARRAYS WITH XOR
 
@@ -499,6 +517,8 @@ int subarrayXorK(vector<int> &nums, int k) {
 
 <br>
 <br>
+<br>
+<br>
 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): COUNT SUBARRAYS WITH MAX == K, lastWall aur lastK ──
@@ -512,7 +532,11 @@ int subarrayXorK(vector<int> &nums, int k) {
 > ```
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ COUNT SUBARRAYS WITH MAX == K
 
@@ -636,7 +660,11 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -653,7 +681,11 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ CORPORATE FLIGHT BOOKINGS / RANGE UPDATE (LC-1109)
 

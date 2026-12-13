@@ -152,7 +152,11 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MEETING ROOMS (LC-252, Easy)
 
@@ -251,7 +255,11 @@ bool canAttendMeetings(vector<vector<int>> &intervals) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ INSERT INTERVAL (LC-57)
 
@@ -377,8 +385,8 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 
 <br>
 <br>
-
-████████████████████████████████
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): SWEEP LINE (events + running count: kitna overlap, sirf "hai?" nahi) ──
 

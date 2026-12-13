@@ -22,7 +22,11 @@
 > ```
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ ASSIGN COOKIES (LC-455)
 
@@ -125,7 +129,11 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ JUMP GAME (LC-55)
 
@@ -225,7 +233,11 @@ bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ JUMP GAME II (LC-45)
 
@@ -331,6 +343,8 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 
 <br>
 <br>
+<br>
+<br>
 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): NON-OVERLAPPING INTERVALS, takraav pe chhota end rakho ──
@@ -344,7 +358,11 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 > ```
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ NON-OVERLAPPING INTERVALS (LC-435)
 
@@ -455,7 +473,11 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -473,7 +495,11 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ GAS STATION (LC-134)
 
@@ -569,7 +595,11 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -586,7 +616,11 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ TASK SCHEDULER (LC-621)
 
@@ -699,7 +733,11 @@ int leastInterval(vector<char> &tasks, int n) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -716,7 +754,11 @@ int leastInterval(vector<char> &tasks, int n) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ PARTITION LABELS (LC-763)
 

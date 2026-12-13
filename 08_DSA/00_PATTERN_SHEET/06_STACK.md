@@ -54,7 +54,7 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 
 
 
-████████████████████████████████
+<br>
 
 <br>
 
@@ -219,7 +219,11 @@ vector<int> nextGreater(vector<int> &nums) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ DAILY TEMPERATURES (LC-739)
 
@@ -333,7 +337,11 @@ vector<int> dailyTemperatures(vector<int> &temps) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ NEXT GREATER ELEMENT II (LC-503)
 
@@ -461,7 +469,11 @@ vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka gr
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ NEXT SMALLER ELEMENT
 
@@ -563,7 +575,11 @@ vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ PREVIOUS SMALLER ELEMENT
 
@@ -666,7 +682,11 @@ vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ NEXT SMALLER + PREV GREATER
 
@@ -821,7 +841,11 @@ vector<int> prevGreater(vector<int> &nums)
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ LARGEST RECTANGLE IN HISTOGRAM (LC-84)
 
@@ -1098,7 +1122,11 @@ int largestRectangleArea(vector<int> &heights) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MAXIMAL RECTANGLE (LC-85)
 
@@ -1202,7 +1230,11 @@ int maximalRectangle(vector<vector<int>> &matrix) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ ONLINE STOCK SPAN (LC-901)
 
@@ -1319,6 +1351,8 @@ public:
 
 <br>
 <br>
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): VALID PARENTHESES, band aaya to top se jodi milao ──
 
@@ -1332,7 +1366,11 @@ public:
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ VALID PARENTHESES (LC-20)
 
@@ -1440,7 +1478,11 @@ bool isValid(string s) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1457,7 +1499,11 @@ bool isValid(string s) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MIN ADD TO MAKE PARENTHESES VALID (LC-921)
 
@@ -1549,7 +1595,11 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1565,7 +1615,11 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MIN STACK (LC-155)
 
@@ -1669,7 +1723,11 @@ public:
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1685,7 +1743,11 @@ public:
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ QUEUE USING STACKS (LC-232, Walmart R2)
 
@@ -1786,7 +1848,11 @@ public:
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1802,7 +1868,11 @@ public:
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ EVALUATE REVERSE POLISH NOTATION (LC-150)
 
@@ -1926,7 +1996,11 @@ int evalRPN(vector<string> &tokens) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1943,7 +2017,11 @@ int evalRPN(vector<string> &tokens) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ CAR FLEET (LC-853)
 

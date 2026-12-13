@@ -30,7 +30,7 @@
 
 
 
-████████████████████████████████
+<br>
 
 <br>
 
@@ -135,7 +135,11 @@ bool isIsomorphic(string s, string t) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ WORD PATTERN (LC-290)
 
@@ -234,6 +238,8 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 
 <br>
 <br>
+<br>
+<br>
 
 ---
 
@@ -253,7 +259,11 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 > ```
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ TWO SUM (LC-1)
 
@@ -322,7 +332,11 @@ vector<int> twoSum(vector<int> &nums, int target) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 <br>
@@ -338,7 +352,11 @@ vector<int> twoSum(vector<int> &nums, int target) {
 > ```
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ VALID ANAGRAM (LC-242)
 
@@ -417,7 +435,11 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -433,7 +455,11 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ GROUP ANAGRAMS (LC-49)
 
@@ -546,7 +572,11 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SUBARRAY SUM = K (LC-560)
 
@@ -643,7 +673,11 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ LONGEST SUBARRAY SUM
 
@@ -766,7 +800,11 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ COUNT DIVISIBLE PAIRS
 
@@ -894,6 +932,8 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 
 <br>
 <br>
+<br>
+<br>
 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): LONGEST CONSECUTIVE, sirf chain ke SHURU se gino ──
@@ -906,7 +946,11 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 > ```
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ LONGEST CONSECUTIVE SEQ (LC-128)
 
@@ -1001,7 +1045,11 @@ int longestConsecutive(vector<int> &nums) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1018,7 +1066,11 @@ int longestConsecutive(vector<int> &nums) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
 
@@ -1103,7 +1155,11 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1120,7 +1176,11 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ FIND DISAPPEARED NUMBERS (LC-448)
 
@@ -1230,7 +1290,11 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1247,7 +1311,11 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ ENCODE AND DECODE STRINGS (LC-271)
 
@@ -1338,7 +1406,7 @@ vector<string> decode(string s) {
 
 
 
-████████████████████████████████
+<br>
 
 <br>
 
@@ -1464,7 +1532,11 @@ int countAlerts(vector<string> &logs) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ CSV MARKS TOTAL  (03/13)
 
@@ -1551,7 +1623,11 @@ map<string, int> totalMarks(vector<string> &lines) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SHIFT MINUTES  (03/14, HH:MM)
 

@@ -252,7 +252,11 @@ Isliye loop me doosri solve nahi likhte. Dono se wahi 8 subset.
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ COMBINATIONS (LC-77)
 
@@ -352,7 +356,11 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ COMBINATION SUM (LC-39)
 
@@ -507,7 +515,11 @@ ans = [2,2,2], [2,4], [3,3]
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ COMBINATION SUM II (LC-40)
 
@@ -635,7 +647,11 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SUBSETS II (LC-90)
 
@@ -747,7 +763,11 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ PERMUTATIONS (LC-46)
 
@@ -854,7 +874,11 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ PALINDROME PARTITIONING (LC-131)
 
@@ -971,8 +995,8 @@ vector<vector<string>> partition(string s)
 
 <br>
 <br>
-
-████████████████████████████████
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): GRID PATH (element choose / skip nahi, grid pe raasta: mark -> recurse -> un-mark) ──
 
@@ -1200,7 +1224,11 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
 

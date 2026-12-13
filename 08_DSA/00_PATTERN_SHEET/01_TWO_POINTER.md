@@ -10,7 +10,7 @@
 
 
 
-████████████████████████████████
+<br>
 
 <br>
 
@@ -102,7 +102,11 @@ void moveZeroes(vector<int> &nums) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ REMOVE DUP (SORTED) (LC-26)
 
@@ -186,7 +190,11 @@ int removeDuplicates(vector<int> &nums) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ REMOVE ELEMENT (LC-27)
 
@@ -271,6 +279,8 @@ int removeElement(vector<int> &nums, int val) {
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: SLOW / FAST OVERWRITE  ────────────</b></p>
 
+<br>
+<br>
 <br>
 <br>
 
@@ -365,7 +375,11 @@ bool isPalindrome(string s) {               // sirf lowercase letters wala aasan
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ VALID PALINDROME (FULL, LC-125)
 
@@ -454,7 +468,11 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ VALID PALINDROME II (LC-680)
 
@@ -548,7 +566,11 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ REVERSE VOWELS (LC-345)
 
@@ -645,6 +667,8 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: LEFT / RIGHT COMPARE-CONVERGE  ────────────</b></p>
 
+<br>
+<br>
 <br>
 <br>
 
@@ -764,7 +788,11 @@ int maxArea(vector<int> &height) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ TWO SUM II (SORTED) (LC-167)
 
@@ -847,7 +875,11 @@ vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hash
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SUM OF SQUARE NUMBERS (LC-633)
 
@@ -931,7 +963,11 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ 3SUM (LC-15)
 
@@ -1034,6 +1070,8 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 
 <br>
 <br>
+<br>
+<br>
 
 <br>
 
@@ -1126,7 +1164,11 @@ vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MERGE SORTED ARRAY (LC-88)
 
@@ -1242,6 +1284,8 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 
 <br>
 <br>
+<br>
+<br>
 
 <br>
 
@@ -1339,7 +1383,11 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SORT ARRAY BY PARITY (LC-905)
 
@@ -1427,6 +1475,8 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 
 <br>
 <br>
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): IS SUBSEQUENCE, match hua to dono aage, warna sirf j ──
 
@@ -1439,7 +1489,11 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ IS SUBSEQUENCE (LC-392)
 
@@ -1515,7 +1569,11 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1533,7 +1591,11 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ TRAPPING RAIN WATER (LC-42)
 
@@ -1689,7 +1751,11 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -1706,7 +1772,11 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ PALINDROMIC SUBSTRINGS (LC-647)
 

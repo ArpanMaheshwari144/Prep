@@ -238,7 +238,11 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ KTH LARGEST ELEMENT (LC-215, Medium)
 
@@ -323,7 +327,11 @@ int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ K CLOSEST POINTS TO ORIGIN (LC-973, Medium)
 
@@ -436,7 +444,11 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ TOP K FREQUENT ELEMENTS (LC-347, Medium)
 
@@ -550,6 +562,8 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: HEAP OF SIZE K / TOP-K  ────────────</b></p>
 
+<br>
+<br>
 <br>
 <br>
 
@@ -693,7 +707,11 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SORT NEARLY-SORTED (k-sorted) ARRAY
 
@@ -826,8 +844,8 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 
 <br>
 <br>
-
-████████████████████████████████
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): TWO-HEAPS (do team, dono top = beech ke border) ──
 
@@ -993,7 +1011,11 @@ public:
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MAX-heap + greedy (har round sabse zyada wala lagao) ──
 
@@ -1164,7 +1186,11 @@ string reorganizeString(string s) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MIN-heap + vis[] (lazy delete) ──
 

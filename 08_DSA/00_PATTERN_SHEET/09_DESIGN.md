@@ -29,7 +29,11 @@
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ DESIGN HASHMAP (LLD)
 
@@ -202,7 +206,11 @@ public:
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ DESIGN HASHSET (LLD)
 
@@ -353,6 +361,8 @@ public:
 
 <br>
 <br>
+<br>
+<br>
 
 
 #### ── AKELA SAWAAL (koi parivaar nahi): LRU (hashmap = KAHAN + doubly linked list = ORDER) ──
@@ -368,7 +378,11 @@ public:
 > ```
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ LRU CACHE (LC-146)
 

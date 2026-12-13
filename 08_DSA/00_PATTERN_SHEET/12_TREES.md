@@ -77,7 +77,11 @@
 > ```
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ 3 DFS TRAVERSALS (LC-144 / 94 / 145)
 
@@ -272,7 +276,11 @@ int maxDepth(TreeNode *root) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ INVERT TREE (LC-226)
 
@@ -358,7 +366,11 @@ TreeNode *invertTree(TreeNode *root) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SAME TREE (LC-100)
 
@@ -445,7 +457,11 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SUBTREE OF ANOTHER TREE (LC-572)
 
@@ -540,7 +556,11 @@ bool isSubtree(TreeNode *root, TreeNode *subRoot) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SYMMETRIC TREE (LC-101)
 
@@ -645,6 +665,8 @@ bool isSymmetric(TreeNode *root) {
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: RECURSE + COMBINE  ────────────</b></p>
 
+<br>
+<br>
 <br>
 <br>
 
@@ -777,7 +799,11 @@ int diameterOfBinaryTree(TreeNode *root) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MAX PATH SUM (LC-124, Hard)
 
@@ -910,7 +936,11 @@ int maxPathSum(TreeNode *root) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ BALANCED TREE (LC-110)
 
@@ -1022,7 +1052,11 @@ bool isBalanced(TreeNode *root) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ BUILD TREE from PREORDER + INORDER (LC-105)
 
@@ -1158,8 +1192,8 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 
 <br>
 <br>
-
-████████████████████████████████
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): search + BUBBLE-UP (jise dhundh rahe wo mila -> UPAR return; DONO taraf se mila = answer) ──
 
@@ -1271,7 +1305,11 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): carry-value DOWN + root-to-LEAF (target ghatao, LEAF pe check, combine = OR) ──
 
@@ -1490,7 +1528,11 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ RIGHT SIDE VIEW (LC-199)
 
@@ -1599,7 +1641,11 @@ vector<int> rightSideView(TreeNode *root) { // right se har level ka SIRF right-
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ ZIGZAG LEVEL ORDER (LC-103)
 
@@ -1712,7 +1758,11 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ MINIMUM DEPTH (LC-111)
 
@@ -1827,6 +1877,8 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 
 <br>
 <br>
+<br>
+<br>
 
 <br>
 
@@ -1936,7 +1988,11 @@ int kthSmallest(TreeNode *root, int k) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ VALIDATE BST (LC-98)
 
