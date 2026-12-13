@@ -402,7 +402,9 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar / pichhle hisse ke MEETING ROOMS ka bhai.
+upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
+- Yahan "kitne kamre". [6,10] aur [9,12] ek saath kab se kab tak chal rahi?
+- Har meeting ka shuru aur khatam alag pal maan ke number line pe likh: har pal pe kitni meeting chal rahi?
 
 </details>
 

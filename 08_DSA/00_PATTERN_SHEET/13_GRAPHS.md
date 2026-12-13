@@ -1781,7 +1781,9 @@ parent[i] == i sirf 0 aur 3 ka -> 2 group
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar / pichhle hisse ke CONNECTED COMPONENTS ka bhai.
+upar CONNECTED COMPONENTS se milta-julta (kitne group).
+- Wahan poora graph BFS se ghooma tha. Yahan edges ek-ek karke aa rahi: [0,1] aate hi 0 aur 1 ek group me kaise likhoge?
+- Phir [1,2] aaya: 2 kis leader ke neeche jaayega?
 
 </details>
 

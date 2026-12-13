@@ -370,7 +370,9 @@ time:    1   2   3   4
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar / pichhle hisse ke MERGE INTERVALS ka bhai.
+15 INTERVALS ke MERGE INTERVALS se milta-julta (sort + takraav dekhna), par yahan jodna nahi, hatana hai.
+- Merge me takraav pe dono ko jod diya tha. Yahan sort ke baad [1,2] aur [1,3] takraaye: kise rakhoge, kise hataoge?
+- Rakhne ka faisla kis cheez ko dekh ke karoge?
 
 </details>
 

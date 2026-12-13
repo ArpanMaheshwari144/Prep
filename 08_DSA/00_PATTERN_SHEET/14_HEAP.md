@@ -1047,7 +1047,9 @@ ans: "aab" -> "aba" · "aaab" -> ""
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar / pichhle hisse ke TOP K FREQUENT ka bhai.
+upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
+- "aab" me pehle ginti kar: a kitne, b kitne? Heap ke top pe kaun?
+- Har round sirf top wala nikaal ke lagaya to kya bigda?
 
 </details>
 

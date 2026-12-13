@@ -667,7 +667,9 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar / pichhle hisse ke MEETING ROOMS II ka bhai.
+15 INTERVALS ke MEETING ROOMS II se milta-julta (wahan shuru pe +1, khatam ke baad -1 likha tha).
+- Yahan booking [2, 5, 25] ke liye kis flight pe +25 likhoge, aur -25 kahan?
+- Saare + / - likhne ke baad har flight ki kul seats kaise nikaaloge?
 
 </details>
 

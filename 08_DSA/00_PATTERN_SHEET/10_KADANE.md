@@ -429,7 +429,9 @@ bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar / pichhle hisse ke MAX SUBARRAY ka bhai.
+upar MAX SUBARRAY (Kadane) se milta-julta.
+- Seedha Kadane [5, -3, 5] pe chala: kya aaya? Gol hone se kaunsa naya tukda ban sakta jo seedhe me nahi tha?
+- Wo gol tukda = poore array me se kya hata ke bana?
 
 </details>
 

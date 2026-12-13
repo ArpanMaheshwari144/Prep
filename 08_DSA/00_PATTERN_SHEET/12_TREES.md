@@ -698,7 +698,9 @@ bool isSymmetric(TreeNode *root) {
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar / pichhle hisse ke MAX DEPTH ka bhai.
+upar MAX DEPTH se milta-julta (neeche se height upar laana).
+- Max depth me har node ne apni height upar bheji. Yahan node 2 pe khade ho: 3 se 4 tak ka raasta kitna lamba, aur use kahan ginoge?
+- Node 2 upar kya bhejega: wo raasta, ya apni height?
 
 </details>
 

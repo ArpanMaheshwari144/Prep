@@ -1628,7 +1628,9 @@ LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badh
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar / pichhle hisse ke MIN WINDOW ka bhai.
+upar MIN WINDOW se milta-julta (dono me p ke akshar ginne hain), par iski apni trick.
+- Min window me window kabhi badi kabhi chhoti hoti thi. Yahan har window ki lambai kitni rahegi?
+- copy pe "cbaebabacd" me pehli window "cba" bana: agle kadam me kaunsa akshar nikla, kaunsa aaya, ginti kaise badli?
 
 </details>
 
