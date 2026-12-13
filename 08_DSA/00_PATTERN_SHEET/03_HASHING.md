@@ -71,30 +71,36 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do string bana, har akshar apne neeche wale ke saamne:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index:  0  1  2
-> s    :  a  a  b
-> t    :  x  x  x
+> s :  f  o  o
+> t :  b  a  r
 > ```
 >
-> **Sawaal:** s ka har akshar badal ke t banana hai. Ek akshar hamesha ek hi akshar banega, aur do alag akshar ek hi akshar nahi ban sakte. Yahi **ISOMORPHIC** hai: ek ka ek joda, dono taraf se. Kahin joda toota -> false.
-> Jawab false hona chahiye: index 2 pe b bhi x banna chahta hai, par x to index 0 pe hi a ka ho chuka.
+> **Aankh se dekh:** false. o pehle a bana, ab r banna chahta.
 >
-> **Chal, saath chalte hain.** Har index pe dekh, upar wala akshar aur neeche wala akshar pehle kisse jude the:
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **index 0:** a aur x dono pehli baar dikhe. Joda bana: a <-> x.
+> ```
+> i = 0   f aur b dono naye        -> joda f <-> b      jode: f-b
+> i = 1   o aur a dono naye        -> joda o <-> a      jode: f-b, o-a
+> i = 2   o phir aaya, neeche r    -> o pehle kiska tha?
+> ```
 >
-> **index 1:** a phir aaya. Iska joda x tha, aur neeche bhi x hai. Joda nahi toota.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. "akshar -> uska joda" kis DS me? Tere test "ab", "aa" pe sirf s ki taraf dekha to kuch pakda? Kitne chahiye?
+> 2. Joda pehle jaanchoge ya pehle likhoge? i = 2 pe pehle `o -> r` likh diya, phir milaya, to?
 >
-> **index 2:** b pehli baar dikha. Upar se dekho to iska koi purana joda nahi, sab theek lagta. Par neeche x hai: x pehle kiske saath juda tha?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har index pe do sawaal: s ka akshar pehle kisse juda tha, aur t ka akshar pehle kisse juda tha. Sirf s ki taraf dekhte to index 2 pe kuch nahi pakadta.
-> Aisa kaunsa DS jo "akshar -> uska joda" yaad rakhe, aur dono taraf dekhne ke liye kitne chahiye?
-> Aur joda pehle jaanchoge ya pehle likhoge? `"foo"`, `"bar"` ke index 2 (o, r) pe soch.
+> - **do map:** s -> t aur t -> s. "ab", "aa" pe sirf s -> t dekha to b -> a pe kuch nahi pakadta.
+> - **`count()` pehle:** seedha `mp1[x]` padha to khaali key ban jaati.
+> - **check pehle, save baad:** pehle `mp1[o] = r` likha to r se hi milega, clash chhup jaata.
+> - **(Arpan, 6-Nov)** "foo", "bar": f -> b, o -> a, phir o -> r = clash -> false.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -147,30 +153,36 @@ upar ISOMORPHIC ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye likh, s ke words ek-ek karke pattern ke akshar ke neeche:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index  :  0    1    2
-> pattern:  a    b
-> words  :  dog  cat  cat
+> pattern :  a    b    b    a
+> s       :  dog  cat  cat  dog
 > ```
 >
-> **Sawaal:** pattern ka har akshar hamesha ek hi word se juda ho, aur har word hamesha ek hi akshar se. Isomorphic jaisa, bas akshar <-> WORD. Kahin joda toota, ya akshar aur words ki ginti hi alag -> false.
-> Jawab false hona chahiye: pattern me 2 akshar, s me 3 words.
+> **Aankh se dekh:** true. a = dog, b = cat, kahin joda nahi toota.
 >
-> **Chal, saath chalte hain.** s se ek-ek word nikaal, aur pattern ke akshar ke saath joda dekh:
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **index 0:** a aur dog dono naye. Joda bana: a <-> dog.
+> ```
+> word dog   pattern[0] = a   dono naye   -> joda a <-> dog     jode: a-dog
+> word cat   pattern[1] = b   dono naye   -> joda b <-> cat     jode: a-dog, b-cat
+> word cat   pattern[2] = b   b pehle cat ka, word bhi cat  -> theek
+> ```
 >
-> **index 1:** b aur cat dono naye. Joda bana: b <-> cat.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. s se ek-ek word kaise nikaaloge? Aur pattern "abba" pe kaise chaloge, jisme space hi nahi?
+> 2. s me ek word aur hota ("dog cat cat dog fish"): wo kaise gina jaaye, aur ant me kis-kis ko milaoge?
 >
-> **index 2:** cat phir aaya. Par pattern me index 2 pe koi akshar hi nahi. `pattern[2]` padhne jaoge to? Aur koi joda toota nahi, to ant me true lautaoge?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har word pe wahi ISOMORPHIC wala sawaal: akshar pehle kisse juda tha, word pehle kisse juda tha. Bas ek nayi baat: words aur akshar ki ginti.
-> DS wahi upar wale. Par s se ek-ek word kaise nikaaloge (space pe todna hai)?
-> Aur words ki ginti kahan karoge ki index 2 wala extra cat bhi gina jaaye, aur ant me kis-kis ko milaoge?
+> - **ISOMORPHIC hi:** do map, char <-> word, wahi clash line.
+> - **`stringstream ss(s); ss >> word`:** words space pe toote. Pattern pe index `i` se chalo.
+> - **`j++` `if` ke bahar:** har word gino, extra bhi.
+> - **ant me `pattern.size() == j`:** warna extra word wala galat true.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -244,29 +256,33 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, target = 6:
+> **Arpan bhai, sab bhool ja. Copy pe likh:** target = 9
 >
 > ```
-> index:  0  1  2
-> nums :  3  2  4
+> nums :  2   7   11   15
 > ```
 >
-> **Sawaal:** do alag index dhoondh jin pe rakhe number milke target banayein, aur dono ke INDEX lautao (number nahi). Ek hi index do baar nahi le sakte.
-> Jawab `[1, 2]` hona chahiye: 2 + 4 = 6.
+> **Aankh se dekh:** 2 + 7 = 9 -> `[0, 1]`.
 >
-> **Chal, saath chalte hain.** Har index pe dekh, isko kitna aur chahiye aur wo peeche dikha ya nahi:
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **index 0:** 3. Ise bhi 3 chahiye. Peeche koi number nahi, aur khud ko nahi le sakte.
+> ```
+> i = 0   aaya 2   chahiye 9 - 2 = 7   peeche? koi nahi     -> 2 yaad rakh
+> i = 1   aaya 7   chahiye 2           peeche? kis index pe?
+> ```
 >
-> **index 1:** 2. Ise 4 chahiye. Peeche sirf 3 dikha. Nahi mila.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. "number" aur "uska index" dono rakhe, aur turant bata de: kaunsa DS?
+> 2. Tera test [3,3], t = 6: i = 0 pe 3 ko PEHLE yaad rakh liya, phir 3 dhoondha. Kya milta?
 >
-> **index 2:** 4. Ise 2 chahiye. 2 peeche dikha tha? Kis index pe?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har index pe ek hi sawaal: mujhe kitna chahiye, aur wo peeche kis index pe dikha.
-> Aisa kaunsa DS jo "number" aur "uska index" dono rakhe aur turant bata de?
-> Index 0 wale 3 ko khud bhi 3 hi chahiye tha: aaj wala number us DS me pehle daal diya, phir dhoondha, to kya milta?
+> - **map {value -> index}:** jawab me index chahiye, number nahi.
+> - **check pehle, daalo baad:** warna [3,3] pe i = 0 ka 3 khud se mil jaata -> `[0, 0]`.
+> - **`target - nums[i]`** dhoondho.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -320,32 +336,35 @@ vector<int> twoSum(vector<int> &nums, int target) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do string bana:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index:  0  1  2
-> s    :  a  b
-> t    :  a  b  b
+> s :  a n a g r a m
+> t :  n a g a r a m
 > ```
 >
-> **Sawaal:** kya t, s ka **ANAGRAM** hai: dono me wahi akshar, utni hi baar, bas kram alag ho sakta. true ya false.
-> Jawab false hona chahiye: s me b ek baar, t me do baar.
+> **Aankh se dekh:** true. Dono me a 3, n 1, g 1, r 1, m 1.
 >
-> **Chal, saath chalte hain.** Pehle s ke akshar gin, phir t ka har akshar us ginti me se kaat:
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **s ke baad:** a 1, b 1.
+> ```
+> s padha          -> a: 3   n: 1   g: 1   r: 1   m: 1
+> t ka n   kaata   -> n: 0
+> t ka a   kaata   -> a: 2   ... aise hi saare kaat
+> ```
 >
-> **t index 0:** a kata. a 0.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Ant me kya dhoondhoge? Tera test "aacc", "ccac" pe c kitna bachta, kis taraf? Sirf plus wale dekhe to pakda jaata?
+> 2. Tera test "a", "ab": ginti shuru karne se pehle hi kya dekh ke false bol sakte the?
 >
-> **t index 1:** b kata. b 0.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **t index 2:** b phir kata. b kitna hua, kis taraf gaya? Ant me sab 0 hona tha: sirf plus wale dhoondhte to ye pakda jaata?
+> - **map {akshar -> ginti}:** s pe ++, t pe --.
+> - **`!= 0`:** minus bhi gadbad hai.
+> - **lambai alag -> turant false.** Uske baad `< 0` pe hi false, teesra loop nahi chahiye.
 >
-> **Dekha?** Har akshar ka ek hi sawaal: s me kitni baar, t me kitni baar, barabar hua?
-> Aisa kaunsa DS jo "akshar" aur "uski ginti" dono rakhe?
-> Aur s me 2 akshar, t me 3: ginti shuru karne se pehle hi kya pata chal jaata?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -417,31 +436,34 @@ upar VALID ANAGRAM ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye words likh:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index:  0    1    2    3
-> words:  eat  tea  tan  ate
+> words :  eat   tea   tan   ate   nat   bat
 > ```
 >
-> **Sawaal:** jo words aapas me anagram hain (wahi akshar, utni hi baar, kram alag), unhe ek group me daal. Saare group lautao.
-> Jawab hona chahiye: `[eat, tea, ate] [tan]`.
+> **Aankh se dekh:** `[eat, tea, ate]  [tan, nat]  [bat]`
 >
-> **Chal, saath chalte hain.** Har word pe dekh, ye kis group ka hai:
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **index 0:** eat. Pehla word, apna group: [eat].
+> ```
+> eat   akshar kram se: a e t   -> naya group "aet":  [eat]
+> tea   akshar kram se: a e t   -> wahi group:        [eat, tea]
+> tan   akshar kram se: ?
+> ```
 >
-> **index 1:** tea. Akshar t, e, a: eat wale hi, bas kram alag. Same group: [eat, tea].
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. "pehchaan" aur "us group ke words" dono kis DS me?
+> 2. Pehchaan banate waqt word ko hi sort kar diya, to group me kya jaayega: tea ya aet?
 >
-> **index 2:** tan. t, a, n: n naya. Naya group: [tan].
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **index 3:** ate. Ye eat wale group me jaayega. Par har group se ek-ek karke milaye bina ye turant kaise pata chale? eat, tea, ate teeno ko aisa kya bana sakte ho jo teeno ka EK jaisa dikhe, aur tan ka alag?
+> - **map {sorted word -> words ki list}:** same key = same group.
+> - **`string key = it;` phir `sort(key)`:** copy pe sort karo, asli word group me jaaye.
+> - ant me map ki har list = ek group.
 >
-> **Dekha?** Har word pe ek hi sawaal: iski pehchaan kya, aur us pehchaan wala group pehle se hai?
-> Aisa kaunsa DS jo "pehchaan" aur "us group ke words" dono rakhe?
-> Pehchaan banate waqt word ko hi badal diya to group me kya jaayega, tea ya kuch aur?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -512,31 +534,36 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, k = 3:
+> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3
 >
 > ```
-> index:  0  1  2
-> nums :  1  2  3
+> nums :  1   2   3
 > ```
 >
-> **Sawaal:** lagaataar indexon ka subarray jiska jod k ho. Aise kitne subarray? Minus number bhi aa sakte, isliye SW nahi.
-> Jawab 2 hona chahiye: `[1, 2]` (index 0-1) aur `[3]` (index 2).
+> **Aankh se dekh:** 2 subarray: `[1, 2]` aur `[3]`.
 >
-> **Chal, saath chalte hain. Shuru se jod likhta ja:**
+> **Ab code ki tarah ek-ek karke chal (shuru se jod likhta ja):**
 >
-> **index 0:** jod 1. Abhi koi subarray k nahi bana.
+> ```
+> i = 0   jod 1                    k abhi nahi
+> i = 1   jod 3   = k              [1, 2] mila; peeche kuch nahi chhoda = peeche ka jod 0
+> i = 2   jod 6   [3] bhi k        6 me se peeche ka kitna chhoda? wo jod kab aaya tha?
+> ```
 >
-> **index 1:** jod 1 + 2 = 3. Arre, 3 = k! Subarray `[1, 2]` mil gaya.
-> Ye shuru se poora ka poora hai, yaani peeche kuch nahi chhoda: peeche ka jod **0** tha, tabhi poora 3 bana.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye sawaal copy pe likh:
+> 1. "peeche ka jod" aur "wo kitni baar aaya" kis DS me? i = 1 wala 0 usme kaise aayega?
+> 2. Dhoondhoge `sum - k` ya `k - sum`? i = 2 pe dono nikaal ke dekh.
 >
-> **index 2:** jod 6. Ab `[3]` ka jod bhi k hai.
-> Poore 6 me se peeche kitna chhodna pada ki 3 bache? Wo jod pehle kabhi aaya tha? Kis index pe?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har index pe ek hi sawaal: abhi ke jod me se peeche ka kaunsa jod chhodein ki k bache, aur wo peeche kitni baar aaya.
-> Count nikaalna hai, to aisa kaunsa DS jo "jod" aur "wo kitni baar aaya" dono rakh le?
-> Index 1 wala **0** bhi us DS me kaise aayega, ye bhi soch.
+> - **map {jod -> kitni baar}**, `count += mp[sum - k]`, phir `mp[sum]++`.
+> - **`mp[0] = 1`:** shuru se hi jod k ho (i = 1) to peeche ka 0 chahiye.
+> - **`sum - k`:** 6 - 3 = 3 = i = 1 ka jod. `k - sum` = -3, kabhi nahi milta.
+> - minus number aa sakte, isliye SW nahi.
+> - **(Arpan, 9-Jun)** "3 - (3 - k) = k, bas yahi dhoondhna hai".
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -609,32 +636,35 @@ upar SUBARRAY SUM = K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, k = 3:
+> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3 (tera 13-Dec wala)
 >
 > ```
-> index:  0   1  2   3
-> nums :  1  -1  5  -2
+> nums :  1   -1   5   -2   3
 > ```
 >
-> **Sawaal:** lagaatar indexon ka subarray jiska jod theek k ho, aur jo sabse LAMBA ho. Uski lambai lautao, na mile to 0.
-> Jawab 4 hona chahiye: `[1, -1, 5, -2]` (index 0-3). `[5, -2]` (index 2-3) bhi 3 hai, par lambai sirf 2.
+> **Aankh se dekh:** 4. `[1, -1, 5, -2]`. (`[5, -2]` bhi 3 hai, par lambai 2.)
 >
-> **Chal, saath chalte hain. Shuru se jod likhta ja:**
+> **Ab code ki tarah ek-ek karke chal (shuru se jod likhta ja):**
 >
-> **index 0:** jod 1.
+> ```
+> i = 0   jod 1
+> i = 1   jod 0        0 pehle bhi tha (shuru se pehle)
+> i = 2   jod 5
+> i = 3   jod 3 = k    3 - 3 = 0 -> kaunsa 0? shuru se pehle wala: lambai 4 · i = 1 wala: lambai 2
+> ```
 >
-> **index 1:** jod 1 + (-1) = 0. Jod phir 0 ho gaya, jaisa shuru se pehle tha.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Map me jod ke saath kya rakhoge ki lambai nikle? Ek jod do baar aaye to pehla rakhoge ya baad wala?
+> 2. "Shuru se pehle" wala 0 kis index pe maanoge ki i = 3 pe lambai theek 4 aaye?
 >
-> **index 2:** jod 5. Abhi koi subarray k nahi bana.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **index 3:** jod 3 = k! Shuru se yahan tak `[1, -1, 5, -2]`, lambai 4. Par `[5, -2]` bhi 3 hai, lambai 2.
-> Dono me peeche ka jod **0** chhoda: ek me shuru se pehle wala 0, doosre me index 1 wala 0. Sabse lamba chahiye to kaunsa 0 yaad rakhna tha? Aur "shuru se pehle" wala 0 kis index pe maanoge ki lambai theek 4 aaye?
+> - **map {jod -> PEHLA index}:** `if (!mp.count(sum)) mp[sum] = i;` baad wala likha to tukda chhota.
+> - **`mp[0] = -1`:** 3 - (-1) = 4. (Arpan, 13-Dec: `mp[0] = 0` rakha to 3 - 0 = 3, galat.)
+> - **lambai `i - mp[sum - k]`:** +1 nahi, wo index tukde me nahi.
 >
-> **Dekha?** Har index pe wahi SUBARRAY SUM wala sawaal: abhi ke jod me se peeche ka kaunsa jod chhodein ki k bache. Bas ab ginti nahi, LAMBAI chahiye.
-> To DS me jod ke saath aisa kya rakhoge jisse lambai nikle?
-> Ek jod do baar aaye (index 1 wala 0) to pehla rakhoge ya baad wala? Aur lambai nikaalte waqt wo peeche wala index tukde me aata hai ya nahi?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -724,37 +754,37 @@ upar SUBARRAY SUM = K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, k = 3:
+> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3
 >
 > ```
-> index:  0  1  2  3  4
-> nums :  1  2  3  4  5
+> nums :  1   2   3   4   5
 > ```
 >
-> **Sawaal:** kitni jodi (i < j, pehla left wala) aisi hain jinka JOD k se poora kat jaaye (bachta 0). Jodi gino, number nahi.
-> Jawab 4 hona chahiye: 1 + 2, 1 + 5, 2 + 4, 4 + 5 (index 0-1, 0-4, 1-3, 3-4).
+> **Aankh se dekh:** 4 jodi: 1 + 2, 1 + 5, 2 + 4, 4 + 5.
 >
-> **MATHS (pattern nahi, pehle se pata):** C++ me minus ka `%` minus aata: `-1 % 3 = -1`. Fix: `(x % k + k) % k` -> `(-1 + 3) % 3 = 2`.
-> Aur remainder 0 ka partner bhi 0 hi: `(k - rem) % k` -> `(3 - 0) % 3 = 0`.
+> **MATHS (pattern nahi, pehle se pata):** C++ me `-1 % 3 = -1`. Fix: `(x % k + k) % k`.
 >
-> **Chal, saath chalte hain.** Har index pe dekh, peeche ke kaun-kaun is number ke saath milke k se kat-te hain:
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **index 0:** 1. Peeche koi nahi.
+> ```
+> i = 0   aaya 1   bacha 1   partner ka bacha 2 chahiye   peeche? koi nahi
+> i = 1   aaya 2   bacha 2   partner ka bacha 1 -> peeche 1 tha -> count 1
+> i = 2   aaya 3   bacha 0   partner ka bacha?  3 - 0 = 3, par bacha 3 hota hi nahi
+> ```
 >
-> **index 1:** 2. 1 + 2 = 3, kat gaya. Pehli jodi, count 1.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. "bacha" aur "wo kitni baar aaya" kis DS me? i = 4 pe 5 ke do partner (1 aur 4) ek saath kaise gine?
+> 2. Bacha 0 ka partner kahan? Ek hi formula se 1 ka partner 2 aur 3 ka 0 kaise niklega?
 >
-> **index 2:** 3. 3 + 1 = 4, 3 + 2 = 5, koi nahi kata. 3 ko aisa partner chahiye jo khud bhi 3 se poora kat-ta ho.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **index 3:** 4. 4 + 2 = 6 kata; 4 + 1 aur 4 + 3 nahi. count 2.
+> - **map {bacha -> kitne aaye}:** `count += mp[(k - rem) % k]`, phir `mp[rem]++`.
+> - **`(k - rem) % k`:** rem 0 ka partner bhi 0.
+> - **`long long count`**, aur `mp[0]` pehle se mat bharo (wo subarray sum wala hai).
+> - **(Arpan, 31-Aug)** "1 % 3 = 1 ... 3 - 1 = 2, kya map me 2 hai".
 >
-> **index 4:** 5. 5 + 1 = 6 aur 5 + 4 = 9, dono kate. count 4.
-> 1 aur 4 alag number hain, par dono 5 ke partner bane. Dono ko 3 se bhaag de: kya SAME bachta hai? Aur 5 ka bachta kitna tha?
->
-> **Dekha?** Har index pe ek hi sawaal: peeche aise kitne number aaye jo isse milke k se kat jaayein. Partner ek number nahi, bahut saare, par sab me ek cheez same.
-> Aisa kaunsa DS jo "wo same cheez" aur "wo kitni baar aayi" dono rakhe?
-> Index 2 wale 3 (jo khud kat jaata) ka partner DS ki kis jagah dhoondhoge? Aur minus number (MATHS line) kis jagah jaayega?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -849,32 +879,36 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> index:  0  1  2  3
-> nums :  1  0  1  2
+> nums :  100   4   200   1   3   2
 > ```
 >
-> **Sawaal:** **CHAIN** = lagaatar numbers (x, x+1, x+2, ...), array me kahin bhi pade hon, kram se fark nahi. Sabse lambi chain kitni lambi? Sort nahi karna.
-> Jawab 3 hona chahiye: 0, 1, 2.
+> **Aankh se dekh:** 4. Chain 1, 2, 3, 4. (100, 200 akele.)
 >
-> **Chal, saath chalte hain.** Har index ke number se chain gin: aage wala number hai? uske aage?
+> **Ab code ki tarah ek-ek karke chal (har number se aage gin):**
 >
-> **index 0:** 1. 2 hai, 3 nahi. Chain 1, 2 = 2. Par 0 bhi to hai, asli chain 1 se shuru nahi hoti.
+> ```
+> 100   101 hai? nahi            -> chain 1
+> 4     5 hai? nahi              -> chain 1   (4 to 1, 2, 3, 4 ka aakhri tha)
+> 200   201 hai? nahi            -> chain 1
+> 1     2 hai, 3 hai, 4 hai      -> chain 4
+> ```
 >
-> **index 1:** 0. 1 hai, 2 hai, 3 nahi. Chain 0, 1, 2 = 3.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Kaise pata chale ki number chain ka SHURU hai, beech ka nahi? (1 aur 4 me kya alag?)
+> 2. "Hai ya nahi" kis DS se dekhoge? Tera test [1,2,0,1] me 1 do baar: ghoomoge kis pe ki dobara na gine?
 >
-> **index 2:** 1 phir aaya. Phir se 1, 2 gina. Ye kaam to pehle ho chuka.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **index 3:** 2. 3 nahi. Chain 1.
-> 1 aur 2 se ginna bekaar tha, sirf 0 se kaam ka. 0 me aisa kya alag hai jo 1 aur 2 me nahi?
+> - **set:** O(1) "hai?", duplicate apne aap hat jaate.
+> - **START tabhi jab `num - 1` set me NAHI.** (Arpan, 11-Jun: "if (num-1) set mei nahi to ye start")
+> - **set pe ghoomo, nums pe nahi:** warna dohraaya 1 dobara START.
+> - har START pe `count = 1` naye sire se (11-Jun bug: count reset nahi kiya tha). Khaali array -> 0.
 >
-> **Dekha?** Har number pe ek hi sawaal: ye chain ka SHURU hai ya beech ka, aur "x hai?" turant kaise pata chale.
-> Aisa kaunsa DS jo "hai ya nahi" turant bataye, aur 1 jaisa dohraaya number ek hi baar rakhe?
-> Phir ghoomoge kis pe: nums pe ya us DS pe? Index 2 wala 1 yaad kar.
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -952,33 +986,35 @@ int longestConsecutive(vector<int> &nums) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana (n = 5):
+> **Arpan bhai, sab bhool ja. Copy pe likh:** (tera 21-Jul wala)
 >
 > ```
-> index:  0  1  2  3  4
-> nums :  1  1  2  2  2
+> nums :  3   2   3
 > ```
 >
-> **Sawaal:** **MAJORITY** = wo number jo aadhe se ZYADA baar aaye (n/2 se zyada). Hamesha ek hota hai, wahi lautao. Map se ho jaata, par yahan O(1) jagah me karna hai.
-> Jawab 2 hona chahiye: 2 teen baar aaya, 3 > 5/2.
+> **Aankh se dekh:** 3 (do baar, n = 3 me aadhe se zyada).
 >
-> **Chal, saath chalte hain.** Ek candidate pakad aur uske vote gin: same number aaya to vote +1, alag aaya to ek vote kata:
+> **Ab code ki tarah ek-ek karke chal (candidate pakad, vote gin):**
 >
-> **index 0:** 1. Candidate 1, vote 1.
+> ```
+> i = 0   aaya 3   candidate 3, vote 1
+> i = 1   aaya 2   alag -> ek vote kata, vote 0
+> i = 2   aaya 3   candidate ab kaun? vote kitna?
+> ```
 >
-> **index 1:** 1. Same, vote 2.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Vote 0 hua tab kya karoge? Naya candidate vote 0 se shuru kare ya 1 se?
+> 2. Map nahi lena (O(1) jagah). Kitne variable kaafi hain?
 >
-> **index 2:** 2. Alag, ek vote kata. Vote 1.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **index 3:** 2. Alag, phir kata. Vote 0. Candidate 1 ke paas ab koi vote nahi.
+> - **do variable:** `candidate`, `count`. Same -> ++, alag -> --.
+> - **0 pe naya candidate, `count = 1`:** wo khud ek baar aa chuka.
+> - **kyun chalta:** majority > n/2, do-do alag kaat-te jao, wahi bachega.
+> - **(Arpan, 21-Jul)** `[3,2,3]` pe 2 aaya tha: naye candidate ka count 0 chhoda, phir -1 me gaya.
 >
-> **index 4:** 2. Aise hi kaat-te raho to vote -1, aur candidate ab bhi 1. Par majority to 2 hai! Vote 0 hua tha, tab kya karna tha?
->
-> **Dekha?** Har index pe ek hi sawaal: ye candidate ke saath hai ya khilaaf, aur candidate ke vote bache ya khatam.
-> Map nahi, to kitne variable kaafi hain?
-> Vote 0 pe purane candidate ka kya karoge, aur agla candidate kaun?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1047,30 +1083,36 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana (n = 3, har value 1 se 3 ke beech):
+> **Arpan bhai, sab bhool ja. Copy pe likh:** n = 8, har value 1 se 8
 >
 > ```
-> index:  0  1  2
-> nums :  2  1  2
+> index :  0  1  2  3  4  5  6  7
+> nums  :  4  3  2  7  8  2  3  1
 > ```
 >
-> **Sawaal:** 1 se n tak ke jo number array me KAHIN nahi aaye, wo sab lautao. Extra map nahi le sakte (O(1) jagah).
-> Jawab `[3]` hona chahiye: 1 aur 2 hain, 3 kahin nahi.
+> **Aankh se dekh:** `[5, 6]`. 5 aur 6 kahin nahi.
 >
-> **Chal, saath chalte hain.** Map nahi hai, par dekh: index 0, 1, 2 hain aur value 1, 2, 3. Har value ke liye array me apna ek index hai (value 1 -> index 0, value 2 -> index 1, value 3 -> index 2).
+> **Ab code ki tarah ek-ek karke chal (value ka ghar = index value - 1):**
 >
-> **index 0:** value 2. Iska apna index 1. Wahan likhna hai "2 aaya tha". Par index 1 pe to 1 baitha hai, wo bhi abhi padhna hai. Number mitaye bina wahan nishaan kaise lagaoge?
+> ```
+> i = 0   value 4    ghar index 3 -> nishaan: minus     nums: 4  3  2 -7  8  2  3  1
+> i = 1   value 3    ghar index 2 -> nishaan: minus     nums: 4  3 -2 -7  8  2  3  1
+> i = 2   padha -2   asli value kya? ghar kaunsa?
+> ```
 >
-> **index 1:** yahan wahi number hai jis pe abhi nishaan laga. Seedha padha to value sahi aayegi? Asli value kaise nikaaloge?
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Index 2 pe -2 padha. Usse ghar kaise nikaaloge?
+> 2. i = 5 pe 2 phir aayega, ghar pe phir minus lagaya to nishaan bacha?
 >
-> **index 2:** value 2 phir aaya. Index 1 pe nishaan pehle se laga hai. Dobara lagaya to nishaan bacha rahega?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ant me:** jis index pe nishaan nahi laga (index 2), uski value (index + 1 = 3) kabhi aayi hi nahi.
+> - **array khud DS:** minus = "ye value aayi thi" ka nishaan, number mitta nahi.
+> - **`index = abs(nums[i]) - 1`:** value pehle hi minus ho chuki ho sakti.
+> - **`if (nums[index] > 0)`:** dohraaya number nishaan wapas plus na kare.
+> - ant me jo index plus bacha -> `i + 1` gayab (index 4, 5 -> 5, 6).
 >
-> **Dekha?** Har index pe ek hi sawaal: is value ka apna index kaunsa, aur wahan "aaya tha" ka nishaan kaise lagaun ki number na mite.
-> Alag DS nahi, array khud hi DS hai. Nishaan aisa kaunsa ho ki index 1 pe padhte waqt asli value bhi mil jaaye, aur index 2 pe dobara aane se nishaan na bigde?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1278,34 +1320,41 @@ kul alert = 1
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye lines ek ke neeche ek likh:
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> line 0:  a 500 error
-> line 1:  b 500 error
-> line 2:  a 500 error
-> line 3:  a 500 error
+> line 0:  s1 500 error
+> line 1:  s2 200 success
+> line 2:  s1 500 error
+> line 3:  s3 500 error
+> line 4:  s1 500 error
 > ```
 >
-> **Sawaal:** kisi server ke **LAGAATAAR** 3 error = ek alert (phir us server ki ginti nayi). Beech me us server ka success aaya to silsila toota. Doosre server ki lines beech me aayein to is server ka silsila nahi tootta. Kul alert gino.
-> Jawab 1 hona chahiye: line 0, 2, 3 = a ke 3 lagaatar error.
+> **Aankh se dekh:** 1 alert (s1 ke line 0, 2, 4; s2, s3 ne s1 ko nahi toda).
 >
-> **Chal, saath chalte hain.** Har line ko space pe 3 tukde me tod (server, code, msg), aur gin kis server ke kitne lagaatar error:
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **line 0:** a ka error. a: 1.
+> ```
+> line 0   s1 error     s1: 1
+> line 1   s2 success   s2: 0        s1 ab bhi 1
+> line 2   s1 error     s1: 2
+> line 3   s3 error     s3: 1        s1 ab bhi 2
+> line 4   s1 error     s1: 3 -> alert, kul 1
+> ```
 >
-> **line 1:** b ka error. b: 1. b ki line a ko nahi todti, a ab bhi 1.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. "server" aur "uski lagaatar ginti" kis DS me?
+> 2. Alert ke baad s1 ki ginti kya? Aur s1 ka success aaye (ginti 2 pe) to ek ghataoge ya kuch aur?
 >
-> **line 2:** a ka error. a: 2.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **line 3:** a ka error. a: 3 -> alert! Kul 1.
-> Ab a ka ek aur error aaye to kya wo bhi alert? a ki ginti ab kitni honi chahiye?
+> - **map {server -> lagaatar error}:** beech me doosre server aate, ek ginti nahi chalegi.
+> - **`ss >> server >> code >> msg`:** space pe 3 tukde.
+> - **alert ke baad `= 0`:** warna 6 error pe 2 ki jagah 4 alert.
+> - **success pe `= 0`, `--` nahi:** lagaatar toota, ghata nahi.
 >
-> **Dekha?** Har line pe ek hi sawaal: KIS server ke lagaatar kitne error chal rahe. Ek hi ginti nahi chalegi, b beech me aa gaya.
-> Aisa kaunsa DS jo "server" aur "uski lagaatar ginti" dono rakhe?
-> Aur beech me a ka success aata (ginti 2 pe) to ginti ek kam karoge ya kuch aur? Line 3 ke alert ke baad ginti ka kya?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1371,31 +1420,37 @@ upar SERVER ERROR STREAK ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye lines likh (naam, subject, marks, comma se alag):
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> line 0:  zoya,eng,20
-> line 1:  amit,eng,30
-> line 2:  zoya,sci,5
+> line 0:  ravi,maths,40
+> line 1:  priya,maths,55
+> line 2:  ravi,sci,35
+> line 3:  priya,sci,30
 > ```
 >
-> **Sawaal:** har student ke saare subject ke marks jod ke kul nikaal, aur naam ALPHABET kram me lautao.
-> Jawab hona chahiye: amit 30, zoya 25.
+> **Aankh se dekh:** priya 85, ravi 75 (naam alphabet kram me).
 >
-> **Chal, saath chalte hain.** Har line ko comma pe 3 tukde me tod, aur naam ka kul jodta ja:
+> **Ab code ki tarah ek-ek karke chal:**
 >
-> **line 0:** zoya, eng, "20". "20" abhi string hai, number banana padega. zoya 20.
+> ```
+> line 0   tukde: ravi | maths | "40"     ravi: 40
+> line 1   tukde: priya | maths | "55"    priya: 55
+> line 2   tukde: ravi | sci | "35"       ravi: ?
+> ```
 >
-> **line 1:** amit, eng, 30. amit 30.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. Line comma pe kaise todoge? `ss >> name` kis pe rukta, aur "40" string ka kya karoge?
+> 2. ravi pehle aaya, par jawab me priya pehle chahiye. Ye kram kaun lagayega?
 >
-> **line 2:** zoya phir aaya: 20 + 5 = 25.
-> Ant me alphabet kram chahiye: amit pehle, zoya baad. Par aaye the zoya pehle. Ye kram khud kaun lagayega?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har line pe ek hi sawaal: ye kiske marks, aur uska ab tak ka kul.
-> Aisa kaunsa DS jo "naam" aur "kul" dono rakhe, aur naam khud alphabet kram me rakhe?
-> Aur line todte waqt `ss >> name` kis cheez pe rukta, is line me wo hai bhi?
+> - **`getline(ss, name, ',')`:** comma tak padho. `>>` sirf space pe rukta.
+> - **`stoi(marks)`:** string -> number.
+> - **`map` (unordered nahi):** naam khud alphabet kram me. `mp[name] += t`.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1465,30 +1520,37 @@ upar CSV MARKS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do time likh (24 ghante ki ghadi):
+> **Arpan bhai, sab bhool ja. Copy pe likh:**
 >
 > ```
-> start:  22:30
-> end  :  01:15
+> start :  22:30
+> end   :  01:15
 > ```
 >
-> **Sawaal:** shift start se end tak kitne minute ki? Shift raat 12 ke paar bhi ja sakti hai.
-> Jawab 165 hona chahiye: 22:30 se 24:00 = 90, 00:00 se 01:15 = 75.
+> **Aankh se dekh:** 165. (22:30 -> 24:00 = 90, 00:00 -> 01:15 = 75)
 >
-> **MATHS (pattern nahi, pehle se pata):** "HH:MM" -> minute = HH * 60 + MM ("02:10" -> 130). Din me 24 * 60 = 1440 minute.
+> **MATHS (pattern nahi, pehle se pata):** "HH:MM" -> HH * 60 + MM. Din me 24 * 60 = 1440 minute.
 >
-> **Chal, saath chalte hain.** Dono time ko ':' pe tod, minute bana, phir ghata:
+> **Ab code ki tarah ek-ek karke chal (':' pe tod, minute bana, ghata):**
 >
-> **start:** 22 aur 30 -> 22 * 60 + 30 = 1350.
+> ```
+> start   22 | 30   -> 1350
+> end     01 | 15   -> 75
+> end - start       -> 75 - 1350 = -1275 ?   ghadi pe to 165
+> ```
 >
-> **end:** 01 aur 15 -> 75.
+> **Pattern aaya?** Haan -> seedha code likh.
+> Nahi -> ye do sawaal copy pe likh:
+> 1. -1275 aur 165 me farak kitna? Wo number kahan dekha?
+> 2. Jo jodoge, wahi tere test "09:00", "17:30" pe bhi jod ke dekh: 510 aaya? Ek hi line me dono case kaise?
 >
-> **end - start:** 75 - 1350 = -1275. Minus! Ghadi pe gin ke 165 aata. -1275 aur 165 me farak kitna, wo number kahan dekha?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har shift pe ek hi sawaal: dono ka minute farak, aur raat 12 paar hui to ek din ka hisaab.
-> Jo minus ko theek kare, wahi `"10:00"`, `"10:00"` pe jod ke dekh: 0 aana chahiye, kya aaya? Ek hi line me dono case (raat paar aur seedha din) kaise sambhaloge?
+> - **`getline(ss, HH, ':')`**, phir `stoi(HH) * 60 + stoi(MM)`.
+> - **`(mins2 - mins1 + 1440) % 1440`:** minus pe ek din jodo, `%` seedhe case ka extra din hatata.
+> - **(Arpan, 6-Nov)** "-12 + 12 ... mod" Caesar wala hi. Ghadi 24 ghante ki, isliye 1440.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
