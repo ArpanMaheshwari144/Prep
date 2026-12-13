@@ -120,29 +120,40 @@ upar MOVE ZEROES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana (sorted hai, isliye dohra number hamesha bagal me):
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (tera pehla test)
 >
 > ```
-> index:  0  1  2
-> nums :  1  1  2
+> index :  0   1   2
+> nums  :  1   1   2
 > ```
 >
-> **Sawaal:** har number sirf EK baar rakhna hai, array ke shuru wale index me, isi array me. Kitne alag number bache (k), wo lautao. k ke baad wale index me kuch bhi pada rahe, farak nahi.
-> Jawab k = 2 hona chahiye, aur shuru ke do index `[1, 2]`.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Ek ungli se har index padhta ja, aur yaad rakh pichhla unique number kahan baitha hai.
+> ```
+> unique: 1, 2   ->  k = 2,  shuru ke do index [1, 2]
+> ```
 >
-> **index 0:** 1. Pehla number khud unique hai, aur apni jagah (index 0) pe hi theek baitha hai.
+> **▸ CODE KI TARAH CHAL**
 >
-> **index 1:** phir 1. Pichhla unique bhi 1 tha, same. Dohra hai, chhod.
+> ```
+> i = 0   aaya 1   pehla, apni jagah theek          rakhe: 1
+> i = 1   aaya 1   pichhle unique jaisa ? haan      -> chhod
+> i = 2   aaya 2   pichhle se alag ? haan           -> kis index pe baithega?
+> ```
 >
-> **index 2:** 2. Pichhle unique (1, index 0 pe) se alag, naya mila. Ise kis index pe baithna hai: jahan pichhla unique baitha hai wahan, ya uske agle pe?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Ek ungli padh rahi hai. "Pichhla unique kahan baitha" kaun pakde rakhega?
+> 2. 2 ko index 0 pe likha to pehla 1 kahan gaya? Pehle likhoge ya pehle aage badhoge? Aur ant me ginti kya lautaoge?
 >
-> **Dekha?** Har index pe ek hi sawaal: ye pichhle unique se alag hai?
-> Ek ungli padh rahi hai, to "pichhla unique kahan baitha" kaun pakde rakhega?
-> MOVE ZEROES wala kram (pehle likho, phir ungli aage) yahan chala ke dekh: 2 index 0 pe likha gaya to pehla 1 kahan gaya? Aur ant me wo ungli kis index pe khadi hai, aur unique kitne hain: wahi lauta diya to?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **do ungli:** `slow` = pichhle unique ka index, `fast` = padhne wali.
+> - **naya mila to pehle `slow++`, phir likho:** Move Zeroes se ULTA. Pehle likhta to 1 mit jaata.
+> - **`return slow + 1`:** slow index hai, ginti nahi.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
