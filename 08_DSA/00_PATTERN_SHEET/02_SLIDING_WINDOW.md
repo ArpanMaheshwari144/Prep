@@ -125,15 +125,21 @@ kyun: "abc" me teeno alag = 3; agla a aate hi repeat, isse lamba koi substring n
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s :  a  b  c  a  b  c  b  b
 > ```
 >
-> **Aankh se dekh:** 3. `"abc"`, koi akshar do baar nahi.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 3  ->  "abc", koi akshar do baar nahi
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > j = 0..2   a b c       sab alag                      lambai 3
@@ -141,8 +147,7 @@ kyun: "abc" me teeno alag = 3; agla a aate hi repeat, isse lamba koi substring n
 > j = 6      b aaya      "abcb"  b do baar   -> left se a nikla: "bcb"   b abhi bhi do baar
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. j = 6 pe ek nikaal ke ruk gaya to `"bcb"` ki lambai likhi jaati: left se kab TAK nikaaloge, aur lambai kab likhoge?
 > 2. Window me kaun akshar kitni baar hai, ye kis DS me rakhoge?
 >
@@ -207,15 +212,21 @@ upar NO-REPEAT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 2
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k = 2)
 >
 > ```
 > s :  A  B  A  B
 > ```
 >
-> **Aankh se dekh:** 4. Do B ko A bana do -> `"AAAA"`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 4  ->  do B ko A bana do: "AAAA"
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > j = 0   "A"      lambai 1   sabse zyada wala 1 (A)   badalne 0
@@ -224,8 +235,7 @@ upar NO-REPEAT ka bhai.
 > j = 3   "ABAB"   lambai 4   sabse zyada wala 2       badalne ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har j pe gin-gin ke nahi: lambai aur sabse zyada wala, in do se "kitne badalne" seedha kaise niklega?
 > 2. Har akshar ki ginti kahan rakhoge, aur "sabse zyada wala" har j pe kaise update hoga?
 >
@@ -310,23 +320,28 @@ upar NO-REPEAT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 2
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k = 2)
 >
 > ```
 > nums :  1  1  1  0  0  0  1  1  1  1  0
 > ```
 >
-> **Aankh se dekh:** 6. `[0, 0, 1, 1, 1, 1]` (index 4-9), do zero palte.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 6  ->  [0, 0, 1, 1, 1, 1] (index 4-9), do zero palte
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > j = 0..4   1 1 1 0 0   zero 2 = k, chalega          lambai 5
 > j = 5      0 aaya      zero 3 > k   -> left se 1 nikla, 1 nikla, 1 nikla ... zero abhi bhi 3
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. j = 5 pe teen 1 nikle, zero ki ginti ghati? Left se kab TAK nikaaloge, aur ginti kab ghategi?
 > 2. Window ke liye map chahiye, ya ek ginti kaafi?
 >
@@ -401,15 +416,21 @@ upar NO-REPEAT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** (har number = ped ke fal ka TYPE, 2 tokri)
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (har number = ped ke fal ka TYPE, 2 tokri)
 >
 > ```
 > fruits :  1  2  1
 > ```
 >
-> **Aankh se dekh:** 3. Teeno ped, sirf type 1 aur 2.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 3  ->  teeno ped, sirf type 1 aur 2
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > j = 0   1   tokri: 1 ek baar           alag type 1
@@ -417,8 +438,7 @@ upar NO-REPEAT ka bhai.
 > j = 2   1   tokri: 1 do baar, 2 ek     alag type ?   lambai 3
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Type aur uski ginti dono rakhe, aur "kitne ALAG type" seedha bata de: kaunsa DS?
 > 2. j = 2 pe 1 do baar aaya par type 2 hi rahe: window kharab kab maanoge, ginti se ya alag type se?
 >
@@ -484,33 +504,40 @@ upar FRUIT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh, k = 2:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k = 2)
 >
 > ```
 > index:  0  1  2  3  4
 > s    :  e  c  e  b  a
 > ```
 >
-> **Sawaal:** sabse lamba lagaataar substring jisme zyada se zyada k ALAG akshar hon (ek akshar kitni bhi baar aa sakta). Jawab = uski lambai.
-> Jawab 3 hona chahiye: `"ece"` (index 0-2), sirf e aur c.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Window dekhta ja, aur usme har akshar kitni baar.
+> ```
+> 3  ->  "ece" (index 0-2), sirf e aur c
+> ```
 >
-> **index 0:** e. 1 alag. Lambai 1.
+> **▸ CODE KI TARAH CHAL**
 >
-> **index 1:** c. e, c = 2 alag. Lambai 2.
+> ```
+> index 0..2   e c e   e 2 baar, c 1   2 alag            lambai 3
+> index 3      b       e, c, b = 3 alag, kharab  -> left se e nikla (e: 1), abhi bhi 3 alag
+>                      left se c nikla, c ki ginti 0  -> ab alag kitne?
+> ```
 >
-> **index 2:** e. e 2 baar, c 1. Abhi bhi 2 alag. Lambai 3.
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. c ki ginti 0 hui. c wali entry padi rahi to alag kitne gine jaayenge?
+> 2. Upar FRUIT wala hi sawaal, bas 2 ki jagah k. Wahi DS? k = 1 se ek baar aur chala: kya aaya?
 >
-> **index 3:** b. e, c, b = 3 alag, kharab. Left se e nikla (e: 1), abhi bhi 3 alag. Left se c nikla, c ki ginti 0.
-> Ab alag kitne? c wali entry padi rahi to kitne gine jaayenge?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **index 4:** khud chala. Jawab 3 se upar gaya?
+> - **FRUIT ka hi code:** map {akshar -> ginti}, alag = `mp.size()`.
+> - **`while (mp.size() > k)`:** fruit me 2, yahan k. Left se nikaalo.
+> - **ginti 0 hui to `mp.erase`:** warna 0 wali key bhi alag me gini jaati.
 >
-> **Dekha?** Upar FRUIT wala hi sawaal, bas 2 ki jagah k: window me ALAG kitne.
-> Wahi DS, aur ginti 0 wali entry ka wahi kaam? k = 1 se ek baar aur chala: kya aaya?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -574,15 +601,21 @@ upar FRUIT / AT-MOST-K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 2
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k = 2)
 >
 > ```
 > nums :  1  2  1  2  3
 > ```
 >
-> **Aankh se dekh:** 7. `[1,2]` `[2,1]` `[1,2]` `[2,3]` `[1,2,1]` `[2,1,2]` `[1,2,1,2]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (upar AT-MOST-K wali window, j pe KHATAM hone wale gin):**
+> ```
+> 7  ->  [1,2] [2,1] [1,2] [2,3] [1,2,1] [2,1,2] [1,2,1,2]
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (upar AT-MOST-K wali window, j pe KHATAM hone wale gin)
 >
 > ```
 > j = 0   [1]       yahan khatam: [1]                        +1
@@ -590,8 +623,7 @@ upar FRUIT / AT-MOST-K ka bhai.
 > j = 2   [1,2,1]   yahan khatam: [1] [2,1] [1,2,1]          +3    <- [1] [2] [1] bhi gine gaye
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har j pe kitne jude, window ki lambai se kya rishta? Ye window "theek 2" gin rahi hai ya "zyada se zyada 2"?
 > 2. Jo 1 alag wale ghus gaye, unhe hatane ke liye yahi window kis k se ek baar aur chalaoge?
 >
@@ -708,7 +740,9 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye do string ek ke neeche ek likh, maxCost = 3:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (maxCost = 3, do string ek ke neeche ek)
 >
 > ```
 > index:  0  1  2  3
@@ -716,24 +750,32 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 > t    :  b  c  d  f
 > ```
 >
-> **Sawaal:** s ke har akshar ko t ke USI index wale akshar me badalna hai. Ek index ka cost = dono akshar ka farak (a -> b = 1, d -> f = 2). Lagaataar substring chuno jiska kul cost maxCost tak ho. Sabse lamba kitna?
-> Jawab 3 hona chahiye: index 0-2, cost 1 + 1 + 1 = 3.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Har index ka cost likh, aur window ka kul cost dekhta ja.
+> ```
+> 3  ->  index 0-2, cost 1 + 1 + 1 = 3
+> ```
 >
-> **index 0:** a -> b, cost 1. Window ka jod 1. Lambai 1.
+> **MATHS (pattern nahi, pehle se pata):** ek index ka cost = dono akshar ka farak `abs(s[i] - t[i])` (a -> b = 1, d -> f = 2).
 >
-> **index 1:** b -> c, cost 1. Jod 2. Lambai 2.
+> **▸ CODE KI TARAH CHAL**
 >
-> **index 2:** c -> d, cost 1. Jod 3, budget ke andar. Lambai 3.
+> ```
+> index 0..2   cost 1, 1, 1   jod 3, budget ke andar        lambai 3
+> index 3      d -> f, cost 2   jod 5, kharab  -> left se index 0 ka 1 nikla: jod 4, abhi bhi 3 se zyada
+> ```
 >
-> **index 3:** d -> f, cost 2. Jod 5, kharab. Left se index 0 ka 1 nikla: jod 4, abhi bhi 3 se zyada.
-> Kab tak nikaalega? Left kahan ruka?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Index 3 pe left se kab tak nikaalega? Left kahan ruka?
+> 2. Ab sirf cost wali line dekh: ye upar ka kaunsa sawaal hai, bas bhes badla? Usme window ke liye kya rakha tha?
 >
-> **Dekha?** Har index pe ek hi sawaal: jod budget ke andar hai, nahi to left se kab tak.
-> Ab sirf cost wali line dekh: ye upar ka kaunsa sawaal hai, bas bhes badla? Usme window ke liye kya rakha tha?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **string ke bhes me "jod <= k" wala sawaal:** window me `cost += abs(s[j] - t[j])`.
+> - **`while (cost > maxCost)`:** left ka cost ghatao, `i++`. Ek nikaal ke ruk nahi sakte.
+> - **lambai shrink ke BAAD:** `ans = max(ans, j - i + 1)`.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -783,23 +825,28 @@ kyun: [4,3] = 7 >= 7, length 2; akela koi number 7 tak nahi pahunchta
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** target = 7
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (target = 7)
 >
 > ```
 > nums :  2  3  1  2  4  3
 > ```
 >
-> **Aankh se dekh:** 2. `[4, 3]`, jod 7.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 2  ->  [4, 3], jod 7
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > j = 3   jod 8 >= 7    [2,3,1,2] lambai 4   -> left se 2 nikla: jod 6, ruk
 > j = 4   jod 10 >= 7   [3,1,2,4] lambai 4   -> left se 3 nikla: jod 7, abhi bhi theek
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. j = 4 pe ek nikaal ke ruk jaata to kya chhoot-ta? Left se kab TAK nikaaloge, aur lambai kab-kab likhoge?
 > 2. Sabse chhoti lambai kis number se shuru karoge, aur koi window bani hi nahi to kya lautaoge?
 >
@@ -893,23 +940,28 @@ kyun: window sums 8, 7, 9, 6 -> max 9 (5+1+3)
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k = 3)
 >
 > ```
 > nums :  2  1  5  1  3  2
 > ```
 >
-> **Aankh se dekh:** 9. `[5, 1, 3]`. (Baaki jod 8, 7, 6.)
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 9  ->  [5, 1, 3]   (baaki jod 8, 7, 6)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > j = 2   [2,1,5]   jod 8   window poori -> 8 likh, left se 2 nikla
 > j = 3   [1,5,1]   jod 7   -> 7 likh, left se 1 nikla
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har j pe left se kitne nikle, ek ya baar-baar? To `if` ya `while`?
 > 2. Window poori kab maanoge, aur jod pehle likhoge ya pehle left nikaaloge?
 >
@@ -982,23 +1034,28 @@ upar MAX SUM OF K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3 (kinaron se kul 3 card)
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k = 3, kinaron se kul 3 card)
 >
 > ```
 > card :  1  2  3  4  5  6  1
 > ```
 >
-> **Aankh se dekh:** 12. Peeche se 5 + 6 + 1.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (har tarika: liye [ ], aur BACHE):**
+> ```
+> 12  ->  peeche se 5 + 6 + 1
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (har tarika: liye [ ], aur BACHE)
 >
 > ```
 > shuru 3              [1 2 3] 4 5 6 1      liye 6    bache: 4 5 6 1
 > shuru 2 + aakhri 1   [1 2] 3 4 5 6 [1]    liye 4    bache: 3 4 5 6
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har tarike me bache card kitne, kahan baithe, lagaataar hain? Wo ginti 7 aur 3 se kaise niklegi?
 > 2. Saare card ka jod 22. Liye sabse bada chahiye, to bache ka jod kaisa chahiye, aur us pe upar ki kaunsi window?
 >
@@ -1118,15 +1175,21 @@ upar MAX SUM OF K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k = 3)
 >
 > ```
 > nums :  1  2  3  1
 > ```
 >
-> **Aankh se dekh:** true. Index 0 aur 3 pe 1, farak 3 <= 3.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> true  ->  index 0 aur 3 pe 1, farak 3 <= 3
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > j = 0   1   pichhle k me dikha? nahi     rakh: 1
@@ -1135,8 +1198,7 @@ upar MAX SUM OF K ka bhai.
 > j = 3   1   pichhle k me dikha?  ...
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. "Pehle dikha ya nahi" turant bata de: kaunsa DS? Aur j = 0 pe pehle dekhoge ya pehle rakhoge?
 > 2. Rakhe hue me sirf pichhle k hi rehne chahiye: window kitni lambi hone pe left wala nikaaloge?
 >
@@ -1208,15 +1270,22 @@ kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 100
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k = 100)
 >
 > ```
 > nums :  10  5  2  6
 > ```
 >
-> **Aankh se dekh:** 8. `[10]` `[5]` `[2]` `[6]` `[10,5]` `[5,2]` `[2,6]` `[5,2,6]`. (`[10,5,2]` = 100, kam nahi.)
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 8  ->  [10] [5] [2] [6] [10,5] [5,2] [2,6] [5,2,6]
+>        ([10,5,2] = 100, kam nahi)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > j = 0   10   guna 10          yahan khatam: [10]             +1
@@ -1224,8 +1293,7 @@ kyun: 4 akele + [10,5]=50, [5,2]=10, [2,6]=12, [5,2,6]=60 = 8; [10,5,2]=100 kam 
 > j = 2   2    guna 100 >= k    kharab -> left se 10 nikla, guna 10, window [5,2]
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. j = 2 pe window theek hone ke baad yahan khatam hone wale theek kitne? Window ki lambai se rishta? j = 3 tak jod, 8 aaya?
 > 2. Guna kis number se shuru karoge? Aur left se kab tak nikaaloge, sirf guna dekh ke ya kuch aur bhi?
 >
@@ -1328,15 +1396,21 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** t = `"ABC"`
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (t = `"ABC"`)
 >
 > ```
 > s :  A D O B E C O D E B A N C
 > ```
 >
-> **Aankh se dekh:** `"BANC"`. (`"ADOBEC"` me bhi teeno, par lambai 6.)
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (t ka kya abhi CHAHIYE):**
+> ```
+> "BANC"   ("ADOBEC" me bhi teeno, par lambai 6)
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (t ka kya abhi CHAHIYE)
 >
 > ```
 > j = 0   A   chahiye: B, C
@@ -1344,8 +1418,7 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 > j = 5   C   kuch nahi chahiye     "ADOBEC" lambai 6 -> left se A nikla, A phir chahiye
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. t ke har akshar ki baaki zaroorat kahan rakhoge? D, O ki entry me kya likhoge, aur nikalte waqt D "chahiye" ban jaana chahiye?
 > 2. Window theek hote hi kab tak chhota karoge, aur lambai kab likhoge? (j = 12 pe `"ODEBANC"` se `"BANC"` tak chala.)
 >
@@ -1418,29 +1491,41 @@ upar MIN WINDOW ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index:  0  1  2  3  4
 > s    :  a  a  a  c  b
 > ```
 >
-> **Sawaal:** kitne lagaataar substring hain jinme a, b, c teeno kam se kam ek-ek baar hon. Jawab = ginti.
-> Jawab 3 hona chahiye: `"aaacb"` (0-4), `"aacb"` (1-4), `"acb"` (2-4).
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Dekhta ja: a, b, c me se abhi kya chahiye.
+> ```
+> 3  ->  "aaacb" (0-4), "aacb" (1-4), "acb" (2-4)
+> ```
 >
-> **index 0, 1, 2:** a, a, a. b aur c abhi bhi chahiye.
+> **▸ CODE KI TARAH CHAL** (a, b, c me se abhi kya chahiye)
 >
-> **index 3:** c. Ab sirf b chahiye.
+> ```
+> index 0..2   a a a   chahiye: b, c
+> index 3      c       chahiye: b
+> index 4      b       teeno mile "aaacb" -> a nikla "aacb" theek, a nikla "acb" theek,
+>                      a nikla "cb" kharab. left index 3 pe ruka
+> ```
 >
-> **index 4:** b. Teeno mil gaye, window `"aaacb"`. Chhota kar: a nikla, `"aacb"` theek. a nikla, `"acb"` theek. a nikla, `"cb"`, a gaya, kharab. Left ab index 3 pe ruka.
-> Index 4 pe khatam hone wale substring: shuru 0, 1, 2, 3, 4 se. Kin me teeno hain? Left jahan ruka, us index se kya rishta?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Index 4 pe khatam hone wale substring: shuru 0, 1, 2, 3, 4 se. Kin me teeno hain? Left jahan ruka, us index se kya rishta?
+> 2. Kharab hone tak chhota kiya, to theek wale shuru kahan the? PRODUCT < K me `j - i + 1` joda tha, yahan bhi wahi?
 >
-> **Dekha?** Upar MIN WINDOW wali hi machine, t = "abc". Bas yahan lambai nahi, ginti chahiye.
-> Kharab hone tak chhota kiya, to theek wale shuru kahan the? PRODUCT < K me `j - i + 1` joda tha, yahan bhi wahi?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **upar MIN WINDOW wali hi machine, t = "abc":** bas yahan lambai nahi, ginti chahiye.
+> - **`while (count == 0)` me kharab hone tak chhota karo,** lambai record nahi.
+> - **`ans += i` while ke BAAD:** shuru 0..i-1 sab theek the. Yahan 3 (shuru 0, 1, 2). `j - i + 1` NAHI.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1550,23 +1635,28 @@ upar / pichhle hisse ke MIN WINDOW ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** p = `"abc"`
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (p = `"abc"`)
 >
 > ```
 > s :  c  b  a  e  b  a  b  a  c  d
 > ```
 >
-> **Aankh se dekh:** `[0, 6]`. `"cba"` (index 0-2) aur `"bac"` (index 6-8).
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (p ki ginti: a 1, b 1, c 1 · window lambai fix = 3):**
+> ```
+> [0, 6]  ->  "cba" (index 0-2) aur "bac" (index 6-8)
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (p ki ginti: a 1, b 1, c 1 · window lambai fix = 3)
 >
 > ```
 > j = 2   "cba"   a 1, b 1, c 1        mili -> 0 likh, left se c nikla: c 0
 > j = 3   "bae"   a 1, b 1, c 0, e 1   ...
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har window ka substring bana ke check karoge, ya do ginti ko seedha `==` se milaoge? s bahut lamba ho to kitna kaam?
 > 2. j = 3 pe "c 0" wali entry padi rahi, to j = 8 pe `"bac"` ki ginti p ki ginti se `==` hogi?
 >
@@ -1644,15 +1734,21 @@ upar FIND ALL ANAGRAMS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** s1 = `"ab"`
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (s1 = `"ab"`)
 >
 > ```
 > s2 :  e  i  d  b  a  o  o  o
 > ```
 >
-> **Aankh se dekh:** true. `"ba"` (s2 ke index 3-4).
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (s1 ki ginti: a 1, b 1 · window lambai fix = 2):**
+> ```
+> true  ->  "ba" (s2 ke index 3-4)
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (s1 ki ginti: a 1, b 1 · window lambai fix = 2)
 >
 > ```
 > j = 1   "ei"   nahi mili   left se e nikla
@@ -1660,8 +1756,7 @@ upar FIND ALL ANAGRAMS ka bhai.
 > j = 3   "db"   nahi mili   left se d nikla
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Window kis string pe chalaoge, s1 ya s2? Aur "mili" kaise dekhoge, ek akshar milake ya poori ginti?
 > 2. j = 4 pe `"ba"` mili: ab aage chalna zaroori hai? Upar FIND ALL ANAGRAMS me mili to push kiya tha, yahan kya?
 >
@@ -1773,15 +1868,21 @@ ans = [3, 3, 5, 5, 6, 7]
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k = 3)
 >
 > ```
 > nums :  1  3  -1  -3  5  3  6  7
 > ```
 >
-> **Aankh se dekh:** `[3, 3, 5, 5, 6, 7]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (ek line jisme sirf wo jo aage max ban sakte, front pe sabse bada):**
+> ```
+> [3, 3, 5, 5, 6, 7]
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (ek line jisme sirf wo jo aage max ban sakte, front pe sabse bada)
 >
 > ```
 > i = 0   1    line: 1
@@ -1791,8 +1892,7 @@ ans = [3, 3, 5, 5, 6, 7]
 > i = 4   5    window ab index 2-4, front pe 3 (index 1) khada ...
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. i = 4 pe front wala 3 window me hai? Line me sirf number rakhe to kaise pata chalega wo bahar gaya?
 > 2. Dono taraf se nikaal sake: kaunsa DS? Aur i = 4 pe teen kaam (bahar wala hatao, peeche ke chhote hatao, max likho) kis kram me?
 >

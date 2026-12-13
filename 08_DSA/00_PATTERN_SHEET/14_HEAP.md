@@ -175,23 +175,28 @@ ans = 2 (ek hi bacha)
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > stones :  2   7   4   1   8   1
 > ```
 >
-> **Aankh se dekh:** 1. (8,7 -> 1 · 4,2 -> 2 · 2,1 -> 1 · 1,1 -> 0 · ek 1 bacha)
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 1. (8,7 -> 1 · 4,2 -> 2 · 2,1 -> 1 · 1,1 -> 0 · ek 1 bacha)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > dher 2 7 4 1 8 1    sabse bhaari do? 8, 7   farak 1 wapas  -> dher 2 4 1 1 1
 > dher 2 4 1 1 1      sabse bhaari do? 4, 2   farak 2 wapas  -> dher 2 1 1 1
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har round dher badal gaya (farak wapas aaya). Sabse bhaari do har baar turant kaun dega?
 > 2. Is dher pe loop kab rukega: ek patthar bacha tab, ya khaali hua tab? Dono pe kya lautaoge?
 >
@@ -266,28 +271,40 @@ top = 5 = ans
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, k = 2:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k-va sabse bada = bade se gino, k-ve number pe ruko)
 >
 > ```
+> k = 2
 > index:  0  1  2  3  4  5
 > nums :  3  2  1  5  6  4
 > ```
 >
-> **Sawaal:** k-va sabse bada = bade se gino, k-ve number pe ruko.
-> Jawab 5 hona chahiye: bade se 6, 5 -> doosra 5.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Sirf k (2) number apne paas rakh, jo ab tak ke 2 sabse bade hon.
+> ```
+> bade se 6, 5   ->  doosra 5
+> ```
 >
-> **index 0, 1:** 3, 2 aaye. Paas me {3, 2}.
+> **▸ CODE KI TARAH CHAL** (sirf k (2) number paas rakh, jo ab tak ke 2 sabse bade hon)
 >
-> **index 2:** 1 aaya. Teen ho gaye, par 2 hi rakhne hain. Bahar gaya 1.
+> ```
+> index 0, 1   3, 2 aaye           paas {3, 2}
+> index 2      1 aaya, teen ho gaye, 2 hi rakhne   -> bahar gaya 1
+> index 3      5 aaya {3, 2, 5}                    -> bahar gaya 2
+> ```
 >
-> **index 3:** 5 aaya: {3, 2, 5}. Bahar gaya 2. **index 4:** 6 aaya, bahar gaya 3. **index 5:** 4 aaya, bahar gaya 4. Bache {5, 6}.
-> Har baar bahar kaun gaya, bache hue me sabse bada ya sabse chhota? To dabbe ke upar kaun baithe, aur dabba kaunsa?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Har baar bahar kaun gaya, bache hue me sabse bada ya sabse chhota? To dabbe ke upar kaun baithe, aur dabba kaunsa?
+> 2. Ant me bache {5, 6}. k-va sabse bada inme kahan baitha hai?
 >
-> **Dekha?** Har index pe ek hi sawaal: k sabse bade me ye ghusega, aur ghusa to kaun bahar? Aakhir me k-va sabse bada bache hue me kahan baitha hai?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **MIN-heap size k:** `priority_queue<int, vector<int>, greater<int>>`; push, `size() > k` pe `pop()` = sabse chhota bahar, sirf k sabse bade bache.
+> - **`return pq.top()`:** k bade me se sabse chhota = k-va sabse bada. O(n log k).
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -348,32 +365,44 @@ upar KTH LARGEST ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye points likh, k = 2:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (origin (0,0) se doori = `x*x + y*y`; sabse PAAS wale k points, kram kuch bhi)
 >
 > ```
+> k = 2
 > index :  0       1        2
 > points:  [3,3]   [5,-1]   [-2,4]
 > ```
 >
-> **Sawaal:** origin (0,0) se doori = `x*x + y*y`. Sabse PAAS wale k points lautao, kram kuch bhi.
-> Jawab `[[3,3], [-2,4]]` hona chahiye.
+> **▸ AANKH SE DEKH**
+>
+> ```
+> [[3,3], [-2,4]]
+> ```
 >
 > **MATHS (pattern nahi, pehle se pata):** doori ka sirf kram dekhna hai to sqrt ki zaroorat nahi, square ka kram wahi rehta.
 > 9 < 16 to sqrt bhi 3 < 4.
 >
-> **Chal, saath chalte hain.** Kth Largest jaisa: sirf k (2) point paas rakh.
+> **▸ CODE KI TARAH CHAL** (Kth Largest jaisa: sirf k (2) point paas rakh)
 >
-> **index 0:** [3,3], doori 18. Paas me rakha.
+> ```
+> index 0   [3,3]    doori 18   paas me rakha
+> index 1   [5,-1]   doori 26   do ho gaye, dono rakhe
+> index 2   [-2,4]   doori 20   teen ho gaye, ek bahar   -> paas wala ya door wala?
+> ```
 >
-> **index 1:** [5,-1], doori 26. Do ho gaye, dono rakh liye.
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Bahar door wala (26) gaya. To upar kaun baithe, aur heap kaunsa? Kth Largest se kya badla?
+> 2. Dabbe me doori bhi chahiye, point bhi: pair me pehle kya rakhoge ki tulna doori pe ho? Aur doori sqrt karke int me rakhi to 18 aur 20 ka kya bacha (dono 4)? Kaun paas, pata chalta?
 >
-> **index 2:** [-2,4], doori 20. Teen ho gaye, ek bahar: sabse door wala, 26.
-> Yahan har baar bahar paas wala jaata ya door wala? To upar kaun baithe, aur heap kaunsa? Kth Largest se kya badla?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Kth Largest wala hi k ka dabba, bas tulna doori pe. Dabbe me doori bhi chahiye, point bhi: pair me pehle kya rakhoge ki tulna doori pe ho?
-> Aur doori sqrt karke int me rakhi to 18 aur 20 ka kya bacha (dono 4)? Kaun paas, pata chalta?
+> - **MAX-heap size k:** sabse door top pe, `size() > k` pe wahi bahar, k paas bache.
+> - **`{dist, point}`:** dist PEHLE (pair first pe tulna); point ke liye pair ke andar pair / vector.
+> - **dist = `x*x + y*y`, sqrt nahi:** kram wahi, aur int sqrt me 18, 20 dono 4 ho jaate.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -451,29 +480,40 @@ upar KTH LARGEST ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, k = 2:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (wo k number jo sabse ZYADA BAAR aate, kram kuch bhi)
 >
 > ```
+> k = 2
 > index:  0  1  2  3  4  5
 > nums :  1  1  1  2  2  3
 > ```
 >
-> **Sawaal:** wo k number lautao jo array me sabse ZYADA BAAR aate. Kram kuch bhi.
-> Jawab `[1, 2]` hona chahiye: 1 teen baar, 2 do baar.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Pehle gin: 1 -> 3 baar, 2 -> 2 baar, 3 -> 1 baar. Ab in jodon pe chal, sirf k (2) paas rakh.
+> ```
+> 1 teen baar, 2 do baar   ->  [1, 2]
+> ```
 >
-> **(1, 3 baar):** paas me rakha.
+> **▸ CODE KI TARAH CHAL** (pehle gin, phir jodon pe chal, sirf k (2) paas rakh)
 >
-> **(2, 2 baar):** paas me, do ho gaye.
+> ```
+> gin         1 -> 3 baar,  2 -> 2 baar,  3 -> 1 baar
+> (1, 3 baar) paas me     (2, 2 baar) paas me, do ho gaye
+> (3, 1 baar) teen ho gaye, ek bahar: kam baar wala 3   -> tulna number pe ya ginti pe?
+> ```
 >
-> **(3, 1 baar):** teen ho gaye, ek bahar: kam baar wala, 3.
-> Tulna number pe hui ya ginti pe? Dabbe ke upar kaun baithe?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Ginti pehle kahan gini, kis DS me? Dabbe ke upar kaun baithe?
+> 2. Pair me number pehle rakha to teesre jode pe kaun bahar jaata? Sabse zyada aane wala 1 bachta?
 >
-> **Dekha?** Kth Largest wala hi k ka dabba, bas tulna ginti pe. Ginti pehle kahan gini, kis DS me?
-> Pair me number pehle rakha to teesre jode pe kaun bahar jaata? Sabse zyada aane wala 1 bachta?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **map se ginti,** phir Kth Largest wala hi k ka dabba, bas tulna ginti pe.
+> - **MIN-heap `{freq, num}`:** freq PEHLE; `size() > k` pe sabse kam freq bahar, top-k bache. `.second` = asli number.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -576,7 +616,9 @@ ans = 1 1 2 3 4 4 5 6
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > L1:  1 -> 4 -> 5
@@ -584,9 +626,13 @@ ans = 1 1 2 3 4 4 5 6
 > L3:  2 -> 6
 > ```
 >
-> **Aankh se dekh:** `1 -> 1 -> 2 -> 3 -> 4 -> 4 -> 5 -> 6`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (har list ka sirf AAGE wala node):**
+> ```
+> 1 -> 1 -> 2 -> 3 -> 4 -> 4 -> 5 -> 6
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (har list ka sirf AAGE wala node)
 >
 > ```
 > aage wale  1(L1)  1(L2)  2(L3)    chhota 1 (L1) -> jodo, L1 ka agla 4 aage
@@ -594,8 +640,7 @@ ans = 1 1 2 3 4 4 5 6
 > aage wale  4(L1)  3(L2)  2(L3)    chhota ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har kadam "teeno aage walon me sabse chhota": kaunsa DS turant de? Usme `ListNode*` rakha to val pe tulna kaise sikhaoge?
 > 2. L3 me 6 ke baad kuch nahi. 6 jodne ke baad uska "agla" (NULL) us DS me daaloge?
 >
@@ -700,16 +745,23 @@ upar KTH LARGEST ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** k = 3
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
+> k = 3
 > index :  0   1   2   3   4   5   6
 > arr   :  6   5   3   2   8  10   9
 > ```
 >
-> **Aankh se dekh:** `[2, 3, 5, 6, 8, 9, 10]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (ans ka agla number kab pakka?):**
+> ```
+> [2, 3, 5, 6, 8, 9, 10]
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (ans ka agla number kab pakka?)
 >
 > ```
 > index 0   6 aaya          ans[0] pakka?  nahi, 2 abhi aaya hi nahi
@@ -717,8 +769,7 @@ upar KTH LARGEST ka bhai.
 > index 4   8 aaya          bache 6 5 3 8 -> ans[1] = ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. ans[0] ke liye arr ke pehle kitne number dekhne pade (k se jod ke)? To dabbe me saara arr chahiye ya utne hi?
 > 2. Har baar "ab tak dekhe hue me sabse chhota": kaunsa DS, aur kitna bhara tab nikaaloge?
 >
@@ -834,27 +885,42 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Numbers ek-ek karke aayenge: add 5, add 15, add 1, add 3. Har add ke baad median likhna hai.
+> **Arpan bhai, sab bhool ja.**
 >
-> **Sawaal:** median = ab tak aaye numbers sort karke beech wala. Ginti even ho to beech ke do ka average.
-> Jawab (har add ke baad): 5, 10, 5, 4.
+> **▸ COPY PE LIKH** (median = ab tak aaye numbers sort karke beech wala; even ho to beech ke do ka average)
 >
-> **Chal, saath chalte hain.** Upar CHAAL wali do team: chhoti team (chhote number) aur badi team (bade number). Extra number chhoti team me.
+> ```
+> numbers ek-ek karke:  add 5, add 15, add 1, add 3
+> har add ke baad median likhna hai
+> ```
 >
-> **add 5:** pehla number, chhoti team me. Median 5.
-> Chhoti team khaali thi. "Chhoti team ke sabse bade se chhota?" poochhne gaye to wahan padhte kya?
+> **▸ AANKH SE DEKH**
 >
-> **add 15:** 15 bada, badi team me. Chhoti {5}, badi {15}. Median (5 + 15) / 2 = 10.
+> ```
+> har add ke baad:  5, 10, 5, 4
+> ```
 >
-> **add 1:** 1 chhota, chhoti team {5, 1}. Badi {15}. Chhoti ek aage, median 5.
+> **▸ CODE KI TARAH CHAL** (upar CHAAL wali do team: chhoti team (chhote) aur badi team (bade); extra chhoti team me)
 >
-> **add 3:** 3 chhota, chhoti team {5, 3, 1}, badi {15}. Farak 2 ho gaya. Sorted 1, 3, 5, 15: beech ke do 3 aur 5 chahiye.
-> Kaun doosri team me jaaye ki dono team ke border 3 aur 5 ban jaayein?
+> ```
+> add 5    pehla, chhoti team me              median 5     (chhoti khaali thi: uska "sabse bada" padhte kya?)
+> add 15   bada -> badi team   {5} {15}       median 10
+> add 1    chhota -> chhoti   {5, 1} {15}     median 5
+> add 3    chhota -> chhoti   {5, 3, 1} {15}  farak 2      -> kaun doosri team me jaaye ki border 3 aur 5 banein?
+> ```
 >
-> **Dekha?** Har add pe ek hi sawaal: num kis team me, phir farak theek. Chhoti team se uska SABSE BADA chahiye, badi se SABSE CHHOTA: dono ke liye kaunsa heap? (naam se nahi, team se)
-> Aur farak do taraf se bigad sakta (chhoti 2 aage, ya badi aage): kitni jaanch chahiye?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Chhoti team se uska SABSE BADA chahiye, badi se SABSE CHHOTA: dono ke liye kaunsa heap? (naam se nahi, team se)
+> 2. Farak do taraf se bigad sakta (chhoti 2 aage, ya badi aage): kitni jaanch chahiye?
 >
-> **Ab code likh, neeche wale code se mila.**
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **chhoti team = `maxHeap`, badi team = `minHeap`:** dono top = beech ke border.
+> - **daalo:** `if (maxHeap.empty() || maxHeap.top() >= num)` maxHeap, warna minHeap (empty pehle: khaali pe `top()` crash).
+> - **balance DO if:** `maxHeap.size() < minHeap.size()` -> min ka top max me · `else if (maxHeap.size() > minHeap.size() + 1)` -> max ka top min me. Extra hamesha maxHeap me.
+> - **median:** size barabar -> `(maxHeap.top() + minHeap.top()) / 2.0`, warna `maxHeap.top()`.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -988,23 +1054,28 @@ upar / pichhle hisse ke TOP K FREQUENT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s = "aab"      s = "aaab"
 > ```
 >
-> **Aankh se dekh:** `"aab" -> "aba"` · `"aaab" -> ""` (teen a ko alag karne ko 2 diwaar chahiye, b sirf 1).
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> "aab" -> "aba"  ·  "aaab" -> ""   (teen a ko alag karne ko 2 diwaar chahiye, b sirf 1)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > "aab"    gin: a 2, b 1    round 1: sabse zyada a, saath b -> "ab"   bacha: a 1
 > "aaab"   gin: a 3, b 1    round 1: sabse zyada a, saath b -> "ab"   bacha: a 2
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har round DO alag akshar kyun nikaale? Sabse zyada ginti wala har baar turant kaun dega?
 > 2. Dono me akela a bacha: "aab" me jod diya, "aaab" me nahi. Kis ginti pe jodna safe hai?
 >
@@ -1158,29 +1229,40 @@ ans = 1 + 2 + 3 = 6
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, index ke saath:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (bache hue me sabse CHHOTA uthao, barabar ho to chhota index; jodo; use aur dono padosi (i-1, i+1, ORIGINAL index wale) hata do)
 >
 > ```
 > index:  0  1  2  3  4  5
 > val  :  4  2  9  1  7  3
 > ```
 >
-> **Sawaal:** har kadam pe bache hue me sabse CHHOTA uthao (barabar ho to chhota index), jawab me jodo, phir use aur uske dono padosi (i-1, i+1, ORIGINAL index wale) hata do. Ant me kul jod.
-> Jawab 6 hona chahiye: 1 + 2 + 3.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.**
+> ```
+> 1 + 2 + 3   ->  6
+> ```
 >
-> **kadam 1:** sabse chhota 1 (index 3). Jod 1. Index 2 (9) aur index 4 (7) bhi hat gaye.
+> **▸ CODE KI TARAH CHAL**
 >
-> **kadam 2:** bache 4, 2, 3 me chhota 2 (index 1). Jod 3. Index 0 (4) hata; index 2 pehle hi hata tha.
+> ```
+> kadam 1   sabse chhota 1 (index 3)   jod 1   index 2 (9), index 4 (7) hate
+> kadam 2   bache 4, 2, 3 me chhota 2 (index 1)   jod 3   index 0 hata; index 2 pehle hi hata
+> kadam 3   bacha 3 (index 5)   jod 6   index 4 pehle hi hata; index 6 array me hi nahi   -> uska kya?
+> ```
 >
-> **kadam 3:** bacha 3 (index 5). Jod 6. Index 4 pehle hi hata; index 6 to array me hai hi nahi.
-> Padosi hatate waqt index 6 (ya index 0 ka padosi -1) ka kya karoge?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Har kadam "bache hue me sabse chhota": kaunsa DS, aur usme val ke saath kya rakhoge (padosi index se milte)? Padosi hatate waqt index 6 (ya index 0 ka padosi -1) ka kya karoge?
+> 2. Us DS ke beech se 9, 7 nikaal nahi sakte, wo pade rahenge. Baad me 4 upar aaya, jo hat chuka hai: kaise pehchanoge, aur "hata hua" kahan yaad rakhoge?
 >
-> **Dekha?** Har kadam ek hi sawaal: bache hue me sabse chhota kaun? Kaunsa DS, aur usme val ke saath kya rakhoge (padosi index se milte)?
-> Us DS ke beech se 9, 7 nikaal nahi sakte, wo pade rahenge. Baad me 4 upar aaya, jo hat chuka hai: kaise pehchanoge, aur "hata hua" kahan yaad rakhoge?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **MIN-heap `{val, idx}`:** pair me tie pe chhota idx apne aap pehle.
+> - **`vis[]` = lazy delete:** pop pe `if (vis[index] == false)` tabhi jodo; phir `vis[index]`, `vis[index - 1]`, `vis[index + 1]` = true (bounds ke saath).
+> - **`long long ans`:** bade numbers ka jod.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >

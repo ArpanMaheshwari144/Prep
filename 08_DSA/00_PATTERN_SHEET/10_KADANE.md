@@ -48,31 +48,43 @@ daam:  7   1   5   3   6   4
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana (har number = us din share ka daam):
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (har number = us din share ka daam)
 >
 > ```
 > index :  0  1  2  3  4  5
 > prices:  7  1  5  3  6  4
 > ```
 >
-> **Sawaal:** ek din kharido, uske BAAD kisi din becho. Munafa = bechne ka daam - kharidne ka. Sabse zyada munafa kitna? Munafa ho hi na to 0.
-> Jawab 5 hona chahiye: index 1 pe 1 me kharida, index 4 pe 6 me becha.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Har din ko bechne ka din maan ke dekh.
+> ```
+> index 1 pe 1 me kharida, index 4 pe 6 me becha  ->  5
+> ```
 >
-> **index 0:** 7. Isse pehle kuch kharida hi nahi, aaj bech nahi sakte.
+> **▸ CODE KI TARAH CHAL** (har din ko bechne ka din maan)
 >
-> **index 1:** 1. Peeche sirf 7: 1 - 7 = minus, ghaata.
+> ```
+> i = 0   aaya 7   peeche kuch nahi              -> aaj bech nahi sakte
+> i = 1   aaya 1   peeche 7:  1 - 7              -> ghaata
+> i = 2   aaya 5   peeche 7, 1:  sasta 1         -> munafa 4
+> i = 4   aaya 6   peeche 7, 1, 5, 3 phir se dekhun?   -> ?
+> ```
 >
-> **index 2:** 5. Peeche 7 aur 1: sabse achha 1 pe kharidna. Munafa 4.
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Har din peeche ke saare din dobara na dekhne padein, to kaunsa EK number yaad rakhna kaafi hai? Wo shuru me kya rakhoge ki pehla din hi use badal de?
+> 2. Aaj ka daam pehle us number me milaoge ya munafa pehle nikaaloge? `[7, 6, 4, 3, 1]` (daam girte hi gaye) pe jawab 0 aana chahiye, seedha `ans` lautaya to?
 >
-> **index 4:** 6. Phir peeche ke saare din (7, 1, 5, 3) dobara dekhoge? Har din yahi karna pade to kaunsa EK number yaad rakhna kaafi hai?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har din ek hi sawaal: aaj becha to peeche sabse sasta kab tha.
-> Wo ek number shuru me kya rakhoge ki pehla din hi use badal de (0 rakha to kabhi badlega)?
-> Aaj ka daam pehle us number me milaoge ya munafa pehle nikaaloge? `[7, 6, 4, 3, 1]` (daam girte hi gaye) pe jawab 0 aana chahiye, seedha `ans` lautaya to?
+> - **ek number:** `minSoFar` = ab tak ka sabse sasta. Har din ek hi sawaal: aaj becha to peeche sabse sasta kab tha.
+> - **`minSoFar = INT_MAX`:** pehla din hi use badal de (0 rakha to kabhi nahi badlega).
+> - **min PEHLE, munafa BAAD:** `minSoFar = min(minSoFar, prices[i])`, phir `ans = max(ans, prices[i] - minSoFar)`. Ulta kiya to pehle din `prices[0] - INT_MAX` (bada minus).
+> - **`return ans < 0 ? 0 : ans`:** girte daam pe minus nahi, 0.
+> - Yahan: i 4 pe 6 - 1 = 5.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -112,16 +124,22 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index:   0  1   2  3   4  5  6   7  8
 > nums :  -2  1  -3  4  -1  2  1  -5  4
 > ```
 >
-> **Aankh se dekh:** 6. `[4, -1, 2, 1]` (index 3 se 6).
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 6.  [4, -1, 2, 1]  (index 3 se 6)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > i 0   -2    jod -2                      sabse bada -2     jod minus. Aage saath le jaaun?
@@ -130,8 +148,7 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 > i 3    4    -2 saath = 2,   akela = 4   -> ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Pichhla jod minus ho to use saath le jaane se kabhi fayda hai? Code me use "chhodoge" kaise?
 > 2. Sabse bada kab likhoge, jod chhodne se PEHLE ya BAAD? i 0 pe -2 tha: sabse bada shuru me kya rakhoge?
 >
@@ -227,29 +244,40 @@ upar MAX SUBARRAY ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index:   0  1   2
 > nums :  -2  3  -4
 > ```
 >
-> **Sawaal:** lagaatar numbers ka subarray chuno jiska GUNA sabse bada ho. Minus number bhi hain.
-> Jawab 24 hona chahiye: poora array, -2 x 3 x -4.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Upar MAX SUBARRAY jaisa: har index pe "yahan khatam hone wala sabse bada guna" dekh.
+> ```
+> poora array:  -2 x 3 x -4  =  24
+> ```
 >
-> **index 0:** -2 akela. Sabse bada -2.
+> **▸ CODE KI TARAH CHAL** (upar MAX SUBARRAY jaisa: yahan khatam hone wala sabse bada guna)
 >
-> **index 1:** 3 akela, ya -2 x 3 = -6. Sabse bada 3, to 3 aage le gaye.
+> ```
+> i = 0   aaya -2   akela -2                     sabse bada -2
+> i = 1   aaya 3    akela 3,  -2 x 3 = -6        sabse bada 3     (-6 chhod diya)
+> i = 2   aaya -4   3 x -4 = -12,  akela -4      sabse bada -4 ?  par -2 x 3 x -4 = 24 !
+> ```
 >
-> **index 2:** -4 aaya. 3 x -4 = -12, akela -4. Sabse bada -4? Par -2 x 3 x -4 = 24! 24 kis se bana? Index 1 pe wo -6 tha, jise sabse bada ke chakkar me chhod diya. Minus x minus ne kya kar diya?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. 24 kis se bana? i = 1 pe jo -6 chhoda tha, minus x minus ne kya kar diya? To har index pe kya-kya saath rakhoge, aur teen umeedwar kaun?
+> 2. Naya sabse bada pehle likh diya, to sabse chhota kis se banega, purane ya naye se? `[-3, -3, -3]` pe chala, sahi 9.
 >
-> **Dekha?** Har index pe ek hi sawaal: yahan khatam hone wala sabse bada guna, aur kaun kal sabse bada ban sakta hai. To har index pe kya-kya saath rakhoge, aur teen umeedwar kaun?
-> Naya sabse bada pehle likh diya, to sabse chhota kis se banega, purane ya naye se? `[-3, -3, -3]` pe chala, sahi 9.
-> Shuru me kya rakhoge, aur loop kahan se? `[4, -3]` pe sahi 4.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **sabse chhota bhi saath:** minus x minus = bada, aaj ka sabse chhota kal sabse bada ban sakta. Teen umeedwar: `nums[i]`, `mini * nums[i]`, `maxi * nums[i]`.
+> - **`temp` me FREEZE:** naya max `temp` me, `mini` PURANE `maxi` se banao, phir `maxi = temp`.
+> - **shuruaat:** `mini = maxi = 1`, `ans = INT_MIN`, loop 0 se. Loop 1 se ho to `ans` bhi `nums[0]` se, warna `[4, -3]` pe 0 (sahi 4).
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -313,31 +341,41 @@ upar MAX PRODUCT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index:  0   1  2   3  4   5
 > nums :  2  -5  1  -4  3  -2
 > ```
 >
-> **Sawaal:** kisi bhi lagaatar subarray ka jod lo, phir minus hata ke dekho (absolute). Sabse bada absolute jod lautao.
-> Jawab 8 hona chahiye: `[-5, 1, -4]` (index 1-3) = -8, minus hata ke 8.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Har index pe yahan khatam hone wale subarray ke jod dekh.
+> ```
+> [-5, 1, -4]  (index 1-3)  =  -8   ->  minus hata ke 8
+> ```
 >
-> **index 0:** `[2]` = 2.
+> **▸ CODE KI TARAH CHAL** (yahan khatam hone wale subarray ke jod)
 >
-> **index 1:** `[-5]` = -5, `[2, -5]` = -3.
+> ```
+> i = 0   aaya 2    [2] = 2
+> i = 1   aaya -5   [-5] = -5,   [2, -5] = -3
+> i = 2   aaya 1    [1] = 1,     [-5, 1] = -4
+> i = 3   aaya -4   [-5, 1, -4] = -8    -> sabse bada plus kitna tha, sabse chhota kitna?
+> ```
 >
-> **index 2:** 1 aaya: `[1]` = 1, `[-5, 1]` = -4.
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. |jod| kis se bada aaya, sabse bade jod se ya sabse chhote se? To har index pe kya-kya saath rakhoge, aur `ans` kin dono se banega?
+> 2. Shuru me kya rakhoge, loop kahan se (`[9, -6]` pe sahi 9)? `[-7]` (ek hi number) pe kya lautaoge?
 >
-> **index 3:** -4 aaya: `[-5, 1, -4]` = -8. Ab tak sabse bada plus jod kitna tha, aur sabse chhota jod kitna? |jod| kis se bada aaya?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Upar MAX PRODUCT jaisa hi: har index pe do cheez saath, yahan khatam hone wala sabse bada jod aur sabse chhota jod (guna ki jagah jod).
-> `ans` kin dono se banega?
-> Shuru me kya rakhoge, loop kahan se (`[9, -6]` pe sahi 9)? `[-7]` (ek hi number) pe kya lautaoge?
+> - **upar MAX PRODUCT jaisa hi:** har index pe do cheez saath, yahan khatam hone wala sabse bada jod aur sabse chhota jod (guna ki jagah jod), `temp` me freeze.
+> - **`ans = max(ans, max(abs(mini), abs(maxi)))`:** jawab sabse chhote jod se bhi aa sakta. Yahan -8 -> 8.
+> - **shuruaat:** `mini = maxi = ans = 0`, loop 0 se (+ me 0 kuch nahi jodta). `n == 1` pe `abs(nums[0])`.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -400,31 +438,41 @@ upar / pichhle hisse ke MAX SUBARRAY ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, GOL (aakhri ke baad phir index 0 aata hai):
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (GOL: aakhri ke baad phir index 0 aata hai)
 >
 > ```
 > index:  0   1  2
 > nums :  5  -3  5
 > ```
 >
-> **Sawaal:** lagaatar subarray chuno (gol ghoom ke bhi le sakte, khaali nahi chalega) jiska jod sabse bada ho.
-> Jawab 10 hona chahiye: index 2 ka 5, phir ghoom ke index 0 ka 5.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Pehle bina ghoome, upar MAX SUBARRAY wala hi chala.
+> ```
+> index 2 ka 5, phir ghoom ke index 0 ka 5  ->  10
+> ```
 >
-> **index 0:** jod 5. Sabse bada 5.
+> **▸ CODE KI TARAH CHAL**
 >
-> **index 1:** 5 + (-3) = 2. Sabse bada 5.
+> ```
+> bina ghoome (upar MAX SUBARRAY)   i 0: jod 5   i 1: jod 2   i 2: jod 7    sabse bada 7
+> ghoom ke  [5 | 5] = 10            beech ka kaunsa subarray chhoot gaya?
+> poore jod (7) me se wo ghatao     -> kya bacha?
+> ```
 >
-> **index 2:** 2 + 5 = 7. Sabse bada 7.
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Ghoom ke sabse bada chahiye, to kaisa subarray chhodna sabse achha hai? Wo kaise nikaaloge, prefix jod se ya isi tareeke ka ulta? (Prefix jod 5, 2, 7 me -3 akela milta hai?)
+> 2. `[-3, -2, -3]` pe poora - sabse chhota = 0: wo kis subarray ka jod hai, usme kitne number bache? Sahi -2.
 >
-> **Ghoom ke:** `[5 | 5]` = 10. Beech ka kaunsa subarray chhoot gaya? Poore jod (7) me se wo ghatao: kya bacha? Ghoom ke sabse bada chahiye, to kaisa subarray chhodna sabse achha hai?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Do raaste: bina ghoome sabse bada, aur poora jod - sabse CHHOTA subarray.
-> Sabse chhota subarray kaise nikaaloge, prefix jod se ya isi tareeke ka ulta? (Prefix jod 5, 2, 7 me -3 akela milta hai?)
-> `[-3, -2, -3]` pe poora - sabse chhota = 0: wo kis subarray ka jod hai, usme kitne number bache? Sahi -2.
+> - **do raaste:** bina ghoome sabse bada (Kadane), aur poora jod - sabse CHHOTA subarray.
+> - **sabse chhota = Kadane ka MIN version** (`sum = min(sum + nums[i], nums[i])`), prefix jod se nahi.
+> - **`if (maxSum > 0)` tabhi `max(circularSum, maxSum)`:** sab minus pe poora - sabse chhota = 0 = KHAALI subarray, galat; tab sirf `maxSum`.
+> - Yahan: 7 - (-3) = 10.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -625,16 +673,22 @@ upar MAX SUBARRAY ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index:  0  1    2  3  4
 > nums :  2  1  -99  3  3
 > ```
 >
-> **Aankh se dekh:** 9. `[2, 1]` = 3 aur `[3, 3]` = 6, beech ka -99 chhoda.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 9.  [2, 1] = 3  aur  [3, 3] = 6,  beech ka -99 chhoda
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > deewar index 0 ke baad    left (2) me sabse bada 2       right (-99 3 3) me sabse bada 6    total 8
@@ -642,8 +696,7 @@ upar MAX SUBARRAY ka bhai.
 > har deewar pe dono taraf saare subarray dobara ginu?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Dobara na ginna pade, to har index ke liye pehle se kya bhar ke rakhoge: left se "0..i me KAHIN bhi sabse bada", aur right se? Ye ek kadam me banega, ya pehle "yahin KHATAM hone wala" chahiye?
 > 2. Deewar index 1 ke baad right ka hissa kis index se shuru hota hai? Right wala array us index ka padhoge ya ek aage ka? Deewar aakhri index 4 ke baad bhi khadi ho sakti?
 >

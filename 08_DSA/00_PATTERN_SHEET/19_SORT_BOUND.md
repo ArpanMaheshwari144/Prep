@@ -46,29 +46,42 @@ time:  1  2  3  4  5  6  7  8
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye bande likh, har banda = (start, end), us ghante se us ghante tak kaam (upar wali tasveer):
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (har banda = (start, end), us ghante se us ghante tak kaam; baat tabhi jab ghante OVERLAP karein; team me kam se kam EK banda X baaki SAB se baat kare)
 >
 > ```
 > index:    0      1      2      3      4
 > banda : [1,2]  [6,7]  [4,5]  [3,8]  [1,2]
 > ```
 >
-> **Sawaal:** do bande tabhi baat karte jab kaam ke ghante OVERLAP karein (kabhi ek saath kaam pe hon). TEAM tabhi banti jab team me kam se kam EK banda (X) aisa ho jo baaki SAB se baat kare. Sabse badi team kitni?
-> Jawab 3 hona chahiye: X = [3,8], uske ghanton ke andar [4,5] aur [6,7] -> team {[3,8], [4,5], [6,7]}.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Ek-ek bande ko X maan, aur gin X se kaun baat NAHI kar sakta.
+> ```
+> 3   ->  X = [3,8], uske ghanton ke andar [4,5] aur [6,7]  ->  team {[3,8], [4,5], [6,7]}
+> ```
 >
-> **X = [1,2] (index 0):** [6,7], [4,5], [3,8] teeno 2 ke baad shuru, baat nahi. Doosra [1,2] saath hai. Team = 5 - 3 = 2.
+> **▸ CODE KI TARAH CHAL** (ek-ek bande ko X maan, gin X se kaun baat NAHI kar sakta)
 >
-> **X = [3,8] (index 3):** dono [1,2] to 3 se pehle hi khatam, baat nahi. [6,7], [4,5] andar. Team = 5 - 2 = 3.
-> Har X pe baaki SAB ko ek-ek karke dekha (n^2). Baat nahi karne wale do tarah ke: X ke start se PEHLE khatam, aur X ke end ke BAAD shuru.
-> "Pehle khatam" ginne ke liye kis cheez ki list chahiye, ENDS ya STARTS? "Baad shuru" ke liye kaunsi?
+> ```
+> X = [1,2]   [6,7] [4,5] [3,8] teeno 2 ke baad shuru, baat nahi     team = 5 - 3 = 2
+> X = [3,8]   dono [1,2] 3 se pehle hi khatam, baat nahi              team = 5 - 2 = 3
+> har X pe baaki SAB ko ek-ek karke dekha (n^2)  ->  ?
+> ```
 >
-> **Dekha?** Har X pe ek hi sawaal: kitne X se pehle khatam, kitne X ke baad shuru.
-> Wo list ek baar sorted rakh lo to ye ginti ek jhatke me kaise? Kaunsa bound, kis list pe?
-> Dushman: `[1,100] [200,201] [200,202] [200,203]`. Sirf sabse LAMBA [1,100] ko X banaya to team kitni? [200,201] ko banaya to? STARTS = [1, 200, 200, 200] me `upper_bound(201)` ka index kya, aur 201 ke baad shuru kitne? Index aur ginti ek hi cheez hai?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Baat nahi karne wale do tarah ke: X ke start se PEHLE khatam, aur X ke end ke BAAD shuru. "Pehle khatam" ginne ke liye kis cheez ki list chahiye, ENDS ya STARTS? "Baad shuru" ke liye kaunsi?
+> 2. Wo list ek baar sorted rakh lo to ye ginti ek jhatke me kaise? Kaunsa bound, kis list pe, aur bound INDEX deta ya ginti?
 >
-> **Ab code likh, neeche wale code se mila.**
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **`s`, `e` dono sort** (ek baar), phir har X pe do bound.
+> - **pehle khatam = `lower_bound(ENDS, X.start)`** (index = ginti, kyunki shuru se gin rahe).
+> - **baad shuru = `n - upper_bound(STARTS, X.end)`**: bound INDEX deta, ginti = n - index.
+> - **team = `n - lb - up`**, sabka max.
+> - Dushman: `[1,100] [200,201] [200,202] [200,203]`. Sirf sabse LAMBA [1,100] ko X banaya to team kitni? [200,201] ko banaya to? STARTS = [1, 200, 200, 200] me `upper_bound(201)` ka index kya, aur 201 ke baad shuru kitne? Index aur ginti ek hi cheez hai?
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >

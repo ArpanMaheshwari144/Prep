@@ -51,7 +51,9 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 >        c0 c1 c2
@@ -60,9 +62,13 @@
 >  r2  [ 1  1  1 ]
 > ```
 >
-> **Aankh se dekh:** 0 sirf (r1, c1) pe. Row 1 aur col 1 poore 0 -> `[[1,0,1],[0,0,0],[1,0,1]]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 0 sirf (r1, c1) pe. Row 1 aur col 1 poore 0 -> [[1,0,1],[0,0,0],[1,0,1]]
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > (r0, c0) se (r1, c0) tak   sab 1                 -> kuch nahi
@@ -70,8 +76,7 @@
 > (r1, c2)   ab yahan 0 dikh raha                  -> ye ASLI 0 hai?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. (r1, c2) ka 0 asli tha ya abhi tune banaya? Iski bhi row / col 0 kar di to (r0, c2) aur (r2, c2) ka kya hua? Jawab se mila?
 > 2. To asli 0 kahan-kahan the, wo pehle kahan yaad rakhoge, aur 0 kab bharoge?
 >
@@ -151,7 +156,9 @@ upar SET MATRIX ZEROES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (1 = server):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (1 = server)
 >
 > ```
 >        c0 c1 c2 c3
@@ -160,9 +167,14 @@ upar SET MATRIX ZEROES ka bhai.
 >  r2  [ 0  0  1  1 ]
 > ```
 >
-> **Aankh se dekh:** 5. (r0, c0) aur (r0, c1) row 0 me saath · (r1, c2) aur (r2, c2) col 2 me saath · (r2, c3) row 2 me (r2, c2) ke saath. Akela koi nahi.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 5.  (r0, c0) aur (r0, c1) row 0 me saath · (r1, c2) aur (r2, c2) col 2 me saath
+>     (r2, c3) row 2 me (r2, c2) ke saath. Akela koi nahi.
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > (r0, c0)   row 0 me aur koi?   (r0, c1) haan      -> gina 1
@@ -170,8 +182,7 @@ upar SET MATRIX ZEROES ka bhai.
 > (r1, c2)   row 1 me akela. col 2 me aur koi?      -> poora col 2 ghoomna padega?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har server pe uski poori row aur poora col ghoomna bhaari hai. Pehle se kya gin ke rakhoge ki seedha bata sako "row 1 me kitne, col 2 me kitne"?
 > 2. (r1, c2) ki row 1 ki ginti 1 aayi: wo 1 kaun hai? To "saathi hai" bolne ke liye ginti kitni honi chahiye?
 >
@@ -312,7 +323,9 @@ PATTERN — har chakkar ke 4 kadam:
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 >        c0 c1 c2
@@ -321,9 +334,13 @@ PATTERN — har chakkar ke 4 kadam:
 >  r2  [ 7  8  9 ]
 > ```
 >
-> **Aankh se dekh:** `[1, 2, 3, 6, 9, 8, 7, 4, 5]`. Bahar ka gola pehle, beech ka 5 aakhir me.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (chaar deewar: top, right, bottom, left):**
+> ```
+> [1, 2, 3, 6, 9, 8, 7, 4, 5]   bahar ka gola pehle, beech ka 5 aakhir me
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (chaar deewar: top, right, bottom, left)
 >
 > ```
 > top row 0      1 2 3     -> top = 1
@@ -332,8 +349,7 @@ PATTERN — har chakkar ke 4 kadam:
 > left col 0     4         -> left = 1          5 abhi bacha
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Chaar loop ek baar chale, 5 reh gaya. 5 kaise aayega: chaaron loop dobara chalane padenge? Kab tak (top, bottom, left, right kya bolte hain)?
 > 2. Doosre chakkar me top = bottom = left = right = 1. 5 chhapa, top = 2 hua. Ab kaunsi do deewar cross ho gayi jo bolti hain "ruk jaao"?
 >
@@ -410,7 +426,9 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye matrix bana (2 row, 3 column):
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (2 row, 3 column)
 >
 > ```
 >        c0 c1 c2
@@ -418,26 +436,28 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 >  r1  [ 4  5  6 ]
 > ```
 >
-> **Sawaal:** TRANSPOSE = row ko column bana do: pehli row naye ka pehla column. matrix[i][j] naye me [j][i] pe jaata.
-> Jawab `[[1, 4], [2, 5], [3, 6]]` hona chahiye (3 row, 2 column).
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Har cell padh, dekh ki naye me kahan jaata hai.
+> ```
+> [[1, 4], [2, 5], [3, 6]]   pehli row bani pehla col; 3 row, 2 column
+> ```
 >
-> **(r0, c0) = 1:** naye me (0, 0).
+> **▸ CODE KI TARAH CHAL**
 >
-> **(r0, c1) = 2:** naye me (1, 0).
+> ```
+> (r0, c0) = 1    naye me (0, 0)
+> (r0, c1) = 2    naye me (1, 0)
+> (r0, c2) = 3    naye me (2, 0)    -> naye me row 2 hai? naya kis size ka banega?
+> ```
 >
-> **(r0, c2) = 3:** naye me (2, 0). Naya matrix purane jitna (2 row x 3 col) banaya hota to row 2 hai? To naya kitni row, kitne col ka?
->
-> **(r1, c0) = 4:** naye me (0, 1). Baaki khud bhar.
->
-> **Dekha?** Har cell pe ek hi sawaal: (i, j) naye me kahan?
-> Loop naye ke size pe chalaoge to naye ke har (i, j) me purane ka kaunsa cell aayega?
->
-> **Ab code likh, neeche wale code se mila.**
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. (r1, c0) = 4 naye me kahan gaya? Ye aur upar ke teen, chaaron mila ke bata: purana (i, j) naye me kahan jaata?
+> 2. Naya matrix purane jitna (2 row x 3 col) banaya to 3 kahan rakhoge? Naya kitni row, kitne col ka, aur loop kiske size pe chalaoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
+> - **(i, j) -> (j, i):** loop naye ke size pe, `ans[i][j] = matrix[j][i]`.
+> - **naya size `col x row`:** purane jitna banaya to non-square pe bahar (row 2 hai hi nahi).
 > - **Arpan (8-Jul), copy pe index se pattern khud nikla:** "0,0 -> 0,0 · 0,1 -> 1,0 · 1,0 -> 0,1 · 0,2 -> 2,0" = (i, j) naye me (j, i).
 >
 > </details>

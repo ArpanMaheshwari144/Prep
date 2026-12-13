@@ -45,24 +45,29 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > g (bhookh) :  1   2   3
 > s (cookie) :  1   1
 > ```
 >
-> **Aankh se dekh:** 1. Dono cookie size 1, sirf bhookh 1 wala khush.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (i = bachcha, j = cookie):**
+> ```
+> 1   ->  dono cookie size 1, sirf bhookh 1 wala khush
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (i = bachcha, j = cookie)
 >
 > ```
 > bachcha 1, cookie 1    1 >= 1? haan -> khush, count 1, dono aage
 > bachcha 2, cookie 1    1 >= 2? nahi -> cookie chhoti, ab ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Cookie chhoti padi: kaun aage badhe, bachcha ya cookie? Ye cookie aage kisi bachche ke kaam aayegi?
 > 2. Pehli cookie bhookh 1 ke barabar thi: shart me barabar aayega ya nahi? Aur array chhote se bade na mile to pehle kya?
 >
@@ -146,6 +151,40 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (har number = us index se zyada se zyada kitne kadam)
+>
+> ```
+> index:  0  1  2  3  4
+> nums :  3  2  1  0  4
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> false   ->  sab raaste index 3 (value 0) pe atakte, 4 tak koi nahi
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (har index pe: yahan se sabse door kaunsa index)
+>
+> ```
+> index 0      3 kadam  ->  3 tak                 sabse door 3
+> index 1, 2   1 + 2 = 3,  2 + 1 = 3              sabse door ab bhi 3
+> index 3      0 kadam, kahin nahi                sabse door 3
+> index 4      4 kadam. par index 4 tak sach me pahunche bhi?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Har index pe "pahunch bhi sakta? yahan se sabse door kahan tak?" Iske liye ek hi number yaad rakhna kaafi: kaunsa? Index 1 ke "2 kadam" ko seedha 2 likh dete (index nahi) to?
+> 2. Index 4 pe "pahunche?" ki jaanch pehle karoge ya sabse door badhane ke baad? Iske 4 kadam gin liye to?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **ek number `maxReach = 0`** (index 0 pe to khade hi ho).
+> - **`if (i > maxReach) return false;` PEHLE**, phir **`maxReach = max(maxReach, i + nums[i])`** (kadam + index = absolute index).
+> - ant me `return maxReach >= nums.size() - 1`.
+>
 > **FARTHEST YAAD NA AAYE TO: BRUTE SE SEEDHI** (Arpan, 7-Dec raat)
 > - sawaal haan / na maang raha: ya to pahunch sakte ho ya nahi.
 > - 2 se main index 1 pe ya index 2 pe kood sakta hoon. choice hai mere paas, to ye recursion hai, ped ban raha.
@@ -156,33 +195,7 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > - [3,2,1,0,4]: max ghoom-phir ke 3 pe hi. i = 4 pe for loop pahuncha hai, max nahi. i max se aage nikal gaya to return false.
 > - pattern pehle se dimaag me tha tabhi nikla. DP se seedha for loop invent karna mere liye impossible.
 >
-> **Arpan bhai, copy nikaal.** Ye array bana (har number = us index se zyada se zyada kitne kadam):
->
-> ```
-> index:  0  1  2  3  4
-> nums :  3  2  1  0  4
-> ```
->
-> **Sawaal:** index 0 se shuru, har index se utne ya kam kadam kood sakte. Aakhri index tak pahunch sakte ho? haan / na.
-> Jawab false hona chahiye: sab raaste index 3 (value 0) pe atakte, 4 tak koi nahi.
->
-> **Chal, saath chalte hain.** Har index pe dekh, yahan se sabse door kaunsa index:
->
-> **index 0:** 3 kadam -> index 3 tak.
->
-> **index 1:** 2 kadam -> index 1 + 2 = 3 tak. Ab tak sabse door 3.
->
-> **index 2:** 1 kadam -> index 3. Sabse door ab bhi 3.
->
-> **index 3:** 0 kadam. Kahin nahi. Sabse door 3.
->
-> **index 4:** 4 kadam. Par index 4 tak sach me pahunche bhi? Sabse door to 3 tha. Iske 4 kadam gin loge to?
->
-> **Dekha?** Har index pe ek hi sawaal: kya main yahan tak pahunch bhi sakta, aur yahan se sabse door kahan tak.
-> Iske liye ek hi number yaad rakhna kaafi: kaunsa?
-> Index 4 pe "pahunche?" ki jaanch pehle karoge ya sabse door badhane ke baad? Aur index 1 ke "2 kadam" ko seedha 2 likh dete (index nahi) to?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -259,24 +272,29 @@ upar JUMP GAME ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index :  0  1  2  3  4  5  6  7
 > nums  :  2  3  1  4  1  1  1  2
 > ```
 >
-> **Aankh se dekh:** 3 chhalaang.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (ek chhalaang = ek RANGE):**
+> ```
+> 3 chhalaang
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (ek chhalaang = ek RANGE)
 >
 > ```
 > range [0..0]   sabse door = 0+2 = 2               -> agli range [1..2], chhalaang 1
 > range [1..2]   sabse door = max(1+3, 2+1) = 4     -> agli range ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har index pe +1 karte to is array pe kitna aata? Ek chhalaang ko kaise gina?
 > 2. Range [1..2] ke baad agli range kahan se shuru, kahan tak? Loop kab rukega?
 >
@@ -359,15 +377,21 @@ upar / pichhle hisse ke MERGE INTERVALS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (number line pe kheench):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (number line pe kheench)
 >
 > ```
 > intervals :  [1,2]   [2,3]   [3,4]   [1,3]
 > ```
 >
-> **Aankh se dekh:** 1. [1,3] hatao, baaki sirf chhoote hain.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (start se sort, ek rakha hua + ek agla):**
+> ```
+> 1   ->  [1,3] hatao, baaki sirf chhoote hain
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (start se sort, ek rakha hua + ek agla)
 >
 > ```
 > sort:  [1,2]  [1,3]  [2,3]  [3,4]
@@ -375,8 +399,7 @@ upar / pichhle hisse ke MERGE INTERVALS ka bhai.
 > rakha ?       agla [2,3]   ...
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. [1,2] aur [1,3] takraaye: kise rakhoge, aur kya dekh ke (shuru ya end)?
 > 2. [1,2] aur [2,3] 2 pe sirf chhoote: takraav ginoge? Shart me barabar aayega?
 >
@@ -478,7 +501,9 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (gol ghera, 5 pump):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (gol ghera, 5 pump)
 >
 > ```
 > index :  0  1  2  3  4
@@ -486,17 +511,20 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 > cost  :  3  4  5  1  2
 > ```
 >
-> **Aankh se dekh:** 3. Index 3 se tank 3, 6, 4, 2, 0: kabhi minus nahi.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (gaadi ke tank me gas - cost jodta ja):**
+> ```
+> 3   ->  index 3 se tank 3, 6, 4, 2, 0: kabhi minus nahi
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (gaadi ke tank me gas - cost jodta ja)
 >
 > ```
 > index 0   1 - 3 = -2   tank -2   minus! tank 0, naya start = ?
 > index 1   2 - 4 = -2   tank -2   minus! tank 0, naya start = ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Tank minus hua to naya start kaunsa: jahan fail hua wahi index, ya uske aage?
 > 2. Ant me start 3 bachta. 3 se poora chakkar hota hai, ye bina dobara ghoome kaise pakka karoge? Saare gas - cost ka jod kitna?
 >
@@ -598,15 +626,21 @@ tasks=[A,A,A,B,B,B], n=2
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** n = 2
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
-> tasks :  A  A  A  B  B  B
+> tasks :  A  A  A  B  B  B        n = 2
 > ```
 >
-> **Aankh se dekh:** 8. `A B _ A B _ A B`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 8   ->  A B _ A B _ A B
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > gin: A 3, B 3            sabse zyada 3 (A)
@@ -614,8 +648,7 @@ tasks=[A,A,A,B,B,B], n=2
 > B daalo: A B _ A B _ A   teesra B kahan?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Gadde kitne, aur aakhri A ke baad gadda kyun nahi?
 > 2. B ki 3 copy, par gaddon me kitni ghusi (ek gadde me ek kaam ki kitni copy)? Teesri kahan gayi, aur khaali slot kitne bache?
 >
@@ -703,16 +736,22 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index :  0  1  2  3  4  5
 > s     :  a  b  a  b  c  c
 > ```
 >
-> **Aankh se dekh:** `[4, 2]`. "abab" | "cc".
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (har akshar ki AAKHRI jagah, tukda kam se kam wahan tak):**
+> ```
+> [4, 2]   ->  "abab" | "cc"
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (har akshar ki AAKHRI jagah, tukda kam se kam wahan tak)
 >
 > ```
 > aakhri jagah:  a -> 2,  b -> 3,  c -> 5
@@ -721,8 +760,7 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 > index 2  a   end = ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Index 2 pe a ki aakhri jagah 2: end 2 kar doge ya 3 hi rahega? Kyun?
 > 2. Tukda kab kaata (index 3 pe kya dikha), lambai kitni, aur agla tukda kahan se shuru?
 >

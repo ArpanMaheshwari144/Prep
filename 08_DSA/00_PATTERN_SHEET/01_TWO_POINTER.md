@@ -40,15 +40,21 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums :  0   1   0   3   12
 > ```
 >
-> **Aankh se dekh:** non-zero 1, 3, 12 usi kram me aage, dono 0 peeche -> `[1, 3, 12, 0, 0]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> non-zero 1, 3, 12 usi kram me aage, dono 0 peeche  ->  [1, 3, 12, 0, 0]
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > index 0   0    -> chhod
@@ -57,8 +63,7 @@
 > index 3   3    -> non-zero, ye kis index pe baithega?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Ek ungli har index padh rahi hai. "Agla non-zero kis index pe baithega", ye kaun yaad rakhega, aur wo kab aage badhega?
 > 2. Index 2 ke 0 pe padhne wali ungli aage badhi ya ruki? Wo har index pe badhti hai ya sirf non-zero pe?
 >
@@ -204,31 +209,40 @@ upar MOVE ZEROES aur REMOVE DUP ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, val = 3 (val wale index pe gola laga):
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (val = 3, val wale index pe gola laga)
 >
 > ```
 > index:  0  1  2  3
 > nums :  3  2  2  3
 > ```
 >
-> **Sawaal:** jitne number val ke barabar, sab hatao, isi array me. Bache hue number shuru ke index me aa jaayein (unka kram kuch bhi chalega). Kitne bache (k), wo lautao.
-> Jawab k = 2 hona chahiye, aur shuru ke do index `[2, 2]`.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Ek ungli se har index padhta ja, aur dekh jo number rakhna hai wo kis index pe baithega.
+> ```
+> 3 hate, bache 2, 2   ->  k = 2,  shuru ke do index [2, 2]
+> ```
 >
-> **index 0:** 3 = val. Hatana hai, chhod. Abhi tak ek bhi number nahi rakha, to pehla rakhne wala index 0 pe baithega.
+> **▸ CODE KI TARAH CHAL**
 >
-> **index 1:** 2, rakhna hai. Index 0 pe baitha: `[2, 2, 2, 3]`. Ab tak 1 number rakha.
+> ```
+> index 0   3 = val   -> chhod
+> index 1   2         -> rakhna hai, index 0 pe baitha     [2, 2, 2, 3]
+> index 2   2         -> rakhna hai, ye kis index pe baithega?
+> ```
 >
-> **index 2:** 2, rakhna hai. Ye kis index pe baithega?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. "Agla kahan baithega" kaun yaad rakhega?
+> 2. REMOVE DUP jaisa pehle ungli aage karke likha to index 1 ka 2 kahan baithta, aur index 0 pe kya bacha reh jaata: wo val hai ya nahi? Ant me us ungli ki value aur rakhe gaye number ki ginti same hai ya ek kam?
 >
-> **index 3:** 3 = val, chhod.
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har index pe ek hi sawaal: rakhna hai ya nahi, aur rakhna hai to kahan.
-> "Agla kahan baithega" kaun yaad rakhega?
-> REMOVE DUP jaisa pehle ungli aage karke likha to index 1 ka 2 kahan baithta, aur index 0 pe kya bacha reh jaata: wo val hai ya nahi? Ant me us ungli ki value aur rakhe gaye number ki ginti same hai ya ek kam?
+> - **slow = agla rakhne wala kahan baithega, fast = har index padhta.** Dono 0 se.
+> - **val nahi hai to pehle likho, phir `slow++`:** Move Zeroes jaisa, Remove Dup se ULTA.
+> - **`return slow`:** slow khud hi ginti hai (k), `+ 1` nahi.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -292,15 +306,21 @@ int removeElement(vector<int> &nums, int val) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s :  r   a   c   e   c   a   r
 > ```
 >
-> **Aankh se dekh:** aage se "racecar", peeche se bhi "racecar" -> true.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> aage se "racecar", peeche se bhi "racecar"  ->  true
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > left 0 (r)   right 6 (r)   same -> dono andar
@@ -308,8 +328,7 @@ int removeElement(vector<int> &nums, int val) {
 > left 2 (c)   right 4 (c)   same -> ab?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. right ko pehli baar index 6 pe rakha. s ki size 7 hai: size se kaise nikaala? Index 7 pe kya pada hai?
 > 2. Beech ka 'e' akela bacha: loop kab ruke? Aur kahin akshar alag milta to aage dekhna zaroori tha?
 >
@@ -369,15 +388,22 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s :  "A man, a plan, a canal: Panama"
 > ```
 >
-> **Aankh se dekh:** space, comma, ':' hata do, sab chhota karo -> "amanaplanacanalpanama". Aage-peeche same -> true.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> space, comma, ':' hata do, sab chhota karo  ->  "amanaplanacanalpanama"
+> aage-peeche same  ->  true
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > left 0 ('A')   right 29 ('a')   'A' aur 'a' same maano -> dono andar
@@ -385,8 +411,7 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 > left 2 ('m')   right 28 ('m')   same -> dono andar
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Left 1 pe space hai. Yahan "alag hai, false" bol diya to jawab kya aata? Us ungli ka kya karoge?
 > 2. 'A' aur 'a' ko seedha `==` se milaya to same nikle? Dono ko ek jaisa kaise karoge?
 >
@@ -452,23 +477,28 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s :  a   b   c   a
 > ```
 >
-> **Aankh se dekh:** 'c' hatao -> "aba" (ya 'b' hatao -> "aca") -> true.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 'c' hatao -> "aba"  (ya 'b' hatao -> "aca")  ->  true
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > left 0 (a)   right 3 (a)   same -> dono andar
 > left 1 (b)   right 2 (c)   alag -> ek hata sakte ho. kaunsa?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. 'b' (index 1) hataya to bacha hissa kis index se kis index tak? 'c' (index 2) hataya to? Dono likh.
 > 2. Pehle se pata hai kaunsa hatana? Nahi to dono bache hisse palindrome hain ya nahi, ye kaun jaanchega? Upar wala SIMPLE kaam aa sakta?
 >
@@ -541,15 +571,21 @@ upar VALID PALINDROME (FULL) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s :  h   e   l   l   o
 > ```
 >
-> **Aankh se dekh:** vowels e, o ulte -> o, e. h l l apni jagah -> "holle".
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> vowels e, o ulte -> o, e.  h l l apni jagah  ->  "holle"
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > left 0 (h)   right 4 (o)   h vowel nahi -> left aage
@@ -557,8 +593,7 @@ upar VALID PALINDROME (FULL) ka bhai.
 > left 2 (l)   right 3 (l)   ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Jo ungli vowel pe nahi (jaise 'h'), sirf wahi hili ya dono? Left 2, right 3 pe dono 'l': kaunsi hile?
 > 2. Dono ungli ek hi index pe aa gayi to us akshar ko kisi se badalna hai? Loop chale ya ruke?
 >
@@ -665,16 +700,22 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index  :  0  1  2  3  4  5  6  7  8
 > height :  1  8  6  2  5  4  8  3  7
 > ```
 >
-> **Aankh se dekh:** index 1 (8) aur index 8 (7): chhoti 7 x doori 7 = 49.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> index 1 (8) aur index 8 (7):  chhoti 7 x doori 7 = 49
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > low 0 (1)   high 8 (7)   chhoti 1 x doori 8 = 8    -> kaunsi ungli hile?
@@ -682,8 +723,7 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 > low 1 (8)   high 7 (3)   chhoti 3 x doori 6 = 18   -> jawab me kya rakha?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. low 0 pe 1 wali line hai. Use pakde rakha to chhoti hamesha 1 hi rahegi, doori ghategi: area badh sakta? To har round kaunsi ungli andar?
 > 2. 49 ke baad 18 aaya. Jawab wala variable 18 ho gaya ya 49 hi raha? Kaise pakka karoge?
 >
@@ -747,15 +787,21 @@ upar CONTAINER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** target = 9
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (target = 9)
 >
 > ```
 > nums :  2   7   11   15
 > ```
 >
-> **Aankh se dekh:** 2 + 7 = 9, pehla aur doosra number -> `[1, 2]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 2 + 7 = 9, pehla aur doosra number  ->  [1, 2]
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > left 0 (2)   right 3 (15)   2 + 15 = 17   bada -> kaunsi ungli hile?
@@ -763,8 +809,7 @@ upar CONTAINER ka bhai.
 > left 0 (2)   right 1 (7)    2 + 7  = 9    mil gaya -> kya lautaoge?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Jod 17 bada aaya: array sorted hai, kaunsi ungli hilane se jod GHATEGA? Chhota aata to kaunsi?
 > 2. Mila left 0, right 1 pe. Jawab `[1, 2]` hai: index aur jawab me kya farak?
 >
@@ -825,24 +870,29 @@ upar TWO SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** c = 5
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (c = 5)
 >
 > ```
 > number :  0   1   2
 > square :  0   1   4
 > ```
 >
-> **Aankh se dekh:** 1*1 + 2*2 = 1 + 4 = 5 -> true.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> 1*1 + 2*2 = 1 + 4 = 5  ->  true
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > low 0   high 2   0 + 4 = 4   c (5) se chhota -> kaunsi ungli hile?
 > low 1   high 2   1 + 4 = 5   mil gaya -> true
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. high 2 se kyun shuru kiya? 5 se uska rishta kya: kaunsa sabse bada number jiska square 5 se zyada na ho?
 > 2. Sawaal me a aur b alag hone ki shart hai? Nahi, to low aur high ek hi number pe aa jaayein tab loop chale ya ruke?
 >
@@ -904,23 +954,29 @@ upar TWO SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums :  -1   0   1   2   -1   -4
 > ```
 >
-> **Aankh se dekh:** `[-1, -1, 2]` aur `[-1, 0, 1]`. -1 do baar hai, par `[-1, 0, 1]` sirf ek baar.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (ek number pakka, baaki do ka jod = uska ulta):**
+> ```
+> [-1, -1, 2]  aur  [-1, 0, 1]
+> -1 do baar hai, par [-1, 0, 1] sirf ek baar
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (ek number pakka, baaki do ka jod = uska ulta)
 >
 > ```
 > pakka -1 (index 0)   baaki do ka jod 1 chahiye   0 + 1 = 1   -> [-1, 0, 1]
 > pakka -1 (index 4)   baaki do ka jod 1 chahiye   0 + 1 = 1   -> [-1, 0, 1] PHIR?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Baaki do ka jod dhoondhna = kaunsa sawaal? Wo chalane ke liye, aur dono -1 bagal me laane ke liye, loop se PEHLE kya karoge?
 > 2. Dohra group kin-kin ungliyon se aa sakta? Jodi milne ke baad low aur high ko kitna hilaoge, aur bagal me same number ho to?
 >
@@ -1004,24 +1060,29 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums :  -4   -1   0   3   10
 > ans  :   _    _   _   _    _
 > ```
 >
-> **Aankh se dekh:** squares 16, 1, 0, 9, 100 -> sorted `[0, 1, 9, 16, 100]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> squares 16, 1, 0, 9, 100  ->  sorted [0, 1, 9, 16, 100]
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > left 0 (-4 -> 16)   right 4 (10 -> 100)   bada 100 -> ans ke kis index pe?
 > left 0 (-4 -> 16)   right 3 (3 -> 9)      bada 16  -> ab kis index pe?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Sabse bada square kahan mila: beech me ya kisi sire pe? To ans ko kis sire se bharoge, aur agla khaali index kaun yaad rakhega?
 > 2. Ant me left aur right ek hi number pe aa jaayenge. Loop chale ya ruke? Ruka to ans ka pehla index khaali rahega?
 >
@@ -1099,16 +1160,22 @@ upar SQUARES OF SORTED ARR ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums1 :  1   2   3   _   _   _      (m = 3, peeche 3 khaali)
 > nums2 :  2   5   6                  (n = 3)
 > ```
 >
-> **Aankh se dekh:** nums1 = `[1, 2, 2, 3, 5, 6]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (peeche se):**
+> ```
+> nums1 = [1, 2, 2, 3, 5, 6]
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (peeche se)
 >
 > ```
 > index 5   3 vs 6   bada 6 -> index 5    [1, 2, 3, _, _, 6]
@@ -1116,8 +1183,7 @@ upar SQUARES OF SORTED ARR ka bhai.
 > index 3   3 vs 2   bada 3 -> kis array ke kis index se padha?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Aage se bharte to nums1 ka 1, 2, 3 mit jaata? Aakhri khaali index 5, ye m aur n se kaise nikaala?
 > 2. Ant me koi ek array khatam hoga. nums2 bacha to kya karna padega? nums1 bacha to kuch karna padega?
 >
@@ -1202,31 +1268,41 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index:  0  1  2
 > nums :  1  2  0
 > ```
 >
-> **Sawaal:** array me sirf 0, 1, 2. Pehle saare 0, phir 1, phir 2. sort() nahi, ek hi pass, isi array me.
-> Jawab `[0, 1, 2]` hona chahiye.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Ek ungli se padhta ja. 0 mile to wo sabse aage jaana hai, 2 mile to sabse peeche, 1 beech me.
+> ```
+> 0 aage, 1 beech, 2 peeche  ->  [0, 1, 2]
+> ```
 >
-> **index 0:** 1 hai. Beech wala, chhod, aage padh.
+> **▸ CODE KI TARAH CHAL**
 >
-> **index 1:** 2 hai. Ise peeche jaana, aakhri index 2 pe. Wahan 0 pada tha, jagah badli: `[1, 0, 2]`.
-> Ab index 1 pe jo 0 aaya, wo tune dekha? Padhne wali ungli abhi aage badhaye ya nahi?
+> ```
+> index 0   1   -> beech wala, chhod, aage padh
+> index 1   2   -> peeche jaana, index 2 ke 0 se badlo    [1, 0, 2]
+> index 1   0   -> index 1 pe naya 0 aaya, tune dekha? padhne wali ungli abhi aage badhaye ya nahi?
+> ```
 >
-> **index 1 phir:** ab peeche ke liye agla khaali index bhi 1 hai, aur padh bhi index 1 hi raha hai. Yahan padhna band kar deta to `[1, 0, 2]` reh jaata. Padhna kab tak chale?
-> 0 hai. Ise aage jaana, index 0 pe. Jagah badli: `[0, 1, 2]`.
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. "Agla 0 kahan baithega" aur "agla 2 kahan baithega", ye do jagah kaun yaad rakhega?
+> 2. Peeche se badli karke jo aaya, wo bina dekhe chhod diya to? Aur aage se badli karke jo aaya, wo pehle dekha hua hai ya nahi?
 >
-> **Dekha?** Har index pe ek hi sawaal: 0, 1 ya 2? 0 aage, 2 peeche, 1 beech me.
-> "Agla 0 kahan baithega" aur "agla 2 kahan baithega", ye do jagah kaun yaad rakhega?
-> Peeche se badli karke jo aaya, wo bina dekhe chhod diya to? Aur aage se badli karke jo aaya, wo pehle dekha hua hai ya nahi?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **teen ungli:** `low` = agla 0 kahan, `mid` = padhne wali, `high` = agla 2 kahan.
+> - **0 -> `swap(low, mid)`, `low++`, `mid++`** (low se aaya number pehle hi dekha hua). **1 -> sirf `mid++`.**
+> - **2 -> `swap(mid, high)`, sirf `high--`, `mid++` NAHI:** high se aaya number abhi dekha nahi.
+> - **`while (mid <= high)`:** index 1 pe padhna band karte to `[1, 0, 2]` reh jaata.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1285,23 +1361,28 @@ upar SORT COLORS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums :  3   1   2   4
 > ```
 >
-> **Aankh se dekh:** even 2, 4 pehle, odd 3, 1 baad -> jaise `[4, 2, 1, 3]` (koi bhi kram, bas even pehle).
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> even 2, 4 pehle, odd 3, 1 baad  ->  jaise [4, 2, 1, 3]  (koi bhi kram, bas even pehle)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > left 0 (3 odd)   right 3 (4 even)   dono galat jagah -> badlo   [4, 1, 2, 3]
 > left 1 (1 odd)   right 2 (2 even)   ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Badli kab ki? Sirf tab jab left pe odd aur right pe even. Left pe even hota to kya karte? Right pe odd hota to?
 > 2. Left pe even aur right pe odd: dono pehle se sahi jagah. Tab bhi badal diya to kya bigda?
 >
@@ -1371,16 +1452,22 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > s :  a   b   c
 > t :  a   h   b   g   d   c
 > ```
 >
-> **Aankh se dekh:** t me a..b..c usi kram me mil gaye (h, g, d hatao) -> true.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> t me a..b..c usi kram me mil gaye (h, g, d hatao)  ->  true
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > s 'a'   t 'a'   mila -> dono aage
@@ -1388,8 +1475,7 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 > s 'b'   t 'b'   mila -> dono aage
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. 'b' aur 'h' nahi mile. 'b' ab bhi dhoondhna hai: s ki ungli aage gayi ya wahin ruki?
 > 2. s ka 'c' t ke aakhri 'c' se mila, ab s khatam. Loop kab ruke, aur ant me kis cheez se pata chala ki true?
 >
@@ -1462,22 +1548,14 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [0,1,0,2,1,0,1,3,2,1,2,1] me index 5 (oonchai 0) pe khade ho: paani kitna rukega? kis-kis ko dekhna pada, kis taraf? pehle bar (index 0) pe kya? har bar pe yahi dobara karoge to kitna kaam? kya pehle se rakh loge?
+> **Arpan bhai, sab bhool ja.**
 >
-> <details><summary>Nikal liya? Ab milao (Arpan ka nikala)</summary>
->
-> - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): har bar pe khade ho -> peeche sabse oonchi building, aage sabse oonchi building, dono ka min - apni oonchai = paani ([0,1,0,2,1,0,1,3,2,1,2,1] me index 5: peeche 2, aage 3, min 2, 2 - 0 = 2). Pehla bar: left deewar nahi, paani beh jaata. Har bar pe peeche / aage dobara dhoondhna bekaar -> do array (leftMax, rightMax), ya do variable leftMax / rightMax + do pointer: chhoti taraf chalo, ans += max - apni oonchai.
->
-> </details>
->
-> **Arpan bhai, copy nikaal.** Ye bars bana (har number = building ki oonchai, har building 1 chaudi):
+> **▸ COPY PE LIKH** (har number = building ki oonchai, har building 1 chaudi)
 >
 > ```
 > index :  0  1  2  3
 > height:  4  1  4  1
-> ```
 >
-> ```
 > 4 |  #     #
 > 3 |  #     #
 > 2 |  #     #
@@ -1486,24 +1564,34 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 >      0  1  2  3
 > ```
 >
-> **Sawaal:** baarish ke baad buildings ke beech ke gaddhon me kul kitna paani rukega? Ek bar ke upar paani tabhi rukta jab uske LEFT me bhi aur RIGHT me bhi usse oonchi deewar ho; paani dono me se chhoti deewar tak bharta.
-> Jawab 3 hona chahiye: index 1 pe (left 4, right 4, zameen 1) paani 3. Index 3 ke right me deewar nahi, beh jaata.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Ek ungli left se, ek right se. Har round EK taraf ka bar niptao, aur har taraf ab tak ki sabse oonchi deewar yaad rakh.
+> ```
+> index 1: left 4, right 4, zameen 1  ->  paani 3
+> index 3: right me deewar nahi, beh jaata   ->  jawab 3
+> ```
 >
-> **left 0 (4), right 3 (1):** kis taraf ka bar niptana safe hai? Jis taraf niptaoge, doosri taraf koi badi deewar pakki khadi honi chahiye.
-> Right niptaya: index 3 ke right me kuch nahi, paani 0. Right ki sabse oonchi deewar ab 1.
+> **▸ CODE KI TARAH CHAL** (ek ungli left se, ek right se, har round EK taraf ka bar niptao)
 >
-> **left 0 (4), right 2 (4):** barabar. Left niptaya: index 0 khud deewar, paani 0. Left ki sabse oonchi ab 4.
+> ```
+> left 0 (4)   right 3 (1)   right deewar chhoti -> right niptao, paani 0, rightMax 1
+> left 0 (4)   right 2 (4)   barabar -> left niptao, khud deewar, leftMax 4
+> left 1 (1)   right 2 (4)   leftMax 4, right me 4 ki deewar khadi -> index 1 pe paani kitna?
+> ```
 >
-> **left 1 (1), right 2 (4):** left ki sabse oonchi 4, right me 4 ki deewar khadi. Index 1 pe paani kitna?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Kis taraf ka bar niptana safe hai, wo faisla deewar (height) dekh ke kiya, ya ab tak ke max dekh ke? Max dekh ke (left ka max <= right ka max) chala ke dekh: shuru me dono max 0, ans kitna aaya?
+> 2. left 2, right 2: dono ek hi bar pe mile. Is bar pe paani ho sakta tha? To loop kab ruke?
 >
-> **left 2, right 2:** dono ek hi bar pe mile. Is bar pe paani ho sakta tha?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Har round ek hi sawaal: kis taraf ka bar niptana safe hai.
-> Wo faisla deewar (height) dekh ke kiya, ya ab tak ke max dekh ke? Max dekh ke (left ka max <= right ka max) chala ke dekh: shuru me dono max 0, ans kitna aaya?
+> - **faisla DEEWAR pe:** `height[left] <= height[right]` -> left niptao, warna right. Max pe NAHI. Jis taraf niptao, doosri taraf badi deewar pakki khadi hai.
+> - **niptane wali taraf:** max > apni oonchai -> `ans += max - height`, warna max = height (nayi deewar). Phir wahi ungli andar.
+> - **leftMax / rightMax 0 se, `while (left < right)`:** milne ki jagah sabse oonchi deewar, uspe paani nahi.
+> - **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [0,1,0,2,1,0,1,3,2,1,2,1] me index 5 (oonchai 0) pe khade ho: paani kitna rukega? kis-kis ko dekhna pada, kis taraf? pehle bar (index 0) pe kya? har bar pe yahi dobara karoge to kitna kaam? kya pehle se rakh loge?
+> - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): har bar pe khade ho -> peeche sabse oonchi building, aage sabse oonchi building, dono ka min - apni oonchai = paani ([0,1,0,2,1,0,1,3,2,1,2,1] me index 5: peeche 2, aage 3, min 2, 2 - 0 = 2). Pehla bar: left deewar nahi, paani beh jaata. Har bar pe peeche / aage dobara dhoondhna bekaar -> do array (leftMax, rightMax), ya do variable leftMax / rightMax + do pointer: chhoti taraf chalo, ans += max - apni oonchai.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1647,29 +1735,40 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > index:  0  1  2
 > s    :  a  a  a
 > ```
 >
-> **Sawaal:** string ke saare SUBSTRING (lagaatar akshar ka tukda) me se kitne palindrome? Akela akshar bhi palindrome. Alag jagah ka same tukda alag gina jaata.
-> Jawab 6 hona chahiye: a, a, a (3) + "aa", "aa" (2) + "aaa" (1).
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Har index ko beech maan ke dono taraf phail.
+> ```
+> a, a, a (3)  +  "aa", "aa" (2)  +  "aaa" (1)  =  6
+> ```
 >
-> **index 0:** 'a' khud palindrome. Left me kuch nahi, phailna khatam. Aur index 0-1 ke beech se: "aa", palindrome.
+> **▸ CODE KI TARAH CHAL** (har index ko beech maan ke dono taraf phail)
 >
-> **index 1:** 'a' khud palindrome. Phaila: index 0 aur 2, dono 'a', to "aaa" bhi. Aur phaila to bahar. Aur index 1-2 ke beech se: "aa".
-> Index 1 (akela) se kitni baar phaila aur kitne palindrome mile? Ginti har phailav pe badhegi, ya phailna rukne ke baad ek baar?
+> ```
+> beech 0     'a'    -> palindrome, left me kuch nahi, ruko
+> beech 0-1   "aa"   -> palindrome
+> beech 1     'a'    -> palindrome, phaila 0..2 "aaa" -> palindrome. ginti kab-kab badhi?
+> ```
 >
-> **index 2:** 'a' khud palindrome. Index 2-3 ke beech: index 3 hai hi nahi. Pehle `s[2] == s[3]` padha aur range baad me dekhi, to?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Index 1 (akela) se kitni baar phaila aur kitne palindrome mile? Ginti har phailav pe badhegi, ya phailna rukne ke baad ek baar?
+> 2. Index 2-3 ke beech: index 3 hai hi nahi. Pehle `s[2] == s[3]` padha aur range baad me dekhi, to?
 >
-> **Dekha?** Har index pe ek hi sawaal: yahan se dono taraf kitna phail sakta? Beech do tarah ke: ek akshar wala aur do akshar wala.
-> Phailne ka kaam alag function me rakha aur ginti usme badhayi: bahar wali ginti me badlaav kaise dikhega?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **har index pe do beech:** ek akshar wala `solve(i, i)`, do akshar wala `solve(i, i + 1)`.
+> - **`while (i >= 0 && j < s.size() && s[i] == s[j])`:** range PEHLE, phir milao. Har match pe `count++` (ant me ek baar nahi).
+> - **`int &count`:** phailne ka kaam alag function me, bina `&` bahar wali ginti badhti hi nahi.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >

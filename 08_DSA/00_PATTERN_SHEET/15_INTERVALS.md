@@ -86,15 +86,21 @@ ans = [1,3]
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (number line pe kheench):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (number line pe kheench)
 >
 > ```
 > intervals :  [1,3]   [2,6]   [8,10]   [15,18]
 > ```
 >
-> **Aankh se dekh:** `[[1,6], [8,10], [15,18]]`. [1,3] aur [2,6] chadhe, baaki alag.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal:**
+> ```
+> [[1,6], [8,10], [15,18]]   ->  [1,3] aur [2,6] chadhe, baaki alag
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
 >
 > ```
 > ans = [1,3]
@@ -102,8 +108,7 @@ ans = [1,3]
 > [8,10]   8 <= 6?                         nahi -> naya           -> ans [1,6] [8,10]
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. [8,10] ko kis se milaya: apne agle [15,18] se jodi bana ke, ya ans ke aakhri se? Kyun?
 > 2. Ye intervals shuru ke kram me mile. Kram me na milte to loop se pehle kya karoge?
 >
@@ -184,30 +189,40 @@ upar MERGE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Number line bana aur ye meetings kheench (har ek = [shuru, end]):
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (number line pe kheench, har ek = [shuru, end])
 >
 > ```
 > index   :  0      1      2
 > meetings:  [3,5]  [1,3]  [4,6]
 > ```
 >
-> **Sawaal:** ek hi insaan saari meetings me ja sakta? Koi do meeting ek saath chal rahi hon (takraav) to nahi -> false. Ek khatam usi pal doosri shuru = chalta hai.
-> Jawab false hona chahiye: [4,6] shuru hui jab [3,5] abhi chal rahi thi.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Number line pe left se right dekh: pehle [1,3], phir [3,5], phir [4,6]:
+> ```
+> false   ->  [4,6] shuru hui jab [3,5] abhi chal rahi thi
+> ```
 >
-> **[1,3]:** pehli meeting.
+> **▸ CODE KI TARAH CHAL** (number line pe left se right)
 >
-> **[3,5]:** 3 pe [1,3] khatam, usi pal ye shuru. Insaan ja sakta, chalta hai.
+> ```
+> [1,3]   pehli meeting                          rakhe: [1,3]
+> [3,5]   3 pe [1,3] khatam, usi pal ye shuru    -> chalta hai
+> [4,6]   4 pe shuru, [3,5] 5 tak chal rahi      -> takraav, false
+> ```
 >
-> **[4,6]:** 4 pe shuru, par [3,5] to 5 tak chal rahi. Takraav! false.
-> Ise kis-kis se milaya? [1,3] se bhi milana zaroori tha?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Number line ka left se right wala kram code me kaise aayega (array me to [3,5] pehle diya)? [4,6] ko kis-kis se milaya, [1,3] se bhi zaroori tha?
+> 2. [3,5] pe 3 aur 3 barabar the: shart me barabar rakhoge ya nahi? Aur meeting ek bhi na ho (`[]`) to pehli uthane se pehle kya?
 >
-> **Dekha?** Har meeting pe ek hi sawaal: pichhli khatam hone se pehle ye shuru ho gayi?
-> Number line ka left se right wala kram code me kaise aayega (array me to [3,5] pehle diya)?
-> [3,5] pe 3 aur 3 barabar the: shart me barabar rakhoge ya nahi? Aur meeting ek bhi na ho (`[]`) to pehli meeting uthane se pehle kya?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Ab code likh, neeche wale code se mila.**
+> - **pehle sort (start se)**, phir har meeting sirf `ans.back()` (pichhli) se milao.
+> - **`intervals[i][0] < ans.back()[1]`** -> takraav, `return false`. `<` hi: ek khatam usi pal doosri shuru = chalta hai (Merge me `<=` jodta tha, yahan ulta).
+> - **`intervals.empty()` -> `true`** pehle hi, warna `intervals[0]` crash.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -276,23 +291,29 @@ upar MERGE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (number line pe, naya alag rang se):** naya = `[2,5]`
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (number line pe, naya alag rang se)
 >
 > ```
 > intervals :  [1,3]   [6,9]
+> naya      :  [2,5]
 > ```
 >
-> **Aankh se dekh:** `[[1,5], [6,9]]`. [1,3] naye se chadha, [6,9] alag.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (naya = [2,5]):**
+> ```
+> [[1,5], [6,9]]   ->  [1,3] naye se chadha, [6,9] alag
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (naya = [2,5])
 >
 > ```
 > [1,3]   naye se PEHLE khatam (3 < 2)?  nahi · naye ke AAGE shuru (1 > 5)?  nahi  -> takraav, naya = [1,5]
 > [6,9]   naye se PEHLE khatam (9 < 1)?  nahi · naye ke AAGE shuru (6 > 5)?  haan -> ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. [1,3] se takraaya to naye ka start aur end dono kaise badle? `[1,5]` kaise bana?
 > 2. [6,9] pe loop rok diya. Naya ans me kab daaloge, aur [6,9] ko baad me kahan se uthaoge (kitne dekh liye the)?
 >
@@ -389,16 +410,22 @@ upar / pichhle hisse ke MEETING ROOMS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh (number line pe kheench):**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (number line pe kheench)
 >
 > ```
 > start :  2   9   6
 > end   :  4  12  10        meetings: [2,4] [9,12] [6,10]
 > ```
 >
-> **Aankh se dekh:** 2. t = 9 pe [6,10] aur [9,12] dono chal rahi.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (time pe left se right, har pal +1 / -1):**
+> ```
+> 2   ->  t = 9 pe [6,10] aur [9,12] dono chal rahi
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (time pe left se right, har pal +1 / -1)
 >
 > ```
 > t = 2   shuru +1   chal rahi 1
@@ -407,8 +434,7 @@ upar / pichhle hisse ke MEETING ROOMS ka bhai.
 > t = 9   shuru +1   chal rahi ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. start[] me 9 pehle diya, 6 baad me. Har time ka +1 / -1 time ke kram me chahiye: kaunsa DS time ko khud kram me rakhe?
 > 2. Is example me "chal rahi" sabse zyada kitni gayi? Rooms utne hi kyun?
 >

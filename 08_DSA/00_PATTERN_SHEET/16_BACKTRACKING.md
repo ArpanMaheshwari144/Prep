@@ -132,15 +132,21 @@
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:**
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
 >
 > ```
 > nums :  1   2   3
 > ```
 >
-> **Aankh se dekh:** 8 subset: `[]  [1]  [2]  [3]  [1,2]  [1,3]  [2,3]  [1,2,3]`.
+> **▸ AANKH SE DEKH**
 >
-> **Ab code ki tarah ek-ek karke chal (ped bana, har node pe record, ek hi kaagaz pe likhte-mitaate):**
+> ```
+> 8 subset:  []  [1]  [2]  [3]  [1,2]  [1,3]  [2,3]  [1,2,3]
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (ped bana, har node pe record, ek hi kaagaz pe likhte-mitaate)
 >
 > ```
 > [ ]                      record
@@ -150,8 +156,7 @@
 >                  ... ab [1,3] chahiye
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. [1,2,3] ke baad [1,3] tak kaise pahunche: kaagaz se kya mitaya, aur kab?
 > 2. [2] ke neeche 1 dobara kyun nahi aaya? Har call ka loop kis index se shuru hua?
 >
@@ -282,11 +287,21 @@ upar SUBSETS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja. Copy pe likh:** n = 4, k = 2 (numbers 1, 2, 3, 4)
+> **Arpan bhai, sab bhool ja.**
 >
-> **Aankh se dekh:** 6: `[1,2]  [1,3]  [1,4]  [2,3]  [2,4]  [3,4]`.
+> **▸ COPY PE LIKH**
 >
-> **Ab code ki tarah ek-ek karke chal (subsets wala ped, record sirf jab size = k):**
+> ```
+> n = 4, k = 2       numbers:  1   2   3   4
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 6:  [1,2]  [1,3]  [1,4]  [2,3]  [2,4]  [3,4]
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (subsets wala ped, record sirf jab size = k)
 >
 > ```
 > [ ]
@@ -298,8 +313,7 @@ upar SUBSETS ka bhai.
 >          └─ ?
 > ```
 >
-> **Pattern aaya?** Haan -> seedha code likh.
-> Nahi -> ye do sawaal copy pe likh:
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Pehli call ka loop kis number se shuru, aur kis tak? 4 khud loop me aata?
 > 2. [2] ke neeche 1 kyun nahi liya? [2,1] kyun nahi bana?
 >
@@ -373,25 +387,42 @@ upar COMBINATIONS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye likh: candidates = `[2, 3, 6, 7]`, target = 7
+> **Arpan bhai, sab bhool ja.**
 >
-> **Sawaal:** aise number chuno jinka jod target ho. Ek number kitni bhi baar le sakte. Ek combination ek hi baar: kram badalne se naya nahi.
-> Jawab 2 hone chahiye: `[2, 2, 3]` aur `[7]`.
+> **▸ COPY PE LIKH** (number kitni bhi baar le sakte, kram badla to naya nahi)
 >
-> **Chal, saath chalte hain.** Upar wale CODE ka lo / chhodo ped, har call me bacha target t saath chalega.
+> ```
+> candidates :  2   3   6   7        target = 7
+> ```
 >
-> **index 0 (2), t 7:** 2 lo -> temp [2], t 5. 2 dobara le sakte hain na. Agli call kis index se: wahi 0, ya 1? Agar 1 se gaye to [2, 2, 3] ban paata?
+> **▸ AANKH SE DEKH**
 >
-> **temp [2, 2], t 3:** 2 phir lo -> t 1, phir 2 -> t -1. Minus me gaya, yahan rukna hai. Ye jaanch sabse upar ho, ya sirf "index aakhir tak" wale `if` ke andar? "Lo" wali call index wahi rakhti hai: andar hoti to ye kab rukti?
+> ```
+> 2:  [2, 2, 3]   [7]
+> ```
 >
-> **temp [2, 2], t 3:** 2 chhodo -> index 1 (3): 3 lo -> t 0. Baaki (6, 7) chhodte hue index aakhir tak, t 0 -> record [2, 2, 3].
+> **▸ CODE KI TARAH CHAL** (ped bana, har node pe bacha target t)
 >
-> **[7]:** 2, 3, 6 chhodo, 7 lo -> t 0, record.
+> ```
+> [ ] t=7
+>  └─ +2  [2] t=5                  2 dobara le sakte
+>          └─ +2  [2,2] t=3
+>                  ├─ +2  [2,2,2] t=1  ->  +2  t=-1   minus, ruko
+>                  └─ +3  [2,2,3] t=0                 record
+> ```
 >
-> **Dekha?** Har call pe ek hi sawaal: ye number lo, ya chhod ke agle pe jao. Lene ke baad index badle ya na badle?
-> Aur t minus hote hi kahan rokoge?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. 2 lene ke baad agli call kis index se: wahi 0, ya 1? 1 se gaye to [2, 2, 3] ban paata?
+> 2. t minus hote hi kahan rokoge: call ki sabse pehli line pe, ya kahin andar? Aur [3] ke neeche 2 kyun nahi aaya ([3,2,2] nahi bana)?
 >
-> **Ab code likh, neeche wale code se mila.**
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **recurse me `i` (i + 1 NAHI):** wahi number dobara le sakte.
+> - **sabse upar base:** `target < 0` -> return (prune), `target == 0` -> record.
+> - **`for (i = index ...)`:** peeche wale nahi, isliye [3,2,2] jaisa dohra nahi banta.
+> - candidates positive -> t ghatta hi hai, infinite nahi.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -499,25 +530,40 @@ upar COMBINATION SUM ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye likh: candidates = `[10, 1, 2, 7, 6, 1, 5]`, target = 8
+> **Arpan bhai, sab bhool ja.**
 >
-> **Sawaal:** jod target ho. Yahan number dohraaye ho sakte (do 1 hain); har INDEX ek combination me ek hi baar. Same combination do baar nahi.
-> Jawab 4 hone chahiye: `[1, 1, 6]`, `[1, 2, 5]`, `[1, 7]`, `[2, 6]`.
+> **▸ COPY PE LIKH** (har INDEX ek combination me ek hi baar, same combination do baar nahi)
 >
-> **Chal, saath chalte hain.** Combination Sum wala loop form, par har index ek hi baar, to agli call i + 1 se.
+> ```
+> index      :  0   1   2   3   4   5   6
+> candidates : 10   1   2   7   6   1   5        target = 8
+> ```
 >
-> **bina kuch kiye:** index 1 ka 1 + index 3 ka 7 = [1, 7]. Root pe 7 (index 3) se chalo to aage index 5 ka 1: [7, 1]. Ye alag combination hai? Dono 1 paas-paas baithe hote to dohra pakadna aasaan hota? Loop se pehle candidates ka kya karoge?
+> **▸ AANKH SE DEKH**
 >
-> **ab [1, 1, 2, 5, 6, 7, 10]. root, i = 0:** pehla 1 lo -> [1], t 7, agli call index 1.
+> ```
+> 4:  [1, 1, 6]   [1, 2, 5]   [1, 7]   [2, 6]
+> ```
 >
-> **[1] wali call, i = 1:** doosra 1. Lo to [1, 1] -> aage [1, 1, 6]. Ye chahiye.
+> **▸ CODE KI TARAH CHAL** (Combination Sum wala ped, agli call i + 1 se)
 >
-> **wapas root, i = 1:** doosra 1 phir. Lo to [1, 2, 5], [1, 7] dobara banenge, jo i = 0 wale 1 se ban chuke. Upar [1] wali call me isi 1 ko liya, yahan nahi lena: dono me farak kya hai?
+> ```
+> [ ] t=8
+>  ├─ index 1 ka 1  ->  index 3 ka 7   =  [1, 7]   record
+>  └─ index 3 ka 7  ->  index 5 ka 1   =  [7, 1]   ?
+> ```
 >
-> **Dekha?** Har chakkar pe ek hi sawaal: ye number isi call me pichhle chakkar jaisa hai? Isi call ka pehla chakkar ho to? Baad wala ho to?
-> Shart `i > 0` likhi to [1, 1, 6] bachta?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. [7, 1] alag combination hai? Dono 1 paas-paas baithe hote to dohra pakadna aasaan hota? Loop se pehle candidates ka kya karoge?
+> 2. Ped me ek call ke andar doosra 1 kab lena hai ([1, 1, 6] chahiye) aur kab nahi (root pe lo to [1, 7] dobara)? Dono me farak kya, aur shart `i > 0` likhi to [1, 1, 6] bachta?
 >
-> **Ab code likh, neeche wale code se mila.**
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **pehle sort:** `[1, 1, 2, 5, 6, 7, 10]`, dohraaye number paas-paas aa gaye.
+> - **`if (i > index && candidates[i] == candidates[i - 1]) continue;`** isi call me pichhle chakkar jaisa = skip. Call ka pehla chakkar (`i == index`) kabhi skip nahi, isliye [1] ke andar doosra 1 liya ([1, 1, 6] bacha). `i > 0` se wo bhi kat jaata.
+> - **recurse `i + 1`:** har index ek hi baar.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -612,25 +658,42 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array likh: `[1, 2, 2]` (sorted hai)
+> **Arpan bhai, sab bhool ja.**
 >
-> **Sawaal:** saare ALAG subset (khaali bhi). Dono 2 alag index pe hain, par ek hi subset do baar nahi.
-> Jawab 6 hone chahiye: `[]`, `[1]`, `[1, 2]`, `[1, 2, 2]`, `[2]`, `[2, 2]`.
+> **▸ COPY PE LIKH** (sorted hai, dono 2 alag index pe)
 >
-> **Chal, saath chalte hain.** Subsets wala loop form: HAR call pe temp record, phir aage wale numbers pe daal.
+> ```
+> index :  0   1   2
+> nums  :  1   2   2
+> ```
 >
-> **root (index 0):** record [ ]. i = 0: 1 lo -> call index 1, record [1].
+> **▸ AANKH SE DEKH**
 >
-> **index 1 wali call:** i = 1: 2 lo -> call index 2, record [1, 2]. Uske andar i = 2: 2 lo -> record [1, 2, 2].
+> ```
+> 6:  []   [1]   [1, 2]   [1, 2, 2]   [2]   [2, 2]
+> ```
 >
-> **wapas index 1 wali call, i = 2:** doosra 2. Lo to [1, 2] phir banega. Ye chakkar is call ka pehla nahi, aur pichhla bhi 2: lena hai?
+> **▸ CODE KI TARAH CHAL** (subsets wala ped, HAR node pe record)
 >
-> **wapas root, i = 1:** 2 lo -> record [2]. Andar i = 2 (us call ka pehla chakkar): 2 lo -> record [2, 2]. **root, i = 2:** phir 2?
+> ```
+> [ ]                                   record
+>  ├─ i=0 +1  [1]                       record
+>  │           ├─ i=1 +2  [1,2]         record  ->  i=2 +2  [1,2,2]  record
+>  │           └─ i=2 +2  [1,2] phir?   is call ka pehla chakkar nahi, pichhla bhi 2
+>  └─ i=1 +2  [2]  ...   i=2 phir 2?
+> ```
 >
-> **Dekha?** Har chakkar pe Combination Sum II wala hi sawaal: isi call me pichhle chakkar jaisa number?
-> Aur loop ke andar temp me kaun jaata: is chakkar ka number, ya call ka shuru wala?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Har chakkar pe Combination Sum II wala sawaal: isi call me pichhle chakkar jaisa number? [2] ke andar i = 2 (us call ka pehla chakkar) wala 2 lena hai ya nahi?
+> 2. Loop ke andar temp me kaun jaata: is chakkar ka number, ya call ka shuru wala?
 >
-> **Ab code likh, neeche wale code se mila.**
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **pehle sort**, phir har call ki pehli line `ans.push_back(temp)`.
+> - **`if (i != index && nums[i] == nums[i - 1]) continue;`** call ka pehla number kabhi skip nahi, isliye [2, 2] bacha.
+> - **`temp.push_back(nums[i])`** (`i`, index nahi), recurse `i + 1`.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -722,25 +785,42 @@ upar SUBSETS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array likh: `[1, 2, 3]`
+> **Arpan bhai, sab bhool ja.**
 >
-> **Sawaal:** saare KRAM (permutation). Kram badla = naya jawab: [1,2,3] aur [2,1,3] alag.
-> Jawab 6 hone chahiye: `[1,2,3]`, `[1,3,2]`, `[2,1,3]`, `[2,3,1]`, `[3,1,2]`, `[3,2,1]`.
+> **▸ COPY PE LIKH** (kram badla = naya jawab: [1,2,3] aur [2,1,3] alag)
 >
-> **Chal, saath chalte hain.** Har jagah pe koi bhi number jo abhi tak nahi liya. used kataar: kaun le chuke.
+> ```
+> nums :  1   2   3
+> ```
 >
-> **pehli jagah:** temp [ ], used [F, F, F]. 1 lo -> temp [1], used [T, F, F].
+> **▸ AANKH SE DEKH**
 >
-> **doosri jagah:** 1 le chuke, chhodo. 2 lo -> [1, 2], used [T, T, F]. Teesri jagah sirf 3 bacha -> [1, 2, 3], record.
+> ```
+> 6:  [1,2,3]  [1,3,2]  [2,1,3]  [2,3,1]  [3,1,2]  [3,2,1]
+> ```
 >
-> **wapas doosri jagah:** ab 3 lo -> [1, 3]. Teesri jagah 2 lena hai: used[1] abhi kya hai? Wapas aate waqt temp se 2 hataya tha, used me kya kiya?
+> **▸ CODE KI TARAH CHAL** (ped bana, used = kaun le chuke)
 >
-> **aage:** [1, 3, 2] record. Phir pehli jagah 2, phir 3 se.
+> ```
+> [ ]  used F F F
+>  └─ +1  [1]  used T F F
+>          ├─ 1 le chuke, chhodo
+>          ├─ +2  [1,2]  used T T F  ->  +3  [1,2,3]  record
+>          └─ +3  [1,3]  teesri jagah 2 lena hai: used[1] abhi kya hai?
+> ```
 >
-> **Dekha?** Har jagah pe ek hi sawaal: kaun-kaun abhi tak nahi liya. Loop kahan se chalega (peeche wala number bhi aa sakta)?
-> Aur wapas aate waqt kitni cheezein undo karni hain?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Har jagah pe kaun-kaun abhi tak nahi liya: loop kahan se chalega (peeche wala number bhi aa sakta)?
+> 2. [1,2,3] se wapas aate waqt temp se 3, phir 2 hataya. used me kya kiya? Kitni cheezein undo karni hain?
 >
-> **Ab code likh, neeche wale code se mila.**
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **loop 0 se** (index se nahi): kram matter, peeche wala bhi kisi jagah aa sakta.
+> - **`if (used[i]) continue;`** jo le chuke wo skip.
+> - **un-choose DONO:** `temp.pop_back()` aur `used[i] = false`.
+> - base: `temp.size() == nums.size()` -> record.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -797,29 +877,43 @@ upar SUBSETS (for loop wala form) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye string likh, index ke saath:
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (har tukda palindrome ho)
 >
 > ```
 > index:  0  1  2
 > s    :  a  a  b
 > ```
 >
-> **Sawaal:** saare tareeke jisme har tukda palindrome ho. Jawab 2: `[a, a, b]` aur `[aa, b]`.
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Call index 0 se shuru, loop `i` index se aage badhta, har `i` pe tukda = `index` se `i` tak.
+> ```
+> 2:  [a, a, b]   [aa, b]
+> ```
 >
-> **call index 0, i = 0:** tukda `a`, palindrome. Lo -> call index 1.
+> **▸ CODE KI TARAH CHAL** (ped bana, har `i` pe tukda = `index` se `i` tak)
 >
-> **call index 1, i = 1:** tukda `a`. Lo -> call index 2 -> tukda `b` lo -> index 3 = string khatam, ek tareeka mila `[a, a, b]`.
+> ```
+> call index 0
+>  ├─ i=0  "a"  palindrome  ->  call index 1
+>  │                             ├─ i=1  "a"  ->  call index 2  ->  "b"  ->  index 3 khatam, record [a, a, b]
+>  │                             └─ pop. is call ka i ab kahan? agla tukda kaunsa?
+>  └─ i=?  "aa" palindrome  ->  agli call kahan se?
+> ```
 >
-> **wapas call index 1:** pop hua. Ab is call ka `i` kahan khada hai? Agla tukda kaunsa banega, aur wo palindrome hai?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Wapas aane pe us call ka `i` peeche gaya ya wahin se `i++`?
+> 2. `index` se `i` tak ka tukda nikaalne me `substr` ko lambai kitni doge?
 >
-> **wapas call index 0:** iska `i` ab kahan? Tukda `aa` bana, palindrome. Lo -> agli call kahan se?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **Dekha?** Wapas aane pe us call ka `i` peeche gaya ya wahin se `i++`?
-> Aur `index` se `i` tak ka tukda nikaalne me `substr` ko lambai kitni doge?
+> - **`for (i = index ...)`**, `isPalindrome(s, index, i)` tabhi kaat.
+> - **`s.substr(index, i - index + 1)`**, agli call **`i + 1`** se.
+> - **base `index >= s.size()`** -> poori string kat gayi, record.
+> - pop ke baad usi call ka `i` wahin, bas `i++`.
 >
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -915,7 +1009,9 @@ vector<vector<string>> partition(string s)
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye board bana, word = "ABCCED":
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (word = "ABCCED", paas wale cell: upar, neeche, left, right; ek raaste me ek cell ek baar)
 >
 > ```
 >       c0 c1 c2 c3
@@ -924,24 +1020,32 @@ vector<vector<string>> partition(string s)
 >  r2 [ A  D  E  E ]
 > ```
 >
-> **Sawaal:** board pe paas-paas wale cell (upar, neeche, left, right) pe chalte hue word ke akshar kram se mil jaayein? Ek raaste me ek cell ek hi baar.
-> Jawab true hona chahiye: A (0,0) -> B (0,1) -> C (0,2) -> C (1,2) -> E (2,2) -> D (2,1).
+> **▸ AANKH SE DEKH**
 >
-> **Chal, saath chalte hain.** Har cell pe aate hi mark (is raaste me le liya), phir 4 taraf aage.
+> ```
+> true   ->  A (0,0) -> B (0,1) -> C (0,2) -> C (1,2) -> E (2,2) -> D (2,1)
+> ```
 >
-> **(0,0) A:** word[0], mark. Neeche S nahi, right B haan.
+> **▸ CODE KI TARAH CHAL** (har cell pe aate hi mark, phir 4 taraf)
 >
-> **(0,1) B, (0,2) C, neeche (1,2) C, neeche (2,2) E:** sab mile, sab mark.
+> ```
+> (0,0) A   word[0], mark      neeche S nahi, right B haan
+> (0,1) B -> (0,2) C -> (1,2) C -> (2,2) E      sab mile, sab mark
+> (2,1) D   word[5], mark      index ab 6 = lambai, chaaron taraf false  ->  ye call kya lautaye?
+> ```
 >
-> **(2,2) se left (2,1) D:** word[5], mark. Index ab 6 = word ki lambai. Aage koi akshar bacha hi nahi, chaaron taraf false. Ye call kya lautaye? Word to poora mil gaya.
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. D pe word poora mil gaya par chaaron taraf false aaya. Call ke ant me kya lautaoge ki true upar tak jaaye?
+> 2. Koi raasta fail ho ke wapas aaye to marked cells ka kya? Aur bahar ka loop: KOI EK start mila to bas, false kab bolna?
 >
-> **board CAA / AAA / BCD, word "AAB":** bahar ka loop pehle (0,1) wala A try karta, wo fail. Loop yahin false lauta de? (1,1) -> (1,0) -> (2,0) = A A B bacha tha. Aur jo word board me hai hi nahi ("Z"), loop ke ant me kya lautaoge?
+> <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> **row B A A, word "AAB":** beech wale A se gaya raasta fail, cells marked hi chhod diye. Ab aakhri A se chalte waqt beech wala A le paate?
+> - **ek `if`:** bahar / `vis` / akshar na mile -> `false`. Phir **mark**, `index++`, 4 calls `||` se.
+> - **fail pe `vis[i][j] = false`** (un-mark). Row B A A, word "AAB": beech wale A ka fail raasta marked chhoda to aakhri A se chalte waqt beech wala A nahi le paate.
+> - **ant me `return index == word.size()`:** D pe index 6 = lambai -> true.
+> - **bahar ka loop:** true mila to `return true`; fail pe loop jaari. Board CAA / AAA / BCD, "AAB": (0,1) wala A fail, par (1,1) -> (1,0) -> (2,0) bacha tha. **`false` sirf saare start ke BAAD** ("Z" jaisa word ho hi nahi).
 >
-> **Dekha?** Har call: mark, aage, aur fail ho ke wapas aate waqt kya? Bahar ka loop: KOI EK start mila to bas. False kab bolna?
->
-> **Ab code likh, neeche wale code se mila.**
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1036,23 +1140,40 @@ bool exist(vector<vector<char>> &board, string word) {
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** n = 2 (do jodi bracket)
+> **Arpan bhai, sab bhool ja.**
 >
-> **Sawaal:** 2 '(' aur 2 ')' se saari SAHI (balanced) string. Sahi = left se padhte hue kabhi band, khule se zyada na ho, aur ant me sab band.
-> Jawab 2 hone chahiye: `"(())"` aur `"()()"`.
+> **▸ COPY PE LIKH** (sahi = left se padhte hue band kabhi khule se zyada nahi, ant me sab band)
 >
-> **Chal, saath chalte hain.** Har call me open (kitne '(' daale), close (kitne ')' daale), path.
+> ```
+> n = 2      (do jodi bracket: 2 '(' aur 2 ')')
+> ```
 >
-> **"" (0, 0):** sirf '(' lag sakta, band karne ko kuch khula nahi. -> "(".
+> **▸ AANKH SE DEKH**
 >
-> **"(" (1, 0):** '(' bhi lag sakta (2 se kam), ')' bhi (ek khula hai). Dono daal chalni chahiye. Doosri `if` ki jagah `else if` likha, ya pehli pe `return solve(...)`: ')' wali daal tak pahunchte?
+> ```
+> 2:  "(())"   "()()"
+> ```
 >
-> **"((" -> "(()" -> "(())":** record. **"()" -> "()(" -> "()()":** record.
+> **▸ CODE KI TARAH CHAL** (ped bana, har node pe (open, close))
 >
-> **Dekha?** Har call pe do alag sawaal: '(' lag sakta? ')' lag sakta? Dono aazaad: dono sach to dono daal.
-> ')' ki shart kis se tulna: n se, ya khule se? "" pe hi ')' lag jaata to kya banta?
+> ```
+> ""  (0,0)       sirf '(' : band karne ko kuch khula nahi
+>  └─ "("  (1,0)  '(' bhi lag sakta, ')' bhi
+>       ├─ "(("  ->  "(()"  ->  "(())"   record
+>       └─ "()"  ->  "()("  ->  "()()"   record
+> ```
 >
-> **Ab code likh, neeche wale code se mila.**
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. "(" pe dono daal chalni chahiye. Doosri `if` ki jagah `else if` likha, ya pehli pe `return solve(...)`: ')' wali daal tak pahunchte?
+> 2. ')' ki shart kis se tulna: n se, ya khule se? "" pe hi ')' lag jaata to kya banta?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **`if (open < n)`** -> '(' daalo.
+> - **ALAG `if (close < open)`** -> ')' daalo (else if nahi, dono sach ho sakti).
+> - **base `open == n && close == n`** -> record. `path` by value (`path + '('`), pop nahi chahiye.
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
@@ -1092,25 +1213,43 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** digits = "23". Keypad likh: 2 = "abc", 3 = "def".
+> **Arpan bhai, sab bhool ja.**
 >
-> **Sawaal:** har ank se uska ek akshar chuno, kram se jodo. Saare shabd lautao. digits khaali ho to khaali list.
-> Jawab 9 shabd: ad, ae, af, bd, be, bf, cd, ce, cf.
+> **▸ COPY PE LIKH** (har ank se uska ek akshar, kram se jodo)
 >
-> **Chal, saath chalte hain.** index = kaunsa ank chal raha. Us ank ke har akshar pe ek daal.
+> ```
+> digits = "23"       keypad:  2 = "abc"   3 = "def"
+> ```
 >
-> **index 0:** ank '2', akshar "abc". 'a' lo -> temp "a", index 1.
+> **▸ AANKH SE DEKH**
 >
-> **index 1:** ank '3', akshar "def". 'd' -> "ad", index 2 = lambai, record. Hatao, 'e' -> "ae", 'f' -> "af".
+> ```
+> 9:  ad  ae  af  bd  be  bf  cd  ce  cf
+> ```
 >
-> **wapas index 0:** 'a' hatao, 'b' -> bd, be, bf. 'c' -> cd, ce, cf. 9 shabd.
+> **▸ CODE KI TARAH CHAL** (ped bana, index = kaunsa ank chal raha)
 >
-> **digits = "":** solve(index 0) pe index 0 = lambai 0, seedha record "" -> ans `[""]`. Sawaal kya maangta hai?
+> ```
+> index 0  '2' "abc"
+>  ├─ 'a'  ->  index 1  '3' "def"
+>  │            ├─ 'd'  "ad"  index 2 = lambai, record
+>  │            ├─ 'e'  "ae"   record
+>  │            └─ 'f'  "af"   record
+>  ├─ 'b'  ->  bd  be  bf
+>  └─ 'c'  ->  cd  ce  cf
+> ```
 >
-> **Dekha?** Har call pe: is ank ke har akshar ki ek daal. Khaali digits ka kya alag karoge?
-> Aur ans kahan banaoge ki function do baar bulaane pe pichhla jawab na jude?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. digits = "" ho to solve(index 0) pe index 0 = lambai 0, seedha record "" -> ans `[""]`. Sawaal kya maangta hai, khaali digits ka kya alag karoge?
+> 2. ans kahan banaoge ki function do baar bulaane pe pichhla jawab na jude?
 >
-> **Ab code likh, neeche wale code se mila.**
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **har call:** `string str = mp[digits[index]]`, har akshar ki ek daal: push -> `solve(index + 1)` -> pop.
+> - **base `index >= digits.size()`** -> record.
+> - **`digits` khaali -> khaali list** pehle hi lautao; **`ans` function ke andar** banao (global nahi).
+>
+> </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
