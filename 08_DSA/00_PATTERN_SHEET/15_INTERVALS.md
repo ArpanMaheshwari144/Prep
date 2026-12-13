@@ -191,30 +191,29 @@ upar MERGE ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (number line pe kheench, har ek = [shuru, end])
+> **▸ COPY PE LIKH** (tera 31-Jul wala, T3; number line pe kheench, har ek = [shuru, end])
 >
 > ```
-> index   :  0      1      2
-> meetings:  [3,5]  [1,3]  [4,6]
+> index   :  0      1
+> meetings:  [1,5]  [5,10]
 > ```
 >
 > **▸ AANKH SE DEKH**
 >
 > ```
-> false   ->  [4,6] shuru hui jab [3,5] abhi chal rahi thi
+> true   ->  [1,5] thik 5 pe khatam, [5,10] usi pal shuru: dono attend ho jaati
 > ```
 >
 > **▸ CODE KI TARAH CHAL** (number line pe left se right)
 >
 > ```
-> [1,3]   pehli meeting                          rakhe: [1,3]
-> [3,5]   3 pe [1,3] khatam, usi pal ye shuru    -> ?
-> [4,6]   4 pe shuru, [3,5] 5 tak chal rahi      -> ?
+> [1,5]    pehli meeting                          rakhe: [1,5]
+> [5,10]   5 pe shuru, pichhli 5 pe khatam        -> takraav ya nahi?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Number line ka left se right wala kram code me kaise aayega (array me to [3,5] pehle diya)? [4,6] ko kis-kis se milaya, [1,3] se bhi zaroori tha?
-> 2. [3,5] pe 3 aur 3 barabar the: takraav ginoge ya nahi? Shart me `<` likhoge ya `<=`?
+> 1. 5 aur 5 barabar: Merge me barabar pe jodte the. Yahan meeting ke liye ye takraav hai? Shart me `<` likhoge ya `<=`?
+> 2. Meetings ulte kram me aati ([5,10] pehle) to left se right wala kram code me kaise laoge? Aur har meeting ko kis se milaoge: sirf pichhli se, ya sabse?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
