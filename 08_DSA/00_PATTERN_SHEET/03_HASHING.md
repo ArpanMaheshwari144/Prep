@@ -381,14 +381,14 @@ vector<int> twoSum(vector<int> &nums, int target) {
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **map {akshar -> ginti}:** s pe ++, t pe --.
-> - **`!= 0`:** minus bhi gadbad hai.
-> - **lambai alag -> turant false.** Uske baad `< 0` pe hi false, teesra loop nahi chahiye.
+> - **lambai alag -> turant false.**
+> - **teesra loop: koi bhi ginti `!= 0` -> false**, sab 0 -> true.
 >
 > </details>
 >
 > <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 >
-> `if (it.second > 0)` (minus wala chhoota)
+> `if (it.second > 1)` likha tha, sahi `!= 0` ("rat", "car" pe r ki ginti 1 bachi, `> 1` ne nahi pakdi)
 >
 > Tera nikala chhota raasta: length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
 >
@@ -1048,9 +1048,9 @@ int longestConsecutive(vector<int> &nums) {
 > **▸ CODE KI TARAH CHAL** (candidate pakad, vote gin)
 >
 > ```
-> i = 0   aaya 3   candidate 3, vote 1
-> i = 1   aaya 2   alag -> ek vote kata, vote 0
-> i = 2   aaya 3   candidate ab kaun? vote kitna?
+> i = 0   aaya 3   candidate 3, count 1          (shuru nums[0] se)
+> i = 1   aaya 2   alag -> count-- -> 0.  isi kadam pe ab kya?
+> i = 2   aaya 3   candidate kaun, count kitna?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
