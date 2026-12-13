@@ -30,11 +30,39 @@
 
 ### ▸ SINGLE NUMBER (LC-136)
 
-**SAWAAL** Array me har number do baar aata hai, sirf ek number ek baar. Wo number lautao. O(n) time aur O(1) extra jagah me.
+**SAWAAL**
 
-- **e.g.** `[4,1,2,1,2] -> 4`
-- **kyun:** 4^1^2^1^2: 1^1 = 0, 2^2 = 0, bacha 4
-- **aur e.g.** `[2,2,1] -> 1` · `[1] -> 1` · `[7,3,5,3,7] -> 5`
+Array me har number do baar aata hai, sirf ek number ek baar.
+Wo number lautao.
+O(n) time aur O(1) extra jagah me.
+
+**Example 1**
+```
+Input:  nums = [4,1,2,1,2]
+Output: 4
+Kyun:   1 do baar, 2 do baar, 4 sirf ek baar. Isliye 4.
+```
+
+**Example 2**
+```
+Input:  nums = [2,2,1]
+Output: 1
+Kyun:   2 do baar aaya, 1 akela. Isliye 1.
+```
+
+**Example 3**
+```
+Input:  nums = [1]
+Output: 1
+Kyun:   ek hi number hai, wahi akela.
+```
+
+**Example 4**
+```
+Input:  nums = [7,3,5,3,7]
+Output: 5
+Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Isliye 5.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

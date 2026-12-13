@@ -85,11 +85,46 @@
 
 ### ▸ 3 DFS TRAVERSALS (LC-144 / 94 / 145)
 
-**SAWAAL** Binary tree ka root diya hai. Tree ke nodes ki values teen kram me lautao: preorder (node, left, right), inorder (left, node, right) aur postorder (left, right, node).
+**SAWAAL**
 
-- **e.g.** `[1,2,3,4,5] -> pre 1 2 4 5 3 · in 4 2 5 1 3 · post 4 5 2 3 1`
-- **kyun:** pre = root pehle (1, phir 2 ka subtree 2 4 5, phir 3); in = left-root-right; post = root sabse baad
-- **aur e.g.** `[1,null,2,3] -> pre 1 2 3 · in 1 3 2 · post 3 2 1` · `[] -> teeno []`
+Binary tree ka root diya hai.
+Tree ke nodes ki values teen kram me lautao:
+preorder (node, left, right), inorder (left, node, right) aur postorder (left, right, node).
+
+**Example 1**
+```
+Input:  root = [1,2,3,4,5]
+Output: pre 1 2 4 5 3 · in 4 2 5 1 3 · post 4 5 2 3 1
+Kyun:          1
+             /   \
+            2     3
+           / \
+          4   5
+        pre  = node pehle: 1, phir poora left (2 4 5), phir right (3).
+        in   = pehle poora left (4 2 5), phir node 1, phir right (3).
+        post = pehle left (4 5 2), phir right (3), node 1 sabse baad.
+```
+
+**Example 2**
+```
+Input:  root = [1,null,2,3]
+Output: pre 1 2 3 · in 1 3 2 · post 3 2 1
+Kyun:     1
+           \
+            2
+           /
+          3
+        pre  = 1, phir right wala 2, phir 2 ka left 3.
+        in   = 1 ka left khaali, to 1; phir 2 ka left 3; phir 2.
+        post = sabse neeche 3, phir 2, root 1 aakhir me.
+```
+
+**Example 3**
+```
+Input:  root = []
+Output: teeno []
+Kyun:   tree khaali, koi node hi nahi.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -201,11 +236,37 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 
 ### ▸ MAX DEPTH (LC-104)
 
-**SAWAAL** Binary tree ka root diya hai. Root se sabse door wale leaf tak raste me kitne node aate hain, wo lautao. Khaali tree pe 0.
+**SAWAAL**
 
-- **e.g.** `[3,9,20,null,null,15,7] -> 3`
-- **kyun:** sabse lamba rasta 3 -> 20 -> 15 (ya 7) = 3 node
-- **aur e.g.** `[1,null,2] -> 2` · `[] -> 0`
+Binary tree ka root diya hai.
+Root se sabse door wale leaf tak raste me kitne node aate hain, wo lautao.
+Khaali tree pe 0.
+
+**Example 1**
+```
+Input:  root = [3,9,20,null,null,15,7]
+Output: 3
+Kyun:       3
+           / \
+          9   20
+             /  \
+            15   7
+        3 -> 9 sirf 2 node. 3 -> 20 -> 15 (ya 7) = 3 node, sabse lamba. Isliye 3.
+```
+
+**Example 2**
+```
+Input:  root = [1,null,2]
+Output: 2
+Kyun:   1 ka sirf right bachcha 2. Rasta 1 -> 2 = 2 node.
+```
+
+**Example 3**
+```
+Input:  root = []
+Output: 0
+Kyun:   khaali tree, koi node nahi.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -284,11 +345,37 @@ int maxDepth(TreeNode *root) {
 
 ### ▸ INVERT TREE (LC-226)
 
-**SAWAAL** Binary tree ka root diya hai. Har node ke left aur right bachche aapas me badal do (tree ka aaina), aur root lautao.
+**SAWAAL**
 
-- **e.g.** `[4,2,7,1,3,6,9] -> [4,7,2,9,6,3,1]`
-- **kyun:** 4 ke bachche 2,7 -> 7,2; 2 ke 1,3 -> 3,1; 7 ke 6,9 -> 9,6
-- **aur e.g.** `[2,1,3] -> [2,3,1]` · `[] -> []`
+Binary tree ka root diya hai.
+Har node ke left aur right bachche aapas me badal do (tree ka aaina).
+Root lautao.
+
+**Example 1**
+```
+Input:  root = [4,2,7,1,3,6,9]
+Output: [4,7,2,9,6,3,1]
+Kyun:        4                    4
+           /   \                /   \
+          2     7     ->       7     2
+         / \   / \            / \   / \
+        1   3 6   9          9   6 3   1
+        4 ke bachche 2,7 -> 7,2.  2 ke 1,3 -> 3,1.  7 ke 6,9 -> 9,6.
+```
+
+**Example 2**
+```
+Input:  root = [2,1,3]
+Output: [2,3,1]
+Kyun:   2 ke bachche 1,3 badle -> 3,1.
+```
+
+**Example 3**
+```
+Input:  root = []
+Output: []
+Kyun:   khaali tree, badalne ko kuch nahi.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -374,11 +461,35 @@ TreeNode *invertTree(TreeNode *root) {
 
 ### ▸ SAME TREE (LC-100)
 
-**SAWAAL** Do binary tree p aur q diye hain. Kya dono ka dhaancha aur har node ki value bilkul ek jaisi hai? true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `p=[1,2], q=[1,null,2] -> false`
-- **kyun:** values same (1,2) par p me 2 LEFT child, q me RIGHT child; structure alag
-- **aur e.g.** `p=[1,2,3], q=[1,2,3] -> true` · `p=[1,2,1], q=[1,1,2] -> false`
+Do binary tree p aur q diye hain.
+Kya dono ka dhaancha aur har node ki value bilkul ek jaisi hai?
+true ya false lautao.
+
+**Example 1**
+```
+Input:  p = [1,2], q = [1,null,2]
+Output: false
+Kyun:   p:   1        q:   1
+            /               \
+           2                 2
+        values same (1, 2), par p me 2 LEFT bachcha, q me RIGHT. Dhaancha alag.
+```
+
+**Example 2**
+```
+Input:  p = [1,2,3], q = [1,2,3]
+Output: true
+Kyun:   dono me 1 ke left 2, right 3. Dhaancha bhi same, values bhi same.
+```
+
+**Example 3**
+```
+Input:  p = [1,2,1], q = [1,1,2]
+Output: false
+Kyun:   dhaancha same (1 ke do bachche), par p ka left 2 hai aur q ka left 1. Value alag.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -465,11 +576,45 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 
 ### ▸ SUBTREE OF ANOTHER TREE (LC-572)
 
-**SAWAAL** Do binary tree diye hain: root aur subRoot. Kya root ke andar koi node aisa hai jahan se neeche ka POORA ped (us node ke saare bachche, aakhri leaf tak) subRoot jaisa ho? Dhaancha bhi same, values bhi same. true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `root=[3,4,5,1,2], subRoot=[4,1,2] -> true`
-- **kyun:** root ka 4 wala hissa 4 -> (1, 2) hai, subRoot bhi bilkul wahi
-- **aur e.g.** `root=[3,4,5,1,2,null,null,null,null,0], subRoot=[4,1,2] -> false` (2 ke neeche 0 bhi hai, poora same nahi) · `root=[12], subRoot=[2] -> false`
+Do binary tree diye hain: root aur subRoot.
+Kya root ke andar koi node aisa hai jahan se neeche ka POORA ped (us node ke saare bachche, aakhri leaf tak) subRoot jaisa ho?
+Dhaancha bhi same, values bhi same. true ya false lautao.
+
+**Example 1**
+```
+Input:  root = [3,4,5,1,2], subRoot = [4,1,2]
+Output: true
+Kyun:   root:     3          subRoot:   4
+                 / \                   / \
+                4   5                 1   2
+               / \
+              1   2
+        root ka 4 wala hissa 4 -> (1, 2) hai, aur 1, 2 ke neeche kuch nahi. subRoot bilkul wahi.
+```
+
+**Example 2**
+```
+Input:  root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]
+Output: false
+Kyun:   root:     3
+                 / \
+                4   5
+               / \
+              1   2
+                 /
+                0
+        4 wala hissa upar se same dikhta hai, par 2 ke neeche 0 bhi hai. subRoot me 2 leaf hai.
+        poora ped same nahi, aur koi aur node 4 wala nahi. Isliye false.
+```
+
+**Example 3**
+```
+Input:  root = [12], subRoot = [2]
+Output: false
+Kyun:   root me sirf 12 hai, 2 kahin nahi.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -564,11 +709,43 @@ bool isSubtree(TreeNode *root, TreeNode *subRoot) {
 
 ### ▸ SYMMETRIC TREE (LC-101)
 
-**SAWAAL** Binary tree ka root diya hai. Kya tree beech se aaine jaisa hai, matlab left hissa right hisse ka ulta roop hai? true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `[1,2,2,3,4,4,3] -> true`
-- **kyun:** left 2 ke bachche 3,4 aur right 2 ke 4,3; bahar-bahar 3=3, andar-andar 4=4
-- **aur e.g.** `[1,2,2,null,3,null,3] -> false` · `[1] -> true`
+Binary tree ka root diya hai.
+Kya tree beech se aaine jaisa hai, matlab left hissa right hisse ka ulta roop hai?
+true ya false lautao.
+
+**Example 1**
+```
+Input:  root = [1,2,2,3,4,4,3]
+Output: true
+Kyun:          1
+             /   \
+            2     2
+           / \   / \
+          3   4 4   3
+        left 2 ke bachche 3,4 aur right 2 ke 4,3.
+        bahar-bahar 3 = 3, andar-andar 4 = 4. Aaina hai.
+```
+
+**Example 2**
+```
+Input:  root = [1,2,2,null,3,null,3]
+Output: false
+Kyun:          1
+             /   \
+            2     2
+             \     \
+              3     3
+        dono 3 RIGHT me hain. Aaine me left wale ka 3 right ki taraf, to right wale ka 3 LEFT me hona chahiye tha.
+```
+
+**Example 3**
+```
+Input:  root = [1]
+Output: true
+Kyun:   sirf ek node, dono taraf khaali. Khaali ka aaina khaali.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -697,11 +874,45 @@ bool isSymmetric(TreeNode *root) {
 
 ### ▸ DIAMETER (LC-543)
 
-**SAWAAL** Binary tree diya hai. Kinhi bhi do node ke beech sabse lamba rasta kitna hai, wo edges ki ginti me lautao. Rasta root se guzre, ye zaroori nahi.
+**SAWAAL**
 
-- **e.g.** `[1,2,3,4,5] -> 3`
-- **kyun:** path 4 -> 2 -> 1 -> 3 = 3 edge; isse lamba koi rasta nahi
-- **aur e.g.** `[1,2] -> 1` · `[1,2,null,3,4,5,null,null,6] -> 4` (rasta 5-3-2-4-6, root 1 se nahi guzarta)
+Binary tree diya hai.
+Kinhi bhi do node ke beech sabse lamba rasta kitna hai, wo edges ki ginti me lautao.
+Rasta root se guzre, ye zaroori nahi.
+
+**Example 1**
+```
+Input:  root = [1,2,3,4,5]
+Output: 3
+Kyun:          1
+             /   \
+            2     3
+           / \
+          4   5
+        4 -> 2 -> 1 -> 3 = 3 edge (ya 5 -> 2 -> 1 -> 3). 4 -> 2 -> 5 sirf 2 edge. Isse lamba koi nahi.
+```
+
+**Example 2**
+```
+Input:  root = [1,2]
+Output: 1
+Kyun:   sirf do node, 1 -> 2 = 1 edge.
+```
+
+**Example 3**
+```
+Input:  root = [1,2,null,3,4,5,null,null,6]
+Output: 4
+Kyun:          1
+              /
+             2
+            / \
+           3   4
+          /     \
+         5       6
+        5 -> 3 -> 2 -> 4 -> 6 = 4 edge. Ye root 1 se guzarta hi nahi.
+        root se sabse lamba (1 -> 2 -> 3 -> 5) sirf 3 edge.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -807,11 +1018,45 @@ int diameterOfBinaryTree(TreeNode *root) {
 
 ### ▸ MAX PATH SUM (LC-124, Hard)
 
-**SAWAAL** Binary tree diya hai (values minus bhi). Koi bhi juda hua rasta chuno (kam se kam ek node, root se guzarna zaroori nahi). Raste ke nodes ka sabse bada jod lautao.
+**SAWAAL**
 
-- **e.g.** `[-10,9,20,null,null,15,7] -> 42`
-- **kyun:** 15 + 20 + 7 = 42; root -10 jodne se sum ghatta, isliye chhoda
-- **aur e.g.** `[1,2,3] -> 6` · `[-3] -> -3` · `[2,-1] -> 2`
+Binary tree diya hai (values minus bhi).
+Koi bhi juda hua rasta chuno (kam se kam ek node, root se guzarna zaroori nahi).
+Raste ke nodes ka sabse bada jod lautao.
+
+**Example 1**
+```
+Input:  root = [-10,9,20,null,null,15,7]
+Output: 42
+Kyun:       -10
+            /  \
+           9    20
+               /  \
+              15   7
+        rasta 15 -> 20 -> 7 = 42.
+        root -10 jodna pade (jaise 9 -> -10 -> 20 -> 15 = 34) to jod ghatta hai, isliye chhoda.
+```
+
+**Example 2**
+```
+Input:  root = [1,2,3]
+Output: 6
+Kyun:   rasta 2 -> 1 -> 3 = 6. Sab plus hain, to teeno lena hi sabse bada.
+```
+
+**Example 3**
+```
+Input:  root = [-3]
+Output: -3
+Kyun:   sirf ek node, kam se kam ek lena hi hai. Isliye -3.
+```
+
+**Example 4**
+```
+Input:  root = [2,-1]
+Output: 2
+Kyun:   2 ka left bachcha -1. [2] akela = 2, [2,-1] = 1. -1 lena ghaata, isliye 2.
+```
 
 <details><summary>DIAMETER vs MAX PATH SUM (line-by-line) (dry run ke baad khol)</summary>
 
@@ -944,11 +1189,48 @@ int maxPathSum(TreeNode *root) {
 
 ### ▸ BALANCED TREE (LC-110)
 
-**SAWAAL** Binary tree diya hai. Kya har node pe uske left aur right subtree ki unchai ka farak 1 ya usse kam hai? true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `[1,2,2,3,3,null,null,4,4] -> false`
-- **kyun:** root pe left height 3 (2 -> 3 -> 4), right height 1; farak 2 > 1
-- **aur e.g.** `[3,9,20,null,null,15,7] -> true` · `[] -> true` · `[1,null,2,null,3] -> false`
+Binary tree diya hai.
+Kya har node pe uske left aur right subtree ki unchai ka farak 1 ya usse kam hai?
+true ya false lautao.
+
+**Example 1**
+```
+Input:  root = [1,2,2,3,3,null,null,4,4]
+Output: false
+Kyun:            1
+                / \
+               2   2
+              / \
+             3   3
+            / \
+           4   4
+        root pe left unchai 3 (2 -> 3 -> 4), right unchai 1 (sirf 2). Farak 2 > 1.
+```
+
+**Example 2**
+```
+Input:  root = [3,9,20,null,null,15,7]
+Output: true
+Kyun:   root pe left unchai 1 (9), right 2 (20 -> 15). Farak 1, chalega.
+        9, 20, 15, 7 sab pe bhi farak 1 ya 0. Har node theek.
+```
+
+**Example 3**
+```
+Input:  root = []
+Output: true
+Kyun:   khaali tree, koi node hi nahi jahan farak bigde.
+```
+
+**Example 4**
+```
+Input:  root = [1,null,2,null,3]
+Output: false
+Kyun:   1 -> right 2 -> right 3, ek seedhi line.
+        root 1 pe left unchai 0, right unchai 2. Farak 2 > 1.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1060,11 +1342,38 @@ bool isBalanced(TreeNode *root) {
 
 ### ▸ BUILD TREE from PREORDER + INORDER (LC-105)
 
-**SAWAAL** Ek binary tree ka preorder aur inorder kram diya hai (saari values alag). Inse wapas wahi tree banao aur root lautao.
+**SAWAAL**
 
-- **e.g.** `pre=[3,9,20,15,7], in=[9,3,15,20,7] -> [3,9,20,null,null,15,7]`
-- **kyun:** pre[0]=3 root; inorder me 3 ke left [9] = left, right [15,20,7] = right; right ka root 20 (agla pre)
-- **aur e.g.** `pre=[-1], in=[-1] -> [-1]` · `pre=[1,2], in=[2,1] -> [1,2]`
+Ek binary tree ka preorder aur inorder kram diya hai (saari values alag).
+Inse wapas wahi tree banao aur root lautao.
+
+**Example 1**
+```
+Input:  preorder = [3,9,20,15,7], inorder = [9,3,15,20,7]
+Output: [3,9,20,null,null,15,7]
+Kyun:   preorder me node sabse pehle aata hai, to pehla 3 = root.
+        inorder me 3 ke left [9] = left subtree, 3 ke right [15,20,7] = right subtree.
+        right hisse me preorder ka agla 20 = uska root, 15 uske left, 7 right.
+                3
+               / \
+              9   20
+                 /  \
+                15   7
+```
+
+**Example 2**
+```
+Input:  preorder = [-1], inorder = [-1]
+Output: [-1]
+Kyun:   ek hi node, wahi root.
+```
+
+**Example 3**
+```
+Input:  preorder = [1,2], inorder = [2,1]
+Output: [1,2]
+Kyun:   preorder ka pehla 1 = root. Inorder me 2, 1 se pehle hai, to 2 = 1 ka LEFT bachcha.
+```
 
 <details><summary>SAAR (dry run ke baad khol)</summary>
 
@@ -1208,11 +1517,40 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 
 ### ▸ LCA -- Lowest Common Ancestor (LC-236)
 
-**SAWAAL** Binary tree ka root aur do node p, q diye hain. Wo sabse neeche wala node lautao jiske neeche p aur q dono aate hain. Node khud bhi p ya q ho sakta hai.
+**SAWAAL**
 
-- **e.g.** `[3,5,1,6,2,0,8,null,null,7,4], p=5, q=4 -> 5`
-- **kyun:** 4 to 5 ke subtree me hai (5 -> 2 -> 4); 5 khud p hai, to 5 hi sabse gehra common
-- **aur e.g.** `same tree, p=5, q=1 -> 3` · `[1,2], p=1, q=2 -> 1`
+Binary tree ka root aur do node p, q diye hain.
+Wo sabse neeche wala node lautao jiske neeche p aur q dono aate hain.
+Node khud bhi p ya q ho sakta hai.
+
+**Example 1**
+```
+Input:  root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 4
+Output: 5
+Kyun:            3
+              /     \
+             5       1
+            / \     / \
+           6   2   0   8
+              / \
+             7   4
+        4 to 5 ke neeche hai (5 -> 2 -> 4). 5 khud p hai, to 5 ke neeche dono aa gaye.
+        5 se neeche koi node 5 ko apne neeche nahi rakhta. Isliye 5.
+```
+
+**Example 2**
+```
+Input:  same tree, p = 5, q = 1
+Output: 3
+Kyun:   5 left taraf, 1 right taraf. Dono ko neeche rakhne wala sabse neeche node sirf root 3.
+```
+
+**Example 3**
+```
+Input:  root = [1,2], p = 1, q = 2
+Output: 1
+Kyun:   2, 1 ka bachcha hai, aur 1 khud p hai. Isliye 1.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1324,11 +1662,45 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 
 ### ▸ PATH SUM (LC-112)
 
-**SAWAAL** Binary tree ka root aur ek targetSum diya hai. Kya root se kisi leaf tak aisa rasta hai jiske nodes ka jod targetSum ke barabar ho? true ya false lautao.
+**SAWAAL**
 
-- **e.g.** `[5,4,8,11,null,13,4], target=20 -> true`
-- **kyun:** 5 + 4 + 11 = 20 aur 11 leaf hai; baaki paths 26 (5,8,13) aur 17 (5,8,4)
-- **aur e.g.** `[1,2,3], target=5 -> false` · `[1,2,3], target=4 -> true` · `[], target=0 -> false`
+Binary tree ka root aur ek targetSum diya hai.
+Kya root se kisi leaf tak aisa rasta hai jiske nodes ka jod targetSum ke barabar ho?
+true ya false lautao.
+
+**Example 1**
+```
+Input:  root = [5,4,8,11,null,13,4], targetSum = 20
+Output: true
+Kyun:          5
+              / \
+             4   8
+            /   / \
+          11   13  4
+        5 + 4 + 11 = 20, aur 11 leaf hai. Mil gaya.
+        baaki raste: 5 + 8 + 13 = 26, 5 + 8 + 4 = 17.
+```
+
+**Example 2**
+```
+Input:  root = [1,2,3], targetSum = 5
+Output: false
+Kyun:   do hi raste: 1 + 2 = 3, 1 + 3 = 4. Koi 5 nahi.
+```
+
+**Example 3**
+```
+Input:  root = [1,2,3], targetSum = 4
+Output: true
+Kyun:   1 + 3 = 4, aur 3 leaf hai.
+```
+
+**Example 4**
+```
+Input:  root = [], targetSum = 0
+Output: false
+Kyun:   khaali tree me koi rasta hi nahi, to 0 ka jod bhi nahi bana.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1432,11 +1804,46 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 
 ### ▸ LEVEL ORDER (LC-102)
 
-**SAWAAL** Binary tree ka root diya hai. Har level ke nodes ko left se right, alag-alag list me lautao (list of lists).
+**SAWAAL**
 
-- **e.g.** `[3,9,20,null,null,15,7] -> [[3],[9,20],[15,7]]`
-- **kyun:** level 0 = 3, level 1 = 9,20, level 2 = 15,7
-- **aur e.g.** `[1] -> [[1]]` · `[] -> []` · `[1,2,3,4,null,null,5] -> [[1],[2,3],[4,5]]`
+Binary tree ka root diya hai.
+Har level ke nodes ko left se right, alag-alag list me lautao (list of lists).
+
+**Example 1**
+```
+Input:  root = [3,9,20,null,null,15,7]
+Output: [[3],[9,20],[15,7]]
+Kyun:       3            level 0 : 3
+           / \
+          9   20         level 1 : 9, 20
+             /  \
+            15   7       level 2 : 15, 7
+```
+
+**Example 2**
+```
+Input:  root = [1]
+Output: [[1]]
+Kyun:   sirf ek level, usme sirf 1.
+```
+
+**Example 3**
+```
+Input:  root = []
+Output: []
+Kyun:   khaali tree, koi level nahi.
+```
+
+**Example 4**
+```
+Input:  root = [1,2,3,4,null,null,5]
+Output: [[1],[2,3],[4,5]]
+Kyun:       1            level 0 : 1
+           / \
+          2   3          level 1 : 2, 3
+         /     \
+        4       5        level 2 : 4, 5  (alag parent ke hain, par level ek hi)
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1536,11 +1943,47 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 
 ### ▸ RIGHT SIDE VIEW (LC-199)
 
-**SAWAAL** Binary tree ke right side khade ho ke upar se neeche dekho. Jo nodes dikhte hain wo lautao, matlab har level ka sabse right wala node.
+**SAWAAL**
 
-- **e.g.** `[1,2,3,null,5,null,4] -> [1,3,4]`
-- **kyun:** level 0 = 1; level 1 = 2,3 me right 3; level 2 = 5,4 me right 4
-- **aur e.g.** `[1,null,3] -> [1,3]` · `[] -> []` · `[1,2,3,4] -> [1,3,4]`
+Binary tree ke right side khade ho ke upar se neeche dekho.
+Jo nodes dikhte hain wo lautao, matlab har level ka sabse right wala node.
+
+**Example 1**
+```
+Input:  root = [1,2,3,null,5,null,4]
+Output: [1,3,4]
+Kyun:       1            level 0 : 1           -> 1
+           / \
+          2   3          level 1 : 2, 3        -> 3
+           \   \
+            5   4        level 2 : 5, 4        -> 4
+```
+
+**Example 2**
+```
+Input:  root = [1,null,3]
+Output: [1,3]
+Kyun:   level 0 me 1, level 1 me sirf 3. Dono dikhte hain.
+```
+
+**Example 3**
+```
+Input:  root = []
+Output: []
+Kyun:   khaali tree, kuch nahi dikhta.
+```
+
+**Example 4**
+```
+Input:  root = [1,2,3,4]
+Output: [1,3,4]
+Kyun:       1            level 0 : 1           -> 1
+           / \
+          2   3          level 1 : 2, 3        -> 3
+         /
+        4                level 2 : sirf 4      -> 4
+        4 left taraf hai, par us level pe akela hai, to right se bhi wahi dikhta hai.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1649,11 +2092,44 @@ vector<int> rightSideView(TreeNode *root) { // right se har level ka SIRF right-
 
 ### ▸ ZIGZAG LEVEL ORDER (LC-103)
 
-**SAWAAL** Level order jaisa hi, par disha har level pe badalti hai: level 0 left se right, level 1 right se left, level 2 phir left se right, aise hi.
+**SAWAAL**
 
-- **e.g.** `[3,9,20,null,null,15,7] -> [[3],[20,9],[15,7]]`
-- **kyun:** level 1 ka [9,20] ulta = [20,9]; level 2 seedha [15,7]
-- **aur e.g.** `[1] -> [[1]]` · `[] -> []` · `[1,2,3,4,5,6,7] -> [[1],[3,2],[4,5,6,7]]`
+Level order jaisa hi, par disha har level pe badalti hai.
+level 0 left se right, level 1 right se left, level 2 phir left se right, aise hi.
+
+**Example 1**
+```
+Input:  root = [3,9,20,null,null,15,7]
+Output: [[3],[20,9],[15,7]]
+Kyun:       3            level 0 : 3        left se right  -> [3]
+           / \
+          9   20         level 1 : 9, 20    right se left  -> [20,9]
+             /  \
+            15   7       level 2 : 15, 7    left se right  -> [15,7]
+```
+
+**Example 2**
+```
+Input:  root = [1]
+Output: [[1]]
+Kyun:   sirf level 0, usme 1.
+```
+
+**Example 3**
+```
+Input:  root = []
+Output: []
+Kyun:   khaali tree, koi level nahi.
+```
+
+**Example 4**
+```
+Input:  root = [1,2,3,4,5,6,7]
+Output: [[1],[3,2],[4,5,6,7]]
+Kyun:   level 0 : 1           -> [1]
+        level 1 : 2, 3        right se left  -> [3,2]
+        level 2 : 4, 5, 6, 7  phir left se right -> [4,5,6,7]
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1766,11 +2242,38 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
 
 ### ▸ MINIMUM DEPTH (LC-111)
 
-**SAWAAL** Binary tree ka root diya hai. Root se sabse paas wale leaf tak raste me kitne node hain, wo lautao. Leaf = jiske dono bachche null. Khaali tree pe 0.
+**SAWAAL**
 
-- **e.g.** `[3,9,20,null,null,15,7] -> 2`
-- **kyun:** 3 -> 9, aur 9 leaf hai = 2 node; 20 wali taraf 3 node lagte
-- **aur e.g.** `[2,null,3,null,4,null,5,null,6] -> 5` · `[1,2] -> 2`
+Binary tree ka root diya hai.
+Root se sabse paas wale leaf tak raste me kitne node hain, wo lautao.
+Leaf = jiske dono bachche null. Khaali tree pe 0.
+
+**Example 1**
+```
+Input:  root = [3,9,20,null,null,15,7]
+Output: 2
+Kyun:       3
+           / \
+          9   20
+             /  \
+            15   7
+        3 -> 9, aur 9 leaf hai = 2 node. 20 wali taraf leaf tak 3 node lagte. Isliye 2.
+```
+
+**Example 2**
+```
+Input:  root = [2,null,3,null,4,null,5,null,6]
+Output: 5
+Kyun:   2 -> 3 -> 4 -> 5 -> 6, sab right me, ek seedhi line.
+        leaf sirf 6 hai. Root ka left khaali hai par khaali leaf nahi hota. Isliye 5.
+```
+
+**Example 3**
+```
+Input:  root = [1,2]
+Output: 2
+Kyun:   1 ka left bachcha 2 hai, to 1 leaf nahi. Leaf 2 tak: 1 -> 2 = 2 node.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1898,11 +2401,38 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 
 ### ▸ KTH SMALLEST IN BST (LC-230)
 
-**SAWAAL** Ek BST aur ek number k diya hai. Tree ki values me k-va sabse chhota number lautao (k 1 se gina jaata hai).
+**SAWAAL**
 
-- **e.g.** `[5,3,6,2,4,null,null,1], k=3 -> 3`
-- **kyun:** inorder (sorted) = 1,2,3,4,5,6; teesra = 3
-- **aur e.g.** `[3,1,4,null,2], k=1 -> 1` · `[5,3,6,2,4,null,null,1], k=6 -> 6`
+Ek BST aur ek number k diya hai.
+Tree ki values me k-va sabse chhota number lautao (k 1 se gina jaata hai).
+
+**Example 1**
+```
+Input:  root = [5,3,6,2,4,null,null,1], k = 3
+Output: 3
+Kyun:            5
+                / \
+               3   6
+              / \
+             2   4
+            /
+           1
+        values chhote se bade: 1, 2, 3, 4, 5, 6. Teesra = 3.
+```
+
+**Example 2**
+```
+Input:  root = [3,1,4,null,2], k = 1
+Output: 1
+Kyun:   values chhote se bade: 1, 2, 3, 4. Pehla = 1.
+```
+
+**Example 3**
+```
+Input:  root = [5,3,6,2,4,null,null,1], k = 6
+Output: 6
+Kyun:   wahi tree: 1, 2, 3, 4, 5, 6. Chhatha = 6 (sabse bada).
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -1996,11 +2526,45 @@ int kthSmallest(TreeNode *root, int k) {
 
 ### ▸ VALIDATE BST (LC-98)
 
-**SAWAAL** Binary tree diya hai. Kya ye sahi BST hai? Har node pe uske poore left subtree ki saari values usse chhoti aur poore right subtree ki saari values usse badi honi chahiye (barabar nahi chalega).
+**SAWAAL**
 
-- **e.g.** `[5,4,6,null,null,3,7] -> false`
-- **kyun:** 3 node 6 ke left me (3 \< 6 theek), par 6 to 5 ke right me, to 3 > 5 hona chahiye tha
-- **aur e.g.** `[2,1,3] -> true` · `[5,1,4,null,null,3,6] -> false` · `[2,2,2] -> false`
+Binary tree diya hai. Kya ye sahi BST hai?
+Har node pe uske poore left subtree ki saari values usse chhoti aur poore right subtree ki saari values usse badi honi chahiye.
+Barabar nahi chalega.
+
+**Example 1**
+```
+Input:  root = [5,4,6,null,null,3,7]
+Output: false
+Kyun:         5
+             / \
+            4   6
+               / \
+              3   7
+        3, 6 ke left me hai (3 < 6, wahan theek).
+        par 6 to 5 ke right me hai, to uske neeche sab 5 se bade hone chahiye. 3 < 5, galat.
+```
+
+**Example 2**
+```
+Input:  root = [2,1,3]
+Output: true
+Kyun:   2 ke left 1 (chhota), right 3 (bada). Sahi BST.
+```
+
+**Example 3**
+```
+Input:  root = [5,1,4,null,null,3,6]
+Output: false
+Kyun:   4, 5 ke right me hai par 4 < 5. Right me sab 5 se bade chahiye, galat.
+```
+
+**Example 4**
+```
+Input:  root = [2,2,2]
+Output: false
+Kyun:   left me 2 aur right me 2, dono root 2 ke barabar. Barabar nahi chalega.
+```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 

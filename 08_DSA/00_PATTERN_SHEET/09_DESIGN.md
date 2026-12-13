@@ -37,11 +37,29 @@
 
 ### ▸ DESIGN HASHMAP (LLD)
 
-**SAWAAL** Built-in map use kiye bina apna HashMap banao (string key, int value). put(key, val): key pehle se ho to value badlo, warna naya jodo. get(key): value lautao, na mile to -1. remove(key): key hatao.
+**SAWAAL**
 
-- **e.g.** `put("a",1) put("b",2) put("a",5) get("a") -> 5 · size() -> 2 · remove("b") get("b") -> -1`
-- **kyun:** "a" dobara aaya to naya node nahi, value 5 ho gayi -> keys sirf a,b = 2 · b hata to -1
-- **aur e.g.** `put("x",1) get("y") -> -1 · put("x",2) get("x") -> 2 · size() -> 1`
+Built-in map use kiye bina apna HashMap banao (string key, int value).
+put(key, val): key pehle se ho to value badlo, warna naya jodo.
+get(key): value lautao, na mile to -1.
+remove(key): key hatao.
+
+**Example 1**
+```
+Input:  put("a",1)  put("b",2)  put("a",5)  get("a")  size()  remove("b")  get("b")
+Output: get("a") -> 5,  size() -> 2,  get("b") -> -1
+Kyun:   "a" dobara aaya to naya key nahi juda, bas uski value 1 se 5 ho gayi. Isliye get("a") = 5.
+        keys sirf do hain: a aur b. Isliye size 2.
+        remove("b") ke baad b hai hi nahi, isliye get("b") = -1.
+```
+
+**Example 2**
+```
+Input:  put("x",1)  get("y")  put("x",2)  get("x")  size()
+Output: get("y") -> -1,  get("x") -> 2,  size() -> 1
+Kyun:   "y" kabhi daala hi nahi, isliye -1.
+        "x" dobara aaya to value 1 se 2 badli, naya key nahi. Key sirf ek (x), size 1.
+```
 
 <details><summary>VISUAL (dry run ke baad khol)</summary>
 
@@ -214,11 +232,28 @@ public:
 
 ### ▸ DESIGN HASHSET (LLD)
 
-**SAWAAL** Built-in set use kiye bina apna HashSet banao (sirf string key). add(key): dohrav nahi daalna. contains(key): hai to true, warna false. remove(key): hatao.
+**SAWAAL**
 
-- **e.g.** `add("apple") add("banana") add("apple") · contains("apple") -> true · size() -> 2 · remove("apple") -> contains false`
-- **kyun:** doosra "apple" pehle se tha, kuch nahi juda -> 2 key · remove ke baad apple gayab
-- **aur e.g.** `add("a") add("b") remove("a") · contains("a") -> false · contains("b") -> true · size() -> 1`
+Built-in set use kiye bina apna HashSet banao (sirf string key).
+add(key): dohrav nahi daalna.
+contains(key): hai to true, warna false.
+remove(key): hatao.
+
+**Example 1**
+```
+Input:  add("apple")  add("banana")  add("apple")  contains("apple")  size()  remove("apple")  contains("apple")
+Output: contains("apple") -> true,  size() -> 2,  contains("apple") -> false
+Kyun:   doosra "apple" aaya to wo pehle se tha, kuch nahi juda. Set me sirf apple, banana: size 2.
+        remove("apple") ke baad apple gayab, isliye aakhri contains = false.
+```
+
+**Example 2**
+```
+Input:  add("a")  add("b")  remove("a")  contains("a")  contains("b")  size()
+Output: contains("a") -> false,  contains("b") -> true,  size() -> 1
+Kyun:   a daala phir hata diya, isliye false. b abhi bhi hai, isliye true.
+        set me bacha sirf b, size 1.
+```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -386,11 +421,39 @@ public:
 
 ### ▸ LRU CACHE (LC-146)
 
-**SAWAAL** Ek fixed capacity wala cache banao. get(key): value lautao, na ho to -1. put(key, val): daalo ya badlo. Dono O(1) me. Cache bhar jaaye to wo key hatao jo sabse lambe samay se use nahi hui (least recently used).
+**SAWAAL**
 
-- **e.g.** `cap=2: put(1,1) put(2,2) get(1) -> 1 · put(3,3) · get(2) -> -1 · put(4,4) · get(1) -> -1 · get(3) -> 3 · get(4) -> 4`
-- **kyun:** get(1) se 1 taaza, put(3) pe 2 sabse purana -> hata · put(4) pe ab 1 purana -> hata, bache 3,4
-- **aur e.g.** `cap=1: put(2,1) get(2) -> 1 · put(3,2) get(2) -> -1 · get(3) -> 2` · `cap=2: put(2,1) put(2,2) get(2) -> 2 · put(1,1) put(4,1) get(2) -> -1`
+Ek fixed capacity wala cache banao.
+get(key): value lautao, na ho to -1.
+put(key, val): daalo ya badlo. Dono O(1) me.
+Cache bhar jaaye to wo key hatao jo sabse lambe samay se use nahi hui (least recently used).
+
+**Example 1**
+```
+Input:  cap = 2:  put(1,1)  put(2,2)  get(1)  put(3,3)  get(2)  put(4,4)  get(1)  get(3)  get(4)
+Output: get(1) -> 1,  get(2) -> -1,  get(1) -> -1,  get(3) -> 3,  get(4) -> 4
+Kyun:   get(1) ne 1 ko chhua, ab 1 taaza aur 2 sabse purana.
+        put(3,3) pe cache bhara hai, to sabse purana 2 hata. Isliye get(2) = -1.
+        put(4,4) pe ab 1 sabse purana (3 baad me aaya), to 1 hata. Isliye get(1) = -1.
+        bache sirf 3 aur 4.
+```
+
+**Example 2**
+```
+Input:  cap = 1:  put(2,1)  get(2)  put(3,2)  get(2)  get(3)
+Output: get(2) -> 1,  get(2) -> -1,  get(3) -> 2
+Kyun:   jagah sirf ek. put(3,2) aate hi 2 ko jagah khaali karni padi.
+        isliye doosra get(2) = -1, aur get(3) = 2.
+```
+
+**Example 3**
+```
+Input:  cap = 2:  put(2,1)  put(2,2)  get(2)  put(1,1)  put(4,1)  get(2)
+Output: get(2) -> 2,  get(2) -> -1
+Kyun:   put(2,2) me 2 pehle se tha, to sirf value 1 se 2 badli (naya key nahi). get(2) = 2.
+        put(1,1) ke baad cache me 2 aur 1; 2 ko aakhri baar get(2) pe chhua, 1 uske baad aaya.
+        put(4,1) pe bhara, sabse purana 2 hata. Isliye aakhri get(2) = -1.
+```
 
 <details><summary>VISUAL (dry run ke baad khol)</summary>
 

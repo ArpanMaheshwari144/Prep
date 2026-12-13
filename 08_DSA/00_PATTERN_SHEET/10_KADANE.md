@@ -29,11 +29,43 @@
 
 ### ▸ BUY/SELL STOCK (LC-121)
 
-**SAWAAL** prices[i] din i ka share ka daam hai. Ek din kharido aur uske baad ke kisi din becho. Sabse zyada kitna munafa ho sakta hai, wo lautao. Munafa na ho to 0.
+**SAWAAL**
 
-- **e.g.** `[7,1,5,3,6,4] -> 5`
-- **kyun:** din 1 pe 1 me kharida, din 4 pe 6 me becha = 5; pehle-chhota baad-bada ka isse bada farak nahi
-- **aur e.g.** `[7,6,4,3,1] -> 0` · `[2,4,1] -> 2` · `[1,2] -> 1`
+prices[i] din i ka share ka daam hai.
+Ek din kharido aur uske baad ke kisi din becho.
+Sabse zyada kitna munafa ho sakta hai, wo lautao. Munafa na ho to 0.
+
+**Example 1**
+```
+Input:  prices = [7,1,5,3,6,4]
+Output: 5
+Kyun:   din    :  0  1  2  3  4  5
+        prices :  7  1  5  3  6  4
+        din 1 pe 1 me kharida, din 4 pe 6 me becha: 6 - 1 = 5.
+        7 sabse mehenga hai par din 0 pe, kharidne se pehle; wahan bech nahi sakte.
+```
+
+**Example 2**
+```
+Input:  prices = [7,6,4,3,1]
+Output: 0
+Kyun:   daam roz girta hi gaya. Jis din bhi kharido, baad ka har din sasta. Munafa nahi, isliye 0.
+```
+
+**Example 3**
+```
+Input:  prices = [2,4,1]
+Output: 2
+Kyun:   2 me kharido, 4 me becho = 2.
+        1 sabse sasta hai par aakhri din hai, uske baad bechne ka din hi nahi.
+```
+
+**Example 4**
+```
+Input:  prices = [1,2]
+Output: 1
+Kyun:   1 me kharido, agle din 2 me becho = 1.
+```
 
 <details><summary>Daam ki tasveer (dry run ke baad khol)</summary>
 
@@ -121,11 +153,43 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 
 ### ▸ MAX SUBARRAY SUM (LC-53)
 
-**SAWAAL** Ek array diya hai. Lagaatar numbers ka aisa subarray (kam se kam ek number) chuno jiska jod sabse bada ho, aur wo jod lautao.
+**SAWAAL**
 
-- **e.g.** `[-2,1,-3,4,-1,2,1,-5,4] -> 6`
-- **kyun:** [4,-1,2,1] = 6; pehle ke -2,1,-3 ka jod negative, unhe saath lena sum ghatata hai
-- **aur e.g.** `[1] -> 1` · `[5,4,-1,7,8] -> 23` · `[-3,-1,-2] -> -1`
+Ek array diya hai.
+Lagaatar numbers ka aisa subarray (kam se kam ek number) chuno jiska jod sabse bada ho.
+Wo jod lautao.
+
+**Example 1**
+```
+Input:  nums = [-2,1,-3,4,-1,2,1,-5,4]
+Output: 6
+Kyun:   index :  0  1  2  3  4  5  6  7  8
+        nums  : -2  1 -3  4 -1  2  1 -5  4
+        subarray [4,-1,2,1] (index 3 se 6) = 6.
+        pehle ke -2,1,-3 ka jod negative hai, unhe saath lena jod ghatata hai.
+```
+
+**Example 2**
+```
+Input:  nums = [1]
+Output: 1
+Kyun:   ek hi number, kam se kam ek lena hai, to wahi 1.
+```
+
+**Example 3**
+```
+Input:  nums = [5,4,-1,7,8]
+Output: 23
+Kyun:   poora array = 5 + 4 - 1 + 7 + 8 = 23.
+        -1 se bachne ko todo to [5,4] = 9 ya [7,8] = 15, dono 23 se chhote.
+```
+
+**Example 4**
+```
+Input:  nums = [-3,-1,-2]
+Output: -1
+Kyun:   sab negative. Jitne zyada lo utna ghatega, to sabse bada akela number -1.
+```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -220,11 +284,43 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 
 ### ▸ MAX PRODUCT SUBARRAY (LC-152)
 
-**SAWAAL** Ek array diya hai. Lagaatar numbers ka aisa subarray chuno jiska guna sabse bada ho, aur wo guna lautao. Minus numbers bhi ho sakte hain.
+**SAWAAL**
 
-- **e.g.** `[-2,3,-4] -> 24`
-- **kyun:** -2 x 3 = -6 (sabse chhota), phir x -4 = 24; neg x neg = bada, isliye min bhi saath rakhna
-- **aur e.g.** `[2,3,-2,4] -> 6` · `[-2,0,-1] -> 0` · `[-1,-2,-3] -> 6`
+Ek array diya hai.
+Lagaatar numbers ka aisa subarray chuno jiska guna sabse bada ho, aur wo guna lautao.
+Minus numbers bhi ho sakte hain.
+
+**Example 1**
+```
+Input:  nums = [-2,3,-4]
+Output: 24
+Kyun:   poora array: -2 x 3 = -6 (sabse chhota), phir -6 x -4 = 24.
+        minus x minus = plus, to do minus milke bada guna bana dete hain.
+        baaki: [3] = 3, [3,-4] = -12. 24 sabse bada.
+```
+
+**Example 2**
+```
+Input:  nums = [2,3,-2,4]
+Output: 6
+Kyun:   [2,3] = 6. -2 ko saath lo to guna minus ho jaata hai (dusra minus hai hi nahi).
+        [4] akela = 4. Isliye 6.
+```
+
+**Example 3**
+```
+Input:  nums = [-2,0,-1]
+Output: 0
+Kyun:   [-2] = -2, [-1] = -1, 0 wala koi bhi subarray = 0.
+        -2 aur -1 ke beech 0 hai, dono ko saath lo to guna 0. Sabse bada 0.
+```
+
+**Example 4**
+```
+Input:  nums = [-1,-2,-3]
+Output: 6
+Kyun:   [-2,-3] = 6.  [-1,-2] = 2.  teeno = -6 (teen minus = minus). Sabse bada 6.
+```
 
 <details><summary>shuruaat + purani galti (24-Sep theek kiya) (dry run ke baad khol)</summary>
 
@@ -321,11 +417,34 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
 
 ### ▸ MAX ABSOLUTE SUM (LC-1749)
 
-**SAWAAL** Ek array diya hai. Kisi bhi lagaatar subarray ka jod lo aur uska absolute value (minus hata ke) dekho. Sabse bada absolute jod lautao.
+**SAWAAL**
 
-- **e.g.** `[2,-5,1,-4,3,-2] -> 8`
-- **kyun:** [-5,1,-4] = -8, |-8| = 8; sabse bada positive tukda sirf 3, to bada-negative jeeta
-- **aur e.g.** `[1,-3,2,3,-4] -> 5` · `[3,-1,-1] -> 3`
+Ek array diya hai.
+Kisi bhi lagaatar subarray ka jod lo aur uska absolute value (minus hata ke) dekho.
+Sabse bada absolute jod lautao.
+
+**Example 1**
+```
+Input:  nums = [2,-5,1,-4,3,-2]
+Output: 8
+Kyun:   [-5,1,-4] = -8, minus hatao to 8.
+        sabse bada plus jod sirf 3 ([3]), to bada minus wala jeeta: 8.
+```
+
+**Example 2**
+```
+Input:  nums = [1,-3,2,3,-4]
+Output: 5
+Kyun:   [2,3] = 5, absolute 5.
+        sabse bada minus jod -4 ([-4]), absolute 4. 5 bada, isliye 5.
+```
+
+**Example 3**
+```
+Input:  nums = [3,-1,-1]
+Output: 3
+Kyun:   [3] = 3. Minus wala [-1,-1] = -2, absolute sirf 2. Isliye 3.
+```
 
 <details><summary>shuruaat + purani galti (24-Sep theek kiya) (dry run ke baad khol)</summary>
 
@@ -425,11 +544,44 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 
 ### ▸ MAX SUM CIRCULAR SUBARRAY (LC-918)
 
-**SAWAAL** Ek gol (circular) array diya hai, matlab end ke baad shuru wala number aata hai. Lagaatar numbers ka sabse bada jod lautao (gol ghoom ke bhi le sakte ho, khaali nahi chalega).
+**SAWAAL**
 
-- **e.g.** `[5,-3,5] -> 10`
-- **kyun:** wrap: last 5 + first 5 = 10; total 7 - min-subarray (-3) = 10
-- **aur e.g.** `[1,-2,3,-2] -> 3` · `[-3,-2,-3] -> -2` · `[3,-1,2,-1] -> 4`
+Ek gol (circular) array diya hai, matlab end ke baad shuru wala number aata hai.
+Lagaatar numbers ka sabse bada jod lautao.
+Gol ghoom ke bhi le sakte ho, khaali nahi chalega.
+
+**Example 1**
+```
+Input:  nums = [5,-3,5]
+Output: 10
+Kyun:   index :  0  1  2
+        nums  :  5 -3  5
+        aakhri 5 (index 2) se ghoom ke pehla 5 (index 0): [5,5] = 10.
+        seedha chalo to sabse bada sirf 7 (poora array). Ghoom ke -3 chhoot gaya.
+```
+
+**Example 2**
+```
+Input:  nums = [1,-2,3,-2]
+Output: 3
+Kyun:   [3] akela = 3.
+        ghoom ke kuch bhi lo, saath me -2 aata hai: [3,-2,1] = 2, [-2,1] = -1. Isliye 3.
+```
+
+**Example 3**
+```
+Input:  nums = [-3,-2,-3]
+Output: -2
+Kyun:   sab negative, khaali nahi le sakte. Sabse bada akela number -2.
+```
+
+**Example 4**
+```
+Input:  nums = [3,-1,2,-1]
+Output: 4
+Kyun:   seedha: [3,-1,2] = 4.  ghoom ke: [2,-1,3] = 4. Dono 4.
+        poora array sirf 3. Isliye 4.
+```
 
 <details><summary>Gol array ki tasveer (dry run ke baad khol)</summary>
 
@@ -546,11 +698,44 @@ int maxSubarraySumCircular(vector<int> &nums) {
 
 ### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)
 
-**SAWAAL** Ek array diya hai. Do subarray chuno jo lagaatar hon, khaali na hon, aur ek-doosre ko na chhuein (non-overlapping). Dono ke jod ko milake sabse bada total lautao.
+**SAWAAL**
 
-- **e.g.** `[1,2,-7,8,6,-4] -> 17`
-- **kyun:** [1,2] = 3 aur [8,6] = 14, beech ka -7 chhoda; 3 + 14 = 17
-- **aur e.g.** `[5,-1,5] -> 10` · `[1,1,1] -> 3` · `[-3,-1,-2] -> -3`
+Ek array diya hai.
+Do subarray chuno jo lagaatar hon, khaali na hon, aur koi bhi number dono me na ho (non-overlapping; bagal-bagal chalega).
+Dono ke jod ko milake sabse bada total lautao.
+
+**Example 1**
+```
+Input:  nums = [1,2,-7,8,6,-4]
+Output: 17
+Kyun:   pehla [1,2] = 3, doosra [8,6] = 14. Beech ka -7 chhoda.
+        3 + 14 = 17.
+        agar [8] aur [6] alag-alag lo to 8 + 6 = 14, chhota.
+```
+
+**Example 2**
+```
+Input:  nums = [5,-1,5]
+Output: 10
+Kyun:   [5] aur [5], beech ka -1 chhod diya: 5 + 5 = 10.
+        do alag subarray hain, to -1 ko kisi me lena hi nahi padta.
+```
+
+**Example 3**
+```
+Input:  nums = [1,1,1]
+Output: 3
+Kyun:   [1] aur [1,1]: 1 + 2 = 3.
+        dono saath-saath (paas-paas) hain par koi number dono me nahi, to overlap nahi.
+```
+
+**Example 4**
+```
+Input:  nums = [-3,-1,-2]
+Output: -3
+Kyun:   sab negative, par do subarray lene hi hain (khaali nahi).
+        sabse kam nuksaan: [-1] aur [-2] = -3.  ([-3] aur [-1] = -4, bura.)
+```
 
 <details><summary>SAAR (dry run ke baad khol)</summary>
 
