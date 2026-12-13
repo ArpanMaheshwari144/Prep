@@ -205,7 +205,7 @@ Aisa nahi ki sab meri line ke peeche khade hon; yahan ek group, yahan ek group. 
 
 Maan le main papa ko paise bhej raha aur papa mujhe, bilkul saath me.
 
-Online me bank kya karta hoga: Arpan ke paas papa ko bhejne ke utne paise hain to uske chale jaayenge, papa ke paas Arpan ko bhejne ke utne hain to wo bhi; dono ke turant ja sakte hain.
+Online me main kya karunga: Arpan ke paas papa ko bhejne ke utne paise hain to uske chale jaayenge, papa ke paas Arpan ko bhejne ke utne hain to wo bhi; dono ke turant ja sakte hain.
 
 Offline me group wali cheez: sab group tod do, Arpan-Ravi ek saath, Priya-Amit ek saath.
 
