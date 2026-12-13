@@ -410,14 +410,13 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): dono me akshar ki ginti, par tareeka alag (++ / -- vs sorted key) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): VALID ANAGRAM, ek map me ++ aur -- ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 AKELE, tareeka alag.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: s pe ++, t pe --, sab 0 bache to anagram.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > valid anagram   s pe mp[it]++;   t pe mp[it]--;   if (it.second != 0) return false;
-> group anagrams  string key = it;   sort(begin(key), end(key));   mp[key].push_back(it);
 > ```
 
 
@@ -489,6 +488,22 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 ```
 
 **Milte-julte (mann ho to):** LC-383 Ransom Note · LC-1347 Minimum Number of Steps to Make Two Strings Anagram
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): GROUP ANAGRAMS, sorted string = chaabi ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har shabd ko sort karo, wahi map ki chaabi.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> group anagrams  string key = it;   sort(begin(key), end(key));   mp[key].push_back(it);
+> ```
 
 
 
@@ -800,22 +815,13 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): neeche ke chaaron, har ek ki apni alag trick ──
+#### ── AKELA SAWAAL (koi parivaar nahi): LONGEST CONSECUTIVE, sirf chain ke SHURU se gino ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 AKELE, har ek ki apni trick.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > consecutive   if (!st.count(num - 1)) { while (st.count(currNum + 1)) { currNum++;   count++; } }
->
-> majority      if (candidate == nums[i]) count++;
->               else { count--;   if (count == 0) { candidate = nums[i];   count = 1; } }
->
-> disappeared   int index = abs(nums[i]) - 1;   if (nums[index] > 0) nums[index] = -nums[index];
->               if (nums[i] > 0) ans.push_back(i + 1);
->
-> encode/decode encoded += to_string(it.size());   encoded += '#';   encoded += it;
->               while (s[i] != '#') { len = len * 10 + (s[i] - '0');   i++; }   i++;   s.substr(i, len);   i += len;
 > ```
 
 
@@ -907,6 +913,23 @@ int longestConsecutive(vector<int> &nums) {
 
 ████████████████████████████████
 
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): MAJORITY, candidate aur count ki kaat ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: same mila to count++, alag mila to count--, 0 hua to naya candidate.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> majority      if (candidate == nums[i]) count++;
+>               else { count--;   if (count == 0) { candidate = nums[i];   count = 1; } }
+> ```
+
+
+
+████████████████████████████████
+
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
 
 **SAWAAL** Ek array me ek number aadhe se zyada baar (n/2 se zyada) aata hai, aur aisa number hamesha hota hai. Wo number lautao.
@@ -980,6 +1003,23 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 ```
 
 **Milte-julte (mann ho to):** LC-229 Majority Element II
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): DISAPPEARED, value ke ghar pe minus ka nishaan ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har value ke index (value - 1) pe minus laga do, jo index plus bacha wahi gayab number.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> disappeared   int index = abs(nums[i]) - 1;   if (nums[index] > 0) nums[index] = -nums[index];
+>               if (nums[i] > 0) ans.push_back(i + 1);
+> ```
 
 
 
@@ -1079,6 +1119,23 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 ```
 
 **Milte-julte (mann ho to):** LC-442 Find All Duplicates in an Array · LC-41 First Missing Positive
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): ENCODE / DECODE, har string ke aage "lambai#" ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage lambai likh do, phir decode me seedha utne akshar utha lo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe Hello World chala le, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> encode/decode encoded += to_string(it.size());   encoded += '#';   encoded += it;
+>               while (s[i] != '#') { len = len * 10 + (s[i] - '0');   i++; }   i++;   s.substr(i, len);   i += len;
+> ```
 
 
 
