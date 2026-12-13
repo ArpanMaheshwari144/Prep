@@ -4,27 +4,31 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 **Har heading/link click → seedha wahi note ya folder khul jaata.** Har section ke saath **Kya hai** + **Kyu matter karta** likha hai — kholne se pehle hi pata chal jaaye.
 
 ```
-SAFAR (March: khaali folder)  ->  aaj (11-Dec)
-  Java + Spring poora · LLD 11 · 6 project
-  HLD: 24/24 design POORA (main file + hand notes, sabka round + API; aakhri 11 docs 6-Dec) · har file: Ek nazar -> FR / NFR / Numbers / API -> kadam · 19 foundation · 7 hands-on · NAYA: 25 Google Maps (10-11 Dec, 8 kadam) · 11-Dec Fable audit: 25 design se design na badalne wali lines hati
-  DSA: 19 pattern + OA ginti · 198 problem + 190 REDO = 388 .cpp · pattern sheet (23 file, 195 sawaal) · COPY DABBA saath chalta (11-Dec), dry run band <details> me
+SAFAR (March: khaali folder)  ->  aaj (13-Dec)
+  Java + Spring poora · Multithreading 01-13 (14 lock toolkit baaki) · LLD 11 · 6 project
+  HLD: 25 design (24 + Google Maps), sabka round + API · URL shortener dobara round 13-Dec · har file: Ek nazar -> FR / NFR / Numbers / API -> kadam · 19 foundation · 7 hands-on
+  DSA: 19 pattern + OA ginti · 202 problem + 192 REDO = 394 .cpp · pattern sheet (20 file, 199 sawaal)
+       13-Dec: har sawaal ke example LeetCode jaise (Input / Output / Kyun), copy dabba clean look
+       (COPY PE LIKH / AANKH SE DEKH / CODE KI TARAH CHAL / PATTERN AAYA?), tera pehla example,
+       parivaar sirf jab andar ka code same, baaki AKELA apne box me
   STAR 12 kahani · PR review framework · DB internals
 
-ROZ KA KRAM (10-Dec se)
+ROZ KA KRAM
   1. SUBAH DSA: ek REDO (C++), COPY GATE ke saath
-  2. GRILL 5 (brute se): brute dimaag / copy pe -> "baar-baar kya same?" -> "kahin dekha?" -> pattern ka naam; galti dikhe to ek chhota example
-  3. HLD: naya design (pehla Google Maps), purana ratna band
+  2. GRILL 5: sawaal -> pattern bol -> sahi to agla (pattern na aaye tabhi brute)
+  3. HLD: ek din round / mock, agle din PR DRILL ya STAR (purani kahani), kabhi aaram
   4. SHAAM: Java / Spring rotation (2-3 file)
+  5. RAAT: poori sheet revision (din ke ant me, Java ke baad)
   COPY GATE = code se pehle 3 line: chhota example + haath ka jawab · bada example + jawab · phir pattern
               (sirf ginti / greedy / DS wale + naye sawaal; backtracking, DP, recursion, trees me nahi)
 ```
 
 ---
 
-# 1. [DSA](08_DSA) — 19 pattern · 198 problem + 190 REDO = 388 .cpp
+# 1. [DSA](08_DSA) — 19 pattern · 202 problem + 192 REDO = 394 .cpp
 **Kya:** pattern-wise solved problems (C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya content nahi: REVISE + redo + code, har sawaal pe pehle copy.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 23 file, 195 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (e.g. + kyun) · COPY PE CHALAO (ek example + band "Kya dikha" + **CODE KA DHAANCHA**: for / if / while code ke hi naam se, jahan do raaste wahan dono vikalp "is example pe copy pe chala"; "yahan pehle FISLA tha" = teri purani galti, Sahi + Kyun band dabbe me) · CODE (tera code). Copy is the king.
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 20 file, 199 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (chhoti lines) · Example 1, 2, 3 (Input / Output / Kyun, LeetCode jaisa) · JOD · COPY PEN PEHLE (tera pehla example: COPY PE LIKH -> AANKH SE DEKH -> CODE KI TARAH CHAL -> PATTERN AAYA?, band "Ab milao" + "Pehle kahan fisla tha" = teri purani galti) · CODE (tera code) · dry run band dabbe me. Parivaar ka laal box sirf jahan neeche wala upar ke code ka thoda badla roop; baaki AKELA apne box me. Copy is the king.
   - **Shuru yahan:** [01 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/01_SHURU.md) (PEHLE YE, "n kitna?" se shuru · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
   - **Pattern nahi baja / galat baja:** [02 BRUTE](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/02_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna; 6-Dec)
   - **Chhoti tricks:** [03 TRICKS](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/03_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list; 7-Dec) · naya pattern [19 SORT + BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (maximum team size)
