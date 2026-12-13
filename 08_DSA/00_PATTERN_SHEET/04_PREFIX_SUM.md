@@ -12,7 +12,7 @@
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
-> - Sabse pehle map me kya rakhna: nums = [3], K = 3. map ka dabba aur sum ka dabba bana, map bilkul khaali se shuru kar, dry run kar: sum 3 hua, sum - K map me mila? count kitna aaya, aur [3] khud K hai ya nahi? ab map me pehle se 0 ek baar likh ke chala. dekh.
+> - Sabse pehle map me kya rakhna hai: nums = [3], K = 3. Map ka dabba aur sum ka dabba bana, map bilkul khaali se shuru kar, aur dry run kar: sum 3 hua, sum - K map me mila? Count kitna aaya, aur [3] khud K hai ya nahi? Ab map me pehle se 0 ek baar likh ke chala, aur dekh.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
 >
@@ -40,7 +40,7 @@
 
 ### ▸ PIVOT INDEX (LC-724)
 
-**SAWAAL** Ek array diya hai. Wo pehla index lautao jahan uske baayi taraf ke sabhi numbers ka jod, daayi taraf ke sabhi numbers ke jod ke barabar ho. Us index ka apna number kisi bhi taraf nahi gina jaata. Aisa index na mile to -1.
+**SAWAAL** Ek array diya hai. Wo pehla index lautao jahan uske left ke sabhi numbers ka jod, right ke sabhi numbers ke jod ke barabar ho. Us index ka apna number kisi bhi taraf nahi gina jaata. Aisa index na mile to -1.
 
 - **e.g.** `[1,7,3,6,5,6] -> 3`
 - **kyun:** index 3 (6): left 1+7+3 = 11, right 5+6 = 11
@@ -540,7 +540,7 @@ answer = 4
 > **Sawaal:** kitne lagaataar subarray hain jinka sabse BADA number theek K ho (na zyada, na kam). Jawab = ginti.
 > Jawab 3 hona chahiye: `[2, 3]` (index 0-1), `[3]` (index 1), `[3]` (index 3).
 >
-> **Chal, saath chalte hain.** Har index pe dekh: yahan KHATAM hone wale kaun se subarray ka max theek 3.
+> **Chal, saath chalte hain.** Har index pe dekh: yahan KHATAM hone wale kaun se subarray hain jinka max theek 3 hai.
 >
 > **index 0:** 2. `[2]` ka max 2. Kuch nahi.
 >

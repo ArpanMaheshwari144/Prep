@@ -256,7 +256,7 @@ upar DETECT CYCLE ka bhai.
 > **milan:** chakkar 1: slow 2, fast 0. Chakkar 2: slow 0, fast 2. Chakkar 3: slow -4, fast -4. Mil gaye -4 pe. Par -4 darwaza nahi, darwaza 2 hai.
 >
 > **ginti:** -4 se darwaze (2) tak kitne teer? Head 3 se darwaze tak kitne? Kuch dikha?
-> Ab ek ungli head 3 pe, ek -4 pe. Dono ko kitne-kitne teer chalaoge ki 2 pe saath milein? Fast ko pehle jaisa 2 teer chalaya to kahan mile?
+> Ab ek ungli head 3 pe, ek -4 pe. Dono ko kitne-kitne teer chalaoge ki 2 pe saath milein? Fast ko pehle jaisa 2 teer chalaya to kahan milenge?
 >
 > **[1]->NULL pe:** milan wala loop ek baar bhi chala? Loop ke baad slow aur fast dono kahan? "slow aur fast alag hain to chakkar nahi" se faisla kiya to kya lautta? Sahi NULL hai.
 >
@@ -317,7 +317,7 @@ ListNode *detectCycle(ListNode *head) {
 
 upar CYCLE II ka bhai, bas list nahi array.
 - array ko list kaise maanoge: index i ka "next" kya hoga?
-- copy pe [1,3,4,2,2] me 0 se teer khinch ke dekh: chakkar banta hai? chakkar ka darwaza kaun?
+- copy pe [1,3,4,2,2] me 0 se teer kheench ke dekh: chakkar banta hai? chakkar ka darwaza kaun?
 
 </details>
 
@@ -334,12 +334,12 @@ upar CYCLE II ka bhai, bas list nahi array.
 > **Sawaal:** n + 1 number, sab 1 se n ke beech, to koi ek number dohraaya hi gaya. Wo number lautao. Extra jagah nahi, array badalna bhi mana.
 > Jawab 3 hona chahiye: 3 do baar (index 0 aur 2).
 >
-> **Chal, saath chalte hain.** Array ko list maan: index i ka teer index `nums[i]` pe. Copy pe teer khinch: 0 -> 3, 1 -> 1, 2 -> 3, 3 -> 4, 4 -> 2.
+> **Chal, saath chalte hain.** Array ko list maan: index i ka teer index `nums[i]` pe. Copy pe teer kheench: 0 -> 3, 1 -> 1, 2 -> 3, 3 -> 4, 4 -> 2.
 >
 > **0 se chal:** 0 -> 3 -> 4 -> 2 -> 3 -> 4 -> 2 ... chakkar! Chakkar me pehla kadam index 3 pe padta: darwaza 3.
 > Dabba 3 pe kis-kis ka teer aata? Do teer ek dabbe pe kyun aaye, ye kis number ki wajah se?
 >
-> **ab bina teer khinche:** darwaza upar CYCLE II me dhoondha tha (slow 1 teer = `slow = nums[slow]`, fast 2 teer = `fast = nums[nums[fast]]`, dono 0 se). Loop ki shart "jab tak alag hain, chalo". Shart pehli baar dekhi, dono 0 pe: loop chala? Kya lautta?
+> **ab bina teer kheenche:** darwaza upar CYCLE II me dhoondha tha (slow 1 teer = `slow = nums[slow]`, fast 2 teer = `fast = nums[nums[fast]]`, dono 0 se). Loop ki shart "jab tak alag hain, chalo". Shart pehli baar dekhi, dono 0 pe: loop chala? Kya lautta?
 >
 > **milne ke baad:** darwaza dhoondhne wale hisse me slow ke saath fast ko bhi 0 pe rakh diya: while chalta? 0 kisi dabbe ki value hai bhi?
 >
@@ -599,7 +599,7 @@ upar REMOVE NTH ka bhai.
 > **curr 1:** rakhna hai. prev = 1.
 >
 > **curr 6 (doosra):** hatana hai, prev 1 hai: 1 ka teer teesre 6 pe. List: 1->6->2.
-> prev ab kis pe? Hata hua doosra 6 prev bana diya to agle curr (teesra 6) pe kiska teer badlega, wo dabba list me hai? Head se padh, list kya bachti?
+> prev ab kis pe? Hata hua doosra 6 prev bana diya to agle curr (teesra 6) pe kiska teer badlega, wo dabba list me hai? Head se padh, list me kya bachta hai?
 >
 > **curr 6 (teesra) aur 2:** sahi prev se chala, head se padh: 1->2 aaya?
 >
@@ -1030,9 +1030,9 @@ upar REVERSE ka bhai (aur SWAP PAIRS = k 2 wala).
 > **Chal, saath chalte hain.** Upar REVERSE wala 3-pointer, bas k dabbe; baaki list pe yahi function dobara.
 >
 > **call 1 (head 1):** 1, 2, 3 ulte: 3->2->1. 1 ab tukde ka AAKHRI dabba.
-> 1 ka teer abhi kahan? Baaki list (4 se) ka jawab 1 ke peeche na joda to 3 se padho to list kahan tak?
+> 1 ka teer abhi kahan? Baaki list (4 se) ka jawab 1 ke peeche na joda, to 3 se padhoge to list kahan tak jaayegi?
 >
-> **call 2 (head 4):** 4->5, sirf do dabbe. Seedha ulta chala diya to 5->4 ban gaya, par sawaal k se kam wale tukde ke liye kya kehta?
+> **call 2 (head 4):** 4->5, sirf do dabbe. Seedha ulta chala diya to 5->4 ban gaya, par sawaal k se kam wale tukde ke liye kya kehta hai?
 > Ulta shuru karne se pehle kya pata hona chahiye?
 >
 > **Dekha?** Har call ek hi sawaal: k dabbe poore hain ya nahi, aur ulte tukde ka aakhri dabba kisse judega.

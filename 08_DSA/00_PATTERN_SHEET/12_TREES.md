@@ -457,7 +457,7 @@ upar SAME TREE ka bhai.
 >
 > <details><summary>Arpan ka nikala (11-Dec, pehli baar)</summary>
 >
-> Neeche wale recursion me sirf ROOT ka left / right jaata hai, subRoot ka nahi. Kyun? Agar subRoot ka bhi left / right kar diya to wo (4 ki jagah) 1 aur 2 pe chala jaayega, aur poora subRoot kabhi milega hi nahi. Main tree pe left / right chal sakte, subRoot pe nahi; subRoot ke left / right tabhi jab milaan shuru ho chuka ho (isIdentical ke andar). Same tree ka hi bhai hai, almost identical.
+> Neeche wale recursion me sirf ROOT ka left / right jaata hai, subRoot ka nahi. Kyun? Agar subRoot ka bhi left / right kar diya to wo (4 ki jagah) 1 aur 2 pe chala jaayega, aur poora subRoot kabhi milega hi nahi. Main tree pe left / right chal sakte hain, subRoot pe nahi; subRoot ke left / right tabhi jab milaan shuru ho chuka ho (isIdentical ke andar). Same tree ka hi bhai hai, almost identical.
 >
 > </details>
 
@@ -1355,7 +1355,7 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 
 ### ▸ RIGHT SIDE VIEW (LC-199)
 
-**SAWAAL** Binary tree ke daayi taraf khade ho ke upar se neeche dekho. Jo nodes dikhte hain wo lautao, matlab har level ka sabse daayi wala node.
+**SAWAAL** Binary tree ke right side khade ho ke upar se neeche dekho. Jo nodes dikhte hain wo lautao, matlab har level ka sabse right wala node.
 
 - **e.g.** `[1,2,3,null,5,null,4] -> [1,3,4]`
 - **kyun:** level 0 = 1; level 1 = 2,3 me right 3; level 2 = 5,4 me right 4

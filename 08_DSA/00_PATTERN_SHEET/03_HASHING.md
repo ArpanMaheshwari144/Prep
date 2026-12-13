@@ -300,7 +300,7 @@ vector<int> twoSum(vector<int> &nums, int target) {
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar TWO SUM ka bhai.
-- Two sum me har number pe uska partner (target - number) map me dhoondha. Yahan jod k se kat-na chahiye: partner kaise pehchanoge?
+- Two sum me har number pe uska partner (target - number) map me dhoondha. Yahan jod k se katna chahiye: partner kaise pehchanoge?
 - copy pe [2,2,1,7,5,3], k = 4 chala: har number pe map me kya rakha aur kitne jode bane, likh.
 
 </details>

@@ -2,7 +2,7 @@
 
 
 > [!IMPORTANT]
-> **BROAD IDEA:** interval = [start,end]. dikha -> PEHLA reflex = SORT. phir left-to-right handle.
+> **BROAD IDEA:** interval = [start,end] dikha -> PEHLA reflex = SORT. Phir left-to-right handle karo.
 >
 > REAL: calendar/meeting-scheduling, booking, resource-alloc.
 
@@ -86,7 +86,7 @@ ans = [1,3]
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Number line bana aur ye intervals khinch (har ek = [shuru, end]):
+> **Arpan bhai, copy nikaal.** Number line bana aur ye intervals kheench (har ek = [shuru, end]):
 >
 > ```
 > index    :  0      1      2
@@ -176,7 +176,7 @@ upar MERGE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Number line bana aur ye meetings khinch (har ek = [shuru, end]):
+> **Arpan bhai, copy nikaal.** Number line bana aur ye meetings kheench (har ek = [shuru, end]):
 >
 > ```
 > index   :  0      1      2
@@ -268,7 +268,7 @@ upar MERGE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Number line bana aur ye intervals khinch, naya = `[4,8]` (naye ko alag rang se):
+> **Arpan bhai, copy nikaal.** Number line bana aur ye intervals kheench, naya = `[4,8]` (naye ko alag rang se):
 >
 > ```
 > index    :  0      1      2      3       4
@@ -377,7 +377,7 @@ upar / pichhle hisse ke MEETING ROOMS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Number line bana aur ye meetings khinch (meeting i = [start[i], end[i]]):
+> **Arpan bhai, copy nikaal.** Number line bana aur ye meetings kheench (meeting i = [start[i], end[i]]):
 >
 > ```
 > index:  0   1   2

@@ -87,7 +87,7 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 >
 > **put("b",2):** chain pe ungli: a pe key nahi mili, aage NULL. b aakhir me juda: a -> b. count 2.
 >
-> **put("a",5):** ungli pehle hi node pe: a mil gaya, value 5. Ab ungli aage chalti rahi to b ke baad NULL pe kya ho jaata, count kitna?
+> **put("a",5):** ungli pehle hi node pe: a mil gaya, value 5. Ab ungli aage chalti rehti to b ke baad NULL pe kya ho jaata, count kitna hota?
 >
 > **get("a"), size():** 5, 2.
 >
@@ -239,7 +239,7 @@ upar HASHMAP ka bhai.
 > **remove("apple"):** apple head hai, peeche koi nahi. Ise hataya to bucket ka head kaun banega?
 >
 > **Dekha?** HashMap wala hi chakkar: bucket, chain, ungli. Bas add me key mil jaaye to kya karna, ye naya.
-> remove me prev curr ke peeche-peeche kaise chalega? banana hatana hota to curr apple pe nahi mila, aur prev abhi NULL hai: `prev = prev->next` likha to?
+> remove me prev curr ke peeche-peeche kaise chalega? banana hatana hota to curr ko apple pe key nahi milti, aur prev abhi NULL hai: `prev = prev->next` likha to?
 >
 > **Ab code likh, neeche wale code se mila.**
 >

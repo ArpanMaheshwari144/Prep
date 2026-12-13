@@ -15,7 +15,7 @@
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
-> - dono sawaal me k ek hi cheez hai: Max-Sum-of-K me nums = [2,1,5], k = 2 · Product < K me nums = [1,1,10], k = 10. dono me window ki bracket bana ke dry run kar: pehle me window kitni badi rehti, k se kya rishta? doosre me k se kya milate ho, lambai ya guna? j = 2 pe kitne nikaalne pade? dekh kahan ek nikalna kaafi aur kahan baar-baar.
+> - dono sawaal me k ek hi cheez hai: Max-Sum-of-K me nums = [2,1,5], k = 2 · Product < K me nums = [1,1,10], k = 10. dono me window ki bracket bana ke dry run kar: pehle me window kitni badi rehti, k se kya rishta? doosre me k se kya milate ho, lambai ya guna? j = 2 pe kitne nikaalne pade? dekh kahan ek nikaalna kaafi hai aur kahan baar-baar.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
 >
@@ -76,7 +76,7 @@
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
 >
-> ★ EDGE (variable window): shrink me count 0 ho jaye to map se ERASE karo, warna map.size() jhooth bolega.
+> ★ EDGE (variable window): shrink me count 0 ho jaaye to map se ERASE karo, warna map.size() jhooth bolega.
 >
 > </details>
 
@@ -235,7 +235,7 @@ upar NO-REPEAT ka bhai.
 
 > [!IMPORTANT]
 > **CORE TRICK (non-obvious):** maxFreq kabhi GHATAO mat (shrink pe recompute nahi). window best-length
-> se chhota hota hi nahi (sirf badhta/slide) -> stale/purana maxFreq bhi answer kharab nahi karta.
+> se chhoti hoti hi nahi (sirf badhti/slide) -> stale/purana maxFreq bhi answer kharab nahi karta.
 
 ```
 "AABABBA", k=1:
@@ -982,7 +982,7 @@ upar MAX SUM OF K ka bhai.
 > [!IMPORTANT]
 > **★ RECOGNITION (jab question AISE sound kare):** "dono end se k cards lo, sum MAX" -> ye SIGNAL hai.
 >
-> k UTHANE ki tension MAT lo -> ULTA jo BACHTA hai (beech ka L-k) usko MIN kardo -> answer apne-aap.
+> k UTHANE ki tension MAT lo -> ULTA jo BACHTA hai (beech ka L-k) usko MIN kar do -> answer apne-aap.
 >
 > flip ke baad "ye problem THA HI NAHI" -> plain MAX-SUM-K ki MIN-version + (Total - min). bas.
 
@@ -1012,7 +1012,7 @@ answer = Total - minSum = 22 - 10 = 12   (tarika 4: peeche ke 5 + 6 + 1)
 
 > [!IMPORTANT]
 > = MAX-SUM-SIZE-K (pattern-01) ka cousin -- SAME fixed-window mechanic, bas 3 DELTA:
-> (a) window size = L-k  (b) MAX ki jagah MIN dhundo  (c) answer = Total - min.
+> (a) window size = L-k  (b) MAX ki jagah MIN dhoondho  (c) answer = Total - min.
 
 </details>
 
@@ -1521,7 +1521,7 @@ upar / pichhle hisse ke MIN WINDOW ka bhai.
 > **index 3:** khud chala, index 2 juda?
 >
 > **Dekha?** Har index pe ek hi sawaal: window ki ginti p ki ginti se mili?
-> Har window ka substring bana ke check karta, s 1 lakh aur p 50 hazaar lamba ho to kitna kaam? Do aise DS jinko seedha `==` se mila sako, aur 0 wali entry ka kya karoge?
+> Har window ka substring bana ke check karta, to s 1 lakh aur p 50 hazaar lamba ho to kitna kaam? Do aise DS jinko seedha `==` se mila sako, aur 0 wali entry ka kya karoge?
 >
 > **Ab code likh, neeche wale code se mila.**
 >

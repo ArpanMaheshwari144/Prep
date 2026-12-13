@@ -24,7 +24,7 @@
 
 Code: [19_SORT_BOUND/01_maximum_team_size.cpp](../19_SORT_BOUND/01_maximum_team_size.cpp). Na intervals ka sawaal, na two pointer: har bande pe khade hoke ginti, ginti tez = sort + bound.
 
-**SAWAAL** n employees, i-th `startTime[i]` se `endTime[i]` tak kaam karta. Do employee tabhi baat kar sakte jab working hours OVERLAP karein. Team tabhi banti jab team ka KAM SE KAM EK employee baaki SAB se baat kar sake. Aisi team ka maximum size lautao.
+**SAWAAL** n employees, i-th `startTime[i]` se `endTime[i]` tak kaam karta hai. Do employee tabhi baat kar sakte hain jab unke working hours OVERLAP karein. Team tabhi banti jab team ka KAM SE KAM EK employee baaki SAB se baat kar sake. Aisi team ka maximum size lautao.
 
 - **e.g.** `start = [1,6,4,3,1], end = [2,7,5,8,2] -> 3`
 - **kyun:** banda [3,8] baaki [4,5] aur [6,7] se baat karta -> team {3,8}, {4,5}, {6,7} = 3
@@ -62,7 +62,7 @@ time:  1  2  3  4  5  6  7  8
 >
 > **X = [3,8] (index 3):** dono [1,2] to 3 se pehle hi khatam, baat nahi. [6,7], [4,5] andar. Team = 5 - 2 = 3.
 > Har X pe baaki SAB ko ek-ek karke dekha (n^2). Baat nahi karne wale do tarah ke: X ke start se PEHLE khatam, aur X ke end ke BAAD shuru.
-> "Pehle khatam" gine ke liye kis cheez ki list chahiye, ENDS ya STARTS? "Baad shuru" ke liye kaunsi?
+> "Pehle khatam" ginne ke liye kis cheez ki list chahiye, ENDS ya STARTS? "Baad shuru" ke liye kaunsi?
 >
 > **Dekha?** Har X pe ek hi sawaal: kitne X se pehle khatam, kitne X ke baad shuru.
 > Wo list ek baar sorted rakh lo to ye ginti ek jhatke me kaise? Kaunsa bound, kis list pe?

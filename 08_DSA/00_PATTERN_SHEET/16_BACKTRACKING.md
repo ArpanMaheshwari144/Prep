@@ -71,7 +71,7 @@
 > </details>
 
 > [!IMPORTANT]
-> **KAB:** "SAARE" subsets / permutations / combinations · grid me word dhoondo · N-queens
+> **KAB:** "SAARE" subsets / permutations / combinations · grid me word dhoondho · N-queens
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**

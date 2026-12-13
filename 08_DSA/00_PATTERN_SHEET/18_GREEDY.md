@@ -146,7 +146,7 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > **FARTHEST YAAD NA AAYE TO: BRUTE SE SEEDHI** (Arpan, 7-Dec raat)
 > - sawaal haan / na maang raha: ya to pahunch sakte ho ya nahi.
 > - 2 se main index 1 pe ya index 2 pe kood sakta hoon. choice hai mere paas, to ye recursion hai, ped ban raha.
-> - index 0 se chalaunga. index nums.size() tak pahunch gaya to return true, warna recursion call karta jaayega (kood = index + nums[index]).
+> - index 0 se chalaunga. index nums.size() tak pahunch gaya to return true, warna recursion call karta jaaunga (kood = index + nums[index]).
 > - nums[index] == 0: last pe khada to true, nahi to false, kyunki 0 se aage kabhi kood nahi sakta.
 > - ped me same index baar-baar aaye to DP me store kar lunga.
 > - for loop se bhi: har index se poochho "tu mujhe kahan tak phenk sakta hai", max = max(max, i + nums[i]). max aakhri index tak pahuncha to true, nahi to nahi.
@@ -357,7 +357,7 @@ upar / pichhle hisse ke MERGE INTERVALS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** Number line bana aur ye intervals khinch (har ek = [shuru, end]):
+> **Arpan bhai, copy nikaal.** Number line bana aur ye intervals kheench (har ek = [shuru, end]):
 >
 > ```
 > index    :  0        1      2
@@ -569,7 +569,7 @@ tasks=[A,A,A,B,B,B], n=2
 > **C:** `A B C A _ _ A`. 2 khaali bache. 5 kaam + 2 khaali = 7.
 > Gap (gadde) kitne the? Aakhri A ke baad gadda kyun nahi? Aur shuru me khaali slot kitne the?
 >
-> **Dekha?** Har kaam pe ek hi sawaal: is kaam ki copies kitne gaddo me ghus sakti, aur kitne khaali bache.
+> **Dekha?** Har kaam pe ek hi sawaal: is kaam ki copies kitne gaddon me ghus sakti, aur kitne khaali bache.
 > Ek gadde me ek kaam ki kitni copy ja sakti (uska apna gap bhi to chahiye)? `[A, A, A, B, B, B]`, n = 2 me B ki 3 copy, gadde 2: kitne bhare?
 > Aur `[A, C, A, B, D, B]`, n = 1 me khaali slot minus ho jaate: tab kul time kya?
 >
@@ -626,7 +626,7 @@ int leastInterval(vector<char> &tasks, int n) {
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door ja sakte, wahi chaal").
-- Jump Game II me ek pahunch (end) rakhi aur chalte-chalte use aage khincha. Yahan end kis cheez se khinchega?
+- Jump Game II me ek pahunch (end) rakhi aur chalte-chalte use aage kheencha. Yahan end kis cheez se khinchega?
 - wahan end pe pahunche to ek chhalaang gini. Yahan end pe pahunche to kya gina / kaata? copy pe "ababcc" chala.
 
 </details>
@@ -654,7 +654,7 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 >
 > Ab index 3 aur 4 khud chala, tukde kaat.
 >
-> **Dekha?** Har index pe ek hi sawaal: is akshar ki aakhri jagah kahan, aur tukda kahan tak khinchna.
+> **Dekha?** Har index pe ek hi sawaal: is akshar ki aakhri jagah kahan, aur tukda kahan tak kheenchna.
 > "Aakhri jagah" har baar string me aage dhoondhoge, ya loop se pehle kuch bana ke rakhoge?
 > Tukda kaatne ka pal kaunsa (index 3 pe kya dikhega)? Upar JUMP GAME II me range ka end kaise khinchta tha?
 >

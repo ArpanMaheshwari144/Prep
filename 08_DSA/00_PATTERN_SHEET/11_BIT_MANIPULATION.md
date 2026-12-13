@@ -58,7 +58,7 @@
 >
 > **Dekha?** Har index pe ek hi sawaal: ye number pehle aaya tha? Par map me likhna mana hai (extra jagah nahi).
 > To ek hi variable me sab ko kaise milaoge ki jodi khud kat jaaye?
-> Wo variable nums[0] (4) se shuru kiya aur loop bhi index 0 se chalaya, to 4 kitni baar mila, aakhir me kya bacha? nums[0] se shuru karna hai to loop kahan se?
+> Agar wo variable nums[0] (4) se shuru kiya aur loop bhi index 0 se chalaya, to 4 kitni baar mila, aakhir me kya bacha? nums[0] se shuru karna hai to loop kahan se?
 >
 > **Ab code likh, neeche wale code se mila.**
 >

@@ -13,7 +13,7 @@
 
 > [!IMPORTANT]
 > **TREE se transfer:** BFS = queue (level-order jaisa) · DFS = recursion (left/right ki jagah adj[node]).
-> bas 'visited' add.
+> bas 'visited' add karo.
 
 ### DFS KAB LAGTA, KAB NAHI (pehle ye dekho)
 
@@ -711,7 +711,7 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti same hai. Shuruaat kitni jagah se, aur padosi kaise milenge, dono alag (Arpan 10-Dec ne pakda).
+upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti same hai. Shuruaat kitni jagah se, aur padosi kaise milenge, dono alag (10-Dec Arpan ne pakda).
 - Rotting me padosi grid ke 4 khaane pehle se taiyaar the aur har level = ek minute. Yahan padosi kahin likhe hi nahi: kaun padosi hai, wo kaise dhoondhoge? aur level kya gin raha?
 - copy pe a -> c, list = [a,b,c] chala: level 1 me kaun, level 2 me kaun? c kis level pe mila?
 
@@ -984,7 +984,7 @@ upar COURSE SCHEDULE ka bhai.
 >
 > `vector<int> ans(n, 0)` + `push_back` (size 2n, hamesha `{}`) · `priority_queue<int>` (max-heap) · `front()` (heap me `top()`)
 >
-> "4 5 0 1" socha: 1 tab hi aa sakta jab 4 AUR 3 dono ho chuke. Indegree 0 hone se pehle koi nahi nikalta.
+> "4 5 0 1" socha: 1 tab hi aa sakta hai jab 4 AUR 3 dono ho chuke hon. Indegree 0 hone se pehle koi nahi nikalta.
 >
 > </details>
 
@@ -1650,7 +1650,7 @@ upar / pichhle hisse ke CONNECTED COMPONENTS ka bhai.
 >
 > **unite(3,4):** 3 aur 4 dono khud leader, 4 ko 3 ke neeche.
 >
-> **ek group?** maan parent [0, 0, 1] hai (2 -> 1 -> 0). `parent[2] == parent[0]` kya kehta? 2 aur 0 ek group ke hain ya nahi?
+> **ek group?** maan lo parent [0, 0, 1] hai (2 -> 1 -> 0). `parent[2] == parent[0]` kya kehta? 2 aur 0 ek group ke hain ya nahi?
 >
 > **Dekha?** Har unite aur har "ek group?" pe ek hi sawaal: is node ka asli leader kaun. Wo kaise nikaaloge, aur raaste me jo node chadhe unhe agli baar ke liye kya likh doge?
 > Aur ant me group kaise ginoge?

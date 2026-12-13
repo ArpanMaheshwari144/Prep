@@ -14,11 +14,11 @@
 > Arpan (9-Nov raat): "previous ko yaad karne ki zaroorat hi nahi. PREVIOUS = peeche se chalna, to loop ulta (n-1 se 0).
 > NEXT = aage ka, to 0 se. Bas ye yaad rakho."
 
-sign (< ya >) copy-pen pe ek dry run me pakad aata ("chhota aaya to kise pop?").
+sign (< ya >) copy-pen pe ek dry run me pakad me aata ("chhota aaya to kise pop?").
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
-> - Loop kis taraf se chale: nums = [3,1], har number ka NEXT smaller chahiye. do khambe bana, ek baar left se aur ek baar right se dabba chala (shart wahi), dry run kar: dono disha me 3 ka jawab kya aaya? kaunsi disha me 3 ko uske AAGE wala mila? dekh.
+> - Loop kis taraf se chale: nums = [3,1], har number ka NEXT smaller chahiye. Do khambe bana, ek baar left se aur ek baar right se dabba chala (shart wahi), aur dry run kar: dono disha me 3 ka jawab kya aaya? Kaunsi disha me 3 ko uske AAGE wala mila? Dekh.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
 >
@@ -28,7 +28,7 @@ sign (< ya >) copy-pen pe ek dry run me pakad aata ("chhota aaya to kise pop?").
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
-> - Dabbe me value rakho ya index: temps = [70,71], daily temperatures jaisa (kitne din baad garam). dabbe me sirf 70 (value) likh ke dry run kar: 71 aaya, ans me kis din ki jagah likhoge aur kitne din baad kaise nikaaloge? ab dabbe me din ka number (index) likh ke dobara chala. dekh kis se doori nikli.
+> - Dabbe me value rakho ya index: temps = [70,71], daily temperatures jaisa (kitne din baad garam). Dabbe me sirf 70 (value) likh ke dry run kar: 71 aaya, ans me kis din ki jagah likhoge aur kitne din baad kaise nikaaloge? Ab dabbe me din ka number (index) likh ke dobara chala. Dekh ki kis se doori nikli.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
 >
@@ -101,7 +101,7 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 
 ### ▸ NEXT GREATER ELEMENT
 
-**SAWAAL** Ek array diya hai. Har number ke liye uske daayi taraf jo pehla usse bada number hai, wo lautao. Koi bada na mile to -1.
+**SAWAAL** Ek array diya hai. Har number ke liye uske right me jo pehla usse bada number hai, wo lautao. Koi bada na mile to -1.
 
 - **e.g.** `[2,1,2,4,3] -> [4,2,4,-1,-1]`
 - **kyun:** 2 ke aage pehla bada 4 · 1 ke aage 2 · 2 ke aage 4 · 4 aur 3 ke aage koi bada nahi -> -1
@@ -455,7 +455,7 @@ vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka gr
 
 ### ▸ NEXT SMALLER ELEMENT
 
-**SAWAAL** Ek array diya hai. Har number ke liye uske daayi taraf jo pehla usse chhota (strictly) number hai, wo lautao. Koi na mile to -1.
+**SAWAAL** Ek array diya hai. Har number ke liye uske right me jo pehla usse chhota (strictly) number hai, wo lautao. Koi na mile to -1.
 
 - **e.g.** `[4,5,2,10,8] -> [2,2,-1,8,-1]`
 - **kyun:** 4 aur 5 ke aage pehla chhota 2 · 2 ke aage sab bade -> -1 · 10 ke aage 8 · 8 aakhri -> -1
@@ -555,7 +555,7 @@ vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition
 
 ### ▸ PREVIOUS SMALLER ELEMENT
 
-**SAWAAL** Ek array diya hai. Har number ke liye uske baayi taraf jo pehla usse chhota (strictly) number hai, wo lautao. Koi na mile to -1.
+**SAWAAL** Ek array diya hai. Har number ke liye uske left me jo pehla usse chhota (strictly) number hai, wo lautao. Koi na mile to -1.
 
 - **e.g.** `[4,5,2,10,8] -> [-1,4,-1,2,2]`
 - **kyun:** 4 ke peeche kuch nahi · 5 ke peeche 4 · 2 ke peeche 4,5 bade -> -1 · 10 aur 8 ke peeche pehla chhota 2
@@ -727,7 +727,7 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 > prevGreater (LEFT me pehla bada)    :   1 -> -1     3 -> -1     2 -> 3
 > ```
 >
-> **Upar ka dhaancha wahi hai. Har function me sirf do cheez tay karni: disha aur shart.**
+> **Upar ka dhaancha wahi hai. Har function me sirf do cheez tay karni hain: disha aur shart.**
 > Ye table copy pe bhar:
 >
 > ```
@@ -1251,7 +1251,7 @@ upar DAILY TEMPERATURES ka bhai.
 >
 > **Pattern aaya?** Haan -> seedha code likh.
 > Nahi -> ye sawaal copy pe likh:
-> 1. Din 4 pe 75 aaya: 60 aur 70 hatenge. Par span 4 hai, 3 nahi. Pehle hata hua 60 ki ginti kahan se aayegi?
+> 1. Din 4 pe 75 aaya: 60 aur 70 hatenge. Par span 4 hai, 3 nahi. Pehle hate hue 60 ki ginti kahan se aayegi?
 > 2. Rakhe me daam ke saath aur kya rakhoge?
 > 3. Barabar daam wala din span me aata hai?
 >
@@ -1810,7 +1810,7 @@ int evalRPN(vector<string> &tokens) {
 
 ### ▸ CAR FLEET (LC-853)
 
-**SAWAAL** Ek-lane sadak, manzil target pe. Gaadi i position[i] pe, speed[i] se chalti. Overtake nahi: tez gaadi aage wali dheemi ko pakde to uske peeche usi speed se = ek FLEET (manzil pe saath pahunche to bhi ek). Kitne fleet pahunchenge?
+**SAWAAL** Ek-lane sadak, manzil target pe. Gaadi i position[i] pe hai aur speed[i] se chalti hai. Overtake nahi hota: tez gaadi aage wali dheemi ko pakad le to uske peeche usi speed se chalti hai = ek FLEET (manzil pe saath pahunche to bhi ek). Kitne fleet pahunchenge?
 
 - **e.g.** `target=12, position=[10,8,0,5,3], speed=[2,4,1,1,3] -> 3 · target=10, [7,4], [2,5] -> 1`
 - **kyun:** 10 aur 8 dono 1 ghante -> ek · 0 akela 12 ghante · 5 aur 3 dono 7 ghante -> ek

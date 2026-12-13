@@ -64,12 +64,12 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 
 **THE METHOD (har NAYE problem pe 4 step):**
 1. **BRUTE FORCE likho** — hamesha hota hai (partial answer + waqt).
-2. **Poocho:** *"main baar-baar SAME kya compute kar raha?"* → **REDUNDANCY** dhoondo.
+2. **Poochho:** *"main baar-baar SAME kya compute kar raha?"* → **REDUNDANCY** dhoondo.
 3. Us redundancy ko **CACHE/STORE** karo → recompute ki jagah **LOOK UP**.
 4. **Cache-ka-DS hi PATTERN hai** (guess nahi — DERIVE).
 > + "STORY hatao — structure kya? pairs? range? next-bigger/smaller? min/max? subproblems?"
 
-**KAUNSA DS LAGEGA — SIGNAL se DERIVE karo** (pehchan se nahi; in sabka koi template hota hi nahi):
+**KAUNSA DS LAGEGA — SIGNAL se DERIVE karo** (pehchaan se nahi; in sabka koi template hota hi nahi):
 
 | Jab ye SIGNAL dikhe | Brute me REDUNDANCY | → DS | KYUN |
 |---|---|---|---|
@@ -82,7 +82,7 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 | **"running median / do halves balance"** | baar-baar sort | **TWO HEAPS** | max-heap + min-heap |
 | lookups by **prefix / word-set** | string scan baar-baar | **TRIE** | char-by-char tree |
 
-> ★ **"SORTED" FORK** (5-Sep, drill se): sorted dekh ke seedha BS mat firing karo — **DUSRA cue** padho:
+> ★ **"SORTED" FORK** (5-Sep, drill se): sorted dekh ke seedha BS mat fire karo — **DOOSRA cue** padho:
 > pair / sum from **TWO ENDS** → **TWO-POINTER** (converge, O(n)) · **single position / threshold / "min X jisme condition sach"** → **BINARY SEARCH**. (two-sum-sorted = 2-pointer, NA BS.)
 
 ---
@@ -101,7 +101,7 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 > Edge sirf us EK shakal me lagta hai -> 3-4 baar chhua -> fisal jaata. Mushkil hone ki wajah
 > se nahi, **kam baar saamne aane** ki wajah se.
 >
-> Doosri wajah: template ka DHAANCHA hota hai — ek tukda yaad aaya, baaki chain khud kheech
+> Doosri wajah: template ka DHAANCHA hota hai — ek tukda yaad aaya, baaki chain khud kheench
 > aayi. Edge AKELA padta hai, ek line, uske aage-peeche kuch nahi jo use upar kheenche.
 >
 > Teesri: code likhte waqt dimaag SHAKAL pe hota hai; edge sirf tab dikhta hai jab koi KHAAS

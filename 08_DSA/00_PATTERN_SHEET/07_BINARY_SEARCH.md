@@ -482,7 +482,7 @@ upar FIRST & LAST / upper_bound ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy nikaal.** foo ke liye ye 6 set kar (pehla = waqt, doosra = value), phir `get(foo, 6)` puchha:
+> **Arpan bhai, copy nikaal.** foo ke liye ye 6 set kar (pehla = waqt, doosra = value), phir `get(foo, 6)` poochha:
 >
 > ```
 > index:   0    1    2    3    4    5
@@ -490,7 +490,7 @@ upar FIRST & LAST / upper_bound ka bhai.
 > value:  "a"  "b"  "c"  "d"  "e"  "f"
 > ```
 >
-> **Sawaal:** get(foo, 6) = foo ki wo value jiska waqt 6 ya usse PEHLE ka ho. Aise kai hon to sabse NAYA (sabse bada waqt). Koi na ho to "". set me waqt hamesha badhta aata, to list apne aap sorted.
+> **Sawaal:** get(foo, 6) = foo ki wo value jiska waqt 6 ya usse PEHLE ka ho. Aise kai hon to sabse NAYA (sabse bada waqt). Koi na ho to "". set me waqt hamesha badhta aata hai, to list apne aap sorted rehti hai.
 > Jawab "d" hona chahiye: 6 se pehle ke waqt 1, 2, 3, 5, sabse naya 5 (index 3).
 >
 > **Chal, saath chalte hain.** Waqt pe basic BS, range index 0 se 5, ans shuru me "".
@@ -704,8 +704,8 @@ upar ROTATED ka bhai.
 >
 > **round 3:** low = high = 1. Loop ek baar aur chala to: beech index 1, right sire bhi index 1, 1 > 1 nahi, to high phir 1. Range chhoti hui? To loop kab rukna chahiye?
 >
-> **Dekha?** Har round ek hi sawaal: mid apne right sire se bada hai (gira yahan se aage) ya nahi. Jab mid khud jawab ho sakta ho to high usi pe rukta, aur tab loop ki shart kya?
-> Bina ghuma `[11, 13, 15]` pe soch: mid ko LEFT sire se milaate to kaunsa aadha phenkte, 11 bachta?
+> **Dekha?** Har round ek hi sawaal: mid apne right sire se bada hai (gira yahan se aage) ya nahi. Jab mid khud jawab ho sakta ho to high usi pe rukta hai, aur tab loop ki shart kya hogi?
+> Bina ghume `[11, 13, 15]` pe soch: mid ko LEFT sire se milaate to kaunsa aadha phenkte, 11 bachta?
 >
 > **Ab code likh, neeche wale code se mila.**
 >
@@ -821,7 +821,7 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
 > kele:  3  6  7  11
 > ```
 >
-> **Sawaal:** Koko ek ghante me ek hi dher se k kele khaati (dher me kam bache to bas wahi, baaki ghanta khaali). Sabse KAM speed k kitni ki saare dher 8 ghante me khatam?
+> **Sawaal:** Koko ek ghante me ek hi dher se k kele khaati (dher me kam bache to bas wahi, baaki ghanta khaali). Sabse KAM speed k kitni ho ki saare dher 8 ghante me khatam ho jaayein?
 > Jawab 4 hona chahiye: speed 4 pe 1 + 2 + 2 + 3 = 8 ghante. Speed 3 pe 1 + 2 + 3 + 4 = 10, zyada.
 >
 > **MATHS (pattern nahi, pehle se pata):** ek dher ke ghante = kele / speed, UPAR ki taraf round.
@@ -911,7 +911,7 @@ upar KOKO ka bhai.
 > wazan:  3  2  2  4  1  4
 > ```
 >
-> **Sawaal:** roz ek jahaaz jaata, ek din ka kul wazan uski capacity se zyada nahi. Packet kram se hi chadhenge. Sabse KAM capacity kitni ki 3 din me saare chale jaayein?
+> **Sawaal:** roz ek jahaaz jaata hai, ek din ka kul wazan uski capacity se zyada nahi ho sakta. Packet kram se hi chadhenge. Sabse KAM capacity kitni ho ki 3 din me saare chale jaayein?
 > Jawab 6 hona chahiye: [3, 2] [2, 4] [1, 4] = 3 din. Capacity 5 pe 4 din lagte.
 >
 > **Chal, saath chalte hain.** Upar KOKO jaisa, CAPACITY ki line pe khoj.

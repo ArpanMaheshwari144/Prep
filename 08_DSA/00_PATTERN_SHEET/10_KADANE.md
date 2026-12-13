@@ -106,7 +106,7 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 **SAWAAL** Ek array diya hai. Lagaatar numbers ka aisa subarray (kam se kam ek number) chuno jiska jod sabse bada ho, aur wo jod lautao.
 
 - **e.g.** `[-2,1,-3,4,-1,2,1,-5,4] -> 6`
-- **kyun:** [4,-1,2,1] = 6; pehle ke -2,1,-3 ka jod negative, unhe saath lena sum ghatata
+- **kyun:** [4,-1,2,1] = 6; pehle ke -2,1,-3 ka jod negative, unhe saath lena sum ghatata hai
 - **aur e.g.** `[1] -> 1` · `[5,4,-1,7,8] -> 23` · `[-3,-1,-2] -> -1`
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
@@ -132,7 +132,7 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 >
 > **index 3, 4:** 4 + (-1) = 3, phir 3 + 2 = 5. Sabse bada 5.
 >
-> **Dekha?** Har index pe ek hi sawaal: pichhla jod saath le jaaun ya chhod du.
+> **Dekha?** Har index pe ek hi sawaal: pichhla jod saath le jaaun ya chhod doon.
 > Sabse bada kab update karoge, chhodne se PEHLE ya BAAD? `[-3, -1, -2]` pe chala, sahi -1.
 > Sabse bada shuru me kya rakhoge (`[-1]` socho, kam se kam ek number to lena hai)?
 >
@@ -410,7 +410,7 @@ upar / pichhle hisse ke MAX SUBARRAY ka bhai.
 >
 > **index 2:** 2 + 5 = 7. Sabse bada 7.
 >
-> **Ghoom ke:** `[5 | 5]` = 10. Beech ka kaunsa subarray chhoot gaya? Poore jod (7) me se wo ghatao: kya bacha? To ghoom ke sabse bada chahiye, to kaisa subarray chhodna sabse achha?
+> **Ghoom ke:** `[5 | 5]` = 10. Beech ka kaunsa subarray chhoot gaya? Poore jod (7) me se wo ghatao: kya bacha? Ghoom ke sabse bada chahiye, to kaisa subarray chhodna sabse achha hai?
 >
 > **Dekha?** Do raaste: bina ghoome sabse bada, aur poora jod - sabse CHHOTA subarray.
 > Sabse chhota subarray kaise nikaaloge, prefix jod se ya isi tareeke ka ulta? (Prefix jod 5, 2, 7 me -3 akela milta hai?)

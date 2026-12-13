@@ -922,7 +922,7 @@ public:
 **SAWAAL** Ek string s di hai. Uske akshar aise lagao ki koi bhi do paas-paas wale akshar same na hon. Koi bhi ek sahi string lautao, aisa na ban sake to khaali string "".
 
 - **e.g.** `"aab" -> "aba" · "aaab" -> ""`
-- **kyun:** aab: b dono a ke beech · aaab: 3 a alag karne 2 diwaar chahiye, b sirf 1
+- **kyun:** aab: b dono a ke beech · aaab: 3 a alag karne ko 2 diwaar chahiye, b sirf 1
 - **aur e.g.** `"aaabc" -> "abaca"` · `"vvvlo" -> "vlvov"` · `"aaaabc" -> ""` (koi bhi sahi string chalegi)
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
@@ -988,7 +988,7 @@ upar / pichhle hisse ke TOP K FREQUENT ka bhai.
 >
 > `while (!maxHeap.empty())` · aakhri bacha seedha jod diya (count > 1 dekha nahi)
 >
-> Grill me pura pattern bhool gaya: ek nikaala aur turant wapas daal diya -> `"abb"` pe `"bb"`. Sahi: DO alag nikaalo, dono lagao, phir dono ki ginti -1 karke wapas.
+> Grill me poora pattern bhool gaya: ek nikaala aur turant wapas daal diya -> `"abb"` pe `"bb"`. Sahi: DO alag nikaalo, dono lagao, phir dono ki ginti -1 karke wapas.
 >
 > </details>
 

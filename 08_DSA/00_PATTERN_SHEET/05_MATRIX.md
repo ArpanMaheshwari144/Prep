@@ -147,10 +147,10 @@ upar SET MATRIX ZEROES ka bhai.
 >  r2  [ 0  0  1 ]
 > ```
 >
-> **Sawaal:** do server baat kar sakte jab ek hi row ya ek hi col me hon. Kitne server kisi DOOSRE server se baat kar sakte?
+> **Sawaal:** do server tabhi baat kar sakte hain jab ek hi row ya ek hi col me hon. Kitne server kisi DOOSRE server se baat kar sakte?
 > Jawab 2 hona chahiye: (r0, c0) aur (r0, c1), dono row 0 me saath. (r2, c2) akela.
 >
-> **Chal, saath chalte hain.** Har server pe khada ho, dekh uski row ya col me koi aur server hai.
+> **Chal, saath chalte hain.** Har server pe khada ho, dekh ki uski row ya col me koi aur server hai ya nahi.
 >
 > **(r0, c0):** row 0 me (r0, c1) bhi server hai. Par tu abhi (r0, c0) pe khada, (r0, c1) tak pahuncha hi nahi. Row 0 me kitne server hain, ye abhi pata hai?
 >
@@ -388,7 +388,7 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 > **Sawaal:** TRANSPOSE = row ko column bana do: pehli row naye ka pehla column. matrix[i][j] naye me [j][i] pe jaata.
 > Jawab `[[1, 4], [2, 5], [3, 6]]` hona chahiye (3 row, 2 column).
 >
-> **Chal, saath chalte hain.** Har cell padh, dekh naye me kahan jaata.
+> **Chal, saath chalte hain.** Har cell padh, dekh ki naye me kahan jaata hai.
 >
 > **(r0, c0) = 1:** naye me (0, 0).
 >

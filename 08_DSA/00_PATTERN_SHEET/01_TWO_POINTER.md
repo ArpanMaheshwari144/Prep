@@ -134,7 +134,7 @@ upar MOVE ZEROES ka bhai.
 >
 > **Dekha?** Har index pe ek hi sawaal: ye pichhle unique se alag hai?
 > Ek ungli padh rahi hai, to "pichhla unique kahan baitha" kaun pakde rakhega?
-> MOVE ZEROES wala kram (pehle likho, phir ungli aage) yahan chala ke dekh: 2 index 0 pe likha gaya to pehla 1 kahan gaya? Aur ant me wo ungli kis index pe khadi, unique kitne hain: wahi lauta diya to?
+> MOVE ZEROES wala kram (pehle likho, phir ungli aage) yahan chala ke dekh: 2 index 0 pe likha gaya to pehla 1 kahan gaya? Aur ant me wo ungli kis index pe khadi hai, aur unique kitne hain: wahi lauta diya to?
 >
 > **Ab code likh, neeche wale code se mila.**
 >
@@ -294,7 +294,7 @@ int removeElement(vector<int> &nums, int val) {
 > **left 1, right 2:** b aur c, alag. Ab aage dekhna zaroori hai?
 >
 > **Dekha?** Har round ek hi sawaal: dono sire ke akshar same hain?
-> Same pe dono ungli kidhar jaati, alag pe kya? Aur right ko pehli baar kis index pe rakha?
+> Same pe dono ungli kidhar jaati hain, alag pe kya? Aur right ko pehli baar kis index pe rakha?
 >
 > **Ab code likh, neeche wale code se mila.**
 >
@@ -353,7 +353,7 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 > s    :  A  b  ,  a
 > ```
 >
-> **Sawaal:** upar wala palindrome hi, par string me space, comma, bade akshar sab ho sakte. Sirf letter aur digit gino (baaki ko hawa samjho), aur 'A' aur 'a' ek hi akshar. Ab palindrome hai?
+> **Sawaal:** upar wala palindrome hi, par string me space, comma, bade akshar sab ho sakte hain. Sirf letter aur digit gino (baaki ko hawa samjho), aur 'A' aur 'a' ek hi akshar. Ab palindrome hai?
 > Jawab true hona chahiye: kaam ke akshar sirf A, b, a, yaani a-b-a.
 >
 > **Chal, saath chalte hain.** Ek ungli shuru pe, ek aakhir pe, andar aate.
@@ -440,7 +440,7 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 > **left 1, right 3:** b aur c, alag. Ek akshar hata sakte ho.
 > right wala 'c' (index 3) hataya to bacha hissa index 1 se 2: "bc". Palindrome?
 > left wala 'b' (index 1) hataya to bacha hissa index 2 se 3: "cc". Palindrome?
-> Pehle se kaise pata kaunsa hatana?
+> Pehle se kaise pata chalega ki kaunsa hatana hai?
 >
 > **Dekha?** Pehle mismatch tak sab SIMPLE jaisa. Mismatch pe kitne raaste khule?
 > Bache hisse ko jaanchne ka kaam kaun karega? Upar wala SIMPLE dobara kaam aa sakta?
@@ -638,7 +638,7 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 > **Chal, saath chalte hain.** Ek ungli index 0 pe, ek aakhri index 3 pe: sabse chaudi doori se shuru.
 >
 > **low 0, high 3:** chhoti 1 x doori 3 = 3. Ab ek ungli andar karni hai.
-> Jab tak low 0 pe khada, chhoti line 1 hi rahegi aur doori ghategi: area 3 se upar ja sakta? To kaunsi ungli hile?
+> Jab tak low 0 pe khada hai, chhoti line 1 hi rahegi aur doori ghategi: area 3 se upar ja sakta? To kaunsi ungli hile?
 >
 > **low 1, high 3:** chhoti 7 x doori 2 = 14. Ab tak sabse bada 14. Is baar chhoti kaun hai?
 >
@@ -1144,7 +1144,7 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 > **index 1:** 2 hai. Ise peeche jaana, aakhri index 2 pe. Wahan 0 pada tha, jagah badli: `[1, 0, 2]`.
 > Ab index 1 pe jo 0 aaya, wo tune dekha? Padhne wali ungli abhi aage badhaye ya nahi?
 >
-> **index 1 phir:** ab peeche ke liye agla khaali index bhi 1 hai, aur padh bhi index 1 raha. Yahan padhna band kar deta to `[1, 0, 2]` reh jaata. Padhna kab tak chale?
+> **index 1 phir:** ab peeche ke liye agla khaali index bhi 1 hai, aur padh bhi index 1 hi raha hai. Yahan padhna band kar deta to `[1, 0, 2]` reh jaata. Padhna kab tak chale?
 > 0 hai. Ise aage jaana, index 0 pe. Jagah badli: `[0, 1, 2]`.
 >
 > **Dekha?** Har index pe ek hi sawaal: 0, 1 ya 2? 0 aage, 2 peeche, 1 beech me.
@@ -1229,7 +1229,7 @@ upar SORT COLORS ka bhai.
 > **left 1 (3), right 2 (4):** 3 galat jagah, 4 bhi galat jagah (even peeche). Ab? Jagah badli: `[2, 4, 3, 1]`.
 >
 > **Dekha?** Har round ek hi sawaal: kaunsi ungli sahi jagah pe, kaunsi galat?
-> Badli kab karni, sirf kab? SORT COLORS me teen hisse the; yahan do, to kitni ungli kaafi?
+> Badli kab karni hai, sirf kab? SORT COLORS me teen hisse the; yahan do, to kitni ungli kaafi?
 >
 > **Ab code likh, neeche wale code se mila.**
 >
@@ -1320,7 +1320,7 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 > **Ab:** s khatam (s ki size 2). Loop aage chalaya to s[2] kya padhega? Jawab kis cheez se pata chalega?
 >
 > **Dekha?** Har round ek hi sawaal: s ka ye akshar t ke is akshar se mila?
-> Na mile to kaunsi ungli aage? Kab rukna: dono me se koi EK khatam, ya dono? Ant me s ki ungli kahan khadi ho ki true?
+> Na mile to kaunsi ungli aage? Kab rukna: dono me se koi EK khatam, ya dono? Ant me s ki ungli kahan khadi ho to true?
 >
 > **Ab code likh, neeche wale code se mila.**
 >
@@ -1419,7 +1419,7 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 <details><summary>kyun SAFE + MILNE KI JAGAH (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
-> **kyun SAFE:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakka khadi,
+> **kyun SAFE:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakki khadi hai,
 > to had isi chhoti taraf ke max se tay hoti.
 >
 > **★ MILNE KI JAGAH:** dono pointer jahan milte, wo cell kabhi process nahi hota. Deewar dekh ke chalne se
