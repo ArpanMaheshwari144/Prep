@@ -117,8 +117,8 @@ API     GET  /titles             -> filmein + series ki list
 Saari episode US ke store me hain. 12:30 pe karodon log wahi file maang rahe, har tukda samundar paar se aata hai,
 Ravi ke TV pe buffering, aur data pahunchane wali company ka bill aasmaan pe. Jaise main roz wahi file lene doosre
 shehar jaata hoon, bus me tel phoonk ke. File ghar nahi la sakta, par apne shehar me to la sakta hoon. CA doosre
-shehar me hai, to mera dost jo roz aata-jaata hai, wo file mere shehar le aaye. Main chupchaap jaao, sign karo, wapas
-aao. Bekaar me baar-baar shehar kyun.
+shehar me hai, to mera dost jo roz aata-jaata hai, wo file mere shehar le aaye. Main chupchaap jaaun, sign karun, wapas
+aa jaaun. Bekaar me baar-baar shehar kyun.
 
 **Asli naam:** apne shehar ka dabba = ISP ke andar Netflix ka apna CDN box (Open Connect). Ghar nahi la sakte = poora
 video phone pe nahi rakhte. Dost roz aata-jaata = dabba US ke store (origin) se bharta rehta.

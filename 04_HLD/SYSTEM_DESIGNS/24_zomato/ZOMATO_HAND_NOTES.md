@@ -76,7 +76,7 @@ Pehle sawaal: restaurant khud accept kare ya stock dekh ke auto-accept? (hamara:
 
 **FR / NFR kahan se:** Food delivery ka main kaam hi requirement hai. Koi bhi aadmi food order kar raha, uske aas-paas ke restaurant dikhenge. "Driver tez aaye" FR / NFR me nahi daal sakte, wo design ka part hi nahi; 15 km door se aa raha to late aayega, jaldi ka scope nahi. Rating / doori se sort aur 15 km tak = interviewer se poocha (rating aur doori dono se; 15 km tak).
 
-**Numbers:** bahut bada scale nahi. Bangalore me ~5,000, average 8-10 hazaar DAU; India level pe 60-80 hazaar ya 1 lakh tak. Diwali / Navratri pe peak, maan lo 50 hazaar ek saath. Isliye NoSQL / Cassandra / MongoDB / DynamoDB ki zaroorat nahi: Cassandra "big bull" hai, use laana hi nahi, ladai karna hoga. Simple Postgres, AWS RDS le liya (wo replica, backup sab sambhal leta), 2 replica bahut. Har shehar ka alag; 10-20 lakh order bhi AWS RDS sambhal leta hai.
+**Numbers:** bahut bada scale nahi. Bangalore me ~5,000, average 8-10 hazaar DAU; India level pe 60-80 hazaar ya 1 lakh tak. Diwali / Navratri pe peak, maan lo 50 hazaar ek saath. Isliye NoSQL / Cassandra / MongoDB / DynamoDB ki zaroorat nahi: Cassandra "big bull" hai, use laana hi nahi, laaye to use sambhalne me ladai karni padegi. Simple Postgres, AWS RDS le liya (wo replica, backup sab sambhal leta), 2 replica bahut. Har shehar ka alag; 10-20 lakh order bhi AWS RDS sambhal leta hai.
 
 ```
 API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas-paas ke restaurant

@@ -248,7 +248,7 @@ Ek aadmi roz wahi kitaab padhne aata, main har baar andar se laane jaata; to tho
 
 Net slow to pehle thodi blur dikhegi; net theek chala to saaf. Net ke hisaab se 240p, 480p ya 1080p.
 
-Aur Instagram ka main funda engagement hai: kisi reel pe meri engagement 1 second hai to wo reel ab dikhane ka nahi; kisi me 30 second gujaar diye to samajh jaayega ye dekhna chah raha.
+Aur Instagram ka main funda engagement hai: kisi reel pe meri engagement 1 second hai to wo reel ab dikhani nahi; kisi me 30 second gujaar diye to samajh jaayega ye dekhna chah raha.
 
 Library jaisa: 10 log roz aa rahe, unka pattern samajh gaya ki ye log ye padhne aate hain, to wahi kitaabein zyada aur alag-alag variety rakh di.
 

@@ -269,7 +269,7 @@ Message bheja to apni parchi pe tick laga diya, kaam khatam. Chhotu gir bhi jaay
 
 **▸ Arpan ka jawab**
 
-Do chhotu ko thode time antar pe bhejo, aisa nahi ki dono ek hi time pe pahunchein. Aur 500 logon tak ek chhotu message nahi pahuncha sakta, to bahar ek aadmi khada kar do jo un 500 logon ko dekh raha.
+Do chhotu ko thode time ke antar pe bhejo, aisa nahi ki dono ek hi time pe pahunchein. Aur 500 logon tak ek chhotu message nahi pahuncha sakta, to bahar ek aadmi khada kar do jo un 500 logon ko dekh raha.
 
 Chhotu parchi dekh ke us aadmi ke paas jaata: "hello bhai, ye message hai, ye tumhe 500 logon ko bhejna hai".
 

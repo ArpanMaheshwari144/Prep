@@ -220,8 +220,8 @@ flowchart LR
 ## 1. Silk Board pe truck palta, raat ka shortcut purana (dost ko itla)
 
 Somvaar 9 baje Silk Board pe truck palta, 2 min pehle. Raat ke shortcut me Silk Board = 5 min, asal me 40. Gali me shaadi ka
-band aa gaya, jam; tu bheed se nikal ke doosre kone pe pahuncha, dekha dost aa raha, aur log bhi; ye bekaar fasenge, inhe
-PEHLE ITLA kar do. Wahan jo pehle se fase hain unke phone Maps se jude hain: gaadi ruki, bahut jam -> laal dikha do. Peeche
+band aa gaya, jam; tu bheed se nikal ke doosre kone pe pahuncha, dekha dost aa raha, aur log bhi; ye bekaar phansenge, inhe
+PEHLE ITTILA kar do. Wahan jo pehle se phanse hain unke phone Maps se jude hain: gaadi ruki, bahut jam -> laal dikha do. Peeche
 se kisi ne Maps khola, laal dikha, doosra raasta chuna. Raat me map update hua ya nahi, farak nahi: raat ka shortcut sirf
 dhaancha, wazan abhi ka.
 
@@ -303,7 +303,7 @@ flowchart TB
 
 Maps ke raaste pe Old Airport Road pe tha, baatein karte galat mod, Domlur ki gali me. Phone aur server lagaataar baat kar
 rahe, location taaza hai, isliye pata chal gaya ki tu raaste se hat gaya. Maps kabhi nahi bolta "tu galat mud gaya". Ghar
-chaukor gher me, teen gali judi hui, ghar doosri ke beech; dost pehli me ghus gaya to bolunga: peeche jaake doosri le, ya
+chaukor ghere me, teen gali judi hui, ghar doosri ke beech; dost pehli me ghus gaya to bolunga: peeche jaake doosri le, ya
 aage chal, aage se le liyo, baat ek hi. Sadak judi hai, to server tere aakhri point se turant naya raasta nikaalta: "aage se
 U-turn, wahin pahunch jaayega".
 
@@ -379,7 +379,7 @@ flowchart LR
 
 ## 7. Bellandur me naya flyover, map me hai hi nahi (Google har jagah gaadi nahi bhejta)
 
-Kal naya flyover khula; map me nahi, Maps log ko neeche jam wali sadak pe dikha raha. Google har jagah apni gaadi nahi
+Kal naya flyover khula; map me nahi, Maps logon ko neeche jam wali sadak pe dikha raha. Google har jagah apni gaadi nahi
 bhejta: phones lagaataar coordinates bhejte, neeche gaadi ruki khadi, usi coordinate pe thoda upar
 gaadi tez chal rahi. Pehle 30 min,
 ab kuch log 15 min me pahunch gaye = kuch naya khula. Par ETA tabhi jab raasta graph me ho. Raat ko 2 gaadi = sirf shak;

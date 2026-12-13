@@ -330,7 +330,7 @@ Emotion me keh sakte ruk jaao, par technically ice-cream usko jo pehle mere paas
 
 **▸ Maan lo ek-ek driver ko 15 sec dene ki jagah kuch aur karna ho?**
 
-**Arpan:** Jab tak Arpan ko cab nahi milti, aas-paas ke saare driver ke phone bajte raho: tum lo, tum lo. Ya time rakhna hai to 20-25 second rakh do. Par phir bhi accept server tak der se pahuncha to cab nahi milegi, kyunki server tak request pahunchna zaroori hai, tabhi server kuch kar payega.
+**Arpan:** Jab tak Arpan ko cab nahi milti, aas-paas ke saare driver ke phone bajte rahein: tum lo, tum lo. Ya time rakhna hai to 20-25 second rakh do. Par phir bhi accept server tak der se pahuncha to cab nahi milegi, kyunki server tak request pahunchna zaroori hai, tabhi server kuch kar payega.
 
 *Technical me:* "sabke phone bajao" = broadcast dispatch (aas-paas ke kai driver ko ek saath, jo pehle accept kare uski ride), do ne ek saath accept kiya to BMS wali parchi (jo server pe pehle pahuncha wo jeeta), "20-25 sec" = TTL lamba, par faisla phir bhi server ki ghadi.
 
@@ -401,7 +401,7 @@ Driver 1.5 ghanta traffic me khada raha, utne me 3-4 ride kar leta ya ek airport
 
 Customer ka gussa jaayaz, use 1400 dene pade.
 
-Par aage ka traffic pehle se nahi pata, Bangalore chhota bhida shahar hai, Chandigarh jaisa khula nahi; pehle hi 1400 bol diya aur traffic laga hi nahi to beizzati, bharosa gaya, isliye frontend pe pehle nahi dikha sakte.
+Par aage ka traffic pehle se nahi pata, Bangalore bheed-bhaad wala shahar hai, Chandigarh jaisa khula nahi; pehle hi 1400 bol diya aur traffic laga hi nahi to beizzati, bharosa gaya, isliye frontend pe pehle nahi dikha sakte.
 
 Normal laal batti pe nahi badhao (30-50 second, har shahar me), thoda buffer rakho, warna log seedha auto le lenge.
 
@@ -583,7 +583,7 @@ Pattern / location chahiye to Kafka me daal do, worker / consumer ek tasveer ban
 
 Location update ke liye 15 se lena-dena nahi, mujhe wahi chahiye jab wo tunnel se bahar nikla, wahi gudda tunnel ke bahar dikhayega.
 
-Aur aakhri information kahin ruki hui hai to location 4 ki jagah 8 second me kar do, warna phone ki battery drain ho jaayegi.
+Aur gaadi kahin ruki hui hai (aakhri location wahi ki wahi) to location 4 ki jagah 8 second me kar do, warna phone ki battery drain ho jaayegi.
 Flyover aur tunnel dono almost same hain, gudde ko waise hi dikhana. Net poori tarah chala gaya, tunnel ke andar chala gaya, to driver wahi ruka dikhega; use chalta nahi dikha sakte, kyunki hamein pata hi nahi driver kya kar raha.
 
 Ya tunnel me bhi gudda aage-aage badha sakte hain, par user ko galat gudda nahi dikha sakte: kya pata humne aage badhaya aur wo mod ke peeche nikal gaya.

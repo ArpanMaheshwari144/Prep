@@ -161,7 +161,7 @@ App sirf inventory dikhata: inventory me 100 aur shelf pe 1, to app pe 100. Ravi
 
 **▸ Maan lo Lucknow ka store khaali, Kanpur me 20 dabbe.**
 
-**Arpan:** Lucknow wale ko Lucknow ka store dikhega. Dark store ka matlab hi aas-paas ka store. Whitefield me baithe ko Koramangala wala thodi dikhega, wahan se aane ka.
+**Arpan:** Lucknow wale ko Lucknow ka store dikhega. Dark store ka matlab hi aas-paas ka store. Whitefield me baithe ko Koramangala wala thodi dikhega, wahan se aane me der lagegi.
 
 *Technical me:* har store ka apna stock, app location dekh ke paas wala store chunta.
 
@@ -202,7 +202,7 @@ Har bikri pe -1 ek hi transaction me, beech me race nahi: aakhri dabba pe do log
 
 ████████████████████████████████████████████████
 
-**4. Sale dukaan me ek counter, ek parchi "ghee: 500". Ek waqt me ek hi aadmi parchi chhoota, line 50 hazaar ki.**
+**4. Sale dukaan me ek counter, ek parchi "ghee: 500". Ek waqt me ek hi aadmi parchi chhoo sakta, line 50 hazaar ki.**
 
 **▸ Arpan ka jawab**
 
@@ -326,7 +326,7 @@ Par 3000 ko PSP pe jaane hi mat do: 500 hai to 500 ko andar lao, PSP pe 500 requ
 
 ████████████████████████████████████████████████
 
-**7b. Rollback me bhi pench, 10 minute wale me bhi pech. Koi screwdriver?**
+**7b. Rollback me bhi pench, 10 minute wale me bhi pench. Koi screwdriver?**
 (Yahan se sale ka maal ghee ki jagah iPhone: mausi ke mart me Diwali sale pe 500 iPhone aaye, Apple store jaisa, bahar 3000 log. Ghee ho ya iPhone, baat wahi: maal kam, log zyada.)
 
 **▸ Arpan ka jawab**

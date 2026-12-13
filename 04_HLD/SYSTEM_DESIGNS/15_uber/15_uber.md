@@ -460,7 +460,7 @@ tip alag, rider ki marzi.
 
 **Aur neeche (surge nahi, traffic se raasta lamba):** concert se Whitefield, 900 dikha, traffic me 1 ghante ka raasta 2.5 ghante, 1400 kate.
 Teen nazar: driver ka 1.5 ghanta gaya (3-4 ride ya ek airport wali), Uber ka nuksaan, customer ka gussa jaayaz. Aage ka traffic
-pehle se nahi pata (Bangalore bhida shahar), pehle hi 1400 bol diya aur traffic nahi laga to bharosa gaya. Normal laal batti
+pehle se nahi pata (Bangalore bheed-bhaad wala shahar), pehle hi 1400 bol diya aur traffic nahi laga to bharosa gaya. Normal laal batti
 pe nahi badhao (buffer), sach me der (1.5 ghante se upar) to har extra 30 minute +100 / 150.
 **Asli naam:** time-based fare / waiting charge, buffer = free waiting; pehli kahani (upfront + tip) aur ye, dono raaste.
 

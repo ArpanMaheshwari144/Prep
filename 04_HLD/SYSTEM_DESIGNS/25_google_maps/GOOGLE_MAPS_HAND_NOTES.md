@@ -110,7 +110,7 @@ Offline map: area ka graph + shortcut CDN se phone pe (0a, 12-Dec round).
 
 **Scene:** Somvaar 9 baje Silk Board pe truck palta, 2 min pehle. Raat ke shortcut me Silk Board = 5 min, asal me 40 min. Maps Arpan ko Silk Board wala raasta na de, kaise?
 
-**Arpan:** "Gali me shaadi ka band aa gaya, jam lag gaya. Main bheed se nikal ke doosre kone pe pahuncha, dekha mera dost bhi aa raha, aur log bhi aa rahe; ye bekaar me fasenge. Inhe PEHLE ITLA kar dun: bhai yahan se mat aana. Wahan jo log pehle se fase hain unke phone Maps se jude hain; phone se le lo: gaadi ruk gayi, bahut jam, laal dikha do. Ab peeche se kisi ne Maps khola, laal dikha, doosra raasta chun liya. Google phone se har second baat kar raha. Raat me map update hua ya nahi, koi dikkat nahi."
+**Arpan:** "Gali me shaadi ka band aa gaya, jam lag gaya. Main bheed se nikal ke doosre kone pe pahuncha, dekha mera dost bhi aa raha, aur log bhi aa rahe; ye bekaar me phansenge. Inhe PEHLE ITTILA kar dun: bhai yahan se mat aana. Wahan jo log pehle se phanse hain unke phone Maps se jude hain; phone se le lo: gaadi ruk gayi, bahut jam, laal dikha do. Ab peeche se kisi ne Maps khola, laal dikha, doosra raasta chun liya. Google phone se har second baat kar raha. Raat me map update hua ya nahi, koi dikkat nahi."
 
 **Technical me:** fase hue phone ki live speed = crowd-sourced traffic -> us sadak ka wazan abhi badla -> naya raasta abhi ke wazan se. Raat ka shortcut = sirf dhaancha; wazan live se bharte (CH ka "customizable" roop).
 
@@ -141,7 +141,7 @@ Offline map: area ka graph + shortcut CDN se phone pe (0a, 12-Dec round).
 
 **Scene:** Maps ke raaste pe Old Airport Road pe tha, baatein karte galat mod, Domlur ki gali me. Maps ko kaise pata, naya raasta kaun banaye: phone ya server?
 
-**Arpan:** "Phone aur Google ka server lagaataar baat kar rahe, tabhi location taaza milti. Maps kabhi nahi bolta 'tu galat mud gaya'. Mera ghar ek chaukor gher me, teen gali, sab judi hui; ghar doosri gali ke beech. Dost baaton me pehli gali me ghus gaya; main bolunga ya to peeche jaake doosri gali le, ya aage chal, aage se doosri le liyo, baat ek hi. Sadak judi hai, to Google mere aakhri point se turant raasta dobara nikaalega (server pe) aur aage dikhane lagega; right mudna tha aur aage nikal gaya to 'koi baat nahi, aage se U-turn, wahin pahunch jaayega'."
+**Arpan:** "Phone aur Google ka server lagaataar baat kar rahe, tabhi location taaza milti. Maps kabhi nahi bolta 'tu galat mud gaya'. Mera ghar ek chaukor ghere me, teen gali, sab judi hui; ghar doosri gali ke beech. Dost baaton me pehli gali me ghus gaya; main bolunga ya to peeche jaake doosri gali le, ya aage chal, aage se doosri le liyo, baat ek hi. Sadak judi hai, to Google mere aakhri point se turant raasta dobara nikaalega (server pe) aur aage dikhane lagega; right mudna tha aur aage nikal gaya to 'koi baat nahi, aage se U-turn, wahin pahunch jaayega'."
 
 **Technical me:** raaste se hatna pakadna = off-route detection (phone pe ho sakta, raasta uske paas) · aakhri point se naya raasta = rerouting (server pe, wahi route algo).
 

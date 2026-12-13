@@ -281,7 +281,7 @@ to kaam ho chuka.
 transaction nahi: bhej ke DONE se pehle gira to dobara jaayega. Isliye agla.
 
 **5d. Maan lo dono chhotu ne ek hi pal me parchi padhi, DONE kisi ne likha hi nahi tha, dono bhejne nikle:** Chhotu thode
-time antar pe uthein. Aur 500 tak ek chhotu nahi pahuncha sakta, to bahar ek aadmi khada karo jo 500 ko jaanta. Chhotu
+time ke antar pe uthein. Aur 500 tak ek chhotu nahi pahuncha sakta, to bahar ek aadmi khada karo jo 500 ko jaanta. Chhotu
 parchi le ke usko de, wo 500 ko bhej de. Doosra chhotu wahi message laaye to aadmi bole "ye to abhi chala gaya",
 parchi phaad ke phenk de. 2, 3, 5 chhotu ek saath aayein, aadmi sambhal lega.
 **Asli naam:** bahar wala aadmi = fan-out service, message number #980 = idempotency key, wahi number dobara aaye to
