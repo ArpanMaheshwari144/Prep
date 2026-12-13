@@ -52,7 +52,11 @@
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -151,7 +155,11 @@ int search(vector<int> &nums, int target) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SEARCH INSERT POSITION (LC-35)
 
@@ -236,7 +244,11 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ FIRST & LAST POSITION (LC-34)
 
@@ -352,7 +364,11 @@ vector<int> searchRange(vector<int> &nums, int target) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ LOWER / UPPER BOUND (C++ STL)
 
@@ -622,6 +638,8 @@ public:
 
 <br>
 <br>
+<br>
+<br>
 
 <br>
 
@@ -735,7 +753,11 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ FIND MIN IN ROTATED (LC-153)
 
@@ -823,8 +845,14 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 
 <br>
 <br>
+<br>
+<br>
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 <br>
 
@@ -979,7 +1007,11 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SHIP WITHIN D DAYS (LC-1011)
 
@@ -1086,7 +1118,11 @@ int shipWithinDays(vector<int> &weights, int days) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SPLIT ARRAY LARGEST SUM (LC-410)
 
@@ -1202,6 +1238,8 @@ int splitArray(vector<int> &nums, int k) {
 
 <br>
 <br>
+<br>
+<br>
 
 <br>
 
@@ -1310,7 +1348,11 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 ### ▸ SINGLE ELEMENT IN SORTED ARRAY (LC-540)
 
@@ -1439,8 +1481,14 @@ int singleNonDuplicate(vector<int> &nums) {
 
 <br>
 <br>
+<br>
+<br>
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
 
@@ -1554,7 +1602,11 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 
 
 
-████████████████████████████████
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): BS-on-PARTITION / CUT (value pe nahi, 2 sorted array me CUT-position pe BS) ──
 
