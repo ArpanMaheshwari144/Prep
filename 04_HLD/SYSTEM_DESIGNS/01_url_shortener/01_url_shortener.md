@@ -240,7 +240,7 @@ flowchart TB
 Ek mashhoor token ka waqt theek 7 baje khatam hua aur wo chhote register se hat gaya. Usi pal 1,000 log wahi token le
 ke aaye, aur saare ek saath mote register pe toot pade. To mere paas ek chhota ladka hai, main use bolunga: bhai
 chupchap bhaag ke ja, mote register se wo information nikaal ke la aur chhote register me rakh de. Baaki sab yahin ruk
-jaayenge. Patapat la, khatam kahani, ho gaya kaam.
+jaayenge. Fatafat la, khatam kahani, ho gaya kaam.
 
 **Asli naam:** ek ladka jaaye, sab yahin ruken = lock (single flight), la ke chhote register me rakh de = DB se laake
 Redis bharna. Isse stampede rukta hai.
