@@ -211,18 +211,15 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PARTNER PEHLE DEKHA? (check pehle, daalo baad)  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): TWO SUM, partner pehle dekha? check pehle, daalo baad ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Two Sum -> Count Divisible Pairs.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: map me (target - number) pehle dhoondho, mila to dono index; phir apna number daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > two sum     if (mp.find(target - nums[i]) != mp.end()) return {mp[target - nums[i]], i};
 >             mp[nums[i]] = i;
-> divisible   int rem = (((it % k) + k) % k);   count += mp[(k - rem) % k];   mp[rem]++;
->             <- upar wala, partner = (k - rem) % k
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
 
 
 ████████████████████████████████
@@ -286,125 +283,6 @@ vector<int> twoSum(vector<int> &nums, int target) {
 
 
 ████████████████████████████████
-
-### ▸ COUNT DIVISIBLE PAIRS
-
-**SAWAAL** Ek array aur ek number k diya hai. Kitne jode (i \< j) hain jinka jod k se poora kat jaaye, matlab (nums[i] + nums[j]) % k == 0. Wo ginti lautao.
-
-- **e.g.** `[1,2,3,4,5], k=3 -> 4`
-- **kyun:** 1+2=3, 1+5=6, 2+4=6, 4+5=9 -> chaaron 3 se divide; baaki pair nahi
-- **aur e.g.** `[2,2,1,7,5,3], k=4 -> 5` · `[5,5,5], k=5 -> 3`
-
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
-
-<details><summary>Jod dekh (pehle khud soch)</summary>
-
-upar TWO SUM ka bhai.
-- Two sum me har number pe uska partner (target - number) map me dhoondha. Yahan jod k se katna chahiye: partner kaise pehchanoge?
-- copy pe [2,2,1,7,5,3], k = 4 chala: har number pe map me kya rakha aur kitne jode bane, likh.
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, copy nikaal.** Ye array bana, k = 3:
->
-> ```
-> index:  0  1  2  3  4
-> nums :  1  2  3  4  5
-> ```
->
-> **Sawaal:** kitni jodi (i < j, pehla left wala) aisi hain jinka JOD k se poora kat jaaye (bachta 0). Jodi gino, number nahi.
-> Jawab 4 hona chahiye: 1 + 2, 1 + 5, 2 + 4, 4 + 5 (index 0-1, 0-4, 1-3, 3-4).
->
-> **MATHS (pattern nahi, pehle se pata):** C++ me minus ka `%` minus aata: `-1 % 3 = -1`. Fix: `(x % k + k) % k` -> `(-1 + 3) % 3 = 2`.
-> Aur remainder 0 ka partner bhi 0 hi: `(k - rem) % k` -> `(3 - 0) % 3 = 0`.
->
-> **Chal, saath chalte hain.** Har index pe dekh, peeche ke kaun-kaun is number ke saath milke k se kat-te hain:
->
-> **index 0:** 1. Peeche koi nahi.
->
-> **index 1:** 2. 1 + 2 = 3, kat gaya. Pehli jodi, count 1.
->
-> **index 2:** 3. 3 + 1 = 4, 3 + 2 = 5, koi nahi kata. 3 ko aisa partner chahiye jo khud bhi 3 se poora kat-ta ho.
->
-> **index 3:** 4. 4 + 2 = 6 kata; 4 + 1 aur 4 + 3 nahi. count 2.
->
-> **index 4:** 5. 5 + 1 = 6 aur 5 + 4 = 9, dono kate. count 4.
-> 1 aur 4 alag number hain, par dono 5 ke partner bane. Dono ko 3 se bhaag de: kya SAME bachta hai? Aur 5 ka bachta kitna tha?
->
-> **Dekha?** Har index pe ek hi sawaal: peeche aise kitne number aaye jo isse milke k se kat jaayein. Partner ek number nahi, bahut saare, par sab me ek cheez same.
-> Aisa kaunsa DS jo "wo same cheez" aur "wo kitni baar aayi" dono rakhe?
-> Index 2 wale 3 (jo khud kat jaata) ka partner DS ki kis jagah dhoondhoge? Aur minus number (MATHS line) kis jagah jaayega?
->
-> **Ab code likh, neeche wale code se mila.**
->
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
->
-> `rem = it % k` (minus pe minus key) · partner `k - rem` (rem 0 pe k) · `int count` (n²/2 jode, overflow)
->
-> `[3,6]` pe dono ka rem 0, par map me 0 ki entry bani hi nahi thi. Rem 0 ka partner bhi 0. Aur pairs me `mp[0]` pehle se mat bharo (wo subarray sum wala hai).
->
-> </details>
-
-<details><summary>Brute se hashmap CACHE, A[i] kyun (dry run ke baad khol)</summary>
-
-> [!IMPORTANT]
-> pairs (i<j): (A[i]+A[j])%k==0. brute O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n)
-> A[i] KYUN, prefix NAHI: pair = 2 ALAG element (contiguous range nahi) -> har element ka apna rem
-
-</details>
-
-<details><summary>SAAR (dry run ke baad khol)</summary>
-
-> [!IMPORTANT]
-> **★ k-rem ka INTUITION (ek element se, concrete):**
-> maan it=1, k=3.   pehle remainder: 1%3 = 1.
-> chahiye: (1 + partner) % 3 == 0.   to partner ka remainder = 3 - 1 = 2.
-> ab MAP me dekho: koi element pehle aaya jiska remainder 2 tha?
-> mp[2] jitna -> utne pair bane (har aisa element 1 ke saath jodi banata).
-> yehi hai partner = (k - rem) = 3 - 1 = 2.
-
-</details>
-
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
-
-```
-nums=[1,2,3,4,5], k=3  ->  4 pairs
-
- it  rem  partner=(k-rem)%k   mp[partner]   count    mp-after
-  1   1        2                  0           0       {1:1}
-  2   2        1                  1          +1=1     {1:1, 2:1}      <- pair (1,2)
-  3   0        0                  0           1       {1:1, 2:1, 0:1}
-  4   1        2                  1          +1=2     {1:2, 2:1, 0:1} <- pair (2,4)
-  5   2        1                  2          +2=4     {1:2, 2:2, 0:1} <- pairs (1,5),(4,5)
- ->  count = 4
-```
-
-</details>
-
-**CODE**
-```cpp
-long long countDivisiblePairs(vector<int> &nums, int k) {
-    unordered_map<int, int> mp;             // {remainder -> kitne aaye}
-    // ★ jode n²/2 tak ja sakte (65537 zero, k=1 -> 2.14 arab > INT_MAX) -> long long
-    long long count = 0;
-    for (auto &it : nums) {
-        int rem = (((it % k) + k) % k);     // ★ +k phir %k: C++ me negative ka % negative aata, key galat
-        count += mp[(k - rem) % k];         // ★ partner rem: it=1,k=3 -> 1+? = 3 -> 2. rem=0 -> 3%3 = 0
-                                            //   isliye (k-rem)%k. mp[2] jitne = utne pair
-        mp[rem]++;                          // lookup PEHLE, insert BAAD: khud-se-pair na gine
-    }
-    return count;                           // [1,2,3,4,5],k=3 -> 4 (it=5 pe mp[1]=2 -> ek saath 2 pair)
-}
-```
-
-**Milte-julte (mann ho to):** LC-1010 Pairs of Songs With Total Durations Divisible by 60 · LC-1497 Check If Array Pairs Are Divisible by k
-
-
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: PARTNER PEHLE DEKHA? (check pehle, daalo baad)  ────────────</b></p>
 
 <br>
 <br>
@@ -594,15 +472,20 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PREFIX SUM + MAP  ════════</h2>
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MAP ME PARTNER PEHLE DHOONDHO, PHIR APNA DAALO  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Subarray Sum = K -> Longest Subarray Sum.**
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Subarray Sum = K -> Longest Subarray Sum -> Count Divisible Pairs.**
+> Teeno ka for loop lagbhag same: pehle map me partner dekho, phir apna daalo. Bas kahin `sum - k`, kahin lambai, kahin mod.
 > Saancha (tera hi code):
 > ```
 > subarray k   mp[0] = 1;    sum += nums[i];   count += mp[sum - k];   mp[sum]++;
+>
 > longest      mp[0] = -1;   if (mp.count(sum - k)) ans = max(ans, i - mp[sum - k]);
 >              if (!mp.count(sum)) mp[sum] = i;   <- upar wala, ginti ki jagah PEHLA index
+>
+> divisible    int rem = (((it % k) + k) % k);   count += mp[(k - rem) % k];   mp[rem]++;
+>              <- subarray k jaisa, bas sum ki jagah rem, partner = (k - rem) % k, mp[0] pehle se nahi
 > ```
 > Pehla poora samajh; agle me bas dekh "kya badla".
 
@@ -809,7 +692,126 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 
 
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: PREFIX SUM + MAP  ────────────</b></p>
+████████████████████████████████
+
+### ▸ COUNT DIVISIBLE PAIRS
+
+**SAWAAL** Ek array aur ek number k diya hai. Kitne jode (i \< j) hain jinka jod k se poora kat jaaye, matlab (nums[i] + nums[j]) % k == 0. Wo ginti lautao.
+
+- **e.g.** `[1,2,3,4,5], k=3 -> 4`
+- **kyun:** 1+2=3, 1+5=6, 2+4=6, 4+5=9 -> chaaron 3 se divide; baaki pair nahi
+- **aur e.g.** `[2,2,1,7,5,3], k=4 -> 5` · `[5,5,5], k=5 -> 3`
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SUBARRAY SUM = K ka bhai.
+- Subarray sum K me har index pe map se partner ki ginti jodi (`count += mp[...]`), phir apna daala (`mp[...]++`). Yahan jod k se katna chahiye: map me kya rakhoge, partner kaise pehchanoge?
+- copy pe [2,2,1,7,5,3], k = 4 chala: har number pe map me kya rakha aur kitne jode bane, likh.
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, copy nikaal.** Ye array bana, k = 3:
+>
+> ```
+> index:  0  1  2  3  4
+> nums :  1  2  3  4  5
+> ```
+>
+> **Sawaal:** kitni jodi (i < j, pehla left wala) aisi hain jinka JOD k se poora kat jaaye (bachta 0). Jodi gino, number nahi.
+> Jawab 4 hona chahiye: 1 + 2, 1 + 5, 2 + 4, 4 + 5 (index 0-1, 0-4, 1-3, 3-4).
+>
+> **MATHS (pattern nahi, pehle se pata):** C++ me minus ka `%` minus aata: `-1 % 3 = -1`. Fix: `(x % k + k) % k` -> `(-1 + 3) % 3 = 2`.
+> Aur remainder 0 ka partner bhi 0 hi: `(k - rem) % k` -> `(3 - 0) % 3 = 0`.
+>
+> **Chal, saath chalte hain.** Har index pe dekh, peeche ke kaun-kaun is number ke saath milke k se kat-te hain:
+>
+> **index 0:** 1. Peeche koi nahi.
+>
+> **index 1:** 2. 1 + 2 = 3, kat gaya. Pehli jodi, count 1.
+>
+> **index 2:** 3. 3 + 1 = 4, 3 + 2 = 5, koi nahi kata. 3 ko aisa partner chahiye jo khud bhi 3 se poora kat-ta ho.
+>
+> **index 3:** 4. 4 + 2 = 6 kata; 4 + 1 aur 4 + 3 nahi. count 2.
+>
+> **index 4:** 5. 5 + 1 = 6 aur 5 + 4 = 9, dono kate. count 4.
+> 1 aur 4 alag number hain, par dono 5 ke partner bane. Dono ko 3 se bhaag de: kya SAME bachta hai? Aur 5 ka bachta kitna tha?
+>
+> **Dekha?** Har index pe ek hi sawaal: peeche aise kitne number aaye jo isse milke k se kat jaayein. Partner ek number nahi, bahut saare, par sab me ek cheez same.
+> Aisa kaunsa DS jo "wo same cheez" aur "wo kitni baar aayi" dono rakhe?
+> Index 2 wale 3 (jo khud kat jaata) ka partner DS ki kis jagah dhoondhoge? Aur minus number (MATHS line) kis jagah jaayega?
+>
+> **Ab code likh, neeche wale code se mila.**
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> `rem = it % k` (minus pe minus key) · partner `k - rem` (rem 0 pe k) · `int count` (n²/2 jode, overflow)
+>
+> `[3,6]` pe dono ka rem 0, par map me 0 ki entry bani hi nahi thi. Rem 0 ka partner bhi 0. Aur pairs me `mp[0]` pehle se mat bharo (wo subarray sum wala hai).
+>
+> </details>
+
+<details><summary>Brute se hashmap CACHE, A[i] kyun (dry run ke baad khol)</summary>
+
+> [!IMPORTANT]
+> pairs (i<j): (A[i]+A[j])%k==0. brute O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n)
+> A[i] KYUN, prefix NAHI: pair = 2 ALAG element (contiguous range nahi) -> har element ka apna rem
+
+</details>
+
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
+> [!IMPORTANT]
+> **★ k-rem ka INTUITION (ek element se, concrete):**
+> maan it=1, k=3.   pehle remainder: 1%3 = 1.
+> chahiye: (1 + partner) % 3 == 0.   to partner ka remainder = 3 - 1 = 2.
+> ab MAP me dekho: koi element pehle aaya jiska remainder 2 tha?
+> mp[2] jitna -> utne pair bane (har aisa element 1 ke saath jodi banata).
+> yehi hai partner = (k - rem) = 3 - 1 = 2.
+
+</details>
+
+<details><summary>DRY-RUN (dry run ke baad khol)</summary>
+
+```
+nums=[1,2,3,4,5], k=3  ->  4 pairs
+
+ it  rem  partner=(k-rem)%k   mp[partner]   count    mp-after
+  1   1        2                  0           0       {1:1}
+  2   2        1                  1          +1=1     {1:1, 2:1}      <- pair (1,2)
+  3   0        0                  0           1       {1:1, 2:1, 0:1}
+  4   1        2                  1          +1=2     {1:2, 2:1, 0:1} <- pair (2,4)
+  5   2        1                  2          +2=4     {1:2, 2:2, 0:1} <- pairs (1,5),(4,5)
+ ->  count = 4
+```
+
+</details>
+
+**CODE**
+```cpp
+long long countDivisiblePairs(vector<int> &nums, int k) {
+    unordered_map<int, int> mp;             // {remainder -> kitne aaye}
+    // ★ jode n²/2 tak ja sakte (65537 zero, k=1 -> 2.14 arab > INT_MAX) -> long long
+    long long count = 0;
+    for (auto &it : nums) {
+        int rem = (((it % k) + k) % k);     // ★ +k phir %k: C++ me negative ka % negative aata, key galat
+        count += mp[(k - rem) % k];         // ★ partner rem: it=1,k=3 -> 1+? = 3 -> 2. rem=0 -> 3%3 = 0
+                                            //   isliye (k-rem)%k. mp[2] jitne = utne pair
+        mp[rem]++;                          // lookup PEHLE, insert BAAD: khud-se-pair na gine
+    }
+    return count;                           // [1,2,3,4,5],k=3 -> 4 (it=5 pe mp[1]=2 -> ek saath 2 pair)
+}
+```
+
+**Milte-julte (mann ho to):** LC-1010 Pairs of Songs With Total Durations Divisible by 60 · LC-1497 Check If Array Pairs Are Divisible by k
+
+
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MAP ME PARTNER PEHLE DHOONDHO, PHIR APNA DAALO  ────────────</b></p>
 
 <br>
 <br>
