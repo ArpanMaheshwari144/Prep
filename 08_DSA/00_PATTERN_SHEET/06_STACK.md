@@ -1294,26 +1294,14 @@ public:
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): VALID PARENTHESES, band aaya to top se jodi milao ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 6 AKELE, har ek ki apni trick.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: band bracket aaya to stack khaali = false, warna top nikaal ke jodi milao; ant me stack khaali to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > valid paren   band aaya: if (st.empty()) return false;   char ch = st.top();   st.pop();   jodi nahi -> false
 >               return st.empty();
->
-> min add       ')' pe: if (close_needed > 0) close_needed--; else open_needed++;
->               return open_needed + close_needed;
->
-> min stack     int minVal = st.empty() ? val : min(st.top().second, val);   st.push({val, minVal});
->
-> queue         if (output.empty()) { while (!input.empty()) { output.push(input.top());   input.pop(); } }
->
-> RPN           int b = st.top(); st.pop();   int a = st.top(); st.pop();   st.push(solve(a, b, token));
->
-> car fleet     sort(begin(cars), end(cars), greater<pair<int, int>>());   stack<double> st;
->               if (st.empty() || timeTaken > st.top()) st.push(timeTaken);   return st.size();
 > ```
 
 
@@ -1421,6 +1409,23 @@ bool isValid(string s) {
 
 ████████████████████████████████
 
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): MIN ADD TO MAKE PARENTHESES VALID, do ginti, stack nahi ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: ')' pe close_needed bacha ho to ghatao, warna open_needed++; jawab dono ka jod.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> min add       ')' pe: if (close_needed > 0) close_needed--; else open_needed++;
+>               return open_needed + close_needed;
+> ```
+
+
+
+████████████████████████████████
+
 ### ▸ MIN ADD TO MAKE PARENTHESES VALID (LC-921)
 
 **SAWAAL** Ek string me sirf '(' aur ')' hain. Kam se kam kitne bracket jodne padenge taaki string valid ho jaaye, wo ginti lautao.
@@ -1500,6 +1505,22 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 ```
 
 **Milte-julte (mann ho to):** LC-1541 Minimum Insertions to Balance a Parentheses String · LC-1249 Minimum Remove to Make Valid Parentheses
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): MIN STACK, har value ke saath us waqt ka min ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: push karte waqt jodi me {val, ab tak ka min} rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> min stack     int minVal = st.empty() ? val : min(st.top().second, val);   st.push({val, minVal});
+> ```
 
 
 
@@ -1601,6 +1622,22 @@ public:
 
 ████████████████████████████████
 
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): QUEUE USING STACKS, output khaali ho tabhi palto ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: output khaali ho tabhi input ka sab output me palat do.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> queue         if (output.empty()) { while (!input.empty()) { output.push(input.top());   input.pop(); } }
+> ```
+
+
+
+████████████████████████████████
+
 ### ▸ QUEUE USING STACKS (LC-232, Walmart R2)
 
 **SAWAAL** Sirf stack (push, pop, top, empty) ka use karke ek queue (pehle aaya, pehle gaya) banao: push(x) peeche daalta hai, pop() aage wala nikaalta hai, peek() aur empty() bhi chahiye.
@@ -1692,6 +1729,22 @@ public:
 ```
 
 **Milte-julte (mann ho to):** LC-225 Implement Stack using Queues
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): EVALUATE RPN, pehle b nikaalo phir a ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: operator aaya to pehle b nikaalo, phir a, aur solve(a, b, token) wapas push.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> RPN           int b = st.top(); st.pop();   int a = st.top(); st.pop();   st.push(solve(a, b, token));
+> ```
 
 
 
@@ -1803,6 +1856,23 @@ int evalRPN(vector<string> &tokens) {
 ```
 
 **Milte-julte (mann ho to):** LC-224 Basic Calculator · LC-227 Basic Calculator II
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): CAR FLEET, ulta sort + time ka stack ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: cars ko ulta (greater) sort karo, timeTaken top se zyada ho tabhi push; stack ka size = fleet.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> car fleet     sort(begin(cars), end(cars), greater<pair<int, int>>());   stack<double> st;
+>               if (st.empty() || timeTaken > st.top()) st.push(timeTaken);   return st.size();
+> ```
 
 
 

@@ -306,21 +306,14 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): neeche ke chaaron, har greedy ki apni alag chaal ──
+#### ── AKELA SAWAAL (koi parivaar nahi): NON-OVERLAPPING INTERVALS, takraav pe chhota end rakho ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 AKELE, har greedy ki apni chaal.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: overlap nahi to start = end; overlap hua to count++ aur jiska end chhota wahi rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > non-overlap   if (intervals[start][1] <= intervals[end][0]) { start = end; }
 >               else { count++;   if (intervals[start][1] > intervals[end][1]) start = end; }   end++;
-> gas station   meriGaddiKaTank += gas[i] - cost[i];   kyeNegativeHua += gas[i] - cost[i];
->               if (meriGaddiKaTank < 0) { meriGaddiKaTank = 0;   index = i + 1; }
->               return kyeNegativeHua < 0 ? -1 : index;
-> task sched    int gadde = maxFreq - 1;   int idleSlotes = n * gadde;   idleSlotes -= min(mp[i], gadde);
->               idleSlotes > 0 ? tasks.size() + idleSlotes : tasks.size();
-> partition     mp[s[i] - 'a'] = i;   (har char ka last)   end = max(end, mp[s[j] - 'a']);
->               ans.push_back(j - i + 1);   i = j + 1;
 > ```
 
 
@@ -421,6 +414,24 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 
 ████████████████████████████████
 
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): GAS STATION, tank minus hua to agle se shuru ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: tank minus hua to tank = 0 aur index = i + 1; poora jod minus to -1, warna index.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> gas station   meriGaddiKaTank += gas[i] - cost[i];   kyeNegativeHua += gas[i] - cost[i];
+>               if (meriGaddiKaTank < 0) { meriGaddiKaTank = 0;   index = i + 1; }
+>               return kyeNegativeHua < 0 ? -1 : index;
+> ```
+
+
+
+████████████████████████████████
+
 ### ▸ GAS STATION (LC-134)
 
 **SAWAAL** N petrol pump gol ghere me hain. gas[i] = pump i pe milne wala petrol, cost[i] = pump i se agle pump tak ka kharcha. Kis pump se shuru karke poora chakkar laga sakte ho, wo index lautao. Na laga sako to -1.
@@ -506,6 +517,23 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 ```
 
 **Milte-julte (mann ho to):** LC-53 Maximum Subarray (wahi minus pe reset)
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): TASK SCHEDULER, maxFreq - 1 gadde, khaali slot bharo ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: gadde = maxFreq - 1, idle = n * gadde, baaki task har ek min(mp[i], gadde) bharein; idle bacha to jodo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> task sched    int gadde = maxFreq - 1;   int idleSlotes = n * gadde;   idleSlotes -= min(mp[i], gadde);
+>               idleSlotes > 0 ? tasks.size() + idleSlotes : tasks.size();
+> ```
 
 
 
@@ -609,6 +637,23 @@ int leastInterval(vector<char> &tasks, int n) {
 ```
 
 **Milte-julte (mann ho to):** LC-767 Reorganize String · LC-358 Rearrange String k Distance Apart
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): PARTITION LABELS, har char ka last index ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: pehle har char ka last index map me, phir end = max(end, last) badhao; tukda poora to j - i + 1 daalo, i = j + 1.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> partition     mp[s[i] - 'a'] = i;   (har char ka last)   end = max(end, mp[s[j] - 'a']);
+>               ans.push_back(j - i + 1);   i = j + 1;
+> ```
 
 
 

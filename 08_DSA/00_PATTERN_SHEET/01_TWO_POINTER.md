@@ -1267,20 +1267,13 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): IS SUBSEQUENCE, match hua to dono aage, warna sirf j ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 AKELE, har ek ki apni trick.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: s[i] == t[j] pe dono aage, warna sirf j aage; ant me i ne poori s paar ki to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > is subseq     if (s[i] == t[j]) { i++; j++; } else j++;        return i >= s.size();
->
-> trapping      if (height[left] <= height[right]) {              (DEEWAR pe faisla)
->                   if (leftMax > height[left]) ans += leftMax - height[left];
->                   else leftMax = height[left];   left++; }
->
-> palindromic   solve(i, i, s, count);   solve(i, i + 1, s, count);   (odd ek mid, even do mid)
->               while (i >= 0 && j < s.size() && s[i] == s[j]) { i--; j++; count++; }
 > ```
 
 
@@ -1349,6 +1342,24 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 ```
 
 **Milte-julte (mann ho to):** LC-792 Number of Matching Subsequences · LC-2486 Append Characters to String to Make Subsequence
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): TRAPPING RAIN WATER, chhoti DEEWAR pe faisla ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: jo deewar chhoti (height[left] <= height[right]) usi taraf faisla; leftMax bada to paani jodo, warna leftMax badlo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> trapping      if (height[left] <= height[right]) {              (DEEWAR pe faisla)
+>                   if (leftMax > height[left]) ans += leftMax - height[left];
+>                   else leftMax = height[left];   left++; }
+> ```
 
 
 
@@ -1504,6 +1515,23 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 </details>
 
 **Milte-julte (mann ho to):** LC-11 Container With Most Water · LC-407 Trapping Rain Water II (2D, dhaancha alag)
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): PALINDROMIC SUBSTRINGS, har index se beech se bahar phailo ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har i pe do baar solve (odd ek mid, even do mid), aur jab tak dono taraf same tab tak bahar phailo, har baar count++.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> palindromic   solve(i, i, s, count);   solve(i, i + 1, s, count);   (odd ek mid, even do mid)
+>               while (i >= 0 && j < s.size() && s[i] == s[j]) { i--; j++; count++; }
+> ```
 
 
 

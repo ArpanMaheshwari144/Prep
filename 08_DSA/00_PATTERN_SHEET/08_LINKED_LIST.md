@@ -1086,17 +1086,14 @@ Node *reverseKGroup(Node *head, int k) {
 
 ████████████████████████████████
 
-#### ── AKELA SAWAAL (koi parivaar nahi): HASHMAP-AS-GLUE (map<old*, new*> = purane node ko naye se jodne wala gond; LRU me bhi) ──
+#### ── AKELA SAWAAL (koi parivaar nahi): COPY RANDOM POINTER, HASHMAP-AS-GLUE (map<old*, new*> = purane node ko naye se jodne wala gond; LRU me bhi) ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 AKELE.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: pass 1 me har node ka naya bana ke mp[curr] me rakho, pass 2 me random = mp[curr->random].** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > copy random   pass 1: Node *temp = new Node(curr->val);   mp[curr] = temp;   next jodo
 >               pass 2: currRand->random = mp[curr->random];   (original ka random, uska naya)
-> reorder       saare st.push(curr);   int K = size / 2;
->               topNode = st.top(); st.pop();   temp = curr->next;   curr->next = topNode;
->               topNode->next = temp;   curr = temp;        ant me curr->next = NULL;
 > ```
 
 ### ▸ COPY LIST WITH RANDOM POINTER (LC-138)
@@ -1200,6 +1197,24 @@ Node *copyRandomList(Node *head) {
 **Milte-julte (mann ho to):** LC-133 Clone Graph (wahi purana -> naya ka map)
 
 
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): REORDER LIST, stack se peechhe wale beech me ghusao ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: saare node stack me, phir size / 2 baar top nikaal ke curr aur curr->next ke beech ghusao; ant me curr->next = NULL.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> reorder       saare st.push(curr);   int K = size / 2;
+>               topNode = st.top(); st.pop();   temp = curr->next;   curr->next = topNode;
+>               topNode->next = temp;   curr = temp;        ant me curr->next = NULL;
+> ```
 
 
 

@@ -456,16 +456,14 @@ int subarrayXorK(vector<int> &nums, int k) {
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): neeche ke dono, har ek ki apni alag trick ──
+#### ── AKELA SAWAAL (koi parivaar nahi): COUNT SUBARRAYS WITH MAX == K, lastWall aur lastK ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 AKELE, har ek ki apni trick.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: K se bada = deewar (lastWall), K mila to lastK; lastK deewar ke baad ho to count += lastK - lastWall.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Saancha (tera hi code):
 > ```
 > max == K    if (arr[i] > K) lastWall = i;   if (arr[i] == K) lastK = i;
 >             if (lastK > lastWall) count += lastK - lastWall;
-> flights     diff[start] += count;   diff[end + 1] -= count;
->             cummSum += diff[i];   ans.push_back(cummSum);
 > ```
 
 
@@ -582,6 +580,23 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 ```
 
 **Milte-julte (mann ho to):** LC-795 Number of Subarrays with Bounded Maximum
+
+
+
+████████████████████████████████
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): CORPORATE FLIGHT BOOKINGS, diff array + running sum ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: start pe += count, end + 1 pe -= count, phir running sum hi har din ka jawab.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Saancha (tera hi code):
+> ```
+> flights     diff[start] += count;   diff[end + 1] -= count;
+>             cummSum += diff[i];   ans.push_back(cummSum);
+> ```
 
 
 
