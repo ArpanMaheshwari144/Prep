@@ -98,7 +98,7 @@ NFR  S  pelam pel scalable (Jio IPO jaisi bheed pe bhi na gire)
 Pehle sawaal: margin / IPO / mutual fund scope me? (hamara: sirf order + sauda) · 3:30 tak order na bika to? (hamara: agle din bhi khula, hold jaari, cancel pe wapas; kadam 3e) · 10 chahiye, 4 mile? (4 abhi, 6 ka order khula; "sab ya kuch nahi" bole to wahi; kadam 3d)
 
 ```
-Numbers 50 lakh order roz, market ~6 ghante -> ~250 / sec aam · 9:15 pe jhatka ~10,000 / sec, saare share me bata
+Numbers 50 lakh order roz, market ~6 ghante -> ~250 / sec aam · 9:15 pe jhatka ~10,000 / sec, saare share me bant ke
         live bhaav: ~10 lakh app khule, har second naya bhaav -> poochhne ki jagah push
 ```
 

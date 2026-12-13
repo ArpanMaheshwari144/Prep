@@ -132,7 +132,7 @@ YouTube kuch rokta nahi, bol deta "upload chal raha, chai pi aao". Matlab peeche
 
 **▸ Maan lo bheed badhi, kahan tootega**
 
-**Arpan:** Ek hi service hai to server banane padenge, aage LB laga do. S3 ke liye koi dikkat nahi. DB pe bojh pade to cache (Redis); DB me writes aur badhe to shard kar sakte, lekin sharding zaroori nahi: pehle cache aur indexing se dekho, theek chal raha to theek, nahi to sharding last option hai, kyunki uski bahut cost hai, sharding free nahi.
+**Arpan:** Ek hi service hai to server badhane padenge, aage LB laga do. S3 ke liye koi dikkat nahi. DB pe bojh pade to cache (Redis); DB me writes aur badhe to shard kar sakte, lekin sharding zaroori nahi: pehle cache aur indexing se dekho, theek chal raha to theek, nahi to sharding last option hai, kyunki uski bahut cost hai, sharding free nahi.
 
 *Technical me:* LB + zyada server, padhai pe cache, DB pe index; shard aakhri (mehnga, operational cost).
 

@@ -96,7 +96,7 @@ NFR  S  pelam pel scalable (Jio IPO jaisi bheed pe bhi na gire)
 Pehle sawaal: margin / IPO / mutual fund scope me? (hamara: sirf order + sauda) · 3:30 tak order na bika to? (hamara: agle din bhi khula, hold jaari, cancel pe wapas; kadam 3e) · 10 chahiye, 4 mile? (4 abhi, 6 ka order khula; "sab ya kuch nahi" bole to wahi; kadam 3d)
 
 ```
-Numbers 50 lakh order roz, market ~6 ghante -> ~250 / sec aam · 9:15 pe jhatka ~10,000 / sec, saare share me bata
+Numbers 50 lakh order roz, market ~6 ghante -> ~250 / sec aam · 9:15 pe jhatka ~10,000 / sec, saare share me bant ke
         live bhaav: ~10 lakh app khule, har second naya bhaav -> poochhne ki jagah push
 ```
 
@@ -269,7 +269,7 @@ bhi, RAM ke saath ud gaye. RAM me kyun rakh raha? Ye paise ki cheez hai, RAM udi
 me rakho, kaata-jodi main DB me karunga, primary DB me. Wo dheema pade to uski 3-4 copy bana ke rakho, gira to doosri
 ya teesri copy hai. Zyada bheed, zyada likhai ho to DB ko alag-alag shard kar do. Ya phir RAM me rakh bhi dete hain, to
 main DB me tab likho jab sauda poora ho; RAM ho ya kahin, farak nahi, jab sab DB me bhi hai. Aur pehle numbers dekho: aam din
-250 / sec, 9:15 pe bhi bheed saare share me bati hui, itni nahi ki ek shard ya ek thread jhel na paaye.
+250 / sec, 9:15 pe bhi bheed saare share me banti hui, itni nahi ki ek shard ya ek thread jhel na paaye.
 
 Aur adhoora order: bag pack kar raha, saara saamaan aaya nahi, to poora bag khaali karo aur dobara jamao. Subah ek
 parchi banayi, Bangalore ja raha, 10 kapde rakhne hain, 5 ye, 3 ye, jo rakha us pe tick, to-do ki tarah. Bag khaali

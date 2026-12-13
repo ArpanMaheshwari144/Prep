@@ -325,7 +325,7 @@ Garam khabar do-teen dabbon me daalo. A ke paas hai, B ke paas nahi, to B bhi ra
 
 **▸ Arpan ki ek aur misaal (aunty aur teen bande)**
 
-**Arpan:** Teen bande A, B, C. Khabar sirf A ko di, aunty B se poochh ke chali gayi, B ke paas thi hi nahi. A-B dono ko di to aunty C se poochh gayi. Isliye do me rakho, do se poocho: aunty kisi bhi do se poochhe, ek ke paas jawab zaroor.
+**Arpan:** Teen bande A, B, C. Khabar sirf A ko di, aunty B se poochh ke chali gayi, B ke paas thi hi nahi. A-B dono ko di to aunty C se poochh gayi. Isliye do me rakho, do se poochho: aunty kisi bhi do se poochhe, ek ke paas jawab zaroor.
 
 *Technical me:* quorum, 3 me W = 2, R = 2.
 

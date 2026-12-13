@@ -158,7 +158,7 @@ Sab save DB pe jaayenge kya, kitna DB write karega, Cassandra ki bhi haalat ho j
 
 *Technical me:* poore doc ki photo = snapshot, photo + baad ke op = snapshot + op log replay.
 
-**Ek aur jawab (Arpan, 6-Dec round):** Ye banking operation jaisa hai. Doc dheere-dheere bada hota ja raha hai, to hum snapshot save karte jaayenge: DB me parat-dar-parat, step by step. Shuru me likha "aaj Manali jaayenge", phir dheere-dheere Chandigarh aaya, aur 6 mahine me poora doc ban gaya; 30 Nov ko doc yahan tha, 25 Dec ke baad yahan pahuncha. Snapshot 15 din pe ek, phir 20 din pe, 50 din pe; ya har mahine ki ek (Jan, Feb, Mar); jahan kaam kam tha wahan Apr-May ki ek, Aug-Sep ki ek, Oct-Nov-Dec ki ek. Jis din bhi koi doc khole, Google saare op ek saath dobara nahi karega; snapshot pehle se pada hai, wahi chiz wahin se de dega, saare op dobara karne ki zaroorat nahi.
+**Ek aur jawab (Arpan, 6-Dec round):** Ye banking operation jaisa hai. Doc dheere-dheere bada hota ja raha hai, to hum snapshot save karte jaayenge: DB me parat-dar-parat, step by step. Shuru me likha "aaj Manali jaayenge", phir dheere-dheere Chandigarh aaya, aur 6 mahine me poora doc ban gaya; 30 Nov ko doc yahan tha, 25 Dec ke baad yahan pahuncha. Snapshot 15 din pe ek, phir 20 din pe, 50 din pe; ya har mahine ki ek (Jan, Feb, Mar); jahan kaam kam tha wahan Apr-May ki ek, Aug-Sep ki ek, Oct-Nov-Dec ki ek. Jis din bhi koi doc khole, Google saare op ek saath dobara nahi karega; snapshot pehle se pada hai, wahi cheez wahin se de dega, saare op dobara karne ki zaroorat nahi.
 
 **Ek aur misaal (Arpan, 6-Dec round):** meri library me ek aadmi 2 saal se roz aata hai aur kitaab le jaata hai. Library ke afsar aaye aur poochha: "isne total kitni li?" To kya main unke saamne jodne baithunga? Nahi; main note karta gaya: Jan 30, Feb 40, Mar 10, Apr 1, May 4, Jun 15; 6 mahine baad sabka jod kar liya, 100. Jul se Dec 50; to saal ke 150. Agle saal Jan-Jun 50, Jul-Dec 50, yaani 100. 2-3 saal baad koi bhi poochhe, mere paas jod pehle se hai: turant 250.
 
@@ -166,7 +166,7 @@ Sab save DB pe jaayenge kya, kitna DB write karega, Cassandra ki bhi haalat ho j
 
 **DB kaunsa:**
 
-**Arpan:** Cassandra, kyunki Docs me padhna kam, likhna pelam pel, har banda har akshar pe likh raha. Cassandra me leader nahi, machine jodo to data apne aap bat jaata. Ek doc ke badlaav doc id ke neeche time ke kram me. Copy sirf padhai badhati, likhai ke liye tod ke baanto.
+**Arpan:** Cassandra, kyunki Docs me padhna kam, likhna pelam pel, har banda har akshar pe likh raha. Cassandra me leader nahi, machine jodo to data apne aap bant jaata. Ek doc ke badlaav doc id ke neeche time ke kram me. Copy sirf padhai badhati, likhai ke liye tod ke baanto.
 
 *Technical me:* partition key docId, clustering version, likhai bhaari, leaderless.
 

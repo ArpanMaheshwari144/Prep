@@ -422,7 +422,7 @@ Ticket service khud bhi beech me giri to dobara aake wahi dabba padhegi: "jiske 
 
 Razorpay kya karta, kitni der leta, wo hamara design nahi.
 
-Hamare haath me itna: Pay dabate hi ek chhotu rakh lo jo Razorpay se har kuch second poochta rahe (3, 5, 10 second, ek-dum nahi), jawab aaye to bata de; main apne aur kaam me lag jaata hoon.
+Hamare haath me itna: Pay dabate hi ek chhotu rakh lo jo Razorpay se har kuch second poochhta rahe (3, 5, 10 second, ek-dum nahi), jawab aaye to bata de; main apne aur kaam me lag jaata hoon.
 
 Window khatam to seat khul gayi, Priya ne doosre PSP se book kar li, ye theek hai. 12-13 minute pe chhotu aaya "paisa kat gaya", to DB me likh do: paisa kata, seat book nahi hui, refund dena hai.
 
@@ -435,7 +435,7 @@ Yahi jawab har jagah jahan PSP beech me hai.
 
 ████████████████████████████████████████████████
 
-**6f. Razorpay ka event aaya SUCCESS, parchi pe SUCCESS likha. 2 second baad chhotu ka purana jawab (usne SUCCESS se pehle poocha tha, jawab "PENDING" raste me atka tha) pahuncha, aur chhotu ne parchi pe wapas PENDING likh diya. Ticket atak gaya.**
+**6f. Razorpay ka event aaya SUCCESS, parchi pe SUCCESS likha. 2 second baad chhotu ka purana jawab (usne SUCCESS se pehle poochha tha, jawab "PENDING" raste me atka tha) pahuncha, aur chhotu ne parchi pe wapas PENDING likh diya. Ticket atak gaya.**
 
 **▸ Arpan ka jawab**
 
@@ -455,7 +455,7 @@ Maan le kisi ne 4 seat book ki, aur jo main banda hai jiske paas ticket hai wo a
 
 Tu bol sakta hai server dheema ho jaayega; to ID me rakh lo, numbering kar do: har khabar pe number laga do, PENDING 1, SUCCESS 2.
 
-PENDING pehle pahunch gaya to badiya; SUCCESS pehle aa gaya to server dekhega "ye to 2 hai, isse pehle wala abhi aaya nahi", process nahi karega jab tak 1 na aaye, phir dono saath.
+PENDING pehle pahunch gaya to badhiya; SUCCESS pehle aa gaya to server dekhega "ye to 2 hai, isse pehle wala abhi aaya nahi", process nahi karega jab tak 1 na aaye, phir dono saath.
 
 Saare anklon (server) ko bol do: sab number se aayega, 2 pehle aaya to 1 ka intezaar. Chat me hum phone pe sort kar dete, par yahan seat aur paisa hai, grahak ko dikkat ho jaayegi.
 Maan lo PENDING (1) hum tak aaya hi nahi: ankal ji bolenge "SUCCESS ki parchi aa gayi, PENDING ki nahi". 1-2 second dekhenge, nahi aayi to ek chhotu ko Razorpay ke paas bhejo: "paisa kata ya nahi?" Kata hai to ankal ji iska sab kar do, raaste me koi server dheema hoga isliye wo aaya nahi.

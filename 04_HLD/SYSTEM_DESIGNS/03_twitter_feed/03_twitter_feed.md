@@ -773,7 +773,7 @@ C). Arpan ka reply A aur B me likha gaya, C tak abhi nahi; Ravi ka "thank you" C
 rahi, use sirf "thank you" dikha.
 
 Pehla seedha raasta: thodi der leader (jahan pehle likha) se hi padhwa do. Par saari read leader pe = leader pe bojh.
-Isliye phir: do pe likho, do se padho. Reply tabhi pura mano jab kam se kam 2 copy ne rakh liya, aur Priya bhi kisi 2 copy
+Isliye phir: do pe likho, do se padho. Reply tabhi poora mano jab kam se kam 2 copy ne rakh liya, aur Priya bhi kisi 2 copy
 se poochhe: C me nahi to A me hai. DB shard karke leader + 3 copy rakhi hon tab bhi yahi. Hamare design me Cassandra hai (koi
 leader nahi), wo ye khud karta hai.
 Instagram pe bhi yahi hota: profile photo update ki, turant refresh kiya to purani photo dikhi, thodi der baad nayi.

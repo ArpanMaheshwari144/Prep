@@ -290,7 +290,7 @@ Bheed bahut hai, wo akela admin nahi sambhal pa raha, to inke liye aur gate khad
 
 **Arpan:** Ticket check zaroori hai, bina ticket talaashi kyun lun, wahin se nikaal dunga. Order maintain karna hai, jaise pehle order phir pay. Scanner atka to ek mat rakho, copy bana ke rakho: 2-3 scanner ek hi room me. Ek kharab to doosre se traffic chalta rahega.
 
-*Technical me:* "2-3 scanner / room" = group me zyada consumer (ek gira to uske partition baaki me bat jaate, rebalance); "pehle ticket phir talaashi" = do topic ki chain (ticket_ok).
+*Technical me:* "2-3 scanner / room" = group me zyada consumer (ek gira to uske partition baaki me bant jaate, rebalance); "pehle ticket phir talaashi" = do topic ki chain (ticket_ok).
 
 
 ████████████████████████████████████████████████

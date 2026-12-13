@@ -131,7 +131,7 @@ Mera ek app hai, ek service hai jiska main per din bill de raha. Kisi bande ne a
 
 **▸ Arpan ka jawab**
 
-Maan le mere paas 5 aadmi khade, har ek bol raha "abhi had me hai, ek aur bhej sakta". Ye app to galat bata rahe. Main inko kahunga: tu chhod, tu mujhe bata, phir main bataunga kitni request hain. Ek server ne bataya 1, doosre ne 2, main count karta rahunga 1 + 2 + 3 + 4. Hisaab-kitaab main apne aap rakhunga.
+Maan le mere paas 5 aadmi khade, har ek bol raha "abhi had me hai, ek aur bhej sakta". Ye sab to galat bata rahe. Main inko kahunga: tu chhod, tu mujhe bata, phir main bataunga kitni request hain. Ek server ne bataya 1, doosre ne 2, main count karta rahunga 1 + 2 + 3 + 4. Hisaab-kitaab main apne aap rakhunga.
 
 *Technical me:* "tu chhod, mujhe bata, hisaab main rakhunga" = central counter (Redis), "1 + 2 + 3 + 4" = har request pe ek hi jagah ginti +1.
 

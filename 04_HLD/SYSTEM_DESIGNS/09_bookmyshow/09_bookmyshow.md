@@ -284,7 +284,7 @@ flowchart TB
 ## 5. Token khatam, parchi baaki (do alag ghadi)
 
 Line me mera number aaya, andar jaane ka token mila jo 10 minute chalega. Maine 8ve minute pe D5 chuni, to D5 pe 5
-minute ki parchi lagi. 10ve minute pe token khatam, par parchi ke 3 minute baaki. Pay kar paunga? Haan. Humne token
+minute ki parchi lagi. 10ve minute pe token khatam, par parchi ke 3 minute baaki. Pay kar paaunga? Haan. Humne token
 diya, wo andar aa gaya, iska matlab wo authenticate ho chuka, ab koi dikkat nahi. Andar aa gaya, to haan bhai, seat
 ruk gayi iske liye. Use utne time me payment karna hai jo uske liye allot hua. Kar diya to theek, nahi to parchi hata
 do, seat agle ki.
@@ -479,7 +479,7 @@ seat turant khuli, D5 Priya ko mili. 12ve
 minute pe event: "Arpan ka paisa kat gaya".
 
 Razorpay kitni der leta, wo hamara design nahi. Hamare haath me itna: Pay dabate hi ek chhotu Razorpay se har kuch
-second poochta rahe, jawab aaye to bata de. Window khatam to seat khul gayi, Priya ne book kar li, ye theek hai. 12-13
+second poochhta rahe, jawab aaye to bata de. Window khatam to seat khul gayi, Priya ne book kar li, ye theek hai. 12-13
 minute pe "paisa kat gaya" aaya, to DB me likho: paisa kata, seat nahi, refund dena hai. UI pe "booking fail, paisa 2-3
 din me wapas". Raat ki sync job saare baaki refund karegi, warna Razorpay ko bolo "lautao".
 
@@ -501,7 +501,7 @@ flowchart LR
 
 ### 6f. Purana PENDING naye SUCCESS ke upar likh gaya (sach ek jagah, haalat sirf aage)
 
-Event aaya SUCCESS, parchi pe likha. 2 second baad chhotu ka purana jawab "PENDING" (SUCCESS se pehle poocha tha, raste
+Event aaya SUCCESS, parchi pe likha. 2 second baad chhotu ka purana jawab "PENDING" (SUCCESS se pehle poochha tha, raste
 me atka tha) pahuncha aur parchi wapas PENDING ho gayi. Sach ek hi jagah ho, mote register (DB) me. Razorpay ka event
 sach hai; jo bhi likhe (event ya chhotu), pehle DB dekhe: SUCCESS hai to purana PENDING phenk de. Parchi pe galat reh gaya to sync
 job DB se utha ke parchi theek kare, ulta kabhi nahi.

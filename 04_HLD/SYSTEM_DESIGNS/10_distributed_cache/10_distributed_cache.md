@@ -265,7 +265,7 @@ laga do, form khaali chhod diya to apne aap gaayab. Har baar TTL se kaam nahi ch
 deta hai.
 **Asli naam:** thodi der wala data, chhota TTL = TTL; baar-baar badalne wale data ke liye sync job. Sync job ke saath bhi ek lamba TTL rakho, taaki job chooke to purana data hamesha ke liye na atke (safety net).
 
-**Teeno ek thaali ke:** TTL (time pe khud mite), delete (hum kaatein), sync job (peeche se update); ek answer nahi.
+**Teeno ek thaili ke:** TTL (time pe khud mite), delete (hum kaatein), sync job (peeche se update); ek answer nahi.
 **Asli naam:** TTL / invalidate / reconciliation job.
 
 **Ek aur jawab (Arpan, round):** LRU se alag hai TTL: Ravi ne DB me naam badla, par cache me abhi bhi purana naam pada hai; thodi der purana dikhega (isliye NFR me "thoda purana chalega"), phir TTL se apne aap hat jaayega, mujhe kuch nahi karna; agli request DB se naya naam laake cache me rakhegi, phir saari request cache pe jaayengi.
@@ -377,7 +377,7 @@ flowchart TB
 
 Priya ki parchi cache me aa gayi, par ek second me lakhon log. Ring pe uski key sirf machine 4 pe. Baaki 9 aaram se,
 akeli machine 4 pe poori bheed, dheemi hote-hote girne lagi. To baaki machine pe baant do. Machine 4 ka replica bana
-do, teen jagah ho gayi, to bheed bat gayi. Ya ring me aur jagah bitha do: machine 8 tu bhi dekh le, machine 9 tu bhi
+do, teen jagah ho gayi, to bheed bant gayi. Ya ring me aur jagah bitha do: machine 8 tu bhi dekh le, machine 9 tu bhi
 dekh le. Jaise bheed zyada ho gayi to ek aur gaadi extra kar lo; ek gaadi me sab nahi aa sakte, to ek-do chhoti gaadi
 kar lo.
 

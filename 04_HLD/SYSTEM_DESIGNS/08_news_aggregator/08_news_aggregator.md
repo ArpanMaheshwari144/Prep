@@ -444,7 +444,7 @@ A-C, B-C, koi bhi do.
 **Asli naam:** do me likho, do se padho = quorum, N=3, W=2, R=2 (W + R > N, isliye jo bhi do padho, kam se kam ek me
 taaza). Redis copies khud ye nahi karti; app do me likhe aur do se padhe (Cassandra jaisa DB ye khud karta).
 
-**Isi pe ek aur misaal (aunty aur teen bande):** Teen bande A, B, C. Khabar sirf A ko di, aunty B se poochh ke chali gayi, B ke paas thi hi nahi. A-B dono ko di to aunty C se poochh gayi. Isliye do me rakho, do se poocho: aunty kisi bhi do se poochhe, ek ke paas jawab zaroor.
+**Isi pe ek aur misaal (aunty aur teen bande):** Teen bande A, B, C. Khabar sirf A ko di, aunty B se poochh ke chali gayi, B ke paas thi hi nahi. A-B dono ko di to aunty C se poochh gayi. Isliye do me rakho, do se poochho: aunty kisi bhi do se poochhe, ek ke paas jawab zaroor.
 **Asli naam:** quorum, 3 me W = 2, R = 2.
 
 ```mermaid

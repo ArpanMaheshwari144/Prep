@@ -200,7 +200,7 @@ TTL alag cheez hai. Sync job tab lagaunga jab cache baar-baar update hota ho (di
 
 *Technical me:* diary = DB, parchi = cache · "parchi se kaat do" = cache DELETE, "DB source of truth" = DB = sach, "banda har baar check kare, farak mila to theek" = background sync (reconciliation) job, "kuch second Ravi dikhe, paisa nahi" = eventual consistency chalegi, "thodi der wala data, chhota TTL" = TTL. Sync job ke saath bhi ek lamba TTL rakho, taaki job chooke to purana data hamesha ke liye na atke (safety net).
 
-**Arpan (teeno ek saath):** Sab ek hi thaali ke chatte-batte hain, ek answer sahi nahi hota. TTL me kuch time baad apne aap delete hota, delete hum khud karte, sync job me hum cache ko update kar rahe; bolne ka tareeka same, bas thoda farak.
+**Arpan (teeno ek saath):** Sab ek hi thaili ke chatte-batte hain, ek answer sahi nahi hota. TTL me kuch time baad apne aap delete hota, delete hum khud karte, sync job me hum cache ko update kar rahe; bolne ka tareeka same, bas thoda farak.
 
 *Technical me:* TTL (samay pe khud mite) / delete (likhte waqt hum kaatein) / sync job (peeche se milaye) = teen raaste, jagah dekh ke chuno.
 
@@ -296,7 +296,7 @@ Range ke andar wala, jaise 500, nahi mila to null de do; null ka kya karna wo us
 
 **▸ Arpan ka jawab**
 
-Baaki machine pe baant de. Machine 4 ka replica bana de, teen jagah ho gayi, to bat gaya. Ya ring me aur jagah bitha de: machine 8 tu bhi dekh le, machine 9 tu bhi dekh le. Jaise bheed zyada ho gayi to ek aur gaadi extra kar lo. Ek gaadi me sab nahi aa sakte, to ek-do chhoti gaadi kar lo.
+Baaki machine pe baant de. Machine 4 ka replica bana de, teen jagah ho gayi, to bant gaya. Ya ring me aur jagah bitha de: machine 8 tu bhi dekh le, machine 9 tu bhi dekh le. Jaise bheed zyada ho gayi to ek aur gaadi extra kar lo. Ek gaadi me sab nahi aa sakte, to ek-do chhoti gaadi kar lo.
 
 *Technical me:* "machine 4 ka replica, 8 aur 9 tu bhi dekh" = hot key ki copies kai machines pe, "ek aur gaadi" = padhne ki bheed copies me bat-ti.
 
