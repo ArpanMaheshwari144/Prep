@@ -1998,7 +1998,7 @@ st.size() = 3 fleet
 > 3 fleet. {10, 8} saath, {5, 3} saath (3 wali raste me 5 ko pakad leti), {0} akeli.
 > ```
 >
-> **MATHS (pattern nahi, pehle se pata):** waqt = (manzil - position) / speed, double me. (10 - 7) / 2 = 1.5 (int me 1 ban jaata).
+> **MATHS (pattern nahi, pehle se pata):** waqt = (manzil - position) / speed. Bhaag me point bhi aa sakta hai (jaise 3 / 2 = 1.5).
 >
 > **▸ CODE KI TARAH CHAL** (manzil ke paas wali gaadi se shuru karke chal)
 >

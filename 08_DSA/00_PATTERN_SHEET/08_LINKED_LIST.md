@@ -760,8 +760,8 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar REMOVE ELEMENTS ka bhai (nakli head wala).
-- wahan nakli head ke peeche bache hue node jode the. Yahan do list me se chhota utha ke jodna hai: nakli head aur tail kahan?
+upar REMOVE ELEMENTS ka bhai.
+- wahan head hatne pe alag `if` (`prev == NULL`) likhna pada tha. Yahan do list me se chhota utha ke jodna hai: pehla node kaun banega, uske liye bhi alag `if` likhoge, ya shuru me ek nakli head rakh loge?
 - ek list khatam ho jaaye aur doosri me bache hon to unka kya? copy pe 1->2->4 aur 1->3->4.
 
 </details>

@@ -816,11 +816,38 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 }
 ```
 
+**Milte-julte (mann ho to):** LC-154 Find Minimum in Rotated Sorted Array II
+
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ROTATED  ────────────</b></p>
 
 <br>
 <br>
+
+████████████████████████████████
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BS ON ANSWER  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Koko Bananas -> Ship Within D Days -> Split Array Largest Sum.**
+> Saancha (tera hi code):
+> ```
+> koko    int low = 1;   int high = *max_element(begin(piles), end(piles));
+>         hours += ceil((double)piles[i] / mid);   return hours <= h;
+>
+> ship    int low = *max_element(begin(weights), end(weights));
+>         int high = accumulate(begin(weights), end(weights), 0);
+>         if (sum + w > mid)   days++;   sum = 0;   return days <= D;
+>
+> split   int low = *max_element(begin(nums), end(nums));
+>         int high = accumulate(begin(nums), end(nums), 0);
+>         if (sum > mid)   count++;   sum = nums[i];   return count <= k;
+> ```
+> Pehla poora samajh; agle me bas dekh "kya badla".
+
+<details><summary>BS ON ANSWER: shell + kyun lagta (koko se) (khol)</summary>
 
 ```
      // array nahi, ANSWER-range pe BS. solve(mid) feasible? -> chhota try (high=mid-1), warna low=mid+1
@@ -862,32 +889,7 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
                                "max" maanga hai -> HAAN pe BADA try (ans = mid, low = mid + 1)  range 1 .. max - min
 ```
 
-**Milte-julte (mann ho to):** LC-154 Find Minimum in Rotated Sorted Array II
-
-
-
-████████████████████████████████
-
-<br>
-
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BS ON ANSWER  ════════</h2>
-
-> [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Koko Bananas -> Ship Within D Days -> Split Array Largest Sum.**
-> Saancha (tera hi code):
-> ```
-> koko    int low = 1;   int high = *max_element(begin(piles), end(piles));
->         hours += ceil((double)piles[i] / mid);   return hours <= h;
->
-> ship    int low = *max_element(begin(weights), end(weights));
->         int high = accumulate(begin(weights), end(weights), 0);
->         if (sum + w > mid)   days++;   sum = 0;   return days <= D;
->
-> split   int low = *max_element(begin(nums), end(nums));
->         int high = accumulate(begin(nums), end(nums), 0);
->         if (sum > mid)   count++;   sum = nums[i];   return count <= k;
-> ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+</details>
 
 ### ▸ KOKO BANANAS (LC-875)
 
