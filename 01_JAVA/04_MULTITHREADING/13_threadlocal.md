@@ -1,5 +1,14 @@
 # ThreadLocal: Har Thread Ka Apna Locker
 
+```
+Koi poochhe to aise bolo:
+ThreadLocal = har thread ka apna locker. Naam ek, par har thread ko sirf apni value dikhti.
+Spring isi se logged-in user (SecurityContextHolder) aur traceId rakhta hai.
+Do trap: pool me remove() bhoole to agle ko purana dikhe; async thread pe locker khaali.
+```
+
+**Arpan (13-Dec):** "ghode ki aankh pe patti jaisa: har thread bas apna dekhta, aas-paas ka kuch nahi. Bank ke locker jaisa, sabko sirf apne locker ka pata."
+
 ## Scene: ek whiteboard pe sab cashier ke customer
 
 Ek hi whiteboard pe sab cashier apne customer ka naam likhte hain. Cashier 1 ne "Arpan" likha, cashier 2 ne usi pe "Rahul"
