@@ -810,20 +810,42 @@ vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA
 
 ### ▸ NEXT SMALLER + PREV GREATER
 
-**SAWAAL** Do function likhne hain (dono VALUE lautayein, na mile to -1, strictly):
+**SAWAAL**
 
-
-```
+Do function likhne hain. Dono VALUE lautayein, na mile to -1 (strictly chhota / bada).
 (A) nextSmaller: har element ke RIGHT me pehla CHHOTA.
-  e.g. [4,5,2,10,8] -> [2, 2, -1, 8, -1]
-  kyun: 4 ke aage pehla chhota 2 · 5 ke aage 2 · 2 se chhota koi nahi · 10 ke aage 8 · 8 aakhri
-
 (B) prevGreater: har element ke LEFT me pehla BADA.
-  e.g. [4,5,2,10,8] -> [-1,-1, 5, -1, 10]
-  kyun: 4 ke peeche kuch nahi · 5 ke peeche 4 chhota -> -1 · 2 ke peeche pehla bada 5 · 10 se bada koi nahi · 8 ke peeche 10
+
+**Example 1 (A: nextSmaller)**
+```
+Input:  nums = [4,5,2,10,8]
+Output: [2, 2, -1, 8, -1]
+Kyun:   4 ke right me pehla chhota 2 · 5 ke right me 2 · 2 se chhota right me koi nahi
+        10 ke right me 8 · 8 aakhri, right me kuch nahi.
 ```
 
-- **aur e.g.** `[1,3,2] -> NS [-1,2,-1], PG [-1,-1,3]` · `[5,4,3] -> NS [4,3,-1], PG [-1,5,4]`
+**Example 2 (B: prevGreater)**
+```
+Input:  nums = [4,5,2,10,8]
+Output: [-1, -1, 5, -1, 10]
+Kyun:   4 ke left me kuch nahi · 5 ke left me sirf 4, chhota -> -1 · 2 ke left me pehla bada 5
+        10 se bada left me koi nahi · 8 ke left me pehla bada 10.
+```
+
+**Example 3**
+```
+Input:  nums = [1,3,2]
+Output: NS [-1, 2, -1],  PG [-1, -1, 3]
+Kyun:   NS: 1 se chhota right me koi nahi · 3 ke right me 2 · 2 aakhri.
+        PG: 1 pehla · 3 ke left me 1 chhota -> -1 · 2 ke left me pehla bada 3.
+```
+
+**Example 4**
+```
+Input:  nums = [5,4,3]
+Output: NS [4, 3, -1],  PG [-1, 5, 4]
+Kyun:   ghatta hua array: har ek ka right wala hi pehla chhota, left wala hi pehla bada.
+```
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
