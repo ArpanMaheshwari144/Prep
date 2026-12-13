@@ -22,6 +22,8 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 - LinkedIn: Kafka kaise chalate (100+ cluster, 7 trillion message roz): https://engineering.linkedin.com/teams/data/data-infrastructure/streams/kafka
 - LinkedIn: Running Kafka at scale: https://engineering.linkedin.com/kafka/running-kafka-scale
 - Canva: queue worker har message ke baad success/fail ginta hai; fail rate set point (unke dashboard pe 5%) se upar to ek saath kam message uthata hai, theek hote hi wapas full speed; 32.5 ghante ke overload me 6.3 crore message hue, DLQ me sirf 22 ("consumer ke neeche wali service down ho to?") (Sep 2026): https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/
+- Slack: pehle job seedha Redis queue me jaate; DB dheemi hui to Redis ki memory bhar gayi, na naya job daal sake na nikaal sake. Ab aage Kafka (durable, bhaari aaye to jama karta), JQRelay Kafka se Redis me rate limit ke hisaab se dheere bharta, zaroorat pe rok bhi de; sabse bhaari din 140 crore job, peak 33,000 job/sec ("queue ki memory bhar jaaye to?") (2017): https://slack.engineering/scaling-slacks-job-queue/
+- StarSling: Render ki maintenance me Valkey (Redis) restart hua, 2 minute me wapas; par worker ka Redis client "failed" state me atak gaya, khud reconnect band, health check hara dikhata raha; jab tak haath se redeploy nahi kiya, 4 ghante 24 minute naye job nahi chale. Seekh: reconnect khud sambhalo, client marne pe naya banao, health check me asli dependency ka PING ("consumer ke neeche wali service gir ke wapas aaye to? health check kya dekhe?") (dev.to pe ek engineer ka likha, StarSling ke CTO ke postmortem pe based, company blog nahi) (Dec 2026): https://dev.to/kashif_manzer/redis-was-back-in-two-minutes-the-workers-never-reconnected-inside-starslings-december-10-outage-22dp
 
 ## 14 Chat
 - Discord: trillions message kaise rakhe (Cassandra se ScyllaDB): https://discord.com/blog/how-discord-stores-trillions-of-messages
@@ -38,6 +40,7 @@ Naya link mile to yahin, apne design ke neeche, ek line me jodo. Sirf company ka
 ## 18 Netflix
 - Open Connect (Netflix ka apna CDN, ISP ke andar dabba): https://openconnect.netflix.com/en/
 - Open Connect overview (PDF, chhota): https://openconnect.netflix.com/Open-Connect-Overview.pdf
+- Netflix model serving: model pehle Java app ke andar JNI se chalta, threads aur memory ke liye app se ladta, scale karna ho to poora app badhao, GPU nahi. Ab alag inference service (Triton), teen tarah ke model ek raaste: classical ML, deep learning, LLM; default remote, bahut halka ya latency wala model hi saath me; network hop sirf ~2 ms p50, ~10 lakh req/sec ("recommendation model kahan aur kaise chalega?") (Dec 2026): https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1
 
 ## 06 Payment
 - Razorpay: UPI payment fail kyun hote: https://razorpay.com/blog/tackling-upi-payment-failures-with-razorpay/
