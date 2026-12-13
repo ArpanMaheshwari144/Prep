@@ -1211,17 +1211,16 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 > ["Hello", "World"]
 > ```
 >
-> **Aankh se dekh:** "HelloWorld" jod diya to todega kaise? "Hel" + "loWorld" bhi to ho sakta.
-> Beech me koi nishaan (jaise `#`) daal diya, par string ke andar hi `#` ho (`"a#b"`) to?
+> **Dekh, lambai kya ban rahi:** "Hello" ki 5, "World" ki bhi 5.
 >
 > **Code ki tarah chal:**
-> - Har string ke aage kuch aisa likh jo string ke andar dekhe bina bata de ki kitne akshar uthane hain.
-> - `"Hello"` ke aage kya likhega? `"World"` ke aage? Poori encoded string copy pe likh, index ke saath.
-> - Ab decode: index 0 se padhna shuru kar. Kab tak padhega, kitne akshar uthayega, phir kahan koodega?
+> - Har string ke aage uski lambai likh, phir `#`, phir string. "Hello" ke aage kya likha? "World" ke aage?
+> - Poori encoded string copy pe likh, index ke saath.
 >
-> **Pattern aaya?** Haan -> seedha code. Nahi -> ye do sawaal copy pe:
-> - Lambai 55 ho to encoded me "55" do akshar hain. Ek-ek digit padh ke number kaise banega?
-> - `"a#b"` ke andar wala `#` tujhe kabhi rokta kyun nahi?
+> **Pattern aaya?** Haan -> seedha code.
+> Nahi -> copy pe `5#Hello5#World` likh ke dekh:
+> - `i` index 0 pe khada hai, `5` padha. `#` tak pahuncha, phir `i` kahan khada hoga?
+> - Wahan se kitne akshar uthayega, aur uske baad `i` kahan koodega?
 >
 > <details><summary>Dry run (Arpan, 13-Dec; copy ke baad khol)</summary>
 >
