@@ -800,10 +800,10 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): neeche ke teeno, har ek ki apni alag trick ──
+#### ── AKELA SAWAAL (koi parivaar nahi): neeche ke chaaron, har ek ki apni alag trick ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 AKELE, har ek ki apni trick.**
+> **Arpan bhai, neeche 4 AKELE, har ek ki apni trick.**
 > Saancha (tera hi code):
 > ```
 > consecutive   if (!st.count(num - 1)) { while (st.count(currNum + 1)) { currNum++;   count++; } }
@@ -813,6 +813,9 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 >
 > disappeared   int index = abs(nums[i]) - 1;   if (nums[index] > 0) nums[index] = -nums[index];
 >               if (nums[i] > 0) ans.push_back(i + 1);
+>
+> encode/decode encoded += to_string(it.size());   encoded += '#';   encoded += it;
+>               while (s[i] != '#') { len = len * 10 + (s[i] - '0');   i++; }   i++;   s.substr(i, len);   i += len;
 > ```
 
 
@@ -1076,6 +1079,90 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 ```
 
 **Milte-julte (mann ho to):** LC-442 Find All Duplicates in an Array · LC-41 First Missing Positive
+
+
+
+████████████████████████████████
+
+### ▸ ENCODE AND DECODE STRINGS (LC-271)
+
+**SAWAAL** Strings ki ek list di hai. Do function likhne hain: `encode` sabko jod ke EK string banaye (taar pe bhejne ke liye), aur `decode` us ek string se wahi list wapas banaye, bilkul waisi. Strings me koi bhi akshar ho sakta hai: `#`, `,`, number, space, khaali string bhi.
+
+- **e.g.** `["Hello","World"] -> encode -> ek string -> decode -> ["Hello","World"]`
+- **kyun:** jodte waqt aisa nishaan chahiye jisse wapas todte waqt pata chale kahan ek string khatam, kahan agli shuru
+- **aur e.g.** `["a#b","#","##"]` · `["",""]` · `[]` · `["12#ab","3"]` (sab wapas waise hi)
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja, copy pe likh.** Ye list:
+>
+> ```
+> ["Hello", "World"]
+> ```
+>
+> **Aankh se dekh:** "HelloWorld" jod diya to todega kaise? "Hel" + "loWorld" bhi to ho sakta.
+> Beech me koi nishaan (jaise `#`) daal diya, par string ke andar hi `#` ho (`"a#b"`) to?
+>
+> **Code ki tarah chal:**
+> - Har string ke aage kuch aisa likh jo string ke andar dekhe bina bata de ki kitne akshar uthane hain.
+> - `"Hello"` ke aage kya likhega? `"World"` ke aage? Poori encoded string copy pe likh, index ke saath.
+> - Ab decode: index 0 se padhna shuru kar. Kab tak padhega, kitne akshar uthayega, phir kahan koodega?
+>
+> **Pattern aaya?** Haan -> seedha code. Nahi -> ye do sawaal copy pe:
+> - Lambai 55 ho to encoded me "55" do akshar hain. Ek-ek digit padh ke number kaise banega?
+> - `"a#b"` ke andar wala `#` tujhe kabhi rokta kyun nahi?
+>
+> <details><summary>Dry run (Arpan, 13-Dec; copy ke baad khol)</summary>
+>
+> ```
+> encode: "Hello" -> "5#Hello",  "World" -> "5#World"  =>  "5#Hello5#World"
+>
+> index:  0 1 2 3 4 5 6 7 8 9 10 11 12 13
+> char :  5 # H e l l o 5 # W o  r  l  d
+>
+> i=0: '5' -> len = 0*10 + 5 = 5;  i=1 pe '#' -> ruko, i++ -> i=2
+>      substr(2, 5) = "Hello";  i = 2 + 5 = 7
+> i=7: '5' -> len = 5;  i=8 pe '#' -> i=9
+>      substr(9, 5) = "World";  i = 9 + 5 = 14 = size -> khatam
+>
+> do digit: "55#..."  '5' -> len 5,  '5' -> 5*10 + 5 = 55,  '#' -> ruko
+> andar '#': "a#b" -> "3#a#b"; '#' sirf lambai ke baad dhoondha, phir seedha 3 akshar utha liye
+> ```
+>
+> </details>
+
+**CODE**
+```cpp
+string encode(vector<string> &strs) {
+    string encoded;
+    for (auto &it : strs) {
+        encoded += to_string(it.size());    // lambai pehle: "5"
+        encoded += '#';                     // lambai khatam ka nishaan
+        encoded += it;                      // phir asli string: "Hello"  =>  "5#Hello"
+    }
+    return encoded;
+}
+
+vector<string> decode(string s) {
+    vector<string> ans;
+    int i = 0;
+    while (i < s.size()) {
+        int len = 0;
+        while (s[i] != '#') {               // '#' tak saare digit = lambai
+            len = len * 10 + (s[i] - '0');  // ★ "55": 5, phir 5*10 + 5 = 55 (ek-ek digit jod ke)
+            i++;
+        }
+        i++;                                // '#' ko chhodo, ab asli string shuru
+        string temp = s.substr(i, len);     // ★ seedha len akshar utha lo; andar '#' ho to bhi koi farak nahi
+        ans.push_back(temp);                //   e.g. "3#a#b": len 3 -> "a#b", andar wala '#' kabhi dekha hi nahi
+        i += len;                           // agli string ki lambai pe koodo
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-443 String Compression
 
 
 
