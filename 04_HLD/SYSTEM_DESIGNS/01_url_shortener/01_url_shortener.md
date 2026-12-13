@@ -95,6 +95,12 @@ DB      Postgres -> had paar to DynamoDB -> likhai bahut to Cassandra (JSON hona
 
 **Asli naam:** scope sawaal = malicious URL check (poochho) · read : write ratio poochho · Postgres JSONB · data / likhai badhne pe hi DB badlo (Postgres -> DynamoDB -> Cassandra), shuru me nahi.
 
+**Padhna ya likhna, kaun bhaari? (Arpan, 13-Dec round):** Yahan dono barabar bhaari. Likhna bhaari, kyunki link kabhi ghatenge nahi: link expire bhi nahi kar sakte, kya pata kab kisi ko chahiye, to data hamesha badhta rahega. Padhna bhaari, kyunki koi link viral hua to us pe pelam pel log. Likhai ke liye Cassandra, padhai ki bheed ke liye Redis / local cache (kadam 11).
+
+**Do DB (Arpan, 13-Dec round):** System itna bada ho gaya to DB tod do. Link wali cheez (token -> lamba link) Cassandra me; user ki jaankari (kitne link banaye, kitne token use kiye) ek SQL DB (Postgres) me, jo rate limit me bhi kaam aaye (kadam 13).
+
+**Asli naam:** write-heavy (data kabhi nahi ghatta) + read-heavy (hot / viral link) · links Cassandra me, user metadata / quota Postgres me (polyglot persistence).
+
 ```
 API     POST  lamba URL          -> chhota token
         GET   /{token}           -> 302, lamba URL pe bhejo
@@ -274,6 +280,12 @@ nahi kahan gaya. Aur tab tak logon ko purani information de sakte hain, baad me 
 **Asli naam:** ladke ki timeline, nahi aaya to agla = lock TTL (umar khatam to lock khulta, agla le leta), purani
 information do, baad me update = soft / hard TTL (soft nikla to purana turant do, peeche se naya lao).
 
+**Ek aur jawab (Arpan, 13-Dec round):** Ek chhotu ki jagah 2-3 chhotu bhejo. Phir bhi gira to bheed me se ek aadmi utha ke
+bhejo. Par 5-6 ek saath gire to dikkat chhotu me nahi: pehle dekho DB / server theek chal rahe ya nahi. Wahan dikkat hai to
+ye outage hai: traffic roko, investigate karo, wo alag cheez hai.
+**Asli naam:** thodi redundancy (ek se zyada fetch), lock ki umar khatam to agla fetch kare, kai fail = DB / server health
+check, phir outage handling (circuit breaker / traffic roko).
+
 ```mermaid
 flowchart TB
     L["Ladka raste me gira,<br/>kabhi wapas nahi aayega<br/>(single flight)"]:::bad
@@ -348,6 +360,9 @@ isliye almariyan gol chakkar me; hash jahan gire, uske sabse paas wali almari.
 
 **Isi pe ek aur misaal (toofan me paas wala shelter):** Gaadi chala raha hoon, toofan aaya, to sabse paas wala shelter dhoondhunga. Waise hi token ring pe ghoom ke sabse paas wali almari me jaata hai. 10vi almari aayi to sirf uske aas-paas ke token hilte hain, saari almari dobara nahi baantni padti.
 **Asli naam:** consistent hashing, sirf pados ki keys move.
+
+**Isi pe ek aur misaal (10 logon ki chain, Arpan 13-Dec round):** 10 log haath pakad ke gol chain banaye khade hain. 10ve aur 1st ke beech ek naya aadmi aaya, to bas wo do log haath chhodte hain, naya beech me jud jaata hai, poori chain disturb nahi hoti. Waise hi nayi machine E ko D aur A ke beech lagaya to sirf wahi do hilti hain; naya link B aur C ke beech gira to chupchaap wahin baith jaata hai.
+**Asli naam:** hash ring, nayi node aane pe sirf pados ki keys move.
 
 ```mermaid
 flowchart TB
@@ -502,6 +517,11 @@ flowchart TB
 IPL ki bheed me baaki logon ke link na atkein.
 Ye consistent hashing nahi: link badal nahi raha, bas Redis ki copiyan ek ring me, aas-paas koi gira to agli copy pe.
 **Asli naam:** hot key isolation, hot key replicas.
+
+**Isi pe ek aur misaal (bank ke bahar RBI ka notice, Arpan 13-Dec round):** RBI ka notice aaya, sabko pata chala "bank jaake
+padh lo". Jahan 100 log hone the wahan laakhon aa gaye, bank chhota sa, aur notice badal hi nahi raha. Bank manager main
+notice ki 10-15 copy bank ke bahar deewar pe chipka dunga, asli copy andar. Log gate pe hi padh ke chale jaayenge.
+**Asli naam:** local cache / server cache (Redis tak bhi mat aane do); link badalta nahi (immutable), isliye copy safe.
 
 ## 12. Dhokhe wala pata, log phone se seedha (token radd + phone me likhne mat do)
 

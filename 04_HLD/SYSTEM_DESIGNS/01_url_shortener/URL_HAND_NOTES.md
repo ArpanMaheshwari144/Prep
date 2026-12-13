@@ -96,6 +96,12 @@ DB      Postgres -> had paar to DynamoDB -> likhai bahut to Cassandra (JSON hona
 
 *Technical me:* scope sawaal = malicious URL check (poochho) · read : write ratio poochho · Postgres JSONB · data / likhai badhne pe hi DB badlo (Postgres -> DynamoDB -> Cassandra), shuru me nahi.
 
+**Padhna ya likhna, kaun bhaari? (Arpan, 13-Dec round):** Yahan dono barabar bhaari hain. Likhna bhaari, kyunki link kabhi ghatenge nahi: ek saal baad link expire bhi nahi kar sakte, kya pata kab kisi ko chahiye, to data hamesha badhta rahega. Padhna bhaari, kyunki koi link viral ho gaya to us pe pelam pel log aayenge. Likhai ke liye Cassandra, padhai ki bheed ke liye Redis / local cache (kadam 11).
+
+**Do DB (Arpan, 13-Dec round):** System itna bada ho gaya to DB tod dunga. Link wali cheez (token -> lamba link) Cassandra me. Ek aur SQL DB (Postgres) me user ki jaankari: kitne link banaye, kitne token use kar liye. Ye rate limit me bhi kaam aayegi, koi script se zyada link na bana de (kadam 13).
+
+*Technical me:* "dono bhaari" = write-heavy (data kabhi nahi ghatta) + read-heavy (hot / viral link) · "do DB" = links Cassandra me, user metadata / quota Postgres me (polyglot persistence).
+
 ```
 API     POST  lamba URL          -> chhota token
         GET   /{token}           -> 302, lamba URL pe bhejo
@@ -208,6 +214,12 @@ Yahan thoda decision lena padega. Yahan hum purani information de sakte hain, un
 
 *Technical me:* ladka = wo ek request jo DB se laati (single flight), mota register = DB · "ladke ki timeline, nahi aaya to agla" = lock TTL (umar khatam to lock khulta), "purani information do, baad me update" = soft / hard TTL.
 
+**▸ Arpan ka jawab (13-Dec round)**
+
+**Arpan:** Sabse pehle to ek chhotu ki jagah 2-3 chhotu bhejna pasand karunga, koi dikkat nahi. Phir bhi chhotu raaste me gir gaya to bheed me se ek aadmi uthaunga: bhai tu ja, mera wala pata nahi kahan gaya. Par agar 5-6 ek saath gir gaye, to dikkat chhotu me nahi; pehle dekhunga DB theek chal raha, server theek chal raha (iske tool hote hain). Wahan dikkat hai to ye outage hai: traffic rokna padega, investigate karna padega, wo alag cheez hai.
+
+*Technical me:* "2-3 chhotu" = ek se zyada fetch ki ijazat (thodi redundancy), "bheed se ek aadmi" = lock ki umar khatam to agla request fetch kare, "5-6 ek saath gire" = DB / server health check, phir outage handling (circuit breaker / traffic roko).
+
 
 ████████████████████████████████████████████████
 
@@ -267,6 +279,12 @@ Ab Punjab ke log Punjab ke register pe, Delhi ke Delhi me, UP ke UP me; dhoondhn
 **Arpan:** Gaadi chala raha hoon, toofan aaya, to sabse paas wala shelter dhoondhunga. Waise hi token ring pe ghoom ke sabse paas wali almari me jaata hai. 10vi almari aayi to sirf uske aas-paas ke token hilte hain, saari almari dobara nahi baantni padti.
 
 *Technical me:* consistent hashing, sirf pados ki keys move.
+
+**▸ Arpan ki ek aur misaal (10 logon ki chain, 13-Dec round)**
+
+**Arpan:** Mod se bantoge to har nayi machine pe phir se mod, phir sab dobara dekhna; data to badhta hi rahega, kitni baar karoge. Isliye machine ko gol chakkar me bitha do (A, B, C, D). Jaise 10 log haath pakad ke chain banaye khade hain: 10ve aur 1st ke beech ek naya aadmi aaya, to bas wo do log haath chhodte hain, naya beech me jud jaata hai, poori chain disturb nahi hoti. Waise hi E ko D aur A ke beech lagaya to sirf wahi do machine hilti hain. Aur naya link B aur C ke beech gira to chupchaap wahin baith jaata hai.
+
+*Technical me:* "gol chakkar" = hash ring, "sirf do log hilte" = nayi node aane pe sirf pados ki keys move.
 
 **▸ Maan lo Ravi ne Delhi me link banaya, Delhi ke register me gaya. Mumbai wala dost kholta hai; counter ke paas bas token aB3x9. Use kaise pata Delhi ke register me jaana hai?**
 
@@ -405,6 +423,12 @@ Ye consistent hashing nahi hai, isliye uska yahan koi matlab nahi: link update n
 Main bas Redis ki copiyan ek ring me rakhta hoon: ek copy yahan, ek yahan, ek yahan; aas-paas koi gira to agli copy pe aake information pass on kar dega.
 
 *Technical me:* "server ke paas" = local cache, "us link ka alag dabba" = hot key isolation (alag Redis / alag pool, baaki link na atkein), "1-2 copy" = hot key replicas, "copiyan ring me, gira to agli copy" = replicas ring pe (failover agli copy pe), consistent hashing nahi.
+
+**▸ Arpan ki ek aur misaal (bank ke bahar RBI ka notice, 13-Dec round)**
+
+**Arpan:** RBI ka ek notice aaya. 3-4 customer aaye, unhe bataya ki bank me aake padh lo; unhone sabko bata diya "bank jaake padh lo". Jahan 100 log hone chahiye the, wahan laakhon log aa gaye, bank chhota sa. Chhote register me likh bhi diya, phir bhi sab andar hi aa rahe, aur information badal hi nahi rahi. To bank manager main kya karunga: notice ki 10-15 copy bank ke bahar deewar pe chipka dunga, asli copy andar. Log gate pe hi padh ke chale jaayenge, andar bekaar bheed nahi.
+
+*Technical me:* "bahar deewar pe copy" = local cache / server cache (Redis tak bhi mat aane do), "notice badalta nahi" = link immutable, isliye copy rakhna safe.
 
 
 ████████████████████████████████████████████████
