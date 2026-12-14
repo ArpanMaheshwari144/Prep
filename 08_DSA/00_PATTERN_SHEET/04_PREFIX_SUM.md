@@ -9,7 +9,7 @@
 >
 > **Yaad hai?** Aaj (14-Dec) Product Except Self ka redo: left wala guna aur right wala guna, wahi prefix ka hi roop hai.
 
-**Is file ke upar:** KAB · milte-julte · map me pehle 0
+**Is file ke upar:** KAB · milte-julte (map me pehle 0 = PREFIX + MAP parivaar ke box me)
 
 <br>
 
@@ -18,17 +18,6 @@
 
 **★ MILTE-JULTE** (max sum vs count sum == K): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.
 
-<br>
-
-> [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - Sabse pehle map me kya rakhna hai: nums = [3], K = 3. Map ka dabba aur sum ka dabba bana, map bilkul khaali se shuru kar, aur dry run kar: sum 3 hua, sum - K map me mila? Count kitna aaya, aur [3] khud K hai ya nahi? Ab map me pehle se 0 ek baar likh ke chala, aur dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> **★ EDGE (prefix + hashmap, sum == K):** map[0] = 1 se SHURU karo. [3], K=3: bina iske poora-array wala case chhoot jaata.
->
-> </details>
 
 
 
@@ -415,6 +404,8 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 > ```
 >
 > Yaad aaya? Divisible me partner `rem` hi kyun, `rem - k` jaisa kuch kyun nahi?
+>
+> Copy pe likh (`mp[0] = 1` kyun): nums = [3], K = 3. Map bilkul khaali se shuru kar: sum 3 hua, partner map me mila? [3] khud K hai ya nahi? Ab map me pehle se 0 ek baar likh ke chala.
 
 ### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)
 
