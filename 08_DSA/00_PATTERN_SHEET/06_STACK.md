@@ -1303,8 +1303,10 @@ int largestRectangleArea(vector<int> &heights) {
     int ans = INT_MIN;                      // INT_MIN: pehla area bhi max me aaye (0 bhi chalega)
     for (int i = 0; i < n; i++) {           // har bar pe khade ho: wahi is rectangle ki height
         int width = ns[i] - ps[i] - 1;      // ★ bars ps+1 .. ns-1; stopper khud andar nahi
-                                            // e.g. [2,1,2], beech wala 1: ns = 3, ps = -1 = dono DEEWAR (khamba nahi)
-                                            //      beech me 0, 1, 2 = 3 - (-1) - 1 = 3; sirf ns - ps = 4 = ek deewar bhi gin li
+                                            // e.g. [2,1,2], beech wala 1:
+                                            //   ns = 3, ps = -1 = dono DEEWAR (yahan rukna, ginna nahi)
+                                            //   beech me index 0, 1, 2 = 3 = 3 - (-1) - 1
+                                            //   sirf 3 - (-1) = 4 -> ek extra gin liya
         ans = max(ans, heights[i] * width); // heights[i] : range me ye bar sabse chhota
     }
     return ans;
