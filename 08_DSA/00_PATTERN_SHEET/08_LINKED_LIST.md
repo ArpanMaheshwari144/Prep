@@ -106,7 +106,7 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 >
 > Copy pe likh: `1 -> 2 -> 3 -> 4 -> 5` aur `1 -> 2 -> 3 -> 4`. Dono pe slow kahan ruka? (even me beech ke do me kaunsa?)
 
-### ▸ MIDDLE OF LIST (LC-876)
+### ▸ MIDDLE OF THE LINKED LIST (LC-876)
 
 **SAWAAL**
 
@@ -200,7 +200,7 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 
 <br>
 
-### ▸ DETECT CYCLE (LC-141)
+### ▸ LINKED LIST CYCLE (LC-141)
 
 **SAWAAL**
 
@@ -458,7 +458,7 @@ ListNode *detectCycle(ListNode *head) {
 
 <br>
 
-### ▸ FIND DUPLICATE NUMBER (LC-287)
+### ▸ FIND THE DUPLICATE NUMBER (LC-287)
 
 **SAWAAL**
 
@@ -569,7 +569,7 @@ int findDuplicate(vector<int> &nums) {
 
 <br>
 
-### ▸ PALINDROME LL (LC-234)
+### ▸ PALINDROME LINKED LIST (LC-234)
 
 **SAWAAL**
 
@@ -704,7 +704,7 @@ bool isPalindrome(Node *head) {
 > ```
 > Copy pe likh: `1 -> 2 -> 3 -> 4 -> 5`, n = 2. Fast ko 2 aage bhej, phir dono chala. Slow kahan ruka, aur kaunsa node hata?
 
-### ▸ REMOVE NTH FROM END (LC-19)
+### ▸ REMOVE NTH NODE FROM END OF LIST (LC-19)
 
 **SAWAAL**
 
@@ -830,7 +830,7 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 > ```
 > Copy pe likh: `7 -> 7 -> 2 -> 7`, val = 7. Har kadam pe prev aur head kahan hain?
 
-### ▸ REMOVE ELEMENTS (LC-203)
+### ▸ REMOVE LINKED LIST ELEMENTS (LC-203)
 
 **SAWAAL**
 
@@ -955,7 +955,7 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 > bache hue jodo, phir  return dummy->next;
 > ```
 
-### ▸ MERGE TWO SORTED (LC-21)
+### ▸ MERGE TWO SORTED LISTS (LC-21)
 
 **SAWAAL**
 

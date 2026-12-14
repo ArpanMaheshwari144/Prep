@@ -30,7 +30,7 @@
 > ans = max(ans, prices[i] - minSoFar);              (aaj becho)
 > ```
 
-### ▸ BUY/SELL STOCK (LC-121)
+### ▸ BEST TIME TO BUY AND SELL STOCK (LC-121)
 
 **SAWAAL**
 
@@ -167,7 +167,7 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 > ```
 > Copy pe likh: `[-1]`. Reset pehle kiya to jawab kya aata?
 
-### ▸ MAX SUBARRAY SUM (LC-53)
+### ▸ MAXIMUM SUBARRAY (LC-53)
 
 **SAWAAL**
 
@@ -306,7 +306,7 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 >
 > Copy pe likh: `[2, -5, -2]` pe Max Product. Har i pe mini, maxi kya? -2 aate hi kaun bada bana?
 
-### ▸ MAX PRODUCT SUBARRAY (LC-152)
+### ▸ MAXIMUM PRODUCT SUBARRAY (LC-152)
 
 **SAWAAL**
 
@@ -439,7 +439,7 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
 
 <br>
 
-### ▸ MAX ABSOLUTE SUM (LC-1749)
+### ▸ MAXIMUM ABSOLUTE SUM OF ANY SUBARRAY (LC-1749)
 
 **SAWAAL**
 
@@ -566,7 +566,7 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 
 <br>
 
-### ▸ MAX SUM CIRCULAR SUBARRAY (LC-918)
+### ▸ MAXIMUM SUM CIRCULAR SUBARRAY (LC-918)
 
 **SAWAAL**
 

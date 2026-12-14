@@ -165,7 +165,7 @@ void moveZeroes(vector<int> &nums) {
 
 <br>
 
-### ▸ REMOVE DUP (SORTED) (LC-26)
+### ▸ REMOVE DUPLICATES FROM SORTED ARRAY (LC-26)
 
 **SAWAAL**
 
@@ -817,7 +817,7 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 
 <br>
 
-### ▸ REVERSE VOWELS (LC-345)
+### ▸ REVERSE VOWELS OF A STRING (LC-345)
 
 **SAWAAL**
 
@@ -948,7 +948,7 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: LEFT / RIGHT BY-VALUE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Container With Most Water (LC-11) -> Two Sum II (LC-167) -> Sum of Square Numbers (LC-633) -> 3Sum (LC-15).**
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Container With Most Water (LC-11) -> Two Sum II - Input Array Is Sorted (LC-167) -> Sum of Square Numbers (LC-633) -> 3Sum (LC-15).**
 >
 > Dhaancha (chaaron me same, tera hi code): dono kinaaron se, VALUE dekh ke ek ko andar
 > ```
@@ -975,7 +975,7 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 >         high--;
 >
 >
-> Two Sum II (LC-167)                                <- array pehle se SORTED
+> Two Sum II - Input Array Is Sorted (LC-167)                                <- array pehle se SORTED
 >     if (nums[left] + nums[right] == target)
 >         return {left + 1, right + 1};              (1 se ginti)
 >     else if (nums[left] + nums[right] < target)
@@ -1002,7 +1002,7 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 >     }
 > ```
 
-### ▸ CONTAINER MOST WATER (LC-11)
+### ▸ CONTAINER WITH MOST WATER (LC-11)
 
 **SAWAAL**
 
@@ -1129,7 +1129,7 @@ int maxArea(vector<int> &height) {
 
 <br>
 
-### ▸ TWO SUM II (SORTED) (LC-167)
+### ▸ TWO SUM II - INPUT ARRAY IS SORTED (LC-167)
 
 **SAWAAL**
 
@@ -1528,7 +1528,7 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 >     Yaad aaya? loop khatam, par kisi ek ke number abhi BACHE ho sakte. Unka kya?
 > ```
 
-### ▸ SQUARES OF SORTED ARR (LC-977)
+### ▸ SQUARES OF A SORTED ARRAY (LC-977)
 
 **SAWAAL**
 
@@ -1783,7 +1783,7 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 > 2 mila  ->  high se swap,  sirf high--          (mid WAHIN: high se aaya number abhi dekha nahi)
 > ```
 
-### ▸ SORT COLORS (0,1,2) (LC-75)
+### ▸ SORT COLORS (LC-75)
 
 **SAWAAL**
 

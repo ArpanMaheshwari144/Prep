@@ -134,7 +134,7 @@
 >                   mp.erase(fruits[i]);             (warna size jhooth bolega)
 >
 >
-> Longest Substring with At Most K Distinct (LC-340)     <- Fruit wala hi, bas
+> Longest Substring with At Most K Distinct Characters (LC-340)     <- Fruit wala hi, bas
 >     kharab :  mp.size() > k                        (2 ki jagah k)
 >
 >
@@ -638,7 +638,7 @@ int totalFruit(vector<int> &fruits) {
 
 <br>
 
-### ▸ LONGEST SUBSTRING WITH AT MOST K DISTINCT (LC-340)
+### ▸ LONGEST SUBSTRING WITH AT MOST K DISTINCT CHARACTERS (LC-340)
 **SAWAAL**
 
 Sabse lambi substring jisme zyada se zyada k alag char.
@@ -1177,7 +1177,7 @@ int minSubArrayLen(int target, vector<int> &nums) {
 >     }
 >
 >
-> Maximum Points from Cards (LC-1423)                <- upar wala, bas ULTA socho
+> Maximum Points You Can Obtain from Cards (LC-1423)                <- upar wala, bas ULTA socho
 >     kinaaron se k uthaye  =  beech ki (n - k) wali patti CHHOD di
 >     minSumK(nums, n - k);                          (upar wala, max ki jagah MIN)
 >     return Total - minSum;
@@ -1287,7 +1287,7 @@ int maxSumK(vector<int> &nums, int k) {
 
 <br>
 
-### ▸ MAXIMUM POINTS FROM CARDS (LC-1423)
+### ▸ MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (LC-1423)
 **SAWAAL**
 
 Dono kinaron se kul k card lo, sum sabse bada.
@@ -1746,7 +1746,7 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 >     }
 >
 >
-> Number of Substrings Containing All Three (LC-1358)    <- upar wala, bas
+> Number of Substrings Containing All Three Characters (LC-1358)    <- upar wala, bas
 >     t = "abc"
 >     while (count == 0) ke andar record NAHI
 >     while ke BAAD:  ans += i;                      (i se pehle ke saare shuru = sahi)
@@ -1868,7 +1868,7 @@ string minWindow(string s, string t) {
 
 <br>
 
-### ▸ NUMBER OF SUBSTRINGS CONTAINING ALL THREE (a, b, c) (LC-1358)
+### ▸ NUMBER OF SUBSTRINGS CONTAINING ALL THREE CHARACTERS (LC-1358)
 **SAWAAL**
 
 Kitne substring jinme a, b, c teeno.

@@ -696,7 +696,7 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 >
 > Yaad aaya? Longest me `mp[sum] = i` har baar kyun nahi likhte, sirf pehli baar kyun?
 
-### ▸ SUBARRAY SUM = K (LC-560)
+### ▸ SUBARRAY SUM EQUALS K (LC-560)
 
 **SAWAAL**
 
@@ -1123,7 +1123,7 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 >     }
 > ```
 
-### ▸ LONGEST CONSECUTIVE SEQ (LC-128)
+### ▸ LONGEST CONSECUTIVE SEQUENCE (LC-128)
 
 **SAWAAL**
 
@@ -1388,7 +1388,7 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 >                   ans.push_back(i + 1);            (jis ghar pe nishaan nahi = gayab)
 > ```
 
-### ▸ FIND DISAPPEARED NUMBERS (LC-448)
+### ▸ FIND ALL NUMBERS DISAPPEARED IN AN ARRAY (LC-448)
 
 **SAWAAL**
 

@@ -63,7 +63,7 @@
 >
 > Yaad aaya? `left[i] = prod` aur `prod *= nums[i]` ki jagah badal do to `left[i]` me kya ghus jaata?
 
-### ▸ PIVOT INDEX (LC-724)
+### ▸ FIND PIVOT INDEX (LC-724)
 
 **SAWAAL**
 
@@ -166,7 +166,7 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 
 <br>
 
-### ▸ PRODUCT EXCEPT SELF (LC-238)
+### ▸ PRODUCT OF ARRAY EXCEPT SELF (LC-238)
 
 **SAWAAL**
 
@@ -299,7 +299,7 @@ vector<int> productExceptSelf(vector<int> &nums) {
 > maxi = max(maxi, sum);
 > ```
 
-### ▸ HIGHEST ALTITUDE (LC-1732)
+### ▸ FIND THE HIGHEST ALTITUDE (LC-1732)
 
 **SAWAAL**
 
@@ -826,7 +826,7 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 > i = 1 se n tak:  cummSum += diff[i];   ans.push_back(cummSum);
 > ```
 
-### ▸ CORPORATE FLIGHT BOOKINGS / RANGE UPDATE (LC-1109)
+### ▸ CORPORATE FLIGHT BOOKINGS (LC-1109)
 
 **SAWAAL**
 

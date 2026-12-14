@@ -60,7 +60,7 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BASIC / BOUNDARY  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Binary Search (LC-704) -> Search Insert Position (LC-35) -> Find First and Last Position (LC-34) -> Lower / Upper Bound (C++ STL) -> Time Based Key-Value Store (LC-981).**
+> **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Binary Search (LC-704) -> Search Insert Position (LC-35) -> Find First and Last Position of Element in Sorted Array (LC-34) -> Lower / Upper Bound (C++ STL) -> Time Based Key-Value Store (LC-981).**
 >
 > Dhaancha = Binary Search (tera hi code):
 > ```
@@ -83,7 +83,7 @@
 >     return -1  ki jagah  return low;               (na mila to low = baithne ki jagah)
 >
 >
-> Find First and Last Position (LC-34)               <- upar wala DO baar, mila to RUKO MAT
+> Find First and Last Position of Element in Sorted Array (LC-34)               <- upar wala DO baar, mila to RUKO MAT
 >     pehla:   mila  ->  ans[0] = mid;   high = mid - 1;     (aur LEFT dhoondho)
 >     doosra:  mila  ->  ans[1] = mid;   low = mid + 1;      (aur RIGHT dhoondho)
 >
@@ -327,7 +327,7 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
 
 <br>
 
-### ▸ FIRST & LAST POSITION (LC-34)
+### ▸ FIND FIRST AND LAST POSITION OF ELEMENT IN SORTED ARRAY (LC-34)
 
 **SAWAAL**
 
@@ -797,7 +797,7 @@ public:
 >     return nums[low];
 > ```
 
-### ▸ SEARCH IN ROTATED (LC-33)
+### ▸ SEARCH IN ROTATED SORTED ARRAY (LC-33)
 
 **SAWAAL**
 
@@ -923,7 +923,7 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 
 <br>
 
-### ▸ FIND MIN IN ROTATED (LC-153)
+### ▸ FIND MINIMUM IN ROTATED SORTED ARRAY (LC-153)
 
 **SAWAAL**
 
@@ -1112,7 +1112,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 | ship | capacity C se D din me ho gaya | C se badi har capacity se bhi hoga |
 | split | sabse bada tukda <= X rakh ke k tukde ban gaye | X se bade har X pe bhi banenge |
 
-### ▸ KOKO BANANAS (LC-875)
+### ▸ KOKO EATING BANANAS (LC-875)
 
 **SAWAAL** piles[] me kelon ke dher hain aur h ghante hain. Koko har ghante ek dher se k kele khaati hai (dher me kam bache hon to bas wahi). Saare kele h ghante me khatam karne ke liye sabse kam speed k kitni chahiye, wo lautao.
 
@@ -1227,7 +1227,7 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 <br>
 
-### ▸ SHIP WITHIN D DAYS (LC-1011)
+### ▸ CAPACITY TO SHIP PACKAGES WITHIN D DAYS (LC-1011)
 
 **SAWAAL** weights[] me packet ka wazan diya hai. Inhe isi kram me D din me bhejna hai, aur ek din ka kul wazan jahaaz ki capacity se zyada nahi ho sakta. Sabse kam capacity kitni chahiye, wo lautao.
 
@@ -1655,7 +1655,7 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 >             warna                        ->  low = mid + 1;
 > ```
 
-### ▸ SINGLE ELEMENT IN SORTED ARRAY (LC-540)
+### ▸ SINGLE ELEMENT IN A SORTED ARRAY (LC-540)
 
 **SAWAAL** Ek SORTED array me har number theek do baar aata hai, sirf ek number akela (ek baar) hai. Wo akela number lautao. O(log n) me.
 
@@ -1811,7 +1811,7 @@ int singleNonDuplicate(vector<int> &nums) {
 > matrix[mid / col][mid % col]                       (line ka index -> row, col; COL se bhaag)
 > ```
 
-### ▸ SEARCH 2D MATRIX (LC-74)
+### ▸ SEARCH A 2D MATRIX (LC-74)
 
 **SAWAAL** Ek matrix di hai jiski har row sorted hai, aur har row ka pehla number pichhli row ke aakhri number se bada hai (matlab poori matrix ek lambi sorted line hai). Batao target matrix me hai ya nahi, true ya false.
 
@@ -1957,7 +1957,7 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 > x1 > x4  ->  high = Px - 1;   warna  low = Px + 1;
 > ```
 
-### ▸ MEDIAN OF 2 SORTED ARRAYS (LC-4, Hard)
+### ▸ MEDIAN OF TWO SORTED ARRAYS (LC-4, Hard)
 
 **SAWAAL** Do SORTED array A aur B diye hain. Dono ko milake jo poora sorted array banega, uska median lautao. Kul number odd hon to beech wala, even hon to beech ke do ka average. O(log) me karna hai.
 

@@ -227,7 +227,7 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 > return 1 + max(left, right);
 > ```
 
-### ▸ MAX DEPTH (LC-104)
+### ▸ MAXIMUM DEPTH OF BINARY TREE (LC-104)
 
 **SAWAAL**
 
@@ -347,7 +347,7 @@ int maxDepth(TreeNode *root) {
 > swap(root->left, root->right);
 > ```
 
-### ▸ INVERT TREE (LC-226)
+### ▸ INVERT BINARY TREE (LC-226)
 
 **SAWAAL**
 
@@ -925,7 +925,7 @@ bool isSymmetric(TreeNode *root) {
 >
 > Copy pe likh: `-10, 9, 20, null, null, 15, 7` pe Max Path Sum. 20 wale node pe maxSum kya bana, aur upar kya gaya?
 
-### ▸ DIAMETER (LC-543)
+### ▸ DIAMETER OF BINARY TREE (LC-543)
 
 **SAWAAL**
 
@@ -1086,7 +1086,7 @@ int diameterOfBinaryTree(TreeNode *root) {
 
 <br>
 
-### ▸ MAX PATH SUM (LC-124, Hard)
+### ▸ BINARY TREE MAXIMUM PATH SUM (LC-124, Hard)
 
 **SAWAAL**
 
@@ -1253,7 +1253,7 @@ int maxPathSum(TreeNode *root) {
 
 <br>
 
-### ▸ BALANCED TREE (LC-110)
+### ▸ BALANCED BINARY TREE (LC-110)
 
 **SAWAAL**
 
@@ -1420,7 +1420,7 @@ bool isBalanced(TreeNode *root) {
 > ```
 > Copy pe likh: preorder `3, 9, 20, 15, 7`, inorder `9, 3, 15, 20, 7`. 3 ka pivot kahan, left me kaun gaya?
 
-### ▸ BUILD TREE from PREORDER + INORDER (LC-105)
+### ▸ CONSTRUCT BINARY TREE FROM PREORDER AND INORDER TRAVERSAL (LC-105)
 
 **SAWAAL**
 
@@ -1596,7 +1596,7 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 > return root;                                       (dono taraf se aaya = ye LCA)
 > ```
 
-### ▸ LCA -- Lowest Common Ancestor (LC-236)
+### ▸ LOWEST COMMON ANCESTOR OF A BINARY TREE (LC-236)
 
 **SAWAAL**
 
@@ -1915,7 +1915,7 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 >
 > Copy pe likh: `3, 9, 20, null, null, 15, 7` ka ped. Har level pe sz kitna, aur right view me kaun aaya?
 
-### ▸ LEVEL ORDER (LC-102)
+### ▸ BINARY TREE LEVEL ORDER TRAVERSAL (LC-102)
 
 **SAWAAL**
 
@@ -2054,7 +2054,7 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 
 <br>
 
-### ▸ RIGHT SIDE VIEW (LC-199)
+### ▸ BINARY TREE RIGHT SIDE VIEW (LC-199)
 
 **SAWAAL**
 
@@ -2203,7 +2203,7 @@ vector<int> rightSideView(TreeNode *root) { // right se har level ka SIRF right-
 
 <br>
 
-### ▸ ZIGZAG LEVEL ORDER (LC-103)
+### ▸ BINARY TREE ZIGZAG LEVEL ORDER TRAVERSAL (LC-103)
 
 **SAWAAL**
 
@@ -2353,7 +2353,7 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
 
 <br>
 
-### ▸ MINIMUM DEPTH (LC-111)
+### ▸ MINIMUM DEPTH OF BINARY TREE (LC-111)
 
 **SAWAAL**
 
@@ -2510,7 +2510,7 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 > return ans[k - 1];
 > ```
 
-### ▸ KTH SMALLEST IN BST (LC-230)
+### ▸ KTH SMALLEST ELEMENT IN A BST (LC-230)
 
 **SAWAAL**
 
@@ -2648,7 +2648,7 @@ int kthSmallest(TreeNode *root, int k) {
 > ```
 > Copy pe likh: `5, 4, 6, null, null, 3, 7`. 3 ko kya range mili, aur wo kyun phisla?
 
-### ▸ VALIDATE BST (LC-98)
+### ▸ VALIDATE BINARY SEARCH TREE (LC-98)
 
 **SAWAAL**
 

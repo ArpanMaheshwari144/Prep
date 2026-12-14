@@ -1770,7 +1770,7 @@ bool isValid(string s) {
 > return open_needed + close_needed;
 > ```
 
-### ▸ MIN ADD TO MAKE PARENTHESES VALID (LC-921)
+### ▸ MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
 
 **SAWAAL**
 
@@ -2047,7 +2047,7 @@ public:
 >                output.top();
 > ```
 
-### ▸ QUEUE USING STACKS (LC-232, Walmart R2)
+### ▸ IMPLEMENT QUEUE USING STACKS (LC-232, Walmart R2)
 
 **SAWAAL**
 

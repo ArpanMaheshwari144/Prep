@@ -310,7 +310,7 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 >
 > Copy pe likh: `[3, 2, 1, 5, 6, 4]`, k = 2. Har push ke baad heap me kaun? Aakhir me top kaun?
 
-### ▸ KTH LARGEST ELEMENT (LC-215, Medium)
+### ▸ KTH LARGEST ELEMENT IN AN ARRAY (LC-215, Medium)
 
 **SAWAAL**
 

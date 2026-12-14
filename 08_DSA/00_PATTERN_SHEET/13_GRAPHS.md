@@ -188,7 +188,7 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 > }
 > ```
 
-### ▸ PATH EXISTS (LC-1971)
+### ▸ FIND IF PATH EXISTS IN GRAPH (LC-1971)
 
 **SAWAAL**
 
@@ -316,7 +316,7 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: COUNT COMPONENTS  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Number of Islands (LC-200) -> Number of Connected Components (LC-323) -> Is Graph Bipartite? (LC-785) -> Max Area of Island (LC-695).** Dil sabka: bahar loop har ANDEKHE pe ek naya traversal.
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Number of Islands (LC-200) -> Number of Connected Components in an Undirected Graph (LC-323) -> Is Graph Bipartite? (LC-785) -> Max Area of Island (LC-695).** Dil sabka: bahar loop har ANDEKHE pe ek naya traversal.
 >
 > Dhaancha = Number of Islands (tera hi code):
 > ```
@@ -338,7 +338,7 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 >
 > Ab har sawaal me sirf "kya badla":
 > ```
-> Number of Connected Components (LC-323)            <- grid nahi, adj; DFS ki jagah BFS
+> Number of Connected Components in an Undirected Graph (LC-323)            <- grid nahi, adj; DFS ki jagah BFS
 >     if (!vis[i]) {
 >         q.push(i);
 >         vis[i] = true;
@@ -503,7 +503,7 @@ int numIslands(vector<vector<char>> &grid) {
 
 <br>
 
-### ▸ CONNECTED COMPONENTS (LC-323)
+### ▸ NUMBER OF CONNECTED COMPONENTS IN AN UNDIRECTED GRAPH (LC-323)
 
 **SAWAAL**
 
