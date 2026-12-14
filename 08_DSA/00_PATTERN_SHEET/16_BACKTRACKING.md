@@ -1189,8 +1189,9 @@ vector<vector<string>> partition(string s)
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: grid pe raasta. MARK -> 4 taraf -> UN-MARK (wapas aate hi).**
-> Khaas lines, Word Search (LC-79):
+> Khaas lines:
 > ```
+> Word Search (LC-79)
 > vis[i][j] = true;                                  (mark)
 > index++;
 > if (solve(i + 1, j) ||                             (neeche)

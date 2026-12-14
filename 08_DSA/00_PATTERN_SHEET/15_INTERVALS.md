@@ -499,8 +499,9 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: khadi line (jhaadu) chalao. Shuru pe +1, khatam pe -1; chalta jod = us pal kitni meeting.**
-> Khaas lines, Meeting Rooms II (LC-253):
+> Khaas lines:
 > ```
+> Meeting Rooms II (LC-253)
 > map<int, int> mp;                                  (time ke kram me)
 > mp[start[i]]++;
 > mp[end[i]]--;

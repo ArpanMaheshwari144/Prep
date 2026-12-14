@@ -695,8 +695,9 @@ bool isPalindrome(Node *head) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: slow / fast jaisa dikhta, par fast do kadam NAHI chalta. Pehle fast ko n aage bhejo (FASLA bana), phir dono ek-ek kadam.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Remove Nth Node From End of List (LC-19):
+> Khaas lines:
 > ```
+> Remove Nth Node From End of List (LC-19)
 > for (int i = 1; i <= n; i++)  fast = fast->next;       (n ka FASLA)
 > if (fast == NULL)  return head->next;                  (head khud hatana tha)
 > while (fast->next != NULL)  ->  dono ek-ek kadam
@@ -822,8 +823,9 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: match pe prev->next = curr->next (prev wahin), no-match pe prev = curr; head wala alag if.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Remove Linked List Elements (LC-203):
+> Khaas lines:
 > ```
+> Remove Linked List Elements (LC-203)
 > match + prev == NULL   ->  head = head->next;            (shuru wala hatana)
 > match + prev != NULL   ->  prev->next = curr->next;      (prev WAHIN)
 > no match               ->  prev = curr;
@@ -947,8 +949,9 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: nakli head (dummy) banao, tail us pe; dono me chhota tail ke peeche jodo; ant me dummy->next.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Merge Two Sorted Lists (LC-21):
+> Khaas lines:
 > ```
+> Merge Two Sorted Lists (LC-21)
 > Node *dummy = new Node(0);                         (nakli head)
 > Node *tail = dummy;
 > chhota wala  ->  tail->next = a;   a = a->next;   tail = tail->next;
@@ -1086,8 +1089,9 @@ Node *mergeTwoLists(Node *a, Node *b) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono list ya carry bacha ho tab tak chalo; naya node = sum % 10, carry = sum / 10.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Add Two Numbers (LC-2):
+> Khaas lines:
 > ```
+> Add Two Numbers (LC-2)
 > while (a != NULL || b != NULL || carry > 0)        (carry bacha to bhi chalo)
 >     tail->next = new Node(sum % 10);
 >     carry = sum / 10;
@@ -1229,8 +1233,9 @@ Node *addTwoNumbers(Node *a, Node *b) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: prev, first, second, temp (aage wala) pakdo; second -> first -> temp, aur prev -> second.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Swap Nodes in Pairs (LC-24):
+> Khaas lines:
 > ```
+> Swap Nodes in Pairs (LC-24)
 > Node *second = first->next;
 > Node *temp = second->next;                         (aage wala pehle bacha lo)
 > second->next = first;
@@ -1632,8 +1637,9 @@ Node *reverseKGroup(Node *head, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: pass 1 me har node ka naya bana ke mp[curr] me rakho, pass 2 me random = mp[curr->random].** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Copy List with Random Pointer (LC-138):
+> Khaas lines:
 > ```
+> Copy List with Random Pointer (LC-138)
 > pass 1:  Node *temp = new Node(curr->val);
 >          mp[curr] = temp;                          (purana -> naya, GOND)
 >          naye ki next jodo
@@ -1796,8 +1802,9 @@ Node *copyRandomList(Node *head) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: saare node stack me, phir size / 2 baar top nikaal ke curr aur curr->next ke beech ghusao; ant me curr->next = NULL.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Reorder List (LC-143):
+> Khaas lines:
 > ```
+> Reorder List (LC-143)
 > saare node stack me (top = AAKHRI node),   int K = size / 2;
 > K baar:   top nikaalo, curr aur curr->next ke BEECH ghusao,   curr = temp;
 > ant me:   curr->next = NULL;                       (warna gol chakkar)

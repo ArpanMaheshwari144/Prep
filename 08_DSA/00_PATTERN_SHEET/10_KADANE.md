@@ -24,8 +24,9 @@
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: ab tak ka sabse sasta din yaad rakho, aaj bechne ka munafa usi se.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Best Time to Buy and Sell Stock (LC-121):
+> Khaas lines:
 > ```
+> Best Time to Buy and Sell Stock (LC-121)
 > minSoFar = min(minSoFar, prices[i]);               (min PEHLE)
 > ans = max(ans, prices[i] - minSoFar);              (aaj becho)
 > ```
@@ -158,8 +159,9 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: chalta jod rakho, pehle max me lo, jod minus hua to 0 se phir shuru.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Maximum Subarray (LC-53):
+> Khaas lines:
 > ```
+> Maximum Subarray (LC-53)
 > sum += it;
 > maxSum = max(maxSum, sum);                         (max PEHLE)
 > if (sum < 0)

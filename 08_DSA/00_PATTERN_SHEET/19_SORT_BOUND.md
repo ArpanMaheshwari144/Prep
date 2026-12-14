@@ -20,8 +20,9 @@
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: har bande pe khade ho. Sab me se wo hatao jo uske aane se PEHLE khatam, aur jo uske jaane ke BAAD shuru.**
-> Khaas lines, Maximum Team Size (Walmart OA):
+> Khaas lines:
 > ```
+> Maximum Team Size (Walmart OA)
 > sort(s);                                           (saare start)
 > sort(e);                                           (saare end)
 > int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();       (pehle khatam)

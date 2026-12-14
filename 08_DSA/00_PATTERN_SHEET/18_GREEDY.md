@@ -26,8 +26,9 @@
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: dono sort, do pointer. Chhoti cookie chhote bachche ko.**
-> Khaas lines, Assign Cookies (LC-455):
+> Khaas lines:
 > ```
+> Assign Cookies (LC-455)
 > sort(begin(g), end(g));
 > sort(begin(s), end(s));
 > if (s[j] >= g[i]) {                                (cookie chal gayi)
@@ -471,8 +472,9 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: overlap nahi to start = end; overlap hua to count++ aur jiska end chhota wahi rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Non-overlapping Intervals (LC-435):
+> Khaas lines:
 > ```
+> Non-overlapping Intervals (LC-435)
 > if (intervals[start][1] <= intervals[end][0])      (nahi takraaye)
 >     start = end;
 > else {
@@ -629,8 +631,9 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: tank minus hua to tank = 0 aur index = i + 1; poora jod minus to -1, warna index.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Gas Station (LC-134):
+> Khaas lines:
 > ```
+> Gas Station (LC-134)
 > meriGaddiKaTank += gas[i] - cost[i];
 > kyeNegativeHua += gas[i] - cost[i];                (poore chakkar ka jod)
 > if (meriGaddiKaTank < 0) {
@@ -774,8 +777,9 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: gadde = maxFreq - 1, idle = n * gadde, baaki task har ek min(mp[i], gadde) bharein; idle bacha to jodo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Task Scheduler (LC-621):
+> Khaas lines:
 > ```
+> Task Scheduler (LC-621)
 > int gadde = maxFreq - 1;                           (A _ _ A _ _ A  ->  beech me 2 gadde)
 > int idleSlotes = n * gadde;
 > idleSlotes -= min(mp[i], gadde);                   (baaki task gaddon me baitho)
@@ -930,8 +934,9 @@ int leastInterval(vector<char> &tasks, int n) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: pehle har char ka last index map me, phir end = max(end, last) badhao; tukda poora to j - i + 1 daalo, i = j + 1.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Partition Labels (LC-763):
+> Khaas lines:
 > ```
+> Partition Labels (LC-763)
 > mp[s[i] - 'a'] = i;                                (har akshar ka AAKHRI index)
 > while (j < end) {
 >     end = max(end, mp[s[j] - 'a']);                (beech ka koi aage tak jaata to end badhao)

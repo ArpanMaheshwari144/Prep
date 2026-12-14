@@ -139,8 +139,9 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: MAX-heap. Do sabse bhaari nikaalo, takrao, farak bacha to wapas daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Last Stone Weight (LC-1046):
+> Khaas lines:
 > ```
+> Last Stone Weight (LC-1046)
 > while (pq.size() > 1)                              (do top nikaalo: x, y)
 >     int diff = abs(y - x);
 >     if (diff > 0)
@@ -708,8 +709,9 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: shuru me har list ka PEHLA node heap me. Sabse chhota nikla, to USI list ka agla daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Merge k Sorted Lists (LC-23):
+> Khaas lines:
 > ```
+> Merge k Sorted Lists (LC-23)
 > ListNode *curr = minHeap.top();
 > minHeap.pop();
 > tail->next = curr;
@@ -881,8 +883,9 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: sab ek-ek daalo; heap k + 1 se bada hua to chhota nikaalo, wo apni sahi jagah pe hai. Ant me bacha sab khaali karo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Sort a Nearly Sorted (k-sorted) Array:
+> Khaas lines:
 > ```
+> Sort a Nearly Sorted (k-sorted) Array
 > pq.push(arr[i]);
 > if (pq.size() > k + 1) {                           (k + 1 ki khidki)
 >     int tp = pq.top();
@@ -1050,8 +1053,9 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: do team. maxHeap me CHHOTE, minHeap me BADE; dono ke top = beech ke border.**
-> Khaas lines, Find Median from Data Stream (LC-295):
+> Khaas lines:
 > ```
+> Find Median from Data Stream (LC-295)
 > daalo:    if (maxHeap.empty() || maxHeap.top() >= num)
 >               maxHeap.push(num);
 >           else
@@ -1249,8 +1253,9 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: max-heap {ginti, akshar}, har round DO alag nikaalo, saath likho, ek-ek ghatao.**
-> Khaas lines, Reorganize String (LC-767):
+> Khaas lines:
 > ```
+> Reorganize String (LC-767)
 > while (maxHeap.size() > 1)                         (do top nikaalo = do ALAG akshar)
 >     ans += it1.second;
 >     ans += it2.second;
@@ -1459,8 +1464,9 @@ string reorganizeString(string s) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: min-heap me {time, index}. Sabse chhota uthao, wo aur uske DONO padosi hata do (vis).**
-> Khaas lines, Throttling (Amazon OA):
+> Khaas lines:
 > ```
+> Throttling (Amazon OA)
 > pq.push({responseTimes[i], i});
 > if (vis[index] == false) {                         (pehle se hata hua to chhodo)
 >     ans += responseTimes[index];

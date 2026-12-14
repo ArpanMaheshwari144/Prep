@@ -1512,8 +1512,9 @@ int splitArray(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: mid aur mid + 1 ki tulna, chadhai pe right, utraai pe left.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Find Peak Element (LC-162):
+> Khaas lines:
 > ```
+> Find Peak Element (LC-162)
 > while (low < high)
 > nums[mid] < nums[mid + 1]   ->  low = mid + 1;     (CHADHAI: peak right me)
 > nums[mid] > nums[mid + 1]   ->  high = mid;        (UTRAAI: mid khud peak ho sakta)
@@ -1647,8 +1648,9 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 > akele se PEHLE jodi (EVEN, ODD) index pe, akele ke BAAD (ODD, EVEN).
 > ```
 >
-> Khaas lines, Single Element in a Sorted Array (LC-540):
+> Khaas lines:
 > ```
+> Single Element in a Sorted Array (LC-540)
 > mid even:   nums[mid] == nums[mid - 1]   ->  high = mid - 1;    (jodi TOOT chuki, akela peeche)
 >             warna                        ->  low = mid + 1;
 > mid odd :   nums[mid] != nums[mid - 1]   ->  high = mid - 1;
@@ -1805,8 +1807,9 @@ int singleNonDuplicate(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: poore matrix ko ek lambi sorted line maano.**
-> Khaas lines, Search a 2D Matrix (LC-74):
+> Khaas lines:
 > ```
+> Search a 2D Matrix (LC-74)
 > int low = 0, high = row * col - 1;                 (poora matrix EK lambi line)
 > matrix[mid / col][mid % col]                       (line ka index -> row, col; COL se bhaag)
 > ```
@@ -1944,8 +1947,9 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: dono array me line, 4 number ka tedha milaan.**
-> Khaas lines, Median of Two Sorted Arrays (LC-4):
+> Khaas lines:
 > ```
+> Median of Two Sorted Arrays (LC-4)
 > chhote array pe BS:   if (m > n)  palat do
 > Px = mid = A se kitne left me lo
 > Py = (m + n + 1) / 2 - Px;                         (left me kitne chahiye, baaki B se)

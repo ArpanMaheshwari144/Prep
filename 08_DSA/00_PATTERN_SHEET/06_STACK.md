@@ -1606,8 +1606,9 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: band bracket aaya to stack khaali = false, warna top nikaal ke jodi milao; ant me stack khaali to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Valid Parentheses (LC-20):
+> Khaas lines:
 > ```
+> Valid Parentheses (LC-20)
 > khula aaya   ->  st.push(ch);
 > band aaya    ->  if (st.empty())  return false;     (khole bina band)
 >                  top nikaalo, jodi nahi bani  ->  return false;
@@ -1760,8 +1761,9 @@ bool isValid(string s) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: ')' pe close_needed bacha ho to ghatao, warna open_needed++; jawab dono ka jod.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Minimum Add to Make Parentheses Valid (LC-921):
+> Khaas lines:
 > ```
+> Minimum Add to Make Parentheses Valid (LC-921)
 > '(' pe   ->  close_needed++;
 > ')' pe   ->  if (close_needed > 0)
 >                  close_needed--;                   (kisi khule se jodi bani)
@@ -1901,8 +1903,9 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: push karte waqt jodi me {val, ab tak ka min} rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Min Stack (LC-155):
+> Khaas lines:
 > ```
+> Min Stack (LC-155)
 > int minVal = st.empty() ? val : min(st.top().second, val);
 > st.push({val, minVal});                            (har value ke saath us waqt ka min)
 > getMin()  ->  st.top().second;
@@ -2039,8 +2042,9 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: output khaali ho tabhi input ka sab output me palat do.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Implement Queue using Stacks (LC-232):
+> Khaas lines:
 > ```
+> Implement Queue using Stacks (LC-232)
 > push       ->  input.push(x);
 > pop / peek ->  if (output.empty())                 (khaali ho TABHI palto)
 >                    input ka sab  ->  output me
@@ -2174,8 +2178,9 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: operator aaya to pehle b nikaalo, phir a, aur solve(a, b, token) wapas push.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Evaluate Reverse Polish Notation (LC-150):
+> Khaas lines:
 > ```
+> Evaluate Reverse Polish Notation (LC-150)
 > int b = st.top();                                  (PEHLE b: upar wala = doosra number)
 > st.pop();
 > int a = st.top();
@@ -2347,8 +2352,9 @@ int evalRPN(vector<string> &tokens) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: cars ko ulta (greater) sort karo, timeTaken top se zyada ho tabhi push; stack ka size = fleet.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Car Fleet (LC-853):
+> Khaas lines:
 > ```
+> Car Fleet (LC-853)
 > sort(begin(cars), end(cars), greater<pair<int, int>>());     (manzil ke PAAS wali pehle)
 > stack<double> st;                                  ((10 - 7) / 2 = 1.5, int me 1 ban jaata)
 > if (st.empty() || timeTaken > st.top())

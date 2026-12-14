@@ -78,8 +78,9 @@
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: teeno ek hi recursion, sirf VISIT ki jagah badli.**
-> Khaas lines, Preorder / Inorder / Postorder (LC-144 / 94 / 145), `res.push_back(root->val)` kahan:
+> Khaas lines (`res.push_back(root->val)` kahan):
 > ```
+> Preorder / Inorder / Postorder (LC-144 / 94 / 145)
 > pre     PEHLE   ->  push,  left,  right
 > in      BEECH   ->  left,  push,  right
 > post    BAAD    ->  left,  right, push
@@ -220,8 +221,9 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: left ki height, right ki height, apni = 1 + dono me bada.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega. Aage Diameter, Max Path Sum, Balanced isi code me EK line jod ke bante hain.
-> Khaas lines, Maximum Depth of Binary Tree (LC-104):
+> Khaas lines:
 > ```
+> Maximum Depth of Binary Tree (LC-104)
 > int left = maxDepth(root->left);
 > int right = maxDepth(root->right);
 > return 1 + max(left, right);
@@ -340,8 +342,9 @@ int maxDepth(TreeNode *root) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono taraf neeche jao, phir apne do bachche aapas me badlo (pointer swap).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Invert Binary Tree (LC-226):
+> Khaas lines:
 > ```
+> Invert Binary Tree (LC-226)
 > invertTree(root->left);
 > invertTree(root->right);
 > swap(root->left, root->right);
@@ -1411,8 +1414,9 @@ bool isBalanced(TreeNode *root) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: preorder ka agla = root, inorder me uska index (map) = pivot, pivot ke left wale left subtree, right wale right.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Construct Binary Tree from Preorder and Inorder Traversal (LC-105):
+> Khaas lines:
 > ```
+> Construct Binary Tree from Preorder and Inorder Traversal (LC-105)
 > int pivot = mp[preorder[rootIndex]];               (inorder me root kahan)
 > rootIndex++;
 > newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);
@@ -1585,8 +1589,9 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: mila to UPAR bhejo; dono taraf se mila = wahi jawab.**
-> Khaas lines, Lowest Common Ancestor of a Binary Tree (LC-236):
+> Khaas lines:
 > ```
+> Lowest Common Ancestor of a Binary Tree (LC-236)
 > if (root == p || root == q)
 >     return root;                                   (mila, upar bhejo)
 > if (left == NULL)
@@ -1734,8 +1739,9 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: target NEECHE le jao (ghata ke), LEAF pe check.**
-> Khaas lines, Path Sum (LC-112):
+> Khaas lines:
 > ```
+> Path Sum (LC-112)
 > if (!root->left && !root->right)
 >     return root->val == targetSum;                 (sirf LEAF pe)
 > return hasPathSum(root->left, targetSum - root->val)
@@ -2502,8 +2508,9 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder (left, root, right) apne aap sorted aata hai, usme k-1 index.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Kth Smallest Element in a BST (LC-230):
+> Khaas lines:
 > ```
+> Kth Smallest Element in a BST (LC-230)
 > inorder(root->left, res);
 > res.push_back(root->val);                          (BEECH me = sorted)
 > inorder(root->right, res);
@@ -2639,8 +2646,9 @@ int kthSmallest(TreeNode *root, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: har node ko ek range (mini, maxi) milti, left me jaate maxi = root, right me jaate mini = root.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Validate Binary Search Tree (LC-98):
+> Khaas lines:
 > ```
+> Validate Binary Search Tree (LC-98)
 > if (root->val <= mini || root->val >= maxi)
 >     return false;
 > bool left = solve(root->left, mini, root->val);    (left me jaate: maxi = root)

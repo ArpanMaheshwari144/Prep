@@ -22,8 +22,9 @@
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: XOR. Jodi khud kat jaati, akela bachta.**
-> Khaas lines, Single Number (LC-136):
+> Khaas lines:
 > ```
+> Single Number (LC-136)
 > int XORR = nums[0];
 > XORR ^= nums[i];                                   (a ^ a = 0,   a ^ 0 = a)
 > ```
@@ -138,8 +139,9 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: i / 2 ke PAAS jao. Uske jitne 1 the, even me wahi; odd me +1.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Counting Bits (LC-338):
+> Khaas lines:
 > ```
+> Counting Bits (LC-338)
 > if (i % 2 != 0)
 >     ans[i] = ans[i / 2] + 1;                       (odd: i / 2 wale se ek zyada)
 > else

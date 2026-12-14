@@ -292,8 +292,9 @@ vector<int> productExceptSelf(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: seedha running sum.**
-> Khaas lines, Find the Highest Altitude (LC-1732):
+> Khaas lines:
 > ```
+> Find the Highest Altitude (LC-1732)
 > int maxi = 0;                                      (shuru ki 0 unchai bhi gino)
 > sum += gain[i];
 > maxi = max(maxi, sum);
@@ -650,8 +651,9 @@ int subarrayXorK(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: K se bada = deewar (lastWall), K mila to lastK; lastK deewar ke baad ho to count += lastK - lastWall.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Count Subarrays with Max == K:
+> Khaas lines:
 > ```
+> Count Subarrays with Max == K
 > arr[i] > K              ->  lastWall = i;          (DEEWAR, isse paar nahi)
 > arr[i] == K             ->  lastK = i;
 > lastK > lastWall        ->  count += lastK - lastWall;
@@ -819,8 +821,9 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: start pe += count, end + 1 pe -= count, phir running sum hi har din ka jawab.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Corporate Flight Bookings (LC-1109):
+> Khaas lines:
 > ```
+> Corporate Flight Bookings (LC-1109)
 > diff[start] += count;
 > diff[end + 1] -= count;                            (end + 1: end wali flight bhi shaamil)
 > i = 1 se n tak:  cummSum += diff[i];   ans.push_back(cummSum);

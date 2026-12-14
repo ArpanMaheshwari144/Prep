@@ -339,8 +339,9 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: chaar deewar.**
-> Khaas lines, Spiral Matrix (LC-54):
+> Khaas lines:
 > ```
+> Spiral Matrix (LC-54)
 > while (top <= bottom && left <= right) {
 >     top row     left -> right,   top++;
 >     right col   top -> bottom,   right--;
@@ -512,8 +513,9 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: transpose.**
-> Khaas lines, Transpose Matrix (LC-867):
+> Khaas lines:
 > ```
+> Transpose Matrix (LC-867)
 > vector<vector<int>> ans(col, vector<int>(row, -1));     (naya: col x row, ulta)
 > ans[i][j] = matrix[j][i];
 > ```

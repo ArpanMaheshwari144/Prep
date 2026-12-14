@@ -427,8 +427,9 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: map (kahan) + doubly linked list (kram).**
-> Khaas lines, LRU Cache (LC-146):
+> Khaas lines:
 > ```
+> LRU Cache (LC-146)
 > unordered_map<int, Node *> mp;                     (key -> node KAHAN hai)
 > head <-> ... <-> tail                              (dono nakli; head ke paas = NAYA, tail ke paas = PURANA)
 >

@@ -174,8 +174,9 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: ek source se EK BFS, bahar koi loop nahi.**
-> Khaas lines, Find if Path Exists in Graph (LC-1971):
+> Khaas lines:
 > ```
+> Find if Path Exists in Graph (LC-1971)
 > adj[u].push_back(v);
 > adj[v].push_back(u);                               (undirected -> dono taraf)
 > q.push(source);
@@ -938,8 +939,9 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: SAARE 2 pehle hi queue me (ek saath sadna shuru), aur `sz` wala loop = ek minute.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Rotting Oranges (LC-994):
+> Khaas lines:
 > ```
+> Rotting Oranges (LC-994)
 > if (grid[i][j] == 2)
 >     q.push({i, j});                                (shuru me SAARE sade)
 > int sz = q.size();
@@ -1100,8 +1102,9 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: padosi list me nahi diye; har akshar ko a se z badlo, set me mila = padosi. Mila to set se HATAO.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Word Ladder (LC-127):
+> Khaas lines:
 > ```
+> Word Ladder (LC-127)
 > q.push({beginWord, 1});
 > for (char ch = 'a'; ch <= 'z'; ch++) {
 >     word[i] = ch;
@@ -1628,8 +1631,9 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: map me purana -> naya. Naya nahi bana to banao, phir naye JODO.**
-> Khaas lines, Clone Graph (LC-133):
+> Khaas lines:
 > ```
+> Clone Graph (LC-133)
 > mp[node] = clone;
 > q.push(node);
 > if (mp.find(it) == mp.end()) {                     (iska naya abhi nahi bana)
@@ -2219,8 +2223,9 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, alag family: DSU.** Groups banane hain, edge ek-ek aati hai aur do group jodti hai.
-> Khaas lines, DSU (Union-Find):
+> Khaas lines:
 > ```
+> DSU (Union-Find)
 > parent[i] = i;                                     (har node khud apna leader)
 >
 > find:   if (x == parent[x])
