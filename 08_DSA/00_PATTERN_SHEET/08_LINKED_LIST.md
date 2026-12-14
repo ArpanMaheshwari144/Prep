@@ -1644,11 +1644,19 @@ Node *reverseKGroup(Node *head, int k) {
 > Khaas lines:
 > ```
 > Copy List with Random Pointer (LC-138)
-> pass 1:  Node *temp = new Node(curr->val);
->          mp[curr] = temp;                          (purana -> naya, GOND)
->          naye ki next jodo
-> pass 2:  currRand->random = mp[curr->random];      (purane ka random, uska NAYA)
+> unordered_map<Node *, Node *> mp;                  (GOND: purana -> uska naya)
+>
+> pass 1 (saare naye banao + next jodo):
+>     Node *temp = new Node(curr->val);
+>     mp[curr] = temp;
+>     prev->next = temp;
+>     prev = temp;
+>
+> pass 2 (purani aur nayi list saath-saath chalo):
+>     currRand->random = mp[curr->random];           (purane ka random, uska NAYA)
 > ```
+> **2 pass KYUN:** random AAGE wale node pe bhi ho sakta hai, jo pass 1 me abhi bana hi nahi. Pehle saare naye bana lo, phir random jodo.
+>
 > Copy pe likh: purane dabbe ek line, neeche naye dabbe. Har purane se uske naye tak dotted teer = map.
 
 ### ▸ COPY LIST WITH RANDOM POINTER (LC-138)
