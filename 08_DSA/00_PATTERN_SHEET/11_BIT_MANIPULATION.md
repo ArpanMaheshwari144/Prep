@@ -192,12 +192,12 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 > **▸ CODE KI TARAH CHAL** (ab ODD wale)
 >
 > ```
->  9  ->  9 / 2 = 4 ke paas     4 me 1     9 me 2      ->  1 + ?
->  7  ->  7 / 2 = 3 ke paas     3 me 2     7 me 3      ->  2 + ?
+>  9  ->  9 / 2 = 4 ke paas     4 me 1,   9 me 2     4 se EK zyada
+>  7  ->  7 / 2 = 3 ke paas     3 me 2,   7 me 3     3 se EK zyada
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Even pe i / 2 ke paas jaake jitne 1 mile, wahi jawab. Odd pe har baar kitna zyada?
+> 1. Even pe half jitne, odd pe half se ek zyada. Code me ye kaun si do line banegi?
 > 2. 10 even hai: kiske paas jaoge, aur jawab kitna?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
