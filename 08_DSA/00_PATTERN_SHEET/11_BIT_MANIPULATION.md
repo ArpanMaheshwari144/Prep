@@ -11,11 +11,13 @@
 #### ── AKELA SAWAAL (koi parivaar nahi): XOR-cancel (pair khud kat, akela / missing bacha = ans; Missing-Number bhi; Single-Number-II ALAG: wahan baaki 3 baar aate, XOR se nahi katte -> har bit ki ginti % 3) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: XOR.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: XOR. Jodi khud kat jaati, akela bachta.**
+> Khaas lines, Single Number (LC-136):
 > ```
-> single   int XORR = nums[0];   XORR ^= nums[i];   (a ^ a = 0, a ^ 0 = a)
+> int XORR = nums[0];
+> XORR ^= nums[i];                                   (a ^ a = 0,   a ^ 0 = a)
 > ```
+> Copy pe likh: `[4, 1, 2, 1, 2]`. Ek-ek karke XOR kar, beech me 1 aur 2 kahan gaye?
 
 > [!IMPORTANT]
 > **KAB:** har number 2 baar, ek akela · extra memory nahi
