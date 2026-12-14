@@ -935,6 +935,151 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 
 <br>
 
+#### ── AKELA SAWAAL (koi parivaar nahi): SURROUNDED REGIONS, boundary ke O se DFS ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski trick: jo O BOUNDARY se connected hai, wo kabhi surrounded nahi ho sakta (X nahi banega). Baaki saare O surrounded hain -> X.** (Striver G-14)
+> Khaas lines:
+> ```
+> Surrounded Regions (LC-130)
+> step 1: boundary ke har O se DFS -> vis mark
+>     for (int j = 0; j < m; j++) {                  (first row aur last row: i fix, j chalta)
+>         if (!vis[0][j] && mat[0][j] == 'O')            dfs(0, j, ...);
+>         if (!vis[n - 1][j] && mat[n - 1][j] == 'O')    dfs(n - 1, j, ...);
+>     }
+>     for (int i = 0; i < n; i++) {                  (first column aur last column: j fix, i chalta)
+>         if (!vis[i][0] && mat[i][0] == 'O')            dfs(i, 0, ...);
+>         if (!vis[i][m - 1] && mat[i][m - 1] == 'O')    dfs(i, m - 1, ...);
+>     }
+> step 2: poore grid me
+>     if (!vis[i][j] && mat[i][j] == 'O')   mat[i][j] = 'X';
+> ```
+
+### ▸ SURROUNDED REGIONS (LC-130)
+
+**SAWAAL**
+
+m x n board diya, har cell me 'X' ya 'O'. Jo O (ya O ka group, upar / neeche / left / right se connected) chaaron taraf se X se surrounded hai, use X bana do. Board ko wahin badlo (in-place), kuch return nahi.
+
+**Example 1**
+```
+Input:   X X X X          Output:  X X X X
+         X O O X                   X X X X
+         X X O X                   X X X X
+         X O X X                   X O X X
+Kyun:    beech ke 3 O boundary se connected nahi -> X.
+         neeche wala O last row pe (boundary) -> X nahi ban sakta.
+```
+
+**Example 2**
+```
+Input:   X O X X          Output:  same, kuch nahi badla
+         X O X X
+         X O O X
+         X O X X
+         X X O O
+Kyun:    upar wala O first row pe hai, neeche saare O usse connected -> koi surrounded nahi.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (Striver ke board ki do tasveer)
+>
+> ```
+>   (1) boundary se connected NAHI      (2) boundary se connected
+>       X X X X                             X O X X
+>       X X X X                             X O X X
+>       X O O X                             X O O X
+>       X O O X                             X O X X
+>       X X X X                             X X O O
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> (1) saare 4 O -> X        (2) kuch nahi badla
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (tasveer 2)
+>
+> ```
+> boundary ghoomo: first row me (0,1) pe O mila -> DFS
+>   (0,1) -> (1,1) -> (2,1) -> (3,1),   (2,1) -> (2,2)     sab vis
+> last row me (4,2), (4,3) pe O -> DFS, dono vis
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Tasveer 1 me boundary pe koi O hai? To DFS kahan se shuru hua?
+> 2. Step 2 me jo O vis NAHI hua, wo kaun hai: boundary se connected ya surrounded?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **ulta socho:** surrounded dhoondhne ki jagah, boundary se connected wale pehle pakdo. Wo kabhi X nahi banenge.
+> - **boundary = 4 kinaare:** first row (i = 0), last row (i = n - 1), first column (j = 0), last column (j = m - 1).
+> - **step 2:** jo O bacha aur vis nahi, wahi surrounded -> X.
+>
+> </details>
+
+**CODE**
+```cpp
+void dfs(int row, int col, vector<vector<int>> &vis, vector<vector<char>> &mat, vector<vector<int>> &dirs)
+{
+    vis[row][col] = 1;
+    int n = mat.size();
+    int m = mat[0].size();
+
+    for (auto &it : dirs)
+    {
+        int newRow = row + it[0];
+        int newCol = col + it[1];
+        if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m && !vis[newRow][newCol] && mat[newRow][newCol] == 'O')
+        {
+            dfs(newRow, newCol, vis, mat, dirs);
+        }
+    }
+}
+
+void fill(int n, int m, vector<vector<char>> &mat)
+{
+    vector<vector<int>> dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
+    vector<vector<int>> vis(n, vector<int>(m, 0));
+
+    for (int j = 0; j < m; j++)                  // first row + last row
+    {
+        if (!vis[0][j] && mat[0][j] == 'O')
+            dfs(0, j, vis, mat, dirs);
+        if (!vis[n - 1][j] && mat[n - 1][j] == 'O')
+            dfs(n - 1, j, vis, mat, dirs);
+    }
+
+    for (int i = 0; i < n; i++)                  // first column + last column
+    {
+        if (!vis[i][0] && mat[i][0] == 'O')
+            dfs(i, 0, vis, mat, dirs);
+        if (!vis[i][m - 1] && mat[i][m - 1] == 'O')
+            dfs(i, m - 1, vis, mat, dirs);
+    }
+
+    for (int i = 0; i < n; i++)                  // bache O jo vis nahi = surrounded -> X
+        for (int j = 0; j < m; j++)
+            if (!vis[i][j] && mat[i][j] == 'O')
+                mat[i][j] = 'X';
+}
+```
+
+**Milte-julte (mann ho to):** LC-1020 Number of Enclaves · LC-417 Pacific Atlantic Water Flow (yahi boundary se ulta DFS)
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
 #### ── AKELA SAWAAL (koi parivaar nahi): ROTTING ORANGES, saare sade ek saath queue me, ek round = ek minute ──
 
 > [!CAUTION]
