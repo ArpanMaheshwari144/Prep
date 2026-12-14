@@ -1193,7 +1193,10 @@ vector<vector<string>> partition(string s)
 > ```
 > vis[i][j] = true;                                  (mark)
 > index++;
-> if (4 calls || se jude)
+> if (solve(i + 1, j) ||                             (neeche)
+>     solve(i, j + 1) ||                             (right)
+>     solve(i - 1, j) ||                             (upar)
+>     solve(i, j - 1))                               (left)    || : ek true -> baaki call nahi
 >     return true;
 > vis[i][j] = false;                                 (UN-mark = BACKTRACK)
 > bahar:  har cell pe  if (board[i][j] == word[0])  solve(...)
