@@ -69,14 +69,14 @@
 **SAWAAL**
 
 Ek array diya hai. Saare 0 ko array ke end me bhejna hai,
-aur baaki numbers jis kram me the usi kram me rehne chahiye.
+aur baaki numbers jis order me the usi order me rehne chahiye.
 Naya array nahi banana, isi array me badlaav karna hai (in-place).
 
 **Example 1**
 ```
 Input:  nums = [0,1,0,3,12]
 Output: [1,3,12,0,0]
-Kyun:   non-zero 1, 3, 12 usi kram me aage aa gaye (1 pehle, phir 3, phir 12).
+Kyun:   non-zero 1, 3, 12 usi order me aage aa gaye (1 pehle, phir 3, phir 12).
         dono 0 end me chale gaye.
 ```
 
@@ -91,7 +91,7 @@ Kyun:   ek hi number hai, wahi 0. Kuch hilane ko nahi.
 ```
 Input:  nums = [4,0,5,0,0,6]
 Output: [4,5,6,0,0,0]
-Kyun:   non-zero 4, 5, 6 usi kram me aage, teeno 0 end me.
+Kyun:   non-zero 4, 5, 6 usi order me aage, teeno 0 end me.
 ```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
@@ -108,7 +108,7 @@ Kyun:   non-zero 4, 5, 6 usi kram me aage, teeno 0 end me.
 > **▸ AANKH SE DEKH**
 >
 > ```
-> non-zero 1, 3, 12 usi kram me aage, dono 0 peeche  ->  [1, 3, 12, 0, 0]
+> non-zero 1, 3, 12 usi order me aage, dono 0 peeche  ->  [1, 3, 12, 0, 0]
 > ```
 >
 > **▸ CODE KI TARAH CHAL**
@@ -247,7 +247,7 @@ upar MOVE ZEROES ka bhai.
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala kram) · `return slow` (index hai, ginti nahi)
+> pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala order) · `return slow` (index hai, ginti nahi)
 >
 > </details>
 
@@ -284,14 +284,14 @@ int removeDuplicates(vector<int> &nums) {
 Ek array aur ek number val diya hai.
 Array me se val ke saare number hatane hain, isi array me (in-place).
 Kitne number bache (k), wo lautao.
-Pehle k index pe val nahi hona chahiye, unka kram kuch bhi chalega.
+Pehle k index pe val nahi hona chahiye, unka order kuch bhi chalega.
 
 **Example 1**
 ```
 Input:  nums = [0,1,2,2,3,0,4,2], val = 2
 Output: k = 5, {0,1,3,0,4}
 Kyun:   8 number me teen 2 the, wo hate. baaki 0,1,3,0,4 = 5 bache.
-        kram kuch bhi ho, bas pehle 5 me koi 2 na ho.
+        order kuch bhi ho, bas pehle 5 me koi 2 na ho.
 ```
 
 **Example 2**
@@ -413,7 +413,7 @@ int removeElement(vector<int> &nums, int val) {
 >     yahi dhaancha, kuch nahi badla
 >
 >
-> Valid Palindrome (LC-125)                          <- upar wala, bas akshar / ank ke alawa sab chhodo
+> Valid Palindrome (LC-125)                          <- upar wala, bas character / digit ke alawa sab chhodo
 >     if (tolower(s[left]) == tolower(s[right])) {
 >         left++;
 >         right--;
@@ -426,7 +426,7 @@ int removeElement(vector<int> &nums, int val) {
 >         return false;
 >
 >
-> Valid Palindrome II (LC-680)                       <- upar wala, bas ek akshar hata sakte
+> Valid Palindrome II (LC-680)                       <- upar wala, bas ek character hata sakte
 >     if (s[left] != s[right])
 >         return isPalindrome(s, left + 1, right)    (left wala hatao)
 >             || isPalindrome(s, left, right - 1);   (right wala hatao)
@@ -452,7 +452,7 @@ int removeElement(vector<int> &nums, int val) {
 
 **SAWAAL**
 
-Ek string di hai jisme sirf chhote akshar (lowercase) hain.
+Ek string di hai jisme sirf chhote character (lowercase) hain.
 Batao ki ye aage se aur peeche se ek jaisi padhi jaati hai ya nahi (palindrome).
 true ya false lautao.
 
@@ -477,7 +477,7 @@ Kyun:   pehla 'a' = aakhri 'a', par 'b' != 'c'.
 ```
 Input:  s = "a"
 Output: true
-Kyun:   ek hi akshar, aage-peeche dono se "a".
+Kyun:   ek hi character, aage-peeche dono se "a".
 ```
 
 **Example 4**
@@ -514,13 +514,13 @@ Kyun:   peeche se "ba" banta hai, "ab" nahi.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. right ko pehli baar index 6 pe rakha. s ki size 7 hai: size se kaise nikaala? Index 7 pe kya pada hai?
-> 2. Beech ka 'e' akela bacha: loop kab ruke? Aur kahin akshar alag milta to aage dekhna zaroori tha?
+> 2. Beech ka 'e' akela bacha: loop kab ruke? Aur kahin character alag milta to aage dekhna zaroori tha?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **left = 0, right = `s.size() - 1`** (size nahi, aakhri index).
 > - **alag mile -> turant `return false`.** Same -> `left++`, `right--`.
-> - **koi mismatch nahi -> true.** Beech ka akela akshar khud se same, farak nahi.
+> - **koi mismatch nahi -> true.** Beech ka akela character khud se same, farak nahi.
 >
 > </details>
 >
@@ -559,8 +559,8 @@ bool isPalindrome(string s) {               // sirf lowercase letters wala aasan
 
 **SAWAAL**
 
-Ek string di hai jisme kuch bhi ho sakta hai: space, comma, bade akshar, digit.
-Sirf letter aur digit gino, aur bade-chhote akshar ko ek jaisa maano.
+Ek string di hai jisme kuch bhi ho sakta hai: space, comma, bade character, digit.
+Sirf letter aur digit gino, aur bade-chhote character ko ek jaisa maano.
 Inhe gin ke string palindrome banti hai ya nahi, true ya false lautao.
 
 **Example 1**
@@ -600,7 +600,7 @@ Kyun:   '0' digit hai, 'P' letter: dono gine jaate hain.
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar VALID PALINDROME (SIMPLE) ka bhai.
-- Simple me har akshar gina aur mismatch pe seedha false. Yahan space, comma, bada akshar aaye to kya badlega?
+- Simple me har character gina aur mismatch pe seedha false. Yahan space, comma, bada character aaye to kya badlega?
 - copy pe "Ab,a" chala: ',' pe ungli ka kya karoge, aur 'A' aur 'a' ko kaise milaoge?
 
 </details>
@@ -685,7 +685,7 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
 **SAWAAL**
 
 Ek string di hai.
-Batao ki ye palindrome hai, ya zyada se zyada EK akshar hata ke palindrome ban sakti hai.
+Batao ki ye palindrome hai, ya zyada se zyada EK character hata ke palindrome ban sakti hai.
 true ya false lautao.
 
 **Example 1**
@@ -732,7 +732,7 @@ Kyun:   bahar ke 'a' = 'a'. andar 'b' != 'd'.
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar VALID PALINDROME (SIMPLE) ka bhai.
-- Simple me pehle mismatch pe seedha false. Yahan ek akshar hata sakte ho, to pehle mismatch pe kitne raaste khulte hain?
+- Simple me pehle mismatch pe seedha false. Yahan ek character hata sakte ho, to pehle mismatch pe kitne raaste khulte hain?
 - copy pe "abcca" chala: pehla mismatch kis index pe, aur har raaste ka bacha hissa kya bana?
 
 </details>
@@ -822,14 +822,14 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 **SAWAAL**
 
 Ek string di hai.
-Usme sirf vowels (a e i o u, bade bhi) ka kram ulta karna hai.
-Baaki saare akshar apni jagah pe hi rehne chahiye. Nayi string lautao.
+Usme sirf vowels (a e i o u, bade bhi) ka order ulta karna hai.
+Baaki saare character apni jagah pe hi rehne chahiye. Nayi string lautao.
 
 **Example 1**
 ```
 Input:  s = "hello"
 Output: "holle"
-Kyun:   vowels kram se: e, o. ulta: o, e.
+Kyun:   vowels order se: e, o. ulta: o, e.
         h l l jahan the wahin; vowel ki jagah pe ulte vowel baith gaye.
 ```
 
@@ -847,7 +847,7 @@ Kyun:   index : 0 1 2 3 4 5 6 7
 ```
 Input:  s = "IceCreAm"
 Output: "AceCreIm"
-Kyun:   vowels kram se: I, e, e, A (bade bhi gine). ulta: A, e, e, I.
+Kyun:   vowels order se: I, e, e, A (bade bhi gine). ulta: A, e, e, I.
         c C r m apni jagah, bane "AceCreIm".
 ```
 
@@ -856,8 +856,8 @@ Kyun:   vowels kram se: I, e, e, A (bade bhi gine). ulta: A, e, e, I.
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar VALID PALINDROME (FULL) ka bhai.
-- FULL me jo akshar ginti me nahi tha, uski ungli aage badhi. Yahan kaun ginti me nahi, aur dono ungli kaam ke akshar pe hon to milane ki jagah kya karna hai?
-- copy pe "leetcode" chala: har kadam left aur right kis akshar pe ruke, likh.
+- FULL me jo character ginti me nahi tha, uski ungli aage badhi. Yahan kaun ginti me nahi, aur dono ungli kaam ke character pe hon to milane ki jagah kya karna hai?
+- copy pe "leetcode" chala: har kadam left aur right kis character pe ruke, likh.
 
 </details>
 
@@ -888,13 +888,13 @@ upar VALID PALINDROME (FULL) ka bhai.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Jo ungli vowel pe nahi (jaise 'h'), sirf wahi hili ya dono? Left 2, right 3 pe dono 'l': kaunsi hile?
-> 2. Dono ungli ek hi index pe aa gayi to us akshar ko kisi se badalna hai? Loop chale ya ruke?
+> 2. Dono ungli ek hi index pe aa gayi to us character ko kisi se badalna hai? Loop chale ya ruke?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **dono vowel -> swap, dono andar.**
 > - **left vowel nahi -> `left++`, warna `right--`.**
-> - **`left < right`:** mil gaye to ruko, akele akshar ko khud se swap nahi.
+> - **`left < right`:** mil gaye to ruko, akele character ko khud se swap nahi.
 > - **`isVowel` me bade A E I O U bhi.**
 >
 > </details>
@@ -1006,8 +1006,8 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 
 **SAWAAL**
 
-height[] me khadi lines ki unchai di hai. Koi bhi do line chuno.
-Unke beech jitna paani rukega wo = chhoti line ki unchai x dono ke beech ki doori.
+height[] me khadi lines ki height di hai. Koi bhi do line chuno.
+Unke beech jitna paani rukega wo = chhoti line ki height x dono ke beech ka distance.
 Sabse zyada kitna paani rok sakte ho, wo lautao.
 
 **Example 1**
@@ -1016,22 +1016,22 @@ Input:  height = [1,8,6,2,5,4,8,3,7]
 Output: 49
 Kyun:   index :  0  1  2  3  4  5  6  7  8
         height:  1  8  6  2  5  4  8  3  7
-        index 1 (8) aur index 8 (7): chhoti 7 x doori 7 = 49.
-        index 1 (8) aur index 6 (8): 8 x doori 5 = 40, kam hai.
+        index 1 (8) aur index 8 (7): chhoti 7 x distance 7 = 49.
+        index 1 (8) aur index 6 (8): 8 x distance 5 = 40, kam hai.
 ```
 
 **Example 2**
 ```
 Input:  height = [1,1]
 Output: 1
-Kyun:   do hi line: chhoti 1 x doori 1 = 1.
+Kyun:   do hi line: chhoti 1 x distance 1 = 1.
 ```
 
 **Example 3**
 ```
 Input:  height = [4,3,2,1,4]
 Output: 16
-Kyun:   dono sire wale 4 (index 0 aur 4): chhoti 4 x doori 4 = 16.
+Kyun:   dono sire wale 4 (index 0 aur 4): chhoti 4 x distance 4 = 16.
         beech ki koi bhi jodi chhoti hai ya paas hai, isse kam.
 ```
 
@@ -1039,7 +1039,7 @@ Kyun:   dono sire wale 4 (index 0 aur 4): chhoti 4 x doori 4 = 16.
 <details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
 
 ```
-unchai
+height
   8 |     #              #
   7 |     #  ~  ~  ~  ~  #  ~  #        # = line   ~ = ruka paani
   6 |     #  #  ~  ~  ~  #  ~  #
@@ -1071,19 +1071,19 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 > **▸ AANKH SE DEKH**
 >
 > ```
-> index 1 (8) aur index 8 (7):  chhoti 7 x doori 7 = 49
+> index 1 (8) aur index 8 (7):  chhoti 7 x distance 7 = 49
 > ```
 >
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> low 0 (1)   high 8 (7)   chhoti 1 x doori 8 = 8    -> kaunsi ungli hile?
-> low 1 (8)   high 8 (7)   chhoti 7 x doori 7 = 49
-> low 1 (8)   high 7 (3)   chhoti 3 x doori 6 = 18   -> jawab me kya rakha?
+> low 0 (1)   high 8 (7)   chhoti 1 x distance 8 = 8    -> kaunsi ungli hile?
+> low 1 (8)   high 8 (7)   chhoti 7 x distance 7 = 49
+> low 1 (8)   high 7 (3)   chhoti 3 x distance 6 = 18   -> jawab me kya rakha?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. low 0 pe 1 wali line hai. Use pakde rakha to chhoti hamesha 1 hi rahegi, doori ghategi: area badh sakta? To har round kaunsi ungli andar?
+> 1. low 0 pe 1 wali line hai. Use pakde rakha to chhoti hamesha 1 hi rahegi, distance ghategi: area badh sakta? To har round kaunsi ungli andar?
 > 2. 49 ke baad 18 aaya. Jawab wala variable 18 ho gaya ya 49 hi raha? Kaise pakka karoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -1803,7 +1803,7 @@ Kyun:   array me do 0, do 1, do 2 hain. pehle saare 0, phir 1, phir 2.
 ```
 Input:  nums = [2,0,1]
 Output: [0,1,2]
-Kyun:   ek-ek 0, 1, 2. kram se 0, 1, 2.
+Kyun:   ek-ek 0, 1, 2. order se 0, 1, 2.
 ```
 
 **Example 3**
@@ -1911,14 +1911,14 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 
 Ek array diya hai.
 Saare even number pehle aur saare odd number baad me rakhne hain.
-Even aapas me ya odd aapas me kis kram me hain, isse farak nahi padta.
+Even aapas me ya odd aapas me kis order me hain, isse farak nahi padta.
 
 **Example 1**
 ```
 Input:  nums = [3,1,2,4]
 Output: [2,4,3,1]   (ya [4,2,1,3], koi bhi jisme even pehle)
 Kyun:   even: 2, 4.  odd: 3, 1.
-        pehle dono even, phir dono odd. even / odd ka aapas ka kram kuch bhi chalega.
+        pehle dono even, phir dono odd. even / odd ka aapas ka order kuch bhi chalega.
 ```
 
 **Example 2**
@@ -1959,7 +1959,7 @@ upar SORT COLORS ka bhai.
 > **▸ AANKH SE DEKH**
 >
 > ```
-> even 2, 4 pehle, odd 3, 1 baad  ->  jaise [4, 2, 1, 3]  (koi bhi kram, bas even pehle)
+> even 2, 4 pehle, odd 3, 1 baad  ->  jaise [4, 2, 1, 3]  (koi bhi order, bas even pehle)
 > ```
 >
 > **▸ CODE KI TARAH CHAL**
@@ -2033,7 +2033,7 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 **SAWAAL**
 
 Do string s aur t di hain.
-Batao ki kya t me se kuch akshar hata ke (baaki ka kram badle bina) s ban sakti hai.
+Batao ki kya t me se kuch character hata ke (baaki ka order badle bina) s ban sakti hai.
 true ya false lautao.
 
 **Example 1**
@@ -2042,7 +2042,7 @@ Input:  s = "abc", t = "ahbgdc"
 Output: true
 Kyun:   t :  a  h  b  g  d  c
              a     b        c
-        h, g, d hatao -> "abc". a..b..c t me usi kram me mil gaye.
+        h, g, d hatao -> "abc". a..b..c t me usi order me mil gaye.
 ```
 
 **Example 2**
@@ -2056,7 +2056,7 @@ Kyun:   'x' t me hai hi nahi. kuch bhi hatao, "axc" nahi banegi.
 ```
 Input:  s = "", t = "ahbgdc"
 Output: true
-Kyun:   t ke saare akshar hata do, khaali string ban gayi.
+Kyun:   t ke saare character hata do, khaali string ban gayi.
 ```
 
 **Example 4**
@@ -2064,7 +2064,7 @@ Kyun:   t ke saare akshar hata do, khaali string ban gayi.
 Input:  s = "acb", t = "abc"
 Output: false
 Kyun:   a, c, b teeno t me hain, par t me 'b' pehle aata hai, 'c' baad me.
-        hatane se kram nahi badalta, to "acb" nahi ban sakti.
+        hatane se order nahi badalta, to "acb" nahi ban sakti.
 ```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
@@ -2082,7 +2082,7 @@ Kyun:   a, c, b teeno t me hain, par t me 'b' pehle aata hai, 'c' baad me.
 > **▸ AANKH SE DEKH**
 >
 > ```
-> t me a..b..c usi kram me mil gaye (h, g, d hatao)  ->  true
+> t me a..b..c usi order me mil gaye (h, g, d hatao)  ->  true
 > ```
 >
 > **▸ CODE KI TARAH CHAL**
@@ -2101,7 +2101,7 @@ Kyun:   a, c, b teeno t me hain, par t me 'b' pehle aata hai, 'c' baad me.
 >
 > - **mila -> `i++`, `j++`. Nahi mila -> sirf `j++`.**
 > - **`while (i < s.size() && j < t.size())`:** koi EK khatam, ruko.
-> - **ant me `i == s.size()` -> true** (s ke saare akshar mil gaye).
+> - **ant me `i == s.size()` -> true** (s ke saare character mil gaye).
 >
 > </details>
 >
@@ -2160,7 +2160,7 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 
 **SAWAAL**
 
-height[] me buildings ki unchai di hai, har building ki chaudai 1 hai.
+height[] me buildings ki height di hai, har building ki width 1 hai.
 Baarish ke baad buildings ke beech ke gaddhon me kul kitna paani rukega, wo lautao.
 
 **Example 1**
@@ -2198,7 +2198,7 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (har number = building ki oonchai, har building 1 chaudi)
+> **▸ COPY PE LIKH** (har number = building ki height, har building 1 chaudi)
 >
 > ```
 > index :  0  1  2  3
@@ -2233,10 +2233,10 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **faisla DEEWAR pe:** `height[left] <= height[right]` -> left niptao, warna right. Max pe NAHI. Jis taraf niptao, doosri taraf badi deewar pakki khadi hai.
-> - **niptane wali taraf:** max > apni oonchai -> `ans += max - height`, warna max = height (nayi deewar). Phir wahi ungli andar.
+> - **niptane wali taraf:** max > apni height -> `ans += max - height`, warna max = height (nayi deewar). Phir wahi ungli andar.
 > - **leftMax / rightMax 0 se, `while (left < right)`:** milne ki jagah sabse oonchi deewar, uspe paani nahi.
-> - **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [0,1,0,2,1,0,1,3,2,1,2,1] me index 5 (oonchai 0) pe khade ho: paani kitna rukega? kis-kis ko dekhna pada, kis taraf? pehle bar (index 0) pe kya? har bar pe yahi dobara karoge to kitna kaam? kya pehle se rakh loge?
-> - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): har bar pe khade ho -> peeche sabse oonchi building, aage sabse oonchi building, dono ka min - apni oonchai = paani ([0,1,0,2,1,0,1,3,2,1,2,1] me index 5: peeche 2, aage 3, min 2, 2 - 0 = 2). Pehla bar: left deewar nahi, paani beh jaata. Har bar pe peeche / aage dobara dhoondhna bekaar -> do array (leftMax, rightMax), ya do variable leftMax / rightMax + do pointer: chhoti taraf chalo, ans += max - apni oonchai.
+> - **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [0,1,0,2,1,0,1,3,2,1,2,1] me index 5 (height 0) pe khade ho: paani kitna rukega? kis-kis ko dekhna pada, kis taraf? pehle bar (index 0) pe kya? har bar pe yahi dobara karoge to kitna kaam? kya pehle se rakh loge?
+> - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): har bar pe khade ho -> peeche sabse oonchi building, aage sabse oonchi building, dono ka min - apni height = paani ([0,1,0,2,1,0,1,3,2,1,2,1] me index 5: peeche 2, aage 3, min 2, 2 - 0 = 2). Pehla bar: left deewar nahi, paani beh jaata. Har bar pe peeche / aage dobara dhoondhna bekaar -> do array (leftMax, rightMax), ya do variable leftMax / rightMax + do pointer: chhoti taraf chalo, ans += max - apni height.
 >
 > </details>
 >
@@ -2300,11 +2300,11 @@ int trap(vector<int> &height) {             // O(1) space, two pointer
 <details><summary>TASVEER + DRY RUN: [4,2,0,3,2,5] -> 9 (dry run ke baad khol)</summary>
 
 ```
-unchai 5 |                 #
-unchai 4 |  #  ~  ~  ~  ~  #        # = deewar (building)
-unchai 3 |  #  ~  ~  #  ~  #        ~ = ruka paani
-unchai 2 |  #  #  ~  #  #  #
-unchai 1 |  #  #  ~  #  #  #
+height 5 |                 #
+height 4 |  #  ~  ~  ~  ~  #        # = deewar (building)
+height 3 |  #  ~  ~  #  ~  #        ~ = ruka paani
+height 2 |  #  #  ~  #  #  #
+height 1 |  #  #  ~  #  #  #
          +-------------------
    index    0  1  2  3  4  5
    height   4  2  0  3  2  5
@@ -2321,7 +2321,7 @@ kadam  left right  h[left] <= h[right]?   andar kya hua                      lef
         5    5      left < right nahi -> ruko (5 wali sabse unchi deewar pe mile, uspe paani nahi)
 
 paani leftMax se kyun kata: right pe 5 wali badi deewar pakki khadi hai, to paani us taraf nahi bahega;
-  had chhoti taraf (left ki sabse unchi = 4) se tay hoti -> paani = 4 - apni unchai.
+  had chhoti taraf (left ki sabse unchi = 4) se tay hoti -> paani = 4 - apni height.
 rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baar bhi nahi chala.
 ```
 
@@ -2356,8 +2356,8 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 
 **SAWAAL**
 
-Ek string di hai. Usme kitni substrings (lagaatar akshar) palindrome hain, wo gino.
-Akela akshar bhi palindrome gina jaata hai,
+Ek string di hai. Usme kitni substrings (lagaatar character) palindrome hain, wo gino.
+Akela character bhi palindrome gina jaata hai,
 aur alag jagah wali same substring alag gini jaati hai.
 
 **Example 1**
@@ -2374,7 +2374,7 @@ Kyun:   lambai 1: a, a, a        -> 3
 ```
 Input:  s = "abc"
 Output: 3
-Kyun:   sirf akele akshar a, b, c palindrome. ab, bc, abc nahi. = 3.
+Kyun:   sirf akele character a, b, c palindrome. ab, bc, abc nahi. = 3.
 ```
 
 **Example 3**
@@ -2428,7 +2428,7 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **har index pe do beech:** ek akshar wala `solve(i, i)`, do akshar wala `solve(i, i + 1)`.
+> - **har index pe do beech:** ek character wala `solve(i, i)`, do character wala `solve(i, i + 1)`.
 > - **`while (i >= 0 && j < s.size() && s[i] == s[j])`:** range PEHLE, phir milao. Har match pe `count++` (ant me ek baar nahi).
 > - **`int &count`:** phailne ka kaam alag function me, bina `&` bahar wali ginti badhti hi nahi.
 >
