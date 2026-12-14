@@ -8,14 +8,16 @@
 #### ── AKELA SAWAAL (koi parivaar nahi): sort + lower / upper bound se ginti ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: sort + bound se ginti.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: har bande pe khade ho. Sab me se wo hatao jo uske aane se PEHLE khatam, aur jo uske jaane ke BAAD shuru.**
+> Khaas lines, Maximum Team Size (Walmart OA):
 > ```
-> team size   sort(s);   sort(e);
->             int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();       (pehle khatam)
->             int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());   (baad me shuru)
->             ans = max(ans, n - up - lb);
+> sort(s);                                           (saare start)
+> sort(e);                                           (saare end)
+> int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();       (pehle khatam)
+> int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());   (baad me shuru)
+> ans = max(ans, n - up - lb);
 > ```
+> Copy pe likh: tera 5-Dec wala [4,7] pe khada: 5 - 1 - 1 = 3. Kaun pehle khatam, kaun baad me shuru?
 
 ### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)
 
