@@ -37,15 +37,28 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: 2-MAP BIJECTION  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Isomorphic Strings -> Word Pattern.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Isomorphic Strings (LC-205) -> Word Pattern (LC-290).**
+>
+> Dhaancha (tera hi code): DO map, dono taraf ka rishta pakka
 > ```
-> isomorphic   if ((mp1.count(s[i]) == 1 && mp1[s[i]] != t[i]) ||
->              (mp2.count(t[i]) == 1 && mp2[t[i]] != s[i]))   return false;
-> pattern      if ((mp1.count(pattern[i]) == 1 && mp1[pattern[i]] != word) ||
->              (mp2.count(word) == 1 && mp2[word] != pattern[i]))   return false;
+> Isomorphic Strings (LC-205)
+>     for (int i = 0; i < s.size(); i++) {
+>         if ((mp1.count(s[i]) == 1 && mp1[s[i]] != t[i]) ||      (s wala pehle kisi aur se juda)
+>             (mp2.count(t[i]) == 1 && mp2[t[i]] != s[i]))        (t wala pehle kisi aur se juda)
+>             return false;
+>         else {
+>             mp1[s[i]] = t[i];
+>             mp2[t[i]] = s[i];
+>         }
+>     }
+>
+>
+> Word Pattern (LC-290)                              <- upar wala, bas
+>     t[i] ki jagah  word  (stringstream ss(s);  while (ss >> word))
+>     aakhir me:  return pattern.size() == j;        (shabd aur akshar barabar?)
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Yaad aaya? Ek hi map kyun nahi chalta? ("ab" aur "aa" pe chala ke dekh)
 
 ### ▸ ISOMORPHIC STRINGS (LC-205)
 
@@ -288,10 +301,11 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: map me (target - number) pehle dhoondho, mila to dono index; phir apna number daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Two Sum (LC-1):
 > ```
-> two sum     if (mp.find(target - nums[i]) != mp.end()) return {mp[target - nums[i]], i};
->             mp[nums[i]] = i;
+> if (mp.find(target - nums[i]) != mp.end())         (PEHLE partner dekho)
+>     return {mp[target - nums[i]], i};
+> mp[nums[i]] = i;                                   (PHIR apna daalo)
 > ```
 
 ### ▸ TWO SUM (LC-1)
@@ -399,9 +413,11 @@ vector<int> twoSum(vector<int> &nums, int target) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: s pe ++, t pe --, sab 0 bache to anagram.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Valid Anagram (LC-242):
 > ```
-> valid anagram   s pe mp[it]++;   t pe mp[it]--;   if (it.second != 0) return false;
+> s ke har akshar pe   mp[it]++;
+> t ke har akshar pe   mp[it]--;
+> koi bhi it.second != 0   ->  return false;
 > ```
 
 ### ▸ VALID ANAGRAM (LC-242)
@@ -515,9 +531,11 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: har shabd ko sort karo, wahi map ki chaabi.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Group Anagrams (LC-49):
 > ```
-> group anagrams  string key = it;   sort(begin(key), end(key));   mp[key].push_back(it);
+> string key = it;
+> sort(begin(key), end(key));                        ("eat", "tea" dono -> "aet")
+> mp[key].push_back(it);
 > ```
 
 ### ▸ GROUP ANAGRAMS (LC-49)
@@ -605,12 +623,8 @@ upar VALID ANAGRAM ka bhai.
 >
 > </details>
 
-<details><summary>Brute se KEY ka CACHE (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
-
-</details>
+> **Brute se KEY ka CACHE:** brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
 
 **CODE**
 ```cpp
@@ -640,19 +654,42 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MAP ME PARTNER PEHLE DHOONDHO, PHIR APNA DAALO  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Subarray Sum = K -> Longest Subarray Sum -> Count Divisible Pairs.**
-> Teeno ka for loop lagbhag same: pehle map me partner dekho, phir apna daalo. Bas kahin `sum - k`, kahin lambai, kahin mod.
-> Saancha (tera hi code):
-> ```
-> subarray k   mp[0] = 1;    sum += nums[i];   count += mp[sum - k];   mp[sum]++;
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Subarray Sum Equals K (LC-560) -> Longest Subarray with Sum K -> Count Pairs Divisible by K.**
 >
-> longest      mp[0] = -1;   if (mp.count(sum - k)) ans = max(ans, i - mp[sum - k]);
->              if (!mp.count(sum)) mp[sum] = i;   <- upar wala, ginti ki jagah PEHLA index
->
-> divisible    int rem = (((it % k) + k) % k);   count += mp[(k - rem) % k];   mp[rem]++;
->              <- subarray k jaisa, bas sum ki jagah rem, partner = (k - rem) % k, mp[0] pehle se nahi
+> Dhaancha (teeno me same, tera hi code): PEHLE map me partner dekho, PHIR apna daalo
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> for (...) {
+>     ... sum / rem banao ...
+>     ... map me PARTNER dekho, ans badhao ...
+>     ... apna map me DAALO ...
+> }
+> ```
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Subarray Sum Equals K (LC-560)
+>     mp[0] = 1;                                     (shuru se hi jod k, ek baar gino)
+>     sum += nums[i];
+>     count += mp[sum - k];                          (partner = sum - k, kitni BAAR)
+>     mp[sum]++;
+>
+>
+> Longest Subarray with Sum K                        <- upar wala, bas ginti ki jagah LAMBAI
+>     mp[0] = -1;                                    (shuru se tukda: i - (-1) = i + 1)
+>     sum += nums[i];
+>     if (mp.count(sum - k))
+>         ans = max(ans, i - mp[sum - k]);
+>     if (!mp.count(sum))
+>         mp[sum] = i;                               (sirf PEHLA index, lamba chahiye)
+>
+>
+> Count Pairs Divisible by K                         <- upar wala, bas sum ki jagah REM
+>     int rem = ((it % k) + k) % k;                  (minus number bhi 0..k-1 me)
+>     count += mp[(k - rem) % k];                    (partner rem)
+>     mp[rem]++;
+> ```
+>
+> Yaad aaya? Longest me `mp[sum] = i` har baar kyun nahi likhte, sirf pehli baar kyun?
 
 ### ▸ SUBARRAY SUM = K (LC-560)
 
@@ -730,7 +767,7 @@ Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
 >
 > </details>
 
-<details><summary>SUM - K KYUN CHALTA HAI (dry run ke baad khol)</summary>
+**SUM - K KYUN CHALTA HAI**
 
 ```
 Hum dhadadhad aage chalte hain aur sum jodte jaate hain. sum = yahan tak ka poora jod.
@@ -747,8 +784,6 @@ to wahan ke BAAD se yahan tak ka jod theek k hai.
 Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho.
 Tukda = abhi ka sum - peeche ka sum. To peeche ka sum = sum - k. Wahi map me dhoondte hain.
 ```
-
-</details>
 
 **CODE**
 ```cpp
@@ -864,13 +899,9 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > </details>
 
-<details><summary>FARAK (subarray sum = k se) (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **FARAK (subarray sum = k se):**
 > start: mp[0] = 1 ki jagah mp[0] = -1   (index -1: shuru se i tak ka tukda, lambai = i + 1)
-
-</details>
 
 <details><summary>SUM - K KYUN CHALTA HAI (upar SUBARRAY SUM = K wali hi trick) (dry run ke baad khol)</summary>
 
@@ -1018,15 +1049,9 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > </details>
 
-<details><summary>Brute se hashmap CACHE, A[i] kyun (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> pairs (i<j): (A[i]+A[j])%k==0. brute O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n)
+> **Brute se hashmap CACHE:** pairs (i<j): (A[i]+A[j])%k==0. brute O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n)
 > A[i] KYUN, prefix NAHI: pair = 2 ALAG element (contiguous range nahi) -> har element ka apna rem
-
-</details>
-
-<details><summary>SAAR (dry run ke baad khol)</summary>
 
 > [!IMPORTANT]
 > **★ k-rem ka INTUITION (ek element se, concrete):**
@@ -1035,8 +1060,6 @@ upar SUBARRAY SUM = K ka bhai.
 > ab MAP me dekho: koi element pehle aaya jiska remainder 2 tha?
 > mp[2] jitna -> utne pair bane (har aisa element 1 ke saath jodi banata).
 > yehi hai partner = (k - rem) = 3 - 1 = 2.
-
-</details>
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -1086,9 +1109,13 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Longest Consecutive Sequence (LC-128):
 > ```
-> consecutive   if (!st.count(num - 1)) { while (st.count(currNum + 1)) { currNum++;   count++; } }
+> if (!st.count(num - 1))                            (sirf chain ka SHURU)
+>     while (st.count(currNum + 1)) {
+>         currNum++;
+>         count++;
+>     }
 > ```
 
 ### ▸ LONGEST CONSECUTIVE SEQ (LC-128)
@@ -1227,10 +1254,11 @@ int longestConsecutive(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: same mila to count++, alag mila to count--, 0 hua to naya candidate.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Majority Element (LC-169):
 > ```
-> majority      if (candidate == nums[i]) count++;
->               else { count--;   if (count == 0) { candidate = nums[i];   count = 1; } }
+> same mila   ->  count++;
+> alag mila   ->  count--;
+>                 count == 0 hua  ->  candidate = nums[i];  count = 1;
 > ```
 
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
@@ -1306,12 +1334,8 @@ Kyun:   ek hi number, 1 baar > 1/2 = 0.
 >
 > </details>
 
-<details><summary>Map wala seedha tareeka (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> map se: mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
-
-</details>
+> **Map wala seedha tareeka:** mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
 
 **CODE**
 ```cpp
@@ -1350,10 +1374,13 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: har value ke index (value - 1) pe minus laga do, jo index plus bacha wahi gayab number.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Find All Numbers Disappeared in an Array (LC-448):
 > ```
-> disappeared   int index = abs(nums[i]) - 1;   if (nums[index] > 0) nums[index] = -nums[index];
->               if (nums[i] > 0) ans.push_back(i + 1);
+> pehla loop :  int index = abs(nums[i]) - 1;        (abs: pehle se minus ho sakta)
+>               if (nums[index] > 0)
+>                   nums[index] = -nums[index];      (value ke ghar pe nishaan)
+> doosra loop:  if (nums[i] > 0)
+>                   ans.push_back(i + 1);            (jis ghar pe nishaan nahi = gayab)
 > ```
 
 ### ▸ FIND DISAPPEARED NUMBERS (LC-448)
@@ -1500,10 +1527,11 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage lambai likh do, phir decode me seedha utne akshar utha lo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe Hello World chala le, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Encode and Decode Strings (LC-271):
 > ```
-> encode/decode encoded += to_string(it.size());   encoded += '#';   encoded += it;
->               while (s[i] != '#') { len = len * 10 + (s[i] - '0');   i++; }   i++;   s.substr(i, len);   i += len;
+> encode :  lambai + '#' + shabd                    ("Hello" -> "5#Hello")
+> decode :  '#' tak ank padho   ->  len = len * 10 + (s[i] - '0');   (lambai do ank ki bhi)
+>           '#' kooda, phir       ->  s.substr(i, len);  i += len;
 > ```
 
 ### ▸ ENCODE AND DECODE STRINGS (LC-271)
@@ -1641,16 +1669,36 @@ vector<string> decode(string s) {
 
 > [!CAUTION]
 > **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Server Error Streak -> CSV Marks Total -> Shift Minutes.**
-> Saancha (tera hi code):
-> ```
-> streak   ss >> server >> code >> msg;   mp[server]++;   mp[server] = 0;
 >
-> csv      getline(ss, name, ',');   int t = stoi(marks);   mp[name] += t;
->
-> shift    getline(ss1, HH1, ':');   int mins1 = stoi(HH1) * 60 + stoi(MM1);
->          return (mins2 - mins1 + 1440) % 1440;
+> Dhaancha (teeno me same, tera hi code): line ko TODO (stringstream), phir hisaab
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> Server Error Streak                                (space se todo, har server ki ginti)
+>     stringstream ss(s);
+>     ss >> server >> code >> msg;
+>     if (msg == "error") {
+>         mp[server]++;
+>         if (mp[server] >= 3) {
+>             count++;
+>             mp[server] = 0;
+>         }
+>     }
+>     else if (msg == "success")
+>         mp[server] = 0;                            (lagaataar TOOTA, ginti 0)
+>
+>
+> CSV Marks Total                                    <- upar wala, bas ',' se todo
+>     getline(ss, name, ',');
+>     getline(ss, sub, ',');
+>     getline(ss, marks, ',');
+>     mp[name] += stoi(marks);
+>
+>
+> Shift Minutes                                      <- ':' se todo, map nahi, minute ka hisaab
+>     getline(ss1, HH1, ':');
+>     getline(ss1, MM1, ':');
+>     int mins1 = stoi(HH1) * 60 + stoi(MM1);
+>     return (mins2 - mins1 + 1440) % 1440;          (aadhi raat paar: +1440)
+> ```
 
 ### ▸ SERVER ERROR STREAK  (03/11)
 
@@ -1750,12 +1798,8 @@ kul alert = 1
 >
 > </details>
 
-<details><summary>Pench: KISKA lagaataar (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> pench: beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)
-
-</details>
+> **Pench, KISKA lagaataar:** beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)
 
 **CODE**
 ```cpp
@@ -1935,23 +1979,17 @@ Output: 2
 Kyun:   23:59 se 24:00 = 1 minute, 00:00 se 00:01 = 1 minute. 1 + 1 = 2.
 ```
 
-<details><summary>SAAR (dry run ke baad khol)</summary>
+**SAAR**
 
 ```
 dono time ko MINUTE me badlo, phir ghatao. ghante aur minute alag ghatao to MM ka udhaar lena padta, ulajh jaata.
 ```
-
-</details>
-
-<details><summary>KYUN 1440 (dry run ke baad khol)</summary>
 
 ```
 KYUN 1440: din me 24 * 60 = 1440 minute.
   minus aaya:   75 - 1350 = -1275 -> +1440 = 165                  (raat 12 paar)
   minus nahi:   1050 - 540 = 510 -> +1440 = 1950 -> %1440 = 510   (% se extra din wapas hata)
 ```
-
-</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -2025,7 +2063,7 @@ int shiftMinutes(string start, string end) {
 }
 ```
 
-<details><summary>ULTA: minute -> wapas "HH:MM" (grill 10-Nov, library me naya) (dry run ke baad khol)</summary>
+**ULTA: minute -> wapas "HH:MM"** (grill 10-Nov, library me naya)
 
 > [!IMPORTANT]
 > **Twist:** time ko `m` minute aage / peeche karo (`m` minus bhi). Upar wali `+1440 %1440` hi, bas end me minute ko wapas ghadi banao: ghante = `total / 60`, minute = `total % 60`.
@@ -2038,8 +2076,6 @@ string ans = (H < 10 ? "0" : "") + to_string(H) + ":" + (M < 10 ? "0" : "") + to
 // "00:10", m = -20 :  (10 - 20 + 1440) % 1440 = 1430 -> 1430/60 = 23, 1430%60 = 50 -> "23:50"
 // "23:45", m = +30 :  (1425 + 30 + 1440) % 1440 = 15 -> 15/60 = 0, 15%60 = 15     -> "00:15"
 ```
-
-</details>
 
 **Milte-julte (mann ho to):** LC-539 Minimum Time Difference · LC-2224 Minimum Number of Operations to Convert Time
 
