@@ -2145,6 +2145,7 @@ vector<int> findAnagrams(string s, string p) {
     while (j < s.size()) {
         mp2[s[j] - 'a'] += 1;               // ★ j aaya -> +1
         if (j - i + 1 == p.size()) {        // == : window poora p-size hua tabhi check
+                                            // IF kyun, WHILE nahi: size TAY (p.size()), har kadam EK aaya EK gaya -> ek hi hatana
             if (mp1 == mp2)                 // dono map barabar = anagram -> START-index push
                 ans.push_back(i);
             mp2[s[i] - 'a']--;              // ★ i gaya -> -1
