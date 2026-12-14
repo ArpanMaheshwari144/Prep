@@ -37,7 +37,7 @@ saath me:
  2   Burger Singh band, search me abhi bhi       ->  Postgres aur ES sync, band dukaan "Closed" dikhe, Zomato jaisa (DB -> search sync)
  3   dopahar ka naya burger, ES ko raat 2 baje   ->  badlaav aate hi event ES ko + raat ki job jo chhoota (change event, reconciliation)
  3b  Kafka chahiye?                              ->  numbers dekh ke: 10-20 hazaar seedha sambhle, Kafka nahi; 1 lakh peak pe socho
- 4   300 m wali 4.6 star 15ve number pe          ->  sort user chune (rating / doori), server sort kare, phone ko pehle 10 (pagination)
+ 4   300 m wali 4.6 star 15ve number pe          ->  sort user chune (rating / distance), server sort kare, phone ko pehle 10 (pagination)
  5   10 user "11 baje", 1 user "9 baje"          ->  maalik ka likha sach, nahi to saare saal ke review (owner-verified > crowdsourced)
 ```
 
@@ -134,7 +134,7 @@ Koi badlaav hua to ek single job chala do. Raat ko jo job chalegi wo to chalegi,
 
 Rating wale upar aayenge, par ye depend karta hai. Frontend pe sort ka option laga sakte hain: kilometer se sort ya rating se, user jo chune wo upar. Server ke paas saare restaurant rahenge, phone ke paas wahi jaayenge jo sort hue. Burger likha to saare aate hain: Burger King, naam me burger, menu me burger, neeche hi sahi par aate hain. Ravi ne "rating se sort" kiya to rating wale upar, chahe 4 km ho, 10 km ya 15 km.
 
-*Technical me:* "sort ka option user chune" = sort param (rating / doori), "server ke paas saare, phone ko sorted pehle 10" = server-side sort (Elasticsearch me) + pagination.
+*Technical me:* "sort ka option user chune" = sort param (rating / distance), "server ke paas saare, phone ko sorted pehle 10" = server-side sort (Elasticsearch me) + pagination.
 
 
 ████████████████████████████████████████████████

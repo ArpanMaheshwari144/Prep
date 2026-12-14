@@ -72,7 +72,7 @@ saath me:
  6d2 payment, ticket do alag service               ->  beech me DB: ticket PENDING row, ticket service padh ke banaye
  6e  bank ne 12 min lagaye, seat Priya ko          ->  payment SUCCESS + booking FAILED: REFUND_PENDING, raat ki job
  6f  purana PENDING ne SUCCESS kaata               ->  likhne se pehle DB dekho (conditional update); DB se sync job
- 6f2 PENDING aur SUCCESS ulte kram me (15-Nov)     ->  har khabar pe number, 2 ruke jab tak 1 (sequence number)
+ 6f2 PENDING aur SUCCESS ulte order me (15-Nov)     ->  har khabar pe number, 2 ruke jab tak 1 (sequence number)
  6f3 Razorpay PENDING bhejta hi nahi (1-Dec)       ->  PENDING hamara; PSP se sirf SUCCESS / FAILED (webhook / poll)
  6g  "refund shuru" ko "ho gaya" likha             ->  pakke jawab pe hi REFUNDED + stuck refund job (5 din)
  6g2 refund ke do event                            ->  "shuru" = REFUND_PENDING, "poora" = REFUNDED
@@ -449,7 +449,7 @@ API dheemi ho sakti hai, purana jawab der se aa sakta hai, isliye hamesha DB dek
 
 *Technical me:* "ek mote register me sach" = source of truth (DB), "likhne se pehle DB dekho, SUCCESS ke upar PENDING nahi" = conditional update (sirf tab likho jab abhi PENDING ho) = state machine, haalat sirf aage jaati, "DB se parchi theek, ulta nahi" = reconciliation / sync job.
 
-**▸ Arpan ka doosra jawab (PENDING aur SUCCESS kram se, line by line)** (ye 15-Nov ke scene pe tha jisme Razorpay PENDING bhejta; asal me Razorpay PENDING bhejta hi nahi, neeche 1-Dec wala jawab) PENDING aur SUCCESS kram se, line by line jaane chahiye, warna dikkat.
+**▸ Arpan ka doosra jawab (PENDING aur SUCCESS order se, line by line)** (ye 15-Nov ke scene pe tha jisme Razorpay PENDING bhejta; asal me Razorpay PENDING bhejta hi nahi, neeche 1-Dec wala jawab) PENDING aur SUCCESS order se, line by line jaane chahiye, warna dikkat.
 
 Maan le kisi ne 4 seat book ki, aur jo main banda hai jiske paas ticket hai wo aaya nahi, kya main baaki 3 ko jaane dunga? Nahi. Waise hi pehle PENDING rakhunga, phir SUCCESS.
 

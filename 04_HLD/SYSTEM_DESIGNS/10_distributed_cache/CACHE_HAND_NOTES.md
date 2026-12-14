@@ -205,7 +205,7 @@ TTL alag cheez hai. Sync job tab lagaunga jab cache baar-baar update hota ho (di
 *Technical me:* TTL (samay pe khud mite) / delete (likhte waqt hum kaatein) / sync job (peeche se milaye) = teen raaste, jagah dekh ke chuno.
 
 **▸ Maan lo poochhe: pehle DB likho phir parchi kaato, ulta kyun nahi?**
-Wo bhi chalta hai, beech ka chhed thoda chhota hota hai, par chhed wahan bhi hai: ek dheemi read purana naam laake parchi pe likh sakti hai. Isliye peeche wala banda dono kram me chahiye; kaatna fail hua to dobara kaato. Bilkul pakka chahiye to wahi lock / version check.
+Wo bhi chalta hai, beech ka chhed thoda chhota hota hai, par chhed wahan bhi hai: ek dheemi read purana naam laake parchi pe likh sakti hai. Isliye peeche wala banda dono order me chahiye; kaatna fail hua to dobara kaato. Bilkul pakka chahiye to wahi lock / version check.
 
 *Technical me:* "pehle DB phir kaato" = write-then-invalidate, "kaatna fail to dobara" = invalidation retry, "pakka chahiye" = version check / lock.
 
@@ -277,7 +277,7 @@ DB theek hua, chhotu dobara gaya, nayi jaankari Redis me daali, local ka TTL kha
 
 **Arpan:** Main khud ko scene me rakh ke dekhta hoon. Mere paas 1 se 10 tak gintee hai. Ek ladka aaya: "11 hai?" Main andar jaake dekhta hoon, nahi hai. Phir aaya: "33 hai?" Phir andar gaya, nahi hai. 2-3 baar aisa hua, har baar andar jaana pada, main pareshaan ho gaya. Aise to wo number badhata jaayega aur main har baar andar bhaagta rahunga.
 
-To main parchi pe likh lunga "mere paas 1 se 10 tak hai", isse bada koi maange to wahin mana: "11 nahi hai, nikal", andar jaane ki zaroorat hi nahi. Fayda: sabka naam yaad rakhne ki zaroorat nahi, bas ek range. DB SQL hai, id 1, 2, 3 kram se banti, to DB me 1 se 10 crore user hain to beech wale zyadatar milenge; koi na mile (user ne account delete kiya, ya number chhoot gaya) to neeche wala null raasta. 50 crore maanga to parchi dekh ke wahin mana, DB tak gaya hi nahi.
+To main parchi pe likh lunga "mere paas 1 se 10 tak hai", isse bada koi maange to wahin mana: "11 nahi hai, nikal", andar jaane ki zaroorat hi nahi. Fayda: sabka naam yaad rakhne ki zaroorat nahi, bas ek range. DB SQL hai, id 1, 2, 3 order se banti, to DB me 1 se 10 crore user hain to beech wale zyadatar milenge; koi na mile (user ne account delete kiya, ya number chhoot gaya) to neeche wala null raasta. 50 crore maanga to parchi dekh ke wahin mana, DB tak gaya hi nahi.
 
 Range ke andar wala, jaise 500, nahi mila to null de do; null ka kya karna wo uska engineer if-else lagaye. Aur koi 500 baar-baar maange (range ke andar, par hai nahi), to main parchi pe likh lunga "500 = null"; ab koi bhi 500 maange, DB jaaunga hi nahi.
 

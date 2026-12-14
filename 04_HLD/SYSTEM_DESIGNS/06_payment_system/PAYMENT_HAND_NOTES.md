@@ -138,7 +138,7 @@ Ek aisa system bana do, aisi API jo ye kaam khud kare. Har cheez ke liye alag-al
 
 **DB kaunsa: SQL ya NoSQL?** Arpan: Mera jhukaav consistency pe bahut zyada hai, system consistent hona chahiye. SQL DB ACID properties follow karta hai (atomicity, consistency); yahan NoSQL ki maang nahi hai, data consistency maangta hai. Hum transaction, ACID, consistency wali cheezon pe zyada baat kar rahe hain, scale pe itni nahi. Scale pehle replicas aur index laga ke sambhalenge; sharding (partition) baad me, wo bahut badi baat hai. To MySQL ya Postgres.
 
-*Technical me:* paisa = ACID chahiye = SQL (Postgres / MySQL); scale ka kram: read replica + index pehle, shard aakhir me.
+*Technical me:* paisa = ACID chahiye = SQL (Postgres / MySQL); scale ka order: read replica + index pehle, shard aakhir me.
 
 **Arpan (round):** DB SQL hoga: consistency chahiye, likhai bahut zyada nahi hai, aur rollback chahiye. Aisa nahi ki NoSQL rollback nahi kar sakta, par is data ki maang yahi hai.
 
@@ -187,7 +187,7 @@ Beech me ek register rakho, usme likh lo "initiate hua". Server gira to aake dek
 
 *Technical me:* "parchi + main table ek transaction" = transactional outbox · "naya server parchi dekh ke bhejega" = outbox poller / relay · "PSP ke paas key" = payment id hi PSP ki idempotency key.
 
-**▸ Neeche gaye: har kadam pe likho, round 29-Nov, Arpan** Server, DB aur PSP teen cheez hain. Server kabhi bhi gir sakta hai, isliye har kadam pe likh lo: bhejne se pehle likho "bhejna hai", bhejne ke baad likho "bhej diya". Kram ye: pehle DB me INITIATED, phir PSP ko bheja to PENDING, phir PSP ka jawab (webhook) aaya to DB me SUCCESS / FAILED. Kahan likhna, wo hamari marzi: DB me, outbox table me (ek hi transaction), Redis me thodi der ki parchi, logs me. Server gira to likha hua padha hai; naya server aayega, parchi padhega, wahi se aage badhega.
+**▸ Neeche gaye: har kadam pe likho, round 29-Nov, Arpan** Server, DB aur PSP teen cheez hain. Server kabhi bhi gir sakta hai, isliye har kadam pe likh lo: bhejne se pehle likho "bhejna hai", bhejne ke baad likho "bhej diya". Order ye: pehle DB me INITIATED, phir PSP ko bheja to PENDING, phir PSP ka jawab (webhook) aaya to DB me SUCCESS / FAILED. Kahan likhna, wo hamari marzi: DB me, outbox table me (ek hi transaction), Redis me thodi der ki parchi, logs me. Server gira to likha hua padha hai; naya server aayega, parchi padhega, wahi se aage badhega.
 
 ```
 Pay dabaya -> DB: INITIATED (+ outbox "PSP ko bhejna hai", ek transaction)
@@ -212,7 +212,7 @@ server gira kisi bhi beech  -> naya server likha hua padh ke wahi se aage
 
 **▸ Maan lo ek wallet se do ALAG payment ek saath (600 me 500 + 500, alag key)**
 
-**Arpan (banking kadam 3, wahi dikkat):** Ise ek hi kram me kar lo, dekhna aur kaatna ek hi kram me. Jisne pehle 600 dekha, wo pehle kaat de; ab 100 bache, doosre ko 600 dikhne nahi chahiye.
+**Arpan (banking kadam 3, wahi dikkat):** Ise ek hi order me kar lo, dekhna aur kaatna ek hi order me. Jisne pehle 600 dekha, wo pehle kaat de; ab 100 bache, doosre ko 600 dikhne nahi chahiye.
 
 *Technical me:* alag key = unique constraint nahi rokega; ek query me check + kaato (`balance - 500 WHERE balance >= 500`) = row lock.
 

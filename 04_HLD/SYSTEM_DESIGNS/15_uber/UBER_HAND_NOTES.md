@@ -22,7 +22,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 
 saath me:
   · Raju (phone har 4 sec) --> Location Service --> Redis (abhi ki jagah, geohash dabbe) + Kafka -> raasta batch me Cassandra
-  · Arpan "Book" --> matching: apna + aas-paas ke dabbe, sadak ki doori (ETA), 15-20 sec ki booking saath (batch)
+  · Arpan "Book" --> matching: apna + aas-paas ke dabbe, sadak ki distance (ETA), 15-20 sec ki booking saath (batch)
   · request aas-paas ke saare KHAALI driver ko, jo pehle accept kare uski (umar 30 sec, ghadi server ki)
   · bheed me line + surge
   · Raju live dikhe: WebSocket + pub/sub
@@ -38,7 +38,7 @@ saath me:
  4   dabbe ke kinare, bagal me driver            ->  gola khincho, chhoote dabbe bhi (aas-paas ke cell)
  4b  normal din gole me koi cab nahi             ->  gola dheere-dheere bada (expanding ring)
  4c  driver aate-jaate, kisko bajao              ->  sirf khaali ka phone bajao, request umar 30 sec (broadcast, TTL)
- 4d  nadi ke us paar 500 m, pul 4 km             ->  sadak se asli doori / der, gole ke kuch driver pe (ETA)
+ 4d  nadi ke us paar 500 m, pul 4 km             ->  sadak se asli distance / der, gole ke kuch driver pe (ETA)
  5   Raju pe ek second me do ride                ->  parchi, khaali ho tabhi, ek kadam me (hold / lock), request umar 30 sec
  5b  pehle dekha khaali, phir alag book          ->  select + update ek kadam (atomic conditional update, WHERE FREE)
  5c  net atka, Book do baar                      ->  wahi booking ID, server reject (idempotency)
@@ -61,7 +61,7 @@ saath me:
 13c  gateway ka jawab aaye hi na                 ->  hamari ghadi 30-55 sec, webhook; baad me kata to REFUND_PENDING
 13d  cash diya, 5 min baad GPay se bhi kata      ->  30 sec FAILED; wallet / doosra PSP / cash; der se kata to raat job
 14   Raju ka phone band, naksha pe gayab         ->  ek-do baar dekho phir band (location timeout); support ride band
-15   Car A Arpan se 2 km, Ravi se 1 km           ->  sab saath milao, kul doori km me kam (batch matching)
+15   Car A Arpan se 2 km, Ravi se 1 km           ->  sab saath milao, kul distance km me kam (batch matching)
 15b  accept ke baad gaadi badlegi?               ->  nahi, accept ke baad pakka; badalna sirf accept se pehle
 15c  Arpan 7:00:00, Ravi 7:00:02                 ->  turant mat do, 15-20 sec ruk ke sab saath (batching window)
 15d  Arpan baar-baar peeche                      ->  1-2 baar ho chuka to agli gaadi usi ki (aging)
@@ -102,7 +102,7 @@ NFR  S  5 lakh driver har 4 sec jagah bhejein · concert pe 50-60 hazaar ek saat
      driver tez aaye = traffic hamare haath me nahi, NFR nahi
 ```
 
-Pehle sawaal: concert / match ki bheed lein? (haan to surge, kiraya pehle hi dikhe, kadam 6) · ek saath kai booking pe sabki milake doori kam, der wala baar-baar peeche na rahe? (kadam 15, 15c) · traffic me sach me bahut der fanse to kiraya badhe, laal batti pe nahi? (kadam 12) · PSP (Razorpay jaisa) ka timeout kitna?
+Pehle sawaal: concert / match ki bheed lein? (haan to surge, kiraya pehle hi dikhe, kadam 6) · ek saath kai booking pe sabki milake distance kam, der wala baar-baar peeche na rahe? (kadam 15, 15c) · traffic me sach me bahut der fanse to kiraya badhe, laal batti pe nahi? (kadam 12) · PSP (Razorpay jaisa) ka timeout kitna?
 
 ```
 Numbers 5 lakh driver, har 4 sec jagah -> ~1.25 lakh likhai / sec · booking shaam ko hazaaron / sec
@@ -223,9 +223,9 @@ Raju akela tha aur dabbe se nikal gaya to Arpan ko us waqt koi nahi dikhega, jai
 
 **▸ Maan lo (Gomti nadi) seedhi lakeer pe sabse paas Raju 500 meter, par nadi ke us paar, pul 4 km door; isi kinare Shyam 1.5 km. System ne Raju diya, Arpan 18 minute khada.**
 
-**Arpan:** Sirf ye nahi dekhunga ki map pe kaun paas dikh raha. Gole ke driver ki asli doori nikaalunga: sadak se kitni door hai, kitni der lagegi. Nadi wala saamne dikh raha par sadak se 8 km, peeche wala dikh bhi nahi raha par 2 km; to Arpan ko peeche wala. Jaam achanak lag jaaye wo alag baat, wo Uber pehle se nahi bata sakta.
+**Arpan:** Sirf ye nahi dekhunga ki map pe kaun paas dikh raha. Gole ke driver ki asli distance nikaalunga: sadak se kitni door hai, kitni der lagegi. Nadi wala saamne dikh raha par sadak se 8 km, peeche wala dikh bhi nahi raha par 2 km; to Arpan ko peeche wala. Jaam achanak lag jaaye wo alag baat, wo Uber pehle se nahi bata sakta.
 
-*Technical me:* "map pe paas" = seedhi lakeer (straight-line) doori, "sadak se kitni door" = road distance / ETA (routing se, sirf gole ke kuch paas wale driver pe).
+*Technical me:* "map pe paas" = seedhi lakeer (straight-line) distance, "sadak se kitni door" = road distance / ETA (routing se, sirf gole ke kuch paas wale driver pe).
 
 
 ████████████████████████████████████████████████
@@ -495,17 +495,17 @@ Phone apni location khud bhejta hai, server poochhta nahi. Location aani band hu
 
 Ek booking ko akele mat dekho.
 
-Do booking aayi aur do gaadi hain, to dono user aur dono gaadi ki jagah (latitude / longitude) rakh ke har jodi ki doori nikaalo: Arpan se Car A kitni, Car B kitni, Ravi se Car A kitni, Car B kitni.
+Do booking aayi aur do gaadi hain, to dono user aur dono gaadi ki jagah (latitude / longitude) rakh ke har jodi ki distance nikaalo: Arpan se Car A kitni, Car B kitni, Ravi se Car A kitni, Car B kitni.
 
-Phir jodi aisi do ki sabki milake doori kam aaye: Ravi ko beech wali Car A, Arpan ko bahar wali Car B. Doori km me naapo, minute me nahi, kyunki minute traffic se ghat-badh jaate hain.
+Phir jodi aisi do ki sabki milake distance kam aaye: Ravi ko beech wali Car A, Arpan ko bahar wali Car B. Distance km me naapo, minute me nahi, kyunki minute traffic se ghat-badh jaate hain.
 
-Aur ek baar driver ne accept kar liya to gaadi pakki, use todna nahi; driver khud cancel kare tabhi dobara doori nikaalo.
+Aur ek baar driver ne accept kar liya to gaadi pakki, use todna nahi; driver khud cancel kare tabhi dobara distance nikaalo.
 
-*Technical me:* "dono ko saath milao, kul doori kam" = batch matching (kai booking aur kai gaadi ek saath, sabka milake pickup kam).
+*Technical me:* "dono ko saath milao, kul distance kam" = batch matching (kai booking aur kai gaadi ek saath, sabka milake pickup kam).
 
 **▸ Neeche gaye: accept ke baad gaadi badlegi?**
 
-**Arpan:** Main Uber banata to accept se pehle dono ki doori dekh ke gaadiyan badal deta.
+**Arpan:** Main Uber banata to accept se pehle dono ki distance dekh ke gaadiyan badal deta.
 
 *Technical me:* accept ke baad assignment pakka; batch se badalna sirf accept se pehle.
 

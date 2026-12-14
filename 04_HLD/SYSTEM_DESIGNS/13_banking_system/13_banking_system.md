@@ -38,7 +38,7 @@ saath me:
  2   receipt se pehle line kati, wahi parchi       ->  log dekh ke mana (pehle wala record)
  2b  agle din sach me phir 500                     ->  same parchi = same key, nayi = nayi (idempotency key, UNIQUE)
  2c  wahi key abhi process ho rahi                 ->  unique constraint + IN_PROGRESS bhi ek jawab
- 3   600 me do counter pe 500-500                  ->  dekhna aur kaatna ek kram me (WHERE balance >= 500, row lock)
+ 3   600 me do counter pe 500-500                  ->  dekhna aur kaatna ek order me (WHERE balance >= 500, row lock)
  3b  Arpan->Ravi, Ravi->Arpan, dono atke           ->  chhota account pehle pakdo (lock ordering); DB tode + retry
  3c  1 crore transfer, sab ek line me              ->  sirf takrane walon ka group (per-account lock), counter pool
  3d  Netflix + UPI alag server pe                  ->  sticky nahi; lock lagao, ek-ek karke (SELECT FOR UPDATE)
@@ -192,14 +192,14 @@ flowchart TB
     style KY fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 3. Do counter, 600 the, dono ne kaat diya (dekhna aur kaatna ek kram me)
+## 3. Do counter, 600 the, dono ne kaat diya (dekhna aur kaatna ek order me)
 
 Branch me do counter. Arpan ke khaate me 600. Ek hi pal me do parchi, Netflix 500 aur UPI 500, alag counter pe. Dono
-cashier ne 600 dekha, dono ne kaat diya, balance -400. To dekhna aur kaatna ek hi kram me kar lo. Jisne pehle 600
+cashier ne 600 dekha, dono ne kaat diya, balance -400. To dekhna aur kaatna ek hi order me kar lo. Jisne pehle 600
 dekha, wo pehle kaat de: Netflix ke 500 turant kat gaye, ab account me 100 hain, to agla counter 600 nahi, 100
 dekhega. Doosre wale ko 600 dikhne hi nahi chahiye.
 
-**Asli naam:** ek kram = ek hi query me check + kaato (`UPDATE ... SET balance = balance - 500 WHERE id = arpan AND
+**Asli naam:** ek order = ek hi query me check + kaato (`UPDATE ... SET balance = balance - 500 WHERE id = arpan AND
 balance >= 500`: 1 row badli = kata, 0 row = paisa kam, mana). Doosre ko 600 na dikhe = row lock: UPI ki query ruk ke
 naye 100 pe jaanchti hai.
 
@@ -217,7 +217,7 @@ bhi (Arpan, Ravi, Priya). Counter hisaab se chalta, itne counter koi nahi bithat
 flowchart TB
     N["Counter 1: Netflix 500<br/>(request)"]:::card
     U["Counter 2: UPI 500<br/>(request)"]:::card
-    subgraph EK["DEKHNA AUR KAATNA EK HI KRAM ME"]
+    subgraph EK["DEKHNA AUR KAATNA EK HI ORDER ME"]
         B[("Arpan ka khaata 600:<br/>jisne pehle dekha, pehle kaate<br/>(row lock)")]:::pill
     end
     OK["Netflix kata, ab 100"]:::good
@@ -542,7 +542,7 @@ flowchart TB
 rakhni hain. Hamara chhota bank hai, branch mere shehar me, par uski koi main jagah to hogi na, head office. To use
 apne bank ki jagah head office bhej do, wahan safe rahega. Data kahin gaya nahi.
 
-**Asli naam:** head office me bhej do = purana ledger S3 me (sasta, lambe samay ke liye), data kahin gaya nahi =
+**Asli naam:** head office me bhej do = purana ledger S3 me (sasta, lambe time ke liye), data kahin gaya nahi =
 archive, phenka nahi.
 
 ```mermaid
@@ -739,7 +739,7 @@ kaam baant do: 20 lakh tu le, 30 lakh tu le. Sab apna hissa karke laaye. Phir ek
 expert hai, wo sabke tukde jod ke ek statement bana dega. Thoda time lagega, chalega.
 
 **Asli naam:** kaam baant do = map (har chhotu apne tukde ka hisaab), bada aadmi jod ke ek banaye = reduce (saare tukde
-kram se jod ke ek statement), dono milke = MapReduce.
+order se jod ke ek statement), dono milke = MapReduce.
 
 ```mermaid
 flowchart TB

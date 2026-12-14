@@ -99,11 +99,11 @@ C. PURANA DATA ARCHIVE KAR DO
                                          ("hatana" nahi — "garam se thanda")
      ★ RUKTA KAHAN HAI: archive tab tak chalta jab tak PURANA data badh raha ho.
         Jab ZINDA data khud bada ho jaye — 10 lakh user se 5 crore, sabke ACTIVE
-        order/balance — tab hatane ko kuch hai hi nahi. Archive SAMAY khareedta hai,
+        order/balance — tab hatane ko kuch hai hi nahi. Archive TIME khareedta hai,
         dikkat khatam nahi karta.
 ```
 
-> **NICHOD:** A ki chhat aa jaati · B dikkat ko chhuti hi nahi · C samay deti par rukti hai.
+> **NICHOD:** A ki chhat aa jaati · B dikkat ko chhuti hi nahi · C time deti par rukti hai.
 > Jis din LIVE data hi ek machine se bada ho jaye — sharding ke alawa kuch bachta hi nahi.
 
 ---
@@ -287,7 +287,7 @@ kyunki us range ke saare users aage chal ke ushi pe pohochte:
 ### ★★ DIKKAT JO RING ME HAI — arcs BARABAR NAHI hote
 
 > Ring ka rule hai "aage chal, jo pehla shard mile wahi". Par shard ring pe **apne naam ke hash**
-> se baithte hain — barabar doori pe baithne ki koi guarantee NAHI.
+> se baithte hain — barabar distance pe baithne ki koi guarantee NAHI.
 
 ```
    0 ─────────────────────────────────────────── max

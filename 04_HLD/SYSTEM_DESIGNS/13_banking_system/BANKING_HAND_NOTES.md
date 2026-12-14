@@ -37,7 +37,7 @@ saath me:
  2   receipt se pehle line kati, wahi parchi       ->  log dekh ke mana (pehle wala record)
  2b  agle din sach me phir 500                     ->  same parchi = same key, nayi = nayi (idempotency key, UNIQUE)
  2c  wahi key abhi process ho rahi                 ->  unique constraint + IN_PROGRESS bhi ek jawab
- 3   600 me do counter pe 500-500                  ->  dekhna aur kaatna ek kram me (WHERE balance >= 500, row lock)
+ 3   600 me do counter pe 500-500                  ->  dekhna aur kaatna ek order me (WHERE balance >= 500, row lock)
  3b  Arpan->Ravi, Ravi->Arpan, dono atke           ->  chhota account pehle pakdo (lock ordering); DB tode + retry
  3c  1 crore transfer, sab ek line me              ->  sirf takrane walon ka group (per-account lock), counter pool
  3d  Netflix + UPI alag server pe                  ->  sticky nahi; lock lagao, ek-ek karke (SELECT FOR UPDATE)
@@ -183,9 +183,9 @@ Wo dekhega: "abe yaar ye to same hi hai, ise kyun wapas bhejna, hatao." Matlab e
 
 **▸ Arpan ka jawab**
 
-Ise ek hi kram me kar lo, dekhna aur kaatna ek hi kram me. Jisne pehle 600 dekha, wo pehle kaat de: Netflix ke 500 turant kat gaye, ab account me 100 rupaye hain, to agla counter 600 nahi, 100 dekhega. Ek kar do, aur doosre wale ko 600 dikhne nahi chahiye.
+Ise ek hi order me kar lo, dekhna aur kaatna ek hi order me. Jisne pehle 600 dekha, wo pehle kaat de: Netflix ke 500 turant kat gaye, ab account me 100 rupaye hain, to agla counter 600 nahi, 100 dekhega. Ek kar do, aur doosre wale ko 600 dikhne nahi chahiye.
 
-*Technical me:* counter = do alag request (server) · "dekhna aur kaatna ek kram me" = ek query me check + kaato (`balance - 500 WHERE balance >= 500`), "doosre ko 600 dikhne nahi chahiye" = row lock.
+*Technical me:* counter = do alag request (server) · "dekhna aur kaatna ek order me" = ek query me check + kaato (`balance - 500 WHERE balance >= 500`), "doosre ko 600 dikhne nahi chahiye" = row lock.
 
 **▸ Maan lo ek hi pal me do parchi: counter 1 pe "Arpan se Ravi 500", counter 2 pe "Ravi se Arpan 300". Counter 1 ne Arpan ka khaata pakda, Ravi ka maang raha; counter 2 ne Ravi ka pakda, Arpan ka maang raha. Dono ek doosre ka intezaar, koi nahi hilta.**
 
@@ -406,7 +406,7 @@ Arpan ne January se March tak itna kharch kiya, jud gaya, mil gaya. March se Apr
 
 Use apne bank ki jagah main office me bhej do. Hamara chhota bank hai, meri branch mere shehar me hai, uski koi main jagah to hogi na, head office. Use wahan bhej do, wahan safe rahega. Data kahin gaya nahi.
 
-*Technical me:* "head office me bhej do" = purana ledger S3 me (sasta, lambe samay ke liye), "data kahin gaya nahi" = archive, phenka nahi.
+*Technical me:* "head office me bhej do" = purana ledger S3 me (sasta, lambe time ke liye), "data kahin gaya nahi" = archive, phenka nahi.
 
 
 ████████████████████████████████████████████████

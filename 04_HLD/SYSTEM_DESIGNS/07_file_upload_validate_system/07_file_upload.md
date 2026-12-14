@@ -252,9 +252,9 @@ ladke ko bata denge. Poori nahi hui to wo dobara try karega.
 UPLOADED ke saath hi "iska scan karwana hai" likh do, baad me koi utha ke Kafka me daal dega.
 **Asli naam:** outbox (hamare DB ki table; status + scan ka kaam ek DB transaction me, server gire to bhi row bachi) + relay.
 
-**Maan lo S3 ne "file aa gayi" do baar bataya, ya ulte kram me:** parchi rakho, is file ka kaam ho gaya to dobara aaya to
+**Maan lo S3 ne "file aa gayi" do baar bataya, ya ulte order me:** parchi rakho, is file ka kaam ho gaya to dobara aaya to
 chhod do; ulta aaya to dekho kaunsa naya, purana chhod do. (Resume v1 phir v2, event ulte: apna thappa lagao, pehli = current, doosri = updated; naam se nahi, thappe se; purana thappa baad me aaya to phenko.) S3 ka event kabhi do baar ya ulte
-kram me aa sakta hai.
+order me aa sakta hai.
 **Asli naam:** idempotency (file id + version pe ek hi baar), S3 event ka `sequencer` ya hamara version number = thappa (usi file ke liye, bada = baad wala).
 
 **Maan lo user har 2-3 sec status poochhe:** status cache me, validate hote hi cache update (ya TTL). **Maan lo worker gira,

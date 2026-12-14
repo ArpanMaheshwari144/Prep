@@ -191,11 +191,11 @@ S3 ko bol do: "jab file aa jaaye, mujhe bata dena". Hum DB me mark kar denge aur
 
 *Technical me:* "UPLOADED ke saath vasiyat" = outbox (hamare DB ki table; status + scan ka kaam ek hi DB transaction me, server gire to bhi row bachi), "baad me koi daal dega" = relay.
 
-**▸ Maan lo S3 ne "file aa gayi" do baar bataya, ya ulte kram me.**
+**▸ Maan lo S3 ne "file aa gayi" do baar bataya, ya ulte order me.**
 
 **Arpan:** Do baar aa sakta hai, koi dikkat nahi. Parchi rakho: is file ka kaam ho gaya, likh liya; dobara aaya to dekha ho gaya, chhod do. Ulta aaya to dekho kaunsa naya hai, purana aaya to chhod do.
 Maan lo resume me v1 phir v2 aaye aur event ulte pahunche. Arpan: Apna thappa lagao, pehli = current, doosri = updated. V1 / V2 ke naam se nahi, apne thappe se faisla; purana thappa baad me aaya to phenk do.
-S3 ka event kabhi do baar ya ulte kram me aa sakta hai.
+S3 ka event kabhi do baar ya ulte order me aa sakta hai.
 
 *Technical me:* "parchi" = idempotency (file id + version pe ek hi baar), "kaunsa naya" / "apna thappa" = S3 event ka `sequencer` ya hamara version number (bada = baad wala, usi file ke liye).
 

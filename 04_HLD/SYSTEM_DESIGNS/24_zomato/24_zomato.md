@@ -1,7 +1,7 @@
 # Zomato (food delivery): Whitefield ke PG se Burger Singh ka burger
 
 Arpan Bangalore me Whitefield ke PG me baitha Zomato kholta hai. Use 15 km ke andar ke restaurant dikhne chahiye, rating ya
-doori se sort, aur wo 10 km door "Burger Singh" se burger mangata hai. Peeche teen log hain: user (Arpan), restaurant
+distance se sort, aur wo 10 km door "Burger Singh" se burger mangata hai. Peeche teen log hain: user (Arpan), restaurant
 (Burger Singh) aur driver.
 
 Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (interview me yahi shabd).
@@ -48,7 +48,7 @@ saath me:
 **Arpan ka nichod:** "Yahan do system design hain: ek user ke order ka (Arpan wala), ek restaurant aur driver ka (Zomato andar wala). User ko driver kaun hai ye sab nahi dikhta, restaurant ko dekhna padta. Main hota to ye karta."
 
 **FR / NFR kahan se:** food delivery ka main kaam hi requirement hai (Arpan). "Driver tez aaye" FR / NFR me nahi, wo design
-ka part nahi; door se aa raha to late aayega. Rating / doori se sort aur 15 km tak = interviewer se poocha.
+ka part nahi; door se aa raha to late aayega. Rating / distance se sort aur 15 km tak = interviewer se poocha.
 
 **FR / NFR (interview me pehle 2 minute):**
 ```
@@ -82,7 +82,7 @@ Har shehar ka alag; 10-20 lakh order bhi AWS RDS sambhal leta hai.
 
 ```
 API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas-paas ke restaurant
-        GET  restaurants       -> list, sort (rating / doori) user chune
+        GET  restaurants       -> list, sort (rating / distance) user chune
         GET  menu/{restaurant} -> restaurant khola to uska poora menu
         POST pay               -> PSP se paisa (andar ka PSP design me nahi)
 

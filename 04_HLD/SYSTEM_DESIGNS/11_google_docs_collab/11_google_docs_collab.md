@@ -49,7 +49,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
  3b  Ravi ne B hataya, Arpan ne E joda             ->  E ek peeche khiskao, dono ka doc A E C D (OT)
  3c  "jo pehle aaya taala laga de"                 ->  phir sharing ka matlab nahi (locking nahi)
  3d  dono ne bilkul ek jagah (0) likha             ->  userId / timestamp se tie-break, dono ko same
- 3e  OT ke alawa raasta                            ->  CRDT: har akshar ki id, merge kisi bhi kram me same
+ 3e  OT ke alawa raasta                            ->  CRDT: har character ki id, merge kisi bhi order me same
  4   lakhon doc, do server, do shakal              ->  har doc ka ek maalik, ek version (owner server)
  4b  owner server kaun                             ->  docId se ring pe baanto (consistent hashing)
  4c  badlaav doosre server tak kaise               ->  Redis pub/sub saare WebSocket server pe (fan-out)
@@ -85,7 +85,7 @@ Notes se (pehle tay): likhna = AP (net gaya to bhi typing chale, baad me sync); 
 
 ```
 Numbers ~10 crore user, ~2.5 crore roz (Arpan)
-        har akshar ek badlaav -> likhai bahut zyada: har akshar pe DB nahi
+        har character ek badlaav -> likhai bahut zyada: har character pe DB nahi
         likhai bahut: aandu-paandu DB nahi chalega -> likhai jhelne wala Cassandra (batch me)
         user ki jaankari Postgres (AWS RDS), wo consistent rehni chahiye
 ```
@@ -158,12 +158,12 @@ chhota register bana lunga, unki saari baatein usme likhta rahunga, phir kuch de
 pe DB query nahi maarunga, warna DB baith jaayega.
 
 **Asli naam:** chhota register, saari baatein likhta rahunga = buffer (server ki apni memory, Redis kadam 5 me), kuch der baad DB me save = batch write
-(Cassandra), har write pe DB query nahi = har akshar pe DB nahi. Cassandra kyun: op log me sirf aage jodna, padhna
-hamesha "is doc ke op, version ke kram se"; key `(docId, version)`; likhai bahut tez, machine jodo to data khud bat-ta;
+(Cassandra), har write pe DB query nahi = har character pe DB nahi. Cassandra kyun: op log me sirf aage jodna, padhna
+hamesha "is doc ke op, version ke order se"; key `(docId, version)`; likhai bahut tez, machine jodo to data khud bat-ta;
 join / transaction ki zarurat nahi, isliye Postgres nahi.
 
 **Ek aur jawab (Arpan, 6-Dec round):** Har op seedha DB me nahi jaayega, duniya ka koi DB itna nahi sambhalega: pehle Redis me parchi pe likho, phir batch me DB me daalo, taaki DB ko saans mile; Redis gira to copy hai, server ka cache hai, replica hai.
-**DB kaunsa (Arpan):** Docs me padhna kam, likhna pelam pel, har banda har akshar pe likh raha. Cassandra me leader
+**DB kaunsa (Arpan):** Docs me padhna kam, likhna pelam pel, har banda har character pe likh raha. Cassandra me leader
 nahi, machine jodo to data apne aap bant jaata. Copy sirf padhai badhati, likhai ke liye tod ke baanto.
 
 **Maan lo trip plan doc 2 saal purana, op log me 50 lakh op; Ravi ne aaj khola to kya server saare op shuru se lagayega:** Ye Banking ke master register wali baat hai: May wale ko 1 May ka balance chahiye to shuru se nahi jodte, master register se uthate hain. Waise hi har kuch hazaar op pe poore doc ki ek photo save kar lo. Ravi doc khole to sabse nayi photo uthao aur sirf uske baad ke thode op lagao. Doc turant khulega.
@@ -206,7 +206,7 @@ ne Goa se pehle Hum likha tha, to wahan Hum likh dun; Ravi ne Goa ke baad kal li
 Koi dikkat hi nahi.
 
 **Asli naam:** shabdon ko khiska diya = OT (Operational Transformation), yaad rakhun kisne kahan likha = op ki jagah
-pichhle op ke hisaab se aage (op jis version pe bana, uske baad lage op ke hisaab se position aage-peeche). Kram
+pichhle op ke hisaab se aage (op jis version pe bana, uske baad lage op ke hisaab se position aage-peeche). Order
 server tay karta, jo pehle pahuncha use agla version.
 
 **Ek aur misaal (Arpan, 6-Dec round):** Office me sir ne doc khola, sab usme apne idea likh rahe hain, wahi OT hai. Ek line pe dono likhein to Arpan ka likha hatana nahi hai, warna sharing doc ka matlab hi khatam; hum Google Docs bankar soch rahe hain, user bankar nahi.
@@ -244,7 +244,7 @@ OT ke saath                                      delete jagah 1 pe hua, insert j
                                                  3  D   <- dono ke paas A E C D
 ```
 
-**Maan lo dono ne 0 pe likha:** tie-break user id + timestamp, dono ko same. **OT ke alawa:** CRDT, har akshar ki id,
+**Maan lo dono ne 0 pe likha:** tie-break user id + timestamp, dono ko same. **OT ke alawa:** CRDT, har character ki id,
 merge commutative, central transform nahi. **Asli naam:** deterministic tie-break, CRDT.
 
 ```mermaid
@@ -294,19 +294,19 @@ flowchart TB
 **Maan lo koi bole: jo pehle aaya wo taala laga de, doosra ruke:** phir Google Docs ka matlab hi nahi, wo sharing
 document hai. Taala lagaya to doosra bas dekhta rahega, jaise YouTube upload pe hi mana kar de. Tum likho, Docs apne
 hisaab se aage-peeche karta.
-**Asli naam:** locking (ek likhe, baaki ruke) mil ke likhne me nahi chalta; OT me sab ek saath, kram server ka.
+**Asli naam:** locking (ek likhe, baaki ruke) mil ke likhne me nahi chalta; OT me sab ek saath, order server ka.
 
 
 ## 4. Do server, ek doc ki do shakal (har doc ka ek centralized maalik)
 
-Lakhon doc, 100 server. Main server A se, Ravi server B se. Dono server apne-apne kram me OT lagaate, to ek hi doc ki
+Lakhon doc, 100 server. Main server A se, Ravi server B se. Dono server apne-apne order me OT lagaate, to ek hi doc ki
 do alag shakal. To ek centralized system bana do. Do ladke apne-apne server pe likh rahe, main Google Docs hoon: dono
 ka likha mere tak aaya, main dono ka sentence padh ke sahi se likh dunga, "Hum Goa kal jaayenge", aur dono ki screen
 pe wahi, ek hi version. Par sabka ek nahi hoga, har doc ke liye alag. Main aur Ravi ek doc pe to hum dono ka ek
 centralized system; 100 log ek doc pe to un 100 ka ek; 1 lakh log to unka ek. Us centralized system ka koi na koi
 maalik hoga, sab uske hisaab se chalega.
 
-**Asli naam:** centralized system, ek hi version = ek jagah kram aur OT, har doc ka alag centralized system, uska
+**Asli naam:** centralized system, ek hi version = ek jagah order aur OT, har doc ka alag centralized system, uska
 maalik = har doc ka ek owner server (LB `docId` dekh ke ring pe owner chunta = consistent hashing, server jude / gire to sirf paas ke doc hilein, ek doc ke saare editor wahin).
 
 **Aur neeche (owner server kaun):** LB ne Arpan ko server 1 aur Ravi ko server 3 bheja to dikkat; ek doc ek server pe hona chahiye, doc id se ring pe baanto.
@@ -424,7 +424,7 @@ khada hoke chilla de "suno, Ravi editor nahi", to Ravi jis bhi server pe ho, wah
 Bahut se answer ho sakte, ek sahi answer nahi: Redis pub/sub bolo ya building ke bahar koi chilla de.
 
 **Asli naam:** centralized authority = permission ka asli sach (SQL: kaun, kis doc pe, kya kar sakta), memory me note =
-server pe permission cache + har op pe check (har akshar pe SQL nahi), iska operation accept nahi = op reject, tez bhaagne wala bachcha / building ke bahar chilla de = pub/sub invalidation (Redis pub/sub).
+server pe permission cache + har op pe check (har character pe SQL nahi), iska operation accept nahi = op reject, tez bhaagne wala bachcha / building ke bahar chilla de = pub/sub invalidation (Redis pub/sub).
 
 **Ek aur misaal (Arpan, 6-Dec round):** ek badi building hai, har floor pe log baithe hain. CEO building me aake ye nahi kahega "Ravi ko nikaal diya"; wo ek ladke ko bolega "chupchaap bol de, Ravi ko nikaala, ab building me na dikhe". Ladka har floor pe nahi jaayega, building bahut badi hai; uske paas do hi kaam hain: bahar khade hoke chilla de (thoda ajeeb lagega), ya neeche reception pe didi ko bole: "didi, Ravi ko nikaal diya, wo kahan baitha dekh lo, use hata do." Didi ko pata hai, wo jaake bol dengi "Ravi, tumhara khatam, yahan se niklo."
 

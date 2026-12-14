@@ -161,7 +161,7 @@ Ye Uber jaisa hai: hamein aas-paas ka dikhana hai, Arpan ke aas-paas kya ho raha
 
 **▸ Maan lo pooche aas-paas kitna**
 
-**Arpan:** Ghar baithe 40-50 km door kya ho raha, jaanna zaroori nahi. PUBG me 5 km bhi bahut doori hai. Aas-paas goli chali, grenade phata, gaadi ja rahi, loot, bande aaye, wahi dikhao: mushkil se 500 se 800 meter, bahut hua to 1 km, isse zyada nahi.
+**Arpan:** Ghar baithe 40-50 km door kya ho raha, jaanna zaroori nahi. PUBG me 5 km bhi bahut distance hai. Aas-paas goli chali, grenade phata, gaadi ja rahi, loot, bande aaye, wahi dikhao: mushkil se 500 se 800 meter, bahut hua to 1 km, isse zyada nahi.
 
 *Technical me:* area of interest radius ~500 m - 1 km.
 

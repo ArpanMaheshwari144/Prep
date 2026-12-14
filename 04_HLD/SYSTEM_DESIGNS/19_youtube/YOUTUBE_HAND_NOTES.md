@@ -24,7 +24,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
    +----------------------------+     +-------------------------------+
 
    24 ghante ki video ek saath nahi banao: use tod do, bahut saare chhotu, har tukda jaldi bane;
-   pehle 144, 240, 360p (sabse chhoti, kam samay lagta), phir 480p, 1080p, phir 4K.
+   pehle 144, 240, 360p (sabse chhoti, kam time lagta), phir 480p, 1080p, phir 4K.
    DB: view / like ki likhai = Cassandra jaisa · user + video jaankari = Postgres jaisa (SQL)
 
 saath me:

@@ -180,7 +180,7 @@ Wahi library counter, paanch tareeke:
 ```
 
 **Kitaab badli to counter wali update kyun nahi, phenkte kyun hain?** Do log lagbhag saath aaye: A ne godown me 10 likha, B ne 20
-(godown me aakhri = 20). Counter pe dono ka update ulte kram me pahuncha: pehle 20, phir 10. Ab counter pe 10, galat, aur TTL tak galat
+(godown me aakhri = 20). Counter pe dono ka update ulte order me pahuncha: pehle 20, phir 10. Ab counter pe 10, galat, aur TTL tak galat
 hi rahega. Phenk diya to counter pe kuch likha hi nahi, agla aadmi godown se sahi 20 laayega. Phenkna bhi 100% race-free nahi (neeche
 "Cache-Aside RACE CONDITION"), isliye TTL saath me rakho.
 
@@ -754,7 +754,7 @@ docker exec sentinel-1 nslookup redis-master
    ** server can't find redis-master: NXDOMAIN
 ```
 
-**TILT MODE kya hai:** Sentinel ka suraksha-kawach. Jab use lage ki uske apne do check ke beech bahut
+**TILT MODE kya hai:** Sentinel ka safety guard. Jab use lage ki uske apne do check ke beech bahut
 zyada waqt beet gaya (machine hang ho gayi ho jaise), to wo maan leti hai "mere naap pe bharosa nahi" aur
 **koi faisla lena band** kar deti hai — sirf dekhti rehti hai. Isliye `+sdown` se aage `+odown` tak
 pahunchi hi nahi. Logs me har resolve-failure ke turant baad tilt aaya — seedha matlab: naam hal karne me

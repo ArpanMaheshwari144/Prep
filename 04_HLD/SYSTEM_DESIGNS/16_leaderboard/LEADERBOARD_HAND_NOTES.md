@@ -147,7 +147,7 @@ API     (Arpan: "API ki aisi koi zaroori baat nahi")
 
 Ek aisa dabba jisme khiladi aur score daalte jao, wo apne aap sort karke de deta hai. Top 10 chahiye to 0 se 9 utha lo. Ye priority queue jaisa hi hai, bas wahan parent-child wala rishta hota, yahan poori line sorted hai, nikalo to wo de deta.
 
-*Technical me:* "apne aap sort wala dabba" = Redis sorted set (har khiladi + score, kram me; daalna, top 10, rank sab log N). (Redis khud chhote se bade ke kram me rakhta; leaderboard me ulta (reverse) padhte, bade se chhote, taaki sabse zyada score upar.)
+*Technical me:* "apne aap sort wala dabba" = Redis sorted set (har khiladi + score, order me; daalna, top 10, rank sab log N). (Redis khud chhote se bade ke order me rakhta; leaderboard me ulta (reverse) padhte, bade se chhote, taaki sabse zyada score upar.)
 
 **▸ Maan lo kisi ne kaha Redis kyun, SQL me score pe index laga do. Index laga diya, top 10 ab turant, par Arpan ka rank (45,23,118) abhi bhi 3 second leta hai.**
 
@@ -167,7 +167,7 @@ Isliye Redis sorted set: andar hi andar sort karta rehta, top 500 aur rank dono 
 
 **Arpan:** Ek dabba rakh do jo apne aap sort kar de, sabko us dabbe se guzaar do, baar-baar query na chalani pade. Contest me ek saath 1 crore nahi aate, dheere-dheere: 3, 10, 20, 100, 1000. Postgres ko har baar bolo "10 sort kar, ab 100, ab 2000" to wo thak jaata. Isliye ek aisa dabba rakh lo jo tez sort karta hai, sabko usi dabbe se guzaar do.
 
-*Technical me:* "apne aap sort wala dabba" = Redis sorted set (ek dabba jisme score daalte hi line apne aap kram me rehti).
+*Technical me:* "apne aap sort wala dabba" = Redis sorted set (ek dabba jisme score daalte hi line apne aap order me rehti).
 
 
 ████████████████████████████████████████████████
@@ -179,7 +179,7 @@ Isliye Redis sorted set: andar hi andar sort karta rehta, top 500 aur rank dono 
 LeetCode jaisa: pehle score dekho, score same ho to time dekho, jaise streams me thenComparing padha tha. Jisne ek second, ya 0.01 milli second, pehle submit dabaya wo upar: Ravi ne pehle khatam kiya to Ravi upar, Priya ek second bhi late to neeche.
 
 *Technical me:* dabba har khiladi ke saath ek hi number leta, to "score phir time" ek number me pack: aage score, point ke baad time (jo pehle aaya uska hissa bada). Ravi 9800.95, Priya 9800.90.
-Jaankari: time na jodo to score barabar hone pe Redis khud naam ke alphabet se kram lagata, pehle pahunchne wala nahi; isliye time jodte hain.
+Jaankari: time na jodo to score barabar hone pe Redis khud naam ke alphabet se order lagata, pehle pahunchne wala nahi; isliye time jodte hain.
 
 **▸ Maan lo pooche: time ko number bana ke score me jodo, to baad wale ka number bada; Ravi 10:00 = 9800 + 5 = 9805, Priya 10:05 = 9800 + 5.15 = 9805.15. Board pe sabse zyada score upar dikhana hai, to upar Priya aa jaayegi?**
 
@@ -258,7 +258,7 @@ Upar se ranking dheere-dheere tay hoti aayegi; ho sakta Arpan ki rank thodi der 
 
 **▸ Arpan ka jawab**
 
-Teeno ka kram alag hoga: aaj koi aur upar, hafte me koi aur, all-time me koi aur. Ek-ek ka score zero karne ka koi matlab nahi. Ek alag register me rakh lo, aur kal wala register side me rakh do, phenkna nahi. Priya aaj nahi khelti: agar requirement hai ki naam dikhe to 0 ke saath dikha do, nahi hai to wo aaj ke register me hi nahi.
+Teeno ka order alag hoga: aaj koi aur upar, hafte me koi aur, all-time me koi aur. Ek-ek ka score zero karne ka koi matlab nahi. Ek alag register me rakh lo, aur kal wala register side me rakh do, phenkna nahi. Priya aaj nahi khelti: agar requirement hai ki naam dikhe to 0 ke saath dikha do, nahi hai to wo aaj ke register me hi nahi.
 
 *Technical me:* match jeeta to score teeno dabbon me jodo. "Alag register" = har din ka alag dabba, naam me tareekh (board:5-Nov, board:week-45, board:all-time). "Kal wala side me" = live Redis se TTL se hat sakta, par board history me rehta; 80 lakh ko ek-ek chhuna nahi padta.
 

@@ -151,7 +151,7 @@ line: "An LB distributes but doesn't buffer; if load exceeds capacity it still f
 
 ```
 Jahan caller ko turant jawab chahiye, wahan queue nahi chalegi, wahan seedha REST.
-Queue sirf ek partition ke andar kram deti hai, poore system ka kram nahi.
+Queue sirf ek partition ke andar order deti hai, poore system ka order nahi.
 Duplicate aayega, isliye consumer ko idempotent banana padta hai.
 Aur flow kai service me bikhar jaata hai, isliye debug mushkil hota hai.
 ```
@@ -162,7 +162,7 @@ Aur flow kai service me bikhar jaata hai, isliye debug mushkil hota hai.
 1. TURANT JAWAB    gate pe checker ko abhi batana hai ticket asli hai ya nahi. Fan wahin khada hai,
                    use line me nahi daal sakte. OTP bhejna queue se ho sakta, OTP verify karna nahi.
 
-2. POORA KRAM      ek gate (partition) ke andar kram pakka hai. Teen gate ke beech kaun pehle
+2. POORA ORDER     ek gate (partition) ke andar order pakka hai. Teen gate ke beech kaun pehle
                    pahuncha, iska koi bharosa nahi. Isliye ek fan ki saari khabar ek gate pe
                    (key = userId).
 
@@ -173,23 +173,23 @@ Aur flow kai service me bikhar jaata hai, isliye debug mushkil hota hai.
                    me chal rahe hain. Kuch atka to dhoondhna padega ki kis kamre me atka.
 ```
 
-### Kafka ne kram sirf partition ke andar kyun rakha
+### Kafka ne order sirf partition ke andar kyun rakha
 
 Arpan ne pakda: ek hi partition me pay aur cancel gaye to pehle pay hoga, phir cancel. Pay ek partition me gaya aur cancel
-doosre me, to kram ka koi bharosa nahi. Kafka partition ke bahar kram nahi dekhta; andar jo pehle aaya wahi pehle niklega.
-Kafka andar sort nahi karta, bas jis kram me khabar aayi wahi kram pakka rakhta hai.
+doosre me, to order ka koi bharosa nahi. Kafka partition ke bahar order nahi dekhta; andar jo pehle aaya wahi pehle niklega.
+Kafka andar sort nahi karta, bas jis order me khabar aayi wahi order pakka rakhta hai.
 
 Arpan: Kafka koi jaadu nahi kar raha. Kafka ka matlab hi hai bheed ko line me lagana: 1000 log bheed me aaye, usne 1000 ki
-seedhi line lagwa di. Stadium ke bahar bodyguard bhi yahi karta hai. Line ka matlab hi ek kram, isliye partition ke andar kram
+seedhi line lagwa di. Stadium ke bahar bodyguard bhi yahi karta hai. Line ka matlab hi ek order, isliye partition ke andar order
 apne aap hai. Exam hall jaisa: school me bachcha kahin bhi baithe, par exam me roll number ke hisaab se uski seat fix
 (Kafka me key se partition fix).
 
 Kafka banane walon (Kreps, Narkhede, Rao, LinkedIn) ke 2011 ke paper "Kafka: a Distributed Messaging System for Log
 Processing" me ye likha hai: "To balance the load, a topic is divided into multiple partitions", aur "there is no guarantee
 on the ordering of messages coming from different partitions." Yani partition bojh baantne ke liye bane, aur partition ke
-bahar kram ka vaada nahi. Kafka ke docs (Consumers wala hissa) me aage likha hai ki poora kram chahiye to topic me ek hi
+bahar order ka vaada nahi. Kafka ke docs (Consumers wala hissa) me aage likha hai ki poora order chahiye to topic me ek hi
 partition rakho, par tab ek consumer group me sirf ek consumer chal paayega. Unhone andar baith ke aur kya socha, wo kahin
-likha nahi mila. Jinka kram zaroori hai (ek user ke pay, cancel), unhe ek hi key do, to wo ek hi partition me jaate hain.
+likha nahi mila. Jinka order zaroori hai (ek user ke pay, cancel), unhe ek hi key do, to wo ek hi partition me jaate hain.
 
 ---
 
@@ -411,7 +411,7 @@ kafka-get-offsets.sh --topic orders
    orders:2:12       <- 9 purane + 3 naye
 ```
 Naye 9 gaye **3-3-3**. Niyam: `hash(key) % partitions`.
-★ Isliye `u1` ke saare message HAMESHA usi almari me -> **ek customer ka KRAM bana rehta hai.**
+★ Isliye `u1` ke saare message HAMESHA usi almari me -> **ek customer ka ORDER bana rehta hai.**
 
 ```
 almari 0 :  [x][x][x]
@@ -426,9 +426,9 @@ kafka-console-consumer.sh --topic orders --from-beginning --group billing --time
    order-2, order-4, order-9, order-1, order-3, order-6, order-1, order-2, ...
    Processed a total of 18 messages
 ```
-Kram BIKHRA hua aaya — consumer teeno almari se saath-saath kheenchta hai.
-★ **Poore topic me kram hota hi nahi. Kram sirf EK PARTITION ke andar pakka hai.**
-(wo purane 9 ek saath sahi kram me dikhe — kyunki wo ek hi almari me the)
+Order BIKHRA hua aaya — consumer teeno almari se saath-saath kheenchta hai.
+★ **Poore topic me order hota hi nahi. Order sirf EK PARTITION ke andar pakka hai.**
+(wo purane 9 ek saath sahi order me dikhe — kyunki wo ek hi almari me the)
 
 `TimeoutException` = error nahi; 8 sec naya message na aane pe consumer band ho gaya.
 
@@ -468,7 +468,7 @@ parchi HAI   ->  flag CHUP  ->  parchi jeetti hai
 
 ```
 kafka-console-consumer.sh --topic orders --from-beginning --group audit --timeout-ms 8000
-   ... wahi 18 message, wahi kram
+   ... wahi 18 message, wahi order
 ```
 ★★ **Parchi GROUP ki hoti hai, almari ki nahi:**
 ```
@@ -624,7 +624,7 @@ baithenge: group me rahenge, memory lenge, heartbeat bhejenge, kaam zero.
 chuke to pod badhane se kuch nahi hoga.
 
 → Aur partition badhana aasan nahi: badhane pe `hash(key) % partitions` ka jawab badal jaata hai,
-yaani `u1` ka maal kal se DUSRI almari me jayega — **purana kram toot jaata hai**.
+yaani `u1` ka maal kal se DUSRI almari me jayega — **purana order toot jaata hai**.
 Isi liye topic banate waqt partition aage ka soch ke rakhte hain.
 
 ### ★ KADAM 5 — ek chalta hua consumer MAARA
@@ -700,9 +700,9 @@ public void process(EmailEvent event) {
 
 ---
 
-## Mushkil dikkat: kram, duplicate, DLQ, backpressure
+## Mushkil dikkat: order, duplicate, DLQ, backpressure
 
-Kram (sirf partition ke andar, key = userId) aur duplicate (at-least-once + idempotent consumer) upar ho chuke. Yahan baaki do.
+Order (sirf partition ke andar, key = userId) aur duplicate (at-least-once + idempotent consumer) upar ho chuke. Yahan baaki do.
 
 ### Koi poochhe to aise bolo
 

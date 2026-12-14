@@ -49,7 +49,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
  3b  Ravi ne B hataya, Arpan ne E joda             ->  E ek peeche khiskao, dono ka doc A E C D (OT)
  3c  "jo pehle aaya taala laga de"                 ->  phir sharing ka matlab nahi (locking nahi)
  3d  dono ne bilkul ek jagah (0) likha             ->  userId / timestamp se tie-break, dono ko same
- 3e  OT ke alawa raasta                            ->  CRDT: har akshar ki id, merge kisi bhi kram me same
+ 3e  OT ke alawa raasta                            ->  CRDT: har character ki id, merge kisi bhi order me same
  4   lakhon doc, do server, do shakal              ->  har doc ka ek maalik, ek version (owner server)
  4b  owner server kaun                             ->  docId se ring pe baanto (consistent hashing)
  4c  badlaav doosre server tak kaise               ->  Redis pub/sub saare WebSocket server pe (fan-out)
@@ -87,7 +87,7 @@ Notes se (pehle tay): likhna = AP (net gaya to bhi typing chale, baad me sync); 
 
 ```
 Numbers ~10 crore user, ~2.5 crore roz (Arpan)
-        har akshar ek badlaav -> likhai bahut zyada: har akshar pe DB nahi
+        har character ek badlaav -> likhai bahut zyada: har character pe DB nahi
         likhai bahut: aandu-paandu DB nahi chalega -> likhai jhelne wala Cassandra (batch me)
         user ki jaankari Postgres (AWS RDS), wo consistent rehni chahiye
 ```
@@ -148,7 +148,7 @@ Main Ravi ka operation laaunga: isne ye likha to "Goa jaayenge" ke baad budget l
 
 Sab save DB pe jaayenge kya, kitna DB write karega, Cassandra ki bhi haalat kharab ho jaayegi. Main hi Google Docs hoon: wo baar-baar hata rahe, badal rahe, check kar rahe. To main apna ek chhota register bana lunga, unki saari baatein likhta rahunga, phir kuch der baad DB me save kar dunga. Har write pe DB query nahi maarunga, warna DB baith jaayega.
 
-*Technical me:* "chhota register, saari baatein likhta rahunga" = buffer (server ki apni memory; gira to udega, isliye kadam 5 me Redis + copy), "kuch der baad DB me save" = batch write (Cassandra), "har write pe DB query nahi" = har akshar pe DB nahi.
+*Technical me:* "chhota register, saari baatein likhta rahunga" = buffer (server ki apni memory; gira to udega, isliye kadam 5 me Redis + copy), "kuch der baad DB me save" = batch write (Cassandra), "har write pe DB query nahi" = har character pe DB nahi.
 
 **Ek aur jawab (Arpan, 6-Dec round):** Har op seedha DB me nahi jaayega, duniya ka koi DB itna nahi sambhalega: pehle Redis me parchi pe likho, phir batch me DB me daalo, taaki DB ko saans mile; Redis gira to copy hai, server ka cache hai, replica hai.
 
@@ -166,7 +166,7 @@ Sab save DB pe jaayenge kya, kitna DB write karega, Cassandra ki bhi haalat khar
 
 **DB kaunsa:**
 
-**Arpan:** Cassandra, kyunki Docs me padhna kam, likhna pelam pel, har banda har akshar pe likh raha. Cassandra me leader nahi, machine jodo to data apne aap bant jaata. Ek doc ke badlaav doc id ke neeche time ke kram me. Copy sirf padhai badhati, likhai ke liye tod ke baanto.
+**Arpan:** Cassandra, kyunki Docs me padhna kam, likhna pelam pel, har banda har character pe likh raha. Cassandra me leader nahi, machine jodo to data apne aap bant jaata. Ek doc ke badlaav doc id ke neeche time ke order me. Copy sirf padhai badhati, likhai ke liye tod ke baanto.
 
 *Technical me:* partition key docId, clustering version, likhai bhaari, leaderless.
 
@@ -226,7 +226,7 @@ Wahi baat hogi ki YouTube pe video upload karne gaya aur YouTube ne pehle hi man
 
 Tum likho, Google Docs apne hisaab se use aage-peeche karta hai.
 
-*Technical me:* taala = locking (ek likhe, baaki ruke), mil ke likhne wale doc me nahi chalta; OT me sab ek saath likhte, kram server tay karta.
+*Technical me:* taala = locking (ek likhe, baaki ruke), mil ke likhne wale doc me nahi chalta; OT me sab ek saath likhte, order server tay karta.
 
 **▸ Maan lo dono ne bilkul ek hi jagah (0 pe) likha**
 
@@ -234,14 +234,14 @@ Tum likho, Google Docs apne hisaab se use aage-peeche karta hai.
 
 **▸ Maan lo pooche OT ke alawa raasta**
 
-**Arpan:** CRDT doosra raasta: har character ki unique id aur position, merge kisi bhi kram me same (commutative), beech me central transform nahi. Implement nahi karna, bas samajhna aur bolna: CRDT bhi hai, OT bhi; humne OT explain kiya, CRDT aisa hi hai par thoda alag.
+**Arpan:** CRDT doosra raasta: har character ki unique id aur position, merge kisi bhi order me same (commutative), beech me central transform nahi. Implement nahi karna, bas samajhna aur bolna: CRDT bhi hai, OT bhi; humne OT explain kiya, CRDT aisa hi hai par thoda alag.
 
-*Technical me:* same jagah = tie-break (userId / timestamp), CRDT = har akshar ki id, merge commutative, server pe transform nahi (offline ke liye achha).
+*Technical me:* same jagah = tie-break (userId / timestamp), CRDT = har character ki id, merge commutative, server pe transform nahi (offline ke liye achha).
 
 
 ████████████████████████████████████████████████
 
-**4. Lakhon doc, 100 server. Arpan server A se, Ravi server B se. Dono server apne kram me OT lagaate, ek hi doc ki do alag shakal.**
+**4. Lakhon doc, 100 server. Arpan server A se, Ravi server B se. Dono server apne order me OT lagaate, ek hi doc ki do alag shakal.**
 
 **▸ Arpan ka jawab**
 
@@ -258,7 +258,7 @@ Jaise main Madhya Pradesh me beech me baitha hoon, Ravi Delhi se, Arpan Mumbai s
 
 Upar se aajkal Docs me har likhne wale ki rang wali vertical line (cursor) dikhti hai, Jira me bhi.
 
-*Technical me:* "centralized system, ek hi version" = ek jagah kram aur OT, "har doc ka alag centralized system, uska maalik" = har doc ka ek owner server.
+*Technical me:* "centralized system, ek hi version" = ek jagah order aur OT, "har doc ka alag centralized system, uska maalik" = har doc ka ek owner server.
 
 **Ek aur jawab (Arpan, 6-Dec round: Arpan server 1 pe, Ravi server 7 pe, OT kaun kare?):** Wo kahin bhi kuch bhi likh sakte hain. Arpan ne ABC likha, Ravi ne usi waqt X. Ab Google Doc na server 1 ki sunega, na server 7 ki; hum apna operation lagayenge: ye saari request ek central server ke paas aayengi. Dono op centre me gaye: X position 0 pe insert -> XABC; phir Arpan ne C mitaya -> dono ko XAB.
 

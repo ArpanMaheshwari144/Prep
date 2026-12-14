@@ -37,7 +37,7 @@ saath me:
  2   Burger Singh band, search me abhi bhi       ->  Postgres aur ES sync, band dukaan "Closed" dikhe, Zomato jaisa (DB -> search sync)
  3   dopahar ka naya burger, ES ko raat 2 baje   ->  badlaav aate hi event ES ko + raat ki job jo chhoota (change event, reconciliation)
  3b  Kafka chahiye?                              ->  numbers dekh ke: 10-20 hazaar seedha sambhle, Kafka nahi; 1 lakh peak pe socho
- 4   300 m wali 4.6 star 15ve number pe          ->  sort user chune (rating / doori), server sort kare, phone ko pehle 10 (pagination)
+ 4   300 m wali 4.6 star 15ve number pe          ->  sort user chune (rating / distance), server sort kare, phone ko pehle 10 (pagination)
  5   10 user "11 baje", 1 user "9 baje"          ->  maalik ka likha sach, nahi to saare saal ke review (owner-verified > crowdsourced)
 ```
 
@@ -162,16 +162,16 @@ flowchart TB
 
 ## 4. 300 meter wali 4.6 star 15ve number pe (sort user chune, server kare)
 
-200 restaurant mile, screen pe 10. User sort chunta hai: doori se ya rating se. Sort server karta hai saare 200 pe, phone
+200 restaurant mile, screen pe 10. User sort chunta hai: distance se ya rating se. Sort server karta hai saare 200 pe, phone
 ko wahi pehle 10 jaate jo sort ke baad upar aaye. Naam me burger ho ya menu me, sab aate hain, bas neeche-upar.
 
-**Asli naam:** sort param (rating / doori), server-side sort (Elasticsearch me) + pagination.
+**Asli naam:** sort param (rating / distance), server-side sort (Elasticsearch me) + pagination.
 
 ```mermaid
 flowchart TB
     X["200 mile, 300 m wali 4.6 star<br/>15ve number pe"]:::bad
     subgraph G["SORT USER CHUNE"]
-        S(["Doori se ya rating se:<br/>server saare 200 pe sort"]):::pill
+        S(["Distance se ya rating se:<br/>server saare 200 pe sort"]):::pill
     end
     T(["Phone ko pehle 10"]):::good
     X --> S

@@ -178,7 +178,7 @@ Compromise speed + safety.
 DB pe likhne se pehle wo khud ek diary me likhta hai: "ye badlaav hone wala hai". Diary disk pe pakki ho jaaye, tabhi
 "likh diya" bolta hai. Asli table baad me aaram se update hoti hai. Beech me DB gira, to wapas uthke diary padhta hai aur
 jo adhoora tha wo poora kar deta hai. Yahi diary copies (replica) ko bhi bheji jaati hai, isliye replica bhi wahi badlaav
-usi kram me karti hai.
+usi order me karti hai.
 
 - PostgreSQL: WAL (commit tabhi pakka jab WAL disk pe aa gaya). MySQL InnoDB: redo log. MongoDB (WiredTiger): journal.
   Cassandra: commit log. Naam alag, kaam wahi.

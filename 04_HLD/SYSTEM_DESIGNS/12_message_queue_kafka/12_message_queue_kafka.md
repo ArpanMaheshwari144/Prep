@@ -22,7 +22,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
 saath me:
   · Order Service --> DB + vasiyat (outbox) --> Kafka (stadium: gate = partition, line = topic)
   · admin "likh di" tabhi jab copy bhi likhi (acks=all)
-  · order id se gate (partition key) -> ek order ka kram pakka
+  · order id se gate (partition key) -> ek order ka order pakka
   · har worker (Email, Inventory, SMS, Fraud, Analytics) apna alag room (consumer group)
   · parchi / bookmark (offset)
   · pakki id se dohra phenko
@@ -38,8 +38,8 @@ saath me:
  2b  Fraud me bug, 2 din galat kaam                ->  khabar 7 din disk pe, bookmark 2 din peeche (replay)
  3   ek admin se nahi sambhal rahi                 ->  aur gate, har gate ki apni line (partition), gate hash se
  3b  #A7 ka paid aur shipped alag gate pe          ->  order id se ek gate (partition key)
- 3c  baad me gate 10 se 20                         ->  hash badle, kram toote; shuru se zyada gate
- 3d  ek key bahut garam (bada seller)              ->  key me number jodo (salting); us key ka poora kram nahi
+ 3c  baad me gate 10 se 20                         ->  hash badle, order toote; shuru se zyada gate
+ 3d  ek key bahut garam (bada seller)              ->  key me number jodo (salting); us key ka poora order nahi
  4   har ticket 3 baar punch                       ->  ek kamre me bitha do (consumer group)
  4b  security wale bhi usi kamre me                ->  alag room (alag group); pehle ticket to nayi line ticket_ok
  4c  scanner hang, 10 min sab atke                 ->  2-3 scanner ek room me (zyada consumer, rebalance)
@@ -52,7 +52,7 @@ saath me:
  7b  DB hi gir jaaye                               ->  outbox DB ki table hi; DB ki replica se chalega
  8   galat ticket baar-baar, line atki             ->  line se hata (DLQ); gate pe hi rok (validation)
  8b  2-3 baar dekha, phir bhi wahi                 ->  backoff ke saath retry, phir DLQ (bhandara)
- 8c  pay DLQ me, cancel chal gayi, kram toota      ->  A2 ruka to A3 bhi ruka (same key parking)
+ 8c  pay DLQ me, cancel chal gayi, order toota      ->  A2 ruka to A3 bhi ruka (same key parking)
  9   SMS counter 10 min band, sab DLQ me           ->  waqai band? check (circuit breaker); traffic doosri SMS company
 10   7 din peeche, purana panna phat jaata         ->  pehle consumer badhao, phir partition
 10b  10 checker par gate ek                        ->  9 khaali baithe; gate bhi baanto
@@ -78,7 +78,7 @@ Kafka pe chala ke (yahan user ek service hai):
 ```
 FR   Order Service khabar daale aur aage badh jaaye · SMS / Fraud / Analytics apni raftaar se padhein
 NFR  S  roz 5-7 crore khabar, achanak bheed aaye tab bhi chale
-     C  ek order ki khabar kram me (order, pay, cancel) · do baar aaye to bhi kaam ek baar
+     C  ek order ki khabar order me (order, pay, cancel) · do baar aaye to bhi kaam ek baar
      A  ek service dheemi ho ya ek kharab khabar aaye, to baaki line na ruke
      D  khabar kabhi na khoye
 ```
@@ -124,7 +124,7 @@ API     POST  /send     -> message line me daalo (producer)
     +----------------------------------------------------------+
 ```
 
-1. Bada gola, bahut gate, har gate pe line. Line hi Kafka hai; line me lag gaye to kram tay.
+1. Bada gola, bahut gate, har gate pe line. Line hi Kafka hai; line me lag gaye to order tay.
 2. Gate ka ticket checker sirf register me likhta hai "aa gaya" aur andar bhejta hai, jaanch nahi karta.
 3. Andar dabbe (security, email, inventory) = hamari services, asli jaanch yahi; gadbad wala yahin se bahar (DLQ).
 4. Chhota gola = asli stadium, jahan kaam poora hota hai.
@@ -138,7 +138,7 @@ API     POST  /send     -> message line me daalo (producer)
  +---------------------------+
  | Ticket counter            |   Order Service (producer)
  | key = order id (101)      |   hash(101) -> gate 0: PAY aur CANCEL ek hi gate,
- +---------------------------+   isliye kram nahi bigadta
+ +---------------------------+   isliye order nahi bigadta
         |
         v   STADIUM KE BAHAR: bheed, line lagi (line = topic "orders")
  +=========================== STADIUM "orders" ===============================+
@@ -260,20 +260,20 @@ flowchart TB
 Bheed bahut hai, akela admin nahi sambhal pa raha. To inke liye aur gate khade karo, har gate ke andar apni line. Yahi Kafka karta hai: broker,
 partition, aur unke andar line. Kaun kis gate pe jaaye, wahan hash aa gaya.
 
-**Asli naam:** aur gate = partition (alag broker pe), har gate ke andar apni line = kram sirf ek partition
-ke andar, kaun kis gate pe, hash = key ka hash se partition (`hash(order id) % gate ki ginti`), isliye key = order id (kram sirf ek partition ke andar pakka hai, poore topic me nahi).
+**Asli naam:** aur gate = partition (alag broker pe), har gate ke andar apni line = order sirf ek partition
+ke andar, kaun kis gate pe, hash = key ka hash se partition (`hash(order id) % gate ki ginti`), isliye key = order id (order sirf ek partition ke andar pakka hai, poore topic me nahi).
 
 **Maan lo bahar ka ticket counter (Order Service) order #A7 ki do khabar bhejta hai, "paid" partition 2 me, "shipped" partition 5 me, 5 wala tez, shipped pehle chal gaya:** alag
-mat bhejo, key se ek partition: A7 ki saari khabar ek line me, A8 ki ek me. Ek line ke andar kram pakka, pehle paid phir
+mat bhejo, key se ek partition: A7 ki saari khabar ek line me, A8 ki ek me. Ek line ke andar order pakka, pehle paid phir
 shipped.
-**Asli naam:** partition key (message key = order id), kram sirf ek partition ke andar.
+**Asli naam:** partition key (message key = order id), order sirf ek partition ke andar.
 
-**Isi pe ek aur misaal (exam hall):** bahar kaise bhi, andar roll number ki fix seat = partition ke andar kram. **Maan lo ek key
-garam:** key me number jodo, alag tukde; keemat: us user ka kram sirf tukde ke andar. **Asli naam:** per-partition order, key salting.
+**Isi pe ek aur misaal (exam hall):** bahar kaise bhi, andar roll number ki fix seat = partition ke andar order. **Maan lo ek key
+garam:** key me number jodo, alag tukde; keemat: us user ka order sirf tukde ke andar. **Asli naam:** per-partition order, key salting.
 
-**Ek aur misaal (Arpan, 2-Dec round):** ek line bahut lambi ho to 10 gate kholo, bheed baant do (partition). Bahar koi kisi bhi gate se aaye, wahan kram nahi; par line me lagte hi kram tay ho jaata hai. Jaise classroom: bachche kisi bhi darwaze se aayein, prayer me roll number se hi lagte hain; Kafka bhi partition ke andar kram rakhta hai, bahar se use lena-dena nahi. Arpan ka pay ek gate pe gaya aur cancel doosre pe, aur pehle cancel chala phir pay, to dikkat: key laga do, Arpan ki saari khabar ek hi partition me jaayegi, Priya ki doosre me.
+**Ek aur misaal (Arpan, 2-Dec round):** ek line bahut lambi ho to 10 gate kholo, bheed baant do (partition). Bahar koi kisi bhi gate se aaye, wahan order nahi; par line me lagte hi order tay ho jaata hai. Jaise classroom: bachche kisi bhi darwaze se aayein, prayer me roll number se hi lagte hain; Kafka bhi partition ke andar order rakhta hai, bahar se use lena-dena nahi. Arpan ka pay ek gate pe gaya aur cancel doosre pe, aur pehle cancel chala phir pay, to dikkat: key laga do, Arpan ki saari khabar ek hi partition me jaayegi, Priya ki doosre me.
 
-**Maan lo baad me gate 10 se 20 karne pade:** Ginti badalte hi hash badalta, A7 ki khabar doosre gate pe, thodi der kram toot sakta; isliye shuru me hi zaroorat se zyada gate.
+**Maan lo baad me gate 10 se 20 karne pade:** Ginti badalte hi hash badalta, A7 ki khabar doosre gate pe, thodi der order toot sakta; isliye shuru me hi zaroorat se zyada gate.
 **Asli naam:** partition badle to keys doosri jagah, isliye pehle se zyada partition.
 
 ```mermaid
@@ -468,8 +468,8 @@ gate pe hi rok de, andar hi na aane de. Matlab bouncer.
 karke dobara chalaye), bouncer gate pe hi rok de = galat khabar
 ko pehle hi rokna (validation: Order Service bhejne se pehle number aur format jaanch le).
 
-**Maan lo Arpan ki "pay" khabar DLQ me gayi, peeche ki "cancel" chal gayi, kram toota:** Cinema hall ka ticket checker: 3 logon ka group aaya (order, pay, cancel). Ek gadbad nikla to use jaane nahi dunga. Ya to teeno mat jao, ya pehla (order) chala gaya to baaki do (pay, cancel) abhi mat jao; jab wo theek ho jaaye to pay aur cancel ek saath dobara jaayenge. Isse kram nahi tootega. Jaise ticket pe likha A1, A2, A3: A1 andar chala gaya, A2 ruk gaya, to A3 ko A2 ki seat pe nahi bhejunga. A2 jaayega to A3 jaayega, A2 cancel to A3 bhi ruka. Stadium me do saathi aaye, ek ki jeb me hathiyar nikla: dono bahar, ek nahi. Pehle PAY, phir CANCEL; PAY nahi hua to dono hi nahi, dono baad me line me.
-**Asli naam:** "3 logon ka group" = ek order ki khabar (key = order id, wahi 3b wali, ek partition), "gadbad wala atka to baaki do bhi ruko" = us key ki aage ki khabar bhi park karo (DLQ + same key ki parking), theek hone pe kram se dobara; baaki users chalte rahein. Kafka kram ek partition ke andar pakka deta hai; yahan kram humare consumer ne toda, jab pay ko DLQ bhej ke cancel pe aage badh gaya.
+**Maan lo Arpan ki "pay" khabar DLQ me gayi, peeche ki "cancel" chal gayi, order toota:** Cinema hall ka ticket checker: 3 logon ka group aaya (order, pay, cancel). Ek gadbad nikla to use jaane nahi dunga. Ya to teeno mat jao, ya pehla (order) chala gaya to baaki do (pay, cancel) abhi mat jao; jab wo theek ho jaaye to pay aur cancel ek saath dobara jaayenge. Isse order nahi tootega. Jaise ticket pe likha A1, A2, A3: A1 andar chala gaya, A2 ruk gaya, to A3 ko A2 ki seat pe nahi bhejunga. A2 jaayega to A3 jaayega, A2 cancel to A3 bhi ruka. Stadium me do saathi aaye, ek ki jeb me hathiyar nikla: dono bahar, ek nahi. Pehle PAY, phir CANCEL; PAY nahi hua to dono hi nahi, dono baad me line me.
+**Asli naam:** "3 logon ka group" = ek order ki khabar (key = order id, wahi 3b wali, ek partition), "gadbad wala atka to baaki do bhi ruko" = us key ki aage ki khabar bhi park karo (DLQ + same key ki parking), theek hone pe order se dobara; baaki users chalte rahein. Kafka order ek partition ke andar pakka deta hai; yahan order humare consumer ne toda, jab pay ko DLQ bhej ke cancel pe aage badh gaya.
 
 **Isi pe ek aur misaal (bhandara):** Ek-do baar dobara dekh liya, teesri baar bhi wahi to bouncer ko de do "dobara line me na dikhe". Bhandare jaisa: mohalle ke ladke baar-baar prasad lene aate, do-teen baar notice karunga, phir apne bande ko bulaunga.
 **Asli naam:** backoff ke saath retry, phir DLQ.
@@ -538,7 +538,7 @@ wahan aisa karo taaki wo bheed 7 din tak peeche na rahe.
 **Asli naam:** 7 din ka panna = retention, kitna peeche = consumer lag (gate ki aakhri khabar minus uska offset), aur
 aur checker daalo = pehle checker (consumer) badhao, jitne gate utne tak; gate
 bhar gaye tab gate (partition) bhi badhao, isliye shuru se zyada gate rakhe the. Itna peeche rehne hi mat do =
-retention khatam hone se pehle lag pakadna. Gate badhao to hash badal ke kram bigad sakta. Retention badhana bas waqt
+retention khatam hone se pehle lag pakadna. Gate badhao to hash badal ke order bigad sakta. Retention badhana bas waqt
 kharidna hai.
 
 **Maan lo wo dheere-dheere peeche ja raha, aaj 1 din, kal 2 din, 7 din hone se pehle kaise pata chalega:** alert laga

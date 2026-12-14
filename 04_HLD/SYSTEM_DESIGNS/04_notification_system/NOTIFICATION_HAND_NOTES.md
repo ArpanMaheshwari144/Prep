@@ -210,7 +210,7 @@ Ek cheez fail hui matlab poora system nahi atkega. Order placed app pe to dikh h
 
 SMS company down hai to DB me likh lo "abhi gaya nahi", company wapas aayi to dobara bhej do.
 
-*Technical me:* chhotu = SMS bhejne wala worker / consumer · "order ki parchi" = har order ka status (order id pe), "pehle wala gaya nahi to dono saath" = khabar milana (coalesce, kram bachao), "doosri SMS company" = failover (kadam 5), "email wala" = channel fallback.
+*Technical me:* chhotu = SMS bhejne wala worker / consumer · "order ki parchi" = har order ka status (order id pe), "pehle wala gaya nahi to dono saath" = khabar milana (coalesce, order bachao), "doosri SMS company" = failover (kadam 5), "email wala" = channel fallback.
 
 
 ████████████████████████████████████████████████

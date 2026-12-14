@@ -20,7 +20,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
  1   do logon ko same token                 ->  ek line ka counter, kabhi repeat nahi (ginti; random / hash = collision)
  1b  Delhi-Mumbai ne wahi link chhota kiya  ->  har baar naya token, ek lambe ke kai chhote
  1c  do log bilkul ek hi pal me             ->  aakhri pehra: code pe unique constraint (INSERT IF NOT EXISTS)
- 2   10 arab pe token lamba                 ->  number plate jaise akshar bhi (base62, 7 akshar = 62^7 ~3.5 lakh crore)
+ 2   10 arab pe token lamba                 ->  number plate jaise character bhi (base62, 7 character = 62^7 ~3.5 lakh crore)
  3   har baar mota register palatna         ->  chhota register pehle (cache, Redis); beech me Kafka nahi
  3b  server ki memory me kyun nahi          ->  restart pe saare link gaayab; pakki jagah DB, tez ke liye Redis
  3c  chhota register (Redis) gira           ->  copy (replica); dono gire to seedha DB se (fail open)
@@ -147,21 +147,21 @@ flowchart TB
     style CW fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 2. Counter 10 arab pe, token lamba (number plate jaise akshar bhi)
+## 2. Counter 10 arab pe, token lamba (number plate jaise character bhi)
 
-Saal bhar me counter 10 arab pe pahunch gaya, token "10000000000", 11 akshar, aur lamba hota jaayega. Number wahi
-rakhna hai par token chhota chahiye. To gaadi ki number plate dekho: "DL 3C AB 1234" me sirf number nahi, akshar bhi
+Saal bhar me counter 10 arab pe pahunch gaya, token "10000000000", 11 character, aur lamba hota jaayega. Number wahi
+rakhna hai par token chhota chahiye. To gaadi ki number plate dekho: "DL 3C AB 1234" me sirf number nahi, character bhi
 hain. DL 3C, phir 4C, 5C, phir 5D, phir A, AB ke baad CB, aise aata rahega. 1 2 3 4 ki jagah combination bana lo, aur
 7 character hon to kaafi combination ho jaate hain.
 
-**Asli naam:** number plate jaise akshar bhi, combination = base62 (0-9, a-z, A-Z), 7 character, kaafi combination =
+**Asli naam:** number plate jaise character bhi, combination = base62 (0-9, a-z, A-Z), 7 character, kaafi combination =
 62^7, ~3.5 lakh crore code.
 
 ```mermaid
 flowchart TB
-    N["Counter 10 arab pe:<br/>token 10000000000 (11 akshar)"]:::bad
+    N["Counter 10 arab pe:<br/>token 10000000000 (11 character)"]:::bad
     subgraph NP["GAADI KI NUMBER PLATE JAISA"]
-        A(["DL 3C, 4C, 5C, 5D ...<br/>sirf number nahi, akshar bhi<br/>(base62: 0-9 a-z A-Z)"]):::pill
+        A(["DL 3C, 4C, 5C, 5D ...<br/>sirf number nahi, character bhi<br/>(base62: 0-9 a-z A-Z)"]):::pill
     end
     T["7 character = kaafi combination<br/>(aB3x9..)"]:::good
     N --> A
@@ -387,7 +387,7 @@ flowchart TB
 ```
 
 **Isi pe ek aur raasta (hash ki jagah state ke hisaab se):** mote register ko state ke hisaab se kaato (Delhi, Punjab, UP), har register pe
-thappa. Trade-off: dhoondhne me samay lagega, isliye tabhi jab sach me bahut zaroorat ho. Token me state ka chhupa code (01 = Delhi); beech ka bada bhai shuru ke 2 digit list se mila ke sahi register
+thappa. Trade-off: dhoondhne me time lagega, isliye tabhi jab sach me bahut zaroorat ho. Token me state ka chhupa code (01 = Delhi); beech ka bada bhai shuru ke 2 digit list se mila ke sahi register
 pe bheje.
 **Asli naam:** geo-partition, shard id ID ke andar, router / shard map.
 

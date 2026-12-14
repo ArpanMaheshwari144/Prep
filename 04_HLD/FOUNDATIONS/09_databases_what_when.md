@@ -587,7 +587,7 @@ PER-CRITICALITY (CAP se jod ke) — ek hi app mein dono zones:
            + beech me naya item aaya -> item khisak ke dohre / chhoot jaate
    CURSOR: "aakhri dekhe id ke BAAD ke 20" -> WHERE id < last_id ORDER BY id DESC LIMIT 20
            (naya-pehle feed; purana-pehle ho to id > last_id ORDER BY id)
-           -> index se seedha jump, koi skip nahi -> gehra page bhi tez + stable. infinite scroll isi se.
+           -> index se seedha jump, koi skip nahi -> deep page bhi tez + stable. infinite scroll isi se.
    line: "Offset scans and skips all earlier rows, so deep pages get slow. Cursor pagination
           fetches rows after the last seen id using the index — fast and stable."
 

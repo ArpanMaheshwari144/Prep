@@ -149,7 +149,7 @@ saare chhotu rakh lo. Aur khabar pehle se taiyaar rakho, ek chhoti parchi me, sa
 saari khabar ek saath aati hai, jo achha lage padh lo.
 
 **Asli naam:** bahut chhotu = kai fetcher ek saath (parallel), chhoti parchi = Redis me taiyaar feed (sorted set, time
-ke kram me, aakhri 500).
+ke order me, aakhri 500).
 
 **Ek aur misaal (Arpan, 5-Dec round):** Ek chhotu se kaam nahi chalega: 10 site hain to 3-4-5 chhotu rakho, kal 20 site ho gayi to aur chhotu.
 

@@ -234,7 +234,7 @@ der ruk, pehle mujhe bechne de. Arpan ko bech diya, mere paas zero, copy ne bhi 
 Matlab sabko ek line me, ek hi jagah rakho, alag-alag mat baanto.
 
 **Asli naam:** copy door khadi, dono ne bech diya = do thread ek book pe (race condition), ek line ek jagah = ek share
-ki book ek hi thread (single-threaded per symbol). Lock nahi chahiye, aur line ka kram hi "pehle aaya pehle mila".
+ki book ek hi thread (single-threaded per symbol). Lock nahi chahiye, aur line ka order hi "pehle aaya pehle mila".
 Cancel bhi isi line me: sauda pehle aaya to "bik chuka", cancel pehle to hold wapas.
 
 **Aur neeche (hot IPO pe sab ek saath burst):** baanto mat, warna race; ek line, counter jaisa "10 share lo, niklo", ek thread,

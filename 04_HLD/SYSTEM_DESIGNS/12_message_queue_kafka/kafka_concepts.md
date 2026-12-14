@@ -42,12 +42,12 @@ Topic wahi rakha, bas usi line ke liye 3 gate khol diye. Har gate = **partition*
 line thi, use 300, 300 aur 400 ki teen alag line me baant diya. Line (topic) wahi rahi, bas gate badh gaye.
 
 Par Arpan ne ticket liya, phir pay kiya, phir cancel kiya. Teeno alag gate pe gaye to andar kaun pehle pahunche, iska
-koi bharosa nahi. Kram sirf ek gate ke andar pakka hota hai.
+koi bharosa nahi. Order sirf ek gate ke andar pakka hota hai.
 
 Isliye counter har khabar ke saath **key** deta hai (user id). Same key hamesha same gate pe jaati hai, to Arpan ki
-teeno khabar P1 pe, aur kram se.
+teeno khabar P1 pe, aur order se.
 
-Jaise teen dost: alag-alag line me ghuse to andar kaun pehle pahunchega, koi kram nahi. Ek hi line me saath ghuse to
+Jaise teen dost: alag-alag line me ghuse to andar kaun pehle pahunchega, koi order nahi. Ek hi line me saath ghuse to
 pehle main, phir wo, phir wo.
 
 ```mermaid
@@ -55,7 +55,7 @@ flowchart LR
     O["Ticket counter<br/>key = user id"] --> P0 & P1 & P2
     subgraph T["line order-events (topic)"]
         P0[("gate P0 · Ravi")]
-        P1[("gate P1 · Arpan<br/>order, pay, cancel (kram se)")]
+        P1[("gate P1 · Arpan<br/>order, pay, cancel (order se)")]
         P2[("gate P2 · Sita")]
     end
     style P0 fill:#ffe8b3,stroke:#f59f00,stroke-width:3px,color:#000
@@ -77,9 +77,9 @@ sirf ek checker ko milta hai:
 P0 -> banda-A     P1 (Arpan) -> banda-B     P2 -> banda-C
 ```
 
-Kyun ek gate pe ek hi checker? P1 ki line me Arpan ki teen khabar kram se khadi hain: order, pay, cancel. P1 pe do
+Kyun ek gate pe ek hi checker? P1 ki line me Arpan ki teen khabar order se khadi hain: order, pay, cancel. P1 pe do
 checker hote to ek "order" uthata, doosra "cancel". Cancel wala tez nikla to cancel pehle ho jaata, order baad me. Jo
-kram hissa 2 me key laga ke bachaya tha, wo toot jaata. Isliye ek gate pe ek hi checker.
+order hissa 2 me key laga ke bachaya tha, wo toot jaata. Isliye ek gate pe ek hi checker.
 
 Arpan ka ticket sirf banda-B punch karega, to Arpan ko ek hi SMS jaayega. banda-B ne dekh liya, to banda-A aur banda-C
 use nahi dekhte.

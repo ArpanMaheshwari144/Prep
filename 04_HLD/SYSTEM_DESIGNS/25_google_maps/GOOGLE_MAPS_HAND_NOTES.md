@@ -45,7 +45,7 @@ Round me sabse pehle ye, phir FR / NFR isi se. (Pehle se aaya: shehar ke hisse =
  2   50 lakh phone, har 2 sec chitthi                  ->  shehar ke hisse (cell) · laal batti / highway pe kam bhejo · Kafka + worker batch
  3   upar metro 60 km/h, neeche jam                    ->  metro me jam nahi lagta: chaal se group alag (mode detection) + line se milao
  4   baaton me galat mod, Domlur ki gali               ->  lagaataar location se pakdo, aakhri point se naya raasta (rerouting)
- 5   Wilson Garden pe paas ka petrol pump              ->  apna cell + padosi cell, doori se sort
+ 5   Wilson Garden pe paas ka petrol pump              ->  apna cell + padosi cell, distance se sort
  6   Hebbal underpass me net gaya                      ->  raasta + tile pehle se phone pe, guddi (GPS gaya to andaze se), net aate hi wahin se
  7   naya flyover map me nahi                          ->  phones ke traces se shak, bahut traces / satellite se pakka, tab naya edge
  8   IPL ke baad MG Road laal                          ->  jam phones se, raaste walon ka ETA dobara + "X min faster" doosra raasta
@@ -93,7 +93,7 @@ Offline map: area ka graph + shortcut CDN se phone pe (0a, 12-Dec round).
 
 ## Padhai (10-Dec, chat me)
 
-- Shehar = graph: chauraha = node, sadak ka tukda = edge, wazan = waqt (doori nahi). Seedha Dijkstra paani jaisa chaaron taraf phailta, crore log ek saath = Maps load hi hota rahe (S + L toot-te).
+- Shehar = graph: chauraha = node, sadak ka tukda = edge, wazan = waqt (distance nahi). Seedha Dijkstra paani jaisa chaaron taraf phailta, crore log ek saath = Maps load hi hota rahe (S + L toot-te).
 - Tez kaise: pehle se SHORTCUT (chhota chauraha B hatao, A -> C seedha 5 min). Request pe dono taraf se sirf bade road / shortcut pe. Kitaabi naam: Contraction Hierarchies.
   Arpan (12-Dec round): "roz wahi 10 km, har baar algorithm kyun chale? beech me point Z: A se Z aur Z se B pehle se bana lo, A se B jud gaya; chhote hisse dekho, pehle se bane."
   Arpan (12-Dec round), kahan rakhein: "sadak kal bhi 4 km, aaj bhi, raaton-raat nahi badalti, to pehle se bana ke CDN me, har baar calculate nahi." Jaanch: Google offline maps yahi (area download, phone khud raasta); par jam / ETA / doosra raasta live = server (offline me Google bhi nahi deta). Roz ka jam purane data se AI pehle se.
@@ -153,7 +153,7 @@ Offline map: area ka graph + shortcut CDN se phone pe (0a, 12-Dec round).
 
 **Arpan:** "Ye Uber jaisa hai. Main SRV Agadi hospital ke paas khada, mere 2 km me ek pump. Doosra banda Wilson Garden bus stand pe, 1.5 km door, uske 500 m me pump. Google ke paas do raaste: ya poore Wilson Garden ka ek bada gola, dono ko same dikhao; ya chhote-chhote tukde. Bada gola galat: mujhe bus stand wala dikhega jo 2 km se zyada pad jaata hai. To shehar ko chhote tukdon me todo, aur har user ki apni location se sabse paas wala dikhao: is bande ko 500 m wala, us ko 200 m wala."
 
-**Technical me:** chhote tukde = geohash / cell (Uber, Yelp jaisa) · user ke cell + padosi cell me hi dhoondho, phir doori se sort = nearby search. Raaste ki doori (sadak se) aur seedhi doori alag; "paas" sadak wali doori se tay ho sakta.
+**Technical me:** chhote tukde = geohash / cell (Uber, Yelp jaisa) · user ke cell + padosi cell me hi dhoondho, phir distance se sort = nearby search. Raaste ki distance (sadak se) aur seedhi distance alag; "paas" sadak wali distance se tay ho sakta.
 
 ████████████████████████████████████████████████
 

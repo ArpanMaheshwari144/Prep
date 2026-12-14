@@ -139,7 +139,7 @@ poori line sorted hai.
 
 **Asli naam:** apne aap sort wala dabba = Redis sorted set. Score daalna / badalna (kadam 2 ke baad poora naya pack kiya number likho, sirf +50 jodna nahi, kyunki time wala hissa bhi badalna hai), top 10,
 mera rank teeno log N: 1 crore me ~24 kadam.
-(Redis khud chhote se bade ke kram me rakhta; leaderboard me ulta (reverse) padhte, bade se chhote, taaki sabse zyada score upar.)
+(Redis khud chhote se bade ke order me rakhta; leaderboard me ulta (reverse) padhte, bade se chhote, taaki sabse zyada score upar.)
 
 **Maan lo kisi ne kaha Redis kyun, SQL index laga do:** score pe SQL index lagaya to top 10 turant, par rank ke liye har block me jaake
 "mere upar kitne" gin-na padta, 1 crore me time badhta. Aur score har second badal raha, to har likhai pe index bhi
@@ -183,7 +183,7 @@ Priya  9800, 10:05 pe  ->  9800.90      line: Ravi -> Priya
 ```
 
 **Asli naam:** composite score (score + earlier-time fraction). Score pehle tolta, fraction sirf barabari pe.
-Time na jodo to barabar score pe Redis khud member naam ke alphabet (lexicographic) se kram lagata, pehle pahuncha wala nahi; isliye time jodte hain.
+Time na jodo to barabar score pe Redis khud member naam ke alphabet (lexicographic) se order lagata, pehle pahuncha wala nahi; isliye time jodte hain.
 
 **Maan lo pooche:** time ka number jodo to baad wale ka bada: Ravi 10:00 = 9805, Priya 10:05 = 9805.15,
 board pe sabse zyada score upar chahiye to Priya upar? Arpan: Ravi upar hi aayega; number sirf misaal tha. Redis 1, 2, 3 (chhota upar)
@@ -301,7 +301,7 @@ flowchart TB
 
 ## 5. Aaj, is hafte, all-time; raat 12 baje aaj wala khaali (alag register)
 
-Teeno board ka kram alag: aaj koi aur upar, hafte me koi aur, all-time me koi aur. Alag se sort nahi chalana: match
+Teeno board ka order alag: aaj koi aur upar, hafte me koi aur, all-time me koi aur. Alag se sort nahi chalana: match
 jeeta to score ek saath teeno dabbon me jod do, teeno khud khisaka denge. Raat 12 baje 1 crore ka score ek-ek karke
 zero karne ka koi matlab nahi (aaj 20 lakh khele to 80 lakh ko chhuna padta). To har din ka alag register: naya din,
 naya register, aur kal wala register side me rakh do, phenkna nahi (history).

@@ -72,7 +72,7 @@ saath me:
  6d2 payment, ticket do alag service               ->  beech me DB: ticket PENDING row, ticket service padh ke banaye
  6e  bank ne 12 min lagaye, seat Priya ko          ->  payment SUCCESS + booking FAILED: REFUND_PENDING, raat ki job
  6f  purana PENDING ne SUCCESS kaata               ->  likhne se pehle DB dekho (conditional update); DB se sync job
- 6f2 PENDING aur SUCCESS ulte kram me (15-Nov)     ->  har khabar pe number, 2 ruke jab tak 1 (sequence number)
+ 6f2 PENDING aur SUCCESS ulte order me (15-Nov)     ->  har khabar pe number, 2 ruke jab tak 1 (sequence number)
  6f3 Razorpay PENDING bhejta hi nahi (1-Dec)       ->  PENDING hamara; PSP se sirf SUCCESS / FAILED (webhook / poll)
  6g  "refund shuru" ko "ho gaya" likha             ->  pakke jawab pe hi REFUNDED + stuck refund job (5 din)
  6g2 refund ke do event                            ->  "shuru" = REFUND_PENDING, "poora" = REFUNDED
@@ -509,7 +509,7 @@ job DB se utha ke parchi theek kare, ulta kabhi nahi.
 **Asli naam:** mota register = source of truth (DB), SUCCESS ke upar PENDING nahi = conditional update (sirf tab likho
 jab abhi PENDING ho), haalat sirf aage = state machine, DB se parchi theek = reconciliation / sync job.
 
-Isi pe ek aur raasta (PENDING aur SUCCESS kram se; 15-Nov ke scene pe, asal me Razorpay PENDING bhejta hi nahi): khabar pe number (PENDING 1, SUCCESS 2); 2 pehle aaye to 1 ka intezaar, phir kram se. 1 aaye hi na to
+Isi pe ek aur raasta (PENDING aur SUCCESS order se; 15-Nov ke scene pe, asal me Razorpay PENDING bhejta hi nahi): khabar pe number (PENDING 1, SUCCESS 2); 2 pehle aaye to 1 ka intezaar, phir order se. 1 aaye hi na to
 1-2 second baad chhotu Razorpay se pooche "paisa kata?", kata hai to book.
 **Asli naam:** sequence number (out-of-order hold), timeout ke baad status poll.
 

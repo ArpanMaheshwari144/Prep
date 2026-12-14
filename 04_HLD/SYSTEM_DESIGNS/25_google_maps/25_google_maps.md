@@ -46,7 +46,7 @@ batch me = [Kafka](../12_message_queue_kafka/12_message_queue_kafka.md) · pehle
  2   50 lakh phone, har 2 sec chitthi                  ->  shehar ke hisse (cell) · laal batti / highway pe kam bhejo · Kafka + worker batch
  3   upar metro 60 km/h, neeche jam                    ->  metro me jam nahi lagta: chaal se group alag (mode detection) + line se milao
  4   baaton me galat mod, Domlur ki gali               ->  lagaataar location se pakdo, aakhri point se naya raasta (rerouting)
- 5   Wilson Garden pe paas ka petrol pump              ->  apna cell + padosi cell, doori se sort
+ 5   Wilson Garden pe paas ka petrol pump              ->  apna cell + padosi cell, distance se sort
  6   Hebbal underpass me net gaya                      ->  raasta + tile pehle se phone pe, guddi (GPS gaya to andaze se), net aate hi wahin se
  7   naya flyover map me nahi                          ->  phones ke traces se shak, bahut traces / satellite se pakka, tab naya edge
  8   IPL ke baad MG Road laal                          ->  jam phones se, raaste walon ka ETA dobara + "X min faster" doosra raasta
@@ -98,7 +98,7 @@ API     POST /route                 -> { from: (lat, long), to: (lat, long) }
 ## 0a. Har request pe aadha shehar ghoomna (pehle se shortcut)
 
 Maps ke liye Bangalore ek graph hai: har chauraha ek node, do chauraahon ke beech ka sadak ka tukda ek edge, aur edge ka
-wazan = us tukde pe lagne wala WAQT (doori nahi; jam me 1 km bhi 20 min). Seedha Dijkstra Whitefield se paani ki tarah
+wazan = us tukde pe lagne wala WAQT (distance nahi; jam me 1 km bhi 20 min). Seedha Dijkstra Whitefield se paani ki tarah
 chaaron taraf phailta hai, ulti disha (Hoskote) bhi, aur tab rukta hai jab Wilson Garden mile. Delhi se Mumbai maango to aadha
 Bharat. Crore log ek saath = Maps load hi hota rahega (S aur L dono toote).
 
@@ -111,7 +111,7 @@ chauraahon / shortcut pe chalo, beech me milo. Aadhe Bangalore ki jagah kuch haz
 
 **Ek aur misaal (Arpan, 12-Dec round):** main roz wahi 10 km jaata hoon, to har baar poora algorithm kyun chale? A se seedha B mat dekho. Beech me ek point Z maan lo: A se Z ka raasta aur Z se B ka raasta pehle se bana ke rakho, to A se B jud gaya. Google ko poora raasta nahi, chhote hisse dekhne hain, aur wo hisse pehle se bane hon.
 
-**Ek aur jawab (Arpan, 12-Dec round), pehle se bana maal kahan:** sadak kal bhi 4 km thi, aaj bhi, parson bhi; raaton-raat nahi badalti. To jo nahi badalta (sadak, doori, shortcut) wo ek baar bana ke CDN se phone tak bhej do, har baar server pe calculate mat karo. Google ke **offline maps** yahi karte: area download, poora raasta usi area me ho to phone khud raasta nikaal leta. Jo har minute badalta (jam, ETA, "10 min faster" wala doosra raasta) wo live wazan se server pe; offline me Google bhi traffic aur alternate route nahi deta ([Google Maps Help](https://support.google.com/maps/answer/6291838)). Roz ka pattern (shaam 6 baje yahan jam) bahut saare purane data se AI pehle se nikaal ke rakhta hai.
+**Ek aur jawab (Arpan, 12-Dec round), pehle se bana maal kahan:** sadak kal bhi 4 km thi, aaj bhi, parson bhi; raaton-raat nahi badalti. To jo nahi badalta (sadak, distance, shortcut) wo ek baar bana ke CDN se phone tak bhej do, har baar server pe calculate mat karo. Google ke **offline maps** yahi karte: area download, poora raasta usi area me ho to phone khud raasta nikaal leta. Jo har minute badalta (jam, ETA, "10 min faster" wala doosra raasta) wo live wazan se server pe; offline me Google bhi traffic aur alternate route nahi deta ([Google Maps Help](https://support.google.com/maps/answer/6291838)). Roz ka pattern (shaam 6 baje yahan jam) bahut saare purane data se AI pehle se nikaal ke rakhta hai.
 
 Arpan: "har baari algorithm process thodi karega; ek baar bana ke CDN me daal diya, CDN se serve." Offline map aakhir me phone me rehta, par aata CDN se (YouTube ka download bhi phone me rehta, aata CDN se).
 
@@ -330,15 +330,15 @@ flowchart LR
 Wilson Garden pahunch ke "paas ka petrol pump" dhoondha; usi waqt 50 lakh log paas ka pump / ATM / chai dhoondh rahe, har ek
 ka "paas" alag. Tu SRV Agadi hospital ke paas, tere 2 km me ek pump; doosra banda bus stand pe (1.5 km door), uske 500 m me.
 Poore Wilson Garden ka ek bada gola banake dono ko same dikhaya to tujhe bus stand wala milega jo 2 km se zyada pad jaata hai.
-Isliye shehar ko chhote tukdon me todo; har user ke apne tukde aur padosi tukdon me hi dhoondho, phir doori se sort.
+Isliye shehar ko chhote tukdon me todo; har user ke apne tukde aur padosi tukdon me hi dhoondho, phir distance se sort.
 
-**Asli naam:** geohash / cell (Uber, Yelp jaisa) · nearby search (apna cell + padosi cell, phir doori se sort). Raaste ki doori (sadak se) aur seedhi doori alag; "paas" sadak wali doori se tay ho sakta.
+**Asli naam:** geohash / cell (Uber, Yelp jaisa) · nearby search (apna cell + padosi cell, phir distance se sort). Raaste ki distance (sadak se) aur seedhi distance alag; "paas" sadak wali distance se tay ho sakta.
 
 ```mermaid
 flowchart LR
     X["Ek bada gola poore Wilson Garden ka:<br/>dono ko same pump, ek ke liye door"]:::bad
     U(["Arpan: SRV Agadi ke paas"]):::pill --> C["Uska cell +<br/>padosi cell"]:::pill
-    C --> S["Unme ke pump,<br/>doori se sort"]:::card
+    C --> S["Unme ke pump,<br/>distance se sort"]:::card
     S --> O["Sabse paas wala<br/>(2 km)"]:::good
     X -.-> C
     linkStyle default stroke:#8fa3c7,stroke-width:2px
@@ -437,7 +437,7 @@ Shehar = graph (chauraha, sadak, wazan = waqt) -> seedha Dijkstra dheema, isliye
 -> 2-3 raaste: pehla mehenga karo, phir dhoondho, ETA se sort -> tasveer = tile, S3 -> CDN -> laakhon phone ki live speed se
 sadak ka wazan, laal / hara, ETA (+ pichhle hafton ka pattern) -> truck palta to fase phone se abhi wazan badlo -> 50 lakh
 phone: cell me baanto, jam / highway pe kam bhejo, Kafka + worker -> metro wale chaal se alag -> galat mod pe aakhri point
-se naya raasta -> paas ka pump: apna cell + padosi cell, doori se sort -> underpass me net gaya: raasta + tile
+se naya raasta -> paas ka pump: apna cell + padosi cell, distance se sort -> underpass me net gaya: raasta + tile
 pehle se phone pe, guddi andaze se, net aate hi wahin se -> naya flyover: phones ke traces se shak, bahut traces /
 satellite se pakka, tab graph me naya edge -> IPL ke baad bheed: jam phones se pakdo, raaste walon ka ETA
 dobara + "X min faster" doosra raasta.

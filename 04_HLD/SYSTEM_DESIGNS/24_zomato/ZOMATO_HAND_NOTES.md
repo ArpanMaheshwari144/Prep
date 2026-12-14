@@ -2,7 +2,7 @@
 
 Har block = sawaal (scene) -> Arpan ne jo bola, wahi shabd -> Technical me (Arpan ke shabd ka naam).
 
-**Scene:** Arpan Bangalore me Whitefield ke PG me baitha Zomato kholta hai. Use 15 km ke andar ke restaurant dikhne chahiye, rating ya doori se sort. Wo 10 km door "Burger Singh" se burger mangata hai. Peeche teen log hain: user (Arpan), restaurant (Burger Singh) aur driver. (Pehle se aaya: aas-paas ka area / geohash aur driver ki tracking = Uber; ek counter pe atomic ghatana = banking, inventory.)
+**Scene:** Arpan Bangalore me Whitefield ke PG me baitha Zomato kholta hai. Use 15 km ke andar ke restaurant dikhne chahiye, rating ya distance se sort. Wo 10 km door "Burger Singh" se burger mangata hai. Peeche teen log hain: user (Arpan), restaurant (Burger Singh) aur driver. (Pehle se aaya: aas-paas ka area / geohash aur driver ki tracking = Uber; ek counter pe atomic ghatana = banking, inventory.)
 
 ████████████████████████████████████████████████
 
@@ -74,13 +74,13 @@ Pehle sawaal: restaurant khud accept kare ya stock dekh ke auto-accept? (hamara:
 
 **▸ Arpan ne round me aise bola**
 
-**FR / NFR kahan se:** Food delivery ka main kaam hi requirement hai. Koi bhi aadmi food order kar raha hai, to uske aas-paas ke restaurant dikhenge. "Driver tez aaye" FR / NFR me nahi daal sakte, wo design ka part hi nahi; 15 km door se aa raha to late aayega, jaldi ka scope nahi. Rating / doori se sort aur 15 km tak = interviewer se poocha (rating aur doori dono se; 15 km tak).
+**FR / NFR kahan se:** Food delivery ka main kaam hi requirement hai. Koi bhi aadmi food order kar raha hai, to uske aas-paas ke restaurant dikhenge. "Driver tez aaye" FR / NFR me nahi daal sakte, wo design ka part hi nahi; 15 km door se aa raha to late aayega, jaldi ka scope nahi. Rating / distance se sort aur 15 km tak = interviewer se poocha (rating aur distance dono se; 15 km tak).
 
 **Numbers:** bahut bada scale nahi. Bangalore me ~5,000, average 8-10 hazaar DAU; India level pe 60-80 hazaar ya 1 lakh tak. Diwali / Navratri pe peak, maan lo 50 hazaar ek saath. Isliye NoSQL / Cassandra / MongoDB / DynamoDB ki zaroorat nahi: Cassandra "big bull" hai, use laana hi nahi, laaye to use sambhalne me ladai karni padegi. Simple Postgres, AWS RDS le liya (wo replica, backup sab sambhal leta), 2 replica bahut. Har shehar ka alag; 10-20 lakh order bhi AWS RDS sambhal leta hai.
 
 ```
 API     POST search            -> user ka lat / long (+ jo dhoondha)      -> aas-paas ke restaurant
-        GET  restaurants       -> list, sort (rating / doori) user chune
+        GET  restaurants       -> list, sort (rating / distance) user chune
         GET  menu/{restaurant} -> restaurant khola to uska poora menu
         POST pay               -> PSP se paisa (andar ka PSP design me nahi)
 
@@ -119,7 +119,7 @@ To DB se cache me job chala denge: DB me menu change hua to wo cache me update k
 
 ████████████████████████████████████████████████
 
-**1. Arpan Whitefield ke PG se app kholta hai. Server 15 km ke andar ke restaurant ki list kaise nikalega, rating / doori se sort? Har baar Postgres me har restaurant ki doori nikaalega?**
+**1. Arpan Whitefield ke PG se app kholta hai. Server 15 km ke andar ke restaurant ki list kaise nikalega, rating / distance se sort? Har baar Postgres me har restaurant ki distance nikaalega?**
 
 **▸ Arpan ka jawab**
 

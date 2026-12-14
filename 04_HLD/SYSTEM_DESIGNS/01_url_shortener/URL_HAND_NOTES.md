@@ -20,7 +20,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
  1   do logon ko same token                 ->  ek line ka counter, kabhi repeat nahi (ginti; random / hash = collision)
  1b  Delhi-Mumbai ne wahi link chhota kiya  ->  har baar naya token, ek lambe ke kai chhote
  1c  do log bilkul ek hi pal me             ->  aakhri pehra: code pe unique constraint (INSERT IF NOT EXISTS)
- 2   10 arab pe token lamba                 ->  number plate jaise akshar bhi (base62, 7 akshar = 62^7 ~3.5 lakh crore)
+ 2   10 arab pe token lamba                 ->  number plate jaise character bhi (base62, 7 character = 62^7 ~3.5 lakh crore)
  3   har baar mota register palatna         ->  chhota register pehle (cache, Redis); beech me Kafka nahi
  3b  server ki memory me kyun nahi          ->  restart pe saare link gaayab; pakki jagah DB, tez ke liye Redis
  3c  chhota register (Redis) gira           ->  copy (replica); dono gire to seedha DB se (fail open)
@@ -138,13 +138,13 @@ Uska token ek line wala kar do. Jaise abhi number hai 9, to agla 10. Matlab ek l
 
 ████████████████████████████████████████████████
 
-**2. Saal bhar me counter 10 arab pe. Token "10000000000", 11 akshar, aur lamba hota jaayega. Number wahi rakhte hue token chhota kaise? (Sawaal: gaadi ki number plate "DL 3C AB 1234" me sirf number nahi, akshar bhi.)**
+**2. Saal bhar me counter 10 arab pe. Token "10000000000", 11 character, aur lamba hota jaayega. Number wahi rakhte hue token chhota kaise? (Sawaal: gaadi ki number plate "DL 3C AB 1234" me sirf number nahi, character bhi.)**
 
 **▸ Arpan ka jawab**
 
 Uske peeche kuch laga do, kuch aisi algorithm set kar do ki wo number ko bhi chhota kar de. Jaise DL 3C, phir agla aa jaayega 4C, 5C, phir 5D, phir A, AB ke baad CB, ye aata rahega. 1 2 3 4 ki jagah 1 2 4 3 ya 1 3 2 4, aisa kuch, hum combination bana sakte hain. 7 character hain to kaafi combination ho sakte hain.
 
-*Technical me:* "number plate jaise akshar bhi, combination" = base62 (0-9, a-z, A-Z), "7 character, kaafi combination" = 62^7, ~3.5 lakh crore code.
+*Technical me:* "number plate jaise character bhi, combination" = base62 (0-9, a-z, A-Z), "7 character, kaafi combination" = 62^7, ~3.5 lakh crore code.
 
 
 ████████████████████████████████████████████████
@@ -266,7 +266,7 @@ Shard kar do, chhote-chhote tukde bana do. 90 TB kab tak sambhaal loge, wo bhart
 
 Par ab 3 register hain, kisi ko data kahan milega, teeno me dhoondhne me pagal ho jaayenge. To baantte waqt har register ke upar thappa laga do ki isme ye pattern hai.
 
-Register baantna achhi baat, par trade-off: dhoondhne me samay lagega, isliye tabhi jab sach me bahut zaroorat ho.
+Register baantna achhi baat, par trade-off: dhoondhne me time lagega, isliye tabhi jab sach me bahut zaroorat ho.
 
 Scene: mote register pe Delhi, Ambala, Chandigarh, Punjab sab ke log aa rahe. To Delhi wali information kaat ke Delhi ke office me rakh do, Punjab wali Punjab me, UP ki East UP aur West UP me.
 

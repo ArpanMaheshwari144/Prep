@@ -128,7 +128,7 @@ kare. Hum bas uski cheez use karein.
 Hamara paise ka hisaab = SQL DB (Postgres; dono taraf ek saath badle = ACID).
 
 **DB kaunsa:** jhukaav consistency pe; SQL ACID deta, yahan NoSQL ki maang nahi (data consistency maangta hai) -> MySQL / Postgres. Scale pehle replica
-+ index, shard baad me. **Asli naam:** ACID = SQL, scale ka kram.
++ index, shard baad me. **Asli naam:** ACID = SQL, scale ka order.
 **Arpan (round):** DB SQL hoga: consistency chahiye, likhai bahut zyada nahi hai, aur rollback chahiye. Aisa nahi ki NoSQL rollback nahi kar sakta, par is data ki maang yahi hai.
 
 ```mermaid
@@ -228,7 +228,7 @@ reject kar dega. Wahi Chat ka `clientMsgId`, wahi Banking ki key.
 
 **Maan lo ek key ki do request ek saath:** key client banaye; DB atomic constraint, check then act, ek key ek hi baar process.
 
-**Maan lo ek wallet se do ALAG payment ek saath (balance 600, Netflix 500 + UPI 500, alag key):** key alag hai to unique constraint nahi rokega. Arpan (banking kadam 3, wahi dikkat): "dekhna aur kaatna ek hi kram me; jisne pehle 600 dekha wo pehle kaat de, ab 100 bache, doosre ko 600 dikhne nahi chahiye." = ek query me check + kaato (`balance - 500 WHERE balance >= 500`), row lock.
+**Maan lo ek wallet se do ALAG payment ek saath (balance 600, Netflix 500 + UPI 500, alag key):** key alag hai to unique constraint nahi rokega. Arpan (banking kadam 3, wahi dikkat): "dekhna aur kaatna ek hi order me; jisne pehle 600 dekha wo pehle kaat de, ab 100 bache, doosre ko 600 dikhne nahi chahiye." = ek query me check + kaato (`balance - 500 WHERE balance >= 500`), row lock.
 **Asli naam:** unique constraint on idempotency key.
 
 ```mermaid

@@ -50,7 +50,7 @@ saath me:
  4   8,000 dabbe, Post ka button ghoome      ->  had ke upar celeb raasta; Kafka, "post ho gaya" turant (acks=all)
  4b  worker gira, tweet dobara bheja         ->  har dabbe me tweet ID dekh ke mana (idempotency, dedupe)
  4c  Cassandra me likha, Kafka ko nahi       ->  Kafka pehle, do consumer group (save + fan-out); partition badhao, DLQ
- 4d  ID dabbe me, tweet abhi save nahi       ->  pehle save phir push: ek key ek partition = kram pakka · jitne save, unhe turant push
+ 4d  ID dabbe me, tweet abhi save nahi       ->  pehle save phir push: ek key ek partition = order pakka · jitne save, unhe turant push
  5   six pe 5 crore, parchi machine hili     ->  10-15 copy, baant do (hot key replica)
  5b  "Inida" se "India", copy purani         ->  thodi der galat, peeche ladka theek kare (eventual consistency)
  6   3 saal ke tweet, 30 crore soye          ->  last 500 bas, purane S3; 30 din nahi aaya to kuch nahi, lautne pe DB se
@@ -203,7 +203,7 @@ flowchart TB
 ## 3. Dabba alag, 15 bade logon ki parchiyan alag (sab ek saath lao, sort karo)
 
 Ravi ke dabbe me doston ke tweet hain, par Kohli, Dhoni, SRK, aise 15 bade logon ki parchiyan alag hain, aur Ravi ko
-ek hi feed chahiye, sab apne time ke kram me. To sabko ek saath lao. Ek parchi pe likh diya: ye Dhoni ka, ye Kohli
+ek hi feed chahiye, sab apne time ke order me. To sabko ek saath lao. Ek parchi pe likh diya: ye Dhoni ka, ye Kohli
 ka, ye Arpan ka. Ab sabko sort karte hain, jaise DSA me sort karte, aur Ravi ki feed pe push. Ravi ne app khola: "le,
 ye tera aaj ka poora twitter ka samachar, jinko tune follow kar rakha tha, sort kar diya hai, dekh le."
 
@@ -253,7 +253,7 @@ likh lo "abhi pahunchana baaki". Line lambi to partition badhao, baar-baar fail 
 **Asli naam:** Kafka pehle (do consumer group) · status = outbox ki soch · partitions · DLQ.
 
 **Maan lo dabbe wala worker tez nikla, Ravi ke dabbe me ID aa gayi par tweet Cassandra me abhi likha nahi:** pehle
-do raaste, dono saath: (1) ek key ek partition me, us partition me kram pakka: pehle save, phir push. (2) Jab tak
+do raaste, dono saath: (1) ek key ek partition me, us partition me order pakka: pehle save, phir push. (2) Jab tak
 Cassandra me save nahi hua tab tak push nahi; jitne save ho jaayein, unhe turant feed me push.
 **Asli naam:** partition key se ordering · save hone ke baad hi fan-out (save wala worker push ko batata).
 
@@ -360,7 +360,7 @@ raha, iska track rakhna." Aur Arpan ke saare tweet ek jagah chahiye: naam se tod
 id se baanto. Meri id har baar same, to mera saara data ek jagah.
 
 **Asli naam:** likhai bahut, bada bhai = Cassandra (write-heavy, na join na transaction chahiye, khud kai machine me baant-ta), replica bhi wo kar leta = Cassandra ki apni copy,
-naam se nahi, id se baant do = partition key = user id, mera saara data ek jagah = ek partition (author id se hissa, andar tweet id se tweet, time ke kram me),
+naam se nahi, id se baant do = partition key = user id, mera saara data ek jagah = ek partition (author id se hissa, andar tweet id se tweet, time ke order me),
 follow ka track = graph DB Neo4j.
 
 **Ek aur jawab (Arpan, 2-Dec round):** Ek DB se kaam nahi chalega, Twitter me data bahut hai: tweet Cassandra me, kaun kisko follow kare wo Neo4j me, user ka account Postgres me, aur JSON jaisa kuch ho to Mongo / Dynamo me. Sabki replica rakho; Cassandra apni ring se khud replica rakhta hai.
@@ -709,7 +709,7 @@ hissa nahi = ranking model alag; hum dabbe ki list dete, ranked list lete, phir 
 
 ```mermaid
 flowchart TB
-    subgraph TL["TIME KE KRAM ME"]
+    subgraph TL["TIME KE ORDER ME"]
         direction LR
         t1(["#905"]):::card
         t2(["#902"]):::card
@@ -718,7 +718,7 @@ flowchart TB
         t1 ~~~ t2 ~~~ t3 ~~~ t4
     end
     M(["Jisse judta wo pehle:<br/>kisse baat, kitni nayi, likes<br/>(ranking)"]):::pill
-    subgraph RK["RAVI KA KRAM"]
+    subgraph RK["RAVI KA ORDER"]
         direction LR
         r1(["#860 Amit"]):::good
         r2(["#905"]):::card
@@ -788,7 +788,7 @@ flowchart TB
     W["Arpan ka reply 'mast DP':<br/>A aur B me likha (2 ne haan bola)"]:::card
     C[("Copy C: abhi sirf<br/>'thank you'<br/>(replica)")]:::bad
     Q(["Priya kisi 2 copy se padhe<br/>(quorum: W 2, R 2)"]):::pill
-    OK["C me nahi to A me hai:<br/>dono reply sahi kram me"]:::good
+    OK["C me nahi to A me hai:<br/>dono reply sahi order me"]:::good
     W -.-> C
     W --> Q
     Q --> OK

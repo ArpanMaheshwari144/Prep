@@ -27,7 +27,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
 saath me:
   · Arpan --WebSocket--> chat server S1 --> DB (message store, pehle likho) --> outbox + chhotu --> Redis pub/sub -> Ravi ka server S7 --WebSocket--> Ravi
   · Ravi kis server pe? (session map, Redis)
-  · number server lagaye (seq / Snowflake), phone us kram me lagaye
+  · number server lagaye (seq / Snowflake), phone us order me lagaye
   · photo / video S3 link
   · online = heartbeat
 
@@ -44,7 +44,7 @@ saath me:
  5b.2 backup chhotu ko kaise pata                ->  deewar ki parchi: message + parchi ek saath (outbox row)
  5c  late chhotu + backup, #980 do baar          ->  parchi + register pe DONE ek saath; bhejna DB ke bahar (5d)
  5d  dono chhotu ek pal me, DONE nahi dikha      ->  bahar wala aadmi #980 dekh ke dobara phaade (fan-out pe dedup)
- 5e  #982 atka, #983 pehle dikha                 ->  server ka number (sequence), phone usi kram me lagaye
+ 5e  #982 atka, #983 pehle dikha                 ->  server ka number (sequence), phone usi order me lagaye
  6   lift me jawab kho gaya, "hi hi"             ->  har message ki key, same aaye to mana (clientMsgId)
  6b  Ravi ka "mil gaya" kho gaya, dobara aaya    ->  phone number dekh ke dobara wala chhode (idempotency)
  6c  user khud do baar "hi" bheje                ->  dono jaayein: key sirf server / app ke retry pe
@@ -57,7 +57,7 @@ saath me:
 11.2 Ravi chahta nahi sabko dikhe                ->  privacy setting, server bhejne se pehle dekhe
 11b  Ravi online, khabar 500 contacts ko?        ->  jo chat khole usi ko (subscribe, presence pub/sub)
 12   S1 dheema, "nahi, parso" pehle              ->  rok ke mat rakho, deliver turant, phone number se sort
-12b  ek chat ek server ya alag-alag              ->  ek = kram pakka par sab ruke (head-of-line); kai = phone sort
+12b  ek chat ek server ya alag-alag              ->  ek = order pakka par sab ruke (head-of-line); kai = phone sort
 12c  number kaun lagaye, khatam hoga?            ->  time ko number (Snowflake), group ke server ki ghadi; daava nahi
 12d  number ka ek aur raasta                     ->  har chat ka Redis counter (INCR); dikhne wala time server ka
 12e  group ke 500 ka server dhoondho?            ->  har server ko ek baar, aage wo apne logon ko (per-server fan-out)
@@ -83,7 +83,7 @@ Chat pe chala ke:
 ```
 FR   1-to-1 + group (500 tak) · Ravi offline ho to baad me mile · tick (pahuncha / padha) + unread · online / last seen
 NFR  S  10 crore ek saath online, roz ~400 crore message
-     C  ek chat me kram na bigde · do baar na dikhe (server / app ka retry; user khud do baar bheje to dono jaayein)
+     C  ek chat me order na bigde · do baar na dikhe (server / app ka retry; user khud do baar bheje to dono jaayein)
      A  jaahir, koi alag faisla nahi
      L  message turant
      D  message kabhi na khoye
@@ -99,7 +99,7 @@ DB      likhai bahut -> Cassandra (shard, replica, ring khud sambhalta)
 
 **▸ Arpan ne round me aise bola**
 
-Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar lenge. Waise bhejna koi badi baat nahi, AWS S3 hai, CDN hai. FR: 1-to-1 chat hogi, group chat hogi, ek taar se message jaayega aur doosre pe milega. NFR: koi message do baar na dikhe, aur message ka kram sahi ho. Par ek baat NFR me hi saaf kar do: agar user khud do baar "hi" bheje (jaise main papa ko "hi" do baar bhej doon), to dono jaayenge; dohra sirf tab rokna hai jab server ya app khud dobara bheje.
+Sabse pehle scope: photo / video bhej sakte hain ya nahi, wo scope pe baat kar lenge. Waise bhejna koi badi baat nahi, AWS S3 hai, CDN hai. FR: 1-to-1 chat hogi, group chat hogi, ek taar se message jaayega aur doosre pe milega. NFR: koi message do baar na dikhe, aur message ka order sahi ho. Par ek baat NFR me hi saaf kar do: agar user khud do baar "hi" bheje (jaise main papa ko "hi" do baar bhej doon), to dono jaayenge; dohra sirf tab rokna hai jab server ya app khud dobara bheje.
 
 50 crore user, 10 crore DAU maan lo (WhatsApp global app hai, 10 crore bhi kam bol raha). Likhai bahut hai, log dhadadhad message bhej rahe, main Ravi ko, Ravi mujhe; crore likhai, jiski koi had nahi, pelam-pel. Isliye Cassandra jaisa DB lunga: shard, replica, ring, ye sab wo khud karta hai, us se hume lena-dena nahi.
 
@@ -229,7 +229,7 @@ Main sochunga ye chhotu kabhi bimar pad gaya to dikkat ho jaayegi, isliye 1-2 ch
 
 **▸ Arpan ka doosra jawab (round me aaya)**
 
-**Arpan:** Kram dekho: message aaya to pehle DB me save karwana padega. Agar pehle college-gang ko bhej diya aur wo gaya hi nahi, to message kho jaayega. DB me save hai to safe hai, server gire ya kuch bhi gire. To DB me save karo aur saath likh do sent = false: abhi gaya nahi. WhatsApp ke paas sab ka track hona chahiye: ye gaya, ye nahi gaya, kab gaya.
+**Arpan:** Order dekho: message aaya to pehle DB me save karwana padega. Agar pehle college-gang ko bhej diya aur wo gaya hi nahi, to message kho jaayega. DB me save hai to safe hai, server gire ya kuch bhi gire. To DB me save karo aur saath likh do sent = false: abhi gaya nahi. WhatsApp ke paas sab ka track hona chahiye: ye gaya, ye nahi gaya, kab gaya.
 
 Maan le papa ne koi kaam bola, maine "baad me kar dunga" bol ke parchi jeb me rakh li, idhar-udhar ho gaya, so gaya, bhool gaya. Phir tahalte hue jeb me haath daala, parchi mili: "achha, ye kaam karna tha", kaam karke parchi phaad ke phenk di. Waise hi status: server 2 ghante gire ya 10 ghante, pata hai ye message nahi gaya. Server wapas aayega, dekhega sent = false, bhej dega.
 
@@ -286,9 +286,9 @@ Aadmi bolega: "ye message to abhi chala gaya yaar, ise dobara kyun bhejna, disca
 
 **▸ Arpan ka jawab**
 
-Do parchi ek saath daal li, 982 aur 983, kyunki do message hain. Ho sakta hai kuch dheema ho, wo message ja hi nahi paaye aur uske peeche wala aage chala jaaye. To hum dekh lenge kaunsa message pehle aaya tha, wahi pehle jaayega, uske baad doosra. Ek time specific hota hai: is samay pe ye pehle aaya tha, to wahi pehle jaayega, uske baad doosra message.
+Do parchi ek saath daal li, 982 aur 983, kyunki do message hain. Ho sakta hai kuch dheema ho, wo message ja hi nahi paaye aur uske peeche wala aage chala jaaye. To hum dekh lenge kaunsa message pehle aaya tha, wahi pehle jaayega, uske baad doosra. Ek time specific hota hai: is time pe ye pehle aaya tha, to wahi pehle jaayega, uske baad doosra message.
 
-*Technical me:* parchi = message (number ke saath) · "kaunsa pehle aaya" = server ka sequence number (#982, #983, kadam 7 / 12), phone usi kram me lagaye; #983 pehle aa gaya to bhi #982 ke baad hi dikhe.
+*Technical me:* parchi = message (number ke saath) · "kaunsa pehle aaya" = server ka sequence number (#982, #983, kadam 7 / 12), phone usi order me lagaye; #983 pehle aa gaya to bhi #982 ke baad hi dikhe.
 
 
 ████████████████████████████████████████████████
@@ -333,7 +333,7 @@ Numbering kar do: jisne pehle bheja uska pehla aayega, saaf seedhi baat. Phone n
 
 **▸ Arpan ka doosra jawab (round me aaya)**
 
-**Arpan:** Number kai cheezon ka jod hai, jaise Snowflake ID: usme timestamp hota hai aur aur bhi cheezein; Snowflake andar apna kaam karti hai. Phone ki ghadi pe chhoda to dikkat: maan le Ravi New Zealand me hai, wahan ki ghadi India se aage hai, to maine 1:02 pe bheja aur Ravi ne 1:03 pe, phir bhi Ravi ke phone ka time aage hone se kram ulta-pulta ho jaayega. Isliye server tay karega, jaise PUBG me server tay karta hai. Server ki apni ghadi hai, ek jaisa time (UTC jaisa). Arpan ka pehle aaya to Arpan pehla, Ravi doosra.
+**Arpan:** Number kai cheezon ka jod hai, jaise Snowflake ID: usme timestamp hota hai aur aur bhi cheezein; Snowflake andar apna kaam karti hai. Phone ki ghadi pe chhoda to dikkat: maan le Ravi New Zealand me hai, wahan ki ghadi India se aage hai, to maine 1:02 pe bheja aur Ravi ne 1:03 pe, phir bhi Ravi ke phone ka time aage hone se order ulta-pulta ho jaayega. Isliye server tay karega, jaise PUBG me server tay karta hai. Server ki apni ghadi hai, ek jaisa time (UTC jaisa). Arpan ka pehle aaya to Arpan pehla, Ravi doosra.
 
 Aur "server dheema ho gaya to number peeche" WhatsApp jaise app ke liye bolna ajeeb hai: ek dheema hua to doosra turant kaam le lega.
 
@@ -343,9 +343,9 @@ Aur "server dheema ho gaya to number peeche" WhatsApp jaise app ke liye bolna aj
 
 **Arpan:** Server chootiya thodi hai. Server har cheez bhej raha to record bhi rakh raha: ye bhej diya, ye bhej diya, teesra nahi gaya, chautha gaya, phir teesra bhi gaya.
 
-To Ravi ko message milega hi milega, kabhi nahi jaayega aisa nahi. Haan, group me kram thoda aage-peeche ho sakta hai. Server ko pata hai kaunsa pehle aaya, to sort karke daal do: thodi der ulta dikha, phir sahi.
+To Ravi ko message milega hi milega, kabhi nahi jaayega aisa nahi. Haan, group me order thoda aage-peeche ho sakta hai. Server ko pata hai kaunsa pehle aaya, to sort karke daal do: thodi der ulta dikha, phir sahi.
 
-Kram kitna zaroori hai, ye FR me pehle hi tay kar lo; WhatsApp social app hai, ek message aage-peeche gaya to badi baat nahi.
+Order kitna zaroori hai, ye FR me pehle hi tay kar lo; WhatsApp social app hai, ek message aage-peeche gaya to badi baat nahi.
 
 Jaise class me teacher: roll number 6 late hai to main rukunga nahi, 100 bachchon ki attendance lunga aur register me likh dunga "6 abhi nahi aaya". 6 aaya to "tu 6 hai, 5 ke baad wali jagah baith". Register server ke paas hai, kuch khota nahi.
 
@@ -444,11 +444,11 @@ Maine chat kholi to bas server ko pata lag gaya, ab wo usi khule taar pe mujhe k
 
 Pehle to koshish karo ki ek chat ke dono message ek hi server se jaayein. Phir bhi alag server se gaye, to bhi hume pata hai server pe pehle kaun aaya tha: "kal milte hain" pehla, "nahi, parso" doosra.
 
-Aisa nahi ki jo phone pe pehle pahuncha wo pehle dikhe (pehle aaya pehle paaya), aisa mat rakho. Jab dono phone pe pahunch jaayein, phone unhe sahi kram me laga ke dikhaye.
+Aisa nahi ki jo phone pe pehle pahuncha wo pehle dikhe (pehle aaya pehle paaya), aisa mat rakho. Jab dono phone pe pahunch jaayein, phone unhe sahi order me laga ke dikhaye.
 
 Aur S1 bahut dheema ho to S2 wale ko rok ke nahi rakhenge, message to jaana hi hai. Thodi der ulta dikh sakta hai, phir apne aap theek ho jaata, WhatsApp me bhi aisa dekha hai. Perfect jawab nahi hai.
 
-*Technical me:* "server pe pata kaun pehle aaya" = har chat ka sequence number (block 7), "phone sahi kram me lagaye" = client number se sort kare, aane ke kram se nahi, "dheeme ke liye doosra mat roko" = deliver turant, baad me reorder.
+*Technical me:* "server pe pata kaun pehle aaya" = har chat ka sequence number (block 7), "phone sahi order me lagaye" = client number se sort kare, aane ke order se nahi, "dheeme ke liye doosra mat roko" = deliver turant, baad me reorder.
 
 **▸ Arpan ka doosra jawab (round me aaya)**
 
@@ -456,31 +456,31 @@ Aur S1 bahut dheema ho to S2 wale ko rok ke nahi rakhenge, message to jaana hi h
 
 **▸ Neeche gaye: ek server ya alag-alag, trade-off**
 
-**Arpan:** Isme trade-off hai. Ek chat ke saare message ek hi server se bhejo to kram pakka, par wo server dheema hua to saare message ruk jaayenge. Alag-alag server se bhejo to koi nahi rukta, par kuch message pehle pahunch sakte, unhe phone pe sort kar do. Jaise 3 ladke 3 message le ke aaye, main har ek se poochhunga "tere paas kab aaya", jo pehle aaya wo pehle.
+**Arpan:** Isme trade-off hai. Ek chat ke saare message ek hi server se bhejo to order pakka, par wo server dheema hua to saare message ruk jaayenge. Alag-alag server se bhejo to koi nahi rukta, par kuch message pehle pahunch sakte, unhe phone pe sort kar do. Jaise 3 ladke 3 message le ke aaye, main har ek se poochhunga "tere paas kab aaya", jo pehle aaya wo pehle.
 
-*Technical me:* ek chat ek server = kram aasaan par ek dheema to sab ruke (head-of-line blocking); kai server = koi nahi rukta, phone number se sort kare.
+*Technical me:* ek chat ek server = order aasaan par ek dheema to sab ruke (head-of-line blocking); kai server = koi nahi rukta, phone number se sort kare.
 
 **▸ Maan lo interviewer kheeche: number kaun lagayega, aur ye number kabhi khatam to nahi hoga?**
 
-**Arpan:** Har ladke se poochho "tu kab aaya", aur us time ko hi number bana do. Time hamesha badhta hai, to number bhi badhta jaata hai, aur phone usi number se kram laga ke dikhata hai.
+**Arpan:** Har ladke se poochho "tu kab aaya", aur us time ko hi number bana do. Time hamesha badhta hai, to number bhi badhta jaata hai, aur phone usi number se order laga ke dikhata hai.
 
 Aur time kaunsi ghadi ka? Har group ka apna ek server hota hai: mera 500 logon ka group hai to wo hamesha server 7 pe jaayega, to number server 7 ki ghadi se lagega. Aisa nahi ki ek group ke do message alag-alag server pe chale jaayein, wo to badi dikkat ho jaayegi. Maan lo 10 din baad us group ke message server 20 pe chale gaye, to ab server 20 ki ghadi lagegi.
 
-Zyada gehra pooche to ek ID rakh lo. Par "ye number kabhi khatam nahi hoga" jaisa daava nahi karunga. Daava kiya to interviewer kahega "maan lo crore log dhadadhad message kar rahe, 50 saal me bhar gaya to?", aur mujhe apna point wapas lena padega. Isliye seedha dhaancha bolunga: har message ko ek kram number, phone usi se lagata hai.
+Zyada gehra pooche to ek ID rakh lo. Par "ye number kabhi khatam nahi hoga" jaisa daava nahi karunga. Daava kiya to interviewer kahega "maan lo crore log dhadadhad message kar rahe, 50 saal me bhar gaya to?", aur mujhe apna point wapas lena padega. Isliye seedha dhaancha bolunga: har message ko ek order number, phone usi se lagata hai.
 
-*Technical me:* "time ko hi number" = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), "har group ka apna server, ghadi usi ki" = ek chat hamesha ek hi server pe (chat id se server tay), isliye usi server ki ghadi aur counter se kram theek; server 20 pe gaya to wahan number pichhle aakhri number ke aage se shuru. "ek ID" = har chat ka sequence number.
+*Technical me:* "time ko hi number" = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), "har group ka apna server, ghadi usi ki" = ek chat hamesha ek hi server pe (chat id se server tay), isliye usi server ki ghadi aur counter se order theek; server 20 pe gaya to wahan number pichhle aakhri number ke aage se shuru. "ek ID" = har chat ka sequence number.
 
 **▸ Maan lo number Snowflake hai (701 Office, 702-703 Family, 704 Office ...), Ravi ke unread kaise ginoge (12-Dec scene)**
 
 **Arpan:** Hamein is number se lena-dena nahi. Server ko pata hai Ravi kahan tak gaya. Ravi offline hai to uske liye parchi apne paas rakhte jao: pehli, doosri, teesri ... 15. Jitni parchi rakhi, utne unread. Ravi online aaya to 15 ki 15 ek saath bhej do.
 
-*Technical me:* `aakhri Snowflake - padha` saare groups gin leta; unread = har user + har chat ki alag ginti (counter, store-and-forward), Snowflake sirf message ka kram / id.
+*Technical me:* `aakhri Snowflake - padha` saare groups gin leta; unread = har user + har chat ki alag ginti (counter, store-and-forward), Snowflake sirf message ka order / id.
 
 **▸ Arpan ka teesra jawab (number Redis se)**
 
-**Arpan:** Number Redis se le lo, har chat ka ek counter, 44 ke baad 45. Redis ek baar me ek hi number deta, to do message ko same number kabhi nahi milega. Message pe jo time dikhta hai wo server ki ghadi ka, par kram usi number se lagega.
+**Arpan:** Number Redis se le lo, har chat ka ek counter, 44 ke baad 45. Redis ek baar me ek hi number deta, to do message ko same number kabhi nahi milega. Message pe jo time dikhta hai wo server ki ghadi ka, par order usi number se lagega.
 
-*Technical me:* har chat ka seq = Redis INCR; dikhne wala time = server ki ghadi (NTP), kram = seq.
+*Technical me:* har chat ka seq = Redis INCR; dikhne wala time = server ki ghadi (NTP), order = seq.
 
 **▸ Maan lo group me 500 log hain. Har message pe 500 logon ka server dhoondhna padega?**
 
