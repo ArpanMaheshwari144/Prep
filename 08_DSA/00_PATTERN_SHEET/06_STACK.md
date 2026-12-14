@@ -28,39 +28,16 @@
 > Arpan (9-Nov raat): "previous ko yaad karne ki zaroorat hi nahi. PREVIOUS = peeche se chalna, to loop ulta (n-1 se 0).
 > NEXT = aage ka, to 0 se. Bas ye yaad rakho."
 
-sign (< ya >) copy-pen pe ek dry run me pakad me aata ("chhota aaya to kise pop?").
+### SKELETON (ek hi, 3 cheez badalti)
 
-> [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - Loop kis taraf se chale: nums = [3,1], har number ka NEXT smaller chahiye. Do khambe bana, ek baar left se aur ek baar right se dabba chala (shart wahi), aur dry run kar: dono disha me 3 ka jawab kya aaya? Kaunsi disha me 3 ko uske AAGE wala mila? Dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> disha galat = dry run bhi ulta ghoomta (histogram REDO_2, 38 min yahin).
->
-> </details>
-
-> [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - Dabbe me value rakho ya index: temps = [70,71], daily temperatures jaisa (kitne din baad garam). Dabbe me sirf 70 (value) likh ke dry run kar: 71 aaya, ans me kis din ki jagah likhoge aur kitne din baad kaise nikaaloge? Ab dabbe me din ka number (index) likh ke dobara chala. Dekh ki kis se doori nikli.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> ★ EDGE (monotonic stack): stack me INDEX rakho, value nahi (DOORI chahiye: i - st.top()).
->
-> </details>
+1. **cmp:** `<` = GREATER dhoondh rahe, `>` = SMALLER (ulta lagta: top ko jab curr hara de). sign (< ya >) copy-pen pe ek dry run me pakad me aata ("chhota aaya to kise pop?").
+2. **ans me kya:** VALUE (next greater / smaller) · DISTANCE `i - top` (daily temp, isliye stack me INDEX) · INDEX (histogram)
+3. **disha:** next = `0..n-1` · prev = `n-1..0` (loop ulta, upar RUK) · circular = 2n loop, `i % n`
 
 **★ MILTE-JULTE** (histogram vs container / trapping): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE A dekh.
 
 **★ YAHAN NAHI MILEGI:** generate parentheses   ->  PATTERN 16 (BACKTRACKING)
 valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choose)
-
-### SKELETON (ek hi, 3 cheez badalti)
-
-Ek hi skeleton, sirf **3 cheez badalti**:
-1. **cmp:** `<` = GREATER dhoondh rahe, `>` = SMALLER (ulta lagta: top ko jab curr hara de)
-2. **ans me kya:** VALUE (next greater / smaller) · DISTANCE `i - top` (daily temp) · INDEX (histogram)
-3. **disha:** next = `0..n-1` · prev = `n-1..0` (loop ulta) · circular = 2n loop, `i % n`
 
 
 
