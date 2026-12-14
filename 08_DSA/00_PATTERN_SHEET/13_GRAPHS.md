@@ -67,6 +67,22 @@ Tree ka har traversal aur backtracking bhi yahi chalna hai: ant tak jao, laut ke
 > [!TIP]
 > **Arpan bhai, RUK. PEHCHAAN EK LINE:** shape kuch bhi chalegi -> **DFS** · seedhi deewar chahiye -> **DFS nahi** · "kam se kam" -> **BFS**.
 
+<br>
+
+> [!TIP]
+> **Arpan bhai, RUK. BFS ya DFS? Tasveer pehle** (14-Dec tune dono ulte bol diye the, isliye ye dabba):
+>
+> **BFS = LEHAR / makdi ka jaala.** Paani me pathar: pehle paas wale, phir unke paas wale. Pehle chhota, phir bada hota jaata, kyunki queue me har baari agla level. Queue me daalo, nikalo.
+>
+> **DFS = EK GALLI.** Ek raasta pakdo, jahan tak ja sako jao, deewar aayi to laut ke agli galli. Recursion.
+>
+> **Batti kab jale (teen bucket):**
+> 1. **"Kam se kam step / minute / kadam"** aur raaste pe weight nahi -> **BFS, aankh meech ke.** Lehar jis level pe pehli baar pahunchi wahi sabse chhota; DFS pehla mila raasta deta, chhota nahi. (rotting oranges, word ladder)
+> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte / cycle hai?"** -> **dono chalte**, bas poora jhund ghoomna hai, kram se farak nahi. Likhna chhota = **DFS**. (islands, max area, components)
+> 3. **Saare raaste ghoomne hain** (ant tak jao, laut ke doosra) -> **sirf DFS**. (backtracking, word search, tree traversal)
+>
+> **Ek hi sawaal poochh:** isme sabse kam kadam maange hain? **Haan -> BFS. Nahi -> DFS** (aasaan hai).
+
 ### INPUT-FORM pehchano (pehle ye -- kab adj-list banani, kab NAHI):
 
 `unordered_map<int, vector<int>> adj;` (ya `vector<int> adj[n];`)
