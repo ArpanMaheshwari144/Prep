@@ -1665,39 +1665,15 @@ vector<string> decode(string s) {
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PER-KEY STREAK  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): SERVER ERROR STREAK, har server ki apni lagaataar ginti ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Server Error Streak -> CSV Marks Total -> Shift Minutes.**
->
-> Dhaancha (teeno me same, tera hi code): line ko TODO (stringstream), phir hisaab
+> **Arpan bhai, ye AKELA hai, iski apni trick: key = server, error pe ginti++, 3 hui to alert aur 0; success pe seedha 0 (lagaataar toota).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines, Server Error Streak:
 > ```
-> Server Error Streak                                (space se todo, har server ki ginti)
->     stringstream ss(s);
->     ss >> server >> code >> msg;
->     if (msg == "error") {
->         mp[server]++;
->         if (mp[server] >= 3) {
->             count++;
->             mp[server] = 0;
->         }
->     }
->     else if (msg == "success")
->         mp[server] = 0;                            (lagaataar TOOTA, ginti 0)
->
->
-> CSV Marks Total                                    <- upar wala, bas ',' se todo
->     getline(ss, name, ',');
->     getline(ss, sub, ',');
->     getline(ss, marks, ',');
->     mp[name] += stoi(marks);
->
->
-> Shift Minutes                                      <- ':' se todo, map nahi, minute ka hisaab
->     getline(ss1, HH1, ':');
->     getline(ss1, MM1, ':');
->     int mins1 = stoi(HH1) * 60 + stoi(MM1);
->     return (mins2 - mins1 + 1440) % 1440;          (aadhi raat paar: +1440)
+> ss >> server >> code >> msg;                       (space pe todo)
+> error    ->  mp[server]++;   >= 3 hua to  count++;  mp[server] = 0;
+> success  ->  mp[server] = 0;                       (-- nahi, lagaataar TOOTA)
 > ```
 
 ### ▸ SERVER ERROR STREAK  (03/11)
@@ -1835,6 +1811,17 @@ int countAlerts(vector<string> &logs) {
 
 <br>
 
+#### ── AKELA SAWAAL (koi parivaar nahi): CSV MARKS TOTAL, comma pe todo, naam ka jod ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: `getline` se comma pe todo, `stoi` se number, `map` (unordered nahi) khud alphabet kram deta.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines, CSV Marks Total:
+> ```
+> getline(ss, name, ',');                            (>> sirf space pe rukta, comma pe nahi)
+> mp[name] += stoi(marks);
+> map<string, int>                                   (sorted naam, unordered nahi)
+> ```
+
 ### ▸ CSV MARKS TOTAL  (03/13)
 
 **SAWAAL**
@@ -1869,7 +1856,7 @@ Kyun:   zoya 20 + 5 = 25, amit 30.
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar SERVER ERROR STREAK ka bhai.
+upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), par alag sawaal.
 - Server error me line ko space pe toda aur har server ki apni ginti rakhi. Yahan line kis pe tootegi, aur har naam ke saath kya rakhoge?
 - copy pe ["zoya,eng,20","amit,eng,30","zoya,sci,5"] chala: har line ke baad map likh, aur ant me naam kis kram me aaye?
 
@@ -1940,145 +1927,4 @@ map<string, int> totalMarks(vector<string> &lines) {
 
 **Milte-julte (mann ho to):** LC-1086 High Five
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ SHIFT MINUTES  (03/14, HH:MM)
-
-**SAWAAL**
-
-Guard ki shift ka start aur end "HH:MM" (24 ghante ki ghadi) me diya hai.
-Shift raat 12 ke paar bhi ja sakti hai.
-Shift kitne minute ki hai, wo lautao.
-
-**Example 1**
-```
-Input:  start = "22:30", end = "01:15"
-Output: 165
-Kyun:   22:30 se 24:00 = 90 minute.
-        00:00 se 01:15 = 75 minute.
-        90 + 75 = 165.
-```
-
-**Example 2**
-```
-Input:  start = "10:00", end = "10:00"
-Output: 0
-Kyun:   start aur end same, shift 0 minute.
-```
-
-**Example 3**
-```
-Input:  start = "23:59", end = "00:01"
-Output: 2
-Kyun:   23:59 se 24:00 = 1 minute, 00:00 se 00:01 = 1 minute. 1 + 1 = 2.
-```
-
-**SAAR**
-
-```
-dono time ko MINUTE me badlo, phir ghatao. ghante aur minute alag ghatao to MM ka udhaar lena padta, ulajh jaata.
-```
-
-```
-KYUN 1440: din me 24 * 60 = 1440 minute.
-  minus aaya:   75 - 1350 = -1275 -> +1440 = 165                  (raat 12 paar)
-  minus nahi:   1050 - 540 = 510 -> +1440 = 1950 -> %1440 = 510   (% se extra din wapas hata)
-```
-
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
-
-<details><summary>Jod dekh (pehle khud soch)</summary>
-
-upar CSV MARKS ka bhai.
-- CSV me line ko comma pe toda. Yahan "HH:MM" kis pe todoge, aur tukdon ka kya karoge ki ghatana aasaan ho?
-- copy pe "22:00", "02:00" chala: ghadi pe gin ke kitne minute, aur seedha ghatane pe kya aata?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH**
->
-> ```
-> start :  22:30
-> end   :  01:15
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 165. (22:30 -> 24:00 = 90, 00:00 -> 01:15 = 75)
-> ```
->
-> **MATHS (pattern nahi, pehle se pata):** "HH:MM" -> HH * 60 + MM. Din me 24 * 60 = 1440 minute.
->
-> **▸ CODE KI TARAH CHAL** (':' pe tod, minute bana, ghata)
->
-> ```
-> start   22 | 30   -> 1350
-> end     01 | 15   -> 75
-> end - start       -> 75 - 1350 = -1275 ?   ghadi pe to 165
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. -1275 aur 165 me farak kitna? Wo number kahan dekha?
-> 2. Jo jodoge, wahi tere test "09:00", "17:30" pe bhi jod ke dekh: 510 aaya? Ek hi line me dono case kaise?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **`getline(ss, HH, ':')`**, phir `stoi(HH) * 60 + stoi(MM)`.
-> - **`(mins2 - mins1 + 1440) % 1440`:** minus pe ek din jodo, `%` seedhe case ka extra din hatata.
-> - **(Arpan, 6-Nov)** "-12 + 12 ... mod" Caesar wala hi. Ghadi 24 ghante ki, isliye 1440.
->
-> </details>
->
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
->
-> seedha `mins2 - mins1` (raat 12 paar minus) · sirf `+1440` (seedhe case me extra din)
->
-> </details>
-
-**CODE**
-```cpp
-int shiftMinutes(string start, string end) {
-    stringstream ss1(start);
-    stringstream ss2(end);
-    string HH1, MM1, HH2, MM2;
-    getline(ss1, HH1, ':');
-    getline(ss1, MM1, ':');
-    getline(ss2, HH2, ':');
-    getline(ss2, MM2, ':');
-    int mins1 = stoi(HH1) * 60 + stoi(MM1);
-    int mins2 = stoi(HH2) * 60 + stoi(MM2);
-    return (mins2 - mins1 + 1440) % 1440;   // ★ +1440 phir %1440 (Caesar ka +26 %26). start == end -> 0
-}
-```
-
-**ULTA: minute -> wapas "HH:MM"** (grill 10-Nov, library me naya)
-
-> [!IMPORTANT]
-> **Twist:** time ko `m` minute aage / peeche karo (`m` minus bhi). Upar wali `+1440 %1440` hi, bas end me minute ko wapas ghadi banao: ghante = `total / 60`, minute = `total % 60`.
-
-```cpp
-total = (total + m + 1440) % 1440;     // minus aur 24 ghante ke paar, dono theek
-int H = total / 60, M = total % 60;    // minute -> wapas ghadi
-string ans = (H < 10 ? "0" : "") + to_string(H) + ":" + (M < 10 ? "0" : "") + to_string(M);   // 0 aage: "00:15"
-
-// "00:10", m = -20 :  (10 - 20 + 1440) % 1440 = 1430 -> 1430/60 = 23, 1430%60 = 50 -> "23:50"
-// "23:45", m = +30 :  (1425 + 30 + 1440) % 1440 = 15 -> 15/60 = 0, 15%60 = 15     -> "00:15"
-```
-
-**Milte-julte (mann ho to):** LC-539 Minimum Time Difference · LC-2224 Minimum Number of Operations to Convert Time
-
-
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: PER-KEY STREAK  ────────────</b></p>
+> SHIFT MINUTES (03/14, "HH:MM") ab yahan nahi: wo map nahi, ghadi ka hisaab hai -> [00_SHURUAAT/03_TRICKS](00_SHURUAAT/03_TRICKS.md) TRICK 3 (14-Dec).
