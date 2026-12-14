@@ -1034,18 +1034,36 @@ int equalSubstring(string s, string t, int maxCost) {
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): CHHOTA wala (theek rahe tab tak chhota karo, ans while ke ANDAR = min) ──
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: CHHOTI GINTI (SUM / GUNA)  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: CHHOTA wala, theek hai tab tak chhota karo.** Upar Lamba wale ka ULTA: wahan kharab pe chhota, yahan THEEK pe chhota, aur ans while ke ANDAR.
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Minimum Size Subarray Sum (LC-209) -> Subarray Product Less Than K (LC-713).** Dono me map nahi, bas ek chalti ginti (sum / guna) aur `while`. Tere shabd (14-Dec): "MCM / Burst jaisa: ek me sum aur min, doosre me guna aur count."
 >
-> Khaas lines:
+> Dhaancha = Minimum Size Subarray Sum (tera hi code):
 > ```
 > Minimum Size Subarray Sum (LC-209)
-> while (sum >= target) {                            (THEEK hai tab tak chhota karo)
->     size = min(size, j - i + 1);                   (ans ANDAR, min)
+> while (j < n) {
+>     sum += nums[j];
+>     while (sum >= target) {                        (THEEK hai tab tak chhota karo)
+>         size = min(size, j - i + 1);               (ans while ke ANDAR, min)
+>         sum -= nums[i];
+>         i++;
+>     }
+>     j++;
+> }
 > return size == INT_MAX ? 0 : size;                 (kabhi theek hua hi nahi = 0)
 > ```
+>
+> Ab sirf "kya badla":
+> ```
+> Subarray Product Less Than K (LC-713)              <- sum ki jagah guna, while ULTA
+>     andar  :  prod *= nums[j];
+>     while  :  prod >= k && i <= j                  (KHARAB hai tab tak; [1,1,1], k = 1 pe i bahar)
+>     bahar  :  prod /= nums[i];
+>     ans    :  count += j - i + 1;                  (while ke BAAD, ginti)
+> ```
+>
+> Yaad aaya? 209 me ans while ke ANDAR kyun, aur 713 me while ke BAAD kyun?
 
 ### ▸ MINIMUM SIZE SUBARRAY SUM (LC-209)
 **SAWAAL**
@@ -1153,6 +1171,135 @@ int minSubArrayLen(int target, vector<int> &nums) {
 ```
 
 **Milte-julte (mann ho to):** LC-862 Shortest Subarray with Sum at Least K (minus number, dhaancha alag)
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+### ▸ SUBARRAY PRODUCT LESS THAN K (LC-713)
+**SAWAAL**
+
+Positive numbers.
+Kitne subarray jinka guna k se kam.
+
+**Example 1**
+```
+Input:  nums = [10,5,2,6], k = 100
+Output: 8
+Kyun:   4 akele: [10] [5] [2] [6]
+        do wale: [10,5]=50, [5,2]=10, [2,6]=12
+        teen wala: [5,2,6]=60
+        4 + 3 + 1 = 8.  [10,5,2]=100, 100 se kam nahi, nahi gina.
+```
+
+**Example 2**
+```
+Input:  nums = [1,2,3], k = 0
+Output: 0
+Kyun:   positive numbers ka guna kam se kam 1, kabhi 0 se kam nahi. = 0.
+```
+
+**Example 3**
+```
+Input:  nums = [1,1,1], k = 2
+Output: 6
+Kyun:   har subarray ka guna 1 < 2, saare gine:
+        lambai 1: 3,  lambai 2: 2,  lambai 3: 1.  = 6.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (k = 100)
+>
+> ```
+> nums :  10  5  2  6
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 8  ->  [10] [5] [2] [6] [10,5] [5,2] [2,6] [5,2,6]
+>        ([10,5,2] = 100, kam nahi)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> j = 0   10   guna 10          yahan khatam: [10]             +1
+> j = 1   5    guna 50          yahan khatam: [5] [10,5]       +2
+> j = 2   2    guna 100 >= k    kharab -> left se 10 nikla, guna 10, window [5,2]
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. j = 2 pe window theek hone ke baad yahan khatam hone wale theek kitne? Window ki lambai se rishta? j = 3 tak jod, 8 aaya?
+> 2. Guna kis number se shuru karoge? Aur left se kab tak nikaaloge, sirf guna dekh ke ya kuch aur bhi?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **`count += j - i + 1`:** 1 + 2 + 2 + 3 = 8.
+> - **`prod = 1` se shuru** (0 se sab 0).
+> - **`while (prod >= k && i <= j)`:** i, j se aage na bhaage. **k = 0** pe seedha 0.
+>
+> </details>
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> shrink ki shart sirf `prod >= k` (`i <= j` bina) · `k = 0` ka check nahi
+>
+> "Isme while hai, par ye to fixed lagta, if kyun nahi?" Window ka size fixed nahi: prod >= k hai tab tak chhota karte jao = while.
+>
+> </details>
+
+> [!IMPORTANT]
+> **GINTI KYUN (j-i+1):**  window [i..j] valid hai, to j pe KHATAM hone wale ye sab bhi valid:
+> [j], [j-1..j], ... [i..j]  =  j-i+1 subarray  (ye ginti bahut count-Q me lagti)
+
+<details><summary>DRY-RUN (dry run ke baad khol)</summary>
+
+```
+DRY-RUN [10,5,2,6], k=100:
+    j=0  prod 10               window [10]          +1   count 1
+    j=1  prod 50               window [10,5]        +2   count 3
+    j=2  prod 100 >= 100 -> 10 hatao, prod 10       +2   count 5   ([5,2],[2])
+    j=3  prod 60               window [5,2,6]       +3   count 8
+```
+
+</details>
+
+**CODE**
+```cpp
+int numSubarrayProductLessThanK(vector<int> &nums, int k) {
+    if (k == 0)
+        return 0;                           // nums >=1: product kabhi < 0 nahi, koi subarray nahi
+    int count = 0;
+    int i = 0, j = 0, prod = 1;             // guna 1 se shuru, 0 se sab 0
+    while (j < nums.size()) {
+        prod *= nums[j];
+        // ★ i <= j: [1,1,1], k=1 pe i bahar bhaagta
+        while (prod >= k && i <= j) {       // INVALID (prod >= k) -> shrink
+            prod /= nums[i];                // left wala guna se bahar: divide karo
+            i++;                            // divide ke BAAD hi left aage
+        }
+        // ★ j pe khatam hone wale saare: [j], [j-1..j] .. [i..j]
+        count += j - i + 1;
+        j++;                                // count ke BAAD aage badho
+    }
+    return count;
+}
+```
+
+**Milte-julte (mann ho to):** LC-2302 Count Subarrays With Score Less Than K
+
+
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: CHHOTI GINTI (SUM / GUNA)  ────────────</b></p>
 
 ---
 
@@ -1584,139 +1731,6 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 **Milte-julte (mann ho to):** LC-217 Contains Duplicate · LC-220 Contains Duplicate III
 
 <br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-
-#### ── AKELA SAWAAL (koi parivaar nahi): KITNE (ginti, length nahi) ──
-
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai: KITNE (ginti, length nahi).**
-> Khaas lines:
-> ```
-> Subarray Product Less Than K (LC-713)
-> while (prod >= k && i <= j)  ->  prod /= nums[i];  i++;
-> count += j - i + 1;                                (j pe khatam hone wale SAARE)
-> ```
-
-### ▸ SUBARRAY PRODUCT LESS THAN K (LC-713)
-**SAWAAL**
-
-Positive numbers.
-Kitne subarray jinka guna k se kam.
-
-**Example 1**
-```
-Input:  nums = [10,5,2,6], k = 100
-Output: 8
-Kyun:   4 akele: [10] [5] [2] [6]
-        do wale: [10,5]=50, [5,2]=10, [2,6]=12
-        teen wala: [5,2,6]=60
-        4 + 3 + 1 = 8.  [10,5,2]=100, 100 se kam nahi, nahi gina.
-```
-
-**Example 2**
-```
-Input:  nums = [1,2,3], k = 0
-Output: 0
-Kyun:   positive numbers ka guna kam se kam 1, kabhi 0 se kam nahi. = 0.
-```
-
-**Example 3**
-```
-Input:  nums = [1,1,1], k = 2
-Output: 6
-Kyun:   har subarray ka guna 1 < 2, saare gine:
-        lambai 1: 3,  lambai 2: 2,  lambai 3: 1.  = 6.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH** (k = 100)
->
-> ```
-> nums :  10  5  2  6
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 8  ->  [10] [5] [2] [6] [10,5] [5,2] [2,6] [5,2,6]
->        ([10,5,2] = 100, kam nahi)
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> j = 0   10   guna 10          yahan khatam: [10]             +1
-> j = 1   5    guna 50          yahan khatam: [5] [10,5]       +2
-> j = 2   2    guna 100 >= k    kharab -> left se 10 nikla, guna 10, window [5,2]
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. j = 2 pe window theek hone ke baad yahan khatam hone wale theek kitne? Window ki lambai se rishta? j = 3 tak jod, 8 aaya?
-> 2. Guna kis number se shuru karoge? Aur left se kab tak nikaaloge, sirf guna dekh ke ya kuch aur bhi?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **`count += j - i + 1`:** 1 + 2 + 2 + 3 = 8.
-> - **`prod = 1` se shuru** (0 se sab 0).
-> - **`while (prod >= k && i <= j)`:** i, j se aage na bhaage. **k = 0** pe seedha 0.
->
-> </details>
->
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
->
-> shrink ki shart sirf `prod >= k` (`i <= j` bina) · `k = 0` ka check nahi
->
-> "Isme while hai, par ye to fixed lagta, if kyun nahi?" Window ka size fixed nahi: prod >= k hai tab tak chhota karte jao = while.
->
-> </details>
-
-> [!IMPORTANT]
-> **GINTI KYUN (j-i+1):**  window [i..j] valid hai, to j pe KHATAM hone wale ye sab bhi valid:
-> [j], [j-1..j], ... [i..j]  =  j-i+1 subarray  (ye ginti bahut count-Q me lagti)
-
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
-
-```
-DRY-RUN [10,5,2,6], k=100:
-    j=0  prod 10               window [10]          +1   count 1
-    j=1  prod 50               window [10,5]        +2   count 3
-    j=2  prod 100 >= 100 -> 10 hatao, prod 10       +2   count 5   ([5,2],[2])
-    j=3  prod 60               window [5,2,6]       +3   count 8
-```
-
-</details>
-
-**CODE**
-```cpp
-int numSubarrayProductLessThanK(vector<int> &nums, int k) {
-    if (k == 0)
-        return 0;                           // nums >=1: product kabhi < 0 nahi, koi subarray nahi
-    int count = 0;
-    int i = 0, j = 0, prod = 1;             // guna 1 se shuru, 0 se sab 0
-    while (j < nums.size()) {
-        prod *= nums[j];
-        // ★ i <= j: [1,1,1], k=1 pe i bahar bhaagta
-        while (prod >= k && i <= j) {       // INVALID (prod >= k) -> shrink
-            prod /= nums[i];                // left wala guna se bahar: divide karo
-            i++;                            // divide ke BAAD hi left aage
-        }
-        // ★ j pe khatam hone wale saare: [j], [j-1..j] .. [i..j]
-        count += j - i + 1;
-        j++;                                // count ke BAAD aage badho
-    }
-    return count;
-}
-```
-
-**Milte-julte (mann ho to):** LC-2302 Count Subarrays With Score Less Than K
 
 ---
 
