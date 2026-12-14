@@ -942,17 +942,8 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 > Khaas lines:
 > ```
 > Surrounded Regions (LC-130)
-> step 1: boundary ke har O se DFS -> vis mark
->     for (int j = 0; j < m; j++) {                  (first row aur last row: i fix, j chalta)
->         if (!vis[0][j] && mat[0][j] == 'O')            dfs(0, j, ...);
->         if (!vis[n - 1][j] && mat[n - 1][j] == 'O')    dfs(n - 1, j, ...);
->     }
->     for (int i = 0; i < n; i++) {                  (first column aur last column: j fix, i chalta)
->         if (!vis[i][0] && mat[i][0] == 'O')            dfs(i, 0, ...);
->         if (!vis[i][m - 1] && mat[i][m - 1] == 'O')    dfs(i, m - 1, ...);
->     }
-> step 2: poore grid me
->     if (!vis[i][j] && mat[i][j] == 'O')   mat[i][j] = 'X';
+> boundary ke 4 kinaare:   (0, j)   (n - 1, j)   (i, 0)   (i, m - 1)
+> unke O se DFS, phir jo O vis NAHI hua -> ?
 > ```
 
 ### ▸ SURROUNDED REGIONS (LC-130)
