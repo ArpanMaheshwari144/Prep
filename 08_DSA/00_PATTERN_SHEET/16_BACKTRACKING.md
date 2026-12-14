@@ -102,36 +102,74 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: SUBSETS  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Subsets -> Combinations -> Combination Sum -> Combination Sum II -> Subsets II -> Permutations -> Palindrome Partitioning.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Subsets (LC-78) -> Combinations (LC-77) -> Combination Sum (LC-39) -> Combination Sum II (LC-40) -> Subsets II (LC-90) -> Permutations (LC-46) -> Palindrome Partitioning (LC-131).**
+>
+> Dhaancha = Subsets (tera hi code):
 > ```
-> (tera nikala: for-loop me index bahar jaane ki fikr nahi, `i < n` har baar khud check karta, alag base case nahi)
->
-> subsets       ans.push_back(temp);   for (int i = index; i < nums.size(); i++)
->               { temp.push_back(nums[i]);   solve(nums, ans, i + 1, temp);   temp.pop_back(); }
->
-> combinations  for (int i = index; i <= n; i++)   solve(n, k, ans, i + 1, temp);
->               (if (temp.size() == k) pe ans.push_back(temp))
->
-> comb sum      if (target == 0) { ans.push_back(temp); return; }   for (int i = index; ...)
->               solve2(candidates, target - candidates[i], ans, i, temp);    <- upar subsets, bas i + 1 ki jagah i (dobara le sakte)
->
-> comb sum II   ??? (input me ek hi number do baar aa sakta hai: loop se PEHLE kya karoge?)
->               if (i > index && candidates[i] == candidates[i - 1])  continue;
->               solve(candidates, target - candidates[i], ans, i + 1, temp);
->
-> subsets II    ??? (yahan bhi wahi baat, loop se PEHLE?)
->               ans.push_back(temp);   if (i != index && nums[i] == nums[i - 1])  continue;
->               solve(nums, ans, i + 1, temp);
->
-> permutations  for (int i = 0; i < nums.size(); i++)   if (used[i])  continue;
->               used[i] = true;   solve(nums, temp, used, ans);   used[i] = false;
->
-> palindrome    if (isPalindrome(s, index, i))
->               { curr.push_back(s.substr(index, i - index + 1));   solve(s, i + 1, curr, ans);
->               curr.pop_back(); }
+> ans.push_back(temp);                               <- (A) kab record karna
+> for (int i = index; i < nums.size(); i++) {        <- (B) loop kahan se
+>     temp.push_back(nums[i]);                       (CHOOSE)
+>     solve(nums, ans, i + 1, temp);                 <- (C) neeche kya bhejna
+>     temp.pop_back();                               (UN-CHOOSE)
+> }
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> Tera nikala: for-loop me index bahar jaane ki fikr nahi, `i < n` har baar khud check karta, alag base case nahi.
+>
+> Ab har sawaal me sirf (A) / (B) / (C) me kya badla:
+> ```
+> Combinations (LC-77)
+>     (A)  if (temp.size() == k) {                   (sirf k size pe)
+>              ans.push_back(temp);
+>              return;
+>          }
+>     (B)  for (int i = index; i <= n; i++)          (1 se n tak)
+>
+>
+> Combination Sum (LC-39)
+>     (A)  if (target < 0)
+>              return;
+>          if (target == 0) {
+>              ans.push_back(temp);
+>              return;
+>          }
+>     (C)  solve2(candidates, target - candidates[i], ans, i, temp);     (i, i + 1 NAHI: dobara le sakte)
+>
+>
+> Combination Sum II (LC-40)                         <- Comb Sum hi, bas
+>     input me ek hi number do baar aa sakta: loop se PEHLE kya karoge?
+>     (B)  if (i > index && candidates[i] == candidates[i - 1])
+>              continue;
+>     (C)  solve(candidates, target - candidates[i], ans, i + 1, temp);  (i + 1: ek baar hi)
+>
+>
+> Subsets II (LC-90)                                 <- Subsets hi, wahi baat: loop se PEHLE?
+>     (B)  if (i != index && nums[i] == nums[i - 1])
+>              continue;
+>
+>
+> Permutations (LC-46)                               <- kram maayne rakhta: [1,2] aur [2,1] alag
+>     (A)  if (temp.size() == nums.size())
+>     (B)  for (int i = 0; i < nums.size(); i++) {   (har baar 0 se)
+>              if (used[i])
+>                  continue;
+>              temp.push_back(nums[i]);
+>              used[i] = true;                       (le liya)
+>              solve(nums, temp, used, ans);
+>              temp.pop_back();
+>              used[i] = false;                      (wapas chhoda)
+>          }
+>
+>
+> Palindrome Partitioning (LC-131)                   <- nums[i] ki jagah TUKDA index se i tak
+>     (A)  if (index >= s.size())
+>     (B)  if (isPalindrome(s, index, i)) {
+>              curr.push_back(s.substr(index, i - index + 1));
+>              solve(s, i + 1, curr, ans);
+>              curr.pop_back();
+>          }
+> ```
+>
+> Copy pe likh: `[1, 2, 3]` pe Subsets ka ped. Har node pe temp kya, aur [1, 3] kab bana?
 
 ### ▸ SUBSETS (LC-78)
 
@@ -275,15 +313,13 @@ ans = [1,2], [1], [2], []
 
 </details>
 
-<details><summary>OLD FORM vs ALT FORM (loop me doosri solve kyun nahi) (dry run ke baad khol)</summary>
+**OLD FORM vs ALT FORM (loop me doosri solve kyun nahi):**
 
 ```
 OLD FORM jaisa hi hai: wahan "chhodo" ke liye doosri solve(i+1) call thi,
 yahan wahi kaam i++ karta hai (pop ke baad agla number = pichhla chhoda).
 Isliye loop me doosri solve nahi likhte. Dono se wahi 8 subset.
 ```
-
-</details>
 
 **Milte-julte (mann ho to):** LC-1863 Sum of All Subset XOR Totals · LC-2044 Count Number of Maximum Bitwise-OR Subsets
 
@@ -859,8 +895,6 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 >
 > </details>
 
-<details><summary>i aur index ALAG (debugger se dekha) (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **i aur index ALAG (debugger se dekha):**
 > ```
@@ -873,8 +907,6 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 > // for loop wale form me recurse `i + 1` (jo number abhi liya uske aage se). `index + 1` tab, jab for loop nahi (include / exclude form).
 > // dupe check `i != index` isliye: loop khud i badha raha, index ko nahi chhoona; us call ka pehla number (i == index) kabhi skip nahi.
 > // `i != index` (yahan) aur `i > index` (combination sum II) = EK HI cheez: i hamesha index se shuru hota, kabhi chhota nahi, to "barabar nahi" = "bada". Jo yaad aaye wo likho.
-
-</details>
 
 **CODE**
 ```cpp
@@ -1198,15 +1230,17 @@ vector<vector<string>> partition(string s)
 #### ── AKELA SAWAAL (koi parivaar nahi): GRID PATH (element choose / skip nahi, grid pe raasta: mark -> recurse -> un-mark) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: grid pe raasta, mark -> 4 taraf -> un-mark.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: grid pe raasta. MARK -> 4 taraf -> UN-MARK (wapas aate hi).**
+> Khaas lines, Word Search (LC-79):
 > ```
-> word search   if (bahar || vis[i][j] || board[i][j] != word[index]) return false;
->               vis[i][j] = true;   index++;
->               if (4 calls || se jude) return true;
->               vis[i][j] = false;                 (BACKTRACK)
->               bahar: har cell pe if (board[i][j] == word[0]) solve(...)
+> vis[i][j] = true;                                  (mark)
+> index++;
+> if (4 calls || se jude)
+>     return true;
+> vis[i][j] = false;                                 (UN-mark = BACKTRACK)
+> bahar:  har cell pe  if (board[i][j] == word[0])  solve(...)
 > ```
+> Copy pe likh: board ek row `B A A`, word `"AAB"`. Beech wale A se chalo, fail hua, wapas aaye. Ab aakhri A se: beech wala A milega? Un-mark na kiya hota to?
 
 ### ▸ WORD SEARCH (LC-79)
 
@@ -1372,15 +1406,32 @@ bool exist(vector<vector<char>> &board, string word) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: CONSTRAINT / LEVEL CHOICES  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Generate Parentheses -> Letter Combinations.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Generate Parentheses (LC-22) -> Letter Combinations of a Phone Number (LC-17).** Dil: har level pe CHOICE gini-chuni, upar subsets jaisa "aage ka koi bhi" nahi.
+>
+> Dhaancha = Generate Parentheses (tera hi code):
 > ```
-> parentheses  if (open < n)  solve(open + 1, close, path + '(', ans, n);
->              if (close < open)  solve(open, close + 1, path + ')', ans, n);
-> letter comb  string str = mp[digits[index]];   for (int i = 0; i < str.size(); i++)
->              temp.push_back(str[i]);   solve(index + 1, temp, mp, ans, digits);   temp.pop_back();
+> if (open == n && close == n) {
+>     ans.push_back(path);
+>     return;
+> }
+> if (open < n)                                      (do alag if: else if kyun nahi?)
+>     solve(open + 1, close, path + '(', ans, n);
+> if (close < open)
+>     solve(open, close + 1, path + ')', ans, n);
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab sirf "kya badla":
+> ```
+> Letter Combinations of a Phone Number (LC-17)      <- 2 if ki jagah: is ANK ke saare akshar
+>     string str = mp[digits[index]];
+>     for (int i = 0; i < str.size(); i++) {
+>         temp.push_back(str[i]);
+>         solve(index + 1, temp, mp, ans, digits);   (index + 1 kyun, i + 1 kyun nahi? copy dabba)
+>         temp.pop_back();
+>     }
+> ```
+>
+> Copy pe likh: n = 2. "" se ped chala, kitni string bani?
 
 ### ▸ GENERATE PARENTHESES (LC-22)
 
@@ -1531,24 +1582,38 @@ Kyun:   sirf 2 = abc, har akshar ek shabd.
 > 9:  ad  ae  af  bd  be  bf  cd  ce  cf
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (ped bana, index = kaunsa ank chal raha)
+> **▸ CODE KI TARAH CHAL** (ped bana: upar teer = index, kaunsa ANK; neeche teer = i, us ank ka kaunsa AKSHAR)
 >
 > ```
-> index 0  '2' "abc"
->  ├─ 'a'  ->  index 1  '3' "def"
->  │            ├─ 'd'  "ad"  index 2 = lambai, record
->  │            ├─ 'e'  "ae"   record
->  │            └─ 'f'  "af"   record
->  ├─ 'b'  ->  bd  be  bf
->  └─ 'c'  ->  cd  ce  cf
+> KADAM 1     index = 0
+>                  ↓
+>     digits:     "2   3"
+>     str = "abc",  i:  a   b   c          temp = ""
+>                      /    |    \
+>                   "a"    "b"    "c"       (har akshar ek daal)
+>                    |
+>              "a" ke neeche:  solve(index + 1)
+>
+> KADAM 2     index = 1
+>                      ↓
+>     digits:     "2   3"
+>     str = "def",  i:  d   e   f          temp = "a"
+>                      /    |    \
+>                   "ad"   "ae"   "af"
+>
+> KADAM 3     index = 2  =  digits ki LAMBAI (ank '2' nahi, ginti)
+>                   ->  "ad" ans me.  phir pop, "ae", "af" ...
 > ```
 >
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. digits = "" ho to solve(index 0) pe index 0 = lambai 0, seedha record "" -> ans `[""]`. Sawaal kya maangta hai, khaali digits ka kya alag karoge?
-> 2. ans kahan banaoge ki function do baar bulaane pe pichhla jawab na jude?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
+> 1. "a" pakad liya. Agla akshar "abc" ka b se aana chahiye, ya '3' ke "def" se?
+> 2. Neeche jaate waqt `solve(i + 1)` ya `solve(index + 1)`? Kyun?
+> 3. digits = "" ho to solve(index 0) pe index 0 = lambai 0, seedha record "" -> ans `[""]`. Sawaal kya maangta hai, khaali digits ka kya alag karoge?
+> 4. ans kahan banaoge ki function do baar bulaane pe pichhla jawab na jude?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
+> - **i = isi ank ke akshar** (for loop, "abc" ke andar ghoomta). **index = agla ANK.** `i + 1` = isi "abc" ka agla = GALAT; `index + 1` = agla ank '3'.
 > - **har call:** `string str = mp[digits[index]]`, har akshar ki ek daal: push -> `solve(index + 1)` -> pop.
 > - **base `index >= digits.size()`** -> record.
 > - **`digits` khaali -> khaali list** pehle hi lautao; **`ans` function ke andar** banao (global nahi).
