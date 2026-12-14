@@ -10,7 +10,7 @@
 >
 > **Yaad hai?** 14-Dec ki jaanch me Diameter pe `2 - 1 - 3` ke dabbe gin ke 3 bola tha, jawab 2 tha. Isliye neeche hara RUK.
 
-**Is file ke upar:** KAB · lakeer vs dabbe · recurse pehle ya baad · core 4 line · faisle · debug · tasveer
+**Is file ke upar:** KAB · lakeer vs dabbe · recurse pehle ya baad · core 4 line · tasveer · faisle · debug
 
 <br>
 
@@ -38,22 +38,6 @@
      }
 ```
 
-### Q1-Q4 FAISLE (kaunsa BASE / COMBINE / return)
-
-- **Q1** `root->left` (asli bachcha: recurse · LEAF check · swap) vs `left` (return value: COMBINE me)
-- **Q1b return type:** bool -> seedha call `||` / `&&` (variable nahi) · node -> LCA · int dobara chahiye -> variable
-- **Q2 COMBINE:** gehra / bada -> **max** · dono side match -> **&&** · koi ek path -> **||** · node dhundo -> node return
-  - special condition kuch Q me: path-sum -> LEAF pe check · LCA -> `root == p || q`
-- **Q3** answer seedha bane -> **RETURN** · parent ko height chahiye -> **height RETURN + answer GLOBAL** (diameter)
-- **Q4** subtree se bane (height / sum) -> **UPAR return** · target path pe -> **value NEECHE carry** (path-sum)
-
-### DEBUG (poora trace nahi)
-
-**DEBUG: poora trace mat karo.**
-1. maano left / right mil gaya, bas **"is node pe kya"** socho
-2. base + 2-3 node ka chhota tree haath se check
-3. print: enter-print null-check ke **BAAD** (warna `null->val` crash), result variable me lo -> print + return dono
-
 ### TASVEER (FLOW -- calls NEECHE jaati, JAWAB upar BUBBLE hota):
 
 ```
@@ -69,10 +53,25 @@
       line3:  right = solve(C) ──► neeche gaya
                    solve(C):  ... ─► COMBINE ═► C ka jawab ─► A ki 'right'
       line4:  return COMBINE(left, right) ═════════════════► FINAL ANSWER
-
-    -> har node SIRF apne 2 bachchon ka jawab leta -> apna banata -> upar deta. poora tree ek saath NAHI.
-    -> null pe BASE -> phir jawab neeche se upar chadhta -> root pe final.
 ```
+
+- har node SIRF apne 2 bachchon ka jawab leta -> apna banata -> upar deta. poora tree ek saath NAHI.
+- null pe BASE -> phir jawab neeche se upar chadhta -> root pe final.
+
+### Q1-Q4 FAISLE (kaunsa BASE / COMBINE / return)
+
+- **Q1** `root->left` (asli bachcha: recurse · LEAF check · swap) vs `left` (return value: COMBINE me)
+- **Q1b return type:** bool -> seedha call `||` / `&&` (variable nahi) · node -> LCA · int dobara chahiye -> variable
+- **Q2 COMBINE:** gehra / bada -> **max** · dono side match -> **&&** · koi ek path -> **||** · node dhundo -> node return
+  - special condition kuch Q me: path-sum -> LEAF pe check · LCA -> `root == p || q`
+- **Q3** answer seedha bane -> **RETURN** · parent ko height chahiye -> **height RETURN + answer GLOBAL** (diameter)
+- **Q4** subtree se bane (height / sum) -> **UPAR return** · target path pe -> **value NEECHE carry** (path-sum)
+
+### DEBUG (poora trace mat karo)
+
+1. maano left / right mil gaya, bas **"is node pe kya"** socho
+2. base + 2-3 node ka chhota tree haath se check
+3. print: enter-print null-check ke **BAAD** (warna `null->val` crash), result variable me lo -> print + return dono
 
 #### ── AKELA SAWAAL (koi parivaar nahi): pre / in / post, bas print ki jagah badli ──
 
