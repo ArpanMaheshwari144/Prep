@@ -29,14 +29,29 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ASSIGN PEHLE, UPDATE BAAD  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Pivot Index -> Product Except Self.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find Pivot Index (LC-724) -> Product of Array Except Self (LC-238).**
+>
+> Dhaancha (dono me same, tera hi code): i pe khade ho, KHUD ko chhod ke left wala aur right wala. PEHLE use karo, PHIR apna jodo.
 > ```
-> pivot     int rightSum = totalSum - leftSum - nums[i];   if (leftSum == rightSum)   return i;
->           leftSum += nums[i];
-> product   left[i] = prod;   prod *= nums[i];
+> Find Pivot Index (LC-724)
+>     for (int i = 0; i < nums.size(); i++) {
+>         int rightSum = totalSum - leftSum - nums[i];
+>         if (leftSum == rightSum)                   (PEHLE milao)
+>             return i;
+>         leftSum += nums[i];                        (PHIR apna jodo)
+>     }
+>
+>
+> Product of Array Except Self (LC-238)              <- upar wala, bas jod ki jagah GUNA, aur do patti
+>     for (int i = 0; i < n; i++) {
+>         left[i] = prod;                            (PEHLE rakho: i ke left ka guna)
+>         prod *= nums[i];                           (PHIR apna jodo)
+>     }
+>     ... yahi peeche se right[i] ...
+>     ans[i] = left[i] * right[i];
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Yaad aaya? `left[i] = prod` aur `prod *= nums[i]` ki jagah badal do to `left[i]` me kya ghus jaata?
 
 ### ▸ PIVOT INDEX (LC-724)
 
@@ -226,12 +241,8 @@ upar PIVOT ka bhai.
 >
 > </details>
 
-<details><summary>O(1) extra (follow-up) (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> O(1) extra (follow-up): left ko seedha ans me likho, right-pass me ans[i] *= prod (alag right[] nahi)
-
-</details>
+> **O(1) extra (follow-up):** left ko seedha ans me likho, right-pass me ans[i] *= prod (alag right[] nahi)
 
 **CODE**
 ```cpp
@@ -271,10 +282,11 @@ vector<int> productExceptSelf(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: seedha running sum.**
-> Saancha (tera hi code):
+> Khaas lines, Find the Highest Altitude (LC-1732):
 > ```
-> altitude   int sum = 0;   int maxi = 0;          (shuru ki 0 bhi gino)
->            sum += gain[i];   maxi = max(maxi, sum);
+> int maxi = 0;                                      (shuru ki 0 unchai bhi gino)
+> sum += gain[i];
+> maxi = max(maxi, sum);
 > ```
 
 ### ▸ HIGHEST ALTITUDE (LC-1732)
@@ -372,16 +384,26 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PREFIX + MAP (ginti)  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Subarray Sums Divisible by K -> Count Subarrays with XOR.**
-> (03 HASHING ke Subarray Sum = K ka hi saancha, bas KEY badli)
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Subarray Sums Divisible by K (LC-974) -> Count Subarrays with XOR K.**
+>
+> Dhaancha (dono me same, tera hi code): 03 HASHING ke Subarray Sum Equals K wala hi. `mp[0] = 1`, PEHLE partner gino, PHIR apna daalo. Bas KEY badli.
 > ```
-> div by k   mp[0] = 1;   sum += it;   int rem = ((sum) % k + k) % k;   count += mp[rem];
->            mp[rem]++;
-> xor        mp[0] = 1;   xorr ^= it;   count += mp[xorr ^ k];   mp[xorr]++;
->            <- upar wala, + ki jagah ^
+> Subarray Sums Divisible by K (LC-974)
+>     mp[0] = 1;
+>     sum += it;
+>     int rem = ((sum) % k + k) % k;                 (minus sum bhi 0..k-1 me)
+>     count += mp[rem];                              (partner = WAHI rem)
+>     mp[rem]++;
+>
+>
+> Count Subarrays with XOR K                         <- upar wala, bas + ki jagah ^
+>     mp[0] = 1;
+>     xorr ^= it;
+>     count += mp[xorr ^ k];                         (partner = xorr ^ k)
+>     mp[xorr]++;
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Yaad aaya? Divisible me partner `rem` hi kyun, `rem - k` jaisa kuch kyun nahi?
 
 ### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)
 
@@ -469,12 +491,8 @@ Kyun:   ek hi subarray [5], jod 5, 9 se nahi kat-ta.
 >
 > </details>
 
-<details><summary>PREFIX kyun, single A[i] nahi (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> PREFIX kyun, single A[i] nahi: subarray CONTIGUOUS range -> do prefix ka farak = wahi subarray
-
-</details>
+> **PREFIX kyun, single A[i] nahi:** subarray CONTIGUOUS range -> do prefix ka farak = wahi subarray
 
 **CODE**
 ```cpp
@@ -583,16 +601,12 @@ upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
 >
 > </details>
 
-<details><summary>x ^ x = 0 (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **x ^ x = 0** (same number khud se XOR = gayab)
 >
 > (shuru se j tak XOR) ^ (shuru se i tak XOR) = beech ka XOR (common hissa kat gaya) -> idx 3 tak 4^2^2^6 = 2, idx 0 tak 4 -> 2 ^ 4 = 6 = [2,2,6]
 >
 > beech wala = k chahiye -> pichhla XOR = abhi ka XOR ^ k -> map me dekho kitni baar aaya -> idx 3 pe xorr = 2 -> 2 ^ 6 = 4 -> 4 pehle 2 baar (idx 0, idx 2) -> count += 2 ([2,2,6], [6])
-
-</details>
 
 **CODE**
 ```cpp
@@ -626,10 +640,11 @@ int subarrayXorK(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: K se bada = deewar (lastWall), K mila to lastK; lastK deewar ke baad ho to count += lastK - lastWall.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Count Subarrays with Max == K:
 > ```
-> max == K    if (arr[i] > K) lastWall = i;   if (arr[i] == K) lastK = i;
->             if (lastK > lastWall) count += lastK - lastWall;
+> arr[i] > K              ->  lastWall = i;          (DEEWAR, isse paar nahi)
+> arr[i] == K             ->  lastK = i;
+> lastK > lastWall        ->  count += lastK - lastWall;
 > ```
 
 ### ▸ COUNT SUBARRAYS WITH MAX == K
@@ -794,10 +809,11 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: start pe += count, end + 1 pe -= count, phir running sum hi har din ka jawab.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Corporate Flight Bookings (LC-1109):
 > ```
-> flights     diff[start] += count;   diff[end + 1] -= count;
->             cummSum += diff[i];   ans.push_back(cummSum);
+> diff[start] += count;
+> diff[end + 1] -= count;                            (end + 1: end wali flight bhi shaamil)
+> i = 1 se n tak:  cummSum += diff[i];   ans.push_back(cummSum);
 > ```
 
 ### ▸ CORPORATE FLIGHT BOOKINGS / RANGE UPDATE (LC-1109)
@@ -880,12 +896,8 @@ Kyun:   flight 1 = sirf 10.  flight 2 = 10 + 15 = 25.
 >
 > </details>
 
-<details><summary>KAB: har range pe ADD (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> KAB: har RANGE pe kuch ADD karo, 20,000 range. seedha = O(range x length), chahiye O(n + ranges)
-
-</details>
+> **KAB:** har RANGE pe kuch ADD karo, 20,000 range. seedha = O(range x length), chahiye O(n + ranges)
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -902,11 +914,7 @@ DRY-RUN  n=5, bookings=[[1,2,10],[2,3,20],[2,5,25]]:
 
 </details>
 
-<details><summary>SWEEP-LINE se rishta (note) (dry run ke baad khol)</summary>
-
 **★★ SWEEP-LINE se RISHTA** (Arpan ne khud jod diya — "dono same hain, bas do farak"): code ke neeche comment me.
-
-</details>
 
 **CODE**
 ```cpp
