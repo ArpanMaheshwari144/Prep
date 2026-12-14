@@ -14,7 +14,7 @@
                                     |
    ------------------------------------------------------------------------------
    |                  |                  |                   |                  |
- VISITED            RANG               LEVEL               DOORI              INDEGREE
+ VISITED            RANG               LEVEL               DISTANCE           INDEGREE
  dekha ya nahi?     do rang: 0 / 1     sz = ek round       sabse sasta        jis pe 0 teer
  (true / false)     padosi ulta rang   (ek minute / step)  pehle nikle        aate, wo pehle
    |                  |                  |                   |                  |
@@ -57,7 +57,7 @@
 >
 > **Batti kab jale (teen bucket):**
 > 1. **"Kam se kam step / minute / kadam"** aur raaste pe weight nahi -> **BFS, aankh meech ke.** Lehar jis level pe pehli baar pahunchi wahi sabse chhota; DFS pehla mila raasta deta, chhota nahi. (rotting oranges, word ladder)
-> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte?"** -> **dono chalte**, bas poora jhund ghoomna hai, kram se farak nahi. Likhna chhota = **DFS**. (islands, max area, components)
+> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte?"** -> **dono chalte**, bas poora group ghoomna hai, order se farak nahi. Likhna chhota = **DFS**. (islands, max area, components)
 > 3. **Saare raaste ghoomne hain** (ant tak jao, laut ke doosra) -> **sirf DFS**. (backtracking, word search, tree traversal)
 >
 > **Ek hi sawaal poochh:** isme sabse kam kadam maange hain? $\color{orange}{\textbf{Haan -> BFS.}}$ $\color{lime}{\textbf{Nahi -> DFS}}$ (aasaan hai).
@@ -83,7 +83,7 @@ Tree ka har traversal aur backtracking bhi DFS hi chalna hai: ant tak jao, laut 
    ```
 2. **KAM SE KAM step / minute** (bina weight) -> **BFS** level-order (upar bucket 1).
 3. **WEIGHT wala sabse chhota raasta** -> **Dijkstra** (min-heap).
-4. **KRAM chahiye** (pehle ye, phir wo) / teer wale graph me cycle -> **topo sort** Kahn's (BFS + indegree). (DFS se bhi banta, par folder me Kahn's)
+4. **ORDER chahiye** (pehle ye, phir wo) / teer wale graph me cycle -> **topo sort** Kahn's (BFS + indegree). (DFS se bhi banta, par folder me Kahn's)
 
 ### INPUT-FORM pehchano (pehle ye -- kab adj-list banani, kab NAHI):
 
@@ -1246,10 +1246,10 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): WORD LADDER, {word, steps} jodi, padosi = har akshar a-z badal ke ──
+#### ── AKELA SAWAAL (koi parivaar nahi): WORD LADDER, {word, steps} jodi, padosi = har character a-z badal ke ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: padosi list me nahi diye; har akshar ko a se z badlo, set me mila = padosi. Mila to set se HATAO.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: padosi list me nahi diye; har character ko a se z badlo, set me mila = padosi. Mila to set se HATAO.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Word Ladder (LC-127)
@@ -1261,7 +1261,7 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 >         q.push({word, steps + 1});
 >     }
 > }
-> word[i] = original;                                (akshar wapas)
+> word[i] = original;                                (character wapas)
 > ```
 > Copy pe likh: `hit -> cog`, list `[hot, dot, dog, lot, log, cog]`. hit ke padosi kaun, aur steps kaise badhe?
 
@@ -1270,7 +1270,7 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 **SAWAAL**
 
 beginWord, endWord aur ek wordList di hai.
-Har kadam pe sirf ek akshar badal sakte ho, aur beech ka har word wordList me hona chahiye.
+Har kadam pe sirf ek character badal sakte ho, aur beech ka har word wordList me hona chahiye.
 beginWord se endWord tak sabse chhote raste me kitne word aate hain (beginWord bhi gino), wo lautao.
 Na pahunch sako to 0.
 
@@ -1278,7 +1278,7 @@ Na pahunch sako to 0.
 ```
 Input:  beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]
 Output: 5
-Kyun:   hit -> hot -> dot -> dog -> cog: har kadam pe ek akshar badla.
+Kyun:   hit -> hot -> dot -> dog -> cog: har kadam pe ek character badla.
         begin aur end dono gine to 5 word. Isse chhota koi rasta nahi.
 ```
 
@@ -1293,7 +1293,7 @@ Kyun:   "cog" wordList me hai hi nahi. Aakhri kadam kabhi nahi le sakte, isliye 
 ```
 Input:  beginWord = "a", endWord = "c", wordList = ["a","b","c"]
 Output: 2
-Kyun:   a -> c seedha ek akshar badal ke. 2 word (a aur c).
+Kyun:   a -> c seedha ek character badal ke. 2 word (a aur c).
 ```
 
 <details><summary>EXAMPLE (hit -> cog, level-wise) (dry run ke baad khol)</summary>
@@ -1346,7 +1346,7 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (ek kadam = sirf EK akshar badlo, naya word list me ho; hit aur cog dono gino)
+> **▸ COPY PE LIKH** (ek kadam = sirf EK character badlo, naya word list me ho; hit aur cog dono gino)
 >
 > ```
 > beginWord = "hit", endWord = "cog"
@@ -1432,7 +1432,7 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 >
 > **★★ OA me 2 baar aaya (Lenskart, Neuron7). OA se pehle ek nazar zaroor.**
 >
-> Dhaancha = Course Schedule, poora kram (tera hi code):
+> Dhaancha = Course Schedule, poora order (tera hi code):
 > ```
 > 1. adj + indegree banao
 >        for (auto &it : prerequisites) {
@@ -1610,7 +1610,7 @@ bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
 n module hain (0 se n-1). [a -> b] ka matlab: a banne ke baad hi b ban sakta hai.
 Ek baar me ek hi module banta hai.
 Jo module ready hain (jinki saari dependency ban chuki), unme se sabse chhote number wala pehle banao.
-Poora kram lautao. Cycle ho to khaali list.
+Poora order lautao. Cycle ho to khaali list.
 
 **Example 1**
 ```
@@ -1678,7 +1678,7 @@ ans = 0 1 2 3
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar COURSE SCHEDULE ka bhai.
-- Course Schedule me ready course queue me jis kram me aaye usi kram me nikle. Yahan ready me se kaun pehle nikalna hai?
+- Course Schedule me ready course queue me jis order me aaye usi order me nikle. Yahan ready me se kaun pehle nikalna hai?
 - copy pe n=4, [3->1, 2->1, 1->0] bana: shuru me ready kaun, unme se pehle kaun banega? 1 kab ready hua?
 
 </details>
@@ -1714,12 +1714,12 @@ upar COURSE SCHEDULE ka bhai.
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. 5 ke baad dabbe me 2 aur 0 aaye. Dabba queue hota to agla kaun nikalta, aur poora kram kya banta? Sahi `4 5 0 2 3 1` se mila?
+> 1. 5 ke baad dabbe me 2 aur 0 aaye. Dabba queue hota to agla kaun nikalta, aur poora order kya banta? Sahi `4 5 0 2 3 1` se mila?
 > 2. 1 dabbe me kab aaya? 4 ke baad hi kyun nahi?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **min-heap:** `priority_queue<int, vector<int>, greater<int>>`, daalne ka kram bhool ke sabse chhota `top()` pe. Queue hota to `4 5 2 0 3 1` (galat).
+> - **min-heap:** `priority_queue<int, vector<int>, greater<int>>`, daalne ka order bhool ke sabse chhota `top()` pe. Queue hota to `4 5 2 0 3 1` (galat).
 > - **1 tab hi** jab 4 AUR 3 dono ban chuke (indegree 0).
 > - **`vector<int> ans;` khaali se,** ant me `ans.size() == n` nahi to cycle -> `{}`.
 >
@@ -1946,7 +1946,7 @@ Node *cloneGraph(Node *node) {
 > ```
 > vector<int> dist(n, 1e9);
 > dist[src] = 0;
-> pq.push({0, src});                                 (min-heap: {doori, node})
+> pq.push({0, src});                                 (min-heap: {distance, node})
 > while (!pq.empty()) {
 >     int wt = pq.top().first;
 >     int node = pq.top().second;
@@ -1965,7 +1965,7 @@ Node *cloneGraph(Node *node) {
 > Ab sirf "kya badla":
 > ```
 > Cheapest Flights Within K Stops (LC-787)           <- heap ki jagah QUEUE, aage STOPS
->     q.push({0, {src, 0}});                         ({stops, {node, doori}})
+>     q.push({0, {src, 0}});                         ({stops, {node, distance}})
 >     if (stops > k)
 >         continue;
 >     if (distance + adjEdgeDistance < dist[v] && stops <= k) {
@@ -2081,7 +2081,7 @@ ans = dist [0,3,1,4]
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Dabbe me pair kis kram me rakhoge ki sabse kam dist upar aaye? Aur baaki dist shuru me kis number se bharoge ki pehla mila raasta hamesha "sasta" lage?
+> 1. Dabbe me pair kis order me rakhoge ki sabse kam dist upar aaye? Aur baaki dist shuru me kis number se bharoge ki pehla mila raasta hamesha "sasta" lage?
 > 2. Aage chal ke (4, node 1) bhi niklega, jab dist[1] = 3 ho chuka. Isse aage chaloge? Aur (0, node 0) bhi dist[0] ke barabar tha: "purani" ki jaanch barabar pe bhi lagti to src hi chhoot jaata?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -2270,12 +2270,12 @@ upar DIJKSTRA ka bhai.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. {2, 2, 200} nikla: ise aage chalne doge? Kis cheez se rokoge?
-> 2. Queue me entries kis kram me nikli: sabse saste kiraye ke, ya stops ke? Heap (sabse sasta pehle) chahiye?
+> 2. Queue me entries kis order me nikli: sabse saste kiraye ke, ya stops ke? Heap (sabse sasta pehle) chahiye?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **`if (stops > k) continue;`** {2, 2, 200} yahin rukta, 400 wala raasta nahi banta.
-> - **plain queue, heap nahi:** har entry stops + 1 se aati, queue apne aap stops ke kram me. Kiraya jodo entry ki apni dist se, `dist[node]` se nahi.
+> - **plain queue, heap nahi:** har entry stops + 1 se aati, queue apne aap stops ke order me. Kiraya jodo entry ki apni dist se, `dist[node]` se nahi.
 > - Arpan (29-Nov): "stops +1 me hi aata, priority queue ka koi matlab nahi, hum distance nahi rakh rahe. Distance pe chalo to priority queue usko rakhne se mana kar deta."
 >
 > </details>
@@ -2289,7 +2289,7 @@ upar DIJKSTRA ka bhai.
 > </details>
 
 > [!IMPORTANT]
-> **PEHCHAAN / SAAR:** shart = STOPS ki had, sirf sasta nahi. Queue me har cheez stops +1 se aati, isliye queue apne aap stops ke kram me chalti (level = stops), heap ki zaroorat hi nahi. dist[] sirf faltu push rokta.
+> **PEHCHAAN / SAAR:** shart = STOPS ki had, sirf sasta nahi. Queue me har cheez stops +1 se aati, isliye queue apne aap stops ke order me chalti (level = stops), heap ki zaroorat hi nahi. dist[] sirf faltu push rokta.
 
 <details><summary>HEAP (dist se) lagaya to kyun toota (trace) (dry run ke baad khol)</summary>
 
