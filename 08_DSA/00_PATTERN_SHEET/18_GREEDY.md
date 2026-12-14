@@ -908,9 +908,13 @@ int leastInterval(vector<char> &tasks, int n) {
                                             //   -> max gadde slots bhar sakta; kam copies -> utne hi
                                             //   e.g. B (3 copy) aaya:  A [B _] A [B _] A   -> gadde sirf 2, B bhare min(3,2) = 2, idle 4 - 2 = 2
                                             //        teesra B gadde me nahi ghusa, aakhri A ke baad:  A B _ A B _ A B  = 6 + 2 = 8
+    // ★ JAWAB = har kaam ek slot leta (tasks.size()) + jo gadde KHAALI reh gaye (idle, CPU kuch nahi karta)
+    //   [A,A,A,B,B,B] n=2:  A B _ A B _ A B  ->  kaam 6 + khaali 2 = 8
     if (idleSlotes > 0)
-        return tasks.size() + idleSlotes;   // kuch gap sach me KHAALI -> length + idle
-    return tasks.size();                    // ★ <= 0: saare gap bhar gaye -> LENGTH wins
+        return tasks.size() + idleSlotes;   // kuch gap sach me KHAALI -> kaam + khaali
+    return tasks.size();                    // ★ <= 0: koi gadda khaali nahi bacha (doosre kaam se bhar gaye,
+                                            //   extra kaam bhi beech me ghus gaye) -> khaali 0, sirf kaam
+                                            //   e.g. [A,A,B,B,C,C,D] n=1: A _ A, gadda B / C / D se bhara -> 7
 }
 // [A,A,A,B,B,B] n=2: gadde 2, idle 4, B bhare min(3,2)=2 -> idle 2 -> 6+2 = 8  (A B idle A B idle A B)
 // length-wins: [A3,B3,C3,D2,E2] n=3 -> idle -2 -> 13
