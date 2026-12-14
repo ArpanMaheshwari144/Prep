@@ -1,10 +1,18 @@
 ## PATTERN 15 — INTERVALS (sort-by-start + overlap)
 
+> [!CAUTION]
+> ## Arpan bhai, ye INTERVALS hai.
+>
+> [start, end] dikha to pehla kaam SORT. Phir left se right, har ek ko sirf pichhle wale se milao.
+>
+> **Yaad hai?** 31-Jul Meeting Rooms me `[1,5] [5,10]`: 5 pe khatam, 5 pe shuru, takraav hai ya nahi? Wahi `<` ya `<=` ka jaal.
+
+**Is file ke upar:** KAB · sawaal ka verb tool chunta · takraav pe kaunsa rakho · yahan nahi milegi
+
+<br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** interval = [start,end] dikha -> PEHLA reflex = SORT. Phir left-to-right handle karo.
->
-> REAL: calendar/meeting-scheduling, booking, resource-alloc.
+> **KAB:** [start, end] diye · merge · meeting · kitne room · insert. (calendar, booking jaisi asli cheezein)
 
 ### DECISION — sawaal ka verb tool chunta
 
@@ -30,10 +38,6 @@
 **★ YAHAN NAHI MILEGI:** non-overlapping intervals -> PATTERN 18 (GREEDY)
   intervals hain, par sawaal "kam se kam kitne HATAO" = greedy choice
 
----
-
-> [!IMPORTANT]
-> **KAB:** [start, end] diye · merge · meeting · kitne room · insert
 
 
 

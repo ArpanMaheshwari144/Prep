@@ -1,5 +1,15 @@
 ## PATTERN 13 — GRAPHS (BFS/DFS + visited)
 
+> [!CAUTION]
+> ## Arpan bhai, ye GRAPHS hai.
+>
+> Tera hi kehna (13-Dec): graph me sab BFS hi hai. Components, bipartite, rotting, flights, Dijkstra, sab uske roop. DSU apni alag cheez.
+>
+> **Yaad hai?** Lenskart (11-Oct) aur Neuron7 (29-Nov), dono OA me topo sort aaya, aur dono baar tune turant pehchana.
+
+**Is file ke upar:** KAB · tree se graph · DFS kab · input kaise · outer loop (sabse badi trick) · BFS / DFS · visited kab · level BFS · grid ke padosi
+
+<br>
 
 > [!IMPORTANT]
 > **KAB:** edges / adjacency list / grid diya · "kitne group?" · "A se B pahunch sakte?" · "kam se kam kitne step?"
@@ -54,6 +64,11 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 ```
 
 ### DECISION-GUIDE (koi graph-Q se pehle):
+
+> [!TIP]
+> **Arpan bhai, RUK. Graph ki SABSE BADI trick: bahar wala loop chahiye ya nahi?**
+>
+> "kitne group / poora graph / toota graph" -> HAAN, har andekhe node pe naya traversal. "ek source se target" -> NAHI, ek hi traversal. Neeche Q1 me poora.
 
 ```
    Q1  OUTER-LOOP chahiye? (SABSE bada -- yehi trick)
