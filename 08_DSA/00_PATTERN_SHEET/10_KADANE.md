@@ -930,7 +930,7 @@ upar MAX SUBARRAY ka bhai.
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> deewar index 0 ke baad    left (2) me sabse bada 2       right (-99 3 3) me sabse bada 6    total 8
+> deewar index 0 ke baad    left (2) me sabse bada 2       right (1 -99 3 3) me sabse bada 6  total 8
 > deewar index 1 ke baad    left (2 1) me sabse bada 3     right (-99 3 3) me sabse bada 6    total 9
 > har deewar pe dono taraf saare subarray dobara ginu?
 > ```
