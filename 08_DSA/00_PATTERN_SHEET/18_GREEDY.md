@@ -15,10 +15,18 @@
 #### ── AKELA SAWAAL (koi parivaar nahi): sort + do pointer (chhoti cookie chhote bachhe ko) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: dono sort, do pointer.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: dono sort, do pointer. Chhoti cookie chhote bachche ko.**
+> Khaas lines, Assign Cookies (LC-455):
 > ```
-> cookies   sort(g);   sort(s);   if (s[j] >= g[i]) { i++;   j++;   count++; } else j++;
+> sort(begin(g), end(g));
+> sort(begin(s), end(s));
+> if (s[j] >= g[i]) {                                (cookie chal gayi)
+>     i++;
+>     j++;
+>     count++;
+> }
+> else
+>     j++;                                           (cookie chhoti, agli cookie)
 > ```
 
 ### ▸ ASSIGN COOKIES (LC-455)
@@ -140,13 +148,29 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Jump Game -> Jump Game II.**
 > Dhyaan: naam same, chaal alag. Dono me `i + nums[i]` hai, par II me `l`, `r` ki range aur jumps ki ginti hai. Jump Game padh ke Jump Game II apne aap nahi banega, iska apna copy dry run chahiye.
-> Saancha (tera hi code):
+>
+> Dhaancha = Jump Game (LC-55), tera hi code:
 > ```
-> jump I    if (i > maxReach) return false;   maxReach = max(maxReach, i + nums[i]);
-> jump II   for (int i = l; i <= r; i++) farthest = max(farthest, i + nums[i]);   l = r + 1;
->           r = farthest;   jumps++;   <- upar wala i + nums[i], range me
+> for (int i = 0; i < nums.size(); i++) {
+>     if (i > maxReach)
+>         return false;                              (yahan tak pahunch hi nahi sakte)
+>     maxReach = max(maxReach, i + nums[i]);         (yahan se kitna door)
+> }
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> ```
+> Jump Game II (LC-45)                               <- wahi i + nums[i], par ek RANGE [l, r] me
+>     while (r < nums.size() - 1) {
+>         int farthest = 0;
+>         for (int i = l; i <= r; i++)
+>             farthest = max(farthest, i + nums[i]);
+>         l = r + 1;                                 (agli range)
+>         r = farthest;
+>         jumps++;                                   (ek range = ek chhalaang)
+>     }
+> ```
+>
+> Copy pe likh: `[2, 3, 1, 1, 4]`. Jump Game II me har round l, r kya?
 
 ### ▸ JUMP GAME (LC-55)
 
@@ -337,11 +361,7 @@ Kyun:   index 0 se sirf 1 kadam -> index 1. wahan se 2 kadam -> index 2 (aakhri)
         index 0 se seedha 2 nahi pahunch sakte, isliye 2 chhalaang.
 ```
 
-<details><summary>Jump game I se farak (dry run ke baad khol)</summary>
-
 **Jump game I se farak:** wahan har index pe sirf `maxReach` badhaya. Yahan har `i` pe `jumps++` kiya to har khaana gin jaayega (`[2,3,1,1,4]` pe 4-5, jawab 2). Ek chhalaang = ek RANGE: jitne index ek jump me pahunch sakte, wo sab ek saath.
-
-</details>
 
 <details><summary>DRY RUN (copy wala, tere variable naam) (dry run ke baad khol)</summary>
 
@@ -441,11 +461,18 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: overlap nahi to start = end; overlap hua to count++ aur jiska end chhota wahi rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Non-overlapping Intervals (LC-435):
 > ```
-> non-overlap   if (intervals[start][1] <= intervals[end][0]) { start = end; }
->               else { count++;   if (intervals[start][1] > intervals[end][1]) start = end; }   end++;
+> if (intervals[start][1] <= intervals[end][0])      (nahi takraaye)
+>     start = end;
+> else {
+>     count++;                                       (ek hatana padega)
+>     if (intervals[start][1] > intervals[end][1])
+>         start = end;                               (jiska END chhota, wahi rakho)
+> }
+> end++;
 > ```
+> Copy pe likh: `[[1,100],[2,3],[3,4]]`. [1,100] hi rakha to kitne hate? Chhota end rakha to?
 
 ### ▸ NON-OVERLAPPING INTERVALS (LC-435)
 
@@ -592,11 +619,15 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: tank minus hua to tank = 0 aur index = i + 1; poora jod minus to -1, warna index.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Gas Station (LC-134):
 > ```
-> gas station   meriGaddiKaTank += gas[i] - cost[i];   kyeNegativeHua += gas[i] - cost[i];
->               if (meriGaddiKaTank < 0) { meriGaddiKaTank = 0;   index = i + 1; }
->               return kyeNegativeHua < 0 ? -1 : index;
+> meriGaddiKaTank += gas[i] - cost[i];
+> kyeNegativeHua += gas[i] - cost[i];                (poore chakkar ka jod)
+> if (meriGaddiKaTank < 0) {
+>     meriGaddiKaTank = 0;
+>     index = i + 1;                                 (agle se shuru)
+> }
+> return kyeNegativeHua < 0 ? -1 : index;
 > ```
 
 ### ▸ GAS STATION (LC-134)
@@ -733,10 +764,14 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: gadde = maxFreq - 1, idle = n * gadde, baaki task har ek min(mp[i], gadde) bharein; idle bacha to jodo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Task Scheduler (LC-621):
 > ```
-> task sched    int gadde = maxFreq - 1;   int idleSlotes = n * gadde;   idleSlotes -= min(mp[i], gadde);
->               idleSlotes > 0 ? tasks.size() + idleSlotes : tasks.size();
+> int gadde = maxFreq - 1;                           (A _ _ A _ _ A  ->  beech me 2 gadde)
+> int idleSlotes = n * gadde;
+> idleSlotes -= min(mp[i], gadde);                   (baaki task gaddon me baitho)
+> if (idleSlotes > 0)
+>     return tasks.size() + idleSlotes;
+> return tasks.size();
 > ```
 
 ### ▸ TASK SCHEDULER (LC-621)
@@ -786,7 +821,7 @@ tasks=[A,A,A,B,B,B], n=2
 
 </details>
 
-<details><summary>TERMS: slot vs gadda (SAHI / GALAT tasveer) (dry run ke baad khol)</summary>
+**TERMS: slot vs gadda (SAHI / GALAT tasveer):**
 
 ```
    TERMS (mix mat kar — yahi confuse hua tha):
@@ -797,8 +832,6 @@ tasks=[A,A,A,B,B,B], n=2
    SAHI :  A _ _ A _ _ A         (3 A -> gadde sirf BEECH me -> 2 = maxFreq-1)
    GALAT:  A _ _ A _ _ A _ _     (aakhri A ke baad gadda NAHI)
 ```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -887,10 +920,15 @@ int leastInterval(vector<char> &tasks, int n) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: pehle har char ka last index map me, phir end = max(end, last) badhao; tukda poora to j - i + 1 daalo, i = j + 1.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Partition Labels (LC-763):
 > ```
-> partition     mp[s[i] - 'a'] = i;   (har char ka last)   end = max(end, mp[s[j] - 'a']);
->               ans.push_back(j - i + 1);   i = j + 1;
+> mp[s[i] - 'a'] = i;                                (har akshar ka AAKHRI index)
+> while (j < end) {
+>     end = max(end, mp[s[j] - 'a']);                (beech ka koi aage tak jaata to end badhao)
+>     j++;
+> }
+> ans.push_back(j - i + 1);
+> i = j + 1;
 > ```
 
 ### ▸ PARTITION LABELS (LC-763)
