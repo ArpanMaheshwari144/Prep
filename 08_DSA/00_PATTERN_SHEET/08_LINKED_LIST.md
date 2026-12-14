@@ -44,11 +44,15 @@
 >   to aakhri node (1->2->3->4->5 me 5) gina hi nahi jaayega. k-group me pehle k node ginte waqt yahi.
 > - **Bilkul AAKHRI node PE rukna hai** (tail pakad ke aage jodna) -> `while (curr->next != NULL)`, curr aakhri node pe khada milega.
 
+**Tasveer, `A -> B -> NULL`:**
+
 ```
-     while (curr != NULL)        // har node ka apna kaam (get / remove / count / print) -> ZYADATAR yahi
-     while (curr->next != NULL)  // curr ka NEXT dekhna, ya aakhri node PE rukna (tail pakad ke aage jodna)
-     // A->B->NULL: curr!=NULL B tak jaake B ka kaam karta; curr->next!=NULL B se pehle ruk jaata
+while (curr != NULL)          curr = A (kaam)  ->  B (kaam)  ->  NULL, ruka      B ka kaam bhi hua
+while (curr->next != NULL)    curr = A (kaam)  ->  B, B->next NULL, ruka         curr B pe khada (tail), B ka kaam nahi
 ```
+
+- `while (curr != NULL)`: har node ka apna kaam (get / remove / count / print) -> ZYADATAR yahi.
+- `while (curr->next != NULL)`: curr ka NEXT dekhna, ya aakhri node PE rukna (tail pakad ke aage jodna).
 
 **★ YAHAN NAHI MILEGI:** merge K sorted lists -> PATTERN 14 (HEAP)
 node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
