@@ -1132,6 +1132,15 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > [!IMPORTANT]
 > **width = NS-PS-1 KYUN:** stopper khud andar NAHI -> bars PS+1 se NS-1 tak -> idx 2 (5): PS = 1, NS = 4 -> bars 2 se 3 tak
 > count = (NS-1)-(PS+1)+1 = NS-PS-1 -> (4-1)-(1+1)+1 = 4-1-1 = 2
+>
+> ```
+> tera example [2,1,5,6,2,3], 5 wala bar (index 2). har bar 1 chauda.
+> 5 ki oonchai ka rectangle kitna phailega?
+>   left:  index 1 (oonchai 1) chhota  -> yahan DEEWAR, PS = 1
+>   right: index 4 (oonchai 2) chhota  -> yahan DEEWAR, NS = 4
+>   beech me: index 2 (5) aur index 3 (6), dono >= 5 -> 1 + 1 = width 2
+>   deewar khud andar nahi -> 4 - 1 - 1 = 2  ·  sirf 4 - 1 = 3 -> ek deewar gin li
+> ```
 
 **nS default n kyun (misaal [2,4])**
 
