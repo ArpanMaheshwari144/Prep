@@ -926,7 +926,7 @@ Binary tree diya hai.
 Kinhi bhi do node ke beech sabse lamba rasta kitna hai, wo edges ki ginti me lautao.
 Rasta root se guzre, ye zaroori nahi.
 
-> [!CAUTION]
+> [!TIP]
 > **Arpan bhai, RUK. Yahan tu phisla tha (14-Dec).**
 >
 > ```

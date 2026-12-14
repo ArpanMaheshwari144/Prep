@@ -24,7 +24,7 @@
                           (index == n -> loop chalta hi nahi -> khud ruk jaata)
 ```
 
-> [!TIP]
+> [!NOTE]
 > **FOR-LOOP me "CHHODO" kahan gaya? (Arpan, 13-Dec)** "for loop bhi to lo / chhodo hi hai. i aage badhega to pichhla apne aap skip ho jaata, alag se likhna nahi padta."
 > ```
 >   [1, 2, 3], start = 0:
