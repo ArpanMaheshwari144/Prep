@@ -5,7 +5,7 @@
 >
 > **BROAD IDEA:** data-structure ko khud banao (built-in ke bina) -> array + pointers/nodes se.
 >
-> **Aasaan shabdon me:** HashMap = dabbon ki line, har dabbe me chain. LRU = map (kahan) + doubly linked list (kram).
+> **Aasaan shabdon me:** HashMap = dabbon ki line, har dabbe me chain. LRU = map (kahan) + doubly linked list (order).
 >
 > **Yaad hai?** 30-Nov tune kaha tha: LRU achha sawaal hai, doubly linked list lagti hai.
 
@@ -426,7 +426,7 @@ public:
 #### ── AKELA SAWAAL (koi parivaar nahi): LRU (hashmap = KAHAN + doubly linked list = ORDER) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: map (kahan) + doubly linked list (kram).**
+> **Arpan bhai, ye AKELA hai: map (kahan) + doubly linked list (order).**
 > Khaas lines:
 > ```
 > LRU Cache (LC-146)
@@ -504,23 +504,23 @@ VISUAL:                     Node = | key | val | prev | next |
 > get(1) = 100,   get(2) = -1   (put(3) pe 2 nikal gaya)
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (har call ke baad kram: taaza left, purana right)
+> **▸ CODE KI TARAH CHAL** (har call ke baad order: taaza left, purana right)
 >
 > ```
-> put(1,100)   kram [1]
-> put(2,200)   kram [2, 1]       1 ab purana
-> get(1)       100, 1 ko chhua   -> beech se utha ke left     kram [1, 2]
-> put(3,300)   bhar gaya         -> right wala 2 nikla        kram [3, 1]     dono O(1) me kaise?
+> put(1,100)   order [1]
+> put(2,200)   order [2, 1]       1 ab purana
+> get(1)       100, 1 ko chhua   -> beech se utha ke left     order [1, 2]
+> put(3,300)   bhar gaya         -> right wala 2 nikla        order [3, 1]     dono O(1) me kaise?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Har call pe do sawaal: key kahan hai (turant), aur kram me sabse taaza / sabse purana kaun. Ek DS dono nahi deta: kaunse do milke? Beech se nikaalne ke liye node ko aage AUR peeche dono pata hone chahiye: kaunsi list?
+> 1. Har call pe do sawaal: key kahan hai (turant), aur order me sabse taaza / sabse purana kaun. Ek DS dono nahi deta: kaunse do milke? Beech se nikaalne ke liye node ko aage AUR peeche dono pata hone chahiye: kaunsi list?
 > 2. put(3) pe nikaalte waqt map se kya hataoge: key 2 ya value 200? Aur put(1,10) jaisi purani key aaye to node ko purani jagah se nikaaloge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **LRU** = least recently used, jise sabse LAMBE samay se haath nahi lagaya. get bhi "haath lagana" hai.
-> - **map + doubly linked list:** `unordered_map<int, Node *>` = key kahan (O(1)), DLL = kram. Dummy head ke baad sabse taaza, dummy tail ke pehle sabse purana.
+> - **map + doubly linked list:** `unordered_map<int, Node *>` = key kahan (O(1)), DLL = order. Dummy head ke baad sabse taaza, dummy tail ke pehle sabse purana.
 > - **chhua (get / purani key ka put):** `removeNode` + `addFront` DONO.
 > - **bhara:** `tail->prev` nikaalo, `mp.erase(toBeRemoved->key)` (KEY se, val se nahi).
 >

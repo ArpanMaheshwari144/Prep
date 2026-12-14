@@ -1231,7 +1231,7 @@ int minEatingSpeed(vector<int> &piles, int h) {
 
 ### ▸ CAPACITY TO SHIP PACKAGES WITHIN D DAYS (LC-1011)
 
-**SAWAAL** weights[] me packet ka wazan diya hai. Inhe isi kram me D din me bhejna hai, aur ek din ka kul wazan jahaaz ki capacity se zyada nahi ho sakta. Sabse kam capacity kitni chahiye, wo lautao.
+**SAWAAL** weights[] me packet ka wazan diya hai. Inhe isi order me D din me bhejna hai, aur ek din ka kul wazan jahaaz ki capacity se zyada nahi ho sakta. Sabse kam capacity kitni chahiye, wo lautao.
 
 **Example 1**
 ```
@@ -1273,7 +1273,7 @@ upar KOKO ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (D = 3 din, packet isi kram me jaayenge)
+> **▸ COPY PE LIKH** (D = 3 din, packet isi order me jaayenge)
 >
 > ```
 > index:  0  1  2  3  4  5
@@ -1497,7 +1497,7 @@ int splitArray(vector<int> &nums, int k) {
 | LC-1283 smallest divisor | divisor d se jod <= threshold hua -> bade d se bhi hoga | 1 .. max |
 | LC-1482 m bouquets | d din me m guldaste ban gaye -> zyada din me bhi banenge | min .. max din |
 | LC-2187 min time for trips | t time me trips poori -> zyada time me bhi | 1 .. min * target |
-| LC-1552 magnetic balls | **ULTA:** doori d rakh ke balls aa gayi -> chhoti doori pe bhi aayengi, "max" maanga hai -> HAAN pe BADA try (ans = mid, low = mid + 1) | 1 .. max - min |
+| LC-1552 magnetic balls | **ULTA:** distance d rakh ke balls aa gayi -> chhoti distance pe bhi aayengi, "max" maanga hai -> HAAN pe BADA try (ans = mid, low = mid + 1) | 1 .. max - min |
 
 
 
@@ -1813,7 +1813,7 @@ int singleNonDuplicate(vector<int> &nums) {
 > ```
 > Search a 2D Matrix (LC-74)
 > int low = 0, high = row * col - 1;                 (poora matrix EK lambi line)
-> matrix[mid / col][mid % col]                       (line ka index -> row, col; COL se bhaag)
+> matrix[mid / col][mid % col]                       (line ka index -> row, col; COL se divide)
 > ```
 
 ### ▸ SEARCH A 2D MATRIX (LC-74)
@@ -1897,7 +1897,7 @@ upar BASIC BS ka bhai, bas array 2D me.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Index 5 se (1, 1) kaise bana? Ek row me kitne dabbe hain? Wahi kaam index 9 pe kar: grid me kahan?
-> 2. Row aur column nikaalne me kis ginti se bhaag doge: rows kitni hain wo (3), ya ek row me dabbe kitne (4)? Index 5 pe dono se bhaag de ke dekh, kaunsa sahi cell deta hai?
+> 2. Row aur column nikaalne me kis ginti se divide karoge: rows kitni hain wo (3), ya ek row me dabbe kitne (4)? Index 5 pe dono se divide karke dekh, kaunsa sahi cell deta hai?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >

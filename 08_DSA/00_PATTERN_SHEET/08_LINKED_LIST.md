@@ -164,7 +164,7 @@ Kyun:   ek hi node, wahi beech.
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. fast 5 pe khada, aage NULL. Loop ab ruke ya chale? Shart me kya-kya jaanchoge, aur kis kram me (fast pehle ya `fast->next` pehle)?
+> 1. fast 5 pe khada, aage NULL. Loop ab ruke ya chale? Shart me kya-kya jaanchoge, aur kis order me (fast pehle ya `fast->next` pehle)?
 > 2. Shart me sirf "fast NULL nahi" likha to fast 5 pe ek chakkar aur chalta: `fast->next->next` kya padhta? slow kahan pahunchta?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -415,7 +415,7 @@ upar DETECT CYCLE ka bhai.
 >
 > - **milan:** DETECT CYCLE wala; mile to `cycle = true; break;` (fast milan pe hi ruke).
 > - **`bool cycle` flag:** faisla flag se, `slow != fast` se NAHI. 1 node pe loop chalta hi nahi, dono head pe = galat head. Flag false -> `return NULL`.
-> - **darwaza:** sirf slow wapas head pe, fast milan pe; dono 1-1 teer. Milan se darwaza aur head se darwaza ki doori BARABAR, jahan mile wahi darwaza.
+> - **darwaza:** sirf slow wapas head pe, fast milan pe; dono 1-1 teer. Milan se darwaza aur head se darwaza ki distance BARABAR, jahan mile wahi darwaza.
 >
 > </details>
 >
@@ -556,7 +556,7 @@ int findDuplicate(vector<int> &nums) {
     }
     slow = 0;                               // ★ sirf slow wapas 0 pe, fast meet point pe hi rahe
     while (slow != fast) {                  // PHASE-2 entry: ab fast bhi 1 kadam, 2 nahi
-        slow = nums[slow];                  //   (meet se aur 0 se entry tak doori BARABAR = Floyd)
+        slow = nums[slow];                  //   (meet se aur 0 se entry tak distance BARABAR = Floyd)
         fast = nums[fast];
     }
     return slow;                            // jahan mile wahi cycle entry = duplicate
@@ -848,7 +848,7 @@ Naya head lautao.
 ```
 Input:  head = 1->2->6->3->4->5->6, val = 6
 Output: 1->2->3->4->5
-Kyun:   dono 6 wale node (beech wala aur aakhri) nikal gaye, baaki kram waisa hi
+Kyun:   dono 6 wale node (beech wala aur aakhri) nikal gaye, baaki order waisa hi
 ```
 
 **Example 2**
@@ -1292,7 +1292,7 @@ Kyun:   koi node nahi, badalne ko kuch nahi.
 
 upar MERGE TWO ka bhai (nakli head).
 - yahan head khud badal jaata hai (2 aage aata): nakli head kaise madad karega?
-- ek jodi palatne me kitne teer badalne padenge, kis kram me? copy pe 1->2->3->4.
+- ek jodi palatne me kitne teer badalne padenge, kis order me? copy pe 1->2->3->4.
 
 </details>
 
@@ -1329,7 +1329,7 @@ upar MERGE TWO ka bhai (nakli head).
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **dummy:** head khud badalta, to `prev = dummy` aage; jawab `dummy->next`.
-> - **teer ka kram:** `temp = second->next` PEHLE bachao -> `second->next = first` -> `first->next = temp` -> `prev->next = second`.
+> - **teer ka order:** `temp = second->next` PEHLE bachao -> `second->next = first` -> `first->next = temp` -> `prev->next = second`.
 > - **advance:** `prev = first` (purana first, ab jodi ka aakhri), `first = temp`.
 > - **`while (prev->next != nullptr && first->next != nullptr)`:** jodi (2 dabbe) bache tab tak.
 >
@@ -1454,7 +1454,7 @@ Kyun:   ulta karne ko koi node nahi.
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Teer palatne se PEHLE 2 ko kaun pakde? Ek round me kaunsi chaar line, kis kram me?
+> 1. Teer palatne se PEHLE 2 ko kaun pakde? Ek round me kaunsi chaar line, kis order me?
 > 2. Round 5 ke baad curr aur prev kahan khade hain? Naya head 5 kis ungli ke neeche hai, kise lautaoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>

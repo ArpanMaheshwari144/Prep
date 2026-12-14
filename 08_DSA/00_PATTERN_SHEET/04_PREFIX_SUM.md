@@ -161,7 +161,7 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 
 Ek array diya hai.
 Har index i ke liye ans[i] = baaki sabhi numbers ka guna (nums[i] ko chhod ke).
-Bhaag (division) nahi lagana, O(n) me karna hai.
+Division nahi lagana, O(n) me karna hai.
 
 **Example 1**
 ```
@@ -202,7 +202,7 @@ upar PIVOT ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (bhaag `/` mana)
+> **▸ COPY PE LIKH** (division `/` mana)
 >
 > ```
 > nums :  1   2   3   4
@@ -284,7 +284,7 @@ vector<int> productExceptSelf(vector<int> &nums) {
 > Khaas lines:
 > ```
 > Find the Highest Altitude (LC-1732)
-> int maxi = 0;                                      (shuru ki 0 unchai bhi gino)
+> int maxi = 0;                                      (shuru ki 0 height bhi gino)
 > sum += gain[i];
 > maxi = max(maxi, sum);
 > ```

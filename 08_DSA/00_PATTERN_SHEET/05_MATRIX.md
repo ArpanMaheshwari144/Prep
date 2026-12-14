@@ -357,7 +357,7 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 **SAWAAL**
 
 m x n matrix di hai.
-Uske saare numbers spiral kram me (bahar se andar ki taraf, ghadi ki sui ki disha me) ek list me lautao.
+Uske saare numbers spiral order me (bahar se andar ki taraf, ghadi ki sui ki disha me) ek list me lautao.
 
 **Example 1**
 ```

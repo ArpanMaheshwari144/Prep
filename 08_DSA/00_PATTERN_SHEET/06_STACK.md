@@ -74,7 +74,7 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >
 >
 > Next Greater Element
->     -> Daily Temperatures (LC-739)    value ki jagah DOORI:  ans[tp] = i - tp;
+>     -> Daily Temperatures (LC-739)    value ki jagah DISTANCE:  ans[tp] = i - tp;
 >
 >     -> Next Greater Element II        do CHAKKAR:  for (int i = 0; i < 2 * n; i++)
 >        (LC-503)                       har jagah  i % n
@@ -608,7 +608,7 @@ bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
 
 upar NEXT GREATER ka bhai.
 - Next greater me curr BADA aaya tab top ka jawab mila tha. Yahan chhota dhoondh rahe: top ka jawab kab milega?
-- copy pe [4,5,2] chala: 2 aaya to dabbe se kaun-kaun nikle, kis kram me?
+- copy pe [4,5,2] chala: 2 aaya to dabbe se kaun-kaun nikle, kis order me?
 
 </details>
 
@@ -995,7 +995,7 @@ vector<int> prevGreater(vector<int> &nums)
 
 **SAWAAL**
 
-heights[] me bars ki unchai di hai, har bar ki chaudai 1 hai.
+heights[] me bars ki height di hai, har bar ki width 1 hai.
 Lagaatar bars pe jo sabse bada rectangle ban sakta hai, uska area lautao.
 
 **Example 1**
@@ -1078,7 +1078,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (har number = ek bar ki oonchai, har bar 1 chauda)
+> **▸ COPY PE LIKH** (har number = ek bar ki height, har bar ki width 1)
 >
 > ```
 > heights :  2   1   5   6   2   3
@@ -1096,13 +1096,13 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > **▸ AANKH SE DEKH**
 >
 > ```
-> sabse bada rectangle = 10 (index 2, 3 pe oonchai 5 x 2 bar).
+> sabse bada rectangle = 10 (index 2, 3 pe height 5 x 2 bar).
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (5 wale bar, index 2, pe khada ho, uski oonchai ki line dono taraf kheench)
+> **▸ CODE KI TARAH CHAL** (5 wale bar, index 2, pe khada ho, uski height ki line dono taraf kheench)
 >
 > ```
-> left  me chala :  index 1 (oonchai 1) chhota          -> line yahin ruki
+> left  me chala :  index 1 (height 1) chhota          -> line yahin ruki
 > right me chala :  index 3 (6) bada, line chalti rahi
 >                   index 4 (2) chhota                  -> line yahin ruki
 > beech me       :  index 2, 3                          -> 5 x 2 = 10
@@ -1111,15 +1111,15 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. "left me pehla chhota", "right me pehla chhota": ye upar kin do sawaalon me nikaala?
 > 2. Koi chhota mile hi nahi to deewar kaunsa index: left me? right me?
-> 3. Dono deewar ke index se chaudai kaise niklegi? Deewar khud rectangle me hai?
+> 3. Dono deewar ke index se width kaise niklegi? Deewar khud rectangle me hai?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **NEXT SMALLER + PREV SMALLER:** upar wale dono, bas `ans[tp] = i` (INDEX, oonchai nahi).
+> - **NEXT SMALLER + PREV SMALLER:** upar wale dono, bas `ans[tp] = i` (INDEX, height nahi).
 > - **deewar:** left me koi chhota nahi -> `-1`, right me koi chhota nahi -> `n` (nextSmaller ka default `n`).
-> - **chaudai:** `ns[i] - ps[i] - 1`, deewar khud andar nahi.
+> - **width:** `ns[i] - ps[i] - 1`, deewar khud andar nahi.
 > - **`>` (`>=` nahi):** barabar bar rokta nahi.
-> - **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki oonchai maano -> left-right tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
+> - **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki height maano -> left-right tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
 >
 > </details>
 >
@@ -1134,10 +1134,10 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > count = (NS-1)-(PS+1)+1 = NS-PS-1 -> (4-1)-(1+1)+1 = 4-1-1 = 2
 >
 > ```
-> tera example [2,1,5,6,2,3], 5 wala bar (index 2). har bar 1 chauda.
-> 5 ki oonchai ka rectangle kitna phailega?
->   left:  index 1 (oonchai 1) chhota  -> yahan DEEWAR, PS = 1
->   right: index 4 (oonchai 2) chhota  -> yahan DEEWAR, NS = 4
+> tera example [2,1,5,6,2,3], 5 wala bar (index 2). har bar ki width 1.
+> 5 ki height ka rectangle kitna phailega?
+>   left:  index 1 (height 1) chhota  -> yahan DEEWAR, PS = 1
+>   right: index 4 (height 2) chhota  -> yahan DEEWAR, NS = 4
 >   beech me: index 2 (5) aur index 3 (6), dono >= 5 -> 1 + 1 = width 2
 >   deewar khud andar nahi -> 4 - 1 - 1 = 2  ·  sirf 4 - 1 = 3 -> ek deewar gin li
 > ```
@@ -1214,7 +1214,7 @@ DRY-RUN (h=[2,1,5,6,2,3]):
     NS   :  1   6   4   4   6   6
     width:  1   6   2   1   4   1
     area :  2   6 [10]  6   8   3   -> MAX 10
-    unchai 5 wala bar (idx 2): PS = idx 1, NS = idx 4 -> beech me idx 2, 3 -> width 2 -> 5 x 2 = 10
+    height 5 wala bar (idx 2): PS = idx 1, NS = idx 4 -> beech me idx 2, 3 -> width 2 -> 5 x 2 = 10
 ```
 
 **FAMILY:** next-GREATER se NAHI (rectangle bade bar ko andar leta, CHHOTE pe rukta).
@@ -1606,13 +1606,13 @@ public:
 **SAWAAL**
 
 Ek string me sirf ( ) [ ] { } hain.
-true lautao agar har khulne wala bracket sahi type ke bracket se aur sahi kram me band hota hai, warna false.
+true lautao agar har khulne wala bracket sahi type ke bracket se aur sahi order me band hota hai, warna false.
 
 **Example 1**
 ```
 Input:  s = "{[]}"
 Output: true
-Kyun:   { khula, [ khula, ] ne sabse naya khula [ band kiya, } ne { band kiya. Sab sahi kram me.
+Kyun:   { khula, [ khula, ] ne sabse naya khula [ band kiya, } ne { band kiya. Sab sahi order me.
 ```
 
 **Example 2**
@@ -2092,7 +2092,7 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **palatna sirf jab output KHAALI:** warna 8 upar aa jaata aur kram toot jaata.
+> - **palatna sirf jab output KHAALI:** warna 8 upar aa jaata aur order toot jaata.
 > - **pop:** `int x = output.top(); output.pop(); return x;`, pehle bachao, phir nikaalo.
 >
 > </details>
@@ -2128,7 +2128,7 @@ public:
     }
 
     int peek() {
-        if (output.empty()) {               // TRAP: output me kuch bacha ho tab palta -> kram toot jaata
+        if (output.empty()) {               // TRAP: output me kuch bacha ho tab palta -> order toot jaata
             while (!input.empty()) {
                 output.push(input.top());
                 input.pop();
@@ -2285,7 +2285,7 @@ ans = 6  (pehle nikla = b)
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> koi galti nahi mili: 19-Jun aur 26-Nov dono baar saare test pehli baar me pass. a / b ka ulta kram copy pe 13 / 5 chala ke pehle hi pakad liya (26-Nov).
+> koi galti nahi mili: 19-Jun aur 26-Nov dono baar saare test pehli baar me pass. a / b ka ulta order copy pe 13 / 5 chala ke pehle hi pakad liya (26-Nov).
 >
 > </details>
 
@@ -2445,7 +2445,7 @@ st.size() = 3 fleet
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
-> 1. Gaadiyan kis kram me dekhoge? Diye kram me kyun nahi?
+> 1. Gaadiyan kis order me dekhoge? Diye order me kyun nahi?
 > 2. Har fleet ka waqt kahan rakhoge, kis type me?
 > 3. Naya fleet kab banta hai?
 >
