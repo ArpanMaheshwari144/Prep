@@ -25,6 +25,8 @@
 > [!TIP]
 > **Arpan bhai, RUK. high = mid ya high = mid - 1? (EK SAWAAL: "mid KHUD answer ho sakta abhi bhi?")**
 >
+> $\color{orange}{\textbf{mid KHUD answer ho sakta}}$ -> `high = mid` · $\color{lime}{\textbf{mid pakka answer nahi}}$ -> `high = mid - 1`
+>
 > | | high | loop |
 > |---|---|---|
 > | TARGET-REJECT (basic / rotated search: mid != target pakka) | `high = mid-1` | `while (low <= high)` |
@@ -1096,7 +1098,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >
 > isliye mid pe EK check, aur ek KONA poora kaat do. (low / high / mid ki table Koko ke copy dabbe me khud bhar.)
 >
-> **PEHCHAAN:** sawaal bole "kam se kam X" aur upar wali baat sach ho (X badha to kaam aasaan) -> BS on answer.
+> **PEHCHAAN:** sawaal bole $\color{orange}{\textbf{kam se kam X}}$ aur upar wali baat sach ho (X badha to kaam aasaan) -> BS on answer.
 
 **BS ON ANSWER: shell** = upar laal box wala loop (teeno bilkul same). array nahi, ANSWER-range pe BS. solve(mid) feasible? -> chhota try (high = mid - 1), warna low = mid + 1.
 

@@ -17,7 +17,7 @@
 > **KAB:** top-K · k-th largest / smallest · baar-baar min / max aur data badal raha · merge-k-lists · Dijkstra · median-stream. **REAL:** emergency-room (severity top pe).
 
 > [!TIP]
-> **Arpan bhai, RUK. MIRROR-RULE:** "k sabse BADE" -> MIN-heap size k ; "k sabse CHHOTE" -> MAX-heap size k. O(n log k).
+> **Arpan bhai, RUK. MIRROR-RULE:** "k sabse BADE" -> $\color{orange}{\textbf{MIN-heap size k}}$ ; "k sabse CHHOTE" -> $\color{lime}{\textbf{MAX-heap size k}}$. O(n log k).
 >
 > **Aasaan shabdon me:** k sabse BADE chahiye to MIN-heap (chhota bahar phenko, bade bachte). Ulta lagta hai, yahi jaal hai. Baar-baar SABSE BADA uthao -> MAX-heap · baar-baar SABSE CHHOTA -> MIN-heap · median -> DONO.
 

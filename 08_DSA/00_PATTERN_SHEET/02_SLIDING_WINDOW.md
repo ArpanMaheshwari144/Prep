@@ -26,9 +26,9 @@
 > WHILE  s = "abba", j = 2     :   [a b b]   ->   a [b b]   ->   a b [b]   ek andar, DO bahar (a, phir purana b)
 > ```
 >
-> · $\color{orange}{\textsf{SIZE fix}}$ (koi number diya: k-elements ya p.length()) -> $\color{orange}{\textsf{IF}}$ (ek add, ek remove, size wahi rehta).   [Max-Sum-of-K · Anagram]
+> · $\color{orange}{\textbf{SIZE fix}}$ (koi number diya: k-elements ya p.length()) -> $\color{orange}{\textbf{IF}}$ (ek add, ek remove, size wahi rehta).   [Max-Sum-of-K · Anagram]
 >
-> · $\color{lime}{\textsf{SIZE condition pe}}$ (sum/distinct/repeat/product) -> $\color{lime}{\textsf{WHILE}}$ (jab tak invalid, ek se zyada nikal sakte).  [baaki sab]
+> · $\color{lime}{\textbf{SIZE condition pe}}$ (sum/distinct/repeat/product) -> $\color{lime}{\textbf{WHILE}}$ (jab tak invalid, ek se zyada nikal sakte).  [baaki sab]
 >
 > **Aasaan shabdon me:** size TAY hai to har kadam EK aaya, EK gaya -> ek `if` kaafi. Size tay nahi to ek naya aane pe pata nahi kitne nikaalne padenge -> `while`. Sawaal khud bata deta hai, ratna nahi.
 >
@@ -154,7 +154,7 @@
 > [!TIP]
 > **Arpan bhai, RUK. Ye padh (LAMBA WALE parivaar ki chaabi).**
 >
-> **KEY:** shrink ke BAAD window HAMESHA valid -> ans UNCONDITIONAL (koi if(==k) nahi).
+> **KEY:** shrink ke BAAD window $\color{orange}{\textbf{HAMESHA valid}}$ -> ans UNCONDITIONAL (koi if(==k) nahi).
 >
 > **LENGTH ya COUNT:** length -> max(ans, j-i+1) · subarray COUNT -> count += (j-i+1) (window size).
 

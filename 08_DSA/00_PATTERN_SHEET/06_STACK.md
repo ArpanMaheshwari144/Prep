@@ -21,9 +21,9 @@
 > [!TIP]
 > **Arpan bhai, RUK. DISHA (NEXT / PREV me loop kidhar se):**
 >
-> NEXT  (smaller / greater)  ->  loop 0 se n-1
+> $\color{orange}{\textbf{NEXT}}$  (smaller / greater)  ->  $\color{orange}{\textbf{loop 0 se n-1}}$
 >
-> PREV  (smaller / greater)  ->  loop n-1 se 0
+> $\color{lime}{\textbf{PREV}}$  (smaller / greater)  ->  $\color{lime}{\textbf{loop n-1 se 0}}$
 >
 > Arpan (9-Nov raat): "previous ko yaad karne ki zaroorat hi nahi. PREVIOUS = peeche se chalna, to loop ulta (n-1 se 0).
 > NEXT = aage ka, to 0 se. Bas ye yaad rakho."
