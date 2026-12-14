@@ -61,43 +61,62 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MONOTONIC STACK  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 9 sawaal EK HI PARIVAAR ke: Next Greater -> Daily Temperatures -> Next Greater II -> Next Smaller -> Previous Smaller -> Next Smaller + Prev Greater -> Histogram -> Maximal Rectangle -> Online Stock Span.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 9 sawaal EK HI PARIVAAR ke: Next Greater Element -> Daily Temperatures (LC-739) -> Next Greater Element II (LC-503) -> Next Smaller Element -> Previous Smaller Element -> Next Smaller + Prev Greater -> Largest Rectangle in Histogram (LC-84) -> Maximal Rectangle (LC-85) -> Online Stock Span (LC-901).**
+>
+> Dhaancha = Next Greater Element (tera hi code). Stack me INDEX, jawab baad me apne aap milta.
 > ```
-> next greater   while (!st.empty() && nums[st.top()] < nums[i])
->                ans[topp] = nums[i];
->
-> daily temp     while (!st.empty() && temps[st.top()] < temps[i])
->                ans[tp] = i - tp;                              <- upar wala, value ki jagah doori
->
-> greater II     for (int i = 0; i < 2 * n; i++)
->                while (!st.empty() && nums[st.top()] < nums[i % n])
->                ans[tp] = nums[i % n];   st.push(i % n);       <- upar wala, 2 chakkar
->
-> next smaller   while (!st.empty() && nums[st.top()] > nums[i])
->                ans[topp] = nums[i];                           <- next greater, < ki jagah >
->
-> prev smaller   for (int i = nums.size() - 1; i >= 0; i--)    <- next smaller, loop ulta
->                while (!st.empty() && nums[st.top()] > nums[i])
->
-> NS + PG        for (int i = 0; i < n; i++)
->                while (!st.empty() && nums[i] < nums[st.top()])
->                for (int i = n - 1; i >= 0; i--)
->                while (!st.empty() && nums[i] > nums[st.top()])
->
-> histogram      vector<int> ans(n, n);   ans[tp] = i;          (default n, aur INDEX store)
->                vector<int> ns = nextSmaller(heights);         <- upar wala next smaller
->                vector<int> ps = prevSmaller(heights);         <- upar wala prev smaller
->                int width = ns[i] - ps[i] - 1;
->                ans = max(ans, heights[i] * width);
->
-> maximal rect   if (matrix[i][j] == 1) heights[j] += 1;   else heights[j] = 0;
->                maxi = max(maxi, largestRectangleArea(heights));   <- upar wala HISTOGRAM
->
-> stock span     while (!st.empty() && st.top().first <= price)
->                span += st.top().second;   st.push({price, span});
+> for (int i = 0; i < nums.size(); i++) {
+>     while (!st.empty() && nums[st.top()] < nums[i]) {
+>         int topp = st.top();
+>         st.pop();
+>         ans[topp] = nums[i];
+>     }
+>     st.push(i);
+> }
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab ZANJEER: har ek pichhle se nikalta hai, sirf "kya badla":
+> ```
+> Next Greater Element
+>     -> Next Smaller Element           bas shart ULTI:  nums[st.top()] > nums[i]
+>
+>     -> Previous Smaller Element       Next Smaller hi, bas loop ULTA:
+>                                       for (int i = nums.size() - 1; i >= 0; i--)
+>
+>     -> Next Smaller + Prev Greater    upar wale do hi: ek seedha loop, ek ulta loop
+>
+>
+> Next Greater Element
+>     -> Daily Temperatures (LC-739)    value ki jagah DOORI:  ans[tp] = i - tp;
+>
+>     -> Next Greater Element II        do CHAKKAR:  for (int i = 0; i < 2 * n; i++)
+>        (LC-503)                       har jagah  i % n
+>
+>
+> Next Smaller + Previous Smaller
+>     -> Largest Rectangle in           dono me INDEX rakho, aur default:
+>        Histogram (LC-84)                  nextSmaller ka  ans(n, n)
+>                                           prevSmaller ka  ans(n, -1)
+>                                       int width = ns[i] - ps[i] - 1;
+>                                       ans = max(ans, heights[i] * width);
+>
+>     -> Maximal Rectangle (LC-85)      Histogram hi, har ROW zameen:
+>                                       if (matrix[i][j] == 1)
+>                                           heights[j] += 1;
+>                                       else
+>                                           heights[j] = 0;
+>                                       maxi = max(maxi, largestRectangleArea(heights));
+>
+>
+> Online Stock Span (LC-901)            stack me {price, span} ki JODI
+>     while (!st.empty() && st.top().first <= price) {
+>         span += st.top().second;      (jo hataya, uska span apne me jodo)
+>         st.pop();
+>     }
+>     st.push({price, span});
+> ```
+>
+> Yaad aaya? Histogram me nextSmaller ka default `n` kyun, `-1` kyun nahi? (`[2,4]` pe width nikaal ke dekh)
 
 ### ▸ NEXT GREATER ELEMENT
 
@@ -932,12 +951,8 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 >
 > </details>
 
-<details><summary>SMALLER / GREATER ki SHART (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> SMALLER: naya `nums[i]` top se CHHOTA -> `nums[i] < nums[st.top()]`. GREATER: naya top se BADA -> `nums[i] > nums[st.top()]`. Pop karo, `ans[tp] = nums[i]`.
-
-</details>
+> **SMALLER / GREATER ki SHART:** SMALLER: naya `nums[i]` top se CHHOTA -> `nums[i] < nums[st.top()]`. GREATER: naya top se BADA -> `nums[i] > nums[st.top()]`. Pop karo, `ans[tp] = nums[i]`.
 
 **CODE**
 ```cpp
@@ -1127,15 +1142,11 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >
 > </details>
 
-<details><summary>width = NS-PS-1 KYUN (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> width = NS-PS-1 KYUN: stopper khud andar NAHI -> bars PS+1 se NS-1 tak -> idx 2 (5): PS = 1, NS = 4 -> bars 2 se 3 tak
+> **width = NS-PS-1 KYUN:** stopper khud andar NAHI -> bars PS+1 se NS-1 tak -> idx 2 (5): PS = 1, NS = 4 -> bars 2 se 3 tak
 > count = (NS-1)-(PS+1)+1 = NS-PS-1 -> (4-1)-(1+1)+1 = 4-1-1 = 2
 
-</details>
-
-<details><summary>nS default n kyun (misaal [2,4]) (dry run ke baad khol)</summary>
+**nS default n kyun (misaal [2,4])**
 
 ```
      KYUN: -1 aur n = array ke BAHAR ki nakli deewar
@@ -1183,8 +1194,6 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 
      FAYDA: NS - PS - 1 kinare wale bar pe bhi sahi, alag if-else nahi.
 ```
-
-</details>
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -1587,10 +1596,12 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: band bracket aaya to stack khaali = false, warna top nikaal ke jodi milao; ant me stack khaali to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Valid Parentheses (LC-20):
 > ```
-> valid paren   band aaya: if (st.empty()) return false;   char ch = st.top();   st.pop();   jodi nahi -> false
->               return st.empty();
+> khula aaya   ->  st.push(ch);
+> band aaya    ->  if (st.empty())  return false;     (khole bina band)
+>                  top nikaalo, jodi nahi bani  ->  return false;
+> ant me       ->  return st.empty();                 (khule bache = galat)
 > ```
 
 ### ▸ VALID PARENTHESES (LC-20)
@@ -1739,10 +1750,14 @@ bool isValid(string s) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: ')' pe close_needed bacha ho to ghatao, warna open_needed++; jawab dono ka jod.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Minimum Add to Make Parentheses Valid (LC-921):
 > ```
-> min add       ')' pe: if (close_needed > 0) close_needed--; else open_needed++;
->               return open_needed + close_needed;
+> '(' pe   ->  close_needed++;
+> ')' pe   ->  if (close_needed > 0)
+>                  close_needed--;                   (kisi khule se jodi bani)
+>              else
+>                  open_needed++;                    (akela band, aage khula chahiye)
+> return open_needed + close_needed;
 > ```
 
 ### ▸ MIN ADD TO MAKE PARENTHESES VALID (LC-921)
@@ -1876,9 +1891,11 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: push karte waqt jodi me {val, ab tak ka min} rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Min Stack (LC-155):
 > ```
-> min stack     int minVal = st.empty() ? val : min(st.top().second, val);   st.push({val, minVal});
+> int minVal = st.empty() ? val : min(st.top().second, val);
+> st.push({val, minVal});                            (har value ke saath us waqt ka min)
+> getMin()  ->  st.top().second;
 > ```
 
 ### ▸ MIN STACK (LC-155)
@@ -2012,9 +2029,12 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: output khaali ho tabhi input ka sab output me palat do.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Implement Queue using Stacks (LC-232):
 > ```
-> queue         if (output.empty()) { while (!input.empty()) { output.push(input.top());   input.pop(); } }
+> push       ->  input.push(x);
+> pop / peek ->  if (output.empty())                 (khaali ho TABHI palto)
+>                    input ka sab  ->  output me
+>                output.top();
 > ```
 
 ### ▸ QUEUE USING STACKS (LC-232, Walmart R2)
@@ -2144,9 +2164,13 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: operator aaya to pehle b nikaalo, phir a, aur solve(a, b, token) wapas push.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Evaluate Reverse Polish Notation (LC-150):
 > ```
-> RPN           int b = st.top(); st.pop();   int a = st.top(); st.pop();   st.push(solve(a, b, token));
+> int b = st.top();                                  (PEHLE b: upar wala = doosra number)
+> st.pop();
+> int a = st.top();
+> st.pop();
+> st.push(solve(a, b, token));                       (a - b, a / b: ulta hua to galat)
 > ```
 
 ### ▸ EVALUATE REVERSE POLISH NOTATION (LC-150)
@@ -2313,10 +2337,15 @@ int evalRPN(vector<string> &tokens) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: cars ko ulta (greater) sort karo, timeTaken top se zyada ho tabhi push; stack ka size = fleet.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Car Fleet (LC-853):
 > ```
-> car fleet     sort(begin(cars), end(cars), greater<pair<int, int>>());   stack<double> st;
->               if (st.empty() || timeTaken > st.top()) st.push(timeTaken);   return st.size();
+> sort(begin(cars), end(cars), greater<pair<int, int>>());     (manzil ke PAAS wali pehle)
+> stack<double> st;                                  ((10 - 7) / 2 = 1.5, int me 1 ban jaata)
+> if (st.empty() || timeTaken > st.top())
+>     st.push(timeTaken);                            (zyada time = naya fleet)
+> return st.size();
+>
+> (10,2) -> 1 ghanta, push  ·  (8,4) -> 1 > 1 ? nahi = usi fleet me
 > ```
 
 ### ▸ CAR FLEET (LC-853)
