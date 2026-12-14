@@ -14,7 +14,7 @@
 <br>
 
 > [!IMPORTANT]
-> **KAB:** top-K · k-th largest / smallest · baar-baar min / max aur data badal raha · merge-k-lists · Dijkstra · median-stream.
+> **KAB:** top-K · k-th largest / smallest · baar-baar min / max aur data badal raha · merge-k-lists · Dijkstra · median-stream. **REAL:** emergency-room (severity top pe).
 
 > [!TIP]
 > **Arpan bhai, RUK. MIRROR-RULE:** "k sabse BADE" -> MIN-heap size k ; "k sabse CHHOTE" -> MAX-heap size k. O(n log k).
@@ -23,12 +23,8 @@
 
 ### C++ syntax
 
-```
-   C++ syntax:  priority_queue<int> = MAX-heap  ·  priority_queue<int, vector<int>, greater<int>> = MIN-heap.
-   ops: pq.push(x) · pq.top() · pq.pop() · pq.size() · pq.empty().
-```
-
-**REAL:** emergency-room (severity top pe).
+- `priority_queue<int>` = **MAX-heap** · `priority_queue<int, vector<int>, greater<int>>` = **MIN-heap**
+- ops: `pq.push(x)` · `pq.top()` · `pq.pop()` · `pq.size()` · `pq.empty()`
 
 ### COMPARATOR — "B KO DEKHO"
 
@@ -108,7 +104,7 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 > </details>
 
 
-### 3 EDGE
+### 2 EDGE
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
@@ -119,7 +115,9 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 >
 > **★ EDGE (top K):** MIN-heap of size k (sab max-heap me daal ke k pop = O(n log n), haar gaye).
 >
-> **★ EDGE (comparator):** B KO DEKHO -> a < b = b bada = MAX-heap · a > b = b chhota = MIN-heap (neeche poora).
+> **Arpan ke shabd (14-Dec):** dono se jawab aata hai, bas pata ho kab rokna; chhote number pe dono barabar. Bade data pe farak: 10 lakh me se top 10 -> min-heap K pe roka = heap me kabhi 10 se zyada nahi (jagah K, har kaam log K); max-heap me sab daala = jagah n. Heap SORTED nahi hota: heapify ka niyam bas parent apne bachchon se bada (max) / chhota (min).
+>
+> **★ EDGE (comparator):** B KO DEKHO -> a < b = b bada = MAX-heap · a > b = b chhota = MIN-heap (upar poora).
 >
 > </details>
 
