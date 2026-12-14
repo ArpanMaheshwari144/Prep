@@ -17,17 +17,42 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: SLOW / FAST OVERWRITE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Move Zeroes -> Remove Dup (Sorted) -> Remove Element.**
-> Saancha (tera hi code):
-> ```
-> move zeroes   if (nums[fast] != 0)   swap(nums[slow], nums[fast]);   slow++;
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Move Zeroes (LC-283) -> Remove Duplicates from Sorted Array (LC-26) -> Remove Element (LC-27).**
 >
-> remove dup    if (nums[slow] != nums[fast])   slow++;   nums[slow] = nums[fast];
->               return slow + 1;
->
-> remove elem   if (nums[fast] != val)   nums[slow] = nums[fast];   slow++;   return slow;
+> Dhaancha (teeno me same, tera hi code):
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> int slow = 0, fast = 0;
+> while (fast < nums.size()) {
+>     if ( shart ) {
+>         ... slow pe kaam ...
+>     }
+>     fast++;
+> }
+> ```
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Move Zeroes (LC-283)
+>     shart :  nums[fast] != 0
+>     andar :  swap(nums[slow], nums[fast]);
+>              slow++;
+>
+>
+> Remove Duplicates from Sorted Array (LC-26)        <- upar wala, bas
+>     shart :  nums[slow] != nums[fast]              (0 se nahi, slow wale se milao)
+>     andar :  slow++;                               (PEHLE aage)
+>              nums[slow] = nums[fast];              (PHIR likho)
+>     return:  slow + 1
+>
+>
+> Remove Element (LC-27)                             <- upar wala, bas
+>     shart :  nums[fast] != val
+>     andar :  nums[slow] = nums[fast];              (PEHLE likho)
+>              slow++;                               (PHIR aage)
+>     return:  slow
+> ```
+>
+> Yaad aaya? Remove Dup me `slow + 1` aur Remove Element me sirf `slow` kyun? (slow kahan khada hai, dono me?)
 
 ### ▸ MOVE ZEROES (LC-283)
 
@@ -358,21 +383,60 @@ int removeElement(vector<int> &nums, int val) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: LEFT / RIGHT COMPARE-CONVERGE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Valid Palindrome (Simple) -> Valid Palindrome (Full) -> Valid Palindrome II -> Reverse Vowels.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Valid Palindrome (Simple) -> Valid Palindrome (LC-125) -> Valid Palindrome II (LC-680) -> Reverse Vowels of a String (LC-345).**
+>
+> Dhaancha (chaaron me same, tera hi code): dono kinaaron se andar aao, milao
 > ```
-> simple   while (left <= right)   if (s[left] != s[right])   return false;
->
-> full     if (tolower(s[left]) == tolower(s[right]))   else if (!isalnum(s[left]))   left++;
->          else if (!isalnum(s[right]))   right--;
->
-> pal II   if (s[left] != s[right])
->          return isPalindrome(s, left + 1, right) || isPalindrome(s, left, right - 1);
->
-> vowels   while (left < right)   if (isVowel(s[left]) && isVowel(s[right]))
->          swap(s[left], s[right]);   else if (!isVowel(s[left]))   left++;
+> int left = 0, right = s.size() - 1;
+> while (left <= right) {
+>     if (s[left] != s[right])
+>         return false;
+>     left++;
+>     right--;
+> }
+> return true;
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Valid Palindrome (Simple)
+>     yahi dhaancha, kuch nahi badla
+>
+>
+> Valid Palindrome (LC-125)                          <- upar wala, bas akshar / ank ke alawa sab chhodo
+>     if (tolower(s[left]) == tolower(s[right])) {
+>         left++;
+>         right--;
+>     }
+>     else if (!isalnum(s[left]))
+>         left++;
+>     else if (!isalnum(s[right]))
+>         right--;
+>     else
+>         return false;
+>
+>
+> Valid Palindrome II (LC-680)                       <- upar wala, bas ek akshar hata sakte
+>     if (s[left] != s[right])
+>         return isPalindrome(s, left + 1, right)    (left wala hatao)
+>             || isPalindrome(s, left, right - 1);   (right wala hatao)
+>
+>
+> Reverse Vowels of a String (LC-345)                <- milao nahi, ADLA-BADLI
+>     while (left < right) {
+>         if (isVowel(s[left]) && isVowel(s[right])) {
+>             swap(s[left], s[right]);
+>             left++;
+>             right--;
+>         }
+>         else if (!isVowel(s[left]))
+>             left++;
+>         else
+>             right--;
+>     }
+> ```
+>
+> Yaad aaya? Valid Palindrome II me galat jodi milte hi DO raaste kyun try kiye, ek kyun nahi? ("abca" pe chala ke dekh)
 
 ### ▸ VALID PALINDROME (SIMPLE)
 
@@ -874,20 +938,59 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: LEFT / RIGHT BY-VALUE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Container Most Water -> Two Sum II -> Sum of Square Numbers -> 3Sum.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Container With Most Water (LC-11) -> Two Sum II (LC-167) -> Sum of Square Numbers (LC-633) -> 3Sum (LC-15).**
+>
+> Dhaancha (chaaron me same, tera hi code): dono kinaaron se, VALUE dekh ke ek ko andar
 > ```
-> container     if (height[low] < height[high])   low++;   else   high--;
->
-> two sum II    else if (nums[left] + nums[right] < target)   left++;   else   right--;
->
-> sum squares   long long ans = (long long)low * low + (long long)high * high;   else if (ans < c)
->               low++;   else   high--;
->
-> 3sum          int low = i + 1, high = nums.size() - 1, sum = -nums[i];
->               else if (nums[low] + nums[high] < sum)   low++;   else   high--;
+> int low = 0, high = n - 1;
+> while (low < high) {
+>     if ( mila )
+>         jawab;
+>     else if ( chhota pada )
+>         low++;
+>     else
+>         high--;
+> }
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Container With Most Water (LC-11)                  <- "mila" nahi hota, har baar paani gino
+>     int width = high - low;
+>     int area = width * min(height[low], height[high]);
+>     max_area = max(max_area, area);
+>     if (height[low] < height[high])
+>         low++;                                     (chhoti deewar hatao)
+>     else
+>         high--;
+>
+>
+> Two Sum II (LC-167)                                <- array pehle se SORTED
+>     if (nums[left] + nums[right] == target)
+>         return {left + 1, right + 1};              (1 se ginti)
+>     else if (nums[left] + nums[right] < target)
+>         left++;
+>     else
+>         right--;
+>
+>
+> Sum of Square Numbers (LC-633)                     <- array nahi, khud banao
+>     int low = 0, high = sqrt(c);
+>     while (low <= high) {                          (<= : 2 = 1*1 + 1*1, dono same ho sakte)
+>         long long ans = (long long)low * low + (long long)high * high;
+>         ... upar wala hi (== c, < c, warna) ...
+>     }
+>
+>
+> 3Sum (LC-15)                                       <- har i ke liye upar wala Two Sum II
+>     Yaad aaya? for loop se PEHLE array ke saath kya karna hota hai?
+>     for (int i = 0; i < nums.size(); i++) {
+>         Yaad aaya? i pe sabse pehle kya check, warna jawab dohraega?
+>         int low = i + 1, high = nums.size() - 1, sum = -nums[i];
+>         ... Two Sum II ...
+>         mila to: ans me daalo, phir low / high ke dohraaye number aage chhodo
+>     }
+> ```
 
 ### ▸ CONTAINER MOST WATER (LC-11)
 
@@ -1377,14 +1480,43 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FILL FROM END  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Squares of Sorted Arr -> Merge Sorted Array.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Squares of a Sorted Array (LC-977) -> Merge Sorted Array (LC-88).**
+>
+> Dhaancha (dono me same): SABSE BADA PEECHE se bharo. `k` = aakhri khaana, har baar `k--`.
+>
 > ```
-> squares   if (nums[left] * nums[left] <= nums[right] * nums[right])
->           ans[k] = nums[right] * nums[right];   right--;   k--;
-> merge     if (nums1[i] < nums2[j])   nums1[k] = nums2[j];   j--;   k--;
+> Squares of a Sorted Array (LC-977)                 <- bada square KINAARE pe (minus bhi bada ho sakta)
+>     int left = 0, right = nums.size() - 1, k = nums.size() - 1;
+>     while (left <= right) {
+>         if (nums[left] * nums[left] <= nums[right] * nums[right]) {
+>             ans[k] = nums[right] * nums[right];
+>             right--;
+>             k--;
+>         }
+>         else {
+>             ans[k] = nums[left] * nums[left];
+>             left++;
+>             k--;
+>         }
+>     }
+>
+>
+> Merge Sorted Array (LC-88)                         <- upar wala, bas do array ke PEECHE se
+>     int i = m - 1, j = n - 1, k = m + n - 1;
+>     while (i >= 0 && j >= 0) {
+>         if (nums1[i] < nums2[j]) {
+>             nums1[k] = nums2[j];
+>             j--;
+>             k--;
+>         }
+>         else {
+>             nums1[k] = nums1[i];
+>             i--;
+>             k--;
+>         }
+>     }
+>     Yaad aaya? loop khatam, par kisi ek ke number abhi BACHE ho sakte. Unka kya?
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ SQUARES OF SORTED ARR (LC-977)
 
@@ -1634,10 +1766,22 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: mid chalta hai; 0 mila to low se swap (dono aage), 2 mila to high se swap (high peeche, mid wahin).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Saancha (tera hi code), Sort Colors (LC-75):
 > ```
-> colors   if (nums[mid] == 0)   swap(nums[low], nums[mid]);   low++;   mid++;
->          else if (nums[mid] == 2)   swap(nums[mid], nums[high]);   high--;
+> int low = 0, mid = 0, high = nums.size() - 1;
+> while (mid <= high) {
+>     if (nums[mid] == 0) {
+>         swap(nums[low], nums[mid]);
+>         low++;
+>         mid++;
+>     }
+>     else if (nums[mid] == 1)
+>         mid++;
+>     else if (nums[mid] == 2) {
+>         swap(nums[mid], nums[high]);
+>         high--;                                    (mid wahin: high se aaya number abhi dekha nahi)
+>     }
+> }
 > ```
 
 ### ▸ SORT COLORS (0,1,2) (LC-75)
@@ -1753,10 +1897,19 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: left pe odd aur right pe even ho tabhi swap, phir dono andar.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Saancha (tera hi code), Sort Array By Parity (LC-905):
 > ```
-> parity   if (nums[left] % 2 != 0 && nums[right] % 2 == 0)   swap(nums[left], nums[right]);
->          left++;   right--;
+> while (left < right) {
+>     if (nums[left] % 2 != 0 && nums[right] % 2 == 0) {     (left pe odd, right pe even)
+>         swap(nums[left], nums[right]);
+>         left++;
+>         right--;
+>     }
+>     else if (nums[left] % 2 == 0)
+>         left++;                                            (left pe pehle se even, theek)
+>     else
+>         right--;                                           (right pe pehle se odd, theek)
+> }
 > ```
 
 ### ▸ SORT ARRAY BY PARITY (LC-905)
@@ -1874,9 +2027,18 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: s[i] == t[j] pe dono aage, warna sirf j aage; ant me i ne poori s paar ki to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Saancha (tera hi code), Is Subsequence (LC-392):
 > ```
-> is subseq     if (s[i] == t[j]) { i++; j++; } else j++;        return i >= s.size();
+> int i = 0, j = 0;                                  (i = s pe, j = t pe)
+> while (i < s.size() && j < t.size()) {
+>     if (s[i] == t[j]) {
+>         i++;
+>         j++;
+>     }
+>     else
+>         j++;
+> }
+> return i >= s.size();                              (s poori paar = mili)
 > ```
 
 ### ▸ IS SUBSEQUENCE (LC-392)
@@ -1997,11 +2159,23 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: jo deewar chhoti (height[left] <= height[right]) usi taraf faisla; leftMax bada to paani jodo, warna leftMax badlo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Saancha (tera hi code), Trapping Rain Water (LC-42):
 > ```
-> trapping      if (height[left] <= height[right]) {              (DEEWAR pe faisla)
->                   if (leftMax > height[left]) ans += leftMax - height[left];
->                   else leftMax = height[left];   left++; }
+> int left = 0, right = n - 1;
+> int leftMax = 0, rightMax = 0, ans = 0;
+> while (left < right) {
+>     if (height[left] <= height[right]) {           (chhoti DEEWAR pe faisla)
+>         if (leftMax > height[left])
+>             ans += leftMax - height[left];         (paani jodo)
+>         else
+>             leftMax = height[left];                (nayi unchi deewar)
+>         left++;
+>     }
+>     else {
+>         ... yahi right taraf, rightMax ke saath ...
+>         right--;
+>     }
+> }
 > ```
 
 ### ▸ TRAPPING RAIN WATER (LC-42)
@@ -2094,16 +2268,12 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 >
 > </details>
 
-<details><summary>kyun SAFE + MILNE KI JAGAH (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **kyun SAFE:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakki khadi hai,
 > to had isi chhoti taraf ke max se tay hoti.
 >
 > **★ MILNE KI JAGAH:** dono pointer jahan milte, wo cell kabhi process nahi hota. Deewar dekh ke chalne se
 > badi deewar apni jagah rukti -> dono SABSE UNCHI deewar pe milte, jahan paani hota hi nahi.
-
-</details>
 
 <details><summary>purana galat code (24-Sep theek kiya) (dry run ke baad khol)</summary>
 
@@ -2117,13 +2287,11 @@ max abhi current deewar ko shaamil kiye bina -> milne ki jagah galat -> ek khamb
 
 </details>
 
-<details><summary>bar ke upar paani ka formula (dry run ke baad khol)</summary>
+**Bar ke upar paani ka formula**
 
 > [!IMPORTANT]
 > bar i ke upar paani = min(leftMax[i], rightMax[i]) - height[i]   (min: chhoti side se bah jaata)
 > O(n) space wala: leftMax[] aage se, rightMax[] peeche se, ans += min(..) - height[i]
-
-</details>
 
 **CODE**
 ```cpp
@@ -2198,10 +2366,19 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: har i pe do baar solve (odd ek mid, even do mid), aur jab tak dono taraf same tab tak bahar phailo, har baar count++.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Saancha (tera hi code), Palindromic Substrings (LC-647):
 > ```
-> palindromic   solve(i, i, s, count);   solve(i, i + 1, s, count);   (odd ek mid, even do mid)
->               while (i >= 0 && j < s.size() && s[i] == s[j]) { i--; j++; count++; }
+> for (int i = 0; i < s.size(); i++) {
+>     solve(i, i, s, count);                         (odd: ek beech, "aba")
+>     solve(i, i + 1, s, count);                     (even: do beech, "abba")
+> }
+>
+> solve(i, j):
+>     while (i >= 0 && j < s.size() && s[i] == s[j]) {
+>         i--;
+>         j++;
+>         count++;                                   (har baar ek naya palindrome)
+>     }
 > ```
 
 ### ▸ PALINDROMIC SUBSTRINGS (LC-647)
@@ -2237,9 +2414,7 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
         ab, ba, abb, bba nahi. 4 + 1 + 1 = 6.
 ```
 
-<details><summary>SAAR (dry run ke baad khol)</summary>
-
-### misaal "abcba"
+**SAAR: misaal "abcba"**
 
 ```
 ★★ EXAMPLE (yahi yaad -> poora recall):   "abcba"
@@ -2249,8 +2424,6 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
     ^  ^  ^  ^  ^      "abcba"    <- aur phaila (a==a)
     => ek hi center se 3 palindrome mile -> har phailav pe count++
 ```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -2298,13 +2471,9 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 >
 > </details>
 
-<details><summary>ARPAN-LINE (jisse ye derive hua) (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **★ ARPAN-LINE (jisse ye derive hua):** "beech wala khada ho ke dono taraf poochta --
 > 'tum dono same ho? aa jao mere paas'. same hue -> palindrome bana -> phir agli jodi se poochta."
-
-</details>
 
 **CODE**
 ```cpp
