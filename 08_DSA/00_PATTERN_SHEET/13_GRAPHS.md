@@ -946,14 +946,11 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 > Striver ka board:
 >
 >            j = 0       j = m - 1
-> i = 0        X  O  X  X           <- first row  (0, j):      O mila -> DFS
+> i = 0        X  O  X  X
 >              X  O  X  X
 >              X  O  O  X
 >              X  O  X  X
-> i = n - 1    X  X  O  O           <- last row   (n - 1, j):  O mila -> DFS
->              ^        ^
->         first col   last col
->          (i, 0)    (i, m - 1)
+> i = n - 1    X  X  O  O
 >
 > boundary pe O = ek taraf se bahar khula -> kabhi surrounded nahi. Usse connected O bhi nahi.
 >
