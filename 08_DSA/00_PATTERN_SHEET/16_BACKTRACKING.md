@@ -105,7 +105,7 @@
 >              continue;
 >
 >
-> Permutations (LC-46)                               <- kram maayne rakhta: [1,2] aur [2,1] alag
+> Permutations (LC-46)                               <- order maayne rakhta: [1,2] aur [2,1] alag
 >     (A)  if (temp.size() == nums.size())
 >     (B)  for (int i = 0; i < nums.size(); i++) {   (har baar 0 se)
 >              if (used[i])
@@ -135,7 +135,7 @@
 
 Ek array diya hai (sab number alag).
 Iske saare subsets (khaali bhi) lautao.
-Kram kuch bhi chalega.
+Order kuch bhi chalega.
 
 **Example 1**
 ```
@@ -264,7 +264,7 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
         │             │           │             │
       [1,2]          [1]         [2]           [ ]      <- solve(index=2) -> RECORD
 
-kram:  push 1 -> push 2 -> [1,2] record -> pop 2 -> [1] record
+order:  push 1 -> push 2 -> [1,2] record -> pop 2 -> [1] record
        -> pop 1 -> push 2 -> [2] record -> pop 2 -> [] record
 ans = [1,2], [1], [2], []
 ```
@@ -295,7 +295,7 @@ Isliye loop me doosri solve nahi likhte. Dono se wahi 8 subset.
 
 Do number n aur k diye hain.
 1 se n tak ke numbers me se k number chunne ke saare tareeke lautao.
-Kram matter nahi karta, [1,2] aur [2,1] ek hi hain.
+Order matter nahi karta, [1,2] aur [2,1] ek hi hain.
 
 **Example 1**
 ```
@@ -483,7 +483,7 @@ upar COMBINATIONS ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (number kitni bhi baar le sakte, kram badla to naya nahi)
+> **▸ COPY PE LIKH** (number kitni bhi baar le sakte, order badla to naya nahi)
 >
 > ```
 > candidates :  2   3   6   7        target = 7
@@ -520,7 +520,7 @@ upar COMBINATIONS ka bhai.
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> recurse me `i + 1` (2 dobara nahi, [2,2,3] chhoota) · `target < 0` prune neeche (bekaar gehra)
+> recurse me `i + 1` (2 dobara nahi, [2,2,3] chhoota) · `target < 0` prune neeche (bekaar deep)
 >
 > </details>
 
@@ -906,7 +906,7 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 **SAWAAL**
 
 Ek array diya hai (sab number alag).
-In numbers ko jitne alag-alag kram me laga sakte ho, wo saare kram (permutations) lautao.
+In numbers ko jitne alag-alag order me laga sakte ho, wo saare order (permutations) lautao.
 
 **Example 1**
 ```
@@ -922,14 +922,14 @@ Kyun:   pehli jagah koi bhi 3 me se, doosri pe bache 2 me se, teesri pe bacha 1.
 ```
 Input:  nums = [0,1]
 Output: [[0,1],[1,0]]
-Kyun:   0 pehle ya 1 pehle: 2 x 1 = 2 kram.
+Kyun:   0 pehle ya 1 pehle: 2 x 1 = 2 order.
 ```
 
 **Example 3**
 ```
 Input:  nums = [1]
 Output: [[1]]
-Kyun:   ek hi number, ek hi kram.
+Kyun:   ek hi number, ek hi order.
 ```
 
 <details><summary>TASVEER (permutations e.g.) (dry run ke baad khol)</summary>
@@ -942,7 +942,7 @@ jagah1    jagah2    jagah3
       ->    3   ->    1       [2,3,1]
   3   ->    1   ->    2       [3,1,2]
       ->    2   ->    1       [3,2,1]
-Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Kram badla = naya jawab.
+Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Order badla = naya jawab.
 ```
 
 </details>
@@ -962,7 +962,7 @@ upar SUBSETS ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (kram badla = naya jawab: [1,2,3] aur [2,1,3] alag)
+> **▸ COPY PE LIKH** (order badla = naya jawab: [1,2,3] aur [2,1,3] alag)
 >
 > ```
 > nums :  1   2   3
@@ -990,7 +990,7 @@ upar SUBSETS ka bhai.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **loop 0 se** (index se nahi): kram matter, peeche wala bhi kisi jagah aa sakta.
+> - **loop 0 se** (index se nahi): order matter, peeche wala bhi kisi jagah aa sakta.
 > - **`if (used[i]) continue;`** jo le chuke wo skip.
 > - **un-choose DONO:** `temp.pop_back()` aur `used[i] = false`.
 > - base: `temp.size() == nums.size()` -> record.
@@ -1056,14 +1056,14 @@ Kyun:   a | a | b  -> a, a, b teeno palindrome     -> chalega
 ```
 Input:  s = "a"
 Output: [["a"]]
-Kyun:   ek akshar, khud palindrome. Ek hi tareeka.
+Kyun:   ek character, khud palindrome. Ek hi tareeka.
 ```
 
 **Example 3**
 ```
 Input:  s = "aaa"
 Output: [["a","a","a"],["a","aa"],["aa","a"],["aaa"]]
-Kyun:   sab akshar same, to har tukda palindrome. Jaise bhi kaato chalega:
+Kyun:   sab character same, to har tukda palindrome. Jaise bhi kaato chalega:
         a|a|a,  a|aa,  aa|a,  aaa = 4 tareeke.
 ```
 
@@ -1071,7 +1071,7 @@ Kyun:   sab akshar same, to har tukda palindrome. Jaise bhi kaato chalega:
 ```
 Input:  s = "abbab"
 Output: 4 tareeke: [a,b,b,a,b], [a,bb,a,b], [a,b,bab], [abba,b]
-Kyun:   palindrome tukde: har akela akshar, "bb", "bab", "abba".
+Kyun:   palindrome tukde: har akela character, "bb", "bab", "abba".
         "ab", "bba", "abbab" palindrome nahi, un pe tukda nahi banta.
 ```
 
@@ -1208,7 +1208,7 @@ vector<vector<string>> partition(string s)
 
 **SAWAAL**
 
-Aksharon ki ek grid aur ek word diya hai.
+Characters ki ek grid aur ek word diya hai.
 Kya grid me paas-paas wale cells (upar, neeche, right, left) se chalte hue ye word ban sakta hai?
 Ek cell ek hi baar use hoga. true ya false lautao.
 
@@ -1289,7 +1289,7 @@ Kyun:   ek hi cell "a", word bhi "a".
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **ek `if`:** bahar / `vis` / akshar na mile -> `false`. Phir **mark**, `index++`, 4 calls `||` se.
+> - **ek `if`:** bahar / `vis` / character na mile -> `false`. Phir **mark**, `index++`, 4 calls `||` se.
 > - **fail pe `vis[i][j] = false`** (un-mark). Row B A A, word "AAB": beech wale A ka fail raasta marked chhoda to aakhri A se chalte waqt beech wala A nahi le paate.
 > - **ant me `return index == word.size()`:** D pe index 6 = lambai -> true.
 > - **bahar ka loop:** true mila to `return true`; fail pe loop jaari. Board CAA / AAA / BCD, "AAB": (0,1) wala A fail, par (1,1) -> (1,0) -> (2,0) bacha tha. **`false` sirf saare start ke BAAD** ("Z" jaisa word ho hi nahi).
@@ -1412,7 +1412,7 @@ Kyun:   ek jodi: "()" sahi, ")(" galat.
 ```
 Input:  n = 3
 Output: ["((()))","(()())","(())()","()(())","()()()"]
-Kyun:   3 '(' aur 3 ')' ke jitne kram me ')' kabhi '(' se aage nahi nikalta, wo yahi 5 hain.
+Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo yahi 5 hain.
 ```
 
 > [!TIP]
@@ -1521,10 +1521,10 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): LETTER COMBINATIONS, is ANK ke saare akshar pe for ──
+#### ── AKELA SAWAAL (koi parivaar nahi): LETTER COMBINATIONS, is DIGIT ke saare character pe for ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: har level = ek ANK, for loop us ank ke saare akshar pe, neeche `index + 1` (agla ank).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: har level = ek DIGIT, for loop us digit ke saare character pe, neeche `index + 1` (agla digit).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Letter Combinations of a Phone Number (LC-17)
@@ -1540,16 +1540,16 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 
 **SAWAAL**
 
-2 se 9 tak ke ankon ki ek string di hai.
-Phone keypad pe har ank ke kuch akshar hote hain (2 = abc, 3 = def ...).
-In ankon se banne wale saare shabd lautao.
+2 se 9 tak ke digits ki ek string di hai.
+Phone keypad pe har digit ke kuch character hote hain (2 = abc, 3 = def ...).
+In digits se banne wale saare shabd lautao.
 Khaali string pe khaali list.
 
 **Example 1**
 ```
 Input:  digits = "23"
 Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
-Kyun:   2 = abc, 3 = def. Pehla akshar 2 se, doosra 3 se:
+Kyun:   2 = abc, 3 = def. Pehla character 2 se, doosra 3 se:
         a -> ad ae af     b -> bd be bf     c -> cd ce cf
         3 x 3 = 9 shabd.
 ```
@@ -1558,14 +1558,14 @@ Kyun:   2 = abc, 3 = def. Pehla akshar 2 se, doosra 3 se:
 ```
 Input:  digits = ""
 Output: []
-Kyun:   koi ank nahi, to koi shabd nahi: khaali list.
+Kyun:   koi digit nahi, to koi shabd nahi: khaali list.
 ```
 
 **Example 3**
 ```
 Input:  digits = "2"
 Output: ["a","b","c"]
-Kyun:   sirf 2 = abc, har akshar ek shabd.
+Kyun:   sirf 2 = abc, har character ek shabd.
 ```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
@@ -1573,7 +1573,7 @@ Kyun:   sirf 2 = abc, har akshar ek shabd.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (har ank se uska ek akshar, kram se jodo)
+> **▸ COPY PE LIKH** (har digit se uska ek character, order se jodo)
 >
 > ```
 > digits = "23"       keypad:  2 = "abc"   3 = "def"
@@ -1585,7 +1585,7 @@ Kyun:   sirf 2 = abc, har akshar ek shabd.
 > 9:  ad  ae  af  bd  be  bf  cd  ce  cf
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (ped bana: upar teer = index, kaunsa ANK; neeche teer = i, us ank ka kaunsa AKSHAR)
+> **▸ CODE KI TARAH CHAL** (ped bana: upar teer = index, kaunsa DIGIT; neeche teer = i, us digit ka kaunsa CHARACTER)
 >
 > ```
 > KADAM 1     index = 0
@@ -1593,7 +1593,7 @@ Kyun:   sirf 2 = abc, har akshar ek shabd.
 >     digits:     "2   3"
 >     str = "abc",  i:  a   b   c          temp = ""
 >                      /    |    \
->                   "a"    "b"    "c"       (har akshar ek daal)
+>                   "a"    "b"    "c"       (har character ek daal)
 >                    |
 >              "a" ke neeche:  solve(index + 1)
 >
@@ -1604,20 +1604,20 @@ Kyun:   sirf 2 = abc, har akshar ek shabd.
 >                      /    |    \
 >                   "ad"   "ae"   "af"
 >
-> KADAM 3     index = 2  =  digits ki LAMBAI (ank '2' nahi, ginti)
+> KADAM 3     index = 2  =  digits ki LAMBAI (digit '2' nahi, ginti)
 >                   ->  "ad" ans me.  phir pop, "ae", "af" ...
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
-> 1. "a" pakad liya. Agla akshar "abc" ka b se aana chahiye, ya '3' ke "def" se?
+> 1. "a" pakad liya. Agla character "abc" ka b se aana chahiye, ya '3' ke "def" se?
 > 2. Neeche jaate waqt `solve(i + 1)` ya `solve(index + 1)`? Kyun?
 > 3. digits = "" ho to solve(index 0) pe index 0 = lambai 0, seedha record "" -> ans `[""]`. Sawaal kya maangta hai, khaali digits ka kya alag karoge?
 > 4. ans kahan banaoge ki function do baar bulaane pe pichhla jawab na jude?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **i = isi ank ke akshar** (for loop, "abc" ke andar ghoomta). **index = agla ANK.** `i + 1` = isi "abc" ka agla = GALAT; `index + 1` = agla ank '3'.
-> - **har call:** `string str = mp[digits[index]]`, har akshar ki ek daal: push -> `solve(index + 1)` -> pop.
+> - **i = isi digit ke character** (for loop, "abc" ke andar ghoomta). **index = agla DIGIT.** `i + 1` = isi "abc" ka agla = GALAT; `index + 1` = agla digit '3'.
+> - **har call:** `string str = mp[digits[index]]`, har character ki ek daal: push -> `solve(index + 1)` -> pop.
 > - **base `index >= digits.size()`** -> record.
 > - **`digits` khaali -> khaali list** pehle hi lautao; **`ans` function ke andar** banao (global nahi).
 >
@@ -1633,15 +1633,15 @@ Kyun:   sirf 2 = abc, har akshar ek shabd.
 ```cpp
 void solve(int index, string &temp, unordered_map<char, string> &mp, vector<string> &ans,
            string &digits) {
-    if (index >= digits.size()) {           // saare ank ho gaye
+    if (index >= digits.size()) {           // saare digit ho gaye
         ans.push_back(temp);
         return;
     }
-    string str = mp[digits[index]];         // is ank ke akshar
-    for (int i = 0; i < str.size(); i++) {  // har akshar ek alag branch
+    string str = mp[digits[index]];         // is digit ke character
+    for (int i = 0; i < str.size(); i++) {  // har character ek alag branch
         temp.push_back(str[i]);             // choose
-        solve(index + 1, temp, mp, ans, digits);   // explore (agla ank)
-        temp.pop_back();                    // un-choose: agle akshar se pehle path saaf
+        solve(index + 1, temp, mp, ans, digits);   // explore (agla digit)
+        temp.pop_back();                    // un-choose: agle character se pehle path saaf
     }
 }
 
