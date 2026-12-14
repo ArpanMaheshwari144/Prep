@@ -9,7 +9,7 @@
 >
 > **Yaad hai?** 5-Dec tune khud kaha tha: "jo bole brute se min window ka code nikla, wo jhooth." Minus-plus, while, exit, ye sab pattern se aate hain, isliye dhaancha yaad rakh.
 
-**Is file ke upar:** KAB · IF ya WHILE · ek dhaancha · 2 type · kab NAHI · map me erase
+**Is file ke upar:** KAB · IF ya WHILE (RUK) · ek dhaancha · kab NAHI
 
 <br>
 
@@ -18,12 +18,25 @@
 
 ### IF ya WHILE?
 
-> [!IMPORTANT]
-> **IF vs WHILE (ye confusion CLEAR kar) -> SAWAAL: "window ka SIZE fix hai, ya condition pe depend?"**
+> [!TIP]
+> **Arpan bhai, RUK. IF vs WHILE (ye confusion CLEAR kar) -> SAWAAL: "window ka SIZE fix hai, ya condition pe depend?"**
+>
+> ```
+> IF     nums = [2,1,5], k = 2 :   [2 1] 5   ->   2 [1 5]                  ek andar, EK bahar. bas.
+> WHILE  s = "abba", j = 2     :   [a b b]   ->   a [b b]   ->   a b [b]   ek andar, DO bahar (a, phir purana b)
+> ```
 >
 > · SIZE fix (koi number diya: k-elements ya p.length()) -> IF (ek add, ek remove, size wahi rehta).   [Max-Sum-of-K · Anagram]
 >
 > · SIZE condition pe (sum/distinct/repeat/product) -> WHILE (jab tak invalid, ek se zyada nikal sakte).  [baaki sab]
+>
+> **Aasaan shabdon me:** size TAY hai to har kadam EK aaya, EK gaya -> ek `if` kaafi. Size tay nahi to ek naya aane pe pata nahi kitne nikaalne padenge -> `while`. Sawaal khud bata deta hai, ratna nahi.
+>
+> | Is file me | andar | `ans` kahan |
+> |---|---|---|
+> | Fixed Size K · Max Points from Cards · Contains Duplicate II · Find All Anagrams · Permutation in String | **IF** | if ke andar |
+> | LAMBA WALE (saaton) · Subarray Product Less Than K | **WHILE** (kharab hai tab tak nikaalo) | while ke BAAD |
+> | Minimum Size Subarray Sum · Minimum Window Substring | **WHILE** (theek hai tab tak nikaalo) | while ke ANDAR |
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
@@ -37,9 +50,9 @@
 
 ### ONE SKELETON (fixed + variable DONO isi pe -- ye poora khel)
 
-```
- [track] · [INVALID kab -> shrink] · [ans]
+[track] · [INVALID kab -> shrink] · [ans]
 
+```
     i = 0, j = 0
     while (j < n):                     // EXPAND (j HAMESHA aage). [for(j..) == while(j<n){..;j++} -- SAME]
         arr[j] window me ADD           (tracker update: sum / map / zeros / product)
@@ -47,28 +60,9 @@
             arr[i] REMOVE (tracker update);  i++
         ans UPDATE
         j++
-    -> sirf 2 cheez badalti: (1) inner IF (fixed, ek remove) ya WHILE (variable, jab tak invalid)
-                             (2) "WINDOW BAD" kya + kya track. baaki dhaancha har baar SAME.
 ```
 
-> [!TIP]
-> **Arpan bhai, RUK. Ye padh.**
->
-> **KEY:** shrink ke BAAD window HAMESHA valid -> ans UNCONDITIONAL (koi if(==k) nahi).
->
-> **LENGTH ya COUNT:** length -> max(ans, j-i+1) · subarray COUNT -> count += (j-i+1) (window size).
->
-> **Aasaan shabdon me:** shrink ke BAAD window HAMESHA valid, isliye ans bina kisi if ke (koi `if (== k)` nahi). Length -> `max(ans, j - i + 1)` · subarray COUNT -> `count += (j - i + 1)`.
-
 **KYA TRACK:** sum · freq-map (distinct=map.size / char-count) · zeros-count · product · maxFreq.
-
-### 2 TYPE
-
-- **(a) FIXED window** -> size k DIYA hai. i/j pointer: `sum += nums[j]`; jab `(j-i+1) >= k` -> track + left hatao (`sum -= nums[i], i++`).
-- **(b) VARIABLE window** -> size condition se. TEMPLATE:
-  - `for j in arr`: window me arr[j] add (update tracker)
-  - `while (INVALID)`: left[i] hatao (tracker update), i++
-  - ans update (length = `j-i+1`, ya count += `j-i+1`)
 
 ### Kab NAHI, aur ek edge
 
@@ -81,16 +75,6 @@
 >
 > **KAB NAHI:** variable window jisme SUM pe shrink ho (sum > k pe chhota karo), aur numbers NEGATIVE hon -> sum ghat jaata,
 > "bada ho gaya, chhota karo" wala faisla toot jaata -> wahan prefix + map. Fixed size window negative ke saath bhi chalti.
->
-> </details>
-
-> [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - shrink me ginti 0 ho jaaye to map me us key ka kya: fruits = [1,2,3], zyada se zyada 2 alag type. mp ka column bana, dry run kar: j = 2 pe left se 1 nikla, mp me 1 ki ginti kitni bachi? ab mp.size() kitna dikhata, aur window me asal me kitne alag type? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> ★ EDGE (variable window): shrink me count 0 ho jaaye to map se ERASE karo, warna map.size() jhooth bolega.
 >
 > </details>
 
@@ -166,6 +150,13 @@
 > ```
 >
 > Yaad aaya? Exactly K ko seedha kyun nahi gin sakte, `atMost(k) - atMost(k - 1)` kyun?
+
+> [!TIP]
+> **Arpan bhai, RUK. Ye padh (LAMBA WALE parivaar ki chaabi).**
+>
+> **KEY:** shrink ke BAAD window HAMESHA valid -> ans UNCONDITIONAL (koi if(==k) nahi).
+>
+> **LENGTH ya COUNT:** length -> max(ans, j-i+1) · subarray COUNT -> count += (j-i+1) (window size).
 
 ### ▸ LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (LC-3)
 
