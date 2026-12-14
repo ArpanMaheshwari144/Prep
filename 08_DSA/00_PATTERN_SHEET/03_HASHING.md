@@ -29,9 +29,9 @@
     for x in arr:
         CHECK pehle                    // map me complement/seen/count hai? -> ans use/count
         UPDATE baad                    // map me x daalo / count++ (warna x KHUD se match kar leta)
-    // har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output ·
-    // longest-consec = set-membership. ye skeleton sirf "seen/complement/count" family ke liye.
 ```
+
+Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output · longest-consec = set-membership. Ye skeleton sirf "seen / complement / count" family ke liye.
 
 
 
