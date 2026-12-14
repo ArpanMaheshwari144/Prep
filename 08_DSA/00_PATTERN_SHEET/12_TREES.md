@@ -71,12 +71,13 @@
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: teeno ek hi recursion, sirf VISIT ki jagah badli.**
-> Saancha (tera hi code):
+> Khaas lines, Preorder / Inorder / Postorder (LC-144 / 94 / 145), `res.push_back(root->val)` kahan:
 > ```
-> pre    if (!root) return;   res.push_back(root->val);   left;   right;
-> in     if (!root) return;   left;   res.push_back(root->val);   right;
-> post   if (!root) return;   left;   right;   res.push_back(root->val);
+> pre     PEHLE   ->  push,  left,  right
+> in      BEECH   ->  left,  push,  right
+> post    BAAD    ->  left,  right, push
 > ```
+> Copy pe likh: `1, 2, 3` (1 upar, 2 left, 3 right). Teeno order me kya chhapa?
 
 ### ▸ 3 DFS TRAVERSALS (LC-144 / 94 / 145)
 
@@ -212,10 +213,11 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: left ki height, right ki height, apni = 1 + dono me bada.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega. Aage Diameter, Max Path Sum, Balanced isi code me EK line jod ke bante hain.
-> Saancha (tera hi code):
+> Khaas lines, Maximum Depth of Binary Tree (LC-104):
 > ```
-> max depth  int left = maxDepth(root->left);   int right = maxDepth(root->right);
->            return 1 + max(left, right);
+> int left = maxDepth(root->left);
+> int right = maxDepth(root->right);
+> return 1 + max(left, right);
 > ```
 
 ### ▸ MAX DEPTH (LC-104)
@@ -331,9 +333,11 @@ int maxDepth(TreeNode *root) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono taraf neeche jao, phir apne do bachche aapas me badlo (pointer swap).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Invert Binary Tree (LC-226):
 > ```
-> invert     invertTree(root->left);   invertTree(root->right);   swap(root->left, root->right);
+> invertTree(root->left);
+> invertTree(root->right);
+> swap(root->left, root->right);
 > ```
 
 ### ▸ INVERT TREE (LC-226)
@@ -454,18 +458,36 @@ TreeNode *invertTree(TreeNode *root) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: RECURSE + COMBINE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Same Tree -> Subtree of Another Tree -> Symmetric Tree.**
-> Saancha (tera hi code):
-> ```
-> same tree  return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Same Tree (LC-100) -> Subtree of Another Tree (LC-572) -> Symmetric Tree (LC-101).**
 >
-> subtree    if (isIdentical(root, subRoot))  return true;   (isIdentical = SAME TREE ka hi code)
->            return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
->
-> symmetric  return isSameTree(p->left, q->right) && isSameTree(p->right, q->left);
->            return isSameTree(root->left, root->right);
+> Dhaancha = Same Tree (tera hi code):
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> if (p == NULL && q == NULL)
+>     return true;
+> if (p == NULL && q != NULL)                        (ek khaali, ek nahi)
+>     return false;
+> if (p != NULL && q == NULL)
+>     return false;
+> if (p->val != q->val)
+>     return false;
+> else if (p->val == q->val)
+>     return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
+> ```
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Subtree of Another Tree (LC-572)                   <- har node pe upar wala Same Tree chalao
+>     if (isIdentical(root, subRoot))                (isIdentical = Same Tree ka hi code)
+>         return true;
+>     return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
+>
+>
+> Symmetric Tree (LC-101)                            <- Same Tree hi, bas TEDHA milao
+>     return isSameTree(p->left, q->right) && isSameTree(p->right, q->left);
+>     shuru:  isSameTree(root->left, root->right);
+> ```
+>
+> Copy pe likh: `1, 2, 2, 3, 4, 4, 3`. Same Tree jaisa milaya to kahan toota? Tedha milaya to?
 
 ### ▸ SAME TREE (LC-100)
 
@@ -860,21 +882,41 @@ bool isSymmetric(TreeNode *root) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: RETURN ONE + TRACK ANOTHER  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Diameter -> Max Path Sum -> Balanced Tree (teeno = upar MAX DEPTH ka code + ek line).**
-> Saancha (tera hi code):
-> ```
-> diameter      maxDia = max(maxDia, left + right);   return 1 + max(left, right);
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Diameter of Binary Tree (LC-543) -> Binary Tree Maximum Path Sum (LC-124) -> Balanced Binary Tree (LC-110).** Teeno = upar MAX DEPTH ka code + ek line.
 >
-> max path sum  int left = max(0, maxDepth(root->left, maxSum));
->               int right = max(0, maxDepth(root->right, maxSum));
->               maxSum = max(maxSum, root->val + left + right);
->               return root->val + max(left, right);
->
-> balanced      if (left == -1)  return -1;   if (right == -1)  return -1;
->               if (abs(left - right) > 1)  return -1;
->               int result = 1 + max(left, right);
+> Dhaancha = Max Depth (upar wala):
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> if (!root)
+>     return 0;
+> int left = height(root->left);
+> int right = height(root->right);
+>                                                    <- yahan ek line
+> return 1 + max(left, right);                       (upar ko HEIGHT bhejo)
+> ```
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Diameter of Binary Tree (LC-543)
+>     maxDia = max(maxDia, left + right);            (lakeerein: dono taraf jodo, + 1 NAHI)
+>
+>
+> Binary Tree Maximum Path Sum (LC-124)              <- Diameter hi, height ki jagah SUM
+>     int left = max(0, maxDepth(root->left, maxSum));      (minus wali daal mat lo)
+>     int right = max(0, maxDepth(root->right, maxSum));
+>     maxSum = max(maxSum, root->val + left + right);
+>     return root->val + max(left, right);           (upar sirf EK taraf jaa sakta)
+>
+>
+> Balanced Binary Tree (LC-110)                      <- -1 = "toota hua"
+>     if (left == -1)
+>         return -1;
+>     if (right == -1)
+>         return -1;
+>     if (abs(left - right) > 1)
+>         return -1;
+> ```
+>
+> Copy pe likh: `-10, 9, 20, null, null, 15, 7` pe Max Path Sum. 20 wale node pe maxSum kya bana, aur upar kya gaya?
 
 ### ▸ DIAMETER (LC-543)
 
@@ -1079,7 +1121,7 @@ Output: 2
 Kyun:   2 ka left bachcha -1. [2] akela = 2, [2,-1] = 1. -1 lena ghaata, isliye 2.
 ```
 
-<details><summary>DIAMETER vs MAX PATH SUM (line-by-line) (dry run ke baad khol)</summary>
+**DIAMETER vs MAX PATH SUM (line-by-line):**
 
 ```
 DIAMETER (upar)                      MAX PATH SUM
@@ -1090,9 +1132,7 @@ maxDia = max(maxDia, left+right)     maxSum = max(maxSum, left + root->val + rig
 return 1 + max(left,right)           return root->val + max(left,right)           <- val, 1 nahi
 ```
 
-</details>
-
-<details><summary>VISUAL (junction) (dry run ke baad khol)</summary>
+**Chauraha (junction):**
 
 ```
          root
@@ -1100,8 +1140,6 @@ return 1 + max(left,right)           return root->val + max(left,right)         
     Lgain    Rgain      parent ko : root + max(L,R)   [EK sadak hi upar ja sakti]
                         answer me : L + root + R      [junction pe DONO sadak, upar nahi]
 ```
-
-</details>
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -1366,12 +1404,14 @@ bool isBalanced(TreeNode *root) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: preorder ka agla = root, inorder me uska index (map) = pivot, pivot ke left wale left subtree, right wale right.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Construct Binary Tree from Preorder and Inorder Traversal (LC-105):
 > ```
-> build tree    int pivot = mp[preorder[rootIndex]];   rootIndex++;
->               newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);
->               newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);
+> int pivot = mp[preorder[rootIndex]];               (inorder me root kahan)
+> rootIndex++;
+> newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);
+> newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);
 > ```
+> Copy pe likh: preorder `3, 9, 20, 15, 7`, inorder `9, 3, 15, 20, 7`. 3 ka pivot kahan, left me kaun gaya?
 
 ### ▸ BUILD TREE from PREORDER + INORDER (LC-105)
 
@@ -1435,7 +1475,7 @@ DRY-RUN (rootIndex aage badhta, pivot = inorder me root):
 
 </details>
 
-<details><summary>BF (linear scan) vs OPTIMIZE (map) (dry run ke baad khol)</summary>
+**BF (linear scan) vs OPTIMIZE (map):**
 
 ```
 BF (linear scan)  O(n^2)                    OPTIMIZE (map)  O(n) -- sirf jaha badla
@@ -1446,8 +1486,6 @@ solve(int& rootIndex, l, r):
         != preorder[rootIndex]) pivot++;
 buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek baar
 ```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1539,12 +1577,16 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 #### ── AKELA SAWAAL (koi parivaar nahi): search + BUBBLE-UP (jise dhundh rahe wo mila -> UPAR return; DONO taraf se mila = answer) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: mila to UPAR bhejo.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: mila to UPAR bhejo; dono taraf se mila = wahi jawab.**
+> Khaas lines, Lowest Common Ancestor of a Binary Tree (LC-236):
 > ```
-> LCA   if (!root) return NULL;   if (root == p || root == q) return root;
->       left = LCA(root->left, p, q);   right = LCA(root->right, p, q);
->       if (left == NULL) return right;   else if (right == NULL) return left;   return root;
+> if (root == p || root == q)
+>     return root;                                   (mila, upar bhejo)
+> if (left == NULL)
+>     return right;
+> else if (right == NULL)
+>     return left;
+> return root;                                       (dono taraf se aaya = ye LCA)
 > ```
 
 ### ▸ LCA -- Lowest Common Ancestor (LC-236)
@@ -1684,12 +1726,13 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 #### ── AKELA SAWAAL (koi parivaar nahi): carry-value DOWN + root-to-LEAF (target ghatao, LEAF pe check, combine = OR) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: target NEECHE le jao, leaf pe check.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: target NEECHE le jao (ghata ke), LEAF pe check.**
+> Khaas lines, Path Sum (LC-112):
 > ```
-> path sum   if (!root) return false;
->            if (!root->left && !root->right) return root->val == targetSum;
->            return hasPathSum(root->left, targetSum - root->val) || hasPathSum(root->right, targetSum - root->val);
+> if (!root->left && !root->right)
+>     return root->val == targetSum;                 (sirf LEAF pe)
+> return hasPathSum(root->left, targetSum - root->val)
+>     || hasPathSum(root->right, targetSum - root->val);
 > ```
 
 ### ▸ PATH SUM (LC-112)
@@ -1818,21 +1861,52 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BFS / LEVEL ORDER  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Level Order -> Right Side View -> Zigzag Level Order -> Minimum Depth.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Binary Tree Level Order Traversal (LC-102) -> Binary Tree Right Side View (LC-199) -> Binary Tree Zigzag Level Order Traversal (LC-103) -> Minimum Depth of Binary Tree (LC-111).**
+>
+> BFS dhaancha (chaaron me same, tera hi code):
 > ```
-> sabka       int sz = q.size();   for (int i = 0; i < sz; i++)   TreeNode *curr = q.front();   q.pop();
->             if (curr->left != NULL)  q.push(curr->left);   if (curr->right != NULL)  q.push(curr->right);
->
-> level order  temp.push_back(curr->val);   ans.push_back(temp);
->
-> right view   if (i == sz - 1)  ans.push_back(curr->val);
->
-> zigzag       if (levelCounter % 2 != 0)  reverse(begin(temp), end(temp));   levelCounter++;
->
-> min depth    if (!curr->left && !curr->right)  return depth + 1;   depth++;
+> queue<TreeNode *> q;
+> q.push(root);
+> while (!q.empty()) {
+>     int sz = q.size();                             (is level me kitne)
+>     for (int i = 0; i < sz; i++) {
+>         TreeNode *curr = q.front();
+>         q.pop();
+>                                                    <- (A) yahan
+>         if (curr->left != NULL)
+>             q.push(curr->left);
+>         if (curr->right != NULL)
+>             q.push(curr->right);
+>     }
+>                                                    <- (B) yahan
+> }
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab har sawaal me sirf "kya badla", aur kahan baithta:
+> ```
+> Binary Tree Level Order Traversal (LC-102)
+>     (A)  temp.push_back(curr->val);
+>     (B)  ans.push_back(temp);
+>
+>
+> Binary Tree Right Side View (LC-199)
+>     (A)  if (i == sz - 1)
+>              ans.push_back(curr->val);             (level ka AAKHRI)
+>
+>
+> Binary Tree Zigzag Level Order Traversal (LC-103)  <- Level Order hi, bas (B) pe
+>     (B)  if (levelCounter % 2 != 0)
+>              reverse(begin(temp), end(temp));
+>          levelCounter++;
+>
+>
+> Minimum Depth of Binary Tree (LC-111)
+>     (A)  if (!curr->left && !curr->right)
+>              return depth + 1;                     (pehla LEAF = sabse paas)
+>     (B)  depth++;
+> ```
+>
+> Copy pe likh: `3, 9, 20, null, null, 15, 7` ka ped. Har level pe sz kitna, aur right view me kaun aaya?
 
 ### ▸ LEVEL ORDER (LC-102)
 
@@ -2421,10 +2495,12 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder (left, root, right) apne aap sorted aata hai, usme k-1 index.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Kth Smallest Element in a BST (LC-230):
 > ```
-> kth smallest  inorder(root->left, res);   res.push_back(root->val);   inorder(root->right, res);
->               return ans[k - 1];
+> inorder(root->left, res);
+> res.push_back(root->val);                          (BEECH me = sorted)
+> inorder(root->right, res);
+> return ans[k - 1];
 > ```
 
 ### ▸ KTH SMALLEST IN BST (LC-230)
@@ -2556,12 +2632,14 @@ int kthSmallest(TreeNode *root, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: har node ko ek range (mini, maxi) milti, left me jaate maxi = root, right me jaate mini = root.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Validate Binary Search Tree (LC-98):
 > ```
-> validate      if (root->val <= mini || root->val >= maxi)  return false;
->               bool left = solve(root->left, mini, root->val);
->               bool right = solve(root->right, root->val, maxi);
+> if (root->val <= mini || root->val >= maxi)
+>     return false;
+> bool left = solve(root->left, mini, root->val);    (left me jaate: maxi = root)
+> bool right = solve(root->right, root->val, maxi);  (right me jaate: mini = root)
 > ```
+> Copy pe likh: `5, 4, 6, null, null, 3, 7`. 3 ko kya range mili, aur wo kyun phisla?
 
 ### ▸ VALIDATE BST (LC-98)
 
