@@ -25,17 +25,29 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ROW / COL KE DO ARRAY (2 pass)  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Set Matrix Zeroes -> Count Servers That Communicate.**
-> (pass-1 me har row / col ka hisaab do array me, pass-2 me usse faisla)
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Set Matrix Zeroes (LC-73) -> Count Servers That Communicate (LC-1267).**
+>
+> Dhaancha (dono me same, tera hi code): DO pass. Pass-1 me har row / col ka hisaab do array me, pass-2 me usse faisla.
 > ```
-> set zeroes     if (matrix[i][j] == 0) { zeroRow[i] = 0; zeroCol[j] = 0; }   ...
->                if (zeroRow[i] == 0 || zeroCol[j] == 0) matrix[i][j] = 0;
-> count servers  if (grid[i][j] == 1) { rowCount[i]++; colCount[j]++; }   ...
->                if (grid[i][j] == 1 && (rowCount[i] > 1 || colCount[j] > 1)) count++;
->                <- upar wala, MARK ki jagah COUNT
+> Set Matrix Zeroes (LC-73)
+>     pass-1:  if (matrix[i][j] == 0) {
+>                  zeroRow[i] = 0;
+>                  zeroCol[j] = 0;
+>              }
+>     pass-2:  if (zeroRow[i] == 0 || zeroCol[j] == 0)
+>                  matrix[i][j] = 0;
+>
+>
+> Count Servers That Communicate (LC-1267)           <- upar wala, bas NISHAAN ki jagah GINTI
+>     pass-1:  if (grid[i][j] == 1) {
+>                  rowCount[i]++;
+>                  colCount[j]++;
+>              }
+>     pass-2:  if (grid[i][j] == 1 && (rowCount[i] > 1 || colCount[j] > 1))
+>                  count++;                          (> 1: khud ke alawa koi aur bhi)
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Yaad aaya? Ek hi pass me seedha `matrix[i][j] = 0` kar diya to kya bigadta?
 
 ### ▸ SET MATRIX ZEROES (LC-73)
 
@@ -262,12 +274,8 @@ upar SET MATRIX ZEROES ka bhai.
 >
 > </details>
 
-<details><summary>Aur test examples (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> [[1,0],[1,1]] -> 3  ·  [[1,0],[0,1]] -> 0
-
-</details>
+> **Aur test examples:** [[1,0],[1,1]] -> 3  ·  [[1,0],[0,1]] -> 0
 
 <details><summary>SAAR: DRY-RUN [[1,0],[1,1]] (dry run ke baad khol)</summary>
 
@@ -319,12 +327,16 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: chaar deewar.**
-> Saancha (tera hi code):
+> Khaas lines, Spiral Matrix (LC-54):
 > ```
-> spiral   while (top <= bottom && left <= right) {
->              top row L->R;   top++;     right col T->B;   right--;
->              if (top <= bottom) bottom row R->L;   bottom--;
->              if (left <= right) left col B->T;     left++; }
+> while (top <= bottom && left <= right) {
+>     top row     left -> right,   top++;
+>     right col   top -> bottom,   right--;
+>     if (top <= bottom)    bottom row  right -> left;          (guard: ek hi row bachi ho)
+>     bottom--;                                                (if ke BAHAR)
+>     if (left <= right)    left col    bottom -> top;          (guard: ek hi col bachi ho)
+>     left++;                                                  (if ke BAHAR)
+> }
 > ```
 
 ### ▸ SPIRAL MATRIX (LC-54)
@@ -374,7 +386,7 @@ bahar ka gola pehle (1 2 3 6 9 8 7 4), phir andar ka (5)
 
 </details>
 
-<details><summary>SAAR (dry run ke baad khol)</summary>
+**SAAR**
 
 ```
 PATTERN — har chakkar ke 4 kadam:
@@ -383,8 +395,6 @@ PATTERN — har chakkar ke 4 kadam:
    BOTTOM row  right -> left    phir bottom--   (if top <= bottom)
    LEFT col    bottom -> top    phir left++     (if left <= right)
 ```
-
-</details>
 
 <details><summary>misaal: ek row · ek col (dry run ke baad khol)</summary>
 
@@ -490,9 +500,10 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: transpose.**
-> Saancha (tera hi code):
+> Khaas lines, Transpose Matrix (LC-867):
 > ```
-> transpose   vector<vector<int>> ans(col, vector<int>(row, -1));   ans[i][j] = matrix[j][i];
+> vector<vector<int>> ans(col, vector<int>(row, -1));     (naya: col x row, ulta)
+> ans[i][j] = matrix[j][i];
 > ```
 
 ### ▸ TRANSPOSE MATRIX (LC-867)
