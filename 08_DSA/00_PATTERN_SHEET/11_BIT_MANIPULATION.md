@@ -116,3 +116,122 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
 
 **Milte-julte (mann ho to):** LC-268 Missing Number · LC-389 Find the Difference
 
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): COUNTING BITS, i ke 1 = i / 2 ke 1 (+1 agar odd) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski apni trick: i ko 2 se bhaag do (binary me aakhri bit hata do). Bache hisse ke 1 pehle se pata hain. Odd ho to hata hua bit 1 tha, +1.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines, Counting Bits (LC-338):
+> ```
+> if (i % 2 != 0)
+>     ans[i] = ans[i / 2] + 1;                       (odd: aakhri bit 1 tha)
+> else
+>     ans[i] = ans[i / 2];                           (even: aakhri bit 0 tha)
+> ```
+
+### ▸ COUNTING BITS (LC-338)
+
+**SAWAAL**
+
+Ek number n diya hai.
+0 se n tak har number i ke liye ginno ki i ke binary roop me kitne 1 hain.
+n + 1 lambai ka array lautao.
+
+> [!TIP]
+> **Arpan bhai, RUK. Ye TRICK wala sawaal hai.**
+>
+> Interview me ise khud banane nahi baithna, ye trick yaad honi chahiye:
+> **`ans[i] = ans[i / 2]`, aur i odd ho to `+ 1`.**
+> Kyun: i / 2 = i ke binary ka aakhri bit hata do (110 -> 11). Baaki bits wahi, unke 1 pehle hi gin chuke.
+
+**Example 1**
+```
+Input:  n = 2
+Output: [0,1,1]
+Kyun:   0 = 0 (koi 1 nahi), 1 = 1 (ek), 2 = 10 (ek).
+```
+
+**Example 2**
+```
+Input:  n = 5
+Output: [0,1,1,2,1,2]
+Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
+        1 gino: 0, 1, 1, 2, 1, 2.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (video wala board: har number ka binary, aur kitne 1)
+>
+> ```
+> 1 - 1        6 - 110    -> 2
+> 2 - 10       7 - 111    -> 3
+> 3 - 11       8 - 1000   -> 1
+> 4 - 100      9 - 1001   -> 2
+> 5 - 101     10 - 1010
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 6 = 110 aur 3 = 11    ->  6 ka binary = 3 ka binary + ek 0 peeche
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> 6  even   6 / 2 = 3    ans[3] = 2    ->  ans[6] = 2      (peeche 0 juda, 1 nahi badhe)
+> 9  odd    9 / 2 = 4    ans[4] = 1    ->  ans[9] = ?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. 9 = 1001 aur 4 = 100. 9 ka binary 4 ke binary se kaise bana? Peeche kya juda?
+> 2. 10 = 1010. Kiska binary + kya peeche? ans[10] kitna?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **i / 2 = binary ka aakhri bit hata do.** Even: hata bit 0 tha, to `ans[i] = ans[i / 2]`. Odd: hata bit 1 tha, to `ans[i] = ans[i / 2] + 1`.
+> - 9 = 4 (100) + peeche 1 -> ans[9] = 1 + 1 = 2. 10 = 5 (101) + peeche 0 -> ans[10] = ans[5] = 2.
+> - **ans[0] = 0** se shuru; har i ke liye i / 2 chhota hai, uska jawab pehle ban chuka.
+>
+> </details>
+
+**CODE**
+```cpp
+vector<int> countBits(int n)
+{
+    vector<int> ans(n + 1);
+
+    if (n == 0)
+    {
+        return {0};
+    }
+
+    ans[0] = 0;
+    for (int i = 0; i <= n; i++)
+    {
+        if (i % 2 != 0)
+        {
+            ans[i] = ans[i / 2] + 1;    // odd: aakhri bit 1 tha
+        }
+        else
+        {
+            ans[i] = ans[i / 2];        // even: aakhri bit 0 tha (i / 2 = aakhri bit hata do)
+        }
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-191 Number of 1 Bits · LC-461 Hamming Distance
+
