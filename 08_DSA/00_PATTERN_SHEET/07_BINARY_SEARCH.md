@@ -58,21 +58,49 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BASIC / BOUNDARY  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Binary Search -> Search Insert Position -> First & Last Position -> Lower / Upper Bound -> Time Based Key-Value Store.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Binary Search (LC-704) -> Search Insert Position (LC-35) -> Find First and Last Position (LC-34) -> Lower / Upper Bound (C++ STL) -> Time Based Key-Value Store (LC-981).**
+>
+> Dhaancha = Binary Search (tera hi code):
 > ```
-> binary search   if (nums[mid] == target)   return mid;   return -1;
->
-> search insert   if (nums[mid] == target)   return mid;   return low;
->
-> first & last    ans[0] = mid;   high = mid - 1;
->                 ans[1] = mid;   low = mid + 1;
->
-> lower / upper   (sheet me iska code nahi, C++ STL)
->
-> time map        if (temp[mid].first <= timestamp)   ans = temp[mid].second;   low = mid + 1;
+> int low = 0, high = nums.size() - 1;
+> while (low <= high) {
+>     int mid = low + (high - low) / 2;
+>     if (nums[mid] == target)
+>         return mid;
+>     else if (nums[mid] < target)
+>         low = mid + 1;
+>     else
+>         high = mid - 1;
+> }
+> return -1;
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Search Insert Position (LC-35)                     <- upar wala, bas
+>     return -1  ki jagah  return low;               (na mila to low = baithne ki jagah)
+>
+>
+> Find First and Last Position (LC-34)               <- upar wala DO baar, mila to RUKO MAT
+>     pehla:   mila  ->  ans[0] = mid;   high = mid - 1;     (aur LEFT dhoondho)
+>     doosra:  mila  ->  ans[1] = mid;   low = mid + 1;      (aur RIGHT dhoondho)
+>
+>
+> Lower / Upper Bound (C++ STL)                      <- apna code nahi, STL; neeche UNGLI KI TABLE
+>     lower_bound(v.begin(), v.end(), x) - v.begin()     pehla >= x
+>     upper_bound(v.begin(), v.end(), x) - v.begin()     pehla >  x
+>
+>
+> Time Based Key-Value Store (LC-981)                <- First & Last ka "aakhri", bas == ki jagah <=
+>     if (temp[mid].first <= timestamp) {
+>         ans = temp[mid].second;                    (abhi tak ka sabse naya)
+>         low = mid + 1;                             (aur RIGHT dhoondho)
+>     }
+>     else
+>         high = mid - 1;
+> ```
+>
+> Yaad aaya? Search Insert me na mila to `low` hi kyun lautate, `high` kyun nahi?
 
 ### ▸ BINARY SEARCH (LC-704)
 
@@ -445,7 +473,7 @@ vector<int> searchRange(vector<int> &nums, int target) {
 Sirf SORTED list pe. Andar se BS (log n). Normal BS: "x hai ya nahi"; bound: x na bhi ho to bata deta x kahan baithta.
 C++: `lower_bound(v.begin(), v.end(), x) - v.begin()` · upper_bound same. x se bada koi nahi -> jawab n (kabhi -1 nahi).
 
-<details><summary>UNGLI KI TABLE + purani galti (dry run ke baad khol)</summary>
+**UNGLI KI TABLE**
 
 ```
 UNGLI KI TABLE (ungli kahan rukti + ungli ke left / right kya)
@@ -459,6 +487,8 @@ sawaal me "chhote" -> left -> index seedha     "bade" -> right -> n - index
 [2, 4, 4, 7, 9]:  lower_bound(4) = 1   ->   2 | 4  4  7  9     (left 1 = 4 se chhote)
                   upper_bound(4) = 3   ->   2  4  4 | 7  9     (right 2 = 4 se bade)
 ```
+
+<details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
 
 > **Galti:** "10 se bade ya barabar" pe upper_bound lagaya, jawab theek aaya kyunki list me 10 tha hi nahi -> **Sahi:** table dekh ke bound chuno; "barabar" kis taraf hai wahi tay karta. **Kyun:** list me 10 hota to upper_bound use chhod deta, ginti ek kam.
 > **Galti:** "5 se chhote ya barabar" me upper_bound = 4 sahi nikaala, phir usme se n ghataya -> **Sahi:** "chhote" = left side = index seedha. **Kyun:** n - index sirf right side (bade) ke liye.
@@ -734,14 +764,36 @@ public:
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ROTATED  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Search in Rotated -> Find Min in Rotated.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Search in Rotated Sorted Array (LC-33) -> Find Minimum in Rotated Sorted Array (LC-153).**
+>
+> Dhaancha (dono me same, tera hi code): mid pe khade ho ke dekho KAUNSA AADHA sorted hai
 > ```
-> search     if (nums[low] <= nums[mid])   if (target >= nums[low] && target <= nums[mid])
->            high = mid - 1;
-> find min   while (low < high)   if (nums[mid] > nums[high])   low = mid + 1;   else   high = mid;
+> Search in Rotated Sorted Array (LC-33)
+>     if (nums[mid] == target)
+>         return mid;
+>     if (nums[low] <= nums[mid]) {                  (LEFT aadha sorted)
+>         if (target >= nums[low] && target <= nums[mid])
+>             high = mid - 1;                        (target isi sorted aadhe me)
+>         else
+>             low = mid + 1;
+>     }
+>     else {                                         (RIGHT aadha sorted)
+>         if (target >= nums[mid] && target <= nums[high])
+>             low = mid + 1;
+>         else
+>             high = mid - 1;
+>     }
+>
+>
+> Find Minimum in Rotated Sorted Array (LC-153)      <- target nahi, bas min; mid ko HIGH se milao
+>     while (low < high) {                           (< : low == high pe wahi min)
+>         if (nums[mid] > nums[high])
+>             low = mid + 1;                         (min right me)
+>         else
+>             high = mid;                            (mid khud min ho sakta, -1 nahi)
+>     }
+>     return nums[low];
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ SEARCH IN ROTATED (LC-33)
 
@@ -983,23 +1035,52 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BS ON ANSWER  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Koko Bananas -> Ship Within D Days -> Split Array Largest Sum.**
-> Saancha (tera hi code):
-> ```
-> koko    int low = 1;   int high = *max_element(begin(piles), end(piles));
->         hours += ceil((double)piles[i] / mid);   return hours <= h;
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Koko Eating Bananas (LC-875) -> Capacity To Ship Packages Within D Days (LC-1011) -> Split Array Largest Sum (LC-410).**
 >
-> ship    int low = *max_element(begin(weights), end(weights));
->         int high = accumulate(begin(weights), end(weights), 0);
->         if (sum + w > mid)   days++;   sum = 0;   return days <= D;
->
-> split   int low = *max_element(begin(nums), end(nums));
->         int high = accumulate(begin(nums), end(nums), 0);
->         if (sum > mid)   count++;   sum = nums[i];   return count <= k;
+> Dhaancha (teeno me DITTO same, tera hi code): JAWAB pe BS. Chal gaya to aur CHHOTA dhoondho (left).
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> while (low <= high) {
+>     int mid = low + (high - low) / 2;
+>     if (solve(mid)) {                              (mid se kaam ban gaya?)
+>         ans = mid;
+>         high = mid - 1;                            (sabse chhota chahiye -> left)
+>     }
+>     else
+>         low = mid + 1;
+> }
+> ```
+>
+> Ab har sawaal me sirf "range" aur "solve ki chaal":
+> ```
+> Koko Eating Bananas (LC-875)
+>     low = 1,   high = sabse badi dher
+>     solve:  hours += ceil((double)piles[i] / mid);      (har dher ke GHANTE)
+>             return hours <= h;
+>
+>
+> Capacity To Ship Packages Within D Days (LC-1011)
+>     low = sabse bhaari packet,   high = sabka jod
+>     solve:  if (sum + w > mid) {                   (aaj ke ship me nahi samaaya)
+>                 days++;
+>                 sum = 0;
+>             }
+>             sum += w;
+>             return days <= D;                      (DIN gino)
+>
+>
+> Split Array Largest Sum (LC-410)                   <- Ship wala hi, bas din ki jagah TUKDE
+>     low = sabse bada number,   high = sabka jod
+>     solve:  sum += nums[i];
+>             if (sum > mid) {
+>                 count++;
+>                 sum = nums[i];                     (naya tukda isi se shuru)
+>             }
+>             return count <= k;
+> ```
+>
+> Yaad aaya? Koko me `low = 1` par Ship / Split me `low = sabse bada` kyun?
 
-<details><summary>BS ON ANSWER: shell + kyun lagta (koko se) (khol)</summary>
+**BS ON ANSWER: shell + kyun lagta (koko se)**
 
 ```
      // array nahi, ANSWER-range pe BS. solve(mid) feasible? -> chhota try (high=mid-1), warna low=mid+1
@@ -1040,8 +1121,6 @@ ISI FAMILY KE AUR (kahani alag, shell wahi):
   LC-1552 magnetic balls     : ULTA: doori d rakh ke balls aa gayi -> chhoti doori pe bhi aayengi,
                                "max" maanga hai -> HAAN pe BADA try (ans = mid, low = mid + 1)  range 1 .. max - min
 ```
-
-</details>
 
 ### ▸ KOKO BANANAS (LC-875)
 
@@ -1434,10 +1513,12 @@ int splitArray(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: mid aur mid + 1 ki tulna, chadhai pe right, utraai pe left.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Find Peak Element (LC-162):
 > ```
-> peak     if (nums[mid] < nums[mid + 1])   low = mid + 1;   else if (nums[mid] > nums[mid + 1])
->          high = mid;
+> while (low < high)
+> nums[mid] < nums[mid + 1]   ->  low = mid + 1;     (CHADHAI: peak right me)
+> nums[mid] > nums[mid + 1]   ->  high = mid;        (UTRAAI: mid khud peak ho sakta)
+> return low;
 > ```
 
 ### ▸ FIND PEAK ELEMENT (LC-162)
@@ -1525,12 +1606,8 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 >
 > </details>
 
-<details><summary>PEHCHAAN (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **PEHCHAAN:** array SORTED NAHI, phir bhi O(log n) maanga = binary search. Mid pe dekh ke ek aadha phenk sako (chadhaai -> choti right me pakka) to BS lagta hai, sorted hona zaroori nahi.
-
-</details>
 
 **CODE**
 ```cpp
@@ -1562,10 +1639,21 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: mid even ya odd dekh ke uska jodidaar kidhar hona chahiye, wahi aadha phenko.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Tasveer (tera dil wala trick):
 > ```
-> single   if (mid % 2 == 0)   if (nums[mid] == nums[mid - 1])   high = mid - 1;   else
->          low = mid + 1;
+> index:  0  1 | 2 | 3  4
+> nums :  1  1 | 2 | 3  3
+>       (even, odd)  akela  (odd, even)
+>
+> akele se PEHLE jodi (EVEN, ODD) index pe, akele ke BAAD (ODD, EVEN).
+> ```
+>
+> Khaas lines, Single Element in a Sorted Array (LC-540):
+> ```
+> mid even:   nums[mid] == nums[mid - 1]   ->  high = mid - 1;    (jodi TOOT chuki, akela peeche)
+>             warna                        ->  low = mid + 1;
+> mid odd :   nums[mid] != nums[mid - 1]   ->  high = mid - 1;
+>             warna                        ->  low = mid + 1;
 > ```
 
 ### ▸ SINGLE ELEMENT IN SORTED ARRAY (LC-540)
@@ -1718,9 +1806,10 @@ int singleNonDuplicate(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: poore matrix ko ek lambi sorted line maano.**
-> Saancha (tera hi code):
+> Khaas lines, Search a 2D Matrix (LC-74):
 > ```
-> 2D search   int low = 0, high = row * col - 1;   matrix[mid / col][mid % col]
+> int low = 0, high = row * col - 1;                 (poora matrix EK lambi line)
+> matrix[mid / col][mid % col]                       (line ka index -> row, col; COL se bhaag)
 > ```
 
 ### ▸ SEARCH 2D MATRIX (LC-74)
@@ -1856,20 +1945,40 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: dono array me line, 4 number ka tedha milaan.**
-> Saancha (tera hi code):
+> Khaas lines, Median of Two Sorted Arrays (LC-4):
 > ```
-> median   if (m > n) return findMedianSortedArrays(B, A);   (chhote pe BS)
->          int Px = low + (high - low) / 2;   int Py = ((m + n + 1) / 2) - Px;
->          x1 = A[Px - 1]   x2 = B[Py - 1]   x3 = A[Px]   x4 = B[Py]   (khaali -> INT_MIN / INT_MAX)
->          if (x1 <= x4 && x2 <= x3) -> odd max(x1, x2), even (max + min) / 2.0
->          if (x1 > x4) high = Px - 1; else low = Px + 1;
+> chhote array pe BS:   if (m > n)  palat do
+> Px = mid = A se kitne left me lo
+> Py = (m + n + 1) / 2 - Px;                         (left me kitne chahiye, baaki B se)
+>
+>           x1 | x3            A ka left | A ka right
+>           x2 | x4            B ka left | B ka right
+>
+> sahi line:  x1 <= x4 && x2 <= x3                   (sirf TEDHA milaan)
+> x1 > x4  ->  high = Px - 1;   warna  low = Px + 1;
 > ```
 
 ### ▸ MEDIAN OF 2 SORTED ARRAYS (LC-4, Hard)
 
 **SAWAAL** Do SORTED array A aur B diye hain. Dono ko milake jo poora sorted array banega, uska median lautao. Kul number odd hon to beech wala, even hon to beech ke do ka average. O(log) me karna hai.
 
-**Example 1**
+**Example 1** (codestorywithMIK ki video wala, isi se padha tha)
+```
+Input:  A = [2,4,9], B = [8,10,12]
+Output: 8.5
+Kyun:   mila ke: 2 4 8 9 10 12 = 6 number (even).
+        beech ke do: 8 aur 9, average 8.5.
+```
+
+**Example 2** (video ka odd wala)
+```
+Input:  A = [2,4,9], B = [8,12,19,20]
+Output: 9.0
+Kyun:   mila ke: 2 4 8 9 12 19 20 = 7 number (odd).
+        beech wala = 4th = 9.
+```
+
+**Example 3**
 ```
 Input:  A = [1,3,8,9,15], B = [7,11,18,19,21,25]
 Output: 11.0
@@ -1877,19 +1986,41 @@ Kyun:   mila ke: 1 3 7 8 9 11 15 18 19 21 25  = 11 number (odd).
         beech wala = 6th = 11.
 ```
 
-**Example 2**
+**Example 4**
 ```
 Input:  A = [1,3], B = [2]
 Output: 2.0
 Kyun:   mila ke: 1 2 3 = 3 number (odd). beech wala 2.
 ```
 
-**Example 3**
+**Example 5**
 ```
 Input:  A = [1,2], B = [3,4]
 Output: 2.5
 Kyun:   mila ke: 1 2 3 4 = 4 number (even). beech ke do: 2 aur 3, average 2.5.
 ```
+
+<details><summary>DRY RUN (video wala): A=[2,4,9], B=[8,12,19,20] -> 9 (dry run ke baad khol)</summary>
+
+```
+m = 3, n = 4, kul 7 (odd)  ->  left me (m + n + 1) / 2 = 4
+
+Px = 1:   A ->  a1           |  a2, a3              2       |  4, 9
+          B ->  b1, b2, b3   |  b4                  8 12 19 |  20
+                  4          |  3
+          2 <= 20 haan,  19 <= 4 NAHI  ->  A se kam liya  ->  low = Px + 1
+
+Px = 2:   A ->  2, 4         |  9
+          B ->  8, 12        |  19, 20
+          4 <= 19 haan,  12 <= 9 NAHI  ->  low = Px + 1
+
+Px = 3:   A ->  2, 4, 9      |  (khaali = INT_MAX)
+          B ->  8            |  12, 19, 20
+          9 <= 12 haan,  8 <= INT_MAX haan  ->  SAHI line
+          odd  ->  max(x1, x2) = max(9, 8) = 9
+```
+
+</details>
 
 <details><summary>DRY RUN: A=[1,3,8,9,15], B=[7,11,18,19,21,25] -> 11 (dry run ke baad khol)</summary>
 
@@ -1928,48 +2059,74 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (dono array ek ke neeche ek)
+> **▸ COPY PE LIKH**
 >
 > ```
-> A :  1   3   8   9   15
-> B :  7  11  18  19   21   25
+> nums1 = {2, 4, 9}      m = 3
+> nums2 = {8, 10, 12}    n = 3
 > ```
 >
-> **▸ AANKH SE DEKH**
+> **▸ AANKH SE DEKH** (mila ke ek lambi line socho)
 >
 > ```
-> milake 11 number, beech wala (6th) = 11
+> mila ke likh:    2   4   8  |  9   10   12
+>                  ----------   ------------
+>                      3      |      3
+>
+> median = ek LINE jo dono taraf barabar baant de.
+>
+> even, m + n = 6:
+>         _ _ _  ( _ | _ )  _ _ _
+>           3     beech ke do    3          left me  (m + n) / 2  =  6 / 2  =  3   sahi
+>
+> odd, m + n = 7:
+>         _ _ _ ( _ ) | _ _ _
+>            4        |   3                 (m + n) / 2  =  7 / 2  =  3   ->  median CHHOOT gaya
+>            ^ median left ka aakhri        isliye +1:  (m + n + 1) / 2  =  8 / 2  =  4
+>
+> dono me chalega:   (m + n + 1) / 2        6 -> 3,   7 -> 4
 > ```
 >
-> **MATHS (pattern nahi, pehle se pata):** int / int neeche kat jaata. `(2 + 3) / 2` = 2, par `(2 + 3) / 2.0` = 2.5.
+> **MATHS (pattern nahi, pehle se pata):** int / int neeche kat jaata. `(8 + 9) / 2` = 8, par `(8 + 9) / 2.0` = 8.5.
 >
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> low = 0, high = 5  ->  mid = Px = 2  ->  A me 2 number ke baad line
-> Py = 4                               ->  B me 4 number ke baad line      (left me 6, right me 5)
+> 1.  left me kitne aayenge?   (m + n + 1) / 2  =  7 / 2  =  3
 >
-> A :  1   3 |  8   9   15
-> B :  7  11  18  19 | 21   25
-> ```
+> 2.  par asli me mila ke nahi likh sakte. To ye 3 kahan se aayenge?
+>     kuch nums1 se, baaki nums2 se. Maan lo nums1 se 1:
 >
-> **Sahi line ki shart:** line ke left wale SAARE number, right wale saare numbers se chhote.
+>         nums1 ->   2        |   4, 9
+>         nums2 ->   8, 10    |   12
+>                  ----------------------
+>                      3      |   3
 >
-> ```
-> 1. A ke andar:  3 | 8     ->  A sorted hai, 3 < 8 apne aap.     Ise dekhna hi nahi.
-> 2. B ke andar: 19 | 21    ->  B sorted hai, 19 < 21 apne aap.   Ise bhi nahi.
-> 3. Bacha sirf TEDHA milaan (ek array ka left, doosre ka right):
->       A ka left 3   vs  B ka right 21   ->  3 <= 21 ?  haan
->       B ka left 19  vs  A ka right 8    ->  19 <= 8 ?  NAHI
-> 4. 19 left me galat baitha: B se zyada aa gaye, A se kam  ->  A ki line aage  ->  low = Px + 1
+> 3.  left ke saare <= right ke saare?
+>         2  <= 12  ?   haan
+>         10 <= 4   ?   NAHI   ->   line galat
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
-> 1. Agle mid pe line kahan lagi? Kaunse 4 number aaye?
-> 2. Sahi line mil gayi: jawab in 4 number me se kaise nikla (kul odd hai)?
-> 3. Line A ke bilkul shuru ya aakhir pe lagi, to ek taraf number hi nahi: use kya maanoge?
+> 1.  10 galat jagah left me aa gaya. Ab nums1 se zyada loge ya kam?
+> 2.  Sahi line mil gayi, to in 4 number se 8.5 kaise banega?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> ```
+>                         x1           x3
+> nums1 -> Px = 2    2,   4      |     9                   (m + n + 1) / 2 = 7 / 2 = 3
+>                         x2           x4
+> nums2 ->                8      |     10, 12
+>                    -----------   -----------
+>                         3      |     3
+>
+> 4 <= 10,  8 <= 9   ->   sahi line
+> (max(4, 8) + min(9, 10)) / 2.0  =  8.5
+>
+> x1 = nums1[Px - 1]   // 4      (Px ginti hai, index nahi)
+> Py = (m + n + 1) / 2 - Px = 1
+> ```
 >
 > - **code ke naam:** `x1 = A[Px - 1]` (A ka left), `x2 = B[Py - 1]` (B ka left), `x3 = A[Px]` (A ka right), `x4 = B[Py]` (B ka right). Px ek GINTI hai (left me kitne), index nahi, isliye left wala `Px - 1`.
 > - **Py:** `(m + n + 1) / 2 - Px`, +1 taaki odd me beech wala left me aaye.
@@ -1977,7 +2134,7 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 > - **galat line:** `x1 > x4` -> A ne zyada liya, `high = Px - 1`. Warna `low = Px + 1`.
 > - **khaali taraf:** left khaali -> `INT_MIN`, right khaali -> `INT_MAX`.
 > - **BS chhote array pe** (`m > n` ho to palat do), warna Py minus.
-> - Agla mid Px = 4: `1 3 8 9 | 15` aur `7 11 | 18 19 21 25` -> 9 <= 18, 11 <= 15, sahi -> `max(9, 11)` = 11.
+> - Example 3 (`[1,3,8,9,15]`) pe: Px = 4 -> `1 3 8 9 | 15` aur `7 11 | 18 19 21 25` -> 9 <= 18, 11 <= 15, sahi -> `max(9, 11)` = 11.
 >
 > </details>
 >
