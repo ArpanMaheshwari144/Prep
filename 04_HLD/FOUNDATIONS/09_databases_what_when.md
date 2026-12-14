@@ -583,7 +583,7 @@ PER-CRITICALITY (CAP se jod ke) — ek hi app mein dono zones:
           writes and more storage. Index only the columns used in query filters."
 
 2. PAGINATION (crore item ek saath nahi bhej sakte)
-   OFFSET: LIMIT 20 OFFSET N -> DB pehle N row padh ke CHHODTA -> jitna gehra page, utna slow
+   OFFSET: LIMIT 20 OFFSET N -> DB pehle N row padh ke CHHODTA -> jitna deep page, utna slow
            + beech me naya item aaya -> item khisak ke dohre / chhoot jaate
    CURSOR: "aakhri dekhe id ke BAAD ke 20" -> WHERE id < last_id ORDER BY id DESC LIMIT 20
            (naya-pehle feed; purana-pehle ho to id > last_id ORDER BY id)

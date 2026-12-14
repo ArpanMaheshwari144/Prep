@@ -202,7 +202,7 @@ TTL alag cheez hai. Sync job tab lagaunga jab cache baar-baar update hota ho (di
 
 **Arpan (teeno ek saath):** Sab ek hi thaili ke chatte-batte hain, ek answer sahi nahi hota. TTL me kuch time baad apne aap delete hota, delete hum khud karte, sync job me hum cache ko update kar rahe; bolne ka tareeka same, bas thoda farak.
 
-*Technical me:* TTL (samay pe khud mite) / delete (likhte waqt hum kaatein) / sync job (peeche se milaye) = teen raaste, jagah dekh ke chuno.
+*Technical me:* TTL (time pe khud mite) / delete (likhte waqt hum kaatein) / sync job (peeche se milaye) = teen raaste, jagah dekh ke chuno.
 
 **▸ Maan lo poochhe: pehle DB likho phir parchi kaato, ulta kyun nahi?**
 Wo bhi chalta hai, beech ka chhed thoda chhota hota hai, par chhed wahan bhi hai: ek dheemi read purana naam laake parchi pe likh sakti hai. Isliye peeche wala banda dono order me chahiye; kaatna fail hua to dobara kaato. Bilkul pakka chahiye to wahi lock / version check.

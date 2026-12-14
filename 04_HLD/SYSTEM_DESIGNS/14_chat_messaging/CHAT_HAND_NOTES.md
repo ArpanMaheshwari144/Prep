@@ -466,7 +466,7 @@ Aur S1 bahut dheema ho to S2 wale ko rok ke nahi rakhenge, message to jaana hi h
 
 Aur time kaunsi ghadi ka? Har group ka apna ek server hota hai: mera 500 logon ka group hai to wo hamesha server 7 pe jaayega, to number server 7 ki ghadi se lagega. Aisa nahi ki ek group ke do message alag-alag server pe chale jaayein, wo to badi dikkat ho jaayegi. Maan lo 10 din baad us group ke message server 20 pe chale gaye, to ab server 20 ki ghadi lagegi.
 
-Zyada gehra pooche to ek ID rakh lo. Par "ye number kabhi khatam nahi hoga" jaisa daava nahi karunga. Daava kiya to interviewer kahega "maan lo crore log dhadadhad message kar rahe, 50 saal me bhar gaya to?", aur mujhe apna point wapas lena padega. Isliye seedha dhaancha bolunga: har message ko ek order number, phone usi se lagata hai.
+Zyada deep pooche to ek ID rakh lo. Par "ye number kabhi khatam nahi hoga" jaisa daava nahi karunga. Daava kiya to interviewer kahega "maan lo crore log dhadadhad message kar rahe, 50 saal me bhar gaya to?", aur mujhe apna point wapas lena padega. Isliye seedha dhaancha bolunga: har message ko ek order number, phone usi se lagata hai.
 
 *Technical me:* "time ko hi number" = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), "har group ka apna server, ghadi usi ki" = ek chat hamesha ek hi server pe (chat id se server tay), isliye usi server ki ghadi aur counter se order theek; server 20 pe gaya to wahan number pichhle aakhri number ke aage se shuru. "ek ID" = har chat ka sequence number.
 

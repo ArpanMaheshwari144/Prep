@@ -288,7 +288,7 @@ parchi phaad ke phenk de. 2, 3, 5 chhotu ek saath aayein, aadmi sambhal lega.
 discard (dedup fan-out pe). Kadam 6 wali key ki doosri kahani: wahan phone pe, yahan bhejne wale pe.
 
 **5e. Maan lo aage: #982 "kal Goa chalte hain" ki parchi wala aadmi chai peene gaya, doosre aadmi ne #983 "shaam 5 baje
-taiyaar" pehle bhej diya:** Dekh lo kaunsa message pehle aaya tha, wahi pehle jaayega. Time specific hai: is samay ye
+taiyaar" pehle bhej diya:** Dekh lo kaunsa message pehle aaya tha, wahi pehle jaayega. Time specific hai: is time ye
 pehle aaya, to wahi pehle, phir doosra.
 **Asli naam:** server ka sequence number (kadam 7 / 12), phone usi order me lagaye; #983 pehle pahunche to bhi #982 ke
 baad dikhe.
