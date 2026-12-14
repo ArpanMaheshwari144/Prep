@@ -51,6 +51,7 @@ saath me:
  8d  pattern kaise banta                         ->  pehle region trending, phir user signal (cold start)
  8e  1-2 reel achhi nahi lagi                    ->  ek-do skip pe nahi hatao, 7 din koi nahi dekhe tab
  9   viral vlog private kiya, CDN se phir bhi chali ->  chhotu ko bolo CDN se hatao (invalidate) + CDN pe TTL, wapas aake setting dekhe
+10   Goa se LIVE, tukde pehle se bane hi nahi     ->  chhote tukde aate hi process, seedha CDN ko (paper ek-ek karke); 4K se neeche ki quality bhi saath
 ```
 
 ████████████████████████████████████████████████
@@ -290,6 +291,18 @@ Shuru me Instagram ke paas hamara kuch nahi hota, kuch bhi dikhata; 1-2 din patt
 Ya CDN pe TTL rakh sakte: video daali to 1 ghante tak rakho. 1 ghante baad CDN wapas mere paas aayega, setting dekhega; theek hai to theek. Jaldi expire karna ho to jaldi invalidate kar do. YouTube ke CDN apne hain, cheez hamare haath me hai: DB me flag laga, dekha video CDN me hai, to cache invalidate kar do, ya TTL apne aap expire.
 
 *Technical me:* "chhotu ko bolo CDN se hata de" = CDN cache invalidation (purge) · "1 ghante tak rakho" = CDN pe TTL · "wapas aake setting dekhe" = origin pe permission check (private flag).
+
+**10. Arpan ne Goa se sunset LIVE kiya, 50 hazaar log. Normal video ke tukde pehle se bane the, yahan video abhi ban hi rahi. Ravi ke phone pe har thodi der spinner, aur dost ko Arpan ka wave 30 second baad dikha. Phir: Arpan 4K camera se live, Rohan gaon me 5 MB net pe.**
+
+**Arpan:** Live me hamara hi fayda hai. Pehle poori video process karni padti thi, ab sirf chhote-chhote tukde. Thodi buffering hogi, wo har kisi me hoti hai: net achha nahi to hogi, achha hai to bahut kam.
+
+Live me tu video aage nahi kar sakta, 10 minute aage kaise karega? Live to ek second hi badhta hai. To poori video rakhne ki zaroorat hi nahi. Tukda aaya, process, turant bhejo; aaya, process, bhejo. Hamare server pe aaya, wahan se CDN ko bhej diya, CDN serve karega, phir agla tukda, phir CDN. Itna tez hota ki user ko pata hi nahi lagta; ek-do baar ghooma, phir aage.
+
+Paper wali misaal: ek aadmi bola "tujhe 100 paper baantne hain, par ek-ek karke dunga". Theek hai, wo ek paper deta, main chhotu ko bolta "le, ise baant aa", phir agla paper. Chhoti si 1 second wali bit dekhni hai, 1 minute wali to abhi bani hi nahi.
+
+4K se live: tu 360p se 4K nahi bana raha, 4K se 360p bana raha. Jis aadmi ko roz 10 km daudata hai, use 1 km daudne bolo to bahut aasaan. Bade se chhota (downscale) aasaan; 360p ko 4K banana mushkil, aur YouTube karta bhi nahi (net pe dekha), warna hazaaron crore server pe phoonk do. To 4K aaya to saath me 360p, 480p bhi bana do, Rohan ko net ke hisaab se chhota.
+
+*Technical me:* "chhote tukde aate hi process" = live segments (1-2 second) · "server se CDN ko bhejo, CDN serve" = live ingest se CDN edge pe push · "poori video rakhni nahi" = live me sirf aakhri kuch tukde chahiye · "4K se 360p bhi" = live transcoding (kai quality ek saath, sirf downscale) · "net ke hisaab se chhota" = ABR.
 
 &nbsp;
 

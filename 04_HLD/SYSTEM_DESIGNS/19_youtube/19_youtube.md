@@ -54,6 +54,7 @@ saath me:
  8d  pattern kaise banta                         ->  pehle region trending, phir user signal (cold start)
  8e  1-2 reel achhi nahi lagi                    ->  ek-do skip pe nahi hatao, 7 din koi nahi dekhe tab
  9   viral vlog private kiya, CDN se phir bhi chali ->  chhotu ko bolo CDN se hatao (invalidate) + CDN pe TTL, wapas aake setting dekhe
+10   Goa se LIVE, tukde pehle se bane hi nahi     ->  chhote tukde aate hi process, seedha CDN ko (paper ek-ek karke); 4K se neeche ki quality bhi saath
 ```
 
 ## FR / NFR / Numbers / API (interview me pehle 2 minute)
@@ -474,6 +475,36 @@ flowchart LR
     classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
     classDef pill fill:#f5c542,stroke:#f5c542,color:#000
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
+```
+
+## 10. Goa se LIVE: tukde pehle se bane hi nahi (aate hi chhota tukda, seedha CDN)
+
+Arpan ne Goa se sunset live kiya, 50 hazaar log. Normal video ke tukde pehle se bane padhe the, yahan video abhi ban hi
+rahi. Live me tu video aage nahi kar sakta, live ek second hi badhta, to poori video rakhni hi nahi. Tukda aaya, process,
+turant bhejo: hamare server pe aaya, wahan se CDN ko, CDN serve karega, phir agla. Paper wali misaal: banda 100 paper
+ek-ek karke deta, main har paper chhotu ko deta "baant aa". Thodi buffering net ke hisaab se hogi, wo har jagah.
+
+4K camera se live, Rohan gaon me 5 MB net pe: 4K se 360p banana aasaan (10 km daudne wale ko 1 km), 360p ko 4K koi nahi
+banata. To 4K aate hi saath me 360p, 480p bhi bana do, Rohan ko net ke hisaab se chhota.
+
+**Asli naam:** chhote tukde aate hi = live segments (1-2 second) · server se CDN ko = live ingest se CDN edge pe push ·
+4K se neeche ki quality saath = live transcoding (sirf downscale) · net ke hisaab se = ABR (kadam 8b jaisa).
+
+```mermaid
+flowchart LR
+    A(["Arpan ka camera<br/>(4K live)"]):::pill
+    S["hamara server<br/>chhota tukda + 360p / 480p / 4K"]:::good
+    C["CDN<br/>(paper ek-ek karke)"]:::card
+    R(["Ravi: 4K"]):::pill
+    K(["Rohan: 360p"]):::pill
+    A -- "1-2 sec ka tukda" --> S
+    S -- "turant bhejo" --> C
+    C --> R
+    C --> K
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
 ```
 
 ---
