@@ -1365,13 +1365,13 @@ bool exist(vector<vector<char>> &board, string word) {
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: CONSTRAINT / LEVEL CHOICES  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): GENERATE PARENTHESES, do alag if (open / close) ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Generate Parentheses (LC-22) -> Letter Combinations of a Phone Number (LC-17).** Dil: har level pe CHOICE gini-chuni, upar subsets jaisa "aage ka koi bhi" nahi.
->
-> Dhaancha = Generate Parentheses (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: har level pe do hi choice, `(` (open < n) aur `)` (close < open), dono alag `if`.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines:
 > ```
+> Generate Parentheses (LC-22)
 > if (open == n && close == n) {
 >     ans.push_back(path);
 >     return;
@@ -1380,17 +1380,6 @@ bool exist(vector<vector<char>> &board, string word) {
 >     solve(open + 1, close, path + '(', ans, n);
 > if (close < open)
 >     solve(open, close + 1, path + ')', ans, n);
-> ```
->
-> Ab sirf "kya badla":
-> ```
-> Letter Combinations of a Phone Number (LC-17)      <- 2 if ki jagah: is ANK ke saare akshar
->     string str = mp[digits[index]];
->     for (int i = 0; i < str.size(); i++) {
->         temp.push_back(str[i]);
->         solve(index + 1, temp, mp, ans, digits);   (index + 1 kyun, i + 1 kyun nahi? copy dabba)
->         temp.pop_back();
->     }
 > ```
 >
 > Copy pe likh: n = 2. "" se ped chala, kitni string bani?
@@ -1532,9 +1521,20 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 
 <br>
 
-<p align="center">████████████████</p>
+#### ── AKELA SAWAAL (koi parivaar nahi): LETTER COMBINATIONS, is ANK ke saare akshar pe for ──
 
-<br>
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski apni trick: har level = ek ANK, for loop us ank ke saare akshar pe, neeche `index + 1` (agla ank).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines:
+> ```
+> Letter Combinations of a Phone Number (LC-17)
+> string str = mp[digits[index]];
+> for (int i = 0; i < str.size(); i++) {
+>     temp.push_back(str[i]);
+>     solve(index + 1, temp, mp, ans, digits);       (index + 1 kyun, i + 1 kyun nahi? copy dabba)
+>     temp.pop_back();
+> }
+> ```
 
 ### ▸ LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
 
@@ -1659,7 +1659,3 @@ vector<string> letterCombinations(string digits) {
 ```
 
 **Milte-julte (mann ho to):** LC-784 Letter Case Permutation
-
-
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: CONSTRAINT / LEVEL CHOICES  ────────────</b></p>
