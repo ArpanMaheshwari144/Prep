@@ -14,9 +14,10 @@
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: ab tak ka sabse sasta din yaad rakho, aaj bechne ka munafa usi se.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Best Time to Buy and Sell Stock (LC-121):
 > ```
-> buy / sell     minSoFar = min(minSoFar, prices[i]);   ans = max(ans, prices[i] - minSoFar);
+> minSoFar = min(minSoFar, prices[i]);               (min PEHLE)
+> ans = max(ans, prices[i] - minSoFar);              (aaj becho)
 > ```
 
 ### ▸ BUY/SELL STOCK (LC-121)
@@ -147,10 +148,14 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: chalta jod rakho, pehle max me lo, jod minus hua to 0 se phir shuru.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Maximum Subarray (LC-53):
 > ```
-> max subarray   sum += it;   maxSum = max(maxSum, sum);   if (sum < 0) sum = 0;   (max PEHLE, reset BAAD)
+> sum += it;
+> maxSum = max(maxSum, sum);                         (max PEHLE)
+> if (sum < 0)
+>     sum = 0;                                       (reset BAAD)
 > ```
+> Copy pe likh: `[-1]`. Reset pehle kiya to jawab kya aata?
 
 ### ▸ MAX SUBARRAY SUM (LC-53)
 
@@ -262,23 +267,34 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: KADANE MIN + MAX  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Max Product -> Max Absolute Sum -> Max Sum Circular.**
-> Saancha (tera hi code):
-> ```
-> max product    int temp = max({nums[i], mini * nums[i], maxi * nums[i]});
->                mini = min({nums[i], mini * nums[i], maxi * nums[i]});   maxi = temp;
->                ans = max(ans, maxi);
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Maximum Product Subarray (LC-152) -> Maximum Absolute Sum of Any Subarray (LC-1749) -> Maximum Sum Circular Subarray (LC-918).** Dil sabka: MAX ke saath MIN bhi chalao.
 >
-> max abs sum    int temp = max({nums[i], mini + nums[i], maxi + nums[i]});
->                mini = min({nums[i], mini + nums[i], maxi + nums[i]});   maxi = temp;
->                ans = max(ans, max(abs(mini), abs(maxi)));
->
-> circular       sum = max(sum + nums[i], nums[i]);   (maxKadaneK)
->                sum = min(sum + nums[i], nums[i]);   (minKadaneK)
->                int circularSum = totalSum - minSum;   return max(circularSum, maxSum);
->                (jab maxSum > 0)
+> Dhaancha = Maximum Product Subarray (tera hi code):
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> for (int i = 0; i < nums.size(); i++) {
+>     int temp = max({nums[i], mini * nums[i], maxi * nums[i]});
+>     mini = min({nums[i], mini * nums[i], maxi * nums[i]});      (purane maxi se, isliye temp)
+>     maxi = temp;
+>     ans = max(ans, maxi);
+> }
+> ```
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Maximum Absolute Sum of Any Subarray (LC-1749)     <- upar wala, bas  *  ki jagah  +
+>     ans = max(ans, max(abs(mini), abs(maxi)));     (jawab MIN se bhi aa sakta)
+>
+>
+> Maximum Sum Circular Subarray (LC-918)             <- max Kadane + min Kadane, ALAG-alag
+>     maxSum = maxKadaneK(nums);                     sum = max(sum + nums[i], nums[i]);
+>     minSum = minKadaneK(nums);                     sum = min(sum + nums[i], nums[i]);
+>     int circularSum = totalSum - minSum;           (poora - beech ka sabse bura = ghoom ke)
+>     if (maxSum > 0)
+>         return max(circularSum, maxSum);
+>     return maxSum;                                 (sab minus: total - min = 0 = khaali, galat)
+> ```
+>
+> Copy pe likh: `[2, -5, -2]` pe Max Product. Har i pe mini, maxi kya? -2 aate hi kaun bada bana?
 
 ### ▸ MAX PRODUCT SUBARRAY (LC-152)
 
@@ -699,11 +715,20 @@ int maxSubarraySumCircular(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: left se "0..i me kahin bhi sabse bada", right se "i..n-1 me kahin bhi sabse bada", phir har i pe left[i] + right[i + 1].** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Teen kadam, tera hi code:
 > ```
-> 2 non-overlap  ans[i] = max(ans[i - 1] + nums[i], nums[i]);   (maxEndingAtForLeft)
->                ans = max(ans, bestForleft[i] + bestForRight[i + 1]);
+> 1. left se Kadane (maxEndingAtForLeft)  =  "i pe hi KHATAM hone wala best"
+>        ans[i] = max(ans[i - 1] + nums[i], nums[i]);
+>
+> 2. uska running max (bestLeftPrefix)  =  "0..i me KAHIN bhi sabse bada"
+>        ans[i] = max(ans[i - 1], temp[i]);
+>    right se ULTA wahi do kadam (i = n-2 se 0 tak, ans[i + 1])  ->  bestForRight
+>
+> 3. har i pe deewar:
+>        for (int i = 0; i < n - 1; i++)
+>            ans = max(ans, bestForleft[i] + bestForRight[i + 1]);   (i + 1 = koi index dono me nahi)
 > ```
+> Copy pe likh: `[1, 2, -7, 8, 6, -4]`. Pehle maxEndingAt nikaal, phir bestLeft. Dono me farak kahan dikha?
 
 ### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)
 
