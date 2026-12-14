@@ -306,8 +306,9 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: map me (target - number) pehle dhoondho, mila to dono index; phir apna number daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Two Sum (LC-1):
+> Khaas lines:
 > ```
+> Two Sum (LC-1)
 > if (mp.find(target - nums[i]) != mp.end())         (PEHLE partner dekho)
 >     return {mp[target - nums[i]], i};
 > mp[nums[i]] = i;                                   (PHIR apna daalo)
@@ -418,8 +419,9 @@ vector<int> twoSum(vector<int> &nums, int target) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: s pe ++, t pe --, sab 0 bache to anagram.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Valid Anagram (LC-242):
+> Khaas lines:
 > ```
+> Valid Anagram (LC-242)
 > s ke har akshar pe   mp[it]++;
 > t ke har akshar pe   mp[it]--;
 > koi bhi it.second != 0   ->  return false;
@@ -536,8 +538,9 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: har shabd ko sort karo, wahi map ki chaabi.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Group Anagrams (LC-49):
+> Khaas lines:
 > ```
+> Group Anagrams (LC-49)
 > string key = it;
 > sort(begin(key), end(key));                        ("eat", "tea" dono -> "aet")
 > mp[key].push_back(it);
@@ -1114,8 +1117,9 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Longest Consecutive Sequence (LC-128):
+> Khaas lines:
 > ```
+> Longest Consecutive Sequence (LC-128)
 > if (!st.count(num - 1))                            (sirf chain ka SHURU)
 >     while (st.count(currNum + 1)) {
 >         currNum++;
@@ -1259,8 +1263,9 @@ int longestConsecutive(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: same mila to count++, alag mila to count--, 0 hua to naya candidate.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Majority Element (LC-169):
+> Khaas lines:
 > ```
+> Majority Element (LC-169)
 > same mila   ->  count++;
 > alag mila   ->  count--;
 >                 count == 0 hua  ->  candidate = nums[i];  count = 1;
@@ -1379,8 +1384,9 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: har value ke index (value - 1) pe minus laga do, jo index plus bacha wahi gayab number.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Find All Numbers Disappeared in an Array (LC-448):
+> Khaas lines:
 > ```
+> Find All Numbers Disappeared in an Array (LC-448)
 > pehla loop :  int index = abs(nums[i]) - 1;        (abs: pehle se minus ho sakta)
 >               if (nums[index] > 0)
 >                   nums[index] = -nums[index];      (value ke ghar pe nishaan)
@@ -1532,8 +1538,9 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage lambai likh do, phir decode me seedha utne akshar utha lo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe Hello World chala le, pata lag jaayega.
-> Khaas lines, Encode and Decode Strings (LC-271):
+> Khaas lines:
 > ```
+> Encode and Decode Strings (LC-271)
 > encode :  lambai + '#' + shabd                    ("Hello" -> "5#Hello")
 > decode :  '#' tak ank padho   ->  len = len * 10 + (s[i] - '0');   (lambai do ank ki bhi)
 >           '#' kooda, phir       ->  s.substr(i, len);  i += len;
@@ -1674,8 +1681,9 @@ vector<string> decode(string s) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: key = server, error pe ginti++, 3 hui to alert aur 0; success pe seedha 0 (lagaataar toota).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Server Error Streak:
+> Khaas lines:
 > ```
+> Server Error Streak
 > ss >> server >> code >> msg;                       (space pe todo)
 > error    ->  mp[server]++;   >= 3 hua to  count++;  mp[server] = 0;
 > success  ->  mp[server] = 0;                       (-- nahi, lagaataar TOOTA)
@@ -1820,8 +1828,9 @@ int countAlerts(vector<string> &logs) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: `getline` se comma pe todo, `stoi` se number, `map` (unordered nahi) khud alphabet kram deta.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, CSV Marks Total:
+> Khaas lines:
 > ```
+> CSV Marks Total
 > getline(ss, name, ',');                            (>> sirf space pe rukta, comma pe nahi)
 > mp[name] += stoi(marks);
 > map<string, int>                                   (sorted naam, unordered nahi)

@@ -1039,8 +1039,9 @@ int equalSubstring(string s, string t, int maxCost) {
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: CHHOTA wala, theek hai tab tak chhota karo.** Upar Lamba wale ka ULTA: wahan kharab pe chhota, yahan THEEK pe chhota, aur ans while ke ANDAR.
 >
-> Khaas lines, Minimum Size Subarray Sum (LC-209):
+> Khaas lines:
 > ```
+> Minimum Size Subarray Sum (LC-209)
 > while (sum >= target) {                            (THEEK hai tab tak chhota karo)
 >     size = min(size, j - i + 1);                   (ans ANDAR, min)
 > return size == INT_MAX ? 0 : size;                 (kabhi theek hua hi nahi = 0)
@@ -1467,8 +1468,9 @@ int maxScore(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: k ki window ka set; naya number set me pehle se mila = true; window k se badi hui to purana set se nikalo; check ke BAAD daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines, Contains Duplicate II (LC-219):
+> Khaas lines:
 > ```
+> Contains Duplicate II (LC-219)
 > PEHLE check :  st.count(nums[j]) > 0  ->  return true;
 > k se badi   :  j - i + 1 > k  ->  st.erase(nums[i]);  i++;
 > PHIR daalo  :  st.insert(nums[j]);
@@ -1592,8 +1594,9 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: KITNE (ginti, length nahi).**
-> Khaas lines, Subarray Product Less Than K (LC-713):
+> Khaas lines:
 > ```
+> Subarray Product Less Than K (LC-713)
 > while (prod >= k && i <= j)  ->  prod /= nums[i];  i++;
 > count += j - i + 1;                                (j pe khatam hone wale SAARE)
 > ```
@@ -2274,8 +2277,9 @@ bool checkInclusion(string s1, string s2) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: deque, do alag hatana.**
-> Khaas lines, Sliding Window Maximum (LC-239):
+> Khaas lines:
 > ```
+> Sliding Window Maximum (LC-239)
 > 1.  dq.front() == i - k            ->  pop_front      (window se BAHAR gaya)
 > 2.  nums[dq.back()] <= nums[i]     ->  pop_back       (BEKAAR, kabhi max nahi banenge)
 > 3.  push_back(i)                                      (INDEX daalo, value nahi)
