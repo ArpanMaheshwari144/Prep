@@ -127,13 +127,13 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
 #### ── AKELA SAWAAL (koi parivaar nahi): COUNTING BITS, i ke 1 = i / 2 ke 1 (+1 agar odd) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: i ko 2 se bhaag do (binary me aakhri bit hata do). Bache hisse ke 1 pehle se pata hain. Odd ho to hata hua bit 1 tha, +1.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: i / 2 ke PAAS jao. Uske jitne 1 the, even me wahi; odd me +1.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines, Counting Bits (LC-338):
 > ```
 > if (i % 2 != 0)
->     ans[i] = ans[i / 2] + 1;                       (odd: aakhri bit 1 tha)
+>     ans[i] = ans[i / 2] + 1;                       (odd: i / 2 wale se ek zyada)
 > else
->     ans[i] = ans[i / 2];                           (even: aakhri bit 0 tha)
+>     ans[i] = ans[i / 2];                           (even: i / 2 wale jitne hi)
 > ```
 
 ### ▸ COUNTING BITS (LC-338)
@@ -148,8 +148,8 @@ n + 1 lambai ka array lautao.
 > **Arpan bhai, RUK. Ye TRICK wala sawaal hai.**
 >
 > Interview me ise khud banane nahi baithna, ye trick yaad honi chahiye:
-> **`ans[i] = ans[i / 2]`, aur i odd ho to `+ 1`.**
-> Kyun: i / 2 = i ke binary ka aakhri bit hata do (110 -> 11). Baaki bits wahi, unke 1 pehle hi gin chuke.
+> **i / 2 ke paas jao: `ans[i] = ans[i / 2]`, aur i odd ho to `+ 1`.**
+> (MIK ka board: 4 ka half 2, dono me ek 1. 9 odd, 4 ke paas, 1 + 1 = 2.)
 
 **Example 1**
 ```
@@ -171,38 +171,41 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (video wala board: har number ka binary, aur kitne 1)
+> **▸ COPY PE LIKH** (MIK ka board: 1 se 10 tak binary, aur har ek me kitne 1)
 >
 > ```
-> 1 - 1        6 - 110    -> 2
-> 2 - 10       7 - 111    -> 3
-> 3 - 11       8 - 1000   -> 1
-> 4 - 100      9 - 1001   -> 2
-> 5 - 101     10 - 1010
+>  1 - 1     -> 1          6 - 110    -> 2
+>  2 - 10    -> 1          7 - 111    -> 3
+>  3 - 11    -> 2          8 - 1000   -> 1
+>  4 - 100   -> 1          9 - 1001   -> 2
+>  5 - 101   -> 2         10 - 1010   -> 2
 > ```
 >
-> **▸ AANKH SE DEKH**
+> **▸ AANKH SE DEKH** (EVEN wale: half ke paas jao)
 >
 > ```
-> 6 = 110 aur 3 = 11    ->  6 ka binary = 3 ka binary + ek 0 peeche
+>  4  ->  4 / 2 = 2 ke paas     4 me 1,   2 me bhi 1     same
+>  6  ->  6 / 2 = 3 ke paas     6 me 2,   3 me bhi 2     same
+>  8  ->  8 / 2 = 4 ke paas     8 me 1,   4 me bhi 1     same
 > ```
 >
-> **▸ CODE KI TARAH CHAL**
+> **▸ CODE KI TARAH CHAL** (ab ODD wale)
 >
 > ```
-> 6  even   6 / 2 = 3    ans[3] = 2    ->  ans[6] = 2      (peeche 0 juda, 1 nahi badhe)
-> 9  odd    9 / 2 = 4    ans[4] = 1    ->  ans[9] = ?
+>  9  ->  9 / 2 = 4 ke paas     4 me 1     9 me 2      ->  1 + ?
+>  7  ->  7 / 2 = 3 ke paas     3 me 2     7 me 3      ->  2 + ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. 9 = 1001 aur 4 = 100. 9 ka binary 4 ke binary se kaise bana? Peeche kya juda?
-> 2. 10 = 1010. Kiska binary + kya peeche? ans[10] kitna?
+> 1. Even pe i / 2 ke paas jaake jitne 1 mile, wahi jawab. Odd pe har baar kitna zyada?
+> 2. 10 even hai: kiske paas jaoge, aur jawab kitna?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **i / 2 = binary ka aakhri bit hata do.** Even: hata bit 0 tha, to `ans[i] = ans[i / 2]`. Odd: hata bit 1 tha, to `ans[i] = ans[i / 2] + 1`.
-> - 9 = 4 (100) + peeche 1 -> ans[9] = 1 + 1 = 2. 10 = 5 (101) + peeche 0 -> ans[10] = ans[5] = 2.
-> - **ans[0] = 0** se shuru; har i ke liye i / 2 chhota hai, uska jawab pehle ban chuka.
+> - **even:** `ans[i] = ans[i / 2]` (half ke paas jitne, utne hi).
+> - **odd:** `ans[i] = ans[i / 2] + 1` (half ke paas jitne, ek zyada). 9 -> 4 ke 1, +1 = 2. 7 -> 3 ke 2, +1 = 3.
+> - 10 -> 5 ke paas, 5 me 2, to 10 me bhi 2.
+> - **ans[0] = 0** se shuru; i / 2 hamesha chhota, uska jawab pehle ban chuka.
 >
 > </details>
 
@@ -222,11 +225,11 @@ vector<int> countBits(int n)
     {
         if (i % 2 != 0)
         {
-            ans[i] = ans[i / 2] + 1;    // odd: aakhri bit 1 tha
+            ans[i] = ans[i / 2] + 1;    // odd: i / 2 ke paas jao, ek zyada
         }
         else
         {
-            ans[i] = ans[i / 2];        // even: aakhri bit 0 tha (i / 2 = aakhri bit hata do)
+            ans[i] = ans[i / 2];        // even: i / 2 ke paas jao, utne hi
         }
     }
     return ans;
