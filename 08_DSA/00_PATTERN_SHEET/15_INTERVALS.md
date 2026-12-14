@@ -42,21 +42,41 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: SORT + OVERLAP CHECK  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Merge Intervals -> Meeting Rooms -> Insert Interval.**
-> Saancha (tera hi code):
-> ```
-> merge    if (ans.back()[1] >= intervals[i][0])  ans.back()[1] = max(ans.back()[1], intervals[i][1]);
->          else  ans.push_back(intervals[i]);
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Merge Intervals (LC-56) -> Meeting Rooms (LC-252) -> Insert Interval (LC-57).**
 >
-> meeting  if (intervals[i][0] < ans.back()[1])  return false;
->          else  ans.push_back(intervals[i]);
->
-> insert   if (intervals[i][1] < newInterval[0])  ans.push_back(intervals[i]);
->          else if (intervals[i][0] > newInterval[1])  break;
->          else { newInterval[0] = min(newInterval[0], intervals[i][0]);
->          newInterval[1] = max(newInterval[1], intervals[i][1]); }
+> Dhaancha = Merge Intervals (tera hi code):
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> sort(begin(intervals), end(intervals));            (start se)
+> ans.push_back(intervals[0]);
+> for (int i = 1; i < intervals.size(); i++) {
+>     if (ans.back()[1] >= intervals[i][0])          (pichhli ke andar shuru = overlap)
+>         ans.back()[1] = max(ans.back()[1], intervals[i][1]);
+>     else
+>         ans.push_back(intervals[i]);
+> }
+> ```
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Meeting Rooms (LC-252)                             <- jodna nahi, overlap mila to seedha false
+>     if (intervals[i][0] < ans.back()[1])           (Merge me >= tha, yahan < kyun? copy dabba)
+>         return false;
+>     else
+>         ans.push_back(intervals[i]);
+>
+>
+> Insert Interval (LC-57)                            <- sort nahi (pehle se sorted), 3 hisse
+>     if (intervals[i][1] < newInterval[0])          (pehle khatam = left wale)
+>         ans.push_back(intervals[i]);
+>     else if (intervals[i][0] > newInterval[1])     (baad me shuru = right wale)
+>         break;
+>     else {                                         (takraaye = naye me milao)
+>         newInterval[0] = min(newInterval[0], intervals[i][0]);
+>         newInterval[1] = max(newInterval[1], intervals[i][1]);
+>     }
+> ```
+>
+> Copy pe likh: `[1,3] [6,9]`, naya `[2,5]`. Insert ke teen hisson me kaun kahan gaya?
 
 ### ▸ MERGE INTERVALS (LC-56)
 
@@ -246,24 +266,28 @@ upar MERGE ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (tera 31-Jul wala, T3; number line pe kheench, har ek = [shuru, end])
+> **▸ COPY PE LIKH** (number line pe kheench, har ek = [shuru, end])
 >
 > ```
-> index   :  0      1
-> meetings:  [1,5]  [5,10]
+> A:  [0,30]  [5,10]  [15,20]          (LeetCode wala)
+> B:  [1,5]   [5,10]                   (tera 31-Jul wala, T3)
 > ```
 >
 > **▸ AANKH SE DEKH**
 >
 > ```
-> true   ->  [1,5] thik 5 pe khatam, [5,10] usi pal shuru: dono attend ho jaati
+> A  false  ->  [0,30] chal hi rahi thi, beech me [5,10] aa gayi
+> B  true   ->  [1,5] thik 5 pe khatam, [5,10] usi pal shuru: dono attend ho jaati
 > ```
 >
 > **▸ CODE KI TARAH CHAL** (number line pe left se right)
 >
 > ```
-> [1,5]    pehli meeting                          rakhe: [1,5]
-> [5,10]   5 pe shuru, pichhli 5 pe khatam        -> takraav ya nahi?
+> A:  [0,30]   pehli meeting                       rakhe: [0,30]
+>     [5,10]   5 pe shuru, pichhli 30 pe khatam    -> 5 < 30, takraav
+>
+> B:  [1,5]    pehli meeting                       rakhe: [1,5]
+>     [5,10]   5 pe shuru, pichhli 5 pe khatam     -> takraav ya nahi?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
@@ -425,12 +449,8 @@ upar MERGE ka bhai.
 >
 > </details>
 
-<details><summary>SORTED YA NAHI (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **SORTED YA NAHI:** sorted mila to sort mat karo, seedha ek baar chal ke merge (n). Unsorted mila to pehle sort karna hi padega, phir MERGE INTERVALS (n log n). Dono me koi dikkat nahi. Interviewer aksar unsorted hi dega.
-
-</details>
 
 **CODE**
 ```cpp
@@ -472,11 +492,16 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 #### ── AKELA SAWAAL (koi parivaar nahi): SWEEP LINE (events + running count: kitna overlap, sirf "hai?" nahi) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: khadi line, ek pal me kitni meeting.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: khadi line (jhaadu) chalao. Shuru pe +1, khatam pe -1; chalta jod = us pal kitni meeting.**
+> Khaas lines, Meeting Rooms II (LC-253):
 > ```
-> rooms II   map<int, int> mp;   mp[start[i]]++;   mp[end[i]]--;
->            for (auto &it : mp) { overlap += it.second;   maxOverlap = max(maxOverlap, overlap); }
+> map<int, int> mp;                                  (time ke kram me)
+> mp[start[i]]++;
+> mp[end[i]]--;
+> for (auto &it : mp) {
+>     overlap += it.second;
+>     maxOverlap = max(maxOverlap, overlap);
+> }
 > ```
 
 ### ▸ MEETING ROOMS II (LC-253)
@@ -575,12 +600,8 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 >
 > </details>
 
-<details><summary>FARAK merge se (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **FARAK merge se:** merge/meeting-I = "kya overlap?" (join/bool). MR-II = "KITNA overlap?" (peak count) -> sweep.
-
-</details>
 
 <details><summary>SWEEP VISUAL (dry run ke baad khol)</summary>
 
