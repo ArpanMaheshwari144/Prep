@@ -1034,18 +1034,11 @@ int equalSubstring(string s, string t, int maxCost) {
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: CHHOTA wala, theek hai tab tak chhota karo.** Upar Lamba wale ka ULTA: wahan kharab pe chhota, yahan THEEK pe chhota, aur ans while ke ANDAR.
 >
-> Saancha (tera hi code), Minimum Size Subarray Sum (LC-209):
+> Khaas lines, Minimum Size Subarray Sum (LC-209):
 > ```
-> while (j < nums.size()) {
->     sum += nums[j];
->     while (sum >= target) {                        (THEEK hai tab tak)
->         size = min(size, j - i + 1);               (ans ANDAR, min)
->         sum -= nums[i];
->         i++;
->     }
->     j++;
-> }
-> return size == INT_MAX ? 0 : size;
+> while (sum >= target) {                            (THEEK hai tab tak chhota karo)
+>     size = min(size, j - i + 1);                   (ans ANDAR, min)
+> return size == INT_MAX ? 0 : size;                 (kabhi theek hua hi nahi = 0)
 > ```
 
 ### ▸ MIN SUBARRAY LEN (>=TARGET) (LC-209)
@@ -1471,19 +1464,11 @@ int maxScore(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: k ki window ka set; naya number set me pehle se mila = true; window k se badi hui to purana set se nikalo; check ke BAAD daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code), Contains Duplicate II (LC-219):
+> Khaas lines, Contains Duplicate II (LC-219):
 > ```
-> while (j < nums.size()) {
->     if (st.count(nums[j]) > 0)                     (PEHLE check)
->         return true;
->     if (j - i + 1 > k) {                           (window k se badi)
->         st.erase(nums[i]);
->         i++;
->     }
->     st.insert(nums[j]);                            (PHIR daalo)
->     j++;
-> }
-> return false;
+> PEHLE check :  st.count(nums[j]) > 0  ->  return true;
+> k se badi   :  j - i + 1 > k  ->  st.erase(nums[i]);  i++;
+> PHIR daalo  :  st.insert(nums[j]);
 > ```
 
 ### ▸ CONTAINS DUPLICATE II (LC-219)
@@ -1604,19 +1589,10 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: KITNE (ginti, length nahi).**
-> Saancha (tera hi code), Subarray Product Less Than K (LC-713):
+> Khaas lines, Subarray Product Less Than K (LC-713):
 > ```
-> if (k == 0)
->     return 0;
-> while (j < nums.size()) {
->     prod *= nums[j];
->     while (prod >= k && i <= j) {
->         prod /= nums[i];
->         i++;
->     }
->     count += j - i + 1;                            (j pe khatam hone wale SAARE)
->     j++;
-> }
+> while (prod >= k && i <= j)  ->  prod /= nums[i];  i++;
+> count += j - i + 1;                                (j pe khatam hone wale SAARE)
 > ```
 
 ### ▸ SUBARRAY PRODUCT < K (LC-713)
@@ -2294,19 +2270,12 @@ bool checkInclusion(string s1, string s2) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: deque, do alag hatana.**
-> Saancha (tera hi code), Sliding Window Maximum (LC-239):
+> Khaas lines, Sliding Window Maximum (LC-239):
 > ```
-> for (int i = 0; i < nums.size(); i++) {
->     if (!dq.empty() && dq.front() == i - k)       (1. window se BAHAR gaya)
->         dq.pop_front();
->
->     while (!dq.empty() && nums[dq.back()] <= nums[i])     (2. BEKAAR: chhote, kabhi max nahi banenge)
->         dq.pop_back();
->
->     dq.push_back(i);                               (3. INDEX daalo, value nahi)
->     if (i >= k - 1)
->         ans.push_back(nums[dq.front()]);           (window poori -> aage wala = max)
-> }
+> 1.  dq.front() == i - k            ->  pop_front      (window se BAHAR gaya)
+> 2.  nums[dq.back()] <= nums[i]     ->  pop_back       (BEKAAR, kabhi max nahi banenge)
+> 3.  push_back(i)                                      (INDEX daalo, value nahi)
+>     i >= k - 1  ->  ans = nums[dq.front()]
 > ```
 
 ### ▸ SLIDING WINDOW MAXIMUM (LC-239)

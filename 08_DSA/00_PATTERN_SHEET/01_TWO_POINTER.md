@@ -1766,22 +1766,11 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: mid chalta hai; 0 mila to low se swap (dono aage), 2 mila to high se swap (high peeche, mid wahin).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code), Sort Colors (LC-75):
+> Khaas lines, Sort Colors (LC-75):
 > ```
-> int low = 0, mid = 0, high = nums.size() - 1;
-> while (mid <= high) {
->     if (nums[mid] == 0) {
->         swap(nums[low], nums[mid]);
->         low++;
->         mid++;
->     }
->     else if (nums[mid] == 1)
->         mid++;
->     else if (nums[mid] == 2) {
->         swap(nums[mid], nums[high]);
->         high--;                                    (mid wahin: high se aaya number abhi dekha nahi)
->     }
-> }
+> 0 mila  ->  low se swap,   low++  aur  mid++
+> 1 mila  ->  sirf mid++
+> 2 mila  ->  high se swap,  sirf high--          (mid WAHIN: high se aaya number abhi dekha nahi)
 > ```
 
 ### ▸ SORT COLORS (0,1,2) (LC-75)
@@ -1897,19 +1886,11 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: left pe odd aur right pe even ho tabhi swap, phir dono andar.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code), Sort Array By Parity (LC-905):
+> Khaas lines, Sort Array By Parity (LC-905):
 > ```
-> while (left < right) {
->     if (nums[left] % 2 != 0 && nums[right] % 2 == 0) {     (left pe odd, right pe even)
->         swap(nums[left], nums[right]);
->         left++;
->         right--;
->     }
->     else if (nums[left] % 2 == 0)
->         left++;                                            (left pe pehle se even, theek)
->     else
->         right--;                                           (right pe pehle se odd, theek)
-> }
+> left pe odd  AUR  right pe even   ->  swap, dono andar
+> left pe pehle se even             ->  sirf left++
+> warna (right pe pehle se odd)     ->  sirf right--
 > ```
 
 ### ▸ SORT ARRAY BY PARITY (LC-905)
@@ -2027,17 +2008,10 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: s[i] == t[j] pe dono aage, warna sirf j aage; ant me i ne poori s paar ki to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code), Is Subsequence (LC-392):
+> Khaas lines, Is Subsequence (LC-392):
 > ```
-> int i = 0, j = 0;                                  (i = s pe, j = t pe)
-> while (i < s.size() && j < t.size()) {
->     if (s[i] == t[j]) {
->         i++;
->         j++;
->     }
->     else
->         j++;
-> }
+> s[i] == t[j]  ->  i++  aur  j++
+> warna         ->  sirf j++
 > return i >= s.size();                              (s poori paar = mili)
 > ```
 
@@ -2159,23 +2133,13 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: jo deewar chhoti (height[left] <= height[right]) usi taraf faisla; leftMax bada to paani jodo, warna leftMax badlo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code), Trapping Rain Water (LC-42):
+> Khaas lines, Trapping Rain Water (LC-42):
 > ```
-> int left = 0, right = n - 1;
-> int leftMax = 0, rightMax = 0, ans = 0;
-> while (left < right) {
->     if (height[left] <= height[right]) {           (chhoti DEEWAR pe faisla)
->         if (leftMax > height[left])
->             ans += leftMax - height[left];         (paani jodo)
->         else
->             leftMax = height[left];                (nayi unchi deewar)
->         left++;
->     }
->     else {
->         ... yahi right taraf, rightMax ke saath ...
->         right--;
->     }
-> }
+> if (height[left] <= height[right]) {               (chhoti DEEWAR wali taraf faisla)
+>     if (leftMax > height[left])
+>         ans += leftMax - height[left];             (paani jodo)
+>     else
+>         leftMax = height[left];                    (nayi unchi deewar)
 > ```
 
 ### ▸ TRAPPING RAIN WATER (LC-42)
@@ -2366,19 +2330,11 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: har i pe do baar solve (odd ek mid, even do mid), aur jab tak dono taraf same tab tak bahar phailo, har baar count++.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code), Palindromic Substrings (LC-647):
+> Khaas lines, Palindromic Substrings (LC-647):
 > ```
-> for (int i = 0; i < s.size(); i++) {
->     solve(i, i, s, count);                         (odd: ek beech, "aba")
->     solve(i, i + 1, s, count);                     (even: do beech, "abba")
-> }
->
-> solve(i, j):
->     while (i >= 0 && j < s.size() && s[i] == s[j]) {
->         i--;
->         j++;
->         count++;                                   (har baar ek naya palindrome)
->     }
+> har i pe do baar:   solve(i, i)                    (odd: ek beech, "aba")
+>                     solve(i, i + 1)                (even: do beech, "abba")
+> solve:  jab tak s[i] == s[j]  ->  i--, j++, count++     (har phailav pe ek naya palindrome)
 > ```
 
 ### ▸ PALINDROMIC SUBSTRINGS (LC-647)
