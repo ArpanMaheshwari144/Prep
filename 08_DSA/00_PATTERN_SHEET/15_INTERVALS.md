@@ -153,7 +153,7 @@ ans = [1,3]
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. [8,10] ko kis se milaya: apne agle [15,18] se jodi bana ke, ya ans ke aakhri se? Kyun?
-> 2. Ye intervals shuru ke kram me mile. Kram me na milte to loop se pehle kya karoge?
+> 2. Ye intervals shuru ke order me mile. Order me na milte to loop se pehle kya karoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -221,7 +221,7 @@ Kyun:   5-10 shuru hui jab 0-30 abhi chal rahi (5 < 30): takraav.
 ```
 Input:  meetings = [[7,10],[2,4]]
 Output: true
-Kyun:   time ke kram me: pehle 2-4, phir 7-10. 4 pe khatam, 7 pe shuru, koi takraav nahi.
+Kyun:   time ke order me: pehle 2-4, phir 7-10. 4 pe khatam, 7 pe shuru, koi takraav nahi.
 ```
 
 **Example 3**
@@ -286,7 +286,7 @@ upar MERGE ka bhai.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. 5 aur 5 barabar: Merge me barabar pe jodte the. Yahan meeting ke liye ye takraav hai? Shart me `<` likhoge ya `<=`?
-> 2. Meetings ulte kram me aati ([5,10] pehle) to left se right wala kram code me kaise laoge? Aur har meeting ko kis se milaoge: sirf pichhli se, ya sabse?
+> 2. Meetings ulte order me aati ([5,10] pehle) to left se right wala order code me kaise laoge? Aur har meeting ko kis se milaoge: sirf pichhli se, ya sabse?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -490,7 +490,7 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 > Khaas lines:
 > ```
 > Meeting Rooms II (LC-253)
-> map<int, int> mp;                                  (time ke kram me)
+> map<int, int> mp;                                  (time ke order me)
 > mp[start[i]]++;
 > mp[end[i]]--;
 > for (auto &it : mp) {
@@ -576,7 +576,7 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. start[] me 9 pehle diya, 6 baad me. Har time ka +1 / -1 time ke kram me chahiye: kaunsa DS time ko khud kram me rakhe?
+> 1. start[] me 9 pehle diya, 6 baad me. Har time ka +1 / -1 time ke order me chahiye: kaunsa DS time ko khud order me rakhe?
 > 2. Is example me "chal rahi" sabse zyada kitni gayi? Rooms utne hi kyun?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -589,7 +589,7 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> rooms ko object bana ke ginna (bas `+1` / `-1` ginti) · `unordered_map` (time ka kram nahi) · end ka `-1` `end + 1` pe (room reuse nahi) · grill 11-Dec: pehle non-overlapping (greedy) samjha; ye wo nahi, yahan ek time pe kitne ek saath chal rahe wo ginna (`[[1,5],[2,6],[3,7]]` pe 3)
+> rooms ko object bana ke ginna (bas `+1` / `-1` ginti) · `unordered_map` (time ka order nahi) · end ka `-1` `end + 1` pe (room reuse nahi) · grill 11-Dec: pehle non-overlapping (greedy) samjha; ye wo nahi, yahan ek time pe kitne ek saath chal rahe wo ginna (`[[1,5],[2,6],[3,7]]` pe 3)
 >
 > **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, end se sort) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
 >

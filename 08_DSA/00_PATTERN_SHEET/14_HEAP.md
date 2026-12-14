@@ -61,7 +61,7 @@ Dono raaste ek hi jagah pahunchte hain.)
 ```
 
 > [!IMPORTANT]
-> **C++ me string seedha `<` se milti hai:** `"alice" < "bob"` = true -> ABC kram. Koi method nahi.
+> **C++ me string seedha `<` se milti hai:** `"alice" < "bob"` = true -> ABC order. Koi method nahi.
 > Java me string pe `<` nahi chalta -> `a.compareTo(b)` (minus = a pehle).
 
 **C++ SORT** (sort shuru se padhta hai, jo pehle chahiye wo `true`):
@@ -296,7 +296,7 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 > ```
 > K Closest Points to Origin (LC-973)                <- ulta: CHHOTE chahiye, to MAX-heap
 >     maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
->                                                    ({doori, point})
+>                                                    ({distance, point})
 >     if (maxHeap.size() > k)
 >         maxHeap.pop();                             (sabse door bahar)
 >
@@ -425,7 +425,7 @@ int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
 
 points[] me [x, y] points diye hain aur ek number k.
 Origin (0, 0) ke sabse paas wale k points lautao.
-Doori = x\*x + y\*y, aur jawab kisi bhi kram me chalega.
+Distance = x\*x + y\*y, aur jawab kisi bhi order me chalega.
 
 **Example 1**
 ```
@@ -449,7 +449,7 @@ Kyun:   [3,3]  = 9 + 9  = 18
 ```
 Input:  points = [[0,1],[1,0]], k = 2
 Output: [[0,1],[1,0]]
-Kyun:   2 hi points hain aur k = 2. Dono lautao (dono ki doori 1).
+Kyun:   2 hi points hain aur k = 2. Dono lautao (dono ki distance 1).
 ```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
@@ -477,7 +477,7 @@ ans = [[-2,2]]
 
 upar KTH LARGEST ka bhai.
 - Kth Largest me k sabse BADE rakhne the. Yahan k sabse PAAS rakhne hain: dabbe me upar kaun rahe, aur tulna kis number pe?
-- copy pe [[3,3],[5,-1],[-2,4]], k=2 bana: har point ki doori likh, dabba 2 tak bhara to bahar kaun gaya?
+- copy pe [[3,3],[5,-1],[-2,4]], k=2 bana: har point ki distance likh, dabba 2 tak bhara to bahar kaun gaya?
 
 </details>
 
@@ -486,7 +486,7 @@ upar KTH LARGEST ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (origin (0,0) se doori = `x*x + y*y`; sabse PAAS wale k points, kram kuch bhi)
+> **▸ COPY PE LIKH** (origin (0,0) se distance = `x*x + y*y`; sabse PAAS wale k points, order kuch bhi)
 >
 > ```
 > k = 2
@@ -500,26 +500,26 @@ upar KTH LARGEST ka bhai.
 > [[3,3], [-2,4]]
 > ```
 >
-> **MATHS (pattern nahi, pehle se pata):** doori ka sirf kram dekhna hai to sqrt ki zaroorat nahi, square ka kram wahi rehta.
+> **MATHS (pattern nahi, pehle se pata):** distance ka sirf order dekhna hai to sqrt ki zaroorat nahi, square ka order wahi rehta.
 > 9 < 16 to sqrt bhi 3 < 4.
 >
 > **▸ CODE KI TARAH CHAL** (Kth Largest jaisa: sirf k (2) point paas rakh)
 >
 > ```
-> index 0   [3,3]    doori 18   paas me rakha
-> index 1   [5,-1]   doori 26   do ho gaye, dono rakhe
-> index 2   [-2,4]   doori 20   teen ho gaye, ek bahar   -> paas wala ya door wala?
+> index 0   [3,3]    distance 18   paas me rakha
+> index 1   [5,-1]   distance 26   do ho gaye, dono rakhe
+> index 2   [-2,4]   distance 20   teen ho gaye, ek bahar   -> paas wala ya door wala?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Bahar door wala (26) gaya. To upar kaun baithe, aur heap kaunsa? Kth Largest se kya badla?
-> 2. Dabbe me doori bhi chahiye, point bhi: pair me pehle kya rakhoge ki tulna doori pe ho? Aur doori sqrt karke int me rakhi to 18 aur 20 ka kya bacha (dono 4)? Kaun paas, pata chalta?
+> 2. Dabbe me distance bhi chahiye, point bhi: pair me pehle kya rakhoge ki tulna distance pe ho? Aur distance sqrt karke int me rakhi to 18 aur 20 ka kya bacha (dono 4)? Kaun paas, pata chalta?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **MAX-heap size k:** sabse door top pe, `size() > k` pe wahi bahar, k paas bache.
 > - **`{dist, point}`:** dist PEHLE (pair first pe tulna); point ke liye pair ke andar pair / vector.
-> - **dist = `x*x + y*y`, sqrt nahi:** kram wahi, aur int sqrt me 18, 20 dono 4 ho jaate.
+> - **dist = `x*x + y*y`, sqrt nahi:** order wahi, aur int sqrt me 18, 20 dono 4 ho jaate.
 >
 > </details>
 >
@@ -527,7 +527,7 @@ upar KTH LARGEST ka bhai.
 >
 > `{point, dist}` (pair first pe compare) · `sqrt(x*x + y*y)`
 >
-> Teen cheez ek saath push karni thi (doori, x, y): `{d, x, y}` seedha nahi chala. Pair me doori + poora point: `{d, points[i]}` (`pair<int, vector<int>>`).
+> Teen cheez ek saath push karni thi (distance, x, y): `{d, x, y}` seedha nahi chala. Pair me distance + poora point: `{d, points[i]}` (`pair<int, vector<int>>`).
 >
 > </details>
 
@@ -567,7 +567,7 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
 
 Ek array aur ek number k diya hai.
 Wo k numbers lautao jo array me sabse zyada baar aate hain.
-Kram kuch bhi chalega.
+Order kuch bhi chalega.
 
 **Example 1**
 ```
@@ -596,7 +596,7 @@ Kyun:   1 -> 4 baar, 2 -> 4 baar, 3 -> 2 baar.
 
 ```
 MIN-heap {freq, num}: sabse kam freq upar
-freq :  1 -> 3,  2 -> 2,  3 -> 1      k = 2   (map jis kram me de)
+freq :  1 -> 3,  2 -> 2,  3 -> 1      k = 2   (map jis order me de)
 {1,3} = freq 1, num 3
 
                                 {1,3}    {2,2} {3,1}
@@ -608,7 +608,7 @@ freq :  1 -> 3,  2 -> 2,  3 -> 1      k = 2   (map jis kram me de)
                               '------'
 daala : +{1,3}     +{2,2}     +{3,1}     bache = ans
 
-ans = 2 1 (kram kuch bhi chalega)
+ans = 2 1 (order kuch bhi chalega)
 ```
 
 </details>
@@ -628,7 +628,7 @@ upar KTH LARGEST ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (wo k number jo sabse ZYADA BAAR aate, kram kuch bhi)
+> **▸ COPY PE LIKH** (wo k number jo sabse ZYADA BAAR aate, order kuch bhi)
 >
 > ```
 > k = 2
@@ -1250,11 +1250,11 @@ public:
 #### ── AKELA SAWAAL (koi parivaar nahi): MAX-heap + greedy (har round sabse zyada wala lagao) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: max-heap {ginti, akshar}, har round DO alag nikaalo, saath likho, ek-ek ghatao.**
+> **Arpan bhai, ye AKELA hai, iski apni trick: max-heap {ginti, character}, har round DO alag nikaalo, saath likho, ek-ek ghatao.**
 > Khaas lines:
 > ```
 > Reorganize String (LC-767)
-> while (maxHeap.size() > 1)                         (do top nikaalo = do ALAG akshar)
+> while (maxHeap.size() > 1)                         (do top nikaalo = do ALAG character)
 >     ans += it1.second;
 >     ans += it2.second;
 > if (maxHeap.top().first > 1)                       (bacha ek, aur zyada baar)
@@ -1267,7 +1267,7 @@ public:
 **SAWAAL**
 
 Ek string s di hai.
-Uske akshar aise lagao ki koi bhi do paas-paas wale akshar same na hon.
+Uske character aise lagao ki koi bhi do paas-paas wale character same na hon.
 Koi bhi ek sahi string lautao, aisa na ban sake to khaali string "". (koi bhi sahi string chalegi)
 
 **Example 1**
@@ -1370,7 +1370,7 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Har round DO alag akshar kyun nikaale? Sabse zyada ginti wala har baar turant kaun dega?
+> 1. Har round DO alag character kyun nikaale? Sabse zyada ginti wala har baar turant kaun dega?
 > 2. Dono me akela a bacha: "aab" me jod diya, "aaab" me nahi. Kis ginti pe jodna safe hai?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>

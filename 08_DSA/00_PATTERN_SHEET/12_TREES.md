@@ -62,7 +62,7 @@
 
 - **Q1** `root->left` (asli bachcha: recurse · LEAF check · swap) vs `left` (return value: COMBINE me)
 - **Q1b return type:** bool -> seedha call `||` / `&&` (variable nahi) · node -> LCA · int dobara chahiye -> variable
-- **Q2 COMBINE:** gehra / bada -> **max** · dono side match -> **&&** · koi ek path -> **||** · node dhundo -> node return
+- **Q2 COMBINE:** deep / bada -> **max** · dono side match -> **&&** · koi ek path -> **||** · node dhundo -> node return
   - special condition kuch Q me: path-sum -> LEAF pe check · LCA -> `root == p || q`
 - **Q3** answer seedha bane -> **RETURN** · parent ko height chahiye -> **height RETURN + answer GLOBAL** (diameter)
 - **Q4** subtree se bane (height / sum) -> **UPAR return** · target path pe -> **value NEECHE carry** (path-sum)
@@ -91,7 +91,7 @@
 **SAWAAL**
 
 Binary tree ka root diya hai.
-Tree ke nodes ki values teen kram me lautao:
+Tree ke nodes ki values teen order me lautao:
 preorder (node, left, right), inorder (left, node, right) aur postorder (left, right, node).
 
 **Example 1**
@@ -173,7 +173,7 @@ sirf 1 (node) kab likha, wahi badalta: pehle (pre) · 2 ke subtree ke baad (in) 
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Box khulne-band hone ka safar teeno kram me same hai ya alag? Phir 1 PRE me pehle, IN me beech, POST me aakhir kaise aaya?
+> 1. Box khulne-band hone ka safar teeno order me same hai ya alag? Phir 1 PRE me pehle, IN me beech, POST me aakhir kaise aaya?
 > 2. NULL ka box khula to wahan kya karoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -323,7 +323,7 @@ int maxDepth(TreeNode *root) {
         return 0;                           // base: null -> 0
     int left = maxDepth(root->left);
     int right = maxDepth(root->right);
-    return 1 + max(left, right);            // ★ khud = 1 + gehri branch
+    return 1 + max(left, right);            // ★ khud = 1 + deep branch
 }
 ```
 
@@ -569,7 +569,7 @@ values same, par 2 ek me LEFT, doosre me RIGHT -> false
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. (2, NULL) pe teen jaanch (dono NULL, ek NULL, val) kis kram me, ki crash na ho?
+> 1. (2, NULL) pe teen jaanch (dono NULL, ek NULL, val) kis order me, ki crash na ho?
 > 2. Left jodi se false aa gaya: right jodi kholna bhi zaroori hai? Dono jodi ka jawab kaise jodoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -1260,7 +1260,7 @@ int maxPathSum(TreeNode *root) {
 **SAWAAL**
 
 Binary tree diya hai.
-Kya har node pe uske left aur right subtree ki unchai ka farak 1 ya usse kam hai?
+Kya har node pe uske left aur right subtree ki height ka farak 1 ya usse kam hai?
 true ya false lautao.
 
 **Example 1**
@@ -1274,14 +1274,14 @@ Kyun:            1
              3   3
             / \
            4   4
-        root pe left unchai 3 (2 -> 3 -> 4), right unchai 1 (sirf 2). Farak 2 > 1.
+        root pe left height 3 (2 -> 3 -> 4), right height 1 (sirf 2). Farak 2 > 1.
 ```
 
 **Example 2**
 ```
 Input:  root = [3,9,20,null,null,15,7]
 Output: true
-Kyun:   root pe left unchai 1 (9), right 2 (20 -> 15). Farak 1, chalega.
+Kyun:   root pe left height 1 (9), right 2 (20 -> 15). Farak 1, chalega.
         9, 20, 15, 7 sab pe bhi farak 1 ya 0. Har node theek.
 ```
 
@@ -1297,7 +1297,7 @@ Kyun:   khaali tree, koi node hi nahi jahan farak bigde.
 Input:  root = [1,null,2,null,3]
 Output: false
 Kyun:   1 -> right 2 -> right 3, ek seedhi line.
-        root 1 pe left unchai 0, right unchai 2. Farak 2 > 1.
+        root 1 pe left height 0, right height 2. Farak 2 > 1.
 ```
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
@@ -1427,7 +1427,7 @@ bool isBalanced(TreeNode *root) {
 
 **SAWAAL**
 
-Ek binary tree ka preorder aur inorder kram diya hai (saari values alag).
+Ek binary tree ka preorder aur inorder order diya hai (saari values alag).
 Inse wapas wahi tree banao aur root lautao.
 
 **Example 1**
@@ -2266,7 +2266,7 @@ Kyun:   level 0 : 1           -> [1]
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar LEVEL ORDER ka bhai.
-- Level Order me har level left se right likha tha. Yahan kaunse level pe kram badalna hai?
+- Level Order me har level left se right likha tha. Yahan kaunse level pe order badalna hai?
 - copy pe [1,2,3,4,5,6,7] bana: har level ki list likh, kaunsi list ulti karni padi?
 
 </details>
@@ -2598,7 +2598,7 @@ chhote se bade: 1 2 3 4 5 6 -> teesra = 3
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. List kis kram me bani? BST pe inorder apne aap kaunsa kram deta hai?
+> 1. List kis order me bani? BST pe inorder apne aap kaunsa order deta hai?
 > 2. k 1 se gina, list 0 se: teesra number list ke kis index pe baitha hai?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
