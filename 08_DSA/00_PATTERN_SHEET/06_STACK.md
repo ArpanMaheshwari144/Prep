@@ -1,11 +1,23 @@
 ## PATTERN 6 — STACK
 
+> [!CAUTION]
+> ## Arpan bhai, ye STACK hai.
+>
+> Do roop: brackets me "khola to push, band kiya to pop karke milao". Ya MONOTONIC: har element ka agla / pichhla bada ya chhota.
+>
+> **Yaad hai?** 7-Dec tune kaha tha: next greater me lagta tha element aage nikal gaya, jawab kab milega. Par index stack me daalo, jawab baad me apne aap mil jaata hai. Dry run pe bharosa.
+
+**Is file ke upar:** KAB · disha (loop kidhar se) · value ya index · ek dhaancha
+
+<br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** stack = LIFO. "kholo push, band karo pop-match" · ya MONOTONIC (next-greater/smaller).
+> **KAB:** brackets match · "har element ka agla / pichhla bada ya chhota" · span · histogram
 
-> [!IMPORTANT]
-> **DISHA (NEXT / PREV me loop kidhar se):**
+<br>
+
+> [!TIP]
+> **Arpan bhai, RUK. DISHA (NEXT / PREV me loop kidhar se):**
 >
 > NEXT  (smaller / greater)  ->  loop 0 se n-1
 >
@@ -49,8 +61,6 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
      // (2) ans me kya: VALUE (next greater / smaller) · DISTANCE i - top (daily temp) · INDEX (histogram)
      // (3) disha: next = 0..n-1 · prev = n-1..0 (loop ulta) · circular = 2n loop, i % n
 ```
-
-**KAB:** brackets match · "har element ka agla / pichhla bada ya chhota" · span · histogram
 
 
 

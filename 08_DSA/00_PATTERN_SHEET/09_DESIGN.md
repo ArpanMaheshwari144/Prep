@@ -1,9 +1,17 @@
 ## PATTERN 9 — DESIGN (data-structure)
 
+> [!CAUTION]
+> ## Arpan bhai, ye DESIGN hai.
+>
+> Built-in ke bina khud dabba banao: array + node + pointer. HashMap = dabbon ki line, har dabbe me chain. LRU = map (kahan) + doubly linked list (kram).
+>
+> **Yaad hai?** 30-Nov tune kaha tha: LRU achha sawaal hai, doubly linked list lagti hai.
+
+**Is file ke upar:** KAB · HashMap ka dhaancha
+
+<br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** data-structure ko khud banao (built-in ke bina) -> array + pointers/nodes se.
->
 > **KAB:** "class banao": HashMap / HashSet built-in ke bina · LRU cache · get / put O(1)
 
 > [!IMPORTANT]

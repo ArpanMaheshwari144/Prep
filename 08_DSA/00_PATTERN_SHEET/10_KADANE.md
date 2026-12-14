@@ -1,9 +1,17 @@
 ## PATTERN 10 — KADANE (running value + max update)
 
+> [!CAUTION]
+> ## Arpan bhai, ye KADANE hai.
+>
+> Ek value AAGE le chalo (sum / min), har kadam pe MAX update. Ek hi chakkar, extra jagah nahi.
+>
+> **Yaad hai?** 21-Nov raat tune kaha tha: sawaal khud apne raaz kholta hai. MAX maanga to minus wala peeche chhodna hi padega, isliye `max(nums[i], ...)` ratna nahi padta.
+
+**Is file ke upar:** KAB · milte-julte
+
+<br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** ek value AAGE carry karo (min/sum), har step MAX update. single pass, O(1) space.
->
 > **KAB:** subarray ka MAX sum / product · stock ka ek baar kharido-becho
 
 **★ MILTE-JULTE (max sum vs count sum == K):** 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.

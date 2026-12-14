@@ -1,17 +1,25 @@
 ## PATTERN 7 — BINARY SEARCH
 
+> [!CAUTION]
+> ## Arpan bhai, ye BINARY SEARCH hai.
+>
+> Mid nikaalo, ek tulna se tay karo kaunsa AADHA phenkna hai. Array poora sorted ho, zaroori nahi (find peak bhi). Range array ki ho ya JAWAB ki (Koko).
+>
+> **Tera niyam (26-Nov):** sawaal me O(log n) likha ho to sabse PEHLE binary search socho, sorted ho ya na ho.
+
+**Is file ke upar:** KAB · high = mid ya mid - 1 · boundary · BS on answer me range
+
+<br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** sorted space -> mid -> aadha kaato -> O(log n). (space array ho ya ANSWER-range).
+> **KAB:** SORTED + ek jagah / threshold dhoondhna · "MIN / MAX value jisme condition sach" (answer pe BS)
 >
-> BS ko poori sorted array nahi chahiye: bas ek comparison se "kaunsa half phenko" tay ho (find-peak bhi).
->
-> ★ ARPAN KA NIYAM (26-Nov): sawaal me O(log n) likha ho -> sabse PEHLE binary search socho, sorted ho ya na ho.
+> **3 trick:** BS-on-ANSWER (koko) · sorted-half-check (rotated) · 2D-index-map (matrix).
 
-### high=mid ya high=mid-1?
+<br>
 
-> [!IMPORTANT]
-> **high=mid  vs  high=mid-1 (EK SAWAAL: "mid KHUD answer ho sakta abhi bhi?"):**
+> [!TIP]
+> **Arpan bhai, RUK. high = mid ya high = mid - 1? (EK SAWAAL: "mid KHUD answer ho sakta abhi bhi?")**
 >
 > TARGET-REJECT (basic / rotated search: mid != target pakka)   -> high = mid-1  + while (low <= high)
 >
@@ -46,9 +54,6 @@
 >
 > </details>
 
-**3 broad trick:** BS-on-ANSWER (koko) · sorted-half-check (rotated) · 2D-index-map (matrix).
-
-**KAB:** SORTED + ek jagah / threshold dhoondhna · "MIN / MAX value jisme condition sach" (answer pe BS)
 
 
 

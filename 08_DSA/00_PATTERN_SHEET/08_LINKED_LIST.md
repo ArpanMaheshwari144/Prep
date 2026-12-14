@@ -15,10 +15,11 @@
 >
 > Bina copy ke ye sawaal sirf ratta hain. Copy pe chalaya to code apne aap aata hai.
 
+**Is file ke upar:** KAB · dummy node · while me kya likhun (curr ko rokna kahan)
+
+<br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** pointer manipulation. 3 broad-trick: FAST/SLOW · REVERSE (3-pointer) · DUMMY node.
->
 > **KAB:** node / next diya · middle · cycle · ulta karo · nth from end · do list jodo
 
 > [!WARNING]
@@ -31,10 +32,10 @@
 >
 > </details>
 
-### LOOP-CONDITION (while me kya likhun)
+<br>
 
-> [!IMPORTANT]
-> **LOOP-CONDITION (while me kya likhun) -- ek sawaal: aakhri node ka bhi kaam hai, ya sirf uske NEXT ko dekhna?**
+> [!TIP]
+> **Arpan bhai, RUK. While me kya likhun? Ek sawaal: aakhri node ka bhi kaam hai, ya sirf uske NEXT ko dekhna?**
 >
 > **★ PEHLE SOCHO: curr ko ROKNA KAHAN hai?** (Arpan, k-group REDO_2)
 > - **Rokna hi nahi, bas ginna / har node chhoona** -> `while (curr != NULL)`, aage badhte jao. Yahan `curr->next` pe roka
