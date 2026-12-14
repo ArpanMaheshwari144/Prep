@@ -1,28 +1,39 @@
 ## PATTERN 16 — BACKTRACKING (choose / explore / un-choose)
 
-
-> [!IMPORTANT]
-> **KAB:** "saare subsets / permutations / combinations", "N-queens", "har combination try karo".
-
-> [!IMPORTANT]
-> **BROAD IDEA:** saari possibilities explore -> solution EK-EK step build;
-> galat lage -> PEECHE aao (backtrack) -> agla raasta.
+> [!CAUTION]
+> ## Arpan bhai, backtracking = PED.
 >
-> **MAZE:** raasta pakdo -> dead-end -> WAPAS last-junction -> doosra try. har element pe CHOICE(s).
+> Yaad rakhni ek hi chaal: **CHOOSE -> EXPLORE -> UN-CHOOSE.** Copy pe ped bana, ek had tak; jahan samajh aaye wahin ruk, aur neeche mat jaa.
 >
-> **DECISION TREE:** har node = choice-point; har leaf tak ka raasta = ek possible answer.
+> **Yaad hai?** 30-Nov tune subsets ka trace khud chalaya: 2 nikla to us call ka i wapas 1, phir i++ -> [1,3]. Aur bola "aaj samjha recursion me log tree kyun bolte".
+
+**Is file ke upar:** KAB · TEMPLATE + 2 roop · for-loop me "chhodo" kahan gaya
+
+<br>
 
 > [!IMPORTANT]
-> **TEMPLATE (3 step):** CHOOSE (path me daalo) -> EXPLORE (aage recurse)
-> -> UN-CHOOSE (pop / undo -> agli choice).
+> **KAB:** "SAARE" subsets / permutations / combinations · "har combination try karo" · grid me word dhoondho · N-queens
 
-### 2 FORMS = SAME cheez, alag likhawat (dono me core: CHOOSE -> EXPLORE -> UN-CHOOSE):
+<br>
 
-```
-   A) INCLUDE / EXCLUDE : 2 call (liya / nahi liya), record BASE (index == n) pe
-   B) FOR-LOOP (start)  : loop se har element pe branch, record HAR node pe, alag base nahi
-                          (index == n -> loop chalta hi nahi -> khud ruk jaata)
-```
+> [!IMPORTANT]
+> **TEMPLATE (3 step):** CHOOSE (path me daalo) -> EXPLORE (aage recurse) -> UN-CHOOSE (pop / undo -> agli choice).
+> Galat lage -> PEECHE aao (backtrack) -> agla raasta. Har node = ek choice; leaf tak ka raasta = ek jawab.
+>
+> **2 ROOP, same cheez, alag likhawat:**
+> ```
+>    A) LO / CHHODO (include / exclude) : 2 call (liya / nahi liya), record BASE (index == n) pe
+>    B) FOR-LOOP (start)                : har element pe ek daal, record HAR node pe
+> ```
+
+> [!TIP]
+> **Arpan bhai, RUK. Ye padh.**
+>
+> FOR-LOOP wale roop me **record HAR NODE pe, alag base case NAHI.**
+> `index == n` hua to `i < n` jhootha, loop chalta hi nahi, call apne aap ruk jaati.
+> (Tera nikala, 13-Dec.) Redo me base case likhne baitha to yahin wapas aa.
+
+<br>
 
 > [!NOTE]
 > **FOR-LOOP me "CHHODO" kahan gaya? (Arpan, 13-Dec)** "for loop bhi to lo / chhodo hi hai. i aage badhega to pichhla apne aap skip ho jaata, alag se likhna nahi padta."
@@ -35,65 +46,6 @@
 >   agla i lena hi "chhodo" hai.
 > ```
 > Dhyaan: PERMUTATIONS me loop har baar 0 se + `used[]` (ye "aage badho, pichhla chhodo" nahi lagta). COMBINATION SUM me recurse `i` (wahi dobara le sakte), baaki me `i + 1`.
-
-> [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - Beech me return: n = 2 jodi bracket. ye do line copy pe likho aur "" se ped chalao:
-> ```
->     if (open < n)     return solve(open + 1, close, path + '(', ...);
->     if (close < open) solve(open, close + 1, path + ')', ...);
-> ```
-> - "(" pe pahunche: pehli line chali aur return hua. doosri line tak kabhi pahunche? ped me kitni string bani, honi kitni thi? ab return wali line function ki sabse aakhri line ho, uske baad kuch chalna bacha tha? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> **GOTCHA 1 — EARLY RETURN 2ND BRANCH MAAR DETA:**
-> ```
->     if (cond1) return solve(...);           // GALAT: function yahin exit -> neeche wali branch kabhi nahi
->     if (cond2) solve(...);
-> ```
-> // FIX: har branch bina return:  if (cond1) solve(...);  if (cond2) solve(...);
->
-> // return HARMFUL sirf jab uske BAAD chalne wala code ho. LAST line pe return = safe.
->
-> // BEECH me return = agla branch maar deta (void / non-void se lena-dena NAHI, FLOW ka rule).
->
-> </details>
-
-> [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - else if: n = 2 jodi bracket, "(" pe khade ho (open 1, close 0). ye code chalao:
-> ```
->     if (open < n)          solve(... '(' ...);
->     else if (close < open) solve(... ')' ...);
-> ```
-> - dono shart sach hain: if / if se kitni daal nikalti, else if se kitni? kitni string bani? ab sirf ek cheez dhoondhni ho (word grid me hai ya nahi), wahan else if se kuch chhoota? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> **GOTCHA 2 — `else if` MAT LAGAO (dono branch ALAG if):**
-> ```
->     if (cond1) solve(...);                  // sahi: dono chalti
->     if (cond2) solve(...);
-> ```
-> // else if = "ek mil gaya, bas" -> cond1 sach to cond2 KABHI nahi. backtracking = HAR combination banana.
->
-> // dhoondhne wale code me else if theek (ek jawab). BANANE wale code me GALAT (saare jawab).
->
-> </details>
-
-> [!IMPORTANT]
-> **KAB:** "SAARE" subsets / permutations / combinations · grid me word dhoondho · N-queens
-
-> [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - Grid me wapas aate cell ka kya: board ek row B A A, word "AAB" likho, neeche vis F F F. beech wale A se chalo, cell pe pahunchte hi vis T, aage dekho. raasta fail hua, wapas aaye par vis T hi chhoda. ab aakhri A se chalo: beech wale A pe ja sakte? AAB mila? wapas aate kya karna tha? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> ★ DHYAAN: grid: visit mark -> explore -> UNMARK
->
-> </details>
 
 
 
@@ -1463,6 +1415,47 @@ Input:  n = 3
 Output: ["((()))","(()())","(())()","()(())","()()()"]
 Kyun:   3 '(' aur 3 ')' ke jitne kram me ')' kabhi '(' se aage nahi nikalta, wo yahi 5 hain.
 ```
+
+> [!TIP]
+> **Arpan bhai, RUK. Is sawaal ke do jaal, code se PEHLE copy pe chala.**
+>
+> **Jaal 1, beech me return:** n = 2 jodi bracket. Ye do line copy pe likho aur "" se ped chalao:
+> ```
+>     if (open < n)     return solve(open + 1, close, path + '(', ...);
+>     if (close < open) solve(open, close + 1, path + ')', ...);
+> ```
+> "(" pe pahunche: pehli line chali aur return hua. Doosri line tak kabhi pahunche? Ped me kitni string bani, honi kitni thi?
+>
+> **Jaal 2, else if:** "(" pe khade ho (open 1, close 0). Ye code chalao:
+> ```
+>     if (open < n)          solve(... '(' ...);
+>     else if (close < open) solve(... ')' ...);
+> ```
+> Dono shart sach hain: if / if se kitni daal nikalti, else if se kitni?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
+> **JAAL 1, EARLY RETURN 2ND BRANCH MAAR DETA:**
+> ```
+>     if (cond1) return solve(...);           // GALAT: function yahin exit -> neeche wali branch kabhi nahi
+>     if (cond2) solve(...);
+> ```
+> // FIX: har branch bina return:  if (cond1) solve(...);  if (cond2) solve(...);
+>
+> // return HARMFUL sirf jab uske BAAD chalne wala code ho. LAST line pe return = safe.
+>
+> // BEECH me return = agla branch maar deta (void / non-void se lena-dena NAHI, FLOW ka rule).
+>
+> **JAAL 2, `else if` MAT LAGAO (dono branch ALAG if):**
+> ```
+>     if (cond1) solve(...);                  // sahi: dono chalti
+>     if (cond2) solve(...);
+> ```
+> // else if = "ek mil gaya, bas" -> cond1 sach to cond2 KABHI nahi. backtracking = HAR combination banana.
+>
+> // dhoondhne wale code me else if theek (ek jawab). BANANE wale code me GALAT (saare jawab).
+>
+> </details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
