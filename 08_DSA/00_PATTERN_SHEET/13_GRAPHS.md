@@ -7,6 +7,27 @@
 >
 > **Yaad hai?** Lenskart (11-Oct) aur Neuron7 (29-Nov), dono OA me topo sort aaya, aur dono baar tune turant pehchana.
 
+**GRAPH KA NAKSHA: sab BFS ka hi roop** (queue + visited)
+
+```
+                                   BFS  (queue + visited)
+                                    |
+   ------------------------------------------------------------------------------
+   |                  |                  |                   |                  |
+ VISITED            RANG               LEVEL               DOORI              INDEGREE
+ dekha ya nahi?     do rang: 0 / 1     sz = ek round       sabse sasta        jis pe 0 teer
+ (true / false)     padosi ulta rang   (ek minute / step)  pehle nikle        aate, wo pehle
+   |                  |                  |                   |                  |
+ Path Exists        Bipartite          Rotting Oranges     Dijkstra           Course Schedule
+ Components                            Word Ladder         Flights            Build Order
+ Clone Graph
+ (map = visited)
+
+ Islands / Max Area: DFS se likhe, par wahi chaal: har andekhe pe naya traversal.
+ Flights: heap nahi, queue + stops.
+ DSU: ALAG algorithm (parent + rank), BFS nahi.
+```
+
 **Is file ke upar:** KAB · tree se graph · DFS kab · input kaise · outer loop (sabse badi trick) · BFS / DFS · visited kab · level BFS · grid ke padosi
 
 <br>
