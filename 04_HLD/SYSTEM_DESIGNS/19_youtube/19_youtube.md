@@ -53,6 +53,7 @@ saath me:
  8c  har reel poori pehle se, 29 sec bekaar      ->  sirf shuru ke tukde (2, phir 4, 8 sec); pattern se kitna laana
  8d  pattern kaise banta                         ->  pehle region trending, phir user signal (cold start)
  8e  1-2 reel achhi nahi lagi                    ->  ek-do skip pe nahi hatao, 7 din koi nahi dekhe tab
+ 9   viral vlog private kiya, CDN se phir bhi chali ->  chhotu ko bolo CDN se hatao (invalidate) + CDN pe TTL, wapas aake setting dekhe
 ```
 
 ## FR / NFR / Numbers / API (interview me pehle 2 minute)
@@ -441,6 +442,38 @@ flowchart TB
     classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
     classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
     style PF fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
+```
+
+## 9. Viral vlog PRIVATE kiya, par CDN se phir bhi chal gaya (chhotu ko bolo hatao + TTL)
+
+Goa vlog viral, uske tukde Mumbai / Delhi / Dubai ke CDN pe. Ravi ne link dost ko bheja. Shaam ko Arpan ne vlog private
+kar diya, DB me flag lag gaya. Agle din dost ne link khola: request seedha Mumbai ke CDN pe gayi, mere paas aayi hi nahi,
+tukde wahan pade the, video chal gayi.
+
+CDN ek bada bhai hai jo maan ke chalta ki cheez badalti nahi; par yahan cheez badal chuki. Video chhotu ko di thi, chhotu
+saamne serve kar raha, main peeche chai pi raha. Setting private hui to main chhotu ko bolunga: "ye video private ho
+chuki, apne CDN se hata de." Ya CDN pe TTL rakho: 1 ghante tak hi rakho, 1 ghante baad CDN wapas mere paas aayega aur
+setting dekhega. Jaldi chahiye to jaldi invalidate kar do. YouTube ke CDN apne hain, cheez hamare haath me.
+
+**Asli naam:** chhotu ko bolo hata de = CDN cache invalidation (purge) · 1 ghante tak rakho = CDN pe TTL · wapas aake
+setting dekhe = origin pe permission check (private flag).
+
+**Trade-off:** view count 2 minute late chalega, par private video me samjhauta nahi; isliye private hote hi purge, TTL
+ke bharose nahi chhodna.
+
+```mermaid
+flowchart LR
+    U(["dost ne link khola"]):::pill
+    C["Mumbai CDN<br/>(tukde pade)"]:::bad
+    O["mere paas: DB me PRIVATE"]:::card
+    U --> C
+    C -. "pehle: seedha chal gayi" .-> U
+    O -- "chhotu, hata de<br/>(invalidate)" --> C
+    C -- "TTL khatam: wapas aao,<br/>setting dekho" --> O
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef bad fill:#5c1f24,stroke:#e05561,color:#fff
 ```
 
 ---

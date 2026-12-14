@@ -50,6 +50,7 @@ saath me:
  8c  har reel poori pehle se, 29 sec bekaar      ->  sirf shuru ke tukde (2, phir 4, 8 sec); pattern se kitna laana
  8d  pattern kaise banta                         ->  pehle region trending, phir user signal (cold start)
  8e  1-2 reel achhi nahi lagi                    ->  ek-do skip pe nahi hatao, 7 din koi nahi dekhe tab
+ 9   viral vlog private kiya, CDN se phir bhi chali ->  chhotu ko bolo CDN se hatao (invalidate) + CDN pe TTL, wapas aake setting dekhe
 ```
 
 ████████████████████████████████████████████████
@@ -281,6 +282,14 @@ Shuru me Instagram ke paas hamara kuch nahi hota, kuch bhi dikhata; 1-2 din patt
 **Arpan:** 1-2 page pe poori kitaab nahi phaadunga; kya pata teesre-chauthe page pe interesting lage. Thoda-thoda dikhao, pattern samjho. Haan, 7 din nikal gaye aur kisi ne nahi padhi, to us kitaab ko zaroor hata dunga.
 
 *Technical me:* region / sub-region pe trending (cold start), user signal se personal feed; ek-do skip pe nahi hatao, lambe waqt tak koi engagement nahi to hatao.
+
+**9. Arpan ka Goa vlog viral, tukde Mumbai / Delhi / Dubai ke CDN pe. Ravi ne link dost ko WhatsApp kiya. Shaam ko Arpan ne vlog PRIVATE kar diya, DB me flag lag gaya. Agle din dost ne link khola: request seedha Mumbai ke CDN pe, tukde wahan pade the, video chal gayi.**
+
+**Arpan:** CDN ek tarah ka bada bhai hai jo maan ke chalta ki cheez badalti nahi. Par yahan cheez badal chuki hai. Maan lo ek banda mujhe video de ke gaya, log baar-baar dekhne aa rahe, to maine wo chhotu ko de di; chhotu saamne baith ke serve kar raha, main peeche chai pi raha. Ab setting private ho gayi. Request to CDN tak hi jaayegi, mere paas nahi aayegi. To main chhotu ko bolunga: "chhotu, ye video private ho chuki hai, apne CDN se hata de."
+
+Ya CDN pe TTL rakh sakte: video daali to 1 ghante tak rakho. 1 ghante baad CDN wapas mere paas aayega, setting dekhega; theek hai to theek. Jaldi expire karna ho to jaldi invalidate kar do. YouTube ke CDN apne hain, cheez hamare haath me hai: DB me flag laga, dekha video CDN me hai, to cache invalidate kar do, ya TTL apne aap expire.
+
+*Technical me:* "chhotu ko bolo CDN se hata de" = CDN cache invalidation (purge) · "1 ghante tak rakho" = CDN pe TTL · "wapas aake setting dekhe" = origin pe permission check (private flag).
 
 &nbsp;
 
