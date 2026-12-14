@@ -3,9 +3,11 @@
 > [!CAUTION]
 > ## Arpan bhai, ye BINARY SEARCH hai.
 >
-> Mid nikaalo, ek tulna se tay karo kaunsa AADHA phenkna hai. Array poora sorted ho, zaroori nahi (find peak bhi). Range array ki ho ya JAWAB ki (Koko).
+> **BROAD IDEA:** sorted space -> mid -> aadha kaato -> O(log n). (space array ho ya ANSWER-range).
 >
-> **Tera niyam (26-Nov):** sawaal me O(log n) likha ho to sabse PEHLE binary search socho, sorted ho ya na ho.
+> BS ko poori sorted array nahi chahiye: bas ek comparison se "kaunsa half phenko" tay ho (find-peak bhi).
+>
+> ★ ARPAN KA NIYAM (26-Nov): sawaal me O(log n) likha ho -> sabse PEHLE binary search socho, sorted ho ya na ho.
 
 **Is file ke upar:** KAB · high = mid ya mid - 1 · boundary · BS on answer me range
 

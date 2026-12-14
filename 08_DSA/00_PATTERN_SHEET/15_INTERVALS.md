@@ -3,7 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye INTERVALS hai.
 >
-> [start, end] dikha to pehla kaam SORT. Phir left se right, har ek ko sirf pichhle wale se milao.
+> **BROAD IDEA:** interval = [start,end] dikha -> PEHLA reflex = SORT. Phir left-to-right handle karo.
 >
 > **Yaad hai?** 31-Jul Meeting Rooms me `[1,5] [5,10]`: 5 pe khatam, 5 pe shuru, takraav hai ya nahi? Wahi `<` ya `<=` ka jaal.
 
@@ -12,7 +12,9 @@
 <br>
 
 > [!IMPORTANT]
-> **KAB:** [start, end] diye · merge · meeting · kitne room · insert. (calendar, booking jaisi asli cheezein)
+> **KAB:** [start, end] diye · merge · meeting · kitne room · insert
+>
+> REAL: calendar/meeting-scheduling, booking, resource-alloc.
 
 ### DECISION — sawaal ka verb tool chunta
 

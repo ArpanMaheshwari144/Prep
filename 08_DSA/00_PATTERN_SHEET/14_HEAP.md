@@ -3,7 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye HEAP hai.
 >
-> Baar-baar MIN ya MAX chahiye aur data badal raha: heap. Asli sawaal har baar ek: **is sawaal me MIN-heap ya MAX-heap?**
+> **BROAD IDEA:** baar-baar MIN ya MAX + data BADALTA -> HEAP (sort mahenga). top O(1), push/pop O(log n).
 >
 > **Yaad hai?** Aaj (14-Dec) tune kaha: heap ke zyaadatar sawaal trick wale hain, ekdum pata lagna chahiye ki yahan max lagega ya min.
 
@@ -15,11 +15,7 @@
 > **KAB:** top-K · k-th largest / smallest · baar-baar min / max aur data badal raha · merge-k-lists · Dijkstra · median-stream.
 
 > [!TIP]
-> **Arpan bhai, RUK. Kaunsa heap?**
->
-> "k sabse BADE" -> MIN-heap, size k (chhota bahar phenko, bade bachte) · "k sabse CHHOTE" -> MAX-heap, size k. Ulta lagta hai, yahi jaal hai.
->
-> baar-baar SABSE BADA uthao -> MAX-heap · baar-baar SABSE CHHOTA -> MIN-heap · median -> DONO.
+> **Arpan bhai, RUK. MIRROR-RULE:** "k sabse BADE" -> MIN-heap size k ; "k sabse CHHOTE" -> MAX-heap size k. O(n log k).
 
 ### C++ syntax
 

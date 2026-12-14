@@ -3,7 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye TWO POINTER hai.
 >
-> Do ungli, ek saath chalao: dono kinaare se andar, ya ek tez ek dheere. Ek hi chakkar me kaam, O(n).
+> **BROAD IDEA:** do pointer (dono taraf se, ya slow-fast) -> ek saath move karke O(n).
 >
 > **Yaad hai?** 10-Dec grill me 3 Sum pe "dono -1 door-door baithe hain" dekh ke tune khud bola: pehle SORT. Wahi is file ki pehli chaabi hai.
 

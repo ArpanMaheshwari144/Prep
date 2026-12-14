@@ -3,7 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye DESIGN hai.
 >
-> Built-in ke bina khud dabba banao: array + node + pointer. HashMap = dabbon ki line, har dabbe me chain. LRU = map (kahan) + doubly linked list (kram).
+> **BROAD IDEA:** data-structure ko khud banao (built-in ke bina) -> array + pointers/nodes se.
 >
 > **Yaad hai?** 30-Nov tune kaha tha: LRU achha sawaal hai, doubly linked list lagti hai.
 

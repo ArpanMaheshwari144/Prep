@@ -3,7 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye SLIDING WINDOW hai.
 >
-> Ek hi dhaancha: j aage badhao (andar lo), window kharab hui to i aage (bahar nikaalo), phir ans. Badalti sirf do cheez: IF ya WHILE, aur "kharab" kya hai.
+> **ONE SKELETON:** sirf 2 cheez badalti: (1) inner IF (fixed, ek remove) ya WHILE (variable, jab tak invalid) (2) "WINDOW BAD" kya + kya track. baaki dhaancha har baar SAME.
 >
 > **Yaad hai?** 5-Dec tune khud kaha tha: "jo bole brute se min window ka code nikla, wo jhooth." Minus-plus, while, exit, ye sab pattern se aate hain, isliye dhaancha yaad rakh.
 
@@ -52,9 +52,9 @@
 > [!TIP]
 > **Arpan bhai, RUK. Ye padh.**
 >
-> Shrink ke BAAD window HAMESHA valid, isliye ans bina kisi if ke (koi `if (== k)` nahi).
+> **KEY:** shrink ke BAAD window HAMESHA valid -> ans UNCONDITIONAL (koi if(==k) nahi).
 >
-> **Length ya count:** length -> `max(ans, j - i + 1)` · subarray COUNT -> `count += (j - i + 1)` (window ka size).
+> **LENGTH ya COUNT:** length -> max(ans, j-i+1) · subarray COUNT -> count += (j-i+1) (window size).
 
 **KYA TRACK:** sum · freq-map (distinct=map.size / char-count) · zeros-count · product · maxFreq.
 

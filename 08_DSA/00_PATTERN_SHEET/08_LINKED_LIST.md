@@ -7,6 +7,8 @@
 >
 > Teen-chaar chaal hain (fast / slow, reverse, dummy node), bas. Baaki sab copy pe teer kheench ke nikalta hai.
 >
+> **BROAD IDEA:** pointer manipulation. 3 broad-trick: FAST/SLOW · REVERSE (3-pointer) · DUMMY node.
+>
 > **Yaad hai?**
 > - **Reverse k-group:** copy pe ek-ek node ghuma ke 3rd, 2nd, 1st kiya tha, tab bana tha. Aur wahin tune khud pakda tha: pehle soch, `curr` ko rokna kahan hai.
 > - **Reorder list:** `size / 2` aur stack ka top node, dono tune copy pe hi nikaale the.

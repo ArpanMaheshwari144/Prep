@@ -17,21 +17,25 @@
 <br>
 
 > [!IMPORTANT]
-> **TEMPLATE (3 step):** CHOOSE (path me daalo) -> EXPLORE (aage recurse) -> UN-CHOOSE (pop / undo -> agli choice).
-> Galat lage -> PEECHE aao (backtrack) -> agla raasta. Har node = ek choice; leaf tak ka raasta = ek jawab.
+> **BROAD IDEA:** saari possibilities explore -> solution EK-EK step build;
+> galat lage -> PEECHE aao (backtrack) -> agla raasta.
 >
-> **2 ROOP, same cheez, alag likhawat:**
+> **MAZE:** raasta pakdo -> dead-end -> WAPAS last-junction -> doosra try. har element pe CHOICE(s).
+>
+> **DECISION TREE:** har node = choice-point; har leaf tak ka raasta = ek possible answer.
+>
+> **TEMPLATE (3 step):** CHOOSE (path me daalo) -> EXPLORE (aage recurse)
+> -> UN-CHOOSE (pop / undo -> agli choice).
+>
+> **2 FORMS = SAME cheez, alag likhawat (dono me core: CHOOSE -> EXPLORE -> UN-CHOOSE):**
 > ```
->    A) LO / CHHODO (include / exclude) : 2 call (liya / nahi liya), record BASE (index == n) pe
->    B) FOR-LOOP (start)                : har element pe ek daal, record HAR node pe
+>    A) INCLUDE / EXCLUDE : 2 call (liya / nahi liya), record BASE (index == n) pe
+>    B) FOR-LOOP (start)  : loop se har element pe branch, record HAR node pe, alag base nahi
+>                           (index == n -> loop chalta hi nahi -> khud ruk jaata)
 > ```
 
 > [!TIP]
-> **Arpan bhai, RUK. Ye padh.**
->
-> FOR-LOOP wale roop me **record HAR NODE pe, alag base case NAHI.**
-> `index == n` hua to `i < n` jhootha, loop chalta hi nahi, call apne aap ruk jaati.
-> (Tera nikala, 13-Dec.) Redo me base case likhne baitha to yahin wapas aa.
+> **Arpan bhai, RUK. B) FOR-LOOP (start):** loop se har element pe branch, **record HAR node pe, alag base nahi** (index == n -> loop chalta hi nahi -> khud ruk jaata).
 
 <br>
 

@@ -3,7 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye MATRIX hai.
 >
-> 2D grid pe index ka khel. Copy pe grid bana, kinaare (boundary) aur disha dhyaan se.
+> **BROAD IDEA:** 2D grid pe index-navigation (boundary/direction careful; copy-pen pe grid banao).
 >
 > **Yaad hai?** 25-Nov tune kaha tha: matrix ke chaaron (set zeroes, spiral, transpose, count servers) turant dimaag me aa gaye.
 

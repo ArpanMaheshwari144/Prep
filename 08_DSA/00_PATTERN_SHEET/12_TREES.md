@@ -3,7 +3,8 @@
 > [!CAUTION]
 > ## Arpan bhai, ye TREES hai.
 >
-> Har sawaal = recursion. Teen cheez: BASE (null pe ruko), dono taraf NEECHE bhejo, upar COMBINE karo. Baaki sirf base aur combine badalte.
+> **BROAD IDEA:** har tree-Q = RECURSION on TreeNode(val, left, right).
+> 3 cheez -> BASE (null pe return) · dono taraf RECURSE · COMBINE.
 >
 > **Yaad hai?** 14-Dec ki jaanch me Diameter pe `2 - 1 - 3` ke dabbe gin ke 3 bola tha, jawab 2 tha. Isliye neeche hara RUK.
 
@@ -17,9 +18,7 @@
 > **★ DHYAAN:** BST ka inorder = sorted
 
 > [!TIP]
-> **Arpan bhai, RUK. LAMBAI = LAKEEREIN (edges), DABBE (nodes) NAHI.**
->
-> `1 - 2` ki lambai 1 (beech me ek lakeer). `2 - 1 - 3` = 2. Diameter / path ki ginti pe pehle socho: lakeer gin raha ya dabbe?
+> **Arpan bhai, RUK. ★ LAMBAI = LAKEEREIN (edges), DABBE (nodes) NAHI:** `1 - 2` ki lambai 1 (beech me ek lakeer). `2 - 1 - 3` = 2. Diameter / path ki ginti pe pehle socho: lakeer gin raha ya dabbe? (14-Dec, sheet jaanch me "2 1 3" ke dabbe gine the)
 
 ### Recurse PEHLE ya baad?
 

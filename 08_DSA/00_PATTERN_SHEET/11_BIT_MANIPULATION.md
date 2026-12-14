@@ -1,9 +1,7 @@
 ## PATTERN 11 — BIT MANIPULATION (XOR)
 
 > [!CAUTION]
-> ## Arpan bhai, ye BIT hai. Yahan sab TRICK hai.
->
-> XOR: `a ^ a = 0` (jodi kat gayi), `a ^ 0 = a` (akela bacha). Counting bits: i by 2 ke paas jao.
+> ## Arpan bhai, ye BIT hai.
 >
 > **Yaad hai?** Aaj (14-Dec) Counting Bits MIK ki video se kiya, 10/10. Tune kaha: "ye trick based sawaal hai, wahan baith ke banaunga nahi."
 

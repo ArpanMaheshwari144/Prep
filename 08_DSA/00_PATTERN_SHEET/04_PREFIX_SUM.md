@@ -3,7 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye PREFIX SUM hai.
 >
-> Chalta jod pehle se rakh lo, phir kisi bhi tukde ka jod ek ghatao se: `sum[j] - sum[i - 1]`. Baar-baar loop nahi.
+> **BROAD IDEA:** running sum pehle se rakho -> range/left-right sum O(1) (baar-baar loop nahi).
 >
 > **Yaad hai?** Aaj (14-Dec) Product Except Self ka redo: left wala guna aur right wala guna, wahi prefix ka hi roop hai.
 
