@@ -22,13 +22,13 @@
  Components                            Word Ladder         Flights            Build Order
  Clone Graph
  (map = visited)
-
- Islands / Max Area: DFS se likhe, par wahi chaal: har andekhe pe naya traversal.
- Flights: heap nahi, queue + stops.
- DSU: ALAG algorithm (parent + rank), BFS nahi.
 ```
 
-**Is file ke upar:** KAB · tree se graph · DFS kab · input kaise · outer loop (sabse badi trick) · BFS / DFS · visited kab · level BFS · grid ke padosi
+- **Islands / Max Area:** DFS se likhe, par wahi chaal: har andekhe pe naya traversal.
+- **Flights:** heap nahi, queue + stops.
+- **DSU:** ALAG algorithm (parent + rank), BFS nahi.
+
+**Is file ke upar:** KAB · tree se graph · BFS ya DFS (RUK) · input kaise · outer loop (sabse badi trick) · BFS / DFS code · visited kab · level BFS · grid ke padosi
 
 <br>
 
@@ -41,47 +41,49 @@
 > (1) CYCLE ho sakti -> VISITED chahiye (warna A->B->C->A infinite loop)
 >
 > (2) pointers ki jagah ADJACENCY LIST.
+>
+> **TREE se transfer:** BFS = queue (level-order jaisa) · DFS = recursion (left/right ki jagah adj[node]). bas 'visited' add karo.
+>
+> **visited HAMESHA (cycle rok) -> push/enter ke waqt mark.**
 
-> [!IMPORTANT]
-> **TREE se transfer:** BFS = queue (level-order jaisa) · DFS = recursion (left/right ki jagah adj[node]).
-> bas 'visited' add karo.
-
-### DFS KAB LAGTA, KAB NAHI (pehle ye dekho)
-
-**DFS** = ek raasta pakdo, jahan tak ja sako jao, ruk gaye to laut ke agla raasta. Recursion se likhte (ya apne stack se).
-Tree ka har traversal aur backtracking bhi yahi chalna hai: ant tak jao, laut ke doosra.
-(har recursion DFS nahi: binary search / merge sort recursion hain par raaste nahi ghoomte)
-
-**DFS LAGTA** (jude hue cheezein, **SHAPE KUCH BHI chalegi**):
-- **grid:** islands (kitne tukde) · max area of island (sabse bada tukda) · word search (grid me raasta)
-- **graph:** path exists · connected components · clone graph · cycle dhoondhna
-- **tree:** inorder / preorder / postorder · diameter · max path sum · height
-- **backtrack:** subsets · permutations · combinations · combination sum (saare raaste ghoom ke)
-
-**DFS NAHI LAGTA:**
-1. **SEEDHI DEEWAR wali shape** (rectangle / square, sirf 1 se bhara) -> maximal rectangle = har row histogram (**STACK**). DFS kone pe mud ke L / T bhi gin leta: `[[1,0,1,0,0],[1,0,1,1,1],[1,1,1,1,1],[1,0,0,1,0]]` pe DFS = 13, jawab 6. (06_STACK)
-2. **KAM SE KAM step / minute** (bina weight) -> **BFS** level-order (rotting oranges, word ladder). DFS pehla mila raasta deta, chhota wala nahi.
-3. **WEIGHT wala sabse chhota raasta** -> **Dijkstra** (min-heap).
-4. **KRAM chahiye** (pehle ye, phir wo) / cycle hai ya nahi -> **topo sort** Kahn's (BFS + indegree). (DFS se bhi banta, par folder me Kahn's)
-
-> [!TIP]
-> **Arpan bhai, RUK. PEHCHAAN EK LINE:** shape kuch bhi chalegi -> **DFS** · seedhi deewar chahiye -> **DFS nahi** · "kam se kam" -> **BFS**.
-
-<br>
+### BFS ya DFS? (pehle ye dekho)
 
 > [!TIP]
 > **Arpan bhai, RUK. BFS ya DFS? Tasveer pehle** (14-Dec tune dono ulte bol diye the, isliye ye dabba):
 >
 > **BFS = LEHAR / makdi ka jaala.** Paani me pathar: pehle paas wale, phir unke paas wale. Pehle chhota, phir bada hota jaata, kyunki queue me har baari agla level. Queue me daalo, nikalo.
 >
-> **DFS = EK GALLI.** Ek raasta pakdo, jahan tak ja sako jao, deewar aayi to laut ke agli galli. Recursion.
+> **DFS = EK GALLI.** Ek raasta pakdo, jahan tak ja sako jao, deewar aayi to laut ke agli galli. Recursion (ya apne stack se).
 >
 > **Batti kab jale (teen bucket):**
 > 1. **"Kam se kam step / minute / kadam"** aur raaste pe weight nahi -> **BFS, aankh meech ke.** Lehar jis level pe pehli baar pahunchi wahi sabse chhota; DFS pehla mila raasta deta, chhota nahi. (rotting oranges, word ladder)
-> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte / cycle hai?"** -> **dono chalte**, bas poora jhund ghoomna hai, kram se farak nahi. Likhna chhota = **DFS**. (islands, max area, components)
+> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte?"** -> **dono chalte**, bas poora jhund ghoomna hai, kram se farak nahi. Likhna chhota = **DFS**. (islands, max area, components)
 > 3. **Saare raaste ghoomne hain** (ant tak jao, laut ke doosra) -> **sirf DFS**. (backtracking, word search, tree traversal)
 >
 > **Ek hi sawaal poochh:** isme sabse kam kadam maange hain? **Haan -> BFS. Nahi -> DFS** (aasaan hai).
+>
+> **CYCLE:** dosti (dono taraf, A — B) = BFS / DFS, bas jahan se aaye (parent) usko cycle mat gino · teer (ek taraf, Maths -> Physics) = Kahn's (indegree), saare na nikle to cycle (Course Schedule).
+
+Tree ka har traversal aur backtracking bhi DFS hi chalna hai: ant tak jao, laut ke doosra.
+(har recursion DFS nahi: binary search / merge sort recursion hain par raaste nahi ghoomte)
+
+**DFS LAGTA** (jude hue cheezein, tedhi-medhi shape bhi chalegi):
+- **grid:** islands (kitne tukde) · max area of island (sabse bada tukda) · word search (grid me raasta)
+- **graph:** path exists · connected components · clone graph · cycle (dosti wala graph)
+- **tree:** inorder / preorder / postorder · diameter · max path sum · height
+- **backtrack:** subsets · permutations · combinations · combination sum (saare raaste ghoom ke)
+
+**DFS NAHI LAGTA:**
+1. **SEEDHI DEEWAR wali shape** (rectangle / square, sirf 1 se bhara) -> maximal rectangle = har row histogram (**STACK**, 06_STACK). DFS kone pe mud ke L / T bhi gin leta:
+   ```
+   1 0 1 0 0
+   1 0 1 1 1        DFS   = 13  (saare jude 1, shape tedhi-medhi)
+   1 1 1 1 1        jawab = 6   (beech ki 2 row x 3 col, poora bhara rectangle)
+   1 0 0 1 0
+   ```
+2. **KAM SE KAM step / minute** (bina weight) -> **BFS** level-order (upar bucket 1).
+3. **WEIGHT wala sabse chhota raasta** -> **Dijkstra** (min-heap).
+4. **KRAM chahiye** (pehle ye, phir wo) / teer wale graph me cycle -> **topo sort** Kahn's (BFS + indegree). (DFS se bhi banta, par folder me Kahn's)
 
 ### INPUT-FORM pehchano (pehle ye -- kab adj-list banani, kab NAHI):
 
@@ -100,17 +102,13 @@ Tree ka har traversal aur backtracking bhi yahi chalna hai: ant tak jao, laut ke
 >
 > **Aasaan shabdon me:** "kitne group / toota graph" -> har andekhe node pe naya traversal. "ek source se target" -> ek hi traversal.
 
-```
-   Q1  OUTER-LOOP chahiye? (SABSE bada -- yehi trick)
-        kitne group / poora graph / disconnected -> HAAN:
-             for (i : all nodes)  if (!vis[i]) { count++; BFS(i); }   // sirf unvisited pe: naya group
-                                                                      //   (CC, Islands)
-        ek source -> target / ek hi component -> NAHI: sirf source se EK traversal   (Path-Exists)
+```cpp
+for (i : all nodes)  if (!vis[i]) { count++; BFS(i); }   // sirf unvisited pe: naya group (CC, Islands)
 ```
 
+**Q2 code: BFS aur DFS saath-saath** (kab kaunsa = upar RUK dabba)
+
 ```
-   Q2  DFS ya BFS? (connectivity ke liye dono same)
-        BFS = shortest-path / level (unweighted) · DFS = recursion, code chhota
         BFS (queue):                          DFS (recursion):
             vis[start] = true;                    void dfs(int node) {
             q.push(start);                            vis[node] = true;
@@ -123,8 +121,9 @@ Tree ka har traversal aur backtracking bhi yahi chalna hai: ant tak jao, laut ke
                         q.push(nbr);
                     }
             }
-        GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'2').
 ```
+
+GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'2').
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
@@ -162,16 +161,14 @@ Tree ka har traversal aur backtracking bhi yahi chalna hai: ant tak jao, laut ke
 ```
 **sz pehle pakdo; steps++ level ke baad, andar nahi** (rotting, min-steps-in-grid, word-ladder)
 
+**Q3 neighbours kaise?** edges -> adj[node] · grid -> 2 TRICK (ratta, apne aap nahi aate):
+
 ```
-   Q3  neighbours kaise? edges -> adj[node] · grid -> 2 TRICK (ratta, apne aap nahi aate):
           (a) vector<vector<int>> dirs = {{1,0},{-1,0},{0,1},{0,-1}};   // neeche, upar, right, left
               for (auto &d : dirs) { int nr = r + d[0], nc = c + d[1]; ... }
           (b) if (nr >= 0 && nr < m && nc >= 0 && nc < n && grid[nr][nc] == ?)   // bounds PEHLE, grid baad:
               //   bahar index pe && pehle hi ruk jaata. HAR grid-Q me; '==?' per-Q (islands/rotting == '1')
 ```
-
-> [!IMPORTANT]
-> **visited HAMESHA (cycle rok) -> push/enter ke waqt mark.**
 
 #### ── AKELA SAWAAL (koi parivaar nahi): single-source traversal (ek source se ek BFS, target mila? koi OUTER-loop nahi) ──
 
