@@ -129,20 +129,47 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: HEAP OF SIZE K / TOP-K  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Last Stone Weight -> Kth Largest -> K Closest Points -> Top K Frequent.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Last Stone Weight (LC-1046) -> Kth Largest Element in an Array (LC-215) -> K Closest Points to Origin (LC-973) -> Top K Frequent Elements (LC-347).**
+>
+> Dhaancha = Kth Largest (tera hi code): heap ko k se bada mat hone do.
 > ```
-> last stone   priority_queue<int> pq;   while (pq.size() > 1)   int diff = abs(y - x);
->              if (diff > 0)  pq.push(diff);
->
-> kth largest  pq.push(it);   if (pq.size() > k)  pq.pop();   return pq.top();
->
-> k closest    maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
->              if (maxHeap.size() > k)  maxHeap.pop();
->
-> top k freq   minHeap.push({it.second, it.first});   if (minHeap.size() > k)  minHeap.pop();
+> priority_queue<int, vector<int>, greater<int>> pq;         (MIN-heap)
+> for (auto &it : nums) {
+>     pq.push(it);
+>     if (pq.size() > k)
+>         pq.pop();                                  (sabse chhota bahar, bade k bache)
+> }
+> return pq.top();
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Last Stone Weight (LC-1046)                        <- k nahi; MAX-heap, do nikaalo, farak wapas
+>     while (pq.size() > 1) {
+>         int x = pq.top();
+>         pq.pop();
+>         int y = pq.top();
+>         pq.pop();
+>         int diff = abs(y - x);
+>         if (diff > 0)
+>             pq.push(diff);
+>     }
+>
+>
+> K Closest Points to Origin (LC-973)                <- ulta: CHHOTE chahiye, to MAX-heap
+>     maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
+>                                                    ({doori, point})
+>     if (maxHeap.size() > k)
+>         maxHeap.pop();                             (sabse door bahar)
+>
+>
+> Top K Frequent Elements (LC-347)                   <- pehle map me ginti, phir upar wala
+>     minHeap.push({it.second, it.first});           ({ginti, number})
+>     if (minHeap.size() > k)
+>         minHeap.pop();
+> ```
+>
+> Copy pe likh: `[3, 2, 1, 5, 6, 4]`, k = 2. Har push ke baad heap me kaun? Aakhir me top kaun?
 
 ### ▸ LAST STONE WEIGHT (LC-1046, Easy)
 
@@ -670,19 +697,20 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MIN-HEAP OF CANDIDATES  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): MERGE K SORTED LISTS, har list ka pehla heap me, jo nikla USI ka next ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Merge K Sorted Lists -> Sort Nearly-Sorted Array.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: shuru me har list ka PEHLA node heap me. Sabse chhota nikla, to USI list ka agla daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines, Merge k Sorted Lists (LC-23):
 > ```
-> merge k lists  ListNode *curr = minHeap.top();   minHeap.pop();   tail->next = curr;
->                tail = curr;
->                if (curr->next)  minHeap.push(curr->next);
-> k-sorted       pq.push(arr[i]);   if (pq.size() > k + 1) { int tp = pq.top();   pq.pop();
->                ans.push_back(tp); }
+> ListNode *curr = minHeap.top();
+> minHeap.pop();
+> tail->next = curr;
+> tail = curr;
+> if (curr->next)
+>     minHeap.push(curr->next);                      (jo nikla, usi ka agla)
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> Copy pe likh: `1->4->5`, `1->3->4`, `2->6`. Heap me shuru me kaun? Pehle 1 ke baad kaun aaya?
 
 ### ▸ MERGE K SORTED LISTS (LC-23, Hard)
 
@@ -842,6 +870,22 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 
 <br>
 
+#### ── AKELA SAWAAL (koi parivaar nahi): SORT NEARLY-SORTED, k + 1 ki khidki, bahar wala chhota pakka ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: sab ek-ek daalo; heap k + 1 se bada hua to chhota nikaalo, wo apni sahi jagah pe hai. Ant me bacha sab khaali karo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines, Sort a Nearly Sorted (k-sorted) Array:
+> ```
+> pq.push(arr[i]);
+> if (pq.size() > k + 1) {                           (k + 1 ki khidki)
+>     int tp = pq.top();
+>     pq.pop();
+>     ans.push_back(tp);
+> }
+> ant me:  while (!pq.empty())  ->  bacha sab ans me
+> ```
+> Copy pe likh: `[6, 5, 3, 2, 8, 10, 9]`, k = 3. Pehla number kab nikla, aur wo kaun tha?
+
 ### ▸ SORT NEARLY-SORTED (k-sorted) ARRAY
 
 **SAWAAL**
@@ -961,12 +1005,8 @@ upar KTH LARGEST ka bhai.
 >
 > </details>
 
-<details><summary>Pehle k+1 me MIN kyun (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> har element sahi jagah se max k door. index-0 ka MIN max index k tak -> "pehle k+1 me MIN kaun?"
-
-</details>
+> **Pehle k+1 me MIN kyun:** har element sahi jagah se max k door. index-0 ka MIN max index k tak -> "pehle k+1 me MIN kaun?"
 
 **CODE**
 ```cpp
@@ -993,23 +1033,28 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 
 
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MIN-HEAP OF CANDIDATES  ────────────</b></p>
+<br>
 
-<br>
-<br>
-<br>
+<p align="center">████████████████</p>
+
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): TWO-HEAPS (do team, dono top = beech ke border) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: do team, max heap me chhote, min heap me bade.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: do team. maxHeap me CHHOTE, minHeap me BADE; dono ke top = beech ke border.**
+> Khaas lines, Find Median from Data Stream (LC-295):
 > ```
-> daalo     if (maxHeap.empty() || maxHeap.top() >= num) maxHeap.push(num); else minHeap.push(num);
-> balance   if (maxHeap.size() < minHeap.size()) min ka top -> max me
->           else if (maxHeap.size() > minHeap.size() + 1) max ka top -> min me
-> median    size barabar -> (maxHeap.top() + minHeap.top()) / 2.0,   warna maxHeap.top()
+> daalo:    if (maxHeap.empty() || maxHeap.top() >= num)
+>               maxHeap.push(num);
+>           else
+>               minHeap.push(num);
+>
+> balance:  maxHeap chhota pad gaya       ->  min ka top max me
+>           maxHeap 2 se zyada bada        ->  max ka top min me
+>
+> median:   size barabar  ->  (maxHeap.top() + minHeap.top()) / 2.0
+>           warna         ->  maxHeap.top()
 > ```
 
 ### ▸ FIND MEDIAN FROM DATA STREAM (LC-295)
@@ -1071,7 +1116,7 @@ ans = findMedian = (3 + 5) / 2 = 4
 
 </details>
 
-<details><summary>CHAAL (do team) (dry run ke baad khol)</summary>
+**CHAAL (do team):**
 
 ```
 CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me baanto:
@@ -1079,8 +1124,6 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
        minHeap = BADI team     top = bado ka SABSE CHHOTA
        dono top = beech ke 2 border -> median inhi se.
 ```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1130,8 +1173,6 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 >
 > </details>
 
-<details><summary>★ 2 balance-if KYUN (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **★ 2 balance-if KYUN (dono zaroori):** placement num ko DONO heap me daal sakti (chhota->maxH, bada->minH).
 >
@@ -1140,8 +1181,6 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 > SECOND (maxH > minH+1)  -> chhota-num maxH me gaya, maxH 2 bada -> ek minH
 >
 > dono milke: farak <=1, extra hamesha maxHeap.
-
-</details>
 
 <details><summary>DRY-RUN (add 5,15,1,3) (dry run ke baad khol)</summary>
 
@@ -1202,13 +1241,16 @@ public:
 #### ── AKELA SAWAAL (koi parivaar nahi): MAX-heap + greedy (har round sabse zyada wala lagao) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: har round DO alag nikaalo.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: max-heap {ginti, akshar}, har round DO alag nikaalo, saath likho, ek-ek ghatao.**
+> Khaas lines, Reorganize String (LC-767):
 > ```
-> reorganize   priority_queue<pair<int, char>> maxHeap;   {count, char}
->              while (maxHeap.size() > 1) { it1, it2 = do top;   ans += dono;   dono -1;   >= 1 to wapas }
->              bacha aur maxHeap.top().first > 1 -> return "";
+> while (maxHeap.size() > 1)                         (do top nikaalo = do ALAG akshar)
+>     ans += it1.second;
+>     ans += it2.second;
+> if (maxHeap.top().first > 1)                       (bacha ek, aur zyada baar)
+>     return "";
 > ```
+> Copy pe likh: `"aaabc"`. Har round me ans kya bana?
 
 ### ▸ REORGANIZE STRING (LC-767)
 
@@ -1337,8 +1379,6 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 >
 > </details>
 
-<details><summary>PEHCHAN + FEASIBILITY (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **PEHCHAN:** "rearrange so adjacent not same" / "sabse-zyada wala spread karo"
 > -> MAX-HEAP {count,char}. (top-k-frequent ka cousin: wahan k nikaale,
@@ -1351,8 +1391,6 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 > aaab: gap 3 - 1 = 2, baaki 4 - 3 = 1 -> 2 > 1 -> ""
 >
 > (alag check na bhi rakho: aakhri bacha count>1 khud pakad leta)
-
-</details>
 
 <details><summary>VISUAL ("aaabbb") (dry run ke baad khol)</summary>
 
@@ -1413,12 +1451,16 @@ string reorganizeString(string s) {
 #### ── AKELA SAWAAL (koi parivaar nahi): MIN-heap + vis[] (lazy delete) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: min uthao, padosi hatao.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: min-heap me {time, index}. Sabse chhota uthao, wo aur uske DONO padosi hata do (vis).**
+> Khaas lines, Throttling (Amazon OA):
 > ```
-> throttling   min pq me pq.push({responseTimes[i], i});
->              if (vis[index] == false) { ans += responseTimes[index];   vis[index] = true;
->                                         vis[index - 1] = true;   vis[index + 1] = true; }   (bounds ke saath)
+> pq.push({responseTimes[i], i});
+> if (vis[index] == false) {                         (pehle se hata hua to chhodo)
+>     ans += responseTimes[index];
+>     vis[index] = true;
+>     vis[index - 1] = true;                         (bounds ke saath)
+>     vis[index + 1] = true;
+> }
 > ```
 
 ### ▸ THROTTLING — MIN UTHAO, PADOSI HATAO (Amazon OA)
@@ -1552,13 +1594,9 @@ ans = 1 + 2 + 3 = 6
 >
 > </details>
 
-<details><summary>BURST BALLOONS NAHI (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
 > yahan niyam tay (hamesha min) + ORIGINAL padosi -> koi choice nahi -> heap se simulate
-
-</details>
 
 **CODE**
 ```cpp
