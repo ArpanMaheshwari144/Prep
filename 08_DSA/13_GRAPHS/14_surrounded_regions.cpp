@@ -38,8 +38,73 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+void dfs(int row, int col, vector<vector<int>> &vis, vector<vector<char>> &mat, vector<vector<int>> &dirs)
+{
+    vis[row][col] = 1;
+    int n = mat.size();
+    int m = mat[0].size();
+
+    for (auto &it : dirs)
+    {
+        int newRow = row + it[0];
+        int newCol = col + it[1];
+        if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m && !vis[newRow][newCol] && mat[newRow][newCol] == 'O')
+        {
+            dfs(newRow, newCol, vis, mat, dirs);
+        }
+    }
+}
+
+void fill(int n, int m, vector<vector<char>> &mat)
+{
+    vector<vector<int>> dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
+    vector<vector<int>> vis(n, vector<int>(m, 0));
+
+    for (int j = 0; j < m; j++)
+    {
+        if (!vis[0][j] && mat[0][j] == 'O')
+        {
+
+            dfs(0, j, vis, mat, dirs);
+        }
+
+        if (!vis[n - 1][j] && mat[n - 1][j] == 'O')
+        {
+            dfs(n - 1, j, vis, mat, dirs);
+        }
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        if (!vis[i][0] && mat[i][0] == 'O')
+        {
+
+            dfs(i, 0, vis, mat, dirs);
+        }
+
+        if (!vis[i][m - 1] && mat[i][m - 1] == 'O')
+        {
+            dfs(i, m - 1, vis, mat, dirs);
+        }
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < m; j++)
+        {
+            if (!vis[i][j] && mat[i][j] == 'O')
+            {
+                mat[i][j] = 'X';
+            }
+        }
+    }
+}
+
 void solve(vector<vector<char>> &board)
 {
+    int n = board.size();
+    int m = board[0].size();
+    fill(n, m, board);
 }
 
 int passed = 0, total = 0;
