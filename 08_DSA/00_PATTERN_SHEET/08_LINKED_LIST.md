@@ -1097,6 +1097,7 @@ Node *mergeTwoLists(Node *a, Node *b) {
 > ```
 > Add Two Numbers (LC-2)
 > while (a != NULL || b != NULL || carry > 0)        (carry bacha to bhi chalo)
+>     sum = carry + (a ki val, NULL to 0) + (b ki val, NULL to 0);
 >     tail->next = new Node(sum % 10);
 >     carry = sum / 10;
 > ```
