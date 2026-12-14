@@ -21,6 +21,7 @@ Section design number ke kram me hain (01, 02, 06, 10 ...). Naya design aaye to 
 
 ## 02 Rate limiter
 - Honeybadger: fixed rate limit hata ke CPU dekh ke load shedding (85% pe shuru, 65% pe sab wapas), jiska traffic pichhle minute se sabse zyada badha wo pehle bahar (Dec 2026): https://www.honeybadger.io/blog/load-shedding/
+- GitHub (Nov ki availability report): Actions ka core database naye cloud region me le ja rahe the; wahan rate limit counter purane datacenter se alag scope pe gine ja rahe the, isliye limit chhoti pad gayi aur requests reject hone lagi. Services ne rate-limit wale jawab ko failure nahi maana, to bina backoff retry karti rahi aur load aur badha; sabse bure waqt 65% workflow run atke. Traffic ka kuch hissa purane region wapas bheja tab sambhla, takreeban 47-52 minute (report me dono number) ("multi-region me counter kahan rakhoge? retry me backoff kyun?") (Dec 2026): https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/
 
 ## 06 Payment
 - Razorpay: UPI payment fail kyun hote: https://razorpay.com/blog/tackling-upi-payment-failures-with-razorpay/
@@ -28,6 +29,7 @@ Section design number ke kram me hain (01, 02, 06, 10 ...). Naya design aaye to 
 
 ## 10 Cache / Redis
 - StarSling: Render ki maintenance me Valkey (Redis) restart hua, 2 minute me wapas; par worker ka Redis client "failed" state me atak gaya, khud reconnect band, health check hara dikhata raha; jab tak haath se redeploy nahi kiya, 4 ghante 24 minute naye job nahi chale. Seekh: reconnect khud sambhalo, client marne pe naya banao, health check me asli dependency ka PING ("consumer ke neeche wali service gir ke wapas aaye to? health check kya dekhe?") (dev.to pe ek engineer ka likha, StarSling ke CTO ke postmortem pe based, company blog nahi) (Dec 2026): https://dev.to/kashif_manzer/redis-was-back-in-two-minutes-the-workers-never-reconnected-inside-starslings-december-10-outage-22dp
+- Facebook memcache leases: cache miss pe client ko 64-bit lease token milta hai, aur ek key ka token 10 second me sirf ek baar. Jiske paas token, wahi DB se laake cache bharta; baaki thoda ruk ke cache se padhte. Isliye hot key pe DB ka peak 17K se 1.3K query/sec aa gaya: ek miss pe hazaar request DB nahi jaati, ek jaati hai. Token se purani value ka galat set (stale set) bhi rukta ("cache stampede / thundering herd kaise rokoge?") (Facebook ka NSDI paper, 2013): https://www.usenix.org/conference/nsdi13/scaling-memcache-facebook
 
 ## 11 Google Docs
 - Cloudflare: har Git repo apna Durable Object (andar apna SQLite), ek waqt me ek hi likhai, to ek branch pe do push aaye to ek jeete, doosra saaf mana, lock service ki zaroorat nahi; 90 din me 4 crore+ repo (Dec 2026): https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/
@@ -41,10 +43,12 @@ Section design number ke kram me hain (01, 02, 06, 10 ...). Naya design aaye to 
 - LinkedIn: Running Kafka at scale: https://engineering.linkedin.com/kafka/running-kafka-scale
 - Canva: queue worker har message ke baad success/fail ginta hai; fail rate set point (unke dashboard pe 5%) se upar to ek saath kam message uthata hai, theek hote hi wapas full speed; 32.5 ghante ke overload me 6.3 crore message hue, DLQ me sirf 22 ("consumer ke neeche wali service down ho to?") (Sep 2026): https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/
 - Slack: pehle job seedha Redis queue me jaate; DB dheemi hui to Redis ki memory bhar gayi, na naya job daal sake na nikaal sake. Ab aage Kafka (durable, bhaari aaye to jama karta), JQRelay Kafka se Redis me rate limit ke hisaab se dheere bharta, zaroorat pe rok bhi de; sabse bhaari din 140 crore job, peak 33,000 job/sec ("queue ki memory bhar jaaye to?") (2017): https://slack.engineering/scaling-slacks-job-queue/
+- Teleport: missing session recordings wale loop me har baar naya semaphore ban raha tha, to har Processor ki apni alag limit thi; isliye cap 1 hote hue bhi 2 kaam saath chale. P model checker ne 1000 schedule me se 8ve pe pakda. Fix: semaphore ek baar shuru me banao, sab wahi share karein (v18.11.13 me gaya) ("consumer me ek saath kitne kaam chalenge, limit kaise lagaoge?") (Dec 2026): https://goteleport.com/blog/verifying-program-correctness/
 
 ## 14 Chat
 - Discord: trillions message kaise rakhe (Cassandra se ScyllaDB): https://discord.com/blog/how-discord-stores-trillions-of-messages
 - Discord: itne message me search kaise: https://discord.com/blog/how-discord-indexes-trillions-of-messages
+- WhatsApp: ek FreeBSD server (24 core, ~96 GB RAM) pe Erlang, 2,277,845 TCP connection ek saath khule, aur CPU 41.9% idle, 27 GB RAM free. Wajah (post khud nahi likhti): khula connection memory leta hai, CPU nahi; CPU sirf message aane-jaane pe lagta hai. FreeBSD ka kqueue sirf wahi socket batata hai jis pe data aaya (22 lakh ko ek-ek karke check nahi karna), aur har connection ka halka Erlang process bina kaam ke CPU nahi khata. Isliye connection ki ginti RAM aur kernel limit (maxsockets 24 lakh) se bandhi hai, CPU message rate se ("ek server kitne websocket connection jhelega?") (Jan 2012): https://blog.whatsapp.com/1-million-is-so-2011
 
 ## 15 Uber
 - Uber H3 (sheher ko hexagon ke dabbon me baanto): https://www.uber.com/us/en/blog/h3/
