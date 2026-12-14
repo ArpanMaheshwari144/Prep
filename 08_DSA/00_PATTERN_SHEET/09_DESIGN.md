@@ -568,4 +568,13 @@ public:
 
 **Milte-julte (mann ho to):** LC-460 LFU Cache
 
+> [!NOTE]
+> **Asli duniya me LRU: Redis ye map + list NAHI chalata** (14-Dec, LinkedIn post + redis.io docs se jaancha)
+>
+> - Hamara LRU: har key pe 2 pointer + har GET pe list me aage khiskao. Crore keys pe ye mehenga.
+> - Redis: har key ke saath bas "aakhri baar kab chhui" ka time. Memory (`maxmemory`) bhar gayi to **5 random key utha, jo sabse der se idle, use nikaal** (`maxmemory-samples 5`, badhao to asli LRU ke paas). Redis 3.0 se achhe ummeedwaron ka ek pool bhi rakhta.
+> - Kabhi-kabhi sabse purani key nahi nikalti, par lagbhag hamesha koi purani hi nikalti. Docs: asli LRU zyada memory khaata, isliye andaza.
+>
+> **Interview me bolne laayak:** "DS (map + doubly linked list) aasaan hissa hai. Asli sawaal: kitna EXACT chahiye, aur har key pe uski keemat kya?"
+
 
