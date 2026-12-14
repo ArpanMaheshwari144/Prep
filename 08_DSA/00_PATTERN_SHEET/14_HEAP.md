@@ -126,50 +126,19 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: HEAP OF SIZE K / TOP-K  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): LAST STONE WEIGHT, max-heap se do nikaalo, farak wapas ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Last Stone Weight (LC-1046) -> Kth Largest Element in an Array (LC-215) -> K Closest Points to Origin (LC-973) -> Top K Frequent Elements (LC-347).**
->
-> Dhaancha = Kth Largest (tera hi code): heap ko k se bada mat hone do.
+> **Arpan bhai, ye AKELA hai, iski apni trick: MAX-heap. Do sabse bhaari nikaalo, takrao, farak bacha to wapas daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines, Last Stone Weight (LC-1046):
 > ```
-> priority_queue<int, vector<int>, greater<int>> pq;         (MIN-heap)
-> for (auto &it : nums) {
->     pq.push(it);
->     if (pq.size() > k)
->         pq.pop();                                  (sabse chhota bahar, bade k bache)
-> }
-> return pq.top();
+> while (pq.size() > 1)                              (do top nikaalo: x, y)
+>     int diff = abs(y - x);
+>     if (diff > 0)
+>         pq.push(diff);                             (bacha tukda wapas)
+> return pq.empty() ? 0 : pq.top();
 > ```
->
-> Ab har sawaal me sirf "kya badla":
-> ```
-> Last Stone Weight (LC-1046)                        <- k nahi; MAX-heap, do nikaalo, farak wapas
->     while (pq.size() > 1) {
->         int x = pq.top();
->         pq.pop();
->         int y = pq.top();
->         pq.pop();
->         int diff = abs(y - x);
->         if (diff > 0)
->             pq.push(diff);
->     }
->
->
-> K Closest Points to Origin (LC-973)                <- ulta: CHHOTE chahiye, to MAX-heap
->     maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
->                                                    ({doori, point})
->     if (maxHeap.size() > k)
->         maxHeap.pop();                             (sabse door bahar)
->
->
-> Top K Frequent Elements (LC-347)                   <- pehle map me ginti, phir upar wala
->     minHeap.push({it.second, it.first});           ({ginti, number})
->     if (minHeap.size() > k)
->         minHeap.pop();
-> ```
->
-> Copy pe likh: `[3, 2, 1, 5, 6, 4]`, k = 2. Har push ke baad heap me kaun? Aakhir me top kaun?
+> Copy pe likh: `[2, 7, 4, 1, 8, 1]`. Har takkar ke baad heap me kya bacha?
 
 ### ▸ LAST STONE WEIGHT (LC-1046, Easy)
 
@@ -299,9 +268,38 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 
 <br>
 
-<p align="center">████████████████</p>
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: HEAP OF SIZE K / TOP-K  ════════</h2>
 
-<br>
+> [!CAUTION]
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Kth Largest Element in an Array (LC-215) -> K Closest Points to Origin (LC-973) -> Top K Frequent Elements (LC-347).**
+>
+> Dhaancha = Kth Largest (tera hi code): heap ko k se bada mat hone do.
+> ```
+> priority_queue<int, vector<int>, greater<int>> pq;         (MIN-heap)
+> for (auto &it : nums) {
+>     pq.push(it);
+>     if (pq.size() > k)
+>         pq.pop();                                  (sabse chhota bahar, bade k bache)
+> }
+> return pq.top();
+> ```
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> K Closest Points to Origin (LC-973)                <- ulta: CHHOTE chahiye, to MAX-heap
+>     maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
+>                                                    ({doori, point})
+>     if (maxHeap.size() > k)
+>         maxHeap.pop();                             (sabse door bahar)
+>
+>
+> Top K Frequent Elements (LC-347)                   <- pehle map me ginti, phir upar wala
+>     minHeap.push({it.second, it.first});           ({ginti, number})
+>     if (minHeap.size() > k)
+>         minHeap.pop();
+> ```
+>
+> Copy pe likh: `[3, 2, 1, 5, 6, 4]`, k = 2. Har push ke baad heap me kaun? Aakhir me top kaun?
 
 ### ▸ KTH LARGEST ELEMENT (LC-215, Medium)
 
