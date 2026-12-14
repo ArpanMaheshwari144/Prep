@@ -773,21 +773,18 @@ Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
 
 **SUM - K KYUN CHALTA HAI**
 
-```
-Hum dhadadhad aage chalte hain aur sum jodte jaate hain. sum = yahan tak ka poora jod.
-sum - k nikaalte hain: agar wo peeche kahin sum ban ke map me pada hai,
-to wahan ke BAAD se yahan tak ka jod theek k hai.
+Hum dhadadhad aage chalte hain aur sum jodte jaate hain. sum = yahan tak ka poora jod. sum - k nikaalte hain: agar wo peeche kahin sum ban ke map me pada hai, to wahan ke BAAD se yahan tak ka jod theek k hai.
 
+```
 [1,2,3], k=3      shuru: mp = {0:1}
   i=0: sum = 1       1 - 3 = -2   map me nahi
   i=1: sum = 1+2 = 3 3 - 3 =  0   map me hai -> yahan tak ka sum 3 hai, aur sum me se 3 ghataya
                                     tabhi 0 aaya -> [1,2] ka jod 3              count = 1
   i=2: sum = 6       6 - 3 =  3   map me hai (i=1 pe sum 3 tha) -> uske baad se yahan tak = [3]
                                     ka jod 3                                     count = 2
-
-Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho.
-Tukda = abhi ka sum - peeche ka sum. To peeche ka sum = sum - k. Wahi map me dhoondte hain.
 ```
+
+Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho. Tukda = abhi ka sum - peeche ka sum. To peeche ka sum = sum - k. Wahi map me dhoondte hain.
 
 **CODE**
 ```cpp
