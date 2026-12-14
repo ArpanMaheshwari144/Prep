@@ -60,7 +60,7 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FAST / SLOW  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 6 sawaal EK HI PARIVAAR ke: Middle of the Linked List (LC-876) -> Linked List Cycle (LC-141) -> Linked List Cycle II (LC-142) -> Find the Duplicate Number (LC-287) -> Palindrome Linked List (LC-234) -> Remove Nth Node From End (LC-19).**
+> **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Middle of the Linked List (LC-876) -> Linked List Cycle (LC-141) -> Linked List Cycle II (LC-142) -> Find the Duplicate Number (LC-287) -> Palindrome Linked List (LC-234).**
 >
 > Dhaancha = Middle of the Linked List (tera hi code). Copy pe do ungli: slow ek kadam, fast do kadam.
 > ```
@@ -99,21 +99,9 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 >     Node *mid = middleNode(head);                  (upar wala MIDDLE)
 >     Node *rev = reverseList(mid);                  (neeche wala REVERSE)
 >     head aur rev ek saath chalao, milao
->
->
-> Remove Nth Node From End (LC-19)                   <- fast ko pehle n AAGE bhejo
->     for (int i = 1; i <= n; i++)
->         fast = fast->next;
->     if (fast == NULL)
->         return head->next;                         (head khud hatana tha)
->     while (fast->next != NULL) {
->         slow = slow->next;
->         fast = fast->next;
->     }
->     slow->next = slow->next->next;
 > ```
 >
-> Copy pe likh: `1 -> 2 -> 3 -> 4 -> 5`, n = 2. Fast ko 2 aage bhej, phir dono chala. Slow kahan ruka, aur kaunsa node hata?
+> Copy pe likh: `1 -> 2 -> 3 -> 4 -> 5` aur `1 -> 2 -> 3 -> 4`. Dono pe slow kahan ruka? (even me beech ke do me kaunsa?)
 
 ### ▸ MIDDLE OF LIST (LC-876)
 
@@ -693,11 +681,25 @@ bool isPalindrome(Node *head) {
 
 
 
-<br>
-
-<p align="center">████████████████</p>
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: FAST / SLOW  ────────────</b></p>
 
 <br>
+<br>
+<br>
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): REMOVE NTH FROM END, fast pehle n AAGE, phir dono ek-ek ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski apni trick: slow / fast jaisa dikhta, par fast do kadam NAHI chalta. Pehle fast ko n aage bhejo (FASLA bana), phir dono ek-ek kadam.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines, Remove Nth Node From End of List (LC-19):
+> ```
+> for (int i = 1; i <= n; i++)  fast = fast->next;       (n ka FASLA)
+> if (fast == NULL)  return head->next;                  (head khud hatana tha)
+> while (fast->next != NULL)  ->  dono ek-ek kadam
+> slow->next = slow->next->next;
+> ```
+> Copy pe likh: `1 -> 2 -> 3 -> 4 -> 5`, n = 2. Fast ko 2 aage bhej, phir dono chala. Slow kahan ruka, aur kaunsa node hata?
 
 ### ▸ REMOVE NTH FROM END (LC-19)
 
@@ -731,7 +733,7 @@ Kyun:   end se 1st = 2 -> 2 hata, bacha 1.
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar MIDDLE ka bhai.
+upar MIDDLE se milta-julta (do ungli), par alag sawaal.
 - Middle me fast slow se dugna tez tha. Yahan dono ki raftaar ek, bas fast ko pehle kitna aage bhejoge?
 - fast aakhri pe ho tab slow kahan khada hona chahiye taaki hatana aasaan ho? copy pe 1->2->3->4->5, n=2 chala. aur 1, n=1 pe kya hua?
 
@@ -807,12 +809,9 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 
 
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: FAST / SLOW  ────────────</b></p>
+<br>
 
-<br>
-<br>
-<br>
-<br>
+<p align="center">████████████████</p>
 
 <br>
 
