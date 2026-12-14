@@ -183,9 +183,11 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 > **▸ AANKH SE DEKH** (video jaisa)
 >
 > ```
->  4   ka 1 hai.     4 by 2 = 2,  2 ke paas jao  ->  1.      same
->  6   ke 2 hain.    6 by 2 = 3,  3 ke paas jao  ->  2.      same
+>  4 ko pakdo:   4 me ek bit 1.    4 ka half 2,  2 ke paas jao  ->  2 me bhi ek.    same
+>  6 ko pakdo:   6 me do bit 1.    6 by 2 = 3,   3 ke paas jao  ->  3 me bhi do.    same
 > ```
+>
+> Half kyun? MIK ne wajah nahi batayi. Bola ye seedha observation hai (mathematical nature), aur board ke har number pe chala ke dikhaya: koi bhi number lo, sahi baithta hai.
 >
 > **▸ CODE KI TARAH CHAL** (video jaisa)
 >
