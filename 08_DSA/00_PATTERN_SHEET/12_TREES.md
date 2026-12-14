@@ -6,6 +6,8 @@
 > **BROAD IDEA:** har tree-Q = RECURSION on TreeNode(val, left, right).
 > 3 cheez -> BASE (null pe return) · dono taraf RECURSE · COMBINE.
 >
+> **Aasaan shabdon me:** har sawaal = recursion. BASE (null pe ruko), dono taraf NEECHE bhejo, upar COMBINE karo. Baaki sirf base aur combine badalte.
+>
 > **Yaad hai?** 14-Dec ki jaanch me Diameter pe `2 - 1 - 3` ke dabbe gin ke 3 bola tha, jawab 2 tha. Isliye neeche hara RUK.
 
 **Is file ke upar:** KAB · lakeer vs dabbe · recurse pehle ya baad · core 4 line · faisle · debug · tasveer

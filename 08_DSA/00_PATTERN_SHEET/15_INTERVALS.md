@@ -5,6 +5,8 @@
 >
 > **BROAD IDEA:** interval = [start,end] dikha -> PEHLA reflex = SORT. Phir left-to-right handle karo.
 >
+> **Aasaan shabdon me:** sort ke baad har ek ko sirf PICHHLE wale se milao.
+>
 > **Yaad hai?** 31-Jul Meeting Rooms me `[1,5] [5,10]`: 5 pe khatam, 5 pe shuru, takraav hai ya nahi? Wahi `<` ya `<=` ka jaal.
 
 **Is file ke upar:** KAB · sawaal ka verb tool chunta · takraav pe kaunsa rakho · yahan nahi milegi

@@ -84,6 +84,8 @@ Tree ka har traversal aur backtracking bhi yahi chalna hai: ant tak jao, laut ke
 > **Arpan bhai, RUK. Q1 OUTER-LOOP chahiye? (SABSE bada -- yehi trick)**
 >
 > kitne group / poora graph / disconnected -> HAAN · ek source -> target / ek hi component -> NAHI: sirf source se EK traversal (Path-Exists). Poora neeche Q1 me.
+>
+> **Aasaan shabdon me:** "kitne group / toota graph" -> har andekhe node pe naya traversal. "ek source se target" -> ek hi traversal.
 
 ```
    Q1  OUTER-LOOP chahiye? (SABSE bada -- yehi trick)

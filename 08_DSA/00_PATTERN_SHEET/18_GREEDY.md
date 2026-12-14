@@ -1,7 +1,9 @@
 ## PATTERN 18 — GREEDY
 
 > [!CAUTION]
-> ## Arpan bhai, ye GREEDY hai.
+> ## Arpan bhai, ye GREEDY hai. Har sawaal ki apni trick.
+>
+> **Aasaan shabdon me:** abhi ka best chuno, aksar pehle SORT, phir ek baar me. Par greedy ka koi ek dhaancha nahi, isliye har sawaal ki trick alag yaad.
 >
 > **Yaad hai?** 3-Dec tune kaha tha: "18 pattern myth hai, greedy me task scheduler aur partition labels kahin se jude nahi."
 

@@ -7,6 +7,8 @@
 >
 > BS ko poori sorted array nahi chahiye: bas ek comparison se "kaunsa half phenko" tay ho (find-peak bhi).
 >
+> **Aasaan shabdon me:** mid nikaalo, ek tulna se tay karo kaunsa AADHA phenkna hai. Range array ki ho ya JAWAB ki (Koko).
+>
 > ★ ARPAN KA NIYAM (26-Nov): sawaal me O(log n) likha ho -> sabse PEHLE binary search socho, sorted ho ya na ho.
 
 **Is file ke upar:** KAB · high = mid ya mid - 1 · boundary · BS on answer me range

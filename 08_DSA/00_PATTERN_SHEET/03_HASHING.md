@@ -17,6 +17,8 @@
 > **BROAD IDEA:** hashmap/hashset = O(1) lookup. "pehle dekha?" / "complement hai?" / count -> O(n).
 >
 > **KAB:** "pehle dekha?" · "jodi / complement hai?" · "kitni baar aaya?" · grouping (anagram)
+>
+> **Aasaan shabdon me:** map / set me dekhna O(1), poora kaam O(n).
 
 **★ MILTE-JULTE** (longest consecutive vs LIS): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE B dekh.
 

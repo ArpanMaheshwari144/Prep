@@ -3,6 +3,8 @@
 > [!CAUTION]
 > ## Arpan bhai, ye SORT + BOUND hai.
 >
+> **Aasaan shabdon me:** har bande ke liye "kitne usse pehle / baad" ginna hai, to list ek baar SORT karo, phir har ginti `lower_bound` / `upper_bound` se.
+>
 > **Yaad hai?** 5-Dec raat, thake hue bhi, copy pe [4,7] pe khade hoke khud nikaala: 5 - 1 - 1 = 3. Aur 6-Dec tune kaha: "sabse pehle sawaal samjho, seedha pattern pe mat koodo."
 
 **Is file ke upar:** kab · bound ki table kahan

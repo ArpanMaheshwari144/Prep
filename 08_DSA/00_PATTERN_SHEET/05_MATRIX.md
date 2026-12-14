@@ -5,6 +5,8 @@
 >
 > **BROAD IDEA:** 2D grid pe index-navigation (boundary/direction careful; copy-pen pe grid banao).
 >
+> **Aasaan shabdon me:** 2D grid pe index ka khel. Copy pe grid bana, kinaare (boundary) aur disha dhyaan se.
+>
 > **Yaad hai?** 25-Nov tune kaha tha: matrix ke chaaron (set zeroes, spiral, transpose, count servers) turant dimaag me aa gaye.
 
 **Is file ke upar:** KAB · yahan nahi milengi

@@ -5,6 +5,8 @@
 >
 > **BROAD IDEA:** stack = LIFO. "kholo push, band karo pop-match" · ya MONOTONIC (next-greater/smaller).
 >
+> **Aasaan shabdon me:** do roop: brackets me "khola to push, band kiya to pop karke milao". Ya MONOTONIC: har element ka agla / pichhla bada ya chhota.
+>
 > **Yaad hai?** 7-Dec tune kaha tha: next greater me lagta tha element aage nikal gaya, jawab kab milega. Par index stack me daalo, jawab baad me apne aap mil jaata hai. Dry run pe bharosa.
 
 **Is file ke upar:** KAB · disha (loop kidhar se) · value ya index · ek dhaancha

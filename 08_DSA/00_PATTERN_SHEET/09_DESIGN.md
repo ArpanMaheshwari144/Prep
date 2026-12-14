@@ -5,6 +5,8 @@
 >
 > **BROAD IDEA:** data-structure ko khud banao (built-in ke bina) -> array + pointers/nodes se.
 >
+> **Aasaan shabdon me:** HashMap = dabbon ki line, har dabbe me chain. LRU = map (kahan) + doubly linked list (kram).
+>
 > **Yaad hai?** 30-Nov tune kaha tha: LRU achha sawaal hai, doubly linked list lagti hai.
 
 **Is file ke upar:** KAB · HashMap ka dhaancha

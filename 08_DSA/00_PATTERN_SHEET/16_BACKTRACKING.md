@@ -36,6 +36,8 @@
 
 > [!TIP]
 > **Arpan bhai, RUK. B) FOR-LOOP (start):** loop se har element pe branch, **record HAR node pe, alag base nahi** (index == n -> loop chalta hi nahi -> khud ruk jaata).
+>
+> **Aasaan shabdon me:** `index == n` hua to `i < n` jhootha, loop chalta hi nahi, call apne aap ruk jaati. (Tera nikala, 13-Dec.) Redo me base case likhne baitha to yahin wapas aa.
 
 <br>
 

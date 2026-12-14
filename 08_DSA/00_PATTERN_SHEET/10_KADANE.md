@@ -5,6 +5,8 @@
 >
 > **BROAD IDEA:** ek value AAGE carry karo (min/sum), har step MAX update. single pass, O(1) space.
 >
+> **Aasaan shabdon me:** ek value aage le chalo (sum / min), har kadam pe MAX update. Ek hi chakkar, extra jagah nahi.
+>
 > **Yaad hai?** 21-Nov raat tune kaha tha: sawaal khud apne raaz kholta hai. MAX maanga to minus wala peeche chhodna hi padega, isliye `max(nums[i], ...)` ratna nahi padta.
 
 **Is file ke upar:** KAB · milte-julte

@@ -5,6 +5,8 @@
 >
 > **BROAD IDEA:** baar-baar MIN ya MAX + data BADALTA -> HEAP (sort mahenga). top O(1), push/pop O(log n).
 >
+> **Aasaan shabdon me:** asli sawaal har baar ek: **is sawaal me MIN-heap ya MAX-heap?**
+>
 > **Yaad hai?** Aaj (14-Dec) tune kaha: heap ke zyaadatar sawaal trick wale hain, ekdum pata lagna chahiye ki yahan max lagega ya min.
 
 **Is file ke upar:** KAB · kaunsa heap (RUK) · C++ syntax · comparator "b ko dekho" · do shart wala comparator · top-k edge · yahan nahi milengi
@@ -16,6 +18,8 @@
 
 > [!TIP]
 > **Arpan bhai, RUK. MIRROR-RULE:** "k sabse BADE" -> MIN-heap size k ; "k sabse CHHOTE" -> MAX-heap size k. O(n log k).
+>
+> **Aasaan shabdon me:** k sabse BADE chahiye to MIN-heap (chhota bahar phenko, bade bachte). Ulta lagta hai, yahi jaal hai. Baar-baar SABSE BADA uthao -> MAX-heap · baar-baar SABSE CHHOTA -> MIN-heap · median -> DONO.
 
 ### C++ syntax
 
