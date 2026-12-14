@@ -11,7 +11,7 @@ KYUN:  (a) pattern ki ghanti nahi baji, ya galat baji -> haath khaali na rahe
 KAB:   pehle 2-3 min ghanti suno, chhote example pe parkho
        ghanti nahi / example pe fail -> brute
        LAGTA:  "har cheez ke liye gino / dhoondo / max-min", 1-2 for loop
-       NAHI:   "kaise kaatein / kis kram / saare raaste" (MCM, DP, backtracking,
+       NAHI:   "kaise kaatein / kis order / saare raaste" (MCM, DP, backtracking,
                greedy = library; MCM ka brute recursion hi hai)
        TIME:   5 min, copy pe ek example; poora code zaroori nahi
 
@@ -23,7 +23,7 @@ DUSHMAN:  sabse "bada" mat chuno, saare ko X bana ke gino
           [1,100] [200,201] [200,202] [200,203]: sabse lamba = team 1
 ```
 
-## ★ 1. PEHCHAAN: EK cheez ya poora KRAM? (6-Dec raat)
+## ★ 1. PEHCHAAN: EK cheez ya poora ORDER? (6-Dec raat)
 
 ```
 Sawaal ka jawab banane ke liye mujhe kya CHUNNA hai?
@@ -31,8 +31,8 @@ Sawaal ka jawab banane ke liye mujhe kya CHUNNA hai?
 EK cheez  (ek banda, ek jodi, ek tukda)  -> brute = FOR LOOP, 5 min me likh jaata
           two sum, 3 sum, max subarray, daily temp, max team size
 
-POORA KRAM / faislon ki ladi  -> brute = RECURSION = wahi DP / backtracking pattern
-          "kis kram me phodoon" (burst balloon), "kahan kaatoon" (MCM),
+POORA ORDER / faislon ki ladi  -> brute = RECURSION = wahi DP / backtracking pattern
+          "kis order me phodoon" (burst balloon), "kahan kaatoon" (MCM),
           "loon ya chhodoon" (subsets, knapsack), task scheduler, partition labels
           yahan for loop pe for loop lagaya to atkoge (kitne loop, pata hi nahi);
           formula pehle se pata hona chahiye -> LIBRARY (sheet), brute nahi

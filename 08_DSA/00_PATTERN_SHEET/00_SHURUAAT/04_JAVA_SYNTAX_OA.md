@@ -56,7 +56,7 @@ for (int x : v) { }       // for (auto x : v)
 ```java
 Map<String, Integer> mp = new HashMap<>();   // unordered_map
 Map<String, Integer> tm = new TreeMap<>();   // map (keys sorted)
-Map<String, Integer> lm = new LinkedHashMap<>(); // jis kram me daala, usi kram me (C++ me seedha koi nahi)
+Map<String, Integer> lm = new LinkedHashMap<>(); // jis order me daala, usi order me (C++ me seedha koi nahi)
 
 mp.put("alice", 10);                  // mp["alice"] = 10
 mp.get("alice");                      // mp["alice"]  ★ na mile to NULL (C++ me 0) -> int me daala to crash
@@ -101,7 +101,7 @@ v.sort((a, b) -> Integer.compare(b, a));          // bada pehle
 // comparator ka niyam: minus lautaya = a pehle, plus = b pehle
 Integer.compare(x, y)     // chhota pehle
 Integer.compare(y, x)     // bada pehle
-s1.compareTo(s2)          // String ABC kram   (C++: s1 < s2)
+s1.compareTo(s2)          // String ABC order   (C++: s1 < s2)
 
 // do shart: time bada pehle, barabar ho to naam ABC
 list.sort((a, b) -> {
@@ -161,7 +161,7 @@ long big = 1L * a * b;   // overflow se bachao
 - Map ke andar map / list: pehle `new HashMap<>()` / `new ArrayList<>()` khud banao.
 - `Integer` aur `String` ko `==` se mat milao, `.equals()` lagao.
 - PriorityQueue default CHHOTA pehle (C++ ulta).
-- TreeMap = KEY ke chhote se bade kram me (put 5, 1, 3 -> 1, 3, 5), daalne ka kram NAHI; daalne ka kram = LinkedHashMap (10-Dec ulta bola tha).
+- TreeMap = KEY ke chhote se bade order me (put 5, 1, 3 -> 1, 3, 5), daalne ka order NAHI; daalne ka order = LinkedHashMap (10-Dec ulta bola tha).
 - C++ `priority_queue<int, vector<int>, greater<int>>` = MIN heap = Java ka seedha `new PriorityQueue<>()`. `greater` dekh ke max mat samjho (3-Dec grill me ulta padha).
 - Heap me `new int[]{key, ginti}` daala to comparator usi pe jo chahiye: ginti se = `a[1] - b[1]` (4-Dec TopK me `a[0]` likha, number se sort ho gaya). `poll()` = top + pop ek saath, `peek()` = sirf dekho.
 - Comparator (Arpan 14-Dec): `a - b` kiya aur MINUS aaya = a pehle = ASCENDING (chhote se bada, C++ sort jaisa). Baaki ke liye `b - a` = DESCENDING. (14-Dec NatWest se pehle `a - b` ko descending bola tha.)

@@ -711,7 +711,7 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (gol ghera, 5 pump)
+> **▸ COPY PE LIKH** (circle, 5 pump)
 >
 > ```
 > index :  0  1  2  3  4
@@ -803,7 +803,7 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 
 **SAWAAL**
 
-tasks me kaam diye hain (har akshar ek kaam, har kaam 1 unit time).
+tasks me kaam diye hain (har character ek kaam, har kaam 1 unit time).
 Ek hi kaam dobara karne se pehle beech me kam se kam n unit ka gap chahiye (khaali baith sakte ho).
 Saare kaam khatam karne me kam se kam kitna kul time lagega (khaali time bhi milake), wo lautao.
 
@@ -952,7 +952,7 @@ int leastInterval(vector<char> &tasks, int n) {
 > Khaas lines:
 > ```
 > Partition Labels (LC-763)
-> mp[s[i] - 'a'] = i;                                (har akshar ka AAKHRI index)
+> mp[s[i] - 'a'] = i;                                (har character ka AAKHRI index)
 > while (j < end) {
 >     end = max(end, mp[s[j] - 'a']);                (beech ka koi aage tak jaata to end badhao)
 >     j++;
@@ -966,8 +966,8 @@ int leastInterval(vector<char> &tasks, int n) {
 **SAWAAL**
 
 String s (a-z). Jitne zyada tukde ho sakein utne kaato,
-shart: har akshar sirf EK tukde me aaye.
-Har tukde ki lambai lautao, kram me.
+shart: har character sirf EK tukde me aaye.
+Har tukde ki lambai lautao, order me.
 
 **Example 1**
 ```
@@ -975,7 +975,7 @@ Input:  s = "ababcbacadefegdehijhklij"
 Output: [9,7,8]
 Kyun:   "ababcbaca" | "defegde" | "hijhklij"
         a, b, c sirf pehle tukde me; d, e, f, g sirf doosre me; h, i, j, k, l sirf teesre me.
-        aur chhota kaato to koi akshar do tukdon me bat jaata.
+        aur chhota kaato to koi character do tukdon me bat jaata.
 ```
 
 **Example 2**
@@ -1022,7 +1022,7 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 > [4, 2]   ->  "abab" | "cc"
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (har akshar ki AAKHRI jagah, tukda kam se kam wahan tak)
+> **▸ CODE KI TARAH CHAL** (har character ki AAKHRI jagah, tukda kam se kam wahan tak)
 >
 > ```
 > aakhri jagah:  a -> 2,  b -> 3,  c -> 5
@@ -1037,7 +1037,7 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **loop se pehle** har akshar ki aakhri jagah `mp[26]` me (har baar aage dhoondhna nahi).
+> - **loop se pehle** har character ki aakhri jagah `mp[26]` me (har baar aage dhoondhna nahi).
 > - **`end = max(end, mp[s[j] - 'a'])`**: end sirf aage khisakta (JUMP GAME II ki range jaisa).
 > - **j end pe pahuncha -> `ans.push_back(j - i + 1)`, `i = j + 1`.**
 > - Arpan (27-Nov, "ababcc" pe): "maine waise hi seekha sab chhote wale pe".
@@ -1060,7 +1060,7 @@ vector<int> partitionLabels(string s) {
         int end = mp[s[i] - 'a'];
         int j = i;
         while (j < end) {
-            end = max(end, mp[s[j] - 'a']);   // beech ka har akshar apna last laata, end aage khisakta
+            end = max(end, mp[s[j] - 'a']);   // beech ka har character apna last laata, end aage khisakta
             j++;
         }
         ans.push_back(j - i + 1);
@@ -1076,7 +1076,7 @@ vector<int> partitionLabels(string s) {
 index:   0 1 2 3 4 5
 s:       a b a b c c
 
-mp banana (har akshar ka AAKHRI index, aage wala purane ko overwrite karta):
+mp banana (har character ka AAKHRI index, aage wala purane ko overwrite karta):
   a: i=0 -> mp[a]=0 · i=2 -> mp[a]=2 -> a=2
   b: i=1 -> mp[b]=1 · i=3 -> mp[b]=3 -> b=3
   c: i=4 -> mp[c]=4 · i=5 -> mp[c]=5 -> c=5

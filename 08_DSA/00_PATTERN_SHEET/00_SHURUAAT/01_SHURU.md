@@ -1,7 +1,7 @@
 # PATTERN SHEET (gate ki chaabi)
 
 Purani dono sheet (28-Oct + PATTERN_SHEET_2) ki har line ek-ek milayi: baaki sab yahan pehle se kisi roop me thi, jo nahi thi wo apne sawaal me jod di (7-Nov). Yahan har sawaal = sawaal + e.g. + kyun, phir tera poora code saamne.
-Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAREEKA ki jo line code me pehle se thi wo hati, baaki rakhi. Ab har block me ek CHAABI line hai (sirf sawaal ka asli crux; purani galti / kram / <= / default value WARNING me).
+Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAREEKA ki jo line code me pehle se thi wo hati, baaki rakhi. Ab har block me ek CHAABI line hai (sirf sawaal ka asli crux; purani galti / order / <= / default value WARNING me).
 7-Nov: AUGUST (29-Aug) wala saancha wapas: sawaal ke NAAM ke saath hi "= kiska bhai / kaunsa pattern" (code ke neeche "SAME" nahi), uske neeche SAAR / KEY / galti ka dabba, phir tera code (comment usi line pe).
 
 <h1 align="center">DSA PATTERN SHEET</h1>
@@ -215,7 +215,7 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
                                          (jodi ka index)      (array khud map)     (value = pointer)
    teri file        11/01                07/10                03/10                08/12
 
-   PEHCHAAN KA KRAM (3 shabd dhoondho):
+   PEHCHAAN KA ORDER (3 shabd dhoondho):
      1. "SORTED" + log n        -> binary search (XOR bhi chalta, par O(n) = jo maanga wo nahi)
      2. "VALUES 1..n"           -> value hi index ban sakti
                                    GAYAB maanga -> index pe minus · DOHRA + array mat badlo -> Floyd
@@ -260,7 +260,7 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 ### ▸ CAESAR: K PEECHE  (03/12, Wise OA)  = SHIFT MINUTES (03/14) ka bhai (26 ki jagah 1440)
 
 ```
-A-Z ke har akshar ko k jagah PEECHE khiskao, A se peeche = Z (gol). Space waisa hi. naya string lautao.
+A-Z ke har character ko k jagah PEECHE khiskao, A se peeche = Z (gol). Space waisa hi. naya string lautao.
   e.g. "ABC", 3 -> "XYZ"
   kyun: A -> Z -> Y -> X (A se peeche gaya to Z pe aaya), B -> Y, C -> Z
 

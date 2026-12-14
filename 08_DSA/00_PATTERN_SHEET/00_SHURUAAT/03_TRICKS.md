@@ -143,7 +143,7 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
   minus nahi:   1050 - 540 = 510 -> +1440 = 1950 -> %1440 = 510   (% se extra din wapas hata)
 ```
 
-**JOD** Arpan bhai, line todna 03 HASHING ke CSV MARKS jaisa hi (`getline`), bas yahan kis akshar pe todoge?
+**JOD** Arpan bhai, line todna 03 HASHING ke CSV MARKS jaisa hi (`getline`), bas yahan kis character pe todoge?
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
