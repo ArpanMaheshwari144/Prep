@@ -60,25 +60,60 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FAST / SLOW  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 6 sawaal EK HI PARIVAAR ke: Middle of List -> Detect Cycle -> Linked List Cycle II -> Find Duplicate Number -> Palindrome LL -> Remove Nth From End.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 6 sawaal EK HI PARIVAAR ke: Middle of the Linked List (LC-876) -> Linked List Cycle (LC-141) -> Linked List Cycle II (LC-142) -> Find the Duplicate Number (LC-287) -> Palindrome Linked List (LC-234) -> Remove Nth Node From End (LC-19).**
+>
+> Dhaancha = Middle of the Linked List (tera hi code). Copy pe do ungli: slow ek kadam, fast do kadam.
 > ```
-> middle       while (fast != NULL && fast->next != NULL)   slow = slow->next;
->              fast = fast->next->next;
->
-> cycle        if (slow == fast)   return true;
->
-> cycle II     slow = head;   while (slow != fast)   slow = slow->next;   fast = fast->next;
->
-> find dup     slow = nums[slow];   fast = nums[nums[fast]];   slow = 0;   fast = nums[fast];
->
-> palindrome   Node *mid = middleNode(head);     <- upar wala MIDDLE
->              Node *rev = reverseList(mid);     <- neeche wala REVERSE LINKED LIST
->
-> remove nth   for (int i = 1; i <= n; i++)   fast = fast->next;   while (fast->next != NULL)
->              slow->next = slow->next->next;
+> Node *slow = head;
+> Node *fast = head;
+> while (fast != NULL && fast->next != NULL) {
+>     slow = slow->next;
+>     fast = fast->next->next;
+> }
+> return slow;
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Linked List Cycle (LC-141)                         <- upar wala, bas loop ke ANDAR
+>     if (slow == fast)
+>         return true;                               (gol chakkar me fast ne pakad liya)
+>
+>
+> Linked List Cycle II (LC-142)                      <- upar wala, mile to DOOSRA daur
+>     slow = head;                                   (ek ko shuru pe wapas)
+>     while (slow != fast) {
+>         slow = slow->next;                         (ab DONO ek-ek kadam)
+>         fast = fast->next;
+>     }
+>     return slow;                                   (jahan mile = chakkar ka DARWAZA)
+>
+>
+> Find the Duplicate Number (LC-287)                 <- Cycle II hi, bas node ki jagah INDEX
+>     slow = nums[slow];                             (next = nums[index])
+>     fast = nums[nums[fast]];
+>     ... mile to  slow = 0;  dono  nums[...]  ek-ek kadam ...
+>
+>
+> Palindrome Linked List (LC-234)                    <- do jode hue
+>     Node *mid = middleNode(head);                  (upar wala MIDDLE)
+>     Node *rev = reverseList(mid);                  (neeche wala REVERSE)
+>     head aur rev ek saath chalao, milao
+>
+>
+> Remove Nth Node From End (LC-19)                   <- fast ko pehle n AAGE bhejo
+>     for (int i = 1; i <= n; i++)
+>         fast = fast->next;
+>     if (fast == NULL)
+>         return head->next;                         (head khud hatana tha)
+>     while (fast->next != NULL) {
+>         slow = slow->next;
+>         fast = fast->next;
+>     }
+>     slow->next = slow->next->next;
+> ```
+>
+> Copy pe likh: `1 -> 2 -> 3 -> 4 -> 5`, n = 2. Fast ko 2 aage bhej, phir dono chala. Slow kahan ruka, aur kaunsa node hata?
 
 ### ▸ MIDDLE OF LIST (LC-876)
 
@@ -508,16 +543,12 @@ upar CYCLE II ka bhai, bas list nahi array.
 >
 > </details>
 
-<details><summary>TEER KA CHAKKAR (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
-> values 1..n + n+1 slot -> koi value 2 baar point -> loop; cycle ki ENTRY = duplicate
+> **TEER KA CHAKKAR:** values 1..n + n+1 slot -> koi value 2 baar point -> loop; cycle ki ENTRY = duplicate
 > [1,3,4,2,2]: 0->1->3->2->4->2->4... (loop 2, 4; entry 2 = dup)
 >
 > PHASE-1: slow 1, 3, 2, 4 · fast 3, 4, 4, 4 -> 4 pe mile
 > PHASE-2: slow 0 -> 1 -> 3 -> 2 · fast 4 -> 2 -> 4 -> 2 -> 2 pe mile = jawab 2
-
-</details>
 
 **CODE**
 ```cpp
@@ -789,10 +820,13 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: match pe prev->next = curr->next (prev wahin), no-match pe prev = curr; head wala alag if.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Remove Linked List Elements (LC-203):
 > ```
-> remove elem   prev->next = curr->next;   else   prev = curr;
+> match + prev == NULL   ->  head = head->next;            (shuru wala hatana)
+> match + prev != NULL   ->  prev->next = curr->next;      (prev WAHIN)
+> no match               ->  prev = curr;
 > ```
+> Copy pe likh: `7 -> 7 -> 2 -> 7`, val = 7. Har kadam pe prev aur head kahan hain?
 
 ### ▸ REMOVE ELEMENTS (LC-203)
 
@@ -911,10 +945,12 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: nakli head (dummy) banao, tail us pe; dono me chhota tail ke peeche jodo; ant me dummy->next.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Merge Two Sorted Lists (LC-21):
 > ```
-> merge two     Node *dummy = new Node(0);   Node *tail = dummy;   tail->next = a;
->               tail = tail->next;   return dummy->next;
+> Node *dummy = new Node(0);                         (nakli head)
+> Node *tail = dummy;
+> chhota wala  ->  tail->next = a;   a = a->next;   tail = tail->next;
+> bache hue jodo, phir  return dummy->next;
 > ```
 
 ### ▸ MERGE TWO SORTED (LC-21)
@@ -1048,10 +1084,11 @@ Node *mergeTwoLists(Node *a, Node *b) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono list ya carry bacha ho tab tak chalo; naya node = sum % 10, carry = sum / 10.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Add Two Numbers (LC-2):
 > ```
-> add two       while (a != NULL || b != NULL || carry > 0)   tail->next = new Node(sum % 10);
->               carry = sum / 10;
+> while (a != NULL || b != NULL || carry > 0)        (carry bacha to bhi chalo)
+>     tail->next = new Node(sum % 10);
+>     carry = sum / 10;
 > ```
 
 ### ▸ ADD TWO NUMBERS (LC-2)
@@ -1190,11 +1227,16 @@ Node *addTwoNumbers(Node *a, Node *b) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: prev, first, second, temp (aage wala) pakdo; second -> first -> temp, aur prev -> second.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Swap Nodes in Pairs (LC-24):
 > ```
-> swap pairs    Node *prev = dummy;   second->next = first;   first->next = temp;
->               prev->next = second;
+> Node *second = first->next;
+> Node *temp = second->next;                         (aage wala pehle bacha lo)
+> second->next = first;
+> first->next = temp;
+> prev->next = second;
+> prev = first;   first = temp;                      (agli jodi)
 > ```
+> Copy pe likh: `dummy -> 1 -> 2 -> 3 -> 4`. Prev, first, second, temp ke teer kheench.
 
 ### ▸ SWAP NODES IN PAIRS (LC-24)
 
@@ -1321,15 +1363,31 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: REVERSE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Reverse Linked List -> Reverse Nodes in K-Group.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Reverse Linked List (LC-206) -> Reverse Nodes in k-Group (LC-25).**
+>
+> Dhaancha = Reverse Linked List (tera hi code). Teen ungli: prev, curr, nextt.
 > ```
-> reverse   while (curr != NULL)   nextt = curr->next;   curr->next = prev;   prev = curr;
->           curr = nextt;
-> k-group   while (curr && count < k)   nextt = curr->next;   curr->next = prev;   count++;
->           head->next = reverseKGroup(nextt, k);
+> while (curr != NULL) {
+>     nextt = curr->next;                            (aage wala bacha lo)
+>     curr->next = prev;                             (teer ULTA)
+>     prev = curr;
+>     curr = nextt;
+> }
+> return prev;
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> ```
+> Reverse Nodes in k-Group (LC-25)                   <- upar wala, bas k tak, phir baaki ko recursion
+>     pehle gino: k node hain bhi?  nahi to  return head;
+>     while (curr && count < k) {
+>         ... upar wala hi ...
+>         count++;
+>     }
+>     head->next = reverseKGroup(nextt, k);          (purana head ab aakhri, use agle tukde se jodo)
+>     return prev;
+> ```
+>
+> Arpan bhai, copy pe likh: `1 -> 2 -> 3 -> 4 -> 5`, k = 3. Ek-ek node ghuma ke 3, 2, 1 bana (yahi pehle kiya tha). Ab socho: `curr` ko kahan rokna hai, aur 1 ka `next` kahan jaayega?
 
 ### ▸ REVERSE LINKED LIST (LC-206)
 
@@ -1572,11 +1630,14 @@ Node *reverseKGroup(Node *head, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: pass 1 me har node ka naya bana ke mp[curr] me rakho, pass 2 me random = mp[curr->random].** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Copy List with Random Pointer (LC-138):
 > ```
-> copy random   pass 1: Node *temp = new Node(curr->val);   mp[curr] = temp;   next jodo
->               pass 2: currRand->random = mp[curr->random];   (original ka random, uska naya)
+> pass 1:  Node *temp = new Node(curr->val);
+>          mp[curr] = temp;                          (purana -> naya, GOND)
+>          naye ki next jodo
+> pass 2:  currRand->random = mp[curr->random];      (purane ka random, uska NAYA)
 > ```
+> Copy pe likh: purane dabbe ek line, neeche naye dabbe. Har purane se uske naye tak dotted teer = map.
 
 ### ▸ COPY LIST WITH RANDOM POINTER (LC-138)
 
@@ -1733,12 +1794,13 @@ Node *copyRandomList(Node *head) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: saare node stack me, phir size / 2 baar top nikaal ke curr aur curr->next ke beech ghusao; ant me curr->next = NULL.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Khaas lines, Reorder List (LC-143):
 > ```
-> reorder       saare st.push(curr);   int K = size / 2;
->               topNode = st.top(); st.pop();   temp = curr->next;   curr->next = topNode;
->               topNode->next = temp;   curr = temp;        ant me curr->next = NULL;
+> saare node stack me (top = AAKHRI node),   int K = size / 2;
+> K baar:   top nikaalo, curr aur curr->next ke BEECH ghusao,   curr = temp;
+> ant me:   curr->next = NULL;                       (warna gol chakkar)
 > ```
+> Arpan bhai, copy pe likh: `1 -> 2 -> 3 -> 4 -> 5`. Stack bana (neeche 1, upar 5). Ab dekh copy pe kya ja raha: 5 kahan ghusa, phir 4 kahan? K kitna, aur ant me kaunsa node NULL pe?
 
 ### ▸ REORDER LIST (LC-143)
 
