@@ -87,30 +87,71 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: LAMBA WALE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: No-Repeat -> Char Replacement -> Max Ones III -> Fruit Baskets -> At-Most-K Distinct -> Exactly K Distinct -> Equal Substring Budget.**
-> (kharab hote hi chhota karo, while ke BAAD ans = max)
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Longest Substring Without Repeating Characters (LC-3) -> Longest Repeating Character Replacement (LC-424) -> Max Consecutive Ones III (LC-1004) -> Fruit Into Baskets (LC-904) -> Longest Substring with At Most K Distinct Characters (LC-340) -> Subarrays with K Different Integers (LC-992) -> Get Equal Substrings Within Budget (LC-1208).**
+>
+> Dhaancha (saaton me same, tera hi code): kharab hote hi chhota karo, while ke BAAD ans
 > ```
-> no-repeat     mp[s[j]]++;   while (mp[s[j]] > 1) { mp[s[i]]--; i++; }   ans = max(ans, j - i + 1);
->
-> char replace  mp[s[j]]++;   maxFreq = max(maxFreq, mp[s[j]]);
->               while (j - i + 1 - maxFreq > k) { mp[s[i]]--; i++; }
->
-> max ones III  if (nums[j] == 0) zeroCount++;
->               while (zeroCount > k) { if (nums[i] == 0) zeroCount--; i++; }
->
-> fruit         mp[fruits[j]]++;
->               while (mp.size() > 2) { mp[fruits[i]]--; if (mp[fruits[i]] == 0) mp.erase(fruits[i]); i++; }
->
-> at-most-k     while (mp.size() > k)   <- upar wala fruit, 2 ki jagah k
->
-> exactly k     count += j - i + 1;   return atMostK(nums, k) - atMostK(nums, k - 1);
->               <- upar wala at-most-k
->
-> budget        cost += abs(s[j] - t[j]);
->               while (cost > maxCost) { cost -= abs(s[i] - t[i]); i++; }
+> int i = 0, j = 0;
+> while (j < n) {
+>     ... j wala andar lo ...
+>     while ( window kharab ) {
+>         ... i wala bahar karo ...
+>         i++;
+>     }
+>     ans = max(ans, j - i + 1);
+>     j++;
+> }
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab har sawaal me sirf "kya badla" (andar lo / kharab kab / bahar karo):
+> ```
+> Longest Substring Without Repeating Characters (LC-3)
+>     andar  :  mp[s[j]]++;
+>     kharab :  mp[s[j]] > 1                         (j wala dohraaya)
+>     bahar  :  mp[s[i]]--;
+>
+>
+> Longest Repeating Character Replacement (LC-424)
+>     andar  :  mp[s[j]]++;
+>               maxFreq = max(maxFreq, mp[s[j]]);
+>     kharab :  j - i + 1 - maxFreq > k              (badalne wale akshar k se zyada)
+>     bahar  :  mp[s[i]]--;
+>               if (mp[s[i]] == 0)
+>                   mp.erase(s[i]);
+>
+>
+> Max Consecutive Ones III (LC-1004)                 <- map nahi, bas ek ginti
+>     andar  :  if (nums[j] == 0)
+>                   zeroCount++;
+>     kharab :  zeroCount > k
+>     bahar  :  if (nums[i] == 0)
+>                   zeroCount--;
+>
+>
+> Fruit Into Baskets (LC-904)
+>     andar  :  mp[fruits[j]]++;
+>     kharab :  mp.size() > 2                        (2 se zyada TYPE)
+>     bahar  :  mp[fruits[i]]--;
+>               if (mp[fruits[i]] == 0)
+>                   mp.erase(fruits[i]);             (warna size jhooth bolega)
+>
+>
+> Longest Substring with At Most K Distinct (LC-340)     <- Fruit wala hi, bas
+>     kharab :  mp.size() > k                        (2 ki jagah k)
+>
+>
+> Subarrays with K Different Integers (LC-992)           <- At Most K wala hi, bas
+>     ans ki jagah:  count += j - i + 1;             (lambai nahi, GINTI)
+>     return atMostK(nums, k) - atMostK(nums, k - 1);
+>
+>
+> Get Equal Substrings Within Budget (LC-1208)           <- map nahi, ek kharcha
+>     andar  :  cost += abs(s[j] - t[j]);
+>     kharab :  cost > maxCost
+>     bahar  :  cost -= abs(s[i] - t[i]);
+> ```
+>
+> Yaad aaya? Exactly K ko seedha kyun nahi gin sakte, `atMost(k) - atMost(k - 1)` kyun?
 
 ### ▸ LONGEST SUBSTRING NO-REPEAT (LC-3)
 
@@ -309,8 +350,6 @@ upar NO-REPEAT ka bhai.
 >
 > </details>
 
-<details><summary>CORE TRICK (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **CORE TRICK (non-obvious):** maxFreq kabhi GHATAO mat (shrink pe recompute nahi). window best-length
 > se chhoti hoti hi nahi (sirf badhti/slide) -> stale/purana maxFreq bhi answer kharab nahi karta.
@@ -324,8 +363,6 @@ upar NO-REPEAT ka bhai.
   window 4 se chhoti hoti hi nahi -> purana maxFreq maxLen ko galat bada nahi karta
   maxLen 5 tabhi banega jab koi char sach me 4 baar aaye (maxFreq = 4)
 ```
-
-</details>
 
 **CODE**
 ```cpp
@@ -445,14 +482,10 @@ upar NO-REPEAT ka bhai.
 >
 > </details>
 
-<details><summary>CORE LEARNING: ans bina shart update (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **CORE LEARNING:** ans UNCONDITIONAL update (bina kisi shart ke).
 >
 > kyun: upar while(zeroCount>k) shrink ke BAAD window HAMESHA valid (<=k) -> yahan pahunchte hi valid -> condition faltu.
-
-</details>
 
 **CODE**
 ```cpp
@@ -747,13 +780,11 @@ Kyun:   har subarray me sirf 1 hai (1 alag), to saare gine:
         lambai 1: 3,  lambai 2: 2,  lambai 3: 1.  3 + 2 + 1 = 6.
 ```
 
-<details><summary>SAAR (dry run ke baad khol)</summary>
+**SAAR**
 
 ```
    atMostK = fruit ka code, bas max ki jagah COUNT (ans += j-i+1).
 ```
-
-</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -808,8 +839,6 @@ upar FRUIT / AT-MOST-K ka bhai.
 >
 > </details>
 
-<details><summary>CHAAL (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **CHAAL:** "exactly K" seedha SW se count ganda (boundary saaf nahi).
 > atMost(k) = "0..k distinct wale SAB" ; atMost(k-1) = "0..k-1 wale sab" ; ghata do -> exactly k.
@@ -818,8 +847,6 @@ upar FRUIT / AT-MOST-K ka bhai.
 > **WHY (bucket):** atMost(k) = CUMULATIVE dabba = (distinct=1) + (distinct=2) + ... + (distinct=k).
 > atMost(k-1) = wahi bina aakhri layer.  ghata do -> sirf (distinct=k) bacha (baaki cancel).
 > jaise bade dabbe me se chhota nikaalo -> extra layer = exactly k.
-
-</details>
 
 <details><summary>DRY [1,2,1,2,3], k=2 (dry run ke baad khol)</summary>
 
@@ -834,11 +861,7 @@ DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
 
 </details>
 
-<details><summary>FAMILY note (dry run ke baad khol)</summary>
-
 **FAMILY:** fruit-into-baskets · longest-k-distinct · (koi bhi "exactly K" -> atMost(k)-atMost(k-1))
-
-</details>
 
 **CODE**
 ```cpp
@@ -1009,12 +1032,20 @@ int equalSubstring(string s, string t, int maxCost) {
 #### ── AKELA SAWAAL (koi parivaar nahi): CHHOTA wala (theek rahe tab tak chhota karo, ans while ke ANDAR = min) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: CHHOTA wala, theek hai tab tak chhota karo.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai: CHHOTA wala, theek hai tab tak chhota karo.** Upar Lamba wale ka ULTA: wahan kharab pe chhota, yahan THEEK pe chhota, aur ans while ke ANDAR.
+>
+> Saancha (tera hi code), Minimum Size Subarray Sum (LC-209):
 > ```
-> min len   sum += nums[j];
->           while (sum >= target) { size = min(size, j - i + 1);   sum -= nums[i];   i++; }
->           return size == INT_MAX ? 0 : size;
+> while (j < nums.size()) {
+>     sum += nums[j];
+>     while (sum >= target) {                        (THEEK hai tab tak)
+>         size = min(size, j - i + 1);               (ans ANDAR, min)
+>         sum -= nums[i];
+>         i++;
+>     }
+>     j++;
+> }
+> return size == INT_MAX ? 0 : size;
 > ```
 
 ### ▸ MIN SUBARRAY LEN (>=TARGET) (LC-209)
@@ -1093,8 +1124,6 @@ Kyun:   poore array ka sum bhi 8 hai, 11 tak nahi pahunchta. koi subarray nahi =
 >
 > </details>
 
-<details><summary>LONGEST vs SHORTEST (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **LONGEST vs SHORTEST (yahi confusion ki JAD -- window BADA chahiye ya CHHOTA):**
 >
@@ -1103,8 +1132,6 @@ Kyun:   poore array ka sum bhi 8 hai, 11 tak nahi pahunchta. koi subarray nahi =
 >
 > SHORTEST (ye / min-window):  window CHHOTA chahiye -> VALID hote hi record + shrink (chhota karte jao jab tak valid) ->
 > record ANDAR (shrink loop ke andar, har step).   <- YE wahi.
-
-</details>
 
 **CODE**
 ```cpp
@@ -1136,16 +1163,29 @@ int minSubArrayLen(int target, vector<int> &nums) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FIXED SIZE K  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Max Sum of K -> Max Points from Cards.**
-> (while ki jagah IF)
-> Saancha (tera hi code):
-> ```
-> max sum k     sum += nums[j];
->               if (j - i + 1 >= k) { maxSum = max(maxSum, sum); sum -= nums[i]; i++; }
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Max Sum of K (fixed) -> Maximum Points You Can Obtain from Cards (LC-1423).**
 >
-> cards         return Total - minSumK(nums, nums.size() - k);        <- upar wala, max ki jagah min
+> Dhaancha (tera hi code): size FIX hai, isliye while ki jagah IF
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> Max Sum of K
+>     while (j < nums.size()) {
+>         sum += nums[j];
+>         if (j - i + 1 >= k) {
+>             maxSum = max(maxSum, sum);
+>             sum -= nums[i];
+>             i++;
+>         }
+>         j++;
+>     }
+>
+>
+> Maximum Points from Cards (LC-1423)                <- upar wala, bas ULTA socho
+>     kinaaron se k uthaye  =  beech ki (n - k) wali patti CHHOD di
+>     minSumK(nums, n - k);                          (upar wala, max ki jagah MIN)
+>     return Total - minSum;
+> ```
+>
+> Yaad aaya? Cards me `n - k == 0` ho to kya lautao? (saare card uthaye)
 
 ### ▸ MAX SUM OF K (FIXED)
 **SAWAAL**
@@ -1286,13 +1326,11 @@ Kyun:   sirf kinare se le sakte: pehla 1 ya aakhri 1.
         beech ka 1000 kinare pe nahi, use nahi le sakte.
 ```
 
-<details><summary>SAAR (dry run ke baad khol)</summary>
+**SAAR**
 
 ```
 Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 ```
-
-</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -1386,11 +1424,7 @@ answer = Total - minSum = 22 - 10 = 12   (tarika 4: peeche ke 5 + 6 + 1)
 
 </details>
 
-<details><summary>FAMILY note (dry run ke baad khol)</summary>
-
 **FAMILY:** fixed-size SW + COMPLEMENT trick ("kya NAHI liya" gino). trap = k cards TOTAL (dono end milake), na har end se k.
-
-</details>
 
 **CODE**
 ```cpp
@@ -1437,10 +1471,19 @@ int maxScore(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: k ki window ka set; naya number set me pehle se mila = true; window k se badi hui to purana set se nikalo; check ke BAAD daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Saancha (tera hi code):
+> Saancha (tera hi code), Contains Duplicate II (LC-219):
 > ```
-> contains II   if (st.count(nums[j]) > 0) return true;
->               if (j - i + 1 > k) { st.erase(nums[i]); i++; }   st.insert(nums[j]);
+> while (j < nums.size()) {
+>     if (st.count(nums[j]) > 0)                     (PEHLE check)
+>         return true;
+>     if (j - i + 1 > k) {                           (window k se badi)
+>         st.erase(nums[i]);
+>         i++;
+>     }
+>     st.insert(nums[j]);                            (PHIR daalo)
+>     j++;
+> }
+> return false;
 > ```
 
 ### ▸ CONTAINS DUPLICATE II (LC-219)
@@ -1561,11 +1604,19 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: KITNE (ginti, length nahi).**
-> Saancha (tera hi code):
+> Saancha (tera hi code), Subarray Product Less Than K (LC-713):
 > ```
-> product   if (k == 0) return 0;   prod *= nums[j];
->           while (prod >= k && i <= j) { prod /= nums[i];   i++; }
->           count += j - i + 1;                           (j pe khatam hone wale saare)
+> if (k == 0)
+>     return 0;
+> while (j < nums.size()) {
+>     prod *= nums[j];
+>     while (prod >= k && i <= j) {
+>         prod /= nums[i];
+>         i++;
+>     }
+>     count += j - i + 1;                            (j pe khatam hone wale SAARE)
+>     j++;
+> }
 > ```
 
 ### ▸ SUBARRAY PRODUCT < K (LC-713)
@@ -1645,13 +1696,9 @@ Kyun:   har subarray ka guna 1 < 2, saare gine:
 >
 > </details>
 
-<details><summary>GINTI KYUN (j-i+1) (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **GINTI KYUN (j-i+1):**  window [i..j] valid hai, to j pe KHATAM hone wale ye sab bhi valid:
 > [j], [j-1..j], ... [i..j]  =  j-i+1 subarray  (ye ginti bahut count-Q me lagti)
-
-</details>
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -1697,16 +1744,36 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ZAROORAT WALA MAP  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Min Window Substring -> Substrings With All Three.**
-> (t ke saare char chahiye: aaya to --, gaya to ++)
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Minimum Window Substring (LC-76) -> Number of Substrings Containing All Three Characters (LC-1358).**
+>
+> Dhaancha (tera hi code): `mp` = abhi kitne CHAHIYE, `count` = kitne baaki
 > ```
-> min window    if (mp[s[j]] > 0) count--;   mp[s[j]]--;
->               while (count == 0) { len record; mp[s[i]]++; if (mp[s[i]] > 0) count++; i++; }
-> all three     ans += i;   return minWindow(s, "abc");
->               <- upar wala min window, record ki jagah ginti
+> Minimum Window Substring (LC-76)
+>     for (auto &it : t)
+>         mp[it]++;
+>     count = t.size();
+>     while (j < s.size()) {
+>         if (mp[s[j]] > 0)                          (zaroorat wala aaya)
+>             count--;
+>         mp[s[j]]--;
+>         while (count == 0) {                       (sab mil gaye)
+>             ... lambai record (minLen, index) ...
+>             mp[s[i]]++;
+>             if (mp[s[i]] > 0)                      (zaroorat wala gaya)
+>                 count++;
+>             i++;
+>         }
+>         j++;
+>     }
+>
+>
+> Number of Substrings Containing All Three (LC-1358)    <- upar wala, bas
+>     t = "abc"
+>     while (count == 0) ke andar record NAHI
+>     while ke BAAD:  ans += i;                      (i se pehle ke saare shuru = sahi)
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Yaad aaya? `mp[s[j]]--` har akshar pe kyun, `count--` sirf `mp > 0` pe kyun?
 
 ### ▸ MIN WINDOW SUBSTRING (LC-76, Hard)
 **SAWAAL**
@@ -1736,12 +1803,8 @@ Output: ""
 Kyun:   t me do 'a' chahiye, s me ek hi 'a' hai. window ban hi nahi sakti = "".
 ```
 
-<details><summary>FAMILY note (dry run ke baad khol)</summary>
-
 **FAMILY** need-map + COUNT (t ke SAARE char chahiye -- --/++ MIRROR):
 LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-ANDAR · LC-1358 loop-BAAD).
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1914,8 +1977,6 @@ upar MIN WINDOW ka bhai.
 >
 > </details>
 
-<details><summary>WHY ans += i (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **WHY ans += i:** shrink window INVALID tak le jaata -> ab [0..i-1] SAARE valid left-starts -> ginti = i.
 > "abcabc": har j pe i = 0,0,1,2,3,4 -> jod 10
@@ -1930,8 +1991,6 @@ upar MIN WINDOW ka bhai.
   j=5 'c' -> i = 4 -> +4 -> "abcabc", "bcabc", "cabc", "abc"
   ans = 0 + 0 + 1 + 2 + 3 + 4 = 10
 ```
-
-</details>
 
 **CODE**
 ```cpp
@@ -1977,15 +2036,28 @@ int numberOfSubstrings(string s) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ANAGRAM  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find All Anagrams -> Permutation in String.**
-> (fixed size = p ki length)
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find All Anagrams in a String (LC-438) -> Permutation in String (LC-567).**
+>
+> Dhaancha (tera hi code): size FIX = p ki lambai, isliye IF; do map milao
 > ```
-> anagrams      mp2[s[j] - 'a'] += 1;
->               if (j - i + 1 == p.size()) { if (mp1 == mp2) ans.push_back(i); mp2[s[i] - 'a']--; i++; }
-> permutation   if (mp1 == mp2) return true;   <- upar wala, push ki jagah return true
+> Find All Anagrams in a String (LC-438)
+>     while (j < s.size()) {
+>         mp2[s[j] - 'a'] += 1;
+>         if (j - i + 1 == p.size()) {
+>             if (mp1 == mp2)
+>                 ans.push_back(i);
+>             mp2[s[i] - 'a']--;
+>             if (mp2[s[i] - 'a'] == 0)
+>                 mp2.erase(s[i] - 'a');             (warna mp1 == mp2 kabhi sach nahi)
+>             i++;
+>         }
+>         j++;
+>     }
+>
+>
+> Permutation in String (LC-567)                     <- upar wala, bas
+>     ans.push_back(i)  ki jagah  return true;
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
 
 ### ▸ FIND ALL ANAGRAMS (LC-438)
 **SAWAAL**
@@ -2009,13 +2081,11 @@ Output: [0,1,2]
 Kyun:   s[0..1] = "ab", s[1..2] = "ba", s[2..3] = "ab": teeno "ab" ke anagram.
 ```
 
-<details><summary>SAAR (dry run ke baad khol)</summary>
+**SAAR**
 
 ```
 LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badhao; yahan DO map.
 ```
-
-</details>
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
 
@@ -2071,13 +2141,9 @@ upar MIN WINDOW se milta-julta (dono me p ke akshar ginne hain), par iski apni t
 >
 > </details>
 
-<details><summary>FIXED window: WHILE nahi, ek IF kaafi (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **★ FIXED window = WHILE nahi, ek IF kaafi:** window poori (p.size()) hote hi usi if me i++, neeche j++ ->
 > window hamesha p.size() ki rehti, isse badi kabhi nahi. isliye map banaya: dono barabar size, seedha mp1 == mp2.
-
-</details>
 
 **CODE**
 ```cpp
@@ -2228,11 +2294,19 @@ bool checkInclusion(string s1, string s2) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: deque, do alag hatana.**
-> Saancha (tera hi code):
+> Saancha (tera hi code), Sliding Window Maximum (LC-239):
 > ```
-> 1 bahar   if (!dq.empty() && dq.front() == i - k) dq.pop_front();
-> 2 bekaar  while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();
-> 3 record  dq.push_back(i);   if (i >= k - 1) ans.push_back(nums[dq.front()]);
+> for (int i = 0; i < nums.size(); i++) {
+>     if (!dq.empty() && dq.front() == i - k)       (1. window se BAHAR gaya)
+>         dq.pop_front();
+>
+>     while (!dq.empty() && nums[dq.back()] <= nums[i])     (2. BEKAAR: chhote, kabhi max nahi banenge)
+>         dq.pop_back();
+>
+>     dq.push_back(i);                               (3. INDEX daalo, value nahi)
+>     if (i >= k - 1)
+>         ans.push_back(nums[dq.front()]);           (window poori -> aage wala = max)
+> }
 > ```
 
 ### ▸ SLIDING WINDOW MAXIMUM (LC-239)
@@ -2358,18 +2432,10 @@ ans = [3, 3, 5, 5, 6, 7]
 >
 > </details>
 
-<details><summary>CORE (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **CORE :** nums[i] aaya -> usse CHHOTE back-wale BEKAAR (jab tak nums[i] zinda, wo max ban hi nahi sakte) -> pop_back.
 
-</details>
-
-<details><summary>FAMILY note (dry run ke baad khol)</summary>
-
 **FAMILY:** MIN chahiye -> pop_back condition ULTA (nums[back] >= nums[i]).
-
-</details>
 
 **CODE**
 ```cpp
