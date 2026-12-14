@@ -20,12 +20,10 @@
 
 ### DECISION — sawaal ka verb tool chunta
 
-```
- ★ DECISION — input same [start,end], SAWAAL (verb) decide karta kaunsa tool:
-     "MERGE overlapping / combine"           -> sort by START + merge
-     "MAX non-overlapping pick / min remove" -> GREEDY (PATTERN 18, LC-435)
-     "kitne ek-SAATH / MIN rooms chahiye"    -> LINE-SWEEP (start +1, end -1, running-count ka MAX)
-```
+**★ DECISION:** input same [start,end], **SAWAAL (verb)** decide karta kaunsa tool:
+- "MERGE overlapping / combine" -> **sort by START + merge**
+- "MAX non-overlapping pick / min remove" -> **GREEDY** (PATTERN 18, LC-435)
+- "kitne ek-SAATH / MIN rooms chahiye" -> **LINE-SWEEP** (start +1, end -1, running-count ka MAX)
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**

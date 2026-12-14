@@ -69,14 +69,11 @@ Tree ka har traversal aur backtracking bhi yahi chalna hai: ant tak jao, laut ke
 
 ### INPUT-FORM pehchano (pehle ye -- kab adj-list banani, kab NAHI):
 
-```
-      unordered_map<int, vector<int>> adj;    // ya  vector<int> adj[n];
-      edges[] + undirected -> adj[u]+=v; adj[v]+=u;  DONO taraf      (path-exists, CC, dijkstra{v,w})
-      edges[] + directed   -> sirf adj[u]+=v; + indegree[v]++        (course-schedule/topo)
-      GRID (2D) diya       -> adj-list NAHI -> padosi = 4-dir `dirs`, cell khud node
-                              (islands, rotting, max-area)
-      graph[]/node.neighbors already -> build SKIP, seedha traverse  (bipartite, clone-graph)
-```
+`unordered_map<int, vector<int>> adj;` (ya `vector<int> adj[n];`)
+- **edges[] + undirected** -> `adj[u]+=v; adj[v]+=u;` **DONO taraf** (path-exists, CC, dijkstra{v,w})
+- **edges[] + directed** -> sirf `adj[u]+=v;` + `indegree[v]++` (course-schedule / topo)
+- **GRID (2D) diya** -> **adj-list NAHI** -> padosi = 4-dir `dirs`, cell khud node (islands, rotting, max-area)
+- **graph[] / node.neighbors already** -> build SKIP, seedha traverse (bipartite, clone-graph)
 
 ### DECISION-GUIDE (koi graph-Q se pehle):
 
@@ -141,13 +138,13 @@ Tree ka har traversal aur backtracking bhi yahi chalna hai: ant tak jao, laut ke
 >
 > </details>
 
+**Q2b BFS ke ANDAR: PLAIN ya LEVEL-ORDER?** (rotting me chhoota tha)
+- "reach / connected / count / islands" -> **PLAIN BFS** (level-count nahi)
+- "kitne STEPS / MINUTES / shortest-dist" -> **LEVEL-ORDER**, ek queue-size snapshot = ek level = ek step:
 ```
-   Q2b BFS ke ANDAR: PLAIN ya LEVEL-ORDER? (rotting me chhoota tha)
-        "reach / connected / count / islands"   -> PLAIN BFS (level-count nahi)
-        "kitne STEPS / MINUTES / shortest-dist"  -> LEVEL-ORDER, ek queue-size snapshot = ek level = ek step:
-             while (!q.empty()) { int sz = q.size(); while (sz--) { ... push nbrs } steps++; }
-             // sz pehle pakdo; steps++ level ke baad, andar nahi   (rotting, min-steps-in-grid, word-ladder)
+     while (!q.empty()) { int sz = q.size(); while (sz--) { ... push nbrs } steps++; }
 ```
+**sz pehle pakdo; steps++ level ke baad, andar nahi** (rotting, min-steps-in-grid, word-ladder)
 
 ```
    Q3  neighbours kaise? edges -> adj[node] · grid -> 2 TRICK (ratta, apne aap nahi aate):

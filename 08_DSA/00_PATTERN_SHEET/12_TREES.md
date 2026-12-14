@@ -40,23 +40,19 @@
 
 ### Q1-Q4 FAISLE (kaunsa BASE / COMBINE / return)
 
-```
-     // Q1 root->left (asli bachcha: recurse · LEAF check · swap) vs left (return value: COMBINE me)
-     // Q1b return type: bool -> seedha call ||/&& (variable nahi) · node -> LCA
-     //     · int dobara chahiye -> variable
-     // Q2 COMBINE: gehra/bada -> max · dono side match -> && · koi ek path -> || · node dhundo -> node return
-     //    special condition kuch Q me: path-sum -> LEAF pe check · LCA -> root == p || q
-     // Q3 answer seedha bane -> RETURN · parent ko height chahiye -> height RETURN + answer GLOBAL (diameter)
-     // Q4 subtree se bane (height / sum) -> UPAR return · target path pe -> value NEECHE carry (path-sum)
-```
+- **Q1** `root->left` (asli bachcha: recurse · LEAF check · swap) vs `left` (return value: COMBINE me)
+- **Q1b return type:** bool -> seedha call `||` / `&&` (variable nahi) · node -> LCA · int dobara chahiye -> variable
+- **Q2 COMBINE:** gehra / bada -> **max** · dono side match -> **&&** · koi ek path -> **||** · node dhundo -> node return
+  - special condition kuch Q me: path-sum -> LEAF pe check · LCA -> `root == p || q`
+- **Q3** answer seedha bane -> **RETURN** · parent ko height chahiye -> **height RETURN + answer GLOBAL** (diameter)
+- **Q4** subtree se bane (height / sum) -> **UPAR return** · target path pe -> **value NEECHE carry** (path-sum)
 
 ### DEBUG (poora trace nahi)
 
-```
-     // DEBUG: poora trace mat karo. (1) maano left/right mil gaya, bas "is node pe kya" socho
-     //   (2) base + 2-3 node ka chhota tree haath se check (3) print: enter-print null-check ke BAAD
-     //   (warna null->val crash), result variable me lo -> print + return dono
-```
+**DEBUG: poora trace mat karo.**
+1. maano left / right mil gaya, bas **"is node pe kya"** socho
+2. base + 2-3 node ka chhota tree haath se check
+3. print: enter-print null-check ke **BAAD** (warna `null->val` crash), result variable me lo -> print + return dono
 
 ### TASVEER (FLOW -- calls NEECHE jaati, JAWAB upar BUBBLE hota):
 

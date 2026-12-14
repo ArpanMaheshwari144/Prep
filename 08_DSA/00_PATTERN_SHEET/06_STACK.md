@@ -57,12 +57,10 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 
 ### SKELETON (ek hi, 3 cheez badalti)
 
-```
-     // ek hi skeleton, sirf 3 cheez badalti:
-     // (1) cmp: `<` = GREATER dhoondh rahe, `>` = SMALLER (ulta lagta: top ko jab curr hara de)
-     // (2) ans me kya: VALUE (next greater / smaller) · DISTANCE i - top (daily temp) · INDEX (histogram)
-     // (3) disha: next = 0..n-1 · prev = n-1..0 (loop ulta) · circular = 2n loop, i % n
-```
+Ek hi skeleton, sirf **3 cheez badalti**:
+1. **cmp:** `<` = GREATER dhoondh rahe, `>` = SMALLER (ulta lagta: top ko jab curr hara de)
+2. **ans me kya:** VALUE (next greater / smaller) · DISTANCE `i - top` (daily temp) · INDEX (histogram)
+3. **disha:** next = `0..n-1` · prev = `n-1..0` (loop ulta) · circular = 2n loop, `i % n`
 
 
 

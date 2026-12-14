@@ -64,13 +64,11 @@
 
 ### 2 TYPE
 
-```
-   (a) FIXED window   -> size k DIYA hai. i/j pointer: sum += nums[j]; jab (j-i+1) >= k -> track + left hatao (sum -= nums[i], i++).
-   (b) VARIABLE window-> size condition se. TEMPLATE:
-          for j in arr:  window me arr[j] add (update tracker)
-                         while (INVALID): left[i] hatao (tracker update), i++
-                         ans update  (length = j-i+1, ya count += j-i+1)
-```
+- **(a) FIXED window** -> size k DIYA hai. i/j pointer: `sum += nums[j]`; jab `(j-i+1) >= k` -> track + left hatao (`sum -= nums[i], i++`).
+- **(b) VARIABLE window** -> size condition se. TEMPLATE:
+  - `for j in arr`: window me arr[j] add (update tracker)
+  - `while (INVALID)`: left[i] hatao (tracker update), i++
+  - ans update (length = `j-i+1`, ya count += `j-i+1`)
 
 ### Kab NAHI, aur ek edge
 
