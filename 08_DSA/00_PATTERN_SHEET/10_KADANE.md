@@ -124,7 +124,7 @@ daam:  7   1   5   3   6   4
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > diff pehle, `minSoFar` update baad · `minSoFar = 0` (min kabhi nahi badla) · seedha `return ans` (girte daam pe minus)
 >
@@ -249,7 +249,7 @@ Kyun:   sab negative. Jitne zyada lo utna ghatega, to sabse bada akela number -1
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `sum < 0` reset pehle, max baad (all-negative pe 0) · `maxSum = 0` (`[-1]` pe 0)
 >
@@ -407,7 +407,7 @@ upar MAX SUBARRAY ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `maxi` pehle update, phir `mini` naye `maxi` se · `maxi = mini = nums[0]`, `ans = 0`, loop 1 se (`[4,-3]` pe 0)
 >
@@ -532,7 +532,7 @@ upar MAX PRODUCT ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > sirf `abs(maxi)` · `maxi = mini = nums[0]`, `ans = 0`, loop 1 se (`[9,-6]` pe 6) · `n == 1` pe seedha `nums[0]` (`[-7]` pe -7)
 >
@@ -668,7 +668,7 @@ upar MAX SUBARRAY (Kadane) se milta-julta.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > all-negative pe bhi `max(maxK, total - minK)` (khaali tukda) · `[5,-3,5]` pe maxK = 10 socha (-3 skip) · minK prefix-sum se (min bhi Kadane)
 >
@@ -960,7 +960,7 @@ upar MAX SUBARRAY ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > sheet dekh ke seedha code (pehle copy) · aakhri loop ki had pe atka · `bestLeft[i] + bestRight[i]` (ek index do baar) · `ans = 0` (sab minus pe galat)
 >

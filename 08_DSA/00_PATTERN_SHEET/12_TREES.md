@@ -437,7 +437,7 @@ Kyun:   khaali tree, badalne ko kuch nahi.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `values swap` (pointer swap chahiye, poori branch)
 >
@@ -580,7 +580,7 @@ values same, par 2 ek me LEFT, doosre me RIGHT -> false
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `p->val` pehle compare (null check se pehle)
 >
@@ -848,7 +848,7 @@ upar SAME TREE ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > Tera nikala: "beech me se cut karo to dono taraf same hona chahiye", bas Same Tree ka cross (left ka left vs right ka right).
 >
@@ -1051,7 +1051,7 @@ upar MAX DEPTH se milta-julta (neeche se height upar laana).
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `maxDia = left + right` (max nahi, overwrite) · diameter return (height bhejni thi)
 >
@@ -1219,7 +1219,7 @@ upar DIAMETER ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `maxSum = 0` ([-3] pe galat) · arm seedha `left` / `right` (minus baah bhi li)
 >
@@ -1369,7 +1369,7 @@ upar MAX DEPTH ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > left se `-1` aaya phir bhi aage hisaab · sirf root pe `abs(left - right) > 1` check (andar ka node chhoota)
 >
@@ -1543,7 +1543,7 @@ buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `int rootIndex` (value-pass, `&` nahi) · base `l >= r` · `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya
 >
@@ -1696,7 +1696,7 @@ p=5, q=4: 4 to 5 ke neeche hi hai -> sabse neeche wala common = 5 khud
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `if (left == NULL && right != NULL) return right;` (dono khaali pe root gaya)
 >
@@ -1844,7 +1844,7 @@ root se LEAF tak poora rasta: 5+4+11 = 20 -> true
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > beech ke node pe / recursion-result se leaf maan ke check
 >
@@ -2016,7 +2016,7 @@ Kyun:       1            level 0 : 1
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > loop me `i < q.size()` (sz pehle nahi pakda) · `if (!root) return ans;` nahi likha (NULL push)
 >
@@ -2166,7 +2166,7 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `i == sz` (0-based, `sz - 1` chahiye)
 >
@@ -2312,7 +2312,7 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `levelCounter++` reverse check se PEHLE
 >
@@ -2456,7 +2456,7 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > DFS `1 + min(leftD, rightD)` (NULL ko depth 0) · `depth++` for ke andar
 >
@@ -2608,7 +2608,7 @@ chhote se bade: 1 2 3 4 5 6 -> teesra = 3
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `ans[k]` (k 1-based)
 >
@@ -2762,7 +2762,7 @@ upar KTH SMALLEST ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > sirf turant child se compare · `< mini || > maxi` (barabar bhi galat) · `solve(root, INT_MIN, INT_MAX)` ([2147483647] pe)
 >

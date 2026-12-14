@@ -109,7 +109,7 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `XORR = nums[0]` aur loop `i = 0` se (nums[0] khud kat jaata)
 >

@@ -124,7 +124,7 @@ time:  1  2  3  4  5  6  7  8
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > start / end dekhte hi intervals family, line sweep pe kooda (2 aaya, chahiye 3) · sirf sabse bada dabba X banaya · `lower_bound` STARTS pe, `upper_bound` ENDS pe (test 4 `[1,3] [2,4]` pe 1) · `upper_bound(201) = 0` bola (index aur ginti mila di)
 >

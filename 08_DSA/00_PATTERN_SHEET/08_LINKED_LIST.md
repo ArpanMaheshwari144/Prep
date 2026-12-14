@@ -175,7 +175,7 @@ Kyun:   ek hi node, wahi beech.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > while me sirf ek check (ya `fast->next` pehle)
 >
@@ -297,7 +297,7 @@ upar MIDDLE ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `slow == fast` check move se PEHLE
 >
@@ -419,7 +419,7 @@ upar DETECT CYCLE ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > loop ke baad `if (slow != fast) return NULL` (1 node pe galat head)
 >
@@ -532,7 +532,7 @@ upar CYCLE II ka bhai, bas list nahi array.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > seedha `while (slow != fast)` (pehla kadam nahi) · PHASE-2 me dono 0 pe
 >
@@ -656,7 +656,7 @@ upar MIDDLE ka bhai (aur neeche wale REVERSE ka).
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > while me `||` · asli list pe reverse, list wapas nahi
 >
@@ -787,7 +787,7 @@ upar MIDDLE se milta-julta (do ungli), par alag sawaal.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `fast == NULL` ka check nahi (ya while ke baad)
 >
@@ -913,7 +913,7 @@ upar REMOVE NTH ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > har case me `prev = curr` (hata hua dabba prev ban jaata)
 >
@@ -1040,7 +1040,7 @@ upar REMOVE ELEMENTS ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `while` me `||` · `return dummy`
 >
@@ -1193,7 +1193,7 @@ upar MERGE TWO ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > while me sirf `l1 || l2` (bacha carry gum)
 >
@@ -1335,7 +1335,7 @@ upar MERGE TWO ka bhai (nakli head).
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `second->next = first` pehle, `temp` baad me · advance me `prev = second`
 >
@@ -1465,7 +1465,7 @@ Kyun:   ulta karne ko koi node nahi.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `curr->next = prev` pehle, `nextt` baad me · `return curr`
 >
@@ -1591,7 +1591,7 @@ upar REVERSE ka bhai (aur SWAP PAIRS = k 2 wala).
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > bina gine ulta shuru · recurse / stitch galat jagah
 >
@@ -1754,7 +1754,7 @@ VISUAL ( [x]=node · -> next · ~> random ):
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > `mp[currRand->random]` · 1 pass me next aur random dono
 >
@@ -1962,7 +1962,7 @@ upar PALINDROME ka bhai.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
 >
 > loop ke baad `curr->next = NULL` bhool gaya
 >
