@@ -436,6 +436,8 @@ public:
 > bhara (size == cap) ->  tail->prev hatao;  mp.erase(us ki key);  (sabse purana bahar)
 > ```
 > Copy pe likh: head <-> 1 <-> 2 <-> tail. Ab 3 aaya, cap = 2. Kaun gaya, aur 3 kahan baitha?
+>
+> **Doubly kyun, singly kyun nahi (Arpan, 14-Dec):** sabse kam use hua = PEECHE wala, use mitana hai. Singly me peeche wale se pehle wala node chahiye, to har baari poora traverse karo, phir mitao. Doubly me seedha tail pakdo, `tail->prev` = peeche wala, khatam.
 
 ### ▸ LRU CACHE (LC-146)
 
