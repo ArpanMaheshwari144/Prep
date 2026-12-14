@@ -942,8 +942,21 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 > Khaas lines:
 > ```
 > Surrounded Regions (LC-130)
-> boundary ke 4 kinaare:   (0, j)   (n - 1, j)   (i, 0)   (i, m - 1)
-> unke O se DFS, phir jo O vis NAHI hua -> ?
+>
+> boundary = grid ke 4 kinaare (B). Yahan ka O ek taraf se bahar khula hai,
+> isliye X se kabhi surrounded nahi ho sakta.
+>
+>         j = 0          j = m - 1
+> i = 0       B  B  B  B          <- first row     (0, j)
+>             B  .  .  B
+>             B  .  .  B
+> i = n - 1   B  B  B  B          <- last row      (n - 1, j)
+>             ^        ^
+>        first col   last col
+>         (i, 0)    (i, m - 1)
+>
+> step 1: B wale har O se DFS -> vis mark (unse connected O bhi vis)
+> step 2: jo O vis NAHI hua -> ?
 > ```
 
 ### ▸ SURROUNDED REGIONS (LC-130)
