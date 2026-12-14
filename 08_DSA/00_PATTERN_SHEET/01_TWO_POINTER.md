@@ -132,7 +132,7 @@ Kyun:   non-zero 4, 5, 6 usi kram me aage, teeno 0 end me.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `fast++` `if` ke andar (0 pe atak) · `slow++` swap se pehle
 >
@@ -245,7 +245,7 @@ upar MOVE ZEROES ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > pehle `nums[slow] = nums[fast]`, phir `slow++` (move zeroes wala kram) · `return slow` (index hai, ginti nahi)
 >
@@ -356,7 +356,7 @@ upar MOVE ZEROES aur REMOVE DUP ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > pehle `slow++`, phir `nums[slow] = nums[fast]` · `return slow + 1` (remove dup jaisa)
 >
@@ -524,7 +524,7 @@ Kyun:   peeche se "ba" banta hai, "ab" nahi.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `right = s.size()` (string ke bahar)
 >
@@ -643,7 +643,7 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > mismatch pe turant `return false` (space / comma skip nahi) · seedha `s[left] == s[right]` (tolower nahi)
 >
@@ -774,7 +774,7 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > Pehle 2-pass wala ulajha code likha, phir khud bola: "mera code do baar palindrome check kar raha, left ka skip aur right ka skip". Wahi saaf version bana.
 >
@@ -899,7 +899,7 @@ upar VALID PALINDROME (FULL) ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `while (left <= right)` (beech ka akela khud se swap) · `isVowel` me sirf a e i o u (bade bhi)
 >
@@ -1094,7 +1094,7 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > badi height wala pointer andar
 >
@@ -1208,7 +1208,7 @@ upar CONTAINER ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `return {left, right}` (1-based chahiye) · `left <= right` (ek index do baar)
 >
@@ -1325,7 +1325,7 @@ upar TWO SUM II ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `low < high` (a == b chhoot jaata) · `low * low + high * high` int me (cast guna se pehle)
 >
@@ -1436,7 +1436,7 @@ upar TWO SUM II ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > match pe sirf skip loop, uske baad `low++` / `high--` nahi · `nums[low] == nums[low + 1] && low < high` (range pehle) · `nums[i] == nums[i - 1]` bina `i > 0` · jodi milne pe `low++` / `high--` ki jagah `continue` (REDO_4, copy pe pakda)
 >
@@ -1591,7 +1591,7 @@ Kyun:   square: 49, 9, 4, 9, 121.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `left < right` (ans[0] khaali)
 >
@@ -1720,7 +1720,7 @@ upar SQUARES OF SORTED ARR ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `k = m*n - 1` · `while (i >= 0 || j >= 0)` (-1 index) · aakhri loop me `nums1[k] = nums1[j]`
 >
@@ -1852,7 +1852,7 @@ Kyun:   do 0, do 1, ek 2. pehle 0 0, phir 1 1, phir 2.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `while (mid < high)` · 2 pe swap ke baad `mid++` (high se aaya bina dekhe)
 >
@@ -1981,7 +1981,7 @@ upar SORT COLORS ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > left even + right odd pe bhi swap
 >
@@ -2105,7 +2105,7 @@ Kyun:   a, c, b teeno t me hain, par t me 'b' pehle aata hai, 'c' baad me.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > mismatch pe `i++` bhi · `while (i < s.size() || j < t.size())`
 >
@@ -2240,7 +2240,7 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > faisla `leftMax <= rightMax` pe (`[4,1,4,1] -> 0`, sahi 3)
 >
@@ -2434,7 +2434,7 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\textbf{Pehle kahan fisla tha}}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `int count` (bina `&`) · `count++` loop ke baad ek baar · `s[i] == s[j] && i >= 0 && j < s.size()` (range pehle)
 >

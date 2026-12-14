@@ -220,7 +220,7 @@ DRY-RUN [2,1,2,4,3]:
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `nums[st.top()] <= nums[i]` · seedha `st.top()` (khaali pe crash) · pop ke baad `st.top()` padha · loop `n-1` se `0` (PREV ban jaata) · `push(i)` while se pehle
 >
@@ -362,7 +362,7 @@ upar NEXT GREATER ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `ans(n, -1)` · `temps[st.top()] <= temps[i]` (barabar garam nahi)
 >
@@ -514,7 +514,7 @@ upar NEXT GREATER ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `st.push(i)` (i >= n pe bahar) · `ans` size `2n` · `ans[i] = ...` (jawab top ka) · loop `n` tak
 >
@@ -650,7 +650,7 @@ upar NEXT GREATER ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `nums[st.top()] >= nums[i]` · loop `n-1` se `0` (PREV smaller ban jaata)
 >
@@ -780,7 +780,7 @@ upar NEXT SMALLER ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > loop `0` se `n-1` (NEXT ban jaata)
 >
@@ -932,7 +932,7 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > disha ulti (NEXT `n-1 -> 0` ya PREV `0 -> n-1`) · `<=` / `>=` (barabar na chhota na bada)
 >
@@ -1123,7 +1123,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > stack me VALUE store · nS ka default `-1` · `heights[st.top()] >= heights[i]` (`[3,3,3,3]` pe 3) · width `ns - ps - 1 - 1` · PS ka loop `0 -> n-1` · shart ulti `heights[i] > heights[top]` (next GREATER ban gaya) · "2 ka jawab abhi kahan se laaun, stack to khaali hai?" (default pehle se bhara) · "pop karke bharo" aur "pehle bekaar nikaalo, phir top hi jawab" dono tareeke mila diye
 >
@@ -1412,7 +1412,7 @@ upar HISTOGRAM ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > grid + 1 / 0 dekh ke DFS (rectangle nahi, jude 1) · LeetCode pe `int` matrix aur `== 1` (wahan `'1'`) · 0 aane pe `heights[j]` reset nahi · `largestRectangleArea` j-loop ke andar · `heights(row, 0)`
 >
@@ -1555,7 +1555,7 @@ upar DAILY TEMPERATURES ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `st.top().first < price` · `span = 0` (aaj ka din bhi gina) · pop pe `span += st.top().second` bhool gaya
 >
@@ -1700,7 +1700,7 @@ aaya :   (       [        )
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > closing pe seedha `st.top()` (khaali pe crash) · end me `return true` (`"("` pe galat)
 >
@@ -1843,7 +1843,7 @@ upar VALID PARENTHESES ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `)` pe hamesha `close_needed--` (minus me gaya) · answer akela ek counter (dono taraf bache)
 >
@@ -1984,7 +1984,7 @@ getMin -> -3 · top -> 0 · getMin -> -2
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `push` me seedha `min(st.top().second, val)` (khaali pe top nahi) · ek single `min` variable (pop pe purana min wapas nahi)
 >
@@ -2097,7 +2097,7 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `output` me kuch bacha ho tab bhi `input` palta · `pop` me pehle `output.pop()`, phir top (agla lautaya)
 >
@@ -2283,7 +2283,7 @@ ans = 6  (pehle nikla = b)
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > koi galti nahi mili: 19-Jun aur 26-Nov dono baar saare test pehli baar me pass. a / b ka ulta kram copy pe 13 / 5 chala ke pehle hi pakad liya (26-Nov).
 >
@@ -2457,7 +2457,7 @@ st.size() = 3 fleet
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `stack<int>` (1.5 kat ke 1)
 >

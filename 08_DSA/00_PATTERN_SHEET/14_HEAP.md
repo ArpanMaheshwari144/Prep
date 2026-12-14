@@ -245,7 +245,7 @@ ans = 2 (ek hi bacha)
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > seedha `pq.top()` (khaali dabbe pe crash)
 >
@@ -523,7 +523,7 @@ upar KTH LARGEST ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `{point, dist}` (pair first pe compare) · `sqrt(x*x + y*y)`
 >
@@ -661,7 +661,7 @@ upar KTH LARGEST ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `{num, freq}` (freq pehle chahiye)
 >
@@ -832,7 +832,7 @@ ans = 1 1 2 3 4 4 5 6
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > NULL push · `priority_queue<ListNode*>` bina comparator
 >
@@ -1005,7 +1005,7 @@ upar KTH LARGEST ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > buffer size `k` (`>= k` pe nikaala: dabbe me k+1 nahi, sirf k, isliye [6,5,3,2,...] pe pehle 3 nikla, 2 nahi) · size check pehle, push baad
 >
@@ -1174,7 +1174,7 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > bada num -> `maxHeap` (naam pe gaya, team pe nahi) · `maxHeap.top() >= num` akela (empty check nahi) · ek hi balance-`if`
 >
@@ -1381,7 +1381,7 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `while (!maxHeap.empty())` · aakhri bacha seedha jod diya (count > 1 dekha nahi)
 >
@@ -1599,7 +1599,7 @@ ans = 1 + 2 + 3 = 6
 >
 > </details>
 >
-> <details><summary>$\color{red}{\textbf{Pehle kahan fisla tha}}$ (dry run ke baad khol)</summary>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > pop pe `vis` check nahi (lazy delete) · padosi bina bounds mark
 >
