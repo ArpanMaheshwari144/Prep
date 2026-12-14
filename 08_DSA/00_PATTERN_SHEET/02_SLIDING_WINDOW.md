@@ -1394,7 +1394,6 @@ upar MAX SUM OF K ka bhai.
 
 <details><summary>RECOGNITION + DRY RUN (dry run ke baad khol)</summary>
 
-> [!IMPORTANT]
 > **★ RECOGNITION (jab question AISE sound kare):** "dono end se k cards lo, sum MAX" -> ye SIGNAL hai.
 >
 > k UTHANE ki tension MAT lo -> ULTA jo BACHTA hai (beech ka L-k) usko MIN kar do -> answer apne-aap.
@@ -1425,7 +1424,6 @@ MINIMUM KYUN:  saare card ka jod (Total = 22) fix hai, badalta nahi.
 answer = Total - minSum = 22 - 10 = 12   (tarika 4: peeche ke 5 + 6 + 1)
 ```
 
-> [!IMPORTANT]
 > = MAX-SUM-SIZE-K (pattern-01) ka cousin -- SAME fixed-window mechanic, bas 3 DELTA:
 > (a) window size = L-k  (b) MAX ki jagah MIN dhoondho  (c) answer = Total - min.
 

@@ -1223,12 +1223,8 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 >
 > </details>
 
-<details><summary>★ VISITED trick (Arpan) (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
-
-</details>
 
 **CODE**
 ```cpp
@@ -1939,13 +1935,9 @@ ans = dist [0,3,1,4]
 >
 > </details>
 
-<details><summary>PEHCHAAN / SAAR (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** visited kyun nahi: dist[] + STALE-skip = visited ka kaam; strict relax -> undirected me bhi loop nahi
 > negative weight -> Dijkstra FAIL (dist ghatta rehta) -> Bellman-Ford.
-
-</details>
 
 <details><summary>{node, dist} ULTA likha to (trace) (dry run ke baad khol)</summary>
 
@@ -2131,12 +2123,8 @@ upar DIJKSTRA ka bhai.
 >
 > </details>
 
-<details><summary>PEHCHAAN / SAAR (dry run ke baad khol)</summary>
-
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** shart = STOPS ki had, sirf sasta nahi. Queue me har cheez stops +1 se aati, isliye queue apne aap stops ke kram me chalti (level = stops), heap ki zaroorat hi nahi. dist[] sirf faltu push rokta.
-
-</details>
 
 <details><summary>HEAP (dist se) lagaya to kyun toota (trace) (dry run ke baad khol)</summary>
 
