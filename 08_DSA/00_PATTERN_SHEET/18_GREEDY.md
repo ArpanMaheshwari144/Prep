@@ -7,7 +7,18 @@
 >
 > **Yaad hai?** 3-Dec tune kaha tha: "18 pattern myth hai, greedy me task scheduler aur partition labels kahin se jude nahi."
 
-**Is file ke upar:** KAB · greedy kab chalta (warna DP)
+**Is file ke upar:** naksha (har sawaal ki ek-line trick) · KAB · greedy kab chalta (warna DP)
+
+**NAKSHA: har sawaal, uski ek trick** (box se hi uthayi, poora neeche)
+
+| Sawaal | Trick |
+|---|---|
+| Assign Cookies (LC-455) | dono sort, do pointer, chhoti cookie chhote bachche ko |
+| Jump Game (LC-55) / Jump Game II (LC-45) | `i + nums[i]` = kahan tak pahunch sakte |
+| Non-overlapping Intervals (LC-435) | takraav pe jiska END chhota, wahi rakho |
+| Gas Station (LC-134) | tank minus hua to agle station se shuru |
+| Task Scheduler (LC-621) | maxFreq - 1 gadde, khaali slot doosre kaam se bharo |
+| Partition Labels (LC-763) | har char ka LAST index, tukda wahan tak khinchta |
 
 <br>
 
