@@ -26,9 +26,9 @@
 > WHILE  s = "abba", j = 2     :   [a b b]   ->   a [b b]   ->   a b [b]   ek andar, DO bahar (a, phir purana b)
 > ```
 >
-> · SIZE fix (koi number diya: k-elements ya p.length()) -> IF (ek add, ek remove, size wahi rehta).   [Max-Sum-of-K · Anagram]
+> · <mark>SIZE fix</mark> (koi number diya: k-elements ya p.length()) -> <mark>IF</mark> (ek add, ek remove, size wahi rehta).   [Max-Sum-of-K · Anagram]
 >
-> · SIZE condition pe (sum/distinct/repeat/product) -> WHILE (jab tak invalid, ek se zyada nikal sakte).  [baaki sab]
+> · <mark>SIZE condition pe</mark> (sum/distinct/repeat/product) -> <mark>WHILE</mark> (jab tak invalid, ek se zyada nikal sakte).  [baaki sab]
 >
 > **Aasaan shabdon me:** size TAY hai to har kadam EK aaya, EK gaya -> ek `if` kaafi. Size tay nahi to ek naya aane pe pata nahi kitne nikaalne padenge -> `while`. Sawaal khud bata deta hai, ratna nahi.
 >
