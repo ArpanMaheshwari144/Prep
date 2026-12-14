@@ -112,7 +112,7 @@
 > Longest Repeating Character Replacement (LC-424)
 >     andar  :  mp[s[j]]++;
 >               maxFreq = max(maxFreq, mp[s[j]]);
->     kharab :  j - i + 1 - maxFreq > k              (badalne wale akshar k se zyada)
+>     kharab :  j - i + 1 - maxFreq > k              (badalne wale character k se zyada)
 >     bahar  :  mp[s[i]]--;
 >               if (mp[s[i]] == 0)
 >                   mp.erase(s[i]);
@@ -209,7 +209,7 @@ Kyun:   khaali string, koi substring hi nahi.
 > **▸ AANKH SE DEKH**
 >
 > ```
-> 3  ->  "abc", koi akshar do baar nahi
+> 3  ->  "abc", koi character do baar nahi
 > ```
 >
 > **▸ CODE KI TARAH CHAL**
@@ -222,11 +222,11 @@ Kyun:   khaali string, koi substring hi nahi.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. j = 6 pe ek nikaal ke ruk gaya to `"bcb"` ki lambai likhi jaati: left se kab TAK nikaaloge, aur lambai kab likhoge?
-> 2. Window me kaun akshar kitni baar hai, ye kis DS me rakhoge?
+> 2. Window me kaun character kitni baar hai, ye kis DS me rakhoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **map {akshar -> ginti}:** `mp[s[j]]++`.
+> - **map {character -> ginti}:** `mp[s[j]]++`.
 > - **`while (mp[s[j]] > 1)`:** j = 6 pe a aur b DONO nikle, tab `"cb"` theek hua. `if` ek hi nikaalta.
 > - **lambai shrink ke BAAD:** `ans = max(ans, j - i + 1)`, window theek hone ke baad.
 >
@@ -305,8 +305,8 @@ Kyun:   k = 0, kuch badal nahi sakte. pehle se same wali sabse lambi "AAA" = 3.
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar NO-REPEAT ka bhai.
-- No-repeat me window kab kharab hoti thi? Yahan k akshar badal sakte ho, to window kab kharab maanoge?
-- copy pe "ABAB", k = 1 chala: har j pe window likh, usme kitne akshar badalne padte, aur kab window chhoti karni padi?
+- No-repeat me window kab kharab hoti thi? Yahan k character badal sakte ho, to window kab kharab maanoge?
+- copy pe "ABAB", k = 1 chala: har j pe window likh, usme kitne character badalne padte, aur kab window chhoti karni padi?
 
 </details>
 
@@ -338,11 +338,11 @@ upar NO-REPEAT ka bhai.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Har j pe gin-gin ke nahi: lambai aur sabse zyada wala, in do se "kitne badalne" seedha kaise niklega?
-> 2. Har akshar ki ginti kahan rakhoge, aur "sabse zyada wala" har j pe kaise update hoga?
+> 2. Har character ki ginti kahan rakhoge, aur "sabse zyada wala" har j pe kaise update hoga?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **map {akshar -> ginti}** + `maxFreq = max(maxFreq, mp[s[j]])`.
+> - **map {character -> ginti}** + `maxFreq = max(maxFreq, mp[s[j]])`.
 > - **badalne = `j - i + 1 - maxFreq`:** j = 3 pe 4 - 2 = 2 <= k, window theek. k se zyada ho to `while` me left se nikaalo.
 > - **maxFreq kabhi ghatao mat** (neeche CORE TRICK).
 > - (Arpan, 18-Jun): "`j - i + 1 - maxFreq` check, saaf dikh raha, kitna badiya hai. Achha question, yaad rahega."
@@ -438,7 +438,7 @@ Kyun:   koi 1 hai hi nahi, aur k = 0, ek bhi zero flip nahi kar sakte. = 0.
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar NO-REPEAT ka bhai.
-- No-repeat me map me akshar gine. Yahan window kharab hai ya nahi, ye jaanne ke liye kya ginna kaafi hai?
+- No-repeat me map me character gine. Yahan window kharab hai ya nahi, ye jaanne ke liye kya ginna kaafi hai?
 - copy pe [1,0,1,0,1], k = 1 chala: har j pe window aur ab tak ki sabse lambi lambai likh.
 
 </details>
@@ -557,7 +557,7 @@ Kyun:   [1,2,2] me 2 type = 3.
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar NO-REPEAT ka bhai.
-- No-repeat me window tab kharab jab ek akshar do baar aaya. Yahan kharab kab, aur wo map se kaise dikhega?
+- No-repeat me window tab kharab jab ek character do baar aaya. Yahan kharab kab, aur wo map se kaise dikhega?
 - copy pe [0,1,2,2] chala: kis j pe teesra type aaya, aur left se kitne nikaalne pade?
 
 </details>
@@ -673,7 +673,7 @@ Kyun:   "accc" me a, c (2 alag) = 4.
 
 upar FRUIT ka bhai.
 - Fruit me zyada se zyada 2 type. Yahan k type: code me kya badlega, kya wahi rahega?
-- copy pe "aabcb", k = 2 chala: har j pe window aur usme alag akshar ki ginti likh.
+- copy pe "aabcb", k = 2 chala: har j pe window aur usme alag character ki ginti likh.
 
 </details>
 
@@ -709,7 +709,7 @@ upar FRUIT ka bhai.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **FRUIT ka hi code:** map {akshar -> ginti}, alag = `mp.size()`.
+> - **FRUIT ka hi code:** map {character -> ginti}, alag = `mp.size()`.
 > - **`while (mp.size() > k)`:** fruit me 2, yahan k. Left se nikaalo.
 > - **ginti 0 hui to `mp.erase`:** warna 0 wali key bhi alag me gini jaati.
 >
@@ -717,7 +717,7 @@ upar FRUIT ka bhai.
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> ginti 0 pe `mp.erase` nahi (alag akshar galat gine)
+> ginti 0 pe `mp.erase` nahi (alag character galat gine)
 >
 > </details>
 
@@ -987,7 +987,7 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 > 3  ->  index 0-2, cost 1 + 1 + 1 = 3
 > ```
 >
-> **MATHS (pattern nahi, pehle se pata):** ek index ka cost = dono akshar ka farak `abs(s[i] - t[i])` (a -> b = 1, d -> f = 2).
+> **MATHS (pattern nahi, pehle se pata):** ek index ka cost = dono character ka farak `abs(s[i] - t[i])` (a -> b = 1, d -> f = 2).
 >
 > **▸ CODE KI TARAH CHAL**
 >
@@ -1392,7 +1392,7 @@ Kyun:   ek hi window [5], sum 5.
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **size fix -> `if (j - i + 1 >= k)`:** ek juda, ek nikla.
-> - **kram:** pehle `maxSum = max(maxSum, sum)`, phir `sum -= nums[i]; i++`.
+> - **order:** pehle `maxSum = max(maxSum, sum)`, phir `sum -= nums[i]; i++`.
 > - **`maxSum = INT_MIN` se shuru** (sab minus ho to 0 galat), aur ant me `return maxSum`.
 >
 > </details>
@@ -1401,7 +1401,7 @@ Kyun:   ek hi window [5], sum 5.
 >
 > `maxSum = 0` (sab negative pe 0 aata)
 >
-> (8-Jun) `return maxSum` likhna bhool gaya (crash) · max ka check galat kram me: sirf pehli window pakdi, 8 aaya, sahi 9. Dry run se khud pakda.
+> (8-Jun) `return maxSum` likhna bhool gaya (crash) · max ka check galat order me: sirf pehli window pakdi, 8 aaya, sahi 9. Dry run se khud pakda.
 >
 > </details>
 
@@ -1769,12 +1769,12 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 >     while ke BAAD:  ans += i;                      (i se pehle ke saare shuru = sahi)
 > ```
 >
-> Yaad aaya? `mp[s[j]]--` har akshar pe kyun, `count--` sirf `mp > 0` pe kyun?
+> Yaad aaya? `mp[s[j]]--` har character pe kyun, `count--` sirf `mp > 0` pe kyun?
 
 ### ▸ MINIMUM WINDOW SUBSTRING (LC-76, Hard)
 **SAWAAL**
 
-s ki sabse chhoti window jisme t ke saare akshar utni hi baar hon jitni baar t me hain
+s ki sabse chhoti window jisme t ke saare character utni hi baar hon jitni baar t me hain
 (count ke saath; t="AA" ho to do A chahiye).
 Na mile to "".
 
@@ -1828,7 +1828,7 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. t ke har akshar ki baaki zaroorat kahan rakhoge? D, O ki entry me kya likhoge, aur nikalte waqt D "chahiye" ban jaana chahiye?
+> 1. t ke har character ki baaki zaroorat kahan rakhoge? D, O ki entry me kya likhoge, aur nikalte waqt D "chahiye" ban jaana chahiye?
 > 2. Window theek hote hi kab tak chhota karoge, aur lambai kab likhoge? (j = 12 pe `"ODEBANC"` se `"BANC"` tak chala.)
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -1921,7 +1921,7 @@ Kyun:   sirf poori string "abc" me teeno hain. = 1.
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar MIN WINDOW ka bhai.
-- Min window me t ke saare akshar wali sabse chhoti window chahiye thi. Yahan t kya hai, aur jawab lambai hai ya ginti?
+- Min window me t ke saare character wali sabse chhoti window chahiye thi. Yahan t kya hai, aur jawab lambai hai ya ginti?
 - copy pe "abc" chala: shrink ke baad i kahan khada, aur kaunse start wale substring me teeno the?
 
 </details>
@@ -2067,7 +2067,7 @@ Output: [0,6]
 Kyun:   index : 0 1 2 3 4 5 6 7 8 9
         s     : c b a e b a b a c d
         s[0..2] = "cba" aur s[6..8] = "bac", dono "abc" ke anagram.
-        baaki 3 lambi window me ya to 'e' / 'd' hai, ya koi akshar do baar.
+        baaki 3 lambi window me ya to 'e' / 'd' hai, ya koi character do baar.
 ```
 
 **Example 2**
@@ -2087,9 +2087,9 @@ LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badh
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-upar MIN WINDOW se milta-julta (dono me p ke akshar ginne hain), par iski apni trick.
+upar MIN WINDOW se milta-julta (dono me p ke character ginne hain), par iski apni trick.
 - Min window me window kabhi badi kabhi chhoti hoti thi. Yahan har window ki lambai kitni rahegi?
-- copy pe "cbaebabacd" me pehli window "cba" bana: agle kadam me kaunsa akshar nikla, kaunsa aaya, ginti kaise badli?
+- copy pe "cbaebabacd" me pehli window "cba" bana: agle kadam me kaunsa character nikla, kaunsa aaya, ginti kaise badli?
 
 </details>
 
@@ -2236,13 +2236,13 @@ upar FIND ALL ANAGRAMS ka bhai.
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Window kis string pe chalaoge, s1 ya s2? Aur "mili" kaise dekhoge, ek akshar milake ya poori ginti?
+> 1. Window kis string pe chalaoge, s1 ya s2? Aur "mili" kaise dekhoge, ek character milake ya poori ginti?
 > 2. j = 4 pe `"ba"` mili: ab aage chalna zaroori hai? Upar FIND ALL ANAGRAMS me mili to push kiya tha, yahan kya?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **window s2 pe, size = s1 ki lambai.**
-> - **poori ginti `mp1 == mp2`:** sirf ek akshar nahi.
+> - **poori ginti `mp1 == mp2`:** sirf ek character nahi.
 > - **mili -> `return true`,** ant tak na mili -> false. 0 hua to `erase`.
 >
 > </details>
@@ -2251,7 +2251,7 @@ upar FIND ALL ANAGRAMS ka bhai.
 >
 > window s1 pe chalayi (dhoondhna s2 me hai)
 >
-> (18-Jun) window ki ginti aur s1 ki ginti me sirf EK akshar milaya. Anagram tabhi jab POORI ginti barabar.
+> (18-Jun) window ki ginti aur s1 ki ginti me sirf EK character milaya. Anagram tabhi jab POORI ginti barabar.
 >
 > </details>
 
@@ -2407,19 +2407,19 @@ ans = [3, 3, 5, 5, 6, 7]
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. i = 4 pe front wala 3 window me hai? Line me sirf number rakhe to kaise pata chalega wo bahar gaya?
-> 2. Dono taraf se nikaal sake: kaunsa DS? Aur i = 4 pe teen kaam (bahar wala hatao, peeche ke chhote hatao, max likho) kis kram me?
+> 2. Dono taraf se nikaal sake: kaunsa DS? Aur i = 4 pe teen kaam (bahar wala hatao, peeche ke chhote hatao, max likho) kis order me?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **deque me INDEX:** `dq.front() == i - k` to `pop_front` (i = 4 pe index 1 gaya).
 > - **peeche ke `<=` wale `pop_back`:** i = 4 pe -3, -1 gaye, line: 5.
-> - **`i >= k - 1` se record,** kram 1 -> 2 -> 3.
+> - **`i >= k - 1` se record,** order 1 -> 2 -> 3.
 >
 > </details>
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> record pehle, ya kram ulta (1 -> 2 -> 3) · deque me value (index chahiye) · har `i` pe record (`i >= k - 1` bina)
+> record pehle, ya order ulta (1 -> 2 -> 3) · deque me value (index chahiye) · har `i` pe record (`i >= k - 1` bina)
 >
 > </details>
 
@@ -2442,7 +2442,7 @@ vector<int> maxSlidingWindow(vector<int> &nums, int k) {
         while (!dq.empty() && nums[dq.back()] <= nums[i])
             dq.pop_back();                  // <= : barabar wala purana bhi bekaar, naya zyada der tikega
         dq.push_back(i);
-        if (i >= k - 1)                     // 3) record. kram 1 -> 2 -> 3 hi (k-1 = pehle poore window ka aakhri index)
+        if (i >= k - 1)                     // 3) record. order 1 -> 2 -> 3 hi (k-1 = pehle poore window ka aakhri index)
             ans.push_back(nums[dq.front()]);
     }
     return ans;

@@ -56,7 +56,7 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 >
 > Word Pattern (LC-290)                              <- upar wala, bas
 >     t[i] ki jagah  word  (stringstream ss(s);  while (ss >> word))
->     aakhir me:  return pattern.size() == j;        (shabd aur akshar barabar?)
+>     aakhir me:  return pattern.size() == j;        (shabd aur character barabar?)
 > ```
 >
 > Yaad aaya? Ek hi map kyun nahi chalta? ("ab" aur "aa" pe chala ke dekh)
@@ -66,8 +66,8 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 **SAWAAL**
 
 Do barabar lambai ki string s aur t di hain.
-Kya s ke har akshar ko kisi ek pakke akshar se badal ke t ban sakti hai?
-Ek akshar hamesha ek hi akshar banega, aur do alag akshar ek hi akshar nahi ban sakte (one-to-one).
+Kya s ke har character ko kisi ek pakke character se badal ke t ban sakti hai?
+Ek character hamesha ek hi character banega, aur do alag character ek hi character nahi ban sakte (one-to-one).
 true ya false lautao.
 
 **Example 1**
@@ -121,7 +121,7 @@ Kyun:   s :  p  a  p  e  r
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. "akshar -> uska joda" kis DS me rakhoge? Sirf s ki taraf ka kaafi, ya t ki taraf ka bhi?
+> 1. "character -> uska joda" kis DS me rakhoge? Sirf s ki taraf ka kaafi, ya t ki taraf ka bhi?
 > 2. Joda pehle jaanchoge ya pehle likhoge? i = 2 pe pehle `o -> r` likh diya, phir milaya, to?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -171,9 +171,9 @@ bool isIsomorphic(string s, string t) {
 
 **SAWAAL**
 
-Ek pattern (akshar) aur ek string s (space se alag words) di hai.
-Kya pattern ka har akshar hamesha ek hi word se juda hai, aur har word hamesha ek hi akshar se?
-Isomorphic jaisa hi, bas akshar ki jagah word. true ya false lautao.
+Ek pattern (character) aur ek string s (space se alag words) di hai.
+Kya pattern ka har character hamesha ek hi word se juda hai, aur har word hamesha ek hi character se?
+Isomorphic jaisa hi, bas character ki jagah word. true ya false lautao.
 
 **Example 1**
 ```
@@ -189,14 +189,14 @@ Kyun:   pattern :  a    b    b    a
 Input:  pattern = "abba", s = "dog cat cat fish"
 Output: false
 Kyun:   pehle 'a' -> dog bana. aakhri 'a' pe "fish" aaya.
-        ek akshar do alag word se juda, mapping tooti.
+        ek character do alag word se juda, mapping tooti.
 ```
 
 **Example 3**
 ```
 Input:  pattern = "aaaa", s = "dog cat cat dog"
 Output: false
-Kyun:   'a' pehle dog, phir cat se juda. ek akshar ek hi word se judna chahiye tha.
+Kyun:   'a' pehle dog, phir cat se juda. ek character ek hi word se judna chahiye tha.
 ```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
@@ -204,7 +204,7 @@ Kyun:   'a' pehle dog, phir cat se juda. ek akshar ek hi word se judna chahiye t
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar ISOMORPHIC ka bhai.
-- Isomorphic me akshar <-> akshar ka joda tha. Yahan joda kis-kis ka, aur s ko tukdon me kaise todoge?
+- Isomorphic me character <-> character ka joda tha. Yahan joda kis-kis ka, aur s ko tukdon me kaise todoge?
 - copy pe "abba", "dog cat cat fish" chala: dono column bana, clash kahan dikha?
 
 </details>
@@ -418,8 +418,8 @@ vector<int> twoSum(vector<int> &nums, int target) {
 > Khaas lines:
 > ```
 > Valid Anagram (LC-242)
-> s ke har akshar pe   mp[it]++;
-> t ke har akshar pe   mp[it]--;
+> s ke har character pe   mp[it]++;
+> t ke har character pe   mp[it]--;
 > koi bhi it.second != 0   ->  return false;
 > ```
 
@@ -428,14 +428,14 @@ vector<int> twoSum(vector<int> &nums, int target) {
 **SAWAAL**
 
 Do string s aur t di hain.
-Kya t, s ka anagram hai, matlab dono me same akshar utni hi baar hain, bas kram alag ho sakta hai?
+Kya t, s ka anagram hai, matlab dono me same character utni hi baar hain, bas order alag ho sakta hai?
 true ya false lautao.
 
 **Example 1**
 ```
 Input:  s = "anagram", t = "nagaram"
 Output: true
-Kyun:   dono me a=3, n=1, g=1, r=1, m=1. bas kram alag.
+Kyun:   dono me a=3, n=1, g=1, r=1, m=1. bas order alag.
 ```
 
 **Example 2**
@@ -484,7 +484,7 @@ Kyun:   lambai hi alag (1 aur 2). t me 'b' extra hai.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **map {akshar -> ginti}:** s pe ++, t pe --.
+> - **map {character -> ginti}:** s pe ++, t pe --.
 > - **lambai alag -> turant false.**
 > - **teesra loop: koi bhi ginti `!= 0` -> false**, sab 0 -> true.
 >
@@ -547,7 +547,7 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 **SAWAAL**
 
 Strings ka ek array diya hai.
-Jo strings aapas me anagram hain (same akshar, kram alag), unhe ek group me daalo.
+Jo strings aapas me anagram hain (same character, order alag), unhe ek group me daalo.
 Saare group lautao.
 
 **Example 1**
@@ -557,7 +557,7 @@ Output: [eat,tea,ate] [tan,nat] [bat]
 Kyun:   eat / tea / ate: teeno me a, e, t (sorted "aet").
         tan / nat: dono me a, n, t (sorted "ant").
         bat: a, b, t (sorted "abt"), iska koi saathi nahi, akela.
-        3 alag akshar-set = 3 group.
+        3 alag character-set = 3 group.
 ```
 
 **Example 2**
@@ -604,9 +604,9 @@ upar VALID ANAGRAM ka bhai.
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> eat   akshar kram se: a e t   -> naya group "aet":  [eat]
-> tea   akshar kram se: a e t   -> wahi group:        [eat, tea]
-> tan   akshar kram se: ?
+> eat   sort kiya: a e t   -> naya group "aet":  [eat]
+> tea   sort kiya: a e t   -> wahi group:        [eat, tea]
+> tan   sort kiya: ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
@@ -1530,12 +1530,12 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 #### ── AKELA SAWAAL (koi parivaar nahi): ENCODE / DECODE, har string ke aage "lambai#" ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage lambai likh do, phir decode me seedha utne akshar utha lo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe Hello World chala le, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage lambai likh do, phir decode me seedha utne character utha lo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe Hello World chala le, pata lag jaayega.
 > Khaas lines:
 > ```
 > Encode and Decode Strings (LC-271)
 > encode :  lambai + '#' + shabd                    ("Hello" -> "5#Hello")
-> decode :  '#' tak ank padho   ->  len = len * 10 + (s[i] - '0');   (lambai do ank ki bhi)
+> decode :  '#' tak digit padho ->  len = len * 10 + (s[i] - '0');   (lambai do digit ki bhi)
 >           '#' kooda, phir       ->  s.substr(i, len);  i += len;
 > ```
 
@@ -1546,7 +1546,7 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 Strings ki ek list di hai. Do function likhne hain:
 `encode` sabko jod ke EK string banaye (taar pe bhejne ke liye),
 aur `decode` us ek string se wahi list wapas banaye, bilkul waisi.
-Strings me koi bhi akshar ho sakta hai: `#`, `,`, number, space, khaali string bhi.
+Strings me koi bhi character ho sakta hai: `#`, `,`, number, space, khaali string bhi.
 
 **Example 1**
 ```
@@ -1611,7 +1611,7 @@ Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> copy pe `5#Hello5#World` likh ke dekh:
 > 1. `i` index 0 pe khada hai, `5` padha. `#` tak pahuncha, phir `i` kahan khada hoga?
-> 2. Wahan se kitne akshar uthayega, aur uske baad `i` kahan koodega?
+> 2. Wahan se kitne character uthayega, aur uske baad `i` kahan koodega?
 >
 > <details><summary>Dry run (Arpan, 13-Dec; copy ke baad khol)</summary>
 >
@@ -1627,7 +1627,7 @@ Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 >      substr(9, 5) = "World";  i = 9 + 5 = 14 = size -> khatam
 >
 > do digit: "55#..."  '5' -> len 5,  '5' -> 5*10 + 5 = 55,  '#' -> ruko
-> andar '#': "a#b" -> "3#a#b"; '#' sirf lambai ke baad dhoondha, phir seedha 3 akshar utha liye
+> andar '#': "a#b" -> "3#a#b"; '#' sirf lambai ke baad dhoondha, phir seedha 3 character utha liye
 > ```
 >
 > </details>
@@ -1654,7 +1654,7 @@ vector<string> decode(string s) {
             i++;
         }
         i++;                                // '#' ko chhodo, ab asli string shuru
-        string temp = s.substr(i, len);     // ★ seedha len akshar utha lo; andar '#' ho to bhi koi farak nahi
+        string temp = s.substr(i, len);     // ★ seedha len character utha lo; andar '#' ho to bhi koi farak nahi
         ans.push_back(temp);                //   e.g. "3#a#b": len 3 -> "a#b", andar wala '#' kabhi dekha hi nahi
         i += len;                           // agli string ki lambai pe koodo
     }
@@ -1820,7 +1820,7 @@ int countAlerts(vector<string> &logs) {
 #### ── AKELA SAWAAL (koi parivaar nahi): CSV MARKS TOTAL, comma pe todo, naam ka jod ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: `getline` se comma pe todo, `stoi` se number, `map` (unordered nahi) khud alphabet kram deta.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: `getline` se comma pe todo, `stoi` se number, `map` (unordered nahi) khud alphabetical order deta.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > CSV Marks Total
@@ -1834,14 +1834,14 @@ int countAlerts(vector<string> &logs) {
 **SAWAAL**
 
 Lines di hain, har line "naam,subject,marks".
-Har student ke kul marks nikaalo, aur naam ke alphabet kram me lautao.
+Har student ke kul marks nikaalo, aur naam ke alphabetical order me lautao.
 
 **Example 1**
 ```
 Input:  ["ravi,maths,40","priya,maths,55","ravi,sci,35","priya,sci,30"]
 Output: priya 85, ravi 75
 Kyun:   ravi 40 + 35 = 75, priya 55 + 30 = 85.
-        alphabet kram me 'p' pehle, 'r' baad: priya, phir ravi.
+        alphabetical order me 'p' pehle, 'r' baad: priya, phir ravi.
 ```
 
 **Example 2**
@@ -1865,7 +1865,7 @@ Kyun:   zoya 20 + 5 = 25, amit 30.
 
 upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), par alag sawaal.
 - Server error me line ko space pe toda aur har server ki apni ginti rakhi. Yahan line kis pe tootegi, aur har naam ke saath kya rakhoge?
-- copy pe ["zoya,eng,20","amit,eng,30","zoya,sci,5"] chala: har line ke baad map likh, aur ant me naam kis kram me aaye?
+- copy pe ["zoya,eng,20","amit,eng,30","zoya,sci,5"] chala: har line ke baad map likh, aur ant me naam kis order me aaye?
 
 </details>
 
@@ -1886,7 +1886,7 @@ upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), 
 > **▸ AANKH SE DEKH**
 >
 > ```
-> priya 85, ravi 75 (naam alphabet kram me).
+> priya 85, ravi 75 (naam alphabetical order me).
 > ```
 >
 > **▸ CODE KI TARAH CHAL**
@@ -1899,13 +1899,13 @@ upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), 
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Line comma pe kaise todoge? `ss >> name` kis pe rukta, aur "40" string ka kya karoge?
-> 2. ravi pehle aaya, par jawab me priya pehle chahiye. Ye kram kaun lagayega?
+> 2. ravi pehle aaya, par jawab me priya pehle chahiye. Ye order kaun lagayega?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **`getline(ss, name, ',')`:** comma tak padho. `>>` sirf space pe rukta.
 > - **`stoi(marks)`:** string -> number.
-> - **`map` (unordered nahi):** naam khud alphabet kram me. `mp[name] += t`.
+> - **`map` (unordered nahi):** naam khud alphabetical order me. `mp[name] += t`.
 >
 > </details>
 >
