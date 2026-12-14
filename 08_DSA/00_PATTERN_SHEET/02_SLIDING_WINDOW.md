@@ -167,7 +167,7 @@
 >
 > Yaad aaya? Exactly K ko seedha kyun nahi gin sakte, `atMost(k) - atMost(k - 1)` kyun?
 
-### ▸ LONGEST SUBSTRING NO-REPEAT (LC-3)
+### ▸ LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (LC-3)
 
 **SAWAAL**
 
@@ -279,7 +279,7 @@ int lengthOfLongestSubstring(string s) {
 
 <br>
 
-### ▸ CHAR REPLACEMENT (LONGEST) (LC-424)
+### ▸ LONGEST REPEATING CHARACTER REPLACEMENT (LC-424)
 **SAWAAL**
 
 Max k char badal ke sabse lambi window jisme sab same.
@@ -647,7 +647,7 @@ int totalFruit(vector<int> &fruits) {
 
 <br>
 
-### ▸ LONGEST AT-MOST-K DISTINCT (LC-340)
+### ▸ LONGEST SUBSTRING WITH AT MOST K DISTINCT (LC-340)
 **SAWAAL**
 
 Sabse lambi substring jisme zyada se zyada k alag char.
@@ -765,7 +765,7 @@ int longestKDistinct(string s, int k) {
 
 <br>
 
-### ▸ SUBARRAYS WITH EXACTLY K DISTINCT (LC-992)
+### ▸ SUBARRAYS WITH K DIFFERENT INTEGERS (LC-992)
 **SAWAAL**
 
 Kitne lagaatar subarray hain jinme theek k alag number hon.
@@ -913,7 +913,7 @@ int subarraysWithKDistinct(vector<int> &nums, int k) {
 
 <br>
 
-### ▸ EQUAL SUBSTRING WITHIN BUDGET (LC-1208)
+### ▸ GET EQUAL SUBSTRINGS WITHIN BUDGET (LC-1208)
 **SAWAAL**
 
 s ke char ko t me badalne ki cost `|s[i]-t[i]|`.
@@ -1055,7 +1055,7 @@ int equalSubstring(string s, string t, int maxCost) {
 > return size == INT_MAX ? 0 : size;                 (kabhi theek hua hi nahi = 0)
 > ```
 
-### ▸ MIN SUBARRAY LEN (>=TARGET) (LC-209)
+### ▸ MINIMUM SIZE SUBARRAY SUM (LC-209)
 **SAWAAL**
 
 Positive numbers.
@@ -1296,7 +1296,7 @@ int maxSumK(vector<int> &nums, int k) {
 
 <br>
 
-### ▸ MAX POINTS FROM CARDS (LC-1423)
+### ▸ MAXIMUM POINTS FROM CARDS (LC-1423)
 **SAWAAL**
 
 Dono kinaron se kul k card lo, sum sabse bada.
@@ -1607,7 +1607,7 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 > count += j - i + 1;                                (j pe khatam hone wale SAARE)
 > ```
 
-### ▸ SUBARRAY PRODUCT < K (LC-713)
+### ▸ SUBARRAY PRODUCT LESS THAN K (LC-713)
 **SAWAAL**
 
 Positive numbers.
@@ -1763,7 +1763,7 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 >
 > Yaad aaya? `mp[s[j]]--` har akshar pe kyun, `count--` sirf `mp > 0` pe kyun?
 
-### ▸ MIN WINDOW SUBSTRING (LC-76, Hard)
+### ▸ MINIMUM WINDOW SUBSTRING (LC-76, Hard)
 **SAWAAL**
 
 s ki sabse chhoti window jisme t ke saare akshar utni hi baar hon jitni baar t me hain
@@ -1877,7 +1877,7 @@ string minWindow(string s, string t) {
 
 <br>
 
-### ▸ SUBSTRINGS WITH ALL THREE (a, b, c) (LC-1358)
+### ▸ NUMBER OF SUBSTRINGS CONTAINING ALL THREE (a, b, c) (LC-1358)
 **SAWAAL**
 
 Kitne substring jinme a, b, c teeno.
@@ -2047,7 +2047,7 @@ int numberOfSubstrings(string s) {
 >     ans.push_back(i)  ki jagah  return true;
 > ```
 
-### ▸ FIND ALL ANAGRAMS (LC-438)
+### ▸ FIND ALL ANAGRAMS IN A STRING (LC-438)
 **SAWAAL**
 
 s me p ke saare anagram ki start index.
