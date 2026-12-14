@@ -28,6 +28,8 @@
 > TARGET-REJECT (basic / rotated search: mid != target pakka)   -> high = mid-1  + while (low <= high)
 >
 > KHUD-ANSWER (find-peak / find-min-rotated, koi target nahi)  -> high = mid    + while (low < high)
+>
+> **Arpan ke shabd (14-Dec):** `high = mid` tab, jab **mid KHUD bhi answer (candidate) ho sakta** hai. Tab `high = mid - 1` nahi kar sakte, warna answer hi chhoot jaayega. Mid answer ho hi nahi sakta (pakka `!= target`) to `high = mid - 1`, koi dikkat nahi.
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
