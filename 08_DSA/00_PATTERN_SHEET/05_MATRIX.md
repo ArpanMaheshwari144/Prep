@@ -1,10 +1,20 @@
 ## PATTERN 5 — MATRIX
 
+> [!CAUTION]
+> ## Arpan bhai, ye MATRIX hai.
+>
+> 2D grid pe index ka khel. Copy pe grid bana, kinaare (boundary) aur disha dhyaan se.
+>
+> **Yaad hai?** 25-Nov tune kaha tha: matrix ke chaaron (set zeroes, spiral, transpose, count servers) turant dimaag me aa gaye.
+
+**Is file ke upar:** KAB · yahan nahi milengi
+
+<br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** 2D grid pe index-navigation (boundary/direction careful; copy-pen pe grid banao).
->
 > **KAB:** 2D matrix pe index ka khel: spiral, transpose, set zeroes, row / col ginti
+
+<br>
 
 ### Kab NAHI
 

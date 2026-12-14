@@ -1,5 +1,15 @@
 ## PATTERN 2 — SLIDING WINDOW
 
+> [!CAUTION]
+> ## Arpan bhai, ye SLIDING WINDOW hai.
+>
+> Ek hi dhaancha: j aage badhao (andar lo), window kharab hui to i aage (bahar nikaalo), phir ans. Badalti sirf do cheez: IF ya WHILE, aur "kharab" kya hai.
+>
+> **Yaad hai?** 5-Dec tune khud kaha tha: "jo bole brute se min window ka code nikla, wo jhooth." Minus-plus, while, exit, ye sab pattern se aate hain, isliye dhaancha yaad rakh.
+
+**Is file ke upar:** KAB · IF ya WHILE · ek dhaancha · 2 type · kab NAHI · map me erase
+
+<br>
 
 > [!IMPORTANT]
 > **KAB PEHCHANO:** CONTIGUOUS subarray/substring + "longest / shortest / max / min / COUNT" maanga -> SW socho.
@@ -39,10 +49,12 @@
                              (2) "WINDOW BAD" kya + kya track. baaki dhaancha har baar SAME.
 ```
 
-> [!IMPORTANT]
-> **KEY:** shrink ke BAAD window HAMESHA valid -> ans UNCONDITIONAL (koi if(==k) nahi).
+> [!TIP]
+> **Arpan bhai, RUK. Ye padh.**
 >
-> **LENGTH ya COUNT:** length -> max(ans, j-i+1) · subarray COUNT -> count += (j-i+1) (window size).
+> Shrink ke BAAD window HAMESHA valid, isliye ans bina kisi if ke (koi `if (== k)` nahi).
+>
+> **Length ya count:** length -> `max(ans, j - i + 1)` · subarray COUNT -> `count += (j - i + 1)` (window ka size).
 
 **KYA TRACK:** sum · freq-map (distinct=map.size / char-count) · zeros-count · product · maxFreq.
 

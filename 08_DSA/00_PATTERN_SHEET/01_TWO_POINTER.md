@@ -1,9 +1,17 @@
 ## PATTERN 1 — TWO POINTER
 
+> [!CAUTION]
+> ## Arpan bhai, ye TWO POINTER hai.
+>
+> Do ungli, ek saath chalao: dono kinaare se andar, ya ek tez ek dheere. Ek hi chakkar me kaam, O(n).
+>
+> **Yaad hai?** 10-Dec grill me 3 Sum pe "dono -1 door-door baithe hain" dekh ke tune khud bola: pehle SORT. Wahi is file ki pehli chaabi hai.
+
+**Is file ke upar:** KAB · milte-julte
+
+<br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** do pointer (dono taraf se, ya slow-fast) -> ek saath move karke O(n).
->
 > **KAB:** array SORTED hai aur do number ki jodi chahiye · ya array me IN-PLACE kuch hatana / aage karna hai
 
 **★ MILTE-JULTE** (container / trapping / histogram): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE A dekh.

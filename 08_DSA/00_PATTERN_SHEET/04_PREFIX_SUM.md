@@ -1,14 +1,22 @@
 ## PATTERN 4 — PREFIX SUM
 
+> [!CAUTION]
+> ## Arpan bhai, ye PREFIX SUM hai.
+>
+> Chalta jod pehle se rakh lo, phir kisi bhi tukde ka jod ek ghatao se: `sum[j] - sum[i - 1]`. Baar-baar loop nahi.
+>
+> **Yaad hai?** Aaj (14-Dec) Product Except Self ka redo: left wala guna aur right wala guna, wahi prefix ka hi roop hai.
+
+**Is file ke upar:** KAB · milte-julte · map me pehle 0
+
+<br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** running sum pehle se rakho -> range/left-right sum O(1) (baar-baar loop nahi).
->
 > **KAB:** range sum baar-baar · "kitne subarray ka sum = K" (negative bhi) · left sum = right sum
 
 **★ MILTE-JULTE** (max sum vs count sum == K): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.
 
-### 2 EDGE
+<br>
 
 > [!WARNING]
 > **COPY PE CHALAO (poore pattern ke liye)**
