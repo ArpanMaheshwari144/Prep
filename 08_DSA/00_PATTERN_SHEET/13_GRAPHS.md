@@ -131,13 +131,19 @@ PEHCHAAN EK LINE: shape kuch bhi chalegi -> DFS · seedhi deewar chahiye -> DFS 
 #### ── AKELA SAWAAL (koi parivaar nahi): single-source traversal (ek source se ek BFS, target mila? koi OUTER-loop nahi) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: ek source se ek BFS.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: ek source se EK BFS, bahar koi loop nahi.**
+> Khaas lines, Find if Path Exists in Graph (LC-1971):
 > ```
-> adj      adj[u].push_back(v);   adj[v].push_back(u);       (undirected -> dono taraf)
-> shuru    q.push(source);   vis[source] = true;
-> loop     if (node == destination) return true;             (pop pe check)
->          if (!vis[it]) { vis[it] = true;   q.push(it); }    (push ke saath hi mark)
+> adj[u].push_back(v);
+> adj[v].push_back(u);                               (undirected -> dono taraf)
+> q.push(source);
+> vis[source] = true;
+> if (node == destination)
+>     return true;                                   (pop pe check)
+> if (!vis[it]) {
+>     vis[it] = true;                                (push ke saath hi mark)
+>     q.push(it);
+> }
 > ```
 
 ### ▸ PATH EXISTS (LC-1971)
@@ -268,18 +274,60 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: COUNT COMPONENTS  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Number of Islands -> Connected Components -> Max Area of Island.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Number of Islands (LC-200) -> Number of Connected Components (LC-323) -> Is Graph Bipartite? (LC-785) -> Max Area of Island (LC-695).** Dil sabka: bahar loop har ANDEKHE pe ek naya traversal.
+>
+> Dhaancha = Number of Islands (tera hi code):
 > ```
-> islands     if (grid[i][j] == '1') { DFS(grid, i, j, m, n);   count++; }
->             grid[i][j] = '0';   DFS(grid, i + 1, j, m, n);   DFS(grid, i - 1, j, m, n);
->             DFS(grid, i, j + 1, m, n);   DFS(grid, i, j - 1, m, n);
-> components  if (!vis[i]) { q.push(i);   vis[i] = true;   count++; }
->             for (auto &it : adj[node])  if (!vis[it]) { vis[it] = true;   q.push(it); }
-> max area    if (grid[i][j] == 1)  ans = max(ans, DFS(grid, i, j, m, n));
->             grid[i][j] = 0;   return 1 + left + right + upar + neeche;
+> for (int i = 0; i < m; i++) {
+>     for (int j = 0; j < n; j++) {
+>         if (grid[i][j] == '1') {                   (andekha)
+>             DFS(grid, i, j, m, n);
+>             count++;                               (naya island)
+>         }
+>     }
+> }
+>
+> DFS:  grid[i][j] = '0';                            (dekh liya)
+>       DFS(grid, i + 1, j, m, n);
+>       DFS(grid, i - 1, j, m, n);
+>       DFS(grid, i, j + 1, m, n);
+>       DFS(grid, i, j - 1, m, n);
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab har sawaal me sirf "kya badla":
+> ```
+> Number of Connected Components (LC-323)            <- grid nahi, adj; DFS ki jagah BFS
+>     if (!vis[i]) {
+>         q.push(i);
+>         vis[i] = true;
+>         count++;
+>     }
+>     for (auto &it : adj[node])
+>         if (!vis[it]) {
+>             vis[it] = true;
+>             q.push(it);
+>         }
+>
+>
+> Is Graph Bipartite? (LC-785)                       <- Components hi, vis ki jagah RANG
+>     if (color[i] == -1)                            (-1 = andekha)
+>         BFS(graph, color, i);
+>     shuru:  color[node] = 0;
+>     if (color[it] == -1) {
+>         color[it] = 1 - color[node];               (padosi ko ulta rang)
+>         q.push(it);
+>     }
+>     else if (color[it] == color[node])             (NAYA: dekha hua bhi milao)
+>         return false;
+>
+>
+> Max Area of Island (LC-695)                        <- Islands hi, count ki jagah AREA lautao
+>     if (grid[i][j] == 1)
+>         ans = max(ans, DFS(grid, i, j, m, n));
+>     DFS:  return 1 + left + right + upar + neeche;
+> ```
+>
+> Copy pe likh: n = 4, edges `[[0,1],[2,3]]`. Kitni baar naya BFS shuru hua? Bipartite me yahi graph, kisko kaunsa rang?
 
 ### ▸ NUMBER OF ISLANDS (LC-200)
 
@@ -549,6 +597,158 @@ int countComponents(int n, vector<vector<int>> &edges) {
 
 <br>
 
+### ▸ IS BIPARTITE (LC-785)
+
+**SAWAAL**
+
+Adjacency list wala graph diya hai.
+Kya saare nodes ko do group me aise baant sakte hain ki har edge ke dono sire alag group me hon?
+true ya false lautao.
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar CONNECTED COMPONENTS ka bhai.
+- Components me har node pe sirf "dekha / nahi dekha" (vis) tha. Yahan har node pe kya rakhoge?
+- Padosi pehle se dekha hua mila, to Components me chhod diya tha. Yahan bhi chhod doge?
+
+</details>
+
+**Example 1**
+```
+Input:  graph = [[1,2,3],[0,2],[0,1,3],[0,2]]
+Output: false
+Kyun:   0-1-2 triangle hai: 0 red, 1 blue (0 ka padosi).
+        2 ka padosi 0 (red) bhi hai aur 1 (blue) bhi. 2 ke liye koi rang nahi bachta.
+```
+
+**Example 2**
+```
+Input:  graph = [[1],[0],[3],[2]]
+Output: true
+Kyun:   edges sirf 0-1 aur 2-3. Group A = {0, 2}, group B = {1, 3}.
+        har edge ke dono sire alag group me. Ho gaya.
+```
+
+**Example 3**
+```
+Input:  graph = [[1,2],[0,2],[0,1]]
+Output: false
+Kyun:   0-1-2 seedha triangle: 0 red, 1 blue, 2 dono ka padosi, koi rang nahi bachta.
+```
+
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
+```
+INPUT: graph[i] = node i ke saare neighbours (adj-list KHUD di hai, banani nahi)
+    [[1,3],[0,2],[1,3],[0,2]]  -> true        [[1,2,3],[0,2],[0,1,3],[0,2]] -> false
+        0 --- 1                                    0 --- 1
+        |     |      square = 4-cycle              | \   |      0-1-2 triangle = odd cycle
+        3 --- 2      2 rang ho jaate               3 --- 2
+
+DRY-RUN (triangle 0-1-2):
+    node 0 -> rang 0
+    padosi node 1, 2, 3 -> rang 1
+    node 1 (rang 1) ka padosi node 2 bhi rang 1 -> SAME -> false        (odd cycle pakda gaya)
+```
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (graph[i] = node i ke padosi)
+>
+> ```
+> [[1,3],[0,2],[1,3],[0,2]]
+>
+>   0 ------- 1
+>   |         |
+>   |         |
+>   3 ------- 2
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 0, 2 ek rang; 1, 3 doosra rang. Har edge ke dono sire alag   ->  true
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (color [-1, -1, -1, -1], -1 = abhi koi rang nahi)
+>
+> ```
+> BFS 0 se    0 ko rang ?
+> pop 0       padosi 1, 3 bina rang   -> ulta rang 1, queue me
+> pop 1       padosi 0 rang 0, alag theek · padosi 2 bina rang -> rang 0
+> pop 3       padosi 2 pehle se rang 0, 3 ka rang 1 -> ?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. 0 ka rang -1 hi chhoda to padosi 1 ka ulta rang `1 - color[0]` kitna aata? 0 ko rang kab doge?
+> 2. pop 3 pe padosi 2 pehle se rangeen mila: use naya rang doge, ya sirf milaoge? Kab false bolna hai?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **BFS + color:** shuru node ko `color[node] = 0`, phir har padosi pe teen raaste: bina rang -> `1 - color[node]` + push · alag rang -> theek · SAME rang -> `return false`.
+> - **bahar loop:** `for (i) if (color[i] == -1) BFS(...)`, graph tukdon me ho sakta; pehle se rangeen pe dobara BFS nahi.
+>
+> </details>
+>
+> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+>
+> BFS shuru me `color[node] = 0` nahi (flip `1 - (-1)` = 2) · outer loop me har node pe BFS (purana rang badal deta)
+>
+> </details>
+
+**CODE**
+```cpp
+bool BFS(vector<vector<int>> &graph, vector<int> &color, int node) {
+    queue<int> q;
+    q.push(node);
+    color[node] = 0;                        // START ko rang ZAROORI, warna flip galat
+    while (!q.empty()) {
+        int node = q.front();
+        q.pop();
+        for (auto &it : graph[node]) {
+            if (color[it] == -1) {          // (a) uncolored -> ULTA rang + push
+                color[it] = 1 - color[node];   // ★ 0 -> 1, 1 -> 0
+                q.push(it);
+            }
+            else {
+                if (color[it] == color[node])   // (b) pehle se rang + SAME = conflict
+                    return false;
+            }
+        }
+    }
+    return true;                            // is component me conflict nahi
+}
+
+bool isBipartite(vector<vector<int>> &graph) {
+    int m = graph.size();
+    vector<int> color(m, -1);               // -1 = abhi rang nahi (0 aur 1 asli rang)
+    for (int i = 0; i < m; i++) {           // ★ har node se: graph disconnected ho sakta
+        if (color[i] == -1) {               // -1 check PEHLE: rang wale pe BFS dobara nahi
+            if (BFS(graph, color, i) == false)
+                return false;               // ek bhi component fail -> poora false
+        }
+    }
+    return true;
+}
+```
+
+**Milte-julte (mann ho to):** LC-886 Possible Bipartition
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
 ### ▸ MAX AREA OF ISLAND (LC-695)
 
 **SAWAAL**
@@ -692,19 +892,20 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 
 <br>
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MULTI-SOURCE / LEVEL BFS  ════════</h2>
+#### ── AKELA SAWAAL (koi parivaar nahi): ROTTING ORANGES, saare sade ek saath queue me, ek round = ek minute ──
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Rotting Oranges -> Word Ladder.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: SAARE 2 pehle hi queue me (ek saath sadna shuru), aur `sz` wala loop = ek minute.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines, Rotting Oranges (LC-994):
 > ```
-> rotting      if (grid[i][j] == 2)  q.push({i, j});   int sz = q.size();   while (sz--)   mins++;
->              if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1) { grid[nR][nC] = 2;
->              q.push({nR, nC}); }
-> word ladder  q.push({beginWord, 1});   st.erase(beginWord);
->              if (st.find(word) != st.end()) { st.erase(word);   q.push({word, steps + 1}); }
+> if (grid[i][j] == 2)
+>     q.push({i, j});                                (shuru me SAARE sade)
+> int sz = q.size();
+> while (sz--) { ... 4 disha, 1 mila to 2 banao, push ... }
+> mins++;                                            (ek round = ek minute)
+> return mins == 0 ? mins : mins - 1;
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+> Copy pe likh: `[[2,1,1],[1,1,0],[0,1,1]]`. Har minute ke baad grid kaisi dikhi? Aakhri round me kuch sada?
 
 ### ▸ ROTTING ORANGES (LC-994)
 
@@ -852,6 +1053,24 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 <p align="center">████████████████</p>
 
 <br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): WORD LADDER, {word, steps} jodi, padosi = har akshar a-z badal ke ──
+
+> [!CAUTION]
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: padosi list me nahi diye; har akshar ko a se z badlo, set me mila = padosi. Mila to set se HATAO.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> Khaas lines, Word Ladder (LC-127):
+> ```
+> q.push({beginWord, 1});
+> for (char ch = 'a'; ch <= 'z'; ch++) {
+>     word[i] = ch;
+>     if (st.find(word) != st.end()) {
+>         st.erase(word);                            (dobara na aaye)
+>         q.push({word, steps + 1});
+>     }
+> }
+> word[i] = original;                                (akshar wapas)
+> ```
+> Copy pe likh: `hit -> cog`, list `[hot, dot, dog, lot, log, cog]`. hit ke padosi kaun, aur steps kaise badhe?
 
 ### ▸ WORD LADDER (LC-127)
 
@@ -1015,32 +1234,53 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 
 
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MULTI-SOURCE / LEVEL BFS  ────────────</b></p>
-
-<br>
-<br>
-<br>
-<br>
-
-**★★ OA ME 2 BAAR AAYA (Lenskart, Neuron7) — OA se pehle ek nazar zaroor.**
-
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: TOPO SORT  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Course Schedule -> Build Order.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Course Schedule (LC-207) -> Build Order (ready me se sabse chhota pehle).**
+>
+> **★★ OA me 2 baar aaya (Lenskart, Neuron7). OA se pehle ek nazar zaroor.**
+>
+> Dhaancha = Course Schedule, poora kram (tera hi code):
 > ```
-> course schedule  queue<int> q;   if (indegree[i] == 0)  q.push(i);   int node = q.front();
->                  indegree[it]--;   if (indegree[it] == 0)  q.push(it);
->                  return ans.size() == numCourses;
-> build order      priority_queue<int, vector<int>, greater<int>> pq;
->                  if (indegree[i] == 0)  pq.push(i);   int node = pq.top();
->                  indegree[it]--;   if (indegree[it] == 0)  pq.push(it);
->                  if (ans.size() == n)  return ans;   return {};
+> 1. adj + indegree banao
+>        for (auto &it : prerequisites) {
+>            adj[u].push_back(v);
+>            indegree[v]++;                         (v pe kitne teer aate)
+>        }
+>
+> 2. indegree 0 wale queue me                       (jinka koi pehle nahi)
+>        if (indegree[i] == 0)
+>            q.push(i);
+>
+> 3. nikaalo, ans me daalo
+>        int node = q.front();
+>        q.pop();
+>        ans.push_back(node);
+>
+> 4. uske padosi ka ek teer kam
+>        for (auto &it : adj[node]) {
+>            indegree[it]--;
+>            if (indegree[it] == 0)
+>                q.push(it);
+>        }
+>
+> 5. return ans.size() == numCourses;              (kam = chakkar tha)
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab sirf "kya badla":
+> ```
+> Build Order                                       <- upar wala, bas queue ki jagah MIN-HEAP
+>     priority_queue<int, vector<int>, greater<int>> pq;      (ready me se chhota pehle)
+>     int node = pq.top();
+>     if (ans.size() == n)
+>         return ans;
+>     return {};
+> ```
+>
+> Copy pe likh: 4 course, `[[1,0],[2,0],[3,1],[3,2]]`. Har kadam pe indegree aur queue kya?
 
 ### ▸ COURSE SCHEDULE (LC-207)
 
@@ -1349,13 +1589,18 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 #### ── AKELA SAWAAL (koi parivaar nahi): CLONE / deep-copy (BFS + map purana -> naya; map = cycle-rok + clone-dhundo) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: CLONE = map me clone bana, phir clones JOD.**
-> Saancha (tera hi code):
+> **Arpan bhai, ye AKELA hai, iski apni trick: map me purana -> naya. Naya nahi bana to banao, phir naye JODO.**
+> Khaas lines, Clone Graph (LC-133):
 > ```
-> seed     mp[node] = clone;   q.push(node);
-> banana   if (mp.find(it) == mp.end()) { newClone ...;   mp[it] = newClone;   q.push(it); }
-> jodna    mp[curr]->neighbors.push_back(mp[it]);         (clone pehle se ho tab bhi)
+> mp[node] = clone;
+> q.push(node);
+> if (mp.find(it) == mp.end()) {                     (iska naya abhi nahi bana)
+>     mp[it] = newClone;
+>     q.push(it);
+> }
+> mp[curr]->neighbors.push_back(mp[it]);             (naya pehle se ho tab bhi JODO)
 > ```
+> Copy pe likh: 1-2, 2-3, 3-4, 4-1 (chaukor). 1 se shuru, har pop pe map me kya juda?
 
 ### ▸ CLONE GRAPH (LC-133)
 
@@ -1502,175 +1747,44 @@ Node *cloneGraph(Node *node) {
 
 <br>
 
-<p align="center">████████████████</p>
-
-<br>
-
-#### ── AKELA SAWAAL (koi parivaar nahi): GRAPH-COLOURING / bipartite (2 group me baant sakte? odd-cycle? -> 2-COLOUR BFS) ──
-
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai: 2 rang wala BFS.**
-> Saancha (tera hi code):
-> ```
-> bahar    vector<int> color(m, -1);   for (i) if (color[i] == -1) BFS(...);   (graph toota ho sakta)
-> shuru    color[node] = 0;
-> loop     if (color[it] == -1) { color[it] = 1 - color[node];   q.push(it); }
->          else if (color[it] == color[node]) return false;
-> ```
-
-### ▸ IS BIPARTITE (LC-785)
-
-**SAWAAL**
-
-Adjacency list wala graph diya hai.
-Kya saare nodes ko do group me aise baant sakte hain ki har edge ke dono sire alag group me hon?
-true ya false lautao.
-
-**Example 1**
-```
-Input:  graph = [[1,2,3],[0,2],[0,1,3],[0,2]]
-Output: false
-Kyun:   0-1-2 triangle hai: 0 red, 1 blue (0 ka padosi).
-        2 ka padosi 0 (red) bhi hai aur 1 (blue) bhi. 2 ke liye koi rang nahi bachta.
-```
-
-**Example 2**
-```
-Input:  graph = [[1],[0],[3],[2]]
-Output: true
-Kyun:   edges sirf 0-1 aur 2-3. Group A = {0, 2}, group B = {1, 3}.
-        har edge ke dono sire alag group me. Ho gaya.
-```
-
-**Example 3**
-```
-Input:  graph = [[1,2],[0,2],[0,1]]
-Output: false
-Kyun:   0-1-2 seedha triangle: 0 red, 1 blue, 2 dono ka padosi, koi rang nahi bachta.
-```
-
-<details><summary>SAAR (dry run ke baad khol)</summary>
-
-```
-INPUT: graph[i] = node i ke saare neighbours (adj-list KHUD di hai, banani nahi)
-    [[1,3],[0,2],[1,3],[0,2]]  -> true        [[1,2,3],[0,2],[0,1,3],[0,2]] -> false
-        0 --- 1                                    0 --- 1
-        |     |      square = 4-cycle              | \   |      0-1-2 triangle = odd cycle
-        3 --- 2      2 rang ho jaate               3 --- 2
-
-DRY-RUN (triangle 0-1-2):
-    node 0 -> rang 0
-    padosi node 1, 2, 3 -> rang 1
-    node 1 (rang 1) ka padosi node 2 bhi rang 1 -> SAME -> false        (odd cycle pakda gaya)
-```
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH** (graph[i] = node i ke padosi)
->
-> ```
-> [[1,3],[0,2],[1,3],[0,2]]
->
->   0 ------- 1
->   |         |
->   |         |
->   3 ------- 2
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 0, 2 ek rang; 1, 3 doosra rang. Har edge ke dono sire alag   ->  true
-> ```
->
-> **▸ CODE KI TARAH CHAL** (color [-1, -1, -1, -1], -1 = abhi koi rang nahi)
->
-> ```
-> BFS 0 se    0 ko rang ?
-> pop 0       padosi 1, 3 bina rang   -> ulta rang 1, queue me
-> pop 1       padosi 0 rang 0, alag theek · padosi 2 bina rang -> rang 0
-> pop 3       padosi 2 pehle se rang 0, 3 ka rang 1 -> ?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. 0 ka rang -1 hi chhoda to padosi 1 ka ulta rang `1 - color[0]` kitna aata? 0 ko rang kab doge?
-> 2. pop 3 pe padosi 2 pehle se rangeen mila: use naya rang doge, ya sirf milaoge? Kab false bolna hai?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **BFS + color:** shuru node ko `color[node] = 0`, phir har padosi pe teen raaste: bina rang -> `1 - color[node]` + push · alag rang -> theek · SAME rang -> `return false`.
-> - **bahar loop:** `for (i) if (color[i] == -1) BFS(...)`, graph tukdon me ho sakta; pehle se rangeen pe dobara BFS nahi.
->
-> </details>
->
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
->
-> BFS shuru me `color[node] = 0` nahi (flip `1 - (-1)` = 2) · outer loop me har node pe BFS (purana rang badal deta)
->
-> </details>
-
-**CODE**
-```cpp
-bool BFS(vector<vector<int>> &graph, vector<int> &color, int node) {
-    queue<int> q;
-    q.push(node);
-    color[node] = 0;                        // START ko rang ZAROORI, warna flip galat
-    while (!q.empty()) {
-        int node = q.front();
-        q.pop();
-        for (auto &it : graph[node]) {
-            if (color[it] == -1) {          // (a) uncolored -> ULTA rang + push
-                color[it] = 1 - color[node];   // ★ 0 -> 1, 1 -> 0
-                q.push(it);
-            }
-            else {
-                if (color[it] == color[node])   // (b) pehle se rang + SAME = conflict
-                    return false;
-            }
-        }
-    }
-    return true;                            // is component me conflict nahi
-}
-
-bool isBipartite(vector<vector<int>> &graph) {
-    int m = graph.size();
-    vector<int> color(m, -1);               // -1 = abhi rang nahi (0 aur 1 asli rang)
-    for (int i = 0; i < m; i++) {           // ★ har node se: graph disconnected ho sakta
-        if (color[i] == -1) {               // -1 check PEHLE: rang wale pe BFS dobara nahi
-            if (BFS(graph, color, i) == false)
-                return false;               // ek bhi component fail -> poora false
-        }
-    }
-    return true;
-}
-```
-
-**Milte-julte (mann ho to):** LC-886 Possible Bipartition
-
-
-
-<br>
-
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: WEIGHTED SHORTEST PATH  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Dijkstra -> Cheapest Flights Within K Stops.**
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Dijkstra -> Cheapest Flights Within K Stops (LC-787).**
+>
+> Dhaancha = Dijkstra (tera hi code):
 > ```
-> dijkstra  pq.push({0, src});   if (wt > dist[node])  continue;
->           if (wt + it.second < dist[it.first]) { dist[it.first] = wt + it.second;
->           pq.push({wt + it.second, it.first}); }
-> flights   q.push({0, {src, 0}});   if (stops > k)  continue;
->           if (distance + adjEdgeDistance < dist[v] && stops <= k)
->           { dist[v] = distance + adjEdgeDistance;
->           q.push({stops + 1, {v, distance + adjEdgeDistance}}); }
+> vector<int> dist(n, 1e9);
+> dist[src] = 0;
+> pq.push({0, src});                                 (min-heap: {doori, node})
+> while (!pq.empty()) {
+>     int wt = pq.top().first;
+>     int node = pq.top().second;
+>     pq.pop();
+>     if (wt > dist[node])
+>         continue;                                  (purana, mehenga parcha)
+>     for (auto &it : adj[node]) {
+>         if (wt + it.second < dist[it.first]) {
+>             dist[it.first] = wt + it.second;
+>             pq.push({wt + it.second, it.first});
+>         }
+>     }
+> }
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab sirf "kya badla":
+> ```
+> Cheapest Flights Within K Stops (LC-787)           <- heap ki jagah QUEUE, aage STOPS
+>     q.push({0, {src, 0}});                         ({stops, {node, doori}})
+>     if (stops > k)
+>         continue;
+>     if (distance + adjEdgeDistance < dist[v] && stops <= k) {
+>         dist[v] = distance + adjEdgeDistance;
+>         q.push({stops + 1, {v, distance + adjEdgeDistance}});
+>     }
+> ```
+>
+> Copy pe likh: 0 -> 1 (100), 1 -> 2 (100), 0 -> 2 (500), k = 1. Heap ho to kaun pehle niklta? Stops kahan rukwate?
 
 ### ▸ DIJKSTRA
 
@@ -2075,14 +2189,17 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, alag family: DSU.** Groups banane hain, edge ek-ek aati hai aur do group jodti hai.
-> Saancha (tera hi code):
+> Khaas lines, DSU (Union-Find):
 > ```
-> shuru    parent[i] = i;                                 (har node khud apna leader)
-> find     if (x == parent[x]) return x;   return parent[x] = find(parent[x]);
-> unite    int u_x = find(x);   int u_y = find(y);   if (u_x == u_y) return;
->          if (rnk[u_x] < rnk[u_y]) parent[u_x] = u_y;      (chhota bade ke neeche)
->          barabar rank -> parent[u_y] = u_x;   rnk[u_x]++;
-> ginti    if (dsu.find(i) == i) count++;                 (sirf root apna parent khud)
+> parent[i] = i;                                     (har node khud apna leader)
+>
+> find:   if (x == parent[x])
+>             return x;
+>         return parent[x] = find(parent[x]);        (raaste ko seedha leader se jodo)
+>
+> unite:  if (rnk[u_x] < rnk[u_y])
+>             parent[u_x] = u_y;                     (chhota bade ke neeche)
+>         barabar rank ->  parent[u_y] = u_x;   rnk[u_x]++;
 > ```
 
 ### ▸ DSU (Union-Find)
