@@ -11,7 +11,7 @@
 >
 > ★ ARPAN KA NIYAM (26-Nov): sawaal me O(log n) likha ho -> sabse PEHLE binary search socho, sorted ho ya na ho.
 
-**Is file ke upar:** KAB · high = mid ya mid - 1 · boundary · BS on answer me range
+**Is file ke upar:** KAB · high = mid ya mid - 1 (RUK) · boundary
 
 <br>
 
@@ -25,9 +25,10 @@
 > [!TIP]
 > **Arpan bhai, RUK. high = mid ya high = mid - 1? (EK SAWAAL: "mid KHUD answer ho sakta abhi bhi?")**
 >
-> TARGET-REJECT (basic / rotated search: mid != target pakka)   -> high = mid-1  + while (low <= high)
->
-> KHUD-ANSWER (find-peak / find-min-rotated, koi target nahi)  -> high = mid    + while (low < high)
+> | | high | loop |
+> |---|---|---|
+> | TARGET-REJECT (basic / rotated search: mid != target pakka) | `high = mid-1` | `while (low <= high)` |
+> | KHUD-ANSWER (find-peak / find-min-rotated, koi target nahi) | `high = mid` | `while (low < high)` |
 >
 > **Arpan ke shabd (14-Dec):** `high = mid` tab, jab **mid KHUD bhi answer (candidate) ho sakta** hai. Tab `high = mid - 1` nahi kar sakte, warna answer hi chhoot jaayega. Mid answer ho hi nahi sakta (pakka `!= target`) to `high = mid - 1`, koi dikkat nahi.
 
@@ -49,16 +50,6 @@
 >
 > jahan mid==target pehle hi return ho gaya -> < ya <= farak nahi. galat >/< = off-by-one -> chhota dry-run.
 
-> [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
-> - Answer wali BS me range kahan se kahan: weights = [3,10], D = 2 (ship within D days). capacity ki line bana, low = 0 aur high = jod se dry run kar: har mid pe din gin, kis capacity pe haan aaya aur kya jawab nikla? 10 wala packet us capacity me chadh sakta hai? to sabse chhoti capacity kya ho sakti thi, sabse badi kya? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> ★ EDGE (BS on answer): lo = max(arr) (isse kam me bhaari item uthta hi nahi), hi = sum(arr).
-> ship-in-D-days [3,10], D=2: lo=0 rakha -> 3 aata, sahi 10.
->
-> </details>
 
 
 
@@ -1091,47 +1082,35 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >
 > Yaad aaya? Koko me `low = 1` par Ship / Split me `low = sabse bada` kyun?
 
-**BS ON ANSWER: shell + kyun lagta (koko se)**
+> [!TIP]
+> **Arpan bhai, RUK. BS KYUN LAGTA (koko se):** piles = [3,6,7,11], h = 8  ->  jawab 4
+>
+> **BRUTE:** speed 1, 2, 3, ... 11 sab try karo, jo pehli chal jaaye wahi jawab.
+>
+> **PAR ek baat sach hai:** speed 6 se 8 ghante me kha liya, to 7, 8, ... 11 se bhi kha lega (tez hi to kha raha). speed 3 se nahi hua, to 2, 1 se bhi nahi hoga (aur dheere). to line aisi dikhti:
+>
+> ```
+> speed:   1     2     3   |   4     5     6   ...   11
+>         nahi  nahi  nahi |  HAAN  HAAN  HAAN  ...  HAAN        -> pehla HAAN chahiye
+> ```
+>
+> isliye mid pe EK check, aur ek KONA poora kaat do. (low / high / mid ki table Koko ke copy dabbe me khud bhar.)
+>
+> **PEHCHAAN:** sawaal bole "kam se kam X" aur upar wali baat sach ho (X badha to kaam aasaan) -> BS on answer.
 
-```
-     // array nahi, ANSWER-range pe BS. solve(mid) feasible? -> chhota try (high=mid-1), warna low=mid+1
-     // SHARED SHELL (teeno bilkul same):
-     //    ans = -1                                   // koi mid feasible na nikle to -1
-     //    while (low <= high)                         // <= : low==high wala aakhri candidate bhi test
-     //        mid = low + (high - low) / 2
-     //        solve(mid) ? (ans = mid, high = mid - 1) : low = mid + 1   // feasible nahi: mid bekaar
-     // FARAK sirf 2: (a) RANGE (low, high)  (b) solve(mid) ka formula (greedy count <= limit?)
-```
+**BS ON ANSWER: shell** = upar laal box wala loop (teeno bilkul same). array nahi, ANSWER-range pe BS. solve(mid) feasible? -> chhota try (high = mid - 1), warna low = mid + 1.
 
-```
-BS KYUN LAGTA (koko se):  piles = [3,6,7,11], h = 8  ->  jawab 4
+- `ans = -1`: koi mid feasible na nikle to -1
+- `while (low <= high)`: `<=` : low == high wala aakhri candidate bhi test
+- **FARAK sirf 2:** (a) RANGE (low, high)  (b) solve(mid) ka formula (greedy count <= limit?)
 
-BRUTE: speed 1, 2, 3, ... 11 sab try karo, jo pehli chal jaaye wahi jawab.
-PAR ek baat sach hai: speed 6 se 8 ghante me kha liya, to 7, 8, ... 11 se bhi kha lega (tez hi to kha raha).
-                      speed 3 se nahi hua, to 2, 1 se bhi nahi hoga (aur dheere).
-to line aisi dikhti:   speed:  1    2    3  |  4    5    6 ... 11
-                               nahi nahi nahi | HAAN HAAN HAAN ... HAAN     -> pehla HAAN chahiye
+**TEENO ME YAHI BAAT:**
 
-isliye mid pe EK check, aur ek KONA poora kaat do:
-  low=1  high=11  mid=6 : 1+1+2+2 = 6 ghante <= 8  HAAN -> ans = 6, 6..11 sab kaat do   -> high = 5 (aur chhota try)
-  low=1  high=5   mid=3 : 1+2+3+4 = 10 > 8         NAHI -> 1..3 sab kaat do            -> low = 4
-  low=4  high=5   mid=4 : 1+2+2+3 = 8 <= 8         HAAN -> ans = 4                     -> high = 3, ruko
-  jawab 4  (11 speed ki jagah sirf 3 check)
-
-TEENO ME YAHI BAAT:
-  koko  : speed  k se kha liya   -> k se badi har speed se bhi khaayega
-  ship  : capacity C se D din me ho gaya -> C se badi har capacity se bhi hoga
-  split : sabse bada tukda <= X rakh ke k tukde ban gaye -> X se bade har X pe bhi banenge
-
-PEHCHAAN: sawaal bole "kam se kam X" aur upar wali baat sach ho (X badha to kaam aasaan) -> BS on answer.
-
-ISI FAMILY KE AUR (kahani alag, shell wahi):
-  LC-1283 smallest divisor   : divisor d se jod <= threshold hua -> bade d se bhi hoga       range 1 .. max
-  LC-1482 m bouquets         : d din me m guldaste ban gaye -> zyada din me bhi banenge      range min .. max din
-  LC-2187 min time for trips : t time me trips poori -> zyada time me bhi                    range 1 .. min * target
-  LC-1552 magnetic balls     : ULTA: doori d rakh ke balls aa gayi -> chhoti doori pe bhi aayengi,
-                               "max" maanga hai -> HAAN pe BADA try (ans = mid, low = mid + 1)  range 1 .. max - min
-```
+| | chal gaya | to |
+|---|---|---|
+| koko | speed k se kha liya | k se badi har speed se bhi khaayega |
+| ship | capacity C se D din me ho gaya | C se badi har capacity se bhi hoga |
+| split | sabse bada tukda <= X rakh ke k tukde ban gaye | X se bade har X pe bhi banenge |
 
 ### ▸ KOKO BANANAS (LC-875)
 
@@ -1508,6 +1487,15 @@ int splitArray(vector<int> &nums, int k) {
 ```
 
 **Milte-julte (mann ho to):** GFG Allocate Minimum Pages (Book Allocation) · GFG Painter's Partition
+
+**ISI FAMILY KE AUR (kahani alag, shell wahi):**
+
+| LC | chal gaya to | range |
+|---|---|---|
+| LC-1283 smallest divisor | divisor d se jod <= threshold hua -> bade d se bhi hoga | 1 .. max |
+| LC-1482 m bouquets | d din me m guldaste ban gaye -> zyada din me bhi banenge | min .. max din |
+| LC-2187 min time for trips | t time me trips poori -> zyada time me bhi | 1 .. min * target |
+| LC-1552 magnetic balls | **ULTA:** doori d rakh ke balls aa gayi -> chhoti doori pe bhi aayengi, "max" maanga hai -> HAAN pe BADA try (ans = mid, low = mid + 1) | 1 .. max - min |
 
 
 
