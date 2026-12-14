@@ -47,15 +47,11 @@
 > Dhaancha (tera hi code): DO map, dono taraf ka rishta pakka
 > ```
 > Isomorphic Strings (LC-205)
->     for (int i = 0; i < s.size(); i++) {
->         if ((mp1.count(s[i]) == 1 && mp1[s[i]] != t[i]) ||      (s wala pehle kisi aur se juda)
->             (mp2.count(t[i]) == 1 && mp2[t[i]] != s[i]))        (t wala pehle kisi aur se juda)
->             return false;
->         else {
->             mp1[s[i]] = t[i];
->             mp2[t[i]] = s[i];
->         }
->     }
+>     DO map:     mp1 = s -> t,    mp2 = t -> s
+>     false kab:  s[i] pehle se kisi AUR se juda   ya   t[i] pehle se kisi AUR se juda
+>     warna dono me likh do:
+>         mp1[s[i]] = t[i];
+>         mp2[t[i]] = s[i];
 >
 >
 > Word Pattern (LC-290)                              <- upar wala, bas
