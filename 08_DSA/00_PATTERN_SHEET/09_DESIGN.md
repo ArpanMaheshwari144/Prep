@@ -16,17 +16,39 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BUCKETS + CHAIN  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Design HashMap -> Design HashSet.**
-> (array of buckets, har bucket ek chain; index = hash % cap)
-> Saancha (tera hi code):
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Design HashMap (LC-706) -> Design HashSet (LC-705).**
+>
+> Dhaancha (tera hi code): dabbon (buckets) ka array, har dabbe me ek CHAIN (linked list).
 > ```
-> hashmap   int index = hash<string>{}(key) % cap;
->           while (curr != NULL) { if (curr->key == key) { curr->value = val; return; } ... }
-> hashset   if (curr->key == key) return;   <- upar wala put(), bas value nahi
-> remove    if (prev != NULL) prev->next = curr->next; else buckets[index] = curr->next;
->           (dono me same)
+> vector<Entry *> buckets;                           (cap = 16 dabbe)
+> int index = hash<string>{}(key) % cap;             (key kis dabbe me)
+> Entry *curr = buckets[index];                      (us dabbe ki chain pe chalo)
 > ```
-> Pehla poora samajh; agle me bas dekh "kya badla".
+>
+> Ab har kaam:
+> ```
+> Design HashMap (LC-706)
+>     put:     dabba khaali  ->  buckets[index] = node;
+>              warna chain pe chalo:
+>                  key mili      ->  curr->value = val;   return;     (purana badlo)
+>                  aakhri node   ->  curr->next = node;               (naya peeche jodo)
+>
+>     get:     chain pe chalo, key mili  ->  return curr->value;   warna -1
+>
+>     remove:  chain pe chalo, prev saath rakho, key mili to:
+>                  if (prev != NULL)
+>                      prev->next = curr->next;      (beech wala hatao)
+>                  else
+>                      buckets[index] = curr->next;  (chain ka PEHLA hatao)
+>
+>
+> Design HashSet (LC-705)                            <- upar wala HashMap, bas VALUE nahi
+>     add:       key mili  ->  return;               (pehle se hai, kuch mat karo)
+>     contains:  get jaisa, bas true / false
+>     remove:    bilkul same
+> ```
+>
+> Copy pe likh: dabba 3 me `a -> b -> c`. Pehle `a` hatao, phir `b`. Dono baar kaunsi line chali, aur `buckets[3]` kahan pe aaya?
 
 ### ▸ DESIGN HASHMAP (LLD)
 
@@ -54,7 +76,7 @@ Kyun:   "y" kabhi daala hi nahi, isliye -1.
         "x" dobara aaya to value 1 se 2 badli, naya key nahi. Key sirf ek (x), size 1.
 ```
 
-<details><summary>VISUAL (dry run ke baad khol)</summary>
+**Dabbon ki tasveer:**
 
 ```
 VISUAL:                                      Entry = | key | value | next |
@@ -68,8 +90,6 @@ VISUAL:                                      Entry = | key | value | next |
    └────┘
    buckets[i] = us chain ka HEAD (ya NULL).
 ```
-
-</details>
 
 <details><summary>REMOVE head vs beech (dry run ke baad khol)</summary>
 
@@ -397,13 +417,15 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: map (kahan) + doubly linked list (kram).**
-> Saancha (tera hi code):
+> Khaas lines, LRU Cache (LC-146):
 > ```
-> dhaancha   unordered_map<int, Node *> mp;   dummy head <-> ... <-> dummy tail
-> remove     node->next->prev = node->prev;   node->prev->next = node->next;
-> addFront   Node *nxt = head->next;   head->next = node;   node->prev = head;   node->next = nxt;   nxt->prev = node;
-> get / put  mila -> removeNode + addFront.   bhara -> toBeRemoved = tail->prev;   mp.erase(toBeRemoved->key);
+> unordered_map<int, Node *> mp;                     (key -> node KAHAN hai)
+> head <-> ... <-> tail                              (dono nakli; head ke paas = NAYA, tail ke paas = PURANA)
+>
+> get / put me mila  ->  removeNode(node);  addFront(node);      (aage le aao)
+> bhara (size == cap) ->  tail->prev hatao;  mp.erase(us ki key);  (sabse purana bahar)
 > ```
+> Copy pe likh: head <-> 1 <-> 2 <-> tail. Ab 3 aaya, cap = 2. Kaun gaya, aur 3 kahan baitha?
 
 ### ▸ LRU CACHE (LC-146)
 
@@ -441,7 +463,7 @@ Kyun:   put(2,2) me 2 pehle se tha, to sirf value 1 se 2 badli (naya key nahi). 
         put(4,1) pe bhara, sabse purana 2 hata. Isliye aakhri get(2) = -1.
 ```
 
-<details><summary>VISUAL (dry run ke baad khol)</summary>
+**Map + list ki tasveer:**
 
 ```
 VISUAL:                     Node = | key | val | prev | next |
@@ -451,8 +473,6 @@ VISUAL:                     Node = | key | val | prev | next |
     [HEAD]<->|1|<->|3|<->[TAIL]
     (dummy)  MRU   LRU   (dummy)
 ```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
