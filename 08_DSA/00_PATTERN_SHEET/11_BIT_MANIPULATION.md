@@ -148,8 +148,7 @@ n + 1 lambai ka array lautao.
 > **Arpan bhai, RUK. Ye TRICK wala sawaal hai.**
 >
 > Interview me ise khud banane nahi baithna, ye trick yaad honi chahiye:
-> **i / 2 ke paas jao: `ans[i] = ans[i / 2]`, aur i odd ho to `+ 1`.**
-> (MIK ka board: 4 ka half 2, dono me ek 1. 9 odd, 4 ke paas, 1 + 1 = 2.)
+> **i by 2 ke paas jao: even to same, odd to plus one.**
 
 **Example 1**
 ```
@@ -181,31 +180,28 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 >  5 - 101   -> 2         10 - 1010   -> 2
 > ```
 >
-> **▸ AANKH SE DEKH** (EVEN wale: half ke paas jao)
+> **▸ AANKH SE DEKH** (video jaisa)
 >
 > ```
->  4  ->  4 / 2 = 2 ke paas     4 me 1,   2 me bhi 1     same
->  6  ->  6 / 2 = 3 ke paas     6 me 2,   3 me bhi 2     same
->  8  ->  8 / 2 = 4 ke paas     8 me 1,   4 me bhi 1     same
+>  4   ka 1 hai.     4 by 2 = 2,  2 ke paas jao  ->  1.      same
+>  6   ke 2 hain.    6 by 2 = 3,  3 ke paas jao  ->  2.      same
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (ab ODD wale)
+> **▸ CODE KI TARAH CHAL** (video jaisa)
 >
 > ```
->  9  ->  9 / 2 = 4 ke paas     4 me 1,   9 me 2     4 se EK zyada
->  7  ->  7 / 2 = 3 ke paas     3 me 2,   7 me 3     3 se EK zyada
+>  9   ->  9 by 2 = 4,   4 ke paas gaye  ->  1.    usme ek jod do  ->  2
+>  7   ->  7 by 2 = 3,   3 ke paas gaye  ->  2.    plus one        ->  3
+> 10   -> 10 by 2 = 5,   5 ke paas gaye  ->  2.    10 ke bhi 2
 > ```
 >
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Even pe half jitne, odd pe half se ek zyada. Code me ye kaun si do line banegi?
-> 2. 10 even hai: kiske paas jaoge, aur jawab kitna?
+> **▸ PATTERN AAYA?** Haan -> seedha code likh.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **even:** `ans[i] = ans[i / 2]` (half ke paas jitne, utne hi).
-> - **odd:** `ans[i] = ans[i / 2] + 1` (half ke paas jitne, ek zyada). 9 -> 4 ke 1, +1 = 2. 7 -> 3 ke 2, +1 = 3.
-> - 10 -> 5 ke paas, 5 me 2, to 10 me bhi 2.
-> - **ans[0] = 0** se shuru; i / 2 hamesha chhota, uska jawab pehle ban chuka.
+> - **odd** (`i % 2 != 0`): `ans[i] = ans[i / 2] + 1`
+> - **even:** `ans[i] = ans[i / 2]`
+> - `ans[0] = 0` (0 me koi 1 nahi)
 >
 > </details>
 
