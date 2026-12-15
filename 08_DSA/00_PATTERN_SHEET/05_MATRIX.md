@@ -610,6 +610,138 @@ vector<vector<int>> transpose(vector<vector<int>> &matrix) {
 }
 ```
 
-**Milte-julte (mann ho to):** LC-48 Rotate Image · LC-566 Reshape the Matrix
+**Milte-julte (mann ho to):** LC-566 Reshape the Matrix
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): 90 clockwise = transpose (usi matrix me) + har row ulti ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski trick: ghumana mat socho. Pehle TRANSPOSE, phir har ROW ULTI.**
+> ```
+> Rotate Image (LC-48)
+>
+> 1 2 3       transpose       1 4 7       har row ulti       7 4 1
+> 4 5 6       --------->      2 5 8       ------------>      8 5 2
+> 7 8 9                       3 6 9                          9 6 3
+>
+> for (j = i; j < n; j++)                  (j = i se, 0 se NAHI)
+>     swap(matrix[i][j], matrix[j][i]);
+>
+> reverse(matrix[i].begin(), matrix[i].end());
+> ```
+
+### ▸ ROTATE IMAGE (LC-48)
+
+**SAWAAL**
+
+n x n matrix di hai. Use 90 degree CLOCKWISE (ghadi ki sui ki disha) ghuma do.
+Wahi matrix badlo (in-place), doosri matrix bana ke copy NAHI karna. Kuch lautana nahi.
+
+**Example 1**
+```
+Input:  matrix = [[1,2,3],[4,5,6],[7,8,9]]
+Output: [[7,4,1],[8,5,2],[9,6,3]]
+Kyun:   1 2 3          7 4 1
+        4 5 6    ->    8 5 2
+        7 8 9          9 6 3
+        pehla column neeche se upar (7,4,1) ban gaya pehli row.
+```
+
+**Example 2**
+```
+Input:  matrix = [[5,1,9,11],[2,4,8,10],[13,3,6,7],[15,14,12,16]]
+Output: [[15,13,2,5],[14,3,4,1],[12,6,8,9],[16,7,10,11]]
+Kyun:   pehla column neeche se upar 15,13,2,5 = pehli row. Baaki column bhi aise hi.
+```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar TRANSPOSE ka bhai.
+- Transpose me naya matrix banaya tha. Yahan naya banana mana hai, aur matrix square hai. Usi matrix me (i, j) aur (j, i) kaise badloge?
+- Transpose ke baad copy pe dekh: jawab se kya farak bacha?
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+>          j = 0   j = 1   j = 2
+> i = 0      1       2       3
+> i = 1      4       5       6
+> i = 2      7       8       9
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 7 4 1
+> 8 5 2
+> 9 6 3
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> kadam 1, transpose (usi matrix me):  (i, j) <-> (j, i)
+>     i = 0:  j = 0  (0,0) apne se hi          1 waisa
+>             j = 1  (0,1) <-> (1,0)           2 aur 4 badle
+>             j = 2  (0,2) <-> (2,0)           3 aur 7 badle
+>     i = 1:  j = 1 se shuru ...
+>
+>     ab:     1 4 7
+>             2 5 8
+>             3 6 9
+>
+> kadam 2:  har row ulti  ->  ?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. i = 1 pe j ko 0 se chalaya to (1,0) <-> (0,1) phir se hoga. 2 aur 4 kahan pahunchenge?
+> 2. Kadam 2 ke baad matrix kya bani? Aankh wale jawab se milao.
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **j = i se:** 0 se chalaya to har jodi DO baar swap hogi, matrix wapas waisi hi ban jaayegi (transpose hi nahi hoga).
+> - **kadam 2:** `1 4 7` ulti = `7 4 1`, `2 5 8` -> `8 5 2`, `3 6 9` -> `9 6 3` = jawab.
+>
+> </details>
+
+**CODE**
+```cpp
+void rotate(vector<vector<int>> &matrix)
+{
+    int n = matrix.size();
+    for (int i = 0; i < n; i++)
+    {
+        // j = i se chalega, 0 se nahi: warna jo jodi pehle swap ho chuki, wo dobara swap ho jaayegi
+        // aur matrix wapas waisi hi ban jaayegi (transpose hi nahi hoga)
+        for (int j = i; j < n; j++)
+        {
+            swap(matrix[i][j], matrix[j][i]);
+        }
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        reverse(matrix[i].begin(), matrix[i].end());
+    }
+}
+```
+
+**Milte-julte (mann ho to):** LC-1886 Determine Whether Matrix Can Be Obtained By Rotation
 
 

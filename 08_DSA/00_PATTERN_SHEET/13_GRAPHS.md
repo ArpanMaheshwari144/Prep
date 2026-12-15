@@ -935,11 +935,12 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): SURROUNDED REGIONS, boundary ke O se DFS ──
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BOUNDARY SE ULTA DFS  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski trick: jo O BOUNDARY se connected hai, wo kabhi surrounded nahi ho sakta (X nahi banega). Baaki saare O surrounded hain -> X.** (Striver G-14)
-> Khaas lines:
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Surrounded Regions (LC-130) -> Pacific Atlantic Water Flow (LC-417).** Dil dono ka: har cell se mat dhoondho, ULTA chalo. Kinare (boundary) ke cell se DFS, vis mark, phir poora grid ghoom ke dekho.
+>
+> **Surrounded Regions ki trick: jo O BOUNDARY se connected hai, wo kabhi surrounded nahi ho sakta (X nahi banega). Baaki saare O surrounded hain -> X.** (Striver G-14)
 > ```
 > Surrounded Regions (LC-130)
 >
@@ -956,6 +957,27 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 >
 > step 1: boundary ke O se DFS -> vis mark
 > step 2: jo O vis NAHI hua -> ?
+> ```
+>
+> Ab Pacific Atlantic me sirf "kya badla" (upar wala hi, teen farak):
+> ```
+> Pacific Atlantic Water Flow (LC-417)
+>
+> (1) padosi me kab jao: 'O' ki jagah HEIGHT. DFS me prevCellVal saath bhejo
+>         (jis cell se aaye uski height)
+>
+>         if (prevCellVal > heights[row][col] || vis[row][col])
+>             return;                                 (ulta chal rahe: padosi bada ya barabar chahiye)
+>
+>         DFS(heights, newRow, newCol, heights[row][col], vis);
+>
+> (2) ek vis nahi, DO vis:
+>         first row + first col  ->  DFS(..., INT_MIN, pacificVisited)
+>         last row  + last col   ->  DFS(..., INT_MIN, atlanticVisited)
+>
+> (3) ant me poora grid ghoomo:
+>         if (pacificVisited[i][j] && atlanticVisited[i][j])
+>             ans.push_back({i, j});
 > ```
 
 ### ▸ SURROUNDED REGIONS (LC-130)
@@ -1073,13 +1095,193 @@ void fill(int n, int m, vector<vector<char>> &mat)
 }
 ```
 
-**Milte-julte (mann ho to):** LC-1020 Number of Enclaves · LC-417 Pacific Atlantic Water Flow (yahi boundary se ulta DFS)
+**Milte-julte (mann ho to):** LC-1020 Number of Enclaves
 
 
 
 <br>
 
 <p align="center">████████████████</p>
+
+<br>
+
+### ▸ PACIFIC ATLANTIC WATER FLOW (LC-417)
+
+**SAWAAL**
+
+m x n grid me har cell ki height di hai. PACIFIC samundar grid ke UPAR aur LEFT kinare pe hai, ATLANTIC NEECHE aur RIGHT kinare pe.
+Baarish ka paani ek cell se padosi cell (upar / neeche / left / right) me tabhi jaata hai jab padosi ki height <= is cell ki height ho.
+Wo saare cells lautao jahan se paani DONO samundar tak pahunch sake.
+
+**Example 1**
+```
+Input:  heights = [[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]
+Output: [[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]
+Kyun:   (1,3) = 4:  upar (0,3) = 3 pe gira -> first row -> PACIFIC
+                    right (1,4) = 4 pe gira -> last col -> ATLANTIC      dono -> ans
+```
+
+**Example 2**
+```
+Input:  heights = [[1,2],[4,3]]
+Output: [[0,1],[1,0],[1,1]]
+Kyun:   (0,0) = 1 PACIFIC ko chhoo raha, par dono padosi (2 aur 4) usse bade -> ATLANTIC nahi jaa sakta.
+```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar SURROUNDED REGIONS ka bhai.
+- Surrounded me har O se dhoondha nahi, kinare se andar chale. Yahan har cell se dono samundar dhoondhoge, ya samundar se andar?
+- Surrounded me padosi me jaane ki shart 'O' thi. Yahan kya hogi?
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (MIK ki video ka board)
+>
+> ```
+>                    ~~~~~~~~~~~~~~  PACIFIC  ~~~~~~~~~~~~~~
+>
+>                    j = 0    j = 1    j = 2    j = 3    j = 4
+>
+>          i = 0       1        2        2        3        5
+>
+>          i = 1       3        2        3        4        4
+>
+> PACIFIC  i = 2       2        4        5        3        1        ATLANTIC
+>
+>          i = 3       6        7        1        4        5
+>
+>          i = 4       5        1        1        2        4
+>
+>                    ~~~~~~~~~~~~~~  ATLANTIC  ~~~~~~~~~~~~~~
+> ```
+>
+> **▸ AANKH SE DEKH** (ek cell, (1,3) = 4)
+>
+> ```
+> PACIFIC:   (1,3) = 4  ->  upar (0,3) = 3    4 se 3 pe paani gira, (0,3) first row = PACIFIC
+> ATLANTIC:  (1,3) = 4  ->  right (1,4) = 4   barabar, paani gaya, (1,4) last col = ATLANTIC
+> dono -> (1,3) ans me
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (har cell se dhoondhna = bahut kaam. ULTA chal: kinare wale to pehle se samundar ko chhoo rahe, wahin se andar)
+>
+> ```
+> PACIFIC ke kinare = first row (i = 0) + first col (j = 0)
+>
+> (0,2) = 2 = prev   ->  padosi neeche (1,2) = 3
+>                        2 <= 3 ? haan -> (1,2) bhi PACIFIC
+>                        (3 pe gira paani 2 pe aayega, aur 2 se PACIFIC)
+>
+> (0,4) = 5 = prev   ->  padosi neeche (1,4) = 4
+>                        5 <= 4 ? nahi -> is raaste se band
+>                        (4 pe gira paani 5 pe chadh nahi sakta)
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Ulta chal rahe ho (samundar se andar), to padosi bada chahiye ya chhota? Kyun?
+> 2. (1,4) pe 5 wala raasta band hua, phir bhi (1,4) PACIFIC me hai. Kis raaste se?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **padosi bada ya barabar:** ulta chal rahe, paani asal me padosi se MERE pe girega. `prevCellVal > heights[row][col]` -> return.
+> - **(1,4) ka raasta:** (0,3) = 3 -> (1,3) = 4 -> (1,4) = 4. Ek raasta band, doosre se pahuncha.
+> - **MIK ki tasveer, poora bhara hua** (T = yahan se paani pahunchta):
+>
+> ```
+> pacificVisited                     atlanticVisited                    dono T = ans
+> (first row + first col se DFS)     (last row + last col se DFS)
+>
+>        j=0 j=1 j=2 j=3 j=4               j=0 j=1 j=2 j=3 j=4               j=0 j=1 j=2 j=3 j=4
+> i = 0   T   T   T   T   T        i = 0   .   .   .   .   T        i = 0   .   .   .   .   *
+> i = 1   T   T   T   T   T        i = 1   .   .   .   T   T        i = 1   .   .   .   *   *
+> i = 2   T   T   T   .   .        i = 2   .   .   T   T   T        i = 2   .   .   *   .   .
+> i = 3   T   T   .   .   .        i = 3   T   T   T   T   T        i = 3   *   *   .   .   .
+> i = 4   T   .   .   .   .        i = 4   T   T   T   T   T        i = 4   *   .   .   .   .
+> ```
+>
+> `*` wale 7 = Example 1 ka jawab.
+>
+> </details>
+
+**CODE**
+```cpp
+vector<vector<int>> dirs = {{1, 0}, {-1, 0}, {0, -1}, {0, 1}};
+void DFS(vector<vector<int>> &heights, int row, int col, int prevCellVal, vector<vector<bool>> &vis)
+{
+    if (row < 0 || row >= heights.size() || col < 0 || col >= heights[0].size())
+    {
+        return;
+    }
+
+    if (prevCellVal > heights[row][col] || vis[row][col])     // ★ ulta: padosi chhota = paani wahan se mere pe nahi aata
+    {
+        return;
+    }
+
+    vis[row][col] = true;
+    for (auto &it : dirs)
+    {
+        int newRow = row + it[0];
+        int newCol = col + it[1];
+
+        DFS(heights, newRow, newCol, heights[row][col], vis);   // ★ ab prev = meri height
+    }
+}
+
+vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
+{
+    int m = heights.size();
+    int n = heights[0].size();
+
+    vector<vector<int>> ans;
+
+    vector<vector<bool>> pacificVisited(m, vector<bool>(n, false));
+    vector<vector<bool>> atlanticVisited(m, vector<bool>(n, false));
+
+    for (int j = 0; j < n; j++)
+    {
+        DFS(heights, 0, j, INT_MIN, pacificVisited);           // first row -> PACIFIC
+        DFS(heights, m - 1, j, INT_MIN, atlanticVisited);      // last row  -> ATLANTIC
+    }
+
+    for (int i = 0; i < m; i++)
+    {
+        DFS(heights, i, 0, INT_MIN, pacificVisited);           // first col -> PACIFIC
+        DFS(heights, i, n - 1, INT_MIN, atlanticVisited);      // last col  -> ATLANTIC
+    }
+
+    for (int i = 0; i < m; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            if (pacificVisited[i][j] && atlanticVisited[i][j])
+            {
+                ans.push_back({i, j});
+            }
+        }
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-1020 Number of Enclaves
+
+<br>
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: BOUNDARY SE ULTA DFS  ────────────</b></p>
+
+<br>
+<br>
+<br>
+<br>
 
 <br>
 
