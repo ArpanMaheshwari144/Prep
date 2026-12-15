@@ -1807,10 +1807,17 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (t = `"ABC"`)
+> **MIK ki video wala board yaad kar** ([Minimum Window Substring, codestorywithMIK](https://www.youtube.com/watch?v=3Bp3OVD1EGc)): upar `s` ki patti, uspe `i` aur `j` ke teer, side me `t = "ABC" <- CountRequired` gol ghere me, kone me MAP ki table jo har kadam pe badalti. "j safar pe nikla", "i rescue pe aaya", "j bhaiya, bacha-khucha dhoondh ke lao".
+>
+> **▸ COPY PE LIKH**
 >
 > ```
-> s :  A D O B E C O D E B A N C
+> s:  0 1 2 3 4 5 6 7 8 9 10 11 12
+>     A D O B E C O D E B A  N  C          t = "ABC"
+>
+> Patti ke neeche do cheezein bana (MIK jaisi):
+>   1. kone me MAP ki table: t ke har character ki ginti
+>   2. side me gol ghera: CountRequired = ?  (t me kitne character chahiye)
 > ```
 >
 > **▸ AANKH SE DEKH**
@@ -1819,12 +1826,22 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 > "BANC"   ("ADOBEC" me bhi teeno, par lambai 6)
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (t ka kya abhi CHAHIYE)
+> **▸ CODE KI TARAH CHAL** (copy pe, ek-ek character)
 >
 > ```
-> j = 0   A   chahiye: B, C
-> j = 3   B   chahiye: C            (D, O beech me aaye, t me hain hi nahi)
-> j = 5   C   kuch nahi chahiye     "ADOBEC" lambai 6 -> left se A nikla, A phir chahiye
+> KADAM 1 - j ko safar pe bhej (j = 0 se)
+>   Har character pe copy pe do kaam:
+>     (a) "kya ye CHAHIYE?"  map me > 0 hai?  haan -> gol ghere me kya karega?
+>     (b) map me iski ginti kya karega? (D, O jaisa naya aaye to table me naya khaana bana)
+>   Jaise hi gol ghera 0 ho -> RUK. Window pe dabba bana, lambai likh.
+>
+> KADAM 2 - i ko rescue pe bhej (window chhoti karo)
+>   Lambai likh, phir jo character bahar gaya uski ginti map me badal.
+>   Kab gol ghera phir badhega? Wahin i ko rok.
+>
+> KADAM 3 - j ko phir bhej ("jo chhoota, dhoondh ke la")
+>   Phir KADAM 1, phir KADAM 2... jab tak j patti ke bahar na nikle.
+>   Har baar lambai + start index likhte chal. Sabse chhoti kaunsi?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
@@ -1836,6 +1853,77 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 > - **ek map me t ki ginti + `count = t.size()`:** aaya `--`, gaya `++` (MIRROR).
 > - **`mp[s[j]]--` if ke BAHAR:** D, O bhi minus me jaate, isliye nikalte waqt kabhi "chahiye" nahi bante.
 > - **`while (count == 0)`:** pehle lambai likho, phir nikaalo. Koi window na bani to `""`.
+> - **start index yaad rakho, substr sirf ANT me ek baar** (MIK: beech me baar-baar substr = slow).
+>
+> Pehle yahan ye teen line thi (t ka kya abhi CHAHIYE):
+> ```
+> j = 0   A   chahiye: B, C
+> j = 3   B   chahiye: C            (D, O beech me aaye, t me hain hi nahi)
+> j = 5   C   kuch nahi chahiye     "ADOBEC" lambai 6 -> left se A nikla, A phir chahiye
+> ```
+>
+> </details>
+>
+> <details><summary>MIK ki video wali POORI kahani (copy wala dry run ke baad khol)</summary>
+>
+> ```
+> PEHLE DO NIYAM (bas yahi poora code hai)
+>
+>   j ka kaam (dhoondhna):  har character se poochho, "kya tum humein CHAHIYE?"
+>                           map me > 0 hai  ->  haan, chahiye tha  ->  CountRequired--
+>                           aur har haal me us character ki ginti --
+>                           (D, O jaise faltu bhi minus me jaate: -1 matlab "nahi chahiye")
+>
+>   i ka kaam (rescue):     CountRequired = 0 hote hi window mil gayi -> lambai likho
+>                           jo nikla uski ginti ++
+>                           > 0 ho gayi = "arre, ye to chahiye tha!" -> CountRequired++, i ruk jaata
+>
+> BOARD:   0 1 2 3 4 5 6 7 8 9 10 11 12
+>      s = A D O B E C O D E B A  N  C        t = "ABC"   CountRequired = (3)
+>
+> Map shuru:   A:1  B:1  C:1
+>
+> SCENE 1 - j safar pe nikla
+>   j=0  A  chahiye?  haan   A:1->0    CountRequired = 2
+>   j=1  D  chahiye?  nahi   D:0->-1
+>   j=2  O  chahiye?  nahi   O:0->-1
+>   j=3  B  chahiye?  haan   B:1->0    CountRequired = 1
+>   j=4  E  chahiye?  nahi   E:0->-1
+>   j=5  C  chahiye?  haan   C:1->0    CountRequired = 0   <- window mil gayi!
+>
+> SCENE 2 - i rescue pe aaya
+>   window 0..5 "ADOBEC" = 6   (sabse chhota abhi, start 0)
+>   i=0  A nikla   A:0->1   > 0 ho gaya = "ye to chahiye tha!"   CountRequired = 1
+>   i ruk gaya. "j bhaiya, aage jao, A dhoondh ke lao."
+>
+> SCENE 3 - j phir nikla
+>   j=6  O  nahi   O:-1->-2
+>   j=7  D  nahi   D:-1->-2
+>   j=8  E  nahi   E:-1->-2
+>   j=9  B  nahi   B:0->-1      (B to pehle se window me hai, ye extra)
+>   j=10 A  haan   A:1->0     CountRequired = 0   <- window mil gayi!
+>
+> SCENE 4 - i rescue pe aaya
+>   window 1..10 = 10    i=1  D nikla  D:-2->-1   faltu tha, chalo aage
+>   window 2..10 =  9    i=2  O nikla  O:-2->-1   faltu tha
+>   window 3..10 =  8    i=3  B nikla  B:-1->0    0 hi hua, > 0 nahi (doosra B abhi andar hai)
+>   window 4..10 =  7    i=4  E nikla  E:-2->-1   faltu tha
+>   window 5..10 =  6    i=5  C nikla  C:0->1     > 0 = "ye to chahiye tha!"   CountRequired = 1
+>   6 se chhota nahi mila. i ruk gaya. "j bhaiya, C dhoondh ke lao."
+>
+> SCENE 5 - j phir nikla
+>   j=11 N  nahi   N:0->-1
+>   j=12 C  haan   C:1->0     CountRequired = 0   <- window mil gayi!
+>
+> SCENE 6 - i rescue pe aaya
+>   window 6..12 "ODEBANC" = 7   i=6  O nikla  O:-1->0
+>   window 7..12 "DEBANC"  = 6   i=7  D nikla  D:-1->0
+>   window 8..12 "EBANC"   = 5   NAYA CHHOTA, start 8    i=8  E nikla  E:-1->0
+>   window 9..12 "BANC"    = 4   NAYA CHHOTA, start 9    i=9  B nikla  B:0->1  "chahiye tha!"  CountRequired = 1
+>   "j bhaiya, aage jao"... j bahar = safar khatam.
+>
+> JAWAB:  start 9, lambai 4  ->  s.substr(9, 4) = "BANC"
+> ```
 >
 > </details>
 >
