@@ -2247,8 +2247,14 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 > </details>
 
 > [!IMPORTANT]
-> **kyun SAFE:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakki khadi hai,
+> **Sawaal:** do pointer me har kadam pe sirf EK taraf ka paani gin ke aage badh jaate hain, doosri taraf poori
+> dekhi bhi nahi. Ye SAFE kyun hai, galat jawab kyun nahi aata?
+>
+> **Jawab:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakki khadi hai,
 > to had isi chhoti taraf ke max se tay hoti.
+>
+> e.g. leftMax = 2, rightMax = 3: left wale bar pe paani = 2 - height. Right me beech me kuch bhi ho, kam se kam
+> 3 ki deewar to hai hi, to had 2 hi rahegi.
 >
 > **★ MILNE KI JAGAH:** dono pointer jahan milte, wo cell kabhi process nahi hota. Deewar dekh ke chalne se
 > badi deewar apni jagah rukti -> dono SABSE UNCHI deewar pe milte, jahan paani hota hi nahi.
