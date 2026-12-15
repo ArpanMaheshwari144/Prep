@@ -1,6 +1,7 @@
 # HLD NAAM KI LIST
 
 > Arpan bhai, kahani tujhe aati hai. Ye page sirf NAAM ke liye hai: scene dekh ke muh se seedha naam nikle.
+> Har naam: **Sawaal** (jo poochha tha) -> **Tera jawab** (tere shabd) -> **Iska naam**. Pehle sawaal padh, khud bol, phir neeche milao.
 > Har naam ke saath tere hi notes ki line, aur link pe ek click me wahi line khulti hai.
 > Roz HLD slot me 2-3 naam ki practice, jo naam aaye wo yahan judta jaata hai.
 
@@ -8,8 +9,10 @@
 
 ### CACHE (Redis / app ke andar local cache)
 
-- **Kab bolna:** wahi data baar-baar padha ja raha, DB haanf raha, data kam badalta hai.
-- **Teri kahani:** parchi. Ek baar DB (bada register) se padho, phir sabko parchi se do.
+- **Sawaal (15-Dec):** ek app ka "today's offers" page ek second me lakhon log kholte hain. Har baar wahi data DB se padhna pad raha hai, aur DB haanf raha hai. Data din me ek-do baar hi badalta hai. Beech me kya lagayega?
+- **Tera jawab:** parchi laga dunga. Baar-baar office (DB) nahi jaunga, ek parchi pe likh ke rakh lunga aur sabko wahi data deta rahunga.
+- **Iska naam:** CACHE (Redis, ya app ke andar local cache).
+- **Notes ki kahani:** parchi. Ek baar DB (bada register) se padho, phir sabko parchi se do.
 - **Tere notes:**
   - [URL kadam 3: "chhota register pehle (cache, Redis)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L24)
 
@@ -17,9 +20,11 @@
 
 ### CIRCUIT BREAKER (OPEN / HALF-OPEN / CLOSED)
 
-- **Kab bolna:** bahar ki service (bank, PSP, SMS company) down hai, har call latak ke fail, tere thread phase, baaki kaam bhi atka.
-- **Teri kahani:** 3-4 baar fail -> us pe call band (OPEN). Beech-beech me "tu theek hai?" (HALF-OPEN). Chal gaya to wapas normal (CLOSED).
+- **Sawaal (15-Dec):** teri payment service bahar ke bank ka API call karti hai. Bank down hai, to har call 30 second latak ke fail ho rahi hai. Saare thread usi intezaar me phase hain, aur baaki kaam (order dekhna, profile) bhi atak gaye. Kya karega, aur us tareeke ka naam kya hai?
+- **Tera jawab:** uske intezaar me nahi baithunga, baar-baar call nahi karunga. 5-6 baar fail (threshold) hua to us pe call band, baaki service apna kaam karti rahe. Thodi der baad dekho, kaam kar raha hai to wapas chalu. (Naam bhoola, "backoff / jitter" bola tha.)
+- **Iska naam:** CIRCUIT BREAKER. Call band = OPEN, "tu theek hai?" wali ek-do call = HALF-OPEN, wapas normal = CLOSED.
 - **Backoff / jitter se farak:** backoff + jitter = retry ke beech kitna ruko (1s, 2s, 4s + thoda random). Circuit breaker = call hi band.
+- **Notes ki kahani:** 3-4 baar fail -> us pe call band (OPEN). Beech-beech me "tu theek hai?" (HALF-OPEN). Chal gaya to wapas normal (CLOSED).
 - **Tere notes:**
   - [Notification: "2-3 baar fail to traffic backup se", "tu theek hai?"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L227)
   - [Payment: "PSP 3-4 baar chup to dead mark"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L260)
@@ -31,9 +36,10 @@
 
 ### FAIL-OPEN / FAIL-CLOSED
 
-- **Kab bolna:** jis dabbe se faisla hota tha (rate limiter ka Redis, scan) wahi gir gaya.
-- **FAIL-OPEN** = request jaane do (feed, signup). **FAIL-CLOSED** = request roko (OTP, payment, scan se pehle download).
-- **Teri kahani:** club ka bodyguard: VIP ko mat roko, aira-gaira ko roko. Redis gira to har gateway apni kachchi ginti se had lagaye (had / N).
+- **Sawaal (15-Dec):** tera rate limiter har request pe Redis me count check karta hai. Ek din Redis gir gaya, count padh hi nahi sakte. Ab aane wali request ko jaane dega ya rokega? Dono faislon ke naam kya hain, aur kab kaunsa?
+- **Tera jawab:** payment aur OTP pe band karna padega (OTP pe chor dhadadhad bhejega), baaki (signup, feed) ko jaane do.
+- **Iska naam:** FAIL-OPEN = request jaane do (feed, signup). FAIL-CLOSED = request roko (OTP, payment, scan se pehle download).
+- **Notes ki kahani:** club ka bodyguard: VIP ko mat roko, aira-gaira ko roko. Redis gira to har gateway apni kachchi ginti se had lagaye (had / N).
 - **Tere notes:**
   - [Rate limiter: "guard ka Redis gira, dono khule, bouncer 5-5"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L234)
   - [URL: "copy bhi giri to fail open, sab DB se"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L174)
@@ -43,8 +49,9 @@
 
 ### IDEMPOTENCY KEY
 
-- **Kab bolna:** wahi request dobara aa sakti hai (net gaya, app ne retry kiya, user ne do baar dabaya) aur kaam do baar nahi hona chahiye (paisa, order, SMS).
-- **Teri kahani:** pehli request ke saath ek ID ("arpan123"). Wahi ID dobara aayi = ye pehle ho chuka, dobara mat karo.
+- **Sawaal (15-Dec):** user ne "Pay Rs 500" dabaya. Request server tak gayi, paisa kat bhi gaya, par jawab aate waqt user ka net chala gaya. App ko jawab nahi mila, to app ne wahi request dobara bhej di. Rs 500 do baar na kate: server ko kaise pata chalega ki ye wahi purani request hai? Naam kya?
+- **Tera jawab:** pehli baar payment ke saath ek ID rakh lenge ("arpan123"). Net gaya, retry hua, ya user ne dhadadhad do baar dabaya, wahi ID dobara aayi = ye pehle process ho chuka, dobara nahi karna.
+- **Iska naam:** IDEMPOTENCY KEY.
 - **Tere notes:**
   - [Payment: "Pay do baar dabaya, phone ki key, server reject"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L203)
   - [Stock: "chaabi ka taala, wahi chaabi dobara = nikal"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md?plain=1#L143)
@@ -55,8 +62,9 @@
 
 ### LOAD SHEDDING
 
-- **Kab bolna:** poora server hi bhar gaya (sale, bheed), naya server aane me waqt, sab ek saath dheema na pade.
-- **Teri kahani:** zaroori ko jaane do (login, payment, order), kam zaroori ko abhi roko (recommendation, analytics click).
-- **Rate limiter se farak:** rate limiter = ek-ek user ki had (ek bande ki minute me 5). Load shedding = server bhara, hum tay karte kaunsa kaam abhi phenko.
+- **Sawaal (15-Dec):** big sale ka din, server poora bhar gaya. Request aa rahi: login, payment / order, "aapke liye recommended", analytics click. Naya server 5-10 min me aayega. Tab tak sab dheema na pade, kya karega?
+- **Tera jawab:** login, payment, order ko jaane do; recommended list aur analytics click ko abhi roko.
+- **Iska naam:** LOAD SHEDDING.
+- **Rate limiter se farak:** rate limiter = ek-ek user ki had (ek bande ki minute me 5). Load shedding = server bhara, hum tay karte kaunsa kaam abhi phenko. (Tune pehle "rate limiter" bola tha, isliye ye line.)
 - **Tere notes:**
   - [Rate limiter: "server hi bhar gaya, kam zaroori pehle hatao"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L323)
