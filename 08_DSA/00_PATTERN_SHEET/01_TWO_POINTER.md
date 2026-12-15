@@ -2420,6 +2420,15 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 > a, a, a (3)  +  "aa", "aa" (2)  +  "aaa" (1)  =  6
 > ```
 >
+> **▸ VIDEO WALI TASVEER** (MIK, "aaaa", index 0-3)
+>
+> ```
+> odd  (beech me EK):   a  a [a] a       i = beech     -> solve(i, i)
+> even (beech me DO):   a [a  a] a       i, j = beech  -> solve(i, i + 1)
+>
+> dono me:   <- i      j ->     (jab tak dono same, bahar phailo)
+> ```
+>
 > **▸ CODE KI TARAH CHAL** (har index ko beech maan ke dono taraf phail)
 >
 > ```
