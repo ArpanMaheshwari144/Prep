@@ -1556,23 +1556,35 @@ upar KOKO ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (Striver wala)
+> **▸ COPY PE LIKH** (Striver BS-17 ka board)
 >
 > ```
 > stalls = [0,3,4,7,10,9], k = 4
+> line pe kram se:   0    3    4    7    9    10
 > ```
 >
-> **▸ AANKH SE DEKH**
+> **▸ AANKH SE DEKH** (4 gaayein bithane ke kai tareeke; har tareeke me PAAS-PAAS wali gaayon ki doori dekho, unme SABSE KAM)
 >
 > ```
+>            0    3    4    7    9    10
+> tareeka 1: C1   C2   C3   C4                 dooriyan 3, 1, 3   -> sabse kam 1
+> tareeka 2: C1        C2        C3   C4       dooriyan 4, 5, 1   -> sabse kam 1
+> tareeka 3: C1        C2   C3        C4       dooriyan 4, 3, 3   -> sabse kam 3
+>
+> 1, 1, 3 me sabse BADA = 3   ->  jawab 3
+> ```
+> Sabse kam doori hamesha PAAS-PAAS wali gaayon me hi hogi, door wali me nahi. Isliye pehle line pe kram se (sort).
+>
+> **▸ CODE KI TARAH CHAL** (Striver: ek doori maan lo, C1 hamesha pehle stall pe, agli gaay tab jab doori >= utni)
+>
+> ```
+> doori 1:  C1=0  C2=3  C3=4  C4=7          -> 4 baithi   HAAN
+> doori 2:  C1=0  C2=3  (4 nahi, 1)  C3=7  C4=9   -> HAAN
+> doori 3:  C1=0  C2=3  C3=7  C4=10         -> HAAN
+> doori 4:  C1=0  (3 nahi)  C2=4  (7 nahi)  C3=9  (10 nahi)   -> sirf 3   nahi
+>
 > doori:  1     2     3   |   4     5   ...
->        HAAN  HAAN  HAAN |  nahi  nahi        -> AAKHRI HAAN chahiye = 3
-> ```
->
-> **▸ CODE KI TARAH CHAL** (pehle stalls ko dekh, phir mid = 4 pe gaayein bitha)
->
-> ```
-> mid = 4:  pehli gaay ...  agli tab jab doori >= 4  ->  kitni baithi?
+>        HAAN  HAAN  HAAN |  nahi  nahi     4 pe nahi baithi to 5, 6 pe bhi nahi  ->  AAKHRI HAAN = 3
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
