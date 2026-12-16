@@ -33,8 +33,29 @@ using namespace std;
 
 vector<int> replacements(vector<int> strength)
 {
-    // yahan likh
-    return {};
+    vector<int> ans;
+
+    for (int i = 0; i < strength.size(); i++)
+    {
+        int bestVal = 0;
+        int bestDiff = -1;
+        for (int j = 0; j < strength.size(); j++)
+        {
+            if (j == i)
+                continue;
+            if (strength[j] <= 3 * strength[i])
+            {
+                int diff = abs(strength[j] - strength[i]);
+                if (diff > bestDiff || (diff == bestDiff && strength[j] > bestVal))
+                {
+                    bestDiff = diff;
+                    bestVal = strength[j];
+                }
+            }
+        }
+        ans.push_back(bestVal);
+    }
+    return ans;
 }
 
 int passed = 0, total = 0;
