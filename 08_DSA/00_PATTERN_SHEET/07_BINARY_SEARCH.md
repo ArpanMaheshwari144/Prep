@@ -1039,7 +1039,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BS ON ANSWER  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Koko Eating Bananas (LC-875) -> Capacity To Ship Packages Within D Days (LC-1011) -> Split Array Largest Sum (LC-410).**
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Koko Eating Bananas (LC-875) -> Capacity To Ship Packages Within D Days (LC-1011) -> Split Array Largest Sum (LC-410) -> Aggressive Cows (GFG / SPOJ).**
 >
 > Dhaancha (teeno me DITTO same, tera hi code): JAWAB pe BS. Chal gaya to aur CHHOTA dhoondho (left).
 > ```
@@ -1080,9 +1080,23 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >                 sum = nums[i];                     (naya tukda isi se shuru)
 >             }
 >             return count <= k;
+>
+>
+> Aggressive Cows (GFG / SPOJ)                       <- ULTA: yahan SABSE BADA chahiye (min doori ko MAX)
+>     pehle sort(stalls)
+>     low = 1,   high = sabse badi jagah
+>     if (solve(mid)) { ans = mid; low = mid + 1; }   (chal gaya -> aur BADA try, right)
+>     else high = mid - 1;
+>     solve:  if (nums[i] - lastPos >= mid) {        (itni doori pe agli gaay)
+>                 count++;
+>                 if (count == k)
+>                     return true;
+>                 lastPos = nums[i];
+>             }
+>             return false;
 > ```
 >
-> Yaad aaya? Koko me `low = 1` par Ship / Split me `low = sabse bada` kyun?
+> Yaad aaya? Koko me `low = 1` par Ship / Split me `low = sabse bada` kyun? Aur Cows me `high = mid - 1` ki jagah `low = mid + 1` kyun?
 
 > [!TIP]
 > **Arpan bhai, RUK. BS KYUN LAGTA (koko se):** piles = [3,6,7,11], h = 8  ->  jawab 4
@@ -1489,6 +1503,135 @@ int splitArray(vector<int> &nums, int k) {
 ```
 
 **Milte-julte (mann ho to):** GFG Allocate Minimum Pages (Book Allocation) · GFG Painter's Partition
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+### ▸ AGGRESSIVE COWS (GFG / SPOJ AGGRCOW)
+
+**SAWAAL**
+
+n stall ek line pe, stalls[i] = jagah (sorted NAHI diye). k gaayein, har gaay alag stall me.
+Aisa rakho ki kisi bhi do gaayon ke beech ki SABSE KAM doori jitni ho sake utni BADI ho. Wo doori lautao.
+
+**Example 1** (Striver BS-17 wala)
+```
+Input:  stalls = [0,3,4,7,10,9], k = 4
+Output: 3
+Kyun:   sort: 0 3 4 7 9 10. 0, 3, 7, 10 pe rakho: dooriyan 3, 4, 3 -> sabse kam 3.
+        doori 4 rakhni ho: 0, 4, 9 -> sirf 3 gaay bachi. Isliye 3.
+```
+
+**Example 2**
+```
+Input:  stalls = [1,2,4,8,9], k = 3
+Output: 3
+Kyun:   1, 4, 8 pe: dooriyan 3, 4 -> sabse kam 3.
+```
+
+**Example 3**
+```
+Input:  stalls = [4,2,1,3,6], k = 2
+Output: 5
+Kyun:   do hi gaay: 1 aur 6.
+```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar KOKO ka bhai.
+- Koko me "kam se kam" speed chahiye thi. Yahan "sabse kam doori" ko kya karna hai: chhota ya bada?
+- doori 3 se gaayein baith gayi, to 2 se baithengi? 4 se nahi baithi, to 5 se? Line kis taraf HAAN hai?
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (Striver wala)
+>
+> ```
+> stalls = [0,3,4,7,10,9], k = 4
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> doori:  1     2     3   |   4     5   ...
+>        HAAN  HAAN  HAAN |  nahi  nahi        -> AAKHRI HAAN chahiye = 3
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (pehle stalls ko dekh, phir mid = 4 pe gaayein bitha)
+>
+> ```
+> mid = 4:  pehli gaay ...  agli tab jab doori >= 4  ->  kitni baithi?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Stalls jaise diye waise hi gaayein bithaogi to kya galat hoga?
+> 2. HAAN mila to aur bada try karoge ya chhota? `low` khiskega ya `high`?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **pehle sort:** jagahein ulti-seedhi hain, line pe kram se bithana hai.
+> - **HAAN -> `ans = mid; low = mid + 1;`** Koko ka ULTA: wahan sabse chhota, yahan sabse bada.
+> - **solve:** pehli gaay `nums[0]` pe, agli tab jab `nums[i] - lastPos >= mid`, `count >= k` to HAAN.
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN / SAAR:** "sabse kam (min) ko sabse bada (max) karo" = BS on answer, bas disha ULTI (HAAN pe right). Koko + 2 badlaav: sort, aur `low = mid + 1`. (Arpan 16-Dec: "solve alag tha, baaki poora Koko".)
+
+**CODE**
+```cpp
+bool solve(vector<int> &nums, int k, int mid)
+{
+    int lastPos = nums[0], count = 1;
+    for (int i = 1; i < nums.size(); i++)
+    {
+        if (nums[i] - lastPos >= mid)       // ★ itni doori pe agli gaay
+        {
+            count++;
+            if (count == k)
+            {
+                return true;
+            }
+            lastPos = nums[i];
+        }
+    }
+    return false;
+}
+
+int aggressiveCows(vector<int> stalls, int k)
+{
+    sort(begin(stalls), end(stalls));       // ★ pehle sort
+    int low = 1;
+    int high = *max_element(begin(stalls), end(stalls));
+    int ans = -1;
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+        if (solve(stalls, k, mid))
+        {
+            ans = mid;
+            low = mid + 1;                  // ★ HAAN -> aur BADA (Koko ka ulta)
+        }
+        else
+            high = mid - 1;
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-1552 Magnetic Force Between Two Balls (yahi sawaal)
 
 **ISI FAMILY KE AUR (kahani alag, shell wahi):**
 
