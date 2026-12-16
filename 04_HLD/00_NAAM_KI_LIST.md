@@ -68,3 +68,55 @@
 - **Rate limiter se farak:** rate limiter = ek-ek user ki had (ek bande ki minute me 5). Load shedding = server bhara, hum tay karte kaunsa kaam abhi phenko. (Tune pehle "rate limiter" bola tha, isliye ye line.)
 - **Tere notes:**
   - [Rate limiter: "server hi bhar gaya, kam zaroori pehle hatao"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L323)
+
+<br>
+
+### DLQ (DEAD LETTER QUEUE)
+
+- **Sawaal (16-Dec):** Kafka se order ke message aa rahe, worker ek-ek utha ke SMS bhejta. Ek message ka phone number kharab, 3 retry, teeno fail, peeche hazaaron achhe message ruke. Us ek ke saath kya, taaki line chale aur wo kho bhi na jaaye?
+- **Tera jawab:** seedha naam, "dead letter".
+- **Iska naam:** DLQ (Dead Letter Queue).
+- **Tere notes:**
+  - [Notification: "galat number = DLQ"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L52)
+
+<br>
+
+### OUTBOX
+
+- **Sawaal (16-Dec):** order DB me save hua, Kafka pe event jaane se theek pehle server gira. Order DB me pada, kisi ko khabar nahi. Aisa kya ki DB me likha to event bhi pakka jaaye?
+- **Tera jawab:** DB me hi status rakh lo, `sent = false`. Kafka pe chala gaya to `sent = true`. Jab tak false hai, pata hai abhi nahi gaya. Dobara gaya to consumer idempotent hai, ek hi baar chalega.
+- **Iska naam:** OUTBOX pattern.
+- **Tere notes:**
+  - [Notification: "vasiyat: order ke saath hi likh de"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L130)
+
+<br>
+
+### CONSISTENT HASHING
+
+- **Sawaal (16-Dec):** cache me 4 Redis, key ka server `hash(key) % 4`. 5va joda, `% 5` hua, lagbhag har key ka server badla, saari bheed DB pe. Naya server jude to sirf thodi keys hilein, kaise?
+- **Tera jawab:** gol dabbe me khada kar do. Insaanon ki gol zanjeer, naya aadmi beech me aaye to sirf aas-paas ke do hilte, poori zanjeer nahi.
+- **Iska naam:** CONSISTENT HASHING.
+- **Tere notes:**
+  - [URL: "10vi almari, mod se sab badle, gol chakkar"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L259)
+
+<br>
+
+### QUORUM
+
+- **Sawaal (16-Dec):** data 3 server pe copy. Photo badli, "ho gaya" ek server ke confirm pe. Turant padhna doosre server se, purani photo dikhi. Har baar teeno ka intezaar kiye bina nayi photo kaise?
+- **Tera jawab:** `W + R > N`, naam quorum.
+- **Iska naam:** QUORUM (`W + R > N`, jaise 3 me 2 pe likho, 2 se padho).
+- **Tere notes:**
+  - [URL: "do me likho, do se padho"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L40)
+  - [Twitter: "mast DP gaayab, do pe likho do se padho"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L79)
+
+<br>
+
+### EXPONENTIAL BACKOFF + JITTER
+
+- **Sawaal (16-Dec):** bahar ka payment provider 30 sec gira. 10,000 request fail, sab har 1 sec pe ek saath retry. Provider uthte hi 10,000 ek saath girti, wo phir gir jaata. Retry ka kya tareeka?
+- **Tera jawab:** dheere-dheere, jaise sote bande ko uthate: pehle halka dhakka, phir ruk ke, phir zor se (1, 2, 4 sec). Aur sab ek saath hamla na karein.
+- **Iska naam:** EXPONENTIAL BACKOFF (gap badhte jaana) + JITTER (sab ek saath na toot padein).
+- **Do alag tukde:** backoff = EK request ka intezaar badhta (1, 2, 4). Jitter = har request ke intezaar me thoda RANDOM aage-peeche, taaki 10,000 alag-alag pal pe pahunchein. Saath lagte hain, isliye naam saath bolte.
+- **Tere notes:**
+  - [Notification: "1, 2, 5 sec, aur thoda aage-peeche (6, 5)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L253)
