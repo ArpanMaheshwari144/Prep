@@ -6,9 +6,13 @@ Isme koi pattern nahi hota. Jeet = shart sahi padhna + chhupa niyam pakadna.
 
 ## Pehchaan: simulation hai ya chhupa DSA? (16-Dec, Telstra se seekha)
 
-1. **Constraints sabse pehle.** n chhota (~1000) = do loop chalenge, seedha simulation. n bada (10^5+) = do loop (10^10) nahi chalega, andar pattern chhupa hai.
-2. **Jawab ki shakal.** BS on answer tabhi jab poora sawaal EK number maange (sabse kam / sabse zyada) aur seedhi line ho (X chala to X+1 bhi). Har element ka alag jawab = BS on answer nahi.
-3. **Niyam ki lambi list** (3 guna, barabar pe bada, koi nahi to 0) = niyam sahi padhna zaroori. Par constraints bade hon to niyam ke neeche pattern bhi hai.
+> motu bhai (16-Dec shaam): "DSA me do hi tarah ke sawaal: pattern aata hai to turant daalo; nahi aata to BRUTE. Constraints tab dekho jab brute haath me ho, uske bina constraints kuch nahi karte, ulta uljhaate."
+
+1. **Pehle sirf teen cheez: shart, input, output.** Poora sawaal padh ke darna nahi.
+2. **Pattern nahi aaya -> brute** (00_SHURUAAT/02_BRUTE.md ke teen sawaal: ek cheez ya order? kaunsa khaana? X, Y, shart). Ek chhote input pe dry run.
+3. **Brute ke BAAD constraints.** n chhota (~1000) = brute kaafi. n bada (10^5+) = do loop (10^10) nahi chalega -> brute ko dekho, baar-baar SAME kya (soldiers: jeetne wala hamesha kinare pe) -> pattern.
+4. **Jawab ki shakal.** BS on answer tabhi jab poora sawaal EK number maange (sabse kam / sabse zyada) aur seedhi line ho (X chala to X+1 bhi). Har element ka alag jawab = BS on answer nahi.
+5. **Niyam ki lambi list** (3 guna, barabar pe bada, koi nahi to 0) = niyam sahi padhna zaroori. Par constraints bade hon to niyam ke neeche pattern bhi hai.
 
 Telstra ka soldiers sawaal: upar se niyam ki list, par n = 10^5. Isliye 02 wala file.
 
