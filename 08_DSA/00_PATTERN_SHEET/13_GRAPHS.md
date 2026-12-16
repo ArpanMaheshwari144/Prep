@@ -2627,14 +2627,30 @@ upar DIJKSTRA ka bhai.
 > **▸ COPY PE LIKH** (MIK video jaisa: 2D plane pe points plot karo, har point ko index ka naam do = node)
 >
 > ```
-> 0 = (0,0)   1 = (2,2)   2 = (3,10)   3 = (5,2)   4 = (7,0)
+> points = [[0,0],[2,2],[3,10],[5,2],[7,0]]
+>
+>   y
+>  10 |          2 (3,10)
+>     |
+>     |
+>   2 |      1 (2,2)          3 (5,2)
+>   0 |  0 (0,0)                       4 (7,0)
+>     +------------------------------------------ x
+>
+> edge ka weight = |x1 - x2| + |y1 - y2|   (sawaal ne diya)
+>   0-1 = |2-0| + |2-0|  = 2 + 2 = 4
+>   1-3 = |5-2| + |2-2|  = 3 + 0 = 3
+>   1-2 = |3-2| + |10-2| = 1 + 8 = 9
+>   3-4 = |7-5| + |0-2|  = 2 + 2 = 4
+>   2-3 = |5-3| + |2-10| = 2 + 8 = 10
+>   0-3 = |5-0| + |2-0|  = 5 + 2 = 7
 > ```
 >
 > **▸ AANKH SE DEKH** (jodne ke bahut tareeke, sab "connected", par keemat alag)
 >
 > ```
-> ek tareeka:     4 + 9 + 10 + 4 + 7 = 34    (sab jude, par mehenga)
-> doosra tareeka: 0-1 = 4, 1-3 = 3, 1-2 = 9, 3-4 = 4  ->  4 + 3 + 9 + 4 = 20   (isse sasta nahi)
+> ek tareeka:     0-1, 1-2, 2-3, 3-4, 0-3  =  4 + 9 + 10 + 4 + 7 = 34   (sab jude, par mehenga)
+> doosra tareeka: 0-1, 1-3, 1-2, 3-4       =  4 + 3 + 9 + 4      = 20   (isse sasta nahi)
 >
 > "sab connected + kul weight MINIMUM" = MST  ->  Prim
 > ```
