@@ -1,12 +1,19 @@
 // ============================================================
-// SIMULATION SAWAAL: PEHLE YE (README.md ke kadam)
-//   1. Sawaal 2 baar padho, har SHART copy pe alag line me likho
-//   2. Sample haath se copy pe chalao, jawab milao
-//   3. Chhupe niyam likho: barabar (tie) pe kya? koi na mile to kya? khud ko gin sakte?
-//   4. Seedha loop / simulation likho, chalaak tareeka nahi
-//   5. Fail test ka input dekh ke wahi chhupa niyam pakdo
+// PEHLE YE (motu bhai ka kram, README):
+//   1. Sirf teen cheez: SHART, INPUT, OUTPUT. Poora padh ke darna nahi.
+//   2. Pattern nahi aaya -> BRUTE (00_SHURUAAT/02_BRUTE.md):
+//        a. ek cheez chunni ya poora order?
+//        b. kaunsa khaana? (ek banda / ek jodi / ek tukda)
+//        c. X kaun, Y kaun, X aur Y ke beech shart kya?
+//   3. Chhote input pe copy pe dry run.
+//   4. Brute ke BAAD constraints.
 // ============================================================
-// STRENGTH OF SOLDIERS   (asli OA: TELSTRA iMocha, 16-Dec)
+// COPY PE (code se PEHLE, chat me):
+//   a. ek cheez ya order :
+//   b. khaana            :
+//   c. X / Y / shart     :
+// ============================================================
+// STRENGTH OF SOLDIERS  REDO_1  (BRUTE, khud se; asli OA: TELSTRA iMocha, 16-Dec)
 // ============================================================
 // N soldiers hain, har ek ki strength di hai.
 // Har soldier ke liye ek REPLACEMENT chunna hai:
@@ -17,14 +24,8 @@
 //   5. Koi valid na mile to us soldier ke liye 0.
 // Har soldier ke replacement ki strength lautao, original order me.
 //
-// Example 1:  18 7 9 2   ->   2 18 18 0
-//   18: limit 54, sab chalenge, sabse bada farak 2 se (16)    -> 2
-//    7: limit 21, 18 se farak 11 sabse bada                   -> 18
-//    9: limit 27, 18 se farak 9                               -> 18
-//    2: limit 6, 7 / 9 / 18 sab bade, koi nahi                -> 0
-//
+// Example 1:  18 7 9 2    ->   2 18 18 0
 // Example 2:  1 2 3 4 5   ->   3 5 5 1 1
-//    3: limit 9, 1 se farak 2, 5 se farak 2, barabar -> bada  -> 5
 //
 // Tests (neeche main() me, khud PASS/FAIL batayega): 9
 // ============================================================
@@ -34,26 +35,23 @@ using namespace std;
 vector<int> replacements(vector<int> strength)
 {
     vector<int> ans;
-
     for (int i = 0; i < strength.size(); i++)
     {
-        int bestVal = 0;
-        int bestDiff = -1;
+        int maxDiff = 0;
+        int val = 0;
         for (int j = 0; j < strength.size(); j++)
         {
-            if (j == i)
-                continue;
-            if (strength[j] <= 3 * strength[i])
+            if (strength[j] <= 3 * strength[i] && j != i)
             {
-                int diff = abs(strength[j] - strength[i]);
-                if (diff > bestDiff || (diff == bestDiff && strength[j] > bestVal))
+                int diff = abs(strength[i] - strength[j]);
+                if (maxDiff < diff || diff == maxDiff && strength[j] > val)
                 {
-                    bestDiff = diff;
-                    bestVal = strength[j];
+                    maxDiff = diff;
+                    val = strength[j];
                 }
             }
         }
-        ans.push_back(bestVal);
+        ans.push_back(val);
     }
     return ans;
 }
