@@ -115,7 +115,7 @@
 ### EXPONENTIAL BACKOFF + JITTER
 
 - **Sawaal (16-Dec):** bahar ka payment provider 30 sec gira. 10,000 request fail, sab har 1 sec pe ek saath retry. Provider uthte hi 10,000 ek saath girti, wo phir gir jaata. Retry ka kya tareeka?
-- **Tera jawab:** dheere-dheere, jaise sote bande ko uthate: pehle halka dhakka, phir ruk ke, phir zor se (1, 2, 4 sec). Aur sab ek saath hamla na karein.
+- **Tera jawab:** dheere-dheere, jaise sote bande ko uthate: pehle halka dhakka, phir ruk ke, phir zor se (1, 2, 4 sec). Aur sab ek saath hamla na karein: backoff karoge to jitter saath hi, thoda random to daalna padega, warna dikkat.
 - **Iska naam:** EXPONENTIAL BACKOFF (gap badhte jaana) + JITTER (sab ek saath na toot padein).
 - **Do alag tukde:** backoff = EK request ka intezaar badhta (1, 2, 4). Jitter = har request ke intezaar me thoda RANDOM aage-peeche, taaki 10,000 alag-alag pal pe pahunchein. Saath lagte hain, isliye naam saath bolte.
 - **Tere notes:**
