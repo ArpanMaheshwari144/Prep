@@ -2504,6 +2504,10 @@ vector<int> replacements(vector<int> nums)
             int diff2 = abs(nums[i] - dummy[0]);
 
             if (diff >= diff2)              // ★ barabar pe bada = dummy[j]
+            // copy pe teen case (dummy = 2 7 9 18):
+            //   soldier 7 : |7-18| = 11  vs  |7-2| = 5    -> diff bada  -> dummy[j] = 18
+            //   soldier 18: |18-18| = 0  vs  |18-2| = 16  -> diff2 bada -> dummy[0] = 2
+            //   (1 2 3 4 5) soldier 3: |3-5| = 2 vs |3-1| = 2 -> barabar -> bada = dummy[j] = 5
             {
                 ans.push_back(dummy[j]);
             }
