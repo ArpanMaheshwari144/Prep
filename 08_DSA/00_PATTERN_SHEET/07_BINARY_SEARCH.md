@@ -2337,3 +2337,186 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
 ```
 
 
+
+<br>
+<br>
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): STRENGTH OF SOLDIERS (asli OA, Telstra iMocha 16-Dec), sort ki copy pe BS, sabse door = KINARA ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, kisi pattern se seedha nahi aata. Iski trick: SOLDIER `nums` me khada, SAATHI sorted `dummy` me dhoondho.**
+>
+> ```
+> Strength of Soldiers (Telstra OA)
+>     dummy = nums;  sort(dummy)                      (nums waisa hi: jawab original order me)
+>     for i in nums:  limit = 3 * nums[i]
+>         BS on dummy: dummy[mid] <= limit -> j = mid; low = mid + 1   (3 guna tak ka AAKHRI)
+>         j == 0  -> 0                                (line me sirf khud)
+>         diff  = |nums[i] - dummy[j]|                (right kinara)
+>         diff2 = |nums[i] - dummy[0]|                (left kinara)
+>         diff >= diff2 -> dummy[j]  warna dummy[0]   (barabar pe BADA = dummy[j])
+> ```
+>
+> Yaad aaya to badhiya, nahi to neeche apna brute dekh, phir copy pe `18 7 9 2` chala.
+
+### ▸ STRENGTH OF SOLDIERS (Telstra iMocha OA, 16-Dec)
+
+**SAWAAL**
+
+N soldiers, har ek ki strength di hai. Har soldier ke liye ek REPLACEMENT:
+1. baaki N-1 me se (khud nahi)
+2. strength <= us soldier ki strength ka 3 guna
+3. jiska farak (|strength farak|) SABSE BADA
+4. farak barabar -> BADI strength wala
+5. koi na mile -> 0
+
+Har soldier ke replacement ki strength, original order me. n <= 10^5.
+
+**Example 1**
+```
+Input:  18 7 9 2
+Output: 2 18 18 0
+Kyun:   18: limit 54, sab chalenge, 2 sabse door (16)      -> 2
+         7: limit 21, 18 se farak 11, 2 se 5              -> 18
+         9: limit 27, 18 se farak 9, 2 se 7               -> 18
+         2: limit 6, baaki sab bade                       -> 0
+```
+
+**Example 2**
+```
+Input:  1 2 3 4 5
+Output: 3 5 5 1 1
+Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.** (16-Dec: Telstra me copy nahi uthayi, AI se hint, BS pe bhaaga. Raat ko copy pe khud nikla.)
+>
+> **▸ COPY PE LIKH** (tera wala)
+>
+> ```
+> nums  = 18  7  9  2        (soldier yahan, ORIGINAL order)
+> dummy =  2  7  9 18        (sort ki copy, saathi yahan)
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 18 ke liye 2, 7, 9 teeno chalenge (54 tak), par 2 sabse DOOR -> 2
+> 7 ke liye beech wale (9) kabhi nahi jeette; jeetta hamesha KINARE wala: dummy[0] ya 3 guna tak ka aakhri
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (soldier `nums[i]`, BS `dummy` pe)
+>
+> ```
+> soldier 2 :  limit 6   ->  j = 0 (sirf khud)                  ->  0
+> soldier 7 :  limit 21  ->  j = 3 (18)   |7-18| = 11, |7-2| = 5  ->  ?
+> soldier 18:  limit 54  ->  j = 3 (KHUD) |18-18| = 0, |18-2| = 16 ->  ?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. 18 ke liye `j` khud pe ruka. Fir bhi jawab sahi kaise aayega, alag case chahiye?
+> 2. Barabar farak pe `dummy[j]` ya `dummy[0]`? Sorted me bada kaun?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **soldier `nums[i]`, saathi `dummy`:** ek hi array pe dono chalaye to jawab sorted order me aata (16-Dec ka "order" wala jaal).
+> - **18 ke liye j khud:** farak 0 aata, `dummy[0]` wala 16 apne aap jeet jaata. Alag case nahi chahiye.
+> - **`j == 0` -> 0:** line me sirf soldier khud.
+> - **`diff >= diff2` -> `dummy[j]`:** teen case (diff bada, barabar, diff2 bada) do hisson me; barabar pe bada = `dummy[j]`.
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - Telstra (16-Dec): copy nahi, test ke AI se hint, sirf brute (dikhte 3 test pass), optimal nahi.
+> - BS me `dummy[mid] <= limit` pe `high = mid - 1` likh diya (pehla dhoondha, aakhri chahiye tha) -> sab `j = 0`, output `0 0 0 2`.
+> - Pehle sirf `diff2 == diff` -> `dummy[j]`, warna `dummy[0]`: soldier 7 (11 vs 5) pe 2 aata. Teesra case bhool gaya tha.
+> - `for` pehle `dummy` pe chalaya, soldier `dummy[i]` -> order ulta.
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN / SAAR:** "har element ke liye, shart ke andar, SABSE DOOR / PAAS saathi" + n = 10^5 -> sort ki COPY + har element pe BS. Sabse door = kinara (dummy[0] ya BS wala j). Arpan (17-Dec raat): "is sawaal me trick nahi thi, proper copy-pen ka sawaal; BS nikaalna hi badi baat, pattern brute se aaya".
+
+**BRUTE (Arpan, 16-Dec shaam, 02_BRUTE ke teen sawaal se khud)**
+```cpp
+vector<int> replacements(vector<int> strength)
+{
+    vector<int> ans;
+    for (int i = 0; i < strength.size(); i++)
+    {
+        int maxDiff = 0;
+        int val = 0;
+        for (int j = 0; j < strength.size(); j++)
+        {
+            if (strength[j] <= 3 * strength[i] && j != i)
+            {
+                int diff = abs(strength[i] - strength[j]);
+                if (maxDiff < diff || diff == maxDiff && strength[j] > val)
+                {
+                    maxDiff = diff;
+                    val = strength[j];
+                }
+            }
+        }
+        ans.push_back(val);
+    }
+    return ans;
+}
+```
+
+**CODE (BS, 10^5 me 0.009 sec)**
+```cpp
+vector<int> replacements(vector<int> nums)
+{
+    vector<int> ans;
+    vector<int> dummy = nums;               // ★ copy sort, nums waisa hi
+    sort(begin(dummy), end(dummy));
+
+    for (int i = 0; i < nums.size(); i++)   // ★ soldier nums se
+    {
+        int limit = 3 * nums[i];
+        int low = 0, high = dummy.size() - 1, j = -1;
+        while (low <= high)
+        {
+            int mid = low + (high - low) / 2;
+            if (dummy[mid] <= limit)
+            {
+                j = mid;
+                low = mid + 1;              // ★ 3 guna tak ka AAKHRI -> right
+            }
+            else
+            {
+                high = mid - 1;
+            }
+        }
+        if (j == 0)                         // ★ sirf khud
+        {
+            ans.push_back(0);
+        }
+        else
+        {
+            int diff = abs(nums[i] - dummy[j]);
+            int diff2 = abs(nums[i] - dummy[0]);
+
+            if (diff >= diff2)              // ★ barabar pe bada = dummy[j]
+            {
+                ans.push_back(dummy[j]);
+            }
+            else
+            {
+                ans.push_back(dummy[0]);
+            }
+        }
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-658 Find K Closest Elements (sorted me paas wale) · LC-2563 Count the Number of Fair Pairs (har element pe bound)
+
+
