@@ -2624,19 +2624,31 @@ upar DIJKSTRA ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (har point ek node, har do node ke beech edge, wt = Manhattan)
+> **▸ COPY PE LIKH** (MIK video jaisa: 2D plane pe points plot karo, har point ko index ka naam do = node)
 >
 > ```
 > 0 = (0,0)   1 = (2,2)   2 = (3,10)   3 = (5,2)   4 = (7,0)
 > ```
 >
-> **▸ AANKH SE DEKH**
+> **▸ AANKH SE DEKH** (jodne ke bahut tareeke, sab "connected", par keemat alag)
 >
 > ```
-> 0-1 = 4,  1-3 = 3,  3-4 = 4,  1-2 = 9   ->  20
+> ek tareeka:     4 + 9 + 10 + 4 + 7 = 34    (sab jude, par mehenga)
+> doosra tareeka: 0-1 = 4, 1-3 = 3, 1-2 = 9, 3-4 = 4  ->  4 + 3 + 9 + 4 = 20   (isse sasta nahi)
+>
+> "sab connected + kul weight MINIMUM" = MST  ->  Prim
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (dabba {wt, node}, sabse chhota pehle; vis sab false; sum = 0)
+> **▸ CODE KI TARAH CHAL**
+>
+> Pehle adj khud banao (sawaal ne edges nahi diye, sirf points):
+> ```
+> i = 0:  j = 1, 2, 3, 4      (j = i + 1 se)
+>         0-1 ki doori nikaali  ->  adj[0] me {1, 4}  aur usi waqt adj[1] me {0, 4}
+> i = 1:  j = 2, 3, 4         (1-0 dobara nahi, i = 0 pe ho chuka)
+> ```
+>
+> Phir Prim (dabba {wt, node}, sabse chhota pehle; vis sab false; sum = 0):
 >
 > ```
 > nikla {0, 0}   sum = 0    daala 1:4  2:13  3:7  4:7
@@ -2651,6 +2663,7 @@ upar DIJKSTRA ka bhai.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
+> - **adj khud banao:** `j = i + 1` se, aur `adj[i]` + `adj[j]` dono ek saath, taaki i = 1 pe 1-0 dobara na nikaalna pade (MIK).
 > - **sirf edge ka wt push:** sawaal poora raasta nahi, jodne ki keemat maang raha hai. Isliye `dist + wt` nahi, sirf `wt`.
 > - **`if (vis[node]) continue;`** jud chuka to dobara nahi jodna. {7, 3} yahin chhoot jaata.
 > - **pop pe `sum += wt`:** jab node pehli baar nikla, wahi sabse sasti jod thi.
@@ -2659,7 +2672,9 @@ upar DIJKSTRA ka bhai.
 > </details>
 
 > [!IMPORTANT]
-> **PEHCHAAN / SAAR:** "saare jodo, sabse kam kul keemat" = MST. Code = Dijkstra, bas 2 line badli: push me sirf edge wt, dist[] ki jagah vis[] + pop pe sum.
+> **PEHCHAAN / SAAR:** "return the minimum cost to make all points connected" = sab jude + kul weight minimum = MST (MIK: "sawaal padhte hi pakda"). Code = Dijkstra, bas 2 line badli: push me sirf edge wt, dist[] ki jagah vis[] + pop pe sum. Edges nahi diye to pehle adj khud banao.
+>
+> **JUDA:** Dijkstra (upar, wahi heap + {wt, node}) · Cheapest Flights (upar, wahi parivaar) · source: codestorywithMIK Graph Concepts video 35 (youtube hsr7KolYDH0).
 
 **CODE**
 ```cpp
