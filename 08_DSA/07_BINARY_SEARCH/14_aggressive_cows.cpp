@@ -37,10 +37,42 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+bool solve(vector<int> &nums, int k, int mid)
+{
+    int lastPos = nums[0], count = 1;
+    for (int i = 1; i < nums.size(); i++)
+    {
+        if (nums[i] - lastPos >= mid)
+        {
+            count++;
+            if (count == k)
+            {
+                return true;
+            }
+            lastPos = nums[i];
+        }
+    }
+    return false;
+}
+
 int aggressiveCows(vector<int> stalls, int k)
 {
-    // yahan likh
-    return -1;
+    sort(begin(stalls), end(stalls));
+    int low = 1;
+    int high = *max_element(begin(stalls), end(stalls));
+    int ans = -1;
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+        if (solve(stalls, k, mid))
+        {
+            ans = mid;
+            low = mid + 1;
+        }
+        else
+            high = mid - 1;
+    }
+    return ans;
 }
 
 int passed = 0, total = 0;
