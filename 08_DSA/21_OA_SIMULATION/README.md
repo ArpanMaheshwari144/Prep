@@ -4,6 +4,14 @@ Yahan sirf ASLI OA ke simulation / niyam wale sawaal aate hain (Telstra jaise). 
 
 Isme koi pattern nahi hota. Jeet = shart sahi padhna + chhupa niyam pakadna.
 
+## Pehchaan: simulation hai ya chhupa DSA? (16-Dec, Telstra se seekha)
+
+1. **Constraints sabse pehle.** n chhota (~1000) = do loop chalenge, seedha simulation. n bada (10^5+) = do loop (10^10) nahi chalega, andar pattern chhupa hai.
+2. **Jawab ki shakal.** BS on answer tabhi jab poora sawaal EK number maange (sabse kam / sabse zyada) aur seedhi line ho (X chala to X+1 bhi). Har element ka alag jawab = BS on answer nahi.
+3. **Niyam ki lambi list** (3 guna, barabar pe bada, koi nahi to 0) = niyam sahi padhna zaroori. Par constraints bade hon to niyam ke neeche pattern bhi hai.
+
+Telstra ka soldiers sawaal: upar se niyam ki list, par n = 10^5. Isliye 02 wala file.
+
 ## Kadam (har sawaal pe)
 
 1. **Sawaal 2 baar padho.** Har shart copy pe alag line me, number daal ke (1, 2, 3...).
@@ -20,4 +28,5 @@ Isme koi pattern nahi hota. Jeet = shart sahi padhna + chhupa niyam pakadna.
 
 | # | Sawaal | Kahan aaya |
 |---|---|---|
-| 01 | Strength of Soldiers | Telstra iMocha, 16-Dec |
+| 01 | Strength of Soldiers (do loop, 9/9) | Telstra iMocha, 16-Dec |
+| 02 | Strength of Soldiers, n = 10^5 | Telstra iMocha, 16-Dec |
