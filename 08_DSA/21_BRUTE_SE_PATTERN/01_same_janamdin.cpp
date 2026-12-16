@@ -39,8 +39,7 @@ using namespace std;
 
 long long countPairs(vector<int> day)
 {
-    // yahan likh
-    return -1;
+    
 }
 
 int passed = 0, total = 0;
