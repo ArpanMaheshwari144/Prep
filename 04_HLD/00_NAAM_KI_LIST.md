@@ -120,3 +120,14 @@
 - **Do alag tukde:** backoff = EK request ka intezaar badhta (1, 2, 4). Jitter = har request ke intezaar me thoda RANDOM aage-peeche, taaki 10,000 alag-alag pal pe pahunchein. Saath lagte hain, isliye naam saath bolte.
 - **Tere notes:**
   - [Notification: "1, 2, 5 sec, aur thoda aage-peeche (6, 5)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L253)
+
+---
+
+### PRESIGNED URL
+
+- **Sawaal (17-Dec):** users phone se 2 GB video upload kar rahe. Har video pehle app server pe aati, phir S3. Server ki bandwidth aur memory khatam. Video server ko touch kiye bina seedha S3 me jaaye, par S3 sabke liye khula bhi na ho. Kya karega, naam kya?
+- **Tera jawab:** bank ka LOCKER. Pura bank tera nahi, sirf tera locker. Pehle manager (hamara server) ke paas jaao, wo ek TOKEN deta hai; token se sirf apna locker khulta, sabke nahi. Client server se bole "video upload karni", server S3 ka token / link de aur DB me likh le; client seedha S3 me daale; S3 upload ke baad event bheje, hum DB se milayein.
+- **Iska naam:** PRESIGNED URL (S3 ka thodi der ke liye, ek hi file ka signed link).
+- **Notes ki kahani:** "kahin aur bhej, apne server pe na la".
+- **Tere notes:**
+  - [Twitter: "50,000 log 1 GB video -> apne server pe na lao, seedha S3 (presigned URL)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L62)
