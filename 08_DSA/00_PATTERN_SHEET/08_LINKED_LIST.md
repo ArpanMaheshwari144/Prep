@@ -1758,6 +1758,8 @@ VISUAL ( [x]=node · -> next · ~> random ):
 >
 > `mp[currRand->random]` · 1 pass me next aur random dono
 >
+> - 17-Dec REDO_2: pass 2 me `currRand` ko `newHead` se shuru karna bhoola.
+>
 > </details>
 
 **CODE**

@@ -2524,3 +2524,145 @@ vector<int> replacements(vector<int> nums)
 **Milte-julte (mann ho to):** LC-658 Find K Closest Elements (sorted me paas wale) · LC-2563 Count the Number of Fair Pairs (har element pe bound)
 
 
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): FIND K CLOSEST, BS number pe nahi, k size ki WINDOW ke START pe ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai. Iski trick: BS number pe nahi, k size ki window ke START pe.**
+>
+> ```
+> Find K Closest Elements (LC-658)
+>     low = 0, high = n - k                  (n - k se aage shuru kiya to k element poore nahi)
+>
+>     while (low < high)
+>         x - arr[mid] > arr[mid + k] - x  -> low = mid + 1    (window ka first zyada door = GHAATA, window right)
+>         warna                            -> high = mid       (mid khud jawab ho sakta, mid - 1 nahi)
+>
+>     ant: arr[low] se k element
+> ```
+>
+> Yaad aaya to badhiya, nahi to copy pe `1 2 3 4 5, k = 4, x = 3` chala.
+
+### ▸ FIND K CLOSEST ELEMENTS (LC-658)
+
+**SAWAAL**
+
+Sorted array `arr`, aur do number `k`, `x`.
+`arr` me se wo `k` element lautao jo `x` ke sabse paas hain, chhote se bade order me.
+- `|a - x| < |b - x|` -> a zyada paas
+- `|a - x| == |b - x|` aur `a < b` -> a zyada paas (chhota jeeta)
+
+**Example 1**
+```
+Input:  arr = [1,2,3,4,5], k = 4, x = 3
+Output: [1,2,3,4]
+Kyun:   1 aur 5 dono 3 se 2 door, barabar pe chhota (1) jeeta.
+```
+
+**Example 2**
+```
+Input:  arr = [1,2,3,4,5], k = 4, x = 5
+Output: [2,3,4,5]
+Kyun:   1 sabse door (4), wo bahar.
+```
+
+**Example 3**
+```
+Input:  arr = [1,1,2,3,4,5], k = 4, x = -1
+Output: [1,1,2,3]
+Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> index:  0  1  2  3  4
+> arr  :  1  2  3  4  5        k = 4, x = 3
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> x = 3 ke closest 4 element = 1 2 3 4        (5 kyun nahi? neeche code ki tarah chal ke dikhega)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> 4 element chahiye, window kahan tak start ho sakti?   low = 0, high = ?
+>
+> mid = 0:   [ 1  2  3  4 ]  5
+>              ^             ^
+>       window ka first   bahar ka next
+>
+> 3 - 1 = ?      5 - 3 = ?      kaun zyada door = GHAATA?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Window ka first zyada door nikla to window kidhar shift hogi?
+> 2. Dono barabar aaye to mid ko chhodoge? `high = mid` ya `mid - 1`?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **`high = 5 - 4 = 1`:** index 2 se shuru kiya to 4 element bachte hi nahi.
+> - **Yahan dono farak 2, barabar:** mid khud jawab ho sakta, isliye `high = mid`. Jawab `1 2 3 4`.
+> - **Window ka first zyada door (GHAATA):** `low = mid + 1`, window right. (x = 5 pe: 5 - 1 = 4 > 5 - 5 = 0 -> `2 3 4 5`)
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - 16-Dec: copy pe pattern nikal gaya tha, par `x - arr[mid]` wala BS pehle kabhi likha nahi tha, code nahi bana. 17-Dec khud 11/11.
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN:** sorted array + "k sabse paas wale" -> k size ki window ke START pe BS. Arpan (17-Dec): "isme kuch jaadu nahi; concept kabhi-kabhi clear nahi hota, isliye aadmi atakta."
+
+**CODE**
+```cpp
+vector<int> findClosestElements(vector<int> &arr, int k, int x)
+{
+    // [1,2,3,4,5],    k = 4, x = 3
+    vector<int> ans;
+    int low = 0, high = arr.size() - k;     // ★ window ka start, n - k se aage nahi
+    while (low < high)
+    {
+        int mid = low + (high - low) / 2;
+        if (x - arr[mid] > arr[mid + k] - x) // ★ window ka first zyada door = GHAATA
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid;                     // ★ mid khud jawab ho sakta, mid - 1 nahi
+        }
+    }
+
+    for (int i = low; i < low + k; i++)
+    {
+        ans.push_back(arr[i]);
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-1300 Sum of Mutated Array Closest to Target
+
+
