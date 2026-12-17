@@ -73,77 +73,101 @@ public class PayPal_Library_REDO_1 {
     // ============ yahan se TERA code ============
 
     static class Book implements IBook {
-        @Override
-        public void setId(int id) {
+        private int id;
+        private String title;
+        private String author;
+        private String category;
+        private int price;
 
+        public void setId(int id){
+            this.id = id;
+        }
+        public int getId(){
+            return id;
         }
 
-        @Override
-        public int getId() {
-            return 0;
+        public void setTitle(String title){
+            this.title = title;
+        }
+        public String getTitle(){
+            return title;
         }
 
-        @Override
-        public void setTitle(String title) {
-
+        public void setAuthor(String author){
+            this.author = author;
+        }
+        public String getAuthor(){
+            return author;
         }
 
-        @Override
-        public String getTitle() {
-            return "";
+        public void setCategory(String category){
+            this.category = category;
+        }
+        public String getCategory(){
+            return category;
         }
 
-        @Override
-        public void setAuthor(String author) {
-
+        public void setPrice(int price){
+            this.price = price;
+        }
+        public int getPrice(){
+            return price;
         }
 
-        @Override
-        public String getAuthor() {
-            return "";
+
+        public boolean equals(Object o){                // ★ Map ki key: id same = same kitaab
+            if(this == o) return true;
+            if(! (o instanceof Book)) return false;
+            return id == ((Book) o).id;
         }
 
-        @Override
-        public void setCategory(String category) {
 
-        }
-
-        @Override
-        public String getCategory() {
-            return "";
-        }
-
-        @Override
-        public void setPrice(int price) {
-
-        }
-
-        @Override
-        public int getPrice() {
-            return 0;
+        public int hashCode(){                          // ★ equals ke saath hashCode bhi, warna HashMap me alag dabba
+            return id;
         }
     }
 
 
     static class LibrarySystem implements ILibrarySystem {
+
+        private Map<IBook, Integer> _books = new HashMap<IBook, Integer>();
         @Override
         public void addBook(IBook book, int quantity) {
-
+            Integer curr = _books.get(book);
+            _books.put(book, curr == null ? quantity : curr + quantity);
         }
 
         @Override
         public void removeBook(IBook book, int quantity) {
-
+            Integer curr = _books.get(book);
+            if(curr == null) return;
+            int left = curr-quantity;
+            if(left <= 0){
+                _books.remove(book);
+            }else{
+                _books.put(book, left);
+            }
         }
 
         @Override
         public int calculateTotal() {
-            return 0;
+            int total = 0;
+            for(Map.Entry<IBook, Integer> e : _books.entrySet()){
+                total += e.getKey().getPrice() * e.getValue();
+            }
+            return total;
         }
 
         @Override
         public Map<String, Integer> categoryTotalPrice() {
-            return Map.of();
+           Map<String, Integer> res = new TreeMap<>();
+           for(Map.Entry<IBook, Integer> e : _books.entrySet()){
+               String cat = e.getKey().getCategory();
+               int val = e.getKey().getPrice() * e.getValue();
+               Integer curr = res.get(cat);
+               res.put(cat, curr == null ? val : curr + val);
+           }
+           return res;
         }
 
         @Override
