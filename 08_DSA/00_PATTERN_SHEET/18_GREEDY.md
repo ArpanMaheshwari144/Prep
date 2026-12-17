@@ -144,7 +144,8 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
     int n = g.size(), m = s.size(), count = 0, i = 0, j = 0;   // i = bachha, j = cookie
     if (s.size() == 0)
         return 0;                           // cookie hi nahi -> 0
-    sort(begin(g), end(g));                 // ★ dono SORT
+    sort(begin(g), end(g));                 // ★ dono SORT: sabse kam bhookh ko sabse chhoti cookie, tabhi ek pass chalta
+                                            // ★ bina sort [10,9,8,7], [5,6,7,8]: bhookh 10 pe chaaron cookie nikal gayi = 0, sahi 2
     sort(begin(s), end(s));
     while (i < n && j < m) {                // koi ek khatam -> ruk
         if (s[j] >= g[i]) {                 // >= : barabar size bhi khush karti
@@ -310,8 +311,9 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
 ```cpp
 bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte. last tak pahunche?
     int maxReach = 0;                       // ab tak sabse DOOR kahan tak pahunch sakte (0 se)
+                                            // ★ 0, INT_MIN nahi: index 0 pe to khade hi ho; INT_MIN hota to i = 0 pe hi 0 > maxReach = false
     for (int i = 0; i < nums.size(); i++) {
-        if (i > maxReach)
+        if (i > maxReach)                   // ★ check update se PEHLE: [3,2,1,0,4] me ulta kram = index 4 (pahunche hi nahi) ke 4 kadam gin ke maxReach 8 = true, sahi false
             return false;                   // ★ index i KHUD maxReach se aage = yahan pahunch hi nahi
         maxReach = max(maxReach, i + nums[i]);   // ★ i + nums[i]: nums[i] = kitne STEP (relative), i jodo
                                                  //   ->
@@ -764,6 +766,8 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
             meriGaddiKaTank = 0;            // naya start, khaali tank
             index = i + 1;                  // ★ AGLE pump pe khiska do: s..i ke beech se shuru karke bhi
         }  //   i paar nahi hota (beech ka tank >= 0 tha, uske bina aur kam)
+           // ★ matlab: purane start se i tak koi bhi pump start banao, i pe phir doobega; isliye seedha i + 1
+           // ★ index = i NAHI (fail wala hi start): yahan p0, p1, p2 pe reset, index 2 bachta; 2 se 3 - 5 = -2, sahi 3
     }
     return kyeNegativeHua < 0 ? -1 : index;  // ★ total kam -> -1; warna LAST reset index
 }
@@ -1059,7 +1063,8 @@ vector<int> partitionLabels(string s) {
     while (i < n) {
         int end = mp[s[i] - 'a'];
         int j = i;
-        while (j < end) {
+        while (j < end) {                     // ★ < : loop se bahar j theek end pe khada, tabhi lambai j - i + 1
+                                              // ★ <= hota to j end + 1 pe nikalta: "ababcc" me pehla tukda 5, sahi 4
             end = max(end, mp[s[j] - 'a']);   // beech ka har character apna last laata, end aage khisakta
             j++;
         }

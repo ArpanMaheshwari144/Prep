@@ -539,6 +539,7 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
         maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
                                             // {dist, point}: dist PEHLE (pair first pe compare)
                                             // dist = x²+y², √ NAHI (order same)
+                                            // ★ sqrt karke int me rakha to [3,3] ka 18 aur [-2,4] ka 20 dono 4 = kaun paas, pata nahi
         if (maxHeap.size() > k)
             maxHeap.pop();                  // sabse door EVICT -> k paas bache
     }
@@ -1025,6 +1026,7 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
         pq.push(arr[i]);                    // pehle daalo, phir size dekho
         if (pq.size() > k + 1) {            // ★ k+1 se bada: tab tak sahi MIN buffer me aa chuka
                                             //   (note: > k bhi har baar sahi aata hai; k+1 = ek bada buffer, zaroori nahi)
+                                            // ★ >= k NAHI: [6,5,3,2,...], k=3 me 6 5 3 pe hi pop = pehle 3 nikla, 2 abhi aaya hi nahi
             int tp = pq.top();
             pq.pop();
             ans.push_back(tp);              // buffer bhara -> MIN nikaal
@@ -1425,6 +1427,8 @@ string reorganizeString(string s) {
     for (auto &it : mp)
         maxHeap.push({it.second, it.first});
     while (maxHeap.size() > 1) {            // ★ >1: har round 2 ALAG char (1 nikaal wapas = "aa")
+                                            // ★ ek nikaal ke turant wapas NAHI: "abb" me b laga, (1,b) wapas, top pe phir b = "bb"
+                                            // ★ !empty() NAHI: 1 hi bacha to it2 ke liye khaali heap ka top() = crash
         auto it1 = maxHeap.top();
         maxHeap.pop();
         auto it2 = maxHeap.top();

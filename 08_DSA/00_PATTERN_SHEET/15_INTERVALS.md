@@ -468,6 +468,7 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
         else {                              // 2. OVERLAP -> new ko GROW
             newInterval[0] = min(newInterval[0], intervals[i][0]);
             newInterval[1] = max(newInterval[1], intervals[i][1]);   // ★ end bhi max
+                                            // ★ max NAHI, seedha intervals[i][1] likha to: [1,3] + naya [2,5] me end 3 = 3 se 5 ka hissa gaya; max se [1,5]
         }
         count++;                            // break wala yahan nahi aata -> count se doosra loop
     }

@@ -406,6 +406,7 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
     for (int i = index; i <= n; i++) {     // 1..n numbers, index se aage (<= n: n khud bhi number)
         temp.push_back(i);                  // CHOOSE
         solve(n, k, ans, i + 1, temp);      // ★ EXPLORE (i+1 -> order nahi, aage hi)
+                                            // ★ i+1 = agli call sirf AAGE wale number se: [2] ke neeche 3, 4 hi, 1 nahi = [2,1] nahi banta ([1,2] ban chuka)
         temp.pop_back();                    // UN-CHOOSE: agla i try karne se pehle path saaf
     }
 }
@@ -703,8 +704,8 @@ void solve(vector<int> &candidates, int target, vector<vector<int>> &ans, int in
 
     for (int i = index; i < candidates.size(); i++)
     {
-        if (i > index && candidates[i] == candidates[i - 1])
-            continue;
+        if (i > index && candidates[i] == candidates[i - 1])         // ★ i > index: isi call me pichhle chakkar jaisa = skip; call ka pehla chakkar (i == index) kabhi skip nahi
+            continue;                                                // ★ i > 0 NAHI: sorted [1,1,2,5,6,7,10] me [1] ke andar i=1 wala 1 bhi kat jaata, [1, 1, 6] gum
         temp.push_back(candidates[i]);                               // CHOOSE
         solve(candidates, target - candidates[i], ans, i + 1, temp); // EXPLORE (i + 1 -> ek baar)
         temp.pop_back();                                             // UN-CHOOSE
@@ -879,6 +880,7 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
         if (i != index && nums[i] == nums[i - 1])         // us call ka pehla number kabhi skip nahi
             continue;
         temp.push_back(nums[i]);                          // CHOOSE (i, index nahi)
+                                                          // ★ nums[index] NAHI: har chakkar wahi pehla number; [1,2,2] me root ke i=1 pe bhi 1 jaata, [2] kabhi nahi banta
         solve(nums, ans, i + 1, temp);                    // EXPLORE (for loop me i + 1)
         temp.pop_back();                                  // UN-CHOOSE, phir isi call ka i++
     }
@@ -886,7 +888,8 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
 
 vector<vector<int>> subsetsWithDup(vector<int> &nums)
 {
-    sort(begin(nums), end(nums));
+    sort(begin(nums), end(nums));                         // ★ pehle sort: dohraaye number paas-paas, tabhi nums[i] == nums[i - 1] pakadta
+                                                          // ★ bina sort [2,1,2]: root ke i=2 pe pichhla 1 hai, skip nahi = [2] do baar
     vector<vector<int>> ans;
     vector<int> temp;
     solve(nums, ans, 0, temp);
