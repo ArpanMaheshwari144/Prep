@@ -1,12 +1,31 @@
-# PayPal OA (Sr. Java Developer CL6, HackerRank, 17-Dec) — Library LLD
+// JAVA SYSTEM-WRITE — PAYPAL LIBRARY LLD  (17-Dec PayPal OA, Sr. Java Developer CL6, HackerRank, 60 min me 6 sawaal)
+// Test ne IBook, ILibrarySystem, BooksInfo, CategoryAuthorWithCount aur main (yahan PayPal_Library) diye the.
+// Book + LibrarySystem ke method khud likhne the. Neeche TERA code (test ke baad copy se).
+//
+// ★ motu bhai (17-Dec): "logic kuch nahi, bas for loop, map, conversion; par code bahut bada, akela ye 1-1.5 ghante ka.
+//   Book class bhi deni chahiye thi."
+// ★ KHAAS: Book Map ki KEY hai -> equals / hashCode id se, warna wahi kitaab do alag key ban jaati.
+// ★ Copy pe naam jaan-boojh ke badle the (categortTotalPrice, categoryAuthorWithCount); yahan interface wale asli naam,
+//   taaki compile ho. Method ka naam interface se na mile = compile error ("does not override abstract method").
+//
+//   addBook(book, qty)              qty jodo (pehli baar = qty)
+//   removeBook(book, qty)           ghatao; 0 ya kam bache to map se hatao; book hi nahi to kuch nahi
+//   calculateTotal()                sab (price * qty) ka jod
+//   categoryTotalPrice()            category -> kul price, category ke order me (TreeMap)
+//   booksInfo()                     title se sort, title same to quantity se
+//   categoryAndAuthorWithCount()    category -> author -> kitni kitaab, dono order me
+//
+// ★ ISI TEST ka DSA sawaal: 1..n ka mix ([5,3,2,1,4]) sort karo kam se kam operation me. Shift = poora array ek
+//   jagah left ghumao; Swap = koi 2 badlo; pehle saare shift, phir swap (swap ke baad shift nahi).
+//   [5,3,2,1,4] -> 1 shift [3,2,1,4,5] -> 3,1 swap = 2. Tera tareeka: har shift count try karo, (shift + swap) ka min.
+//
+// compile+run:  javac PayPal_Library.java && java PayPal_Library
+// input (khud likh ke dekh):
+//   3
+//   1 Java Ravi Tech 500 2
+//   2 Gita Vyas Dharm 200 1
+//   3 Spring Ravi Tech 700 1
 
-> Test: 60 min, 6 sawaal (Spring Boot adv 1 · REST API adv 2 · Java int 1 · PS adv 1 · PS int 1).
-> Ye LLD wala hissa. Test ne `IBook`, `ILibrarySystem`, `BooksInfo`, `CategoryAuthorWithCount` aur `main` diye the; `Book` + `LibrarySystem` ke method khud likhne the.
-> Motu bhai (17-Dec): "logic kuch nahi, bas for loop, map, conversion; par kod bahut bada, akela ye 1-1.5 ghante ka. Book class bhi deni chahiye thi."
-> Khaas: `Book` Map ki KEY hai, isliye `equals` / `hashCode` id se.
-> Ye copy test ke baad motu bhai ne dobara likhi; isme do method ke naam jaan-boojh ke halke badle (`categortTotalPrice`, `categoryAuthorWithCount`), interface se milao to `categoryTotalPrice`, `categoryAndAuthorWithCount`.
-
-```java
 import java.io.*;
 import java.util.*;
 
@@ -100,14 +119,14 @@ class Book implements IBook {
     }
 
 
-    public boolean equals(Object o){
+    public boolean equals(Object o){                // ★ Map ki key: id same = same kitaab
         if(this == o) return true;
         if(! (o instanceof Book)) return false;
         return id == ((Book) o).id;
     }
 
 
-    public int hashCode(){
+    public int hashCode(){                          // ★ equals ke saath hashCode bhi, warna HashMap me alag dabba
         return id;
     }
 }
@@ -117,7 +136,7 @@ class LibrarySystem implements ILibrarySystem {
     private Map<IBook, Integer> _books = new HashMap<IBook, Integer>();
 
     public void addBook(IBook book, int quantity){
-        Integer curr = _books.get(book);
+        Integer curr = _books.get(book);            // ★ na mile to null (int me daala to crash)
         _books.put(book, curr == null ? quantity : curr + quantity);
     }
 
@@ -140,8 +159,8 @@ class LibrarySystem implements ILibrarySystem {
         return total;
     }
 
-    public Map<String, Integer> categortTotalPrice(){
-        Map<String, Integer> res = new TreeMap<String, Integer>();
+    public Map<String, Integer> categoryTotalPrice(){
+        Map<String, Integer> res = new TreeMap<String, Integer>();     // ★ TreeMap = category ke order me
         for(Map.Entry<IBook, Integer> e : _books.entrySet()){
             String cat = e.getKey().getCategory();
             int val = e.getKey().getPrice() * e.getValue();
@@ -161,7 +180,7 @@ class LibrarySystem implements ILibrarySystem {
                 if(c != 0){
                     return c;
                 }
-                return a.getValue().compareTo(b.getValue());
+                return a.getValue().compareTo(b.getValue());   // title same -> quantity se
             }
         });
 
@@ -172,7 +191,7 @@ class LibrarySystem implements ILibrarySystem {
         return res;
     }
 
-    public List<CategoryAuthorWithCount> categoryAuthorWithCount(){
+    public List<CategoryAuthorWithCount> categoryAndAuthorWithCount(){
         Map<String, Map<String, Integer>> grouped = new TreeMap<String, Map<String, Integer>>();
 
         for(Map.Entry<IBook, Integer> e : _books.entrySet()){
@@ -180,7 +199,7 @@ class LibrarySystem implements ILibrarySystem {
             String auth = e.getKey().getAuthor();
 
             Map<String, Integer> inner = grouped.get(cat);
-            if(inner == null){
+            if(inner == null){                      // ★ andar ka map khud banao
                 inner = new TreeMap<String, Integer>();
                 grouped.put(cat, inner);
             }
@@ -200,7 +219,7 @@ class LibrarySystem implements ILibrarySystem {
 
 }
 
-public class Solution {
+public class PayPal_Library {
     public static void main(String[] args) throws IOException{
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         PrintWriter out = new PrintWriter(System.out);
@@ -252,12 +271,3 @@ public class Solution {
         out.close();
     }
 }
-```
-
-## DSA wala sawaal (isi test me)
-1 se n tak ke number ka mix (jaise `[5, 3, 2, 1, 4]`), sort karna hai kam se kam operation me.
-- Shift: poora array ek jagah left ghumao (pehla peeche).
-- Swap: koi bhi 2 element badlo.
-- Shart: ek baar swap kiya to uske baad shift nahi (pehle shift, phir swap).
-- `[5,3,2,1,4]`: 1 shift -> `[3,2,1,4,5]`, phir 3 aur 1 swap = 2 operation.
-- Tareeka (motu bhai): har possible shift count try karo, total (shift + swap) ka minimum.
