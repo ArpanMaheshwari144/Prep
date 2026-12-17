@@ -412,11 +412,17 @@ upar MERGE ka bhai.
 > [[1,5], [6,9]]   ->  [1,3] naye se chadha, [6,9] alag
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (naya = [2,5])
+> **▸ CODE KI TARAH CHAL** (har interval pe do jaanch, us waqt ke naye se)
 >
 > ```
-> [1,3]   naye se PEHLE khatam (3 < 2)?  nahi · naye ke AAGE shuru (1 > 5)?  nahi  -> takraav, naya = [1,5]
-> [6,9]   naye se PEHLE khatam (9 < 1)?  nahi · naye ke AAGE shuru (6 > 5)?  haan -> ?
+> [1,3]   naya = [2,5]
+>         naye se PEHLE khatam ?   3 < 2 ?   nahi
+>         naye ke AAGE shuru ?     1 > 5 ?   nahi
+>         -> takraav               naya = [1,5]
+>
+> [6,9]   naya = [1,5]
+>         naye se PEHLE khatam ?   9 < 1 ?   nahi
+>         naye ke AAGE shuru ?     6 > 5 ?   haan  -> ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:

@@ -734,7 +734,8 @@ Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
 > **▸ COPY PE LIKH** k = 3
 >
 > ```
-> nums :  1   2   3
+> index :  0   1   2
+> nums  :  1   2   3
 > ```
 >
 > **▸ AANKH SE DEKH**
@@ -746,9 +747,14 @@ Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
 > **▸ CODE KI TARAH CHAL** (shuru se jod likhta ja)
 >
 > ```
-> i = 0   jod 1                    k abhi nahi
-> i = 1   jod 3   = k              [1, 2] mila; peeche kuch nahi chhoda = peeche ka jod 0
-> i = 2   jod 6   [3] bhi k        6 me se peeche ka kitna chhoda? wo jod kab aaya tha?
+> |<---------- poora jod (shuru se i tak) ---------->|
+> |   peeche ka jod    |   beech ka tukda (k chahiye) |
+>
+> poora jod - peeche ka jod = beech ka tukda
+>
+> i = 0   poora jod 1     tukda 3 chahiye -> peeche ka jod 1 - 3 = -2     pehle aaya? nahi
+> i = 1   poora jod 3     tukda 3 chahiye -> peeche ka jod 3 - 3 = 0      pehle aaya? shuru se pehle (kuch nahi chhoda) -> [1, 2] mila
+> i = 2   poora jod 6     tukda 3 chahiye -> peeche ka jod 6 - 3 = ?      pehle aaya? kab? kaunsa tukda mila?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
@@ -864,33 +870,42 @@ upar SUBARRAY SUM = K ka bhai.
 > **▸ COPY PE LIKH** k = 3 (tera 13-Dec wala)
 >
 > ```
-> nums :  1   -1   5   -2   3
+> index :  0    1   2    3   4
+> nums  :  1   -1   5   -2   3
 > ```
 >
 > **▸ AANKH SE DEKH**
 >
 > ```
-> 4. [1, -1, 5, -2]. ([5, -2] bhi 3 hai, par lambai 2.)
+> 4. [1, -1, 5, -2]. ([5, -2] bhi 3 hai, par length 2.)
 > ```
 >
 > **▸ CODE KI TARAH CHAL** (shuru se jod likhta ja)
 >
 > ```
-> i = 0   jod 1
-> i = 1   jod 0        0 pehle bhi tha (shuru se pehle)
-> i = 2   jod 5
-> i = 3   jod 3 = k    3 - 3 = 0 -> kaunsa 0? shuru se pehle wala: lambai 4 · i = 1 wala: lambai 2
+> |<---------- poora jod (shuru se i tak) ---------->|
+> |   peeche ka jod    |   beech ka tukda (k chahiye) |
+>
+> poora jod - peeche ka jod = beech ka tukda
+>
+> i = 0   poora jod 1     peeche ka jod chahiye 1 - 3 = -2     pehle aaya? nahi
+> i = 1   poora jod 0     peeche ka jod chahiye 0 - 3 = -3     pehle aaya? nahi      (jod 0 khud: shuru se pehle bhi tha, ab dobara)
+> i = 2   poora jod 5     peeche ka jod chahiye 5 - 3 = 2      pehle aaya? nahi
+> i = 3   poora jod 3     peeche ka jod chahiye 3 - 3 = 0      pehle aaya? haan, DO jagah:
+>             shuru se pehle wala 0   -> tukda index 0 se 3 = [1, -1, 5, -2]    length 4
+>             i = 1 wala 0            -> tukda index 2 se 3 = [5, -2]           length 2
+>             kaunsa 0 rakhoge ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Map me jod ke saath kya rakhoge ki lambai nikle? Ek jod do baar aaye to pehla rakhoge ya baad wala?
-> 2. "Shuru se pehle" wala 0 kis index pe maanoge ki i = 3 pe lambai theek 4 aaye?
+> 1. Map me jod ke saath kya rakhoge ki length nikle? Ek jod do baar aaye to pehla rakhoge ya baad wala?
+> 2. "Shuru se pehle" wala 0 kis index pe maanoge ki i = 3 pe length theek 4 aaye?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **map {jod -> PEHLA index}:** `if (!mp.count(sum)) mp[sum] = i;` baad wala likha to tukda chhota.
 > - **`mp[0] = -1`:** 3 - (-1) = 4. (Arpan, 13-Dec: `mp[0] = 0` rakha to 3 - 0 = 3, galat.)
-> - **lambai `i - mp[sum - k]`:** +1 nahi, wo index tukde me nahi.
+> - **length `i - mp[sum - k]`:** +1 nahi, wo index tukde me nahi.
 >
 > </details>
 >

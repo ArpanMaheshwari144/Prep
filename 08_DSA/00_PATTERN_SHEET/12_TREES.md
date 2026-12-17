@@ -833,12 +833,14 @@ upar SAME TREE ka bhai.
 > **▸ CODE KI TARAH CHAL** (Same Tree wali jodi-jaanch, ek hi ped ke do hisse)
 >
 > ```
-> jodi (2, 2)   root ke dono bachche, dono hain, val same
-> agli jodi     left 2 ka left 3; Same Tree jaisa left se left -> saamne 4: (3, 4) false ?
+> jodi 1   left 2             vs   right 2             root ke dono bachche: dono hain, val same
+> jodi 2   left 2 ka left 3   vs   right 2 ka right 3  bahar-bahar: 3 = 3
+> jodi 3   left 2 ka right 4  vs   right 2 ka left 4   andar-andar: 4 = 4
+> neeche   3 aur 4 ke bachche dono taraf khaali: (NULL, NULL)  ->  ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Aaine me 3 ke saamne asal me kaun khada hai? Aur 4 ke saamne?
+> 1. Same Tree jaisa left se left milaya hota (left 2 ka left 3 vs right 2 ka left 4) to kya aata? To Same Tree ke code me kaunsi ek cheez badlegi?
 > 2. Pehli jodi kaun si, root khud, ya uske dono bachche?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>

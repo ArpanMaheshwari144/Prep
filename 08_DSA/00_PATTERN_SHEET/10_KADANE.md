@@ -650,8 +650,13 @@ upar MAX SUBARRAY (Kadane) se milta-julta.
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> bina ghoome (upar MAX SUBARRAY)   i 0: jod 5   i 1: jod 2   i 2: jod 7    sabse bada 7
-> ghoom ke  [5 | 5] = 10            beech ka kaunsa subarray chhoot gaya?
+> bina ghoome (upar MAX SUBARRAY wala: i pe khatam hone wala sabse bada jod)
+> i = 0   jod 5                                      sabse bada 5
+> i = 1   5 + (-3) = 2   ya akela -3 ?   -> jod 2    sabse bada 5
+> i = 2   2 + 5 = 7      ya akela 5 ?    -> jod 7    sabse bada 7
+>
+> ghoom ke
+> [5 | 5] = 10                      beech ka kaunsa subarray chhoot gaya?
 > poore jod (7) me se wo ghatao     -> kya bacha?
 > ```
 >

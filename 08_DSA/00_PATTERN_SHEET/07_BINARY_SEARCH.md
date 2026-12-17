@@ -2401,6 +2401,8 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 >
 > ```
 > nums  = 18  7  9  2        (soldier yahan, ORIGINAL order)
+>
+> index =  0  1  2  3
 > dummy =  2  7  9 18        (sort ki copy, saathi yahan)
 > ```
 >
@@ -2414,9 +2416,27 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 > **▸ CODE KI TARAH CHAL** (soldier `nums[i]`, BS `dummy` pe)
 >
 > ```
-> soldier 2 :  limit 6   ->  j = 0 (sirf khud)                  ->  0
-> soldier 7 :  limit 21  ->  j = 3 (18)   |7-18| = 11, |7-2| = 5  ->  ?
-> soldier 18:  limit 54  ->  j = 3 (KHUD) |18-18| = 0, |18-2| = 16 ->  ?
+> limit = soldier ka 3 guna
+> j     = dummy me limit tak (<= limit) ka AAKHRI index
+>
+> soldier 2
+>     limit = 3 x 2 = 6
+>     j = 0                (dummy me 6 tak sirf index 0 ka 2, yaani khud)
+>     -> 0
+>
+> soldier 7
+>     limit = 3 x 7 = 21
+>     j = 3                (dummy me 21 tak ka aakhri = index 3 ka 18)
+>     right kinara   |7 - dummy[3]| = |7 - 18| = 11
+>     left kinara    |7 - dummy[0]| = |7 - 2|  = 5
+>     -> ?
+>
+> soldier 18
+>     limit = 3 x 18 = 54
+>     j = 3                (dummy me 54 tak ka aakhri = index 3 ka 18, KHUD)
+>     right kinara   |18 - dummy[3]| = |18 - 18| = 0
+>     left kinara    |18 - dummy[0]| = |18 - 2|  = 16
+>     -> ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:

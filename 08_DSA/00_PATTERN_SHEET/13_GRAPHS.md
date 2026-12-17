@@ -1014,12 +1014,13 @@ Kyun:    upar wala O first row pe hai, neeche saare O usse connected -> koi surr
 > **▸ COPY PE LIKH** (Striver ke board ki do tasveer)
 >
 > ```
->   (1) boundary se connected NAHI      (2) boundary se connected
->       X X X X                             X O X X
->       X X X X                             X O X X
->       X O O X                             X O O X
->       X O O X                             X O X X
->       X X X X                             X X O O
+>   (1) boundary se connected NAHI        (2) boundary se connected
+>        c0 c1 c2 c3                           c0 c1 c2 c3
+>    r0   X  X  X  X                       r0   X  O  X  X
+>    r1   X  X  X  X                       r1   X  O  X  X
+>    r2   X  O  O  X                       r2   X  O  O  X
+>    r3   X  O  O  X                       r3   X  O  X  X
+>    r4   X  X  X  X                       r4   X  X  O  O
 > ```
 >
 > **▸ AANKH SE DEKH**
@@ -1031,19 +1032,25 @@ Kyun:    upar wala O first row pe hai, neeche saare O usse connected -> koi surr
 > **▸ CODE KI TARAH CHAL** (tasveer 2)
 >
 > ```
-> boundary ghoomo: first row me (0,1) pe O mila -> DFS
->   (0,1) -> (1,1) -> (2,1) -> (3,1),   (2,1) -> (2,2)     sab vis
-> last row me (4,2), (4,3) pe O -> DFS, dono vis
+> step 1   boundary ghoomo (r0, r4, c0, c3), O mila to DFS, jo chhua wo vis
+>          r0 me (r0,c1) pe O -> DFS
+>              (r0,c1) -> (r1,c1) -> (r2,c1) -> (r2,c2)
+>              (r2,c1) -> (r3,c1)
+>          r4 me (r4,c2) pe O -> DFS
+>              (r4,c2) -> (r4,c3)
+>          c0, c3 me naya O nahi ((r4,c3) pehle se vis)
+> step 2   poora grid ghoomo: jo O vis NAHI  ->  ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Tasveer 1 me boundary pe koi O hai? To DFS kahan se shuru hua?
-> 2. Step 2 me jo O vis NAHI hua, wo kaun hai: boundary se connected ya surrounded?
+> 1. Tasveer 1 me boundary (r0, r4, c0, c3) pe koi O hai? To step 1 me DFS kitni baar chala, kitne O vis hue?
+> 2. Step 2 me tasveer 2 pe koi O bina vis bacha? Tasveer 1 pe kaun-kaun bacha? Jo bacha wo boundary se connected hai ya surrounded?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **ulta socho:** surrounded dhoondhne ki jagah, boundary se connected wale pehle pakdo. Wo kabhi X nahi banenge.
 > - **boundary = 4 kinaare:** first row (i = 0), last row (i = n - 1), first column (j = 0), last column (j = m - 1).
+> - **step 1:** chaaron boundary pe jo O mile, usse DFS, jo chhua wo vis.
 > - **step 2:** jo O bacha aur vis nahi, wahi surrounded -> X.
 >
 > </details>

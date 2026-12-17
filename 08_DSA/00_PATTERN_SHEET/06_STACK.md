@@ -765,6 +765,7 @@ upar NEXT SMALLER ka bhai.
 > **▸ COPY PE LIKH**
 >
 > ```
+> index:  0   1   2   3    4
 > nums :  4   5   2   10   8
 > ```
 >
@@ -774,19 +775,20 @@ upar NEXT SMALLER ka bhai.
 > 4 -> -1      5 -> 4      2 -> -1      10 -> 2      8 -> 2
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (upar NEXT SMALLER ka code jaisa ka taisa chala ke dekh)
+> **▸ CODE KI TARAH CHAL** (upar NEXT SMALLER jaisa, bas loop RIGHT se: i = 4 -> 0)
 >
 > ```
-> i = 0   aaya 4                                    -> rakh lo          rakhe: 4
-> i = 1   aaya 5   5 < 4 ? nahi                     -> rakh lo          rakhe: 4, 5
-> i = 2   aaya 2   2 < 5 ? haan -> 5 ka jawab 2 ?
+> i = 4   aaya 8                                    -> rakh lo          rakhe: 8
+> i = 3   aaya 10  10 < 8 ? nahi                    -> rakh lo          rakhe: 8, 10
+> i = 2   aaya 2   2 < 10 ? haan -> 10 ka jawab 2   -> hata do
+>                  2 < 8 ? haan  -> 8 ka jawab 2    -> hata do          rakhe: 2
+> i = 1   aaya 5   5 < 2 ? nahi                     -> rakh lo          rakhe: 2, 5
+> i = 0   aaya 4   4 < 5 ? haan -> 5 ka jawab ?
 > ```
->
-> Par 2 to 5 ke RIGHT me hai. 5 ka sahi jawab 4 hai. Gadbad yahin hai.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
-> 1. Jawab dene wala naya number kis taraf se aana chahiye?
-> 2. To loop kis taraf chalaoge? Us taraf se chala ke `[-1, 4, -1, 2, 2]` aaya?
+> 1. Yahi array NEXT SMALLER jaisa i = 0 se chalaya hota to 5 ka jawab kya aata, aur wo 5 ke kis taraf baitha hai? To jawab dene wala naya number kis taraf se aana chahiye?
+> 2. i = 0 poora kar: loop khatam pe rakhe me kaun bache, unka jawab kya? `[-1, 4, -1, 2, 2]` aaya?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -2172,19 +2174,23 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > getMin() = 3, 7 gaya to bhi 3, 3 gaya to 5.
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (ek akela `mn` variable rakh ke chal)
+> **▸ CODE KI TARAH CHAL** (stack me har value ke saath {value, us waqt ka min})
 >
 > ```
-> push(5)   mn = 5        stack: 5
-> push(3)   mn = 3        stack: 5, 3
-> push(7)   mn = 3        stack: 5, 3, 7
-> pop()     pop()                         stack: 5      par mn me abhi bhi 3
+> push(5)    stack khaali                  -> {5, 5}       rakhe: {5,5}
+> push(3)    top ka min 5, naya 3          -> {3, 3}       rakhe: {5,5} {3,3}
+> push(7)    top ka min 3, naya 7          -> {7, ?}       rakhe: {5,5} {3,3} {7,?}
+> getMin()   top ka min                    -> 3
+> pop()      top {7,?} gaya                                rakhe: {5,5} {3,3}
+> getMin()   top ka min                    -> 3
+> pop()      top {3,3} gaya                                rakhe: {5,5}
+> getMin()   top ka min                    -> ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
-> 1. 3 hata to purana min 5 wapas kahan se aaye, neeche jhaanke bina?
-> 2. Har dabbe me number ke saath aur kya rakhoge?
-> 3. Pehla push(5) pe stack khaali: upar se milaane jaoge to?
+> 1. Ek akela `mn` variable rakha hota to dono pop ke baad `mn` me kya pada hota? Purana min 5 wapas kahan se aata?
+> 2. push(7) pe 7 ke saath min me kya gaya, 7 ya kuch aur? Kis do cheez me se chhota?
+> 3. Pehla push(5) pe stack khaali: top ka min padhne jaoge to?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >

@@ -828,11 +828,14 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 > **▸ CODE KI TARAH CHAL** (subsets wala ped, HAR node pe record)
 >
 > ```
-> [ ]                                   record
->  ├─ i=0 +1  [1]                       record
->  │           ├─ i=1 +2  [1,2]         record  ->  i=2 +2  [1,2,2]  record
->  │           └─ i=2 +2  [1,2] phir?   is call ka pehla chakkar nahi, pichhla bhi 2
->  └─ i=1 +2  [2]  ...   i=2 phir 2?
+> call (index 0)  [ ]                          record
+>  ├─ i=0  +1  call (index 1)  [1]             record
+>  │    ├─ i=1  +2  call (index 2)  [1,2]      record
+>  │    │    └─ i=2  +2  [1,2,2]               record     call (index 2) ka PEHLA chakkar
+>  │    └─ i=2  +2  [1,2]  DOBARA ?                       call (index 1) ka DOOSRA chakkar, pichhle chakkar me bhi 2 tha
+>  ├─ i=1  +2  call (index 2)  [2]             record
+>  │    └─ i=2  +2  [2,2]  lena hai ?                     call (index 2) ka PEHLA chakkar
+>  └─ i=2  +2  [2]  DOBARA ?                              call (index 0) ka TEESRA chakkar, pichhle chakkar me bhi 2 tha
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
