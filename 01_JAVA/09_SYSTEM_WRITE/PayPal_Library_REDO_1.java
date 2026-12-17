@@ -73,12 +73,88 @@ public class PayPal_Library_REDO_1 {
     // ============ yahan se TERA code ============
 
     static class Book implements IBook {
-        // yahan likh
+        @Override
+        public void setId(int id) {
+
+        }
+
+        @Override
+        public int getId() {
+            return 0;
+        }
+
+        @Override
+        public void setTitle(String title) {
+
+        }
+
+        @Override
+        public String getTitle() {
+            return "";
+        }
+
+        @Override
+        public void setAuthor(String author) {
+
+        }
+
+        @Override
+        public String getAuthor() {
+            return "";
+        }
+
+        @Override
+        public void setCategory(String category) {
+
+        }
+
+        @Override
+        public String getCategory() {
+            return "";
+        }
+
+        @Override
+        public void setPrice(int price) {
+
+        }
+
+        @Override
+        public int getPrice() {
+            return 0;
+        }
     }
 
 
     static class LibrarySystem implements ILibrarySystem {
-        // yahan likh
+        @Override
+        public void addBook(IBook book, int quantity) {
+
+        }
+
+        @Override
+        public void removeBook(IBook book, int quantity) {
+
+        }
+
+        @Override
+        public int calculateTotal() {
+            return 0;
+        }
+
+        @Override
+        public Map<String, Integer> categoryTotalPrice() {
+            return Map.of();
+        }
+
+        @Override
+        public List<BooksInfo> booksInfo() {
+            return List.of();
+        }
+
+        @Override
+        public List<CategoryAuthorWithCount> categoryAndAuthorWithCount() {
+            return List.of();
+        }
     }
 
     // ============ tests (chhoo mat) ============
