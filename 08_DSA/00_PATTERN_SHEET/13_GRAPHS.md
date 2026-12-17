@@ -2142,7 +2142,7 @@ Node *cloneGraph(Node *node) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: WEIGHTED SHORTEST PATH  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Dijkstra -> Cheapest Flights Within K Stops (LC-787).**
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Dijkstra -> Cheapest Flights Within K Stops (LC-787) -> Min Cost to Connect All Points (LC-1584, Prim).**
 >
 > Dhaancha = Dijkstra (tera hi code):
 > ```
@@ -2174,6 +2174,17 @@ Node *cloneGraph(Node *node) {
 >         dist[v] = distance + adjEdgeDistance;
 >         q.push({stops + 1, {v, distance + adjEdgeDistance}});
 >     }
+> ```
+>
+> ```
+> Min Cost to Connect All Points (LC-1584, Prim)    <- dist[] ki jagah vis[], RELAX nahi
+>     vector<bool> vis(n, false);
+>     if (vis[node])
+>         continue;
+>     vis[node] = true;
+>     sum += wt;                                     (pop pe hi jodo)
+>     if (vis[ngbr] == false)
+>         pq.push({ngbrWt, ngbr});                   (sirf EDGE ka wt, poora raasta nahi)
 > ```
 >
 > Copy pe likh: 0 -> 1 (100), 1 -> 2 (100), 0 -> 2 (500), k = 1. Heap ho to kaun pehle niklta? Stops kahan rukwate?
@@ -2559,6 +2570,189 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 ```
 
 **Milte-julte (mann ho to):** LC-1928 Minimum Cost to Reach Destination in Time
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+### ▸ MIN COST TO CONNECT ALL POINTS (LC-1584)
+
+**SAWAAL**
+
+2D plane pe points diye hain: points[i] = [xi, yi].
+Do points jodne ki cost = Manhattan distance = |xi - xj| + |yi - yj|.
+Saare points jodne ki MINIMUM cost lautao. Har do points ke beech EK hi raasta ho (cycle nahi).
+
+**Example 1**
+```
+Input:  points = [[0,0],[2,2],[3,10],[5,2],[7,0]]
+Output: 20
+Kyun:   (0,0)-(2,2) = 4, (2,2)-(5,2) = 3, (5,2)-(7,0) = 4, (2,2)-(3,10) = 9.
+        4 + 3 + 4 + 9 = 20. Isse sasta koi jod nahi.
+```
+
+**Example 2**
+```
+Input:  points = [[3,12],[-2,5],[-4,1]]
+Output: 18
+Kyun:   (3,12)-(-2,5) = 5 + 7 = 12, (-2,5)-(-4,1) = 2 + 4 = 6. 12 + 6 = 18.
+```
+
+**Example 3**
+```
+Input:  points = [[0,0]]
+Output: 0
+Kyun:   ek hi point, jodna kuch nahi.
+```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar DIJKSTRA ka bhai.
+- Dijkstra ne queue me kya daala tha, aur sawaal ne kya maanga tha? Yahan sawaal kya maang raha hai: shuru se poora raasta, ya bas jodne ki keemat?
+- dist[] yahan chahiye? Ya kisi aur cheez se pata chalega ki point jud chuka?
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (MIK video jaisa: 2D plane pe points plot karo, har point ko index ka naam do = node)
+>
+> ```
+> points = [[0,0],[2,2],[3,10],[5,2],[7,0]]
+>
+>   y
+>  10 |          2 (3,10)
+>     |
+>     |
+>   2 |      1 (2,2)          3 (5,2)
+>   0 |  0 (0,0)                       4 (7,0)
+>     +------------------------------------------ x
+>
+> edge ka weight = |x1 - x2| + |y1 - y2|   (sawaal ne diya)
+>   0-1 = |2-0| + |2-0|  = 2 + 2 = 4
+>   1-3 = |5-2| + |2-2|  = 3 + 0 = 3
+>   1-2 = |3-2| + |10-2| = 1 + 8 = 9
+>   3-4 = |7-5| + |0-2|  = 2 + 2 = 4
+>   2-3 = |5-3| + |2-10| = 2 + 8 = 10
+>   0-3 = |5-0| + |2-0|  = 5 + 2 = 7
+> ```
+>
+> **▸ AANKH SE DEKH** (jodne ke bahut tareeke, sab "connected", par keemat alag)
+>
+> ```
+> ek tareeka:     0-1, 1-2, 2-3, 3-4, 0-3  =  4 + 9 + 10 + 4 + 7 = 34   (sab jude, par mehenga)
+> doosra tareeka: 0-1, 1-3, 1-2, 3-4       =  4 + 3 + 9 + 4      = 20   (isse sasta nahi)
+>
+> "sab connected + kul weight MINIMUM" = MST  ->  Prim
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> Pehle adj khud banao (sawaal ne edges nahi diye, sirf points):
+> ```
+> i = 0:  j = 1, 2, 3, 4      (j = i + 1 se)
+>         0-1 ki doori nikaali  ->  adj[0] me {1, 4}  aur usi waqt adj[1] me {0, 4}
+> i = 1:  j = 2, 3, 4         (1-0 dobara nahi, i = 0 pe ho chuka)
+> ```
+>
+> Phir Prim (dabba {wt, node}, sabse chhota pehle; vis sab false; sum = 0):
+>
+> ```
+> nikla {0, 0}   sum = 0    daala 1:4  2:13  3:7  4:7
+> nikla {4, 1}   sum = 4    daala 2:9  3:3  4:7
+> nikla {3, 3}   sum = 7    daala 2:10  4:4
+> nikla {4, 4}   ...
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Node 1 se daalte waqt 3 ke liye `3` daala ya `4 + 3 = 7`? Kyun?
+> 2. Aage chal ke {7, 3} bhi niklega, jab 3 jud chuka. Tab kya?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **adj khud banao:** `j = i + 1` se, aur `adj[i]` + `adj[j]` dono ek saath, taaki i = 1 pe 1-0 dobara na nikaalna pade (MIK).
+> - **sirf edge ka wt push:** sawaal poora raasta nahi, jodne ki keemat maang raha hai. Isliye `dist + wt` nahi, sirf `wt`.
+> - **`if (vis[node]) continue;`** jud chuka to dobara nahi jodna. {7, 3} yahin chhoot jaata.
+> - **pop pe `sum += wt`:** jab node pehli baar nikla, wahi sabse sasti jod thi.
+> - Arpan (16-Dec): "Prim alag algorithm nahi, Dijkstra hi hai. dist ki jagah sirf wt, relax nahi, vis + sum. Dijkstra me poora raasta maanga tha, isliye dist; yahan nahi maanga."
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN / SAAR:** "return the minimum cost to make all points connected" = sab jude + kul weight minimum = MST (MIK: "sawaal padhte hi pakda"). Code = Dijkstra, bas 2 line badli: push me sirf edge wt, dist[] ki jagah vis[] + pop pe sum. Edges nahi diye to pehle adj khud banao.
+>
+> **JUDA:** Dijkstra (upar, wahi heap + {wt, node}) · Cheapest Flights (upar, wahi parivaar) · source: codestorywithMIK Graph Concepts video 35 (youtube hsr7KolYDH0).
+
+**CODE**
+```cpp
+int dijkstra(int n, vector<vector<pair<int, int>>> &adj)
+{
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+    vector<bool> vis(n, false);
+    pq.push({0, 0}); // {distance, node}
+    int sum = 0;
+
+    while (!pq.empty())
+    {
+        int wt = pq.top().first;
+        int node = pq.top().second;
+        pq.pop();
+
+        if (vis[node])                  // ★ jud chuka -> dobara nahi
+            continue;
+
+        vis[node] = true;
+        sum += wt;                      // ★ pop pe jodo: pehli baar nikla = sabse sasti jod
+
+        for (auto &it : adj[node])
+        {
+            int ngbr = it.first;
+            int ngbrWt = it.second;
+            if (vis[ngbr] == false)
+            {
+                pq.push({ngbrWt, ngbr}); // ★ sirf EDGE ka wt (Dijkstra me dist + wt tha)
+            }
+        }
+    }
+    return sum;
+}
+
+int minCostConnectPoints(vector<vector<int>> &points)
+{
+    int n = points.size();
+    vector<vector<pair<int, int>>> adj(n);
+
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = i + 1; j < n; j++)
+        {
+            int x1 = points[i][0];
+            int y1 = points[i][1];
+
+            int x2 = points[j][0];
+            int y2 = points[j][1];
+
+            int d = abs(x1 - x2) + abs(y1 - y2);
+
+            adj[i].push_back({j, d});
+            adj[j].push_back({i, d});
+        }
+    }
+
+    return dijkstra(n, adj);
+}
+```
+
+**Milte-julte (mann ho to):** LC-1135 Connecting Cities With Minimum Cost
 
 
 

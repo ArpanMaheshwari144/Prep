@@ -1,6 +1,7 @@
 # HLD NAAM KI LIST
 
 > Arpan bhai, kahani tujhe aati hai. Ye page sirf NAAM ke liye hai: scene dekh ke muh se seedha naam nikle.
+> Har naam: **Sawaal** (jo poochha tha) -> **Tera jawab** (tere shabd) -> **Iska naam**. Pehle sawaal padh, khud bol, phir neeche milao.
 > Har naam ke saath tere hi notes ki line, aur link pe ek click me wahi line khulti hai.
 > Roz HLD slot me 2-3 naam ki practice, jo naam aaye wo yahan judta jaata hai.
 
@@ -8,8 +9,10 @@
 
 ### CACHE (Redis / app ke andar local cache)
 
-- **Kab bolna:** wahi data baar-baar padha ja raha, DB haanf raha, data kam badalta hai.
-- **Teri kahani:** parchi. Ek baar DB (bada register) se padho, phir sabko parchi se do.
+- **Sawaal (15-Dec):** ek app ka "today's offers" page ek second me lakhon log kholte hain. Har baar wahi data DB se padhna pad raha hai, aur DB haanf raha hai. Data din me ek-do baar hi badalta hai. Beech me kya lagayega?
+- **Tera jawab:** parchi laga dunga. Baar-baar office (DB) nahi jaunga, ek parchi pe likh ke rakh lunga aur sabko wahi data deta rahunga.
+- **Iska naam:** CACHE (Redis, ya app ke andar local cache).
+- **Notes ki kahani:** parchi. Ek baar DB (bada register) se padho, phir sabko parchi se do.
 - **Tere notes:**
   - [URL kadam 3: "chhota register pehle (cache, Redis)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L24)
 
@@ -17,9 +20,11 @@
 
 ### CIRCUIT BREAKER (OPEN / HALF-OPEN / CLOSED)
 
-- **Kab bolna:** bahar ki service (bank, PSP, SMS company) down hai, har call latak ke fail, tere thread phase, baaki kaam bhi atka.
-- **Teri kahani:** 3-4 baar fail -> us pe call band (OPEN). Beech-beech me "tu theek hai?" (HALF-OPEN). Chal gaya to wapas normal (CLOSED).
+- **Sawaal (15-Dec):** teri payment service bahar ke bank ka API call karti hai. Bank down hai, to har call 30 second latak ke fail ho rahi hai. Saare thread usi intezaar me phase hain, aur baaki kaam (order dekhna, profile) bhi atak gaye. Kya karega, aur us tareeke ka naam kya hai?
+- **Tera jawab:** uske intezaar me nahi baithunga, baar-baar call nahi karunga. 5-6 baar fail (threshold) hua to us pe call band, baaki service apna kaam karti rahe. Thodi der baad dekho, kaam kar raha hai to wapas chalu. (Naam bhoola, "backoff / jitter" bola tha.)
+- **Iska naam:** CIRCUIT BREAKER. Call band = OPEN, "tu theek hai?" wali ek-do call = HALF-OPEN, wapas normal = CLOSED.
 - **Backoff / jitter se farak:** backoff + jitter = retry ke beech kitna ruko (1s, 2s, 4s + thoda random). Circuit breaker = call hi band.
+- **Notes ki kahani:** 3-4 baar fail -> us pe call band (OPEN). Beech-beech me "tu theek hai?" (HALF-OPEN). Chal gaya to wapas normal (CLOSED).
 - **Tere notes:**
   - [Notification: "2-3 baar fail to traffic backup se", "tu theek hai?"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L227)
   - [Payment: "PSP 3-4 baar chup to dead mark"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L260)
@@ -31,10 +36,143 @@
 
 ### FAIL-OPEN / FAIL-CLOSED
 
-- **Kab bolna:** jis dabbe se faisla hota tha (rate limiter ka Redis, scan) wahi gir gaya.
-- **FAIL-OPEN** = request jaane do (feed, signup). **FAIL-CLOSED** = request roko (OTP, payment, scan se pehle download).
-- **Teri kahani:** club ka bodyguard: VIP ko mat roko, aira-gaira ko roko. Redis gira to har gateway apni kachchi ginti se had lagaye (had / N).
+- **Sawaal (15-Dec):** tera rate limiter har request pe Redis me count check karta hai. Ek din Redis gir gaya, count padh hi nahi sakte. Ab aane wali request ko jaane dega ya rokega? Dono faislon ke naam kya hain, aur kab kaunsa?
+- **Tera jawab:** payment aur OTP pe band karna padega (OTP pe chor dhadadhad bhejega), baaki (signup, feed) ko jaane do.
+- **Iska naam:** FAIL-OPEN = request jaane do (feed, signup). FAIL-CLOSED = request roko (OTP, payment, scan se pehle download).
+- **Notes ki kahani:** club ka bodyguard: VIP ko mat roko, aira-gaira ko roko. Redis gira to har gateway apni kachchi ginti se had lagaye (had / N).
 - **Tere notes:**
   - [Rate limiter: "guard ka Redis gira, dono khule, bouncer 5-5"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L234)
   - [URL: "copy bhi giri to fail open, sab DB se"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L174)
   - [File upload: "CLEAN tak download nahi" = fail-closed](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/07_file_upload_validate_system/FILE_UPLOAD_HAND_NOTES.md?plain=1#L345)
+
+<br>
+
+### IDEMPOTENCY KEY
+
+- **Sawaal (15-Dec):** user ne "Pay Rs 500" dabaya. Request server tak gayi, paisa kat bhi gaya, par jawab aate waqt user ka net chala gaya. App ko jawab nahi mila, to app ne wahi request dobara bhej di. Rs 500 do baar na kate: server ko kaise pata chalega ki ye wahi purani request hai? Naam kya?
+- **Tera jawab:** pehli baar payment ke saath ek ID rakh lenge ("arpan123"). Net gaya, retry hua, ya user ne dhadadhad do baar dabaya, wahi ID dobara aayi = ye pehle process ho chuka, dobara nahi karna.
+- **Iska naam:** IDEMPOTENCY KEY.
+- **Tere notes:**
+  - [Payment: "Pay do baar dabaya, phone ki key, server reject"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L203)
+  - [Stock: "chaabi ka taala, wahi chaabi dobara = nikal"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md?plain=1#L143)
+  - [Uber: "ID jodna bas, sab me ID jodna"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/15_uber/UBER_HAND_NOTES.md?plain=1#L253)
+  - [Kafka: "pakki id, dobara aaye to phenko" (idempotent consumer)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L324)
+
+<br>
+
+### LOAD SHEDDING
+
+- **Sawaal (15-Dec):** big sale ka din, server poora bhar gaya. Request aa rahi: login, payment / order, "aapke liye recommended", analytics click. Naya server 5-10 min me aayega. Tab tak sab dheema na pade, kya karega?
+- **Tera jawab:** login, payment, order ko jaane do; recommended list aur analytics click ko abhi roko.
+- **Iska naam:** LOAD SHEDDING.
+- **Rate limiter se farak:** rate limiter = ek-ek user ki had (ek bande ki minute me 5). Load shedding = server bhara, hum tay karte kaunsa kaam abhi phenko. (Tune pehle "rate limiter" bola tha, isliye ye line.)
+- **Tere notes:**
+  - [Rate limiter: "server hi bhar gaya, kam zaroori pehle hatao"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L323)
+
+<br>
+
+### DLQ (DEAD LETTER QUEUE)
+
+- **Sawaal (16-Dec):** Kafka se order ke message aa rahe, worker ek-ek utha ke SMS bhejta. Ek message ka phone number kharab, 3 retry, teeno fail, peeche hazaaron achhe message ruke. Us ek ke saath kya, taaki line chale aur wo kho bhi na jaaye?
+- **Tera jawab:** seedha naam, "dead letter".
+- **Iska naam:** DLQ (Dead Letter Queue).
+- **Tere notes:**
+  - [Notification: "galat number = DLQ"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L52)
+
+<br>
+
+### OUTBOX
+
+- **Sawaal (16-Dec):** order DB me save hua, Kafka pe event jaane se theek pehle server gira. Order DB me pada, kisi ko khabar nahi. Aisa kya ki DB me likha to event bhi pakka jaaye?
+- **Tera jawab:** DB me hi status rakh lo, `sent = false`. Kafka pe chala gaya to `sent = true`. Jab tak false hai, pata hai abhi nahi gaya. Dobara gaya to consumer idempotent hai, ek hi baar chalega.
+- **Iska naam:** OUTBOX pattern.
+- **Tere notes:**
+  - [Notification: "vasiyat: order ke saath hi likh de"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L130)
+
+<br>
+
+### CONSISTENT HASHING
+
+- **Sawaal (16-Dec):** cache me 4 Redis, key ka server `hash(key) % 4`. 5va joda, `% 5` hua, lagbhag har key ka server badla, saari bheed DB pe. Naya server jude to sirf thodi keys hilein, kaise?
+- **Tera jawab:** gol dabbe me khada kar do. Insaanon ki gol zanjeer, naya aadmi beech me aaye to sirf aas-paas ke do hilte, poori zanjeer nahi.
+- **Iska naam:** CONSISTENT HASHING.
+- **Tere notes:**
+  - [URL: "10vi almari, mod se sab badle, gol chakkar"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L259)
+
+<br>
+
+### QUORUM
+
+- **Sawaal (16-Dec):** data 3 server pe copy. Photo badli, "ho gaya" ek server ke confirm pe. Turant padhna doosre server se, purani photo dikhi. Har baar teeno ka intezaar kiye bina nayi photo kaise?
+- **Tera jawab:** `W + R > N`, naam quorum.
+- **Iska naam:** QUORUM (`W + R > N`, jaise 3 me 2 pe likho, 2 se padho).
+- **Tere notes:**
+  - [URL: "do me likho, do se padho"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L40)
+  - [Twitter: "mast DP gaayab, do pe likho do se padho"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L79)
+
+<br>
+
+### EXPONENTIAL BACKOFF + JITTER
+
+- **Sawaal (16-Dec):** bahar ka payment provider 30 sec gira. 10,000 request fail, sab har 1 sec pe ek saath retry. Provider uthte hi 10,000 ek saath girti, wo phir gir jaata. Retry ka kya tareeka?
+- **Tera jawab:** dheere-dheere, jaise sote bande ko uthate: pehle halka dhakka, phir ruk ke, phir zor se (1, 2, 4 sec). Aur sab ek saath hamla na karein: backoff karoge to jitter saath hi, thoda random to daalna padega, warna dikkat.
+- **Iska naam:** EXPONENTIAL BACKOFF (gap badhte jaana) + JITTER (sab ek saath na toot padein).
+- **Do alag tukde:** backoff = EK request ka intezaar badhta (1, 2, 4). Jitter = har request ke intezaar me thoda RANDOM aage-peeche, taaki 10,000 alag-alag pal pe pahunchein. Saath lagte hain, isliye naam saath bolte.
+- **Tere notes:**
+  - [Notification: "1, 2, 5 sec, aur thoda aage-peeche (6, 5)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L253)
+
+---
+
+### PRESIGNED URL
+
+- **Sawaal (17-Dec):** users phone se 2 GB video upload kar rahe. Har video pehle app server pe aati, phir S3. Server ki bandwidth aur memory khatam. Video server ko touch kiye bina seedha S3 me jaaye, par S3 sabke liye khula bhi na ho. Kya karega, naam kya?
+- **Tera jawab:** bank ka LOCKER. Pura bank tera nahi, sirf tera locker. Pehle manager (hamara server) ke paas jaao, wo ek TOKEN deta hai; token se sirf apna locker khulta, sabke nahi. Client server se bole "video upload karni", server S3 ka token / link de aur DB me likh le; client seedha S3 me daale; S3 upload ke baad event bheje, hum DB se milayein.
+- **Iska naam:** PRESIGNED URL (S3 ka thodi der ke liye, ek hi file ka signed link).
+- **Notes ki kahani:** "kahin aur bhej, apne server pe na la".
+- **Tere notes:**
+  - [Twitter: "50,000 log 1 GB video -> apne server pe na lao, seedha S3 (presigned URL)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L62)
+
+---
+
+### FAN-OUT ON WRITE
+
+- **Sawaal (17-Dec):** Rahul post karta, 300 followers. Har follower feed khole to server unke 500 following ke latest post DB se uthata, jodta, sort karta. Feed dheemi. Rahul ke post karte hi aisa kya ki feed kholte waqt jodna hi na pade?
+- **Tera jawab:** LIBRARY. 10 log roz aate, har baar khud book dhoondhte, bheed. Library wale ko pata hai kaun kaunsi book padhta, to pehle se utha ke unki DESK pe rakh do; aao, padho, niklo. Yahan: post aate hi followers ki feed pehle se bana ke PUSH kar do, app khule to feed garma-garam.
+- **Iska naam:** FAN-OUT ON WRITE (push model; har follower ka pehle se bana inbox, Redis). Ulta = FAN-OUT ON READ (Kohli jaise crore followers pe; dono saath = hybrid).
+- **Notes ki kahani:** "apne paas rakhunga, dost apna mujhe de do".
+- **Tere notes:**
+  - [Twitter: "500 logon ke tweet milao, feed 6-7 sec -> pehle se har user ka dabba (Redis inbox, fan-out on write)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L42)
+
+---
+
+### ROW LOCK / ATOMIC UPDATE (check + kaato ek saath)
+
+- **Sawaal (17-Dec):** wallet me Rs 1000. Ek second me do phone se Rs 800 aur Rs 700. Dono request ne 1000 padha, dono ne kaata, account minus. DB level pe kya karoge?
+- **Tera jawab:** do raaste. (1) account pe LOCK, ek request andar, baaki ruki; mehenga, bahut cheezein rukti. (2) isliye DEKHNA aur GHATANA ek hi baar me: 800 aayi, dekha + ghataya, khatam; 700 aayi, balance nahi, mana.
+- **Iska naam:** (1) ROW LOCK = `SELECT ... FOR UPDATE` (pessimistic lock). (2) ATOMIC CONDITIONAL UPDATE = `UPDATE ... SET balance = balance - 800 WHERE balance >= 800` (ek query me check + kaato; SCALD ka C).
+- **Notes ki kahani:** "dekhna aur kaatna ek order me".
+- **Tere notes:**
+  - [Banking: "600 me do counter pe 500-500 -> dekhna aur kaatna ek order me (WHERE balance >= 500, row lock)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md?plain=1#L40)
+  - [Banking: "lock lagao, ek-ek karke, pehle dekho phir kaato" = SELECT ... FOR UPDATE](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md?plain=1#L227)
+
+---
+
+### GEOHASH / H3 (shehar ko dabbon me baanto)
+
+- **Sawaal (17-Dec):** shehar ke 2 lakh drivers ki live lat / long. User ko 2 km ke andar wale chahiye. Har request pe 2 lakh ki doori naap rahe, dheema. Shehar ko kaise todoge?
+- **Tera jawab:** Arpan CP pe khada, driver ISBT, AIIMS, Lajpat Nagar, Gurgaon tak. Door wale ko request bhejne ka matlab nahi. Arpan ki jagah ke aas-paas chhoti lakeer (radius) kheencho, usme driver dekho; koi nahi to radius bada karo, phir aur bada. Uber yahi hexagon se karta.
+- **Iska naam:** GEOHASH (shehar ko grid ke dabbon me, sirf apna + padosi dabba). Uber ka hexagon wala = **H3**. Radius bada karna = aas-paas ke ring / padosi dabbe jodna.
+- **Notes ki kahani:** "naksha dabbon me, sirf apna dabba".
+- **Tere notes:**
+  - [Uber: "5 lakh driver ka fasla naap raha -> naksha dabbon me, sirf apna dabba (geohash)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/15_uber/UBER_HAND_NOTES.md?plain=1#L35)
+
+---
+
+### HEARTBEAT (+ TTL)
+
+- **Sawaal (17-Dec):** driver ka phone band / tunnel me net gaya, server pe abhi bhi "online", ride assign ho rahi. Server ko kaise pata ki driver zinda hai?
+- **Tera jawab:** uska PHONE hi uski pehchaan. Phone se lagaataar baat karte raho, har 4-5 sec "haan bhai zinda hai" (1-2 sec nahi, lakhon driver, server phat jaayega). 1-2 baar jawab nahi aaya to list se hata do. Wapas aaye, phone phir signal bheje, wapas list me.
+- **Iska naam:** HEARTBEAT (har kuch sec "main zinda hoon"). List me entry pe TTL: heartbeat na aaye to apne aap expire.
+- **Notes ki kahani:** "tu hai kya?" Jawab nahi to ghar bhejo.
+- **Tere notes:**
+  - [Twitter: "worker 7 gira -> 'tu hai kya?', naya banda (heartbeat, retry, checkpoint)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L65)

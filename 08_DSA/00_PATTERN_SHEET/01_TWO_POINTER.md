@@ -2247,8 +2247,14 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 > </details>
 
 > [!IMPORTANT]
-> **kyun SAFE:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakki khadi hai,
+> **Sawaal:** do pointer me har kadam pe sirf EK taraf ka paani gin ke aage badh jaate hain, doosri taraf poori
+> dekhi bhi nahi. Ye SAFE kyun hai, galat jawab kyun nahi aata?
+>
+> **Jawab:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakki khadi hai,
 > to had isi chhoti taraf ke max se tay hoti.
+>
+> e.g. leftMax = 2, rightMax = 3: left wale bar pe paani = 2 - height. Right me beech me kuch bhi ho, kam se kam
+> 3 ki deewar to hai hi, to had 2 hi rahegi.
 >
 > **★ MILNE KI JAGAH:** dono pointer jahan milte, wo cell kabhi process nahi hota. Deewar dekh ke chalne se
 > badi deewar apni jagah rukti -> dono SABSE UNCHI deewar pe milte, jahan paani hota hi nahi.
@@ -2412,6 +2418,15 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 >
 > ```
 > a, a, a (3)  +  "aa", "aa" (2)  +  "aaa" (1)  =  6
+> ```
+>
+> **▸ VIDEO WALI TASVEER** (MIK, "aaaa", index 0-3)
+>
+> ```
+> odd  (beech me EK):   a  a [a] a       i = beech     -> solve(i, i)
+> even (beech me DO):   a [a  a] a       i, j = beech  -> solve(i, i + 1)
+>
+> dono me:   <- i      j ->     (jab tak dono same, bahar phailo)
 > ```
 >
 > **▸ CODE KI TARAH CHAL** (har index ko beech maan ke dono taraf phail)

@@ -1039,7 +1039,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BS ON ANSWER  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Koko Eating Bananas (LC-875) -> Capacity To Ship Packages Within D Days (LC-1011) -> Split Array Largest Sum (LC-410).**
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Koko Eating Bananas (LC-875) -> Capacity To Ship Packages Within D Days (LC-1011) -> Split Array Largest Sum (LC-410) -> Aggressive Cows (GFG / SPOJ).**
 >
 > Dhaancha (teeno me DITTO same, tera hi code): JAWAB pe BS. Chal gaya to aur CHHOTA dhoondho (left).
 > ```
@@ -1080,9 +1080,23 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >                 sum = nums[i];                     (naya tukda isi se shuru)
 >             }
 >             return count <= k;
+>
+>
+> Aggressive Cows (GFG / SPOJ)                       <- ULTA: yahan SABSE BADA chahiye (min doori ko MAX)
+>     pehle sort(stalls)
+>     low = 1,   high = sabse badi jagah
+>     if (solve(mid)) { ans = mid; low = mid + 1; }   (chal gaya -> aur BADA try, right)
+>     else high = mid - 1;
+>     solve:  if (nums[i] - lastPos >= mid) {        (itni doori pe agli gaay)
+>                 count++;
+>                 if (count == k)
+>                     return true;
+>                 lastPos = nums[i];
+>             }
+>             return false;
 > ```
 >
-> Yaad aaya? Koko me `low = 1` par Ship / Split me `low = sabse bada` kyun?
+> Yaad aaya? Koko me `low = 1` par Ship / Split me `low = sabse bada` kyun? Aur Cows me `high = mid - 1` ki jagah `low = mid + 1` kyun?
 
 > [!TIP]
 > **Arpan bhai, RUK. BS KYUN LAGTA (koko se):** piles = [3,6,7,11], h = 8  ->  jawab 4
@@ -1489,6 +1503,147 @@ int splitArray(vector<int> &nums, int k) {
 ```
 
 **Milte-julte (mann ho to):** GFG Allocate Minimum Pages (Book Allocation) · GFG Painter's Partition
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+### ▸ AGGRESSIVE COWS (GFG / SPOJ AGGRCOW)
+
+**SAWAAL**
+
+n stall ek line pe, stalls[i] = jagah (sorted NAHI diye). k gaayein, har gaay alag stall me.
+Aisa rakho ki kisi bhi do gaayon ke beech ki SABSE KAM doori jitni ho sake utni BADI ho. Wo doori lautao.
+
+**Example 1** (Striver BS-17 wala)
+```
+Input:  stalls = [0,3,4,7,10,9], k = 4
+Output: 3
+Kyun:   sort: 0 3 4 7 9 10. 0, 3, 7, 10 pe rakho: dooriyan 3, 4, 3 -> sabse kam 3.
+        doori 4 rakhni ho: 0, 4, 9 -> sirf 3 gaay bachi. Isliye 3.
+```
+
+**Example 2**
+```
+Input:  stalls = [1,2,4,8,9], k = 3
+Output: 3
+Kyun:   1, 4, 8 pe: dooriyan 3, 4 -> sabse kam 3.
+```
+
+**Example 3**
+```
+Input:  stalls = [4,2,1,3,6], k = 2
+Output: 5
+Kyun:   do hi gaay: 1 aur 6.
+```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar KOKO ka bhai.
+- Koko me "kam se kam" speed chahiye thi. Yahan "sabse kam doori" ko kya karna hai: chhota ya bada?
+- doori 3 se gaayein baith gayi, to 2 se baithengi? 4 se nahi baithi, to 5 se? Line kis taraf HAAN hai?
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (Striver BS-17 ka board)
+>
+> ```
+> stalls = [0,3,4,7,10,9], k = 4
+> line pe kram se:   0    3    4    7    9    10
+> ```
+>
+> **▸ AANKH SE DEKH** (4 gaayein bithane ke kai tareeke; har tareeke me PAAS-PAAS wali gaayon ki doori dekho, unme SABSE KAM)
+>
+> ```
+>            0    3    4    7    9    10
+> tareeka 1: C1   C2   C3   C4                 dooriyan 3, 1, 3   -> sabse kam 1
+> tareeka 2: C1        C2        C3   C4       dooriyan 4, 5, 1   -> sabse kam 1
+> tareeka 3: C1        C2   C3        C4       dooriyan 4, 3, 3   -> sabse kam 3
+>
+> 1, 1, 3 me sabse BADA = 3   ->  jawab 3
+> ```
+> Sabse kam doori hamesha PAAS-PAAS wali gaayon me hi hogi, door wali me nahi. Isliye pehle line pe kram se (sort).
+>
+> **▸ CODE KI TARAH CHAL** (Striver: ek doori maan lo, C1 hamesha pehle stall pe, agli gaay tab jab doori >= utni)
+>
+> ```
+> doori 1:  C1=0  C2=3  C3=4  C4=7          -> 4 baithi   HAAN
+> doori 2:  C1=0  C2=3  (4 nahi, 1)  C3=7  C4=9   -> HAAN
+> doori 3:  C1=0  C2=3  C3=7  C4=10         -> HAAN
+> doori 4:  C1=0  (3 nahi)  C2=4  (7 nahi)  C3=9  (10 nahi)   -> sirf 3   nahi
+>
+> doori:  1     2     3   |   4     5   ...
+>        HAAN  HAAN  HAAN |  nahi  nahi     4 pe nahi baithi to 5, 6 pe bhi nahi  ->  AAKHRI HAAN = 3
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Stalls jaise diye waise hi gaayein bithaogi to kya galat hoga?
+> 2. HAAN mila to aur bada try karoge ya chhota? `low` khiskega ya `high`?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **pehle sort:** jagahein ulti-seedhi hain, line pe kram se bithana hai.
+> - **HAAN -> `ans = mid; low = mid + 1;`** Koko ka ULTA: wahan sabse chhota, yahan sabse bada.
+> - **solve:** pehli gaay `nums[0]` pe, agli tab jab `nums[i] - lastPos >= mid`, `count >= k` to HAAN.
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN / SAAR:** "sabse kam (min) ko sabse bada (max) karo" = BS on answer, bas disha ULTI (HAAN pe right). Koko + 2 badlaav: sort, aur `low = mid + 1`. (Arpan 16-Dec: "solve alag tha, baaki poora Koko".)
+
+**CODE**
+```cpp
+bool solve(vector<int> &nums, int k, int mid)
+{
+    int lastPos = nums[0], count = 1;
+    for (int i = 1; i < nums.size(); i++)
+    {
+        if (nums[i] - lastPos >= mid)       // ★ itni doori pe agli gaay
+        {
+            count++;
+            if (count == k)
+            {
+                return true;
+            }
+            lastPos = nums[i];
+        }
+    }
+    return false;
+}
+
+int aggressiveCows(vector<int> stalls, int k)
+{
+    sort(begin(stalls), end(stalls));       // ★ pehle sort
+    int low = 1;
+    int high = *max_element(begin(stalls), end(stalls));
+    int ans = -1;
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+        if (solve(stalls, k, mid))
+        {
+            ans = mid;
+            low = mid + 1;                  // ★ HAAN -> aur BADA (Koko ka ulta)
+        }
+        else
+            high = mid - 1;
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-1552 Magnetic Force Between Two Balls (yahi sawaal)
 
 **ISI FAMILY KE AUR (kahani alag, shell wahi):**
 
@@ -2149,6 +2304,8 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 >
 > Pehli baar line ke size pe 10-15 min atka (1, 3, 7 / 7, 11 wali line try ki). Even me bracket chhoota: 3.5 aaya, sahi 2.5. REDO me sahi line wala `if (x1 <= x4 && x2 <= x3)` hi bhool gaya. "Px - 1 kyun?" -> Px ginti hai, index nahi.
 >
+> 17-Dec REDO_4 (sheet band, copy pe line pehle, 12/12): logic sahi, par variable ka naam fisla, aur `if (x1 <= x4 && x2 <= x3)` ke andar wala `(m + n) % 2` (even / odd) wala hissa fisla. Arpan: "logic me galti nahi, copy ka khel; dhyan se karun to nahi fislunga."
+>
 > </details>
 
 **CODE**
@@ -2180,5 +2337,334 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
     return 0.0;
 }
 ```
+
+
+
+<br>
+<br>
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): STRENGTH OF SOLDIERS (asli OA, Telstra iMocha 16-Dec), sort ki copy pe BS, sabse door = KINARA ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, kisi pattern se seedha nahi aata. Iski trick: SOLDIER `nums` me khada, SAATHI sorted `dummy` me dhoondho.**
+>
+> ```
+> Strength of Soldiers (Telstra OA)
+>     dummy = nums;  sort(dummy)                      (nums waisa hi: jawab original order me)
+>     for i in nums:  limit = 3 * nums[i]
+>         BS on dummy: dummy[mid] <= limit -> j = mid; low = mid + 1   (3 guna tak ka AAKHRI)
+>         j == 0  -> 0                                (line me sirf khud)
+>         diff  = |nums[i] - dummy[j]|                (right kinara)
+>         diff2 = |nums[i] - dummy[0]|                (left kinara)
+>         diff >= diff2 -> dummy[j]  warna dummy[0]   (barabar pe BADA = dummy[j])
+> ```
+>
+> Yaad aaya to badhiya, nahi to neeche apna brute dekh, phir copy pe `18 7 9 2` chala.
+
+### ▸ STRENGTH OF SOLDIERS (Telstra iMocha OA, 16-Dec)
+
+**SAWAAL**
+
+N soldiers, har ek ki strength di hai. Har soldier ke liye ek REPLACEMENT:
+1. baaki N-1 me se (khud nahi)
+2. strength <= us soldier ki strength ka 3 guna
+3. jiska farak (|strength farak|) SABSE BADA
+4. farak barabar -> BADI strength wala
+5. koi na mile -> 0
+
+Har soldier ke replacement ki strength, original order me. n <= 10^5.
+
+**Example 1**
+```
+Input:  18 7 9 2
+Output: 2 18 18 0
+Kyun:   18: limit 54, sab chalenge, 2 sabse door (16)      -> 2
+         7: limit 21, 18 se farak 11, 2 se 5              -> 18
+         9: limit 27, 18 se farak 9, 2 se 7               -> 18
+         2: limit 6, baaki sab bade                       -> 0
+```
+
+**Example 2**
+```
+Input:  1 2 3 4 5
+Output: 3 5 5 1 1
+Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.** (16-Dec: Telstra me copy nahi uthayi, AI se hint, BS pe bhaaga. Raat ko copy pe khud nikla.)
+>
+> **▸ COPY PE LIKH** (tera wala)
+>
+> ```
+> nums  = 18  7  9  2        (soldier yahan, ORIGINAL order)
+> dummy =  2  7  9 18        (sort ki copy, saathi yahan)
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 18 ke liye 2, 7, 9 teeno chalenge (54 tak), par 2 sabse DOOR -> 2
+> 7 ke liye beech wale (9) kabhi nahi jeette; jeetta hamesha KINARE wala: dummy[0] ya 3 guna tak ka aakhri
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (soldier `nums[i]`, BS `dummy` pe)
+>
+> ```
+> soldier 2 :  limit 6   ->  j = 0 (sirf khud)                  ->  0
+> soldier 7 :  limit 21  ->  j = 3 (18)   |7-18| = 11, |7-2| = 5  ->  ?
+> soldier 18:  limit 54  ->  j = 3 (KHUD) |18-18| = 0, |18-2| = 16 ->  ?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. 18 ke liye `j` khud pe ruka. Fir bhi jawab sahi kaise aayega, alag case chahiye?
+> 2. Barabar farak pe `dummy[j]` ya `dummy[0]`? Sorted me bada kaun?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **soldier `nums[i]`, saathi `dummy`:** ek hi array pe dono chalaye to jawab sorted order me aata (16-Dec ka "order" wala jaal).
+> - **18 ke liye j khud:** farak 0 aata, `dummy[0]` wala 16 apne aap jeet jaata. Alag case nahi chahiye.
+> - **`j == 0` -> 0:** line me sirf soldier khud.
+> - **`diff >= diff2` -> `dummy[j]`:** teen case (diff bada, barabar, diff2 bada) do hisson me; barabar pe bada = `dummy[j]`.
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - Telstra (16-Dec): copy nahi, test ke AI se hint, sirf brute (dikhte 3 test pass), optimal nahi.
+> - BS me `dummy[mid] <= limit` pe `high = mid - 1` likh diya (pehla dhoondha, aakhri chahiye tha) -> sab `j = 0`, output `0 0 0 2`.
+> - Pehle sirf `diff2 == diff` -> `dummy[j]`, warna `dummy[0]`: soldier 7 (11 vs 5) pe 2 aata. Teesra case bhool gaya tha.
+> - `for` pehle `dummy` pe chalaya, soldier `dummy[i]` -> order ulta.
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN / SAAR:** "har element ke liye, shart ke andar, SABSE DOOR / PAAS saathi" + n = 10^5 -> sort ki COPY + har element pe BS. Sabse door = kinara (dummy[0] ya BS wala j). Arpan (17-Dec raat): "is sawaal me trick nahi thi, proper copy-pen ka sawaal; BS nikaalna hi badi baat, pattern brute se aaya".
+
+**BRUTE (Arpan, 16-Dec shaam, 02_BRUTE ke teen sawaal se khud)**
+```cpp
+vector<int> replacements(vector<int> strength)
+{
+    vector<int> ans;
+    for (int i = 0; i < strength.size(); i++)
+    {
+        int maxDiff = 0;
+        int val = 0;
+        for (int j = 0; j < strength.size(); j++)
+        {
+            if (strength[j] <= 3 * strength[i] && j != i)
+            {
+                int diff = abs(strength[i] - strength[j]);
+                if (maxDiff < diff || diff == maxDiff && strength[j] > val)
+                {
+                    maxDiff = diff;
+                    val = strength[j];
+                }
+            }
+        }
+        ans.push_back(val);
+    }
+    return ans;
+}
+```
+
+**CODE (BS, 10^5 me 0.009 sec)**
+```cpp
+vector<int> replacements(vector<int> nums)
+{
+    vector<int> ans;
+    vector<int> dummy = nums;               // ★ copy sort, nums waisa hi
+    sort(begin(dummy), end(dummy));
+
+    for (int i = 0; i < nums.size(); i++)   // ★ soldier nums se
+    {
+        int limit = 3 * nums[i];
+        int low = 0, high = dummy.size() - 1, j = -1;
+        while (low <= high)
+        {
+            int mid = low + (high - low) / 2;
+            if (dummy[mid] <= limit)
+            {
+                j = mid;
+                low = mid + 1;              // ★ 3 guna tak ka AAKHRI -> right
+            }
+            else
+            {
+                high = mid - 1;
+            }
+        }
+        if (j == 0)                         // ★ sirf khud
+        {
+            ans.push_back(0);
+        }
+        else
+        {
+            int diff = abs(nums[i] - dummy[j]);
+            int diff2 = abs(nums[i] - dummy[0]);
+
+            if (diff >= diff2)              // ★ barabar pe bada = dummy[j]
+            // copy pe teen case (dummy = 2 7 9 18):
+            //   soldier 7 : |7-18| = 11  vs  |7-2| = 5    -> diff bada  -> dummy[j] = 18
+            //   soldier 18: |18-18| = 0  vs  |18-2| = 16  -> diff2 bada -> dummy[0] = 2
+            //   (1 2 3 4 5) soldier 3: |3-5| = 2 vs |3-1| = 2 -> barabar -> bada = dummy[j] = 5
+            {
+                ans.push_back(dummy[j]);
+            }
+            else
+            {
+                ans.push_back(dummy[0]);
+            }
+        }
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-658 Find K Closest Elements (sorted me paas wale) · LC-2563 Count the Number of Fair Pairs (har element pe bound)
+
+
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): FIND K CLOSEST, BS number pe nahi, k size ki WINDOW ke START pe ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai. Iski trick: BS number pe nahi, k size ki window ke START pe.**
+>
+> ```
+> Find K Closest Elements (LC-658)
+>     low = 0, high = n - k                  (n - k se aage shuru kiya to k element poore nahi)
+>
+>     while (low < high)
+>         x - arr[mid] > arr[mid + k] - x  -> low = mid + 1    (window ka first zyada door = GHAATA, window right)
+>         warna                            -> high = mid       (mid khud jawab ho sakta, mid - 1 nahi)
+>
+>     ant: arr[low] se k element
+> ```
+>
+> Yaad aaya to badhiya, nahi to copy pe `1 2 3 4 5, k = 4, x = 3` chala.
+
+### ▸ FIND K CLOSEST ELEMENTS (LC-658)
+
+**SAWAAL**
+
+Sorted array `arr`, aur do number `k`, `x`.
+`arr` me se wo `k` element lautao jo `x` ke sabse paas hain, chhote se bade order me.
+- `|a - x| < |b - x|` -> a zyada paas
+- `|a - x| == |b - x|` aur `a < b` -> a zyada paas (chhota jeeta)
+
+**Example 1**
+```
+Input:  arr = [1,2,3,4,5], k = 4, x = 3
+Output: [1,2,3,4]
+Kyun:   1 aur 5 dono 3 se 2 door, barabar pe chhota (1) jeeta.
+```
+
+**Example 2**
+```
+Input:  arr = [1,2,3,4,5], k = 4, x = 5
+Output: [2,3,4,5]
+Kyun:   1 sabse door (4), wo bahar.
+```
+
+**Example 3**
+```
+Input:  arr = [1,1,2,3,4,5], k = 4, x = -1
+Output: [1,1,2,3]
+Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> index:  0  1  2  3  4
+> arr  :  1  2  3  4  5        k = 4, x = 3
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> x = 3 ke closest 4 element = 1 2 3 4        (5 kyun nahi? neeche code ki tarah chal ke dikhega)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> 4 element chahiye, window kahan tak start ho sakti?   low = 0, high = ?
+>
+> mid = 0:   [ 1  2  3  4 ]  5
+>              ^             ^
+>       window ka first   bahar ka next
+>
+> 3 - 1 = ?      5 - 3 = ?      kaun zyada door = GHAATA?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Window ka first zyada door nikla to window kidhar shift hogi?
+> 2. Dono barabar aaye to mid ko chhodoge? `high = mid` ya `mid - 1`?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **`high = 5 - 4 = 1`:** index 2 se shuru kiya to 4 element bachte hi nahi.
+> - **Yahan dono farak 2, barabar:** mid khud jawab ho sakta, isliye `high = mid`. Jawab `1 2 3 4`.
+> - **Window ka first zyada door (GHAATA):** `low = mid + 1`, window right. (x = 5 pe: 5 - 1 = 4 > 5 - 5 = 0 -> `2 3 4 5`)
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - 16-Dec: copy pe pattern nikal gaya tha, par `x - arr[mid]` wala BS pehle kabhi likha nahi tha, code nahi bana. 17-Dec khud 11/11.
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN:** sorted array + "k sabse paas wale" -> k size ki window ke START pe BS. Arpan (17-Dec): "isme kuch jaadu nahi; concept kabhi-kabhi clear nahi hota, isliye aadmi atakta."
+
+**CODE**
+```cpp
+vector<int> findClosestElements(vector<int> &arr, int k, int x)
+{
+    // [1,2,3,4,5],    k = 4, x = 3
+    vector<int> ans;
+    int low = 0, high = arr.size() - k;     // ★ window ka start, n - k se aage nahi
+    while (low < high)
+    {
+        int mid = low + (high - low) / 2;
+        if (x - arr[mid] > arr[mid + k] - x) // ★ window ka first zyada door = GHAATA
+        {
+            low = mid + 1;
+        }
+        else
+        {
+            high = mid;                     // ★ mid khud jawab ho sakta, mid - 1 nahi
+        }
+    }
+
+    for (int i = low; i < low + k; i++)
+    {
+        ans.push_back(arr[i]);
+    }
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-1300 Sum of Mutated Array Closest to Target
 
 

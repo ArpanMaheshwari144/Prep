@@ -34,6 +34,17 @@
 2. **ans me kya:** VALUE (next greater / smaller) · DISTANCE `i - top` (daily temp, isliye stack me INDEX) · INDEX (histogram)
 3. **disha:** next = `0..n-1` · prev = `n-1..0` (loop ulta, upar RUK) · circular = 2n loop, `i % n`
 
+**★ NAAM KA CHAKKAR (videos me alag naam, cheez EK):**
+
+| Hamara naam | Aditya Verma / MIK | Kuch aur videos |
+|---|---|---|
+| **PS** (Previous Smaller, left me pehla chhota) | **NSL** (Next Smaller to Left) | **PSE** (Previous Smaller Element) |
+| **NS** (Next Smaller, right me pehla chhota) | **NSR** (Next Smaller to Right) | **NSE** (Next Smaller Element) |
+| barabar pe bhi ruko | | **PSEE / NSEE** (Smaller **or Equal**) |
+| Greater wale | **NGL / NGR** | **PGE / NGE** |
+
+Arpan (17-Dec): "NSL = mera PS, NSR = mera NS, jo maine pehle hi nikaal rakhe."
+
 **★ MILTE-JULTE** (histogram vs container / trapping): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE A dekh.
 
 **★ YAHAN NAHI MILEGI:** generate parentheses   ->  PATTERN 16 (BACKTRACKING)
@@ -48,7 +59,7 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MONOTONIC STACK  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 9 sawaal EK HI PARIVAAR ke: Next Greater Element -> Daily Temperatures (LC-739) -> Next Greater Element II (LC-503) -> Next Smaller Element -> Previous Smaller Element -> Next Smaller + Prev Greater -> Largest Rectangle in Histogram (LC-84) -> Maximal Rectangle (LC-85) -> Online Stock Span (LC-901).**
+> **Arpan bhai, neeche 10 sawaal EK HI PARIVAAR ke: Next Greater Element -> Daily Temperatures (LC-739) -> Next Greater Element II (LC-503) -> Next Smaller Element -> Previous Smaller Element -> Next Smaller + Prev Greater -> Largest Rectangle in Histogram (LC-84) -> Sum of Subarray Minimums (LC-907) -> Maximal Rectangle (LC-85) -> Online Stock Span (LC-901).**
 >
 > Dhaancha = Next Greater Element (tera hi code). Stack me INDEX, jawab baad me apne aap milta.
 > ```
@@ -93,6 +104,10 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >                                       else
 >                                           heights[j] = 0;
 >                                       maxi = max(maxi, largestRectangleArea(heights));
+>
+>     -> Sum of Subarray Minimums       Histogram ke PS / NS hi, width ki jagah GINTI:
+>        (LC-907)                           sum += arr[i] * (i - ps[i]) * (ns[i] - i);
+>                                       NS me >=, PS me >  (barabar sirf EK taraf, [2, 2] = 6)
 >
 >
 > Online Stock Span (LC-901)            stack me {price, span} ki JODI
@@ -1296,7 +1311,196 @@ int largestRectangleArea(vector<int> &heights) {
 // [2,4]: nS default -1 hota to bar0 width = -1-(-1)-1 = -1 (galat); n=2 se width 2 -> area 4 (sahi)
 ```
 
-**Milte-julte (mann ho to):** LC-1793 Maximum Score of a Good Subarray · LC-907 Sum of Subarray Minimums
+**Milte-julte (mann ho to):** LC-1793 Maximum Score of a Good Subarray · (LC-907 Sum of Subarray Minimums ab neeche, isi ka bhai)
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+### ▸ SUM OF SUBARRAY MINIMUMS (LC-907)
+
+**SAWAAL**
+
+Array `arr` diya hai. Uske HAR continuous subarray ka minimum nikalo, aur saare minimums ka sum lautao.
+Jawab bada ho sakta hai, isliye `% (10^9 + 7)`. n <= 3 * 10^4.
+
+**Example 1**
+```
+Input:  arr = [3,1,2,4]
+Output: 17
+Kyun:   subarrays: [3] [1] [2] [4] [3,1] [1,2] [2,4] [3,1,2] [1,2,4] [3,1,2,4]
+        minimums :  3   1   2   4    1     1     2      1       1        1     -> 17
+```
+
+**Example 2**
+```
+Input:  arr = [11,81,94,43,3]
+Output: 444
+```
+
+**Example 3**
+```
+Input:  arr = [2,2]
+Output: 6
+Kyun:   [2] [2] [2,2] -> 2 + 2 + 2 = 6.  [2,2] sirf EK baar ginna hai.
+```
+
+**JOD ↑** Arpan bhai, upar abhi Histogram padh ke aaya hai. Sawaal ek baar aur padh: kis se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
+- Histogram me har bar pe khade hoke dekha tha "main kahan tak sabse chhota hoon". Yahan har element pe khade hoke wahi dekho, par area nahi, kitne subarray me ye MINIMUM hai.
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.** (video: codestorywithMIK, LC-907)
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> index :  0   1   2   3
+> arr   :  3   1   2   4
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 10 subarray, minimums ka sum = 17.  1 sabse chhota, to bahut saare subarray ka minimum 1 hi hoga.
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (MIK ke board jaisa: 1 ko beech me rakho, dono taraf kya-kya jud sakta)
+>
+> ```
+>       LEFT me jud sakta              RIGHT me jud sakta
+>       (1 se bade hi, chhota nahi)    (1 se bade hi, chhota nahi)
+>
+>          3                               2, 4
+>          (kuch nahi)                     2
+>                         [ 1 ]            (kuch nahi)
+>
+>       left ke options = ?              right ke options = ?
+> ```
+>
+> Ab har LEFT option ko har RIGHT option se jodo, aur likho (MIK ne board pe yahi likha tha):
+>
+> ```
+> 1          = 1
+> 1, 2       = 1
+> ...        = 1        <- baaki tu likh. Kitne bane? Sabka min 1 hi kyun?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Left ke options aur right ke options se kul subarray kaise bante: jod ya guna?
+> 2. `[2, 2]` pe dono 2 ke PS / NS nikaal ke formula chala. 6 aaya ya 8?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **1 ke liye:** left 2 options (kuch nahi, 3) x right 3 options (kuch nahi, 2, 2 4) = **6 subarray**:
+>   `1` · `1,2` · `1,2,4` · `3,1` · `3,1,2` · `3,1,2,4`, sabka min 1 (dono taraf sirf bade jude) -> `1 * 6`.
+> - **Options index se:** left options = `i - PS` = 1 - (-1) = 2 · right options = `NS - i` = 4 - 1 = 3.
+> - **NSL / NSR (MIK ke board jaisa, INDEX):**
+>
+> ```
+> index :   0    1    2    3
+> arr   :   3    1    2    4
+> NSL   :  -1   -1    1    2       (= PS)
+> NSR   :   1    4    4    4       (= NS, koi nahi to n = 4)
+> ```
+>
+> - **Table (MIK ke board jaisa):**
+>
+> ```
+> number | left | right | left x right | number x (left x right)
+>   3    |  1   |   1   |      1       |   3
+>   1    |  2   |   3   |      6       |   6
+>   2    |  1   |   2   |      2       |   4
+>   4    |  1   |   1   |      1       |   4
+>                                          ----
+>                                          17
+> ```
+>
+> - **`[2, 2]`:** dono taraf "strictly chhota" dhoondha to dono ka PS = -1, NS = 2 -> 4 + 4 = **8**. `[2, 2]` dono ke khaate me chala gaya ("subarray 3 the, gine 4"). Ilaaj: **ek taraf barabar pe bhi ruko.** Tere code me NS me `>=`, PS me `>` -> 2 + 4 = 6. Ulta bhi chalega (MIK), bas DONO me ek jaisa nahi.
+> - **`long long` + `% M`:** guna bada hota hai.
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - 17-Dec: formula khud bana (`i - PS`, `NS - i`), par `[2, 2]` pe 8 aaya, 6 chahiye tha: dono taraf strictly chhota liya tha. Copy pe khud pakda "ek subarray do khaaton me".
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN:** "HAR subarray ka min / max ka SUM" -> brute n^2 subarray. Ulta socho: har element kitne subarray ka min hai = `(i - PS) * (NS - i)`. Arpan (17-Dec): "ye to NS aur PS ka hi nikla, histogram wala". Duplicate pe ek hi taraf `>=`.
+
+**CODE**
+```cpp
+vector<int> nextSmaller(vector<int> &heights)
+{
+    int n = heights.size();
+    stack<int> st;
+    vector<int> ans(n, n);                  // ★ default n: right ki bahar deewar
+    for (int i = 0; i < n; i++)
+    {
+        while (!st.empty() && heights[st.top()] >= heights[i])   // ★ >= SIRF YAHAN: barabar pe bhi ruko
+        {                                                        //   [2, 2]: dono me > -> 8, sahi 6
+            int tp = st.top();
+            st.pop();
+            ans[tp] = i;
+        }
+        st.push(i);
+    }
+    return ans;
+}
+
+vector<int> prevSmaller(vector<int> &heights)
+{
+    int n = heights.size();
+    stack<int> st;
+    vector<int> ans(n, -1);                 // default -1: left ki bahar deewar
+    for (int i = n - 1; i >= 0; i--)
+    {
+        while (!st.empty() && heights[st.top()] > heights[i])    // ★ yahan > (strict)
+        {
+            int tp = st.top();
+            st.pop();
+            ans[tp] = i;
+        }
+        st.push(i);
+    }
+    return ans;
+}
+
+int sumSubarrayMins(vector<int> &arr)
+{
+    int n = arr.size();
+    vector<int> ns = nextSmaller(arr);
+    vector<int> ps = prevSmaller(arr);
+
+    long long sum = 0;
+    int M = 1e9 + 7;
+    for (int i = 0; i < n; i++)
+    {
+        long long l = i - ps[i];            // ★ left ke raaste  (1 ke liye: 1 - (-1) = 2)
+        long long r = ns[i] - i;            // ★ right ke raaste (1 ke liye: 4 - 1 = 3)
+
+        long long totalWays = l * r;        // guna: har left ke saath har right -> 6
+        long long totalSum = arr[i] * totalWays;
+        sum = (sum + totalSum) % M;
+    }
+    return sum;
+}
+```
+
+**Milte-julte (mann ho to):** LC-2104 Sum of Subarray Ranges (min ka sum - max ka sum)
 
 
 
@@ -2504,3 +2708,155 @@ st.size() = 3 fleet
 </details>
 
 **Milte-julte (mann ho to):** LC-1776 Car Fleet II
+
+
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): ASTEROID COLLISION, naya minus wala sirf stack ke TOP plus se takraata ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai. Iski trick: plus aaya to push. Minus aaya to top pe bade plus tak while se phodo, phir teen case.**
+>
+> ```
+> Asteroid Collision (LC-735)
+>     plus -> st.push
+>
+>     minus:
+>         while (!st.empty() && st.top() > 0 && st.top() < abs(a))   st.pop();   (chhote plus phate)
+>
+>         if (!st.empty() && st.top() == abs(a))   st.pop();                     (barabar = dono phate)
+>
+>         else if (st.empty() || st.top() < 0)    st.push(a);                    (koi plus nahi bacha = minus bacha)
+>
+>     ant: stack se nikaalo, phir REVERSE (sort NAHI)
+> ```
+>
+> Last Stone jaisi feeling, par wahan koi bhi do bhaari uthate the; yahan kaun takraayega ye LINE tay karti hai.
+
+### ▸ ASTEROID COLLISION (LC-735)
+
+**SAWAAL**
+
+Ek line me asteroids. Value ka size = asteroid ka size, sign = direction (+ right, - left). Sab ek speed se chalte hain.
+Takraayein to chhota phat jaata hai, barabar ho to dono. Same direction wale kabhi nahi takraate.
+Saari takkar ke baad jo bache, line ke order me lautao.
+
+**Example 1**
+```
+Input:  [5, 10, -5]
+Output: [5, 10]
+Kyun:   -5 aur 10 takraaye, 10 bada, -5 phata. 5 aur 10 ek hi taraf, kabhi nahi milte.
+```
+
+**Example 2**
+```
+Input:  [8, -8]
+Output: []
+Kyun:   barabar size, dono phate.
+```
+
+**Example 3**
+```
+Input:  [10, 2, -5]
+Output: [10]
+Kyun:   -5 pehle 2 se (2 phata), phir 10 se (-5 phata).
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (tera wala)
+>
+> ```
+> 3  5  -6  2  -1  4
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> -6 ne 5 aur 3 dono phod diye.  -1 ko 2 ne phoda.  4 aur 2 ek taraf.   bacha: -6 2 4
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (stack, top = right side)
+>
+> ```
+> 3   plus  -> push                  st: 3
+> 5   plus  -> push                  st: 3 5
+> -6  minus -> top 5 < 6 ?  haan -> pop     top 3 < 6 ?  ...
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. `-2 -1 1 2` me minus aaye to stack khaali / top pe minus. Kya karoge?
+> 2. Ant me stack se nikaala to order kaisa aaya? `[10, 5]` pe dekh.
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **-6:** 5 aur 3 phat gaye, stack khaali -> `-6` push. **2** push. **-1:** top 2 > 1 -> -1 phata, kuch nahi. **4** push. Bacha `-6 2 4`.
+> - **Khaali ya top pe minus:** minus push (Arpan: "warna `-2 -1 1 2` fail").
+> - **`else if` hi kyun, seedha `else` nahi:** `5 10 -5` me top 10 bada bacha, `-5` push hua to stack me minus aa jaata (Arpan: "warna `5 10 -5` fail").
+> - **Ant:** stack se `4 2 -6` nikla, line ka order chahiye -> `reverse`.
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - 17-Dec: ant me `reverse` ki jagah `sort` likha. 11 test me bache hue sorted hi the, isliye PASS; `[10, 5]` aur `[-3, -7]` pe pakda gaya.
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN:** "line me chalte, peeche wale se takraate" -> naya aaya hamesha AAKHRI bache se bhidta = stack ki chaal. Arpan (17-Dec): "`stack` class zaroori nahi, vector / deque bhi chalega, bas peeche wala; else if wali shart bhool bhi jao to copy pe example fail hote hi aa jaati."
+
+**CODE**
+```cpp
+vector<int> asteroidCollision(vector<int> &asteroids)
+{
+    vector<int> ans;
+    stack<int> st;
+
+    for (int i = 0; i < asteroids.size(); i++)
+    {
+        if (asteroids[i] > 0)
+        {
+            st.push(asteroids[i]);
+        }
+        else
+        {
+            while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))   // ★ chhote plus phodo
+            {
+                st.pop();
+            }
+            if (!st.empty() && st.top() == abs(asteroids[i]))   // ★ barabar = dono phate
+            {
+                st.pop();
+            }
+            else if (st.empty() || st.top() < 0)   // ★ else nahi: [5, 10, -5] me 10 bacha, -5 push nahi
+            {
+                st.push(asteroids[i]);
+            }
+        }
+    }
+
+    while (!st.empty())
+    {
+        ans.push_back(st.top());
+        st.pop();
+    }
+    reverse(begin(ans), end(ans));   // ★ sort NAHI: [10, 5] -> 10 5 hi chahiye
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-2751 Robot Collisions
