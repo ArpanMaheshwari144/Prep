@@ -2504,3 +2504,155 @@ st.size() = 3 fleet
 </details>
 
 **Milte-julte (mann ho to):** LC-1776 Car Fleet II
+
+
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): ASTEROID COLLISION, naya minus wala sirf stack ke TOP plus se takraata ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai. Iski trick: plus aaya to push. Minus aaya to top pe bade plus tak while se phodo, phir teen case.**
+>
+> ```
+> Asteroid Collision (LC-735)
+>     plus -> st.push
+>
+>     minus:
+>         while (!st.empty() && st.top() > 0 && st.top() < abs(a))   st.pop();   (chhote plus phate)
+>
+>         if (!st.empty() && st.top() == abs(a))   st.pop();                     (barabar = dono phate)
+>
+>         else if (st.empty() || st.top() < 0)    st.push(a);                    (koi plus nahi bacha = minus bacha)
+>
+>     ant: stack se nikaalo, phir REVERSE (sort NAHI)
+> ```
+>
+> Last Stone jaisi feeling, par wahan koi bhi do bhaari uthate the; yahan kaun takraayega ye LINE tay karti hai.
+
+### ▸ ASTEROID COLLISION (LC-735)
+
+**SAWAAL**
+
+Ek line me asteroids. Value ka size = asteroid ka size, sign = direction (+ right, - left). Sab ek speed se chalte hain.
+Takraayein to chhota phat jaata hai, barabar ho to dono. Same direction wale kabhi nahi takraate.
+Saari takkar ke baad jo bache, line ke order me lautao.
+
+**Example 1**
+```
+Input:  [5, 10, -5]
+Output: [5, 10]
+Kyun:   -5 aur 10 takraaye, 10 bada, -5 phata. 5 aur 10 ek hi taraf, kabhi nahi milte.
+```
+
+**Example 2**
+```
+Input:  [8, -8]
+Output: []
+Kyun:   barabar size, dono phate.
+```
+
+**Example 3**
+```
+Input:  [10, 2, -5]
+Output: [10]
+Kyun:   -5 pehle 2 se (2 phata), phir 10 se (-5 phata).
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (tera wala)
+>
+> ```
+> 3  5  -6  2  -1  4
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> -6 ne 5 aur 3 dono phod diye.  -1 ko 2 ne phoda.  4 aur 2 ek taraf.   bacha: -6 2 4
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (stack, top = right side)
+>
+> ```
+> 3   plus  -> push                  st: 3
+> 5   plus  -> push                  st: 3 5
+> -6  minus -> top 5 < 6 ?  haan -> pop     top 3 < 6 ?  ...
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. `-2 -1 1 2` me minus aaye to stack khaali / top pe minus. Kya karoge?
+> 2. Ant me stack se nikaala to order kaisa aaya? `[10, 5]` pe dekh.
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **-6:** 5 aur 3 phat gaye, stack khaali -> `-6` push. **2** push. **-1:** top 2 > 1 -> -1 phata, kuch nahi. **4** push. Bacha `-6 2 4`.
+> - **Khaali ya top pe minus:** minus push (Arpan: "warna `-2 -1 1 2` fail").
+> - **`else if` hi kyun, seedha `else` nahi:** `5 10 -5` me top 10 bada bacha, `-5` push hua to stack me minus aa jaata (Arpan: "warna `5 10 -5` fail").
+> - **Ant:** stack se `4 2 -6` nikla, line ka order chahiye -> `reverse`.
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - 17-Dec: ant me `reverse` ki jagah `sort` likha. 11 test me bache hue sorted hi the, isliye PASS; `[10, 5]` aur `[-3, -7]` pe pakda gaya.
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN:** "line me chalte, peeche wale se takraate" -> naya aaya hamesha AAKHRI bache se bhidta = stack ki chaal. Arpan (17-Dec): "`stack` class zaroori nahi, vector / deque bhi chalega, bas peeche wala; else if wali shart bhool bhi jao to copy pe example fail hote hi aa jaati."
+
+**CODE**
+```cpp
+vector<int> asteroidCollision(vector<int> &asteroids)
+{
+    vector<int> ans;
+    stack<int> st;
+
+    for (int i = 0; i < asteroids.size(); i++)
+    {
+        if (asteroids[i] > 0)
+        {
+            st.push(asteroids[i]);
+        }
+        else
+        {
+            while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))   // ★ chhote plus phodo
+            {
+                st.pop();
+            }
+            if (!st.empty() && st.top() == abs(asteroids[i]))   // ★ barabar = dono phate
+            {
+                st.pop();
+            }
+            else if (st.empty() || st.top() < 0)   // ★ else nahi: [5, 10, -5] me 10 bacha, -5 push nahi
+            {
+                st.push(asteroids[i]);
+            }
+        }
+    }
+
+    while (!st.empty())
+    {
+        ans.push_back(st.top());
+        st.pop();
+    }
+    reverse(begin(ans), end(ans));   // ★ sort NAHI: [10, 5] -> 10 5 hi chahiye
+    return ans;
+}
+```
+
+**Milte-julte (mann ho to):** LC-2751 Robot Collisions

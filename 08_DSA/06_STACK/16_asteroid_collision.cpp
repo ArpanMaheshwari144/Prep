@@ -29,15 +29,46 @@
 //
 // 2 <= asteroids.length <= 10^4,  -1000 <= asteroids[i] <= 1000,  asteroids[i] != 0
 //
-// Tests (neeche main() me, khud PASS/FAIL batayega): 11
+// Tests (neeche main() me, khud PASS/FAIL batayega): 13
 // ============================================================
 #include <bits/stdc++.h>
 using namespace std;
 
 vector<int> asteroidCollision(vector<int> &asteroids)
 {
-    // yahan likh
-    return {};
+    vector<int> ans;
+    stack<int> st;
+
+    for (int i = 0; i < asteroids.size(); i++)
+    {
+        if (asteroids[i] > 0)
+        {
+            st.push(asteroids[i]);
+        }
+        else
+        {
+            while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))
+            {
+                st.pop();
+            }
+            if (!st.empty() && st.top() == abs(asteroids[i]))
+            {
+                st.pop();
+            }
+            else if (st.empty() || st.top() < 0)
+            {
+                st.push(asteroids[i]);
+            }
+        }
+    }
+
+    while (!st.empty())
+    {
+        ans.push_back(st.top());
+        st.pop();
+    }
+    reverse(begin(ans), end(ans));
+    return ans;
 }
 
 int passed = 0, total = 0;
@@ -79,6 +110,8 @@ int main()
     check({10, -10, 5, -6}, {-6});
     check({3, 5, -6, 2, -1, 4}, {-6, 2, 4});
     check({1, 1, -1, -2}, {-2});
+    check({10, 5}, {10, 5});
+    check({-3, -7}, {-3, -7});
     cout << "\n"
          << passed << "/" << total << " PASS\n";
     return 0;
