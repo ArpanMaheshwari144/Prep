@@ -927,12 +927,18 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 > ```
 >
 > **▸ CODE KI TARAH CHAL** Upar ka dhaancha wahi hai. Har function me sirf do cheez tay karni hain: disha aur shart.
-> Ye table copy pe bhar:
 >
 > ```
->                loop kis taraf      naya vs top: kab hatao
-> nextSmaller    ______              ______
-> prevGreater    ______              ______
+> nextSmaller  (jawab RIGHT se, loop 0 -> 2):
+>   i 0 (1):  dabba khaali                     -> 1 rakho          rakhe: 1
+>   i 1 (3):  3 < 1 ?  nahi                    -> 3 rakho          rakhe: 1, 3
+>   i 2 (2):  2 < 3 ?  haan -> 3 hatao, 3 ka jawab 2
+>             2 < 1 ?  ...
+>
+> prevGreater  (jawab LEFT se, loop 2 -> 0):
+>   i 2 (2):  dabba khaali                     -> 2 rakho          rakhe: 2
+>   i 1 (3):  3 > 2 ?  haan -> 2 hatao, 2 ka jawab 3  -> 3 rakho   rakhe: 3
+>   i 0 (1):  1 > 3 ?  ...
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
