@@ -2856,7 +2856,7 @@ vector<int> asteroidCollision(vector<int> &asteroids)
                 st.pop();
             }
             else if (st.empty() || st.top() < 0)   // ★ khaali / top pe minus = takraane wala koi nahi, push: [-2, -1, 1, 2] me -1 push, warna fail
-                                                   // ★ else nahi: [5, 10, -5] me 10 bacha, -5 push nahi
+                                                   // ★ seedha else NAHI: [5, 10, -5] me -5 ko 10 ne phoda, top pe 10 hai; else hota to phata -5 bhi push = galat
             {
                 st.push(asteroids[i]);
             }
