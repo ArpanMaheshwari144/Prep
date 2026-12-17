@@ -868,6 +868,8 @@ bool isSameTree(TreeNode *p, TreeNode *q) { // same tree ka hi base (dono null /
     if (p->val != q->val)
         return false;
     else if (p->val == q->val)
+        // ★ CROSS: left ka left vs right ka RIGHT (bahar-bahar), left ka right vs right ka LEFT (andar-andar)
+        //   seedha (left vs left) hota to [1,2,2,3,4,4,3] me 3 vs 4 = false, sahi true
         return isSameTree(p->left, q->right) && isSameTree(p->right, q->left);   // ★ CROSS = mirror
     return false;
 }
@@ -1070,6 +1072,8 @@ int height(TreeNode *root, int &maxDia) {   // max-depth ka height(), maxDia by-
     int right = height(root->right, maxDia);
     maxDia = max(maxDia, left + right);     // ★ EXTRA line: is node se guzarti diameter = leftH + rightH
                                             //   MAX (overwrite NAHI: test pass != code sahi)
+                                            //   overwrite: copy wale ped me 2 pe 4 bana, phir root 1 pe 3 + 0 = 3 ne mita diya, sahi 4
+                                            // ★ + 1 NAHI: edges ginni hain, node nahi. 2 - 1 - 3 me left 1 + right 1 = 2 (sahi), + 1 = 3
     return 1 + max(left, right);            // ★ HEIGHT return (parent ko yahi chahiye)
 }
 
@@ -1560,6 +1564,8 @@ TreeNode *solve(int &rootIndex, vector<int> &preorder, vector<int> &inorder, int
     int pivot = mp[preorder[rootIndex]];    // inorder me root kahan (map = O(1))
     rootIndex++;                            // ★ ++ turant: agla preorder element = agla root
     TreeNode *newNode = new TreeNode(inorder[pivot]);
+    // ★ pivot - 1 / pivot + 1: pivot khud root ban chuka, dono range se BAHAR. 3 inorder index 1 pe ->
+    //   left (0, 0) = [9], right (2, 4) = [15, 20, 7]; pivot rakha to 3 dobara range me aata
     newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);    // ★ LEFT pehle: preorder
     newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);   //   = Root, Left, Right
     return newNode;
@@ -1860,6 +1866,8 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
     if (!root)
         return false;                       // base: null -> false
     if (!root->left && !root->right)        // ★ LEAF = ACTUAL bachche (root->left), recursion-result nahi
+                                            //   NULL wale box pe check kiya hota to [1, 2], target 1 me 1 ke khaali
+                                            //   right pe hi true = galat (1 leaf nahi, uska left 2 hai), sahi false
         return root->val == targetSum;      // leaf pe hi check: beech me mile to path adhoora
     return hasPathSum(root->left, targetSum - root->val) ||    // value NEECHE carry (target ghatao)
            hasPathSum(root->right, targetSum - root->val);     // || : koi ek path bana de to kaafi
@@ -2777,8 +2785,10 @@ upar KTH SMALLEST ka bhai.
 bool solve(TreeNode *root, long long mini, long long maxi) {
     if (root == NULL)
         return true;                        // khaali subtree valid
-    if (root->val <= mini || root->val >= maxi)
+    if (root->val <= mini || root->val >= maxi)   // ★ || (&& nahi): ek bhi seema tooti = galat
         return false;                       // <= aur >= : barabar bhi galat (BST me duplicate nahi)
+                                            // ★ [5,4,6,N,N,3,7] me 3 ki seema (5, 6): 3 <= 5 haan, 3 >= 6 nahi.
+                                            //   && hota to 3 pass ho jaata = galat true, sahi false
     bool left = solve(root->left, mini, root->val);    // ★ LEFT jao -> maxi = val (chhota hona)
     bool right = solve(root->right, root->val, maxi);  // RIGHT jao -> mini = val (bada hona)
     return left && right;                   // && : dono subtree valid tabhi valid

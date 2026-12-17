@@ -119,7 +119,7 @@ daam:  7   1   5   3   6   4
 > - **ek number:** `minSoFar` = ab tak ka sabse sasta. Har din ek hi sawaal: aaj becha to peeche sabse sasta kab tha.
 > - **`minSoFar = INT_MAX`:** pehla din hi use badal de (0 rakha to kabhi nahi badlega).
 > - **min PEHLE, munafa BAAD:** `minSoFar = min(minSoFar, prices[i])`, phir `ans = max(ans, prices[i] - minSoFar)`. Ulta kiya to pehle din `prices[0] - INT_MAX` (bada minus).
-> - **`return ans < 0 ? 0 : ans`:** girte daam pe minus nahi, 0.
+> - **`return ans < 0 ? 0 : ans`:** sirf safety line. Is code me min PEHLE update hota, to `prices[i] - minSoFar` kabhi minus nahi: `[7, 6, 4, 3, 1]` pe har din 0, `ans` khud 0.
 > - Yahan: i 4 pe 6 - 1 = 5.
 >
 > </details>
@@ -139,8 +139,8 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
         minSoFar = min(minSoFar, prices[i]);        // ★ min PEHLE: diff minus nahi, sell buy ke BAAD
         ans = max(ans, prices[i] - minSoFar);
     }
-    return ans < 0 ? 0 : ans;
-}
+    return ans < 0 ? 0 : ans;               // ★ sirf safety: min PEHLE update hota to diff kabhi minus nahi,
+}                                           //   [7, 6, 4, 3, 1] pe har din 0 -> ans khud 0
 // brute = saare pair (i<j), O(n^2). REDUNDANCY = har sell-din pe peeche ka sasta baar-baar
 //   scan -> us min ko VARIABLE me CACHE -> O(n) (redundancy -> cache = running min)
 ```
@@ -422,6 +422,7 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
     int maxi = 1;                           //   (loop 1 se ho to ans bhi nums[0] se; warna [4,-3] pe 0)
     int ans = INT_MIN;                      // INT_MIN: 0 se [-2] pe 0 aata, sahi -2
     for (int i = 0; i < nums.size(); i++) {
+        // ★ nums[i] AKELA bhi candidate = yahin se naye sire se shuru: [2,-5,-2,-4,3] me iske bina 20, sahi 24
         int temp = max({nums[i], mini * nums[i], maxi * nums[i]});   // ★ 3 candidate, temp me:
         mini = min({nums[i], mini * nums[i], maxi * nums[i]});       // FREEZE: min purane max se
         maxi = temp;                        // ★ max min ke BAAD

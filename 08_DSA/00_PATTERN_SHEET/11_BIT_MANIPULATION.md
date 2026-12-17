@@ -119,6 +119,7 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 ```cpp
 int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR = wahi ek
     int XORR = nums[0];                     // nums[0] se shuru, isliye loop 1 se
+                                            // ★ loop 0 se chalaya to [2, 2, 1] me 2 teen baar: 2 ^ 2 ^ 2 ^ 1 = 3, sahi 1
     for (int i = 1; i < nums.size(); i++)
         XORR ^= nums[i];                    // ★ a^a = 0 pair kat jaata, a^0 = a
     return XORR;                            // O(n), O(1), koi map nahi

@@ -613,6 +613,7 @@ int countComponents(int n, vector<vector<int>> &edges) {
         if (!vis[i]) {                      // count++ AUR BFS dono iske ANDAR: warna har node gine (= n)
             q.push(i);
             vis[i] = true;                  // start bhi push ke saath mark
+                                            // ★ warna 0 --- 1 me 1 pop hone pe padosi 0 unvisited dikhta, 0 dobara q me
             count++;                        // ★ har UNVISITED node = naya component
             while (!q.empty()) {            // = PATH-EXISTS ka body
                 int node = q.front();
@@ -774,6 +775,8 @@ bool isBipartite(vector<vector<int>> &graph) {
     vector<int> color(m, -1);               // -1 = abhi rang nahi (0 aur 1 asli rang)
     for (int i = 0; i < m; i++) {           // ★ har node se: graph disconnected ho sakta
         if (color[i] == -1) {               // -1 check PEHLE: rang wale pe BFS dobara nahi
+                                            // ★ warna copy wale chaukor me BFS(1) color[1] ko 1 se 0 kar deta,
+                                            //   padosi 0 bhi 0 = same rang = galat false, sahi true
             if (BFS(graph, color, i) == false)
                 return false;               // ek bhi component fail -> poora false
         }
@@ -900,6 +903,7 @@ upar ISLANDS ka bhai.
 int DFS(vector<vector<int>> &grid, int i, int j, int m, int n) {
     if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == 0)
         return 0;                           // bounds / paani -> 0 (bounds PEHLE)
+                                            // ★ grid[i][j] == 0 pehle likha to DFS(-1, 0) pe grid[-1][0] padhta = bahar index
     grid[i][j] = 0;                         // sink (visited)
     int neeche = DFS(grid, i + 1, j, m, n);
     int upar = DFS(grid, i - 1, j, m, n);
@@ -1228,6 +1232,8 @@ void DFS(vector<vector<int>> &heights, int row, int col, int prevCellVal, vector
         return;
     }
 
+    // ★ samundar se andar chal rahe (ulta): prev = jahan se aaya, ye cell = padosi. Padosi chhota = uska paani prev pe nahi chadhta
+    //   (0,4) = 5 = prev, neeche (1,4) = 4: 5 > 4 -> return · (0,2) = 2 = prev, neeche (1,2) = 3: 2 > 3 nahi -> aage
     if (prevCellVal > heights[row][col] || vis[row][col])     // ★ ulta: padosi chhota = paani wahan se mere pe nahi aata
     {
         return;
@@ -1255,6 +1261,8 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 
     for (int j = 0; j < n; j++)
     {
+        // ★ prev = INT_MIN: kinare ka cell kisi bhi height ka ho, prevCellVal > heights false hi rahe, kinara hamesha T
+        //   prev bada hota (maan lo 3) to (0,0) = 1 pe 3 > 1 -> return, kinara hi chhoot jaata
         DFS(heights, 0, j, INT_MIN, pacificVisited);           // first row -> PACIFIC
         DFS(heights, m - 1, j, INT_MIN, atlanticVisited);      // last row  -> ATLANTIC
     }
@@ -1622,6 +1630,8 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
                 }
             }
             word[i] = original;             // ★ RESTORE zaroori (warna word bigad jaata)
+                                            //   "hit" jagah 0 ghumane ke baad "zit"; restore nahi to jagah 1 pe 'o' = "zot",
+                                            //   "hot" kabhi nahi banta
         }
     }
     return 0;                               // endWord dict me nahi -> 0
@@ -2355,6 +2365,8 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
         adj[v].push_back({u, w});           // undirected DONO taraf
     }
     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;   // {dist,node}
+                                            // ★ dist PEHLE: {node, dist} likha to node NUMBER se khulta: copy wale graph me
+                                            //   node 1 (dist 4) pehle nikla, jabki asli 3 (0 -> 2 -> 1); node baar-baar khulta
     vector<int> dist(n, 1e9);               // INF se: pehla rasta hamesha chhota lage
                                             // ★ sawaal weight 1e9 ke paas de -> tabhi long long + INF = LLONG_MAX
     dist[src] = 0;                          // src khud 0
@@ -2367,6 +2379,8 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
         if (wt > dist[node])                // STALE skip (sirf > : barabar wala taaza entry)
             continue;
         for (auto &it : adj[node]) {        // it.first = nbr, it.second = EDGE weight (dist[node] NAHI)
+            // ★ < strict: <= hota to barabar dist pe bhi dobara push (jawab same, kaam faltu);
+            //   0 wt ki edge ho to 0 <-> 1 ek doosre ko push karte rehte, kabhi na rukta
             if (wt + it.second < dist[it.first]) {   // ★ RELAX: naya rasta chhota? (< strict: barabar pe
                 dist[it.first] = wt + it.second;     //   dobara push bekaar, loop ka khatra)
                 pq.push({wt + it.second, it.first}); // pehle dist update, phir push
@@ -2543,6 +2557,8 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
         adj[it[0]].push_back({it[1], it[2]});
     }
 
+    // ★ plain queue, heap nahi: har entry stops + 1 se aati, queue apne aap stops ke order me
+    //   heap (dist se) + stale skip lagaya to 0->1(1), 0->2(5), 1->2(1), 2->3(1), k=1 me {5, node 2} stale ban ke chhoota: -1, sahi 6
     queue<pair<int, pair<int, int>>> q;
     q.push({0, {src, 0}}); // {stops, node, dist}
     vector<int> dist(n, 1e9);
@@ -2553,6 +2569,8 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
         int stops = it.first;
         int node = it.second.first;
         int distance = it.second.second;   // ★ queue wali dist (is raaste ki), dist[node] nahi
+                                           //   upar wale graph me {1, node 2, 5}: apni 5 se 2->3 = 6 (sahi);
+                                           //   dist[2] = 2 leta to 3 aata = galat (wo 0->1->2 wala, 2 stop ka raasta)
         q.pop();
 
         if (stops > k)                     // ★ k se zyada stop -> aage nahi
@@ -2564,6 +2582,7 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
         {
             int v = it.first;
             int adjEdgeDistance = it.second;
+            // ★ dist[v] sirf faltu (mehenga) push rokta, stale skip nahi; stops <= k upar continue ke baad hamesha sach
             if (distance + adjEdgeDistance < dist[v] && stops <= k)
             {
                 dist[v] = distance + adjEdgeDistance;
@@ -2727,6 +2746,8 @@ int dijkstra(int n, vector<vector<pair<int, int>>> &adj)
             if (vis[ngbr] == false)
             {
                 pq.push({ngbrWt, ngbr}); // ★ sirf EDGE ka wt (Dijkstra me dist + wt tha)
+                                         //   node 1 (wt 4) se 3 ke liye 3 daalo, 4 + 3 = 7 nahi:
+                                         //   sawaal jodne ki keemat maang raha, sum me sirf edge 1-3 = 3 judni hai
             }
         }
     }
@@ -2740,7 +2761,7 @@ int minCostConnectPoints(vector<vector<int>> &points)
 
     for (int i = 0; i < n; i++)
     {
-        for (int j = i + 1; j < n; j++)
+        for (int j = i + 1; j < n; j++)   // ★ j = i + 1 se: har jodi ek hi baar (j = 0 se hota to 1-0 dobara, 0-0 bhi)
         {
             int x1 = points[i][0];
             int y1 = points[i][1];
@@ -2750,8 +2771,8 @@ int minCostConnectPoints(vector<vector<int>> &points)
 
             int d = abs(x1 - x2) + abs(y1 - y2);
 
-            adj[i].push_back({j, d});
-            adj[j].push_back({i, d});
+            adj[i].push_back({j, d});   // ★ dono ek saath: 0-1 nikla to adj[0] me {1, 4} aur adj[1] me {0, 4},
+            adj[j].push_back({i, d});   //   taaki i = 1 pe 1-0 dobara na nikaalna pade; sirf adj[i] = 1 ko 0 dikhta hi nahi
         }
     }
 
