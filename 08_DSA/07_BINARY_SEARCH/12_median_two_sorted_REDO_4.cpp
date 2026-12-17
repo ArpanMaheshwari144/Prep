@@ -36,10 +36,47 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-
-double findMedianSortedArrays(vector<int> &nums1, vector<int> &nums2)
+double findMedianSortedArrays(vector<int> &A, vector<int> &B)
 {
-    // yahan likh
+    int m = A.size();
+    int n = B.size();
+    if (m > n)
+    {
+        return findMedianSortedArrays(B, A);
+    }
+
+    int low = 0, high = m;
+    while (low <= high)
+    {
+        int Px = low + (high - low) / 2;
+        int Py = ((m + n + 1) / 2) - Px;
+
+        int x1 = (Px == 0) ? INT_MIN : A[Px - 1];
+        int x2 = (Py == 0) ? INT_MIN : B[Py - 1];
+        int x3 = (Px == m) ? INT_MAX : A[Px];
+        int x4 = (Py == n) ? INT_MAX : B[Py];
+
+        if (x1 <= x4 && x2 <= x3)
+        {
+            if ((m + n )% 2 == 0)
+            {
+                return ((max(x1, x2) + min(x3, x4)) / 2.0);
+            }
+            else
+            {
+                return max(x1, x2);
+            }
+        }
+
+        if (x1 > x4)
+        {
+            high = Px - 1;
+        }
+        else
+        {
+            low = Px + 1;
+        }
+    }
     return 0.0;
 }
 
