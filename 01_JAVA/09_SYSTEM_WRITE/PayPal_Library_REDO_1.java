@@ -1,9 +1,8 @@
 // JAVA SYSTEM-WRITE — PAYPAL LIBRARY LLD  [REDO_1 — khaali page]   (asli: 17-Dec PayPal OA, Sr. Java Developer CL6)
-// Interface + do chhoti class neeche DIYE hain (test me bhi diye the). Book aur LibrarySystem TU likhega, poore.
+// Interface + do chhoti class DIYE hain, aur Book / LibrarySystem ka KHAALI dhaancha bhi (test me bhi aise hi diya tha). Andar TU likhega.
 // Apni marzi se tukdo me likh (ek method, phir ghante baad agla); jab sab likh le, tab chala.
-// Jab tak Book + LibrarySystem nahi likhe, file compile NAHI hogi (wo theek hai).
+// Jab tak andar ke method nahi likhe, file compile NAHI hogi ("does not override abstract method"), wo theek hai.
 // Sab kuch PayPal_Library_REDO_1 ke ANDAR hai (static class), taaki same folder ki PayPal_Library.java se naam na takraayein.
-// Tu bhi "static class Book implements IBook" aur "static class LibrarySystem implements ILibrarySystem" likh, upar wali jagah.
 //
 //   class Book implements IBook            id, title, author, category, price + saare getter / setter
 //                                          (Map ki KEY banegi -> soch: kya aur likhna padega?)
@@ -73,10 +72,14 @@ public class PayPal_Library_REDO_1 {
 
     // ============ yahan se TERA code ============
 
-    // static class Book implements IBook { ... }
+    static class Book implements IBook {
+        // yahan likh
+    }
 
 
-    // static class LibrarySystem implements ILibrarySystem { ... }
+    static class LibrarySystem implements ILibrarySystem {
+        // yahan likh
+    }
 
     // ============ tests (chhoo mat) ============
 
