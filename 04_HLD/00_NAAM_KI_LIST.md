@@ -142,3 +142,15 @@
 - **Notes ki kahani:** "apne paas rakhunga, dost apna mujhe de do".
 - **Tere notes:**
   - [Twitter: "500 logon ke tweet milao, feed 6-7 sec -> pehle se har user ka dabba (Redis inbox, fan-out on write)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L42)
+
+---
+
+### ROW LOCK / ATOMIC UPDATE (check + kaato ek saath)
+
+- **Sawaal (17-Dec):** wallet me Rs 1000. Ek second me do phone se Rs 800 aur Rs 700. Dono request ne 1000 padha, dono ne kaata, account minus. DB level pe kya karoge?
+- **Tera jawab:** do raaste. (1) account pe LOCK, ek request andar, baaki ruki; mehenga, bahut cheezein rukti. (2) isliye DEKHNA aur GHATANA ek hi baar me: 800 aayi, dekha + ghataya, khatam; 700 aayi, balance nahi, mana.
+- **Iska naam:** (1) ROW LOCK = `SELECT ... FOR UPDATE` (pessimistic lock). (2) ATOMIC CONDITIONAL UPDATE = `UPDATE ... SET balance = balance - 800 WHERE balance >= 800` (ek query me check + kaato; SCALD ka C).
+- **Notes ki kahani:** "dekhna aur kaatna ek order me".
+- **Tere notes:**
+  - [Banking: "600 me do counter pe 500-500 -> dekhna aur kaatna ek order me (WHERE balance >= 500, row lock)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md?plain=1#L40)
+  - [Banking: "lock lagao, ek-ek karke, pehle dekho phir kaato" = SELECT ... FOR UPDATE](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md?plain=1#L227)
