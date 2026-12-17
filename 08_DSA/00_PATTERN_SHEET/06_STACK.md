@@ -1363,38 +1363,40 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.** (video: codestorywithMIK, LC-907)
 >
-> **▸ COPY PE LIKH**
+> **▸ COPY PE LIKH** (MIK ke board wala example)
 >
 > ```
-> index :  0   1   2   3
-> arr   :  3   1   2   4
+> index :  0  1  2  3  4  5
+> arr   :  3  4  5  2  3  4
 > ```
 >
 > **▸ AANKH SE DEKH**
 >
 > ```
-> 10 subarray, minimums ka sum = 17.  1 sabse chhota, to bahut saare subarray ka minimum 1 hi hoga.
+> 2 sabse chhota (index 3). Jis subarray me 2 aa gaya, uska minimum 2 hi hoga, jab tak koi 2 se chhota na jude.
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (MIK ke board jaisa: 1 ko beech me rakho, dono taraf kya-kya jud sakta)
+> **▸ CODE KI TARAH CHAL** (MIK ke board jaisa: 2 BEECH me, dono taraf kya-kya jud sakta)
 >
 > ```
->       LEFT me jud sakta              RIGHT me jud sakta
->       (1 se bade hi, chhota nahi)    (1 se bade hi, chhota nahi)
+>    LEFT se jud sakta                       RIGHT se jud sakta
+>    (2 se bade; chhota aaya to ruko)        (2 se bade)
 >
->          3                               2, 4
->          (kuch nahi)                     2
->                         [ 1 ]            (kuch nahi)
->
->       left ke options = ?              right ke options = ?
+>       3 4 5  \                         /  3 4
+>       4 5     \                       /   3
+>       5        ------   [ 2 ]   ------    (kuch nahi)
+>       (kuch nahi)
 > ```
 >
-> Ab har LEFT option ko har RIGHT option se jodo, aur likho (MIK ne board pe yahi likha tha):
+> Ab MIK jaisa likh, har LEFT option + 2 + har RIGHT option, aur har ek ka min:
 >
 > ```
-> 1          = 1
-> 1, 2       = 1
-> ...        = 1        <- baaki tu likh. Kitne bane? Sabka min 1 hi kyun?
+> 3 4 5 2      = 2          2 3 4        = 2
+> 4 5 2        = 2          2 3          = 2
+> 5 2          = 2          3 4 5 2 3 4  = 2
+> 2            = 2          ...          <- baaki tu likh
+>
+> kitne bane?   left options x right options = ? x ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
@@ -1403,10 +1405,9 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **1 ke liye:** left 2 options (kuch nahi, 3) x right 3 options (kuch nahi, 2, 2 4) = **6 subarray**:
->   `1` · `1,2` · `1,2,4` · `3,1` · `3,1,2` · `3,1,2,4`, sabka min 1 (dono taraf sirf bade jude) -> `1 * 6`.
-> - **Options index se:** left options = `i - PS` = 1 - (-1) = 2 · right options = `NS - i` = 4 - 1 = 3.
-> - **NSL / NSR (MIK ke board jaisa, INDEX):**
+> - **2 ke liye (MIK ka board):** left 4 options (3 4 5 / 4 5 / 5 / kuch nahi) x right 3 options (3 4 / 3 / kuch nahi) = **12 subarray**, sabka min 2 -> `2 * 12 = 24`.
+> - **Options index se:** left = `i - PS` = 3 - (-1) = 4 · right = `NS - i` = 6 - 3 = 3 (koi chhota nahi to deewar: PS = -1, NS = n = 6).
+> - **Sawaal wala example `[3, 1, 2, 4]` = 17,** yahi tareeka har number pe. NSL / NSR (INDEX):
 >
 > ```
 > index :   0    1    2    3
