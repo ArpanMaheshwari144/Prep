@@ -131,3 +131,14 @@
 - **Notes ki kahani:** "kahin aur bhej, apne server pe na la".
 - **Tere notes:**
   - [Twitter: "50,000 log 1 GB video -> apne server pe na lao, seedha S3 (presigned URL)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L62)
+
+---
+
+### FAN-OUT ON WRITE
+
+- **Sawaal (17-Dec):** Rahul post karta, 300 followers. Har follower feed khole to server unke 500 following ke latest post DB se uthata, jodta, sort karta. Feed dheemi. Rahul ke post karte hi aisa kya ki feed kholte waqt jodna hi na pade?
+- **Tera jawab:** LIBRARY. 10 log roz aate, har baar khud book dhoondhte, bheed. Library wale ko pata hai kaun kaunsi book padhta, to pehle se utha ke unki DESK pe rakh do; aao, padho, niklo. Yahan: post aate hi followers ki feed pehle se bana ke PUSH kar do, app khule to feed garma-garam.
+- **Iska naam:** FAN-OUT ON WRITE (push model; har follower ka pehle se bana inbox, Redis). Ulta = FAN-OUT ON READ (Kohli jaise crore followers pe; dono saath = hybrid).
+- **Notes ki kahani:** "apne paas rakhunga, dost apna mujhe de do".
+- **Tere notes:**
+  - [Twitter: "500 logon ke tweet milao, feed 6-7 sec -> pehle se har user ka dabba (Redis inbox, fan-out on write)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L42)
