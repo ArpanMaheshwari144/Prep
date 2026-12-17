@@ -185,6 +185,8 @@ int maxTeamSize(vector<int> &startTime, vector<int> &endTime)
 
         // endtime ko dekhna hia start mei
         int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());
+        // ★ n - index: bound INDEX deta, ginti nahi. starts [1,200,200,200] pe upper_bound(201) = 4 (index),
+        // ★ 201 ke baad shuru = 4 - 4 = 0. Index ko hi ginti maana to 4 aata = galat
         ans = max(ans, n - up - lb);
     }
     return ans;

@@ -1015,7 +1015,8 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
     int low = 0, high = nums.size() - 1;
     while (low < high) {                    // ★ low<high: high=mid ke saath <= = infinite loop
         int mid = low + (high - low) / 2;
-        if (nums[mid] > nums[high])
+        if (nums[mid] > nums[high])         // ★ HIGH se milao (low se nahi): bina ghume [11,13,15] me mid 13 > low 11,
+                                            //   low se milaate to left phenkte (low = mid + 1), min 11 hi chala jaata
             low = mid + 1;                  // mid bada -> min right me, mid khud nahi
         else
             high = mid;                     // ★ high=MID (mid-1 NAHI): mid khud min ho sakta
@@ -1624,7 +1625,8 @@ bool solve(vector<int> &nums, int k, int mid)
 
 int aggressiveCows(vector<int> stalls, int k)
 {
-    sort(begin(stalls), end(stalls));       // ★ pehle sort
+    sort(begin(stalls), end(stalls));       // ★ pehle sort: jagahein ulti-seedhi hain, line pe kram se bithana hai
+                                            //   bina sort [4,2,1,3,6], k = 2: pehli gaay 4 pe, 2 - 4 minus doori -> 2 aata, sahi 5 (1 aur 6)
     int low = 1;
     int high = *max_element(begin(stalls), end(stalls));
     int ans = -1;
@@ -1775,7 +1777,8 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
         int mid = low + (high - low) / 2;
         if (nums[mid] < nums[mid + 1])
             low = mid + 1;                  // CHADHAAI -> peak RIGHT me (mid peak nahi, right bada)
-        else if (nums[mid] > nums[mid + 1])
+        else if (nums[mid] > nums[mid + 1]) // ★ else if chalta kyunki SHART: do padosi kabhi barabar nahi
+                                            //   [1,1] hota to na < na > : low / high hilte hi nahi, loop atak jaata
             high = mid;                     // ★ DHALAAN -> mid KHUD ya left: high = mid (mid-1 NAHI)
     }
     return low;                             // low==high pe converge = peak, edges apne aap
@@ -1948,6 +1951,7 @@ int singleNonDuplicate(vector<int> &nums) {
     }
     return nums[high];                      // ★ HIGH (low nahi): dono branch mid reject, high single pe
 }                                           // [1,1,2,3,3,4,4,8,8]: mid 4 -> 1 -> 2 -> 3 -> high=2 -> 2
+                                            // ★ nums[low] NAHI: loop ruka to low = 3 (single ke aage nikal gaya), nums[3] = 3 galat; high = 2 single pe
 ```
 
 **Milte-julte (mann ho to):** LC-136 Single Number (bina sorted, XOR)
@@ -2496,10 +2500,11 @@ vector<int> replacements(vector<int> strength)
 vector<int> replacements(vector<int> nums)
 {
     vector<int> ans;
-    vector<int> dummy = nums;               // ★ copy sort, nums waisa hi
+    vector<int> dummy = nums;               // ★ copy sort, nums waisa hi: jawab ORIGINAL order me chahiye, nums hi sort kiya to order gaya
     sort(begin(dummy), end(dummy));
 
-    for (int i = 0; i < nums.size(); i++)   // ★ soldier nums se
+    for (int i = 0; i < nums.size(); i++)   // ★ soldier nums se (dummy se NAHI): dummy[i] liya to jawab sorted order me aata
+                                            //   18 7 9 2 pe "0 18 18 2" aata, sahi "2 18 18 0"
     {
         int limit = 3 * nums[i];
         int low = 0, high = dummy.size() - 1, j = -1;
@@ -2516,7 +2521,8 @@ vector<int> replacements(vector<int> nums)
                 high = mid - 1;
             }
         }
-        if (j == 0)                         // ★ sirf khud
+        if (j == 0)                         // ★ sirf khud: limit tak dummy me sirf index 0 (soldier khud), saathi koi nahi -> 0
+                                            //   soldier 2: limit 6, dummy = 2 7 9 18 me 6 tak sirf 2 -> j = 0 -> 0
         {
             ans.push_back(0);
         }
@@ -2664,10 +2670,14 @@ vector<int> findClosestElements(vector<int> &arr, int k, int x)
     // [1,2,3,4,5],    k = 4, x = 3
     vector<int> ans;
     int low = 0, high = arr.size() - k;     // ★ window ka start, n - k se aage nahi
-    while (low < high)
+    while (low < high)                      // ★ < (<= nahi): high = mid ke saath <= atak jaata
+                                            //   [1,2,3,4,5], k = 4, x = 3: low = high = 0 pe mid 0, high phir 0 (ghoomta rahega)
+                                            //   aur x = 5 pe low = high = 1: arr[mid + k] = arr[5] array ke bahar
     {
         int mid = low + (high - low) / 2;
         if (x - arr[mid] > arr[mid + k] - x) // ★ window ka first zyada door = GHAATA
+                                             // ★ > (>= nahi): barabar pe chhota jeeta. x = 3: 3 - 1 = 2 > 5 - 3 = 2 ? nahi -> high = mid -> 1 2 3 4
+                                             //   >= hota to low = 1 -> 2 3 4 5 (galat)
         {
             low = mid + 1;
         }

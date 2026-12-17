@@ -430,7 +430,7 @@ upar DETECT CYCLE ka bhai.
 ListNode *detectCycle(ListNode *head) {
     if (head == NULL)
         return NULL;
-    ListNode *slow = head;   // ★
+    ListNode *slow = head;   // ★ dono head se: milan DETECT CYCLE wala (slow 1 teer, fast 2 teer)
     ListNode *fast = head;
     bool cycle = false;                     // ★ flag: 1 node pe bina cycle bhi slow==fast hota
     while (fast != NULL && fast->next != NULL) {
@@ -813,7 +813,7 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
     Node *fast = head;
     for (int i = 1; i <= n; i++)
         fast = fast->next;                  // fast n kadam aage -> dono me n ka gap
-    if (fast == NULL)
+    if (fast == NULL)                       // ★ ye check loop se PEHLE: 1->2, n = 2 pe fast = NULL, neeche while me fast->next = crash
         return head->next;                  // ★ fast list se bahar = head hi hatana hai
     while (fast->next != NULL) {            // ★ fast AAKHRI node pe ruke -> slow hatane wale ke PEHLE
         slow = slow->next;                  // dono saath, gap wahi
@@ -1068,12 +1068,13 @@ Node *mergeTwoLists(Node *a, Node *b) {
     Node *dummy = new Node(0);              // ★ dummy: head ka special case nahi
     Node *tail = dummy;                     // tail dummy se shuru
     while (a != NULL && b != NULL) {        // && : ek list khatam hote hi ruko, baaki neeche jodte
-        if (a->val <= b->val) {
+        if (a->val <= b->val) {             // ★ <= (sirf < nahi): barabar wala case bhi lo. 1 aur 1 pe < aur > alag likhe to
+                                            //   koi branch nahi chalti, na a hilta na b = loop atak jaata
             tail->next = a;
             a = a->next;
             tail = tail->next;
         }
-        else if (b->val < a->val) {
+        else if (b->val < a->val) {         // yahan strict < : barabar upar <= me ja chuka, yahan sirf b chhota
             tail->next = b;
             b = b->next;
             tail = tail->next;
@@ -1370,7 +1371,7 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
         second->next = first;               // 2 -> 1
         first->next = temp;                 // 1 -> baaki list
         prev->next = second;                // prev -> 2 (= is jodi ka naya head)
-        prev = first;                       // ★ ADVANCE: prev = purana first
+        prev = first;                       // ★ ADVANCE: prev = purana first (ab jodi ka aakhri). prev = second kiya to 1->2->3->4 pe 2 -> 4 judta: d->2->4->3, 1 gum
         first = temp;                       //   first = agli jodi ka pehla
     }                                       // har iteration SIRF ek jodi; rewire ORDER + temp = crux
     return dummy->next;                     // naya head = pehli jodi ka second

@@ -150,6 +150,8 @@ bool isIsomorphic(string s, string t) {
             return false;                   // || : kisi bhi EK taraf clash = 1-to-1 nahi
         else {
             mp1[s[i]] = t[i];               // check ke BAAD dono taraf mapping save
+                                            // ★ pehle save kiya to "foo", "bar" me i = 2 pe mp1[o] = r ho jaata (purana a mit gaya),
+                                            // ★ phir check r se hi milta = clash chhup jaata, true aata (sahi false)
             mp2[t[i]] = s[i];
         }
     }
@@ -492,7 +494,7 @@ Kyun:   lambai hi alag (1 aur 2). t me 'b' extra hai.
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> `if (it.second > 1)` likha tha, sahi `!= 0` ("rat", "car" pe r ki ginti 1 bachi, `> 1` ne nahi pakdi)
+> `if (it.second > 1)` likha tha, sahi `!= 0` ("rat", "car" pe t ki ginti 1 bachi (r ki 0 ho gayi, c ki -1), `> 1` ne nahi pakdi)
 >
 > Tera nikala chhota raasta: length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
 >
@@ -511,6 +513,8 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
     for (auto &it : mp) {
         if (it.second != 0)                 // ★ != 0 (sirf > 0 nahi, -ve bhi aata)
                                             //   (lambai pehle jaanchi hai, isliye > 0 bhi kaafi; != 0 bhi sahi)
+                                            // ★ > 1 NAHI (ye likha tha): "rat", "car" pe t ki ginti 1 bachi (c ki -1),
+                                            // ★ > 1 ne nahi pakdi = true aaya, sahi false
             return false;
     }
     return true;                            // sab ZERO -> anagram
@@ -805,6 +809,7 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
                                             //   10 pe tukda shuru -> "10 kitni baar dikha?" BADA pehle
                                             //   (two sum ka "target - x" ulta yahan mat lagao)
         mp[sum]++;                          // check ke BAAD daalo
+                                            // ★ pehle daala to [1], k = 0 pe sum - k = 1 khud hi map me mil jaata = 1, sahi 0
     }
     return count;
 }
@@ -1101,8 +1106,10 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
     long long count = 0;
     for (auto &it : nums) {
         int rem = (((it % k) + k) % k);     // ★ +k phir %k: C++ me negative ka % negative aata, key galat
-        count += mp[(k - rem) % k];         // ★ partner rem: it=1,k=3 -> 1+? = 3 -> 2. rem=0 -> 3%3 = 0
-                                            //   isliye (k-rem)%k. mp[2] jitne = utne pair
+        count += mp[(k - rem) % k];         // ★ partner ka rem = k - rem: it = 1, k = 3 -> rem 1, jodi ko rem 2 chahiye (1 + 2 = 3).
+                                            //   mp[2] jitne = utne pair
+                                            // ★ bahar wala % k kyun: rem = 0 pe k - 0 = 3, aisi key banti hi nahi; 3 % 3 = 0,
+                                            //   yaani rem 0 ka partner bhi rem 0 ([3,6], k = 3 -> 1 pair)
         mp[rem]++;                          // lookup PEHLE, insert BAAD: khud-se-pair na gine
     }
     return count;                           // [1,2,3,4,5],k=3 -> 4 (it=5 pe mp[1]=2 -> ek saath 2 pair)
@@ -1243,6 +1250,7 @@ int longestConsecutive(vector<int> &nums) {
         if (!st.count(num - 1)) {           // ★ START tabhi jab num-1 set me NAHI, warna beech ka: skip
             int currNum = num;
             int count = 1;                  // count=1: START khud chain me
+                                            // ★ if ke ANDAR: har START pe naye sire se 1 (11-Jun bug: count reset nahi kiya tha)
             while (st.count(currNum + 1)) { // agla set me hai tab tak chain lambi
                 currNum++;
                 count++;
@@ -1367,7 +1375,8 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
             count--;                        // != candidate -> count--
             if (count == 0) {               // ★ 0 pe RESET (chhoda to -1 me jaata, reset kabhi nahi = BUG)
                 candidate = nums[i];
-                count = 1;
+                count = 1;                  // ★ 1 (0 NAHI): naya candidate khud ek baar aa chuka
+                                            // ★ 0 chhoda tha: [3,2,3] pe candidate 2 bana, agle 3 pe count -1 me gaya = 2 aaya (sahi 3)
             }
         }
     }
@@ -1933,7 +1942,8 @@ upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), 
 **CODE**
 ```cpp
 map<string, int> totalMarks(vector<string> &lines) {
-    map<string, int> mp;
+    map<string, int> mp;                    // ★ map (unordered NAHI): naam khud alphabetical order me
+                                            // ★ (ravi pehle aaya, jawab me priya pehle; unordered me order ka bharosa nahi)
     for (auto &it : lines) {
         stringstream ss(it);
         string name, sub, marks;

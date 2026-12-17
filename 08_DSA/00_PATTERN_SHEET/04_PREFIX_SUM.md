@@ -507,7 +507,7 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
         sum += it;                          // pehle sum += , PHIR rem nikaalo
         int rem = ((sum) % k + k) % k;      // ★ +k phir %k: negative sum ka % negative aata
         count += mp[rem];                   // = subarray-sum-k, bas KEY = remainder (sum ki jagah)
-        mp[rem]++;
+        mp[rem]++;                          // ★ count ke BAAD: pehle ++ kiya to [5], k=5 pe khud ko bhi gin leta = 2, sahi 1
     }
     return count;
 }
@@ -621,6 +621,7 @@ int subarrayXorK(vector<int> &nums, int k) {
         xorr ^= it;                         // abhi tak ka XOR
         count += mp[xorr ^ k];              // ★ pichhla XOR jo chahiye, kitni baar dikha
         mp[xorr]++;                         // abhi wala map me, lookup ke BAAD
+                                            // ★ pehle daalta to [5], k = 0 pe xorr ^ k = 5 khud hi mil jaata = 1 ginta, sahi 0
     }
     return count;
 }
@@ -786,9 +787,11 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
     for (int i = 0; i < arr.size(); i++) {
         if (arr[i] > K)
             lastWall = i;                   // pehle lastWall / lastK update, PHIR count
+                                            // ★ pehle count kiya to [1,3], K=3 pe i = 1 ka 3 abhi lastK me nahi = 0 aata, sahi 2
         if (arr[i] == K)
             lastK = i;
         if (lastK > lastWall)               // ★ guard: warna lastK - lastWall NEGATIVE ([5,3,5] pe dikhta)
+                                            // ★ K = 3: i = 0 pe lastK -1, lastWall 0 -> -1 - 0 = -1 jud jaata
             count += lastK - lastWall;      // start choices = lastWall+1 .. lastK
     }
     return count;

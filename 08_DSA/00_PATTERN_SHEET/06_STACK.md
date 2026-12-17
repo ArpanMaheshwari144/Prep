@@ -250,6 +250,7 @@ vector<int> nextGreater(vector<int> &nums) {
     stack<int> st;                          // ★ INDEX rakho: ans[topp] me likhne ko position chahiye
     for (int i = 0; i < nums.size(); i++) { // left->right: right wala bada aage aayega
         while (!st.empty() && nums[st.top()] < nums[i]) {   // ★ !empty pehle (warna top() crash)
+                                                            // ★ while, if NAHI: [4,5,2,10,8] me i=3 pe 10 aaya, if se sirf 2 nikla, 5 reh gaya (5 ka jawab -1, sahi 10)
             int topp = st.top();            // < : curr BADA -> top ko jawab mila. ★ <= nahi: [2,2] pe ans[0]=2, sahi -1
             st.pop();                       // top pehle bachao: pop ke baad top() badal jaata
             ans[topp] = nums[i];
@@ -393,6 +394,8 @@ vector<int> dailyTemperatures(vector<int> &temps) {
     stack<int> st;
     for (int i = 0; i < n; i++) {
         while (!st.empty() && temps[st.top()] < temps[i]) {   // < strict: barabar = garam nahi
+                                                              // ★ while, if NAHI: ek garam din aate hi peeche ke KAI din ek saath garam milte
+                                                              //   72 aaya to 69 aur 71 dono nikle; if hota to 71 reh jaata (jawab 0, sahi 2)
             int tp = st.top();
             st.pop();
             ans[tp] = i - tp;               // ★ VALUE nahi, DISTANCE (kitne din baad)
@@ -676,7 +679,7 @@ upar NEXT GREATER ka bhai.
 vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition ULTI
     vector<int> ans(nums.size(), -1);
     stack<int> st;
-    for (int i = 0; i < nums.size(); i++) {
+    for (int i = 0; i < nums.size(); i++) {   // ★ 0 -> n-1 hi: n-1 se 0 chalaya to PREV smaller ban jaata ([4,5,2,10,8] me 5 ka jawab 4, sahi 2)
         while (!st.empty() && nums[st.top()] > nums[i]) {   // ★ > strict (>= nahi): [2,2,2] -> saare -1
             int topp = st.top();
             st.pop();
@@ -809,6 +812,8 @@ vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA
     vector<int> ans(nums.size(), -1);
     stack<int> st;
     for (int i = nums.size() - 1; i >= 0; i--) {   // ★ right->left: right ka next smaller = left ka prev
+                                                   // ★ matlab: jawab LEFT se chahiye, to jawab dene wala naya number left se aaye
+                                                   //   [4,5,2,10,8]: i=2 pe 2 aaya -> 10 aur 8 dono ka prev smaller 2. 0 -> n-1 chalaya to NEXT ban jaata
         while (!st.empty() && nums[st.top()] > nums[i]) {
             int topp = st.top();
             st.pop();
@@ -971,9 +976,9 @@ vector<int> nextSmaller(vector<int> &nums)
     int n = nums.size();
     vector<int> ans(n, -1);
     stack<int> st;
-    for (int i = 0; i < n; i++)
+    for (int i = 0; i < n; i++)                           // ★ NEXT = 0 -> n-1 (jawab RIGHT se aata); n-1 -> 0 kiya to PREV ban jaata
     {
-        while (!st.empty() && nums[i] < nums[st.top()])
+        while (!st.empty() && nums[i] < nums[st.top()])   // ★ < strict (<= nahi): barabar chhota nahi, [2, 2] pe pehle 2 ka nextSmaller -1 (<= se 2 aata)
         {
             int tp = st.top();
             st.pop();
@@ -989,9 +994,9 @@ vector<int> prevGreater(vector<int> &nums)
     int n = nums.size();
     vector<int> ans(n, -1);
     stack<int> st;
-    for (int i = n - 1; i >= 0; i--)
+    for (int i = n - 1; i >= 0; i--)                      // ★ PREV = n-1 -> 0 (jawab LEFT se aata); 0 -> n-1 kiya to NEXT ban jaata
     {
-        while (!st.empty() && nums[i] > nums[st.top()])
+        while (!st.empty() && nums[i] > nums[st.top()])   // ★ > strict (>= nahi): barabar bada nahi, [2, 2] pe doosre 2 ka prevGreater -1 (>= se 2 aata)
         {
             int tp = st.top();
             st.pop();
@@ -1494,7 +1499,7 @@ int sumSubarrayMins(vector<int> &arr)
     vector<int> ns = nextSmaller(arr);
     vector<int> ps = prevSmaller(arr);
 
-    long long sum = 0;
+    long long sum = 0;                      // ★ long long: guna bada hota hai (arr[i] * l * r int me nahi samata)
     int M = 1e9 + 7;
     for (int i = 0; i < n; i++)
     {
@@ -1503,7 +1508,7 @@ int sumSubarrayMins(vector<int> &arr)
 
         long long totalWays = l * r;        // guna: har left ke saath har right -> 6
         long long totalSum = arr[i] * totalWays;
-        sum = (sum + totalSum) % M;
+        sum = (sum + totalSum) % M;         // ★ % M har baar: jod bhi bada hota hai, sawaal jawab 10^9 + 7 se mod maangta
     }
     return sum;
 }
@@ -1939,7 +1944,7 @@ bool isValid(string s) {
                 return false;               // match nahi -> turant false
         }
     }
-    return st.empty();                      // ★ end me stack KHAALI = valid ("" -> true)
+    return st.empty();                      // ★ end me stack KHAALI = valid. return true NAHI: "(" me khula bacha, st.empty() = false (sahi), true galat
 }
 ```
 
@@ -2689,7 +2694,7 @@ int carFleet(int target, vector<int> &position, vector<int> &speed) {
     for (int i = 0; i < n; i++)
         cars.push_back({position[i], speed[i]});
     sort(begin(cars), end(cars), greater<pair<int, int>>());   // manzil ke paas wali pehle
-    stack<double> st;                                           // ★ double, int nahi
+    stack<double> st;                                           // ★ double, int nahi: (10 - 7) / 2 = 1.5 int me 1 ban ke galat fleet milata (manzil 10, gaadi 7, speed 2)
     for (auto &it : cars) {
         int pos = it.first;
         int speed = it.second;

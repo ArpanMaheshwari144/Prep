@@ -507,6 +507,8 @@ int longestOnes(vector<int> &nums, int k) {
             i++;                            // zero check ke BAAD aage (pehle i++ to galat element dekhta)
         }
         ans = max(ans, j - i + 1);          // UNCONDITIONAL (koi if nahi)
+                                            // ★ if (zeroCount == k) lagaya tha: [1,1,0], k=2 pe zero 1 hi hai, if kabhi sach nahi
+                                            // ★ = 0 aaya, sahi 3. Zero k tak chalte hain, k se ZYADA pe hi while chhota karta
         j++;
     }
     return ans == INT_MIN ? 0 : ans;
@@ -871,7 +873,7 @@ DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
 **CODE**
 ```cpp
 int atMostK(vector<int> &fruits, int k) {
-    int i = 0, j = 0, count = 0;
+    int i = 0, j = 0, count = 0;            // ★ count 0 se (INT_MIN NAHI): ye GINTI hai, neeche += j - i + 1 judta
     unordered_map<int, int> mp;
     while (j < fruits.size()) {
         mp[fruits[j]]++;
@@ -888,7 +890,7 @@ int atMostK(vector<int> &fruits, int k) {
 }
 
 int subarraysWithKDistinct(vector<int> &nums, int k) {
-    // ★ exactly k seedha nahi banta: 12 - 5 = 7. k=1 pe atMost(0) apne aap 0
+    // ★ exactly k seedha nahi banta: [1,2,1,2,3], k=2 pe atMost(2) - atMost(1) = 12 - 5 = 7. k=1 pe atMost(0) apne aap 0
     return atMostK(nums, k) - atMostK(nums, k - 1);   // atMost(k) = distinct 1 + 2 + .. + k ka dabba;
                                                        // atMost(k-1) bina aakhri layer -> exactly k
 }
@@ -2351,13 +2353,13 @@ bool checkInclusion(string s1, string s2) {
     for (int i = 0; i < s1.size(); i++)
         mp1[s1[i] - 'a']++;
     int i = 0, j = 0;
-    while (j < s2.size()) {
+    while (j < s2.size()) {                 // ★ window s2 pe (s1 pe NAHI): dhoondhna s2 me hai, s1 ki sirf ginti (mp1)
         mp2[s2[j] - 'a']++;                 // ★ j aaya -> +1
         if (j - i + 1 == s1.size()) {
-            if (mp1 == mp2)
+            if (mp1 == mp2)                 // ★ POORI ginti barabar (map == map). Sirf EK character milaya tha = galat
                 return true;                // <- DELTA: push ki jagah return true
             mp2[s2[i] - 'a']--;             // ★ i gaya -> -1
-            if (mp2[s2[i] - 'a'] == 0)      // ★ 0 hua to ERASE
+            if (mp2[s2[i] - 'a'] == 0)      // ★ 0 hua to ERASE, warna 0 wali key padi rehti aur mp1 == mp2 kabhi nahi
                 mp2.erase(s2[i] - 'a');
             i++;
         }

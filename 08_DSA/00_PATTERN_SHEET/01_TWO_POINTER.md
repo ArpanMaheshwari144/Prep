@@ -144,9 +144,10 @@ Kyun:   non-zero 4, 5, 6 usi order me aage, teeno 0 end me.
 ```cpp
 void moveZeroes(vector<int> &nums) {
     int slow = 0;                           // slow = agli jagah jahan non-zero rakhna hai
-    int fast = 0;                           // fast = scan karta
+    int fast = 0;                           // fast = scan karta. ★ 0 se, slow ke saath (1 se NAHI)
     while (fast < nums.size()) {
-        if (nums[fast] != 0) {
+        if (nums[fast] != 0) {              // ★ check FAST pe, != 0. fast = 1 se + nums[slow] == 0 pe check kiya to
+                                            // ★ [0,1,0,3,12] pe [1, 0, 3, 12, 0] aaya: 3 aur 12 ke beech 0 nahi nikla, order toota
             swap(nums[slow], nums[fast]);   // ★ swap PEHLE
             slow++;                         // ★ slow++ BAAD: non-zero apni jagah lag gaya tabhi aage
         }
@@ -786,7 +787,7 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 ```cpp
 bool isPalindrome(string s, int left, int right) {   // helper: l..r palindrome hai?
     while (left <= right) {
-        if (s[left] != s[right])   // ★
+        if (s[left] != s[right])   // ★ SIMPLE wala hi check, bas range left..right pe: ek bhi alag = ye bacha hissa palindrome nahi
             return false;
         left++;
         right--;
@@ -1111,7 +1112,7 @@ int maxArea(vector<int> &height) {
     while (low < high) {                    // < : same index pe width 0
         int width = high - low;
         int area = width * min(height[low], height[high]);   // area = chhoti height x width
-        max_area = max(max_area, area);
+        max_area = max(max_area, area);     // ★ max, seedha = area NAHI: 49 aaya tha, agle round ke 18 ne mita diya
         if (height[low] < height[high])     // ★ CHHOTI height wala andar (wahi bottleneck)
             low++;
         else                                // barabar height -> high-- (else)
@@ -1734,6 +1735,7 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
     int i = m - 1;
     int j = n - 1;
     int k = m + n - 1;                      // ★ k = m+n-1 (m*n-1 NAHI) : nums1 ka aakhri index
+                                            // ★ m-n+1 bhi NAHI: m = 3, n = 3 pe 3 - 3 + 1 = 1, sahi aakhri index 5
     while (i >= 0 && j >= 0) {              // && (|| nahi -> -1 index crash)
         if (nums1[i] < nums2[j]) {          // jo bada wahi peeche (aage se bharo to zinda element mitta)
             nums1[k] = nums2[j];
@@ -1741,6 +1743,8 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
             k--;
         }
         else {                              // nums1[i] bada ya barabar -> wahi aakhri khaali slot pe
+                                            // ★ seedha else (else if > NAHI): < aur > alag likhe to barabar (2 vs 2) pe
+                                            // ★ na i chalta na j = infinite loop
             nums1[k] = nums1[i];
             i--;
             k--;

@@ -106,6 +106,8 @@ s1.compareTo(s2)          // String ABC order   (C++: s1 < s2)
 // do shart: time bada pehle, barabar ho to naam ABC
 list.sort((a, b) -> {
     if (!a.getValue().equals(b.getValue()))           // ★ do Integer ko != / == se nahi, .equals
+                                                      // ★ == do Integer OBJECT ka reference milaata, value nahi: -128..127 (cache) me
+                                                      // ★ chal jaata, uske bahar 1000 == 1000 false aa sakta = galat order, chhupa bug
         return Integer.compare(b.getValue(), a.getValue());
     return a.getKey().compareTo(b.getKey());
 });
@@ -141,6 +143,8 @@ sb.toString();                            // aakhir me String
 
 s.length();   s.charAt(i);   s.substring(l, r);   // r shamil NAHI
 s.equals(t);                                      // ★ String ko == se nahi
+                                                  // ★ == reference milaata (same object?), akshar nahi: input / substring / split se bani
+                                                  // ★ "abc" aur doosri "abc" pe false aa sakta; .equals akshar milaata
 s.split(",");                                     // tukde
 Integer.parseInt("42");   String.valueOf(42);
 ```

@@ -212,6 +212,8 @@ int shiftMinutes(string start, string end) {
     int mins1 = stoi(HH1) * 60 + stoi(MM1);
     int mins2 = stoi(HH2) * 60 + stoi(MM2);
     return (mins2 - mins1 + 1440) % 1440;   // ★ +1440 phir %1440 (Caesar ka +26 %26). start == end -> 0
+                                            // ★ seedha mins2 - mins1 NAHI: "22:30" -> "01:15" pe 75 - 1350 = -1275 (sahi 165)
+                                            // ★ sirf +1440 (bina %) NAHI: "09:00" -> "17:30" pe 510 + 1440 = 1950, extra din (sahi 510)
 }
 ```
 
