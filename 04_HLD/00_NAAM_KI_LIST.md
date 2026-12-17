@@ -161,7 +161,7 @@
 
 - **Sawaal (17-Dec):** shehar ke 2 lakh drivers ki live lat / long. User ko 2 km ke andar wale chahiye. Har request pe 2 lakh ki doori naap rahe, dheema. Shehar ko kaise todoge?
 - **Tera jawab:** Arpan CP pe khada, driver ISBT, AIIMS, Lajpat Nagar, Gurgaon tak. Door wale ko request bhejne ka matlab nahi. Arpan ki jagah ke aas-paas chhoti lakeer (radius) kheencho, usme driver dekho; koi nahi to radius bada karo, phir aur bada. Uber yahi hexagon se karta.
-- **Iska naam:** GEOHASH (shehar ko grid ke dabbon me, sirf apna + padosi dabba). Uber ka hexagon wala = **H3** (S3 nahi, S3 = AWS storage). Radius bada karna = aas-paas ke ring / padosi dabbe jodna.
+- **Iska naam:** GEOHASH (shehar ko grid ke dabbon me, sirf apna + padosi dabba). Uber ka hexagon wala = **H3**. Radius bada karna = aas-paas ke ring / padosi dabbe jodna.
 - **Notes ki kahani:** "naksha dabbon me, sirf apna dabba".
 - **Tere notes:**
   - [Uber: "5 lakh driver ka fasla naap raha -> naksha dabbon me, sirf apna dabba (geohash)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/15_uber/UBER_HAND_NOTES.md?plain=1#L35)
