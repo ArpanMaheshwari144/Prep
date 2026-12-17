@@ -165,3 +165,14 @@
 - **Notes ki kahani:** "naksha dabbon me, sirf apna dabba".
 - **Tere notes:**
   - [Uber: "5 lakh driver ka fasla naap raha -> naksha dabbon me, sirf apna dabba (geohash)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/15_uber/UBER_HAND_NOTES.md?plain=1#L35)
+
+---
+
+### HEARTBEAT (+ TTL)
+
+- **Sawaal (17-Dec):** driver ka phone band / tunnel me net gaya, server pe abhi bhi "online", ride assign ho rahi. Server ko kaise pata ki driver zinda hai?
+- **Tera jawab:** uska PHONE hi uski pehchaan. Phone se lagaataar baat karte raho, har 4-5 sec "haan bhai zinda hai" (1-2 sec nahi, lakhon driver, server phat jaayega). 1-2 baar jawab nahi aaya to list se hata do. Wapas aaye, phone phir signal bheje, wapas list me.
+- **Iska naam:** HEARTBEAT (har kuch sec "main zinda hoon"). List me entry pe TTL: heartbeat na aaye to apne aap expire.
+- **Notes ki kahani:** "tu hai kya?" Jawab nahi to ghar bhejo.
+- **Tere notes:**
+  - [Twitter: "worker 7 gira -> 'tu hai kya?', naya banda (heartbeat, retry, checkpoint)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L65)
