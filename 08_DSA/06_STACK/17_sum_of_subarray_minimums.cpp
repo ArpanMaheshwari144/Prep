@@ -31,10 +31,65 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+vector<int> nextSmaller(vector<int> &heights)
+{
+    int n = heights.size();
+    stack<int> st;
+    vector<int> ans(n, n); // ★ default n (-1 NAHI): right ki bahar deewar
+    for (int i = 0; i < n; i++)
+    {
+        while (!st.empty() && heights[st.top()] >= heights[i])
+        {
+            int tp = st.top();
+            st.pop();
+            ans[tp] = i; // INDEX store, value nahi: width index se banti
+        }
+        st.push(i);
+    }
+    return ans;
+}
+
+vector<int> prevSmaller(vector<int> &heights)
+{
+    int n = heights.size();
+    stack<int> st;
+    vector<int> ans(n, -1); // default -1: left ki bahar deewar (index 0 se pehle)
+    for (int i = n - 1; i >= 0; i--)
+    {
+        while (!st.empty() && heights[st.top()] > heights[i])
+        {
+            int tp = st.top();
+            st.pop();
+            ans[tp] = i;
+        }
+        st.push(i);
+    }
+    return ans;
+}
+
 int sumSubarrayMins(vector<int> &arr)
 {
-    // yahan likh
-    return 0;
+    int n = arr.size();
+    vector<int> ns = nextSmaller(arr);
+    vector<int> ps = prevSmaller(arr);
+
+    // for (int i = 0; i < n; i++)
+    // {
+    //     cout << ns[i] << " " << ps[i] << " " << endl;
+    // }
+
+    long long sum = 0;
+    int M = 1e9 + 7;
+    for (int i = 0; i < n; i++)
+    {
+        long long l = i - ps[i];
+        long long r = ns[i] - i;
+
+        long long totalWays = l * r;
+        long long totalSum = arr[i] * totalWays;
+        sum = (sum + totalSum) % M;
+    }
+    return sum;
 }
 
 int passed = 0, total = 0;
