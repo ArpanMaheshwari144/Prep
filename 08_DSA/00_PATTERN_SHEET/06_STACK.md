@@ -1376,32 +1376,55 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > 10 subarray, minimums ka sum = 17.  1 sabse chhota, to bahut saare subarray ka minimum 1 hi hoga.
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (1 pe khada ho, index 1)
+> **▸ CODE KI TARAH CHAL** (MIK ke board jaisa: 1 ko beech me rakho, dono taraf kya-kya jud sakta)
 >
 > ```
-> left  me chala :  index 0 (3) bada, chalta raha  ->  bahar ki deewar, PS = -1
-> right me chala :  index 2 (2), index 3 (4) bade  ->  bahar ki deewar, NS = 4
-> left  ke raaste :  1 - (-1) = ?      right ke raaste :  4 - 1 = ?
-> 1 kitne subarray ka minimum?   ->   ?
+>       LEFT me jud sakta              RIGHT me jud sakta
+>       (1 se bade hi, chhota nahi)    (1 se bade hi, chhota nahi)
+>
+>          3                               2, 4
+>          (kuch nahi)                     2
+>                         [ 1 ]            (kuch nahi)
+>
+>       left ke options = ?              right ke options = ?
+> ```
+>
+> Ab har LEFT option ko har RIGHT option se jodo, aur likho (MIK ne board pe yahi likha tha):
+>
+> ```
+> 1          = 1
+> 1, 2       = 1
+> ...        = 1        <- baaki tu likh. Kitne bane? Sabka min 1 hi kyun?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Left ke raaste aur right ke raaste se kul subarray kaise bante: jod ya guna?
+> 1. Left ke options aur right ke options se kul subarray kaise bante: jod ya guna?
 > 2. `[2, 2]` pe dono 2 ke PS / NS nikaal ke formula chala. 6 aaya ya 8?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **1 ke liye:** left 2 raaste x right 3 raaste = **6 subarray**, har ek ka min 1 -> `1 * 6`.
-> - **Poora table (MIK ki video jaisa):**
+> - **1 ke liye:** left 2 options (kuch nahi, 3) x right 3 options (kuch nahi, 2, 2 4) = **6 subarray**:
+>   `1` · `1,2` · `1,2,4` · `3,1` · `3,1,2` · `3,1,2,4`, sabka min 1 (dono taraf sirf bade jude) -> `1 * 6`.
+> - **Options index se:** left options = `i - PS` = 1 - (-1) = 2 · right options = `NS - i` = 4 - 1 = 3.
+> - **NSL / NSR (MIK ke board jaisa, INDEX):**
 >
 > ```
-> arr  :   3    1    2    4
-> PS   :  -1   -1    1    2
-> NS   :   1    4    4    4
-> left :   1    2    1    1        (i - PS)
-> right:   1    3    2    1        (NS - i)
-> ginti:   1    6    2    1        (left * right)
-> hissa:   3    6    4    4        (arr[i] * ginti)  ->  3 + 6 + 4 + 4 = 17
+> index :   0    1    2    3
+> arr   :   3    1    2    4
+> NSL   :  -1   -1    1    2       (= PS)
+> NSR   :   1    4    4    4       (= NS, koi nahi to n = 4)
+> ```
+>
+> - **Table (MIK ke board jaisa):**
+>
+> ```
+> number | left | right | left x right | number x (left x right)
+>   3    |  1   |   1   |      1       |   3
+>   1    |  2   |   3   |      6       |   6
+>   2    |  1   |   2   |      2       |   4
+>   4    |  1   |   1   |      1       |   4
+>                                          ----
+>                                          17
 > ```
 >
 > - **`[2, 2]`:** dono taraf "strictly chhota" dhoondha to dono ka PS = -1, NS = 2 -> 4 + 4 = **8**. `[2, 2]` dono ke khaate me chala gaya ("subarray 3 the, gine 4"). Ilaaj: **ek taraf barabar pe bhi ruko.** Tere code me NS me `>=`, PS me `>` -> 2 + 4 = 6. Ulta bhi chalega (MIK), bas DONO me ek jaisa nahi.
