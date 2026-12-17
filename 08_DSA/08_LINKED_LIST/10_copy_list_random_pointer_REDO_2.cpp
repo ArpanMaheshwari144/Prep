@@ -38,8 +38,46 @@ struct Node
 
 Node *copyRandomList(Node *head)
 {
-    // yahan likh
-    return NULL;
+    if (head == NULL)
+        return NULL;
+
+    unordered_map<Node *, Node *> mp;
+    Node *newHead = NULL;
+    Node *prev = NULL;
+    Node *curr = head;
+    while (curr)
+    {
+        Node *temp = new Node(curr->val);
+        mp[curr] = temp;
+        if (newHead == NULL)
+        {
+            newHead = temp;
+            prev = newHead;
+        }
+        else
+        {
+            prev->next = temp;
+            prev = temp;
+        }
+        curr = curr->next;
+    }
+
+    curr = head;
+    Node *currRand = newHead;
+    while (curr)
+    {
+        if (curr->random == NULL)
+        {
+            currRand->random = NULL;
+        }
+        else
+        {
+            currRand->random = mp[curr->random];
+        }
+        curr = curr->next;
+        currRand = currRand->next;
+    }
+    return newHead;
 }
 
 // ---------- helpers (chhoo mat) ----------
