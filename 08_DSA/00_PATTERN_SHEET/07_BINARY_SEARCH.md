@@ -2304,6 +2304,8 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 >
 > Pehli baar line ke size pe 10-15 min atka (1, 3, 7 / 7, 11 wali line try ki). Even me bracket chhoota: 3.5 aaya, sahi 2.5. REDO me sahi line wala `if (x1 <= x4 && x2 <= x3)` hi bhool gaya. "Px - 1 kyun?" -> Px ginti hai, index nahi.
 >
+> 17-Dec REDO_4 (sheet band, copy pe line pehle, 12/12): logic sahi, par variable ka naam fisla, aur `if (x1 <= x4 && x2 <= x3)` ke andar wala `(m + n) % 2` (even / odd) wala hissa fisla. Arpan: "logic me galti nahi, copy ka khel; dhyan se karun to nahi fislunga."
+>
 > </details>
 
 **CODE**
