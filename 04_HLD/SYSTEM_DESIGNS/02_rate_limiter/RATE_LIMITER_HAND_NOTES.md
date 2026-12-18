@@ -199,6 +199,14 @@ Pehle bola: Ravi ko 10 alag server pe jaane hi mat do, uska ek home server, wahi
 
 *Technical me:* ladka = Redis (usse ek hi baar me dono kaam karwao) · "dono ek saath ya kuch nahi" = INCR + EXPIRE ek Lua script me (atomic, ya SET key 0 EX 60 NX, phir INCR); bina umar ka counter = key kabhi expire nahi, user hamesha block.
 
+**▸ Maan lo bheed bahut badhi, primary Redis garam. Ek engineer bola: "dabba DEKHNA replica se kar lo, sirf token NIKAALNA primary pe." Ravi ke dabbe me asal me 0 token, par replica peeche hai aur "1 token" dikha rahi. (18-Dec)**
+
+**Arpan:** Engineer ki soch hi galat hai. Dekhna aur ghataana ek hi kaam hai, ise replica pe nahi kar sakte. Primary pe 1 token hai par replica peeche chal rahi aur 3 dikha rahi, to Ravi ko 1 ki jagah 3 baar entry mil gayi, galat ho gaya. Ye chalana hai to dono ko hamesha sync rakhna padega; aur sync beech me toota (gira koi nahi) to sabko jaane dena padega, kyunki galti hamari hai. Ye trade-off hai: ek aur sir-dard paalna, sync toota to ghaate ka sauda. Main engineer / team lead hota to ye approach soch leta, par lagne nahi deta, mana karta: dekhna aur ghataana ek saath.
+
+*Technical me:* "replica peeche" = replication lag · "dekhna aur ghataana ek kaam" = check-and-decrement atomic (Lua) PRIMARY pe hi, read replica se nahi · "dono hamesha sync" = synchronous replication (har write pe replica ka intezaar, dheema) = trade-off.
+
+*Asli company:* GitHub ke rate limiter me yahi hua: check replica se padha (purana window zinda), increment primary pe gaya; request reject hui par header me "Remaining 5000". Fix: window kab khatam ye app khud rakhti, replica ka purana data nahi maanti (2021). Padh: https://blog.github.com/engineering/infrastructure/how-we-scaled-github-api-sharded-replicated-rate-limiter-redis/
+
 
 ████████████████████████████████████████████████
 

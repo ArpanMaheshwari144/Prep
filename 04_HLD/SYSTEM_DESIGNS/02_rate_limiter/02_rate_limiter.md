@@ -234,6 +234,16 @@ sec, zyada to shard.
 **Isi pe ek aur misaal (10 chhotu, ek token):** Ravi ka ek hi token mere paas hai. 10 chhotu ek saath aaye to ek-ek karke jawab: pehle ko token, baaki ko "khatam, ghar jao".
 **Asli naam:** atomic check + DECR.
 
+**Maan lo bheed badhi, primary garam; engineer bola "dabba DEKHNA replica se, token NIKAALNA primary pe" (18-Dec):**
+ye soch hi galat. Dekhna aur ghataana ek hi kaam (upar wala Lua), do jagah nahi baant sakte. Replica peeche: primary pe 1
+token, replica 3 dikha rahi, Ravi ko 1 ki jagah 3 entry. Chalana hai to dono hamesha sync, aur sync toota to sabko jaane
+dena padega, galti hamari; ek aur sir-dard, ghaate ka sauda. Team lead hota to approach soch leta par lagne nahi deta:
+check + ghataana ek saath, primary pe hi.
+**Asli naam:** replication lag; check-and-decrement atomic primary pe, read replica se nahi; "hamesha sync" = synchronous
+replication (har write pe intezaar, dheema) = trade-off.
+
+*Asli company:* GitHub ke rate limiter me yahi hua: check replica se padha (purana window zinda), increment primary pe gaya; request reject hui par header me "Remaining 5000". Fix: window kab khatam ye app khud rakhti, replica ka purana data nahi maanti (2021). Padh: https://blog.github.com/engineering/infrastructure/how-we-scaled-github-api-sharded-replicated-rate-limiter-redis/
+
 ```mermaid
 flowchart TB
     S1["Ek pal me 20 request, 10 server:<br/>sabne padha tokens = 1"]:::bad
