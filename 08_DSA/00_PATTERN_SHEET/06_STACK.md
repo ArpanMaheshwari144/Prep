@@ -131,9 +131,19 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >                                           heights[j] = 0;
 >                                       maxi = max(maxi, largestRectangleArea(heights));
 >
->     -> Sum of Subarray Minimums       Histogram ke PS / NS hi, width ki jagah GINTI:
->        (LC-907)                           sum += arr[i] * (i - ps[i]) * (ns[i] - i);
->                                       NS me >=, PS me >  (barabar sirf EK taraf, [2, 2] = 6)
+>     -> Sum of Subarray Minimums       Histogram ke PS / NS hi. Bas width nahi, GINTI:
+>        (LC-907)                       "ye number kitne subarray ka MINIMUM hai?"
+>
+>                                       MIK ka board:  3 4 5 [2] 3 4   (2 = index 3)
+>                                           left options  = i - ps[i] = 3 - (-1) = 4
+>                                           right options = ns[i] - i = 6 - 3    = 3
+>                                           2 kul 4 x 3 = 12 subarray ka min -> 2 * 12
+>
+>                                       sum += arr[i] * (i - ps[i]) * (ns[i] - i);
+>
+>                                       Jaal: [2, 2]
+>                                           dono me >  ->  [2, 2] do baar gina = 8
+>                                           NS me >=, PS me >  ->  sirf ek baar = 6
 >
 >
 > Online Stock Span (LC-901)            stack me {price, span} ki JODI
