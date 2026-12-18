@@ -1588,6 +1588,27 @@ upar KOKO ka bhai.
 >        HAAN  HAAN  HAAN |  nahi  nahi     4 pe nahi baithi to 5, 6 pe bhi nahi  ->  AAKHRI HAAN = 3
 > ```
 >
+> **▸ TERA REDO WALA EXAMPLE** (18-Dec REDO_1: `[1,2,4,8,9]`, k = 3; mid = doori, har mid pe gaayein baant ke dekh)
+>
+> ```
+> line pe:  1   2   4   8   9          low = 1, high = 9 (sabse badi jagah)
+>
+> low 1, high 9  ->  mid 5:  C1 = 1 | 2 (1 door) nahi | 4 (3 door) nahi | C2 = 8 (7 door) | 9 (1 door) nahi
+>                            sirf 2 gaay baithi  ->  nahi  ->  high = mid - 1 = 4
+>
+> low 1, high 4  ->  mid 2:  C1 = 1 | 2 (1 door) nahi | C2 = 4 (3 door) | C3 = 8 (4 door)
+>                            3 baithi  ->  HAAN  ->  ans = 2, low = mid + 1 = 3
+>
+> low 3, high 4  ->  mid 3:  C1 = 1 | 2 (1 door) nahi | C2 = 4 (3 door, 3 >= 3) | C3 = 8 (4 door)
+>                            3 baithi  ->  HAAN  ->  ans = 3, low = mid + 1 = 4
+>
+> low 4, high 4  ->  mid 4:  C1 = 1 | 2 nahi | 4 (3 door) nahi | C2 = 8 (7 door) | 9 (1 door) nahi
+>                            sirf 2  ->  nahi  ->  high = mid - 1 = 3
+>
+> low 4 > high 3  ->  loop khatam, jawab ans = 3
+> ```
+> Arpan (18-Dec REDO_1): "5 pe teen gaay khadi nahi kar sakte, to peeche jao, high = mid - 1." Mid pe thoda uljha tha, copy pe isi table se khud nikla.
+>
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Stalls jaise diye waise hi gaayein bithaogi to kya galat hoga?
 > 2. HAAN mila to aur bada try karoge ya chhota? `low` khiskega ya `high`?

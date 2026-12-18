@@ -2709,6 +2709,7 @@ upar DIJKSTRA ka bhai.
 > - **sirf edge ka wt push:** sawaal poora raasta nahi, jodne ki keemat maang raha hai. Isliye `dist + wt` nahi, sirf `wt`.
 > - **`if (vis[node]) continue;`** jud chuka to dobara nahi jodna. {7, 3} yahin chhoot jaata.
 > - **pop pe `sum += wt`:** jab node pehli baar nikla, wahi sabse sasti jod thi.
+> - **Pehle kahan fisla (REDO_1, 18-Dec):** loop se pehle `vis[0] = true` likh diya ("kisi sawaal me dekha tha"). Pehla pop {0, 0} hi `continue` ho jaata, kuch push nahi, Example 1 pe jawab 0 (sahi 20). BFS me vis PUSH pe lagta hai, yahan POP pe.
 > - Arpan (16-Dec): "Prim alag algorithm nahi, Dijkstra hi hai. dist ki jagah sirf wt, relax nahi, vis + sum. Dijkstra me poora raasta maanga tha, isliye dist; yahan nahi maanga."
 >
 > </details>

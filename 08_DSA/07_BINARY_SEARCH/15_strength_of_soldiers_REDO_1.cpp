@@ -37,8 +37,45 @@ using namespace std;
 
 vector<int> replacements(vector<int> nums)
 {
-    // yahan likh
-    return {};
+    vector<int> ans;
+    vector<int> dummy = nums;
+    sort(begin(dummy), end(dummy));
+    for (int i = 0; i < nums.size(); i++)
+    {
+        int limit = 3 * nums[i];
+        int low = 0, high = nums.size() - 1, j = -1;
+        while (low <= high) // <= 2,7, 9, 18 ke liye chlao apne aap pata chla lwo < high kyu jab high 2 per aayega
+        {
+            int mid = low + (high - low) / 2;
+            if (dummy[mid] <= limit)
+            {
+                j = mid;
+                low = mid + 1;
+            }
+            else
+            {
+                high = mid - 1;
+            }
+        }
+        if (j == 0)
+        {
+            ans.push_back(0);
+        }
+        else
+        {
+            int diff = abs(nums[i] - dummy[j]);
+            int diff2 = abs(nums[i] - dummy[0]);
+            if (diff >= diff2)
+            {
+                ans.push_back(dummy[j]);
+            }
+            else
+            {
+                ans.push_back(dummy[0]);
+            }
+        }
+    }
+    return ans;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
