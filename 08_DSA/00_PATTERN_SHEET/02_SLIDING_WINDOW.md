@@ -13,8 +13,18 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB PEHCHANO:** CONTIGUOUS subarray/substring + "longest / shortest / max / min / COUNT" maanga -> SW socho.
+
+<br>
+
+---
+
+<br>
 
 ### IF ya WHILE?
 
@@ -38,8 +48,11 @@
 > | LAMBA WALE (saaton) · Subarray Product Less Than K | **WHILE** (kharab hai tab tak nikaalo) | while ke BAAD |
 > | Minimum Size Subarray Sum · Minimum Window Substring | **WHILE** (theek hai tab tak nikaalo) | while ke ANDAR |
 
+<br>
+
 > [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
+> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+>
 > - dono sawaal me k ek hi cheez hai: Max-Sum-of-K me nums = [2,1,5], k = 2 · Product < K me nums = [1,1,10], k = 10. dono me window ki bracket bana ke dry run kar: pehle me window kitni badi rehti, k se kya rishta? doosre me k se kya milate ho, lambai ya guna? j = 2 pe kitne nikaalne pade? dekh kahan ek nikaalna kaafi hai aur kahan baar-baar.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
@@ -47,6 +60,14 @@
 > TRAP -- `k` ka matlab dekh: Max-Sum-size-K me k = SIZE (fix -> IF); Subarray-Product<K me k = product LIMIT (size NAHI -> WHILE). same letter `k`, alag matlab.
 >
 > </details>
+>
+> </details>
+
+<br>
+
+---
+
+<br>
 
 ### ONE SKELETON (fixed + variable DONO isi pe -- ye poora khel)
 
@@ -64,10 +85,17 @@
 
 **KYA TRACK:** sum · freq-map (distinct=map.size / char-count) · zeros-count · product · maxFreq.
 
+<br>
+
+---
+
+<br>
+
 ### Kab NAHI, aur ek edge
 
 > [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
+> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+>
 > - jab number minus bhi hon, sum wali window: nums = [4,-2,1], sabse lambi subarray jiska sum <= 3. window chala, sum 3 se bada hote hi left se nikaal: kitni lambai mili? ab saare subarray ka sum haath se likh: [4,-2,1] ka sum kitna? window ne kya chhoda, baad me aaya -2 sum ko kya kar deta hai? dekh.
 > - size fix ho to bhi toot-ta hai kya: wahi nums = [4,-2,1], size 2 ki window ka sabse bada sum dry run kar, haath se nikaale jawab se milao. dekh.
 >
@@ -75,6 +103,8 @@
 >
 > **KAB NAHI:** variable window jisme SUM pe shrink ho (sum > k pe chhota karo), aur numbers NEGATIVE hon -> sum ghat jaata,
 > "bada ho gaya, chhota karo" wala faisla toot jaata -> wahan prefix + map. Fixed size window negative ke saath bhi chalti.
+>
+> </details>
 >
 > </details>
 
@@ -124,6 +154,8 @@
 >     kharab :  zeroCount > k
 >     bahar  :  if (nums[i] == 0)
 >                   zeroCount--;
+>     khud se poochh:  [1, 0, 0], k = 1:  j = 2 pe doosra 0 aaya.
+>                      zero wapas 1 karne ko i kitni baar khiskaana pada?  ek ya do?  ->  if ya while?
 >
 >
 > Fruit Into Baskets (LC-904)
