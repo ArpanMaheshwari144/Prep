@@ -37,7 +37,7 @@ bool hasPathSum(TreeNode *root, int targetSum)
         return false;
     }
 
-    // LEAF check: left & right DONO nahi -> mei jahan khada hu WAHI leaf hai (ACTUAL bachche dekho).
+    // LEAF check: left & right DONO nahi -> main jahan khada hoon WAHI leaf hai (ACTUAL bachche dekho).
     // neeche aate hue target me se har node-value ghatate aaye -> leaf pe: bacha target == leaf-value? -> path poora.
     if (!root->left && !root->right)
         return root->val == targetSum;

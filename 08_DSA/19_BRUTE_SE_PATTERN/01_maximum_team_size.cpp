@@ -46,10 +46,10 @@ int maxTeamSize(vector<int> &startTime, vector<int> &endTime)
     int ans = INT_MIN;
     for (int i = 0; i < n; i++)
     {
-        // startime ko dekhna hia end mei kitne kahtam ho rahe hai
+        // starttime ko dekhna hai, end me kitne khatam ho rahe hain
         int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();
 
-        // endtime ko dekhna hia start mei
+        // endtime ko dekhna hai, start me
         int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());
         ans = max(ans, n - up - lb);
     }

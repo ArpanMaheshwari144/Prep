@@ -31,7 +31,7 @@ int search(vector<int> &nums, int target)
         }
         if (nums[low] <= nums[mid])
         {
-            // tumhara target low and mid ke beeche mei hia high ko idhar le aao
+            // tumhara target low and mid ke beech me hai, high ko idhar le aao
             if (target >= nums[low] && target <= nums[mid])
             {
                 high = mid - 1;
@@ -43,7 +43,7 @@ int search(vector<int> &nums, int target)
         }
         else
         {
-            // tumhara target mid and high ke beeche mei hia low ko udhar pahucha do
+            // tumhara target mid and high ke beech me hai, low ko udhar pahuncha do
             if (target >= nums[mid] && target <= nums[high])
             {
                 low = mid + 1;

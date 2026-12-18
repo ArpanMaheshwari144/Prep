@@ -30,7 +30,7 @@ vector<int> partitionLabels(string s)
 {
     int n = s.size();
 
-    // sabki last occurenec store karlo bus kaam kahtma dekh har chceh ka lst update karo size nikal lo
+    // sabki last occurrence store kar lo, bas kaam khatam; dekh, har char ka last update karo, size nikal lo
     vector<int> mp(26, -1);
     for (int i = 0; i < n; i++)
     {

@@ -85,7 +85,7 @@ public:
                 {
                     if (curr->next == nullptr)
                     {
-                        curr->next = node; // last mei jaake lagado
+                        curr->next = node; // last me jaake laga do
                         sz++;
                     }
                 }
@@ -118,14 +118,14 @@ public:
         {
             if (curr->key == key)
             {
-                // head ko delete karna bus bucket ko curr->next se jod do
+                // head ko delete karna: bas bucket ko curr->next se jod do
                 if (prev == nullptr)
                 {
                     buckets[index] = curr->next;
                 }
                 else
                 {
-                    // warna koi dikkat nahi hia prev and curr bus prev->next = curr->next
+                    // warna koi dikkat nahi hai, prev and curr: bas prev->next = curr->next
                     prev->next = curr->next;
                 }
                 sz--;

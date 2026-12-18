@@ -13,7 +13,7 @@
 //    2  4 6  8                   3   7
 //
 //   TRAP: doosra tree -> local check sab PASS (4<5, 6>5, 3<6, 7>6) PAR 3 galat hai:
-//     3, node-6 ke left me hai (6<6 nahi, thik) -- PAR 6 to 5 ke RIGHT subtree me -> 5 ke right ke SAARE value > 5 hone chahiye.
+//     3, node-6 ke left me hai (6<6 nahi, theek) -- PAR 6 to 5 ke RIGHT subtree me -> 5 ke right ke SAARE value > 5 hone chahiye.
 //     3 < 5 -> RULE toota -> INVALID. (turant-parent check ye MISS karta.)
 //
 //   [2,1,3]              -> true

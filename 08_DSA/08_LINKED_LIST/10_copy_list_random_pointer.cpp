@@ -47,11 +47,11 @@ Node *copyRandomList(Node *head)
     Node *prev = NULL;
     Node *newHead = NULL;
 
-    // yaha bus humne ek list bana li copy means deep copy banali without Random pointer
+    // yahan bas humne ek list bana li copy, means deep copy bana li without Random pointer
     while (curr)
     {
         Node *temp = new Node(curr->val);
-        mp[curr] = temp; // random pointre ki mapping
+        mp[curr] = temp; // random pointer ki mapping
         if (newHead == NULL) // head null hai pehli node
         {
             newHead = temp;
@@ -65,7 +65,7 @@ Node *copyRandomList(Node *head)
         curr = curr->next;
     }
 
-    // yaha hum random set kar rahe hai theek
+    // yahan hum random set kar rahe hai theek
     curr = head;
     Node *currRand = newHead;
     while (curr)

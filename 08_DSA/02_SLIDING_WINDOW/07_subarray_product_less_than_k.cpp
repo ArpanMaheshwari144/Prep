@@ -34,7 +34,7 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k)
     while (j < nums.size())
     {
         prod *= nums[j];
-        // agar array mei ek element hia to i<=j tak hi chalega
+        // agar array me ek element hai to i<=j tak hi chalega
         while (prod >= k && i <= j)
         {
             prod /= nums[i];

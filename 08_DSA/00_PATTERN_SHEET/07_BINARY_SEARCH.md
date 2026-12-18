@@ -899,7 +899,7 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
             return mid;
         // ★ <= (< nahi): 2 bache to low==mid, left half = sirf mid, wo sorted hi hai. [3,1], 1 -> < se -1 (sahi 1)
         if (nums[low] <= nums[mid]) {       // LEFT half sorted
-            if (target >= nums[low] && target <= nums[mid])   // ★ >= nums[low] ZARURI: target low pe
+            if (target >= nums[low] && target <= nums[mid])   // ★ >= nums[low] ZAROORI: target low pe
                 high = mid - 1;             //   khud ho sakta, warna miss ([4,5,6,7,0,1,2], 4 -> -1)
             else
                 low = mid + 1;
@@ -1958,7 +1958,7 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 ```cpp
 int singleNonDuplicate(vector<int> &nums) {
     if (nums.size() == 1)
-        return nums[0];                     // akela element hi single, BS ki zarurat nahi
+        return nums[0];                     // akela element hi single, BS ki zaroorat nahi
     int n = nums.size();
     int low = 0;
     int high = n - 1;                       // poori array inclusive

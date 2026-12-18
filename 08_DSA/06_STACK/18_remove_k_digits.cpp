@@ -38,7 +38,7 @@ string removeKdigits(string num, int k)
     stack<char> st;
     for (int i = 0; i < num.size(); i++)
     {
-        // stack mei chote elemnets hi honge
+        // stack me chhote elements hi honge
         while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')
         {
             st.pop();
@@ -47,7 +47,7 @@ string removeKdigits(string num, int k)
         st.push(num[i]);
     }
 
-    // gara abhi bhi k hia to st meis e lemnet niklao
+    // agar abhi bhi k hai to stack me se element nikaalo
     while (k > 0)
     {
         st.pop();
@@ -59,7 +59,7 @@ string removeKdigits(string num, int k)
         return "0";
     }
 
-    // ans mei pciuh kar sab lekin stack se revsre mei ayege string
+    // ans me push kar sab, lekin stack se reverse me aayegi string
     string ans = "";
     while (!st.empty())
     {
@@ -67,7 +67,7 @@ string removeKdigits(string num, int k)
         st.pop();
     }
 
-    // ab man stcak se srvers aaye ye wala exepmla chlao 10200 mei stcah mei kya yahe 0200 ab kya niklega 0020 to bus samjao
+    // ab maan, stack se reverse aaye; ye wala example chalao: 10200 me stack me kya raha? 0200, ab kya niklega? 0020, to bas samjho
     while (ans.size() != 0 && ans.back() == '0')
     {
         ans.pop_back();

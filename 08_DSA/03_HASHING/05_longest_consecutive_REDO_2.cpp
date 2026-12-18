@@ -32,7 +32,7 @@ int longestConsecutive(vector<int> &nums)
     for (int i = 0; i < nums.size(); i++)
     {
         int num = nums[i]; // 100
-        if (!st.count(num - 1)) // kya 99 set mei hai ye nahi agar hai to 100 start nahi agra nahi hia to 100 start
+        if (!st.count(num - 1)) // kya 99 set me hai ya nahi; agar hai to 100 start nahi, agar nahi hai to 100 start
         {
             int currNum = num; // 100 start
             int count = 1;

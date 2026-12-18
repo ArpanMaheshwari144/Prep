@@ -49,10 +49,10 @@ Node *swapPairs(Node *head)
         second->next = first;
         first->next = temp;
 
-        // head badal diya ba ye hia head
+        // head badal diya, ab ye hai head
         prev->next = second;
 
-        // bus pointers shift
+        // bas pointers shift
         prev = first;
         first = temp;
     }

@@ -32,7 +32,7 @@ int findMin(vector<int> &nums)
         }
         else
         {
-            // dekho jab high = mid karna hia tab low < high rakhna hamesha
+            // dekho jab high = mid karna hai tab low < high rakhna hamesha
             high = mid;
         }
     }

@@ -66,7 +66,7 @@ public:
         else
         {
             Entry *curr = buckets[index];
-            // yaha per hum biikul end tak
+            // yahan pe hum bilkul end tak
             while (curr != NULL)
             {
                 if (curr->key == key)

@@ -35,9 +35,9 @@
 //          (isi se main baar-baar untaken = L-2k nikaal raha tha -> dry-run "4 bacha" se KHUD pakda: L-2k=1 != 4.)
 //
 //   STEP 2 (ASLI turning point): agar window ko taken-cards pe slide karu -> beech ke elements aa jaate,
-//          jo mai le hi nahi sakta (sirf ends se). matlab taken cards CONTIGUOUS nahi -> seedha SW FAIL.
+//          jo main le hi nahi sakta (sirf ends se). matlab taken cards CONTIGUOUS nahi -> seedha SW FAIL.
 //
-//   STEP 3 (FLIP / aha): "jo mai NAHI leta, wo kaise dikhte?" -> beech me, EK SAATH (contiguous!).
+//   STEP 3 (FLIP / aha): "jo main NAHI leta, wo kaise dikhte?" -> beech me, EK SAATH (contiguous!).
 //          un "nahi-li" cards ka window size = L - k. (total L, k utha liye -> L-k bacha.)
 //
 //   STEP 4 (formula): taken MAX karna = untaken (L-k window) MIN karna. Total fix hai.

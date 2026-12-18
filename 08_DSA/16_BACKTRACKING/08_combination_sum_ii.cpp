@@ -47,7 +47,7 @@ void solve(vector<int> &candidates, int target, vector<vector<int>> &ans, int in
 
 vector<vector<int>> combinationSum2(vector<int> &candidates, int target)
 {
-    // sort kardo dupe skip aaju baaju ke warna 10, 1, 2, 7, 6, 1, 5 isme 1,2, 6 and 1,2,,6 do baar aaj jayega
+    // sort kar do, dupe skip aaju-baaju ke; warna 10, 1, 2, 7, 6, 1, 5 isme 1,2, 6 and 1,2,6 do baar aa jaayega
     sort(begin(candidates), end(candidates));
     vector<vector<int>> ans;
     vector<int> temp;

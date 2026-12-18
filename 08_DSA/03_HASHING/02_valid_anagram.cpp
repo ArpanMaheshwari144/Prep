@@ -38,7 +38,7 @@ bool isAnagram(string s, string t)
 
     for (auto &it : mp)
     {
-        if (it.second != 0) // mistake kardi maine > 1 kar diya tha
+        if (it.second != 0) // mistake kar di maine, > 1 kar diya tha
         {
             return false;
         }

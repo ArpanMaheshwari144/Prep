@@ -31,7 +31,7 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
         {
             ans.push_back(intervals[i]);
         }
-        // iska matba ukos aage se ab koi hmara candidate nahi loop ko rok kpoi mtba nahi aage jaane ka
+        // iska matlab usko aage se ab koi hamara candidate nahi, loop ko roko, koi matlab nahi aage jaane ka
         else if (intervals[i][0] > newInterval[1])
         {
             break;

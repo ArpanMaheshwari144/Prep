@@ -56,7 +56,7 @@ void reorderList(Node *head)
         curr = curr->next;
     }
 
-    // 1->2->3->4 stack mei daalo and copy per likho apne aap pata chal jayega kya karna hai
+    // 1->2->3->4 stack me daalo and copy pe likho, apne aap pata chal jaayega kya karna hai
     int K = size / 2;
     curr = head;
     while (K--)

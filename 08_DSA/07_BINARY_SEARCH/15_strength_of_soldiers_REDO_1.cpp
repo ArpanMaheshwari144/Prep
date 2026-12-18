@@ -44,7 +44,7 @@ vector<int> replacements(vector<int> nums)
     {
         int limit = 3 * nums[i];
         int low = 0, high = nums.size() - 1, j = -1;
-        while (low <= high) // <= 2,7, 9, 18 ke liye chlao apne aap pata chla lwo < high kyu jab high 2 per aayega
+        while (low <= high) // <= 2,7, 9, 18 ke liye chalao, apne aap pata chala lo; < high kyun? jab high 2 pe aayega
         {
             int mid = low + (high - low) / 2;
             if (dummy[mid] <= limit)

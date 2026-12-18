@@ -14,7 +14,7 @@
 //
 //  INPUT-FORM: 1 <= n <= 1e4, 0 <= edges <= 5e4, 0 <= w <= 1e4.
 //  TEST-CASES (input -> expected):
-//   1) n=4, 0-1(4) 0-2(1) 1-2(2) 1-3(1) 2-3(5), src 0   -> [0,3,1,4]   (seedha 0-1 mehnga, 0-2-1 sasta)
+//   1) n=4, 0-1(4) 0-2(1) 1-2(2) 1-3(1) 2-3(5), src 0   -> [0,3,1,4]   (seedha 0-1 mehenga, 0-2-1 sasta)
 //   2) n=3, 0-1(1) 1-2(2), src 0                        -> [0,1,3]     (chain)
 //   3) n=3, 0-1(5), src 0                               -> [0,5,INF]   (2 tak raasta nahi)
 //   4) n=1, koi edge nahi, src 0                        -> [0]

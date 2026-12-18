@@ -28,7 +28,7 @@ int lengthOfLongestSubstring(string s)
     int ans = INT_MIN;
     while (j < s.size()) // "abcabcbb"   -> 3   ("abc")
     {
-        mp[s[j]]++; // map mei store
+        mp[s[j]]++; // map me store
         while (mp[s[j]] > 1) // shrink karo acc to condition
         {
             mp[s[i]]--;

@@ -27,10 +27,10 @@ using namespace std;
 //     1. kyaNegativeHua (KABHI reset nahi) = poore circle ka total net.
 //          agar ant me total < 0 -> jitna petrol hi nahi jitna chahiye -> koi start possible NAHI -> -1.
 //     2. meriGaddiKaTank (running tank) = candidate start se ab tak ka bacha petrol.
-//          jaise hi negative hua -> is start se ye station tak nahi pahucha ja sakta ->
+//          jaise hi negative hua -> is start se ye station tak nahi pahuncha ja sakta ->
 //          tank = 0 reset, index = i+1 (agle station se naya try).
 //   ★ KEY insight: agar total >= 0, to jo LAST reset-point bacha wahi ANSWER hai (unique).
-//     kyun: jis station pe tank doobta hai, uske aur pehle-ke kisi bhi start se pahucha ja HI nahi sakta ->
+//     kyun: jis station pe tank doobta hai, uske aur pehle-ke kisi bhi start se pahuncha ja HI nahi sakta ->
 //     start hamesha uske AAGE hi ho sakta -> index i+1 pe khiskta rehta. O(n), single pass.
 int canCompleteCircuit(vector<int> &gas, vector<int> &cost)
 {
