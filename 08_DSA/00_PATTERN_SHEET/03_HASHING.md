@@ -76,6 +76,13 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 > ```
 >
 > Yaad aaya? Ek hi map kyun nahi chalta? ("ab" aur "aa" pe chala ke dekh)
+>
+> <details><summary>Chala liya? Ab milao (Arpan, 18-Dec sheet revise)</summary>
+>
+> Ek map sirf s -> t dekhta: a -> a, b -> a, koi takraav nahi dikhta. Par t ka EK hi `a` do alag (a aur b) se jud gaya, ye
+> sirf t -> s wala map pakadta. Ek map rakha to ek check kamzor, gir jaata.
+>
+> </details>
 
 ### ▸ ISOMORPHIC STRINGS (LC-205)
 
