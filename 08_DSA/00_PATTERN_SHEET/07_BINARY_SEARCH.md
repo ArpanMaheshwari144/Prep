@@ -1305,8 +1305,12 @@ upar KOKO ka bhai.
 >
 > ```
 > low | high | mid | din kaise bane                                    | din | ab kidhar
+>  ?  |  ?   | 10  | [3, 2, 2] (agla 4 daala to 11 > 10) [4, 1, 4]     |  2  | 2 <= 3 chal gaya -> ?
 >  ?  |  ?   |  6  | [3, 2] (agla 2 daala to 7 > 6) [2, 4] [1, 4]      |  3  | 3 <= 3 chal gaya -> ?
->     |      |  5  | [3, 2] [2] [4, 1] [4]                             |  4  | 4 > 3 nahi chala -> ?
+>  ?  |  ?   |  4  | [3] [2, 2] [4] [1] [4]                            |  5  | 5 > 3 nahi chala -> ?
+>  ?  |  ?   |  5  | [3, 2] [2] [4, 1] [4]                             |  4  | 4 > 3 nahi chala -> ?
+>
+> (ye code ke ASLI round hain, isi kram me: low / high khud bhar, mid khud nikaal ke milao)
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
@@ -1446,9 +1450,14 @@ upar SHIP ka bhai.
 >
 > ```
 > low | high | mid | tukde kaise bane                                  | tukde | ab kidhar
+>  ?  |  ?   | 21  | [7, 2, 5] = 14, 10 joda -> 24 > 21 tooti; [10, 8] = 18 |   2   | 2 <= 2 chal gaya -> ?
 >  ?  |  ?   | 15  | [7, 2, 5] = 14, 10 joda -> 24 > 15 tooti, naya    |       | naya jod kitne se shuru?
 >     |      | 15  | [7, 2, 5] [10] [8]  (10 + 8 = 18 > 15, phir tooti) |   3   | 3 > 2 nahi chala -> ?
->     |      | 18  | [7, 2, 5] [10, 8]                                 |   2   | 2 <= 2 chal gaya -> ?
+>  ?  |  ?   | 18  | [7, 2, 5] [10, 8]                                 |   2   | 2 <= 2 chal gaya -> ?
+>  ?  |  ?   | 16  | [7, 2, 5] [10] [8]                                |   3   | 3 > 2 nahi chala -> ?
+>  ?  |  ?   | 17  | [7, 2, 5] [10] [8]                                |   3   | 3 > 2 nahi chala -> ?
+>
+> (ye code ke ASLI round hain, isi kram me: low / high khud bhar, mid khud nikaal ke milao)
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
@@ -1653,7 +1662,7 @@ int aggressiveCows(vector<int> stalls, int k)
     int ans = -1;
     while (low <= high)
     {
-        int mid = low + (high - low) / 2;
+        int mid = low + (high - low) / 2;   // mid = DOORI (do gaayon ke beech kam se kam itni), stall ka index nahi (motu bhai, REDO_1)
         if (solve(stalls, k, mid))
         {
             ans = mid;
@@ -2529,7 +2538,9 @@ vector<int> replacements(vector<int> nums)
     {
         int limit = 3 * nums[i];
         int low = 0, high = dummy.size() - 1, j = -1;
-        while (low <= high)
+        while (low <= high)                 // ★ <= , < nahi: sorted [2, 7, 9, 18], soldier 2 (had 6): 7 > 6 -> high = 0, ab low = 0, high = 0
+                                            //   < hota to loop yahin ruk jaata, 2 khud check hi nahi hota, j = -1 reh jaata; <= se 2 dikha, j = 0
+                                            //   (motu bhai ka comment, REDO_1 18-Dec: "2, 7, 9, 18 pe chala ke dekh, apne aap pata chalega")
         {
             int mid = low + (high - low) / 2;
             if (dummy[mid] <= limit)
