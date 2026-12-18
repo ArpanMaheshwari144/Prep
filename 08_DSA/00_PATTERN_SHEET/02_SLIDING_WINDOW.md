@@ -47,6 +47,10 @@
 > | Fixed Size K · Max Points from Cards · Contains Duplicate II · Find All Anagrams · Permutation in String | **IF** | if ke andar |
 > | LAMBA WALE (saaton) · Subarray Product Less Than K | **WHILE** (kharab hai tab tak nikaalo) | while ke BAAD |
 > | Minimum Size Subarray Sum · Minimum Window Substring | **WHILE** (theek hai tab tak nikaalo) | while ke ANDAR |
+>
+> **`ans` kahan, kyun (Arpan, 18-Dec sheet revise):**
+> - **Lamba wale (Fruit Into Baskets):** `while` tab tak chalta jab tak window KHARAB (`mp.size() > 2`). Bahar aate hi window apne aap sahi, kuch karna nahi -> `ans` while ke BAAD.
+> - **Chhota wale (Minimum Window Substring):** `while` tab tak chalta jab tak window SAHI. Aur chhoti mil sakti, har chhoti sahi window jawab ho sakti -> `ans` while ke ANDAR.
 
 <br>
 
