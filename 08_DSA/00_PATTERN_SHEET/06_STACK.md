@@ -2880,3 +2880,161 @@ vector<int> asteroidCollision(vector<int> &asteroids)
 ```
 
 **Milte-julte (mann ho to):** LC-2751 Robot Collisions
+
+
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+<br>
+
+
+#### ── AKELA SAWAAL (koi parivaar nahi): REMOVE K DIGITS, Next Smaller ka pop bas k ki had tak ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai. Iski trick: stack me chhote hi rahenge; bada top tab tak hatao jab tak k bacha hai.**
+>
+> ```
+> Remove K Digits (LC-402)
+>     while (!st.empty() && k > 0 && st.top() > num[i])   st.pop(), k--;
+>     st.push(num[i]);
+>
+>     bacha k  ->  peeche (top) se pop          (badhte number "12345" me koi pop nahi hua tha)
+>
+>     stack se nikaala = ULTA, peeche ke '0' hatao, reverse
+>
+>     kuch na bacha  ->  "0"
+> ```
+>
+> Next Smaller jaisa hi pop, bas har pop ek digit hatana hai, isliye k ki had.
+
+### ▸ REMOVE K DIGITS (LC-402)
+
+**SAWAAL**
+
+Ek number string `num` (sirf digit) aur `k`. Theek `k` digit hatao taaki jo number bache wo SABSE CHHOTA ho.
+Bache digit ka order wahi rahega, sirf hatana hai. Aage ke zero hata do ("0200" -> "200"). Kuch na bache to "0".
+
+**Example 1**
+```
+Input:  num = "1432219", k = 3
+Output: "1219"
+Kyun:   4, 3 aur ek 2 hatao: 1 2 1 9 bacha.
+```
+
+**Example 2**
+```
+Input:  num = "10200", k = 1
+Output: "200"
+Kyun:   1 hatao: "0200", aage ka zero gaya -> "200".
+```
+
+**Example 3**
+```
+Input:  num = "10", k = 2
+Output: "0"
+Kyun:   dono hat gaye, kuch nahi bacha.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH** (tera wala, k = 1)
+>
+> ```
+> 1  0  2  0  0
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> aage ka 1 hatao -> 0200 -> 200
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (stack, top = right side)
+>
+> ```
+> 1   khaali -> push                        st: 1
+> 0   top 1 > 0 aur k = 1 ? haan -> pop, k = 0   ...
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Saare digit daalne ke baad stack me kya bacha? Stack se nikaala to kis order me aaya?
+> 2. `"10", k = 2` me kuch bacha? Tab kya lautaoge?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **Stack:** 1 push, 0 aaya to 1 pop (k = 0), phir 0 2 0 0 push. Stack me `0200` (neeche se upar).
+> - **Nikaala:** top se `0020` aaya = ULTA. Peeche ke `0` hatao -> `002`, reverse -> `200` (Arpan: "10200 pe stack me 0200, nikla 0020, bas samjho").
+> - **`"10", k = 2`:** sab hat gaya -> `"0"`.
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - 18-Dec: peeche ke zero hatane ke baad saare digit 0 the to khaali string bachi, `""` lauta diya, `"0"` chahiye tha. `"1234567890", k = 9` aur `"10001", k = 4` pe pakda (10/12 -> 12/12).
+>
+> </details>
+
+> [!IMPORTANT]
+> **PEHCHAAN:** "k digit hatao, sabse chhota number, order wahi" -> aage wala bada aur peeche chhota aaye to bada hatao = monotonic stack (badhta hua). Greedy: jitna aage ka digit chhota, utna chhota number.
+
+**CODE**
+```cpp
+string removeKdigits(string num, int k)
+{
+    stack<char> st;
+    for (int i = 0; i < num.size(); i++)
+    {
+        // stack me chhote hi rahenge (tera comment)
+        while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')   // ★ bada top hatao, par sirf k tak
+        {
+            st.pop();
+            k--;
+        }
+        st.push(num[i]);
+    }
+
+    // agar abhi bhi k bacha hai to stack se (peeche se) nikaalo (tera comment): "12345", k = 2 me koi pop nahi hua -> 123
+    while (k > 0)
+    {
+        st.pop();
+        k--;
+    }
+
+    if (st.empty())
+    {
+        return "0";
+    }
+
+    // ans me sab daalo, par stack se ULTA aayega (tera comment)
+    string ans = "";
+    while (!st.empty())
+    {
+        ans += st.top();
+        st.pop();
+    }
+
+    // stack se ulta aaya: 10200 pe stack me 0200, nikla 0020 -> peeche ke 0 = asli number ke aage ke 0, hatao (tera comment)
+    while (ans.size() != 0 && ans.back() == '0')
+    {
+        ans.pop_back();
+    }
+
+    if (ans.size() > 0)   // ★ saare 0 the to khaali bachi: "10001", k = 4 -> "0" lautao
+    {
+        reverse(begin(ans), end(ans));
+        return ans;
+    }
+    return "0";
+}
+```
+
+**Milte-julte (mann ho to):** LC-316 Remove Duplicate Letters
