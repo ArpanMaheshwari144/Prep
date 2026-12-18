@@ -209,3 +209,14 @@
 - **Notes ki kahani:** "follow kiya to khud aata" (chat me kar chuke).
 - **Tere notes:**
   - [Stock: "Chat me kar chuke" = khula taar (WebSocket) + Redis pub/sub; "follow kiya to khud aata" = push, poll nahi](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md?plain=1#L336)
+
+---
+
+### ELASTICSEARCH: INVERTED INDEX + FUZZY SEARCH
+
+- **Sawaal (18-Dec):** news app, DB me 5 crore khabar. User likhe "Kohli century", har khabar ki poori likhai padh ke dhoondho to 8 sec. Turant kaise, kis cheez me rakhoge, naam kya?
+- **Tera jawab:** alag dabbe me rakho, DB me nahi; DB me kitna bhi index karo, khabar badhti jaayegi, dikkat. Purani khabar (5 saal) archive me, DB me rahe par search ke dabbe me jagah na ghere. Dabba aisa jo spelling galat hone pe bhi de: Zomato pe "BRIYANI" likho tab bhi biryani mile.
+- **Iska naam:** ELASTICSEARCH (alag search dabba). Andar INVERTED INDEX: har shabd ke saamne khabar ki list, kitaab ke peeche ke index jaisa ("Kohli" -> khabar 3, 7, 9). Galat spelling pe bhi mile = FUZZY SEARCH (tune "false positive" bola tha; naam fuzzy hai).
+- **Notes ki kahani:** "Kohli century pe 8 sec gola -> alag dabba".
+- **Tere notes:**
+  - [News: "Kohli century" pe 8 sec gola -> Elasticsearch, alag dabba (inverted index)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md?plain=1#L381)
