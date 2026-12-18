@@ -176,3 +176,14 @@
 - **Notes ki kahani:** "tu hai kya?" Jawab nahi to ghar bhejo.
 - **Tere notes:**
   - [Twitter: "worker 7 gira -> 'tu hai kya?', naya banda (heartbeat, retry, checkpoint)"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L65)
+
+---
+
+### READ-YOUR-WRITES (likhne ke baad thodi der primary / leader se padho)
+
+- **Sawaal (18-Dec):** Twitter jaisa app, tune bio badli aur save dabaya. Write primary DB me gaya, padhna replica se. Refresh kiya to purani bio dikhi, replica peeche hai. Baaki logon ko 2 sec purani chalegi, par TUJHE apni badli cheez turant dikhni chahiye. Kya karega, naam kya?
+- **Tera jawab:** primary pe likha, to thodi der ke liye primary se hi padha do, itne me replica sync ho jaayegi. Zindagi bhar nahi, sirf kuch der (replica sync hone tak), to primary itna jhel legi; phir wapas replica se.
+- **Iska naam:** READ-YOUR-WRITES (leader read). Trade-off: us der tak read primary pe = primary pe thoda bojh.
+- **Notes ki kahani:** "thodi der leader se padhwa do".
+- **Tere notes:**
+  - [Twitter: "thodi der leader se padhwa do" = read-your-writes / leader read, "leader pe bojh" = trade-off](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L505)
