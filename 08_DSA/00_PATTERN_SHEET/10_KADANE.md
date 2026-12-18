@@ -426,7 +426,7 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
         int temp = max({nums[i], mini * nums[i], maxi * nums[i]});   // ★ 3 candidate, temp me:
         mini = min({nums[i], mini * nums[i], maxi * nums[i]});       // FREEZE: min purane max se
         maxi = temp;                        // ★ max min ke BAAD
-        ans = max(ans, maxi);
+        ans = max(ans, maxi);               // (tera comment) ans alag kyun: aage 0 / minus aaya to maxi gir jaata, ab tak ka best yaad rahe
     }
     return ans;
 }

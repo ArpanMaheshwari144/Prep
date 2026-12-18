@@ -617,6 +617,9 @@ int totalFruit(vector<int> &fruits) {
         mp[fruits[j]]++;                    // window me add
         // ★ ginti nahi, ALAG type kitne = mp.size()
         while (mp.size() > 2) {             // INVALID: 2 se zyada distinct
+                                            // (tera comment) LONGEST wale me yahan `if` bhi chal jaata: ek aaya ek gaya, size wahi,
+                                            //   window bas khiskti. [1,2,1,3,4]: j = 3 pe [2,1,3] (3 type, galat) par size 3 = best 3,
+                                            //   jawab phir bhi 3. COUNT (count += j - i + 1) ya SABSE CHHOTI wale me sirf `while`.
             mp[fruits[i]]--;
             // ★ erase nahi kiya to size 3 hi rehta, loop rukta nahi, i array ke bahar -> crash
             if (mp[fruits[i]] == 0)
@@ -2531,6 +2534,8 @@ vector<int> maxSlidingWindow(vector<int> &nums, int k) {
         // ★ 2) peeche ke chhote bekaar, kabhi max nahi banenge. MIN chahiye to >=
         while (!dq.empty() && nums[dq.back()] <= nums[i])
             dq.pop_back();                  // <= : barabar wala purana bhi bekaar, naya zyada der tikega
+                                            // (tera comment) peeche se chhote nikaalna = wahi monotonic STACK wali chaal (Next Greater);
+                                            //   deque ka naya hissa sirf aage se purana index hatana
         dq.push_back(i);
         if (i >= k - 1)                     // 3) record. order 1 -> 2 -> 3 hi (k-1 = pehle poore window ka aakhri index)
             ans.push_back(nums[dq.front()]);

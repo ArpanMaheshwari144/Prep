@@ -758,7 +758,7 @@ bool BFS(vector<vector<int>> &graph, vector<int> &color, int node) {
         q.pop();
         for (auto &it : graph[node]) {
             if (color[it] == -1) {          // (a) uncolored -> ULTA rang + push
-                color[it] = 1 - color[node];   // ★ 0 -> 1, 1 -> 0
+                color[it] = 1 - color[node];   // ★ 0 -> 1, 1 -> 0  (tera comment: `!color[node]` bhi same, !0 = 1, !1 = 0)
                 q.push(it);
             }
             else {

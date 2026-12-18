@@ -147,6 +147,8 @@ bool isIsomorphic(string s, string t) {
     for (int i = 0; i < s.size(); i++) {
         if ((mp1.count(s[i]) == 1 && mp1[s[i]] != t[i]) ||   // ★ count() pehle: seedha mp1[x] khaali key
             (mp2.count(t[i]) == 1 && mp2[t[i]] != s[i]))     //   bana ke galat clash deta
+                                                              // (tera comment) "map khaali?" wala alag check faltu: key na ho to
+                                                              //   count() 0 deta, clash nahi, neeche joda ban jaata
             return false;                   // || : kisi bhi EK taraf clash = 1-to-1 nahi
         else {
             mp1[s[i]] = t[i];               // check ke BAAD dono taraf mapping save
@@ -271,6 +273,7 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
         if (i < pattern.size()) {           // i<size: words zyada hon to pattern[i] bahar na padhe
             if ((mp1.count(pattern[i]) == 1 && mp1[pattern[i]] != word) ||   // delta 2: key =
                 (mp2.count(word) == 1 && mp2[word] != pattern[i]))           //   pattern[i] <-> word
+                                                                             // (tera comment) "map khaali?" check faltu: count() 0 = clash nahi
                 return false;               // ISOMORPHIC ki EXACT clash line
             else {
                 mp1[pattern[i]] = word;     // check ke BAAD save
