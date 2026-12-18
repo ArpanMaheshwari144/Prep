@@ -187,3 +187,14 @@
 - **Notes ki kahani:** "thodi der leader se padhwa do".
 - **Tere notes:**
   - [Twitter: "thodi der leader se padhwa do" = read-your-writes / leader read, "leader pe bojh" = trade-off](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L505)
+
+---
+
+### SNOWFLAKE ID / SERVER SEQUENCE (order server tay kare, phone ki ghadi nahi)
+
+- **Sawaal (18-Dec):** group chat, Arpan 1:02 pe bheje, Ravi 1:03 pe; Ravi ka phone New Zealand ki ghadi pe, aage bhaagta. Phone ke time se order lagao to Ravi upar. Number kaun aur kaise de ki order sahi aaye aur lakhon message me takraaye nahi?
+- **Tera jawab:** phone ki ghadi dekhni hi nahi (Ravi chaand pe baitha ho to bhi). Server ki ghadi aur server ka number tay karega. Saare server UTC me chalte, time sabka ek. Jo server pe pehle aaya, wahi pehle: Arpan ka pehle aaya to Arpan pehla, phir Ravi. Hamesha kram se.
+- **Iska naam:** SNOWFLAKE ID (server ka number: andar timestamp + machine + sequence, kabhi takraata nahi) ya simple SEQUENCE. Phone ki ghadi pe bharosa nahi = clock skew.
+- **Notes ki kahani:** "number server lagaye, phone ki ghadi nahi".
+- **Tere notes:**
+  - [Chat: "Ravi New Zealand me, ghadi aage; server tay karega, PUBG jaisa" = Snowflake / sequence](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/14_chat_messaging/CHAT_HAND_NOTES.md?plain=1#L336)
