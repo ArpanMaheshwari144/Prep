@@ -35,8 +35,50 @@ using namespace std;
 
 string removeKdigits(string num, int k)
 {
-    // yahan likh
-    return "";
+    stack<char> st;
+    for (int i = 0; i < num.size(); i++)
+    {
+        // stack mei chote elemnets hi honge
+        while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')
+        {
+            st.pop();
+            k--;
+        }
+        st.push(num[i]);
+    }
+
+    // gara abhi bhi k hia to st meis e lemnet niklao
+    while (k > 0)
+    {
+        st.pop();
+        k--;
+    }
+
+    if (st.empty())
+    {
+        return "0";
+    }
+
+    // ans mei pciuh kar sab lekin stack se revsre mei ayege string
+    string ans = "";
+    while (!st.empty())
+    {
+        ans += st.top();
+        st.pop();
+    }
+
+    // ab man stcak se srvers aaye ye wala exepmla chlao 10200 mei stcah mei kya yahe 0200 ab kya niklega 0020 to bus samjao
+    while (ans.size() != 0 && ans.back() == '0')
+    {
+        ans.pop_back();
+    }
+
+    if (ans.size() > 0)
+    {
+        reverse(begin(ans), end(ans));
+        return ans;
+    }
+    return "0";
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
