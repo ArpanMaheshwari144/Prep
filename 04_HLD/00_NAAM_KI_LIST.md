@@ -220,3 +220,14 @@
 - **Notes ki kahani:** "Kohli century pe 8 sec gola -> alag dabba".
 - **Tere notes:**
   - [News: "Kohli century" pe 8 sec gola -> Elasticsearch, alag dabba (inverted index)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md?plain=1#L381)
+
+---
+
+### SHARDING (hash se tukde; ring = consistent hashing)
+
+- **Sawaal (18-Dec):** URL shortener, data 90 TB, ek DB machine me nahi samaata. Kaise baantoge, aur chhota link aaye to kis machine pe pada, kaise pata?
+- **Tera jawab:** Cassandra ye khud karta: dabbon me baant diya, ring bani; link ka hash nikla, jis dabbe ka hissa usme gaya, kaam khatam.
+- **Iska naam:** SHARDING (data ke tukde alag machine pe, hash se tay: same link hamesha usi tukde pe). Ring wala tareeka = CONSISTENT HASHING (upar list me). Interview me pehle "sharding" bolo, phir "Cassandra ye ring se karta".
+- **Notes ki kahani:** "90 TB, ek almari me nahi -> tukde, hash se baanto".
+- **Tere notes:**
+  - [URL: "90 TB ... 10 TB ke 9 tukde, hash se baant do, same aaye to usi tukde pe" (sharding)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L247)
