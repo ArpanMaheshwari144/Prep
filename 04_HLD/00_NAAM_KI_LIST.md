@@ -198,3 +198,14 @@
 - **Notes ki kahani:** "number server lagaye, phone ki ghadi nahi".
 - **Tere notes:**
   - [Chat: "Ravi New Zealand me, ghadi aage; server tay karega, PUBG jaisa" = Snowflake / sequence](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/14_chat_messaging/CHAT_HAND_NOTES.md?plain=1#L336)
+
+---
+
+### PUSH: WEBSOCKET + REDIS PUB/SUB (poll nahi)
+
+- **Sawaal (18-Dec):** stock app, Reliance ka bhaav har second badalta, 10 lakh log screen khol ke baithe. Har phone har second "naya bhaav do" poochhe to server baith jaata. Bhaav badalte hi khud sabke phone pe kaise? Naam kya?
+- **Tera jawab:** chat jaisa hi. Bhaav RAM me rakho, server tak (DB tak) na jaaye. Bhaav badla to khud sabke phone me daal do, wo poochhenge nahi. Jaise WhatsApp pe Ravi ka message khud aa jaata, refresh nahi karte.
+- **Iska naam:** PUSH = khula taar (WEBSOCKET) + REDIS PUB/SUB (RAM wala Redis, ek bhaav badla to sab sunne waalon tak). Ulta = POLL (har second poochhna).
+- **Notes ki kahani:** "follow kiya to khud aata" (chat me kar chuke).
+- **Tere notes:**
+  - [Stock: "Chat me kar chuke" = khula taar (WebSocket) + Redis pub/sub; "follow kiya to khud aata" = push, poll nahi](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md?plain=1#L336)
