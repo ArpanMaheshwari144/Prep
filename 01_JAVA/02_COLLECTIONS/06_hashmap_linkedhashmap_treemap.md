@@ -87,3 +87,23 @@ HashMap null key  -> {null=1}
 
 HashMap aur LinkedHashMap me ek null key chal jaati hai. TreeMap ko sort karne ke liye compare karna padta hai, aur null ko
 compare nahi kar sakte, isliye NPE. `Comparator.nullsFirst` do to chal jaata hai.
+
+## Prod trap: comparator ne `0` diya = same key (18-Dec, PayPal Library wali kitaabein)
+
+TreeMap ke liye do key "same" tab hain jab comparator `0` lautaye; `equals` dekhta hi nahi. Comparator sirf title pe:
+
+```java
+TreeMap<Book, String> shelf = new TreeMap<>(Comparator.comparing(Book::title));
+shelf.put(new Book("Java", 5), "rack A");
+shelf.put(new Book("Java", 2), "rack B");
+```
+
+```
+shelf size = 1  {Book[title=Java, qty=5]=rack B}
+```
+
+- Do alag kitaabein thi, ek bachi. Key purani (`qty = 5`) rahi, value chupchaap `rack B` se override (Arpan: "rack B ne
+  rack A ko kha gaya").
+- Koi error nahi, test me bhi tabhi pakda jaata jab same title wali do kitaabein hon.
+- Ilaaj: jo sach me alag hai wo `0` na de, `.thenComparingInt(Book::qty)` (file 09).
+- C++ ka `map` bhi yahi karta: comparator me barabar = ek hi key.

@@ -59,3 +59,18 @@ trap (aakhir me reversed): [Priya(950, 5 baje), Arpan(950, 3 baje), Rahul(900, 1
 - Test me ye tabhi pakdi jaati hai jab test me tie wala case ho. Bina tie ke dono output same dikhte.
 
 Ek aur baat: rules ko `&&` se jodoge to compile error, kyunki compare int deta hai, boolean nahi.
+
+## Trap: String `compareTo` me bade akshar pehle (18-Dec, PayPal `booksInfo()`)
+
+PayPal me title se sort, title same to quantity se: `comparing(Book::title).thenComparingInt(Book::qty)`.
+
+```
+thenComparing : [DSA 9, Java 2, Java 5, algo 4]
+case ignore   : [algo 4, DSA 9, Java 2, Java 5]
+```
+
+`algo` peeche gaya kyunki `compareTo` akshar ka number dekhta: A-Z = 65-90, chhota a = 97. Sawaal "alphabetical, case
+ignore" bole to `Comparator.comparing(Book::title, String.CASE_INSENSITIVE_ORDER)`.
+
+C++ se jod: `sort(v.begin(), v.end(), [](auto& a, auto& b){ ... })` true/false maangta; Java `list.sort((a, b) -> ...)`
+number maangta (minus = pehla aage). Arpan: "comparator kuch nahi, compare karta hai; same aaye to then-comparing."
