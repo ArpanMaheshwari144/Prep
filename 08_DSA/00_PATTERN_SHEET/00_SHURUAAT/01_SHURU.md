@@ -42,6 +42,9 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 > Neeche wali sheet PATTERNS deti hai (kya hote hain). Ye section DERIVATION deta hai — *"naya problem dekh ke kaise pata karun kaunsa lagega."*
 > Arpan-diagnosis: abhi tak "WHAT hashmap hai" pata tha, "WHEN/WHY lagta hai" kabhi nahi. Ye wahi bharta. Recognition pe depend NAHI — REASON karo.
 
+> [!TIP]
+> **Arpan bhai, RUK. Sawaal 3-4 baar padh, phir kuch bhi.** Khaas kar AAKHRI line: kya lautana hai (haan / na, ginti, lambai, sabse kam). DSA theek ho tab bhi sawaal bina padhe bhaage to galti pakki. (18-Dec grill: bus stop pe "sabse kam kitni bus" chhod ke Jump Game I pe kooda, aakhri line dobara padhi to II pakda.)
+
 **STEP-0 — INPUT-SHAPE padho (story se PEHLE; disguise ke against #1 hathiyaar):**
 
 > Story jhooth bol sakti (disguise), input-shape aksar nahi. Input dekh ke family SHORTLIST karo, phir story ka transform kholo.
