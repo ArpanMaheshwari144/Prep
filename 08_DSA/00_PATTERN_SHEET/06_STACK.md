@@ -1796,7 +1796,8 @@ public:
         return span;
     }
 };
-// 75 aaya, top pe ...60,70,60: 60 -> span 2 · 70 -> span 4 · 80 > 75 ruko -> push {75,4}
+// 75 aaya, stack (upar se) {60,1} {70,2} {80,1}: pop 60 -> span 2 · pop 70 -> span 4 · 80 > 75 ruko -> push {75,4}
+// (pehla 60 stack me nahi: 70 aate hi pop hoke {70,2} me jud chuka)
 ```
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MONOTONIC STACK  ────────────</b></p>
@@ -2656,7 +2657,7 @@ st.size() = 3 fleet
 > 3 fleet. {10, 8} saath, {5, 3} saath (3 wali raste me 5 ko pakad leti), {0} akeli.
 > ```
 >
-> **MATHS (pattern nahi, pehle se pata):** waqt = (manzil - position) / speed, double me. (10 - 7) / 2 = 1.5 (int me 1 ban jaata). (tera test 6: manzil 10, gaadi 7, speed 2)
+> **MATHS (pattern nahi, pehle se pata):** waqt = (manzil - position) / speed, double me. (10 - 7) / 2 = 1.5 (int me 1 ban jaata). (tera test 11: manzil 10, gaadi 7, speed 2)
 >
 > **▸ CODE KI TARAH CHAL** (manzil ke paas wali gaadi se shuru karke chal)
 >

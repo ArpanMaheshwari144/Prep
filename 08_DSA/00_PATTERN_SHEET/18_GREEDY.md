@@ -381,7 +381,7 @@ Kyun:   ek hi index hai, wahi aakhri. shuru me hi pahunche, chhalaang 0.
 ```
 Input:  nums = [1,2,3]
 Output: 2
-Kyun:   index 0 se sirf 1 kadam -> index 1. wahan se 2 kadam -> index 2 (aakhri).
+Kyun:   index 0 se sirf 1 kadam -> index 1. wahan se 1 kadam (2 tak kood sakte) -> index 2 (aakhri).
         index 0 se seedha 2 nahi pahunch sakte, isliye 2 chhalaang.
 ```
 

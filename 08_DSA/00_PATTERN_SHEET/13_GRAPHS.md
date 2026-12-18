@@ -1007,7 +1007,10 @@ Input:   X O X X          Output:  same, kuch nahi badla
          X O O X
          X O X X
          X X O O
-Kyun:    upar wala O first row pe hai, neeche saare O usse connected -> koi surrounded nahi.
+Kyun:    do alag group, dono boundary se jude:
+         (1) col 1 ke O + (2,2): first row ke O (0,1) se connected -> bache.
+         (2) last row ke (4,2), (4,3): khud boundary pe -> bache.
+         koi surrounded nahi.
 ```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
