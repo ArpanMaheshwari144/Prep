@@ -63,7 +63,8 @@ int burstBalloons(vector<int> &balloons)
     int n = balloons.size();
     vector<vector<int>> dp(n + 1, vector<int>(n + 1, -1));
 
-    // dondo taraf 1 pad kardoya kyui ahtra last index wala photo ukos thek karne ke liye
+    // dono taraf 1 pad kar diya, kyunki kinare wala (last index wala) phoota to bahar padosi hi nahi:
+    // 0 maano to product 0 ho jaata; 1 se uska hisaab sahi aata
     balloons.insert(balloons.begin(), 1);
     balloons.push_back(1);
     return matrixChain(balloons, n, dp);
