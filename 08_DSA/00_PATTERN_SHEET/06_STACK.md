@@ -1543,6 +1543,8 @@ int sumSubarrayMins(vector<int> &arr)
         long long r = ns[i] - i;            // ★ right ke raaste (1 ke liye: 4 - 1 = 3)
 
         long long totalWays = l * r;        // guna: har left ke saath har right -> 6
+                                            //   1 ke liye: left 2 (3 se ya 1 se shuru), right 3 (1, 2 ya 4 pe khatam)
+                                            //   [1] [3,1] [1,2] [3,1,2] [1,2,4] [3,1,2,4] = 6, sabka min 1
         long long totalSum = arr[i] * totalWays;   // ye number totalWays subarray ka MIN -> har ek me arr[i] juda (1 ke liye: 1 * 6 = 6)
         sum = (sum + totalSum) % M;         // ★ % M har baar: jod bhi bada hota hai, sawaal jawab 10^9 + 7 se mod maangta
     }
