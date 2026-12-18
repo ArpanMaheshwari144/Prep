@@ -172,7 +172,23 @@ public class PayPal_Library_REDO_1 {
 
         @Override
         public List<BooksInfo> booksInfo() {
-            return List.of();
+            List<Map.Entry<IBook, Integer>> entries = new
+                    ArrayList<Map.Entry<IBook, Integer>>(_books.entrySet());
+
+            Collections.sort(entries, new Comparator<Map.Entry<IBook, Integer>>() {
+                @Override
+                public int compare(Map.Entry<IBook, Integer> o1, Map.Entry<IBook, Integer> o2) {
+                    int c = o1.getKey().getTitle().compareTo(o2.getKey().getTitle());
+                    if(c != 0) return c;
+                    return o1.getValue().compareTo(o2.getValue());
+                }
+            });
+
+            List<BooksInfo> res = new ArrayList<BooksInfo>();
+            for(Map.Entry<IBook, Integer> e : entries){
+                res.add(new BooksInfo(e.getKey().getTitle(), e.getValue(), e.getKey().getPrice()));
+            }
+            return res;
         }
 
         @Override
