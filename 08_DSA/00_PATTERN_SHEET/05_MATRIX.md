@@ -13,8 +13,16 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** 2D matrix pe index ka khel: spiral, transpose, set zeroes, row / col ginti
+
+<br>
+
+---
 
 <br>
 

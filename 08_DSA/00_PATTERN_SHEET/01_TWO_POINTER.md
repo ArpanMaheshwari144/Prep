@@ -13,8 +13,18 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** array SORTED hai aur do number ki jodi chahiye · ya array me IN-PLACE kuch hatana / aage karna hai
+
+<br>
+
+---
+
+<br>
 
 **★ MILTE-JULTE** (container / trapping / histogram): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE A dekh.
 

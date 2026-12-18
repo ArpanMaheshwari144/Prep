@@ -13,6 +13,10 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **BROAD IDEA:** hashmap/hashset = O(1) lookup. "pehle dekha?" / "complement hai?" / count -> O(n).
 >
@@ -20,7 +24,19 @@
 >
 > **Aasaan shabdon me:** map / set me dekhna O(1), poora kaam O(n).
 
+<br>
+
+---
+
+<br>
+
 **★ MILTE-JULTE** (longest consecutive vs LIS): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE B dekh.
+
+<br>
+
+---
+
+<br>
 
 ### COMMON SKELETON (seen / complement / count family -- ek pass):
 

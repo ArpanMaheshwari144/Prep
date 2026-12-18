@@ -15,10 +15,18 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** SORTED + ek jagah / threshold dhoondhna · "MIN / MAX value jisme condition sach" (answer pe BS)
 >
 > **3 trick:** BS-on-ANSWER (koko) · sorted-half-check (rotated) · 2D-index-map (matrix).
+
+<br>
+
+---
 
 <br>
 
@@ -34,8 +42,11 @@
 >
 > **Arpan ke shabd (14-Dec):** `high = mid` tab, jab **mid KHUD bhi answer (candidate) ho sakta** hai. Tab `high = mid - 1` nahi kar sakte, warna answer hi chhoot jaayega. Mid answer ho hi nahi sakta (pakka `!= target`) to `high = mid - 1`, koi dikkat nahi.
 
+<br>
+
 > [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
+> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+>
 > - high = mid ho to loop ki shart: nums = [2,1], peak dhoondhna (find peak wala logic: dhalaan pe high = mid). low, high, mid ke dabbe bana, while (low <= high) se dry run kar: har chakkar me low, high, mid likh. range chhoti ho rahi? loop kab rukega? ab while (low < high) se chala ke dekh.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
@@ -44,6 +55,14 @@
 > ([2,1] peak-logic: mid=0 -> high=0 -> low=high=0 kabhi khatam nahi)
 >
 > </details>
+>
+> </details>
+
+<br>
+
+---
+
+<br>
 
 ### BOUNDARY RULE
 

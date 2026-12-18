@@ -13,8 +13,16 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** brackets match · "har element ka agla / pichhla bada ya chhota" · span · histogram
+
+<br>
+
+---
 
 <br>
 
@@ -28,11 +36,23 @@
 > Arpan (9-Nov raat): "previous ko yaad karne ki zaroorat hi nahi. PREVIOUS = peeche se chalna, to loop ulta (n-1 se 0).
 > NEXT = aage ka, to 0 se. Bas ye yaad rakho."
 
+<br>
+
+---
+
+<br>
+
 ### SKELETON (ek hi, 3 cheez badalti)
 
 1. **cmp:** `<` = GREATER dhoondh rahe, `>` = SMALLER (ulta lagta: top ko jab curr hara de). sign (< ya >) copy-pen pe ek dry run me pakad me aata ("chhota aaya to kise pop?").
 2. **ans me kya:** VALUE (next greater / smaller) · DISTANCE `i - top` (daily temp, isliye stack me INDEX) · INDEX (histogram)
 3. **disha:** next = `0..n-1` · prev = `n-1..0` (loop ulta, upar RUK) · circular = 2n loop, `i % n`
+
+<br>
+
+---
+
+<br>
 
 **★ NAAM KA CHAKKAR (videos me alag naam, cheez EK):**
 
@@ -44,6 +64,12 @@
 | Greater wale | **NGL / NGR** | **PGE / NGE** |
 
 Arpan (17-Dec): "NSL = mera PS, NSR = mera NS, jo maine pehle hi nikaal rakhe."
+
+<br>
+
+---
+
+<br>
 
 **★ MILTE-JULTE** (histogram vs container / trapping): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE A dekh.
 

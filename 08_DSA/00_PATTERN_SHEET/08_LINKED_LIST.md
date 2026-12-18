@@ -21,11 +21,22 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** node / next diya · middle · cycle · ulta karo · nth from end · do list jodo
 
+<br>
+
+---
+
+<br>
+
 > [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
+> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+>
 > - head khud badal jaaye tab: [6]->[1]->NULL me se val 6 wale dabbe hatane hain. dabbe aur teer bana, bina kisi extra dabbe ke dry run kar: head ke liye alag `if` likhna pada? ab sabse aage ek nakli dabba [0] laga ke wahi kar: alag `if` bacha? aakhir me asli head kahan se padhoge? dekh.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
@@ -33,6 +44,12 @@
 > **★ DHYAAN:** jodna / hatana -> DUMMY node (head bhi badal sakta)
 >
 > </details>
+>
+> </details>
+
+<br>
+
+---
 
 <br>
 
@@ -53,6 +70,12 @@ while (curr->next != NULL)    curr = A (kaam)  ->  B, B->next NULL, ruka        
 
 - `while (curr != NULL)`: har node ka apna kaam (get / remove / count / print) -> ZYADATAR yahi.
 - `while (curr->next != NULL)`: curr ka NEXT dekhna, ya aakhri node PE rukna (tail pakad ke aage jodna).
+
+<br>
+
+---
+
+<br>
 
 **★ YAHAN NAHI MILEGI:** merge K sorted lists -> PATTERN 14 (HEAP)
 node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai

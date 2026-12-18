@@ -13,12 +13,26 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** subarray ka MAX sum / product · stock ka ek baar kharido-becho
 
+<br>
+
+---
+
+<br>
+
 **★ MILTE-JULTE (max sum vs count sum == K):** 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.
 
+<br>
 
+---
+
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): BUY / SELL, running min ──
 

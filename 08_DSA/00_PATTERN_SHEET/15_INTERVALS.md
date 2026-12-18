@@ -13,10 +13,20 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** [start, end] diye · merge · meeting · kitne room · insert
 >
 > REAL: calendar/meeting-scheduling, booking, resource-alloc.
+
+<br>
+
+---
+
+<br>
 
 ### DECISION — sawaal ka verb tool chunta
 
@@ -24,6 +34,12 @@
 - "MERGE overlapping / combine" -> **sort by START + merge**
 - "MAX non-overlapping pick / min remove" -> **GREEDY** (PATTERN 18, LC-435)
 - "kitne ek-SAATH / MIN rooms chahiye" -> **LINE-SWEEP** (start +1, end -1, running-count ka MAX)
+
+<br>
+
+---
+
+<br>
 
 **★ YAHAN NAHI MILEGI:** non-overlapping intervals -> PATTERN 18 (GREEDY), wahan takraav pe "chhota END rakho" poora copy pe.
   intervals hain, par sawaal "kam se kam kitne HATAO" = greedy choice

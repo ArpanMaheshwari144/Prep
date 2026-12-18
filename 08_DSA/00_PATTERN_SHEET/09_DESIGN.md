@@ -13,8 +13,18 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** "class banao": HashMap / HashSet built-in ke bina · LRU cache · get / put O(1)
+
+<br>
+
+---
+
+<br>
 
 > [!IMPORTANT]
 > **★ DHYAAN:** HashMap: array of buckets, har bucket ek list · index = hash(key) % size · same key aaye to update

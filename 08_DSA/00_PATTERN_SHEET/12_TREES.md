@@ -14,18 +14,40 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** TreeNode diya · depth / height / path / same / mirror · level-wise · BST
 >
 > **★ DHYAAN:** BST ka inorder = sorted
 
+<br>
+
+---
+
+<br>
+
 > [!TIP]
 > **Arpan bhai, RUK. ★** $\color{orange}{\textbf{LAMBAI = LAKEEREIN (edges), DABBE (nodes) NAHI}}$**:** `1 - 2` ki lambai 1 (beech me ek lakeer). `2 - 1 - 3` = 2. Diameter / path ki ginti pe pehle socho: lakeer gin raha ya dabbe? (14-Dec, sheet jaanch me "2 1 3" ke dabbe gine the)
+
+<br>
+
+---
+
+<br>
 
 ### Recurse PEHLE ya baad?
 
 > [!IMPORTANT]
 > **ORDER:** kaam recursion-RESULT pe depend kare -> recurse-PEHLE (post-order); independent -> free.
+
+<br>
+
+---
+
+<br>
 
 ### CORE (har tree-Q bas yehi 4 line; sirf BASE + COMBINE badalte):
 
@@ -37,6 +59,12 @@
          return COMBINE(left, right);        // (4) apna jawab banao -> parent ko do (jawab neeche se upar)
      }
 ```
+
+<br>
+
+---
+
+<br>
 
 ### TASVEER (FLOW -- calls NEECHE jaati, JAWAB upar BUBBLE hota):
 
@@ -58,6 +86,12 @@
 - har node SIRF apne 2 bachchon ka jawab leta -> apna banata -> upar deta. poora tree ek saath NAHI.
 - null pe BASE -> phir jawab neeche se upar chadhta -> root pe final.
 
+<br>
+
+---
+
+<br>
+
 ### Q1-Q4 FAISLE (kaunsa BASE / COMBINE / return)
 
 - **Q1** `root->left` (asli bachcha: recurse · LEAF check · swap) vs `left` (return value: COMBINE me)
@@ -67,11 +101,23 @@
 - **Q3** answer seedha bane -> **RETURN** · parent ko height chahiye -> **height RETURN + answer GLOBAL** (diameter)
 - **Q4** subtree se bane (height / sum) -> **UPAR return** · target path pe -> **value NEECHE carry** (path-sum)
 
+<br>
+
+---
+
+<br>
+
 ### DEBUG (poora trace mat karo)
 
 1. maano left / right mil gaya, bas **"is node pe kya"** socho
 2. base + 2-3 node ka chhota tree haath se check
 3. print: enter-print null-check ke **BAAD** (warna `null->val` crash), result variable me lo -> print + return dono
+
+<br>
+
+---
+
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): pre / in / post, bas print ki jagah badli ──
 

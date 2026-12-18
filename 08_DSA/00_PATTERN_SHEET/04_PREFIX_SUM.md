@@ -13,8 +13,18 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** range sum baar-baar · "kitne subarray ka sum = K" (negative bhi) · left sum = right sum
+
+<br>
+
+---
+
+<br>
 
 **★ MILTE-JULTE** (max sum vs count sum == K): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.
 

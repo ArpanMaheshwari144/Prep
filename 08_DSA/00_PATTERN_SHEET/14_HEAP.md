@@ -13,18 +13,40 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** top-K · k-th largest / smallest · baar-baar min / max aur data badal raha · merge-k-lists · Dijkstra · median-stream. **REAL:** emergency-room (severity top pe).
+
+<br>
+
+---
+
+<br>
 
 > [!TIP]
 > **Arpan bhai, RUK. MIRROR-RULE:** "k sabse BADE" -> $\color{orange}{\textbf{MIN-heap size k}}$ ; "k sabse CHHOTE" -> $\color{lime}{\textbf{MAX-heap size k}}$. O(n log k).
 >
 > **Aasaan shabdon me:** k sabse BADE chahiye to MIN-heap (chhota bahar phenko, bade bachte). Ulta lagta hai, yahi jaal hai. Baar-baar SABSE BADA uthao -> MAX-heap · baar-baar SABSE CHHOTA -> MIN-heap · median -> DONO.
 
+<br>
+
+---
+
+<br>
+
 ### C++ syntax
 
 - `priority_queue<int>` = **MAX-heap** · `priority_queue<int, vector<int>, greater<int>>` = **MIN-heap**
 - ops: `pq.push(x)` · `pq.top()` · `pq.pop()` · `pq.size()` · `pq.empty()`
+
+<br>
+
+---
+
+<br>
 
 ### COMPARATOR — "B KO DEKHO"
 
@@ -51,6 +73,12 @@
 (Doosra tareeka, agar kabhi shak ho: comparator = SORT ka niyam. a<b = ascending [1,3,5,9].
 sort() shuru se padhta hai, priority_queue aakhir se uthata hai -> 9 top pe = max-heap.
 Dono raaste ek hi jagah pahunchte hain.)
+
+<br>
+
+---
+
+<br>
 
 ### DO SHART WALA COMPARATOR (time bada pehle, time barabar ho to naam ABC)
 
@@ -92,8 +120,11 @@ list.sort(cmp);                                              // ya
 PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 ```
 
+<br>
+
 > [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
+> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+>
 > - Sort wala comparator heap me: carol 60, bob 30, alice 60 likho. comparator "time bada pehle, time barabar to naam ABC" se sort karo, list likho. ab wahi comparator priority_queue me daalo: heap upar wo uthata jo sort list me AAKHIR me hota. sort list ka aakhri kaun hai? pehle kaun nikla, aur pehle kise nikalna tha? dono shart ka kya karna padega? dekh.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
@@ -102,12 +133,20 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 > **Kyun:** sort shuru se padhta hai, priority_queue aakhir se uthata hai. Java me ye jhanjhat nahi, dono jagah ek hi.
 >
 > </details>
+>
+> </details>
 
+<br>
+
+---
+
+<br>
 
 ### 2 EDGE
 
 > [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
+> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+>
 > - Top k ke liye kaunsa dabba: nums = [5,1,9,3], k = 2 likho. pehle sab ko max dabbe me daal ke 2 nikaalo: dabbe me ek saath kitne baithe? ab sirf k jagah ka dabba banao, bhara to ek bahar: kaun bahar jaana chahiye taaki 2 sabse bade bachein, to upar kaun? dono tareeke me dabba kitna bada hua? dekh.
 > - Comparator ki disha: `return a < b;` aur `return a > b;` likho. a = 3, b = 7 rakh ke dono chalao. jab true aaye to b upar jaata (b ki priority zyada). dono me upar 7 aaya ya 3? b kis taraf pada tha? dekh.
 >
@@ -120,6 +159,14 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 > **★ EDGE (comparator):** B KO DEKHO -> a < b = b bada = MAX-heap · a > b = b chhota = MIN-heap (upar poora).
 >
 > </details>
+>
+> </details>
+
+<br>
+
+---
+
+<br>
 
 **★ YAHAN NAHI MILENGI** ("k-th / median" sun ke heap lagta hai, par nahi):
 - median of 2 sorted arrays  ->  PATTERN 7 (BINARY SEARCH)

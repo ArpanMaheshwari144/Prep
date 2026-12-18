@@ -7,6 +7,12 @@
 >
 > **Yaad hai?** Lenskart (11-Oct) aur Neuron7 (29-Nov), dono OA me topo sort aaya, aur dono baar tune turant pehchana.
 
+<br>
+
+---
+
+<br>
+
 **GRAPH KA NAKSHA: sab BFS ka hi roop** (queue + visited)
 
 ```
@@ -28,12 +34,28 @@
 - **Flights:** heap nahi, queue + stops.
 - **DSU:** ALAG algorithm (parent + rank), BFS nahi.
 
+<br>
+
+---
+
+<br>
+
 **Is file ke upar:** KAB · tree se graph · BFS ya DFS (RUK) · input kaise · outer loop (sabse badi trick) · BFS / DFS code · visited kab · level BFS · grid ke padosi
+
+<br>
+
+---
 
 <br>
 
 > [!IMPORTANT]
 > **KAB:** edges / adjacency list / grid diya · "kitne group?" · "A se B pahunch sakte?" · "kam se kam kitne step?"
+
+<br>
+
+---
+
+<br>
 
 > [!IMPORTANT]
 > **BROAD IDEA:** graph = nodes + edges. TREE bhi ek graph hai (special) -> Graph = Tree + 2 cheez:
@@ -45,6 +67,12 @@
 > **TREE se transfer:** BFS = queue (level-order jaisa) · DFS = recursion (left/right ki jagah adj[node]). bas 'visited' add karo.
 >
 > **visited HAMESHA (cycle rok) -> push/enter ke waqt mark.**
+
+<br>
+
+---
+
+<br>
 
 ### BFS ya DFS? (pehle ye dekho)
 
@@ -85,6 +113,12 @@ Tree ka har traversal aur backtracking bhi DFS hi chalna hai: ant tak jao, laut 
 3. **WEIGHT wala sabse chhota raasta** -> **Dijkstra** (min-heap).
 4. **ORDER chahiye** (pehle ye, phir wo) / teer wale graph me cycle -> **topo sort** Kahn's (BFS + indegree). (DFS se bhi banta, par folder me Kahn's)
 
+<br>
+
+---
+
+<br>
+
 ### INPUT-FORM pehchano (pehle ye -- kab adj-list banani, kab NAHI):
 
 `unordered_map<int, vector<int>> adj;` (ya `vector<int> adj[n];`)
@@ -92,6 +126,12 @@ Tree ka har traversal aur backtracking bhi DFS hi chalna hai: ant tak jao, laut 
 - **edges[] + directed** -> sirf `adj[u]+=v;` + `indegree[v]++` (course-schedule / topo)
 - **GRID (2D) diya** -> **adj-list NAHI** -> padosi = 4-dir `dirs`, cell khud node (islands, rotting, max-area)
 - **graph[] / node.neighbors already** -> build SKIP, seedha traverse (bipartite, clone-graph)
+
+<br>
+
+---
+
+<br>
 
 ### DECISION-GUIDE (koi graph-Q se pehle):
 
@@ -105,6 +145,12 @@ Tree ka har traversal aur backtracking bhi DFS hi chalna hai: ant tak jao, laut 
 ```cpp
 for (i : all nodes)  if (!vis[i]) { count++; BFS(i); }   // sirf unvisited pe: naya group (CC, Islands)
 ```
+
+<br>
+
+---
+
+<br>
 
 **Q2 code: BFS aur DFS saath-saath** (kab kaunsa = upar RUK dabba)
 
@@ -125,8 +171,11 @@ for (i : all nodes)  if (!vis[i]) { count++; BFS(i); }   // sirf unvisited pe: n
 
 GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'2').
 
+<br>
+
 > [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
+> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+>
 > - BFS me nishaan (visited) kab lagaye: triangle 0-1-2 (0-1, 1-2, 2-0), 0 se BFS. queue aur vis ki line bana. pehle vis NIKAALTE waqt laga ke dry run kar: 1 nikla tab 2 ka vis kya tha, 2 queue me kitni baar gaya? ab DAALTE waqt laga ke wahi kar: 2 kitni baar gaya? dekh.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
@@ -135,9 +184,14 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 > (warna ek node kai baar queue me).
 >
 > </details>
+>
+> </details>
+
+<br>
 
 > [!WARNING]
-> **COPY PE CHALAO (poore pattern ke liye)**
+> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+>
 > - queue / stack / heap se nikaalte waqt ka jaal: ye code copy pe likh:
 >   ```cpp
 >   queue<pair<int,int>> q; q.push({1,5}); q.push({2,7});
@@ -152,6 +206,14 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 > copy lo (auto it = q.front()) ya pehle padho phir pop. tests sanyog se pass ho jaate, isliye chhupa rehta (rotting REDO_1).
 >
 > </details>
+>
+> </details>
+
+<br>
+
+---
+
+<br>
 
 **Q2b BFS ke ANDAR: PLAIN ya LEVEL-ORDER?** (rotting me chhoota tha)
 - "reach / connected / count / islands" -> **PLAIN BFS** (level-count nahi)
@@ -161,6 +223,12 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 ```
 **sz pehle pakdo; steps++ level ke baad, andar nahi** (rotting, min-steps-in-grid, word-ladder)
 
+<br>
+
+---
+
+<br>
+
 **Q3 neighbours kaise?** edges -> adj[node] · grid -> 2 TRICK (ratta, apne aap nahi aate):
 
 ```
@@ -169,6 +237,12 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
           (b) if (nr >= 0 && nr < m && nc >= 0 && nc < n && grid[nr][nc] == ?)   // bounds PEHLE, grid baad:
               //   bahar index pe && pehle hi ruk jaata. HAR grid-Q me; '==?' per-Q (islands/rotting == '1')
 ```
+
+<br>
+
+---
+
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): single-source traversal (ek source se ek BFS, target mila? koi OUTER-loop nahi) ──
 

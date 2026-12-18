@@ -9,6 +9,12 @@
 
 **Is file ke upar:** naksha (har sawaal ki ek-line trick) · KAB · greedy kab chalta (warna DP)
 
+<br>
+
+---
+
+<br>
+
 **NAKSHA: har sawaal, uski ek trick** (box se hi uthayi, poora neeche)
 
 | Sawaal | Trick |
@@ -22,8 +28,18 @@
 
 <br>
 
+---
+
+<br>
+
 > [!IMPORTANT]
 > **KAB:** har step pe abhi ka best chuno aur wo aage bhi best rahe · aksar pehle SORT, phir ek pass
+
+<br>
+
+---
+
+<br>
 
 > [!IMPORTANT]
 > **BROAD IDEA:** har step pe ABHI-KA-BEST choice pakdo (local best), aage ki poori planning nahi.
@@ -31,7 +47,11 @@
 >
 > **SIGNATURE:** aksar pehle SORT (kisi key pe: size / finish-time) -> phir ek LINEAR pass me pick / skip.
 
+<br>
 
+---
+
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): sort + do pointer (chhoti cookie chhote bachhe ko) ──
 
