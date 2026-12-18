@@ -155,6 +155,14 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 > ```
 >
 > Yaad aaya? Histogram me nextSmaller ka default `n` kyun, `-1` kyun nahi? (`[2,4]` pe width nikaal ke dekh)
+>
+> Yaad aaya? Daily Temperatures me stack me temperature (value) ki jagah INDEX kyun? (`[73, 74, 75, 71, 69, 72, 76, 73]` pe soch)
+>
+> <details><summary>Soch liya? Ab milao (Arpan, 18-Dec sheet revise)</summary>
+>
+> Jawab me DISTANCE nikaalna hai: kitne din baad garmi badhi. Distance `i - tp` sirf index se nikalta, value se nahi.
+>
+> </details>
 
 ### ▸ NEXT GREATER ELEMENT
 
