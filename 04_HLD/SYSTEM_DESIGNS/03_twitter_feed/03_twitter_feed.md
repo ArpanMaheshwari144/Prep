@@ -369,6 +369,8 @@ follow ka track = graph DB Neo4j.
 ke naye 500" poori table me:** roz follower wahi maangta (per day pattern), to author ke naye tweet thodi der apne paas rakh lo.
 **Asli naam:** write + read heavy = Cassandra (partition = user id); recent tweets cache (Redis, TTL).
 
+*Asli company:* Twitter jab MySQL se Cassandra pe gaya to Cassandra khud unique ID nahi banata, isliye Snowflake banaya: tweet ID = time + machine number + counter (64 bit), bina kisi central DB ke, aur ID time ke hisaab se lagbhag sorted, to tweet ID se hi naye-purane ka order lag jaata (2010). Padh: https://blog.x.com/en/engineering/announcing-snowflake
+
 ```mermaid
 flowchart TB
     X["Din me 50 crore tweet,<br/>SQL ki likhne ki line lambi"]:::bad

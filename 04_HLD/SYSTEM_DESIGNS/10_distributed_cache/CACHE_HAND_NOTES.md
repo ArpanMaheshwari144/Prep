@@ -224,6 +224,8 @@ Wo bhi chalta hai, beech ka chhed thoda chhota hota hai, par chhed wahan bhi hai
 
 *Technical me:* data ke hisaab se TTL (per-key TTL).
 
+*Asli company:* Uber ne Docstore (MySQL) ke aage Redis (cache-aside) me purani value rokne ke liye TTL (5 min) ke bharose nahi chhoda: MySQL binlog (CDC) padh ke sirf badli rows ka cache seconds me hata / bhar diya, aur row ka timestamp version banaya taaki purani row nayi ko overwrite na kare; cache aur DB dono se padh ke milaaya to 99.99% sahi (2024). Padh: https://www.uber.com/blog/how-uber-serves-over-40-million-reads-per-second-using-an-integrated-cache/
+
 
 ████████████████████████████████████████████████
 
@@ -288,6 +290,8 @@ Range ke andar wala, jaise 500, nahi mila to null de do; null ka kya karna wo us
 **Arpan:** Beech ki row delete ho gayi (user ne account hataya, ya save fail hua to number chhoot gaya) to ye normal hai, galti nahi; wahi null wala raasta, parchi pe "500 = null".
 
 *Technical me:* beech ka delete = normal gap (wahi null wala raasta).
+
+*Asli company:* Facebook ne memcache me ek key pe bheed (thundering herd) rokne ke liye miss pe sirf ek client ko token (lease) diya, wahi DB se laake cache bharta, baaki thoda ruk ke cache dobara padhte; ek key pe token 10 sec me ek hi baar, aur isi token se purani value ka galat set bhi rukta (2013). Padh: https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf
 
 
 ████████████████████████████████████████████████

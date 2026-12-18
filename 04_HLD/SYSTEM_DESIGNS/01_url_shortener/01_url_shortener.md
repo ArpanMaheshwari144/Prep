@@ -318,6 +318,8 @@ kai app server + aage load balancer.
 koi farak nahi, app chalta rahega.
 **Asli naam:** range ke bache number = gap, counter wapas nahi maangta.
 
+*Asli company:* Twitter ne kai machine ke takraav ka doosra hal nikala, Snowflake: har ID me machine ka number daal do (time + machine + counter), to do machine kabhi same number nahi deti aur beech ke counter se poochhna nahi padta (2010). Par ye 64 bit ka number base62 me ~11 character banta hai, hamare 7 character token ke liye range hi theek. Padh: https://blog.x.com/en/engineering/announcing-snowflake
+
 ```mermaid
 flowchart TB
     X["5 counter, sab apni ginti 1, 2, 3:<br/>do ne token 10 diya"]:::bad

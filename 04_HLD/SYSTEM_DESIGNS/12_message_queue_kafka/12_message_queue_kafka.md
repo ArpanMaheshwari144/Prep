@@ -193,6 +193,8 @@ hamein khabar rehni chahiye. **Kab nahi:** jab jawab turant chahiye (REST). **AW
 
 **Ek aur misaal (Arpan, 2-Dec round):** Kafka ek tube hai, beech ki line. Amazon pe order kiya to SMS, email, confirmation ke liye hum app pe baithe nahi rehte, wo peeche se aata rehta hai; wahi Kafka hai. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match hai, lakhon log ek gate pe: Kafka ne bola, line lagao.
 
+*Asli company:* Slack me job seedha Redis (memory) queue me jaate the; DB dheemi hui to Redis bhar gaya, na naya job daal sake na nikaal sake. Fix: aage Kafka (disk pe jama karta), aur ek relay Kafka se Redis me rate limit se bharta, zaroorat pe rok bhi de (2017). Padh: https://slack.engineering/scaling-slacks-job-queue/
+
 ```mermaid
 flowchart TB
     T["Ticket counter<br/>(Order Service)"]:::card
@@ -406,6 +408,8 @@ bhejo taaki wo bhi dobara na bheje.
 **Aur neeche (pehle kaam ya pehle bookmark):** Pehle bookmark phir kaam aur beech me gira to khabar kho gayi (at most once); pehle kaam phir bookmark to dobara aayegi (at least once). Khona nahi, isliye pehle kaam, dobara aaye to pakki id se phenk do.
 **Asli naam:** at-most vs at-least once + idempotent consumer.
 
+*Asli company:* Segment ne mobile retry se aaye duplicate event pe har event ki messageId ko partition key banaya (same id, same worker); worker disk pe (RocksDB) id dekh ke purani skip karta, aur input offset tabhi commit jab id disk pe pakki likh gayi (2017). Padh: https://www.twilio.com/en-us/blog/insights/exactly-once-delivery
+
 ```mermaid
 flowchart TB
     C["Checker ne punch kiya,<br/>register se pehle gira<br/>(consumer, idempotency)"]:::bad
@@ -474,6 +478,8 @@ ko pehle hi rokna (validation: Order Service bhejne se pehle number aur format j
 **Isi pe ek aur misaal (bhandara):** Ek-do baar dobara dekh liya, teesri baar bhi wahi to bouncer ko de do "dobara line me na dikhe". Bhandare jaisa: mohalle ke ladke baar-baar prasad lene aate, do-teen baar notice karunga, phir apne bande ko bulaunga.
 **Asli naam:** backoff ke saath retry, phir DLQ.
 
+*Asli company:* Uber ne baar-baar fail hone wali khabar pe main line nahi roki: khabar alag retry topic me daali aur offset commit kiya, har retry topic ka apna delay, aakhir me DLQ; DLQ wali khabar pehle retry topic me wapas daal ke dobara chalate (2018). Padh: https://www.uber.com/blog/reliable-reprocessing/
+
 **Ek aur jawab (Arpan, 2-Dec round):** Koi line rok ke khada hai, baar-baar fail ho raha hai: bouncer use nikaale, DLQ me daal ke investigate karo.
 
 ```mermaid
@@ -510,6 +516,8 @@ divert kar do.
 **Asli naam:** sab DLQ me nahi, pehle check = circuit breaker (padhna roko, khabar topic me padi, commit nahi hua), check karunga kya waqai band = heartbeat / health
 check, traffic divert = fallback (doosri SMS company). DLQ sirf us khabar ke liye jo akeli fail ho.
 
+*Asli company:* Canva ne neeche wali service fail hone pe sab DLQ me nahi bheja: worker har message ka fail rate ginta, had se upar gaya to kam message uthata, theek hote hi wapas full speed; 32.5 ghante ki dikkat me DLQ me sirf 22 gaye (2026). Padh: https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/
+
 ```mermaid
 flowchart TB
     C["Checker<br/>(consumer)"]:::card
@@ -545,6 +553,8 @@ kharidna hai.
 do. Wo peeche ja raha, alert aa gaya. Wo aise bolta: "abe ye bahut peeche hai, checker jaldi-jaldi kaam karo, itna
 peeche kyun ja raha hai."
 **Asli naam:** consumer lag alert (lag 1 ghante se zyada to alert).
+
+*Asli company:* Datadog ne consumer lag offset ki ginti me nahi, time me naapa: consumer har offset commit ke saath khabar aane ka time bhi likhta, to seedha dikhta kitne minute / ghante peeche hai (2025). Padh: https://www.datadoghq.com/blog/engineering/streaming-platform-kafka-custom-abstractions.md
 
 **Doosri baat:** bookmark aage mat khiskao; retention se pehle khabar kahin aur daal do, ya retention badhao.
 **Asli naam:** offset skip nahi, archive / alag topic, retention.ms.

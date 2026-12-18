@@ -288,6 +288,8 @@ Har baari poori table pe mat jao, apne paas rakh lo, kyunki per day pattern hai,
 
 *Technical me:* write-heavy + read-heavy + TB data = Cassandra, partition key = user id.
 
+*Asli company:* Twitter jab MySQL se Cassandra pe gaya to Cassandra khud unique ID nahi banata, isliye Snowflake banaya: tweet ID = time + machine number + counter (64 bit), bina kisi central DB ke, aur ID time ke hisaab se lagbhag sorted, to tweet ID se hi naye-purane ka order lag jaata (2010). Padh: https://blog.x.com/en/engineering/announcing-snowflake
+
 
 ████████████████████████████████████████████████
 

@@ -216,6 +216,8 @@ Kafka mere liye ek aisa banda hai jo bheed ko kaabu karta hai. Stadium ke bahar 
 
 **Ek aur misaal (Arpan, 2-Dec round):** Kafka ek tube hai, beech ki line. Amazon pe order kiya to SMS, email, confirmation ke liye hum app pe baithe nahi rehte, wo peeche se aata rehta hai; wahi Kafka hai. Khabar khoye nahi, do baar na aaye (koshish). India-Pakistan ka match hai, lakhon log ek gate pe: Kafka ne bola, line lagao.
 
+*Asli company:* Slack me job seedha Redis (memory) queue me jaate the; DB dheemi hui to Redis bhar gaya, na naya job daal sake na nikaal sake. Fix: aage Kafka (disk pe jama karta), aur ek relay Kafka se Redis me rate limit se bharta, zaroorat pe rok bhi de (2017). Padh: https://slack.engineering/scaling-slacks-job-queue/
+
 
 ████████████████████████████████████████████████
 
@@ -335,6 +337,8 @@ Pench: paise dena (SMS company) aur parchi (hamara DB) do alag jagah hain, ek jh
 
 *Technical me:* Kafka EOS = sirf Kafka ke andar (read-process-write), bahar ka SMS = at-least-once + pakki id se dohra phenko.
 
+*Asli company:* Segment ne mobile retry se aaye duplicate event pe har event ki messageId ko partition key banaya (same id, same worker); worker disk pe (RocksDB) id dekh ke purani skip karta, aur input offset tabhi commit jab id disk pe pakki likh gayi (2017). Padh: https://www.twilio.com/en-us/blog/insights/exactly-once-delivery
+
 
 ████████████████████████████████████████████████
 
@@ -369,6 +373,8 @@ Use line se hata, usko ghusne hi mat de. Tu bahar, tu aayega hi nahi. Matlab mer
 
 *Technical me:* backoff ke saath retry, phir DLQ.
 
+*Asli company:* Uber ne baar-baar fail hone wali khabar pe main line nahi roki: khabar alag retry topic me daali aur offset commit kiya, har retry topic ka apna delay, aakhir me DLQ; DLQ wali khabar pehle retry topic me wapas daal ke dobara chalate (2018). Padh: https://www.uber.com/blog/reliable-reprocessing/
+
 **Ek aur jawab (Arpan, 2-Dec round):** Koi line rok ke khada hai, baar-baar fail ho raha hai: bouncer use nikaale, DLQ me daal ke investigate karo.
 
 **▸ Maan lo Arpan ki "pay" khabar DLQ me gayi, peeche ki "cancel" chal gayi, order toota.**
@@ -394,6 +400,8 @@ Nahi, maan lo 10 minute kuch dikkat hai, wo 11ve minute khul sakta hai. Sab DLQ 
 
 *Technical me:* "sab DLQ me nahi, pehle check" = circuit breaker, "check karunga kya waqai band" = heartbeat / health check, "traffic divert" = fallback (doosri SMS company).
 
+*Asli company:* Canva ne neeche wali service fail hone pe sab DLQ me nahi bheja: worker har message ka fail rate ginta, had se upar gaya to kam message uthata, theek hote hi wapas full speed; 32.5 ghante ki dikkat me DLQ me sirf 22 gaye (2026). Padh: https://www.canva.dev/blog/engineering/worker-backpressure-part-1-how-we-taught-our-queue-workers-to-slow-down/
+
 
 ████████████████████████████████████████████████
 
@@ -416,6 +424,8 @@ Wahan bheed bahut zyada hai, aur checker daalo wahan. Use itna peeche rehne hi m
 **Arpan:** Alert laga do. Wo peeche ja raha, alert aa gaya. Wo aise bolta: "abe ye bahut peeche hai, checker jaldi-jaldi kaam karo, itna peeche kyun ja raha hai."
 
 *Technical me:* "alert laga do" = consumer lag alert.
+
+*Asli company:* Datadog ne consumer lag offset ki ginti me nahi, time me naapa: consumer har offset commit ke saath khabar aane ka time bhi likhta, to seedha dikhta kitne minute / ghante peeche hai (2025). Padh: https://www.datadoghq.com/blog/engineering/streaming-platform-kafka-custom-abstractions.md
 
 **▸ Maan lo alert ke baad bhi peeche hi rahe**
 

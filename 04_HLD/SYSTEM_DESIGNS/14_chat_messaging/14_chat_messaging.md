@@ -203,6 +203,8 @@ lookup. Taar toota to server 71 map se Ravi ki entry mita deta.
 **Aur neeche (karodon taar, ek server ki memory):** Subah sabne ek saath app khol li, karodon taar khule hain, ek server ki memory jawab de degi. To bahut saare chat server laga do aur aage LB khada kar do. Har server pe bhi har taar ke liye alag aadmi nahi bithana: event loop jaisa, kuch hi thread hain aur jis taar pe message aaya bas usi ko sambhalte hain.
 **Asli naam:** event loop (kam thread, bahut connection) + LB ke peeche kai WebSocket server.
 
+*Asli company:* WhatsApp ne ek hi server (24 core, Erlang) pe 22 lakh se zyada taar (TCP connection) ek saath khule rakhe, phir bhi CPU ~42% khaali aur 27 GB RAM bachi thi; matlab ek server bahut saare khule taar jhel leta hai, bas OS ki socket limit badhani padi (2012). Padh: https://blog.whatsapp.com/1-million-is-so-2011
+
 ```mermaid
 flowchart TB
     S3["Server 3 (Arpan):<br/>Ravi kis server pe?"]:::card
@@ -614,6 +616,8 @@ wapas lena padta hai. Seedha dhaancha bolo: har message ko ek order number, phon
 **Asli naam:** time se
 number = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), ya har chat ka sequence number; ek chat hamesha ek hi server pe (chat id se server tay), server
 badle to wahan number pichhle aakhri number ke aage se shuru.
+
+*Asli company:* Twitter ne Snowflake banaya: ID = time + machine number + us machine ka counter (64 bit), machine aapas me poochhe bina number deti; number time ke hisaab se LAGBHAG sorted hai (1 second ke andar aage-peeche ho sakta), isliye group ka ek server hi number lagaye to order pakka (2010). Padh: https://blog.x.com/en/engineering/announcing-snowflake
 
 **Maan lo number Snowflake hai, Ravi ke unread kaise ginoge (Arpan, 12-Dec scene):** ek number machine Office aur Family dono group ko number de rahi (701 Office, 702-703 Family, 704 Office ...), to `aakhri - padha` saare groups gin leta. Arpan: "is number se lena-dena nahi. Server ko pata hai Ravi kahan tak gaya; Ravi offline hai to uske liye parchi rakhte jao, 1, 2, 3 ... 15. Jitni parchi rakhi, utne unread; online aaya to saari ek saath bhej do." = unread ki ginti har user + har chat ki alag (counter), Snowflake sirf message ka order / id.
 

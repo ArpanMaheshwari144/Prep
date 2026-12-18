@@ -181,6 +181,8 @@ Beech me ek register rakho, usme likh lo "initiate hua". Server gira to aake dek
 
 *Technical me:* "pehle register me likho, phir bhejo" = PSP call se pehle INITIATED commit, "aake dekhega, PSP se dobara poochte" = restart pe job INITIATED utha ke status poochhe, "idempotency key" = payment id hi PSP ki idempotency key.
 
+*Asli company:* Airbnb (Orpheus) har payment call 3 hisse me karta: pehle DB me request likho, phir PSP call (DB ko chhue bina), phir jawab + "retry ho sakta ya nahi" likho; 5xx pe retry, galat input pe nahi. Key sirf master DB se padhte, replica peeche ho to retry dobara kaat deta (2019). Padh: https://medium.com/airbnb-engineering/avoiding-double-payments-in-a-distributed-payments-system-2981f6b070bb
+
 **Ek aur raasta (round, server ne PSP ko bheja aur INITIATED likhne se pehle gira):**
 
 **Arpan:** DB aur PSP alag system, ek transaction me nahi. Par parchi aur DB dono hamare system me hain. Outbox ek table: main table me INITIATED aur outbox me "PSP ko bhejna hai", dono ek hi transaction me likh do. Pehle DB me likho, wo safe option. Server gira to naya server aake parchi dekhega, "PSP ko bhejna tha", bhej dega. Dobara gaya to PSP ke paas idempotency key hai, do baar nahi kaatega.
@@ -203,6 +205,8 @@ server gira kisi bhi beech  -> naya server likha hua padh ke wahi se aage
 **Arpan:** Ye idempotency key hi hai. Phone Pay dabate hi key banaye, dono request me wahi key; wo key pehle se hai to server khud reject kar dega. Wahi Chat aur Banking wali key.
 
 *Technical me:* key pehle se = server reject (duplicate) · "phone ki key" = client idempotency key (app -> server), payment id = server -> PSP ki key. Do teer, dono pe key.
+
+*Asli company:* Stripe me client har charge ke saath Idempotency-Key bhejta, retry pe wahi key; server pehle kar chuka ho to wahi purana result lauta deta, paisa ek hi baar katta. Retry 2^n backoff + jitter ke saath, taaki gire server pe sab ek saath na toot padein (2017). Padh: https://stripe.com/blog/idempotency
 
 **▸ Maan lo ek hi key ki do request bilkul ek saath pahunchi**
 

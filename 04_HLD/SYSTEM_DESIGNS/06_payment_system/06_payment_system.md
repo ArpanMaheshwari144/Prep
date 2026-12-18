@@ -216,6 +216,8 @@ do baar nahi hoga.
 **Asli naam:** pehle register me likho, phir bhejo = PSP call se pehle INITIATED commit, aake dekhega = restart pe job
 INITIATED utha ke PSP se status poochhe, idempotency key = payment id hi PSP ki idempotency key.
 
+*Asli company:* Airbnb (Orpheus) har payment call 3 hisse me karta: pehle DB me request likho, phir PSP call (DB ko chhue bina), phir jawab + "retry ho sakta ya nahi" likho; 5xx pe retry, galat input pe nahi. Key sirf master DB se padhte, replica peeche ho to retry dobara kaat deta (2019). Padh: https://medium.com/airbnb-engineering/avoiding-double-payments-in-a-distributed-payments-system-2981f6b070bb
+
 **Ek aur raasta (round):** parchi aur DB dono hamare system me: main table me INITIATED aur outbox table me "PSP ko bhejna hai", ek hi transaction me. Server gira to naya server outbox dekh ke bhejega; dobara gaya to PSP ki idempotency key (payment id) do baar nahi kaatne degi.
 **Asli naam:** transactional outbox + outbox poller.
 **Aur neeche (har kadam pe likho):** pehle DB me INITIATED (+ outbox, ek transaction), PSP ko bheja to PENDING, webhook aaya to SUCCESS / FAILED. Server kisi bhi beech gire, naya server likha hua padh ke wahi se aage.
@@ -225,6 +227,8 @@ INITIATED utha ke PSP se status poochhe, idempotency key = payment id hi PSP ki 
 ek key banaye, dono request me wahi key jaaye. Server pehle key dekhe: pehle aa chuki hai to server khud
 reject kar dega. Wahi Chat ka `clientMsgId`, wahi Banking ki key.
 **Asli naam:** phone ki key = client idempotency key (app -> server), payment id = server -> PSP ki key. Do teer, dono pe key.
+
+*Asli company:* Stripe me client har charge ke saath Idempotency-Key bhejta, retry pe wahi key; server pehle kar chuka ho to wahi purana result lauta deta, paisa ek hi baar katta. Retry 2^n backoff + jitter ke saath, taaki gire server pe sab ek saath na toot padein (2017). Padh: https://stripe.com/blog/idempotency
 
 **Maan lo ek key ki do request ek saath:** key client banaye; DB atomic constraint, check then act, ek key ek hi baar process.
 

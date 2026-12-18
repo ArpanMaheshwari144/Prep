@@ -421,6 +421,8 @@ ek saanjhi had se (global had, Redis ka ek token bucket).
 kam zaroori kaam pehle hatao, login / paisa chalta rahe.
 **Asli naam:** global limit + 503, load shedding (priority).
 
+*Asli company:* Honeybadger ne maana ki per-customer rate limit batata hai customer kitna bhej sakta, server kitna jhel sakta nahi; isliye CPU 85% paar hote hi load shedding (65% pe sab wapas), aur pehle wo bahar jiska traffic pichhle minute se sabse zyada badha (2026). Padh: https://www.honeybadger.io/blog/load-shedding/
+
 ```mermaid
 flowchart TB
     U["Result ka din: 1 crore bachche"]:::card
@@ -497,6 +499,8 @@ Redis tod do: product page ka alag, OTP ka alag.
 **Asli naam:** feed alag Redis, Ravi ka alag = sach (limiter ka dabba) aur cache alag Redis · LRU hatao = `maxmemory-policy
 noeviction` (Redis kuch nahi phenkta; bhar gaya to naya likhna error deta, isliye bharne hi mat do) · dekh liya to TTL kam
 = cache pe chhota TTL · DB se thodi loading = cache miss pe DB, thoda dheema (graceful degradation).
+
+*Asli company:* GitHub ka rate limiter pehle Memcached me tha jo app ke cache ke saath share tha; cache bhara to limiter ki key evict hui aur client ko waqt se pehle naya window mil gaya. Isliye limiter alag Redis pe gaya (key se shard, Lua se atomic) (2021). Padh: https://blog.github.com/engineering/infrastructure/how-we-scaled-github-api-sharded-replicated-rate-limiter-redis/
 
 ```mermaid
 flowchart TB

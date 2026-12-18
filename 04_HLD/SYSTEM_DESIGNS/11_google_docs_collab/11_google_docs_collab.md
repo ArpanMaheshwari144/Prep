@@ -247,6 +247,8 @@ OT ke saath                                      delete jagah 1 pe hua, insert j
 **Maan lo dono ne 0 pe likha:** tie-break user id + timestamp, dono ko same. **OT ke alawa:** CRDT, har character ki id,
 merge commutative, central transform nahi. **Asli naam:** deterministic tie-break, CRDT.
 
+*Asli company:* Figma ne OT nahi liya (unke kaam ke liye zyada complex): har doc ka apna server process, aur do log ek hi cheez badlein to jo server pe aakhri pahuncha wo jeeta, order server tay karta, timestamp nahi; par isse "AB" aur "BC" ka "ABC" nahi banta, isliye Docs jaise text me OT / CRDT hi chahiye (2019). Padh: https://www.figma.com/blog/how-figmas-multiplayer-technology-works/
+
 ```mermaid
 flowchart TB
     A["Arpan: shuru me Hum"]:::card
@@ -308,6 +310,8 @@ maalik hoga, sab uske hisaab se chalega.
 
 **Asli naam:** centralized system, ek hi version = ek jagah order aur OT, har doc ka alag centralized system, uska
 maalik = har doc ka ek owner server (LB `docId` dekh ke ring pe owner chunta = consistent hashing, server jude / gire to sirf paas ke doc hilein, ek doc ke saare editor wahin).
+
+*Asli company:* Cloudflare ne har Git repo ka apna ek maalik rakha (Durable Object, andar apna SQLite), jo ek waqt me ek hi likhai leta; ek branch pe do push ek saath aaye to ek jeeta, doosra saaf mana, alag lock service ki zaroorat nahi (2026). Padh: https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/
 
 **Aur neeche (owner server kaun):** LB ne Arpan ko server 1 aur Ravi ko server 3 bheja to dikkat; ek doc ek server pe hona chahiye, doc id se ring pe baanto.
 **Asli naam:** docId pe consistent hashing.

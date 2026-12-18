@@ -170,6 +170,8 @@ Ek map rakh le apne paas, DSA wala map: ye is server pe hai, ye us server pe. Dh
 
 *Technical me:* event loop (kam thread, bahut connection) + LB ke peeche kai WebSocket server.
 
+*Asli company:* WhatsApp ne ek hi server (24 core, Erlang) pe 22 lakh se zyada taar (TCP connection) ek saath khule rakhe, phir bhi CPU ~42% khaali aur 27 GB RAM bachi thi; matlab ek server bahut saare khule taar jhel leta hai, bas OS ki socket limit badhani padi (2012). Padh: https://blog.whatsapp.com/1-million-is-so-2011
+
 **▸ Maan lo ek server gira, uske 1 lakh log ek second me dobara judne aaye**
 
 **Arpan:** Sab users ek saath server pe hit karenge to dikkat, server dobara gir jaayega, use garam hone ka time chahiye. To backoff plus jitter: thodi-thodi request ek saath jaayengi, aisa nahi ki das crore sidha chale jaayein.
@@ -469,6 +471,8 @@ Aur time kaunsi ghadi ka? Har group ka apna ek server hota hai: mera 500 logon k
 Zyada deep pooche to ek ID rakh lo. Par "ye number kabhi khatam nahi hoga" jaisa daava nahi karunga. Daava kiya to interviewer kahega "maan lo crore log dhadadhad message kar rahe, 50 saal me bhar gaya to?", aur mujhe apna point wapas lena padega. Isliye seedha dhaancha bolunga: har message ko ek order number, phone usi se lagata hai.
 
 *Technical me:* "time ko hi number" = Snowflake ID (time + machine + chhota counter, FOUNDATIONS 13), "har group ka apna server, ghadi usi ki" = ek chat hamesha ek hi server pe (chat id se server tay), isliye usi server ki ghadi aur counter se order theek; server 20 pe gaya to wahan number pichhle aakhri number ke aage se shuru. "ek ID" = har chat ka sequence number.
+
+*Asli company:* Twitter ne Snowflake banaya: ID = time + machine number + us machine ka counter (64 bit), machine aapas me poochhe bina number deti; number time ke hisaab se LAGBHAG sorted hai (1 second ke andar aage-peeche ho sakta), isliye group ka ek server hi number lagaye to order pakka (2010). Padh: https://blog.x.com/en/engineering/announcing-snowflake
 
 **▸ Maan lo number Snowflake hai (701 Office, 702-703 Family, 704 Office ...), Ravi ke unread kaise ginoge (12-Dec scene)**
 

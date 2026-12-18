@@ -238,6 +238,8 @@ Tum likho, Google Docs apne hisaab se use aage-peeche karta hai.
 
 *Technical me:* same jagah = tie-break (userId / timestamp), CRDT = har character ki id, merge commutative, server pe transform nahi (offline ke liye achha).
 
+*Asli company:* Figma ne OT nahi liya (unke kaam ke liye zyada complex): har doc ka apna server process, aur do log ek hi cheez badlein to jo server pe aakhri pahuncha wo jeeta, order server tay karta, timestamp nahi; par isse "AB" aur "BC" ka "ABC" nahi banta, isliye Docs jaise text me OT / CRDT hi chahiye (2019). Padh: https://www.figma.com/blog/how-figmas-multiplayer-technology-works/
+
 
 ████████████████████████████████████████████████
 
@@ -289,6 +291,8 @@ Upar se aajkal Docs me har likhne wale ki rang wali vertical line (cursor) dikht
 **Arpan:** Editor owner pe hai, OT sirf likhne walon ka hai; viewer koi bhi ho, 900 viewer hain to bhi koi dikkat nahi.
 
 *Technical me:* OT / transform sirf editors ke ops pe, viewers sirf broadcast sunte (fan-out), owner pe bojh likhne walon se.
+
+*Asli company:* Cloudflare ne har Git repo ka apna ek maalik rakha (Durable Object, andar apna SQLite), jo ek waqt me ek hi likhai leta; ek branch pe do push ek saath aaye to ek jeeta, doosra saaf mana, alag lock service ki zaroorat nahi (2026). Padh: https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos/
 
 
 ████████████████████████████████████████████████

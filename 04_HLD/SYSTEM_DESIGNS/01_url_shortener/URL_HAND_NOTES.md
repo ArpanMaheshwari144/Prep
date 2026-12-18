@@ -237,6 +237,8 @@ Counter ko kahunga ki tum apni-apni range le lo. Un paanch counter ko tod dunga:
 
 *Technical me:* range ke bache number kho jaate (gap), koi dikkat nahi; counter number wapas nahi maangta.
 
+*Asli company:* Twitter ne kai machine ke takraav ka doosra hal nikala, Snowflake: har ID me machine ka number daal do (time + machine + counter), to do machine kabhi same number nahi deti aur beech ke counter se poochhna nahi padta (2010). Par ye 64 bit ka number base62 me ~11 character banta hai, hamare 7 character token ke liye range hi theek. Padh: https://blog.x.com/en/engineering/announcing-snowflake
+
 
 ████████████████████████████████████████████████
 

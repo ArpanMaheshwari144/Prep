@@ -322,6 +322,8 @@ Mere paas 2-3 log hain jo 10,000 logon ka kaam kar rahe, koi na koi girega hi. T
 
 *Technical me:* "global cap, upar 503" = global / server-wide limit (503 Service Unavailable), "kam zaroori pehle hatao" = load shedding (priority: login / payment pehle, recommendation / analytics baad).
 
+*Asli company:* Honeybadger ne maana ki per-customer rate limit batata hai customer kitna bhej sakta, server kitna jhel sakta nahi; isliye CPU 85% paar hote hi load shedding (65% pe sab wapas), aur pehle wo bahar jiska traffic pichhle minute se sabse zyada badha (2026). Padh: https://www.honeybadger.io/blog/load-shedding/
+
 
 ████████████████████████████████████████████████
 
@@ -369,6 +371,8 @@ Jo nahi dekha uska TTL wahi, dheere-dheere wo bhi nikalta jaayega. Product page 
 Phir bhi zyada dikkat hui to sabse baad me Redis tod do: product page ka Redis alag, Ravi (OTP) ka alag. Thodi peak DB aur Redis se sambhal lenge, Diwali thandi padi to phir Redis se sab hata denge, baaki chalta rahega.
 
 *Technical me:* "dekh liya to TTL kam kar do" = cache pe chhota TTL (bheed me jaldi expire), "product page DB se, thodi loading" = cache miss pe DB, thoda dheema chalega (graceful degradation), "Ravi ka dabba nahi phenk sakte" = sach wali key kabhi evict nahi, "sabse baad me Redis tod do" = sach aur cache alag Redis.
+
+*Asli company:* GitHub ka rate limiter pehle Memcached me tha jo app ke cache ke saath share tha; cache bhara to limiter ki key evict hui aur client ko waqt se pehle naya window mil gaya. Isliye limiter alag Redis pe gaya (key se shard, Lua se atomic) (2021). Padh: https://blog.github.com/engineering/infrastructure/how-we-scaled-github-api-sharded-replicated-rate-limiter-redis/
 
 &nbsp;
 
