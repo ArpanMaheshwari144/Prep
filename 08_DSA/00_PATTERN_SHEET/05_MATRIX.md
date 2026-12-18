@@ -68,6 +68,13 @@
 > ```
 >
 > Yaad aaya? Ek hi pass me seedha `matrix[i][j] = 0` kar diya to kya bigadta?
+>
+> <details><summary>Soch liya? Ab milao (Arpan, 18-Dec sheet revise)</summary>
+>
+> Usi waqt 0 kar diya to aage ka loop un NAYE 0 ko bhi asli 0 samjhega, wo apni row / col 0 karenge, aur chalte-chalte
+> poori matrix 0 ho jaayegi. Isliye pehle sirf YAAD rakho asli 0 kahan the, 0 baad me karo.
+>
+> </details>
 
 ### ▸ SET MATRIX ZEROES (LC-73)
 
