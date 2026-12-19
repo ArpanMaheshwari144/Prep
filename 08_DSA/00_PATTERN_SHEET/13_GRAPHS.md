@@ -85,7 +85,7 @@
 >
 > **Batti kab jale (teen bucket):**
 > 1. **"Kam se kam step / minute / kadam"** aur raaste pe weight nahi -> **BFS, aankh meech ke** (level-order). Lehar jis level pe pehli baar pahunchi wahi sabse chhota; DFS pehla mila raasta deta, chhota nahi. (rotting oranges, word ladder)
-> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte?"** -> **dono chalte**, bas poora group ghoomna hai, order se farak nahi. Likhna chhota = **DFS**. Jude hue hisse ki shape kaisi bhi ho (seedhi, ya L / T character jaisi mudi hui), sab gin leta. (grid: islands, max area of island · graph: path exists, connected components, clone graph, cycle (dosti wala graph))
+> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte?"** -> **dono chalte**, bas poora group ghoomna hai, order se farak nahi. Likhna chhota = **DFS**. Jude hue hisse ki shape kaisi bhi ho (seedhi, ya L / T letter jaisi mudi hui), sab gin leta. (grid: islands, max area of island · graph: path exists, connected components, clone graph, cycle (dosti wala graph))
 > 3. **Saare raaste ghoomne hain** (ant tak jao, laut ke doosra) -> **sirf DFS**. (tree: inorder / preorder / postorder, diameter, max path sum, height · backtrack: subsets, permutations, combinations, combination sum · grid me raasta: word search) Har recursion DFS nahi: binary search / merge sort recursion hain par raaste nahi ghoomte.
 >
 > **Ek hi sawaal poochh:** isme sabse kam kadam maange hain? $\color{orange}{\textbf{Haan -> BFS.}}$ $\color{lime}{\textbf{Nahi -> DFS}}$ (aasaan hai).
@@ -93,7 +93,7 @@
 > **CYCLE:** dosti (dono taraf, A — B) = BFS / DFS, bas jahan se aaye (parent) usko cycle mat gino · teer (ek taraf, Maths -> Physics) = Kahn's (indegree), saare na nikle to cycle (Course Schedule).
 
 **DFS NAHI LAGTA:**
-1. **SEEDHI DEEWAR wali shape** (rectangle / square, sirf 1 se bhara) -> maximal rectangle = har row histogram (**STACK**, 06_STACK). DFS kone pe mud ke L / T character jaisi mudi hui shape bhi gin leta:
+1. **SEEDHI DEEWAR wali shape** (rectangle / square, sirf 1 se bhara) -> maximal rectangle = har row histogram (**STACK**, 06_STACK). DFS kone pe mud ke L / T letter jaisi mudi hui shape bhi gin leta:
    ```
    1 0 1 0 0
    1 0 1 1 1        DFS   = 13  (saare jude 1, mude hue kone samet)
