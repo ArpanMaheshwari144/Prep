@@ -1303,6 +1303,17 @@ upar SURROUNDED REGIONS ka bhai.
 > `*` wale 7 = Example 1 ka jawab.
 >
 > </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> (REDO_1, 19-Dec) return wali if me `&&` likh diya: `if (prevCellVal > heights[row][col] && vis[row][col])`. Sahi `||`: koi EK bhi wajah ho (padosi chhota YA pehle dekh chuke) to ruko. `&&` se visited cell pe dobara ghus jaata, wapas aata, wapas ghusta -> recursion kabhi nahi rukti, poora code phat jaata. Ek shabd, aur galti dhoondhna mushkil.
+>
+> </details>
+
+> [!TIP]
+> **Arpan bhai, RUK. Ye tune khud pakda (19-Dec, REDO_1 10/10): DFS ko prev me `heights[row][col]` kyun, `heights[newRow][newCol]` kyun nahi?**
+>
+> Shuru me kinare pe khade, prev = `INT_MIN`, abhi koi pichhla hai hi nahi. Maan lo [1, 2, 3], 1 pe khade: 1 ki jaanch ho gayi, vis ho gaya. Ab padosi 2 ke liye "pichhla" kaun hai? Main, yaani 1. To padosi ko MERI height deni padegi, `heights[row][col]`. `heights[newRow][newCol]` bhejoge to padosi apne aap se tulna karega, pichhla chhoot jaayega (aur `newRow` abhi bahar bhi ho sakta, bound ki jaanch to DFS ke andar hoti hai).
 
 **CODE**
 ```cpp

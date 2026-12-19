@@ -47,9 +47,61 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+vector<vector<int>> dirs = {{1, 0}, {-1, 0}, {0, -1}, {0, 1}};
+void DFS(vector<vector<int>> &heights, int row, int col, int prevCellVal, vector<vector<bool>> &vis)
+{
+    if (row < 0 || row >= heights.size() || col < 0 || col >= heights[0].size())
+    {
+        return;
+    }
+
+    if (prevCellVal > heights[row][col] || vis[row][col])
+    {
+        return;
+    }
+
+    vis[row][col] = true;
+    for (auto &it : dirs)
+    {
+        int newRow = row + it[0];
+        int newCol = col + it[1];
+
+        DFS(heights, newRow, newCol, heights[row][col], vis);
+    }
+}
+
 vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 {
-    
+    int m = heights.size();
+    int n = heights[0].size();
+
+    vector<vector<int>> ans;
+    vector<vector<bool>> pacificVisited(m, vector<bool>(n, false));
+    vector<vector<bool>> atlanticVisited(m, vector<bool>(n, false));
+
+    for (int j = 0; j < n; j++)
+    {
+        DFS(heights, 0, j, INT_MIN, pacificVisited);
+        DFS(heights, m - 1, j, INT_MIN, atlanticVisited);
+    }
+
+    for (int i = 0; i < m; i++)
+    {
+        DFS(heights, i, 0, INT_MIN, pacificVisited);
+        DFS(heights, i, n - 1, INT_MIN, atlanticVisited);
+    }
+
+    for (int i = 0; i < m; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            if (pacificVisited[i][j] && atlanticVisited[i][j])
+            {
+                ans.push_back({i, j});
+            }
+        }
+    }
+    return ans;
 }
 
 int passed = 0, total = 0;
