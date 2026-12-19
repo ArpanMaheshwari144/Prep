@@ -772,10 +772,12 @@ int maxSubarraySumCircular(vector<int> &nums) {
 >        endAt    = [1, 3, -4, 8, 14, 10]
 >
 > 2. bestLeftPrefix = "0..i me KAHIN bhi sabse bada" (kadam 1 ka running max)
->        bestLeft[i] = max(bestLeft[i - 1], endAt[i]);
+>        temp = maxEndingAtForLeft(nums);       <- JOD: kadam 1 ka ans hi yahan temp (= endAt)
+>        bestLeft[i] = max(bestLeft[i - 1], endAt[i]);       (code me: ans[i] = max(ans[i - 1], temp[i]))
 >        bestLeft = [1, 3, 3, 8, 14, 14]
 >
 > 3. right se ULTA wahi do kadam (i = n-2 se 0 tak, [i + 1] se)
+>        maxEndingAtForRight ka ans -> bestRightPrefix me temp      (wahi JOD, ulti disha)
 >        bestRight = [14, 14, 14, 14, 6, -4]
 >
 > 4. har i pe deewar (left = 0..i, right = i+1..n-1):
