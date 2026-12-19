@@ -253,3 +253,14 @@
 - **Notes ki kahani:** "paanch source pe ek hi khabar -> pehle dekha? ka tez jawab".
 - **Tere notes:**
   - [News: "duplicate hata sakte ... Bloom filter use kar sakte, usse repetition nahi hogi"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md?plain=1#L197)
+
+---
+
+### SAGA / 2PC (do alag jagah ka paisa)
+
+- **Sawaal (19-Dec):** wallet ka paisa hamare DB me, dukaan ka khaata ICICI me. Wallet se 500 kate, ICICI ne FAILED bola; ek DB transaction nahi chalega. Kya karoge, naam? Aur "pehle sabse poochho sab taiyaar ho, phir kaato" kyun nahi, uska naam?
+- **Tera jawab:** SAGA: koi jaadu nahi, peeche-peeche ROLLBACK, kadam-kadam. Jaise galat mod mud gaye to wahi galiyan ulti pakad ke wapas shuru pe, phir doosra raasta. Alag system hain, isliye ek transaction me nahi kar sakte. 2PC: 5 bandon ko kaam diya, 4 ne khatam kiya, 5ve ki wajah se sabka ruk gaya, kyunki sabki report chahiye. Teacher: 40 aayenge tabhi test; 5 bachchon ki van kharab, 35 ka test bhi ruk gaya.
+- **Iska naam:** SAGA = har kadam ka ULTA kadam (compensating action): ICICI FAILED -> wallet me 500 wapas + ledger me ulti line. 2PC (TWO-PHASE COMMIT) = pehle "taiyaar?" (prepare), sab haan bolein tabhi "karo" (commit); ek dheema / gira to sab ruke (blocking). Bahar ka bank hamare "taiyaar?" ka jawab deta bhi nahi, isliye payment me SAGA.
+- **Notes ki kahani:** "wallet se kata, ICICI ne FAILED bola -> sab ulta" + "slow dost se mera paper chhoota (2PC nahi)".
+- **Tere notes:**
+  - [Payment: "Alag-alag server hain to saga hi hamare paas hai"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L319)
