@@ -74,12 +74,12 @@
 ### CONCURRENT LIMITER (ek waqt pe kitni chal rahi, ghadi nahi)
 
 - **Sawaal (19-Dec):** "order history PDF" 10 second leti, tab tak server ka ek thread pakde. Had hai 1 second me 5, Ravi har second theek 5 bhejta. 10 second baad server pe 50 PDF chal rahi, saari Ravi ki, baaki ka login atka. Bouncer chup, had todi hi nahi. Kya karoge, naam?
-- **Tera jawab:** bank ka gaard. 5-5 bhejta rahun aur andar bheed lag gayi to fayda kya? Andar 10 ho gaye to sab ruko; 2-3 nikle to agle 2-3 andar, 3-4 nikle to agle 3-4. Jitne nikle, utne andar.
-- **Iska naam:** CONCURRENT LIMITER. Gaard ghadi nahi dekhta, ginti dekhta ki abhi andar kitne. Request khatam hui tabhi agli andar.
+- **Tera jawab:** bank ka guard. 5-5 bhejta rahun aur andar bheed lag gayi to fayda kya? Andar 10 ho gaye to sab ruko; 2-3 nikle to agle 2-3 andar, 3-4 nikle to agle 3-4. Jitne nikle, utne andar.
+- **Iska naam:** CONCURRENT LIMITER. Guard ghadi nahi dekhta, ginti dekhta ki abhi andar kitne. Request khatam hui tabhi agli andar.
 - **Rate limiter se farak:** rate limiter ghadi dekhta (kitni AAYI), concurrent limiter ginti (kitni abhi CHAL rahi). Lambi request (PDF, report) pe doosra zaroori; dono saath lagte.
-- **Notes ki kahani:** "bank ka gaard: andar 10 bhare to ruko, jitne nikle utne andar".
+- **Notes ki kahani:** "bank ka guard: andar 10 bhare to ruko, jitne nikle utne andar".
 - **Tere notes:**
-  - [Rate limiter: "Main bank ka gaard hoon ... jitne nikle, utne andar"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L399)
+  - [Rate limiter: "Main bank ka guard hoon ... jitne nikle, utne andar"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L399)
 
 <br>
 
