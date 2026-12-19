@@ -4,13 +4,15 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 **Har heading/link click → seedha wahi note ya folder khul jaata.** Har section ke saath **Kya hai** + **Kyu matter karta** likha hai — kholne se pehle hi pata chal jaaye.
 
 ```
-SAFAR (March: khaali folder)  ->  aaj (17-Dec)
+SAFAR (March: khaali folder)  ->  aaj (19-Dec)
   Java + Spring poora · Multithreading 01-14 poora (14 lock toolkit 14-Dec) · LLD 11 · 6 project
   HLD: 25 design (24 + Google Maps), sabka round + API · URL shortener dobara round 13-Dec · har file: Ek nazar -> FR / NFR / Numbers / API -> kadam · 19 foundation · 7 hands-on
        15-Dec: NAAM KI LIST (scene dekh ke naam: cache, circuit breaker, fail-open / closed), har naam pe hand notes ki line ka link
        16-17 Dec: NAAM KI LIST me 15 naam (DLQ, outbox, consistent hashing, quorum, backoff + jitter,
                   presigned URL, fan-out on write, row lock / atomic update, geohash / H3, heartbeat)
-  DSA: 19 pattern + OA ginti · 213 problem + 197 REDO = 410 .cpp · pattern sheet (20 file, 208 sawaal)
+       18-19 Dec: 25 naam (read-your-writes, snowflake, push, ES inverted index, sharding, CDN, Bloom filter,
+                  Saga / 2PC, write-through, sticky session) · rate limiter: Redis gira = faisla (OTP band, baaki khula)
+  DSA: 00 sorting + 19 pattern + OA ginti · 217 problem + 204 REDO = 421 .cpp · pattern sheet (20 file, 211 sawaal)
        13-Dec: har sawaal ke example LeetCode jaise (Input / Output / Kyun), copy dabba clean look
        (COPY PE LIKH / AANKH SE DEKH / CODE KI TARAH CHAL / PATTERN AAYA?), tera pehla example,
        parivaar sirf jab andar ka code same, baaki AKELA apne box me
@@ -20,14 +22,18 @@ SAFAR (March: khaali folder)  ->  aaj (17-Dec)
        17-Dec: 658 K Closest (window ke start pe BS) · 735 Asteroid (stack, reverse) · 907 Sum of Subarray Min
                (histogram ke PS / NS, [2,2] wala barabar ka jaal) · Copy Random REDO_2 · Median REDO_4 (sheet band)
                sheet 06 me NSL / NSR / NSE / PSE naam ka table (videos ke naam = hamare PS / NS)
-  KONE KI LIST (17-Dec): sirf wo naye sawaal jinki trick aage bhi kaam aaye, count badhane ke liye nahi (PROGRESS)
+       18-Dec: REDO Soldiers · Aggressive Cows · Prim · 402 Remove K Digits
+       19-Dec: REDO 907 + 658 + 130 Surrounded + 417 Pacific · 1482 Guldaste (BS on answer, solve int) ·
+               912 MERGE SORT -> naya 00_SORTING (folder + sheet, code me example ke number) ·
+               sheet me 23 purane fisle + RUK dabbe · 01_SHURU me "CODE PHATA / TEST LAAL" dabba
+  PRIORITY (19-Dec): pehle HAR sawaal ka kam se kam EK REDO · phir 10 naye (OA ke hisaab se chhaane) · baaki park (PROGRESS)
   STAR 12 kahani · PR review framework · DB internals
 
 ROZ KA KRAM
-  1. SUBAH DSA: ek REDO (C++), COPY GATE ke saath
+  1. SUBAH DSA: REDO 1-2 (C++), jiska ek bhi REDO nahi wo pehle, COPY GATE ke saath
   2. GRILL 5: ghumavdaar sawaal (kahani me lipta, andar purana pattern) -> pattern bol -> sahi to ek example pe copy pe asli case
   3. HLD: roz 5 NAAM (scene -> naam, NAAM KI LIST)
-  4. NAYE KONE: 1-2 roz, sirf "naya taar" wale (video se seekh -> copy -> code -> sheet)
+  4. NAYE: roz max 1, sirf PRIORITY ke 10 me se (Amazon OA 22-Dec tak naya nahi)
   5. SHAAM: Java / Spring rotation (2-3 file)
   6. RAAT: sheet revision = sirf LAAL BOX (sawaal tabhi kholo jab box se yaad na aaye)
   COPY GATE = code se pehle 3 line: chhota example + haath ka jawab · bada example + jawab · phir pattern
@@ -36,11 +42,11 @@ ROZ KA KRAM
 
 ---
 
-# 1. [DSA](08_DSA) — 19 pattern · 213 problem + 197 REDO = 410 .cpp
+# 1. [DSA](08_DSA) — 00 sorting + 19 pattern · 217 problem + 204 REDO = 421 .cpp
 **Kya:** pattern-wise solved problems (C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya content nahi: REVISE + redo + code, har sawaal pe pehle copy.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 20 file, 208 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (chhoti lines) · Example 1, 2, 3 (Input / Output / Kyun, LeetCode jaisa) · JOD · COPY PEN PEHLE (tera pehla example: COPY PE LIKH -> AANKH SE DEKH -> CODE KI TARAH CHAL -> PATTERN AAYA?, band "Ab milao" + "Pehle kahan fisla tha" = teri purani galti) · CODE (tera code) · dry run band dabbe me. Parivaar ka laal box sirf jahan neeche wala upar ke code ka thoda badla roop; baaki AKELA apne box me. Copy is the king.
-  - **Shuru yahan:** [01 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/01_SHURU.md) (PEHLE YE, "n kitna?" se shuru · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 20 file, 211 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (chhoti lines) · Example 1, 2, 3 (Input / Output / Kyun, LeetCode jaisa) · JOD · COPY PEN PEHLE (tera pehla example: COPY PE LIKH -> AANKH SE DEKH -> CODE KI TARAH CHAL -> PATTERN AAYA?, band "Ab milao" + "Pehle kahan fisla tha" = teri purani galti) · CODE (tera code) · dry run band dabbe me. Parivaar ka laal box sirf jahan neeche wala upar ke code ka thoda badla roop; baaki AKELA apne box me. Copy is the king.
+  - **Shuru yahan:** [01 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/01_SHURU.md) (PEHLE YE, "n kitna?" se shuru · CODE PHATA / TEST LAAL? kram se dekh (19-Dec) · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
   - **Pattern nahi baja / galat baja:** [02 BRUTE](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/02_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna; 6-Dec)
   - **Chhoti tricks:** [03 TRICKS](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/03_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list; 7-Dec) · naya pattern [19 SORT + BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (maximum team size)
   - **OA ke din:** [04 OA syntax](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java)
@@ -51,20 +57,20 @@ ROZ KA KRAM
 | 01 | [TWO_POINTER](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) | [18](08_DSA/01_TWO_POINTER) | 12 | | 10 | [KADANE](08_DSA/00_PATTERN_SHEET/10_KADANE.md) | [8](08_DSA/10_KADANE) | 14 |
 | 02 | [SLIDING_WINDOW](08_DSA/00_PATTERN_SHEET/02_SLIDING_WINDOW.md) | [17](08_DSA/02_SLIDING_WINDOW) | 14 | | 11 | [BIT_MANIPULATION](08_DSA/00_PATTERN_SHEET/11_BIT_MANIPULATION.md) | [2](08_DSA/11_BIT_MANIPULATION) | 2 |
 | 03 | [HASHING](08_DSA/00_PATTERN_SHEET/03_HASHING.md) | [16](08_DSA/03_HASHING) | 20 | | 12 | [TREES](08_DSA/00_PATTERN_SHEET/12_TREES.md) | [18](08_DSA/12_TREES) | 7 |
-| 04 | [PREFIX_SUM](08_DSA/00_PATTERN_SHEET/04_PREFIX_SUM.md) | [7](08_DSA/04_PREFIX_SUM) | 12 | | 13 | [GRAPHS](08_DSA/00_PATTERN_SHEET/13_GRAPHS.md) | [16](08_DSA/13_GRAPHS) | 12 |
+| 04 | [PREFIX_SUM](08_DSA/00_PATTERN_SHEET/04_PREFIX_SUM.md) | [7](08_DSA/04_PREFIX_SUM) | 12 | | 13 | [GRAPHS](08_DSA/00_PATTERN_SHEET/13_GRAPHS.md) | [16](08_DSA/13_GRAPHS) | 15 |
 | 05 | [MATRIX](08_DSA/00_PATTERN_SHEET/05_MATRIX.md) | [5](08_DSA/05_MATRIX) | 7 | | 14 | [HEAP](08_DSA/00_PATTERN_SHEET/14_HEAP.md) | [9](08_DSA/14_HEAP) | 8 |
-| 06 | [STACK](08_DSA/00_PATTERN_SHEET/06_STACK.md) | [17](08_DSA/06_STACK) | 10 | | 15 | [INTERVALS](08_DSA/00_PATTERN_SHEET/15_INTERVALS.md) | [4](08_DSA/15_INTERVALS) | 6 |
-| 07 | [BINARY_SEARCH](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) | [16](08_DSA/07_BINARY_SEARCH) | 14 | | 16 | [BACKTRACKING](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) | [10](08_DSA/16_BACKTRACKING) | 11 |
+| 06 | [STACK](08_DSA/00_PATTERN_SHEET/06_STACK.md) | [18](08_DSA/06_STACK) | 11 | | 15 | [INTERVALS](08_DSA/00_PATTERN_SHEET/15_INTERVALS.md) | [4](08_DSA/15_INTERVALS) | 6 |
+| 07 | [BINARY_SEARCH](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) | [17](08_DSA/07_BINARY_SEARCH) | 17 | | 16 | [BACKTRACKING](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) | [10](08_DSA/16_BACKTRACKING) | 11 |
 | 08 | [LINKED_LIST](08_DSA/00_PATTERN_SHEET/08_LINKED_LIST.md) | [14](08_DSA/08_LINKED_LIST) | 10 | | 17 | [DP](08_DSA/00_PATTERN_SHEET/17_DP.md) | [23](08_DSA/17_DP) | 23 |
 | 09 | [DESIGN](08_DSA/00_PATTERN_SHEET/09_DESIGN.md) | [3](08_DSA/09_DESIGN) | 7 | | 18 | [GREEDY](08_DSA/00_PATTERN_SHEET/18_GREEDY.md) | [7](08_DSA/18_GREEDY) | 8 |
-| | | | | | 19 | [SORT_BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (7-Dec) + OA ginti + brute se pattern (16-Dec, ek folder) | [3](08_DSA/19_BRUTE_SE_PATTERN) | 0 |
+| | | | | | 19 | [SORT_BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (7-Dec) + OA ginti + brute se pattern (16-Dec, ek folder) | [4](08_DSA/19_BRUTE_SE_PATTERN) | 0 |
 
 ---
 
 # 2. [HLD](04_HLD) — tera strong zone · 24/24 design POORA + 25 Google Maps (naya)
 **Kya:** 24 poore design + naya Google Maps (scene-mock se bane, hand notes = sach, main file unse; cross-question usi kadam me) + neev (19 foundations) + hands-on demo. &nbsp; **Kyu:** JP ka pura ek round; tera favourite — yahan sabse confident.
 
-- ★★ **[NAAM KI LIST](04_HLD/00_NAAM_KI_LIST.md)** (15-Dec se, 17-Dec tak 15 naam) — kahani aati hai, ab sirf naam: scene dekh ke muh se seedha naam (cache · circuit breaker · fail-open / closed · idempotency key · load shedding · DLQ · outbox · consistent hashing · quorum · backoff + jitter · presigned URL · fan-out on write · row lock / atomic update · geohash / H3 · heartbeat; roz 5 judte). Har naam pe tere hand notes ki asli line ka link, ek click me wahi line.
+- ★★ **[NAAM KI LIST](04_HLD/00_NAAM_KI_LIST.md)** (15-Dec se, 19-Dec tak 25 naam) — kahani aati hai, ab sirf naam: scene dekh ke muh se seedha naam (cache · circuit breaker · fail-open / closed · idempotency key · load shedding · DLQ · outbox · consistent hashing · quorum · backoff + jitter · presigned URL · fan-out on write · row lock / atomic update · geohash / H3 · heartbeat · read-your-writes · snowflake · push · ES inverted index · sharding · CDN · Bloom filter · Saga / 2PC · write-through · sticky session; roz 5 judte). Har naam pe tere hand notes ki asli line ka link, ek click me wahi line.
 
 - ★★ **MAIN FILE** ([SYSTEM_DESIGNS](04_HLD/SYSTEM_DESIGNS)) — poora design: Ek nazar (box dhaancha + chain) -> FR / NFR / Numbers / API -> kadam (round ke cross-Q apne kadam me "Ek aur jawab"), diagram. **POORA** = FR se ant tak + API.
   - [01 url-shortener](04_HLD/SYSTEM_DESIGNS/01_url_shortener/01_url_shortener.md) — **POORA** (FR se ant tak + API)
