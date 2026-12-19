@@ -71,6 +71,16 @@
 >
 > jahan mid==target pehle hi return ho gaya -> < ya <= farak nahi. galat >/< = off-by-one -> chhota dry-run.
 
+> [!TIP]
+> **Arpan bhai, RUK. LOOP KI SHART update se aati hai (motu bhai, 19-Dec, 658 REDO ke baad):**
+>
+> ```
+> high = mid - 1  aur  low = mid + 1    ->  while (low <= high)
+> high = mid                            ->  while (low < high)
+> ```
+>
+> `high = mid` ke saath `low <= high` = "deadly combination": low = high = 0 pe mid = 0, high phir 0, loop kabhi nahi rukta. Ratna nahi: chhota example (low = high) leke ek round chala, dikh jaayega.
+
 
 
 
@@ -1061,7 +1071,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BS ON ANSWER  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Koko Eating Bananas (LC-875) -> Capacity To Ship Packages Within D Days (LC-1011) -> Split Array Largest Sum (LC-410) -> Aggressive Cows (GFG / SPOJ).**
+> **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Koko Eating Bananas (LC-875) -> Capacity To Ship Packages Within D Days (LC-1011) -> Split Array Largest Sum (LC-410) -> Aggressive Cows (GFG / SPOJ) -> Minimum Number of Days to Make m Bouquets (LC-1482).**
 >
 > Dhaancha (teeno me DITTO same, tera hi code): JAWAB pe BS. Chal gaya to aur CHHOTA dhoondho (left).
 > ```
@@ -1116,6 +1126,20 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >                 lastPos = nums[i];
 >             }
 >             return false;
+>
+>
+> Minimum Number of Days to Make m Bouquets (LC-1482)  <- Koko wala, bas solve GINTI (int) lautata, bool nahi
+>     low = 0,   high = sabse bada din
+>     if (solve(mid) >= m) { ans = mid; high = mid - 1; }
+>     solve:  if (bloomDay[i] <= mid)                (mid din tak khil gaya)
+>                 lagaataar++;
+>             else
+>                 lagaataar = 0;                     (beech me khaali = jod toota)
+>             if (lagaataar == k) {
+>                 guldaste++;
+>                 lagaataar = 0;
+>             }
+>             return guldaste;
 > ```
 >
 > Yaad aaya? Koko me `low = 1` par Ship / Split me `low = sabse bada` kyun? Aur Cows me `high = mid - 1` ki jagah `low = mid + 1` kyun?
@@ -1717,6 +1741,167 @@ int aggressiveCows(vector<int> stalls, int k)
 | LC-1482 m bouquets | d din me m guldaste ban gaye -> zyada din me bhi banenge | min .. max din |
 | LC-2187 min time for trips | t time me trips poori -> zyada time me bhi | 1 .. min * target |
 | LC-1552 magnetic balls | **ULTA:** distance d rakh ke balls aa gayi -> chhoti distance pe bhi aayengi, "max" maanga hai -> HAAN pe BADA try (ans = mid, low = mid + 1) | 1 .. max - min |
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+### ▸ MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS (LC-1482)
+
+**SAWAAL**
+
+Ek line me paudhe lage hain, `bloomDay[i]` = i-th paudha kis DIN khilega. Ek guldasta = k phool jo LAGAATAAR (paas-paas) paudhon pe khile hon. Ek phool ek hi guldaste me. m guldaste banane ke liye kam se kam kitne din rukna padega? Na ban sakein to -1.
+
+**Example 1**
+```
+Input:  bloomDay = [1,10,3,10,2], m = 3, k = 1
+Output: 3
+Kyun:   din 3 tak khile: [x, _, x, _, x]  -> 3 alag phool, k = 1, to 3 guldaste.
+```
+
+**Example 2**
+```
+Input:  bloomDay = [1,10,3,10,2], m = 3, k = 2
+Output: -1
+Kyun:   3 x 2 = 6 phool chahiye, paudhe hi 5 hain.
+```
+
+**Example 3** (17-Dec grill wala)
+```
+Input:  bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3
+Output: 12
+Kyun:   index:  0  1  2  3  4  5  6
+        din 7:  x  x  x  x  _  x  x    ->  [x x x] x _ x x  ->  sirf 1 guldasta
+                bache 3, 5, 6 khile par 3 aur 5 ke beech 4 nahi khila = paas-paas nahi
+        din 12: x  x  x  x  x  x  x    ->  [x x x][x x x] x  ->  2 guldaste
+```
+
+**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+
+<details><summary>Jod dekh (pehle khud soch)</summary>
+
+upar KOKO ka bhai.
+- d din me m guldaste ban gaye, to d + 1 din me banenge? d din me nahi bane, to d - 1 me? Line kis taraf HAAN hai?
+- Koko me solve "haan / na" deta tha. Yahan solve ko kya lautana chahiye: haan / na, ya ek GINTI?
+
+</details>
+
+> [!TIP]
+> **Arpan bhai, RUK. Is sawaal pe 2 jagah phisla tha. Copy pe `[7,7,7,7,12,7,7]`, m = 2, k = 3 likh ke pehle ye khud se poochh:**
+>
+> 1. Din 9 pe kitne phool khile, aur kitne guldaste bane? Khile phool gin ke k se bhaag doge, ya PAAS-PAAS wale ginoge?
+> 2. solve haan / na lautayega ya guldaston ki GINTI? Aur ginti m ke saath `==` se milegi ya `>=` se?
+>
+> Jawab neeche "Pehle kahan fisla tha" me.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> index    :  0  1  2  3  4   5  6
+> bloomDay :  7  7  7  7  12  7  7        m = 2, k = 3
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> din 12 pe sab khile -> [x x x][x x x] x -> 2 guldaste. Din 7 pe 4 ka paudha khaali -> sirf 1.  Jawab 12.
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (mid = DIN. Har paudha: mid tak khila to lagaataar++, nahi to lagaataar = 0; lagaataar == k to guldasta++ aur lagaataar = 0)
+>
+> ```
+> low | high | mid | khile (x / _)           | guldaste | >= m ?  | ab kidhar
+> ----+------+-----+-------------------------+----------+---------+----------
+>  0  |  12  |     |                         |          |         |
+>     |      |     |                         |          |         |
+>     |      |     |                         |          |         |
+>     |      |     |                         |          |         |
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Paudha 4 (din 12) mid = 9 pe nahi khila, to lagaataar wali ginti ka kya hoga?
+> 2. Guldaste m se ZYADA ban gaye to bhi chalega?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> ```
+> low | high | mid | khile (x / _)    | guldaste | >= m ? | ab kidhar
+>  0  |  12  |  6  | _ _ _ _ _ _ _    |    0     |  nahi  | low = 7
+>  7  |  12  |  9  | x x x x _ x x    |    1     |  nahi  | low = 10
+> 10  |  12  | 11  | x x x x _ x x    |    1     |  nahi  | low = 12
+> 12  |  12  | 12  | x x x x x x x    |    2     |  HAAN  | ans = 12, high = 11
+> low 12 > high 11  ->  jawab 12
+> ```
+> - **nahi khila = lagaataar 0:** beech me ek khaali aaya to jod toot gaya.
+> - **`>= m`:** zyada guldaste bane to bhi m to ban hi gaye, HAAN.
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - 17-Dec grill (paudhon ki kahani, `[7,7,7,7,12,7,7]`, m = 2, k = 3): pattern BS on answer sahi pakda, par mid = 9 pe "pehle sort kar lenge" aur saare khile phool gin ke 6 / 3 = 2 bola. Sort NAHI (paas-paas hona hi shart hai), aur ginti LAGAATAAR wali: din 9 pe sirf 1.
+> - 19-Dec pehli baar: solve ko bool banane me der tak atka. Yahan solve GULDASTON KI GINTI (int) lautata hai, phir bahar `solve(mid) >= m`. (motu bhai: "abhi tak sab me bool liye, isme int lena padta hai".)
+>
+> </details>
+
+**CODE**
+```cpp
+int solve(vector<int> &bloomDay, int mid, int k)
+{
+    int bouquetsCount = 0;
+    int consecutiveCount = 0;
+
+    for (int i = 0; i < bloomDay.size(); i++)
+    {
+        if (bloomDay[i] <= mid)
+        {
+            consecutiveCount++;             // mid din tak khil gaya
+        }
+        else
+        {
+            consecutiveCount = 0;           // ★ beech me khaali = jod toota (din 9 pe index 4)
+        }
+
+        if (consecutiveCount == k)
+        {
+            bouquetsCount++;
+            consecutiveCount = 0;           // ek phool ek hi guldaste me
+        }
+    }
+    return bouquetsCount;                   // ★ bool nahi, GINTI (int)
+}
+
+int minDays(vector<int> &bloomDay, int m, int k)
+{
+    int low = 0, high = *max_element(begin(bloomDay), end(bloomDay));
+    int ans = -1;
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;   // mid = DIN
+        if (solve(bloomDay, mid, k) >= m)   // ★ >= m: zyada bane to bhi chalega
+        {
+            ans = mid;
+            high = mid - 1;                 // HAAN -> aur kam din try (Koko jaisa, left)
+        }
+        else
+        {
+            low = mid + 1;
+        }
+    }
+    return ans;                             // koi din kaam na aaya (m * k > n) -> -1
+}
+```
+
+**Milte-julte (mann ho to):** LC-1283 Find the Smallest Divisor Given a Threshold
 
 
 
