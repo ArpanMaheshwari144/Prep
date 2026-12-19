@@ -231,3 +231,14 @@
 - **Notes ki kahani:** "90 TB, ek almari me nahi -> tukde, hash se baanto".
 - **Tere notes:**
   - [URL: "90 TB ... 10 TB ke 9 tukde, hash se baant do, same aaye to usi tukde pe" (sharding)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L247)
+
+---
+
+### CDN (video paas ke server pe, "mall" jaisa)
+
+- **Sawaal (19-Dec):** Kanpur me Netflix ka naya episode US ke server se aa raha, sab India walon ka atak-atak ke chal raha. Video ek baar ban gaya, kabhi badlega nahi. Kya karoge, dabbe ka naam?
+- **Tera jawab:** Money Heist ek baar shoot ho gaya, Netflix baar-baar reshoot nahi karta; aisi na badalne wali cheez ek dabbe me rakh lo. Jaise Nike Jordan ke joote dekhne log factory (Singapore / US) nahi jaate, paas ke MALL me jaate. Netflix bhi kehta: tum humare paas mat aao, hum wahi cheez tumhare paas bhej dete.
+- **Iska naam:** CDN (Content Delivery Network). Paas wala mall = EDGE server (user ke shehar ke paas copy); factory = ORIGIN (S3 jaisa, asli video). Na badalne wali cheez (video, photo, JS) hi CDN pe, kyunki badalti cheez ki copy purani ho jaati.
+- **Notes ki kahani:** "Money Heist pen drive me, sabko baant raha" + aaj "Nike factory nahi, paas ka mall".
+- **Tere notes:**
+  - [Netflix: "video ban gaya, ab update nahi hogi, isliye apne paas rakh sakte" (CDN dabba)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/18_netflix/NETFLIX_HAND_NOTES.md?plain=1#L136)
