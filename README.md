@@ -47,6 +47,7 @@ ROZ KA KRAM
 
 | # | Pattern (sheet) | Problems (code) | REDO | | # | Pattern (sheet) | Problems (code) | REDO |
 |---|---------|----------|------|---|---|---------|----------|------|
+| 00 | [SORTING](08_DSA/00_PATTERN_SHEET/00_SORTING.md) (19-Dec, merge sort) | [1](08_DSA/00_SORTING) | 0 | | | | | |
 | 01 | [TWO_POINTER](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) | [18](08_DSA/01_TWO_POINTER) | 12 | | 10 | [KADANE](08_DSA/00_PATTERN_SHEET/10_KADANE.md) | [8](08_DSA/10_KADANE) | 14 |
 | 02 | [SLIDING_WINDOW](08_DSA/00_PATTERN_SHEET/02_SLIDING_WINDOW.md) | [17](08_DSA/02_SLIDING_WINDOW) | 14 | | 11 | [BIT_MANIPULATION](08_DSA/00_PATTERN_SHEET/11_BIT_MANIPULATION.md) | [2](08_DSA/11_BIT_MANIPULATION) | 2 |
 | 03 | [HASHING](08_DSA/00_PATTERN_SHEET/03_HASHING.md) | [16](08_DSA/03_HASHING) | 20 | | 12 | [TREES](08_DSA/00_PATTERN_SHEET/12_TREES.md) | [18](08_DSA/12_TREES) | 7 |
