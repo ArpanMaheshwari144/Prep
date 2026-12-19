@@ -247,6 +247,12 @@ Aur suspicious kaun, ye dekhna rate limiter ka kaam hi nahi; rate limiter ne apn
 
 *Technical me:* had ke andar wala jaata, sirf shaq wala rukta.
 
+**▸ Ek aur jawab (Arpan, 19-Dec): ye FAISLA hai, company ka**
+
+**Arpan:** Redis poora gira = extreme case. Rate limiter akela nahi hota: AWS / gateway ki apni had, server khud bhi ginti rakhta, aur bhi bahut cheezein. Isliye aam taur pe khula hi rakhna padega (fail-open), jaane do sabko. Par ye faisle ki baat hai, company ke taur pe hum kya sochte: jis cheez ka misuse ho sakta (OTP, payment), jis pe had zaroori thi, aur hamara limiter kaam nahi kar raha, use rokna hi padega, uska nuksaan hum afford nahi kar sakte. Jo cheez vulnerable nahi (feed kholna, app me kuch bhi dekhna), use jaane do, usse lena-dena nahi.
+
+*Technical me:* fail-open vs fail-closed = per-endpoint faisla: vulnerable endpoint (OTP, payment) = fail-closed jab koi had bachi hi na ho; baaki = fail-open. Upar wala "dono khule + bouncer 5-5" tab, jab gateway ki local ginti chal rahi ho.
+
 
 ████████████████████████████████████████████████
 
