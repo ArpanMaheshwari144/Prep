@@ -14,9 +14,9 @@
 // ============================================================
 // SURROUNDED REGIONS   (LC-130 — REDO_1, khaali page)
 // ============================================================
-// m x n board diya, har khaane me 'X' ya 'O'.
+// n x m grid `mat` diya (n row, m column), har cell me 'X' ya 'O'.
 // Jo 'O' (ya 'O' ka jhund, upar / neeche / left / right se juda) chaaron taraf se 'X' se
-// GHIRA hai, use 'X' bana do. Board ko wahin badlo (in-place), kuch lautana nahi.
+// GHIRA hai, use 'X' bana do. mat ko wahin badlo (in-place), kuch lautana nahi.
 //
 //   X X X X         X X X X
 //   X O O X   ->    X X X X
@@ -40,7 +40,11 @@ using namespace std;
 
 void solve(vector<vector<char>> &board)
 {
+    vector<vector<int>> dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
+    vector<vector<int>> vis(n, vector<int>(m, 0));
+
     
+
 }
 
 int passed = 0, total = 0;
