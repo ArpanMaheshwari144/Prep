@@ -275,3 +275,14 @@
 - **Notes ki kahani:** "score badla to chhotu turant jaake parchi pe naya score likh de, umar ke bharose nahi".
 - **Tere notes:**
   - [Cache: "Score har ball badalta ... chhotu turant jaake parchi pe naya score likh de"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/10_distributed_cache/CACHE_HAND_NOTES.md?plain=1#L252)
+
+---
+
+### STICKY SESSION (same user hamesha same server pe)
+
+- **Sawaal (19-Dec):** account me 500, ek second me Netflix 400 + UPI 300, LB ne alag server pe bheje. "Dono ek hi server pe bhej do" = naam? Chalega?
+- **Tera jawab:** same user ko same line me bhejo, jaise ladies hamesha ladies wali line me. Phir khud pakda: ek server pe bhi do thread ek saath 500 padhenge, isliye asli ilaaj wahi purana: select + update EK saath (atomic). Sticky sirf alag server wali baat hatata, dikkat nahi.
+- **Iska naam:** STICKY SESSION (LB same user ko hamesha usi server pe bheje). Paise ki double-katai pe kaam NAHI: ek server pe bhi do thread; ilaaj = ROW LOCK / ATOMIC UPDATE (upar list me), jo alag server pe bhi chalta. Sticky ka asli kaam: server ki memory me padi cheez (login session) tak wahi user pahunche.
+- **Notes ki kahani:** "Netflix + UPI alag server pe -> sticky nahi; lock lagao, ek-ek karke".
+- **Tere notes:**
+  - [Banking: "Sticky bhi kar sakte ... par chhodo ... ek second me wahan bhi dono aa sakti. Lock lagao aur kaato"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/13_banking_system/BANKING_HAND_NOTES.md?plain=1#L225)
