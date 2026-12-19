@@ -1136,6 +1136,11 @@ Kyun:    do alag group, dono boundary se jude:
 >
 > </details>
 
+> [!TIP]
+> **Arpan bhai, RUK. Ye tune khud pakda (19-Dec, REDO_1 10/10):** "Boundary se shuru karo. Jo boundary se connected hai, wo kabhi surrounded ho hi nahi sakta, kyunki ek taraf se bahar khula hai. To boundary se DFS chala ke sabko visited kar do. Jo visited ho gaye, wo hamare nahi, wo convert hone ke nahi. Isliye aakhri for loop me `!vis` likha tha."
+>
+> Ratta nahi, pattern hai: kuch "andar band" dhoondhna ho to andar se mat dhoondho, KINARE se ulta chalo. Pacific Atlantic bhi yahi (neeche).
+
 **CODE**
 ```cpp
 void dfs(int row, int col, vector<vector<int>> &vis, vector<vector<char>> &mat, vector<vector<int>> &dirs)
