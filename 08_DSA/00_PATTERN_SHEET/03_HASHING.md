@@ -1094,6 +1094,8 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > `[3,6]` pe dono ka rem 0, par map me 0 ki entry bani hi nahi thi. Rem 0 ka partner bhi 0. Aur pairs me `mp[0]` pehle se mat bharo (wo subarray sum wala hai).
 >
+> - 13-Sep grill (K-diff pairs, [3,1,4,1,5], k = 2): "prefix + hashing" bola. Prefix sirf SUBARRAY ke liye; yahan JODI = 2 alag element, bas hashset me har num ke liye num + k dhoondho.
+>
 > </details>
 
 > [!IMPORTANT]

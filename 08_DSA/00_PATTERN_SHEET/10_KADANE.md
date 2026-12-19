@@ -267,6 +267,8 @@ Kyun:   sab negative. Jitne zyada lo utna ghatega, to sabse bada akela number -1
 >
 > `sum < 0` reset pehle, max baad (all-negative pe 0) · `maxSum = 0` (`[-1]` pe 0)
 >
+> - 29-Sep grill (dukaan ka roz ka nafa-nuksaan [-2,1,-3,4,-1,2,1,-5,4], lagaatar dino ka sabse bada jod): "prefix hashing" bola. Sum EXACTLY k = prefix + hashmap; SABSE BADA jod = Kadane.
+>
 > </details>
 
 **CODE**

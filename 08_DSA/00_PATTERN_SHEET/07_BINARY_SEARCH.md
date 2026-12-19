@@ -1449,6 +1449,14 @@ upar SHIP ka bhai.
 
 </details>
 
+> [!TIP]
+> **Arpan bhai, RUK. Is sawaal pe 4 baar alag-alag pattern pe gaya (Kadane, subset DP, SW, aur low = sabse chhota).**
+>
+> 1. Tukde LAGAATAAR hain ya kahin se bhi chun sakte ho?
+> 2. Maanga kya hai: sabse bada hissa CHHOTA karna? To jawab ki range kya hai, aur low kabhi sabse bade element se chhota ho sakta hai?
+>
+> Jawab neeche "Pehle kahan fisla tha" me.
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1501,6 +1509,7 @@ upar SHIP ka bhai.
 > Grill me "lagaataar tukde" padh ke SW bol diya. Asli chaabi: sabse bade tukde ko CHHOTA karna (max ko minimize) = BS on answer.
 >
 > - 19-Dec grill (series ke episode `[10, 20, 30, 40]`, 2 dost -> 60): pattern turant pakda, par `low = 10` (sabse chhota) bol diya. 40 wala episode kisi ko poora dekhna hi hai, jawab kabhi 40 se kam nahi = `low = max` (40), `high = sum` (100). Jawab ki list (60, 70, 90) me 10 aata hi nahi.
+> - 8-Sep grill (kitaabein k students me baanto): Kadane bola. 17-Oct grill (library pages [10,20,30,40], k = 2 -> 60): pehle "subset sum DP", phir SW. Kitaabein LAGAATAAR milti hain (subset nahi), aur maanga "sabse bada hissa jitna ho sake CHHOTA" = max ko minimize = BS on answer.
 >
 > </details>
 

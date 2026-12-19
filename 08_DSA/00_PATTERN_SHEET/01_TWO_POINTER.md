@@ -2479,6 +2479,8 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 >
 > Pehle recursion ki khushboo aayi; substring lagaatar hai, skip nahi, to choice nahi. Phir tera nikala: odd length ka ek mid, even ke do mid (`"abba"` me `bb` centre).
 >
+> - 18-Sep grill (LC-5 Longest Palindromic Substring, "babad" -> "bab"): "SW + anagram" bola. Palindrome window badhne pe kabhi banta kabhi tootta, chhota kab karna koi niyam nahi = SW nahi. Beech se dono taraf phailo (isi sawaal ka engine).
+>
 > </details>
 
 > [!IMPORTANT]
