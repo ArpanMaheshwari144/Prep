@@ -396,7 +396,7 @@ Phir bhi zyada dikkat hui to sabse baad me Redis tod do: product page ka Redis a
 
 **▸ Arpan ka jawab**
 
-Main bank ka guard hoon. 5-5 karke andar bhejta rahun aur andar bheed lag gayi, to 5-5 bhejne ka fayda kya hua? Kuch nahi. Gaard ko dekhna hai ki andar abhi kitne hain. Andar 10 ho gaye to sab ruko. 10 me se 2-3 kaam karke nikle, to agle 2-3 andar jaao; 3-4 nikle, to agle 3-4. Aaram se, dheere-dheere: jitne nikle, utne andar.
+Main bank ka guard hoon. 5-5 karke andar bhejta rahun aur andar bheed lag gayi, to 5-5 bhejne ka fayda kya hua? Kuch nahi. Guard ko dekhna hai ki andar abhi kitne hain. Andar 10 ho gaye to sab ruko. 10 me se 2-3 kaam karke nikle, to agle 2-3 andar jaao; 3-4 nikle, to agle 3-4. Aaram se, dheere-dheere: jitne nikle, utne andar.
 
 *Technical me:* "andar kitne, jitne nikle utne andar" = concurrent limiter (ek bande ki ek waqt pe kitni request chal rahi, uski had; request khatam hui tabhi jagah khaali). Kadam 1 / 3 wala bouncer ghadi dekhta (kitni AAYI), ye guard ginti dekhta (kitni abhi CHAL rahi); dono saath lagte. Had bhari to 429.
 
