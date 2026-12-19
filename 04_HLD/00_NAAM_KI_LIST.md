@@ -264,3 +264,14 @@
 - **Notes ki kahani:** "wallet se kata, ICICI ne FAILED bola -> sab ulta" + "slow dost se mera paper chhoota (2PC nahi)".
 - **Tere notes:**
   - [Payment: "Alag-alag server hain to saga hi hamare paas hai"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L319)
+
+---
+
+### WRITE-THROUGH (badla to turant parchi pe bhi)
+
+- **Sawaal (19-Dec):** cricket app, live score ki patti, har ball badle. Lakhon log Redis (parchi) se padhte. Score badla par parchi pe purana, log 2 ball purana dekh rahe. Kya karoge, naam?
+- **Tera jawab:** cache rakhna majboori, warna 2 crore log har ball DB pe aur system century se pehle bye-bye. TTL laga do (10-30 sec), par match me 3-4 sec me cheez badalti, chhakka laga to TTL ke bharose purana dikhega. Isliye kuch badla to turant DB se sahi value utha ke Redis me rakh do; match critical ho to ek job jo cache aur DB hamesha saath update rakhe: chhakka laga, cache update.
+- **Iska naam:** WRITE-THROUGH (update on write): score DB me likhte hi parchi pe bhi naya likho, TTL ke bharose nahi. TTL = sirf backup / kam badalne wali cheez (profile).
+- **Notes ki kahani:** "score badla to chhotu turant jaake parchi pe naya score likh de, umar ke bharose nahi".
+- **Tere notes:**
+  - [Cache: "Score har ball badalta ... chhotu turant jaake parchi pe naya score likh de"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/10_distributed_cache/CACHE_HAND_NOTES.md?plain=1#L252)
