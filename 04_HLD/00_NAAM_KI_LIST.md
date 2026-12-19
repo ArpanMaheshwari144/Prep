@@ -41,7 +41,7 @@
 - **Iska naam:** FAIL-OPEN = request jaane do (feed, signup). FAIL-CLOSED = request roko (OTP, payment, scan se pehle download).
 - **Notes ki kahani:** club ka bodyguard: VIP ko mat roko, aira-gaira ko roko. Redis gira to har gateway apni kachchi ginti se had lagaye (had / N).
 - **Tere notes:**
-  - [Rate limiter: "guard ka Redis gira, dono khule, bouncer 5-5"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L235)
+  - [Rate limiter: "bouncer ki diary (Redis) giri, dono khule, bouncer 5-5"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L235)
   - [URL: "copy bhi giri to fail open, sab DB se"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L175)
   - [File upload: "CLEAN tak download nahi" = fail-closed](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/07_file_upload_validate_system/FILE_UPLOAD_HAND_NOTES.md?plain=1#L345)
 
@@ -73,10 +73,10 @@
 
 ### CONCURRENT LIMITER (ek waqt pe kitni chal rahi, ghadi nahi)
 
-- **Sawaal (19-Dec):** "order history PDF" 10 second leti, tab tak server ka ek thread pakde. Had hai 1 second me 5, Ravi har second theek 5 bhejta. 10 second baad server pe 50 PDF chal rahi, saari Ravi ki, baaki ka login atka. Gate ka limiter chup, had todi hi nahi. Kya karoge, naam?
+- **Sawaal (19-Dec):** "order history PDF" 10 second leti, tab tak server ka ek thread pakde. Had hai 1 second me 5, Ravi har second theek 5 bhejta. 10 second baad server pe 50 PDF chal rahi, saari Ravi ki, baaki ka login atka. Gate ka bouncer chup, had todi hi nahi. Kya karoge, naam?
 - **Tera jawab:** bank ka guard. 5-5 bhejta rahun aur andar bheed lag gayi to fayda kya? Andar 10 ho gaye to sab ruko; 2-3 nikle to agle 2-3 andar, 3-4 nikle to agle 3-4. Jitne nikle, utne andar.
 - **Iska naam:** CONCURRENT LIMITER. Bank ka guard ghadi nahi dekhta, ginti dekhta ki abhi andar kitne. Request khatam hui tabhi agli andar.
-- **Rate limiter se farak:** gate ka rate limiter (kadam 5-6) ghadi dekhta (kitni AAYI), concurrent limiter ginti (kitni abhi CHAL rahi). Lambi request (PDF, report) pe doosra zaroori; dono saath lagte.
+- **Rate limiter se farak:** gate ka bouncer (rate limiter) ghadi dekhta (kitni AAYI), concurrent limiter ginti (kitni abhi CHAL rahi). Lambi request (PDF, report) pe doosra zaroori; dono saath lagte.
 - **Notes ki kahani:** "bank ka guard: andar 10 bhare to ruko, jitne nikle utne andar".
 - **Tere notes:**
   - [Rate limiter: "Main bank ka guard hoon ... jitne nikle, utne andar"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L399)

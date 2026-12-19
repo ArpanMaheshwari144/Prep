@@ -31,7 +31,7 @@ retry   server dheema hua, sabne dobara bheja, load 3 guna, theek us waqt jab do
           hal: backoff + jitter (thoda ruk ke, sab alag-alag waqt pe)           -> notification kadam 5c
 queue   worker 10 min band, wapas aaya to jama dher poori raftaar se DB pe de maara
           hal: wapas aane pe raftaar dheere-dheere badhao                       -> 07 MQ "backlog ka ulta spike"
-limiter guard ka Redis gira, khula chhoda to rokne wala hi gayab
+limiter ke bouncer ki diary (Redis) giri, khula chhoda to rokne wala hi gayab
           hal: dono khule, har gateway apni memory se 5-5                       -> rate limiter kadam 6
 ```
 
@@ -60,7 +60,7 @@ baith jaata aur sab ruk jaata. Ilaaj: har bahar ki call pe timeout.
 |---|---|---|
 | Cache / Redis | 10. Counter pe kitaab nahi mili: teen tarah ki bheed (cache miss) | [04_caching.md](04_caching.md) |
 | Queue / Kafka | Queue sahi jagah lagi, chal bhi rahi, aur usi ne system gira diya | [07_message_queues.md](07_message_queues.md) |
-| Rate limiter | kadam 6: guard ka Redis gira | [RATE_LIMITER_HAND_NOTES.md](../SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md) |
+| Rate limiter | kadam 6: bouncer ki diary (Redis) giri | [RATE_LIMITER_HAND_NOTES.md](../SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md) |
 | CAP / consistency | CHHE TARIKE JINSE CONSISTENCY KI CHOICE KHUD SYSTEM TODTI HAI | [08_cap_theorem.md](08_cap_theorem.md) |
 | SPOF / copy | CHHE TARIKE JINSE REDUNDANCY KHUD FAIL HOTI HAI | [11_reliability_spof_cloud.md](11_reliability_spof_cloud.md) |
 | Load balancer | health check, retry (poori file) | [03_load_balancing.md](03_load_balancing.md) |

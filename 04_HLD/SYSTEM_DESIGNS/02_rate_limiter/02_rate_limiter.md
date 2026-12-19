@@ -48,8 +48,8 @@ saath me: check + token nikaalna EK saath (Lua script) · had paar -> 429 + "itn
  4   20 request ek saath, "tokens = 1"     ->  check + nikaalna ek baari me (Lua script, atomic)
  4b  Lua hi dheemi / atki                  ->  script chhoti, loop nahi; zyada bheed to Redis cluster (shard)
  4c  +1 hua, umar lagane se pehle gira     ->  +1 aur umar ek saath ya kuch nahi (INCR + EXPIRE ek Lua me)
- 5   guard andar kamre me, 1000 ghus gaye  ->  guard gate pe, server se pehle (API gateway)
- 6   guard ka Redis gira                   ->  replica; sab gira to dono khule, bouncer 5-5 (fail-open + local had / N)
+ 5   bouncer kamre me, 1000 ghus gaye      ->  bouncer gate pe, server se pehle (API gateway)
+ 6   bouncer ki diary (Redis) giri         ->  replica; sab gira to dono khule, bouncer 5-5 (fail-open + local had / N)
  6b  OTP band = bank transfer atka         ->  sirf shaq wale ka band (2-3 sec me 5); kaun suspicious = alag hissa
  7   script 429 khaati, phir bhi maarti    ->  baar-baar tode to ban list / WAF, gate pe bina gine wapas
  7b  pattern pakadna kaise                 ->  Kafka se pattern (kitni baar, kaunse endpoint); IP ban kuch der ka (TTL)
@@ -266,7 +266,7 @@ flowchart TB
     style EB fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 5. Guard andar kamre me baitha (guard ko gate pe bithao)
+## 5. Bouncer andar kamre me baitha (bouncer ko gate pe bithao)
 
 Limiter OTP Service ke andar tha. Script ki 1000 request LB se, beech ke server se hote hue OTP Service tak pahunchti, wahan mana.
 SMS nahi gaya, par raaste ke saare server bojh utha rahe. Mere ghar me ek security guard hai jo kehta 10,000 log andar
@@ -280,7 +280,7 @@ app tak pahunchti hi nahi, aur har service ko apna limiter nahi likhna).
 flowchart TB
     U["Script ki 1000 request"]:::bad
     subgraph GT["MAIN GATE"]
-        G(["Guard yahan bitha do<br/>(API Gateway + limiter)"]):::pill
+        G(["Bouncer yahan bitha do<br/>(API Gateway + limiter)"]):::pill
     end
     subgraph GH["GHAR KE ANDAR"]
         O["Kamre (OTP Service):<br/>koi ghus hi na paaye"]:::good
@@ -296,9 +296,9 @@ flowchart TB
     style GH fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 6. Guard ka Redis gira (dono khule, bouncer 5-5 karke bheje)
+## 6. Bouncer ki diary (Redis) giri (dono khule, bouncer 5-5 karke bheje)
 
-Gate ka guard ginti Redis se dekhta, aur Redis gir gaya. Pehle to Redis ki copy (replica) hai, wo sambhal legi. Worst case
+Gate ka bouncer har request ginta hai aur ginti apni diary (Redis) me likhta hai. Wo diary hi gir gayi. Pehle to Redis ki copy (replica) hai, wo sambhal legi. Worst case
 sab gira. Ab ya sabko jaane do ya sabko roko? Redis gira hai, API gateway (bouncer) thodi gira. OTP band nahi kar sakte:
 kisi ka zaroori bank transfer ho raha, OTP nahi aaya to wo kya karega, rate limiter ka kaam ye nahi. Feed band karna bhi
 galat, koi zaroori reel upload kar raha ho. To dono khule rakho, aur bahar khade bouncer ko bol do "ek saath 1000 andar mat
@@ -316,8 +316,8 @@ kaun ye system ka alag hissa dekhe.
 
 ```mermaid
 flowchart TB
-    R[("Guard ka Redis gira<br/>(pehle replica sambhale)")]:::bad
-    G["Gate ka guard (API gateway):<br/>khud nahi gira"]:::card
+    R[("Bouncer ki diary (Redis) giri<br/>(pehle replica sambhale)")]:::bad
+    G["Gate ka bouncer (API gateway):<br/>khud nahi gira"]:::card
     subgraph KA["DONO KHULE, PAR HAD KE SAATH"]
         F(["Feed: chalu"]):::good
         C(["OTP: chalu<br/>(bank transfer na atke)"]):::good
@@ -537,15 +537,15 @@ flowchart TB
 
 ## 12. PDF 10 second ki, had me phir bhi server bhara (bank ka guard: andar kitne)
 
-Isi dukaan me "order history PDF" ka button. Ek PDF banne me 10 second lagte, tab tak server ka ek thread pakda rehta.
-Had hai: ek banda 1 second me 5. Ravi ka script har second theek 5 bhejta, had ke andar; 10 second baad server pe 50 PDF
-ek saath chal rahi, saari Ravi ki, thread khatam, baaki logon ka login bhi atak gaya. Gate ka limiter chup, kyunki had todi hi
-nahi. Bank ka guard: 5-5 bhejta rahun aur andar bheed lag gayi to fayda kya? Guard dekhe andar abhi kitne hain. Andar 10
+Gate ka bouncer ka niyam: ek banda 1 second me 5 se zyada nahi. Isi dukaan me "order history PDF" ka button. Ek PDF banne
+me 10 second lagte, tab tak server ka ek thread pakda rehta. Ravi ka script har second theek 5 bhejta; bouncer ginta "5, had
+ke andar, jaane do". 10 second baad andar server pe 50 PDF ek saath chal rahi, saari Ravi ki, thread khatam, baaki logon ka
+login bhi atak gaya. Bouncer chup, kyunki wo sirf ginta kitni AAYI; andar kitni CHAL rahi, ye uska kaam hi nahi. Bank ka guard: 5-5 bhejta rahun aur andar bheed lag gayi to fayda kya? Guard dekhe andar abhi kitne hain. Andar 10
 ho gaye to sab ruko; 2-3 kaam karke nikle to agle 2-3 andar, 3-4 nikle to agle 3-4. Jitne nikle, utne andar.
 
 **Asli naam:** andar kitne, jitne nikle utne andar = concurrent limiter (ek bande ki ek waqt pe chalti request ki had;
-request khatam hui tabhi jagah khaali) · kadam 5-6 wala gate ka limiter ghadi dekhta (kitni AAYI), ye bank ka guard ginti (kitni abhi
-CHAL rahi); dono saath · had bhari to 429.
+request khatam hui tabhi jagah khaali) · gate ka bouncer ginta kitni AAYI (ghadi se), bank ka guard dekhta abhi andar kitni
+CHAL rahi; dono saath khade hote · had bhari to 429.
 
 ```mermaid
 flowchart TB

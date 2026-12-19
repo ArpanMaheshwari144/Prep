@@ -48,8 +48,8 @@ saath me: check + token nikaalna EK saath (Lua script) · had paar -> 429 + "itn
  4   20 request ek saath, "tokens = 1"     ->  check + nikaalna ek baari me (Lua script, atomic)
  4b  Lua hi dheemi / atki                  ->  script chhoti, loop nahi; zyada bheed to Redis cluster (shard)
  4c  +1 hua, umar lagane se pehle gira     ->  +1 aur umar ek saath ya kuch nahi (INCR + EXPIRE ek Lua me)
- 5   guard andar kamre me, 1000 ghus gaye  ->  guard gate pe, server se pehle (API gateway)
- 6   guard ka Redis gira                   ->  replica; sab gira to dono khule, bouncer 5-5 (fail-open + local had / N)
+ 5   bouncer kamre me, 1000 ghus gaye      ->  bouncer gate pe, server se pehle (API gateway)
+ 6   bouncer ki diary (Redis) giri         ->  replica; sab gira to dono khule, bouncer 5-5 (fail-open + local had / N)
  6b  OTP band = bank transfer atka         ->  sirf shaq wale ka band (2-3 sec me 5); kaun suspicious = alag hissa
  7   script 429 khaati, phir bhi maarti    ->  baar-baar tode to ban list / WAF, gate pe bina gine wapas
  7b  pattern pakadna kaise                 ->  Kafka se pattern (kitni baar, kaunse endpoint); IP ban kuch der ka (TTL)
@@ -222,7 +222,7 @@ Mere ghar me ek security guard hai, wo kehta 10,000 log andar nahi aa sakte. Par
 
 ████████████████████████████████████████████████
 
-**6. Gate ka guard ginti Redis se dekhta, Redis gira. Ya sabko jaane de ya sabko rok de. OTP button ke liye kya, home page (feed) ke liye kya?**
+**6. Gate ka bouncer har request ginta hai aur ginti apni diary (Redis) me likhta hai. Wo diary hi gir gayi. Ya sabko jaane de ya sabko rok de. OTP button ke liye kya, home page (feed) ke liye kya?**
 
 **▸ Arpan ka jawab**
 
@@ -392,13 +392,13 @@ Phir bhi zyada dikkat hui to sabse baad me Redis tod do: product page ka Redis a
 
 ████████████████████████████████████████████████
 
-**12. Isi dukaan me "order history PDF" ka button. Ek PDF banne me 10 second lagte, tab tak server ka ek thread pakda rehta. Had hai: ek banda 1 second me 5 request. Ravi ka script har second theek 5 bhejta, had ke andar. 10 second baad server pe 50 PDF ek saath chal rahi, saari Ravi ki; thread khatam, baaki logon ka login bhi atak gaya. Gate ka limiter chup, kyunki Ravi ne had todi hi nahi.**
+**12. Gate ka bouncer ka niyam: ek banda 1 second me 5 request se zyada nahi. Isi dukaan me "order history PDF" ka button. Ek PDF banne me 10 second lagte, tab tak server ka ek thread pakda rehta. Ravi ka script har second theek 5 bhejta; bouncer ginta "5, had ke andar, jaane do". 10 second baad andar server pe 50 PDF ek saath chal rahi, saari Ravi ki; thread khatam, baaki logon ka login bhi atak gaya. Bouncer chup, kyunki wo sirf ginta hai kitni AAYI; andar kitni CHAL rahi, ye uska kaam hi nahi.**
 
 **▸ Arpan ka jawab**
 
 Main bank ka guard hoon. 5-5 karke andar bhejta rahun aur andar bheed lag gayi, to 5-5 bhejne ka fayda kya hua? Kuch nahi. Guard ko dekhna hai ki andar abhi kitne hain. Andar 10 ho gaye to sab ruko. 10 me se 2-3 kaam karke nikle, to agle 2-3 andar jaao; 3-4 nikle, to agle 3-4. Aaram se, dheere-dheere: jitne nikle, utne andar.
 
-*Technical me:* "andar kitne, jitne nikle utne andar" = concurrent limiter (ek bande ki ek waqt pe kitni request chal rahi, uski had; request khatam hui tabhi jagah khaali). Kadam 5-6 wala gate ka limiter ghadi dekhta (kitni AAYI), ye bank ka guard ginti dekhta (kitni abhi CHAL rahi); dono saath lagte. Had bhari to 429.
+*Technical me:* "andar kitne, jitne nikle utne andar" = concurrent limiter (ek bande ki ek waqt pe kitni request chal rahi, uski had; request khatam hui tabhi jagah khaali). Gate ka bouncer ginta kitni AAYI (ghadi se); bank ka guard dekhta abhi andar kitni CHAL rahi (ek nikli tabhi agli andar). Dono saath khade hote. Had bhari to 429.
 
 &nbsp;
 
