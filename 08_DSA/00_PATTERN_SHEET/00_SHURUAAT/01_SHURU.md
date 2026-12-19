@@ -30,6 +30,30 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 ```
 > Detail neeche: DECISION (input + signal table) · EDGE kyun fisalta · NAAM-SE-CONFUSE (A-E) · phir 18 pattern.
 
+## ★ CODE PHATA / TEST LAAL? GHABRA MAT, YE KRAM SE DEKH (19-Dec)
+```
+0. Laal test dushman nahi, nakshaa hai: "got" aur "expected" padh, farak kahan hai.
+   Sabse CHHOTA fail test utha, copy pe chala. Bada test baad me.
+
+1. Har if / while zor se padh: "aur" bol raha ya "ya"?
+   (19-Dec Pacific: && likha, chahiye tha || -> recursion kabhi nahi ruki)
+
+2. Loop ki shart aur update ki jodi:
+   high = mid      ->  while (low < high)
+   high = mid - 1  ->  while (low <= high)
+   (19-Dec 658: low <= high + high = mid -> loop atka)
+
+3. Index kahan se gin raha: i, low + i, ya mid + k?
+   (19-Dec 658: arr[i] ki jagah ulta pulta index)
+
+4. vis kab lag raha: push pe ya pop pe?
+   (18-Dec Prim: vis[0] = true pehle hi -> jawab 0)
+
+5. < ya <=, n ya n + 1, -1 ya 0: kinare wali line pe ruk ke socho.
+
+Yaad: galti ek shabd ki hoti hai, dimaag ki nahi. Dhoondh li = library me ek aur cheez.
+```
+
 ## ★ BRUTE KAB / KAISE -> ab alag file [02_BRUTE](02_BRUTE.md) (pehchaan, 3 khaane, andar kya dekhna, lipta sawaal kholna)
 ## ★ TRICKS -> alag file [03_TRICKS](03_TRICKS.md) (bound ki ungli table · "pehle khatam / baad shuru" = X ka number ulti list me) · naya pattern [19 SORT + BOUND](../19_SORT_BOUND.md) (maximum team size)
 
