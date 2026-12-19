@@ -561,6 +561,8 @@ upar CYCLE II ka bhai, bas list nahi array.
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **TEER KA CHAKKAR:** values 1..n + n+1 slot -> koi value 2 baar point -> loop; cycle ki ENTRY = duplicate
 > [1,3,4,2,2]: 0->1->3->2->4->2->4... (loop 2, 4; entry 2 = dup)
@@ -992,7 +994,9 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 > Merge Two Sorted Lists (LC-21)
 > Node *dummy = new Node(0);                         (nakli head)
 > Node *tail = dummy;
-> chhota wala  ->  tail->next = a;   a = a->next;   tail = tail->next;
+> chhota wala  ->  tail->next = a;
+>                  a = a->next;
+>                  tail = tail->next;
 > bache hue jodo, phir  return dummy->next;
 > ```
 
@@ -1284,7 +1288,8 @@ Node *addTwoNumbers(Node *a, Node *b) {
 > second->next = first;
 > first->next = temp;
 > prev->next = second;
-> prev = first;   first = temp;                      (agli jodi)
+> prev = first;
+> first = temp;                                      (agli jodi)
 > ```
 > Copy pe likh: `dummy -> 1 -> 2 -> 3 -> 4`. Prev, first, second, temp ke teer kheench.
 

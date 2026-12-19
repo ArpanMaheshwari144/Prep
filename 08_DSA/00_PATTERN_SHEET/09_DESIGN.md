@@ -50,7 +50,8 @@
 > Design HashMap (LC-706)
 >     put:     dabba khaali  ->  buckets[index] = node;
 >              warna chain pe chalo:
->                  key mili      ->  curr->value = val;   return;     (purana badlo)
+>                  key mili      ->  curr->value = val;               (purana badlo)
+>                                    return;
 >                  aakhri node   ->  curr->next = node;               (naya peeche jodo)
 >
 >     get:     chain pe chalo, key mili  ->  return curr->value;   warna -1
@@ -70,7 +71,7 @@
 >
 > Copy pe likh: dabba 3 me `a -> b -> c`. Pehle `a` hatao, phir `b`. Dono baar kaunsi line chali, aur `buckets[3]` kahan pe aaya?
 
-### ▸ DESIGN HASHMAP (LLD)
+### ▸ DESIGN HASHMAP (LC-706)
 
 **SAWAAL**
 
@@ -263,7 +264,7 @@ public:
 
 <br>
 
-### ▸ DESIGN HASHSET (LLD)
+### ▸ DESIGN HASHSET (LC-705)
 
 **SAWAAL**
 

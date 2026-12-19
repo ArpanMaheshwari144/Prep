@@ -751,6 +751,7 @@ int maxSubarraySumCircular(vector<int> &nums) {
 > **Arpan bhai, ye AKELA hai, iski apni trick: left se "0..i me kahin bhi sabse bada", right se "i..n-1 me kahin bhi sabse bada", phir har i pe left[i] + right[i + 1].** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Teen kadam, tera hi code:
 > ```
+> 2 Max-Sum Non-Overlapping Subarrays (Google)
 > 1. left se Kadane (maxEndingAtForLeft)  =  "i pe hi KHATAM hone wala best"
 >        ans[i] = max(ans[i - 1] + nums[i], nums[i]);
 >

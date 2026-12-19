@@ -40,9 +40,6 @@
 > ```
 > Copy pe likh: `[4, 1, 2, 1, 2]`. Ek-ek karke XOR kar, beech me 1 aur 2 kahan gaye?
 
-> [!IMPORTANT]
-> **KAB:** har number 2 baar, ek akela · extra memory nahi
-
 ### ▸ SINGLE NUMBER (LC-136)
 
 **SAWAAL**
@@ -78,6 +75,11 @@ Input:  nums = [7,3,5,3,7]
 Output: 5
 Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Isliye 5.
 ```
+
+> [!IMPORTANT]
+> **KAB:** har number 2 baar, ek akela · extra memory nahi
+
+<br>
 
 > [!TIP]
 > **Arpan bhai, RUK. Single Number aur Find Duplicate dono taraf mix hue.**

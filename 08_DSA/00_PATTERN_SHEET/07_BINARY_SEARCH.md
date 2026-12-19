@@ -71,6 +71,8 @@
 >
 > jahan mid==target pehle hi return ho gaya -> < ya <= farak nahi. galat >/< = off-by-one -> chhota dry-run.
 
+<br>
+
 > [!TIP]
 > **Arpan bhai, RUK. LOOP KI SHART update se aati hai (motu bhai, 19-Dec, 658 REDO ke baad):**
 >
@@ -117,8 +119,10 @@
 >
 >
 > Find First and Last Position of Element in Sorted Array (LC-34)               <- upar wala DO baar, mila to RUKO MAT
->     pehla:   mila  ->  ans[0] = mid;   high = mid - 1;     (aur LEFT dhoondho)
->     doosra:  mila  ->  ans[1] = mid;   low = mid + 1;      (aur RIGHT dhoondho)
+>     pehla:   mila  ->  ans[0] = mid;
+>                        high = mid - 1;     (aur LEFT dhoondho)
+>     doosra:  mila  ->  ans[1] = mid;
+>                        low = mid + 1;      (aur RIGHT dhoondho)
 >
 >
 > Lower / Upper Bound (C++ STL)                      <- apna code nahi, STL; neeche UNGLI KI TABLE
@@ -1121,7 +1125,10 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 > Aggressive Cows (GFG / SPOJ)                       <- ULTA: yahan SABSE BADA chahiye (min doori ko MAX)
 >     pehle sort(stalls)
 >     low = 1,   high = sabse badi jagah
->     if (solve(mid)) { ans = mid; low = mid + 1; }   (chal gaya -> aur BADA try, right)
+>     if (solve(mid)) {                              (chal gaya -> aur BADA try, right)
+>         ans = mid;
+>         low = mid + 1;
+>     }
 >     else high = mid - 1;
 >     solve:  if (nums[i] - lastPos >= mid) {        (itni doori pe agli gaay)
 >                 count++;
@@ -1134,7 +1141,10 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >
 > Minimum Number of Days to Make m Bouquets (LC-1482)  <- Koko wala, bas solve GINTI (int) lautata, bool nahi
 >     low = 0,   high = sabse bada din
->     if (solve(mid) >= m) { ans = mid; high = mid - 1; }
+>     if (solve(mid) >= m) {
+>         ans = mid;
+>         high = mid - 1;
+>     }
 >     solve:  if (bloomDay[i] <= mid)                (mid din tak khil gaya)
 >                 lagaataar++;
 >             else
@@ -1698,6 +1708,8 @@ upar KOKO ka bhai.
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** "sabse kam (min) ko sabse bada (max) karo" = BS on answer, bas disha ULTI (HAAN pe right). Koko + 2 badlaav: sort, aur `low = mid + 1`. (Arpan 16-Dec: "solve alag tha, baaki poora Koko".)
 
@@ -2024,6 +2036,8 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **PEHCHAAN:** array SORTED NAHI, phir bhi O(log n) maanga = binary search. Mid pe dekh ke ek aadha phenk sako (chadhaai -> choti right me pakka) to BS lagta hai, sorted hona zaroori nahi.
 
@@ -2060,6 +2074,7 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: mid even ya odd dekh ke uska jodidaar kidhar hona chahiye, wahi aadha phenko.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Tasveer (tera dil wala trick):
 > ```
+> Single Element in a Sorted Array (LC-540)
 > index:  0  1 | 2 | 3  4
 > nums :  1  1 | 2 | 3  3
 >       (even, odd)  akela  (odd, even)
@@ -2724,6 +2739,8 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** "har element ke liye, shart ke andar, SABSE DOOR / PAAS saathi" + n = 10^5 -> sort ki COPY + har element pe BS. Sabse door = kinara (dummy[0] ya BS wala j). Arpan (17-Dec raat): "is sawaal me trick nahi thi, proper copy-pen ka sawaal; BS nikaalna hi badi baat, pattern brute se aaya".
 
@@ -2932,6 +2949,8 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 > - 19-Dec REDO_1: aakhri loop me `arr[low + i]` likh raha tha jabki i khud `low` se chal raha. low = 0 (happy case) pe chal gaya; low aage ho to index bahar. (motu bhai: "jawab seedha tha, dimaag ne tod-mod kiya; ruk ke dekh, i kahan se chal raha.")
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **PEHCHAAN:** sorted array + "k sabse paas wale" -> k size ki window ke START pe BS. Arpan (17-Dec): "isme kuch jaadu nahi; concept kabhi-kabhi clear nahi hota, isliye aadmi atakta."

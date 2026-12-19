@@ -252,6 +252,8 @@ upar PIVOT ka bhai.
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **O(1) extra (follow-up):** left ko seedha ans me likho, right-pass me ans[i] *= prod (alag right[] nahi)
 
@@ -508,6 +510,8 @@ Kyun:   ek hi subarray [5], jod 5, 9 se nahi kat-ta.
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **PREFIX kyun, single A[i] nahi:** subarray CONTIGUOUS range -> do prefix ka farak = wahi subarray
 
@@ -538,7 +542,7 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
 
 <br>
 
-### ▸ COUNT SUBARRAYS WITH XOR
+### ▸ COUNT SUBARRAYS WITH XOR K
 
 **SAWAAL**
 
@@ -617,6 +621,8 @@ upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
 > - **lookup PEHLE, `mp[xorr]++` BAAD:** `[5]`, k = 0 pe pehle daalta to khud se juda, 1 galat ginta.
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **x ^ x = 0** (same number khud se XOR = gayab)
@@ -835,7 +841,8 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 > Corporate Flight Bookings (LC-1109)
 > diff[start] += count;
 > diff[end + 1] -= count;                            (end + 1: end wali flight bhi shaamil)
-> i = 1 se n tak:  cummSum += diff[i];   ans.push_back(cummSum);
+> i = 1 se n tak:  cummSum += diff[i];
+>                  ans.push_back(cummSum);
 > ```
 
 ### ▸ CORPORATE FLIGHT BOOKINGS (LC-1109)
@@ -917,6 +924,8 @@ Kyun:   flight 1 = sirf 10.  flight 2 = 10 + 15 = 25.
 > `vector<int> diff(n + 1)` (end + 1 pe crash) · `diff[end] -= count` (aakhri flight chhooti)
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **KAB:** har RANGE pe kuch ADD karo, 20,000 range. seedha = O(range x length), chahiye O(n + ranges)

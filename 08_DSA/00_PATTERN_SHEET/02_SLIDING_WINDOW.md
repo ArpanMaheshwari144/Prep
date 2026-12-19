@@ -186,8 +186,9 @@
 > ```
 >
 > Yaad aaya? Exactly K ko seedha kyun nahi gin sakte, `atMost(k) - atMost(k - 1)` kyun?
-
-> [!TIP]
+>
+> <br>
+>
 > **Arpan bhai, RUK. Ye padh (LAMBA WALE parivaar ki chaabi).**
 >
 > **KEY:** shrink ke BAAD window $\color{orange}{\textbf{HAMESHA valid}}$ -> ans UNCONDITIONAL (koi if(==k) nahi).
@@ -391,6 +392,8 @@ upar NO-REPEAT ka bhai.
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **CORE TRICK (non-obvious):** maxFreq kabhi GHATAO mat (shrink pe recompute nahi). window best-length
 > se chhoti hoti hi nahi (sirf badhti/slide) -> stale/purana maxFreq bhi answer kharab nahi karta.
@@ -522,6 +525,8 @@ upar NO-REPEAT ka bhai.
 > Purani line `if (zeroCount == k)`: `[1,1,0]`, k=2 pe 0 aaya, sahi 3. Zero k tak ho sakte hain, k se ZYADA hon tabhi chhota karo.
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **CORE LEARNING:** ans UNCONDITIONAL update (bina kisi shart ke).
@@ -885,6 +890,8 @@ upar FRUIT / AT-MOST-K ka bhai.
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **CHAAL:** "exactly K" seedha SW se count ganda (boundary saaf nahi).
 > atMost(k) = "0..k distinct wale SAB" ; atMost(k-1) = "0..k-1 wale sab" ; ghata do -> exactly k.
@@ -1182,6 +1189,8 @@ Kyun:   poore array ka sum bhi 8 hai, 11 tak nahi pahunchta. koi subarray nahi =
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **LONGEST vs SHORTEST (yahi confusion ki JAD -- window BADA chahiye ya CHHOTA):**
 >
@@ -1297,6 +1306,8 @@ Kyun:   har subarray ka guna 1 < 2, saare gine:
 > "Isme while hai, par ye to fixed lagta, if kyun nahi?" Window ka size fixed nahi: prod >= k hai tab tak chhota karte jao = while.
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **GINTI KYUN (j-i+1):**  window [i..j] valid hai, to j pe KHATAM hone wale ye sab bhi valid:
@@ -1660,7 +1671,8 @@ int maxScore(vector<int> &nums, int k) {
 > ```
 > Contains Duplicate II (LC-219)
 > PEHLE check :  st.count(nums[j]) > 0  ->  return true;
-> k se badi   :  j - i + 1 > k  ->  st.erase(nums[i]);  i++;
+> k se badi   :  j - i + 1 > k  ->  st.erase(nums[i]);
+>                                   i++;
 > PHIR daalo  :  st.insert(nums[j]);
 > ```
 
@@ -2102,6 +2114,8 @@ upar MIN WINDOW ka bhai.
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **WHY ans += i:** shrink window INVALID tak le jaata -> ab [0..i-1] SAARE valid left-starts -> ginti = i.
 > "abcabc": har j pe i = 0,0,1,2,3,4 -> jod 10
@@ -2265,6 +2279,8 @@ upar MIN WINDOW se milta-julta (dono me p ke character ginne hain), par iski apn
 > Pehla version: `if (j - i + 1 == p.size() && isAnagram(s.substr(i, j - i + 1), p))`, har window pe naya substr + poora check. Phir map me +1 / -1 wala bana.
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **★ FIXED window = WHILE nahi, ek IF kaafi:** window poori (p.size()) hote hi usi if me i++, neeche j++ ->
@@ -2551,6 +2567,8 @@ ans = [3, 3, 5, 5, 6, 7]
 > record pehle, ya order ulta (1 -> 2 -> 3) · deque me value (index chahiye) · har `i` pe record (`i >= k - 1` bina)
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **CORE :** nums[i] aaya -> usse CHHOTE back-wale BEKAAR (jab tak nums[i] zinda, wo max ban hi nahi sakte) -> pop_back.

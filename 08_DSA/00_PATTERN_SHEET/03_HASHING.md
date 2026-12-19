@@ -657,6 +657,8 @@ upar VALID ANAGRAM ka bhai.
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **Brute se KEY ka CACHE:** brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
 
@@ -851,7 +853,7 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 
 <br>
 
-### ▸ LONGEST SUBARRAY SUM
+### ▸ LONGEST SUBARRAY WITH SUM K
 
 **SAWAAL**
 
@@ -946,6 +948,8 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **FARAK (subarray sum = k se):**
 > start: mp[0] = 1 ki jagah mp[0] = -1   (index -1: shuru se i tak ka tukda, lambai = i + 1)
@@ -1007,7 +1011,7 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 
 <br>
 
-### ▸ COUNT DIVISIBLE PAIRS
+### ▸ COUNT PAIRS DIVISIBLE BY K
 
 **SAWAAL**
 
@@ -1097,6 +1101,8 @@ upar SUBARRAY SUM = K ka bhai.
 > - 13-Sep grill (K-diff pairs, [3,1,4,1,5], k = 2): "prefix + hashing" bola. Prefix sirf SUBARRAY ke liye; yahan JODI = 2 alag element, bas hashset me har num ke liye num + k dhoondho.
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **Brute se hashmap CACHE:** pairs (i<j): (A[i]+A[j])%k==0. brute O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n)
@@ -1312,7 +1318,8 @@ int longestConsecutive(vector<int> &nums) {
 > Majority Element (LC-169)
 > same mila   ->  count++;
 > alag mila   ->  count--;
->                 count == 0 hua  ->  candidate = nums[i];  count = 1;
+>                 count == 0 hua  ->  candidate = nums[i];
+>                                     count = 1;
 > ```
 
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
@@ -1387,6 +1394,8 @@ Kyun:   ek hi number, 1 baar > 1/2 = 0.
 > `count == 0` pe reset nahi (count minus me, candidate atka)
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **Map wala seedha tareeka:** mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
@@ -1588,7 +1597,8 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 > Encode and Decode Strings (LC-271)
 > encode :  lambai + '#' + shabd                    ("Hello" -> "5#Hello")
 > decode :  '#' tak digit padho ->  len = len * 10 + (s[i] - '0');   (lambai do digit ki bhi)
->           '#' kooda, phir       ->  s.substr(i, len);  i += len;
+>           '#' kooda, phir       ->  s.substr(i, len);
+>                                     i += len;
 > ```
 
 ### ▸ ENCODE AND DECODE STRINGS (LC-271)
@@ -1730,7 +1740,9 @@ vector<string> decode(string s) {
 > ```
 > Server Error Streak
 > ss >> server >> code >> msg;                       (space pe todo)
-> error    ->  mp[server]++;   >= 3 hua to  count++;  mp[server] = 0;
+> error    ->  mp[server]++;
+>              >= 3 hua to  count++;
+>                           mp[server] = 0;
 > success  ->  mp[server] = 0;                       (-- nahi, lagaataar TOOTA)
 > ```
 
@@ -1831,6 +1843,8 @@ kul alert = 1
 > success pe `mp[server]--` (lagaataar toota, ghata nahi) · alert ke baad ginti chhodi, `mp[server] = 0` nahi (4th error bhi alert)
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **Pench, KISKA lagaataar:** beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)

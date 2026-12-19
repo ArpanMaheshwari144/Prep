@@ -84,34 +84,24 @@
 > $\color{lime}{\textbf{DFS = EK GALLI.}}$ Ek raasta pakdo, jahan tak ja sako jao, deewar aayi to laut ke agli galli. Recursion (ya apne stack se).
 >
 > **Batti kab jale (teen bucket):**
-> 1. **"Kam se kam step / minute / kadam"** aur raaste pe weight nahi -> **BFS, aankh meech ke.** Lehar jis level pe pehli baar pahunchi wahi sabse chhota; DFS pehla mila raasta deta, chhota nahi. (rotting oranges, word ladder)
-> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte?"** -> **dono chalte**, bas poora group ghoomna hai, order se farak nahi. Likhna chhota = **DFS**. (islands, max area, components)
-> 3. **Saare raaste ghoomne hain** (ant tak jao, laut ke doosra) -> **sirf DFS**. (backtracking, word search, tree traversal)
+> 1. **"Kam se kam step / minute / kadam"** aur raaste pe weight nahi -> **BFS, aankh meech ke** (level-order). Lehar jis level pe pehli baar pahunchi wahi sabse chhota; DFS pehla mila raasta deta, chhota nahi. (rotting oranges, word ladder)
+> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte?"** -> **dono chalte**, bas poora group ghoomna hai, order se farak nahi. Likhna chhota = **DFS**. Jude hue hisse ki shape kaisi bhi ho (seedhi, ya L / T akshar jaisi mudi hui), sab gin leta. (grid: islands, max area of island · graph: path exists, connected components, clone graph, cycle (dosti wala graph))
+> 3. **Saare raaste ghoomne hain** (ant tak jao, laut ke doosra) -> **sirf DFS**. (tree: inorder / preorder / postorder, diameter, max path sum, height · backtrack: subsets, permutations, combinations, combination sum · grid me raasta: word search) Har recursion DFS nahi: binary search / merge sort recursion hain par raaste nahi ghoomte.
 >
 > **Ek hi sawaal poochh:** isme sabse kam kadam maange hain? $\color{orange}{\textbf{Haan -> BFS.}}$ $\color{lime}{\textbf{Nahi -> DFS}}$ (aasaan hai).
 >
 > **CYCLE:** dosti (dono taraf, A — B) = BFS / DFS, bas jahan se aaye (parent) usko cycle mat gino · teer (ek taraf, Maths -> Physics) = Kahn's (indegree), saare na nikle to cycle (Course Schedule).
 
-Tree ka har traversal aur backtracking bhi DFS hi chalna hai: ant tak jao, laut ke doosra.
-(har recursion DFS nahi: binary search / merge sort recursion hain par raaste nahi ghoomte)
-
-**DFS LAGTA** (jude hue cheezein, tedhi-medhi shape bhi chalegi):
-- **grid:** islands (kitne tukde) · max area of island (sabse bada tukda) · word search (grid me raasta)
-- **graph:** path exists · connected components · clone graph · cycle (dosti wala graph)
-- **tree:** inorder / preorder / postorder · diameter · max path sum · height
-- **backtrack:** subsets · permutations · combinations · combination sum (saare raaste ghoom ke)
-
 **DFS NAHI LAGTA:**
-1. **SEEDHI DEEWAR wali shape** (rectangle / square, sirf 1 se bhara) -> maximal rectangle = har row histogram (**STACK**, 06_STACK). DFS kone pe mud ke L / T bhi gin leta:
+1. **SEEDHI DEEWAR wali shape** (rectangle / square, sirf 1 se bhara) -> maximal rectangle = har row histogram (**STACK**, 06_STACK). DFS kone pe mud ke L / T akshar jaisi mudi hui shape bhi gin leta:
    ```
    1 0 1 0 0
-   1 0 1 1 1        DFS   = 13  (saare jude 1, shape tedhi-medhi)
+   1 0 1 1 1        DFS   = 13  (saare jude 1, mude hue kone samet)
    1 1 1 1 1        jawab = 6   (beech ki 2 row x 3 col, poora bhara rectangle)
    1 0 0 1 0
    ```
-2. **KAM SE KAM step / minute** (bina weight) -> **BFS** level-order (upar bucket 1).
-3. **WEIGHT wala sabse chhota raasta** -> **Dijkstra** (min-heap).
-4. **ORDER chahiye** (pehle ye, phir wo) / teer wale graph me cycle -> **topo sort** Kahn's (BFS + indegree). (DFS se bhi banta, par folder me Kahn's)
+2. **WEIGHT wala sabse chhota raasta** -> **Dijkstra** (min-heap).
+3. **ORDER chahiye** (pehle ye, phir wo) / teer wale graph me cycle -> **topo sort** Kahn's (BFS + indegree). (DFS se bhi banta, par folder me Kahn's)
 
 <br>
 
@@ -1694,6 +1684,8 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
 
@@ -2420,6 +2412,8 @@ ans = dist [0,3,1,4]
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** visited kyun nahi: dist[] + STALE-skip = visited ka kaam; strict relax -> undirected me bhi loop nahi
 > negative weight -> Dijkstra FAIL (dist ghatta rehta) -> Bellman-Ford.
@@ -2611,6 +2605,8 @@ upar DIJKSTRA ka bhai.
 > Darr (7-Dec): "priority queue ki jagah queue laga dun, ya k stops me kuch aur laga dun." Pehchaan: stops ki had = queue, sirf sasta = Dijkstra heap.
 >
 > </details>
+
+<br>
 
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** shart = STOPS ki had, sirf sasta nahi. Queue me har cheez stops +1 se aati, isliye queue apne aap stops ke order me chalti (level = stops), heap ki zaroorat hi nahi. dist[] sirf faltu push rokta.
@@ -2804,6 +2800,8 @@ upar DIJKSTRA ka bhai.
 >
 > </details>
 
+<br>
+
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** "return the minimum cost to make all points connected" = sab jude + kul weight minimum = MST (MIK: "sawaal padhte hi pakda"). Code = Dijkstra, bas 2 line badli: push me sirf edge wt, dist[] ki jagah vis[] + pop pe sum. Edges nahi diye to pehle adj khud banao.
 >
@@ -2897,7 +2895,8 @@ int minCostConnectPoints(vector<vector<int>> &points)
 >
 > unite:  if (rnk[u_x] < rnk[u_y])
 >             parent[u_x] = u_y;                     (chhota bade ke neeche)
->         barabar rank ->  parent[u_y] = u_x;   rnk[u_x]++;
+>         barabar rank ->  parent[u_y] = u_x;
+>                          rnk[u_x]++;
 > ```
 
 ### ▸ DSU (Union-Find)
