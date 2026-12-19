@@ -80,6 +80,8 @@
 > ```
 >
 > `high = mid` ke saath `low <= high` = "deadly combination": low = high = 0 pe mid = 0, high phir 0, loop kabhi nahi rukta. Ratna nahi: chhota example (low = high) leke ek round chala, dikh jaayega.
+>
+> **Disha bhi sawaal khud bolta hai (motu bhai, 19-Dec guldaste ke baad, "ye trick hai, dry run nahi"):** "kam se kam" maanga -> HAAN pe left (`high = mid - 1`). "zyada se zyada" maanga -> HAAN pe right (`low = mid + 1`).
 
 
 
@@ -1073,7 +1075,9 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 > [!CAUTION]
 > **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Koko Eating Bananas (LC-875) -> Capacity To Ship Packages Within D Days (LC-1011) -> Split Array Largest Sum (LC-410) -> Aggressive Cows (GFG / SPOJ) -> Minimum Number of Days to Make m Bouquets (LC-1482).**
 >
-> Dhaancha (teeno me DITTO same, tera hi code): JAWAB pe BS. Chal gaya to aur CHHOTA dhoondho (left).
+> *Ye is parivaar ka SAAR hai, revision ke liye. Dekh ke yaad aa gaya to seedha agle laal box pe ja; nahi aaya to neeche sawaal khol.*
+>
+> Dhaancha (paanchon me same, tera hi code; Cows me disha ulti): JAWAB pe BS. Chal gaya to aur CHHOTA dhoondho (left).
 > ```
 > while (low <= high) {
 >     int mid = low + (high - low) / 2;
@@ -1143,36 +1147,28 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 > ```
 >
 > Yaad aaya? Koko me `low = 1` par Ship / Split me `low = sabse bada` kyun? Aur Cows me `high = mid - 1` ki jagah `low = mid + 1` kyun?
-
-> [!TIP]
-> **Arpan bhai, RUK. BS KYUN LAGTA (koko se):** piles = [3,6,7,11], h = 8  ->  jawab 4
 >
-> **BRUTE:** speed 1, 2, 3, ... 11 sab try karo, jo pehli chal jaaye wahi jawab.
+> <br>
 >
-> **PAR ek baat sach hai:** speed 6 se 8 ghante me kha liya, to 7, 8, ... 11 se bhi kha lega (tez hi to kha raha). speed 3 se nahi hua, to 2, 1 se bhi nahi hoga (aur dheere). to line aisi dikhti:
+> **BS ON ANSWER: shell** = upar wala loop (paanchon me same, bas Cows me disha ulti). array nahi, ANSWER-range pe BS. solve(mid) feasible? -> chhota try (high = mid - 1), warna low = mid + 1.
 >
-> ```
-> speed:   1     2     3   |   4     5     6   ...   11
->         nahi  nahi  nahi |  HAAN  HAAN  HAAN  ...  HAAN        -> pehla HAAN chahiye
-> ```
+> - `ans = -1`: koi mid feasible na nikle to -1
+> - `while (low <= high)`: `<=` : low == high wala aakhri candidate bhi test
+> - **FARAK sirf 2:** (a) RANGE (low, high)  (b) solve(mid) ka formula (greedy count <= limit?)
 >
-> isliye mid pe EK check, aur ek KONA poora kaat do. (low / high / mid ki table Koko ke copy dabbe me khud bhar.)
+> **SAB ME YAHI BAAT:**
 >
-> **PEHCHAAN:** sawaal bole $\color{orange}{\textbf{kam se kam X}}$ aur upar wali baat sach ho (X badha to kaam aasaan) -> BS on answer.
+> | | chal gaya | to |
+> |---|---|---|
+> | koko | speed k se kha liya | k se badi har speed se bhi khaayega |
+> | ship | capacity C se D din me ho gaya | C se badi har capacity se bhi hoga |
+> | split | sabse bada tukda <= X rakh ke k tukde ban gaye | X se bade har X pe bhi banenge |
+> | cows (ULTA) | doori d pe sab gaayein baith gayi | d se CHHOTI har doori pe bhi baithengi -> HAAN pe right |
+> | guldaste | d din me m guldaste ban gaye | d se zyada har din pe bhi banenge |
 
-**BS ON ANSWER: shell** = upar laal box wala loop (teeno bilkul same). array nahi, ANSWER-range pe BS. solve(mid) feasible? -> chhota try (high = mid - 1), warna low = mid + 1.
 
-- `ans = -1`: koi mid feasible na nikle to -1
-- `while (low <= high)`: `<=` : low == high wala aakhri candidate bhi test
-- **FARAK sirf 2:** (a) RANGE (low, high)  (b) solve(mid) ka formula (greedy count <= limit?)
 
-**TEENO ME YAHI BAAT:**
-
-| | chal gaya | to |
-|---|---|---|
-| koko | speed k se kha liya | k se badi har speed se bhi khaayega |
-| ship | capacity C se D din me ho gaya | C se badi har capacity se bhi hoga |
-| split | sabse bada tukda <= X rakh ke k tukde ban gaye | X se bade har X pe bhi banenge |
+<br>
 
 ### ▸ KOKO EATING BANANAS (LC-875)
 
@@ -1202,6 +1198,22 @@ Output: 23
 Kyun:   k = 23:  30 -> 2, 11 -> 1, 23 -> 1, 4 -> 1, 20 -> 1.  kul 6, chal gaya.
         k = 22:  30 -> 2, 11 -> 1, 23 -> 2, 4 -> 1, 20 -> 1.  kul 7 > 6, nahi chalega.
 ```
+
+> [!TIP]
+> **Arpan bhai, RUK. BS KYUN LAGTA (koko se):** piles = [3,6,7,11], h = 8  ->  jawab 4
+>
+> **BRUTE:** speed 1, 2, 3, ... 11 sab try karo, jo pehli chal jaaye wahi jawab.
+>
+> **PAR ek baat sach hai:** speed 6 se 8 ghante me kha liya, to 7, 8, ... 11 se bhi kha lega (tez hi to kha raha). speed 3 se nahi hua, to 2, 1 se bhi nahi hoga (aur dheere). to line aisi dikhti:
+>
+> ```
+> speed:   1     2     3   |   4     5     6   ...   11
+>         nahi  nahi  nahi |  HAAN  HAAN  HAAN  ...  HAAN        -> pehla HAAN chahiye
+> ```
+>
+> isliye mid pe EK check, aur ek KONA poora kaat do. (low / high / mid ki table Koko ke copy dabbe me khud bhar.)
+>
+> **PEHCHAAN:** sawaal bole $\color{orange}{\textbf{kam se kam X}}$ aur upar wali baat sach ho (X badha to kaam aasaan) -> BS on answer.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
