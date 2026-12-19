@@ -765,18 +765,27 @@ int maxSubarraySumCircular(vector<int> &nums) {
 > Teen kadam, tera hi code:
 > ```
 > 2 Max-Sum Non-Overlapping Subarrays (Google)
-> 1. left se Kadane (maxEndingAtForLeft)  =  "i pe hi KHATAM hone wala best"
->        ans[i] = max(ans[i - 1] + nums[i], nums[i]);
+> example: [1, 2, -7, 8, 6, -4]
 >
-> 2. uska running max (bestLeftPrefix)  =  "0..i me KAHIN bhi sabse bada"
->        ans[i] = max(ans[i - 1], temp[i]);
->    right se ULTA wahi do kadam (i = n-2 se 0 tak, ans[i + 1])  ->  bestForRight
+> 1. maxEndingAtForLeft = "i pe hi KHATAM hone wala best" (Kadane, left se)
+>        endAt[i] = max(endAt[i - 1] + nums[i], nums[i]);
+>        endAt    = [1, 3, -4, 8, 14, 10]
 >
-> 3. har i pe deewar:
+> 2. bestLeftPrefix = "0..i me KAHIN bhi sabse bada" (kadam 1 ka running max)
+>        bestLeft[i] = max(bestLeft[i - 1], endAt[i]);
+>        bestLeft = [1, 3, 3, 8, 14, 14]
+>
+> 3. right se ULTA wahi do kadam (i = n-2 se 0 tak, [i + 1] se)
+>        bestRight = [14, 14, 14, 14, 6, -4]
+>
+> 4. har i pe deewar (left = 0..i, right = i+1..n-1):
 >        for (int i = 0; i < n - 1; i++)
->            ans = max(ans, bestForleft[i] + bestForRight[i + 1]);   (i + 1 = koi index dono me nahi)
+>            ans = max(ans, bestLeft[i] + bestRight[i + 1]);   (i + 1 = koi index dono me nahi)
+>        i = 1:  3 + 14 = 17
 > ```
-> Copy pe likh: `[1, 2, -7, 8, 6, -4]`. Pehle maxEndingAt nikaal, phir bestLeft. Dono me farak kahan dikha?
+> (code me har function ke andar array ka naam `ans` aur pichhle kadam wala `temp` hai; yahan samajhne ko alag naam diye)
+>
+> Copy pe likh: `bestRight[i]` liya, `[i + 1]` nahi, to i = 3 pe jod kya aata? Wo jhootha kyun?
 
 ### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)
 
