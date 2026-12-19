@@ -38,13 +38,19 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void solve(vector<vector<char>> &board)
+void surroundedRegions(vector<vector<char>> &mat)
 {
     vector<vector<int>> dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
     vector<vector<int>> vis(n, vector<int>(m, 0));
 
     
 
+}
+
+// test isse bulate hain (LeetCode ka naam solve hai), isme kuch nahi likhna
+void solve(vector<vector<char>> &board)
+{
+    surroundedRegions(board);
 }
 
 int passed = 0, total = 0;
