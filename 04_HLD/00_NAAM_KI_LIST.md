@@ -242,3 +242,14 @@
 - **Notes ki kahani:** "Money Heist pen drive me, sabko baant raha" + aaj "Nike factory nahi, paas ka mall".
 - **Tere notes:**
   - [Netflix: "video ban gaya, ab update nahi hogi, isliye apne paas rakh sakte" (CDN dabba)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/18_netflix/NETFLIX_HAND_NOTES.md?plain=1#L136)
+
+---
+
+### BLOOM FILTER ("pakka nahi dekha" / "shayad dekha")
+
+- **Sawaal (19-Dec):** news app, 5 source se ek hi khabar aa sakti. Har nayi khabar pe "pehle aa chuki?" poochhna, DB me crore khabar, har baar DB dheema. Chhota tez dabba jo bole "pakka nahi dekhi" ya "shayad dekhi", naam?
+- **Tera jawab:** seedha naam BLOOM FILTER. Khabar ko hash karo, kuch khaane 1 karo. Check pe sab khaane 1 mile = "shayad dekhi, DB me dekh lo"; ek bhi 0 = "pakka nahi dekhi", clean bowled.
+- **Iska naam:** BLOOM FILTER. "Nahi" hamesha sahi; "haan" kabhi-kabhi galat (false positive), isliye "haan" pe DB se pakka karo. Thodi si jagah me crore khabar.
+- **Notes ki kahani:** "paanch source pe ek hi khabar -> pehle dekha? ka tez jawab".
+- **Tere notes:**
+  - [News: "duplicate hata sakte ... Bloom filter use kar sakte, usse repetition nahi hogi"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md?plain=1#L197)
