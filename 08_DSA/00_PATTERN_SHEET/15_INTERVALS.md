@@ -614,6 +614,8 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 >
 > rooms ko object bana ke ginna (bas `+1` / `-1` ginti) · `unordered_map` (time ka order nahi) · end ka `-1` `end + 1` pe (room reuse nahi) · grill 11-Dec: pehle non-overlapping (greedy) samjha; ye wo nahi, yahan ek time pe kitne ek saath chal rahe wo ginna (`[[1,5],[2,6],[3,7]]` pe 3)
 >
+> - 19-Dec grill (shaadi ke hall, `[1,4] [2,5] [7,9] [3,6]` -> 3): pehle khud "line sweep, max overlap" bola, phir kaat ke greedy (sort + count++) pe gaya. Teesri baar yahi mix (6-Sep, 11-Dec, 19-Dec). Hall A / B / C ki tasveer dekhte hi pakda: "3 se 4 ke beech teeno ek saath = 3 hall". Pehli soch sahi thi, kaato mat; copy pe hall ki tasveer bana.
+>
 > **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, end se sort) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
 >
 > </details>
