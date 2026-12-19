@@ -2708,6 +2708,9 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > - 16-Dec: copy pe pattern nikal gaya tha, par `x - arr[mid]` wala BS pehle kabhi likha nahi tha, code nahi bana. 17-Dec khud 11/11.
+> - 19-Dec REDO_1: `[1,2,3,4,5]`, k = 4, x = 3, mid = 0 pe dry run me 1 ki takkar **4** se kar di (window ke ANDAR ka aakhri). Takkar bahar khade `arr[mid + k] = 5` se hoti hai, 2 vs 2 barabar = chhota (1) jeeta, low nahi hilta.
+> - 19-Dec REDO_1: `while (low <= high)` ke saath `high = mid` me atka. low = high = 0 pe mid = 0, high phir 0 = loop kabhi nahi rukta. `high = mid` hai to `low < high`.
+> - 19-Dec REDO_1: aakhri loop me `arr[low + i]` likh raha tha jabki i khud `low` se chal raha. low = 0 (happy case) pe chal gaya; low aage ho to index bahar.
 >
 > </details>
 
