@@ -30,9 +30,15 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+// yahan tere do void function: merge(...) aur mergeSort(...)   (array & se, khud sort ho jaayega)
+
+
+
+// test isse bulate hain, isme kuch nahi likhna (motu bhai: "ye wrapper tu kar de")
 vector<int> sortArray(vector<int> &nums)
 {
-    
+    mergeSort(nums, 0, nums.size() - 1);
+    return nums;
 }
 
 int passed = 0, total = 0;
