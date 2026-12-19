@@ -64,7 +64,7 @@ saath me: check + token nikaalna EK saath (Lua script) · had paar -> 429 + "itn
  10b login se pehle sirf phone number      ->  +91 dekh ke ghar India; IP badle, number nahi (country code)
  11  cache usi Redis, Ravi ka dabba gaya   ->  alag Redis; ek me ho to LRU hatao (noeviction) + cache pe TTL
  11b noeviction, phir bhi memory bhari     ->  dekha hua page TTL kam, miss pe DB; aakhir Redis tod do
- 12  PDF 10 sec, had me phir bhi bhar gaya ->  guard: andar kitne, jitne nikle utne andar (concurrent limiter)
+ 12  PDF 10 sec, had me phir bhi bhar gaya ->  bank ka guard: andar kitne, jitne nikle utne andar (concurrent limiter)
 ```
 
 
@@ -535,22 +535,22 @@ flowchart TB
     style S2 fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 12. PDF 10 second ki, had me phir bhi server bhara (guard: andar kitne)
+## 12. PDF 10 second ki, had me phir bhi server bhara (bank ka guard: andar kitne)
 
 Isi dukaan me "order history PDF" ka button. Ek PDF banne me 10 second lagte, tab tak server ka ek thread pakda rehta.
 Had hai: ek banda 1 second me 5. Ravi ka script har second theek 5 bhejta, had ke andar; 10 second baad server pe 50 PDF
-ek saath chal rahi, saari Ravi ki, thread khatam, baaki logon ka login bhi atak gaya. Bouncer chup, kyunki had todi hi
+ek saath chal rahi, saari Ravi ki, thread khatam, baaki logon ka login bhi atak gaya. Gate ka limiter chup, kyunki had todi hi
 nahi. Bank ka guard: 5-5 bhejta rahun aur andar bheed lag gayi to fayda kya? Guard dekhe andar abhi kitne hain. Andar 10
 ho gaye to sab ruko; 2-3 kaam karke nikle to agle 2-3 andar, 3-4 nikle to agle 3-4. Jitne nikle, utne andar.
 
 **Asli naam:** andar kitne, jitne nikle utne andar = concurrent limiter (ek bande ki ek waqt pe chalti request ki had;
-request khatam hui tabhi jagah khaali) · kadam 1 / 3 wala bouncer ghadi dekhta (kitni AAYI), ye guard ginti (kitni abhi
+request khatam hui tabhi jagah khaali) · kadam 5-6 wala gate ka limiter ghadi dekhta (kitni AAYI), ye bank ka guard ginti (kitni abhi
 CHAL rahi); dono saath · had bhari to 429.
 
 ```mermaid
 flowchart TB
     R["Ravi ka script:<br/>har second 5 PDF (had me)"]:::bad
-    G{"Guard: Ravi ki<br/>kitni abhi andar chal rahi?"}:::pill
+    G{"Bank ka guard: Ravi ki<br/>kitni abhi andar chal rahi?"}:::pill
     subgraph IN["SERVER: Ravi ki max 10 ek saath"]
         P[("PDF ban rahi,<br/>har ek 10 second")]:::card
     end

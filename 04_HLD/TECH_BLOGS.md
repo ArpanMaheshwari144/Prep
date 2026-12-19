@@ -18,7 +18,7 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 
 ## 01 URL shortener · 03 Twitter feed
 - Twitter Snowflake: Cassandra khud unique ID nahi banata, kai machine pe takraav -> 64-bit ID = time + machine number + counter, bina central DB, time se lagbhag sorted ("unique ID kaise banaoge?") (2010): https://blog.x.com/en/engineering/announcing-snowflake · notes: 01 URL kadam 7, 03 Twitter kadam 7, 14 Chat kadam 12
-- Notion, Postgres sharding: ek DB bhar gaya -> pehle din hi bahut saare chhote hisse (logical shards), kai hisse ek machine pe; machine badhe to poore hisse uthao, hissa kabhi nahi badalta ("machine badhane pe mod se sab hile to?") (2021): https://www.notion.com/blog/sharding-postgres-at-notion · notes: 01 URL kadam 8f
+- Notion, Postgres sharding: ek DB bhar gaya -> pehle din hi bahut saare chhote hisse (logical shards), kai hisse ek almari (DB machine) pe; almari badhe to poore hisse uthao, hissa kabhi nahi badalta ("almari badhane pe mod se sab hile to?") (2021): https://www.notion.com/blog/sharding-postgres-at-notion · notes: 01 URL kadam 8f
 
 ## 02 Rate limiter
 - Honeybadger: ek customer ki spike se sabka outage, per-customer limit ye nahi batati ki server kitna jhel sakta -> CPU 85% paar load shedding (65% pe sab wapas), pichhle minute se sabse zyada badha wo pehle bahar ("server bhar gaya to pehle kise hatao?") (2026): https://www.honeybadger.io/blog/load-shedding/ · notes: 02 Rate limiter kadam 9

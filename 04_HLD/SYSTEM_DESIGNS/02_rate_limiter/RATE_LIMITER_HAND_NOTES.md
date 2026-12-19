@@ -64,7 +64,7 @@ saath me: check + token nikaalna EK saath (Lua script) · had paar -> 429 + "itn
  10b login se pehle sirf phone number      ->  +91 dekh ke ghar India; IP badle, number nahi (country code)
  11  cache usi Redis, Ravi ka dabba gaya   ->  alag Redis; ek me ho to LRU hatao (noeviction) + cache pe TTL
  11b noeviction, phir bhi memory bhari     ->  dekha hua page TTL kam, miss pe DB; aakhir Redis tod do
- 12  PDF 10 sec, had me phir bhi bhar gaya ->  guard: andar kitne, jitne nikle utne andar (concurrent limiter)
+ 12  PDF 10 sec, had me phir bhi bhar gaya ->  bank ka guard: andar kitne, jitne nikle utne andar (concurrent limiter)
 ```
 
 ████████████████████████████████████████████████
@@ -392,13 +392,13 @@ Phir bhi zyada dikkat hui to sabse baad me Redis tod do: product page ka Redis a
 
 ████████████████████████████████████████████████
 
-**12. Isi dukaan me "order history PDF" ka button. Ek PDF banne me 10 second lagte, tab tak server ka ek thread pakda rehta. Had hai: ek banda 1 second me 5 request. Ravi ka script har second theek 5 bhejta, had ke andar. 10 second baad server pe 50 PDF ek saath chal rahi, saari Ravi ki; thread khatam, baaki logon ka login bhi atak gaya. Bouncer chup, kyunki Ravi ne had todi hi nahi.**
+**12. Isi dukaan me "order history PDF" ka button. Ek PDF banne me 10 second lagte, tab tak server ka ek thread pakda rehta. Had hai: ek banda 1 second me 5 request. Ravi ka script har second theek 5 bhejta, had ke andar. 10 second baad server pe 50 PDF ek saath chal rahi, saari Ravi ki; thread khatam, baaki logon ka login bhi atak gaya. Gate ka limiter chup, kyunki Ravi ne had todi hi nahi.**
 
 **▸ Arpan ka jawab**
 
 Main bank ka guard hoon. 5-5 karke andar bhejta rahun aur andar bheed lag gayi, to 5-5 bhejne ka fayda kya hua? Kuch nahi. Guard ko dekhna hai ki andar abhi kitne hain. Andar 10 ho gaye to sab ruko. 10 me se 2-3 kaam karke nikle, to agle 2-3 andar jaao; 3-4 nikle, to agle 3-4. Aaram se, dheere-dheere: jitne nikle, utne andar.
 
-*Technical me:* "andar kitne, jitne nikle utne andar" = concurrent limiter (ek bande ki ek waqt pe kitni request chal rahi, uski had; request khatam hui tabhi jagah khaali). Kadam 1 / 3 wala bouncer ghadi dekhta (kitni AAYI), ye guard ginti dekhta (kitni abhi CHAL rahi); dono saath lagte. Had bhari to 429.
+*Technical me:* "andar kitne, jitne nikle utne andar" = concurrent limiter (ek bande ki ek waqt pe kitni request chal rahi, uski had; request khatam hui tabhi jagah khaali). Kadam 5-6 wala gate ka limiter ghadi dekhta (kitni AAYI), ye bank ka guard ginti dekhta (kitni abhi CHAL rahi); dono saath lagte. Had bhari to 429.
 
 &nbsp;
 
