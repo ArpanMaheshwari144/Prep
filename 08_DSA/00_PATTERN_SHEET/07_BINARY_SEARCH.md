@@ -1500,6 +1500,8 @@ upar SHIP ka bhai.
 >
 > Grill me "lagaataar tukde" padh ke SW bol diya. Asli chaabi: sabse bade tukde ko CHHOTA karna (max ko minimize) = BS on answer.
 >
+> - 19-Dec grill (series ke episode `[10, 20, 30, 40]`, 2 dost -> 60): pattern turant pakda, par `low = 10` (sabse chhota) bol diya. 40 wala episode kisi ko poora dekhna hi hai, jawab kabhi 40 se kam nahi = `low = max` (40), `high = sum` (100). Jawab ki list (60, 70, 90) me 10 aata hi nahi.
+>
 > </details>
 
 **CODE**
