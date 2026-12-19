@@ -5,7 +5,7 @@
 >
 > **BROAD IDEA:** do pointer (dono taraf se, ya slow-fast) -> ek saath move karke O(n).
 >
-> **Aasaan shabdon me:** do ungli, ek saath chalao: dono kinaare se andar, ya ek tez ek dheere. Ek hi chakkar me kaam, O(n).
+> **Aasaan shabdon me:** do ungli, ek saath chalao: dono edge se andar, ya ek tez ek dheere. Ek hi chakkar me kaam, O(n).
 >
 > **Yaad hai?** 10-Dec grill me 3 Sum pe "dono -1 door-door baithe hain" dekh ke tune khud bola: pehle SORT. Wahi is file ki pehli chaabi hai.
 
@@ -214,7 +214,7 @@ Kyun:   koi dohra hai hi nahi, teeno rehte hain.
 
 upar MOVE ZEROES ka bhai.
 - Move zeroes me fast ne 0 chhoda aur non-zero slow pe rakha. Yahan fast kise chhodega, aur "naya number" kis se milake pehchanoge?
-- copy pe [1,1,2] chala: naya number mila tab slow kis khaane pe khada hai, wahan likhne se kya mitega?
+- copy pe [1,1,2] chala: naya number mila tab slow kis cell pe khada hai, wahan likhne se kya mitega?
 
 </details>
 
@@ -406,7 +406,7 @@ int removeElement(vector<int> &nums, int val) {
 > [!CAUTION]
 > **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Valid Palindrome (Simple) -> Valid Palindrome (LC-125) -> Valid Palindrome II (LC-680) -> Reverse Vowels of a String (LC-345).**
 >
-> Dhaancha (chaaron me same, tera hi code): dono kinaaron se andar aao, milao
+> Dhaancha (chaaron me same, tera hi code): dono edges se andar aao, milao
 > ```
 > int left = 0, right = s.size() - 1;
 > while (left <= right) {
@@ -961,7 +961,7 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 > [!CAUTION]
 > **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Container With Most Water (LC-11) -> Two Sum II - Input Array Is Sorted (LC-167) -> Sum of Square Numbers (LC-633) -> 3Sum (LC-15).**
 >
-> Dhaancha (chaaron me same, tera hi code): dono kinaaron se, VALUE dekh ke ek ko andar
+> Dhaancha (chaaron me same, tera hi code): dono edges se, VALUE dekh ke ek ko andar
 > ```
 > int low = 0, high = n - 1;
 > while (low < high) {
@@ -1503,10 +1503,10 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Squares of a Sorted Array (LC-977) -> Merge Sorted Array (LC-88).**
 >
-> Dhaancha (dono me same): SABSE BADA PEECHE se bharo. `k` = aakhri khaana, har baar `k--`.
+> Dhaancha (dono me same): SABSE BADA PEECHE se bharo. `k` = aakhri cell, har baar `k--`.
 >
 > ```
-> Squares of a Sorted Array (LC-977)                 <- bada square KINAARE pe (minus bhi bada ho sakta)
+> Squares of a Sorted Array (LC-977)                 <- bada square EDGE pe (minus bhi bada ho sakta)
 >     int left = 0, right = nums.size() - 1, k = nums.size() - 1;
 >     while (left <= right) {
 >         if (nums[left] * nums[left] <= nums[right] * nums[right]) {
@@ -1689,7 +1689,7 @@ nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
 
 upar SQUARES OF SORTED ARR ka bhai.
 - Squares me ans ko kis sire se bhara tha, aur kyun? Yahan nums1 me khaali jagah kahan hai?
-- copy pe nums1 = [4,5,_,_] (m = 2), nums2 = [1,2] chala: har kadam kaunsa number kis khaane me gaya, likh.
+- copy pe nums1 = [4,5,_,_] (m = 2), nums2 = [1,2] chala: har kadam kaunsa number kis cell me gaya, likh.
 
 </details>
 
@@ -2394,9 +2394,9 @@ aur alag jagah wali same substring alag gini jaati hai.
 ```
 Input:  s = "aaa"
 Output: 6
-Kyun:   lambai 1: a, a, a        -> 3
-        lambai 2: aa, aa         -> 2   (index 0-1 aur 1-2, alag jagah = alag gine)
-        lambai 3: aaa            -> 1
+Kyun:   length 1: a, a, a        -> 3
+        length 2: aa, aa         -> 2   (index 0-1 aur 1-2, alag jagah = alag gine)
+        length 3: aaa            -> 1
         3 + 2 + 1 = 6.
 ```
 

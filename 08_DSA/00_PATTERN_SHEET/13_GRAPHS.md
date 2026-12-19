@@ -85,7 +85,7 @@
 >
 > **Batti kab jale (teen bucket):**
 > 1. **"Kam se kam step / minute / kadam"** aur raaste pe weight nahi -> **BFS, aankh meech ke** (level-order). Lehar jis level pe pehli baar pahunchi wahi sabse chhota; DFS pehla mila raasta deta, chhota nahi. (rotting oranges, word ladder)
-> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte?"** -> **dono chalte**, bas poora group ghoomna hai, order se farak nahi. Likhna chhota = **DFS**. Jude hue hisse ki shape kaisi bhi ho (seedhi, ya L / T akshar jaisi mudi hui), sab gin leta. (grid: islands, max area of island · graph: path exists, connected components, clone graph, cycle (dosti wala graph))
+> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte?"** -> **dono chalte**, bas poora group ghoomna hai, order se farak nahi. Likhna chhota = **DFS**. Jude hue hisse ki shape kaisi bhi ho (seedhi, ya L / T character jaisi mudi hui), sab gin leta. (grid: islands, max area of island · graph: path exists, connected components, clone graph, cycle (dosti wala graph))
 > 3. **Saare raaste ghoomne hain** (ant tak jao, laut ke doosra) -> **sirf DFS**. (tree: inorder / preorder / postorder, diameter, max path sum, height · backtrack: subsets, permutations, combinations, combination sum · grid me raasta: word search) Har recursion DFS nahi: binary search / merge sort recursion hain par raaste nahi ghoomte.
 >
 > **Ek hi sawaal poochh:** isme sabse kam kadam maange hain? $\color{orange}{\textbf{Haan -> BFS.}}$ $\color{lime}{\textbf{Nahi -> DFS}}$ (aasaan hai).
@@ -93,7 +93,7 @@
 > **CYCLE:** dosti (dono taraf, A — B) = BFS / DFS, bas jahan se aaye (parent) usko cycle mat gino · teer (ek taraf, Maths -> Physics) = Kahn's (indegree), saare na nikle to cycle (Course Schedule).
 
 **DFS NAHI LAGTA:**
-1. **SEEDHI DEEWAR wali shape** (rectangle / square, sirf 1 se bhara) -> maximal rectangle = har row histogram (**STACK**, 06_STACK). DFS kone pe mud ke L / T akshar jaisi mudi hui shape bhi gin leta:
+1. **SEEDHI DEEWAR wali shape** (rectangle / square, sirf 1 se bhara) -> maximal rectangle = har row histogram (**STACK**, 06_STACK). DFS kone pe mud ke L / T character jaisi mudi hui shape bhi gin leta:
    ```
    1 0 1 0 0
    1 0 1 1 1        DFS   = 13  (saare jude 1, mude hue kone samet)
@@ -611,7 +611,7 @@ do tukde, beech me koi edge nahi -> 2
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar ISLANDS ka bhai.
-- Islands me padosi grid ke 4 khaane the. Yahan grid nahi, padosi kahan se milenge?
+- Islands me padosi grid ke 4 cells the. Yahan grid nahi, padosi kahan se milenge?
 - copy pe n=4, edges [[0,1],[2,3]] bana: Islands jaisa outer loop chalao, naya group kab gina?
 
 </details>
@@ -948,7 +948,7 @@ upar ISLANDS ka bhai.
 >
 > ```
 > DFS(0,0)   zameen, duba do (0)   neeche (1,0) gaya
-> DFS(1,0)   chaaron taraf paani / kinara / duba hua   -> chaaron 0 laute
+> DFS(1,0)   chaaron taraf paani / boundary / duba hua   -> chaaron 0 laute
 >            par (1,0) khud zameen thi                 -> DFS(1,0) kitna lautaye?
 > ```
 >
@@ -1016,7 +1016,7 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BOUNDARY SE ULTA DFS  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Surrounded Regions (LC-130) -> Pacific Atlantic Water Flow (LC-417).** Dil dono ka: har cell se mat dhoondho, ULTA chalo. Kinare (boundary) ke cell se DFS, vis mark, phir poora grid ghoom ke dekho.
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Surrounded Regions (LC-130) -> Pacific Atlantic Water Flow (LC-417).** Dil dono ka: har cell se mat dhoondho, ULTA chalo. Boundary ke cell se DFS, vis mark, phir poora grid ghoom ke dekho.
 >
 > **Surrounded Regions ki trick: jo O BOUNDARY se connected hai, wo kabhi surrounded nahi ho sakta (X nahi banega). Baaki saare O surrounded hain -> X.** (Striver G-14)
 > ```
@@ -1130,7 +1130,7 @@ Kyun:    do alag group, dono boundary se jude:
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **ulta socho:** surrounded dhoondhne ki jagah, boundary se connected wale pehle pakdo. Wo kabhi X nahi banenge.
-> - **boundary = 4 kinaare:** first row (i = 0), last row (i = n - 1), first column (j = 0), last column (j = m - 1).
+> - **boundary = 4 edges:** first row (i = 0), last row (i = n - 1), first column (j = 0), last column (j = m - 1).
 > - **step 1:** chaaron boundary pe jo O mile, usse DFS, jo chhua wo vis.
 > - **step 2:** jo O bacha aur vis nahi, wahi surrounded -> X.
 >
@@ -1139,7 +1139,7 @@ Kyun:    do alag group, dono boundary se jude:
 > [!TIP]
 > **Arpan bhai, RUK. Ye tune khud pakda (19-Dec, REDO_1 10/10):** "Boundary se shuru karo. Jo boundary se connected hai, wo kabhi surrounded ho hi nahi sakta, kyunki ek taraf se bahar khula hai. To boundary se DFS chala ke sabko visited kar do. Jo visited ho gaye, wo hamare nahi, wo convert hone ke nahi. Isliye aakhri for loop me `!vis` likha tha."
 >
-> Ratta nahi, pattern hai: kuch "andar band" dhoondhna ho to andar se mat dhoondho, KINARE se ulta chalo. Pacific Atlantic bhi yahi (neeche).
+> Ratta nahi, pattern hai: kuch "andar band" dhoondhna ho to andar se mat dhoondho, BOUNDARY se ulta chalo. Pacific Atlantic bhi yahi (neeche).
 
 **CODE**
 ```cpp
@@ -1202,7 +1202,7 @@ void fill(int n, int m, vector<vector<char>> &mat)
 
 **SAWAAL**
 
-m x n grid me har cell ki height di hai. PACIFIC samundar grid ke UPAR aur LEFT kinare pe hai, ATLANTIC NEECHE aur RIGHT kinare pe.
+m x n grid me har cell ki height di hai. PACIFIC samundar grid ke UPAR aur LEFT edge pe hai, ATLANTIC NEECHE aur RIGHT edge pe.
 Baarish ka paani ek cell se padosi cell (upar / neeche / left / right) me tabhi jaata hai jab padosi ki height <= is cell ki height ho.
 Wo saare cells lautao jahan se paani DONO samundar tak pahunch sake.
 
@@ -1226,7 +1226,7 @@ Kyun:   (0,0) = 1 PACIFIC ko chhoo raha, par dono padosi (2 aur 4) usse bade -> 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar SURROUNDED REGIONS ka bhai.
-- Surrounded me har O se dhoondha nahi, kinare se andar chale. Yahan har cell se dono samundar dhoondhoge, ya samundar se andar?
+- Surrounded me har O se dhoondha nahi, boundary se andar chale. Yahan har cell se dono samundar dhoondhoge, ya samundar se andar?
 - Surrounded me padosi me jaane ki shart 'O' thi. Yahan kya hogi?
 
 </details>
@@ -1264,10 +1264,10 @@ upar SURROUNDED REGIONS ka bhai.
 > dono -> (1,3) ans me
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (har cell se dhoondhna = bahut kaam. ULTA chal: kinare wale to pehle se samundar ko chhoo rahe, wahin se andar)
+> **▸ CODE KI TARAH CHAL** (har cell se dhoondhna = bahut kaam. ULTA chal: boundary wale to pehle se samundar ko chhoo rahe, wahin se andar)
 >
 > ```
-> PACIFIC ke kinare = first row (i = 0) + first col (j = 0)
+> PACIFIC ke edges = first row (i = 0) + first col (j = 0)
 >
 > (0,2) = 2 = prev   ->  padosi neeche (1,2) = 3
 >                        2 <= 3 ? haan -> (1,2) bhi PACIFIC
@@ -1313,7 +1313,7 @@ upar SURROUNDED REGIONS ka bhai.
 > [!TIP]
 > **Arpan bhai, RUK. Ye tune khud pakda (19-Dec, REDO_1 10/10): DFS ko prev me `heights[row][col]` kyun, `heights[newRow][newCol]` kyun nahi?**
 >
-> Shuru me kinare pe khade, prev = `INT_MIN`, abhi koi pichhla hai hi nahi. Maan lo [1, 2, 3], 1 pe khade: 1 ki jaanch ho gayi, vis ho gaya. Ab padosi 2 ke liye "pichhla" kaun hai? Main, yaani 1. To padosi ko MERI height deni padegi, `heights[row][col]`. `heights[newRow][newCol]` bhejoge to padosi apne aap se tulna karega, pichhla chhoot jaayega (aur `newRow` abhi bahar bhi ho sakta, bound ki jaanch to DFS ke andar hoti hai).
+> Shuru me boundary pe khade, prev = `INT_MIN`, abhi koi pichhla hai hi nahi. Maan lo [1, 2, 3], 1 pe khade: 1 ki jaanch ho gayi, vis ho gaya. Ab padosi 2 ke liye "pichhla" kaun hai? Main, yaani 1. To padosi ko MERI height deni padegi, `heights[row][col]`. `heights[newRow][newCol]` bhejoge to padosi apne aap se tulna karega, pichhla chhoot jaayega (aur `newRow` abhi bahar bhi ho sakta, bound ki jaanch to DFS ke andar hoti hai).
 
 **CODE**
 ```cpp
@@ -1354,8 +1354,8 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 
     for (int j = 0; j < n; j++)
     {
-        // ★ prev = INT_MIN: kinare ka cell kisi bhi height ka ho, prevCellVal > heights false hi rahe, kinara hamesha T
-        //   prev bada hota (maan lo 3) to (0,0) = 1 pe 3 > 1 -> return, kinara hi chhoot jaata
+        // ★ prev = INT_MIN: boundary ka cell kisi bhi height ka ho, prevCellVal > heights false hi rahe, boundary hamesha T
+        //   prev bada hota (maan lo 3) to (0,0) = 1 pe 3 > 1 -> return, boundary hi chhoot jaata
         DFS(heights, 0, j, INT_MIN, pacificVisited);           // first row -> PACIFIC
         DFS(heights, m - 1, j, INT_MIN, atlanticVisited);      // last row  -> ATLANTIC
     }
@@ -1649,7 +1649,7 @@ Kyun:   a -> c seedha ek character badal ke. 2 word (a aur c).
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti same hai. Shuruaat kitni jagah se, aur padosi kaise milenge, dono alag (10-Dec Arpan ne pakda).
-- Rotting me padosi grid ke 4 khaane pehle se taiyaar the aur har level = ek minute. Yahan padosi kahin likhe hi nahi: kaun padosi hai, wo kaise dhoondhoge? aur level kya gin raha?
+- Rotting me padosi grid ke 4 cells pehle se taiyaar the aur har level = ek minute. Yahan padosi kahin likhe hi nahi: kaun padosi hai, wo kaise dhoondhoge? aur level kya gin raha?
 - copy pe a -> c, list = [a,b,c] chala: level 1 me kaun, level 2 me kaun? c kis level pe mila?
 
 </details>
@@ -2788,7 +2788,7 @@ upar DIJKSTRA ka bhai.
 > Pehle adj khud banao (sawaal ne edges nahi diye, sirf points):
 > ```
 > i = 0:  j = 1, 2, 3, 4      (j = i + 1 se)
->         0-1 ki doori nikaali  ->  adj[0] me {1, 4}  aur usi waqt adj[1] me {0, 4}
+>         0-1 ki distance nikaali  ->  adj[0] me {1, 4}  aur usi waqt adj[1] me {0, 4}
 > i = 1:  j = 2, 3, 4         (1-0 dobara nahi, i = 0 pe ho chuka)
 > ```
 >

@@ -88,7 +88,7 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 
 **SAWAAL**
 
-Do barabar lambai ki string s aur t di hain.
+Do barabar length ki string s aur t di hain.
 Kya s ke har character ko kisi ek pakke character se badal ke t ban sakti hai?
 Ek character hamesha ek hi character banega, aur do alag character ek hi character nahi ban sakte (one-to-one).
 true ya false lautao.
@@ -477,7 +477,7 @@ Kyun:   s me 't' hai, t me nahi. t me 'c' hai, s me nahi.
 ```
 Input:  s = "a", t = "ab"
 Output: false
-Kyun:   lambai hi alag (1 aur 2). t me 'b' extra hai.
+Kyun:   length hi alag (1 aur 2). t me 'b' extra hai.
 ```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
@@ -513,7 +513,7 @@ Kyun:   lambai hi alag (1 aur 2). t me 'b' extra hai.
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **map {character -> ginti}:** s pe ++, t pe --.
-> - **lambai alag -> turant false.**
+> - **length alag -> turant false.**
 > - **teesra loop: koi bhi ginti `!= 0` -> false**, sab 0 -> true.
 >
 > </details>
@@ -538,7 +538,7 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
         mp[it]--;                           // t se --
     for (auto &it : mp) {
         if (it.second != 0)                 // ★ != 0 (sirf > 0 nahi, -ve bhi aata)
-                                            //   (lambai pehle jaanchi hai, isliye > 0 bhi kaafi; != 0 bhi sahi)
+                                            //   (length pehle jaanchi hai, isliye > 0 bhi kaafi; != 0 bhi sahi)
                                             // ★ > 1 NAHI (ye likha tha): "rat", "car" pe t ki ginti 1 bachi (c ki -1),
                                             // ★ > 1 ne nahi pakdi = true aaya, sahi false
             return false;
@@ -710,7 +710,7 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 >     mp[sum]++;
 >
 >
-> Longest Subarray with Sum K                        <- upar wala, bas ginti ki jagah LAMBAI
+> Longest Subarray with Sum K                        <- upar wala, bas ginti ki jagah LENGTH
 >     mp[0] = -1;                                    (shuru se tukda: i - (-1) = i + 1)
 >     sum += nums[i];
 >     if (mp.count(sum - k))
@@ -858,30 +858,30 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
 **SAWAAL**
 
 Ek array aur ek number k diya hai (minus number bhi ho sakte hain).
-Sabse lamba lagaatar subarray dhoondo jiska jod theek k ho, aur uski lambai lautao.
+Sabse lamba lagaatar subarray dhoondo jiska jod theek k ho, aur uski length lautao.
 Koi na mile to 0.
 
 **Example 1**
 ```
 Input:  nums = [3,-1,4,-2,2,1], k = 4
 Output: 5
-Kyun:   [-1,4,-2,2,1] ka jod 4, lambai 5.
-        [4] bhi 4 hai par lambai sirf 1. poora array 7 hai, 4 nahi.
+Kyun:   [-1,4,-2,2,1] ka jod 4, length 5.
+        [4] bhi 4 hai par length sirf 1. poora array 7 hai, 4 nahi.
 ```
 
 **Example 2**
 ```
 Input:  nums = [1,-1,5,-2,3], k = 3
 Output: 4
-Kyun:   [1,-1,5,-2] ka jod 3, lambai 4.
-        [5,-2] bhi 3 par lambai 2. poora array 6 hai, 3 nahi.
+Kyun:   [1,-1,5,-2] ka jod 3, length 4.
+        [5,-2] bhi 3 par length 2. poora array 6 hai, 3 nahi.
 ```
 
 **Example 3**
 ```
 Input:  nums = [-2,-1,2,1], k = 1
 Output: 2
-Kyun:   [-1,2] ka jod 1, lambai 2. [1] bhi 1 par lambai 1.
+Kyun:   [-1,2] ka jod 1, length 2. [1] bhi 1 par length 1.
         3 ya 4 lambi koi bhi window ka jod 1 nahi banta.
 ```
 
@@ -891,7 +891,7 @@ Kyun:   [-1,2] ka jod 1, lambai 2. [1] bhi 1 par lambai 1.
 
 upar SUBARRAY SUM = K ka bhai.
 - Upar jod k wale tukde gine. Yahan sabse lamba chahiye: map me ginti ki jagah kya rakhna kaam aayega?
-- copy pe [2,-2,3], k = 3 chala: har i pe sum, sum - k aur tukde ki lambai likh.
+- copy pe [2,-2,3], k = 3 chala: har i pe sum, sum - k aur tukde ki length likh.
 
 </details>
 
@@ -944,7 +944,7 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> har baar `mp[sum] = i` (baad wala index, tukda chhota) · lambai `i - mp[sum - k] + 1` (wo index tukde me nahi)
+> har baar `mp[sum] = i` (baad wala index, tukda chhota) · length `i - mp[sum - k] + 1` (wo index tukde me nahi)
 >
 > </details>
 
@@ -952,17 +952,17 @@ upar SUBARRAY SUM = K ka bhai.
 
 > [!IMPORTANT]
 > **FARAK (subarray sum = k se):**
-> start: mp[0] = 1 ki jagah mp[0] = -1   (index -1: shuru se i tak ka tukda, lambai = i + 1)
+> start: mp[0] = 1 ki jagah mp[0] = -1   (index -1: shuru se i tak ka tukda, length = i + 1)
 
 <details><summary>SUM - K KYUN CHALTA HAI (upar SUBARRAY SUM = K wali hi trick) (dry run ke baad khol)</summary>
 
 ```
 Wahi trick: dhadadhad chalo, sum jodo, sum - k map me dhoondo. Mila to wahan ke baad se yahan tak jod = k.
-Bas yahan map me PEHLA index rakha, to lambai = i - mp[sum - k].
+Bas yahan map me PEHLA index rakha, to length = i - mp[sum - k].
 
 [3,-1,4,-2,2,1], k=4      shuru: mp = {0:-1}
 
-i  num  sum  sum-k  map me?          lambai        ans   map me daala
+i  num  sum  sum-k  map me?          length        ans   map me daala
 0   3    3    -1    nahi             -             0     3:0
 1  -1    2    -2    nahi             -             0     2:1
 2   4    6     2    haan, index 1    2-1 = 1       1     6:2
@@ -970,9 +970,9 @@ i  num  sum  sum-k  map me?          lambai        ans   map me daala
 4   2    6     2    haan, index 1    4-1 = 3       4     (6 pehle se, skip)
 5   1    7     3    haan, index 0    5-0 = 5       5     7:5
 
-i=3: sum 4, 4 - 4 = 0 -> shuru se yahan tak jod 4 -> [3,-1,4,-2], lambai 4
+i=3: sum 4, 4 - 4 = 0 -> shuru se yahan tak jod 4 -> [3,-1,4,-2], length 4
 i=5: sum 7, 7 - 4 = 3 -> 3 index 0 pe pada -> index 0 ke baad se yahan tak jod 4
-     -> [-1,4,-2,2,1], lambai 5 - 0 = 5
+     -> [-1,4,-2,2,1], length 5 - 0 = 5
 ```
 
 </details>
@@ -981,8 +981,8 @@ i=5: sum 7, 7 - 4 = 3 -> 3 index 0 pe pada -> index 0 ke baad se yahan tak jod 4
 ```cpp
 int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -> pehla index}
     unordered_map<int, int> mp;
-    mp[0] = -1;                             // ★ index -1: shuru se hi jod k ho to lambai i - (-1) = i + 1
-                                            //   e.g. [1,2,3], k=3: i=1 pe sum 3, sum-k = 0 -> mp[0] = -1 se lambai 1-(-1) = 2 ([1,2]); bina iske sirf [3] = 1
+    mp[0] = -1;                             // ★ index -1: shuru se hi jod k ho to length i - (-1) = i + 1
+                                            //   e.g. [1,2,3], k=3: i=1 pe sum 3, sum-k = 0 -> mp[0] = -1 se length 1-(-1) = 2 ([1,2]); bina iske sirf [3] = 1
                                             //   e.g. (Arpan, 13-Dec redo) [1,-1,5,-2,3], k=3: i=3 pe sum 3, sum-k = 0. Tukda index 0 se 3 = [1,-1,5,-2], lambai 4.
                                             //        mp[0] = 0 rakha to 3 - 0 = 3 (galat). mp[0] = -1 to 3 - (-1) = 4 (sahi)
     int sum = 0;
@@ -990,12 +990,12 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
     for (int i = 0; i < nums.size(); i++) {
         sum += nums[i];                     // running sum
         if (mp.count(sum - k)) {            // sum - k pehle dikha? to wahan ke baad se i tak jod = k
-            ans = max(ans, i - mp[sum - k]);// ★ lambai = i - us index (+1 nahi, wo index tukde me nahi)
+            ans = max(ans, i - mp[sum - k]);// ★ length = i - us index (+1 nahi, wo index tukde me nahi)
         }
         if (!mp.count(sum))                 // ★ override se bachao: PEHLA index hi rakho,
             mp[sum] = i;                    //   baad wala likh diya to tukda chhota ho jaayega
                                             //   e.g. [0,0,0], k=0 (sahi 3): sum har baar 0. Guard NAHI to mp[0] = 0, phir 1, phir 2 likhta;
-                                            //        i=2 pe lambai 2 - 1 = 1 (galat). Guard HAI to mp[0] = -1 hi rehta; i=2 pe 2 - (-1) = 3
+                                            //        i=2 pe length 2 - 1 = 1 (galat). Guard HAI to mp[0] = -1 hi rehta; i=2 pe 2 - (-1) = 3
     }
     return ans;
 }
@@ -1588,15 +1588,15 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): ENCODE / DECODE, har string ke aage "lambai#" ──
+#### ── AKELA SAWAAL (koi parivaar nahi): ENCODE / DECODE, har string ke aage "length#" ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage lambai likh do, phir decode me seedha utne character utha lo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe Hello World chala le, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage length likh do, phir decode me seedha utne character utha lo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe Hello World chala le, pata lag jaayega.
 > Khaas lines:
 > ```
 > Encode and Decode Strings (LC-271)
-> encode :  lambai + '#' + shabd                    ("Hello" -> "5#Hello")
-> decode :  '#' tak digit padho ->  len = len * 10 + (s[i] - '0');   (lambai do digit ki bhi)
+> encode :  length + '#' + shabd                    ("Hello" -> "5#Hello")
+> decode :  '#' tak digit padho ->  len = len * 10 + (s[i] - '0');   (length do digit ki bhi)
 >           '#' kooda, phir       ->  s.substr(i, len);
 >                                     i += len;
 > ```
@@ -1658,7 +1658,7 @@ Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 > ["Hello", "World"]
 > ```
 >
-> **▸ AANKH SE DEKH** (lambai kya ban rahi)
+> **▸ AANKH SE DEKH** (length kya ban rahi)
 >
 > ```
 > "Hello" ki 5, "World" ki bhi 5.
@@ -1667,7 +1667,7 @@ Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> Har string ke aage uski lambai likh, phir #, phir string. "Hello" ke aage kya likha? "World" ke aage?
+> Har string ke aage uski length likh, phir #, phir string. "Hello" ke aage kya likha? "World" ke aage?
 > Poori encoded string copy pe likh, index ke saath.
 > ```
 >
@@ -1689,7 +1689,7 @@ Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 >      substr(9, 5) = "World";  i = 9 + 5 = 14 = size -> khatam
 >
 > do digit: "55#..."  '5' -> len 5,  '5' -> 5*10 + 5 = 55,  '#' -> ruko
-> andar '#': "a#b" -> "3#a#b"; '#' sirf lambai ke baad dhoondha, phir seedha 3 character utha liye
+> andar '#': "a#b" -> "3#a#b"; '#' sirf length ke baad dhoondha, phir seedha 3 character utha liye
 > ```
 >
 > </details>
@@ -1699,8 +1699,8 @@ Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 string encode(vector<string> &strs) {
     string encoded;
     for (auto &it : strs) {
-        encoded += to_string(it.size());    // lambai pehle: "5"
-        encoded += '#';                     // lambai khatam ka nishaan
+        encoded += to_string(it.size());    // length pehle: "5"
+        encoded += '#';                     // length khatam ka nishaan
         encoded += it;                      // phir asli string: "Hello"  =>  "5#Hello"
     }
     return encoded;
@@ -1711,14 +1711,14 @@ vector<string> decode(string s) {
     int i = 0;
     while (i < s.size()) {
         int len = 0;
-        while (s[i] != '#') {               // '#' tak saare digit = lambai
+        while (s[i] != '#') {               // '#' tak saare digit = length
             len = len * 10 + (s[i] - '0');  // ★ "55": 5, phir 5*10 + 5 = 55 (ek-ek digit jod ke)
             i++;
         }
         i++;                                // '#' ko chhodo, ab asli string shuru
         string temp = s.substr(i, len);     // ★ seedha len character utha lo; andar '#' ho to bhi koi farak nahi
         ans.push_back(temp);                //   e.g. "3#a#b": len 3 -> "a#b", andar wala '#' kabhi dekha hi nahi
-        i += len;                           // agli string ki lambai pe koodo
+        i += len;                           // agli string ki length pe koodo
     }
     return ans;
 }

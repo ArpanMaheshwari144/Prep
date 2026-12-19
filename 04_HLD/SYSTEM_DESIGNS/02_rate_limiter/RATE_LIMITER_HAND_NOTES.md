@@ -163,7 +163,7 @@ Had ek dabbe me rakh lete hain, har bande ke liye: is dabbe se token nikaalo aur
 
 **Arpan:** Token bucket, sliding window, fixed window, leaky bucket; par token bucket bahut popular hai.
 
-*Technical me:* fixed window (kinare pe dugni, upar wali dikkat), sliding window (ghadi khisakti), leaky bucket (ek raftaar se nikalta, burst nahi), token bucket (burst allow, simple), isliye token bucket chuna.
+*Technical me:* fixed window (edge pe dugni, upar wali dikkat), sliding window (ghadi khisakti), leaky bucket (ek raftaar se nikalta, burst nahi), token bucket (burst allow, simple), isliye token bucket chuna.
 
 **▸ Neeche gaye: token bharta kaun**
 

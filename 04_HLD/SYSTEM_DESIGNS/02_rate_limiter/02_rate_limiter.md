@@ -181,7 +181,7 @@ token nikaalo aur aage badho. Dabbe ki ek raftaar hoti hai, itne second me ek to
 user apni raftaar se aata. User der tak nahi aaya to uska dabba poora bhara
 (had tak, 5 token), to ek saath 5 le sakta, koi dikkat nahi.
 
-**Asli naam:** ghadi ka khaata = fixed window (kinare pe dugni), token ka dabba = token bucket, apni raftaar se bhare =
+**Asli naam:** ghadi ka khaata = fixed window (edge pe dugni), token ka dabba = token bucket, apni raftaar se bhare =
 refill rate (OTP: max 5, har 2 minute me 1, aam raftaar 10 min me 5, request aane pe hi hisaab = lazy refill), der baad aaya to bahut token =
 burst allow. Sirf 2 number rakhne padte (kitne bache, aakhri baar kab).
 

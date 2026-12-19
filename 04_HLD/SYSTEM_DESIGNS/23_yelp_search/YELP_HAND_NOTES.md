@@ -32,7 +32,7 @@ saath me:
   · Postgres = asli sach (naam, menu, khula / band)
 
  1   "burger" pe 8 sec, "burgr" pe zero          ->  aas-paas (geohash) + Elasticsearch, galat spelling bhi (geo filter, fuzzy)
- 1b  aas-paas kam restaurant mile                ->  hexagon ka ghera bada karte jao, phir rating se sort (H3 k-ring)
+ 1b  aas-paas kam restaurant mile                ->  hexagon ka ring bada karte jao, phir rating se sort (H3 k-ring)
  1c  DB kaunsa                                   ->  writes kam, NoSQL nahi: AWS RDS Postgres = asli sach, search ES pe
  2   Burger Singh band, search me abhi bhi       ->  Postgres aur ES sync, band dukaan "Closed" dikhe, Zomato jaisa (DB -> search sync)
  3   dopahar ka naya burger, ES ko raat 2 baje   ->  badlaav aate hi event ES ko + raat ki job jo chhoota (change event, reconciliation)

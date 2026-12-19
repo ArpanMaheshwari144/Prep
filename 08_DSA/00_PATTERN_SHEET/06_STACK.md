@@ -319,7 +319,7 @@ vector<int> nextGreater(vector<int> &nums) {
 
 **SAWAAL**
 
-temps[] me har din ka taapmaan diya hai.
+temps[] me har din ka temperature diya hai.
 Har din ke liye batao ki kitne din baad pehla usse garam din aata hai.
 Garam din kabhi na aaye to 0.
 
@@ -409,15 +409,15 @@ upar NEXT GREATER ka bhai.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. NEXT GREATER se kya badla: `ans` me garmi likhi ya kuch aur?
-> 2. Rakhe me taapmaan rakha ya din (index)? Kyun?
+> 2. Rakhe me temperature rakha ya din (index)? Kyun?
 > 3. Jise kabhi garam din na mile, uske `ans` me kya?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **`ans[tp] = i - tp`:** garmi nahi, kitne din baad. Baaki code NEXT GREATER hi.
-> - **index rakho:** din ka farak index se hi nikalta, taapmaan se nahi.
+> - **index rakho:** din ka farak index se hi nikalta, temperature se nahi.
 > - **`ans(n, 0)`:** garam din na mile to 0 (yahan -1 nahi).
-> - **`<` (`<=` nahi):** barabar taapmaan garam nahi.
+> - **`<` (`<=` nahi):** barabar temperature garam nahi.
 > - **Arpan (19-Jun):** "for loop chala, bada element aaye to chhota pop kar do, koi chhota element nahi rakhna." · "73 ke liye 73 warmer nahi, bada hi milna hai."
 >
 > </details>
@@ -564,7 +564,7 @@ upar NEXT GREATER ka bhai.
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. Loop kab tak chalaoge ki aakhri 1 ko 2 dikhe?
 > 2. i = 4 pe array ka asli index kaise nikaaloge? Rakhe me i daaloge ya asli index?
-> 3. `ans` kitne khaane ka?
+> 3. `ans` kitne cells ka?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -1260,7 +1260,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
            ans   = 2                     (sahi 4)
            wajah : deewar aakhri bar ke UPAR rakh di, uske BAAD nahi
 
-     FAYDA: NS - PS - 1 kinare wale bar pe bhi sahi, alag if-else nahi.
+     FAYDA: NS - PS - 1 edge wale bar pe bhi sahi, alag if-else nahi.
 ```
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>

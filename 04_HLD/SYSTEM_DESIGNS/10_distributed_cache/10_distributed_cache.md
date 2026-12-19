@@ -39,7 +39,7 @@ saath me:
  5e  naam badla, turant khola, purana dikha        ->  naam 30 sec, photo 10-30 min (per-key TTL)
  6   Priya viral, 10,000 miss, sab DB pe           ->  ek chhotu jaaye, baaki ruko (single flight); backup bheed se ek
  6b  aur raaste?                                   ->  do chhotu, hot key lambi umar, 3 copy alag expire (TTL jitter)
- 6c  live score ki patti, har ball badle           ->  score badle to turant parchi pe (write-through)
+ 6c  live score bar, har ball badle                ->  score badle to turant parchi pe (write-through)
  6d  chhotu dheeme DB pe 2 min atka                ->  DB ki padhne wali copy (read replica), dheemi chhodo doosri pe
  6e  saari copy bhi dheemi                         ->  purana dikhao (serve stale), local cache 30-45 sec TTL
  6f  chhotu parchi laaya, baaki bheed              ->  traffic dheere-dheere wapas (ramp-up), ek saath nahi
@@ -195,8 +195,8 @@ flowchart TB
 
 10 machine, formula `hash(key) % 10`, Ravi machine 3 pe. 11vi machine judi, formula `% 11`, ab Ravi ke liye machine
 7, jahan uska data hi nahi. Lagbhag har key ki jagah badli, saari request miss, sab DB pe, DB baith gaya. To ring
-lagao. Ek gol ring me machines paas-paas baithi hain. Key ka hash do khaanon ke beech gira to
-aage ke sabse paas wale khaane pe chala jaata. Kho-kho dekha hai? Bada bhaagta hai to main sabse paas wale bande ko
+lagao. Ek gol ring me machines paas-paas baithi hain. Key ka hash do slots ke beech gira to
+aage ke sabse paas wale slot pe chala jaata. Kho-kho dekha hai? Bada bhaagta hai to main sabse paas wale bande ko
 dhakka deta hoon: chal tu pakad jaake. Ya do padaav hain, ek 50 km pe, agla 100 km pe; gaadi ki headlight kharab hui
 to main sabse paas wale padaav pe chupchaap ruk jaunga, 100 km pe nahi jaunga. Jaise highway pe petrol 50 km ka bacha
 to paas ka pump dhoondhta hoon, door wala nahi; key bhi ring pe jahan giri, uske paas wale dabbe me jaati. Nayi
@@ -208,7 +208,7 @@ pump peeche paas me hai, par highway pe U-turn nahi lete, ek hi disha me badhna 
 paas ho, gaadi aage wale pump pe hi jaayegi. Kho-kho me bhi same: usi pe dhyaan jo us disha me baitha. Key bhi
 52 pe jaati.
 
-**Asli naam:** ring = consistent hashing, "aage ke sabse paas wale khaane pe" = key ghadi ki disha me agli machine pe
+**Asli naam:** ring = consistent hashing, "aage ke sabse paas wale slot pe" = key ghadi ki disha me agli machine pe
 (hamesha aage wali, peeche wali nahi, chahe peeche wali zyada paas ho; ek hi disha tay hai, isliye dhoondhne pe har baar
 wahi machine milti). Kho-kho / headlight / paas ka petrol pump = machine giri to uski keys aage wali agli machine
 sambhalti, door wali nahi. Machine judi to sirf uske paas ki key hilti, ~1/N key (`%` me lagbhag
@@ -321,7 +321,7 @@ company kya chahti hai us pe.
 **Asli naam:** do chhotu = redundant fetch, hot key lambi umar = longer TTL, alag-alag expire = TTL jitter (staggered
 expiry).
 
-**Maan lo India-Pakistan ka match, profile page ke upar live score ki patti, hazaron log refresh kar rahe:** score
+**Maan lo India-Pakistan ka match, profile page ke upar live score bar, hazaron log refresh kar rahe:** score
 parchi (Redis) me rakhna majboori hai, warna har refresh DB pe. Lambi umar galat nahi, par score har ball badalta: umar
 1 minute aur chhakka laga to 1 minute purana score. Isliye score badla to chhotu turant parchi pe naya likh de.
 **Asli naam:** score badalte hi parchi pe naya = write-through (update on write) · lambi umar = sirf kam badalne wali key

@@ -1122,7 +1122,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >             return count <= k;
 >
 >
-> Aggressive Cows (GFG / SPOJ)                       <- ULTA: yahan SABSE BADA chahiye (min doori ko MAX)
+> Aggressive Cows (GFG / SPOJ)                       <- ULTA: yahan SABSE BADA chahiye (min distance ko MAX)
 >     pehle sort(stalls)
 >     low = 1,   high = sabse badi jagah
 >     if (solve(mid)) {                              (chal gaya -> aur BADA try, right)
@@ -1130,7 +1130,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >         low = mid + 1;
 >     }
 >     else high = mid - 1;
->     solve:  if (nums[i] - lastPos >= mid) {        (itni doori pe agli gaay)
+>     solve:  if (nums[i] - lastPos >= mid) {        (itni distance pe agli gaay)
 >                 count++;
 >                 if (count == k)
 >                     return true;
@@ -1173,7 +1173,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 > | koko | speed k se kha liya | k se badi har speed se bhi khaayega |
 > | ship | capacity C se D din me ho gaya | C se badi har capacity se bhi hoga |
 > | split | sabse bada tukda <= X rakh ke k tukde ban gaye | X se bade har X pe bhi banenge |
-> | cows (ULTA) | doori d pe sab gaayein baith gayi | d se CHHOTI har doori pe bhi baithengi -> HAAN pe right |
+> | cows (ULTA) | distance d pe sab gaayein baith gayi | d se CHHOTI har distance pe bhi baithengi -> HAAN pe right |
 > | guldaste | d din me m guldaste ban gaye | d se zyada har din pe bhi banenge |
 
 
@@ -1377,7 +1377,7 @@ upar KOKO ka bhai.
 >  ?  |  ?   |  4  | [3] [2, 2] [4] [1] [4]                            |  5  | 5 > 3 nahi chala -> ?
 >  ?  |  ?   |  5  | [3, 2] [2] [4, 1] [4]                             |  4  | 4 > 3 nahi chala -> ?
 >
-> (ye code ke ASLI round hain, isi kram me: low / high khud bhar, mid khud nikaal ke milao)
+> (ye code ke ASLI round hain, isi order me: low / high khud bhar, mid khud nikaal ke milao)
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
@@ -1532,7 +1532,7 @@ upar SHIP ka bhai.
 >  ?  |  ?   | 16  | [7, 2, 5] [10] [8]                                |   3   | 3 > 2 nahi chala -> ?
 >  ?  |  ?   | 17  | [7, 2, 5] [10] [8]                                |   3   | 3 > 2 nahi chala -> ?
 >
-> (ye code ke ASLI round hain, isi kram me: low / high khud bhar, mid khud nikaal ke milao)
+> (ye code ke ASLI round hain, isi order me: low / high khud bhar, mid khud nikaal ke milao)
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
@@ -1605,21 +1605,21 @@ int splitArray(vector<int> &nums, int k) {
 **SAWAAL**
 
 n stall ek line pe, stalls[i] = jagah (sorted NAHI diye). k gaayein, har gaay alag stall me.
-Aisa rakho ki kisi bhi do gaayon ke beech ki SABSE KAM doori jitni ho sake utni BADI ho. Wo doori lautao.
+Aisa rakho ki kisi bhi do gaayon ke beech ki SABSE KAM distance jitni ho sake utni BADI ho. Wo distance lautao.
 
 **Example 1** (Striver BS-17 wala)
 ```
 Input:  stalls = [0,3,4,7,10,9], k = 4
 Output: 3
-Kyun:   sort: 0 3 4 7 9 10. 0, 3, 7, 10 pe rakho: dooriyan 3, 4, 3 -> sabse kam 3.
-        doori 4 rakhni ho: 0, 4, 9 -> sirf 3 gaay bachi. Isliye 3.
+Kyun:   sort: 0 3 4 7 9 10. 0, 3, 7, 10 pe rakho: distances 3, 4, 3 -> sabse kam 3.
+        distance 4 rakhni ho: 0, 4, 9 -> sirf 3 gaay bachi. Isliye 3.
 ```
 
 **Example 2**
 ```
 Input:  stalls = [1,2,4,8,9], k = 3
 Output: 3
-Kyun:   1, 4, 8 pe: dooriyan 3, 4 -> sabse kam 3.
+Kyun:   1, 4, 8 pe: distances 3, 4 -> sabse kam 3.
 ```
 
 **Example 3**
@@ -1634,8 +1634,8 @@ Kyun:   do hi gaay: 1 aur 6.
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar KOKO ka bhai.
-- Koko me "kam se kam" speed chahiye thi. Yahan "sabse kam doori" ko kya karna hai: chhota ya bada?
-- doori 3 se gaayein baith gayi, to 2 se baithengi? 4 se nahi baithi, to 5 se? Line kis taraf HAAN hai?
+- Koko me "kam se kam" speed chahiye thi. Yahan "sabse kam distance" ko kya karna hai: chhota ya bada?
+- distance 3 se gaayein baith gayi, to 2 se baithengi? 4 se nahi baithi, to 5 se? Line kis taraf HAAN hai?
 
 </details>
 
@@ -1648,34 +1648,34 @@ upar KOKO ka bhai.
 >
 > ```
 > stalls = [0,3,4,7,10,9], k = 4
-> line pe kram se:   0    3    4    7    9    10
+> line pe order se:   0    3    4    7    9    10
 > ```
 >
-> **▸ AANKH SE DEKH** (4 gaayein bithane ke kai tareeke; har tareeke me PAAS-PAAS wali gaayon ki doori dekho, unme SABSE KAM)
+> **▸ AANKH SE DEKH** (4 gaayein bithane ke kai tareeke; har tareeke me PAAS-PAAS wali gaayon ki distance dekho, unme SABSE KAM)
 >
 > ```
 >            0    3    4    7    9    10
-> tareeka 1: C1   C2   C3   C4                 dooriyan 3, 1, 3   -> sabse kam 1
-> tareeka 2: C1        C2        C3   C4       dooriyan 4, 5, 1   -> sabse kam 1
-> tareeka 3: C1        C2   C3        C4       dooriyan 4, 3, 3   -> sabse kam 3
+> tareeka 1: C1   C2   C3   C4                 distances 3, 1, 3   -> sabse kam 1
+> tareeka 2: C1        C2        C3   C4       distances 4, 5, 1   -> sabse kam 1
+> tareeka 3: C1        C2   C3        C4       distances 4, 3, 3   -> sabse kam 3
 >
 > 1, 1, 3 me sabse BADA = 3   ->  jawab 3
 > ```
-> Sabse kam doori hamesha PAAS-PAAS wali gaayon me hi hogi, door wali me nahi. Isliye pehle line pe kram se (sort).
+> Sabse kam distance hamesha PAAS-PAAS wali gaayon me hi hogi, door wali me nahi. Isliye pehle line pe order se (sort).
 >
-> **▸ CODE KI TARAH CHAL** (Striver: ek doori maan lo, C1 hamesha pehle stall pe, agli gaay tab jab doori >= utni)
+> **▸ CODE KI TARAH CHAL** (Striver: ek distance maan lo, C1 hamesha pehle stall pe, agli gaay tab jab distance >= utni)
 >
 > ```
-> doori 1:  C1=0  C2=3  C3=4  C4=7          -> 4 baithi   HAAN
-> doori 2:  C1=0  C2=3  (4 nahi, 1)  C3=7  C4=9   -> HAAN
-> doori 3:  C1=0  C2=3  C3=7  C4=10         -> HAAN
-> doori 4:  C1=0  (3 nahi)  C2=4  (7 nahi)  C3=9  (10 nahi)   -> sirf 3   nahi
+> distance 1:  C1=0  C2=3  C3=4  C4=7          -> 4 baithi   HAAN
+> distance 2:  C1=0  C2=3  (4 nahi, 1)  C3=7  C4=9   -> HAAN
+> distance 3:  C1=0  C2=3  C3=7  C4=10         -> HAAN
+> distance 4:  C1=0  (3 nahi)  C2=4  (7 nahi)  C3=9  (10 nahi)   -> sirf 3   nahi
 >
-> doori:  1     2     3   |   4     5   ...
+> distance:  1     2     3   |   4     5   ...
 >        HAAN  HAAN  HAAN |  nahi  nahi     4 pe nahi baithi to 5, 6 pe bhi nahi  ->  AAKHRI HAAN = 3
 > ```
 >
-> **▸ TERA REDO WALA EXAMPLE** (18-Dec REDO_1: `[1,2,4,8,9]`, k = 3; mid = doori, har mid pe gaayein baant ke dekh)
+> **▸ TERA REDO WALA EXAMPLE** (18-Dec REDO_1: `[1,2,4,8,9]`, k = 3; mid = distance, har mid pe gaayein baant ke dekh)
 >
 > ```
 > line pe:  1   2   4   8   9          low = 1, high = 9 (sabse badi jagah)
@@ -1702,7 +1702,7 @@ upar KOKO ka bhai.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **pehle sort:** jagahein ulti-seedhi hain, line pe kram se bithana hai.
+> - **pehle sort:** jagahein ulti-seedhi hain, line pe order se bithana hai.
 > - **HAAN -> `ans = mid; low = mid + 1;`** Koko ka ULTA: wahan sabse chhota, yahan sabse bada.
 > - **solve:** pehli gaay `nums[0]` pe, agli tab jab `nums[i] - lastPos >= mid`, `count >= k` to HAAN.
 >
@@ -1720,7 +1720,7 @@ bool solve(vector<int> &nums, int k, int mid)
     int lastPos = nums[0], count = 1;
     for (int i = 1; i < nums.size(); i++)
     {
-        if (nums[i] - lastPos >= mid)       // ★ itni doori pe agli gaay
+        if (nums[i] - lastPos >= mid)       // ★ itni distance pe agli gaay
         {
             count++;
             if (count == k)
@@ -1735,8 +1735,8 @@ bool solve(vector<int> &nums, int k, int mid)
 
 int aggressiveCows(vector<int> stalls, int k)
 {
-    sort(begin(stalls), end(stalls));       // ★ pehle sort: jagahein ulti-seedhi hain, line pe kram se bithana hai
-                                            //   bina sort [4,2,1,3,6], k = 2: pehli gaay 4 pe, 2 - 4 minus doori -> 2 aata, sahi 5 (1 aur 6)
+    sort(begin(stalls), end(stalls));       // ★ pehle sort: jagahein ulti-seedhi hain, line pe order se bithana hai
+                                            //   bina sort [4,2,1,3,6], k = 2: pehli gaay 4 pe, 2 - 4 minus distance -> 2 aata, sahi 5 (1 aur 6)
     int low = 1;
     int high = *max_element(begin(stalls), end(stalls));
     int ans = -1;
@@ -2578,7 +2578,7 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> bade array pe BS (Py minus) · kinaare pe seedha `A[Px-1]` / `A[Px]` (array ke bahar) · even me `/ 2` (.5 kat jaata) · `Py = (m + n) / 2 - Px` (beech wala right me)
+> bade array pe BS (Py minus) · edge pe seedha `A[Px-1]` / `A[Px]` (array ke bahar) · even me `/ 2` (.5 kat jaata) · `Py = (m + n) / 2 - Px` (beech wala right me)
 >
 > Pehli baar line ke size pe 10-15 min atka (1, 3, 7 / 7, 11 wali line try ki). Even me bracket chhoota: 3.5 aaya, sahi 2.5. REDO me sahi line wala `if (x1 <= x4 && x2 <= x3)` hi bhool gaya. "Px - 1 kyun?" -> Px ginti hai, index nahi.
 >
@@ -2622,7 +2622,7 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): STRENGTH OF SOLDIERS (asli OA, Telstra iMocha 16-Dec), sort ki copy pe BS, sabse door = KINARA ──
+#### ── AKELA SAWAAL (koi parivaar nahi): STRENGTH OF SOLDIERS (asli OA, Telstra iMocha 16-Dec), sort ki copy pe BS, sabse door = EDGE ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, kisi pattern se seedha nahi aata. Iski trick: SOLDIER `nums` me khada, SAATHI sorted `dummy` me dhoondho.**
@@ -2633,8 +2633,8 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
 >     for i in nums:  limit = 3 * nums[i]
 >         BS on dummy: dummy[mid] <= limit -> j = mid; low = mid + 1   (3 guna tak ka AAKHRI)
 >         j == 0  -> 0                                (line me sirf khud)
->         diff  = |nums[i] - dummy[j]|                (right kinara)
->         diff2 = |nums[i] - dummy[0]|                (left kinara)
+>         diff  = |nums[i] - dummy[j]|                (right edge)
+>         diff2 = |nums[i] - dummy[0]|                (left edge)
 >         diff >= diff2 -> dummy[j]  warna dummy[0]   (barabar pe BADA = dummy[j])
 > ```
 >
@@ -2688,7 +2688,7 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 >
 > ```
 > 18 ke liye 2, 7, 9 teeno chalenge (54 tak), par 2 sabse DOOR -> 2
-> 7 ke liye beech wale (9) kabhi nahi jeette; jeetta hamesha KINARE wala: dummy[0] ya 3 guna tak ka aakhri
+> 7 ke liye beech wale (9) kabhi nahi jeette; jeetta hamesha EDGE wala: dummy[0] ya 3 guna tak ka aakhri
 > ```
 >
 > **▸ CODE KI TARAH CHAL** (soldier `nums[i]`, BS `dummy` pe)
@@ -2705,15 +2705,15 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 > soldier 7
 >     limit = 3 x 7 = 21
 >     j = 3                (dummy me 21 tak ka aakhri = index 3 ka 18)
->     right kinara   |7 - dummy[3]| = |7 - 18| = 11
->     left kinara    |7 - dummy[0]| = |7 - 2|  = 5
+>     right edge     |7 - dummy[3]| = |7 - 18| = 11
+>     left edge      |7 - dummy[0]| = |7 - 2|  = 5
 >     -> ?
 >
 > soldier 18
 >     limit = 3 x 18 = 54
 >     j = 3                (dummy me 54 tak ka aakhri = index 3 ka 18, KHUD)
->     right kinara   |18 - dummy[3]| = |18 - 18| = 0
->     left kinara    |18 - dummy[0]| = |18 - 2|  = 16
+>     right edge     |18 - dummy[3]| = |18 - 18| = 0
+>     left edge      |18 - dummy[0]| = |18 - 2|  = 16
 >     -> ?
 > ```
 >

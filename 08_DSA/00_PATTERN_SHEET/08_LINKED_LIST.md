@@ -138,7 +138,7 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 **SAWAAL**
 
 Linked list ka head diya hai. Beech wala node lautao.
-Agar list ki lambai even hai aur do beech wale node hain, to doosra wala lautao.
+Agar list ki length even hai aur do beech wale node hain, to doosra wala lautao.
 
 **Example 1**
 ```
@@ -827,7 +827,7 @@ upar MIDDLE se milta-julta (do ungli), par alag sawaal.
 >
 > `fast == NULL` ka check nahi (ya while ke baad)
 >
-> (20-Jun) "dummy ki kya zaroorat, mujhe nahi lag raha" bola, phir head hatne wala case (n = lambai) hi atka: "sab handle ho gaya, dummy wala case nahi"
+> (20-Jun) "dummy ki kya zaroorat, mujhe nahi lag raha" bola, phir head hatne wala case (n = length) hi atka: "sab handle ho gaya, dummy wala case nahi"
 >
 > </details>
 

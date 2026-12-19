@@ -1150,7 +1150,7 @@ upar SUBSETS (for loop wala form) ka bhai.
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Wapas aane pe us call ka `i` peeche gaya ya wahin se `i++`?
-> 2. `index` se `i` tak ka tukda nikaalne me `substr` ko lambai kitni doge?
+> 2. `index` se `i` tak ka tukda nikaalne me `substr` ko length kitni doge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -1164,7 +1164,7 @@ upar SUBSETS (for loop wala form) ka bhai.
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > - $\color{red}{\textbf{Galti:}}$ backtrack ke baad `i` ko PEECHE le jaana socha -> **Sahi:** us call ka `i` wahin khada milta, bas `i++` (peeche jaane ki koi line hi nahi). **Kyun:** `i` us call ka LOCAL hai; pop ke baad wapas usi call me, wahi `i`. (12-Dec, video me dekh ke pakda; 30-Nov subsets me bhi yahi)
-> - $\color{red}{\textbf{Galti:}}$ `s.substr(index, index - i + 1)` -> **Sahi:** `s.substr(index, i - index + 1)`. **Kyun:** doosra hissa LAMBAI hai, aur `i` aage hota hai. Galat wale pe ginti sahi aayi par lambe tukde KHAALI string ban gaye (`"bb"` -> `["",""]`). (12-Dec)
+> - $\color{red}{\textbf{Galti:}}$ `s.substr(index, index - i + 1)` -> **Sahi:** `s.substr(index, i - index + 1)`. **Kyun:** doosra hissa LENGTH hai, aur `i` aage hota hai. Galat wale pe ginti sahi aayi par lambe tukde KHAALI string ban gaye (`"bb"` -> `["",""]`). (12-Dec)
 >
 > </details>
 
@@ -1189,11 +1189,11 @@ void solve(string &s, int index, vector<string> curr, vector<vector<string>> &an
         ans.push_back(curr);
         return;
     }
-    for (int i = index; i < s.size(); i++)                // tukda = index se i tak, har lambai try
+    for (int i = index; i < s.size(); i++)                // tukda = index se i tak, har length try
     {
         if (isPalindrome(s, index, i))                    // palindrome hai tabhi kaat
         {
-            curr.push_back(s.substr(index, i - index + 1));   // ★ lambai = i - index + 1
+            curr.push_back(s.substr(index, i - index + 1));   // ★ length = i - index + 1
             solve(s, i + 1, curr, ans);                   // agla tukda i ke baad se
             curr.pop_back();                              // ★ wapas aaye: isi call ka i wahin, phir i++
         }
@@ -1315,7 +1315,7 @@ Kyun:   ek hi cell "a", word bhi "a".
 > ```
 > (0,0) A   word[0], mark      neeche S nahi, right B haan
 > (0,1) B -> (0,2) C -> (1,2) C -> (2,2) E      sab mile, sab mark
-> (2,1) D   word[5], mark      index ab 6 = lambai, chaaron taraf false  ->  ye call kya lautaye?
+> (2,1) D   word[5], mark      index ab 6 = length, chaaron taraf false  ->  ye call kya lautaye?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
@@ -1326,7 +1326,7 @@ Kyun:   ek hi cell "a", word bhi "a".
 >
 > - **ek `if`:** bahar / `vis` / character na mile -> `false`. Phir **mark**, `index++`, 4 calls `||` se.
 > - **fail pe `vis[i][j] = false`** (un-mark). Row B A A, word "AAB": beech wale A ka fail raasta marked chhoda to aakhri A se chalte waqt beech wala A nahi le paate.
-> - **ant me `return index == word.size()`:** D pe index 6 = lambai -> true.
+> - **ant me `return index == word.size()`:** D pe index 6 = length -> true.
 > - **bahar ka loop:** true mila to `return true`; fail pe loop jaari. Board CAA / AAA / BCD, "AAB": (0,1) wala A fail, par (1,1) -> (1,0) -> (2,0) bacha tha. **`false` sirf saare start ke BAAD** ("Z" jaisa word ho hi nahi).
 >
 > </details>
@@ -1639,14 +1639,14 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 >                      /    |    \
 >                   "ad"   "ae"   "af"
 >
-> KADAM 3     index = 2  =  digits ki LAMBAI (digit '2' nahi, ginti)
+> KADAM 3     index = 2  =  digits ki LENGTH (digit '2' nahi, ginti)
 >                   ->  "ad" ans me.  phir pop, "ae", "af" ...
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
 > 1. "a" pakad liya. Agla character "abc" ka b se aana chahiye, ya '3' ke "def" se?
 > 2. Neeche jaate waqt `solve(i + 1)` ya `solve(index + 1)`? Kyun?
-> 3. digits = "" ho to solve(index 0) pe index 0 = lambai 0, seedha record "" -> ans `[""]`. Sawaal kya maangta hai, khaali digits ka kya alag karoge?
+> 3. digits = "" ho to solve(index 0) pe index 0 = length 0, seedha record "" -> ans `[""]`. Sawaal kya maangta hai, khaali digits ka kya alag karoge?
 > 4. ans kahan banaoge ki function do baar bulaane pe pichhla jawab na jude?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>

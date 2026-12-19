@@ -1015,12 +1015,12 @@ pehle peeche se taaza kar do.
 
 ### Bloom filter (nakli kitaab ka hal)
 
-Ek lambi patti, sirf 0 aur 1. Har asli kitaab ke naam se kuch khaane (k hash) 1 kar do, kitaab khud nahi rakhte.
-Naya naam aaya: uska ek bhi khaana 0 -> pakka nahi hai, godown jaane ki zaroorat nahi. Saare 1 -> "shayad hai", godown jaake dekho.
+Ek lambi patti, sirf 0 aur 1. Har asli kitaab ke naam se kuch bits (k hash) 1 kar do, kitaab khud nahi rakhte.
+Naya naam aaya: uska ek bhi bit 0 -> pakka nahi hai, godown jaane ki zaroorat nahi. Saare 1 -> "shayad hai", godown jaake dekho.
 
 ```
-"NAHI" -> hamesha sahi (khaana 0 matlab ye naam kabhi joda hi nahi)
-"HAAN" -> kabhi galat (doosri kitaabon ne wahi khaane 1 kar diye = false positive)
+"NAHI" -> hamesha sahi (bit 0 matlab ye naam kabhi joda hi nahi)
+"HAAN" -> kabhi galat (doosri kitaabon ne wahi bits 1 kar diye = false positive)
 ```
 
 Burton Bloom ne 1970 me banaya. Cassandra, Redis (RedisBloom) jaise use karte.

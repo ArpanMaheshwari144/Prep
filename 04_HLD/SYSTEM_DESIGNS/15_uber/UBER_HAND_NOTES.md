@@ -35,7 +35,7 @@ saath me:
  3   5 lakh driver ka fasla naap raha            ->  naksha dabbon me, sirf apna dabba (geohash)
  3b  gole ke teeno driver booked                 ->  thodi der wait, zabardasti koi gaadi nahi
  3c  gola hi bahut bada (Whitefield)             ->  chhote hisse (cell: ITPL, Agrahara); bheed pe chhota-bada (6)
- 4   dabbe ke kinare, bagal me driver            ->  gola khincho, chhoote dabbe bhi (aas-paas ke cell)
+ 4   dabbe ke edge, bagal me driver              ->  gola khincho, chhoote dabbe bhi (aas-paas ke cell)
  4b  normal din gole me koi cab nahi             ->  gola dheere-dheere bada (expanding ring)
  4c  driver aate-jaate, kisko bajao              ->  sirf khaali ka phone bajao, request umar 30 sec (broadcast, TTL)
  4d  nadi ke us paar 500 m, pul 4 km             ->  sadak se asli distance / der, gole ke kuch driver pe (ETA)
@@ -195,7 +195,7 @@ Connaught Place pe khade ko ISBT ka driver kyun? Sirf 8-9 km ke andar wale chahi
 
 ████████████████████████████████████████████████
 
-**4. Arpan dabbe ke kinare pe, 200 meter door bagal wale dabbe me khaali driver, app bola "koi nahi".**
+**4. Arpan dabbe ke edge pe, 200 meter door bagal wale dabbe me khaali driver, app bola "koi nahi".**
 
 **▸ Arpan ka jawab**
 

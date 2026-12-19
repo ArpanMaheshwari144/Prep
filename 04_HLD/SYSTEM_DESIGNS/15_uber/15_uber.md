@@ -35,7 +35,7 @@ saath me:
  3   5 lakh driver ka fasla naap raha            ->  naksha dabbon me, sirf apna dabba (geohash)
  3b  gole ke teeno driver booked                 ->  thodi der wait, zabardasti koi gaadi nahi
  3c  gola hi bahut bada (Whitefield)             ->  chhote hisse (cell: ITPL, Agrahara); bheed pe chhota-bada (6)
- 4   dabbe ke kinare, bagal me driver            ->  gola khincho, chhoote dabbe bhi (aas-paas ke cell)
+ 4   dabbe ke edge, bagal me driver              ->  gola khincho, chhoote dabbe bhi (aas-paas ke cell)
  4b  normal din gole me koi cab nahi             ->  gola dheere-dheere bada (expanding ring)
  4c  driver aate-jaate, kisko bajao              ->  sirf khaali ka phone bajao, request umar 30 sec (broadcast, TTL)
  4d  nadi ke us paar 500 m, pul 4 km             ->  sadak se asli distance / der, gole ke kuch driver pe (ETA)
@@ -199,9 +199,9 @@ dikhana namumkin, sirf apna hissa. Bheed wali jagah dabba chhota-bada baad me (6
 
 **Maan lo gole ke teeno booked:** thodi der wait, jaise Uber 15 minute wait karwata. **Asli naam:** intezaar / dobara dhoondo.
 
-## 4. Arpan dabbe ke kinare pe, 200 meter door khaali driver (gola khincho)
+## 4. Arpan dabbe ke edge pe, 200 meter door khaali driver (gola khincho)
 
-Arpan dabbe ke kinare pe khada hai, aur 200 meter door bagal wale dabbe me khaali driver, par app bola "koi nahi".
+Arpan dabbe ke edge pe khada hai, aur 200 meter door bagal wale dabbe me khaali driver, par app bola "koi nahi".
 Dabbe ki seema pe mat chalo. Arpan jahan khada wahan se 8 km ka gola khincho; jin dabbon ko gola chhoota, unke driver
 bhi dekho, phir asli fasla naap ke sabse paas wala.
 

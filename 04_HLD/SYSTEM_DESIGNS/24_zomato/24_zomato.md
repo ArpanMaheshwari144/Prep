@@ -36,7 +36,7 @@ saath me:
  1b  Arpan, Rahul, Neha: 4 DB hit, list ek        ->  area ki list ek dabbe me (Redis) + TTL; DB badla to dabbe me closed (cache)
  1c  cache gira / expire pe sab DB pe             ->  gira = replica · stale = TTL · ek server lock leke laaye (stampede lock)
  1d  list aur tez chahiye                         ->  ek soch: list app me push (fan-out, Twitter jaisa); restaurant kam, isliye Redis
- 2   Neha kinare pe, Whitefield bahut bada        ->  ek user ki ek location; area ke andar area, har cell ki list (geohash, Uber)
+ 2   Neha edge pe, Whitefield bahut bada          ->  ek user ki ek location; area ke andar area, har cell ki list (geohash, Uber)
  3   order Burger Singh tak                       ->  accept -> notification -> ready -> 5 km ke driver -> delivering (status flow)
  4   burger ready, driver 15 min door             ->  quantity se ready time, driver ko wahi time bhejo (prep-time dispatch)
  5   (khud accept wala restaurant) chup rahe      ->  2-3 min window, phir fail; paisa accept pe hi, kata to refund (accept timeout)
@@ -159,9 +159,9 @@ flowchart TB
     style G fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
 ```
 
-## 2. Neha kinare pe, Whitefield bahut bada (area ke andar area)
+## 2. Neha edge pe, Whitefield bahut bada (area ke andar area)
 
-Kinare wale ki bhi ek hi location hoti hai, uske lat / long se list. Whitefield bahut bada hai (ITPL ek chhor, doosra,
+Edge wale ki bhi ek hi location hoti hai, uske lat / long se list. Whitefield bahut bada hai (ITPL ek chhor, doosra,
 teesra), to bade area ke andar chhote area kaato; har chhote area ki apni ek list. Har user ki alag list nahi, cell ki list.
 Ye Uber me ho chuka.
 
@@ -169,7 +169,7 @@ Ye Uber me ho chuka.
 
 ```mermaid
 flowchart TB
-    X["Neha kinare pe,<br/>Whitefield bahut bada"]:::bad
+    X["Neha edge pe,<br/>Whitefield bahut bada"]:::bad
     subgraph G["AREA KE ANDAR AREA (grid / geohash cell)"]
         C1(["ITPL cell ki list"]):::pill
         C2(["Doosre cell ki list"]):::pill

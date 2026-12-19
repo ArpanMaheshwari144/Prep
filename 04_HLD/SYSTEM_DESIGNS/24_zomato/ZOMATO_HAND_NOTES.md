@@ -34,7 +34,7 @@ saath me:
  1b  Arpan, Rahul, Neha: 4 DB hit, list ek        ->  area ki list ek dabbe me (Redis) + TTL; DB badla to dabbe me closed (cache)
  1c  cache gira / expire pe sab DB pe             ->  gira = replica · stale = TTL · ek server lock leke laaye (stampede lock)
  1d  list aur tez chahiye                         ->  ek soch: list app me push (fan-out, Twitter jaisa); restaurant kam, isliye Redis
- 2   Neha kinare pe, Whitefield bahut bada        ->  ek user ki ek location; area ke andar area, har cell ki list (geohash, Uber)
+ 2   Neha edge pe, Whitefield bahut bada          ->  ek user ki ek location; area ke andar area, har cell ki list (geohash, Uber)
  3   order Burger Singh tak                       ->  accept -> notification -> ready -> 5 km ke driver -> delivering (status flow)
  4   burger ready, driver 15 min door             ->  quantity se ready time, driver ko wahi time bhejo (prep-time dispatch)
  5   (khud accept wala restaurant) chup rahe      ->  2-3 min window, phir fail; paisa accept pe hi, kata to refund (accept timeout)
@@ -150,7 +150,7 @@ Ek soch ye bhi: list taiyaar karke Twitter jaisa app me push kar do (fan-out), a
 
 ████████████████████████████████████████████████
 
-**2. Neha Whitefield ke kinare pe hai, KR Puram ki taraf. Uske 15 km me do-teen restaurant aate jo Arpan ke 15 km me nahi. "Whitefield" ki seema kaun tay karega, Neha ko kaunsi list?**
+**2. Neha Whitefield ke edge pe hai, KR Puram ki taraf. Uske 15 km me do-teen restaurant aate jo Arpan ke 15 km me nahi. "Whitefield" ki seema kaun tay karega, Neha ko kaunsi list?**
 
 **▸ Arpan ka jawab**
 

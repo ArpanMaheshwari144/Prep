@@ -30,7 +30,7 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 ```
 > Detail neeche: DECISION (input + signal table) · EDGE kyun fisalta · NAAM-SE-CONFUSE (A-E) · phir 18 pattern.
 
-## ★ CODE PHATA / TEST LAAL? GHABRA MAT, YE KRAM SE DEKH (19-Dec)
+## ★ CODE PHATA / TEST LAAL? GHABRA MAT, YE ORDER SE DEKH (19-Dec)
 ```
 0. Laal test dushman nahi, nakshaa hai: "got" aur "expected" padh, farak kahan hai.
    Sabse CHHOTA fail test utha, copy pe chala. Bada test baad me.
@@ -49,7 +49,7 @@ Example, trace aur code ke comment purani sheet se SAME TO SAME uthaye hain. TAR
 4. vis kab lag raha: push pe ya pop pe?
    (18-Dec Prim: vis[0] = true pehle hi -> jawab 0)
 
-5. < ya <=, n ya n + 1, -1 ya 0: kinare wali line pe ruk ke socho.
+5. < ya <=, n ya n + 1, -1 ya 0: edge wali line pe ruk ke socho.
 
 Yaad: galti ek shabd ki hoti hai, dimaag ki nahi. Dhoondh li = library me ek aur cheez.
 ```
@@ -67,7 +67,7 @@ Yaad: galti ek shabd ki hoti hai, dimaag ki nahi. Dhoondh li = library me ek aur
 > Arpan-diagnosis: abhi tak "WHAT hashmap hai" pata tha, "WHEN/WHY lagta hai" kabhi nahi. Ye wahi bharta. Recognition pe depend NAHI — REASON karo.
 
 > [!TIP]
-> **Arpan bhai, RUK. Sawaal 3-4 baar padh, phir kuch bhi.** Khaas kar AAKHRI line: kya lautana hai (haan / na, ginti, lambai, sabse kam). DSA theek ho tab bhi sawaal bina padhe bhaage to galti pakki. (18-Dec grill: bus stop pe "sabse kam kitni bus" chhod ke Jump Game I pe kooda, aakhri line dobara padhi to II pakda.)
+> **Arpan bhai, RUK. Sawaal 3-4 baar padh, phir kuch bhi.** Khaas kar AAKHRI line: kya lautana hai (haan / na, ginti, length, sabse kam). DSA theek ho tab bhi sawaal bina padhe bhaage to galti pakki. (18-Dec grill: bus stop pe "sabse kam kitni bus" chhod ke Jump Game I pe kooda, aakhri line dobara padhi to II pakda.)
 
 **STEP-0 — INPUT-SHAPE padho (story se PEHLE; disguise ke against #1 hathiyaar):**
 

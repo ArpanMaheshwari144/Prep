@@ -143,8 +143,8 @@ sb.toString();                            // aakhir me String
 
 s.length();   s.charAt(i);   s.substring(l, r);   // r shamil NAHI
 s.equals(t);                                      // ★ String ko == se nahi
-                                                  // ★ == reference milaata (same object?), akshar nahi: input / substring / split se bani
-                                                  // ★ "abc" aur doosri "abc" pe false aa sakta; .equals akshar milaata
+                                                  // ★ == reference milaata (same object?), character nahi: input / substring / split se bani
+                                                  // ★ "abc" aur doosri "abc" pe false aa sakta; .equals character milaata
 s.split(",");                                     // tukde
 Integer.parseInt("42");   String.valueOf(42);
 ```

@@ -35,7 +35,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
  8c  10vi almari, mod se sab badle          ->  gol chakkar, sabse paas wali / toofan me shelter (consistent hashing)
  8d  ek aur raasta: state se kaato          ->  Delhi ka Delhi me, register pe thappa (geo shard, shard ka record)
  8e  Mumbai wala, Delhi register kaise      ->  token me state code, bada bhai list se bheje (shard id prefix, router)
- 8f  ek aur raasta: ghera nahi, mod rakhna  ->  hall ke pehle se kate hisse, almari baad me (logical shards)
+ 8f  ek aur raasta: ring nahi, mod rakhna   ->  hall ke pehle se kate hisse, almari baad me (logical shards)
  9   almari 3 me aag                        ->  3 copy + "haan" ka intezaar (replica, ack W=2)
  9b  poori building / shehar me aag         ->  copy alag jagah, central authority aage bheje (zone, coordinator)
  10  dost ne C se padha, "nahi mila"        ->  do me likho, do se padho (quorum, W + R > N)
@@ -394,7 +394,7 @@ thappa. Trade-off: dhoondhne me time lagega, isliye tabhi jab sach me bahut zaro
 pe bheje.
 **Asli naam:** geo-partition, shard id ID ke andar, router / shard map.
 
-**Isi pe ek aur raasta (ghera nahi, mod hi rakhna; Arpan 19-Dec):** shaadi me 800 soche, aaye 200; poora hall pehle din
+**Isi pe ek aur raasta (ring nahi, mod hi rakhna; Arpan 19-Dec):** shaadi me 800 soche, aaye 200; poora hall pehle din
 se liya to khaali hall ka kiraya. To aisa hall jiske hisse pehle se kate hain, paisa utna jitna use kiya: 200 aaye to ek
 hissa khula, aur aaye to agla hissa. Sabka bill ek saath nahi.
 **Asli naam:** logical shards: pehle din hi bahut saare chhote hisse, token ka hissa = hash % hisse (ye ginti kabhi nahi

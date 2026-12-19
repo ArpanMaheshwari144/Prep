@@ -328,7 +328,7 @@ warna doosre user ko bik gaya to Priya naraaz. Badi company jhel le, chhoti comp
 ke dabbe jaisa: koi 2-3 ghante baad lautane aaya, seal khuli, thoda ghee nikla hua, to nahi lenge, use kisi ko bech
 nahi sakte. Seal pack hai to lenge, nahi to nahi.
 
-**Asli naam:** return pe doorstep quality check. Ginti sirf sellable stock me badhti hai, kharab maal alag khaane me
+**Asli naam:** return pe doorstep quality check. Ginti sirf sellable stock me badhti hai, kharab maal alag slot me
 (damaged stock), wo bikta nahi.
 
 **Ek aur jawab (Arpan, round):** Return me toota-foota phone aaya to reject; theek hai to ginti 9 se 10.
@@ -338,7 +338,7 @@ flowchart TB
     R["Ravi ka return"]:::card
     QC{{"Darwaze pe jaanch:<br/>jis haalat me gaya, usi me?<br/>(doorstep QC)"}}:::pill
     S[("Bechne layak: +1<br/>(sellable)")]:::good
-    D[("Kharab: alag khaana,<br/>bikta nahi (damaged)")]:::bad
+    D[("Kharab: alag slot,<br/>bikta nahi (damaged)")]:::bad
     R --> QC
     QC -- "theek" --> S
     QC -- "tooti / seal khuli" --> D

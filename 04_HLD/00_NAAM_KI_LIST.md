@@ -115,10 +115,10 @@
 
 ### LOGICAL SHARDS (hisse pehle se kate, almari baad me)
 
-- **Sawaal (19-Dec):** data `user_id % almari` se baanta (almari = DB machine). Almari badhai to mod se lagbhag har user ka ghar badal gaya, crore rows khiskaani padi. Ghera nahi lagana, mod hi rakhna. Shuru me kya karte, naam?
+- **Sawaal (19-Dec):** data `user_id % almari` se baanta (almari = DB machine). Almari badhai to mod se lagbhag har user ka ghar badal gaya, crore rows khiskaani padi. Ring nahi lagana, mod hi rakhna. Shuru me kya karte, naam?
 - **Tera jawab:** shaadi me 800 soche, aaye 200; poora hall pehle din se liya to khaali hall ka kiraya. To aisa hall jiske hisse pehle se kate hain, paisa utna jitna use kiya. Log aaye to agla hissa khol do.
 - **Iska naam:** LOGICAL SHARDS. Pehle din hi bahut saare chhote hisse, user ka hissa = hash % hisse (ye ginti kabhi nahi badalti, to user ka hissa kabhi nahi badalta). Shuru me ek almari pe kai hisse; nayi almari aayi to kuch POORE hisse utha ke wahan, bas "hissa kis almari pe" ki chhoti list badli.
-- **Consistent hashing se farak:** dono ka kaam ek (almari badhe to sab na hile). Ghera = DB khud ring chalaye (Cassandra). Pehle se kate hisse = jab DB ring nahi chalata (Postgres / MySQL), aur mod ka seedha hisaab chahiye.
+- **Consistent hashing se farak:** dono ka kaam ek (almari badhe to sab na hile). Ring wala tareeka = DB khud ring chalaye (Cassandra). Pehle se kate hisse = jab DB ring nahi chalata (Postgres / MySQL), aur mod ka seedha hisaab chahiye.
 - **Notes ki kahani:** "shaadi ka hall: hisse pehle se kate, jitna use utna paisa".
 - **Tere notes:**
   - [URL: "Shaadi me 800 soche the, aaye 200 ... hall jiske hisse pehle se kate hain"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L268)
@@ -183,7 +183,7 @@
 
 ### GEOHASH / H3 (shehar ko dabbon me baanto)
 
-- **Sawaal (17-Dec):** shehar ke 2 lakh drivers ki live lat / long. User ko 2 km ke andar wale chahiye. Har request pe 2 lakh ki doori naap rahe, dheema. Shehar ko kaise todoge?
+- **Sawaal (17-Dec):** shehar ke 2 lakh drivers ki live lat / long. User ko 2 km ke andar wale chahiye. Har request pe 2 lakh ki distance naap rahe, dheema. Shehar ko kaise todoge?
 - **Tera jawab:** Arpan CP pe khada, driver ISBT, AIIMS, Lajpat Nagar, Gurgaon tak. Door wale ko request bhejne ka matlab nahi. Arpan ki jagah ke aas-paas chhoti lakeer (radius) kheencho, usme driver dekho; koi nahi to radius bada karo, phir aur bada. Uber yahi hexagon se karta.
 - **Iska naam:** GEOHASH (shehar ko grid ke dabbon me, sirf apna + padosi dabba). Uber ka hexagon wala = **H3**. Radius bada karna = aas-paas ke ring / padosi dabbe jodna.
 - **Notes ki kahani:** "naksha dabbon me, sirf apna dabba".
@@ -293,7 +293,7 @@
 
 ### WRITE-THROUGH (badla to turant parchi pe bhi)
 
-- **Sawaal (19-Dec):** cricket app, live score ki patti, har ball badle. Lakhon log Redis (parchi) se padhte. Score badla par parchi pe purana, log 2 ball purana dekh rahe. Kya karoge, naam?
+- **Sawaal (19-Dec):** cricket app, live score bar, har ball badle. Lakhon log Redis (parchi) se padhte. Score badla par parchi pe purana, log 2 ball purana dekh rahe. Kya karoge, naam?
 - **Tera jawab:** cache rakhna majboori, warna 2 crore log har ball DB pe aur system century se pehle bye-bye. TTL laga do (10-30 sec), par match me 3-4 sec me cheez badalti, chhakka laga to TTL ke bharose purana dikhega. Isliye kuch badla to turant DB se sahi value utha ke Redis me rakh do; match critical ho to ek job jo cache aur DB hamesha saath update rakhe: chhakka laga, cache update.
 - **Iska naam:** WRITE-THROUGH (update on write): score DB me likhte hi parchi pe bhi naya likho, TTL ke bharose nahi. TTL = sirf backup / kam badalne wali cheez (profile).
 - **Notes ki kahani:** "score badla to chhotu turant jaake parchi pe naya score likh de, umar ke bharose nahi".

@@ -333,7 +333,7 @@ bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte
     int maxReach = 0;                       // ab tak sabse DOOR kahan tak pahunch sakte (0 se)
                                             // ★ 0, INT_MIN nahi: index 0 pe to khade hi ho; INT_MIN hota to i = 0 pe hi 0 > maxReach = false
     for (int i = 0; i < nums.size(); i++) {
-        if (i > maxReach)                   // ★ check update se PEHLE: [3,2,1,0,4] me ulta kram = index 4 (pahunche hi nahi) ke 4 kadam gin ke maxReach 8 = true, sahi false
+        if (i > maxReach)                   // ★ check update se PEHLE: [3,2,1,0,4] me ulta order = index 4 (pahunche hi nahi) ke 4 kadam gin ke maxReach 8 = true, sahi false
             return false;                   // ★ index i KHUD maxReach se aage = yahan pahunch hi nahi
         maxReach = max(maxReach, i + nums[i]);   // ★ i + nums[i]: nums[i] = kitne STEP (relative), i jodo
                                                  //   ->
@@ -405,7 +405,7 @@ Kyun:   index 0 se sirf 1 kadam -> index 1. wahan se 1 kadam (2 tak kood sakte) 
         index 0 se seedha 2 nahi pahunch sakte, isliye 2 chhalaang.
 ```
 
-**Jump game I se farak:** wahan har index pe sirf `maxReach` badhaya. Yahan har `i` pe `jumps++` kiya to har khaana gin jaayega (`[2,3,1,1,4]` pe 4-5, jawab 2). Ek chhalaang = ek RANGE: jitne index ek jump me pahunch sakte, wo sab ek saath.
+**Jump game I se farak:** wahan har index pe sirf `maxReach` badhaya. Yahan har `i` pe `jumps++` kiya to har cell gin jaayega (`[2,3,1,1,4]` pe 4-5, jawab 2). Ek chhalaang = ek RANGE: jitne index ek jump me pahunch sakte, wo sab ek saath.
 
 <details><summary>DRY RUN (copy wala, tere variable naam) (dry run ke baad khol)</summary>
 
@@ -686,7 +686,7 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 
 **SAWAAL**
 
-N petrol pump gol ghere me hain.
+N petrol pump circle me hain.
 gas[i] = pump i pe milne wala petrol, cost[i] = pump i se agle pump tak ka kharcha.
 Kis pump se shuru karke poora chakkar laga sakte ho, wo index lautao. Na laga sako to -1.
 
@@ -999,7 +999,7 @@ int leastInterval(vector<char> &tasks, int n) {
 
 String s (a-z). Jitne zyada tukde ho sakein utne kaato,
 shart: har character sirf EK tukde me aaye.
-Har tukde ki lambai lautao, order me.
+Har tukde ki length lautao, order me.
 
 **Example 1**
 ```
@@ -1065,7 +1065,7 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. Index 2 pe a ki aakhri jagah 2: end 2 kar doge ya 3 hi rahega? Kyun?
-> 2. Tukda kab kaata (index 3 pe kya dikha), lambai kitni, aur agla tukda kahan se shuru?
+> 2. Tukda kab kaata (index 3 pe kya dikha), length kitni, aur agla tukda kahan se shuru?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -1091,7 +1091,7 @@ vector<int> partitionLabels(string s) {
     while (i < n) {
         int end = mp[s[i] - 'a'];
         int j = i;
-        while (j < end) {                     // ★ < : loop se bahar j theek end pe khada, tabhi lambai j - i + 1
+        while (j < end) {                     // ★ < : loop se bahar j theek end pe khada, tabhi length j - i + 1
                                               // ★ <= hota to j end + 1 pe nikalta: "ababcc" me pehla tukda 5, sahi 4
             end = max(end, mp[s[j] - 'a']);   // beech ka har character apna last laata, end aage khisakta
             j++;
@@ -1120,12 +1120,12 @@ tukda 1: i=0, end = mp[a] = 2
   j=1 (b):  1 < 2 -> end = max(2, mp[b]=3) = 3     <- b beech me aaya, uska aakhri 3 pe, end khiska
   j=2 (a):  2 < 3 -> end = max(3, mp[a]=2) = 3
   j=3:      3 < 3 nahi -> ruko
-  lambai = j - i + 1 = 3 - 0 + 1 = 4   ("abab"),  i = 4
+  length = j - i + 1 = 3 - 0 + 1 = 4   ("abab"),  i = 4
 
 tukda 2: i=4, end = mp[c] = 5
   j=4 (c):  4 < 5 -> end = max(5, 5) = 5
   j=5:      5 < 5 nahi -> ruko
-  lambai = 5 - 4 + 1 = 2   ("cc"),  i = 6 -> khatam
+  length = 5 - 4 + 1 = 2   ("cc"),  i = 6 -> khatam
 
 ans = [4, 2]
 ```

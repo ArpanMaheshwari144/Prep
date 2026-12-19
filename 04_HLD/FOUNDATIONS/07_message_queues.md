@@ -710,7 +710,7 @@ Order (sirf partition ke andar, key = userId) aur duplicate (at-least-once + ide
 DLQ: ek message baar-baar fail ho raha hai to use 3-5 try ke baad alag line (DLQ) me daal do.
      Main line aage badhti hai, aur kharab message ko baad me dekh ke theek karke dobara chala do.
 Backpressure: daalne wale tez hain aur uthane wale dheeme, to line badhti hi jaati hai.
-     Hal: consumer badhao (line ki lambai dekh ke autoscale), daalne walon pe had lagao,
+     Hal: consumer badhao (line ki length dekh ke autoscale), daalne walon pe had lagao,
      ya kam zaroori message chhod do.
 ```
 
@@ -774,7 +774,7 @@ Consumer ka kaam "jitna tez ho sake" nahi hai, "jitna peeche wala jhel sake" hai
 Murda kaam: user chala gaya, phir bhi uska purana message process ho raha hai. Isliye message ke
 saath deadline rakho, purana ho to chhod do, aur queue bhar jaaye to seedha mana karo.
 Chhupi backpressure: queue sab accept karti rehti hai, error koi nahi aata, bas line chupchaap
-badhti hai. Isliye alert error pe nahi, queue ki lambai aur sabse purane message ki umar pe lagao.
+badhti hai. Isliye alert error pe nahi, queue ki length aur sabse purane message ki umar pe lagao.
 Autoscale: consumer 5 se 50 kiye to DB ke connection khatam ho gaye. Pehle dekho atka kaun hai,
 aur consumer ki max ginti peeche wale ki had se baandho.
 ```
@@ -797,7 +797,7 @@ queue hai     sab andar le liye, scoreboard pe sab hara, koi error nahi;
               bas line chupchaap road tak jaa rahi hai (queue depth)
 ```
 
-Ilaaj: alert error rate pe nahi, line ki lambai (queue depth) aur sabse purane fan ke khade rehne ke time (oldest message age)
+Ilaaj: alert error rate pe nahi, line ki length (queue depth) aur sabse purane fan ke khade rehne ke time (oldest message age)
 pe lagao.
 
 ### 5. Autoscale ne DB maara

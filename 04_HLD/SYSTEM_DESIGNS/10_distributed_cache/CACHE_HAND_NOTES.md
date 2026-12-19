@@ -39,7 +39,7 @@ saath me:
  5e  naam badla, turant khola, purana dikha        ->  naam 30 sec, photo 10-30 min (per-key TTL)
  6   Priya viral, 10,000 miss, sab DB pe           ->  ek chhotu jaaye, baaki ruko (single flight); backup bheed se ek
  6b  aur raaste?                                   ->  do chhotu, hot key lambi umar, 3 copy alag expire (TTL jitter)
- 6c  live score ki patti, har ball badle           ->  score badle to turant parchi pe (write-through)
+ 6c  live score bar, har ball badle                ->  score badle to turant parchi pe (write-through)
  6d  chhotu dheeme DB pe 2 min atka                ->  DB ki padhne wali copy (read replica), dheemi chhodo doosri pe
  6e  saari copy bhi dheemi                         ->  purana dikhao (serve stale), local cache 30-45 sec TTL
  6f  chhotu parchi laaya, baaki bheed              ->  traffic dheere-dheere wapas (ramp-up), ek saath nahi
@@ -247,7 +247,7 @@ Nahi aaya to unme se ek aadmi pakdunga: ae bhai tu idhar aa, mote register pe ja
 
 *Technical me:* do chhotu = redundant fetch, hot key lambi umar = longer TTL, alag-alag expire = TTL jitter (staggered expiry).
 
-**▸ Maan lo India-Pakistan ka match hai, aur app ne profile page ke upar live score ki patti laga di. Har profile khulte hi score bhi aata hai, hazaron log refresh kar rahe. "Hot key ki umar badhao" wala tareeka yahan chalega?**
+**▸ Maan lo India-Pakistan ka match hai, aur app ne profile page ke upar live score bar laga di. Har profile khulte hi score bhi aata hai, hazaron log refresh kar rahe. "Hot key ki umar badhao" wala tareeka yahan chalega?**
 
 **Arpan:** Score parchi (Redis) me rakhna to majboori hai, warna har refresh pe mote register se score uthega aur wo baith jaayega. Umar lambi karna galat nahi, ek tareeka hai, kab galat hai wo jagah batati hai. Profile din me ek baar badalta, wahan lambi umar theek. Score har ball badalta: umar 1 minute rakhi aur chhakka lag gaya, to 1 minute purana score dikhega. Isliye score badla to chhotu turant jaake parchi pe naya score likh de, umar ke bharose nahi.
 

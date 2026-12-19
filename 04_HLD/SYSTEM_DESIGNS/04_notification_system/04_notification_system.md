@@ -331,7 +331,7 @@ store (code + expiry), naya = regenerate, wahi nayi umar se = resend with refres
 
 20 worker / consumer apni raftaar se, sab milake 300 / sec, company 429 de rahi aur block ki dhamki. Har worker / consumer ko sirf apni
 ginti pata. Main company ko nahi bol sakta ki had badha do, unhe baaki bhi dekhna hai, aur apni SMS company banana
-impossible. To ruk-ruk ke bhejo, peeche lambi kataar lage to koi dikkat nahi, burst ek saath na jaaye. Aur ginti
+impossible. To ruk-ruk ke bhejo, peeche lambi line lage to koi dikkat nahi, burst ek saath na jaaye. Aur ginti
 saanjha kar lo: 10 log apna-apna kaam kar rahe, tumne kitna kara? +2, tumne +3. Ek dabba jisme ye ginti likhi ho, sab
 usi se guzrein. Main beech me baitha hoon: tune bhej diya, tu bhi bhej raha? Nahi, tu ruk.
 
@@ -348,7 +348,7 @@ flowchart TB
         B[("Tune ek bhej diya? Tu nahi bhejega<br/>(Redis, 100 token/sec)")]:::pill
     end
     C["SMS company: had me"]:::good
-    L["Ruk-ruk ke: lambi kataar,<br/>koi dikkat nahi"]:::card
+    L["Ruk-ruk ke: lambi line,<br/>koi dikkat nahi"]:::card
     X --> B
     B --> C
     B -.-> L

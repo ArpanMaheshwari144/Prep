@@ -126,7 +126,7 @@ Kyun:   minus wale bhi chhote se bade.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **n1 = mid - l + 1:** index 0 se 1 tak gino = 2. Par mid - l = 1 - 0 = 1, ek kam, kyunki 0 aur 1 DONO kinare gine. Isliye +1. Formula bhoole to bas ungli rakh ke gin, formula wapas.
+> - **n1 = mid - l + 1:** index 0 se 1 tak gino = 2. Par mid - l = 1 - 0 = 1, ek kam, kyunki 0 aur 1 DONO edge gine. Isliye +1. Formula bhoole to bas ungli rakh ke gin, formula wapas.
 > - **n2 = r - mid:** index 2 se 3 tak = 2. r - mid = 3 - 1 = 2 seedha, kyunki right mid ke AGLE se shuru, mid khud nahi gina.
 > - **Copy kyun:** copy ke bina `nums[0] = 1` likha -> [1, 3, 1, 5], 2 gayab, jo abhi padha hi nahi tha.
 > - **`<=` kyun:** barabar ho to left wala pehle. Is sawaal me `<` se bhi test pass. Count Inversions me barabar wali jodi ulti nahi ginni, wahan `<=` hi.
@@ -139,7 +139,7 @@ Kyun:   minus wale bhi chhote se bade.
 ```cpp
 void merge(vector<int> &nums, int l, int mid, int r)
 {
-    int n1 = mid - l + 1; // 1 - 0 + 1 = 2 -> index 0, 1 = [2, 3] (dono kinare gine, +1)
+    int n1 = mid - l + 1; // 1 - 0 + 1 = 2 -> index 0, 1 = [2, 3] (dono edge gine, +1)
     int n2 = r - mid;     // 3 - 1 = 2 -> index 2, 3 = [1, 5] (mid ke agle se)
 
     vector<int> L(n1), R(n2);

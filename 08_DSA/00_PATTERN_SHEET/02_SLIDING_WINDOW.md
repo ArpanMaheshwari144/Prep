@@ -57,7 +57,7 @@
 > [!WARNING]
 > <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
 >
-> - dono sawaal me k ek hi cheez hai: Max-Sum-of-K me nums = [2,1,5], k = 2 · Product < K me nums = [1,1,10], k = 10. dono me window ki bracket bana ke dry run kar: pehle me window kitni badi rehti, k se kya rishta? doosre me k se kya milate ho, lambai ya guna? j = 2 pe kitne nikaalne pade? dekh kahan ek nikaalna kaafi hai aur kahan baar-baar.
+> - dono sawaal me k ek hi cheez hai: Max-Sum-of-K me nums = [2,1,5], k = 2 · Product < K me nums = [1,1,10], k = 10. dono me window ki bracket bana ke dry run kar: pehle me window kitni badi rehti, k se kya rishta? doosre me k se kya milate ho, length ya guna? j = 2 pe kitne nikaalne pade? dekh kahan ek nikaalna kaafi hai aur kahan baar-baar.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
 >
@@ -100,7 +100,7 @@
 > [!WARNING]
 > <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
 >
-> - jab number minus bhi hon, sum wali window: nums = [4,-2,1], sabse lambi subarray jiska sum <= 3. window chala, sum 3 se bada hote hi left se nikaal: kitni lambai mili? ab saare subarray ka sum haath se likh: [4,-2,1] ka sum kitna? window ne kya chhoda, baad me aaya -2 sum ko kya kar deta hai? dekh.
+> - jab number minus bhi hon, sum wali window: nums = [4,-2,1], sabse lambi subarray jiska sum <= 3. window chala, sum 3 se bada hote hi left se nikaal: kitni length mili? ab saare subarray ka sum haath se likh: [4,-2,1] ka sum kitna? window ne kya chhoda, baad me aaya -2 sum ko kya kar deta hai? dekh.
 > - size fix ho to bhi toot-ta hai kya: wahi nums = [4,-2,1], size 2 ki window ka sabse bada sum dry run kar, haath se nikaale jawab se milao. dekh.
 >
 > <details><summary>Copy pe nikaal liya? Ab milao</summary>
@@ -175,7 +175,7 @@
 >
 >
 > Subarrays with K Different Integers (LC-992)           <- At Most K wala hi, bas
->     ans ki jagah:  count += j - i + 1;             (lambai nahi, GINTI)
+>     ans ki jagah:  count += j - i + 1;             (length nahi, GINTI)
 >     return atMostK(nums, k) - atMostK(nums, k - 1);
 >
 >
@@ -200,7 +200,7 @@
 **SAWAAL**
 
 Sabse lambi substring jisme koi char repeat na ho.
-Uski lambai lautao.
+Uski length lautao.
 
 **Example 1**
 ```
@@ -252,20 +252,20 @@ Kyun:   khaali string, koi substring hi nahi.
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> j = 0..2   a b c       sab alag                      lambai 3
+> j = 0..2   a b c       sab alag                      length 3
 > j = 3      a aaya      "abca"  a do baar   -> left se a nikla: "bca"
 > j = 6      b aaya      "abcb"  b do baar   -> left se a nikla: "bcb"   b abhi bhi do baar
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. j = 6 pe ek nikaal ke ruk gaya to `"bcb"` ki lambai likhi jaati: left se kab TAK nikaaloge, aur lambai kab likhoge?
+> 1. j = 6 pe ek nikaal ke ruk gaya to `"bcb"` ki length likhi jaati: left se kab TAK nikaaloge, aur length kab likhoge?
 > 2. Window me kaun character kitni baar hai, ye kis DS me rakhoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **map {character -> ginti}:** `mp[s[j]]++`.
 > - **`while (mp[s[j]] > 1)`:** j = 6 pe a aur b DONO nikle, tab `"cb"` theek hua. `if` ek hi nikaalta.
-> - **lambai shrink ke BAAD:** `ans = max(ans, j - i + 1)`, window theek hone ke baad.
+> - **length shrink ke BAAD:** `ans = max(ans, j - i + 1)`, window theek hone ke baad.
 >
 > </details>
 >
@@ -311,7 +311,7 @@ int lengthOfLongestSubstring(string s) {
 **SAWAAL**
 
 Max k char badal ke sabse lambi window jisme sab same.
-Uski lambai lautao.
+Uski length lautao.
 
 **Example 1**
 ```
@@ -367,14 +367,14 @@ upar NO-REPEAT ka bhai.
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> j = 0   "A"      lambai 1   sabse zyada wala 1 (A)   badalne 0
-> j = 1   "AB"     lambai 2   sabse zyada wala 1       badalne 1
-> j = 2   "ABA"    lambai 3   sabse zyada wala 2 (A)   badalne 1
-> j = 3   "ABAB"   lambai 4   sabse zyada wala 2       badalne ?
+> j = 0   "A"      length 1   sabse zyada wala 1 (A)   badalne 0
+> j = 1   "AB"     length 2   sabse zyada wala 1       badalne 1
+> j = 2   "ABA"    length 3   sabse zyada wala 2 (A)   badalne 1
+> j = 3   "ABAB"   length 4   sabse zyada wala 2       badalne ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Har j pe gin-gin ke nahi: lambai aur sabse zyada wala, in do se "kitne badalne" seedha kaise niklega?
+> 1. Har j pe gin-gin ke nahi: length aur sabse zyada wala, in do se "kitne badalne" seedha kaise niklega?
 > 2. Har character ki ginti kahan rakhoge, aur "sabse zyada wala" har j pe kaise update hoga?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -445,7 +445,7 @@ int characterReplacement(string s, int k) {
 **SAWAAL**
 
 Max k zero ko 1 bana ke sabse lambi 1 ki line.
-Uski lambai lautao.
+Uski length lautao.
 
 **Example 1**
 ```
@@ -478,7 +478,7 @@ Kyun:   koi 1 hai hi nahi, aur k = 0, ek bhi zero flip nahi kar sakte. = 0.
 
 upar NO-REPEAT ka bhai.
 - No-repeat me map me character gine. Yahan window kharab hai ya nahi, ye jaanne ke liye kya ginna kaafi hai?
-- copy pe [1,0,1,0,1], k = 1 chala: har j pe window aur ab tak ki sabse lambi lambai likh.
+- copy pe [1,0,1,0,1], k = 1 chala: har j pe window aur ab tak ki sabse lambi length likh.
 
 </details>
 
@@ -502,7 +502,7 @@ upar NO-REPEAT ka bhai.
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> j = 0..4   1 1 1 0 0   zero 2 = k, chalega          lambai 5
+> j = 0..4   1 1 1 0 0   zero 2 = k, chalega          length 5
 > j = 5      0 aaya      zero 3 > k   -> left se 1 nikla, 1 nikla, 1 nikla ... zero abhi bhi 3
 > ```
 >
@@ -627,7 +627,7 @@ upar NO-REPEAT ka bhai.
 > ```
 > j = 0   1   tokri: 1 ek baar           alag type 1
 > j = 1   2   tokri: 1 ek, 2 ek          alag type 2
-> j = 2   1   tokri: 1 do baar, 2 ek     alag type ?   lambai 3
+> j = 2   1   tokri: 1 do baar, 2 ek     alag type ?   length 3
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
@@ -688,7 +688,7 @@ int totalFruit(vector<int> &fruits) {
 **SAWAAL**
 
 Sabse lambi substring jisme zyada se zyada k alag char.
-Uski lambai lautao.
+Uski length lautao.
 
 **Example 1**
 ```
@@ -710,7 +710,7 @@ Kyun:   sirf ek alag char 'a', poori string chalegi = 2.
 Input:  s = "abaccc", k = 2
 Output: 4
 Kyun:   "accc" me a, c (2 alag) = 4.
-        "aba" me bhi 2 alag par lambai 3. "baccc" me b, a, c = 3 alag, nahi chalega.
+        "aba" me bhi 2 alag par length 3. "baccc" me b, a, c = 3 alag, nahi chalega.
 ```
 
 **JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
@@ -744,7 +744,7 @@ upar FRUIT ka bhai.
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> index 0..2   e c e   e 2 baar, c 1   2 alag            lambai 3
+> index 0..2   e c e   e 2 baar, c 1   2 alag            length 3
 > index 3      b       e, c, b = 3 alag, kharab  -> left se e nikla (e: 1), abhi bhi 3 alag
 >                      left se c nikla, c ki ginti 0  -> ab alag kitne?
 > ```
@@ -828,7 +828,7 @@ Kyun:   theek 3 alag wale: [1,2,1,3] [2,1,3] [1,3,4] = 3.
 Input:  nums = [1,1,1], k = 1
 Output: 6
 Kyun:   har subarray me sirf 1 hai (1 alag), to saare gine:
-        lambai 1: 3,  lambai 2: 2,  lambai 3: 1.  3 + 2 + 1 = 6.
+        length 1: 3,  length 2: 2,  length 3: 1.  3 + 2 + 1 = 6.
 ```
 
 **SAAR**
@@ -873,7 +873,7 @@ upar FRUIT / AT-MOST-K ka bhai.
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Har j pe kitne jude, window ki lambai se kya rishta? Ye window "theek 2" gin rahi hai ya "zyada se zyada 2"?
+> 1. Har j pe kitne jude, window ki length se kya rishta? Ye window "theek 2" gin rahi hai ya "zyada se zyada 2"?
 > 2. Jo 1 alag wale ghus gaye, unhe hatane ke liye yahi window kis k se ek baar aur chalaoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -999,7 +999,7 @@ Kyun:   cost: k->z 15, r->j 8, r->x 6, g->s 12, w->s 4.
   t      b  c  d  f
   cost   1  1  1  2        (har jagah |s[i] - t[i]|)
 
-        [1  1  1] 2        jod 3 <= 3  -> lambai 3   <- answer
+        [1  1  1] 2        jod 3 <= 3  -> length 3   <- answer
         [1  1  1  2]       jod 5 >  3  -> nahi
   t="cdef": cost 2 2 2 2 -> do saath = 4 > 3, akela 2 hi chalta -> 1
 ```
@@ -1040,7 +1040,7 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> index 0..2   cost 1, 1, 1   jod 3, budget ke andar        lambai 3
+> index 0..2   cost 1, 1, 1   jod 3, budget ke andar        length 3
 > index 3      d -> f, cost 2   jod 5, kharab  -> left se index 0 ka 1 nikla: jod 4, abhi bhi 3 se zyada
 > ```
 >
@@ -1052,7 +1052,7 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 >
 > - **string ke bhes me "jod <= k" wala sawaal:** window me `cost += abs(s[j] - t[j])`.
 > - **`while (cost > maxCost)`:** left ka cost ghatao, `i++`. Ek nikaal ke ruk nahi sakte.
-> - **lambai shrink ke BAAD:** `ans = max(ans, j - i + 1)`.
+> - **length shrink ke BAAD:** `ans = max(ans, j - i + 1)`.
 >
 > </details>
 
@@ -1117,21 +1117,21 @@ int equalSubstring(string s, string t, int maxCost) {
 **SAWAAL**
 
 Positive numbers.
-sum >= target wala sabse chhota subarray, uski lambai lautao.
+sum >= target wala sabse chhota subarray, uski length lautao.
 
 **Example 1**
 ```
 Input:  target = 7, nums = [2,3,1,2,4,3]
 Output: 2
-Kyun:   [4,3] = 7 >= 7, lambai 2.
-        akela koi number 7 tak nahi pahunchta, to 1 lambai ka nahi milega.
+Kyun:   [4,3] = 7 >= 7, length 2.
+        akela koi number 7 tak nahi pahunchta, to 1 length ka nahi milega.
 ```
 
 **Example 2**
 ```
 Input:  target = 4, nums = [1,4,4]
 Output: 1
-Kyun:   akela [4] = 4 >= 4, lambai 1. isse chhota ho hi nahi sakta.
+Kyun:   akela [4] = 4 >= 4, length 1. isse chhota ho hi nahi sakta.
 ```
 
 **Example 3**
@@ -1161,17 +1161,17 @@ Kyun:   poore array ka sum bhi 8 hai, 11 tak nahi pahunchta. koi subarray nahi =
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> j = 3   jod 8 >= 7    [2,3,1,2] lambai 4   -> left se 2 nikla: jod 6, ruk
-> j = 4   jod 10 >= 7   [3,1,2,4] lambai 4   -> left se 3 nikla: jod 7, abhi bhi theek
+> j = 3   jod 8 >= 7    [2,3,1,2] length 4   -> left se 2 nikla: jod 6, ruk
+> j = 4   jod 10 >= 7   [3,1,2,4] length 4   -> left se 3 nikla: jod 7, abhi bhi theek
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. j = 4 pe ek nikaal ke ruk jaata to kya chhoot-ta? Left se kab TAK nikaaloge, aur lambai kab-kab likhoge?
-> 2. Sabse chhoti lambai kis number se shuru karoge, aur koi window bani hi nahi to kya lautaoge?
+> 1. j = 4 pe ek nikaal ke ruk jaata to kya chhoot-ta? Left se kab TAK nikaaloge, aur length kab-kab likhoge?
+> 2. Sabse chhoti length kis number se shuru karoge, aur koi window bani hi nahi to kya lautaoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **`while (sum >= target)`:** theek hai tab tak lambai likho aur chhota karo. Lambai while ke ANDAR (LAMBA wale me BAAD thi).
+> - **`while (sum >= target)`:** theek hai tab tak length likho aur chhota karo. Length while ke ANDAR (LAMBA wale me BAAD thi).
 > - **`size = INT_MAX` se shuru,** ant me `INT_MAX` hi bacha to 0.
 > - (Arpan, 10-Jun, apna `[2,2,4,3]`): "jod target se bada, 2 hata, abhi bhi bada, phir chhota karo, `[4,3]` bacha. Isse pata chala while lagna hai: chhoti se chhoti window chahiye."
 >
@@ -1258,7 +1258,7 @@ Kyun:   positive numbers ka guna kam se kam 1, kabhi 0 se kam nahi. = 0.
 Input:  nums = [1,1,1], k = 2
 Output: 6
 Kyun:   har subarray ka guna 1 < 2, saare gine:
-        lambai 1: 3,  lambai 2: 2,  lambai 3: 1.  = 6.
+        length 1: 3,  length 2: 2,  length 3: 1.  = 6.
 ```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
@@ -1288,7 +1288,7 @@ Kyun:   har subarray ka guna 1 < 2, saare gine:
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. j = 2 pe window theek hone ke baad yahan khatam hone wale theek kitne? Window ki lambai se rishta? j = 3 tak jod, 8 aaya?
+> 1. j = 2 pe window theek hone ke baad yahan khatam hone wale theek kitne? Window ki length se rishta? j = 3 tak jod, 8 aaya?
 > 2. Guna kis number se shuru karoge? Aur left se kab tak nikaaloge, sirf guna dekh ke ya kuch aur bhi?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
@@ -1378,7 +1378,7 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 >
 >
 > Maximum Points You Can Obtain from Cards (LC-1423)                <- upar wala, bas ULTA socho
->     kinaaron se k uthaye  =  beech ki (n - k) wali patti CHHOD di
+>     edges se k uthaye  =  beech ki (n - k) wali subarray CHHOD di
 >     minSumK(nums, n - k);                          (upar wala, max ki jagah MIN)
 >     return Total - minSum;
 > ```
@@ -1490,7 +1490,7 @@ int maxSumK(vector<int> &nums, int k) {
 ### ▸ MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (LC-1423)
 **SAWAAL**
 
-Dono kinaron se kul k card lo, sum sabse bada.
+Dono edges se kul k card lo, sum sabse bada.
 
 **Example 1**
 ```
@@ -1513,15 +1513,15 @@ Kyun:   koi bhi 2 card lo, 2+2 = 4.
 ```
 Input:  cardPoints = [9,7,7,9,7,7,9], k = 7
 Output: 55
-Kyun:   k = poori lambai, saare card lene padenge. kul jod = 55.
+Kyun:   k = poori length, saare card lene padenge. kul jod = 55.
 ```
 
 **Example 4**
 ```
 Input:  cardPoints = [1,1000,1], k = 1
 Output: 1
-Kyun:   sirf kinare se le sakte: pehla 1 ya aakhri 1.
-        beech ka 1000 kinare pe nahi, use nahi le sakte.
+Kyun:   sirf edge se le sakte: pehla 1 ya aakhri 1.
+        beech ka 1000 edge pe nahi, use nahi le sakte.
 ```
 
 **SAAR**
@@ -1536,7 +1536,7 @@ Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 
 upar MAX SUM OF K ka bhai.
 - Max sum of k me lagaatar k ka sabse bada jod tha. Yahan liye hue card lagaatar hain? jo nahi liye, wo kaise pade hain?
-- copy pe [5,1,1,5], k = 2 chala: kinaron se 2 lene ke saare tarike likh, har tarike me bache card kahan aur kitne?
+- copy pe [5,1,1,5], k = 2 chala: edges se 2 lene ke saare tarike likh, har tarike me bache card kahan aur kitne?
 
 </details>
 
@@ -1545,7 +1545,7 @@ upar MAX SUM OF K ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (k = 3, kinaron se kul 3 card)
+> **▸ COPY PE LIKH** (k = 3, edges se kul 3 card)
 >
 > ```
 > card :  1  2  3  4  5  6  1
@@ -1579,7 +1579,7 @@ upar MAX SUM OF K ka bhai.
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> sirf peeche se k card (aage + peeche mila ke) · har kinare se k, window `L - 2k` (kul k hi) · liye hue card pe seedha SW (wo lagaatar nahi)
+> sirf peeche se k card (aage + peeche mila ke) · har edge se k, window `L - 2k` (kul k hi) · liye hue card pe seedha SW (wo lagaatar nahi)
 >
 > </details>
 
@@ -1593,9 +1593,9 @@ upar MAX SUM OF K ka bhai.
 
 **DRY RUN: [1,2,3,4,5,6,1], k=3 -> 12**
 ```
-cards:   1  2  3  4  5  6  1          7 card, 3 lene hain, sirf kinaron se      [ ] = liye
+cards:   1  2  3  4  5  6  1          7 card, 3 lene hain, sirf edges se        [ ] = liye
 
-L - k KYUN:  3 card kinaron se lene ke saare tarike
+L - k KYUN:  3 card edges se lene ke saare tarike
 
   tarika 1:  [1  2  3] 4  5  6  1       bache: 4 5 6 1 = 16    liye = 22 - 16 = 6
   tarika 2:  [1  2] 3  4  5  6 [1]      bache: 3 4 5 6 = 18    liye = 22 - 18 = 4
@@ -1806,7 +1806,7 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 >             count--;
 >         mp[s[j]]--;
 >         while (count == 0) {                       (sab mil gaye)
->             ... lambai record (minLen, index) ...
+>             ... length record (minLen, index) ...
 >             mp[s[i]]++;
 >             if (mp[s[i]] > 0)                      (zaroorat wala gaya)
 >                 count++;
@@ -1860,7 +1860,7 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **MIK ki video wala board yaad kar** ([Minimum Window Substring, codestorywithMIK](https://www.youtube.com/watch?v=3Bp3OVD1EGc)): upar `s` ki patti, uspe `i` aur `j` ke teer, side me `t = "ABC" <- CountRequired` gol ghere me, kone me MAP ki table jo har kadam pe badalti. "j safar pe nikla", "i rescue pe aaya", "j bhaiya, bacha-khucha dhoondh ke lao".
+> **MIK ki video wala board yaad kar** ([Minimum Window Substring, codestorywithMIK](https://www.youtube.com/watch?v=3Bp3OVD1EGc)): upar `s` ki patti, uspe `i` aur `j` ke teer, side me `t = "ABC" <- CountRequired` circle me, kone me MAP ki table jo har kadam pe badalti. "j safar pe nikla", "i rescue pe aaya", "j bhaiya, bacha-khucha dhoondh ke lao".
 >
 > **▸ COPY PE LIKH**
 >
@@ -1870,13 +1870,13 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 >
 > Patti ke neeche do cheezein bana (MIK jaisi):
 >   1. kone me MAP ki table: t ke har character ki ginti
->   2. side me gol ghera: CountRequired = ?  (t me kitne character chahiye)
+>   2. side me circle: CountRequired = ?  (t me kitne character chahiye)
 > ```
 >
 > **▸ AANKH SE DEKH**
 >
 > ```
-> "BANC"   ("ADOBEC" me bhi teeno, par lambai 6)
+> "BANC"   ("ADOBEC" me bhi teeno, par length 6)
 > ```
 >
 > **▸ CODE KI TARAH CHAL** (copy pe, ek-ek character)
@@ -1884,35 +1884,35 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 > ```
 > KADAM 1 - j ko safar pe bhej (j = 0 se)
 >   Har character pe copy pe do kaam:
->     (a) "kya ye CHAHIYE?"  map me > 0 hai?  haan -> gol ghere me kya karega?
->     (b) map me iski ginti kya karega? (D, O jaisa naya aaye to table me naya khaana bana)
->   Jaise hi gol ghera 0 ho -> RUK. Window pe dabba bana, lambai likh.
+>     (a) "kya ye CHAHIYE?"  map me > 0 hai?  haan -> circle me kya karega?
+>     (b) map me iski ginti kya karega? (D, O jaisa naya aaye to table me nayi row bana)
+>   Jaise hi circle 0 ho -> RUK. Window pe dabba bana, length likh.
 >
 > KADAM 2 - i ko rescue pe bhej (window chhoti karo)
->   Lambai likh, phir jo character bahar gaya uski ginti map me badal.
->   Kab gol ghera phir badhega? Wahin i ko rok.
+>   Length likh, phir jo character bahar gaya uski ginti map me badal.
+>   Kab circle phir badhega? Wahin i ko rok.
 >
 > KADAM 3 - j ko phir bhej ("jo chhoota, dhoondh ke la")
 >   Phir KADAM 1, phir KADAM 2... jab tak j patti ke bahar na nikle.
->   Har baar lambai + start index likhte chal. Sabse chhoti kaunsi?
+>   Har baar length + start index likhte chal. Sabse chhoti kaunsi?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
 > 1. t ke har character ki baaki zaroorat kahan rakhoge? D, O ki entry me kya likhoge, aur nikalte waqt D "chahiye" ban jaana chahiye?
-> 2. Window theek hote hi kab tak chhota karoge, aur lambai kab likhoge? (j = 12 pe `"ODEBANC"` se `"BANC"` tak chala.)
+> 2. Window theek hote hi kab tak chhota karoge, aur length kab likhoge? (j = 12 pe `"ODEBANC"` se `"BANC"` tak chala.)
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **ek map me t ki ginti + `count = t.size()`:** aaya `--`, gaya `++` (MIRROR).
 > - **`mp[s[j]]--` if ke BAHAR:** D, O bhi minus me jaate, isliye nikalte waqt kabhi "chahiye" nahi bante.
-> - **`while (count == 0)`:** pehle lambai likho, phir nikaalo. Koi window na bani to `""`.
+> - **`while (count == 0)`:** pehle length likho, phir nikaalo. Koi window na bani to `""`.
 > - **start index yaad rakho, substr sirf ANT me ek baar** (MIK: beech me baar-baar substr = slow).
 >
 > Pehle yahan ye teen line thi (t ka kya abhi CHAHIYE):
 > ```
 > j = 0   A   chahiye: B, C
 > j = 3   B   chahiye: C            (D, O beech me aaye, t me hain hi nahi)
-> j = 5   C   kuch nahi chahiye     "ADOBEC" lambai 6 -> left se A nikla, A phir chahiye
+> j = 5   C   kuch nahi chahiye     "ADOBEC" length 6 -> left se A nikla, A phir chahiye
 > ```
 >
 > </details>
@@ -1927,7 +1927,7 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 >                           aur har haal me us character ki ginti --
 >                           (D, O jaise faltu bhi minus me jaate: -1 matlab "nahi chahiye")
 >
->   i ka kaam (rescue):     CountRequired = 0 hote hi window mil gayi -> lambai likho
+>   i ka kaam (rescue):     CountRequired = 0 hote hi window mil gayi -> length likho
 >                           jo nikla uski ginti ++
 >                           > 0 ho gayi = "arre, ye to chahiye tha!" -> CountRequired++, i ruk jaata
 >
@@ -1975,7 +1975,7 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 >   window 9..12 "BANC"    = 4   NAYA CHHOTA, start 9    i=9  B nikla  B:0->1  "chahiye tha!"  CountRequired = 1
 >   "j bhaiya, aage jao"... j bahar = safar khatam.
 >
-> JAWAB:  start 9, lambai 4  ->  s.substr(9, 4) = "BANC"
+> JAWAB:  start 9, length 4  ->  s.substr(9, 4) = "BANC"
 > ```
 >
 > </details>
@@ -2062,7 +2062,7 @@ Kyun:   sirf poori string "abc" me teeno hain. = 1.
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar MIN WINDOW ka bhai.
-- Min window me t ke saare character wali sabse chhoti window chahiye thi. Yahan t kya hai, aur jawab lambai hai ya ginti?
+- Min window me t ke saare character wali sabse chhoti window chahiye thi. Yahan t kya hai, aur jawab length hai ya ginti?
 - copy pe "abc" chala: shrink ke baad i kahan khada, aur kaunse start wale substring me teeno the?
 
 </details>
@@ -2100,8 +2100,8 @@ upar MIN WINDOW ka bhai.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **upar MIN WINDOW wali hi machine, t = "abc":** bas yahan lambai nahi, ginti chahiye.
-> - **`while (count == 0)` me kharab hone tak chhota karo,** lambai record nahi.
+> - **upar MIN WINDOW wali hi machine, t = "abc":** bas yahan length nahi, ginti chahiye.
+> - **`while (count == 0)` me kharab hone tak chhota karo,** length record nahi.
 > - **`ans += i` while ke BAAD:** shuru 0..i-1 sab theek the. Yahan 3 (shuru 0, 1, 2). `j - i + 1` NAHI.
 >
 > </details>
@@ -2177,7 +2177,7 @@ int numberOfSubstrings(string s) {
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find All Anagrams in a String (LC-438) -> Permutation in String (LC-567).**
 >
-> Dhaancha (tera hi code): size FIX = p ki lambai, isliye IF; do map milao
+> Dhaancha (tera hi code): size FIX = p ki length, isliye IF; do map milao
 > ```
 > Find All Anagrams in a String (LC-438)
 >     while (j < s.size()) {
@@ -2231,7 +2231,7 @@ LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badh
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
 upar MIN WINDOW se milta-julta (dono me p ke character ginne hain), par iski apni trick.
-- Min window me window kabhi badi kabhi chhoti hoti thi. Yahan har window ki lambai kitni rahegi?
+- Min window me window kabhi badi kabhi chhoti hoti thi. Yahan har window ki length kitni rahegi?
 - copy pe "cbaebabacd" me pehli window "cba" bana: agle kadam me kaunsa character nikla, kaunsa aaya, ginti kaise badli?
 
 </details>
@@ -2253,7 +2253,7 @@ upar MIN WINDOW se milta-julta (dono me p ke character ginne hain), par iski apn
 > [0, 6]  ->  "cba" (index 0-2) aur "bac" (index 6-8)
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (p ki ginti: a 1, b 1, c 1 · window lambai fix = 3)
+> **▸ CODE KI TARAH CHAL** (p ki ginti: a 1, b 1, c 1 · window length fix = 3)
 >
 > ```
 > j = 2   "cba"   a 1, b 1, c 1        mili -> 0 likh, left se c nikla: c 0
@@ -2372,7 +2372,7 @@ upar FIND ALL ANAGRAMS ka bhai.
 > true  ->  "ba" (s2 ke index 3-4)
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (s1 ki ginti: a 1, b 1 · window lambai fix = 2)
+> **▸ CODE KI TARAH CHAL** (s1 ki ginti: a 1, b 1 · window length fix = 2)
 >
 > ```
 > j = 1   "ei"   nahi mili   left se e nikla
@@ -2386,7 +2386,7 @@ upar FIND ALL ANAGRAMS ka bhai.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **window s2 pe, size = s1 ki lambai.**
+> - **window s2 pe, size = s1 ki length.**
 > - **poori ginti `mp1 == mp2`:** sirf ek character nahi.
 > - **mili -> `return true`,** ant tak na mili -> false. 0 hua to `erase`.
 >

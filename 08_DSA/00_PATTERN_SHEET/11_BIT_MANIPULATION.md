@@ -177,7 +177,7 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
 
 Ek number n diya hai.
 0 se n tak har number i ke liye ginno ki i ke binary roop me kitne 1 hain.
-n + 1 lambai ka array lautao.
+n + 1 length ka array lautao.
 
 > [!TIP]
 > **Arpan bhai, RUK. Ye TRICK wala sawaal hai.**

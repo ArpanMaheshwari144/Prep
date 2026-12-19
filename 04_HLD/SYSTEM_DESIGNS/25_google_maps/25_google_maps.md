@@ -170,7 +170,7 @@ flowchart LR
 
 Poori duniya ki ek tasveer phone pe bhejna bekaar. Duniya ko chaukor tukdon (TILE) me kaato: zoom 0 = 1 tile, har zoom pe
 har tukda 4 me, zoom 15 pe ek tile = kuch galiyan. Phone sirf screen wale tile maangta hai: GET /tile/{zoom}/{x}/{y}; ungli se
-khiskaya to kinare ke naye. Tile roz nahi badalte, isliye pehle se bana ke S3 jaise store me, aur Bangalore ke paas CDN se
+khiskaya to edge ke naye. Tile roz nahi badalte, isliye pehle se bana ke S3 jaise store me, aur Bangalore ke paas CDN se
 (YouTube / Netflix ka video jaisa). Aajkal aksar tasveer ki jagah DATA wala tile (yahan sadak, itni chaudi, ye naam), phone
 khud map banata hai, ghumao / zoom pe dhundhla nahi.
 

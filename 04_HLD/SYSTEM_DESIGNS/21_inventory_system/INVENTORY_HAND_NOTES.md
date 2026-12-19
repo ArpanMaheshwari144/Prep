@@ -247,7 +247,7 @@ Inventory me maan ke daal dene ke baad nahi; agar maan ke inventory me daal diya
 
 Jaise mere se koi ghee ka dabba le gaya, 2-3 ghante baad lautane aaya, seal khuli, thoda ghee nikla hua; nahi lunga, ise main kisi ko bech nahi sakta. Seal pack hai to lenge, nahi to nahi.
 
-*Technical me:* return pe doorstep quality check, ginti sirf sellable stock me badhe, kharab maal alag khaane me (damaged).
+*Technical me:* return pe doorstep quality check, ginti sirf sellable stock me badhe, kharab maal alag slot me (damaged).
 
 **Ek aur jawab (Arpan, round):** Return me toota-foota phone aaya to reject; theek hai to ginti 9 se 10.
 
