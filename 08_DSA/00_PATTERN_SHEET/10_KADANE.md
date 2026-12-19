@@ -295,7 +295,7 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: KADANE MIN + MAX  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Maximum Product Subarray (LC-152) -> Maximum Absolute Sum of Any Subarray (LC-1749) -> Maximum Sum Circular Subarray (LC-918).** Dil sabka: MAX ke saath MIN bhi chalao.
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Maximum Product Subarray (LC-152) -> Maximum Absolute Sum of Any Subarray (LC-1749).** Dil dono ka: MAX ke saath MIN bhi chalao, ek hi loop me.
 >
 > Dhaancha = Maximum Product Subarray (tera hi code):
 > ```
@@ -311,15 +311,6 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 > ```
 > Maximum Absolute Sum of Any Subarray (LC-1749)     <- upar wala, bas  *  ki jagah  +
 >     ans = max(ans, max(abs(mini), abs(maxi)));     (jawab MIN se bhi aa sakta)
->
->
-> Maximum Sum Circular Subarray (LC-918)             <- max Kadane + min Kadane, ALAG-alag
->     maxSum = maxKadaneK(nums);                     sum = max(sum + nums[i], nums[i]);
->     minSum = minKadaneK(nums);                     sum = min(sum + nums[i], nums[i]);
->     int circularSum = totalSum - minSum;           (poora - beech ka sabse bura = ghoom ke)
->     if (maxSum > 0)
->         return max(circularSum, maxSum);
->     return maxSum;                                 (sab minus: total - min = 0 = khaali, galat)
 > ```
 >
 > Copy pe likh: `[2, -5, -2]` pe Max Product. Har i pe mini, maxi kya? -2 aate hi kaun bada bana?
@@ -579,11 +570,34 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 
 
 
-<br>
-
-<p align="center">████████████████</p>
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: KADANE MIN + MAX  ────────────</b></p>
 
 <br>
+<br>
+<br>
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): CIRCULAR, total - minSum ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski apni trick: ghoom ke jaane wala subarray = poora total - beech ka sabse bura (minSum).** Do Kadane alag-alag chalao, ek max, ek min; dono ki jod wali line ek jaisi, bas max / min badla.
+> Khaas lines:
+> ```
+> Maximum Sum Circular Subarray (LC-918)
+>
+> maxKadaneK:   sum = max(sum + nums[i], nums[i]);
+>               maxSum = max(maxSum, sum);
+>
+> minKadaneK:   sum = min(sum + nums[i], nums[i]);
+>               minSum = min(minSum, sum);
+>
+> maxSum = maxKadaneK(nums);
+> minSum = minKadaneK(nums);
+> int circularSum = totalSum - minSum;               (poora - beech ka sabse bura = ghoom ke)
+> if (maxSum > 0)
+>     return max(circularSum, maxSum);
+> return maxSum;                                     (sab minus: total - min = 0 = khaali, galat)
+> ```
 
 ### ▸ MAXIMUM SUM CIRCULAR SUBARRAY (LC-918)
 
@@ -738,11 +752,10 @@ int maxSubarraySumCircular(vector<int> &nums) {
 
 
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: KADANE MIN + MAX  ────────────</b></p>
+<br>
 
-<br>
-<br>
-<br>
+<p align="center">████████████████</p>
+
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): 2 NON-OVERLAPPING, bestLeft + bestRight ──
