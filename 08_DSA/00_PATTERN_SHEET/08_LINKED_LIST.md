@@ -35,17 +35,25 @@
 <br>
 
 > [!WARNING]
-> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
->
-> - head khud badal jaaye tab: [6]->[1]->NULL me se val 6 wale dabbe hatane hain. dabbe aur teer bana, bina kisi extra dabbe ke dry run kar: head ke liye alag `if` likhna pada? ab sabse aage ek nakli dabba [0] laga ke wahi kar: alag `if` bacha? aakhir me asli head kahan se padhoge? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
 > **★ DHYAAN:** jodna / hatana -> DUMMY node (head bhi badal sakta)
 >
-> </details>
+> ```
+> DUMMY NODE (jab head khud hat / badal sakta)
 >
-> </details>
+> list: [6] -> [1] -> NULL        val 6 hatana hai
+>
+> BINA dummy:   head hi 6 hai -> pehle head ke liye alag if / while,
+>               phir baaki ke liye alag loop. Do jagah kaam.
+>
+> DUMMY ke saath:
+>               [0] -> [6] -> [1] -> NULL      curr = dummy
+>               curr->next = 6 ?  haan -> curr->next = curr->next->next
+>               [0] -> [1] -> NULL             head bhi usi ek loop me hat gaya
+>               jawab = dummy->next = [1]
+>
+> KAB: hatana / jodna jahan pehla node bhi badal sakta
+>      (remove elements, merge lists, remove nth, add two numbers)
+> ```
 
 <br>
 
