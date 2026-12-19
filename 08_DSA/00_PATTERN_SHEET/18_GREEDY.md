@@ -471,6 +471,12 @@ upar JUMP GAME ka bhai.
 > - **`while (r < nums.size() - 1)`**: r aakhri tak pahuncha to ruko.
 >
 > </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - 18-Dec grill (bus stop kahani): aakhri line "sabse KAM kitni bus" chhooti, Jump Game I (haan / na) bol diya, i > maxReach se shuru kiya. Dobara padha to ginti = l, r, farthest, jumps++. [2,3,1,1,4] -> 2.
+>
+> </details>
 
 **CODE**
 ```cpp
@@ -770,6 +776,8 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > reset pe `index = i` (fail wala hi start) · `total` bhi reset (possible? ka hisaab gaya)
+>
+> - 18-Aug: sirf tank aur minus pe start reset likha; kul gas vs kul cost ka check hi nahi. Jahan jawab -1 chahiye tha wahan index aa gaya. gas = [1,2,3,4,5], cost = [3,4,5,1,2] -> 3.
 >
 > </details>
 

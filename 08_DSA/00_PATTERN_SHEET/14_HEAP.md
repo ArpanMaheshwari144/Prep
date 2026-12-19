@@ -713,6 +713,8 @@ upar KTH LARGEST ka bhai.
 >
 > `{num, freq}` (freq pehle chahiye)
 >
+> - 11-Jun: k ko frequency ki seema samjha (if freq >= k). k = KITNE element lautane (sabse zyada aane wale). [1,1,1,1,2,2,2,3,3,4], k = 2 -> [1,2]; test sanyog se pass hua tha.
+>
 > </details>
 
 **CODE**

@@ -1377,6 +1377,8 @@ upar MERGE TWO ka bhai (nakli head).
 >
 > `second->next = first` pehle, `temp` baad me · advance me `prev = second`
 >
+> - 17-Jul: dummy -> 1 -> 2 -> 3 -> 4 pe first->next = temp->next likhne laga (1 ko seedha 4 se) = agle pair ka kaam isi round me. Sahi: first->next = temp (1 -> 3); agle round ka prev->next = second khud 1 -> 4 karega.
+>
 > </details>
 
 **CODE**

@@ -2076,6 +2076,8 @@ Kyun:       1            level 0 : 1
 >
 > loop me `i < q.size()` (sz pehle nahi pakda) · `if (!root) return ans;` nahi likha (NULL push)
 >
+> - 22-Jun: level ki list (v) har level pe naye se nahi banayi, purani values agle level me judti gayi. {1,2,3} pe [[1],[2,3]] chahiye tha. v while ke ANDAR banao (har level fresh).
+>
 > </details>
 
 **CODE**

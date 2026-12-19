@@ -497,6 +497,14 @@ upar COMBINATIONS ka bhai.
 
 </details>
 
+> [!TIP]
+> **Arpan bhai, RUK. Combination Sum ko Coin Change samjha tha.**
+>
+> 1. Sawaal LIST maang raha hai ya GINTI / minimum?
+> 2. List chahiye to DP table kaam aayegi ya ped pe har raasta likhna padega?
+>
+> Jawab neeche "Pehle kahan fisla tha" me.
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -540,6 +548,8 @@ upar COMBINATIONS ka bhai.
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > recurse me `i + 1` (2 dobara nahi, [2,2,3] chhoota) · `target < 0` prune neeche (bekaar deep)
+>
+> - 25-Sep grill (canteen kahani): Coin Change bola. Sawaal saare combination ki LIST maang raha = backtracking. "Kitne tareeke" / "kam se kam kitne" = DP. [2,3,6,7], target 7 -> [[2,2,3],[7]].
 >
 > </details>
 

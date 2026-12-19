@@ -734,6 +734,13 @@ upar TRANSPOSE ka bhai.
 > - **kadam 2:** `1 4 7` ulti = `7 4 1`, `2 5 8` -> `8 5 2`, `3 6 9` -> `9 6 3` = jawab.
 >
 > </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> - 12-Jun: transpose me matrix[i][j] = matrix[j][i] (copy) likha, swap nahi. [[1,2,3],[4,5,6],[7,8,9]] pe values overwrite hui (7 4 1 / 8 5 4 / 9 8 7), aur laga doosri matrix chahiye. Nahi: swap(matrix[i][j], matrix[j][i]), same matrix me.
+> - 12-Jun: swap ke baad j galat jagah se shuru kiya, 2 aur 4 do baar swap hue (7 2 1 / 8 5 4 / 9 6 3). j = i se.
+>
+> </details>
 
 **CODE**
 ```cpp

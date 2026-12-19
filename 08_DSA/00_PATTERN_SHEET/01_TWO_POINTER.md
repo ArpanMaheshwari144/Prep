@@ -2207,6 +2207,14 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 
 
 
+> [!TIP]
+> **Arpan bhai, RUK. Trapping aur Histogram dono baar aapas me mix hue.**
+>
+> 1. Sawaal paani ka JOD maang raha hai ya sabse bada ek rectangle?
+> 2. Har index pe paani kisse tay hota hai: left ki sabse oonchi aur right ki sabse oonchi, ya agla chhota?
+>
+> Jawab neeche "Pehle kahan fisla tha" me.
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -2257,6 +2265,8 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > faisla `leftMax <= rightMax` pe (`[4,1,4,1] -> 0`, sahi 3)
+>
+> - 23-Sep grill: pattern me stack / histogram bol diya ("maine mix kar diya stack ka, bol diya histogram"). Trapping = har gaddhe ka paani JODO, two pointer + leftMax / rightMax. Histogram = sabse bada EK block, stack. 1-Dec ko ulta bhi hua (histogram sun ke trapping pe gaya).
 >
 > </details>
 

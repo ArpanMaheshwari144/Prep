@@ -773,6 +773,14 @@ DRY-RUN (triangle 0-1-2):
 
 </details>
 
+> [!TIP]
+> **Arpan bhai, RUK. Do baar "do group" sun ke DSU pe gaya.**
+>
+> 1. Jinke beech edge hai unhe SAME group chahiye ya ALAG?
+> 2. 4 ka gol (0-1-2-3-0) aur 3 ka gol (0-1-2-0): dono me cycle, phir bhi ek true ek false kyun?
+>
+> Jawab neeche "Pehle kahan fisla tha" me.
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -818,6 +826,8 @@ DRY-RUN (triangle 0-1-2):
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > BFS shuru me `color[node] = 0` nahi (flip `1 - (-1)` = 2) · outer loop me har node pe BFS (purana rang badal deta)
+>
+> - 7-Oct + 19-Oct grill: "do team / do kamre, jhagde wale alag" sun ke DSU bola (19-Oct Kahn bhi socha). DSU jude logon ko SAME group me daalta, yahan jude ko ALAG chahiye = 2 rang wala BFS. Cycle to dono me hai: n = 4, [[0,1],[1,2],[2,3],[3,0]] -> true; n = 3, [[0,1],[1,2],[2,0]] -> false.
 >
 > </details>
 
@@ -1486,6 +1496,9 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `mins++` `while (sz--)` ke andar (har santra = ek minute) · end me sirf `return mins - 1` (`[[0]]` pe -1) · `grid = 2` pop pe (do baar push)
+>
+> - 21-Aug REDO_1: shuru me queue me FRESH (1) daale. Daalne hain saare SADE (2) ek saath, wahi se failta hai.
+> - 21-Aug REDO_1: simple BFS chalaya, sz wala level loop nahi = minute gin hi nahi paaya. Har minute = ek level.
 >
 > </details>
 

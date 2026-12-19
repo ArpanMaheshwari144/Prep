@@ -340,6 +340,8 @@ upar HASHMAP ka bhai.
 >
 > remove me `prev = prev->next` (prev NULL, crash)
 >
+> - 25-Oct REDO_1: add me chain pe chalte hue "key pehle se mili to return" khud nahi likh paaya, sheet dekhi. Bina iske duplicate jud jaata.
+>
 > </details>
 
 **CODE**

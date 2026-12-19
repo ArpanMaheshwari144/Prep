@@ -79,6 +79,14 @@ Output: 5
 Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Isliye 5.
 ```
 
+> [!TIP]
+> **Arpan bhai, RUK. Single Number aur Find Duplicate dono taraf mix hue.**
+>
+> 1. Har number jodi me hai aur ek akela? Ya values 1..n hain aur ek dohraya hai?
+> 2. Jodi kaatne wala operator kaunsa hai, aur slow / fast kab lagta hai?
+>
+> Jawab neeche "Pehle kahan fisla tha" me.
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -122,6 +130,8 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `XORR = nums[0]` aur loop `i = 0` se (nums[0] khud kat jaata)
+>
+> - 11-Sep grill: "har element do baar, ek akela" pe slow / fast (Floyd) bola. Wo Find Duplicate ka hai (values 1..n, ek dohraya). Yahan jodi kat jaati hai = XOR. 12-Oct ulta bhi hua: find-duplicate jaise sawaal pe XOR bola, [3,3,3,3,3] pe toota.
 >
 > </details>
 

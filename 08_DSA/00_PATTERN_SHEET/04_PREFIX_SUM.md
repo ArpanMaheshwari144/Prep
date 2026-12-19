@@ -136,6 +136,8 @@ Kyun:   index 0 (2): left me kuch nahi = 0, right 1 + (-1) = 0. Barabar, isliye 
 >
 > `leftSum += nums[i]` check se pehle (khud left me gina)
 >
+> - 25-Apr: rightSum = total - leftSum likha, pivot khud bhi right me gin liya. [1,7,3,6,5,6] pe i = 3: aaya 28 - 11 = 17, sahi 28 - 11 - 6 = 11. right = total - left - nums[i].
+>
 > </details>
 
 **CODE**
@@ -500,6 +502,9 @@ Kyun:   ek hi subarray [5], jod 5, 9 se nahi kat-ta.
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > `mp[0] = 1` nahi daala · `rem = sum % k` (minus sum pe minus bacha)
+>
+> - 11-Aug: subarray sum = K wala "sum - k" map me dhoondha. Yahan map me REMAINDER ki ginti rakhni hai, sum - k nahi.
+> - 11-Aug: remainder A[i] % k (ek element ka) liya, running sum += A[i] chhoot gaya. [1,2,3], k = 3 pe copy pe chala: rem prefix sum ka hota hai.
 >
 > </details>
 
