@@ -41,8 +41,8 @@
 - **Iska naam:** FAIL-OPEN = request jaane do (feed, signup). FAIL-CLOSED = request roko (OTP, payment, scan se pehle download).
 - **Notes ki kahani:** club ka bodyguard: VIP ko mat roko, aira-gaira ko roko. Redis gira to har gateway apni kachchi ginti se had lagaye (had / N).
 - **Tere notes:**
-  - [Rate limiter: "guard ka Redis gira, dono khule, bouncer 5-5"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L234)
-  - [URL: "copy bhi giri to fail open, sab DB se"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L174)
+  - [Rate limiter: "guard ka Redis gira, dono khule, bouncer 5-5"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L235)
+  - [URL: "copy bhi giri to fail open, sab DB se"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L175)
   - [File upload: "CLEAN tak download nahi" = fail-closed](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/07_file_upload_validate_system/FILE_UPLOAD_HAND_NOTES.md?plain=1#L345)
 
 <br>
@@ -67,7 +67,19 @@
 - **Iska naam:** LOAD SHEDDING.
 - **Rate limiter se farak:** rate limiter = ek-ek user ki had (ek bande ki minute me 5). Load shedding = server bhara, hum tay karte kaunsa kaam abhi phenko. (Tune pehle "rate limiter" bola tha, isliye ye line.)
 - **Tere notes:**
-  - [Rate limiter: "server hi bhar gaya, kam zaroori pehle hatao"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L323)
+  - [Rate limiter: "server hi bhar gaya, kam zaroori pehle hatao"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L324)
+
+<br>
+
+### CONCURRENT LIMITER (ek waqt pe kitni chal rahi, ghadi nahi)
+
+- **Sawaal (19-Dec):** "order history PDF" 10 second leti, tab tak server ka ek thread pakde. Had hai 1 second me 5, Ravi har second theek 5 bhejta. 10 second baad server pe 50 PDF chal rahi, saari Ravi ki, baaki ka login atka. Bouncer chup, had todi hi nahi. Kya karoge, naam?
+- **Tera jawab:** bank ka gaard. 5-5 bhejta rahun aur andar bheed lag gayi to fayda kya? Andar 10 ho gaye to sab ruko; 2-3 nikle to agle 2-3 andar, 3-4 nikle to agle 3-4. Jitne nikle, utne andar.
+- **Iska naam:** CONCURRENT LIMITER. Gaard ghadi nahi dekhta, ginti dekhta ki abhi andar kitne. Request khatam hui tabhi agli andar.
+- **Rate limiter se farak:** rate limiter ghadi dekhta (kitni AAYI), concurrent limiter ginti (kitni abhi CHAL rahi). Lambi request (PDF, report) pe doosra zaroori; dono saath lagte.
+- **Notes ki kahani:** "bank ka gaard: andar 10 bhare to ruko, jitne nikle utne andar".
+- **Tere notes:**
+  - [Rate limiter: "Main bank ka gaard hoon ... jitne nikle, utne andar"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L399)
 
 <br>
 
@@ -97,7 +109,19 @@
 - **Tera jawab:** gol dabbe me khada kar do. Insaanon ki gol zanjeer, naya aadmi beech me aaye to sirf aas-paas ke do hilte, poori zanjeer nahi.
 - **Iska naam:** CONSISTENT HASHING.
 - **Tere notes:**
-  - [URL: "10vi almari, mod se sab badle, gol chakkar"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L259)
+  - [URL: "10vi almari, mod se sab badle, gol chakkar"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L260)
+
+<br>
+
+### LOGICAL SHARDS (hisse pehle se kate, almari baad me)
+
+- **Sawaal (19-Dec):** data `user_id % machine` se baanta. Machine badhai to mod se lagbhag har user ka ghar badal gaya, crore rows khiskaani padi. Ghera nahi lagana, mod hi rakhna. Shuru me kya karte, naam?
+- **Tera jawab:** shaadi me 800 soche, aaye 200; poora hall pehle din se liya to khaali hall ka kiraya. To aisa hall jiske hisse pehle se kate hain, paisa utna jitna use kiya. Log aaye to agla hissa khol do.
+- **Iska naam:** LOGICAL SHARDS. Pehle din hi bahut saare chhote hisse, user ka hissa = hash % hisse (ye ginti kabhi nahi badalti, to user ka hissa kabhi nahi badalta). Shuru me ek almari pe kai hisse; nayi almari aayi to kuch POORE hisse utha ke wahan, bas "hissa kis almari pe" ki chhoti list badli.
+- **Consistent hashing se farak:** dono ka kaam ek (machine badhe to sab na hile). Ghera = DB khud ring chalaye (Cassandra). Pehle se kate hisse = jab DB ring nahi chalata (Postgres / MySQL), aur mod ka seedha hisaab chahiye.
+- **Notes ki kahani:** "shaadi ka hall: hisse pehle se kate, jitna use utna paisa".
+- **Tere notes:**
+  - [URL: "Shaadi me 800 soche the, aaye 200 ... hall jiske hisse pehle se kate hain"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L268)
 
 <br>
 
@@ -107,7 +131,7 @@
 - **Tera jawab:** `W + R > N`, naam quorum.
 - **Iska naam:** QUORUM (`W + R > N`, jaise 3 me 2 pe likho, 2 se padho).
 - **Tere notes:**
-  - [URL: "do me likho, do se padho"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L40)
+  - [URL: "do me likho, do se padho"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L41)
   - [Twitter: "mast DP gaayab, do pe likho do se padho"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/03_twitter_feed/TWITTER_HAND_NOTES.md?plain=1#L79)
 
 <br>
@@ -230,7 +254,7 @@
 - **Iska naam:** SHARDING (data ke tukde alag machine pe, hash se tay: same link hamesha usi tukde pe). Ring wala tareeka = CONSISTENT HASHING (upar list me). Interview me pehle "sharding" bolo, phir "Cassandra ye ring se karta".
 - **Notes ki kahani:** "90 TB, ek almari me nahi -> tukde, hash se baanto".
 - **Tere notes:**
-  - [URL: "90 TB ... 10 TB ke 9 tukde, hash se baant do, same aaye to usi tukde pe" (sharding)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L247)
+  - [URL: "90 TB ... 10 TB ke 9 tukde, hash se baant do, same aaye to usi tukde pe" (sharding)](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L248)
 
 ---
 

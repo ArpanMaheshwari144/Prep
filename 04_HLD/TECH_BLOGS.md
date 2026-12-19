@@ -18,11 +18,13 @@ Section design number ke order me hain (01, 02, 06, 10 ...). Naya design aaye to
 
 ## 01 URL shortener · 03 Twitter feed
 - Twitter Snowflake: Cassandra khud unique ID nahi banata, kai machine pe takraav -> 64-bit ID = time + machine number + counter, bina central DB, time se lagbhag sorted ("unique ID kaise banaoge?") (2010): https://blog.x.com/en/engineering/announcing-snowflake · notes: 01 URL kadam 7, 03 Twitter kadam 7, 14 Chat kadam 12
+- Notion, Postgres sharding: ek DB bhar gaya -> pehle din hi bahut saare chhote hisse (logical shards), kai hisse ek machine pe; machine badhe to poore hisse uthao, hissa kabhi nahi badalta ("machine badhane pe mod se sab hile to?") (2021): https://www.notion.com/blog/sharding-postgres-at-notion · notes: 01 URL kadam 8f
 
 ## 02 Rate limiter
 - Honeybadger: ek customer ki spike se sabka outage, per-customer limit ye nahi batati ki server kitna jhel sakta -> CPU 85% paar load shedding (65% pe sab wapas), pichhle minute se sabse zyada badha wo pehle bahar ("server bhar gaya to pehle kise hatao?") (2026): https://www.honeybadger.io/blog/load-shedding/ · notes: 02 Rate limiter kadam 9
 - GitHub (Nov availability report): Actions DB naye region me, wahan rate limit counter alag scope pe gina to limit chhoti padi, services bina backoff retry karti rahi, 65% workflow run atke -> traffic ka hissa purane region wapas ("multi-region me counter kahan rakhoge? retry me backoff kyun?") (2026): https://blog.github.com/news-insights/company-news/github-availability-report-november-2026/
 - GitHub, Redis rate limiter: shared Memcached me limiter ki key evict, client ko jaldi naya window; phir replica se padha to reject par header me Remaining 5000 -> alag Redis (key se shard, Lua atomic), reset ka time app khud rakhe, reject ka header pehle check se ("counter replica se padhoge to kya galat ho sakta hai?") (2021): https://blog.github.com/engineering/infrastructure/how-we-scaled-github-api-sharded-replicated-rate-limiter-redis/ · notes: 02 Rate limiter kadam 11
+- Stripe, 4 limiter: had sirf "second me kitni" nahi, "ek waqt pe kitni chal rahi" bhi (concurrent limiter), bhaari endpoint pe user baar-baar retry karke aur dabata; upar se poore server ke load shedder ("lambi request pe rate limit kaafi kyun nahi?") (2017): https://stripe.com/blog/rate-limiters · notes: 02 Rate limiter kadam 12
 
 ## 06 Payment
 - Razorpay: UPI payment fail kyun hote -> business decline (galat PIN, balance kam) vs technical decline (bank down, der se jawab), doosra raasta sirf technical pe kaam ka ("payment fail ho to retry / doosra PSP kab?") (2024): https://razorpay.com/blog/tackling-upi-payment-failures-with-razorpay/

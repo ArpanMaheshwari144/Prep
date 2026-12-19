@@ -35,6 +35,7 @@ Har kadam = **kahani** (dikkat aur hal, bolne wali bhasha) -> **Asli naam** (int
  8c  10vi almari, mod se sab badle          ->  gol chakkar, sabse paas wali / toofan me shelter (consistent hashing)
  8d  ek aur raasta: state se kaato          ->  Delhi ka Delhi me, register pe thappa (geo shard, shard ka record)
  8e  Mumbai wala, Delhi register kaise      ->  token me state code, bada bhai list se bheje (shard id prefix, router)
+ 8f  ek aur raasta: ghera nahi, mod hi rakhna ->  hall ke pehle se kate hisse, almari baad me (logical shards)
  9   almari 3 me aag                        ->  3 copy + "haan" ka intezaar (replica, ack W=2)
  9b  poori building / shehar me aag         ->  copy alag jagah, central authority aage bheje (zone, coordinator)
  10  dost ne C se padha, "nahi mila"        ->  do me likho, do se padho (quorum, W + R > N)
@@ -392,6 +393,36 @@ flowchart TB
 thappa. Trade-off: dhoondhne me time lagega, isliye tabhi jab sach me bahut zaroorat ho. Token me state ka chhupa code (01 = Delhi); beech ka bada bhai shuru ke 2 digit list se mila ke sahi register
 pe bheje.
 **Asli naam:** geo-partition, shard id ID ke andar, router / shard map.
+
+**Isi pe ek aur raasta (ghera nahi, mod hi rakhna; Arpan 19-Dec):** shaadi me 800 soche, aaye 200; poora hall pehle din
+se liya to khaali hall ka kiraya. To aisa hall jiske hisse pehle se kate hain, paisa utna jitna use kiya: 200 aaye to ek
+hissa khula, aur aaye to agla hissa. Sabka bill ek saath nahi.
+**Asli naam:** logical shards: pehle din hi bahut saare chhote hisse, token ka hissa = hash % hisse (ye ginti kabhi nahi
+badalti, to token ka hissa kabhi nahi badalta); shuru me ek almari pe kai hisse; nayi almari aayi to kuch POORE hisse
+utha ke wahan, bas "hissa kis almari pe" ki chhoti list badli. Kaam ka tab jab DB khud ring na chalaye (Postgres /
+MySQL); Cassandra ye khud karta.
+
+```mermaid
+flowchart TB
+    T["Token aB3x9"]:::card
+    H(["hash % hisse:<br/>aB3x9 hamesha hissa 17"]):::pill
+    M["Chhoti list:<br/>hissa 17 kis almari pe?"]:::card
+    subgraph OLD["PEHLE"]
+        A1[("Almari 1<br/>hisse 1-20")]:::card
+    end
+    subgraph NEW["NAYI ALMARI AAYI"]
+        A2[("Almari 2<br/>hisse 11-20 utha ke")]:::good
+    end
+    T --> H --> M
+    M -- "pehle" --> A1
+    M -- "ab (sirf list badli)" --> A2
+    linkStyle default stroke:#8fa3c7,stroke-width:2px
+    classDef card fill:#1e2638,stroke:#3a4a6b,color:#e8ecf5
+    classDef pill fill:#f5c542,stroke:#f5c542,color:#000
+    classDef good fill:#2e7d4f,stroke:#3fbf6f,color:#fff
+    style OLD fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
+    style NEW fill:#141a29,stroke:#3a4a6b,color:#9fb3d9
+```
 
 ## 9. Almari number 3 me aag (copy + acknowledge)
 

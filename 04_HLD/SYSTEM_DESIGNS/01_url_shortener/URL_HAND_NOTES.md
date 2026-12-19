@@ -35,6 +35,7 @@ Round me sabse pehle ye, phir FR / NFR isi se.
  8c  10vi almari, mod se sab badle          ->  gol chakkar, sabse paas wali / toofan me shelter (consistent hashing)
  8d  ek aur raasta: state se kaato          ->  Delhi ka Delhi me, register pe thappa (geo shard, shard ka record)
  8e  Mumbai wala, Delhi register kaise      ->  token me state code, bada bhai list se bheje (shard id prefix, router)
+ 8f  ek aur raasta: ghera nahi, mod hi rakhna ->  hall ke pehle se kate hisse, almari baad me (logical shards)
  9   almari 3 me aag                        ->  3 copy + "haan" ka intezaar (replica, ack W=2)
  9b  poori building / shehar me aag         ->  copy alag jagah, central authority aage bheje (zone, coordinator)
  10  dost ne C se padha, "nahi mila"        ->  do me likho, do se padho (quorum, W + R > N)
@@ -261,6 +262,12 @@ Shard kar do, chhote-chhote tukde bana do. 90 TB kab tak sambhaal loge, wo bhart
 **Arpan (jab 9 almari bhar gayi, 10vi aayi):** Hum mod karte the na, to mod se ab har cheez badal jaayegi. To aisa karo ki in sabko gol chakkar me bitha do. Token ka hash aaya, maan lo 5vi aur 6vi ke beech gira, to jo sabse paas wali almari hai wahan chala jaayega.
 
 *Technical me:* "mod se har cheez badal jaayegi" = hash % N me N badla to lagbhag saare token nayi almari pe, "gol chakkar, sabse paas wali" = consistent hashing (ring pe agli machine).
+
+**▸ Arpan ka ek aur jawab (ghera nahi lagana, mod hi rakhna: hall ke pehle se kate hisse, 19-Dec)**
+
+**Arpan:** Shaadi me 800 soche the, aaye 200. Pehle din se 800 wala poora hall le liya to khaali hall ka kiraya bharte raho. To aisa hall chunta hoon jiske hisse pehle se kate hain, aur paisa utna hi jitna hissa use kiya. 200 aaye to ek hissa khula; 100 aur aaye to doosre hisse ka thoda khol do, log shift ho gaye; aur aaye to agla hissa. Sabka bill ek saath nahi, chhota-chhota hissa.
+
+*Technical me:* "hisse pehle se kate" = logical shards (pehle din hi bahut saare chhote hisse, token ka hissa = hash % hisse; ye ginti kabhi nahi badalti, to token ka hissa kabhi nahi badalta) · "paisa utna jitna use" = shuru me ek almari pe kai hisse · "agla hissa khol do" = nayi almari aayi to kuch POORE hisse utha ke wahan rakh do, bas "hissa kis almari pe" ki chhoti list badli. Kaam ka tab jab DB khud ring na chalaye (Postgres / MySQL); Cassandra ye khud karta.
 
 **▸ Arpan ka doosra jawab (hash ki jagah state ke hisaab se kaato)**
 
