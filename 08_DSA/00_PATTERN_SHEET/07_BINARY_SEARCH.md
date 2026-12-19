@@ -2663,6 +2663,15 @@ Output: [1,1,2,3]
 Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 ```
 
+> [!TIP]
+> **Arpan bhai, RUK. 19-Dec REDO me teen jagah phisla tha. Copy pe `[1,2,3,4,5]`, k = 4, x = 3 likh ke pehle ye teen khud se poochh:**
+>
+> 1. low = 0, high = ?, mid = 0. Window `[1 2 3 4]`. 1 ki takkar **kisse**? 4 window ke ANDAR hai ya BAHAR? `arr[mid + k]` kya hai?
+> 2. Dono barabar door nikle. low aage bhejega? Jawab to `1 2 3 4` hai. high = mid - 1 karega to mid (jo khud jawab hai) ka kya hua? high = mid kiya to loop `low <= high` rahega ya `low < high`? low = high = 0 pe chala ke dekh.
+> 3. Aakhri loop: low pe khada, k element chahiye. i kahan se kahan chalega, aur push `arr[i]` ya `arr[low + i]`? low = 1 hota to kya hota?
+>
+> Jawab neeche "Pehle kahan fisla tha" me.
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
