@@ -603,9 +603,9 @@ int countMinimumOperations(vector<int> arr)
     int shift = 0;
     for (int i = 0; i < arr.size(); i++) // shift 0 se n - 1 tak
     {
-        mini = min(mini, shift + cyclicSort(arr)); // PEHLE gino: shift 3 pe [1, 2, 3, 4, 5] -> 3 + 0 = 3
-        arr.push_back(arr[0]);                     // PHIR shift: [3, 4, 5, 1, 2] -> 3 peeche
-        arr.erase(arr.begin());                    // aage se hata -> [4, 5, 1, 2, 3]
+        mini = min(mini, shift + cyclicSort(arr));
+        arr.push_back(arr[0]);
+        arr.erase(arr.begin());
         shift++;
     }
     return mini; // 3
