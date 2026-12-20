@@ -570,7 +570,7 @@ Kyun:   pehle se sorted, na shift na swap.
 > (20-Dec, pehli baar, 12/12; 17-Dec PayPal OA me nahi bana tha)
 > - **Galti:** shift me `arr.push_back(arr[i])`. -> **Sahi:** hamesha `arr[0]`. **Kyun:** [4, 5, 1, 2, 3] pe i = 1 se 5 peeche jaata, ye left shift nahi.
 > - **Galti:** `mini` me sirf swap. -> **Sahi:** `shift + swap`. **Kyun:** [4, 1, 2, 3] pe 1 shift + 0 swap = 1, shift bhi ek operation.
-> - **Galti:** loop me pehle shift, phir gino. -> **Sahi:** pehle gino, phir shift. **Kyun:** [1, 2, 3, 4, 5] ka "bina shift" wala round (jawab 0) chhoot raha tha.
+> - **Galti:** loop me pehle shift, phir gino. -> **Sahi:** pehle gino, phir shift. **Kyun (Arpan):** array pehle se sorted ho to swap 0, shift ki zaroorat hi nahi, minimum 0. Pehle hi shift kar diya to array bigaad diya, aur sorted wala jawab (0) kabhi gina hi nahi gaya. Uske baad kitna bhi shift karo, wo 0 wapas nahi aata.
 > - **Galti:** `cyclicSort(vector<int> &arr)`, asli array diya. -> **Sahi:** copy do (`&` hatao). **Kyun:** pehle round me hi arr khud sort ho gaya, aage ke shift sorted array ko ghuma rahe the.
 >
 > </details>
