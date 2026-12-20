@@ -52,7 +52,7 @@
 
 ### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)
 
-Code: [19_BRUTE_SE_PATTERN/01_maximum_team_size.cpp](../19_BRUTE_SE_PATTERN/01_maximum_team_size.cpp). Na intervals ka sawaal, na two pointer: har bande pe khade hoke ginti, ginti tez = sort + bound.
+Code: [07_BINARY_SEARCH/18_maximum_team_size.cpp](../07_BINARY_SEARCH/18_maximum_team_size.cpp). Na intervals ka sawaal, na two pointer: har bande pe khade hoke ginti, ginti tez = sort + bound.
 
 **SAWAAL**
 
