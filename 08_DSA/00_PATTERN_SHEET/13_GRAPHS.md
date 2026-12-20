@@ -2620,6 +2620,8 @@ upar DIJKSTRA ka bhai.
 >
 > Darr (7-Dec): "priority queue ki jagah queue laga dun, ya k stops me kuch aur laga dun." Pehchaan: stops ki had = queue, sirf sasta = Dijkstra heap.
 >
+> (20-Dec REDO_1, 11/11) Prim dimaag me tha, isliye shuru me dist array bhool gaya. **Galti:** Prim jaisa socha (wahan dist array nahi, sirf vis + sum). **Sahi:** yahan Dijkstra wala `dist(n, 1e9)` chahiye, har shehar ka ab tak ka sabse sasta. **Kyun:** Prim me har node ek baar judta hai, kiraya jodna nahi; yahan raaste ka kul kiraya chahiye, isliye dist.
+>
 > </details>
 
 <br>

@@ -193,7 +193,29 @@ public class PayPal_Library_REDO_1 {
 
         @Override
         public List<CategoryAuthorWithCount> categoryAndAuthorWithCount() {
-            return List.of();
+            Map<String, Map<String, Integer>> grouped = new TreeMap<String, Map<String, Integer>>();
+
+            for(Map.Entry<IBook, Integer> e : _books.entrySet()){
+                String cat = e.getKey().getCategory();
+                String auth = e.getKey().getAuthor();
+
+                Map<String, Integer> inner = grouped.get(cat);
+                if(inner == null){
+                    inner = new TreeMap<String, Integer>();
+                    grouped.put(cat, inner);
+                }
+
+                Integer curr = inner.get(auth);
+                inner.put(auth, curr==null ? e.getValue() : curr + e.getValue());
+            }
+
+            List<CategoryAuthorWithCount> res = new ArrayList<CategoryAuthorWithCount>();
+            for(Map.Entry<String, Map<String, Integer>> c : grouped.entrySet()){
+                for(Map.Entry<String, Integer> a : c.getValue().entrySet()){
+                    res.add(new CategoryAuthorWithCount(c.getKey(), a.getKey(), a.getValue()));
+                }
+            }
+            return res;
         }
     }
 
