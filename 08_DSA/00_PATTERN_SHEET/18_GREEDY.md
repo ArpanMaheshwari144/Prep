@@ -468,13 +468,14 @@ upar JUMP GAME ka bhai.
 >
 > - **range `[l, r]`**, range ke har i pe `farthest = max(farthest, i + nums[i])` (jump game I wala).
 > - **`l = r + 1`, `r = farthest`, `jumps++`.** Arpan (3-Dec): "L aage jaayega r+1 se, aur R jaayega farthest tak, wo range ho gayi."
-> - **`while (r < nums.size() - 1)`**: r aakhri tak pahuncha to ruko.
+> - **`while (r < nums.size() - 1)`**: r aakhri tak pahuncha to ruko. **`- 1` kyun:** r INDEX hai, size nahi. [2,3,1,1,4] ka size 5, par aakhri index 4; r ko 4 tak hi jaana hai, 5 pe nahi.
 >
 > </details>
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
 > - 18-Dec grill (bus stop kahani): aakhri line "sabse KAM kitni bus" chhooti, Jump Game I (haan / na) bol diya, i > maxReach se shuru kiya. Dobara padha to ginti = l, r, farthest, jumps++. [2,3,1,1,4] -> 2.
+> - (20-Dec REDO_1, 12/12) **Galti:** `while (r < nums.size())`. **Sahi:** `r < nums.size() - 1`. **Kyun:** r index hai; size 5 = index 0..4, r ko 4 (aakhri index) tak hi jaana hai.
 >
 > </details>
 
