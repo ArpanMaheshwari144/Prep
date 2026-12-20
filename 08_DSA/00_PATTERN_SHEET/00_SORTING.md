@@ -288,7 +288,10 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> (20-Dec, pehli baar, 15/15) **Galti:** `mid - i + 1` likha, phir `mid - i`. **Sahi:** `n1 - i`. **Kyun:** `mid` to `nums` ka index hai, har merge me badalta (kabhi idhar, kabhi udhar); `i` L ka index hai, 0 se shuru. Dono ka lena-dena nahi. L ka size = `n1`, isliye bache = `n1 - i` (i = 1, n1 = 3 -> 2). Striver ki video ka code alag dhaancha (ek temp array, `left` / `right` pointer, `mid - left + 1`); tera L / R copy wala, isliye `n1 - i`.
+> (20-Dec, pehli baar, 15/15) teen kadam me pahuncha:
+> 1. **`mid - l + 1`:** ye to L ka POORA size hai (= `n1`). Isme se jo nikal chuke, wo ghatana tha; poora size jawab nahi.
+> 2. **`mid - i + 1`, phir `mid - i`:** `mid` to `nums` ka index hai, har merge me badalta (kabhi idhar, kabhi udhar); `i` L ka index hai, 0 se shuru. Dono ka lena-dena nahi.
+> 3. **`n1 - i` (sahi):** L ka size `n1`, i tak nikal chuke, bache = `n1 - i` (i = 1, n1 = 3 -> 2). Ye aate hi apne aap baith gaya. Striver ki video ka code alag dhaancha (ek temp array, `left` / `right` pointer, `mid - left + 1`); tera L / R copy wala, isliye `n1 - i`.
 >
 > </details>
 
