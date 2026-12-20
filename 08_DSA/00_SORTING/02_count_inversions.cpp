@@ -32,10 +32,81 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+long long merge(vector<int> &nums, int l, int mid, int r)
+{
+    int n1 = mid - l + 1;
+    int n2 = r - mid;
+
+    vector<int> L(n1), R(n2);
+
+    int k = l;
+    long long invCount = 0;
+    for (int i = 0; i < n1; i++)
+    {
+        L[i] = nums[k];
+        k++;
+    }
+    for (int i = 0; i < n2; i++)
+    {
+        R[i] = nums[k];
+        k++;
+    }
+
+    int i = 0, j = 0;
+    k = l;
+    while (i < n1 && j < n2)
+    {
+        if (L[i] <= R[j])
+        {
+            nums[k] = L[i];
+            i++;
+        }
+        else // right chota hai a[i] > a[j] that is my answer
+        {
+            invCount += n1 - i;
+            nums[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+
+    while (i < n1)
+    {
+        nums[k] = L[i];
+        i++;
+        k++;
+    }
+
+    while (j < n2)
+    {
+        nums[k] = R[j];
+        j++;
+        k++;
+    }
+    return invCount;
+}
+
+long long mergeSort(vector<int> &nums, int l, int r)
+{
+    long long invCount = 0;
+    if (l >= r)
+    {
+        return invCount;
+    }
+
+    int mid = l + (r - l) / 2;
+
+    invCount += mergeSort(nums, l, mid);
+    invCount += mergeSort(nums, mid + 1, r);
+
+    invCount += merge(nums, l, mid, r);
+
+    return invCount;
+}
+
 long long countInversions(vector<int> &nums)
 {
-    // yahan likh
-    return 0;
+    return mergeSort(nums, 0, nums.size() - 1);
 }
 
 // ---- test helper (ise mat chhed) ----
@@ -69,7 +140,8 @@ int main()
     {
         int n = 50000;
         vector<int> a(n);
-        for (int i = 0; i < n; i++) a[i] = n - i;
+        for (int i = 0; i < n; i++)
+            a[i] = n - i;
         auto st = chrono::steady_clock::now();
         long long got = countInversions(a);
         double sec = chrono::duration<double>(chrono::steady_clock::now() - st).count();
@@ -80,7 +152,8 @@ int main()
     {
         int n = 50000;
         vector<int> a(n);
-        for (int i = 0; i < n; i++) a[i] = i;
+        for (int i = 0; i < n; i++)
+            a[i] = i;
         auto st = chrono::steady_clock::now();
         long long got = countInversions(a);
         double sec = chrono::duration<double>(chrono::steady_clock::now() - st).count();

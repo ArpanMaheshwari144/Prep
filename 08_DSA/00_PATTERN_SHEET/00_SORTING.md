@@ -16,7 +16,7 @@
 <br>
 
 > [!IMPORTANT]
-> **KAB:** `sort()` mana ho, ya sort karte-karte kuch GINNA ho (Count Inversions = merge sort + ek ginti line, chhutti me). Time O(n log n).
+> **KAB:** `sort()` mana ho, ya sort karte-karte kuch GINNA ho (Count Inversions = merge sort + ek ginti line, isi file me). Time O(n log n).
 >
 > **Do kaam, do function (dono void, array `&` se, wahi array sort hota):** `mergeSort` = todo, `merge` = jodo.
 
@@ -26,11 +26,12 @@
 
 <br>
 
-#### ── AKELA SAWAAL: merge sort ──
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MERGE SORT  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai. Todo jab tak ek na bache, phir do sorted hisse jodo.**
-> Khaas lines:
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Merge Sort (GFG) / Sort an Array (LC-912) -> Count Inversions (GFG).** Todo jab tak ek na bache, phir do sorted hisse jodo; Count Inversions me jodte-jodte gino.
+>
+> Dhaancha (tera hi code):
 > ```
 > Merge Sort (GFG) / Sort an Array (LC-912)
 >
@@ -46,7 +47,14 @@
 >     int n1 = mid - l + 1;
 >     int n2 = r - mid;
 >     L aur R me copy
+>     do for: sirf COPY (left hissa L me, right hissa R me), jodna nahi
 >     teen while: (1) dono me bache  (2) sirf L me bache  (3) sirf R me bache
+>
+>
+> Count Inversions (GFG)                             <- upar wala, bas
+>     while (1) ke else me (R[j] chhota):   inv += n1 - i;
+>     merge / mergeSort void ki jagah long long lautaye:
+>     inv = left ki ginti + right ki ginti + merge ki ginti
 > ```
 > Copy pe likh: tera [3, 2, 1, 5]. Kahan tak toda, kaise joda?
 
@@ -145,7 +153,7 @@ void merge(vector<int> &nums, int l, int mid, int r)
     vector<int> L(n1), R(n2);
 
     int k = l; // bina copy: nums[0] = 1 likha -> [1, 3, 1, 5], 2 gayab
-    for (int i = 0; i < n1; i++)
+    for (int i = 0; i < n1; i++) // dono for = sirf COPY: L = [2, 3], R = [1, 5]. Jodna NAHI, wo neeche while me
     {
         L[i] = nums[k];
         k++;
@@ -158,7 +166,7 @@ void merge(vector<int> &nums, int l, int mid, int r)
 
     int i = 0, j = 0;
     k = l;
-    while (i < n1 && j < n2) // 2 vs 1 -> 1 | 2 vs 5 -> 2 | 3 vs 5 -> 3 => [1, 2, 3, _]
+    while (i < n1 && j < n2) // ab JODO, chhota pehle: 2 vs 1 -> 1 | 2 vs 5 -> 2 | 3 vs 5 -> 3 => [1, 2, 3, _]
     {
         if (L[i] <= R[j]) // barabar ho to left pehle
         {
@@ -210,4 +218,161 @@ vector<int> sortArray(vector<int> &nums)
 }
 ```
 
-Milte-julte (mann ho to): LC-88 Merge Sorted Array (jodne wala hissa wahi) · Count Inversions (merge sort + ek ginti line, chhutti me)
+Milte-julte (mann ho to): LC-88 Merge Sorted Array (jodne wala hissa wahi)
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+### ▸ COUNT INVERSIONS (GFG)
+
+Code: [00_SORTING/02_count_inversions.cpp](../00_SORTING/02_count_inversions.cpp)
+
+**SAWAAL**
+
+Array `nums` diya hai. Kitni JODIYAN (i, j) hain jahan `i < j` aur `nums[i] > nums[j]`, yaani bada number pehle aaya, chhota baad me? Wahi ginti lautao. Time O(n log n).
+
+**Example 1**
+```
+Input:  nums = [5, 3, 2, 4, 1]
+Output: 8
+Kyun:   (5,3) (5,2) (5,4) (5,1) (3,2) (3,1) (2,1) (4,1) = 8 ulti jodiyan.
+```
+
+**Example 2**
+```
+Input:  nums = [1, 4, 6, 2, 5]
+Output: 3
+Kyun:   (4,2) (6,2) (6,5) = 3.
+```
+
+**Example 3**
+```
+Input:  nums = [2, 2, 2]
+Output: 0
+Kyun:   barabar wali jodi ulti NAHI ginni.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, merge sort hi hai. Bas jodte waqt gino.**
+>
+> **▸ COPY PE LIKH** (bada merge: [1, 4, 6, 2, 5], l = 0, mid = 2, r = 4)
+>
+> ```
+> L = [1, 4, 6]   (n1 = 3, index 0, 1, 2)
+> R = [2, 5]      (n2 = 2)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> 1 vs 2 -> L chhota, 1 daalo, koi ginti nahi                 i = 0 -> 1
+> 4 vs 2 -> R chhota, i = 1 pe khada -> 4, 6 DONO 2 se bade -> n1 - i = 3 - 1 = 2
+> 4 vs 5 -> L chhota, 4 daalo                                  i = 1 -> 2
+> 6 vs 5 -> R chhota, i = 2 pe khada -> sirf 6               -> n1 - i = 3 - 2 = 1
+> R khatam, 6 bacha -> seedha daal                           merge ki ginti = 3
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> neeche CODE me har line ke saath isi tasveer ke number.
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **`n1 - i` kyun:** L sorted hai. `L[i] > R[j]` hua to `L[i]` ke AAGE wale sab bhi `R[j]` se bade. Unki ginti = `n1 - i` (i se n1 - 1 tak).
+> - **Ginti sirf else me:** R wala chhota nikla tabhi ulti jodi bani. L chhota = sahi kram, ginti nahi.
+> - **`<=` kyun:** barabar (2, 2) ulti jodi nahi, isliye barabar pe L pehle, ginti nahi.
+> - **long long kyun:** 50,000 ulta = 50000 x 49999 / 2 = 1,249,975,000, int se bahar.
+> - **Teen jodo:** left ke andar ki ginti + right ke andar ki ginti + dono ke beech (merge) ki ginti.
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> (20-Dec, pehli baar, 15/15) **Galti:** mid se gina, `n1 - i + 1` likha, ek zyada aaya. **Sahi:** `n1 - i`. **Kyun:** L alag array hai, uska index 0 se shuru, `nums` ke mid se nahi. i = 1, n1 = 3 -> bache 2 (index 1, 2), `+1` se 3 ho jaata. Striver ki video ka code alag dhaancha (ek temp array, `left` / `right` pointer, `mid - left + 1`); tera L / R copy wala, isliye `n1 - i`.
+>
+> </details>
+
+**CODE** (tera, 20-Dec, 15/15; comment me upar ki tasveer ke number, bada merge l = 0, mid = 2, r = 4)
+```cpp
+long long merge(vector<int> &nums, int l, int mid, int r)
+{
+    int n1 = mid - l + 1; // 2 - 0 + 1 = 3 -> L = [1, 4, 6]
+    int n2 = r - mid;     // 4 - 2 = 2     -> R = [2, 5]
+
+    vector<int> L(n1), R(n2);
+
+    int k = l;
+    long long invCount = 0;
+    for (int i = 0; i < n1; i++) // dono for = sirf COPY, jodna nahi
+    {
+        L[i] = nums[k];
+        k++;
+    }
+    for (int i = 0; i < n2; i++)
+    {
+        R[i] = nums[k];
+        k++;
+    }
+
+    int i = 0, j = 0;
+    k = l;
+    while (i < n1 && j < n2) // ab JODO + GINO
+    {
+        if (L[i] <= R[j]) // 1 vs 2, 4 vs 5 -> L chhota, ginti nahi
+        {
+            nums[k] = L[i];
+            i++;
+        }
+        else // right chota hai a[i] > a[j] that is my answer
+        {
+            invCount += n1 - i; // 4 vs 2: i = 1 -> 3 - 1 = 2 | 6 vs 5: i = 2 -> 3 - 2 = 1
+            nums[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+
+    while (i < n1) // 6 bacha -> seedha daal
+    {
+        nums[k] = L[i];
+        i++;
+        k++;
+    }
+
+    while (j < n2)
+    {
+        nums[k] = R[j];
+        j++;
+        k++;
+    }
+    return invCount; // 2 + 1 = 3
+}
+
+long long mergeSort(vector<int> &nums, int l, int r)
+{
+    long long invCount = 0;
+    if (l >= r)
+    {
+        return invCount;
+    }
+
+    int mid = l + (r - l) / 2; // 0 + (4 - 0) / 2 = 2
+
+    invCount += mergeSort(nums, l, mid);     // [1, 4, 6] ke andar = 0
+    invCount += mergeSort(nums, mid + 1, r); // [2, 5] ke andar = 0
+
+    invCount += merge(nums, l, mid, r); // beech ki = 3
+
+    return invCount; // 0 + 0 + 3 = 3
+}
+
+long long countInversions(vector<int> &nums)
+{
+    return mergeSort(nums, 0, nums.size() - 1);
+}
+```
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MERGE SORT  ────────────</b></p>
