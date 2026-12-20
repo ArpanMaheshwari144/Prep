@@ -42,8 +42,10 @@ int cyclicSort(vector<int> &arr)
             swap(arr[i], arr[index]);
             swaps++;
         }
-        else if (i + 1 == arr[i])
+        else
+        {
             i++;
+        }
     }
     return swaps;
 }

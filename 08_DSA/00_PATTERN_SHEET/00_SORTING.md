@@ -19,6 +19,8 @@
 > **KAB:** `sort()` mana ho, ya sort karte-karte kuch GINNA ho (Count Inversions = merge sort + ek ginti line, isi file me). Time O(n log n).
 >
 > **Do kaam, do function (dono void, array `&` se, wahi array sort hota):** `mergeSort` = todo, `merge` = jodo.
+>
+> **KAB CYCLIC SORT:** array me 1 se n tak ke number, swap se sort karna ho ya swap GINNE hon. Har number ki kursi = `number - 1`. Time O(n). (Shift phir Swap = isi pe, isi file me.)
 
 <br>
 
@@ -376,3 +378,238 @@ long long countInversions(vector<int> &nums)
 ```
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MERGE SORT  ────────────</b></p>
+
+<br>
+
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: CYCLIC SORT  ════════</h2>
+
+> [!CAUTION]
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Cyclic Sort -> Shift phir Swap (PayPal OA).** Array me 1 se n tak ke number. Har number ki apni kursi = `number - 1` (index 0 se). Jab tak kursi pe sahi number na aaye, use uski kursi se swap karo.
+>
+> Dhaancha (tera hi code):
+> ```
+> Cyclic Sort
+>
+> int cyclicSort(arr)
+>     int i = 0;
+>     while (i < arr.size())
+>         if (i + 1 != arr[i])            kursi pe galat banda
+>             index = arr[i] - 1;         uski apni kursi
+>             swap(arr[i], arr[index]);   wahan bhej, swaps++
+>                                         i WAHIN rukta (naya aaya banda bhi jaancho)
+>         else
+>             i++;                        sahi banda, aage
+>
+>
+> Shift phir Swap (PayPal OA)                   <- upar wala, bas
+>     har shift (0 se n - 1) pe: mini = min(mini, shift + cyclicSort(COPY));
+>     phir shift: arr.push_back(arr[0]); arr.erase(arr.begin());
+> ```
+> Copy pe likh: tera [5, 3, 1, 2, 4]. Kitne swap?
+
+### ▸ CYCLIC SORT
+
+Code: [00_SORTING/03_cyclic_sort.cpp](../00_SORTING/03_cyclic_sort.cpp)
+
+**SAWAAL**
+
+Array me 1 se n tak ke number hain, har number ek baar, ulta-pulta. Ise sort karo, `sort()` NAHI, sirf SWAP se, O(n). Saath me batao kitne swap lage.
+
+**Example 1**
+```
+Input:  arr = [5, 3, 1, 2, 4]
+Output: sorted [1, 2, 3, 4, 5], swap = 4
+Kyun:   neeche copy wali tasveer, 4 swap me sab kursi pe.
+```
+
+**Example 2**
+```
+Input:  arr = [3, 2, 1, 4, 5]
+Output: sorted [1, 2, 3, 4, 5], swap = 1
+Kyun:   sirf 3 aur 1 ulte, ek swap.
+```
+
+**Example 3**
+```
+Input:  arr = [1, 2, 3]
+Output: sorted [1, 2, 3], swap = 0
+Kyun:   sab pehle se apni kursi pe.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, kursi wali tasveer bana.**
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> index :  0  1  2  3  4
+> arr   :  5  3  1  2  4        kursi = number - 1
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (i = 0 pe hi khade raho jab tak 1 na aaye)
+>
+> ```
+> i = 0:  5 != 1  ->  5 ki kursi = 4  ->  [4, 3, 1, 2, 5]   swap 1
+> i = 0:  4 != 1  ->  4 ki kursi = 3  ->  [2, 3, 1, 4, 5]   swap 2
+> i = 0:  2 != 1  ->  2 ki kursi = 1  ->  [3, 2, 1, 4, 5]   swap 3
+> i = 0:  3 != 1  ->  3 ki kursi = 2  ->  [1, 2, 3, 4, 5]   swap 4
+> i = 0:  1 == 1  ->  i++ ... baaki sab sahi
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> ye do sawaal copy pe: (1) 0 pe kaun hona chahiye? (2) jo baitha hai uski kursi kaunsi?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **`arr[i] - 1` kyun:** ginti 0 se, isliye number 1 ki kursi index 0, 5 ki kursi index 4.
+> - **swap ke baad `i` kyun nahi badha:** swap se `i` pe NAYA banda aaya (5 gaya, 4 aaya). Wo bhi galat ho sakta, isliye wahin khade raho. `i++` sirf jab sahi banda baith jaaye.
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> (20-Dec, pehli baar, video bina, copy se, 10/10)
+> - **Galti:** "for loop chalao, compare, swap, `i` badhta jaayega." -> **Sahi:** swap ke baad `i` WAHIN, `while` + `else i++`. **Kyun:** [5, 3, 1, 2, 4] me pehle swap ke baad 0 pe 4 aaya, `i` badh jaata to 4 kabhi apni kursi nahi pahunchta.
+>
+> </details>
+
+**CODE** (tera, 20-Dec, 10/10; comment me upar ki tasveer ke number)
+```cpp
+int cyclicSort(vector<int> &arr)
+{
+    int swaps = 0;
+    int i = 0;
+    while (i < arr.size())
+    {
+        if (i + 1 != arr[i]) // i = 0 pe 5 baitha, 1 chahiye
+        {
+            int index = arr[i] - 1;   // 5 ki kursi = 4
+            swap(arr[i], arr[index]); // [4, 3, 1, 2, 5], i wahin
+            swaps++;
+        }
+        else // 0 pe 1 aa gaya -> aage
+        {
+            i++;
+        }
+    }
+    return swaps; // 4
+}
+```
+
+Milte-julte (mann ho to): LC-41 First Missing Positive (isi kursi wali trick pe)
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+### ▸ SHIFT PHIR SWAP SE SORT (PayPal OA, 17-Dec)
+
+Code: [00_SORTING/04_shift_phir_swap.cpp](../00_SORTING/04_shift_phir_swap.cpp)
+
+**SAWAAL**
+
+Array me 1 se n tak ke number, ulta-pulta. Ise sorted [1, 2, ..., n] banana hai, KAM SE KAM operations me. Do operation:
+1. **SHIFT:** poora array ek jagah LEFT ghumao (pehla sabse peeche). [5, 3, 2, 1, 4] -> [3, 2, 1, 4, 5]
+2. **SWAP:** koi bhi 2 number aapas me badlo.
+
+**Shart:** pehle saare shift, phir swap. Swap ke baad shift nahi.
+
+**Example 1**
+```
+Input:  arr = [5, 3, 2, 1, 4]
+Output: 2
+Kyun:   1 shift -> [3, 2, 1, 4, 5], phir 3 aur 1 swap. Bina shift ke 3 swap lagte.
+```
+
+**Example 2**
+```
+Input:  arr = [3, 4, 5, 1, 2]
+Output: 3
+Kyun:   3 shift -> [1, 2, 3, 4, 5], swap 0. Kul 3.
+```
+
+**Example 3**
+```
+Input:  arr = [1, 2, 3, 4, 5]
+Output: 0
+Kyun:   pehle se sorted, na shift na swap.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, pehle se nahi pata kitne shift best. To sab try karo.**
+>
+> **▸ COPY PE LIKH** (tera [3, 4, 5, 1, 2])
+>
+> ```
+> shift   array              cyclic sort swap   kul = shift + swap
+>   0     [3, 4, 5, 1, 2]           4                 4
+>   1     [4, 5, 1, 2, 3]           4                 5
+>   2     [5, 1, 2, 3, 4]           4                 6
+>   3     [1, 2, 3, 4, 5]           0                 3   <- sabse kam
+>   4     [2, 3, 4, 5, 1]           4                 8
+>   5     [3, 4, 5, 1, 2]   = wapas shuru wala, isliye 0 se n - 1 tak bas
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> ye do sawaal copy pe: (1) jawab kin do cheezon ka jod? (2) 5 shift ke baad array kya bana?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **Jawab:** `shift + cyclic sort ke swap`, har shift pe, sabse chhota.
+> - **Shift kaise:** har baar `arr[0]` peeche, aage se hatao (`push_back` + `erase`). `arr[i]` NAHI.
+> - **0 se n - 1 kyun:** n shift ke baad array wapas wahi.
+>
+> </details>
+>
+> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+>
+> (20-Dec, pehli baar, 12/12; 17-Dec PayPal OA me nahi bana tha)
+> - **Galti:** shift me `arr.push_back(arr[i])`. -> **Sahi:** hamesha `arr[0]`. **Kyun:** [4, 5, 1, 2, 3] pe i = 1 se 5 peeche jaata, ye left shift nahi.
+> - **Galti:** `mini` me sirf swap. -> **Sahi:** `shift + swap`. **Kyun:** [4, 1, 2, 3] pe 1 shift + 0 swap = 1, shift bhi ek operation.
+> - **Galti:** loop me pehle shift, phir gino. -> **Sahi:** pehle gino, phir shift. **Kyun:** [1, 2, 3, 4, 5] ka "bina shift" wala round (jawab 0) chhoot raha tha.
+> - **Galti:** `cyclicSort(vector<int> &arr)`, asli array diya. -> **Sahi:** copy do (`&` hatao). **Kyun:** pehle round me hi arr khud sort ho gaya, aage ke shift sorted array ko ghuma rahe the.
+>
+> </details>
+
+**CODE** (tera, 20-Dec, 12/12; comment me upar ki tasveer ke number)
+```cpp
+int cyclicSort(vector<int> arr) // & NAHI: copy pe gino, asli arr sirf shift ho
+{
+    int swaps = 0;
+    int i = 0;
+    while (i < arr.size())
+    {
+        if (i + 1 != arr[i])
+        {
+            int index = arr[i] - 1;
+            swap(arr[i], arr[index]);
+            swaps++;
+        }
+        else
+        {
+            i++;
+        }
+    }
+    return swaps;
+}
+
+int countMinimumOperations(vector<int> arr)
+{
+    int mini = INT_MAX;
+    int shift = 0;
+    for (int i = 0; i < arr.size(); i++) // shift 0 se n - 1 tak
+    {
+        mini = min(mini, shift + cyclicSort(arr)); // PEHLE gino: shift 3 pe [1, 2, 3, 4, 5] -> 3 + 0 = 3
+        arr.push_back(arr[0]);                     // PHIR shift: [3, 4, 5, 1, 2] -> 3 peeche
+        arr.erase(arr.begin());                    // aage se hata -> [4, 5, 1, 2, 3]
+        shift++;
+    }
+    return mini; // 3
+}
+```
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: CYCLIC SORT  ────────────</b></p>
