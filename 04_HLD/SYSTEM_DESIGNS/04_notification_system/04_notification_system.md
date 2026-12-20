@@ -277,6 +277,8 @@ do, retry me nahi, koi dekhe, number galat hai to hatao.
 **Asli naam:** teen-chaar company = failover (backup provider), VIP darshan = OTP ki alag priority line (topic),
 2-3 / 5-6 baar fail to backup = circuit breaker OPEN, "tu theek hai?" = HALF-OPEN, chal gaya = CLOSED, backup bhi fail =
 DLQ (dead letter queue).
+Naam ulta lagta (call band = OPEN)? Bijli ka circuit socho: KHULA (OPEN) = taar toota, current nahi jaata;
+BAND (CLOSED) = taar juda, current jaata. Darwaza nahi, taar.
 
 **Maan lo SMS company 30 second tak chup (timeout), backup se bheja, par pehli ne bhi bhej diya tha:** timeout = pata
 nahi gaya ya nahi, error nahi. Company se pehle hi tay: 30 second me haan / na, uptime kitna; kam hai to doosri company,
