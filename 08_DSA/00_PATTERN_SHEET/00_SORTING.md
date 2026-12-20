@@ -288,7 +288,7 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 >
 > <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
 >
-> (20-Dec, pehli baar, 15/15) **Galti:** mid se gina, `n1 - i + 1` likha, ek zyada aaya. **Sahi:** `n1 - i`. **Kyun:** L alag array hai, uska index 0 se shuru, `nums` ke mid se nahi. i = 1, n1 = 3 -> bache 2 (index 1, 2), `+1` se 3 ho jaata. Striver ki video ka code alag dhaancha (ek temp array, `left` / `right` pointer, `mid - left + 1`); tera L / R copy wala, isliye `n1 - i`.
+> (20-Dec, pehli baar, 15/15) **Galti:** `mid - i + 1` likha, phir `mid - i`. **Sahi:** `n1 - i`. **Kyun:** `mid` to `nums` ka index hai, har merge me badalta (kabhi idhar, kabhi udhar); `i` L ka index hai, 0 se shuru. Dono ka lena-dena nahi. L ka size = `n1`, isliye bache = `n1 - i` (i = 1, n1 = 3 -> 2). Striver ki video ka code alag dhaancha (ek temp array, `left` / `right` pointer, `mid - left + 1`); tera L / R copy wala, isliye `n1 - i`.
 >
 > </details>
 
