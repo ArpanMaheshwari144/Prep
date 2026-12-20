@@ -27,7 +27,7 @@
 <br>
 
 - Bound ki ungli table + "pehle khatam / baad shuru" = [03_TRICKS](00_SHURUAAT/03_TRICKS.md). Pehchaan ka tareeka = [02_BRUTE](00_SHURUAAT/02_BRUTE.md).
-- MAXIMUM TEAM SIZE (Walmart OA) ab [07_BINARY_SEARCH](07_BINARY_SEARCH.md) me, sabse neeche AKELA box (20-Dec motu bhai: "pure BS ka sawaal, wahan uski trick bhi hai"). Poora block wahin, yahan sirf ye pata.
+- MAXIMUM TEAM SIZE (Walmart OA) ab [07_BINARY_SEARCH](07_BINARY_SEARCH.md) me, BASIC / BOUNDARY parivaar (lower / upper bound) ke theek baad AKELA box (20-Dec motu bhai: "pure BS ka sawaal, wahan uski trick bhi hai"). Poora block wahin, yahan sirf ye pata.
 
 <br>
 
