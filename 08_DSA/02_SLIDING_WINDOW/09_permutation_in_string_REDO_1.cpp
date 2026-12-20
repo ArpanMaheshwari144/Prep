@@ -43,7 +43,31 @@ using namespace std;
 
 bool checkInclusion(string s1, string s2)
 {
-    // yahan likh
+    unordered_map<char, int> mp1;
+    unordered_map<char, int> mp2;
+    for (int i = 0; i < s1.size(); i++)
+    {
+        mp1[s1[i] - 'a']++;
+    }
+
+    int i = 0, j = 0;
+    while (j < s2.size())
+    {
+        mp2[s2[j] - 'a']++;
+        if (j - i + 1 == s1.size())
+        {
+            if (mp1 == mp2)
+                return true;
+
+            mp2[s2[i] - 'a']--;
+            if (mp2[s2[i] - 'a'] == 0)
+            {
+                mp2.erase(s2[i] - 'a');
+            }
+            i++;
+        }
+        j++;
+    }
     return false;
 }
 

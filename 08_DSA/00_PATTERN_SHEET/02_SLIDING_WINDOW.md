@@ -2196,6 +2196,7 @@ int numberOfSubstrings(string s) {
 >
 > Permutation in String (LC-567)                     <- upar wala, bas
 >     ans.push_back(i)  ki jagah  return true;
+>     DHYAAN: naam ulte. s1 = CHHOTA (upar ka p), s2 = BADA (upar ka s)
 > ```
 
 ### ▸ FIND ALL ANAGRAMS IN A STRING (LC-438)
@@ -2397,6 +2398,8 @@ upar FIND ALL ANAGRAMS ka bhai.
 > window s1 pe chalayi (dhoondhna s2 me hai)
 >
 > (18-Jun) window ki ginti aur s1 ki ginti me sirf EK character milaya. Anagram tabhi jab POORI ginti barabar.
+>
+> (20-Dec REDO_1) 438 ke "s, p" dimaag me the, sawaal poora padha hi nahi; mp me s2 bhar diya. **Galti:** bada string ginti me, chhote pe window. **Sahi:** s1 = CHHOTA (438 ka p), s2 = BADA (438 ka s). **Kyun:** naam s1 / s2 se nahi pata chalta kaun chhota, sawaal ki line padho.
 >
 > </details>
 
