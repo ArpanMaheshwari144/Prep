@@ -32,8 +32,20 @@ using namespace std;
 // arr ko yahin sort kar, aur jitne swap kiye wo lauta
 int cyclicSort(vector<int> &arr)
 {
-    // yahan likh
-    return -1;
+    int swaps = 0;
+    int i = 0;
+    while (i < arr.size())
+    {
+        if (i + 1 != arr[i])
+        {
+            int index = arr[i] - 1;
+            swap(arr[i], arr[index]);
+            swaps++;
+        }
+        else if (i + 1 == arr[i])
+            i++;
+    }
+    return swaps;
 }
 
 // ---- test helper (ise mat chhed) ----
@@ -64,6 +76,7 @@ int main()
     check({2, 1, 4, 3, 6, 5}, 3);
     check({6, 5, 4, 3, 2, 1}, 3);
     check({2, 3, 4, 5, 1}, 4);
-    cout << "\n" << passed << "/" << total << " passed\n";
+    cout << "\n"
+         << passed << "/" << total << " passed\n";
     return 0;
 }
