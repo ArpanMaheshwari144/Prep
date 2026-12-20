@@ -270,11 +270,8 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 > **▸ CODE KI TARAH CHAL**
 >
 > ```
-> 1 vs 2 -> L chhota, 1 daalo, koi ginti nahi                 i = 0 -> 1
-> 4 vs 2 -> R chhota, i = 1 pe khada -> 4, 6 DONO 2 se bade -> n1 - i = 3 - 1 = 2
-> 4 vs 5 -> L chhota, 4 daalo                                  i = 1 -> 2
-> 6 vs 5 -> R chhota, i = 2 pe khada -> sirf 6               -> n1 - i = 3 - 2 = 1
-> R khatam, 6 bacha -> seedha daal                           merge ki ginti = 3
+> i = 1, j = 0
+> L[1] = 4 > R[0] = 2   ->   ginti = n1 - i = 3 - 1 = 2   (4 aur 6)
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> neeche CODE me har line ke saath isi tasveer ke number.
