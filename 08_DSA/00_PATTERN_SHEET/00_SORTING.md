@@ -288,7 +288,7 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > (20-Dec, pehli baar, 15/15) teen kadam me pahuncha:
 > 1. **`mid - l + 1`:** ye to L ka POORA size hai (= `n1`). Isme se jo nikal chuke, wo ghatana tha; poora size jawab nahi.
@@ -467,7 +467,7 @@ Kyun:   sab pehle se apni kursi pe.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > (20-Dec, pehli baar, video bina, copy se, 10/10)
 > - **Galti:** "for loop chalao, compare, swap, `i` badhta jaayega." -> **Sahi:** swap ke baad `i` WAHIN, `while` + `else i++`. **Kyun:** [5, 3, 1, 2, 4] me pehle swap ke baad 0 pe 4 aaya, `i` badh jaata to 4 kabhi apni kursi nahi pahunchta.
@@ -565,7 +565,7 @@ Kyun:   pehle se sorted, na shift na swap.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > (20-Dec, pehli baar, 12/12; 17-Dec PayPal OA me nahi bana tha)
 > - **Galti:** shift me `arr.push_back(arr[i])`. -> **Sahi:** hamesha `arr[0]`. **Kyun:** [4, 5, 1, 2, 3] pe i = 1 se 5 peeche jaata, ye left shift nahi.

@@ -269,7 +269,7 @@ Kyun:   khaali string, koi substring hi nahi.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `if (mp[s[j]] > 1)` (shrink me, ek se zyada nikalte) · `ans` shrink se pehle (window me repeat)
 >
@@ -386,7 +386,7 @@ upar NO-REPEAT ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > (18-Jun) pehle run pe crash (string index bahar): shrink me left (`i`) galat jagah gaya, `s[i]` string ke bahar. Dry run se pakda.
 >
@@ -518,7 +518,7 @@ upar NO-REPEAT ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `zeroCount--` har baar shrink pe (sirf `nums[i] == 0` pe) · grill 11-Dec: pehle LC-424 wala "max frequency" socha; yahan sirf 0 ki ginti (`[0,0,0,1]`, k=1 pe max frequency 3 deti, sahi 2)
 >
@@ -642,7 +642,7 @@ upar NO-REPEAT ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > ginti 0 pe `mp.erase` nahi (0 wali key bhi `mp.size()` me)
 >
@@ -761,7 +761,7 @@ upar FRUIT ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > ginti 0 pe `mp.erase` nahi (alag character galat gine)
 >
@@ -884,7 +884,7 @@ upar FRUIT / AT-MOST-K ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `atMostK` me `count = INT_MIN` (ginti 0 se) · k=1 ke liye alag special-case (`atMost(0)` khud 0)
 >
@@ -1177,7 +1177,7 @@ Kyun:   poore array ka sum bhi 8 hai, 11 tak nahi pahunchta. koi subarray nahi =
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > seedha `return size` (koi window na bani to `INT_MAX`)
 >
@@ -1299,7 +1299,7 @@ Kyun:   har subarray ka guna 1 < 2, saare gine:
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > shrink ki shart sirf `prod >= k` (`i <= j` bina) · `k = 0` ka check nahi
 >
@@ -1449,7 +1449,7 @@ Kyun:   ek hi window [5], sum 5.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `maxSum = 0` (sab negative pe 0 aata)
 >
@@ -1577,7 +1577,7 @@ upar MAX SUM OF K ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > sirf peeche se k card (aage + peeche mila ke) · har edge se k, window `L - 2k` (kul k hi) · liye hue card pe seedha SW (wo lagaatar nahi)
 >
@@ -1753,7 +1753,7 @@ upar MAX SUM OF K ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `k = 0` alag nahi sambhala (`[4,4], k=0` pe true) · pehle `insert`, phir `count` (khud se hi match)
 >
@@ -1980,7 +1980,7 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `mp[s[j]]--` `if` ke andar (t me na hone wala bhi minus)
 >
@@ -2106,7 +2106,7 @@ upar MIN WINDOW ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `ans += j - i + 1` (product < k wala)
 >
@@ -2273,7 +2273,7 @@ upar MIN WINDOW se milta-julta (dono me p ke character ginne hain), par iski apn
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > har window ka `substr` bana ke `isAnagram` (TLE) · ginti 0 pe `mp2.erase` nahi (`mp1 == mp2` kabhi nahi)
 >
@@ -2393,7 +2393,7 @@ upar FIND ALL ANAGRAMS ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > window s1 pe chalayi (dhoondhna s2 me hai)
 >
@@ -2565,7 +2565,7 @@ ans = [3, 3, 5, 5, 6, 7]
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > record pehle, ya order ulta (1 -> 2 -> 3) · deque me value (index chahiye) · har `i` pe record (`i >= k - 1` bina)
 >

@@ -193,7 +193,7 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
 >
 > </details>
 >
-> <details><summary>Pehle kahan fisla tha (dry run ke baad khol)</summary>
+> <details open><summary>Pehle kahan fisla tha (khula: copy se pehle bhi padh)</summary>
 >
 > seedha `mins2 - mins1` (raat 12 paar minus) · sirf `+1440` (seedhe case me extra din)
 >

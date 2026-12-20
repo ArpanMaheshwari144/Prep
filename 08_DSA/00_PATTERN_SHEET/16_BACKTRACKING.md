@@ -219,7 +219,7 @@ Kyun:   3 number, har ek lo ya chhodo -> 2 x 2 x 2 = 8 subset.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `temp.pop_back()` EXCLUDE call ke baad / bhool gaya (exclude me chipka rehta) · `temp` helper ke andar banaya (har call naya kaagaz)
 >
@@ -408,7 +408,7 @@ upar SUBSETS ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `i < n` (n khud chhoot jaata) · caller `solve(n, k, ans, 0, temp)` (numbers 1..n hain)
 >
@@ -545,7 +545,7 @@ upar COMBINATIONS ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > recurse me `i + 1` (2 dobara nahi, [2,2,3] chhoota) · `target < 0` prune neeche (bekaar deep)
 >
@@ -880,7 +880,7 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > loop ke andar `temp.push_back(nums[index])` (har chakkar wahi pehla number)
 >
@@ -1032,7 +1032,7 @@ upar SUBSETS ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > un-choose me sirf `temp.pop_back()` (`used` true hi reh gaya, aage band)
 >
@@ -1161,7 +1161,7 @@ upar SUBSETS (for loop wala form) ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > - $\color{red}{\textbf{Galti:}}$ backtrack ke baad `i` ko PEECHE le jaana socha -> **Sahi:** us call ka `i` wahin khada milta, bas `i++` (peeche jaane ki koi line hi nahi). **Kyun:** `i` us call ka LOCAL hai; pop ke baad wapas usi call me, wahi `i`. (12-Dec, video me dekh ke pakda; 30-Nov subsets me bhi yahi)
 > - $\color{red}{\textbf{Galti:}}$ `s.substr(index, index - i + 1)` -> **Sahi:** `s.substr(index, i - index + 1)`. **Kyun:** doosra hissa LENGTH hai, aur `i` aage hota hai. Galat wale pe ginti sahi aayi par lambe tukde KHAALI string ban gaye (`"bb"` -> `["",""]`). (12-Dec)
@@ -1331,7 +1331,7 @@ Kyun:   ek hi cell "a", word bhi "a".
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > loop me `if (solve(...) == false) return false;` (baaki start chhoote) · `exist()` ke end me `return true` (Z bhi "mila") · `vis[i][j] = false` (un-mark) nahi (cell band reh jaata)
 >
@@ -1529,7 +1529,7 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `else if` likha (doosri daal kati) · dono branch pe `return solve(...)` (pehle return pe function khatam)
 >
@@ -1658,7 +1658,7 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `ans` GLOBAL rakha (do baar bulaane pe pichhle jud jaate) · `digits == ""` pe `[""]` (khaali list chahiye)
 >

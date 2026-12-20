@@ -156,7 +156,7 @@ Kyun:   s :  p  a  p  e  r
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > sirf ek map `mp1` (s->t) (ulti taraf chhooti) · seedha `mp1[s[i]] != t[i]` (count() pehle nahi) · check se pehle save (clash chhup gaya)
 >
@@ -275,7 +275,7 @@ upar ISOMORPHIC ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > ant me seedha `return true` (words ginna bhoola) · `j++` `if` ke andar (extra word nahi gina) · bina guard `pattern[i]` padha (words zyada, bahar padha)
 >
@@ -406,7 +406,7 @@ Kyun:   do alag index pe 3: 3 + 3 = 6. alag index hain, to chalega.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `mp[nums[i]] = i` check se pehle (khud se match)
 >
@@ -518,7 +518,7 @@ Kyun:   length hi alag (1 aur 2). t me 'b' extra hai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `if (it.second > 1)` likha tha, sahi `!= 0` ("rat", "car" pe t ki ginti 1 bachi (r ki 0 ho gayi, c ki -1), `> 1` ne nahi pakdi)
 >
@@ -651,7 +651,7 @@ upar VALID ANAGRAM ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > asli word hi sort kiya, `key = it` copy nahi li (group me "aet" gaya)
 >
@@ -803,7 +803,7 @@ Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `mp[0] = 1` nahi daala (shuru wala tukda chhoota) · `mp[k - sum]` (two sum jaisa ulta)
 >
@@ -942,7 +942,7 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > har baar `mp[sum] = i` (baad wala index, tukda chhota) · length `i - mp[sum - k] + 1` (wo index tukde me nahi)
 >
@@ -1092,7 +1092,7 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `rem = it % k` (minus pe minus key) · partner `k - rem` (rem 0 pe k) · `int count` (n²/2 jode, overflow)
 >
@@ -1253,7 +1253,7 @@ Kyun:   0, 1, 2 = chain 3. dohra 1 chain lambi nahi karta.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `for (int num : nums)` (duplicate START dobara) · har num se chain gini (O(n²))
 >
@@ -1389,7 +1389,7 @@ Kyun:   ek hi number, 1 baar > 1/2 = 0.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `count == 0` pe reset nahi (count minus me, candidate atka)
 >
@@ -1518,7 +1518,7 @@ Kyun:   n = 3, 1, 2, 3 teeno maujood. kuch gayab nahi.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `index = nums[i] - 1` (abs bina, value minus) · bina guard `nums[index] = -nums[index]` (duplicate pe wapas +ve)
 >
@@ -1838,7 +1838,7 @@ kul alert = 1
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > success pe `mp[server]--` (lagaataar toota, ghata nahi) · alert ke baad ginti chhodi, `mp[server] = 0` nahi (4th error bhi alert)
 >
@@ -1975,7 +1975,7 @@ upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), 
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `ss >> name` (space pe todta, comma pe nahi)
 >

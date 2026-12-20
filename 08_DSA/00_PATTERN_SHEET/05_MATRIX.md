@@ -150,7 +150,7 @@ Kyun:   0 row 0 me hai, aur row 0 hi poori matrix hai -> sab 0.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > ek hi pass me mark bhi aur 0 bhi
 >
@@ -293,7 +293,7 @@ upar SET MATRIX ZEROES ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `rowCount[i] >= 1` (khud ko gin liya) · ginti aur check ek hi pass me
 >
@@ -484,7 +484,7 @@ PATTERN — har chakkar ke 4 kadam:
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > 3rd / 4th loop bina guard
 >
@@ -606,7 +606,7 @@ Kyun:   ek hi cell (0,0), ulta karne pe bhi (0,0).
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `ans` ka size `row x col` (non-square pe bahar)
 >
@@ -735,7 +735,7 @@ upar TRANSPOSE ka bhai.
 >
 > </details>
 >
-> <details><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (dry run ke baad khol)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > - 12-Jun: transpose me matrix[i][j] = matrix[j][i] (copy) likha, swap nahi. [[1,2,3],[4,5,6],[7,8,9]] pe values overwrite hui (7 4 1 / 8 5 4 / 9 8 7), aur laga doosri matrix chahiye. Nahi: swap(matrix[i][j], matrix[j][i]), same matrix me.
 > - 12-Jun: swap ke baad j galat jagah se shuru kiya, 2 aur 4 do baar swap hue (7 2 1 / 8 5 4 / 9 6 3). j = i se.
