@@ -24,6 +24,7 @@
 - **Tera jawab:** uske intezaar me nahi baithunga, baar-baar call nahi karunga. 5-6 baar fail (threshold) hua to us pe call band, baaki service apna kaam karti rahe. Thodi der baad dekho, kaam kar raha hai to wapas chalu. (Naam bhoola, "backoff / jitter" bola tha.)
 - **Iska naam:** CIRCUIT BREAKER. Call band = OPEN, "tu theek hai?" wali ek-do call = HALF-OPEN, wapas normal = CLOSED.
 - **Backoff / jitter se farak:** backoff + jitter = retry ke beech kitna ruko (1s, 2s, 4s + thoda random). Circuit breaker = call hi band.
+- **Naam ulta lagta (20-Dec, motu bhai: "call band ka naam OPEN, normal ka CLOSED, waah kya naamkaran"):** ghar ke bijli ke circuit jaisa socho. Circuit KHULA (OPEN) = taar toota, current nahi jaata = call band. Circuit BAND (CLOSED) = taar juda, current jaata = sab normal. Darwaza nahi, taar.
 - **Notes ki kahani:** 3-4 baar fail -> us pe call band (OPEN). Beech-beech me "tu theek hai?" (HALF-OPEN). Chal gaya to wapas normal (CLOSED).
 - **Tere notes:**
   - [Notification: "2-3 baar fail to traffic backup se", "tu theek hai?"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L227)
