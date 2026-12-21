@@ -762,32 +762,36 @@ int maxSubarraySumCircular(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: left se "0..i me kahin bhi sabse bada", right se "i..n-1 me kahin bhi sabse bada", phir har i pe left[i] + right[i + 1].** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Teen kadam, tera hi code:
+> Paanch STEP = tere code ke paanch function, wahi naam (har function me array `ans`, pichhle ka array `temp`):
 > ```
 > 2 Max-Sum Non-Overlapping Subarrays (Google)
-> example: [1, 2, -7, 8, 6, -4]
+> test case: nums = [1, 2, -7, 8, 6, -4]
 >
-> 1. maxEndingAtForLeft = "i pe hi KHATAM hone wala best" (Kadane, left se)
->        endAt[i] = max(endAt[i - 1] + nums[i], nums[i]);
->        endAt    = [1, 3, -4, 8, 14, 10]
+> STEP 1  maxEndingAtForLeft         "i pe hi KHATAM hone wala best" (Kadane, left se)
+>     ans[i] = max(ans[i - 1] + nums[i], nums[i]);
+>     ans = [1, 3, -4, 8, 14, 10]
 >
-> 2. bestLeftPrefix = "0..i me KAHIN bhi sabse bada" (kadam 1 ka running max)
->        temp = maxEndingAtForLeft(nums);       <- JOD: kadam 1 ka ans hi yahan temp (= endAt)
->        bestLeft[i] = max(bestLeft[i - 1], endAt[i]);       (code me: ans[i] = max(ans[i - 1], temp[i]))
->        bestLeft = [1, 3, 3, 8, 14, 14]
+> STEP 2  bestLeftPrefix             "0..i me KAHIN bhi sabse bada" (STEP 1 ka running max)
+>     temp = maxEndingAtForLeft(nums);               <- JOD: STEP 1 ka ans hi yahan temp
+>     ans[i] = max(ans[i - 1], temp[i]);
+>     ans = [1, 3, 3, 8, 14, 14]
 >
-> 3. right se ULTA wahi do kadam (i = n-2 se 0 tak, [i + 1] se)
->        maxEndingAtForRight ka ans -> bestRightPrefix me temp      (wahi JOD, ulti disha)
->        bestRight = [14, 14, 14, 14, 6, -4]
+> STEP 3  maxEndingAtForRight        STEP 1 ka ULTA: "i se SHURU hone wala best" (i = n-2 se 0)
+>     ans[i] = max(ans[i + 1] + nums[i], nums[i]);
+>     ans = [10, 9, 7, 14, 6, -4]
 >
-> 4. har i pe deewar (left = 0..i, right = i+1..n-1):
->        for (int i = 0; i < n - 1; i++)
->            ans = max(ans, bestLeft[i] + bestRight[i + 1]);   (i + 1 = koi index dono me nahi)
->        i = 1:  3 + 14 = 17
+> STEP 4  bestRightPrefix            STEP 2 ka ULTA: "i..n-1 me KAHIN bhi sabse bada"
+>     temp = maxEndingAtForRight(nums);              <- wahi JOD, ulti disha
+>     ans[i] = max(ans[i + 1], temp[i]);
+>     ans = [14, 14, 14, 14, 6, -4]
+>
+> STEP 5  maxTwoNonOverlap           DEEWAR (left = 0..i, right = i+1..n-1)
+>     for (int i = 0; i < n - 1; i++)
+>         ans = max(ans, bestForleft[i] + bestForRight[i + 1]);   (i + 1 = koi index dono me nahi)
+>     i = 1:  3 + 14 = 17
 > ```
-> (code me har function ke andar array ka naam `ans` aur pichhle kadam wala `temp` hai; yahan samajhne ko alag naam diye)
 >
-> Copy pe likh: `bestRight[i]` liya, `[i + 1]` nahi, to i = 3 pe jod kya aata? Wo jhootha kyun?
+> Copy pe likh: `bestForRight[i]` liya, `[i + 1]` nahi, to i = 3 pe jod kya aata? Wo jhootha kyun?
 
 ### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)
 
