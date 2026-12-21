@@ -41,7 +41,7 @@
 - **Tera jawab:** payment aur OTP pe band karna padega (OTP pe chor dhadadhad bhejega), baaki (signup, feed) ko jaane do.
 - **Iska naam:** FAIL-OPEN = request jaane do (feed, signup). FAIL-CLOSED = request roko (OTP, payment, scan se pehle download).
 - **Matlab (ek line):** jaanch karne wala hissa (Redis / scanner) hi gir jaaye to faisla: darwaza khula rakho (OPEN) ya band (CLOSED). Nuksaan chhota to OPEN, paisa / chori ka darr to CLOSED.
-- **Interview me ek line:** "If Redis is down, non-critical paths fail open; OTP and payments fail closed."
+- **Interview me ek line:** "Redis down ho to non-critical paths fail-open rakhunga, OTP aur payment fail-closed."
 - **Notes ki kahani:** club ka bodyguard: VIP ko mat roko, aira-gaira ko roko. Redis gira to har gateway apni kachchi ginti se had lagaye (had / N).
 - **Tere notes:**
   - [Rate limiter: "bouncer ki diary (Redis) giri, dono khule, bouncer 5-5"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L235)
@@ -56,7 +56,7 @@
 - **Tera jawab:** pehli baar payment ke saath ek ID rakh lenge ("arpan123"). Net gaya, retry hua, ya user ne dhadadhad do baar dabaya, wahi ID dobara aayi = ye pehle process ho chuka, dobara nahi karna.
 - **Iska naam:** IDEMPOTENCY KEY.
 - **Matlab (ek line):** ek hi kaam kitni bhi baar aaye (retry, double click, Kafka se dobara), asar sirf EK baar. Client har request ke saath ek pakki ID bhejta, server pehle ID dekhta: mili to purana result lautao, nahi mili to kaam karo + ID likh lo.
-- **Interview me ek line:** "Client sends an idempotency key with every payment; the server checks it first and returns the old result instead of charging again." Kafka me yahi = idempotent consumer.
+- **Interview me ek line:** "Har payment request pe client ek idempotency key bhejega; server pehle key dekhega, mili to purana result lautayega, dobara charge nahi." Kafka me yahi = idempotent consumer.
 - **Tere notes:**
   - [Payment: "Pay do baar dabaya, phone ki key, server reject"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L203)
   - [Stock: "chaabi ka taala, wahi chaabi dobara = nikal"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md?plain=1#L143)
