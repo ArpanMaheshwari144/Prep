@@ -71,6 +71,35 @@
 > ```
 > Dhyaan: PERMUTATIONS me loop har baar 0 se + `used[]` (ye "aage badho, pichhla chhodo" nahi lagta). COMBINATION SUM me recurse `i` (wahi dobara le sakte), baaki me `i + 1`.
 
+<br>
+
+> [!TIP]
+> **ARPAN BHAI, RUK. `i = index` YA `i = 0`? AUR AGLI CALL ME `i + 1`, `i` YA `index + 1`? (22-Dec, motu bhai: "letter combination ke example se dimaag me baith gaya")**
+>
+> **Sawaal 1: loop kahan se shuru?** Poochho: KRAM (order) matter karta hai?
+> ```
+> kram matter NAHI  ->  i = index se      [1,2] aur [2,1] ek hi cheez
+>                       Subsets, Combinations, Comb Sum II, Subsets II, Palindrome Partitioning
+>                       (peeche mud ke dekhna mana, warna [2,1] bhi ban jaata)
+>
+> kram MATTER karta ->  i = 0 se + used[]   [1,2] aur [2,1] alag
+>                       Permutations (har jagah koi bhi aa sakta, jo le chuke wo used)
+> ```
+>
+> **Sawaal 2: agli call me kya bhejna?** Poochho: loop KIS CHEEZ pe ghoom raha hai, agli baari kahan se?
+> ```
+> solve(i + 1)       loop ARRAY pe, jo uthaya wo dobara nahi  ->  uthaye hue ke AAGE se
+>                    Combinations, Comb Sum II, Subsets II, Palindrome Partitioning
+> solve(i)           wahi number DOBARA le sakte  ->  Combination Sum I (2 + 2 + 3)
+> solve(index + 1)   loop array pe NAHI, kisi aur cheez pe
+>                    Letter Combinations: loop digit ke AKSHARON (a b c) pe,
+>                    agli call = agla DIGIT. i akshar ka number hai, digit ka nahi.
+>                    Subsets (lo / mat lo): loop hi nahi, har call ek index ka faisla
+> bina index         Permutations: loop hamesha 0 se, yaad sirf used[]
+> ```
+>
+> Ek line: **`index` ya `0` = kram tay karta. `i + 1` / `i` / `index + 1` = loop kis cheez pe ghoom raha, wo tay karta.**
+
 
 
 <br>
