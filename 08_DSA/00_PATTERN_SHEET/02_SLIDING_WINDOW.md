@@ -2571,6 +2571,7 @@ ans = [3, 3, 5, 5, 6, 7]
 >
 > (20-Dec raat, 4 mahine baad bina sheet yaad kiya: monotonic deque, peeche se `<=` pop, `i >= k - 1` pe front = jawab, teeno khud)
 > - **Galti:** "agar `dq.size() == i - k` to `pop_back`". -> **Sahi:** `if (dq.front() == i - k) dq.pop_front();` **Kyun:** [1, 3, -1, -3, 5], k = 3, i = 4: deque me index [1, 2, 3], window ab 2..4. Bahar gaya index 1 = `i - k`, aur wo sabse purana = AAGE (front). Size 3 hai, 1 nahi, isliye size milane se kabhi nahi nikalta.
+> - (21-Dec REDO_2, 12/12; pseudo me phir "size 3 rahe" aaya, copy pe [1, 3, -1, -3] chala ke khud `front == i - k` pakda) **Galti:** `if (i >= k + 1)` pe ans. -> **Sahi:** `i >= k - 1`. **Kyun:** k = 3, pehli poori window [1, 3, -1] = index 0..2, yaani `i = 2 = k - 1`. `k + 1` = 4 se do window chhoot jaati.
 >
 > </details>
 
