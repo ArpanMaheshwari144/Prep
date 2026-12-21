@@ -356,14 +356,35 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 > ```
 > Spiral Matrix (LC-54)
 > while (top <= bottom && left <= right) {
->     top row     left -> right,   top++;
->     right col   top -> bottom,   right--;
->     if (top <= bottom)    bottom row  right -> left;          (guard: ek hi row bachi ho)
->     bottom--;                                                (if ke BAHAR)
->     if (left <= right)    left col    bottom -> top;          (guard: ek hi col bachi ho)
->     left++;                                                  (if ke BAHAR)
+>
+>     1. top row       left -> right        phir  top++;
+>
+>     2. right col     top -> bottom        phir  right--;
+>
+>     3. bottom row    right -> left        phir  bottom--;
+>        GUARD:  if (top <= bottom)         (bottom-- if ke BAHAR)
+>
+>     4. left col      bottom -> top        phir  left++;
+>        GUARD:  if (left <= right)         (left++ if ke BAHAR)
 > }
 > ```
+> **Guard kyun?** test case: matrix = [[1, 2, 3]]  (ek hi row), sahi output [1, 2, 3]
+> ```
+> shuru:          top = 0, bottom = 0, left = 0, right = 2
+> 1. top row      1 2 3                                   top = 1
+> 2. right col    i = 1..0, kuch nahi                     right = 1
+> 3. bottom row?  top <= bottom ?  1 <= 0  NAHI -> skip   bottom = -1
+>                 (guard na hota: row 0 ulti dobara -> 2 1  ->  output [1, 2, 3, 2, 1], galat)
+> 4. left col?    left <= right ?  0 <= 1  haan, par i = -1..1 kuch nahi      left = 1
+> while:          top 1 <= bottom -1 ?  nahi -> khatam.   output [1, 2, 3]
+> ```
+> Ab tu copy pe: test case [[1], [2], [3]] (ek hi col). 4 wala guard na ho to kaunsa number dobara aata?
+>
+> <details><summary>Chala liya? Ab milao</summary>
+>
+> 4 wale guard ke bina output [1, 2, 3, 2]: 2 dobara. Guard ke saath [1, 2, 3]. (Tera 8-Jul wala fisla bhi yahi tha: 3x4 `m2` pe guard bina 6 dobara.)
+>
+> </details>
 
 ### ▸ SPIRAL MATRIX (LC-54)
 

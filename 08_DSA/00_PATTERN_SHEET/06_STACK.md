@@ -135,10 +135,16 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >     -> Sum of Subarray Minimums       Histogram ke PS / NS hi. Bas width nahi, GINTI:
 >        (LC-907)                       "ye number kitne subarray ka MINIMUM hai?"
 >
->                                       MIK ka board:  3 4 5 [2] 3 4   (2 = index 3)
->                                           left options  = i - ps[i] = 3 - (-1) = 4
->                                           right options = ns[i] - i = 6 - 3    = 3
->                                           2 kul 4 x 3 = 12 subarray ka min -> 2 * 12
+>                                       MIK ka board:
+>                                           index :  0  1  2  3  4  5  6  7  8
+>                                           arr   :  0  3  4  5  2  3  4  1  4
+>                                       index 4 pe khade (value 2):
+>                                           previous smaller = index 0 (value 0)
+>                                           next smaller     = index 7 (value 1)
+>                                           left  = i - ps[i] = 4 - 0 = 4     (left me 3 bade: 3 4 5)
+>                                           right = ns[i] - i = 7 - 4 = 3     (right me 2 bade: 3 4)
+>                                           4 x 3 = 12  =  (3 + 1) * (2 + 1)
+>                                           2 kul 12 subarray ka min -> 2 * 12
 >
 >                                       sum += arr[i] * (i - ps[i]) * (ns[i] - i);
 >
@@ -1424,26 +1430,27 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > **▸ COPY PE LIKH** (MIK ke board wala example)
 >
 > ```
-> index :  0  1  2  3  4  5
-> arr   :  3  4  5  2  3  4
+> index :  0  1  2  3  4  5  6  7  8
+> arr   :  0  3  4  5  2  3  4  1  4
 > ```
 >
 > **▸ AANKH SE DEKH**
 >
 > ```
-> 2 sabse chhota (index 3). Jis subarray me 2 aa gaya, uska minimum 2 hi hoga, jab tak koi 2 se chhota na jude.
+> index 4 pe 2. Left me pehla chhota 0 (index 0), right me pehla chhota 1 (index 7) = do deewar.
+> In deewaron ke beech jis subarray me 2 aa gaya, uska minimum 2 hi hoga.
 > ```
 >
 > **▸ CODE KI TARAH CHAL** (MIK ke board jaisa: 2 BEECH me, dono taraf kya-kya jud sakta)
 >
 > ```
->    LEFT se jud sakta                       RIGHT se jud sakta
->    (2 se bade; chhota aaya to ruko)        (2 se bade)
+>    LEFT se jud sakta                            RIGHT se jud sakta
+>    (2 se bade; 0 deewar, wahan ruko)            (2 se bade; 1 deewar, wahan ruko)
 >
->       3 4 5  \                         /  3 4
->       4 5     \                       /   3
->       5        ------   [ 2 ]   ------    (kuch nahi)
->       (kuch nahi)
+>   [0]  3 4 5  \                         /  3 4   [1]
+>        4 5     \                       /   3
+>        5        ------   [ 2 ]   ------    (kuch nahi)
+>        (kuch nahi)
 > ```
 >
 > Ab MIK jaisa likh, har LEFT option + 2 + har RIGHT option, aur har ek ka min:
@@ -1463,8 +1470,8 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **2 ke liye (MIK ka board):** left 4 options (3 4 5 / 4 5 / 5 / kuch nahi) x right 3 options (3 4 / 3 / kuch nahi) = **12 subarray**, sabka min 2 -> `2 * 12 = 24`.
-> - **Options index se:** left = `i - PS` = 3 - (-1) = 4 · right = `NS - i` = 6 - 3 = 3 (koi chhota nahi to deewar: PS = -1, NS = n = 6).
+> - **2 ke liye (MIK ka board):** left 4 options (3 4 5 / 4 5 / 5 / kuch nahi) x right 3 options (3 4 / 3 / kuch nahi) = **12 subarray**, sabka min 2 -> `2 * 12 = 24`. Yaani (3 bade left + 1) x (2 bade right + 1) = 4 x 3.
+> - **Options index se:** PS = index 0 (value 0), NS = index 7 (value 1). left = `i - PS` = 4 - 0 = 4 · right = `NS - i` = 7 - 4 = 3. (Koi chhota na mile to deewar bahar: PS = -1, NS = n.)
 > - **Sawaal wala example `[3, 1, 2, 4]` = 17,** yahi tareeka har number pe. NSL / NSR (INDEX):
 >
 > ```

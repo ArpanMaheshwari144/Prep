@@ -76,7 +76,14 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 >     aakhir me:  return pattern.size() == j;        (shabd aur character barabar?)
 > ```
 >
-> Yaad aaya? Ek hi map kyun nahi chalta? ("ab" aur "aa" pe chala ke dekh)
+> **Ek hi map kyun nahi chalta?** test case: s = "ab", t = "aa"   (sahi jawab: false)
+> ```
+> sirf mp1 (s -> t) rakha:
+> i = 0   a -> a     mp1 me a naya            takraav nahi      mp1 = {a: a}
+> i = 1   b -> a     mp1 me b naya            takraav nahi      mp1 = {a: a, b: a}
+> loop khatam  ->  true   (GALAT)
+> ```
+> Yaad aaya? Ab mp2 (t -> s) bhi rakh ke i = 1 chala: t ka `a` pehle kis se juda tha, ab kaun maang raha?
 >
 > <details><summary>Chala liya? Ab milao (Arpan, 18-Dec sheet revise)</summary>
 >
