@@ -68,14 +68,6 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q)
     {
         return left;
     }
-    else if (left == p && right == q)
-    {
-        return root;
-    }
-    else if (left == q && right == p)
-    {
-        return root;
-    }
     return root;
 }
 

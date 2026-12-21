@@ -1770,10 +1770,6 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
                                             //   "&& right != NULL" jodo to dono-khali pe root = GALAT
     else if (right == NULL)
         return left;                        // right khali -> dono left me, left wala hi jawab
-    else if (left == p && right == q)
-        return root;
-    else if (left == q && right == p)
-        return root;
     return root;                            // ★ DONO non-null -> yahi split point = LCA
 }
 ```
