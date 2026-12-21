@@ -36,6 +36,7 @@ saath me:
  1e  Kafka kab nahi                                ->  jawab turant chahiye (REST)
  2   line me ek aadmi nikla, sab atke              ->  seat booked, wahi baithega (offset)
  2b  Fraud me bug, 2 din galat kaam                ->  khabar 7 din disk pe, bookmark 2 din peeche (replay)
+ 2c  bookmark wala register hi toota               ->  apna main register (DB) me bhi bookmark; Kafka pe akela bharosa nahi
  3   ek admin se nahi sambhal rahi                 ->  aur gate, har gate ki apni line (partition), gate hash se
  3b  #A7 ka paid aur shipped alag gate pe          ->  order id se ek gate (partition key)
  3c  baad me gate 10 se 20                         ->  hash badle, order toote; shuru se zyada gate
@@ -236,6 +237,14 @@ Maan le stadium me line hai, ek aadmi ruk gaya, wahin se peeche sab disturb ho g
 *Technical me:* retention ke andar offset reset (replay).
 
 **Ek aur misaal (Arpan, 2-Dec round):** 42 andar chale gaye to bookmark 43 pe rehta hai (offset), aur har room ka apna bookmark.
+
+**▸ Maan lo har kamre ka bookmark Kafka khud apne alag register me rakhta hai. Ek din safai me admin ne kuch brokers hata diye, gate ke register ki saari copy gayi, peeche reh gayi copy ko majboori me naya admin bana diya, aur bookmark wala register bhi toota. Inventory poochhta "mera bookmark kahan tha?", jawab aata hi nahi ya aisi jagah ka jo register me hai hi nahi; ghanton naya order nahi dikha.**
+
+**Arpan (21-Dec scene-mock):** Pehli baat, ye cheez Kafka pe chhod rakhi, wahi galat hai. Ye to wahi baat hui ki security guard ko chaabi de rakhi thi aur guard hi chor nikla. Chaabi guard ko deni hi kyun, apne paas rakho: Kafka ke paas bhi rahe aur apne paas bhi. Kamre me ek main aadmi, ek MAIN REGISTER: last kitne gaye? 60, likh do; phir 200, 60 kaat ke 200; phir 500. Ab admin kisi ko bhi nikaale, poore kamre ko nikaal de, gaye kitne ye apne main register me likha hai, koi dikkat nahi.
+
+*Technical me:* "main register apne paas" = consumer apna offset apne DB me bhi rakhe (external offset store), Kafka ke `__consumer_offsets` pe akela bharosa nahi; restart pe apne register se padh ke wahin se shuru (seek).
+
+*Asli company:* Honeycomb me DR drill ke baad cleanup me brokers hate, kai partition bina leader, peeche wali copy leader bani aur offset peeche gaye; padhne wala offset ko apni progress maanta tha to atka, consumer offsets wala topic bhi toota (Dec 2025). Padh: https://www.honeycomb.io/blog/incident-report-exercises-cleanups-and-evacuations
 
 
 ████████████████████████████████████████████████

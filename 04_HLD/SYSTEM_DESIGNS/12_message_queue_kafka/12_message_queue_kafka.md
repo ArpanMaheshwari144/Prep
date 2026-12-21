@@ -36,6 +36,7 @@ saath me:
  1e  Kafka kab nahi                                ->  jawab turant chahiye (REST)
  2   line me ek aadmi nikla, sab atke              ->  seat booked, wahi baithega (offset)
  2b  Fraud me bug, 2 din galat kaam                ->  khabar 7 din disk pe, bookmark 2 din peeche (replay)
+ 2c  bookmark wala register hi toota               ->  apna main register (DB) me bhi bookmark; Kafka pe akela bharosa nahi
  3   ek admin se nahi sambhal rahi                 ->  aur gate, har gate ki apni line (partition), gate hash se
  3b  #A7 ka paid aur shipped alag gate pe          ->  order id se ek gate (partition key)
  3c  baad me gate 10 se 20                         ->  hash badle, order toote; shuru se zyada gate
@@ -234,6 +235,10 @@ rukega.
 **Asli naam:** retention ke andar offset reset (replay).
 
 **Ek aur misaal (Arpan, 2-Dec round):** 42 andar chale gaye to bookmark 43 pe rehta hai (offset), aur har room ka apna bookmark.
+
+**Maan lo bookmark wala register hi toot gaya (21-Dec scene-mock):** har kamre ka bookmark Kafka khud rakhta tha. Safai me brokers hate, peeche wali copy majboori me admin bani, bookmark wala register bhi toota; Inventory ko "mera bookmark kahan tha?" ka jawab hi nahi mila, ghanton naya order nahi dikha. Arpan: ye cheez Kafka pe chhodi, wahi galat; security guard ko chaabi di aur guard hi chor nikla. Chaabi apne paas bhi rakho: kamre ka MAIN REGISTER, last kitne gaye (60, phir 200, phir 500). Admin kisi ko bhi nikaale, ginti apne register me hai.
+**Asli naam:** consumer apna offset apne DB me bhi rakhe (external offset store), Kafka ke `__consumer_offsets` pe akela bharosa nahi; restart pe apne DB se offset padh ke wahin se (seek).
+**Asli company:** Honeycomb (Dec 2025): cleanup me brokers hate, partition bina leader, offset peeche gaye, consumer offsets wala topic bhi toota. https://www.honeycomb.io/blog/incident-report-exercises-cleanups-and-evacuations
 
 ```mermaid
 flowchart TB
