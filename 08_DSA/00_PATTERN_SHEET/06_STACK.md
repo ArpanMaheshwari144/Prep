@@ -2556,7 +2556,7 @@ ans = 6  (pehle nikla = b)
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YAHAN\ TU\ NAHI\ FISLA}}}$</summary>
 >
 > koi galti nahi mili: 19-Jun aur 26-Nov dono baar saare test pehli baar me pass. a / b ka ulta order copy pe 13 / 5 chala ke pehle hi pakad liya (26-Nov).
 >

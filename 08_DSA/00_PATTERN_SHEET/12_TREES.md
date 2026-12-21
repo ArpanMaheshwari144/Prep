@@ -897,7 +897,7 @@ upar SAME TREE ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YE\ TUNE\ NIKAALA\ THA}}}$</summary>
 >
 > Tera nikala: "beech me se cut karo to dono taraf same hona chahiye", bas Same Tree ka cross (left ka left vs right ka right).
 >
