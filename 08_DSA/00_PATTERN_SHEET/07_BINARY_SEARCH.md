@@ -74,14 +74,23 @@
 <br>
 
 > [!TIP]
-> **Arpan bhai, RUK. LOOP KI SHART update se aati hai (motu bhai, 19-Dec, 658 REDO ke baad):**
+> **ARPAN BHAI, RUK. LOOP KI SHART update se aati hai (motu bhai, 19-Dec, 658 REDO ke baad):**
 >
 > ```
 > high = mid - 1  aur  low = mid + 1    ->  while (low <= high)
 > high = mid                            ->  while (low < high)
 > ```
 >
-> `high = mid` ke saath `low <= high` = "deadly combination": low = high = 0 pe mid = 0, high phir 0, loop kabhi nahi rukta. Ratna nahi: chhota example (low = high) leke ek round chala, dikh jaayega.
+> **DEADLY COMBINATION: `high = mid` + `while (low <= high)` = LOOP KABHI NAHI RUKTA.**
+>
+> ```
+> test case: nums = [5]   (Find Min Rotated wala code, bas shart <= kar di)
+> low = 0, high = 0      0 <= 0  ->  loop ke andar
+> mid = 0                nums[0] > nums[high]?  5 > 5 nahi  ->  high = mid = 0
+> low = 0, high = 0      kuch nahi badla  ->  phir wahi round  ->  kabhi nahi rukta
+> ```
+>
+> Ratna nahi: chhota example (low = high) leke ek round chala, dikh jaayega. Copy pe: yahi [5] `while (low < high)` se chala, loop me ghusta bhi hai?
 >
 > **Disha bhi sawaal khud bolta hai (motu bhai, 19-Dec guldaste ke baad, "ye trick hai, dry run nahi"):** "kam se kam" maanga -> HAAN pe left (`high = mid - 1`). "zyada se zyada" maanga -> HAAN pe right (`low = mid + 1`).
 
@@ -533,9 +542,17 @@ sawaal me "chhote" -> left -> index seedha     "bade" -> right -> n - index
 
 <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 
-> $\color{red}{\textbf{Galti:}}$ "10 se bade ya barabar" pe upper_bound lagaya, jawab theek aaya kyunki list me 10 tha hi nahi -> **Sahi:** table dekh ke bound chuno; "barabar" kis taraf hai wahi tay karta. **Kyun:** list me 10 hota to upper_bound use chhod deta, ginti ek kam.
-> $\color{red}{\textbf{Galti:}}$ "5 se chhote ya barabar" me upper_bound = 4 sahi nikaala, phir usme se n ghataya -> **Sahi:** "chhote" = left side = index seedha. **Kyun:** n - index sirf right side (bade) ke liye.
-> **Galti (10-Dec test):** "barabar aaye to hamesha lower_bound" bola -> **Sahi:** [1,3,5,5,5,8,10] pe "5 se CHHOTE YA BARABAR" = 5, lower_bound(5) = 2 deta (galat), upper_bound(5) = 5. **Kyun:** "barabar" kis TARAF hai (chhote ke saath ya bade ke saath) wahi bound tay karta; shak ho to copy pe ungli chala ke dekh (Arpan: "table ratt ke nahi, hamesha dry run").
+> **1.** $\color{red}{\textbf{Galti:}}$ "10 se bade ya barabar" pe upper_bound lagaya, jawab theek aaya kyunki list me 10 tha hi nahi
+> - **Sahi:** table dekh ke bound chuno; "barabar" kis taraf hai wahi tay karta.
+> - **Kyun:** list me 10 hota to upper_bound use chhod deta, ginti ek kam.
+>
+> **2.** $\color{red}{\textbf{Galti:}}$ "5 se chhote ya barabar" me upper_bound = 4 sahi nikaala, phir usme se n ghataya
+> - **Sahi:** "chhote" = left side = index seedha.
+> - **Kyun:** n - index sirf right side (bade) ke liye.
+>
+> **3.** $\color{red}{\textbf{Galti (10-Dec test):}}$ "barabar aaye to hamesha lower_bound" bola
+> - **Sahi:** [1,3,5,5,5,8,10] pe "5 se CHHOTE YA BARABAR" = 5, lower_bound(5) = 2 deta (galat), upper_bound(5) = 5.
+> - **Kyun:** "barabar" kis TARAF hai (chhote ke saath ya bade ke saath) wahi bound tay karta; shak ho to copy pe ungli chala ke dekh (Arpan: "table ratt ke nahi, hamesha dry run").
 
 </details>
 
@@ -811,6 +828,16 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: har bande pe khade ho. Sab me se wo hatao jo uske aane se PEHLE khatam, aur jo uske jaane ke BAAD shuru.**
+>
+> **Ye upar ke LOWER / UPPER BOUND (C++ STL) block pe khada hai. Pehle wahan ki table yaad kar:**
+> ```
+> lower_bound(x) = pehla >= x     ->  index      = x se CHHOTE kitne   (left, index seedha)
+> upper_bound(x) = pehla >  x     ->  n - index  = x se BADE kitne     (right, n - index)
+> ```
+>
+> - **`lb` = "pehle khatam":** sorted ENDS me mere start ka lower_bound. Left wale = jinka end mere start se CHHOTA.
+> - **`up` = "baad me shuru":** sorted STARTS me mere end ka upper_bound. Right wale = jinka start mere end se BADA.
+>
 > Khaas lines:
 > ```
 > Maximum Team Size (Walmart OA)
@@ -820,7 +847,13 @@ public:
 > int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());   (baad me shuru)
 > ans = max(ans, n - up - lb);
 > ```
-> Copy pe likh: tera 5-Dec wala [4,7] pe khada: 5 - 1 - 1 = 3. Kaun pehle khatam, kaun baad me shuru?
+>
+> ```
+> test case (5-Dec copy wala): start = [1, 4, 2, 8, 6], end = [3, 7, 5, 10, 9]
+> sorted ENDS   = [3, 5, 7, 9, 10]
+> sorted STARTS = [1, 2, 4, 6, 8]
+> ```
+> Copy pe likh: tera 5-Dec wala [4,7] pe khada: 5 - 1 - 1 = 3. Kaun pehle khatam, kaun baad me shuru? Dono sorted list pe ungli kahan rukti?
 
 ### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)
 
@@ -1283,13 +1316,16 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 > Ab har sawaal me sirf "range" aur "solve ki chaal":
 > ```
 > Koko Eating Bananas (LC-875)
->     low = 1,   high = sabse badi dher
+>     low = 1,   high = max(piles)                   (low 0 nahi: piles[i] / 0)
+>         max kyun: is speed pe har dher 1 ghante me khatam, isse tez bekaar
 >     solve:  hours += ceil((double)piles[i] / mid);      (har dher ke GHANTE)
 >             return hours <= h;
 >
 >
 > Capacity To Ship Packages Within D Days (LC-1011)
->     low = sabse bhaari packet,   high = sabka jod
+>     low = max(weights),   high = sum(weights)
+>         low max kyun: sabse bhaari packet akela to chadhe
+>         high sum kyun: ek hi din me sab le jaao, isse badi ship bekaar
 >     solve:  if (sum + w > mid) {                   (aaj ke ship me nahi samaaya)
 >                 days++;
 >                 sum = 0;
@@ -1299,7 +1335,9 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >
 >
 > Split Array Largest Sum (LC-410)                   <- Ship wala hi, bas din ki jagah TUKDE
->     low = sabse bada number,   high = sabka jod
+>     low = max(nums),   high = sum(nums)
+>         low max kyun: sabse bada number akela ek tukda
+>         high sum kyun: k = 1, poora array ek hi tukda
 >     solve:  sum += nums[i];
 >             if (sum > mid) {
 >                 count++;
@@ -1310,7 +1348,8 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >
 > Aggressive Cows (GFG / SPOJ)                       <- ULTA: yahan SABSE BADA chahiye (min distance ko MAX)
 >     pehle sort(stalls)
->     low = 1,   high = sabse badi jagah
+>     low = 1,   high = max(stalls)
+>         max kyun: do gaay ki doori aakhri stall ke number se zyada ho hi nahi sakti
 >     if (solve(mid)) {                              (chal gaya -> aur BADA try, right)
 >         ans = mid;
 >         low = mid + 1;
@@ -1326,7 +1365,8 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >
 >
 > Minimum Number of Days to Make m Bouquets (LC-1482)  <- Koko wala, bas solve GINTI (int) lautata, bool nahi
->     low = 0,   high = sabse bada din
+>     low = 0,   high = max(bloomDay)
+>         max kyun: us din tak har phool khil chuka, isse zyada din bekaar
 >     if (solve(mid) >= m) {
 >         ans = mid;
 >         high = mid - 1;
@@ -1342,7 +1382,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >             return guldaste;
 > ```
 >
-> Yaad aaya? Koko me `low = 1` par Ship / Split me `low = sabse bada` kyun? Aur Cows me `high = mid - 1` ki jagah `low = mid + 1` kyun?
+> Yaad aaya? Koko me `low = 1` par Ship / Split me `low = max` kyun? Aur Cows me `high = mid - 1` ki jagah `low = mid + 1` kyun?
 >
 > <br>
 >
