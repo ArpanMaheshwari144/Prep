@@ -136,10 +136,10 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >        (LC-907)                       "ye number kitne subarray ka MINIMUM hai?"
 >
 >                                       MIK ka board:
->                                           index :  0  1  2  3  4  5  6  7  8
->                                           arr   :  0  3  4  5 [2] 3  4  1  4
->                                           NSL   : -1  0  1  2 [0] 4  5  0  7     (= ps, INDEX; koi nahi -> -1)
->                                           NSR   :  9  4  4  4 [7] 7  7  9  9     (= ns, INDEX; koi nahi -> n = 9)
+>                                           index                 :   0  1  2  3  4  5  6  7  8
+>                                           arr                   :   0  3  4  5 [2] 3  4  1  4
+>                                           PS = previous smaller :  -1  0  1  2 [0] 4  5  0  7    (left ka pehla chhota, INDEX; koi nahi -> -1)
+>                                           NS = next smaller     :   9  4  4  4 [7] 7  7  9  9    (right ka pehla chhota, INDEX; koi nahi -> n = 9)
 >                                       index 4 pe khade (value 2):
 >                                           left  = i - ps[i] = 4 - 0 = 4     (left me 3 bade: 3 4 5)
 >                                           right = ns[i] - i = 7 - 4 = 3     (right me 2 bade: 3 4)
@@ -1475,20 +1475,22 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 >
 > ```
 > MIK ka poora board (sab INDEX):
-> index :   0  1  2  3  4  5  6  7  8
-> arr   :   0  3  4  5 [2] 3  4  1  4
-> NSL   :  -1  0  1  2 [0] 4  5  0  7
-> NSR   :   9  4  4  4 [7] 7  7  9  9
->                       4 - NSL[4] = 4 - 0 = 4       NSR[4] - 4 = 7 - 4 = 3       4 x 3 = 12
+> index                 :   0  1  2  3  4  5  6  7  8
+> arr                   :   0  3  4  5 [2] 3  4  1  4
+> PS = previous smaller :  -1  0  1  2 [0] 4  5  0  7      (left ka pehla chhota; koi nahi -> -1)
+> NS = next smaller     :   9  4  4  4 [7] 7  7  9  9      (right ka pehla chhota; koi nahi -> n = 9)
+>
+> 2 ke liye:   4 - PS[4] = 4 - 0 = 4       NS[4] - 4 = 7 - 4 = 3       4 x 3 = 12
+> (video me MIK inhe NSL aur NSR likhta hai: NSL = hamara PS, NSR = hamara NS)
 > ```
 >
-> - **Sawaal wala example `[3, 1, 2, 4]` = 17,** yahi tareeka har number pe. NSL / NSR (INDEX):
+> - **Sawaal wala example `[3, 1, 2, 4]` = 17,** yahi tareeka har number pe. PS / NS (INDEX):
 >
 > ```
 > index :   0    1    2    3
 > arr   :   3    1    2    4
-> NSL   :  -1   -1    1    2       (= PS)
-> NSR   :   1    4    4    4       (= NS, koi nahi to n = 4)
+> PS    :  -1   -1    1    2       (previous smaller, koi nahi to -1)
+> NS    :   1    4    4    4       (next smaller, koi nahi to n = 4)
 > ```
 >
 > - **Table (MIK ke board jaisa):**
