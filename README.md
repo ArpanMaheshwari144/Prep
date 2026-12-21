@@ -12,7 +12,7 @@ SAFAR (March: khaali folder)  ->  aaj (19-Dec)
                   presigned URL, fan-out on write, row lock / atomic update, geohash / H3, heartbeat)
        18-19 Dec: 25 naam (read-your-writes, snowflake, push, ES inverted index, sharding, CDN, Bloom filter,
                   Saga / 2PC, write-through, sticky session) · rate limiter: Redis gira = faisla (OTP band, baaki khula)
-  DSA: 00 sorting + 19 pattern + OA ginti · 217 problem + 204 REDO = 421 .cpp · pattern sheet (20 file, 211 sawaal)
+  DSA: 00 sorting + 19 pattern + OA ginti · 217 problem + 204 REDO = 421 .cpp · pattern sheet (19 file, 211 sawaal)
        13-Dec: har sawaal ke example LeetCode jaise (Input / Output / Kyun), copy dabba clean look
        (COPY PE LIKH / AANKH SE DEKH / CODE KI TARAH CHAL / PATTERN AAYA?), tera pehla example,
        parivaar sirf jab andar ka code same, baaki AKELA apne box me
@@ -45,10 +45,10 @@ ROZ KA KRAM
 # 1. [DSA](08_DSA) — 00 sorting + 19 pattern · 217 problem + 204 REDO = 421 .cpp
 **Kya:** pattern-wise solved problems (C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya content nahi: REVISE + redo + code, har sawaal pe pehle copy.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 20 file, 211 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (chhoti lines) · Example 1, 2, 3 (Input / Output / Kyun, LeetCode jaisa) · JOD · COPY PEN PEHLE (tera pehla example: COPY PE LIKH -> AANKH SE DEKH -> CODE KI TARAH CHAL -> PATTERN AAYA?, band "Ab milao" + "Pehle kahan fisla tha" = teri purani galti) · CODE (tera code) · dry run band dabbe me. Parivaar ka laal box sirf jahan neeche wala upar ke code ka thoda badla roop; baaki AKELA apne box me. Copy is the king.
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 19 file, 211 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (chhoti lines) · Example 1, 2, 3 (Input / Output / Kyun, LeetCode jaisa) · JOD · COPY PEN PEHLE (tera pehla example: COPY PE LIKH -> AANKH SE DEKH -> CODE KI TARAH CHAL -> PATTERN AAYA?, band "Ab milao" + "Pehle kahan fisla tha" = teri purani galti) · CODE (tera code) · dry run band dabbe me. Parivaar ka laal box sirf jahan neeche wala upar ke code ka thoda badla roop; baaki AKELA apne box me. Copy is the king.
   - **Shuru yahan:** [01 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/01_SHURU.md) (PEHLE YE, "n kitna?" se shuru · CODE PHATA / TEST LAAL? kram se dekh (19-Dec) · DECISION · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
   - **Pattern nahi baja / galat baja:** [02 BRUTE](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/02_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna; 6-Dec)
-  - **Chhoti tricks:** [03 TRICKS](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/03_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list; 7-Dec) · naya pattern [19 SORT + BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (maximum team size)
+  - **Chhoti tricks:** [03 TRICKS](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/03_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list; 7-Dec) · SORT + BOUND (maximum team size) = [07 BINARY SEARCH](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) me
   - **OA ke din:** [04 OA syntax](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java)
 
 | # | Pattern (sheet) | Problems (code) | REDO | | # | Pattern (sheet) | Problems (code) | REDO |
@@ -63,7 +63,7 @@ ROZ KA KRAM
 | 07 | [BINARY_SEARCH](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) | [18](08_DSA/07_BINARY_SEARCH) | 17 | | 16 | [BACKTRACKING](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) | [10](08_DSA/16_BACKTRACKING) | 11 |
 | 08 | [LINKED_LIST](08_DSA/00_PATTERN_SHEET/08_LINKED_LIST.md) | [14](08_DSA/08_LINKED_LIST) | 10 | | 17 | [DP](08_DSA/00_PATTERN_SHEET/17_DP.md) | [23](08_DSA/17_DP) | 23 |
 | 09 | [DESIGN](08_DSA/00_PATTERN_SHEET/09_DESIGN.md) | [3](08_DSA/09_DESIGN) | 7 | | 18 | [GREEDY](08_DSA/00_PATTERN_SHEET/18_GREEDY.md) | [7](08_DSA/18_GREEDY) | 8 |
-| | | | | | 19 | [SORT_BOUND](08_DSA/00_PATTERN_SHEET/19_SORT_BOUND.md) (7-Dec) + OA ginti + brute se pattern (16-Dec, ek folder) | [1](08_DSA/19_BRUTE_SE_PATTERN) | 0 |
+| | | | | | 19 | BRUTE SE PATTERN (sirf code; SORT + BOUND ab 07 me) | [1](08_DSA/19_BRUTE_SE_PATTERN) | 0 |
 
 ---
 

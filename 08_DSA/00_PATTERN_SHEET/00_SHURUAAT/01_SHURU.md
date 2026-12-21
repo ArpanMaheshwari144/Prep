@@ -55,7 +55,7 @@ Yaad: galti ek shabd ki hoti hai, dimaag ki nahi. Dhoondh li = library me ek aur
 ```
 
 ## ★ BRUTE KAB / KAISE -> ab alag file [02_BRUTE](02_BRUTE.md) (pehchaan, 3 khaane, andar kya dekhna, lipta sawaal kholna)
-## ★ TRICKS -> alag file [03_TRICKS](03_TRICKS.md) (bound ki ungli table · "pehle khatam / baad shuru" = X ka number ulti list me) · naya pattern [19 SORT + BOUND](../19_SORT_BOUND.md) (maximum team size)
+## ★ TRICKS -> alag file [03_TRICKS](03_TRICKS.md) (bound ki ungli table · "pehle khatam / baad shuru" = X ka number ulti list me) · SORT + BOUND (maximum team size) = [07 BINARY SEARCH](../07_BINARY_SEARCH.md) me
 
 ## ★ OA KE TOOLS -> ab [04_JAVA_SYNTAX_OA](04_JAVA_SYNTAX_OA.md) me sabse upar (C++ wale: stringstream, getline, minus %, time). OA ke din ek hi file: C++ + Java.
 

@@ -829,6 +829,10 @@ public:
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: har bande pe khade ho. Sab me se wo hatao jo uske aane se PEHLE khatam, aur jo uske jaane ke BAAD shuru.**
 >
+> **KAB:** har bande / interval ke liye "kitne usse chhote / pehle / baad" GINNA ho. Brute = har ek pe khade hoke baaki sab gino (n^2). Baar-baar SAME = poori list ghoomna -> list ek baar SORT, phir har ginti BOUND se. Kul n log n.
+>
+> **Yaad hai?** 5-Dec raat, thake hue bhi, copy pe [4,7] pe khade hoke khud nikaala: 5 - 1 - 1 = 3. Aur 6-Dec tune kaha: "sabse pehle sawaal samjho, seedha pattern pe mat koodo."
+>
 > **Ye upar ke LOWER / UPPER BOUND (C++ STL) block pe khada hai. Pehle wahan ki table yaad kar:**
 > ```
 > lower_bound(x) = pehla >= x     ->  index      = x se CHHOTE kitne   (left, index seedha)

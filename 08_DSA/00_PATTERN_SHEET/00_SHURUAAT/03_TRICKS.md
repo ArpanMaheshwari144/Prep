@@ -91,7 +91,7 @@ YAAD:  "KHATAM" gino -> ENDS list, usme X ka START
 > **Bachaav:** har bound ke upar comment: "kaunsi list, X ka kaunsa number"
 > `// X ka START, ENDS me -> kitne pehle khatam` · `// X ka END, STARTS me -> kitne baad shuru`
 
-Misaal: MAXIMUM TEAM SIZE -> poora block [19_SORT_BOUND](../19_SORT_BOUND.md).
+Misaal: MAXIMUM TEAM SIZE -> poora block [07_BINARY_SEARCH](../07_BINARY_SEARCH.md) me, BASIC / BOUNDARY parivaar ke theek baad.
 
 
 ---
