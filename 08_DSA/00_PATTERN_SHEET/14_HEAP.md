@@ -27,7 +27,7 @@
 <br>
 
 > [!TIP]
-> **Arpan bhai, RUK. MIRROR-RULE:** "k sabse BADE" -> $\color{orange}{\textbf{MIN-heap size k}}$ ; "k sabse CHHOTE" -> $\color{lime}{\textbf{MAX-heap size k}}$. O(n log k).
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **MIRROR-RULE:** "k sabse BADE" -> $\color{orange}{\textbf{MIN-heap size k}}$ ; "k sabse CHHOTE" -> $\color{lime}{\textbf{MAX-heap size k}}$. O(n log k).
 >
 > **Aasaan shabdon me:** k sabse BADE chahiye to MIN-heap (chhota bahar phenko, bade bachte). Ulta lagta hai, yahi jaal hai. Baar-baar SABSE BADA uthao -> MAX-heap · baar-baar SABSE CHHOTA -> MIN-heap · median -> DONO.
 
@@ -866,12 +866,13 @@ ans = 1 1 2 3 4 4 5 6
 > 1 -> 1 -> 2 -> 3 -> 4 -> 4 -> 5 -> 6
 > ```
 >
-> **▸ CODE KI TARAH CHAL** (har list ka sirf AAGE wala node)
+> **▸ CODE KI TARAH CHAL** (heap me har list ka sirf AAGE wala node; L1 = 1->4->5, L2 = 1->3->4, L3 = 2->6)
 >
 > ```
-> aage wale  1(L1)  1(L2)  2(L3)    chhota 1 (L1) -> jodo, L1 ka agla 4 aage
-> aage wale  4(L1)  1(L2)  2(L3)    chhota 1 (L2) -> jodo, L2 ka agla 3 aage
-> aage wale  4(L1)  3(L2)  2(L3)    chhota ?
+> step   heap me                  nikla    ans ab tak    uski list ka agla -> heap
+> 1      1(L1)  1(L2)  2(L3)      1(L1)    1             4(L1)
+> 2      1(L2)  2(L3)  4(L1)      1(L2)    1 1           3(L2)
+> 3      2(L3)  3(L2)  4(L1)      ?        ?             ?
 > ```
 >
 > **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:

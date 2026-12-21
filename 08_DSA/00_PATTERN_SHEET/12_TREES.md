@@ -30,7 +30,7 @@
 <br>
 
 > [!TIP]
-> **Arpan bhai, RUK. ★** $\color{orange}{\textbf{LENGTH = LAKEEREIN (edges), DABBE (nodes) NAHI}}$**:** `1 - 2` ki length 1 (beech me ek lakeer). `2 - 1 - 3` = 2. Diameter / path ki ginti pe pehle socho: lakeer gin raha ya dabbe? (14-Dec, sheet jaanch me "2 1 3" ke dabbe gine the)
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **★** $\color{orange}{\textbf{LENGTH = LAKEEREIN (edges), DABBE (nodes) NAHI}}$**:** `1 - 2` ki length 1 (beech me ek lakeer). `2 - 1 - 3` = 2. Diameter / path ki ginti pe pehle socho: lakeer gin raha ya dabbe? (14-Dec, sheet jaanch me "2 1 3" ke dabbe gine the)
 
 <br>
 
@@ -987,7 +987,7 @@ Kinhi bhi do node ke beech sabse lamba rasta kitna hai, wo edges ki ginti me lau
 Rasta root se guzre, ye zaroori nahi.
 
 > [!TIP]
-> **Arpan bhai, RUK. Yahan tu phisla tha (14-Dec).**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Yahan tu phisla tha (14-Dec).**
 >
 > ```
 >       1

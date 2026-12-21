@@ -79,17 +79,22 @@
 >
 >
 > Insert Interval (LC-57)                            <- sort nahi (pehle se sorted), 3 hisse
->     if (intervals[i][1] < newInterval[0])          (pehle khatam = left wale)
->         ans.push_back(intervals[i]);
->     else if (intervals[i][0] > newInterval[1])     (baad me shuru = right wale)
->         break;
->     else {                                         (takraaye = naye me milao)
->         newInterval[0] = min(newInterval[0], intervals[i][0]);
->         newInterval[1] = max(newInterval[1], intervals[i][1]);
+>     test case (neeche wala dry run): [1,3] [6,9], new = [2,5]
+>
+>     if (intervals[i][1] < newInterval[0])          (left wale: new se PEHLE khatam)
+>         ans.push_back(intervals[i]);                   [1,3]: 3 < 2 ? nahi
+>     else if (intervals[i][0] > newInterval[1])     (right wale: new ke BAAD shuru)
+>         break;                                         [6,9]: 6 > 5 ? haan -> break
+>     else {                                         (takraaye: new me milao)
+>         newInterval[0] = min(newInterval[0], intervals[i][0]);     [1,3]: min(2, 1) = 1
+>         newInterval[1] = max(newInterval[1], intervals[i][1]);     [1,3]: max(5, 3) = 5  ->  new = [1,5]
 >     }
+>     count++;                                       (break wala nahi gina: yahan count = 1)
+>
+>     loop ke baad: new daalo, phir i = count se baaki  ->  [1,5] [6,9]
 > ```
 >
-> Copy pe likh: `[1,3] [6,9]`, naya `[2,5]`. Insert ke teen hisson me kaun kahan gaya?
+> Copy pe: `[1,2] [3,5] [6,7] [8,10] [12,16]`, new `[4,8]`. Kaun left, kaun takraaya, kis pe break? new kitna bada hua?
 
 ### ▸ MERGE INTERVALS (LC-56)
 

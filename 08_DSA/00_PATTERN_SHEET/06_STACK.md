@@ -27,7 +27,7 @@
 <br>
 
 > [!TIP]
-> **Arpan bhai, RUK. DISHA (NEXT / PREV me loop kidhar se):**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **DISHA (NEXT / PREV me loop kidhar se):**
 >
 > $\color{orange}{\textbf{NEXT}}$  (smaller / greater)  ->  $\color{orange}{\textbf{loop 0 se n-1}}$
 >
@@ -137,10 +137,10 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >
 >                                       MIK ka board:
 >                                           index :  0  1  2  3  4  5  6  7  8
->                                           arr   :  0  3  4  5  2  3  4  1  4
+>                                           arr   :  0  3  4  5 [2] 3  4  1  4
+>                                           NSL   : -1  0  1  2 [0] 4  5  0  7     (= ps, INDEX; koi nahi -> -1)
+>                                           NSR   :  9  4  4  4 [7] 7  7  9  9     (= ns, INDEX; koi nahi -> n = 9)
 >                                       index 4 pe khade (value 2):
->                                           previous smaller = index 0 (value 0)
->                                           next smaller     = index 7 (value 1)
 >                                           left  = i - ps[i] = 4 - 0 = 4     (left me 3 bade: 3 4 5)
 >                                           right = ns[i] - i = 7 - 4 = 3     (right me 2 bade: 3 4)
 >                                           4 x 3 = 12  =  (3 + 1) * (2 + 1)
@@ -1472,6 +1472,16 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 >
 > - **2 ke liye (MIK ka board):** left 4 options (3 4 5 / 4 5 / 5 / kuch nahi) x right 3 options (3 4 / 3 / kuch nahi) = **12 subarray**, sabka min 2 -> `2 * 12 = 24`. Yaani (3 bade left + 1) x (2 bade right + 1) = 4 x 3.
 > - **Options index se:** PS = index 0 (value 0), NS = index 7 (value 1). left = `i - PS` = 4 - 0 = 4 · right = `NS - i` = 7 - 4 = 3. (Koi chhota na mile to deewar bahar: PS = -1, NS = n.)
+>
+> ```
+> MIK ka poora board (sab INDEX):
+> index :   0  1  2  3  4  5  6  7  8
+> arr   :   0  3  4  5 [2] 3  4  1  4
+> NSL   :  -1  0  1  2 [0] 4  5  0  7
+> NSR   :   9  4  4  4 [7] 7  7  9  9
+>                       4 - NSL[4] = 4 - 0 = 4       NSR[4] - 4 = 7 - 4 = 3       4 x 3 = 12
+> ```
+>
 > - **Sawaal wala example `[3, 1, 2, 4]` = 17,** yahi tareeka har number pe. NSL / NSR (INDEX):
 >
 > ```
@@ -2932,9 +2942,28 @@ vector<int> asteroidCollision(vector<int> &asteroids)
 >
 >     bacha k  ->  peeche (top) se pop          (badhte number "12345" me koi pop nahi hua tha)
 >
->     stack se nikaala = ULTA, peeche ke '0' hatao, reverse
 >
->     kuch na bacha  ->  "0"
+> ZERO KA JAAL 1:  loop ke baad stack hi khaali
+>     test case:  num = "9", k = 1
+>     9 pop hua  ->  k khatam, stack khaali
+>     lautaoge kya?
+>
+>
+> ZERO KA JAAL 2:  stack se nikaal ke ans me joda, ans ULTA bana
+>     test case:  num = "10200", k = 1
+>     0 aaya, top 1 bada  ->  1 pop (k = 0)
+>     stack (neeche se upar)  =  0 2 0 0
+>     ans me nikaala          =  "0020"
+>     sahi jawab "200" hai.  Kaunsa '0' bekaar, ans ke kis taraf se hatega?
+>
+>
+> ZERO KA JAAL 3:  zero hatate-hatate ans hi khaali
+>     test case:  num = "100", k = 1
+>     0 aaya, top 1 bada  ->  1 pop (k = 0)
+>     stack                   =  0 0
+>     ans me nikaala          =  "00"
+>     bekaar zero hatao       :  "00"  ->  "0"  ->  ""
+>     ans khaali bacha.  lautaoge kya?
 > ```
 >
 > Next Smaller jaisa hi pop, bas har pop ek digit hatana hai, isliye k ki had.

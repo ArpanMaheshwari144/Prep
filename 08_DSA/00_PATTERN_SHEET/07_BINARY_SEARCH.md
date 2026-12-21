@@ -31,7 +31,7 @@
 <br>
 
 > [!TIP]
-> **Arpan bhai, RUK. high = mid ya high = mid - 1? (EK SAWAAL: "mid KHUD answer ho sakta abhi bhi?")**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **high = mid ya high = mid - 1? (EK SAWAAL: "mid KHUD answer ho sakta abhi bhi?")**
 >
 > $\color{orange}{\textbf{mid KHUD answer ho sakta}}$ -> `high = mid` · $\color{lime}{\textbf{mid pakka answer nahi}}$ -> `high = mid - 1`
 >
@@ -74,7 +74,7 @@
 <br>
 
 > [!TIP]
-> **ARPAN BHAI, RUK. LOOP KI SHART update se aati hai (motu bhai, 19-Dec, 658 REDO ke baad):**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **LOOP KI SHART update se aati hai (motu bhai, 19-Dec, 658 REDO ke baad):**
 >
 > ```
 > high = mid - 1  aur  low = mid + 1    ->  while (low <= high)
@@ -1436,7 +1436,7 @@ Kyun:   k = 23:  30 -> 2, 11 -> 1, 23 -> 1, 4 -> 1, 20 -> 1.  kul 6, chal gaya.
 ```
 
 > [!TIP]
-> **Arpan bhai, RUK. BS KYUN LAGTA (koko se):** piles = [3,6,7,11], h = 8  ->  jawab 4
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **BS KYUN LAGTA (koko se):** piles = [3,6,7,11], h = 8  ->  jawab 4
 >
 > **BRUTE:** speed 1, 2, 3, ... 11 sab try karo, jo pehli chal jaaye wahi jawab.
 >
@@ -1722,7 +1722,7 @@ upar SHIP ka bhai.
 </details>
 
 > [!TIP]
-> **Arpan bhai, RUK. Is sawaal pe 4 baar alag-alag pattern pe gaya (Kadane, subset DP, SW, aur low = sabse chhota).**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Is sawaal pe 4 baar alag-alag pattern pe gaya (Kadane, subset DP, SW, aur low = sabse chhota).**
 >
 > 1. Tukde LAGAATAAR hain ya kahin se bhi chun sakte ho?
 > 2. Maanga kya hai: sabse bada hissa CHHOTA karna? To jawab ki range kya hai, aur low kabhi sabse bade element se chhota ho sakta hai?
@@ -2041,7 +2041,7 @@ upar KOKO ka bhai.
 </details>
 
 > [!TIP]
-> **Arpan bhai, RUK. Is sawaal pe 2 jagah phisla tha. Copy pe `[7,7,7,7,12,7,7]`, m = 2, k = 3 likh ke pehle ye khud se poochh:**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Is sawaal pe 2 jagah phisla tha. Copy pe `[7,7,7,7,12,7,7]`, m = 2, k = 3 likh ke pehle ye khud se poochh:**
 >
 > 1. Din 9 pe kitne phool khile, aur kitne guldaste bane? Khile phool gin ke k se bhaag doge, ya PAAS-PAAS wale ginoge?
 > 2. solve haan / na lautayega ya guldaston ki GINTI? Aur ginti m ke saath `==` se milegi ya `>=` se?
@@ -3111,7 +3111,7 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 ```
 
 > [!TIP]
-> **Arpan bhai, RUK. 19-Dec REDO me teen jagah phisla tha. Copy pe `[1,2,3,4,5]`, k = 4, x = 3 likh ke pehle ye teen khud se poochh:**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **19-Dec REDO me teen jagah phisla tha. Copy pe `[1,2,3,4,5]`, k = 4, x = 3 likh ke pehle ye teen khud se poochh:**
 >
 > 1. low = 0, high = ?, mid = 0. Window `[1 2 3 4]`. 1 ki takkar **kisse**? 4 window ke ANDAR hai ya BAHAR? `arr[mid + k]` kya hai?
 > 2. Dono barabar door nikle. low aage bhejega? Jawab to `1 2 3 4` hai. high = mid - 1 karega to mid (jo khud jawab hai) ka kya hua? high = mid kiya to loop `low <= high` rahega ya `low < high`? low = high = 0 pe chala ke dekh.

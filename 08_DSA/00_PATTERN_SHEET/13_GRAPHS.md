@@ -77,7 +77,7 @@
 ### BFS ya DFS? (pehle ye dekho)
 
 > [!TIP]
-> **Arpan bhai, RUK. BFS ya DFS? Tasveer pehle** (14-Dec tune dono ulte bol diye the, isliye ye dabba):
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **BFS ya DFS? Tasveer pehle** (14-Dec tune dono ulte bol diye the, isliye ye dabba):
 >
 > $\color{orange}{\textbf{BFS = LEHAR / makdi ka jaala.}}$ Paani me pathar: pehle paas wale, phir unke paas wale. Pehle chhota, phir bada hota jaata, kyunki queue me har baari agla level. Queue me daalo, nikalo.
 >
@@ -126,7 +126,7 @@
 ### DECISION-GUIDE (koi graph-Q se pehle):
 
 > [!TIP]
-> **Arpan bhai, RUK. Q1 OUTER-LOOP chahiye? (SABSE bada -- yehi trick)**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Q1 OUTER-LOOP chahiye? (SABSE bada -- yehi trick)**
 >
 > kitne group / poora graph / disconnected -> HAAN · ek source -> target / ek hi component -> NAHI: sirf source se EK traversal (Path-Exists). Poora neeche Q1 me.
 >
@@ -766,7 +766,7 @@ DRY-RUN (triangle 0-1-2):
 </details>
 
 > [!TIP]
-> **Arpan bhai, RUK. Do baar "do group" sun ke DSU pe gaya.**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Do baar "do group" sun ke DSU pe gaya.**
 >
 > 1. Jinke beech edge hai unhe SAME group chahiye ya ALAG?
 > 2. 4 ka gol (0-1-2-3-0) aur 3 ka gol (0-1-2-0): dono me cycle, phir bhi ek true ek false kyun?
@@ -1035,8 +1035,16 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 >
 > boundary pe O = ek taraf se bahar khula -> kabhi surrounded nahi. Usse connected O bhi nahi.
 >
-> step 1: boundary ke O se DFS -> vis mark
-> step 2: jo O vis NAHI hua -> ?
+> step 1: boundary ke HAR O se DFS (first row, last row, first col, last col), jo O chhua -> vis
+>             is board pe:  (0,1) se DFS -> (1,1) (2,1) (2,2) (3,1)
+>                           (4,2) se DFS -> (4,3)
+>
+> step 2: poore board pe chalo:
+>             O hai aur vis NAHI  ->  X            (boundary tak raasta nahi = surrounded)
+>             O hai aur vis HAI   ->  waisa hi     (boundary se juda)
+>             is board pe: saaton O vis -> koi X nahi, board same
+>
+> test case: upar ke board me sirf (0,1) ko X kar do. Ab DFS kahan se chalega, aur kaun-kaun X banega?
 > ```
 >
 > Ab Pacific Atlantic me sirf "kya badla" (upar wala hi, teen farak):
@@ -1139,7 +1147,7 @@ Kyun:    do alag group, dono boundary se jude:
 > </details>
 
 > [!TIP]
-> **Arpan bhai, RUK. Ye tune khud pakda (19-Dec, REDO_1 10/10):** "Boundary se shuru karo. Jo boundary se connected hai, wo kabhi surrounded ho hi nahi sakta, kyunki ek taraf se bahar khula hai. To boundary se DFS chala ke sabko visited kar do. Jo visited ho gaye, wo hamare nahi, wo convert hone ke nahi. Isliye aakhri for loop me `!vis` likha tha."
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Ye tune khud pakda (19-Dec, REDO_1 10/10):** "Boundary se shuru karo. Jo boundary se connected hai, wo kabhi surrounded ho hi nahi sakta, kyunki ek taraf se bahar khula hai. To boundary se DFS chala ke sabko visited kar do. Jo visited ho gaye, wo hamare nahi, wo convert hone ke nahi. Isliye aakhri for loop me `!vis` likha tha."
 >
 > Ratta nahi, pattern hai: kuch "andar band" dhoondhna ho to andar se mat dhoondho, BOUNDARY se ulta chalo. Pacific Atlantic bhi yahi (neeche).
 
@@ -1313,7 +1321,7 @@ upar SURROUNDED REGIONS ka bhai.
 > </details>
 
 > [!TIP]
-> **Arpan bhai, RUK. Ye tune khud pakda (19-Dec, REDO_1 10/10): DFS ko prev me `heights[row][col]` kyun, `heights[newRow][newCol]` kyun nahi?**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Ye tune khud pakda (19-Dec, REDO_1 10/10): DFS ko prev me `heights[row][col]` kyun, `heights[newRow][newCol]` kyun nahi?**
 >
 > Shuru me boundary pe khade, prev = `INT_MIN`, abhi koi pichhla hai hi nahi. Maan lo [1, 2, 3], 1 pe khade: 1 ki jaanch ho gayi, vis ho gaya. Ab padosi 2 ke liye "pichhla" kaun hai? Main, yaani 1. To padosi ko MERI height deni padegi, `heights[row][col]`. `heights[newRow][newCol]` bhejoge to padosi apne aap se tulna karega, pichhla chhoot jaayega (aur `newRow` abhi bahar bhi ho sakta, bound ki jaanch to DFS ke andar hoti hai).
 
@@ -1567,17 +1575,24 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 > Khaas lines:
 > ```
 > Word Ladder (LC-127)
-> q.push({beginWord, 1});
-> for (char ch = 'a'; ch <= 'z'; ch++) {
->     word[i] = ch;
->     if (st.find(word) != st.end()) {
->         st.erase(word);                            (dobara na aaye)
->         q.push({word, steps + 1});
->     }
-> }
-> word[i] = original;                                (character wapas)
+> 1. queue me {word, steps}.  q.push({beginWord, 1});      (begin bhi 1 word)
+> 2. pop  ->  word == endWord ?  return steps;
+> 3. warna har index i pe:  original rakh lo, a se z badlo
+>        set me mila = padosi  ->  st.erase(word);          (dobara na aaye)
+>                                  q.push({word, steps + 1});
+>        word[i] = original;                                (character wapas)
+> 4. queue khaali, end nahi mila  ->  return 0;
 > ```
-> Copy pe likh: `hit -> cog`, list `[hot, dot, dog, lot, log, cog]`. hit ke padosi kaun, aur steps kaise badhe?
+> test case: `hit -> cog`, list `[hot, dot, dog, lot, log, cog]`
+> ```
+> pop {hit, 1}   ->  hot         push {hot, 2}
+> pop {hot, 2}   ->  dot, lot    push {dot, 3} {lot, 3}
+> pop {dot, 3}   ->  dog         push {dog, 4}
+> pop {lot, 3}   ->  log         push {log, 4}
+> pop {dog, 4}   ->  cog         push {cog, 5}
+> pop {log, 4}   ->  cog bhi banta, par push kuch nahi. Kyun?
+> pop {cog, 5}   ==  endWord     return 5     (hit hot dot dog cog)
+> ```
 
 ### ▸ WORD LADDER (LC-127)
 
@@ -2877,13 +2892,13 @@ int minCostConnectPoints(vector<vector<int>> &points)
     {
         for (int j = i + 1; j < n; j++)   // ★ j = i + 1 se: har jodi ek hi baar (j = 0 se hota to 1-0 dobara, 0-0 bhi)
         {
-            int x1 = points[i][0];
-            int y1 = points[i][1];
+            int x1 = points[i][0];      // points = [[0,0],[2,2],[3,10],[5,2],[7,0]], i = 0, j = 1
+            int y1 = points[i][1];      //   points[0] = [0,0]  ->  x1 = 0, y1 = 0   ([0] = x, [1] = y)
 
-            int x2 = points[j][0];
+            int x2 = points[j][0];      //   points[1] = [2,2]  ->  x2 = 2, y2 = 2
             int y2 = points[j][1];
 
-            int d = abs(x1 - x2) + abs(y1 - y2);
+            int d = abs(x1 - x2) + abs(y1 - y2);   // |0 - 2| + |0 - 2| = 2 + 2 = 4
 
             adj[i].push_back({j, d});   // ★ dono ek saath: 0-1 nikla to adj[0] me {1, 4} aur adj[1] me {0, 4},
             adj[j].push_back({i, d});   //   taaki i = 1 pe 1-0 dobara na nikaalna pade; sirf adj[i] = 1 ko 0 dikhta hi nahi
@@ -2922,7 +2937,10 @@ int minCostConnectPoints(vector<vector<int>> &points)
 >             parent[u_x] = u_y;                     (chhota bade ke neeche)
 >         barabar rank ->  parent[u_y] = u_x;
 >                          rnk[u_x]++;
+>
+> ginti:  jis i pe  find(i) == i  ->  wahi leader  ->  count++;     (ek leader = ek group)
 > ```
+> test case: n = 5, edges `[[0,1],[1,2],[3,4]]`. Saare unite ke baad kis-kis i pe find(i) == i? count kitna?
 
 ### ▸ DSU (Union-Find)
 

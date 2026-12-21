@@ -49,7 +49,7 @@
 <br>
 
 > [!TIP]
-> **Arpan bhai, RUK. B) FOR-LOOP (start):** loop se har element pe branch, $\color{orange}{\textbf{record HAR node pe, alag base nahi}}$ (index == n -> loop chalta hi nahi -> khud ruk jaata).
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **B) FOR-LOOP (start):** loop se har element pe branch, $\color{orange}{\textbf{record HAR node pe, alag base nahi}}$ (index == n -> loop chalta hi nahi -> khud ruk jaata).
 >
 > **Aasaan shabdon me:** `index == n` hua to `i < n` jhootha, loop chalta hi nahi, call apne aap ruk jaati. (Tera nikala, 13-Dec.) Redo me base case likhne baitha to yahin wapas aa.
 
@@ -74,7 +74,7 @@
 <br>
 
 > [!TIP]
-> **ARPAN BHAI, RUK. `i = index` YA `i = 0`? AUR AGLI CALL ME `i + 1`, `i` YA `index + 1`? (22-Dec, motu bhai: "letter combination ke example se dimaag me baith gaya")**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **`i = index` YA `i = 0`? AUR AGLI CALL ME `i + 1`, `i` YA `index + 1`? (22-Dec, motu bhai: "letter combination ke example se dimaag me baith gaya")**
 >
 > **Sawaal 1: loop kahan se shuru?** Poochho: KRAM (order) matter karta hai?
 > ```
@@ -530,7 +530,7 @@ upar COMBINATIONS ka bhai.
 </details>
 
 > [!TIP]
-> **Arpan bhai, RUK. Combination Sum ko Coin Change samjha tha.**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Combination Sum ko Coin Change samjha tha.**
 >
 > 1. Sawaal LIST maang raha hai ya GINTI / minimum?
 > 2. List chahiye to DP table kaam aayegi ya ped pe har raasta likhna padega?
@@ -1486,7 +1486,7 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 ```
 
 > [!TIP]
-> **Arpan bhai, RUK. Is sawaal ke do jaal, code se PEHLE copy pe chala.**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Is sawaal ke do jaal, code se PEHLE copy pe chala.**
 >
 > **Jaal 1, beech me return:** n = 2 jodi bracket. Ye do line copy pe likho aur "" se ped chalao:
 > ```

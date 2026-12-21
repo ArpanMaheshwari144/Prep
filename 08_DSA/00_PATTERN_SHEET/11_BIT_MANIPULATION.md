@@ -82,7 +82,7 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 <br>
 
 > [!TIP]
-> **Arpan bhai, RUK. Single Number aur Find Duplicate dono taraf mix hue.**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Single Number aur Find Duplicate dono taraf mix hue.**
 >
 > 1. Har number jodi me hai aur ek akela? Ya values 1..n hain aur ek dohraya hai?
 > 2. Jodi kaatne wala operator kaunsa hai, aur slow / fast kab lagta hai?
@@ -179,7 +179,7 @@ Ek number n diya hai.
 n + 1 length ka array lautao.
 
 > [!TIP]
-> **Arpan bhai, RUK. Ye TRICK wala sawaal hai.**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Ye TRICK wala sawaal hai.**
 >
 > Interview me ise khud banane nahi baithna, ye trick yaad honi chahiye:
 > **i by 2 ke paas jao: even to same, odd to plus one.**
