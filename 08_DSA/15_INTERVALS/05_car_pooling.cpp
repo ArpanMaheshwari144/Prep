@@ -35,7 +35,28 @@ using namespace std;
 
 bool carPooling(vector<vector<int>> &trips, int capacity)
 {
-    
+    map<int, int> mp;
+    int n = trips.size();
+    for (int i = 0; i < n; i++)
+    {
+        int count = trips[i][0];
+        int start = trips[i][1];
+        int end = trips[i][2];
+
+        mp[start] += count;
+        mp[end] -= count;
+    }
+
+    int overlap = 0;
+    for (auto &it : mp)
+    {
+        overlap += it.second;
+        if (overlap > capacity)
+        {
+            return false;
+        }
+    }
+    return true;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────

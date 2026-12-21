@@ -521,6 +521,12 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 >     maxOverlap = max(maxOverlap, overlap);
 > }
 > ```
+>
+> **Bhai: Car Pooling (LC-1094)**, upar wala hi, bas do line badli:
+> ```
+> mp[from] += count;   mp[to] -= count;     (++ ki jagah utne log)
+> if (overlap > capacity) return false;     (max ki jagah seat se zyada? turant false)
+> ```
 
 ### ▸ MEETING ROOMS II (LC-253)
 
@@ -667,5 +673,68 @@ int minMeetingRooms(vector<int> &start, vector<int> &end) {
 //   -> PATTERN 4: map ki jagah ARRAY · end ki jagah END+1 (inclusive) · max ki jagah POORA array
 ```
 
-**Milte-julte (mann ho to):** LC-1094 Car Pooling · LC-732 My Calendar III
+**Milte-julte (mann ho to):** LC-732 My Calendar III (LC-1094 Car Pooling neeche, 21-Dec ho gaya)
+
+<br>
+
+### ▸ CAR POOLING (LC-1094) · Meeting Rooms II ka bhai
+
+**SAWAAL**
+
+Gaadi me `capacity` seatein, gaadi sirf aage chalti hai. `trips[i] = [log, from, to]`: utne log `from` km pe chadhte, `to` km pe utarte.
+Kabhi bhi gaadi me capacity se zyada log hue? Nahi hue to `true`, hue to `false`.
+
+**Example 1**
+```
+Input:  trips = [[2,1,5],[3,3,7]], capacity = 4
+Output: false
+Kyun:   3 se 5 km ke beech 2 + 3 = 5 log, seat 4.
+```
+
+**Example 2**
+```
+Input:  trips = [[2,1,5],[3,3,7]], capacity = 5
+Output: true
+```
+
+> [!WARNING]
+> **COPY PE (motu bhai ka example, 21-Dec, video bina khud):**
+> ```
+> km :  1    2    3    4    5    6    7
+>       |---- 2 log ----|
+>                 |------ 3 log ------|
+> mp :  1:+2      3:+3      5:-2      7:-3
+> log:  2         5         3         0      -> 5 > 4 -> false
+> ```
+> Meeting Rooms II se farak: `++ / --` ki jagah `+= log / -= log`, aur max nikaalne ki jagah `overlap > capacity` pe turant `false`.
+> `to` pe hi `-log` (usi km pe utre aur koi chadhe to seat khaali milti: `[[2,1,5],[3,5,7]]`, capacity 3 -> true).
+
+**CODE**
+```cpp
+bool carPooling(vector<vector<int>> &trips, int capacity)
+{
+    map<int, int> mp;                       // km -> kitne chadhe / utre, keys khud sorted
+    int n = trips.size();
+    for (int i = 0; i < n; i++)
+    {
+        int count = trips[i][0];
+        int start = trips[i][1];
+        int end = trips[i][2];
+
+        mp[start] += count;                 // chadhe: [2,1,5] -> mp[1] = +2
+        mp[end] -= count;                   // utre (to pe hi): mp[5] = -2
+    }
+
+    int overlap = 0;                        // gaadi me abhi kitne log
+    for (auto &it : mp)
+    {
+        overlap += it.second;
+        if (overlap > capacity)             // km 3 pe 2 + 3 = 5 > 4 -> false
+        {
+            return false;
+        }
+    }
+    return true;
+}
+```
 
