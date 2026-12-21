@@ -179,6 +179,9 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 
 
 <br>
+<br>
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): LAST STONE WEIGHT, max-heap se do nikaalo, farak wapas ──
 
@@ -321,6 +324,9 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 
 
 
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: HEAP OF SIZE K / TOP-K  ════════</h2>
@@ -922,9 +928,8 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): SORT NEARLY-SORTED, k + 1 ki khidki, bahar wala chhota pakka ──
@@ -1093,9 +1098,8 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): TWO-HEAPS (do team, dono top = beech ke border) ──
@@ -1293,9 +1297,8 @@ public:
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MAX-heap + greedy (har round sabse zyada wala lagao) ──
@@ -1506,9 +1509,8 @@ string reorganizeString(string s) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MIN-heap + vis[] (lazy delete) ──

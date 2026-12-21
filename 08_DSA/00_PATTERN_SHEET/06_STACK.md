@@ -79,7 +79,8 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 
 
 <br>
-
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MONOTONIC STACK  ════════</h2>
@@ -2000,13 +2001,9 @@ bool isValid(string s) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MIN ADD TO MAKE PARENTHESES VALID, do ginti, stack nahi ──
 
@@ -2142,13 +2139,9 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MIN STACK, har value ke saath us waqt ka min ──
 
@@ -2285,13 +2278,9 @@ public:
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): QUEUE USING STACKS, output khaali ho tabhi palto ──
 
@@ -2421,13 +2410,9 @@ public:
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): EVALUATE RPN, pehle b nikaalo phir a ──
 
@@ -2595,13 +2580,9 @@ int evalRPN(vector<string> &tokens) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): CAR FLEET, ulta sort + time ka stack ──
 
@@ -2779,13 +2760,9 @@ st.size() = 3 fleet
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): ASTEROID COLLISION, naya minus wala sirf stack ke TOP plus se takraata ──
 
@@ -2932,13 +2909,9 @@ vector<int> asteroidCollision(vector<int> &asteroids)
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): REMOVE K DIGITS, Next Smaller ka pop bas k ki had tak ──
 

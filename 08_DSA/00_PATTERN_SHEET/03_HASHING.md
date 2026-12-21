@@ -52,7 +52,8 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 
 
 <br>
-
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: 2-MAP BIJECTION  ════════</h2>
@@ -319,13 +320,6 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 <br>
 <br>
 
----
-
-
-
-
-<br>
-
 #### ── AKELA SAWAAL (koi parivaar nahi): TWO SUM, partner pehle dekha? check pehle, daalo baad ──
 
 > [!CAUTION]
@@ -430,14 +424,9 @@ vector<int> twoSum(vector<int> &nums, int target) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
-<br>
-
 <br>
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): VALID ANAGRAM, ek map me ++ aur -- ──
 
@@ -552,13 +541,9 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): GROUP ANAGRAMS, sorted string = chaabi ──
 
@@ -685,6 +670,9 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 
 
 
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MAP ME PARTNER PEHLE DHOONDHO, PHIR APNA DAALO  ════════</h2>
@@ -1301,13 +1289,9 @@ int longestConsecutive(vector<int> &nums) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MAJORITY, candidate aur count ki kaat ──
 
@@ -1426,13 +1410,9 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): DISAPPEARED, value ke ghar pe minus ka nishaan ──
 
@@ -1580,13 +1560,9 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): ENCODE / DECODE, har string ke aage "length#" ──
 
@@ -1729,7 +1705,8 @@ vector<string> decode(string s) {
 
 
 <br>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): SERVER ERROR STREAK, har server ki apni lagaataar ginti ──
@@ -1878,9 +1855,8 @@ int countAlerts(vector<string> &logs) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): CSV MARKS TOTAL, comma pe todo, naam ka jod ──

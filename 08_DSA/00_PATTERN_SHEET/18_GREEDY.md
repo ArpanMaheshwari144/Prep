@@ -48,9 +48,8 @@
 > **SIGNATURE:** aksar pehle SORT (kisi key pe: size / finish-time) -> phir ek LINEAR pass me pick / skip.
 
 <br>
-
----
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): sort + do pointer (chhoti cookie chhote bachhe ko) ──
@@ -184,6 +183,9 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 
 
 
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: JUMP GAME (i + nums[i] = kahan tak)  ════════</h2>
@@ -659,13 +661,9 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): GAS STATION, tank minus hua to agle se shuru ──
 
@@ -809,13 +807,9 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): TASK SCHEDULER, maxFreq - 1 gadde, khaali slot bharo ──
 
@@ -970,13 +964,9 @@ int leastInterval(vector<char> &tasks, int n) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): PARTITION LABELS, har char ka last index ──
 

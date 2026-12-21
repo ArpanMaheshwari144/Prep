@@ -32,7 +32,8 @@
 
 
 <br>
-
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ASSIGN PEHLE, UPDATE BAAD  ════════</h2>
@@ -289,8 +290,6 @@ vector<int> productExceptSelf(vector<int> &nums) {
 <br>
 <br>
 
----
-
 #### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
 > [!CAUTION]
@@ -393,6 +392,9 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 
 
 
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PREFIX + MAP (ginti)  ════════</h2>
@@ -824,13 +826,9 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): CORPORATE FLIGHT BOOKINGS, diff array + running sum ──
 

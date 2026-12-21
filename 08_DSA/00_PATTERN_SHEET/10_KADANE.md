@@ -29,9 +29,8 @@
 **★ MILTE-JULTE (max sum vs count sum == K):** 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.
 
 <br>
-
----
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): BUY / SELL, running min ──
@@ -164,9 +163,8 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MAX SUBARRAY, running sum (Kadane ki neev) ──
@@ -290,6 +288,9 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 
 
 
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: KADANE MIN + MAX  ════════</h2>
@@ -753,9 +754,8 @@ int maxSubarraySumCircular(vector<int> &nums) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): 2 NON-OVERLAPPING, bestLeft + bestRight ──

@@ -74,6 +74,9 @@
 
 
 <br>
+<br>
+<br>
+<br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: SUBSETS  ════════</h2>
 
@@ -1399,6 +1402,9 @@ bool exist(vector<vector<char>> &board, string word) {
 
 
 <br>
+<br>
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): GENERATE PARENTHESES, do alag if (open / close) ──
 
@@ -1554,6 +1560,9 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 
 
 
+<br>
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): LETTER COMBINATIONS, is DIGIT ke saare character pe for ──

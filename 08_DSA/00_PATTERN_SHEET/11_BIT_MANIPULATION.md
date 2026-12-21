@@ -153,9 +153,8 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): COUNTING BITS, i ke 1 = i / 2 ke 1 (+1 agar odd) ──

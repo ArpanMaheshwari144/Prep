@@ -35,11 +35,9 @@
 - search 2D matrix  ->  **PATTERN 7 (BINARY SEARCH)**
   - naam me matrix hai, par rows sorted hain -> ek lambi sorted array maan lo
 
----
-
-
-
-
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ROW / COL KE DO ARRAY (2 pass)  ════════</h2>
@@ -524,6 +522,11 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 
 
 
+<br>
+<br>
+<br>
+<br>
+
 #### ── AKELA SAWAAL (koi parivaar nahi): ans[i][j] = matrix[j][i], naya col x row ──
 
 > [!CAUTION]
@@ -630,9 +633,8 @@ vector<vector<int>> transpose(vector<vector<int>> &matrix) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): 90 clockwise = transpose (usi matrix me) + har row ulti ──

@@ -92,7 +92,8 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 
 
 <br>
-
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FAST / SLOW  ════════</h2>
@@ -862,9 +863,8 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): REMOVE ELEMENTS, prev sirf no-match pe aage ──
@@ -988,9 +988,8 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MERGE TWO SORTED, nakli head + tail ──
@@ -1134,9 +1133,8 @@ Node *mergeTwoLists(Node *a, Node *b) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): ADD TWO NUMBERS, carry ke saath jodo ──
@@ -1279,9 +1277,8 @@ Node *addTwoNumbers(Node *a, Node *b) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): SWAP PAIRS, prev / first / second / temp ──
@@ -1858,13 +1855,9 @@ Node *copyRandomList(Node *head) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): REORDER LIST, stack se peechhe wale beech me ghusao ──
 

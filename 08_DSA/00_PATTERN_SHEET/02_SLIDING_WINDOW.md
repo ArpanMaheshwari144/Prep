@@ -112,8 +112,9 @@
 >
 > </details>
 
----
-
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: LAMBA WALE  ════════</h2>
@@ -1353,9 +1354,9 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: CHHOTI GINTI (SUM / GUNA)  ────────────</b></p>
 
----
-
-
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FIXED SIZE K  ════════</h2>
@@ -1784,10 +1785,8 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 **Milte-julte (mann ho to):** LC-217 Contains Duplicate · LC-220 Contains Duplicate III
 
 <br>
-
----
-
-
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ZAROORAT WALA MAP  ════════</h2>

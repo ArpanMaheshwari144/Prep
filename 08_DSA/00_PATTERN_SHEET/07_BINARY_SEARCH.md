@@ -91,6 +91,8 @@
 
 <br>
 <br>
+<br>
+<br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BASIC / BOUNDARY  ════════</h2>
 
@@ -801,9 +803,9 @@ public:
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: BASIC / BOUNDARY  ────────────</b></p>
 
 <br>
-
 <br>
-
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MAXIMUM TEAM SIZE, upar wale LOWER / UPPER BOUND se ginti ──
 
@@ -2247,9 +2249,8 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): SINGLE ELEMENT, mid % 2 se jodi ka saathi ──
@@ -2417,9 +2418,8 @@ int singleNonDuplicate(vector<int> &nums) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): 2D-index-map (2D matrix = 1D sorted array, index -> (row, col)) ──
@@ -2557,9 +2557,8 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): BS-on-PARTITION / CUT (value pe nahi, 2 sorted array me CUT-position pe BS) ──
@@ -2805,6 +2804,7 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
 <br>
 <br>
 <br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): STRENGTH OF SOLDIERS (asli OA, Telstra iMocha 16-Dec), sort ki copy pe BS, sabse door = EDGE ──
 
@@ -3018,13 +3018,9 @@ vector<int> replacements(vector<int> nums)
 
 
 <br>
-
-<p align="center">████████████████</p>
-
 <br>
-
 <br>
-
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): FIND K CLOSEST, BS number pe nahi, k size ki WINDOW ke START pe ──
 

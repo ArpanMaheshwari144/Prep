@@ -229,9 +229,8 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 ```
 
 <br>
-
----
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): single-source traversal (ek source se ek BFS, target mila? koi OUTER-loop nahi) ──
@@ -376,6 +375,9 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 
 
 
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: COUNT COMPONENTS  ════════</h2>
@@ -1554,9 +1556,8 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): WORD LADDER, {word, steps} jodi, padosi = har character a-z badal ke ──
@@ -1740,6 +1741,9 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 
 
 
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: TOPO SORT  ════════</h2>
@@ -2252,6 +2256,9 @@ Node *cloneGraph(Node *node) {
 
 
 
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: WEIGHTED SHORTEST PATH  ════════</h2>

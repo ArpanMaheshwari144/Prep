@@ -114,9 +114,8 @@
 3. print: enter-print null-check ke **BAAD** (warna `null->val` crash), result variable me lo -> print + return dono
 
 <br>
-
----
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): pre / in / post, bas print ki jagah badli ──
@@ -261,6 +260,9 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 
 
 <br>
+<br>
+<br>
+<br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): MAX DEPTH, dono taraf ki height, 1 + bada ──
 
@@ -378,9 +380,8 @@ int maxDepth(TreeNode *root) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): INVERT TREE, har node pe left-right swap ──
@@ -1633,9 +1634,8 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): search + BUBBLE-UP (jise dhundh rahe wo mila -> UPAR return; DONO taraf se mila = answer) ──
@@ -1783,9 +1783,8 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): carry-value DOWN + root-to-LEAF (target ghatao, LEAF pe check, combine = OR) ──
@@ -1924,6 +1923,9 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 
 
 
+<br>
+<br>
+<br>
 <br>
 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BFS / LEVEL ORDER  ════════</h2>
@@ -2694,9 +2696,8 @@ int kthSmallest(TreeNode *root, int k) {
 
 
 <br>
-
-<p align="center">████████████████</p>
-
+<br>
+<br>
 <br>
 
 #### ── AKELA SAWAAL (koi parivaar nahi): VALIDATE BST, min / max ki range neeche bhejo ──
