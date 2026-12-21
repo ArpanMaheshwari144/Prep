@@ -45,7 +45,7 @@
 <br>
 
 > [!WARNING]
-> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
 >
 > - high = mid ho to loop ki shart: nums = [2,1], peak dhoondhna (find peak wala logic: dhalaan pe high = mid). low, high, mid ke dabbe bana, while (low <= high) se dry run kar: har chakkar me low, high, mid likh. range chhoti ho rahi? loop kab rukega? ab while (low < high) se chala ke dekh.
 >

@@ -55,7 +55,7 @@
 <br>
 
 > [!WARNING]
-> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
 >
 > - dono sawaal me k ek hi cheez hai: Max-Sum-of-K me nums = [2,1,5], k = 2 · Product < K me nums = [1,1,10], k = 10. dono me window ki bracket bana ke dry run kar: pehle me window kitni badi rehti, k se kya rishta? doosre me k se kya milate ho, length ya guna? j = 2 pe kitne nikaalne pade? dekh kahan ek nikaalna kaafi hai aur kahan baar-baar.
 >
@@ -98,7 +98,7 @@
 ### Kab NAHI, aur ek edge
 
 > [!WARNING]
-> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
 >
 > - jab number minus bhi hon, sum wali window: nums = [4,-2,1], sabse lambi subarray jiska sum <= 3. window chala, sum 3 se bada hote hi left se nikaal: kitni length mili? ab saare subarray ka sum haath se likh: [4,-2,1] ka sum kitna? window ne kya chhoda, baad me aaya -2 sum ko kya kar deta hai? dekh.
 > - size fix ho to bhi toot-ta hai kya: wahi nums = [4,-2,1], size 2 ki window ka sabse bada sum dry run kar, haath se nikaale jawab se milao. dekh.

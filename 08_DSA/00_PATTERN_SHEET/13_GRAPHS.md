@@ -164,7 +164,7 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 <br>
 
 > [!WARNING]
-> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
 >
 > - BFS me nishaan (visited) kab lagaye: triangle 0-1-2 (0-1, 1-2, 2-0), 0 se BFS. queue aur vis ki line bana. pehle vis NIKAALTE waqt laga ke dry run kar: 1 nikla tab 2 ka vis kya tha, 2 queue me kitni baar gaya? ab DAALTE waqt laga ke wahi kar: 2 kitni baar gaya? dekh.
 >
@@ -180,7 +180,7 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 <br>
 
 > [!WARNING]
-> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
 >
 > - queue / stack / heap se nikaalte waqt ka jaal: ye code copy pe likh:
 >   ```cpp

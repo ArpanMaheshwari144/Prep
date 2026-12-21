@@ -116,7 +116,7 @@
 >
 > Combination Sum II (LC-40)                         <- Comb Sum hi, bas
 >     input me ek hi number do baar aa sakta: loop se PEHLE kya karoge?
->     (B)  if (i > index && candidates[i] == candidates[i - 1])
+>     (B)  if (i != index && candidates[i] == candidates[i - 1])
 >              continue;
 >     (C)  solve(candidates, target - candidates[i], ans, i + 1, temp);  (i + 1: ek baar hi)
 >
@@ -715,7 +715,7 @@ upar COMBINATION SUM ka bhai.
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
 > - **pehle sort:** `[1, 1, 2, 5, 6, 7, 10]`, dohraaye number paas-paas aa gaye.
-> - **`if (i > index && candidates[i] == candidates[i - 1]) continue;`** isi call me pichhle chakkar jaisa = skip. Call ka pehla chakkar (`i == index`) kabhi skip nahi, isliye [1] ke andar doosra 1 liya ([1, 1, 6] bacha). `i > 0` se wo bhi kat jaata.
+> - **`if (i != index && candidates[i] == candidates[i - 1]) continue;`** isi call me pichhle chakkar jaisa = skip. Call ka pehla chakkar (`i == index`) kabhi skip nahi, isliye [1] ke andar doosra 1 liya ([1, 1, 6] bacha). `i > 0` se wo bhi kat jaata.
 > - **recurse `i + 1`:** har index ek hi baar.
 >
 > </details>
@@ -735,7 +735,7 @@ void solve(vector<int> &candidates, int target, vector<vector<int>> &ans, int in
 
     for (int i = index; i < candidates.size(); i++)
     {
-        if (i > index && candidates[i] == candidates[i - 1])         // ★ i > index: isi call me pichhle chakkar jaisa = skip; call ka pehla chakkar (i == index) kabhi skip nahi
+        if (i != index && candidates[i] == candidates[i - 1])        // ★ i != index: isi call me pichhle chakkar jaisa = skip; call ka pehla chakkar (i == index) kabhi skip nahi
             continue;                                                // ★ i > 0 NAHI: sorted [1,1,2,5,6,7,10] me [1] ke andar i=1 wala 1 bhi kat jaata, [1, 1, 6] gum
         temp.push_back(candidates[i]);                               // CHOOSE
         solve(candidates, target - candidates[i], ans, i + 1, temp); // EXPLORE (i + 1 -> ek baar)
@@ -900,7 +900,7 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 > ```
 > // for loop wale form me recurse `i + 1` (jo number abhi liya uske aage se). `index + 1` tab, jab for loop nahi (include / exclude form).
 > // dupe check `i != index` isliye: loop khud i badha raha, index ko nahi chhoona; us call ka pehla number (i == index) kabhi skip nahi.
-> // `i != index` (yahan) aur `i > index` (combination sum II) = EK HI cheez: i hamesha index se shuru hota, kabhi chhota nahi, to "barabar nahi" = "bada". Jo yaad aaye wo likho.
+> // `i != index` (ab dono me, motu bhai 22-Dec) aur purana `i > index` = EK HI cheez: i hamesha index se shuru hota, kabhi chhota nahi, to "barabar nahi" = "bada". Jo yaad aaye wo likho.
 
 **CODE**
 ```cpp

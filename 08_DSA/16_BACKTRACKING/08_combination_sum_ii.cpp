@@ -37,7 +37,7 @@ void solve(vector<int> &candidates, int target, vector<vector<int>> &ans, int in
 
     for (int i = index; i < candidates.size(); i++)
     {
-        if (i > index && candidates[i] == candidates[i - 1])
+        if (i != index && candidates[i] == candidates[i - 1])
             continue;
         temp.push_back(candidates[i]);                               // CHOOSE
         solve(candidates, target - candidates[i], ans, i + 1, temp); // EXPLORE (i -> reuse)

@@ -123,7 +123,7 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 <br>
 
 > [!WARNING]
-> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
 >
 > - Sort wala comparator heap me: carol 60, bob 30, alice 60 likho. comparator "time bada pehle, time barabar to naam ABC" se sort karo, list likho. ab wahi comparator priority_queue me daalo: heap upar wo uthata jo sort list me AAKHIR me hota. sort list ka aakhri kaun hai? pehle kaun nikla, aur pehle kise nikalna tha? dono shart ka kya karna padega? dekh.
 >
@@ -145,7 +145,7 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 ### 2 EDGE
 
 > [!WARNING]
-> <details><summary><b>COPY PE CHALAO (poore pattern ke liye)</b> (khol)</summary>
+> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
 >
 > - Top k ke liye kaunsa dabba: nums = [5,1,9,3], k = 2 likho. pehle sab ko max dabbe me daal ke 2 nikaalo: dabbe me ek saath kitne baithe? ab sirf k jagah ka dabba banao, bhara to ek bahar: kaun bahar jaana chahiye taaki 2 sabse bade bachein, to upar kaun? dono tareeke me dabba kitna bada hua? dekh.
 > - Comparator ki disha: `return a < b;` aur `return a > b;` likho. a = 3, b = 7 rakh ke dono chalao. jab true aaye to b upar jaata (b ki priority zyada). dono me upar 7 aaya ya 3? b kis taraf pada tha? dekh.
