@@ -136,6 +136,16 @@
 > }
 > ```
 >
+> **while kyun, if kyun nahi?** Window kharab hai to TAB TAK chhota karo jab tak theek na ho. Ek `i++` se theek ho jaaye, iski guarantee nahi.
+> test case (Budget, LC-1208): s = "abcd", t = "bcdf", maxCost = 3   (cost: 1 1 1 2)
+> ```
+> j = 3   cost 3 + 2 = 5 > 3                     kharab
+>         index 0 nikla (cost 1)  ->  4 > 3       abhi bhi kharab
+>         index 1 nikla (cost 1)  ->  3 <= 3      theek, ruko  (i = 2)
+> do baar nikaalna pada. if hota to ek hi baar nikalta, window kharab hi reh jaati.
+> ```
+> **if kab:** jab window ka SIZE tay ho (fixed k, jaise Max Sum of K): ek juda, ek nikla, bas ek baar.
+>
 > Ab har sawaal me sirf "kya badla" (andar lo / kharab kab / bahar karo):
 > ```
 > Longest Substring Without Repeating Characters (LC-3)
@@ -2438,14 +2448,32 @@ bool checkInclusion(string s1, string s2) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: deque, do alag hatana.**
-> Khaas lines:
+> **Deque me INDEX hai, value nahi.** Isiliye `dq.front() == i - k`: index se hi pata chalta kaun window se bahar gaya.
+> Khaas lines (isi order me):
 > ```
 > Sliding Window Maximum (LC-239)
-> 1.  dq.front() == i - k            ->  pop_front      (window se BAHAR gaya)
-> 2.  nums[dq.back()] <= nums[i]     ->  pop_back       (BEKAAR, kabhi max nahi banenge)
-> 3.  push_back(i)                                      (INDEX daalo, value nahi)
->     i >= k - 1  ->  ans = nums[dq.front()]
+> 1.  if    (dq.front() == i - k)          ->  pop_front    (window se BAHAR, front = sabse purana INDEX)
+> 2.  while (nums[dq.back()] <= nums[i])   ->  pop_back     (BEKAAR, kabhi max nahi banenge)
+> 3.  dq.push_back(i);                                      (INDEX daalo, value nahi)
+> 4.  if (i >= k - 1)                      ->  ans.push_back(nums[dq.front()]);
 > ```
+> test case: nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3, i = 4 (nums[4] = 5)
+> ```
+> i = 4 se pehle   dq = [1, 2, 3]        (value 3, -1, -3)
+> window ab        index 2..4            i - k = 4 - 3 = 1
+> 1.  front 1 == 1                ->  pop_front       dq = [2, 3]
+>     (value rakhi hoti to front = 3.  3 == 1?  nahi  ->  3 bahar hi nahi jaata, jabki wo window me hai hi nahi)
+> 2.  -3 <= 5 pop,  -1 <= 5 pop   ->  dq = []
+> 3.  push 4                      ->  dq = [4]
+> 4.  4 >= 2                      ->  ans me nums[4] = 5
+> ```
+> **Jaal: `k - 1` ya `k + 1`?** copy pe dekh, test case wahi (k = 3, sahi output 6 number [3, 3, 5, 5, 6, 7]): pehli poori window [1, 3, -1] kis index pe khatam hoti? `k + 1` likha to kitni window chhooti?
+>
+> <details><summary>Dekh liya? Ab milao</summary>
+>
+> pehli window index 0..2, yaani `i = 2 = k - 1`. `i >= k + 1` = 4 se record kiya to output [5, 5, 6, 7]: pehli do window (3, 3) chhoot gayi.
+>
+> </details>
 
 ### ▸ SLIDING WINDOW MAXIMUM (LC-239)
 **SAWAAL**
