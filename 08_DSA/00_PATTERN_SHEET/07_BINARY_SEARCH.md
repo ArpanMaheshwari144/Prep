@@ -222,7 +222,7 @@ Kyun:   ek hi number hai, wahi 5, index 0 pe.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `while (low < high)` ([5] pe loop hi nahi) · `mid = (low + high) / 2` (bade low + high pe overflow, copy pe nahi dikhta)
 >
@@ -342,7 +342,7 @@ upar BASIC BS ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > na mile to `return -1` (sawaal daalne ki jagah maangta)
 >
@@ -472,7 +472,7 @@ upar BASIC BS ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > PASS 2 se pehle `low`, `high` reset nahi · mila to dono pointer hilaaye (idx 0 chhoot jaata) · `ans.push_back(mid)` (har mile pe naya number)
 >
@@ -540,7 +540,7 @@ sawaal me "chhote" -> left -> index seedha     "bade" -> right -> n - index
                   upper_bound(4) = 3   ->   2  4  4 | 7  9     (right 2 = 4 se bade)
 ```
 
-<details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+<details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 
 > **1.** $\color{red}{\textbf{Galti:}}$ "10 se bade ya barabar" pe upper_bound lagaya, jawab theek aaya kyunki list me 10 tha hi nahi
 > - **Sahi:** table dekh ke bound chuno; "barabar" kis taraf hai wahi tay karta.
@@ -636,7 +636,7 @@ upar FIRST & LAST ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `lower_bound(10)` pe atka ("5 likhun ya -1?") · `upper_bound(3)` jaldi me "index 3" bola
 >
@@ -759,7 +759,7 @@ upar FIRST & LAST / upper_bound ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > pehli baar me 19/19 (28-Nov raat), abhi koi fisla nahi. Redo me phisle to yahan likhna.
 >
@@ -945,7 +945,7 @@ time:  1  2  3  4  5  6  7  8
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > start / end dekhte hi intervals family, line sweep pe kooda (2 aaya, chahiye 3) · sirf sabse bada dabba X banaya · `lower_bound` STARTS pe, `upper_bound` ENDS pe (test 4 `[1,3] [2,4]` pe 1) · `upper_bound(201) = 0` bola (index aur ginti mila di)
 >
@@ -1135,7 +1135,7 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `nums[low] < nums[mid]` (akela dabba bhi sorted) · range me `target > nums[low]` (target low pe ho sakta)
 >
@@ -1259,7 +1259,7 @@ upar ROTATED ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `high = mid - 1` (mid khud min ho sakta) · `while (low <= high)` (high = mid ke saath atakta)
 >
@@ -1494,7 +1494,7 @@ Kyun:   k = 23:  30 -> 2, 11 -> 1, 23 -> 1, 4 -> 1, 20 -> 1.  kul 6, chal gaya.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `low = 0` · `ceil(piles[i] / mid)` (int / int pehle hi neeche) · hours `int` (bade piles pe `long long`, copy pe nahi dikhta)
 >
@@ -1618,7 +1618,7 @@ upar KOKO ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `days = 0` (aakhri din chhoot jaata) · `low = 0` (bhaari packet chadhta hi nahi)
 >
@@ -1774,7 +1774,7 @@ upar SHIP ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `count = 0` (aakhri tukda chhoot jaata) · limit tootne pe `sum = 0` (todne wala number gayab)
 >
@@ -2096,7 +2096,7 @@ upar KOKO ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > - 17-Dec grill (paudhon ki kahani, `[7,7,7,7,12,7,7]`, m = 2, k = 3): pattern BS on answer sahi pakda, par mid = 9 pe "pehle sort kar lenge" aur saare khile phool gin ke 6 / 3 = 2 bola. Sort NAHI (paas-paas hona hi shart hai), aur ginti LAGAATAAR wali: din 9 pe sirf 1.
 > - 19-Dec pehli baar: solve ko bool banane me der tak atka. Yahan solve GULDASTON KI GINTI (int) lautata hai, phir bahar `solve(mid) >= m`. (motu bhai: "abhi tak sab me bool liye, isme int lena padta hai".)
@@ -2256,7 +2256,7 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > O(log n) dekh ke pehle sort (index badal jaate) · `high = mid - 1` (mid khud peak) · `while (low <= high)` (`nums[mid + 1]` bahar)
 >
@@ -2393,7 +2393,7 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `return nums[low]` (low single ke aage nikal jaata) · `mid == 0` pe bhi `nums[mid - 1]` (array ke bahar) · size 1 ka check nahi
 >
@@ -2566,7 +2566,7 @@ upar BASIC BS ka bhai, bas array 2D me.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `matrix[mid / row][mid % row]` (ek row me col dabbe)
 >
@@ -2799,7 +2799,7 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > bade array pe BS (Py minus) · edge pe seedha `A[Px-1]` / `A[Px]` (array ke bahar) · even me `/ 2` (.5 kat jaata) · `Py = (m + n) / 2 - Px` (beech wala right me)
 >
@@ -2954,7 +2954,7 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > - Telstra (16-Dec): copy nahi, test ke AI se hint, sirf brute (dikhte 3 test pass), optimal nahi.
 > - BS me `dummy[mid] <= limit` pe `high = mid - 1` likh diya (pehla dhoondha, aakhri chahiye tha) -> sab `j = 0`, output `0 0 0 2`.
@@ -3161,7 +3161,7 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > - 16-Dec: copy pe pattern nikal gaya tha, par `x - arr[mid]` wala BS pehle kabhi likha nahi tha, code nahi bana. 17-Dec khud 11/11.
 > - 19-Dec REDO_1: `[1,2,3,4,5]`, k = 4, x = 3, mid = 0 pe dry run me 1 ki takkar **4** se kar di (window ke ANDAR ka aakhri). Takkar bahar khade `arr[mid + k] = 5` se hoti hai, 2 vs 2 barabar = chhota (1) jeeta, low nahi hilta.

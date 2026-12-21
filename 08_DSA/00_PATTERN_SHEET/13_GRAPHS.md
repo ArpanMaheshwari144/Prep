@@ -335,7 +335,7 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `vis` pop pe mark, source mark nahi (cycle se dobara push) · `== destination` padosi push karte waqt (src == dst chhoota)
 >
@@ -525,7 +525,7 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `grid[i][j] == '0'` bounds se pehle (bahar index padha) · base me `'0'` check nahi (poora grid kha jaata)
 >
@@ -656,7 +656,7 @@ upar ISLANDS ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `count++` / BFS `if (!vis[i])` ke bahar (har node gina = n) · start node mark nahi (start dobara q me)
 >
@@ -815,7 +815,7 @@ DRY-RUN (triangle 0-1-2):
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > BFS shuru me `color[node] = 0` nahi (flip `1 - (-1)` = 2) · outer loop me har node pe BFS (purana rang badal deta)
 >
@@ -966,7 +966,7 @@ upar ISLANDS ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `grid[i][j] == 0` bounds se pehle (bahar index padha)
 >
@@ -1314,7 +1314,7 @@ upar SURROUNDED REGIONS ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > (REDO_1, 19-Dec) return wali if me `&&` likh diya: `if (prevCellVal > heights[row][col] && vis[row][col])`. Sahi `||`: koi EK bhi wajah ho (padosi chhota YA pehle dekh chuke) to ruko. `&&` se visited cell pe dobara ghus jaata, wapas aata, wapas ghusta -> recursion kabhi nahi rukti, poora code phat jaata. Ek shabd, aur galti dhoondhna mushkil.
 >
@@ -1509,7 +1509,7 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `mins++` `while (sz--)` ke andar (har santra = ek minute) · end me sirf `return mins - 1` (`[[0]]` pe -1) · `grid = 2` pop pe (do baar push)
 >
@@ -1708,7 +1708,7 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `word[i]` restore nahi (word bigad jaata) · `st.erase(beginWord)` nahi (begin dobara q me) · `q.push({beginWord, 0})` (begin bhi ek word)
 >
@@ -1892,7 +1892,7 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `u = it[0]`, `v = it[1]` (ulti disha, indegree galat course pe)
 >
@@ -2061,7 +2061,7 @@ upar COURSE SCHEDULE ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `vector<int> ans(n, 0)` + `push_back` (size 2n, hamesha `{}`) · `priority_queue<int>` (max-heap) · `front()` (heap me `top()`)
 >
@@ -2230,7 +2230,7 @@ VISUAL (A-B graph):
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > start node ka seed `mp[node] = clone` nahi (doosra clone ban jaata) · check `mp[it]` se (khaali entry ban jaati, `find` se)
 >
@@ -2442,7 +2442,7 @@ ans = dist [0,3,1,4]
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > heap me `{node, dist}` (node baar-baar khulta) · stale skip `wt >= dist[node]` (src khud skip, sab INF) · `dist[]` 0 se (relax kabhi sach nahi)
 >
@@ -2636,7 +2636,7 @@ upar DIJKSTRA ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > Pehli baar (29-Nov) 11/11, par code LeetCode se uthaya tha, phir dry run maanga.
 >
@@ -3032,7 +3032,7 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > `unite` me `x`-`y` khud joda (root nahi, group toota) · same group? `parent[x] == parent[y]` (`find(x) == find(y)` chahiye)
 >
