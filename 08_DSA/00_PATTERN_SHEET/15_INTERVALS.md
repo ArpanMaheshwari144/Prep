@@ -506,11 +506,13 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): SWEEP LINE (events + running count: kitna overlap, sirf "hai?" nahi) ──
+<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: SWEEP LINE (kitna overlap, sirf "hai?" nahi)  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: khadi line (jhaadu) chalao. Shuru pe +1, khatam pe -1; chalta jod = us pal kitni meeting.**
-> Khaas lines:
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Meeting Rooms II (LC-253) -> Car Pooling (LC-1094).**
+> Trick: khadi line (jhaadu) chalao. Shuru pe +1, khatam pe -1; chalta jod = us pal kitni meeting.
+>
+> Dhaancha = Meeting Rooms II:
 > ```
 > Meeting Rooms II (LC-253)
 > map<int, int> mp;                                  (time ke order me)
@@ -673,7 +675,11 @@ int minMeetingRooms(vector<int> &start, vector<int> &end) {
 //   -> PATTERN 4: map ki jagah ARRAY · end ki jagah END+1 (inclusive) · max ki jagah POORA array
 ```
 
-**Milte-julte (mann ho to):** LC-732 My Calendar III (LC-1094 Car Pooling neeche, 21-Dec ho gaya)
+**Milte-julte (mann ho to):** LC-732 My Calendar III
+
+<br>
+
+<p align="center">████████████████</p>
 
 <br>
 
@@ -738,3 +744,7 @@ bool carPooling(vector<vector<int>> &trips, int capacity)
 }
 ```
 
+
+
+
+<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: SWEEP LINE  ────────────</b></p>
