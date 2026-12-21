@@ -2999,6 +2999,7 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 > <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{Pehle\ kahan\ fisla\ tha}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > - 18-Dec: peeche ke zero hatane ke baad saare digit 0 the to khaali string bachi, `""` lauta diya, `"0"` chahiye tha. `"1234567890", k = 9` aur `"10001", k = 4` pe pakda (10/12 -> 12/12).
+> - 21-Dec REDO_1: main condition (top bada ho to pop, k ki had tak) copy pe sahi nikli, par teeno jagah "0" wala hissa bhoola: (1) aage ke zero hatane (2) `if (st.empty()) return "0";` (3) zero hatane ke baad `if (ans.size() > 0)` warna `"0"`. Teeno ek hi sawaal: "kuch na bache ya sirf zero bachein to?" -> `"9", k = 1` aur `"10200", k = 1` pe copy pe chalao.
 >
 > </details>
 
