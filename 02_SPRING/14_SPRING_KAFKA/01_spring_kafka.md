@@ -13,6 +13,8 @@ Fail hua to DefaultErrorHandler 3 baar try karta hai, phir message DLT topic me 
 Offset kaam ke BAAD commit hota hai, isliye duplicate aa sakta hai; message id dekh ke skip karte hain.
 ```
 
+**Arpan (21-Dec):** "Kafka beech ki ek tube hai: main daalta rahun, wo teeno tak pahuncha de, main aage apna kaam karun. Tube khud kuch nahi karti; tunnel ka kaam bas bike guzaarna, wo nahi ginti kitni guzri. 'Ye message padh liya, yahan tak ho gaya' (commit) consumer, yaani listener wala karta hai."
+
 ## Scene: order hua, teeno ko batana hai
 
 Order hote hi SMS, Email aur Fraud, teeno ko batana hai. Agar Order Service khud ek-ek ko call kare, to teen dikkat aati hain. SMS 3 sec le
