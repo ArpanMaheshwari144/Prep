@@ -487,7 +487,7 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 > - **`n1 - i` kyun:** L sorted hai. `L[i] > R[j]` hua to `L[i]` ke AAGE wale sab bhi `R[j]` se bade. Unki ginti = `n1 - i` (i se n1 - 1 tak).
 > - **Ginti sirf else me:** R wala chhota nikla tabhi ulti jodi bani. L chhota = sahi kram, ginti nahi.
 > - **`<=` kyun:** barabar (2, 2) ulti jodi nahi, isliye barabar pe L pehle, ginti nahi.
-> - **long long kyun:** 50,000 ulta = 50000 x 49999 / 2 = 1,249,975,000, int se bahar.
+> - **long long kyun:** 1,00,000 ulta = 100000 x 99999 / 2 = 4,999,950,000, int (2,147,483,647) se bahar.
 > - **Teen jodo:** left ke andar ki ginti + right ke andar ki ginti + dono ke beech (merge) ki ginti.
 >
 > </details>

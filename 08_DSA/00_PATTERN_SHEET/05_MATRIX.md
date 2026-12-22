@@ -147,7 +147,7 @@
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Servers, LC-1267):** jodi ko ek maan ke gina, 4 ki jagah 3 bola (19-Nov grill).
 >
-> **Raasta:** wahi grid, ab row 0.
+> **Raasta:** (grill me grid alag thi, uska sahi 4.) Wahi galti upar wali grid pe dekh, row 0.
 >
 > - (0,0) pe ungli: baat kar sakta?
 > - (0,1) pe ungli: baat kar sakta?

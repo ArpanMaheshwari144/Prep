@@ -1207,7 +1207,7 @@ Kyun:   flight 1 = sirf 10.  flight 2 = 10 + 15 = 25.
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
-15 INTERVALS ke MEETING ROOMS II se milta-julta (wahan shuru pe +1, khatam ke baad -1 likha tha).
+15 INTERVALS ke MEETING ROOMS II se milta-julta (wahan shuru pe +1, khatam PE hi -1 likha tha).
 - Yahan booking [2, 5, 25] ke liye kis flight pe +25 likhoge, aur -25 kahan?
 - Saare + / - likhne ke baad har flight ki kul seats kaise nikaaloge?
 

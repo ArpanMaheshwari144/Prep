@@ -52,7 +52,8 @@
 >               jawab = dummy->next = [1]
 >
 > KAB: hatana / jodna jahan pehla node bhi badal sakta
->      (remove elements, merge lists, remove nth, add two numbers)
+>      (tere code me: merge lists, add two numbers, swap pairs.
+>       remove elements aur remove nth bhi dummy se hote, par tera code wahan bina dummy ka hai)
 > ```
 
 <br>
@@ -957,7 +958,7 @@ bool isPalindrome(Node *head) {
 }   // list badalti hai: 2nd half ulta (2->next = NULL); check ke liye theek. Na todni ho to dummy copy pe chalao
 ```
 
-**Milte-julte (mann ho to):** LC-143 Reorder List (wahi beech + ulta, neeche)
+**Milte-julte (mann ho to):** LC-143 Reorder List (wahan bhi aakhri aadha ulta chahiye, tera code stack se, neeche)
 
 
 
