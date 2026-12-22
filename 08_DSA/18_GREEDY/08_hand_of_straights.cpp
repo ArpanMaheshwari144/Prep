@@ -60,7 +60,7 @@ bool isNStraightHand(vector<int> &hand, int groupSize)
 
     while (!mp.empty())
     {
-        auto &curr = mp.begin()->first;
+        int curr = mp.begin()->first; // ye ieterator return karta hia islye ->
         for (int i = 0; i < groupSize; i++)
         {
             if (mp[curr + i] == 0)

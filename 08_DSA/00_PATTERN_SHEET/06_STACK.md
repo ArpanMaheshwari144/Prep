@@ -247,19 +247,23 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 > </details>
 >
 > ```
-> Next Smaller + Previous Smaller
->     -> Largest Rectangle in           dono me shart  heights[st.top()] > heights[i]
->        Histogram (LC-84)              dono me INDEX rakho  ans[tp] = i;
->                                       default:
->                                           nextSmaller ka  ans(n, n)
->                                           prevSmaller ka  ans(n, -1)
+> Largest Rectangle in Histogram (LC-84)          <- Next Smaller + Previous Smaller, dono saath
 >
->                                       int ans = INT_MIN;
->                                       for (int i = 0; i < n; i++) {
->                                           int width = ns[i] - ps[i] - 1;
->                                           ans = max(ans, heights[i] * width);
->                                       }
->                                       return ans;
+> STEP 1: ns = nextSmaller(heights)
+>         default n                               ans(n, n)
+>         loop 0 -> n - 1
+>         heights[st.top()] > heights[i]     ->   ans[tp] = i;      (INDEX, height nahi)
+>
+> STEP 2: ps = prevSmaller(heights)
+>         default -1                              ans(n, -1)
+>         loop ULTA, n - 1 -> 0
+>         shart aur andar sab wahi
+>
+> STEP 3: ans = INT_MIN,  har i pe
+>         width = ns[i] - ps[i] - 1;
+>         ans   = max(ans, heights[i] * width);
+>
+> STEP 4: return ans;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Largest Rectangle in Histogram, LC-84):** shart ulti `heights[i] > heights[top]`, next GREATER ban gaya.
@@ -378,21 +382,19 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 > </details>
 >
 > ```
-> Largest Rectangle in Histogram (LC-84)
->     -> Maximal Rectangle (LC-85)      Histogram hi, har ROW zameen:
->                                       vector<int> heights(col, 0);      (size col, row nahi)
->                                       int maxi = INT_MIN;
->                                       for (int i = 0; i < row; i++) {
->                                           for (int j = 0; j < col; j++) {
->                                               if (matrix[i][j] == 1)
->                                                   heights[j] += 1;
->                                               else
->                                                   heights[j] = 0;
->                                           }
->                                           (j loop khatam, poori row ban gayi, TAB:)
->                                           maxi = max(maxi, largestRectangleArea(heights));
->                                       }
->                                       return maxi;
+> Maximal Rectangle (LC-85)                       <- Histogram hi, har ROW zameen
+>
+> heights = col saare 0  (size col, row nahi),   maxi = INT_MIN
+>
+> har row i pe:
+>     STEP 1: poori row bharo, j = 0 se col tak
+>             matrix[i][j] == 1    ->  heights[j] += 1;
+>             warna                ->  heights[j] = 0;
+>
+>     STEP 2: j loop khatam, poori row ban gayi, TAB
+>             maxi = max(maxi, largestRectangleArea(heights));
+>
+> return maxi;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximal Rectangle, LC-85):** 0 aane pe `heights[j]` wapas 0 nahi kiya.
@@ -439,19 +441,15 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >                                           4 x 3 = 12  =  (3 + 1) * (2 + 1)
 >                                           2 kul 12 subarray ka min -> 2 * 12
 >
->                                       nextSmaller me  while (... && heights[st.top()] >= heights[i])   (>= SIRF YAHAN)
->                                       prevSmaller me  while (... && heights[st.top()] > heights[i])
+> STEP 1: ns = nextSmaller     heights[st.top()] >= heights[i]      (>= SIRF YAHAN)
+> STEP 2: ps = prevSmaller     heights[st.top()] >  heights[i]
 >
->                                       long long sum = 0;
->                                       int M = 1e9 + 7;
->                                       for (int i = 0; i < n; i++) {
->                                           long long l = i - ps[i];
->                                           long long r = ns[i] - i;
->                                           long long totalWays = l * r;
->                                           long long totalSum = arr[i] * totalWays;
->                                           sum = (sum + totalSum) % M;
->                                       }
->                                       return sum;
+> STEP 3: sum = 0,  M = 1e9 + 7,  har i pe        (sab long long)
+>         l   = i - ps[i];
+>         r   = ns[i] - i;
+>         sum = (sum + arr[i] * l * r) % M;
+>
+> STEP 4: return sum;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Sum of Subarray Minimums, LC-907) JAAL: [2, 2].** Dono taraf strictly chhota liya tha, 8 aaya (17-Dec)
@@ -3348,27 +3346,17 @@ st.size() = 3 fleet
 >
 > ```
 > Asteroid Collision (LC-735)
->     for (int i = 0; i < asteroids.size(); i++) {
->         if (asteroids[i] > 0)
->             st.push(asteroids[i]);                                    (plus aaya)
->         else {                                                        (minus aaya)
->             while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))
->                 st.pop();                                             (chhote plus phate)
 >
->             if (!st.empty() && st.top() == abs(asteroids[i]))
->                 st.pop();                                             (barabar = dono phate)
+> STEP 1: PLUS aaya     ->  st.push(asteroids[i]);
 >
->             else if (st.empty() || st.top() < 0)
->                 st.push(asteroids[i]);                                (koi plus nahi bacha = minus bacha)
->         }
->     }
+> STEP 2: MINUS aaya, isi order me
+>         while  top plus hai  &&  top < abs(asteroids[i])      ->  st.pop();        (chhote plus phate)
+>         if       top == abs(asteroids[i])                     ->  st.pop();        (barabar = dono phate)
+>         else if  stack khaali  ||  top minus hai              ->  st.push(...);    (koi plus nahi bacha = minus bacha)
 >
->     while (!st.empty()) {
->         ans.push_back(st.top());
->         st.pop();
->     }
->     reverse(begin(ans), end(ans));                                    (sort NAHI)
->     return ans;
+> STEP 3: stack se ans me nikaalo, phir reverse(ans)            (sort NAHI)
+>
+> top dekhne se pehle hamesha !st.empty()
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Asteroid Collision, LC-735):** ant me `reverse` ki jagah `sort` likha (17-Dec).
@@ -3523,36 +3511,21 @@ vector<int> asteroidCollision(vector<int> &asteroids)
 >
 > ```
 > Remove K Digits (LC-402)
->     for (int i = 0; i < num.size(); i++) {
->         while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0') {
->             st.pop();
->             k--;
->         }
+>
+> STEP 1: har num[i] pe
+>         while  !st.empty()  &&  k > 0  &&  top > num[i]       ->  st.pop();  k--;
 >         st.push(num[i]);
->     }
 >
->     while (k > 0) {                           (bacha k: peeche se pop. "12345" me koi pop nahi hua tha)
->         st.pop();
->         k--;
->     }
+> STEP 2: k abhi bacha       while (k > 0)   ->  st.pop();  k--;       ("12345" me koi pop nahi hua tha)
 >
->     if (st.empty())                           (JAAL 1)
->         return "0";
+> STEP 3: st.empty()         ->  return "0";                            (JAAL 1)
 >
->     string ans = "";
->     while (!st.empty()) {
->         ans += st.top();
->         st.pop();
->     }
+> STEP 4: stack se ans me nikaalo                                       (ans ULTA bana)
 >
->     while (ans.size() != 0 && ans.back() == '0')      (JAAL 2)
->         ans.pop_back();
+> STEP 5: ans.size() != 0  &&  ans.back() == '0'    ->  ans.pop_back();     jab tak           (JAAL 2)
 >
->     if (ans.size() > 0) {
->         reverse(begin(ans), end(ans));
->         return ans;
->     }
->     return "0";                               (JAAL 3)
+> STEP 6: ans bacha          ->  reverse(ans), return ans;
+>         ans khaali         ->  return "0";                            (JAAL 3)
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Remove K Digits, LC-402):** teeno jagah "0" wala hissa bhoola (18-Dec, 21-Dec REDO_1)

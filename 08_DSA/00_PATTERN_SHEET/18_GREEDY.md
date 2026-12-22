@@ -25,6 +25,7 @@
 | Gas Station (LC-134) | tank minus hua to agle station se shuru |
 | Task Scheduler (LC-621) | maxFreq - 1 gadde, khaali slot doosre kaam se bharo |
 | Partition Labels (LC-763) | har char ka LAST index, tukda wahan tak khinchta |
+| Hand of Straights (LC-846) | map me ginti, har group SABSE CHHOTE patte se shuru |
 
 <br>
 
@@ -1625,3 +1626,164 @@ ans = [4, 2]
 </details>
 
 **Milte-julte (mann ho to):** LC-56 Merge Intervals
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): HAND OF STRAIGHTS, har group sabse chhote patte se ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski apni trick: map me ginti. Har group SABSE CHHOTE bache patte se shuru, kyunki usse chhota koi hai hi nahi jo use apne group me le.**
+> ```
+> Hand of Straights (LC-846)
+>
+> n = hand.size(),   mp = map<int, int>             (map, unordered_map nahi: sabse chhota pehle chahiye)
+>
+> STEP 1: n % groupSize != 0    ->  return false;   (barabar bant hi nahi sakte)
+>
+> STEP 2: har patte ki ginti    mp[it]++;
+>
+> STEP 3: while (!mp.empty())
+>         int curr = mp.begin()->first;             (sabse chhota patta = is group ka shuru)
+>         groupSize baar, i = 0 se:
+>             mp[curr + i] == 0    ->  return false;           (lagaataar wala patta nahi mila)
+>             mp[curr + i]--;
+>             ginti 0 hui          ->  mp.erase(curr + i);
+>
+> STEP 4: return true;
+> ```
+>
+> **`mp.begin()->first`:** `begin()` iterator deta hai, isliye `.` nahi `->`. `first` = patta, `second` = ginti.
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `auto &curr = mp.begin()->first;` likha tha, `&` ke saath (22-Dec). 12/12 pass bhi ho gaya, par kismat se.
+>
+> **Raasta:** `[1, 2, 3]`, groupSize 3.
+>
+> ```
+> curr = map ke andar wala 1
+> i = 0     1 ki ginti 0 hui    ->  mp.erase(1)
+> i = 1     mp[curr + 1]
+> ```
+>
+> - `&` lagaya to curr apna number hai, ya map ke andar baithe 1 ka doosra naam?
+> - 1 mit gaya, ab curr kisko dekh raha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Doosra naam (address).
+> - Jo mit chuka usko. Kuch bhi aa sakta hai.
+> - Isliye `int curr`, apni copy. Map badle, curr nahi hilta.
+>
+> </details>
+
+### ▸ HAND OF STRAIGHTS (LC-846)
+
+**SAWAAL**
+
+hand[] me patton (cards) ke number diye hain. groupSize diya hai.
+Saare patton ko group me baantna hai: har group me theek groupSize patte, aur number LAGAATAAR (jaise 2, 3, 4).
+Koi patta bachna nahi chahiye. Ho sakta hai to true, nahi to false.
+
+**Example 1**
+```
+Input:  hand = [1,2,3,6,2,3,4,7,8], groupSize = 3
+Output: true
+Kyun:   [1,2,3]  [2,3,4]  [6,7,8]
+```
+
+**Example 2**
+```
+Input:  hand = [1,2,3,4,5], groupSize = 4
+Output: false
+Kyun:   5 patte 4-4 me nahi bant sakte.
+```
+
+**Example 3**
+```
+Input:  hand = [1,1,2,3], groupSize = 2
+Output: false
+Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> hand = [1,2,3,6,2,3,4,7,8],  groupSize = 3
+>
+> patta :  1   2   3   4   6   7   8
+> ginti :  1   2   2   1   1   1   1
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (sabse chhota patta uthao)
+>
+> ```
+> sabse chhota 1     group 1 2 3
+> bacha              patta :  2   3   4   6   7   8
+>                    ginti :  1   1   1   1   1   1
+>
+> sabse chhota 2     group ?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Sabse chhota patta kisi doosre group ke BEECH me aa sakta hai? Usse chhota koi bacha hai?
+> 2. Har baar "sabse chhota bacha hua" turant chahiye, aur ginti bhi. Kaunsa DS?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **sabse chhota = group ka shuru:** usse chhota koi nahi, to wo beech me aa hi nahi sakta. Yahi greedy hai.
+> - **map:** key sorted rehti, `mp.begin()` = sabse chhota.
+> - group `2 3 4`, phir `6 7 8`, map khaali -> true.
+>
+> </details>
+
+<details><summary><b>CODE</b> (poora, teri ★ lines ke saath)</summary>
+
+```cpp
+bool isNStraightHand(vector<int> &hand, int groupSize)
+{
+    int n = hand.size();
+
+    if (n % groupSize != 0)
+    {
+        return false;
+    }
+
+    map<int, int> mp;
+    for (auto &it : hand)
+    {
+        mp[it]++;
+    }
+
+    while (!mp.empty())
+    {
+        int curr = mp.begin()->first;       // ye iterator return karta hai isliye ->
+                                            // ★ int, auto & NAHI: neeche erase hote hi & wala curr mite hue ko dekhta
+        for (int i = 0; i < groupSize; i++)
+        {
+            if (mp[curr + i] == 0)
+            {
+                return false;
+            }
+
+            mp[curr + i]--;
+            if (mp[curr + i] <= 0)
+            {
+                mp.erase(curr + i);         // ★ 0 pe hatao: warna begin() wahi khaali patta dobara deta
+            }
+        }
+    }
+    return true;
+}
+```
+
+</details>
+
+**Milte-julte (mann ho to):** LC-1296 Divide Array in Sets of K Consecutive Numbers (hu-ba-hu yahi)

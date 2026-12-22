@@ -1565,25 +1565,25 @@ vector<vector<string>> partition(string s)
 > Khaas lines:
 > ```
 > Word Search (LC-79)
-> if (i < 0 || i >= m || j < 0 || j >= n || vis[i][j] || board[i][j] != word[index])
->     return false;                                  (sabse upar, bounds pehle)
-> vis[i][j] = true;                                  (mark)
-> index++;
-> if (solve(i + 1, j) ||                             (neeche)
->     solve(i, j + 1) ||                             (right)
->     solve(i - 1, j) ||                             (upar)
->     solve(i, j - 1))                               (left)    || : ek true -> baaki call nahi
->     return true;
-> vis[i][j] = false;                                 (UN-mark = BACKTRACK)
-> return index == word.size();                       (aakhri character bhi mil gaya?)
 >
-> bahar, har cell pe:
->     if (board[i][j] == word[0]) {
->         if (solve(...) == true)                    (index 0 se)
->             return true;                           (mil gaya, bas)
->     }
-> saare cell dekh lene ke BAAD:
->     return false;
+> m = row, n = col, vis = m x n saare false
+>
+> solve(i, j, index):
+>     board ke bahar  ||  vis[i][j]  ||  board[i][j] != word[index]
+>                          ->  return false;         (sabse upar, bounds pehle)
+>     vis[i][j] = true;                              (MARK)
+>     index++;
+>     neeche || right || upar || left                (ek true -> baaki call nahi)
+>                          ->  return true;
+>     vis[i][j] = false;                             (UN-MARK = BACKTRACK)
+>     return index == word.size();                   (aakhri character bhi mil gaya?)
+>
+> STEP 1: har cell pe
+>         board[i][j] == word[0]  &&  solve(i, j, 0) == true    ->  return true;
+>
+> STEP 2: saare cell dekh lene ke BAAD    return false;
+>
+> board ke bahar = i < 0, i >= m, j < 0, j >= n
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `vis[i][j] = false` (un-mark) nahi likha tha.
