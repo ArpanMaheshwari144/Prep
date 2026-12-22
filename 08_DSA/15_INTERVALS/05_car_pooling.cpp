@@ -28,7 +28,7 @@
 // Constraints (LC): 1 <= trips.length <= 1000, 1 <= numPassengers <= 100,
 //                   0 <= from < to <= 1000, 1 <= capacity <= 10^5
 //
-// Tests (neeche main() me, khud PASS/FAIL batayega): 12
+// Tests (neeche main() me, khud PASS/FAIL batayega): 14
 // ============================================================
 #include <bits/stdc++.h>
 using namespace std;
@@ -91,6 +91,8 @@ int main()
     check({{1, 0, 1000}, {1, 999, 1000}}, 1, false);
     check({{3, 2, 8}, {4, 4, 6}, {10, 8, 9}}, 11, true);
     check({{2, 4, 6}, {3, 1, 4}}, 3, true);
+    check({{5, 0, 1}, {5, 1, 2}}, 5, true); // utarne wale = count, end nahi
+    check({{4, 1, 9}, {5, 9, 12}, {4, 9, 12}}, 8, false);
     cout << "\n"
          << passed << "/" << total << " PASS\n";
     return 0;
