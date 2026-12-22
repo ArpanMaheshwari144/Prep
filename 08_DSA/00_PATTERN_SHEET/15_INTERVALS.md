@@ -71,21 +71,67 @@
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Intervals, LC-56):** jodte waqt `ans.back()[1] = intervals[i][1]` likha, bina `max`.
 >
-> **Raasta:** `[1,10] [2,3]`. [2,3] poora [1,10] ke andar. Jodne ke baad end kya hona chahiye, aur bina max ke kya bana?
+> **Raasta:** `[1,10] [2,3]`. [2,3] poora [1,10] ke andar.
+>
+> - Jodne ke baad end kya hona chahiye?
+> - Bina max ke kya bana?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 10 rehna chahiye, 3 ban gaya. `max(ans.back()[1], intervals[i][1])`.
+> - 10 rehna chahiye.
+> - 3 ban gaya. Isliye `max(ans.back()[1], intervals[i][1])`.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Intervals, LC-56):** `intervals[i]` ko `intervals[i + 1]` se milaya (29-Jun).
 >
-> **Raasta:** `[1,10] [2,3] [4,5]`. [4,5] ko apne pichhle [2,3] se milao: chadhe? Ab [1,10] se milao: chadhe? Kisse milana sahi tha?
+> **Raasta:** `[1,10] [2,3] [4,5]`. [4,5] pe ungli rakh.
+>
+> - Apne pichhle [2,3] se milao: chadhe?
+> - [1,10] se milao: chadhe?
+> - Kisse milana sahi tha?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> [2,3] se nahi chadhta, [1,10] se chadhta. Hamesha `ans.back()` se milao: wahi ab tak ka juda hua interval hai. Aakhri index pe `i + 1` bahar bhi jaata.
+> - Nahi chadhta.
+> - Chadhta hai.
+> - `ans.back()` se, hamesha. Wahi ab tak ka juda hua interval hai.
+> - Aur aakhri index pe `i + 1` bahar bhi chala jaata.
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: [1,10] [2,3] [4,5]</b> (Merge: ans.back() khada, i chala)</summary>
+>
+> ```
+> KADAM 1    pehla ans me, i = 1 se shuru
+>               [1,10]   [2,3]   [4,5]   (bahar)
+>                          ^
+>                          i
+>            ans.back() = [1,10]
+>
+> KADAM 2    i = 1:  [2,3] ko ans.back() se milao, pichhle index se nahi
+>            ans.back()[1] >= intervals[1][0]      10 >= 2 ? haan, chadhe
+>            end = max(10, 3) = 10
+>            ans.back() = [1,10]        wahin KHADA, sirf i aage
+>
+>               pehle                                  ab i++
+>               [1,10]   [2,3]   [4,5]   (bahar)       [1,10]   [2,3]   [4,5]   (bahar)
+>                          ^                                              ^
+>                          i                                              i
+>
+> KADAM 3    i = 2:  [4,5] ko ans.back() se milao, pichhle index se nahi
+>            ans.back()[1] >= intervals[2][0]      10 >= 4 ? haan, chadhe
+>            end = max(10, 5) = 10
+>            ans.back() = [1,10]        wahin KHADA, sirf i aage
+>
+>               pehle                                  ab i++
+>               [1,10]   [2,3]   [4,5]   (bahar)       [1,10]   [2,3]   [4,5]   (bahar)
+>                                  ^                                               ^
+>                                  i                                               i
+>
+> KADAM 4    i = 3, array ke bahar, loop khatam
+>            ans = [[1,10]]
+> ```
 >
 > </details>
 >
@@ -103,56 +149,96 @@
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Meeting Rooms, LC-252):** `<` ki jagah `<=` likha tha.
 >
-> **Raasta:** test case: `[1,5] [5,10]`   5 pe ek khatam, 5 pe doosri shuru. Dono meeting ho sakti? `<=` likha to kya lautta? (Merge me barabar bhi joda tha)
+> **Raasta:** `[1,5] [5,10]`. 5 pe ek khatam, 5 pe hi doosri shuru. (Merge me barabar bhi joda tha)
+>
+> - Dono meeting ho sakti?
+> - `<=` likha to kya lauta?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Dono ho sakti, sahi true. `<=` pe 5 <= 5 sach, galat false. Isliye yahan sirf `<`.
+> - Dono ho sakti, sahi true.
+> - 5 <= 5 sach, galat false. Isliye yahan sirf `<`.
 >
 > </details>
 >
 > ```
 > Insert Interval (LC-57)                            <- sort nahi (pehle se sorted), 3 hisse
->     test case (neeche wala dry run): [1,3] [6,9], new = [2,5]
->
->     if (intervals[i][1] < newInterval[0])          (left wale: new se PEHLE khatam)
->         ans.push_back(intervals[i]);                   [1,3]: 3 < 2 ? nahi
->     else if (intervals[i][0] > newInterval[1])     (right wale: new ke BAAD shuru)
->         break;                                         [6,9]: 6 > 5 ? haan -> break
->     else {                                         (takraaye: new me milao)
->         newInterval[0] = min(newInterval[0], intervals[i][0]);     [1,3]: min(2, 1) = 1
->         newInterval[1] = max(newInterval[1], intervals[i][1]);     [1,3]: max(5, 3) = 5  ->  new = [1,5]
+>     int count = 0;
+>     for (int i = 0; i < intervals.size(); i++) {
+>         if (intervals[i][1] < newInterval[0])          (left wale: new se PEHLE khatam)
+>             ans.push_back(intervals[i]);
+>         else if (intervals[i][0] > newInterval[1])     (right wale: new ke BAAD shuru)
+>             break;
+>         else {                                         (takraaye: new me milao)
+>             newInterval[0] = min(newInterval[0], intervals[i][0]);
+>             newInterval[1] = max(newInterval[1], intervals[i][1]);
+>         }
+>         count++;                                       (break wala nahi gina)
 >     }
->     count++;                                       (break wala nahi gina: yahan count = 1)
+>     ans.push_back(newInterval);                        (loop ke BAAD, ek baar)
+>     for (int i = count; i < intervals.size(); i++)
+>         ans.push_back(intervals[i]);                   (baaki sab)
+> ```
 >
->     loop ke baad: new daalo, phir i = count se baaki  ->  [1,5] [6,9]
+> test case (neeche wala dry run): `[1,3] [6,9]`, new = `[2,5]`
+> ```
+> [1,3]          3 < 2 ?  nahi
+>                1 > 5 ?  nahi             to takraaya
+>                min(2, 1) = 1
+>                max(5, 3) = 5             new = [1,5]
+>                count = 1
+>
+> [6,9]          9 < 1 ?  nahi
+>                6 > 5 ?  haan             break
+>
+> loop ke baad   new daala                 [1,5]
+>                i = 1 se baaki            [1,5] [6,9]
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Insert Interval, LC-57):** break ki shart END (`intervals[i][1]`) se sochi (10-Dec).
 >
-> **Raasta:** `[[1,5]]`, new `[2,3]`, sahi `[[1,5]]`. [1,5] ka END 5 > 3, to break? Ab uske SHURU pe ungli: 1 pe shuru, new ke baad shuru hua ya new uske andar hai?
+> **Raasta:** `[[1,5]]`, new `[2,3]`, sahi `[[1,5]]`.
+>
+> - END se jaancha: 5 > 3, break ho gaya. Jawab kya bana?
+> - Ab uske SHURU pe ungli: 1. Ye new ke baad shuru hua, ya new uske andar hai?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> New uske andar hai, takraav tha, break nahi. "Baad me" = SHURU new ke end ke baad: `intervals[i][0] > newInterval[1]`.
+> - `[[2,3],[1,5]]`, galat.
+> - New uske andar hai. Takraav tha, break nahi.
+> - "Baad me" = SHURU new ke end ke baad: `intervals[i][0] > newInterval[1]`.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Insert Interval, LC-57):** left wale pe `intervals[i]` ki jagah `newInterval` push kar diya.
 >
-> **Raasta:** `[1,2] [12,16]`, new `[4,8]`. [1,2] pe ungli: wo new se pehle khatam. Abhi ans me kaun jaayega? New ko aage aur koi takra sakta?
+> **Raasta:** `[1,2] [12,16]`, new `[4,8]`. [1,2] pe ungli: wo new se pehle khatam.
+>
+> - Abhi ans me kaun jaayega?
+> - New ko aage aur koi takra sakta?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> [1,2] khud jaayega (`intervals[i]`). New abhi bada ho sakta, wo loop ke BAAD ek hi baar.
+> - [1,2] khud (`intervals[i]`).
+> - Haan, new abhi bada ho sakta. Isliye wo loop ke BAAD, ek hi baar.
 >
 > </details>
 >
-> Copy pe (Insert Interval, LC-57): `[1,2] [3,5] [6,7] [8,10] [12,16]`, new `[4,8]`. Kaun left, kaun takraaya, kis pe break? new kitna bada hua?
+> **Copy pe (Insert Interval, LC-57):** `[1,2] [3,5] [6,7] [8,10] [12,16]`, new `[4,8]`.
+>
+> - Kaun left, kaun takraaya?
+> - Kis pe break?
+> - new kitna bada hua?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Left [1,2]. Takraaye [3,5], [6,7], [8,10]. Break [12,16] pe. New [3,10].
+> ```
+> [1,2]       left          ans me gaya
+> [3,5]       takraaya      new = [3,8]
+> [6,7]       takraaya      new = [3,8]
+> [8,10]      takraaya      new = [3,10]
+> [12,16]     break
+> ```
 >
 > </details>
 
@@ -595,21 +681,30 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Meeting Rooms II, LC-253):** line sweep bol ke phir greedy (sort + count++) pe chala gaya. Teen baar (6-Sep, 11-Dec, 19-Dec).
 >
-> **Raasta:** `[1,4] [2,5] [7,9] [3,6]`. Copy pe chaaron dande kheencho, 3 aur 4 ke beech khadi line: kitne dande kate? Sawaal "kitne HATAO" hai ya "kitne kamre"?
+> **Raasta:** `[1,4] [2,5] [7,9] [3,6]`. Copy pe chaaron dande kheencho, phir 3 aur 4 ke beech khadi line.
+>
+> - Kitne dande kate?
+> - Sawaal "kitne HATAO" hai ya "kitne kamre"?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 3 kate = 3 kamre. "Kitne EK SAATH" = line sweep. "Kitne HATAO" = greedy (Non-overlapping Intervals, LC-435).
+> - 3 kate = 3 kamre.
+> - "Kitne kamre", yaani kitne EK SAATH = line sweep.
+> - "Kitne HATAO" hota to greedy (Non-overlapping Intervals, LC-435).
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Meeting Rooms II, LC-253):** khatam ka -1 `end + 1` pe likha tha.
 >
-> **Raasta:** `[1,5] [5,10]`. 5 pe ungli: ek khatam, doosri shuru. -1 ko 6 pe likha to 5 pe overlap kitna? Sach me kitne kamre chahiye?
+> **Raasta:** `[1,5] [5,10]`. 5 pe ungli: ek khatam, doosri shuru.
+>
+> - -1 ko 6 pe likha to 5 pe overlap kitna?
+> - Sach me kitne kamre chahiye?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 2 aata, chahiye 1: wahi kamra khaali ho ke mil gaya. -1 `end` pe hi.
+> - 2 aaya, galat.
+> - Sirf 1 kamra. Wahi kamra khaali ho ke mil gaya. Isliye -1 `end` pe hi.
 >
 > </details>
 >

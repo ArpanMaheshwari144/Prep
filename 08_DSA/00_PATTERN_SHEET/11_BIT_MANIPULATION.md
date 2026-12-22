@@ -36,11 +36,26 @@
 > ```
 > Single Number (LC-136)
 > int XORR = nums[0];
-> for (int i = ??; i < nums.size(); i++)
+> for (int i = 1; i < nums.size(); i++)              (nums[0] pehle se XORR me hai)
 >     XORR ^= nums[i];                               (a ^ a = 0,   a ^ 0 = a)
 > return XORR;
 > ```
-> Copy pe likh: `[4, 1, 2, 1, 2]`. Ek-ek karke XOR kar, beech me 1 aur 2 kahan gaye?
+> **Copy pe likh:** `[4, 1, 2, 1, 2]`. Ek-ek karke XOR kar.
+>
+> - Beech me 1 aur 2 kahan gaye?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> ```
+> 4 ^ 1 = 5
+> 5 ^ 2 = 7
+> 7 ^ 1 = 6        doosra 1 aaya, 1 ki jodi kat gayi
+> 6 ^ 2 = 4        doosra 2 aaya, 2 ki jodi kat gayi
+> ```
+>
+> - Jodi me kat gaye, 4 bacha.
+>
+> </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Single Number, LC-136), LOOP KA JAAL:** `XORR = nums[0]` rakha aur loop bhi `i = 0` se chalaya tha
 >
@@ -51,17 +66,28 @@
 > i = 1    0 ^ 2 = 2
 > i = 2    2 ^ 1 = 3   (GALAT)
 > ```
-> 2 to do hi baar tha, XOR me kitni baar aaya? To loop kahan se?
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Single Number, LC-136), PATTERN:** "har number do baar, ek akela" pe slow / fast bola tha
->
-> **Raasta:** array pe ungli rakh ke dekh: sab jodi me hain aur ek AKELA? Ya values 1..n hain aur ek DOHRAYA?
+> - 2 array me do hi baar tha. XOR me kitni baar aaya?
+> - Loop `i = 1` se chalta to kya aata?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - Copy wala: jodi me kat gaye, 4 bacha.
-> - LOOP: 2 teen baar aaya. `nums[0]` pehle se XORR me hai, isliye `i = 1` se.
-> - PATTERN: ek AKELA = XOR (ye sawaal). 1..n me ek DOHRAYA = slow / fast (Find the Duplicate, LC-287).
+> - Teen baar. `nums[0]` pehle se XORR me tha, loop ne use phir liya.
+> - 2 ^ 2 = 0, phir 0 ^ 1 = 1. Sahi.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Single Number, LC-136), PATTERN:** "har number do baar, ek akela" pe slow / fast bola tha
+>
+> **Raasta:** array pe ungli rakh ke dekh, dono me se kaunsa hai?
+>
+> - Sab jodi me hain aur ek AKELA?
+> - Ya values 1..n hain aur ek DOHRAYA?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Ek AKELA = XOR (ye sawaal).
+> - 1..n me ek DOHRAYA = slow / fast (Find the Duplicate, LC-287).
 >
 > </details>
 

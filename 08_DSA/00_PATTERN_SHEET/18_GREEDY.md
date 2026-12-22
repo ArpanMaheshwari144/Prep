@@ -75,21 +75,93 @@
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ cookie chhoti padi to `i++` bhi kar diya (bachche ne wait hi nahi kiya).
 >
-> **Raasta:** bhookh `[7, 8, 9, 10]`, cookie `[5, 6, 7, 8]` (sorted), sahi 2. Bachcha 7, cookie 5 chhoti. Aage cookie 7 aane wali hai: 7 wala bachcha line me khada rahe ya jaaye?
+> **Raasta:** bhookh `[7, 8, 9, 10]`, cookie `[5, 6, 7, 8]` (sorted), sahi 2.
+>
+> Bachcha 7, cookie 5 chhoti. Aage cookie 7 aane wali hai.
+>
+> - 7 wala bachcha line me khada rahe ya jaaye?
+> - Dono badhaye to kitne khush hue?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Khada rahe, sirf `j++`. Dono badhaye to koi khush nahi hua, 0 aaya.
+> - Khada rahe, sirf `j++`.
+> - Koi nahi, 0 aaya:
+>
+> ```
+> bhookh 7       cookie 5       chhoti
+> bhookh 8       cookie 6       chhoti
+> bhookh 9       cookie 7       chhoti
+> bhookh 10      cookie 8       chhoti
+> ```
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `s[j] > g[i]` likha tha, `>=` nahi.
 >
-> **Raasta:** bhookh `[1, 2, 3]`, cookie `[1, 1]`. Bhookh 1 aur cookie 1: pet bharega? `1 > 1` sach hai?
+> **Raasta:** bhookh `[1, 2, 3]`, cookie `[1, 1]`, sahi 1. Bhookh 1 aur cookie 1 pe ungli rakh.
+>
+> - Pet bharega?
+> - `1 > 1` sach hai?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Bharega, par `>` jhooth bola: 0 aaya, sahi 1. Barabar bhi chalta, `>=`.
+> - Bharega.
+> - Nahi, isliye 0 aaya. Barabar bhi chalta hai: `>=`.
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: bhookh [7, 8, 9, 10], cookie [5, 6, 7, 8]</b> (i kab khada, kab chala)</summary>
+>
+> ```
+> KADAM 1    i = 0, j = 0
+>            s[j] >= g[i]      5 >= 7 ? nahi, cookie chhoti
+>
+>               pehle                             ab
+>            bhookh    7     8     9     10    bhookh    7     8     9     10
+>                      ^                                 ^
+>                      i                                 i
+>            cookie    5     6     7     8     cookie    5     6     7     8
+>                      ^                                       ^
+>                      j                                       j
+>            i 0 pe hi KHADA, sirf j 0 se 1 pe
+>
+> KADAM 2    i = 0, j = 1
+>            s[j] >= g[i]      6 >= 7 ? nahi, cookie chhoti
+>
+>               pehle                             ab
+>            bhookh    7     8     9     10    bhookh    7     8     9     10
+>                      ^                                 ^
+>                      i                                 i
+>            cookie    5     6     7     8     cookie    5     6     7     8
+>                            ^                                       ^
+>                            j                                       j
+>            i 0 pe hi KHADA, sirf j 1 se 2 pe
+>
+> KADAM 3    i = 0, j = 2
+>            s[j] >= g[i]      7 >= 7 ? haan, khush
+>
+>               pehle                             ab
+>            bhookh    7     8     9     10    bhookh    7     8     9     10
+>                      ^                                       ^
+>                      i                                       i
+>            cookie    5     6     7     8     cookie    5     6     7     8
+>                                  ^                                       ^
+>                                  j                                       j
+>            i aur j DONO aage,  count = 1
+>
+> KADAM 4    i = 1, j = 3
+>            s[j] >= g[i]      8 >= 8 ? haan, khush
+>
+>               pehle                             ab
+>            bhookh    7     8     9     10    bhookh    7     8     9     10
+>                            ^                                       ^
+>                            i                                       i
+>            cookie    5     6     7     8     cookie    5     6     7     8
+>                                        ^
+>                                        j
+>            i aur j DONO aage,  count = 2
+>            j = 4, cookie khatam. return count = 2
+> ```
 >
 > </details>
 
@@ -230,21 +302,29 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Jump Game, LC-55):** `max(maxReach, nums[i])` likha tha, `i +` nahi.
 >
-> **Raasta:** `[2, 3, 1, 1, 4]`. Index 1 pe khade ho, 3 kadam ungli se gin: kis index pe pahunche? nums[1] akela kitna bolta?
+> **Raasta:** `[2, 3, 1, 1, 4]`. Index 1 pe khade ho, 3 kadam ungli se gin.
+>
+> - Kis index pe pahunche?
+> - nums[1] akela kitna bolta?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Index 4 pe, par nums[1] sirf 3 bolta. nums[i] = kadam, index chahiye: `i + nums[i]`.
+> - Index 4 pe.
+> - Sirf 3. nums[i] = kadam, chahiye index: `i + nums[i]` = 1 + 3 = 4.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Jump Game, LC-55):** `i > maxReach` wala check update ke BAAD / chhoot gaya (17-Aug).
 >
-> **Raasta:** `[3, 2, 1, 0, 4]`, sahi false. Index 3 tak maxReach 3. Index 4 ke 4 kadam gine to maxReach kitna? Par index 4 tak pahunche the?
+> **Raasta:** `[3, 2, 1, 0, 4]`, sahi false. Index 3 tak maxReach 3.
+>
+> - Index 4 ke 4 kadam gine to maxReach kitna?
+> - Par index 4 tak pahunche the?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 8, galat true. Pahunche hi nahi the. Pehle check, phir maxReach badhao.
+> - 4 + 4 = 8, galat true.
+> - Pahunche hi nahi the, 4 > 3. Isliye pehle check, phir maxReach badhao.
 >
 > </details>
 >
@@ -264,29 +344,97 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Jump Game II, LC-45):** `while (r < nums.size())` likha tha (20-Dec).
 >
-> **Raasta:** `[2, 3, 1, 1, 4]`, sahi 2. 2 jump ke baad r = 4. Aakhri index kya, pahunch gaye? `4 < 5` ne kya kiya?
+> **Raasta:** `[2, 3, 1, 1, 4]`, sahi 2. 2 jump ke baad r = 4.
+>
+> - Aakhri index kya hai, pahunch gaye?
+> - `4 < 5` ne kya kiya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Pahunch gaye, par ek faltu jump aur gina, 3 aaya. r INDEX hai, `r < nums.size() - 1`.
+> - Aakhri index 4, pahunch gaye.
+> - Ek faltu jump aur gina, 3 aaya. r INDEX hai, isliye `r < nums.size() - 1`.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Jump Game II, LC-45):** bus stop kahani pe Jump Game I bol diya (18-Dec).
 >
-> **Raasta:** sawaal ki AAKHRI line pe ungli: "pahunch sakte ho?" ya "sabse KAM kitni?"
+> **Raasta:** sawaal ki AAKHRI line pe ungli. Kya poocha hai?
+>
+> - "Pahunch sakte ho?"
+> - Ya "sabse KAM kitni?"
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Haan / na = Jump Game I (maxReach). "Sabse kam kitni" = ginti = II (l, r, farthest, jumps).
+> - Haan / na = Jump Game I (maxReach).
+> - "Sabse kam kitni" = ginti = Jump Game II (l, r, farthest, jumps).
 >
 > </details>
 >
-> Copy pe likh: `[2, 3, 1, 1, 4]`. Jump Game II me har round l, r kya?
+> **Copy pe likh:** `[2, 3, 1, 1, 4]`, Jump Game II.
+>
+> - Har round l, r kya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> [0,0], phir [1,2], phir [3,4]. r = 4 = aakhri index, ruko. jumps = 2.
+> ```
+> shuru        l = 0, r = 0       jumps = 0
+> round 1      l = 1, r = 2       jumps = 1
+> round 2      l = 3, r = 4       jumps = 2      r = aakhri index, ruko
+> ```
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: nums = [2, 3, 1, 1, 4]</b> (Jump Game II: l, r khade, i chala)</summary>
+>
+> ```
+> KADAM 1    range [0, 0], i = 0
+>            index    0     1     2     3     4
+>            nums     2     3     1     1     4
+>                     ^
+>                     l
+>                     r
+>                     i
+>            farthest = max(farthest, i + nums[i]) = max(0, 0 + 2) = 2
+>
+> KADAM 2    range khatam, ek chhalaang poori: jumps = 1
+>            l = r + 1 = 0 + 1 = 1
+>            r = farthest = 2
+>
+>               pehle                                 ab
+>            index    0     1     2     3     4    index    0     1     2     3     4
+>            nums     2     3     1     1     4    nums     2     3     1     1     4
+>                     ^                                           ^     ^
+>                     l                                           l     r
+>                     r
+>
+> KADAM 3    range [1, 2], i = 1
+>            index    0     1     2     3     4
+>            nums     2     3     1     1     4
+>                           ^     ^
+>                           l     r
+>                           i
+>            farthest = max(farthest, i + nums[i]) = max(0, 1 + 3) = 4
+>            l aur r KHADE, sirf i 1 se 2 pe
+>
+> KADAM 4    range [1, 2], i = 2
+>            index    0     1     2     3     4
+>            nums     2     3     1     1     4
+>                           ^     ^
+>                           l     r
+>                                 i
+>            farthest = max(farthest, i + nums[i]) = max(4, 2 + 1) = 4
+>
+> KADAM 5    range khatam, ek chhalaang poori: jumps = 2
+>            l = r + 1 = 2 + 1 = 3
+>            r = farthest = 4
+>
+>               pehle                                 ab
+>            index    0     1     2     3     4    index    0     1     2     3     4
+>            nums     2     3     1     1     4    nums     2     3     1     1     4
+>                           ^     ^                                           ^     ^
+>                           l     r                                           l     r
+>            r = 4 = aakhri index, while khatam. return jumps = 2
+> ```
 >
 > </details>
 
@@ -607,21 +755,63 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ dimaag har baar Insert Interval (kabhi line sweep) pe chala jaata.
 >
-> **Raasta:** sawaal me kaam wale shabd pe ungli: "ek naya JODO", "ek SAATH kitne", ya "kitne HATAO"?
+> **Raasta:** sawaal me kaam wale shabd pe ungli. Kaunsa likha hai?
+>
+> - "Ek naya JODO"?
+> - "Ek SAATH kitne"?
+> - "Kitne HATAO"?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> "Kitne HATAO" = ye wala, takraav pe chhota END rakho. JODO = Insert Interval. Ek SAATH kitne = Meeting Rooms II.
+> - JODO = Insert Interval.
+> - Ek SAATH kitne = Meeting Rooms II.
+> - Kitne HATAO = ye wala, takraav pe chhota END rakho.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ takraav pe aankh band karke `start` wala hi rakha, END dekha nahi.
 >
-> **Raasta:** copy pe likh: `[[1,100],[2,3],[3,4]]`. [1,100] hi rakha to kitne hate? Chhota end rakha to?
+> **Raasta:** copy pe likh: `[[1,100],[2,3],[3,4]]`, sahi 1.
+>
+> - [1,100] hi rakha to kitne hate?
+> - Chhota end rakha to kitne?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> [1,100] rakha to 2 hate. [2,3] rakha to sirf 1, [3,4] bach gaya. Jaldi khatam = aage zyada jagah.
+> - 2 hate: [2,3] aur [3,4].
+> - Sirf 1 hata: [1,100]. [2,3] rakha, to [3,4] bhi bach gaya.
+> - Jaldi khatam = aage zyada jagah.
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: [1,100] [2,3] [3,4]</b> (start kab end pe aaya)</summary>
+>
+> ```
+> KADAM 1    start = 0, end = 1
+>            start ka END <= end ka START      100 <= 2 ? nahi, takraaye
+>            count = 1                         ek hatana padega
+>            dono ke END milao                 100 > 3 ? haan, chhota wala rakho
+>            start = end = 1
+>            end++                             1 se 2
+>
+>               pehle                                   ab
+>               [1,100]   [2,3]   [3,4]   (bahar)       [1,100]   [2,3]   [3,4]   (bahar)
+>                  ^        ^                                       ^       ^
+>                start     end                                    start    end
+>
+> KADAM 2    start = 1, end = 2
+>            start ka END <= end ka START      3 <= 3 ? haan, nahi takraaye
+>            start = end = 2
+>            end++                             2 se 3
+>
+>               pehle                                   ab
+>               [1,100]   [2,3]   [3,4]   (bahar)       [1,100]   [2,3]   [3,4]   (bahar)
+>                           ^       ^                                       ^        ^
+>                         start    end                                    start     end
+>
+> KADAM 3    end = 3, array ke bahar, while khatam
+>            return count = 1
+> ```
 >
 > </details>
 
@@ -769,32 +959,101 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 > Khaas lines:
 > ```
 > Gas Station (LC-134)
-> meriGaddiKaTank += gas[i] - cost[i];
-> kyeNegativeHua += gas[i] - cost[i];                (poore chakkar ka jod)
-> if (meriGaddiKaTank < 0) {
->     meriGaddiKaTank = 0;
->     index = i + 1;                                 (agle se shuru)
+> int index = 0, meriGaddiKaTank = 0, kyeNegativeHua = 0;
+> for (int i = 0; i < n; i++) {
+>     meriGaddiKaTank += gas[i] - cost[i];
+>     kyeNegativeHua += gas[i] - cost[i];            (poore chakkar ka jod, kabhi reset nahi)
+>     if (meriGaddiKaTank < 0) {
+>         meriGaddiKaTank = 0;
+>         index = i + 1;                             (agle se shuru)
+>     }
 > }
 > return kyeNegativeHua < 0 ? -1 : index;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ tank minus hua to `index = i` rakha (fail wala hi start).
 >
-> **Raasta:** gas `[1,2,3,4,5]`, cost `[3,4,5,1,2]`. Index 2 pe tank minus hua. Wahin se dobara shuru karo: 3 - 5 = ? Chal paaye?
+> **Raasta:** gas `[1,2,3,4,5]`, cost `[3,4,5,1,2]`, sahi 3. Index 2 pe tank minus hua.
+>
+> - Wahin (index 2) se dobara shuru karo: 3 - 5 = ?
+> - Chal paaye?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> -2, wahin phir khatam. Agle se shuru: `index = i + 1` = 3, yahi jawab.
+> - 3 - 5 = -2, phir minus.
+> - Nahi, wahin phir khatam. Agle se shuru: `index = i + 1` = 3, yahi jawab.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ kul gas aur kul cost milaya hi nahi, index laut gaya (18-Aug).
 >
-> **Raasta:** gas `[2,3,4]`, cost `[3,4,3]`. Kul petrol kitna, kul kharcha kitna? Koi bhi start poora chakkar laga payega?
+> **Raasta:** gas `[2,3,4]`, cost `[3,4,3]`, sahi -1.
+>
+> - Kul petrol kitna, kul kharcha kitna?
+> - Koi bhi start poora chakkar laga payega?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 9 aur 10, kabhi nahi: -1. Isliye doosra jod `kyeNegativeHua`, jo kabhi reset nahi hota.
+> - Petrol 9, kharcha 10.
+> - Kabhi nahi, jawab -1. Isliye doosra jod `kyeNegativeHua`, jo kabhi reset nahi hota.
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: gas [1, 2, 3, 4, 5], cost [3, 4, 5, 1, 2]</b> (index kab khiska, kab khada)</summary>
+>
+> ```
+> KADAM 1    i = 0
+>            tank = 0 + 1 - 3 = -2        minus
+>            tank = 0,  index = i + 1 = 1
+>
+>               pehle                                 ab index = i + 1
+>            gas      1     2     3     4     5    gas      1     2     3     4     5
+>            cost     3     4     5     1     2    cost     3     4     5     1     2
+>                     ^                                     ^     ^
+>                     i                                     i   index
+>                   index
+>
+> KADAM 2    i = 1
+>            tank = 0 + 2 - 4 = -2        minus
+>            tank = 0,  index = i + 1 = 2
+>
+>               pehle                                 ab index = i + 1
+>            gas      1     2     3     4     5    gas      1     2     3     4     5
+>            cost     3     4     5     1     2    cost     3     4     5     1     2
+>                           ^                                     ^     ^
+>                           i                                     i   index
+>                         index
+>
+> KADAM 3    i = 2
+>            tank = 0 + 3 - 5 = -2        minus
+>            tank = 0,  index = i + 1 = 3
+>
+>               pehle                                 ab index = i + 1
+>            gas      1     2     3     4     5    gas      1     2     3     4     5
+>            cost     3     4     5     1     2    cost     3     4     5     1     2
+>                                 ^                                     ^     ^
+>                                 i                                     i   index
+>                               index
+>
+> KADAM 4    i = 3
+>            tank = 0 + 4 - 1 = 3        theek
+>            gas      1     2     3     4     5
+>            cost     3     4     5     1     2
+>                                       ^
+>                                       i
+>                                     index
+>            index 3 pe hi KHADA
+>
+> KADAM 5    i = 4
+>            tank = 3 + 5 - 2 = 6        theek
+>            gas      1     2     3     4     5
+>            cost     3     4     5     1     2
+>                                       ^     ^
+>                                     index   i
+>            index 3 pe hi KHADA
+>
+>            kyeNegativeHua (poora jod) = 0, minus nahi. return index = 3
+> ```
 >
 > </details>
 
@@ -949,21 +1208,38 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `gadde = maxFreq` likha tha.
 >
-> **Raasta:** `[A,A,A,B,B,B]`, n = 2, sahi 8. Teen A likho: `A _ _ A _ _ A`. Do A ke BEECH ke gadde gin. Aakhri A ke baad gadda chahiye?
+> **Raasta:** `[A,A,A,B,B,B]`, n = 2, sahi 8. Teen A likho: `A _ _ A _ _ A`.
+>
+> - Do A ke BEECH kitne gadde?
+> - Aakhri A ke baad gadda chahiye?
+> - `gadde = maxFreq` se kitna aaya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 2 gadde = maxFreq - 1. Aakhri A ke baad koi A nahi, gadda nahi. maxFreq se 9 aaya.
+> - 2 gadde = maxFreq - 1.
+> - Nahi, uske baad koi A hai hi nahi.
+> - 9, galat.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ idle minus me gaya, phir bhi `size + idle` lautaya.
 >
-> **Raasta:** `[A,A,B,B,C,C,D]`, n = 1. idle = 1, phir B, C, D ek-ek ghata: idle kitna? 7 kaam 7 unit se kam me ho sakte?
+> **Raasta:** `[A,A,B,B,C,C,D]`, n = 1, sahi 7. Shuru me idle = 1.
+>
+> - B, C, D ek-ek ghata: idle kitna bacha?
+> - `size + idle` kitna aaya? 7 kaam itne me ho sakte?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> -2, to 5 aaya, 7 kaam 5 unit me kabhi nahi. idle 0 ya minus: seedha `tasks.size()` = 7.
+> ```
+> shuru       idle = 1
+> B gaya      idle = 0
+> C gaya      idle = -1
+> D gaya      idle = -2
+> ```
+>
+> - 7 + (-2) = 5. 7 kaam 5 unit me kabhi nahi.
+> - Isliye idle 0 ya minus: seedha `tasks.size()` = 7.
 >
 > </details>
 
@@ -1130,11 +1406,82 @@ int leastInterval(vector<char> &tasks, int n) {
 > return ans;
 > ```
 >
-> test case: s = "ababcc", pehla tukda "abab" = 4. `j <= end` likha to j kahan ruka, aur j - i + 1 kitna aaya?
+> test case: s = "ababcc", pehla tukda "abab" = 4. `j <= end` likha to:
+>
+> - j kahan ruka?
+> - `j - i + 1` kitna aaya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> j 4 pe (end + 1), length 5, galat. `j < end` pe j theek end pe rukta: 3 - 0 + 1 = 4.
+> - 4 pe, yaani end + 1 pe.
+> - 4 - 0 + 1 = 5, galat.
+> - `j < end` pe j theek end pe rukta: 3 - 0 + 1 = 4, sahi.
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: s = "ababcc"</b> (i khada, j chala, end khisaka)</summary>
+>
+> ```
+> KADAM 1    naya tukda: i = 0, j bhi i pe
+>               a     b     a     b     c     c
+>               ^           ^
+>               i          end
+>               j
+>            end = 'a' ka aakhri index = 2
+>
+> KADAM 2    j = 0 pe 'a'
+>            end = max(2, 'a' ka aakhri 2) = 2
+>
+>               pehle                                 ab j++
+>               a     b     a     b     c     c       a     b     a     b     c     c
+>               ^           ^                         ^     ^     ^
+>               i          end                        i     j    end
+>               j
+>            i 0 pe hi KHADA, j 0 se 1 pe
+>
+> KADAM 3    j = 1 pe 'b'
+>            end = max(2, 'b' ka aakhri 3) = 3        end aage khisaka
+>
+>               pehle                                 ab j++
+>               a     b     a     b     c     c       a     b     a     b     c     c
+>               ^     ^     ^                         ^           ^     ^
+>               i     j    end                        i           j    end
+>            i 0 pe hi KHADA, j 1 se 2 pe
+>
+> KADAM 4    j = 2 pe 'a'
+>            end = max(3, 'a' ka aakhri 2) = 3
+>
+>               pehle                                 ab j++
+>               a     b     a     b     c     c       a     b     a     b     c     c
+>               ^           ^     ^                   ^                 ^
+>               i           j    end                  i                 j
+>                                                                      end
+>            i 0 pe hi KHADA, j 2 se 3 pe
+>
+>            j = end = 3, ruko.  length = j - i + 1 = 3 - 0 + 1 = 4
+>            i = j + 1 = 4
+>
+> KADAM 5    naya tukda: i = 4, j bhi i pe
+>               a     b     a     b     c     c
+>                                       ^     ^
+>                                       i    end
+>                                       j
+>            end = 'c' ka aakhri index = 5
+>
+> KADAM 6    j = 4 pe 'c'
+>            end = max(5, 'c' ka aakhri 5) = 5
+>
+>               pehle                                  ab j++
+>               a     b     a     b     c     c        a     b     a     b     c     c
+>                                       ^     ^                                ^     ^
+>                                       i    end                               i     j
+>                                       j                                           end
+>            i 4 pe hi KHADA, j 4 se 5 pe
+>
+>            j = end = 5, ruko.  length = j - i + 1 = 5 - 4 + 1 = 2
+>            i = j + 1 = 6
+>            i = 6, string khatam.  ans = [4, 2]
+> ```
 >
 > </details>
 

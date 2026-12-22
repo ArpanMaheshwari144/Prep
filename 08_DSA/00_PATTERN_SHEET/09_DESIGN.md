@@ -53,7 +53,7 @@
 > Design HashMap (LC-706)
 >     put:     dabba khaali  ->  buckets[index] = node;   count++;
 >              warna chain pe chalo:
->                  key mili      ->  curr->value = val;   ??         (JAAL 1)
+>                  key mili      ->  curr->value = val;   return;    (turant, JAAL 1)
 >                  aakhri node   ->  curr->next = node;   count++;   (naya peeche jodo)
 >
 >     get:     chain pe chalo, key mili  ->  return curr->value;   warna -1
@@ -64,10 +64,13 @@
 >                  else
 >                      buckets[index] = curr->next;  (chain ka PEHLA hatao)
 >                  count--;
+>              har kadam ke ant me:
+>                  prev = curr;                      (JAAL 2)
+>                  curr = curr->next;
 >
 >
 > Design HashSet (LC-705)                            <- upar wala HashMap, bas VALUE nahi (count ka naam sz)
->     add:       key mili  ->  badalne ko value hi nahi, bas JAAL 1 wali line
+>     add:       key mili  ->  badalne ko value hi nahi, seedha return;
 >     contains:  get jaisa, bas true / false
 >     remove:    bilkul same
 > ```
@@ -76,32 +79,48 @@
 >
 > test case: put("a",1)  put("b",2)  put("a",5)   (maan lo dono ek hi dabbe me)
 > ```
-> a pe    key mili, value 5,  par loop aage chalta raha
-> b pe    key nahi, aage NULL   ->   naya a peeche jud gaya
-> chain:  a -> b -> a,   count 3   (GALAT, sahi a -> b, count 2)
+> a pe       key mili, value 5       par loop aage chalta raha
+> b pe       key nahi, aage NULL     naya a peeche jud gaya
+> chain      a -> b -> a             count 3   (GALAT)
+> sahi       a -> b                  count 2
 > ```
-> To value badalte hi kaunsi EK line?
+>
+> - a pe value badalte hi `return;` hota, to loop b tak jaata?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> `return;` turant. HashSet ke add me bhi key mili to seedha `return;`.
+> - Nahi, wahin khatam. Naya a judta hi nahi, count 2 hi rehta.
+> - HashSet ke add me bhi key mili to seedha `return;`.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(HashMap LC-706 + HashSet LC-705 ka remove), JAAL 2:** `prev = prev->next` likha tha
 >
-> shuru me curr = pehla node, prev = NULL.
 > ```
-> prev = prev->next   likha   ->   NULL ka next   =   CRASH
+> shuru me               curr = pehla node,  prev = NULL
+> prev = prev->next      NULL ka next = CRASH
 > ```
-> curr aage badhne se PEHLE jahan khada hai, wahi to prev banega. To kya likhoge?
 >
-> Copy pe likh: dabba 3 me `a -> b -> c`. Pehle `a` hatao, phir `b`. Dono baar kaunsi line chali, aur `buckets[3]` kahan pe aaya?
+> - curr aage badhne se PEHLE kahan khada hai?
+> - `prev = curr` likha to prev kahan aaya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - JAAL 2: `prev = curr;` phir `curr = curr->next;`
-> - Copy wala: dono baar `buckets[index] = curr->next;`, kyunki `a` hatne ke baad `b` hi chain ka PEHLA hai. `buckets[3]` pehle b pe, phir c pe.
+> - Pehle node pe.
+> - Wahin, pehle node pe. Yahi to chahiye tha.
+> - Isliye `prev = curr;` phir `curr = curr->next;`
+>
+> </details>
+>
+> **Copy pe likh:** dabba 3 me `a -> b -> c`. Pehle `a` hatao, phir `b`.
+>
+> - Dono baar kaunsi line chali?
+> - `buckets[3]` kahan pe aaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Dono baar `buckets[index] = curr->next;`. `a` hatne ke baad `b` hi chain ka PEHLA hai.
+> - Pehle b pe, phir c pe.
 >
 > </details>
 
@@ -481,23 +500,38 @@ public:
 > head <-> ... <-> tail                              (dono nakli; head ke paas = NAYA, tail ke paas = PURANA)
 >
 > constructor:        head->next = tail;   tail->prev = head;      (shuru me khaali, dono aapas me jude)
-> removeNode(node):   node ke dono padosi aapas me jodo            (do teer)
-> addFront(node):     node ko head aur uske agle ke BEECH baithao  (chaar teer)
->                     agla nxt = head->next  PEHLE pakdo, warna gum
+>
+> removeNode(node):                                  (dono padosi aapas me jodo, do teer)
+>     node->next->prev = node->prev;
+>     node->prev->next = node->next;
+>
+> addFront(node):                                    (head aur uske agle ke BEECH, chaar teer)
+>     Node *nxt = head->next;                        (PEHLE pakdo, warna gum)
+>     head->next = node;
+>     node->prev = head;
+>     node->next = nxt;
+>     nxt->prev = node;
 >
 > key hai?            mp.count(key) > 0              (mp[key] se mat poochho, khaali entry ban jaati)
 > get:   nahi mila    ->  return -1;
 >        mila         ->  removeNode(node);  addFront(node);  return node->val;
-> put:   mila         ->  node->val = value;   ??                       (JAAL 1)
->        nahi mila    ->  bhara (mp.size() == cap) to PEHLE tail->prev hatao:
->                             removeNode(us node ko);   mp.erase(??);   (JAAL 2)
+> put:   mila         ->  node->val = value;
+>                         removeNode(node);  addFront(node);            (DONO, JAAL 1)
+>        nahi mila    ->  bhara (mp.size() == cap) to PEHLE sabse purana hatao:
+>                             Node *toBeRemoved = tail->prev;
+>                             removeNode(toBeRemoved);
+>                             mp.erase(toBeRemoved->key);               (KEY se, JAAL 2)
 >                         phir  addFront(newNode);   mp[key] = newNode;
 > ```
-> Copy pe likh: head <-> 1 <-> 2 <-> tail. Ab 3 aaya, cap = 2. Kaun gaya, aur 3 kahan baitha?
+> **Copy pe likh:** head <-> 1 <-> 2 <-> tail. Ab 3 aaya, cap = 2.
+>
+> - Kaun gaya?
+> - 3 kahan baitha?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 2 gaya (tail ke paas = sabse purana). 3 head ke theek baad: head <-> 3 <-> 1 <-> tail
+> - 2 gaya. Tail ke paas = sabse purana.
+> - Head ke theek baad: head <-> 3 <-> 1 <-> tail
 >
 > </details>
 >
@@ -505,15 +539,21 @@ public:
 >
 > test case: cap = 2:  put(1,1)  put(2,2)  put(1,10)  put(3,3)  get(1)   (sahi 10)
 > ```
-> put(1,10) pe sirf addFront(1) kiya    ->   1 aage aa gaya, par tail->prev abhi bhi 1 hi hai
-> put(3,3)  bhara, tail->prev nikaalo   ->   1 hi nikal gaya
-> get(1) = -1   (GALAT)
+> put(1,10)     sirf addFront(1) kiya
+>               1 aage aa gaya, par tail->prev abhi bhi 1 hi hai
+> put(3,3)      cache bhara, tail->prev nikaalo
+>               1 hi nikal gaya
+> get(1)        -1   (GALAT)
 > ```
-> To addFront se pehle kya?
+>
+> - put(1,10) pe pehle `removeNode(1)` hota, to tail->prev kaun banta?
+> - Phir put(3,3) pe kaun nikalta, aur get(1) kya deta?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Pehle purani jagah se nikaalo: `removeNode(node); addFront(node);` DONO, get jaisa.
+> - 2 banta, kyunki 1 aage chala gaya.
+> - 2 nikalta, get(1) = 10. Sahi.
+> - Isliye `removeNode(node); addFront(node);` DONO, get jaisa.
 >
 > </details>
 >
@@ -521,15 +561,59 @@ public:
 >
 > test case: cap = 2:  put(1,100)  put(2,200)  get(1)  put(3,300)  get(2)   (sahi -1)
 > ```
-> nikalne wala node:   | key 2 | val 200 |
-> mp.erase(200)  ->  map me 200 naam ki key hai hi nahi, 2 wahin padi reh gayi
-> get(2) = 200   (GALAT)
+> nikalne wala node     | key 2 | val 200 |
+> mp.erase(200)         map me 200 naam ki key hai hi nahi
+>                       2 wahin padi reh gayi
+> get(2)                200   (GALAT)
 > ```
-> To erase me node ka kya doge?
+>
+> - Map kisse dhoondhta hai, key se ya val se?
+> - `mp.erase(2)` hota to get(2) kya deta?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Uski KEY: `mp.erase(toBeRemoved->key);`
+> - Key se.
+> - -1, sahi. Isliye node ki KEY do: `mp.erase(toBeRemoved->key);`
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: head <-> 1 <-> 2 <-> tail, ab put 3, cap = 2</b> (kaunsa teer kab juda)</summary>
+>
+> ```
+> KADAM 1    cache bhara (size 2 = cap 2), sabse purana pakdo
+>            toBeRemoved = tail->prev = 2
+>               head <-> 1 <-> 2 <-> tail
+>                              ^
+>                         toBeRemoved
+>
+> KADAM 2    removeNode(2): do teer
+>            node->next->prev = node->prev      tail ka prev ab 1
+>            node->prev->next = node->next      1 ka next ab tail
+>               head <-> 1 <-> tail
+>            mp.erase(2)      KEY se
+>
+> KADAM 3    addFront(3): pehle nxt pakdo
+>            nxt = head->next = 1
+>               head <-> 1 <-> tail
+>                        ^
+>                       nxt
+>
+> KADAM 4    head aur 3 aapas me
+>            head->next = node      head ka next ab 3
+>            node->prev = head      3 ka prev ab head
+>               head <-> 3     1 <-> tail
+>                        ^     ^
+>                       node  nxt
+>            head ab 1 ko nahi jaanta. 1 gum nahi hua, kyunki nxt ne pakad rakha hai
+>
+> KADAM 5    3 aur 1 aapas me
+>            node->next = nxt       3 ka next ab 1
+>            nxt->prev = node       1 ka prev ab 3
+>               head <-> 3 <-> 1 <-> tail
+>                        ^     ^
+>                       node  nxt
+>            mp[3] = node
+> ```
 >
 > </details>
 >
