@@ -95,16 +95,9 @@
 >                    Letter Combinations: loop digit ke AKSHARON (a b c) pe,
 >                    agli call = agla DIGIT. i akshar ka number hai, digit ka nahi.
 >                    Subsets (lo / mat lo): loop hi nahi, har call ek index ka faisla
-> solve(index)       loop NAHI, lo / mat lo wala roop, aur number DOBARA le sakte
->                    Combination Sum I: liya -> index wahin (phir se le lo), chhoda -> index + 1
->                    THAALI: roti li to roti ke saamne hi khade, ek aur le sakte. "bas" bola tab agli cheez
->
-> solve(i) aur solve(index) ka MATLAB ek hi: "jo uthaya, usi pe wapas khade ho jao".
->     for loop me uthaya hua number i pe hota       ->  solve(i)
->     lo / mat lo me uthaya hua number index pe     ->  solve(index)
->     adla-badli NAHI: [2, 3] for loop me 3 uthaya (i = 1) aur solve(index = 0) bheja
->                      ->  peeche 2 pe laut gaye  ->  [2, 2, 3] ke saath [3, 2, 2] bhi ban gaya
->
+> solve(index)       FOR LOOP ME KABHI NAHI. index wahin khada rehta, aage badhta hi nahi
+>                    [2, 3], target 7:  3 uthaya, solve(index) bheja -> loop phir 2 se shuru
+>                    -> [2,2,3] [2,3,2] [3,2,2], ek hi jawab teen baar
 > bina index         Permutations: loop hamesha 0 se, yaad sirf used[]
 > ```
 >
