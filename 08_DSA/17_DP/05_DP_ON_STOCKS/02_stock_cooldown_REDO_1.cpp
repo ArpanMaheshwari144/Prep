@@ -55,15 +55,12 @@ void check(vector<int> prices, int expected)
     if (got == expected && sec <= 1.0)
     {
         passed++;
-        cout << "PASS  test " << total << "
-";
+        cout << "PASS  test " << total << "\n";
     }
     else if (got == expected)
-        cout << "FAIL  test " << total << "   " << naam << "   sahi, par " << sec << " sec laga (1 se zyada)
-";
+        cout << "FAIL  test " << total << "   " << naam << "   sahi, par " << sec << " sec laga (1 se zyada)\n";
     else
-        cout << "FAIL  test " << total << "   " << naam << "   got: " << got << "   expected: " << expected << "
-";
+        cout << "FAIL  test " << total << "   " << naam << "   got: " << got << "   expected: " << expected << "\n";
 }
 
 // bada test: har baar same daam banenge
@@ -94,9 +91,7 @@ int main()
     check({7, 6, 4, 3, 1}, 0);
     check({1, 3, 1, 3, 1, 3}, 4);
     check(bigInput(), 665720);
-    cout << "
-"
-         << passed << "/" << total << " PASS
-";
+    cout << "\n"
+         << passed << "/" << total << " PASS\n";
     return 0;
 }
