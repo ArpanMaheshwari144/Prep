@@ -950,7 +950,8 @@ upar FIRST & LAST / upper_bound ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 class TimeMap
 {
@@ -997,6 +998,8 @@ public:
     }
 };
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1146 Snapshot Array
 
@@ -1548,7 +1551,8 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka index, nahi -> -1
     int n = nums.size();
@@ -1575,6 +1579,8 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
     return -1;                              // har baar aadha kaata -> O(log n)
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-81 Search in Rotated Sorted Array II (dohraaye number)
 
@@ -1670,7 +1676,8 @@ upar ROTATED ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko HIGH se compare
     int low = 0, high = nums.size() - 1;
@@ -1685,6 +1692,8 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
     return nums[low];
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-154 Find Minimum in Rotated Sorted Array II
 
@@ -3944,7 +3953,8 @@ vector<int> replacements(vector<int> strength)
 }
 ```
 
-**CODE (BS, 10^5 me 0.009 sec)**
+<details><summary><b>CODE</b> (BS, 10^5 me 0.009 sec)</summary>
+
 ```cpp
 vector<int> replacements(vector<int> nums)
 {
@@ -3999,6 +4009,8 @@ vector<int> replacements(vector<int> nums)
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-658 Find K Closest Elements (sorted me paas wale) · LC-2563 Count the Number of Fair Pairs (har element pe bound)
 

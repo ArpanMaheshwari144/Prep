@@ -1739,7 +1739,8 @@ Kyun:   ek hi cell "a", word bhi "a".
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool solve(vector<vector<char>> &board, const string &word, int index, int i, int j, int m, int n,
            vector<vector<bool>> &vis) {     // vis REFERENCE (&), copy nahi
@@ -1777,6 +1778,8 @@ bool exist(vector<vector<char>> &board, string word) {
 //   me true
 // islands-DFS se FARAK: islands = fill / count. word search = mark + recurse + UN-mark + return-bubble
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-212 Word Search II · LC-1219 Path with Maximum Gold
 

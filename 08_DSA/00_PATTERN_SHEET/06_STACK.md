@@ -1674,7 +1674,8 @@ PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> nextSmaller(vector<int> &heights) {
     int n = heights.size();
@@ -1720,6 +1721,8 @@ int largestRectangleArea(vector<int> &heights) {
 }
 // [2,4]: nS default -1 hota to bar0 width = -1-(-1)-1 = -1 (galat); n=2 se width 2 -> area 4 (sahi)
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1793 Maximum Score of a Good Subarray · (LC-907 Sum of Subarray Minimums ab neeche, isi ka bhai)
 
@@ -1865,7 +1868,8 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > [!IMPORTANT]
 > **PEHCHAAN:** "HAR subarray ka min / max ka SUM" -> brute n^2 subarray. Ulta socho: har element kitne subarray ka min hai = `(i - PS) * (NS - i)`. Arpan (17-Dec): "ye to NS aur PS ka hi nikla, histogram wala". Duplicate pe ek hi taraf `>=`.
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> nextSmaller(vector<int> &heights)
 {
@@ -1925,6 +1929,8 @@ int sumSubarrayMins(vector<int> &arr)
     return sum;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2104 Sum of Subarray Ranges (min ka sum - max ka sum)
 
@@ -2048,7 +2054,8 @@ upar HISTOGRAM ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int maximalRectangle(vector<vector<int>> &matrix) {
     int row = matrix.size();
@@ -2067,6 +2074,8 @@ int maximalRectangle(vector<vector<int>> &matrix) {
     return maxi;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-221 Maximal Square · LC-1504 Count Submatrices With All Ones
 
@@ -3452,7 +3461,8 @@ Kyun:   -5 pehle 2 se (2 phata), phir 10 se (-5 phata).
 > [!IMPORTANT]
 > **PEHCHAAN:** "line me chalte, peeche wale se takraate" -> naya aaya hamesha AAKHRI bache se bhidta = stack ki chaal. Arpan (17-Dec): "`stack` class zaroori nahi, vector / deque bhi chalega, bas peeche wala; else if wali shart bhool bhi jao to copy pe example fail hote hi aa jaati."
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> asteroidCollision(vector<int> &asteroids)
 {
@@ -3492,6 +3502,8 @@ vector<int> asteroidCollision(vector<int> &asteroids)
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2751 Robot Collisions
 
@@ -3642,7 +3654,8 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 > [!IMPORTANT]
 > **PEHCHAAN:** "k digit hatao, sabse chhota number, order wahi" -> aage wala bada aur peeche chhota aaye to bada hatao = monotonic stack (badhta hua). Greedy: jitna aage ka digit chhota, utna chhota number.
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 string removeKdigits(string num, int k)
 {
@@ -3692,5 +3705,7 @@ string removeKdigits(string num, int k)
     return "0";
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-316 Remove Duplicate Letters

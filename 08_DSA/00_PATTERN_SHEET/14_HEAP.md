@@ -1083,7 +1083,8 @@ ans = 1 1 2 3 4 4 5 6
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 struct Compare {                            // ListNode* ko khud compare karna nahi aata
     bool operator()(ListNode *a, ListNode *b) {
@@ -1109,6 +1110,8 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
     return dummy->next;                     // ->next: dummy khud nakli node
 }   // heap me max k node (1 per list) -> O(N log k)
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-21 Merge Two Sorted Lists · LC-378 Kth Smallest Element in a Sorted Matrix
 
@@ -1556,7 +1559,8 @@ add 5,15,1,3
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 class MedianFinder {
 public:
@@ -1587,6 +1591,8 @@ public:
     }
 };   // 5 -> 5 · 15 -> 10 · 1 -> 5 · 3 -> farak 2, 5 minHeap me -> {3,1} {5,15} -> 4
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-480 Sliding Window Median
 
@@ -1827,7 +1833,8 @@ heap (3,b)(3,a)
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 string reorganizeString(string s) {
     string ans = "";
@@ -1862,6 +1869,8 @@ string reorganizeString(string s) {
     return ans;                             // heap khaali: saare char lag gaye
 }   // "aaabbb" -> ba, baba, bababa · "aaab" -> ab, (2,a) akela count 2 -> ""
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1054 Distant Barcodes · LC-621 Task Scheduler
 
@@ -2061,7 +2070,8 @@ ans = 1 + 2 + 3 = 6
 > **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
 > yahan niyam tay (hamesha min) + ORIGINAL padosi -> koi choice nahi -> heap se simulate
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 long long totalResponseTime(vector<int> &responseTimes) {
     int n = responseTimes.size();
@@ -2085,6 +2095,8 @@ long long totalResponseTime(vector<int> &responseTimes) {
     return ans;
 }   // O(n log n). heap se beech ka element nikaal nahi sakte -> vis[] se pop pe skip
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2593 Find Score of an Array After Marking All Elements
 

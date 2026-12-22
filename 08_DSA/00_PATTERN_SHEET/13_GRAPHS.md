@@ -346,7 +346,8 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
     unordered_map<int, vector<int>> adj;
@@ -375,6 +376,8 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
     return false;                           // queue khaali -> koi path nahi (alag group)
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-841 Keys and Rooms
 
@@ -656,7 +659,8 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 void DFS(vector<vector<char>> &grid, int i, int j, int m, int n) {
     if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == '0')   // ★ BASE ek hi if, sab || se
@@ -684,6 +688,8 @@ int numIslands(vector<vector<char>> &grid) {
     return count;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1254 Number of Closed Islands · LC-733 Flood Fill
 
@@ -787,7 +793,8 @@ upar ISLANDS ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int countComponents(int n, vector<vector<int>> &edges) {
     unordered_map<int, vector<int>> adj;
@@ -821,6 +828,8 @@ int countComponents(int n, vector<vector<int>> &edges) {
     return count;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-547 Number of Provinces
 
@@ -948,7 +957,8 @@ DRY-RUN (triangle 0-1-2):
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool BFS(vector<vector<int>> &graph, vector<int> &color, int node) {
     queue<int> q;
@@ -985,6 +995,8 @@ bool isBipartite(vector<vector<int>> &graph) {
     return true;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-886 Possible Bipartition
 
@@ -1526,7 +1538,8 @@ upar SURROUNDED REGIONS ka bhai.
 >
 > Shuru me boundary pe khade, prev = `INT_MIN`, abhi koi pichhla hai hi nahi. Maan lo [1, 2, 3], 1 pe khade: 1 ki jaanch ho gayi, vis ho gaya. Ab padosi 2 ke liye "pichhla" kaun hai? Main, yaani 1. To padosi ko MERI height deni padegi, `heights[row][col]`. `heights[newRow][newCol]` bhejoge to padosi apne aap se tulna karega, pichhla chhoot jaayega (aur `newRow` abhi bahar bhi ho sakta, bound ki jaanch to DFS ke andar hoti hai).
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<vector<int>> dirs = {{1, 0}, {-1, 0}, {0, -1}, {0, 1}};
 void DFS(vector<vector<int>> &heights, int row, int col, int prevCellVal, vector<vector<bool>> &vis)
@@ -1590,6 +1603,8 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1020 Number of Enclaves
 
@@ -1826,7 +1841,8 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; har level = 1 minute
     queue<pair<int, int>> q;
@@ -1866,6 +1882,8 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
     return mins == 0 ? mins : mins - 1;     // ★ last level extra -> -1. EDGE: koi santra hi nahi ->
 }                                           //   mins = 0 -> mins-1 = -1 galat, sahi 0
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-542 01 Matrix · LC-1162 As Far from Land as Possible
 
@@ -2078,7 +2096,8 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 > [!IMPORTANT]
 > **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
     unordered_set<string> st(begin(wordList), end(wordList));   // dict = lookup + visited dono
@@ -2108,6 +2127,8 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
     return 0;                               // endWord dict me nahi -> 0
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-433 Minimum Genetic Mutation · LC-126 Word Ladder II
 
@@ -2750,7 +2771,8 @@ VISUAL (A-B graph):
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *cloneGraph(Node *node) {
     if (!node)
@@ -2778,6 +2800,8 @@ Node *cloneGraph(Node *node) {
 }
 // DFS: recursion + same map -> map me hai? return; nahi -> clone + map -> har nbr recurse + jodo
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-138 Copy List with Random Pointer
 
@@ -3100,7 +3124,8 @@ ans = dist [0,3,1,4]
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
     unordered_map<int, vector<pair<int, int>>> adj;
@@ -3137,6 +3162,8 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
     return dist;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-743 Network Delay Time · LC-1514 Path with Maximum Probability
 
@@ -3298,7 +3325,8 @@ upar DIJKSTRA ka bhai.
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int k)
 {
@@ -3345,6 +3373,8 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
     return dist[dst] == 1e9 ? -1 : dist[dst];
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1928 Minimum Cost to Reach Destination in Time
 
