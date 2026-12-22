@@ -3771,7 +3771,8 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
 > har nums[i] pe:
 >
 > STEP 1: limit = 3 * nums[i];
->         BS dummy pe,  j = -1
+>         BS dummy pe:  low = 0, high = dummy.size() - 1, j = -1
+>         while (low <= high)                                           (< nahi: soldier 2 pe low = high = 0, wo dekha hi nahi jaata)
 >             dummy[mid] <= limit    ->  j = mid;  low = mid + 1;       (3 guna tak ka AAKHRI)
 >             warna                  ->  high = mid - 1;
 >
