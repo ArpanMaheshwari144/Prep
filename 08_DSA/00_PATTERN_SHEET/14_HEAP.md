@@ -902,8 +902,15 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 > ```
 > Merge k Sorted Lists (LC-23)
 >
-> minHeap me ListNode *,   comparator: return a->val > b->val;      (b chhota -> MIN-heap)
-> dummy = new ListNode(0),  tail = dummy                            (Merge Two Sorted Lists jaisa)
+> C++ ka SYNTAX (heap ko batao kis cheez pe tulna karni):
+> struct Compare {
+>     bool operator()(ListNode *a, ListNode *b) {
+>         return a->val > b->val;                    (b chhota -> MIN-heap)
+>     }
+> };
+> priority_queue<ListNode *, vector<ListNode *>, Compare> minHeap;
+>
+> dummy = new ListNode(0),  tail = dummy             (Merge Two Sorted Lists jaisa)
 >
 > STEP 1: har list ka head
 >         l NULL nahi      ->  minHeap.push(l);
