@@ -123,34 +123,102 @@
 > return -1;
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Binary Search, LC-704):** `while (low < high)` likha tha<br>
+> **Raasta:** nums = [5], target = 5. low = 0, high = 0. Shart me rakh ke dekh: loop ek baar bhi andar gaya? 5 dekha gaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 0 < 0 nahi, loop chala hi nahi, -1 aata (sahi 0). `while (low <= high)`: aakhri akela number bhi dekhna hai.
+>
+> </details>
+>
 > Ab har sawaal me sirf "kya badla":
 > ```
 > Search Insert Position (LC-35)                     <- upar wala, bas
 >     return -1  ki jagah  return low;               (na mila to low = baithne ki jagah)
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Search Insert Position, LC-35):** na mila to `return -1` hi chhod diya tha
 >
+> Yaad aaya? Search Insert me na mila to `low` hi kyun lautate, `high` kyun nahi?
+> test case: nums = [1, 3, 5, 6], target = 2   (sahi 1)
+> ```
+> low = 0, high = 3    mid = 1    3 > 2    ->  high = 0
+> low = 0, high = 0    mid = 0    1 < 2    ->  low = 1
+> low = 1, high = 0    loop khatam
+> ```
+> 2 ko 1 aur 3 ke beech baithna hai. Us jagah kaun khada hai, low ya high?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Search Insert Position, LC-35):** `high = nums.size()` rakha, bina -1 (20-Jun)<br>
+> **Raasta:** wahi nums, target = 7. low = high = 4 pe pahuncha, mid = 4. nums[4] kahan hai? Aakhri index gin.
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - low. low = 1 = index 1, 2 wahin baithega. high = 0 pe 1 khada hai, jo 2 se chhota hai.
+> - nums[4] array ke bahar, aakhri index 3. `high = nums.size() - 1`.
+>
+> </details>
+>
+> ```
 > Find First and Last Position of Element in Sorted Array (LC-34)               <- upar wala DO baar, mila to RUKO MAT
+>     vector<int> ans(2, -1);                (na mila to -1, -1)
 >     pehla:   mila  ->  ans[0] = mid;
 >                        high = mid - 1;     (aur LEFT dhoondho)
 >     doosra:  mila  ->  ans[1] = mid;
 >                        low = mid + 1;      (aur RIGHT dhoondho)
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(First and Last Position, LC-34) JAAL: pehla pass khatam, seedha doosra pass.** test case: nums = [5, 7, 7, 8, 8, 10], target = 8   (sahi {3, 4})
+> ```
+> pehla pass khatam       ans[0] = 3,   low = 3, high = 2
+> doosra pass             while (3 <= 2)  ->  loop chala hi nahi
+> ans = {3, -1}           (galat)
+> ```
+> Doosre pass se pehle kya karna bhool gaye?
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(First and Last Position, LC-34):** mila to low aur high DONO hila diye<br>
+> **Raasta:** wahi nums, pehla pass, mid = 4 pe 8 mila. Dono hilaye: low = 5, high = 3. Index 3 pe bhi 8 hai, wo ab kabhi dikhega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - RESET: `low = 0, high = nums.size() - 1;`
+> - Nahi, loop wahin ruk gaya, ans[0] = 4 reh gaya (sahi 3). Pehla chahiye to sirf high hilao, aakhri chahiye to sirf low.
+>
+> </details>
+>
+> ```
 > Lower / Upper Bound (C++ STL)                      <- apna code nahi, STL; neeche UNGLI KI TABLE
 >     lower_bound(v.begin(), v.end(), x) - v.begin()     pehla >= x
 >     upper_bound(v.begin(), v.end(), x) - v.begin()     pehla >  x
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Lower / Upper Bound):** "barabar aaye to hamesha lower_bound" bola (10-Dec)<br>
+> **Raasta:** [1, 3, 5, 5, 5, 8, 10] me "5 se CHHOTE YA BARABAR" kitne? Pehle haath se gin. Ungli saare 5 ke BAAD rukni chahiye ya pehle 5 pe? Kaunsa bound wahan rukta hai?
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Lower / Upper Bound):** "5 se chhote ya barabar" me upper_bound = 4 sahi nikaala, phir n se ghata diya<br>
+> **Raasta:** [1, 3, 3, 3, 6, 8], ungli index 4 (6) pe. Chhote wale ungli ke left baithe hain ya right? Left me kitne hain, gin.
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Haath se 5. Ungli saare 5 ke baad (8 pe) rukti: `upper_bound(5)` = 5. `lower_bound(5)` = 2 deta, wo sirf chhote hain.
+> - Left me, 4 number = index 4 hi. `n - index` sirf right wale (BADE) ginne ke liye.
+>
+> </details>
+>
+> ```
 > Time Based Key-Value Store (LC-981)                <- First & Last ka "aakhri", bas == ki jagah <=
+>     unordered_map<string, vector<pair<int, string>>> mp;      (key -> {timestamp, value} ki list)
+>     set:  mp[key].push_back({timestamp, value});              (waqt badhta aata, list apne aap sorted)
+>     get:  key map me nahi  ->  return "";
+>           temp = mp[key],   string ans = "";       (BS temp pe)
 >     if (temp[mid].first <= timestamp) {
 >         ans = temp[mid].second;                    (abhi tak ka sabse naya)
 >         low = mid + 1;                             (aur RIGHT dhoondho)
 >     }
 >     else
 >         high = mid - 1;
+>     return ans;                                    (loop ke baad)
 > ```
->
-> Yaad aaya? Search Insert me na mila to `low` hi kyun lautate, `high` kyun nahi?
 
 ### ▸ BINARY SEARCH (LC-704)
 
@@ -875,12 +943,32 @@ public:
 > ans = max(ans, n - up - lb);
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximum Team Size):** `lower_bound` STARTS pe aur `upper_bound` ENDS pe laga diya, 1 aaya<br>
+> **Raasta:** start = [1, 2], end = [3, 4]   (sahi 2). Ungli [1,3] pe. "Mujhse PEHLE KHATAM kaun" dekhna hai: khatam hone ka waqt kis list me likha hai? "Mere BAAD SHURU kaun": shuru ka waqt kis list me?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximum Team Size):** `upper_bound` ke jawab ko bade walon ki GINTI samjha (6-Dec)<br>
+> **Raasta:** sorted STARTS = [1, 2, 4, 6, 8], upper_bound(3). Ungli 4 pe rukti. Uska index kitna? Aur 3 se bade number haath se gin, kitne?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Khatam = ENDS me, mere start ka lower_bound. Shuru = STARTS me, mere end ka upper_bound.
+> - Index 2, par bade 3 (4, 6, 8). Bound INDEX deta: bade kitne = n - index = 5 - 2 = 3.
+>
+> </details>
+>
 > ```
 > test case (5-Dec copy wala): start = [1, 4, 2, 8, 6], end = [3, 7, 5, 10, 9]
 > sorted ENDS   = [3, 5, 7, 9, 10]
 > sorted STARTS = [1, 2, 4, 6, 8]
 > ```
 > Copy pe likh: tera 5-Dec wala [4,7] pe khada: 5 - 1 - 1 = 3. Kaun pehle khatam, kaun baad me shuru? Dono sorted list pe ungli kahan rukti?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Pehle khatam: [1,3]. ENDS me lower_bound(4) ki ungli 5 pe, index 1, yaani 1.
+> - Baad me shuru: [8,10]. STARTS me upper_bound(7) ki ungli 8 pe, index 4, yaani 5 - 4 = 1.
+>
+> </details>
 
 ### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)
 
@@ -1056,20 +1144,24 @@ int maxTeamSize(vector<int> &startTime, vector<int> &endTime)
 > Dhaancha (dono me same, tera hi code): mid pe khade ho ke dekho KAUNSA AADHA sorted hai
 > ```
 > Search in Rotated Sorted Array (LC-33)
->     if (nums[mid] == target)
->         return mid;
->     if (nums[low] <= nums[mid]) {                  (LEFT aadha sorted)
->         if (target >= nums[low] && target <= nums[mid])
->             high = mid - 1;                        (target isi sorted aadhe me)
->         else
->             low = mid + 1;
+>     low, high, mid: Binary Search (LC-704) wale hi          (LC-153 me bhi yahi)
+>     while (low <= high) {
+>         if (nums[mid] == target)
+>             return mid;
+>         if (nums[low] <= nums[mid]) {              (LEFT aadha sorted)
+>             if (target >= nums[low] && target <= nums[mid])
+>                 high = mid - 1;                    (target isi sorted aadhe me)
+>             else
+>                 low = mid + 1;
+>         }
+>         else {                                     (RIGHT aadha sorted)
+>             if (target >= nums[mid] && target <= nums[high])
+>                 low = mid + 1;
+>             else
+>                 high = mid - 1;
+>         }
 >     }
->     else {                                         (RIGHT aadha sorted)
->         if (target >= nums[mid] && target <= nums[high])
->             low = mid + 1;
->         else
->             high = mid - 1;
->     }
+>     return -1;
 >
 >
 > Find Minimum in Rotated Sorted Array (LC-153)      <- target nahi, bas min; mid ko HIGH se milao
@@ -1081,6 +1173,52 @@ int maxTeamSize(vector<int> &startTime, vector<int> &endTime)
 >     }
 >     return nums[low];
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Search in Rotated, LC-33) JAAL 1: `nums[low] < nums[mid]` likha, `<=` nahi.** test case: nums = [3, 1], target = 1   (sahi 1)
+> ```
+> low = 0, high = 1, mid = 0       nums[0] = 3, target nahi
+> nums[low] < nums[mid] ?          3 < 3  nahi    ->  RIGHT aadha sorted maan liya
+> target >= nums[mid] ?            1 >= 3  nahi   ->  high = mid - 1 = -1
+> loop khatam  ->  -1              (galat)
+> ```
+> low aur mid ek hi jagah the, left aadhe me sirf ek number. Akela number sorted hai ya nahi?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Search in Rotated, LC-33):** range ki shart ulti `nums[low] > target && nums[mid] < target` (19-Jun)<br>
+> **Raasta:** nums = [4, 5, 6, 7, 0, 1, 2], mid = 3, sorted aadha 4 5 6 7. Is aadhe ke andar ka koi number le, jaise 5. Wo 4 se bada hai ya chhota? 7 se?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Haan, akela number sorted hi hai. Isliye `<=`.
+> - 4 se bada, 7 se chhota. Dono sire bhi shaamil: `target >= nums[low] && target <= nums[mid]`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find Minimum in Rotated, LC-153):** `high = mid - 1` likha tha<br>
+> **Raasta:** nums = [3, 1, 2], mid = 1, wahan 1 khada hai. high = 0 kar diya. Ab range me kaun bacha, 1 andar hai?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find Minimum in Rotated, LC-153):** `while (low <= high)` likha tha<br>
+> **Raasta:** wahi nums, low = high = 1 pe ek round chala. mid = 1, high = mid = 1. low ya high kuch hila?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Sirf 3 bacha, 1 bahar gaya, jawab 3 aata (sahi 1). mid khud min ho sakta: `high = mid`.
+> - Kuch nahi hila, loop kabhi nahi rukta. `high = mid` ke saath `while (low < high)`.
+>
+> </details>
+>
+> **JAAL 2 (Find Minimum in Rotated, LC-153): mid ko LOW se milaya.** test case: nums = [11, 13, 15, 17]   (ghuma hi nahi, sahi 11)
+> ```
+> low = 0, high = 3, mid = 1       nums[mid] > nums[low] ?   13 > 11  haan   ->  low = 2
+> low = 2, high = 3, mid = 2       nums[mid] > nums[low] ?   15 > 15  nahi   ->  high = 2
+> return nums[2] = 15              (galat)
+> ```
+> 11 pehle hi kadam me phenk diya. Yahi pehla kadam HIGH se milaake chala, kaunsa aadha bachta hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 13 > 17 ? nahi, to high = mid = 1. Left aadha [11, 13] bacha, 11 andar hai.
+>
+> </details>
 
 ### ▸ SEARCH IN ROTATED SORTED ARRAY (LC-33)
 
@@ -1329,6 +1467,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >
 > Dhaancha (paanchon me same, tera hi code; Cows me disha ulti): JAWAB pe BS. Chal gaya to aur CHHOTA dhoondho (left).
 > ```
+> int ans = -1;
 > while (low <= high) {
 >     int mid = low + (high - low) / 2;
 >     if (solve(mid)) {                              (mid se kaam ban gaya?)
@@ -1338,6 +1477,7 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >     else
 >         low = mid + 1;
 > }
+> return ans;
 > ```
 >
 > Ab har sawaal me sirf "range" aur "solve ki chaal":
@@ -1345,34 +1485,87 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 > Koko Eating Bananas (LC-875)
 >     low = 1,   high = max(piles)                   (low 0 nahi: piles[i] / 0)
 >         max kyun: is speed pe har dher 1 ghante me khatam, isse tez bekaar
->     solve:  hours += ceil((double)piles[i] / mid);      (har dher ke GHANTE)
+>     solve:  long long hours = 0;                        (int me nahi samata)
+>             hours += ceil((double)piles[i] / mid);      (har dher ke GHANTE)
 >             return hours <= h;
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Koko Eating Bananas, LC-875):** `low = 0` rakha tha<br>
+> **Raasta:** mid 0 aa gaya, matlab speed 0. `piles[i] / mid` me kis se bhaag diya? Speed 0 pe kele kabhi khatam honge?
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Koko Eating Bananas, LC-875):** `ceil(piles[i] / mid)` likha tha, bina `(double)`<br>
+> **Raasta:** 7 kele, speed 3. Haath se 3 ghante. Int me 7 / 3 kitna? Ab ceil ko kya mila, aur wo usse upar kya karega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 0 se bhaag. Sabse kam speed 1: `low = 1`.
+> - ceil ko 2 mila, 2 hi lautaya, .33 pehle hi kat gaya (sahi 3). `(double)` bhaag se PEHLE.
+>
+> </details>
+>
+> ```
 > Capacity To Ship Packages Within D Days (LC-1011)
 >     low = max(weights),   high = sum(weights)
 >         low max kyun: sabse bhaari packet akela to chadhe
 >         high sum kyun: ek hi din me sab le jaao, isse badi ship bekaar
->     solve:  if (sum + w > mid) {                   (aaj ke ship me nahi samaaya)
+>     solve:  sum = 0,   days = kitne se?            (neeche JAAL dekh)
+>             if (sum + w > mid) {                   (aaj ke ship me nahi samaaya)
 >                 days++;
 >                 sum = 0;
 >             }
 >             sum += w;
 >             return days <= D;                      (DIN gino)
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Ship LC-1011 me `days`, Split LC-410 me `count`) JAAL: 0 se shuru kiya.** test case (Ship): weights = [3, 2, 2, 4, 1, 4], D = 3   (sahi 6)
+> ```
+> solve(5) chala, capacity 5:
+> 3             sum = 3
+> 2             sum = 5
+> 2             5 + 2 > 5   ->  days = 1,  sum = 2
+> 4             2 + 4 > 5   ->  days = 2,  sum = 4
+> 1             sum = 5
+> 4             5 + 4 > 5   ->  days = 3,  sum = 4
+> loop khatam   days 3 <= 3  ->  haan bol diya, isliye jawab 5 aaya     (galat)
 >
+> asli din      [3, 2]   [2]   [4, 1]   [4]   =  4 din
+> ```
+> Kaunsa din ginti me aaya hi nahi? To `days` kitne se shuru hoga?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Ship, LC-1011):** `low = 0` rakha, grill me `low = 1` socha<br>
+> **Raasta:** wahi weights, capacity 1. Sabse bhaari packet 4 pe ungli rakh: wo is ship pe akela bhi chadhega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Aakhri din, [4] wala: uske baad naya din khula hi nahi, isliye ++ nahi hua. `days = 1` se shuru. Split me aakhri tukda aise hi chhoot-ta, `count = 1`.
+> - Nahi chadhega. Ship kam se kam sabse bhaari packet jitni: `low = max(weights)` = 4.
+>
+> </details>
+>
+> ```
 > Split Array Largest Sum (LC-410)                   <- Ship wala hi, bas din ki jagah TUKDE
 >     low = max(nums),   high = sum(nums)
 >         low max kyun: sabse bada number akela ek tukda
 >         high sum kyun: k = 1, poora array ek hi tukda
->     solve:  sum += nums[i];
+>     solve:  sum = 0,   count = Ship ke days jaisa hi
+>             sum += nums[i];
 >             if (sum > mid) {
 >                 count++;
 >                 sum = nums[i];                     (naya tukda isi se shuru)
 >             }
 >             return count <= k;
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Split Array, LC-410):** `low = 10`, sabse CHHOTA number bol diya (19-Dec grill)<br>
+> **Raasta:** episode [10, 20, 30, 40], 2 dost. Ungli 40 wale episode pe. Use koi ek hi dost poora dekhega. To kisi ka bhi sabse bada hissa 40 se kam ho sakta?
 >
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Kabhi nahi. `low = max` = 40, `high = sum` = 100. Jawab 60.
+>
+> </details>
+>
+> ```
 > Aggressive Cows (GFG / SPOJ)                       <- ULTA: yahan SABSE BADA chahiye (min distance ko MAX)
 >     pehle sort(stalls)
 >     low = 1,   high = max(stalls)
@@ -1382,7 +1575,9 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >         low = mid + 1;
 >     }
 >     else high = mid - 1;
->     solve:  if (nums[i] - lastPos >= mid) {        (itni distance pe agli gaay)
+>     solve:  lastPos = nums[0],   count = 1         (pehli gaay pehle stall pe baith gayi)
+>             i = 1 se:
+>             if (nums[i] - lastPos >= mid) {        (itni distance pe agli gaay)
 >                 count++;
 >                 if (count == k)
 >                     return true;
@@ -1398,18 +1593,41 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 >         ans = mid;
 >         high = mid - 1;
 >     }
->     solve:  if (bloomDay[i] <= mid)                (mid din tak khil gaya)
->                 lagaataar++;
+>     solve:  sort NAHI                              (phool paas-paas hone chahiye)
+>             int consecutiveCount = 0;              (lagaataar khile phool)
+>             int bouquetsCount = 0;                 (kitne guldaste bane)
+>             if (bloomDay[i] <= mid)                (mid din tak khil gaya)
+>                 consecutiveCount++;
 >             else
->                 lagaataar = 0;                     (beech me khaali = jod toota)
->             if (lagaataar == k) {
->                 guldaste++;
->                 lagaataar = 0;
+>                 consecutiveCount = 0;              (beech me khaali = jod toota)
+>             if (consecutiveCount == k) {
+>                 bouquetsCount++;
+>                 consecutiveCount = 0;
 >             }
->             return guldaste;
+>             return bouquetsCount;
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Bouquets, LC-1482):** sort socha, aur saare khile phool gin ke 6 / 3 = 2 bola (17-Dec grill)<br>
+> **Raasta:** bloomDay = [7, 7, 7, 7, 12, 7, 7], k = 3, din 9. Copy pe likh: x x x x _ x x. Pehla guldasta 0, 1, 2 se bana. Bache 3, 5, 6: 3 aur 5 paas-paas hain kya?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Bouquets, LC-1482):** solve ko `bool` banane me atka (19-Dec)<br>
+> **Raasta:** m = 2 guldaste chahiye. Din 9 pe solve ne ek number nikaala. Use m se milana hai, to solve kya lautaye: haan / na, ya wo number?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Nahi, beech me 4 khaali. Din 9 pe sirf 1 guldasta. Khaali aaya to lagaataar ginti 0; sort kiya to paas-paas hi gaya.
+> - Number: `int solve(...)`, bahar `if (solve(mid) >= m)`. 1 >= 2 nahi, to low aage.
+>
+> </details>
+>
 > Yaad aaya? Koko me `low = 1` par Ship / Split me `low = max` kyun? Aur Cows me `high = mid - 1` ki jagah `low = mid + 1` kyun?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Koko speed 1 pe bhi kha leti, bas der lagti. Ship me sabse bhaari packet aur Split me sabse bada number akela to samaana hi chahiye.
+> - Cows me sabse BADI distance chahiye: chal gaya to aur bada try, yaani right.
+>
+> </details>
 >
 > <br>
 >
@@ -2203,6 +2421,19 @@ int minDays(vector<int> &bloomDay, int m, int k)
 > nums[mid] > nums[mid + 1]   ->  high = mid;        (UTRAAI: mid khud peak ho sakta)
 > return low;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find Peak Element, LC-162):** O(log n) dekh ke pehle sort kar diya<br>
+> **Raasta:** nums = [1, 2, 3, 1], peak 3 index 2 pe. Sort karke likh: [1, 1, 2, 3]. Ab 3 kis index pe? Sawaal value maangta ya index?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find Peak Element, LC-162):** `high = mid - 1` likha tha<br>
+> **Raasta:** nums = [1, 2, 1, 3, 5, 6, 4], low = 4, high = 6, mid = 5 pe 6 khada, right me 4 (utraai). high = 4 kar diya to 6 range me bacha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Index 3 pe chala gaya (sahi 2). Sort nahi, sirf mid ko right padosi se milao.
+> - Nahi bacha, jawab 4 aata, wahan 5 hai jo peak nahi. mid khud peak ho sakta: `high = mid`.
+>
+> </details>
 
 ### ▸ FIND PEAK ELEMENT (LC-162)
 
@@ -2341,7 +2572,37 @@ int findPeakElement(vector<int> &nums) {    // peak = dono padosi se bada; edges
 >             warna                        ->  low = mid + 1;
 > mid odd :   nums[mid] != nums[mid - 1]   ->  high = mid - 1;
 >             warna                        ->  low = mid + 1;
+>
+> loop:       while (low <= high)
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Single Element, LC-540) JAAL 1: loop ke baad kise lautaoge? `nums[low]` lauta diya tha.** test case: nums = [1, 1, 2, 3, 3, 4, 4, 8, 8]   (sahi 2)
+> ```
+> low = 0, high = 8    mid = 4    ->  high = 3
+> low = 0, high = 3    mid = 1    ->  low = 2
+> low = 2, high = 3    mid = 2    ->  low = 3
+> low = 3, high = 3    mid = 3    ->  high = 2
+> low = 3, high = 2    loop khatam
+> ```
+> nums[low] kya hai, nums[high] kya hai? Akela kaun?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> nums[3] = 3, nums[2] = 2. Akela 2, isliye `return nums[high];`. low aage nikal gaya.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Single Element, LC-540) JAAL 2: mid = 0.** test case: nums = [1]
+> ```
+> low = 0, high = 0    mid = 0    nums[mid - 1] = nums[-1]    array ke BAHAR
+> ```
+> mid 0 pe aa gaya to left me koi bacha hi nahi. Milaane se pehle kya lautaoge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> `if (mid == 0) return nums[mid];`
+>
+> </details>
 
 ### ▸ SINGLE ELEMENT IN A SORTED ARRAY (LC-540)
 
@@ -2498,7 +2759,17 @@ int singleNonDuplicate(vector<int> &nums) {
 > Search a 2D Matrix (LC-74)
 > int low = 0, high = row * col - 1;                 (poora matrix EK lambi line)
 > matrix[mid / col][mid % col]                       (line ka index -> row, col; COL se divide)
+> baaki poora loop Binary Search (LC-704) wala; mila to true, loop khatam to false
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Search a 2D Matrix, LC-74):** `matrix[mid / row][mid % row]` likha tha<br>
+> **Raasta:** 3 row, 4 col: [1, 3, 5, 7] [10, 11, 16, 20] [23, 30, 34, 60]. Lambi line me index 5 pe 11 hai, yaani (1,1). Copy pe 5 ko 3 se bhaag de, phir 4 se. Kaunsa (1,1) deta hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 4 se: 5 / 4 = 1, 5 % 4 = 1. 3 se (1,2) = 16 aata, galat. Ek row me COL jitne khaane hote hain.
+>
+> </details>
 
 ### ▸ SEARCH A 2D MATRIX (LC-74)
 
@@ -2636,15 +2907,50 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 > ```
 > Median of Two Sorted Arrays (LC-4)
 > chhote array pe BS:   if (m > n)  palat do
+> low = 0, high = m                                  (m - 1 nahi: A ke poore m bhi left me ja sakte)
 > Px = mid = A se kitne left me lo
 > Py = (m + n + 1) / 2 - Px;                         (left me kitne chahiye, baaki B se)
 >
 >           x1 | x3            A ka left | A ka right
 >           x2 | x4            B ka left | B ka right
 >
+> x1 = A[Px - 1],   x3 = A[Px]                       (Px GINTI hai, index nahi: left ka aakhri = Px - 1)
+> x2 = B[Py - 1],   x4 = B[Py]
+> khaali taraf:   left khaali = INT_MIN,   right khaali = INT_MAX
+>
 > sahi line:  x1 <= x4 && x2 <= x3                   (sirf TEDHA milaan)
 > x1 > x4  ->  high = Px - 1;   warna  low = Px + 1;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Median of Two Sorted Arrays, LC-4):** `Py = (m + n) / 2 - Px` likha tha, bina +1<br>
+> **Raasta:** A = [2, 4, 9], B = [8, 12, 19, 20], kul 7. Mila ke 2 4 8 9 12 19 20, beech wala 4th = 9. (m + n) / 2 kitna? Left me utne hi rakhe to 9 kis taraf gaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 7 / 2 = 3, left me sirf 2 4 8, 9 right me chala gaya. +1 se 8 / 2 = 4, 9 left ka aakhri ban gaya.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Median of Two Sorted Arrays, LC-4):** sahi line ke andar even / odd wala hissa fisla (17-Dec REDO_4)
+>
+> **Sahi line mil gayi, ab lautaoge kya?** test case: A = [2, 4, 9], B = [8, 10, 12]   (sahi 8.5)
+> ```
+> Px = 1, Py = 2      2      |  4  9
+>                     8  10  |  12           2 <= 12 haan,   10 <= 4 nahi   ->  low = Px + 1
+>
+> Px = 2, Py = 1      2  4   |  9
+>                     8      |  10  12       4 <= 10 haan,   8 <= 9 haan    ->  sahi line
+> ```
+> Kul 6 (even): line ke theek left wala aur theek right wala number kaun? x1 x2 x3 x4 me se kaise chunoge? (bhaag 2.0 se, 2 se .5 kat jaata)
+>
+> Kul odd hota to left me ek zyada rehta. Tab kaunsa EK number?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Even: left ka sabse BADA aur right ka sabse CHHOTA. `(max(x1, x2) + min(x3, x4)) / 2.0` = (8 + 9) / 2.0 = 8.5
+> - Odd: `max(x1, x2)`, left ka aakhri.
+>
+> </details>
 
 ### ▸ MEDIAN OF TWO SORTED ARRAYS (LC-4, Hard)
 
@@ -2889,6 +3195,19 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
 >         diff >= diff2 -> dummy[j]  warna dummy[0]   (barabar pe BADA = dummy[j])
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Strength of Soldiers):** `dummy[mid] <= limit` pe `high = mid - 1` likha tha<br>
+> **Raasta:** dummy = [2, 7, 9, 18], soldier 7, limit 21. mid = 1 pe 7 mila, chalega. Par 21 tak ka AAKHRI chahiye. 9 aur 18 kis taraf hain, left ya right?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Strength of Soldiers):** sirf `diff == diff2` pe `dummy[j]` diya, warna `dummy[0]`<br>
+> **Raasta:** wahi soldier 7. 18 se farak 11, 2 se farak 5. Sabse DOOR kaun? Tera code kise lautata?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Right me. Mila to `low = mid + 1`, tab j = 3 (18).
+> - 18 door hai, code 2 lauta deta. Teen case hain: diff bada, barabar, diff2 bada. Pehle do me `dummy[j]`: `diff >= diff2`.
+>
+> </details>
+>
 > Yaad aaya to badhiya, nahi to neeche apna brute dekh, phir copy pe `18 7 9 2` chala.
 
 ### ▸ STRENGTH OF SOLDIERS (Telstra iMocha OA, 16-Dec)
@@ -3104,6 +3423,19 @@ vector<int> replacements(vector<int> nums)
 >
 >     ant: arr[low] se k element
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find K Closest, LC-658):** window ke first ki takkar window ke ANDAR wale 4 se kar di (19-Dec REDO_1)<br>
+> **Raasta:** arr = [1, 2, 3, 4, 5], k = 4, x = 3, mid = 0. Copy pe window ka dabba bana: [1 2 3 4] 5. Window ek kadam right gayi to kaun bahar jaayega, kaun andar aayega? Takkar unhi do ki.
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find K Closest, LC-658):** i `low` se chalaya, phir bhi `arr[low + i]` push kiya (19-Dec REDO_1)<br>
+> **Raasta:** wahi arr, x = 5: low = 1, jawab 2 3 4 5. Pehla round i = 1. arr[low + i] kis index pe gaya, wahan 2 hai kya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 1 bahar jaata, 5 andar aata. Takkar `arr[mid]` aur `arr[mid + k]` ki. Yahan 2 aur 2 barabar, chhota jeeta, window wahin.
+> - Index 2, wahan 3 hai (galat). i khud low se low + k tak chal raha, to seedha `arr[i]`.
+>
+> </details>
 >
 > Yaad aaya to badhiya, nahi to copy pe `1 2 3 4 5, k = 4, x = 3` chala.
 

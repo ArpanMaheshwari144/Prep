@@ -90,6 +90,8 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >
 > Dhaancha = Next Greater Element (tera hi code). Stack me INDEX, jawab baad me apne aap milta.
 > ```
+> vector<int> ans(nums.size(), -1);        (jiska bada na mile, wo -1 hi rahe)
+> stack<int> st;
 > for (int i = 0; i < nums.size(); i++) {
 >     while (!st.empty() && nums[st.top()] < nums[i]) {
 >         int topp = st.top();
@@ -98,7 +100,21 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >     }
 >     st.push(i);
 > }
+> return ans;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element):** stack me VALUE daali, aur jawab `ans[i]` me likha (8-Apr)<br>
+> **Raasta:** nums = [4, 5, 2, 10, 8], ungli i = 1 (5) pe. Abhi kise jawab mila, 4 ko ya 5 ko? Wo jawab `ans` ke kis index pe jaayega, aur wo index stack ke paas hai?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element, Daily Temperatures LC-739):** `while` ki jagah `if` socha, ek hi pop<br>
+> **Raasta:** wahi nums, ungli i = 3 (10) pe. Stack me neeche 5, upar 2. 2 nikal gaya. Ab top pe kaun hai, aur wo bhi 10 se chhota hai kya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Jawab 4 ko mila, yaani TOP ko: `ans[topp]`, index 0. Isliye stack me INDEX rakho.
+> - 5 bhi 10 se chhota hai, use bhi nikaalo: `while`. `if` se 5 ka jawab -1 reh jaata (sahi 10).
+>
+> </details>
 >
 > Ab ZANJEER: har ek pichhle se nikalta hai, sirf "kya badla":
 > ```
@@ -108,30 +124,113 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >     -> Previous Smaller Element       Next Smaller hi, bas loop ULTA:
 >                                       for (int i = nums.size() - 1; i >= 0; i--)
 >
->     -> Next Smaller + Prev Greater    upar wale do hi: ek seedha loop, ek ulta loop
+>     -> Next Smaller + Prev Greater    do function: ek seedha loop, ek ulta loop
+>                                       Next Smaller  = upar wala hi, seedha loop
+>                                       Prev Greater  = Next Greater hi (shart wahi), bas loop ULTA
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Smaller, Previous Smaller, Next Smaller + Prev Greater):** loop ki disha ulti, NEXT ka PREV ban gaya ya PREV ka NEXT<br>
+> **Raasta:** nums = [4, 5, 2, 10, 8], ungli 5 pe. Next smaller 2 hai (right me), previous smaller 4 (left me). Jawab dene wala number 5 ke BAAD aana chahiye. Right wala baad me aaye to loop kidhar se? Left wala baad me aaye to?
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Smaller, Next Smaller + Prev Greater):** `>` ki jagah `>=` likha tha<br>
+> **Raasta:** nums = [2, 2, 2], ungli pehle 2 pe. Right me doosra 2 hai. Wo pehle 2 se CHHOTA hai ya barabar?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - NEXT: 0 se n - 1. PREV: n - 1 se 0.
+> - Barabar, chhota nahi. `>` rakho, teeno ka jawab -1. `>=` se [2, 2, -1] aata.
+>
+> </details>
+>
+> ```
 > Next Greater Element
 >     -> Daily Temperatures (LC-739)    value ki jagah DISTANCE:  ans[tp] = i - tp;
+>                                       default 0:  ans(n, 0)     (garam din na mile to 0)
 >
 >     -> Next Greater Element II        do CHAKKAR:  for (int i = 0; i < 2 * n; i++)
->        (LC-503)                       har jagah  i % n
+>        (LC-503)                       har jagah  i % n          (push me bhi)
+>                                       ans ka size n hi, 2n nahi
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Daily Temperatures, LC-739):** `ans(n, -1)` rakha tha<br>
+> **Raasta:** temps = [30, 60, 90], ungli 90 pe. Uske baad koi garam din nahi. Sawaal dobara padh: garam din na aaye to kya lautana hai?
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element II, LC-503):** loop sirf `n` tak chalaya, `i % n` kabhi ghooma hi nahi (15-Jul)<br>
+> **Raasta:** nums = [1, 2, 1], ungli aakhri 1 pe. Uska bada 2 index 1 pe baitha hai. i ko kahan tak chalna padega ki aakhri 1 ke BAAD wo 2 dobara dikhe?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element II, LC-503):** `st.push(i)` likha tha<br>
+> **Raasta:** wahi nums, i = 3. Stack me 3 daala, agle round me `nums[st.top()]` = nums[3] padha. Array me index 3 hai kya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Daily: 0. Isliye `ans(n, 0)`.
+> - Loop `2 * n` tak. i = 4 pe 4 % 3 = 1, wahan 2 dobara dikha. Sirf n tak chalao to aakhri 1 ka -1 aata (sahi 2).
+> - Index 3 hai hi nahi. Asli index daalo: `st.push(i % n)`, yaani 0.
+>
+> </details>
+>
+> ```
 > Next Smaller + Previous Smaller
->     -> Largest Rectangle in           dono me INDEX rakho, aur default:
+>     -> Largest Rectangle in           dono me INDEX rakho (ans[tp] = i;), aur default:
 >        Histogram (LC-84)                  nextSmaller ka  ans(n, n)
 >                                           prevSmaller ka  ans(n, -1)
 >                                       int width = ns[i] - ps[i] - 1;
 >                                       ans = max(ans, heights[i] * width);
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Largest Rectangle in Histogram, LC-84):** shart ulti `heights[i] > heights[top]`, next GREATER ban gaya<br>
+> **Raasta:** heights = [2, 1, 5, 6, 2, 3], ungli 5 pe. Uski height ki line right me kheench: 6 pe rukegi ya 2 pe?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 2 pe. Bada bar line ko nahi rokta, CHHOTA rokta hai. Isliye next SMALLER: `heights[st.top()] > heights[i]`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Largest Rectangle in Histogram, LC-84):** nextSmaller ka default -1 rakha tha
+>
+> Yaad aaya? Histogram me nextSmaller ka default `n` kyun, `-1` kyun nahi?
+> test case: heights = [2, 4]   (n = 2, sahi jawab 4)
+> ```
+> nextSmaller ka default -1 rakha:
+> index 0 (height 2)    ns = -1, ps = -1    width = -1 - (-1) - 1 = -1
+> index 1 (height 4)    ns = -1, ps = 0     width = -1 - 0 - 1    = -2
+> ```
+> Width minus me gayi. Right me koi chhota nahi mila, to rectangle kis index tak phailega, aur right ki deewar kahan khadi hogi?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Aakhri index 1 tak phailega, deewar uske theek baad: index 2 = n. Tab height 2 ki width 2 - (-1) - 1 = 2, area 4.
+>
+> </details>
+>
+> ```
+> Largest Rectangle in Histogram (LC-84)
 >     -> Maximal Rectangle (LC-85)      Histogram hi, har ROW zameen:
+>                                       heights(col, 0)           (size col, row nahi)
 >                                       if (matrix[i][j] == 1)
 >                                           heights[j] += 1;
 >                                       else
 >                                           heights[j] = 0;
+>                                       j loop khatam, poori row ban gayi, TAB:
 >                                       maxi = max(maxi, largestRectangleArea(heights));
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximal Rectangle, LC-85):** 0 aane pe `heights[j]` wapas 0 nahi kiya<br>
+> **Raasta:** ek column upar se neeche: 1, 1, 1, 0. Ungli aakhri row ke 0 pe, wahi zameen hai. Zameen pe 0 hai to uske upar khamba khada reh sakta?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximal Rectangle, LC-85):** `largestRectangleArea` j loop ke ANDAR bulaya<br>
+> **Raasta:** matrix = [[0, 1], [1, 0]], row 1, abhi sirf j = 0 hua. heights = [1, 1] dikh raha. Doosra 1 is row ka hai ya pichhli row ka?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Nahi, khamba toot gaya: `heights[j] = 0`.
+> - Pichhli row ka bacha hua. Usse area 2 aata (sahi 1). Pehle poori row bharo, phir function bulao.
+>
+> </details>
+>
+> ```
+> Largest Rectangle in Histogram (LC-84)
 >     -> Sum of Subarray Minimums       Histogram ke PS / NS hi. Bas width nahi, GINTI:
 >        (LC-907)                       "ye number kitne subarray ka MINIMUM hai?"
 >
@@ -147,21 +246,38 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >                                           2 kul 12 subarray ka min -> 2 * 12
 >
 >                                       sum += arr[i] * (i - ps[i]) * (ns[i] - i);
+>                                       sum aur guna long long, har baar  % M     (M = 1e9 + 7)
+> ```
 >
->                                       Jaal: [2, 2]
->                                           dono me >  ->  [2, 2] do baar gina = 8
->                                           NS me >=, PS me >  ->  sirf ek baar = 6
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Sum of Subarray Minimums, LC-907) JAAL: [2, 2].** Dono taraf strictly chhota liya tha, 8 aaya (17-Dec)
+> ```
+> dono me >  ->  [2, 2] do baar gina = 8
+> NS me >=, PS me >  ->  sirf ek baar = 6
+> ```
 >
->
+> ```
 > Online Stock Span (LC-901)            stack me {price, span} ki JODI
+>     int span = 1;                     (aaj ka din khud)
 >     while (!st.empty() && st.top().first <= price) {
 >         span += st.top().second;      (jo hataya, uska span apne me jodo)
 >         st.pop();
 >     }
 >     st.push({price, span});
+>     return span;
 > ```
 >
-> Yaad aaya? Histogram me nextSmaller ka default `n` kyun, `-1` kyun nahi? (`[2,4]` pe width nikaal ke dekh)
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Online Stock Span, LC-901):** `span = 0` se shuru kiya<br>
+> **Raasta:** daam 80, 60, 70, 60, 75. Ungli pehle din (80) pe, peeche koi nahi. Sawaal kehta "aaj ko milake". To jawab 0 ya 1?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Online Stock Span, LC-901):** pop kiya par `span += st.top().second` bhool gaya<br>
+> **Raasta:** wahi daam, ungli 75 pe. Stack me neeche se {80,1} {70,2} {60,1}. Sirf do pop honge, par span 4 chahiye. 70 ke saath likha 2 kya bata raha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Jawab 1, aaj khud bhi ek din hai: `span = 1`.
+> - 70 apne peeche wale 60 ko pehle hi nigal chuka. 75 ka span = 1 (khud) + 1 + 2 = 4.
+>
+> </details>
 >
 > Yaad aaya? Daily Temperatures me stack me temperature (value) ki jagah INDEX kyun? (`[73, 74, 75, 71, 69, 72, 76, 73]` pe soch)
 >
@@ -1885,6 +2001,19 @@ public:
 >                  top nikaalo, jodi nahi bani  ->  return false;
 > ant me       ->  return st.empty();                 (khule bache = galat)
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Parentheses, LC-20):** jodi nahi bani to `return false` likha hi nahi, true aa gaya (8-Apr)<br>
+> **Raasta:** s = "(]", ungli ] pe. Top se ( nikla. Jodi bani? Nahi bani to aage badhoge ya faisla yahin?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Parentheses, LC-20):** pop pehle kar diya, stack khaali hai ya nahi baad me dekha (8-Apr)<br>
+> **Raasta:** s = ")", ungli ) pe. Stack me kuch hai? Phir top se kya nikaaloge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Faisla yahin: `return false;`. Aage badhe to stack khaali milta aur true aa jaata.
+> - Kuch nahi hai, top chhua to crash. Pehle `if (st.empty()) return false;`, phir top.
+>
+> </details>
 
 ### ▸ VALID PARENTHESES (LC-20)
 
@@ -2038,6 +2167,19 @@ bool isValid(string s) {
 >                  open_needed++;                    (akela band, aage khula chahiye)
 > return open_needed + close_needed;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Add, LC-921):** ')' pe hamesha `close_needed--` kiya<br>
+> **Raasta:** s = "())", ungli aakhri ) pe. close_needed abhi 0 hai. Ghataya to kitna hua? Kya "minus itne bracket" jodne ka matlab banta hai?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Add, LC-921):** jodi ban gayi, phir bhi `open_needed++` ho gaya (13-Jul)<br>
+> **Raasta:** s = "(())", ungli pehle ) pe. Koi ( khula khada hai? Jodi ban gayi to naya bracket jodna padega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - -1 ho gaya, galat. 0 ho to ye ) akela hai: `open_needed++`.
+> - Nahi padega. Jodi bani to SIRF `close_needed--`, `open_needed++` sirf else me. "(())" ka jawab 0.
+>
+> </details>
 
 ### ▸ MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
 
@@ -2171,8 +2313,32 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 > Min Stack (LC-155)
 > int minVal = st.empty() ? val : min(st.top().second, val);
 > st.push({val, minVal});                            (har value ke saath us waqt ka min)
+> top()     ->  st.top().first;
 > getMin()  ->  st.top().second;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Stack, LC-155):** `top()` me min lauta diya (8-Apr, do stack wala)<br>
+> **Raasta:** push(5) push(3) push(7). Sabse upar jodi {7, 3} hai. `top()` upar wali VALUE maangta, `getMin()` sabse chhota. Jodi ka kaunsa hissa kiska?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> `top()` = first = 7, `getMin()` = second = 3.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Stack, LC-155): ek hi `min` variable kyun nahi?** test case: push(5) push(3) push(7) pop() pop() getMin()   (sahi 5)
+> ```
+> push 5, 3, 7     min = 3
+> pop  (7 gaya)    min = 3
+> pop  (3 gaya)    min = 3        stack me sirf 5 bacha, par min abhi bhi 3  (galat)
+> ```
+> 3 ke jaate hi purana 5 wapas chahiye. Jodi {val, min} me wo 5 kahan likha pada hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Neeche wali jodi {5, 5} me. 3 wali jodi gayi to wahi top ban gayi, uska second = 5.
+>
+> </details>
 
 ### ▸ MIN STACK (LC-155)
 
@@ -2311,8 +2477,33 @@ public:
 > push       ->  input.push(x);
 > pop / peek ->  if (output.empty())                 (khaali ho TABHI palto)
 >                    input ka sab  ->  output me
->                output.top();
+>                output.top();                       (pop me: pehle top bacha lo, phir output.pop())
+> empty      ->  input aur output DONO khaali
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Queue using Stacks, LC-232): khaali ho TABHI kyun?** test case: push(5) push(6) push(7) pop() push(8) pop()   (sahi pop: 5, phir 6)
+> ```
+> har pop pe palta, output khaali ho ya nahi:
+> pop()      5 6 7 palte     output (upar se)  5 6 7     ->  5 nikla
+> push(8)    input = 8       output (upar se)  6 7
+> pop()      8 bhi palta     output (upar se)  8 6 7     ->  8 nikla      (sahi 6)
+> ```
+> 8 sabse baad me aaya tha, sabse aage kaise pahunch gaya? Use palatne ka sahi waqt kab tha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Palatne se 8, 6 aur 7 ke UPAR baith gaya. Sahi waqt: jab 6 aur 7 dono nikal chuke, yaani output khaali.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Queue using Stacks, LC-232):** `pop()` me pehle `output.pop()` kiya, phir top padha<br>
+> **Raasta:** output (upar se) 5 6 7, lautana 5 hai. Pehle pop kar diya to ab upar kaun?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 6, agla wala. Pehle `int x = output.top();`, phir pop, phir x lautao.
+>
+> </details>
 
 ### ▸ IMPLEMENT QUEUE USING STACKS (LC-232, Walmart R2)
 
@@ -2440,11 +2631,16 @@ public:
 > Khaas lines:
 > ```
 > Evaluate Reverse Polish Notation (LC-150)
+> number aaya    ->  st.push(stoi(token));
+>
+> operator aaya  ->
 > int b = st.top();                                  (PEHLE b: upar wala = doosra number)
 > st.pop();
 > int a = st.top();
 > st.pop();
 > st.push(solve(a, b, token));                       (a - b, a / b: ulta hua to galat)
+>
+> ant me         ->  return st.top();
 > ```
 
 ### ▸ EVALUATE REVERSE POLISH NOTATION (LC-150)
@@ -2612,12 +2808,34 @@ int evalRPN(vector<string> &tokens) {
 > Car Fleet (LC-853)
 > sort(begin(cars), end(cars), greater<pair<int, int>>());     (manzil ke PAAS wali pehle)
 > stack<double> st;                                  ((10 - 7) / 2 = 1.5, int me 1 ban jaata)
+> double timeTaken = (double)(target - pos) / speed;           (har car akeli chale to kitna time)
 > if (st.empty() || timeTaken > st.top())
 >     st.push(timeTaken);                            (zyada time = naya fleet)
 > return st.size();
->
-> (10,2) -> 1 ghanta, push  ·  (8,4) -> 1 > 1 ? nahi = usi fleet me
 > ```
+> test case: target = 12, cars {pos, speed} sort ke baad = (10,2) (8,4) (5,1) (3,3) (0,1)
+> ```
+> (10,2)    (12 - 10) / 2 = 1     stack khaali     ->  push
+> (8,4)     (12 - 8) / 4  = 1     1 > 1 ?  nahi    ->  usi fleet me
+> (5,1)     (12 - 5) / 1  = 7     7 > 1 ?  haan    ->  push
+> (3,3)     (12 - 3) / 3  = 3     ?
+> ```
+> (3,3) tez hai, akeli 3 ghante me pahunch jaati. Par aage 7 wali chal rahi hai. Push hogi ya nahi?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 3 > 7 ? nahi, push nahi. 5 wali ko raste me pakad ke uske peeche atak gayi. Phir (0,1) ke 12 push, jawab 3.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Car Fleet, LC-853):** `stack<int>` rakha tha<br>
+> **Raasta:** target = 10, cars (7,2) (4,5)   (sahi 1). Pehli ka time 1.5, int stack me daala to kya bacha? Doosri ka 1.2: ab usse zyada lagega ya kam?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 1 bacha. 1.2 > 1 haan, galat push, jawab 2. `stack<double>` me 1.2 > 1.5 nahi, jawab 1.
+>
+> </details>
 
 ### ▸ CAR FLEET (LC-853)
 
@@ -2802,6 +3020,15 @@ st.size() = 3 fleet
 >     ant: stack se nikaalo, phir REVERSE (sort NAHI)
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Asteroid Collision, LC-735):** ant me `reverse` ki jagah `sort` likha (17-Dec)<br>
+> **Raasta:** [10, 5], koi takkar nahi. Stack se nikla 5, 10. Line me pehle kaun khada tha? sort karne se 10 aage aayega kya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 10 pehle tha. sort 5 10 hi rakhta (galat), reverse 10 5 deta. Sawaal line ka order maangta, chhota-bada nahi.
+>
+> </details>
+>
 > Last Stone jaisi feeling, par wahan koi bhi do bhaari uthate the; yahan kaun takraayega ye LINE tay karti hai.
 
 ### ▸ ASTEROID COLLISION (LC-735)
@@ -2943,8 +3170,10 @@ vector<int> asteroidCollision(vector<int> &asteroids)
 >     st.push(num[i]);
 >
 >     bacha k  ->  peeche (top) se pop          (badhte number "12345" me koi pop nahi hua tha)
+> ```
 >
->
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Remove K Digits, LC-402):** teeno jagah "0" wala hissa bhoola (18-Dec, 21-Dec REDO_1)
+> ```
 > ZERO KA JAAL 1:  loop ke baad stack hi khaali
 >     test case:  num = "9", k = 1
 >     9 pop hua  ->  k khatam, stack khaali
@@ -2967,6 +3196,14 @@ vector<int> asteroidCollision(vector<int> &asteroids)
 >     bekaar zero hatao       :  "00"  ->  "0"  ->  ""
 >     ans khaali bacha.  lautaoge kya?
 > ```
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - JAAL 1: `if (st.empty()) return "0";`
+> - JAAL 2: ans ke PEECHE se. "0020" ka aakhri 0 hatao, "002", phir reverse = "200".
+> - JAAL 3: "0". ans me kuch bacha ho tabhi reverse karke lautao.
+>
+> </details>
 >
 > Next Smaller jaisa hi pop, bas har pop ek digit hatana hai, isliye k ki had.
 

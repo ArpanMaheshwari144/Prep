@@ -69,14 +69,29 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 >     warna dono me likh do:
 >         mp1[s[i]] = t[i];
 >         mp2[t[i]] = s[i];
+>     loop khatam:  return true;
 >
 >
 > Word Pattern (LC-290)                              <- upar wala, bas
->     t[i] ki jagah  word  (stringstream ss(s);  while (ss >> word))
+>     s[i] ki jagah  pattern[i],   t[i] ki jagah  word
+>     while (ss >> word)                             (pehle: stringstream ss(s);)
+>         if (i < pattern.size())                    (word zyada ho sakte, pattern ke bahar mat padho)
+>             ... upar wali jaanch, phir i++ ...
+>     j = kitne word aaye                            (j++ kahan? neeche jaal)
 >     aakhir me:  return pattern.size() == j;        (shabd aur character barabar?)
 > ```
 >
-> **Ek hi map kyun nahi chalta?** test case: s = "ab", t = "aa"   (sahi jawab: false)
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Isomorphic Strings, LC-205):** pehle map me likh diya, phir check kiya
+>
+> **Raasta:** s = "foo", t = "bar"   (sahi jawab: false). i = 1 pe mp1[o] = a. i = 2 pe pehle likha to mp1[o] = r ho gaya, purana a mit gaya. Ab check r ko r se mila raha: takraav dikhega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Nahi dikhega, true aata (galat). Pehle check, takraav na ho tabhi dono map me likho.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Isomorphic Strings (LC-205) me ek hi map kyun nahi chalta?** test case: s = "ab", t = "aa"   (sahi jawab: false)
 > ```
 > sirf mp1 (s -> t) rakha:
 > i = 0   a -> a     mp1 me a naya            takraav nahi      mp1 = {a: a}
@@ -89,6 +104,21 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 >
 > Ek map sirf s -> t dekhta: a -> a, b -> a, koi takraav nahi dikhta. Par t ka EK hi `a` do alag (a aur b) se jud gaya, ye
 > sirf t -> s wala map pakadta. Ek map rakha to ek check kamzor, gir jaata.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal: Word Pattern (LC-290) me `j++` kahan?** test case: pattern = "abba", s = "dog cat cat dog fish"   (sahi jawab: false)
+> ```
+> j++ ko if ke andar rakha:
+> dog cat cat dog   ->   i = 4, j = 4
+> fish              ->   i < 4 nahi, if ke andar gaye hi nahi, j = 4
+> 4 == 4  ->  true   (GALAT)
+> ```
+> fish ko bhi ginna hai. To `j++` kahan?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> if ke BAHAR, while ke andar: har word pe `j++`. Tab j = 5, 4 == 5 nahi, false.
 >
 > </details>
 
@@ -338,6 +368,16 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 >     return {mp[target - nums[i]], i};
 > mp[nums[i]] = i;                                   (PHIR apna daalo)
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Two Sum, LC-1):** `mp[nums[i]] = i` check se PEHLE likha tha
+>
+> **Raasta:** nums = [3, 2, 4], target = 6   (sahi: [1, 2]). i = 0 pe 3 daal diya, phir 6 - 3 = 3 dhoondha. Jo 3 mila uska index dekh: koi doosra hai, ya khud?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Khud hi mila, [0, 0] aata (galat). Pehle partner dekho, phir apna daalo.
+>
+> </details>
 
 ### ▸ TWO SUM (LC-1)
 
@@ -442,10 +482,22 @@ vector<int> twoSum(vector<int> &nums, int target) {
 > Khaas lines:
 > ```
 > Valid Anagram (LC-242)
+> length alag              ->  return false;         (sabse pehle)
 > s ke har character pe   mp[it]++;
 > t ke har character pe   mp[it]--;
 > koi bhi it.second != 0   ->  return false;
+> sab 0                    ->  return true;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Anagram, LC-242):** `if (it.second > 1)` likha tha
+>
+> **Raasta:** s = "rat", t = "car"   (sahi jawab: false). Dono loop ke baad ginti likh: a 0, r 0, t 1, c -1. `> 1` ne inme se kaun pakda?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Koi nahi, true aata (galat). t aur c dono bache hain, isliye `it.second != 0`.
+>
+> </details>
 
 ### ▸ VALID ANAGRAM (LC-242)
 
@@ -559,10 +611,22 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 > Khaas lines:
 > ```
 > Group Anagrams (LC-49)
+> mp = {sorted shabd  ->  us group ke shabdon ki list}
 > string key = it;
 > sort(begin(key), end(key));                        ("eat", "tea" dono -> "aet")
 > mp[key].push_back(it);
+> ant me map ki har list (it.second)  ->  ans me push
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Group Anagrams, LC-49):** asli shabd ko hi sort kar diya, `key = it` copy nahi li
+>
+> **Raasta:** "eat" ko hi sort kiya to `it` khud "aet" ban gaya. Ab group me kya push hoga, aur jawab me kaunsa shabd chahiye?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> "aet" chala jaata, chahiye "eat". Pehle `string key = it;`, sort sirf `key` pe, push `it`.
+>
+> </details>
 
 ### ▸ GROUP ANAGRAMS (LC-49)
 
@@ -698,29 +762,91 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 >
 > Ab har sawaal me sirf "kya badla":
 > ```
-> Subarray Sum Equals K (LC-560)
+> Subarray Sum Equals K (LC-560)                     mp = {jod  ->  kitni baar}
 >     mp[0] = 1;                                     (shuru se hi jod k, ek baar gino)
 >     sum += nums[i];
 >     count += mp[sum - k];                          (partner = sum - k, kitni BAAR)
 >     mp[sum]++;
 >
 >
-> Longest Subarray with Sum K                        <- upar wala, bas ginti ki jagah LENGTH
+> Longest Subarray with Sum K                        <- upar wala, bas ginti ki jagah LENGTH.  mp = {jod  ->  index}
 >     mp[0] = -1;                                    (shuru se tukda: i - (-1) = i + 1)
 >     sum += nums[i];
 >     if (mp.count(sum - k))
 >         ans = max(ans, i - mp[sum - k]);
->     if (!mp.count(sum))
->         mp[sum] = i;                               (sirf PEHLA index, lamba chahiye)
+>     mp[sum] = i;                                   (har baar? jaal 1)
 >
 >
-> Count Pairs Divisible by K                         <- upar wala, bas sum ki jagah REM
+> Count Pairs Divisible by K                         <- upar wala, bas sum ki jagah REM.  mp = {rem  ->  kitni baar}
+>     long long count = 0;                           (jodi bahut ban sakti, int se bahar)
 >     int rem = ((it % k) + k) % k;                  (minus number bhi 0..k-1 me)
 >     count += mp[(k - rem) % k];                    (partner rem)
 >     mp[rem]++;
+>     mp[0] pehle se bharna hai?                     (jaal 2)
+>
+>
+> ant me:  560 aur Count Pairs  ->  return count;
+>          Longest              ->  return ans;      (count aur ans 0 se shuru)
 > ```
 >
-> Yaad aaya? Longest me `mp[sum] = i` har baar kyun nahi likhte, sirf pehli baar kyun?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Subarray Sum Equals K, LC-560):** `mp[0] = 1` nahi daala tha
+>
+> **Raasta:** nums = [1, 1, 1], k = 2   (sahi jawab: 2). i = 1 pe sum 2, partner 2 - 2 = 0. Tukda [1, 1] index 0 se shuru hai: map me 0 kahin likha hai kya?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Subarray Sum Equals K, LC-560):** partner `mp[k - sum]` likha tha (Two Sum jaisa ulta)
+>
+> **Raasta:** nums = [1, 2, 3], k = 3   (sahi jawab: 2). i = 2 pe sum 6 (index 0 se 2 tak). Shuru ki taraf se kitna jod kaat dein ki 3 bache?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 0 likha nahi tha, isliye [1, 1] chhoot gaya, jawab 1 aata (galat). Loop se pehle `mp[0] = 1`.
+> - 3 kaatna hai = 6 - 3 = `sum - k`. `k - sum` = -3 deta, wo jod kabhi bana hi nahi.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal 1: Longest Subarray with Sum K me `mp[sum] = i` har baar likha.** test case: nums = [1, -1, 5, -2, 3], k = 3   (sahi jawab: 4)
+> ```
+> shuru                                             mp[0] = -1
+> i = 0   sum 1   partner -2   nahi mila            mp[1] = 0
+> i = 1   sum 0   partner -3   nahi mila            mp[0] = 1      (-1 mit gaya)
+> i = 2   sum 5   partner 2    nahi mila            mp[5] = 2
+> i = 3   sum 3   partner 0    length 3 - 1 = 2     mp[3] = 3
+> i = 4   sum 6   partner 3    length 4 - 3 = 1     mp[6] = 4
+> jawab 2   (GALAT)
+> ```
+> Yaad aaya? Lamba chahiye to 0 ka kaunsa index rakhna tha, pehla ya naya? To `mp[sum] = i` kab likhoge?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Longest Subarray with Sum K):** length `i - mp[sum - k] + 1` likhi thi
+>
+> **Raasta:** wahi test case, i = 3, 0 ka pehla index -1. Tukda index 0 se 3 tak hai, ungli se gin: kitne number? Ab 3 - (-1) + 1 se mila.
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Pehla. `if (!mp.count(sum)) mp[sum] = i;` tab length 3 - (-1) = 4.
+> - 4 number, par `+ 1` se 5 aata (galat). Map wala index tukde me hai hi nahi, isliye seedha `i - mp[sum - k]`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal 2: Count Pairs Divisible by K me bhi `mp[0] = 1` bhar diya.** test case: nums = [1, 2, 3, 4, 5], k = 3   (sahi jawab: 4)
+> ```
+> it = 1   rem 1   partner 2   nahi mila              count = 0
+> it = 2   rem 2   partner 1   ek mila                count = 1
+> it = 3   rem 0   partner 0   mp[0] = 1 "mila"       count = 2   (3 ka saathi koi aaya hi nahi)
+> it = 4   rem 1   partner 2   ek mila                count = 3
+> it = 5   rem 2   partner 1   do mile                count = 5   (GALAT)
+> ```
+> 560 me 0 ka matlab tha "shuru se pehle ka khaali jod". Jodi me do ASLI number chahiye. To yahan mp shuru me kaisa?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Pairs Divisible by K):** partner sirf `k - rem` likha tha
+>
+> **Raasta:** nums = [3, 6], k = 3   (sahi jawab: 1). Dono ka rem 0. Partner 3 - 0 = 3: map me rem 3 naam ki key kabhi ban sakti hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - mp shuru me khaali. `mp[0]` pehle se nahi bharna.
+> - Nahi, rem sirf 0, 1, 2 hote. Isliye `(k - rem) % k`: 3 % 3 = 0, rem 0 ka partner rem 0.
+>
+> </details>
 
 ### ▸ SUBARRAY SUM EQUALS K (LC-560)
 
@@ -1164,12 +1290,29 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 > Khaas lines:
 > ```
 > Longest Consecutive Sequence (LC-128)
-> if (!st.count(num - 1))                            (sirf chain ka SHURU)
->     while (st.count(currNum + 1)) {
->         currNum++;
->         count++;
+> for (int num : st)                                 (SET pe ghoomo, nums pe nahi)
+>     if (!st.count(num - 1)) {                      (sirf chain ka SHURU)
+>         currNum = num,   count = ?                 (yahin if ke andar: har SHURU pe naye sire se)
+>         while (st.count(currNum + 1)) {
+>             currNum++;
+>             count++;
+>         }
+>         chain poori gin li, ab ans ka kya?
 >     }
+> return ans;                                        (khaali array pe 0)
 > ```
+> Yaad aaya? 100 akela hai, uski chain 1 lambi. While ek baar bhi nahi chala, to count shuru me kitna hona chahiye?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Longest Consecutive Sequence, LC-128):** har number se chain gini thi, O(n^2)
+>
+> **Raasta:** nums = [100, 4, 200, 1, 3, 2]. 1 se gina: 1, 2, 3, 4. Phir 2 se gina: 2, 3, 4, wahi dobara. 2 pe khade ho ke set me kya dekho ki pata chale ye chain ke beech ka hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - `count = 1`, SHURU wala khud chain me hai. while ke baad `ans = max(ans, count)`.
+> - 1 (yaani `num - 1`) set me hai, to 2 beech ka hai, chhodo. `num - 1` na ho tabhi chain shuru.
+>
+> </details>
 
 ### ▸ LONGEST CONSECUTIVE SEQUENCE (LC-128)
 
@@ -1307,11 +1450,29 @@ int longestConsecutive(vector<int> &nums) {
 > Khaas lines:
 > ```
 > Majority Element (LC-169)
+> candidate = nums[0], count = 1, loop i = 1 se
 > same mila   ->  count++;
 > alag mila   ->  count--;
 >                 count == 0 hua  ->  candidate = nums[i];
->                                     count = 1;
+>                                     count = ?          (neeche jaal)
+> return candidate;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal: naye candidate ka count.** test case: nums = [3, 2, 3]   (sahi jawab: 3)
+> ```
+> count 0 hi chhod diya:
+> shuru   candidate 3, count 1
+> i = 1   2 alag   count 0   ->  candidate 2, count 0
+> i = 2   3 alag   count -1  ->  0 nahi hua, candidate 2 hi raha
+> jawab 2   (GALAT)
+> ```
+> Naya candidate khud kitni baar aa chuka? To count kis se shuru?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Ek baar, isliye `count = 1`. Tab i = 2 pe 1 -> 0, candidate 3, jawab 3.
+>
+> </details>
 
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
 
@@ -1429,11 +1590,36 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 > ```
 > Find All Numbers Disappeared in an Array (LC-448)
 > pehla loop :  int index = abs(nums[i]) - 1;        (abs: pehle se minus ho sakta)
->               if (nums[index] > 0)
->                   nums[index] = -nums[index];      (value ke ghar pe nishaan)
+>               nums[index] = -nums[index];          (value ke ghar pe nishaan; har baar? neeche jaal)
 > doosra loop:  if (nums[i] > 0)
 >                   ans.push_back(i + 1);            (jis ghar pe nishaan nahi = gayab)
+> return ans;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal: ek number do baar aaya.** test case: nums = [1, 1]   (sahi jawab: [2])
+> ```
+> har baar minus lagaya:
+> i = 0   value 1   ghar index 0   1 -> -1        [-1, 1]
+> i = 1   value 1   ghar index 0   -1 -> 1        [1, 1]     (nishaan mit gaya)
+> dono ghar plus  ->  [1, 2]   (GALAT)
+> ```
+> Minus lagane se PEHLE ghar pe kya dekhoge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Ghar abhi plus hai ya nahi: `if (nums[index] > 0)` tabhi minus lagao.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find All Numbers Disappeared, LC-448):** `index = nums[i] - 1` likha tha, `abs` bina
+>
+> **Raasta:** nums = [4, 3, 2, 7, 8, 2, 3, 1]. i = 0 ne index 3 pe minus, i = 1 ne index 2 pe minus lagaya. Ab i = 2 pe value -2 padi hai: -2 - 1 = kaunsa index?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> -3, array ke bahar. Asli value 2 thi, minus to sirf nishaan hai: `abs(nums[i]) - 1`.
+>
+> </details>
 
 ### ▸ FIND ALL NUMBERS DISAPPEARED IN AN ARRAY (LC-448)
 
@@ -1729,6 +1915,21 @@ vector<string> decode(string s) {
 >                           mp[server] = 0;
 > success  ->  mp[server] = 0;                       (-- nahi, lagaataar TOOTA)
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Server Error Streak):** success pe `mp[server]--` likha tha
+>
+> **Raasta:** server a: error, error, success, error, error, error. success pe `--` se ginti 2 se 1 hui, phir do error me hi 3 ho gayi. success ke baad lagaataar error kitne aaye the tab?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Server Error Streak):** alert ke baad ginti chhod di, 0 nahi ki
+>
+> **Raasta:** "x 500 error" 6 baar   (sahi jawab: 2). Ginti 1, 2, 3 pe alert. 0 nahi ki to agla error 4 banega: 4 >= 3 pe phir alert?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Sirf 2, alert ek error pehle baj gaya. success pe seedha `mp[server] = 0`.
+> - Haan, 4, 5, 6 teeno pe alert, kul 4 (galat). Alert ke turant baad `mp[server] = 0`.
+>
+> </details>
 
 ### ▸ SERVER ERROR STREAK  (03/11)
 
@@ -1877,6 +2078,16 @@ int countAlerts(vector<string> &logs) {
 > mp[name] += stoi(marks);
 > map<string, int>                                   (sorted naam, unordered nahi)
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(CSV Marks Total):** naam nikaalne ko `ss >> name` likha tha
+>
+> **Raasta:** line "ravi,maths,40". `>>` space pe rukta hai. Is line me space kahan hai? To `name` me kya-kya aa gaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Space hai hi nahi, `name` me poori line "ravi,maths,40" aa gayi. Comma pe todne ko `getline(ss, name, ',')`.
+>
+> </details>
 
 ### ▸ CSV MARKS TOTAL  (03/13)
 

@@ -63,9 +63,22 @@
 > ```
 > Copy pe likh: tera [3, 2, 1, 5]. Kahan tak toda, kaise joda?
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Sort, GFG / LC-912):** left hissa `mergeSort(nums, l, mid - 1)` likha tha
+>
+> **Raasta:** [3, 2, 1, 5], l = 0, mid = 1. `mid - 1` se left me sirf index 0 gaya, right me index 2..3. Ungli rakh: index 1 wala 2 kis hisse me gaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Kisi me nahi gaya, isliye [1, 3, 2, 5] aaya (galat). Sahi: `mergeSort(nums, l, mid)`, mid left hisse ka hi hai, use abhi sort karna baaki hai.
+> - Toda: ek-ek number tak. Joda: [3] [2] -> [2, 3], [1] [5] -> [1, 5], phir dono -> [1, 2, 3, 5].
+>
+> </details>
+>
 > **════ AB NEECHE SIRF COUNT INVERSIONS KE LIYE (Merge Sort yahin khatam) ════**
 >
 > Ulti jodi = bada number PEHLE, chhota BAAD me. Merge karte waqt hi gin lete hain.
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Inversions, GFG):** `n1 - i` ki jagah pehle `mid - l + 1`, phir `mid - i + 1` socha tha
 >
 > **COUNT INVERSIONS: `n1 - i` kahan se aaya?** test case: nums = [1, 4, 6, 2, 5], bada merge
 > ```
@@ -74,6 +87,7 @@
 > L sorted hai     ->  4 ke AAGE wala 6 bhi 2 se bada  ->  ulti jodi (6, 2)
 > ek jhatke me 2 jodi mili:  i se L ke end tak kitne bache  =  n1 - i  =  3 - 1  =  2
 > ```
+> `mid - l + 1` = 3 = poora L, usme 1 bhi gin liya jo pehle hi nikal chuka. Aur `mid` nums ka index hai, `i` L ka index: dono ko aapas me mat ghatao.
 >
 > **COUNT INVERSIONS ka jaal: barabar number.** test case: nums = [2, 2, 2]   (sahi jawab: 0)
 > ```
@@ -83,6 +97,12 @@
 > kul 3   (GALAT)
 > ```
 > Barabar aaye to pehle kaun jaayega, L wala ya R wala?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> L wala: `if (L[i] <= R[j])`. Barabar pe else me gaye hi nahi, to ginti bhi nahi hui.
+>
+> </details>
 
 ### ▸ MERGE SORT (GFG) / SORT AN ARRAY (LC-912)
 
@@ -450,7 +470,7 @@ long long countInversions(vector<int> &nums)
 > ```
 > Copy pe likh: tera [5, 3, 1, 2, 4]. Kitne swap?
 >
-> **Jaal: `i++` kab?** test case: arr = [5, 3, 1, 2, 4]
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Cyclic Sort ka jaal: `i++` kab?** test case: arr = [5, 3, 1, 2, 4]
 > ```
 > har baar i++ kar diya (swap hua tab bhi):
 > i = 0   5 galat  ->  kursi 4 pe bheja     [4, 3, 1, 2, 5]
@@ -461,6 +481,27 @@ long long countInversions(vector<int> &nums)
 > khatam  ->  [4, 2, 3, 1, 5]   (GALAT)
 > ```
 > i = 0 pe 5 gaya to 4 aaya, use kisi ne dekha? i = 0 se kab hatna tha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Swap ke baad `i` wahin khada raho. `i++` sirf else me, jab `arr[i] == i + 1`. Is raaste [5, 3, 1, 2, 4] me kul 4 swap.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Shift phir Swap, PayPal OA):** loop me pehle shift kiya, phir gina
+>
+> **Raasta:** arr = [1, 2, 3, 4, 5] (sahi jawab: 0). Pehle shift kiya to array [2, 3, 4, 5, 1] ban gaya, 5 shift ke baad hi wapas sorted, jawab 5 aaya. Shift 0 wala array gina kab?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Shift phir Swap, PayPal OA):** `cyclicSort(vector<int> &arr)` ko asli array de diya
+>
+> **Raasta:** arr = [3, 4, 5, 1, 2] (sahi jawab: 3). Shift 0 pe gina, phir arr khol ke dekh: abhi bhi [3, 4, 5, 1, 2] hai, ya sort ho gaya? Agla shift kis array pe hoga?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Pehle gino, phir shift. Tabhi shift 0 wala jawab (0) bhi gina jaata.
+> - `&` hatao, copy do. Warna pehle round me hi arr [1, 2, 3, 4, 5] ban gaya, aage usi ko ghumate rahe, jawab 4 (galat).
+>
+> </details>
 
 ### ▸ CYCLIC SORT
 

@@ -61,19 +61,69 @@
 >
 > Remove Duplicates from Sorted Array (LC-26)        <- upar wala, bas
 >     shart :  nums[slow] != nums[fast]              (0 se nahi, slow wale se milao)
->     andar :  slow++;                               (PEHLE aage)
->              nums[slow] = nums[fast];              (PHIR likho)
->     return:  slow + 1
+>     andar :  do kaam:  nums[slow] = nums[fast]  aur  slow++      (pehle kaunsa? jaal 1)
+>     return:  kitne unique
 >
 >
 > Remove Element (LC-27)                             <- upar wala, bas
 >     shart :  nums[fast] != val
->     andar :  nums[slow] = nums[fast];              (PEHLE likho)
->              slow++;                               (PHIR aage)
->     return:  slow
+>     andar :  wahi do kaam, par order ULTA          (jaal 2)
+>     return:  kitne bache
 > ```
 >
-> Yaad aaya? Remove Dup me `slow + 1` aur Remove Element me sirf `slow` kyun? (slow kahan khada hai, dono me?)
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Move Zeroes, LC-283):** `fast = 1` se shuru kiya aur check `nums[slow] == 0` pe
+>
+> **Raasta:** nums = [0, 1, 0, 3, 12] pe [1, 0, 3, 12, 0] aaya (galat). fast = 2 pe ruk: fast ke neeche 0 hai, use aage laana tha kya? To check kis ungli ke number pe hoga?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> `nums[fast] != 0` pe check, slow aur fast dono 0 se. fast ko non-zero mile tabhi swap, phir `slow++`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal 1: Remove Duplicates (LC-26).** test case: nums = [1, 1, 2]   (sahi: [1, 2], k = 2)
+> ```
+> pehle likha, phir slow++:
+> fast = 0   1 vs 1   same, chhoda
+> fast = 1   1 vs 1   same, chhoda
+> fast = 2   1 vs 2   naya  ->  index 0 pe likha   [2, 1, 2]   slow = 1
+> pehle do = [2, 1]   (GALAT, 1 ke upar hi likh diya)
+> ```
+> slow pichhle unique pe khada hai. Naya kahan likhna tha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Pichhle unique ke AGLE cell pe: pehle `slow++`, phir `nums[slow] = nums[fast]`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal 2: Remove Element (LC-27).** test case: nums = [3, 2, 2, 3], val = 3   (sahi: [2, 2], k = 2)
+> ```
+> pehle slow++, phir likha:
+> fast = 0   3 = val   chhoda
+> fast = 1   2 rakhna  ->  slow = 1, wahan likha   [3, 2, 2, 3]
+> fast = 2   2 rakhna  ->  slow = 2, wahan likha   [3, 2, 2, 3]
+> fast = 3   3 = val   chhoda
+> pehle do = [3, 2]   (GALAT, index 0 pe 3 reh gaya)
+> ```
+> Remove Duplicates me index 0 ka pehla 1 apne aap pakka tha. Yahan index 0 ka 3 rakhna hai kya? To slow = 0 pe pehle likhoge ya pehle aage badhoge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 3 nahi rakhna, isliye slow = 0 pe hi pehla 2 jaayega: pehle `nums[slow] = nums[fast]`, phir `slow++`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Return:** Remove Duplicates me `return slow`, aur Remove Element me `return slow + 1` likha tha
+>
+> **Raasta:** upar ke dono test case sahi order se chala. Ant me slow wale cell pe ungli rakh: wahan rakha hua number hai, ya agli khaali jagah? Phir index 0 se gin, kitne rakhe.
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Remove Duplicates: slow = 1, aakhri unique 2 ke upar. Index 0 aur 1 = 2 number, isliye `slow + 1`.
+> - Remove Element: slow = 2, agli khaali jagah. Index 0 aur 1 = 2 number, isliye `slow`.
+>
+> </details>
 
 ### ▸ MOVE ZEROES (LC-283)
 
@@ -442,9 +492,11 @@ int removeElement(vector<int> &nums, int val) {
 >     if (s[left] != s[right])
 >         return isPalindrome(s, left + 1, right)    (left wala hatao)
 >             || isPalindrome(s, left, right - 1);   (right wala hatao)
+>     isPalindrome(s, left, right) = upar ka dhaancha hi, bas left / right bahar se aaye
 >
 >
 > Reverse Vowels of a String (LC-345)                <- milao nahi, ADLA-BADLI
+>     isVowel: a e i o u, aur bade A E I O U bhi
 >     while (left < right) {
 >         if (isVowel(s[left]) && isVowel(s[right])) {
 >             swap(s[left], s[right]);
@@ -456,9 +508,53 @@ int removeElement(vector<int> &nums, int val) {
 >         else
 >             right--;
 >     }
+>     return s;
 > ```
 >
-> Yaad aaya? Valid Palindrome II me galat jodi milte hi DO raaste kyun try kiye, ek kyun nahi? ("abca" pe chala ke dekh)
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Palindrome Simple):** `right = s.size()` likha tha
+>
+> **Raasta:** s = "racecar". Har character ke neeche index likh, 0 se. Kul 7 character, par aakhri 'r' ke neeche kaunsa number aaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 6. Isliye `right = s.size() - 1`; `s.size()` = 7 string ke bahar.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Palindrome, LC-125):** seedha `s[left] == s[right]` milaya, aur alag nikla to turant `return false`
+>
+> **Raasta:** s = "A man, a plan, a canal: Panama"   (sahi jawab: true). Pehli jodi 'A' aur 'a': alag maanoge? Agle kadam pe left ke neeche space hai: ye ginti me hai kya? Kaunsi ungli hilegi?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Milao `tolower` dono taraf laga ke. Space / comma (alnum nahi) pe sirf wahi ungli aage. `return false` tabhi jab dono alnum hon aur phir bhi alag.
+>
+> </details>
+>
+> **Valid Palindrome II (LC-680) me DO raaste kyun, ek kyun nahi?** test case: s = "abcca"   (sahi jawab: true)
+> ```
+> sirf right wala hataane ka raasta rakha:
+> left 0 (a)   right 4 (a)   same, dono andar
+> left 1 (b)   right 3 (c)   alag  ->  right wala c hataya
+> bacha "bc"   palindrome nahi  ->  false   (GALAT)
+> ```
+> Yaad aaya? Ab left wala b hata ke dekh: kya bacha? Pehle se pata tha kaunsa hatana hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> b hataya to "cc" bacha, palindrome, true. Pehle se pata nahi chalta kaunsa hatana hai, isliye dono raaste `||` se.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Reverse Vowels of a String, LC-345):** `isVowel` me sirf chhote a e i o u rakhe the
+>
+> **Raasta:** s = "IceCreAm"   (sahi: "AceCreIm"). Tere wale me "IceCreAm" waisa hi lauta. Har vowel ke neeche nishaan laga: kitne hue, aur `isVowel` ne unme se kitne pakde?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Vowel 4 hain: I, e, e, A. Pakde sirf 2 (e, e). Bade A E I O U bhi `isVowel` me daalo.
+>
+> </details>
 
 ### ▸ VALID PALINDROME (SIMPLE)
 
@@ -978,6 +1074,7 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 > Ab har sawaal me sirf "kya badla":
 > ```
 > Container With Most Water (LC-11)                  <- "mila" nahi hota, har baar paani gino
+>     int max_area = INT_MIN;                        (loop se pehle; ant me return max_area)
 >     int width = high - low;
 >     int area = width * min(height[low], height[high]);
 >     max_area = max(max_area, area);
@@ -1000,8 +1097,9 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 >     int low = 0, high = sqrt(c);
 >     while (low <= high) {                          (<= : 2 = 1*1 + 1*1, dono same ho sakte)
 >         long long ans = (long long)low * low + (long long)high * high;
->         ... upar wala hi (== c, < c, warna) ...
+>         ... upar wala hi (== c  ->  return true,   < c,   warna) ...
 >     }
+>     return false;
 >
 >
 > 3Sum (LC-15)                                       <- har i ke liye upar wala Two Sum II
@@ -1010,9 +1108,62 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 >         Yaad aaya? i pe sabse pehle kya check, warna jawab dohraega?
 >         int low = i + 1, high = nums.size() - 1, sum = -nums[i];
 >         ... Two Sum II ...
->         mila to: ans me daalo, phir low / high ke dohraaye number aage chhodo
+>         mila to: ans me daalo, phir low / high ke dohraaye number aage chhodo, phir? (neeche jaal)
 >     }
+>     return ans;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Container With Most Water, LC-11):** badi deewar wali ungli andar ki thi
+>
+> **Raasta:** height = [1, 8, 6, 2, 5, 4, 8, 3, 7]   (sahi jawab: 49). Pehli jodi: index 0 (deewar 1) aur index 8 (deewar 7). Badi hatate gaye to deewar 1 wahin rahi, paani hamesha 1 ki height tak, sabse bada 8 aaya. Paani kis deewar pe ruka hua hai, chhoti ya badi?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Container With Most Water, LC-11):** `max_area = area` har round, max nahi
+>
+> **Raasta:** usi array pe area line se likh: 8, 49, 18, 40, 16, 15, 4, 6. Ant me max_area me kaunsa bacha, aur chahiye kaunsa?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Chhoti deewar pe ruka hai, isliye chhoti wali ungli andar.
+> - Aakhri wala 6 bacha, chahiye 49: `max_area = max(max_area, area)`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Two Sum II, LC-167):** `return {left, right}` likha tha
+>
+> **Raasta:** numbers = [2, 7, 11, 15], target = 9   (sahi: [1, 2]). Ungli index 0 aur 1 pe hai. Sawaal ginti kahan se shuru karta hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 1 se. `return {left + 1, right + 1}`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Sum of Square Numbers, LC-633):** `while (low < high)` likha tha
+>
+> **Raasta:** c = 2   (sahi jawab: true). low = 0, high = 1: 0 + 1 = 1 chhota, low = 1. Ab low aur high dono 1 pe: ye jodi dekhni hai ya loop rukna chahiye?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Dekhni hai, 1 * 1 + 1 * 1 = 2. Isliye `low <= high`; `<` se false aata.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **3Sum (LC-15) ka jaal: dohraaye chhode, phir bhi atka.** test case: nums = [-2, 0, 0, 2, 2], i = 0, sum = 2
+> ```
+> low = 1, high = 4   0 + 2 = 2   mila        doosre 0 tak chhoda  ->  low = 2
+>                                             pehle 2 tak chhoda   ->  high = 3
+> low = 2, high = 3   0 + 2 = 2   PHIR mila   ab bagal me same koi nahi  ->  low = 2, high = 3
+> low = 2, high = 3   wahi round  ->  wahi group baar-baar, loop kabhi nahi rukta
+> ```
+> Dohraaye chhodne ke baad ungli kis pe khadi hai: naye number pe ya aakhri dohre pe? To ab kya karna baaki?
+>
+> <details><summary>Atak gaya? Khol (3Sum ke upar wale do "Yaad aaya?" bhi)</summary>
+>
+> - Aakhri dohre pe khadi hai. Isliye chhodne ke baad ek kadam aur: `low++` aur `high--`.
+> - for loop se PEHLE: `sort`.
+> - i pe sabse pehle: `if (i > 0 && nums[i] == nums[i - 1]) continue;` (`i > 0` pehle, warna i = 0 pe index -1 padhega).
+>
+> </details>
 
 ### ▸ CONTAINER WITH MOST WATER (LC-11)
 
@@ -1508,6 +1659,7 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 >
 > ```
 > Squares of a Sorted Array (LC-977)                 <- bada square EDGE pe (minus bhi bada ho sakta)
+>     vector<int> ans(nums.size());                  (naya array, size n; ant me return ans)
 >     int left = 0, right = nums.size() - 1, k = nums.size() - 1;
 >     while (left <= right) {
 >         if (nums[left] * nums[left] <= nums[right] * nums[right]) {
@@ -1537,8 +1689,47 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 >             k--;
 >         }
 >     }
->     Yaad aaya? loop khatam, par kisi ek ke number abhi BACHE ho sakte. Unka kya?
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Squares of a Sorted Array, LC-977):** `while (left < right)` likha tha
+>
+> **Raasta:** nums = [-1, 2]   (sahi: [1, 4]). 4 index 1 pe gaya, right peeche aaya. Ab left aur right dono index 0 pe: loop ruk gaya to ans[0] kisne bhara?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Kisi ne nahi. Aakhri akela number bhi likhna hai, isliye `left <= right`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Sorted Array, LC-88):** `k = m * n - 1`, ek baar `k = m - n + 1` likha tha
+>
+> **Raasta:** nums1 = [1, 2, 3, _, _, _], m = 3, n = 3. Poore nums1 ke neeche index likh. Aakhri cell kaunsa? Ab teri line se 3 * 3 - 1 = 8 aur 3 - 3 + 1 = 1 usse mila.
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Sorted Array, LC-88):** `<` aur `>` alag-alag likhe, barabar wala chhoot gaya
+>
+> **Raasta:** nums1 = [1, 2, 3, _, _, _], nums2 = [2, 5, 6]. Jab 2 vs 2 aaye: na `<` sach, na `>` sach. i aur j me se kaun hila?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Aakhri cell 5 = `m + n - 1` (dono ke number ek hi array me).
+> - Koi nahi hila, loop kabhi nahi rukta. Isliye `if (nums1[i] < nums2[j])` aur baaki sab seedha `else`.
+>
+> </details>
+>
+> **Merge Sorted Array (LC-88): loop khatam, par kisi ek ke number abhi BACHE ho sakte.** test case: nums1 = [4, 5, _, _] (m = 2), nums2 = [1, 2]
+> ```
+> 5 vs 2   bada 5  ->  index 3     [4, 5, _, 5]
+> 4 vs 2   bada 4  ->  index 2     [4, 5, 4, 5]
+> i = -1, loop khatam. nums2 ke 1, 2 abhi bache   (sahi: [1, 2, 4, 5])
+> ```
+> Yaad aaya? nums2 bacha to kya karoge? Aur nums1 bacha to (nums1 = [1, 2, 3, _, _, _], nums2 = [2, 5, 6]) kuch karna zaroori?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - nums2 bacha: `while (j >= 0)` me `nums1[k] = nums2[j]`, phir `j--`, `k--`.
+> - nums1 bacha: zaroori nahi, wo pehle se nums1 me apni jagah pe hain.
+>
+> </details>
 
 ### ▸ SQUARES OF A SORTED ARRAY (LC-977)
 
@@ -1790,14 +1981,46 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 #### ── AKELA SAWAAL (koi parivaar nahi): SORT COLORS, teen ungli (low, mid, high) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: mid chalta hai; 0 mila to low se swap (dono aage), 2 mila to high se swap (high peeche, mid wahin).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: teen ungli, padhta sirf mid hai; 0 mila to low se swap, 2 mila to high se swap.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Sort Colors (LC-75)
+> low = 0  (agla 0 yahan),   mid = 0  (padhne wali),   high = n - 1  (agla 2 yahan)
 > 0 mila  ->  low se swap,   low++  aur  mid++
 > 1 mila  ->  sirf mid++
-> 2 mila  ->  high se swap,  sirf high--          (mid WAHIN: high se aaya number abhi dekha nahi)
+> 2 mila  ->  high se swap,  high--   aur mid?    (jaal 1)
+> loop kab tak?                                   (jaal 2)
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal 1: 2 ke swap ke baad mid.** test case: nums = [1, 2, 0]
+> ```
+> 2 pe bhi mid++ kar diya:
+> mid = 0   1 mila                         mid = 1
+> mid = 1   2 mila, high se swap           [1, 0, 2]   high = 1, mid = 2
+> mid high se aage, khatam  ->  [1, 0, 2]   (GALAT)
+> ```
+> index 1 pe jo 0 aaya, use mid ne dekha tha? To 2 ke swap ke baad mid hilega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Nahi dekha, isliye mid wahin rahega: 2 pe sirf swap aur `high--`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal 2: loop ki shart.** test case: nums = [2, 0, 1]
+> ```
+> while (mid < high) likha:
+> mid = 0   2 mila, high se swap           [1, 0, 2]   high = 1
+> mid = 0   1 mila                         mid = 1
+> mid = 1, high = 1  ->  ruk gaya  ->  [1, 0, 2]   (GALAT)
+> ```
+> high wala index abhi dekha hua hai ya nahi? To shart kya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Dekha nahi, use bhi dekhna hai: `while (mid <= high)`.
+>
+> </details>
 
 ### ▸ SORT COLORS (LC-75)
 
@@ -1914,10 +2137,22 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 > Khaas lines:
 > ```
 > Sort Array By Parity (LC-905)
+> left = 0, right = n - 1, while (left < right):
 > left pe odd  AUR  right pe even   ->  swap, dono andar
 > left pe pehle se even             ->  sirf left++
 > warna (right pe pehle se odd)     ->  sirf right--
+> ant me return nums;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Sort Array By Parity, LC-905):** left even + right odd pe bhi swap kar diya tha
+>
+> **Raasta:** nums = [2, 1]. Even pehle chahiye, odd baad me. Dono pe ungli rakh: kaun galat jagah baitha hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Koi nahi, dono sahi jagah hain. Swap kiya to [1, 2] (galat). Yahan sirf `left++`.
+>
+> </details>
 
 ### ▸ SORT ARRAY BY PARITY (LC-905)
 
@@ -2038,8 +2273,34 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 > Is Subsequence (LC-392)
 > s[i] == t[j]  ->  i++  aur  j++
 > warna         ->  sirf j++
+> loop kab tak?                                      (neeche jaal)
 > return i >= s.size();                              (s poori paar = mili)
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal: loop ki shart.** test case: s = "axc", t = "ahbgdc"   (sahi jawab: false)
+> ```
+> while (i < s.size() || j < t.size()) likha:
+> 'a' mila                          i = 1, j = 1
+> 'x' kahin nahi mila, j chalta     i = 1, j = 6     (t khatam)
+> i < 3 abhi bhi sach  ->  loop chalta raha  ->  t[6], string ke bahar
+> ```
+> Dono me se EK bhi khatam ho to rukna hai. Shart kya hogi?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> `while (i < s.size() && j < t.size())`, `&&` se ek bhi khatam hote hi ruk jaata.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Is Subsequence, LC-392):** character na mile tab bhi `i++` kar diya tha
+>
+> **Raasta:** wahi s = "axc". 'x' aur 'h' alag, phir bhi i aage gaya: 'x' ko t me kisi ne dhoondha? Ant me i = 3 ho gaya, jawab true (galat).
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 'x' mila hi nahi tha, bina mile paar ho gaya. Na mile to sirf `j++`.
+>
+> </details>
 
 ### ▸ IS SUBSEQUENCE (LC-392)
 
@@ -2158,12 +2419,46 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 > Khaas lines:
 > ```
 > Trapping Rain Water (LC-42)
-> if (height[left] <= height[right]) {               (chhoti DEEWAR wali taraf faisla)
->     if (leftMax > height[left])
->         ans += leftMax - height[left];             (paani jodo)
+> left = 0, right = n - 1, leftMax = 0, rightMax = 0, ans = 0
+> while (left < right) {
+>     if (height[left] <= height[right]) {           (chhoti DEEWAR wali taraf faisla)
+>         if (leftMax > height[left])
+>             ans += leftMax - height[left];         (paani jodo)
+>         else
+>             leftMax = height[left];                (nayi unchi deewar)
+>         left++;
+>     }
 >     else
->         leftMax = height[left];                    (nayi unchi deewar)
+>         ... yahi sab right pe: rightMax, height[right], right-- ...
+> }
+> return ans;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Trapping Rain Water, LC-42):** pattern me stack / histogram bol diya tha
+>
+> **Raasta:** height = [4, 2, 0, 3, 2, 5], jawab 9. Har index ke upar paani likh: 0, 2, 4, 1, 2, 0. Sawaal in sabka JOD maang raha hai, ya sabse bada EK block?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> JOD = Trapping, two pointer + leftMax / rightMax. Sabse bada EK block = Histogram, stack.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Faisla DEEWAR pe kyun, max pe kyun nahi?** test case: height = [4, 1, 4, 1]   (sahi jawab: 3)
+> ```
+> leftMax <= rightMax pe faisla kiya:
+> left 0, right 3   max 0 aur 0   left ka 4 niptaya     leftMax = 4     left = 1
+> left 1, right 3   max 4 aur 0   right ka 1 niptaya    rightMax = 1    right = 2
+> left 1, right 2   max 4 aur 1   right ka 4 niptaya    rightMax = 4    right = 1
+> left 1, right 1   ruk gaya  ->  ans = 0   (GALAT)
+> ```
+> Dono ungli index 1 pe mili, wahi 3 paani tha, kabhi gina hi nahi. Ab deewar dekh ke chala: dono ungli kahan milti hain? Wahan paani ho sakta?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Index 2 pe milti hain, height 4, sabse unchi deewar: uske upar paani nahi. Isliye faisla `height[left] <= height[right]` pe.
+>
+> </details>
 
 ### ▸ TRAPPING RAIN WATER (LC-42)
 
@@ -2371,7 +2666,32 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 > har i pe do baar:   solve(i, i)                    (odd: ek beech, "aba")
 >                     solve(i, i + 1)                (even: do beech, "abba")
 > solve:  jab tak s[i] == s[j]  ->  i--, j++, count++     (har phailav pe ek naya palindrome)
+>         count  &  ke saath bhejo  (int &count), warna bahar wali ginti badhti hi nahi
+> ant me return count;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal: string ka edge.** test case: s = "aaa", solve(0, 0)
+> ```
+> i = 0, j = 0    a == a    count = 1    phailo  ->  i = -1, j = 1
+> i = -1          s[-1] padhne chale, string ke bahar
+> ```
+> while me `s[i] == s[j]` se PEHLE kya-kya dekhoge? (left edge ek, right edge ek)
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> `while (i >= 0 && j < s.size() && s[i] == s[j])`, dono edge pehle, character baad me.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Palindromic Substrings, LC-647):** `count++` loop ke baad ek hi baar kiya tha
+>
+> **Raasta:** "abcba", beech wale c se phailo: "c", "bcb", "abcba". Ek hi beech se kitne palindrome mile, aur loop ke baad ek `count++` ne kitne gine?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 3 mile, gina 1. Isliye `count++` while ke ANDAR, har phailav pe.
+>
+> </details>
 
 ### ▸ PALINDROMIC SUBSTRINGS (LC-647)
 

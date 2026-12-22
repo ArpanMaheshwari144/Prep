@@ -44,24 +44,71 @@
 > Dhaancha (dono me same, tera hi code): i pe khade ho, KHUD ko chhod ke left wala aur right wala. PEHLE use karo, PHIR apna jodo.
 > ```
 > Find Pivot Index (LC-724)
+>     totalSum = poore array ka jod (pehle ek loop),   leftSum = 0
 >     for (int i = 0; i < nums.size(); i++) {
 >         int rightSum = totalSum - leftSum - nums[i];
 >         if (leftSum == rightSum)                   (PEHLE milao)
 >             return i;
 >         leftSum += nums[i];                        (PHIR apna jodo)
 >     }
+>     return -1;                                     (koi index nahi mila)
 >
 >
 > Product of Array Except Self (LC-238)              <- upar wala, bas jod ki jagah GUNA, aur do patti
+>     int prod = 1;                                  (index 0 ke left me koi nahi)
 >     for (int i = 0; i < n; i++) {
 >         left[i] = prod;                            (PEHLE rakho: i ke left ka guna)
 >         prod *= nums[i];                           (PHIR apna jodo)
 >     }
->     ... yahi peeche se right[i] ...
+>     ... yahi peeche se right[i] (i = n - 1 se 0) ...
 >     ans[i] = left[i] * right[i];
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find Pivot Index, LC-724):** `leftSum += nums[i]` check se PEHLE likha tha<br>
+> **Raasta:** nums = [2, 1, -1], ungli i = 0 (2) pe. Uske left me koi hai? To check ke waqt leftSum 0 hona chahiye ya 2?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find Pivot Index, LC-724):** `rightSum = totalSum - leftSum` likha tha (25-Apr)<br>
+> **Raasta:** nums = [1, 7, 3, 6, 5, 6], ungli i = 3 (6) pe. Right me sirf 5 + 6 = 11 hai, par 28 - 11 = 17 aaya. Kaun extra gina gaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Check ke waqt leftSum = 0: pehle milao, PHIR khud ko jodo. Pehle joda to [2, 1, -1] pe -1 aata (sahi 0).
+> - Khud 6 extra gina: `totalSum - leftSum - nums[i]` = 28 - 11 - 6 = 11.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Product Except Self, LC-238) JAAL 1: order ulta.** test case: nums = [1, 2, 3, 4]   (sahi left = [1, 1, 2, 6])
+> ```
+> pehle prod *= nums[i], phir left[i] = prod:
+> i = 0   prod = 1 * 1 = 1     left[0] = 1
+> i = 1   prod = 1 * 2 = 2     left[1] = 2      (sahi 1)
+> i = 2   prod = 2 * 3 = 6     left[2] = 6      (sahi 2)
+> i = 3   prod = 6 * 4 = 24    left[3] = 24     (sahi 6)
+> ```
 > Yaad aaya? `left[i] = prod` aur `prod *= nums[i]` ki jagah badal do to `left[i]` me kya ghus jaata?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Khud `nums[i]` ghus jaata. `left[i]` me sirf left wale chahiye, isliye pehle rakho, phir apna guna karo.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Product Except Self, LC-238) JAAL 2: left pass khatam, seedha right pass.** test case wahi: nums = [1, 2, 3, 4]
+> ```
+> left pass ke baad     prod = 24
+> i = 3   right[3] = 24       (sahi 1)       prod = 24 * 4  = 96
+> i = 2   right[2] = 96       (sahi 4)       prod = 96 * 3  = 288
+> i = 1   right[1] = 288      (sahi 12)      prod = 288 * 2 = 576
+> i = 0   right[0] = 576      (sahi 24)
+> ans = [576, 288, 192, 144]      (sahi [24, 12, 8, 6])
+> ```
+> Right pass shuru karne se pehle `prod` ka kya karna tha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> `prod = 1;` wapas. Aakhri index ke right me koi nahi, left pass ka 24 saath nahi jaata.
+>
+> </details>
 
 ### ▸ FIND PIVOT INDEX (LC-724)
 
@@ -297,10 +344,21 @@ vector<int> productExceptSelf(vector<int> &nums) {
 > Khaas lines:
 > ```
 > Find the Highest Altitude (LC-1732)
+> int sum = 0;
 > int maxi = 0;                                      (shuru ki 0 height bhi gino)
 > sum += gain[i];
 > maxi = max(maxi, sum);
+> return maxi;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find the Highest Altitude, LC-1732):** `maxi = INT_MIN` rakha tha<br>
+> **Raasta:** gain = [-4, -3, -2, -1, 4, 3, 2]. Copy pe altitude ki line likh, shuru ka point bhi. Sabse unchi kaunsi, aur kya wo loop ke `sum` me kabhi aati hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Sabse unchi shuru wali 0. Loop me sum -4 se shuru hota, 0 kabhi nahi aata, isliye INT_MIN se jawab -1 aata (sahi 0). `maxi = 0` se 0 bhi gina jaata.
+>
+> </details>
 
 ### ▸ FIND THE HIGHEST ALTITUDE (LC-1732)
 
@@ -410,6 +468,7 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 >     int rem = ((sum) % k + k) % k;                 (minus sum bhi 0..k-1 me)
 >     count += mp[rem];                              (partner = WAHI rem)
 >     mp[rem]++;
+>     return count;                                  (loop ke baad)
 >
 >
 > Count Subarrays with XOR K                         <- upar wala, bas + ki jagah ^
@@ -417,11 +476,36 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 >     xorr ^= it;
 >     count += mp[xorr ^ k];                         (partner = xorr ^ k)
 >     mp[xorr]++;
+>     return count;                                  (loop ke baad)
 > ```
+> **mp me kya:** key = shuru se yahan tak ke SUM ka rem (XOR wale me: shuru se yahan tak ka xorr), value = wo ab tak kitni baar dikha.
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Subarray Sums Divisible by K, LC-974):** map me `sum - k` dhoondha tha (11-Aug)
 >
 > Yaad aaya? Divisible me partner `rem` hi kyun, `rem - k` jaisa kuch kyun nahi?
+> test case: nums = [4, 5, 0, -2, -3, 1], k = 5
+> ```
+> i = 0   sum = 4    rem = 4
+> i = 1   sum = 9    rem = 4      (wahi rem dobara)
+> beech ka tukda [5]  =  9 - 4  =  5
+> ```
+> Dono jagah rem same tha. Ghatane pe rem ka kya hua, aur beech ka tukda 5 se kyun kat gaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> rem kat gaya: 4 - 4 = 0. Bacha 0 matlab beech ka tukda 5 se poora kata. Isliye map me WAHI rem dhoondho: `count += mp[rem];`
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Subarray Sums Divisible by K, LC-974):** `mp[0] = 1` nahi daala tha
 >
 > Copy pe likh (`mp[0] = 1` kyun): nums = [3], K = 3. Map bilkul khaali se shuru kar: sum 3 hua, partner map me mila? [3] khud K hai ya nahi? Ab map me pehle se 0 ek baar likh ke chala.
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> sum 3, rem 0. Khaali map me 0 nahi mila, count 0 reh gaya (sahi 1). `mp[0] = 1` ho to shuru se poora kata wala tukda bhi gina jaata.
+>
+> </details>
 
 ### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)
 
@@ -669,10 +753,40 @@ int subarrayXorK(vector<int> &nums, int k) {
 > Khaas lines:
 > ```
 > Count Subarrays with Max == K
-> arr[i] > K              ->  lastWall = i;          (DEEWAR, isse paar nahi)
+> long long count = 0;                               (n^2 / 2 tak jaata, int me nahi samata)
+> har i pe, isi order me:
+> arr[i] > K              ->  lastWall = i;          (DEEWAR, isse paar nahi; INDEX rakho, value nahi)
 > arr[i] == K             ->  lastK = i;
 > lastK > lastWall        ->  count += lastK - lastWall;
+> return count;                                      (loop ke baad)
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Subarrays with Max == K):** `lastWall = arr[i]` likha tha (7-Nov REDO_2)<br>
+> **Raasta:** arr = [8, 2, 1, 3, 4, 5, 1, 10], K = 3, ungli i = 3 (3) pe. Tukda index 1, 2 ya 3 se shuru ho sakta, yaani 3 tukde. `lastK - lastWall` se 3 nikle, to lastWall me 8 chahiye ya 8 ka index?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Subarrays with Max == K):** `if (lastK > lastWall)` chhod diya tha<br>
+> **Raasta:** wahi arr, ungli i = 4 (4) pe. lastK = 3, lastWall = 4. Seedha ghata ke jod diya to count me kya juda?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Index: lastWall = 0, 3 - 0 = 3. Value 8 rakhi to 3 > 8 kabhi sach nahi, count 0 reh jaata.
+> - 3 - 4 = -1 jud jaata, ginti ghat jaati. K deewar ke BAAD ho tabhi jodo.
+>
+> </details>
+>
+> **JAAL (Count Subarrays with Max == K): lastWall shuru me kya?** test case: arr = [3, 3], K = 3   (sahi 3: [3], [3], [3, 3])
+> ```
+> lastWall = 0 se shuru kiya:
+> i = 0   lastK = 0     0 > 0 ?  nahi                      count = 0
+> i = 1   lastK = 1     1 > 0 ?  haan, count += 1 - 0      count = 1      (sahi 3)
+> ```
+> Yahan deewar hai hi nahi. To deewar ko shuru me kis index pe khada maanoge? (lastK bhi wahin se)
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> -1 pe, array ke theek bahar: `lastWall = -1, lastK = -1`. Tab 0 - (-1) = 1, phir 1 - (-1) = 2, kul 3.
+>
+> </details>
 
 ### ▸ COUNT SUBARRAYS WITH MAX == K
 
@@ -837,11 +951,27 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 > Khaas lines:
 > ```
 > Corporate Flight Bookings (LC-1109)
+> vector<int> diff(n + 2);                           (end = n ho to end + 1 = n + 1 index pe likhna hai)
 > diff[start] += count;
 > diff[end + 1] -= count;                            (end + 1: end wali flight bhi shaamil)
+> int cummSum = 0;
 > i = 1 se n tak:  cummSum += diff[i];
 >                  ans.push_back(cummSum);
+> return ans;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Corporate Flight Bookings, LC-1109):** `diff(n + 1)` banaya tha, crash<br>
+> **Raasta:** n = 5, booking [2, 5, 25]. Uska minus kis index pe likhoge? Wo index array me ho, iske liye 0 se gin ke kitne khaane chahiye?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Corporate Flight Bookings, LC-1109):** `diff[end] -= count` likha tha<br>
+> **Raasta:** sirf booking [1, 2, 10] le, ungli flight 2 pe. Minus flight 2 pe hi likha to chalta jod wahan kitna? Flight 2 me seat book hui thi ya nahi?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Minus index 6 pe, khaane 0 se 6 = 7 = n + 2.
+> - Flight 2 pe 0 aata (sahi 10), aakhri flight chhoot gayi. Minus AGLI flight se: end + 1 = 3.
+>
+> </details>
 
 ### ▸ CORPORATE FLIGHT BOOKINGS (LC-1109)
 
