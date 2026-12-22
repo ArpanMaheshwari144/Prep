@@ -1502,7 +1502,7 @@ upar SUBSETS (for loop wala form) ka bhai.
 > <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > - $\color{red}{\textbf{Galti:}}$ backtrack ke baad `i` ko PEECHE le jaana socha -> **Sahi:** us call ka `i` wahin khada milta, bas `i++` (peeche jaane ki koi line hi nahi). **Kyun:** `i` us call ka LOCAL hai; pop ke baad wapas usi call me, wahi `i`. (12-Dec, video me dekh ke pakda; 30-Nov subsets me bhi yahi)
-> - $\color{red}{\textbf{Galti:}}$ `s.substr(index, index - i + 1)` -> **Sahi:** `s.substr(index, i - index + 1)`. **Kyun:** doosra hissa LENGTH hai, aur `i` aage hota hai. Galat wale pe ginti sahi aayi par lambe tukde KHAALI string ban gaye (`"bb"` -> `["",""]`). (12-Dec)
+> - $\color{red}{\textbf{Galti:}}$ `s.substr(index, index - i + 1)` -> **Sahi:** `s.substr(index, i - index + 1)`. **Kyun:** doosra hissa LENGTH hai, aur `i` aage hota hai. Galat wale pe ginti sahi aayi par "bb" wala tukda KHAALI string ban gaya (`"bb"` -> `[["b","b"], [""]]`, sahi `[["b","b"], ["bb"]]`). (12-Dec)
 >
 > </details>
 

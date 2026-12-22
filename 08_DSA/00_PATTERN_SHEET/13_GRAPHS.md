@@ -2820,6 +2820,7 @@ Node *cloneGraph(Node *node) {
 > Dhaancha = Dijkstra (tera hi code):
 > ```
 > pq = MIN-heap {distance, node}      it.first = padosi, it.second = edge ka weight
+> C++ ka SYNTAX:  priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
 >
 > STEP 1: adj banao, dono taraf (undirected)
 >         adj[u].push_back({v, w});
