@@ -329,22 +329,12 @@
 >         mp[key].push_back({timestamp, value});     (waqt badhta aata, list apne aap sorted)
 >
 >     get:
->         if (mp.find(key) == mp.end())
->             return "";
->         auto &temp = mp[key];                      (BS temp pe)
->         int n = temp.size();
->         string ans = "";
->         int low = 0, high = n - 1;
->         while (low <= high) {
->             int mid = low + (high - low) / 2;
->             if (temp[mid].first <= timestamp) {
->                 ans = temp[mid].second;            (abhi tak ka sabse naya)
->                 low = mid + 1;                     (aur RIGHT dhoondho)
->             }
->             else
->                 high = mid - 1;
->         }
->         return ans;
+>         STEP 1: key map me nahi     ->  return "";
+>         STEP 2: temp = mp[key],  ans = "",  BS temp pe (low = 0, high = n - 1, low <= high)
+>                 temp[mid].first <= timestamp    ->  ans = temp[mid].second;      (abhi tak ka sabse naya)
+>                                                     low = mid + 1;               (aur RIGHT dhoondho)
+>                 warna                           ->  high = mid - 1;
+>         STEP 3: return ans;
 > ```
 
 ### ▸ BINARY SEARCH (LC-704)
@@ -1323,37 +1313,32 @@ int maxTeamSize(vector<int> &startTime, vector<int> &endTime)
 > Dhaancha (dono me same, tera hi code): mid pe khade ho ke dekho KAUNSA AADHA sorted hai
 > ```
 > Search in Rotated Sorted Array (LC-33)
->     int low = 0, high = n - 1;
->     while (low <= high) {
->         int mid = low + (high - low) / 2;
->         if (nums[mid] == target)
->             return mid;
->         if (nums[low] <= nums[mid]) {              (LEFT aadha sorted)
->             if (target >= nums[low] && target <= nums[mid])
->                 high = mid - 1;                    (target isi sorted aadhe me)
->             else
->                 low = mid + 1;
->         }
->         else {                                     (RIGHT aadha sorted)
->             if (target >= nums[mid] && target <= nums[high])
->                 low = mid + 1;
->             else
->                 high = mid - 1;
->         }
->     }
->     return -1;
+>
+> low = 0, high = n - 1,   while (low <= high), har mid pe:
+>
+> STEP 1: nums[mid] == target         ->  return mid;
+>
+> STEP 2: nums[low] <= nums[mid]      (LEFT aadha sorted)
+>             target nums[low] se nums[mid] ke beech      ->  high = mid - 1;      (isi sorted aadhe me)
+>             warna                                       ->  low = mid + 1;
+>
+> STEP 3: warna                       (RIGHT aadha sorted)
+>             target nums[mid] se nums[high] ke beech     ->  low = mid + 1;
+>             warna                                       ->  high = mid - 1;
+>
+> STEP 4: loop khatam                 ->  return -1;
+>
+> beech = dono taraf barabar bhi:  target >= ...  &&  target <= ...
 >
 >
 > Find Minimum in Rotated Sorted Array (LC-153)      <- target nahi, bas min; mid ko HIGH se milao
->     int low = 0, high = nums.size() - 1;
->     while (low < high) {                           (< : low == high pe wahi min)
->         int mid = low + (high - low) / 2;
->         if (nums[mid] > nums[high])
->             low = mid + 1;                         (min right me)
->         else
->             high = mid;                            (mid khud min ho sakta, -1 nahi)
->     }
->     return nums[low];
+>
+> low = 0, high = nums.size() - 1,   while (low < high)          (< : low == high pe wahi min)
+>
+>         nums[mid] > nums[high]      ->  low = mid + 1;         (min right me)
+>         warna                       ->  high = mid;            (mid khud min ho sakta, -1 nahi)
+>
+> return nums[low];
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Search in Rotated, LC-33) JAAL 1: `nums[low] < nums[mid]` likha, `<=` nahi.**
@@ -3470,29 +3455,25 @@ bool searchMatrix(vector<vector<int>> &matrix, int target) {
 >           x1 | x3            A ka left | A ka right
 >           x2 | x4            B ka left | B ka right
 >
-> if (m > n)                                         (BS chhote array pe)
->     return findMedianSortedArrays(B, A);
-> int low = 0, high = m;                             (m - 1 nahi: A ke poore m bhi left me ja sakte)
-> while (low <= high) {
->     int Px = low + (high - low) / 2;               (A se kitne left me lo)
->     int Py = ((m + n + 1) / 2) - Px;               (left me kitne chahiye, baaki B se)
+> STEP 1: m > n     ->  return findMedianSortedArrays(B, A);       (BS chhote array pe)
+>         low = 0, high = m                          (m - 1 nahi: A ke poore m bhi left me ja sakte)
 >
->     int x1 = (Px == 0) ? INT_MIN : A[Px - 1];      (Px GINTI hai, index nahi: left ka aakhri = Px - 1)
->     int x2 = (Py == 0) ? INT_MIN : B[Py - 1];      (left khaali = INT_MIN)
->     int x3 = (Px == m) ? INT_MAX : A[Px];          (right khaali = INT_MAX)
->     int x4 = (Py == n) ? INT_MAX : B[Py];
+> STEP 2: while (low <= high)
+>         Px = low + (high - low) / 2;               (A se kitne left me lo)
+>         Py = ((m + n + 1) / 2) - Px;               (left me kitne chahiye, baaki B se)
 >
->     if (x1 <= x4 && x2 <= x3) {                    (sahi line: sirf TEDHA milaan)
->         if ((m + n) % 2 == 0)
->             return (max(x1, x2) + min(x3, x4)) / 2.0;
->         else
->             return max(x1, x2);
->     }
->     if (x1 > x4)
->         high = Px - 1;
->     else
->         low = Px + 1;
-> }
+> STEP 3: line ke paas ke 4 number                   (Px GINTI hai, index nahi: left ka aakhri = Px - 1)
+>         x1 = A[Px - 1]       Px == 0  ->  INT_MIN
+>         x2 = B[Py - 1]       Py == 0  ->  INT_MIN
+>         x3 = A[Px]           Px == m  ->  INT_MAX
+>         x4 = B[Py]           Py == n  ->  INT_MAX
+>
+> STEP 4: x1 <= x4  &&  x2 <= x3      (sahi line: sirf TEDHA milaan)
+>             (m + n) even     ->  return (max(x1, x2) + min(x3, x4)) / 2.0;
+>             odd              ->  return max(x1, x2);
+>
+> STEP 5: x1 > x4      ->  high = Px - 1;
+>         warna        ->  low = Px + 1;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Median of Two Sorted Arrays, LC-4):** `Py = (m + n) / 2 - Px` likha tha, bina +1.
@@ -3775,34 +3756,23 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
 >
 > ```
 > Strength of Soldiers (Telstra OA)
->     vector<int> dummy = nums;                       (nums waisa hi: jawab original order me)
->     sort(begin(dummy), end(dummy));
 >
->     for (int i = 0; i < nums.size(); i++) {
->         int limit = 3 * nums[i];
->         int low = 0, high = dummy.size() - 1, j = -1;
->         while (low <= high) {
->             int mid = low + (high - low) / 2;
->             if (dummy[mid] <= limit) {
->                 j = mid;                            (3 guna tak ka AAKHRI)
->                 low = mid + 1;
->             }
->             else
->                 high = mid - 1;
->         }
+> dummy = nums ki copy, sort                          (nums waisa hi: jawab original order me)
 >
->         if (j == 0)
->             ans.push_back(0);                       (line me sirf khud)
->         else {
->             int diff = abs(nums[i] - dummy[j]);     (right edge)
->             int diff2 = abs(nums[i] - dummy[0]);    (left edge)
->             if (diff >= diff2)
->                 ans.push_back(dummy[j]);            (barabar pe BADA = dummy[j])
->             else
->                 ans.push_back(dummy[0]);
->         }
->     }
->     return ans;
+> har nums[i] pe:
+>
+> STEP 1: limit = 3 * nums[i];
+>         BS dummy pe,  j = -1
+>             dummy[mid] <= limit    ->  j = mid;  low = mid + 1;       (3 guna tak ka AAKHRI)
+>             warna                  ->  high = mid - 1;
+>
+> STEP 2: j == 0             ->  ans me 0                               (line me sirf khud)
+>
+> STEP 3: warna
+>             diff  = abs(nums[i] - dummy[j]);                          (right edge)
+>             diff2 = abs(nums[i] - dummy[0]);                          (left edge)
+>             diff >= diff2    ->  ans me dummy[j]                      (barabar pe BADA = dummy[j])
+>             warna            ->  ans me dummy[0]
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Strength of Soldiers):** `dummy[mid] <= limit` pe `high = mid - 1` likha tha.

@@ -901,22 +901,19 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 > Khaas lines:
 > ```
 > Merge k Sorted Lists (LC-23)
-> comparator:  return a->val > b->val;               (b chhota -> MIN-heap)
-> priority_queue<ListNode *, vector<ListNode *>, Compare> minHeap;
-> for (auto &l : lists)
->     if (l)                                         (khaali list ka NULL nahi)
->         minHeap.push(l);                           (har list ka head)
-> ListNode *dummy = new ListNode(0);                 (Merge Two Sorted Lists jaisa)
-> ListNode *tail = dummy;
-> while (!minHeap.empty()) {
->     ListNode *curr = minHeap.top();                (sabse chhota)
->     minHeap.pop();
->     tail->next = curr;
->     tail = curr;
->     if (curr->next)                                (yahan bhi NULL nahi)
->         minHeap.push(curr->next);                  (jo nikla, usi ka agla)
-> }
-> return dummy->next;
+>
+> minHeap me ListNode *,   comparator: return a->val > b->val;      (b chhota -> MIN-heap)
+> dummy = new ListNode(0),  tail = dummy                            (Merge Two Sorted Lists jaisa)
+>
+> STEP 1: har list ka head
+>         l NULL nahi      ->  minHeap.push(l);
+>
+> STEP 2: while (!minHeap.empty())
+>         curr nikaalo                               (sabse chhota)
+>         tail->next = curr;  tail = curr;
+>         curr->next NULL nahi   ->  minHeap.push(curr->next);        (jo nikla, usi ka agla)
+>
+> STEP 3: return dummy->next;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **NULL KA JAAL:** NULL bhi heap me push kar diya.
@@ -1347,25 +1344,18 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 > Khaas lines:
 > ```
 > Find Median from Data Stream (LC-295)
-> daalo:    if (maxHeap.empty() || maxHeap.top() >= num)
->               maxHeap.push(num);
->           else
->               minHeap.push(num);
 >
-> balance:  if (maxHeap.size() < minHeap.size()) {             (maxHeap chhota pad gaya)
->               double it = minHeap.top();
->               minHeap.pop();
->               maxHeap.push(it);
->           }
->           else if (maxHeap.size() > minHeap.size() + 1) {    (maxHeap sirf 1 aage chal sakta)
->               double it = maxHeap.top();
->               maxHeap.pop();
->               minHeap.push(it);
->           }
+> STEP 1: DAALO
+>         maxHeap khaali  ||  maxHeap.top() >= num    ->  maxHeap me
+>         warna                                       ->  minHeap me
 >
-> median:   if (maxHeap.size() == minHeap.size())
->               return (maxHeap.top() + minHeap.top()) / 2.0;
->           return maxHeap.top();
+> STEP 2: BALANCE
+>         maxHeap.size() < minHeap.size()             ->  minHeap ka top maxHeap me      (maxHeap chhota pad gaya)
+>         maxHeap.size() > minHeap.size() + 1         ->  maxHeap ka top minHeap me      (maxHeap sirf 1 aage chal sakta)
+>
+> STEP 3: MEDIAN
+>         dono barabar     ->  return (maxHeap.top() + minHeap.top()) / 2.0;
+>         warna            ->  return maxHeap.top();
 > ```
 >
 > **Copy pe likh:** addNum 5, 15, 1, 3
@@ -1614,28 +1604,20 @@ public:
 > Khaas lines:
 > ```
 > Reorganize String (LC-767)
-> maxHeap.push({it.second, it.first});               ({ginti, character})
-> while (maxHeap.size() > 1) {
->     auto it1 = maxHeap.top();                      (do top nikaalo = do ALAG character)
->     maxHeap.pop();
->     auto it2 = maxHeap.top();
->     maxHeap.pop();
->     ans += it1.second;
->     ans += it2.second;
->     it1.first -= 1;
->     it2.first -= 1;
->     if (it1.first >= 1)
->         maxHeap.push(it1);                         (bacha to wapas)
->     if (it2.first >= 1)
->         maxHeap.push(it2);
-> }
-> if (!maxHeap.empty()) {                            (ek akela bacha)
->     if (maxHeap.top().first > 1)
->         return "";                                 (do same paas aayenge)
->     else
->         ans += maxHeap.top().second;
-> }
-> return ans;
+>
+> STEP 1: ginti map me, phir maxHeap me {ginti, character}
+>
+> STEP 2: while (maxHeap.size() > 1)
+>         it1, it2 DONO nikaalo                      (do top = do ALAG character)
+>         dono ans me likho
+>         dono ki ginti 1 kam
+>         ginti >= 1 bachi    ->  wapas push         (dono nikaalne ke BAAD)
+>
+> STEP 3: heap me ek akela bacha
+>         uski ginti > 1      ->  return "";         (do same paas aayenge)
+>         warna               ->  ans me likho
+>
+> STEP 4: return ans;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ grill me EK nikaala aur turant wapas daal diya.
@@ -1897,21 +1879,20 @@ string reorganizeString(string s) {
 > Khaas lines:
 > ```
 > Throttling (Amazon OA)
-> long long ans = 0;                                 (jod int se bada ho sakta)
-> pq.push({responseTimes[i], i});
-> while (!pq.empty()) {
->     int index = pq.top().second;
->     pq.pop();
->     if (vis[index] == false) {                     (pehle se hata hua to chhodo)
->         ans += responseTimes[index];
->         vis[index] = true;
->         if (index - 1 >= 0)                        (left padosi, ho to)
->             vis[index - 1] = true;
->         if (index + 1 < n)                         (right padosi, ho to)
->             vis[index + 1] = true;
->     }
-> }
-> return ans;
+>
+> pq = MIN-heap {time, index},  vis = n saare false,  long long ans = 0      (jod int se bada ho sakta)
+>
+> STEP 1: saare push         pq.push({responseTimes[i], i});
+>
+> STEP 2: while (!pq.empty())
+>         index nikaalo
+>         vis[index] true    ->  chhodo              (pehle se hata hua)
+>         warna              ->  ans += responseTimes[index];
+>                                vis[index] = true;
+>                                left padosi, ho to   (index - 1 >= 0)    vis true
+>                                right padosi, ho to  (index + 1 < n)     vis true
+>
+> STEP 3: return ans;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ pop ke baad `vis[index]` dekha hi nahi, seedha jod diya.
