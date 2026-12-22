@@ -432,6 +432,7 @@
 > wapas aate waqt      curr.pop_back()         curr = [a]
 > ```
 >
+> - **Jo number `solve( )` me gaya, wahi `index` bana, aur `i` bhi wahin se shuru** (Arpan). `solve(2)` -> 2, 2.
 > - `solve(...)` ke theek baad wali line `pop_back()` hai, use mat bhool.
 > - **Jis call ne daala, wahi nikaalti hai.**
 > - Har call ka apna `index` aur apna `i`. Wapas aaye to dono wahin mile jahan chhode the.
