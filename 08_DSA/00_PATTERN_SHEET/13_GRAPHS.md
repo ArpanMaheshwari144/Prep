@@ -1349,7 +1349,8 @@ Kyun:    do alag group, dono boundary se jude:
 >
 > Ratta nahi, pattern hai: kuch "andar band" dhoondhna ho to andar se mat dhoondho, BOUNDARY se ulta chalo. Pacific Atlantic bhi yahi (neeche).
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 void dfs(int row, int col, vector<vector<int>> &vis, vector<vector<char>> &mat, vector<vector<int>> &dirs)
 {
@@ -1395,6 +1396,8 @@ void fill(int n, int m, vector<vector<char>> &mat)
                 mat[i][j] = 'X';
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1020 Number of Enclaves
 
