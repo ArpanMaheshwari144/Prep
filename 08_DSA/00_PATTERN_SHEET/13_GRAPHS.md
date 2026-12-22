@@ -220,23 +220,21 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 > Khaas lines:
 > ```
 > Find if Path Exists in Graph (LC-1971)
-> adj[u].push_back(v);
-> adj[v].push_back(u);                               (undirected -> dono taraf)
-> q.push(source);
-> vis[source] = true;
-> while (!q.empty()) {
->     int node = q.front();
->     q.pop();
->     if (node == destination)                       (pop ke theek baad)
->         return true;
->     for (auto &it : adj[node]) {
->         if (!vis[it]) {
->             vis[it] = true;                        (push ke saath hi mark)
->             q.push(it);
->         }
->     }
-> }
-> return false;                                      (queue khaali, destination nahi mila)
+>
+> STEP 1: adj banao, undirected -> dono taraf
+>         adj[u].push_back(v);
+>         adj[v].push_back(u);
+>
+> STEP 2: shuru wala andar, saath hi mark
+>         q.push(source);
+>         vis[source] = true;
+>
+> STEP 3: while (!q.empty())
+>         node nikaalo (front, pop)
+>         node == destination   ->  return true;     (pop ke theek baad)
+>         har padosi it:   !vis[it]   ->  vis[it] = true;  q.push(it);
+>
+> STEP 4: return false;                              (queue khaali, destination nahi mila)
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **CHECK KA JAAL:** `destination mila?` padosi PUSH karte waqt poochha.
@@ -394,23 +392,20 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 >
 > Dhaancha = Number of Islands (tera hi code):
 > ```
-> for (int i = 0; i < m; i++) {
->     for (int j = 0; j < n; j++) {
->         if (grid[i][j] == '1') {                   (andekha)
->             DFS(grid, i, j, m, n);
->             count++;                               (naya island)
->         }
->     }
-> }
-> return count;
+> m = row, n = col, count = 0      (alag vis nahi, '1' ko '0' kar dena hi vis)
 >
-> DFS:  if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == '0')
->           return;                                  (grid ke bahar ya paani: ruko)
->       grid[i][j] = '0';                            (dekh liya)
->       DFS(grid, i + 1, j, m, n);
->       DFS(grid, i - 1, j, m, n);
->       DFS(grid, i, j + 1, m, n);
->       DFS(grid, i, j - 1, m, n);
+> DFS(i, j):
+>     if (grid ke bahar  ||  grid[i][j] == '0')      (bounds PEHLE, '0' baad me)
+>         return;
+>     grid[i][j] = '0';                              (dekh liya)
+>     DFS chaaron taraf:  (i + 1, j)  (i - 1, j)  (i, j + 1)  (i, j - 1)
+>
+> STEP 1: poora grid ghoomo
+>         grid[i][j] == '1'   ->  DFS(i, j);  count++;          (naya island)
+>
+> STEP 2: return count;
+>
+> grid ke bahar = i < 0, i >= m, j < 0, j >= n
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Number of Islands, LC-200 · Max Area of Island, LC-695):** base me `grid[i][j] == '0'` bounds se PEHLE likha tha.
@@ -447,26 +442,17 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 > Ab har sawaal me sirf "kya badla":
 > ```
 > Number of Connected Components in an Undirected Graph (LC-323)            <- grid nahi, adj; DFS ki jagah BFS
->     adj[u].push_back(v);
->     adj[v].push_back(u);                           (undirected -> dono taraf)
->     for (int i = 0; i < n; i++) {
->         if (!vis[i]) {
->             q.push(i);
->             vis[i] = true;
->             count++;
->             while (!q.empty()) {                   (Path Exists wala BFS, bas destination check nahi)
->                 int node = q.front();
->                 q.pop();
->                 for (auto &it : adj[node]) {
->                     if (!vis[it]) {
->                         vis[it] = true;
->                         q.push(it);
->                     }
->                 }
->             }
->         }
->     }
->     return count;
+>
+> STEP 1: adj banao, dono taraf (undirected)
+>
+> STEP 2: for (i = 0; i < n; i++)
+>         !vis[i]   ->  q.push(i);  vis[i] = true;  count++;        (naya group)
+>                       BFS: node nikaalo
+>                            har padosi it:   !vis[it]   ->  vis[it] = true;  q.push(it);
+>
+> STEP 3: return count;
+>
+> BFS = Path Exists wala hi, bas destination check nahi
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Number of Connected Components, LC-323):** `count++` ko `if (!vis[i])` ke BAHAR likha tha.
@@ -487,32 +473,20 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 >
 > ```
 > Is Graph Bipartite? (LC-785)                       <- Components hi, vis ki jagah RANG
->     adj nahi banana, `graph` khud adj hai
->     bahar loop, har i pe:
->         if (color[i] == -1) {                      (-1 = andekha)
->             if (BFS(graph, color, i) == false)
->                 return false;                      (ek group fail = poora fail)
->         }
->     loop ke baad:  return true;
 >
->     BFS ke andar:
->         q.push(node);
->         color[node] = 0;                           (shuru wale ko rang)
->         while (!q.empty()) {
->             int node = q.front();
->             q.pop();
->             for (auto &it : graph[node]) {
->                 if (color[it] == -1) {
->                     color[it] = 1 - color[node];   (padosi ko ulta rang)
->                     q.push(it);
->                 }
->                 else {
->                     if (color[it] == color[node])  (NAYA: dekha hua bhi milao)
->                         return false;
->                 }
->             }
->         }
->         return true;
+> color = n saare -1   (-1 = andekha).   adj nahi banana, `graph` khud adj hai
+>
+> BFS(node):
+>     q.push(node);  color[node] = 0;                (shuru wale ko rang)
+>     node nikaalo, har padosi it:
+>         color[it] == -1            ->  color[it] = 1 - color[node];  q.push(it);     (ulta rang)
+>         color[it] == color[node]   ->  return false;                                 (NAYA: dekha hua bhi milao)
+>     queue khaali  ->  return true;
+>
+> STEP 1: for (i = 0; i < n; i++)
+>         color[i] == -1   ->  BFS(i) false aaya to return false;    (ek group fail = poora fail)
+>
+> STEP 2: return true;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Is Graph Bipartite, LC-785):** "do team, jhagde wale alag" sun ke DSU bol diya (7-Oct aur 19-Oct, do baar).
@@ -1175,6 +1149,30 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 > ```
 > Surrounded Regions (LC-130)
 >
+> n = row, m = col, dirs = 4 padosi, vis = n x m saare 0
+>
+> dfs(row, col):
+>     vis[row][col] = 1;
+>     for (auto &it : dirs) {
+>         newRow = row + it[0],  newCol = col + it[1]
+>         if (mat ke andar  &&  !vis[newRow][newCol]  &&  mat[newRow][newCol] == 'O')
+>             dfs(newRow, newCol);
+>     }
+>
+> STEP 1: boundary, do loop
+>     for (j = 0; j < m; j++)        first row (0, j)      last row (n - 1, j)
+>     for (i = 0; i < n; i++)        first col (i, 0)      last col (i, m - 1)
+>         chaaron pe shart ek hi:    !vis  &&  'O'   ->  dfs
+>
+> STEP 2: poora board
+>         !vis  &&  'O'   ->  mat[i][j] = 'X';
+>
+> mat ke andar = newRow >= 0, newRow < n, newCol >= 0, newCol < m
+> ```
+>
+> **Teeno jagah wahi shart: `!vis && 'O'`.** STEP 1 me us pe dfs, STEP 2 me us pe X.
+>
+> ```
 > Striver ka board:
 >
 >            j = 0       j = m - 1
@@ -1212,24 +1210,25 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 > ```
 > Pacific Atlantic Water Flow (LC-417)
 >
-> (1) padosi me kab jao: 'O' ki jagah HEIGHT. DFS me prevCellVal saath bhejo
->         (jis cell se aaye uski height). Bounds call se pehle nahi, DFS ke ANDAR sabse upar:
+> m = row, n = col, dirs = 4 padosi, DO vis: pacificVisited, atlanticVisited
 >
->         if (row < 0 || row >= heights.size() || col < 0 || col >= heights[0].size())
->             return;
->         if (prevCellVal > heights[row][col] || vis[row][col])
->             return;                                 (ulta chal rahe: padosi bada ya barabar chahiye)
->         vis[row][col] = true;
->         for (auto &it : dirs)                       (newRow = row + it[0], newCol = col + it[1])
->             DFS(heights, newRow, newCol, heights[row][col], vis);
+> DFS(row, col, prevCellVal, vis):                    (prevCellVal = jis cell se aaye uski height)
+>     if (heights ke bahar)
+>         return;
+>     if (prevCellVal > heights[row][col]  ||  vis[row][col])
+>         return;                                     (ulta chal rahe: padosi bada ya barabar chahiye)
+>     vis[row][col] = true;
+>     chaaron padosi  ->  DFS(newRow, newCol, heights[row][col], vis);
 >
-> (2) ek vis nahi, DO vis:
->         first row + first col  ->  DFS(..., INT_MIN, pacificVisited)
->         last row  + last col   ->  DFS(..., INT_MIN, atlanticVisited)
+> STEP 1: boundary, WAHI do loop
+>     for (j = 0; j < n; j++)        first row (0, j)  ->  pacific      last row (m - 1, j)  ->  atlantic
+>     for (i = 0; i < m; i++)        first col (i, 0)  ->  pacific      last col (i, n - 1)  ->  atlantic
+>         chaaron pe:   DFS(..., INT_MIN, uska vis)
 >
-> (3) ant me poora grid ghoomo:
->         if (pacificVisited[i][j] && atlanticVisited[i][j])
->             ans.push_back({i, j});
+> STEP 2: poora board
+>         pacificVisited[i][j]  &&  atlanticVisited[i][j]   ->  ans.push_back({i, j});
+>
+> Surrounded se farak:  'O' ki jagah HEIGHT  ·  ek vis ki jagah DO vis  ·  shart DFS ke ANDAR sabse upar
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Pacific Atlantic, LC-417):** return wali if me `||` ki jagah `&&` likh diya: `if (prevCellVal > heights[row][col] && vis[row][col])`
@@ -1596,30 +1595,22 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 > Khaas lines:
 > ```
 > Rotting Oranges (LC-994)
-> if (grid[i][j] == 2)
->     q.push({i, j});                                (shuru me SAARE sade)
-> int mins = 0;
-> while (!q.empty()) {
->     int sz = q.size();
->     while (sz--) {                                 (sirf is minute wale sade)
->         int row = q.front().first;
->         int col = q.front().second;
->         q.pop();
->         for (auto &it : dirs) {                    (4 disha)
->             int nR = it[0] + row;
->             int nC = it[1] + col;
->             if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1) {
->                 grid[nR][nC] = 2;                  (push ke saath hi sada do)
->                 q.push({nR, nC});
->             }
->         }
->     }
->     mins++;                                        (ek round = ek minute, sz wale loop ke BAHAR)
-> }
-> loop ke baad, poora grid ghoomo:
->     if (grid[i][j] == 1)
->         return -1;                                 (koi taaza bach gaya)
-> return mins == 0 ? mins : mins - 1;                (aakhri round me koi naya nahi sadta)
+>
+> STEP 1: poora grid ghoomo, SAARE sade ek saath queue me
+>         grid[i][j] == 2   ->  q.push({i, j});
+>
+> STEP 2: while (!q.empty())
+>         sz = q.size();
+>         while (sz--)                               (sirf is minute wale sade)
+>             row, col nikaalo
+>             4 padosi:   grid ke andar  &&  grid[nR][nC] == 1
+>                             ->  grid[nR][nC] = 2;  q.push({nR, nC});      (push ke saath hi sada do)
+>         mins++;                                    (ek round = ek minute, sz wale loop ke BAHAR)
+>
+> STEP 3: poora grid dobara
+>         grid[i][j] == 1   ->  return -1;           (koi taaza bach gaya)
+>
+> STEP 4: return mins == 0 ? mins : mins - 1;        (aakhri round faltu)
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `mins++` ko `while (sz--)` ke ANDAR likha tha.
@@ -1876,28 +1867,22 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 > Khaas lines:
 > ```
 > Word Ladder (LC-127)
-> unordered_set<string> st(begin(wordList), end(wordList));
-> q.push({beginWord, 1});                            ({word, steps}, begin bhi 1 word)
-> st.erase(beginWord);                               (begin dobara queue me na aaye)
-> while (!q.empty()) {
->     string word = q.front().first;
->     int steps = q.front().second;
->     q.pop();
->     if (word == endWord)
->         return steps;
->     for (int i = 0; i < word.size(); i++) {
->         char original = word[i];                   (asli character rakh lo)
->         for (char ch = 'a'; ch <= 'z'; ch++) {
->             word[i] = ch;
->             if (st.find(word) != st.end()) {       (set me mila = padosi)
->                 st.erase(word);                    (dobara na aaye)
->                 q.push({word, steps + 1});
->             }
->         }
->         word[i] = original;                        (character wapas)
->     }
-> }
-> return 0;                                          (queue khaali, end nahi mila)
+>
+> STEP 1: st = set me saare word   (set hi vis hai)
+>
+> STEP 2: q.push({beginWord, 1});                    ({word, steps}, begin bhi 1 word)
+>         st.erase(beginWord);
+>
+> STEP 3: while (!q.empty())
+>         word, steps nikaalo
+>         word == endWord   ->  return steps;
+>         har index i pe:
+>             original = word[i];                    (asli character rakh lo)
+>             a se z:   word[i] = ch;
+>                       set me mila   ->  st.erase(word);  q.push({word, steps + 1});
+>             word[i] = original;                    (character wapas)
+>
+> STEP 4: return 0;                                  (queue khaali, end nahi mila)
 > ```
 >
 > **Raasta:** test case: `hit -> cog`, list `[hot, dot, dog, lot, log, cog]`
@@ -2557,27 +2542,21 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 > Khaas lines:
 > ```
 > Clone Graph (LC-133)
-> if (!node)
->     return nullptr;                                (khaali graph)
-> unordered_map<Node *, Node *> mp;                  (purana -> naya)
-> Node *clone = new Node();
-> clone->val = node->val;
-> mp[node] = clone;                                  (shuru wala bhi map me)
-> q.push(node);
-> while (!q.empty()) {
->     Node *curr = q.front();
->     q.pop();
->     for (auto &it : curr->neighbors) {
->         if (mp.find(it) == mp.end()) {             (iska naya abhi nahi bana)
->             Node *newClone = new Node();
->             newClone->val = it->val;
->             mp[it] = newClone;
->             q.push(it);
->         }
->         mp[curr]->neighbors.push_back(mp[it]);     (JODNE wali line, if ke BAHAR)
->     }
-> }
-> return mp[node];
+>
+> mp = purana node -> naya node   (map hi vis hai).   node NULL ho to return nullptr;
+>
+> STEP 1: shuru wale ka naya banao
+>         clone = new Node();  clone->val = node->val;
+>         mp[node] = clone;                          (shuru wala bhi map me)
+>         q.push(node);
+>
+> STEP 2: while (!q.empty())
+>         curr nikaalo, har padosi it:
+>             (a) BANAO:   it map me nahi   ->  newClone banao, val daalo
+>                                               mp[it] = newClone;  q.push(it);
+>             (b) JODO:    mp[curr]->neighbors.push_back(mp[it]);        (hamesha, if ke BAHAR)
+>
+> STEP 3: return mp[node];
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ shuru me `mp[node] = clone` nahi likha tha.
@@ -2800,25 +2779,24 @@ Node *cloneGraph(Node *node) {
 >
 > Dhaancha = Dijkstra (tera hi code):
 > ```
-> adj[u].push_back({v, w});
-> adj[v].push_back({u, w});                          (undirected -> dono taraf)
-> vector<int> dist(n, 1e9);
-> dist[src] = 0;
-> pq.push({0, src});                                 (min-heap: {distance, node})
-> while (!pq.empty()) {
->     int wt = pq.top().first;
->     int node = pq.top().second;
->     pq.pop();
->     if (wt > dist[node])
->         continue;                                  (purana, mehenga parcha)
->     for (auto &it : adj[node]) {
->         if (wt + it.second < dist[it.first]) {
->             dist[it.first] = wt + it.second;
->             pq.push({wt + it.second, it.first});
->         }
->     }
-> }
-> return dist;
+> pq = MIN-heap {distance, node}      it.first = padosi, it.second = edge ka weight
+>
+> STEP 1: adj banao, dono taraf (undirected)
+>         adj[u].push_back({v, w});
+>         adj[v].push_back({u, w});
+>
+> STEP 2: dist = n saare 1e9
+>         dist[src] = 0;
+>         pq.push({0, src});
+>
+> STEP 3: while (!pq.empty())
+>         wt, node nikaalo (top, pop)
+>         wt > dist[node]   ->  continue;            (purana, mehenga parcha)
+>         har padosi it:
+>             wt + it.second < dist[it.first]   ->  dist[it.first] = wt + it.second;
+>                                                   pq.push({wt + it.second, it.first});
+>
+> STEP 4: return dist;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Dijkstra):** sirf `adj[u]` me daala, `adj[v]` me nahi ("ohhhh shit").
@@ -2855,29 +2833,21 @@ Node *cloneGraph(Node *node) {
 > Ab sirf "kya badla":
 > ```
 > Cheapest Flights Within K Stops (LC-787)           <- heap ki jagah QUEUE, aage STOPS
->     adj[it[0]].push_back({it[1], it[2]});          (flight ek hi taraf ki)
->     vector<int> dist(n, 1e9);                      (dist yahan bhi, Dijkstra jaisa)
->     dist[src] = 0;
->     q.push({0, {src, 0}});                         ({stops, {node, distance}})
 >
->     har pop pe:
->         auto &it = q.front();
->         int stops = it.first;
->         int node = it.second.first;
->         int distance = it.second.second;           (queue wali distance, dist[node] nahi)
->         q.pop();
->         if (stops > k)
->             continue;
+> STEP 1: adj, flight EK hi taraf ki
+>         adj[it[0]].push_back({it[1], it[2]});
 >
->     uske har padosi pe:
->         int v = it.first;
->         int adjEdgeDistance = it.second;
->         if (distance + adjEdgeDistance < dist[v] && stops <= k) {
->             dist[v] = distance + adjEdgeDistance;
->             q.push({stops + 1, {v, distance + adjEdgeDistance}});
->         }
+> STEP 2: dist = n saare 1e9,  dist[src] = 0;        (Dijkstra jaisa)
+>         q.push({0, {src, 0}});                     ({stops, {node, distance}})
 >
->     return dist[dst] == 1e9 ? -1 : dist[dst];
+> STEP 3: while (!q.empty())
+>         stops, node, distance nikaalo              (queue wali distance, dist[node] nahi)
+>         stops > k   ->  continue;
+>         har padosi v, edge ka weight adjEdgeDistance:
+>             distance + adjEdgeDistance < dist[v]   ->  dist[v] = distance + adjEdgeDistance;
+>                                                        q.push({stops + 1, {v, distance + adjEdgeDistance}});
+>
+> STEP 4: return dist[dst] == 1e9 ? -1 : dist[dst];
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Cheapest Flights, LC-787):** Prim dimaag me tha, dist array hi bhool gaya (20-Dec).
