@@ -1653,6 +1653,7 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 > - 4 aaya, galat. Sahi -1.
 > - Nahi, us tak koi pahuncha hi nahi.
 > - Isliye loop ke baad poora grid dekho: `if (grid[i][j] == 1) return -1;`
+> - Ye tune khud pakda tha (27-Jul): "sab ke baad dobara grid me traverse karna hoga, koi 1 bacha to -1".
 >
 > </details>
 >
@@ -1660,13 +1661,21 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 >
 > **Raasta:** test case: `[[2,1,1],[1,1,0],[0,1,1]]`, sahi output 4
 > ```
-> round 1   (0,1) aur (1,0) sade
-> round 2   (0,2) aur (1,1) sade
-> round 3   (2,1) sada
-> round 4   (2,2) sada
-> round 5   koi naya nahi sada, par mins++ hua   ->   mins = 5
+> shuru            kis minute me sada
+> 2  1  1          0  1  2
+> 1  1  0          1  2  .
+> 0  1  1          .  3  4          <- (2,2) minute 4 pe, sabse aakhri
+>
+> round 1   (0,1) aur (1,0) sade         mins = 1
+> round 2   (0,2) aur (1,1) sade         mins = 2
+> round 3   (2,1) sada                   mins = 3
+> round 4   (2,2) sada                   mins = 4     sab sad gaye, asli jawab
+> round 5   (2,2) queue se nikla,        mins = 5     FALTU round
+>           sadane ko koi bacha nahi
 > ```
-> Doosra test case: `[[0]]`, sahi output 0. Queue shuru se khaali, mins = 0.
+> (2,2) sad to round 4 me gaya, par queue me pada tha, to loop ek baar aur chala. Wahi ek faltu, isliye `- 1`.
+>
+> Doosra test case: `[[0]]`, sahi output 0. Queue shuru se khaali, loop chala hi nahi, to koi faltu round bhi nahi. mins = 0.
 >
 > - Pehle test case me `mins - 1` kitna? Sahi?
 > - `[[0]]` me `mins - 1` kitna? Sahi?
