@@ -63,15 +63,19 @@
 > ```
 > Copy pe likh: tera [3, 2, 1, 5]. Kahan tak toda, kaise joda?
 >
-> **`n1 - i` kahan se aaya?** test case: nums = [1, 4, 6, 2, 5], bada merge
+> **════ AB NEECHE SIRF COUNT INVERSIONS KE LIYE (Merge Sort yahin khatam) ════**
+>
+> Ulti jodi = bada number PEHLE, chhota BAAD me. Merge karte waqt hi gin lete hain.
+>
+> **COUNT INVERSIONS: `n1 - i` kahan se aaya?** test case: nums = [1, 4, 6, 2, 5], bada merge
 > ```
-> L = [1, 4, 6]    R = [2, 5]      i = 1, j = 0
-> 4 > 2
-> L sorted hai  ->  4 ke AAGE wala 6 bhi 2 se bada
-> ulti jodi = 4 aur 6  =  n1 - i  =  3 - 1  =  2
+> L = [1, 4, 6]    R = [2, 5]      n1 = 3 (L me kitne),  i = 1 (4 pe khade),  j = 0 (2 pe khade)
+> 4 > 2            ->  ulti jodi (4, 2)
+> L sorted hai     ->  4 ke AAGE wala 6 bhi 2 se bada  ->  ulti jodi (6, 2)
+> ek jhatke me 2 jodi mili:  i se L ke end tak kitne bache  =  n1 - i  =  3 - 1  =  2
 > ```
 >
-> **Jaal: barabar number.** test case: nums = [2, 2, 2]   (sahi jawab: 0)
+> **COUNT INVERSIONS ka jaal: barabar number.** test case: nums = [2, 2, 2]   (sahi jawab: 0)
 > ```
 > barabar aane pe R wala pehle daala (else me gaya):
 > [2]    + [2]   ->  1 gina
