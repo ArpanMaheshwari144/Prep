@@ -833,6 +833,29 @@ public:
 >
 > **Yaad hai?** 5-Dec raat, thake hue bhi, copy pe [4,7] pe khade hoke khud nikaala: 5 - 1 - 1 = 3. Aur 6-Dec tune kaha: "sabse pehle sawaal samjho, seedha pattern pe mat koodo."
 >
+> **NUMBER LINE PE DEKH (22-Dec, REDO se pehle yahi copy pe banaya):** start = [1,6,4,3,1], end = [2,7,5,8,2]
+> ```
+> time          1   2   3   4   5   6   7   8
+>
+> i=0  [1,2]    |===|
+> i=1  [6,7]                        |===|
+> i=2  [4,5]                |===|
+> i=3  [3,8]            |===================|     <- is pe khade ho
+> i=4  [1,2]    |===|
+> ```
+> ```
+> [1,2]   2 pe khatam, main 3 pe aaya     -> nahi
+> [6,7]   mere andar                      -> haan
+> [4,5]   mere andar                      -> haan
+> [1,2]   2 pe khatam, main 3 pe aaya     -> nahi
+>
+> total 5
+> meri line ke PEECHE wale hata do   : 2  (dono [1,2])
+> meri line ke AAGE wale hata do     : 0
+> 5 - 2 - 0 = 3
+> ```
+> **Tera nichod (22-Dec):** "meri line pe jo overlap ho raha wahi chahiye. Uske peeche wale hata do, uske aage wale hata do." Overlap wale gin-ne nahi padte, bas do taraf ke hatane padte hain.
+>
 > **Ye upar ke LOWER / UPPER BOUND (C++ STL) block pe khada hai. Pehle wahan ki table yaad kar:**
 > ```
 > lower_bound(x) = pehla >= x     ->  index      = x se CHHOTE kitne   (left, index seedha)

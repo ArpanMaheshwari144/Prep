@@ -35,9 +35,20 @@ using namespace std;
 
 int maxTeamSize(vector<int> &startTime, vector<int> &endTime)
 {
-    // yahan likho
+    int n = startTime.size();
+    vector<int> s = startTime, e = endTime;
+    sort(begin(s), end(s));
+    sort(begin(e), end(e));
 
-    return 0;
+    int maxi = INT_MIN;
+
+    for (int i = 0; i < n; i++)
+    {
+        int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();
+        int ub = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());
+        maxi = max(maxi, n - ub - lb);
+    }
+    return maxi;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
@@ -55,9 +66,11 @@ void check(vector<int> s, vector<int> e, int expected)
     else
     {
         cout << "FAIL  test " << total << "   start = [";
-        for (int i = 0; i < s.size(); i++) cout << s[i] << (i + 1 < s.size() ? "," : "");
+        for (int i = 0; i < s.size(); i++)
+            cout << s[i] << (i + 1 < s.size() ? "," : "");
         cout << "]  end = [";
-        for (int i = 0; i < e.size(); i++) cout << e[i] << (i + 1 < e.size() ? "," : "");
+        for (int i = 0; i < e.size(); i++)
+            cout << e[i] << (i + 1 < e.size() ? "," : "");
         cout << "]   got: " << got << "   expected: " << expected << "\n";
     }
 }
