@@ -1060,6 +1060,23 @@ public:
 > - **`lb` = "pehle khatam":** sorted ENDS me mere start ka lower_bound. Left wale = jinka end mere start se CHHOTA.
 > - **`up` = "baad me shuru":** sorted STARTS me mere end ka upper_bound. Right wale = jinka start mere end se BADA.
 >
+> **WAHI [3,8] PE BOUND CHALA:** (upar number line me jispe khade the)
+> ```
+> mujhse PEHLE KHATAM kaun?        mera start = 3, ENDS me dhoondho
+> sorted ENDS     2   2   5   7   8
+> index           0   1   2   3   4
+>                         ^
+>                 lower_bound(3)      index 2   ->  left me 2 bande (dono [1,2])      lb = 2
+>
+> mere BAAD SHURU kaun?            mera end = 8, STARTS me dhoondho
+> sorted STARTS   1   1   3   4   6
+> index           0   1   2   3   4   5
+>                                     ^
+>                 upper_bound(8)      index 5   ->  right me 5 - 5 = 0 bande          up = 0
+>
+> 5 - 2 - 0 = 3       wahi jo number line pe gina tha
+> ```
+>
 > Khaas lines:
 > ```
 > Maximum Team Size (Walmart OA)
