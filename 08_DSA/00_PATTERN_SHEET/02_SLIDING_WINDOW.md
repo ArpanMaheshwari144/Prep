@@ -54,21 +54,6 @@
 
 <br>
 
-> [!WARNING]
-> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
->
-> - dono sawaal me k ek hi cheez hai: Max-Sum-of-K me nums = [2,1,5], k = 2 · Product < K me nums = [1,1,10], k = 10. dono me window ki bracket bana ke dry run kar: pehle me window kitni badi rehti, k se kya rishta? doosre me k se kya milate ho, length ya guna? j = 2 pe kitne nikaalne pade? dekh kahan ek nikaalna kaafi hai aur kahan baar-baar.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> TRAP -- `k` ka matlab dekh: Max-Sum-size-K me k = SIZE (fix -> IF); Subarray-Product<K me k = product LIMIT (size NAHI -> WHILE). same letter `k`, alag matlab.
->
-> </details>
->
-> </details>
-
-<br>
-
 ---
 
 <br>
@@ -1627,6 +1612,39 @@ Kyun:   har subarray ka guna 1 < 2, saare gine:
 > shrink ki shart sirf `prod >= k` (`i <= j` bina) · `k = 0` ka check nahi
 >
 > "Isme while hai, par ye to fixed lagta, if kyun nahi?" Window ka size fixed nahi: prod >= k hai tab tak chhota karte jao = while.
+>
+> </details>
+
+<br>
+
+> [!WARNING]
+> **▸ COPY PE CHALA: DONO ME `k` HAI, PAR MATLAB ALAG**
+>
+> ```
+> Max Sum of K             nums = [2, 1, 5]      k = 2
+> Subarray Product < K     nums = [1, 1, 10]     k = 10
+> ```
+>
+> Dono me window ki bracket bana ke chala.
+>
+> - Pehle me window kitni badi rehti? `k` se kya rishta?
+> - Doosre me `k` se kya milate ho, length ya guna?
+> - Doosre me j = 2 pe kitne nikaalne pade?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
+> - Pehle me hamesha 2 badi. `k` = SIZE, tay hai. Ek juda, ek nikla -> IF.
+> - Doosre me guna. `k` = product ki LIMIT, size nahi -> WHILE.
+> - j = 2 pe teen baar:
+>
+> ```
+> 10 aaya          prod 10      10 >= 10
+> 1 nikla          prod 10      abhi bhi 10 >= 10
+> 1 nikla          prod 10      abhi bhi 10 >= 10
+> 10 nikla         prod 1       ab ruke, window khaali
+> ```
+>
+> Same letter `k`, alag matlab.
 >
 > </details>
 

@@ -179,28 +179,6 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 
 <br>
 
-> [!WARNING]
-> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
->
-> - queue / stack / heap se nikaalte waqt ka jaal: ye code copy pe likh:
->   ```cpp
->   queue<pair<int,int>> q; q.push({1,5}); q.push({2,7});
->   auto &it = q.front(); q.pop();
->   int a = it.first;
->   ```
->   queue ke dabbe bana, `it` ka teer front wale dabbe pe khinch. pop karte hi wo dabba kahan gaya, `it` ab kis cheez pe teer kar raha? a me kya padhoge, pakka 1? ab `&` hata ke (`auto it = q.front();`) wahi kar: `it` ke paas apni copy hai ya teer? aur bina `&` ke, pop se pehle padh lo to? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> ★ EDGE (queue / stack / heap se nikaalna): "auto &it = q.front(); q.pop();" = TOOTA reference (pop ke baad it kachra).
-> copy lo (auto it = q.front()) ya pehle padho phir pop. tests sanyog se pass ho jaate, isliye chhupa rehta (rotting REDO_1).
->
-> </details>
->
-> </details>
-
-<br>
-
 ---
 
 <br>
@@ -1797,6 +1775,36 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 >
 > - 21-Aug REDO_1: shuru me queue me FRESH (1) daale. Daalne hain saare SADE (2) ek saath, wahi se failta hai.
 > - 21-Aug REDO_1: simple BFS chalaya, sz wala level loop nahi = minute gin hi nahi paaya. Har minute = ek level.
+>
+> </details>
+
+<br>
+
+> [!WARNING]
+> **▸ COPY PE CHALA: `auto &it = q.front(); q.pop();` KA JAAL** (rotting REDO_1 me hua, queue / stack / heap teeno pe lagta)
+>
+> ```cpp
+> queue<pair<int, int>> q;
+> q.push({1, 5});
+> q.push({2, 7});
+> auto &it = q.front();
+> q.pop();
+> int a = it.first;
+> ```
+>
+> Queue ke dabbe bana. `it` ka teer front wale dabbe pe kheench.
+>
+> - pop karte hi wo dabba kahan gaya?
+> - `a` me pakka 1 aayega?
+> - `&` hata do to `it` ke paas apni copy hai ya teer?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
+> - Dabba hat gaya. `it` ka teer ab TOOTA hai.
+> - Pakka nahi, kachra bhi aa sakta. Tests sanyog se pass ho jaate, isliye galti chhupi rehti.
+> - Apni copy. Pop ke baad bhi 1 hi rahega.
+>
+> Do sahi tareeke: `auto it = q.front();` (copy lo), ya pehle padho PHIR pop.
 >
 > </details>
 

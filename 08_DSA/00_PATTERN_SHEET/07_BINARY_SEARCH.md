@@ -44,22 +44,6 @@
 
 <br>
 
-> [!WARNING]
-> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
->
-> - high = mid ho to loop ki shart: nums = [2,1], peak dhoondhna (find peak wala logic: dhalaan pe high = mid). low, high, mid ke dabbe bana, while (low <= high) se dry run kar: har chakkar me low, high, mid likh. range chhoti ho rahi? loop kab rukega? ab while (low < high) se chala ke dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> high=mid + while(low<=high) = INFINITE LOOP: mid neeche round, low==high==mid pe range shrink nahi
-> ([2,1] peak-logic: mid=0 -> high=0 -> low=high=0 kabhi khatam nahi)
->
-> </details>
->
-> </details>
-
-<br>
-
 ---
 
 <br>
@@ -2943,6 +2927,34 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 > <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
 > O(log n) dekh ke pehle sort (index badal jaate) · `high = mid - 1` (mid khud peak) · `while (low <= high)` (`nums[mid + 1]` bahar)
+>
+> </details>
+
+<br>
+
+> [!WARNING]
+> **▸ COPY PE CHALA: `high = mid` HO TO LOOP KI SHART KYA?** (Find Minimum in Rotated me bhi yahi)
+>
+> nums = [2, 1], peak dhoondhna. `while (low <= high)` se chala, har round me low, high, mid likh.
+>
+> - Range chhoti ho rahi?
+> - Loop kab rukega?
+> - Ab `while (low < high)` se chala. Ab kab ruka?
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
+> ```
+> while (low <= high):
+> round 1     low 0   high 1   mid 0     2 > 1, high = mid = 0
+> round 2     low 0   high 0   mid 0     high = mid = 0, kuch hila hi nahi
+> round 3     wahi, kabhi khatam nahi
+>
+> while (low < high):
+> round 1     low 0   high 1   mid 0     2 > 1, high = mid = 0
+> ab          0 < 0 nahi, ruk gaya       return 0
+> ```
+>
+> `high = mid` ke saath `while (low <= high)` = INFINITE LOOP. Isliye `while (low < high)`.
 >
 > </details>
 
