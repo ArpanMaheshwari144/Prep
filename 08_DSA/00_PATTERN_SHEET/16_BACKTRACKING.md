@@ -95,6 +95,8 @@
 >                    Letter Combinations: loop digit ke AKSHARON (a b c) pe,
 >                    agli call = agla DIGIT. i akshar ka number hai, digit ka nahi.
 >                    Subsets (lo / mat lo): loop hi nahi, har call ek index ka faisla
+> solve(index)       loop NAHI, lo / mat lo wala roop, aur number DOBARA le sakte
+>                    Combination Sum I: liya -> index wahin (phir se le lo), chhoda -> index + 1
 > bina index         Permutations: loop hamesha 0 se, yaad sirf used[]
 > ```
 >
@@ -1151,6 +1153,51 @@ upar SUBSETS (for loop wala form) ka bhai.
 - Agli call kahan se shuru hogi: `index + 1` ya `i + 1`?
 
 </details>
+
+> [!TIP]
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Teen jagah atkega. Yaad mat kar, TEENO KO EXAMPLE PE RAKH KE DEKH.** (22-Dec, REDO_1: aise hi copy se nikla, tune kaha "trigger point chahiye, wo copy hai")
+>
+> **`i` = tukde ka AAKHRI akshar. `index` = tukde ka PEHLA akshar, wo wahin khada rehta, sirf `i` aage badhta.**
+> ```
+> s     :  a  a  b
+> index :  0  1  2
+> ```
+>
+> **1. LOOP KAHAN SE? `0`, `1` ya `index`?**
+> ```
+> "a" kata, phir ek aur "a" kata.   index = 2, bacha sirf "b"
+> i = 0 se   ->  kaunsa akshar pehle uthega? wo kat chuka hai ya nahi?
+> i = 1 se   ->  ?
+> i = index  ->  ?
+> ```
+>
+> **2. TUKDE KI LENGTH?**
+> ```
+> index = 0, i = 1   ->  tukda "aa".  ungli rakh ke gin: kitne akshar?   i - index kitna aaya, ek kam kyun?
+> ```
+>
+> **3. AGLI `solve` ME KYA? `index`, `index + 1` ya `i + 1`?**
+> ```
+> index = 0 pe khade ho, "aa" kata, i = 1.   bacha "b", jo index 2 pe hai
+> index      = ?
+> index + 1  = ?
+> i + 1      = ?       kaunsa "b" pe le jaata?
+> ```
+> Sirf "a" kaat ke mat dekhna: wahan `i = index`, to `index + 1` aur `i + 1` barabar aa jaate, dhokha ho jaata.
+>
+> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+>
+> - **`i = index`:** jo "a" kat gaya wo dobara nahi lana.
+> - **`i - index + 1`:** 1 - 0 = 1, par `index` aur `i` dono akshar gine, isliye + 1.
+> - **`i + 1`:** jahan tukda khatam, uske agle se.
+> ```
+> chala ke dekha, s = "aab":
+> solve(index)       wahi jagah baar-baar, kabhi khatam nahi
+> solve(index + 1)   [a, a, b]  [aa, a, b]     galat: "aa" ke baad ek "a" dobara aa gaya
+> solve(i + 1)       [a, a, b]  [aa, b]        sahi
+> ```
+>
+> </details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
