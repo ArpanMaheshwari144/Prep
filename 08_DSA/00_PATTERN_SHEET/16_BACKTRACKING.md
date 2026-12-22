@@ -125,8 +125,37 @@
 >     solve(nums, ans, i + 1, temp);                 <- (C) neeche kya bhejna
 >     temp.pop_back();                               (UN-CHOOSE)
 > }
+> pehli call:  solve(nums, ans, 0, temp);
 > ```
 > Tera nikala: for-loop me index bahar jaane ki fikr nahi, `i < n` har baar khud check karta, alag base case nahi.
+>
+> Copy pe likh (Subsets, LC-78): `[1, 2, 3]` ka ped. Har node pe temp kya, aur [1, 3] kab bana?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> [] · [1] · [1,2] · [1,2,3] · [1,3] · [2] · [2,3] · [3]. [1,3] tab bana jab 3 aur 2 dono pop ho chuke, temp me sirf 1 bacha.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Subsets, LC-78):** pehli line `ans.push_back(temp)` chhoot gayi thi.
+>
+> **Raasta:** `[1, 2, 3]`. temp me sirf [1] hai. Ye khud ek jawab hai ya aage jaake banega? To use kab likhoge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Khud ek jawab hai. Har nayi call aate hi sabse pehle `ans.push_back(temp)`, phir loop.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Subsets, LC-78 · Palindrome Partitioning, LC-131):** pop ke baad `i` ko PEECHE le jaana socha.
+>
+> **Raasta:** `[1, 2, 3]`. 3 nikla, phir 2 nikla, temp [1]. Jis call ne 2 daala tha uske `i` pe ungli: wo kis index pe khada hai? Ab `i++`, kaunsa number aaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Uska `i` 1 pe hi khada mila, `i++` se 2, number 3, bana [1,3]. Har call ka apna `i` hota, peeche jaane ki koi line hi nahi.
+>
+> </details>
 >
 > Ab har sawaal me sirf (A) / (B) / (C) me kya badla:
 > ```
@@ -136,8 +165,21 @@
 >              return;
 >          }
 >     (B)  for (int i = index; i <= n; i++)          (1 se n tak)
+>              temp.push_back(i);                    (nums nahi hai, number khud i)
+>     pehli call:  solve(n, k, ans, 1, temp);        (1 se, 0 nahi)
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Combinations, LC-77):** loop me `i < n`, aur pehli call 0 se.
 >
+> **Raasta:** n = 4, k = 2. Number 1 2 3 4 likho. `i < n` pe i kahan ruka, 4 kabhi aaya? 0 se shuru kiya to pehla jawab kya bana?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 3 pe ruka, 4 wale saare chhoote. 0 se [0,1] ban gaya, jo number hai hi nahi. 1 se shuru, `i <= n` tak.
+>
+> </details>
+>
+> ```
 > Combination Sum (LC-39)
 >     (A)  if (target < 0)
 >              return;
@@ -146,8 +188,29 @@
 >              return;
 >          }
 >     (C)  solve2(candidates, target - candidates[i], ans, i, temp);     (i, i + 1 NAHI: dobara le sakte)
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Combination Sum, LC-39):** agli call me `i + 1` bhej diya.
 >
+> **Raasta:** `[2, 3, 6, 7]`, target 7. 2 uthaya (i = 0), agli call i + 1 = 1 se. Us call ka loop kis number se shuru hua? [2,2,3] ban sakta?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 3 se shuru hua, doosra 2 kabhi nahi mila, sirf [7] aaya. Dobara le sakte ho to `i` hi bhejo.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Combination Sum, LC-39):** canteen kahani pe Coin Change bola (25-Sep).
+>
+> **Raasta:** Output pe ungli rakho: `[[2,2,3],[7]]` likha hai ya ek number `2`?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> LIST likhi hai = backtracking. "Kitne tareeke" / "kam se kam kitne" = ek number = DP (Coin Change).
+>
+> </details>
+>
+> ```
 > Combination Sum II (LC-40)                         <- Comb Sum hi, bas
 >     input me ek hi number do baar aa sakta: loop se PEHLE kya karoge?
 >     (B)  if (i != index && candidates[i] == candidates[i - 1])
@@ -158,10 +221,30 @@
 > Subsets II (LC-90)                                 <- Subsets hi, wahi baat: loop se PEHLE?
 >     (B)  if (i != index && nums[i] == nums[i - 1])
 >              continue;
+> ```
 >
+> <details><summary>Loop se pehle kya? (Combination Sum II, LC-40 · Subsets II, LC-90) Atak gaya? Khol</summary>
 >
+> `sort`. Dohraaye number paas-paas aa jaate, tabhi `[i] == [i - 1]` unhe pakadta.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Subsets II, LC-90):** loop ke andar `temp.push_back(nums[index])` likha tha.
+>
+> **Raasta:** `[1, 2, 2]`, pehli call, index = 0. Loop i = 1 pe aaya. nums[index] kya, nums[i] kya? [2] kabhi banega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> nums[index] har chakkar 1 hi deta, [2] kabhi nahi bana. `nums[i]`: index khada rehta, `i` chalta.
+>
+> </details>
+>
+> ```
 > Permutations (LC-46)                               <- order maayne rakhta: [1,2] aur [2,1] alag
->     (A)  if (temp.size() == nums.size())
+>     (A)  if (temp.size() == nums.size()) {
+>              ans.push_back(temp);
+>              return;
+>          }
 >     (B)  for (int i = 0; i < nums.size(); i++) {   (har baar 0 se)
 >              if (used[i])
 >                  continue;
@@ -171,10 +254,24 @@
 >              temp.pop_back();
 >              used[i] = false;                      (wapas chhoda)
 >          }
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Permutations, LC-46):** wapas aate waqt sirf `temp.pop_back()` kiya, `used[i] = false` nahi.
 >
+> **Raasta:** `[1, 2, 3]`. [1,2,3] ban ke wapas [1] pe aaye. Ab 3 liya, phir 2 lena hai: used[1] abhi kya hai? [1,3,2] banega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> true hi reh gaya, 2 band. Poore 6 me se sirf [1,2,3] aaya. Do cheez li thi (temp + used), dono wapas karo.
+>
+> </details>
+>
+> ```
 > Palindrome Partitioning (LC-131)                   <- nums[i] ki jagah TUKDA index se i tak
->     (A)  if (index >= s.size())
+>     (A)  if (index >= s.size()) {                  (poori string kat gayi)
+>              ans.push_back(curr);
+>              return;
+>          }
 >     (B)  if (isPalindrome(s, index, i)) {
 >              curr.push_back(s.substr(index, i - index + 1));
 >              solve(s, i + 1, curr, ans);
@@ -182,7 +279,15 @@
 >          }
 > ```
 >
-> Copy pe likh: `[1, 2, 3]` pe Subsets ka ped. Har node pe temp kya, aur [1, 3] kab bana?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Palindrome Partitioning, LC-131):** `s.substr(index, index - i + 1)` likha tha (12-Dec).
+>
+> **Raasta:** "aa" pe index = 0, i = 1. Ungli rakh ke gin: tukde me kitne akshar? Ab index - i + 1 kitna aaya, aur i - index + 1 kitna?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 2 akshar. index - i + 1 = 0, khaali string kat gayi. i - index + 1 = 2, sahi: doosra hissa LENGTH hai.
+>
+> </details>
 
 ### ▸ SUBSETS (LC-78)
 
@@ -1309,6 +1414,8 @@ vector<vector<string>> partition(string s)
 > Khaas lines:
 > ```
 > Word Search (LC-79)
+> if (i < 0 || i >= m || j < 0 || j >= n || vis[i][j] || board[i][j] != word[index])
+>     return false;                                  (sabse upar, bounds pehle)
 > vis[i][j] = true;                                  (mark)
 > index++;
 > if (solve(i + 1, j) ||                             (neeche)
@@ -1317,9 +1424,31 @@ vector<vector<string>> partition(string s)
 >     solve(i, j - 1))                               (left)    || : ek true -> baaki call nahi
 >     return true;
 > vis[i][j] = false;                                 (UN-mark = BACKTRACK)
-> bahar:  har cell pe  if (board[i][j] == word[0])  solve(...)
+> return index == word.size();                       (aakhri character bhi mil gaya?)
+>
+> bahar:  har cell pe  if (board[i][j] == word[0])  solve(...)      (index 0 se)
+>         true aaya to kya?  false aaya to kya?      (neeche JAAL)
 > ```
-> Copy pe likh: board ek row `B A A`, word `"AAB"`. Beech wale A se chalo, fail hua, wapas aaye. Ab aakhri A se: beech wala A milega? Un-mark na kiya hota to?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `vis[i][j] = false` (un-mark) nahi likha tha.
+>
+> **Raasta:** copy pe likh: board ek row `B A A`, word `"AAB"`. Beech wale A se chalo, fail hua, wapas aaye. Ab aakhri A se: beech wala A milega? Un-mark na kiya hota to?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Un-mark kiya to milega: aakhri A, beech wala A, B = true. Na kiya to beech wala A band, galat false.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **BAHAR KA JAAL:** loop me `if (solve(...) == false) return false;` likha, aur ant me `return true`.
+>
+> **Raasta:** wahi board, beech wala A fail hote hi `return false` kar diya. Aakhri A ki baari aayi? To `return true` kahan, aur `return false` kahan?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Baari hi nahi aayi. Loop me `if (solve(...) == true) return true;` aur saare cell dekh lene ke BAAD `return false;`
+>
+> </details>
 
 ### ▸ WORD SEARCH (LC-79)
 
@@ -1502,7 +1631,23 @@ bool exist(vector<vector<char>> &board, string word) {
 >     solve(open, close + 1, path + ')', ans, n);
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ doosre `if` ki jagah `else if` likha tha, aur dono pe `return solve(...)`.
+>
+> **Raasta:** n = 2, "(" pe khade ho: open 1, close 0. Dono shart jaancho: kitni sach? `else if` ya beech ke `return` se kitni chali?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Dono sach, par chali sirf pehli: "()()" kabhi nahi bana. Do ALAG `if`, bina `return`.
+>
+> </details>
+>
 > Copy pe likh: n = 2. "" se ped chala, kitni string bani?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 2: "(())" aur "()()".
+>
+> </details>
 
 ### ▸ GENERATE PARENTHESES (LC-22)
 
@@ -1651,13 +1796,56 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 > Khaas lines:
 > ```
 > Letter Combinations of a Phone Number (LC-17)
-> string str = mp[digits[index]];
+> if (index >= digits.size()) {
+>     ans.push_back(temp);
+>     return;
+> }
+> string str = mp[digits[index]];                    (mp['2'] = "abc", key character '2')
 > for (int i = 0; i < str.size(); i++) {
 >     temp.push_back(str[i]);
->     solve(index + 1, temp, mp, ans, digits);       (index + 1 kyun, i + 1 kyun nahi? copy dabba)
+>     solve(index + 1, temp, mp, ans, digits);
 >     temp.pop_back();
 > }
+> pehli call:  solve(0, temp, mp, ans, digits);
 > ```
+>
+> **JAAL 1: index + 1 ki jagah i + 1 likha.** test case: digits = "23"
+> ```
+> index = 0, "abc", i = 0   temp = "a"     ->  solve(1)
+> index = 1, "def", i = 0   temp = "ad"    ->  solve(0 + 1) = phir solve(1)
+> index = 1, "def", i = 0   temp = "add"   ->  phir solve(1), kabhi khatam nahi
+> ```
+> Ab index + 1 se chala: "ad" ke baad index kitna, aur wahan kya hua?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> index 2 = digits ki size. "ad" ans me gaya, wapas.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **JAAL 2: KHAALI DIGITS.**
+>
+> **Raasta:** test case: digits = "", sahi output []
+> ```
+> solve(0):  index 0 >= size 0   ->   khaali temp record   ->   ans = [""]
+> ```
+> [""] nahi, [] chahiye. solve bulaane se PEHLE kya likhoge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> `if (digits.size() == 0) return {};`
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `ans` GLOBAL rakha tha.
+>
+> **Raasta:** function ko digits = "2" se do baar bulao. Pehli baar ans me 3 shabd. Doosri baar shuru me ans khaali tha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Nahi, purane 3 pade the, ab 6 ho gaye. `ans` function ke ANDAR banao.
+>
+> </details>
 
 ### ▸ LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
 

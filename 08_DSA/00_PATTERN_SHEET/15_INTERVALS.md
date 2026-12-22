@@ -69,15 +69,49 @@
 > }
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Intervals, LC-56):** jodte waqt `ans.back()[1] = intervals[i][1]` likha, bina `max`.
+>
+> **Raasta:** `[1,10] [2,3]`. [2,3] poora [1,10] ke andar. Jodne ke baad end kya hona chahiye, aur bina max ke kya bana?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 10 rehna chahiye, 3 ban gaya. `max(ans.back()[1], intervals[i][1])`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Intervals, LC-56):** `intervals[i]` ko `intervals[i + 1]` se milaya (29-Jun).
+>
+> **Raasta:** `[1,10] [2,3] [4,5]`. [4,5] ko apne pichhle [2,3] se milao: chadhe? Ab [1,10] se milao: chadhe? Kisse milana sahi tha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> [2,3] se nahi chadhta, [1,10] se chadhta. Hamesha `ans.back()` se milao: wahi ab tak ka juda hua interval hai. Aakhri index pe `i + 1` bahar bhi jaata.
+>
+> </details>
+>
 > Ab har sawaal me sirf "kya badla":
 > ```
 > Meeting Rooms (LC-252)                             <- jodna nahi, overlap mila to seedha false
->     if (intervals[i][0] < ans.back()[1])           (Merge me >= tha, yahan < kyun? copy dabba)
+>     if (intervals.empty())
+>         return true;                               (sort se pehle, warna intervals[0] crash)
+>     if (intervals[i][0] < ans.back()[1])
 >         return false;
 >     else
 >         ans.push_back(intervals[i]);
+>     loop ke baad:  return true;
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Meeting Rooms, LC-252):** `<` ki jagah `<=` likha tha.
 >
+> **Raasta:** test case: `[1,5] [5,10]`   5 pe ek khatam, 5 pe doosri shuru. Dono meeting ho sakti? `<=` likha to kya lautta? (Merge me barabar bhi joda tha)
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Dono ho sakti, sahi true. `<=` pe 5 <= 5 sach, galat false. Isliye yahan sirf `<`.
+>
+> </details>
+>
+> ```
 > Insert Interval (LC-57)                            <- sort nahi (pehle se sorted), 3 hisse
 >     test case (neeche wala dry run): [1,3] [6,9], new = [2,5]
 >
@@ -94,7 +128,33 @@
 >     loop ke baad: new daalo, phir i = count se baaki  ->  [1,5] [6,9]
 > ```
 >
-> Copy pe: `[1,2] [3,5] [6,7] [8,10] [12,16]`, new `[4,8]`. Kaun left, kaun takraaya, kis pe break? new kitna bada hua?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Insert Interval, LC-57):** break ki shart END (`intervals[i][1]`) se sochi (10-Dec).
+>
+> **Raasta:** `[[1,5]]`, new `[2,3]`, sahi `[[1,5]]`. [1,5] ka END 5 > 3, to break? Ab uske SHURU pe ungli: 1 pe shuru, new ke baad shuru hua ya new uske andar hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> New uske andar hai, takraav tha, break nahi. "Baad me" = SHURU new ke end ke baad: `intervals[i][0] > newInterval[1]`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Insert Interval, LC-57):** left wale pe `intervals[i]` ki jagah `newInterval` push kar diya.
+>
+> **Raasta:** `[1,2] [12,16]`, new `[4,8]`. [1,2] pe ungli: wo new se pehle khatam. Abhi ans me kaun jaayega? New ko aage aur koi takra sakta?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> [1,2] khud jaayega (`intervals[i]`). New abhi bada ho sakta, wo loop ke BAAD ek hi baar.
+>
+> </details>
+>
+> Copy pe (Insert Interval, LC-57): `[1,2] [3,5] [6,7] [8,10] [12,16]`, new `[4,8]`. Kaun left, kaun takraaya, kis pe break? new kitna bada hua?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Left [1,2]. Takraaye [3,5], [6,7], [8,10]. Break [12,16] pe. New [3,10].
+>
+> </details>
 
 ### ▸ MERGE INTERVALS (LC-56)
 
@@ -530,12 +590,36 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 >     overlap += it.second;
 >     maxOverlap = max(maxOverlap, overlap);
 > }
+> return maxOverlap;
 > ```
 >
-> **Bhai: Car Pooling (LC-1094)**, upar wala hi, bas do line badli:
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Meeting Rooms II, LC-253):** line sweep bol ke phir greedy (sort + count++) pe chala gaya. Teen baar (6-Sep, 11-Dec, 19-Dec).
+>
+> **Raasta:** `[1,4] [2,5] [7,9] [3,6]`. Copy pe chaaron dande kheencho, 3 aur 4 ke beech khadi line: kitne dande kate? Sawaal "kitne HATAO" hai ya "kitne kamre"?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 3 kate = 3 kamre. "Kitne EK SAATH" = line sweep. "Kitne HATAO" = greedy (Non-overlapping Intervals, LC-435).
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Meeting Rooms II, LC-253):** khatam ka -1 `end + 1` pe likha tha.
+>
+> **Raasta:** `[1,5] [5,10]`. 5 pe ungli: ek khatam, doosri shuru. -1 ko 6 pe likha to 5 pe overlap kitna? Sach me kitne kamre chahiye?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 2 aata, chahiye 1: wahi kamra khaali ho ke mil gaya. -1 `end` pe hi.
+>
+> </details>
+>
+> **Bhai: Car Pooling (LC-1094)**, upar wala hi, bas itna badla (trips[i] = {count, start, end}):
 > ```
-> mp[from] += count;   mp[to] -= count;     (++ ki jagah utne log)
-> if (overlap > capacity) return false;     (max ki jagah seat se zyada? turant false)
+> mp[start] += count;                                (++ ki jagah utne log chadhe)
+> mp[end] -= count;                                  (utne utre)
+> if (overlap > capacity)
+>     return false;                                  (max ki jagah: seat se zyada? turant false)
+> loop ke baad:  return true;
 > ```
 
 ### ▸ MEETING ROOMS II (LC-253)
