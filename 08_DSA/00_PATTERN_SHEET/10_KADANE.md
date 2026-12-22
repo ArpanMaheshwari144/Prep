@@ -208,7 +208,7 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 #### ── AKELA SAWAAL (koi parivaar nahi): MAX SUBARRAY, running sum (Kadane ki neev) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: chalta jod rakho, jod minus hua to 0 se phir shuru.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: chalta jod rakho, pehle max me lo, jod minus hua to 0 se phir shuru.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Maximum Subarray (LC-53)

@@ -1181,7 +1181,7 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 #### ── AKELA SAWAAL (koi parivaar nahi): REMOVE ELEMENTS, prev sirf no-match pe aage ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: prev = aakhri BACHA hua node, curr = jise abhi dekh raha; head hatna ho to alag if.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: match pe prev->next = curr->next (prev wahin), no-match pe prev = curr; head hatna ho to alag if.** (prev = aakhri BACHA hua node, curr = jise abhi dekh raha.) Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Remove Linked List Elements (LC-203)
@@ -1535,7 +1535,7 @@ Node *mergeTwoLists(Node *a, Node *b) {
 #### ── AKELA SAWAAL (koi parivaar nahi): ADD TWO NUMBERS, carry ke saath jodo ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono list saath-saath chalo; naya node = sum % 10, carry = sum / 10.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono list ya carry bacha ho tab tak chalo; naya node = sum % 10, carry = sum / 10.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Add Two Numbers (LC-2)
@@ -2523,7 +2523,7 @@ Node *copyRandomList(Node *head) {
 #### ── AKELA SAWAAL (koi parivaar nahi): REORDER LIST, stack se peechhe wale beech me ghusao ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: saare node stack me, phir size / 2 baar top nikaal ke curr aur curr->next ke beech ghusao.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: saare node stack me, phir size / 2 baar top nikaal ke curr aur curr->next ke beech ghusao; ant me curr->next = NULL.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Reorder List (LC-143)

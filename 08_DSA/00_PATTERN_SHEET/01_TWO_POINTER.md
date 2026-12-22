@@ -2293,7 +2293,7 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 #### ── AKELA SAWAAL (koi parivaar nahi): SORT COLORS, teen ungli (low, mid, high) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: teen ungli, padhta sirf mid hai; 0 mila to low se swap, 2 mila to high se swap.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: teen ungli, padhta sirf mid hai; 0 mila to low se swap (dono aage), 2 mila to high se swap (high peeche, mid wahin).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Sort Colors (LC-75)

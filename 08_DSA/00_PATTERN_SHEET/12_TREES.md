@@ -417,7 +417,7 @@ int maxDepth(TreeNode *root) {
 #### ── AKELA SAWAAL (koi parivaar nahi): INVERT TREE, har node pe left-right swap ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono taraf neeche jao, phir apne do bachche aapas me badlo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono taraf neeche jao, phir apne do bachche aapas me badlo (pointer swap).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Invert Binary Tree (LC-226)
@@ -3006,7 +3006,7 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 #### ── AKELA SAWAAL (koi parivaar nahi): KTH SMALLEST IN BST, inorder = sorted ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder (left, root, right) apne aap sorted aata hai, usme se k-va number.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder (left, root, right) apne aap sorted aata hai, usme se k-va number (index k - 1).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Kth Smallest Element in a BST (LC-230)
