@@ -1200,22 +1200,10 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 > return {-1, -1};
 > ```
 >
-> Ab baaki teen me sirf "kya badla" (left / right ka naam low / high):
+> **Pehle sawaal padh.** Container aur 3Sum ka template, aur "ye template aur kahan" un sawaalon ke neeche hain.
+>
+> Ab Sum of Square me sirf "kya badla" (left / right ka naam low / high):
 > ```
-> Container With Most Water (LC-11)                  <- "mila" nahi hota, har baar paani gino
->     int max_area = INT_MIN;                        (loop se pehle)
->     while (low < high) {
->         int width = high - low;
->         int area = width * min(height[low], height[high]);
->         max_area = max(max_area, area);
->         if (height[low] < height[high])
->             low++;                                 (chhoti deewar hatao)
->         else
->             high--;
->     }
->     return max_area;
->
->
 > Sum of Square Numbers (LC-633)                     <- array nahi, khud banao
 >     int low = 0, high = sqrt(c);
 >     while (low <= high) {                          (<= : 2 = 1*1 + 1*1, dono same ho sakte)
@@ -1228,65 +1216,7 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 >             high--;
 >     }
 >     return false;
->
->
-> 3Sum (LC-15)                                       <- har i ke liye upar wala Two Sum II
->     sort(begin(nums), end(nums));                  (for loop se PEHLE)
->     for (int i = 0; i < nums.size(); i++) {
->         if (i > 0 && nums[i] == nums[i - 1])       (i > 0 pehle, warna i = 0 pe index -1 padhega)
->             continue;                              (warna jawab dohraega)
->         int low = i + 1, high = nums.size() - 1, sum = -nums[i];
->         while (low < high) {
->             if (nums[low] + nums[high] == sum) {
->                 ans.push_back({nums[low], nums[high], nums[i]});
->                 while (low < high && nums[low] == nums[low + 1])
->                     low++;                         (low ke dohraaye chhodo)
->                 while (low < high && nums[high] == nums[high - 1])
->                     high--;                        (high ke dohraaye chhodo)
->                 low++;                             (phir ek kadam aur, dono)
->                 high--;
->             }
->             else if (nums[low] + nums[high] < sum)
->                 low++;
->             else
->                 high--;
->         }
->     }
->     return ans;
 > ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Container With Most Water, LC-11):** badi deewar wali ungli andar ki thi
->
-> **Raasta:** height = [1, 8, 6, 2, 5, 4, 8, 3, 7]   (sahi jawab: 49). Badi deewar hatate gaye to:
->
-> ```
-> index 0 aur 8     deewar 1 aur 7     paani 8 * 1 = 8
-> index 0 aur 7     deewar 1 aur 3     paani 7 * 1 = 7
-> index 0 aur 6     deewar 1 aur 8     paani 6 * 1 = 6
-> ... deewar 1 wahin rahi, paani ghatta gaya, sabse bada 8   (GALAT)
-> ```
->
-> - Paani kis deewar pe ruka hua hai, chhoti ya badi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Chhoti deewar pe. Isliye chhoti wali ungli andar.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Container With Most Water, LC-11):** `max_area = area` har round, max nahi
->
-> **Raasta:** usi array pe area line se likh: 8, 49, 18, 40, 16, 15, 4, 6.
->
-> - Ant me max_area me kaunsa bacha?
-> - Chahiye kaunsa?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Aakhri wala 6 bacha.
-> - Chahiye 49. Isliye `max_area = max(max_area, area)`.
->
-> </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Two Sum II, LC-167):** `return {left, right}` likha tha
 >
@@ -1315,65 +1245,6 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 >
 > - Dekhni hai: 1 * 1 + 1 * 1 = 2.
 > - Isliye `low <= high`. `<` se loop ruk jaata, false aata.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **3Sum (LC-15) ka jaal: dohraaye chhode, par uske baad ka `low++`, `high--` nahi kiya.** test case: nums = [-2, 0, 0, 2, 2], i = 0, sum = 2
-> ```
-> low = 1, high = 4     0 + 2 = 2     mila
->                       low  doosre 0 tak gaya      ->  low = 2
->                       high pehle 2 tak aaya       ->  high = 3
->
-> low = 2, high = 3     0 + 2 = 2     PHIR mila
->                       bagal me same koi nahi      ->  low = 2, high = 3, koi nahi hila
->
-> low = 2, high = 3     wahi round, wahi group baar-baar, loop kabhi nahi rukta
-> ```
->
-> - Dohraaye chhodne ke baad ungli kis pe khadi hai: naye number pe ya aakhri dohre pe?
-> - To ab kya karna baaki?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Aakhri dohre pe khadi hai.
-> - Ek kadam aur, dono: `low++;` aur `high--;`
->
-> </details>
->
-> <details><summary><b>BOARD PE DRY RUN: 3Sum (LC-15), nums = [-2, 0, 0, 2, 2]</b> (dohra chhodne ke baad low / high kahan khade)</summary>
->
-> ```
-> KADAM 1    i = 0, sum = 2:   0 + 2 = 2   ->   mila, ans me [0, 2, -2]
->            -2    0     0     2     2
->            ^     ^                 ^
->            i     low               high
->
-> KADAM 2    low ke bagal me bhi 0   ->   dohra chhodo, low++
->            pehle                             ab
->            -2    0     0     2     2         -2    0     0     2     2
->            ^     ^                 ^         ^           ^           ^
->            i     low               high      i           low         high
->            low 1 se 2,  high 4 pe hi KHADA
->
-> KADAM 3    high ke bagal me bhi 2   ->   dohra chhodo, high--
->            pehle                             ab
->            -2    0     0     2     2         -2    0     0     2     2
->            ^           ^           ^         ^           ^     ^
->            i           low         high      i           low   high
->            low 2 pe hi KHADA,  high 4 se 3
->
-> KADAM 4    abhi bhi AAKHRI dohre pe khade (0 aur 2)   ->   ek kadam aur, low++ aur high--
->            pehle                             ab
->            -2    0     0     2     2         -2    0     0     2     2
->            ^           ^     ^               ^           ^     ^
->            i           low   high            i           high  low
->            low 2 se 3,  high 3 se 2
->            low 3 > high 2, i = 0 ka kaam khatam
->
-> aage ke i se kuch naya nahi mila, ans = [[0, 2, -2]]
-> ```
->
-> Kadam 4 na hota to low 2 aur high 3 pe hi khade rehte, wahi group phir milta.
 >
 > </details>
 
@@ -1410,6 +1281,46 @@ Kyun:   dono sire wale 4 (index 0 aur 4): chhoti 4 x distance 4 = 16.
         beech ki koi bhi jodi chhoti hai ya paas hai, isse kam.
 ```
 
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> badi height wala pointer andar
+>
+> `maxArea = area` har round (max nahi) (6-Apr): 49 aaya, agle round 18 ne mita diya · `return maxArea` hi bhool gaya (6-Apr, compile error)
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Container With Most Water, LC-11):** badi deewar wali ungli andar ki thi
+>
+> **Raasta:** height = [1, 8, 6, 2, 5, 4, 8, 3, 7]   (sahi jawab: 49). Badi deewar hatate gaye to:
+>
+> ```
+> index 0 aur 8     deewar 1 aur 7     paani 8 * 1 = 8
+> index 0 aur 7     deewar 1 aur 3     paani 7 * 1 = 7
+> index 0 aur 6     deewar 1 aur 8     paani 6 * 1 = 6
+> ... deewar 1 wahin rahi, paani ghatta gaya, sabse bada 8   (GALAT)
+> ```
+>
+> - Paani kis deewar pe ruka hua hai, chhoti ya badi?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Chhoti deewar pe. Isliye chhoti wali ungli andar.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Container With Most Water, LC-11):** `max_area = area` har round, max nahi
+>
+> **Raasta:** usi array pe area line se likh: 8, 49, 18, 40, 16, 15, 4, 6.
+>
+> - Ant me max_area me kaunsa bacha?
+> - Chahiye kaunsa?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Aakhri wala 6 bacha.
+> - Chahiye 49. Isliye `max_area = max(max_area, area)`.
+>
+> </details>
+
 
 <details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
 
@@ -1436,48 +1347,47 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH**
+> **▸ COPY + TEMPLATE** (height copy pe likh, phir har line ke neeche wali ungli chala; atka tabhi neeche CODE khol)
 >
 > ```
 > index  :  0  1  2  3  4  5  6  7  8
-> height :  1  8  6  2  5  4  8  3  7
+> height :  1  8  6  2  5  4  8  3  7        49 = index 1 (8) aur index 8 (7): chhoti 7 x distance 7
+>
+> low = 0                       pehla index
+> high = height.size() - 1      aakhri INDEX, yahan 8
+> max_area = INT_MIN            max chahiye, chhote se shuru
+>
+>
+> STEP 1: while (low < high)                   < kyun: ek hi index pe width 0
+>
+>     width = high - low;
+>     area = width * min(height[low], height[high]);
+>         low 0 (1)   high 8 (7)     8 x 1 = 8        min kyun: paani chhoti line tak hi rukta
+>         low 1 (8)   high 8 (7)     7 x 7 = 49
+>         low 1 (8)   high 7 (3)     6 x 3 = 18
+>
+>     max_area = max(max_area, area);
+>         18 aaya, par 49 hi rakha                    <- YAHAN FISLA THA (seedha = area likha tha)
+>
+>     height[low] < height[high]      ->  low++;      CHHOTI line wali ungli andar
+>         low 0 (1)   high 8 (7)     1 chhoti hai, low aage     <- YAHAN FISLA THA (badi hilayi)
+>             1 ko pakde rakha to chhoti 1 hi rahegi, distance ghatega, area kabhi nahi badhega
+>
+>     warna                           ->  high--;
+>         low 1 (8)   high 8 (7)     7 chhoti hai, high peeche
+>         low 1 (8)   high 6 (8)     barabar, koi bhi chalegi, code me high--
+>
+>
+> STEP 2: return max_area;                            49     <- YAHAN FISLA THA (likhna bhool gaya)
 > ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> index 1 (8) aur index 8 (7):  chhoti 7 x distance 7 = 49
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> low 0 (1)   high 8 (7)   chhoti 1 x distance 8 = 8    -> kaunsi ungli hile?
-> low 1 (8)   high 8 (7)   chhoti 7 x distance 7 = 49
-> low 1 (8)   high 7 (3)   chhoti 3 x distance 6 = 18   -> jawab me kya rakha?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. low 0 pe 1 wali line hai. Use pakde rakha to chhoti hamesha 1 hi rahegi, distance ghategi: area badh sakta? To har round kaunsi ungli andar?
-> 2. 49 ke baad 18 aaya. Jawab wala variable 18 ho gaya ya 49 hi raha? Kaise pakka karoge?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **area = (high - low) x `min(height[low], height[high])`** (paani chhoti line tak).
-> - **`max_area = max(max_area, area)`**, seedha `=` nahi.
-> - **CHHOTI line wali ungli andar** (wahi rok rahi hai). Barabar -> koi bhi, code me `high--`.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> badi height wala pointer andar
->
-> `maxArea = area` har round (max nahi) (6-Apr): 49 aaya, agle round 18 ne mita diya · `return maxArea` hi bhool gaya (6-Apr, compile error)
->
-> </details>
 
-**CODE**
+> [!NOTE]
+> **YE TEMPLATE YAHAN KYUN?**
+> - **dono edge se kyun:** distance sabse bada wahin. Andar aate gaye to distance sirf ghatega.
+> - **chhoti ungli hi kyun:** paani wahi rok rahi hai. Use hataye bina area badh hi nahi sakta.
+
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int maxArea(vector<int> &height) {
     int low = 0;
@@ -1495,6 +1405,33 @@ int maxArea(vector<int> &height) {
     return max_area;
 }
 ```
+
+</details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Dono edge se do ungli, VALUE dekh ke ek ko andar. Chaar jagah:
+> ```
+> TWO SUM II (LC-167), neeche
+>     sawaal       SORTED array, do number ka jod = target, unke index lautao (1 se ginti)
+>     kyun wahi    dono edge se, har round ek hi ungli andar
+>     badla        area ki jagah JOD.  == target pe return {left + 1, right + 1}
+>                  jod chhota to left++, bada to right--
+>
+> SUM OF SQUARES (LC-633), neeche
+>     sawaal       a*a + b*b = c, aise do number hain?
+>     kyun wahi    Two Sum II hi, bas array nahi diya
+>     badla        high = sqrt(c)  ·  low <= high  (dono same ho sakte)  ·  jod long long me
+>
+> 3SUM (LC-15), neeche
+>     sawaal       teen number ka jod 0, koi group dobara nahi
+>     kyun wahi    ek number pakka karo, baaki do = Two Sum II
+>     badla        pehle sort, har i pe  sum = -nums[i],  aur dohre teen jagah chhodo
+>
+> TRAPPING RAIN WATER (LC-42), neeche AKELA sawaal
+>     sawaal       saare gaddhon ka paani JODO (yahan sabse bada EK paani tha)
+>     kyun wahi    chhoti deewar wali ungli hi andar
+>     badla        andar aane se pehle us ek bar ka paani: leftMax / rightMax se
+> ```
 
 
 
@@ -1764,6 +1701,70 @@ Output: [0,0,0]
 Kyun:   0 + 0 + 0 = 0. ek hi group.
 ```
 
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> match pe sirf skip loop, uske baad `low++` / `high--` nahi · `nums[low] == nums[low + 1] && low < high` (range pehle) · `nums[i] == nums[i - 1]` bina `i > 0` · jodi milne pe `low++` / `high--` ki jagah `continue` (REDO_4, copy pe pakda)
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **3Sum (LC-15) ka jaal: dohraaye chhode, par uske baad ka `low++`, `high--` nahi kiya.** test case: nums = [-2, 0, 0, 2, 2], i = 0, sum = 2
+> ```
+> low = 1, high = 4     0 + 2 = 2     mila
+>                       low  doosre 0 tak gaya      ->  low = 2
+>                       high pehle 2 tak aaya       ->  high = 3
+>
+> low = 2, high = 3     0 + 2 = 2     PHIR mila
+>                       bagal me same koi nahi      ->  low = 2, high = 3, koi nahi hila
+>
+> low = 2, high = 3     wahi round, wahi group baar-baar, loop kabhi nahi rukta
+> ```
+>
+> - Dohraaye chhodne ke baad ungli kis pe khadi hai: naye number pe ya aakhri dohre pe?
+> - To ab kya karna baaki?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Aakhri dohre pe khadi hai.
+> - Ek kadam aur, dono: `low++;` aur `high--;`
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: 3Sum (LC-15), nums = [-2, 0, 0, 2, 2]</b> (dohra chhodne ke baad low / high kahan khade)</summary>
+>
+> ```
+> KADAM 1    i = 0, sum = 2:   0 + 2 = 2   ->   mila, ans me [0, 2, -2]
+>            -2    0     0     2     2
+>            ^     ^                 ^
+>            i     low               high
+>
+> KADAM 2    low ke bagal me bhi 0   ->   dohra chhodo, low++
+>            pehle                             ab
+>            -2    0     0     2     2         -2    0     0     2     2
+>            ^     ^                 ^         ^           ^           ^
+>            i     low               high      i           low         high
+>            low 1 se 2,  high 4 pe hi KHADA
+>
+> KADAM 3    high ke bagal me bhi 2   ->   dohra chhodo, high--
+>            pehle                             ab
+>            -2    0     0     2     2         -2    0     0     2     2
+>            ^           ^           ^         ^           ^     ^
+>            i           low         high      i           low   high
+>            low 2 pe hi KHADA,  high 4 se 3
+>
+> KADAM 4    abhi bhi AAKHRI dohre pe khade (0 aur 2)   ->   ek kadam aur, low++ aur high--
+>            pehle                             ab
+>            -2    0     0     2     2         -2    0     0     2     2
+>            ^           ^     ^               ^           ^     ^
+>            i           low   high            i           high  low
+>            low 2 se 3,  high 3 se 2
+>            low 3 > high 2, i = 0 ka kaam khatam
+>
+> aage ke i se kuch naya nahi mila, ans = [[0, 2, -2]]
+> ```
+>
+> Kadam 4 na hota to low 2 aur high 3 pe hi khade rehte, wahi group phir milta.
+>
+> </details>
+
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -1779,45 +1780,61 @@ upar TWO SUM II ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH**
+> **▸ COPY + TEMPLATE** (nums copy pe likh, phir har STEP ke neeche wala i / low / high chala; atka tabhi neeche CODE khol)
 >
 > ```
-> nums :  -1   0   1   2   -1   -4
+> nums  :  -1   0   1   2  -1  -4          jawab:  [-1, -1, 2]  aur  [-1, 0, 1]
+>                                          -1 do baar hai, par [-1, 0, 1] sirf ek baar
+>
+>
+> STEP 1: sort(begin(nums), end(nums));    kyun: two pointer sorted pe hi, aur dohre bagal me aa jaate
+>
+>         index :   0   1   2   3   4   5
+>         nums  :  -4  -1  -1   0   1   2
+>
+>
+> STEP 2: i = 0 se loop, har i pe ek number PAKKA
+>
+>     i > 0 && nums[i] == nums[i - 1]    ->  continue;
+>         i = 2 (-1)      pichhla bhi -1, chhodo.  warna [-1, 0, 1] dobara
+>         i > 0 PEHLE kyun: i = 0 pe nums[-1]          <- YAHAN FISLA THA (i > 0 nahi likha tha)
+>
+>     low = i + 1,  high = nums.size() - 1,  sum = -nums[i]
+>         i = 1 (-1)      low 2, high 5, sum = 1
+>                         minus kyun: baaki do ka jod = pakke ka ulta, tabhi teeno 0
+>
+>
+> STEP 3: while (low < high)               baaki do ka jod = TWO SUM II hi
+>
+>     nums[low] + nums[high] == sum      ->  ans.push_back({nums[low], nums[high], nums[i]});
+>         low 2 (-1), high 5 (2)      -1 + 2 = 1 mila      [-1, 2, -1]
+>
+>         phir bagal ke dohre chhodo:
+>             while (low < high && nums[low] == nums[low + 1])      low++;
+>             while (low < high && nums[high] == nums[high - 1])    high--;
+>                 low < high PEHLE kyun: warna low + 1 array ke bahar     <- YAHAN FISLA THA (baad me)
+>
+>         phir BHI ek kadam, dono:
+>             low++;
+>             high--;                                  <- YAHAN FISLA THA (ye do line nahi likhi)
+>                 low 3 (0), high 4 (1)      0 + 1 = 1 ye bhi mila
+>                 na hilte to wahi group baar-baar, loop kabhi nahi rukta
+>
+>     jod < sum                          ->  low++;
+>     warna                              ->  high--;
+>
+>
+> STEP 4: return ans;
 > ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> [-1, -1, 2]  aur  [-1, 0, 1]
-> -1 do baar hai, par [-1, 0, 1] sirf ek baar
-> ```
->
-> **▸ CODE KI TARAH CHAL** (ek number pakka, baaki do ka jod = uska ulta)
->
-> ```
-> pakka -1 (index 0)   baaki do ka jod 1 chahiye   0 + 1 = 1   -> [-1, 0, 1]
-> pakka -1 (index 4)   baaki do ka jod 1 chahiye   0 + 1 = 1   -> [-1, 0, 1] PHIR?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Baaki do ka jod dhoondhna = kaunsa sawaal? Wo chalane ke liye, aur dono -1 bagal me laane ke liye, loop se PEHLE kya karoge?
-> 2. Dohra group kin-kin ungliyon se aa sakta? Jodi milne ke baad low aur high ko kitna hilaoge, aur bagal me same number ho to?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **sort PEHLE:** `[-4, -1, -1, 0, 1, 2]`. Ab har i pe TWO SUM II, `sum = -nums[i]`, low = i + 1.
-> - **dohra teen jagah se:** i (`i > 0 && nums[i] == nums[i - 1]` -> continue), low, high.
-> - **jodi mili -> push, bagal ke same chhodo (`low < high` PEHLE), phir bhi `low++`, `high--`.**
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> match pe sirf skip loop, uske baad `low++` / `high--` nahi · `nums[low] == nums[low + 1] && low < high` (range pehle) · `nums[i] == nums[i - 1]` bina `i > 0` · jodi milne pe `low++` / `high--` ki jagah `continue` (REDO_4, copy pe pakda)
->
-> </details>
 
-**CODE**
+> [!NOTE]
+> **YE TEMPLATE YAHAN KYUN?**
+> - **ek number pakka kyun:** teen ungli ek saath nahi sambhalti. Ek pakka kiya to bacha Two Sum II.
+> - **sort kyun:** jod chhota ho to low aage, bada ho to high peeche, ye sorted pe hi chalta.
+> - **dohra teen jagah kyun:** i, low, high, teeno se wahi group dobara aa sakta.
+
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jinka sum 0
     vector<vector<int>> ans;
@@ -1848,6 +1865,11 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
     return ans;
 }
 ```
+
+</details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Upar TWO SUM II (LC-167) me, wahi andar chal raha; poore parivaar ki list CONTAINER ke neeche. Iske neeche koi bhai nahi, parivaar yahin khatam.
 
 **Milte-julte (mann ho to):** LC-16 3Sum Closest · LC-18 4Sum
 
@@ -2806,28 +2828,50 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: jo deewar chhoti (height[left] <= height[right]) usi taraf faisla; leftMax bada to paani jodo, warna leftMax badlo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Trapping Rain Water (LC-42)
-> left = 0, right = n - 1, leftMax = 0, rightMax = 0, ans = 0
-> while (left < right) {
->     if (height[left] <= height[right]) {           (chhoti DEEWAR wali taraf faisla)
->         if (leftMax > height[left])
->             ans += leftMax - height[left];         (paani jodo)
->         else
->             leftMax = height[left];                (nayi unchi deewar)
->         left++;
->     }
->     else {                                         (wahi sab right pe)
->         if (rightMax > height[right])
->             ans += rightMax - height[right];
->         else
->             rightMax = height[right];
->         right--;
->     }
-> }
-> return ans;
-> ```
+>
+> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+
+### ▸ TRAPPING RAIN WATER (LC-42)
+
+**SAWAAL**
+
+height[] me buildings ki height di hai, har building ki width 1 hai.
+Baarish ke baad buildings ke beech ke gaddhon me kul kitna paani rukega, wo lautao.
+
+**Example 1**
+```
+Input:  height = [4,2,0,3,2,5]
+Output: 9
+Kyun:   index  :  0  1  2  3  4  5
+        height :  4  2  0  3  2  5
+        paani  :  0  2  4  1  2  0
+        har building ke upar paani = min(left ka sabse uncha, right ka sabse uncha) - apni height.
+        yahan left me 4, right me 5: chhota 4 tak paani bharega. 2+4+1+2 = 9.
+```
+
+**Example 2**
+```
+Input:  height = [0,1,0,2,1,0,1,3,2,1,2,1]
+Output: 6
+Kyun:   index  :  0  1  2  3  4  5  6  7  8  9  10  11
+        height :  0  1  0  2  1  0  1  3  2  1  2   1
+        paani  :  0  0  1  0  1  2  1  0  0  1  0   0
+        1+1+2+1+1 = 6.
+```
+
+**Example 3**
+```
+Input:  height = [2,0,2]
+Output: 2
+Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
+```
+
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> faisla `leftMax <= rightMax` pe (`[4,1,4,1] -> 0`, sahi 3)
+>
+> - 23-Sep grill: pattern me stack / histogram bol diya ("maine mix kar diya stack ka, bol diya histogram"). Trapping = har gaddhe ka paani JODO, two pointer + leftMax / rightMax. Histogram = sabse bada EK block, stack. 1-Dec ko ulta bhi hua (histogram sun ke trapping pe gaya).
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Trapping Rain Water, LC-42):** pattern me stack / histogram bol diya tha
 >
@@ -2904,41 +2948,6 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 >
 > </details>
 
-### ▸ TRAPPING RAIN WATER (LC-42)
-
-**SAWAAL**
-
-height[] me buildings ki height di hai, har building ki width 1 hai.
-Baarish ke baad buildings ke beech ke gaddhon me kul kitna paani rukega, wo lautao.
-
-**Example 1**
-```
-Input:  height = [4,2,0,3,2,5]
-Output: 9
-Kyun:   index  :  0  1  2  3  4  5
-        height :  4  2  0  3  2  5
-        paani  :  0  2  4  1  2  0
-        har building ke upar paani = min(left ka sabse uncha, right ka sabse uncha) - apni height.
-        yahan left me 4, right me 5: chhota 4 tak paani bharega. 2+4+1+2 = 9.
-```
-
-**Example 2**
-```
-Input:  height = [0,1,0,2,1,0,1,3,2,1,2,1]
-Output: 6
-Kyun:   index  :  0  1  2  3  4  5  6  7  8  9  10  11
-        height :  0  1  0  2  1  0  1  3  2  1  2   1
-        paani  :  0  0  1  0  1  2  1  0  0  1  0   0
-        1+1+2+1+1 = 6.
-```
-
-**Example 3**
-```
-Input:  height = [2,0,2]
-Output: 2
-Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
-```
-
 
 
 > [!TIP]
@@ -2947,62 +2956,66 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 > 1. Sawaal paani ka JOD maang raha hai ya sabse bada ek rectangle?
 > 2. Har index pe paani kisse tay hota hai: left ki sabse oonchi aur right ki sabse oonchi, ya agla chhota?
 >
-> Jawab neeche "TU YAHAN FISLA THA" wale dabbe me.
+> Jawab upar "TU YAHAN FISLA THA" wale dabbe me.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (har number = building ki height, har building 1 chaudi)
+> **▸ COPY + TEMPLATE** (height copy pe likh, phir har line ke neeche wali ungli chala; atka tabhi neeche CODE khol)
 >
 > ```
-> index :  0  1  2  3
-> height:  4  1  4  1
+> index :  0  1  2  3          (har number = building ki height, har building 1 chaudi)
+> height:  4  1  4  1          jawab 3
 >
-> 4 |  #     #
-> 3 |  #     #
+> 4 |  #     #                 index 1: left 4, right 4, zameen 1  ->  paani 3
+> 3 |  #     #                 index 3: right me deewar nahi, beh jaata
 > 2 |  #     #
 > 1 |  #  #  #  #
 >   +------------
 >      0  1  2  3
+>
+> left = 0,     right = n - 1             ek ungli left se, ek right se
+> leftMax = 0,  rightMax = 0              abhi koi deewar dekhi nahi
+> ans = 0
+>
+>
+> STEP 1: while (left < right)            har round EK hi taraf ka bar niptao
+>         < kyun: milne ki jagah sabse oonchi deewar, uspe paani nahi
+>
+>     height[left] <= height[right]       LEFT chhoti ya barabar, left wala bar niptao
+>                                         faisla DEEWAR pe, max pe nahi     <- YAHAN FISLA THA
+>                                         kyun: right me badi deewar pakki khadi hai
+>
+>         leftMax > height[left]     ->  ans += leftMax - height[left];         paani jodo
+>             left 1 (1), leftMax 4         4 - 1 = 3
+>         warna                      ->  leftMax = height[left];                nayi deewar
+>             left 0 (4), leftMax 0         leftMax = 4
+>         left++;                        dono haal me, ungli andar
+>
+>     warna                               RIGHT chhoti, wahi sab right pe
+>
+>         rightMax > height[right]   ->  ans += rightMax - height[right];       paani jodo
+>         warna                      ->  rightMax = height[right];              nayi deewar
+>         right--;                       dono haal me, ungli andar
+>
+>
+> STEP 2: return ans;                     3, dono ungli index 2 (4) pe mili
 > ```
 >
-> **▸ AANKH SE DEKH**
+> <details><summary>BRUTE se kaise nikla (dry run ke baad khol)</summary>
 >
-> ```
-> index 1: left 4, right 4, zameen 1  ->  paani 3
-> index 3: right me deewar nahi, beh jaata   ->  jawab 3
-> ```
->
-> **▸ CODE KI TARAH CHAL** (ek ungli left se, ek right se, har round EK taraf ka bar niptao)
->
-> ```
-> left 0 (4)   right 3 (1)   leftMax 0, rightMax 0
->                            ek round me EK hi taraf ka bar niptana hai: kaunsi taraf, aur kis cheez ko dekh ke?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Kis taraf ka bar niptana safe hai, wo faisla deewar (height) dekh ke kiya, ya ab tak ke max dekh ke? Max dekh ke (left ka max <= right ka max) chala ke dekh: shuru me dono max 0, ans kitna aaya?
-> 2. left 2, right 2: dono ek hi bar pe mile. Is bar pe paani ho sakta tha? To loop kab ruke?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **faisla DEEWAR pe:** `height[left] <= height[right]` -> left niptao, warna right. Max pe NAHI. Jis taraf niptao, doosri taraf badi deewar pakki khadi hai.
-> - **niptane wali taraf:** max > apni height -> `ans += max - height`, warna max = height (nayi deewar). Phir wahi ungli andar.
-> - **leftMax / rightMax 0 se, `while (left < right)`:** milne ki jagah sabse oonchi deewar, uspe paani nahi.
 > - **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [0,1,0,2,1,0,1,3,2,1,2,1] me index 5 (height 0) pe khade ho: paani kitna rukega? kis-kis ko dekhna pada, kis taraf? pehle bar (index 0) pe kya? har bar pe yahi dobara karoge to kitna kaam? kya pehle se rakh loge?
 > - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): har bar pe khade ho -> peeche sabse oonchi building, aage sabse oonchi building, dono ka min - apni height = paani ([0,1,0,2,1,0,1,3,2,1,2,1] me index 5: peeche 2, aage 3, min 2, 2 - 0 = 2). Pehla bar: left deewar nahi, paani beh jaata. Har bar pe peeche / aage dobara dhoondhna bekaar -> do array (leftMax, rightMax), ya do variable leftMax / rightMax + do pointer: chhoti taraf chalo, ans += max - apni height.
 >
 > </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> faisla `leftMax <= rightMax` pe (`[4,1,4,1] -> 0`, sahi 3)
->
-> - 23-Sep grill: pattern me stack / histogram bol diya ("maine mix kar diya stack ka, bol diya histogram"). Trapping = har gaddhe ka paani JODO, two pointer + leftMax / rightMax. Histogram = sabse bada EK block, stack. 1-Dec ko ulta bhi hua (histogram sun ke trapping pe gaya).
->
-> </details>
+
+> [!NOTE]
+> **YE TEMPLATE YAHAN KYUN?**
+> - **leftMax / rightMax kyun:** ek bar pe paani uski left aur right ki sabse oonchi deewar se tay hota.
+> - **ek hi round me ek bar kyun:** chhoti taraf ki had pakki ho chuki, doosri taraf badi deewar khadi hai.
+> - **jodna kyun, max nahi:** har gaddhe ka paani chahiye, sabse bada ek nahi.
 
 > [!IMPORTANT]
 > **Sawaal:** do pointer me har kadam pe sirf EK taraf ka paani gin ke aage badh jaate hain, doosri taraf poori
@@ -3035,7 +3048,8 @@ max abhi current deewar ko shaamil kiye bina -> milne ki jagah galat -> ek khamb
 > bar i ke upar paani = min(leftMax[i], rightMax[i]) - height[i]   (min: chhoti side se bah jaata)
 > O(n) space wala: leftMax[] aage se, rightMax[] peeche se, ans += min(..) - height[i]
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int trap(vector<int> &height) {             // O(1) space, two pointer
     int n = height.size();
@@ -3060,6 +3074,12 @@ int trap(vector<int> &height) {             // O(1) space, two pointer
     return ans;
 }
 ```
+
+</details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Poora template aur kahin nahi, ye akela hai.
+> Sirf ungli hilane wali chaal (chhoti deewar wali ungli andar) upar CONTAINER (LC-11) me bhi hai.
 
 <details><summary>TASVEER + DRY RUN: [4,2,0,3,2,5] -> 9 (dry run ke baad khol)</summary>
 
