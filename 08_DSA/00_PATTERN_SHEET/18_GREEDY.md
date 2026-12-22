@@ -1764,6 +1764,26 @@ Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
 >
 > </details>
 
+**TEMPLATE** (isse poora code likh; atka tabhi neeche CODE khol)
+
+```
+STEP 1: n = hand.size()
+        n % groupSize != 0        ->  return false;              (barabar bant hi nahi sakte)
+
+STEP 2: map<int, int> mp                                         (map kyun: sabse chhota patta pehle chahiye)
+        poore hand pe loop        ->  mp[it]++;                  (patta -> kitni baar)
+
+STEP 3: jab tak mp khaali nahi
+        int curr = mp.begin()->first;                            (C++ ka SYNTAX. sabse chhota patta)
+                                                                 (int, auto & NAHI: erase pe & wala mit jaata)
+        i = 0 se, groupSize baar loop                            (group: curr, curr + 1, curr + 2 ...)
+            mp[curr + i] == 0     ->  return false;              (lagaataar wala patta nahi mila)
+            mp[curr + i]--;
+            ginti 0 hui           ->  mp.erase(curr + i);        (warna begin() wahi khaali patta deta)
+
+STEP 4: return true;
+```
+
 <details><summary><b>CODE</b> (poora, teri ★ lines ke saath)</summary>
 
 ```cpp
