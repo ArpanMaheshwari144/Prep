@@ -48,29 +48,167 @@
 > void merge(nums, l, mid, r)
 >     int n1 = mid - l + 1;                          (L ka size)
 >     int n2 = r - mid;                              (R ka size)
->     int k = l;
->     do for: sirf COPY (left hissa L me, right hissa R me), jodna nahi
+>     vector<int> L(n1), R(n2);
+>
+>     int k = l;                                     (dono for = sirf COPY, jodna nahi)
+>     for (int i = 0; i < n1; i++) {
+>         L[i] = nums[k];
+>         k++;
+>     }
+>     for (int i = 0; i < n2; i++) {
+>         R[i] = nums[k];
+>         k++;
+>     }
+>
 >     int i = 0, j = 0;
 >     k = l;                                         (dobara l se, 0 se nahi)
->     teen while: (1) dono me bache  (2) sirf L me bache  (3) sirf R me bache
->                 L[i], R[j] me jo chhota wo nums[k] pe, uski ungli aage, k++
+>     while (i < n1 && j < n2) {                     (1: dono me bache, ab JODO)
+>         if (L[i] <= R[j]) {                        (barabar ho to left pehle)
+>             nums[k] = L[i];
+>             i++;
+>         }
+>         else {
+>             nums[k] = R[j];
+>             j++;
+>         }
+>         k++;
+>     }
+>     while (i < n1) {                               (2: sirf L me bache)
+>         nums[k] = L[i];
+>         i++;
+>         k++;
+>     }
+>     while (j < n2) {                               (3: sirf R me bache)
+>         nums[k] = R[j];
+>         j++;
+>         k++;
+>     }
 >
 >
 > Count Inversions (GFG)                             <- upar wala, bas
->     while (1) ke else me (R[j] chhota):   invCount += n1 - i;
->     merge / mergeSort void ki jagah long long lautaye:
->     invCount = left ki ginti + right ki ginti + merge ki ginti      (l >= r pe 0)
+>
+> long long merge(nums, l, mid, r)                   (void ki jagah long long)
+>     long long invCount = 0;
+>     pehle while ka else:
+>         invCount += n1 - i;                        (R[j] chhota nikla, gino)
+>         nums[k] = R[j];
+>         j++;
+>     ant me:
+>         return invCount;
+>
+> long long mergeSort(nums, l, r)
+>     long long invCount = 0;
+>     if (l >= r)
+>         return invCount;
+>     int mid = l + (r - l) / 2;
+>     invCount += mergeSort(nums, l, mid);           (left ki ginti)
+>     invCount += mergeSort(nums, mid + 1, r);       (right ki ginti)
+>     invCount += merge(nums, l, mid, r);            (merge ki ginti)
+>     return invCount;
 > ```
-> Copy pe likh: tera [3, 2, 1, 5]. Kahan tak toda, kaise joda?
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Sort, GFG / LC-912):** left hissa `mergeSort(nums, l, mid - 1)` likha tha
+> **Copy pe likh:** tera [3, 2, 1, 5].
 >
-> **Raasta:** [3, 2, 1, 5], l = 0, mid = 1. `mid - 1` se left me sirf index 0 gaya, right me index 2..3. Ungli rakh: index 1 wala 2 kis hisse me gaya?
+> - Kahan tak toda?
+> - Kaise joda?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - Kisi me nahi gaya, isliye [1, 3, 2, 5] aaya (galat). Sahi: `mergeSort(nums, l, mid)`, mid left hisse ka hi hai, use abhi sort karna baaki hai.
-> - Toda: ek-ek number tak. Joda: [3] [2] -> [2, 3], [1] [5] -> [1, 5], phir dono -> [1, 2, 3, 5].
+> - Ek-ek number tak toda.
+> - Aise joda:
+>
+> ```
+> [3] + [2]          ->  [2, 3]
+> [1] + [5]          ->  [1, 5]
+> [2, 3] + [1, 5]    ->  [1, 2, 3, 5]
+> ```
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Sort, GFG / LC-912):** left hissa `mergeSort(nums, l, mid - 1)` likha tha
+>
+> **Raasta:** [3, 2, 1, 5], l = 0, mid = 1, r = 3. `mid - 1` se ye hisse bane:
+>
+> ```
+> left     index 0..0     [3]
+> right    index 2..3     [1, 5]
+> ```
+>
+> - Ungli rakh: index 1 wala 2 kis hisse me gaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Kisi me nahi gaya. Wo sort hua hi nahi, isliye [1, 3, 2, 5] aaya (galat).
+> - Sahi: `mergeSort(nums, l, mid)`. mid left hisse ka hi hai.
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: L = [2, 3], R = [1, 5]</b> (aakhri merge: i L pe, j R pe, k nums pe)</summary>
+>
+> ```
+> KADAM 1    L[i] = 2, R[j] = 1   ->   R wala chhota, nums[0] = 1
+>            pehle                          ab
+>            L    :  2   3                  L    :  2   3
+>                    ^                              ^
+>                    i                              i
+>
+>            R    :  1   5                  R    :  1   5
+>                    ^                                  ^
+>                    j                                  j
+>
+>            nums :  _   _   _   _          nums :  1   _   _   _
+>                    ^                                  ^
+>                    k                                  k
+>            i 0 pe hi KHADA,  j 0 se 1,  k 0 se 1
+>
+> KADAM 2    L[i] = 2, R[j] = 5   ->   L wala chhota, nums[1] = 2
+>            pehle                          ab
+>            L    :  2   3                  L    :  2   3
+>                    ^                                  ^
+>                    i                                  i
+>
+>            R    :  1   5                  R    :  1   5
+>                        ^                              ^
+>                        j                              j
+>
+>            nums :  1   _   _   _          nums :  1   2   _   _
+>                        ^                                  ^
+>                        k                                  k
+>            i 0 se 1,  j 1 pe hi KHADA,  k 1 se 2
+>
+> KADAM 3    L[i] = 3, R[j] = 5   ->   L wala chhota, nums[2] = 3
+>            pehle                          ab
+>            L    :  2   3                  L    :  2   3
+>                        ^                          (i = 2, bahar)
+>                        i
+>
+>            R    :  1   5                  R    :  1   5
+>                        ^                              ^
+>                        j                              j
+>
+>            nums :  1   2   _   _          nums :  1   2   3   _
+>                            ^                                  ^
+>                            k                                  k
+>            i 1 se 2,  j 1 pe hi KHADA,  k 2 se 3
+>
+> KADAM 4    L khatam, R me 5 bacha   ->   seedha nums[3] = 5
+>            pehle                          ab
+>            L    :  2   3                  L    :  2   3
+>                    (i = 2, bahar)                 (i = 2, bahar)
+>
+>            R    :  1   5                  R    :  1   5
+>                        ^                          (j = 2, bahar)
+>                        j
+>
+>            nums :  1   2   3   _          nums :  1   2   3   5
+>                                ^                  (k = 4, bahar)
+>                                k
+>            i 2 pe hi KHADA,  j 1 se 2,  k 3 se 4
+>
+> nums = [1, 2, 3, 5]
+> ```
+>
+> Har kadam me `k` zaroor hila. `i` aur `j` me se sirf wahi hila jiska number likha.
 >
 > </details>
 >
@@ -82,12 +220,20 @@
 >
 > **COUNT INVERSIONS: `n1 - i` kahan se aaya?** test case: nums = [1, 4, 6, 2, 5], bada merge
 > ```
-> L = [1, 4, 6]    R = [2, 5]      n1 = 3 (L me kitne),  i = 1 (4 pe khade),  j = 0 (2 pe khade)
-> 4 > 2            ->  ulti jodi (4, 2)
-> L sorted hai     ->  4 ke AAGE wala 6 bhi 2 se bada  ->  ulti jodi (6, 2)
-> ek jhatke me 2 jodi mili:  i se L ke end tak kitne bache  =  n1 - i  =  3 - 1  =  2
+> L = [1, 4, 6]        n1 = 3  (L me kitne)
+> R = [2, 5]
+> i = 1                4 pe khade
+> j = 0                2 pe khade
+>
+> 4 > 2                ulti jodi (4, 2)
+> 6 > 2                ulti jodi (6, 2)     L sorted hai, 4 ke AAGE wala 6 bhi 2 se bada
+>
+> ek jhatke me 2 jodi mili
+> i se L ke end tak kitne bache  =  n1 - i  =  3 - 1  =  2
 > ```
-> `mid - l + 1` = 3 = poora L, usme 1 bhi gin liya jo pehle hi nikal chuka. Aur `mid` nums ka index hai, `i` L ka index: dono ko aapas me mat ghatao.
+>
+> - `mid - l + 1` kyun galat: ye 3 hai, yaani poora L. Usme 1 bhi gin liya, jo pehle hi nikal chuka.
+> - `mid - i + 1` kyun galat: `mid` nums ka index hai, `i` L ka index. Dono ko aapas me mat ghatao.
 >
 > **COUNT INVERSIONS ka jaal: barabar number.** test case: nums = [2, 2, 2]   (sahi jawab: 0)
 > ```
@@ -96,11 +242,13 @@
 > [2, 2] + [2]   ->  2 gine
 > kul 3   (GALAT)
 > ```
-> Barabar aaye to pehle kaun jaayega, L wala ya R wala?
+>
+> - Barabar aaye to pehle kaun jaayega, L wala ya R wala?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> L wala: `if (L[i] <= R[j])`. Barabar pe else me gaye hi nahi, to ginti bhi nahi hui.
+> - L wala: `if (L[i] <= R[j])`.
+> - Barabar pe else me gaye hi nahi, to ginti bhi nahi hui.
 >
 > </details>
 
@@ -449,30 +597,57 @@ long long countInversions(vector<int> &nums)
 > ```
 > Cyclic Sort
 >
-> int cyclicSort(arr)
->     int swaps = 0, i = 0;
->     while (i < arr.size())
->         if (i + 1 != arr[i])            kursi pe galat banda
->             int index = arr[i] - 1;     uski apni kursi
->             swap(arr[i], arr[index]);   wahan bhej
+> int cyclicSort(vector<int> &arr)
+>     int swaps = 0;
+>     int i = 0;
+>     while (i < arr.size()) {
+>         if (i + 1 != arr[i]) {                     (kursi pe galat banda)
+>             int index = arr[i] - 1;                (uski apni kursi)
+>             swap(arr[i], arr[index]);              (wahan bhej)
 >             swaps++;
->         i++ kab?                        neeche jaal
+>         }
+>         else
+>             i++;                                   (sahi banda baitha, tabhi aage)
+>     }
 >     return swaps;
 >
 >
-> Shift phir Swap (PayPal OA)                   <- upar wala, bas
->     int mini = INT_MAX, shift = 0;
->     n baar (shift 0 se n - 1):
->         mini = min(mini, shift + cyclicSort(COPY));             pehle gino
->         arr.push_back(arr[0]); arr.erase(arr.begin());          phir shift
+> Shift phir Swap (PayPal OA)                        <- upar wala, bas
+>
+> int cyclicSort(vector<int> arr)                    (& nahi: copy pe gino)
+>     ... upar wala hi ...
+>
+> int countMinimumOperations(vector<int> arr)
+>     int mini = INT_MAX;
+>     int shift = 0;
+>     for (int i = 0; i < arr.size(); i++) {         (shift 0 se n - 1 tak)
+>         mini = min(mini, shift + cyclicSort(arr)); (pehle gino)
+>         arr.push_back(arr[0]);                     (phir shift)
+>         arr.erase(arr.begin());
 >         shift++;
+>     }
 >     return mini;
 > ```
-> Copy pe likh: tera [5, 3, 1, 2, 4]. Kitne swap?
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Cyclic Sort ka jaal: `i++` kab?** test case: arr = [5, 3, 1, 2, 4]
+> **Copy pe likh:** tera [5, 3, 1, 2, 4]. Kitne swap?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
 > ```
-> har baar i++ kar diya (swap hua tab bhi):
+> shuru                                         [5, 3, 1, 2, 4]
+> i = 0    5 galat  ->  index 4 pe bheja        [4, 3, 1, 2, 5]
+> i = 0    4 galat  ->  index 3 pe bheja        [2, 3, 1, 4, 5]
+> i = 0    2 galat  ->  index 1 pe bheja        [3, 2, 1, 4, 5]
+> i = 0    3 galat  ->  index 2 pe bheja        [1, 2, 3, 4, 5]
+> i = 0    1 sahi   ->  ab i++, aage sab sahi
+> ```
+>
+> Kul 4 swap.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Cyclic Sort ka jaal: har baar `i++` kar diya, swap hua tab bhi.** test case: arr = [5, 3, 1, 2, 4]
+> ```
 > i = 0   5 galat  ->  kursi 4 pe bheja     [4, 3, 1, 2, 5]
 > i = 1   3 galat  ->  kursi 2 pe bheja     [4, 1, 3, 2, 5]
 > i = 2   3 sahi
@@ -480,26 +655,51 @@ long long countInversions(vector<int> &nums)
 > i = 4   5 sahi
 > khatam  ->  [4, 2, 3, 1, 5]   (GALAT)
 > ```
-> i = 0 pe 5 gaya to 4 aaya, use kisi ne dekha? i = 0 se kab hatna tha?
+>
+> - i = 0 pe 5 gaya to 4 aaya. Us 4 ko kisi ne dekha?
+> - i = 0 se kab hatna tha?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Swap ke baad `i` wahin khada raho. `i++` sirf else me, jab `arr[i] == i + 1`. Is raaste [5, 3, 1, 2, 4] me kul 4 swap.
+> - Nahi dekha, `i` aage nikal gaya. Swap ke baad `i` wahin khada raho.
+> - Jab index 0 pe 1 aa jaaye. `i++` sirf else me, jab `arr[i] == i + 1`.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Shift phir Swap, PayPal OA):** loop me pehle shift kiya, phir gina
 >
-> **Raasta:** arr = [1, 2, 3, 4, 5] (sahi jawab: 0). Pehle shift kiya to array [2, 3, 4, 5, 1] ban gaya, 5 shift ke baad hi wapas sorted, jawab 5 aaya. Shift 0 wala array gina kab?
+> **Raasta:** arr = [1, 2, 3, 4, 5]   (sahi jawab: 0).
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Shift phir Swap, PayPal OA):** `cyclicSort(vector<int> &arr)` ko asli array de diya
+> ```
+> shift 1    [2, 3, 4, 5, 1]    swap 4    kul 1 + 4 = 5
+> shift 2    [3, 4, 5, 1, 2]    swap 4    kul 2 + 4 = 6
+> shift 3    [4, 5, 1, 2, 3]    swap 4    kul 3 + 4 = 7
+> shift 4    [5, 1, 2, 3, 4]    swap 4    kul 4 + 4 = 8
+> shift 5    [1, 2, 3, 4, 5]    swap 0    kul 5 + 0 = 5
+> jawab 5   (GALAT)
+> ```
 >
-> **Raasta:** arr = [3, 4, 5, 1, 2] (sahi jawab: 3). Shift 0 pe gina, phir arr khol ke dekh: abhi bhi [3, 4, 5, 1, 2] hai, ya sort ho gaya? Agla shift kis array pe hoga?
+> - Shift 0 wala array gina kab?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
+> - Kabhi nahi gina, pehla hi kaam shift tha.
 > - Pehle gino, phir shift. Tabhi shift 0 wala jawab (0) bhi gina jaata.
-> - `&` hatao, copy do. Warna pehle round me hi arr [1, 2, 3, 4, 5] ban gaya, aage usi ko ghumate rahe, jawab 4 (galat).
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Shift phir Swap, PayPal OA):** `cyclicSort(vector<int> &arr)` ko asli array de diya
+>
+> **Raasta:** arr = [3, 4, 5, 1, 2]   (sahi jawab: 3). Shift 0 pe swap gin liye, ab arr khol ke dekh.
+>
+> - arr abhi bhi [3, 4, 5, 1, 2] hai, ya sort ho gaya?
+> - Agla shift kis array pe hoga?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Sort ho gaya, arr [1, 2, 3, 4, 5] ban gaya.
+> - Usi sorted array pe. Asli array kho gaya, jawab 4 aaya (galat).
+> - `&` hatao, copy do: `cyclicSort(vector<int> arr)`.
 >
 > </details>
 

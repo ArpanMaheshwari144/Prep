@@ -48,38 +48,65 @@
 > Dhaancha (dono me same, tera hi code): DO pass. Pass-1 me har row / col ka hisaab do array me, pass-2 me usse faisla.
 > ```
 > Set Matrix Zeroes (LC-73)
->     zeroRow(row, -1),   zeroCol(col, -1)           (ek khaana har row ka, ek har col ka)
->     pass-1:  if (matrix[i][j] == 0) {
->                  zeroRow[i] = 0;
->                  zeroCol[j] = 0;
->              }
->     pass-2:  if (zeroRow[i] == 0 || zeroCol[j] == 0)
->                  matrix[i][j] = 0;
+>     vector<int> zeroRow(row, -1);                  (ek khaana har row ka)
+>     vector<int> zeroCol(col, -1);                  (ek khaana har col ka)
+>
+>     for (int i = 0; i < row; i++)                  pass-1: sirf nishaan
+>         for (int j = 0; j < col; j++)
+>             if (matrix[i][j] == 0) {
+>                 zeroRow[i] = 0;
+>                 zeroCol[j] = 0;
+>             }
+>
+>     for (int i = 0; i < row; i++)                  pass-2: ab 0 karo
+>         for (int j = 0; j < col; j++)
+>             if (zeroRow[i] == 0 || zeroCol[j] == 0)
+>                 matrix[i][j] = 0;
 >
 >
 > Count Servers That Communicate (LC-1267)           <- upar wala, bas NISHAAN ki jagah GINTI
->     rowCount(m, 0),   colCount(n, 0)               (m = kitni row, n = kitne col)
->     pass-1:  if (grid[i][j] == 1) {
->                  rowCount[i]++;
->                  colCount[j]++;
->              }
->     pass-2:  if (grid[i][j] == 1 && (rowCount[i] > 1 || colCount[j] > 1))
->                  count++;                          (> 1: khud ke alawa koi aur bhi)
+>     vector<int> rowCount(m, 0);                    (m = kitni row)
+>     vector<int> colCount(n, 0);                    (n = kitne col)
+>
+>     for (int i = 0; i < m; i++)                    pass-1: gino
+>         for (int j = 0; j < n; j++)
+>             if (grid[i][j] == 1) {
+>                 rowCount[i]++;
+>                 colCount[j]++;
+>             }
+>
+>     int count = 0;
+>     for (int i = 0; i < m; i++)                    pass-2: faisla
+>         for (int j = 0; j < n; j++)
+>             if (grid[i][j] == 1 && (rowCount[i] > 1 || colCount[j] > 1))
+>                 count++;                           (> 1: khud ke alawa koi aur bhi)
 >     return count;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Set Matrix Zeroes, LC-73):** pass-2 ki condition galat likhi, poori matrix 0 ho gayi (12-Jun)<br>
-> **Raasta:** matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]], ungli (0,0) wale 1 pe. Row 0 me koi asli 0 hai? Col 0 me? To pass-2 ki shart yahan sach honi chahiye ya jhooth?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Set Matrix Zeroes, LC-73):** pass-2 ki condition galat likhi, poori matrix 0 ho gayi (12-Jun).
+>
+> **Raasta:** ungli (0,0) wale 1 pe rakh.
+>
+> ```
+> 1  1  1
+> 1  0  1
+> 1  1  1
+> ```
+>
+> - Row 0 me koi asli 0 hai? Col 0 me?
+> - Pass-2 ki shart yahan sach honi chahiye ya jhooth?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Jhooth. zeroRow[0] = -1 aur zeroCol[0] = -1, dono me se koi 0 nahi, isliye (0,0) 1 hi rahega. Apni shart isi 1 pe chala ke dekh.
+> - Dono me nahi. zeroRow[0] = -1, zeroCol[0] = -1.
+> - Jhooth. (0,0) 1 hi rahega. Apni shart isi 1 pe chala ke dekh.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Set Matrix Zeroes, LC-73):** ek hi pass me nishaan bhi aur 0 bhi
 >
-> test case: matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]   (sahi [[1, 0, 1], [0, 0, 0], [1, 0, 1]])
+> **Raasta:** matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]   (sahi [[1, 0, 1], [0, 0, 0], [1, 0, 1]])
+>
 > ```
 > ek hi pass, 0 milte hi uski row aur col 0 kar di:
 > (1,1)  asli 0              ->  row 1 aur col 1 sab 0
@@ -88,6 +115,7 @@
 > (2,2)  pehle 1 tha, ab 0   ->  row 2 aur col 2 sab 0
 > ant me [[1, 0, 0], [0, 0, 0], [0, 0, 0]]      (galat)
 > ```
+>
 > Yaad aaya? Ek hi pass me seedha `matrix[i][j] = 0` kar diya to kya bigadta?
 >
 > <details><summary>Soch liya? Ab milao (Arpan, 18-Dec sheet revise)</summary>
@@ -97,15 +125,38 @@
 >
 > </details>
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Servers, LC-1267):** `rowCount[i] >= 1` likha tha<br>
-> **Raasta:** grid = [[1, 1, 0], [0, 0, 0], [0, 0, 1]], ungli (2,2) wale server pe. rowCount[2] = 1 aaya. Wo 1 kaun hai, saathi ya khud?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Servers, LC-1267):** `rowCount[i] >= 1` likha tha.
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Servers, LC-1267):** jodi ko ek maan ke gina, 4 ki jagah 3 bola (19-Nov grill)<br>
-> **Raasta:** wahi grid, ab row 0. (0,0) pe ungli: baat kar sakta? (0,1) pe ungli: baat kar sakta? Sawaal server ki ginti maangta ya jodi ki?
+> **Raasta:** sahi jawab 2. Ungli (2,2) wale server pe rakh, uska rowCount[2] = 1.
+>
+> ```
+> 1  1  0
+> 0  0  0
+> 0  0  1
+> ```
+>
+> - Wo 1 kaun hai, saathi ya khud?
+> - `>= 1` se ye server gina gaya ya nahi?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - Wo 1 khud hai. Saathi tab jab ginti > 1. `>= 1` se akela bhi gina jaata, 3 aata (sahi 2).
+> - Khud hai.
+> - Akela bhi gina gaya, 3 aaya. Saathi tab jab ginti `> 1`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Servers, LC-1267):** jodi ko ek maan ke gina, 4 ki jagah 3 bola (19-Nov grill).
+>
+> **Raasta:** wahi grid, ab row 0.
+>
+> - (0,0) pe ungli: baat kar sakta?
+> - (0,1) pe ungli: baat kar sakta?
+> - Sawaal server ki ginti maangta ya jodi ki?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Haan, (0,1) se.
+> - Haan, (0,0) se.
 > - Server ki. Dono alag-alag gino, row 0 se 2.
 >
 > </details>
@@ -391,46 +442,153 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 > Khaas lines:
 > ```
 > Spiral Matrix (LC-54)
+> int top = 0, bottom = row - 1, left = 0, right = col - 1;
 > while (top <= bottom && left <= right) {
 >
->     1. top row       left -> right        phir  top++;
+>     for (int i = left; i <= right; i++)            1. top row: left -> right
+>         ans.push_back(matrix[top][i]);
+>     top++;
 >
->     2. right col     top -> bottom        phir  right--;
+>     for (int i = top; i <= bottom; i++)            2. right col: top -> bottom
+>         ans.push_back(matrix[i][right]);
+>     right--;
 >
->     3. bottom row    right -> left        phir  bottom--;
->        GUARD:  if (top <= bottom)         (bottom-- if ke BAHAR)
+>     if (top <= bottom)                             GUARD
+>         for (int i = right; i >= left; i--)        3. bottom row: right -> left
+>             ans.push_back(matrix[bottom][i]);
+>     bottom--;                                      (if ke BAHAR)
 >
->     4. left col      bottom -> top        phir  left++;
->        GUARD:  if (left <= right)         (left++ if ke BAHAR)
+>     if (left <= right)                             GUARD
+>         for (int i = bottom; i >= top; i--)        4. left col: bottom -> top
+>             ans.push_back(matrix[i][left]);
+>     left++;                                        (if ke BAHAR)
 > }
+> return ans;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Spiral Matrix, LC-54):** loop ek hi baar chalaya, ek gola (8-Jul)<br>
-> **Raasta:** matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]. Ek gole me 1 2 3 6 9 8 7 4 chhapa. Ungli beech ke 5 pe: ab top, bottom, left, right kitne-kitne hain? while ki shart sach hai ya jhooth?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Spiral Matrix, LC-54):** loop ek hi baar chalaya, ek gola (8-Jul).
+>
+> **Raasta:** ek gole me 1 2 3 6 9 8 7 4 chhapa. Ungli beech ke 5 pe rakh.
+>
+> ```
+> 1  2  3
+> 4  5  6
+> 7  8  9
+> ```
+>
+> - Ab top, bottom, left, right kitne-kitne hain?
+> - while ki shart sach hai ya jhooth?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Chaaron 1. 1 <= 1 sach, isliye while ek baar aur chalega aur 5 aa jaayega. Har gole pe ek chakkar.
+> - Chaaron 1.
+> - 1 <= 1 sach. while ek baar aur chalega, 5 aa jaayega. Har gole pe ek chakkar.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Spiral Matrix, LC-54):** 3 aur 4 wala loop bina guard
 >
-> **Guard kyun?** test case: matrix = [[1, 2, 3]]  (ek hi row), sahi output [1, 2, 3]
+> **Guard kyun?**
+>
+> **Raasta 1:** matrix = [[1, 2, 3]]  (ek hi row), sahi output [1, 2, 3]
+>
 > ```
 > shuru:          top = 0, bottom = 0, left = 0, right = 2
-> 1. top row      1 2 3                                   top = 1
-> 2. right col    i = 1..0, kuch nahi                     right = 1
-> 3. bottom row?  top <= bottom ?  1 <= 0  NAHI -> skip   bottom = -1
->                 (guard na hota: row 0 ulti dobara -> 2 1  ->  output [1, 2, 3, 2, 1], galat)
-> 4. left col?    left <= right ?  0 <= 1  haan, par i = -1..1 kuch nahi      left = 1
-> while:          top 1 <= bottom -1 ?  nahi -> khatam.   output [1, 2, 3]
+>
+> 1. top row      1 2 3
+>                 top = 1
+>
+> 2. right col    i = 1 se 0 tak, kuch nahi
+>                 right = 1
+>
+> 3. bottom row   top <= bottom ?   1 <= 0  NAHI  ->  skip
+>                 (guard na hota: row 0 ulti dobara, 2 1 aur chhapte: [1, 2, 3, 2, 1], galat)
+>                 bottom = -1
+>
+> 4. left col     left <= right ?   0 <= 1  haan
+>                 par i = -1 se 1 tak ulta, kuch nahi
+>                 left = 1
+>
+> while           top <= bottom ?   1 <= -1  nahi  ->  khatam
+> output          [1, 2, 3]
 > ```
-> Ab tu copy pe: test case [[1], [2], [3]] (ek hi col). 4 wala guard na ho to kaunsa number dobara aata?
+>
+> **Raasta 2:** ab tu copy pe: [[1], [2], [3]]  (ek hi col).
+>
+> - 4 wala guard na ho to kaunsa number dobara aata?
 >
 > <details><summary>Chala liya? Ab milao</summary>
 >
-> 4 wale guard ke bina output [1, 2, 3, 2]: 2 dobara. Guard ke saath [1, 2, 3]. (Tera 8-Jul wala fisla: 3x4 `m2` pe 6 dobara chhapa tha, wo 3 WALE guard ke bina aata hai: beech ki row 6 7 seedhi bhi chhapi, ulti bhi.)
+> - 2 dobara: guard ke bina output [1, 2, 3, 2].
+> - Guard ke saath [1, 2, 3].
+>
+> (Tera 8-Jul wala fisla: 3x4 `m2` pe 6 dobara chhapa tha, wo 3 WALE guard ke bina aata hai: beech ki row 6 7 seedhi bhi chhapi, ulti bhi.)
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: 3 x 3 matrix</b> (chaar deewar kahan khadi)</summary>
+>
+> ```
+> ( .  = chhap chuka )
+>
+> KADAM 1    top row: left se right
+>              1     2     3     <- top = 0
+>              4     5     6
+>              7     8     9     <- bottom = 2
+>              ^           ^
+>             left       right
+>             (left = 0, right = 2)
+>            chhapa:   1 2 3
+>            top++      top 0 se 1 pe gaya, baaki teen KHADE
+>
+> KADAM 2    right col: top se bottom
+>              .     .     .
+>              4     5     6     <- top = 1
+>              7     8     9     <- bottom = 2
+>              ^           ^
+>             left       right
+>             (left = 0, right = 2)
+>            chhapa:   6 9
+>            right--      right 2 se 1 pe gaya, baaki teen KHADE
+>
+> KADAM 3    GUARD top <= bottom ?  1 <= 2 haan.  bottom row: right se left
+>              .     .     .
+>              4     5     .     <- top = 1
+>              7     8     .     <- bottom = 2
+>              ^     ^
+>             left right
+>             (left = 0, right = 1)
+>            chhapa:   8 7
+>            bottom--      bottom 2 se 1 pe gaya, baaki teen KHADE
+>
+> KADAM 4    GUARD left <= right ?  0 <= 1 haan.  left col: bottom se top
+>              .     .     .
+>              4     5     .     <- top = 1, bottom = 1
+>              .     .     .
+>              ^     ^
+>             left right
+>             (left = 0, right = 1)
+>            chhapa:   4
+>            left++      left 0 se 1 pe gaya, baaki teen KHADE
+>
+> KADAM 5    while ?  top 1 <= bottom 1, left 1 <= right 1.  haan, doosra gola
+>              .     .     .
+>              .     5     .     <- top = 1, bottom = 1
+>              .     .     .
+>                    ^
+>                left = 1
+>               right = 1
+>            top row chhapa:   5
+>            top++      top 1 se 2 pe gaya, baaki teen KHADE
+>
+> KADAM 6    doosre gole ka baaki hissa   (top = 2, bottom = 1, left = 1, right = 1)
+>            right col      i = 2 se 1 tak, kuch nahi       right = 0
+>            bottom row     2 <= 1 ?  nahi, GUARD ne roka   bottom = 0
+>            left col       1 <= 0 ?  nahi, GUARD ne roka   left = 2
+>            while          2 <= 0 ?  nahi, khatam
+>
+> ans = [1, 2, 3, 6, 9, 8, 7, 4, 5]
+> ```
 >
 > </details>
 
@@ -604,31 +762,44 @@ vector<int> spiralOrder(vector<vector<int>> &matrix) {
 > ```
 > Transpose Matrix (LC-867)
 > vector<vector<int>> ans(col, vector<int>(row, -1));     (naya: col x row, ulta)
-> ans[i][j] = matrix[j][i];
+> for (int i = 0; i < col; i++)                           (i = ans ki row)
+>     for (int j = 0; j < row; j++)                       (j = ans ka col)
+>         ans[i][j] = matrix[j][i];
 > return ans;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Transpose Matrix, LC-867):** `ans` ka size row x col rakha tha<br>
-> **Raasta:** matrix = [[1, 2, 3], [4, 5, 6]], ungli 3 pe, wo (0,2) pe hai. Naye me (2,0) pe jaayega. To naye me kam se kam kitni row chahiye?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Transpose Matrix, LC-867):** `ans` ka size row x col rakha tha.
+>
+> **Raasta:** matrix = [[1, 2, 3], [4, 5, 6]]. Ungli 3 pe, wo (0,2) pe hai. Naye me (2,0) pe jaayega.
+>
+> - Naye me kam se kam kitni row chahiye?
+> - Galat wale `row x col` me kitni row thi?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 3 row (0, 1, 2), aur 2 col. Purana 2 x 3 tha, naya 3 x 2 = col x row.
+> - 3 row (0, 1, 2).
+> - Sirf 2. Purana 2 x 3 tha, naya 3 x 2 = col x row.
 >
 > </details>
 >
-> **JAAL (Transpose Matrix): loop kahan tak?** test case: matrix = [[1, 2, 3], [4, 5, 6]]   (row = 2, col = 3, ans = 3 x 2)
+> **JAAL (Transpose Matrix): loop kahan tak?**
+>
+> **Raasta:** matrix = [[1, 2, 3], [4, 5, 6]]   (row = 2, col = 3, ans = 3 x 2)
+>
 > ```
 > matrix wali range se chala (i < row, j < col):
 > i = 0, j = 0    ans[0][0] = matrix[0][0] = 1
 > i = 0, j = 1    ans[0][1] = matrix[1][0] = 4
-> i = 0, j = 2    ans[0][2] = matrix[2][0]      ans ki row me 2 hi khaane, matrix me row 2 hai hi nahi  ->  bahar
+> i = 0, j = 2    ans[0][2] = matrix[2][0]      dono array ke BAHAR
 > ```
-> Loop ANS ke khaane bhar raha hai. To i kahan tak, j kahan tak?
+>
+> - ans ki ek row me kitne khaane hain? j galat wale me kahan tak gaya?
+> - Loop ANS ke khaane bhar raha hai. To i kahan tak, j kahan tak?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> ans 3 x 2 hai: `i < col`, `j < row`.
+> - 2 khaane (0, 1). j 2 tak chala gaya. matrix me bhi row 2 hai hi nahi.
+> - ans 3 x 2 hai: `i < col`, `j < row`.
 >
 > </details>
 
@@ -742,35 +913,46 @@ vector<vector<int>> transpose(vector<vector<int>> &matrix) {
 > 4 5 6       --------->      2 5 8       ------------>      8 5 2
 > 7 8 9                       3 6 9                          9 6 3
 >
-> for (i = 0; i < n; i++)
->     for (j = ?; j < n; j++)              (kahan se? neeche JAAL)
+> for (int i = 0; i < n; i++)
+>     for (int j = i; j < n; j++)          (j = i se, 0 se nahi)
 >         swap(matrix[i][j], matrix[j][i]);
 >
-> transpose POORA hone ke baad, har row pe:
+> transpose POORA hone ke baad:
+> for (int i = 0; i < n; i++)
 >     reverse(matrix[i].begin(), matrix[i].end());
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Rotate Image, LC-48):** swap ki jagah `matrix[i][j] = matrix[j][i]` likha tha (12-Jun)<br>
-> **Raasta:** matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]], ungli 2 aur 4 ki jodi pe. (0,1) me 4 likh diya. Ab (1,0) me 2 chahiye, wo 2 kahin bacha hai?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Rotate Image, LC-48):** swap ki jagah `matrix[i][j] = matrix[j][i]` likha tha (12-Jun).
+>
+> **Raasta:** matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]. Ungli 2 aur 4 ki jodi pe. (0,1) me 4 likh diya.
+>
+> - Ab (1,0) me 2 chahiye. Wo 2 kahin bacha hai?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Nahi, 4 ne use mita diya. Ek hi matrix me dono ko saath badalna hai, isliye swap.
+> - Nahi, 4 ne use mita diya.
+> - Ek hi matrix me dono ko saath badalna hai, isliye `swap`.
 >
 > </details>
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Rotate Image, LC-48) JAAL: j = 0 se chalaya.** test case: matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Rotate Image, LC-48) JAAL: j = 0 se chalaya.**
+>
+> **Raasta:** matrix = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+>
 > ```
 > sirf 2 aur 4 ki jodi dekh:
 > i = 0, j = 1    (0,1) aur (1,0) swap         ->  2 ki jagah 4, 4 ki jagah 2
 > i = 1, j = 0    (1,0) aur (0,1) phir swap    ->  2 aur 4 wapas apni jagah
 > 3 aur 7, 6 aur 8 ke saath bhi yahi           ->  matrix jaisi thi waisi hi   (galat)
 > ```
-> Har jodi ek hi baar swap honi chahiye. To row i me j kahan se shuru hoga?
+>
+> - 2 aur 4 ki jodi kitni baar swap hui? Kitni baar honi chahiye thi?
+> - `j = i` se chala to i = 1 wali row me (1,0) dobara aayega?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> `j = i` se. i se pehle wali jodiyan upar ki row me swap ho chuki.
+> - 2 baar hui, 1 baar honi chahiye thi.
+> - Nahi, j 1 se shuru hoga. i se pehle wali jodiyan upar ki row me swap ho chuki.
 >
 > </details>
 

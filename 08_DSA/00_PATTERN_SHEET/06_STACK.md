@@ -103,16 +103,33 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 > return ans;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element):** stack me VALUE daali, aur jawab `ans[i]` me likha (8-Apr)<br>
-> **Raasta:** nums = [4, 5, 2, 10, 8], ungli i = 1 (5) pe. Abhi kise jawab mila, 4 ko ya 5 ko? Wo jawab `ans` ke kis index pe jaayega, aur wo index stack ke paas hai?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element):** stack me VALUE daali, aur jawab `ans[i]` me likha (8-Apr).
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element, Daily Temperatures LC-739):** `while` ki jagah `if` socha, ek hi pop<br>
-> **Raasta:** wahi nums, ungli i = 3 (10) pe. Stack me neeche 5, upar 2. 2 nikal gaya. Ab top pe kaun hai, aur wo bhi 10 se chhota hai kya?
+> **Raasta:** nums = [4, 5, 2, 10, 8]. Ungli i = 1 (5) pe.
+>
+> - Abhi kise jawab mila, 4 ko ya 5 ko?
+> - Wo jawab kis index pe jaana chahiye? Galat wale `ans[i]` ne kis index pe likha?
+> - Stack me VALUE 4 padi ho to uska index pata chalega?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - Jawab 4 ko mila, yaani TOP ko: `ans[topp]`, index 0. Isliye stack me INDEX rakho.
-> - 5 bhi 10 se chhota hai, use bhi nikaalo: `while`. `if` se 5 ka jawab -1 reh jaata (sahi 10).
+> - 4 ko mila, yaani TOP ko.
+> - Index 0 pe jaana chahiye. `ans[i]` ne index 1 pe likh diya.
+> - Nahi chalega. Isliye stack me INDEX rakho, aur `ans[topp] = nums[i];`
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element, Daily Temperatures LC-739):** `while` ki jagah `if` socha, ek hi pop.
+>
+> **Raasta:** wahi nums. Ungli i = 3 (10) pe. Stack me neeche 5, upar 2. 2 nikal gaya.
+>
+> - Ab top pe kaun hai? Wo bhi 10 se chhota hai kya?
+> - `if` se 5 ko jawab mila?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 5. Wo bhi 10 se chhota hai, use bhi nikaalna hai.
+> - Nahi mila, -1 reh gaya (sahi 10). Isliye `while`.
 >
 > </details>
 >
@@ -124,21 +141,49 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >     -> Previous Smaller Element       Next Smaller hi, bas loop ULTA:
 >                                       for (int i = nums.size() - 1; i >= 0; i--)
 >
->     -> Next Smaller + Prev Greater    do function: ek seedha loop, ek ulta loop
+>     -> Next Smaller + Prev Greater    do function:
+>
 >                                       Next Smaller  = upar wala hi, seedha loop
+>                                           for (int i = 0; i < n; i++)
+>                                               while (!st.empty() && nums[i] < nums[st.top()])
+>
 >                                       Prev Greater  = Next Greater hi (shart wahi), bas loop ULTA
+>                                           for (int i = n - 1; i >= 0; i--)
+>                                               while (!st.empty() && nums[i] > nums[st.top()])
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Smaller, Previous Smaller, Next Smaller + Prev Greater):** loop ki disha ulti, NEXT ka PREV ban gaya ya PREV ka NEXT<br>
-> **Raasta:** nums = [4, 5, 2, 10, 8], ungli 5 pe. Next smaller 2 hai (right me), previous smaller 4 (left me). Jawab dene wala number 5 ke BAAD aana chahiye. Right wala baad me aaye to loop kidhar se? Left wala baad me aaye to?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Smaller, Previous Smaller, Next Smaller + Prev Greater):** loop ki disha ulti, NEXT ka PREV ban gaya ya PREV ka NEXT.
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Smaller, Next Smaller + Prev Greater):** `>` ki jagah `>=` likha tha<br>
-> **Raasta:** nums = [2, 2, 2], ungli pehle 2 pe. Right me doosra 2 hai. Wo pehle 2 se CHHOTA hai ya barabar?
+> **Raasta:** nums = [4, 5, 2, 10, 8]. Ungli 5 pe.
+>
+> ```
+> 5 ka next smaller       2      right me
+> 5 ka previous smaller   4      left me
+> ```
+>
+> Loop me jawab dene wala number 5 ke BAAD aana chahiye.
+>
+> - Right wala 2 baad me aaye, to loop kidhar se?
+> - Left wala 4 baad me aaye, to loop kidhar se?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - NEXT: 0 se n - 1. PREV: n - 1 se 0.
-> - Barabar, chhota nahi. `>` rakho, teeno ka jawab -1. `>=` se [2, 2, -1] aata.
+> - NEXT: 0 se n - 1.
+> - PREV: n - 1 se 0.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Smaller, Next Smaller + Prev Greater):** `>` ki jagah `>=` likha tha.
+>
+> **Raasta:** nums = [2, 2, 2]   (sahi [-1, -1, -1]). Ungli pehle 2 pe. Right me doosra 2 hai.
+>
+> - Wo pehle 2 se CHHOTA hai ya barabar?
+> - `>=` ne pehle 2 ko kya jawab diya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Barabar, chhota nahi.
+> - 2 de diya, poora jawab [2, 2, -1] aaya. Isliye `>`.
 >
 > </details>
 >
@@ -148,84 +193,233 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >                                       default 0:  ans(n, 0)     (garam din na mile to 0)
 >
 >     -> Next Greater Element II        do CHAKKAR:  for (int i = 0; i < 2 * n; i++)
->        (LC-503)                       har jagah  i % n          (push me bhi)
->                                       ans ka size n hi, 2n nahi
+>        (LC-503)                           while (!st.empty() && nums[st.top()] < nums[i % n])
+>                                               ans[tp] = nums[i % n];
+>                                           st.push(i % n);       (push me bhi i % n)
+>                                       ans ka size n hi, 2n nahi:  ans(n, -1)
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Daily Temperatures, LC-739):** `ans(n, -1)` rakha tha<br>
-> **Raasta:** temps = [30, 60, 90], ungli 90 pe. Uske baad koi garam din nahi. Sawaal dobara padh: garam din na aaye to kya lautana hai?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Daily Temperatures, LC-739):** `ans(n, -1)` rakha tha.
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element II, LC-503):** loop sirf `n` tak chalaya, `i % n` kabhi ghooma hi nahi (15-Jul)<br>
-> **Raasta:** nums = [1, 2, 1], ungli aakhri 1 pe. Uska bada 2 index 1 pe baitha hai. i ko kahan tak chalna padega ki aakhri 1 ke BAAD wo 2 dobara dikhe?
+> **Raasta:** temps = [30, 60, 90]. Ungli 90 pe. Uske baad koi garam din nahi.
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element II, LC-503):** `st.push(i)` likha tha<br>
-> **Raasta:** wahi nums, i = 3. Stack me 3 daala, agle round me `nums[st.top()]` = nums[3] padha. Array me index 3 hai kya?
+> - Galat wale me 90 ka jawab kya reh gaya?
+> - Sawaal dobara padh: garam din na aaye to kya lautana hai?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - Daily: 0. Isliye `ans(n, 0)`.
-> - Loop `2 * n` tak. i = 4 pe 4 % 3 = 1, wahan 2 dobara dikha. Sirf n tak chalao to aakhri 1 ka -1 aata (sahi 2).
-> - Index 3 hai hi nahi. Asli index daalo: `st.push(i % n)`, yaani 0.
+> - -1 reh gaya.
+> - 0 lautana hai. Isliye `ans(n, 0)`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element II, LC-503):** loop sirf `n` tak chalaya, `i % n` kabhi ghooma hi nahi (15-Jul).
+>
+> **Raasta:** nums = [1, 2, 1]   (sahi [2, -1, 2]). Ungli aakhri 1 pe. Uska bada 2 index 1 pe baitha hai.
+>
+> - Loop n = 3 pe ruka. Aakhri 1 ka jawab kya reh gaya?
+> - Wo 2 dobara dikhe, iske liye i ko kahan tak chalna padega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - -1 reh gaya (sahi 2).
+> - i = 4 tak. Isliye loop `2 * n` tak:
+>
+> ```
+> i = 3    3 % 3 = 0    nums[0] = 1    1 < 1 ?  nahi
+> i = 4    4 % 3 = 1    nums[1] = 2    1 < 2 ?  haan  ->  ans[2] = 2
+> ```
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element II, LC-503):** `st.push(i)` likha tha.
+>
+> **Raasta:** wahi nums, i = 3. Stack me 3 daala. Agle round me `nums[st.top()]` = nums[3] padha.
+>
+> - Array me index 3 hai kya?
+> - 3 ka asli index kitna?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Hai hi nahi, aakhri index 2.
+> - 3 % 3 = 0. Isliye `st.push(i % n);`
 >
 > </details>
 >
 > ```
 > Next Smaller + Previous Smaller
->     -> Largest Rectangle in           dono me INDEX rakho (ans[tp] = i;), aur default:
->        Histogram (LC-84)                  nextSmaller ka  ans(n, n)
+>     -> Largest Rectangle in           dono me shart  heights[st.top()] > heights[i]
+>        Histogram (LC-84)              dono me INDEX rakho  ans[tp] = i;
+>                                       default:
+>                                           nextSmaller ka  ans(n, n)
 >                                           prevSmaller ka  ans(n, -1)
->                                       int width = ns[i] - ps[i] - 1;
->                                       ans = max(ans, heights[i] * width);
+>
+>                                       int ans = INT_MIN;
+>                                       for (int i = 0; i < n; i++) {
+>                                           int width = ns[i] - ps[i] - 1;
+>                                           ans = max(ans, heights[i] * width);
+>                                       }
+>                                       return ans;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Largest Rectangle in Histogram, LC-84):** shart ulti `heights[i] > heights[top]`, next GREATER ban gaya<br>
-> **Raasta:** heights = [2, 1, 5, 6, 2, 3], ungli 5 pe. Uski height ki line right me kheench: 6 pe rukegi ya 2 pe?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Largest Rectangle in Histogram, LC-84):** shart ulti `heights[i] > heights[top]`, next GREATER ban gaya.
+>
+> **Raasta:** heights = [2, 1, 5, 6, 2, 3]. Ungli 5 pe. Uski height ki line right me kheench.
+>
+> - Line 6 pe rukegi ya 2 pe?
+> - Next GREATER ne kis pe rok diya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 2 pe. Bada bar line ko nahi rokta, CHHOTA rokta hai. Isliye next SMALLER: `heights[st.top()] > heights[i]`.
+> - 2 pe. Bada bar line ko nahi rokta, CHHOTA rokta hai.
+> - 6 pe rok diya. Isliye next SMALLER: `heights[st.top()] > heights[i]`.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Largest Rectangle in Histogram, LC-84):** nextSmaller ka default -1 rakha tha
 >
 > Yaad aaya? Histogram me nextSmaller ka default `n` kyun, `-1` kyun nahi?
-> test case: heights = [2, 4]   (n = 2, sahi jawab 4)
+>
+> **Raasta:** heights = [2, 4]   (n = 2, sahi jawab 4)
+>
 > ```
 > nextSmaller ka default -1 rakha:
 > index 0 (height 2)    ns = -1, ps = -1    width = -1 - (-1) - 1 = -1
 > index 1 (height 4)    ns = -1, ps = 0     width = -1 - 0 - 1    = -2
 > ```
-> Width minus me gayi. Right me koi chhota nahi mila, to rectangle kis index tak phailega, aur right ki deewar kahan khadi hogi?
+>
+> Width minus me gayi. Height 2 ke right me koi chhota nahi mila.
+>
+> - To rectangle kis index tak phailega?
+> - Right ki deewar kahan khadi hogi?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Aakhri index 1 tak phailega, deewar uske theek baad: index 2 = n. Tab height 2 ki width 2 - (-1) - 1 = 2, area 4.
+> - Aakhri index 1 tak.
+> - Uske theek baad: index 2 = n. Isliye default `n`.
+>
+> ```
+> index 0 (height 2)    ns = 2, ps = -1    width = 2 - (-1) - 1 = 2    area = 2 * 2 = 4
+> ```
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: heights = [2, 1, 5, 6, 2, 3]</b> (stack me kaunse index, width kahan se kahan)</summary>
+>
+> ```
+> nextSmaller chal raha hai. Default ns = 6 (n).  Stack me INDEX hain.
+>
+> KADAM 1    i = 0 (height 2)   stack [  ]
+>   index        0     1     2     3     4     5
+>   height       2     1     5     6     2     3
+>                ^
+>                i
+>            stack khaali  ->  push index 0
+>
+> KADAM 2    i = 1 (height 1)   stack [ 0 ]
+>   index        0     1     2     3     4     5
+>   height       2     1     5     6     2     3
+>                ^     ^
+>               top    i
+>            height 2 > 1   ->  index 0 pop,  ns[0] = 1      stack [  ]
+>            stack khaali  ->  push index 1
+>
+> KADAM 3    i = 2 (height 5)   stack [ 1 ]
+>   index        0     1     2     3     4     5
+>   height       2     1     5     6     2     3
+>                      ^     ^
+>                     top    i
+>            height 1 > 5 ?  nahi  ->  push index 2
+>
+> KADAM 4    i = 3 (height 6)   stack [ 1  2 ]
+>   index        0     1     2     3     4     5
+>   height       2     1     5     6     2     3
+>                            ^     ^
+>                           top    i
+>            height 5 > 6 ?  nahi  ->  push index 3
+>
+> KADAM 5    i = 4 (height 2)   stack [ 1  2  3 ]
+>   index        0     1     2     3     4     5
+>   height       2     1     5     6     2     3
+>                                  ^     ^
+>                                 top    i
+>            height 6 > 2   ->  index 3 pop,  ns[3] = 4      stack [ 1  2 ]
+>
+> KADAM 6    i 4 pe hi KHADA           stack [ 1  2 ]
+>   index        0     1     2     3     4     5
+>   height       2     1     5     6     2     3
+>                            ^           ^
+>                           top          i
+>            height 5 > 2   ->  index 2 pop,  ns[2] = 4      stack [ 1 ]
+>            ab top index 1 (height 1)  1 > 2 ?  nahi  ->  push index 4
+>
+> KADAM 7    i = 5 (height 3)   stack [ 1  4 ]
+>   index        0     1     2     3     4     5
+>   height       2     1     5     6     2     3
+>                                        ^     ^
+>                                       top    i
+>            height 2 > 3 ?  nahi  ->  push index 5
+>
+> ns = [1, 6, 4, 4, 6, 6]
+> ps = [-1, -1, 1, 2, 1, 4]      (wahi kaam, loop ulta)
+>
+> KADAM 8    ab width. index 2 (height 5) pe khade
+>   index        0     1     2     3     4     5
+>   height       2     1     5     6     2     3
+>                      ^     ^           ^
+>                      ps    i           ns
+>            5 ki line left me ps pe ruki, right me ns pe. Dono KHUD andar nahi.
+>            width = ns - ps - 1 = 4 - 1 - 1 = 2      (index 2 aur 3)
+>            area  = 5 * 2 = 10
+>
+> sab index me sabse bada = 10
+> ```
 >
 > </details>
 >
 > ```
 > Largest Rectangle in Histogram (LC-84)
 >     -> Maximal Rectangle (LC-85)      Histogram hi, har ROW zameen:
->                                       heights(col, 0)           (size col, row nahi)
->                                       if (matrix[i][j] == 1)
->                                           heights[j] += 1;
->                                       else
->                                           heights[j] = 0;
->                                       j loop khatam, poori row ban gayi, TAB:
->                                       maxi = max(maxi, largestRectangleArea(heights));
+>                                       vector<int> heights(col, 0);      (size col, row nahi)
+>                                       int maxi = INT_MIN;
+>                                       for (int i = 0; i < row; i++) {
+>                                           for (int j = 0; j < col; j++) {
+>                                               if (matrix[i][j] == 1)
+>                                                   heights[j] += 1;
+>                                               else
+>                                                   heights[j] = 0;
+>                                           }
+>                                           (j loop khatam, poori row ban gayi, TAB:)
+>                                           maxi = max(maxi, largestRectangleArea(heights));
+>                                       }
+>                                       return maxi;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximal Rectangle, LC-85):** 0 aane pe `heights[j]` wapas 0 nahi kiya<br>
-> **Raasta:** ek column upar se neeche: 1, 1, 1, 0. Ungli aakhri row ke 0 pe, wahi zameen hai. Zameen pe 0 hai to uske upar khamba khada reh sakta?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximal Rectangle, LC-85):** 0 aane pe `heights[j]` wapas 0 nahi kiya.
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximal Rectangle, LC-85):** `largestRectangleArea` j loop ke ANDAR bulaya<br>
-> **Raasta:** matrix = [[0, 1], [1, 0]], row 1, abhi sirf j = 0 hua. heights = [1, 1] dikh raha. Doosra 1 is row ka hai ya pichhli row ka?
+> **Raasta:** ek column upar se neeche: 1, 1, 1, 0. Ungli aakhri row ke 0 pe, wahi zameen hai.
+>
+> - Zameen pe 0 hai to uske upar khamba khada reh sakta?
+> - Galat wale me `heights[j]` kitna reh gaya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - Nahi, khamba toot gaya: `heights[j] = 0`.
-> - Pichhli row ka bacha hua. Usse area 2 aata (sahi 1). Pehle poori row bharo, phir function bulao.
+> - Nahi, khamba toot gaya.
+> - 3 hi reh gaya (sahi 0). Isliye `heights[j] = 0;`
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximal Rectangle, LC-85):** `largestRectangleArea` j loop ke ANDAR bulaya.
+>
+> **Raasta:** matrix = [[0, 1], [1, 0]]   (sahi 1). Row 1, abhi sirf j = 0 hua. heights = [1, 1] dikh raha.
+>
+> - Doosra 1 is row ka hai ya pichhli row ka?
+> - Isi waqt function bulaya to area kitna aaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Pichhli row ka bacha hua.
+> - 2 aaya (sahi 1). Pehle poori row bharo, phir function bulao.
 >
 > </details>
 >
@@ -245,14 +439,33 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >                                           4 x 3 = 12  =  (3 + 1) * (2 + 1)
 >                                           2 kul 12 subarray ka min -> 2 * 12
 >
->                                       sum += arr[i] * (i - ps[i]) * (ns[i] - i);
->                                       sum aur guna long long, har baar  % M     (M = 1e9 + 7)
+>                                       nextSmaller me  while (... && heights[st.top()] >= heights[i])   (>= SIRF YAHAN)
+>                                       prevSmaller me  while (... && heights[st.top()] > heights[i])
+>
+>                                       long long sum = 0;
+>                                       int M = 1e9 + 7;
+>                                       for (int i = 0; i < n; i++) {
+>                                           long long l = i - ps[i];
+>                                           long long r = ns[i] - i;
+>                                           long long totalWays = l * r;
+>                                           long long totalSum = arr[i] * totalWays;
+>                                           sum = (sum + totalSum) % M;
+>                                       }
+>                                       return sum;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Sum of Subarray Minimums, LC-907) JAAL: [2, 2].** Dono taraf strictly chhota liya tha, 8 aaya (17-Dec)
+>
 > ```
-> dono me >  ->  [2, 2] do baar gina = 8
-> NS me >=, PS me >  ->  sirf ek baar = 6
+> dono me >:
+> i = 0    ps = -1, ns = 2    l = 1, r = 2    2 * 1 * 2 = 4
+> i = 1    ps = -1, ns = 2    l = 2, r = 1    2 * 2 * 1 = 4
+> kul 8    (galat: poora tukda [2, 2] dono ne gina)
+>
+> NS me >=, PS me >:
+> i = 0    ps = -1, ns = 1    l = 1, r = 1    2 * 1 * 1 = 2
+> i = 1    ps = -1, ns = 2    l = 2, r = 1    2 * 2 * 1 = 4
+> kul 6    (sahi: [2, 2] sirf ek baar gina)
 > ```
 >
 > ```
@@ -266,16 +479,35 @@ valid-parentheses CHECK karta hai (stack) · generate BANATA hai (choose/un-choo
 >     return span;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Online Stock Span, LC-901):** `span = 0` se shuru kiya<br>
-> **Raasta:** daam 80, 60, 70, 60, 75. Ungli pehle din (80) pe, peeche koi nahi. Sawaal kehta "aaj ko milake". To jawab 0 ya 1?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Online Stock Span, LC-901):** `span = 0` se shuru kiya.
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Online Stock Span, LC-901):** pop kiya par `span += st.top().second` bhool gaya<br>
-> **Raasta:** wahi daam, ungli 75 pe. Stack me neeche se {80,1} {70,2} {60,1}. Sirf do pop honge, par span 4 chahiye. 70 ke saath likha 2 kya bata raha?
+> **Raasta:** daam 80, 60, 70, 60, 75. Ungli pehle din (80) pe, peeche koi nahi.
+>
+> - Sawaal kehta "aaj ko milake". To jawab 0 ya 1?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - Jawab 1, aaj khud bhi ek din hai: `span = 1`.
-> - 70 apne peeche wale 60 ko pehle hi nigal chuka. 75 ka span = 1 (khud) + 1 + 2 = 4.
+> - 1, aaj khud bhi ek din hai. Isliye `span = 1`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Online Stock Span, LC-901):** pop kiya par `span += st.top().second` bhool gaya.
+>
+> **Raasta:** wahi daam. Ungli 75 pe   (sahi span 4). Stack me neeche se {80,1} {70,2} {60,1}.
+>
+> - Kaun-kaun pop hoga?
+> - 70 ke saath likha 2 kya bata raha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Sirf 60 aur 70. 80 bada hai, wahan ruk gaye.
+> - 70 apne peeche wale 60 ko pehle hi nigal chuka.
+>
+> ```
+> shuru                 span = 1        (khud)
+> {60,1} pop            span = 1 + 1 = 2
+> {70,2} pop            span = 2 + 2 = 4
+> ```
 >
 > </details>
 >
@@ -1996,22 +2228,49 @@ public:
 > Khaas lines:
 > ```
 > Valid Parentheses (LC-20)
-> khula aaya   ->  st.push(ch);
-> band aaya    ->  if (st.empty())  return false;     (khole bina band)
->                  top nikaalo, jodi nahi bani  ->  return false;
-> ant me       ->  return st.empty();                 (khule bache = galat)
+> stack<char> st;
+> for (auto &it : s) {
+>     if (it == '(' || it == '[' || it == '{')
+>         st.push(it);                                (khula aaya)
+>     else {                                          (band aaya)
+>         if (st.empty())
+>             return false;                           (khole bina band)
+>         char ch = st.top();
+>         st.pop();
+>         if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
+>             continue;                               (jodi bani)
+>         else
+>             return false;                           (jodi nahi bani)
+>     }
+> }
+> return st.empty();                                  (khule bache = galat)
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Parentheses, LC-20):** jodi nahi bani to `return false` likha hi nahi, true aa gaya (8-Apr)<br>
-> **Raasta:** s = "(]", ungli ] pe. Top se ( nikla. Jodi bani? Nahi bani to aage badhoge ya faisla yahin?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Parentheses, LC-20):** jodi nahi bani to `return false` likha hi nahi, true aa gaya (8-Apr).
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Parentheses, LC-20):** pop pehle kar diya, stack khaali hai ya nahi baad me dekha (8-Apr)<br>
-> **Raasta:** s = ")", ungli ) pe. Stack me kuch hai? Phir top se kya nikaaloge?
+> **Raasta:** s = "(]"   (sahi false). Ungli ] pe. Top se ( nikla.
+>
+> - Jodi bani?
+> - Nahi bani to aage badhoge ya faisla yahin?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - Faisla yahin: `return false;`. Aage badhe to stack khaali milta aur true aa jaata.
-> - Kuch nahi hai, top chhua to crash. Pehle `if (st.empty()) return false;`, phir top.
+> - Nahi bani.
+> - Faisla yahin: `return false;`. Aage badhe to stack khaali mila aur true aa gaya.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Parentheses, LC-20):** pop pehle kar diya, stack khaali hai ya nahi baad me dekha (8-Apr).
+>
+> **Raasta:** s = ")"   (sahi false). Ungli ) pe.
+>
+> - Stack me kuch hai?
+> - Phir top se kya nikla?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Kuch nahi hai.
+> - Kuch nahi, crash. Pehle `if (st.empty()) return false;`, phir top.
 >
 > </details>
 
@@ -2160,24 +2419,46 @@ bool isValid(string s) {
 > Khaas lines:
 > ```
 > Minimum Add to Make Parentheses Valid (LC-921)
-> '(' pe   ->  close_needed++;
-> ')' pe   ->  if (close_needed > 0)
->                  close_needed--;                   (kisi khule se jodi bani)
->              else
->                  open_needed++;                    (akela band, aage khula chahiye)
+> int open_needed = 0;
+> int close_needed = 0;
+> for (auto &it : s) {
+>     if (it == '(')
+>         close_needed++;                            (iska band aana baaki)
+>     else {
+>         if (close_needed > 0)
+>             close_needed--;                        (kisi khule se jodi bani)
+>         else
+>             open_needed++;                         (akela band, aage khula chahiye)
+>     }
+> }
 > return open_needed + close_needed;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Add, LC-921):** ')' pe hamesha `close_needed--` kiya<br>
-> **Raasta:** s = "())", ungli aakhri ) pe. close_needed abhi 0 hai. Ghataya to kitna hua? Kya "minus itne bracket" jodne ka matlab banta hai?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Add, LC-921):** ')' pe hamesha `close_needed--` kiya.
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Add, LC-921):** jodi ban gayi, phir bhi `open_needed++` ho gaya (13-Jul)<br>
-> **Raasta:** s = "(())", ungli pehle ) pe. Koi ( khula khada hai? Jodi ban gayi to naya bracket jodna padega?
+> **Raasta:** s = "())"   (sahi 1). Ungli aakhri ) pe. close_needed abhi 0 hai.
+>
+> - Ghataya to kitna hua?
+> - Kya "minus itne bracket" jodne ka matlab banta hai?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - -1 ho gaya, galat. 0 ho to ye ) akela hai: `open_needed++`.
-> - Nahi padega. Jodi bani to SIRF `close_needed--`, `open_needed++` sirf else me. "(())" ka jawab 0.
+> - -1 ho gaya.
+> - Nahi banta. close_needed 0 ho to ye ) akela hai: `open_needed++`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Add, LC-921):** jodi ban gayi, phir bhi `open_needed++` ho gaya (13-Jul).
+>
+> **Raasta:** s = "(())"   (sahi 0). Ungli pehle ) pe.
+>
+> - Koi ( khula khada hai?
+> - Jodi ban gayi to naya bracket jodna padega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Haan, do khade hain.
+> - Nahi padega. Jodi bani to SIRF `close_needed--`. `open_needed++` sirf else me.
 >
 > </details>
 
@@ -2311,32 +2592,46 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 > Khaas lines:
 > ```
 > Min Stack (LC-155)
-> int minVal = st.empty() ? val : min(st.top().second, val);
-> st.push({val, minVal});                            (har value ke saath us waqt ka min)
+> stack<pair<int, int>> st;                          ({val, yahan tak ka min})
+>
+> push(val) ->  int minVal = st.empty() ? val : min(st.top().second, val);
+>               st.push({val, minVal});              (har value ke saath us waqt ka min)
+> pop()     ->  st.pop();
 > top()     ->  st.top().first;
 > getMin()  ->  st.top().second;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Stack, LC-155):** `top()` me min lauta diya (8-Apr, do stack wala)<br>
-> **Raasta:** push(5) push(3) push(7). Sabse upar jodi {7, 3} hai. `top()` upar wali VALUE maangta, `getMin()` sabse chhota. Jodi ka kaunsa hissa kiska?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Stack, LC-155):** `top()` me min lauta diya (8-Apr, do stack wala).
+>
+> **Raasta:** push(5) push(3) push(7). Sabse upar jodi {7, 3} hai.
+>
+> - `top()` upar wali VALUE maangta. Jodi ka kaunsa hissa?
+> - `getMin()` sabse chhota maangta. Kaunsa hissa?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> `top()` = first = 7, `getMin()` = second = 3.
+> - first = 7.
+> - second = 3.
 >
 > </details>
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Stack, LC-155): ek hi `min` variable kyun nahi?** test case: push(5) push(3) push(7) pop() pop() getMin()   (sahi 5)
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Stack, LC-155): ek hi `min` variable kyun nahi?**
+>
+> **Raasta:** push(5) push(3) push(7) pop() pop() getMin()   (sahi 5)
+>
 > ```
 > push 5, 3, 7     min = 3
 > pop  (7 gaya)    min = 3
 > pop  (3 gaya)    min = 3        stack me sirf 5 bacha, par min abhi bhi 3  (galat)
 > ```
-> 3 ke jaate hi purana 5 wapas chahiye. Jodi {val, min} me wo 5 kahan likha pada hai?
+>
+> 3 ke jaate hi purana 5 wapas chahiye.
+>
+> - Jodi {val, min} me wo 5 kahan likha pada hai?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Neeche wali jodi {5, 5} me. 3 wali jodi gayi to wahi top ban gayi, uska second = 5.
+> - Neeche wali jodi {5, 5} me. 3 wali jodi gayi to wahi top ban gayi, uska second = 5.
 >
 > </details>
 
@@ -2475,33 +2770,53 @@ public:
 > ```
 > Implement Queue using Stacks (LC-232)
 > push       ->  input.push(x);
-> pop / peek ->  if (output.empty())                 (khaali ho TABHI palto)
->                    input ka sab  ->  output me
->                output.top();                       (pop me: pehle top bacha lo, phir output.pop())
-> empty      ->  input aur output DONO khaali
+>
+> pop / peek ->  if (output.empty()) {               (khaali ho TABHI palto)
+>                    while (!input.empty()) {
+>                        output.push(input.top());
+>                        input.pop();
+>                    }
+>                }
+>
+> pop me     ->  int x = output.top();               (pehle top bacha lo)
+>                output.pop();
+>                return x;
+> peek me    ->  return output.top();
+>
+> empty      ->  input.empty() && output.empty()     (DONO khaali)
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Queue using Stacks, LC-232): khaali ho TABHI kyun?** test case: push(5) push(6) push(7) pop() push(8) pop()   (sahi pop: 5, phir 6)
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Queue using Stacks, LC-232): khaali ho TABHI kyun?**
+>
+> **Raasta:** push(5) push(6) push(7) pop() push(8) pop()   (sahi pop: 5, phir 6)
+>
 > ```
 > har pop pe palta, output khaali ho ya nahi:
 > pop()      5 6 7 palte     output (upar se)  5 6 7     ->  5 nikla
 > push(8)    input = 8       output (upar se)  6 7
 > pop()      8 bhi palta     output (upar se)  8 6 7     ->  8 nikla      (sahi 6)
 > ```
-> 8 sabse baad me aaya tha, sabse aage kaise pahunch gaya? Use palatne ka sahi waqt kab tha?
+>
+> - 8 sabse baad me aaya tha, sabse aage kaise pahunch gaya?
+> - Use palatne ka sahi waqt kab tha?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Palatne se 8, 6 aur 7 ke UPAR baith gaya. Sahi waqt: jab 6 aur 7 dono nikal chuke, yaani output khaali.
+> - Palatne se 8, 6 aur 7 ke UPAR baith gaya.
+> - Jab 6 aur 7 dono nikal chuke, yaani output khaali: `if (output.empty())`.
 >
 > </details>
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Queue using Stacks, LC-232):** `pop()` me pehle `output.pop()` kiya, phir top padha<br>
-> **Raasta:** output (upar se) 5 6 7, lautana 5 hai. Pehle pop kar diya to ab upar kaun?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Queue using Stacks, LC-232):** `pop()` me pehle `output.pop()` kiya, phir top padha.
+>
+> **Raasta:** output (upar se) 5 6 7, lautana 5 hai.
+>
+> - Pehle pop kar diya to ab upar kaun?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 6, agla wala. Pehle `int x = output.top();`, phir pop, phir x lautao.
+> - 6, agla wala.
+> - Isliye pehle `int x = output.top();`, phir pop, phir x lautao.
 >
 > </details>
 
@@ -2808,32 +3123,57 @@ int evalRPN(vector<string> &tokens) {
 > Car Fleet (LC-853)
 > sort(begin(cars), end(cars), greater<pair<int, int>>());     (manzil ke PAAS wali pehle)
 > stack<double> st;                                  ((10 - 7) / 2 = 1.5, int me 1 ban jaata)
-> double timeTaken = (double)(target - pos) / speed;           (har car akeli chale to kitna time)
-> if (st.empty() || timeTaken > st.top())
->     st.push(timeTaken);                            (zyada time = naya fleet)
+> for (auto &it : cars) {
+>     int pos = it.first;
+>     int speed = it.second;
+>     double timeTaken = (double)(target - pos) / speed;       (har car akeli chale to kitna time)
+>     if (st.empty() || timeTaken > st.top())
+>         st.push(timeTaken);                        (zyada time = naya fleet)
+> }
 > return st.size();
 > ```
-> test case: target = 12, cars {pos, speed} sort ke baad = (10,2) (8,4) (5,1) (3,3) (0,1)
+>
+> **Raasta:** target = 12, cars {pos, speed} sort ke baad = (10,2) (8,4) (5,1) (3,3) (0,1)
+>
 > ```
 > (10,2)    (12 - 10) / 2 = 1     stack khaali     ->  push
 > (8,4)     (12 - 8) / 4  = 1     1 > 1 ?  nahi    ->  usi fleet me
 > (5,1)     (12 - 5) / 1  = 7     7 > 1 ?  haan    ->  push
 > (3,3)     (12 - 3) / 3  = 3     ?
 > ```
-> (3,3) tez hai, akeli 3 ghante me pahunch jaati. Par aage 7 wali chal rahi hai. Push hogi ya nahi?
+>
+> (3,3) tez hai, akeli 3 ghante me pahunch jaati. Par aage 7 wali chal rahi hai.
+>
+> - Push hogi ya nahi?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 3 > 7 ? nahi, push nahi. 5 wali ko raste me pakad ke uske peeche atak gayi. Phir (0,1) ke 12 push, jawab 3.
+> - Nahi. (5,1) wali ko raste me pakad ke uske peeche atak gayi.
+>
+> ```
+> (3,3)     (12 - 3) / 3  = 3     3 > 7 ?   nahi    ->  usi fleet me
+> (0,1)     (12 - 0) / 1  = 12    12 > 7 ?  haan    ->  push
+> stack     1, 7, 12              size 3 = 3 fleet
+> ```
 >
 > </details>
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Car Fleet, LC-853):** `stack<int>` rakha tha<br>
-> **Raasta:** target = 10, cars (7,2) (4,5)   (sahi 1). Pehli ka time 1.5, int stack me daala to kya bacha? Doosri ka 1.2: ab usse zyada lagega ya kam?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Car Fleet, LC-853):** `stack<int>` rakha tha.
+>
+> **Raasta:** target = 10, cars (7,2) (4,5)   (sahi 1). Pehli ka time 1.5, doosri ka 1.2.
+>
+> - 1.5 ko int stack me daala to kya bacha?
+> - Ab 1.2 usse zyada laga ya kam?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 1 bacha. 1.2 > 1 haan, galat push, jawab 2. `stack<double>` me 1.2 > 1.5 nahi, jawab 1.
+> - 1 bacha.
+> - Zyada laga, galat push:
+>
+> ```
+> stack<int>       1.2 > 1   ?  haan  ->  push        jawab 2   (galat)
+> stack<double>    1.2 > 1.5 ?  nahi  ->  push nahi   jawab 1
+> ```
 >
 > </details>
 
@@ -3008,24 +3348,41 @@ st.size() = 3 fleet
 >
 > ```
 > Asteroid Collision (LC-735)
->     plus -> st.push
+>     for (int i = 0; i < asteroids.size(); i++) {
+>         if (asteroids[i] > 0)
+>             st.push(asteroids[i]);                                    (plus aaya)
+>         else {                                                        (minus aaya)
+>             while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))
+>                 st.pop();                                             (chhote plus phate)
 >
->     minus:
->         while (!st.empty() && st.top() > 0 && st.top() < abs(a))   st.pop();   (chhote plus phate)
+>             if (!st.empty() && st.top() == abs(asteroids[i]))
+>                 st.pop();                                             (barabar = dono phate)
 >
->         if (!st.empty() && st.top() == abs(a))   st.pop();                     (barabar = dono phate)
+>             else if (st.empty() || st.top() < 0)
+>                 st.push(asteroids[i]);                                (koi plus nahi bacha = minus bacha)
+>         }
+>     }
 >
->         else if (st.empty() || st.top() < 0)    st.push(a);                    (koi plus nahi bacha = minus bacha)
->
->     ant: stack se nikaalo, phir REVERSE (sort NAHI)
+>     while (!st.empty()) {
+>         ans.push_back(st.top());
+>         st.pop();
+>     }
+>     reverse(begin(ans), end(ans));                                    (sort NAHI)
+>     return ans;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Asteroid Collision, LC-735):** ant me `reverse` ki jagah `sort` likha (17-Dec)<br>
-> **Raasta:** [10, 5], koi takkar nahi. Stack se nikla 5, 10. Line me pehle kaun khada tha? sort karne se 10 aage aayega kya?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Asteroid Collision, LC-735):** ant me `reverse` ki jagah `sort` likha (17-Dec).
+>
+> **Raasta:** [10, 5]   (sahi [10, 5]). Koi takkar nahi. Stack se nikla 5, 10.
+>
+> - Line me pehle kaun khada tha?
+> - sort karne se 10 aage aaya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 10 pehle tha. sort 5 10 hi rakhta (galat), reverse 10 5 deta. Sawaal line ka order maangta, chhota-bada nahi.
+> - 10 pehle tha.
+> - Nahi, sort ne 5 10 hi rakha (galat). reverse 10 5 deta hai.
+> - Sawaal line ka order maangta, chhota-bada nahi.
 >
 > </details>
 >
@@ -3166,10 +3523,36 @@ vector<int> asteroidCollision(vector<int> &asteroids)
 >
 > ```
 > Remove K Digits (LC-402)
->     while (!st.empty() && k > 0 && st.top() > num[i])   st.pop(), k--;
->     st.push(num[i]);
+>     for (int i = 0; i < num.size(); i++) {
+>         while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0') {
+>             st.pop();
+>             k--;
+>         }
+>         st.push(num[i]);
+>     }
 >
->     bacha k  ->  peeche (top) se pop          (badhte number "12345" me koi pop nahi hua tha)
+>     while (k > 0) {                           (bacha k: peeche se pop. "12345" me koi pop nahi hua tha)
+>         st.pop();
+>         k--;
+>     }
+>
+>     if (st.empty())                           (JAAL 1)
+>         return "0";
+>
+>     string ans = "";
+>     while (!st.empty()) {
+>         ans += st.top();
+>         st.pop();
+>     }
+>
+>     while (ans.size() != 0 && ans.back() == '0')      (JAAL 2)
+>         ans.pop_back();
+>
+>     if (ans.size() > 0) {
+>         reverse(begin(ans), end(ans));
+>         return ans;
+>     }
+>     return "0";                               (JAAL 3)
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Remove K Digits, LC-402):** teeno jagah "0" wala hissa bhoola (18-Dec, 21-Dec REDO_1)
@@ -3199,8 +3582,13 @@ vector<int> asteroidCollision(vector<int> &asteroids)
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> - JAAL 1: `if (st.empty()) return "0";`
-> - JAAL 2: ans ke PEECHE se. "0020" ka aakhri 0 hatao, "002", phir reverse = "200".
+> - JAAL 1: "0". Isliye `if (st.empty()) return "0";`
+> - JAAL 2: ans ke PEECHE se, aakhri wala '0'.
+>
+> ```
+> "0020"   ->   peeche ka 0 hatao   ->   "002"   ->   reverse   ->   "200"
+> ```
+>
 > - JAAL 3: "0". ans me kuch bacha ho tabhi reverse karke lautao.
 >
 > </details>
