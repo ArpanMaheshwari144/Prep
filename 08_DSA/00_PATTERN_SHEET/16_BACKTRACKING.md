@@ -365,85 +365,60 @@
 >
 > </details>
 >
-> <details><summary><b>BOARD PE DRY RUN: s = "aab"</b> (index kahan khada, i kahan chala)</summary>
+> <details><summary><b>BOARD PE DRY RUN: s = "aab"</b> (left me curr, right ke kone me i aur index)</summary>
 >
 > ```
-> KADAM 1    index 0, i bhi index se shuru
->            a   a   b
->            ^
->          index
->            i
->            length = i - index + 1 = 0 - 0 + 1 = 1   ->  "a"   palindrome
->            curr = [a]            ab solve(i + 1) = solve(1)
+> curr           kya hua                                  i    index
+> -----------------------------------------------------------------
+> [ ]            solve(0) shuru                           0      0
+> [a]            pehla a push_back hua
 >
-> KADAM 2    nayi call: index 1, i phir index se
->            a   a   b
->                ^
->              index
->                i
->            length = 1 - 1 + 1 = 1   ->  "a"   palindrome
->            curr = [a, a]         ab solve(2)
+> [a]            solve(1) call gayi                       1      1
+> [a, a]         doosra a push_back hua
 >
-> KADAM 3    nayi call: index 2, i = 2
->            a   a   b
->                    ^
->                  index
->                    i
->            length = 2 - 2 + 1 = 1   ->  "b"   palindrome
->            curr = [a, a, b]      ab solve(3)
+> [a, a]         solve(2) call gayi                       2      2
+> [a, a, b]      b push_back hua
 >
-> KADAM 4    index 3 = size, string khatam
->            ans me gaya [a, a, b]         wapas
+> [a, a, b]      solve(3) call gayi                       -      3
+>                string khatam, ans me gaya [a, a, b]
 >
-> KADAM 5    wapas solve(2) wali call me (kadam 3 wali)
->            yahan chhoda tha:   index = 2, i = 2
->            wapas aate hi       curr = [a, a, b]
->            pop_back()          curr = [a, a]       b nikla, isi call ne daala tha
->            i++                 i = 3, string khatam, loop khatam
->                                ab ye call bhi wapas
+> ------------   ab recursion WAPAS   -----------------------------
 >
-> KADAM 6    wapas solve(1) wali call me (kadam 2 wali)
->            yahan chhoda tha:   index = 1, i = 1
->            wapas aate hi       curr = [a, a]
->            pop_back()          curr = [a]          doosra a nikla, isi call ne daala tha
->                                                    bacha pehla a, wo solve(0) ka hai
+> [a, a, b]      solve(2) pe wapas aaye                   2      2
+> [a, a]         b pop_back hua
+>                i++   loop khatam                        3      2
 >
->            pehle               ab i++
->            a   a   b           a   a   b
->                ^                   ^   ^
->                i                   |   i
->              index               index
+> [a, a]         solve(1) pe wapas aaye                   1      1
+> [a]            doosra a pop_back hua
+>                i++   length = 2 - 1 + 1 = 2             2      1
+>                      "ab" palindrome nahi
+>                i++   loop khatam                        3      1
 >
->            index 1 pe hi KHADA, sirf i 1 se 2 pe gaya
->            length = 2 - 1 + 1 = 2   ->  "ab"   palindrome nahi, chhodo
->            i++                 i = 3, loop khatam, wapas
+> [a]            solve(0) pe wapas aaye                   0      0
+> [ ]            pehla a pop_back hua
+>                i++   length = 1 - 0 + 1 = 2             1      0
+>                      "aa" palindrome haan
+> [aa]           aa push_back hua
 >
-> KADAM 7    wapas solve(0) wali call me (kadam 1 wali)
->            yahan chhoda tha:   index = 0, i = 0
->            wapas aate hi       curr = [a]
->            pop_back()          curr = []           pehla a nikla, isi call ne daala tha
+> ------------   phir se AAGE   -----------------------------------
 >
->            pehle               ab i++
->            a   a   b           a   a   b
->            ^                   ^   ^
->            i                   |   i
->          index               index
+> [aa]           solve(2) call gayi                       2      2
+> [aa, b]        b push_back hua
 >
->            index 0 pe hi KHADA, sirf i 0 se 1 pe gaya
->            length = 1 - 0 + 1 = 2   ->  "aa"   palindrome
->            curr = [aa]           ab solve(2)
+> [aa, b]        solve(3) call gayi                       -      3
+>                string khatam, ans me gaya [aa, b]
 >
-> KADAM 8    nayi call: index 2, i = 2
->            length = 2 - 2 + 1 = 1   ->  "b"   palindrome
->            curr = [aa, b]        solve(3)  ->  ans me gaya [aa, b]
->            b nikla, loop khatam, wapas
+> ------------   phir WAPAS   -------------------------------------
 >
-> KADAM 9    wapas solve(0) wali call me
->            yahan chhoda tha:   index = 0, i = 1
->            aa nikla            curr = []
->            i++                 i = 2, index 0 pe hi
->            length = 2 - 0 + 1 = 3   ->  "aab"   palindrome nahi
->            i++                 i = 3, loop khatam
+> [aa, b]        solve(2) pe wapas aaye                   2      2
+> [aa]           b pop_back hua
+>                i++   loop khatam                        3      2
+>
+> [aa]           solve(0) pe wapas aaye                   1      0
+> [ ]            aa pop_back hua
+>                i++   length = 2 - 0 + 1 = 3             2      0
+>                      "aab" palindrome nahi
+>                i++   loop khatam                        3      0
 >
 > ans = [[a, a, b], [aa, b]]
 > ```
