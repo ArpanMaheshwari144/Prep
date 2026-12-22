@@ -145,7 +145,7 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
 
 **JOD** Arpan bhai, line todna 03 HASHING ke CSV MARKS jaisa hi (`getline`), bas yahan kis character pe todoge?
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 03 HASHING ke CSV MARKS se milta-julta (getline se line todna), par yahan map nahi.
 - CSV me line ko comma pe toda. Yahan "HH:MM" kis pe todoge, aur tukdon ka kya karoge ki ghatana aasaan ho?
