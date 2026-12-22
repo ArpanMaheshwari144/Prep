@@ -44,7 +44,7 @@
 
 ### SKELETON (ek hi, 3 cheez badalti)
 
-1. **cmp:** `<` = GREATER dhoondh rahe, `>` = SMALLER (ulta lagta: top ko jab curr hara de). sign (< ya >) copy-pen pe ek dry run me pakad me aata ("chhota aaya to kise pop?").
+1. **cmp:** `<` = GREATER dhoondh rahe, `>` = SMALLER (ulta lagta: top ko jab curr hara de). sign (< ya >) copy-pen pe ek dry run me pakad me aata ("chhota aaya to kise pop?"). **Ye nishaan tab jab TOP pehle likha:** SMALLER = `nums[st.top()] > nums[i]`. `i` pehle likha to nishaan palat jaata: `nums[i] < nums[st.top()]`. Dono ek hi baat ([2, 1]: 2 > 1, ya 1 < 2): chhota aaya, bade ko pop karo.
 2. **ans me kya:** VALUE (next greater / smaller) · DISTANCE `i - top` (daily temp, isliye stack me INDEX) · INDEX (histogram)
 3. **disha:** next = `0..n-1` · prev = `n-1..0` (loop ulta, upar RUK) · circular = 2n loop, `i % n`
 
@@ -727,7 +727,7 @@ bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -880,7 +880,7 @@ ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1019,7 +1019,7 @@ bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1149,7 +1149,7 @@ bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1304,7 +1304,7 @@ ans = [-1, -1, 5, -1, 10]
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1490,7 +1490,7 @@ max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1993,7 +1993,7 @@ Kyun:   1 1 1
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -2139,7 +2139,7 @@ lautaya = [1, 1, 1, 2, 1, 4, 6]
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -2498,7 +2498,7 @@ Output: 0
 Kyun:   pehle se valid, kuch nahi jodna.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 

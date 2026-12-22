@@ -648,7 +648,7 @@ index:   0 | 1  2 | 3  4 | 5  6  7
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -858,7 +858,7 @@ time:    1   2   3   4
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1518,7 +1518,7 @@ Kyun:   a index 0 aur 2 pe, to "aba" saath rehna hi chahiye. c sirf index 3 pe.
         "aba" | "c" = [3,1].
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 

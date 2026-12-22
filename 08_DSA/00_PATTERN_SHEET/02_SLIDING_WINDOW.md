@@ -517,7 +517,7 @@ Output: 3
 Kyun:   k = 0, kuch badal nahi sakte. pehle se same wali sabse lambi "AAA" = 3.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -652,7 +652,7 @@ Output: 0
 Kyun:   koi 1 hai hi nahi, aur k = 0, ek bhi zero flip nahi kar sakte. = 0.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -775,7 +775,7 @@ Kyun:   [1,2,2] me 2 type = 3.
         poori line [0,1,2,2] me 3 type, nahi chalega.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -893,7 +893,7 @@ Kyun:   "accc" me a, c (2 alag) = 4.
         "aba" me bhi 2 alag par length 3. "baccc" me b, a, c = 3 alag, nahi chalega.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1017,7 +1017,7 @@ Kyun:   har subarray me sirf 1 hai (1 alag), to saare gine:
    atMostK = fruit ka code, bas max ki jagah COUNT (ans += j-i+1).
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1186,7 +1186,7 @@ Kyun:   cost: k->z 15, r->j 8, r->x 6, g->s 12, w->s 4.
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1976,7 +1976,7 @@ Kyun:   sirf edge se le sakte: pehla 1 ya aakhri 1.
 Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -2191,7 +2191,7 @@ Kyun:   1 (index 0, 3), 2 (index 1, 4), 3 (index 2, 5): har jodi ka farak 3.
         3 > 2, koi jodi nahi chalti.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -2660,7 +2660,7 @@ Output: 1
 Kyun:   sirf poori string "abc" me teeno hain. = 1.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -2929,7 +2929,7 @@ Kyun:   s[0..1] = "ab", s[1..2] = "ba", s[2..3] = "ab": teeno "ab" ke anagram.
 LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badhao; yahan DO map.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -3048,7 +3048,7 @@ Kyun:   'b' (index 3) aur 'a' (index 5) dono hain, par beech me 'o' hai, lagaata
         koi bhi 2 lambi substring "ab" ya "ba" nahi.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 

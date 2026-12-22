@@ -301,7 +301,7 @@ Output: false
 Kyun:   'a' pehle dog, phir cat se juda. ek character ek hi word se judna chahiye tha.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -731,7 +731,7 @@ Output: ["a"]
 Kyun:   ek hi string, apna group khud.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1117,7 +1117,7 @@ Kyun:   [-1,2] ka jod 1, length 2. [1] bhi 1 par length 1.
         3 ya 4 lambi koi bhi window ka jod 1 nahi banta.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1274,7 +1274,7 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
         har jod 10, 5 se kat jaata. = 3.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -2373,7 +2373,7 @@ Kyun:   zoya 20 + 5 = 25, amit 30.
         input me zoya pehle aayi, par alphabet me amit pehle.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 

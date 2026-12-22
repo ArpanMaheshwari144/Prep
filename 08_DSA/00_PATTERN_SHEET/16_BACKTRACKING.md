@@ -650,7 +650,7 @@ Sirf aage wala chuna, isliye [2,1] kabhi nahi banta -> 3 + 2 + 1 = 6
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -780,7 +780,7 @@ Kyun:   sirf 2 hai, wo akela hi 1 se bada. Koi jod 1 nahi banta.
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -962,7 +962,7 @@ Output: [[1,1]]
 Kyun:   dono 1 alag index -> 1 + 1 = 2. Ek hi combination.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1120,7 +1120,7 @@ Output: [[],[2],[2,2]]
 Kyun:   [2] ek hi baar (pehla 2 ho ya doosra, wahi). Dono lo -> [2,2].
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1275,7 +1275,7 @@ Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Order badla
 
 </details>
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
@@ -1403,7 +1403,7 @@ Kyun:   palindrome tukde: har akela character, "bb", "bab", "abba".
         "ab", "bba", "abbab" palindrome nahi, un pe tukda nahi banta.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 

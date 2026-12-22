@@ -342,7 +342,7 @@ Kyun:   a daala phir hata diya, isliye false. b abhi bhi hai, isliye true.
         set me bacha sirf b, size 1.
 ```
 
-**JOD ↑** Arpan bhai, upar abhi kuch padh ke aaya hai. Sawaal ek baar aur padh: ye kya maang raha hai, aur upar ke kis sawaal se juda lagta hai? Pehle mann me soch, phir khol.
+**JOD ↑**
 
 <details><summary>Jod dekh (pehle khud soch)</summary>
 
