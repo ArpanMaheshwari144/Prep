@@ -796,7 +796,7 @@ upar COMBINATIONS ka bhai.
 > 1. Sawaal LIST maang raha hai ya GINTI / minimum?
 > 2. List chahiye to DP table kaam aayegi ya ped pe har raasta likhna padega?
 >
-> Jawab neeche "Pehle kahan fisla tha" me.
+> Jawab neeche "TU YAHAN FISLA THA" wale dabbe me.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

@@ -3127,8 +3127,8 @@ bool checkInclusion(string s1, string s2) {
 > Khaas lines (isi order me):
 > ```
 > Sliding Window Maximum (LC-239)
-> 1.  if    (dq.front() == i - k)          ->  pop_front    (window se BAHAR, front = sabse purana INDEX)
-> 2.  while (nums[dq.back()] <= nums[i])   ->  pop_back     (BEKAAR, kabhi max nahi banenge)
+> 1.  if    (!dq.empty() && dq.front() == i - k)          ->  pop_front    (window se BAHAR, front = sabse purana INDEX)
+> 2.  while (!dq.empty() && nums[dq.back()] <= nums[i])   ->  pop_back     (BEKAAR, kabhi max nahi banenge)
 > 3.  dq.push_back(i);                                      (INDEX daalo, value nahi)
 > 4.  if (i >= k - 1)                      ->  ans.push_back(nums[dq.front()]);
 > ```

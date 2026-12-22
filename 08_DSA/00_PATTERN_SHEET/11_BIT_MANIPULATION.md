@@ -138,7 +138,7 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 > 1. Har number jodi me hai aur ek akela? Ya values 1..n hain aur ek dohraya hai?
 > 2. Jodi kaatne wala operator kaunsa hai, aur slow / fast kab lagta hai?
 >
-> Jawab neeche "Pehle kahan fisla tha" me.
+> Jawab neeche "TU YAHAN FISLA THA" wale dabbe me.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

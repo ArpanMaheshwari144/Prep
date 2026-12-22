@@ -2338,7 +2338,7 @@ upar SHIP ka bhai.
 > 1. Tukde LAGAATAAR hain ya kahin se bhi chun sakte ho?
 > 2. Maanga kya hai: sabse bada hissa CHHOTA karna? To jawab ki range kya hai, aur low kabhi sabse bade element se chhota ho sakta hai?
 >
-> Jawab neeche "Pehle kahan fisla tha" me.
+> Jawab neeche "TU YAHAN FISLA THA" wale dabbe me.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -2657,7 +2657,7 @@ upar KOKO ka bhai.
 > 1. Din 9 pe kitne phool khile, aur kitne guldaste bane? Khile phool gin ke k se bhaag doge, ya PAAS-PAAS wale ginoge?
 > 2. solve haan / na lautayega ya guldaston ki GINTI? Aur ginti m ke saath `==` se milegi ya `>=` se?
 >
-> Jawab neeche "Pehle kahan fisla tha" me.
+> Jawab neeche "TU YAHAN FISLA THA" wale dabbe me.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -4153,7 +4153,7 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 > 2. Dono barabar door nikle. low aage bhejega? Jawab to `1 2 3 4` hai. high = mid - 1 karega to mid (jo khud jawab hai) ka kya hua? high = mid kiya to loop `low <= high` rahega ya `low < high`? low = high = 0 pe chala ke dekh.
 > 3. Aakhri loop: low pe khada, k element chahiye. i kahan se kahan chalega, aur push `arr[i]` ya `arr[low + i]`? low = 1 hota to kya hota?
 >
-> Jawab neeche "Pehle kahan fisla tha" me.
+> Jawab neeche "TU YAHAN FISLA THA" wale dabbe me.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

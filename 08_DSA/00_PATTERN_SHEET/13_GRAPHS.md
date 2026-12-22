@@ -942,7 +942,7 @@ DRY-RUN (triangle 0-1-2):
 > 1. Jinke beech edge hai unhe SAME group chahiye ya ALAG?
 > 2. 4 ka gol (0-1-2-3-0) aur 3 ka gol (0-1-2-0): dono me cycle, phir bhi ek true ek false kyun?
 >
-> Jawab neeche "Pehle kahan fisla tha" me.
+> Jawab neeche "TU YAHAN FISLA THA" wale dabbe me.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
