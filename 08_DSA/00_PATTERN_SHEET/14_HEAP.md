@@ -190,20 +190,32 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 > Khaas lines:
 > ```
 > Last Stone Weight (LC-1046)
-> while (pq.size() > 1)                              (do top nikaalo: x, y)
+> priority_queue<int> pq;                            (MAX-heap, saare stones andar)
+> while (pq.size() > 1) {
+>     int x = pq.top();                              (sabse bada)
+>     pq.pop();
+>     int y = pq.top();                              (doosra sabse bada)
+>     pq.pop();
 >     int diff = abs(y - x);
 >     if (diff > 0)
 >         pq.push(diff);                             (bacha tukda wapas)
+> }
 > return pq.empty() ? 0 : pq.top();
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ ant me seedha `return pq.top();` likha tha.
 >
-> **Raasta:** stones = `[1, 1]`. Dono takraaye, farak 0, wapas kuch gaya? Heap me ab kitne bache? Uske top pe kya padhoge?
+> **Raasta:** stones = `[1, 1]`, sahi 0. Dono takraaye, farak 0.
+>
+> - Heap me wapas kuch gaya?
+> - Ab heap me kitne bache?
+> - `pq.top()` pe kya hua?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Heap khaali, `top()` crash. Pehle `pq.empty()` dekho, khaali to 0.
+> - Nahi, farak 0 hai.
+> - Ek bhi nahi, heap khaali.
+> - Crash. Isliye pehle khaali dekho: `return pq.empty() ? 0 : pq.top();`
 >
 > </details>
 >
@@ -211,7 +223,15 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 8, 7: bache 4 2 1 1 1. 4, 2: bache 2 1 1 1. 2, 1: bache 1 1 1. 1, 1: bacha 1. Jawab 1.
+> ```
+> takkar      farak     heap me bacha
+> 8 aur 7     1         4  2  1  1  1
+> 4 aur 2     2         2  1  1  1
+> 2 aur 1     1         1  1  1
+> 1 aur 1     0         1
+> ```
+>
+> Jawab 1.
 >
 > </details>
 
@@ -370,26 +390,41 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 >                                                    ({distance, point})
 >     if (maxHeap.size() > k)
 >         maxHeap.pop();                             (sabse door bahar)
->     ant:  heap khaali hone tak  ans.push_back(maxHeap.top().second);     (sirf point)
+>     ant:  while (maxHeap.size() > 0) {
+>               ans.push_back(maxHeap.top().second);                       (sirf point)
+>               maxHeap.pop();
+>           }
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(K Closest Points, LC-973):** heap me `{point, distance}` daala tha.
 >
-> **Raasta:** k = 1, do point: [3,3] distance 18, [-2,4] distance 20. Pair pehle hisse se tulna karta: 3 aur -2 me bada kaun, top pe kaun, bahar kaun gaya?
+> **Raasta:** k = 1, do point: [3,3] distance 18, [-2,4] distance 20. Pair pehle hisse se tulna karta.
+>
+> - Pehla hissa: 3 aur -2 me bada kaun?
+> - To top pe kaun, bahar kaun gaya?
+> - Sach me paas kaun tha?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> [3,3] bahar gaya, jabki wahi paas tha. Tulna jis cheez pe, wo pehle: `{distance, point}`.
+> - 3.
+> - [3,3] top pe, wahi bahar gaya.
+> - [3,3] hi paas tha (18), galat nikal gaya.
+> - Tulna jis cheez pe, wo pehle: `{distance, point}`.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(K Closest Points, LC-973):** distance ka `sqrt` nikaal ke int me rakha tha.
 >
-> **Raasta:** wahi do point. sqrt(18) aur sqrt(20) ko int me likho. Ab paas wala kaun, dikhta hai?
+> **Raasta:** wahi do point.
+>
+> - sqrt(18) aur sqrt(20) ko int me likho. Kitne aaye?
+> - Ab paas wala kaun, dikhta hai?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Dono 4, farak mit gaya. `x*x + y*y` hi rakho, chhota-bada wahi rehta.
+> - Dono 4.
+> - Nahi, farak mit gaya.
+> - `x*x + y*y` hi rakho, chhota-bada wahi rehta.
 >
 > </details>
 >
@@ -402,34 +437,63 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 >         if (minHeap.size() > k)
 >             minHeap.pop();
 >     }
->     ant:  heap khaali hone tak  minHeap.top().second  ans me             (sirf number)
+>     ant:  while (!minHeap.empty()) {
+>               int tp = minHeap.top().second;       (sirf number)
+>               minHeap.pop();
+>               ans.push_back(tp);
+>           }
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Top K Frequent, LC-347):** heap me `{number, ginti}` daala tha.
 >
-> **Raasta:** `[1,1,1,2,2,3]`, k = 2. Teeno jode daalo: {1, 3} {2, 2} {3, 1}. MIN-heap ke top pe kaun, bahar kaun gaya? Wo sabse kam baar wala tha?
+> **Raasta:** `[1,1,1,2,2,3]`, k = 2. sahi [1, 2]. Teeno jode daalo: {1, 3} {2, 2} {3, 1}.
+>
+> - MIN-heap ke top pe kaun, bahar kaun gaya?
+> - Wo sabse kam baar wala tha?
+> - Kaun bache?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 1 bahar gaya, jo sabse ZYADA baar tha. Bache 2, 3, galat. Ginti pehle: `{ginti, number}`.
+> - {1, 3} top pe, to number 1 bahar gaya.
+> - Nahi, wo sabse ZYADA baar tha (3 baar).
+> - 2 aur 3, galat.
+> - Ginti pehle: `{ginti, number}`.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Top K Frequent, LC-347):** k ko ginti ki had samjha, `if (freq >= k)`.
 >
-> **Raasta:** `[1,1,1,1,2,2,2,3,3,4]`, k = 2. Jinki ginti 2 ya zyada, wo likho: kitne number aaye? Sawaal kitne maang raha?
+> **Raasta:** `[1,1,1,1,2,2,2,3,3,4]`, k = 2.
+>
+> - Jinki ginti 2 ya zyada, wo likho. Kitne number aaye?
+> - Sawaal kitne maang raha?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Teen aaye (1, 2, 3), chahiye do: [1, 2]. k = KITNE number lautane, isliye heap ka size k.
+> - Teen: 1, 2, 3.
+> - Do: [1, 2].
+> - k = KITNE number lautane, isliye heap ka size k: `if (minHeap.size() > k)`.
 >
 > </details>
 >
-> Copy pe likh (Kth Largest, LC-215): `[3, 2, 1, 5, 6, 4]`, k = 2. Har push ke baad heap me kaun? Aakhir me top kaun?
+> **Copy pe likh (Kth Largest, LC-215):** `[3, 2, 1, 5, 6, 4]`, k = 2.
+>
+> - Har push ke baad heap me kaun bacha?
+> - Aakhir me top kaun?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> {3} · {2, 3} · {2, 3} · {3, 5} · {5, 6} · {5, 6}. Top 5 = jawab.
+> ```
+> push     bahar gaya     heap
+> 3        -              3
+> 2        -              2  3
+> 1        1              2  3
+> 5        2              3  5
+> 6        3              5  6
+> 4        4              5  6
+> ```
+>
+> Top 5 = jawab.
 >
 > </details>
 
@@ -838,13 +902,19 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 > ```
 > Merge k Sorted Lists (LC-23)
 > comparator:  return a->val > b->val;               (b chhota -> MIN-heap)
-> har list ka head heap me                           (neeche JAAL)
-> dummy + tail                                       (Merge Two Sorted Lists jaisa)
+> priority_queue<ListNode *, vector<ListNode *>, Compare> minHeap;
+> for (auto &l : lists)
+>     if (l)                                         (khaali list ka NULL nahi)
+>         minHeap.push(l);                           (har list ka head)
+> ListNode *dummy = new ListNode(0);                 (Merge Two Sorted Lists jaisa)
+> ListNode *tail = dummy;
 > while (!minHeap.empty()) {
->     curr = sabse chhota, nikaalo
+>     ListNode *curr = minHeap.top();                (sabse chhota)
+>     minHeap.pop();
 >     tail->next = curr;
 >     tail = curr;
->     curr->next heap me                             (jo nikla, usi ka agla. yahan bhi wahi JAAL)
+>     if (curr->next)                                (yahan bhi NULL nahi)
+>         minHeap.push(curr->next);                  (jo nikla, usi ka agla)
 > }
 > return dummy->next;
 > ```
@@ -853,31 +923,44 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 >
 > **Raasta:** test case: lists = [1->2, khaali]
 > ```
-> 1 push, phir NULL push   ->   comparator ne NULL ka val padha   =   CRASH
+> 1 push
+> NULL push      comparator ne NULL ka val padha   =   CRASH
 > ```
-> To dono push se PEHLE kya dekhoge?
+>
+> - Shuru wale push me NULL kahan se aaya?
+> - Beech wale push me NULL kab aayega?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Shuru me `if (l) minHeap.push(l);` aur beech me `if (curr->next) minHeap.push(curr->next);`
+> - Khaali list se, uska head hi NULL. Isliye `if (l) minHeap.push(l);`
+> - Jab kisi list ka aakhri node nikla. Isliye `if (curr->next) minHeap.push(curr->next);`
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `priority_queue<ListNode*>` bina comparator likha tha.
 >
-> **Raasta:** heap me kya rakha hai: number ya teer (address)? Do teer me "chhota" heap kis cheez se tay karega?
+> **Raasta:** heap ke andar ungli rakho.
+>
+> - Kya rakha hai: number ya teer (address)?
+> - Do teer me "chhota" heap kis cheez se tay karega?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Address se tay karta, val dekhta hi nahi. Isliye comparator me `a->val > b->val` khud batao.
+> - Teer (address).
+> - Address se. val dekhta hi nahi.
+> - Isliye comparator me khud batao: `return a->val > b->val;`
 >
 > </details>
 >
-> Copy pe likh: `1->4->5`, `1->3->4`, `2->6`. Heap me shuru me kaun? Pehle 1 ke baad kaun aaya?
+> **Copy pe likh:** `1->4->5`, `1->3->4`, `2->6`.
+>
+> - Heap me shuru me kaun?
+> - Pehli list ka 1 nikla. Uske baad heap me kaun aaya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Shuru me 1, 1, 2 (har list ka head). Pehli list ka 1 nikla to usi ka agla 4 aaya.
+> - 1, 1, 2 (har list ka head).
+> - Usi list ka agla, 4.
 >
 > </details>
 
@@ -1046,40 +1129,61 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 > Khaas lines:
 > ```
 > Sort a Nearly Sorted (k-sorted) Array
-> pq.push(arr[i]);
-> if (pq.size() > k + 1) {                           (k + 1 ki khidki)
+> priority_queue<int, vector<int>, greater<int>> pq; (MIN-heap)
+> for (int i = 0; i < arr.size(); i++) {
+>     pq.push(arr[i]);
+>     if (pq.size() > k + 1) {                       (k + 1 ka window)
+>         int tp = pq.top();
+>         pq.pop();
+>         ans.push_back(tp);
+>     }
+> }
+> while (!pq.empty()) {                              (ant me bacha sab)
 >     int tp = pq.top();
 >     pq.pop();
 >     ans.push_back(tp);
 > }
-> ant me:  while (!pq.empty())  ->  bacha sab ans me
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `if (pq.size() >= k)` pe hi nikaal diya tha.
 >
-> **Raasta:** `[6, 5, 3, 2, 8, 10, 9]`, k = 3. Heap me 6, 5, 3 aaye, size 3. Abhi nikaala to kaun nikla? Aage index 3 pe kaun baitha hai?
+> **Raasta:** `[6, 5, 3, 2, 8, 10, 9]`, k = 3. Heap me 6, 5, 3 aaye, size 3.
+>
+> - Abhi nikaala to kaun nikla?
+> - Aage index 3 pe kaun baitha hai?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 3 nikla, par 2 abhi aaya hi nahi tha. Pehla number k door tak ho sakta, isliye `size > k + 1` pe nikaalo.
+> - 3.
+> - 2. Wo 3 se chhota hai, par abhi heap me aaya hi nahi tha.
+> - Pehla number k door tak ho sakta, isliye `if (pq.size() > k + 1)` pe nikaalo.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ poora array heap me daal diya, "apne aap sort ho jaayega" (13-Aug).
 >
-> **Raasta:** index 0 pe ungli. Uska sahi number zyada se zyada kis index tak ho sakta (k = 3)? Utne ke liye heap kitna bada chahiye?
+> **Raasta:** k = 3, index 0 pe ungli.
+>
+> - Index 0 ka sahi number zyada se zyada kis index tak ho sakta?
+> - Utne ke liye heap kitna bada chahiye?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Index 3 tak, yaani 4 number = k + 1. Poora array = O(n log n), sort jitna hi; k + 1 = O(n log k).
+> - Index 3 tak.
+> - 4 number, yaani k + 1.
+> - Poora array daala = O(n log n), sort jitna hi. k + 1 rakha = O(n log k).
 >
 > </details>
 >
-> Copy pe likh: `[6, 5, 3, 2, 8, 10, 9]`, k = 3. Pehla number kab nikla, aur wo kaun tha?
+> **Copy pe likh:** `[6, 5, 3, 2, 8, 10, 9]`, k = 3.
+>
+> - Pehla number kab nikla?
+> - Wo kaun tha?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 8 aate hi size 5 hua (k + 1 = 4 se bada), tab 2 nikla.
+> - 8 aate hi. Size 5 hua, k + 1 = 4 se bada.
+> - 2.
 >
 > </details>
 
@@ -1248,45 +1352,78 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 >           else
 >               minHeap.push(num);
 >
-> balance:  maxHeap chhota pad gaya       ->  min ka top max me
->           maxHeap 2 aage ho gaya         ->  max ka top min me      (maxHeap sirf 1 aage chal sakta)
+> balance:  if (maxHeap.size() < minHeap.size()) {             (maxHeap chhota pad gaya)
+>               double it = minHeap.top();
+>               minHeap.pop();
+>               maxHeap.push(it);
+>           }
+>           else if (maxHeap.size() > minHeap.size() + 1) {    (maxHeap sirf 1 aage chal sakta)
+>               double it = maxHeap.top();
+>               maxHeap.pop();
+>               minHeap.push(it);
+>           }
 >
-> median:   size barabar  ->  (maxHeap.top() + minHeap.top()) / 2.0
->           warna         ->  maxHeap.top()
+> median:   if (maxHeap.size() == minHeap.size())
+>               return (maxHeap.top() + minHeap.top()) / 2.0;
+>           return maxHeap.top();
 > ```
 >
-> test case: addNum 5, 15, 1, 3
+> **Copy pe likh:** addNum 5, 15, 1, 3
 > ```
 > 5     maxHeap {5}          minHeap {}        median 5
 > 15    maxHeap {5}          minHeap {15}      median 10
 > 1     maxHeap {5, 1}       minHeap {15}      median 5
 > 3     maxHeap {5, 3, 1}    minHeap {15}      maxHeap 2 aage
 > ```
-> Ab kaun kidhar jaayega, aur median kya?
+>
+> - Ab kaun kidhar jaayega?
+> - Median kya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 5 (maxHeap ka top) minHeap me. maxHeap {3, 1}, minHeap {5, 15}, median (3 + 5) / 2 = 4.
+> - 5 (maxHeap ka top) minHeap me.
+>
+> ```
+> maxHeap {3, 1}       minHeap {5, 15}
+> ```
+>
+> - (3 + 5) / 2 = 4.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ bada number `maxHeap` me daal diya (naam pe gaya, team pe nahi).
 >
-> **Raasta:** 1, 2 aa chuke: maxHeap {1}, minHeap {2}. Ab 3 aaya. maxHeap me daala to uska top kya? Sorted 1 2 3 ka beech kya?
+> **Raasta:** 1, 2 aa chuke: maxHeap {1}, minHeap {2}. Ab 3 aaya, use maxHeap me daal diya.
+>
+> - maxHeap ka top kya hua?
+> - Sorted 1 2 3 ka beech kya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Top 3 aata, beech 2 hai. Naam se ulta: maxHeap = CHHOTI team, minHeap = BADI team. 3 minHeap me.
+> - 3, wahi median laut gaya.
+> - 2.
+> - Naam se ulta chalo: maxHeap = CHHOTI team, minHeap = BADI team. 3 minHeap me jaata.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ balance ka ek hi `if` likha tha.
 >
-> **Raasta:** 1, 2, 3 daalo, balance me sirf "maxHeap 2 aage" wala if. Ant me maxHeap {1}, minHeap {2, 3}. median kya lauta, sahi kya?
+> **Raasta:** 1, 2, 3 daalo. Balance me sirf "maxHeap 2 aage" wala if hai.
+>
+> ```
+> 1     maxHeap {1}     minHeap {}
+> 2     maxHeap {1}     minHeap {2}
+> 3     maxHeap {1}     minHeap {2, 3}      minHeap bada ho gaya
+> ```
+>
+> - Median kya lauta?
+> - Sahi kya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 1 lauta, sahi 2. minHeap bada ho jaaye uska bhi if chahiye: min ka top max me.
+> - 1 (maxHeap ka top).
+> - 2.
+> - minHeap bada ho jaaye uska bhi if chahiye: min ka top max me.
 >
 > </details>
 
@@ -1478,7 +1615,11 @@ public:
 > ```
 > Reorganize String (LC-767)
 > maxHeap.push({it.second, it.first});               ({ginti, character})
-> while (maxHeap.size() > 1) {                       (do top nikaalo = do ALAG character)
+> while (maxHeap.size() > 1) {
+>     auto it1 = maxHeap.top();                      (do top nikaalo = do ALAG character)
+>     maxHeap.pop();
+>     auto it2 = maxHeap.top();
+>     maxHeap.pop();
 >     ans += it1.second;
 >     ans += it2.second;
 >     it1.first -= 1;
@@ -1488,15 +1629,32 @@ public:
 >     if (it2.first >= 1)
 >         maxHeap.push(it2);
 > }
+> if (!maxHeap.empty()) {                            (ek akela bacha)
+>     if (maxHeap.top().first > 1)
+>         return "";                                 (do same paas aayenge)
+>     else
+>         ans += maxHeap.top().second;
+> }
+> return ans;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ grill me EK nikaala aur turant wapas daal diya.
 >
-> **Raasta:** `"abb"`. b nikaala, likha, {1, b} wapas. Ab heap me {1, b} aur {1, a}: top pe kaun? ans kya bana?
+> **Raasta:** `"abb"`.
+>
+> ```
+> b nikaala, likha        ans = "b"
+> {1, b} turant wapas     heap me {1, b} aur {1, a}
+> ```
+>
+> - Top pe ab kaun?
+> - ans kya bana?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Top pe phir b, ans "bb", chipak gaye. DO alag nikaalo, dono likho, PHIR dono wapas.
+> - Phir b.
+> - "bb", chipak gaye.
+> - Isliye DO alag nikaalo, dono likho, PHIR dono wapas.
 >
 > </details>
 >
@@ -1508,11 +1666,18 @@ public:
 > "aaabc"    ans = "acab"     heap me {1, a}
 > "aaab"     ans = "ab"       heap me {2, a}
 > ```
-> Kaunse me kuch nahi karna, kaunse me ek character jodna, kaunse me "" lautana? Khaali heap pe top() dekha to?
+>
+> Aakhri bacha seedha joda to:
+>
+> - "aaabbb" me khaali heap pe `top()` dekha. Kya hua?
+> - "aaabc" me a joda. Sahi?
+> - "aaab" me a joda. Sahi?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Khaali: kuch nahi (`top()` crash karta, isliye pehle `!maxHeap.empty()`). Ginti 1: jodo. Ginti 1 se zyada: `return "";`
+> - Crash. Isliye pehle `if (!maxHeap.empty())`.
+> - Sahi, "acaba". Ginti 1 thi.
+> - Galat, ek a abhi bhi bacha hai. Ginti 1 se zyada = `return "";`
 >
 > </details>
 >
@@ -1520,7 +1685,11 @@ public:
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Round 1 "ac", round 2 "acab", akela a bacha: "acaba".
+> ```
+> round 1        a aur c nikle     ans = "ac"
+> round 2        a aur b nikle     ans = "acab"
+> akela bacha    a (ginti 1)       ans = "acaba"
+> ```
 >
 > </details>
 
@@ -1736,8 +1905,10 @@ string reorganizeString(string s) {
 >     if (vis[index] == false) {                     (pehle se hata hua to chhodo)
 >         ans += responseTimes[index];
 >         vis[index] = true;
->         vis[index - 1] = true;                     (bounds ke saath)
->         vis[index + 1] = true;
+>         if (index - 1 >= 0)                        (left padosi, ho to)
+>             vis[index - 1] = true;
+>         if (index + 1 < n)                         (right padosi, ho to)
+>             vis[index + 1] = true;
 >     }
 > }
 > return ans;
@@ -1745,21 +1916,32 @@ string reorganizeString(string s) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ pop ke baad `vis[index]` dekha hi nahi, seedha jod diya.
 >
-> **Raasta:** `[1, 2, 3]`, sahi 4. 1 uthaya to 2 hat gaya, par heap me wo abhi bhi pada hai. Agla top kaun nikla? Use jodoge?
+> **Raasta:** `[1, 2, 3]`, sahi 4. 1 uthaya to 2 hat gaya, par heap me wo abhi bhi pada hai.
+>
+> - Agla top kaun nikla?
+> - Use jod diya to ant me kitna aaya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 2 nikla, par hat chuka hai, chhodo. Jod diya to 6 aata. `if (vis[index] == false)` tabhi jodo.
+> - 2, jo hat chuka hai.
+> - 1 + 2 + 3 = 6, galat. Sahi 1 + 3 = 4.
+> - Isliye `if (vis[index] == false)` tabhi jodo.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ padosi bina bounds ke mark kiye.
 >
-> **Raasta:** `[1, 2, 3]`. 1 index 0 pe hai: index - 1 kitna? 3 index 2 pe hai: index + 1 kitna? Array me ye khaane hain?
+> **Raasta:** `[1, 2, 3]`.
+>
+> - 1 index 0 pe hai. index - 1 kitna?
+> - 3 index 2 pe hai. index + 1 kitna?
+> - Array me ye khaane hain?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> -1 aur 3, dono bahar. Pehle `if (index - 1 >= 0)` aur `if (index + 1 < n)`.
+> - -1.
+> - 3.
+> - Nahi, dono bahar. Pehle `if (index - 1 >= 0)` aur `if (index + 1 < n)`.
 >
 > </details>
 

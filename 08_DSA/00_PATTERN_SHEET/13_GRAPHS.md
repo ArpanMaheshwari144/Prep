@@ -245,8 +245,16 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 > q.push(source);
 > vis[source] = true;
 > while (!q.empty()) {
->     node nikaalo
->     har padosi it pe:   if (!vis[it])  ->  vis[it] = true;  aur push      (push ke saath hi mark)
+>     int node = q.front();
+>     q.pop();
+>     if (node == destination)                       (pop ke theek baad)
+>         return true;
+>     for (auto &it : adj[node]) {
+>         if (!vis[it]) {
+>             vis[it] = true;                        (push ke saath hi mark)
+>             q.push(it);
+>         }
+>     }
 > }
 > return false;                                      (queue khaali, destination nahi mila)
 > ```
@@ -255,13 +263,19 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 >
 > **Raasta:** test case: n = 1, edges = [], source = 0, destination = 0   (sahi true)
 > ```
-> push karte waqt poochha   ->   0 ka koi padosi hi nahi, check chala hi nahi   ->   false   (GALAT)
+> 0 push hua         queue = [0]
+> 0 nikla            queue khaali, 0 ka koi padosi nahi
+> loop khatam        return false   (GALAT)
 > ```
-> 0 queue me to hai. To check kahan baithega?
+>
+> - Padosi push karte waqt wala check kitni baar chala?
+> - Check pop ke theek baad hota to 0 nikalte hi kya lautata?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Node NIKAALTE hi, pop ke theek baad: `if (node == destination) return true;`
+> - Ek baar bhi nahi. Koi padosi push hi nahi hua.
+> - true, kyunki 0 hi destination hai.
+> - Isliye node NIKAALTE hi, pop ke theek baad: `if (node == destination) return true;`
 >
 > </details>
 
@@ -421,21 +435,32 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Number of Islands, LC-200 · Max Area of Island, LC-695):** base me `grid[i][j] == '0'` bounds se PEHLE likha tha.
 >
-> **Raasta:** (0,0) pe khade ho, upar gaye: `DFS(grid, -1, 0, m, n)`. Us line me i ki jagah -1 rakho: kaunsa cell padhoge?
+> **Raasta:** (0,0) pe khade ho, upar gaye: `DFS(grid, -1, 0, m, n)`.
+>
+> - Galat wali line ne sabse pehle kaunsa cell padha?
+> - Bounds pehle hote to `i < 0` pe kya hota?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> `grid[-1][0]` = array ke bahar, crash. Bounds pehle likho: `i < 0` sach hote hi `||` wahin ruk jaata, grid padha hi nahi jaata.
+> - `grid[-1][0]` padha. Ye array ke bahar hai, crash.
+> - `i < 0` sach hote hi `||` wahin ruk jaata, grid padha hi nahi jaata.
+> - Isliye bounds pehle, `grid[i][j] == '0'` sabse baad me.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Number of Islands, LC-200):** base me `'0'` wala check hi nahi tha.
 >
-> **Raasta:** grid `[[1,0,1]]`, sahi 2. (0,0) se right gaye to (0,1) paani. Bina check ke wahan ruke, ya (0,2) tak pahunch gaye?
+> **Raasta:** grid `[[1,0,1]]`, sahi 2. (0,0) se right gaye, (0,1) paani hai.
+>
+> - Bina check ke (0,1) pe ruke?
+> - (0,2) wala doosra island bacha?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> (0,2) tak pahunch gaye, doosra island bhi kha gaye. Upar se (0,1) aur (0,2) ek doosre ko bulaate rehte, DFS kabhi rukta nahi. `grid[i][j] == '0'` pe return.
+> - Nahi ruke, aage (0,2) tak pahunch gaye.
+> - Nahi bacha, use bhi kha gaye.
+> - Upar se (0,1) aur (0,2) ek doosre ko bulaate rehte, DFS kabhi rukta nahi.
+> - Isliye base me `grid[i][j] == '0'` pe return.
 >
 > </details>
 >
@@ -449,7 +474,16 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 >             q.push(i);
 >             vis[i] = true;
 >             count++;
->             while (!q.empty())  ->  Path Exists wala BFS, bas destination check nahi
+>             while (!q.empty()) {                   (Path Exists wala BFS, bas destination check nahi)
+>                 int node = q.front();
+>                 q.pop();
+>                 for (auto &it : adj[node]) {
+>                     if (!vis[it]) {
+>                         vis[it] = true;
+>                         q.push(it);
+>                     }
+>                 }
+>             }
 >         }
 >     }
 >     return count;
@@ -457,11 +491,17 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Number of Connected Components, LC-323):** `count++` ko `if (!vis[i])` ke BAHAR likha tha.
 >
-> **Raasta:** n = 4, edges `[[0,1],[2,3]]`, sahi 2. i = 0 ke BFS ne 1 ko bhi mark kar diya. Ab i = 1 pe ungli: count badhna chahiye? Naya BFS kis-kis i se chala?
+> **Raasta:** n = 4, edges `[[0,1],[2,3]]`, sahi 2. i = 0 ke BFS ne 1 ko bhi mark kar diya.
+>
+> - Ab i = 1 pe ungli. Count badhna chahiye?
+> - Naya BFS kis-kis i se chala?
+> - Bahar likha to count kitna aaya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> i = 1 pe nahi badhna: 1 dekha hua hai. Naya BFS sirf i = 0 aur i = 2 se, count 2. Bahar likha to har i pe badha, 4.
+> - Nahi badhna, 1 dekha hua hai.
+> - Sirf i = 0 aur i = 2 se. Sahi count 2.
+> - 4 aaya, har i pe badh gaya. Isliye `count++` `if (!vis[i])` ke ANDAR.
 >
 > </details>
 >
@@ -475,34 +515,59 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 >         }
 >     loop ke baad:  return true;
 >
->     BFS ka shuru:  color[node] = 0;
->     BFS me har padosi it pe:
->         if (color[it] == -1) {
->             color[it] = 1 - color[node];           (padosi ko ulta rang)
->             q.push(it);
+>     BFS ke andar:
+>         q.push(node);
+>         color[node] = 0;                           (shuru wale ko rang)
+>         while (!q.empty()) {
+>             int node = q.front();
+>             q.pop();
+>             for (auto &it : graph[node]) {
+>                 if (color[it] == -1) {
+>                     color[it] = 1 - color[node];   (padosi ko ulta rang)
+>                     q.push(it);
+>                 }
+>                 else {
+>                     if (color[it] == color[node])  (NAYA: dekha hua bhi milao)
+>                         return false;
+>                 }
+>             }
 >         }
->         else if (color[it] == color[node])         (NAYA: dekha hua bhi milao)
->             return false;
->     BFS ke ant me:  return true;
+>         return true;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Is Graph Bipartite, LC-785):** "do team, jhagde wale alag" sun ke DSU bol diya (7-Oct aur 19-Oct, do baar).
 >
-> **Raasta:** edge 0-1 pe ungli rakho. DSU 0 aur 1 ko SAME group me daalega ya ALAG? Sawaal kya chahta?
+> **Raasta:** edge 0-1 pe ungli rakho.
+>
+> - DSU 0 aur 1 ko SAME group me daalega ya ALAG?
+> - Sawaal 0 aur 1 ko SAME team me chahta ya ALAG?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> DSU jude hue ko SAME group me daalta, sawaal jude hue ko ALAG chahta. Isliye do rang wala BFS.
+> - SAME. DSU jude hue ko ek group me daalta.
+> - ALAG. Isliye do rang wala BFS.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Is Graph Bipartite, LC-785):** bahar loop me HAR node pe BFS chala diya, `color[i] == -1` dekha nahi.
 >
-> **Raasta:** chaukor `[[1,3],[0,2],[1,3],[0,2]]`, sahi true. i = 0 ke baad rang 0 1 0 1. Ab i = 1 pe BFS dobara: shuru me 1 ka rang kya ban gaya? Uske padosi 0 ka rang kya hai?
+> **Raasta:** chaukor `[[1,3],[0,2],[1,3],[0,2]]`, sahi true. i = 0 ka BFS ho gaya.
+>
+> ```
+> node  :  0   1   2   3
+> rang  :  0   1   0   1
+> ```
+>
+> Ab i = 1 pe BFS dobara chala:
+>
+> - Shuru me 1 ka rang kya ban gaya?
+> - Uske padosi 0 ka rang kya hai?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 1 ka rang 1 se 0 ho gaya, padosi 0 ka bhi 0. Same rang, galat false. Rang wale pe BFS dobara nahi.
+> - 1 se 0 ho gaya, kyunki BFS shuru wale ko 0 deta.
+> - Wo bhi 0. Same rang mila, galat false.
+> - Isliye BFS sirf `color[i] == -1` pe. Rang wale pe dobara nahi.
 >
 > </details>
 >
@@ -518,11 +583,16 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Max Area of Island, LC-695):** `ans = INT_MIN` se shuru kiya (aadat).
 >
-> **Raasta:** grid `[[0]]`. Koi 1 mila hi nahi, to `max` wali line chali? Ant me kya lautega?
+> **Raasta:** grid `[[0]]`, sahi 0. Koi 1 hai hi nahi.
+>
+> - `max` wali line chali?
+> - Ant me kya lauta?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Nahi chali, INT_MIN hi laut gaya. Area kabhi minus nahi hota, `ans = 0` se shuru.
+> - Nahi chali.
+> - INT_MIN hi laut gaya.
+> - Area kabhi minus nahi hota, isliye `ans = 0` se shuru.
 >
 > </details>
 >
@@ -530,7 +600,12 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 0 ko 0, 1 ko 1. Phir naya BFS 2 se: 2 ko 0, 3 ko 1.
+> ```
+> BFS 0 se          0 ka rang 0
+>                   1 ka rang 1
+> naya BFS 2 se     2 ka rang 0
+>                   3 ka rang 1
+> ```
 >
 > </details>
 
@@ -1139,13 +1214,17 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 >             O hai aur vis NAHI  ->  X            (boundary tak raasta nahi = surrounded)
 >             O hai aur vis HAI   ->  waisa hi     (boundary se juda)
 >             is board pe: saaton O vis -> koi X nahi, board same
->
-> test case: upar ke board me sirf (0,1) ko X kar do. Ab DFS kahan se chalega, aur kaun-kaun X banega?
 > ```
+>
+> **Copy pe likh:** upar ke board me sirf (0,1) ko X kar do.
+>
+> - Ab DFS kahan se chalega?
+> - Kaun-kaun X banega?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> DFS sirf (4,2) se, wo (4,3) ko bachata. (1,1) (2,1) (2,2) (3,1) ko kisi ne nahi chhua, ye chaaron X.
+> - Sirf (4,2) se. Wo (4,3) ko bhi bacha leta.
+> - (1,1) (2,1) (2,2) (3,1). Inko kisi ne nahi chhua, ye chaaron X.
 >
 > </details>
 >
@@ -1175,11 +1254,23 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Pacific Atlantic, LC-417):** return wali if me `||` ki jagah `&&` likh diya: `if (prevCellVal > heights[row][col] && vis[row][col])`
 >
-> **Raasta:** heights `[[1, 1]]`. (0,0) se (0,1) gaye, (0,1) se wapas (0,0) aaye. (0,0) pe ungli: 1 > 1 sach? vis sach? `&&` se ruke?
+> **Raasta:** heights `[[1, 1]]`.
+>
+> ```
+> (0,0) se (0,1) gaye
+> (0,1) se wapas (0,0) aaye        yahan ungli rakh
+> ```
+>
+> - `1 > 1` sach hai?
+> - (0,0) ka vis sach hai?
+> - `&&` se ruke?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 1 > 1 jhooth, vis sach. `&&` ko dono chahiye, isliye nahi ruke, recursion kabhi khatam nahi. `||`: koi EK wajah kaafi.
+> - Jhooth.
+> - Sach, (0,0) pehle hi dekh chuke.
+> - Nahi ruke. `&&` ko dono sach chahiye, isliye recursion kabhi khatam nahi hua.
+> - `||` likho: rukne ke liye koi EK wajah kaafi.
 >
 > </details>
 
@@ -1530,18 +1621,39 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 > int mins = 0;
 > while (!q.empty()) {
 >     int sz = q.size();
->     while (sz--) { ... 4 disha, 1 mila to 2 banao, push ... }
->     mins++;                                        (ek round = ek minute)
+>     while (sz--) {                                 (sirf is minute wale sade)
+>         int row = q.front().first;
+>         int col = q.front().second;
+>         q.pop();
+>         for (auto &it : dirs) {                    (4 disha)
+>             int nR = it[0] + row;
+>             int nC = it[1] + col;
+>             if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1) {
+>                 grid[nR][nC] = 2;                  (push ke saath hi sada do)
+>                 q.push({nR, nC});
+>             }
+>         }
+>     }
+>     mins++;                                        (ek round = ek minute, sz wale loop ke BAHAR)
 > }
+> loop ke baad, poora grid ghoomo:
+>     if (grid[i][j] == 1)
+>         return -1;                                 (koi taaza bach gaya)
+> return mins == 0 ? mins : mins - 1;                (aakhri round me koi naya nahi sadta)
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `mins++` ko `while (sz--)` ke ANDAR likha tha.
 >
-> **Raasta:** `[[2,1,1],[1,1,0],[0,1,1]]`. Round 2 me (0,1) aur (1,0) dono nikle. Ek hi minute me nikle ya do minute me? Andar likha to mins kitni baar badha?
+> **Raasta:** `[[2,1,1],[1,1,0],[0,1,1]]`. Round 2 me (0,1) aur (1,0) dono nikle.
+>
+> - Ek hi minute me nikle ya do minute me?
+> - Andar likha to is round me mins kitni baar badha?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Ek hi minute, par andar likha to do baar badha (har santra = ek minute). `mins++` sz wale loop ke BAHAR, round khatam hone pe.
+> - Ek hi minute me.
+> - Do baar. Har santra ek minute ban gaya.
+> - Isliye `mins++` sz wale loop ke BAHAR, round khatam hone pe.
 >
 > </details>
 >
@@ -1551,14 +1663,18 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 > round 2   (0,2) aur (1,1) sade
 > round 3   (1,2) sada
 > round 4   (2,2) sada
-> round 5   koi naya nahi sada, queue khaali
+> round 5   koi naya nahi sada, queue khaali     mins = 5
 > (2,0) abhi bhi 1
 > ```
-> Loop ke baad poore grid me kya dhoondhoge, mil gaya to kya lautaoge?
+>
+> - Grid dobara dekhe bina `mins - 1` lautaya to kitna aaya?
+> - (2,0) kabhi sada?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Koi cell abhi bhi 1 hai? Mila to `return -1;`
+> - 4 aaya, galat. Sahi -1.
+> - Nahi, us tak koi pahuncha hi nahi.
+> - Isliye loop ke baad poora grid dekho: `if (grid[i][j] == 1) return -1;`
 >
 > </details>
 >
@@ -1572,12 +1688,16 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 > round 4   (2,2) sada
 > round 5   koi naya nahi sada, par mins++ hua   ->   mins = 5
 > ```
-> Yahan mins = 5, sahi 4. Par test case `[[0]]` me queue shuru se khaali: mins = 0, sahi bhi 0.
-> Ek hi return line me 5 se 4 aaye aur 0 se 0 aaye. Kya likhoge?
+> Doosra test case: `[[0]]`, sahi output 0. Queue shuru se khaali, mins = 0.
+>
+> - Pehle test case me `mins - 1` kitna? Sahi?
+> - `[[0]]` me `mins - 1` kitna? Sahi?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> `return mins == 0 ? mins : mins - 1;`
+> - 5 - 1 = 4, sahi.
+> - 0 - 1 = -1, galat. Sahi 0.
+> - Isliye mins 0 ho to 0 hi lautao: `return mins == 0 ? mins : mins - 1;`
 >
 > </details>
 
@@ -1737,49 +1857,77 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 > Khaas lines:
 > ```
 > Word Ladder (LC-127)
-> 0. st = wordList ka set.  st.erase(beginWord);           (begin dobara queue me na aaye)
-> 1. queue me {word, steps}.  q.push({beginWord, 1});      (begin bhi 1 word)
-> 2. pop  ->  word == endWord ?  return steps;
-> 3. warna har index i pe:  original rakh lo, a se z badlo
->        set me mila = padosi  ->  st.erase(word);          (dobara na aaye)
->                                  q.push({word, steps + 1});
->        word[i] = original;                                (character wapas)
-> 4. queue khaali, end nahi mila  ->  return 0;
+> unordered_set<string> st(begin(wordList), end(wordList));
+> q.push({beginWord, 1});                            ({word, steps}, begin bhi 1 word)
+> st.erase(beginWord);                               (begin dobara queue me na aaye)
+> while (!q.empty()) {
+>     string word = q.front().first;
+>     int steps = q.front().second;
+>     q.pop();
+>     if (word == endWord)
+>         return steps;
+>     for (int i = 0; i < word.size(); i++) {
+>         char original = word[i];                   (asli character rakh lo)
+>         for (char ch = 'a'; ch <= 'z'; ch++) {
+>             word[i] = ch;
+>             if (st.find(word) != st.end()) {       (set me mila = padosi)
+>                 st.erase(word);                    (dobara na aaye)
+>                 q.push({word, steps + 1});
+>             }
+>         }
+>         word[i] = original;                        (character wapas)
+>     }
+> }
+> return 0;                                          (queue khaali, end nahi mila)
 > ```
-> test case: `hit -> cog`, list `[hot, dot, dog, lot, log, cog]`
+>
+> **Raasta:** test case: `hit -> cog`, list `[hot, dot, dog, lot, log, cog]`
 > ```
 > pop {hit, 1}   ->  hot         push {hot, 2}
 > pop {hot, 2}   ->  dot, lot    push {dot, 3} {lot, 3}
 > pop {dot, 3}   ->  dog         push {dog, 4}
 > pop {lot, 3}   ->  log         push {log, 4}
 > pop {dog, 4}   ->  cog         push {cog, 5}
-> pop {log, 4}   ->  cog bhi banta, par push kuch nahi. Kyun?
+> pop {log, 4}   ->  cog bana     push kuch nahi
 > pop {cog, 5}   ==  endWord     return 5     (hit hot dot dog cog)
 > ```
 >
+> - log se bhi cog banta hai. Phir push kyun nahi hua?
+>
 > <details><summary>Atak gaya? Khol</summary>
 >
-> cog ko dog ne pakda tha, usi waqt set se hat gaya. log ko set me cog mila hi nahi.
+> - cog ko dog ne pakda tha, usi waqt `st.erase(word)` se set se hat gaya.
+> - log ko set me cog mila hi nahi.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `word[i] = original;` (character wapas) nahi likha tha.
 >
-> **Raasta:** "hit" me index 0 pe a se z ghuma diya, word ab "zit". Ab index 1 pe 'o' rakho: kya bana? Set me "hot" milega?
+> **Raasta:** "hit" me index 0 pe a se z ghuma diya, word ab "zit".
+>
+> - Ab index 1 pe 'o' rakho. Kya bana?
+> - "hot" kabhi banega?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> "zot" bana, "hot" kabhi nahi banega. Isliye har index ke baad `word[i] = original;`
+> - "zot" bana.
+> - Kabhi nahi banega, index 0 pe z chipka hua hai.
+> - Isliye har index ke baad `word[i] = original;`
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ grill me pehle backtracking dimaag me aaya.
 >
-> **Raasta:** sawaal me "sabse chhote raste" pe ungli rakho. Upar ke trace me cog pehli baar kis steps pe mila? Uske baad bhi doosre raaste dekhne padenge?
+> **Raasta:** sawaal me "sabse chhote raste" pe ungli rakho.
+>
+> - Upar ke trace me cog pehli baar kis steps pe mila?
+> - Uske baad bhi doosre raaste dekhne padenge?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 5 pe mila, wahi sabse chhota, ruk jao. Level by level = BFS. Backtracking saare raaste ghoomta.
+> - 5 pe.
+> - Nahi, wahi sabse chhota hai. Ruk jao.
+> - Level by level = BFS. Backtracking saare raaste ghoomta.
 >
 > </details>
 
@@ -1988,11 +2136,16 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Course Schedule, LC-207):** `u = it[0]`, `v = it[1]` likha tha (teer ulta).
 >
-> **Raasta:** `[[1,0]]`: 1 padhne se pehle 0. Copy pe 0 aur 1 likho, teer "pehle wale" se "baad wale" pe. Teer kahan se nikla, kis pe laga? 0 us jodi me kis index pe hai?
+> **Raasta:** `[[1,0]]`: 1 padhne se pehle 0. Copy pe 0 aur 1 likho, teer "pehle wale" se "baad wale" pe.
+>
+> - Teer kahan se nikla, kis pe laga?
+> - `[1,0]` me 0 kis index pe hai?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 0 -> 1. 0 index 1 pe hai, isliye `u = it[1]`, `v = it[0]`, aur indegree 1 ka badha.
+> - 0 -> 1.
+> - Index 1 pe. Aur 1 index 0 pe.
+> - Teer `u` se nikalta, `v` pe lagta. Isliye `u = it[1]`, `v = it[0]`, aur indegree 1 ka badha.
 >
 > </details>
 >
@@ -2000,7 +2153,17 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Shuru indegree 0 1 1 2, queue [0]. 0 nikla: queue [1, 2]. 1 nikla: 3 ka indegree 1. 2 nikla: 3 ka 0, queue [3]. ans 0 1 2 3, true.
+> ```
+> node      :  0   1   2   3
+>
+> shuru        0   1   1   2      queue [0]
+> 0 nikla      0   0   0   2      queue [1, 2]
+> 1 nikla      0   0   0   1      queue [2]
+> 2 nikla      0   0   0   0      queue [3]
+> 3 nikla      0   0   0   0      queue khaali
+> ```
+>
+> ans = 0 1 2 3, size 4 = numCourses, true.
 >
 > </details>
 >
@@ -2020,33 +2183,47 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 >     ant:    if (ans.size() == n)
 >                 return ans;
 >             return {};                            (chakkar tha)
->
->     test case: n = 4, edges = [0->1].  Queue rakhi to order 0 2 3 1 aata. Heap se kya aayega?
 > ```
+>
+> **Copy pe likh:** n = 4, edges = `[0->1]`. Queue rakhi to order 0 2 3 1 aata.
+>
+> - Heap se kya aayega?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 0 1 2 3. 0 nikalte hi 1 ready, aur heap me 1, 2, 3 me se 1 sabse chhota.
+> - 0 nikalte hi 1 ready. Ab heap me 1, 2, 3.
+> - Sabse chhota 1, isliye order 0 1 2 3.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Build Order):** "4 5 0 1" socha tha.
 >
-> **Raasta:** n = 6, `[5->2, 5->0, 4->0, 4->1, 2->3, 3->1]`. 4 aur 5 ban gaye. 1 pe ungli rakho: us pe kitne teer aate, kis-kis se? Wo sab ban chuke?
+> **Raasta:** n = 6, `[5->2, 5->0, 4->0, 4->1, 2->3, 3->1]`. 4 aur 5 ban gaye. 1 pe ungli rakho.
+>
+> - Us pe kitne teer aate, kis-kis se?
+> - Wo sab ban chuke?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 1 pe do teer: 4 se aur 3 se. 3 abhi bana nahi, 1 ready nahi. Order 4 5 0 2 3 1.
+> - Do teer: 4 se aur 3 se.
+> - Nahi, 3 abhi bana nahi. Isliye 1 ready nahi.
+> - Sahi order 4 5 0 2 3 1.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Build Order):** `vector<int> ans(n, 0)` banaya, phir usi me `push_back` kiya.
 >
-> **Raasta:** n = 4. Shuru me ans me kitne khaane bhare hain? 4 push ke baad size kitna? `ans.size() == n` sach hoga?
+> **Raasta:** n = 4.
+>
+> - Shuru me ans me kitne khaane bhare hain?
+> - 4 push ke baad size kitna?
+> - `ans.size() == n` sach hua?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 4 zero + 4 push = 8, kabhi n nahi, hamesha `{}` lauta. `vector<int> ans;` khaali se shuru.
+> - 4, sab zero.
+> - 4 + 4 = 8.
+> - Nahi, hamesha `{}` lauta. Isliye `vector<int> ans;` khaali se shuru.
 >
 > </details>
 
@@ -2363,24 +2540,45 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 > Clone Graph (LC-133)
 > if (!node)
 >     return nullptr;                                (khaali graph)
-> node ka naya banao (new Node(), val copy), mp[node] me rakho, q.push(node);
-> while (!q.empty()) {                               (curr = q.front(), phir pop)
->     har padosi it pe (curr->neighbors):
->         if (mp.find(it) == mp.end())               (iska naya abhi nahi bana)
->             it ka naya banao, mp[it] me rakho, q.push(it);
+> unordered_map<Node *, Node *> mp;                  (purana -> naya)
+> Node *clone = new Node();
+> clone->val = node->val;
+> mp[node] = clone;                                  (shuru wala bhi map me)
+> q.push(node);
+> while (!q.empty()) {
+>     Node *curr = q.front();
+>     q.pop();
+>     for (auto &it : curr->neighbors) {
+>         if (mp.find(it) == mp.end()) {             (iska naya abhi nahi bana)
+>             Node *newClone = new Node();
+>             newClone->val = it->val;
+>             mp[it] = newClone;
+>             q.push(it);
+>         }
+>         mp[curr]->neighbors.push_back(mp[it]);     (JODNE wali line, if ke BAHAR)
+>     }
 > }
 > return mp[node];
->
-> JODNE wali line:   mp[curr]->neighbors.push_back(mp[it]);
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ shuru me `mp[node] = clone` nahi likha tha.
 >
-> **Raasta:** `[[2],[1]]`, 1 se shuru. Pop 1, padosi 2 ka naya 2' bana. Ab 2' ko 1' ki list me jodna hai. Map me ungli rakho: 1 ke saamne kya likha hai?
+> **Raasta:** `[[2],[1]]`, 1 se shuru.
+>
+> ```
+> 1 nikla
+> padosi 2          uska naya 2' bana, map me gaya
+> ab jodna hai      2' ko 1' ki list me
+> ```
+>
+> - Map me 1 ke saamne kya likha hai?
+> - `mp[curr]->neighbors` pe kya hua?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 1 map me hai hi nahi, `mp[curr]` = NULL, crash. Isliye queue me daalne se pehle `mp[node] = clone`.
+> - Kuch nahi, 1 map me hai hi nahi.
+> - `mp[curr]` = NULL, crash.
+> - Isliye queue me daalne se pehle `mp[node] = clone;`
 >
 > </details>
 >
@@ -2391,11 +2589,15 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 > pop 1   padosi 2, map me nahi   ->  2' bana,  1' ki list me 2'
 > pop 2   padosi 1, map me HAI    ->  if ke andar gaye hi nahi
 > ```
-> 2' ki list me kya aaya, aur kya aana chahiye tha? To line kahan baithegi?
+>
+> - 2' ki list me kya aaya?
+> - Kya aana chahiye tha?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 2' ki list khaali reh gayi, 1' aana chahiye tha. Line if ke BAHAR: naya pehle se ho tab bhi JODO.
+> - Kuch nahi, khaali reh gayi.
+> - 1' aana chahiye tha.
+> - Isliye line if ke BAHAR: naya pehle se ho tab bhi JODO.
 >
 > </details>
 >
@@ -2405,7 +2607,8 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> `neighbors` = ye wala, Clone Graph (BFS + map). `next` + `random` = LC-138.
+> - `neighbors` likha hai = ye wala, Clone Graph (BFS + map).
+> - `next` + `random` hota = LC-138.
 >
 > </details>
 >
@@ -2413,7 +2616,13 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Shuru 1. Pop 1: 2 aur 4. Pop 2: 3. Pop 4 aur pop 3: naya kuch nahi, sirf jodna.
+> ```
+> shuru      1 juda
+> pop 1      2 aur 4 jude
+> pop 2      3 juda
+> pop 4      naya kuch nahi, sirf jodna
+> pop 3      naya kuch nahi, sirf jodna
+> ```
 >
 > </details>
 
@@ -2595,21 +2804,32 @@ Node *cloneGraph(Node *node) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Dijkstra):** sirf `adj[u]` me daala, `adj[v]` me nahi ("ohhhh shit").
 >
-> **Raasta:** edges 0-1 (4), 0-2 (1), 1-2 (2), 1-3 (1), 2-3 (5), src = 0. Sirf adj[u] bhara hai to 2 ki list dekho: usme 1 hai? 0 -> 2 -> 1 wala sasta raasta bana?
+> **Raasta:** edges 0-1 (4), 0-2 (1), 1-2 (2), 1-3 (1), 2-3 (5), src = 0. Sahi `[0, 3, 1, 4]`. Sirf adj[u] bhara hai.
+>
+> - 2 ki list me 1 hai?
+> - 0 -> 2 -> 1 wala sasta raasta bana?
+> - Galat wala kya lauta?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 2 ki list me 1 nahi, sasta raasta (3) bana hi nahi. [0, 4, 1, 5] aaya, sahi [0, 3, 1, 4]. Dono taraf daalo.
+> - Nahi. 1-2 sirf 1 ki list me gaya.
+> - Nahi bana. 1 tak 4 hi raha, 1 + 2 = 3 mila hi nahi.
+> - `[0, 4, 1, 5]`. Isliye dono taraf daalo: `adj[u]` me v, `adj[v]` me u.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Dijkstra):** purana parcha chhodne wali line me `wt >= dist[node]` likha tha.
 >
-> **Raasta:** sabse pehla pop {0, src}. wt kitna, dist[src] kitna? `>=` se kya hua?
+> **Raasta:** sabse pehla pop {0, src}.
+>
+> - wt kitna, dist[src] kitna?
+> - `>=` se kya hua?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 0 >= 0 sach, src hi chhoot gaya, kuch push nahi, baaki sab 1e9. Sirf `>`: barabar wala taaza parcha hai.
+> - Dono 0.
+> - 0 >= 0 sach, src hi chhoot gaya. Kuch push nahi hua, baaki sab 1e9 reh gaye.
+> - Isliye sirf `>`: barabar wala taaza parcha hai.
 >
 > </details>
 >
@@ -2620,12 +2840,24 @@ Node *cloneGraph(Node *node) {
 >     vector<int> dist(n, 1e9);                      (dist yahan bhi, Dijkstra jaisa)
 >     dist[src] = 0;
 >     q.push({0, {src, 0}});                         ({stops, {node, distance}})
->     if (stops > k)
->         continue;
->     if (distance + adjEdgeDistance < dist[v] && stops <= k) {
->         dist[v] = distance + adjEdgeDistance;
->         q.push({stops + 1, {v, distance + adjEdgeDistance}});
->     }
+>
+>     har pop pe:
+>         auto &it = q.front();
+>         int stops = it.first;
+>         int node = it.second.first;
+>         int distance = it.second.second;           (queue wali distance, dist[node] nahi)
+>         q.pop();
+>         if (stops > k)
+>             continue;
+>
+>     uske har padosi pe:
+>         int v = it.first;
+>         int adjEdgeDistance = it.second;
+>         if (distance + adjEdgeDistance < dist[v] && stops <= k) {
+>             dist[v] = distance + adjEdgeDistance;
+>             q.push({stops + 1, {v, distance + adjEdgeDistance}});
+>         }
+>
 >     return dist[dst] == 1e9 ? -1 : dist[dst];
 > ```
 >
@@ -2635,7 +2867,8 @@ Node *cloneGraph(Node *node) {
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> KUL kiraya, isliye Dijkstra wala `dist(n, 1e9)`. Sirf jodna ho (Prim) tab vis + sum.
+> - KUL kiraya. Isliye Dijkstra wala `dist(n, 1e9)`.
+> - Sirf sab ko jodna ho (Prim) tab vis + sum.
 >
 > </details>
 >
@@ -2645,19 +2878,29 @@ Node *cloneGraph(Node *node) {
 > pop {1, 1, 1}     2 tak 1 + 1 = 2 sasta   ->   dist[2] = 2,   push {2, 2, 2}
 > pop {1, 2, 5}     iski apni distance 5, par dist[2] ab 2
 > ```
-> 2 -> 3 ka 1 kisme jodoge, 5 me ya 2 me? dist[2] = 2 wala raasta 3 tak kitne stop leta?
+>
+> Ab 2 -> 3 (1) jodna hai:
+>
+> - Queue wali distance me joda to kitna? dist[2] me joda to kitna?
+> - dist[2] = 2 wala raasta 3 tak kitne stop leta?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 5 me: 5 + 1 = 6, sahi. 2 wala raasta 0 -> 1 -> 2 -> 3 = 2 stop, k = 1 se zyada. Hamesha queue wali `distance`.
+> - 5 + 1 = 6, sahi. 2 + 1 = 3, galat.
+> - 0 -> 1 -> 2 -> 3 = 2 stop, k = 1 se zyada.
+> - Isliye hamesha queue wali `distance`, `dist[node]` nahi.
 >
 > </details>
 >
-> Copy pe likh (Cheapest Flights, LC-787): 0 -> 1 (100), 1 -> 2 (100), 0 -> 2 (500), k = 1. Heap ho to kaun pehle nikalta? Stops kahan rukwate?
+> Copy pe likh (Cheapest Flights, LC-787): 0 -> 1 (100), 1 -> 2 (100), 0 -> 2 (500), k = 1, sahi 200.
+>
+> - Heap ho to 0 ke baad kaun pehle nikalta?
+> - Queue me stops kahan rukwate?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> Heap se 1 (100) pehle, kyunki sasta; stops ka order toot jaata. Queue me `if (stops > k) continue;` rukwata. Jawab 200.
+> - 1 (100), kyunki sasta. Heap daam dekhta, stops ka order toot jaata.
+> - `if (stops > k) continue;`
 >
 > </details>
 >
@@ -2688,11 +2931,18 @@ Node *cloneGraph(Node *node) {
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Cost to Connect, LC-1584):** loop se pehle `vis[0] = true` likh diya (18-Dec).
 >
-> **Raasta:** pehla pop {0, 0}. `if (vis[node])` pe ungli: vis[0] kya hai? Uske aage ki lines chali?
+> **Raasta:** pehla pop {0, 0}. `if (vis[node])` pe ungli rakho.
+>
+> - vis[0] kya hai?
+> - Uske aage ki lines chali?
+> - Jawab kitna aaya?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> vis[0] pehle se true, `continue`, kuch push nahi, jawab 0. BFS me vis PUSH pe lagta, yahan POP pe.
+> - Pehle se true.
+> - Nahi, seedha `continue`. Kuch push nahi hua.
+> - 0, galat.
+> - BFS me vis PUSH pe lagta, yahan POP pe: `vis[node] = true;`
 >
 > </details>
 
@@ -3306,41 +3556,67 @@ int minCostConnectPoints(vector<vector<int>> &points)
 >
 > unite:  int u_x = find(x);                         (x nahi, x ka LEADER jodo)
 >         int u_y = find(y);
->         dono leader same  ->  return;              (pehle se ek group)
+>         if (u_x == u_y)
+>             return;                                (pehle se ek group)
 >         if (rnk[u_x] < rnk[u_y])
 >             parent[u_x] = u_y;                     (chhota rank bade ke neeche)
->         rnk ulta ho       ->  ulta jodo            (tab bhi chhota rank neeche, rnk nahi badalta)
->         rnk barabar ho    ->  parent[u_y] = u_x;
->                               rnk[u_x]++;          (rnk sirf yahan badhta)
+>         else if (rnk[u_y] < rnk[u_x])
+>             parent[u_y] = u_x;                     (tab bhi chhota rank neeche)
+>         else {
+>             parent[u_y] = u_x;
+>             rnk[u_x]++;                            (rnk sirf yahan badhta)
+>         }
 >
-> ginti:  jis i pe  find(i) == i  ->  wahi leader  ->  count++;     (ek leader = ek group)
+> ginti:  for (int i = 0; i < n; i++)
+>             if (dsu.find(i) == i)                  (ek leader = ek group)
+>                 count++;
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `unite` me x aur y khud jod diye, unke leader nahi.
 >
-> **Raasta:** 0-1 jud chuke, parent [0, 0, 2]. Ab unite(1, 2) me seedha `parent[1] = 2` kar do: [0, 2, 2]. 0 pe ungli rakho: 0 ka leader kaun, 2 ka leader kaun?
+> **Raasta:** 0-1 jud chuke. Ab unite(1, 2), aur seedha `parent[1] = 2` kar diya.
+>
+> ```
+> node                 :  0   1   2
+> pehle parent         :  0   0   2
+> parent[1] = 2 ke baad:  0   2   2
+> ```
+>
+> - 0 ka leader kaun?
+> - 2 ka leader kaun?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 0 ka leader 0, 2 ka 2: group toot gaya. Pehle find(1) = 0 nikaalo, phir 0 aur 2 ko jodo.
+> - 0 khud.
+> - 2 khud. 0 alag reh gaya, group toot gaya.
+> - Isliye pehle `find(1)` = 0 nikaalo, phir 0 aur 2 ko jodo.
 >
 > </details>
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ same group dekhne ke liye `parent[x] == parent[y]` likha tha.
 >
-> **Raasta:** parent [0, 0, 1], yaani 2 -> 1 -> 0. x = 2, y = 0: parent[2] kya, parent[0] kya? Same nikle? Asal me ek group me hain?
+> **Raasta:** parent [0, 0, 1], yaani 2 -> 1 -> 0. x = 2, y = 0.
+>
+> - parent[2] kya, parent[0] kya?
+> - Asal me 2 aur 0 ek group me hain?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> 1 aur 0, alag dikhe, jabki teeno ek group. `find(x) == find(y)`: dono ka leader 0.
+> - 1 aur 0, alag dikhe.
+> - Haan, teeno ek group.
+> - Isliye `find(x) == find(y)`: dono ka leader 0.
 >
 > </details>
 >
-> test case: n = 5, edges `[[0,1],[1,2],[3,4]]`. Saare unite ke baad kis-kis i pe find(i) == i? count kitna?
+> **Copy pe likh:** n = 5, edges `[[0,1],[1,2],[3,4]]`. Saare unite ho gaye.
+>
+> - Kis-kis i pe `find(i) == i`?
+> - count kitna?
 >
 > <details><summary>Atak gaya? Khol</summary>
 >
-> i = 0 aur i = 3 pe. count = 2.
+> - i = 0 aur i = 3 pe.
+> - 2.
 >
 > </details>
 
