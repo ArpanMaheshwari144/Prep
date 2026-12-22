@@ -46,19 +46,39 @@
 >     merge(nums, l, mid, r);
 >
 > void merge(nums, l, mid, r)
->     int n1 = mid - l + 1;
->     int n2 = r - mid;
->     L aur R me copy
+>     int n1 = mid - l + 1;                          (L ka size)
+>     int n2 = r - mid;                              (R ka size)
+>     int k = l;
 >     do for: sirf COPY (left hissa L me, right hissa R me), jodna nahi
+>     int i = 0, j = 0;
+>     k = l;                                         (dobara l se, 0 se nahi)
 >     teen while: (1) dono me bache  (2) sirf L me bache  (3) sirf R me bache
+>                 L[i], R[j] me jo chhota wo nums[k] pe, uski ungli aage, k++
 >
 >
 > Count Inversions (GFG)                             <- upar wala, bas
->     while (1) ke else me (R[j] chhota):   inv += n1 - i;
+>     while (1) ke else me (R[j] chhota):   invCount += n1 - i;
 >     merge / mergeSort void ki jagah long long lautaye:
->     inv = left ki ginti + right ki ginti + merge ki ginti
+>     invCount = left ki ginti + right ki ginti + merge ki ginti      (l >= r pe 0)
 > ```
 > Copy pe likh: tera [3, 2, 1, 5]. Kahan tak toda, kaise joda?
+>
+> **`n1 - i` kahan se aaya?** test case: nums = [1, 4, 6, 2, 5], bada merge
+> ```
+> L = [1, 4, 6]    R = [2, 5]      i = 1, j = 0
+> 4 > 2
+> L sorted hai  ->  4 ke AAGE wala 6 bhi 2 se bada
+> ulti jodi = 4 aur 6  =  n1 - i  =  3 - 1  =  2
+> ```
+>
+> **Jaal: barabar number.** test case: nums = [2, 2, 2]   (sahi jawab: 0)
+> ```
+> barabar aane pe R wala pehle daala (else me gaya):
+> [2]    + [2]   ->  1 gina
+> [2, 2] + [2]   ->  2 gine
+> kul 3   (GALAT)
+> ```
+> Barabar aaye to pehle kaun jaayega, L wala ya R wala?
 
 ### ▸ MERGE SORT (GFG) / SORT AN ARRAY (LC-912)
 
@@ -406,21 +426,37 @@ long long countInversions(vector<int> &nums)
 > Cyclic Sort
 >
 > int cyclicSort(arr)
->     int i = 0;
+>     int swaps = 0, i = 0;
 >     while (i < arr.size())
 >         if (i + 1 != arr[i])            kursi pe galat banda
->             index = arr[i] - 1;         uski apni kursi
->             swap(arr[i], arr[index]);   wahan bhej, swaps++
->                                         i WAHIN rukta (naya aaya banda bhi jaancho)
->         else
->             i++;                        sahi banda, aage
+>             int index = arr[i] - 1;     uski apni kursi
+>             swap(arr[i], arr[index]);   wahan bhej
+>             swaps++;
+>         i++ kab?                        neeche jaal
+>     return swaps;
 >
 >
 > Shift phir Swap (PayPal OA)                   <- upar wala, bas
->     har shift (0 se n - 1) pe: mini = min(mini, shift + cyclicSort(COPY));
->     phir shift: arr.push_back(arr[0]); arr.erase(arr.begin());
+>     int mini = INT_MAX, shift = 0;
+>     n baar (shift 0 se n - 1):
+>         mini = min(mini, shift + cyclicSort(COPY));             pehle gino
+>         arr.push_back(arr[0]); arr.erase(arr.begin());          phir shift
+>         shift++;
+>     return mini;
 > ```
 > Copy pe likh: tera [5, 3, 1, 2, 4]. Kitne swap?
+>
+> **Jaal: `i++` kab?** test case: arr = [5, 3, 1, 2, 4]
+> ```
+> har baar i++ kar diya (swap hua tab bhi):
+> i = 0   5 galat  ->  kursi 4 pe bheja     [4, 3, 1, 2, 5]
+> i = 1   3 galat  ->  kursi 2 pe bheja     [4, 1, 3, 2, 5]
+> i = 2   3 sahi
+> i = 3   2 galat  ->  kursi 1 pe bheja     [4, 2, 3, 1, 5]
+> i = 4   5 sahi
+> khatam  ->  [4, 2, 3, 1, 5]   (GALAT)
+> ```
+> i = 0 pe 5 gaya to 4 aaya, use kisi ne dekha? i = 0 se kab hatna tha?
 
 ### ▸ CYCLIC SORT
 
