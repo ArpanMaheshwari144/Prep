@@ -30,9 +30,70 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+void merge(vector<int> &nums, int l, int r, int mid)
+{
+    int n1 = mid - l + 1;
+    int n2 = r - mid;
+
+    vector<int> L(n1), R(n2);
+
+    int k = l;
+    for (int i = 0; i < n1; i++)
+    {
+        L[i] = nums[k];
+        k++;
+    }
+
+    for (int j = 0; j < n2; j++)
+    {
+        R[j] = nums[k];
+        k++;
+    }
+
+    int i = 0, j = 0;
+    k = l;
+    while (i < n1 && j < n2)
+    {
+        if (L[i] <= R[j])
+        {
+            nums[k] = L[i];
+            i++;
+        }
+        else
+        {
+            nums[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+
+    while (i < n1)
+    {
+        nums[k] = L[i];
+        i++;
+        k++;
+    }
+
+    while (j < n2)
+    {
+        nums[k] = R[j];
+        j++;
+        k++;
+    }
+}
+
 void mergeSort(vector<int> &nums, int l, int r)
 {
-    // yahan likho (helper function chahiye to upar bana lena)
+    if (l >= r)
+    {
+        return;
+    }
+
+    int mid = l + (r - l) / 2;
+    mergeSort(nums, l, mid);
+    mergeSort(nums, mid + 1, r);
+
+    merge(nums, l, r, mid);
 }
 
 // test isse bulate hain, isme kuch nahi likhna (motu bhai: "ye wrapper tu kar de")
@@ -106,6 +167,7 @@ int main()
     check({5, 4, 3, 2, 1}, {1, 2, 3, 4, 5});
     check({-3, 0, -1, 2, -3}, {-3, -3, -1, 0, 2});
     check({7, 7, 7, 7}, {7, 7, 7, 7});
+    check({1, 3, 5, 2}, {1, 2, 3, 5});
     checkBig(bigInput(50000), "50,000 random");
     vector<int> desc(50000);
     for (int i = 0; i < 50000; i++)

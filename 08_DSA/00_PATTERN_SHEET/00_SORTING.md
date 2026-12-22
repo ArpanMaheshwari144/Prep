@@ -144,6 +144,18 @@ Kyun:   minus wale bhi chhote se bade.
 > - **`l >= r` kyun:** ek number apne aap sorted, todne ko kuch nahi.
 >
 > </details>
+>
+> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+>
+> (22-Dec, REDO_1, 10/10)
+> - **Galti:** `mergeSort(nums, l, mid - 1)`. -> **Sahi:** `mergeSort(nums, l, mid)`. **Kyun:** left hissa `l` se `mid` tak hai, mid USI me hai (isliye `n1 = mid - l + 1`). `mid - 1` binary search ki aadat hai: wahan mid dekh liya, to use chhod dete. Yahan mid ko abhi sort karna baaki hai.
+> ```
+> test case: nums = [3, 2, 1, 5],  mid = 1
+> left bheja 0..0  ->  sirf [3]. index 1 wala 2 kisi hisse me gaya hi nahi
+> merge ne [3, 2] ko sorted maan liya  ->  [1, 3, 2, 5]   galat
+> ```
+>
+> </details>
 
 **CODE** (tera, 19-Dec, 10/10; comment me tasveer ke number, bada merge l = 0, mid = 1, r = 3)
 ```cpp
