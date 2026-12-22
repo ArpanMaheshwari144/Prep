@@ -86,22 +86,24 @@
 >                       Permutations (har jagah koi bhi aa sakta, jo le chuke wo used)
 > ```
 >
-> **Sawaal 2: agli call me kya bhejna?** Poochho: loop KIS CHEEZ pe ghoom raha hai, agli baari kahan se?
+> **Sawaal 2: agli call me kya bhejna?** Poochho: jo abhi uthaya, use DOBARA le sakta hoon?
+>
+> | Loop kahan se | Dobara le sakte? | Agli call | Kis sawaal me |
+> |---|---|---|---|
+> | `i = index` | **NAHI** | **`solve(i + 1)`** uthaye hue ke aage se | Subsets, Combinations, Subsets II, Comb Sum II, Palindrome Partitioning |
+> | `i = index` | **HAAN** | **`solve(i)`** wahin khade raho | Combination Sum I (2 + 2 + 3) |
+> | `i = 0` | loop digit ke AKSHAR pe hai | **`solve(index + 1)`** agla DIGIT | Letter Combinations ("23": `i` = a b c, `index` = kaunsa digit) |
+> | `i = 0` | `used[]` rokta hai | index hota hi nahi | Permutations |
+>
+> **`solve(index)` for loop me KABHI NAHI.** `index` apni jagah se hilta hi nahi, sirf `i` aage badhta.
 > ```
-> solve(i + 1)       loop ARRAY pe, jo uthaya wo dobara nahi  ->  uthaye hue ke AAGE se
->                    Combinations, Comb Sum II, Subsets II, Palindrome Partitioning
-> solve(i)           wahi number DOBARA le sakte  ->  Combination Sum I (2 + 2 + 3)
-> solve(index + 1)   loop array pe NAHI, kisi aur cheez pe
->                    Letter Combinations: loop digit ke AKSHARON (a b c) pe,
->                    agli call = agla DIGIT. i akshar ka number hai, digit ka nahi.
->                    Subsets (lo / mat lo): loop hi nahi, har call ek index ka faisla
-> solve(index)       FOR LOOP ME KABHI NAHI. index wahin khada rehta, aage badhta hi nahi
->                    [2, 3], target 7:  3 uthaya, solve(index) bheja -> loop phir 2 se shuru
->                    -> [2,2,3] [2,3,2] [3,2,2], ek hi jawab teen baar
-> bina index         Permutations: loop hamesha 0 se, yaad sirf used[]
+> [2, 3], target 7, index = 0
+> loop ne 3 uthaya  ->  i = 1, index ab bhi 0
+> solve(i)      = solve(1)   3 se aage chalo                 [2,2,3]
+> solve(index)  = solve(0)   wapas 2 pe laut gaye            [2,2,3] [2,3,2] [3,2,2]   dohrav
 > ```
 >
-> Ek line: **`index` ya `0` = kram tay karta. `i + 1` / `i` / `index + 1` = loop kis cheez pe ghoom raha, wo tay karta.**
+> Ek line: **kram matter -> loop `0` se, nahi to `index` se. Dobara le sakte -> `i`, nahi to `i + 1`. Loop kisi aur cheez pe -> `index + 1`.**
 
 
 
