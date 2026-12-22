@@ -71,6 +71,7 @@
 - **Tera jawab:** login, payment, order ko jaane do; recommended list aur analytics click ko abhi roko.
 - **Iska naam:** LOAD SHEDDING.
 - **Rate limiter se farak:** rate limiter = ek-ek user ki had (ek bande ki minute me 5). Load shedding = server bhara, hum tay karte kaunsa kaam abhi phenko. (Tune pehle "rate limiter" bola tha, isliye ye line.)
+- **LOGICAL SHARDS se mat milana (naam milta-julta):** SHEDDING = PHENKNA, yahan REQUEST jaati hai (sale ka din, analytics roko). SHARDS = TUKDE, wahan DATA bantta hai (shaadi ka hall, neeche list me).
 - **Tere notes:**
   - [Rate limiter: "server hi bhar gaya, kam zaroori pehle hatao"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/02_rate_limiter/RATE_LIMITER_HAND_NOTES.md?plain=1#L324)
 
@@ -124,6 +125,7 @@
 - **Tera jawab:** shaadi me 800 soche, aaye 200; poora hall pehle din se liya to khaali hall ka kiraya. To aisa hall jiske hisse pehle se kate hain, paisa utna jitna use kiya. Log aaye to agla hissa khol do.
 - **Iska naam:** LOGICAL SHARDS. Pehle din hi bahut saare chhote hisse, user ka hissa = hash % hisse (ye ginti kabhi nahi badalti, to user ka hissa kabhi nahi badalta). Shuru me ek almari pe kai hisse; nayi almari aayi to kuch POORE hisse utha ke wahan, bas "hissa kis almari pe" ki chhoti list badli.
 - **Consistent hashing se farak:** dono ka kaam ek (almari badhe to sab na hile). Ring wala tareeka = DB khud ring chalaye (Cassandra). Pehle se kate hisse = jab DB ring nahi chalata (Postgres / MySQL), aur mod ka seedha hisaab chahiye.
+- **LOAD SHEDDING se mat milana (naam milta-julta):** SHARDS = TUKDE, DATA bantta hai (shaadi ka hall). SHEDDING = PHENKNA, REQUEST jaati hai (sale ka din, upar list me).
 - **Notes ki kahani:** "shaadi ka hall: hisse pehle se kate, jitna use utna paisa".
 - **Tere notes:**
   - [URL: "Shaadi me 800 soche the, aaye 200 ... hall jiske hisse pehle se kate hain"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/01_url_shortener/URL_HAND_NOTES.md?plain=1#L268)
