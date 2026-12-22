@@ -397,13 +397,16 @@
 >
 > KADAM 5    wapas solve(2) wali call me (kadam 3 wali)
 >            yahan chhoda tha:   index = 2, i = 2
->            b nikla             curr = [a, a]
+>            wapas aate hi       curr = [a, a, b]
+>            pop_back()          curr = [a, a]       b nikla, isi call ne daala tha
 >            i++                 i = 3, string khatam, loop khatam
 >                                ab ye call bhi wapas
 >
 > KADAM 6    wapas solve(1) wali call me (kadam 2 wali)
 >            yahan chhoda tha:   index = 1, i = 1
->            doosra a nikla      curr = [a]
+>            wapas aate hi       curr = [a, a]
+>            pop_back()          curr = [a]          doosra a nikla, isi call ne daala tha
+>                                                    bacha pehla a, wo solve(0) ka hai
 >
 >            pehle               ab i++
 >            a   a   b           a   a   b
@@ -417,7 +420,8 @@
 >
 > KADAM 7    wapas solve(0) wali call me (kadam 1 wali)
 >            yahan chhoda tha:   index = 0, i = 0
->            a nikla             curr = []
+>            wapas aate hi       curr = [a]
+>            pop_back()          curr = []           pehla a nikla, isi call ne daala tha
 >
 >            pehle               ab i++
 >            a   a   b           a   a   b
@@ -444,8 +448,19 @@
 > ans = [[a, a, b], [aa, b]]
 > ```
 >
-> **Har call ka apna `index` aur apna `i`.** Wapas aaye to dono wahin mile jahan chhode the.
-> Phir `index` khada rehta, sirf `i++`. Isliye length 1 se 2 hui.
+> **Copy pe yahan ruka tha (22-Dec):** `i = 1, index = 1` pe curr me akela a kaise, do a hone chahiye?
+>
+> `i = 1, index = 1` DO BAAR aata hai:
+>
+> ```
+> andar jaate waqt     curr.push_back("a")     curr = [a, a]
+> wapas aate waqt      curr.pop_back()         curr = [a]
+> ```
+>
+> - `solve(...)` ke theek baad wali line `pop_back()` hai, use mat bhool.
+> - **Jis call ne daala, wahi nikaalti hai.**
+> - Har call ka apna `index` aur apna `i`. Wapas aaye to dono wahin mile jahan chhode the.
+> - Phir `index` khada rehta, sirf `i++`. Isliye length 1 se 2 hui.
 >
 > </details>
 
