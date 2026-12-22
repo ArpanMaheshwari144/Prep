@@ -20,7 +20,7 @@ KAISE (pul):
        -> X ki shart likho -> X kaun? pata nahi -> har ek ko X bana ke dekho
 
 DUSHMAN:  sabse "bada" mat chuno, saare ko X bana ke gino
-          [1,100] [200,201] [200,202] [200,203]: sabse lamba = team 1
+          [1,100] [200,201] [200,202] [200,203]: sabse lamba = team 1   (Maximum Team Size, 07 BINARY SEARCH)
 ```
 
 ## ★ 1. PEHCHAAN: EK cheez ya poora ORDER? (6-Dec raat)
@@ -86,7 +86,7 @@ Do sawaal alag hain:
 ```
 "is bande pe KYA dekhna?"  -> shart ka tarjuma = BRUTE
 "ye dekhna TEZ kaise?"     -> brute me andar wala loop baar-baar SAME kaam kar raha? -> store / sort = PATTERN
-Pattern kabhi pehla kadam nahi.
+Pattern ki ghanti baji (upar "KAB") -> seedha pattern. Nahi baji -> ye do sawaal, isi order me.
 ```
 
 ## ★ 4. LIPTA SAWAAL KHOLNA

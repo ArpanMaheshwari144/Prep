@@ -1029,7 +1029,7 @@ daala : +1      +1      +2      phir +4   phir +3   phir +6   phir +4   phir +5
         |  5|   |  6|   '---'
         |  6|   '---'
         '---'
-daala :
+daala : kuch nahi, teeno list khatam
 
 ans = 1 1 2 3 4 4 5 6
 ```
@@ -2024,7 +2024,7 @@ daala : +{4,0}     +{2,1}     +{9,2}     +{1,3}     +{7,4}     +{3,5}
         | {7,4}|   | {9,2}|   '------'
         | {9,2}|   '------'
         '------'
-daala : lo         lo         lo         hata hua   hata hua   hata hua
+nikla : lo         lo         lo         hata hua   hata hua   hata hua
 
 hata hua = vis true tha, pop karke chhoda
 ans = 1 + 2 + 3 = 6

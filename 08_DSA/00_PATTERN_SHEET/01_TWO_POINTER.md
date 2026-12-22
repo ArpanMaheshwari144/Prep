@@ -284,7 +284,7 @@ void moveZeroes(vector<int> &nums) {
     int fast = 0;                           // fast = scan karta. ★ 0 se, slow ke saath (1 se NAHI)
     while (fast < nums.size()) {
         if (nums[fast] != 0) {              // ★ check FAST pe, != 0. fast = 1 se + nums[slow] == 0 pe check kiya to
-                                            // ★ [0,1,0,3,12] pe [1, 0, 3, 12, 0] aaya: 3 aur 12 ke beech 0 nahi nikla, order toota
+                                            // ★ [0,1,0,3,12] pe [1, 0, 3, 12, 0] aaya: 1 aur 3 ke beech 0 reh gaya
             swap(nums[slow], nums[fast]);   // ★ swap PEHLE
             slow++;                         // ★ slow++ BAAD: non-zero apni jagah lag gaya tabhi aage
         }
@@ -2559,7 +2559,7 @@ Kyun:   2 even, aage. 1 odd, peeche.
 
 <details open><summary>Jod dekh</summary>
 
-upar SORT COLORS ka bhai.
+upar SORT COLORS se milta-julta, par iski apni trick.
 - Sort colors me teen hisse the, teen ungli. Yahan kitne hisse, to kitni ungli kaafi?
 - copy pe [1,3,2,4] chala: kis jodi pe adla-badli ki, aur kis pe sirf ek ungli hili?
 

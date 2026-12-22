@@ -735,7 +735,7 @@ Kyun:   ek hi string, apna group khud.
 
 <details open><summary>Jod dekh</summary>
 
-upar VALID ANAGRAM ka bhai.
+upar VALID ANAGRAM se milta-julta, par iski apni trick.
 - Valid anagram me do string milayi. Yahan bahut saari string hain: har jodi milaoge to kitne compare? kam kaise ho?
 - copy pe ["ab","ba","b"] chala: kaun-kaun ek group me, aur unme kya same hai?
 
@@ -1062,7 +1062,7 @@ int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -
     unordered_map<int, int> mp;
     int sum = 0, count = 0;
     mp[0] = 1;                              // ★ START zaroori: jab sum khud == k, tab prefix-0 chahiye
-                                            //   e.g. [1,1,1], k=2: i=1 pe sum 2, sum-k = 0 -> mp[0] na ho to [1,1] (din 0-1) chhoot jaata, jawab 1 aata (sahi 2)
+                                            //   e.g. [1,1,1], k=2: i=1 pe sum 2, sum-k = 0 -> mp[0] na ho to [1,1] (index 0-1) chhoot jaata, jawab 1 aata (sahi 2)
     for (int i = 0; i < nums.size(); i++) {
         sum += nums[i];                     // running sum
         count += mp[sum - k];               // ★ sum - k (k - sum NAHI): abhi 15 km - aakhri tukda 5 =
@@ -2145,7 +2145,7 @@ vector<string> decode(string s) {
 > success     1     (-- kiya, 0 nahi)
 > error       2
 > error       3     alert baj gaya
-> error
+> error             (alert pehle hi baj chuka)
 > ```
 >
 > - Alert baja tab, success ke baad lagaataar error kitne aaye the?

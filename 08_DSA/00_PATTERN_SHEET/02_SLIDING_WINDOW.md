@@ -146,6 +146,9 @@
 >     bahar  :  mp[s[i]]--;
 >               if (mp[s[i]] == 0)
 >                   mp.erase(s[i]);
+>     shuru  :  maxFreq = INT_MIN
+>     (neeche code me ans ka naam maxLen, aur uske upar if (j - i + 1 - maxFreq <= k).
+>      while ke baad ye hamesha sach hota, isliye na likho to bhi chalega)
 >
 >
 > Max Consecutive Ones III (LC-1004)                 <- map nahi, bas ek ginti
@@ -2061,7 +2064,7 @@ MINIMUM KYUN:  saare card ka jod (Total = 22) fix hai, badalta nahi.
 answer = Total - minSum = 22 - 10 = 12   (tarika 4: peeche ke 5 + 6 + 1)
 ```
 
-> = MAX-SUM-SIZE-K (pattern-01) ka cousin -- SAME fixed-window mechanic, bas 3 DELTA:
+> = MAX SUM OF K (isi file me upar) ka cousin -- SAME fixed-window mechanic, bas 3 DELTA:
 > (a) window size = L-k  (b) MAX ki jagah MIN dhoondho  (c) answer = Total - min.
 
 </details>
@@ -2195,7 +2198,7 @@ Kyun:   1 (index 0, 3), 2 (index 1, 4), 3 (index 2, 5): har jodi ka farak 3.
 
 <details open><summary>Jod dekh</summary>
 
-upar MAX SUM OF K ka bhai.
+upar MAX SUM OF K se milta-julta (k ki window), par iski apni trick.
 - Max sum of k me window ka sum rakha. Yahan window me kya rakhoge ki "ye number pichhle k me dikha?" turant pata chale?
 - copy pe [1,2,1], k = 1 chala: har j pe window me kaun-kaun hai, likh.
 

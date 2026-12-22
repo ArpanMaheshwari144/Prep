@@ -2542,7 +2542,7 @@ upar KOKO ka bhai.
 >
 > - **pehle sort:** jagahein ulti-seedhi hain, line pe order se bithana hai.
 > - **HAAN -> `ans = mid; low = mid + 1;`** Koko ka ULTA: wahan sabse chhota, yahan sabse bada.
-> - **solve:** pehli gaay `nums[0]` pe, agli tab jab `nums[i] - lastPos >= mid`, `count >= k` to HAAN.
+> - **solve:** pehli gaay `nums[0]` pe, agli tab jab `nums[i] - lastPos >= mid`, `count == k` hote hi HAAN (return true).
 >
 > </details>
 
@@ -2867,6 +2867,7 @@ int minDays(vector<int> &bloomDay, int m, int k)
 **SAWAAL** Ek array diya hai. Peak wo number hai jo apne dono padosiyon se bada ho (array ke bahar ko minus infinity maano). Kisi bhi ek peak ka index lautao. O(log n) me.
 
 - SHART (LC-162): do padosi kabhi barabar nahi (nums[i] != nums[i+1]). Isi se teesra case (barabar) aata hi nahi; [1,1] pe loop atak jaata
+
 **Example 1**
 ```
 Input:  nums = [1,2,1,3,5,6,4]

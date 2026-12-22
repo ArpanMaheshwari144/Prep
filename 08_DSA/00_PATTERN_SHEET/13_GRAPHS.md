@@ -31,6 +31,8 @@
 ```
 
 - **Islands / Max Area:** DFS se likhe, par wahi chaal: har andekhe pe naya traversal.
+- **Surrounded Regions / Pacific Atlantic:** boundary se ULTA DFS (andar se mat dhoondho).
+- **Prim (Min Cost to Connect All Points):** Dijkstra hi, bas dist ki jagah sirf wt push.
 - **Flights:** heap nahi, queue + stops.
 - **DSU:** ALAG algorithm (parent + rank), BFS nahi.
 

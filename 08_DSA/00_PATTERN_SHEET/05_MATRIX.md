@@ -522,7 +522,7 @@ int countServers(vector<vector<int>> &grid) {   // set zeroes ki 2 marker trick,
 > - 2 dobara: guard ke bina output [1, 2, 3, 2].
 > - Guard ke saath [1, 2, 3].
 >
-> (Tera 8-Jul wala fisla: 3x4 `m2` pe 6 dobara chhapa tha, wo 3 WALE guard ke bina aata hai: beech ki row 6 7 seedhi bhi chhapi, ulti bhi.)
+> (Tera 8-Jul wala fisla: 3x4 `m2` pe 6 dobara chhapa tha, wo 3 WALE guard ke bina aata hai: beech ki row 6 7 seedhi chhapi, phir ulti me 6 dobara.)
 >
 > </details>
 >
