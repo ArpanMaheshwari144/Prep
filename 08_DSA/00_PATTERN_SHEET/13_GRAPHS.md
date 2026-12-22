@@ -1228,7 +1228,20 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 > STEP 2: poora board
 >         pacificVisited[i][j]  &&  atlanticVisited[i][j]   ->  ans.push_back({i, j});
 >
-> Surrounded se farak:  'O' ki jagah HEIGHT  ·  ek vis ki jagah DO vis  ·  shart DFS ke ANDAR sabse upar
+> Tera board (MIK), upar ki do row:
+>
+>                    ~~~~~~~~~~~~~~  PACIFIC  ~~~~~~~~~~~~~~
+>                    j = 0    j = 1    j = 2    j = 3    j = 4
+>          i = 0       1        2        2        3        5
+>          i = 1       3        2        3        4        4
+>
+> (0,2) = 2 = prev   ->  padosi neeche (1,2) = 3
+>                        2 <= 3 ? haan -> (1,2) bhi PACIFIC
+>                        (3 pe gira paani 2 pe aayega, aur 2 se PACIFIC)
+>
+> (0,4) = 5 = prev   ->  padosi neeche (1,4) = 4
+>                        5 <= 4 ? nahi -> is raaste se band
+>                        (4 pe gira paani 5 pe chadh nahi sakta)
 > ```
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Pacific Atlantic, LC-417):** return wali if me `||` ki jagah `&&` likh diya: `if (prevCellVal > heights[row][col] && vis[row][col])`
