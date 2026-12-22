@@ -2709,7 +2709,28 @@ upar KOKO ka bhai.
 >
 > </details>
 
-**CODE**
+**TEMPLATE** (isse poora code likh; atka tabhi neeche CODE khol)
+
+```
+BS on answer, Koko wala hi:   low = 0,  high = max(bloomDay),  ans = -1      (mid = DIN)
+        solve(mid) >= m    ->  ans = mid;  high = mid - 1;                   (aur kam din try)
+        warna              ->  low = mid + 1;
+        ant me return ans;
+
+solve(mid): is din tak kitne guldaste bane         (int lautao, bool nahi. Sort NAHI)
+
+STEP 1: bouquetsCount = 0,  consecutiveCount = 0
+
+STEP 2: poore bloomDay pe loop
+        bloomDay[i] <= mid        ->  consecutiveCount++;                    (khil gaya)
+        warna                     ->  consecutiveCount = 0;                  (jod toota)
+        consecutiveCount == k     ->  bouquetsCount++;  consecutiveCount = 0;
+
+STEP 3: return bouquetsCount;
+```
+
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int solve(vector<int> &bloomDay, int mid, int k)
 {
@@ -2756,6 +2777,8 @@ int minDays(vector<int> &bloomDay, int m, int k)
     return ans;                             // koi din kaam na aaya (m * k > n) -> -1
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1283 Find the Smallest Divisor Given a Threshold
 

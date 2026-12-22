@@ -1569,7 +1569,25 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 >
 > </details>
 
-**CODE**
+**TEMPLATE** (isse poora code likh; atka tabhi neeche CODE khol)
+
+```
+STEP 1: mp(26) banao
+        poori string pe loop      ->  mp[s[i] - 'a'] = i;        (har character ki AAKHRI jagah)
+
+STEP 2: i = 0 se, jab tak i < n                                  (i = tukde ka shuru)
+        end = i wale ki aakhri jagah,   j = i
+
+        j < end tak chalo         ->  end = max(end, j wale ki aakhri jagah);
+
+        tukda kata                ->  ans me  j - i + 1
+                                      i = j + 1
+
+STEP 3: return ans;
+```
+
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> partitionLabels(string s) {
     int n = s.size();
@@ -1595,6 +1613,8 @@ vector<int> partitionLabels(string s) {
     return ans;
 }
 ```
+
+</details>
 
 <details><summary>DRY RUN: "ababcc" (dry run ke baad khol)</summary>
 
