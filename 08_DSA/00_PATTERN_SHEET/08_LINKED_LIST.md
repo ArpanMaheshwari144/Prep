@@ -112,35 +112,121 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 > return slow;
 > ```
 >
-> Ab har sawaal me sirf "kya badla":
-> ```
-> Linked List Cycle (LC-141)                         <- upar wala, bas loop ke ANDAR
->     if (slow == fast)
->         return true;                               (gol chakkar me fast ne pakad liya)
->
->
-> Linked List Cycle II (LC-142)                      <- upar wala, mile to DOOSRA daur
->     slow = head;                                   (ek ko shuru pe wapas)
->     while (slow != fast) {
->         slow = slow->next;                         (ab DONO ek-ek kadam)
->         fast = fast->next;
->     }
->     return slow;                                   (jahan mile = chakkar ka DARWAZA)
->
->
-> Find the Duplicate Number (LC-287)                 <- Cycle II hi, bas node ki jagah INDEX
->     slow = nums[slow];                             (next = nums[index])
->     fast = nums[nums[fast]];
->     ... mile to  slow = 0;  dono  nums[...]  ek-ek kadam ...
->
->
-> Palindrome Linked List (LC-234)                    <- do jode hue
->     Node *mid = middleNode(head);                  (upar wala MIDDLE)
->     Node *rev = reverseList(mid);                  (neeche wala REVERSE)
->     head aur rev ek saath chalao, milao
-> ```
->
 > Copy pe likh: `1 -> 2 -> 3 -> 4 -> 5` aur `1 -> 2 -> 3 -> 4`. Dono pe slow kahan ruka? (even me beech ke do me kaunsa?)
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Middle of the Linked List, LC-876):** while me sirf EK check likha tha (ya `fast->next` pehle)
+>
+> **Raasta:** ek round ke baad fast pe ungli rakh. `1 -> 2` pe fast NULL pe hai, `1 -> 2 -> 3` pe fast 3 pe hai (3 ke aage NULL). Dono jagah `fast->next->next` kya padhega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Dono pe slow 3 pe ruka. Even me beech ke do me se DOOSRA.
+> - Dono jagah crash. Isliye do check, aur `fast != NULL` PEHLE, `fast->next != NULL` baad me.
+>
+> </details>
+>
+> Ab har sawaal me sirf "kya badla":
+>
+> **1. Linked List Cycle (LC-141)**: upar wala hi, bas slow / fast mile to `return true;`. Loop khatam ho gaya to `return false;`.
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Linked List Cycle, LC-141), CYCLE KA JAAL:** `if (slow == fast)` kadam se PEHLE rakha tha
+>
+> test case: 1 -> 2 -> NULL   (chakkar nahi, sahi false)
+> ```
+> if pehle rakha:   slow 1 pe, fast 1 pe   ->   slow == fast   ->   true   (GALAT, abhi koi hila hi nahi)
+> ```
+> To if kahan baithega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Loop ke andar, dono ke kadam ke BAAD.
+>
+> </details>
+>
+> **2. Linked List Cycle II (LC-142)**: Cycle wala milan, phir DOOSRA daur.
+> ```
+> bool cycle = false;
+> mile to:   cycle = true;   break;                  (fast milne ki jagah pe hi ruke)
+>
+> slow = head;                                       (sirf slow shuru pe wapas)
+> while (slow != fast) {
+>     slow = slow->next;                             (ab DONO ek-ek kadam)
+>     fast = fast->next;
+> }
+> return slow;                                       (jahan mile = chakkar ka DARWAZA)
+> ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Linked List Cycle II, LC-142), FLAG KA JAAL:** loop ke baad `if (slow != fast) return NULL` likha tha, `cycle` flag nahi
+>
+> test case: head = 1   (ek hi node, chakkar nahi, sahi NULL)
+> ```
+> slow 1 pe, fast 1 pe.   fast->next NULL   ->   loop ek baar bhi nahi chala
+> bina flag:   slow == fast hi hai   ->   "chakkar mila" samjha   ->   node 1 lautaya   (GALAT)
+> ```
+> To milan aur doosre daur ke BEECH kaunsi line aayegi?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> `if (!cycle) return NULL;` faisla flag se, pointer dekh ke nahi.
+>
+> </details>
+>
+> **3. Find the Duplicate Number (LC-287)**: Cycle II hi, bas node ki jagah INDEX (next = `nums[index]`). Chakkar pakka hai, isliye flag / NULL nahi.
+> ```
+> int slow = 0, fast = 0;                            (index 0 se)
+> ek kadam:   slow = nums[slow];
+> do kadam:   fast = nums[nums[fast]];
+>
+> pehla while (slow != fast):    slow ek kadam, fast do kadam
+> slow = 0;                                          (sirf slow wapas)
+> doosra while (slow != fast):   dono ek-ek kadam
+> return slow;                                       (darwaza = dohraaya number)
+> ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find the Duplicate Number, LC-287), PEHLE KADAM KA JAAL:** seedha `while (slow != fast)` likh diya tha. Upar bhi EK line gayab hai.
+>
+> test case: nums = [1, 3, 4, 2, 2]   (sahi 2)
+> ```
+> slow 0, fast 0          ->   pehla while (slow != fast) chala hi nahi
+> slow = 0, fast 0        ->   doosra while bhi nahi chala
+> return 0   (GALAT)
+> ```
+> To pehle while se PEHLE kya karna padega? Aur doosre while se pehle DONO ko 0 pe rakha (ye bhi fisla tha) to?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Pehle while se pehle ek baar chala do: `slow = nums[slow]; fast = nums[nums[fast]];`
+> - Dono 0 pe = doosra while chalega hi nahi, 0 lautega. Sirf slow 0 pe, fast milne ki jagah pe hi.
+>
+> </details>
+>
+> **4. Palindrome Linked List (LC-234)**: do jode hue.
+> ```
+> Node *mid = middleNode(head);                      (upar wala MIDDLE)
+> Node *rev = reverseList(mid);                      (neeche wala REVERSE)
+> while (head bacha  ??  rev bacha)
+>     val alag    ->   return false;
+>     val same    ->   head aur rev dono ek kadam aage
+> return true;
+> ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Palindrome Linked List, LC-234), `??` KA JAAL:** `||` likha tha. Aur socha tha reverse ke baad dono jud ke ek lambi list ban gayi; nahi, do alag chain banti hain.
+>
+> test case: 1 -> 2 -> 2 -> 1
+> ```
+> reverse ke baad do chain:
+> head:   [1] -> [2] -> [2] -> NULL
+> rev:    [1] -> [2] -> NULL                         (rev ka [2] = head ka aakhri [2], wahi node)
+>
+> 1 vs 1  same,   2 vs 2  same
+> ab head [2] pe khada, rev NULL pe.   Loop chala to rev->val = ?
+> ```
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> NULL ka val = crash. Isliye `&&`: jo pehle NULL hua, wahin ruko.
+>
+> </details>
 
 ### ▸ MIDDLE OF THE LINKED LIST (LC-876)
 
@@ -747,12 +833,29 @@ bool isPalindrome(Node *head) {
 > Khaas lines:
 > ```
 > Remove Nth Node From End of List (LC-19)
+> slow aur fast dono head pe
 > for (int i = 1; i <= n; i++)  fast = fast->next;       (n ka FASLA)
-> if (fast == NULL)  return head->next;                  (head khud hatana tha)
-> while (fast->next != NULL)  ->  dono ek-ek kadam
-> slow->next = slow->next->next;
+> while (fast->next != NULL)  ->  dono ek-ek kadam       (fast AAKHRI node pe ruke)
+> slow->next = slow->next->next;                         (loop ke BAHAR, ek baar)
+> return head;
 > ```
 > Copy pe likh: `1 -> 2 -> 3 -> 4 -> 5`, n = 2. Fast ko 2 aage bhej, phir dono chala. Slow kahan ruka, aur kaunsa node hata?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Remove Nth, LC-19), HEAD KA JAAL:** `fast == NULL` ka check nahi lagaya tha (ya while ke baad lagaya)
+>
+> test case: 1 -> 2, n = 2   (sahi output: 2)
+> ```
+> fast 2 kadam aage   ->   NULL
+> while (fast->next ...)   ->   NULL ka next   =   CRASH
+> ```
+> fast NULL pe pahuncha, matlab kaunsa node hatna tha? To while se PEHLE kya check karoge, aur kya lautaoge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Copy wala: slow 3 pe ruka, 4 hata.
+> - fast NULL = HEAD khud hatna tha: `if (fast == NULL) return head->next;`
+>
+> </details>
 
 ### ▸ REMOVE NTH NODE FROM END OF LIST (LC-19)
 
@@ -870,15 +973,38 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 #### ── AKELA SAWAAL (koi parivaar nahi): REMOVE ELEMENTS, prev sirf no-match pe aage ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: match pe prev->next = curr->next (prev wahin), no-match pe prev = curr; head wala alag if.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: prev = aakhri BACHA hua node, curr = jise abhi dekh raha; head hatna ho to alag if.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Remove Linked List Elements (LC-203)
-> match + prev == NULL   ->  head = head->next;            (shuru wala hatana)
-> match + prev != NULL   ->  prev->next = curr->next;      (prev WAHIN)
-> no match               ->  prev = curr;
+> Node *prev = NULL;   Node *curr = head;
+> while (curr != NULL && head != NULL)
+>     match + prev == NULL   ->  head = head->next;            (shuru wala hatana)
+>     match + prev != NULL   ->  prev->next = curr->next;
+>     no match               ->  prev = curr;
+>     teeno ke baad          ->  curr = curr->next;
+> return head;
 > ```
 > Copy pe likh: `7 -> 7 -> 2 -> 7`, val = 7. Har kadam pe prev aur head kahan hain?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Remove Elements, LC-203), PREV KA JAAL:** har case me `prev = curr` kar diya tha, match pe bhi
+>
+> test case: 1 -> 6 -> 6 -> 2, val = 6   (sahi 1 -> 2)
+> ```
+> curr 1            rakhna                                prev = 1
+> curr pehla 6      1 ka teer doosre 6 pe                 prev = pehla 6      (hata hua node prev ban gaya)
+> curr doosra 6     PEHLE 6 ka teer 2 pe                  1 ka teer abhi bhi doosre 6 pe
+> curr 2            rakhna
+> output  1 -> 6 -> 2   (GALAT)
+> ```
+> To match pe prev kahan khada rahega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Match pe prev WAHIN khada rahe. `prev = curr` sirf no-match pe.
+> - Copy wala: dono shuru ke 7 pe prev NULL, head aage badhta 2 pe aaya. 2 pe prev = 2. Aakhri 7 pe 2 ka teer NULL, prev 2 hi.
+>
+> </details>
 
 ### ▸ REMOVE LINKED LIST ELEMENTS (LC-203)
 
@@ -1001,11 +1127,38 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 > Merge Two Sorted Lists (LC-21)
 > Node *dummy = new Node(0);                         (nakli head)
 > Node *tail = dummy;
-> chhota wala  ->  tail->next = a;
->                  a = a->next;
->                  tail = tail->next;
-> bache hue jodo, phir  return dummy->next;
+> while (a bacha  ??  b bacha)
+>     chhota wala  ->  tail->next = a;               (b chhota to yahi teen line b ke saath)
+>                      a = a->next;
+>                      tail = tail->next;
+> loop ke baad:  jo list bachi, wo bhi aise hi jodo
+> return dummy->next;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Two, LC-21), JAAL 1:** `??` ki jagah `||` likha tha
+>
+> test case: a = 1 -> 2 -> 4, b = 1 -> 3 -> 4
+> ```
+> 5 round ke baad:   1 -> 1 -> 2 -> 3 -> 4      a khatam (NULL),  b me [4] bacha
+> ```
+> Loop ek aur baar chala to `a->val` kya padhega?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Two, LC-21), JAAL 2:** dono BARABAR wala case chhoot gaya tha
+>
+> test case: a = 1, b = 1
+> ```
+> if (a->val < b->val)          1 < 1 ?   nahi
+> else if (b->val < a->val)     1 < 1 ?   nahi
+> na a hila, na b hila   ->   loop wahin atka, kabhi khatam nahi
+> ```
+> To `=` kahan lagega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - JAAL 1: NULL ka val = crash. Isliye `&&`, aur bacha hua loop ke baad jodo.
+> - JAAL 2: pehle if me, `if (a->val <= b->val)`.
+>
+> </details>
 
 ### ▸ MERGE TWO SORTED LISTS (LC-21)
 
@@ -1140,15 +1293,35 @@ Node *mergeTwoLists(Node *a, Node *b) {
 #### ── AKELA SAWAAL (koi parivaar nahi): ADD TWO NUMBERS, carry ke saath jodo ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono list ya carry bacha ho tab tak chalo; naya node = sum % 10, carry = sum / 10.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono list saath-saath chalo; naya node = sum % 10, carry = sum / 10.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Add Two Numbers (LC-2)
-> while (a != NULL || b != NULL || carry > 0)        (carry bacha to bhi chalo)
+> dummy + tail  (upar MERGE TWO jaisa),   int carry = 0;
+> while (a != NULL || b != NULL || ??)
 >     sum = carry + (a ki val, NULL to 0) + (b ki val, NULL to 0);
+>     a, b me jo NULL nahi, wo ek kadam aage
 >     tail->next = new Node(sum % 10);
+>     tail = tail->next;
 >     carry = sum / 10;
+> return dummy->next;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Add Two Numbers, LC-2), CARRY KA JAAL:** while me sirf dono list dekhi thi, `??` wala hissa chhoot gaya tha
+>
+> test case: a = 9 -> 9, b = 1   (99 + 1 = 100, sahi 0 -> 0 -> 1)
+> ```
+> round 1    9 + 1 + 0 = 10      node 0,  carry 1      b khatam
+> round 2    9 + 0 + 1 = 10      node 0,  carry 1      a bhi khatam
+> sirf a aur b dekha to loop yahin ruka   ->   0 -> 0   (GALAT)
+> ```
+> Haath me kya reh gaya? To loop kab tak chalna chahiye?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> carry 1 reh gaya, uska bhi ek node banega. `??` = `carry > 0`
+>
+> </details>
 
 ### ▸ ADD TWO NUMBERS (LC-2)
 
@@ -1288,15 +1461,41 @@ Node *addTwoNumbers(Node *a, Node *b) {
 > Khaas lines:
 > ```
 > Swap Nodes in Pairs (LC-24)
-> Node *second = first->next;
-> Node *temp = second->next;                         (aage wala pehle bacha lo)
-> second->next = first;
-> first->next = temp;
-> prev->next = second;
-> prev = first;
-> first = temp;                                      (agli jodi)
+> Node *dummy = new Node(0);
+> Node *prev = dummy;
+> prev->next = head;
+> Node *first = head;
+> while (prev->next != nullptr && first->next != nullptr) {      (poori jodi bachi ho tab tak)
+>     Node *second = first->next;
+>     Node *temp = second->next;                     (aage wala bacha lo)
+>     teen teer badlo:  second -> first -> temp,  aur prev -> second
+>     prev = ??;
+>     first = temp;                                  (agli jodi)
+> }
+> return dummy->next;
 > ```
 > Copy pe likh: `dummy -> 1 -> 2 -> 3 -> 4`. Prev, first, second, temp ke teer kheench.
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Swap Pairs, LC-24), TEMP KA JAAL:** `second->next = first` pehle kar diya, `temp` baad me pakda
+>
+> **Raasta:** 2 pe ungli rakh. 2 ka teer palat ke 1 pe kar diya. Ab 3 tak jaane wala koi teer bacha?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Swap Pairs, LC-24), PREV KA JAAL:** aage badhte waqt `prev = second` likha tha
+>
+> test case wahi 1 -> 2 -> 3 -> 4   (sahi 2 -> 1 -> 4 -> 3)
+> ```
+> pehli jodi ke baad:         dummy -> 2 -> 1 -> 3 -> 4
+> prev = second (2) kiya:     doosri jodi me 2 ka teer seedha 4 pe
+>                             dummy -> 2 -> 4 -> 3        1 gum   (GALAT)
+> ```
+> Pehli jodi ke baad 3 ke theek PEHLE kaun khada hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - TEMP: koi teer nahi bacha, 3 gum. Isliye `temp = second->next` sabse PEHLE, teer uske baad.
+> - PREV: 3 ke pehle 1 khada hai = purana first. `prev = first;`
+>
+> </details>
 
 ### ▸ SWAP NODES IN PAIRS (LC-24)
 
@@ -1429,6 +1628,8 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 >
 > Dhaancha = Reverse Linked List (tera hi code). Teen ungli: prev, curr, nextt.
 > ```
+> Node *prev = NULL;
+> Node *curr = head;
 > while (curr != NULL) {
 >     nextt = curr->next;                            (aage wala bacha lo)
 >     curr->next = prev;                             (teer ULTA)
@@ -1438,18 +1639,46 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 > return prev;
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Reverse Linked List, LC-206):** `curr->next = prev` pehle kiya, `nextt` baad me. Aur aakhir me `return curr` likha tha
+>
+> **Raasta:** `1 -> 2 -> 3` pe 1 ka teer NULL ki taraf palat, `nextt` pakde bina. Ab 2 tak kaise jaaoge? Aur loop ruka tab curr kahan khada hai, prev kahan?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 2 gum ho gaya. Isliye `nextt = curr->next` sabse PEHLE.
+> - curr NULL pe hai, prev 3 pe = naya head. Isliye `return prev`.
+>
+> </details>
+>
 > ```
 > Reverse Nodes in k-Group (LC-25)                   <- upar wala, bas k tak, phir baaki ko recursion
->     pehle gino: k node hain bhi?  nahi to  return head;
+>     pehle ALAG ungli (currNode) se gino: poore k node hain?  nahi to  return head;
 >     while (curr && count < k) {
 >         ... upar wala hi ...
 >         count++;
 >     }
->     head->next = reverseKGroup(nextt, k);          (purana head ab aakhri, use agle tukde se jodo)
+>     if (nextt != NULL)
+>         ??->next = reverseKGroup(nextt, k);        (ulta tukda agle tukde se jodo)
 >     return prev;
 > ```
 >
-> Arpan bhai, copy pe likh: `1 -> 2 -> 3 -> 4 -> 5`, k = 3. Ek-ek node ghuma ke 3, 2, 1 bana (yahi pehle kiya tha). Ab socho: `curr` ko kahan rokna hai, aur 1 ka `next` kahan jaayega?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Reverse Nodes in k-Group, LC-25), GINTI KA JAAL:** bina gine ulta shuru kar diya tha
+>
+> test case: 1 -> 2 -> 3 -> 4 -> 5, k = 3   (sahi 3 -> 2 -> 1 -> 4 -> 5)
+> ```
+> bina gine ulta kiya:   3 -> 2 -> 1 -> 5 -> 4   (GALAT, 4 aur 5 sirf do the, phir bhi ulte ho gaye)
+> ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Reverse Nodes in k-Group, LC-25), JODNE KA JAAL:** agle tukde se galat jagah joda tha
+>
+> **Raasta:** Arpan bhai, copy pe likh: `1 -> 2 -> 3 -> 4 -> 5`, k = 3. Ek-ek node ghuma ke 3, 2, 1 bana (yahi pehle kiya tha). Ab socho: `curr` ko kahan rokna hai, aur 1 ka `next` kahan jaayega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 3 node ghoom gaye to ruko (`count < k`), curr 4 pe khada hai.
+> - 1 = purana head, ab apne tukde ka AAKHRI. Isliye `??` = `head`: `head->next = reverseKGroup(nextt, k);`
+>
+> </details>
 
 ### ▸ REVERSE LINKED LIST (LC-206)
 
@@ -1697,18 +1926,44 @@ Node *reverseKGroup(Node *head, int k) {
 > Copy List with Random Pointer (LC-138)
 > unordered_map<Node *, Node *> mp;                  (GOND: purana -> uska naya)
 >
-> pass 1 (saare naye banao + next jodo):
+> pass 1 (saare naye banao + next jodo),   curr = head:
 >     Node *temp = new Node(curr->val);
 >     mp[curr] = temp;
->     prev->next = temp;
+>     pehla naya node     ->  newHead = temp;
+>     uske baad wale      ->  prev->next = temp;
 >     prev = temp;
+>     curr = curr->next;
 >
 > pass 2 (purani aur nayi list saath-saath chalo):
->     currRand->random = mp[curr->random];           (purane ka random, uska NAYA)
+>     curr->random NULL   ->  currRand->random = NULL;
+>     warna               ->  currRand->random = mp[curr->random];      (purane ka random, uska NAYA)
+>     curr aur currRand dono ek kadam aage
+>
+> return newHead;
 > ```
 > **2 pass KYUN:** random AAGE wale node pe bhi ho sakta hai, jo pass 1 me abhi bana hi nahi. Pehle saare naye bana lo, phir random jodo.
 >
 > Copy pe likh: purane dabbe ek line, neeche naye dabbe. Har purane se uske naye tak dotted teer = map.
+> ```
+> [7]  ->  [13]  ->  [11]  ->  [10]  ->  [1]          13 ka random = 7
+>  :         :         :         :        :           (: = mp)
+> [7'] ->  [13'] ->  [11'] ->  [10'] ->  [1']         13' ka random = mp[7] = 7'
+> ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Copy Random Pointer, LC-138), KISKA RANDOM PADHUN:** `mp[currRand->random]` likha tha
+>
+> **Raasta:** tasveer me ek ungli 13 pe, ek 13' pe rakh. Pass 1 ke baad kiska random teer bana hua hai, 13 ka ya 13' ka?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Copy Random Pointer, LC-138), PASS 2 KA JAAL:** `currRand` ko shuru karna bhoola tha
+>
+> **Raasta:** pass 1 khatam hua to curr kahan khada hai? Pass 2 se PEHLE kaunsi do line, ki curr aur currRand ek hi jagah se saath chalein?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Sirf 13 ka. 13' ka random abhi khaali hai, wahi to bharna hai. Isliye purane se padho: `mp[curr->random]`.
+> - curr NULL pe khada hai. Do line: `curr = head;` aur `Node *currRand = newHead;`
+>
+> </details>
 
 ### ▸ COPY LIST WITH RANDOM POINTER (LC-138)
 
@@ -1862,15 +2117,39 @@ Node *copyRandomList(Node *head) {
 #### ── AKELA SAWAAL (koi parivaar nahi): REORDER LIST, stack se peechhe wale beech me ghusao ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: saare node stack me, phir size / 2 baar top nikaal ke curr aur curr->next ke beech ghusao; ant me curr->next = NULL.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: saare node stack me, phir size / 2 baar top nikaal ke curr aur curr->next ke beech ghusao.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Reorder List (LC-143)
-> saare node stack me (top = AAKHRI node),   int K = size / 2;
-> K baar:   top nikaalo, curr aur curr->next ke BEECH ghusao,   curr = temp;
-> ant me:   curr->next = NULL;                       (warna gol chakkar)
+> if (head == NULL)
+>     return;                                        (khaali list)
+> saare node stack me (top = AAKHRI node),   int K = size / 2;   curr = head;
+> K baar:
+>     topNode = st.top();   st.pop();
+>     temp = curr->next;                             (aage wala bacha lo)
+>     curr->next = topNode;
+>     topNode->next = temp;                          (topNode dono ke BEECH baith gaya)
+>     curr = temp;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Reorder List, LC-143), AAKHRI TEER KA JAAL:** loop ke baad ki EK line bhool gaya tha
+>
+> test case: 1 -> 2 -> 3 -> 4,  K = 2   (sahi 1 -> 4 -> 2 -> 3)
+> ```
+> round 1    curr 1, top 4, temp 2       1 -> 4 -> 2         curr = 2
+> round 2    curr 2, top 3, temp 3       2 -> 3,  3 -> 3     curr = 3      (3 ka teer KHUD pe)
+> list:   1 -> 4 -> 2 -> 3 -> 3 -> 3 ...   gol ghoom rahi, kabhi khatam nahi
+> ```
+> K round ke baad kaunsi EK line chahiye?
+>
 > Arpan bhai, copy pe likh: `1 -> 2 -> 3 -> 4 -> 5`. Stack bana (neeche 1, upar 5). Ab dekh copy pe kya ja raha: 5 kahan ghusa, phir 4 kahan? K kitna, aur ant me kaunsa node NULL pe?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - `curr->next = NULL;` loop ke BAAD, ek baar.
+> - Copy wala: K = 2. 5 gaya 1 aur 2 ke beech, 4 gaya 2 aur 3 ke beech, ant me 3 NULL pe: `1 -> 5 -> 2 -> 4 -> 3`.
+>
+> </details>
 
 ### ▸ REORDER LIST (LC-143)
 

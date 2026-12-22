@@ -36,9 +36,34 @@
 > ```
 > Single Number (LC-136)
 > int XORR = nums[0];
-> XORR ^= nums[i];                                   (a ^ a = 0,   a ^ 0 = a)
+> for (int i = ??; i < nums.size(); i++)
+>     XORR ^= nums[i];                               (a ^ a = 0,   a ^ 0 = a)
+> return XORR;
 > ```
 > Copy pe likh: `[4, 1, 2, 1, 2]`. Ek-ek karke XOR kar, beech me 1 aur 2 kahan gaye?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Single Number, LC-136), LOOP KA JAAL:** `XORR = nums[0]` rakha aur loop bhi `i = 0` se chalaya tha
+>
+> test case: nums = [2, 2, 1]   (sahi 1)
+> ```
+> XORR = 2
+> i = 0    2 ^ 2 = 0
+> i = 1    0 ^ 2 = 2
+> i = 2    2 ^ 1 = 3   (GALAT)
+> ```
+> 2 to do hi baar tha, XOR me kitni baar aaya? To loop kahan se?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Single Number, LC-136), PATTERN:** "har number do baar, ek akela" pe slow / fast bola tha
+>
+> **Raasta:** array pe ungli rakh ke dekh: sab jodi me hain aur ek AKELA? Ya values 1..n hain aur ek DOHRAYA?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Copy wala: jodi me kat gaye, 4 bacha.
+> - LOOP: 2 teen baar aaya. `nums[0]` pehle se XORR me hai, isliye `i = 1` se.
+> - PATTERN: ek AKELA = XOR (ye sawaal). 1..n me ek DOHRAYA = slow / fast (Find the Duplicate, LC-287).
+>
+> </details>
 
 ### ▸ SINGLE NUMBER (LC-136)
 
@@ -164,10 +189,19 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
 > Khaas lines:
 > ```
 > Counting Bits (LC-338)
-> if (i % 2 != 0)
->     ans[i] = ans[i / 2] + 1;                       (odd: i / 2 wale se ek zyada)
-> else
->     ans[i] = ans[i / 2];                           (even: i / 2 wale jitne hi)
+> vector<int> ans(n + 1);                            (0 se n tak = n + 1 number)
+> ans[0] = 0;
+> for (int i = 0; i <= n; i++)
+>     if (i % 2 != 0)
+>         ans[i] = ans[i / 2] + 1;                   (odd: i / 2 wale se ek zyada)
+>     else
+>         ans[i] = ans[i / 2];                       (even: i / 2 wale jitne hi)
+> return ans;
+> ```
+> Tasveer: 2 se bhaag = binary ka AAKHRI bit kat gaya
+> ```
+> 6 = 1 1 0      6 / 2 = 3 = 1 1      kata hua bit 0   ->   3 me 2 the, 6 me bhi 2
+> 7 = 1 1 1      7 / 2 = 3 = 1 1      kata hua bit 1   ->   3 me 2 the, 7 me 2 + 1 = 3
 > ```
 
 ### ▸ COUNTING BITS (LC-338)

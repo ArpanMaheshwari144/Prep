@@ -125,11 +125,18 @@
 > Khaas lines (`res.push_back(root->val)` kahan):
 > ```
 > Preorder / Inorder / Postorder (LC-144 / 94 / 145)
+> teeno me sabse upar:   if (!root)  return;
 > pre     PEHLE   ->  push,  left,  right
 > in      BEECH   ->  left,  push,  right
 > post    BAAD    ->  left,  right, push
 > ```
 > Copy pe likh: `1, 2, 3` (1 upar, 2 left, 3 right). Teeno order me kya chhapa?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> pre `1 2 3` · in `2 1 3` · post `2 3 1`
+>
+> </details>
 
 ### ▸ 3 DFS TRAVERSALS (LC-144 / 94 / 145)
 
@@ -271,10 +278,28 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 > Khaas lines:
 > ```
 > Maximum Depth of Binary Tree (LC-104)
+> if (!root)
+>     return ??;
 > int left = maxDepth(root->left);
 > int right = maxDepth(root->right);
 > return 1 + max(left, right);
 > ```
+>
+> test case: `3, 9, 20, null, null, 15, 7`   (sahi 3)
+> ```
+>     3
+>    / \
+>   9   20          9 ke dono bachche NULL, aur 9 ki height 1 honi chahiye
+>      /  \         1 + max(??, ??) = 1
+>    15    7
+> ```
+> To NULL kya lautaye? Phir 20 aur 3 pe kya bana?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> NULL lautaye 0. 20 pe 1 + max(1, 1) = 2, 3 pe 1 + max(1, 2) = 3.
+>
+> </details>
 
 ### ▸ MAXIMUM DEPTH OF BINARY TREE (LC-104)
 
@@ -387,14 +412,37 @@ int maxDepth(TreeNode *root) {
 #### ── AKELA SAWAAL (koi parivaar nahi): INVERT TREE, har node pe left-right swap ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono taraf neeche jao, phir apne do bachche aapas me badlo (pointer swap).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono taraf neeche jao, phir apne do bachche aapas me badlo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Invert Binary Tree (LC-226)
+> if (!root)
+>     return nullptr;
 > invertTree(root->left);
 > invertTree(root->right);
-> swap(root->left, root->right);
+> swap(??, ??);
+> return root;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Invert Tree, LC-226), SWAP KA JAAL:** bachchon ki VALUE badli thi
+>
+> test case: `4, 2, 7, 1, 3`
+> ```
+>       4                   4                      4
+>      / \                 / \                    / \
+>     2   7               7   2                  7   2
+>    / \                 / \                        / \
+>   1   3               3   1                      3   1
+>
+>    shuru              VALUE badli (GALAT)       sahi
+> ```
+> Value badli to 3, 1 kiske neeche reh gaye? Aur leaf 1 pe `root->left->val` kya padhega? To swap me kya doge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 7 ke neeche reh gaye (2 ke neeche hone the), aur leaf pe NULL ka val = crash. POINTER badlo, poori branch saath chalti: `swap(root->left, root->right);`
+>
+> </details>
 
 ### ▸ INVERT BINARY TREE (LC-226)
 
@@ -530,20 +578,42 @@ TreeNode *invertTree(TreeNode *root) {
 >     return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Same Tree, LC-100):** `p->val` pehle milaya tha, NULL ki jaanch baad me
+>
+> **Raasta:** p = `1, 2` aur q = `1, null, 2`. Ek ungli p ke left pe, ek q ke left pe: 2 aur NULL. Pehle val milaya to `q->val` kahan se aayega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> NULL ka val = crash. Isliye teeno NULL wali jaanch PEHLE, val sabse baad.
+>
+> </details>
+>
 > Ab har sawaal me sirf "kya badla":
 > ```
 > Subtree of Another Tree (LC-572)                   <- har node pe upar wala Same Tree chalao
+>     if (subRoot == NULL)
+>         return true;
+>     if (root == NULL)                              (root khatam, kahin nahi mila)
+>         return false;
 >     if (isIdentical(root, subRoot))                (isIdentical = Same Tree ka hi code)
 >         return true;
 >     return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
+>                                                    (sirf ROOT neeche jaata, subRoot poora wahi)
 >
 >
 > Symmetric Tree (LC-101)                            <- Same Tree hi, bas TEDHA milao
 >     return isSameTree(p->left, q->right) && isSameTree(p->right, q->left);
->     shuru:  isSameTree(root->left, root->right);
+>     shuru:  root NULL  ->  return true;
+>             return isSameTree(root->left, root->right);
 > ```
 >
-> Copy pe likh: `1, 2, 2, 3, 4, 4, 3`. Same Tree jaisa milaya to kahan toota? Tedha milaya to?
+> **Symmetric Tree (LC-101):** copy pe likh: `1, 2, 2, 3, 4, 4, 3`. Same Tree jaisa milaya to kahan toota? Tedha milaya to?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Same Tree jaisa: left 2 ka left 3 vs right 2 ka left 4, yahin toota. Tedha: 3 = 3, 4 = 4, true.
+>
+> </details>
 
 ### ▸ SAME TREE (LC-100)
 
@@ -956,27 +1026,93 @@ bool isSymmetric(TreeNode *root) {
 >
 > Ab har sawaal me sirf "kya badla":
 > ```
-> Diameter of Binary Tree (LC-543)
->     maxDia = max(maxDia, left + right);            (lakeerein: dono taraf jodo, + 1 NAHI)
+> Diameter of Binary Tree (LC-543)                   int height(TreeNode *root, int &maxDia)
+>     maxDia = ??;                                   (left + right = lakeerein, + 1 NAHI)
+>     shuru maxDia = 0,   jawab = maxDia             (return wali height nahi)
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Diameter, LC-543), OVERWRITE KA JAAL:** seedha `maxDia = left + right` likha tha
 >
+> test case: `1, 2, null, 3, 4, 5, null, null, 6`   (sahi 4)
+> ```
+>         1
+>        /
+>       2            node 2:   left 2 + right 2 = 4      maxDia = 4
+>      / \           node 1:   left 3 + right 0 = 3      maxDia = 3, 4 mit gaya   (GALAT)
+>     3   4
+>    /     \
+>   5       6
+> ```
+> To `??` me kya likhoge ki 4 bacha rahe?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Diameter, LC-543), DABBE ya LAKEER:** `2 - 1 - 3` ka diameter 3 bola tha
+>
+> **Raasta:** `2 - 1 - 3` me dabbon pe nahi, beech ki lakeeron pe ungli rakh ke gin. Kitni?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - OVERWRITE: `??` = `max(maxDia, left + right)`
+> - LAKEER: 2 (`2 - 1` ek, `1 - 3` do) = left 1 + right 1. Isliye `+ 1` nahi.
+>
+> </details>
+>
+> ```
 > Binary Tree Maximum Path Sum (LC-124)              <- Diameter hi, height ki jagah SUM
 >     int left = max(0, maxDepth(root->left, maxSum));      (minus wali daal mat lo)
 >     int right = max(0, maxDepth(root->right, maxSum));
 >     maxSum = max(maxSum, root->val + left + right);
 >     return root->val + max(left, right);           (upar sirf EK taraf jaa sakta)
+>     shuru maxSum = ??,   jawab = maxSum
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximum Path Sum, LC-124), do jagah:** `max(0, ...)` nahi lagaya tha; `maxSum = 0` se shuru kiya tha
+> ```
+> [2, -1]   (sahi 2)      bina max(0, ...):   2 + (-1) = 1              (GALAT)
+> [-3]      (sahi -3)     maxSum = 0 se:      max(0, -3) = 0            (GALAT)
+> ```
+> To maxSum shuru me kya?
 >
+> Copy pe likh: `-10, 9, 20, null, null, 15, 7` pe Max Path Sum. 20 wale node pe maxSum kya bana, aur upar kya gaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - `maxSum = INT_MIN`
+> - 20 pe maxSum = 15 + 20 + 7 = 42, upar gaya 20 + max(15, 7) = 35.
+>
+> </details>
+>
+> ```
 > Balanced Binary Tree (LC-110)                      <- -1 = "toota hua"
->     if (left == -1)
+>     if (left == -1)                                (left aate hi, right pe jaane se pehle)
 >         return -1;
 >     if (right == -1)
 >         return -1;
 >     if (abs(left - right) > 1)
 >         return -1;
+>     jawab = maxDepth(root) != -1
 > ```
 >
-> Copy pe likh: `-10, 9, 20, null, null, 15, 7` pe Max Path Sum. 20 wale node pe maxSum kya bana, aur upar kya gaya?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Balanced Binary Tree, LC-110), do jagah:** farak sirf root pe dekha tha; aur left se -1 aaya phir bhi aage hisaab kiya tha
+>
+> test case: `1, 2, 2, 3, null, null, 3, 4, null, null, 4`   (sahi false)
+> ```
+>         1
+>        / \
+>       2   2
+>      /     \
+>     3       3
+>    /         \
+>   4           4
+> ```
+>
+> **Raasta:** root pe height gin: left 3, right 3, farak 0. Ab ungli left wale 2 pe rakh: uska left kitna, right kitna? Aur dono 2 se -1 aaye, unhe jaancha nahi, to root pe -1 aur -1 ka farak kitna?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Left wale 2 pe left 2, right 0, farak 2 = toota. Isliye farak HAR node pe.
+> - Root pe -1 aur -1 ka farak 0, sab "theek" lagega = galat true. Isliye -1 aate hi turant `return -1`.
+>
+> </details>
 
 ### ▸ DIAMETER OF BINARY TREE (LC-543)
 
@@ -1469,12 +1605,41 @@ bool isBalanced(TreeNode *root) {
 > Khaas lines:
 > ```
 > Construct Binary Tree from Preorder and Inorder Traversal (LC-105)
-> int pivot = mp[preorder[rootIndex]];               (inorder me root kahan)
-> rootIndex++;
-> newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);
-> newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);
+> buildTree:   mp[inorder[i]] = i;                   (value -> index, ek baar)
+>              int rootIndex = 0;                    (preorder me agla root kaun)
+>              return solve(rootIndex, preorder, inorder, 0, inorder.size() - 1, mp);
+>
+> solve(int ??rootIndex, preorder, inorder, int l, int r, mp):
+>     if (l ?? r)
+>         return NULL;
+>     int pivot = mp[preorder[rootIndex]];           (inorder me root kahan)
+>     rootIndex++;
+>     TreeNode *newNode = new TreeNode(inorder[pivot]);
+>     newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);        (LEFT pehle)
+>     newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);
+>     return newNode;
 > ```
 > Copy pe likh: preorder `3, 9, 20, 15, 7`, inorder `9, 3, 15, 20, 7`. 3 ka pivot kahan, left me kaun gaya?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Build Tree, LC-105), JAAL 1:** `l >= r` likha tha
+>
+> test case wahi: 3 ka pivot 1, to left ki range (0, 0). Usme kitne node hain? `>=` likha to 9 ka kya hota?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Build Tree, LC-105), JAAL 2:** `int rootIndex` likha tha, har call ko apni alag copy mili
+> ```
+> root 3 bana               rootIndex 1
+> left  (0, 0)   9 bana     left ne apni copy 2 ki, bahar wale ko pata hi nahi
+> right (2, 4)              iske paas abhi bhi 1   ->   phir 9   (GALAT, sahi 20)
+> ```
+> Saari calls me EK hi ginti chale, iske liye `int` ke baad kya lagaoge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Copy wala: 3 ka pivot index 1, left me sirf 9.
+> - JAAL 1: ek node (9). `>=` se 9 banta hi nahi, NULL laut jaata. Isliye `if (l > r)`.
+> - JAAL 2: `&`, yaani `int &rootIndex`.
+>
+> </details>
 
 ### ▸ CONSTRUCT BINARY TREE FROM PREORDER AND INORDER TRAVERSAL (LC-105)
 
@@ -1645,14 +1810,38 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 > Khaas lines:
 > ```
 > Lowest Common Ancestor of a Binary Tree (LC-236)
+> if (!root)
+>     return NULL;
 > if (root == p || root == q)
 >     return root;                                   (mila, upar bhejo)
+> TreeNode *left = lowestCommonAncestor(root->left, p, q);
+> TreeNode *right = lowestCommonAncestor(root->right, p, q);
 > if (left == NULL)
 >     return right;
 > else if (right == NULL)
 >     return left;
 > return root;                                       (dono taraf se aaya = ye LCA)
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(LCA, LC-236), DONO KHAALI KA JAAL:** if me `left == NULL && right != NULL` likha tha, dono khaali pe root chala gaya
+>
+> test case: `3, 5, 1, 6, 2, 0, 8, null, null, 7, 4`,  p = 5, q = 4   (sahi 5). Dono if me aisa `&&` laga ho to:
+> ```
+>         3
+>       /   \
+>      5     1            0:   dono taraf NULL, dono if chhoot gaye   ->   0 khud upar chala gaya
+>     / \   / \           8:   wahi   ->   8 upar
+>    6   2 0   8          1:   left 0, right 8   ->   1 upar
+>       / \               3:   left 5, right 1   ->   3   (GALAT)
+>      7   4
+> ```
+> Sirf `left == NULL` likha ho to 0 upar kya bhejta?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> `return right`, aur right bhi NULL: to NULL upar gaya. 0 jaisa khaali node jawab me ghusta hi nahi.
+>
+> </details>
 
 ### ▸ LOWEST COMMON ANCESTOR OF A BINARY TREE (LC-236)
 
@@ -1790,11 +1979,29 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 > Khaas lines:
 > ```
 > Path Sum (LC-112)
-> if (!root->left && !root->right)
+> if (!root)
+>     return false;
+> if (LEAF ho, matlab ??)
 >     return root->val == targetSum;                 (sirf LEAF pe)
 > return hasPathSum(root->left, targetSum - root->val)
 >     || hasPathSum(root->right, targetSum - root->val);
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Path Sum, LC-112), LEAF KA JAAL:** leaf ko neeche se aaye jawab se pehchana tha, asli bachche dekh ke nahi
+>
+> test case: root = [1, 2], targetSum = 1   (sahi false). "NULL pe pahuncha aur 0 bacha to true" likha to:
+> ```
+>     1          1 mila, 1 - 1 = 0 bacha
+>    /           right NULL hai, 0 bacha   ->   true   (GALAT)
+>   2
+> ```
+> 1 leaf hai kya? To leaf kaise pehchanoge, NULL pe pahunch ke ya node pe khade hoke?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 1 leaf nahi, uske left me 2 hai. Node pe khade hoke dono bachche dekho: `if (!root->left && !root->right)`
+>
+> </details>
 
 ### ▸ PATH SUM (LC-112)
 
@@ -1931,6 +2138,7 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 >
 > BFS dhaancha (chaaron me same, tera hi code):
 > ```
+> root NULL  ->  khaali jawab lautao                 (Minimum Depth me 0)
 > queue<TreeNode *> q;
 > q.push(root);
 > while (!q.empty()) {
@@ -1948,31 +2156,87 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 > }
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Level Order, LC-102), SZ KA JAAL:** loop me `i < q.size()` likha tha, sz pehle nahi pakda
+>
+> test case: `3, 9, 20, null, null, 15, 7`
+> ```
+> i < sz           ->   [[3], [9, 20], [15, 7]]
+> i < q.size()     ->   [[3, 9], [20, 15], [7]]      (GALAT, loop me push hua to agla level isi me ghus gaya)
+> ```
+>
 > Ab har sawaal me sirf "kya badla", aur kahan baithta:
 > ```
 > Binary Tree Level Order Traversal (LC-102)
 >     (A)  temp.push_back(curr->val);
 >     (B)  ans.push_back(temp);
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Level Order, LC-102), TEMP KA JAAL:** `vector<int> temp;` while ke BAHAR banaya tha
 >
+> test case: `1, 2, 3`   (sahi [[1], [2, 3]])
+> ```
+> [[1], [1, 2, 3]]   (GALAT, purana 1 agle level me bhi chala aaya)
+> ```
+> To temp kahan banega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> while ke ANDAR, `sz` ke saath. Har level pe naya, khaali.
+>
+> </details>
+>
+> ```
 > Binary Tree Right Side View (LC-199)
->     (A)  if (i == sz - 1)
+>     (A)  if (i == ??)
 >              ans.push_back(curr->val);             (level ka AAKHRI)
+> ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Right Side View, LC-199), `??` KA JAAL:** `i == sz` likha tha
 >
-> Binary Tree Zigzag Level Order Traversal (LC-103)  <- Level Order hi, bas (B) pe
+> **Raasta:** copy pe likh: `3, 9, 20, null, null, 15, 7` ka ped. Har level pe sz kitna, aur right view me kaun aaya? 9, 20 wale level pe i ungli pe gin: 0, 1. `i == 2` kabhi aaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> sz 1, 2, 2. Right view 3, 20, 7. `i == sz` kabhi nahi aata, aakhri i `sz - 1` hai: `if (i == sz - 1)`
+>
+> </details>
+>
+> ```
+> Binary Tree Zigzag Level Order Traversal (LC-103)  <- Level Order hi, shuru levelCounter = 0, bas (B) pe
 >     (B)  if (levelCounter % 2 != 0)
 >              reverse(begin(temp), end(temp));
 >          levelCounter++;
->
->
-> Minimum Depth of Binary Tree (LC-111)
->     (A)  if (!curr->left && !curr->right)
->              return depth + 1;                     (pehla LEAF = sabse paas)
->     (B)  depth++;
+>          ans.push_back(temp);                      (ulta karne ke BAAD)
 > ```
 >
-> Copy pe likh: `3, 9, 20, null, null, 15, 7` ka ped. Har level pe sz kitna, aur right view me kaun aaya?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Zigzag, LC-103), COUNTER KA JAAL:** `levelCounter++` reverse ki jaanch se PEHLE likha tha
+>
+> wahi ped, sahi [[3], [20, 9], [15, 7]]
+> ```
+> pehle badhaya:   level 0 pe counter 1, level 1 pe 2, level 2 pe 3
+>                  ->   [[3], [9, 20], [7, 15]]   (GALAT, jo level seedha rehna tha wo ulta)
+> ```
+>
+> ```
+> Minimum Depth of Binary Tree (LC-111)              shuru depth = 0
+>     (A)  if (!curr->left && !curr->right)
+>              return depth + 1;                     (pehla LEAF = sabse paas)
+>     (B)  depth++;                                  (for ke BAHAR, level poora hone pe)
+> ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Minimum Depth, LC-111), do jagah:** DFS se `1 + min(left, right)` kiya tha; aur BFS me `depth++` for ke ANDAR likha tha
+> ```
+> depth++ andar:   1, 2, 3, 4, null, null, 5     4 aaya   (sahi 3, depth har node pe badh gaya)
+> DFS:             2 -> 3 -> 4  (sab right me)   1 aaya   (sahi 3)
+> ```
+>
+> **Raasta:** DFS wale me 2 pe ungli rakh. 2 ka left NULL hai, usne 0 diya. Kya 2 leaf hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Nahi, uske right me 3 hai. NULL ka 0 min me jeet gaya: 1 + min(0, 1) = 1. Isliye BFS: pehla asli leaf (dono bachche NULL) hi jawab.
+>
+> </details>
 
 ### ▸ BINARY TREE LEVEL ORDER TRAVERSAL (LC-102)
 
@@ -2562,15 +2826,37 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 #### ── AKELA SAWAAL (koi parivaar nahi): KTH SMALLEST IN BST, inorder = sorted ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder (left, root, right) apne aap sorted aata hai, usme k-1 index.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder (left, root, right) apne aap sorted aata hai, usme se k-va number.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Kth Smallest Element in a BST (LC-230)
-> inorder(root->left, res);
-> res.push_back(root->val);                          (BEECH me = sorted)
-> inorder(root->right, res);
-> return ans[k - 1];
+> inorder(root, res):
+>     if (!root)
+>         return;
+>     inorder(root->left, res);
+>     res.push_back(root->val);                      (BEECH me = sorted)
+>     inorder(root->right, res);
+>
+> kthSmallest:
+>     vector<int> ans;
+>     inorder(root, ans);
+>     return ans[??];
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Kth Smallest, LC-230), INDEX KA JAAL:** `ans[k]` likha tha
+>
+> test case: `5, 3, 6, 2, 4, null, null, 1`,  k = 3   (sahi 3)
+> ```
+> ans   = [1, 2, 3, 4, 5, 6]
+> ans[k] = ans[3] = 4   (GALAT)
+> ```
+> k kahan se gina jaata, aur index kahan se? To `??` kya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> k 1 se, index 0 se. `??` = `k - 1`
+>
+> </details>
 
 ### ▸ KTH SMALLEST ELEMENT IN A BST (LC-230)
 
@@ -2703,12 +2989,32 @@ int kthSmallest(TreeNode *root, int k) {
 > Khaas lines:
 > ```
 > Validate Binary Search Tree (LC-98)
-> if (root->val <= mini || root->val >= maxi)
->     return false;
-> bool left = solve(root->left, mini, root->val);    (left me jaate: maxi = root)
-> bool right = solve(root->right, root->val, maxi);  (right me jaate: mini = root)
+> shuru:  solve(root, LLONG_MIN, LLONG_MAX);         (INT_MAX se shuru kiya to akela [2147483647] pe galat false)
+>
+> solve(root, long long mini, long long maxi):
+>     if (root == NULL)
+>         return true;
+>     if (root->val <= mini  ??  root->val >= maxi)  (barabar bhi galat)
+>         return false;
+>     bool left = solve(root->left, mini, root->val);    (left me jaate: maxi = root)
+>     bool right = solve(root->right, root->val, maxi);  (right me jaate: mini = root)
+>     return left && right;
 > ```
-> Copy pe likh: `5, 4, 6, null, null, 3, 7`. 3 ko kya range mili, aur wo kyun phisla?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Validate BST, LC-98), RANGE KA JAAL:** sirf turant wale bachche se milaya tha, upar ki range nahi dekhi
+>
+> **Raasta:** copy pe likh: `5, 4, 6, null, null, 3, 7`. 6 ke saamne 3 theek lagta (3 < 6). Ab 5 se right, phir 6 se left chal: 3 ko kya range mili, aur wo kyun phisla?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Validate BST, LC-98), `??` KA JAAL:** `||` / `&&` me atka tha
+>
+> test case wahi (sahi false): 3 ki range nikaal ke dono shart jaanch. Kitni tooti, ek ya dono? `&&` likha to 3 pakda jaata?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - RANGE: 5 se right gaye to mini = 5, 6 se left gaye to maxi = 6. Range (5, 6), aur 3 usse bahar.
+> - `??`: sirf ek tooti (3 <= 5). `&&` likha to 3 nikal jaata, galat true. Isliye `||`.
+>
+> </details>
 
 ### ▸ VALIDATE BINARY SEARCH TREE (LC-98)
 

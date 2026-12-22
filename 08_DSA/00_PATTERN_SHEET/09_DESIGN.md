@@ -43,7 +43,7 @@
 >
 > Dhaancha (tera hi code): dabbon (buckets) ka array, har dabbe me ek CHAIN (linked list).
 > ```
-> vector<Entry *> buckets;                           (cap = 16 dabbe)
+> vector<Entry *> buckets;                           (cap = 16 dabbe, constructor me resize: sab NULL)
 > int index = hash<string>{}(key) % cap;             (key kis dabbe me)
 > Entry *curr = buckets[index];                      (us dabbe ki chain pe chalo)
 > ```
@@ -51,28 +51,59 @@
 > Ab har kaam:
 > ```
 > Design HashMap (LC-706)
->     put:     dabba khaali  ->  buckets[index] = node;
+>     put:     dabba khaali  ->  buckets[index] = node;   count++;
 >              warna chain pe chalo:
->                  key mili      ->  curr->value = val;               (purana badlo)
->                                    return;
->                  aakhri node   ->  curr->next = node;               (naya peeche jodo)
+>                  key mili      ->  curr->value = val;   ??         (JAAL 1)
+>                  aakhri node   ->  curr->next = node;   count++;   (naya peeche jodo)
 >
 >     get:     chain pe chalo, key mili  ->  return curr->value;   warna -1
 >
->     remove:  chain pe chalo, prev saath rakho, key mili to:
+>     remove:  chain pe chalo, prev saath rakho (shuru me prev = NULL), key mili to:
 >                  if (prev != NULL)
 >                      prev->next = curr->next;      (beech wala hatao)
 >                  else
 >                      buckets[index] = curr->next;  (chain ka PEHLA hatao)
+>                  count--;
 >
 >
-> Design HashSet (LC-705)                            <- upar wala HashMap, bas VALUE nahi
->     add:       key mili  ->  return;               (pehle se hai, kuch mat karo)
+> Design HashSet (LC-705)                            <- upar wala HashMap, bas VALUE nahi (count ka naam sz)
+>     add:       key mili  ->  badalne ko value hi nahi, bas JAAL 1 wali line
 >     contains:  get jaisa, bas true / false
 >     remove:    bilkul same
 > ```
 >
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(HashMap ka put, LC-706 + HashSet ka add, LC-705), JAAL 1:** key mil gayi, phir bhi loop chalta raha
+>
+> test case: put("a",1)  put("b",2)  put("a",5)   (maan lo dono ek hi dabbe me)
+> ```
+> a pe    key mili, value 5,  par loop aage chalta raha
+> b pe    key nahi, aage NULL   ->   naya a peeche jud gaya
+> chain:  a -> b -> a,   count 3   (GALAT, sahi a -> b, count 2)
+> ```
+> To value badalte hi kaunsi EK line?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> `return;` turant. HashSet ke add me bhi key mili to seedha `return;`.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(HashMap LC-706 + HashSet LC-705 ka remove), JAAL 2:** `prev = prev->next` likha tha
+>
+> shuru me curr = pehla node, prev = NULL.
+> ```
+> prev = prev->next   likha   ->   NULL ka next   =   CRASH
+> ```
+> curr aage badhne se PEHLE jahan khada hai, wahi to prev banega. To kya likhoge?
+>
 > Copy pe likh: dabba 3 me `a -> b -> c`. Pehle `a` hatao, phir `b`. Dono baar kaunsi line chali, aur `buckets[3]` kahan pe aaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - JAAL 2: `prev = curr;` phir `curr = curr->next;`
+> - Copy wala: dono baar `buckets[index] = curr->next;`, kyunki `a` hatne ke baad `b` hi chain ka PEHLA hai. `buckets[3]` pehle b pe, phir c pe.
+>
+> </details>
 
 ### ▸ DESIGN HASHMAP (LC-706)
 
@@ -449,10 +480,58 @@ public:
 > unordered_map<int, Node *> mp;                     (key -> node KAHAN hai)
 > head <-> ... <-> tail                              (dono nakli; head ke paas = NAYA, tail ke paas = PURANA)
 >
-> get / put me mila  ->  removeNode(node);  addFront(node);      (aage le aao)
-> bhara (size == cap) ->  tail->prev hatao;  mp.erase(us ki key);  (sabse purana bahar)
+> constructor:        head->next = tail;   tail->prev = head;      (shuru me khaali, dono aapas me jude)
+> removeNode(node):   node ke dono padosi aapas me jodo            (do teer)
+> addFront(node):     node ko head aur uske agle ke BEECH baithao  (chaar teer)
+>                     agla nxt = head->next  PEHLE pakdo, warna gum
+>
+> key hai?            mp.count(key) > 0              (mp[key] se mat poochho, khaali entry ban jaati)
+> get:   nahi mila    ->  return -1;
+>        mila         ->  removeNode(node);  addFront(node);  return node->val;
+> put:   mila         ->  node->val = value;   ??                       (JAAL 1)
+>        nahi mila    ->  bhara (mp.size() == cap) to PEHLE tail->prev hatao:
+>                             removeNode(us node ko);   mp.erase(??);   (JAAL 2)
+>                         phir  addFront(newNode);   mp[key] = newNode;
 > ```
 > Copy pe likh: head <-> 1 <-> 2 <-> tail. Ab 3 aaya, cap = 2. Kaun gaya, aur 3 kahan baitha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 2 gaya (tail ke paas = sabse purana). 3 head ke theek baad: head <-> 3 <-> 1 <-> tail
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(LRU, LC-146), JAAL 1:** purani key ka put aaya to sirf `addFront` kiya tha
+>
+> test case: cap = 2:  put(1,1)  put(2,2)  put(1,10)  put(3,3)  get(1)   (sahi 10)
+> ```
+> put(1,10) pe sirf addFront(1) kiya    ->   1 aage aa gaya, par tail->prev abhi bhi 1 hi hai
+> put(3,3)  bhara, tail->prev nikaalo   ->   1 hi nikal gaya
+> get(1) = -1   (GALAT)
+> ```
+> To addFront se pehle kya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Pehle purani jagah se nikaalo: `removeNode(node); addFront(node);` DONO, get jaisa.
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(LRU, LC-146), JAAL 2:** erase me node ki `val` de di thi
+>
+> test case: cap = 2:  put(1,100)  put(2,200)  get(1)  put(3,300)  get(2)   (sahi -1)
+> ```
+> nikalne wala node:   | key 2 | val 200 |
+> mp.erase(200)  ->  map me 200 naam ki key hai hi nahi, 2 wahin padi reh gayi
+> get(2) = 200   (GALAT)
+> ```
+> To erase me node ka kya doge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Uski KEY: `mp.erase(toBeRemoved->key);`
+>
+> </details>
 >
 > **Doubly kyun, singly kyun nahi (Arpan, 14-Dec):** sabse kam use hua = PEECHE wala, use mitana hai. Singly me peeche wale se pehle wala node chahiye, to har baari poora traverse karo, phir mitao. Doubly me seedha tail pakdo, `tail->prev` = peeche wala, khatam.
 

@@ -40,9 +40,33 @@
 > Khaas lines:
 > ```
 > Best Time to Buy and Sell Stock (LC-121)
-> minSoFar = min(minSoFar, prices[i]);               (min PEHLE)
-> ans = max(ans, prices[i] - minSoFar);              (aaj becho)
+> int ans = INT_MIN;   int minSoFar = ??;
+> har din i:
+>     minSoFar = min(minSoFar, prices[i]);           (min PEHLE)
+>     ans = max(ans, prices[i] - minSoFar);          (aaj becho)
+> return ans < 0 ? 0 : ans;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Buy and Sell, LC-121), SHURUAAT KA JAAL:** `minSoFar = 0` rakha tha
+>
+> test case: prices = [7, 1, 5, 3, 6, 4]   (sahi 5)
+> ```
+> din 0    min(0, 7) = 0      munafa 7 - 0 = 7       ans = 7
+> din 1    min(0, 1) = 0      munafa 1 - 0 = 1       minSoFar kabhi hila hi nahi
+> jawab 7   (GALAT, 0 me to kisi din share tha hi nahi)
+> ```
+> Shuru me kya rakhoge ki pehla din hi use badal de?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Buy and Sell, LC-121), ORDER KA JAAL:** munafa pehle nikaala, `minSoFar` baad me badla, aur seedha `return ans`
+>
+> **Raasta:** [7, 6, 4, 3, 1] pe din 1 pe ungli rakh: aaj 6, minSoFar abhi bhi 7. Munafa kitna, aur sahi jawab kitna?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Shuru me `INT_MAX`: pehla din usse chhota hi hoga.
+> - Munafa 6 - 7 = -1, sahi 0. Min PEHLE badla to din 1 pe 6 - 6 = 0, munafa kabhi minus nahi.
+>
+> </details>
 
 ### ▸ BEST TIME TO BUY AND SELL STOCK (LC-121)
 
@@ -170,16 +194,33 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 #### ── AKELA SAWAAL (koi parivaar nahi): MAX SUBARRAY, running sum (Kadane ki neev) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: chalta jod rakho, pehle max me lo, jod minus hua to 0 se phir shuru.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: chalta jod rakho, jod minus hua to 0 se phir shuru.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
 > ```
 > Maximum Subarray (LC-53)
-> sum += it;
-> maxSum = max(maxSum, sum);                         (max PEHLE)
-> if (sum < 0)
->     sum = 0;                                       (reset BAAD)
+> int maxSum = ??;   int sum = 0;
+> har number:
+>     sum += it;
+>     phir ye do kaam, KIS ORDER me?
+>         reset:   if (sum < 0)  sum = 0;
+>         max:     maxSum = max(maxSum, sum);
+> return maxSum;
 > ```
-> Copy pe likh: `[-1]`. Reset pehle kiya to jawab kya aata?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximum Subarray, LC-53), do jagah:** reset pehle aur max baad me; `maxSum = 0` se shuru
+>
+> test case: nums = [-1]   (sahi -1)
+> ```
+> reset pehle, max baad:       sum = -1  ->  0,    maxSum = 0     (GALAT)
+> maxSum = 0 se shuru:         max(0, -1) = 0                     (GALAT)
+> ```
+> To order kya, aur `maxSum` shuru me kya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> max PEHLE, reset BAAD. `maxSum = INT_MIN`.
+>
+> </details>
 
 ### ▸ MAXIMUM SUBARRAY (LC-53)
 
@@ -300,21 +341,69 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 >
 > Dhaancha = Maximum Product Subarray (tera hi code):
 > ```
+> int mini = 1, maxi = 1, ans = INT_MIN;             (guna me 1 se kuch nahi badalta)
 > for (int i = 0; i < nums.size(); i++) {
 >     int temp = max({nums[i], mini * nums[i], maxi * nums[i]});
 >     mini = min({nums[i], mini * nums[i], maxi * nums[i]});      (purane maxi se, isliye temp)
 >     maxi = temp;
 >     ans = max(ans, maxi);
 > }
+> return ans;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximum Product Subarray, LC-152), TEMP KA JAAL:** `maxi` pehle badal diya, phir `mini` NAYE maxi se bana
+>
+> test case: nums = [-3, -3, -3]   (sahi 9)
+> ```
+> bina temp, maxi pehle hi badal diya:
+> i = 0    maxi = -3      mini = -3
+> i = 1    maxi = 9       mini = NAYE 9 x -3 = -27          (sahi mini -3 tha)
+> i = 2    maxi = -27 x -3 = 81                             (GALAT, teen number me 81 ban hi nahi sakta)
+> ```
+>
+> Copy pe likh: `[2, -5, -2]` pe Max Product. Har i pe mini, maxi kya? -2 aate hi kaun bada bana?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> (mini, maxi): 2 pe (2, 2), -5 pe (-10, -5), -2 pe (-2, 20). Sabse CHHOTA -10 hi -2 se guna hoke 20 bana.
+>
+> </details>
 >
 > Ab har sawaal me sirf "kya badla":
 > ```
 > Maximum Absolute Sum of Any Subarray (LC-1749)     <- upar wala, bas  *  ki jagah  +
->     ans = max(ans, max(abs(mini), abs(maxi)));     (jawab MIN se bhi aa sakta)
+>     int mini = 0, maxi = 0, ans = 0;               (jod me 0 se kuch nahi badalta)
+>     if (n == 1)  return abs(nums[0]);
+>     ans = max(ans, ??);
 > ```
 >
-> Copy pe likh: `[2, -5, -2]` pe Max Product. Har i pe mini, maxi kya? -2 aate hi kaun bada bana?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximum Absolute Sum, LC-1749), ABS KA JAAL:** `??` me sirf `abs(maxi)` likha tha
+>
+> test case: nums = [2, -5, 1, -4, 3, -2]   (sahi 8)
+> ```
+> i = 3 pe   mini = -8,  maxi = -3
+> ```
+> Sirf `abs(maxi)` dekha to poore array me sabse bada 3 aata. 8 kis se bana? To ans me kin dono ko milaoge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> 8 bana mini (-8) se. `??` = `max(abs(mini), abs(maxi))`
+>
+> </details>
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(DONO me: Maximum Product LC-152 aur Maximum Absolute Sum LC-1749), SHURUAAT:** `maxi = mini = nums[0]`, `ans = 0`, loop 1 se chalaya tha
+> ```
+> Maximum Product         [4, -3]    0 aaya    (sahi 4)
+> Maximum Absolute Sum    [9, -6]    6 aaya    (sahi 9)
+> ```
+>
+> **Raasta:** pehle number (4 aur 9) pe ungli rakh. Loop 1 se chala, to wo akela `ans` me kab gaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> Kabhi nahi gaya. Isliye loop 0 se, shuruaat upar wali: guna me `1, 1, INT_MIN`, jod me `0, 0, 0`.
+>
+> </details>
 
 ### ▸ MAXIMUM PRODUCT SUBARRAY (LC-152)
 
@@ -586,19 +675,45 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 > ```
 > Maximum Sum Circular Subarray (LC-918)
 >
-> maxKadaneK:   sum = max(sum + nums[i], nums[i]);
+> maxKadaneK:   sum = maxSum = nums[0],   loop i = 1 se
+>               sum = max(sum + nums[i], nums[i]);
 >               maxSum = max(maxSum, sum);
 >
-> minKadaneK:   sum = min(sum + nums[i], nums[i]);
+> minKadaneK:   sum = minSum = nums[0],   loop i = 1 se
+>               sum = min(sum + nums[i], nums[i]);
 >               minSum = min(minSum, sum);
 >
+> totalSum = saare number ka jod
 > maxSum = maxKadaneK(nums);
 > minSum = minKadaneK(nums);
 > int circularSum = totalSum - minSum;               (poora - beech ka sabse bura = ghoom ke)
-> if (maxSum > 0)
->     return max(circularSum, maxSum);
-> return maxSum;                                     (sab minus: total - min = 0 = khaali, galat)
+> return max(circularSum, maxSum);                   (ek case me GALAT, neeche JAAL)
 > ```
+> test case: nums = [5, -3, 5]   (sahi 10)
+> ```
+> seedha:     maxSum = 7
+> ghoom ke:   [5]  -3  [5]      7 - (-3) = 10
+> ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Circular Subarray, LC-918), MINSUM KA JAAL:** sabse chhota subarray prefix jod se nikaala tha
+>
+> **Raasta:** wahi [5, -3, 5] ke prefix jod likh: 5, 2, 7. Inme akela -3 kahin dikha? 7 me se sabse chhota prefix ghata ke dekh, 10 aaya?
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Circular Subarray, LC-918), SAB MINUS KA JAAL:** sab minus pe bhi `max(circularSum, maxSum)` lautaya tha
+>
+> test case: nums = [-3, -2, -3]   (sahi -2)
+> ```
+> totalSum = -8,   minSum = -8      circularSum = -8 - (-8) = 0
+> maxSum = -2                       max(0, -2) = 0   (GALAT)
+> ```
+> Ye 0 kis subarray ka jod hai, usme kitne number bache? To `maxSum` ko dekh ke kaise pehchanoge ki sirf `maxSum` lautana hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - MINSUM: -3 nahi dikha, 7 - 2 = 5 aaya. Isliye min bhi Kadane se (`minKadaneK`).
+> - SAB MINUS: 0 = KHAALI subarray, koi number nahi bacha. `if (maxSum > 0) return max(circularSum, maxSum);` warna `return maxSum;`
+>
+> </details>
 
 ### ▸ MAXIMUM SUM CIRCULAR SUBARRAY (LC-918)
 
@@ -768,30 +883,44 @@ int maxSubarraySumCircular(vector<int> &nums) {
 > test case: nums = [1, 2, -7, 8, 6, -4]
 >
 > STEP 1  maxEndingAtForLeft         "i pe hi KHATAM hone wala best" (Kadane, left se)
+>     ans[0] = nums[0];                              phir i = 1 se
 >     ans[i] = max(ans[i - 1] + nums[i], nums[i]);
 >     ans = [1, 3, -4, 8, 14, 10]
 >
 > STEP 2  bestLeftPrefix             "0..i me KAHIN bhi sabse bada" (STEP 1 ka running max)
 >     temp = maxEndingAtForLeft(nums);               <- JOD: STEP 1 ka ans hi yahan temp
+>     ans[0] = temp[0];                              phir i = 1 se
 >     ans[i] = max(ans[i - 1], temp[i]);
 >     ans = [1, 3, 3, 8, 14, 14]
 >
 > STEP 3  maxEndingAtForRight        STEP 1 ka ULTA: "i se SHURU hone wala best" (i = n-2 se 0)
+>     ans[n - 1] = nums[n - 1];
 >     ans[i] = max(ans[i + 1] + nums[i], nums[i]);
 >     ans = [10, 9, 7, 14, 6, -4]
 >
-> STEP 4  bestRightPrefix            STEP 2 ka ULTA: "i..n-1 me KAHIN bhi sabse bada"
+> STEP 4  bestRightPrefix            STEP 2 ka ULTA: "i..n-1 me KAHIN bhi sabse bada" (i = n-2 se 0)
 >     temp = maxEndingAtForRight(nums);              <- wahi JOD, ulti disha
+>     ans[n - 1] = temp[n - 1];
 >     ans[i] = max(ans[i + 1], temp[i]);
 >     ans = [14, 14, 14, 14, 6, -4]
 >
 > STEP 5  maxTwoNonOverlap           DEEWAR (left = 0..i, right = i+1..n-1)
+>     int ans = INT_MIN;                             (sab minus ho to jawab bhi minus)
 >     for (int i = 0; i < n - 1; i++)
 >         ans = max(ans, bestForleft[i] + bestForRight[i + 1]);   (i + 1 = koi index dono me nahi)
 >     i = 1:  3 + 14 = 17
 > ```
 >
-> Copy pe likh: `bestForRight[i]` liya, `[i + 1]` nahi, to i = 3 pe jod kya aata? Wo jhootha kyun?
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(2 Non-Overlapping, Google), STEP 5 do jagah:** `bestForRight[i]` liya tha, `[i + 1]` nahi; aur loop ki had pe atka tha
+>
+> **Raasta:** Copy pe likh: `bestForRight[i]` liya, `[i + 1]` nahi, to i = 3 pe jod kya aata? Wo jhootha kyun? Phir i = 5 (aakhri) pe ungli rakh: `bestForRight[i + 1]` kaunsa index maangega?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - i = 3 pe 8 + 14 = 22. Index 3 ka 8 dono me aa gaya, do baar gina.
+> - i = 5 pe index 6 maangega, array ke bahar. Isliye `i < n - 1`.
+>
+> </details>
 
 ### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)
 
