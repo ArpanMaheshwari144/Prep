@@ -3128,6 +3128,9 @@ int evalRPN(vector<string> &tokens) {
 > Khaas lines:
 > ```
 > Car Fleet (LC-853)
+> vector<pair<int, int>> cars;                       (khud banao: position aur speed alag-alag milte hain)
+> for (int i = 0; i < n; i++)
+>     cars.push_back({position[i], speed[i]});       (position PEHLE, sort usi pe)
 > sort(begin(cars), end(cars), greater<pair<int, int>>());     (manzil ke PAAS wali pehle)
 > stack<double> st;                                  ((10 - 7) / 2 = 1.5, int me 1 ban jaata)
 > for (auto &it : cars) {
@@ -3361,7 +3364,8 @@ st.size() = 3 fleet
 > STEP 2: MINUS aaya, isi order me
 >         while  top plus hai  &&  top < abs(asteroids[i])      ->  st.pop();        (chhote plus phate)
 >         if       top == abs(asteroids[i])                     ->  st.pop();        (barabar = dono phate)
->         else if  stack khaali  ||  top minus hai              ->  st.push(...);    (koi plus nahi bacha = minus bacha)
+>         else if  stack khaali  ||  top minus hai              ->  st.push(asteroids[i]);    (koi plus nahi bacha = minus bacha)
+>         warna    (top BADA plus)                              ->  kuch nahi        (minus khud phat gaya: [5, 10, -5] me -5)
 >
 > STEP 3: stack se ans me nikaalo, phir reverse(ans)            (sort NAHI)
 >
