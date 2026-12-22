@@ -337,7 +337,7 @@ Kyun:   koi dohra hai hi nahi, teeno rehte hain.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MOVE ZEROES ka bhai.
 - Move zeroes me fast ne 0 chhoda aur non-zero slow pe rakha. Yahan fast kise chhodega, aur "naya number" kis se milake pehchanoge?
@@ -448,7 +448,7 @@ Kyun:   ek hi number tha aur wahi val, hat gaya. kuch nahi bacha.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MOVE ZEROES aur REMOVE DUP ka bhai.
 - Move zeroes me 0 chhoda, yahan val chhodna hai. Remove dup me slow kis cheez pe khada rehta tha, yahan kis pe khada rahega?
@@ -831,7 +831,7 @@ Kyun:   '0' digit hai, 'P' letter: dono gine jaate hain.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar VALID PALINDROME (SIMPLE) ka bhai.
 - Simple me har character gina aur mismatch pe seedha false. Yahan space, comma, bada character aaye to kya badlega?
@@ -963,7 +963,7 @@ Kyun:   bahar ke 'a' = 'a'. andar 'b' != 'd'.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar VALID PALINDROME (SIMPLE) ka bhai.
 - Simple me pehle mismatch pe seedha false. Yahan ek character hata sakte ho, to pehle mismatch pe kitne raaste khulte hain?
@@ -1087,7 +1087,7 @@ Kyun:   vowels order se: I, e, e, A (bade bhi gine). ulta: A, e, e, I.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar VALID PALINDROME (FULL) ka bhai.
 - FULL me jo character ginti me nahi tha, uski ungli aage badhi. Yahan kaun ginti me nahi, aur dono ungli kaam ke character pe hon to milane ki jagah kya karna hai?
@@ -1538,7 +1538,7 @@ Kyun:   -1 + 0 = -1. dono hi number, 1st aur 2nd.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar CONTAINER ka bhai.
 - Container me area dekh ke tay kiya ki kaunsi ungli hile. Yahan kya dekh ke tay karoge?
@@ -1655,7 +1655,7 @@ Kyun:   11 se chhote square: 0, 1, 4, 9.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar TWO SUM II ka bhai.
 - Two sum II me ungliyan array ke dono sire pe thi. Yahan array diya hi nahi: dono ungli kis number line pe, kahan se kahan tak?
@@ -1766,7 +1766,7 @@ Kyun:   0 + 0 + 0 = 0. ek hi group.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar TWO SUM II ka bhai.
 - Two sum II me do number ka jod dhoondha. Yahan teen number: kitne pakke karke baaki ka kaam two sum II ko de sakte ho?
@@ -2189,7 +2189,7 @@ nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SQUARES OF SORTED ARR ka bhai.
 - Squares me ans ko kis sire se bhara tha, aur kyun? Yahan nums1 me khaali jagah kahan hai?
@@ -2557,7 +2557,7 @@ Kyun:   2 even, aage. 1 odd, peeche.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SORT COLORS ka bhai.
 - Sort colors me teen hisse the, teen ungli. Yahan kitne hisse, to kitni ungli kaafi?

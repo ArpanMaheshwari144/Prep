@@ -759,7 +759,7 @@ do tukde, beech me koi edge nahi -> 2
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar ISLANDS ka bhai.
 - Islands me padosi grid ke 4 cells the. Yahan grid nahi, padosi kahan se milenge?
@@ -866,7 +866,7 @@ true ya false lautao.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar CONNECTED COMPONENTS ka bhai.
 - Components me har node pe sirf "dekha / nahi dekha" (vis) tha. Yahan har node pe kya rakhoge?
@@ -1067,7 +1067,7 @@ Kyun:   1 1
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar ISLANDS ka bhai.
 - Islands me kitne tukde hain wo gina tha. Yahan har tukde ka kya ginna hai, aur DFS ko kya lautana padega?
@@ -1417,7 +1417,7 @@ Kyun:   (0,0) = 1 PACIFIC ko chhoo raha, par dono padosi (2 aur 4) usse bade -> 
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SURROUNDED REGIONS ka bhai.
 - Surrounded me har O se dhoondha nahi, boundary se andar chale. Yahan har cell se dono samundar dhoondhoge, ya samundar se andar?
@@ -2016,7 +2016,7 @@ Kyun:   a -> c seedha ek character badal ke. 2 word (a aur c).
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti same hai. Shuruaat kitni jagah se, aur padosi kaise milenge, dono alag (10-Dec Arpan ne pakda).
 - Rotting me padosi grid ke 4 cells pehle se taiyaar the aur har level = ek minute. Yahan padosi kahin likhe hi nahi: kaun padosi hai, wo kaise dhoondhoge? aur level kya gin raha?
@@ -2448,7 +2448,7 @@ ans = 0 1 2 3
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar COURSE SCHEDULE ka bhai.
 - Course Schedule me ready course queue me jis order me aaye usi order me nikle. Yahan ready me se kaun pehle nikalna hai?
@@ -3221,7 +3221,7 @@ ans = dist[3] = 700
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar DIJKSTRA ka bhai.
 - Dijkstra me bas sabse sasta rasta chahiye tha. Yahan ek aur shart kya hai, aur wo shart har entry ke saath kaise chalegi?
@@ -3400,7 +3400,7 @@ Kyun:   ek hi point, jodna kuch nahi.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar DIJKSTRA ka bhai.
 - Dijkstra ne queue me kya daala tha, aur sawaal ne kya maanga tha? Yahan sawaal kya maang raha hai: shuru se poora raasta, ya bas jodne ki keemat?
@@ -3679,7 +3679,7 @@ parent[i] == i sirf 0 aur 3 ka -> 2 group
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar CONNECTED COMPONENTS se milta-julta (kitne group).
 - Wahan poora graph BFS se ghooma tha. Yahan edges ek-ek karke aa rahi: [0,1] aate hi 0 aur 1 ek group me kaise likhoge?

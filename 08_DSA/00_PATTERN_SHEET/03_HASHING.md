@@ -303,7 +303,7 @@ Kyun:   'a' pehle dog, phir cat se juda. ek character ek hi word se judna chahiy
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar ISOMORPHIC ka bhai.
 - Isomorphic me character <-> character ka joda tha. Yahan joda kis-kis ka, aur s ko tukdon me kaise todoge?
@@ -733,7 +733,7 @@ Kyun:   ek hi string, apna group khud.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar VALID ANAGRAM ka bhai.
 - Valid anagram me do string milayi. Yahan bahut saari string hain: har jodi milaoge to kitne compare? kam kaise ho?
@@ -1119,7 +1119,7 @@ Kyun:   [-1,2] ka jod 1, length 2. [1] bhi 1 par length 1.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SUBARRAY SUM = K ka bhai.
 - Upar jod k wale tukde gine. Yahan sabse lamba chahiye: map me ginti ki jagah kya rakhna kaam aayega?
@@ -1276,7 +1276,7 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SUBARRAY SUM = K ka bhai.
 - Subarray sum K me har index pe map se partner ki ginti jodi (`count += mp[...]`), phir apna daala (`mp[...]++`). Yahan jod k se katna chahiye: map me kya rakhoge, partner kaise pehchanoge?
@@ -2375,7 +2375,7 @@ Kyun:   zoya 20 + 5 = 25, amit 30.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), par alag sawaal.
 - Server error me line ko space pe toda aur har server ki apni ginti rakhi. Yahan line kis pe tootegi, aur har naam ke saath kya rakhoge?

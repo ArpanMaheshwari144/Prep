@@ -729,7 +729,7 @@ bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar NEXT GREATER ka bhai.
 - Next greater me pop karte waqt ans me bade wale ki VALUE likhi thi. Yahan sawaal kya maangta hai, aur wo nikaalne ke liye haath me kya hona chahiye?
@@ -882,7 +882,7 @@ ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar NEXT GREATER ka bhai.
 - Next greater me loop ek baar chala aur aakhri wale ka jawab -1 reh gaya. Yahan aakhri ke baad phir pehla aata hai: uska jawab kab milega?
@@ -1021,7 +1021,7 @@ bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar NEXT GREATER ka bhai.
 - Next greater me curr BADA aaya tab top ka jawab mila tha. Yahan chhota dhoondh rahe: top ka jawab kab milega?
@@ -1151,7 +1151,7 @@ bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar NEXT SMALLER ka bhai.
 - Next smaller me jawab right baitha tha. Yahan left: shart wahi rakhi to kya badalna padega?
@@ -1306,7 +1306,7 @@ ans = [-1, -1, 5, -1, 10]
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 - Upar har sawaal me ek hi cheez badli thi (shart ya disha). Yahan do function: har ek me kaunsi disha aur kaunsi shart?
@@ -1492,7 +1492,7 @@ max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 - Upar har number ka agla / pichhla chhota nikaala tha. Ek bar ka rectangle left-right kahan tak phailta hai, aur wo jagah un dono se kaise judi?
@@ -1763,7 +1763,7 @@ Kyun:   [2] [2] [2,2] -> 2 + 2 + 2 = 6.  [2,2] sirf EK baar ginna hai.
 
 **JOD ↑** Arpan bhai, upar abhi Histogram padh ke aaya hai. Sawaal ek baar aur padh: kis se juda lagta hai? Pehle mann me soch, phir khol.
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 - Histogram me har bar pe khade hoke dekha tha "main kahan tak sabse chhota hoon". Yahan har element pe khade hoke wahi dekho, par area nahi, kitne subarray me ye MINIMUM hai.
@@ -1995,7 +1995,7 @@ Kyun:   1 1 1
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar HISTOGRAM ka bhai.
 - Histogram me ek line ke khambe diye the. Yahan 2D grid hai: har row tak aate-aate har column me khamba kitna ooncha bana?
@@ -2141,7 +2141,7 @@ lautaya = [1, 1, 1, 2, 1, 4, 6]
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar DAILY TEMPERATURES ka bhai.
 - Daily temperatures me poora array haath me tha aur AAGE ke din gine. Yahan din ek-ek karke aate hain: kis taraf ke din gin rahe ho?
@@ -2500,7 +2500,7 @@ Kyun:   pehle se valid, kuch nahi jodna.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar VALID PARENTHESES ka bhai.
 - Valid parentheses me sirf haan / na batana tha. Yahan ginti chahiye, aur bracket sirf ( ) hain: poora dabba chahiye ya kisi aur cheez se kaam chalega?

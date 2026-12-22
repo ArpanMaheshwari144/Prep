@@ -417,7 +417,7 @@ ans = [0,30]
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MERGE ka bhai.
 - Merge me takraav mila to jod diya tha. Yahan takraav mila to kya lautana hai, aur baaki dekhna zaroori?
@@ -556,7 +556,7 @@ ans = [1,5] [6,9]
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MERGE ka bhai.
 - Merge me pehle sort kiya tha. Yahan list pehle se sorted hai, to sort chahiye? naya daanda kahan baithega?
@@ -758,7 +758,7 @@ Kyun:   meetings: [1,5], [2,6], [3,7].
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 - Yahan "kitne kamre". [6,10] aur [9,12] ek saath kab se kab tak chal rahi?

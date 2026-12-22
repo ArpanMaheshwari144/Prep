@@ -344,7 +344,7 @@ Kyun:   a daala phir hata diya, isliye false. b abhi bhi hai, isliye true.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar HASHMAP ka bhai.
 - HashMap me har node me key aur value dono the. Set me value ka kya karoge, aur dohri key aaye to put jaisa update karoge ya kuch aur?

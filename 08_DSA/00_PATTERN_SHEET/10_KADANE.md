@@ -502,7 +502,7 @@ pehle maxi=mini=nums[0], ans=0, loop 1 se tha -> nums[0] AKELA kabhi ans me nahi
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MAX SUBARRAY ka bhai.
 - Max subarray me jod minus hua to use bojh maan ke chhod diya tha. Guna me minus wale ko chhod doge to aage kya kho sakte ho?
@@ -627,7 +627,7 @@ aur n==1 pe abs nahi tha ([-7] pe -7, sahi 7).
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MAX PRODUCT ka bhai.
 - Max product me har kadam pe bada aur chhota dono rakhe the. Yahan guna ki jagah jod, aur jawab |jod|: bada aur chhota dono ab bhi chahiye?
@@ -834,7 +834,7 @@ bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MAX SUBARRAY (Kadane) se milta-julta.
 - Seedha Kadane [5, -3, 5] pe chala: kya aaya? Gol hone se kaunsa naya tukda ban sakta jo seedhe me nahi tha?
@@ -1218,7 +1218,7 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MAX SUBARRAY ka bhai.
 - Max subarray me ek hi tukda chahiye tha. Yahan do tukde jo ek-doosre ko na chhuein: beech me deewar kahan-kahan khadi ho sakti hai?

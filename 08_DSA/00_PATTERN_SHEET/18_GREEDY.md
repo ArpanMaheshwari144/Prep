@@ -650,7 +650,7 @@ index:   0 | 1  2 | 3  4 | 5  6  7
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar JUMP GAME ka bhai.
 - Jump game me sirf haan / na tha. Yahan ginti chahiye: har index pe jumps++ kiya to kya ginega?
@@ -860,7 +860,7 @@ time:    1   2   3   4
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 15 INTERVALS ke MERGE INTERVALS se milta-julta (sort + takraav dekhna), par yahan jodna nahi, hatana hai.
 - Merge me takraav pe dono ko jod diya tha. Yahan sort ke baad [1,2] aur [1,3] takraaye: kise rakhoge, kise hataoge?
@@ -1520,7 +1520,7 @@ Kyun:   a index 0 aur 2 pe, to "aba" saath rehna hi chahiye. c sirf index 3 pe.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door ja sakte, wahi chaal").
 - Jump Game II me ek pahunch (end) rakhi aur chalte-chalte use aage kheencha. Yahan end kis cheez se khinchega?

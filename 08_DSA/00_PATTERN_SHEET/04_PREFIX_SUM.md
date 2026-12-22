@@ -294,7 +294,7 @@ Kyun:   ans[0] = baaki sirf 3,  ans[1] = baaki sirf 2.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar PIVOT ka bhai.
 - Pivot me left ka jod rakha aur khud ko check ke baad joda. Yahan left aur right ka guna chahiye: khud ko kab milaoge?
@@ -628,7 +628,7 @@ Kyun:   ek hi subarray [5], jod 5, 9 se nahi kat-ta.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 03 HASHING ke SUBARRAY SUM = K ka bhai.
 - Wahan map me sum rakha aur sum - k dhoondha. Yahan "k se poora kate" chahiye: map me kya rakhoge, kya dhoondhoge?
@@ -749,7 +749,7 @@ Kyun:   teen akele [1], aur [1,1,1] = 1.  [1,1] = 0, wo nahi gina.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SUBARRAY SUMS DIVISIBLE BY K, aur 03 HASHING ke SUBARRAY SUM = K ka bhai.
 - Subarray sum = k me beech ka jod = abhi ka sum - peeche ka sum. XOR me ye "ghatana" kaise hoga?
@@ -1205,7 +1205,7 @@ Kyun:   flight 1 = sirf 10.  flight 2 = 10 + 15 = 25.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 15 INTERVALS ke MEETING ROOMS II se milta-julta (wahan shuru pe +1, khatam PE hi -1 likha tha).
 - Yahan booking [2, 5, 25] ke liye kis flight pe +25 likhoge, aur -25 kahan?

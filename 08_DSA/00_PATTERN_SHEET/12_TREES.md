@@ -801,7 +801,7 @@ Kyun:   root me sirf 12 hai, 2 kahin nahi.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SAME TREE ka bhai.
 - Same tree me do ped ko jodi-jodi milaaya tha. Yahan wo milaana kis-kis node se shuru karna padega?
@@ -945,7 +945,7 @@ bahar-bahar 3 = 3, andar-andar 4 = 4 -> true
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SAME TREE ka bhai.
 - Same Tree me do alag ped the aur left se left, right se right milaya. Yahan ped ek hi hai: milaan kin do hisson ka, aur kaunsa bachcha kisse milega?
@@ -1239,7 +1239,7 @@ Kyun:          1
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MAX DEPTH se milta-julta (neeche se height upar laana).
 - Max depth me har node ne apni height upar bheji. Yahan node 2 pe khade ho: 3 se 4 tak ka raasta kitna lamba, aur use kahan ginoge?
@@ -1410,7 +1410,7 @@ return 1 + max(left,right)           return root->val + max(left,right)         
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar DIAMETER ka bhai.
 - Diameter me har node pe edge gine the aur upar height bheji thi. Yahan edge ki jagah kya jodna hai, aur upar kya bhejoge?
@@ -1559,7 +1559,7 @@ root pe: left height 3, right height 1 -> farak 2 > 1 -> false
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MAX DEPTH ka bhai.
 - Max Depth me har node apni height upar bhejta tha. Yahan "ped toota" ki khabar bhi upar jaani hai: ek hi lautaye number me dono kaise jaayenge?
@@ -2617,7 +2617,7 @@ Kyun:       1            level 0 : 1           -> 1
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar LEVEL ORDER ka bhai.
 - Level Order me har level ke saare node list me daale the. Yahan har level se kitne node chahiye, aur kaunsa?
@@ -2763,7 +2763,7 @@ Kyun:   level 0 : 1           -> [1]
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar LEVEL ORDER ka bhai.
 - Level Order me har level left se right likha tha. Yahan kaunse level pe order badalna hai?
@@ -2908,7 +2908,7 @@ sabse PAAS wala leaf maanga: 3 -> 9 = 2 node
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar LEVEL ORDER ka bhai.
 - Level Order me saare level poore ghoome the. Yahan sabse paas wala leaf chahiye: poora ped ghoomna zaroori, ya kahin pehle ruk sakte?
@@ -3276,7 +3276,7 @@ Kyun:   left me 2 aur right me 2, dono root 2 ke barabar. Barabar nahi chalega.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar KTH SMALLEST ka bhai.
 - Kth Smallest me BST ka inorder sorted mila tha. Yahan ped BST hai ya nahi, ye kaise pakka karoge, sirf parent-bachche dekh ke kaafi?

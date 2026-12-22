@@ -652,7 +652,7 @@ Sirf aage wala chuna, isliye [2,1] kabhi nahi banta -> 3 + 2 + 1 = 6
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SUBSETS ka bhai.
 - Subsets me har node pe record kiya tha. Yahan har node record karoge, ya kisi khaas node pe?
@@ -782,7 +782,7 @@ Kyun:   sirf 2 hai, wo akela hi 1 se bada. Koi jod 1 nahi banta.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar COMBINATIONS ka bhai.
 - Combinations me har number ek hi baar, aur size k pe ruke. Yahan number dobara le sakte: rukna kab, aur agli call kahan se?
@@ -964,7 +964,7 @@ Kyun:   dono 1 alag index -> 1 + 1 = 2. Ek hi combination.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar COMBINATION SUM ka bhai.
 - Combination Sum me number kitni bhi baar le sakte the, aur sab number alag the. Yahan dono baatein badli: kya-kya badlega?
@@ -1122,7 +1122,7 @@ Kyun:   [2] ek hi baar (pehla 2 ho ya doosra, wahi). Dono lo -> [2,2].
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SUBSETS aur COMBINATION SUM II ka bhai.
 - Subsets me sab number alag the. Yahan [1,2,2] pe subsets wala code chalao to kaunse subset do baar aate?
@@ -1277,7 +1277,7 @@ Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Order badla
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SUBSETS ka bhai.
 - Subsets me [1,2] aur [2,1] ek hi gine. Yahan dono alag hain: to har jagah pe kaun-kaun se number aa sakte?
@@ -1405,7 +1405,7 @@ Kyun:   palindrome tukde: har akela character, "bb", "bab", "abba".
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SUBSETS (for loop wala form) ka bhai.
 - Subsets me har chakkar pe ek NUMBER uthaya. Yahan har chakkar pe kya uthaoge, aur uthane se pehle kaunsi jaanch?

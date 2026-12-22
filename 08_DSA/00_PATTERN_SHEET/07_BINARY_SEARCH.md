@@ -491,7 +491,7 @@ Kyun:   0 sabse chhota, sabse pehle baithega: index 0.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar BASIC BS ka bhai.
 - Basic me target na mile to -1 lautaya tha. Yahan na mile to kya lautana hai?
@@ -622,7 +622,7 @@ DRY-RUN ([5,7,7,8,8,10], target 8):
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar BASIC BS ka bhai.
 - Basic me mila to turant return. Yahan mila aur ruk gaye to pehla 8 mila ya aakhri?
@@ -753,7 +753,7 @@ sawaal me "chhote" -> left -> index seedha     "bade" -> right -> n - index
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar FIRST & LAST ka bhai.
 - First & Last me "pehla 8" aur "aakhri 8" dhoondha tha. lower_bound(8) aur upper_bound(8) un dono se kaise jude?
@@ -906,7 +906,7 @@ Kyun:   0 se pehle (ya 0 pe) koi waqt nahi. Waqt 1 baad me aaya, isliye khaali.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar FIRST & LAST / upper_bound ka bhai.
 - Yahan "waqt <= timestamp me SABSE BADA" chahiye. First & Last ka pehla wala chahiye ya aakhri wala? ya kaunsa bound, phir ek peeche?
@@ -1631,7 +1631,7 @@ Kyun:   kahin gira hi nahi (ghuma hi nahi), to pehla hi sabse chhota.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar ROTATED ka bhai.
 - Wahan har mid pe dekha tha kaunsa aadha sorted hai. Yahan target hi nahi, sabse chhota chahiye: mid ko kisse milaoge, low se ya high se?
@@ -2179,7 +2179,7 @@ Kyun:   capacity 3:  [1,2] [3] [1,1]  = 3 din (4 se kam, chalega).
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar KOKO ka bhai.
 - Koko ka poora dhaancha (range, mid, "chalega?" pe chhota try) yahan bhi chalega?
@@ -2325,7 +2325,7 @@ cost 25, 23, 18, 24 -> sabse chhoti 18 -> jawab 18. 14 aur 18 do alag jawab nahi
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SHIP ka bhai.
 - Ship me din aur capacity the; yahan hisse aur sabse bada jod. Kaun kiski jagah baitha?
@@ -2469,7 +2469,7 @@ Kyun:   do hi gaay: 1 aur 6.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar KOKO ka bhai.
 - Koko me "kam se kam" speed chahiye thi. Yahan "sabse kam distance" ko kya karna hai: chhota ya bada?
@@ -2644,7 +2644,7 @@ Kyun:   index:  0  1  2  3  4  5  6
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar KOKO ka bhai.
 - d din me m guldaste ban gaye, to d + 1 din me banenge? d din me nahi bane, to d - 1 me? Line kis taraf HAAN hai?
@@ -3168,7 +3168,7 @@ Kyun:   ek hi number, wahi akela.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 - Peak me mid ko padosi se milaya tha. Yahan mid ko kisse milaoge?
@@ -3372,7 +3372,7 @@ Kyun:   60 aakhri row ka aakhri number.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar BASIC BS ka bhai, bas array 2D me.
 - Basic me low = 0, high = n-1 tha. Poori matrix ko ek line maano: high kya hoga?

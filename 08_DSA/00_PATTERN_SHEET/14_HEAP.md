@@ -661,7 +661,7 @@ ans = [[-2,2]]
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar KTH LARGEST ka bhai.
 - Kth Largest me k sabse BADE rakhne the. Yahan k sabse PAAS rakhne hain: dabbe me upar kaun rahe, aur tulna kis number pe?
@@ -804,7 +804,7 @@ ans = 2 1 (order kuch bhi chalega)
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar KTH LARGEST ka bhai.
 - Kth Largest me number khud tulna ki cheez tha. Yahan tulna kis cheez pe hai, aur wo pehle kahan se laoge?
@@ -1250,7 +1250,7 @@ ans = 2 3 5 6 8 9 10
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar KTH LARGEST ka bhai.
 - Kth Largest me dabba k tak rakha aur ant me sirf top chahiye tha. Yahan har kadam pe kya nikalna hai, aur dabba kitna bada?
@@ -1768,7 +1768,7 @@ ans: "aab" -> "aba" · "aaab" -> ""
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 - "aab" me pehle ginti kar: a kitne, b kitne? Heap ke top pe kaun?

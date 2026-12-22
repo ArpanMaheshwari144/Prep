@@ -506,7 +506,7 @@ aage chalte raho, NULL kabhi nahi aata -> cycle hai -> true
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MIDDLE ka bhai.
 - Middle me slow 1, fast 2 chale aur fast NULL pe ruka. Yahan chakkar ho to fast kabhi NULL pe pahunchega? to kab rukoge?
@@ -631,7 +631,7 @@ Kyun:   chakkar hi nahi, to shuru hone wala node bhi nahi.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar DETECT CYCLE ka bhai.
 - Detect me sirf milna dekha tha. Yahan chakkar SHURU kahan hota hai, wo chahiye.
@@ -747,7 +747,7 @@ Kyun:   5 number, n = 4: 1, 2, 4 ek-ek baar, 3 do baar (index 0 aur index 2 pe).
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar CYCLE II ka bhai, bas list nahi array.
 - array ko list kaise maanoge: index i ka "next" kya hoga?
@@ -873,7 +873,7 @@ Kyun:   1,2,3,2,1 ulta bhi 1,2,3,2,1 (beech ka 3 akela, apne aap se hi milta)
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MIDDLE ka bhai (aur neeche wale REVERSE ka).
 - pehle aadhe ko doosre aadhe se milana hai: beech kaise pakdoge?
@@ -1096,7 +1096,7 @@ Kyun:   end se 1st = 2 -> 2 hata, bacha 1.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MIDDLE se milta-julta (do ungli), par alag sawaal.
 - Middle me fast slow se dugna tez tha. Yahan dono ki raftaar ek, bas fast ko pehle kitna aage bhejoge?
@@ -1263,7 +1263,7 @@ Kyun:   list me koi node hi nahi, hatane ko kuch nahi.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar REMOVE NTH ka bhai.
 - wahan ek node hataya tha (pichhle ka next aage). Yahan kai node, aur pehla (head) bhi hat sakta hai.
@@ -1433,7 +1433,7 @@ Kyun:   a khaali hai, to jawab bas b ka 0.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar REMOVE ELEMENTS ka bhai.
 - wahan head hatne pe alag `if` (`prev == NULL`) likhna pada tha. Yahan do list me se chhota utha ke jodna hai: pehla node kaun banega, uske liye bhi alag `if` likhoge, ya shuru me ek nakli head rakh loge?
@@ -1623,7 +1623,7 @@ ikai pehle hai, isliye left se hi jodte chalo, carry daayi taraf jaata
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MERGE TWO ka bhai.
 - Merge me nakli head + tail se naya list banaya tha. Yahan bhi wahi, bas har naye dabbe me kya daaloge?
@@ -1862,7 +1862,7 @@ Kyun:   koi node nahi, badalne ko kuch nahi.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MERGE TWO ka bhai (nakli head).
 - yahan head khud badal jaata hai (2 aage aata): nakli head kaise madad karega?
@@ -2216,7 +2216,7 @@ VISUAL ( 1 -> 2 -> 3 -> 4 -> 5 ,  k=2 ):
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar REVERSE ka bhai (aur SWAP PAIRS = k 2 wala).
 - Reverse me poori list ulti ki thi; yahan sirf k ka tukda. Kitne ulte karoge, aur ulte tukde ko agle tukde se kaun jodega?
@@ -2723,7 +2723,7 @@ AAKHIR   (K khatam)
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar PALINDROME ka bhai.
 - wahan bhi peeche se padhna tha. Yahan aage se ek, peeche se ek, baari-baari: peeche wale node kaise milenge?

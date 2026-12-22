@@ -519,7 +519,7 @@ Kyun:   k = 0, kuch badal nahi sakte. pehle se same wali sabse lambi "AAA" = 3.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar NO-REPEAT ka bhai.
 - No-repeat me window kab kharab hoti thi? Yahan k character badal sakte ho, to window kab kharab maanoge?
@@ -654,7 +654,7 @@ Kyun:   koi 1 hai hi nahi, aur k = 0, ek bhi zero flip nahi kar sakte. = 0.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar NO-REPEAT ka bhai.
 - No-repeat me map me character gine. Yahan window kharab hai ya nahi, ye jaanne ke liye kya ginna kaafi hai?
@@ -777,7 +777,7 @@ Kyun:   [1,2,2] me 2 type = 3.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar NO-REPEAT ka bhai.
 - No-repeat me window tab kharab jab ek character do baar aaya. Yahan kharab kab, aur wo map se kaise dikhega?
@@ -895,7 +895,7 @@ Kyun:   "accc" me a, c (2 alag) = 4.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar FRUIT ka bhai.
 - Fruit me zyada se zyada 2 type. Yahan k type: code me kya badlega, kya wahi rahega?
@@ -1019,7 +1019,7 @@ Kyun:   har subarray me sirf 1 hai (1 alag), to saare gine:
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar FRUIT / AT-MOST-K ka bhai.
 - Upar "zyada se zyada k alag" wali sabse lambi window thi. Yahan "theek k alag" wale kitne: kis j pe window chhoti karni hai, ye theek k pe saaf tay hota hai?
@@ -1188,7 +1188,7 @@ Kyun:   cost: k->z 15, r->j 8, r->x 6, g->s 12, w->s 4.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MAX CONSECUTIVE ONES III ka bhai.
 - Wahan window me zero gine aur k se milaya. Yahan window me kya jodoge, aur kis se milaoge?
@@ -1978,7 +1978,7 @@ Q: sirf DONO ENDS (front/back) se TOTAL k cards lo -> unka sum MAXIMIZE.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MAX SUM OF K ka bhai.
 - Max sum of k me lagaatar k ka sabse bada jod tha. Yahan liye hue card lagaatar hain? jo nahi liye, wo kaise pade hain?
@@ -2193,7 +2193,7 @@ Kyun:   1 (index 0, 3), 2 (index 1, 4), 3 (index 2, 5): har jodi ka farak 3.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MAX SUM OF K ka bhai.
 - Max sum of k me window ka sum rakha. Yahan window me kya rakhoge ki "ye number pichhle k me dikha?" turant pata chale?
@@ -2662,7 +2662,7 @@ Kyun:   sirf poori string "abc" me teeno hain. = 1.
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MIN WINDOW ka bhai.
 - Min window me t ke saare character wali sabse chhoti window chahiye thi. Yahan t kya hai, aur jawab length hai ya ginti?
@@ -2931,7 +2931,7 @@ LC-76 se farak: wahan EK map me t ki ginti, aana-jaana pe usi map ko ghatao-badh
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar MIN WINDOW se milta-julta (dono me p ke character ginne hain), par iski apni trick.
 - Min window me window kabhi badi kabhi chhoti hoti thi. Yahan har window ki length kitni rahegi?
@@ -3050,7 +3050,7 @@ Kyun:   'b' (index 3) aur 'a' (index 5) dono hain, par beech me 'o' hai, lagaata
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar FIND ALL ANAGRAMS ka bhai.
 - Find all anagrams me har mile pe start index jodte gaye. Yahan kya lautana hai, aur mila to aage chalna zaroori hai?

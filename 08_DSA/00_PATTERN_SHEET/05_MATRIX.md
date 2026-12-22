@@ -327,7 +327,7 @@ jis server ki row aur col dono me koi doosra nahi, sirf wahi ginti se bahar (yah
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar SET MATRIX ZEROES ka bhai.
 - Set zeroes me pass-1 me row / col pe bas nishaan lagaya tha (0 hai ya nahi). Yahan server ka saathi hai ya nahi, wo nishaan se pata chalega ya kuch aur likhna padega?
@@ -982,7 +982,7 @@ Kyun:   pehla column neeche se upar 15,13,2,5 = pehli row. Baaki column bhi aise
 
 **JOD ↑**
 
-<details><summary>Jod dekh (pehle khud soch)</summary>
+<details open><summary>Jod dekh</summary>
 
 upar TRANSPOSE ka bhai.
 - Transpose me naya matrix banaya tha. Yahan naya banana mana hai, aur matrix square hai. Usi matrix me (i, j) aur (j, i) kaise badloge?
