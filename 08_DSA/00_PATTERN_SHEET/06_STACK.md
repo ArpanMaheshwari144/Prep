@@ -3561,47 +3561,64 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (tera wala; copy pe likh, phir har STEP ke neeche wala asteroid chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** (asteroids copy pe likh, phir har line ke neeche wala asteroid chala; atka tabhi neeche CODE khol)
 >
 > ```
-> 3  5  -6  2  -1  4          jawab  -6 2 4
->
-> stack me BACHE hue asteroid, top = right side
-> top dekhne se pehle hamesha !st.empty()
+> asteroids :   3   5   -6   2   -1   4          jawab  -6 2 4
+>               +  = right ja raha       -  = left aa raha
 >
 >
-> STEP 1: PLUS aaya     ->  st.push(asteroids[i]);
+> har asteroid pe loop, i = 0 se
 >
->         3      st: 3
->         5      st: 3 5                  dono right ja rahe, takkar nahi
->         2      st: -6 2                 (-6 ke baad aaya)
->         4      st: -6 2 4               (-1 ke baad aaya)
->
->
-> STEP 2: MINUS aaya, isi order me
->
->     while    top plus hai  &&  top < abs(asteroids[i])     ->  st.pop();
->         -6     top 5 < 6  haan          5 phata      st: 3
->                top 3 < 6  haan          3 phata      st: khaali
->         -1     top 2 < 1  nahi          2 bada hai
->
->     if       top == abs(asteroids[i])                      ->  st.pop();
->         [8, -8]     top 8 == 8          barabar = dono phate
->
->     else if  stack khaali  ||  top minus hai               ->  st.push(asteroids[i]);
->         -6     stack khaali             koi plus nahi bacha = minus bacha      st: -6
->
->     warna    (top BADA plus)                               ->  kuch nahi
->         -1     top 2 > 1                minus khud phat gaya                   st: -6 2
+>     if (asteroids[i] > 0)                             PLUS aaya
+>         st.push(asteroids[i]);
+>             3, 5                    dono right ja rahe, takkar nahi
 >
 >
-> STEP 3: stack se ans me nikaalo         4 2 -6       ulta nikla
+>     else                                              MINUS aaya, teen line, ISI order me
 >
->     phir reverse(ans)                   -6 2 4       <- YAHAN FISLA THA (sort likha)
->                                         reverse kyun: line ka order chahiye, chhota-bada nahi
+>         while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))
+>             st.pop();
+>             top 5, aaya -6          5 < 6, 5 phata
+>             ab top 3                3 < 6, 3 bhi phata, stack khaali
 >
->     return ans;
+>             st.top() > 0 kyun       top -2, aaya -1: dono left ja rahe, takkar nahi
+>
+>
+>         if (!st.empty() && st.top() == abs(asteroids[i]))
+>             st.pop();
+>             top 8, aaya -8          barabar, dono phate.  isliye -8 push nahi
+>
+>
+>         else if (st.empty() || st.top() < 0)
+>             st.push(asteroids[i]);
+>             aaya -6, stack khaali   5 aur 3 phat chuke, saamne koi nahi, -6 bacha
+>
+>
+>         teeno nahi chale            top BADA plus hai, aaya hua khud phat gaya, kuch nahi karna
+>
+>
+> stack se ans me nikaalo             top pehle nikalta, isliye ULTA
+> reverse(begin(ans), end(ans));      <- YAHAN FISLA THA (sort likha)
+>                                     sort nahi: line ka order chahiye, chhota-bada nahi
+> return ans;
 > ```
+>
+> <details><summary>Poora dry run (khol)</summary>
+>
+> ```
+> aaya     kya hua                                   stack (right wala = top)
+>  3       plus, push                                3
+>  5       plus, push                                3 5
+> -6       5 < 6 pop,  3 < 6 pop,  khaali, push      -6
+>  2       plus, push                                -6 2
+> -1       top 2 bada hai, -1 khud phata             -6 2
+>  4       plus, push                                -6 2 4
+>
+> nikaala  4 2 -6       reverse  ->  -6 2 4
+> ```
+>
+> </details>
 >
 > - **Khaali ya top pe minus:** minus push (Arpan: "warna `-2 -1 1 2` fail").
 > - **`else if` hi kyun, seedha `else` nahi:** `5 10 -5` me top 10 bada bacha, `-5` push hua to stack me minus aa jaata (Arpan: "warna `5 10 -5` fail").
