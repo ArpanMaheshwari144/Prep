@@ -2712,21 +2712,16 @@ upar KOKO ka bhai.
 **TEMPLATE** (isse poora code likh; atka tabhi neeche CODE khol)
 
 ```
-BS on answer, Koko wala hi:   low = 0,  high = max(bloomDay),  ans = -1      (mid = DIN)
-        solve(mid) >= m    ->  ans = mid;  high = mid - 1;                   (aur kam din try)
-        warna              ->  low = mid + 1;
-        ant me return ans;
+STEP 1: DIN pe BS, Koko wala hi                    (mid = din)
+        low = 0,  high = max(bloomDay)             (max kyun: us din tak har phool khil chuka)
+        solve(mid) >= m   ->  chal gaya, aur KAM din try         (>= kyun: zyada bane to bhi chalega)
+        koi din na chale  ->  -1
 
-solve(mid): is din tak kitne guldaste bane         (int lautao, bool nahi. Sort NAHI)
-
-STEP 1: bouquetsCount = 0,  consecutiveCount = 0
-
-STEP 2: poore bloomDay pe loop
-        bloomDay[i] <= mid        ->  consecutiveCount++;                    (khil gaya)
-        warna                     ->  consecutiveCount = 0;                  (jod toota)
-        consecutiveCount == k     ->  bouquetsCount++;  consecutiveCount = 0;
-
-STEP 3: return bouquetsCount;
+STEP 2: solve(mid) = is din tak kitne guldaste bane              (GINTI lautao, bool nahi)
+        poore bloomDay pe loop, LAGAATAAR khile phool gino       (sort NAHI: phool paas-paas hone chahiye)
+            bloomDay[i] <= mid     ->  khil gaya, lagaataar++
+            warna                  ->  lagaataar = 0             (beech me khaali, jod toota)
+            lagaataar == k         ->  ek guldasta, lagaataar = 0       (ek phool ek hi guldaste me)
 ```
 
 <details><summary><b>CODE</b> (poora)</summary>
