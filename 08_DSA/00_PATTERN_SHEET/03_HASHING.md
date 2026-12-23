@@ -61,45 +61,7 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Isomorphic Strings (LC-205) -> Word Pattern (LC-290).**
 >
-> Dhaancha (tera hi code): DO map, dono taraf ka rishta pakka
-> ```
-> Isomorphic Strings (LC-205)
->     unordered_map<char, char> mp1;                 (s -> t)
->     unordered_map<char, char> mp2;                 (t -> s)
->     for (int i = 0; i < s.size(); i++) {
->         if ((mp1.count(s[i]) == 1 && mp1[s[i]] != t[i]) ||      (s[i] pehle se kisi AUR se juda)
->             (mp2.count(t[i]) == 1 && mp2[t[i]] != s[i]))        (t[i] pehle se kisi AUR se juda)
->             return false;
->         else {                                     (check ke BAAD dono me likho)
->             mp1[s[i]] = t[i];
->             mp2[t[i]] = s[i];
->         }
->     }
->     return true;
->
->
-> Word Pattern (LC-290)                              <- upar wala, bas t[i] ki jagah WORD
->     unordered_map<char, string> mp1;
->     unordered_map<string, char> mp2;
->     stringstream ss(s);
->     string word;
->     int i = 0;                                     (pattern ka index)
->     int j = 0;                                     (kitne word aaye)
->     while (ss >> word) {
->         if (i < pattern.size()) {                  (word zyada ho sakte, pattern ke bahar mat padho)
->             if ((mp1.count(pattern[i]) == 1 && mp1[pattern[i]] != word) ||
->                 (mp2.count(word) == 1 && mp2[word] != pattern[i]))
->                 return false;
->             else {
->                 mp1[pattern[i]] = word;
->                 mp2[word] = pattern[i];
->             }
->             i++;
->         }
->         j++;                                       (if ke BAHAR: har word gino)
->     }
->     return pattern.size() == j;                    (shabd aur character barabar?)
-> ```
+> DO map, dono taraf ka rishta pakka. **Pehle sawaal padh,** template neeche hai.
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Isomorphic Strings, LC-205):** pehle map me likh diya, phir check kiya
 >
@@ -197,39 +159,24 @@ Kyun:   s :  p  a  p  e  r
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH**
+> **▸ COPY + TEMPLATE** (Arpan, 6-Nov wala)
 >
 > ```
-> s :  f  o  o
-> t :  b  a  r
+> s = "foo",  t = "bar"               jawab false     o ek baar a se juda, phir r se
+>
+> mp1 = s -> t,   mp2 = t -> s        <- YAHAN FISLA THA (sirf mp1 rakha: "ab", "aa" pakda hi nahi)
+>
+> for (int i = 0; i < s.size(); i++)
+>     if ((mp1.count(s[i]) && mp1[s[i]] != t[i]) ||
+>         (mp2.count(t[i]) && mp2[t[i]] != s[i]))
+>                                     <- YAHAN FISLA THA (count() nahi dekha: khaali key ban gayi)
+>         return false;               index 2 pe: mp1[o] = a, par ab r
+>     else
+>         mp1[s[i]] = t[i];           <- YAHAN FISLA THA (check se PEHLE likha: purana a mit gaya)
+>         mp2[t[i]] = s[i];
+>
+> return true;
 > ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> false. o pehle a bana, ab r banna chahta.
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> i = 0   f aur b dono naye        -> joda f <-> b      jode: f-b
-> i = 1   o aur a dono naye        -> joda o <-> a      jode: f-b, o-a
-> i = 2   o phir aaya, neeche r    -> o pehle kiska tha?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. "character -> uska joda" kis DS me rakhoge? Sirf s ki taraf ka kaafi, ya t ki taraf ka bhi?
-> 2. Joda pehle jaanchoge ya pehle likhoge? i = 2 pe pehle `o -> r` likh diya, phir milaya, to?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **do map:** s -> t aur t -> s. "ab", "aa" pe sirf s -> t dekha to b -> a pe kuch nahi pakadta.
-> - **`count()` pehle:** seedha `mp1[x]` padha to khaali key ban jaati.
-> - **check pehle, save baad:** pehle `mp1[o] = r` likha to r se hi milega, clash chhup jaata.
-> - **(Arpan, 6-Nov)** "foo", "bar": f -> b, o -> a, phir o -> r = clash -> false.
->
-> </details>
 >
 > <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
@@ -258,6 +205,13 @@ bool isIsomorphic(string s, string t) {
     return true;                            // bina clash poora chala = isomorphic
 }
 ```
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal WORD PATTERN (LC-290) me. Yahi code copy kar, bas:
+> ```
+> t[i]       ki jagah  word              stringstream se ek ek
+> ant me     pattern.size() == j         j = kitne word aaye, if ke BAHAR gino
+> ```
 
 **Milte-julte (mann ho to):** LC-890 Find and Replace Pattern
 
@@ -316,30 +270,22 @@ upar ISOMORPHIC ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH**
+> **▸ COPY + TEMPLATE** = upar wala ISOMORPHIC hi copy kar, bas `t[i]` ki jagah word
 >
 > ```
-> pattern :  a    b    b    a
-> s       :  dog  cat  cat  dog
-> ```
+> pattern = "abba",  s = "dog cat cat dog"        jawab true      a = dog,  b = cat
 >
-> **▸ AANKH SE DEKH**
+> stringstream ss(s);
+> int i = 0,  j = 0;                  i = pattern ka index,  j = kitne word aaye
 >
-> ```
-> true. a = dog, b = cat, kahin joda nahi toota.
-> ```
+> while (ss >> word)
+>     if (i < pattern.size())
+>         wahi clash wala if / else, bas t[i] ki jagah word, s[i] ki jagah pattern[i]
+>         i++;
+>     j++;                            <- YAHAN FISLA THA (if ke ANDAR rakha: "fish" gina hi nahi)
 >
-> **▸ CODE KI TARAH CHAL**
->
+> return pattern.size() == j;
 > ```
-> word dog   pattern[0] = a   dono naye   -> joda a <-> dog     jode: a-dog
-> word cat   pattern[1] = b   dono naye   -> joda b <-> cat     jode: a-dog, b-cat
-> word cat   pattern[2] = b   b pehle cat ka, word bhi cat  -> theek
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. s se ek-ek word kaise nikaaloge? Aur pattern "abba" pe kaise chaloge, jisme space hi nahi?
-> 2. s me ek word aur hota ("dog cat cat dog fish"): wo kaise gina jaaye, aur ant me kis-kis ko milaoge?
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -906,40 +852,24 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** k = 3
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> nums :  1   2   3   4   5
+> nums :  1  2  3  4  5,   k = 3      jawab 4         1 + 2,  1 + 5,  2 + 4,  4 + 5
+>
+> mp khaali                           <- YAHAN FISLA THA (mp[0] = 1 bhara: wo subarray wala hai)
+> long long count = 0;                <- YAHAN FISLA THA (int rakha)
+>
+> for (auto &it : nums)
+>     int rem = (it % k + k) % k;     <- YAHAN FISLA THA (+ k chhoda: minus number, -1 % 3 = -1)
+>     count += mp[(k - rem) % k];     <- YAHAN FISLA THA (bahar wala % k chhoda: rem 0 ka saathi 0)
+>                                     5 aaya: rem 2, saathi rem 1  ->  1 aur 4, do jodi
+>     mp[rem]++;
+>
+> return count;
 > ```
 >
-> **▸ AANKH SE DEKH**
->
-> ```
-> 4 jodi: 1 + 2, 1 + 5, 2 + 4, 4 + 5.
-> ```
->
-> **MATHS (pattern nahi, pehle se pata):** C++ me `-1 % 3 = -1`. Fix: `(x % k + k) % k`.
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> i = 0   aaya 1   bacha 1   partner ka bacha 2 chahiye   peeche? koi nahi
-> i = 1   aaya 2   bacha 2   partner ka bacha 1 -> peeche 1 tha -> count 1
-> i = 2   aaya 3   bacha 0   partner ka bacha?  3 - 0 = 3, par bacha 3 hota hi nahi
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. "bacha" aur "wo kitni baar aaya" kis DS me? i = 4 pe 5 ke do partner (1 aur 4) ek saath kaise gine?
-> 2. Bacha 0 ka partner kahan? Ek hi formula se 1 ka partner 2 aur 3 ka 0 kaise niklega?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **map {bacha -> kitne aaye}:** `count += mp[(k - rem) % k]`, phir `mp[rem]++`.
-> - **`(k - rem) % k`:** rem 0 ka partner bhi 0.
-> - **`long long count`**, aur `mp[0]` pehle se mat bharo (wo subarray sum wala hai).
-> - **(Arpan, 31-Aug)** "1 % 3 = 1 ... 3 - 1 = 2, kya map me 2 hai".
->
-> </details>
+> **(Arpan, 31-Aug)** "1 % 3 = 1 ... 3 - 1 = 2, kya map me 2 hai".
 >
 > <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
@@ -1012,29 +942,7 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 #### ── AKELA SAWAAL (koi parivaar nahi): LONGEST CONSECUTIVE, sirf chain ke SHURU se gino ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Longest Consecutive Sequence (LC-128)
-> int ans = INT_MIN;
-> unordered_set<int> st;
-> for (auto &it : nums)
->     st.insert(it);
-> for (int num : st) {                               (SET pe ghoomo, nums pe nahi)
->     if (!st.count(num - 1)) {                      (sirf chain ka SHURU)
->         int currNum = num;
->         int count = 1;                             (SHURU wala khud chain me; har SHURU pe naye sire se)
->         while (st.count(currNum + 1)) {
->             currNum++;
->             count++;
->         }
->         ans = max(ans, count);                     (while ke BAAD)
->     }
-> }
-> return ans == INT_MIN ? 0 : ans;                   (khaali array pe 0)
-> ```
->
-> `count = 1` kyun: 100 akela hai, while ek baar bhi nahi chala, phir bhi uski chain 1 lambi hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.** Yaad aa gaya to badhiya; nahi to sawaal ke neeche template dekh le.
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Longest Consecutive Sequence, LC-128):** har number se chain gini thi, O(n^2)
 >
@@ -1097,39 +1005,27 @@ Kyun:   0, 1, 2 = chain 3. dohra 1 chain lambi nahi karta.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH**
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> nums :  100   4   200   1   3   2
+> nums :  100  4  200  1  3  2        jawab 4         1, 2, 3, 4
+>
+> int ans = INT_MIN;
+> saare nums ek set st me
+>
+> for (int num : st)                  <- YAHAN FISLA THA (nums pe ghooma: dohre number se dobara gina)
+>     if (!st.count(num - 1))         <- YAHAN FISLA THA (har number se gina, O(n^2))
+>         int currNum = num;
+>         int count = 1;              <- YAHAN FISLA THA (11-Jun: har SHURU pe wapas 1 nahi kiya)
+>         while (st.count(currNum + 1))
+>             currNum++;
+>             count++;                1 se shuru: 0 set me nahi.  2, 3, 4 mile, count 4
+>         ans = max(ans, count);
+>
+> return ans == INT_MIN ? 0 : ans;    khaali array pe 0
 > ```
 >
-> **▸ AANKH SE DEKH**
->
-> ```
-> 4. Chain 1, 2, 3, 4. (100, 200 akele.)
-> ```
->
-> **▸ CODE KI TARAH CHAL** (har number se aage gin)
->
-> ```
-> 100   101 hai? nahi            -> chain 1
-> 4     5 hai? nahi              -> chain 1   (4 to 1, 2, 3, 4 ka aakhri tha)
-> 200   201 hai? nahi            -> chain 1
-> 1     2 hai, 3 hai, 4 hai      -> chain 4
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Kaise pata chale ki number chain ka SHURU hai, beech ka nahi? (1 aur 4 me kya alag?)
-> 2. "Hai ya nahi" kis DS se turant dekhoge? Aur ghoomoge nums pe ya us DS pe?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **set:** O(1) "hai?", duplicate apne aap hat jaate.
-> - **START tabhi jab `num - 1` set me NAHI.** (Arpan, 11-Jun: "if (num-1) set mei nahi to ye start")
-> - **set pe ghoomo, nums pe nahi:** warna dohraaya 1 dobara START.
-> - har START pe `count = 1` naye sire se (11-Jun bug: count reset nahi kiya tha). Khaali array -> 0.
->
-> </details>
+> **(Arpan, 11-Jun)** "if (num-1) set mei nahi to ye start".
 >
 > <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
