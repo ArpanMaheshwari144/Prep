@@ -114,7 +114,7 @@
 > solve(index)  = solve(0)   wapas 2 pe laut gaye            [2,2,3] [2,3,2] [3,2,2]   dohrav
 > ```
 >
-> **`index` ka kaam bas itna (Arpan, 23-Dec):** "is call ka loop kahan se shuru hua". Hilta sirf `i` hai. Phir bhi rakhte hain, kyunki Subsets II / Comb Sum II (`i != index`) aur Palindrome (`substr(index, ...)`) me shuruaat yaad chahiye.
+> **`index` ka kaam bas itna (Arpan, 23-Dec):** "is call ka loop kahan se shuru hua". EK call ke andar hilta sirf `i` hai; `index` NAYI call me badalta (`solve(i + 1)` bheja to wahan index = i + 1). Phir bhi rakhte hain, kyunki Subsets II / Comb Sum II (`i != index`) aur Palindrome (`substr(index, ...)`) me shuruaat yaad chahiye.
 >
 > Ek line: **kram matter -> loop `0` se, nahi to `index` se. Dobara le sakte -> `i`, nahi to `i + 1`. Loop kisi aur cheez pe -> `index + 1`.**
 
