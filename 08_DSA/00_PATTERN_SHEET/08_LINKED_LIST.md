@@ -679,13 +679,6 @@ upar DETECT CYCLE ka bhai.
 > - **darwaza:** sirf slow wapas head pe, fast milan pe; dono 1-1 teer. Milan se darwaza aur head se darwaza ki distance BARABAR, jahan mile wahi darwaza.
 >
 > </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> loop ke baad `if (slow != fast) return NULL` (1 node pe galat head)
->
-> </details>
-
 **CODE**
 ```cpp
 ListNode *detectCycle(ListNode *head) {
