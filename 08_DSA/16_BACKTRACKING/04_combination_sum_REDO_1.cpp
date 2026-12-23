@@ -65,19 +65,14 @@ void check(vector<int> cand, int target, vector<vector<int>> expected)
     if (got == expected)
     {
         passed++;
-        cout << "PASS  test " << total << "
-";
+        cout << "PASS  test " << total << "\n";
     }
     else
     {
-        cout << "FAIL  test " << total << "
-  candidates: ";
+        cout << "FAIL  test " << total << "\n  candidates: ";
         for (int v : in)
             cout << v << " ";
-        cout << "  target: " << target << "
-  got:      " << likho(got) << "
-  expected: " << likho(expected) << "
-";
+        cout << "  target: " << target << "\n  got:      " << likho(got) << "\n  expected: " << likho(expected) << "\n";
     }
 }
 
@@ -94,9 +89,7 @@ int main()
     check({8, 7, 4, 3}, 11, {{3, 4, 4}, {3, 8}, {4, 7}});
     check({2, 3, 4, 5}, 10, {{2, 2, 2, 2, 2}, {2, 2, 2, 4}, {2, 2, 3, 3}, {2, 3, 5}, {2, 4, 4}, {3, 3, 4}, {5, 5}});
     check({40, 2, 20}, 40, {{2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}, {2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 20}, {20, 20}, {40}});
-    cout << "
-"
-         << passed << "/" << total << " PASS
-";
+    cout << "\n"
+         << passed << "/" << total << " PASS\n";
     return 0;
 }
