@@ -64,4 +64,18 @@ notify();      // galat thread jag sakta hai, phir sab so jaate hain
 notifyAll();   // sab jaago, jiski shart poori ho wahi kaam kare
 ```
 
+Chala ke dekha (23-Dec): Ravi ko locker chahiye, Arpan ko bench. Bench khaali hui.
+
+```
+notify:
+  Ravi jaga: locker khaali nahi, phir so gaya
+  Arpan: WAITING                                  bench khaali, phir bhi so raha
+notifyAll:
+  Ravi jaga: locker khaali nahi, phir so gaya
+  Arpan jaga: bench khaali, baith gaya            sahi banda bhi jaaga
+```
+
+**Arpan ki misaal (23-Dec):** ghar me function hai, ek kamre me 25 log so rahe hain. Ramu kaka ko pata nahi kisse jagana hai, to
+bolte hain "chalo bhai, sab uth jao". Sab uthe. Jiska kaam hai wo lag gaya, jiska nahi wo dekh ke dobara so gaya.
+
 Asli code me ye sab haath se likhte hi nahi, seedha `BlockingQueue` lete hain (file 12), wo andar se sambhal leta hai.
