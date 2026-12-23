@@ -2189,6 +2189,8 @@ upar DAILY TEMPERATURES ka bhai.
 > daam = 80  60  70  60  75          ek-ek din aata hai, poora array haath me nahi
 > span =  1   1   2   1   4
 >
+> stack<pair<int, int>> st;          next() ke BAHAR, warna har din khaali milega
+>
 > next(price):                       har din ek baar chalta
 >
 > int span = 1;                      <- YAHAN FISLA THA (0 rakha, aaj ka din khud bhi gino)

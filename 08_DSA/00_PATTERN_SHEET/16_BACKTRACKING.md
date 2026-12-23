@@ -653,7 +653,8 @@ upar COMBINATIONS ka bhai.
 >         i hi bheja, isliye phir 2: [2,2], 3 bacha
 >
 >     temp.pop_back();               Subsets wala hi
->         [2,2] pe i++ se 3 daala: [2,2,3], 0 bacha, likha
+>         teesra 2 bhi try hua, minus me gaya, wapas [2,2]
+>         i++ se 3 daala: [2,2,3], 0 bacha, likha
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
@@ -1423,6 +1424,14 @@ upar SUBSETS (for loop wala form) ka bhai.
 >             sab nikla: [ ],  index 0, i wahin 0 pe mila
 >             i++ se 1: "aa", length 1 - 0 + 1 = 2: [aa]
 >             solve(i + 1) = solve(2), "b" daala: [aa, b], likha
+>
+>
+> isPalindrome(s, l, r):
+>
+> while (l <= r)
+>     if (s[l] != s[r]) return false;
+>     l++;  r--;
+> return true;
 > ```
 
 > [!NOTE]
@@ -1602,7 +1611,7 @@ Kyun:   ek hi cell "a", word bhi "a".
 > S  F  C  S
 > A  D  E  E
 >
-> vis = m x n, saare false
+> m = row, n = col,  vis = m x n, saare false
 > pehli call: index 0, cell (0,0) ka A
 >
 > solve(board, word, index, i, j, m, n, vis):
@@ -2000,6 +2009,7 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 > if (digits.size() == 0) return {};         <- YAHAN FISLA THA ([""] aa gaya tha)
 >
 > mp['2'] = "abc", mp['3'] = "def" ...       key character '2', number 2 nahi
+>     chaar akshar wale do:  '7' = "pqrs",  '9' = "wxyz"
 > ans, temp function ke ANDAR                <- YAHAN FISLA THA (ans global tha)
 >
 > pehli call: solve(0, temp, mp, ans, digits)

@@ -2278,84 +2278,33 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 >
 > **MIK ki video wala board yaad kar** ([Minimum Window Substring, codestorywithMIK](https://www.youtube.com/watch?v=3Bp3OVD1EGc)): upar `s` ki patti, uspe `i` aur `j` ke teer, side me `t = "ABC" <- CountRequired` circle me, kone me MAP ki table jo har kadam pe badalti. "j safar pe nikla", "i rescue pe aaya", "j bhaiya, bacha-khucha dhoondh ke lao".
 >
-> **▸ COPY + TEMPLATE** (patti copy pe bana, phir har STEP ke neeche wala i, j chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** (CHHOTI wali)
 >
 > ```
-> s:  0 1 2 3 4 5 6 7 8 9 10 11 12
->     A D O B E C O D E B A  N  C          t = "ABC"
+> s = A D O B E C O D E B A N C,  t = "ABC"          jawab "BANC"
 >
-> "BANC"   ("ADOBEC" me bhi teeno, par length 6)
+> mp    = kaun character abhi kitna CHAHIYE
+> count = kul kitne baaki
 >
-> Patti ke neeche do cheezein bana (MIK jaisi):
->   1. kone me MAP ki table: t ke har character ki ginti
->   2. side me circle: CountRequired = ?  (t me kitne character chahiye)
+> for (auto &it : t) mp[it]++;
+> int i = 0,  j = 0,  count = t.size(),  minLen = INT_MAX,  index = 0
 >
-> mp    = MAP ki table                     har character abhi kitna CHAHIYE
-> count = circle (CountRequired)           kul kitne baaki
+> while (j < s.size())
+>     if (mp[s[j]] > 0) count--;     ye chahiye tha, mil gaya
+>     mp[s[j]]--;                    <- YAHAN FISLA THA (if ke andar rakha)
+>         if ke BAHAR: D, O jaise faltu minus me rahenge, nikalte waqt "chahiye" nahi banenge
 >
+>     while (count == 0)             sab mil gaye, ab chhoti karo
+>         int len = j - i + 1;
+>         if (len < minLen) { minLen = len; index = i; }
 >
-> STEP 1: shuru
+>         mp[s[i]]++;                aaya tha to --, gaya to ++
+>         if (mp[s[i]] > 0) count++; ye to chahiye tha, while rukega
+>         i++;
 >
->     t pe loop             ->  mp[it]++;          A: 1,  B: 1,  C: 1
+>     j++;
 >
->     i = 0,  j = 0
->     count = t.size()                             3
->     minLen = INT_MAX                             sabse chhoti window ki length
->     index = 0                                    aur uska start (substr sirf ANT me ek baar)
->
->
-> STEP 2: j ko safar pe bhej, jab tak j < s.size().  Har character pe do kaam
->
->     (a) "kya ye CHAHIYE?"  map me > 0 hai?
->
->         mp[s[j]] > 0      ->  count--;           haan to circle ghata
->
->     (b) mp[s[j]]--;                              if ke BAHAR     <- YAHAN FISLA THA (andar rakha)
->
->         j = 0 (A)    A 1 > 0, haan     A: 1 se 0      count = 2      chahiye: B, C
->         j = 1 (D)    D 0, nahi         D: 0 se -1     count 2 hi     D ki nayi row
->         j = 2 (O)    O 0, nahi         O: 0 se -1     count 2 hi     O ki nayi row
->         j = 3 (B)    B 1 > 0, haan     B: 1 se 0      count = 1      chahiye: C
->         j = 4 (E)    E 0, nahi         E: 0 se -1     count 1 hi
->         j = 5 (C)    C 1 > 0, haan     C: 1 se 0      count = 0      kuch nahi chahiye, RUK
->
->                      if ke BAHAR kyun: D, O minus me rahenge,
->                      isliye nikalte waqt kabhi "chahiye" nahi bante
->
->
-> STEP 3: while (count == 0)                       i ko rescue pe bhej (window chhoti karo)
->
->     len = j - i + 1
->     len < minLen          ->  minLen = len;      PEHLE length likh, phir nikaalo
->                               index = i;
->
->     mp[s[i]]++;                                  aaya tha to --, gaya to ++ (MIRROR)
->     mp[s[i]] > 0          ->  count++;           "ye to chahiye tha!", while rukega
->     i++;
->
->         j = 5    i = 0   "ADOBEC"    6     minLen 6, index 0     A: 0 se 1, count 1, ruko
->
->     j ko phir bhej ("jo chhoota, dhoondh ke la"), j = 10 pe A mila, count = 0
->
->         j = 10   i = 1   length 10         chhoti nahi           D: -2 se -1, chalo aage
->                  i = 2, 3, 4   9, 8, 7     chhoti nahi           O, B, E gaye, count 0 hi
->                  i = 5   length 6          6 < 6 nahi            C: 0 se 1, count 1, ruko
->
->     j ko phir bhej, j = 12 pe C mila, count = 0
->
->         j = 12   i = 6   "ODEBANC"   7     chhoti nahi           O: -1 se 0
->                  i = 7   "DEBANC"    6     6 < 6 nahi            D: -1 se 0
->                  i = 8   "EBANC"     5     minLen 5, index 8     E: -1 se 0
->                  i = 9   "BANC"      4     minLen 4, index 9     B: 0 se 1, count 1, ruko
->
->
-> STEP 4: while ke BAAD  j++;
->
->
-> STEP 5: return minLen == INT_MAX ? "" : s.substr(index, minLen);
->
->         s.substr(9, 4) = "BANC"                  substr ko start + LENGTH chahiye
->         s = "a", t = "aa"                        koi window bani hi nahi  ->  ""
+> return minLen == INT_MAX ? "" : s.substr(index, minLen);       start aur LENGTH
 > ```
 >
 > - **start index yaad rakho, substr sirf ANT me ek baar** (MIK: beech me baar-baar substr = slow).
@@ -2467,9 +2416,9 @@ string minWindow(string s, string t) {
 > ```
 > sawaal       kitne substring jinme a, b, c teeno
 > kyun wahi    t = "abc". Teeno mile ya nahi, wahi mp aur count batate
-> badla 1      while (count == 0) ke andar record NAHI
-> badla 2      while ke BAAD:  ans += i;              (i se pehle ke saare shuru = sahi)
-> badla 3      return ans;                            (ans = 0 se shuru, GINTI hai)
+> bas          while (count == 0) ke andar record NAHI
+>              while ke BAAD:  ans += i;              (i se pehle ke saare shuru = sahi)
+>              return ans;                            (ans = 0 se shuru, GINTI hai)
 > ```
 
 **Milte-julte (mann ho to):** LC-1234 Replace the Substring for Balanced String
@@ -2628,22 +2577,18 @@ upar MIN WINDOW ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala MIN WINDOW (LC-76) hi copy kar, t = "abc", bas teen jagah badla
+> **▸ COPY + TEMPLATE** = upar wala MIN WINDOW (LC-76) hi copy kar, bas t = "abc" pakka, aur length ki jagah ginti
 >
 > ```
-> index:  0  1  2  3  4
-> s    :  a  a  a  c  b                    3  ->  "aaacb" (0-4), "aacb" (1-4), "acb" (2-4)
+> s = a a a c b                      jawab 3
 >
-> badla 1:   ans = 0                       length nahi, GINTI chahiye.  minLen, index hata do
+> return minWindow(s, "abc");        upar wala function hi call kar
 >
-> badla 2:   while (count == 0) ke andar   length record NAHI, bas nikaalo
+> usme se minLen aur index hata do (length likhne wala if bhi),  int ans = 0 lo
 >
-> badla 3:   while ke BAAD                 <- YAHAN FISLA THA (while ke ANDAR likhna chaha)
->
->            ans += i;                     j - i + 1 NAHI     <- YAHAN FISLA THA (product < k wala)
->
->         j = 4 (b)     teeno mile.  0, 1, 2 nikle, "cb" pe ruke, i = 3
->                       ans = 3, yaani shuru 0, 1, 2 = i se pehle ke saare
+> while (count == 0) ke BAAD:
+>     ans += i;                      <- YAHAN FISLA THA (while ke andar likha, aur j - i + 1 likha)
+>         i se pehle ke saare shuru theek the
 >
 > return ans;
 > ```
@@ -2794,52 +2739,28 @@ upar MIN WINDOW se milta-julta (dono me p ke character ginne hain), par iski apn
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (s copy pe likh, phir har STEP ke neeche wala i, j chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** = MAX SUM OF K jaisa (size pakka), bas sum ki jagah map
 >
 > ```
-> index :  0  1  2  3  4  5  6  7  8  9        p = "abc"
-> s     :  c  b  a  e  b  a  b  a  c  d        [0, 6]  ->  "cba" (index 0-2) aur "bac" (index 6-8)
+> s = c b a e b a b a c d,  p = "abc"           jawab [0, 6]
 >
-> mp1 = p ki ginti                         a 1, b 1, c 1.  Sirf EK baar
-> mp2 = window ki ginti                    aaya +1, gaya -1
+> mp1 = p ki ginti, sirf EK baar
+> for (int i = 0; i < p.size(); i++) mp1[p[i] - 'a'] += 1;
 >
+> while (j < s.size())
+>     mp2[s[j] - 'a'] += 1;          mp2 = window ki ginti
 >
-> STEP 1: shuru
+>     if (j - i + 1 == p.size())
+>         if (mp1 == mp2) ans.push_back(i);
+>                                    <- YAHAN FISLA THA (har window pe substr banaya, TLE)
+>         mp2[s[i] - 'a']--;
+>         if (mp2[s[i] - 'a'] == 0) mp2.erase(s[i] - 'a');
+>                                    <- YAHAN FISLA THA (erase nahi kiya, mp1 == mp2 kabhi sach nahi)
+>         i++;
 >
->     i = 0,  j = 0
+>     j++;
 >
->     p pe loop         ->  mp1[p[i] - 'a'] += 1;
->                                          key mp2 jaisi hi (- 'a' dono me), warna kabhi barabar nahi
->
->
-> STEP 2: j aage, jab tak j < s.size().  Pehle ANDAR lo
->
->     mp2[s[j] - 'a'] += 1;
->         j = 0, 1 (c b)                   window abhi chhoti
->         j = 2 (a)                        window "cba", length 3, poori
->
->
-> STEP 3: if (j - i + 1 == p.size())       window POORI
->                                          if kyun: size FIX, ek aaya ek gaya
->
->     mp1 == mp2        ->  ans.push_back(i);
->                                          substr bana ke check NAHI     <- YAHAN FISLA THA (TLE)
->
->     mp2[s[i] - 'a']--;                   left wala gaya, mila ho ya na mila ho
->
->     0 hua to  mp2.erase(s[i] - 'a');     <- YAHAN FISLA THA (erase nahi kiya)
->                                          0 wali key padi rahi to mp1 == mp2 kabhi sach nahi
->     i++;
->
->         j = 2   i = 0   "cba"   a 1, b 1, c 1    MILI, 0 likh     c nikla, 0, erase     i = 1
->         j = 3   i = 1   "bae"   a 1, b 1, e 1    nahi             b nikla, 0, erase     i = 2
->         ...
->         j = 8   i = 6   "bac"   a 1, b 1, c 1    MILI, 6 likh     b nikla, 0, erase     i = 7
->
->     j++;                                 if ke BAHAR, har baar
->
->
-> STEP 4: return ans;                      [0, 6]
+> return ans;
 > ```
 
 > [!NOTE]
@@ -2887,9 +2808,9 @@ vector<int> findAnagrams(string s, string p) {
 > ```
 > sawaal       s2 me s1 ka koi bhi anagram lagaatar maujood hai? true / false
 > kyun wahi    wahi do ginti, wahi FIX window
-> badla 1      ans.push_back(i)  ki jagah  return true;
+> bas          ans.push_back(i)  ki jagah  return true;
 >              loop khatam, kahin nahi mila  ->  return false;
-> badla 2      DHYAAN: naam ulte. s1 = CHHOTA (upar ka p), s2 = BADA (upar ka s)
+>              DHYAAN: naam ulte. s1 = CHHOTA (upar ka p), s2 = BADA (upar ka s)
 > ```
 
 **Milte-julte (mann ho to):** LC-30 Substring with Concatenation of All Words
@@ -3025,31 +2946,17 @@ upar FIND ALL ANAGRAMS ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala FIND ALL ANAGRAMS (LC-438) hi copy kar, bas do jagah badla
+> **▸ COPY + TEMPLATE** = upar wala FIND ALL ANAGRAMS (LC-438) hi copy kar, bas push ki jagah return true
 >
 > ```
-> index :  0  1  2  3  4  5  6  7          s1 = "ab"
-> s2    :  e  i  d  b  a  o  o  o          true  ->  "ba" (s2 ke index 3-4)
+> s1 = "ab",  s2 = e i d b a o o o              jawab true
 >
-> badla 1: naam                            <- YAHAN FISLA THA (window s1 pe chalayi)
+> s1 = CHHOTA, mp1 isi ki ginti
+> s2 = BADA, window isi pe           <- YAHAN FISLA THA (window s1 pe chala di)
 >
->     s1 = CHHOTA (438 ka p)               mp1 me iski ginti, EK baar:  a 1, b 1
->     s2 = BADA   (438 ka s)               window isi pe, size = s1 ki length = 2
+> if (mp1 == mp2) return true;       <- YAHAN FISLA THA (ek character milaya, poori ginti milani hai)
 >
->
-> STEP 3: if (j - i + 1 == s1.size())
->
-> badla 2: push ki jagah return
->
->     mp1 == mp2        ->  return true;   POORI ginti     <- YAHAN FISLA THA (EK character milaya)
->
->         j = 1   i = 0   "ei"   nahi      e nikla, 0, erase     i = 1
->         j = 2   i = 1   "id"   nahi      i nikla, 0, erase     i = 2
->         j = 3   i = 2   "db"   nahi      d nikla, 0, erase     i = 3
->         j = 4   i = 3   "ba"   MILI      return true, aage chalna zaroori nahi
->
->
-> STEP 4: loop khatam, kahin nahi mili   ->   return false;
+> loop khatam:  return false;
 > ```
 
 > [!NOTE]
@@ -3279,54 +3186,30 @@ ans = [3, 3, 5, 5, 6, 7]
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (nums copy pe likh, phir har kaam ke neeche wala i chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> index :  0   1   2   3   4   5   6   7   k = 3
-> nums  :  1   3  -1  -3   5   3   6   7   [3, 3, 5, 5, 6, 7]
+> nums = 1 3 -1 -3 5 3 6 7,  k = 3              jawab 3 3 5 5 6 7
 >
-> dq = deque                               dono taraf se nikaal sake
->     isme INDEX, value nahi               <- YAHAN FISLA THA (value rakhi)
->     sirf wo jo aage max ban sakte
->     front = sabse bada, sabse purana.  back = naya
+> deque<int> dq;                     <- YAHAN FISLA THA (value rakhi, INDEX rakhna hai)
+>     front = sabse bada,  back = naya
 >
+> for (int i = 0; i < nums.size(); i++)         <- YAHAN FISLA THA (chaaro kaam ka order ulta)
 >
-> i = 0 se aakhri index tak loop
-> har i pe chaar kaam, ISI ORDER me        <- YAHAN FISLA THA (order ulta)
+>     if (!dq.empty() && dq.front() == i - k) dq.pop_front();
+>                                    <- YAHAN FISLA THA (dq.size() == i - k, aur pop_back likha)
+>         window se bahar wala, AAGE se
 >
->     chaaro kaam i = 4 (5) pe chala.  tab tak dq = [1 2 3]
+>     while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();
+>         chhote bekaar, PEECHE se. Naye ke rehte kabhi max nahi banenge
 >
+>     dq.push_back(i);
 >
-> STEP 1: window se BAHAR wala hatao, FRONT se
+>     if (i >= k - 1) ans.push_back(nums[dq.front()]);
+>                                    <- YAHAN FISLA THA (k + 1 likha, aur ek baar har i pe)
+>         pehli window i = k - 1 pe poori hoti
 >
->     if (!dq.empty() && dq.front() == i - k)     ->  dq.pop_front();
->                                          <- YAHAN FISLA THA (dq.size() == i - k, pop_back)
->
->         i = 4         front 1 == 4 - 3 haan, bahar gaya          dq = [2 3]
->
->         INDEX kyun, i = 4 pe dekh: value rakhi hoti to front = 3.  3 == 1?  nahi
->         3 bahar hi nahi jaata, jabki wo window (index 2..4) me hai hi nahi
->
->
-> STEP 2: peeche ke chhote BEKAAR, BACK se hatao
->
->     while (!dq.empty() && nums[dq.back()] <= nums[i])     ->  dq.pop_back();
->
->         i = 4         -3 <= 5 pop, -1 <= 5 pop                   dq = []
->                       5 ke rehte ye dono kabhi max nahi banenge
->
->
-> STEP 3: dq.push_back(i);                 INDEX daalo             dq = [4]
->
->
-> STEP 4: if (i >= k - 1)     ->  ans.push_back(nums[dq.front()]);
->                                          <- YAHAN FISLA THA (k + 1 likha, aur ek baar har i pe)
->
->         i = 4         front 4, ans me nums[4] = 5
->         k - 1 = 2 kyun: pehli window index 0..2, i = 2 pe poori hui
->
->
-> STEP 5: return ans;
+> return ans;
 > ```
 
 > [!NOTE]

@@ -296,7 +296,7 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 > ```
 > 0 ----- 1
 >  \     /
->     2              source = 0, destination = 2
+>     2              source = 0, destination = 2        jawab true
 >
 > for (auto &it : edges)  { u = it[0], v = it[1] }
 >     adj[u].push_back(v);
@@ -489,7 +489,7 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 > ```
 > 1  1  0
 > 1  0  0
-> 0  0  1            jawab 2
+> 0  0  1            jawab 2        m = row, n = col
 >
 > DFS(grid, i, j, m, n):
 >
@@ -871,7 +871,9 @@ DRY-RUN (triangle 0-1-2):
 > ```
 > 0 ----- 1
 > |       |
-> 3 ----- 2          graph[i] = i ke padosi, adj banana hi nahi
+> 3 ----- 2          jawab true
+>
+> graph[i] = i ke padosi, adj banana hi nahi.  m = graph.size()
 >
 > color = saare -1                   -1 = abhi rang nahi
 >
@@ -1066,7 +1068,7 @@ upar ISLANDS ka bhai.
 > ```
 > 1  1  0
 > 1  0  0
-> 0  0  1            jawab 3
+> 0  0  1            jawab 3        m = row, n = col
 >
 > DFS(grid, i, j, m, n):
 >
@@ -1755,6 +1757,8 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 > 2  1  1
 > 1  1  0
 > 0  1  1            2 = sada, 1 = taaza        jawab 4
+>
+> m = row, n = col,  dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}}
 >
 > har cell pe:
 >     if (grid[i][j] == 2) q.push({i, j});
@@ -3701,6 +3705,12 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 >         unite(0, 1): dono rank 0, 1 ko 0 ke neeche, rnk[0] = 1
 >         unite(1, 2): 1 ka leader 0. 2 ka rank chhota, 2 bhi 0 ke neeche
 >         unite(3, 4): 4 ko 3 ke neeche
+>
+>
+> countComponents(n, edges):
+>
+> DSU dsu(n);
+> for (auto &e : edges) dsu.unite(e[0], e[1]);
 >
 > har i pe:
 >     if (dsu.find(i) == i) count++;
