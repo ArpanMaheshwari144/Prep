@@ -1061,35 +1061,39 @@ upar ISLANDS ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala ISLANDS hi copy kar, bas teen jagah badla (AREA = us tukde me kitne cell)
+> **▸ COPY + TEMPLATE** = upar wala ISLANDS hi copy kar, bas DFS ab ginti lautata hai
 >
 > ```
->           j=0 j=1 j=2          1 = zameen, 0 = paani (yahan number 1 / 0 hai, '1' nahi)
->   i=0  [   1   1   0  ]
->   i=1  [   1   0   0  ]        {(0,0), (0,1), (1,0)} = 3 cell
->   i=2  [   0   0   1  ]        (2,2) = 1 cell            ->  sabse bada 3
+> 1  1  0
+> 1  0  0
+> 0  0  1            jawab 3
+>
+> DFS(grid, i, j, m, n):
+>
+> if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == 0) return 0;
+>                    <- YAHAN FISLA THA (grid[i][j] == 0 pehle likha, bahar baad me)
+>
+> grid[i][j] = 0;
+>
+> int neeche = DFS(grid, i + 1, j, m, n);
+> int upar   = DFS(grid, i - 1, j, m, n);
+> int right  = DFS(grid, i, j + 1, m, n);
+> int left   = DFS(grid, i, j - 1, m, n);
+>
+> return 1 + left + right + upar + neeche;
+>     (0,0): khud 1, right (0,1) se 1, neeche (1,0) se 1 = 3
 >
 >
-> DFS base:    grid ke bahar  ||  grid[i][j] == 0   ->  return 0;
->         DFS(-1, 0)        bahar                0 kyun: bahar ya paani ka area 0
->                                                bahar PEHLE, grid baad     <- YAHAN FISLA THA
+> maxAreaOfIsland:
 >
+> int ans = 0;       <- YAHAN FISLA THA (INT_MIN rakha tha, island na ho to 0 chahiye)
 >
-> DFS ant:     return 1 + left + right + upar + neeche;
->         DFS(1, 0)         1 + 0 + 0 + 0 + 0 = 1      1 kyun: ye cell khud bhi zameen
->                                                      chaaron taraf paani / boundary / duba hua
->         DFS(0, 0)         1 + 0 + 1 + 0 + 1 = 3      right (0,1) se 1, neeche (1,0) se 1
+> har cell (i, j) pe:
+>     if (grid[i][j] == 1)
+>         ans = max(ans, DFS(grid, i, j, m, n));
+>             (0,0) se 3,  (2,2) se 1,  ans 3
 >
->
-> STEP 1: ans = 0                                island hi nahi to 0
->                                                INT_MIN nahi: area kabhi minus nahi hota
->                                                <- YAHAN FISLA THA
->         grid[i][j] == 1   ->  ans = max(ans, DFS(i, j));      (Islands me count++ tha)
->         (0,0)             max(0, 3) = 3
->         (2,2)             max(3, 1) = 3        chhota island, ans wahi
->
->
-> STEP 2: return ans;                            3
+> return ans;
 > ```
 
 > [!NOTE]
@@ -1745,62 +1749,41 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (grid copy pe likh, phir har STEP ke neeche wala minute chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
->           j=0 j=1 j=2          0 = khaali, 1 = taaza, 2 = sada
->   i=0  [   2   1   1  ]        har minute sada santra upar / neeche / left / right
->   i=1  [   1   1   0  ]        ke taaze sada deta
->   i=2  [   0   1   1  ]
+> 2  1  1
+> 1  1  0
+> 0  1  1            2 = sada, 1 = taaza        jawab 4
 >
-> min 1: (0,1), (1,0)   min 2: (0,2), (1,1)   min 3: (2,1)   min 4: (2,2)   ->  4
+> har cell pe:
+>     if (grid[i][j] == 2) q.push({i, j});
+>                                    <- YAHAN FISLA THA (taaze 1 daal diye the)
+>         2 sirf row 0, col 0 pe hai, queue me wahi gaya: (0,0)
 >
+> int mins = 0;
+> while (!q.empty())
+>     int sz = q.size();             andar push hoga, isliye size pehle pakdo
 >
-> STEP 1: q = queue {row, col},  m = row,  n = col
+>     while (sz--)                   <- YAHAN FISLA THA (ye loop hi nahi tha)
+>         row, col = q.front();  q.pop();
+>         for (auto &it : dirs)
+>             nR = it[0] + row,  nC = it[1] + col
+>             if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1)
+>                 grid[nR][nC] = 2;  <- YAHAN FISLA THA (push ke saath 2 nahi kiya)
+>                 q.push({nR, nC});
+>                     (0,0) nikla: (0,1) aur (1,0) sade
+>                     ab ye dono (1,1) ke padosi, par ek ne 2 kar diya, doosra chhodega
 >
->     poore grid pe loop
->     grid[i][j] == 2       ->  q.push({i, j});
->         (0,0)             sada                 queue [(0,0)]
->                                                SAARE sade ek saath pehle hi, sadna wahin se failta
->                                                <- YAHAN FISLA THA (taaze 1 daal diye the)
+>     mins++;                        <- YAHAN FISLA THA (while (sz--) ke andar likha tha)
+>         ek round = ek minute
 >
+> har cell pe:
+>     if (grid[i][j] == 1) return -1;        koi taaza bach gaya
 >
-> STEP 2: dirs = 4 padosi,  mins = 0
->
->     jab tak q khaali nahi
->
->     sz = q.size();                             andar wale loop se PEHLE pakdo, push se size badalta
->
->     sz baar, while (sz--)                      sirf is minute wale sade
->                                                <- YAHAN FISLA THA (ye loop hi nahi tha)
->
->         row, col padho, PHIR pop
->         4 padosi:  nR = it[0] + row,  nC = it[1] + col
->         grid ke andar  &&  grid[nR][nC] == 1   ->  grid[nR][nC] = 2;
->                                                    q.push({nR, nC});
->
->             round 1       (0,0) nikla          (0,1), (1,0) taaze, dono sade, queue me
->             round 2       (0,1), (1,0) nikle   (1,1) dono ka padosi, par ek hi baar sada
->                                                push ke saath hi 2 kyun: warna (1,1) do baar
->                                                queue me     <- YAHAN FISLA THA
->
->     mins++;                                    sz wale loop ke BAHAR: ek round = ek minute
->                                                <- YAHAN FISLA THA (andar likha tha)
->             aakhri round  (2,2) nikla          kisi ko nahi sadaya, phir bhi mins 5 ho gaya
->
->
-> STEP 3: poore grid pe dobara loop
->
->     grid[i][j] == 1       ->  return -1;       koi taaza bach gaya
->         is grid me        koi 1 nahi bacha     aage chalo
->
->
-> STEP 4: return mins == 0 ? mins : mins - 1;    5 - 1 = 4
->                                                - 1 kyun: aakhri round faltu tha
->                                                mins == 0 kyun: [[0]] pe loop chala hi nahi,
->                                                0 - 1 = -1 galat     <- YAHAN FISLA THA
->
-> grid ke andar = nR >= 0  &&  nR < m  &&  nC >= 0  &&  nC < n
+> return mins == 0 ? mins : mins - 1;
+>                                    <- YAHAN FISLA THA (mins == 0 nahi dekha, -1 aa gaya)
+>     aakhri santre (2,2) wala round kisi ko nahi sadata, par mins 5 ho gaya. 5 - 1 = 4
 > ```
 
 > [!NOTE]
@@ -2031,56 +2014,44 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (word copy pe likh, phir har STEP ke neeche wala word chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> beginWord = "hit", endWord = "cog"
-> wordList  = ["hot", "dot", "dog", "lot", "log", "cog"]
+> begin = hit,  end = cog
+> list  = hot  dot  dog  lot  log  cog
+> hit -> hot -> dot -> dog -> cog        jawab 5
 >
-> ek kadam = sirf EK character badlo, naya word list me ho; hit aur cog dono gino
-> hit -> hot -> dot -> dog -> cog   ->  5
+> st = set me saari wordList         yahi vis bhi hai
 >
+> q.push({beginWord, 1});            <- YAHAN FISLA THA (0 likha tha, begin bhi ek word hai)
+> st.erase(beginWord);               <- YAHAN FISLA THA (begin list me hua to dobara aa jaata)
 >
-> STEP 1: st = set me saari wordList             st hi vis hai: jo mila use hatao
+> while (!q.empty())
+>     word, steps = q.front();  q.pop();
 >
+>     if (word == endWord) return steps;
 >
-> STEP 2: q = queue {word, steps}
+>     for (int i = 0; i < word.size(); i++)
+>         char original = word[i];
 >
->     q.push({beginWord, 1});
->         {hit, 1}                               1 kyun, 0 nahi: begin bhi ek word
->                                                <- YAHAN FISLA THA (0 likha)
+>         for (char ch = 'a'; ch <= 'z'; ch++)
+>             word[i] = ch;
+>             if (st.find(word) != st.end())
+>                 st.erase(word);
+>                 q.push({word, steps + 1});
+>                     hit, i = 1:  hat, hbt ... hot mila, {hot, 2}
 >
->     st.erase(beginWord);
->         "a" -> "c", list ["a", "b", "c"]       "a" list me bhi hai, dobara queue me na aaye
->                                                <- YAHAN FISLA THA
+>         word[i] = original;        <- YAHAN FISLA THA (wapas nahi rakha)
+>             i = 0 ke baad "zit" reh jaata, phir i = 1 pe "zot", hot kabhi nahi milta
 >
+> return 0;                          cog list me hi nahi
 >
-> STEP 3: jab tak q khaali nahi
+> C++ ka SYNTAX:  unordered_set<string> st(begin(wordList), end(wordList));
+> ```
 >
->     word, steps nikaalo (front, pop)
+> <details><summary>Poora dry run (khol)</summary>
 >
->     word == endWord       ->  return steps;
->         hit == cog ? nahi                      padosi banao
->
->     word ke har index i pe loop                padosi kahin likhe nahi, khud banane padenge
->
->         original = word[i];
->             i = 0         original = 'h'       asli character rakh lo
->
->         ch = 'a' se 'z' loop   ->  word[i] = ch;
->             i = 0         ait, bit, ... zit    koi list me nahi
->             i = 1         hat, hbt, ... hot    hot list me mila
->
->         st me mila             ->  st.erase(word);
->                                    q.push({word, steps + 1});
->             hot           st se hatao          use karte hi hatao, dobara na uthe
->                           {hot, 2} andar       hit pe steps 1 tha, + 1
->
->         word[i] = original;
->             i = 0         "zit" se "hit"       character wapas kyun: warna i = 1 pe "zot" banta,
->                                                "hot" kabhi nahi     <- YAHAN FISLA THA
->
->     poora trace:
+> ```
 >         pop {hit, 1}   ->  hot         push {hot, 2}
 >         pop {hot, 2}   ->  dot, lot    push {dot, 3} {lot, 3}
 >         pop {dot, 3}   ->  dog         push {dog, 4}
@@ -2088,13 +2059,9 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 >         pop {dog, 4}   ->  cog         push {cog, 5}
 >         pop {log, 4}   ->  cog bana     push kuch nahi
 >         pop {cog, 5}   ==  endWord     return 5     (hit hot dot dog cog)
->
->
-> STEP 4: return 0;                              queue khaali, endWord nahi mila (Example 2)
->
-> C++ ka SYNTAX:  unordered_set<string> st(begin(wordList), end(wordList));
->                 st.find(word) != st.end()      (= st me mila)
 > ```
+>
+> </details>
 >
 > - log se bhi cog banta hai. Phir push kyun nahi hua?
 >
@@ -2238,60 +2205,37 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = **Kahn BFS (topo)**, tera hi code (A aur B copy pe likh, phir har STEP ke neeche dono chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** (Kahn BFS, topo)
 >
 > ```
-> [a, b] = a padhne se PEHLE b zaroori           numCourses = 2 dono me
+> numCourses = 2
+> A: [[1,0]]           1 se pehle 0                  true
+> B: [[1,0],[0,1]]     1 se pehle 0, 0 se pehle 1    false
 >
-> (0)          (1)                               teer tu lagayega
->
-> A: prerequisites [[1,0]]                       pehle 0, phir 1             ->  true
-> B: prerequisites [[1,0],[0,1]]                 0 ko 1 chahiye, 1 ko 0      ->  false
->
->
-> STEP 1: adj,  indegree = numCourses saare 0    indegree = kitne prereq abhi bache
->
->     prerequisites pe loop
->
->     u = it[1];
->     v = it[0];                                 teer "pehle wala -> baad wala"
->         [1, 0]            u = 0, v = 1         teer 0 -> 1     <- YAHAN FISLA THA (ulta likha)
->
+> for (auto &it : prerequisites)
+>     int u = it[1];
+>     int v = it[0];                 <- YAHAN FISLA THA (ulta teer bana diya)
+>         [1,0]: 0 pehle, isliye teer 0 -> 1
 >     adj[u].push_back(v);
->     indegree[v]++;                             teer v pe laga, v ka ek prereq aur
->         A                 indegree [0, 1]
->         B                 indegree [1, 1]
+>     indegree[v]++;
+>         A: indegree [0, 1]         B: indegree [1, 1]
 >
+> for (int i = 0; i < numCourses; i++)
+>     if (indegree[i] == 0) q.push(i);
+>         A: queue [0]               B: koi 0 nahi, queue khaali
 >
-> STEP 2: q,  ans khaali,  i = 0 se numCourses - 1 loop
->
->     indegree[i] == 0      ->  q.push(i);
->         A                 0 ready              queue [0]
->         B                 kisi ka 0 nahi       queue khaali
->
->
-> STEP 3: jab tak q khaali nahi
->
->     node nikaalo (front, pop)
+> while (!q.empty())
+>     int node = q.front();  q.pop();
 >     ans.push_back(node);
->         A                 0 nikla              ans [0]
->         B                 loop chala hi nahi   ans khaali
+>         A: 0 padh liya
 >
+>     for (auto &it : adj[node])
+>         indegree[it]--;
+>         if (indegree[it] == 0) q.push(it);
+>             A: 1 ka indegree 0, ab wo bhi queue me
 >
-> STEP 4: isi while ke andar, node ke har padosi it pe loop
->
->     indegree[it]--;
->         A                 1 ka indegree 0      0 padh liya, 1 ka ek prereq poora
->
->     indegree[it] == 0     ->  q.push(it);
->         A                 1 ready              queue [1], phir 1 nikla, ans [0, 1]
->
->
-> STEP 5: return ans.size() == numCourses;
->         A                 2 == 2               true
->         B                 0 == 2 ? nahi        false
->                                                cycle wale ka indegree kabhi 0 nahi,
->                                                queue me aata hi nahi
+> return ans.size() == numCourses;
+>     A: 2 == 2, true                B: 0 == 2 nahi, false
 > ```
 >
 > Copy pe likh: 4 course, `[[1,0],[2,0],[3,1],[3,2]]`. Har kadam pe indegree aur queue kya?
