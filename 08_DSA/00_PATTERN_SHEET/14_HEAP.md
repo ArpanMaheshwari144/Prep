@@ -870,58 +870,38 @@ ans = 1 1 2 3 4 4 5 6
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (heap me har list ka sirf AAGE wala node; teeno list copy pe likh; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
 > L1:  1 -> 4 -> 5
 > L2:  1 -> 3 -> 4
-> L3:  2 -> 6                             1 -> 1 -> 2 -> 3 -> 4 -> 4 -> 5 -> 6
+> L3:  2 -> 6                         jawab  1 1 2 3 4 4 5 6
 >
+> heap me har list ka sirf AAGE wala node
 >
-> C++ ka SYNTAX: heap ko batao kis cheez pe tulna karni     <- YAHAN FISLA THA (bina comparator)
->                                         ListNode * ko khud tulna nahi aati, address dekhta
-> struct Compare {
+> struct Compare {                    <- YAHAN FISLA THA (bina comparator: heap address dekhta, val nahi)
 >     bool operator()(ListNode *a, ListNode *b) {
->         return a->val > b->val;         (b ko dekho: b chhota -> MIN-heap)
+>         return a->val > b->val;     b chhota  ->  MIN-heap
 >     }
 > };
->
 > priority_queue<ListNode *, vector<ListNode *>, Compare> minHeap;
 >
+> for (auto &l : lists)
+>     if (l) minHeap.push(l);         <- YAHAN FISLA THA (NULL daala, val padhte hi crash)
+>                                        heap me 1(L1)  1(L2)  2(L3)
 >
-> STEP 1: har list ka PEHLA node heap me
+> dummy = new ListNode(0),  tail = dummy
 >
->     l NULL nahi     ->  minHeap.push(l);
->         1(L1)  1(L2)  2(L3)             NULL kyun nahi: khaali list ka head NULL,
->                                         comparator uska val padhega = crash     <- YAHAN FISLA THA
->
->
-> STEP 2: dummy = new ListNode(0),  tail = dummy            (Merge Two Sorted Lists jaisa)
->
->
-> STEP 3: jab tak minHeap khaali nahi
->
->     curr nikaalo (top, pop)             sabse chhota
->
->     tail->next = curr;                  jodo
+> while (!minHeap.empty())
+>     ListNode *curr = minHeap.top();  minHeap.pop();
+>                                     1(L1) nikla
+>     tail->next = curr;
 >     tail = curr;
 >
->     curr->next NULL nahi     ->  minHeap.push(curr->next);
->                                         jo nikla, USI list ka agla
->                                         NULL nahi: list khatam, wahi crash     <- YAHAN FISLA THA
+>     if (curr->next)                 <- YAHAN FISLA THA (yahan bhi NULL, jab list khatam)
+>         minHeap.push(curr->next);   USI list ka agla, 4(L1)
 >
->     step   heap me                  nikla    ans ab tak         uski list ka agla -> heap
->     1      1(L1)  1(L2)  2(L3)      1(L1)    1                  4(L1)
->     2      1(L2)  2(L3)  4(L1)      1(L2)    1 1                3(L2)
->     3      2(L3)  3(L2)  4(L1)      2(L3)    1 1 2              6(L3)
->     4      3(L2)  4(L1)  6(L3)      3(L2)    1 1 2 3            4(L2)
->     5      4(L1)  4(L2)  6(L3)      4(L1)    1 1 2 3 4          5(L1)
->     6      4(L2)  5(L1)  6(L3)      4(L2)    1 1 2 3 4 4        L2 khatam, kuch nahi
->     7      5(L1)  6(L3)             5(L1)    1 1 2 3 4 4 5      L1 khatam, kuch nahi
->     8      6(L3)                    6(L3)    1 1 2 3 4 4 5 6    L3 khatam, kuch nahi
->
->
-> STEP 4: return dummy->next;             dummy khud nakli node
+> return dummy->next;
 > ```
 
 > [!NOTE]
@@ -1092,40 +1072,22 @@ upar KTH LARGEST ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (ans ka agla number kab pakka? arr copy pe likh, phir har STEP ke neeche wala index chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** = upar wala KTH LARGEST hi copy kar, bas size `k + 1`, aur nikla hua phenko nahi, ans me daalo
 >
 > ```
-> k = 3
-> index :  0   1   2   3   4   5   6
-> arr   :  6   5   3   2   8  10   9      [2, 3, 5, 6, 8, 9, 10]
+> arr :  6  5  3  2  8  10  9,   k = 3        jawab [2, 3, 5, 6, 8, 9, 10]
 >
-> pq = MIN-heap                           MIN kyun: ans me sabse chhota pehle chahiye
->     priority_queue<int, vector<int>, greater<int>> pq;            (C++ ka SYNTAX)
+> for (int i = 0; i < arr.size(); i++)
+>     pq.push(arr[i]);                <- YAHAN FISLA THA (size pehle dekha, push baad me)
+>     if (pq.size() > k + 1)          <- YAHAN FISLA THA (>= k: 6 5 3 pe hi 3 nikla, 2 aaya hi nahi tha)
+>         ans.push_back(pq.top());
+>         pq.pop();                   8 aate hi size 5, tab 2 nikla
 >
+> while (!pq.empty())                 bache 6  8  9  10
+>     ans.push_back(pq.top());
+>     pq.pop();
 >
-> STEP 1: arr pe loop (i)
->
->     pq.push(arr[i]);                    pehle daalo, phir size dekho     <- YAHAN FISLA THA (ulta)
->
->     pq.size() > k + 1     ->  top nikaalo, ans me daalo
->                                         k + 1 = 4 kyun: ans[0] ka sahi number index 0 se 3 me hi
->                                                                          <- YAHAN FISLA THA (>= k)
->
->         index   aaya    heap (left = top)      kya kiya
->         0       6       6                      ans[0] pakka? nahi, 2 abhi aaya hi nahi
->         1       5       5  6                   rakho
->         2       3       3  5  6                rakho (yahin nikaala to 3 jaata, galat)
->         3       2       2  3  5  6             2 aaya (3 door = k). 4 > 4 nahi, agle round niklega
->         4       8       2  3  5  6  8          size 5, 2 nikla      ans = 2
->         5       10      3  5  6  8  10         size 5, 3 nikla      ans = 2 3
->         6       9       5  6  8  9  10         size 5, 5 nikla      ans = 2 3 5
->
->
-> STEP 2: loop ke BAAD, jab tak pq khaali nahi     ->  top nikaalo, ans me daalo
->         bache 6  8  9  10               wahi order me nikle      ans = 2 3 5 6 8 9 10
->
->
-> STEP 3: return ans;
+> return ans;
 > ```
 
 > [!NOTE]
@@ -1165,13 +1127,7 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar KTH LARGEST (LC-215) me. Wahan se yahan kya badla:
-> ```
-> kyun wahi    wahi MIN-heap, size zyada hua to top nikaalo
-> badla 1      size > k                 ki jagah  size > k + 1
-> badla 2      nikla wala phenk diya    ki jagah  ans me daalo
-> badla 3      ant me sirf top          ki jagah  bache hue saare
-> ```
+> **YE TEMPLATE AUR KAHAN?** Upar KTH LARGEST (LC-215) me.
 
 
 
@@ -1303,47 +1259,33 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (median = ab tak aaye numbers sort karke beech wala; even ho to beech ke do ka average; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> numbers ek-ek karke:  add 5, add 15, add 1, add 3
-> har add ke baad median:    5,     10,     5,     4
+> add 5, 15, 1, 3                     har add ke baad median  5,  10,  5,  4
 >
-> maxHeap = CHHOTI team     top = chhoton ka sabse bada       <- YAHAN FISLA THA (naam pe gaya)
-> minHeap = BADI team       top = badon ka sabse chhota
->     priority_queue<double> maxHeap;                               (C++ ka SYNTAX)
->     priority_queue<double, vector<double>, greater<double>> minHeap;
+> maxHeap = CHHOTI team, top = unme sabse bada        <- YAHAN FISLA THA (naam pe gaya, bada yahan daala)
+> minHeap = BADI team,   top = unme sabse chhota
 >
+> addNum(num):
 >
->     add   kis team me?              maxHeap     minHeap   balance?                 median
->     15    5 >= 15 nahi, minHeap     {5}         {15}      1, 1 theek               (5 + 15) / 2 = 10
->     (1 bhi maxHeap me gaya: {5, 1} aur {15})
->     3     5 >= 3, maxHeap           {5, 3, 1}   {15}      3, 1 farak 2, 5 udhar bhejo
->                                     {3, 1}      {5, 15}   2, 2 theek               (3 + 5) / 2 = 4
+>     if (maxHeap.empty() || maxHeap.top() >= num)    <- YAHAN FISLA THA (empty nahi dekha, crash)
+>         maxHeap.push(num);
+>     else
+>         minHeap.push(num);
+>             3 aaya: 5 >= 3, maxHeap {5, 3, 1}   minHeap {15}
 >
+>     if (maxHeap.size() < minHeap.size())            <- YAHAN FISLA THA (dono me se ek hi if likha)
+>         minHeap ka top nikaalo, maxHeap me daalo
+>     else if (maxHeap.size() > minHeap.size() + 1)
+>         maxHeap ka top nikaalo, minHeap me daalo
+>             3 aur 1, farak 2: 5 udhar gaya.  {3, 1}  {5, 15}
 >
-> STEP 1: addNum(num), DAALO
+> findMedian():
 >
->     maxHeap.empty()  ||  maxHeap.top() >= num     ->  maxHeap.push(num);
->                                      empty PEHLE kyun: khaali pe top() crash     <- YAHAN FISLA THA
->     warna                                         ->  minHeap.push(num);
->
->
-> STEP 2: addNum me hi, BALANCE. Do jaanch, if / else if     <- YAHAN FISLA THA (ek hi if)
->                                      extra number hamesha maxHeap me
->
->     maxHeap.size() < minHeap.size()         ->  minHeap ka top nikaal ke maxHeap me
->         5, 15, 1, 3 me ye kabhi nahi chala. Upar fisle wale 1, 2, 3 me 3 aate hi:
->         maxHeap {1}  minHeap {2, 3}      ->  2 idhar aaya      maxHeap {2, 1}   minHeap {3}
->
->     maxHeap.size() > minHeap.size() + 1     ->  maxHeap ka top nikaal ke minHeap me
->                                      + 1 kyun: maxHeap sirf 1 aage chal sakta, 2 nahi
->
->
-> STEP 3: findMedian()
->
->     size barabar     ->  return (maxHeap.top() + minHeap.top()) / 2.0;   dono top = beech ke border
->     warna            ->  return maxHeap.top();                           extra isi me, wahi beech
+>     if (maxHeap.size() == minHeap.size())
+>         return (maxHeap.top() + minHeap.top()) / 2.0;      (3 + 5) / 2 = 4
+>     return maxHeap.top();                                  extra hamesha maxHeap me
 > ```
 
 > [!NOTE]
@@ -1566,65 +1508,32 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (dono string copy pe likh, phir har STEP ke neeche wali chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> s = "aab"      ->  "aba"
-> s = "aaab"     ->  ""                   teen a ko alag karne ko 2 diwaar chahiye, b sirf 1
+> "aab"  ->  "aba"          "aaab"  ->  ""   (teen a ke beech do diwaar chahiye, b ek hi)
 >
+> for (auto &it : s)  mp[it]++;
 >
-> STEP 1: mp me ginti, phir heap
+> priority_queue<pair<int, char>> maxHeap;            {ginti, character}, sabse zyada wala top pe
+> for (auto &it : mp)  maxHeap.push({it.second, it.first});
 >
->     s pe loop       ->  mp[it]++;
->         "aab"     a 2, b 1
->         "aaab"    a 3, b 1
->
->     maxHeap = MAX-heap {ginti, character}
->                                         MAX kyun: sabse zyada wala pehle lagao
->                                         ginti PEHLE kyun: tulna ginti pe chahiye
->     priority_queue<pair<int, char>> maxHeap;                      (C++ ka SYNTAX)
->
->     mp pe loop      ->  maxHeap.push({it.second, it.first});
->         "aab"     {2, a} {1, b}
->         "aaab"    {3, a} {1, b}
->
->
-> STEP 2: jab tak maxHeap.size() > 1      > 1 kyun: har round DO alag chahiye
->                                         !empty() se ek bacha to doosra top() crash
->                                                                   <- YAHAN FISLA THA (!empty())
->
->     it1 nikaalo, it2 nikaalo            (top, pop, do baar)
->                                         DONO ek saath kyun: ek nikaal ke turant wapas = "bb"
->                                                                   <- YAHAN FISLA THA
+> while (maxHeap.size() > 1)                          <- YAHAN FISLA THA (!empty() likha)
+>     auto it1 = maxHeap.top();  maxHeap.pop();
+>     auto it2 = maxHeap.top();  maxHeap.pop();       <- YAHAN FISLA THA (ek nikaal ke turant wapas: "bb")
 >     ans += it1.second;
->     ans += it2.second;
->         "aab"     a, b nikle    ans = "ab"
->         "aaab"    a, b nikle    ans = "ab"
->
+>     ans += it2.second;                              "aab": a, b  ->  "ab"
 >     it1.first -= 1;
 >     it2.first -= 1;
+>     if (it1.first >= 1)  maxHeap.push(it1);         {1, a} wapas
+>     if (it2.first >= 1)  maxHeap.push(it2);         b 0 ho gaya, nahi
 >
->     jiski ginti >= 1 bachi     ->  wapas push
->         "aab"     a 1, b 0      heap {1, a}
->         "aaab"    a 2, b 0      heap {2, a}
+> if (!maxHeap.empty())                               ek akela bacha
+>     if (maxHeap.top().first > 1)                    <- YAHAN FISLA THA (ginti dekhi nahi, seedha joda)
+>         return "";                                  "aaab": {2, a}, do a chipkenge
+>     ans += maxHeap.top().second;                    "aab":  {1, a}  ->  "aba"
 >
->
-> STEP 3: maxHeap khaali nahi             ek akela bacha
->
->     maxHeap.top().first > 1    ->  return "";                     <- YAHAN FISLA THA (dekha nahi)
->         "aaab"    {2, a}        do a paas-paas aayenge, ""
->
->     warna                      ->  ans += maxHeap.top().second;
->         "aab"     {1, a}        ans = "aba"
->
->
-> STEP 4: return ans;
->
->
-> do round wala bhi: "aaabc"
->     round 1        a aur c nikle     ans = "ac"
->     round 2        a aur b nikle     ans = "acab"
->     akela bacha    a (ginti 1)       ans = "acaba"
+> return ans;
 > ```
 
 > [!NOTE]
@@ -1844,48 +1753,27 @@ ans = 1 + 2 + 3 = 6
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (bache hue me sabse CHHOTA uthao, barabar ho to chhota index; jodo; use aur dono padosi (i-1, i+1, ORIGINAL index wale) hata do; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> index:  0  1  2  3  4  5
-> val  :  4  2  9  1  7  3                1 + 2 + 3   ->  6
+> val :  4  2  9  1  7  3             jawab 1 + 2 + 3 = 6
 >
-> vis = n saare false                     hata hua. Heap ke beech se nikaal nahi sakte, yahan likho
-> long long ans = 0                       long long kyun: bade numbers ka jod
+> vis = n saare false                 hata hua. Heap ke beech se nikaal nahi sakte, isliye yahan likho
+> long long ans = 0
 >
-> pq = MIN-heap {time, index}             time PEHLE kyun: tulna usi pe
->                                         index kyun: padosi index se milte
->                                         time barabar ho to chhota index apne aap pehle
->     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+> pq = MIN-heap {time, index}         saare daal do
 >
+> while (!pq.empty())
+>     int index = pq.top().second;  pq.pop();
 >
-> STEP 1: i = 0 se n - 1 loop     ->  pq.push({responseTimes[i], i});
+>     if (vis[index] == false)        <- YAHAN FISLA THA (dekha nahi, hata hua bhi jod diya)
+>         ans += responseTimes[index];
+>         vis[index] = true;
+>         if (index - 1 >= 0)  vis[index - 1] = true;       <- YAHAN FISLA THA (bahar nikal gaya)
+>         if (index + 1 < n)   vis[index + 1] = true;
+>             1 (index 3) uthaya:  9 aur 7 hate
 >
->         heap      {1, 3} {2, 1} {3, 5} {4, 0} {7, 4} {9, 2}       (left wala = top)
->
->
-> STEP 2: jab tak pq khaali nahi
->
->     index nikaalo (top().second, phir pop)
->
->     vis[index] == false     ->  ans += responseTimes[index];
->                                 vis[index] = true;
->                                 index - 1 >= 0   ->  vis[index - 1] = true;       (left padosi)
->                                 index + 1 < n    ->  vis[index + 1] = true;       (right padosi)
->                                 jaanch kyun: padosi array ke bahar ho sakta     <- YAHAN FISLA THA
->
->     vis[index] true         ->  kuch nahi, pehle se hata hua     <- YAHAN FISLA THA (dekha nahi)
->
->         nikla     faisla
->         {1, 3}    lo, ans = 1           index 2 (9), index 4 (7) hate
->         {2, 1}    lo, ans = 3           index 0 (4) hata, index 2 pehle hi hata
->         {3, 5}    lo, ans = 6           index 4 pehle hi hata, index 6 array me hi nahi
->         {4, 0}    chhodo                hat chuka (2 ka padosi)
->         {7, 4}    chhodo                hat chuka (1 ka padosi)
->         {9, 2}    chhodo                hat chuka (1 ka padosi)
->
->
-> STEP 3: return ans;
+> return ans;
 > ```
 
 > [!NOTE]
