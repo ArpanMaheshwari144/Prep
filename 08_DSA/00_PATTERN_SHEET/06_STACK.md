@@ -1450,7 +1450,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **NEXT SMALLER + PREV SMALLER kyun:** bar ki line dono taraf tab tak chalti jab tak CHHOTA bar na mile. Wahi do sawaal upar kiye.
-> - **`ans[tp] = i` kyun:** yahan height nahi, deewar ki jagah chahiye.
+> - **number ki jagah INDEX kyun:** yahan height nahi, deewar ki jagah chahiye.
 > - **har bar pe khade kyun:** sabse bada rectangle kisi na kisi bar ki height jitna hi ooncha hoga.
 
 <br>
@@ -3062,7 +3062,7 @@ ans = 6  (pehle nikla = b)
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **stack kyun:** operator ko hamesha sabse BAAD wale do number chahiye.
-> - **`solve(a, b)` me order kyun:** `+` aur `*` ulte bhi chalte, `-` aur `/` nahi.
+> - **a aur b ka order kyun:** `+` aur `*` ulte bhi chalte, `-` aur `/` nahi.
 
 <details open><summary><b>CODE</b> (poora)</summary>
 
