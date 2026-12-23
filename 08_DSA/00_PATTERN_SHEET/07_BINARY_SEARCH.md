@@ -3385,9 +3385,6 @@ Output: 3 5 5 1 1
 Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 ```
 
-> [!CAUTION]
-> Yaad aaya to badhiya, nahi to neeche apna brute dekh, phir copy pe `18 7 9 2` chala.
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
