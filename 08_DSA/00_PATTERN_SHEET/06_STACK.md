@@ -3238,46 +3238,44 @@ st.size() = 3 fleet
 >
 > **MATHS (pattern nahi, pehle se pata):** waqt = (manzil - position) / speed, double me. (10 - 7) / 2 = 1.5 (int me 1 ban jaata). (tera test 11: manzil 10, gaadi 7, speed 2)
 >
-> **▸ COPY + TEMPLATE** (gaadiyan copy pe likh, phir har STEP ke neeche wali gaadi chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> position :  10   8   0   5   3          manzil = 12, ek lane, overtake mana
-> speed    :   2   4   1   1   3
+> target   = 12                      sabko yahan pahunchna hai, overtake mana
+> position = 10  8  0  5  3
+> speed    =  2  4  1  1  3          jawab 3
 >
-> 3 fleet. {10, 8} saath, {5, 3} saath (3 wali raste me 5 ko pakad leti), {0} akeli.
->
->
-> STEP 1: cars banao, vector<pair<int, int>>
->
->     n baar   cars.push_back({position[i], speed[i]});       position PEHLE kyun: sort usi pe
+> vector<pair<int, int>> cars;
+> for (int i = 0; i < n; i++)
+>     cars.push_back({position[i], speed[i]});
 >         (10,2) (8,4) (0,1) (5,1) (3,3)
 >
+> sort(begin(cars), end(cars), greater<pair<int, int>>());
+>         (10,2) (8,4) (5,1) (3,3) (0,1)         target ke paas wali pehle
 >
-> STEP 2: sort(begin(cars), end(cars), greater<pair<int, int>>());
+> stack<double> st;                  <- YAHAN FISLA THA (int rakha, 1.5 ka 1 ban gaya)
 >
->         (10,2) (8,4) (5,1) (3,3) (0,1)                      ulta kyun: manzil ke PAAS wali pehle,
->                                                             peeche wali usi se takraati
+> for (auto &it : cars)
+>     int pos = it.first;
+>     int speed = it.second;
 >
+>     double timeTaken = (double)(target - pos) / speed;
+>         waqt = kitna door / speed
+>         (10,2):  (12 - 10) / 2 = 1
+>         (8,4):   (12 - 8)  / 4 = 1
+>         (5,1):   (12 - 5)  / 1 = 7
+>         (3,3):   (12 - 3)  / 3 = 3
+>         (0,1):   (12 - 0)  / 1 = 12
 >
-> STEP 3: stack<double> st                (har fleet ka waqt)     <- YAHAN FISLA THA (int rakha)
->                                         double kyun: 1.5 int me 1 ban ke galat fleet milata
+>     if (st.empty() || timeTaken > st.top())
+>         st.push(timeTaken);
+>             1    stack khaali, naya fleet
+>             1    1 > 1 nahi, aage wali ke saath hi pahunchi, usi fleet me
+>             7    7 > 1, use pakad nahi paayi, naya fleet
+>             3    3 > 7 nahi. Tez hai, par raste me 7 wali ke peeche atak gayi
+>             12   12 > 7, naya fleet
 >
->
-> STEP 4: har car pe:  pos = it.first,  speed = it.second
->
->     timeTaken = (double)(target - pos) / speed;             akeli chale to kitna waqt
->
->     st.empty() || timeTaken > st.top()    ->  st.push(timeTaken);     naya fleet
->
->         (5,1)     (12 - 5) / 1  = 7      top 1      7 > 1  haan    push, naya fleet
->
->     warna                                 ->  kuch nahi               aage wale me mil gayi
->
->         (3,3)     (12 - 3) / 3  = 3      top 7      3 > 7  nahi    tez hai, par 7 wali ko raste me
->                                                                    pakad ke uske peeche atak gayi
->
->
-> STEP 5: return st.size();               [1 7 12], size 3 = 3 fleet
+> return st.size();                  stack me 1 7 12, yaani 3 fleet
 > ```
 
 > [!NOTE]
