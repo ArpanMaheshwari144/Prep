@@ -1308,7 +1308,7 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 >
 > **▸ COPY + TEMPLATE** = seedha BINARY SEARCH, bas pehle dekho kaunsa aadha sorted hai
 >
-> ```diff
+> ```
 > nums = 4 5 6 7 0 1 2,  target = 0             jawab index 4
 >
 > int low = 0,  high = nums.size() - 1;
@@ -1321,9 +1321,9 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 >         LEFT sorted
 >         mid 3 (7): 4 <= 7, left sorted
 >
-> -       if (target > nums[low] && target <= nums[mid])   FISLA: 4 dhoondho, wo low pe hi hai, > ne chhod diya
 >         if (target >= nums[low] && target <= nums[mid])  high = mid - 1;
 >         else                                             low = mid + 1;
+>             >= kyun: target low pe bhi ho sakta, jaise 4
 >             4 se 7 me 0 nahi, low = 4
 >
 >     else
