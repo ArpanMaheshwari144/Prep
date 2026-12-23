@@ -21,6 +21,8 @@
 > **Do kaam, do function (dono void, array `&` se, wahi array sort hota):** `mergeSort` = todo, `merge` = jodo.
 >
 > **KAB CYCLIC SORT:** array me 1 se n tak ke number, swap se sort karna ho ya swap GINNE hon. Har number ki kursi = `number - 1`. Time O(n). (Shift phir Swap = isi pe, isi file me.)
+>
+> **KAB GHOOMTI GINTI:** wahi cheez `k` din baad hi dobara mil sakti ho. Poore chakkar = `/`, bacha hua = `%`. (Gym Plan, sabse neeche.)
 
 <br>
 
@@ -658,3 +660,106 @@ int countMinimumOperations(vector<int> arr)
 ```
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: CYCLIC SORT  ────────────</b></p>
+
+<br>
+<br>
+<br>
+<br>
+
+#### ── AKELA SAWAAL (koi parivaar nahi): GYM PLAN, ghoomti ginti (days / g aur days % g) ──
+
+> [!CAUTION]
+> **Arpan bhai, ye AKELA hai, iski apni trick: sabse badi k + 1 machine ghoomti rehti hain. `days / g` = kitne poore chakkar, `days % g` = kitne din bache.**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+
+### ▸ GYM PLAN (Claude ka banaya, asli OA nahi)
+
+Code: [00_SORTING/05_gym_plan.cpp](../00_SORTING/05_gym_plan.cpp)
+
+**SAWAAL**
+
+Gym me kai machine hain, har machine ka fayda `gain[i]`. `days` din hain, har din EK machine pe workout.
+Jis machine pe aaj kiya, AGLE `k` din wahi machine nahi le sakte (baaki sab khuli; k = 0 matlab koi rok nahi).
+Kul fayda MAX kitna? Saare din bharna sambhav hi nahi, to 0.
+
+**Example 1**
+```
+Input:  gain = [5, 1, 4, 2, 3], days = 7, k = 2
+Output: 29
+Kyun:   5 4 3 | 5 4 3 | 5. Do poore chakkar 12 + 12, bacha ek din 5.
+```
+
+**Example 2**
+```
+Input:  gain = [2, 7, 5], days = 3, k = 5
+Output: 14
+Kyun:   3 din, 3 machine, har ek ek baar: 7 + 5 + 2.
+```
+
+**Example 3**
+```
+Input:  gain = [6, 6], days = 3, k = 2
+Output: 0
+Kyun:   2 din me dono machine ho gayi, teesre din dono band.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, copy pe din likh, har din ke neeche machine.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```diff
+> gain = 5 1 4 2 3,  days = 7,  k = 2          jawab 29
+>
+> din      1  2  3 | 4  5  6 | 7
+> machine  5  4  3 | 5  4  3 | 5               5 li, 2 din band, chauthe din phir khuli
+>
+>
+> int n = gain.size();                         5
+> int g = k + 1;                               2 + 1 = 3 machine ghoomti hain
+>
+> -if (days > n) return 0;   FISLA: [1,2,3,1], days = 5, k = 1 pe 0 aa gaya, chahiye 13. Machine ghoom ke wapas aati hai
+> if (n < g && days > n) return 0;             [6,6], days = 3, k = 2:  2 machine, 3 chahiye, teesra din khaali
+> g = min(g, n);                               [2,7,5], k = 5:  g = 6 par machine 3 hi, array ke bahar mat padh
+>
+> sort(gain.rbegin(), gain.rend());            5 4 3 2 1, bada aage
+>
+> poora = pehle g ka jod                       5 + 4 + 3 = 12
+> bacha = pehle days % g ka jod                7 % 3 = 1, sirf 5
+>
+> return poora * (days / g) + bacha;           12 * 2 + 5 = 29
+> ```
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **g = k + 1 kyun:** 5 li, agle 2 din band, to beech me 2 aur machine chahiye. 1 + 2 = 3. `days` se iska lena-dena nahi.
+> - **Sabse badi g hi kyun:** wo har `g` din baad phir khul jaati hain, to chhoti machine (2, 1) ki baari hi nahi aati.
+> - **Bacha din aage walon ko kyun:** array bada aage hai, aur naya chakkar sabse badi se hi shuru hota.
+> - **long long kyun:** 1,00,000 fayda x 10,00,000 din = int se bahar. `accumulate` me bhi `0LL`, `0` likha to jod int me hoga.
+>
+> </details>
+
+**CODE** (tera, 9-Dec, 15/15; comment me upar ki tasveer ke number)
+```cpp
+long long maxGain(vector<int> &gain, int days, int k)
+{
+
+    int n = gain.size();
+    int g = k + 1; // 2 + 1 = 3
+
+    if( n < g && days > n) return 0; // machine kam, din zyada -> koi din khaali reh jaata
+    g = min(g, n); // machines g se kam hon to array ke bahar na padhe
+
+    sort(gain.rbegin(), gain.rend());                // bada aage: 5 4 3 2 1
+    vector<int> top(gain.begin(), gain.begin() + g); // pehle g alag vector me
+
+    long long poora = accumulate(gain.begin(), gain.begin() + g, 0LL);        // 5 + 4 + 3 = 12
+    long long bacha = accumulate(gain.begin(), gain.begin() + days % g, 0LL); // 7 % 3 = 1 -> 5
+    return poora * (days / g) + bacha; // 12 * 2 + 5 = 29
+}
+```
+
+Milte-julte (mann ho to): LC-621 Task Scheduler (wahan bhi same kaam ke beech k ka gap)
