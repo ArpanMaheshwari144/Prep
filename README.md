@@ -17,7 +17,7 @@ ROZ KA KRAM
 
 ---
 
-# 1. [DSA](08_DSA) — 00 sorting + 19 pattern · 217 problem + 204 REDO = 421 .cpp
+# 1. [DSA](08_DSA) — 00 sorting + 18 pattern · 217 problem + 204 REDO = 421 .cpp
 **Kya:** pattern-wise solved problems (C++) + pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Ab naya content nahi: REVISE + redo + code, har sawaal pe pehle copy.
 
 - ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — "gate ki chaabi", 19 file, 211 sawaal; 18 pattern ki file = neeche table me naam pe click. Har sawaal: SAWAAL (chhoti lines) · Example 1, 2, 3 (Input / Output / Kyun, LeetCode jaisa) · JOD · COPY PEN PEHLE (tera pehla example: COPY PE LIKH -> AANKH SE DEKH -> CODE KI TARAH CHAL -> PATTERN AAYA?, band "Ab milao" + "Pehle kahan fisla tha" = teri purani galti) · CODE (tera code) · dry run band dabbe me. Parivaar ka laal box sirf jahan neeche wala upar ke code ka thoda badla roop; baaki AKELA apne box me. Copy is the king.
@@ -28,7 +28,7 @@ ROZ KA KRAM
 
 | # | Pattern (sheet) | Problems (code) | REDO | | # | Pattern (sheet) | Problems (code) | REDO |
 |---|---------|----------|------|---|---|---------|----------|------|
-| 00 | [SORTING](08_DSA/00_PATTERN_SHEET/00_SORTING.md) (19-Dec, merge sort + cyclic sort) | [4](08_DSA/00_SORTING) | 0 | | | | | |
+| 00 | [SORTING](08_DSA/00_PATTERN_SHEET/00_SORTING.md) (merge sort + cyclic sort) | [5](08_DSA/00_SORTING) | 1 | | | | | |
 | 01 | [TWO_POINTER](08_DSA/00_PATTERN_SHEET/01_TWO_POINTER.md) | [18](08_DSA/01_TWO_POINTER) | 12 | | 10 | [KADANE](08_DSA/00_PATTERN_SHEET/10_KADANE.md) | [8](08_DSA/10_KADANE) | 14 |
 | 02 | [SLIDING_WINDOW](08_DSA/00_PATTERN_SHEET/02_SLIDING_WINDOW.md) | [17](08_DSA/02_SLIDING_WINDOW) | 14 | | 11 | [BIT_MANIPULATION](08_DSA/00_PATTERN_SHEET/11_BIT_MANIPULATION.md) | [2](08_DSA/11_BIT_MANIPULATION) | 2 |
 | 03 | [HASHING](08_DSA/00_PATTERN_SHEET/03_HASHING.md) | [16](08_DSA/03_HASHING) | 20 | | 12 | [TREES](08_DSA/00_PATTERN_SHEET/12_TREES.md) | [18](08_DSA/12_TREES) | 7 |
@@ -38,7 +38,6 @@ ROZ KA KRAM
 | 07 | [BINARY_SEARCH](08_DSA/00_PATTERN_SHEET/07_BINARY_SEARCH.md) | [18](08_DSA/07_BINARY_SEARCH) | 17 | | 16 | [BACKTRACKING](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) | [10](08_DSA/16_BACKTRACKING) | 11 |
 | 08 | [LINKED_LIST](08_DSA/00_PATTERN_SHEET/08_LINKED_LIST.md) | [14](08_DSA/08_LINKED_LIST) | 10 | | 17 | [DP](08_DSA/00_PATTERN_SHEET/17_DP.md) | [23](08_DSA/17_DP) | 23 |
 | 09 | [DESIGN](08_DSA/00_PATTERN_SHEET/09_DESIGN.md) | [3](08_DSA/09_DESIGN) | 7 | | 18 | [GREEDY](08_DSA/00_PATTERN_SHEET/18_GREEDY.md) | [7](08_DSA/18_GREEDY) | 8 |
-| | | | | | 19 | BRUTE SE PATTERN (sirf code; SORT + BOUND ab 07 me) | [1](08_DSA/19_BRUTE_SE_PATTERN) | 0 |
 
 ---
 
