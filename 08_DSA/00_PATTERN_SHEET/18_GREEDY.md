@@ -638,41 +638,15 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 #### ── AKELA SAWAAL (koi parivaar nahi): NON-OVERLAPPING INTERVALS, takraav pe chhota end rakho ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: overlap nahi to start = end; overlap hua to count++ aur jiska end chhota wahi rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```diff
-> Non-overlapping Intervals (LC-435)
-> sort(begin(intervals), end(intervals));            (start se)
-> int start = 0, end = 1, count = 0;                 (start = rakha hua, end = agla)
-> while (end < intervals.size()) {
->     if (intervals[start][1] <= intervals[end][0])  (nahi takraaye)
->         start = end;
->     else {
->         count++;                                   (ek hatana padega)
-> -       bas count++, pehla wala hi rakha   FISLA: END dekha nahi, [1,100] bacha aur [2,3] [3,4] hat gaye
->         if (intervals[start][1] > intervals[end][1])
->             start = end;                           (jiska END chhota, wahi rakho)
->     }
->     end++;
-> }
-> return count;
-> ```
+> **Arpan bhai, ye AKELA hai. Iski trick: takraav hua to count++, aur jiska END chhota wahi rakho.**
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ dimaag har baar Insert Interval (kabhi line sweep) pe chala jaata.
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ dimaag har baar Insert Interval pe chala jaata (18-Aug, 13-Dec), kabhi line sweep pe. Sawaal ka shabd dekh:
 >
-> **Raasta:** sawaal me kaam wale shabd pe ungli. Kaunsa likha hai?
+> - ek naya **JODO** = Insert Interval
+> - ek **SAATH kitne** = Meeting Rooms II
+> - kitne **HATAO** = ye wala
 >
-> - "Ek naya JODO"?
-> - "Ek SAATH kitne"?
-> - "Kitne HATAO"?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - JODO = Insert Interval.
-> - Ek SAATH kitne = Meeting Rooms II.
-> - Kitne HATAO = ye wala, takraav pe chhota END rakho.
->
-> </details>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 >
 > <details><summary><b>BOARD PE DRY RUN: [1,100] [2,3] [3,4]</b> (start kab end pe aaya)</summary>
 >
@@ -763,47 +737,40 @@ time:    1   2   3   4
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (number line pe kheench)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> intervals :  [1,2]   [2,3]   [3,4]   [1,3]
+> intervals :  [1,100]  [2,3]  [3,4]        jawab 1        [1,100] hatao
+>
+> sort(begin(intervals), end(intervals));   start ke order me
+>
+> int start = 0,  end = 1,  count = 0;      start = rakha hua,  end = agla
+>
+> while (end < intervals.size())
+>
+>     if (intervals[start][1] <= intervals[end][0])      <= kyun: sirf chhoona takraav nahi
+>         start = end;
+>             [2,3] aur [3,4]:  3 <= 3, dono bache
+>
+>     else
+>         count++;                          ek to hatana hi hai
+>         if (intervals[start][1] > intervals[end][1])
+>             start = end;
+>                 [1,100] aur [2,3]:  100 > 3, [2,3] rakho
+>                 kyun: jaldi khatam = aage zyada jagah
+>                 [1,100] hi rakhta to [3,4] bhi takraata, jawab 2 aata
+>
+>     end++;
+>
+> return count;
 > ```
 >
-> **▸ AANKH SE DEKH**
+> <details><summary>Tere shabd aur grill wali baat (khol)</summary>
 >
-> ```
-> 1   ->  [1,3] hatao, baaki sirf chhoote hain
-> ```
->
-> **▸ CODE KI TARAH CHAL** (start se sort, ek rakha hua + ek agla)
->
-> ```
-> sort:  [1,2]  [1,3]  [2,3]  [3,4]
-> rakha [1,2]   agla [1,3]   2 <= 1? nahi -> takraav, count 1. ab rakha kaun?
-> rakha ?       agla [2,3]   ...
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. [1,2] aur [1,3] takraaye: kise rakhoge, aur kya dekh ke (shuru ya end)?
-> 2. [1,2] aur [2,3] 2 pe sirf chhoote: takraav ginoge? Shart me barabar aayega?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **sort (start pe)**, do pointer: `start` = rakha hua, `end` = agla.
-> - **`intervals[start][1] <= intervals[end][0]`** -> takraav nahi (chhoona chalta), `start = end`.
-> - warna **count++**, aur **jiska END chhota wahi rakho** (jaldi khatam = aage zyada jagah).
-> - Arpan (18-Aug): "1,3 hata dunga, 1,2 rakhunga, 1,3 hi overlap kar raha" · "jo jaldi khatam hoga wo 1,2 wala, rakhenge".
-> - tera hi pakda edge: `[[1,100],[2,3],[3,4]]` pe bina END dekhe pehla rakha to 2, sahi 1.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab samjha (sawaal "kitne HATAO")
+> Arpan (18-Aug): "1,3 hata dunga, 1,2 rakhunga, 1,3 hi overlap kar raha" · "jo jaldi khatam hoga wo 1,2 wala, rakhenge".
 >
 > **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
 >
-> (18-Aug) khud se nikal nahi raha tha, dimaag INSERT INTERVAL wale pattern pe chala gaya. Ye insert nahi: yahan "kitne HATAO", takraav pe chhota END rakho.
 > Tere shabd (13-Dec): "non-overlapping me har baar dimaag wahin insert interval pe jaata, ye to hamesha ki baat hai." Isliye yahan rukna: insert = ek naya JODO, ye = kitne HATAO.
 >
 > </details>
