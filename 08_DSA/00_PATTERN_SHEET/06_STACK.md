@@ -173,7 +173,7 @@ DRY-RUN [2,1,2,4,3]:
 >
 > **▸ COPY + TEMPLATE** (tera hi code; nums copy pe likh, phir har line ke neeche wala index chala; atka tabhi neeche CODE khol)
 >
-> ```diff
+> ```
 > index :   0    1    2    3    4
 > nums  :   4    5    2   10    8         (har number ke RIGHT me pehla bada)
 > ans   :   5   10   10   -1   -1
@@ -184,7 +184,6 @@ DRY-RUN [2,1,2,4,3]:
 >
 > i = 0 se n - 1 tak loop                 left se right kyun: jawab RIGHT me hai, wo baad me aaye
 >
-> -   if (!st.empty() && ...)   FISLA: ek hi pop hua, 10 aaya to 2 nikla par 5 reh gaya (8-Apr, 8-Jul)
 >     while (!st.empty() && nums[st.top()] < nums[i])
 >
 >         i = 1 (5)      top 4 < 5 haan       4 ko uska bada mil gaya, andar jao
@@ -194,8 +193,7 @@ DRY-RUN [2,1,2,4,3]:
 >
 >         topp = st.top();                pehle bachao, pop ke baad top badal jaata
 >         st.pop();
-> -       ans[i] = nums[i];   FISLA: jawab TOP wale ka hai. Stack me VALUE thi, uska index pata hi nahi
->         ans[topp] = nums[i];
+>         ans[topp] = nums[i];            jawab TOP ka, ans[i] nahi
 >
 >             i = 1 (5)      ans[0] = 5       4 ka jawab 5
 >
@@ -352,7 +350,7 @@ upar NEXT GREATER ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas jawab me number nahi, kitne din baad
 >
-> ```diff
+> ```
 > temps = 73  74  75  71  69  72  76  73
 > jawab =  1   1   4   2   1   1   0   0
 >
@@ -360,8 +358,6 @@ upar NEXT GREATER ka bhai.
 >
 > for (int i = 0; i < n; i++)
 >
-> -   if (!st.empty() && ...)   FISLA: pehle if socha tha, ek garam din KAI din ka jawab deta hai
-> -   while (!st.empty() && temps[st.top()] <= temps[i])   FISLA: 73 ke liye 73 garam nahi (19-Jun)
 >     while (!st.empty() && temps[st.top()] < temps[i])
 >         int tp = st.top();  st.pop();
 >         ans[tp] = i - tp;
@@ -679,15 +675,13 @@ upar NEXT GREATER ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas shart ulti
 >
-> ```diff
+> ```
 > nums  = 4  5  2  10  8
 > jawab = 2  2 -1   8 -1
 >
-> -for (int i = n - 1; i >= 0; i--)   FISLA: NEXT ke liye bhi peeche se socha (9-Nov, Histogram me)
 > for (int i = 0; i < nums.size(); i++)
 >
-> -   while (!st.empty() && nums[st.top()] >= nums[i])   FISLA: barabar chhota nahi hota (5-Oct, Histogram me)
->     while (!st.empty() && nums[st.top()] > nums[i])
+>     while (!st.empty() && nums[st.top()] > nums[i])            >= nahi, barabar chhota nahi hota
 >         int topp = st.top();  st.pop();
 >         ans[topp] = nums[i];
 >             i = 2 (2): 5 nikla, 4 bhi nikla, dono ka jawab 2
@@ -1231,7 +1225,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```diff
+> ```
 > heights = 2  1  5  6  2  3        jawab 10
 >
 > 6 |             #
@@ -1248,8 +1242,6 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >     right me index 4 (height 2) chhota, wahin ruki
 >     beech me index 2 aur 3, yaani 5 x 2 = 10
 >
-> -while (... && heights[i] > heights[st.top()])   FISLA: shart ulti, line ko CHHOTA rokta hai, bada nahi (9-Nov)
-> -vector<int> ns(n, -1);   FISLA: right me chhota na mile to deewar n pe, -1 se width minus me (do baar)
 > ns = upar wala NEXT SMALLER, bas number ki jagah INDEX, aur chhota na mile to n
 >      n - 1 bhi nahi: [2,4] me aakhri bar chhoot jaata, 2 aata, sahi 4
 > ps = upar wala PREVIOUS SMALLER, bas number ki jagah INDEX, chhota na mile to -1 hi
@@ -1267,15 +1259,6 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >
 > return ans;
 > ```
->
-> <details><summary>Baaki asli fisle (khol)</summary>
->
-> - (5-Oct REDO_1) `>=` laga diya: `[3,3,3,3]` pe barabar wala bhi deewar ban gaya (dono taraf `>=` ho to 12 ki jagah 3).
-> - (5-Oct REDO_1) `ans.push` likha, phir khud pakda: `ans[tp] = i`, jawab TOP wale ka.
-> - (9-Nov REDO_2) NS aur PS dono me loop kidhar se chale, 38 min yahin gaye. NEXT = 0 se, PREV = n - 1 se.
-> - (9-Nov REDO_2) "2 ka jawab abhi kahan se laaun, stack to khaali hai?" Kahin se nahi, default pehle se bhara hai.
->
-> </details>
 >
 > - **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki height maano -> left-right tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
 
