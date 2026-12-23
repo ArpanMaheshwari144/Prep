@@ -6,7 +6,7 @@
 > **Pehle map me partner DEKHO, phir apna DAALO.**
 > Ulta kiya to number khud se hi jodi bana lega: Two Sum me `mp[nums[i]] = i` check ke BAAD.
 >
-> **Yaad hai?** Aaj (13-Dec) longest subarray sum ke redo me `[1,-1,5,-2,3]`, k = 3 pe tune khud pakda tha ki `mp[0] = -1` kyun:
+> **Yaad hai?** 13-Dec, longest subarray sum ke redo me `[1,-1,5,-2,3]`, k = 3 pe tune khud pakda tha ki `mp[0] = -1` kyun:
 > index 0 se 3 tak jod 3, tukda 4 lamba. `mp[0] = 0` rakha to 3 - 0 = 3 aata, sahi 4 hai.
 
 **Is file ke upar:** KAB · ek dhaancha (pehle dekho, phir daalo) · milte-julte
@@ -233,6 +233,7 @@ upar ISOMORPHIC ka bhai.
 > pattern = "abba",  s = "dog cat cat dog"        jawab true      a = dog,  b = cat
 >
 > stringstream ss(s);
+> string word;
 > int i = 0,  j = 0;                  i = pattern ka index,  j = kitne word aaye
 >
 > -while (ss >> word && ss2 >> word2)   FISLA: pattern "abba" me space hai hi nahi, uspe index i se chalo (16-Jul)

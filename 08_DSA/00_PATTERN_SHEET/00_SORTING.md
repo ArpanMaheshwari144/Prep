@@ -84,6 +84,10 @@ Kyun:   minus wale bhi chhote se bade.
 >                \            /
 >                 [1, 2, 3, 5]
 >
+> pehli call:  mergeSort(nums, 0, nums.size() - 1);
+> code me merge UPAR likhna, mergeSort uske neeche
+>
+>
 > mergeSort(nums, l, r):
 >
 > if (l >= r) return;                ek number apne aap sorted

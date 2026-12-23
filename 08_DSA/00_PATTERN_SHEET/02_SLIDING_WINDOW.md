@@ -44,7 +44,8 @@
 >
 > | Is file me | andar | `ans` kahan |
 > |---|---|---|
-> | Fixed Size K · Max Points from Cards · Contains Duplicate II · Find All Anagrams · Permutation in String | **IF** | if ke andar |
+> | Fixed Size K · Max Points from Cards · Find All Anagrams · Permutation in String | **IF** | if ke andar |
+> | Contains Duplicate II | **IF** (sirf purana nikaalne ko) | if se PEHLE, `st.count` pe |
 > | LAMBA WALE (saaton) · Subarray Product Less Than K | **WHILE** (kharab hai tab tak nikaalo) | while ke BAAD |
 > | Minimum Size Subarray Sum · Minimum Window Substring | **WHILE** (theek hai tab tak nikaalo) | while ke ANDAR |
 >
@@ -226,6 +227,7 @@ Kyun:   khaali string, koi substring hi nahi.
 > ```
 > s = a b c a b c b b                jawab 3
 >
+> unordered_map<char, int> mp;       window me kaun kitni baar
 > int ans = INT_MIN,  i = 0,  j = 0
 >
 > while (j < s.size())
@@ -351,7 +353,8 @@ upar NO-REPEAT ka bhai.
 >         i++;                       SABSE BAAD me, warna s[i] agla character ban jaata
 >                                    maxFreq ghatana nahi (neeche CORE TRICK)
 >
->     maxLen = max(maxLen, j - i + 1);
+>     if (j - i + 1 - maxFreq <= k)
+>         maxLen = max(maxLen, j - i + 1);
 >     j++;
 >
 > return maxLen;
@@ -458,7 +461,7 @@ Kyun:   koi 1 hai hi nahi, aur k = 0, ek bhi zero flip nahi kar sakte. = 0.
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> (11-Dec grill) pehle LC-424 wala "max frequency" socha. Yahan sirf 0 ki ginti (`[0,0,0,1]`, k = 1 pe max frequency 3 deti, sahi 2).
+> (11-Dec grill) pehle LC-424 wala "max frequency" socha. Yahan sirf 0 ki ginti (`[0,0,0,1]`, k = 1 pe LC-424 wala code 4 deta, sahi 2).
 >
 > **Max Consecutive Ones III (LC-1004) me bhi if ya while?** nums = [1, 0, 0], k = 1. j = 2 pe doosra 0 aaya.
 >

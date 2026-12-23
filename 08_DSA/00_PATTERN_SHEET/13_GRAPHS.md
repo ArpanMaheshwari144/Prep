@@ -130,7 +130,7 @@
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Q1 OUTER-LOOP chahiye? (SABSE bada -- yehi trick)**
 >
-> kitne group / poora graph / disconnected -> HAAN · ek source -> target / ek hi component -> NAHI: sirf source se EK traversal (Path-Exists). Poora neeche Q1 me.
+> kitne group / poora graph / disconnected -> HAAN · ek source -> target / ek hi component -> NAHI: sirf source se EK traversal (Path-Exists).
 >
 > **Aasaan shabdon me:** "kitne group / toota graph" -> har andekhe node pe naya traversal. "ek source se target" -> ek hi traversal.
 
@@ -1689,7 +1689,7 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: padosi list me nahi diye; har character ko a se z badlo, set me mila = padosi. Mila to set se HATAO.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ WORD LADDER (LC-127)
 
@@ -2262,7 +2262,7 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: map me purana -> naya. Naya nahi bana to banao, phir naye JODO.**
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ CLONE GRAPH (LC-133)
 
@@ -3181,7 +3181,7 @@ int minCostConnectPoints(vector<vector<int>> &points)
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, alag family: DSU.** Groups banane hain, edge ek-ek aati hai aur do group jodti hai.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ DSU (Union-Find)
 

@@ -1470,6 +1470,7 @@ upar TWO SUM II ka bhai.
 > ```diff
 > nums :  -1 0 1 2 -1 -4                     jawab [-1, -1, 2]  aur  [-1, 0, 1]
 >
+> vector<vector<int>> ans;
 > sort(begin(nums), end(nums));              -4 -1 -1 0 1 2
 >
 > for (int i = 0; i < nums.size(); i++)
@@ -2360,7 +2361,7 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: jo deewar chhoti (height[left] <= height[right]) usi taraf faisla; leftMax bada to paani jodo, warna leftMax badlo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ TRAPPING RAIN WATER (LC-42)
 
@@ -2503,6 +2504,7 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 >   +------------
 >      0  1  2  3
 >
+> n = height.size()
 > left = 0,  right = n - 1,  leftMax = 0,  rightMax = 0,  ans = 0
 >
 > while (left < right)
@@ -2844,7 +2846,7 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 >
 > <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
-> Pehle recursion ki khushboo aayi; substring lagaatar hai, skip nahi, to choice nahi. Phir tera nikala: odd length ka ek mid, even ke do mid (`"abba"` me `bb` centre).
+> Substring lagaatar hai, skip nahi, to choice (recursion) nahi. Tera nikala: odd length ka ek mid, even ke do mid (`"abba"` me `bb` centre).
 >
 > - 18-Sep grill (LC-5 Longest Palindromic Substring, "babad" -> "bab"): "SW + anagram" bola. Palindrome window badhne pe kabhi banta kabhi tootta, chhota kab karna koi niyam nahi = SW nahi. Beech se dono taraf phailo (isi sawaal ka engine).
 >

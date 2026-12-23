@@ -1354,7 +1354,7 @@ vector<vector<string>> partition(string s)
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: grid pe raasta. MARK -> 4 taraf -> UN-MARK (wapas aate hi).**
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ WORD SEARCH (LC-79)
 
@@ -1546,7 +1546,7 @@ bool exist(vector<vector<char>> &board, string word) {
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: har level pe do hi choice, `(` (open < n) aur `)` (close < open), dono alag `if`.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ GENERATE PARENTHESES (LC-22)
 
@@ -1689,7 +1689,7 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: har level = ek DIGIT, for loop us digit ke saare character pe, neeche `index + 1` (agla digit).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
 

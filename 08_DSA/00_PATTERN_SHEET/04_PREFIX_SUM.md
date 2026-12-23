@@ -7,9 +7,9 @@
 >
 > **Aasaan shabdon me:** chalta jod pehle se rakh lo, phir kisi bhi tukde ka jod ek ghatao se: `sum[j] - sum[i - 1]`.
 >
-> **Yaad hai?** Aaj (14-Dec) Product Except Self ka redo: left wala guna aur right wala guna, wahi prefix ka hi roop hai.
+> **Yaad hai?** 14-Dec, Product Except Self ka redo: left wala guna aur right wala guna, wahi prefix ka hi roop hai.
 
-**Is file ke upar:** KAB · milte-julte (map me pehle 0 = PREFIX + MAP parivaar ke box me)
+**Is file ke upar:** KAB · milte-julte (map me pehle 0 = SUBARRAY SUM K, LC-560 ke dabbe me)
 
 <br>
 
@@ -169,6 +169,9 @@ upar PIVOT ka bhai.
 > ```
 > nums :  1  2  3  4                  jawab [24, 12, 8, 6]        division mana
 >
+> int n = nums.size();
+> vector<int> left(n, 1), right(n, 1), ans(n, 1);
+>
 > int prod = 1;
 > for (int i = 0; i < n; i++)
 >     left[i] = prod;                 pehle likho, phir guna: khud nahi ghusna chahiye
@@ -179,7 +182,10 @@ upar PIVOT ka bhai.
 >     right[i] = prod;
 >     prod *= nums[i];                right = 24  12  4  1
 >
-> ans[i] = left[i] * right[i];        24  12  8  6
+> for (int i = 0; i < n; i++)
+>     ans[i] = left[i] * right[i];    24  12  8  6
+>
+> return ans;
 > ```
 
 <br>
@@ -663,6 +669,8 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > mp = {sum  ->  wo sum PEHLI baar kis index pe bana}
 >
+> int sum = 0,  ans = 0
+>
 > mp[0] = -1;                         sum 0 to shuru se pehle hi tha. Index 0 se ek pehle = -1
 >
 > for (int i = 0; i < nums.size(); i++)
@@ -906,14 +914,6 @@ i=2 (5):  5 > K -> lastWall = 2  ->  lastK = 0 > 2 nahi  ->  kuch nahi juda  -> 
 i=3 (3):  3 == K -> lastK = 3  ->  3 > 2  ->  count += 3 - 2 = 1  ->  count = 3   [3]
 i=4 (2):  kuch nahi badla, lastK = 3, lastWall = 2  ->  count += 1  ->  count = 4   [3,2]
 answer = 4
-```
-
-</details>
-
-<details><summary>purani galti (7-Nov REDO_2) (dry run ke baad khol)</summary>
-
-```
-★ 7-Nov REDO_2 ki galti: lastWall = arr[i] likha (8, 4...)  ->  INDEX chahiye (0, 4...), ginti index se banti
 ```
 
 </details>
