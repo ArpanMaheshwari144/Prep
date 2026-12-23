@@ -2183,39 +2183,26 @@ upar DAILY TEMPERATURES ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi (chhote top pop, phir push), bas chaar jagah badla: stack me JODI, jawab AAJ ka
+> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi (chhote top nikaalo, phir push), bas stack me jodi {price, span}
 >
 > ```
-> din  :   0    1    2    3    4          (ek-ek din daam aata hai, poora array haath me nahi)
-> daam :  80   60   70   60   75
-> span :   1    1    2    1    4          SPAN = aaj se peeche lagaatar kitne din daam
->                                         aaj se kam ya barabar, aaj ko milake
+> daam = 80  60  70  60  75          ek-ek din aata hai, poora array haath me nahi
+> span =  1   1   2   1   4
 >
-> badla 1: stack<pair<int, int>> st       {price, span} ki JODI, index nahi
+> next(price):                       har din ek baar chalta
 >
+> int span = 1;                      <- YAHAN FISLA THA (0 rakha, aaj ka din khud bhi gino)
 >
-> next(price)                             ye har din ek baar chalta, isliye i ka loop nahi
+> while (!st.empty() && st.top().first <= price)
+>                                    <- YAHAN FISLA THA (< likha, barabar wala din bhi ginna hai)
+>     span += st.top().second;       <- YAHAN FISLA THA (nikaale hue ka span nahi joda)
+>     st.pop();
+>         70 aaya: 60 nikla, span 1 + 1 = 2, stack me {80,1} {70,2}
+>         60 aaya: kuch nahi nikla, {60,1}
+>         75 aaya: 60 nikla, 1 + 1 = 2.  70 nikla, 2 + 2 = 4.  80 bada, ruko
 >
-> badla 2: int span = 1;                  1 kyun, 0 nahi: aaj ka din khud     <- YAHAN FISLA THA
->
->
-> badla 3: while (!st.empty() && st.top().first <= price)
->
->         span += st.top().second;        jo hataya, uska span apne me jodo     <- YAHAN FISLA THA
->         st.pop();
->
->         din 4 (75)     top {60,1}     60 <= 75 haan     span = 1 + 1 = 2
->                        top {70,2}     70 <= 75 haan     span = 2 + 2 = 4
->                        top {80,1}     80 <= 75 nahi     ruk gaye
->
->         <= kyun, < nahi: barabar daam wala din bhi span me aata     <- YAHAN FISLA THA
->
->
-> badla 4: st.push({price, span});        poora span saath kyun: din 1 ka 60 hat chuka tha,
->         din 2     {70,2}                uski ginti 70 ke 2 me bachi, wahi din 4 ko mili
->
->
-> return span;                            aaj ka jawab turant, ans array nahi
+> st.push({price, span});
+> return span;
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
@@ -2867,55 +2854,32 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (ye kaam copy pe likh, phir har STEP ke neeche wala chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> push(5)  push(6)  push(7)  pop()  push(8)  pop()         (queue = jo pehle aaya wo pehle nikle)
-> pehla pop -> 5, doosra pop -> 6.
+> push 5, push 6, push 7, pop, push 8, pop          pehla pop 5, doosra pop 6
 >
-> do stack:   input  = push yahan
->             output = pop / peek yahan se
+> input = push yahan,   output = pop / peek yahan se
 >
+> push(x):   input.push(x);
+>     input me 5 6 7, upar 7
 >
-> STEP 1: push(x)
+> pop():
+>     if (output.empty())            <- YAHAN FISLA THA (output me maal tha tab bhi palat diya)
+>         while (!input.empty())
+>             output.push(input.top());
+>             input.pop();
+>                 output me 7 6 5, upar 5
 >
->     input.push(x);
->         push 5, 6, 7      input: 5 6 7 (7 upar)      output: khaali
->
->
-> STEP 2: pop()
->
->     output.empty()  ->  tabhi palto     jab tak input khaali na ho:
->                                             output.push(input.top());
->                                             input.pop();
->
->         pehla pop         output khaali hai, haan palto
->                           input: khaali              output: 7 6 5 (5 upar)
->
->     x = output.top();                   PEHLE bachao     <- YAHAN FISLA THA (pehle pop kiya)
->         pehla pop         x = 5         pehle pop karte to upar 6 hota, wahi lautta
->
+>     int x = output.top();          <- YAHAN FISLA THA (pehle pop kiya, phir top padha)
 >     output.pop();
->         pehla pop         output: 7 6 (6 upar)
+>     return x;
+>         5 nikla, output me 7 6
+>         push 8 hua, wo input me
+>         doosra pop: output khaali nahi, palto mat, seedha 6 nikla
 >
->     return x;             5 nikla
->
->
->     push(8)               input: 8                   output: 7 6 (6 upar)
->
->
->     doosra pop            output khaali hai ? nahi, 7 6 bache, mat palto     <- YAHAN FISLA THA
->                           palta to 8 upar aa jaata aur order toot jaata
->                           x = 6, 6 nikla             output: 7
->
->
-> STEP 3: peek()            wahi palto (output khaali ho tabhi), phir
->
->     return output.top();                sirf dekhna, pop nahi
->
->
-> STEP 4: empty()           input aur output DONO khaali  ->  true,  warna false
->         yahan             input: 8,  output: 7       ->  false
+> peek():    pop() hi, bas output.top() lautao, nikaalo mat
+> empty():   input aur output dono khaali
 > ```
 
 > [!NOTE]
@@ -3064,44 +3028,24 @@ ans = 6  (pehle nikla = b)
 >
 > **MATHS (pattern nahi, pehle se pata):** C++ me int `/` zero ki taraf kaatta hai. 13 / 5 = 2 · -7 / 2 = -3 (-4 nahi).
 >
-> **▸ COPY + TEMPLATE** (tokens copy pe likh, phir har line ke neeche wala token chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> tokens :  4   13   5   /   +            (operator apne dono number ke BAAD aata hai)
->                                         13 / 5 = 2, phir 4 + 2 = 6
+> tokens = 4  13  5  /  +            13 / 5 = 2,  4 + 2 = 6
 >
+> for (auto &token : tokens)
 >
-> solve(a, b, token)                      token jo ho, wahi hisaab lautao
->         +   ->  a + b
->         -   ->  a - b
->         /   ->  a / b
->         *   ->  a * b                   (code me long karke guna)
+>     if (token == "+" || token == "-" || token == "/" || token == "*")
+>         int b = st.top();  st.pop();
+>         int a = st.top();  st.pop();
+>         a aur b pe wahi token lagao, jawab wapas stack me
+>             "/" aaya: b = 5, a = 13, 13 / 5 = 2, wapas stack me
+>             pehle nikla wo b, ulta kiya to 5 / 13 = 0
 >
+>     else
+>         st.push(stoi(token));
 >
-> evalRPN(tokens)
->
-> stack<int> st                           stack me NUMBER
->
->
-> har token pe loop
->
->     token == "+" || "-" || "/" || "*"   ->  operator aaya, sabse baad wale do nikaalo
->
->         b = st.top(),  st.pop()         PEHLE b kyun: upar wala = doosra number (right wala)
->         a = st.top(),  st.pop()         phir a = pehla number (left wala)
->         st.push(solve(a, b, token))     jawab WAPAS stack me kyun: agla operator ise lega
->
->             token /      stack [4 13 5]     b = 5, a = 13.   13 / 5 = 2, wapas daalo     [4 2]
->                                             ulta hua to 5 / 13 = 0, galat
->
->     warna                               ->  number aaya
->
->         st.push(stoi(token));           stoi kyun: token string hai, "13" se 13
->
->             token 13     stack [4]          number, daalo                               [4 13]
->
->
-> return st.top();                        stack me ek hi bacha, 6
+> return st.top();
 > ```
 >
 > - **Arpan (19-Jun):** "token aaya to hum b aur a nikalenge aur usko evaluate karenge, aur koi string aayi to integer me convert karke stack me daalenge."
@@ -3695,48 +3639,32 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (tera wala; copy pe likh, phir har STEP ke neeche wala digit chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> 1  0  2  0  0          k = 1            aage ka 1 hatao -> 0200 -> 200
+> num = 10200,  k = 1                1 hatao, 0200 = 200
 >
-> stack<char> st, isme digit, top = right side
+> for (int i = 0; i < num.size(); i++)
+>     while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')
+>         st.pop();
+>         k--;
+>             0 aaya, top 1 bada, nikla, k = 0
+>     st.push(num[i]);
+>         ant me stack 0 2 0 0
 >
+> while (k > 0) { st.pop(); k--; }           "12345" jaisa, jahan loop me kuch nikla hi nahi
 >
-> STEP 1: har num[i] pe
+> if (st.empty()) return "0";        <- YAHAN FISLA THA, ZERO KA JAAL 1 ("10", k = 2 me sab hat gaya)
 >
->     while  !st.empty()  &&  k > 0  &&  st.top() > num[i]
->             st.pop();                   bada top hatao
->             k--;                        har pop = ek digit hataya, isliye k ki had tak
+> stack se ans me nikaalo:  "0020"           ulta aaya
 >
->     while ke baad   st.push(num[i]);
+> while (ans.size() != 0 && ans.back() == '0') ans.pop_back();
+>                                    <- YAHAN FISLA THA, ZERO KA JAAL 2 (aage ke 0 reh gaye the)
+>     "0020" ka "002"
 >
->         index 1 ka 0     stack 1,    k = 1     top 1 > 0, haan pop, k = 0       push ke baad 0
->         index 3 ka 0     stack 0 2,  k = 0     top 2 bada hai, par k khatam     push ke baad 0 2 0
->
->
-> STEP 2: k abhi bacha, while (k > 0)     ->  st.pop();  k--;
->         yahan k = 0, kuch nahi          "12345" me koi pop nahi hua tha, wahan kaam aata
->
->
-> STEP 3: st.empty()                      ->  return "0";     <- YAHAN FISLA THA (ZERO KA JAAL 1)
->         yahan 0 2 0 0 bacha             "10", k = 2 me sab hat gaya, wahan "0"
->
->
-> STEP 4: stack se ans me nikaalo         ans ULTA bana
->         ans = "0020"
->
->
-> STEP 5: jab tak  ans.size() != 0  &&  ans.back() == '0'
->             ans.pop_back();             <- YAHAN FISLA THA (ZERO KA JAAL 2)
->         "0020"  ->  "002"               peeche ke 0 = asli number ke aage ke 0
->                                         back ab 2 hai, ruk gaye
->
->
-> STEP 6: ans.size() > 0                  ->  reverse(ans), return ans;
->         "002"  ->  "200"
->
->         warna                           ->  return "0";     <- YAHAN FISLA THA (ZERO KA JAAL 3)
+> if (ans.size() > 0) { reverse(begin(ans), end(ans)); return ans; }
+>     "002" ulta "200"
+> return "0";                        <- YAHAN FISLA THA, ZERO KA JAAL 3 ("10001", k = 4 me sirf 0 bache)
 > ```
 >
 > <details><summary>Poora dry run (khol)</summary>
