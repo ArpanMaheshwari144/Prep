@@ -2302,7 +2302,8 @@ VISUAL (A-B graph):
 >             q.push(it);
 >
 >         mp[curr]->neighbors.push_back(mp[it]);     1' ki list me 2'
->                                                    ye if ke BAHAR: 2 niklega to 1 pehle se mp me hoga, par 2' ki list me 1' phir bhi jodna hai
+>                                                    ye if ke BAHAR: 2 niklega to 1 pehle se mp me hoga,
+>                                                    par 2' ki list me 1' phir bhi jodna hai
 >
 > return mp[node];
 > ```

@@ -696,7 +696,8 @@ upar COMBINATION SUM ka bhai.
 >
 > for (int i = index; i < candidates.size(); i++)
 >
->     if (i != index && candidates[i] == candidates[i - 1]) continue;    index 0 pe pehla 1 ho chuka, ab i = 1: ye bhi 1, skip, warna [1,7] do baar aata
+>     if (i != index && candidates[i] == candidates[i - 1]) continue;    index 0 pe pehla 1 ho chuka, ab i = 1: ye bhi 1,
+>                                                                        skip, warna [1,7] do baar aata
 >
 >     temp.push_back(candidates[i]);                                     index 0, i = 0, 1 daala: [1]
 >
