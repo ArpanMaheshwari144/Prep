@@ -535,8 +535,7 @@ upar BASIC BS ka bhai.
 >     int mid = low + (high - low) / 2;
 >     if (nums[mid] == target)
 >         ans[0] = mid;              push_back nahi, wahi jagah badlo
->         high = mid - 1;            sirf high hilao
->             mid 4 pe 8 mila, par index 3 pe bhi 8, LEFT dekho
+>         high = mid - 1;            sirf high hilao.   mid 4 pe 8 mila, par index 3 pe bhi 8, LEFT dekho
 >     else if (nums[mid] < target)  low = mid + 1;
 >     else                          high = mid - 1;
 >
@@ -838,8 +837,7 @@ upar FIRST & LAST / upper_bound ka bhai.
 >
 > unordered_map<string, vector<pair<int, string>>> mp;       key ki {timestamp, value} list
 >
-> set:   mp[key].push_back({timestamp, value});
->     sort nahi, waqt badhta hi aata hai
+> set:   mp[key].push_back({timestamp, value});     sort nahi, waqt badhta hi aata hai
 >
 > get:
 >     if (mp.find(key) == mp.end()) return "";
@@ -850,9 +848,8 @@ upar FIRST & LAST / upper_bound ka bhai.
 >     while (low <= high)
 >         int mid = low + (high - low) / 2;
 >         if (temp[mid].first <= timestamp)
->             ans = temp[mid].second;
+>             ans = temp[mid].second;     get(foo, 5): 1 <= 5, ans bar. Aage 4 <= 5, ans bar2
 >             low = mid + 1;
->                 get(foo, 5): 1 <= 5, ans bar. Aage 4 <= 5, ans bar2
 >         else
 >             high = mid - 1;
 >
@@ -1093,15 +1090,12 @@ time:  1  2  3  4  5  6  7  8
 > for (int i = 0; i < n; i++)
 >
 > -   int lb = lower_bound(begin(s), end(s), startTime[i]) - s.begin();   FISLA: KHATAM hona e me hai, s me nahi
->     int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();
->         [3,8]: 3 se pehle do khatam ho chuke, lb = 2
+>     int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();        [3,8]: 3 se pehle do khatam ho chuke, lb = 2
 >
 > -   int up = upper_bound(begin(s), end(s), endTime[i]) - s.begin();   FISLA: ye INDEX hai, bade = n - index
->     int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());
->         [3,8]: 8 ke baad koi shuru nahi, up = 5 - 5 = 0
+>     int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());    [3,8]: 8 ke baad koi shuru nahi, up = 5 - 5 = 0
 >
->     ans = max(ans, n - up - lb);
->         [3,8]: 5 - 0 - 2 = 3
+>     ans = max(ans, n - up - lb);                                             [3,8]: 5 - 0 - 2 = 3
 >
 > return ans;
 > ```
@@ -1318,13 +1312,10 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 >     if (nums[mid] == target) return mid;
 >
 >     if (nums[low] <= nums[mid])    <= kyun: 2 number bache to low hi mid hota
->         LEFT sorted
->         mid 3 (7): 4 <= 7, left sorted
+>         LEFT sorted                mid 3 (7): 4 <= 7, left sorted
 >
->         if (target >= nums[low] && target <= nums[mid])  high = mid - 1;
->         else                                             low = mid + 1;
->             >= kyun: target low pe bhi ho sakta, jaise 4
->             4 se 7 me 0 nahi, low = 4
+>         if (target >= nums[low] && target <= nums[mid])  high = mid - 1;     >= kyun: target low pe bhi ho sakta, jaise 4
+>         else                                             low = mid + 1;      4 se 7 me 0 nahi, low = 4
 >
 >     else
 >         RIGHT sorted
@@ -1482,11 +1473,9 @@ upar ROTATED ka bhai.
 >     int mid = low + (high - low) / 2;
 >
 >     if (nums[mid] > nums[high])
->         low = mid + 1;             mid bada, to min uske right me
+>         low = mid + 1;             mid bada, to min uske right me.   baad me mid 0 (3), high 1 (1): 3 bada, low = 1
 >     else
->         high = mid;                mid - 1 nahi, mid khud min ho sakta hai
->             mid 1 (1), high 2 (2): 1 chhota, high = 1
->             mid 0 (3), high 1 (1): 3 bada,  low = 1
+>         high = mid;                mid - 1 nahi, mid khud min ho sakta hai.   pehle mid 1 (1), high 2 (2): 1 chhota, high = 1
 >
 > return nums[low];                  index nahi, number chahiye
 >
@@ -1834,8 +1823,7 @@ upar KOKO ka bhai.
 > wazan = 3 2 2 4 1 4,  D = 3 din               jawab 6
 >
 > low  = sabse bhaari packet = 4     1 nahi, bhaari packet chadhega hi nahi
-> high = saare packet ka jod = 16    ek hi din me sab
->     accumulate(begin(weights), end(weights), 0)
+> high = saare packet ka jod = 16    ek hi din me sab.   accumulate(begin(weights), end(weights), 0)
 >
 > solve(weights, D, mid):            is capacity pe D din me ho gaya?
 >
@@ -1844,8 +1832,7 @@ upar KOKO ka bhai.
 > for (auto &w : weights)
 >     if (sum + w > mid)
 >         days++;
->         sum = 0;
->             capacity 6: 3 + 2 = 5, phir 5 + 2 = 7 > 6, naya din
+>         sum = 0;                   capacity 6: 3 + 2 = 5, phir 5 + 2 = 7 > 6, naya din
 >     sum += w;                      if ke BAHAR, wahi packet naye din pe chadha
 >
 > return days <= D;
@@ -1992,9 +1979,8 @@ upar SHIP ka bhai.
 > for (int i = 0; i < nums.size(); i++)
 >     sum += nums[i];
 >     if (sum > mid)
->         count++;
+>         count++;                   had 15: 7 + 2 + 5 = 14, 14 + 10 = 24 > 15, naya tukda 10 se shuru
 >         sum = nums[i];             0 nahi, todne wala naye tukde ka pehla hai
->             had 15: 7 + 2 + 5 = 14, 14 + 10 = 24 > 15, naya tukda 10 se shuru
 >
 > return count <= k;
 > ```
@@ -2159,8 +2145,7 @@ upar KOKO ka bhai.
 >     if (nums[i] - lastPos >= mid)
 >         count++;
 >         if (count == k) return true;
->         lastPos = nums[i];
->             distance 3: 1 pe baithi, 4 pe (4 - 1 = 3), 8 pe (8 - 4 = 4), teeno baith gayi
+>         lastPos = nums[i];         distance 3: 1 pe baithi, 4 pe (4 - 1 = 3), 8 pe (8 - 4 = 4), teeno baith gayi
 >
 > return false;
 > ```
@@ -2815,13 +2800,11 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 >
 >     if (mid % 2 == 0)
 >         if (nums[mid] == nums[mid - 1])  high = mid - 1;
->         else                             low = mid + 1;
->             mid 4: 3 aur peeche bhi 3, jodi (3, 4) = odd, even. Akela peeche hai
+>         else                             low = mid + 1;      mid 4: 3 aur peeche bhi 3, jodi (3, 4) = odd, even. Akela peeche hai
 >
 >     else
 >         if (nums[mid] != nums[mid - 1])  high = mid - 1;
->         else                             low = mid + 1;
->             mid 1: 1 aur peeche bhi 1, jodi (0, 1) = even, odd. Akela aage hai
+>         else                             low = mid + 1;      mid 1: 1 aur peeche bhi 1, jodi (0, 1) = even, odd. Akela aage hai
 >
 > return nums[high];                 low nahi, wo ek aage nikal jaata
 > ```
@@ -3229,18 +3212,12 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 >
 > while (low <= high)
 >     int Px = low + (high - low) / 2;
->     int Py = ((m + n + 1) / 2) - Px;
->         Px = 1, Py = 3 - 1 = 2
+>     int Py = ((m + n + 1) / 2) - Px;             Px = 1, Py = 3 - 1 = 2
 >
->               x1      x3
->         A:     2  |   4  9
->               x2      x4
->         B: 8  10  |   12
->
->     int x1 = (Px == 0) ? INT_MIN : A[Px - 1];
->     int x2 = (Py == 0) ? INT_MIN : B[Py - 1];
->     int x3 = (Px == m) ? INT_MAX : A[Px];
->     int x4 = (Py == n) ? INT_MAX : B[Py];
+>     int x1 = (Px == 0) ? INT_MIN : A[Px - 1];          x1      x3
+>     int x2 = (Py == 0) ? INT_MIN : B[Py - 1];    A:     2  |   4  9
+>     int x3 = (Px == m) ? INT_MAX : A[Px];              x2      x4
+>     int x4 = (Py == n) ? INT_MAX : B[Py];        B: 8  10  |   12
 >
 >     if (x1 <= x4 && x2 <= x3)      TEDHA milao
 >         if ((m + n) % 2 == 0)      ye hissa isi if ke ANDAR (17-Dec REDO_4 me yahin fisla)
@@ -3249,8 +3226,7 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 >             return max(x1, x2);
 >
 >     if (x1 > x4)  high = Px - 1;   A se zyada le liya
->     else          low = Px + 1;    A se kam liya
->         upar 10 <= 4 nahi, line galat. A se kam liya, low = 2
+>     else          low = Px + 1;    A se kam liya.   upar 10 <= 4 nahi, line galat, low = 2
 >
 >         ab Px = 2, Py = 1:
 >         A: 2  4  |  9
@@ -3397,21 +3373,18 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 >     while (low <= high)            limit tak ka AAKHRI index
 >         int mid = low + (high - low) / 2;
 >         if (dummy[mid] <= limit)
->             j = mid;
+>             j = mid;               soldier 7: limit 21, 18 bhi andar, j = 3
 >             low = mid + 1;         AAKHRI chahiye, isliye RIGHT
 >         else
 >             high = mid - 1;
->                 soldier 7: limit 21, 18 bhi andar, j = 3
 >
->     if (j == 0) ans.push_back(0);
->         soldier 2: limit 6, sirf khud bacha
+>     if (j == 0) ans.push_back(0);                              soldier 2: limit 6, sirf khud bacha
 >
 >     else
 >         int diff  = abs(nums[i] - dummy[j]);
 >         int diff2 = abs(nums[i] - dummy[0]);
 >         if (diff >= diff2) ans.push_back(dummy[j]);            bada YA barabar
->         else               ans.push_back(dummy[0]);
->             soldier 7: 18 tak 11, 2 tak 5, isliye 18
+>         else               ans.push_back(dummy[0]);            soldier 7: 18 tak 11, 2 tak 5, isliye 18
 >
 > return ans;
 > ```
@@ -3653,11 +3626,9 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 > -   1 ki takkar 4 se   FISLA: 4 to window ke ANDAR hai, takkar bahar khade 5 se hai
 >
 >     if (x - arr[mid] > arr[mid + k] - x)
->         low = mid + 1;
->             x = 5: 5 - 1 = 4 > 0, 1 zyada door, window right khiskao
+>         low = mid + 1;             x = 5: 5 - 1 = 4 > 0, 1 zyada door, window right khiskao
 >     else
->         high = mid;
->             x = 3: 3 - 1 = 2, 5 - 3 = 2, barabar pe chhota jeeta, window wahin
+>         high = mid;                x = 3: 3 - 1 = 2, 5 - 3 = 2, barabar pe chhota jeeta, window wahin
 >
 > for (int i = low; i < low + k; i++)
 >     ans.push_back(arr[i]);

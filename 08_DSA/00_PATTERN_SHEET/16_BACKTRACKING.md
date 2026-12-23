@@ -208,24 +208,19 @@ Kyun:   3 number, har ek lo ya chhodo -> 2 x 2 x 2 = 8 subset.
 >
 > solve(nums, ans, index, temp):
 >
-> ans.push_back(temp);               har nayi call ki PEHLI line
->     pehli call, temp khaali: [] likha
+> ans.push_back(temp);               har nayi call ki PEHLI line.   pehli call, temp khaali: [] likha
 >
-> for (int i = index; i < nums.size(); i++)
->     index se kyun: [2,1] wahi [1,2] hai, peeche nahi dekhna
+> for (int i = index; i < nums.size(); i++)     index se kyun: [2,1] wahi [1,2] hai, peeche nahi dekhna
 >
->     temp.push_back(nums[i]);
->         i = 0, 1 daala: [1]
+>     temp.push_back(nums[i]);                  i = 0, 1 daala: [1]
 >
->     solve(nums, ans, i + 1, temp);
->         [1] likha,    i = 1, 2 daala: [1,2]
->         [1,2] likha,  i = 2, 3 daala: [1,2,3], ye bhi likha
+>     solve(nums, ans, i + 1, temp);            [1] likha,    i = 1, 2 daala: [1,2]
+>                                               [1,2] likha,  i = 2, 3 daala: [1,2,3], ye bhi likha
 >
->     temp.pop_back();
->         3 nikla: [1,2]
+>     temp.pop_back();                          3 nikla: [1,2]
 > -       2 nikla to i ko bhi peeche le jaana socha   FISLA: har call ka apna i hai, wo hilta nahi
->         2 nikla: [1],  i yahan abhi bhi 1
->         i++ se 2, ab 3 daala: [1,3]
+>                                               2 nikla: [1],  i yahan abhi bhi 1
+>                                               i++ se 2, ab 3 daala: [1,3]
 > ```
 >
 > <details><summary>Baaki asli fisle (khol)</summary>
@@ -409,11 +404,9 @@ upar SUBSETS ka bhai.
 >
 >     temp.push_back(i);             nums hai hi nahi, number khud i
 >
->     solve(n, k, ans, i + 1, temp);
->         1 daala, phir 2 daala: [1,2], size 2 = k, likha, return
+>     solve(n, k, ans, i + 1, temp);     1 daala, phir 2 daala: [1,2], size 2 = k, likha, return
 >
->     temp.pop_back();
->         2 nikla: [1],  i++ se 3 daala: [1,3]
+>     temp.pop_back();                   2 nikla: [1],  i++ se 3 daala: [1,3]
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
@@ -539,16 +532,14 @@ upar COMBINATIONS ka bhai.
 >
 > for (int i = index; i < candidates.size(); i++)
 >
->     temp.push_back(candidates[i]);
->         2 daala: [2]
+>     temp.push_back(candidates[i]);                               2 daala: [2]
 >
->     solve2(candidates, target - candidates[i], ans, i, temp);
->         7 - 2 = 5 bacha
->         i hi bheja, isliye phir 2: [2,2], 3 bacha
+>     solve2(candidates, target - candidates[i], ans, i, temp);    7 - 2 = 5 bacha
+>                                                                  i hi bheja, isliye phir 2: [2,2], 3 bacha
 >
->     temp.pop_back();               Subsets wala hi
->         teesra 2: [2,2,2], 1 bacha. Uske aage sab minus, wapas [2,2]
->         i++ se 3 daala: [2,2,3], 0 bacha, likha
+>     temp.pop_back();                                             Subsets wala hi
+>                                                                  teesra 2: [2,2,2], 1 bacha. Uske aage sab minus, wapas [2,2]
+>                                                                  i++ se 3 daala: [2,2,3], 0 bacha, likha
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
@@ -705,16 +696,13 @@ upar COMBINATION SUM ka bhai.
 >
 > for (int i = index; i < candidates.size(); i++)
 >
->     if (i != index && candidates[i] == candidates[i - 1]) continue;
->         index 0 pe pehla 1 ho chuka, ab i = 1: ye bhi 1, skip, warna [1,7] do baar aata
+>     if (i != index && candidates[i] == candidates[i - 1]) continue;    index 0 pe pehla 1 ho chuka, ab i = 1: ye bhi 1, skip, warna [1,7] do baar aata
 >
->     temp.push_back(candidates[i]);
->         index 0, i = 0, 1 daala: [1]
+>     temp.push_back(candidates[i]);                                     index 0, i = 0, 1 daala: [1]
 >
->     solve(candidates, target - candidates[i], ans, i + 1, temp);
->         8 - 1 = 7 bacha, har index ek hi baar, isliye i + 1
->         index 1, i = 1: ye bhi 1 hai, par i == index, skip nahi: [1,1]
->         i > 0 likha hota to ye kat jaata, [1,1,6] gum
+>     solve(candidates, target - candidates[i], ans, i + 1, temp);       8 - 1 = 7 bacha, har index ek hi baar, isliye i + 1
+>                                                                        index 1, i = 1: ye bhi 1 hai, par i == index, skip nahi: [1,1]
+>                                                                        i > 0 likha hota to ye kat jaata, [1,1,6] gum
 >
 >     temp.pop_back();
 > ```
@@ -865,11 +853,10 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 >
 > for (int i = index; i < nums.size(); i++)
 >
->     if (i != index && nums[i] == nums[i - 1]) continue;
->         index 0 pe pehla 2 ho chuka, ab i = 2: ye bhi 2, skip, warna [2] do baar
+>     if (i != index && nums[i] == nums[i - 1]) continue;    index 0 pe pehla 2 ho chuka, ab i = 2: ye bhi 2, skip, warna [2] do baar
 >
->     temp.push_back(nums[i]);       i, index nahi: index khada rehta hai
->         index 0, i = 1, 2 daala: [2]
+>     temp.push_back(nums[i]);                               i, index nahi: index khada rehta hai
+>                                                            index 0, i = 1, 2 daala: [2]
 >
 >     solve(nums, ans, i + 1, temp);
 >     temp.pop_back();
@@ -1007,23 +994,19 @@ upar SUBSETS ka bhai.
 >
 > if (temp.size() == nums.size()) { ans.push_back(temp); return; }
 >
-> for (int i = 0; i < nums.size(); i++)
->     0 se kyun: [2,1,3] me 2 ke baad peeche wala 1 bhi aaya
+> for (int i = 0; i < nums.size(); i++)    0 se kyun: [2,1,3] me 2 ke baad peeche wala 1 bhi aaya
 >
 >     if (used[i]) continue;
 >
 >     temp.push_back(nums[i]);
->     used[i] = true;
->         1 daala: [1],  used = [T, F, F]
+>     used[i] = true;                      1 daala: [1],  used = [T, F, F]
 >
->     solve(nums, temp, used, ans);
->         phir 0 se: 1 used hai, skip
->         2 daala: [1,2],  phir 3 daala: [1,2,3], likha
+>     solve(nums, temp, used, ans);        phir 0 se: 1 used hai, skip
+>                                          2 daala: [1,2],  phir 3 daala: [1,2,3], likha
 >
->     temp.pop_back();
->     used[i] = false;               lete waqt do cheez ki thi, wapas bhi dono
->         3 nikla, 2 nikla: [1],  used = [T, F, F]
->         i++ se 3 daala: [1,3],  2 ab free hai: [1,3,2]
+>     temp.pop_back();                     lete waqt do cheez ki thi, wapas bhi dono
+>     used[i] = false;                     3 nikla, 2 nikla: [1],  used = [T, F, F]
+>                                          i++ se 3 daala: [1,3],  2 ab free hai: [1,3,2]
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
@@ -1253,23 +1236,19 @@ upar SUBSETS (for loop wala form) ka bhai.
 >
 > if (index >= s.size()) { ans.push_back(curr); return; }
 >
-> for (int i = index; i < s.size(); i++)
->     index = tukde ka pehla akshar,  i = aakhri
+> for (int i = index; i < s.size(); i++)         index = tukde ka pehla akshar,  i = aakhri
 >
 >     if (isPalindrome(s, index, i))             ye teeno line iske andar
 >
 > -       curr.push_back(s.substr(index, index - i + 1));   FISLA: ulta ghataya, "aa" ki jagah khaali tukda
->         curr.push_back(s.substr(index, i - index + 1));
->             index 0, i = 0: length 0 - 0 + 1 = 1, "a" daala: [a]
+>         curr.push_back(s.substr(index, i - index + 1));    index 0, i = 0: length 0 - 0 + 1 = 1, "a" daala: [a]
 >
->         solve(s, i + 1, curr, ans);
->             index 1 se "a", index 2 se "b": [a, a, b], likha
+>         solve(s, i + 1, curr, ans);                        index 1 se "a", index 2 se "b": [a, a, b], likha
 >
->         curr.pop_back();
+>         curr.pop_back();                                   sab nikla: [ ],  index 0, i wahin 0 pe mila
 > -           i ko peeche le jaana socha   FISLA: Subsets wali hi, us call ka i wahin khada milta hai
->             sab nikla: [ ],  index 0, i wahin 0 pe mila
->             i++ se 1: "aa", length 1 - 0 + 1 = 2: [aa]
->             solve(i + 1) = solve(2), "b" daala: [aa, b], likha
+>                                                            i++ se 1: "aa", length 1 - 0 + 1 = 2: [aa]
+>                                                            solve(i + 1) = solve(2), "b" daala: [aa, b], likha
 >
 >
 > isPalindrome(s, l, r):
@@ -1418,26 +1397,20 @@ Kyun:   ek hi cell "a", word bhi "a".
 > solve(board, word, index, i, j, m, n, vis):
 >
 > if (i < 0 || i >= m || j < 0 || j >= n || vis[i][j] || board[i][j] != word[index])
->     return false;
->         bahar wali jaanch PEHLE, warna board[i][j] hi bahar
+>     return false;                  bahar wali jaanch PEHLE, warna board[i][j] hi bahar
 >
 > vis[i][j] = true;
-> index++;
->     A mil gaya, index 1, ab B chahiye
+> index++;                           A mil gaya, index 1, ab B chahiye
 >
-> if (solve(board, word, index, i + 1, j, m, n, vis) ||
->     solve(board, word, index, i, j + 1, m, n, vis) ||
+> if (solve(board, word, index, i + 1, j, m, n, vis) ||    neeche S: B nahi, false
+>     solve(board, word, index, i, j + 1, m, n, vis) ||    right B: mila, aage badho. Baaki do call gayi hi nahi
 >     solve(board, word, index, i - 1, j, m, n, vis) ||
 >     solve(board, word, index, i, j - 1, m, n, vis))
 >     return true;
->         neeche S: B nahi, false
->         right B: mila, aage badho. Baaki do call gayi hi nahi
 >
-> vis[i][j] = false;                 un-mark
->     ye raasta fail hua, par doosre raaste ko yahi cell chahiye ho sakta
+> vis[i][j] = false;                 un-mark: ye raasta fail hua, par doosre raaste ko yahi cell chahiye ho sakta
 >
-> return index == word.size();
->     aakhri D pe index 6 = length 6, true
+> return index == word.size();       aakhri D pe index 6 = length 6, true
 >
 >
 > exist(board, word):
@@ -1445,11 +1418,9 @@ Kyun:   ek hi cell "a", word bhi "a".
 > har cell (i, j) pe:
 >     if (board[i][j] == word[0])
 > -       if (solve(...) == false) return false;   FISLA: pehla A fail hua aur poora board chhod diya
->         if (solve(board, word, 0, i, j, m, n, vis) == true) return true;
->             ek A fail hua to agla A try karo
+>         if (solve(board, word, 0, i, j, m, n, vis) == true) return true;    ek A fail hua to agla A try karo
 >
-> return false;
->     saare cell dekh liye, kahin nahi mila
+> return false;                      saare cell dekh liye, kahin nahi mila
 > ```
 >
 > <details><summary>Baaki asli fisle (khol)</summary>
@@ -1629,18 +1600,13 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 >
 > if (open == n && close == n) { ans.push_back(path); return; }
 >
-> if (open < n)
+> if (open < n)                                              0 < 2: "("     1 < 2: "(("     2 < 2 nahi, ab neeche
 >     solve(open + 1, close, path + '(', ans, n);            return NAHI, neeche wala if bhi chalna hai
->         0 < 2: "("
->         1 < 2: "(("
->         2 < 2 nahi, ab neeche
 >
 > -else if (close < open)   FISLA: khud pakda (22-Sep), yahan dono raaste banane hain, ek nahi
-> if (close < open)
->     solve(open, close + 1, path + ')', ans, n);
->         "((" pe 0 < 2: "(()",  phir "(())", likha
->         wapas "(" pe, open 1, close 0:  0 < 1: "()",  phir "()(",  phir "()()", likha
->         else if hota to "(" pe sirf upar wala chalta, "()()" gum
+> if (close < open)                                          "((" pe 0 < 2: "(()",  phir "(())", likha
+>     solve(open, close + 1, path + ')', ans, n);            wapas "(" pe, open 1, close 0:  0 < 1: "()",  phir "()(",  phir "()()", likha
+>                                                            else if hota to "(" pe sirf upar wala chalta, "()()" gum
 >
 > pop nahi, kyunki path + '(' naya copy hai, purana "(" waisa hi mila
 > ```
@@ -1762,7 +1728,7 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 > if (digits.size() == 0) return {};         warna [""] aata
 >
 > mp['2'] = "abc", mp['3'] = "def" ...       key character '2', number 2 nahi
->     chaar akshar wale do:  '7' = "pqrs",  '9' = "wxyz"
+>                                            chaar akshar wale do:  '7' = "pqrs",  '9' = "wxyz"
 > ans, temp function ke ANDAR            GLOBAL rakha to doosri baar me pichhle jawab bhi jud jaate
 >
 > pehli call: solve(0, temp, mp, ans, digits)
@@ -1771,22 +1737,17 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 >
 > if (index >= digits.size()) { ans.push_back(temp); return; }
 >
-> string str = mp[digits[index]];
->     index 0: digits[0] = '2', str = "abc"
+> string str = mp[digits[index]];                 index 0: digits[0] = '2', str = "abc"
 >
-> for (int i = 0; i < str.size(); i++)
->     index = kaunsa digit,  i = us digit ka kaunsa character
+> for (int i = 0; i < str.size(); i++)            index = kaunsa digit,  i = us digit ka kaunsa character
 >
->     temp.push_back(str[i]);
->         i = 0: "a"
+>     temp.push_back(str[i]);                     i = 0: "a"
 >
->     solve(index + 1, temp, mp, ans, digits);
->         index 1, str = "def", i = 0, d daala: "ad"
->         i + 1 hota to 0 + 1 = 1, phir wahi digit 3, kabhi khatam nahi
->         index + 1 = 2 = digits ki length, "ad" likha
+>     solve(index + 1, temp, mp, ans, digits);    index 1, str = "def", i = 0, d daala: "ad"
+>                                                 i + 1 hota to 0 + 1 = 1, phir wahi digit 3, kabhi khatam nahi
+>                                                 index + 1 = 2 = digits ki length, "ad" likha
 >
->     temp.pop_back();
->         d nikla: "a",  i++ se e daala: "ae"
+>     temp.pop_back();                            d nikla: "a",  i++ se e daala: "ae"
 > ```
 >
 > <details open><summary>TASVEER: upar teer = index, kaunsa DIGIT; neeche teer = i, us digit ka kaunsa CHARACTER</summary>

@@ -182,12 +182,10 @@ ans = [1,3]
 >
 > for (int i = 1; i < intervals.size(); i++)
 >     if (ans.back()[1] >= intervals[i][0])     >= kyun: chhoone wale bhi jude
->         ans.back()[1] = max(ans.back()[1], intervals[i][1]);
->             [2,6]:   3 >= 2, end = max(3, 6) = 6, ans = [1,6]
->             max kyun: [1,10] ke baad [2,3] aaye to end 10 hi rahe
+>         ans.back()[1] = max(ans.back()[1], intervals[i][1]);     [2,6]:   3 >= 2, end = max(3, 6) = 6, ans = [1,6]
+>                                                                  max kyun: [1,10] ke baad [2,3] aaye to end 10 hi rahe
 >     else
->         ans.push_back(intervals[i]);
->             [8,10]:  6 >= 8 nahi, naya
+>         ans.push_back(intervals[i]);                             [8,10]:  6 >= 8 nahi, naya
 >
 > return ans;
 > ```
@@ -416,13 +414,11 @@ upar MERGE ka bhai.
 >
 > -   else if (intervals[i][1] > newInterval[1])   FISLA: END dekha, [1,5] me naya [2,3] pe bhi break (10-Dec)
 >     else if (intervals[i][0] > newInterval[1])    naye ke BAAD SHURU
->         break;
->             [6,9]:  6 > 5, ruko
+>         break;                                    [6,9]:  6 > 5, ruko
 >
 >     else                                          takraaya, naye ko bada karo
 >         newInterval[0] = min(newInterval[0], intervals[i][0]);
->         newInterval[1] = max(newInterval[1], intervals[i][1]);
->             [1,3]:  3 < 2 nahi, 1 > 5 nahi, naya = [1,5]
+>         newInterval[1] = max(newInterval[1], intervals[i][1]);     [1,3]:  3 < 2 nahi, 1 > 5 nahi, naya = [1,5]
 >
 >     count++;                                      break wala nahi gina, count 1
 >

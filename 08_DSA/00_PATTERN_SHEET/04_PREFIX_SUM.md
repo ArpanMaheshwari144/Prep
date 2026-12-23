@@ -365,8 +365,7 @@ Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho. Tukda
 >
 > for (int i = 0; i < nums.size(); i++)
 >     sum += nums[i];
->     count += mp[sum - k];
->                                        index 2 pe: sum 6, 6 - 3 = 3, wo index 1 pe bana tha  ->  [3] mila
+>     count += mp[sum - k];           index 2 pe: sum 6, 6 - 3 = 3, wo index 1 pe bana tha  ->  [3] mila
 >     mp[sum]++;                      PEHLE dhoondho, PHIR apna daalo
 >
 > return count;
@@ -468,7 +467,7 @@ upar SUBARRAY SUM = K ka bhai.
 >     sum += it;
 >     int rem = (sum % k + k) % k;    rem chalte SUM ka, ek number ka nahi.  + k kyun: -1 % 3 = -1
 >     count += mp[rem];               sum - k nahi, WAHI rem dhoondho
->                                        rem 1, 0, 0     mila 0, phir 1, phir 2  =  3
+>                                     rem 1, 0, 0     mila 0, phir 1, phir 2  =  3
 >     mp[rem]++;
 >
 > return count;
@@ -676,18 +675,13 @@ upar SUBARRAY SUM = K ka bhai.
 > for (int i = 0; i < nums.size(); i++)
 >     sum += nums[i];
 >
->     if (mp.count(sum - k))
->         ans = max(ans, i - mp[sum - k]);
+>     if (mp.count(sum - k))                   index 3 pe khade ho:    sum = 3,   sum - k = 3 - 3 = 0
+>         ans = max(ans, i - mp[sum - k]);     0 kahan bana tha?       mp[0] = -1, yaani shuru se pehle
+>                                              length = i - mp[0]  =  index 3 - (-1)  =  4
+>                                              + 1 nahi lagana: mp wala index tukde me nahi hai
 >
->             index 3 pe khade ho:    sum = 3,   sum - k = 3 - 3 = 0
->             0 kahan bana tha?       mp[0] = -1, yaani shuru se pehle
->             length = i - mp[0]  =  index 3 - (-1)  =  4
->
->             + 1 nahi lagana: mp wala index tukde me nahi hai
->
->     if (!mp.count(sum))
->         mp[sum] = i;                sirf PEHLI baar likho
->             index 1 pe sum phir 0 bana. Likh dete to mp[0] = 1, length 3 - 1 = 2 reh jaati
+>     if (!mp.count(sum))                      sirf PEHLI baar likho
+>         mp[sum] = i;                         index 1 pe sum phir 0 bana. Likh dete to mp[0] = 1, length 3 - 1 = 2 reh jaati
 >
 > return ans;
 > ```

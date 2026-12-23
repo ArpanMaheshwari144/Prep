@@ -106,8 +106,7 @@ Kyun:   minus wale bhi chhote se bade.
 >
 > int k = l;                         pehle sirf COPY
 > for (int i = 0; i < n1; i++) { L[i] = nums[k]; k++; }
-> for (int i = 0; i < n2; i++) { R[i] = nums[k]; k++; }
->     L = [2, 3],  R = [1, 5]
+> for (int i = 0; i < n2; i++) { R[i] = nums[k]; k++; }     L = [2, 3],  R = [1, 5]
 >
 > int i = 0,  j = 0
 > k = l;                             dobara l se, 0 se nahi
@@ -115,12 +114,10 @@ Kyun:   minus wale bhi chhote se bade.
 > while (i < n1 && j < n2)           ab JODO
 >     if (L[i] <= R[j]) { nums[k] = L[i]; i++; }
 >     else              { nums[k] = R[j]; j++; }
->     k++;
->         2 vs 1: 1.   2 vs 5: 2.   3 vs 5: 3
+>     k++;                           2 vs 1: 1.   2 vs 5: 2.   3 vs 5: 3
 >
 > while (i < n1) { nums[k] = L[i]; i++; k++; }
-> while (j < n2) { nums[k] = R[j]; j++; k++; }
->         L khatam, R ka 5 bacha, seedha daal do
+> while (j < n2) { nums[k] = R[j]; j++; k++; }     L khatam, R ka 5 bacha, seedha daal do
 > ```
 >
 > <details><summary><b>BOARD PE DRY RUN: L = [2, 3], R = [1, 5]</b> (aakhri merge: i L pe, j R pe, k nums pe)</summary>
@@ -328,11 +325,9 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 > else
 > -   invCount += mid - l + 1;   FISLA: ye L ka POORA size hai, jo nikal chuke wo ghatane the
 > -   invCount += mid - i;   FISLA: mid nums ka index hai, i L ka. Dono ka lena-dena nahi
->     invCount += n1 - i;            L me abhi kitne bache
->     nums[k] = R[j];  j++;
->         L = [1, 4, 6],  R = [2, 5]
->         4 > 2, to 4 ke aage wala 6 bhi 2 se bada. i = 1:  3 - 1 = 2 jodi
->         6 > 5, i = 2:  3 - 2 = 1 jodi
+>     invCount += n1 - i;            L me abhi kitne bache.     L = [1, 4, 6],  R = [2, 5]
+>     nums[k] = R[j];  j++;          4 > 2, to 4 ke aage wala 6 bhi 2 se bada. i = 1:  3 - 1 = 2 jodi
+>                                    6 > 5, i = 2:  3 - 2 = 1 jodi
 >
 > upar wala if (L[i] <= R[j]) waisa hi. Barabar number ulti jodi nahi, [2,2,2] ka jawab 0
 >
@@ -494,13 +489,10 @@ Kyun:   sab pehle se apni kursi pe.
 > -for (int i = 0; i < arr.size(); i++)   FISLA: swap ke baad i pe NAYA banda aaya, use dekhe bina aage badh gaya
 > while (i < arr.size())
 >     if (i + 1 != arr[i])           kursi pe galat banda
->         int index = arr[i] - 1;
->         swap(arr[i], arr[index]);
->         swaps++;
->             i = 0:  5 gaya index 4 pe    4 3 1 2 5
->             i = 0:  4 gaya index 3 pe    2 3 1 4 5
->             i = 0:  2 gaya index 1 pe    3 2 1 4 5
->             i = 0:  3 gaya index 2 pe    1 2 3 4 5
+>         int index = arr[i] - 1;    i = 0:  5 gaya index 4 pe    4 3 1 2 5
+>         swap(arr[i], arr[index]);  i = 0:  4 gaya index 3 pe    2 3 1 4 5
+>         swaps++;                   i = 0:  2 gaya index 1 pe    3 2 1 4 5
+>                                    i = 0:  3 gaya index 2 pe    1 2 3 4 5
 >     else
 >         i++;                       sirf jab sahi banda baith jaaye
 >

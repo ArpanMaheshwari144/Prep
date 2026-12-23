@@ -887,7 +887,7 @@ upar FRUIT / AT-MOST-K ka bhai.
 >
 > return atMostK(nums, k) - atMostK(nums, k - 1);
 >                                    k = 1 ke liye alag if nahi: atMostK(0) khud 0 deta
->     "zyada se zyada 2 alag" me se "zyada se zyada 1 alag" hataya, bacha theek 2 alag
+>                                    "zyada se zyada 2 alag" me se "zyada se zyada 1 alag" hataya, bacha theek 2 alag
 > ```
 
 > [!NOTE]
@@ -2001,8 +2001,7 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 >
 > while (j < s.size())
 >     if (mp[s[j]] > 0) count--;     ye chahiye tha, mil gaya
->     mp[s[j]]--;
->         if ke BAHAR: D, O jaise faltu minus me rahenge, nikalte waqt "chahiye" nahi banenge
+>     mp[s[j]]--;                    if ke BAHAR: D, O jaise faltu minus me rahenge, nikalte waqt "chahiye" nahi banenge
 >
 >     while (count == 0)             sab mil gaye, ab chhoti karo
 >         int len = j - i + 1;
@@ -2289,8 +2288,7 @@ upar MIN WINDOW ka bhai.
 > usme se minLen aur index hata do (length likhne wala if bhi),  int ans = 0 lo
 >
 > while (count == 0) ke BAAD:        andar nahi, wahan i abhi chal raha hai
->     ans += i;
->         i se pehle ke saare shuru theek the
+>     ans += i;                      i se pehle ke saare shuru theek the
 >
 > return ans;
 > ```
@@ -2796,23 +2794,19 @@ ans = [3, 3, 5, 5, 6, 7]
 > ```diff
 > nums = 1 3 -1 -3 5 3 6 7,  k = 3              jawab 3 3 5 5 6 7
 >
-> deque<int> dq;                     isme INDEX, value nahi
->     front = sabse bada,  back = naya
+> deque<int> dq;                     isme INDEX, value nahi.   front = sabse bada,  back = naya
 >
 > for (int i = 0; i < nums.size(); i++)         chaaro kaam ISI order me
 >
 > -   if (dq.size() == i - k) dq.pop_back();   FISLA: size nahi, front ka INDEX, aur AAGE se (20, 21-Dec)
->     if (!dq.empty() && dq.front() == i - k) dq.pop_front();
->         window se bahar wala, sabse purana, isliye AAGE se
+>     if (!dq.empty() && dq.front() == i - k) dq.pop_front();                 window se bahar wala, sabse purana, isliye AAGE se
 >
->     while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();
->         chhote bekaar, PEECHE se. Naye ke rehte kabhi max nahi banenge
+>     while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();        chhote bekaar, PEECHE se. Naye ke rehte kabhi max nahi banenge
 >
 >     dq.push_back(i);
 >
 > -   if (i >= k + 1)   FISLA: pehli do window chhoot gayi, pehli to index k - 1 pe hi poori hai (21-Dec REDO_2)
->     if (i >= k - 1) ans.push_back(nums[dq.front()]);
->         pehli window i = k - 1 pe poori hoti
+>     if (i >= k - 1) ans.push_back(nums[dq.front()]);                        pehli window i = k - 1 pe poori hoti
 >
 > return ans;
 > ```

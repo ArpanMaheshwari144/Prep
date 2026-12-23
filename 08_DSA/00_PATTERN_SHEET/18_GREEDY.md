@@ -321,12 +321,11 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
 >
 > for (int i = 0; i < nums.size(); i++)
 >
->     if (i > maxReach) return false;        PEHLE ye, badhana baad me
->         yahan tak pahunch hi nahi sakte
+>     if (i > maxReach) return false;        PEHLE ye, badhana baad me.   yahan tak pahunch hi nahi sakte
 >
 >     maxReach = max(maxReach, i + nums[i]);         nums[i] kadam hai, index nahi, isliye i +
->         i = 0: 0 + 3 = 3.  i = 1, 2, 3 bhi 3 se aage nahi le jaate
->         i = 4: 4 > 3, false
+>                                                    i = 0: 0 + 3 = 3.  i = 1, 2, 3 bhi 3 se aage nahi le jaate
+>                                                    i = 4: 4 > 3, false
 >
 > return maxReach >= nums.size() - 1;
 > ```
@@ -578,10 +577,9 @@ upar JUMP GAME ka bhai.
 >
 >     l = r + 1;                     agli range theek baad se
 >     r = farthest;                  aur sabse door tak
->     jumps++;
->         range [0, 0]: sabse door 2      agli [1, 2],  jumps 1
->         range [1, 2]: sabse door 4      agli [3, 4],  jumps 2
->         range [3, 4]: sabse door 7      agli [5, 7],  jumps 3, aakhri index aa gaya
+>     jumps++;                       range [0, 0]: sabse door 2      agli [1, 2],  jumps 1
+>                                    range [1, 2]: sabse door 4      agli [3, 4],  jumps 2
+>                                    range [3, 4]: sabse door 7      agli [5, 7],  jumps 3, aakhri index aa gaya
 >
 > return jumps;
 > ```
@@ -749,16 +747,13 @@ time:    1   2   3   4
 > while (end < intervals.size())
 >
 >     if (intervals[start][1] <= intervals[end][0])      <= kyun: sirf chhoona takraav nahi
->         start = end;
->             [2,3] aur [3,4]:  3 <= 3, dono bache
+>         start = end;                                   [2,3] aur [3,4]:  3 <= 3, dono bache
 >
 >     else
 >         count++;                          ek to hatana hi hai
->         if (intervals[start][1] > intervals[end][1])
->             start = end;
->                 [1,100] aur [2,3]:  100 > 3, [2,3] rakho
->                 kyun: jaldi khatam = aage zyada jagah
->                 [1,100] hi rakhta to [3,4] bhi takraata, jawab 2 aata
+>         if (intervals[start][1] > intervals[end][1])   [1,100] aur [2,3]:  100 > 3, [2,3] rakho
+>             start = end;                               kyun: jaldi khatam = aage zyada jagah
+>                                                        [1,100] hi rakhta to [3,4] bhi takraata, jawab 2 aata
 >
 >     end++;
 >
@@ -949,11 +944,10 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 >     if (meriGaddiKaTank < 0)
 >         meriGaddiKaTank = 0;
 >         index = i + 1;             i pe to petrol khatam hua, agle se
->             pump 0, 1, 2 teeno pe -2, har baar agla start. index 3
->             pump 3 se tank 3, phir 6, kabhi minus nahi
+>                                    pump 0, 1, 2 teeno pe -2, har baar agla start. index 3
+>                                    pump 3 se tank 3, phir 6, kabhi minus nahi
 >
-> return kyeNegativeHua < 0 ? -1 : index;            kul petrol kam pada to -1
->     kul -2 -2 -2 +3 +3 = 0, minus nahi, 3
+> return kyeNegativeHua < 0 ? -1 : index;            kul petrol kam pada to -1.   kul -2 -2 -2 +3 +3 = 0, minus nahi, 3
 > ```
 >
 > - Arpan (18-Aug): "gaadi me kitna gas, positive sahi, negative ho gaya to i+1 se start" · "gas[i] - cost[i], question khud bol raha".
@@ -1101,18 +1095,15 @@ tasks=[A,A,A,B,B,B], n=2
 > sort(begin(mp), end(mp));
 > int maxFreq = mp[25];              sabse badi ginti aakhri me, A = 3
 >
-> int gadde = maxFreq - 1;
->     A _ _ A _ _ A                  3 A ke beech gadde 2, aakhri A ke baad koi gadda nahi
+> int gadde = maxFreq - 1;           A _ _ A _ _ A     3 A ke beech gadde 2, aakhri A ke baad koi gadda nahi
 >
 > int idleSlotes = n * gadde;        2 * 2 = 4 khaali jagah
 >
 > for (int i = 24; i >= 0; i--)      25 wala A khud hai
->     idleSlotes -= min(mp[i], gadde);
->         ek gadde me B sirf ek baar: min(3, 2) = 2, khaali 4 - 2 = 2
+>     idleSlotes -= min(mp[i], gadde);     ek gadde me B sirf ek baar: min(3, 2) = 2, khaali 4 - 2 = 2
 >
-> if (idleSlotes > 0) return tasks.size() + idleSlotes;
->     6 + 2 = 8
-> return tasks.size();               idle 0 ya minus: kaam hi itne hain
+> if (idleSlotes > 0) return tasks.size() + idleSlotes;     6 + 2 = 8
+> return tasks.size();                                      idle 0 ya minus: kaam hi itne hain
 > ```
 
 > [!NOTE]
@@ -1226,8 +1217,7 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 > int n = s.size();
 > vector<int> ans;
 > vector<int> mp(26);                har character ki AAKHRI jagah
-> for (int i = 0; i < n; i++) mp[s[i] - 'a'] = i;
->     a -> 2,  b -> 3,  c -> 5
+> for (int i = 0; i < n; i++) mp[s[i] - 'a'] = i;     a -> 2,  b -> 3,  c -> 5
 >
 > int i = 0;
 > while (i < n)
@@ -1235,9 +1225,8 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 >     int j = i;
 >
 >     while (j < end)                <= nahi, j theek end pe ruke
->         end = max(end, mp[s[j] - 'a']);
+>         end = max(end, mp[s[j] - 'a']);     a se end 2, beech me b aaya to end 3
 >         j++;
->             a se end 2, beech me b aaya to end 3
 >
 >     ans.push_back(j - i + 1);      3 - 0 + 1 = 4
 >     i = j + 1;                     agla tukda 4 se
@@ -1454,14 +1443,12 @@ Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
 > while (!mp.empty())
 > -   auto &curr = mp.begin()->first;   FISLA: & se curr map ke andar wala hi hai, erase hote hi wo bhi gaya
 >     int curr = mp.begin()->first;  apni copy (& wala 12/12 pass hua tha, par kismat se)
->         sabse chhota patta 1
+>                                    sabse chhota patta 1
 >
 >     for (int i = 0; i < groupSize; i++)
 >         if (mp[curr + i] == 0) return false;
->         mp[curr + i]--;
->         if (mp[curr + i] <= 0) mp.erase(curr + i);
->             1 2 3 uthaye. 1 khatam, erase. 2 aur 3 ek-ek bache
->             ab sabse chhota 2: 2 3 4.  phir 6: 6 7 8
+>         mp[curr + i]--;                                1 2 3 uthaye. 1 khatam, erase. 2 aur 3 ek-ek bache
+>         if (mp[curr + i] <= 0) mp.erase(curr + i);     ab sabse chhota 2: 2 3 4.  phir 6: 6 7 8
 >
 > return true;
 > ```

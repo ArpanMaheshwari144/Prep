@@ -279,22 +279,18 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 >
 > vector<bool> vis(n, false);        kise dekh liya
 > q.push(source);
-> vis[source] = true;
->     warna 1 ka padosi 0 phir se queue me
+> vis[source] = true;                warna 1 ka padosi 0 phir se queue me
 >
 > while (!q.empty())
->     int node = q.front();  q.pop();
->         0 nikla
+>     int node = q.front();  q.pop();               0 nikla
 >
->     if (node == destination) return true;          POP pe poochho
->         0 == 2 nahi. Source hi destination ho to push pe chhoot jaata
+>     if (node == destination) return true;         POP pe poochho.   0 == 2 nahi. Source hi destination ho to push pe chhoot jaata
 >
 >     for (auto &it : adj[node])
 >         if (!vis[it])
 >             vis[it] = true;        PUSH pe hi mark
->             q.push(it);
->                 1 aur 2 dono naye: mark, queue [1, 2]
->                 pop pe mark karta to 1 bhi 2 ko dobara queue me daal deta
+>             q.push(it);            1 aur 2 dono naye: mark, queue [1, 2]
+>                                    pop pe mark karta to 1 bhi 2 ko dobara queue me daal deta
 >
 > return false;                      queue khaali, destination doosre group me tha
 > ```
@@ -423,8 +419,7 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 >
 > DFS(grid, i, j, m, n):
 >
-> if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == '0') return;
->     bahar PEHLE, warna grid[-1][0] padha, crash
+> if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == '0') return;     bahar PEHLE, warna grid[-1][0] padha, crash
 >
 > grid[i][j] = '0';                  yahi vis hai, alag vis nahi
 >
@@ -437,11 +432,9 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 > numIslands: har cell (i, j) pe
 >
 >     if (grid[i][j] == '1')
->         DFS(grid, i, j, m, n);
->         count++;
->             (0,0) pe 1: poora island duba, (0,1) aur (1,0) bhi '0'. count 1
->             (0,1) ab '0', dobara nahi gina
->             (2,2) pe 1: count 2
+>         DFS(grid, i, j, m, n);     (0,0) pe 1: poora island duba, (0,1) aur (1,0) bhi '0'. count 1
+>         count++;                   (0,1) ab '0', dobara nahi gina
+>                                    (2,2) pe 1: count 2
 >
 > return count;
 > ```
@@ -566,17 +559,14 @@ upar ISLANDS ka bhai.
 >     if (!vis[i])
 >         q.push(i);
 >         vis[i] = true;
->         count++;
->             0 naya: count 1
+>         count++;                   0 naya: count 1
 >
 >         while (!q.empty())
 >             int node = q.front();  q.pop();
 >             for (auto &it : adj[node])
->                 if (!vis[it]) { vis[it] = true; q.push(it); }
->                     0 se 1, 1 se 2, teeno mark
->
->             i = 1, 2 vis hain, chhodo
->             i = 3 naya: count 2, isi se 4 bhi mark
+>                 if (!vis[it]) { vis[it] = true; q.push(it); }     0 se 1, 1 se 2, teeno mark
+>                                                                   i = 1, 2 vis hain, chhodo
+>                                                                   i = 3 naya: count 2, isi se 4 bhi mark
 >
 > return count;
 > ```
@@ -743,14 +733,11 @@ DRY-RUN (triangle 0-1-2):
 >     for (auto &it : graph[node])
 >
 >         if (color[it] == -1)
->             color[it] = 1 - color[node];
->             q.push(it);
->                 0 ka rang 0, to 1 aur 3 ka rang 1
->                 1 nikla, 2 ka rang 0
+>             color[it] = 1 - color[node];     0 ka rang 0, to 1 aur 3 ka rang 1
+>             q.push(it);                      1 nikla, 2 ka rang 0
 >
 >         else if (color[it] == color[node])
->             return false;
->                 3 nikla, rang 1. Padosi 2 ka rang 0, alag, theek
+>             return false;                    3 nikla, rang 1. Padosi 2 ka rang 0, alag, theek
 >
 > return true;
 >
@@ -920,8 +907,7 @@ upar ISLANDS ka bhai.
 > int right  = DFS(grid, i, j + 1, m, n);
 > int left   = DFS(grid, i, j - 1, m, n);
 >
-> return 1 + left + right + upar + neeche;
->     (0,0): khud 1, right (0,1) se 1, neeche (1,0) se 1 = 3
+> return 1 + left + right + upar + neeche;     (0,0): khud 1, right (0,1) se 1, neeche (1,0) se 1 = 3
 >
 >
 > maxAreaOfIsland:
@@ -930,8 +916,7 @@ upar ISLANDS ka bhai.
 >
 > har cell (i, j) pe:
 >     if (grid[i][j] == 1)
->         ans = max(ans, DFS(grid, i, j, m, n));
->             (0,0) se 3,  (2,2) se 1,  ans 3
+>         ans = max(ans, DFS(grid, i, j, m, n));     (0,0) se 3,  (2,2) se 1,  ans 3
 >
 > return ans;
 > ```
@@ -1545,8 +1530,7 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 >
 > har cell pe:
 > -   if (grid[i][j] == 1) q.push({i, j});   FISLA: taaze daal diye the, failate to SADE hain
->     if (grid[i][j] == 2) q.push({i, j});
->         2 sirf row 0, col 0 pe hai, queue me wahi gaya: (0,0)
+>     if (grid[i][j] == 2) q.push({i, j});     2 sirf row 0, col 0 pe hai, queue me wahi gaya: (0,0)
 >
 > int mins = 0;
 > while (!q.empty())
@@ -1558,19 +1542,16 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 >         for (auto &it : dirs)
 >             nR = it[0] + row,  nC = it[1] + col
 >             if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1)
->                 grid[nR][nC] = 2;  PUSH ke saath hi
->                 q.push({nR, nC});
->                     (0,0) nikla: (0,1) aur (1,0) sade
->                     ab ye dono (1,1) ke padosi, par ek ne 2 kar diya, doosra chhodega
+>                 grid[nR][nC] = 2;     PUSH ke saath hi
+>                 q.push({nR, nC});     (0,0) nikla: (0,1) aur (1,0) sade
+>                                       ab ye dono (1,1) ke padosi, par ek ne 2 kar diya, doosra chhodega
 >
->     mins++;                        while (sz--) ke BAHAR
->         ek round = ek minute
+>     mins++;                        while (sz--) ke BAHAR.   ek round = ek minute
 >
 > har cell pe:
 >     if (grid[i][j] == 1) return -1;        koi taaza bach gaya
 >
-> return mins == 0 ? mins : mins - 1;
->     aakhri santre (2,2) wala round kisi ko nahi sadata, par mins 5 ho gaya. 5 - 1 = 4
+> return mins == 0 ? mins : mins - 1;        aakhri santre (2,2) wala round kisi ko nahi sadata, par mins 5 ho gaya. 5 - 1 = 4
 > ```
 
 > [!NOTE]
@@ -1770,11 +1751,9 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 >             word[i] = ch;
 >             if (st.find(word) != st.end())
 >                 st.erase(word);
->                 q.push({word, steps + 1});
->                     hit, i = 1:  hat, hbt ... hot mila, {hot, 2}
+>                 q.push({word, steps + 1});     hit, i = 1:  hat, hbt ... hot mila, {hot, 2}
 >
->         word[i] = original;        wapas rakho, warna
->             i = 0 ke baad "zit" reh jaata, phir i = 1 pe "zot", hot kabhi nahi milta
+>         word[i] = original;        wapas rakho, warna i = 0 ke baad "zit" reh jaata, phir i = 1 pe "zot", hot kabhi nahi milta
 >
 > return 0;                          cog list me hi nahi
 >
@@ -1926,28 +1905,22 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 >
 > for (auto &it : prerequisites)
 >     int u = it[1];
->     int v = it[0];
->         [1,0]: 0 pehle, isliye teer 0 -> 1
+>     int v = it[0];                       [1,0]: 0 pehle, isliye teer 0 -> 1
 >     adj[u].push_back(v);
->     indegree[v]++;
->         A: indegree [0, 1]         B: indegree [1, 1]
+>     indegree[v]++;                       A: indegree [0, 1]         B: indegree [1, 1]
 >
 > for (int i = 0; i < numCourses; i++)
->     if (indegree[i] == 0) q.push(i);
->         A: queue [0]               B: koi 0 nahi, queue khaali
+>     if (indegree[i] == 0) q.push(i);     A: queue [0]               B: koi 0 nahi, queue khaali
 >
 > while (!q.empty())
 >     int node = q.front();  q.pop();
->     ans.push_back(node);
->         A: 0 padh liya
+>     ans.push_back(node);                 A: 0 padh liya
 >
 >     for (auto &it : adj[node])
->         indegree[it]--;
+>         indegree[it]--;                  A: 1 ka indegree 0, ab wo bhi queue me
 >         if (indegree[it] == 0) q.push(it);
->             A: 1 ka indegree 0, ab wo bhi queue me
 >
-> return ans.size() == numCourses;
->     A: 2 == 2, true                B: 0 == 2 nahi, false
+> return ans.size() == numCourses;         A: 2 == 2, true            B: 0 == 2 nahi, false
 > ```
 >
 > Copy pe likh: 4 course, `[[1,0],[2,0],[3,1],[3,2]]`. Har kadam pe indegree aur queue kya?
@@ -2134,16 +2107,12 @@ upar COURSE SCHEDULE ka bhai.
 >
 > while (!pq.empty())
 >     int node = pq.top();  pq.pop();        heap me top(), front() nahi
->     ans.push_back(node);
->         4 nikla
+>     ans.push_back(node);                   4 nikla
 >
->     for (auto &it : adj[node])
->         indegree[it]--;
->         if (indegree[it] == 0) pq.push(it);
->             4 ke baad:  0 ko abhi 5 chahiye
->                         1 ko abhi 3 chahiye
->             5 nikla:    0 aur 2 ready, dono pq me
->             0 pehle, kyunki chhota. Queue hoti to 2 pehle aa jaata
+>     for (auto &it : adj[node])                 4 ke baad:  0 ko abhi 5 chahiye
+>         indegree[it]--;                                    1 ko abhi 3 chahiye
+>         if (indegree[it] == 0) pq.push(it);    5 nikla:    0 aur 2 ready, dono pq me
+>                                                0 pehle, kyunki chhota. Queue hoti to 2 pehle aa jaata
 >
 > if (ans.size() == n) return ans;
 > return {};                         cycle tha
@@ -2319,25 +2288,21 @@ VISUAL (A-B graph):
 > Node *clone = new Node();
 > clone->val = node->val;
 > mp[node] = clone;                  warna neeche mp[curr] NULL, crash
-> q.push(node);
->     mp: 1 -> 1'
+> q.push(node);                      mp: 1 -> 1'
 >
 > while (!q.empty())
->     Node *curr = q.front();  q.pop();
->         1 nikla
+>     Node *curr = q.front();  q.pop();      1 nikla
 >
 >     for (auto &it : curr->neighbors)
 >
 >         if (mp.find(it) == mp.end())       find se poochho, mp[it] khaali entry bana deta
 >             Node *newClone = new Node();
 >             newClone->val = it->val;
->             mp[it] = newClone;
+>             mp[it] = newClone;             padosi 2 mp me nahi: 2' banaya
 >             q.push(it);
->                 padosi 2 mp me nahi: 2' banaya
 >
->         mp[curr]->neighbors.push_back(mp[it]);
->             1' ki list me 2'
->             ye if ke BAHAR: 2 niklega to 1 pehle se mp me hoga, par 2' ki list me 1' phir bhi jodna hai
+>         mp[curr]->neighbors.push_back(mp[it]);     1' ki list me 2'
+>                                                    ye if ke BAHAR: 2 niklega to 1 pehle se mp me hoga, par 2' ki list me 1' phir bhi jodna hai
 >
 > return mp[node];
 > ```
@@ -2508,20 +2473,15 @@ ans = dist [0,3,1,4]
 > pq.push({0, src});
 >
 > while (!pq.empty())
->     wt, node = pq.top();  pq.pop();
->         {0, 0} nikla
+>     wt, node = pq.top();  pq.pop();        {0, 0} nikla
 >
->     if (wt > dist[node]) continue;         sirf >, barabar wala taaza parcha hai
->         0 > 0 nahi, aage
+>     if (wt > dist[node]) continue;         sirf >, barabar wala taaza parcha hai.   0 > 0 nahi, aage
 >
 >     for (auto &it : adj[node])             it.first = padosi, it.second = edge ka weight
->         if (wt + it.second < dist[it.first])
->             dist[it.first] = wt + it.second;
->             pq.push({wt + it.second, it.first});
->                 0 se:  dist[1] = 4, dist[2] = 1
->                 2 nikla (sabse sasta):  1 tak 1 + 2 = 3 < 4, dist[1] = 3
->                 ab pq me 1 do baar hai, {3, 1} aur {4, 1}
->                 {4, 1} nikla to 4 > 3, upar wala continue use chhod dega
+>         if (wt + it.second < dist[it.first])        0 se:  dist[1] = 4, dist[2] = 1
+>             dist[it.first] = wt + it.second;        2 nikla (sabse sasta):  1 tak 1 + 2 = 3 < 4, dist[1] = 3
+>             pq.push({wt + it.second, it.first});    ab pq me 1 do baar hai, {3, 1} aur {4, 1}
+>                                                     {4, 1} nikla to 4 > 3, upar wala continue use chhod dega
 >
 > return dist;
 >
@@ -2750,8 +2710,7 @@ upar DIJKSTRA ka bhai.
 >     adj[it[0]].push_back({it[1], it[2]});          ek hi taraf, flight wapas nahi aati
 >
 > queue {stops, {node, distance}}
-> q.push({0, {src, 0}});
->     heap kyun nahi: stops ek-ek karke hi badhte, queue me apne aap order me
+> q.push({0, {src, 0}});             heap kyun nahi: stops ek-ek karke hi badhte, queue me apne aap order me
 >
 > -ye line bhool gaya tha   FISLA: Prim dimaag me tha (vis + sum), yahan raaste ka KUL kiraya chahiye
 > vector<int> dist(n, 1e9);
@@ -2763,12 +2722,9 @@ upar DIJKSTRA ka bhai.
 >     if (stops > k) continue;       Dijkstra ki "wt > dist[node]" wali line ki jagah
 >
 >     for (auto &it : adj[node])     v = it.first, adjEdgeDistance = it.second
->         if (distance + adjEdgeDistance < dist[v] && stops <= k)
->             dist[v] = distance + adjEdgeDistance;
->             q.push({stops + 1, {v, distance + adjEdgeDistance}});
->                 0 se 1:  100, stops 1
->                 1 se 2:  200, stops 2          1 se 3:  700, stops 2
->                 2 nikla: stops 2 > 1, ruk gaya. 400 wala raasta do stop ka tha
+>         if (distance + adjEdgeDistance < dist[v] && stops <= k)      0 se 1:  100, stops 1
+>             dist[v] = distance + adjEdgeDistance;                    1 se 2:  200, stops 2          1 se 3:  700, stops 2
+>             q.push({stops + 1, {v, distance + adjEdgeDistance}});    2 nikla: stops 2 > 1, ruk gaya. 400 wala raasta do stop ka tha
 >
 > return dist[dst] == 1e9 ? -1 : dist[dst];
 >
@@ -3195,8 +3151,7 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 >
 > DSU(n):
 >     parent[i] = i;                 shuru me har node khud apna leader
->     rnk saare 0
->         parent = [0, 1, 2, 3, 4]
+>     rnk saare 0                    parent = [0, 1, 2, 3, 4]
 >
 > find(x):                           x ka leader
 >     if (x == parent[x]) return x;
@@ -3208,11 +3163,9 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 >     if (u_x == u_y) return;
 >
 >     if (rnk[u_x] < rnk[u_y])       parent[u_x] = u_y;
->     else if (rnk[u_y] < rnk[u_x])  parent[u_y] = u_x;
->     else                           parent[u_y] = u_x;  rnk[u_x]++;
->         unite(0, 1): dono rank 0, 1 ko 0 ke neeche, rnk[0] = 1
->         unite(1, 2): 1 ka leader 0. 2 ka rank chhota, 2 bhi 0 ke neeche
->         unite(3, 4): 4 ko 3 ke neeche
+>     else if (rnk[u_y] < rnk[u_x])  parent[u_y] = u_x;                 unite(1, 2): 1 ka leader 0. 2 ka rank chhota, 2 bhi 0 ke neeche
+>     else                           parent[u_y] = u_x;  rnk[u_x]++;    unite(0, 1): dono rank 0, 1 ko 0 ke neeche, rnk[0] = 1
+>                                                                       unite(3, 4): 4 ko 3 ke neeche
 >
 >
 > countComponents(n, edges):
@@ -3221,8 +3174,7 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 > for (auto &e : edges) dsu.unite(e[0], e[1]);
 >
 > har i pe:
->     if (dsu.find(i) == i) count++;
->         0 aur 3 khud apne leader, count 2
+>     if (dsu.find(i) == i) count++;     0 aur 3 khud apne leader, count 2
 >
 > return count;
 > ```

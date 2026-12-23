@@ -345,7 +345,7 @@ top = 5 = ans
 > nums :  3  2  1  5  6  4,   k = 2          jawab 5   (bade se: 6, 5)
 >
 > priority_queue<int, vector<int>, greater<int>> pq;       MIN-heap
->         MIN kyun: k sabse BADE bachane hain, to chhota top pe baithe aur wahi bahar jaaye
+>                                                          MIN kyun: k sabse BADE bachane hain, to chhota top pe baithe aur wahi bahar jaaye
 >
 > for (auto &it : nums)
 >     pq.push(it);
@@ -767,14 +767,12 @@ ans = 1 1 2 3 4 4 5 6
 >
 > for (auto &l : lists)
 > -   minHeap.push(l);   FISLA: khaali list ka head NULL hai, uska val padhte hi crash
->     if (l) minHeap.push(l);
->                                     heap me 1(L1)  1(L2)  2(L3)
+>     if (l) minHeap.push(l);         heap me 1(L1)  1(L2)  2(L3)
 >
 > dummy = new ListNode(0),  tail = dummy
 >
 > while (!minHeap.empty())
->     ListNode *curr = minHeap.top();  minHeap.pop();
->                                     1(L1) nikla
+>     ListNode *curr = minHeap.top();  minHeap.pop();     1(L1) nikla
 >     tail->next = curr;
 >     tail = curr;
 >
@@ -1066,14 +1064,12 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 >     if (maxHeap.empty() || maxHeap.top() >= num)    empty PEHLE, warna khaali ka top = crash
 >         maxHeap.push(num);
 >     else
->         minHeap.push(num);
->             3 aaya: 5 >= 3, maxHeap {5, 3, 1}   minHeap {15}
+>         minHeap.push(num);                          3 aaya: 5 >= 3, maxHeap {5, 3, 1}   minHeap {15}
 >
 >     if (maxHeap.size() < minHeap.size())            dono if chahiye: koi bhi team badi ho sakti
 >         minHeap ka top nikaalo, maxHeap me daalo
 >     else if (maxHeap.size() > minHeap.size() + 1)
->         maxHeap ka top nikaalo, minHeap me daalo
->             3 aur 1, farak 2: 5 udhar gaya.  {3, 1}  {5, 15}
+>         maxHeap ka top nikaalo, minHeap me daalo    3 aur 1, farak 2: 5 udhar gaya.  {3, 1}  {5, 15}
 >
 > findMedian():
 >
@@ -1497,8 +1493,7 @@ ans = 1 + 2 + 3 = 6
 >         ans += responseTimes[index];
 >         vis[index] = true;
 >         if (index - 1 >= 0)  vis[index - 1] = true;
->         if (index + 1 < n)   vis[index + 1] = true;
->             1 (index 3) uthaya:  9 aur 7 hate
+>         if (index + 1 < n)   vis[index + 1] = true;     1 (index 3) uthaya:  9 aur 7 hate
 >
 > return ans;
 > ```

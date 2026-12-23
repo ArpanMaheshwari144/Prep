@@ -171,7 +171,7 @@ DRY-RUN [2,1,2,4,3]:
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (tera hi code; nums copy pe likh, phir har line ke neeche wala index chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** (tera hi code; nums copy pe likh, phir har line ke side wala index chala; atka tabhi neeche CODE khol)
 >
 > ```
 > index :   0    1    2    3    4
@@ -184,22 +184,16 @@ DRY-RUN [2,1,2,4,3]:
 >
 > i = 0 se n - 1 tak loop                 left se right kyun: jawab RIGHT me hai, wo baad me aaye
 >
->     while (!st.empty() && nums[st.top()] < nums[i])
->
->         i = 1 (5)      top 4 < 5 haan       4 ko uska bada mil gaya, andar jao
->         i = 2 (2)      top 5 < 2 nahi       5 abhi intezaar kare
->
->         < kyun, <= nahi: [2, 2] me doosra 2 pehle 2 se bada nahi
+>     while (!st.empty() && nums[st.top()] < nums[i])     i = 1 (5): top 4 < 5 haan, 4 ko uska bada mil gaya, andar jao
+>                                                         i = 2 (2): top 5 < 2 nahi, 5 abhi intezaar kare
+>                                                         < kyun, <= nahi: [2, 2] me doosra 2 pehle 2 se bada nahi
 >
 >         topp = st.top();                pehle bachao, pop ke baad top badal jaata
 >         st.pop();
->         ans[topp] = nums[i];            jawab TOP ka, ans[i] nahi
->
->             i = 1 (5)      ans[0] = 5       4 ka jawab 5
+>         ans[topp] = nums[i];            jawab TOP ka, ans[i] nahi.   i = 1 (5): ans[0] = 5, 4 ka jawab 5
 >
 >     st.push(i);                         while ke BAAD, har number push
->
->             i = 2 (2)      chhota hai phir bhi push, uska jawab bhi aage 10 milega
+>                                         i = 2 (2): chhota hai phir bhi push, uska jawab bhi aage 10 milega
 >
 > return ans;                             10 aur 8 ko bada mila hi nahi, -1
 > ```
@@ -359,10 +353,8 @@ upar NEXT GREATER ka bhai.
 > for (int i = 0; i < n; i++)
 >
 >     while (!st.empty() && temps[st.top()] < temps[i])
->         int tp = st.top();  st.pop();
->         ans[tp] = i - tp;
->             i = 1 (74): 73 nikla, ans[0] = 1 - 0 = 1
->             i = 5 (72): 69 aur 71 dono nikle, ans[4] = 5 - 4 = 1, ans[3] = 5 - 3 = 2
+>         int tp = st.top();  st.pop();     i = 1 (74): 73 nikla, ans[0] = 1 - 0 = 1
+>         ans[tp] = i - tp;                 i = 5 (72): 69 aur 71 dono nikle, ans[4] = 5 - 4 = 1, ans[3] = 5 - 3 = 2
 >
 >     st.push(i);
 > ```
@@ -510,11 +502,9 @@ upar NEXT GREATER ka bhai.
 > for (int i = 0; i < 2 * n; i++)    n tak chala to i % n kabhi ghoomta hi nahi
 >
 >     while (!st.empty() && nums[st.top()] < nums[i % n])
->         int tp = st.top();  st.pop();
->         ans[tp] = nums[i % n];
->             i = 1: 1 < 2, ans[0] = 2
->             i = 4: 4 % 3 = 1, yaani phir 2 aaya
->                    aakhri 1 (index 2) stack me baitha tha, ans[2] = 2
+>         int tp = st.top();  st.pop();     i = 1: 1 < 2, ans[0] = 2
+>         ans[tp] = nums[i % n];            i = 4: 4 % 3 = 1, yaani phir 2 aaya
+>                                                  aakhri 1 (index 2) stack me baitha tha, ans[2] = 2
 >
 > -   % n likha hi nahi tha   FISLA: (22-Oct REDO_1) doosre chakkar me i = 3, nums[3] array ke bahar
 >     st.push(i % n);                teeno jagah i % n
@@ -682,8 +672,7 @@ upar NEXT GREATER ka bhai.
 >
 >     while (!st.empty() && nums[st.top()] > nums[i])            >= nahi, barabar chhota nahi hota
 >         int topp = st.top();  st.pop();
->         ans[topp] = nums[i];
->             i = 2 (2): 5 nikla, 4 bhi nikla, dono ka jawab 2
+>         ans[topp] = nums[i];                                   i = 2 (2): 5 nikla, 4 bhi nikla, dono ka jawab 2
 >
 >     st.push(i);
 > ```
@@ -798,8 +787,7 @@ upar NEXT SMALLER ka bhai.
 >
 >     while (!st.empty() && nums[st.top()] > nums[i])
 >         int topp = st.top();  st.pop();
->         ans[topp] = nums[i];
->             i = 2 (2): 10 nikla, 8 bhi nikla, dono ka jawab 2, aur 2 unke LEFT me hai
+>         ans[topp] = nums[i];                      i = 2 (2): 10 nikla, 8 bhi nikla, dono ka jawab 2, aur 2 unke LEFT me hai
 >
 >     st.push(i);
 > ```
@@ -939,16 +927,14 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 >     for (int i = 0; i < n; i++)
 >         while (!st.empty() && nums[i] < nums[st.top()])            <= nahi, barabar chhota nahi
 >             int tp = st.top();  st.pop();
->             ans[tp] = nums[i];
->                 i = 2 (2): 3 nikla, uska jawab 2
+>             ans[tp] = nums[i];                                     i = 2 (2): 3 nikla, uska jawab 2
 >         st.push(i);
 >
 > prevGreater:   PREV = jawab LEFT me, loop ulta         GREATER = aaya hua bada ho
 >     for (int i = n - 1; i >= 0; i--)
 >         while (!st.empty() && nums[i] > nums[st.top()])            >= nahi, barabar bada nahi
 >             int tp = st.top();  st.pop();
->             ans[tp] = nums[i];
->                 i = 1 (3): 2 nikla, uska jawab 3
+>             ans[tp] = nums[i];                                     i = 1 (3): 2 nikla, uska jawab 3
 >         st.push(i);
 > ```
 >
@@ -1252,10 +1238,8 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > int ans = INT_MIN;
 >
 > for (int i = 0; i < n; i++)
->     int width = ns[i] - ps[i] - 1;
->     ans = max(ans, heights[i] * width);
->         i = 2: 4 - 1 - 1 = 2,  5 * 2 = 10
->         - 1 isliye ki dono deewar khud andar nahi. Sirf 4 - 1 = 3 kiya to ek deewar gin li
+>     int width = ns[i] - ps[i] - 1;          i = 2: 4 - 1 - 1 = 2,  5 * 2 = 10
+>     ans = max(ans, heights[i] * width);     - 1 isliye ki dono deewar khud andar nahi. Sirf 4 - 1 = 3 kiya to ek deewar gin li
 >
 > return ans;
 > ```
@@ -1534,8 +1518,7 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > = upar wala HISTOGRAM hi copy kar, bas area ki jagah ginti
 >
 > ns = nextSmaller(arr);
->     while (!st.empty() && heights[st.top()] >= heights[i])
->         >= sirf yahan, warna [2, 2] do baar gin jaata, 6 ki jagah 8
+>     while (!st.empty() && heights[st.top()] >= heights[i])     >= sirf yahan, warna [2, 2] do baar gin jaata, 6 ki jagah 8
 >
 > ps = prevSmaller(arr);             yahan > hi
 >
@@ -1779,10 +1762,10 @@ upar HISTOGRAM ka bhai.
 >         else                   heights[j] = 0;             zameen pe 0, khamba toot gaya
 >
 >     maxi = max(maxi, largestRectangleArea(heights));       j loop ke BAHAR, pehle poori row bharo
->         row 0 ke baad:  1 0 1 0 0      rectangle 1,  maxi 1
->         row 1 ke baad:  2 0 2 1 1      rectangle 3,  maxi 3
->         row 2 ke baad:  3 1 3 2 2      rectangle 6,  maxi 6    (aakhri 3 column, 2 x 3)
->         row 3 ke baad:  4 0 0 3 0      rectangle 4,  maxi 6    (teesra column 3 se 0)
+>                                                            row 0 ke baad:  1 0 1 0 0      rectangle 1,  maxi 1
+>                                                            row 1 ke baad:  2 0 2 1 1      rectangle 3,  maxi 3
+>                                                            row 2 ke baad:  3 1 3 2 2      rectangle 6,  maxi 6    (aakhri 3 column, 2 x 3)
+>                                                            row 3 ke baad:  4 0 0 3 0      rectangle 4,  maxi 6    (teesra column 3 se 0)
 >
 > return maxi;
 > ```
@@ -1916,10 +1899,9 @@ upar DAILY TEMPERATURES ka bhai.
 >
 > while (!st.empty() && st.top().first <= price)         <= kyun: barabar wala din bhi ginna hai
 >     span += st.top().second;       70 ke saath likha 2 = wo apne peeche wale 60 ko nigal chuka
->     st.pop();
->         70 aaya: 60 nikla, span 1 + 1 = 2, stack me {80,1} {70,2}
->         60 aaya: kuch nahi nikla, {60,1}
->         75 aaya: 60 nikla, 1 + 1 = 2.  70 nikla, 2 + 2 = 4.  80 bada, ruko
+>     st.pop();                      70 aaya: 60 nikla, span 1 + 1 = 2, stack me {80,1} {70,2}
+>                                    60 aaya: kuch nahi nikla, {60,1}
+>                                    75 aaya: 60 nikla, 1 + 1 = 2.  70 nikla, 2 + 2 = 4.  80 bada, ruko
 >
 > st.push({price, span});
 > return span;
@@ -2467,22 +2449,18 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 >
 > input = push yahan,   output = pop / peek yahan se
 >
-> push(x):   input.push(x);
->     input me 5 6 7, upar 7
+> push(x):   input.push(x);          input me 5 6 7, upar 7
 >
 > pop():
 >     if (output.empty())            output me maal ho to mat palto
 >         while (!input.empty())
 >             output.push(input.top());
->             input.pop();
->                 output me 7 6 5, upar 5
+>             input.pop();           output me 7 6 5, upar 5
 >
 >     int x = output.top();          pehle bachao, phir pop, warna agla lautega
->     output.pop();
->     return x;
->         5 nikla, output me 7 6
->         push 8 hua, wo input me
->         doosra pop: output khaali nahi, palto mat, seedha 6 nikla
+>     output.pop();                  5 nikla, output me 7 6
+>     return x;                      push 8 hua, wo input me
+>                                    doosra pop: output khaali nahi, palto mat, seedha 6 nikla
 >
 > peek():    pop() hi, bas output.top() lautao, nikaalo mat
 > empty():   input aur output dono khaali
@@ -2637,12 +2615,10 @@ ans = 6  (pehle nikla = b)
 > for (auto &token : tokens)
 >
 >     if (token == "+" || token == "-" || token == "/" || token == "*")
->         int b = st.top();  st.pop();
+>         int b = st.top();  st.pop();        pehle nikla wo b, ulta kiya to 5 / 13 = 0
 >         int a = st.top();  st.pop();
 >         int ans = solve(a, b, token);       solve = token dekh ke + - / * laga do
->         st.push(ans);
->             "/" aaya: b = 5, a = 13, 13 / 5 = 2, wapas stack me
->             pehle nikla wo b, ulta kiya to 5 / 13 = 0
+>         st.push(ans);                       "/" aaya: b = 5, a = 13, 13 / 5 = 2, wapas stack me
 >
 >     else
 >         st.push(stoi(token));
@@ -2653,11 +2629,9 @@ ans = 6  (pehle nikla = b)
 > - **Arpan (19-Jun):** "token aaya to hum b aur a nikalenge aur usko evaluate karenge, aur koi string aayi to integer me convert karke stack me daalenge."
 > - **Arpan (26-Nov):** "ye copy pen se nikla, 13 aur 5 wala case galat banta, wo ho jaata. Easy hai."
 >
-> <details open><summary>$\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YAHAN\ TU\ NAHI\ FISLA}}}$</summary>
+> $\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YAHAN\ TU\ NAHI\ FISLA}}}$
 >
 > koi galti nahi mili: 19-Jun aur 26-Nov dono baar saare test pehli baar me pass. a / b ka ulta order copy pe 13 / 5 chala ke pehle hi pakad liya (26-Nov).
->
-> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -2823,11 +2797,9 @@ st.size() = 3 fleet
 >
 > vector<pair<int, int>> cars;
 > for (int i = 0; i < n; i++)
->     cars.push_back({position[i], speed[i]});
->         (10,2) (8,4) (0,1) (5,1) (3,3)
+>     cars.push_back({position[i], speed[i]});                  (10,2) (8,4) (0,1) (5,1) (3,3)
 >
-> sort(begin(cars), end(cars), greater<pair<int, int>>());
->         (10,2) (8,4) (5,1) (3,3) (0,1)         target ke paas wali pehle
+> sort(begin(cars), end(cars), greater<pair<int, int>>());      (10,2) (8,4) (5,1) (3,3) (0,1)         target ke paas wali pehle
 >
 > stack<double> st;                  int me 1.5 ka 1 ban jaata
 >
@@ -2835,21 +2807,18 @@ st.size() = 3 fleet
 >     int pos = it.first;
 >     int speed = it.second;
 >
->     double timeTaken = (double)(target - pos) / speed;
->         waqt = kitna door / speed
->         (10,2):  (12 - 10) / 2 = 1
->         (8,4):   (12 - 8)  / 4 = 1
->         (5,1):   (12 - 5)  / 1 = 7
->         (3,3):   (12 - 3)  / 3 = 3
->         (0,1):   (12 - 0)  / 1 = 12
+>     double timeTaken = (double)(target - pos) / speed;        waqt = kitna door / speed
+>                                                               (10,2):  (12 - 10) / 2 = 1
+>                                                               (8,4):   (12 - 8)  / 4 = 1
+>                                                               (5,1):   (12 - 5)  / 1 = 7
+>                                                               (3,3):   (12 - 3)  / 3 = 3
+>                                                               (0,1):   (12 - 0)  / 1 = 12
 >
->     if (st.empty() || timeTaken > st.top())
->         st.push(timeTaken);
->             1    stack khaali, naya fleet
->             1    1 > 1 nahi, aage wali ke saath hi pahunchi, usi fleet me
->             7    7 > 1, use pakad nahi paayi, naya fleet
->             3    3 > 7 nahi. Tez hai, par raste me 7 wali ke peeche atak gayi
->             12   12 > 7, naya fleet
+>     if (st.empty() || timeTaken > st.top())                   1    stack khaali, naya fleet
+>         st.push(timeTaken);                                   1    1 > 1 nahi, aage wali ke saath hi pahunchi, usi fleet me
+>                                                               7    7 > 1, use pakad nahi paayi, naya fleet
+>                                                               3    3 > 7 nahi. Tez hai, par raste me 7 wali ke peeche atak gayi
+>                                                               12   12 > 7, naya fleet
 >
 > return st.size();                  stack me 1 7 12, yaani 3 fleet
 > ```
@@ -3169,10 +3138,8 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 > for (int i = 0; i < num.size(); i++)
 >     while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')
 >         st.pop();
->         k--;
->             0 aaya, top 1 bada, nikla, k = 0
->     st.push(num[i]);
->         ant me stack 0 2 0 0
+>         k--;                               0 aaya, top 1 bada, nikla, k = 0
+>     st.push(num[i]);                       ant me stack 0 2 0 0
 >
 > while (k > 0) { st.pop(); k--; }           "12345" jaisa, jahan loop me kuch nikla hi nahi
 >
@@ -3181,11 +3148,9 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 >
 > stack se ans me nikaalo:  "0020"           ulta aaya
 >
-> while (ans.size() != 0 && ans.back() == '0') ans.pop_back();
->     "0020" ka "002"                ZERO KA JAAL 2, ye bhi 21-Dec ko chhoota tha
+> while (ans.size() != 0 && ans.back() == '0') ans.pop_back();             "0020" ka "002".  ZERO KA JAAL 2, ye bhi 21-Dec ko chhoota tha
 >
-> if (ans.size() > 0) { reverse(begin(ans), end(ans)); return ans; }
->     "002" ulta "200"
+> if (ans.size() > 0) { reverse(begin(ans), end(ans)); return ans; }       "002" ulta "200"
 > -return "";   FISLA: ZERO KA JAAL 3, "10001", k = 4 me sirf 0 bache the, sab hat gaye (18-Dec, 21-Dec)
 > return "0";
 > ```

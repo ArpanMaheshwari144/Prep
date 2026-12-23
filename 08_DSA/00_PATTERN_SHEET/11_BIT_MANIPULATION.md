@@ -281,14 +281,11 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 >
 > for (int i = 0; i <= n; i++)
 >
->     if (i % 2 != 0)
->         ans[i] = ans[i / 2] + 1;
->             7  ->  7 by 2 = 3,   3 ke paas gaye  ->  2.    plus one        ->  3
->             9  ->  9 by 2 = 4,   4 ke paas gaye  ->  1.    usme ek jod do  ->  2
+>     if (i % 2 != 0)                      7  ->  7 by 2 = 3,   3 ke paas gaye  ->  2.    plus one        ->  3
+>         ans[i] = ans[i / 2] + 1;         9  ->  9 by 2 = 4,   4 ke paas gaye  ->  1.    usme ek jod do  ->  2
 >
 >     else
->         ans[i] = ans[i / 2];
->            10  -> 10 by 2 = 5,   5 ke paas gaye  ->  2.    10 ke bhi 2
+>         ans[i] = ans[i / 2];            10  -> 10 by 2 = 5,   5 ke paas gaye  ->  2.    10 ke bhi 2
 >
 > return ans;
 > ```
