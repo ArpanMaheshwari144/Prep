@@ -1024,6 +1024,7 @@ vector<int> prevGreater(vector<int> &nums)
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal HISTOGRAM (LC-84) me. NEXT SMALLER + PREVIOUS SMALLER dono copy kar, bas:
 > ```
 > number ki jagah INDEX:   ans[tp] = i;
+> NEXT me default:         ans(n, n)      na mile to right ki bahar deewar.  PREV me -1 hi
 > ```
 
 **Milte-julte (mann ho to):** LC-2104 Sum of Subarray Ranges
@@ -1813,6 +1814,8 @@ int maximalRectangle(vector<vector<int>> &matrix) {
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal ONLINE STOCK SPAN (LC-901) me ye nahi, NEXT GREATER ka pop / push copy kar, bas:
 > ```
 > stack me index nahi, JODI:   {price, span}
+> pop karte waqt:              span += st.top().second
+> shart:                       <=    (barabar wala din bhi ginna hai)
 > ```
 
 **Milte-julte (mann ho to):** LC-221 Maximal Square · LC-1504 Count Submatrices With All Ones
@@ -1960,7 +1963,7 @@ public:
 > Khaas lines:
 > ```
 > Valid Parentheses (LC-20)
-> stack<char> st;
+> stack<int> st;
 > for (auto &it : s) {
 >     if (it == '(' || it == '[' || it == '{')
 >         st.push(it);                                (khula aaya)
@@ -2407,7 +2410,7 @@ public:
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: output khaali ho tabhi input ka sab output me palat do.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ IMPLEMENT QUEUE USING STACKS (LC-232, Walmart R2)
 
@@ -2553,7 +2556,7 @@ public:
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: operator aaya to pehle b nikaalo, phir a, aur solve(a, b, token) wapas push.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ EVALUATE REVERSE POLISH NOTATION (LC-150)
 
@@ -2713,7 +2716,7 @@ int evalRPN(vector<string> &tokens) {
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: cars ko ulta (greater) sort karo, timeTaken top se zyada ho tabhi push; stack ka size = fleet.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ CAR FLEET (LC-853)
 
@@ -2901,7 +2904,7 @@ int carFleet(int target, vector<int> &position, vector<int> &speed) {
 >
 > Last Stone jaisi feeling, par wahan koi bhi do bhaari uthate the; yahan kaun takraayega ye LINE tay karti hai.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ ASTEROID COLLISION (LC-735)
 
@@ -3089,7 +3092,7 @@ vector<int> asteroidCollision(vector<int> &asteroids)
 >
 > Next Smaller jaisa hi pop, bas har pop ek digit hatana hai, isliye k ki had.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ REMOVE K DIGITS (LC-402)
 
@@ -3183,7 +3186,7 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 >
 > while (k > 0) { st.pop(); k--; }           "12345" jaisa, jahan loop me kuch nikla hi nahi
 >
-> -ye line likhi hi nahi thi   FISLA: ZERO KA JAAL 1, "9", k = 1 me sab hat gaya, stack khaali (21-Dec)
+> -ye line likhi hi nahi thi   FISLA: ZERO KA JAAL 1, "9", k = 1 me stack khaali, ant me "" lauta (21-Dec)
 > if (st.empty()) return "0";
 >
 > stack se ans me nikaalo:  "0020"           ulta aaya

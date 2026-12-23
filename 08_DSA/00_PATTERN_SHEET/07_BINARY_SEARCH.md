@@ -139,8 +139,12 @@
 > Lower / Upper Bound (C++ STL)                      <- apna code nahi, STL; neeche UNGLI KI TABLE
 >     lower_bound(v.begin(), v.end(), x) - v.begin()     pehla >= x
 >     upper_bound(v.begin(), v.end(), x) - v.begin()     pehla >  x
-> -   "barabar aaye to hamesha lower_bound"   FISLA: CHHOTE ya barabar me upper_bound lagta hai
-> -   chhote = n - index   FISLA: chhote to index hi hai, n - index BADE ginta hai
+>
+> -"barabar aaye to hamesha lower_bound"   FISLA: 5 se CHHOTE YA BARABAR pe galat bound lagta
+> chhote ya barabar  ->  upper_bound
+>
+> -chhote = n - index   FISLA: n - index BADE ginta hai
+> chhote = index seedha
 > ```
 >
 > **Raasta 1:** [1, 3, 5, 5, 5, 8, 10] me "5 se CHHOTE YA BARABAR" kitne?
@@ -1305,7 +1309,10 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 > ```diff
 > nums = 4 5 6 7 0 1 2,  target = 0             jawab index 4
 >
+> int low = 0,  high = nums.size() - 1;
+>
 > while (low <= high)
+>     int mid = low + (high - low) / 2;
 >     if (nums[mid] == target) return mid;
 >
 >     if (nums[low] <= nums[mid])    <= kyun: 2 number bache to low hi mid hota
@@ -1467,17 +1474,20 @@ upar ROTATED ka bhai.
 > ```diff
 > nums = 3 1 2                       jawab 1
 >
+> int low = 0,  high = nums.size() - 1;
+>
 > while (low < high)                 high = mid ke saath < hi, <= hota to kabhi rukta nahi
+>     int mid = low + (high - low) / 2;
 >
 >     if (nums[mid] > nums[high])
 >         low = mid + 1;             mid bada, to min uske right me
 >     else
-> -       high = mid - 1;   FISLA: mid khud min ho sakta hai, use hi phenk diya, 3 aaya (teen baar)
+> -       high = mid - 1;   FISLA: mid khud min ho sakta hai, use hi phenk diya, 3 aaya
 >         high = mid;
 >             mid 1 (1), high 2 (2): 1 chhota, high = 1
 >             mid 0 (3), high 1 (1): 3 bada,  low = 1
 >
-> -return low;   FISLA: index lauta diya, sawaal number maang raha
+> -return low;   FISLA: index lauta diya, number chahiye. 3 4 5 1 2 pe 3 aaya, sahi 1
 > return nums[low];
 >
 > LOW se mat milao: 11 13 15 17 me 13 > 11 dekh ke right jaate, 11 hi chala jaata
@@ -1923,7 +1933,8 @@ Input:  nums = [1,4,4], k = 3
 Output: 4
 Kyun:   3 tukde = har number akela: [1] [4] [4]. Sabse bada 4.
 ```
-- saare split (har split ki cost = uske tukdon me sabse bada sum):
+
+**Example 1 ke saare split** (har split ki cost = uske tukdon me sabse bada sum):
 
 ```
 [7]          | [2,5,10,8]   ->  7 , 25  -> cost 25
@@ -3202,7 +3213,7 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```diff
+> ```
 > A = 2 4 9,   B = 8 10 12           jawab 8.5
 > m = A ki length, n = B ki length
 >
@@ -3229,8 +3240,7 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 >     int x4 = (Py == n) ? INT_MAX : B[Py];
 >
 >     if (x1 <= x4 && x2 <= x3)      TEDHA milao
-> -       ye even / odd wala hissa   FISLA: (17-Dec REDO_4) isi if ke ANDAR aata hai
->         if ((m + n) % 2 == 0)
+>         if ((m + n) % 2 == 0)      ye hissa isi if ke ANDAR (17-Dec REDO_4 me yahin fisla)
 >             return (max(x1, x2) + min(x3, x4)) / 2.0;            bracket poore jod pe
 >         else
 >             return max(x1, x2);
@@ -3611,7 +3621,7 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 > 2. Dono barabar door nikle. low aage bhejega? Jawab to `1 2 3 4` hai. high = mid - 1 karega to mid (jo khud jawab hai) ka kya hua? high = mid kiya to loop `low <= high` rahega ya `low < high`? low = high = 0 pe chala ke dekh.
 > 3. Aakhri loop: low pe khada, k element chahiye. i kahan se kahan chalega, aur push `arr[i]` ya `arr[low + i]`? low = 1 hota to kya hota?
 >
-> Jawab neeche template ki laal lines me.
+> Jawab neeche: pehle do template ki laal lines me, teesra "Baaki asli fisle" me.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -3631,6 +3641,7 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 >
 > -while (low <= high)   FISLA: high = mid ke saath, low = high pe kabhi rukta nahi
 > while (low < high)
+>     int mid = low + (high - low) / 2;
 >
 >     mid = 0:   [ 1  2  3  4 ]  5
 >                  ^             ^

@@ -970,7 +970,7 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 > ```
 > gas  = 1 2 3 4 5
 > cost = 3 4 5 1 2                   jawab index 3
->
+> n = kitne pump
 > int index = 0
 > int meriGaddiKaTank = 0            abhi wale start se tank
 > int kyeNegativeHua = 0             poore chakkar ka jod, kabhi reset nahi
@@ -1256,6 +1256,8 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 > ```
 > s = a b a b c c                    jawab [4, 2]        "abab" | "cc"
 >
+> int n = s.size();
+> vector<int> ans;
 > vector<int> mp(26);                har character ki AAKHRI jagah
 > for (int i = 0; i < n; i++) mp[s[i] - 'a'] = i;
 >     a -> 2,  b -> 3,  c -> 5
@@ -1477,7 +1479,7 @@ Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
 > hand = 1 2 3 6 2 3 4 7 8,  groupSize = 3
 > jawab true                         [1,2,3] [2,3,4] [6,7,8]
 >
-> if (n % groupSize != 0) return false;
+> if (n % groupSize != 0) return false;            n = kitne patte
 >
 > map<int, int> mp;                  unordered nahi, sabse chhota patta pehle chahiye
 > har patta: mp[it]++;

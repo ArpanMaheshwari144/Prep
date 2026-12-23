@@ -555,7 +555,7 @@ upar COMBINATIONS ka bhai.
 >         i hi bheja, isliye phir 2: [2,2], 3 bacha
 >
 >     temp.pop_back();               Subsets wala hi
->         teesra 2 bhi try hua, minus me gaya, wapas [2,2]
+>         teesra 2: [2,2,2], 1 bacha. Uske aage sab minus, wapas [2,2]
 >         i++ se 3 daala: [2,2,3], 0 bacha, likha
 > ```
 

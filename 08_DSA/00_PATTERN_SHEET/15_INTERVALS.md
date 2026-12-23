@@ -215,6 +215,7 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
 > ```
 > jodne wali line   ki jagah  return false          takraav mila, bas khatam
 > >=                ki jagah  >                     chhoona takraav nahi
+> sort se pehle     khaali list ho to return true   warna intervals[0] crash
 > ```
 
 **Milte-julte (mann ho to):** LC-986 Interval List Intersections · LC-1288 Remove Covered Intervals
@@ -566,7 +567,8 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 >
 > for (auto &it : mp)
 >     overlap += it.second;           time 2, 4, 6, 9 pe:   1  0  1  2
->     maxOverlap = max(maxOverlap, overlap);
+>     if (overlap > maxOverlap)
+>         maxOverlap = overlap;
 >
 > return maxOverlap;
 > ```
@@ -676,6 +678,8 @@ Output: true
 > ```
 > trips :  [2, 1, 5]  [3, 3, 7],   capacity = 4       jawab false
 >
+> har trip:   count = trips[i][0],  start = trips[i][1],  end = trips[i][2]
+>
 > mp[start] += count;                 1 km pe +2,   3 km pe +3
 > mp[end] -= count;                   5 km pe -2,   7 km pe -3
 >
@@ -721,6 +725,7 @@ bool carPooling(vector<vector<int>> &trips, int capacity)
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal FLIGHT BOOKINGS (LC-1109) me. Yahi += / -= copy kar, bas:
 > ```
+> [count, start, end]  ki jagah  [start, end, count]
 > map            ki jagah  array  diff(n + 2)         flight 1 se n, chhote number
 > mp[end]        ki jagah  diff[end + 1]              aakhri flight bhi shaamil
 > max / false    ki jagah  har flight ka jod ans me
@@ -783,6 +788,8 @@ upar CAR POOLING ka bhai (wahan khatam PE hi ghataya tha).
 > n = 5,  bookings = [1, 2, 10]  [2, 3, 20]  [2, 5, 25]       jawab [10, 55, 45, 25, 25]
 >
 > vector<int> diff(n + 2);
+>
+> har booking:   start = it[0],  end = it[1],  count = it[2]        count ab AAKHIR me
 >
 > diff[start] += count;
 > diff[end + 1] -= count;             aakhri flight bhi bhari hai, agli se ghatao

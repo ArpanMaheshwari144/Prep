@@ -277,6 +277,7 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 >     adj[u].push_back(v);
 >     adj[v].push_back(u);           undirected, isliye dono taraf
 >
+> vector<bool> vis(n, false);        kise dekh liya
 > q.push(source);
 > vis[source] = true;
 >     warna 1 ka padosi 0 phir se queue me
@@ -836,6 +837,7 @@ bool isBipartite(vector<vector<int>> &graph) {
 > DFS base me            return;    ki jagah   return 0;
 > DFS ke ant me          return 1 + left + right + upar + neeche;
 > count++                ki jagah   ans = max(ans, DFS(i, j));
+> grid                   char '0' '1'  ki jagah  int 0 1
 > ```
 
 **Milte-julte (mann ho to):** LC-886 Possible Bipartition
@@ -910,7 +912,7 @@ upar ISLANDS ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala ISLANDS hi copy kar, bas DFS ab ginti lautata hai
 >
-> ```diff
+> ```
 > 1  1  0
 > 1  0  0
 > 0  0  1            jawab 3        m = row, n = col
@@ -932,8 +934,7 @@ upar ISLANDS ka bhai.
 >
 > maxAreaOfIsland:
 >
-> -int ans = INT_MIN;   FISLA: aadat se likha tha, island hi na ho to 0 chahiye
-> int ans = 0;
+> int ans = 0;                       INT_MIN nahi: island hi na ho to 0 chahiye
 >
 > har cell (i, j) pe:
 >     if (grid[i][j] == 1)
@@ -1966,6 +1967,9 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 > numCourses = 2
 > A: [[1,0]]           1 se pehle 0                  true
 > B: [[1,0],[0,1]]     1 se pehle 0, 0 se pehle 1    false
+>
+> vector<int> indegree(numCourses, 0);     har course se pehle kitne bache
+> vector<int> ans;                         jo padh liye
 >
 > for (auto &it : prerequisites)
 >     int u = it[1];

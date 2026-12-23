@@ -7,7 +7,7 @@
 >
 > **Aasaan shabdon me:** asli sawaal har baar ek: **is sawaal me MIN-heap ya MAX-heap?**
 >
-> **Yaad hai?** Aaj (14-Dec) tune kaha: heap ke zyaadatar sawaal trick wale hain, ekdum pata lagna chahiye ki yahan max lagega ya min.
+> **Yaad hai?** 14-Dec ko tune kaha: heap ke zyaadatar sawaal trick wale hain, ekdum pata lagna chahiye ki yahan max lagega ya min.
 
 **Is file ke upar:** KAB · kaunsa heap (RUK) · C++ syntax · comparator "b ko dekho" · do shart wala comparator · top-k edge · yahan nahi milengi
 
@@ -428,10 +428,8 @@ Output: [[0,1],[1,0]]
 Kyun:   2 hi points hain aur k = 2. Dono lautao (dono ki distance 1).
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> 6-Sep grill: points (x, y) dekh ke BFS bol diya (grid laga). Koi grid hai hi nahi. "K sabse paas / bade / zyada baar" = HEAP.
+> [!NOTE]
+> points (x, y) dekh ke grid / BFS mat socho, yahan koi grid hai hi nahi. "K sabse paas / bade / zyada baar" = HEAP.
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
@@ -916,10 +914,9 @@ upar KTH LARGEST ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala KTH LARGEST hi copy kar, bas size `k + 1`, aur nikla hua phenko nahi, ans me daalo
 >
-> ```diff
+> ```
 > arr :  6  5  3  2  8  10  9,   k = 3        jawab [2, 3, 5, 6, 8, 9, 10]
 >
-> -poora array heap me daal do, sort ho jaayega   FISLA: jawab sahi, par O(n log n), k ka fayda gaya
 > for (int i = 0; i < arr.size(); i++)
 >     pq.push(arr[i]);
 >     if (pq.size() > k + 1)          k + 1 kyun: index 0 wala zyada se zyada index k pe baitha hoga
