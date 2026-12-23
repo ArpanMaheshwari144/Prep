@@ -79,11 +79,9 @@ Kyun:   index 0 (2): left me kuch nahi = 0, right 1 + (-1) = 0. Barabar, isliye 
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+> **Pehle milao, phir jodo:** `leftSum += nums[i]` check ke BAAD, warna pivot khud left me gin jaata.
 >
-> `leftSum += nums[i]` check se pehle likha tha (khud left me gina). `[2, 1, -1]`: index 0 pe leftSum 2 ho gaya, -1 aaya (sahi 0). Pehle milao, phir jodo.
->
-> - 25-Apr: rightSum = total - leftSum likha, pivot khud bhi right me gin liya. [1,7,3,6,5,6] pe i = 3: aaya 28 - 11 = 17, sahi 28 - 11 - 6 = 11. right = total - left - nums[i].
+> **right = total - left - nums[i]:** [1,7,3,6,5,6] pe i = 3: 28 - 11 - 6 = 11. Pivot dono taraf nahi ginta.
 
 **CODE**
 ```cpp
@@ -173,10 +171,10 @@ upar PIVOT ka bhai.
 >
 > int prod = 1;
 > for (int i = 0; i < n; i++)
->     left[i] = prod;                 <- YAHAN FISLA THA (pehle guna kiya: khud bhi ghus gaya)
+>     left[i] = prod;                 pehle likho, phir guna: khud nahi ghusna chahiye
 >     prod *= nums[i];                left = 1  1  2  6
 >
-> prod = 1;                           <- YAHAN FISLA THA (bhoola: left ka bacha 24 saath chala gaya)
+> prod = 1;                           wapas 1, warna left ka bacha 24 saath chala jaata
 > for (int i = n - 1; i >= 0; i--)
 >     right[i] = prod;
 >     prod *= nums[i];                right = 24  12  4  1
@@ -258,9 +256,7 @@ Kyun:   altitude :  0  1  3. Sabse unchi 3.
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> `maxi = INT_MIN` rakha tha (shuru ki altitude 0 chhooti). `[-4, -3, -2, -1, 4, 3, 2]`: loop me sabse unchi -1, par shuru wali 0 usse unchi. Isliye `maxi = 0`.
+> **`maxi = 0` kyun, `INT_MIN` nahi:** shuru ki altitude 0 bhi ginti me hai. `[-4, -3, -2, -1, 4, 3, 2]`: loop me sabse unchi -1, par shuru wali 0 usse unchi.
 
 **CODE**
 ```cpp
@@ -325,11 +321,9 @@ Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+> **`mp[0] = 1` kyun:** `[1, 1, 1]`, k = 2: index 1 pe sum 2, sum - k = 0. Map me 0 na ho to shuru wala `[1, 1]` chhoot jaata, 1 aata (sahi 2).
 >
-> `mp[0] = 1` nahi daala tha. `[1, 1, 1]`, k = 2: index 1 pe sum 2, sum - k = 0. Map me 0 na ho to shuru wala `[1, 1]` chhoot jaata, 1 aata (sahi 2).
->
-> `mp[k - sum]` likha tha (Two Sum jaisa ulta). `[1, 2, 3]`, k = 3: index 2 pe sum 6. Kaatna 6 - 3 = 3 hai; `k - sum` = -3 kabhi bana hi nahi.
+> **`sum - k` kyun, `k - sum` nahi:** `[1, 2, 3]`, k = 3: index 2 pe sum 6. Kaatna 6 - 3 = 3 hai; `k - sum` = -3 kabhi bana hi nahi.
 
 **SUM - K KYUN CHALTA HAI**
 
@@ -360,12 +354,12 @@ Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho. Tukda
 >
 > mp = {shuru se yahan tak ka jod  ->  kitni baar aaya}
 >
-> mp[0] = 1;                          <- YAHAN FISLA THA (nahi daala: shuru wala [1, 2] chhoot jaata)
+> mp[0] = 1;                          warna shuru wala [1, 2] chhoot jaata
 > int sum = 0,  count = 0;
 >
 > for (int i = 0; i < nums.size(); i++)
 >     sum += nums[i];
->     count += mp[sum - k];           <- YAHAN FISLA THA (k - sum likha)
+>     count += mp[sum - k];
 >                                        index 2 pe: sum 6, 6 - 3 = 3, wo index 1 pe bana tha  ->  [3] mila
 >     mp[sum]++;                      PEHLE dhoondho, PHIR apna daalo
 >
@@ -462,26 +456,19 @@ upar SUBARRAY SUM = K ka bhai.
 > ```
 > nums :  1  2  3,   k = 3            jawab 3         [3]  [1, 2]  [1, 2, 3]
 >
-> mp[0] = 1;                          <- YAHAN FISLA THA (nahi daala)
+> mp[0] = 1;                          [3] akela: rem 0, ye na ho to 0 aata (sahi 1)
 >
 > for (auto &it : nums)
 >     sum += it;
->     int rem = (sum % k + k) % k;    <- YAHAN FISLA THA (+ k chhoda: minus sum pe minus rem, -1 % 3 = -1)
->                                     <- YAHAN FISLA THA (it % k liya, rem chalte SUM ka hota hai)
->     count += mp[rem];               <- YAHAN FISLA THA (sum - k dhoondha)
+>     int rem = (sum % k + k) % k;    rem chalte SUM ka, ek number ka nahi.  + k kyun: -1 % 3 = -1
+>     count += mp[rem];               sum - k nahi, WAHI rem dhoondho
 >                                        rem 1, 0, 0     mila 0, phir 1, phir 2  =  3
 >     mp[rem]++;
 >
 > return count;
 > ```
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (11-Aug)</summary>
->
-> - `sum - k` map me dhoondha. `[4, 5, 0]`, k = 5: sum 4 ka rem 4, sum 9 ka bhi rem 4. Ghatane pe rem kat gaya: 9 - 4 = 5, beech ka tukda k se poora kata. Isliye WAHI rem dhoondho.
-> - remainder A[i] % k (ek element ka) liya, running sum += A[i] chhoot gaya. Tukda = do jod ka farak, isliye rem jod ka.
-> - `mp[0] = 1` nahi daala. `[3]`, k = 3: rem 0, map khaali, 0 aaya (sahi 1).
->
-> </details>
+> **WAHI rem kyun:** `[4, 5, 0]`, k = 5: sum 4 ka rem 4, sum 9 ka bhi rem 4. Ghatane pe rem kat gaya: 9 - 4 = 5, beech ka tukda k se poora kata.
 
 **CODE**
 ```cpp
@@ -652,11 +639,6 @@ Kyun:   [-1,2] ka jod 1, length 2. [1] bhi 1 par length 1.
         3 ya 4 lambi koi bhi window ka jod 1 nahi banta.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> har baar `mp[sum] = i` (baad wala index, tukda chhota) · length `i - mp[sum - k] + 1` (wo index tukde me nahi)
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -693,10 +675,10 @@ upar SUBARRAY SUM = K ka bhai.
 >             0 kahan bana tha?       mp[0] = -1, yaani shuru se pehle
 >             length = i - mp[0]  =  index 3 - (-1)  =  4
 >
->             <- YAHAN FISLA THA (+ 1 likha, 5 aa jaata)
+>             + 1 nahi lagana: mp wala index tukde me nahi hai
 >
 >     if (!mp.count(sum))
->         mp[sum] = i;                <- YAHAN FISLA THA (har baar likha)
+>         mp[sum] = i;                sirf PEHLI baar likho
 >             index 1 pe sum phir 0 bana. Likh dete to mp[0] = 1, length 3 - 1 = 2 reh jaati
 >
 > return ans;
@@ -943,29 +925,27 @@ answer = 4
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > index :  0  1  2  3  4  5  6  7
 > arr   :  8  2  1  3  4  5  1  10     K = 3,  jawab 3      [2, 1, 3]  [1, 3]  [3]
 >
 > int lastWall = -1,  lastK = -1;     K se bada = DEEWAR
-> long long count = 0;                <- YAHAN FISLA THA (int rakha)
+> long long count = 0;                int nahi, tukde bahut ban sakte
 >
 > for (int i = 0; i < arr.size(); i++)
 >     if (arr[i] > K)
->         lastWall = i;               <- YAHAN FISLA THA (arr[i] likha, INDEX chahiye)
+> -       lastWall = arr[i];   FISLA: number rakh diya, deewar ka INDEX chahiye (7-Nov REDO_2)
+>         lastWall = i;
 >     if (arr[i] == K)
 >         lastK = i;
->     if (lastK > lastWall)           <- YAHAN FISLA THA (ye if chhoda, minus jud gaya)
+> -   ye if likhi hi nahi thi   FISLA: index 6 pe lastK 3, lastWall 5, 3 - 5 = -2 jud gaya (7-Nov REDO_2)
+>     if (lastK > lastWall)
 >         count += lastK - lastWall;  index 3 pe:  lastK 3, lastWall 0  ->  3 - 0 = 3
 >
 > return count;
 > ```
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> "subarray" dekh ke SW, "max" dekh ke stack, "count" dekh ke PQ (simple scan kaafi) · `lastWall = arr[i]` (value, index chahiye) · teesri `if (lastK > lastWall)` chhodi (minus judta) · `int count` (n²/2, `long long`) · pehle count, phir `lastWall` / `lastK` update
->
-> </details>
+> "subarray" dekh ke SW ya "max" dekh ke stack mat pakdo: ek simple scan kaafi hai.
 
 **CODE**
 ```cpp
