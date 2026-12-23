@@ -41,8 +41,7 @@
 
 <br>
 
-**★ YAHAN NAHI MILEGI:** non-overlapping intervals -> PATTERN 18 (GREEDY), wahan takraav pe "chhota END rakho" poora copy pe.
-  intervals hain, par sawaal "kam se kam kitne HATAO" = greedy choice
+**★ YAHAN NAHI MILEGI:** non-overlapping intervals -> PATTERN 18 (GREEDY). Intervals hain, par sawaal "kam se kam kitne HATAO" hai, takraav pe chhota END rakho.
 
 
 

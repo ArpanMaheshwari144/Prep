@@ -440,7 +440,7 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal COMBINATION SUM (LC-39) me. SUBSETS ka code copy kar, bas:
 > ```
-> target < 0 pe return,  target == 0 pe record + return
+> target < 0 pe return,  target == 0 pe record + return       (har call me record nahi)
 > solve(i + 1)  ki jagah  solve(i), target me se number ghata ke       (dobara le sakte)
 > ```
 
@@ -714,7 +714,7 @@ upar COMBINATION SUM ka bhai.
 > for (int i = index; i < candidates.size(); i++)
 >
 >     if (i != index && candidates[i] == candidates[i - 1]) continue;
->         index 0, i = 1: pichhla bhi 1 tha, skip, warna [1,7] do baar aata
+>         index 0 pe pehla 1 ho chuka, ab i = 1: ye bhi 1, skip, warna [1,7] do baar aata
 >
 >     temp.push_back(candidates[i]);
 >         index 0, i = 0, 1 daala: [1]
@@ -874,7 +874,7 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 > for (int i = index; i < nums.size(); i++)
 >
 >     if (i != index && nums[i] == nums[i - 1]) continue;
->         index 0, i = 2: pichhla bhi 2 tha, skip, warna [2] do baar
+>         index 0 pe pehla 2 ho chuka, ab i = 2: ye bhi 2, skip, warna [2] do baar
 >
 >     temp.push_back(nums[i]);       i, index nahi: index khada rehta hai
 >         index 0, i = 1, 2 daala: [2]
@@ -1485,7 +1485,9 @@ Kyun:   ek hi cell "a", word bhi "a".
 <details><summary>purani atak (Aug sheet) (dry run ke baad khol)</summary>
 
 ```
-★ PURANI ATAK (Aug sheet): GALTI yahi atkaata tha: 4 DFS ko || me jodna (ek direction true -> baaki call hi nahi) + visited check bounds / mismatch ke saath EK hi if me.
+Aug me yahan atka tha, sahi ye hai:
+  4 DFS ko || se jodo           ek direction true mil gayi to baaki call hi nahi hoti
+  visited ki jaanch             bounds aur mismatch ke saath EK hi if me
 ```
 
 </details>

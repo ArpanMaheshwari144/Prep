@@ -1189,7 +1189,7 @@ int maxArea(vector<int> &height) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agla bada sawaal 3SUM (LC-15). Wahi do ungli, area ki jagah JOD, bas:
+> **YE TEMPLATE AUR KAHAN?** Agla bada sawaal 3SUM (LC-15) me ye nahi, TWO SUM II ka code copy kar, bas:
 > ```
 > pehle sort
 > ek number i pakka karo, baaki do ka jod = -nums[i]

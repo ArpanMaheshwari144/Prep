@@ -532,6 +532,7 @@ upar BASIC BS ka bhai.
 > int low = 0,  high = nums.size() - 1
 >
 > while (low <= high)                PEHLA 8
+>     int mid = low + (high - low) / 2;
 >     if (nums[mid] == target)
 >         ans[0] = mid;              push_back nahi, wahi jagah badlo
 >         high = mid - 1;            sirf high hilao
@@ -847,6 +848,7 @@ upar FIRST & LAST / upper_bound ka bhai.
 >     low = 0,  high = temp.size() - 1
 >
 >     while (low <= high)
+>         int mid = low + (high - low) / 2;
 >         if (temp[mid].first <= timestamp)
 >             ans = temp[mid].second;
 >             low = mid + 1;
@@ -1090,11 +1092,11 @@ time:  1  2  3  4  5  6  7  8
 >
 > for (int i = 0; i < n; i++)
 >
-> -   int lb = lower_bound(begin(s), end(s), ...);   FISLA: KHATAM hona e me likha hai, s me dhoondha
+> -   int lb = lower_bound(begin(s), end(s), startTime[i]) - s.begin();   FISLA: KHATAM hona e me hai, s me nahi
 >     int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();
 >         [3,8]: 3 se pehle do khatam ho chuke, lb = 2
 >
-> -   int up = upper_bound(...);   FISLA: bound INDEX deta hai, bade kitne = n - index
+> -   int up = upper_bound(begin(s), end(s), endTime[i]) - s.begin();   FISLA: ye INDEX hai, bade = n - index
 >     int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());
 >         [3,8]: 8 ke baad koi shuru nahi, up = 5 - 5 = 0
 >
@@ -1319,7 +1321,7 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 >         LEFT sorted
 >         mid 3 (7): 4 <= 7, left sorted
 >
-> -       if (target > nums[low] && ...)   FISLA: = chhoota, target theek low pe bhi ho sakta hai
+> -       if (target > nums[low] && target <= nums[mid])   FISLA: = chhoota, yahi array me 4 dhoondha, -1 aaya
 >         if (target >= nums[low] && target <= nums[mid])  high = mid - 1;
 >         else                                             low = mid + 1;
 >             4 se 7 me 0 nahi, low = 4
@@ -2806,7 +2808,10 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 >
 > if (nums.size() == 1) return nums[0];
 >
+> int low = 0,  high = nums.size() - 1;
+>
 > while (low <= high)
+>     int mid = low + (high - low) / 2;
 >
 >     if (mid == 0) return nums[mid];            warna mid - 1 = -1
 >
@@ -3392,6 +3397,7 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 >
 >     low = 0,  high = dummy.size() - 1,  j = -1
 >     while (low <= high)            limit tak ka AAKHRI index
+>         int mid = low + (high - low) / 2;
 >         if (dummy[mid] <= limit)
 >             j = mid;
 >             low = mid + 1;         AAKHRI chahiye, isliye RIGHT

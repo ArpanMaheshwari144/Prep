@@ -740,7 +740,7 @@ DRY-RUN (triangle 0-1-2):
 >
 > color = saare -1                   -1 = abhi rang nahi
 >
-> -BFS(graph, vector<int> color, node)   FISLA: color pe & nahi tha, har BFS apni copy rangta raha
+> -BFS(graph, vector<int> color, node)   FISLA: & nahi tha, rang yaad nahi raha, TLE (19-Oct REDO_2)
 > BFS(graph, color, node):
 >
 > q.push(node);
@@ -1234,7 +1234,7 @@ upar SURROUNDED REGIONS ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala SURROUNDED REGIONS hi (boundary se DFS, phir poora board), teen jagah badla (MIK ki video ka board)
+> **▸ COPY + TEMPLATE** = upar wala SURROUNDED REGIONS ki hi chaal (boundary se DFS, phir poora board), DFS ka andar alag (MIK ki video ka board)
 >
 > ```diff
 > Tera board (MIK):
@@ -1661,20 +1661,6 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche WORD LADDER (LC-127) me, par wo DOOR ka bhai: sirf "har level = ek kadam" wali ginti same.
-> ```
-> sawaal       beginWord se endWord tak sabse chhote raste me kitne word
-> kyun wahi    "sabse chhota raasta" = level by level = BFS
->
->                    ROTTING ORANGES              WORD LADDER
-> shuru              saare sade ek saath          sirf beginWord
-> padosi             grid ke 4 cell, taiyaar      khud banao, har character a se z
-> vis                grid[nR][nC] = 2             st.erase(word)
-> ginti              sz wala loop, mins++         {word, steps} saath me, steps + 1
-> lautana            mins - 1                     endWord nikla to steps
-> ```
-
 **Milte-julte (mann ho to):** LC-542 01 Matrix · LC-1162 As Far from Land as Possible
 
 
@@ -1892,9 +1878,6 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 ```
 
 </details>
-
-> [!NOTE]
-> Upar ROTTING ORANGES (LC-994) door ka bhai: sirf "har level = ek kadam" same.
 
 **Milte-julte (mann ho to):** LC-433 Minimum Genetic Mutation · LC-126 Word Ladder II
 
@@ -2441,9 +2424,6 @@ Node *cloneGraph(Node *node) {
 
 </details>
 
-> [!NOTE]
-> Upar PATH EXISTS (LC-1971) wala BFS hi, vis ki jagah mp.
-
 **Milte-julte (mann ho to):** LC-138 Copy List with Random Pointer
 
 
@@ -2551,10 +2531,10 @@ ans = dist [0,3,1,4]
 >     adj[u].push_back({v, w});
 >     adj[v].push_back({u, w});                  edge dono taraf ki hai
 >
-> -pq.push({src, 0});   FISLA: {node, dist} daala, heap chhoti distance nahi, chhota node nikaalta raha
 > pq = MIN-heap {dist, node}
 > vector<int> dist(n, 1e9);
 > dist[src] = 0;
+> -pq.push({src, 0});   FISLA: {node, dist} daala, heap chhota node nikaalta raha. Jawab sahi, par bahut dheema
 > pq.push({0, src});
 >
 > while (!pq.empty())
@@ -3096,7 +3076,7 @@ upar DIJKSTRA ka bhai.
 <br>
 
 > [!IMPORTANT]
-> **PEHCHAAN / SAAR:** "return the minimum cost to make all points connected" = sab jude + kul weight minimum = MST (MIK: "sawaal padhte hi pakda"). Code = Dijkstra, bas 2 line badli: push me sirf edge wt, dist[] ki jagah vis[] + pop pe sum. Edges nahi diye to pehle adj khud banao.
+> **PEHCHAAN / SAAR:** "return the minimum cost to make all points connected" = sab jude + kul weight minimum = MST (MIK: "sawaal padhte hi pakda"). Code = Dijkstra, teen cheez badli: edges khud banao, push me sirf edge wt, dist[] ki jagah vis[] + pop pe sum.
 >
 > **JUDA:** Dijkstra (upar, wahi heap + {wt, node}) · Cheapest Flights (upar, wahi parivaar) · source: codestorywithMIK Graph Concepts video 35 (youtube hsr7KolYDH0).
 

@@ -1439,9 +1439,6 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar MINIMUM SIZE SUBARRAY SUM (LC-209) me. Kharab hai tab tak nikaalo, phir `count += j - i + 1`: ye hissa K DIFFERENT INTEGERS (LC-992) ke atMostK me bhi.
-
 **Milte-julte (mann ho to):** LC-2302 Count Subarrays With Score Less Than K
 
 
@@ -2825,7 +2822,7 @@ ans = [3, 3, 5, 5, 6, 7]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **deque kyun:** aage se purana nikalna hai, peeche se chhota. Do alag hatana, isliye dono taraf khula DS.
 > - **max front pe kyun:** naya aate hi usse chhote sab hat gaye, isliye dq me bade se chhota order, front sabse bada.
-> - **STEP 1 me if, STEP 2 me while kyun:** har i pe window se bahar ek hi index jaata, par chhote kai ho sakte.
+> - **aage se `if`, peeche se `while` kyun:** har i pe window se bahar ek hi index jaata, par chhote kai ho sakte.
 
 <br>
 

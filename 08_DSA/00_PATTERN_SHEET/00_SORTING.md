@@ -7,7 +7,7 @@
 >
 > **Yaad hai?** 19-Dec, GFG se padha aur pehli baar me 10/10. Tune khud kaha: "merge sorted array (LC-88) se bahut similarity hai, isliye aasaan laga." Jodne wala hissa wahi hai.
 
-**Is file ke upar:** kab · merge sort ki tasveer
+**Is file ke upar:** kab (merge sort ki tasveer uske template me)
 
 <br>
 

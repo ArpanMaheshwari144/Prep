@@ -516,7 +516,7 @@ upar NEXT GREATER ka bhai.
 >             i = 4: 4 % 3 = 1, yaani phir 2 aaya
 >                    aakhri 1 (index 2) stack me baitha tha, ans[2] = 2
 >
-> -   % n lagana bhool gaya   FISLA: (22-Oct REDO_1) doosre chakkar me i = 3, nums[3] array ke bahar
+> -   % n likha hi nahi tha   FISLA: (22-Oct REDO_1) doosre chakkar me i = 3, nums[3] array ke bahar
 >     st.push(i % n);                teeno jagah i % n
 > ```
 >
@@ -834,7 +834,7 @@ vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA
 > Prev Greater  = NEXT GREATER hi (shart wahi), bas loop ULTA
 > ```
 
-**Milte-julte (mann ho to):** LC-907 Sum of Subarray Minimums
+**Milte-julte:** LC-907 Sum of Subarray Minimums (isi file me neeche hai)
 
 
 
@@ -2643,7 +2643,8 @@ ans = 6  (pehle nikla = b)
 >     if (token == "+" || token == "-" || token == "/" || token == "*")
 >         int b = st.top();  st.pop();
 >         int a = st.top();  st.pop();
->         a aur b pe wahi token lagao, jawab wapas stack me
+>         int ans = solve(a, b, token);       solve = token dekh ke + - / * laga do
+>         st.push(ans);
 >             "/" aaya: b = 5, a = 13, 13 / 5 = 2, wapas stack me
 >             pehle nikla wo b, ulta kiya to 5 / 13 = 0
 >

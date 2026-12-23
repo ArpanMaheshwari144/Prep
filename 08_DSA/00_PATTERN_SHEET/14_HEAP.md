@@ -936,9 +936,6 @@ upar KTH LARGEST ka bhai.
 > - **size k + 1 kyun:** koi number apni jagah se k se zyada door nahi, to k + 1 dekh liye = sabse chhota pakka.
 > - **poora arr kyun nahi:** wo O(n log n), sort jitna hi. k + 1 ka heap = O(n log k).
 
-> [!IMPORTANT]
-> **Pehle k+1 me MIN kyun:** har element sahi jagah se max k door. index-0 ka MIN max index k tak -> "pehle k+1 me MIN kaun?"
-
 <details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp

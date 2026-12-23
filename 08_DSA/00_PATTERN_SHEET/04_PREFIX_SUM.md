@@ -101,7 +101,7 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
 ```
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal PRODUCT EXCEPT SELF (LC-238) me. Wahi "pehle use karo, phir apna jodo", bas:
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal PRODUCT EXCEPT SELF (LC-238) me. Soch wahi, "pehle use karo, phir apna jodo". Code alag:
 > ```
 > jod ki jagah GUNA, 1 se shuru
 > do baar: left se, phir right se
@@ -164,7 +164,7 @@ upar PIVOT ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala PIVOT hi, bas jod ki jagah GUNA, aur do baar (left se, phir right se)
+> **▸ COPY + TEMPLATE** (PIVOT wali soch, jod ki jagah GUNA, aur do baar: left se, phir right se)
 >
 > ```
 > nums :  1  2  3  4                  jawab [24, 12, 8, 6]        division mana

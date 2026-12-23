@@ -614,7 +614,7 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar JUMP GAME me (`i + nums[i]`). Neeche wale PARTITION LABELS (LC-763) me bhi "end aage kheencho" wali chaal.
+> **YE TEMPLATE AUR KAHAN?** Neeche wale PARTITION LABELS (LC-763) me "end aage kheencho" wali yahi chaal, code uska apna.
 > ```
 > PARTITION LABELS (LC-763)
 > sawaal       string ke jitne zyada tukde ho sakein, har character sirf ek tukde me
