@@ -454,27 +454,24 @@ upar NEXT GREATER ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas do jagah badla
+> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas jawab me number nahi, kitne din baad
 >
 > ```
-> index :   0    1    2    3    4    5    6    7
-> temps :  73   74   75   71   69   72   76   73        (har din ke baad kitne din me pehla GARAM din)
-> ans   :   1    1    4    2    1    1    0    0
+> temps = 73  74  75  71  69  72  76  73
+> jawab =  1   1   4   2   1   1   0   0
 >
+> vector<int> ans(n, 0);             <- YAHAN FISLA THA (-1 rakha tha, garam din na mile to 0 chahiye)
 >
-> badla 1: ans(n, 0)              0 kyun, -1 nahi: garam din na mile to 0     <- YAHAN FISLA THA
->         din 6 (76)     ans = 0          uske baad koi garam din nahi aaya
+> for (int i = 0; i < n; i++)
 >
+>     while (!st.empty() && temps[st.top()] < temps[i])
+>                                    <- YAHAN FISLA THA (<= likha, barabar garam nahi hota)
+>         int tp = st.top();  st.pop();
+>         ans[tp] = i - tp;
+>             i = 1 (74): 73 nikla, ans[0] = 1 - 0 = 1
+>             i = 5 (72): 69 aur 71 dono nikle, ans[4] = 5 - 4 = 1, ans[3] = 5 - 3 = 2
 >
-> badla 2: ans[tp] = i - tp;      garmi nahi, kitne din baad
->                                 (Next Greater me yahan ans[topp] = nums[i] tha)
->                                 index kyun rakha: din ka farak index se hi nikalta
->         i = 5 (72)     top din 3 (71), 71 < 72 haan      ans[3] = 5 - 3 = 2
->
->
-> baaki sab NEXT GREATER wala:    while (!st.empty() && temps[st.top()] < temps[i])
->                                 < kyun, <= nahi: barabar temperature garam nahi
->                                 <- YAHAN FISLA THA
+>     st.push(i);
 > ```
 >
 > - **Arpan (19-Jun):** "for loop chala, bada element aaye to chhota pop kar do, koi chhota element nahi rakhna." · "73 ke liye 73 warmer nahi, bada hi milna hai."
@@ -643,33 +640,25 @@ upar NEXT GREATER ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas do CHAKKAR aur `i % n`
+> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas do chakkar aur `i % n`
 >
 > ```
-> index :   0    1    2          (array GOL hai, aakhri ke baad phir index 0)
-> nums  :   1    2    1
-> ans   :   2   -1    2          aakhri 1 ka 2 ghoom ke index 1 pe mila
+> nums  = 1  2  1                    gol hai, aakhri ke baad phir pehla
+> jawab = 2 -1  2
 >
-> nums.size() == 0    ->  return {};
+> if (nums.size() == 0) return {};
+> vector<int> ans(n, -1);
 >
-> ans(n, -1)                     size n hi, 2n nahi: jawab ans[tp] me, tp hamesha asli index
+> for (int i = 0; i < 2 * n; i++)    <- YAHAN FISLA THA (n tak chalaya)
 >
+>     while (!st.empty() && nums[st.top()] < nums[i % n])
+>         int tp = st.top();  st.pop();
+>         ans[tp] = nums[i % n];
+>             i = 1: 1 < 2, ans[0] = 2
+>             i = 4: 4 % 3 = 1, yaani phir 2 aaya
+>                    aakhri 1 (index 2) stack me baitha tha, ans[2] = 2
 >
-> badla 1: i = 0 se 2 * n - 1 tak loop      n = 3, to i = 0 se 5          <- YAHAN FISLA THA (n tak)
->                                           doosre chakkar me aakhri walon ko shuru wale dikhte
->
->
-> badla 2: nums[i] ki jagah nums[i % n]
->
->         while (!st.empty() && nums[st.top()] < nums[i % n])
->             ans[tp] = nums[i % n];
->
->         i = 4     4 % 3 = 1 (2)           stack me aakhri 1 (index 2) baitha, 1 < 2 haan
->                                           ans[2] = 2     aakhri 1 ko ghoom ke mil gaya
->
->
-> badla 3: st.push(i % n);                  <- YAHAN FISLA THA (i push kiya)
->         i = 3     3 % 3 = 0               0 gaya, 3 nahi: nums[3] array ke bahar
+>     st.push(i % n);                <- YAHAN FISLA THA (i push kiya, i = 3 pe nums[3] array ke bahar)
 > ```
 >
 > <details><summary>Poora dry run (khol)</summary>
@@ -839,23 +828,21 @@ upar NEXT GREATER ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas shart ULTI
+> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas shart ulti
 >
 > ```
-> index :   0    1    2    3    4
-> nums  :   4    5    2   10    8         (har number ke RIGHT me pehla CHHOTA)
-> ans   :   2    2   -1    8   -1
+> nums  = 4  5  2  10  8
+> jawab = 2  2 -1   8 -1
 >
-> badla: while (!st.empty() && nums[st.top()] > nums[i])        (Next Greater me < tha)
+> for (int i = 0; i < nums.size(); i++)          <- YAHAN FISLA THA (ulta chalaya, PREV ban gaya)
 >
->         i = 2 (2)      top 5 > 2 haan       ans[1] = 2     5 ka jawab
+>     while (!st.empty() && nums[st.top()] > nums[i])
+>                                    <- YAHAN FISLA THA (>= likha, barabar chhota nahi hota)
+>         int topp = st.top();  st.pop();
+>         ans[topp] = nums[i];
+>             i = 2 (2): 5 nikla, 4 bhi nikla, dono ka jawab 2
 >
->         > kyun, >= nahi: barabar chhota nahi     <- YAHAN FISLA THA
->                          (tere file ka test [2,2,2] -> saare -1)
->
->
-> baaki sab NEXT GREATER wala. Loop 0 se n - 1 hi: ulta chala to PREV smaller ban jaata
->                                                                          <- YAHAN FISLA THA
+>     st.push(i);
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
@@ -962,22 +949,20 @@ upar NEXT SMALLER ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala NEXT SMALLER hi copy kar, bas loop ULTA
+> **▸ COPY + TEMPLATE** = upar wala NEXT SMALLER hi copy kar, bas loop ulta
 >
 > ```
-> index :   0    1    2    3    4
-> nums  :   4    5    2   10    8         (har number ke LEFT, peeche, me pehla CHHOTA)
-> ans   :  -1    4   -1    2    2
+> nums  =  4  5  2  10  8
+> jawab = -1  4 -1   2  2
 >
-> badla: for (int i = nums.size() - 1; i >= 0; i--)          <- YAHAN FISLA THA (0 se chalaya)
->                                         ulta kyun: jawab LEFT se chahiye,
->                                         to jawab dene wala left se aaye
->                                         0 se chalaya to 5 ka jawab 2 aata, jo RIGHT me baitha
+> for (int i = nums.size() - 1; i >= 0; i--)     <- YAHAN FISLA THA (0 se chalaya, NEXT ban gaya)
 >
->         i = 2 (2)      top 10 > 2 haan      ans[3] = 2     10 ka jawab, 2 uske LEFT me
+>     while (!st.empty() && nums[st.top()] > nums[i])
+>         int topp = st.top();  st.pop();
+>         ans[topp] = nums[i];
+>             i = 2 (2): 10 nikla, 8 bhi nikla, dono ka jawab 2, aur 2 unke LEFT me hai
 >
->
-> baaki sab NEXT SMALLER wala, shart wahi:  while (!st.empty() && nums[st.top()] > nums[i])
+>     st.push(i);
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
