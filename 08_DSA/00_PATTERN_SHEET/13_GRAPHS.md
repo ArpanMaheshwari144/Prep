@@ -2727,7 +2727,7 @@ upar DIJKSTRA ka bhai.
 >
 >     for (auto &it : adj[node])     v = it.first, adjEdgeDistance = it.second
 >         if (distance + adjEdgeDistance < dist[v] && stops <= k)      0 se 1:  100, stops 1
->             dist[v] = distance + adjEdgeDistance;                    1 se 2:  200, stops 2          1 se 3:  700, stops 2
+>             dist[v] = distance + adjEdgeDistance;                    1 se 2:  200, stops 2     1 se 3:  700, stops 2
 >             q.push({stops + 1, {v, distance + adjEdgeDistance}});    2 nikla: stops 2 > 1, ruk gaya
 >                                                                      (400 wala raasta do stop ka tha)
 >

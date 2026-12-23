@@ -1090,7 +1090,7 @@ time:  1  2  3  4  5  6  7  8
 > for (int i = 0; i < n; i++)
 >
 > -   int lb = lower_bound(begin(s), end(s), startTime[i]) - s.begin();   FISLA: KHATAM hona e me hai, s me nahi
->     int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();        [3,8]: 3 se pehle do khatam ho chuke, lb = 2
+>     int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();        [3,8]: 3 se pehle do khatam, lb = 2
 >
 > -   int up = upper_bound(begin(s), end(s), endTime[i]) - s.begin();   FISLA: ye INDEX hai, bade = n - index
 >     int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());    [3,8]: 8 ke baad koi nahi, up = 5 - 5 = 0
@@ -1314,7 +1314,7 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 >     if (nums[low] <= nums[mid])    <= kyun: 2 number bache to low hi mid hota
 >         LEFT sorted                mid 3 (7): 4 <= 7, left sorted
 >
->         if (target >= nums[low] && target <= nums[mid])  high = mid - 1;     >= kyun: target low pe bhi ho sakta, jaise 4
+>         if (target >= nums[low] && target <= nums[mid])  high = mid - 1;     >= kyun: target low pe bhi ho sakta (4)
 >         else                                             low = mid + 1;      4 se 7 me 0 nahi, low = 4
 >
 >     else

@@ -1520,7 +1520,8 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > = upar wala HISTOGRAM hi copy kar, bas area ki jagah ginti
 >
 > ns = nextSmaller(arr);
->     while (!st.empty() && heights[st.top()] >= heights[i])     >= sirf yahan, warna [2, 2] do baar gin jaata, 6 ki jagah 8
+>     while (!st.empty() && heights[st.top()] >= heights[i])     >= sirf yahan, warna [2, 2] do baar gin jaata,
+>                                                                6 ki jagah 8
 >
 > ps = prevSmaller(arr);             yahan > hi
 >
@@ -2943,7 +2944,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 >     else                                              MINUS aaya, teen line, ISI order me
 >
 >         while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))    top 5, aaya -6: 5 < 6, 5 phata
->             st.pop();                                                          top 3, aaya -6: 3 < 6, 3 bhi phata, khaali
+>             st.pop();                                                          top 3, aaya -6: 3 bhi phata, khaali
 >                                                                                > 0 kyun: top -2, aaya -1, dono left
 >
 >

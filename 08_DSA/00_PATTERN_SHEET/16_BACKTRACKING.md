@@ -804,7 +804,7 @@ upar COMBINATION SUM ka bhai.
 >
 >     temp.push_back(candidates[i]);                                     index 0, i = 0, 1 daala: [1]
 >
->     solve(candidates, target - candidates[i], ans, i + 1, temp);       8 - 1 = 7 bacha, har index ek hi baar, isliye i + 1
+>     solve(candidates, target - candidates[i], ans, i + 1, temp);       8 - 1 = 7 bacha, har index ek hi baar: i + 1
 >                                                                        index 1, i = 1: ye bhi 1 hai, par i == index,
 >                                                                        skip nahi: [1,1]
 >                                                                        i > 0 likha hota to ye kat jaata, [1,1,6] gum
