@@ -787,7 +787,8 @@ upar NEXT SMALLER ka bhai.
 >
 >     while (!st.empty() && nums[st.top()] > nums[i])
 >         int topp = st.top();  st.pop();
->         ans[topp] = nums[i];                      i = 2 (2): 10 nikla, 8 bhi nikla, dono ka jawab 2, aur 2 unke LEFT me hai
+>         ans[topp] = nums[i];                      i = 2 (2): 10 nikla, 8 bhi nikla, dono ka jawab 2,
+>                                                   aur 2 unke LEFT me hai
 >
 >     st.push(i);
 > ```
@@ -1239,7 +1240,8 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >
 > for (int i = 0; i < n; i++)
 >     int width = ns[i] - ps[i] - 1;          i = 2: 4 - 1 - 1 = 2,  5 * 2 = 10
->     ans = max(ans, heights[i] * width);     - 1 isliye ki dono deewar khud andar nahi. Sirf 4 - 1 = 3 kiya to ek deewar gin li
+>     ans = max(ans, heights[i] * width);     - 1 isliye ki dono deewar khud andar nahi.
+>                                             Sirf 4 - 1 = 3 kiya to ek deewar gin li
 >
 > return ans;
 > ```
@@ -1762,10 +1764,11 @@ upar HISTOGRAM ka bhai.
 >         else                   heights[j] = 0;             zameen pe 0, khamba toot gaya
 >
 >     maxi = max(maxi, largestRectangleArea(heights));       j loop ke BAHAR, pehle poori row bharo
->                                                            row 0 ke baad:  1 0 1 0 0      rectangle 1,  maxi 1
->                                                            row 1 ke baad:  2 0 2 1 1      rectangle 3,  maxi 3
->                                                            row 2 ke baad:  3 1 3 2 2      rectangle 6,  maxi 6    (aakhri 3 column, 2 x 3)
->                                                            row 3 ke baad:  4 0 0 3 0      rectangle 4,  maxi 6    (teesra column 3 se 0)
+>
+>         row 0 ke baad:  1 0 1 0 0      rectangle 1,  maxi 1
+>         row 1 ke baad:  2 0 2 1 1      rectangle 3,  maxi 3
+>         row 2 ke baad:  3 1 3 2 2      rectangle 6,  maxi 6    (aakhri 3 column, 2 x 3)
+>         row 3 ke baad:  4 0 0 3 0      rectangle 4,  maxi 6    (teesra column 3 se 0)
 >
 > return maxi;
 > ```
@@ -2799,7 +2802,8 @@ st.size() = 3 fleet
 > for (int i = 0; i < n; i++)
 >     cars.push_back({position[i], speed[i]});                  (10,2) (8,4) (0,1) (5,1) (3,3)
 >
-> sort(begin(cars), end(cars), greater<pair<int, int>>());      (10,2) (8,4) (5,1) (3,3) (0,1)         target ke paas wali pehle
+> sort(begin(cars), end(cars), greater<pair<int, int>>());      (10,2) (8,4) (5,1) (3,3) (0,1)
+>                                                               target ke paas wali pehle
 >
 > stack<double> st;                  int me 1.5 ka 1 ban jaata
 >
@@ -2815,9 +2819,9 @@ st.size() = 3 fleet
 >                                                               (0,1):   (12 - 0)  / 1 = 12
 >
 >     if (st.empty() || timeTaken > st.top())                   1    stack khaali, naya fleet
->         st.push(timeTaken);                                   1    1 > 1 nahi, aage wali ke saath hi pahunchi, usi fleet me
+>         st.push(timeTaken);                                   1    1 > 1 nahi, aage wali ke saath pahunchi, usi fleet me
 >                                                               7    7 > 1, use pakad nahi paayi, naya fleet
->                                                               3    3 > 7 nahi. Tez hai, par raste me 7 wali ke peeche atak gayi
+>                                                               3    3 > 7 nahi. Tez hai, par 7 wali ke peeche atak gayi
 >                                                               12   12 > 7, naya fleet
 >
 > return st.size();                  stack me 1 7 12, yaani 3 fleet
@@ -2940,7 +2944,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 >
 >         while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))    top 5, aaya -6: 5 < 6, 5 phata
 >             st.pop();                                                          top 3, aaya -6: 3 < 6, 3 bhi phata, khaali
->                                                                                > 0 kyun: top -2, aaya -1, dono left, takkar nahi
+>                                                                                > 0 kyun: top -2, aaya -1, dono left
 >
 >
 >         if (!st.empty() && st.top() == abs(asteroids[i]))                      top 8, aaya -8: barabar, dono phate
@@ -2951,7 +2955,8 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 >             st.push(asteroids[i]);                                             saamne koi nahi, -6 bacha
 >
 >
->         teeno nahi chale                                                       top BADA plus hai, aaya hua khud phat gaya, kuch nahi karna
+>         teeno nahi chale                                                       top BADA plus hai, aaya hua khud phat
+>                                                                                gaya, kuch nahi karna
 >
 >
 > stack se ans me nikaalo             top pehle nikalta, isliye ULTA
@@ -3148,7 +3153,8 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 >
 > stack se ans me nikaalo:  "0020"           ulta aaya
 >
-> while (ans.size() != 0 && ans.back() == '0') ans.pop_back();             "0020" ka "002".  ZERO KA JAAL 2, ye bhi 21-Dec ko chhoota tha
+> while (ans.size() != 0 && ans.back() == '0') ans.pop_back();             "0020" ka "002"
+>                                                                          ZERO KA JAAL 2, 21-Dec ko chhoota tha
 >
 > if (ans.size() > 0) { reverse(begin(ans), end(ans)); return ans; }       "002" ulta "200"
 > -return "";   FISLA: ZERO KA JAAL 3, "10001", k = 4 me sirf 0 bache the, sab hat gaye (18-Dec, 21-Dec)

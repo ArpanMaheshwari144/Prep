@@ -2799,9 +2799,10 @@ ans = [3, 3, 5, 5, 6, 7]
 > for (int i = 0; i < nums.size(); i++)         chaaro kaam ISI order me
 >
 > -   if (dq.size() == i - k) dq.pop_back();   FISLA: size nahi, front ka INDEX, aur AAGE se (20, 21-Dec)
->     if (!dq.empty() && dq.front() == i - k) dq.pop_front();                 window se bahar wala, sabse purana, isliye AAGE se
+>     if (!dq.empty() && dq.front() == i - k) dq.pop_front();                 window se bahar, sabse purana, isliye AAGE se
 >
->     while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();        chhote bekaar, PEECHE se. Naye ke rehte kabhi max nahi banenge
+>     while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();        chhote bekaar, PEECHE se.
+>                                                                             Naye ke rehte kabhi max nahi banenge
 >
 >     dq.push_back(i);
 >

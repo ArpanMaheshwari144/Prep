@@ -345,7 +345,8 @@ top = 5 = ans
 > nums :  3  2  1  5  6  4,   k = 2          jawab 5   (bade se: 6, 5)
 >
 > priority_queue<int, vector<int>, greater<int>> pq;       MIN-heap
->                                                          MIN kyun: k sabse BADE bachane hain, to chhota top pe baithe aur wahi bahar jaaye
+>                                                          MIN kyun: k sabse BADE bachane hain, to chhota
+>                                                          top pe baithe aur wahi bahar jaaye
 >
 > for (auto &it : nums)
 >     pq.push(it);

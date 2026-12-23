@@ -641,7 +641,7 @@ upar COMBINATIONS ka bhai.
 >                                                                  i hi bheja, isliye phir 2: [2,2], 3 bacha
 >
 >     temp.pop_back();                                             Subsets wala hi
->                                                                  teesra 2: [2,2,2], 1 bacha. Uske aage sab minus, wapas [2,2]
+>                                                                  teesra 2: [2,2,2], 1 bacha, aage sab minus, wapas [2,2]
 >                                                                  i++ se 3 daala: [2,2,3], 0 bacha, likha
 > ```
 
@@ -805,7 +805,8 @@ upar COMBINATION SUM ka bhai.
 >     temp.push_back(candidates[i]);                                     index 0, i = 0, 1 daala: [1]
 >
 >     solve(candidates, target - candidates[i], ans, i + 1, temp);       8 - 1 = 7 bacha, har index ek hi baar, isliye i + 1
->                                                                        index 1, i = 1: ye bhi 1 hai, par i == index, skip nahi: [1,1]
+>                                                                        index 1, i = 1: ye bhi 1 hai, par i == index,
+>                                                                        skip nahi: [1,1]
 >                                                                        i > 0 likha hota to ye kat jaata, [1,1,6] gum
 >
 >     temp.pop_back();
@@ -957,7 +958,8 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 >
 > for (int i = index; i < nums.size(); i++)
 >
->     if (i != index && nums[i] == nums[i - 1]) continue;    index 0 pe pehla 2 ho chuka, ab i = 2: ye bhi 2, skip, warna [2] do baar
+>     if (i != index && nums[i] == nums[i - 1]) continue;    index 0 pe pehla 2 ho chuka, ab i = 2: ye bhi 2,
+>                                                            skip, warna [2] do baar
 >
 >     temp.push_back(nums[i]);                               i, index nahi: index khada rehta hai
 >                                                            index 0, i = 1, 2 daala: [2]
@@ -1709,7 +1711,8 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 >
 > -else if (close < open)   FISLA: khud pakda (22-Sep), yahan dono raaste banane hain, ek nahi
 > if (close < open)                                          "((" pe 0 < 2: "(()",  phir "(())", likha
->     solve(open, close + 1, path + ')', ans, n);            wapas "(" pe, open 1, close 0:  0 < 1: "()",  phir "()(",  phir "()()", likha
+>     solve(open, close + 1, path + ')', ans, n);            wapas "(" pe, open 1, close 0:
+>                                                                0 < 1: "()",  phir "()(",  phir "()()", likha
 >                                                            else if hota to "(" pe sirf upar wala chalta, "()()" gum
 >
 > pop nahi, kyunki path + '(' naya copy hai, purana "(" waisa hi mila

@@ -284,7 +284,8 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 > while (!q.empty())
 >     int node = q.front();  q.pop();               0 nikla
 >
->     if (node == destination) return true;         POP pe poochho.   0 == 2 nahi. Source hi destination ho to push pe chhoot jaata
+>     if (node == destination) return true;         POP pe poochho.   0 == 2 nahi
+>                                                  Source hi destination ho to push pe chhoot jaata
 >
 >     for (auto &it : adj[node])
 >         if (!vis[it])
@@ -1551,7 +1552,8 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 > har cell pe:
 >     if (grid[i][j] == 1) return -1;        koi taaza bach gaya
 >
-> return mins == 0 ? mins : mins - 1;        aakhri santre (2,2) wala round kisi ko nahi sadata, par mins 5 ho gaya. 5 - 1 = 4
+> return mins == 0 ? mins : mins - 1;        aakhri santre (2,2) wala round kisi ko nahi sadata,
+>                                            par mins 5 ho gaya. 5 - 1 = 4
 > ```
 
 > [!NOTE]
@@ -1753,7 +1755,8 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 >                 st.erase(word);
 >                 q.push({word, steps + 1});     hit, i = 1:  hat, hbt ... hot mila, {hot, 2}
 >
->         word[i] = original;        wapas rakho, warna i = 0 ke baad "zit" reh jaata, phir i = 1 pe "zot", hot kabhi nahi milta
+>         word[i] = original;        wapas rakho, warna i = 0 ke baad "zit" reh jaata,
+>                                    phir i = 1 pe "zot", hot kabhi nahi milta
 >
 > return 0;                          cog list me hi nahi
 >
@@ -2725,7 +2728,8 @@ upar DIJKSTRA ka bhai.
 >     for (auto &it : adj[node])     v = it.first, adjEdgeDistance = it.second
 >         if (distance + adjEdgeDistance < dist[v] && stops <= k)      0 se 1:  100, stops 1
 >             dist[v] = distance + adjEdgeDistance;                    1 se 2:  200, stops 2          1 se 3:  700, stops 2
->             q.push({stops + 1, {v, distance + adjEdgeDistance}});    2 nikla: stops 2 > 1, ruk gaya. 400 wala raasta do stop ka tha
+>             q.push({stops + 1, {v, distance + adjEdgeDistance}});    2 nikla: stops 2 > 1, ruk gaya
+>                                                                      (400 wala raasta do stop ka tha)
 >
 > return dist[dst] == 1e9 ? -1 : dist[dst];
 >
@@ -3164,9 +3168,12 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 >     if (u_x == u_y) return;
 >
 >     if (rnk[u_x] < rnk[u_y])       parent[u_x] = u_y;
->     else if (rnk[u_y] < rnk[u_x])  parent[u_y] = u_x;                 unite(1, 2): 1 ka leader 0. 2 ka rank chhota, 2 bhi 0 ke neeche
->     else                           parent[u_y] = u_x;  rnk[u_x]++;    unite(0, 1): dono rank 0, 1 ko 0 ke neeche, rnk[0] = 1
->                                                                       unite(3, 4): 4 ko 3 ke neeche
+>     else if (rnk[u_y] < rnk[u_x])  parent[u_y] = u_x;
+>     else                           parent[u_y] = u_x;  rnk[u_x]++;
+>
+>         unite(0, 1): dono rank 0, 1 ko 0 ke neeche, rnk[0] = 1
+>         unite(1, 2): 1 ka leader 0. 2 ka rank chhota, 2 bhi 0 ke neeche
+>         unite(3, 4): 4 ko 3 ke neeche
 >
 >
 > countComponents(n, edges):

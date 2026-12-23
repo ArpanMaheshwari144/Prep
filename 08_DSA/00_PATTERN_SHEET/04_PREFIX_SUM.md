@@ -681,7 +681,8 @@ upar SUBARRAY SUM = K ka bhai.
 >                                              + 1 nahi lagana: mp wala index tukde me nahi hai
 >
 >     if (!mp.count(sum))                      sirf PEHLI baar likho
->         mp[sum] = i;                         index 1 pe sum phir 0 bana. Likh dete to mp[0] = 1, length 3 - 1 = 2 reh jaati
+>         mp[sum] = i;                         index 1 pe sum phir 0 bana.
+>                                              Likh dete to mp[0] = 1, length 3 - 1 = 2 reh jaati
 >
 > return ans;
 > ```

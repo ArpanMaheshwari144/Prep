@@ -1093,7 +1093,7 @@ time:  1  2  3  4  5  6  7  8
 >     int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();        [3,8]: 3 se pehle do khatam ho chuke, lb = 2
 >
 > -   int up = upper_bound(begin(s), end(s), endTime[i]) - s.begin();   FISLA: ye INDEX hai, bade = n - index
->     int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());    [3,8]: 8 ke baad koi shuru nahi, up = 5 - 5 = 0
+>     int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());    [3,8]: 8 ke baad koi nahi, up = 5 - 5 = 0
 >
 >     ans = max(ans, n - up - lb);                                             [3,8]: 5 - 0 - 2 = 3
 >
@@ -1475,7 +1475,8 @@ upar ROTATED ka bhai.
 >     if (nums[mid] > nums[high])
 >         low = mid + 1;             mid bada, to min uske right me.   baad me mid 0 (3), high 1 (1): 3 bada, low = 1
 >     else
->         high = mid;                mid - 1 nahi, mid khud min ho sakta hai.   pehle mid 1 (1), high 2 (2): 1 chhota, high = 1
+>         high = mid;                mid - 1 nahi, mid khud min ho sakta hai
+>                                    pehle mid 1 (1), high 2 (2): 1 chhota, high = 1
 >
 > return nums[low];                  index nahi, number chahiye
 >
@@ -2800,11 +2801,13 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 >
 >     if (mid % 2 == 0)
 >         if (nums[mid] == nums[mid - 1])  high = mid - 1;
->         else                             low = mid + 1;      mid 4: 3 aur peeche bhi 3, jodi (3, 4) = odd, even. Akela peeche hai
+>         else                             low = mid + 1;      mid 4: 3 aur peeche bhi 3, jodi (3, 4) = odd, even.
+>                                                             Akela peeche hai
 >
 >     else
 >         if (nums[mid] != nums[mid - 1])  high = mid - 1;
->         else                             low = mid + 1;      mid 1: 1 aur peeche bhi 1, jodi (0, 1) = even, odd. Akela aage hai
+>         else                             low = mid + 1;      mid 1: 1 aur peeche bhi 1, jodi (0, 1) = even, odd.
+>                                                             Akela aage hai
 >
 > return nums[high];                 low nahi, wo ek aage nikal jaata
 > ```
