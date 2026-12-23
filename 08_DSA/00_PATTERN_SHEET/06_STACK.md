@@ -2950,7 +2950,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 >
 > -        while (... && st.top() <= abs(asteroids[i]))   DOUBT: neeche wala if hata ke while me hi == mila dun to?
 >                                                        [8, -8]: 8 pop, stack khaali, -8 push. Jawab [-8], chahiye []
->                                                        Claude: "main zinda hoon to while, main bhi mar gaya to if"
+>                                                        main zinda hoon to while, main bhi mar gaya to if
 >
 >         if (!st.empty() && st.top() == abs(asteroids[i]))                      top 8, aaya -8: barabar, dono phate
 >             st.pop();                                                          isliye -8 push nahi
