@@ -30,7 +30,7 @@
   - [Notification: "2-3 baar fail to traffic backup se", "tu theek hai?"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L227)
   - [Payment: "PSP 3-4 baar chup to dead mark"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L260)
   - [News: "har site ka circuit breaker"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/08_news_aggregator/NEWS_HAND_NOTES.md?plain=1#L145)
-  - [Kafka: "sab DLQ me nahi, pehle dekhunga waqai band"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L393)
+  - [Kafka: "sab DLQ me nahi, pehle dekhunga waqai band"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L408)
   - [BMS: "doosra PSP"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/09_bookmyshow/BMS_HAND_NOTES.md?plain=1#L324)
 
 <br>
@@ -94,7 +94,12 @@
 - **Sawaal (16-Dec):** Kafka se order ke message aa rahe, worker ek-ek utha ke SMS bhejta. Ek message ka phone number kharab, 3 retry, teeno fail, peeche hazaaron achhe message ruke. Us ek ke saath kya, taaki line chale aur wo kho bhi na jaaye?
 - **Tera jawab:** seedha naam, "dead letter".
 - **Iska naam:** DLQ (Dead Letter Queue).
+- **Notes ki kahani:** stadium. "Koi line rok ke khada hai, baar-baar fail ho raha: bouncer use nikaale, DLQ me daal ke investigate karo." Line chalti rahi, message khoya bhi nahi.
+- **Kab nahi:** SMS company hi band ho to sab DLQ me nahi. Wahan CIRCUIT BREAKER + backup company. DLQ tab, jab backup bhi fail bole = number hi galat.
+- **Interview me ek line:** "After a few retries, I move the bad message to a dead letter queue, so one bad message doesn't block the rest. We check it later."
+- **OUTBOX se farak:** outbox = khabar BHEJNE SE PEHLE na khoye. DLQ = khabar PAHUNCHNE KE BAAD line na roke.
 - **Tere notes:**
+  - [Kafka: "bouncer use nikaale, DLQ me daal ke investigate karo"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/12_message_queue_kafka/KAFKA_HAND_NOTES.md?plain=1#L387)
   - [Notification: "galat number = DLQ"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L52)
 
 <br>
@@ -104,6 +109,9 @@
 - **Sawaal (16-Dec):** order DB me save hua, Kafka pe event jaane se theek pehle server gira. Order DB me pada, kisi ko khabar nahi. Aisa kya ki DB me likha to event bhi pakka jaaye?
 - **Tera jawab:** DB me hi status rakh lo, `sent = false`. Kafka pe chala gaya to `sent = true`. Jab tak false hai, pata hai abhi nahi gaya. Dobara gaya to consumer idempotent hai, ek hi baar chalega.
 - **Iska naam:** OUTBOX pattern.
+- **Notes ki kahani:** vasiyat. "Pehle kahin likh de ki main ye khabar daalunga, order ke saath hi. Jaise baap marne se pehle vasiyat likh ke jaata hai. Baad me koi utha ke Kafka me daal dega."
+- **Kaise chalta:** order + outbox row (`sent = false`) EK hi DB transaction me. Chhotu (relay) false wali row uthata -> Kafka -> `sent = true`. Server gira to bhi row DB me hai, chhotu wapas aake bhej dega.
+- **Interview me ek line:** "I save the order and the event in the same database transaction. A relay then sends the event to Kafka, so a crash can't lose it."
 - **Tere notes:**
   - [Notification: "vasiyat: order ke saath hi likh de"](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L130)
 
