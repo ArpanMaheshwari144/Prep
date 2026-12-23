@@ -313,11 +313,10 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```diff
+> ```
 > nums = 3 2 1 0 4                   jawab false
 > har number = yahan se zyada se zyada kitne kadam
 >
-> -int maxReach = INT_MIN;   FISLA: index 0 pe hi i > maxReach sach, seedha false aa gaya
 > int maxReach = 0;                  index 0 pe to khade hi ho
 >
 > for (int i = 0; i < nums.size(); i++)
@@ -968,7 +967,7 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```diff
+> ```
 > gas  = 1 2 3 4 5
 > cost = 3 4 5 1 2                   jawab index 3
 >
@@ -986,8 +985,7 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 >             pump 0, 1, 2 teeno pe -2, har baar agla start. index 3
 >             pump 3 se tank 3, phir 6, kabhi minus nahi
 >
-> -return index;   FISLA: kul petrol kul kharche se kam ho to -1 chahiye, wo dekha hi nahi tha
-> return kyeNegativeHua < 0 ? -1 : index;
+> return kyeNegativeHua < 0 ? -1 : index;            kul petrol kam pada to -1
 >     kul -2 -2 -2 +3 +3 = 0, minus nahi, 3
 > ```
 >

@@ -93,15 +93,13 @@
 > **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Binary Search (LC-704) -> Search Insert Position (LC-35) -> Find First and Last Position of Element in Sorted Array (LC-34) -> Lower / Upper Bound (C++ STL) -> Time Based Key-Value Store (LC-981).**
 >
 > Dhaancha = Binary Search (tera hi code):
-> ```diff
+> ```
 > int low = 0, high = nums.size() - 1;
-> -while (low < high) {   FISLA: [5] me 0 < 0 jhooth, loop chala hi nahi, 5 dekha hi nahi
-> while (low <= high) {
+> while (low <= high) {                              (<= : [5] akela ho to bhi dekho)
 >     int mid = low + (high - low) / 2;
 >     if (nums[mid] == target)
 >         return mid;
 >     else if (nums[mid] < target)
-> -       low++;   FISLA: ek-ek karke chal pada (7-Jul), aadha phenkna hi to BS hai
 >         low = mid + 1;
 >     else
 >         high = mid - 1;
@@ -110,9 +108,8 @@
 > ```
 >
 > Ab har sawaal me sirf "kya badla":
-> ```diff
+> ```
 > Search Insert Position (LC-35)                     <- upar wala, bas
-> -   high = nums.size();   FISLA: -1 bhool gaya, target 7 pe nums[4] array ke bahar (20-Jun)
 >     return -1  ki jagah  return low;               (na mila to low = baithne ki jagah)
 > ```
 >
@@ -523,7 +520,7 @@ upar BASIC BS ka bhai.
 >
 > **▸ COPY + TEMPLATE** = seedha BINARY SEARCH hi do baar, bas mila to ruko mat
 >
-> ```diff
+> ```
 > index = 0  1  2  3  4  5
 > nums  = 5  7  7  8  8  10,  target = 8        jawab {3, 4}
 >
@@ -532,15 +529,13 @@ upar BASIC BS ka bhai.
 >
 > while (low <= high)                PEHLA 8
 >     if (nums[mid] == target)
-> -       ans.push_back(mid);   FISLA: har baar mila to naya number jud gaya, do baar ye hua
->         ans[0] = mid;
+>         ans[0] = mid;              push_back nahi, wahi jagah badlo
 >         high = mid - 1;            sirf high hilao
 >             mid 4 pe 8 mila, par index 3 pe bhi 8, LEFT dekho
 >     else if (nums[mid] < target)  low = mid + 1;
 >     else                          high = mid - 1;
 >
-> -ye line likhi hi nahi thi   FISLA: low 3, high 2 pe hi khade the, doosra loop chala hi nahi
-> low = 0, high = nums.size() - 1;
+> low = 0, high = nums.size() - 1;   RESET, warna low 3, high 2 pe hi khade, doosra loop chalta hi nahi
 >
 > while (low <= high)                AAKHRI 8, wahi loop
 >     if (nums[mid] == target)
@@ -1317,7 +1312,6 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 >         LEFT sorted
 >         mid 3 (7): 4 <= 7, left sorted
 >
-> -       if (nums[low] > target && nums[mid] < target)   FISLA: ulta likha tha, target to BEECH me chahiye
 > -       if (target > nums[low] && ...)   FISLA: = chhoota, target theek low pe bhi ho sakta hai
 >         if (target >= nums[low] && target <= nums[mid])  high = mid - 1;
 >         else                                             low = mid + 1;
@@ -1331,8 +1325,6 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 >
 > return -1;
 > ```
->
-> (19-Jun) ek baar chain bhi likha tha: `nums[low] > target <= nums[mid]`. C++ me chain nahi chalta, do tulna `&&` se jodo.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -1651,7 +1643,6 @@ Kyun:   k = 23:  30 -> 2, 11 -> 1, 23 -> 1, 4 -> 1, 20 -> 1.  kul 6, chal gaya.
 >                        7 / 3 = 2.33, ceil se 3
 >                        (double) bhaag se PEHLE: int me 7 / 3 = 2 hota
 >
-> -   hours = 1;   FISLA: 1 se shuru kiya (do baar), 8 ki jagah 9 aaya. Har dher khud jodega, 0 se
 >     long long hours = 0;             int me nahi samaata: 10 dher, har dher me 1 arab kele, speed 1
 > -   hours += ceil(piles[i] / mid);   FISLA: (double) bhoola, 7 / 3 pehle hi 2 ho gaya, ceil ka kya kaam
 >     poore piles pe loop   ->  hours += ceil((double)piles[i] / mid);
@@ -1829,7 +1820,7 @@ upar KOKO ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala KOKO hi copy kar, bas low / high aur solve alag
 >
-> ```diff
+> ```
 > wazan = 3 2 2 4 1 4,  D = 3 din               jawab 6
 >
 > low  = sabse bhaari packet = 4     1 nahi, bhaari packet chadhega hi nahi
@@ -1838,11 +1829,9 @@ upar KOKO ka bhai.
 >
 > solve(weights, D, mid):            is capacity pe D din me ho gaya?
 >
-> -int days = 0;   FISLA: aakhri din kabhi ginti me aaya hi nahi
-> int days = 1,  sum = 0
+> int days = 1,  sum = 0             1 se, warna aakhri din ginti me nahi aata
 >
 > for (auto &w : weights)
-> -   sum += w;  if (sum > mid) { days++; sum = 0; }   FISLA: jis packet se had tooti wahi gum ho gaya
 >     if (sum + w > mid)
 >         days++;
 >         sum = 0;
@@ -1851,13 +1840,6 @@ upar KOKO ka bhai.
 >
 > return days <= D;
 > ```
->
-> <details><summary>Baaki asli fisle (khol)</summary>
->
-> - (8-Apr, do baar) bahar wali BS ki disha ulti: ho gaya to `low = mid + 1` likha. Kam se kam capacity chahiye, isliye ho gaya to `high = mid - 1`.
-> - (8-Apr) `days++` kiya, jabki `days` sawaal ka diya hua number tha. Apni ginti ka alag naam rakho.
->
-> </details>
 >
 > <details><summary>Arpan ka nikala: range (grill 11-Dec)</summary>
 >
@@ -2328,7 +2310,7 @@ upar KOKO ka bhai.
 > 1. Din 9 pe kitne phool khile, aur kitne guldaste bane? Khile phool gin ke k se bhaag doge, ya PAAS-PAAS wale ginoge?
 > 2. solve haan / na lautayega ya guldaston ki GINTI? Aur ginti m ke saath `==` se milegi ya `>=` se?
 >
-> Jawab neeche template ki laal lines me.
+> Jawab neeche template me.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -2337,11 +2319,10 @@ upar KOKO ka bhai.
 >
 > **▸ COPY + TEMPLATE** (paudhe copy pe likh, din 9 ki ginti khud bhar, phir din wali table; atka tabhi neeche CODE khol)
 >
-> ```diff
+> ```
 > bloomDay :  7  7  7  7  12  7  7        m = 2, k = 3          jawab 12
 >
 >
-> -bool solve(din)   FISLA: Koko ki aadat, yahan GINTI (int) chahiye, bahar m se milani hai (19-Dec)
 > solve(din) = us din tak kitne guldaste bane            (din 9 pe chala)
 >
 >     index  :  0  1  2  3  4  5  6
@@ -2356,8 +2337,8 @@ upar KOKO ka bhai.
 >     warna                 ->  ginti = 0
 >     ginti == k            ->  guldasta++,  ginti = 0
 >
-> -   sort karke 6 khile / 3 = 2   FISLA: phool PAAS-PAAS chahiye, index 4 beech me khaali hai (17-Dec grill)
->     return guldasta;          din 9 pe 1.   3 aur 5 paas-paas nahi
+>     return guldasta;          din 9 pe 1.   6 / 3 = 2 NAHI: 3 aur 5 paas-paas nahi
+>                               GINTI (int) kyun, bool nahi: bahar m se milani hai
 >
 >
 > low  = 0
@@ -2456,17 +2437,15 @@ int minDays(vector<int> &bloomDay, int m, int k)
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: mid aur mid + 1 ki tulna, chadhai pe right, utraai pe left.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
-> ```diff
-> Find Peak Element (LC-162)
-> -sort(begin(nums), end(nums));   FISLA: O(log n) dekh ke sort socha, index hi badal gaye (26-Nov grill)
+> ```
+> Find Peak Element (LC-162)                         (sort NAHI, index badal jaate)
 > int low = 0, high = n - 1;
 > while (low < high) {
 >     int mid = low + (high - low) / 2;
 >     if (nums[mid] < nums[mid + 1])
 >         low = mid + 1;                             (CHADHAI: peak right me)
 >     else if (nums[mid] > nums[mid + 1])
-> -       high = mid - 1;   FISLA: mid khud peak ho sakta hai, use hi phenk diya
->         high = mid;                                (UTRAAI)
+>         high = mid;                                (UTRAAI: mid khud peak ho sakta)
 > }
 > return low;
 > ```
@@ -3249,11 +3228,10 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 >     int x3 = (Px == m) ? INT_MAX : A[Px];
 >     int x4 = (Py == n) ? INT_MAX : B[Py];
 >
-> -   ye if likhi hi nahi thi   FISLA: line sahi hai ya nahi dekha nahi, pehli hi Px pe jawab de diya (1-Sep)
 >     if (x1 <= x4 && x2 <= x3)      TEDHA milao
+> -       ye even / odd wala hissa   FISLA: (17-Dec REDO_4) isi if ke ANDAR aata hai
 >         if ((m + n) % 2 == 0)
-> -           return max(x1, x2) + min(x3, x4) / 2.0;   FISLA: bracket chhoota, 3.5 aaya, sahi 2.5
->             return (max(x1, x2) + min(x3, x4)) / 2.0;
+>             return (max(x1, x2) + min(x3, x4)) / 2.0;            bracket poore jod pe
 >         else
 >             return max(x1, x2);
 >
@@ -3392,7 +3370,7 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```diff
+> ```
 > nums  = 18 7 9 2                   har soldier ka saathi uske 3 guna tak, sabse DOOR wala
 > dummy = 2 7 9 18                   nums ki copy, sort ki hui
 > jawab = 2 18 18 0
@@ -3406,8 +3384,7 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 >     while (low <= high)            limit tak ka AAKHRI index
 >         if (dummy[mid] <= limit)
 >             j = mid;
-> -           high = mid - 1;   FISLA: LEFT chala gaya, limit tak ka AAKHRI chahiye tha, 0 0 0 2 aaya
->             low = mid + 1;
+>             low = mid + 1;         AAKHRI chahiye, isliye RIGHT
 >         else
 >             high = mid - 1;
 >                 soldier 7: limit 21, 18 bhi andar, j = 3
@@ -3418,8 +3395,7 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 >     else
 >         int diff  = abs(nums[i] - dummy[j]);
 >         int diff2 = abs(nums[i] - dummy[0]);
-> -       if (diff == diff2) ans.push_back(dummy[j]);   FISLA: diff BADA wala case bhool gaya, 7 pe 2 aaya
->         if (diff >= diff2) ans.push_back(dummy[j]);
+>         if (diff >= diff2) ans.push_back(dummy[j]);            bada YA barabar
 >         else               ans.push_back(dummy[0]);
 >             soldier 7: 18 tak 11, 2 tak 5, isliye 18
 >

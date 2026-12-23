@@ -472,14 +472,13 @@ upar KTH LARGEST ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala KTH LARGEST hi copy kar, bas MAX-heap aur jodi
 >
-> ```diff
+> ```
 > points :  [3,3]  [5,-1]  [-2,4],   k = 2       jawab [[3,3], [-2,4]]   (order kuch bhi)
 > distance:   18     26      20                  x*x + y*y
 >
 > priority_queue<pair<int, vector<int>>> maxHeap;          sabse DOOR wala top pe
 >
 > for (int i = 0; i < points.size(); i++)
-> -   maxHeap.push({x*x + y*y, x, y});   FISLA: pair me do hi cheez aati, isliye poora point ek saath do
 >     maxHeap.push({x*x + y*y, points[i]});      x = points[i][0],  y = points[i][1]
 >                                                distance PEHLE: pair pehle hisse pe tulna karta
 >     if (maxHeap.size() > k)
@@ -603,7 +602,7 @@ upar KTH LARGEST ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala KTH LARGEST hi copy kar, bas pehle ginti
 >
-> ```diff
+> ```
 > nums :  1  1  1  2  2  3,   k = 2          jawab [1, 2]   (order kuch bhi)
 >
 > for (int i = 0; i < nums.size(); i++)
@@ -613,8 +612,7 @@ upar KTH LARGEST ka bhai.
 >
 > for (auto &it : mp)
 >     minHeap.push({it.second, it.first});   ginti PEHLE: tulna ginti pe chahiye
-> -   if (freq >= k)   FISLA: k ko ginti ki had samjha, k to KITNE number lautane hain wo hai
->     if (minHeap.size() > k)
+>     if (minHeap.size() > k)                k = KITNE number lautane hain, ginti ki had nahi
 >         minHeap.pop();                     {1, 3} bahar
 >
 > while (!minHeap.empty())
@@ -1063,11 +1061,10 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```diff
+> ```
 > add 5, 15, 1, 3                     har add ke baad median  5,  10,  5,  4
 >
-> -maxHeap = bade number   FISLA: naam pe gaya, 6 (5 se bada) ko maxHeap me daal raha tha
-> maxHeap = CHHOTI team, top = unme sabse bada
+> maxHeap = CHHOTI team, top = unme sabse bada          naam pe mat jao
 > minHeap = BADI team,   top = unme sabse chhota
 >
 > addNum(num):

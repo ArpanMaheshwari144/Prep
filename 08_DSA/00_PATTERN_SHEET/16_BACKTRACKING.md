@@ -864,7 +864,7 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas sort aur wahi skip wali line
 >
-> ```diff
+> ```
 > sort(begin(nums), end(nums));
 > nums = 1  2  2
 > jawab 6:  []  [1]  [2]  [1,2]  [2,2]  [1,2,2]
@@ -876,8 +876,7 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 >     if (i != index && nums[i] == nums[i - 1]) continue;
 >         index 0, i = 2: pichhla bhi 2 tha, skip, warna [2] do baar
 >
-> -   temp.push_back(nums[index]);   FISLA: index khada rehta hai, har baar 1 hi daala, [2] bana hi nahi
->     temp.push_back(nums[i]);
+>     temp.push_back(nums[i]);       i, index nahi: index khada rehta hai
 >         index 0, i = 1, 2 daala: [2]
 >
 >     solve(nums, ans, i + 1, temp);
@@ -1434,7 +1433,6 @@ Kyun:   ek hi cell "a", word bhi "a".
 > index++;
 >     A mil gaya, index 1, ab B chahiye
 >
-> -solve(...);  solve(...);  solve(...);  solve(...);   FISLA: chaaron ko bulaya, par kisi ka true pakda nahi
 > if (solve(board, word, index, i + 1, j, m, n, vis) ||
 >     solve(board, word, index, i, j + 1, m, n, vis) ||
 >     solve(board, word, index, i - 1, j, m, n, vis) ||
@@ -1464,7 +1462,6 @@ Kyun:   ek hi cell "a", word bhi "a".
 >
 > <details><summary>Baaki asli fisle (khol)</summary>
 >
-> - (11-Aug) upar wali if me `vis[i][j]` dekhna bhool gaya: wahi B dobara use ho jaata, "ABCB" galat true.
 > - (14-Oct) loop wali galti ke saath ant me `return true` tha. Niyam: koi EK mil jaaye to andar `return true`, sab dekh ke bhi na mile to bahar `return false`.
 >
 > </details>
@@ -1639,8 +1636,7 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 > if (open == n && close == n) { ans.push_back(path); return; }
 >
 > if (open < n)
-> -   return solve(open + 1, close, path + '(', ans, n);   FISLA: return kiya, neeche wala if chala hi nahi
->     solve(open + 1, close, path + '(', ans, n);
+>     solve(open + 1, close, path + '(', ans, n);            return NAHI, neeche wala if bhi chalna hai
 >         0 < 2: "("
 >         1 < 2: "(("
 >         2 < 2 nahi, ab neeche
@@ -1765,7 +1761,7 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```diff
+> ```
 > digits = "23",   2 = "abc",  3 = "def"
 > jawab 9:  ad ae af  bd be bf  cd ce cf
 >
@@ -1773,8 +1769,7 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 >
 > mp['2'] = "abc", mp['3'] = "def" ...       key character '2', number 2 nahi
 >     chaar akshar wale do:  '7' = "pqrs",  '9' = "wxyz"
-> -ans GLOBAL tha   FISLA: doosri baar bulaya to pichhle jawab bhi jud gaye, LeetCode pass, yahan fail
-> ans, temp function ke ANDAR
+> ans, temp function ke ANDAR            GLOBAL rakha to doosri baar me pichhle jawab bhi jud jaate
 >
 > pehli call: solve(0, temp, mp, ans, digits)
 >

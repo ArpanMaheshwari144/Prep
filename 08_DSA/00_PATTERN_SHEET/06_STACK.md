@@ -507,8 +507,7 @@ upar NEXT GREATER ka bhai.
 > if (nums.size() == 0) return {};
 > vector<int> ans(n, -1);
 >
-> -for (int i = 0; i < n; i++)   FISLA: i hamesha n se chhota, to i % n kabhi ghooma hi nahi (15-Jul)
-> for (int i = 0; i < 2 * n; i++)
+> for (int i = 0; i < 2 * n; i++)    n tak chala to i % n kabhi ghoomta hi nahi
 >
 >     while (!st.empty() && nums[st.top()] < nums[i % n])
 >         int tp = st.top();  st.pop();
@@ -1504,7 +1503,7 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 >
 > **▸ COPY + TEMPLATE** (MIK ke board wala example; copy pe likh, phir har STEP ke neeche wale number chala; atka tabhi neeche CODE khol)
 >
-> ```diff
+> ```
 > index :  0  1  2  3  4  5  6  7  8
 > arr   :  0  3  4  5  2  3  4  1  4
 >
@@ -1534,9 +1533,8 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > = upar wala HISTOGRAM hi copy kar, bas area ki jagah ginti
 >
 > ns = nextSmaller(arr);
-> -   while (!st.empty() && heights[st.top()] > heights[i])   FISLA: [2, 2] do baar gin gaya, 6 ki jagah 8
 >     while (!st.empty() && heights[st.top()] >= heights[i])
->         >= sirf yahan
+>         >= sirf yahan, warna [2, 2] do baar gin jaata, 6 ki jagah 8
 >
 > ps = prevSmaller(arr);             yahan > hi
 >
@@ -1960,21 +1958,19 @@ public:
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: band bracket aaya to stack khaali = false, warna top nikaal ke jodi milao; ant me stack khaali to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
-> ```diff
+> ```
 > Valid Parentheses (LC-20)
 > stack<char> st;
 > for (auto &it : s) {
 >     if (it == '(' || it == '[' || it == '{')
 >         st.push(it);                                (khula aaya)
 >     else {                                          (band aaya)
-> -       char ch = st.top();  st.pop();   FISLA: seedha top, ")" pe stack khaali tha, crash (8-Apr, 12-Apr)
 >         if (st.empty())
 >             return false;                           (khole bina band)
 >         char ch = st.top();
 >         st.pop();
 >         if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
 >             continue;                               (jodi bani)
-> -       ye else likha hi nahi tha   FISLA: "(]" me jodi nahi bani, phir bhi loop chalta raha, true aaya
 >         else
 >             return false;                           (jodi nahi bani)
 >     }
@@ -2256,15 +2252,13 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: push karte waqt jodi me {val, ab tak ka min} rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
-> ```diff
+> ```
 > Min Stack (LC-155)
 > stack<pair<int, int>> st;                          ({val, yahan tak ka min})
 >
-> -push(val) ->  seedha st2.top() se milaya   FISLA: pehle push pe stack khaali tha, crash (8-Apr aur 9-Apr)
 > push(val) ->  int minVal = st.empty() ? val : min(st.top().second, val);
 >               st.push({val, minVal});              (har value ke saath us waqt ka min)
 > pop()     ->  st.pop();
-> -top()     ->  return st2.top();   FISLA: min lauta diya, upar wali VALUE chahiye (8-Apr aur 9-Apr)
 > top()     ->  st.top().first;                      (5, 3, 7 ke baad 7)
 > getMin()  ->  st.top().second;                     (3)
 > ```
@@ -2377,13 +2371,6 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > - **push:** `int minVal = st.empty() ? val : min(st.top().second, val);`
 > - **getMin:** `st.top().second`, koi loop nahi.
 > - **Arpan (8-Apr, isi 5, 3, 7 pe copy pe):** "5, 3 ab 7 aaya to 3 chahiye usko rahe, 7 koi nahi."
->
-> </details>
->
-> <details><summary>Baaki asli fisle (khol)</summary>
->
-> - (8-Apr, do stack wala) min stack me sirf `val > st2.top()` pe push kiya, chhota aaya to kuch gaya hi nahi.
-> - (8-Apr) ek push upar aur ek if / else me: double push, getMin 3 ki jagah 7.
 >
 > </details>
 
@@ -2829,7 +2816,7 @@ st.size() = 3 fleet
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```diff
+> ```
 > target   = 12                      sabko yahan pahunchna hai, overtake mana
 > position = 10  8  0  5  3
 > speed    =  2  4  1  1  3          jawab 3
@@ -2842,8 +2829,7 @@ st.size() = 3 fleet
 > sort(begin(cars), end(cars), greater<pair<int, int>>());
 >         (10,2) (8,4) (5,1) (3,3) (0,1)         target ke paas wali pehle
 >
-> -stack<int> st;   FISLA: waqt 1.5 ka 1 ban gaya, 1.2 usse bada laga, 1 ki jagah 2 fleet aaye
-> stack<double> st;
+> stack<double> st;                  int me 1.5 ka 1 ban jaata
 >
 > for (auto &it : cars)
 >     int pos = it.first;

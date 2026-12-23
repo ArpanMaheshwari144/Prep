@@ -415,15 +415,13 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```diff
+> ```
 > 1  1  0
 > 1  0  0
 > 0  0  1            jawab 2        m = row, n = col
 >
 > DFS(grid, i, j, m, n):
 >
-> -if (grid[i][j] == '0') return;   FISLA: bahar wali jaanch nahi thi, grid[-1][0] pe crash (9-Apr)
-> -if (i < 0 || i >= m || j < 0 || j >= n) return;   FISLA: '0' nahi dekha, paani pe bhi chalta gaya
 > if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == '0') return;
 >     bahar PEHLE, warna grid[-1][0] padha, crash
 >
@@ -558,14 +556,12 @@ upar ISLANDS ka bhai.
 >
 > **▸ COPY + TEMPLATE** = bahar ISLANDS ka loop, andar PATH EXISTS ka BFS copy kar
 >
-> ```diff
+> ```
 > n = 5        0 --- 1 --- 2        3 --- 4        jawab 2
 >
 > adj dono taraf, vis saare false, count = 0
 >
-> -q.push(0);   FISLA: sirf node 0 se BFS chalaya tha, {3, 4} wala group dekha hi nahi
-> for (int i = 0; i < n; i++)
-> -   count++;   FISLA: if (!vis[i]) ke bahar likha tha, har node gin gaya, 5 aaya
+> for (int i = 0; i < n; i++)        sirf 0 se chale to {3, 4} wala group dikhta hi nahi
 >     if (!vis[i])
 >         q.push(i);
 >         vis[i] = true;
@@ -747,8 +743,7 @@ DRY-RUN (triangle 0-1-2):
 > BFS(graph, color, node):
 >
 > q.push(node);
-> -ye line likhi hi nahi thi   FISLA: shuru wale ka rang -1 raha, padosi ka 1 - (-1) = 2 ban gaya
-> color[node] = 0;
+> color[node] = 0;                   warna padosi ka 1 - (-1) = 2 ban jaata
 >
 > while (!q.empty())
 >     int node = q.front();  q.pop();
@@ -1967,13 +1962,12 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 >
 > **▸ COPY + TEMPLATE** (Kahn BFS, topo)
 >
-> ```diff
+> ```
 > numCourses = 2
 > A: [[1,0]]           1 se pehle 0                  true
 > B: [[1,0],[0,1]]     1 se pehle 0, 0 se pehle 1    false
 >
 > for (auto &it : prerequisites)
-> -   int u = it[0], v = it[1];   FISLA: teer ulta ban gaya, pehle padhne wala it[1] hai
 >     int u = it[1];
 >     int v = it[0];
 >         [1,0]: 0 pehle, isliye teer 0 -> 1
@@ -1991,7 +1985,6 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 >         A: 0 padh liya
 >
 >     for (auto &it : adj[node])
-> -       ye line likhi hi nahi thi   FISLA: ginti ghati nahi, agla koi 0 pe aaya hi nahi (9-Apr)
 >         indegree[it]--;
 >         if (indegree[it] == 0) q.push(it);
 >             A: 1 ka indegree 0, ab wo bhi queue me
@@ -2165,7 +2158,7 @@ upar COURSE SCHEDULE ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala COURSE SCHEDULE hi copy kar, bas queue ki jagah MIN-heap, taaki ready me se sabse chhota pehle nikle
 >
-> ```diff
+> ```
 > n = 6        5 -> 2 -> 3 -> 1
 >              5 -> 0
 >              4 -> 0
@@ -2180,8 +2173,7 @@ upar COURSE SCHEDULE ka bhai.
 > priority_queue<int, vector<int>, greater<int>> pq;          chhota pehle nikle
 > indegree 0 wale pq me:  4, 5
 >
-> -vector<int> ans(n, 0);   FISLA: n zero pehle se baithe the, push_back se size 2n, hamesha {} lauta
-> vector<int> ans;
+> vector<int> ans;                   khaali, (n, 0) nahi: push_back se size 2n ho jaata
 >
 > while (!pq.empty())
 >     int node = pq.top();  pq.pop();        heap me top(), front() nahi
@@ -2191,7 +2183,6 @@ upar COURSE SCHEDULE ka bhai.
 >     for (auto &it : adj[node])
 >         indegree[it]--;
 >         if (indegree[it] == 0) pq.push(it);
-> -           "4 5 0 1" socha tha   FISLA: 1 pe do teer hain, 4 ke baad 3 bhi chahiye, abhi ready nahi
 >             4 ke baad:  0 ko abhi 5 chahiye
 >                         1 ko abhi 3 chahiye
 >             5 nikla:    0 aur 2 ready, dono pq me
@@ -2554,8 +2545,7 @@ ans = dist [0,3,1,4]
 >
 > for (auto &it : edges)  { u = it[0], v = it[1], w = it[2] }
 >     adj[u].push_back({v, w});
-> -   ye line bhool gaya tha ("ohhhh shit")   FISLA: edge dono taraf ki hai, wapas ka raasta hi nahi bana
->     adj[v].push_back({u, w});
+>     adj[v].push_back({u, w});                  edge dono taraf ki hai
 >
 > -pq.push({src, 0});   FISLA: {node, dist} daala, heap chhoti distance nahi, chhota node nikaalta raha
 > pq = MIN-heap {dist, node}
@@ -2997,7 +2987,7 @@ upar DIJKSTRA ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi (wahi MIN-heap), dist[] ki jagah vis[] + sum (MIK video jaisa: 2D plane pe points plot karo, har point ko index ka naam do = node)
 >
-> ```diff
+> ```
 > points = [[0,0],[2,2],[3,10],[5,2],[7,0]]
 >
 >   y
@@ -3032,7 +3022,6 @@ upar DIJKSTRA ka bhai.
 >
 >     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
 >                                                (C++ ka SYNTAX, Dijkstra wala hi)
-> -   vis[0] = true;   FISLA: pehla pop hi continue ho gaya, kuch juda nahi, jawab 0 aaya
 >     vis = n saare false                        yahan mark POP pe hota (BFS me PUSH pe tha)
 >     pq.push({0, 0});                           node 0 se shuru, uska kharcha 0
 >     sum = 0
