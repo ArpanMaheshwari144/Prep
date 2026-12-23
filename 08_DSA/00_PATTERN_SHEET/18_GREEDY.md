@@ -74,43 +74,6 @@
 > return count;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ cookie chhoti padi to `i++` bhi kar diya (bachche ne wait hi nahi kiya).
->
-> **Raasta:** bhookh `[7, 8, 9, 10]`, cookie `[5, 6, 7, 8]` (sorted), sahi 2.
->
-> Bachcha 7, cookie 5 chhoti. Aage cookie 7 aane wali hai.
->
-> - 7 wala bachcha line me khada rahe ya jaaye?
-> - Dono badhaye to kitne khush hue?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Khada rahe, sirf `j++`.
-> - Koi nahi, 0 aaya:
->
-> ```
-> bhookh 7       cookie 5       chhoti
-> bhookh 8       cookie 6       chhoti
-> bhookh 9       cookie 7       chhoti
-> bhookh 10      cookie 8       chhoti
-> ```
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `s[j] > g[i]` likha tha, `>=` nahi.
->
-> **Raasta:** bhookh `[1, 2, 3]`, cookie `[1, 1]`, sahi 1. Bhookh 1 aur cookie 1 pe ungli rakh.
->
-> - Pet bharega?
-> - `1 > 1` sach hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Bharega.
-> - Nahi, isliye 0 aaya. Barabar bhi chalta hai: `>=`.
->
-> </details>
->
 > <details><summary><b>BOARD PE DRY RUN: bhookh [7, 8, 9, 10], cookie [5, 6, 7, 8]</b> (i kab khada, kab chala)</summary>
 >
 > ```
@@ -246,12 +209,6 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 > - warna **sirf `j++`**: cookie chhoti, bachcha badi cookie ka wait kare.
 >
 > </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> cookie chhoti pade to `i++` bhi (bachcha wait nahi kiya) · `s[j] > g[i]` (barabar size chhooti)
->
-> </details>
 
 **CODE**
 ```cpp
@@ -336,41 +293,6 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
         index 2 tak nahi pahunche.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> `max(maxReach, nums[i])` (kadam ko index maana) · `i > maxReach` check update ke baad (na pahunche index ka jump gina)
->
-> (17-Aug) `maxReach = INT_MIN` se shuru kiya (sahi 0: index 0 pe to khade hi ho), aur `if (i > maxReach) return false` debugging tak chhoota raha.
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Jump Game, LC-55):** `max(maxReach, nums[i])` likha tha, `i +` nahi.
->
-> **Raasta:** `[2, 3, 1, 1, 4]`. Index 1 pe khade ho, 3 kadam ungli se gin.
->
-> - Kis index pe pahunche?
-> - nums[1] akela kitna bolta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Index 4 pe.
-> - Sirf 3. nums[i] = kadam, chahiye index: `i + nums[i]` = 1 + 3 = 4.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Jump Game, LC-55):** `i > maxReach` wala check update ke BAAD / chhoot gaya (17-Aug).
->
-> **Raasta:** `[3, 2, 1, 0, 4]`, sahi false. Index 3 tak maxReach 3.
->
-> - Index 4 ke 4 kadam gine to maxReach kitna?
-> - Par index 4 tak pahunche the?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 4 + 4 = 8, galat true.
-> - Pahunche hi nahi the, 4 > 3. Isliye pehle check, phir maxReach badhao.
->
-> </details>
-
 <details><summary>TASVEER (dono e.g. pe i+nums) (dry run ke baad khol)</summary>
 
 ```
@@ -391,19 +313,19 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > nums = 3 2 1 0 4                   jawab false
 > har number = yahan se zyada se zyada kitne kadam
 >
-> int maxReach = 0;                  <- YAHAN FISLA THA (INT_MIN rakha, index 0 pe hi false aa gaya)
+> -int maxReach = INT_MIN;   FISLA: index 0 pe hi i > maxReach sach, seedha false aa gaya
+> int maxReach = 0;                  index 0 pe to khade hi ho
 >
 > for (int i = 0; i < nums.size(); i++)
 >
->     if (i > maxReach) return false;        <- YAHAN FISLA THA (ye check baad me rakha)
+>     if (i > maxReach) return false;        PEHLE ye, badhana baad me
 >         yahan tak pahunch hi nahi sakte
 >
->     maxReach = max(maxReach, i + nums[i]);
->                                    <- YAHAN FISLA THA (i + nahi likha, nums[i] kadam hai, index nahi)
+>     maxReach = max(maxReach, i + nums[i]);         nums[i] kadam hai, index nahi, isliye i +
 >         i = 0: 0 + 3 = 3.  i = 1, 2, 3 bhi 3 se aage nahi le jaate
 >         i = 4: 4 > 3, false
 >
@@ -524,24 +446,7 @@ Kyun:   index 0 se sirf 1 kadam -> index 1. wahan se 1 kadam (2 tak kood sakte) 
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> - 18-Dec grill (bus stop kahani): aakhri line "sabse KAM kitni bus" chhooti, Jump Game I (haan / na) bol diya, i > maxReach se shuru kiya. Dobara padha to ginti = l, r, farthest, jumps++. [2,3,1,1,4] -> 2.
-> - (20-Dec REDO_1, 12/12) **Galti:** `while (r < nums.size())`. **Sahi:** `r < nums.size() - 1`. **Kyun:** r index hai; size 5 = index 0..4, r ko 4 (aakhri index) tak hi jaana hai.
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Jump Game II, LC-45):** `while (r < nums.size())` likha tha (20-Dec).
->
-> **Raasta:** `[2, 3, 1, 1, 4]`, sahi 2. 2 jump ke baad r = 4.
->
-> - Aakhri index kya hai, pahunch gaye?
-> - `4 < 5` ne kya kiya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Aakhri index 4, pahunch gaye.
-> - Ek faltu jump aur gina, 3 aaya. r INDEX hai, isliye `r < nums.size() - 1`.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Jump Game II, LC-45):** bus stop kahani pe Jump Game I bol diya (18-Dec).
+> 18-Dec grill (bus stop kahani): aakhri line "sabse KAM kitni bus" chhooti, Jump Game I (haan / na) bol diya, i > maxReach se shuru kiya. Dobara padha to ginti = l, r, farthest, jumps++. [2,3,1,1,4] -> 2.
 >
 > **Raasta:** sawaal ki AAKHRI line pe ungli. Kya poocha hai?
 >
@@ -660,12 +565,13 @@ upar JUMP GAME ka bhai.
 >
 > **▸ COPY + TEMPLATE** (naam same, chaal alag: ek chhalaang = ek RANGE)
 >
-> ```
+> ```diff
 > nums = 2 3 1 4 1 1 1 2             jawab 3
 >
 > int l = 0,  r = 0,  jumps = 0      [l, r] = abhi ki range
 >
-> while (r < nums.size() - 1)        <- YAHAN FISLA THA (- 1 nahi kiya, r INDEX hai)
+> -while (r < nums.size())   FISLA: r INDEX hai, aakhri index pe pahunch ke bhi ek faltu jump gina
+> while (r < nums.size() - 1)
 >     int farthest = 0;
 >
 >     for (int i = l; i <= r; i++)
@@ -735,7 +641,7 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: overlap nahi to start = end; overlap hua to count++ aur jiska end chhota wahi rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
-> ```
+> ```diff
 > Non-overlapping Intervals (LC-435)
 > sort(begin(intervals), end(intervals));            (start se)
 > int start = 0, end = 1, count = 0;                 (start = rakha hua, end = agla)
@@ -744,6 +650,7 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 >         start = end;
 >     else {
 >         count++;                                   (ek hatana padega)
+> -       bas count++, pehla wala hi rakha   FISLA: END dekha nahi, [1,100] bacha aur [2,3] [3,4] hat gaye
 >         if (intervals[start][1] > intervals[end][1])
 >             start = end;                           (jiska END chhota, wahi rakho)
 >     }
@@ -765,21 +672,6 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 > - JODO = Insert Interval.
 > - Ek SAATH kitne = Meeting Rooms II.
 > - Kitne HATAO = ye wala, takraav pe chhota END rakho.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ takraav pe aankh band karke `start` wala hi rakha, END dekha nahi.
->
-> **Raasta:** copy pe likh: `[[1,100],[2,3],[3,4]]`, sahi 1.
->
-> - [1,100] hi rakha to kitne hate?
-> - Chhota end rakha to kitne?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 2 hate: [2,3] aur [3,4].
-> - Sirf 1 hata: [1,100]. [2,3] rakha, to [3,4] bhi bach gaya.
-> - Jaldi khatam = aage zyada jagah.
 >
 > </details>
 >
@@ -908,7 +800,7 @@ time:    1   2   3   4
 >
 > <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
-> LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab (sawaal "kitne HATAO") · no-overlap check `<` (chhoona takraav gina) · overlap pe blindly `start` wala rakha (END compare nahi)
+> LINE SWEEP (MEETING ROOMS II) ka "ek saath MAX" = jawab samjha (sawaal "kitne HATAO")
 >
 > **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
 >
@@ -994,40 +886,6 @@ Kyun:   index 4 se: tank 4-1 = 3, phir +5-4 = 4, +1-4 = 1, +2-1 = 2, +3-5 = 0.
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> reset pe `index = i` (fail wala hi start) · `total` bhi reset (possible? ka hisaab gaya)
->
-> - 18-Aug: sirf tank aur minus pe start reset likha; kul gas vs kul cost ka check hi nahi. Jahan jawab -1 chahiye tha wahan index aa gaya. gas = [1,2,3,4,5], cost = [3,4,5,1,2] -> 3.
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ tank minus hua to `index = i` rakha (fail wala hi start).
->
-> **Raasta:** gas `[1,2,3,4,5]`, cost `[3,4,5,1,2]`, sahi 3. Index 2 pe tank minus hua.
->
-> - Wahin (index 2) se dobara shuru karo: 3 - 5 = ?
-> - Chal paaye?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 3 - 5 = -2, phir minus.
-> - Nahi, wahin phir khatam. Agle se shuru: `index = i + 1` = 3, yahi jawab.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ kul gas aur kul cost milaya hi nahi, index laut gaya (18-Aug).
->
-> **Raasta:** gas `[2,3,4]`, cost `[3,4,3]`, sahi -1.
->
-> - Kul petrol kitna, kul kharcha kitna?
-> - Koi bhi start poora chakkar laga payega?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Petrol 9, kharcha 10.
-> - Kabhi nahi, jawab -1. Isliye doosra jod `kyeNegativeHua`, jo kabhi reset nahi hota.
->
-> </details>
->
 > <details><summary><b>BOARD PE DRY RUN: gas [1, 2, 3, 4, 5], cost [3, 4, 5, 1, 2]</b> (index kab khiska, kab khada)</summary>
 >
 > ```
@@ -1110,14 +968,13 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > gas  = 1 2 3 4 5
 > cost = 3 4 5 1 2                   jawab index 3
 >
 > int index = 0
 > int meriGaddiKaTank = 0            abhi wale start se tank
-> int kyeNegativeHua = 0             poore chakkar ka jod
->                                    <- YAHAN FISLA THA (isko bhi reset kar diya)
+> int kyeNegativeHua = 0             poore chakkar ka jod, kabhi reset nahi
 >
 > for (int i = 0; i < n; i++)
 >     meriGaddiKaTank += gas[i] - cost[i];
@@ -1125,12 +982,12 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 >
 >     if (meriGaddiKaTank < 0)
 >         meriGaddiKaTank = 0;
->         index = i + 1;             <- YAHAN FISLA THA (index = i likha, i pe hi to petrol khatam hua)
+>         index = i + 1;             i pe to petrol khatam hua, agle se
 >             pump 0, 1, 2 teeno pe -2, har baar agla start. index 3
 >             pump 3 se tank 3, phir 6, kabhi minus nahi
 >
+> -return index;   FISLA: kul petrol kul kharche se kam ho to -1 chahiye, wo dekha hi nahi tha
 > return kyeNegativeHua < 0 ? -1 : index;
->                                    <- YAHAN FISLA THA (ye check hi nahi tha)
 >     kul -2 -2 -2 +3 +3 = 0, minus nahi, 3
 > ```
 >
@@ -1216,29 +1073,9 @@ Kyun:   A B idle idle A B idle idle A B = 10 unit.
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+> **Tera sawaal (12-Sep):** "gadde = maxFreq - 1 kyun?" `A _ _ A _ _ A`: gadde sirf do A ke BEECH, aakhri A ke baad koi gadda nahi. Gadda = poora gap, slot = ek khaali jagah: 2 gadde, 4 slot.
 >
-> `gadde = maxFreq` (`n * maxFreq`, aakhri A ke baad gadda) · idle negative pe bhi `size + idle` (length jeetti)
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `gadde = maxFreq` likha tha.
->
-> **Raasta:** `[A,A,A,B,B,B]`, n = 2, sahi 8. Teen A likho: `A _ _ A _ _ A`.
->
-> - Do A ke BEECH kitne gadde?
-> - Aakhri A ke baad gadda chahiye?
-> - `gadde = maxFreq` se kitna aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 2 gadde = maxFreq - 1.
-> - Nahi, uske baad koi A hai hi nahi.
-> - 9, galat.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ idle minus me gaya, phir bhi `size + idle` lautaya.
->
-> **Raasta:** `[A,A,B,B,C,C,D]`, n = 1, sahi 7. Shuru me idle = 1.
+> **JAAL: idle minus me chala jaaye.** `[A,A,B,B,C,C,D]`, n = 1, sahi 7. Shuru me idle = 1.
 >
 > - B, C, D ek-ek ghata: idle kitna bacha?
 > - `size + idle` kitna aaya? 7 kaam itne me ho sakte?
@@ -1299,7 +1136,7 @@ tasks=[A,A,A,B,B,B], n=2
 > sort(begin(mp), end(mp));
 > int maxFreq = mp[25];              sabse badi ginti aakhri me, A = 3
 >
-> int gadde = maxFreq - 1;           <- YAHAN FISLA THA (maxFreq likha)
+> int gadde = maxFreq - 1;
 >     A _ _ A _ _ A                  3 A ke beech gadde 2, aakhri A ke baad koi gadda nahi
 >
 > int idleSlotes = n * gadde;        2 * 2 = 4 khaali jagah
@@ -1310,7 +1147,7 @@ tasks=[A,A,A,B,B,B], n=2
 >
 > if (idleSlotes > 0) return tasks.size() + idleSlotes;
 >     6 + 2 = 8
-> return tasks.size();               <- YAHAN FISLA THA (hamesha size + idle lautaya, idle minus bhi ho sakta)
+> return tasks.size();               idle 0 ya minus: kaam hi itne hain
 > ```
 
 > [!NOTE]
@@ -1430,7 +1267,7 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 >     int end = mp[s[i] - 'a'];
 >     int j = i;
 >
->     while (j < end)                <- YAHAN FISLA THA (<= likha, j ek aage nikal gaya, 4 ki jagah 5)
+>     while (j < end)                <= nahi, j theek end pe ruke
 >         end = max(end, mp[s[j] - 'a']);
 >         j++;
 >             a se end 2, beech me b aaya to end 3
@@ -1631,30 +1468,6 @@ Output: false
 Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ `auto &curr = mp.begin()->first;` likha tha, `&` ke saath (22-Dec). 12/12 pass bhi ho gaya, par kismat se.
->
-> **Raasta:** `[1, 2, 3]`, groupSize 3.
->
-> ```
-> curr = map ke andar wala 1
-> i = 0     1 ki ginti 0 hui    ->  mp.erase(1)
-> i = 1     mp[curr + 1]
-> ```
->
-> - `&` lagaya to curr apna number hai, ya map ke andar baithe 1 ka doosra naam?
-> - 1 mit gaya, ab curr kisko dekh raha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Doosra naam (address).
-> - Jo mit chuka usko. Kuch bhi aa sakta hai.
-> - Isliye `int curr`, apni copy. Map badle, curr nahi hilta.
->
-> </details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1662,7 +1475,7 @@ Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
 >
 > **▸ COPY + TEMPLATE** (sabse chhota patta uthao)
 >
-> ```
+> ```diff
 > hand = 1 2 3 6 2 3 4 7 8,  groupSize = 3
 > jawab true                         [1,2,3] [2,3,4] [6,7,8]
 >
@@ -1672,7 +1485,8 @@ Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
 > har patta: mp[it]++;
 >
 > while (!mp.empty())
->     int curr = mp.begin()->first;  <- YAHAN FISLA THA (auto & likha, erase hote hi curr bhi gaya)
+> -   auto &curr = mp.begin()->first;   FISLA: & se curr map ke andar wala hi hai, erase hote hi wo bhi gaya
+>     int curr = mp.begin()->first;  apni copy (& wala 12/12 pass hua tha, par kismat se)
 >         sabse chhota patta 1
 >
 >     for (int i = 0; i < groupSize; i++)
