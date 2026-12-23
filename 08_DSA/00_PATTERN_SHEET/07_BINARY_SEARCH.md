@@ -603,61 +603,32 @@ upar BASIC BS ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (array copy pe likh, phir har line ke neeche wala mid chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** = seedha BINARY SEARCH hi do baar, bas mila to ruko mat
 >
 > ```
-> index:  0  1  2  3  4  5
-> nums :  5  7  7  8  8  10        target = 8          jawab {3, 4}
+> index = 0  1  2  3  4  5
+> nums  = 5  7  7  8  8  10,  target = 8        jawab {3, 4}
 >
-> vector<int> ans(2, -1);          size pata hai (2), slot pehle se bane
->                                  8 na mile to {-1, -1} apne aap
->                                  push_back NAHI: har mile pe naya number     <- YAHAN FISLA THA
+> vector<int> ans(2, -1);            <- YAHAN FISLA THA (push_back kiya, har mile pe naya number jud gaya)
+> int low = 0,  high = nums.size() - 1
 >
+> while (low <= high)                PEHLA 8
+>     if (nums[mid] == target)
+>         ans[0] = mid;
+>         high = mid - 1;            <- YAHAN FISLA THA (low aur high dono hila diye)
+>             mid 4 pe 8 mila, par index 3 pe bhi 8, LEFT dekho
+>     else if (nums[mid] < target)  low = mid + 1;
+>     else                          high = mid - 1;
 >
-> low = 0,  high = nums.size() - 1         5, aakhri INDEX
+> low = 0, high = nums.size() - 1;   <- YAHAN FISLA THA (reset nahi kiya, doosra loop chala hi nahi)
 >
+> while (low <= high)                AAKHRI 8, wahi loop
+>     if (nums[mid] == target)
+>         ans[1] = mid;
+>         low = mid + 1;             bas ab RIGHT dekho
+>     baaki do line wahi
 >
-> PASS 1, PEHLA 8          jab tak low <= high,  mid = low + (high - low) / 2
->
->     nums[mid] == target    ->  ans[0] = mid;
->                                high = mid - 1;
->                                return NAHI: mid likh lo, aur LEFT jao
->                                sirf high hilao, dono nahi     <- YAHAN FISLA THA
->
->         mid 4 (8)              8 mila                                    ans[0] = 4
->                                par index 3 pe bhi 8 hai, LEFT dekho      high = 4 - 1 = 3
->
->     nums[mid] < target     ->  low = mid + 1;
->
->         mid 2 (7)              7 < 8, array sorted hai, to 8 right me    low = 2 + 1 = 3
->
->     warna                  ->  high = mid - 1;
->                                is pass me aaya hi nahi
->
->
-> RESET                    low = 0, high = nums.size() - 1;
->                          pass 1 ne low 3, high 2 pe chhoda: 3 <= 2 nahi, loop chalta hi nahi
->                          <- YAHAN FISLA THA
->
->
-> PASS 2, AAKHRI 8         wahi loop, bas mila to ULTI taraf
->
->     nums[mid] == target    ->  ans[1] = mid;
->                                low = mid + 1;
->
->         mid 4 (8)              8 mila                                    ans[1] = 4
->                                iske baad bhi 8 ho sakta, RIGHT dekho     low = 4 + 1 = 5
->
->     nums[mid] < target     ->  low = mid + 1;
->
->         mid 2 (7)              7 < 8, 8 right me                         low = 2 + 1 = 3
->
->     warna                  ->  high = mid - 1;
->
->         mid 5 (10)             10 > 8, 8 left me                         high = 5 - 1 = 4
->
->
-> return ans;              {3, 4}
+> return ans;
 > ```
 
 > [!NOTE]
@@ -706,9 +677,9 @@ vector<int> searchRange(vector<int> &nums, int target) {
 > ```
 > sawaal       ek key ki kai value, alag waqt pe. Diye waqt tak ki sabse NAYI value do
 > kyun wahi    timestamp tak ka AAKHRI waqt chahiye, yaani sirf PASS 2 (aakhri)
-> badla 1      nums[mid] == target     ki jagah    temp[mid].first <= timestamp
-> badla 2      ans[1] = mid            ki jagah    ans = temp[mid].second        (index nahi, value)
-> badla 3      na mila to -1           ki jagah    ""
+> bas          nums[mid] == target     ki jagah    temp[mid].first <= timestamp
+>              ans[1] = mid            ki jagah    ans = temp[mid].second        (index nahi, value)
+>              na mila to -1           ki jagah    ""
 > ```
 
 **Milte-julte (mann ho to):** LC-2089 Find Target Indices After Sorting Array
@@ -939,59 +910,32 @@ upar FIRST & LAST / upper_bound ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (set / get copy pe likh, phir har STEP ke neeche wala get chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** = FIRST AND LAST ka AAKHRI wala loop, bas `==` ki jagah `<=`
 >
 > ```
-> set(foo, bar, 1)
-> get(foo, 1)    get(foo, 3)          jawab bar, bar
-> set(foo, bar2, 4)
-> get(foo, 4)    get(foo, 5)          jawab bar2, bar2
+> set(foo, bar, 1),  set(foo, bar2, 4)
+> get(foo, 3) = bar,  get(foo, 5) = bar2,  get(foo, 0) = ""
 >
->
-> unordered_map<string, vector<pair<int, string>>> mp;       key -> uske {timestamp, value} ki list
->
+> unordered_map<string, vector<pair<int, string>>> mp;       key ki {timestamp, value} list
 >
 > set:   mp[key].push_back({timestamp, value});
->         set(foo, bar, 1)      foo -> {1, bar}
->         set(foo, bar2, 4)     foo -> {1, bar} {4, bar2}
->                               sort NAHI: waqt badhta aata, list apne aap sorted
->
+>     sort nahi, waqt badhta hi aata hai
 >
 > get:
->
-> STEP 1: mp.find(key) == mp.end()      ->  return "";
->         get(baz, 5)           baz map me hi nahi
->
->
-> STEP 2: is key ki list pe BS
->
+>     if (mp.find(key) == mp.end()) return "";
 >     auto &temp = mp[key];
->     ans = ""                          "" kyun: koi waqt na chale to yahi lautega
->     low = 0,  high = n - 1            n = temp.size(), yahan 0 aur 1
+>     string ans = "";
+>     low = 0,  high = temp.size() - 1
 >
 >     while (low <= high)
->         mid = low + (high - low) / 2;
+>         if (temp[mid].first <= timestamp)
+>             ans = temp[mid].second;
+>             low = mid + 1;
+>                 get(foo, 5): 1 <= 5, ans bar. Aage 4 <= 5, ans bar2
+>         else
+>             high = mid - 1;
 >
->         temp[mid].first <= timestamp  ->  ans = temp[mid].second;
->                                           low = mid + 1;
->
->             get(foo, 5):   low 0, high 1, mid 0
->                                1 <= 5, chal gaya                      ans = bar
->                                ruko mat, isse NAYA waqt right me ho sakta     low = 0 + 1 = 1
->
->                            low 1, high 1, mid 1
->                                4 <= 5, ye aur naya                    ans = bar2
->                                aur right dekho                        low = 1 + 1 = 2, khatam
->
->         warna                         ->  high = mid - 1;
->
->             get(foo, 0):   low 0, high 1, mid 0
->                                1 > 0, waqt 1 abhi aaya hi nahi
->                                isse PURANA chahiye, left jao          high = 0 - 1 = -1
->
->
-> STEP 3: return ans;
->         get(foo, 5)  ->  bar2         get(foo, 0)  ->  ""  (ans khaali hi raha)
+>     return ans;
 > ```
 >
 > <details open><summary>$\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YAHAN\ TU\ NAHI\ FISLA}}}$</summary>
@@ -1252,44 +1196,31 @@ time:  1  2  3  4  5  6  7  8
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (bande copy pe likh, phir har STEP ke neeche [3,8] aur [1,2] pe khade ho ke chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> index:    0      1      2      3      4        banda = (start, end), us ghante se us ghante tak kaam
-> banda : [1,2]  [6,7]  [4,5]  [3,8]  [1,2]      baat tabhi jab ghante OVERLAP karein
+> bande = [1,2] [6,7] [4,5] [3,8] [1,2]         jawab 3
 >
-> jawab 3
+> har bande ko beech me rakho, jo uske saath kaam nahi kar sakte unhe hatao
 >
+> s = startTime, sort karo:  1 1 3 4 6
+> e = endTime,   sort karo:  2 2 5 7 8
+> int ans = INT_MIN;
 >
-> STEP 1: start aur end ki copy, dono ko sort (ek baar)
+> for (int i = 0; i < n; i++)        <- YAHAN FISLA THA (sirf sabse lambe bande pe dekha)
 >
->     s = startTime, sort      1  1  3  4  6       STARTS
->     e = endTime,   sort      2  2  5  7  8       ENDS
->     ans = INT_MIN                                max chahiye
+>     int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();
+>                                    <- YAHAN FISLA THA (s me dhoondha, khatam hona e me likha hai)
+>         [3,8]: 3 se pehle do khatam ho chuke, lb = 2
 >
->
-> STEP 2: har bande pe khade ho (i = 0 se n - 1, n = 5). Gino kaun baat NAHI kar sakta
->
->     lb = pehle KHATAM hue     ENDS me mere start ka lower_bound, index seedha
->         lower_bound(begin(e), end(e), startTime[i]) - e.begin()
->             i = 3, [3,8]      lower_bound(3) = index 2    left me dono [1,2], pehle khatam. lb = 2
->             i = 0, [1,2]      lower_bound(1) = index 0    1 se pehle koi khatam nahi. lb = 0
->                               ENDS kyun: khatam ka waqt wahin likha   <- YAHAN FISLA THA (STARTS pe)
->
->     up = baad me SHURU hue    STARTS me mere end ka upper_bound, n - index
->         n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin())
->             i = 3, [3,8]      upper_bound(8) = index 5    5 - 5 = 0, mere baad koi nahi. up = 0
->             i = 0, [1,2]      upper_bound(2) = index 2    5 - 2 = 3, [6,7] [4,5] [3,8]. up = 3
->                               n - index kyun: bound INDEX deta, ginti nahi     <- YAHAN FISLA THA
+>     int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());
+>                                    <- YAHAN FISLA THA (n - nahi kiya, bound INDEX deta hai, ginti nahi)
+>         [3,8]: 8 ke baad koi shuru nahi, up = 5 - 5 = 0
 >
 >     ans = max(ans, n - up - lb);
->             i = 0, [1,2]      5 - 3 - 0 = 2      pehla banda, abhi yahi max             ans = 2
->             i = 3, [3,8]      5 - 0 - 2 = 3      3 > 2, isse badi team mili             ans = 3
->             baaki i = 1, 2, 4 pe bhi 2 hi aata, ans nahi badalta
->                               sirf sabse LAMBE bande pe nahi, har bande pe   <- YAHAN FISLA THA
+>         [3,8]: 5 - 0 - 2 = 3
 >
->
-> STEP 3: return ans;           3
+> return ans;
 > ```
 >
 > - Dushman: `[1,100] [200,201] [200,202] [200,203]`. Sirf sabse LAMBA [1,100] ko X banaya to team kitni? [200,201] ko banaya to? STARTS = [1, 200, 200, 200] me `upper_bound(201)` ka index kya, aur 201 ke baad shuru kitne? Index aur ginti ek hi cheez hai?
@@ -1505,45 +1436,30 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (array copy pe likh, phir har line ke neeche wala mid chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** = seedha BINARY SEARCH, bas pehle dekho kaunsa aadha sorted hai
 >
 > ```
-> index:  0  1  2  3  4  5  6
-> nums :  4  5  6  7  0  1  2        target = 0          jawab index 4
+> nums = 4 5 6 7 0 1 2,  target = 0             jawab index 4
 >
-> ghuma hua: "mid chhota / bada" se seedha aadha nahi phenk sakte
+> while (low <= high)
+>     if (nums[mid] == target) return mid;
 >
-> low = 0,  high = n - 1             0 aur 6
+>     if (nums[low] <= nums[mid])    <- YAHAN FISLA THA (< likha, 2 number bache to low hi mid hota)
+>         LEFT sorted
+>         mid 3 (7): 4 <= 7, left sorted
 >
-> jab tak low <= high,  mid = low + (high - low) / 2.  Har mid pe:
+>         if (target >= nums[low] && target <= nums[mid])  high = mid - 1;
+>                                    <- YAHAN FISLA THA (> likha, target low pe khud ho sakta)
+>         else                                             low = mid + 1;
+>             4 se 7 me 0 nahi, low = 4
 >
->     nums[mid] == target        ->  return mid;
->         mid 4 (0)                  0 == 0, mil gaya, return 4
+>     else
+>         RIGHT sorted
 >
->     nums[low] <= nums[mid]     ->  LEFT aadha sorted
->         low 0 (4), mid 3 (7)       4 <= 7 haan      4 5 6 7 sorted
->         <= kyun: 2 bache to low == mid, akela number bhi sorted. [3, 1], target 1
->                                                                                  <- YAHAN FISLA THA
+>         if (target >= nums[mid] && target <= nums[high]) low = mid + 1;
+>         else                                             high = mid - 1;
 >
->         target >= nums[low] && target <= nums[mid]     ->  high = mid - 1;
->         low 4 (0), mid 5 (1)       0 >= 0 aur 0 <= 1 haan, isi aadhe me          high = 5 - 1 = 4
->         >= kyun: target low pe khud ho sakta (jaise yahan 0)                     <- YAHAN FISLA THA
->
->         warna                                          ->  low = mid + 1;
->         low 0 (4), mid 3 (7)       4 se 7 me 0 nahi, ye aadha phenko             low = 3 + 1 = 4
->
->     warna                      ->  RIGHT aadha sorted
->         [5, 1, 3], target 3:   low 0 (5), mid 1 (1)      5 <= 1 nahi, to 1 3 sorted
->
->         target >= nums[mid] && target <= nums[high]    ->  low = mid + 1;
->         [5, 1, 3], target 3        3 >= 1 aur 3 <= 3 haan, isi aadhe me          low = 1 + 1 = 2
->
->         warna                                          ->  high = mid - 1;
->         target sorted aadhe me nahi, left jao            (teeno example me ye aata nahi)
->
->
-> loop khatam                    ->  return -1;
->         [4, 5, 6, 7, 0, 1, 2], target 3      kahin nahi mila, -1
+> return -1;
 > ```
 
 > [!NOTE]
@@ -1714,35 +1630,23 @@ upar ROTATED ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala SEARCH IN ROTATED hi, bas target nahi: mid ko sirf HIGH se milao
+> **▸ COPY + TEMPLATE** (target nahi, mid ko sirf HIGH se milao)
 >
 > ```
-> index:  0  1  2
-> nums :  3  1  2             jawab 1
+> nums = 3 1 2                       jawab 1
 >
-> low = 0, high = nums.size() - 1          0 aur 2
+> while (low < high)                 <- YAHAN FISLA THA (<= likha, kabhi ruka nahi)
 >
+>     if (nums[mid] > nums[high])
+>         low = mid + 1;             mid bada, to min uske right me
+>     else
+>         high = mid;                <- YAHAN FISLA THA (mid - 1 likha, min khud mid ho sakta)
+>             mid 1 (1), high 2 (2): 1 chhota, high = 1
+>             mid 0 (3), high 1 (1): 3 bada,  low = 1
 >
-> jab tak low < high,  mid = low + (high - low) / 2
->                      <= NAHI: high = mid ke saath kabhi nahi rukta  <- YAHAN FISLA THA
+> return nums[low];
 >
->     nums[mid] > nums[high]    ->  low = mid + 1;
->
->         mid 0 (3), high 1 (1)     3 > 1 haan, gira mid ke aage
->                                   min right me hai, 3 khud nahi               low = 0 + 1 = 1
->
->     warna                     ->  high = mid;
->
->         mid 1 (1), high 2 (2)     1 > 2 nahi, mid ke aage gira nahi
->                                   min = 1 khud ya uske left me                high = mid = 1
->                                   mid - 1 NAHI: 1 hi bahar chala jaata     <- YAHAN FISLA THA
->
->     low 1, high 1: 1 < 1 nahi, loop khatam
->
->     HIGH se kyun, low se nahi:   [11, 13, 15, 17] me 13 > 11 dekh ke right jaate, 11 hi chala jaata
->
->
-> return nums[low];                nums[1] = 1
+> LOW se mat milao: 11 13 15 17 me 13 > 11 dekh ke right jaate, 11 hi chala jaata
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
