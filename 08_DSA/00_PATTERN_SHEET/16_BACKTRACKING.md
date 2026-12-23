@@ -801,44 +801,30 @@ upar COMBINATION SUM ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala COMBINATION SUM hi copy kar, bas teen jagah badla
+> **▸ COPY + TEMPLATE** = upar wala COMBINATION SUM hi copy kar, bas pehle sort, dohra number skip, aur agli call me `i + 1`
 >
 > ```
-> index      :  0   1   2   3   4   5   6        (har INDEX ek combination me ek hi baar,
-> candidates : 10   1   2   7   6   1   5         same combination do baar nahi)
-> target = 8          4 jawab:  [1, 1, 6]   [1, 2, 5]   [1, 7]   [2, 6]
+> sort(begin(candidates), end(candidates));      same number paas-paas aa jaayein
+> candidates = 1  1  2  5  6  7  10,  target = 8
+> jawab 4:  [1,1,6]  [1,2,5]  [1,7]  [2,6]
 >
+> if (target < 0) return;
+> if (target == 0) { ans.push_back(temp); return; }
 >
-> pehli call se PEHLE:  sort(begin(candidates), end(candidates));
+> for (int i = index; i < candidates.size(); i++)
 >
->         index      :  0   1   2   3   4   5   6
->         candidates :  1   1   2   5   6   7  10
+>     if (i != index && candidates[i] == candidates[i - 1]) continue;
+>         index 0, i = 1: pichhla bhi 1 tha, skip, warna [1,7] do baar aata
 >
->         Sort se same number paas-paas aa jaate hain, tabhi [i] == [i - 1] unhe pakadta hai.
->         bina sort:   index 1 ka 1, index 3 ka 7  =  [1, 7]
->                      index 3 ka 7, index 5 ka 1  =  [7, 1]     wahi combination dobara
->
->
-> STEP 1: target < 0 return, target == 0 record + return          Combination Sum wala hi
->
->
-> STEP 2: loop index se, push se PEHLE ek jaanch
->
->     if (i != index && candidates[i] == candidates[i - 1])
->         continue;                                    temp            target    i    index
->
->         pehli call, i = 1 ka 1                       [ ]             8         1    0     SKIP
->             isi call me pichhla chakkar bhi 1 tha, lo to [1, 7] dobara
->
->         [1] wali call, i = 1 ka 1                    [1, 1]          6         1    1     LO
->             i == index, call ka PEHLA chakkar, kabhi skip nahi
->             i > 0 likha to ye bhi kat jaata, [1, 1, 6] gum
->
->     push aur pop wahi, bas agli call me i ki jagah i + 1:
+>     temp.push_back(candidates[i]);
+>         index 0, i = 0, 1 daala: [1]
 >
 >     solve(candidates, target - candidates[i], ans, i + 1, temp);
->         i + 1 kyun: har index ek hi baar
->         [1, 1] wali call index 2 se, 6 daala         [1, 1, 6]       0         4    2     record
+>         8 - 1 = 7 bacha, har index ek hi baar, isliye i + 1
+>         index 1, i = 1: ye bhi 1 hai, par i == index, skip nahi: [1,1]
+>         i > 0 likha hota to ye kat jaata, [1,1,6] gum
+>
+>     temp.pop_back();
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
@@ -990,42 +976,26 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas do jagah badla
+> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas sort aur wahi skip wali line
 >
 > ```
-> index :  0   1   2          (sorted hai, dono 2 alag index pe)
-> nums  :  1   2   2          6 jawab:  []   [1]   [1, 2]   [1, 2, 2]   [2]   [2, 2]
+> sort(begin(nums), end(nums));
+> nums = 1  2  2
+> jawab 6:  []  [1]  [2]  [1,2]  [2,2]  [1,2,2]
 >
+> ans.push_back(temp);
 >
-> pehli call se PEHLE:  sort(begin(nums), end(nums));
->         Sort se same number paas-paas aa jaate hain, tabhi [i] == [i - 1] unhe pakadta hai.
+> for (int i = index; i < nums.size(); i++)
 >
+>     if (i != index && nums[i] == nums[i - 1]) continue;
+>         index 0, i = 2: pichhla bhi 2 tha, skip, warna [2] do baar
 >
-> STEP 1: ans.push_back(temp);                         Subsets wala hi, HAR call me record
+>     temp.push_back(nums[i]);       <- YAHAN FISLA THA (nums[index] likha tha)
+>         index 0, i = 1, 2 daala: [2]
+>         nums[index] = nums[0] = 1, [2] kabhi banta hi nahi
 >
->
-> STEP 2: loop index se, push se PEHLE ek jaanch
->
->     if (i != index && nums[i] == nums[i - 1])
->         continue;                                    temp          i    index
->
->         [1] wali call, i = 1 ka 2                    [1, 2]        1    1     LO, pehla chakkar
->
->         [1] wali call, i = 2 ka 2                    [1]           2    1     SKIP, doosra chakkar
->             pichhle chakkar me bhi 2 tha, lo to [1, 2] dobara
->
->         [2] wali call, i = 2 ka 2                    [2, 2]        2    2     LO, pehla chakkar
->             i == index, call ka pehla number kabhi skip nahi
->
->         pehli call, i = 2 ka 2                       [ ]           2    0     SKIP, teesra chakkar
->             pichhle chakkar me bhi 2 tha, lo to [2] dobara
->
->     temp.push_back(nums[i]);                         <- YAHAN FISLA THA (nums[index] likha tha)
->         pehli call, i = 1, 2 daala                   [2]           1    0
->             (isi ke baad upar wali "[2] wali call" chali)
->             nums[index] = nums[0] = 1, har chakkar wahi 1, [2] kabhi nahi banta
->
->     solve(nums, ans, i + 1, temp);  aur  temp.pop_back();       Subsets wale hi
+>     solve(nums, ans, i + 1, temp);
+>     temp.pop_back();
 > ```
 
 > [!IMPORTANT]
@@ -1168,43 +1138,33 @@ upar SUBSETS ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas teen jagah badla: record kab, loop 0 se, used[]
+> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas loop 0 se, aur kaun liya ye `used` me
 >
 > ```
-> index :  0   1   2          (order badla = naya jawab: [1,2,3] aur [2,1,3] alag)
-> nums  :  1   2   3          6 jawab:  [1,2,3]  [1,3,2]  [2,1,3]  [2,3,1]  [3,1,2]  [3,2,1]
+> nums = 1  2  3
+> jawab 6:  [1,2,3]  [1,3,2]  [2,1,3]  [2,3,1]  [3,1,2]  [3,2,1]
 >
-> used = nums.size() saare false       used[i] = nums[i] le chuke?
-> temp aur used BAHAR banao, by-ref
+> used = [F, F, F]
 >
-> pehli call: solve(nums, temp, used, ans)             index hai hi nahi
+> if (temp.size() == nums.size()) { ans.push_back(temp); return; }
 >
+> for (int i = 0; i < nums.size(); i++)
+>     0 se kyun: [2,1,3] me 2 ke baad peeche wala 1 bhi aaya
 >
-> STEP 1: temp.size() == nums.size()    ->  ans.push_back(temp);
->                                           return;
->         [1, 2]                  size 2               abhi nahi, aage jao
->         [1, 2, 3]               size 3               record, return
->
->
-> STEP 2: for (int i = 0; i < nums.size(); i++)        har baar 0 se, index se nahi
->         0 se kyun: [2] ke baad peeche wala 1 bhi aa sakta, [2,1,3]
->
->     [1] wali call ke andar dekh:                     temp          used       i
->
->     if (used[i])
->         continue;
->         1 le chuke, chhodo                           [1]           T F F      0
+>     if (used[i]) continue;
 >
 >     temp.push_back(nums[i]);
->     used[i] = true;                                  lete waqt DO kaam
->         2 daala                                      [1, 2]        T T F      1
+>     used[i] = true;
+>         1 daala: [1],  used = [T, F, F]
 >
->     solve(nums, temp, used, ans);                    i + 1 nahi bheja, loop phir 0 se chalega
+>     solve(nums, temp, used, ans);
+>         phir 0 se: 1 used hai, skip
+>         2 daala: [1,2],  phir 3 daala: [1,2,3], likha
 >
 >     temp.pop_back();
->     used[i] = false;                                 wapas bhi DONO   <- YAHAN FISLA THA (ye line)
->         [1] wali call me wapas, 2 nikla              [1]           T F F      1
->                                                      used[1] F hua, tabhi [1, 3, 2] ban paya
+>     used[i] = false;               <- YAHAN FISLA THA (ye line chhoot gayi thi)
+>         3 nikla, 2 nikla: [1],  used = [T, F, F]
+>         i++ se 3 daala: [1,3],  2 ab free hai: [1,3,2]
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
@@ -1439,60 +1399,30 @@ upar SUBSETS (for loop wala form) ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi, bas number ki jagah TUKDA (s copy pe likh, phir har line ke neeche wala chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas number ki jagah TUKDA
 >
 > ```
-> index :  0   1   2                              (har tukda palindrome ho)
-> s     :  a   a   b                              2 jawab:  [a, a, b]   [aa, b]
+> s = a  a  b
+> jawab 2:  [a, a, b]  [aa, b]
 >
+> if (index >= s.size()) { ans.push_back(curr); return; }
 >
-> isPalindrome(s, l, r)                           helper: tukda l se r tak
+> for (int i = index; i < s.size(); i++)
+>     index = tukde ka pehla akshar,  i = aakhri
 >
->     jab tak l <= r
->         s[l] != s[r]      ->  return false;
->         l++;
->         r--;
->     return true;
->         "aa"   a aur a same       true
->         "ab"   a aur b alag       false
+>     if (isPalindrome(s, index, i))             ye teeno line iske andar
 >
+>         curr.push_back(s.substr(index, i - index + 1));
+>                                    <- YAHAN FISLA THA (index - i + 1 likha tha)
+>             index 0, i = 0: length 0 - 0 + 1 = 1, "a" daala: [a]
 >
-> pehli call: solve(s, 0, curr, ans)
->         0 = index         tukde ka PEHLA akshar
+>         solve(s, i + 1, curr, ans);
+>             index 1 se "a", index 2 se "b": [a, a, b], likha
 >
->
-> STEP 1: kab rukna
->
->     index >= s.size()     ->  ans.push_back(curr);
->                               return;
->         solve(3)              poori string kat gayi, [a, a, b] record
->                               Subsets me har call record thi, yahan sirf poori katne pe
->
->
-> STEP 2: for (int i = index; i < s.size(); i++)       i = tukde ka AAKHRI akshar
->         index se kyun: jo kat gaya wo dobara nahi lana
->
->     isPalindrome(s, index, i) sach ho TABHI ye teen line, warna seedha i++
->
->     solve(0) ke andar dekh, "aa" wala tukda:         curr          i    index
->                                                      [ ]           1    0
->
->     curr.push_back(s.substr(index, i - index + 1));
->         aa daala                                     [aa]          1    0
->         length = 1 - 0 + 1 = 2                       + 1 kyun: index aur i DONO akshar gine
->                                                      <- YAHAN FISLA THA (index - i + 1 likha tha)
->
->     solve(s, i + 1, curr, ans);                      i + 1 kyun: tukda i pe khatam, agla uske baad
->                                                      index + 1 = 1 bheja to "a" dobara aa jaata
->         solve(2) aayi, b daala, solve(3) me record   [aa, b]       2    2
->         b nikla                                      [aa]          2    2
->
->     curr.pop_back();
->         solve(0) me wapas, aa nikla                  [ ]           1    0
->                                                      i wahin KHADA mila, phir bas i++
->                                                      <- YAHAN FISLA THA (i ko peeche le jaana socha)
->     i++
->         "aab" palindrome nahi, kuch nahi daala       [ ]           2    0
+>         curr.pop_back();           <- YAHAN FISLA THA (i ko peeche le jaana socha)
+>             sab nikla: [ ],  index 0, i wahin 0 pe mila
+>             i++ se 1: "aa", length 1 - 0 + 1 = 2: [aa]
+>             solve(i + 1) = solve(2), "b" daala: [aa, b], likha
 > ```
 
 > [!NOTE]
