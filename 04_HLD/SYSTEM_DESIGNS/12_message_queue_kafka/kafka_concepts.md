@@ -229,6 +229,14 @@ flowchart LR
     style RL fill:#ffe8b3,stroke:#f59f00,stroke-width:3px,color:#000
 ```
 
+Interview me ek line: "I save the order and the event in the same database transaction. A relay then sends the event to
+Kafka, so a crash can't lose it."
+
+**DLQ (Dead Letter Queue) se farak:** outbox = khabar BHEJNE SE PEHLE na khoye. DLQ = khabar PAHUNCHNE KE BAAD line na
+roke. Koi line rok ke khada hai, baar-baar fail ho raha hai: bouncer use nikaale, alag line (DLQ) me daal ke investigate
+karo. Line chalti rahi, khabar khoyi bhi nahi. Par SMS counter hi band ho to sab DLQ me nahi, wahan circuit breaker +
+doosri company.
+
 ---
 
 ## 7. Register (partition disk pe kaise rakha jaata hai)

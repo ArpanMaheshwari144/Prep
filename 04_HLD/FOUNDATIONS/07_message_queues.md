@@ -729,6 +729,16 @@ BACKPRESSURE    gate pe har minute 5000 fan aa rahe hain aur checker 1000 hi dek
 Spring Kafka se jod: `DefaultErrorHandler(recoverer, FixedBackOff(1000, 2))` 3 try karta hai, phir message "user-events-dlt"
 me park karta hai. Ye wahi DLQ hai.
 
+**DLQ kab nahi:** SMS company hi band ho to sab DLQ me nahi. Wahan circuit breaker + backup company. DLQ tab, jab akeli wahi
+khabar fail ho (number hi galat).
+
+Interview me ek line: "After a few retries, I move the bad message to a dead letter queue, so one bad message doesn't block
+the rest. We check it later."
+
+**OUTBOX se farak:** DLQ = khabar PAHUNCHNE KE BAAD line na roke. Outbox = khabar BHEJNE SE PEHLE na khoye: order aur "ye khabar
+bhejni hai" ek hi DB transaction me likho (vasiyat), chhotu (relay) baad me Kafka me daal dega. Poori kahani =
+[kafka_concepts.md](../SYSTEM_DESIGNS/12_message_queue_kafka/kafka_concepts.md), hissa 6.
+
 ---
 
 ## Queue sahi jagah lagi, chal bhi rahi, aur usi ne system gira diya
