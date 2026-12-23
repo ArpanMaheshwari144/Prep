@@ -1172,24 +1172,23 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 > **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas map ki jagah ek jod
 >
 > ```
-> index:  0  1  2  3                       maxCost = 3, do string ek ke neeche ek
-> s    :  a  b  c  d
-> t    :  b  c  d  f
-> cost :  1  1  1  2                       3  ->  index 0-2, cost 1 + 1 + 1 = 3
+> s = a b c d
+> t = b c d f
+> farak 1 1 1 2,  maxCost = 3        jawab 3
 >
-> cost = 0                                 ab sirf cost wali line dekh: "jod <= k" wala sawaal
+> int cost = 0
 >
+> while (j < t.size())
+>     cost += abs(s[j] - t[j]);
 >
-> ANDAR:     cost += abs(s[j] - t[j]);
+>     while (cost > maxCost)
+>         cost -= abs(s[i] - t[i]);
+>         i++;
 >
-> KHARAB:    while (cost > maxCost)
->         j = 3 (d -> f)     3 + 2 = 5 > 3
+>     ans = max(ans, j - i + 1);
+>     j++;
 >
-> BAHAR:     cost -= abs(s[i] - t[i]);
->            i++;
->         index 0 nikla, 4 > 3 abhi bhi kharab.  index 1 nikla, 3 theek, ruko
->
-> while ke BAAD ans, wahi
+> return ans;
 > ```
 
 > [!NOTE]
@@ -1368,52 +1367,29 @@ Kyun:   poore array ka sum bhi 8 hai, 11 tak nahi pahunchta. koi subarray nahi =
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (nums copy pe likh, phir har STEP ke neeche wala i, j chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** (yahan ulta: sabse CHHOTI chahiye)
 >
 > ```
-> index :  0  1  2  3  4  5                target = 7
-> nums  :  2  3  1  2  4  3                2  ->  [4, 3], jod 7
+> nums = 2 3 1 2 4 3,  target = 7    jawab 2
 >
+> int sum = 0,  i = 0,  j = 0
+> int size = INT_MAX;                <- YAHAN FISLA THA (0 rakha, min hamesha 0 deta)
 >
-> STEP 1: shuru
->
->     sum = 0                              map nahi, bas chalta jod
->     size = INT_MAX                       sabse CHHOTI chahiye     <- YAHAN FISLA THA (0 likha)
->                                          0 kyun nahi: min(0, ...) hamesha 0
->     i = 0,  j = 0
->
->
-> STEP 2: j aage, jab tak j < nums.size().  Pehle ANDAR lo
->
+> while (j < nums.size())
 >     sum += nums[j];
->         j = 0, 1, 2      sum 2, 5, 6     7 se kam, abhi theek nahi
->         j = 3 (2)        sum 8           8 >= 7, THEEK
+>
+>     while (sum >= target)          <- YAHAN FISLA THA (if likha tha)
+>         size = min(size, j - i + 1);       while ke ANDAR, nikaalne se pehle
+>         sum -= nums[i];            <- YAHAN FISLA THA (bhool gaya, loop ruka hi nahi)
+>         i++;
+>
+>     j++;
+>
+> return size == INT_MAX ? 0 : size;         <- YAHAN FISLA THA (seedha size lauta diya)
 >
 >
-> STEP 3: while (sum >= target)            THEEK hai TAB TAK chhota karo     <- YAHAN FISLA THA (if)
->                                          LAMBA wale me KHARAB hai tab tak tha, yahan ULTA
->
->     size = min(size, j - i + 1);         while ke ANDAR, nikaalne se PEHLE likho
->     sum -= nums[i];                      <- YAHAN FISLA THA (bhool gaya, loop ruka nahi)
->     i++;
->
->         j = 3   3 - 0 + 1 = 4   size 4   2 nikla, sum 6, ruko                i = 1
->
->         j = 4   sum 6 + 4 = 10
->                 4 - 1 + 1 = 4   size 4   3 nikla, sum 7, abhi bhi THEEK      i = 2
->                 4 - 2 + 1 = 3   size 3   1 nikla, sum 6, ruko                i = 3
->                                          while kyun: if hota to 3 wali chhoot jaati
->
->         j = 5   sum 6 + 3 = 9
->                 5 - 3 + 1 = 3   size 3   2 nikla, sum 7, abhi bhi THEEK      i = 4
->                 5 - 4 + 1 = 2   size 2   4 nikla, sum 3, ruko                i = 5
->
->     j++;                                 while ke BAHAR, har j pe ek baar
->
->
-> STEP 4: return size == INT_MAX ? 0 : size;
->                                          <- YAHAN FISLA THA (seedha return size)
->         Example 3 (target 11)            koi window bani hi nahi, INT_MAX bacha  ->  0
+> LAMBI wali:   while (kharab)  chhoti karo,  jawab while ke BAAD
+> CHHOTI wali:  while (theek)   chhoti karo,  jawab while ke ANDAR
 > ```
 >
 > - (Arpan, 10-Jun, apna `[2,2,4,3]`): "jod target se bada, 2 hata, abhi bhi bada, phir chhota karo, `[4,3]` bacha. Isse pata chala while lagna hai: chhoti se chhoti window chahiye."
@@ -1559,51 +1535,27 @@ Kyun:   har subarray ka guna 1 < 2, saare gine:
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (nums copy pe likh, phir har STEP ke neeche wala i, j chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** = K DIFFERENT (LC-992) wali ginti hi, bas map ki jagah guna
 >
 > ```
-> index :   0  1  2  3            k = 100
-> nums  :  10  5  2  6            8  ->  [10] [5] [2] [6] [10,5] [5,2] [2,6] [5,2,6]
->                                        ([10,5,2] = 100, kam nahi)
+> nums = 10 5 2 6,  k = 100          jawab 8
 >
+> if (k == 0) return 0;              <- YAHAN FISLA THA (check nahi kiya)
 >
-> STEP 1: shuru
+> int count = 0,  i = 0,  j = 0
+> int prod = 1;                      0 se shuru kiya to guna hamesha 0
 >
->     k == 0            ->  return 0;      <- YAHAN FISLA THA (check nahi kiya)
->                                          guna kabhi 0 se kam nahi hota
->
->     count = 0                            GINTI hai, 0 se
->     i = 0,  j = 0
->     prod = 1                             1 kyun: guna 0 se shuru kiya to sab 0
->
->
-> STEP 2: j aage, jab tak j < nums.size().  Pehle ANDAR lo
->
+> while (j < nums.size())
 >     prod *= nums[j];
->         j = 0 (10)      prod 10          theek
->         j = 1 (5)       prod 50          theek
->         j = 2 (2)       prod 100         100 >= 100, KHARAB
 >
+>     while (prod >= k && i <= j)    <- YAHAN FISLA THA (i <= j nahi likha, i array ke bahar bhaaga)
+>         prod /= nums[i];
+>         i++;
 >
-> STEP 3: while (prod >= k && i <= j)      KHARAB hai TAB TAK
->                                          i <= j kyun: i, j se aage na bhaage     <- YAHAN FISLA THA
+>     count += j - i + 1;            j pe khatam hone wale saare
+>     j++;
 >
->     prod /= nums[i];
->     i++;
->         j = 2   index 0 (10) nikla       prod 100 / 10 = 10, theek, ruko     i = 1
->
->
-> STEP 4: while ke BAAD gino
->
->     count += j - i + 1;                  j pe KHATAM hone wale saare = window ki length
->         j = 0   0 - 0 + 1 = 1            [10]                    count = 1
->         j = 1   1 - 0 + 1 = 2            [5] [10,5]              count = 3
->         j = 2   2 - 1 + 1 = 2            [2] [5,2]               count = 5
->         j = 3   3 - 1 + 1 = 3            [6] [2,6] [5,2,6]       count = 8      (prod 10 * 6 = 60)
->     j++;                                 ginne ke BAAD aage
->
->
-> STEP 5: return count;
+> return count;
 > ```
 
 > [!NOTE]
@@ -1767,43 +1719,25 @@ Kyun:   ek hi window [5], sum 5.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (nums copy pe likh, phir har STEP ke neeche wala i, j chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** (window ka size pakka hai)
 >
 > ```
-> index :  0  1  2  3  4  5                k = 3
-> nums  :  2  1  5  1  3  2                9  ->  [5, 1, 3]   (baaki jod 8, 7, 6)
+> nums = 2 1 5 1 3 2,  k = 3         jawab 9
 >
+> int sum = 0,  i = 0,  j = 0
+> int maxSum = INT_MIN;              <- YAHAN FISLA THA (0 rakha, sab minus ho to galat)
 >
-> STEP 1: shuru
->
->     sum = 0
->     maxSum = INT_MIN                     <- YAHAN FISLA THA (0 likha: sab minus ho to 0 galat)
->     i = 0,  j = 0
->
->
-> STEP 2: j aage, jab tak j < nums.size().  Pehle ANDAR lo
->
+> while (j < nums.size())
 >     sum += nums[j];
->         j = 0, 1        sum 2, 3         window abhi chhoti
->         j = 2 (5)       sum 8            window poori
 >
+>     if (j - i + 1 >= k)            while nahi, if: ek juda to ek hi nikla
+>         maxSum = max(maxSum, sum); <- YAHAN FISLA THA (order galat, pehle likho phir nikaalo)
+>         sum -= nums[i];
+>         i++;
 >
-> STEP 3: if (j - i + 1 >= k)              window POORI (size k)
->                                          if kyun, while nahi: size FIX, ek juda, ek nikla
+>     j++;
 >
->     maxSum = max(maxSum, sum);           PEHLE likho     <- YAHAN FISLA THA (order galat, 8 aaya)
->     sum -= nums[i];                      PHIR left nikaalo
->     i++;
->
->         j = 2   [2,1,5]   sum 8   maxSum 8         2 nikla, sum 6     i = 1
->         j = 3   [1,5,1]   sum 7   maxSum 8 hi      1 nikla, sum 6     i = 2
->         j = 4   [5,1,3]   sum 9   maxSum 9         5 nikla, sum 4     i = 3
->         j = 5   [1,3,2]   sum 6   maxSum 9 hi      1 nikla, sum 5     i = 4
->
->     j++;                                 if ke BAHAR, har baar
->
->
-> STEP 4: return maxSum;                   <- YAHAN FISLA THA (likhna bhool gaya, crash)
+> return maxSum;                     <- YAHAN FISLA THA (ye line bhool gaya, crash)
 > ```
 
 > [!NOTE]
@@ -1839,9 +1773,9 @@ int maxSumK(vector<int> &nums, int k) {
 > ```
 > sawaal       dono edges se kul k card lo, sum sabse bada
 > kyun wahi    edges se k uthaye  =  beech ki (n - k) wali subarray CHHOD di, wo lagaatar, size FIX
-> badla 1      window k ki nahi, n - k ki
-> badla 2      maxSum = INT_MIN, max   ki jagah   minSum = INT_MAX, min      (naam minSumK)
-> badla 3      jawab = Total - minSum
+> bas          window k ki nahi, n - k ki
+>              maxSum = INT_MIN, max   ki jagah   minSum = INT_MAX, min      (naam minSumK)
+>              jawab = Total - minSum
 > ```
 >
 > FIND ALL ANAGRAMS (LC-438) aur PERMUTATION IN STRING (LC-567) me bhi yahi IF, bas sum ki jagah map.
@@ -1995,41 +1929,21 @@ upar MAX SUM OF K ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala MAX SUM OF K hi copy kar (naam minSumK, max ki jagah MIN), uske upar ulti soch
+> **▸ COPY + TEMPLATE** = upar wala MAX SUM OF K hi copy kar, bas max ki jagah min (INT_MAX se shuru), naam minSumK
 >
 > ```
-> index :  0  1  2  3  4  5  6             k = 3, edges se kul 3 card
-> card  :  1  2  3  4  5  6  1             12  ->  peeche se 5 + 6 + 1
+> card = 1 2 3 4 5 6 1,  k = 3       jawab 12
 >
-> ulti soch (liye [ ], aur BACHE):
->     shuru 3              [1 2 3] 4 5 6 1      liye 6    bache: 4 5 6 1
->     shuru 2 + aakhri 1   [1 2] 3 4 5 6 [1]    liye 4    bache: 3 4 5 6
->                                          bache hamesha 7 - 3 = 4 card, BEECH me, lagaatar
+> dono kinaaron se 3 uthaye, to beech me 7 - 3 = 4 lagaatar bache
+> bache sabse KAM = uthaye sabse ZYADA
 >
+> Total = saare card ka jod
+> if (nums.size() - k == 0) return Total;
 >
-> minSumK(nums, k)                         (yahan k me 4 aayega)
+> int minSum = minSumK(nums, nums.size() - k);
+>                                    <- YAHAN FISLA THA (n - 2k liya, kinaaron se KUL k hain, har taraf k nahi)
 >
->     minSum = INT_MAX;                    INT_MAX kyun: pehla sum bhi chhota lage
->     minSum = min(minSum, sum);
->         j = 3   i = 0   [1,2,3,4]   sum 10   minSum 10
->         j = 4   i = 1   [2,3,4,5]   sum 14   minSum 10 hi
->         j = 5   i = 2   [3,4,5,6]   sum 18   minSum 10 hi
->         j = 6   i = 3   [4,5,6,1]   sum 16   minSum 10 hi
->
->
-> maxScore(nums, k)
->
-> STEP 1: poore nums ka jod                Total = 22
->
-> STEP 2: nums.size() - k == 0  ->  return Total;
->                                          saare card uthaye, beech me kuch bacha hi nahi
->
-> STEP 3: minSum = minSumK(nums, nums.size() - k);
->         minSumK(nums, 4) = 10            n - k kyun: edges se KUL k, beech me n - k bache
->                                          n - 2k nahi     <- YAHAN FISLA THA
->
-> STEP 4: return Total - minSum;
->         22 - 10 = 12                     bache sabse KAM = liye sabse ZYADA
+> return Total - minSum;
 > ```
 >
 > - (Arpan, 24-Aug): "mast question, L-k pakda. Main baar-baar L-2k kar raha tha, hahaha. Ab DSA se wo dar khatam, ab pyaar."
