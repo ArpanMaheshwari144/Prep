@@ -33,10 +33,31 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+void solve(vector<int> &candidates, int target, vector<vector<int>> &ans, int index, vector<int> &temp)
+{
+    if (target < 0)
+        return;
+
+    if (target == 0)
+    {
+        ans.push_back(temp);
+        return;
+    }
+
+    for (int i = index; i < candidates.size(); i++)
+    {
+        temp.push_back(candidates[i]);
+        solve(candidates, target - candidates[i], ans, i, temp);
+        temp.pop_back();
+    }
+}
+
 vector<vector<int>> combinationSum(vector<int> &candidates, int target)
 {
-    // yahan likh
-    return {};
+    vector<vector<int>> ans;
+    vector<int> temp;
+    solve(candidates, target, ans, 0, temp);
+    return ans;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
