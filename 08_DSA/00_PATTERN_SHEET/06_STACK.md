@@ -2964,8 +2964,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 > har asteroid pe loop, i = 0 se
 >
 >     if (asteroids[i] > 0)                             PLUS aaya
->         st.push(asteroids[i]);
->             3, 5                    dono right ja rahe, takkar nahi
+>         st.push(asteroids[i]);                    3, 5: dono right ja rahe, takkar nahi
 >
 >
 >     else                                              MINUS aaya, teen line, ISI order me
@@ -2975,17 +2974,15 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 >                                                                                > 0 kyun: top -2, aaya -1, dono left, takkar nahi
 >
 >
->         if (!st.empty() && st.top() == abs(asteroids[i]))
->             st.pop();
->             top 8, aaya -8          barabar, dono phate.  isliye -8 push nahi
+>         if (!st.empty() && st.top() == abs(asteroids[i]))                      top 8, aaya -8: barabar, dono phate
+>             st.pop();                                                          isliye -8 push nahi
 >
 >
->         else if (st.empty() || st.top() < 0)
->             st.push(asteroids[i]);
->             aaya -6, stack khaali   5 aur 3 phat chuke, saamne koi nahi, -6 bacha
+>         else if (st.empty() || st.top() < 0)                                   aaya -6, stack khaali: 5 aur 3 phat chuke
+>             st.push(asteroids[i]);                                             saamne koi nahi, -6 bacha
 >
 >
->         teeno nahi chale            top BADA plus hai, aaya hua khud phat gaya, kuch nahi karna
+>         teeno nahi chale                                                       top BADA plus hai, aaya hua khud phat gaya, kuch nahi karna
 >
 >
 > stack se ans me nikaalo             top pehle nikalta, isliye ULTA
