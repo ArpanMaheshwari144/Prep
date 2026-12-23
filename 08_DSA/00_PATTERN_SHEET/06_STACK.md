@@ -1408,10 +1408,10 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (heights copy pe likh, phir har line ke neeche wala index chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> heights :  2   1   5   6   2   3        (har number = ek bar ki height, har bar ki width 1)
+> heights = 2  1  5  6  2  3        jawab 10
 >
 > 6 |             #
 > 5 |         #   #
@@ -1422,49 +1422,27 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >   +-----------------------
 >     0   1   2   3   4   5
 >
-> sabse bada rectangle = 10 (index 2, 3 pe height 5 x 2 bar).
+> index 2 (height 5) pe khade ho, uski height ki line dono taraf kheench:
+>     left  me index 1 (height 1) chhota, wahin ruki
+>     right me index 4 (height 2) chhota, wahin ruki
+>     beech me index 2 aur 3, yaani 5 x 2 = 10
 >
-> 5 wale bar, index 2, pe khada ho, uski height ki line dono taraf kheench:
-> left  me chala :  index 1 (height 1) chhota          -> line yahin ruki
-> right me chala :  index 3 (6) bada, line chalti rahi
->                   index 4 (2) chhota                  -> line yahin ruki
-> beech me       :  index 2, 3                          -> 5 x 2 = 10
+> ns = upar wala NEXT SMALLER, bas number ki jagah INDEX, aur chhota na mile to n
+>                                    <- YAHAN FISLA THA (-1 rakha tha)
+> ps = upar wala PREVIOUS SMALLER, bas number ki jagah INDEX, chhota na mile to -1 hi
 >
+>         ns = [1, 6, 4, 4, 6, 6]
+>         ps = [-1, -1, 1, 2, 1, 4]
 >
-> ns = nextSmaller(heights)       right me pehla chhota bar, uska INDEX
-> ps = prevSmaller(heights)       left me pehla chhota bar, uska INDEX
+> int ans = INT_MIN;
 >
->     upar wale NEXT SMALLER aur PREVIOUS SMALLER copy kar, bas do jagah badla:
+> for (int i = 0; i < n; i++)
+>     int width = ns[i] - ps[i] - 1;         <- YAHAN FISLA THA (ek -1 aur laga diya)
+>     ans = max(ans, heights[i] * width);
+>         i = 2: 4 - 1 - 1 = 2,  5 * 2 = 10
+>         - 1 isliye ki dono deewar khud andar nahi
 >
->     ans[tp] = i;                i kyun, heights[i] nahi: width INDEX se banti
->         5 wala bar (index 2)        ns[2] = 4,  ps[2] = 1       wahi jahan line ruki thi
->
->     ns me ans(n, n)             n kyun, -1 nahi: right me koi chhota nahi to deewar
->                                 aakhri ke BAAD     <- YAHAN FISLA THA (-1 rakha)
->         index 1 (height 1)          right me koi chhota nahi, ns[1] = 6
->
->     ps me ans(n, -1)            -1 kyun: left me koi chhota nahi to deewar index 0 se PEHLE
->
->     baaki wahi:
->     while (!st.empty() && heights[st.top()] > heights[i])       <- YAHAN FISLA THA (shart ulti)
->         > kyun, >= nahi: barabar bar rokta nahi     <- YAHAN FISLA THA (>= likha)
->     ps ka loop ULTA, n - 1 -> 0                     <- YAHAN FISLA THA (0 -> n - 1)
->
->     ns = [1, 6, 4, 4, 6, 6]
->     ps = [-1, -1, 1, 2, 1, 4]
->
->
-> ans = INT_MIN,  har i pe        har bar pe khade ho: wahi is rectangle ki height
->
->     width = ns[i] - ps[i] - 1;          - 1 kyun: dono deewar khud andar nahi
->                                         <- YAHAN FISLA THA (ek - 1 aur laga diya)
->     ans   = max(ans, heights[i] * width);
->
->         i = 2 (5)      4 - 1 - 1    = 2      5 * 2 = 10    <- jeeta
->         i = 1 (1)      6 - (-1) - 1 = 6      1 * 6 = 6     koi chhota nahi, poori width
->
->
-> return ans;                     10
+> return ans;
 > ```
 >
 > - **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki height maano -> left-right tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
@@ -1653,8 +1631,8 @@ int largestRectangleArea(vector<int> &heights) {
 > Sum of Subarray Minimums (LC-907)
 > sawaal       har subarray ka minimum nikaalo, sabka sum
 > kyun wahi    har element pe khade ho ke wahi dekhna: main kahan tak sabse chhota hoon (ps, ns)
-> badla 1      nextSmaller me     >      ki jagah  >=            ([2, 2] do baar na gine)
-> badla 2      width, area, max   ki jagah  ginti:  l = i - ps[i],  r = ns[i] - i
+> bas          nextSmaller me     >      ki jagah  >=            ([2, 2] do baar na gine)
+>              width, area, max   ki jagah  ginti:  l = i - ps[i],  r = ns[i] - i
 >                                           sum = (sum + arr[i] * l * r) % M
 >
 > Maximal Rectangle (LC-85)
