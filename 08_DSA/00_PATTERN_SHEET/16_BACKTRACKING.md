@@ -131,6 +131,19 @@
 > int i = index sirf pehli baar chalta hai, loop shuru hote waqt.
 > ```
 >
+> **CALL 1 ke andar, for loop ka EK CHAKKAR:**
+> ```
+> for (int i = index; ...; i++)     index = 0,  i = 0
+>
+>     temp.push_back(1);            temp = [1]
+>     solve(1);                     andar gaye ... sab karke wapas aaye: index 0 mila, i bhi 0
+>     temp.pop_back();              temp = [ ]      i = 0 ka CHAKKAR POORA
+>
+> i++                               i = 1           agla chakkar
+>
+>     temp.push_back(2);            temp = [2]
+> ```
+>
 > **2. `temp` ko pop kyun, `index` ko kyun nahi?**
 > ```
 > int index             & nahi     har call ka naya         wapas aao, purana waisa hi
