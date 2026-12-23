@@ -127,6 +127,8 @@
 > wapas CALL 1 me       index abhi bhi 0      i = 0 se aage, i = 1      [2]
 >
 > index wahi purana mila, par loop 0 se dobara NAHI chalta: i jahan chhoda tha, uske aage se.
+> kyun (Arpan): pop_back hua = i = 0 wala EK CHAKKAR poora, isliye wahin se i++, ab i = 1.
+> int i = index sirf pehli baar chalta hai, loop shuru hote waqt.
 > ```
 >
 > **2. `temp` ko pop kyun, `index` ko kyun nahi?**
