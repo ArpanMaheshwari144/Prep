@@ -2439,51 +2439,41 @@ upar COURSE SCHEDULE ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala COURSE SCHEDULE hi copy kar, bas teen jagah badla
+> **▸ COPY + TEMPLATE** = upar wala COURSE SCHEDULE hi copy kar, bas queue ki jagah MIN-heap, taaki ready me se sabse chhota pehle nikle
 >
 > ```
-> n = 6, [5->2, 5->0, 4->0, 4->1, 2->3, 3->1]
+> n = 6        5 -> 2 -> 3 -> 1
+>              5 -> 0
+>              4 -> 0
+>              4 -> 1                jawab  4 5 0 2 3 1
 >
-> 5 ---> 2 ---> 3 ---> 1
-> 5 ---> 0
-> 4 ---> 0
-> 4 ---> 1                                       shuru me sirf 4, 5 pe koi shart nahi
->                                                ->  4 5 0 2 3 1
+> for (auto &it : deps)
+>     int u = it[0];
+>     int v = it[1];                 [a -> b] = a pehle. Course Schedule me ulta tha
+>     adj[u].push_back(v);
+>     indegree[v]++;
 >
+> priority_queue<int, vector<int>, greater<int>> pq;
+>                                    <- YAHAN FISLA THA (greater<int> nahi likha, bada pehle nikla)
+> indegree 0 wale pq me:  4, 5
 >
-> STEP 1: u = it[0];
->         v = it[1];                             [a -> b] = a pehle, phir b
->                                                (Course Schedule me ulta tha)
->         [5 -> 2]          u = 5, v = 2         teer 5 -> 2
+> vector<int> ans;                   <- YAHAN FISLA THA (ans(n, 0) likha, push_back se size 2n)
 >
->         indegree   0:2  1:2  2:1  3:1  4:0  5:0
+> while (!pq.empty())
+>     int node = pq.top();  pq.pop();        <- YAHAN FISLA THA (front() likha, heap me top())
+>     ans.push_back(node);
+>         4 nikla
 >
+>     for (auto &it : adj[node])
+>         indegree[it]--;
+>         if (indegree[it] == 0) pq.push(it);
+>             4 ke baad:  0 ko abhi 5 chahiye
+>                         1 ko abhi 3 chahiye      <- YAHAN FISLA THA (1 abhi ready nahi)
+>             5 nikla:    0 aur 2 ready, dono pq me
+>             0 pehle, kyunki chhota. Queue hoti to 2 pehle aa jaata
 >
-> STEP 2: queue ki jagah MIN-heap pq             sabse chhota upar
->
->         priority_queue<int, vector<int>, greater<int>> pq;      (C++ ka SYNTAX)
->                                                greater<int> kyun: priority_queue<int> max-heap hai
->                                                <- YAHAN FISLA THA
->         indegree 0 wale   4, 5                 heap {4, 5}
->
->         vector<int> ans;                       KHAALI se: ans(n, 0) + push_back = size 2n
->                                                <- YAHAN FISLA THA
->
->
-> STEP 3, 4: node = pq.top();                    heap me top(), front() nahi     <- YAHAN FISLA THA
->            pq.pop();
->            padosi ka indegree--, 0 hua to pq.push(it);
->
->         4 bana     0:1  1:1                    heap {5}
->                                                1 abhi nahi: 3 bana nahi     <- YAHAN FISLA THA
->         5 bana     2:0  0:0                    heap {0, 2}
->         0 bana                                 heap {2}
->                                                0 pehle kyun: chhota. queue hoti to 2 pehle nikalta,
->                                                4 5 2 0 3 1 (galat)
->
->
-> STEP 5: ans.size() == n   ->  return ans;      6 == 6, poora order
->         warna             ->  return {};       cycle tha
+> if (ans.size() == n) return ans;
+> return {};                         cycle tha
 > ```
 >
 > **Copy pe likh:** n = 4, edges = `[0->1]`. Queue rakhi to order 0 2 3 1 aata.
@@ -2681,59 +2671,39 @@ VISUAL (A-B graph):
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (DEEP COPY = har node ka NAYA node, aur naye ki padosi list me bhi NAYE node; purane pe koi teer nahi)
+> **▸ COPY + TEMPLATE** = PATH EXISTS ka BFS copy kar, bas `vis` ki jagah `mp`: purana node -> naya node
 >
 > ```
-> adjList [[2],[1]]   (node 1 ka padosi 2, node 2 ka padosi 1)
+> purana:   1 ----- 2
+> naya:     1'      2'               1' ki list me 2' ho, purana 2 nahi
 >
-> purana:   1 ------- 2
+> if (!node) return nullptr;
 >
-> naya:     1'        2'      <- yahan banenge, abhi khaali
+> unordered_map<Node *, Node *> mp;
+> Node *clone = new Node();
+> clone->val = node->val;
+> mp[node] = clone;                  <- YAHAN FISLA THA (chhoot gayi, neeche mp[curr] NULL, crash)
+> q.push(node);
+>     mp: 1 -> 1'
 >
-> 1' -- 2'  (1' ka padosi 2', 2' ka padosi 1')   ->  1' lautao
+> while (!q.empty())
+>     Node *curr = q.front();  q.pop();
+>         1 nikla
 >
+>     for (auto &it : curr->neighbors)
 >
-> STEP 1: shuru wale ka naya banao
+>         if (mp.find(it) == mp.end())       <- YAHAN FISLA THA (mp[it] se poochha, khaali entry ban gayi)
+>             Node *newClone = new Node();
+>             newClone->val = it->val;
+>             mp[it] = newClone;
+>             q.push(it);
+>                 padosi 2 mp me nahi: 2' banaya
 >
->     node NULL             ->  return nullptr;  khaali graph (Example 3)
+>         mp[curr]->neighbors.push_back(mp[it]);
+>             1' ki list me 2'
+>             ye if ke BAHAR: 2 niklega to 1 pehle se mp me hoga, par 2' ki list me 1' phir bhi jodna hai
 >
->     mp = purana node -> naya node              mp hi vis hai
->     q                                          queue me PURANE node
->
->     clone = new Node();
->     clone->val = node->val;
->         1'                val 1
->
->     mp[node] = clone;
->         mp: 1 -> 1'                            shuru wala bhi map me kyun: warna jodte waqt
->                                                mp[curr] NULL, crash     <- YAHAN FISLA THA
->
->     q.push(node);
->         queue [1]
->
->
-> STEP 2: jab tak q khaali nahi
->
->     curr nikaalo (front, pop), curr->neighbors ke har padosi it pe loop
->
->     (a) BANAO:   it mp me nahi   ->  newClone = new Node();
->                                      newClone->val = it->val;
->                                      mp[it] = newClone;
->                                      q.push(it);
->         pop 1             padosi 2 mp me nahi  2' bana, mp: 2 -> 2', queue [2]
->         pop 2             padosi 1 mp me HAI   naya nahi, push nahi (warna cycle me kabhi na rukta)
->                                                find se poochho: mp[it] khaali entry bana deta
->                                                <- YAHAN FISLA THA
->
->     (b) JODO:    mp[curr]->neighbors.push_back(mp[it]);
->         pop 1             1' ki list me 2'
->         pop 2             2' ki list me 1'     if ke BAHAR, har baar: naya pehle se ho tab bhi jodo
->
->
-> STEP 3: return mp[node];                       1'
->
-> C++ ka SYNTAX:  unordered_map<Node *, Node *> mp;
->                 mp.find(it) == mp.end()        (= mp me nahi)
+> return mp[node];
 > ```
 >
 > Copy pe likh: 1-2, 2-3, 3-4, 4-1 (chaukor). 1 se shuru, har pop pe map me kya juda?
@@ -2921,59 +2891,51 @@ ans = dist [0,3,1,4]
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = Dijkstra, tera hi code (graph copy pe likh, phir har STEP ke neeche wala node chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> n = 4, src = 0                                 edge pe number = weight
->                                                kam edge wala raasta zaroori nahi sasta ho
->        4
->   0 ------- 1
->   |       / |
->  1|    2/   |1                                 node 1: 0 -> 2 -> 1 = 3 (seedha 4 se sasta)
->   |   /     |                                  node 3: 0 -> 2 -> 1 -> 3 = 4
->   2 ------- 3
->        5                                       ->  [0, 3, 1, 4]
+>      4
+> 0 ------- 1
+> |       / |
+> |1   2/   |1
+> |   /     |
+> 2 ------- 3
+>      5               src = 0        jawab [0, 3, 1, 4]
 >
+> for (auto &it : edges)  { u = it[0], v = it[1], w = it[2] }
+>     adj[u].push_back({v, w});
+>     adj[v].push_back({u, w});      <- YAHAN FISLA THA (ye line bhool gaya)
 >
-> STEP 1: adj banao                              adj[node] me {padosi, edge ka weight}
+> pq = MIN-heap {dist, node}         <- YAHAN FISLA THA ({node, dist} likha, heap node number se khula)
+> vector<int> dist(n, 1e9);          <- YAHAN FISLA THA (0 se bhara, koi raasta sasta hi nahi laga)
+> dist[src] = 0;
+> pq.push({0, src});
 >
->     edges pe loop         ->  u = it[0],  v = it[1],  w = it[2]
->                               adj[u].push_back({v, w});
->                               adj[v].push_back({u, w});
->         1-2 (2)           adj[1] me {2, 2},  adj[2] me {1, 2}
->                                                dono taraf kyun: warna 0 -> 2 -> 1 banta hi nahi
->                                                <- YAHAN FISLA THA (adj[v] bhool gaya)
+> while (!pq.empty())
+>     wt, node = pq.top();  pq.pop();
+>         {0, 0} nikla
 >
+>     if (wt > dist[node]) continue;         <- YAHAN FISLA THA (>= likha, src khud skip ho gaya)
+>         0 > 0 nahi, aage
 >
-> STEP 2: pq = MIN-heap {dist, node}
+>     for (auto &it : adj[node])             it.first = padosi, it.second = edge ka weight
+>         if (wt + it.second < dist[it.first])
+>             dist[it.first] = wt + it.second;
+>             pq.push({wt + it.second, it.first});
+>                 0 se:  dist[1] = 4, dist[2] = 1
+>                 2 nikla (sabse sasta):  1 tak 1 + 2 = 3 < 4, dist[1] = 3
+>                 ab pq me 1 do baar hai, {3, 1} aur {4, 1}
+>                 {4, 1} nikla to 4 > 3, upar wala continue use chhod dega
 >
->     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
->                                                (C++ ka SYNTAX)
->                                                dist PEHLE kyun: heap pehle number se kholta,
->                                                sabse sasta upar     <- YAHAN FISLA THA
+> return dist;
 >
->     dist = n saare 1e9                         dist = abhi tak ka sabse sasta
->                                                1e9 kyun: pehla mila raasta hamesha sasta lage
->                                                <- YAHAN FISLA THA (0 se bhara)
->     dist[src] = 0;
->     pq.push({0, src});
->         {0, 0}                                 0 pe khade ho, kharcha 0
+> C++ ka SYNTAX:
+> priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+> ```
 >
+> <details><summary>Poora dry run (khol)</summary>
 >
-> STEP 3: jab tak pq khaali nahi
->
->     wt, node nikaalo (top, pop)
->
->     wt > dist[node]       ->  continue;
->         {0, 0} nikla      0 > 0 ? nahi         aage chalo
->                                                >= nahi kyun: src hi chhoot jaata
->                                                <- YAHAN FISLA THA
->         {4, 1} nikla      4 > 3 ? haan         purana, mehenga parcha, chhodo
->
->     node ke har padosi it pe loop              it.first = padosi, it.second = edge ka weight
->
->     wt + it.second < dist[it.first]   ->  dist[it.first] = wt + it.second;
->                                           pq.push({wt + it.second, it.first});
+> ```
 >         {0, 0} nikla      padosi 1:  0 + 4 = 4 < 1e9      dist[1] = 4,  {4, 1} andar
 >                           padosi 2:  0 + 1 = 1 < 1e9      dist[2] = 1,  {1, 2} andar
 >         {1, 2} nikla      padosi 0:  1 + 1 = 2 < 0 ?      nahi, chhodo
@@ -2984,10 +2946,9 @@ ans = dist [0,3,1,4]
 >         {4, 1} nikla      purana, chhoda
 >         {4, 3} nikla      kisi ko sasta nahi kiya
 >         {6, 3} nikla      6 > 4, purana, chhoda
->
->
-> STEP 4: return dist;                           [0, 3, 1, 4]
 > ```
+>
+> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -3205,58 +3166,39 @@ upar DIJKSTRA ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi copy kar, heap ki jagah QUEUE, saath me STOPS
+> **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi copy kar, bas heap ki jagah QUEUE aur saath me stops
 >
 > ```
-> n = 4, src = 0, dst = 3, k = 1
+> 0 -> 1 = 100
+> 1 -> 2 = 100
+> 2 -> 0 = 100
+> 1 -> 3 = 600
+> 2 -> 3 = 200          src = 0, dst = 3, k = 1        jawab 700
 >
->   0 --100--> 1 --600--> 3
->   ^          |          ^
->  100        100        200
->   |          v          |
->   +--------- 2 ---------+
+> for (auto &it : flights)
+>     adj[it[0]].push_back({it[1], it[2]});          ek hi taraf, flight wapas nahi aati
 >
-> 0 -> 1 -> 2 -> 3 = 400 sasta, par beech me 2 stop (1, 2) > k
-> 0 -> 1 -> 3 = 700, beech me 1 stop   ->  700
+> queue {stops, {node, distance}}
+> q.push({0, {src, 0}});
+>     heap kyun nahi: stops ek-ek karke hi badhte, queue me apne aap order me
 >
+> vector<int> dist(n, 1e9);          <- YAHAN FISLA THA (dist hi bhool gaya)
+> dist[src] = 0;
 >
-> STEP 1: adj[it[0]].push_back({it[1], it[2]});
->         0->1 (100)        adj[0] me {1, 100}   EK hi taraf: flight 0 se 1 jaati, 1 se 0 nahi
+> while (!q.empty())
+>     stops, node, distance = q.front();  q.pop();
 >
+>     if (stops > k) continue;       Dijkstra ki "wt > dist[node]" wali line ki jagah
 >
-> STEP 2: q = queue {stops, {node, distance}}    Dijkstra me MIN-heap tha
->         q.push({0, {src, 0}});                 heap kyun nahi: har entry stops + 1 se aati,
->                                                queue apne aap stops ke order me
+>     for (auto &it : adj[node])     v = it.first, adjEdgeDistance = it.second
+>         if (distance + adjEdgeDistance < dist[v] && stops <= k)
+>             dist[v] = distance + adjEdgeDistance;
+>             q.push({stops + 1, {v, distance + adjEdgeDistance}});
+>                 0 se 1:  100, stops 1
+>                 1 se 2:  200, stops 2          1 se 3:  700, stops 2
+>                 2 nikla: stops 2 > 1, ruk gaya. 400 wala raasta do stop ka tha
 >
->         dist = n saare 1e9,  dist[src] = 0;    Dijkstra wala hi     <- YAHAN FISLA THA (bhool gaya)
->         dist              [0, 1e9, 1e9, 1e9]
->
->
-> STEP 3: jab tak q khaali nahi
->
->     0 nikla to 0->1 = 100 se {1, 1, 100} queue me gaya. Ab wo nikla:
->
->     nikla             stops > k ?      padosi             ({stops, node, distance})
->     {1, 1, 100}       1 > 1 nahi       1->2 = 200, dist[2] = 200, daala {2, 2, 200}
->                                        1->3 = 700, dist[3] = 700, daala {2, 3, 700}
->     {2, 2, 200}       2 > 1 haan       yahin ruka, 2->3 = 400 wala raasta nahi banta
->
->     stops, node, distance nikaalo              distance = queue wali, IS raaste ki
->
->     stops > k             ->  continue;        Dijkstra ki "wt > dist[node]" wali line ki jagah
->
->     har padosi v, edge ka weight adjEdgeDistance
->
->     distance + adjEdgeDistance < dist[v]   ->  dist[v] = distance + adjEdgeDistance;
->                                                q.push({stops + 1, {v, distance + adjEdgeDistance}});
->                                                distance kyun, dist[node] nahi: dist[node] zyada
->                                                stop wale raaste ka ho sakta
->                                                (CODE me && stops <= k bhi hai: upar continue
->                                                ho chuka, isliye wo hamesha sach)
->
->
-> STEP 4: return dist[dst] == 1e9 ? -1 : dist[dst];
->         dist[3] = 700                          1e9 hi raha = raasta nahi mila, -1
+> return dist[dst] == 1e9 ? -1 : dist[dst];
 >
 > C++ ka SYNTAX:  vector<pair<int, int>> adj[n];
 >                 queue<pair<int, pair<int, int>>> q;
