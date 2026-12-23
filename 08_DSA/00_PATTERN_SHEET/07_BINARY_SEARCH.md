@@ -2074,60 +2074,27 @@ upar KOKO ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala KOKO hi copy kar, bas do jagah badla: range, aur solve me din gino
+> **▸ COPY + TEMPLATE** = upar wala KOKO hi copy kar, bas low / high aur solve alag
 >
 > ```
-> index:  0  1  2  3  4  5
-> wazan:  3  2  2  4  1  4         D = 3 din, packet isi order me jaayenge          jawab 6
+> wazan = 3 2 2 4 1 4,  D = 3 din               jawab 6
 >
+> low  = sabse bhaari packet = 4     <- YAHAN FISLA THA (0 / 1 rakha, bhaari packet chadhega hi nahi)
+> high = saare packet ka jod = 16    ek hi din me sab
+>     accumulate(begin(weights), end(weights), 0)
 >
-> solve(mid) = is capacity pe D din me ho gaya?  (bool)        (capacity 6 pe chala)
+> solve(weights, D, mid):            is capacity pe D din me ho gaya?
 >
->     index     :  0   1   2   3   4   5
->     w         :  3   2   2   4   1   4        w = aaj ka packet
->     sum + w   :  3   5   7   6   7   5
->     days      :  1   1   2   2   3   3
->     sum       :  3   5   2   6   1   5
->                          |       |
->                          |       6 + 1 = 7 > 6      phir nahi samaaya, days = 3, sum = 0
->                          5 + 2 = 7 > 6      aaj nahi samaaya, days = 2, sum = 0
->                          sum = 0 + 2 = 2    wahi packet naye din pe chadha
+> int days = 1,  sum = 0             <- YAHAN FISLA THA (days 0 se, aakhri din chhoot gaya)
 >
->     days = 1,  sum = 0          1 kyun: 0 se gine to aakhri din chhoot jaata     <- YAHAN FISLA THA
+> for (auto &w : weights)
+>     if (sum + w > mid)
+>         days++;
+>         sum = 0;
+>             capacity 6: 3 + 2 = 5, phir 5 + 2 = 7 > 6, naya din
+>     sum += w;                      if ke BAHAR, wahi packet naye din pe chadha
 >
->     saare weights pe loop
->         sum + w > mid    ->  days++,  sum = 0
->         sum += w;                               har baar, if ke BAHAR
->
->     return days <= D;           3 <= 3 haan, true
->
->
-> low  = 4          max(weights). Sabse bhaari packet akela to chadhe
->                   0 / 1 NAHI     <- YAHAN FISLA THA
-> high = 16         sum(weights). Ek hi din me sab le jaao, isse badi ship bekaar
-> ans  = -1
->
->     C++ ka SYNTAX:
->     int low = *max_element(begin(weights), end(weights));
->     int high = accumulate(begin(weights), end(weights), 0);
->
-> jab tak low <= high,  mid = low + (high - low) / 2          Koko wala hi
->
->     capacity (mid)   din                               3 me hona hai
->     10               [3, 2, 2] [4, 1, 4]         2     ho gaya, likh lo. 11 .. 16 bhi chalengi,
->                                                        CHHOTI ship try karo     ans = 10, high = 9
->     6                [3, 2] [2, 4] [1, 4]        3     ho gaya, likh lo. 7 .. 9 bhi chalengi,
->                                                        aur chhoti try karo      ans = 6, high = 5
->     4                [3] [2, 2] [4] [1] [4]      5     nahi hua, ship chhoti pad gayi,
->                                                        BADI chahiye             low = 5
->     5                [3, 2] [2] [4, 1] [4]       4     nahi hua, ab bhi chhoti  low = 6
->
->     low 6 > high 5, ruko
->
->     solve(mid) true       ->  ans = mid,  high = mid - 1
->     warna                 ->  low = mid + 1
->
-> return ans;                   6
+> return days <= D;
 > ```
 >
 > <details><summary>Arpan ka nikala: range (grill 11-Dec)</summary>
@@ -2268,53 +2235,26 @@ upar SHIP ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala SHIP hi copy kar (din ki jagah TUKDE, capacity ki jagah HAD), bas solve ka loop badla
+> **▸ COPY + TEMPLATE** = upar wala SHIP hi copy kar, din = tukde, capacity = had
 >
 > ```
-> index:  0  1  2   3  4
-> nums :  7  2  5  10  8           k = 2          jawab 18
+> nums = 7 2 5 10 8,  k = 2          jawab 18
 >
+> low  = sabse bada number = 10      <- YAHAN FISLA THA (sabse chhota rakha)
+> high = saare ka jod = 32
 >
-> solve(mid) = is had me k tukde ban gaye?  (bool)        (had 15 pe chala)
+> solve(nums, k, mid):
 >
->     nums[i]   :  7   2   5   10   8
->     jod ke    :  7   9   14  24   18
->     count     :  1   1   1   2    3
->     sum       :  7   9   14  10   8
->                              |    |
->                              |    10 + 8 = 18 > 15      phir tooti, count = 3, sum = 8
->                              14 + 10 = 24 > 15      had tooti, count = 2, sum = 10
->                              0 NAHI: todne wala naye tukde ka pehla     <- YAHAN FISLA THA
+> int sum = 0,  count = 1            <- YAHAN FISLA THA (count 0 se, aakhri tukda chhoot gaya)
 >
->     sum = 0,  count = 1             1 kyun: aakhri tukda chhoot jaata     <- YAHAN FISLA THA (0 se)
+> for (int i = 0; i < nums.size(); i++)
+>     sum += nums[i];
+>     if (sum > mid)
+>         count++;
+>         sum = nums[i];             <- YAHAN FISLA THA (0 rakha, todne wala naye tukde ka pehla hai)
+>             had 15: 7 + 2 + 5 = 14, 14 + 10 = 24 > 15, naya tukda 10 se shuru
 >
->     poore nums pe loop
->         sum += nums[i];             PEHLE jodo (Ship me ye baad me tha)
->         sum > mid    ->  count++,  sum = nums[i]
->
->     return count <= k;              3 <= 2 nahi, false
->
->
-> low  = 10         max(nums). Sabse bada number akela ek tukda
->                   sabse chhota (2) NAHI     <- YAHAN FISLA THA
-> high = 32         sum(nums). k = 1, poora array ek hi tukda
-> ans  = -1
->
-> jab tak low <= high,  mid = low + (high - low) / 2          Ship wala hi
->
->     had (mid)   tukde                          2 me hona hai
->     21          [7, 2, 5] [10, 8]        2     ho gaya, likh lo. 22 .. 32 bhi chalenge,
->                                                CHHOTI had try karo            ans = 21, high = 20
->     15          [7, 2, 5] [10] [8]       3     nahi hua. Had chhoti hai isliye tukde zyada,
->                                                BADI had chahiye               low = 16
->
->     aise hi aage:  18 pe ho gaya (ans = 18),  16 aur 17 pe nahi hua
->     low 18 > high 17, ruko
->
->     solve(mid) true       ->  ans = mid,  high = mid - 1
->     warna                 ->  low = mid + 1
->
-> return ans;                   18
+> return count <= k;
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
@@ -2448,64 +2388,35 @@ upar KOKO ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala KOKO hi copy kar, bas teen jagah badla: pehle sort, HAAN pe ULTA, solve me gaay
+> **▸ COPY + TEMPLATE** = upar wala KOKO hi copy kar, bas ab sabse BADI chahiye, isliye haan pe ulta
 >
 > ```
-> line pe:  1   2   4   8   9      k = 3 gaay        jawab 3
+> stalls = 1 2 4 8 9,  k = 3 gaay    jawab 3
 >
->
-> solve(mid) = is distance pe k gaay baith gayi?     (bool, array ka naam nums)
->
->     distance 3 pe chala:
->         nums[i]    :  1   2   4   8   9
->         lastPos se :  -   1   3   4
->         count      :  1   1   2   3
->                           |   |   |
->                           |   |   8 - 4 = 4    haan, count = 3 == k, return true
->                           |   4 - 1 = 3    haan, count = 2, lastPos = 4
->                           |                >= kyun: theek 3 bhi chalega
->                           2 - 1 = 1    nahi
->
->     distance 5 pe chala:
->         nums[i]    :  1   2   4   8   9
->         lastPos se :  -   1   3   7   1
->         count      :  1   1   1   2   2
->                                   |   |
->                                   |   9 - 8 = 1    nahi. Stall khatam, gaay 2 hi, return false
->                                   8 - 1 = 7    haan, count = 2, lastPos = 8
->
->     lastPos = nums[0],  count = 1       pehli gaay pehle stall (1) pe baith chuki
->
->     i = 1 se loop
->         nums[i] - lastPos >= mid    ->  count++;
->                                         count == k  ->  return true;
->                                         lastPos = nums[i];
->
->     loop khatam                     ->  return false;
->
->
-> sort(begin(stalls), end(stalls));          SABSE PEHLE: jagahein ulti-seedhi aati hain
+> sort(begin(stalls), end(stalls));  sabse pehle
 >
 > low  = 1
-> high = 9          max(stalls). Distance aakhri stall ke number se zyada nahi ho sakti
-> ans  = -1
+> high = aakhri stall = 9
 >
-> jab tak low <= high,  mid = low + (high - low) / 2       mid = distance, stall ka index nahi
+> if (solve(stalls, k, mid))
+>     ans = mid;
+>     low = mid + 1;                 KOKO me high = mid - 1 tha
+> else
+>     high = mid - 1;
 >
->     distance (mid)   gaay baithi   3 chahiye
->     5                2             nahi baithi, distance zyada maang li. 6 .. 9 pe to aur
->                                    nahi baithengi, CHHOTI distance              high = 4
->     2                3             baith gayi, likh lo. Sabse BADI distance chahiye,
->                                    aur bada try                                 ans = 2, low = 3
->     3                3             baith gayi, likh lo, isse bada bhi try       ans = 3, low = 4
->     4                2             nahi baithi, chhoti distance chahiye         high = 3
 >
->     low 4 > high 3, ruko
+> solve(nums, k, mid):               mid = do gaay ke beech kam se kam itni distance
 >
->     solve(mid) true       ->  ans = mid,  low = mid + 1       ULTA: Koko me high = mid - 1 tha
->     warna                 ->  high = mid - 1
+> int lastPos = nums[0],  count = 1  pehli gaay pehle stall pe
 >
-> return ans;                   3
+> for (int i = 1; i < nums.size(); i++)
+>     if (nums[i] - lastPos >= mid)
+>         count++;
+>         if (count == k) return true;
+>         lastPos = nums[i];
+>             distance 3: 1 pe baithi, 4 pe (4 - 1 = 3), 8 pe (8 - 4 = 4), teeno baith gayi
+>
+> return false;
 > ```
 >
 > <details><summary>TERA REDO WALA EXAMPLE, poori table (dry run ke baad khol)</summary>
@@ -3216,53 +3127,32 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (index copy pe likh, phir har line ke neeche wala mid chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> index:  0  1  2  3  4  5  6  7  8
-> nums :  1  1  2  3  3  4  4  8  8          jawab 2
+> index = 0 1 2 3 4 5 6 7 8
+> nums  = 1 1 2 3 3 4 4 8 8          jawab 2
 >
-> jodi 1, 1   index (0, 1)   even, odd
-> akela 2     index 2
-> jodi 3, 3   index (3, 4)   odd, even          <- shakal badal gayi
+> akele se PEHLE jodi  (even, odd):   1 1 index 0, 1
+> akele ke BAAD jodi   (odd, even):   3 3 index 3, 4
 >
+> if (nums.size() == 1) return nums[0];          <- YAHAN FISLA THA (check nahi kiya)
 >
-> nums.size() == 1    ->  return nums[0];
->                         [1] me milaane ko koi hai hi nahi     <- YAHAN FISLA THA
+> while (low <= high)
 >
-> low = 0,  high = n - 1                0 aur 8
+>     if (mid == 0) return nums[mid];            <- YAHAN FISLA THA (nahi dekha, mid - 1 = -1)
 >
+>     if (mid % 2 == 0)
+>         if (nums[mid] == nums[mid - 1])  high = mid - 1;
+>         else                             low = mid + 1;
+>             mid 4: 3 aur peeche bhi 3, jodi (3, 4) = odd, even. Akela peeche hai
 >
-> jab tak low <= high,  mid = low + (high - low) / 2
-> mid ko PEECHE wale se milao: nums[mid] aur nums[mid - 1]
+>     else
+>         if (nums[mid] != nums[mid - 1])  high = mid - 1;
+>         else                             low = mid + 1;
+>             mid 1: 1 aur peeche bhi 1, jodi (0, 1) = even, odd. Akela aage hai
 >
->     mid == 0                ->  return nums[mid];
->                                 mid - 1 = -1, array ke BAHAR. Left me koi nahi, yahi akela
->                                 is example me mid 0 aata hi nahi      <- YAHAN FISLA THA
->
->     mid % 2 == 0   (mid EVEN, jodidaar AAGE hona chahiye)
->
->         peeche wala SAME    ->  high = mid - 1;
->             mid 4 (3)           3 aur 3 same, jodi (3, 4) = odd, even
->                                 jodi toot chuki, akela PEECHE                 high = 4 - 1 = 3
->
->         warna (alag)        ->  low = mid + 1;
->             mid 2 (2)           2 aur 1 alag, yahan tak jodi theek
->                                 AAGE dekho                                    low = 2 + 1 = 3
->
->     warna          (mid ODD, jodidaar PEECHE hona chahiye)
->
->         peeche wala ALAG    ->  high = mid - 1;
->             mid 3 (3)           3 aur 2 alag, peeche hona tha, nahi mila
->                                 jodi toot chuki, akela PEECHE                 high = 3 - 1 = 2
->
->         warna (same)        ->  low = mid + 1;
->             mid 1 (1)           1 aur 1 same, jodi (0, 1) = even, odd, theek
->                                 akela AAGE hai                                low = 1 + 1 = 2
->
->
-> return nums[high];             nums[2] = 2
->                                low NAHI: low 3, akele ke aage nikla   <- YAHAN FISLA THA
+> return nums[high];                 <- YAHAN FISLA THA (nums[low] likha, low ek aage nikal jaata)
 > ```
 >
 > - **(Arpan, 18-Jul)** "single element ka ek index missing hai, wahan ek odd ghatna hai."
