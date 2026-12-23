@@ -3566,97 +3566,54 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (pehle mila ke LINE bana, phir har line ke neeche wale number chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> nums1 = {2, 4, 9}      m = 3              (code ka A)
-> nums2 = {8, 10, 12}    n = 3              (code ka B)
+> A = 2 4 9,   B = 8 10 12           jawab 8.5
+> m = A ki length, n = B ki length
 >
-> mila ke likh:    2   4   8  |  9   10   12
->                  ----------   ------------
->                      3      |      3
+> mila ke:   2  4  8  |  9  10  12       (8 + 9) / 2.0
+> ek LINE jo dono taraf barabar baant de. Mila nahi sakte, to pata karo
+> left ke 3 me se kitne A se aayenge (Px), baaki B se (Py)
 >
-> median = ek LINE jo dono taraf barabar baant de.          (8 + 9) / 2.0  =  8.5
+> if (m > n) return findMedianSortedArrays(B, A);
+>                                    <- YAHAN FISLA THA (bade pe chalaya, Py minus ho gaya)
+> int low = 0,  high = m             m - 1 nahi, A ke saare bhi left me aa sakte
 >
-> even, m + n = 6:
->         _ _ _  ( _ | _ )  _ _ _
->           3     beech ke do    3          left me  (m + n) / 2  =  6 / 2  =  3   sahi
+> while (low <= high)
+>     int Px = low + (high - low) / 2;
+>     int Py = ((m + n + 1) / 2) - Px;
+>                                    <- YAHAN FISLA THA (+ 1 nahi kiya, odd me median chhoot gaya)
+>         Px = 1, Py = 3 - 1 = 2
 >
-> odd, m + n = 7:
->         _ _ _ ( _ ) | _ _ _
->            4        |   3                 (m + n) / 2  =  7 / 2  =  3   ->  median CHHOOT gaya
->            ^ median left ka aakhri        isliye +1:  (m + n + 1) / 2  =  8 / 2  =  4
+>               x1      x3
+>         A:     2  |   4  9
+>               x2      x4
+>         B: 8  10  |   12
 >
-> dono me chalega:   (m + n + 1) / 2        6 -> 3,   7 -> 4
+>     int x1 = (Px == 0) ? INT_MIN : A[Px - 1];
+>     int x2 = (Py == 0) ? INT_MIN : B[Py - 1];
+>     int x3 = (Px == m) ? INT_MAX : A[Px];
+>     int x4 = (Py == n) ? INT_MAX : B[Py];
+>                                    <- YAHAN FISLA THA (seedha A[Px] likha, array ke bahar)
 >
+>     if (x1 <= x4 && x2 <= x3)      <- YAHAN FISLA THA (seedha milaya, TEDHA milana hai)
+>         if ((m + n) % 2 == 0)
+>             return (max(x1, x2) + min(x3, x4)) / 2.0;
+>                                    <- YAHAN FISLA THA (bracket poore jod pe, aur 2 nahi 2.0)
+>         else
+>             return max(x1, x2);
 >
-> BS CHHOTE array pe
+>     if (x1 > x4)  high = Px - 1;   A se zyada le liya
+>     else          low = Px + 1;    A se kam liya
+>         upar 10 <= 4 nahi, line galat. A se kam liya, low = 2
 >
-> m > n    ->  return findMedianSortedArrays(B, A);
->              bada array pe chala to Py minus      <- YAHAN FISLA THA
->              yahan 3 > 3 nahi, aage
+>         ab Px = 2, Py = 1:
+>         A: 2  4  |  9
+>         B:    8  |  10  12
+>         4 <= 10 aur 8 <= 9, sahi line.  (8 + 9) / 2.0 = 8.5
 >
-> low = 0,  high = m            0 aur 3
->                               m - 1 nahi: A ke poore m bhi left me ja sakte
->
-> while (low <= high)           asli me mila ke nahi likh sakte. Left ke 3 kahan se aayenge?
->                               kuch nums1 se, baaki nums2 se
->
->
->   ROUND 1     low 0, high 3
->
->     Px = low + (high - low) / 2;             1                nums1 se kitne left me
->     Py = ((m + n + 1) / 2) - Px;             7 / 2 = 3,  3 - 1 = 2        baaki nums2 se
->                                              <- YAHAN FISLA THA (bina + 1)
->
->     line ke paas ke 4 number                 (Px GINTI hai, index nahi: left ka aakhri = Px - 1)
->
->                        x1       x3
->         nums1 ->        2   |   4, 9
->                        x2       x4
->         nums2 ->   8,  10   |   12
->                    ----------------
->                         3   |   3
->
->     x1 = A[Px - 1]       2        Px == 0  ->  INT_MIN       (nums1 ka left khaali)
->     x2 = B[Py - 1]       10       Py == 0  ->  INT_MIN
->     x3 = A[Px]           4        Px == m  ->  INT_MAX       (nums1 ka right khaali)
->     x4 = B[Py]           12       Py == n  ->  INT_MAX
->                          ye check nahi, seedha A[Px] = array ke bahar     <- YAHAN FISLA THA
->
->     C++ ka SYNTAX:   int x1 = (Px == 0) ? INT_MIN : A[Px - 1];
->
->     x1 <= x4 && x2 <= x3    ->  sahi line       sirf TEDHA milaan     <- YAHAN FISLA THA
->         2 <= 12 haan,   10 <= 4 NAHI            line galat, andar nahi gaye
->
->         andar ki do line (inke number ROUND 2 me):
->         (m + n) % 2 == 0    ->  return (max(x1, x2) + min(x3, x4)) / 2.0;     <- YAHAN FISLA THA
->         warna (odd)         ->  return max(x1, x2);     left ka aakhri hi beech wala
->
->     x1 > x4     ->  high = Px - 1;              nums1 se ZYADA le liya
->         2 > 12 nahi                             is example me ye aata hi nahi
->
->     warna       ->  low = Px + 1;
->         10 galat jagah left me aa gaya
->         nums2 se zyada, nums1 se KAM liya                               low = 1 + 1 = 2
->
->
->   ROUND 2     low 2, high 3                    Px = 2,   Py = 3 - 2 = 1
->
->                          x1       x3
->         nums1 ->   2,    4   |    9
->                          x2       x4
->         nums2 ->         8   |    10, 12
->                    ---------------------
->                          3   |    3
->
->         4 <= 10 haan,    8 <= 9 haan            sahi line, andar gaye
->
->         6 even     (max(4, 8) + min(9, 10)) / 2.0  =  17 / 2.0  =  8.5
->                    bracket poore jod pe. 2.0 kyun: 2 se .5 kat jaata
->
->
-> loop ke baad  return 0.0;                 yahan kabhi nahi pahunchta, bas kuch lautana hai
+> return 0.0;
 > ```
 >
 > <details><summary>Jo is example me nahi aaya: INT_MIN / INT_MAX (Example 5 pe)</summary>
@@ -3822,81 +3779,39 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.** (16-Dec: Telstra me copy nahi uthayi, AI se hint, BS pe bhaaga. Raat ko copy pe khud nikla.)
 >
-> **▸ COPY + TEMPLATE** (tera wala; copy pe likh, phir har STEP ke neeche wala soldier chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> nums  = 18  7  9  2        (soldier yahan, ORIGINAL order)
+> nums  = 18 7 9 2                   har soldier ka saathi uske 3 guna tak, sabse DOOR wala
+> dummy = 2 7 9 18                   nums ki copy, sort ki hui
+> jawab = 2 18 18 0
 >
-> index =  0  1  2  3
-> dummy =  2  7  9 18        (sort ki copy, saathi yahan)
+> sabse door hamesha EDGE pe: dummy[0], ya 3 guna tak ka aakhri
 >
-> jawab =  2 18 18  0        (nums ke order me)
+> for (int i = 0; i < nums.size(); i++)          <- YAHAN FISLA THA (dummy[i] pe chala, order badal gaya)
+>     int limit = 3 * nums[i];
 >
-> 18 ke liye 2, 7, 9 teeno chalenge (54 tak), par 2 sabse DOOR -> 2
-> 7 ke liye beech wale (9) kabhi nahi jeette; jeetta hamesha EDGE wala:
->                            dummy[0] ya 3 guna tak ka aakhri
+>     low = 0,  high = dummy.size() - 1,  j = -1
+>     while (low <= high)            limit tak ka AAKHRI index
+>         if (dummy[mid] <= limit)
+>             j = mid;
+>             low = mid + 1;         <- YAHAN FISLA THA (left gaya, aakhri chahiye to RIGHT)
+>         else
+>             high = mid - 1;
+>                 soldier 7: limit 21, 18 bhi andar, j = 3
 >
+>     if (j == 0) ans.push_back(0);
+>         soldier 2: limit 6, sirf khud bacha
 >
-> STEP 1: dummy = nums ki copy, use sort karo
+>     else
+>         int diff  = abs(nums[i] - dummy[j]);
+>         int diff2 = abs(nums[i] - dummy[0]);
+>         if (diff >= diff2) ans.push_back(dummy[j]);
+>                                    <- YAHAN FISLA THA (sirf == likha, bada YA barabar chahiye)
+>         else               ans.push_back(dummy[0]);
+>             soldier 7: 18 tak 11, 2 tak 5, isliye 18
 >
->     sort(begin(dummy), end(dummy));      nums ko sort NAHI: jawab original order me chahiye
->
->
-> STEP 2: nums pe loop, soldier = nums[i]
->
->     dummy[i] NAHI: jawab sorted order me aa jaata (16-Dec ka "order" wala jaal)   <- YAHAN FISLA THA
->
->     limit = 3 * nums[i];
->         soldier 7     limit = 3 x 7 = 21
->         soldier 2     limit = 3 x 2 = 6
->
->     BS dummy pe:  low = 0, high = dummy.size() - 1, j = -1
->                   j = dummy me limit tak (<= limit) ka AAKHRI index
->
->     while (low <= high)                  < nahi: soldier 2 pe low = high = 0 aata, wo chhoot jaata
->         mid = low + (high - low) / 2;
->
->         dummy[mid] <= limit    ->  j = mid;
->                                    low = mid + 1;
->
->             soldier 7     low 0, high 3, mid 1 (7)
->                               7 <= 21, chalega                        j = 1
->                               AAKHRI chahiye, right me aur dekho      low = 1 + 1 = 2
->                                                    <- YAHAN FISLA THA (left gaya)
->                           low 2, high 3, mid 2 (9)
->                               9 <= 21, ye bhi, aur right              j = 2, low = 3
->                           low 3, high 3, mid 3 (18)
->                               18 <= 21, ye bhi                        j = 3, low = 4, khatam
->
->         warna                  ->  high = mid - 1;
->
->             soldier 2     low 0, high 3, mid 1 (7)
->                               7 > 6, limit se bahar, chhota chahiye   high = 1 - 1 = 0
->                           low 0, high 0, mid 0 (2)
->                               2 <= 6, upar wali line lagi             j = 0, low = 1, khatam
->
->
-> STEP 3: j == 0             ->  ans.push_back(0);
->         soldier 2     j = 0      limit tak sirf index 0 ka 2, yaani khud. Saathi koi nahi
->
->
-> STEP 4: warna, dono EDGE naapo
->
->     diff  = abs(nums[i] - dummy[j]);     right edge
->     diff2 = abs(nums[i] - dummy[0]);     left edge
->
->     diff >= diff2          ->  ans.push_back(dummy[j]);
->         soldier 7     |7 - 18| = 11,  |7 - 2| = 5        11 bada, dummy[3] = 18
->                       >= kyun: diff bada YA barabar      <- YAHAN FISLA THA (sirf == likha)
->                       barabar pe bada chahiye, sorted me bada = dummy[j]
->
->     warna                  ->  ans.push_back(dummy[0]);
->         soldier 18    limit 54, j = 3 (KHUD pe ruka)
->                       |18 - 18| = 0,  |18 - 2| = 16      16 bada, dummy[0] = 2
->                       j khud pe ho to farak 0, apne aap haara. Alag case nahi chahiye
->
->
-> STEP 5: return ans;
+> return ans;
 > ```
 
 > [!NOTE]
@@ -4155,55 +4070,35 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (window copy pe khud bana, phir har STEP ke neeche wala number chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** (heap nahi: sorted hai, BS window ke START pe)
 >
 > ```
-> index:  0  1  2  3  4
-> arr  :  1  2  3  4  5        k = 4, x = 3          jawab 1 2 3 4
->                              k = 4, x = 5          jawab 2 3 4 5   (Example 2, saath me chalega)
+> arr = 1 2 3 4 5,  k = 4
+> x = 3, jawab 1 2 3 4
+> x = 5, jawab 2 3 4 5
 >
+> jawab hamesha k ki ek window. BS window ke START pe
 >
-> STEP 1: 4 element chahiye, window kahan tak start ho sakti?
+> low = 0,  high = arr.size() - k    5 - 4 = 1, iske aage 4 element bachte nahi
 >
->     low  = 0
->     high = arr.size() - k         5 - 4 = 1
->                                   index 2 se shuru kiya to 4 element bachte hi nahi
->
->
-> STEP 2: while (low < high)        <= nahi: high = mid ke saath kabhi nahi rukta   <- YAHAN FISLA THA
->
->     mid = low + (high - low) / 2
->         low 0, high 1, mid 0      mid = window ka START, number nahi
+> while (low < high)                 <- YAHAN FISLA THA (<= likha, high = mid ke saath ruka nahi)
 >
 >     mid = 0:   [ 1  2  3  4 ]  5
 >                  ^             ^
->           window ka first   bahar ka next
->               arr[mid]        arr[mid + k]
+>               arr[mid]     arr[mid + k]        takkar inhi do ki
+>                                    <- YAHAN FISLA THA (window ke andar wale se milaya)
 >
->         takkar inhi do ki: 1 aur 5. 4 to window ke ANDAR hai      <- YAHAN FISLA THA
+>     if (x - arr[mid] > arr[mid + k] - x)
+>         low = mid + 1;
+>             x = 5: 5 - 1 = 4 > 0, 1 zyada door, window right khiskao
+>     else
+>         high = mid;
+>             x = 3: 3 - 1 = 2, 5 - 3 = 2, barabar pe chhota jeeta, window wahin
 >
->     x - arr[mid] > arr[mid + k] - x    ->  low = mid + 1;
->         x = 3     3 - 1 = 2  >  5 - 3 = 2 ?   nahi, barabar. Neeche warna me jaayenge
->         x = 5     5 - 1 = 4  >  5 - 5 = 0 ?   haan, 1 zyada door = GHAATA, window right
->                                               low = 0 + 1 = 1
+> for (int i = low; i < low + k; i++)
+>     ans.push_back(arr[i]);         <- YAHAN FISLA THA (arr[low + i] likha, i khud low se chal raha)
 >
->     warna                              ->  high = mid;
->         x = 3     barabar pe chhota (1) jeeta, window wahin
->                   mid - 1 nahi: mid khud jawab ho sakta
->                                               high = mid = 0
->
->     x = 3     low 0, high 0     0 < 0 nahi, loop khatam
->     x = 5     low 1, high 1     1 < 1 nahi, loop khatam
->
->
-> STEP 3: low = jawab wali window ka START
->
->     i = low se, i < low + k            ->  ans.push_back(arr[i]);
->         x = 3     i = 0, 1, 2, 3        ->  1 2 3 4
->         x = 5     i = 1, 2, 3, 4        ->  2 3 4 5
->                   arr[low + i] NAHI: i khud low se chal raha      <- YAHAN FISLA THA
->
->     return ans;
+> return ans;
 > ```
 
 > [!NOTE]
