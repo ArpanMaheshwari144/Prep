@@ -72,7 +72,7 @@ Kyun:   minus wale bhi chhote se bade.
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > nums = 3 2 1 5
 >                 [3, 2, 1, 5]
 >                /            \
@@ -88,7 +88,8 @@ Kyun:   minus wale bhi chhote se bade.
 >
 > if (l >= r) return;                ek number apne aap sorted
 > int mid = l + (r - l) / 2;
-> mergeSort(nums, l, mid);           <- YAHAN FISLA THA (mid - 1 likha, BS ki aadat, index 1 ka 2 chhoot gaya)
+> -mergeSort(nums, l, mid - 1);   FISLA: BS ki aadat. Yahan mid ko bhi sort karna hai, index 1 ka 2 chhoot gaya
+> mergeSort(nums, l, mid);
 > mergeSort(nums, mid + 1, r);
 > merge(nums, l, mid, r);
 >
@@ -195,18 +196,6 @@ Kyun:   minus wale bhi chhote se bade.
 > - **`<=` kyun:** barabar ho to left wala pehle. Is sawaal me `<` se bhi test pass. Count Inversions me barabar wali jodi ulti nahi ginni, wahan `<=` hi.
 > - **Aakhri do while kyun:** ek taraf khatam, doosri ke bache pehle se sorted, seedha daal do (yahan 5).
 > - **`l >= r` kyun:** ek number apne aap sorted, todne ko kuch nahi.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> (22-Dec, REDO_1, 10/10)
-> - **Galti:** `mergeSort(nums, l, mid - 1)`. -> **Sahi:** `mergeSort(nums, l, mid)`. **Kyun:** left hissa `l` se `mid` tak hai, mid USI me hai (isliye `n1 = mid - l + 1`). `mid - 1` binary search ki aadat hai: wahan mid dekh liya, to use chhod dete. Yahan mid ko abhi sort karna baaki hai.
-> ```
-> test case: nums = [3, 2, 1, 5],  mid = 1
-> left bheja 0..0  ->  sirf [3]. index 1 wala 2 kisi hisse me gaya hi nahi
-> merge ne [3, 2] ko sorted maan liya  ->  [1, 3, 2, 5]   galat
-> ```
 >
 > </details>
 
@@ -329,11 +318,13 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 >
 > **▸ COPY + TEMPLATE** = upar wala MERGE SORT poora copy kar, bas `merge` ke else me ek line jod
 >
-> ```
+> ```diff
 > nums = 1 4 6 2 5                   jawab 3        (4,2) (6,2) (6,5)
 >
 > else
->     invCount += n1 - i;            <- YAHAN FISLA THA (mid - l + 1, phir mid - i + 1 likha)
+> -   invCount += mid - l + 1;   FISLA: ye L ka POORA size hai, jo nikal chuke wo ghatane the
+> -   invCount += mid - i;   FISLA: mid nums ka index hai, i L ka. Dono ka lena-dena nahi
+>     invCount += n1 - i;            L me abhi kitne bache
 >     nums[k] = R[j];  j++;
 >         L = [1, 4, 6],  R = [2, 5]
 >         4 > 2, to 4 ke aage wala 6 bhi 2 se bada. i = 1:  3 - 1 = 2 jodi
@@ -354,12 +345,9 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Striver ki video se farak (khol)</summary>
 >
-> (20-Dec, pehli baar, 15/15) teen kadam me pahuncha:
-> 1. **`mid - l + 1`:** ye to L ka POORA size hai (= `n1`). Isme se jo nikal chuke, wo ghatana tha; poora size jawab nahi.
-> 2. **`mid - i + 1`, phir `mid - i`:** `mid` to `nums` ka index hai, har merge me badalta (kabhi idhar, kabhi udhar); `i` L ka index hai, 0 se shuru. Dono ka lena-dena nahi.
-> 3. **`n1 - i` (sahi):** L ka size `n1`, i tak nikal chuke, bache = `n1 - i` (i = 1, n1 = 3 -> 2). Ye aate hi apne aap baith gaya. Striver ki video ka code alag dhaancha (ek temp array, `left` / `right` pointer, `mid - left + 1`); tera L / R copy wala, isliye `n1 - i`.
+> Striver ki video ka code alag dhaancha (ek temp array, `left` / `right` pointer, `mid - left + 1`); tera L / R copy wala, isliye `n1 - i`.
 >
 > </details>
 
@@ -493,12 +481,13 @@ Kyun:   sab pehle se apni kursi pe.
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > arr = 5 3 1 2 4                    1 se n tak ke number, jawab 4 swap
 > har number ki kursi = number - 1
 >
 > int swaps = 0,  i = 0
 >
+> -for (int i = 0; i < arr.size(); i++)   FISLA: swap ke baad i pe NAYA banda aaya, use dekhe bina aage badh gaya
 > while (i < arr.size())
 >     if (i + 1 != arr[i])           kursi pe galat banda
 >         int index = arr[i] - 1;
@@ -509,7 +498,7 @@ Kyun:   sab pehle se apni kursi pe.
 >             i = 0:  2 gaya index 1 pe    3 2 1 4 5
 >             i = 0:  3 gaya index 2 pe    1 2 3 4 5
 >     else
->         i++;                       <- YAHAN FISLA THA (swap ke baad bhi i++ kiya, naye bande ko dekha nahi)
+>         i++;                       sirf jab sahi banda baith jaaye
 >
 > return swaps;
 > ```
@@ -518,13 +507,6 @@ Kyun:   sab pehle se apni kursi pe.
 >
 > - **`arr[i] - 1` kyun:** ginti 0 se, isliye number 1 ki kursi index 0, 5 ki kursi index 4.
 > - **swap ke baad `i` kyun nahi badha:** swap se `i` pe NAYA banda aaya (5 gaya, 4 aaya). Wo bhi galat ho sakta, isliye wahin khade raho. `i++` sirf jab sahi banda baith jaaye.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> (20-Dec, pehli baar, video bina, copy se, 10/10)
-> - **Galti:** "for loop chalao, compare, swap, `i` badhta jaayega." -> **Sahi:** swap ke baad `i` WAHIN, `while` + `else i++`. **Kyun:** [5, 3, 1, 2, 4] me pehle swap ke baad 0 pe 4 aaya, `i` badh jaata to 4 kabhi apni kursi nahi pahunchta.
 >
 > </details>
 
@@ -599,7 +581,7 @@ Kyun:   pehle se sorted, na shift na swap.
 >
 > **▸ COPY + TEMPLATE** = har shift pe upar wala CYCLIC SORT chala, sabse kam rakh
 >
-> ```
+> ```diff
 > arr = 3 4 5 1 2                    jawab 3
 >
 > shift   array              cyclic sort swap   kul = shift + swap
@@ -611,15 +593,16 @@ Kyun:   pehle se sorted, na shift na swap.
 >   5     [3, 4, 5, 1, 2]   = wapas shuru wala, isliye 0 se n - 1 tak bas
 >
 >
-> cyclicSort(vector<int> arr)        <- YAHAN FISLA THA (& laga diya, asli array hi sort ho gaya)
+> -cyclicSort(vector<int> &arr)   FISLA: & se asli array hi sort ho gaya, aage ke shift bekaar
+> cyclicSort(vector<int> arr)        copy do
 >
 > int mini = INT_MAX,  shift = 0
 >
 > for (int i = 0; i < arr.size(); i++)
+> -   pehle shift, phir gino   FISLA: sorted array ka jawab 0 tha, shift karke bigaad diya, 0 kabhi gina hi nahi
 >     mini = min(mini, shift + cyclicSort(arr));
->                                    <- YAHAN FISLA THA (sirf swap gina, shift bhi operation hai)
 >
->     arr.push_back(arr[0]);         <- YAHAN FISLA THA (arr[i] likha, aur gin-ne se PEHLE shift kiya)
+>     arr.push_back(arr[0]);
 >     arr.erase(arr.begin());
 >     shift++;
 >
@@ -634,13 +617,10 @@ Kyun:   pehle se sorted, na shift na swap.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Baaki asli fisle (khol)</summary>
 >
-> (20-Dec, pehli baar, 12/12; 17-Dec PayPal OA me nahi bana tha)
-> - **Galti:** shift me `arr.push_back(arr[i])`. -> **Sahi:** hamesha `arr[0]`. **Kyun:** [4, 5, 1, 2, 3] pe i = 1 se 5 peeche jaata, ye left shift nahi.
-> - **Galti:** `mini` me sirf swap. -> **Sahi:** `shift + swap`. **Kyun:** [4, 1, 2, 3] pe 1 shift + 0 swap = 1, shift bhi ek operation.
-> - **Galti:** loop me pehle shift, phir gino. -> **Sahi:** pehle gino, phir shift. **Kyun (Arpan):** array pehle se sorted ho to swap 0, shift ki zaroorat hi nahi, minimum 0. Pehle hi shift kar diya to array bigaad diya, aur sorted wala jawab (0) kabhi gina hi nahi gaya. Uske baad kitna bhi shift karo, wo 0 wapas nahi aata.
-> - **Galti:** `cyclicSort(vector<int> &arr)`, asli array diya. -> **Sahi:** copy do (`&` hatao). **Kyun:** pehle round me hi arr khud sort ho gaya, aage ke shift sorted array ko ghuma rahe the.
+> - (20-Dec) shift me `arr.push_back(arr[i])` socha, hamesha `arr[0]`: [4, 5, 1, 2, 3] pe i = 1 se 5 peeche jaata, ye left shift nahi.
+> - (20-Dec) `mini` me sirf swap gina, `shift + swap` chahiye: [4, 1, 2, 3] pe 1 shift + 0 swap = 1, shift bhi ek operation.
 >
 > </details>
 

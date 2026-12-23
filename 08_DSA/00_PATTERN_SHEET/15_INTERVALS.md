@@ -57,48 +57,9 @@
 > [!CAUTION]
 > **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Merge Intervals (LC-56) -> Meeting Rooms (LC-252) -> Insert Interval (LC-57).**
 >
-> Dhaancha = Merge Intervals (tera hi code):
-> ```
-> sort(begin(intervals), end(intervals));            (start se)
-> ans.push_back(intervals[0]);
-> for (int i = 1; i < intervals.size(); i++) {
->     if (ans.back()[1] >= intervals[i][0])          (pichhli ke andar shuru = overlap)
->         ans.back()[1] = max(ans.back()[1], intervals[i][1]);
->     else
->         ans.push_back(intervals[i]);
-> }
-> ```
+> Sort karo, phir har naye ko `ans` ke AAKHRI se milao, pichhle index se nahi.
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Intervals, LC-56):** jodte waqt `ans.back()[1] = intervals[i][1]` likha, bina `max`.
->
-> **Raasta:** `[1,10] [2,3]`. [2,3] poora [1,10] ke andar.
->
-> - Jodne ke baad end kya hona chahiye?
-> - Bina max ke kya bana?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 10 rehna chahiye.
-> - 3 ban gaya. Isliye `max(ans.back()[1], intervals[i][1])`.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Intervals, LC-56):** `intervals[i]` ko `intervals[i + 1]` se milaya (29-Jun).
->
-> **Raasta:** `[1,10] [2,3] [4,5]`. [4,5] pe ungli rakh.
->
-> - Apne pichhle [2,3] se milao: chadhe?
-> - [1,10] se milao: chadhe?
-> - Kisse milana sahi tha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi chadhta.
-> - Chadhta hai.
-> - `ans.back()` se, hamesha. Wahi ab tak ka juda hua interval hai.
-> - Aur aakhri index pe `i + 1` bahar bhi chala jaata.
->
-> </details>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 >
 > <details><summary><b>BOARD PE DRY RUN: [1,10] [2,3] [4,5]</b> (Merge: ans.back() khada, i chala)</summary>
 >
@@ -132,95 +93,6 @@
 > KADAM 4    i = 3, array ke bahar, loop khatam
 >            ans = [[1,10]]
 > ```
->
-> </details>
->
-> Ab har sawaal me sirf "kya badla":
-> ```
-> Meeting Rooms (LC-252)                             <- jodna nahi, overlap mila to seedha false
->     if (intervals.empty())
->         return true;                               (sort se pehle, warna intervals[0] crash)
->     if (intervals[i][0] < ans.back()[1])
->         return false;
->     else
->         ans.push_back(intervals[i]);
->     loop ke baad:  return true;
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Meeting Rooms, LC-252):** `<` ki jagah `<=` likha tha.
->
-> **Raasta:** `[1,5] [5,10]`. 5 pe ek khatam, 5 pe hi doosri shuru. (Merge me barabar bhi joda tha)
->
-> - Dono meeting ho sakti?
-> - `<=` likha to kya lauta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Dono ho sakti, sahi true.
-> - 5 <= 5 sach, galat false. Isliye yahan sirf `<`.
->
-> </details>
->
-> ```
-> Insert Interval (LC-57)                            <- sort nahi (pehle se sorted), 3 hisse
->     int count = 0;
->     for (int i = 0; i < intervals.size(); i++) {
->         if (intervals[i][1] < newInterval[0])          (left wale: new se PEHLE khatam)
->             ans.push_back(intervals[i]);
->         else if (intervals[i][0] > newInterval[1])     (right wale: new ke BAAD shuru)
->             break;
->         else {                                         (takraaye: new me milao)
->             newInterval[0] = min(newInterval[0], intervals[i][0]);
->             newInterval[1] = max(newInterval[1], intervals[i][1]);
->         }
->         count++;                                       (break wala nahi gina)
->     }
->     ans.push_back(newInterval);                        (loop ke BAAD, ek baar)
->     for (int i = count; i < intervals.size(); i++)
->         ans.push_back(intervals[i]);                   (baaki sab)
-> ```
->
-> test case (neeche wala dry run): `[1,3] [6,9]`, new = `[2,5]`
-> ```
-> [1,3]          3 < 2 ?  nahi
->                1 > 5 ?  nahi             to takraaya
->                min(2, 1) = 1
->                max(5, 3) = 5             new = [1,5]
->                count = 1
->
-> [6,9]          9 < 1 ?  nahi
->                6 > 5 ?  haan             break
->
-> loop ke baad   new daala                 [1,5]
->                i = 1 se baaki            [1,5] [6,9]
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Insert Interval, LC-57):** break ki shart END (`intervals[i][1]`) se sochi (10-Dec).
->
-> **Raasta:** `[[1,5]]`, new `[2,3]`, sahi `[[1,5]]`.
->
-> - END se jaancha: 5 > 3, break ho gaya. Jawab kya bana?
-> - Ab uske SHURU pe ungli: 1. Ye new ke baad shuru hua, ya new uske andar hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - `[[2,3],[1,5]]`, galat.
-> - New uske andar hai. Takraav tha, break nahi.
-> - "Baad me" = SHURU new ke end ke baad: `intervals[i][0] > newInterval[1]`.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Insert Interval, LC-57):** left wale pe `intervals[i]` ki jagah `newInterval` push kar diya.
->
-> **Raasta:** `[1,2] [12,16]`, new `[4,8]`. [1,2] pe ungli: wo new se pehle khatam.
->
-> - Abhi ans me kaun jaayega?
-> - New ko aage aur koi takra sakta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - [1,2] khud (`intervals[i]`).
-> - Haan, new abhi bada ho sakta. Isliye wo loop ke BAAD, ek hi baar.
 >
 > </details>
 >
@@ -301,48 +173,25 @@ ans = [1,3]
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (number line pe kheench)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> intervals :  [1,3]   [2,6]   [8,10]   [15,18]
+> intervals :  [1,3]  [2,6]  [8,10]  [15,18]          jawab  [1,6]  [8,10]  [15,18]
+>
+> sort(begin(intervals), end(intervals));       pehle start ke order me
+> ans.push_back(intervals[0]);                  ans = [1,3]
+>
+> for (int i = 1; i < intervals.size(); i++)
+>     if (ans.back()[1] >= intervals[i][0])     >= kyun: chhoone wale bhi jude
+>         ans.back()[1] = max(ans.back()[1], intervals[i][1]);
+>             [2,6]:   3 >= 2, end = max(3, 6) = 6, ans = [1,6]
+>             max kyun: [1,10] ke baad [2,3] aaye to end 10 hi rahe
+>     else
+>         ans.push_back(intervals[i]);
+>             [8,10]:  6 >= 8 nahi, naya
+>
+> return ans;
 > ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> [[1,6], [8,10], [15,18]]   ->  [1,3] aur [2,6] chadhe, baaki alag
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> ans = [1,3]
-> [2,6]    2 <= 3 (ans ke AAKHRI ka end)?  haan -> jod, end = 6   -> ans [1,6]
-> [8,10]   8 <= 6?                         nahi -> naya           -> ans [1,6] [8,10]
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. [8,10] ko kis se milaya: apne agle [15,18] se jodi bana ke, ya ans ke aakhri se? Kyun?
-> 2. Ye intervals shuru ke order me mile. Order me na milte to loop se pehle kya karoge?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **pehle sort (start se).** Tab chadhne wale saath-saath aate.
-> - **EK running interval = `ans.back()`**, har naya usi se milao.
-> - **`ans.back()[1] >= intervals[i][0]`** (barabar bhi: chhoone wale jude) -> **end = `max(...)`** (andar wala chhota end na le aaye).
-> - warna `ans.push_back(intervals[i])`.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `ans.back()[1] = intervals[i][1]` (bina `max`, [1,10],[2,3] pe 3) · `>` (chhoone wale nahi jude)
->
-> `ans[0][1]` se milaya, jabki milana `ans.back()` se tha (aakhri juda hua interval).
->
-> (29-Jun) `intervals[i]` aur `intervals[i+1]` ki jodi bana ke milaya: aakhri index pe `i+1` bahar (crash), aur teen chadhe hue ek me nahi judte. Sahi: EK running current, har naya usi se.
->
-> </details>
 
 **CODE**
 ```cpp
@@ -360,6 +209,13 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
     return ans;                             // ans.back() = last; [0]=start [1]=END
 }   // [[1,3],[2,6],[8,10],[15,18]] -> [[1,6],[8,10],[15,18]]
 ```
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal MEETING ROOMS (LC-252) me. Yahi code copy kar, bas:
+> ```
+> jodne wali line   ki jagah  return false          takraav mila, bas khatam
+> >=                ki jagah  >                     chhoona takraav nahi
+> ```
 
 **Milte-julte (mann ho to):** LC-986 Interval List Intersections · LC-1288 Remove Covered Intervals
 
@@ -430,47 +286,23 @@ upar MERGE ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (number line pe kheench, har ek = [shuru, end])
+> **▸ COPY + TEMPLATE** = upar wala MERGE hi copy kar, bas takraav mila to jodna nahi, seedha `return false`
 >
 > ```
-> A:  [0,30]  [5,10]  [15,20]          (LeetCode wala)
-> B:  [1,5]   [5,10]                   (tera 31-Jul wala, T3)
+> A:  [0,30]  [5,10]  [15,20]          jawab false
+> B:  [1,5]   [5,10]                   jawab true
+>
+> if (intervals.empty()) return true;           sort se pehle, warna intervals[0] crash
+>
+> wahi sort, wahi loop
+>
+>     if (intervals[i][0] < ans.back()[1])      A:  5 < 30, takraav
+>         return false;                         B:  5 < 5 nahi. Ek khatam, usi pal doosri shuru, chalta hai
+>     else
+>         ans.push_back(intervals[i]);
+>
+> return true;
 > ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> A  false  ->  [0,30] chal hi rahi thi, beech me [5,10] aa gayi
-> B  true   ->  [1,5] thik 5 pe khatam, [5,10] usi pal shuru: dono attend ho jaati
-> ```
->
-> **▸ CODE KI TARAH CHAL** (number line pe left se right)
->
-> ```
-> A:  [0,30]   pehli meeting                       rakhe: [0,30]
->     [5,10]   5 pe shuru, pichhli 30 pe khatam    -> 5 < 30, takraav
->
-> B:  [1,5]    pehli meeting                       rakhe: [1,5]
->     [5,10]   5 pe shuru, pichhli 5 pe khatam     -> takraav ya nahi?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. 5 aur 5 barabar: Merge me barabar pe jodte the. Yahan meeting ke liye ye takraav hai? Shart me `<` likhoge ya `<=`?
-> 2. Meetings ulte order me aati ([5,10] pehle) to left se right wala order code me kaise laoge? Aur har meeting ko kis se milaoge: sirf pichhli se, ya sabse?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **pehle sort (start se)**, phir har meeting sirf `ans.back()` (pichhli) se milao.
-> - **`intervals[i][0] < ans.back()[1]`** -> takraav, `return false`. `<` hi: ek khatam usi pal doosri shuru = chalta hai (Merge me `<=` jodta tha, yahan ulta).
-> - **`intervals.empty()` -> `true`** pehle hi, warna `intervals[0]` crash.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `<=` (chhoona takraav gina) · `intervals.empty()` check nahi (`intervals[0]` crash)
->
-> </details>
 
 **CODE**
 ```cpp
@@ -569,55 +401,37 @@ upar MERGE ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (number line pe, naya alag rang se)
+> **▸ COPY + TEMPLATE** (sort nahi, list pehle se sorted hai. Teen shart: pehle wala, baad wala, takraaya)
 >
+> ```diff
+> intervals :  [1,3]  [6,9]        newInterval = [2,5]        jawab  [1,5]  [6,9]
+>
+> int count = 0;                                    kitne dekh liye
+>
+> for (int i = 0; i < intervals.size(); i++)
+>
+>     if (intervals[i][1] < newInterval[0])         naye se PEHLE khatam
+> -       ans.push_back(newInterval);   FISLA: abhi PURANA jaayega, naya aage aur bada ho sakta (8-Dec REDO_2)
+>         ans.push_back(intervals[i]);
+>
+> -   else if (intervals[i][1] > newInterval[1])   FISLA: END dekha, [1,5] me naya [2,3] pe bhi break (10-Dec)
+>     else if (intervals[i][0] > newInterval[1])    naye ke BAAD SHURU
+>         break;
+>             [6,9]:  6 > 5, ruko
+>
+>     else                                          takraaya, naye ko bada karo
+>         newInterval[0] = min(newInterval[0], intervals[i][0]);
+>         newInterval[1] = max(newInterval[1], intervals[i][1]);
+>             [1,3]:  3 < 2 nahi, 1 > 5 nahi, naya = [1,5]
+>
+>     count++;                                      break wala nahi gina, count 1
+>
+> ans.push_back(newInterval);                       loop ke BAAD, ek hi baar
+> for (int i = count; i < intervals.size(); i++)
+>     ans.push_back(intervals[i]);                  baaki sab, [6,9]
+>
+> return ans;
 > ```
-> intervals :  [1,3]   [6,9]
-> naya      :  [2,5]
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> [[1,5], [6,9]]   ->  [1,3] naye se chadha, [6,9] alag
-> ```
->
-> **▸ CODE KI TARAH CHAL** (har interval pe do jaanch, us waqt ke naye se)
->
-> ```
-> [1,3]   naya = [2,5]
->         naye se PEHLE khatam ?   3 < 2 ?   nahi
->         naye ke AAGE shuru ?     1 > 5 ?   nahi
->         -> takraav               naya = [1,5]
->
-> [6,9]   naya = [1,5]
->         naye se PEHLE khatam ?   9 < 1 ?   nahi
->         naye ke AAGE shuru ?     6 > 5 ?   haan  -> ?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. [1,3] se takraaya to naye ka start aur end dono kaise badle? `[1,5]` kaise bana?
-> 2. [6,9] pe loop rok diya. Naya ans me kab daaloge, aur [6,9] ko baad me kahan se uthaoge (kitne dekh liye the)?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - list pehle se sorted: **sort nahi**, teen shart.
-> - **`intervals[i][1] < newInterval[0]`** -> naye se pehle, seedha ans me.
-> - **`intervals[i][0] > newInterval[1]`** -> naye ke aage, **break** ("aage" = SHURU naye ke end ke baad).
-> - warna takraav: naya **grow**: start = `min`, end = `max`.
-> - `count` gino, loop ke baad naya push, phir `count` se baaki.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `<=` / `>=` (chhoona merge nahi hua) · overlap pe end me `max` nahi (aage ka hissa gaya) · doosra loop `count` se nahi
->
-> Pehli do shart ulti kar di: pehle wale = `intervals[i][1] < newInterval[0]`, baad wale (break) = `intervals[i][0] > newInterval[1]`. Aur pehle walon me `intervals[i]` ki jagah `newInterval` push kar diya.
->
-> (10-Dec) break ki shart END (`intervals[i][1]`) se socha: `[[1,5]]`, new `[2,3]` pe [1,5] ka end 5 > 3 to break, jabki [1,5] 1 pe shuru, naye ke andar ghusa hua takraav tha. "Aage" = SHURU (`intervals[i][0]`) naye ke end ke baad.
->
-> </details>
 
 > [!IMPORTANT]
 > **SORTED YA NAHI:** sorted mila to sort mat karo, seedha ek baar chal ke merge (n). Unsorted mila to pehle sort karna hi padega, phir MERGE INTERVALS (n log n). Dono me koi dikkat nahi. Interviewer aksar unsorted hi dega.
@@ -682,20 +496,6 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 > - "Kitne HATAO" hota to greedy (Non-overlapping Intervals, LC-435).
 >
 > </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Meeting Rooms II, LC-253):** khatam ka -1 `end + 1` pe likha tha.
->
-> **Raasta:** `[1,5] [5,10]`. 5 pe ungli: ek khatam, doosri shuru.
->
-> - -1 ko 6 pe likha to 5 pe overlap kitna?
-> - Sach me kitne kamre chahiye?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 2 aaya, galat.
-> - Sirf 1 kamra. Wahi kamra khaali ho ke mil gaya. Isliye -1 `end` pe hi.
->
-> </details>
 
 ### ▸ MEETING ROOMS II (LC-253)
 
@@ -756,12 +556,12 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 > ```
 > meetings :  [2, 4]  [9, 12]  [6, 10]        jawab 2     (9 pe do ek saath)
 >
-> map<int, int> mp;                   time khud order me
->                                     <- YAHAN FISLA THA (unordered_map: time ka order nahi)
+> map<int, int> mp;                   unordered nahi, time khud order me chahiye
+>
 > for (int i = 0; i < n; i++)
 >     mp[start[i]]++;                 shuru, ek room bhara
 >     mp[end[i]]--;                   khatam, ek room khaali
->                                     <- YAHAN FISLA THA (end + 1 pe likha: usi pal khaali room mila hi nahi)
+>                                     end pe hi, end + 1 nahi: [1,5] [5,10] ek hi room me ho jaayengi
 > int overlap = 0,  maxOverlap = 0;
 >
 > for (auto &it : mp)
@@ -771,9 +571,7 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 > return maxOverlap;
 > ```
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> rooms ko object bana ke ginna (bas `+1` / `-1` ginti) · `unordered_map` (time ka order nahi) · end ka `-1` `end + 1` pe (room reuse nahi) · grill 11-Dec: pehle non-overlapping (greedy) samjha; ye wo nahi, yahan ek time pe kitne ek saath chal rahe wo ginna (`[[1,5],[2,6],[3,7]]` pe 3)
+> <details><summary>Line sweep ya greedy? Teri grill wali baat (khol)</summary>
 >
 > - 19-Dec grill (shaadi ke hall, `[1,4] [2,5] [7,9] [3,6]` -> 3): pehle khud "line sweep, max overlap" bola, phir kaat ke greedy (sort + count++) pe gaya. Teesri baar yahi mix (6-Sep, 11-Dec, 19-Dec). Hall A / B / C ki tasveer dekhte hi pakda: "3 se 4 ke beech teeno ek saath = 3 hall". Pehli soch sahi thi, kaato mat; copy pe hall ki tasveer bana.
 >
@@ -960,11 +758,9 @@ Kyun:   flight 1 = sirf 10.  flight 2 = 10 + 15 = 25.
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+> **`n + 2` kyun:** n = 5, booking [2, 5, 25]: minus end + 1 = 6 pe likha jaata. 0 se 6 = 7 khaane.
 >
-> `diff(n + 1)` banaya tha, crash. n = 5, booking [2, 5, 25]: minus end + 1 = 6 pe likha jaata. 0 se 6 = 7 khaane = `n + 2`.
->
-> `diff[end] -= count` likha tha. Booking [1, 2, 10]: flight 2 me bhi 10 seat hain, minus wahin likha to 0 aaya. Minus AGLI flight se: `end + 1`.
+> **`end + 1` kyun:** booking [1, 2, 10]: flight 2 me bhi 10 seat hain, isliye minus AGLI flight se.
 
 **JOD ↑**
 
@@ -986,10 +782,10 @@ upar CAR POOLING ka bhai (wahan khatam PE hi ghataya tha).
 > ```
 > n = 5,  bookings = [1, 2, 10]  [2, 3, 20]  [2, 5, 25]       jawab [10, 55, 45, 25, 25]
 >
-> vector<int> diff(n + 2);            <- YAHAN FISLA THA (n + 1 rakha, crash)
+> vector<int> diff(n + 2);
 >
 > diff[start] += count;
-> diff[end + 1] -= count;             <- YAHAN FISLA THA (end pe ghataya: aakhri flight chhoot gayi)
+> diff[end + 1] -= count;             aakhri flight bhi bhari hai, agli se ghatao
 >
 > for (int i = 1; i <= n; i++)
 >     cummSum += diff[i];             flight 1:  10,    flight 2:  10 + 45 = 55
