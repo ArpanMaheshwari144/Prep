@@ -2992,8 +2992,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 >
 >
 > stack se ans me nikaalo             top pehle nikalta, isliye ULTA
-> -sort(begin(ans), end(ans));   FISLA: line ka ORDER chahiye, chhota-bada nahi. [10, 5] pe 5 10 aaya (17-Dec)
-> reverse(begin(ans), end(ans));
+> reverse(begin(ans), end(ans));      sort nahi: line ka ORDER chahiye, [10, 5] pe sort se 5 10 aa jaata
 > return ans;
 > ```
 >
