@@ -76,6 +76,17 @@
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **`i = index` YA `i = 0`? AUR AGLI CALL ME `i + 1`, `i` YA `index + 1`? (22-Dec, motu bhai: "letter combination ke example se dimaag me baith gaya")**
 >
+> **SABSE PEHLE YE (23-Dec, motu bhai: "backtracking ka dil"): hamesha GHAR se shuru, `i = index` + `solve(i + 1)`. Phir example ka OUTPUT dekho, wo khud batata hai kya badalna.**
+> ```
+> OUTPUT me kya dikha                              LOOP             CALL
+> kuch khaas nahi          [1,2] [1,3] [2,3]       i = index        solve(i + 1)       GHAR
+> ek hi number baar-baar   [2,2,3], input me 2 ek  i = index        solve(i)
+> ulta bhi hai             [1,2,3] aur [2,1,3]     i = 0 + used[]   index hi nahi
+> har akshar alag dabbe se "ad": a "2" se, d "3"   i = 0            solve(index + 1)
+>
+> bracket me jo bhejte ho = agli call kahan se shuru.   solve(index) kabhi nahi.
+> ```
+>
 > **Sawaal 1: loop kahan se shuru?** Poochho: KRAM (order) matter karta hai?
 > ```
 > kram matter NAHI  ->  i = index se      [1,2] aur [2,1] ek hi cheez
