@@ -243,53 +243,24 @@ Kyun:   khaali string, koi substring hi nahi.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (s copy pe likh, phir har STEP ke neeche wala i, j chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> index :  0   1   2   3   4   5   6   7
-> s     :  a   b   c   a   b   c   b   b       3  ->  "abc", koi character do baar nahi
+> s = a b c a b c b b                jawab 3
 >
-> mp = map {character -> ginti}                kyun: window me kaun character kitni baar hai
+> int ans = INT_MIN,  i = 0,  j = 0
 >
->
-> STEP 1: shuru
->
->     s khaali          ->  return 0;
->
->     ans = INT_MIN                            sabse LAMBI chahiye, isliye sabse chhote se
->     i = 0                                    window ka left
->     j = 0                                    window ka right
->
->
-> STEP 2: j aage, jab tak j < s.size().  Pehle ANDAR lo
->
+> while (j < s.size())
 >     mp[s[j]]++;
->         j = 0, 1, 2 (a b c)                  sab alag, window theek
->         j = 3 (a)         "abca"             a do baar, KHARAB
->         j = 6 (b)         "abcb"             b do baar, KHARAB   (yahan tak i = 3 aa chuka)
 >
+>     while (mp[s[j]] > 1)           <- YAHAN FISLA THA (if likha tha)
+>         mp[s[i]]--;
+>         i++;
 >
-> STEP 3: while (mp[s[j]] > 1)                 KHARAB hai TAB TAK     <- YAHAN FISLA THA (if likha)
->
->     BAHAR karo        mp[s[i]]--;
->                       i++;
->         j = 3   index 0 (a) nikla   "bca"    a ek baar, theek, ruko      i = 1
->         j = 6   index 3 (a) nikla   "bcb"    b ABHI BHI do baar          i = 4
->                 index 4 (b) nikla   "cb"     ab theek, ruko              i = 5
->                                              while kyun: if ek hi nikaalta, "bcb" reh jaata
->
->
-> STEP 4: while ke BAAD likho                  <- YAHAN FISLA THA (ans shrink se pehle likha)
->
->     ans = max(ans, j - i + 1);
->         j = 2   2 - 0 + 1 = 3                ans = 3
->         j = 3   3 - 1 + 1 = 3                ans = 3
->         j = 6   6 - 5 + 1 = 2                ans 3 hi raha
->                                              BAAD kyun: pehle likha to repeat wali "abca" gin jaati
+>     ans = max(ans, j - i + 1);     <- YAHAN FISLA THA (chhoti karne se pehle likha, "abca" bhi gin gayi)
 >     j++;
 >
->
-> STEP 5: return ans == INT_MIN ? 0 : ans;
+> return ans == INT_MIN ? 0 : ans;
 > ```
 
 > [!NOTE]
@@ -446,29 +417,27 @@ upar NO-REPEAT ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas teen jagah badla
+> **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas kharab tab jab k se zyada badalne padein
 >
 > ```
-> index :  0   1   2   3                       k = 2
-> s     :  A   B   A   B                       4  ->  do B ko A bana do: "AAAA"
+> s = A A B A B B A,  k = 1          jawab 4
 >
+> int maxLen = INT_MIN,  maxFreq = INT_MIN
 >
-> badla 1, ANDAR:    mp[s[j]]++;
->                    maxFreq = max(maxFreq, mp[s[j]]);       maxFreq = INT_MIN se shuru
+> while (j < s.size())
+>     mp[s[j]]++;
+>     maxFreq = max(maxFreq, mp[s[j]]);
 >
+>     while (j - i + 1 - maxFreq > k)        length - maxFreq = kitne badalne padenge
+>         mp[s[i]]--;
+>         if (mp[s[i]] == 0) mp.erase(s[i]);
+>         i++;                       <- YAHAN FISLA THA (pehle i++ kiya, s[i] string ke bahar)
+>                                    maxFreq ghatana nahi (neeche CORE TRICK)
 >
-> badla 2, KHARAB:   while (j - i + 1 - maxFreq > k)         k se zyada badalne padenge
->         j = 3      length 4, sabse zyada wala 2 baar  ->  4 - 2 = 2 badalne, k me, theek
+>     maxLen = max(maxLen, j - i + 1);
+>     j++;
 >
->
-> badla 3, BAHAR:    mp[s[i]]--;
->                    0 hua to  mp.erase(s[i]);
->                    i++;       SABSE BAAD me: pehle kiya to s[i] agla character ban jaata
->                               <- YAHAN FISLA THA
->                    maxFreq ghatao mat (neeche CORE TRICK)
->
->
-> while ke BAAD maxLen, wahi.   (code me upar se ek if bhi hai, wo hamesha sach, na likho to chalega)
+> return maxLen;
 > ```
 >
 > - (Arpan, 18-Jun): "`j - i + 1 - maxFreq` check, saaf dikh raha, kitna badiya hai. Achha question, yaad rahega."
@@ -632,27 +601,24 @@ upar NO-REPEAT ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas do jagah badla
+> **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas map ki jagah sirf zero gino
 >
 > ```
-> index :  0  1  2  3  4  5  6  7  8  9  10        k = 2
-> nums  :  1  1  1  0  0  0  1  1  1  1  0        6  ->  [0, 0, 1, 1, 1, 1] (index 4-9), do zero palte
+> nums = 1 1 1 0 0 0 1 1 1 1 0,  k = 2          jawab 6
 >
-> zeroCount = 0                            map nahi, ek ginti kaafi: sirf zero gino
+> int ans = INT_MIN,  zeroCount = 0
 >
+> while (j < nums.size())
+>     if (nums[j] == 0) zeroCount++;
 >
-> badla 1, ANDAR:    nums[j] == 0      ->  zeroCount++;
+>     while (zeroCount > k)
+>         if (nums[i] == 0) zeroCount--;         <- YAHAN FISLA THA (har baar ghata diya)
+>         i++;
 >
+>     ans = max(ans, j - i + 1);     <- YAHAN FISLA THA (if (zeroCount == k) lagaya, zero kam ho to bhi chalega)
+>     j++;
 >
-> badla 2, KHARAB:   while (zeroCount > k)
->         j = 5 (0)  teesra zero, 3 > 2
->
->          BAHAR:    nums[i] == 0      ->  zeroCount--;     sirf 0 nikle tabhi     <- YAHAN FISLA THA
->                    i++;                                   ye har baar
->         index 0, 1, 2 (1) nikle, zero abhi bhi 3.  index 3 (0) nikla, zero 2, ruko
->
->
-> while ke BAAD ans, wahi.   koi if NAHI     <- YAHAN FISLA THA (if (zeroCount == k) lagaya)
+> return ans == INT_MIN ? 0 : ans;
 > ```
 
 > [!NOTE]
@@ -774,26 +740,24 @@ upar NO-REPEAT ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas do jagah badla
+> **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas kharab tab jab 2 se zyada alag type
 >
 > ```
-> fruits :  1  2  1        har number = ped ke fal ka TYPE, 2 tokri
->                          3  ->  teeno ped, sirf type 1 aur 2
+> fruits = 0 1 2 2                   jawab 3
 >
-> mp = map {type -> ginti}                 alag type kitne = mp.size()
+> while (j < fruits.size())
+>     mp[fruits[j]]++;
 >
+>     while (mp.size() > 2)          mp.size() = kitne alag type
+>         mp[fruits[i]]--;
+>         if (mp[fruits[i]] == 0) mp.erase(fruits[i]);
+>                                    <- YAHAN FISLA THA (erase nahi kiya, size 3 hi raha)
+>         i++;
 >
-> badla 1, KHARAB:   while (mp.size() > 2)      ginti nahi, ALAG type 2 se zyada
->         [0, 1, 2, 2], j = 2     type 0, 1, 2  ->  3 > 2
+>     ans = max(ans, j - i + 1);
+>     j++;
 >
->
-> badla 2, BAHAR:    mp[fruits[i]]--;
->                    0 hua to  mp.erase(fruits[i]);        <- YAHAN FISLA THA (erase nahi kiya)
->                    i++;
->         index 0 wala 0 gaya, ginti 0.  erase nahi kiya to size 3 hi gina jaata
->
->
-> andar lena aur while ke BAAD ans, dono wahi
+> return ans == INT_MIN ? 0 : ans;
 > ```
 
 > [!NOTE]
@@ -894,18 +858,14 @@ upar FRUIT ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala FRUIT INTO BASKETS (LC-904) hi copy kar, bas ek jagah badla
+> **▸ COPY + TEMPLATE** = upar wala FRUIT INTO BASKETS (LC-904) hi copy kar, bas `> 2` ki jagah `> k`
 >
 > ```
-> index:  0  1  2  3  4                    k = 2
-> s    :  e  c  e  b  a                    3  ->  "ece" (index 0-2), sirf e aur c
+> s = e c e b a,  k = 2              jawab 3
 >
-> while (mp.size() > k)                    fruit me 2 tha, yahan k.  Bas
+> while (mp.size() > k)
 >
->         j = 3 (b)     e, c, b  ->  3 alag > 2, kharab
->
-> mp.erase wahi                            <- YAHAN FISLA THA (erase nahi: khaali entry padi rehti,
->                                             3 alag hi gine jaate)
+> mp.erase wahi                      <- YAHAN FISLA THA (yahan bhi erase nahi kiya)
 > ```
 >
 > k = 1 se ek baar aur chala: 1 aayega (bagal ke do character kabhi same nahi).
@@ -1042,28 +1002,27 @@ upar FRUIT / AT-MOST-K ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala AT MOST K (LC-340) hi copy kar (naam atMostK), bas do jagah badla
+> **▸ COPY + TEMPLATE** = upar wala AT MOST K (LC-340) hi copy kar (naam atMostK), bas ab lambi nahi, ginti
 >
 > ```
-> index :  0  1  2  3  4       k = 2
-> nums  :  1  2  1  2  3       7  ->  [1,2] [2,1] [1,2] [2,3] [1,2,1] [2,1,2] [1,2,1,2]
+> nums = 1 2 1 2 3,  k = 2           jawab 7
+>
+> atMostK(fruits, k):
+>
+> int count = 0;                     <- YAHAN FISLA THA (INT_MIN rakha, ginti 0 se)
+>
+> wahi while, wahi erase, phir ans ki jagah:
+>
+>     count += j - i + 1;            j pe khatam hone wale saare = window ki length
+>
+> return count;
 >
 >
-> badla 1, atMostK me:     count = 0                 GINTI hai, 0 se
->                                                    <- YAHAN FISLA THA (INT_MIN se shuru kiya)
+> subarraysWithKDistinct(nums, k):
 >
->          while ke BAAD:   count += j - i + 1;       j pe KHATAM hone wale saare = window ki length
->
->         j = 2, window [1,2,1]       yahan khatam: [1] [2,1] [1,2,1]       + 3
->
->
-> badla 2, asli function:  return atMostK(nums, k) - atMostK(nums, k - 1);
->
->         atMostK(nums, 2) = 12      1 alag wale + 2 alag wale
->         atMostK(nums, 1) = 5       sirf 1 alag wale
->         12 - 5 = 7                 theek 2 alag wale
->
->     k = 1 pe atMostK(nums, 0) apne aap 0, alag if nahi     <- YAHAN FISLA THA (special-case likha)
+> return atMostK(nums, k) - atMostK(nums, k - 1);
+>                                    <- YAHAN FISLA THA (k = 1 ke liye alag if likha, zaroorat nahi)
+>     "zyada se zyada 2 alag" me se "zyada se zyada 1 alag" hataya, bacha theek 2 alag
 > ```
 
 > [!NOTE]
