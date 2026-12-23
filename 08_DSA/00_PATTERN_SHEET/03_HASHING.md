@@ -580,13 +580,13 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 > ```diff
 > nums :  1  2  3  4  5,   k = 3      jawab 4         1 + 2,  1 + 5,  2 + 4,  4 + 5
 >
-> -mp[0] = 1;   FISLA: wo SUBARRAY wala hai, yahan jodi me do ASLI number chahiye (2-Nov)
+> -mp[0] = 1;   FISLA: [3] akela tha, phir bhi 1 jodi gin li. Ye line Subarray Sum K ki hai, yahan nahi
 > mp khaali
 > long long count = 0;                int nahi, jode bahut ban sakte
 >
 > for (auto &it : nums)
 >     int rem = (it % k + k) % k;     + k kyun: minus number, -1 % 3 = -1
-> -   count += mp[k - rem];   FISLA: rem 0 ka saathi 3 ban gaya, 0 chahiye. [3, 6] pe 0 aaya (11-Aug, 2-Nov)
+> -   count += mp[k - rem];   FISLA: [3, 6] me 3 to mp[0] me baitha tha, mp[3] dekh raha tha. 0 jodi aayi, sahi 1
 >     count += mp[(k - rem) % k];
 >                                     5 aaya: rem 2, saathi rem 1  ->  1 aur 4, do jodi
 >     mp[rem]++;
@@ -710,14 +710,13 @@ Kyun:   0, 1, 2 = chain 3. dohra 1 chain lambi nahi karta.
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```diff
+> ```
 > nums :  100  4  200  1  3  2        jawab 4         1, 2, 3, 4
 >
 > int ans = INT_MIN;
 > saare nums ek set st me
 >
-> -for (auto &num : nums)   FISLA: SET pe ghoomo, warna dohre number pe wahi chain phir ginta (teeno REDO)
-> for (int num : st)
+> for (int num : st)                  set pe, nums pe nahi: [1, 1, 1, 2, 3] me wahi chain 3 baar ginte, slow
 >     if (!st.count(num - 1))         num - 1 hai to ye beech ka hai, chhodo
 >         int currNum = num;
 >         int count = 1;              har SHURU pe wapas 1
