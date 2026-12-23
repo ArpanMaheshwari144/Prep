@@ -116,6 +116,42 @@
 >
 > **`index` ka kaam bas itna (Arpan, 23-Dec):** "is call ka loop kahan se shuru hua". EK call ke andar hilta sirf `i` hai; `index` NAYI call me badalta (`solve(i + 1)` bheja to wahan index = i + 1). Phir bhi rakhte hain, kyunki Subsets II / Comb Sum II (`i != index`) aur Palindrome (`substr(index, ...)`) me shuruaat yaad chahiye.
 >
+> **1. HAR CALL KA APNA `index`, APNA `i`** (Arpan, 23-Dec: "int index likha hai, address se pass nahi ho raha, naya variable ban gaya")
+> ```
+> [1, 2, 3]
+> CALL 1   index = 0    i = 0,  1 liya        solve(1) bheja
+> CALL 2   index = 1    i = 1,  2 liya        solve(2) bheja
+> CALL 3   index = 2    i = 2,  3 liya        [1,2,3], phir khatam
+>
+> wapas CALL 2 me       index abhi bhi 1      i = 1 se aage, i = 2      [1,3]
+> wapas CALL 1 me       index abhi bhi 0      i = 0 se aage, i = 1      [2]
+>
+> index wahi purana mila, par loop 0 se dobara NAHI chalta: i jahan chhoda tha, uske aage se.
+> ```
+>
+> **2. `temp` ko pop kyun, `index` ko kyun nahi?**
+> ```
+> int index             & nahi     har call ka naya         wapas aao, purana waisa hi
+> vector<int> &temp     & hai      saari call ka EK hi      isliye pop_back haath se
+> ```
+> (wahi & jo Shift phir Swap me laga reh gaya tha, aur asli array hi sort ho gaya)
+>
+> **3. `i != index` me index kyun? `[1, 2, 2]`, temp = [1], index = 1**
+> ```
+> i = 1, pehla 2 liya          [1,2]       andar gaye, wahan index = 2
+>      i = 2, doosra 2         [1,2,2]     i == index, is loop ka PEHLA: le lo, neeche juda
+> i = 2, wahi purana loop      [1,2]       i != index, yahan 2 rakh chuke: chhodo
+>
+> i != 0 likha to [1,2,2] aur [2,2] dono gum
+> ```
+>
+> **4. Letter Combinations me `i = index` likh diya to? `"23"`**
+> ```
+> index = kaunsa DIGIT (dabba),   i = us digit ka kaunsa AKSHAR (dabbe ke andar)
+> doosre digit pe index = 1, loop i = 1 se: "def" me seedha e, saare d gum. 9 ki jagah 6
+> A mil gaya, ab 3 ka D chahiye  ->  agla dabba  ->  solve(index + 1)
+> ```
+>
 > Ek line: **kram matter -> loop `0` se, nahi to `index` se. Dobara le sakte -> `i`, nahi to `i + 1`. Loop kisi aur cheez pe -> `index + 1`.**
 
 
