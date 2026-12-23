@@ -1143,9 +1143,6 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 >
 > </details>
 
-> [!IMPORTANT]
-> **SMALLER / GREATER ki SHART:** SMALLER: naya `nums[i]` top se CHHOTA -> `nums[i] < nums[st.top()]`. GREATER: naya top se BADA -> `nums[i] > nums[st.top()]`. Pop karo, `ans[tp] = nums[i]`.
-
 <details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1429,6 +1426,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >
 > ns = upar wala NEXT SMALLER, bas number ki jagah INDEX, aur chhota na mile to n
 >                                    <- YAHAN FISLA THA (-1 rakha tha)
+>      n - 1 bhi nahi: [2,4] me aakhri bar chhoot jaata, 2 aata, sahi 4
 > ps = upar wala PREVIOUS SMALLER, bas number ki jagah INDEX, chhota na mile to -1 hi
 >
 >         ns = [1, 6, 4, 4, 6, 6]
@@ -1440,7 +1438,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >     int width = ns[i] - ps[i] - 1;         <- YAHAN FISLA THA (ek -1 aur laga diya)
 >     ans = max(ans, heights[i] * width);
 >         i = 2: 4 - 1 - 1 = 2,  5 * 2 = 10
->         - 1 isliye ki dono deewar khud andar nahi
+>         - 1 isliye ki dono deewar khud andar nahi. Sirf 4 - 1 = 3 kiya to ek deewar gin li
 >
 > return ans;
 > ```
@@ -1453,22 +1451,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > - **number ki jagah INDEX kyun:** yahan height nahi, deewar ki jagah chahiye.
 > - **har bar pe khade kyun:** sabse bada rectangle kisi na kisi bar ki height jitna hi ooncha hoga.
 
-<br>
-
-> [!IMPORTANT]
-> **width = NS-PS-1 KYUN:** stopper khud andar NAHI -> bars PS+1 se NS-1 tak -> idx 2 (5): PS = 1, NS = 4 -> bars 2 se 3 tak
-> count = (NS-1)-(PS+1)+1 = NS-PS-1 -> (4-1)-(1+1)+1 = 4-1-1 = 2
->
-> ```
-> tera example [2,1,5,6,2,3], 5 wala bar (index 2). har bar ki width 1.
-> 5 ki height ka rectangle kitna phailega?
->   left:  index 1 (height 1) chhota  -> yahan DEEWAR, PS = 1
->   right: index 4 (height 2) chhota  -> yahan DEEWAR, NS = 4
->   beech me: index 2 (5) aur index 3 (6), dono >= 5 -> 1 + 1 = width 2
->   deewar khud andar nahi -> 4 - 1 - 1 = 2  ·  sirf 4 - 1 = 3 -> ek deewar gin li
-> ```
-
-**nS default n kyun (misaal [2,4])**
+<details><summary>nS default n kyun (misaal [2,4]) (khol)</summary>
 
 ```
      KYUN: -1 aur n = array ke BAHAR ki nakli deewar
@@ -1516,6 +1499,8 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 
      FAYDA: NS - PS - 1 edge wale bar pe bhi sahi, alag if-else nahi.
 ```
+
+</details>
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -2017,24 +2002,13 @@ upar HISTOGRAM ka bhai.
 >
 >     maxi = max(maxi, largestRectangleArea(heights));
 >                                    <- YAHAN FISLA THA (j loop ke andar bulaya, row poori nahi bani thi)
->         row 0 ke baad:  1 0 1 0 0
->         row 1 ke baad:  2 0 2 1 1
->         row 2 ke baad:  3 1 3 2 2      yahan 6 mila
->         row 3 ke baad:  4 0 0 3 0      teesra column 3 se 0
+>         row 0 ke baad:  1 0 1 0 0      rectangle 1,  maxi 1
+>         row 1 ke baad:  2 0 2 1 1      rectangle 3,  maxi 3
+>         row 2 ke baad:  3 1 3 2 2      rectangle 6,  maxi 6    (aakhri 3 column, 2 x 3)
+>         row 3 ke baad:  4 0 0 3 0      rectangle 4,  maxi 6    (teesra column 3 se 0)
 >
 > return maxi;
 > ```
->
-> <details><summary>Poora dry run (khol)</summary>
->
-> ```
-> r0 tak khambe :  1  0  1  0  0      -> rectangle 1      maxi = 1
-> r1 tak khambe :  2  0  2  1  1      -> rectangle 3      maxi = 3
-> r2 tak khambe :  3  1  3  2  2      -> rectangle 6      maxi = 6    (c2 se c4, 2 x 3)
-> r3 tak khambe :  4  0  0  3  0      -> rectangle 4      maxi = 6
-> ```
->
-> </details>
 
 <details open><summary><b>CODE</b> (poora)</summary>
 
@@ -3305,25 +3279,6 @@ int carFleet(int target, vector<int> &position, vector<int> &speed) {
     }
     return st.size();
 }
-```
-
-</details>
-
-<details><summary>DRY RUN: target=12, position=[10,8,0,5,3], speed=[2,4,1,1,3] (dry run ke baad khol)</summary>
-
-```
-pair banao {pos, speed}:  (10,2) (8,4) (0,1) (5,1) (3,3)
-sort DESC (manzil ke paas wali pehle):  (10,2) (8,4) (5,1) (3,3) (0,1)
-
-formula: time = (target - pos) / speed
-
-(10,2): (12-10)/2 = 1    stack khaali        -> push 1        stack: [1]
-(8,4):  (12-8)/4  = 1    1 > 1 ? nahi        -> push nahi     stack: [1]      (aage wale ko manzil pe pakda = ek fleet)
-(5,1):  (12-5)/1  = 7    7 > 1 ? haan        -> push 7        stack: [1, 7]   (aage wali 1 ghante me nikal gayi, ye pakad nahi paayi)
-(3,3):  (12-3)/3  = 3    3 > 7 ? nahi        -> push nahi     stack: [1, 7]   (tez hai, 7 wali ko raste me pakda, uske peeche 7 me pahunchegi)
-(0,1):  (12-0)/1  = 12   12 > 7 ? haan       -> push 12       stack: [1, 7, 12]
-
-st.size() = 3 fleet
 ```
 
 </details>
