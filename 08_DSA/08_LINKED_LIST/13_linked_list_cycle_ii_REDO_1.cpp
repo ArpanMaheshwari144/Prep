@@ -49,7 +49,35 @@ struct ListNode
 
 ListNode *detectCycle(ListNode *head)
 {
+    if (head == NULL)
+    {
+        return NULL;
+    }
 
+    ListNode *slow = head;
+    ListNode *fast = head;
+    bool cycle = false;
+    while (fast != NULL && fast->next != NULL)
+    {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast)
+        {
+            cycle = true;
+            break;
+        }
+    }
+
+    if (!cycle)
+        return NULL;
+
+    slow = head;
+    while (slow != fast)
+    {
+        slow = slow->next;
+        fast = fast->next;
+    }
+    return slow;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
