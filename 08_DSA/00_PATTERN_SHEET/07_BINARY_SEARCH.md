@@ -1915,51 +1915,12 @@ int minEatingSpeed(vector<int> &piles, int h) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche ke chaaro me: SHIP (LC-1011), SPLIT ARRAY (LC-410), AGGRESSIVE COWS, BOUQUETS (LC-1482).
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal SHIP (LC-1011) me. Yahi BS copy kar, bas low / high aur solve alag:
 > ```
-> SHIP       packet isi order me D din me bhejne, sabse kam capacity
-> SPLIT      array ke k lagaataar tukde, sabse bada jod jitna chhota ho sake
-> COWS       k gaay alag stall me, sabse kam distance jitni BADI ho sake
-> BOUQUETS   k paas-paas phool = 1 guldasta, m guldaste ke liye kam se kam din
->
-> kyun wahi  JAWAB ek range me hai, aur chal gaya to aage (ya peeche) sab chalega
->
->              KOKO          SHIP           SPLIT        COWS (ULTA)     BOUQUETS
-> mid          speed         capacity       had          distance        din
-> low          1             max(weights)   max(nums)    1               0
-> high         max(piles)    sum(weights)   sum(nums)    max(stalls)     max(bloomDay)
-> solve gine   ghante        din            tukde        gaay            guldaste
-> ginti shuru  0             1              1            1               0
-> chal gaya    hours <= h    days <= D      count <= k   count == k      solve(mid) >= m
-> lautata      bool          bool           bool         bool            int
-> phir         high = mid-1  high = mid-1   high = mid-1 low = mid+1     high = mid-1
-> warna        low = mid+1   low = mid+1    low = mid+1  high = mid-1    low = mid+1
-> khaas        -             -              -            pehle sort      sort NAHI
+> low   = sabse bhaari packet        (1 nahi: Koko speed 1 pe bhi kha leti, yahan packet chadhna to chahiye)
+> high  = saare packet ka jod        ek hi din me sab
+> solve = ghante ki jagah DIN gino   (days 1 se shuru)
 > ```
->
-> - **FARAK sirf 2:** (a) RANGE (low, high)  (b) solve(mid) ka formula (greedy count <= limit?)
->
-> **SAB ME YAHI BAAT:**
->
-> | | chal gaya | to |
-> |---|---|---|
-> | koko | speed k se kha liya | k se badi har speed se bhi khaayega |
-> | ship | capacity C se D din me ho gaya | C se badi har capacity se bhi hoga |
-> | split | sabse bada tukda <= X rakh ke k tukde ban gaye | X se bade har X pe bhi banenge |
-> | cows (ULTA) | distance d pe sab gaayein baith gayi | d se CHHOTI har distance pe bhi baithengi -> HAAN pe right |
-> | guldaste | d din me m guldaste ban gaye | d se zyada har din pe bhi banenge |
->
-> Yaad aaya?
->
-> - Koko me `low = 1` par Ship / Split me `low = max` kyun?
-> - Cows me `high = mid - 1` ki jagah `low = mid + 1` kyun?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Koko speed 1 pe bhi kha leti, bas der lagti. Ship me sabse bhaari packet aur Split me sabse bada number akela to samaana hi chahiye.
-> - Cows me sabse BADI distance chahiye. Chal gaya to aur bada try, yaani right.
->
-> </details>
 
 **Milte-julte (mann ho to):** LC-1283 Find the Smallest Divisor Given a Threshold · LC-1482 Minimum Number of Days to Make m Bouquets
 
@@ -2139,7 +2100,7 @@ int shipWithinDays(vector<int> &weights, int days) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche wale SPLIT ARRAY (LC-410) me sabse seedha: din ki jagah tukde. Baaki bhai upar KOKO ki table me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal SPLIT ARRAY (LC-410) me. Yahi code copy kar, bas din = tukde, capacity = had.
 
 **Milte-julte (mann ho to):** LC-2064 Minimized Maximum of Products Distributed to Any Store
 
@@ -2292,7 +2253,11 @@ int splitArray(vector<int> &nums, int k) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar KOKO aur SHIP me, neeche COWS aur BOUQUETS me. (Koko ke neeche paanchon ki ek table hai.)
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal AGGRESSIVE COWS me. KOKO ka BS copy kar, bas ULTA:
+> ```
+> sabse BADI distance chahiye. Chal gaya to aur badi try:   low = mid + 1    (KOKO me high = mid - 1)
+> sabse pehle sort
+> ```
 
 **Milte-julte (mann ho to):** GFG Allocate Minimum Pages (Book Allocation) · GFG Painter's Partition
 
@@ -2501,7 +2466,12 @@ int aggressiveCows(vector<int> stalls, int k)
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar KOKO me, aur neeche BOUQUETS me. (Koko ke neeche paanchon ki ek table hai.)
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal BOUQUETS (LC-1482) me. KOKO ka BS copy kar (haan pe phir high = mid - 1), bas:
+> ```
+> low = 0,  high = sabse der se khilne wala din
+> solve = us din tak kitne guldaste bane,  solve(mid) >= m to chal gaya
+> sort NAHI                          (phool paas-paas chahiye, jagah mat badlo)
+> ```
 
 **Milte-julte (mann ho to):** LC-1552 Magnetic Force Between Two Balls (yahi sawaal)
 
@@ -2724,7 +2694,7 @@ int minDays(vector<int> &bloomDay, int m, int k)
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar KOKO me (wahin chaaro bhai ek saath). Iske neeche koi bhai nahi, parivaar yahin khatam.
+> **YE TEMPLATE AUR KAHAN?** Upar KOKO me. Iske neeche koi bhai nahi, parivaar yahin khatam.
 
 **Milte-julte (mann ho to):** LC-1283 Find the Smallest Divisor Given a Threshold
 

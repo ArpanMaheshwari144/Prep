@@ -294,44 +294,11 @@ vector<vector<int>> subsets(vector<int> &nums) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche ke chhe bhai me. Sab me push -> solve -> pop wahi, bas:
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal COMBINATIONS (LC-77) me. Yahi code copy kar, push -> solve -> pop wahi, bas:
 > ```
-> COMBINATIONS (LC-77)
->     sawaal       1 se n me se k number chuno, saare tareeke
->     kyun wahi    order matter nahi, sirf aage wale lo
->     bas          record sirf jab temp.size() == k, phir return      (har call me nahi)
->                  loop  i <= n  tak, push me number khud i           (nums hai hi nahi)
->                  pehli call 1 se, 0 se nahi
->
-> COMBINATION SUM (LC-39)
->     sawaal       jod = target, ek number kitni bhi baar
->     kyun wahi    order matter nahi, sirf aage wale lo
->     bas          target < 0 pe return, target == 0 pe record + return
->                  solve(i + 1)  ki jagah  solve(i), target me se number ghata ke   (dobara le sakte)
->
-> COMBINATION SUM II (LC-40)
->     sawaal       jod = target, dohraaye number, har index ek hi baar
->     kyun wahi    Combination Sum hi, par agli call phir i + 1
->     bas          pehle sort, loop me  i != index && candidates[i] == candidates[i - 1]  ->  continue
->
-> SUBSETS II (LC-90)
->     sawaal       saare ALAG subsets, par nums me dohraaye number
->     kyun wahi    Subsets hi, har call me record
->     bas          pehle sort, loop me  i != index && nums[i] == nums[i - 1]  ->  continue
->
-> PERMUTATIONS (LC-46)
->     sawaal       saare order, [1,2] aur [2,1] alag
->     kyun wahi    push -> solve -> pop wahi
->     bas          record sirf jab temp.size() == nums.size(), phir return
->                  loop har baar 0 se, index hai hi nahi
->                  used[]: le chuke to continue. Lete waqt true, wapas aate waqt false
->
-> PALINDROME PARTITIONING (LC-131)
->     sawaal       string ko tukdon me kaato, har tukda palindrome
->     kyun wahi    loop index se, agli call i + 1 se
->     bas          number ki jagah TUKDA:  s.substr(index, i - index + 1)
->                  push se pehle jaanch:   isPalindrome(s, index, i)
->                  record sirf jab index >= s.size(), phir return
+> record sirf jab temp.size() == k, phir return      (har call me nahi)
+> loop  i <= n  tak, push me number khud i           (nums hai hi nahi)
+> pehli call 1 se, 0 se nahi
 > ```
 
 <details><summary>PURANA TAREEKA: lo / chhodo (ab nahi chalate, sirf yaad ke liye) (khol)</summary>
@@ -517,6 +484,13 @@ void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp)
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal COMBINATION SUM (LC-39) me. SUBSETS ka code copy kar, bas:
+> ```
+> target < 0 pe return,  target == 0 pe record + return
+> solve(i + 1)  ki jagah  solve(i), target me se number ghata ke       (dobara le sakte)
+> ```
+
 **Milte-julte (mann ho to):** LC-216 Combination Sum III
 
 
@@ -682,14 +656,11 @@ void solve2(vector<int> &candidates, int target, vector<vector<int>> &ans, int i
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar SUBSETS me, aur neeche wale COMBINATION SUM II (LC-40) me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal COMBINATION SUM II (LC-40) me. Yahi code copy kar, bas:
 > ```
-> COMBINATION SUM II (LC-40)
-> sawaal       jod = target hi, bas dohraaye number hain aur har index ek hi baar
-> kyun wahi    target ghatao, minus pe ruko, 0 pe record
-> bas          pehli call se pehle sort
->              loop me push se pehle  i != index && candidates[i] == candidates[i - 1]  ->  continue
->              agli call me  i  ki jagah  i + 1
+> pehli call se pehle sort
+> loop me push se pehle  i != index && candidates[i] == candidates[i - 1]  ->  continue
+> agli call me  i  ki jagah  i + 1                   (har index ek hi baar)
 > ```
 
 <details><summary>PURANA TAREEKA: lo / chhodo (ab nahi chalate, sirf yaad ke liye) (khol)</summary>
@@ -898,6 +869,13 @@ ans = [1,1,6], [1,2,5], [1,7], [2,6]
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal SUBSETS II (LC-90) me. SUBSETS ka code copy kar, bas yahan wali do cheez:
+> ```
+> pehle sort
+> loop me wahi skip   i != index && nums[i] == nums[i - 1]  ->  continue
+> ```
+
 **Milte-julte (mann ho to):** LC-47 Permutations II (wahi dohra skip)
 
 
@@ -1041,6 +1019,14 @@ vector<vector<int>> subsetsWithDup(vector<int> &nums)
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal PERMUTATIONS (LC-46) me. SUBSETS ka code copy kar, bas:
+> ```
+> record sirf jab temp.size() == nums.size(), phir return
+> loop har baar 0 se, index hai hi nahi
+> used[]: le chuke to continue. Lete waqt true, wapas aate waqt false
+> ```
 
 **Milte-julte (mann ho to):** LC-491 Non-decreasing Subsequences
 
@@ -1192,6 +1178,14 @@ void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vect
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal PALINDROME PARTITIONING (LC-131) me. SUBSETS ka code copy kar, bas:
+> ```
+> number ki jagah TUKDA:   s.substr(index, i - index + 1)
+> push se pehle jaanch:    isPalindrome(s, index, i)
+> record sirf jab index >= s.size(), phir return
+> ```
 
 **Milte-julte (mann ho to):** LC-47 Permutations II · LC-1079 Letter Tile Possibilities
 

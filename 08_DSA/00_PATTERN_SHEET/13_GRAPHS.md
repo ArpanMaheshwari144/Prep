@@ -364,19 +364,10 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche CONNECTED COMPONENTS (LC-323) aur CLONE GRAPH (LC-133) me.
+> **YE TEMPLATE AUR KAHAN?** ISLANDS ke baad wale CONNECTED COMPONENTS (LC-323) me. Yahi BFS copy kar, bas:
 > ```
-> CONNECTED COMPONENTS (LC-323)
-> sawaal       kitne alag group hain
-> kyun wahi    ek group poora ghoomna = yahi BFS
-> bas          source ek nahi        har andekhe i se BFS shuru, count++
->              node == destination wali line nahi
->
-> CLONE GRAPH (LC-133)
-> sawaal       poore graph ki nayi copy banao
-> kyun wahi    ek node diya, wahin se poora graph ghoomna = yahi BFS
-> bas          vis ki jagah          mp = purana node -> naya node (mp me hai = dekh chuke)
->              har padosi pe         naya nahi bana to banao, phir hamesha jodo
+> source ek nahi:     har andekhe i se BFS shuru, count++
+> node == destination wali line nahi
 > ```
 
 **Milte-julte (mann ho to):** LC-841 Keys and Rooms
@@ -556,28 +547,11 @@ int numIslands(vector<vector<char>> &grid) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche teeno bhai me: CONNECTED COMPONENTS (LC-323), IS BIPARTITE (LC-785), MAX AREA OF ISLAND (LC-695).
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal CONNECTED COMPONENTS (LC-323) me. Wahi "har andekhe pe naya traversal, count++", bas:
 > ```
-> CONNECTED COMPONENTS (LC-323)
-> sawaal       n node aur edges diye, kitne alag group hain
-> kyun wahi    har andekhe pe naya traversal, count++
-> bas          grid ka loop (i, j)    ki jagah   i = 0 se n - 1
->              grid[i][j] == '1'      ki jagah   !vis[i]
->              DFS chaaron taraf      ki jagah   BFS, padosi adj[node] se
->
-> IS BIPARTITE (LC-785)
-> sawaal       node do group me baanto, har edge ke dono sire alag group me
-> kyun wahi    graph tukdon me ho sakta, har andekhe node pe naya BFS
-> bas          grid[i][j] == '1'      ki jagah   color[i] == -1
->              count++                ki jagah   BFS false laaya to return false
->              andekhe padosi ko ulta rang, dekha hua same rang ka nikla to false
->
-> MAX AREA OF ISLAND (LC-695)
-> sawaal       sabse bade island me kitne cell
-> kyun wahi    wahi grid, wahi dubana
-> bas          DFS base me            return;    ki jagah   return 0;
->              DFS ke ant me          return 1 + left + right + upar + neeche;
->              count++                ki jagah   ans = max(ans, DFS(i, j));
+> grid ka loop (i, j)    ki jagah   i = 0 se n - 1
+> grid[i][j] == '1'      ki jagah   !vis[i]
+> DFS chaaron taraf      ki jagah   BFS, padosi adj[node] se
 > ```
 
 **Milte-julte (mann ho to):** LC-1254 Number of Closed Islands · LC-733 Flood Fill
@@ -734,12 +708,10 @@ int countComponents(int n, vector<vector<int>> &edges) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Bahar ka loop upar ISLANDS me, andar ka BFS upar PATH EXISTS me. Neeche IS BIPARTITE (LC-785) me bhi yahi.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal IS BIPARTITE (LC-785) me. Wahi bahar loop, wahi BFS, bas:
 > ```
-> sawaal       node do group me baanto, har edge ke dono sire alag group me
-> kyun wahi    wahi bahar loop, wahi BFS
-> bas          vis                    ki jagah   color (-1 = andekha)
->              dekhe hue padosi ko chhodo nahi, milao: same rang to return false
+> vis                    ki jagah   color (-1 = andekha), andekhe padosi ko ulta rang
+> dekhe hue padosi ko chhodo nahi, milao: same rang to return false
 > ```
 
 **Milte-julte (mann ho to):** LC-547 Number of Provinces
@@ -969,7 +941,12 @@ bool isBipartite(vector<vector<int>> &graph) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar CONNECTED COMPONENTS (LC-323) me, wahan color ki jagah vis.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal MAX AREA OF ISLAND (LC-695) me ye nahi, ISLANDS (LC-200) ka code copy kar, bas:
+> ```
+> DFS base me            return;    ki jagah   return 0;
+> DFS ke ant me          return 1 + left + right + upar + neeche;
+> count++                ki jagah   ans = max(ans, DFS(i, j));
+> ```
 
 **Milte-julte (mann ho to):** LC-886 Possible Bipartition
 
@@ -3027,23 +3004,12 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche dono bhai me: CHEAPEST FLIGHTS (LC-787) aur MIN COST TO CONNECT ALL POINTS (LC-1584, Prim).
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal CHEAPEST FLIGHTS (LC-787) me. Wahi dist[], wahi "sasta mila to dist badlo, andar daalo", bas:
 > ```
-> CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
-> sawaal       src se dst sabse sasta kiraya, beech me zyada se zyada k stop
-> kyun wahi    KUL kiraya chahiye, isliye wahi dist[], wahi "sasta mila to dist badlo, andar daalo"
-> bas          adj dono taraf         ki jagah   ek hi taraf (flight u -> v)
->              heap {dist, node}      ki jagah   queue {stops, {node, distance}}
->              wt > dist[node]        ki jagah   stops > k    ->  continue
->              return dist            ki jagah   dist[dst], 1e9 hi raha to -1
->
-> MIN COST TO CONNECT ALL POINTS (LC-1584, Prim)
-> sawaal       saare points jodne ki sabse kam keemat
-> kyun wahi    wahi MIN-heap {wt, node}, sabse sasti jod pehle nikaalo
-> bas          edges diye nahi, points se khud banao
->              dist[]                 ki jagah   vis[] + sum
->              wt > dist[node]        ki jagah   vis[node]    ->  continue
->              push me wt + edge      ki jagah   sirf edge ka wt (poora raasta nahi, jodne ki keemat)
+> adj dono taraf         ki jagah   ek hi taraf (flight u -> v)
+> heap {dist, node}      ki jagah   queue {stops, {node, distance}}
+> wt > dist[node]        ki jagah   stops > k    ->  continue
+> return dist            ki jagah   dist[dst], 1e9 hi raha to -1
 > ```
 
 **Milte-julte (mann ho to):** LC-743 Network Delay Time · LC-1514 Path with Maximum Probability
@@ -3308,7 +3274,13 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar DIJKSTRA me. Neeche Min Cost to Connect (Prim) bhi Dijkstra ka bhai hai, par wahan dist[] nahi, vis[] + sum.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal MIN COST TO CONNECT ALL POINTS (LC-1584, Prim) me ye nahi, DIJKSTRA ka code copy kar, bas:
+> ```
+> edges diye nahi, points se khud banao
+> dist[]                 ki jagah   vis[] + sum
+> wt > dist[node]        ki jagah   vis[node]    ->  continue
+> push me wt + edge      ki jagah   sirf edge ka wt (poora raasta nahi, jodne ki keemat)
+> ```
 
 **Milte-julte (mann ho to):** LC-1928 Minimum Cost to Reach Destination in Time
 

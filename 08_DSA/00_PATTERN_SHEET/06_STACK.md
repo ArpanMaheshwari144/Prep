@@ -298,57 +298,10 @@ vector<int> nextGreater(vector<int> &nums) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche ke nau bhai me. Kyun wahi: har ek me har element ka agla / pichhla PEHLA bada ya chhota chahiye.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal DAILY TEMPERATURES (LC-739) me. Yahi code copy kar, bas:
 > ```
-> bhai                             sawaal ek line me
-> Next Smaller Element             right me pehla chhota
-> Previous Smaller Element         left me pehla chhota
-> Next Smaller + Prev Greater      right me pehla chhota, aur left me pehla bada
-> Daily Temperatures               kitne din baad pehla garam din
-> Next Greater Element II          array gol hai, ghoom ke bhi agla bada
-> Largest Rectangle in Histogram   bars pe sabse bada rectangle
-> Sum of Subarray Minimums         har subarray ka min, sabka sum
-> Maximal Rectangle                0 / 1 ki matrix me sirf 1 wala sabse bada rectangle
-> Online Stock Span                aaj ko milake peeche kitne lagaatar din daam kam ya barabar
-> ```
->
-> Ab ZANJEER: har ek pichhle se nikalta hai, sirf "kya badla":
-> ```
-> Next Greater Element
->     -> Next Smaller Element           bas shart ULTI:  nums[st.top()] > nums[i]
->
->     -> Previous Smaller Element       Next Smaller hi, bas loop ULTA:
->                                       for (int i = nums.size() - 1; i >= 0; i--)
->
->     -> Next Smaller + Prev Greater    do function:
->
->                                       Next Smaller  = upar wala hi, seedha loop
->                                           for (int i = 0; i < n; i++)
->                                               while (!st.empty() && nums[i] < nums[st.top()])
->
->                                       Prev Greater  = Next Greater hi (shart wahi), bas loop ULTA
->                                           for (int i = n - 1; i >= 0; i--)
->                                               while (!st.empty() && nums[i] > nums[st.top()])
-> ```
->
-> ```
-> Next Greater Element
->     -> Daily Temperatures (LC-739)    value ki jagah DISTANCE:  ans[tp] = i - tp;
->                                       default 0:  ans(n, 0)     (garam din na mile to 0)
->
->     -> Next Greater Element II        do CHAKKAR:  for (int i = 0; i < 2 * n; i++)
->        (LC-503)                           while (!st.empty() && nums[st.top()] < nums[i % n])
->                                               ans[tp] = nums[i % n];
->                                           st.push(i % n);       (push me bhi i % n)
->                                       ans ka size n hi, 2n nahi:  ans(n, -1)
-> ```
->
-> ```
-> Largest Rectangle in Histogram (LC-84)          <- Next Smaller + Previous Smaller, dono saath
->                                                    ans me INDEX:  ans[tp] = i;
-> Sum of Subarray Minimums (LC-907)               <- Histogram ke PS / NS hi. Bas width nahi, GINTI
-> Maximal Rectangle (LC-85)                       <- Histogram hi, har ROW zameen
-> Online Stock Span (LC-901)            stack me {price, span} ki JODI, index nahi
+> value ki jagah DISTANCE:   ans[tp] = i - tp;
+> default 0:                 ans(n, 0)               (garam din na mile to 0)
 > ```
 
 **Milte-julte (mann ho to):** LC-496 Next Greater Element I
@@ -508,7 +461,12 @@ vector<int> dailyTemperatures(vector<int> &temps) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar NEXT GREATER me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal NEXT GREATER ELEMENT II (LC-503) me. NEXT GREATER ka code copy kar, bas do CHAKKAR:
+> ```
+> for (int i = 0; i < 2 * n; i++)
+> nums[i]  ki jagah  nums[i % n],   push me bhi  i % n
+> ans ka size n hi, 2n nahi:  ans(n, -1)
+> ```
 
 **Milte-julte (mann ho to):** LC-1019 Next Greater Node In Linked List
 
@@ -712,7 +670,10 @@ vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka gr
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar NEXT GREATER me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal NEXT SMALLER ELEMENT me. NEXT GREATER ka code copy kar, bas shart ULTI:
+> ```
+> nums[st.top()] > nums[i]
+> ```
 
 **Milte-julte (mann ho to):** LC-496 Next Greater Element I
 
@@ -866,7 +827,10 @@ vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar NEXT GREATER me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal PREVIOUS SMALLER ELEMENT me. Yahi code copy kar, bas loop ULTA:
+> ```
+> for (int i = nums.size() - 1; i >= 0; i--)
+> ```
 
 **Milte-julte (mann ho to):** LC-1475 Final Prices With a Special Discount in a Shop
 
@@ -989,7 +953,11 @@ vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar NEXT GREATER me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal NEXT SMALLER + PREV GREATER me. Do function, dono upar padhe hue:
+> ```
+> Next Smaller  = upar wala hi, loop seedha
+> Prev Greater  = NEXT GREATER hi (shart wahi), bas loop ULTA
+> ```
 
 **Milte-julte (mann ho to):** LC-907 Sum of Subarray Minimums
 
@@ -1187,7 +1155,10 @@ vector<int> prevGreater(vector<int> &nums)
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar NEXT GREATER me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal HISTOGRAM (LC-84) me. NEXT SMALLER + PREVIOUS SMALLER dono copy kar, bas:
+> ```
+> number ki jagah INDEX:   ans[tp] = i;
+> ```
 
 **Milte-julte (mann ho to):** LC-2104 Sum of Subarray Ranges
 
@@ -1611,19 +1582,11 @@ int largestRectangleArea(vector<int> &heights) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche wale SUM OF SUBARRAY MINIMUMS (LC-907) aur MAXIMAL RECTANGLE (LC-85) me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal SUM OF SUBARRAY MINIMUMS (LC-907) me. Wahi ps, ns copy kar, bas:
 > ```
-> Sum of Subarray Minimums (LC-907)
-> sawaal       har subarray ka minimum nikaalo, sabka sum
-> kyun wahi    har element pe khade ho ke wahi dekhna: main kahan tak sabse chhota hoon (ps, ns)
-> bas          nextSmaller me     >      ki jagah  >=            ([2, 2] do baar na gine)
->              width, area, max   ki jagah  ginti:  l = i - ps[i],  r = ns[i] - i
->                                           sum = (sum + arr[i] * l * r) % M
->
-> Maximal Rectangle (LC-85)
-> sawaal       0 / 1 ki matrix me sirf 1 wala sabse bada rectangle
-> kyun wahi    har row ko zameen maano to upar ke 1 khambe ban jaate = Histogram
-> badla        ye poora function har ROW pe ek baar:  maxi = max(maxi, largestRectangleArea(heights))
+> nextSmaller me     >      ki jagah  >=            ([2, 2] do baar na gine)
+> width, area, max   ki jagah  ginti:  l = i - ps[i],  r = ns[i] - i
+>                              sum = (sum + arr[i] * l * r) % M
 > ```
 
 **Milte-julte (mann ho to):** LC-1793 Maximum Score of a Good Subarray · (LC-907 Sum of Subarray Minimums ab neeche, isi ka bhai)
@@ -1868,7 +1831,10 @@ int sumSubarrayMins(vector<int> &arr)
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar HISTOGRAM me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal MAXIMAL RECTANGLE (LC-85) me ye nahi, HISTOGRAM ka poora function har ROW pe ek baar call kar:
+> ```
+> maxi = max(maxi, largestRectangleArea(heights))         (har row = zameen, upar ke 1 = khambe)
+> ```
 
 **Milte-julte (mann ho to):** LC-2104 Sum of Subarray Ranges (min ka sum - max ka sum)
 
@@ -2034,7 +2000,10 @@ int maximalRectangle(vector<vector<int>> &matrix) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar HISTOGRAM me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal ONLINE STOCK SPAN (LC-901) me ye nahi, NEXT GREATER ka pop / push copy kar, bas:
+> ```
+> stack me index nahi, JODI:   {price, span}
+> ```
 
 **Milte-julte (mann ho to):** LC-221 Maximal Square · LC-1504 Count Submatrices With All Ones
 

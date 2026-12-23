@@ -295,53 +295,10 @@ int lengthOfLongestSubstring(string s) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche ke chhe sawaal me. Kyun wahi: sab me lagaatar tukda, j se andar lo, kharab hai tab tak i se nikaalo, while ke BAAD jawab. Badla sirf ANDAR / KHARAB / BAHAR.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal LONGEST REPEATING CHARACTER REPLACEMENT (LC-424) me. Yahi code copy kar, bas:
 > ```
-> Longest Repeating Character Replacement (LC-424)
->     sawaal :  k character badal ke sab same, sabse lambi window
->     andar  :  mp[s[j]]++;
->               maxFreq = max(maxFreq, mp[s[j]]);
->     kharab :  j - i + 1 - maxFreq > k              (badalne wale character k se zyada)
->     bahar  :  mp[s[i]]--;
->               if (mp[s[i]] == 0)
->                   mp.erase(s[i]);
->     shuru  :  maxFreq = INT_MIN
->
->
-> Max Consecutive Ones III (LC-1004)                 <- map nahi, bas ek ginti
->     sawaal :  k zero ko 1 bana ke sabse lambi 1 ki line
->     andar  :  if (nums[j] == 0)
->                   zeroCount++;
->     kharab :  zeroCount > k
->     bahar  :  if (nums[i] == 0)
->                   zeroCount--;
->
->
-> Fruit Into Baskets (LC-904)
->     sawaal :  zyada se zyada 2 type wali sabse lambi line
->     andar  :  mp[fruits[j]]++;
->     kharab :  mp.size() > 2                        (2 se zyada TYPE)
->     bahar  :  mp[fruits[i]]--;
->               if (mp[fruits[i]] == 0)
->                   mp.erase(fruits[i]);             (warna size jhooth bolega)
->
->
-> Longest Substring with At Most K Distinct Characters (LC-340)     <- Fruit wala hi, bas
->     sawaal :  zyada se zyada k alag character, sabse lambi
->     kharab :  mp.size() > k                        (2 ki jagah k)
->
->
-> Subarrays with K Different Integers (LC-992)           <- At Most K wala hi, bas
->     sawaal :  theek k alag number wale subarray kitne
->     ans ki jagah:  count += j - i + 1;             (length nahi, GINTI; count 0 se shuru, INT_MIN se nahi)
->     return atMostK(nums, k) - atMostK(nums, k - 1);
->
->
-> Get Equal Substrings Within Budget (LC-1208)           <- map nahi, ek kharcha
->     sawaal :  s ko t banane ka kharcha budget ke andar, sabse lambi window
->     andar  :  cost += abs(s[j] - t[j]);
->     kharab :  cost > maxCost
->     bahar  :  cost -= abs(s[i] - t[i]);
+> andar  :  mp[s[j]]++ ke saath  maxFreq = max(maxFreq, mp[s[j]]);
+> kharab :  j - i + 1 - maxFreq > k              (badalne wale character k se zyada)
 > ```
 
 **Milte-julte (mann ho to):** LC-1695 Maximum Erasure Value
@@ -490,7 +447,12 @@ int characterReplacement(string s, int k) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar LC-3 me, aur neeche ke baaki lamba wale me (poori list LC-3 ke CODE ke neeche).
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal MAX CONSECUTIVE ONES III (LC-1004) me. Wahi window, bas map ki jagah ek ginti:
+> ```
+> andar  :  if (nums[j] == 0) zeroCount++;
+> kharab :  zeroCount > k
+> bahar  :  if (nums[i] == 0) zeroCount--;
+> ```
 
 **Milte-julte (mann ho to):** LC-2024 Maximize the Confusion of an Exam
 
@@ -660,7 +622,12 @@ int longestOnes(vector<int> &nums, int k) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar LC-3 me, aur neeche GET EQUAL SUBSTRINGS WITHIN BUDGET (LC-1208) me: wahan zero ki ginti ki jagah kharcha.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal FRUIT INTO BASKETS (LC-904) me. Wahi window, bas ginti ki jagah map:
+> ```
+> andar  :  mp[fruits[j]]++;
+> kharab :  mp.size() > 2                        (2 se zyada TYPE)
+> bahar  :  mp[fruits[i]]--;  0 hua to erase     (warna size jhooth bolega)
+> ```
 
 **Milte-julte (mann ho to):** LC-485 Max Consecutive Ones · LC-1493 Longest Subarray of 1's After Deleting One Element
 
@@ -795,7 +762,7 @@ int totalFruit(vector<int> &fruits) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar LC-3 me. Neeche AT MOST K DISTINCT (LC-340) = yahi, bas 2 ki jagah k. Uske neeche K DIFFERENT INTEGERS (LC-992) me bhi yahi window, length ki jagah ginti.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal AT MOST K DISTINCT (LC-340) me. Yahi code copy kar, bas `> 2` ki jagah `> k`.
 
 **Milte-julte (mann ho to):** LC-159 Longest Substring with At Most Two Distinct Characters
 
@@ -903,7 +870,11 @@ int longestKDistinct(string s, int k) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar FRUIT INTO BASKETS (LC-904) me. Neeche K DIFFERENT INTEGERS (LC-992) me yahi window do baar chalti: k se, phir k - 1 se.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal K DIFFERENT INTEGERS (LC-992) me. Yahi function (naam atMostK) do baar call kar, bas:
+> ```
+> length ki jagah GINTI:   count += j - i + 1;   (count 0 se shuru, INT_MIN se nahi)
+> return atMostK(nums, k) - atMostK(nums, k - 1);
+> ```
 
 **Milte-julte (mann ho to):** LC-2958 Length of Longest Subarray With at Most K Frequency
 
@@ -1086,7 +1057,12 @@ int subarraysWithKDistinct(vector<int> &nums, int k) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar AT MOST K (LC-340) aur FRUIT INTO BASKETS (LC-904) me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal GET EQUAL SUBSTRINGS WITHIN BUDGET (LC-1208) me ye nahi, NO-REPEAT (LC-3) ka code copy kar, bas map ki jagah kharcha:
+> ```
+> andar  :  cost += abs(s[j] - t[j]);
+> kharab :  cost > maxCost
+> bahar  :  cost -= abs(s[i] - t[i]);
+> ```
 
 **Milte-julte (mann ho to):** LC-930 Binary Subarrays With Sum · LC-1248 Count Number of Nice Subarrays
 
@@ -1448,8 +1424,6 @@ int minSubArrayLen(int target, vector<int> &nums) {
 > jawab        while ke ANDAR, min                  while ke BAAD, count += j - i + 1;
 > return       size == INT_MAX ? 0 : size           count
 > ```
->
-> MINIMUM WINDOW SUBSTRING (LC-76) me bhi yahi khel: theek hai tab tak chhota karo, ans while ke ANDAR.
 
 **Milte-julte (mann ho to):** LC-862 Shortest Subarray with Sum at Least K (minus number, dhaancha alag)
 
@@ -1777,8 +1751,6 @@ int maxSumK(vector<int> &nums, int k) {
 >              maxSum = INT_MIN, max   ki jagah   minSum = INT_MAX, min      (naam minSumK)
 >              jawab = Total - minSum
 > ```
->
-> FIND ALL ANAGRAMS (LC-438) aur PERMUTATION IN STRING (LC-567) me bhi yahi IF, bas sum ki jagah map.
 
 **Milte-julte (mann ho to):** LC-643 Maximum Average Subarray I · LC-1343 Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold
 
