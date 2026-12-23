@@ -4,31 +4,6 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 **Har heading/link click → seedha wahi note ya folder khul jaata.** Har section ke saath **Kya hai** + **Kyu matter karta** likha hai — kholne se pehle hi pata chal jaaye.
 
 ```
-SAFAR (March: khaali folder)  ->  aaj (19-Dec)
-  Java + Spring poora · Multithreading 01-14 poora (14 lock toolkit 14-Dec) · LLD 11 · 6 project
-  HLD: 25 design (24 + Google Maps), sabka round + API · URL shortener dobara round 13-Dec · har file: Ek nazar -> FR / NFR / Numbers / API -> kadam · 19 foundation · 7 hands-on
-       15-Dec: NAAM KI LIST (scene dekh ke naam: cache, circuit breaker, fail-open / closed), har naam pe hand notes ki line ka link
-       16-17 Dec: NAAM KI LIST me 15 naam (DLQ, outbox, consistent hashing, quorum, backoff + jitter,
-                  presigned URL, fan-out on write, row lock / atomic update, geohash / H3, heartbeat)
-       18-19 Dec: 25 naam (read-your-writes, snowflake, push, ES inverted index, sharding, CDN, Bloom filter,
-                  Saga / 2PC, write-through, sticky session) · rate limiter: Redis gira = faisla (OTP band, baaki khula)
-  DSA: 00 sorting + 19 pattern + OA ginti · 217 problem + 204 REDO = 421 .cpp · pattern sheet (19 file, 211 sawaal)
-       13-Dec: har sawaal ke example LeetCode jaise (Input / Output / Kyun), copy dabba clean look
-       (COPY PE LIKH / AANKH SE DEKH / CODE KI TARAH CHAL / PATTERN AAYA?), tera pehla example,
-       parivaar sirf jab andar ka code same, baaki AKELA apne box me
-       14-15 Dec: har file ka upar wala hissa naye saanche me, RUK dabbe, Hindi safai (bhaari shabd -> English technical)
-       15-Dec: 130 Surrounded + 417 Pacific Atlantic = parivaar "boundary se ulta DFS" · 48 Rotate Image · Burst Balloons har k khol ke
-       16-Dec: 1584 Prim (Dijkstra + 2 line) · Aggressive Cows (BS on answer) · Strength of Soldiers (Telstra OA, sort ki copy pe BS)
-       17-Dec: 658 K Closest (window ke start pe BS) · 735 Asteroid (stack, reverse) · 907 Sum of Subarray Min
-               (histogram ke PS / NS, [2,2] wala barabar ka jaal) · Copy Random REDO_2 · Median REDO_4 (sheet band)
-               sheet 06 me NSL / NSR / NSE / PSE naam ka table (videos ke naam = hamare PS / NS)
-       18-Dec: REDO Soldiers · Aggressive Cows · Prim · 402 Remove K Digits
-       19-Dec: REDO 907 + 658 + 130 Surrounded + 417 Pacific · 1482 Guldaste (BS on answer, solve int) ·
-               912 MERGE SORT -> naya 00_SORTING (folder + sheet, code me example ke number) ·
-               sheet me 23 purane fisle + RUK dabbe · 01_SHURU me "CODE PHATA / TEST LAAL" dabba
-  PRIORITY (19-Dec): pehle HAR sawaal ka kam se kam EK REDO · phir 10 naye (OA ke hisaab se chhaane) · baaki park (PROGRESS)
-  STAR 12 kahani · PR review framework · DB internals
-
 ROZ KA KRAM
   1. SUBAH DSA: REDO 1-2 (C++), jiska ek bhi REDO nahi wo pehle, COPY GATE ke saath
   2. GRILL 5: ghumavdaar sawaal (kahani me lipta, andar purana pattern) -> pattern bol -> sahi to ek example pe copy pe asli case
