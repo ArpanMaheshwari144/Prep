@@ -2478,14 +2478,6 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 
 
 
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Trapping aur Histogram dono baar aapas me mix hue.**
->
-> 1. Sawaal paani ka JOD maang raha hai ya sabse bada ek rectangle?
-> 2. Har index pe paani kisse tay hota hai: left ki sabse oonchi aur right ki sabse oonchi, ya agla chhota?
->
-> Jawab upar "TU YAHAN FISLA THA" wale dabbe me.
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]

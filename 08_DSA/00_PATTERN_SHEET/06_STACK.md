@@ -2536,8 +2536,6 @@ public:
         return false;
     }
 };
-
-// broad-trick: MONOTONIC stack (next-greater + daily-temp = same, bas ans me kya bharo alag).
 ```
 
 </details>

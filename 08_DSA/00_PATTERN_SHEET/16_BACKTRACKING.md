@@ -523,14 +523,6 @@ upar COMBINATIONS ka bhai.
 
 </details>
 
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Combination Sum ko Coin Change samjha tha.**
->
-> 1. Sawaal LIST maang raha hai ya GINTI / minimum?
-> 2. List chahiye to DP table kaam aayegi ya ped pe har raasta likhna padega?
->
-> Jawab upar "TU YAHAN FISLA THA" wale dabbe me.
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]

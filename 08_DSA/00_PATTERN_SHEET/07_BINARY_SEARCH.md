@@ -1321,7 +1321,7 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 >         LEFT sorted
 >         mid 3 (7): 4 <= 7, left sorted
 >
-> -       if (target > nums[low] && target <= nums[mid])   FISLA: = chhoota, yahi array me 4 dhoondha, -1 aaya
+> -       if (target > nums[low] && target <= nums[mid])   FISLA: 4 dhoondho, wo low pe hi hai, > ne chhod diya
 >         if (target >= nums[low] && target <= nums[mid])  high = mid - 1;
 >         else                                             low = mid + 1;
 >             4 se 7 me 0 nahi, low = 4

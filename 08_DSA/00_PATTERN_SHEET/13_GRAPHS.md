@@ -716,14 +716,6 @@ DRY-RUN (triangle 0-1-2):
 
 </details>
 
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Do baar "do group" sun ke DSU pe gaya.**
->
-> 1. Jinke beech edge hai unhe SAME group chahiye ya ALAG?
-> 2. 4 ka gol (0-1-2-3-0) aur 3 ka gol (0-1-2-0): dono me cycle, phir bhi ek true ek false kyun?
->
-> Jawab upar "TU YAHAN FISLA THA" wale dabbe me.
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1735,28 +1727,6 @@ Kyun:   a -> c seedha ek character badal ke. 2 word (a aur c).
     Level 3:  dot, lot               (hot->dot, hot->lot)
     Level 4:  dog, log               (dot->dog, lot->log)
     Level 5:  cog == endWord -> 5    [hit hot dot dog cog = 5 WORDS]
-```
-
-</details>
-
-<details><summary>TEMPLATE: TERA (steps PAIR me) vs MERA (size-loop) (dry run ke baad khol)</summary>
-
-```
-   TERA (level PAIR me)                              │  MERA (per-layer SIZE-loop)
-   ──────────────────────────────────────────────────┼──────────────────────────────────────
-   st = {wordList}   (lookup + visited)              │  st = {wordList}
-   q<pair<string,int>>;  push {beginWord,1}          │  q<string>;  push beginWord;  level=1  // + st.erase(beginWord): begin dobara na aaye
-   while(!q):                                        │  while(!q):
-     word = front.first; steps = front.second; pop   │    sz = q.size();  repeat sz baar:
-     word==endWord -> return steps                   │      word = pop
-     for pos i:  original = word[i]                  │      word==endWord -> return level
-       for ch 'a'..'z':  word[i] = ch                │      for pos i:  original = word[i]
-         word in st? erase(word) +                   │        for ch 'a'..'z':  word[i] = ch
-                     push {word, steps+1}            │          word in st? erase(word) + push word
-       word[i] = original   (RESTORE)                │        word[i] = original   (RESTORE)
-   return 0                                          │    level++   (poora layer khatam)
-                                                     │  return 0
-   FARAK sirf level-track: TERA steps PAIR me (push me steps+1) · MERA size-loop + baad me level++.
 ```
 
 </details>
