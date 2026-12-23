@@ -41,119 +41,9 @@
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find Pivot Index (LC-724) -> Product of Array Except Self (LC-238).**
 >
-> Dhaancha (dono me same, tera hi code): i pe khade ho, KHUD ko chhod ke left wala aur right wala. PEHLE use karo, PHIR apna jodo.
-> ```
-> Find Pivot Index (LC-724)
->     int totalSum = 0;
->     int leftSum = 0;
->     for (int &it : nums)
->         totalSum += it;                            (pehle poore array ka jod)
->     for (int i = 0; i < nums.size(); i++) {
->         int rightSum = totalSum - leftSum - nums[i];
->         if (leftSum == rightSum)                   (PEHLE milao)
->             return i;
->         leftSum += nums[i];                        (PHIR apna jodo)
->     }
->     return -1;                                     (koi index nahi mila)
+> i pe khade ho, KHUD ko chhod ke left wala aur right wala. PEHLE use karo, PHIR apna jodo.
 >
->
-> Product of Array Except Self (LC-238)              <- upar wala, bas jod ki jagah GUNA, aur do patti
->     vector<int> left(n, 1);
->     vector<int> right(n, 1);
->     vector<int> ans(n, 1);
->
->     int prod = 1;                                  (index 0 ke left me koi nahi)
->     for (int i = 0; i < n; i++) {
->         left[i] = prod;                            (PEHLE rakho: i ke left ka guna)
->         prod *= nums[i];                           (PHIR apna guna)
->     }
->
->     prod = 1;                                      (wapas 1: aakhri index ke right me koi nahi)
->     for (int i = n - 1; i >= 0; i--) {             (yahi kaam, peeche se)
->         right[i] = prod;
->         prod *= nums[i];
->     }
->
->     for (int i = 0; i < n; i++)
->         ans[i] = left[i] * right[i];
->     return ans;
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find Pivot Index, LC-724):** `leftSum += nums[i]` check se PEHLE likha tha.
->
-> **Raasta:** nums = [2, 1, -1]   (sahi 0). Ungli i = 0 (2) pe.
->
-> - Uske left me koi hai?
-> - Check ke waqt galat wale me leftSum kitna tha?
-> - Sahi wale me kitna?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Koi nahi.
-> - Galat wale me 2, khud ko pehle hi jod liya. Jawab -1 aaya.
-> - Sahi wale me 0. Isliye pehle milao, PHIR `leftSum += nums[i];`
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find Pivot Index, LC-724):** `rightSum = totalSum - leftSum` likha tha (25-Apr).
->
-> **Raasta:** nums = [1, 7, 3, 6, 5, 6]   (sahi 3). Ungli i = 3 (6) pe. totalSum = 28, leftSum = 11.
->
-> - Haath se gin: right me kitna hai?
-> - Galat wala `totalSum - leftSum` kitna aaya?
-> - Kaun extra gina gaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 5 + 6 = 11.
-> - 28 - 11 = 17.
-> - Khud 6 extra gina. Isliye `totalSum - leftSum - nums[i]` = 28 - 11 - 6 = 11.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Product Except Self, LC-238) JAAL 1: order ulta.**
->
-> **Raasta:** nums = [1, 2, 3, 4]   (sahi left = [1, 1, 2, 6])
->
-> ```
-> pehle prod *= nums[i], phir left[i] = prod:
-> i = 0   prod = 1 * 1 = 1     left[0] = 1
-> i = 1   prod = 1 * 2 = 2     left[1] = 2      (sahi 1)
-> i = 2   prod = 2 * 3 = 6     left[2] = 6      (sahi 2)
-> i = 3   prod = 6 * 4 = 24    left[3] = 24     (sahi 6)
-> ```
->
-> Yaad aaya? `left[i] = prod` aur `prod *= nums[i]` ki jagah badal do to `left[i]` me kya ghus jaata?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Khud `nums[i]` ghus jaata.
-> - `left[i]` me sirf left wale chahiye. Isliye pehle rakho, phir apna guna karo.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Product Except Self, LC-238) JAAL 2: left pass khatam, seedha right pass.**
->
-> **Raasta:** wahi nums = [1, 2, 3, 4]   (sahi ans = [24, 12, 8, 6])
->
-> ```
-> left pass ke baad     prod = 24
-> i = 3   right[3] = 24       (sahi 1)       prod = 24 * 4  = 96
-> i = 2   right[2] = 96       (sahi 4)       prod = 96 * 3  = 288
-> i = 1   right[1] = 288      (sahi 12)      prod = 288 * 2 = 576
-> i = 0   right[0] = 576      (sahi 24)
-> ans = [576, 288, 192, 144]      (sahi [24, 12, 8, 6])
-> ```
->
-> - Index 3 ke right me koi hai?
-> - To right[3] me 24 kahan se aa gaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Koi nahi. right[3] = 1 hona chahiye.
-> - 24 left pass ka bacha hua `prod` hai. Isliye right pass se pehle `prod = 1;`
->
-> </details>
+> **Pehle sawaal padh.** Pivot me code hi template hai, Product ka template sawaal ke neeche.
 
 ### ▸ FIND PIVOT INDEX (LC-724)
 
@@ -188,50 +78,12 @@ Output: 0
 Kyun:   index 0 (2): left me kuch nahi = 0, right 1 + (-1) = 0. Barabar, isliye 0.
 ```
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> **▸ COPY PE LIKH**
->
-> ```
-> nums :  1   7   3   6   5   6
-> ```
->
-> **▸ AANKH SE DEKH** (wo pehla index jiske left ka jod = right ka jod, khud kisi taraf nahi)
->
-> ```
-> index 3 (6):  left 1 + 7 + 3 = 11,  right 5 + 6 = 11   -> jawab 3
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> pehle poora jod:  1 + 7 + 3 + 6 + 5 + 6 = 28
-> i = 0   aaya 1   left 0   right 27   barabar ? nahi
-> i = 1   aaya 7   left 1   right 20   barabar ? nahi
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Right ko har index pe gin-gin ke nikaala? Poora jod 28, left, aur khud: inse right kaise banega?
-> 2. i = 1 pe left 1 hai, 8 nahi: 7 left me kab judega, check se pehle ya baad?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **left chalta jod, 0 se shuru:** index 0 ke left me koi nahi.
-> - **right = total - left - khud:** right ka alag loop nahi.
-> - **`leftSum += nums[i]` check ke BAAD:** khud kisi taraf nahi gina jaata. Pehle jodta to `[2, 1, -1]` pe -1 aata (sahi 0).
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `leftSum += nums[i]` check se pehle (khud left me gina)
+> `leftSum += nums[i]` check se pehle likha tha (khud left me gina). `[2, 1, -1]`: index 0 pe leftSum 2 ho gaya, -1 aaya (sahi 0). Pehle milao, phir jodo.
 >
 > - 25-Apr: rightSum = total - leftSum likha, pivot khud bhi right me gin liya. [1,7,3,6,5,6] pe i = 3: aaya 28 - 11 = 17, sahi 28 - 11 - 6 = 11. right = total - left - nums[i].
->
-> </details>
 
 **CODE**
 ```cpp
@@ -249,6 +101,13 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
     return -1;
 }
 ```
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal PRODUCT EXCEPT SELF (LC-238) me. Wahi "pehle use karo, phir apna jodo", bas:
+> ```
+> jod ki jagah GUNA, 1 se shuru
+> do baar: left se, phir right se
+> ```
 
 **Milte-julte (mann ho to):** LC-1991 Find the Middle Index in Array
 
@@ -307,43 +166,23 @@ upar PIVOT ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (division `/` mana)
+> **▸ COPY + TEMPLATE** = upar wala PIVOT hi, bas jod ki jagah GUNA, aur do baar (left se, phir right se)
 >
 > ```
-> nums :  1   2   3   4
+> nums :  1  2  3  4                  jawab [24, 12, 8, 6]        division mana
+>
+> int prod = 1;
+> for (int i = 0; i < n; i++)
+>     left[i] = prod;                 <- YAHAN FISLA THA (pehle guna kiya: khud bhi ghus gaya)
+>     prod *= nums[i];                left = 1  1  2  6
+>
+> prod = 1;                           <- YAHAN FISLA THA (bhoola: left ka bacha 24 saath chala gaya)
+> for (int i = n - 1; i >= 0; i--)
+>     right[i] = prod;
+>     prod *= nums[i];                right = 24  12  4  1
+>
+> ans[i] = left[i] * right[i];        24  12  8  6
 > ```
->
-> **▸ AANKH SE DEKH** (har index pe baaki sabka guna)
->
-> ```
-> 1 -> 2 x 3 x 4 = 24    2 -> 1 x 3 x 4 = 12    3 -> 1 x 2 x 4 = 8    4 -> 1 x 2 x 3 = 6
-> ```
->
-> **▸ CODE KI TARAH CHAL** (left se, prod = 1)
->
-> ```
-> i = 0   aaya 1   left[0] = 1 likho      -> prod = 1 x 1 = 1
-> i = 1   aaya 2   left[1] = 1 likho      -> prod = 1 x 2 = 2
-> i = 2   aaya 3   left[2] = 2 likho      -> prod = 2 x 3 = 6
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. i = 1 pe pehle prod *= 2 karta, phir likhta, to left[1] kitna aata? Sahi hai?
-> 2. Right walon ka guna kis disha se chaloge, aur prod kis number se shuru hoga?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **do pass:** left -> right me left guna, right -> left me right guna, `ans = left x right`.
-> - **ASSIGN PEHLE, UPDATE BAAD:** warna khud bhi guna me aa jaata.
-> - **right pass se pehle `prod = 1`:** left pass ka bacha 24 saath mat le jao.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> pehle `prod *= nums[i]`, phir `left[i] = prod` · right pass se pehle `prod = 1` nahi (left ka bacha saath)
->
-> </details>
 
 <br>
 
@@ -385,43 +224,7 @@ vector<int> productExceptSelf(vector<int> &nums) {
 #### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: seedha running sum.**
-> Khaas lines:
-> ```
-> Find the Highest Altitude (LC-1732)
-> int sum = 0;
-> int maxi = 0;                                      (shuru ki 0 height bhi gino)
-> for (int i = 0; i < gain.size(); i++) {
->     sum += gain[i];
->     maxi = max(maxi, sum);
-> }
-> return maxi;
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find the Highest Altitude, LC-1732):** `maxi = INT_MIN` rakha tha.
->
-> **Raasta:** gain = [-4, -3, -2, -1, 4, 3, 2]   (sahi 0). Copy pe altitude ki line likh, shuru ka point bhi.
->
-> - Sabse unchi kaunsi?
-> - Wo loop ke `sum` me kabhi aati hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> shuru                0        <- loop se pehle, sum me kabhi nahi aata
-> gain -4   sum =     -4
-> gain -3   sum =     -7
-> gain -2   sum =     -9
-> gain -1   sum =    -10
-> gain  4   sum =     -6
-> gain  3   sum =     -3
-> gain  2   sum =     -1        <- loop me sabse unchi yahi
-> ```
->
-> - Shuru wali 0 sabse unchi.
-> - Kabhi nahi aati. Isliye INT_MIN se jawab -1 aaya. `maxi = 0` se 0 bhi gina jaata.
->
-> </details>
+> **Arpan bhai, ye AKELA hai: seedha running sum. Code hi template hai.**
 
 ### ▸ FIND THE HIGHEST ALTITUDE (LC-1732)
 
@@ -454,47 +257,10 @@ Output: 3
 Kyun:   altitude :  0  1  3. Sabse unchi 3.
 ```
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> **▸ COPY PE LIKH** (cyclist altitude 0 se shuru)
->
-> ```
-> gain :  -5   1   5   0   -7
-> ```
->
-> **▸ AANKH SE DEKH** (raste me sabse unchi altitude)
->
-> ```
-> 0 -> -5 -> -4 -> 1 -> 1 -> -6      sabse unchi 1
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> shuru           altitude 0
-> i = 0   gain -5   altitude 0 + (-5) = -5
-> i = 1   gain 1    altitude -5 + 1 = -4
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Sabse unchi ko kis number se shuru karoge? Shuru ki altitude 0 bhi ek point hai ya nahi?
-> 2. Altitude yaad rakhne ko array chahiye, ya kuch aur?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **ek chalta jod:** `sum += gain[i]`, array nahi.
-> - **`maxi = 0`:** shuru ki altitude 0 bhi ek point hai; sab minus ho to jawab 0.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `maxi = INT_MIN` (shuru ki altitude 0 chhooti)
->
-> </details>
+> `maxi = INT_MIN` rakha tha (shuru ki altitude 0 chhooti). `[-4, -3, -2, -1, 4, 3, 2]`: loop me sabse unchi -1, par shuru wali 0 usse unchi. Isliye `maxi = 0`.
 
 **CODE**
 ```cpp
@@ -1006,52 +772,7 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 #### ── AKELA SAWAAL (koi parivaar nahi): COUNT SUBARRAYS WITH MAX == K, lastWall aur lastK ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: K se bada = deewar (lastWall), K mila to lastK; lastK deewar ke baad ho to count += lastK - lastWall.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Count Subarrays with Max == K
-> int lastWall = -1;                                 (abhi koi deewar nahi)
-> int lastK = -1;                                    (abhi koi K nahi)
-> long long count = 0;                               (n^2 / 2 tak jaata, int me nahi samata)
-> for (int i = 0; i < arr.size(); i++) {
->     if (arr[i] > K)
->         lastWall = i;                              (DEEWAR, isse paar nahi; INDEX rakho, value nahi)
->     if (arr[i] == K)
->         lastK = i;
->     if (lastK > lastWall)
->         count += lastK - lastWall;
-> }
-> return count;
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Subarrays with Max == K):** `lastWall = arr[i]` likha tha (7-Nov REDO_2).
->
-> **Raasta:** arr = [8, 2, 1, 3, 4, 5, 1, 10], K = 3   (sahi 3). Ungli i = 3 (3) pe.
->
-> - Tukda index 1, 2 ya 3 se shuru ho sakta. Kitne tukde?
-> - Galat wale me lastWall = 8. `lastK > lastWall` sach hua?
-> - Sahi wale me lastWall kitna, aur `lastK - lastWall` kitna?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 3 tukde.
-> - 3 > 8 jhooth. count 0 hi reh gaya.
-> - lastWall = 0 (8 ka INDEX). 3 - 0 = 3. Isliye `lastWall = i;`
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Subarrays with Max == K):** `if (lastK > lastWall)` chhod diya tha.
->
-> **Raasta:** wahi arr, ungli i = 4 (4) pe. lastK = 3, lastWall = 4.
->
-> - Seedha ghata ke jod diya to count me kya juda?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 3 - 4 = -1 juda, ginti ghat gayi.
-> - K deewar ke BAAD ho tabhi jodo: `if (lastK > lastWall)`.
->
-> </details>
+> **Arpan bhai, ye AKELA hai, iski apni trick: K se bada = deewar (lastWall), K mila to lastK; lastK deewar ke baad ho to count += lastK - lastWall.** Yaad aa gaya to badhiya; nahi to sawaal ke neeche template dekh le.
 >
 > **JAAL (Count Subarrays with Max == K): lastWall shuru me kya?**
 >
@@ -1223,38 +944,25 @@ answer = 4
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** K = 3
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> arr :  8   2   1   3   4   5   1   10
+> index :  0  1  2  3  4  5  6  7
+> arr   :  8  2  1  3  4  5  1  10     K = 3,  jawab 3      [2, 1, 3]  [1, 3]  [3]
+>
+> int lastWall = -1,  lastK = -1;     K se bada = DEEWAR
+> long long count = 0;                <- YAHAN FISLA THA (int rakha)
+>
+> for (int i = 0; i < arr.size(); i++)
+>     if (arr[i] > K)
+>         lastWall = i;               <- YAHAN FISLA THA (arr[i] likha, INDEX chahiye)
+>     if (arr[i] == K)
+>         lastK = i;
+>     if (lastK > lastWall)           <- YAHAN FISLA THA (ye if chhoda, minus jud gaya)
+>         count += lastK - lastWall;  index 3 pe:  lastK 3, lastWall 0  ->  3 - 0 = 3
+>
+> return count;
 > ```
->
-> **▸ AANKH SE DEKH** (kaunse subarray ka sabse bada theek 3)
->
-> ```
-> [2, 1, 3]     [1, 3]     [3]     -> 3
-> ```
->
-> **▸ CODE KI TARAH CHAL** (har index = subarray yahan KHATAM)
->
-> ```
-> i = 0       aaya 8      8 > 3 -> WALL (deewar)                count 0
-> i = 1, 2    aaye 2, 1   3 abhi aaya hi nahi                   count 0
-> i = 3       aaya 3      [3], [1, 3], [2, 1, 3] theek, 8 ke paar nahi   count 3
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. i = 3 pe 3 kin do cheezon se nikla? Unka number yaad rakhoge ya index?
-> 2. i = 4 pe 4 aaya: un do ko seedha ghataya to kya aata? Jodne se pehle kya dekhoge?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **K se bada = DEEWAR:** `lastWall` = aakhri index jahan `> K`, `lastK` = aakhri index jahan `== K`, dono -1 se.
-> - **pehle update, phir `if (lastK > lastWall) count += lastK - lastWall`:** i = 4 pe 3 - 4 = -1, guard bina minus judta.
-> - **`long long count`:** saare K ho to ginti n²/2.
-> - **simple scan:** SW / stack / PQ nahi.
->
-> </details>
 >
 > <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
@@ -1291,195 +999,7 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): CORPORATE FLIGHT BOOKINGS, diff array + running sum ──
-
-> [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: start pe += count, end + 1 pe -= count, phir running sum hi har din ka jawab.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Corporate Flight Bookings (LC-1109)
-> vector<int> diff(n + 2);                           (end = n ho to end + 1 = n + 1 index pe likhna hai)
-> for (auto &it : bookings) {
->     int start = it[0];
->     int end = it[1];
->     int count = it[2];
->     diff[start] += count;
->     diff[end + 1] -= count;                        (end + 1: end wali flight bhi shaamil)
-> }
-> vector<int> ans;
-> int cummSum = 0;
-> for (int i = 1; i <= n; i++) {                     (flight 1 se n tak)
->     cummSum += diff[i];
->     ans.push_back(cummSum);
-> }
-> return ans;
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Corporate Flight Bookings, LC-1109):** `diff(n + 1)` banaya tha, crash.
->
-> **Raasta:** n = 5, booking [2, 5, 25].
->
-> - Uska minus kis index pe likha jaata hai?
-> - `diff(n + 1)` me aakhri index kaunsa hai?
-> - 0 se gin ke kitne khaane chahiye?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - end + 1 = 6 pe.
-> - Aakhri index 5. 6 array ke bahar, isliye crash.
-> - 0 se 6 = 7 khaane = n + 2. Isliye `diff(n + 2)`.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Corporate Flight Bookings, LC-1109):** `diff[end] -= count` likha tha.
->
-> **Raasta:** sirf booking [1, 2, 10] le. Ungli flight 2 pe.
->
-> - Flight 2 me seat book hui thi ya nahi?
-> - Minus flight 2 pe hi likha to chalta jod wahan kitna?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Hui thi, 10 seat.
-> - 0 aaya (sahi 10). Aakhri flight chhoot gayi.
-> - Minus AGLI flight se likho: end + 1 = 3.
->
-> </details>
-
-### ▸ CORPORATE FLIGHT BOOKINGS (LC-1109)
-
-**SAWAAL**
-
-n flights hain (1 se n).
-Har booking [first, last, seats] ka matlab: first se last tak har flight me itni seats book hui.
-Saari bookings ke baad har flight ki kul booked seats ka array lautao.
-
-**Example 1**
-```
-Input:  n = 5, bookings = [[1,2,10],[2,3,20],[2,5,25]]
-Output: [10,55,45,25,25]
-Kyun:   flight 1 = sirf 10
-        flight 2 = 10 + 20 + 25 = 55
-        flight 3 = 20 + 25 = 45
-        flight 4, 5 = sirf 25
-```
-
-**Example 2**
-```
-Input:  n = 2, bookings = [[1,2,10],[2,2,15]]
-Output: [10,25]
-Kyun:   flight 1 = sirf 10.  flight 2 = 10 + 15 = 25.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-15 INTERVALS ke MEETING ROOMS II se milta-julta (wahan shuru pe +1, khatam PE hi -1 likha tha).
-- Yahan booking [2, 5, 25] ke liye kis flight pe +25 likhoge, aur -25 kahan?
-- Saare + / - likhne ke baad har flight ki kul seats kaise nikaaloge?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH** n = 5 flights (1 se 5)
->
-> ```
-> bookings :  [1, 2, 10]   [2, 3, 20]   [2, 5, 25]      (first se last tak, DONO shamil)
-> ```
->
-> **▸ AANKH SE DEKH** (har flight ki kul seats)
->
-> ```
-> flight 1 -> 10   flight 2 -> 10 + 20 + 25 = 55   flight 3 -> 20 + 25 = 45   flight 4, 5 -> 25
-> ```
->
-> **▸ CODE KI TARAH CHAL** (poori range mat bhar, sirf shuru pe nishaan, phir chalta jod)
->
-> ```
-> booking [1, 2, 10]   flight 1 pe +10
-> booking [2, 3, 20]   flight 2 pe +20
-> booking [2, 5, 25]   flight 2 pe +25
-> chalta jod           flight 1 = 10,  flight 2 = 55,  flight 3 = 55 ?  (sahi 45)
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Flight 3 me pehli booking ka 10 kyun aa gaya? Uska minus kis flight pe lagaoge, 2 pe ya 3 pe? Aur 20 wali ka?
-> 2. 25 wali booking flight 5 tak hai: uska minus kahan jaayega, aur nishaan wali cheez kitni badi honi chahiye?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **diff array:** `diff[start] += count`, `diff[end + 1] -= count` (last bhi shamil, isliye AGLE se hatao).
-> - **size `n + 2`:** end + 1 sabse bada n + 1.
-> - **chalta jod `i = 1` se `n` tak = jawab:** flight 1 se shuru, `diff[0]` me kuch nahi jaata.
-> - **line sweep se rishta (Arpan, 19-Sep):** "same line sweep hai, bas wahan map tha yahan array, wahan end tha yahan end + 1".
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `vector<int> diff(n + 1)` (end + 1 pe crash) · `diff[end] -= count` (aakhri flight chhooti)
->
-> </details>
-
-<br>
-
-> [!IMPORTANT]
-> **KAB:** har RANGE pe kuch ADD karo, 20,000 range. seedha = O(range x length), chahiye O(n + ranges)
-
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
-
-```
-DRY-RUN  n=5, bookings=[[1,2,10],[2,3,20],[2,5,25]]:
-    diff:   idx  1    2    3    4    5    6
-                +10  +20  -10  -20   .   -25
-                     +25
-            ---------------------------------
-            net  +10  +45  -10  -20   0   -25
-    run :        10   55   45   25   25
-    ans = [10, 55, 45, 25, 25]
-```
-
-</details>
-
-**★★ SWEEP-LINE se RISHTA** (Arpan ne khud jod diya — "dono same hain, bas do farak"): code ke neeche comment me.
-
-**CODE**
-```cpp
-vector<int> corpFlightBookings(vector<vector<int>> &bookings, int n) {
-    vector<int> diff(n + 2);                // ★ n+2: end+1 sabse bada n+1 ho sakta (n+1 rakha to crash)
-    for (auto &it : bookings) {
-        int start = it[0];
-        int end = it[1];
-        int count = it[2];
-        diff[start] += count;               // yahan se shuru
-        diff[end + 1] -= count;             // ★ +1: last din bhi inclusive, uske AGLE din se hatao
-    }
-    vector<int> ans;
-    int cummSum = 0;                        // chalti-sum abhi khaali
-    // ★ i = 1 se kyun: flight 1 se shuru, to start (diff[start]) bhi 1 se hi likha, diff[0] me kabhi kuch nahi jaata
-    //   i <= n kyun: n flights, flight n tak jawab chahiye; diff[n+1] me sirf aakhri "-" hai, wo jawab nahi
-    for (int i = 1; i <= n; i++) {
-        cummSum += diff[i];
-        ans.push_back(cummSum);
-    }
-    return ans;
-}
-// SWEEP-LINE se farak (machine EK, teen cheez badalti):
-//   rakho : meeting rooms = map (time bada / bikhra, 10^9) · yahan = plain array (index chhota, 1..n)
-//   ghatao: meeting rooms [start,end) exclusive -> -1 at end
-//           yahan [first,last] inclusive -> -count at end+1
-//           (inclusive me end pe ghataya = aakhri element chhoot gaya)
-//   nikalo: meeting rooms = chalti-sum ka MAX ("kitne kamre")
-//           yahan = poora array ("har flight ka total")
-// FAMILY: range-add · range-flip · car-pooling · "kitne ek-saath"
-//   (JP OA bank me 3-4 baar: "Interval Flip Operations", "Minimum Cores", "Maximum Concurrent Tasks")
-```
-
-**Milte-julte (mann ho to):** LC-1094 Car Pooling · LC-370 Range Addition
+> [!NOTE]
+> **CORPORATE FLIGHT BOOKINGS (LC-1109) ab 15 INTERVALS me hai**, Meeting Rooms II aur Car Pooling ke saath, teeno ek hi template.
 
 

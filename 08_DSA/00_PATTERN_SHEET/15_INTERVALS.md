@@ -663,21 +663,10 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: SWEEP LINE (kitna overlap, sirf "hai?" nahi)  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Meeting Rooms II (LC-253) -> Car Pooling (LC-1094).**
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Meeting Rooms II (LC-253) -> Car Pooling (LC-1094) -> Corporate Flight Bookings (LC-1109).**
 > Trick: khadi line (jhaadu) chalao. Shuru pe +1, khatam pe -1; chalta jod = us pal kitni meeting.
 >
-> Dhaancha = Meeting Rooms II:
-> ```
-> Meeting Rooms II (LC-253)
-> map<int, int> mp;                                  (time ke order me)
-> mp[start[i]]++;
-> mp[end[i]]--;
-> for (auto &it : mp) {
->     overlap += it.second;
->     maxOverlap = max(maxOverlap, overlap);
-> }
-> return maxOverlap;
-> ```
+> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 >
 > $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Meeting Rooms II, LC-253):** line sweep bol ke phir greedy (sort + count++) pe chala gaya. Teen baar (6-Sep, 11-Dec, 19-Dec).
 >
@@ -707,15 +696,6 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 > - Sirf 1 kamra. Wahi kamra khaali ho ke mil gaya. Isliye -1 `end` pe hi.
 >
 > </details>
->
-> **Bhai: Car Pooling (LC-1094)**, upar wala hi, bas itna badla (trips[i] = {count, start, end}):
-> ```
-> mp[start] += count;                                (++ ki jagah utne log chadhe)
-> mp[end] -= count;                                  (utne utre)
-> if (overlap > capacity)
->     return false;                                  (max ki jagah: seat se zyada? turant false)
-> loop ke baad:  return true;
-> ```
 
 ### ▸ MEETING ROOMS II (LC-253)
 
@@ -771,39 +751,25 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY PE LIKH** (number line pe kheench)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> start :  2   9   6
-> end   :  4  12  10        meetings: [2,4] [9,12] [6,10]
+> meetings :  [2, 4]  [9, 12]  [6, 10]        jawab 2     (9 pe do ek saath)
+>
+> map<int, int> mp;                   time khud order me
+>                                     <- YAHAN FISLA THA (unordered_map: time ka order nahi)
+> for (int i = 0; i < n; i++)
+>     mp[start[i]]++;                 shuru, ek room bhara
+>     mp[end[i]]--;                   khatam, ek room khaali
+>                                     <- YAHAN FISLA THA (end + 1 pe likha: usi pal khaali room mila hi nahi)
+> int overlap = 0,  maxOverlap = 0;
+>
+> for (auto &it : mp)
+>     overlap += it.second;           time 2, 4, 6, 9 pe:   1  0  1  2
+>     maxOverlap = max(maxOverlap, overlap);
+>
+> return maxOverlap;
 > ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 2   ->  t = 9 pe [6,10] aur [9,12] dono chal rahi
-> ```
->
-> **▸ CODE KI TARAH CHAL** (time pe left se right, har pal +1 / -1)
->
-> ```
-> t = 2   shuru +1   chal rahi 1
-> t = 4   khatam -1  chal rahi 0
-> t = 6   shuru +1   chal rahi 1
-> t = 9   shuru +1   chal rahi ?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. start[] me 9 pehle diya, 6 baad me. Har time ka +1 / -1 time ke order me chahiye: kaunsa DS time ko khud order me rakhe?
-> 2. Is example me "chal rahi" sabse zyada kitni gayi? Rooms utne hi kyun?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **ordered `map<int,int>`** (time -> +/-): keys khud sorted, `unordered_map` nahi.
-> - **`mp[start]++`, `mp[end]--`** (end pe hi, `end + 1` nahi: usi pal koi shuru ho to room reuse).
-> - map pe chalo: `overlap += it.second`, uska **max = rooms**.
->
-> </details>
 >
 > <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
 >
@@ -859,8 +825,15 @@ int minMeetingRooms(vector<int> &start, vector<int> &end) {
     return maxOverlap;
 }   // start=[2,9,6] end=[4,12,10]: t=9 pe [6,10]+[9,12] = 2 -> 2 rooms
 // FAMILY: max-concurrent, CPU-load, planes-in-sky. SAGAA BHAI = DIFFERENCE ARRAY (LC-1109)
-//   -> PATTERN 4: map ki jagah ARRAY · end ki jagah END+1 (inclusive) · max ki jagah POORA array
+//   -> neeche isi file me: map ki jagah ARRAY · end ki jagah END+1 (inclusive) · max ki jagah POORA array
 ```
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal CAR POOLING (LC-1094) me. Yahi code copy kar, bas:
+> ```
+> ++  aur  --    ki jagah  += count  aur  -= count
+> max            ki jagah  overlap > capacity  ->  return false
+> ```
 
 **Milte-julte (mann ho to):** LC-732 My Calendar III
 
@@ -899,7 +872,23 @@ Output: true
 > mp :  1:+2      3:+3      5:-2      7:-3
 > log:  2         5         3         0      -> 5 > 4 -> false
 > ```
-> Meeting Rooms II se farak: `++ / --` ki jagah `+= log / -= log`, aur max nikaalne ki jagah `overlap > capacity` pe turant `false`.
+>
+> **▸ COPY + TEMPLATE** = upar wala MEETING ROOMS II hi copy kar, bas ek nahi, `count` log
+>
+> ```
+> trips :  [2, 1, 5]  [3, 3, 7],   capacity = 4       jawab false
+>
+> mp[start] += count;                 1 km pe +2,   3 km pe +3
+> mp[end] -= count;                   5 km pe -2,   7 km pe -3
+>
+> for (auto &it : mp)
+>     overlap += it.second;           3 km pe 2 + 3 = 5
+>     if (overlap > capacity)
+>         return false;               5 > 4
+>
+> return true;
+> ```
+>
 > `to` pe hi `-log` (usi km pe utre aur koi chadhe to seat khaali milti: `[[2,1,5],[3,5,7]]`, capacity 3 -> true).
 
 **CODE**
@@ -931,7 +920,145 @@ bool carPooling(vector<vector<int>> &trips, int capacity)
 }
 ```
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal FLIGHT BOOKINGS (LC-1109) me. Yahi += / -= copy kar, bas:
+> ```
+> map            ki jagah  array  diff(n + 2)         flight 1 se n, chhote number
+> mp[end]        ki jagah  diff[end + 1]              aakhri flight bhi shaamil
+> max / false    ki jagah  har flight ka jod ans me
+> ```
 
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
+### ▸ CORPORATE FLIGHT BOOKINGS (LC-1109)
+
+**SAWAAL**
+
+n flights hain (1 se n).
+Har booking [first, last, seats] ka matlab: first se last tak har flight me itni seats book hui.
+Saari bookings ke baad har flight ki kul booked seats ka array lautao.
+
+**Example 1**
+```
+Input:  n = 5, bookings = [[1,2,10],[2,3,20],[2,5,25]]
+Output: [10,55,45,25,25]
+Kyun:   flight 1 = sirf 10
+        flight 2 = 10 + 20 + 25 = 55
+        flight 3 = 20 + 25 = 45
+        flight 4, 5 = sirf 25
+```
+
+**Example 2**
+```
+Input:  n = 2, bookings = [[1,2,10],[2,2,15]]
+Output: [10,25]
+Kyun:   flight 1 = sirf 10.  flight 2 = 10 + 15 = 25.
+```
+
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> `diff(n + 1)` banaya tha, crash. n = 5, booking [2, 5, 25]: minus end + 1 = 6 pe likha jaata. 0 se 6 = 7 khaane = `n + 2`.
+>
+> `diff[end] -= count` likha tha. Booking [1, 2, 10]: flight 2 me bhi 10 seat hain, minus wahin likha to 0 aaya. Minus AGLI flight se: `end + 1`.
+
+**JOD ↑**
+
+<details open><summary>Jod dekh</summary>
+
+upar CAR POOLING ka bhai (wahan khatam PE hi ghataya tha).
+- Yahan booking [2, 5, 25] ke liye kis flight pe +25 likhoge, aur -25 kahan?
+- Saare + / - likhne ke baad har flight ki kul seats kaise nikaaloge?
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** = upar wala CAR POOLING hi copy kar, bas map ki jagah array
+>
+> ```
+> n = 5,  bookings = [1, 2, 10]  [2, 3, 20]  [2, 5, 25]       jawab [10, 55, 45, 25, 25]
+>
+> vector<int> diff(n + 2);            <- YAHAN FISLA THA (n + 1 rakha, crash)
+>
+> diff[start] += count;
+> diff[end + 1] -= count;             <- YAHAN FISLA THA (end pe ghataya: aakhri flight chhoot gayi)
+>
+> for (int i = 1; i <= n; i++)
+>     cummSum += diff[i];             flight 1:  10,    flight 2:  10 + 45 = 55
+>     ans.push_back(cummSum);
+>
+> return ans;
+> ```
+>
+> **`end` ya `end + 1`?** Meeting / Car: 5 pe khatam = 5 pe jagah khaali, isliye `end`. Flight: 5 tak booking = flight 5 bhi bhari, isliye `end + 1`.
+>
+> **line sweep se rishta (Arpan, 19-Sep):** "same line sweep hai, bas wahan map tha yahan array, wahan end tha yahan end + 1".
+
+> [!IMPORTANT]
+> **KAB:** har RANGE pe kuch ADD karo, 20,000 range. seedha = O(range x length), chahiye O(n + ranges)
+
+<details><summary>DRY-RUN (dry run ke baad khol)</summary>
+
+```
+DRY-RUN  n=5, bookings=[[1,2,10],[2,3,20],[2,5,25]]:
+    diff:   idx  1    2    3    4    5    6
+                +10  +20  -10  -20   .   -25
+                     +25
+            ---------------------------------
+            net  +10  +45  -10  -20   0   -25
+    run :        10   55   45   25   25
+    ans = [10, 55, 45, 25, 25]
+```
+
+</details>
+
+<details open><summary><b>CODE</b> (poora)</summary>
+
+```cpp
+vector<int> corpFlightBookings(vector<vector<int>> &bookings, int n) {
+    vector<int> diff(n + 2);                // ★ n+2: end+1 sabse bada n+1 ho sakta (n+1 rakha to crash)
+    for (auto &it : bookings) {
+        int start = it[0];
+        int end = it[1];
+        int count = it[2];
+        diff[start] += count;               // yahan se shuru
+        diff[end + 1] -= count;             // ★ +1: last din bhi inclusive, uske AGLE din se hatao
+    }
+    vector<int> ans;
+    int cummSum = 0;                        // chalti-sum abhi khaali
+    // ★ i = 1 se kyun: flight 1 se shuru, to start (diff[start]) bhi 1 se hi likha, diff[0] me kabhi kuch nahi jaata
+    //   i <= n kyun: n flights, flight n tak jawab chahiye; diff[n+1] me sirf aakhri "-" hai, wo jawab nahi
+    for (int i = 1; i <= n; i++) {
+        cummSum += diff[i];
+        ans.push_back(cummSum);
+    }
+    return ans;
+}
+// SWEEP-LINE se farak (machine EK, teen cheez badalti):
+//   rakho : meeting rooms = map (time bada / bikhra, 10^9) · yahan = plain array (index chhota, 1..n)
+//   ghatao: meeting rooms [start,end) exclusive -> -1 at end
+//           yahan [first,last] inclusive -> -count at end+1
+//           (inclusive me end pe ghataya = aakhri element chhoot gaya)
+//   nikalo: meeting rooms = chalti-sum ka MAX ("kitne kamre")
+//           yahan = poora array ("har flight ka total")
+// FAMILY: range-add · range-flip · car-pooling · "kitne ek-saath"
+//   (JP OA bank me 3-4 baar: "Interval Flip Operations", "Minimum Cores", "Maximum Concurrent Tasks")
+```
+
+</details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Upar MEETING ROOMS II aur CAR POOLING me. Iske neeche koi bhai nahi, parivaar yahin khatam.
+
+**Milte-julte (mann ho to):** LC-370 Range Addition
 
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: SWEEP LINE  ────────────</b></p>
