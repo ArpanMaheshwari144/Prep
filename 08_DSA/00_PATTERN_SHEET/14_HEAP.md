@@ -186,54 +186,7 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 #### ── AKELA SAWAAL (koi parivaar nahi): LAST STONE WEIGHT, max-heap se do nikaalo, farak wapas ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: MAX-heap. Do sabse bhaari nikaalo, takrao, farak bacha to wapas daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Last Stone Weight (LC-1046)
-> priority_queue<int> pq;                            (MAX-heap, saare stones andar)
-> while (pq.size() > 1) {
->     int x = pq.top();                              (sabse bada)
->     pq.pop();
->     int y = pq.top();                              (doosra sabse bada)
->     pq.pop();
->     int diff = abs(y - x);
->     if (diff > 0)
->         pq.push(diff);                             (bacha tukda wapas)
-> }
-> return pq.empty() ? 0 : pq.top();
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ ant me seedha `return pq.top();` likha tha.
->
-> **Raasta:** stones = `[1, 1]`, sahi 0. Dono takraaye, farak 0.
->
-> - Heap me wapas kuch gaya?
-> - Ab heap me kitne bache?
-> - `pq.top()` pe kya hua?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi, farak 0 hai.
-> - Ek bhi nahi, heap khaali.
-> - Crash. Isliye pehle khaali dekho: `return pq.empty() ? 0 : pq.top();`
->
-> </details>
->
-> Copy pe likh: `[2, 7, 4, 1, 8, 1]`. Har takkar ke baad heap me kya bacha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> takkar      farak     heap me bacha
-> 8 aur 7     1         4  2  1  1  1
-> 4 aur 2     2         2  1  1  1
-> 2 aur 1     1         1  1  1
-> 1 aur 1     0         1
-> ```
->
-> Jawab 1.
->
-> </details>
+> **Arpan bhai, ye AKELA hai, iski apni trick: MAX-heap. Do sabse bhaari nikaalo, takrao, farak bacha to wapas daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, code hi template hai.
 
 ### ▸ LAST STONE WEIGHT (LC-1046, Easy)
 
@@ -275,6 +228,13 @@ Output: 0
 Kyun:   2 aur 2 barabar, dono khatam. Kuch nahi bacha, isliye 0.
 ```
 
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> ant me seedha `return pq.top();` likha tha (khaali dabbe pe crash).
+>
+> **Raasta:** stones = `[1, 1]`, sahi 0. Dono takraaye, farak 0, heap khaali. Isliye pehle khaali dekho: `return pq.empty() ? 0 : pq.top();`
+
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
 ```
@@ -294,49 +254,6 @@ ans = 2 (ek hi bacha)
 ```
 
 </details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH**
->
-> ```
-> stones :  2   7   4   1   8   1
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 1. (8,7 -> 1 · 4,2 -> 2 · 2,1 -> 1 · 1,1 -> 0 · ek 1 bacha)
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> dher 2 7 4 1 8 1    sabse bhaari do? 8, 7   farak 1 wapas  -> dher 2 4 1 1 1
-> dher 2 4 1 1 1      sabse bhaari do? 4, 2   farak 2 wapas  -> dher 2 1 1 1
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Har round dher badal gaya (farak wapas aaya). Sabse bhaari do har baar turant kaun dega?
-> 2. Is dher pe loop kab rukega: ek patthar bacha tab, ya khaali hua tab? Dono pe kya lautaoge?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **MAX-heap** (`priority_queue<int>`): sort ek baar ka hai, yahan dher har round badalta.
-> - **`while (pq.size() > 1)`:** takraane ko 2 chahiye.
-> - **farak 0 ho to wapas mat daalo** (`if (diff > 0)`).
-> - **ant me `pq.empty() ? 0 : pq.top()`:** sab khatam ho sakte (tera test [1,1] -> 0).
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> seedha `pq.top()` (khaali dabbe pe crash)
->
-> </details>
 
 **CODE**
 ```cpp
@@ -429,36 +346,20 @@ top = 5 = ans
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (k-va sabse bada = bade se gino, k-ve number pe ruko; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> k = 2
-> index:  0  1  2  3  4  5
-> nums :  3  2  1  5  6  4                bade se 6, 5   ->  doosra 5
+> nums :  3  2  1  5  6  4,   k = 2          jawab 5   (bade se: 6, 5)
 >
-> pq = MIN-heap                           sirf k (2) number paas rakh, jo ab tak ke 2 sabse bade hon
->                                         MIN kyun: bahar sabse CHHOTA jaana, wahi top pe baithe
->     priority_queue<int, vector<int>, greater<int>> pq;            (C++ ka SYNTAX)
+> priority_queue<int, vector<int>, greater<int>> pq;       MIN-heap
+>         MIN kyun: k sabse BADE bachane hain, to chhota top pe baithe aur wahi bahar jaaye
 >
->
-> STEP 1: nums pe loop, har number it
->
+> for (auto &it : nums)
 >     pq.push(it);
+>     if (pq.size() > k)
+>         pq.pop();                   3, 2 the, 1 aaya: teen ho gaye, 1 bahar
 >
->     pq.size() > k     ->  pq.pop();     sabse chhota bahar, sirf k sabse bade bache
->
->         push     bahar gaya     heap (left wala = top)
->         3        -              3
->         2        -              2  3    do hi hain, dono rakho
->         1        1              2  3    teen ho gaye, 2 hi rakhne: 1 sabse chhota, bahar
->         5        2              3  5    {2, 3, 5} me 2 sabse chhota, bahar
->         6        3              5  6    {3, 5, 6} me 3 bahar
->         4        4              5  6    4 aaya aur wahi sabse chhota, wahi bahar
->
->
-> STEP 2: return pq.top();
->         ant me bache {5, 6}, top 5      jawab 5
->                                         top kyun: k bade me se sabse chhota = k-va sabse bada
+> return pq.top();                    ant me {5, 6}, top 5
 > ```
 
 > [!NOTE]
@@ -484,21 +385,11 @@ int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche wale K CLOSEST POINTS (LC-973) aur TOP K FREQUENT (LC-347) me.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal K CLOSEST POINTS (LC-973) me. Yahi code copy kar, bas:
 > ```
-> K CLOSEST POINTS
-> sawaal       origin ke sabse PAAS wale k point
-> kyun wahi    wahi k ka heap, k se bada hua to ek bahar
-> badla 1      MIN-heap      ki jagah  MAX-heap             (ulta: sabse DOOR wala bahar phenkna)
-> badla 2      push(it)      ki jagah  {distance, point}
-> badla 3      sirf top      ki jagah  heap ke saare point  (k ke k lautane)
->
-> TOP K FREQUENT
-> sawaal       sabse zyada BAAR aane wale k number
-> kyun wahi    wahi MIN-heap size k, sabse kam baar wala bahar
-> badla 1      loop se pehle map me ginti
-> badla 2      push(it)      ki jagah  {ginti, number}      (loop ab map pe)
-> badla 3      sirf top      ki jagah  heap ke saare number
+> MIN-heap    ki jagah  MAX-heap              (paas wale bachane, DOOR wala bahar)
+> push(it)    ki jagah  {distance, point}
+> sirf top    ki jagah  heap ke saare point
 > ```
 
 **Milte-julte (mann ho to):** LC-703 Kth Largest Element in a Stream · LC-414 Third Maximum Number
@@ -620,40 +511,26 @@ upar KTH LARGEST ka bhai.
 > **MATHS (pattern nahi, pehle se pata):** distance ka sirf order dekhna hai to sqrt ki zaroorat nahi, square ka order wahi rehta.
 > 9 < 16 to sqrt bhi 3 < 4.
 >
-> **▸ COPY + TEMPLATE** = upar wala KTH LARGEST hi copy kar, bas teen jagah badla (sabse PAAS wale k points, order kuch bhi)
+> **▸ COPY + TEMPLATE** = upar wala KTH LARGEST hi copy kar, bas MAX-heap aur jodi
 >
 > ```
-> k = 2                                   origin (0,0) se distance = x*x + y*y
-> index :  0       1        2
-> points:  [3,3]   [5,-1]   [-2,4]        jawab [[3,3], [-2,4]]
+> points :  [3,3]  [5,-1]  [-2,4],   k = 2       jawab [[3,3], [-2,4]]   (order kuch bhi)
+> distance:   18     26      20                  x*x + y*y
 >
+> priority_queue<pair<int, vector<int>>> maxHeap;          sabse DOOR wala top pe
 >
-> badla 1: MIN-heap ki jagah MAX-heap     ulta kyun: PAAS wale bachane, sabse DOOR top pe, wahi bahar
+> for (int i = 0; i < points.size(); i++)
+>     maxHeap.push({x*x + y*y, points[i]});      x = points[i][0],  y = points[i][1]
+>             <- YAHAN FISLA THA ({point, distance} rakha: pair PEHLE hisse pe tulna karta)
+>             <- YAHAN FISLA THA (sqrt kiya: int me 18 aur 20 dono 4 ho jaate)
+>     if (maxHeap.size() > k)
+>         maxHeap.pop();                         teen ho gaye, 26 wala bahar
 >
->     priority_queue<pair<int, vector<int>>> maxHeap;               (C++ ka SYNTAX)
->
->
-> badla 2: STEP 1, points pe loop (i)     {distance, point}     <- YAHAN FISLA THA (ulta, aur sqrt)
->
->     maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
->                                         distance PEHLE kyun: pair pehle hisse pe tulna karta
->                                         sqrt nahi kyun: int me 18 aur 20 dono 4 ho jaate
->
->     maxHeap.size() > k     ->  maxHeap.pop();                     (wahi, k (2) hi paas rakh)
->
->         index 2   [-2,4]   distance 20   heap 26  20  18   teen ho gaye, door wala 26 bahar
->                                          heap 20  18       (left wala = top)
->
->
-> badla 3: STEP 2 me sirf top nahi, heap khaali hone tak
->
->     ans.push_back(maxHeap.top().second);                          (second = point, distance nahi)
+> while (maxHeap.size() > 0)
+>     ans.push_back(maxHeap.top().second);       second = point
 >     maxHeap.pop();
 >
->         20 nikla   ans me [-2,4]
->         18 nikla   ans me [3,3]          order ulta aaya, chalega (order kuch bhi)
->
->     return ans;
+> return ans;
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
@@ -681,7 +558,12 @@ vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar KTH LARGEST me. Neeche wala TOP K FREQUENT (LC-347) bhi usi ka bhai.
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal TOP K FREQUENT (LC-347) me. KTH LARGEST wala MIN-heap, bas:
+> ```
+> sabse pehle map me ginti, loop ab map pe
+> push(it)    ki jagah  {ginti, number}
+> sirf top    ki jagah  heap ke saare number
+> ```
 
 **Milte-julte (mann ho to):** LC-658 Find K Closest Elements
 
@@ -799,42 +681,27 @@ upar KTH LARGEST ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala KTH LARGEST hi copy kar, bas teen jagah badla (wo k number jo sabse ZYADA BAAR aate, order kuch bhi)
+> **▸ COPY + TEMPLATE** = upar wala KTH LARGEST hi copy kar, bas pehle ginti
 >
 > ```
-> k = 2
-> index:  0  1  2  3  4  5
-> nums :  1  1  1  2  2  3                1 teen baar, 2 do baar   ->  [1, 2]
+> nums :  1  1  1  2  2  3,   k = 2          jawab [1, 2]   (order kuch bhi)
 >
+> for (int i = 0; i < nums.size(); i++)
+>     mp[nums[i]]++;                         1 -> 3 baar,  2 -> 2 baar,  3 -> 1 baar
 >
-> badla 1: sabse PEHLE map me ginti
+> priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> minHeap;
 >
->     nums pe loop     ->  mp[nums[i]]++;
->         1 -> 3 baar,  2 -> 2 baar,  3 -> 1 baar
+> for (auto &it : mp)
+>     minHeap.push({it.second, it.first});   <- YAHAN FISLA THA ({number, ginti} rakha)
+>                                               ginti PEHLE: tulna ginti pe chahiye
+>     if (minHeap.size() > k)                <- YAHAN FISLA THA (freq >= k likha)
+>         minHeap.pop();                        k = KITNE number lautane.  {1, 3} bahar
 >
+> while (!minHeap.empty())
+>     ans.push_back(minHeap.top().second);   second = number
+>     minHeap.pop();
 >
-> badla 2: STEP 1 me loop mp pe, nums pe nahi. Wahi MIN-heap, par jode wala
->
->     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> minHeap;
->
->     minHeap.push({it.second, it.first});       {ginti, number}     <- YAHAN FISLA THA (ulta)
->                                                ginti PEHLE kyun: tulna ginti pe chahiye
->
->     minHeap.size() > k     ->  minHeap.pop();  sabse kam baar wala bahar
->                                                k = KITNE number     <- YAHAN FISLA THA (freq >= k)
->
->         teeno aa gaye    heap {1, 3} {2, 2} {3, 1}     size 3 > 2, kam baar wala 3 bahar
->                          heap {2, 2} {3, 1}            (left wala = top)
->
->
-> badla 3: STEP 2 me sirf top nahi, heap khaali hone tak
->
->     ans me minHeap.top().second, phir pop      (second = asli number, ginti nahi)
->
->         {2, 2} nikla   ans me 2
->         {3, 1} nikla   ans me 1                [2, 1], chalega (order kuch bhi)
->
->     return ans;
+> return ans;
 > ```
 
 <details open><summary><b>CODE</b> (poora)</summary>
