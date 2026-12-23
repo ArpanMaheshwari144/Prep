@@ -76,16 +76,30 @@
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **`i = index` YA `i = 0`? AUR AGLI CALL ME `i + 1`, `i` YA `index + 1`? (22-Dec, motu bhai: "letter combination ke example se dimaag me baith gaya")**
 >
-> **SABSE PEHLE YE (23-Dec, motu bhai: "backtracking ka dil"): hamesha GHAR se shuru, `i = index` + `solve(i + 1)`. Phir example ka OUTPUT dekho, wo khud batata hai kya badalna.**
-> ```
-> OUTPUT me kya dikha                              LOOP             CALL
-> kuch khaas nahi          [1,2] [1,3] [2,3]       i = index        solve(i + 1)       GHAR
-> ek hi number baar-baar   [2,2,3], input me 2 ek  i = index        solve(i)
-> ulta bhi hai             [1,2,3] aur [2,1,3]     i = 0 + used[]   index hi nahi
-> har akshar alag dabbe se "ad": a "2" se, d "3"   i = 0            solve(index + 1)
+> **Backtracking ka dil (23-Dec, motu bhai):** hamesha GHAR se shuru karo.
 >
-> bracket me jo bhejte ho = agli call kahan se shuru.   solve(index) kabhi nahi.
 > ```
+> GHAR =   loop  i = index      call  solve(i + 1)
+> ```
+>
+> Phir example ka **OUTPUT** dekho. Wo khud batata hai kya badalna:
+>
+> ```
+> OUTPUT                       MATLAB                      LOOP               CALL
+>
+> [1,2] [1,3] [2,3]            kuch khaas nahi             i = index          solve(i + 1)
+>
+> [2,2,3]                      ek hi number baar-baar      i = index          solve(i)
+>                              (input me 2 ek hi tha)
+>
+> [1,2,3] aur [2,1,3]          ulta bhi hai                i = 0  + used[]    index hi nahi
+>
+> "ad"  (a "2" se, d "3" se)   har akshar alag dabbe se    i = 0              solve(index + 1)
+> ```
+>
+> Bracket me jo bhejte ho = **agli call kahan se shuru ho.** `solve(index)` kabhi nahi.
+>
+> <details><summary>Kyun? Do sawaal wali poori table (22-Dec)</summary>
 >
 > **Sawaal 1: loop kahan se shuru?** Poochho: KRAM (order) matter karta hai?
 > ```
@@ -114,9 +128,35 @@
 > solve(index)  = solve(0)   wapas 2 pe laut gaye            [2,2,3] [2,3,2] [3,2,2]   dohrav
 > ```
 >
-> **`index` ka kaam bas itna (Arpan, 23-Dec):** "is call ka loop kahan se shuru hua". EK call ke andar hilta sirf `i` hai; `index` NAYI call me badalta (`solve(i + 1)` bheja to wahan index = i + 1). Phir bhi rakhte hain, kyunki Subsets II / Comb Sum II (`i != index`) aur Palindrome (`substr(index, ...)`) me shuruaat yaad chahiye.
+> Ek line: **kram matter -> loop `0` se, nahi to `index` se. Dobara le sakte -> `i`, nahi to `i + 1`. Loop kisi aur cheez pe -> `index + 1`.**
 >
-> **1. HAR CALL KA APNA `index`, APNA `i`** (Arpan, 23-Dec: "int index likha hai, address se pass nahi ho raha, naya variable ban gaya")
+> </details>
+
+<br>
+
+> [!NOTE]
+> **`index` AUR `i` ANDAR KYA KARTE HAIN? (23-Dec, motu bhai)**
+>
+> - **`index`** = is call ka loop kahan se shuru hua. Ek call ke andar hilta nahi, NAYI call me badalta.
+> - **`i`** = loop me bhaagta hai: jis pe khada, loon ya chhodun.
+>
+> **CALL 1 ke andar, for loop ka EK CHAKKAR:**
+>
+> ```
+> for (int i = index; ...; i++)     index = 0,  i = 0
+>
+>     temp.push_back(1);            temp = [1]
+>     solve(1);                     andar gaye ... sab karke wapas aaye: index 0 mila, i bhi 0
+>     temp.pop_back();              temp = [ ]      i = 0 ka CHAKKAR POORA
+>
+> i++                               i = 1           agla chakkar
+>
+>     temp.push_back(2);            temp = [2]
+> ```
+>
+> <details><summary>Teeno call ek saath: wapas aane pe index kya milta?</summary>
+>
+> **HAR CALL KA APNA `index`, APNA `i`** (Arpan: "int index likha hai, address se pass nahi ho raha, naya variable ban gaya")
 > ```
 > [1, 2, 3]
 > CALL 1   index = 0    i = 0,  1 liya        solve(1) bheja
@@ -131,27 +171,23 @@
 > int i = index sirf pehli baar chalta hai, loop shuru hote waqt.
 > ```
 >
-> **CALL 1 ke andar, for loop ka EK CHAKKAR:**
-> ```
-> for (int i = index; ...; i++)     index = 0,  i = 0
+> </details>
 >
->     temp.push_back(1);            temp = [1]
->     solve(1);                     andar gaye ... sab karke wapas aaye: index 0 mila, i bhi 0
->     temp.pop_back();              temp = [ ]      i = 0 ka CHAKKAR POORA
+> <details><summary>temp ko pop kyun, index ko kyun nahi?</summary>
 >
-> i++                               i = 1           agla chakkar
->
->     temp.push_back(2);            temp = [2]
-> ```
->
-> **2. `temp` ko pop kyun, `index` ko kyun nahi?**
 > ```
 > int index             & nahi     har call ka naya         wapas aao, purana waisa hi
 > vector<int> &temp     & hai      saari call ka EK hi      isliye pop_back haath se
 > ```
 > (wahi & jo Shift phir Swap me laga reh gaya tha, aur asli array hi sort ho gaya)
 >
-> **3. `i != index` me index kyun? `[1, 2, 2]`, temp = [1], index = 1**
+> </details>
+>
+> <details><summary>Phir index hata kyun nahi dete? (i != index, substr)</summary>
+>
+> Subsets II / Comb Sum II (`i != index`) aur Palindrome (`substr(index, ...)`) me shuruaat yaad chahiye.
+>
+> `[1, 2, 2]`, temp = [1], index = 1:
 > ```
 > i = 1, pehla 2 liya          [1,2]       andar gaye, wahan index = 2
 >      i = 2, doosra 2         [1,2,2]     i == index, is loop ka PEHLA: le lo, neeche juda
@@ -160,14 +196,17 @@
 > i != 0 likha to [1,2,2] aur [2,2] dono gum
 > ```
 >
-> **4. Letter Combinations me `i = index` likh diya to? `"23"`**
+> </details>
+>
+> <details><summary>Letter Combinations me i = index likh diya to? ("23")</summary>
+>
 > ```
 > index = kaunsa DIGIT (dabba),   i = us digit ka kaunsa AKSHAR (dabbe ke andar)
 > doosre digit pe index = 1, loop i = 1 se: "def" me seedha e, saare d gum. 9 ki jagah 6
 > A mil gaya, ab 3 ka D chahiye  ->  agla dabba  ->  solve(index + 1)
 > ```
 >
-> Ek line: **kram matter -> loop `0` se, nahi to `index` se. Dobara le sakte -> `i`, nahi to `i + 1`. Loop kisi aur cheez pe -> `index + 1`.**
+> </details>
 
 
 
