@@ -369,14 +369,14 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 > CONNECTED COMPONENTS (LC-323)
 > sawaal       kitne alag group hain
 > kyun wahi    ek group poora ghoomna = yahi BFS
-> badla 1      source ek nahi        har andekhe i se BFS shuru, count++
-> badla 2      STEP 3 me             node == destination wali line nahi
+> bas          source ek nahi        har andekhe i se BFS shuru, count++
+>              node == destination wali line nahi
 >
 > CLONE GRAPH (LC-133)
 > sawaal       poore graph ki nayi copy banao
 > kyun wahi    ek node diya, wahin se poora graph ghoomna = yahi BFS
-> badla 1      vis ki jagah          mp = purana node -> naya node (mp me hai = dekh chuke)
-> badla 2      har padosi pe         naya nahi bana to banao, phir hamesha jodo
+> bas          vis ki jagah          mp = purana node -> naya node (mp me hai = dekh chuke)
+>              har padosi pe         naya nahi bana to banao, phir hamesha jodo
 > ```
 
 **Milte-julte (mann ho to):** LC-841 Keys and Rooms
@@ -561,23 +561,23 @@ int numIslands(vector<vector<char>> &grid) {
 > CONNECTED COMPONENTS (LC-323)
 > sawaal       n node aur edges diye, kitne alag group hain
 > kyun wahi    har andekhe pe naya traversal, count++
-> badla 1      grid ka loop (i, j)    ki jagah   i = 0 se n - 1
-> badla 2      grid[i][j] == '1'      ki jagah   !vis[i]
-> badla 3      DFS chaaron taraf      ki jagah   BFS, padosi adj[node] se
+> bas          grid ka loop (i, j)    ki jagah   i = 0 se n - 1
+>              grid[i][j] == '1'      ki jagah   !vis[i]
+>              DFS chaaron taraf      ki jagah   BFS, padosi adj[node] se
 >
 > IS BIPARTITE (LC-785)
 > sawaal       node do group me baanto, har edge ke dono sire alag group me
 > kyun wahi    graph tukdon me ho sakta, har andekhe node pe naya BFS
-> badla 1      grid[i][j] == '1'      ki jagah   color[i] == -1
-> badla 2      count++                ki jagah   BFS false laaya to return false
-> badla 3      andekhe padosi ko ulta rang, dekha hua same rang ka nikla to false
+> bas          grid[i][j] == '1'      ki jagah   color[i] == -1
+>              count++                ki jagah   BFS false laaya to return false
+>              andekhe padosi ko ulta rang, dekha hua same rang ka nikla to false
 >
 > MAX AREA OF ISLAND (LC-695)
 > sawaal       sabse bade island me kitne cell
 > kyun wahi    wahi grid, wahi dubana
-> badla 1      DFS base me            return;    ki jagah   return 0;
-> badla 2      DFS ke ant me          return 1 + left + right + upar + neeche;
-> badla 3      count++                ki jagah   ans = max(ans, DFS(i, j));
+> bas          DFS base me            return;    ki jagah   return 0;
+>              DFS ke ant me          return 1 + left + right + upar + neeche;
+>              count++                ki jagah   ans = max(ans, DFS(i, j));
 > ```
 
 **Milte-julte (mann ho to):** LC-1254 Number of Closed Islands · LC-733 Flood Fill
@@ -738,8 +738,8 @@ int countComponents(int n, vector<vector<int>> &edges) {
 > ```
 > sawaal       node do group me baanto, har edge ke dono sire alag group me
 > kyun wahi    wahi bahar loop, wahi BFS
-> badla 1      vis                    ki jagah   color (-1 = andekha)
-> badla 2      dekhe hue padosi ko chhodo nahi, milao: same rang to return false
+> bas          vis                    ki jagah   color (-1 = andekha)
+>              dekhe hue padosi ko chhodo nahi, milao: same rang to return false
 > ```
 
 **Milte-julte (mann ho to):** LC-547 Number of Provinces
@@ -1331,10 +1331,10 @@ void fill(int n, int m, vector<vector<char>> &mat)
 > ```
 > sawaal       kis-kis cell se paani DONO samundar tak pahunchta
 > kyun wahi    har cell se mat dhoondho, boundary se andar chalo, vis mark, phir poora board
-> badla 1      ek vis                 ki jagah   do: pacificVisited, atlanticVisited
-> badla 2      padosi 'O' ho          ki jagah   padosi ki height badi ya barabar
+> bas          ek vis                 ki jagah   do: pacificVisited, atlanticVisited
+>              padosi 'O' ho          ki jagah   padosi ki height badi ya barabar
 >              (iske liye pichhle cell ki height, prevCellVal, saath bhejo)
-> badla 3      !vis  &&  'O'  ->  X   ki jagah   dono vis true  ->  ans me daalo
+>              !vis  &&  'O'  ->  X   ki jagah   dono vis true  ->  ans me daalo
 > ```
 
 **Milte-julte (mann ho to):** LC-1020 Number of Enclaves
@@ -2357,9 +2357,9 @@ bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
 > ```
 > sawaal       module banao, ready me se sabse chhota pehle, poora order lautao
 > kyun wahi    "ye pehle, phir wo" = wahi teer, wahi indegree
-> badla 1      u = it[1], v = it[0]   ki jagah   u = it[0], v = it[1]     ([a -> b] = a pehle, phir b)
-> badla 2      queue, front()         ki jagah   MIN-heap, top()          (ready me se chhota pehle)
-> badla 3      true / false           ki jagah   ans, ya chakkar ho to {}
+> bas          u = it[1], v = it[0]   ki jagah   u = it[0], v = it[1]     ([a -> b] = a pehle, phir b)
+>              queue, front()         ki jagah   MIN-heap, top()          (ready me se chhota pehle)
+>              true / false           ki jagah   ans, ya chakkar ho to {}
 > ```
 
 **Milte-julte (mann ho to):** LC-210 Course Schedule II · LC-802 Find Eventual Safe States
@@ -3123,18 +3123,18 @@ vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
 > CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
 > sawaal       src se dst sabse sasta kiraya, beech me zyada se zyada k stop
 > kyun wahi    KUL kiraya chahiye, isliye wahi dist[], wahi "sasta mila to dist badlo, andar daalo"
-> badla 1      adj dono taraf         ki jagah   ek hi taraf (flight u -> v)
-> badla 2      heap {dist, node}      ki jagah   queue {stops, {node, distance}}
-> badla 3      wt > dist[node]        ki jagah   stops > k    ->  continue
-> badla 4      return dist            ki jagah   dist[dst], 1e9 hi raha to -1
+> bas          adj dono taraf         ki jagah   ek hi taraf (flight u -> v)
+>              heap {dist, node}      ki jagah   queue {stops, {node, distance}}
+>              wt > dist[node]        ki jagah   stops > k    ->  continue
+>              return dist            ki jagah   dist[dst], 1e9 hi raha to -1
 >
 > MIN COST TO CONNECT ALL POINTS (LC-1584, Prim)
 > sawaal       saare points jodne ki sabse kam keemat
 > kyun wahi    wahi MIN-heap {wt, node}, sabse sasti jod pehle nikaalo
-> badla 1      edges diye nahi, points se khud banao
-> badla 2      dist[]                 ki jagah   vis[] + sum
-> badla 3      wt > dist[node]        ki jagah   vis[node]    ->  continue
-> badla 4      push me wt + edge      ki jagah   sirf edge ka wt (poora raasta nahi, jodne ki keemat)
+> bas          edges diye nahi, points se khud banao
+>              dist[]                 ki jagah   vis[] + sum
+>              wt > dist[node]        ki jagah   vis[node]    ->  continue
+>              push me wt + edge      ki jagah   sirf edge ka wt (poora raasta nahi, jodne ki keemat)
 > ```
 
 **Milte-julte (mann ho to):** LC-743 Network Delay Time · LC-1514 Path with Maximum Probability
