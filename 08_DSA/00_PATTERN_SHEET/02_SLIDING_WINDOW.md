@@ -1193,9 +1193,6 @@ int equalSubstring(string s, string t, int maxCost) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar LC-3 aur MAX CONSECUTIVE ONES III (LC-1004) me. Iske neeche lamba wala koi bhai nahi, parivaar yahin khatam.
-
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: LAMBA WALE  ────────────</b></p>
 
 <br>
@@ -1997,9 +1994,6 @@ int maxScore(vector<int> &nums, int k) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar MAX SUM OF K me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 **Milte-julte (mann ho to):** LC-1658 Minimum Operations to Reduce X to Zero
 
 
@@ -2619,9 +2613,6 @@ int numberOfSubstrings(string s) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar MINIMUM WINDOW SUBSTRING (LC-76) me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 **Milte-julte (mann ho to):** LC-2962 Count Subarrays Where Max Element Appears at Least K Times
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ZAROORAT WALA MAP  ────────────</b></p>
@@ -2962,9 +2953,6 @@ bool checkInclusion(string s1, string s2) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar FIND ALL ANAGRAMS (LC-438) me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ANAGRAM  ────────────</b></p>
 
 <br>
@@ -3222,9 +3210,6 @@ vector<int> maxSlidingWindow(vector<int> &nums, int k) {
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-1438 Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit
 

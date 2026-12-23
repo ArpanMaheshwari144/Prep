@@ -1001,9 +1001,6 @@ public:
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar FIND FIRST AND LAST (LC-34) me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 **Milte-julte (mann ho to):** LC-1146 Snapshot Array
 
 
@@ -1296,7 +1293,7 @@ int maxTeamSize(vector<int> &startTime, vector<int> &endTime)
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai. (Bound ki ungli wali table upar LOWER / UPPER BOUND me.)
+> Bound ki ungli wali table upar LOWER / UPPER BOUND me.
 
 <br>
 <br>
@@ -1667,9 +1664,6 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar SEARCH IN ROTATED me. Iske neeche koi bhai nahi, parivaar yahin khatam.
 
 **Milte-julte (mann ho to):** LC-154 Find Minimum in Rotated Sorted Array II
 
@@ -2693,9 +2687,6 @@ int minDays(vector<int> &bloomDay, int m, int k)
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar KOKO me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 **Milte-julte (mann ho to):** LC-1283 Find the Smallest Divisor Given a Threshold
 
 
@@ -3189,9 +3180,6 @@ int singleNonDuplicate(vector<int> &nums) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
-
 **Milte-julte (mann ho to):** LC-136 Single Number (bina sorted, XOR)
 
 
@@ -3651,9 +3639,6 @@ double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
-
 
 
 <br>
@@ -3880,9 +3865,6 @@ vector<int> replacements(vector<int> nums)
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-658 Find K Closest Elements (sorted me paas wale) · LC-2563 Count the Number of Fair Pairs (har element pe bound)
 
@@ -4116,9 +4098,6 @@ vector<int> findClosestElements(vector<int> &arr, int k, int x)
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-1300 Sum of Mutated Array Closest to Target
 

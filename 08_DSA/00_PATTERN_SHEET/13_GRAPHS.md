@@ -1111,9 +1111,6 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar NUMBER OF ISLANDS (LC-200) me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 **Milte-julte (mann ho to):** LC-1020 Number of Enclaves
 
 
@@ -1574,9 +1571,6 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar SURROUNDED REGIONS (LC-130) me. Iske neeche koi bhai nahi, parivaar yahin khatam.
 
 **Milte-julte (mann ho to):** LC-1020 Number of Enclaves
 
@@ -2099,7 +2093,7 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai. Upar ROTTING ORANGES (LC-994) door ka bhai: sirf "har level = ek kadam" same.
+> Upar ROTTING ORANGES (LC-994) door ka bhai: sirf "har level = ek kadam" same.
 
 **Milte-julte (mann ho to):** LC-433 Minimum Genetic Mutation · LC-126 Word Ladder II
 
@@ -2509,9 +2503,6 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar COURSE SCHEDULE (LC-207) me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: TOPO SORT  ────────────</b></p>
@@ -2740,7 +2731,7 @@ Node *cloneGraph(Node *node) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar PATH EXISTS (LC-1971) wala BFS hi, vis ki jagah mp. BANAO + JODO wali baat aur kahin nahi, ye akela hai.
+> Upar PATH EXISTS (LC-1971) wala BFS hi, vis ki jagah mp.
 
 **Milte-julte (mann ho to):** LC-138 Copy List with Random Pointer
 
@@ -3535,9 +3526,6 @@ int minCostConnectPoints(vector<vector<int>> &points)
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar DIJKSTRA me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 **Milte-julte (mann ho to):** LC-1135 Connecting Cities With Minimum Cost
 
 
@@ -3768,7 +3756,7 @@ int countComponents(int n, vector<vector<int>> &edges) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai. Upar CONNECTED COMPONENTS (LC-323) ka sawaal yahi hai, par wahan BFS se
+> Upar CONNECTED COMPONENTS (LC-323) ka sawaal yahi hai, par wahan BFS se
 > poora graph ghoomte hain, yahan edges ek-ek karke group jodti hain.
 
 **Milte-julte (mann ho to):** LC-684 Redundant Connection · LC-547 Number of Provinces

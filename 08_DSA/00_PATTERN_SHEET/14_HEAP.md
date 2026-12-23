@@ -730,9 +730,6 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar KTH LARGEST me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 **Milte-julte (mann ho to):** LC-692 Top K Frequent Words · LC-451 Sort Characters By Frequency
 
 
@@ -940,9 +937,6 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
-
 **Milte-julte (mann ho to):** LC-21 Merge Two Sorted Lists · LC-378 Kth Smallest Element in a Sorted Matrix
 
 
@@ -1125,9 +1119,6 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar KTH LARGEST (LC-215) me.
 
 
 
@@ -1350,9 +1341,6 @@ public:
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-480 Sliding Window Median
 
@@ -1606,9 +1594,6 @@ string reorganizeString(string s) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
-
 **Milte-julte (mann ho to):** LC-1054 Distant Barcodes · LC-621 Task Scheduler
 
 
@@ -1812,9 +1797,6 @@ long long totalResponseTime(vector<int> &responseTimes) {
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-2593 Find Score of an Array After Marking All Elements
 

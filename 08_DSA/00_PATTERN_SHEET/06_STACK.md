@@ -2174,9 +2174,6 @@ public:
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar NEXT GREATER me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MONOTONIC STACK  ────────────</b></p>
 
 <br>
@@ -2879,9 +2876,6 @@ public:
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
-
 **Milte-julte (mann ho to):** LC-225 Implement Stack using Queues
 
 
@@ -3041,9 +3035,6 @@ int evalRPN(vector<string> &tokens) {
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-224 Basic Calculator · LC-227 Basic Calculator II
 
@@ -3251,9 +3242,6 @@ int carFleet(int target, vector<int> &position, vector<int> &speed) {
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-1776 Car Fleet II
 
@@ -3463,9 +3451,6 @@ vector<int> asteroidCollision(vector<int> &asteroids)
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
-
 **Milte-julte (mann ho to):** LC-2751 Robot Collisions
 
 
@@ -3674,6 +3659,6 @@ string removeKdigits(string num, int k)
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai. (Pop ki chaal upar NEXT SMALLER wali, bas k ki had tak.)
+> Pop ki chaal upar NEXT SMALLER wali, bas k ki had tak.
 
 **Milte-julte (mann ho to):** LC-316 Remove Duplicate Letters

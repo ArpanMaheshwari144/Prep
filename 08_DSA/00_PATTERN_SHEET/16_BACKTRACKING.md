@@ -1478,9 +1478,6 @@ vector<vector<string>> partition(string s)
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar SUBSETS me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 **Milte-julte (mann ho to):** LC-93 Restore IP Addresses
 
 
@@ -1711,9 +1708,6 @@ bool exist(vector<vector<char>> &board, string word) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
-
 **Milte-julte (mann ho to):** LC-212 Word Search II · LC-1219 Path with Maximum Gold
 
 
@@ -1885,9 +1879,6 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-301 Remove Invalid Parentheses
 
@@ -2093,8 +2084,5 @@ vector<string> letterCombinations(string digits) {
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-784 Letter Case Permutation

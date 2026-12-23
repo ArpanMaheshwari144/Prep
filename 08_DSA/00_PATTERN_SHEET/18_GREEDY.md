@@ -1167,9 +1167,6 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
-
 **Milte-julte (mann ho to):** LC-53 Maximum Subarray (wahi minus pe reset)
 
 
@@ -1354,9 +1351,6 @@ int leastInterval(vector<char> &tasks, int n) {
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-767 Reorganize String · LC-358 Rearrange String k Distance Apart
 
@@ -1564,9 +1558,6 @@ vector<int> partitionLabels(string s) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar JUMP GAME II (LC-45) me, "end aage kheencho" wali chaal. Neeche koi bhai nahi.
-
 <details><summary>DRY RUN: "ababcc" (dry run ke baad khol)</summary>
 
 ```
@@ -1742,8 +1733,5 @@ bool isNStraightHand(vector<int> &hand, int groupSize)
 ```
 
 </details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Aur kahin nahi, ye akela hai.
 
 **Milte-julte (mann ho to):** LC-1296 Divide Array in Sets of K Consecutive Numbers (hu-ba-hu yahi)

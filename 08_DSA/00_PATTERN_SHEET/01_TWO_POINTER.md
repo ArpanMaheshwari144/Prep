@@ -1686,9 +1686,6 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar TWO SUM II (LC-167) me, wahi andar chal raha. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 **Milte-julte (mann ho to):** LC-16 3Sum Closest · LC-18 4Sum
 
 
@@ -2887,8 +2884,7 @@ int trap(vector<int> &height) {             // O(1) space, two pointer
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Poora template aur kahin nahi, ye akela hai.
-> Sirf ungli hilane wali chaal (chhoti deewar wali ungli andar) upar CONTAINER (LC-11) me bhi hai.
+> Ungli hilane wali chaal (chhoti deewar wali ungli andar) upar CONTAINER (LC-11) me bhi hai.
 
 <details><summary>TASVEER + DRY RUN: [4,2,0,3,2,5] -> 9 (dry run ke baad khol)</summary>
 

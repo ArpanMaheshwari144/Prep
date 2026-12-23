@@ -1055,9 +1055,6 @@ vector<int> corpFlightBookings(vector<vector<int>> &bookings, int n) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Upar MEETING ROOMS II aur CAR POOLING me. Iske neeche koi bhai nahi, parivaar yahin khatam.
-
 **Milte-julte (mann ho to):** LC-370 Range Addition
 
 
