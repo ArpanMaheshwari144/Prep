@@ -3676,73 +3676,59 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (har group ka ek LEADER (root): node ka parent uske upar wala, root ka parent khud wahi)
+> **▸ COPY + TEMPLATE** (har group ka ek LEADER)
 >
 > ```
-> n = 5, edges [[0,1],[1,2],[3,4]]               {0, 1, 2} aur {3, 4}   ->  2
+> n = 5        0 --- 1 --- 2        3 --- 4        jawab 2
 >
-> class DSU ke andar:  parent, rnk               rnk = tree ki approx height
+> DSU(n):
+>     parent[i] = i;                 shuru me har node khud apna leader
+>     rnk saare 0
+>         parent = [0, 1, 2, 3, 4]
 >
+> find(x):                           x ka leader
+>     if (x == parent[x]) return x;
+>     return parent[x] = find(parent[x]);        leader mila to seedha usi se jod diya
 >
-> STEP 1: DSU(n)
+> unite(x, y):
+>     int u_x = find(x);
+>     int u_y = find(y);             <- YAHAN FISLA THA (x aur y ko khud jod diya, leader ko nahi)
+>     if (u_x == u_y) return;
 >
->     parent.resize(n);
->     rnk.assign(n, 0);
->     i = 0 se n - 1 loop   ->  parent[i] = i;   shuru me har node khud apna leader
+>     if (rnk[u_x] < rnk[u_y])       parent[u_x] = u_y;
+>     else if (rnk[u_y] < rnk[u_x])  parent[u_y] = u_x;
+>     else                           parent[u_y] = u_x;  rnk[u_x]++;
+>         unite(0, 1): dono rank 0, 1 ko 0 ke neeche, rnk[0] = 1
+>         unite(1, 2): 1 ka leader 0. 2 ka rank chhota, 2 bhi 0 ke neeche
+>         unite(3, 4): 4 ko 3 ke neeche
 >
->         node   :  0  1  2  3  4
->         parent :  0  1  2  3  4
->         rnk    :  0  0  0  0  0
+> har i pe:
+>     if (dsu.find(i) == i) count++;
+>         0 aur 3 khud apne leader, count 2
 >
->
-> STEP 2: find(x) = x ka LEADER
->
->     x == parent[x]        ->  return x;
->         find(0)           parent[0] = 0        khud ka parent khud = leader, yahin ruko
->
->     return parent[x] = find(parent[x]);
->         maan lo parent [0, 0, 1], yaani 2 -> 1 -> 0
->         find(2)           leader 0             raaste me hi parent[2] = 0 likh do, agli baar seedha
->
->
-> STEP 3: unite(x, y)
->
->     unite    leader       rnk              kya hua                      parent
->     0, 1     0 aur 1      0, 0 barabar     1 ko 0 ke neeche             [0, 0, 2, 3, 4]
->                                            rnk[0] = 1
->     1, 2     0 aur 2      1, 0             chhota 2 ko 0 ke neeche      [0, 0, 0, 3, 4]
->              (1 ka leader 0 hai, isliye 0 aur 2 judenge)
->
->     u_x = find(x);
->     u_y = find(y);                             x, y khud nahi, unke LEADER jodo
->                                                <- YAHAN FISLA THA
->
->     u_x == u_y                 ->  return;     pehle se ek group
->
->     rnk[u_x] < rnk[u_y]        ->  parent[u_x] = u_y;       chhota rank bade ke neeche
->     warna rnk[u_y] < rnk[u_x]  ->  parent[u_y] = u_x;
->     warna barabar              ->  parent[u_y] = u_x;
->                                    rnk[u_x]++;              rnk sirf yahan badhta
->
->
-> STEP 4: ginti, countComponents(n, edges)
->
->     DSU dsu(n);
->     edges pe loop         ->  dsu.unite(e[0], e[1]);
->     count = 0
->     i = 0 se n - 1 loop
->     dsu.find(i) == i      ->  count++;         ek leader = ek group
->         i = 0             find 0 = 0           count 1
->         i = 1, 2          leader 0             nahi
->         i = 3             find 3 = 3           count 2
->         i = 4             leader 3             nahi
->     return count;                              2
->
->
-> same group?   find(x) == find(y)               parent[x] == parent[y] nahi:
->                                                parent beech wala ho sakta
->                                                <- YAHAN FISLA THA
+> return count;
 > ```
+>
+> **ALAG SAWAAL: do node ek group me hain?**
+>
+> ```
+> unite(0, 1)      1 gaya 0 ke neeche
+> unite(2, 3)      3 gaya 2 ke neeche
+> unite(0, 2)      2 gaya 0 ke neeche
+>
+>       0
+>      / \
+>     1   2
+>         |
+>         3            chaaron ek hi group me
+>
+> 1 aur 3 ek group me?
+>
+>     parent[1] = 0,  parent[3] = 2        alag dikhe, "nahi" bola, GALAT     <- YAHAN FISLA THA
+>     find(1)   = 0,  find(3)   = 0        same, "haan", SAHI
+> ```
+>
+> `parent` sirf theek upar wala batata, `find` sabse upar wala leader. Ek group = ek leader.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
