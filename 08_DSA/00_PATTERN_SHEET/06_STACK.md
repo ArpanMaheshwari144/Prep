@@ -2116,7 +2116,7 @@ bool isValid(string s) {
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: ')' pe close_needed bacha ho to ghatao, warna open_needed++; jawab dono ka jod.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
-> ```diff
+> ```
 > Minimum Add to Make Parentheses Valid (LC-921)
 > int open_needed = 0;
 > int close_needed = 0;
@@ -2126,13 +2126,11 @@ bool isValid(string s) {
 >     else {
 >         if (close_needed > 0)
 >             close_needed--;                        (kisi khule se jodi bani)
-> -       open_needed++;   FISLA: else ke bina likha, jodi ban gayi phir bhi gina, "(())" pe 0 nahi aaya (13-Jul)
->         else
+>         else                                       (else zaroori, jodi ban gayi to mat gino)
 >             open_needed++;                         (akela band, aage khula chahiye)
 >     }
 > }
-> -return st.empty();   FISLA: ye Valid Parentheses ka jawab hai, yahan GINTI chahiye (13-Jul)
-> return open_needed + close_needed;
+> return open_needed + close_needed;                 (haan / na nahi, GINTI chahiye)
 > ```
 
 ### ▸ MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)

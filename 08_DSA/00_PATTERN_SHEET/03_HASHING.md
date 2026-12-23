@@ -229,22 +229,20 @@ upar ISOMORPHIC ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala ISOMORPHIC hi copy kar, bas `t[i]` ki jagah word
 >
-> ```diff
+> ```
 > pattern = "abba",  s = "dog cat cat dog"        jawab true      a = dog,  b = cat
 >
 > stringstream ss(s);
 > string word;
 > int i = 0,  j = 0;                  i = pattern ka index,  j = kitne word aaye
 >
-> -while (ss >> word && ss2 >> word2)   FISLA: pattern "abba" me space hai hi nahi, uspe index i se chalo (16-Jul)
-> while (ss >> word)
+> while (ss >> word)                  pattern me space nahi, uspe index i se chalo
 >     if (i < pattern.size())
 >         wahi clash wala if / else, bas t[i] ki jagah word, s[i] ki jagah pattern[i]
 >         i++;
 >     j++;                            if ke BAHAR, har word gino
 >
-> -return true;   FISLA: words gine hi nahi, "a" aur "dog cat" pe bhi true aa gaya (16-Jul)
-> return pattern.size() == j;
+> return pattern.size() == j;         seedha true nahi: "a" aur "dog cat" pe false chahiye
 > ```
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>

@@ -1473,7 +1473,7 @@ upar ROTATED ka bhai.
 >
 > **▸ COPY + TEMPLATE** (target nahi, mid ko sirf HIGH se milao)
 >
-> ```diff
+> ```
 > nums = 3 1 2                       jawab 1
 >
 > int low = 0,  high = nums.size() - 1;
@@ -1484,13 +1484,11 @@ upar ROTATED ka bhai.
 >     if (nums[mid] > nums[high])
 >         low = mid + 1;             mid bada, to min uske right me
 >     else
-> -       high = mid - 1;   FISLA: mid khud min ho sakta hai, use hi phenk diya, 3 aaya
->         high = mid;
+>         high = mid;                mid - 1 nahi, mid khud min ho sakta hai
 >             mid 1 (1), high 2 (2): 1 chhota, high = 1
 >             mid 0 (3), high 1 (1): 3 bada,  low = 1
 >
-> -return low;   FISLA: index lauta diya, number chahiye. 3 4 5 1 2 pe 3 aaya, sahi 1
-> return nums[low];
+> return nums[low];                  index nahi, number chahiye
 >
 > LOW se mat milao: 11 13 15 17 me 13 > 11 dekh ke right jaate, 11 hi chala jaata
 > ```

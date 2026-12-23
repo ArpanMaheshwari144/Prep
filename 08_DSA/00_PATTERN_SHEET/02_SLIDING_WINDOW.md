@@ -2281,15 +2281,14 @@ upar MIN WINDOW ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala MIN WINDOW (LC-76) hi copy kar, bas t = "abc" pakka, aur length ki jagah ginti
 >
-> ```diff
+> ```
 > s = a a a c b                      jawab 3
 >
 > return minWindow(s, "abc");        upar wala function hi call kar
 >
 > usme se minLen aur index hata do (length likhne wala if bhi),  int ans = 0 lo
 >
-> -while (count == 0) ke ANDAR ans += i   FISLA: i abhi chal raha hai, rukne ke baad hi poora pata chalta (22-Jul)
-> while (count == 0) ke BAAD:
+> while (count == 0) ke BAAD:        andar nahi, wahan i abhi chal raha hai
 >     ans += i;
 >         i se pehle ke saare shuru theek the
 >

@@ -2108,13 +2108,12 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: left pe odd aur right pe even ho tabhi swap, phir dono andar.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
-> ```diff
+> ```
 > Sort Array By Parity (LC-905)
 > int left = 0;
 > int right = nums.size() - 1;
 > while (left < right) {
-> -   left even + right odd pe bhi swap   FISLA: dono pehle se sahi jagah the, swap ne bigaad diya (14-Jul)
->     if (nums[left] % 2 != 0 && nums[right] % 2 == 0) {     (left pe odd AUR right pe even)
+>     if (nums[left] % 2 != 0 && nums[right] % 2 == 0) {     (left pe odd AUR right pe even, dono galat jagah tabhi swap)
 >         swap(nums[left], nums[right]);
 >         left++;
 >         right--;
