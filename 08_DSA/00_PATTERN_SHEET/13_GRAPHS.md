@@ -291,55 +291,37 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (graph copy pe likh, phir har STEP ke neeche wala node chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> n = 3, edges [[0,1],[1,2],[2,0]], source = 0, destination = 2
+> 0 ----- 1
+>  \     /
+>     2              source = 0, destination = 2
 >
->   0 ------- 1               edge bina disha ki: 0-1 matlab 0 se 1 bhi, 1 se 0 bhi
->    \       /
->     \     /
->        2                    0 aur 2 ke beech seedha edge   ->  true
+> for (auto &it : edges)  { u = it[0], v = it[1] }
+>     adj[u].push_back(v);
+>     adj[v].push_back(u);           undirected, isliye dono taraf
 >
+> q.push(source);
+> vis[source] = true;                <- YAHAN FISLA THA (source ko mark nahi kiya)
+>     warna 1 ka padosi 0 phir se queue me
 >
-> STEP 1: adj banao
+> while (!q.empty())
+>     int node = q.front();  q.pop();
+>         0 nikla
 >
->     edges pe loop         ->  u = it[0],  v = it[1]
->                               adj[u].push_back(v);
->                               adj[v].push_back(u);
->         [0,1]             adj[0] me 1, adj[1] me 0      dono taraf kyun: undirected
->         teeno ke baad     0: 1, 2     1: 0, 2     2: 1, 0
+>     if (node == destination) return true;
+>                                    <- YAHAN FISLA THA (push pe poochha tha)
+>         0 == 2 nahi. Source hi destination ho to push pe chhoot jaata
 >
+>     for (auto &it : adj[node])
+>         if (!vis[it])
+>             vis[it] = true;        <- YAHAN FISLA THA (pop pe mark kiya tha)
+>             q.push(it);
+>                 1 aur 2 dono naye: mark, queue [1, 2]
+>                 pop pe mark karta to 1 bhi 2 ko dobara queue me daal deta
 >
-> STEP 2: q,  vis = n saare false
->
->     q.push(source);
->         queue [0]                              shuru wala andar
->
->     vis[source] = true;
->         vis[0] = true                          source bhi mark, warna cycle se 0 phir push
->                                                <- YAHAN FISLA THA
->
->
-> STEP 3: jab tak q khaali nahi
->
->     node nikaalo (front, pop)
->
->     node == destination   ->  return true;
->         0 nikla           0 == 2 ? nahi        padosi dekho
->                                                pop pe kyun: source = destination = 0 bhi pakda jaata
->                                                <- YAHAN FISLA THA (push pe poochha tha)
->
->     har padosi it pe loop
->     !vis[it]              ->  vis[it] = true;
->                               q.push(it);
->         0 ke padosi 1, 2  dono naye            dono mark, queue [1, 2]
->                                                push ke saath hi mark kyun: pop pe mark karte to
->                                                2 queue me do baar jaata     <- YAHAN FISLA THA
->
->
-> STEP 4: return false;                          queue khaali, destination nahi mila
->                                                (Example 1: 5 doosre group me)
+> return false;                      queue khaali, destination doosre group me tha
 > ```
 
 > [!NOTE]
@@ -502,51 +484,37 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (grid copy pe likh, phir har STEP ke neeche wala cell chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
->           j=0 j=1 j=2          '1' = zameen, '0' = paani
->   i=0  [   1   1   0  ]        upar / neeche / left / right se jude, tircha nahi
->   i=1  [   1   0   0  ]
->   i=2  [   0   0   1  ]        {(0,0), (0,1), (1,0)} ek island, (2,2) akela doosra   ->  2
+> 1  1  0
+> 1  0  0
+> 0  0  1            jawab 2
 >
-> m = row,  n = col,  count = 0                  alag vis nahi: '1' ko '0' kar dena hi vis
+> DFS(grid, i, j, m, n):
 >
-> pehli call: DFS(0, 0)                          STEP 1 ko pehla '1' yahin milta
+> if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == '0') return;
+>                    <- YAHAN FISLA THA (bahar wali jaanch baad me thi, '0' wali thi hi nahi)
+>     bahar PEHLE, warna grid[-1][0] padha, crash
 >
+> grid[i][j] = '0';                  yahi vis hai, alag vis nahi
 >
-> DFS(i, j) = ek island poora dubo do
->
->     grid ke bahar  ||  grid[i][j] == '0'   ->  return;
->         DFS(-1, 0)        i < 0                bahar, yahin ruko
->                                                bahar PEHLE kyun: warna grid[-1][0] padha, crash
->                                                <- YAHAN FISLA THA
->         DFS(1, 1)         paani                ruko
->                                                '0' kyun dekha: warna paani pe bhi chalta rehta
->                                                <- YAHAN FISLA THA (ye check hi nahi tha)
->
->     grid[i][j] = '0';
->         (0,0)             1 se 0               dekh liya, dobara nahi ginna
->
->     chaaron taraf DFS:    (i + 1, j)  (i - 1, j)  (i, j + 1)  (i, j - 1)
->         (0,0) ka neeche   (1,0) zameen         ye bhi dubega
->         (0,0) ka upar     (-1,0) bahar         wahin se laut aaya
->         (0,0) ka right    (0,1) zameen         ye bhi dubega
->         (0,0) ka left     (0,-1) bahar         wahin se laut aaya
+> DFS(grid, i + 1, j, m, n);
+> DFS(grid, i - 1, j, m, n);
+> DFS(grid, i, j + 1, m, n);
+> DFS(grid, i, j - 1, m, n);
 >
 >
-> STEP 1: poore grid pe loop (i, j)
+> numIslands: har cell (i, j) pe
 >
->     grid[i][j] == '1'     ->  DFS(i, j);
->                               count++;
->         (0,0)             1 hai                naya island, (0,1) aur (1,0) bhi dube, count 1
->         (0,1)             ab 0                 (0,0) wale island me aa chuka, count nahi badhega
->         (2,2)             1 hai                naya island, count 2
+>     if (grid[i][j] == '1')
+>         DFS(grid, i, j, m, n);
+>         count++;
+>             (0,0) pe 1: poora island duba, (0,1) aur (1,0) bhi '0'. count 1
+>             (0,1) ab '0', dobara nahi gina
+>             (2,2) pe 1: count 2
 >
->
-> STEP 2: return count;                          2
->
-> grid ke bahar = i < 0  ||  i >= m  ||  j < 0  ||  j >= n
+> return count;
 > ```
 
 > [!NOTE]
@@ -696,40 +664,30 @@ upar ISLANDS ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = bahar upar wale ISLANDS ka loop, andar PATH EXISTS ka BFS
+> **▸ COPY + TEMPLATE** = bahar ISLANDS ka loop, andar PATH EXISTS ka BFS copy kar
 >
 > ```
-> n = 5, edges [[0,1],[1,2],[3,4]]       group = edges se aapas me jude nodes,
->                                                seedhe ya beech wale node se ho ke
-> 0 --- 1 --- 2        3 --- 4
->                                        {0, 1, 2} aur {3, 4}   ->  2
+> n = 5        0 --- 1 --- 2        3 --- 4        jawab 2
 >
+> adj dono taraf, vis saare false, count = 0
 >
-> STEP 1: adj banao, dono taraf (undirected)     Path Exists ka STEP 1 hi
->         q,  vis = n saare false,  count = 0
+> for (int i = 0; i < n; i++)
+>     if (!vis[i])
+>         q.push(i);
+>         vis[i] = true;             <- YAHAN FISLA THA (shuru wale ko mark nahi kiya)
+>         count++;                   <- YAHAN FISLA THA (if ke bahar likha, har node gin gaya, 5 aaya)
+>             0 naya: count 1
 >
+>         while (!q.empty())
+>             int node = q.front();  q.pop();
+>             for (auto &it : adj[node])
+>                 if (!vis[it]) { vis[it] = true; q.push(it); }
+>                     0 se 1, 1 se 2, teeno mark
 >
-> STEP 2: i = 0 se n - 1 loop                    Islands me yahan (i, j) tha
+>             i = 1, 2 vis hain, chhodo
+>             i = 3 naya: count 2, isi se 4 bhi mark
 >
->     !vis[i]               ->  q.push(i);
->                               vis[i] = true;
->                               count++;
->                               BFS:  node nikaalo, har padosi it pe loop
->                                     !vis[it]   ->  vis[it] = true;
->                                                    q.push(it);
->         i = 0             andekha              naya group, count 1.  BFS: 0 -> 1 -> 2
->                                                0 bhi mark kyun: warna 1 nikalne pe padosi 0
->                                                andekha dikhta, dobara q me     <- YAHAN FISLA THA
->         i = 1             vis                  i = 0 wale BFS me aa chuka, kuch nahi
->         i = 2             vis                  kuch nahi
->         i = 3             andekha              naya group, count 2.  BFS: 3 -> 4
->         i = 4             vis                  kuch nahi
->                                                count++ aur BFS dono if ke ANDAR kyun:
->                                                bahar likha to har node gina, 5 aata
->                                                <- YAHAN FISLA THA
->
->
-> STEP 3: return count;                          2
+> return count;
 > ```
 
 > [!NOTE]
@@ -908,54 +866,44 @@ DRY-RUN (triangle 0-1-2):
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala CONNECTED COMPONENTS hi, vis ki jagah RANG
+> **▸ COPY + TEMPLATE** = upar wala CONNECTED COMPONENTS hi copy kar, bas `vis` ki jagah `color`
 >
 > ```
-> graph = [[1,3],[0,2],[1,3],[0,2]]              graph[i] = node i ke padosi
->                                                adj nahi banana, graph khud adj hai
->   0 ------- 1
->   |         |                                  0, 2 ek rang; 1, 3 doosra rang
->   |         |                                  har edge ke dono sire alag   ->  true
->   3 ------- 2
+> 0 ----- 1
+> |       |
+> 3 ----- 2          graph[i] = i ke padosi, adj banana hi nahi
 >
-> m = graph.size()
-> color = m saare -1                             -1 = abhi koi rang nahi (0 aur 1 asli rang)
+> color = saare -1                   -1 = abhi rang nahi
 >
-> pehli call: BFS(0)                             STEP 1 ko 0 hi pehla bina rang wala mila
+> BFS(graph, color, node):
 >
+> q.push(node);
+> color[node] = 0;                   <- YAHAN FISLA THA (shuru wale ko rang nahi diya)
+>     warna padosi ka rang 1 - (-1) = 2
 >
-> BFS(node), true / false lautata
+> while (!q.empty())
+>     int node = q.front();  q.pop();
+>     for (auto &it : graph[node])
 >
->     q.push(node);
->     color[node] = 0;
->         color[0] = 0                           shuru wale ko rang zaroor kyun: warna padosi ka
->                                                ulta rang 1 - (-1) = 2     <- YAHAN FISLA THA
+>         if (color[it] == -1)
+>             color[it] = 1 - color[node];
+>             q.push(it);
+>                 0 ka rang 0, to 1 aur 3 ka rang 1
+>                 1 nikla, 2 ka rang 0
 >
->     node nikaalo, har padosi it pe loop
+>         else if (color[it] == color[node])
+>             return false;
+>                 3 nikla, rang 1. Padosi 2 ka rang 0, alag, theek
 >
->     color[it] == -1            ->  color[it] = 1 - color[node];
->                                    q.push(it);
->         0 nikla           1, 3 bina rang       dono ko ulta rang 1, queue [1, 3]
->         1 nikla           2 bina rang          2 ko ulta rang 0, queue [3, 2]
->
->     color[it] == color[node]   ->  return false;
->         1 nikla           0 ka rang 0          1 ka rang 1, alag, theek
->         3 nikla           2 ka rang 0          3 ka rang 1, alag, theek (naya rang nahi, sirf milao)
->                                                NAYA kyun: Components me dekha hua chhod diya tha
->
->     queue khaali               ->  return true;
->                                                is tukde me koi takraav nahi
+> return true;
 >
 >
-> STEP 1: i = 0 se m - 1 loop                    kyun: graph tukdon me ho sakta
+> isBipartite: for (int i = 0; i < m; i++)
 >
->     color[i] == -1             ->  BFS(i) false laaya to return false;
->         i = 0             bina rang            BFS(0) chala, true laaya
->         i = 1, 2, 3       rang mil chuka       BFS dobara nahi     <- YAHAN FISLA THA
->                                                ek tukda fail = poora fail
+>     if (color[i] == -1)            <- YAHAN FISLA THA (rang wale pe BFS dobara chala diya)
+>         if (BFS(graph, color, i) == false) return false;
 >
->
-> STEP 2: return true;
+> return true;
 > ```
 >
 > Copy pe likh: n = 4, edges `[[0,1],[2,3]]`. Bipartite me kisko kaunsa rang?
