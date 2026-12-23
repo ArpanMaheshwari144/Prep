@@ -36,9 +36,49 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+int solve(vector<int> &bloomDay, int mid, int k)
+{
+    int bouquetsCount = 0;
+    int consecutiveCount = 0;
+
+    for (int i = 0; i < bloomDay.size(); i++)
+    {
+        if (bloomDay[i] <= mid)
+        {
+            consecutiveCount++;
+        }
+        else
+        {
+            consecutiveCount = 0;
+        }
+
+        if (consecutiveCount == k)
+        {
+            bouquetsCount++;
+            consecutiveCount = 0;
+        }
+    }
+    return bouquetsCount;
+}
+
 int minDays(vector<int> &bloomDay, int m, int k)
 {
-
+    int ans = -1;
+    int low = 0, high = *max_element(begin(bloomDay), end(bloomDay));
+    while (low <= high)
+    {
+        int mid = low + (high - low) / 2;
+        if (solve(bloomDay, mid, k) >= m)
+        {
+            ans = mid;
+            high = mid - 1;
+        }
+        else
+        {
+            low = mid + 1;
+        }
+    }
+    return ans;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────

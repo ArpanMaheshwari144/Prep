@@ -33,9 +33,33 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+int solve(vector<int> &wt, vector<int> &val, int W, int i, vector<vector<int>> &dp)
+{
+    if (i < 0)
+    {
+        return 0;
+    }
+
+    if (dp[i][W] != -1)
+    {
+        return dp[i][W];
+    }
+    int notTake = 0 + solve(wt, val, W, i - 1, dp);
+
+    int take = 0;
+    if (wt[i] <= W)
+    {
+        take = val[i] + solve(wt, val, W - wt[i], i - 1, dp);
+    }
+
+    return dp[i][W] = max(take, notTake);
+}
+
 int knapsack(vector<int> &wt, vector<int> &val, int W)
 {
-
+    int n = wt.size();
+    vector<vector<int>> dp(n + 1, vector<int>(W + 1, -1));
+    return solve(wt, val, W, n - 1, dp);
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
