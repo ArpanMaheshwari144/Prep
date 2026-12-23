@@ -124,43 +124,6 @@ Output: [-1,-1,-1]
 Kyun:   ghat-ta hua array: har number ke aage sab chhote, kisi ka bada nahi.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> `nums[st.top()] <= nums[i]` · seedha `st.top()` (khaali pe crash) · pop ke baad `st.top()` padha · loop `n-1` se `0` (PREV ban jaata) · `push(i)` while se pehle
->
-> 8-Apr pehla solve: stack me VALUE daali, index nahi, aur jawab `ans[i]` me likha (jawab top wale ka tha) · `if` (ek hi pop): i = 3 pe 10 aaya, 2 nikla par 5 reh gaya -> `while` · poochha "2 to 5 se chhota, use daalo hi kyun?" -> 2 ka jawab bhi aage (10) milta, har number push
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element):** stack me VALUE daali, aur jawab `ans[i]` me likha (8-Apr).
->
-> **Raasta:** nums = [4, 5, 2, 10, 8]. Ungli i = 1 (5) pe.
->
-> - Abhi kise jawab mila, 4 ko ya 5 ko?
-> - Wo jawab kis index pe jaana chahiye? Galat wale `ans[i]` ne kis index pe likha?
-> - Stack me VALUE 4 padi ho to uska index pata chalega?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 4 ko mila, yaani TOP ko.
-> - Index 0 pe jaana chahiye. `ans[i]` ne index 1 pe likh diya.
-> - Nahi chalega. Isliye stack me INDEX rakho, aur `ans[topp] = nums[i];`
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element, Daily Temperatures LC-739):** `while` ki jagah `if` socha, ek hi pop.
->
-> **Raasta:** wahi nums. Ungli i = 3 (10) pe. Stack me neeche 5, upar 2. 2 nikal gaya.
->
-> - Ab top pe kaun hai? Wo bhi 10 se chhota hai kya?
-> - `if` se 5 ko jawab mila?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 5. Wo bhi 10 se chhota hai, use bhi nikaalna hai.
-> - Nahi mila, -1 reh gaya (sahi 10). Isliye `while`.
->
-> </details>
-
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
 ```
@@ -210,7 +173,7 @@ DRY-RUN [2,1,2,4,3]:
 >
 > **▸ COPY + TEMPLATE** (tera hi code; nums copy pe likh, phir har line ke neeche wala index chala; atka tabhi neeche CODE khol)
 >
-> ```
+> ```diff
 > index :   0    1    2    3    4
 > nums  :   4    5    2   10    8         (har number ke RIGHT me pehla bada)
 > ans   :   5   10   10   -1   -1
@@ -218,25 +181,25 @@ DRY-RUN [2,1,2,4,3]:
 > ans = nums.size() jitna, saare -1       -1 kyun: right me bada na mile wo -1 hi rahe
 >
 > stack<int> st, isme INDEX               value nahi: warna pata nahi ans me kahan likhna
->                                         <- YAHAN FISLA THA
 >
 > i = 0 se n - 1 tak loop                 left se right kyun: jawab RIGHT me hai, wo baad me aaye
->                                         <- YAHAN FISLA THA (ulta chala to PREV ban jaata)
 >
+> -   if (!st.empty() && ...)   FISLA: ek hi pop hua, 10 aaya to 2 nikla par 5 reh gaya (8-Apr, 8-Jul)
 >     while (!st.empty() && nums[st.top()] < nums[i])
 >
 >         i = 1 (5)      top 4 < 5 haan       4 ko uska bada mil gaya, andar jao
 >         i = 2 (2)      top 5 < 2 nahi       5 abhi intezaar kare
 >
->         < kyun, <= nahi: [2, 2] me doosra 2 pehle 2 se bada nahi     <- YAHAN FISLA THA
+>         < kyun, <= nahi: [2, 2] me doosra 2 pehle 2 se bada nahi
 >
 >         topp = st.top();                pehle bachao, pop ke baad top badal jaata
 >         st.pop();
->         ans[topp] = nums[i];            jawab TOP ka, ans[i] nahi     <- YAHAN FISLA THA
+> -       ans[i] = nums[i];   FISLA: jawab TOP wale ka hai. Stack me VALUE thi, uska index pata hi nahi
+>         ans[topp] = nums[i];
 >
 >             i = 1 (5)      ans[0] = 5       4 ka jawab 5
 >
->     st.push(i);                         while ke BAAD, har number push     <- YAHAN FISLA THA
+>     st.push(i);                         while ke BAAD, har number push
 >
 >             i = 2 (2)      chhota hai phir bhi push, uska jawab bhi aage 10 milega
 >
@@ -259,7 +222,7 @@ DRY-RUN [2,1,2,4,3]:
 >                   [1]         5 < 10 haan     ans[1] = 10    5 ko bhi mila       [3]
 >         4 (8)     [3]         10 < 8 nahi     10 abhi intezaar kare              [3 4]
 >
->         while kyun, if nahi: i = 3 pe if se sirf 2 nikalta, 5 reh jaata     <- YAHAN FISLA THA
+>         while kyun, if nahi: i = 3 pe if se sirf 2 nikalta, 5 reh jaata
 >         !st.empty() pehle kyun: khaali pe st.top() crash
 >
 > stack me bache 3 (10) aur 4 (8), koi bada mila hi nahi = -1
@@ -267,6 +230,7 @@ DRY-RUN [2,1,2,4,3]:
 >
 > </details>
 >
+> - **"2 to 5 se chhota, use daalo hi kyun?"** (8-Apr, tera sawaal): 2 ka jawab bhi aage 10 milta hai, stack me hoga tabhi milega. Har number push.
 > - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): [2,1,2,4,3] pe index aage bhaagta, jinka jawab abhi nahi mila (pehle 2, phir 1) unhe kahin RAKHNA padega. i = 2 pe 2 aaya to sabse pehle 1 ka jawab mila = jo ABHI daala wahi pehle chahiye = stack. (Pattern pehle se dimaag me tha isliye seedha stack pe kooda; kabhi kiya hi na ho to array / deque pe bhatakte.)
 > - **Arpan (8-Apr, pehla solve, isi [4,5,2,10,8] pe):** "dry run karke pata chala ki `if` ki jagah `while` laga, aur stack me index daalo, `ans[st ka index] = nums[i]`."
 
@@ -347,27 +311,6 @@ Output: [1,1,0]
 Kyun:   30 ke agle din 60, 60 ke agle din 90 -> 1, 1. 90 ke baad kuch nahi -> 0.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> `ans(n, -1)` · `temps[st.top()] <= temps[i]` (barabar garam nahi)
->
-> Pehle `if` socha (ek hi baar pop). Par ek garam din aate hi peeche ke KAI din ek saath garam milte, isliye `while`.
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Daily Temperatures, LC-739):** `ans(n, -1)` rakha tha.
->
-> **Raasta:** temps = [30, 60, 90]. Ungli 90 pe. Uske baad koi garam din nahi.
->
-> - Galat wale me 90 ka jawab kya reh gaya?
-> - Sawaal dobara padh: garam din na aaye to kya lautana hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - -1 reh gaya.
-> - 0 lautana hai. Isliye `ans(n, 0)`.
->
-> </details>
-
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
 ```
@@ -409,16 +352,17 @@ upar NEXT GREATER ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas jawab me number nahi, kitne din baad
 >
-> ```
+> ```diff
 > temps = 73  74  75  71  69  72  76  73
 > jawab =  1   1   4   2   1   1   0   0
 >
-> vector<int> ans(n, 0);             <- YAHAN FISLA THA (-1 rakha tha, garam din na mile to 0 chahiye)
+> vector<int> ans(n, 0);             -1 nahi, garam din na mile to 0 chahiye
 >
 > for (int i = 0; i < n; i++)
 >
+> -   if (!st.empty() && ...)   FISLA: pehle if socha tha, ek garam din KAI din ka jawab deta hai
+> -   while (!st.empty() && temps[st.top()] <= temps[i])   FISLA: 73 ke liye 73 garam nahi (19-Jun)
 >     while (!st.empty() && temps[st.top()] < temps[i])
->                                    <- YAHAN FISLA THA (<= likha, barabar garam nahi hota)
 >         int tp = st.top();  st.pop();
 >         ans[tp] = i - tp;
 >             i = 1 (74): 73 nikla, ans[0] = 1 - 0 = 1
@@ -509,46 +453,6 @@ Output: [-1,-1]
 Kyun:   ghoom ke bhi sirf doosra 3 milta, barabar hai, bada nahi -> dono -1.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> `st.push(i)` (i >= n pe bahar) · `ans` size `2n` · `ans[i] = ...` (jawab top ka) · loop `n` tak
->
-> 15-Jul pehla solve: `mod` lagaya par loop sirf `n` tak, to `i % n` kabhi ghooma hi nahi (i hamesha n se chhota)
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element II, LC-503):** loop sirf `n` tak chalaya, `i % n` kabhi ghooma hi nahi (15-Jul).
->
-> **Raasta:** nums = [1, 2, 1]   (sahi [2, -1, 2]). Ungli aakhri 1 pe. Uska bada 2 index 1 pe baitha hai.
->
-> - Loop n = 3 pe ruka. Aakhri 1 ka jawab kya reh gaya?
-> - Wo 2 dobara dikhe, iske liye i ko kahan tak chalna padega?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - -1 reh gaya (sahi 2).
-> - i = 4 tak. Isliye loop `2 * n` tak:
->
-> ```
-> i = 3    3 % 3 = 0    nums[0] = 1    1 < 1 ?  nahi
-> i = 4    4 % 3 = 1    nums[1] = 2    1 < 2 ?  haan  ->  ans[2] = 2
-> ```
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Greater Element II, LC-503):** `st.push(i)` likha tha.
->
-> **Raasta:** wahi nums, i = 3. Stack me 3 daala. Agle round me `nums[st.top()]` = nums[3] padha.
->
-> - Array me index 3 hai kya?
-> - 3 ka asli index kitna?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Hai hi nahi, aakhri index 2.
-> - 3 % 3 = 0. Isliye `st.push(i % n);`
->
-> </details>
-
 <details><summary>Gol array + dabba ki tasveer (dry run ke baad khol)</summary>
 
 ```
@@ -600,14 +504,15 @@ upar NEXT GREATER ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas do chakkar aur `i % n`
 >
-> ```
+> ```diff
 > nums  = 1  2  1                    gol hai, aakhri ke baad phir pehla
 > jawab = 2 -1  2
 >
 > if (nums.size() == 0) return {};
 > vector<int> ans(n, -1);
 >
-> for (int i = 0; i < 2 * n; i++)    <- YAHAN FISLA THA (n tak chalaya)
+> -for (int i = 0; i < n; i++)   FISLA: i hamesha n se chhota, to i % n kabhi ghooma hi nahi (15-Jul)
+> for (int i = 0; i < 2 * n; i++)
 >
 >     while (!st.empty() && nums[st.top()] < nums[i % n])
 >         int tp = st.top();  st.pop();
@@ -616,7 +521,8 @@ upar NEXT GREATER ka bhai.
 >             i = 4: 4 % 3 = 1, yaani phir 2 aaya
 >                    aakhri 1 (index 2) stack me baitha tha, ans[2] = 2
 >
->     st.push(i % n);                <- YAHAN FISLA THA (i push kiya, i = 3 pe nums[3] array ke bahar)
+> -   % n lagana bhool gaya   FISLA: (22-Oct REDO_1) doosre chakkar me i = 3, nums[3] array ke bahar
+>     st.push(i % n);                teeno jagah i % n
 > ```
 >
 > <details><summary>Poora dry run (khol)</summary>
@@ -718,13 +624,9 @@ Kyun:   badhta hua array: har number ke aage sab bade, chhota kisi ka nahi.
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+> **LOOP KIDHAR SE? (Next Smaller, Previous Smaller, Next Smaller + Prev Greater, teeno ke liye)**
 >
-> `nums[st.top()] >= nums[i]` · loop `n-1` se `0` (PREV smaller ban jaata)
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Smaller, Previous Smaller, Next Smaller + Prev Greater):** loop ki disha ulti, NEXT ka PREV ban gaya ya PREV ka NEXT.
->
-> **Raasta:** nums = [4, 5, 2, 10, 8]. Ungli 5 pe.
+> nums = [4, 5, 2, 10, 8]. Ungli 5 pe.
 >
 > ```
 > 5 ka next smaller       2      right me
@@ -740,20 +642,6 @@ Kyun:   badhta hua array: har number ke aage sab bade, chhota kisi ka nahi.
 >
 > - NEXT: 0 se n - 1.
 > - PREV: n - 1 se 0.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Next Smaller, Next Smaller + Prev Greater):** `>` ki jagah `>=` likha tha.
->
-> **Raasta:** nums = [2, 2, 2]   (sahi [-1, -1, -1]). Ungli pehle 2 pe. Right me doosra 2 hai.
->
-> - Wo pehle 2 se CHHOTA hai ya barabar?
-> - `>=` ne pehle 2 ko kya jawab diya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Barabar, chhota nahi.
-> - 2 de diya, poora jawab [2, 2, -1] aaya. Isliye `>`.
 >
 > </details>
 
@@ -791,14 +679,15 @@ upar NEXT GREATER ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas shart ulti
 >
-> ```
+> ```diff
 > nums  = 4  5  2  10  8
 > jawab = 2  2 -1   8 -1
 >
-> for (int i = 0; i < nums.size(); i++)          <- YAHAN FISLA THA (ulta chalaya, PREV ban gaya)
+> -for (int i = n - 1; i >= 0; i--)   FISLA: NEXT ke liye bhi peeche se socha (9-Nov, Histogram me)
+> for (int i = 0; i < nums.size(); i++)
 >
+> -   while (!st.empty() && nums[st.top()] >= nums[i])   FISLA: barabar chhota nahi hota (5-Oct, Histogram me)
 >     while (!st.empty() && nums[st.top()] > nums[i])
->                                    <- YAHAN FISLA THA (>= likha, barabar chhota nahi hota)
 >         int topp = st.top();  st.pop();
 >         ans[topp] = nums[i];
 >             i = 2 (2): 5 nikla, 4 bhi nikla, dono ka jawab 2
@@ -874,13 +763,6 @@ Output: [-1,1,2]
 Kyun:   badhta hua array: har number ke theek peeche wala hi usse chhota. Pehle ke peeche kuch nahi.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> loop `0` se `n-1` (NEXT ban jaata)
->
-> Raasta upar NEXT SMALLER ke isi dabbe me (ungli 5 pe).
-
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
 ```
@@ -919,7 +801,7 @@ upar NEXT SMALLER ka bhai.
 > nums  =  4  5  2  10  8
 > jawab = -1  4 -1   2  2
 >
-> for (int i = nums.size() - 1; i >= 0; i--)     <- YAHAN FISLA THA (0 se chalaya, NEXT ban gaya)
+> for (int i = nums.size() - 1; i >= 0; i--)     0 se chala to NEXT ban jaata
 >
 >     while (!st.empty() && nums[st.top()] > nums[i])
 >         int topp = st.top();  st.pop();
@@ -1008,13 +890,6 @@ Output: NS [4, 3, -1],  PG [-1, 5, 4]
 Kyun:   ghatta hua array: har ek ka right wala hi pehla chhota, left wala hi pehla bada.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> disha ulti (NEXT `n-1 -> 0` ya PREV `0 -> n-1`) · `<=` / `>=` (barabar na chhota na bada)
->
-> Dono ka raasta upar NEXT SMALLER ke isi dabbe me (ungli 5 pe, aur [2, 2, 2] pe).
-
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
 ```
@@ -1068,18 +943,16 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 > prevGreater = -1 -1  3
 >
 > nextSmaller:   NEXT = jawab RIGHT me, loop seedha      SMALLER = aaya hua chhota ho
->     for (int i = 0; i < n; i++)            <- YAHAN FISLA THA (disha ulti)
->         while (!st.empty() && nums[i] < nums[st.top()])
->                                            <- YAHAN FISLA THA (<= likha)
+>     for (int i = 0; i < n; i++)
+>         while (!st.empty() && nums[i] < nums[st.top()])            <= nahi, barabar chhota nahi
 >             int tp = st.top();  st.pop();
 >             ans[tp] = nums[i];
 >                 i = 2 (2): 3 nikla, uska jawab 2
 >         st.push(i);
 >
 > prevGreater:   PREV = jawab LEFT me, loop ulta         GREATER = aaya hua bada ho
->     for (int i = n - 1; i >= 0; i--)       <- YAHAN FISLA THA (disha ulti)
->         while (!st.empty() && nums[i] > nums[st.top()])
->                                            <- YAHAN FISLA THA (>= likha)
+>     for (int i = n - 1; i >= 0; i--)
+>         while (!st.empty() && nums[i] > nums[st.top()])            >= nahi, barabar bada nahi
 >             int tp = st.top();  st.pop();
 >             ans[tp] = nums[i];
 >                 i = 1 (3): 2 nikla, uska jawab 3
@@ -1210,26 +1083,6 @@ Kyun:   ek hi bar, 1 x 1 = 1.
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> stack me VALUE store · nS ka default `-1` · `heights[st.top()] >= heights[i]` (`[3,3,3,3]` pe 3) (3 tabhi aata jab NS aur PS DONO me >= ho; ek taraf >= ho to bhi 12 aata.) · width `ns - ps - 1 - 1` · PS ka loop `0 -> n-1` · shart ulti `heights[i] > heights[top]` (next GREATER ban gaya) · "2 ka jawab abhi kahan se laaun, stack to khaali hai?" (default pehle se bhara) · "pop karke bharo" aur "pehle bekaar nikaalo, phir top hi jawab" dono tareeke mila diye
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Largest Rectangle in Histogram, LC-84):** shart ulti `heights[i] > heights[top]`, next GREATER ban gaya.
->
-> **Raasta:** heights = [2, 1, 5, 6, 2, 3]. Ungli 5 pe. Uski height ki line right me kheench.
->
-> - Line 6 pe rukegi ya 2 pe?
-> - Next GREATER ne kis pe rok diya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 2 pe. Bada bar line ko nahi rokta, CHHOTA rokta hai.
-> - 6 pe rok diya. Isliye next SMALLER: `heights[st.top()] > heights[i]`.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Largest Rectangle in Histogram, LC-84):** nextSmaller ka default -1 rakha tha
->
 > Yaad aaya? Histogram me nextSmaller ka default `n` kyun, `-1` kyun nahi?
 >
 > **Raasta:** heights = [2, 4]   (n = 2, sahi jawab 4)
@@ -1378,7 +1231,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > heights = 2  1  5  6  2  3        jawab 10
 >
 > 6 |             #
@@ -1395,8 +1248,9 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >     right me index 4 (height 2) chhota, wahin ruki
 >     beech me index 2 aur 3, yaani 5 x 2 = 10
 >
+> -while (... && heights[i] > heights[st.top()])   FISLA: shart ulti, line ko CHHOTA rokta hai, bada nahi (9-Nov)
+> -vector<int> ns(n, -1);   FISLA: right me chhota na mile to deewar n pe, -1 se width minus me (do baar)
 > ns = upar wala NEXT SMALLER, bas number ki jagah INDEX, aur chhota na mile to n
->                                    <- YAHAN FISLA THA (-1 rakha tha)
 >      n - 1 bhi nahi: [2,4] me aakhri bar chhoot jaata, 2 aata, sahi 4
 > ps = upar wala PREVIOUS SMALLER, bas number ki jagah INDEX, chhota na mile to -1 hi
 >
@@ -1406,13 +1260,22 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > int ans = INT_MIN;
 >
 > for (int i = 0; i < n; i++)
->     int width = ns[i] - ps[i] - 1;         <- YAHAN FISLA THA (ek -1 aur laga diya)
+>     int width = ns[i] - ps[i] - 1;
 >     ans = max(ans, heights[i] * width);
 >         i = 2: 4 - 1 - 1 = 2,  5 * 2 = 10
 >         - 1 isliye ki dono deewar khud andar nahi. Sirf 4 - 1 = 3 kiya to ek deewar gin li
 >
 > return ans;
 > ```
+>
+> <details><summary>Baaki asli fisle (khol)</summary>
+>
+> - (5-Oct REDO_1) `>=` laga diya: `[3,3,3,3]` pe barabar wala bhi deewar ban gaya (dono taraf `>=` ho to 12 ki jagah 3).
+> - (5-Oct REDO_1) `ans.push` likha, phir khud pakda: `ans[tp] = i`, jawab TOP wale ka.
+> - (9-Nov REDO_2) NS aur PS dono me loop kidhar se chale, 38 min yahin gaye. NEXT = 0 se, PREV = n - 1 se.
+> - (9-Nov REDO_2) "2 ka jawab abhi kahan se laaun, stack to khaali hai?" Kahin se nahi, default pehle se bhara hai.
+>
+> </details>
 >
 > - **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki height maano -> left-right tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
 
@@ -1628,11 +1491,7 @@ Kyun:   [2] [2] [2,2] -> 2 + 2 + 2 = 6.  [2,2] sirf EK baar ginna hai.
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> - 17-Dec: formula khud bana (`i - PS`, `NS - i`), par `[2, 2]` pe 8 aaya, 6 chahiye tha: dono taraf strictly chhota liya tha. Copy pe khud pakda "ek subarray do khaaton me".
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Sum of Subarray Minimums, LC-907) JAAL: [2, 2].** Dono taraf strictly chhota liya tha, 8 aaya (17-Dec)
+> **JAAL: [2, 2]** (17-Dec, copy pe khud pakda: "ek subarray do khaaton me")
 >
 > ```
 > dono me >:
@@ -1662,7 +1521,7 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 >
 > **▸ COPY + TEMPLATE** (MIK ke board wala example; copy pe likh, phir har STEP ke neeche wale number chala; atka tabhi neeche CODE khol)
 >
-> ```
+> ```diff
 > index :  0  1  2  3  4  5  6  7  8
 > arr   :  0  3  4  5  2  3  4  1  4
 >
@@ -1692,8 +1551,8 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > = upar wala HISTOGRAM hi copy kar, bas area ki jagah ginti
 >
 > ns = nextSmaller(arr);
+> -   while (!st.empty() && heights[st.top()] > heights[i])   FISLA: [2, 2] do baar gin gaya, 6 ki jagah 8
 >     while (!st.empty() && heights[st.top()] >= heights[i])
->                                    <- YAHAN FISLA THA (> rakha, [2, 2] do baar gin gaya, 6 ki jagah 8)
 >         >= sirf yahan
 >
 > ps = prevSmaller(arr);             yahan > hi
@@ -1891,35 +1750,7 @@ Kyun:   1 1 1
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> grid + 1 / 0 dekh ke DFS (rectangle nahi, jude 1) · LeetCode pe `int` matrix aur `== 1` (wahan `'1'`) · 0 aane pe `heights[j]` reset nahi · `largestRectangleArea` j-loop ke andar · `heights(row, 0)`
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximal Rectangle, LC-85):** 0 aane pe `heights[j]` wapas 0 nahi kiya.
->
-> **Raasta:** ek column upar se neeche: 1, 1, 1, 0. Ungli aakhri row ke 0 pe, wahi zameen hai.
->
-> - Zameen pe 0 hai to uske upar khamba khada reh sakta?
-> - Galat wale me `heights[j]` kitna reh gaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi, khamba toot gaya.
-> - 3 hi reh gaya (sahi 0). Isliye `heights[j] = 0;`
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximal Rectangle, LC-85):** `largestRectangleArea` j loop ke ANDAR bulaya.
->
-> **Raasta:** matrix = [[0, 1], [1, 0]]   (sahi 1). Row 1, abhi sirf j = 0 hua. heights = [1, 1] dikh raha.
->
-> - Doosra 1 is row ka hai ya pichhli row ka?
-> - Isi waqt function bulaya to area kitna aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Pichhli row ka bacha hua.
-> - 2 aaya (sahi 1). Pehle poori row bharo, phir function bulao.
->
-> </details>
+> (21-Nov grill) grid + 1 / 0 dekh ke DFS bola. DFS jude hue 1 deta hai, tedhi-medhi shape. Rectangle ki deewarein seedhi chahiye = har row pe Histogram.
 
 <details><summary>Matrix ki tasveer (dry run ke baad khol)</summary>
 
@@ -1957,17 +1788,15 @@ upar HISTOGRAM ka bhai.
 > 1  1  1  1  1
 > 1  0  0  1  0          jawab 6
 >
-> vector<int> heights(col, 0);       <- YAHAN FISLA THA (row likha, har COLUMN ka ek khamba)
+> vector<int> heights(col, 0);       col, har COLUMN ka ek khamba
 > int maxi = INT_MIN;
 >
 > for (int i = 0; i < row; i++)
 >     for (int j = 0; j < col; j++)
->         if (matrix[i][j] == 1) heights[j] += 1;
->         else                   heights[j] = 0;
->                                    <- YAHAN FISLA THA (0 nahi kiya, khamba toot chuka tha)
+>         if (matrix[i][j] == 1) heights[j] += 1;            LeetCode pe '1' (char) aata hai
+>         else                   heights[j] = 0;             zameen pe 0, khamba toot gaya
 >
->     maxi = max(maxi, largestRectangleArea(heights));
->                                    <- YAHAN FISLA THA (j loop ke andar bulaya, row poori nahi bani thi)
+>     maxi = max(maxi, largestRectangleArea(heights));       j loop ke BAHAR, pehle poori row bharo
 >         row 0 ke baad:  1 0 1 0 0      rectangle 1,  maxi 1
 >         row 1 ke baad:  2 0 2 1 1      rectangle 3,  maxi 3
 >         row 2 ke baad:  3 1 3 2 2      rectangle 6,  maxi 6    (aakhri 3 column, 2 x 3)
@@ -2045,43 +1874,6 @@ Output: 1, 1, 1
 Kyun:   daam har din ghat raha: kal ka daam aaj se bada, span sirf aaj ka 1.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> `st.top().first < price` · `span = 0` (aaj ka din bhi gina) · pop pe `span += st.top().second` bhool gaya
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Online Stock Span, LC-901):** `span = 0` se shuru kiya.
->
-> **Raasta:** daam 80, 60, 70, 60, 75. Ungli pehle din (80) pe, peeche koi nahi.
->
-> - Sawaal kehta "aaj ko milake". To jawab 0 ya 1?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 1, aaj khud bhi ek din hai. Isliye `span = 1`.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Online Stock Span, LC-901):** pop kiya par `span += st.top().second` bhool gaya.
->
-> **Raasta:** wahi daam. Ungli 75 pe   (sahi span 4). Stack me neeche se {80,1} {70,2} {60,1}.
->
-> - Kaun-kaun pop hoga?
-> - 70 ke saath likha 2 kya bata raha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Sirf 60 aur 70. 80 bada hai, wahan ruk gaye.
-> - 70 apne peeche wale 60 ko pehle hi nigal chuka.
->
-> ```
-> shuru                 span = 1        (khud)
-> {60,1} pop            span = 1 + 1 = 2
-> {70,2} pop            span = 2 + 2 = 4
-> ```
->
-> </details>
-
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
 ```
@@ -2136,11 +1928,10 @@ upar DAILY TEMPERATURES ka bhai.
 >
 > next(price):                       har din ek baar chalta
 >
-> int span = 1;                      <- YAHAN FISLA THA (0 rakha, aaj ka din khud bhi gino)
+> int span = 1;                      aaj ka din khud bhi gino
 >
-> while (!st.empty() && st.top().first <= price)
->                                    <- YAHAN FISLA THA (< likha, barabar wala din bhi ginna hai)
->     span += st.top().second;       <- YAHAN FISLA THA (nikaale hue ka span nahi joda)
+> while (!st.empty() && st.top().first <= price)         <= kyun: barabar wala din bhi ginna hai
+>     span += st.top().second;       70 ke saath likha 2 = wo apne peeche wale 60 ko nigal chuka
 >     st.pop();
 >         70 aaya: 60 nikla, span 1 + 1 = 2, stack me {80,1} {70,2}
 >         60 aaya: kuch nahi nikla, {60,1}
@@ -2186,53 +1977,27 @@ public:
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: band bracket aaya to stack khaali = false, warna top nikaal ke jodi milao; ant me stack khaali to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
-> ```
+> ```diff
 > Valid Parentheses (LC-20)
 > stack<char> st;
 > for (auto &it : s) {
 >     if (it == '(' || it == '[' || it == '{')
 >         st.push(it);                                (khula aaya)
 >     else {                                          (band aaya)
+> -       char ch = st.top();  st.pop();   FISLA: seedha top, ")" pe stack khaali tha, crash (8-Apr, 12-Apr)
 >         if (st.empty())
 >             return false;                           (khole bina band)
 >         char ch = st.top();
 >         st.pop();
 >         if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
 >             continue;                               (jodi bani)
+> -       ye else likha hi nahi tha   FISLA: "(]" me jodi nahi bani, phir bhi loop chalta raha, true aaya
 >         else
 >             return false;                           (jodi nahi bani)
 >     }
 > }
 > return st.empty();                                  (khule bache = galat)
 > ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Parentheses, LC-20):** jodi nahi bani to `return false` likha hi nahi, true aa gaya (8-Apr).
->
-> **Raasta:** s = "(]"   (sahi false). Ungli ] pe. Top se ( nikla.
->
-> - Jodi bani?
-> - Nahi bani to aage badhoge ya faisla yahin?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi bani.
-> - Faisla yahin: `return false;`. Aage badhe to stack khaali mila aur true aa gaya.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Parentheses, LC-20):** pop pehle kar diya, stack khaali hai ya nahi baad me dekha (8-Apr).
->
-> **Raasta:** s = ")"   (sahi false). Ungli ) pe.
->
-> - Stack me kuch hai?
-> - Phir top se kya nikla?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Kuch nahi hai.
-> - Kuch nahi, crash. Pehle `if (st.empty()) return false;`, phir top.
->
-> </details>
 
 ### ▸ VALID PARENTHESES (LC-20)
 
@@ -2332,14 +2097,6 @@ aaya :   (       [        )
 > - **end me `return st.empty()`:** `"("` me khula bacha = false.
 >
 > </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> closing pe seedha `st.top()` (khaali pe crash) · end me `return true` (`"("` pe galat)
->
-> 8-Apr pehla solve, `"(]"` pe: jodi nahi bani to `return false` likha hi nahi, loop chalta raha aur true aaya · pop pehle kar diya, `!st.empty()` check baad me
->
-> </details>
 
 **CODE**
 ```cpp
@@ -2377,7 +2134,7 @@ bool isValid(string s) {
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: ')' pe close_needed bacha ho to ghatao, warna open_needed++; jawab dono ka jod.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
-> ```
+> ```diff
 > Minimum Add to Make Parentheses Valid (LC-921)
 > int open_needed = 0;
 > int close_needed = 0;
@@ -2387,40 +2144,14 @@ bool isValid(string s) {
 >     else {
 >         if (close_needed > 0)
 >             close_needed--;                        (kisi khule se jodi bani)
+> -       open_needed++;   FISLA: else ke bina likha, jodi ban gayi phir bhi gina, "(())" pe 0 nahi aaya (13-Jul)
 >         else
 >             open_needed++;                         (akela band, aage khula chahiye)
 >     }
 > }
+> -return st.empty();   FISLA: ye Valid Parentheses ka jawab hai, yahan GINTI chahiye (13-Jul)
 > return open_needed + close_needed;
 > ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Add, LC-921):** ')' pe hamesha `close_needed--` kiya.
->
-> **Raasta:** s = "())"   (sahi 1). Ungli aakhri ) pe. close_needed abhi 0 hai.
->
-> - Ghataya to kitna hua?
-> - Kya "minus itne bracket" jodne ka matlab banta hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - -1 ho gaya.
-> - Nahi banta. close_needed 0 ho to ye ) akela hai: `open_needed++`.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Add, LC-921):** jodi ban gayi, phir bhi `open_needed++` ho gaya (13-Jul).
->
-> **Raasta:** s = "(())"   (sahi 0). Ungli pehle ) pe.
->
-> - Koi ( khula khada hai?
-> - Jodi ban gayi to naya bracket jodna padega?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Haan, do khade hain.
-> - Nahi padega. Jodi bani to SIRF `close_needed--`. `open_needed++` sirf else me.
->
-> </details>
 
 ### ▸ MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
 
@@ -2506,14 +2237,6 @@ upar VALID PARENTHESES ka bhai.
 > - **Arpan (13-Jul):** "stack to lenge na isme? ... tune stack me dala isliye main stack se kar raha, warna counter wala bahut easy hai."
 >
 > </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `)` pe hamesha `close_needed--` (minus me gaya) · answer akela ek counter (dono taraf bache)
->
-> 13-Jul: pehle valid parentheses wala code, end me `st.empty()` (true / false) lautaya, jabki ginti chahiye thi · 6/6 pass ke baad bhi chhupa bug: match hua `)` bhi `open_needed` me gina, `"(())"` pe 0 nahi aaya
->
-> </details>
 
 **CODE**
 ```cpp
@@ -2550,34 +2273,22 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: push karte waqt jodi me {val, ab tak ka min} rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 > Khaas lines:
-> ```
+> ```diff
 > Min Stack (LC-155)
 > stack<pair<int, int>> st;                          ({val, yahan tak ka min})
 >
+> -push(val) ->  seedha st2.top() se milaya   FISLA: pehle push pe stack khaali tha, crash (8-Apr aur 9-Apr)
 > push(val) ->  int minVal = st.empty() ? val : min(st.top().second, val);
 >               st.push({val, minVal});              (har value ke saath us waqt ka min)
 > pop()     ->  st.pop();
-> top()     ->  st.top().first;
-> getMin()  ->  st.top().second;
+> -top()     ->  return st2.top();   FISLA: min lauta diya, upar wali VALUE chahiye (8-Apr aur 9-Apr)
+> top()     ->  st.top().first;                      (5, 3, 7 ke baad 7)
+> getMin()  ->  st.top().second;                     (3)
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Stack, LC-155):** `top()` me min lauta diya (8-Apr, do stack wala).
+> **JAAL: ek hi `min` variable kyun nahi?**
 >
-> **Raasta:** push(5) push(3) push(7). Sabse upar jodi {7, 3} hai.
->
-> - `top()` upar wali VALUE maangta. Jodi ka kaunsa hissa?
-> - `getMin()` sabse chhota maangta. Kaunsa hissa?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - first = 7.
-> - second = 3.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Min Stack, LC-155): ek hi `min` variable kyun nahi?**
->
-> **Raasta:** push(5) push(3) push(7) pop() pop() getMin()   (sahi 5)
+> push(5) push(3) push(7) pop() pop() getMin()   (sahi 5)
 >
 > ```
 > push 5, 3, 7     min = 3
@@ -2686,11 +2397,10 @@ getMin -> -3 · top -> 0 · getMin -> -2
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Baaki asli fisle (khol)</summary>
 >
-> `push` me seedha `min(st.top().second, val)` (khaali pe top nahi) · ek single `min` variable (pop pe purana min wapas nahi)
->
-> 8-Apr (do stack wala): `top()` me min wale stack ka top lautaya · min stack me sirf `val > st2.top()` pe push, chhota aaya to kuch nahi gaya · ek push upar aur ek if / else me (double push, getMin 3 ki jagah 7)
+> - (8-Apr, do stack wala) min stack me sirf `val > st2.top()` pe push kiya, chhota aaya to kuch gaya hi nahi.
+> - (8-Apr) ek push upar aur ek if / else me: double push, getMin 3 ki jagah 7.
 >
 > </details>
 
@@ -2753,13 +2463,9 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+> **JAAL: output khaali ho TABHI palto, kyun?**
 >
-> `output` me kuch bacha ho tab bhi `input` palta · `pop` me pehle `output.pop()`, phir top (agla lautaya)
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Queue using Stacks, LC-232): khaali ho TABHI kyun?**
->
-> **Raasta:** push(5) push(6) push(7) pop() push(8) pop()   (sahi pop: 5, phir 6)
+> push(5) push(6) push(7) pop() push(8) pop()   (sahi pop: 5, phir 6)
 >
 > ```
 > har pop pe palta, output khaali ho ya nahi:
@@ -2775,19 +2481,6 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 >
 > - Palatne se 8, 6 aur 7 ke UPAR baith gaya.
 > - Jab 6 aur 7 dono nikal chuke, yaani output khaali: `if (output.empty())`.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Queue using Stacks, LC-232):** `pop()` me pehle `output.pop()` kiya, phir top padha.
->
-> **Raasta:** output (upar se) 5 6 7, lautana 5 hai.
->
-> - Pehle pop kar diya to ab upar kaun?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 6, agla wala.
-> - Isliye pehle `int x = output.top();`, phir pop, phir x lautao.
 >
 > </details>
 
@@ -2807,13 +2500,13 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 >     input me 5 6 7, upar 7
 >
 > pop():
->     if (output.empty())            <- YAHAN FISLA THA (output me maal tha tab bhi palat diya)
+>     if (output.empty())            output me maal ho to mat palto
 >         while (!input.empty())
 >             output.push(input.top());
 >             input.pop();
 >                 output me 7 6 5, upar 5
 >
->     int x = output.top();          <- YAHAN FISLA THA (pehle pop kiya, phir top padha)
+>     int x = output.top();          pehle bachao, phir pop, warna agla lautega
 >     output.pop();
 >     return x;
 >         5 nikla, output me 7 6
@@ -3093,30 +2786,7 @@ Kyun:   akele ghante:  4 -> 96,  2 -> 49,  0 -> 25
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> `stack<int>` (1.5 kat ke 1)
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Car Fleet, LC-853):** `stack<int>` rakha tha.
->
-> **Raasta:** target = 10, cars (7,2) (4,5)   (sahi 1). Pehli ka time 1.5, doosri ka 1.2.
->
-> - 1.5 ko int stack me daala to kya bacha?
-> - Ab 1.2 usse zyada laga ya kam?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 1 bacha.
-> - Zyada laga, galat push:
->
-> ```
-> stack<int>       1.2 > 1   ?  haan  ->  push        jawab 2   (galat)
-> stack<double>    1.2 > 1.5 ?  nahi  ->  push nahi   jawab 1
-> ```
->
-> </details>
->
-> **Raasta:** target = 12, cars {pos, speed} sort ke baad = (10,2) (8,4) (5,1) (3,3) (0,1)
+> **JAAL: tez gaadi, par aage dheemi.** target = 12, cars {pos, speed} sort ke baad = (10,2) (8,4) (5,1) (3,3) (0,1)
 >
 > ```
 > (10,2)    (12 - 10) / 2 = 1     stack khaali     ->  push
@@ -3176,7 +2846,7 @@ st.size() = 3 fleet
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > target   = 12                      sabko yahan pahunchna hai, overtake mana
 > position = 10  8  0  5  3
 > speed    =  2  4  1  1  3          jawab 3
@@ -3189,7 +2859,8 @@ st.size() = 3 fleet
 > sort(begin(cars), end(cars), greater<pair<int, int>>());
 >         (10,2) (8,4) (5,1) (3,3) (0,1)         target ke paas wali pehle
 >
-> stack<double> st;                  <- YAHAN FISLA THA (int rakha, 1.5 ka 1 ban gaya)
+> -stack<int> st;   FISLA: waqt 1.5 ka 1 ban gaya, 1.2 usse bada laga, 1 ki jagah 2 fleet aaye
+> stack<double> st;
 >
 > for (auto &it : cars)
 >     int pos = it.first;
@@ -3309,26 +2980,6 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
         bache:  -6  2  4
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> - 17-Dec: ant me `reverse` ki jagah `sort` likha. 11 test me bache hue sorted hi the, isliye PASS; `[10, 5]` aur `[-3, -7]` pe pakda gaya.
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Asteroid Collision, LC-735):** ant me `reverse` ki jagah `sort` likha (17-Dec).
->
-> **Raasta:** [10, 5]   (sahi [10, 5]). Koi takkar nahi. Stack se nikla 5, 10.
->
-> - Line me pehle kaun khada tha?
-> - sort karne se 10 aage aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 10 pehle tha.
-> - Nahi, sort ne 5 10 hi rakha (galat). reverse 10 5 deta hai.
-> - Sawaal line ka order maangta, chhota-bada nahi.
->
-> </details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -3336,7 +2987,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 >
 > **▸ COPY + TEMPLATE** (asteroids copy pe likh, phir har line ke neeche wala asteroid chala; atka tabhi neeche CODE khol)
 >
-> ```
+> ```diff
 > asteroids :   3   5   -6   2   -1   4          jawab  -6 2 4
 >               +  = right ja raha       -  = left aa raha
 >
@@ -3372,8 +3023,8 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 >
 >
 > stack se ans me nikaalo             top pehle nikalta, isliye ULTA
-> reverse(begin(ans), end(ans));      <- YAHAN FISLA THA (sort likha)
->                                     sort nahi: line ka order chahiye, chhota-bada nahi
+> -sort(begin(ans), end(ans));   FISLA: line ka ORDER chahiye, chhota-bada nahi. [10, 5] pe 5 10 aaya (17-Dec)
+> reverse(begin(ans), end(ans));
 > return ans;
 > ```
 >
@@ -3550,7 +3201,7 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > num = 10200,  k = 1                1 hatao, 0200 = 200
 >
 > for (int i = 0; i < num.size(); i++)
@@ -3563,17 +3214,18 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 >
 > while (k > 0) { st.pop(); k--; }           "12345" jaisa, jahan loop me kuch nikla hi nahi
 >
-> if (st.empty()) return "0";        <- YAHAN FISLA THA, ZERO KA JAAL 1 ("10", k = 2 me sab hat gaya)
+> -ye line likhi hi nahi thi   FISLA: ZERO KA JAAL 1, "9", k = 1 me sab hat gaya, stack khaali (21-Dec)
+> if (st.empty()) return "0";
 >
 > stack se ans me nikaalo:  "0020"           ulta aaya
 >
 > while (ans.size() != 0 && ans.back() == '0') ans.pop_back();
->                                    <- YAHAN FISLA THA, ZERO KA JAAL 2 (aage ke 0 reh gaye the)
->     "0020" ka "002"
+>     "0020" ka "002"                ZERO KA JAAL 2, ye bhi 21-Dec ko chhoota tha
 >
 > if (ans.size() > 0) { reverse(begin(ans), end(ans)); return ans; }
 >     "002" ulta "200"
-> return "0";                        <- YAHAN FISLA THA, ZERO KA JAAL 3 ("10001", k = 4 me sirf 0 bache)
+> -return "";   FISLA: ZERO KA JAAL 3, "10001", k = 4 me sirf 0 bache the, sab hat gaye (18-Dec, 21-Dec)
+> return "0";
 > ```
 >
 > <details><summary>Poora dry run (khol)</summary>
