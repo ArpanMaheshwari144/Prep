@@ -32,6 +32,25 @@ jagana hai, kaam dena nahi.
 **Aur ek (Arpan, 23-Dec):** bank me shift wala kaam. Ek ki shift khatam hui, par wo abhi bench se utha nahi. Doosri shift wala
 aa gaya hai, peeche khada rahega. Wo uthega tabhi ye baithega. Bench = lock, "shift khatam" ki awaaz = notify.
 
+## `if` ya `while`? (god wala Ravi)
+
+Arpan aur Ravi dono so rahe hain. Ek bench khaali hui, awaaz sabko lagi, dono jaag gaye. Arpan pehle pahuncha, baith gaya.
+`if` wala Ravi dobara dekhta nahi, "mujhe jagaya tha na", seedha Arpan ki god me baith gaya. `while` wala pehle dekhta hai:
+bench khaali hai? Nahi. Phir so jaata hai. Chala ke dekha (23-Dec):
+
+```
+if se:
+  Arpan baitha, khaali bench = 0
+  Ravi baitha, khaali bench = -1       ek bench pe do log
+while se:
+  Arpan baitha, khaali bench = 0
+  Ravi: WAITING                        phir so gaya, sahi
+```
+
+Jaagne ka matlab ye nahi ki shart abhi bhi sach hai, koi aur pehle aa chuka ho sakta hai. Isliye `wait()` hamesha `while` me.
+
+**Arpan ka jod (23-Dec):** sliding window ka `if` / `while` yahi hai. `while` me shart har baar dobara dekhi jaati hai.
+
 **HLD se jod (payment 6b):** chhotu baar-baar poochhe = sleep wala polling; PSP khud bata de (webhook) = wait + notify jaisa.
 
 ## Prod wala trap
