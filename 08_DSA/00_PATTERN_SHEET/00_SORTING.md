@@ -33,115 +33,90 @@
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Merge Sort (GFG) / Sort an Array (LC-912) -> Count Inversions (GFG).** Todo jab tak ek na bache, phir do sorted hisse jodo; Count Inversions me jodte-jodte gino.
 >
-> Dhaancha (tera hi code):
-> ```
-> Merge Sort (GFG) / Sort an Array (LC-912)
+> **Pehle sawaal padh.** Template har sawaal ke neeche hai.
+
+### ▸ MERGE SORT (GFG) / SORT AN ARRAY (LC-912)
+
+Code: [00_SORTING/01_merge_sort.cpp](../00_SORTING/01_merge_sort.cpp)
+
+**SAWAAL**
+
+Array `nums` diya hai. Use chhote se bade order me sort karke lautao.
+`sort()` / koi built-in sort NAHI, khud MERGE SORT. Time O(n log n).
+
+**Example 1**
+```
+Input:  nums = [3, 2, 1, 5]
+Output: [1, 2, 3, 5]
+Kyun:   chhote se bade: 1, 2, 3, 5.
+```
+
+**Example 2**
+```
+Input:  nums = [5, 1, 1, 2, 0, 0]
+Output: [0, 0, 1, 1, 2, 5]
+Kyun:   barabar wale (0, 0 aur 1, 1) saath-saath aate.
+```
+
+**Example 3**
+```
+Input:  nums = [-3, 0, -1, 2, -3]
+Output: [-3, -3, -1, 0, 2]
+Kyun:   minus wale bhi chhote se bade.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, copy pe tasveer bana.**
 >
-> void mergeSort(nums, l, r)
->     if (l >= r)
->         return;
->     int mid = l + (r - l) / 2;
->     mergeSort(nums, l, mid);
->     mergeSort(nums, mid + 1, r);
->     merge(nums, l, mid, r);
->
-> void merge(nums, l, mid, r)
->     int n1 = mid - l + 1;                          (L ka size)
->     int n2 = r - mid;                              (R ka size)
->     vector<int> L(n1), R(n2);
->
->     int k = l;                                     (dono for = sirf COPY, jodna nahi)
->     for (int i = 0; i < n1; i++) {
->         L[i] = nums[k];
->         k++;
->     }
->     for (int i = 0; i < n2; i++) {
->         R[i] = nums[k];
->         k++;
->     }
->
->     int i = 0, j = 0;
->     k = l;                                         (dobara l se, 0 se nahi)
->     while (i < n1 && j < n2) {                     (1: dono me bache, ab JODO)
->         if (L[i] <= R[j]) {                        (barabar ho to left pehle)
->             nums[k] = L[i];
->             i++;
->         }
->         else {
->             nums[k] = R[j];
->             j++;
->         }
->         k++;
->     }
->     while (i < n1) {                               (2: sirf L me bache)
->         nums[k] = L[i];
->         i++;
->         k++;
->     }
->     while (j < n2) {                               (3: sirf R me bache)
->         nums[k] = R[j];
->         j++;
->         k++;
->     }
->
->
-> Count Inversions (GFG)                             <- upar wala, bas
->
-> long long merge(nums, l, mid, r)                   (void ki jagah long long)
->     long long invCount = 0;
->     pehle while ka else:
->         invCount += n1 - i;                        (R[j] chhota nikla, gino)
->         nums[k] = R[j];
->         j++;
->     ant me:
->         return invCount;
->
-> long long mergeSort(nums, l, r)
->     long long invCount = 0;
->     if (l >= r)
->         return invCount;
->     int mid = l + (r - l) / 2;
->     invCount += mergeSort(nums, l, mid);           (left ki ginti)
->     invCount += mergeSort(nums, mid + 1, r);       (right ki ginti)
->     invCount += merge(nums, l, mid, r);            (merge ki ginti)
->     return invCount;
-> ```
->
-> **Copy pe likh:** tera [3, 2, 1, 5].
->
-> - Kahan tak toda?
-> - Kaise joda?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Ek-ek number tak toda.
-> - Aise joda:
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> [3] + [2]          ->  [2, 3]
-> [1] + [5]          ->  [1, 5]
-> [2, 3] + [1, 5]    ->  [1, 2, 3, 5]
+> nums = 3 2 1 5
+>                 [3, 2, 1, 5]
+>                /            \
+>          [3, 2]              [1, 5]         TODO jab tak ek na bache
+>          /    \              /    \
+>        [3]    [2]          [1]    [5]
+>          \    /              \    /
+>          [2, 3]              [1, 5]         phir JODO, chhota pehle
+>                \            /
+>                 [1, 2, 3, 5]
+>
+> mergeSort(nums, l, r):
+>
+> if (l >= r) return;                ek number apne aap sorted
+> int mid = l + (r - l) / 2;
+> mergeSort(nums, l, mid);           <- YAHAN FISLA THA (mid - 1 likha, BS ki aadat, index 1 ka 2 chhoot gaya)
+> mergeSort(nums, mid + 1, r);
+> merge(nums, l, mid, r);
+>
+>
+> merge(nums, l, mid, r):            aakhri merge: l = 0, mid = 1, r = 3
+>
+> int n1 = mid - l + 1;              1 - 0 + 1 = 2
+> int n2 = r - mid;                  3 - 1 = 2
+> vector<int> L(n1), R(n2);
+>
+> int k = l;                         pehle sirf COPY
+> for (int i = 0; i < n1; i++) { L[i] = nums[k]; k++; }
+> for (int i = 0; i < n2; i++) { R[i] = nums[k]; k++; }
+>     L = [2, 3],  R = [1, 5]
+>
+> int i = 0,  j = 0
+> k = l;                             dobara l se, 0 se nahi
+>
+> while (i < n1 && j < n2)           ab JODO
+>     if (L[i] <= R[j]) { nums[k] = L[i]; i++; }
+>     else              { nums[k] = R[j]; j++; }
+>     k++;
+>         2 vs 1: 1.   2 vs 5: 2.   3 vs 5: 3
+>
+> while (i < n1) { nums[k] = L[i]; i++; k++; }
+> while (j < n2) { nums[k] = R[j]; j++; k++; }
+>         L khatam, R ka 5 bacha, seedha daal do
 > ```
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Merge Sort, GFG / LC-912):** left hissa `mergeSort(nums, l, mid - 1)` likha tha
->
-> **Raasta:** [3, 2, 1, 5], l = 0, mid = 1, r = 3. `mid - 1` se ye hisse bane:
->
-> ```
-> left     index 0..0     [3]
-> right    index 2..3     [1, 5]
-> ```
->
-> - Ungli rakh: index 1 wala 2 kis hisse me gaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Kisi me nahi gaya. Wo sort hua hi nahi, isliye [1, 3, 2, 5] aaya (galat).
-> - Sahi: `mergeSort(nums, l, mid)`. mid left hisse ka hi hai.
->
-> </details>
 >
 > <details><summary><b>BOARD PE DRY RUN: L = [2, 3], R = [1, 5]</b> (aakhri merge: i L pe, j R pe, k nums pe)</summary>
 >
@@ -211,120 +186,6 @@
 > Har kadam me `k` zaroor hila. `i` aur `j` me se sirf wahi hila jiska number likha.
 >
 > </details>
->
-> **════ AB NEECHE SIRF COUNT INVERSIONS KE LIYE (Merge Sort yahin khatam) ════**
->
-> Ulti jodi = bada number PEHLE, chhota BAAD me. Merge karte waqt hi gin lete hain.
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Inversions, GFG):** `n1 - i` ki jagah pehle `mid - l + 1`, phir `mid - i + 1` socha tha
->
-> **COUNT INVERSIONS: `n1 - i` kahan se aaya?** test case: nums = [1, 4, 6, 2, 5], bada merge
-> ```
-> L = [1, 4, 6]        n1 = 3  (L me kitne)
-> R = [2, 5]
-> i = 1                4 pe khade
-> j = 0                2 pe khade
->
-> 4 > 2                ulti jodi (4, 2)
-> 6 > 2                ulti jodi (6, 2)     L sorted hai, 4 ke AAGE wala 6 bhi 2 se bada
->
-> ek jhatke me 2 jodi mili
-> i se L ke end tak kitne bache  =  n1 - i  =  3 - 1  =  2
-> ```
->
-> - `mid - l + 1` kyun galat: ye 3 hai, yaani poora L. Usme 1 bhi gin liya, jo pehle hi nikal chuka.
-> - `mid - i + 1` kyun galat: `mid` nums ka index hai, `i` L ka index. Dono ko aapas me mat ghatao.
->
-> **COUNT INVERSIONS ka jaal: barabar number.** test case: nums = [2, 2, 2]   (sahi jawab: 0)
-> ```
-> barabar aane pe R wala pehle daala (else me gaya):
-> [2]    + [2]   ->  1 gina
-> [2, 2] + [2]   ->  2 gine
-> kul 3   (GALAT)
-> ```
->
-> - Barabar aaye to pehle kaun jaayega, L wala ya R wala?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - L wala: `if (L[i] <= R[j])`.
-> - Barabar pe else me gaye hi nahi, to ginti bhi nahi hui.
->
-> </details>
-
-### ▸ MERGE SORT (GFG) / SORT AN ARRAY (LC-912)
-
-Code: [00_SORTING/01_merge_sort.cpp](../00_SORTING/01_merge_sort.cpp)
-
-**SAWAAL**
-
-Array `nums` diya hai. Use chhote se bade order me sort karke lautao.
-`sort()` / koi built-in sort NAHI, khud MERGE SORT. Time O(n log n).
-
-**Example 1**
-```
-Input:  nums = [3, 2, 1, 5]
-Output: [1, 2, 3, 5]
-Kyun:   chhote se bade: 1, 2, 3, 5.
-```
-
-**Example 2**
-```
-Input:  nums = [5, 1, 1, 2, 0, 0]
-Output: [0, 0, 1, 1, 2, 5]
-Kyun:   barabar wale (0, 0 aur 1, 1) saath-saath aate.
-```
-
-**Example 3**
-```
-Input:  nums = [-3, 0, -1, 2, -3]
-Output: [-3, -3, -1, 0, 2]
-Kyun:   minus wale bhi chhote se bade.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, copy pe tasveer bana.**
->
-> **▸ COPY PE LIKH**
->
-> ```
-> index:  0  1  2  3
-> nums :  3  2  1  5        l = 0, r = 3
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> [1, 2, 3, 5]
-> ```
->
-> **▸ TOD AUR JOD KI TASVEER**
->
-> ```
->                [3, 2, 1, 5]              mid = 0 + (3 - 0) / 2 = 1
->               /            \
->         [3, 2]              [1, 5]       left = index 0..1,  right = index 2..3
->         /    \              /    \
->       [3]    [2]          [1]    [5]     ek number = l >= r, return (apne aap sorted)
->         \    /              \    /
->         [2, 3]              [1, 5]       jodo: 3 vs 2 -> 2 pehle  |  1 vs 5 -> 1 pehle
->               \            /
->                [1, 2, 3, 5]              bada merge
-> ```
->
-> **▸ CODE KI TARAH CHAL** (bada merge: [2, 3] + [1, 5], l = 0, mid = 1, r = 3)
->
-> ```
-> left  = index 0, 1  ->  [2, 3]   ungli rakh ke gino = 2 number
-> right = index 2, 3  ->  [1, 5]   ungli rakh ke gino = 2 number
->
-> 2 vs 1 -> 1     |   2 vs 5 -> 2     |   3 vs 5 -> 3     ->  [1, 2, 3, _]
-> L khatam, R me 5 bacha -> seedha daal                    ->  [1, 2, 3, 5]
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> neeche CODE me har line ke saath isi tasveer ke number hain, wahan se jod.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -466,21 +327,22 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 > [!WARNING]
 > **Arpan bhai, merge sort hi hai. Bas jodte waqt gino.**
 >
-> **▸ COPY PE LIKH** (bada merge: [1, 4, 6, 2, 5], l = 0, mid = 2, r = 4)
+> **▸ COPY + TEMPLATE** = upar wala MERGE SORT poora copy kar, bas `merge` ke else me ek line jod
 >
 > ```
-> L = [1, 4, 6]   (n1 = 3, index 0, 1, 2)
-> R = [2, 5]      (n2 = 2)
-> ```
+> nums = 1 4 6 2 5                   jawab 3        (4,2) (6,2) (6,5)
 >
-> **▸ CODE KI TARAH CHAL**
+> else
+>     invCount += n1 - i;            <- YAHAN FISLA THA (mid - l + 1, phir mid - i + 1 likha)
+>     nums[k] = R[j];  j++;
+>         L = [1, 4, 6],  R = [2, 5]
+>         4 > 2, to 4 ke aage wala 6 bhi 2 se bada. i = 1:  3 - 1 = 2 jodi
+>         6 > 5, i = 2:  3 - 2 = 1 jodi
 >
-> ```
-> i = 1, j = 0
-> L[1] = 4 > R[0] = 2   ->   ginti = n1 - i = 3 - 1 = 2   (4 aur 6)
-> ```
+> upar wala if (L[i] <= R[j]) waisa hi. Barabar number ulti jodi nahi, [2,2,2] ka jawab 0
 >
-> **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> neeche CODE me har line ke saath isi tasveer ke number.
+> dono function long long invCount lautate, mergeSort me teeno ka jod: left + right + merge
+> ```
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -593,115 +455,7 @@ long long countInversions(vector<int> &nums)
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Cyclic Sort -> Shift phir Swap (PayPal OA).** Array me 1 se n tak ke number. Har number ki apni kursi = `number - 1` (index 0 se). Jab tak kursi pe sahi number na aaye, use uski kursi se swap karo.
 >
-> Dhaancha (tera hi code):
-> ```
-> Cyclic Sort
->
-> int cyclicSort(vector<int> &arr)
->     int swaps = 0;
->     int i = 0;
->     while (i < arr.size()) {
->         if (i + 1 != arr[i]) {                     (kursi pe galat banda)
->             int index = arr[i] - 1;                (uski apni kursi)
->             swap(arr[i], arr[index]);              (wahan bhej)
->             swaps++;
->         }
->         else
->             i++;                                   (sahi banda baitha, tabhi aage)
->     }
->     return swaps;
->
->
-> Shift phir Swap (PayPal OA)                        <- upar wala, bas
->
-> int cyclicSort(vector<int> arr)                    (& nahi: copy pe gino)
->     ... upar wala hi ...
->
-> int countMinimumOperations(vector<int> arr)
->     int mini = INT_MAX;
->     int shift = 0;
->     for (int i = 0; i < arr.size(); i++) {         (shift 0 se n - 1 tak)
->         mini = min(mini, shift + cyclicSort(arr)); (pehle gino)
->         arr.push_back(arr[0]);                     (phir shift)
->         arr.erase(arr.begin());
->         shift++;
->     }
->     return mini;
-> ```
->
-> **Copy pe likh:** tera [5, 3, 1, 2, 4]. Kitne swap?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> shuru                                         [5, 3, 1, 2, 4]
-> i = 0    5 galat  ->  index 4 pe bheja        [4, 3, 1, 2, 5]
-> i = 0    4 galat  ->  index 3 pe bheja        [2, 3, 1, 4, 5]
-> i = 0    2 galat  ->  index 1 pe bheja        [3, 2, 1, 4, 5]
-> i = 0    3 galat  ->  index 2 pe bheja        [1, 2, 3, 4, 5]
-> i = 0    1 sahi   ->  ab i++, aage sab sahi
-> ```
->
-> Kul 4 swap.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Cyclic Sort ka jaal: har baar `i++` kar diya, swap hua tab bhi.** test case: arr = [5, 3, 1, 2, 4]
-> ```
-> i = 0   5 galat  ->  kursi 4 pe bheja     [4, 3, 1, 2, 5]
-> i = 1   3 galat  ->  kursi 2 pe bheja     [4, 1, 3, 2, 5]
-> i = 2   3 sahi
-> i = 3   2 galat  ->  kursi 1 pe bheja     [4, 2, 3, 1, 5]
-> i = 4   5 sahi
-> khatam  ->  [4, 2, 3, 1, 5]   (GALAT)
-> ```
->
-> - i = 0 pe 5 gaya to 4 aaya. Us 4 ko kisi ne dekha?
-> - i = 0 se kab hatna tha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi dekha, `i` aage nikal gaya. Swap ke baad `i` wahin khada raho.
-> - Jab index 0 pe 1 aa jaaye. `i++` sirf else me, jab `arr[i] == i + 1`.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Shift phir Swap, PayPal OA):** loop me pehle shift kiya, phir gina
->
-> **Raasta:** arr = [1, 2, 3, 4, 5]   (sahi jawab: 0).
->
-> ```
-> shift 1    [2, 3, 4, 5, 1]    swap 4    kul 1 + 4 = 5
-> shift 2    [3, 4, 5, 1, 2]    swap 4    kul 2 + 4 = 6
-> shift 3    [4, 5, 1, 2, 3]    swap 4    kul 3 + 4 = 7
-> shift 4    [5, 1, 2, 3, 4]    swap 4    kul 4 + 4 = 8
-> shift 5    [1, 2, 3, 4, 5]    swap 0    kul 5 + 0 = 5
-> jawab 5   (GALAT)
-> ```
->
-> - Shift 0 wala array gina kab?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Kabhi nahi gina, pehla hi kaam shift tha.
-> - Pehle gino, phir shift. Tabhi shift 0 wala jawab (0) bhi gina jaata.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Shift phir Swap, PayPal OA):** `cyclicSort(vector<int> &arr)` ko asli array de diya
->
-> **Raasta:** arr = [3, 4, 5, 1, 2]   (sahi jawab: 3). Shift 0 pe swap gin liye, ab arr khol ke dekh.
->
-> - arr abhi bhi [3, 4, 5, 1, 2] hai, ya sort ho gaya?
-> - Agla shift kis array pe hoga?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Sort ho gaya, arr [1, 2, 3, 4, 5] ban gaya.
-> - Usi sorted array pe. Asli array kho gaya, jawab 4 aaya (galat).
-> - `&` hatao, copy do: `cyclicSort(vector<int> arr)`.
->
-> </details>
+> **Pehle sawaal padh.** Template har sawaal ke neeche hai.
 
 ### ▸ CYCLIC SORT
 
@@ -737,24 +491,28 @@ Kyun:   sab pehle se apni kursi pe.
 > [!WARNING]
 > **Arpan bhai, kursi wali tasveer bana.**
 >
-> **▸ COPY PE LIKH**
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> index :  0  1  2  3  4
-> arr   :  5  3  1  2  4        kursi = number - 1
-> ```
+> arr = 5 3 1 2 4                    1 se n tak ke number, jawab 4 swap
+> har number ki kursi = number - 1
 >
-> **▸ CODE KI TARAH CHAL** (i = 0 pe hi khade raho jab tak 1 na aaye)
+> int swaps = 0,  i = 0
 >
-> ```
-> i = 0:  5 != 1  ->  5 ki kursi = 4  ->  [4, 3, 1, 2, 5]   swap 1
-> i = 0:  4 != 1  ->  4 ki kursi = 3  ->  [2, 3, 1, 4, 5]   swap 2
-> i = 0:  2 != 1  ->  2 ki kursi = 1  ->  [3, 2, 1, 4, 5]   swap 3
-> i = 0:  3 != 1  ->  3 ki kursi = 2  ->  [1, 2, 3, 4, 5]   swap 4
-> i = 0:  1 == 1  ->  i++ ... baaki sab sahi
-> ```
+> while (i < arr.size())
+>     if (i + 1 != arr[i])           kursi pe galat banda
+>         int index = arr[i] - 1;
+>         swap(arr[i], arr[index]);
+>         swaps++;
+>             i = 0:  5 gaya index 4 pe    4 3 1 2 5
+>             i = 0:  4 gaya index 3 pe    2 3 1 4 5
+>             i = 0:  2 gaya index 1 pe    3 2 1 4 5
+>             i = 0:  3 gaya index 2 pe    1 2 3 4 5
+>     else
+>         i++;                       <- YAHAN FISLA THA (swap ke baad bhi i++ kiya, naye bande ko dekha nahi)
 >
-> **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> ye do sawaal copy pe: (1) 0 pe kaun hona chahiye? (2) jo baitha hai uski kursi kaunsi?
+> return swaps;
+> ```
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
@@ -839,9 +597,11 @@ Kyun:   pehle se sorted, na shift na swap.
 > [!WARNING]
 > **Arpan bhai, pehle se nahi pata kitne shift best. To sab try karo.**
 >
-> **▸ COPY PE LIKH** (tera [3, 4, 5, 1, 2])
+> **▸ COPY + TEMPLATE** = har shift pe upar wala CYCLIC SORT chala, sabse kam rakh
 >
 > ```
+> arr = 3 4 5 1 2                    jawab 3
+>
 > shift   array              cyclic sort swap   kul = shift + swap
 >   0     [3, 4, 5, 1, 2]           4                 4
 >   1     [4, 5, 1, 2, 3]           4                 5
@@ -849,9 +609,22 @@ Kyun:   pehle se sorted, na shift na swap.
 >   3     [1, 2, 3, 4, 5]           0                 3   <- sabse kam
 >   4     [2, 3, 4, 5, 1]           4                 8
 >   5     [3, 4, 5, 1, 2]   = wapas shuru wala, isliye 0 se n - 1 tak bas
-> ```
 >
-> **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> ye do sawaal copy pe: (1) jawab kin do cheezon ka jod? (2) 5 shift ke baad array kya bana?
+>
+> cyclicSort(vector<int> arr)        <- YAHAN FISLA THA (& laga diya, asli array hi sort ho gaya)
+>
+> int mini = INT_MAX,  shift = 0
+>
+> for (int i = 0; i < arr.size(); i++)
+>     mini = min(mini, shift + cyclicSort(arr));
+>                                    <- YAHAN FISLA THA (sirf swap gina, shift bhi operation hai)
+>
+>     arr.push_back(arr[0]);         <- YAHAN FISLA THA (arr[i] likha, aur gin-ne se PEHLE shift kiya)
+>     arr.erase(arr.begin());
+>     shift++;
+>
+> return mini;
+> ```
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
