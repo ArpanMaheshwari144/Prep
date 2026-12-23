@@ -1594,67 +1594,52 @@ Kyun:   ek hi cell "a", word bhi "a".
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (board copy pe likh, phir har STEP ke neeche wala cell chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> word = "ABCCED"          paas wale cell: upar, neeche, left, right; ek raaste me ek cell ek baar
+> word = "ABCCED"
+> A  B  C  E
+> S  F  C  S
+> A  D  E  E
 >
->       c0 c1 c2 c3
->  r0 [ A  B  C  E ]
->  r1 [ S  F  C  S ]       true  ->  A (0,0) -> B (0,1) -> C (0,2)
->  r2 [ A  D  E  E ]                 -> C (1,2) -> E (2,2) -> D (2,1)
+> vis = m x n, saare false
+> pehli call: index 0, cell (0,0) ka A
 >
-> m = row, n = col
-> vis = m x n saare false             is raaste me kaunse cell le chuke
+> solve(board, word, index, i, j, m, n, vis):
 >
-> pehli call: solve(board, word, 0, i, j, m, n, vis)
->         0    = index      word ka kaunsa character dhoondh rahe
->         i, j = cell       jahan board[i][j] == word[0]
+> if (i < 0 || i >= m || j < 0 || j >= n || vis[i][j] || board[i][j] != word[index])
+>     return false;
+>         bahar wali jaanch PEHLE, warna board[i][j] hi bahar
 >
+> vis[i][j] = true;
+> index++;
+>     A mil gaya, index 1, ab B chahiye
 >
-> STEP 1: kab false                bahar wali jaanch PEHLE, warna board[i][j] hi bahar
+> if (solve(board, word, index, i + 1, j, m, n, vis) ||
+>     solve(board, word, index, i, j + 1, m, n, vis) ||
+>     solve(board, word, index, i - 1, j, m, n, vis) ||
+>     solve(board, word, index, i, j - 1, m, n, vis))
+>     return true;
+>         neeche S: B nahi, false
+>         right B: mila, aage badho. Baaki do call gayi hi nahi
 >
->     board ke bahar  ||  vis[i][j]  ||  board[i][j] != word[index]      ->  return false;
->         (1,0) S           word[1] = B chahiye     alag character
->         (3,2)             E ke neeche             board ke bahar
->         (1,2) C           E ke upar               vis, isi raaste me le chuke
+> vis[i][j] = false;                 <- YAHAN FISLA THA (un-mark nahi kiya)
+>     ye raasta fail hua, par doosre raaste ko yahi cell chahiye ho sakta
 >
->     board ke bahar = i < 0  ||  i >= m  ||  j < 0  ||  j >= n
->
->
-> STEP 2: vis[i][j] = true;                         MARK: is raaste me ye cell dobara na aaye
->         index++;
->         (0,0) A           index 0 se 1
->         (2,1) D           index 5 se 6
->
->
-> STEP 3: chaaron taraf solve, || se jode           koi EK true  ->  return true;
->
->         neeche (i + 1, j)  ||  right (i, j + 1)  ||  upar (i - 1, j)  ||  left (i, j - 1)
->         (0,0) A           neeche S false, right B true, baaki do call gayi hi nahi
->         (2,1) D           chaaron taraf false, neeche STEP 4 pe jao
+> return index == word.size();
+>     aakhri D pe index 6 = length 6, true
 >
 >
-> STEP 4: vis[i][j] = false;                        UN-MARK, wapas aate hi     <- YAHAN FISLA THA
->         row B A A, word "AAB":  beech wale A ka raasta fail hua
->         mark chhoda to aakhri A se chalte waqt beech wala A nahi le paate
+> exist(board, word):
 >
+> har cell (i, j) pe:
+>     if (board[i][j] == word[0])
+>         if (solve(board, word, 0, i, j, m, n, vis) == true) return true;
+>                                    <- YAHAN FISLA THA (false aate hi return false kar diya)
+>             ek A fail hua to agla A try karo
 >
-> STEP 5: return index == word.size();              aakhri character bhi mil gaya?
->         (2,1) D           index 6 = length 6      true, upar tak yahi jaata
->
->
-> STEP 6: exist(board, word): har cell (i, j) pe loop
->
->     board[i][j] == word[0]  &&  solve(...) == true    ->  return true;      KOI EK start mila = bas
->         (0,0) A           mil gaya, true
->
->         fail pe loop JAARI, yahan return false nahi         <- YAHAN FISLA THA
->         board CAA / AAA / BCD, word "AAB":  (0,1) wala A fail,
->         par (1,1) -> (1,0) -> (2,0) bacha tha
->
->     loop ke BAAD   ->  return false;               saare start dekh liye, "Z" jaisa word ho hi nahi
->                                                    <- YAHAN FISLA THA (return true likha tha)
+> return false;                      <- YAHAN FISLA THA (return true likha tha)
+>     saare cell dekh liye, kahin nahi mila
 > ```
 
 > [!NOTE]
@@ -1848,47 +1833,30 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (n copy pe likh, phir har STEP ke neeche wala path chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> n = 2      do jodi bracket: 2 '(' aur 2 ')'          2 jawab:  "(())"   "()()"
-> sahi = left se padhte hue band kabhi khule se zyada nahi, ant me sab band
+> n = 2
+> jawab 2:  "(())"  "()()"
 >
-> pehli call: solve(0, 0, "", ans, n)
->         0  = open         kitne '(' lag chuke
->         0  = close        kitne ')' lag chuke
->         "" = path         BY VALUE, path + '(' naya copy, isliye pop nahi chahiye
+> pehli call: solve(0, 0, "", ans, n)        open = 0, close = 0, path = ""
 >
+> if (open == n && close == n) { ans.push_back(path); return; }
 >
-> STEP 1: open == n && close == n    ->  ans.push_back(path);
->                                        return;
->                                                      path          open   close
->         saare khule, saare band, record              "(())"        2      2
+> if (open < n)
+>     solve(open + 1, close, path + '(', ans, n);
+>                                    <- YAHAN FISLA THA (return solve likha, neeche wala if chala hi nahi)
+>         0 < 2: "("
+>         1 < 2: "(("
+>         2 < 2 nahi, ab neeche
 >
+> if (close < open)                  <- YAHAN FISLA THA (else if likha tha)
+>     solve(open, close + 1, path + ')', ans, n);
+>         "((" pe 0 < 2: "(()",  phir "(())", likha
+>         wapas "(" pe, open 1, close 0:  0 < 1: "()",  phir "()(",  phir "()()", likha
+>         else if hota to "(" pe sirf upar wala chalta, "()()" gum
 >
-> STEP 2: if (open < n)
->             solve(open + 1, close, path + '(', ans, n);
->
->         "" pe    0 < 2 haan                          "("           1      0
->         "(" pe   1 < 2 haan                          "(("          2      0
->         "((" pe  2 < 2 nahi                          2 '(' lag chuke, ab sirf ')' bacha
->
->         solve se pehle return NAHI                   <- YAHAN FISLA THA (return solve(...) likha)
->         return lagaya to STEP 3 tak pahunche hi nahi
->
->
-> STEP 3: if (close < open)                            ALAG if   <- YAHAN FISLA THA (else if likha)
->             solve(open, close + 1, path + ')', ans, n);
->
->         "" pe    0 < 0 nahi                          band karne ko kuch khula nahi, ")" galat
->         "((" pe  0 < 2 haan                          "(()"         2      1
->         "(()" pe 1 < 2 haan                          "(())"        2      2      record
->
->         wapas "(" pe, path wahi "(" mila (copy tha)  "("           1      0
->         "(" pe   0 < 1 haan                          "()"          1      1
->             phir '(' laga, phir ')'                  "()()"        2      2      record
->
->         else if hota to "(" pe sirf STEP 2 chalta, "()()" kabhi nahi banta
+> pop nahi, kyunki path + '(' naya copy hai, purana "(" waisa hi mila
 > ```
 
 > [!NOTE]
@@ -2023,56 +1991,40 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (digits aur keypad copy pe likh, phir har STEP ke neeche wala chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE**
 >
 > ```
-> digits = "23"       keypad:  2 = "abc"   3 = "def"       (har digit se uska ek character, order se)
-> 9 jawab:  ad  ae  af  bd  be  bf  cd  ce  cf
+> digits = "23",   2 = "abc",  3 = "def"
+> jawab 9:  ad ae af  bd be bf  cd ce cf
 >
+> if (digits.size() == 0) return {};         <- YAHAN FISLA THA ([""] aa gaya tha)
 >
-> digits.size() == 0    ->  return {};                 khaali LIST     <- YAHAN FISLA THA
->         chhoda to solve(0) me index 0 = length 0, seedha "" record, ans = [""]
->
-> mp = character -> string                             key CHARACTER '2', number 2 nahi
->         mp['2'] = "abc"    mp['3'] = "def"     mp['4'] = "ghi"    mp['5'] = "jkl"
->         mp['6'] = "mno"    mp['7'] = "pqrs"    mp['8'] = "tuv"    mp['9'] = "wxyz"
->
-> ans, temp = "" function ke ANDAR                     <- YAHAN FISLA THA (ans global rakha tha)
->         global hota to do baar bulaane pe pichhla jawab jud jaata
+> mp['2'] = "abc", mp['3'] = "def" ...       key character '2', number 2 nahi
+> ans, temp function ke ANDAR                <- YAHAN FISLA THA (ans global tha)
 >
 > pehli call: solve(0, temp, mp, ans, digits)
->         0 = index         kaunsa DIGIT, pehla
 >
+> solve(index, temp, mp, ans, digits):
 >
-> STEP 1: kab rukna
+> if (index >= digits.size()) { ans.push_back(temp); return; }
 >
->     index >= digits.size()    ->  ans.push_back(temp);
->                                   return;
->         solve(2)              index 2 = digits ki LENGTH (digit '2' nahi, ginti), "ad" record
+> string str = mp[digits[index]];
+>     index 0: digits[0] = '2', str = "abc"
 >
->
-> STEP 2: string str = mp[digits[index]];              IS digit ke character
->         index 0           digits[0] = '2'            str = "abc"
->         index 1           digits[1] = '3'            str = "def"
->
->
-> STEP 3: for (int i = 0; i < str.size(); i++)         i = isi digit ka kaunsa CHARACTER
->
->     solve(1) ke andar dekh, "a" pehle se pakda hai:  temp          i    index
->                                                      "a"           0    1
+> for (int i = 0; i < str.size(); i++)
+>     index = kaunsa digit,  i = us digit ka kaunsa character
 >
 >     temp.push_back(str[i]);
->         d daala                                      "ad"          0    1
+>         i = 0: "a"
 >
 >     solve(index + 1, temp, mp, ans, digits);
->         solve(2) aayi, "ad" record                   "ad"          -    2
->         index + 1 kyun, i + 1 nahi: agla DIGIT chahiye. i + 1 = 0 + 1 = phir solve(1), khatam nahi
+>                                    <- YAHAN FISLA THA (i + 1 likha tha)
+>         index 1, str = "def", i = 0, d daala: "ad"
+>         i + 1 hota to 0 + 1 = 1, phir wahi digit 3, kabhi khatam nahi
+>         index + 1 = 2 = digits ki length, "ad" likha
 >
 >     temp.pop_back();
->         solve(1) me wapas, d nikla                   "a"           0    1
->
->     i++
->         e daala                                      "ae"          1    1
+>         d nikla: "a",  i++ se e daala: "ae"
 > ```
 >
 > <details open><summary>TASVEER: upar teer = index, kaunsa DIGIT; neeche teer = i, us digit ka kaunsa CHARACTER</summary>
