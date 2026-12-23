@@ -2954,7 +2954,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (asteroids copy pe likh, phir har line ke neeche wala asteroid chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** (asteroids copy pe likh, phir har line ke side wala asteroid chala; atka tabhi neeche CODE khol)
 >
 > ```diff
 > asteroids :   3   5   -6   2   -1   4          jawab  -6 2 4
@@ -2964,7 +2964,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 > har asteroid pe loop, i = 0 se
 >
 >     if (asteroids[i] > 0)                             PLUS aaya
->         st.push(asteroids[i]);                    3, 5: dono right ja rahe, takkar nahi
+>         st.push(asteroids[i]);                        3, 5: dono right ja rahe, takkar nahi
 >
 >
 >     else                                              MINUS aaya, teen line, ISI order me
