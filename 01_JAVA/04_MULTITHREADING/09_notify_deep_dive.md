@@ -29,6 +29,9 @@ tak shelf phir bhar chuki ho sakti hai, isiliye `while` me shart dobara dekhni p
 (`notify`). Utha to dekha desk pe abhi koi baitha hai, to peeche khada ho gaya; wo uthega tab main baithunga. notify ka kaam
 jagana hai, kaam dena nahi.
 
+**Aur ek (Arpan, 23-Dec):** bank me shift wala kaam. Ek ki shift khatam hui, par wo abhi bench se utha nahi. Doosri shift wala
+aa gaya hai, peeche khada rahega. Wo uthega tabhi ye baithega. Bench = lock, "shift khatam" ki awaaz = notify.
+
 **HLD se jod (payment 6b):** chhotu baar-baar poochhe = sleep wala polling; PSP khud bata de (webhook) = wait + notify jaisa.
 
 ## Prod wala trap
