@@ -1386,7 +1386,7 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 > - **dono edge se kyun:** distance sabse bada wahin. Andar aate gaye to distance sirf ghatega.
 > - **chhoti ungli hi kyun:** paani wahi rok rahi hai. Use hataye bina area badh hi nahi sakta.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int maxArea(vector<int> &height) {
@@ -1833,7 +1833,7 @@ upar TWO SUM II ka bhai.
 > - **sort kyun:** jod chhota ho to low aage, bada ho to high peeche, ye sorted pe hi chalta.
 > - **dohra teen jagah kyun:** i, low, high, teeno se wahi group dobara aa sakta.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jinka sum 0
@@ -3048,7 +3048,7 @@ max abhi current deewar ko shaamil kiye bina -> milne ki jagah galat -> ek khamb
 > bar i ke upar paani = min(leftMax[i], rightMax[i]) - height[i]   (min: chhoti side se bah jaata)
 > O(n) space wala: leftMax[] aage se, rightMax[] peeche se, ans += min(..) - height[i]
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int trap(vector<int> &height) {             // O(1) space, two pointer

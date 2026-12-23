@@ -298,7 +298,7 @@ Kyun:   khaali string, koi substring hi nahi.
 > - **if kab:** jab window ka SIZE tay ho (fixed k, jaise Max Sum of K): ek juda, ek nikla, bas ek baar.
 > - **map kyun:** naya character aate hi seedha pata chale wo window me pehle se hai ya nahi.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int lengthOfLongestSubstring(string s) {
@@ -494,7 +494,7 @@ upar NO-REPEAT ka bhai.
   maxLen 5 tabhi banega jab koi char sach me 4 baar aaye (maxFreq = 4)
 ```
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int characterReplacement(string s, int k) {
@@ -667,7 +667,7 @@ upar NO-REPEAT ka bhai.
 >
 > kyun: upar while(zeroCount>k) shrink ke BAAD window HAMESHA valid (<=k) -> yahan pahunchte hi valid -> condition faltu.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int longestOnes(vector<int> &nums, int k) {
@@ -801,7 +801,7 @@ upar NO-REPEAT ka bhai.
 > - **wahi while kyun:** teesra type aate hi window kharab, tab tak nikaalo jab tak ek type poora na nikal jaaye.
 > - **`mp.size()` kyun:** ek type 10 baar aaye to bhi ek hi tokri. Ginti nahi, alag type dekhne hain.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int totalFruit(vector<int> &fruits) {
@@ -914,7 +914,7 @@ upar FRUIT ka bhai.
 > **YE TEMPLATE YAHAN KYUN?**
 > - **FRUIT hi kyun:** wahan "zyada se zyada 2 type", yahan "zyada se zyada k character". Sawaal ek hi, number alag.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int totalFruit(string &s, int k) {
@@ -1097,7 +1097,7 @@ DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
 
 **FAMILY:** fruit-into-baskets · longest-k-distinct · (koi bhi "exactly K" -> atMost(k)-atMost(k-1))
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int atMostK(vector<int> &fruits, int k) {
@@ -1238,7 +1238,7 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 > - **string ke bhes me "jod <= k" wala sawaal:** character se matlab nahi, bas har index ka cost.
 > - **while kyun:** naya cost 2 ka aaya, left se 1-1 ke nikle. Ek nikaal ke ruk nahi sakte.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int equalSubstring(string s, string t, int maxCost) {
@@ -1475,7 +1475,7 @@ Kyun:   poore array ka sum bhi 8 hai, 11 tak nahi pahunchta. koi subarray nahi =
 > SHORTEST (ye / min-window):  window CHHOTA chahiye -> VALID hote hi record + shrink (chhota karte jao jab tak valid) ->
 > record ANDAR (shrink loop ke andar, har step).   <- YE wahi.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int minSubArrayLen(int target, vector<int> &nums) {
@@ -1703,7 +1703,7 @@ DRY-RUN [10,5,2,6], k=100:
 
 </details>
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int numSubarrayProductLessThanK(vector<int> &nums, int k) {
@@ -1852,7 +1852,7 @@ Kyun:   ek hi window [5], sum 5.
 > - **window kyun:** agli window me ek naya aaya, ek purana gaya, beech ke wahi. Poora jod dobara kyun karna.
 > - **IF kyun:** size k tay hai. Ek juda to ek hi nikaalna, window wapas k - 1 ki, agle j pe phir k.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int maxSumK(vector<int> &nums, int k) {
@@ -2119,7 +2119,7 @@ answer = Total - minSum = 22 - 10 = 12   (tarika 4: peeche ke 5 + 6 + 1)
 
 **FAMILY:** fixed-size SW + COMPLEMENT trick ("kya NAHI liya" gino). trap = k cards TOTAL (dono end milake), na har end se k.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int minSumK(vector<int> &nums, int k) {
@@ -2556,7 +2556,7 @@ LC-76 + LC-1358 ka EXPAND+SHRINK bilkul SAME. FARAK = answer KAHAN (LC-76 loop-A
 > - **count kyun:** har kadam poora map dekhne ki zaroorat nahi, ek number bata deta sab mil gaye ya nahi.
 > - **ans while ke ANDAR kyun:** while chalta tab tak window THEEK. Aur chhoti mil sakti.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 string minWindow(string s, string t) {
@@ -2797,7 +2797,7 @@ upar MIN WINDOW ka bhai.
   ans = 0 + 0 + 1 + 2 + 3 + 4 = 10
 ```
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int minWindow(string s, string t) {
@@ -2980,7 +2980,7 @@ upar MIN WINDOW se milta-julta (dono me p ke character ginne hain), par iski apn
 > **★ FIXED window = WHILE nahi, ek IF kaafi:** window poori (p.size()) hote hi usi if me i++, neeche j++ ->
 > window hamesha p.size() ki rehti, isse badi kabhi nahi. isliye map banaya: dono barabar size, seedha mp1 == mp2.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> findAnagrams(string s, string p) {
@@ -3183,7 +3183,7 @@ upar FIND ALL ANAGRAMS ka bhai.
 > **YE TEMPLATE YAHAN KYUN?**
 > - **ANAGRAMS hi kyun:** permutation = anagram. Wahan saari jagah chahiye thi, yahan ek mil jaaye to kaafi.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool checkInclusion(string s1, string s2) {
@@ -3469,7 +3469,7 @@ ans = [3, 3, 5, 5, 6, 7]
 
 **FAMILY:** MIN chahiye -> pop_back condition ULTA (nums[back] >= nums[i]).
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> maxSlidingWindow(vector<int> &nums, int k) {

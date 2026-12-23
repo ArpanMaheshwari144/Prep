@@ -438,7 +438,7 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
 > - **ek hi number (`maxReach`) kyun:** sawaal haan / na hai. Kis raaste se aaye farak nahi, bas sabse door kahan tak pahunche.
 > - **greedy kyun chalta:** sabse door tak pahunch gaye to beech ke har index pe bhi pahunch sakte (kam kadam bhi kood sakte ho).
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte. last tak pahunche?
@@ -705,7 +705,7 @@ upar JUMP GAME ka bhai.
 > - **range kyun:** ek jump me jitne index pahunch me aaye, un sabki chhalaang ginti same. Isliye sab ek saath.
 > - **farthest kyun:** range me jo bhi index sabse door phenke wahi lo, tabhi chhalaang sabse kam.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last index
@@ -1170,7 +1170,7 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 > - **do jod kyun:** tank batata "start kahan", poora jod batata "possible hai ya nahi".
 > - **dobara ghoomna kyun nahi:** poora jod 0 ya zyada = petrol kaafi hai, to bacha hua start hi jawab.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
@@ -1368,7 +1368,7 @@ tasks=[A,A,A,B,B,B], n=2
 > - **sabse zyada wala pehle kyun:** gap sabse zyada wahi maangta. Uske gadde bana lo, baaki unhi me baith jaate.
 > - **khaali slot hi kyun gine:** kaam to utne hi lagne hain (`tasks.size()`), upar se sirf khaali baithna judta.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int leastInterval(vector<char> &tasks, int n) {
@@ -1592,7 +1592,7 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 > - **max kyun:** beech ka har character apni aakhri jagah laata. Sabse door wali tak tukda jaana hi padega.
 > - **end pe pahunchte hi kyun kaato:** andar ke saare character yahin khatam, aur jitni jaldi kaato utne zyada tukde.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> partitionLabels(string s) {
@@ -1783,7 +1783,7 @@ Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
 > - **sabse chhota = group ka shuru:** usse chhota koi nahi, to wo beech me aa hi nahi sakta. Yahi greedy hai.
 > - **map:** key sorted rehti, `mp.begin()` = sabse chhota.
 
-<details><summary><b>CODE</b> (poora, teri ★ lines ke saath)</summary>
+<details open><summary><b>CODE</b> (poora, teri ★ lines ke saath)</summary>
 
 ```cpp
 bool isNStraightHand(vector<int> &hand, int groupSize)

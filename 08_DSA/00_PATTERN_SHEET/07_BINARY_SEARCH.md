@@ -666,7 +666,7 @@ upar BASIC BS ka bhai.
 > - **mila to ruko mat kyun:** BS jo 8 pehle pakde wo beech ka bhi ho sakta. Likh lo, phir us taraf aur dekho.
 > - **BS hi kyun:** O(log n) maanga. 8 mil ke ek-ek kadam left / right chale to saare 8 hone pe O(n).
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> searchRange(vector<int> &nums, int target) {
@@ -1006,7 +1006,7 @@ upar FIRST & LAST / upper_bound ka bhai.
 > - **BS kyun:** us list me waqt sorted hai, aur timestamp tak ka AAKHRI waqt chahiye.
 > - **FIRST & LAST ka doosra pass kyun:** wahan bhi mila to ruke nahi the, likh ke right gaye the.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 class TimeMap
@@ -1336,7 +1336,7 @@ ub(201) = 4 = INDEX (koi 201 se bada nahi -> n). "baad shuru" = 4 - 4 = 0. Index
 
 </details>
 
-<details><summary><b>CODE</b> (tera, 7-Dec, 12/12)</summary>
+<details open><summary><b>CODE</b> (tera, 7-Dec, 12/12)</summary>
 
 ```cpp
 int maxTeamSize(vector<int> &startTime, vector<int> &endTime)
@@ -1552,7 +1552,7 @@ do sorted tukde; 0 doosre tukde ke shuru me, index 4
 > - **sorted aadhe me hi kyun dekhte:** wahan dono sire dekh ke pakka pata chalta target andar hai ya nahi.
 > - **andar nahi to doosra aadha:** isliye har round me ek aadha phenk paate, O(log n).
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka index, nahi -> -1
@@ -1745,7 +1745,7 @@ upar ROTATED ka bhai.
 > return nums[low];                nums[1] = 1
 > ```
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko HIGH se compare
@@ -1980,7 +1980,7 @@ Kyun:   k = 23:  30 -> 2, 11 -> 1, 23 -> 1, 4 -> 1, 20 -> 1.  kul 6, chal gaya.
 > - **aadha kaise phenke:** speed 6 chal gayi to 7, 8 ... 11 bhi chalegi. Speed 3 nahi chali to 2, 1 bhi nahi.
 > - **`ans` kyun:** 6 chal gaya to likh lo, par ruko mat. Isse chhoti bhi chal sakti hai.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool solve(vector<int> &piles, int h, int mid) {
@@ -2232,7 +2232,7 @@ upar KOKO ka bhai.
 >
 > </details>
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool solve(vector<int> &weights, int D, int mid) {
@@ -2413,7 +2413,7 @@ upar SHIP ka bhai.
 > return ans;                   18
 > ```
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool solve(vector<int> &nums, int k, int mid) {
@@ -2640,7 +2640,7 @@ upar KOKO ka bhai.
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** "sabse kam (min) ko sabse bada (max) karo" = BS on answer, bas disha ULTI (HAAN pe right). Koko + 2 badlaav: sort, aur `low = mid + 1`. (Arpan 16-Dec: "solve alag tha, baaki poora Koko".)
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool solve(vector<int> &nums, int k, int mid)
@@ -2857,7 +2857,7 @@ upar KOKO ka bhai.
 > - **solve GINTI kyun lautata:** loop guldaste ginta hai. Kaafi hain ya nahi, wo bahar `>= m` se poochh lete.
 > - **`consecutiveCount` kyun:** guldasta paas-paas ke phoolon se banta, isliye khaali aate hi ginti phir 0 se.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int solve(vector<int> &bloomDay, int mid, int k)
@@ -3392,7 +3392,7 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 
 </details>
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int singleNonDuplicate(vector<int> &nums) {
@@ -3897,7 +3897,7 @@ B:   7  11 | 18  19  21  25        B pe cut 2 pe
 > - **ek hi number kyun dhoondhte (Px):** left me kul kitne, wo tay hai. Px mila to Py apne aap.
 > - **sirf TEDHA milaan kyun:** x1 <= x3 aur x2 <= x4 to pehle se sach, dono array khud sorted hain.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 double findMedianSortedArrays(vector<int> &A, vector<int> &B) {
@@ -4143,7 +4143,7 @@ vector<int> replacements(vector<int> strength)
 }
 ```
 
-<details><summary><b>CODE</b> (BS, 10^5 me 0.009 sec)</summary>
+<details open><summary><b>CODE</b> (BS, 10^5 me 0.009 sec)</summary>
 
 ```cpp
 vector<int> replacements(vector<int> nums)
@@ -4423,7 +4423,7 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 > [!IMPORTANT]
 > **PEHCHAAN:** sorted array + "k sabse paas wale" -> k size ki window ke START pe BS. Arpan (17-Dec): "isme kuch jaadu nahi; concept kabhi-kabhi clear nahi hota, isliye aadmi atakta."
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> findClosestElements(vector<int> &arr, int k, int x)

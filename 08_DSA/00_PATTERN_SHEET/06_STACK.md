@@ -276,7 +276,7 @@ DRY-RUN [2,1,2,4,3]:
 > - **baad me jawab kyun:** 4 pe khade ho to uska bada abhi dikha nahi. Index rakh lo, bada aayega to khud jawab de dega.
 > - **`<` kyun:** aaya hua bada ho tabhi top ko jawab mila.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> nextGreater(vector<int> &nums) {
@@ -487,7 +487,7 @@ upar NEXT GREATER ka bhai.
 >
 > </details>
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> dailyTemperatures(vector<int> &temps) {
@@ -698,7 +698,7 @@ upar NEXT GREATER ka bhai.
 >
 > - **Arpan (15-Jul):** "circular hai, mujhe bus mod samajh aa raha, mod se circular kar sakte hai?" · sheet dekh ke: "loop 2 baar hai, i % mod hai, bus khatam."
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka greater shuru me bhi
@@ -858,7 +858,7 @@ upar NEXT GREATER ka bhai.
 >                                                                          <- YAHAN FISLA THA
 > ```
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition ULTI
@@ -980,7 +980,7 @@ upar NEXT SMALLER ka bhai.
 > baaki sab NEXT SMALLER wala, shart wahi:  while (!st.empty() && nums[st.top()] > nums[i])
 > ```
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA (condition wahi >)
@@ -1170,7 +1170,7 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 > [!IMPORTANT]
 > **SMALLER / GREATER ki SHART:** SMALLER: naya `nums[i]` top se CHHOTA -> `nums[i] < nums[st.top()]`. GREATER: naya top se BADA -> `nums[i] > nums[st.top()]`. Pop karo, `ans[tp] = nums[i]`.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> nextSmaller(vector<int> &nums)
@@ -1621,7 +1621,7 @@ PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
 
 </details>
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> nextSmaller(vector<int> &heights) {
@@ -1889,7 +1889,7 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > [!IMPORTANT]
 > **PEHCHAAN:** "HAR subarray ka min / max ka SUM" -> brute n^2 subarray. Ulta socho: har element kitne subarray ka min hai = `(i - PS) * (NS - i)`. Arpan (17-Dec): "ye to NS aur PS ka hi nikla, histogram wala". Duplicate pe ek hi taraf `>=`.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> nextSmaller(vector<int> &heights)
@@ -2119,7 +2119,7 @@ upar HISTOGRAM ka bhai.
 >
 > </details>
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int maximalRectangle(vector<vector<int>> &matrix) {
@@ -2301,7 +2301,7 @@ upar DAILY TEMPERATURES ka bhai.
 > return span;                            aaj ka jawab turant, ans array nahi
 > ```
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 class StockSpanner {
@@ -3006,7 +3006,7 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 > - **do stack kyun:** stack ulta nikaalta. Ek baar ulta, phir doosre me ulta = seedha, jo pehle aaya wahi upar.
 > - **output khaali ho tabhi kyun:** output me jo bache hain wo purane hain, unhe pehle nikalna hai.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 class MyQueue {
@@ -3201,7 +3201,7 @@ ans = 6  (pehle nikla = b)
 > - **stack kyun:** operator ko hamesha sabse BAAD wale do number chahiye.
 > - **`solve(a, b)` me order kyun:** `+` aur `*` ulte bhi chalte, `-` aur `/` nahi.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int solve(int a, int b, string token) {
@@ -3424,7 +3424,7 @@ st.size() = 3 fleet
 > - **sort kyun:** overtake mana hai, to har gaadi ko sirf apne AAGE wali rok sakti. Aage wali pehle dekhni padegi.
 > - **stack ka top kyun:** top = theek aage wale fleet ka waqt. Usse zyada waqt laga to pakad nahi paayi = naya fleet.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int carFleet(int target, vector<int> &position, vector<int> &speed) {
@@ -3634,7 +3634,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 > [!IMPORTANT]
 > **PEHCHAAN:** "line me chalte, peeche wale se takraate" -> naya aaya hamesha AAKHRI bache se bhidta = stack ki chaal. Arpan (17-Dec): "`stack` class zaroori nahi, vector / deque bhi chalega, bas peeche wala; else if wali shart bhool bhi jao to copy pe example fail hote hi aa jaati."
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> asteroidCollision(vector<int> &asteroids)
@@ -3850,7 +3850,7 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 > [!IMPORTANT]
 > **PEHCHAAN:** "k digit hatao, sabse chhota number, order wahi" -> aage wala bada aur peeche chhota aaye to bada hatao = monotonic stack (badhta hua). Greedy: jitna aage ka digit chhota, utna chhota number.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 string removeKdigits(string num, int k)

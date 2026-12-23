@@ -467,7 +467,7 @@ top = 5 = ans
 > - **MIN kyun, MAX nahi:** k sabse BADE bachane hain, to phenkna chhota hai.
 > - **size k kyun:** heap k se bada nahi hota, isliye O(n log k). Poora sort O(n log n).
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
@@ -656,7 +656,7 @@ upar KTH LARGEST ka bhai.
 >     return ans;
 > ```
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
@@ -837,7 +837,7 @@ upar KTH LARGEST ka bhai.
 >     return ans;
 > ```
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> topKFrequent(vector<int> &nums, int k) {
@@ -1063,7 +1063,7 @@ ans = 1 1 2 3 4 4 5 6
 > - **har list ka sirf ek node kyun:** list sorted hai, aage wala hi us list ka sabse chhota. Heap ka size max k.
 > - Ye sawaal **HEAP ke khaane me** hai, LL ke nahi: tool = heap, list sirf data.
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 struct Compare {                            // ListNode* ko khud compare karna nahi aata
@@ -1270,7 +1270,7 @@ upar KTH LARGEST ka bhai.
 > [!IMPORTANT]
 > **Pehle k+1 me MIN kyun:** har element sahi jagah se max k door. index-0 ka MIN max index k tak -> "pehle k+1 me MIN kaun?"
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> sortKSorted(vector<int> &arr, int k) {
@@ -1507,7 +1507,7 @@ add 5,15,1,3
 
 </details>
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 class MedianFinder {
@@ -1791,7 +1791,7 @@ heap (3,b)(3,a)
 
 </details>
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 string reorganizeString(string s) {
@@ -2030,7 +2030,7 @@ ans = 1 + 2 + 3 = 6
 > **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
 > yahan niyam tay (hamesha min) + ORIGINAL padosi -> koi choice nahi -> heap se simulate
 
-<details><summary><b>CODE</b> (poora)</summary>
+<details open><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 long long totalResponseTime(vector<int> &responseTimes) {

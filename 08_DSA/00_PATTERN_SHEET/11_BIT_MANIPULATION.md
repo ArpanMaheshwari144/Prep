@@ -211,24 +211,7 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
 #### ── AKELA SAWAAL (koi parivaar nahi): COUNTING BITS, i ke 1 = i / 2 ke 1 (+1 agar odd) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: i / 2 ke PAAS jao. Uske jitne 1 the, even me wahi; odd me +1.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Counting Bits (LC-338)
-> vector<int> ans(n + 1);                            (0 se n tak = n + 1 number)
-> ans[0] = 0;
-> for (int i = 0; i <= n; i++)
->     if (i % 2 != 0)
->         ans[i] = ans[i / 2] + 1;                   (odd: i / 2 wale se ek zyada)
->     else
->         ans[i] = ans[i / 2];                       (even: i / 2 wale jitne hi)
-> return ans;
-> ```
-> Tasveer: 2 se bhaag = binary ka AAKHRI bit kat gaya
-> ```
-> 6 = 1 1 0      6 / 2 = 3 = 1 1      kata hua bit 0   ->   3 me 2 the, 6 me bhi 2
-> 7 = 1 1 1      7 / 2 = 3 = 1 1      kata hua bit 1   ->   3 me 2 the, 7 me 2 + 1 = 3
-> ```
+> **Arpan bhai, ye AKELA hai, iski apni trick: i / 2 ke PAAS jao. Uske jitne 1 the, even me wahi; odd me +1.** Yaad aa gaya to badhiya; nahi to neeche COPY + TEMPLATE dekh le.
 
 ### ▸ COUNTING BITS (LC-338)
 
@@ -283,25 +266,35 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 >
 > Half kyun? MIK ne wajah nahi batayi. Bola ye seedha observation hai (mathematical nature), aur board ke har number pe chala ke dikhaya: koi bhi number lo, sahi baithta hai.
 >
-> **▸ CODE KI TARAH CHAL** (video jaisa)
+> Tasveer: 2 se bhaag = binary ka AAKHRI bit kat gaya
 >
 > ```
->  9   ->  9 by 2 = 4,   4 ke paas gaye  ->  1.    usme ek jod do  ->  2
->  7   ->  7 by 2 = 3,   3 ke paas gaye  ->  2.    plus one        ->  3
-> 10   -> 10 by 2 = 5,   5 ke paas gaye  ->  2.    10 ke bhi 2
+> 6 = 1 1 0      6 / 2 = 3 = 1 1      kata hua bit 0   ->   3 me 2 the, 6 me bhi 2
+> 7 = 1 1 1      7 / 2 = 3 = 1 1      kata hua bit 1   ->   3 me 2 the, 7 me 2 + 1 = 3
 > ```
 >
-> **▸ PATTERN AAYA?** Haan -> seedha code likh.
+> **▸ COPY + TEMPLATE** (number upar wale board ke)
 >
-> <details><summary>Copy pe likh liya? Ab milao</summary>
+> ```
+> vector<int> ans(n + 1);                  0 se n tak = n + 1 number
+> ans[0] = 0;                              0 me koi 1 nahi
 >
-> - **odd** (`i % 2 != 0`): `ans[i] = ans[i / 2] + 1`
-> - **even:** `ans[i] = ans[i / 2]`
-> - `ans[0] = 0` (0 me koi 1 nahi)
+> for (int i = 0; i <= n; i++)
 >
-> </details>
+>     if (i % 2 != 0)
+>         ans[i] = ans[i / 2] + 1;
+>             7  ->  7 by 2 = 3,   3 ke paas gaye  ->  2.    plus one        ->  3
+>             9  ->  9 by 2 = 4,   4 ke paas gaye  ->  1.    usme ek jod do  ->  2
+>
+>     else
+>         ans[i] = ans[i / 2];
+>            10  -> 10 by 2 = 5,   5 ke paas gaye  ->  2.    10 ke bhi 2
+>
+> return ans;
+> ```
 
-**CODE**
+<details open><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> countBits(int n)
 {
@@ -327,6 +320,8 @@ vector<int> countBits(int n)
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-191 Number of 1 Bits · LC-461 Hamming Distance
 
