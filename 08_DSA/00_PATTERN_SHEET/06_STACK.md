@@ -2970,12 +2970,9 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 >
 >     else                                              MINUS aaya, teen line, ISI order me
 >
->         while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))
->             st.pop();
->             top 5, aaya -6          5 < 6, 5 phata
->             ab top 3                3 < 6, 3 bhi phata, stack khaali
->
->             st.top() > 0 kyun       top -2, aaya -1: dono left ja rahe, takkar nahi
+>         while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))    top 5, aaya -6: 5 < 6, 5 phata
+>             st.pop();                                                          top 3, aaya -6: 3 < 6, 3 bhi phata, khaali
+>                                                                                > 0 kyun: top -2, aaya -1, dono left, takkar nahi
 >
 >
 >         if (!st.empty() && st.top() == abs(asteroids[i]))
