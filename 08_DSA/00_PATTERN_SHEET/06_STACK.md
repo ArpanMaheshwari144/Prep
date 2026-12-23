@@ -1092,39 +1092,30 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = pehla function upar wala NEXT SMALLER hi, doosra NEXT GREATER par loop ulta. Har function me sirf do cheez tay karni hain: disha aur shart
+> **▸ COPY + TEMPLATE** = upar wale hi copy kar, har function me bas do cheez tay karni: loop ki disha aur shart
 >
 > ```
-> index       :   0    1    2
-> nums        :   1    3    2
-> nextSmaller :  -1    2   -1             (RIGHT me pehla chhota)
-> prevGreater :  -1   -1    3             (LEFT me pehla bada)
+> nums        =  1  3  2
+> nextSmaller = -1  2 -1
+> prevGreater = -1 -1  3
 >
-> dono me wahi      ans(n, -1),  stack me INDEX
->                   pop hua     ->  ans[tp] = nums[i];
->                   while ke baad   st.push(i);
+> nextSmaller:   NEXT = jawab RIGHT me, loop seedha      SMALLER = aaya hua chhota ho
+>     for (int i = 0; i < n; i++)            <- YAHAN FISLA THA (disha ulti)
+>         while (!st.empty() && nums[i] < nums[st.top()])
+>                                            <- YAHAN FISLA THA (<= likha)
+>             int tp = st.top();  st.pop();
+>             ans[tp] = nums[i];
+>                 i = 2 (2): 3 nikla, uska jawab 2
+>         st.push(i);
 >
->
-> nextSmaller       = upar wala NEXT SMALLER hi
->                   loop 0 -> n - 1       <- YAHAN FISLA THA (disha)
->                                         jawab RIGHT se chahiye, to naya number right se aaye
->
->     while (!st.empty() && nums[i] < nums[st.top()])       (aaya hua top se CHHOTA)
->
->         i = 2 (2)      2 < top 3 haan      ans[1] = 2     3 ka jawab
->
->         < kyun, <= nahi: barabar chhota nahi, [2, 2] pe pehle 2 ka -1        <- YAHAN FISLA THA
->
->
-> prevGreater       = NEXT GREATER, bas loop ULTA
->                   loop n - 1 -> 0       <- YAHAN FISLA THA (disha)
->                                         jawab LEFT se chahiye, to naya number left se aaye
->
->     while (!st.empty() && nums[i] > nums[st.top()])       (aaya hua top se BADA)
->
->         i = 1 (3)      3 > top 2 haan      ans[2] = 3     2 ka jawab
->
->         > kyun, >= nahi: barabar bada nahi, [2, 2] pe doosre 2 ka -1         <- YAHAN FISLA THA
+> prevGreater:   PREV = jawab LEFT me, loop ulta         GREATER = aaya hua bada ho
+>     for (int i = n - 1; i >= 0; i--)       <- YAHAN FISLA THA (disha ulti)
+>         while (!st.empty() && nums[i] > nums[st.top()])
+>                                            <- YAHAN FISLA THA (>= likha)
+>             int tp = st.top();  st.pop();
+>             ans[tp] = nums[i];
+>                 i = 1 (3): 2 nikla, uska jawab 3
+>         st.push(i);
 > ```
 >
 > <details><summary>Poora dry run (khol)</summary>
@@ -1772,53 +1763,28 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > kitne bane?   left options x right options = ? x ?
 >
 >
-> STEP 1: ns = nextSmaller(arr)           Histogram wala hi copy kar (default n, ans[tp] = i), bas >=
+> = upar wala HISTOGRAM hi copy kar, bas area ki jagah ginti
 >
->     while (!st.empty() && heights[st.top()] >= heights[i])      (>= SIRF YAHAN)
->                                                                 <- YAHAN FISLA THA (> rakha)
->         i = 7 (1)      index 4 ka 2 >= 1 haan     ans[4] = 7     2 ki right deewar index 7
+> ns = nextSmaller(arr);
+>     while (!st.empty() && heights[st.top()] >= heights[i])
+>                                    <- YAHAN FISLA THA (> rakha, [2, 2] do baar gin gaya, 6 ki jagah 8)
+>         >= sirf yahan
 >
->         >= kyun: [2, 2] me poora tukda ek hi ke khaate me jaaye
+> ps = prevSmaller(arr);             yahan > hi
 >
+>         ns[4] = 7,  ps[4] = 0      wahi do deewar
 >
-> STEP 2: ps = prevSmaller(arr)           Histogram wala hi copy kar (default -1, loop ulta), yahan >
+> long long sum = 0;                 guna int me nahi samata
+> int M = 1e9 + 7;
 >
->         i = 0 (0)      index 4 ka 2 > 0 haan      ans[4] = 0     2 ki left deewar index 0
+> for (int i = 0; i < n; i++)
+>     long long l = i - ps[i];       4 - 0 = 4        left se kitne option
+>     long long r = ns[i] - i;       7 - 4 = 3        right se kitne option
+>     long long totalWays = l * r;   4 * 3 = 12       12 subarray me 2 hi sabse chhota
+>     long long totalSum = arr[i] * totalWays;        2 * 12 = 24
+>     sum = (sum + totalSum) % M;
 >
->
-> ns aur ps ban gaye. "ye number kitne subarray ka MINIMUM hai?"
->
-> MIK ka board:
-> index                 :   0  1  2  3  4  5  6  7  8
-> arr                   :   0  3  4  5 [2] 3  4  1  4
-> PS = previous smaller :  -1  0  1  2 [0] 4  5  0  7    (left ka pehla chhota, INDEX; koi nahi -> -1)
-> NS = next smaller     :   9  4  4  4 [7] 7  7  9  9    (right ka pehla chhota, INDEX; koi nahi -> n = 9)
-> index 4 pe khade (value 2):
->     left  = i - ps[i] = 4 - 0 = 4     (left me 3 bade: 3 4 5)
->     right = ns[i] - i = 7 - 4 = 3     (right me 2 bade: 3 4)
->     4 x 3 = 12  =  (3 + 1) * (2 + 1)
->     2 kul 12 subarray ka min -> 2 * 12
->
->
-> STEP 3: sum = 0,  M = 1e9 + 7,  har i pe
->                                         long long kyun: guna int me nahi samata
->
->     l         = i - ps[i];              left se kitne raaste
->         i = 4     4 - 0 = 4
->
->     r         = ns[i] - i;              right se kitne raaste
->         i = 4     7 - 4 = 3
->
->     totalWays = l * r;                  guna kyun, jod nahi: har left ke saath har right
->         i = 4     4 * 3 = 12
->
->     totalSum  = arr[i] * totalWays;     ye number itne subarray ka MIN
->         i = 4     2 * 12 = 24
->
->     sum       = (sum + totalSum) % M;   % M har baar: jod bhi bada hota hai
->
->
-> STEP 4: return sum;
+> return sum;
 > ```
 >
 > <details><summary>MIK ka poora board, [3, 1, 2, 4] ki table, aur [2, 2] (dry run ke baad khol)</summary>
@@ -2054,43 +2020,31 @@ upar HISTOGRAM ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** = upar wala HISTOGRAM poora (largestRectangleArea), har ROW pe ek baar
+> **▸ COPY + TEMPLATE** = har row ko zameen maan, upar wala HISTOGRAM har row pe ek baar bula
 >
 > ```
->        c0 c1 c2 c3 c4
->  r0  [ 1  0  1  0  0 ]
->  r1  [ 1  0  1  1  1 ]
->  r2  [ 1  1  1  1  1 ]
->  r3  [ 1  0  0  1  0 ]
+> 1  0  1  0  0
+> 1  0  1  1  1
+> 1  1  1  1  1
+> 1  0  0  1  0          jawab 6
 >
-> sabse bada 1 ka seedha dabba = 6 (r1, r2 me c2 se c4).
+> vector<int> heights(col, 0);       <- YAHAN FISLA THA (row likha, har COLUMN ka ek khamba)
+> int maxi = INT_MIN;
 >
-> har row ko zameen maan, har column me us row tak lagaatar 1 gin: khamba
+> for (int i = 0; i < row; i++)
+>     for (int j = 0; j < col; j++)
+>         if (matrix[i][j] == 1) heights[j] += 1;
+>         else                   heights[j] = 0;
+>                                    <- YAHAN FISLA THA (0 nahi kiya, khamba toot chuka tha)
 >
+>     maxi = max(maxi, largestRectangleArea(heights));
+>                                    <- YAHAN FISLA THA (j loop ke andar bulaya, row poori nahi bani thi)
+>         row 0 ke baad:  1 0 1 0 0
+>         row 1 ke baad:  2 0 2 1 1
+>         row 2 ke baad:  3 1 3 2 2      yahan 6 mila
+>         row 3 ke baad:  4 0 0 3 0      teesra column 3 se 0
 >
-> STEP 1: heights(col, 0)                 <- YAHAN FISLA THA (row likha)
->                                         col kyun, row nahi: har COLUMN ka ek khamba (yahan 5)
->         maxi = INT_MIN
->
->
-> STEP 2: har row i pe, poori row bharo:  j = 0 se col tak
->
->         matrix[i][j] == 1     ->  heights[j] += 1;     khamba ek aur ooncha
->             r1, c0                1 se 2               upar r0 me bhi 1 tha
->
->         warna                 ->  heights[j] = 0;      0 kyun: zameen pe 0, khamba toot gaya
->             r3, c2                3 se 0               <- YAHAN FISLA THA (reset nahi kiya)
->
->
-> STEP 3: j loop ke BAHAR, poori row banne ke baad       <- YAHAN FISLA THA (andar bulaya)
->
->         maxi = max(maxi, largestRectangleArea(heights));
->
->             r2 tak khambe :  3  1  3  2  2      -> rectangle 6      maxi = 6    (c2 se c4, 2 x 3)
->             r3 tak khambe :  4  0  0  3  0      -> rectangle 4      maxi = 6
->
->
-> STEP 4: return maxi;                    6
+> return maxi;
 > ```
 >
 > <details><summary>Poora dry run (khol)</summary>
