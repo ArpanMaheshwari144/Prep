@@ -4,7 +4,7 @@
 > ## Arpan bhai, ye HASHING hai. Ek chaal jo baar-baar aati hai, ise yaad rakh:
 >
 > **Pehle map me partner DEKHO, phir apna DAALO.**
-> Ulta kiya to number khud se hi jodi bana lega. Two Sum me yahi fisla tha: `mp[nums[i]] = i` check se pehle likh diya.
+> Ulta kiya to number khud se hi jodi bana lega: Two Sum me `mp[nums[i]] = i` check ke BAAD.
 >
 > **Yaad hai?** Aaj (13-Dec) longest subarray sum ke redo me `[1,-1,5,-2,3]`, k = 3 pe tune khud pakda tha ki `mp[0] = -1` kyun:
 > index 0 se 3 tak jod 3, tukda 4 lamba. `mp[0] = 0` rakha to 3 - 0 = 3 aata, sahi 4 hai.
@@ -63,27 +63,7 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 >
 > DO map, dono taraf ka rishta pakka. **Pehle sawaal padh,** template neeche hai.
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Isomorphic Strings, LC-205):** pehle map me likh diya, phir check kiya
->
-> **Raasta:** s = "foo", t = "bar"   (sahi jawab: false).
->
-> ```
-> i = 0     f -> b     mp1[f] = b likha
-> i = 1     o -> a     mp1[o] = a likha
-> i = 2     o -> r     mp1[o] = r likha, purana a mit gaya
->                      ab check: mp1[o] = r,  t[2] = r
-> ```
->
-> - i = 2 ke check me takraav dikhega?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi dikhega, r ko r se hi mila raha. true aata (galat).
-> - Pehle check, takraav na ho tabhi dono map me likho.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Isomorphic Strings (LC-205) me sirf ek map mp1 (s -> t) rakha.** test case: s = "ab", t = "aa"   (sahi jawab: false)
+> **JAAL: Isomorphic Strings (LC-205) me sirf ek map mp1 (s -> t) rakha to?** test case: s = "ab", t = "aa"   (sahi jawab: false)
 > ```
 > i = 0   a -> a     mp1 me a naya            takraav nahi      mp1 = {a: a}
 > i = 1   b -> a     mp1 me b naya            takraav nahi      mp1 = {a: a, b: a}
@@ -101,23 +81,6 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 > - Ab s ka `b` maang raha. t ka EK hi `a` do alag (a aur b) se jud gaya.
 > - Ek map sirf s -> t dekhta: a -> a, b -> a, koi takraav nahi dikhta. Ye sirf t -> s wala map pakadta.
 > - Ek map rakha to ek check kamzor, gir jaata.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal: Word Pattern (LC-290) me `j++` ko if ke ANDAR rakha.** test case: pattern = "abba", s = "dog cat cat dog fish"   (sahi jawab: false)
-> ```
-> dog cat cat dog   ->   i = 4, j = 4
-> fish              ->   i < 4 nahi, if ke andar gaye hi nahi, j = 4
-> 4 == 4  ->  true   (GALAT)
-> ```
->
-> - Kul word kitne the? Galat wale j ne kitne gine?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Word 5 the, gine 4. fish chhoot gaya.
-> - `j++` if ke BAHAR, while ke andar: har word pe.
-> - Tab j = 5, 4 == 5 nahi, false.
 >
 > </details>
 
@@ -164,25 +127,19 @@ Kyun:   s :  p  a  p  e  r
 > ```
 > s = "foo",  t = "bar"               jawab false     o ek baar a se juda, phir r se
 >
-> mp1 = s -> t,   mp2 = t -> s        <- YAHAN FISLA THA (sirf mp1 rakha: "ab", "aa" pakda hi nahi)
+> mp1 = s -> t,   mp2 = t -> s        dono chahiye: sirf mp1 "ab", "aa" ko nahi pakadta
 >
 > for (int i = 0; i < s.size(); i++)
 >     if ((mp1.count(s[i]) && mp1[s[i]] != t[i]) ||
 >         (mp2.count(t[i]) && mp2[t[i]] != s[i]))
->                                     <- YAHAN FISLA THA (count() nahi dekha: khaali key ban gayi)
+>                                     count() pehle, warna khaali key ban jaati.  || kyun: EK taraf bhi clash = galat
 >         return false;               index 2 pe: mp1[o] = a, par ab r
 >     else
->         mp1[s[i]] = t[i];           <- YAHAN FISLA THA (check se PEHLE likha: purana a mit gaya)
+>         mp1[s[i]] = t[i];           check ke BAAD, warna purana a mit jaata
 >         mp2[t[i]] = s[i];
 >
 > return true;
 > ```
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> sirf ek map `mp1` (s->t) (ulti taraf chhooti) · seedha `mp1[s[i]] != t[i]` (count() pehle nahi) · check se pehle save (clash chhup gaya)
->
-> </details>
 
 **CODE**
 ```cpp
@@ -272,18 +229,20 @@ upar ISOMORPHIC ka bhai.
 >
 > **▸ COPY + TEMPLATE** = upar wala ISOMORPHIC hi copy kar, bas `t[i]` ki jagah word
 >
-> ```
+> ```diff
 > pattern = "abba",  s = "dog cat cat dog"        jawab true      a = dog,  b = cat
 >
 > stringstream ss(s);
 > int i = 0,  j = 0;                  i = pattern ka index,  j = kitne word aaye
 >
+> -while (ss >> word && ss2 >> word2)   FISLA: pattern "abba" me space hai hi nahi, uspe index i se chalo (16-Jul)
 > while (ss >> word)
 >     if (i < pattern.size())
 >         wahi clash wala if / else, bas t[i] ki jagah word, s[i] ki jagah pattern[i]
 >         i++;
->     j++;                            <- YAHAN FISLA THA (if ke ANDAR rakha: "fish" gina hi nahi)
+>     j++;                            if ke BAHAR, har word gino
 >
+> -return true;   FISLA: words gine hi nahi, "a" aur "dog cat" pe bhi true aa gaya (16-Jul)
 > return pattern.size() == j;
 > ```
 >
@@ -293,14 +252,6 @@ upar ISOMORPHIC ka bhai.
 > - **`stringstream ss(s); ss >> word`:** words space pe toote. Pattern pe index `i` se chalo.
 > - **`j++` `if` ke bahar:** har word gino, extra bhi.
 > - **ant me `pattern.size() == j`:** warna extra word wala galat true.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> ant me seedha `return true` (words ginna bhoola) · `j++` `if` ke andar (extra word nahi gina) · bina guard `pattern[i]` padha (words zyada, bahar padha)
->
-> `while (ss >> word && ss2 >> word2)` dono string pe: pattern `"abba"` me space hi nahi, `>>` se tootega nahi. Pattern pe index `i` se chalo.
 >
 > </details>
 
@@ -343,31 +294,7 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 #### ── AKELA SAWAAL (koi parivaar nahi): TWO SUM, partner pehle dekha? check pehle, daalo baad ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: map me (target - number) pehle dhoondho, mila to dono index; phir apna number daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Two Sum (LC-1)
-> unordered_map<int, int> mp;                        (value -> index)
-> for (int i = 0; i < nums.size(); i++) {
->     if (mp.find(target - nums[i]) != mp.end())     (PEHLE partner dekho)
->         return {mp[target - nums[i]], i};
->     mp[nums[i]] = i;                               (PHIR apna daalo)
-> }
-> return {-1, -1};
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Two Sum, LC-1):** `mp[nums[i]] = i` check se PEHLE likha tha
->
-> **Raasta:** nums = [3, 2, 4], target = 6   (sahi: [1, 2]). i = 0 pe 3 daal diya, phir 6 - 3 = 3 dhoondha.
->
-> - Jo 3 mila uska index dekh: koi doosra hai, ya khud?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Khud hi mila, [0, 0] aata (galat).
-> - Pehle partner dekho, phir apna daalo.
->
-> </details>
+> **Arpan bhai, ye AKELA hai, iski apni trick: map me (target - number) pehle dhoondho, mila to dono index; phir apna number daalo.** Code hi template hai.
 
 ### ▸ TWO SUM (LC-1)
 
@@ -401,48 +328,6 @@ Output: [0,1]
 Kyun:   do alag index pe 3: 3 + 3 = 6. alag index hain, to chalega.
 ```
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH** target = 9
->
-> ```
-> nums :  2   7   11   15
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 2 + 7 = 9 -> [0, 1].
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> i = 0   aaya 2   chahiye 9 - 2 = 7   peeche? koi nahi     -> 2 yaad rakh
-> i = 1   aaya 7   chahiye 2           peeche? kis index pe?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. "number" aur "uska index" dono rakhe, aur turant bata de: kaunsa DS?
-> 2. Pehle map me dhoondhoge ya pehle apna number daaloge? Ulta kiya to kya bigad sakta?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **map {value -> index}:** jawab me index chahiye, number nahi.
-> - **check pehle, daalo baad:** warna [3,3] pe i = 0 ka 3 khud se mil jaata -> `[0, 0]`.
-> - **`target - nums[i]`** dhoondho.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `mp[nums[i]] = i` check se pehle (khud se match)
->
-> </details>
-
 **CODE**
 ```cpp
 vector<int> twoSum(vector<int> &nums, int target) {
@@ -468,43 +353,7 @@ vector<int> twoSum(vector<int> &nums, int target) {
 #### ── AKELA SAWAAL (koi parivaar nahi): VALID ANAGRAM, ek map me ++ aur -- ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: s pe ++, t pe --, sab 0 bache to anagram.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Valid Anagram (LC-242)
-> if (s.size() != t.size())                          (sabse pehle)
->     return 0;                                      (0 = false)
-> unordered_map<char, int> mp;
-> for (auto &it : s)
->     mp[it]++;
-> for (auto &it : t)
->     mp[it]--;
-> for (auto &it : mp) {
->     if (it.second != 0)
->         return false;
-> }
-> return true;                                       (sab 0)
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Valid Anagram, LC-242):** `if (it.second > 1)` likha tha
->
-> **Raasta:** s = "rat", t = "car"   (sahi jawab: false). Dono loop ke baad ginti:
->
-> ```
-> a    0
-> r    0
-> t    1
-> c   -1
-> ```
->
-> - `> 1` ne inme se kaun pakda?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Koi nahi, true aata (galat).
-> - t aur c dono bache hain, isliye `it.second != 0`.
->
-> </details>
+> **Arpan bhai, ye AKELA hai, iski apni trick: s pe ++, t pe --, sab 0 bache to anagram.** Code hi template hai.
 
 ### ▸ VALID ANAGRAM (LC-242)
 
@@ -535,51 +384,12 @@ Output: false
 Kyun:   length hi alag (1 aur 2). t me 'b' extra hai.
 ```
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> **▸ COPY PE LIKH**
+> (5-Jul) `if (it.second > 1)` likha tha, `!= 0` chahiye. "rat", "car" pe t ki ginti 1 aur c ki -1 bachi, `> 1` ne dono ko nahi pakda.
 >
-> ```
-> s :  a n a g r a m
-> t :  n a g a r a m
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> true. Dono me a 3, n 1, g 1, r 1, m 1.
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> s padha          -> a: 3   n: 1   g: 1   r: 1   m: 1
-> t ka n   kaata   -> n: 0
-> t ka a   kaata   -> a: 2   ... aise hi saare kaat
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Saara kaatne ke baad map me kya dekhoge? Sab 0 hone chahiye, ya sirf plus wale?
-> 2. Ginti shuru karne se pehle dono string me kya dekh lo to seedha false bol sakte ho?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **map {character -> ginti}:** s pe ++, t pe --.
-> - **length alag -> turant false.**
-> - **teesra loop: koi bhi ginti `!= 0` -> false**, sab 0 -> true.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `if (it.second > 1)` likha tha, sahi `!= 0` ("rat", "car" pe t ki ginti 1 bachi (r ki 0 ho gayi, c ki -1), `> 1` ne nahi pakdi)
->
-> Tera nikala chhota raasta: length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
->
-> </details>
+> **Tera nikala chhota raasta:** length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
 
 **CODE**
 ```cpp
@@ -614,36 +424,7 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 #### ── AKELA SAWAAL (koi parivaar nahi): GROUP ANAGRAMS, sorted string = chaabi ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har shabd ko sort karo, wahi map ki chaabi.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Group Anagrams (LC-49)
-> unordered_map<string, vector<string>> mp;          (sorted shabd -> us group ke shabdon ki list)
-> for (auto &it : strs) {
->     string key = it;
->     sort(begin(key), end(key));                    ("eat", "tea" dono -> "aet")
->     mp[key].push_back(it);
-> }
-> vector<vector<string>> ans;
-> for (auto &it : mp)
->     ans.push_back(it.second);                      (map ki har list = ek group)
-> return ans;
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Group Anagrams, LC-49):** asli shabd ko hi sort kar diya, `key = it` copy nahi li
->
-> **Raasta:** "eat" ko hi sort kiya to `it` khud "aet" ban gaya.
->
-> - Ab group me kya push hoga?
-> - Jawab me kaunsa shabd chahiye?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - "aet" chala jaata (galat).
-> - Chahiye "eat".
-> - Isliye pehle `string key = it;`, sort sirf `key` pe, push `it`.
->
-> </details>
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har shabd ko sort karo, wahi map ki chaabi.** Code hi template hai.
 
 ### ▸ GROUP ANAGRAMS (LC-49)
 
@@ -687,51 +468,6 @@ upar VALID ANAGRAM se milta-julta, par iski apni trick.
 
 </details>
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH**
->
-> ```
-> words :  eat   tea   tan   ate   nat   bat
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> [eat, tea, ate]  [tan, nat]  [bat]
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> eat   sort kiya: a e t   -> naya group "aet":  [eat]
-> tea   sort kiya: a e t   -> wahi group:        [eat, tea]
-> tan   sort kiya: ?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. "pehchaan" aur "us group ke words" dono kis DS me?
-> 2. Pehchaan banate waqt word ko hi sort kar diya, to group me kya jaayega: tea ya aet?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **map {sorted word -> words ki list}:** same key = same group.
-> - **`string key = it;` phir `sort(key)`:** copy pe sort karo, asli word group me jaaye.
-> - ant me map ki har list = ek group.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> asli word hi sort kiya, `key = it` copy nahi li (group me "aet" gaya)
->
-> </details>
-
-<br>
-
 > [!IMPORTANT]
 > **Brute se KEY ka CACHE:** brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
 
@@ -773,7 +509,7 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: number ka rem nikaalo, partner ka rem `(k - rem) % k` map me dhoondho, phir apna daalo.** Two Sum jaisa hi: jodi = do ALAG number, tukda nahi.
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal: Count Pairs Divisible by K me bhi `mp[0] = 1` bhar diya.** test case: nums = [1, 2, 3, 4, 5], k = 3   (sahi jawab: 4)
+> **JAAL: Count Pairs Divisible by K me bhi `mp[0] = 1` bhar diya to?** test case: nums = [1, 2, 3, 4, 5], k = 3   (sahi jawab: 4)
 > ```
 > it = 1   rem 1   partner 2   nahi mila              count = 0
 > it = 2   rem 2   partner 1   ek mila                count = 1
@@ -790,19 +526,6 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 >
 > - Kisi se nahi, 1 jhootha gina.
 > - mp shuru me khaali. `mp[0]` pehle se nahi bharna.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Count Pairs Divisible by K):** partner sirf `k - rem` likha tha
->
-> **Raasta:** nums = [3, 6], k = 3   (sahi jawab: 1). Dono ka rem 0. Partner 3 - 0 = 3.
->
-> - Map me rem 3 naam ki key kabhi ban sakti hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi, rem sirf 0, 1, 2 hote.
-> - Isliye `(k - rem) % k`: 3 % 3 = 0, rem 0 ka partner rem 0.
 >
 > </details>
 
@@ -854,15 +577,17 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > nums :  1  2  3  4  5,   k = 3      jawab 4         1 + 2,  1 + 5,  2 + 4,  4 + 5
 >
-> mp khaali                           <- YAHAN FISLA THA (mp[0] = 1 bhara: wo subarray wala hai)
-> long long count = 0;                <- YAHAN FISLA THA (int rakha)
+> -mp[0] = 1;   FISLA: wo SUBARRAY wala hai, yahan jodi me do ASLI number chahiye (2-Nov)
+> mp khaali
+> long long count = 0;                int nahi, jode bahut ban sakte
 >
 > for (auto &it : nums)
->     int rem = (it % k + k) % k;     <- YAHAN FISLA THA (+ k chhoda: minus number, -1 % 3 = -1)
->     count += mp[(k - rem) % k];     <- YAHAN FISLA THA (bahar wala % k chhoda: rem 0 ka saathi 0)
+>     int rem = (it % k + k) % k;     + k kyun: minus number, -1 % 3 = -1
+> -   count += mp[k - rem];   FISLA: rem 0 ka saathi 3 ban gaya, 0 chahiye. [3, 6] pe 0 aaya (11-Aug, 2-Nov)
+>     count += mp[(k - rem) % k];
 >                                     5 aaya: rem 2, saathi rem 1  ->  1 aur 4, do jodi
 >     mp[rem]++;
 >
@@ -871,11 +596,7 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 >
 > **(Arpan, 31-Aug)** "1 % 3 = 1 ... 3 - 1 = 2, kya map me 2 hai".
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `rem = it % k` (minus pe minus key) · partner `k - rem` (rem 0 pe k) · `int count` (n²/2 jode, overflow)
->
-> `[3,6]` pe dono ka rem 0, par map me 0 ki entry bani hi nahi thi. Rem 0 ka partner bhi 0. Aur pairs me `mp[0]` pehle se mat bharo (wo subarray sum wala hai).
+> <details><summary>Baaki asli fisle (khol)</summary>
 >
 > - 13-Sep grill (K-diff pairs, [3,1,4,1,5], k = 2): "prefix + hashing" bola. Prefix sirf SUBARRAY ke liye; yahan JODI = 2 alag element, bas hashset me har num ke liye num + k dhoondho.
 >
@@ -943,24 +664,6 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.** Yaad aa gaya to badhiya; nahi to sawaal ke neeche template dekh le.
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Longest Consecutive Sequence, LC-128):** har number se chain gini thi, O(n^2)
->
-> **Raasta:** nums = [100, 4, 200, 1, 3, 2].
->
-> ```
-> 1 se gina     1, 2, 3, 4
-> 2 se gina     2, 3, 4        wahi dobara
-> ```
->
-> - 2 pe khade ho ke set me kya dekho ki pata chale ye chain ke beech ka hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - `num - 1`, yaani 1. Wo set me hai, to 2 beech ka hai, chhodo.
-> - `num - 1` na ho tabhi chain shuru.
->
-> </details>
 
 ### ▸ LONGEST CONSECUTIVE SEQUENCE (LC-128)
 
@@ -1007,16 +710,17 @@ Kyun:   0, 1, 2 = chain 3. dohra 1 chain lambi nahi karta.
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > nums :  100  4  200  1  3  2        jawab 4         1, 2, 3, 4
 >
 > int ans = INT_MIN;
 > saare nums ek set st me
 >
-> for (int num : st)                  <- YAHAN FISLA THA (nums pe ghooma: dohre number se dobara gina)
->     if (!st.count(num - 1))         <- YAHAN FISLA THA (har number se gina, O(n^2))
+> -for (auto &num : nums)   FISLA: SET pe ghoomo, warna dohre number pe wahi chain phir ginta (teeno REDO)
+> for (int num : st)
+>     if (!st.count(num - 1))         num - 1 hai to ye beech ka hai, chhodo
 >         int currNum = num;
->         int count = 1;              <- YAHAN FISLA THA (11-Jun: har SHURU pe wapas 1 nahi kiya)
+>         int count = 1;              har SHURU pe wapas 1
 >         while (st.count(currNum + 1))
 >             currNum++;
 >             count++;                1 se shuru: 0 set me nahi.  2, 3, 4 mile, count 4
@@ -1026,12 +730,6 @@ Kyun:   0, 1, 2 = chain 3. dohra 1 chain lambi nahi karta.
 > ```
 >
 > **(Arpan, 11-Jun)** "if (num-1) set mei nahi to ye start".
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `for (int num : nums)` (duplicate START dobara) · har num se chain gini (O(n²))
->
-> </details>
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -1082,43 +780,7 @@ int longestConsecutive(vector<int> &nums) {
 #### ── AKELA SAWAAL (koi parivaar nahi): MAJORITY, candidate aur count ki kaat ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: same mila to count++, alag mila to count--, 0 hua to naya candidate.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Majority Element (LC-169)
-> int count = 1;
-> int candidate = nums[0];
-> for (int i = 1; i < nums.size(); i++) {
->     if (candidate == nums[i])                      (same mila)
->         count++;
->     else if (candidate != nums[i]) {               (alag mila)
->         count--;
->         if (count == 0) {
->             candidate = nums[i];
->             count = 1;                             (naya candidate khud ek baar aa chuka)
->         }
->     }
-> }
-> return candidate;
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal: naye candidate ka count 0 hi chhod diya.** test case: nums = [3, 2, 3]   (sahi jawab: 3)
-> ```
-> shuru   candidate 3, count 1
-> i = 1   2 alag   count 0   ->  candidate 2, count 0
-> i = 2   3 alag   count -1  ->  0 nahi hua, candidate 2 hi raha
-> jawab 2   (GALAT)
-> ```
->
-> - Naya candidate 2 khud kitni baar aa chuka?
-> - `count = 1` rakha to i = 2 pe kya hoga?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Ek baar, isliye `count = 1`.
-> - count 1 se 0 hua, candidate 3 bana, jawab 3 (sahi).
->
-> </details>
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: same mila to count++, alag mila to count--, 0 hua to naya candidate.** Code hi template hai.
 
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
 
@@ -1149,49 +811,10 @@ Output: 1
 Kyun:   ek hi number, 1 baar > 1/2 = 0.
 ```
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> **▸ COPY PE LIKH** (tera 21-Jul wala)
->
-> ```
-> nums :  3   2   3
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 3 (do baar, n = 3 me aadhe se zyada).
-> ```
->
-> **▸ CODE KI TARAH CHAL** (candidate pakad, vote gin)
->
-> ```
-> i = 0   aaya 3   candidate 3, count 1          (shuru nums[0] se)
-> i = 1   aaya 2   alag -> count-- -> 0.  isi kadam pe ab kya?
-> i = 2   aaya 3   candidate kaun, count kitna?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Vote 0 hua tab kya karoge? Naya candidate vote 0 se shuru kare ya 1 se?
-> 2. Map nahi lena (O(1) jagah). Kitne variable kaafi hain?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **do variable:** `candidate`, `count`. Same -> ++, alag -> --.
-> - **0 pe naya candidate, `count = 1`:** wo khud ek baar aa chuka.
-> - **kyun chalta:** majority > n/2, do-do alag kaat-te jao, wahi bachega.
-> - **(Arpan, 21-Jul)** `[3,2,3]` pe 2 aaya tha: naye candidate ka count 0 chhoda, phir -1 me gaya.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `count == 0` pe reset nahi (count minus me, candidate atka)
->
-> </details>
+> (21-Jul) naye candidate ka count 0 hi chhod diya, 1 chahiye: wo khud ek baar aa chuka. `[3, 2, 3]` pe count -1 me gaya, 2 aaya, sahi 3.
 
 <br>
 
@@ -1231,55 +854,7 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 #### ── AKELA SAWAAL (koi parivaar nahi): DISAPPEARED, value ke ghar pe minus ka nishaan ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har value ke index (value - 1) pe minus laga do, jo index plus bacha wahi gayab number.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Find All Numbers Disappeared in an Array (LC-448)
-> for (int i = 0; i < nums.size(); i++) {
->     int index = abs(nums[i]) - 1;                  (abs: pehle se minus ho sakta)
->     if (nums[index] > 0)                           (ghar abhi plus hai tabhi)
->         nums[index] = -nums[index];                (value ke ghar pe nishaan)
-> }
-> for (int i = 0; i < nums.size(); i++) {
->     if (nums[i] > 0)
->         ans.push_back(i + 1);                      (jis ghar pe nishaan nahi = gayab)
-> }
-> return ans;
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **Jaal: ghar dekhe bina har baar minus laga diya.** test case: nums = [1, 1]   (sahi jawab: [2])
-> ```
-> i = 0   value 1   ghar index 0   1 -> -1        [-1, 1]
-> i = 1   value 1   ghar index 0   -1 -> 1        [1, 1]     (nishaan mit gaya)
-> dono ghar plus  ->  [1, 2]   (GALAT)
-> ```
->
-> - Minus lagane se PEHLE ghar pe kya dekhoge?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Ghar abhi plus hai ya nahi: `if (nums[index] > 0)` tabhi minus lagao.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Find All Numbers Disappeared, LC-448):** `index = nums[i] - 1` likha tha, `abs` bina
->
-> **Raasta:** nums = [4, 3, 2, 7, 8, 2, 3, 1].
->
-> ```
-> i = 0     value 4     index 3 pe minus     [4, 3, 2, -7, 8, 2, 3, 1]
-> i = 1     value 3     index 2 pe minus     [4, 3, -2, -7, 8, 2, 3, 1]
-> i = 2     value -2 padi hai
-> ```
->
-> - Bina `abs` ke -2 - 1 = kaunsa index?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - -3, array ke bahar.
-> - Asli value 2 thi, minus to sirf nishaan hai: `abs(nums[i]) - 1`.
->
-> </details>
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har value ke index (value - 1) pe minus laga do, jo index plus bacha wahi gayab number.** Code hi template hai.
 
 ### ▸ FIND ALL NUMBERS DISAPPEARED IN AN ARRAY (LC-448)
 
@@ -1311,51 +886,6 @@ Input:  nums = [1,2,3]
 Output: []
 Kyun:   n = 3, 1, 2, 3 teeno maujood. kuch gayab nahi.
 ```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH** n = 8, har value 1 se 8
->
-> ```
-> index :  0  1  2  3  4  5  6  7
-> nums  :  4  3  2  7  8  2  3  1
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> [5, 6]. 5 aur 6 kahin nahi.
-> ```
->
-> **▸ CODE KI TARAH CHAL** (value ka ghar = index value - 1)
->
-> ```
-> i = 0   value 4    ghar index 3 -> nishaan: minus     nums: 4  3  2 -7  8  2  3  1
-> i = 1   value 3    ghar index 2 -> nishaan: minus     nums: 4  3 -2 -7  8  2  3  1
-> i = 2   padha -2   asli value kya? ghar kaunsa?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Index 2 pe -2 padha. Usse ghar kaise nikaaloge?
-> 2. i = 5 pe 2 phir aayega, ghar pe phir minus lagaya to nishaan bacha?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **array khud DS:** minus = "ye value aayi thi" ka nishaan, number mitta nahi.
-> - **`index = abs(nums[i]) - 1`:** value pehle hi minus ho chuki ho sakti.
-> - **`if (nums[index] > 0)`:** dohraaya number nishaan wapas plus na kare.
-> - ant me jo index plus bacha -> `i + 1` gayab (index 4, 5 -> 5, 6).
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `index = nums[i] - 1` (abs bina, value minus) · bina guard `nums[index] = -nums[index]` (duplicate pe wapas +ve)
->
-> </details>
 
 <details><summary>DRY RUN: [4,3,2,7,8,2,3,1] -> [5,6] (dry run ke baad khol)</summary>
 
@@ -1420,35 +950,7 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 #### ── AKELA SAWAAL (koi parivaar nahi): ENCODE / DECODE, har string ke aage "length#" ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage length likh do, phir decode me seedha utne character utha lo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe Hello World chala le, pata lag jaayega.
-> Khaas lines:
-> ```
-> Encode and Decode Strings (LC-271)
-> encode:
-> string encoded;
-> for (auto &it : strs) {                            ("Hello" -> "5#Hello")
->     encoded += to_string(it.size());
->     encoded += '#';
->     encoded += it;
-> }
-> return encoded;
->
-> decode:
-> vector<string> ans;
-> int i = 0;
-> while (i < s.size()) {
->     int len = 0;
->     while (s[i] != '#') {                          ('#' tak digit padho)
->         len = len * 10 + (s[i] - '0');             (length do digit ki bhi)
->         i++;
->     }
->     i++;                                           ('#' kooda)
->     string temp = s.substr(i, len);
->     ans.push_back(temp);
->     i += len;
-> }
-> return ans;
-> ```
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage length likh do, phir decode me seedha utne character utha lo.** Code hi template hai, bas `i` ka koodna is board pe dekh le.
 >
 > <details><summary><b>BOARD PE DRY RUN: decode "5#Hello5#World"</b> (i kahan se kahan koodta)</summary>
 >
@@ -1534,53 +1036,6 @@ Output: []
 Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 ```
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH** Ye list:
->
-> ```
-> ["Hello", "World"]
-> ```
->
-> **▸ AANKH SE DEKH** (length kya ban rahi)
->
-> ```
-> "Hello" ki 5, "World" ki bhi 5.
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> Har string ke aage uski length likh, phir #, phir string. "Hello" ke aage kya likha? "World" ke aage?
-> Poori encoded string copy pe likh, index ke saath.
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code. Nahi -> copy pe `5#Hello5#World` likh ke dekh:
-> 1. `i` index 0 pe khada hai, `5` padha. `#` tak pahuncha, phir `i` kahan khada hoga?
-> 2. Wahan se kitne character uthayega, aur uske baad `i` kahan koodega?
->
-> <details><summary>Dry run (Arpan, 13-Dec; copy ke baad khol)</summary>
->
-> ```
-> encode: "Hello" -> "5#Hello",  "World" -> "5#World"  =>  "5#Hello5#World"
->
-> index:  0 1 2 3 4 5 6 7 8 9 10 11 12 13
-> char :  5 # H e l l o 5 # W o  r  l  d
->
-> i=0: '5' -> len = 0*10 + 5 = 5;  i=1 pe '#' -> ruko, i++ -> i=2
->      substr(2, 5) = "Hello";  i = 2 + 5 = 7
-> i=7: '5' -> len = 5;  i=8 pe '#' -> i=9
->      substr(9, 5) = "World";  i = 9 + 5 = 14 = size -> khatam
->
-> do digit: "55#..."  '5' -> len 5,  '5' -> 5*10 + 5 = 55,  '#' -> ruko
-> andar '#': "a#b" -> "3#a#b"; '#' sirf length ke baad dhoondha, phir seedha 3 character utha liye
-> ```
->
-> </details>
-
 **CODE**
 ```cpp
 string encode(vector<string> &strs) {
@@ -1623,65 +1078,7 @@ vector<string> decode(string s) {
 #### ── AKELA SAWAAL (koi parivaar nahi): SERVER ERROR STREAK, har server ki apni lagaataar ginti ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: key = server, error pe ginti++, 3 hui to alert aur 0; success pe seedha 0 (lagaataar toota).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Server Error Streak
-> unordered_map<string, int> mp;                     (server -> abhi tak lagaataar error)
-> int count = 0;
-> for (auto &s : logs) {
->     stringstream ss(s);
->     string server, code, msg;
->     ss >> server >> code >> msg;                   (space pe todo)
->     if (msg == "error") {
->         mp[server]++;
->         if (mp[server] >= 3) {
->             count++;
->             mp[server] = 0;
->         }
->     }
->     else if (msg == "success")
->         mp[server] = 0;                            (-- nahi, lagaataar TOOTA)
-> }
-> return count;
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Server Error Streak):** success pe `mp[server]--` likha tha
->
-> **Raasta:** server a, `--` wali ginti:
->
-> ```
-> error       1
-> error       2
-> success     1     (-- kiya, 0 nahi)
-> error       2
-> error       3     alert baj gaya
-> error             (alert pehle hi baj chuka)
-> ```
->
-> - Alert baja tab, success ke baad lagaataar error kitne aaye the?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Sirf 2. Alert ek error pehle baj gaya.
-> - success pe seedha `mp[server] = 0`.
->
-> </details>
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Server Error Streak):** alert ke baad ginti chhod di, 0 nahi ki
->
-> **Raasta:** "x 500 error" 6 baar   (sahi jawab: 2). Ginti 1, 2, 3 pe alert. 0 nahi ki to agla error 4 banega.
->
-> - 4 >= 3 pe phir alert?
-> - Kul kitne alert?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Haan. 5 aur 6 pe bhi.
-> - 3, 4, 5, 6 pe, kul 4 (galat).
-> - Alert ke turant baad `mp[server] = 0`.
->
-> </details>
+> **Arpan bhai, ye AKELA hai, iski apni trick: key = server, error pe ginti++, 3 hui to alert aur 0; success pe seedha 0 (lagaataar toota).** Code hi template hai.
 
 ### ▸ SERVER ERROR STREAK  (03/11)
 
@@ -1731,58 +1128,6 @@ kul alert = 1
 
 </details>
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH**
->
-> ```
-> line 0:  s1 500 error
-> line 1:  s2 200 success
-> line 2:  s1 500 error
-> line 3:  s3 500 error
-> line 4:  s1 500 error
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 1 alert (s1 ke line 0, 2, 4; s2, s3 ne s1 ko nahi toda).
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> line 0   s1 error     s1: 1
-> line 1   s2 success   s2: 0        s1 ab bhi 1
-> line 2   s1 error     s1: 2
-> line 3   s3 error     s3: 1        s1 ab bhi 2
-> line 4   s1 error     s1: 3 -> alert, kul 1
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. "server" aur "uski lagaatar ginti" kis DS me?
-> 2. Alert ke baad s1 ki ginti kya? Aur s1 ka success aaye (ginti 2 pe) to ek ghataoge ya kuch aur?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **map {server -> lagaatar error}:** beech me doosre server aate, ek ginti nahi chalegi.
-> - **`ss >> server >> code >> msg`:** space pe 3 tukde.
-> - **alert ke baad `= 0`:** warna 6 error pe 2 ki jagah 4 alert.
-> - **success pe `= 0`, `--` nahi:** lagaatar toota, ghata nahi.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> success pe `mp[server]--` (lagaataar toota, ghata nahi) · alert ke baad ginti chhodi, `mp[server] = 0` nahi (4th error bhi alert)
->
-> </details>
-
-<br>
-
 > [!IMPORTANT]
 > **Pench, KISKA lagaataar:** beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)
 
@@ -1822,37 +1167,7 @@ int countAlerts(vector<string> &logs) {
 #### ── AKELA SAWAAL (koi parivaar nahi): CSV MARKS TOTAL, comma pe todo, naam ka jod ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: `getline` se comma pe todo, `stoi` se number, `map` (unordered nahi) khud alphabetical order deta.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> CSV Marks Total
-> map<string, int> mp;                               (sorted naam, unordered nahi)
-> for (auto &it : lines) {
->     stringstream ss(it);
->     string name, sub, marks;
->     getline(ss, name, ',');                        (>> sirf space pe rukta, comma pe nahi)
->     getline(ss, sub, ',');
->     getline(ss, marks, ',');
->     int t = stoi(marks);
->     mp[name] += t;
-> }
-> return mp;
-> ```
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(CSV Marks Total):** naam nikaalne ko `ss >> name` likha tha
->
-> **Raasta:** line "ravi,maths,40". `>>` space pe rukta hai.
->
-> - Is line me space kahan hai?
-> - To `name` me kya-kya aa gaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Space hai hi nahi.
-> - `name` me poori line "ravi,maths,40" aa gayi.
-> - Comma pe todne ko `getline(ss, name, ',')`.
->
-> </details>
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: `getline` se comma pe todo, `stoi` se number, `map` (unordered nahi) khud alphabetical order deta.** `>>` sirf space pe rukta, comma pe nahi. Code hi template hai.
 
 ### ▸ CSV MARKS TOTAL  (03/13)
 
@@ -1893,52 +1208,6 @@ upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), 
 - copy pe ["zoya,eng,20","amit,eng,30","zoya,sci,5"] chala: har line ke baad map likh, aur ant me naam kis order me aaye?
 
 </details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY PE LIKH**
->
-> ```
-> line 0:  ravi,maths,40
-> line 1:  priya,maths,55
-> line 2:  ravi,sci,35
-> line 3:  priya,sci,30
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> priya 85, ravi 75 (naam alphabetical order me).
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> line 0   tukde: ravi | maths | "40"     ravi: 40
-> line 1   tukde: priya | maths | "55"    priya: 55
-> line 2   tukde: ravi | sci | "35"       ravi: ?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Line comma pe kaise todoge? `ss >> name` kis pe rukta, aur "40" string ka kya karoge?
-> 2. ravi pehle aaya, par jawab me priya pehle chahiye. Ye order kaun lagayega?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **`getline(ss, name, ',')`:** comma tak padho. `>>` sirf space pe rukta.
-> - **`stoi(marks)`:** string -> number.
-> - **`map` (unordered nahi):** naam khud alphabetical order me. `mp[name] += t`.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `ss >> name` (space pe todta, comma pe nahi)
->
-> </details>
 
 **CODE**
 ```cpp
