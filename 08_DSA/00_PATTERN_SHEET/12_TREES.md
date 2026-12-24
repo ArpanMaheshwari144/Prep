@@ -8,7 +8,7 @@
 >
 > **Aasaan shabdon me:** har sawaal = recursion. BASE (null pe ruko), dono taraf NEECHE bhejo, upar COMBINE karo. Baaki sirf base aur combine badalte.
 >
-> **Yaad hai?** 14-Dec ki jaanch me Diameter pe `2 - 1 - 3` ke dabbe gin ke 3 bola tha, jawab 2 tha. Isliye neeche hara RUK.
+> **Diameter me lakeer gino, dabbe nahi:** `2 - 1 - 3` = 2 (neeche hara RUK).
 
 **Is file ke upar:** KAB · lakeer vs dabbe · recurse pehle ya baad · core 4 line · tasveer · faisle · debug
 
@@ -1035,7 +1035,7 @@ upar SAME TREE ka bhai.
 >
 > <details open><summary>$\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YE\ TUNE\ NIKAALA\ THA}}}$</summary>
 >
-> Tera nikala: "beech me se cut karo to dono taraf same hona chahiye", bas Same Tree ka cross (left ka left vs right ka right).
+> Beech me se cut karo to dono taraf same hona chahiye. Bas Same Tree ka cross (left ka left vs right ka right).
 >
 > </details>
 
@@ -1430,7 +1430,6 @@ upar DIAMETER ka bhai.
 > - **Diameter wale hi do kaam:** upar EK baah: `root->val + max(left, right)` (20 -> 35). Yaad rakho dono baah: `maxSum = max(maxSum, left + root->val + right)` (20 pe 42).
 > - **minus baah -> 0:** `max(0, ...)`, lene se jod ghatta.
 > - **`maxSum = INT_MIN`:** akela [-3] pe jawab -3 hona chahiye, 0 nahi.
-> - Arpan (30-Aug): "bahut easy, ye question kuch bhi nahi, LC hard bas ek tag hai."
 >
 > </details>
 >
@@ -1650,7 +1649,6 @@ upar MAX DEPTH ka bhai.
 > - **Max Depth + `-1`:** toota to `-1` lautao (asli height kabhi -1 nahi hoti). Warna `1 + max(left, right)`.
 > - **left / right `-1` aaya -> turant `-1` upar,** aage hisaab nahi.
 > - **har node pe `abs(left - right) > 1` check,** sirf root pe nahi: isi ped me root balanced dikhta hai.
-> - Arpan (25-Jul): "aisi trick turant dimaag me aani mushkil, isliye hum problem kar rahe. 20 din baad karunga to trick recall nahi hogi, isliye revision important."
 >
 > </details>
 >
@@ -1830,7 +1828,6 @@ Kyun:   preorder ka pehla 1 = root. Inorder me 2, 1 se pehle hai, to 2 = 1 ka LE
 > - **range:** left `(l, pivot - 1)`, right `(pivot + 1, r)`. Khaali sirf `l > r` pe; `l == r` = ek node.
 > - **`int &rootIndex`:** ek hi counter saari calls me (left hisse me badha, right ko wahi dikhe). Root uthate hi `++`.
 > - **map {inorder value -> index}:** root dhoondhna O(1).
-> - Arpan (1-Sep): "preorder se root, wo inorder me do, bas left root - 1 tak aur root + 1 se right, recursion. Bas ye tha isme, aur kuch nahi."
 >
 > </details>
 >

@@ -4,8 +4,6 @@
 > ## Arpan bhai, ye BIT hai. Yahan sab TRICK hai.
 >
 > **Aasaan shabdon me:** XOR: `a ^ a = 0` (jodi kat gayi), `a ^ 0 = a` (akela bacha). Counting bits: i by 2 ke paas jao.
->
-> **Yaad hai?** Aaj (14-Dec) Counting Bits MIK ki video se kiya, 10/10. Tune kaha: "ye trick based sawaal hai, wahan baith ke banaunga nahi."
 
 **Is file ke upar:** XOR ka niyam · milte-julte
 

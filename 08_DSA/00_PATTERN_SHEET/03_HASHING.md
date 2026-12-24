@@ -5,9 +5,6 @@
 >
 > **Pehle map me partner DEKHO, phir apna DAALO.**
 > Ulta kiya to number khud se hi jodi bana lega: Two Sum me `mp[nums[i]] = i` check ke BAAD.
->
-> **Yaad hai?** 13-Dec, longest subarray sum ke redo me `[1,-1,5,-2,3]`, k = 3 pe tune khud pakda tha ki `mp[0] = -1` kyun:
-> index 0 se 3 tak jod 3, tukda 4 lamba. `mp[0] = 0` rakha to 3 - 0 = 3 aata, sahi 4 hai.
 
 **Is file ke upar:** KAB · ek dhaancha (pehle dekho, phir daalo) · milte-julte
 
@@ -87,7 +84,7 @@ Kyun:   s :  p  a  p  e  r
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (Arpan, 6-Nov wala)
+> **▸ COPY + TEMPLATE**
 >
 > ```
 > s = "foo",  t = "bar"               jawab false     o ek baar a se juda, phir r se
@@ -121,7 +118,7 @@ Kyun:   s :  p  a  p  e  r
 > - t ka `a` pehle kis se juda tha?
 > - Ab kaun maang raha?
 >
-> <details><summary>Chala liya? Ab milao (Arpan, 18-Dec sheet revise)</summary>
+> <details><summary>Chala liya? Ab milao</summary>
 >
 > - s ke `a` se.
 > - Ab s ka `b` maang raha. t ka EK hi `a` do alag (a aur b) se jud gaya.
@@ -674,8 +671,6 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 > return count;
 > ```
 >
-> **(Arpan, 31-Aug)** "1 % 3 = 1 ... 3 - 1 = 2, kya map me 2 hai".
->
 > <details><summary>Baaki asli fisle (khol)</summary>
 >
 > - 13-Sep grill (K-diff pairs, [3,1,4,1,5], k = 2): "prefix + hashing" bola. Prefix sirf SUBARRAY ke liye; yahan JODI = 2 alag element, bas hashset me har num ke liye num + k dhoondho.
@@ -828,8 +823,6 @@ Kyun:   0, 1, 2 = chain 3. dohra 1 chain lambi nahi karta.
 >
 > return ans == INT_MIN ? 0 : ans;    khaali array pe 0
 > ```
->
-> **(Arpan, 11-Jun)** "if (num-1) set mei nahi to ye start".
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 

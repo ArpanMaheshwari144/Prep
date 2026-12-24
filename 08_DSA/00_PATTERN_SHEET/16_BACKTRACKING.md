@@ -5,7 +5,7 @@
 >
 > Yaad rakhni ek hi chaal: **CHOOSE -> EXPLORE -> UN-CHOOSE.** Copy pe ped bana, ek had tak; jahan samajh aaye wahin ruk, aur neeche mat jaa.
 >
-> **Yaad hai?** 30-Nov tune subsets ka trace khud chalaya: 2 nikla to us call ka i wapas 1, phir i++ -> [1,3]. Aur bola "aaj samjha recursion me log tree kyun bolte".
+> **Subsets:** 2 nikla to us call ka i wapas 1, phir i++ -> [1,3].
 
 **Is file ke upar:** KAB · TEMPLATE + 2 roop · for-loop me "chhodo" kahan gaya
 
@@ -60,7 +60,7 @@
 <br>
 
 > [!NOTE]
-> **FOR-LOOP me "CHHODO" kahan gaya? (Arpan, 13-Dec)** "for loop bhi to lo / chhodo hi hai. i aage badhega to pichhla apne aap skip ho jaata, alag se likhna nahi padta."
+> **FOR-LOOP me "CHHODO" kahan gaya?** For loop bhi lo / chhodo hi hai. i aage badhega to pichhla apne aap skip ho jaata, alag se likhna nahi padta.
 > ```
 >   [1, 2, 3], start = 0:
 >     i = 0  ->  1 liya                       temp: [1]  ... andar jaake aage
@@ -74,7 +74,7 @@
 <br>
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **`i = index` YA `i = 0`? AUR AGLI CALL ME `i + 1`, `i` YA `index + 1`? (22-Dec, motu bhai: "letter combination ke example se dimaag me baith gaya")**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **`i = index` YA `i = 0`? AUR AGLI CALL ME `i + 1`, `i` YA `index + 1`?**
 >
 > **Backtracking ka dil (23-Dec, motu bhai):** hamesha GHAR se shuru karo.
 >
@@ -156,7 +156,7 @@
 >
 > <details><summary>Teeno call ek saath: wapas aane pe index kya milta?</summary>
 >
-> **HAR CALL KA APNA `index`, APNA `i`** (Arpan: "int index likha hai, address se pass nahi ho raha, naya variable ban gaya")
+> **HAR CALL KA APNA `index`, APNA `i`** (`int index` address se pass nahi ho raha, isliye naya variable ban gaya)
 > ```
 > [1, 2, 3]
 > CALL 1   index = 0    i = 0,  1 liya        solve(1) bheja
@@ -167,7 +167,7 @@
 > wapas CALL 1 me       index abhi bhi 0      i = 0 se aage, i = 1      [2]
 >
 > index wahi purana mila, par loop 0 se dobara NAHI chalta: i jahan chhoda tha, uske aage se.
-> kyun (Arpan): pop_back hua = i = 0 wala EK CHAKKAR poora, isliye wahin se i++, ab i = 1.
+> kyun: pop_back hua = i = 0 wala EK CHAKKAR poora, isliye wahin se i++, ab i = 1.
 > int i = index sirf pehli baar chalta hai, loop shuru hote waqt.
 > ```
 >
@@ -297,7 +297,7 @@ Kyun:   3 number, har ek lo ya chhodo -> 2 x 2 x 2 = 8 subset.
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **har call me record kyun:** saare subsets chahiye, to har adhoora temp bhi khud ek jawab hai.
-> - **pop kyun:** kaagaz ek hi hai. Agla number usi jagah baithega jahan pichhla tha. Tere shabd: "pop back isliye ki recursion ne jitna tha sab kar liya."
+> - **pop kyun:** kaagaz ek hi hai. Agla number usi jagah baithega jahan pichhla tha. Pop tab, jab recursion us number ke saath jitna tha sab kar chuka.
 
 > [!CAUTION]
 > <details><summary><b>COPY PE: [1, 2, 3] ka ped, [1, 3] kab bana?</b> (template ke baad khol)</summary>
@@ -1340,7 +1340,7 @@ upar SUBSETS (for loop wala form) ka bhai.
 > wapas aate waqt      curr.pop_back()         curr = [a]
 > ```
 >
-> - **Jo number `solve( )` me gaya, wahi `index` bana, aur `i` bhi wahin se shuru** (Arpan). `solve(2)` -> 2, 2.
+> - **Jo number `solve( )` me gaya, wahi `index` bana, aur `i` bhi wahin se shuru.** `solve(2)` -> 2, 2.
 > - `solve(...)` ke theek baad wali line `pop_back()` hai, use mat bhool.
 > - **Jis call ne daala, wahi nikaalti hai.**
 > - Har call ka apna `index` aur apna `i`. Wapas aaye to dono wahin mile jahan chhode the.

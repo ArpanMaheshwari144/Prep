@@ -5,7 +5,7 @@
 >
 > **Aasaan shabdon me:** array ko aadha-aadha TODTE jao jab tak ek-ek number na bache (ek number apne aap sorted). Phir do sorted hisson ko JODTE jao (merge), chhota pehle.
 >
-> **Yaad hai?** 19-Dec, GFG se padha aur pehli baar me 10/10. Tune khud kaha: "merge sorted array (LC-88) se bahut similarity hai, isliye aasaan laga." Jodne wala hissa wahi hai.
+> **Jod:** do hisse jodne wala kaam MERGE SORTED ARRAY (LC-88) wala hi hai.
 
 **Is file ke upar:** kab (merge sort ki tasveer uske template me)
 

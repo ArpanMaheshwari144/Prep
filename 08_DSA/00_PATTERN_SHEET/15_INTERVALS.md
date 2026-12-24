@@ -7,7 +7,7 @@
 >
 > **Aasaan shabdon me:** sort ke baad har ek ko sirf PICHHLE wale se milao.
 >
-> **Yaad hai?** 31-Jul Meeting Rooms me `[1,5] [5,10]`: 5 pe khatam, 5 pe shuru, takraav hai ya nahi? Wahi `<` ya `<=` ka jaal.
+> **`<` ya `<=` ka jaal:** `[1,5] [5,10]`, 5 pe khatam, 5 pe shuru. Takraav hai ya nahi? Sawaal se tay karo.
 
 **Is file ke upar:** KAB · sawaal ka verb tool chunta · yahan nahi milegi
 
@@ -594,7 +594,7 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 >
 > - 19-Dec grill (shaadi ke hall, `[1,4] [2,5] [7,9] [3,6]` -> 3): pehle khud "line sweep, max overlap" bola, phir kaat ke greedy (sort + count++) pe gaya. Teesri baar yahi mix (6-Sep, 11-Dec, 19-Dec). Hall A / B / C ki tasveer dekhte hi pakda: "3 se 4 ke beech teeno ek saath = 3 hall". Pehli soch sahi thi, kaato mat; copy pe hall ki tasveer bana.
 >
-> **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
+> **Dono ulte bhai, kabhi ek jaise lagte:** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
 >
 > </details>
 
@@ -825,7 +825,7 @@ upar CAR POOLING ka bhai (wahan khatam PE hi ghataya tha).
 >
 > **`end` ya `end + 1`?** Meeting / Car: 5 pe khatam = 5 pe jagah khaali, isliye `end`. Flight: 5 tak booking = flight 5 bhi bhari, isliye `end + 1`.
 >
-> **line sweep se rishta (Arpan, 19-Sep):** "same line sweep hai, bas wahan map tha yahan array, wahan end tha yahan end + 1".
+> **line sweep se rishta:** same line sweep, bas wahan map tha yahan array, wahan end tha yahan end + 1.
 
 > [!IMPORTANT]
 > **KAB:** har RANGE pe kuch ADD karo, 20,000 range. seedha = O(range x length), chahiye O(n + ranges)

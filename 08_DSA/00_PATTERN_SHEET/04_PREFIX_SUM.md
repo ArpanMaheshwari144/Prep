@@ -7,7 +7,7 @@
 >
 > **Aasaan shabdon me:** chalta jod pehle se rakh lo, phir kisi bhi tukde ka jod ek ghatao se: `sum[j] - sum[i - 1]`.
 >
-> **Yaad hai?** 14-Dec, Product Except Self ka redo: left wala guna aur right wala guna, wahi prefix ka hi roop hai.
+> **Guna bhi prefix hai:** Product Except Self me left wala guna aur right wala guna, wahi roop.
 
 **Is file ke upar:** KAB · milte-julte (map me pehle 0 = SUBARRAY SUM K, LC-560 ke dabbe me)
 
@@ -398,8 +398,6 @@ Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
 >
 > return count;
 > ```
->
-> **(Arpan, 9-Jun)** "3 - (3 - k) = k, bas yahi dhoondhna hai".
 
 > [!CAUTION]
 > **`mp[0] = 1` kyun:** `[1, 1, 1]`, k = 2: index 1 pe sum 2, sum - k = 0. Map me 0 na ho to shuru wala `[1, 1]` chhoot jaata, 1 aata (sahi 2).

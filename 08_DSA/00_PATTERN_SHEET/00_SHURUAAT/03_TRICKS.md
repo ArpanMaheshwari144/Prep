@@ -25,7 +25,7 @@ sawaal me "chhote" -> baayein -> index seedha     "bade" -> daayein -> n - index
 
 > **Galti:** "10 se bade ya barabar" pe upper_bound lagaya, jawab theek aaya kyunki list me 10 tha hi nahi -> **Sahi:** table dekh ke bound chuno; "barabar" kis taraf hai wahi tay karta. **Kyun:** list me 10 hota to upper_bound use chhod deta, ginti ek kam aati.
 > **Galti:** "5 se chhote ya barabar" me upper_bound = 4 sahi nikaala, phir usme se n ghataya -> **Sahi:** "chhote" = baayein = index seedha. **Kyun:** n - index sirf daayein (bade) ke liye.
-> **Galti (10-Dec test):** "barabar aaye to hamesha lower_bound" bola -> **Sahi:** [1,3,5,5,5,8,10] pe "5 se CHHOTE YA BARABAR" = 5, lower_bound(5) = 2 deta (galat), upper_bound(5) = 5. **Kyun:** "barabar" kis TARAF hai (chhote ke saath ya bade ke saath) wahi bound tay karta; shak ho to copy pe ungli chala ke dekh (Arpan: "table ratt ke nahi, hamesha dry run").
+> **Galti (10-Dec test):** "barabar aaye to hamesha lower_bound" bola -> **Sahi:** [1,3,5,5,5,8,10] pe "5 se CHHOTE YA BARABAR" = 5, lower_bound(5) = 2 deta (galat), upper_bound(5) = 5. **Kyun:** "barabar" kis TARAF hai (chhote ke saath ya bade ke saath) wahi bound tay karta; shak ho to copy pe ungli chala ke dekh.
 
 > [!NOTE]
 > **COPY PE CHALAO** (7-Dec ki 3 list; sheet band, har ek pe ungli rakh ke)
@@ -98,7 +98,7 @@ Misaal: MAXIMUM TEAM SIZE -> poora block [07_BINARY_SEARCH](../07_BINARY_SEARCH.
 
 ## ★ TRICK 3: GHADI KA HISAAB — "HH:MM" ko MINUTE banao, `+1440 % 1440` (14-Dec, 03 HASHING se yahan aaya)
 
-> Arpan (14-Dec): "ye hashing me pada galat lagta, isme hashing kya hai; ye ek tarah ki TRICK hai." Map nahi, streak nahi, sirf ghadi ka hisaab. Caesar wala `+26 % 26` hi, bas ghadi 1440 minute ki.
+> Map nahi, streak nahi, sirf ghadi ka hisaab. Caesar wala `+26 % 26` hi, bas ghadi 1440 minute ki.
 
 ### ▸ SHIFT MINUTES  (03/14, HH:MM)
 
@@ -194,7 +194,7 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
 >
 > - **`getline(ss, HH, ':')`**, phir `stoi(HH) * 60 + stoi(MM)`.
 > - **`(mins2 - mins1 + 1440) % 1440`:** minus pe ek din jodo, `%` seedhe case ka extra din hatata.
-> - **(Arpan, 6-Nov)** "-12 + 12 ... mod" Caesar wala hi. Ghadi 24 ghante ki, isliye 1440.
+> - Caesar wala mod hi. Ghadi 24 ghante ki, isliye 1440.
 >
 > </details>
 

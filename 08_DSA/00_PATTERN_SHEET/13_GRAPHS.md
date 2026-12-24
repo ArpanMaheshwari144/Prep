@@ -3,9 +3,9 @@
 > [!CAUTION]
 > ## Arpan bhai, ye GRAPHS hai.
 >
-> Tera hi kehna (13-Dec): graph me sab BFS hi hai. Components, bipartite, rotting, flights, Dijkstra, sab uske roop. DSU apni alag cheez.
+> Graph me sab BFS hi hai. Components, bipartite, rotting, flights, Dijkstra, sab uske roop. DSU apni alag cheez.
 >
-> **Yaad hai?** Lenskart (11-Oct) aur Neuron7 (29-Nov), dono OA me topo sort aaya, aur dono baar tune turant pehchana.
+> **OA me aaya:** topo sort, do baar (Lenskart, Neuron7).
 
 <br>
 
@@ -1765,7 +1765,7 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 <br>
 
 > [!IMPORTANT]
-> **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
+> **★ VISITED trick:** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
 
 <details><summary>EXAMPLE (hit -> cog, level-wise) (dry run ke baad khol)</summary>
 
@@ -2660,7 +2660,6 @@ upar DIJKSTRA ka bhai.
 >                 it.first = stops,   it.second.first = node,   it.second.second = distance
 > ```
 >
-> - Arpan (29-Nov): "stops +1 me hi aata, priority queue ka koi matlab nahi, hum distance nahi rakh rahe. Distance pe chalo to priority queue usko rakhne se mana kar deta."
 >
 > Copy pe likh (Cheapest Flights, LC-787): 0 -> 1 (100), 1 -> 2 (100), 0 -> 2 (500), k = 1, sahi 200.
 >
@@ -2965,7 +2964,7 @@ upar DIJKSTRA ka bhai.
 > C++ ka SYNTAX:  vector<vector<pair<int, int>>> adj(n);
 > ```
 >
-> - Arpan (16-Dec): "Prim alag algorithm nahi, Dijkstra hi hai. dist ki jagah sirf wt, relax nahi, vis + sum. Dijkstra me poora raasta maanga tha, isliye dist; yahan nahi maanga."
+> - Prim alag algorithm nahi, Dijkstra hi hai: dist ki jagah sirf wt, relax nahi, vis + sum. Dijkstra me poora raasta maanga tha, isliye dist; yahan nahi maanga.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**

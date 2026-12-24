@@ -7,7 +7,7 @@
 >
 > **Aasaan shabdon me:** do roop: brackets me "khola to push, band kiya to pop karke milao". Ya MONOTONIC: har element ka agla / pichhla bada ya chhota.
 >
-> **Yaad hai?** 7-Dec tune kaha tha: next greater me lagta tha element aage nikal gaya, jawab kab milega. Par index stack me daalo, jawab baad me apne aap mil jaata hai. Dry run pe bharosa.
+> **Element aage nikal gaya, jawab kab milega?** Index stack me daalo, jawab baad me apne aap mil jaata hai.
 
 **Is file ke upar:** KAB · disha (loop kidhar se) · value ya index · ek dhaancha
 
@@ -35,8 +35,7 @@
 >
 > $\color{lime}{\textbf{PREV}}$  (smaller / greater)  ->  $\color{lime}{\textbf{loop n-1 se 0}}$
 >
-> Arpan (9-Nov raat): "previous ko yaad karne ki zaroorat hi nahi. PREVIOUS = peeche se chalna, to loop ulta (n-1 se 0).
-> NEXT = aage ka, to 0 se. Bas ye yaad rakho."
+> PREVIOUS = peeche se chalna, to loop ulta. NEXT = aage ka, to 0 se.
 
 <br>
 
@@ -65,7 +64,7 @@
 | barabar pe bhi ruko | | **PSEE / NSEE** (Smaller **or Equal**) |
 | Greater wale | **NGL / NGR** | **PGE / NGE** |
 
-Arpan (17-Dec): "NSL = mera PS, NSR = mera NS, jo maine pehle hi nikaal rakhe."
+NSL = PS, NSR = NS.
 
 <br>
 
@@ -184,7 +183,6 @@ Kyun:   ghat-ta hua array: har number ke aage sab chhote, kisi ka bada nahi.
 >
 > - **"2 to 5 se chhota, use daalo hi kyun?"** (8-Apr, tera sawaal): 2 ka jawab bhi aage 10 milta hai, stack me hoga tabhi milega. Har number push.
 > - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): [2,1,2,4,3] pe index aage bhaagta, jinka jawab abhi nahi mila (pehle 2, phir 1) unhe kahin RAKHNA padega. i = 2 pe 2 aaya to sabse pehle 1 ka jawab mila = jo ABHI daala wahi pehle chahiye = stack. (Pattern pehle se dimaag me tha isliye seedha stack pe kooda; kabhi kiya hi na ho to array / deque pe bhatakte.)
-> - **Arpan (8-Apr, pehla solve, isi [4,5,2,10,8] pe):** "dry run karke pata chala ki `if` ki jagah `while` laga, aur stack me index daalo, `ans[st ka index] = nums[i]`."
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -320,11 +318,11 @@ upar NEXT GREATER ka bhai.
 >     st.push(i);
 > ```
 >
-> - **Arpan (19-Jun):** "for loop chala, bada element aaye to chhota pop kar do, koi chhota element nahi rakhna." · "73 ke liye 73 warmer nahi, bada hi milna hai."
+> - 73 ke liye 73 garam nahi, usse BADA hi milna chahiye.
 >
 > Yaad aaya? Daily Temperatures me stack me temperature (value) ki jagah INDEX kyun? (`[73, 74, 75, 71, 69, 72, 76, 73]` pe soch)
 >
-> <details><summary>Soch liya? Ab milao (Arpan, 18-Dec sheet revise)</summary>
+> <details><summary>Soch liya? Ab milao</summary>
 >
 > Jawab me DISTANCE nikaalna hai: kitne din baad garmi badhi. Distance `i - tp` sirf index se nikalta, value se nahi.
 >
@@ -485,7 +483,7 @@ upar NEXT GREATER ka bhai.
 >
 > </details>
 >
-> - **Arpan (15-Jul):** "circular hai, mujhe bus mod samajh aa raha, mod se circular kar sakte hai?" · sheet dekh ke: "loop 2 baar hai, i % mod hai, bus khatam."
+> - Circular = loop 2 baar, index `i % n`. Bas.
 
 <details><summary>Gol array + dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -1473,7 +1471,7 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 <br>
 
 > [!IMPORTANT]
-> **PEHCHAAN:** "HAR subarray ka min / max ka SUM" -> brute n^2 subarray. Ulta socho: har element kitne subarray ka min hai = `(i - PS) * (NS - i)`. Arpan (17-Dec): "ye to NS aur PS ka hi nikla, histogram wala". Duplicate pe ek hi taraf `>=`.
+> **PEHCHAAN:** "HAR subarray ka min / max ka SUM" -> brute n^2 subarray. Ulta socho: har element kitne subarray ka min hai = `(i - PS) * (NS - i)`. Yaani histogram wala NS aur PS hi. Duplicate pe ek hi taraf `>=`.
 
 > [!CAUTION]
 > <details><summary><b>JAAL: [2, 2]</b> (17-Dec, copy pe khud pakda: "ek subarray do khaaton me") (template ke baad khol)</summary>
@@ -2126,7 +2124,7 @@ upar VALID PARENTHESES ka bhai.
 > - **do ginti, stack nahi:** `close_needed` (khule `(`), `open_needed` (akele `)`).
 > - **`)` aaya:** khula hai to `close_needed--`, nahi to `open_needed++`.
 > - **jawab:** `open_needed + close_needed`.
-> - **Arpan (13-Jul):** "stack to lenge na isme? ... tune stack me dala isliye main stack se kar raha, warna counter wala bahut easy hai."
+> - Stack zaroori nahi, do counter se hi ho jaata.
 >
 > </details>
 >
@@ -2254,7 +2252,6 @@ Kyun:   stack [2,0,3,0] -> chhota 0.
 > - **pair `{val, yahan tak ka min}`:** pop pe neeche wale ka min apne aap sahi.
 > - **push:** `int minVal = st.empty() ? val : min(st.top().second, val);`
 > - **getMin:** `st.top().second`, koi loop nahi.
-> - **Arpan (8-Apr, isi 5, 3, 7 pe copy pe):** "5, 3 ab 7 aaya to 3 chahiye usko rahe, 7 koi nahi."
 >
 > </details>
 >
@@ -2549,8 +2546,6 @@ Kyun:   3 - 4 = -1. Pehla number 3 hai, doosra 4 (ulta nahi: 4 - 3 nahi).
 > return st.top();
 > ```
 >
-> - **Arpan (19-Jun):** "token aaya to hum b aur a nikalenge aur usko evaluate karenge, aur koi string aayi to integer me convert karke stack me daalenge."
-> - **Arpan (26-Nov):** "ye copy pen se nikla, 13 aur 5 wala case galat banta, wo ho jaata. Easy hai."
 >
 > $\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YAHAN\ TU\ NAHI\ FISLA}}}$
 >
@@ -2895,8 +2890,8 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 >
 > </details>
 >
-> - **Khaali ya top pe minus:** minus push (Arpan: "warna `-2 -1 1 2` fail").
-> - **`else if` hi kyun, seedha `else` nahi:** `5 10 -5` me top 10 bada bacha, `-5` push hua to stack me minus aa jaata (Arpan: "warna `5 10 -5` fail").
+> - **Khaali ya top pe minus:** minus push (warna `-2 -1 1 2` fail).
+> - **`else if` hi kyun, seedha `else` nahi:** `5 10 -5` me top 10 bada bacha, `-5` push hua to stack me minus aa jaata (warna `5 10 -5` fail).
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -2907,7 +2902,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 <br>
 
 > [!IMPORTANT]
-> **PEHCHAAN:** "line me chalte, peeche wale se takraate" -> naya aaya hamesha AAKHRI bache se bhidta = stack ki chaal. Arpan (17-Dec): "`stack` class zaroori nahi, vector / deque bhi chalega, bas peeche wala; else if wali shart bhool bhi jao to copy pe example fail hote hi aa jaati."
+> **PEHCHAAN:** "line me chalte, peeche wale se takraate" -> naya aaya hamesha AAKHRI bache se bhidta = stack ki chaal. `stack` class zaroori nahi, vector / deque bhi chalega.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -3091,7 +3086,7 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 >
 > </details>
 >
-> - **Nikaala:** top se `0020` aaya = ULTA. Peeche ke `0` hatao -> `002`, reverse -> `200` (Arpan: "10200 pe stack me 0200, nikla 0020, bas samjho").
+> - **Nikaala:** top se `0020` aaya = ULTA. Peeche ke `0` hatao -> `002`, reverse -> `200`.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**

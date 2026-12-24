@@ -7,7 +7,7 @@
 >
 > **Aasaan shabdon me:** asli sawaal har baar ek: **is sawaal me MIN-heap ya MAX-heap?**
 >
-> **Yaad hai?** 14-Dec ko tune kaha: heap ke zyaadatar sawaal trick wale hain, ekdum pata lagna chahiye ki yahan max lagega ya min.
+> Heap ke zyaadatar sawaal trick wale hain. Sabse pehle tay karo: yahan max lagega ya min.
 
 **Is file ke upar:** KAB · kaunsa heap (RUK) · C++ syntax · comparator "b ko dekho" · do shart wala comparator · top-k edge · yahan nahi milengi
 
@@ -53,7 +53,7 @@
 ### COMPARATOR — "B KO DEKHO"
 
 > [!IMPORTANT]
-> **★★ COMPARATOR — "B KO DEKHO" (Arpan ka apna rule, ratta nahi):**
+> **★★ COMPARATOR — "B KO DEKHO":**
 > comparator me sirf ye dekho ki  b  kis taraf pada hai:
 >
 > `return a < b;`      ->  b BADA wala hai     ->  MAX-heap
@@ -156,7 +156,7 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 >
 > **★ EDGE (top K):** MIN-heap of size k (sab max-heap me daal ke k pop = O(n log n), haar gaye).
 >
-> **Arpan ke shabd (14-Dec):** dono se jawab aata hai, bas pata ho kab rokna; chhote number pe dono barabar. Bade data pe farak: 10 lakh me se top 10 -> min-heap K pe roka = heap me kabhi 10 se zyada nahi (jagah K, har kaam log K); max-heap me sab daala = jagah n. Heap SORTED nahi hota: heapify ka niyam bas parent apne bachchon se bada (max) / chhota (min).
+> Dono se jawab aata hai, bas pata ho kab rokna; chhote number pe dono barabar. Bade data pe farak: 10 lakh me se top 10 -> min-heap K pe roka = heap me kabhi 10 se zyada nahi (jagah K, har kaam log K); max-heap me sab daala = jagah n. Heap SORTED nahi hota: heapify ka niyam bas parent apne bachchon se bada (max) / chhota (min).
 >
 > **★ EDGE (comparator):** B KO DEKHO -> a < b = b bada = MAX-heap · a > b = b chhota = MIN-heap (upar poora).
 >
@@ -738,7 +738,7 @@ Kyun:   2 aur 1->3 ko milao: 1 (doosri se), 2 (pehli se), 3 (doosri se).
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> (17-Sep grill) "linked list" sunte hi LL ke khaane me dhoondha, nahi mila to maan liya "ki hi nahi". Arpan: "LL ka section dekha, nahi mila, maan liya nahi hua, lekin wo heap me tha".
+> (17-Sep grill) "linked list" sunte hi LL ke khaane me dhoondha, nahi mila to maan liya "ki hi nahi". Wo HEAP me tha.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

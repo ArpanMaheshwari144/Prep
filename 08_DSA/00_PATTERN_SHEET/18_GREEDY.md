@@ -5,7 +5,7 @@
 >
 > **Aasaan shabdon me:** abhi ka best chuno, aksar pehle SORT, phir ek baar me. Par greedy ka koi ek dhaancha nahi, isliye har sawaal ki trick alag yaad.
 >
-> **Yaad hai?** 3-Dec tune kaha tha: "18 pattern myth hai, greedy me task scheduler aur partition labels kahin se jude nahi."
+> Task Scheduler aur Partition Labels kahin se jude nahi, dono ki apni trick.
 
 **Is file ke upar:** naksha (har sawaal ki ek-line trick) · KAB · greedy kab chalta (warna DP)
 
@@ -151,7 +151,7 @@ Kyun:   bhookh 7 ko cookie 7, bhookh 8 ko cookie 8.
 >
 > <details><summary>Copy pe likh liya? Ab milao</summary>
 >
-> - **dono sort**, phir do pointer ek pass (Arpan, 17-Aug: "dono ko sort and then linear pass").
+> - **dono sort**, phir do pointer ek pass.
 > - **`s[j] >= g[i]`** -> khush, dono aage, count++.
 > - warna **sirf `j++`**: cookie chhoti, bachcha badi cookie ka wait kare.
 >
@@ -323,9 +323,8 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
 > return maxReach >= nums.size() - 1;
 > ```
 >
-> <details><summary>Arpan ki samajh (dry run ke baad khol)</summary>
+> <details><summary><b>FARTHEST YAAD NA AAYE TO: BRUTE SE SEEDHI</b> (dry run ke baad khol)</summary>
 >
-> **FARTHEST YAAD NA AAYE TO: BRUTE SE SEEDHI** (Arpan, 7-Dec raat)
 > - sawaal haan / na maang raha: ya to pahunch sakte ho ya nahi.
 > - 2 se main index 1 pe ya index 2 pe kood sakta hoon. choice hai mere paas, to ye recursion hai, ped ban raha.
 > - index 0 se chalaunga. index nums.size() tak pahunch gaya to return true, warna recursion call karta jaaunga (kood = index + nums[index]).
@@ -502,7 +501,7 @@ upar JUMP GAME ka bhai.
 > return jumps;
 > ```
 >
-> Arpan (3-Dec): "L aage jaayega r+1 se, aur R jaayega farthest tak, wo range ho gayi."
+> L aage jaayega r + 1 se, aur R jaayega farthest tak: wahi agli range.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -721,13 +720,11 @@ Kyun:   dono sirf 2 pe chhoote hain, overlap nahi. kuch hatana nahi.
 > return count;
 > ```
 >
-> <details><summary>Tere shabd aur grill wali baat (khol)</summary>
+> <details><summary>MEETING ROOMS II aur INSERT INTERVAL se farak (khol)</summary>
 >
-> Arpan (18-Aug): "1,3 hata dunga, 1,2 rakhunga, 1,3 hi overlap kar raha" · "jo jaldi khatam hoga wo 1,2 wala, rakhenge".
+> **Dono ulte bhai, kabhi ek jaise lagte:** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
 >
-> **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
->
-> Tere shabd (13-Dec): "non-overlapping me har baar dimaag wahin insert interval pe jaata, ye to hamesha ki baat hai." Isliye yahan rukna: insert = ek naya JODO, ye = kitne HATAO.
+> Dimaag Insert Interval pe jaaye to ruk: insert = ek naya JODO, ye = kitne HATAO.
 >
 > </details>
 
@@ -882,7 +879,6 @@ Kyun:   index 4 se: tank 4-1 = 3, phir +5-4 = 4, +1-4 = 1, +2-1 = 2, +3-5 = 0.
 > return kyeNegativeHua < 0 ? -1 : index;            kul petrol kam pada to -1.   kul -2 -2 -2 +3 +3 = 0, minus nahi, 3
 > ```
 >
-> - Arpan (18-Aug): "gaadi me kitna gas, positive sahi, negative ho gaya to i+1 se start" · "gas[i] - cost[i], question khud bol raha".
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -1179,7 +1175,7 @@ Kyun:   a index 0 aur 2 pe, to "aba" saath rehna hi chahiye. c sirf index 3 pe.
 
 <details open><summary>Jod dekh</summary>
 
-upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door ja sakte, wahi chaal").
+upar JUMP GAME II ka bhai: is range me kitna door ja sakte, wahi chaal.
 - Jump Game II me ek pahunch (end) rakhi aur chalte-chalte use aage kheencha. Yahan end kis cheez se khinchega?
 - wahan end pe pahunche to ek chhalaang gini. Yahan end pe pahunche to kya gina / kaata? copy pe "ababcc" chala.
 
@@ -1215,7 +1211,6 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 > return ans;
 > ```
 >
-> - Arpan (27-Nov, "ababcc" pe): "maine waise hi seekha sab chhote wale pe".
 >
 > <details><summary><b>JAAL: <code>j &lt;= end</code> likha to?</b> (template ke baad khol)</summary>
 >

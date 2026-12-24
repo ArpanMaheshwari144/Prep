@@ -9,11 +9,11 @@
 >
 > **BROAD IDEA:** pointer manipulation. 3 broad-trick: FAST/SLOW · REVERSE (3-pointer) · DUMMY node.
 >
-> **Yaad hai?**
-> - **Reverse k-group:** copy pe ek-ek node ghuma ke 3rd, 2nd, 1st kiya tha, tab bana tha. Aur wahin tune khud pakda tha: pehle soch, `curr` ko rokna kahan hai.
-> - **Reorder list:** `size / 2` aur stack ka top node, dono tune copy pe hi nikaale the.
-> - **Copy random pointer:** "random / deep copy" sunte hi dimaag bola MAP. Phir copy pe purane aur naye dabbe ki jodi bana ke dekha.
-> - **Swap pairs:** dekhte hi yaad aaya. first, second pakdo, phir reverse wala loop.
+> **Kis sawaal me kya:**
+> - **Reverse k-group:** pehle soch, `curr` ko rokna kahan hai.
+> - **Reorder list:** saare node stack me, `size / 2` baar top uthao.
+> - **Copy random pointer:** "random / deep copy" = MAP (purana dabba -> naya dabba).
+> - **Swap pairs:** first, second pakdo, phir reverse wala loop.
 >
 > Bina copy ke ye sawaal sirf ratta hain. Copy pe chalaya to code apne aap aata hai.
 
@@ -67,7 +67,7 @@
 >
 > **While me kya likhun? Ek sawaal: aakhri node ka bhi kaam hai, ya sirf uske NEXT ko dekhna?**
 >
-> **★ PEHLE SOCHO:** $\color{orange}{\textbf{curr ko ROKNA KAHAN hai?}}$ (Arpan, k-group REDO_2)
+> **★ PEHLE SOCHO:** $\color{orange}{\textbf{curr ko ROKNA KAHAN hai?}}$
 > - **Rokna hi nahi, bas ginna / har node chhoona** -> `while (curr != NULL)`, aage badhte jao. Yahan `curr->next` pe roka
 >   to aakhri node (1->2->3->4->5 me 5) gina hi nahi jaayega. k-group me pehle k node ginte waqt yahi.
 > - **Bilkul AAKHRI node PE rukna hai** (tail pakad ke aage jodna) -> `while (curr->next != NULL)`, curr aakhri node pe khada milega.

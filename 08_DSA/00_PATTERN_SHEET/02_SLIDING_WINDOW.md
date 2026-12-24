@@ -6,8 +6,6 @@
 > **ONE SKELETON:** sirf 2 cheez badalti: (1) inner IF (fixed, ek remove) ya WHILE (variable, jab tak invalid) (2) "WINDOW BAD" kya + kya track. baaki dhaancha har baar SAME.
 >
 > **Aasaan shabdon me:** ek hi dhaancha: j aage badhao (andar lo), window kharab hui to i aage (bahar nikaalo), phir ans. Badalti sirf do cheez: IF ya WHILE, aur "kharab" kya hai.
->
-> **Yaad hai?** 5-Dec tune khud kaha tha: "jo bole brute se min window ka code nikla, wo jhooth." Minus-plus, while, exit, ye sab pattern se aate hain, isliye dhaancha yaad rakh.
 
 **Is file ke upar:** KAB · IF ya WHILE (RUK) · ek dhaancha · kab NAHI
 
@@ -51,7 +49,7 @@
 > | LAMBA WALE (saaton) · Subarray Product Less Than K | **WHILE** (kharab hai tab tak nikaalo) | while ke BAAD |
 > | Minimum Size Subarray Sum · Minimum Window Substring | **WHILE** (theek hai tab tak nikaalo) | while ke ANDAR |
 >
-> **`ans` kahan, kyun (Arpan, 18-Dec sheet revise):**
+> **`ans` kahan, kyun:**
 > - **Lamba wale (Fruit Into Baskets):** `while` tab tak chalta jab tak window KHARAB (`mp.size() > 2`). Bahar aate hi window apne aap sahi, kuch karna nahi -> `ans` while ke BAAD.
 > - **Chhota wale (Minimum Window Substring):** `while` tab tak chalta jab tak window SAHI. Aur chhoti mil sakti, har chhoti sahi window jawab ho sakti -> `ans` while ke ANDAR.
 
@@ -361,8 +359,6 @@ upar NO-REPEAT ka bhai.
 >
 > return maxLen;
 > ```
->
-> - (Arpan, 18-Jun): "`j - i + 1 - maxFreq` check, saaf dikh raha, kitna badiya hai. Achha question, yaad rahega."
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -1069,7 +1065,7 @@ int equalSubstring(string s, string t, int maxCost) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: CHHOTI GINTI (SUM / GUNA)  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Minimum Size Subarray Sum (LC-209) -> Subarray Product Less Than K (LC-713).** Dono me map nahi, bas ek chalti ginti (sum / guna) aur `while`. Tere shabd (14-Dec): "MCM / Burst jaisa: ek me sum aur min, doosre me guna aur count."
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Minimum Size Subarray Sum (LC-209) -> Subarray Product Less Than K (LC-713).** Dono me map nahi, bas ek chalti ginti (sum / guna) aur `while`. Ek me sum aur min, doosre me guna aur count.
 >
 > **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
@@ -1130,8 +1126,6 @@ Kyun:   poore array ka sum bhi 8 hai, 11 tak nahi pahunchta. koi subarray nahi =
 > LAMBI wali:   while (kharab)  chhoti karo,  jawab while ke BAAD
 > CHHOTI wali:  while (theek)   chhoti karo,  jawab while ke ANDAR
 > ```
->
-> - (Arpan, 10-Jun, apna `[2,2,4,3]`): "jod target se bada, 2 hata, abhi bhi bada, phir chhota karo, `[4,3]` bacha. Isse pata chala while lagna hai: chhoti se chhoti window chahiye."
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -1697,8 +1691,6 @@ upar MAX SUM OF K ka bhai.
 >
 > return Total - minSum;
 > ```
->
-> - (Arpan, 24-Aug): "mast question, L-k pakda. Main baar-baar L-2k kar raha tha, hahaha. Ab DSA se wo dar khatam, ab pyaar."
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**

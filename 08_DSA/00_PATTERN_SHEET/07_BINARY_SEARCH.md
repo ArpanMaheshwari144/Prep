@@ -42,7 +42,7 @@
 > | TARGET-REJECT (basic / rotated search: mid != target pakka) | `high = mid-1` | `while (low <= high)` |
 > | KHUD-ANSWER (find-peak / find-min-rotated, koi target nahi) | `high = mid` | `while (low < high)` |
 >
-> **Arpan ke shabd (14-Dec):** `high = mid` tab, jab **mid KHUD bhi answer (candidate) ho sakta** hai. Tab `high = mid - 1` nahi kar sakte, warna answer hi chhoot jaayega. Mid answer ho hi nahi sakta (pakka `!= target`) to `high = mid - 1`, koi dikkat nahi.
+> `high = mid` tab, jab **mid KHUD bhi answer (candidate) ho sakta** hai. Tab `high = mid - 1` nahi kar sakte, warna answer hi chhoot jaayega. Mid answer ho hi nahi sakta (pakka `!= target`) to `high = mid - 1`, koi dikkat nahi.
 
 <br>
 
@@ -80,7 +80,7 @@
 >
 > Ratna nahi: chhota example (low = high) leke ek round chala, dikh jaayega. Copy pe: yahi [5] `while (low < high)` se chala, loop me ghusta bhi hai?
 >
-> **Disha bhi sawaal khud bolta hai (motu bhai, 19-Dec guldaste ke baad, "ye trick hai, dry run nahi"):** "kam se kam" maanga -> HAAN pe left (`high = mid - 1`). "zyada se zyada" maanga -> HAAN pe right (`low = mid + 1`).
+> **Disha bhi sawaal khud bolta hai:** "kam se kam" maanga -> HAAN pe left (`high = mid - 1`). "zyada se zyada" maanga -> HAAN pe right (`low = mid + 1`).
 
 
 
@@ -612,7 +612,7 @@ sawaal me "chhote" -> left -> index seedha     "bade" -> right -> n - index
 >
 > **3.** $\color{red}{\textbf{Galti (10-Dec test):}}$ "barabar aaye to hamesha lower_bound" bola
 > - **Sahi:** [1,3,5,5,5,8,10] pe "5 se CHHOTE YA BARABAR" = 5, lower_bound(5) = 2 deta (galat), upper_bound(5) = 5.
-> - **Kyun:** "barabar" kis TARAF hai (chhote ke saath ya bade ke saath) wahi bound tay karta; shak ho to copy pe ungli chala ke dekh (Arpan: "table ratt ke nahi, hamesha dry run").
+> - **Kyun:** "barabar" kis TARAF hai (chhote ke saath ya bade ke saath) wahi bound tay karta; shak ho to copy pe ungli chala ke dekh.
 >
 > **4.** `lower_bound(10)` pe atka ("5 likhun ya -1?") · `upper_bound(3)` jaldi me "index 3" bola
 
@@ -952,8 +952,6 @@ public:
 >
 > **KAB:** har bande / interval ke liye "kitne usse chhote / pehle / baad" GINNA ho. Brute = har ek pe khade hoke baaki sab gino (n^2). Baar-baar SAME = poori list ghoomna -> list ek baar SORT, phir har ginti BOUND se. Kul n log n.
 >
-> **Yaad hai?** 5-Dec raat, thake hue bhi, copy pe [4,7] pe khade hoke khud nikaala: 5 - 1 - 1 = 3. Aur 6-Dec tune kaha: "sabse pehle sawaal samjho, seedha pattern pe mat koodo."
->
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ MAXIMUM TEAM SIZE (HackerRank, Walmart OA 5-Dec)
@@ -1035,7 +1033,7 @@ Kyun:   [1,2] 2 pe khatam, [5,6] 5 pe shuru. kabhi saath nahi, baat nahi.
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **hatane wale kyun gino:** overlap ke kai roop hote, par NAHI milne wale sirf do tarah ke: pehle khatam, ya baad me shuru.
-> - **Tera nichod (22-Dec):** "meri line pe jo overlap ho raha wahi chahiye. Uske peeche wale hata do, uske aage wale hata do." Overlap wale gin-ne nahi padte, bas do taraf ke hatane padte hain.
+> - **Nichod:** meri line pe jo overlap ho raha wahi chahiye. Uske peeche wale hata do, uske aage wale hata do. Overlap wale gin-ne nahi padte, bas do taraf ke hatane padte hain.
 
 > [!NOTE]
 > <details><summary><b>TASVEER: number line + dono bound ki ungli</b> (template ke baad khol)</summary>
@@ -2263,7 +2261,6 @@ upar KOKO ka bhai.
 >
 > low 4 > high 3  ->  loop khatam, jawab ans = 3
 > ```
-> Arpan (18-Dec REDO_1): "5 pe teen gaay khadi nahi kar sakte, to peeche jao, high = mid - 1." Mid pe thoda uljha tha, copy pe isi table se khud nikla.
 >
 > </details>
 
@@ -2272,7 +2269,7 @@ upar KOKO ka bhai.
 > - **BS on answer kyun:** distance 3 pe sab baith gayi to 2, 1 pe bhi baithengi. 4 pe nahi to 5, 6 pe bhi nahi.
 > - **ULTA kyun:** Koko me pehla HAAN chahiye tha, yahan AAKHRI HAAN. Isliye HAAN pe right.
 > - **sort kyun:** sabse kam distance paas-paas wali gaayon me hi hoti, isliye line pe order se.
-> - **PEHCHAAN:** "sabse kam (min) ko sabse bada (max) karo" = BS on answer, bas disha ULTI. (Arpan 16-Dec: "solve alag tha, baaki poora Koko".)
+> - **PEHCHAAN:** "sabse kam (min) ko sabse bada (max) karo" = BS on answer, bas disha ULTI. solve alag, baaki poora Koko.
 
 > [!NOTE]
 > <details><summary><b>TASVEER: Striver BS-17 ka board</b> (template ke baad khol)</summary>
@@ -2642,7 +2639,6 @@ Kyun:   akela number, dono taraf bahar = minus infinity. Wahi peak.
 > - **mid ko right padosi se milao:** chadhaai (`nums[mid] < nums[mid + 1]`) -> choti right me pakki, `low = mid + 1`. Dhalaan -> mid khud peak ho sakta, `high = mid` (mid - 1 nahi).
 > - **`while (low < high)`:** mid + 1 hamesha array ke andar; low = high pe ruko, `return low`.
 > - **sort mat karo:** sorted nahi, phir bhi O(log n) = BS. Sort kiya to index badal jaate.
-> - **(Arpan, 18-Jul)** "answer hamesha `return low` se, kyunki low apne aap wahan pahunch jaata."
 >
 > </details>
 >
@@ -2838,10 +2834,6 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 >
 > return nums[high];                                   low nahi, wo ek aage nikal jaata
 > ```
->
-> - **(Arpan, 24-Dec, copy pe chala ke)** "sawaal khud bolta hai kab kahan jaana hai, bas copy uthane ki der hai. Lekin odd even wali trick yaad honi chahiye, tabhi copy pe kar paoge."
-> - **(Arpan, 18-Jul)** "single element ka ek index missing hai, wahan ek odd ghatna hai."
-> - **(Arpan, 18-Jul, raat 3 baje)** "copy pen is the diamond thing in the DSA."
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -3110,8 +3102,6 @@ upar BASIC BS ka bhai, bas array 2D me.
 > - **`matrix[mid / col][mid % col]`:** dono jagah COL (ek row me dabbe), row nahi. 3x4, mid 5 -> [1][1].
 > - aage ke round: index 2 = 5 > 3 -> range 0 se 1 · index 0 = 1 < 3 -> range 1 se 1 · index 1 = 3, mil gaya: true.
 >
-> **(Arpan, 12-Jul)** "`[mid / col][mid % col]` isme bas yahi trick hai; mid ko theek se copy pe karoge to apne aap saaf ho jaayega."
->
 > </details>
 >
 > </details>
@@ -3271,7 +3261,7 @@ Kyun:   mila ke: 1 2 3 4 = 4 number (even). beech ke do: 2 aur 3, average 2.5.
 >
 > <details><summary>Baaki asli fisle (khol)</summary>
 >
-> - (17-Dec REDO_4, 12/12) logic sahi, par variable ka naam fisla, aur isi if ke andar wala `(m + n) % 2` (even / odd) hissa. Tere shabd: "logic me galti nahi, copy ka khel; dhyan se karun to nahi fislunga."
+> - (17-Dec REDO_4, 12/12) logic sahi, par variable ka naam fisla, aur isi if ke andar wala `(m + n) % 2` (even / odd) hissa.
 > - "Px - 1 kyun?" -> Px ginti hai, index nahi.
 >
 > </details>
@@ -3505,37 +3495,7 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 <br>
 
 > [!IMPORTANT]
-> **PEHCHAAN / SAAR:** "har element ke liye, shart ke andar, SABSE DOOR / PAAS saathi" + n = 10^5 -> sort ki COPY + har element pe BS. Sabse door = kinara (dummy[0] ya BS wala j). Arpan (17-Dec raat): "is sawaal me trick nahi thi, proper copy-pen ka sawaal; BS nikaalna hi badi baat, pattern brute se aaya".
-
-<details><summary><b>BRUTE</b> (Arpan, 16-Dec shaam, 02_BRUTE ke teen sawaal se khud)</summary>
-
-```cpp
-vector<int> replacements(vector<int> strength)
-{
-    vector<int> ans;
-    for (int i = 0; i < strength.size(); i++)
-    {
-        int maxDiff = 0;
-        int val = 0;
-        for (int j = 0; j < strength.size(); j++)
-        {
-            if (strength[j] <= 3 * strength[i] && j != i)
-            {
-                int diff = abs(strength[i] - strength[j]);
-                if (maxDiff < diff || diff == maxDiff && strength[j] > val)
-                {
-                    maxDiff = diff;
-                    val = strength[j];
-                }
-            }
-        }
-        ans.push_back(val);
-    }
-    return ans;
-}
-```
-
-</details>
+> **PEHCHAAN / SAAR:** "har element ke liye, shart ke andar, SABSE DOOR / PAAS saathi" + n = 10^5 -> sort ki COPY + har element pe BS. Sabse door = kinara (dummy[0] ya BS wala j).
 
 <details><summary><b>CODE</b> (BS, 10^5 me 0.009 sec)</summary>
 
@@ -3694,7 +3654,7 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 >
 > <details><summary>Baaki asli fisle (khol)</summary>
 >
-> - (19-Dec REDO_1) `arr[low + i]` likha jabki i khud low se chal raha. low = 0 pe chal gaya, low aage ho to index bahar. Tere shabd: "jawab seedha tha, dimaag ne tod-mod kiya; ruk ke dekh, i kahan se chal raha."
+> - (19-Dec REDO_1) `arr[low + i]` likha jabki i khud low se chal raha. low = 0 pe chal gaya, low aage ho to index bahar. Dekh, i kahan se chal raha.
 > - (16-Dec) copy pe pattern nikal gaya, par `x - arr[mid]` wala BS pehle kabhi likha nahi tha, code nahi bana. 17-Dec khud 11/11.
 >
 > </details>
@@ -3704,7 +3664,6 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 > - **BS kyun:** array sorted hai, isliye k sabse paas wale hamesha ek saath baithe hain, ek k size ki window.
 > - **START pe BS kyun:** window ka START mil gaya to baaki k - 1 apne aap mil gaye. Bas ek number dhoondhna hai.
 > - **aadha kaise phenke:** window ka first aur bahar ka next, jo zyada door wo haara. Usi se left ya right tay.
-> - Arpan (17-Dec): "isme kuch jaadu nahi; concept kabhi-kabhi clear nahi hota, isliye aadmi atakta."
 
 > [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: arr = [1, 2, 3, 4, 5], k = 4, x = 5</b> (window ka START kahan, phir i kahan)</summary>
