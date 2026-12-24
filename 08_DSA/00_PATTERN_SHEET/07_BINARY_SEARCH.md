@@ -2793,34 +2793,35 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 > **▸ COPY + TEMPLATE**
 >
 > ```
-> index = 0 1 2 3 4 5 6 7 8
-> nums  = 1 1 2 3 3 4 4 8 8          jawab 2
->
-> akele se PEHLE jodi  (even, odd):   1 1 index 0, 1
-> akele ke BAAD jodi   (odd, even):   3 3 index 3, 4
+> index = 0 1 | 2 | 3 4 | 5 6 | 7 8
+> nums  = 1 1 | 2 | 3 3 | 4 4 | 8 8                    jawab 2
+>         even odd, phir EVEN akela, phir odd even
 >
 > if (nums.size() == 1) return nums[0];
 >
-> int low = 0,  high = nums.size() - 1;
+> int low = 0,  high = nums.size() - 1;                low aur high pe ungli rakh
 >
 > while (low <= high)
->     int mid = low + (high - low) / 2;
+>     int mid = low + (high - low) / 2;                pehli baar mid index 4 pe
 >
->     if (mid == 0) return nums[mid];            warna mid - 1 = -1
+>     if (mid == 0) return nums[mid];                  warna mid - 1 = -1
 >
->     if (mid % 2 == 0)
->         if (nums[mid] == nums[mid - 1])  high = mid - 1;
->         else                             low = mid + 1;      mid 4: 3 aur peeche bhi 3, jodi (3, 4) = odd, even.
->                                                             Akela peeche hai
+>     if (mid % 2 == 0)                                mid 4: odd hai ya even? EVEN
+>         if (nums[mid] == nums[mid - 1])              3 aur 3, dono same: peeche jao
+>             high = mid - 1;                          high peeche. Low, high dobara khade karo
+>         else
+>             low = mid + 1;
 >
->     else
->         if (nums[mid] != nums[mid - 1])  high = mid - 1;
->         else                             low = mid + 1;      mid 1: 1 aur peeche bhi 1, jodi (0, 1) = even, odd.
->                                                             Akela aage hai
+>     else                                             mid 3: ODD pe khada
+>         if (nums[mid] != nums[mid - 1])              3 aur 2 alag: akela peeche hai
+>             high = mid - 1;                          isliye high ko peeche le jaana
+>         else
+>             low = mid + 1;                           mid 1: 1 aur 1 same, akela aage
 >
-> return nums[high];                 low nahi, wo ek aage nikal jaata
+> return nums[high];                                   low nahi, wo ek aage nikal jaata
 > ```
 >
+> - **(Arpan, 24-Dec, copy pe chala ke)** "sawaal khud bolta hai kab kahan jaana hai, bas copy uthane ki der hai. Lekin odd even wali trick yaad honi chahiye, tabhi copy pe kar paoge."
 > - **(Arpan, 18-Jul)** "single element ka ek index missing hai, wahan ek odd ghatna hai."
 > - **(Arpan, 18-Jul, raat 3 baje)** "copy pen is the diamond thing in the DSA."
 
