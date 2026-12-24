@@ -1791,6 +1791,7 @@ int maxScore(vector<int> &nums, int k) {
 >
 > - **Cards:** k diya (kitne uthane), beech ki window ka size pakka, SUM sabse chhota.
 > - **Laddoo:** sum diya, beech ka sum pakka, WINDOW sabse badi.
+> - **Arpan:** "yahan `while` lagega, wahan `if` laga tha." Cards me size pakka, ek aaya ek gaya. Yahan ek bada dabba aaya to peeche se kai nikalne pad sakte.
 
 **Milte-julte (mann ho to):** LC-1658 Minimum Operations to Reduce X to Zero (yahi laddoo wala)
 
