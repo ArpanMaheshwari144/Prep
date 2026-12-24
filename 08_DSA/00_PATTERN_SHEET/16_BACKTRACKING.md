@@ -3,9 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, backtracking = PED.
 >
-> Yaad rakhni ek hi chaal: **CHOOSE -> EXPLORE -> UN-CHOOSE.** Copy pe ped bana, ek had tak; jahan samajh aaye wahin ruk, aur neeche mat jaa.
->
-> **Subsets:** 2 nikla to us call ka i wapas 1, phir i++ -> [1,3].
+> Yaad rakhni ek hi chaal: **CHOOSE -> EXPLORE -> UN-CHOOSE.** Copy pe ped bana, jahan samajh aaye wahin ruk.
 
 **Is file ke upar:** KAB · TEMPLATE · loop kahan se + agli call me kya (RUK) · index aur i
 
@@ -77,7 +75,7 @@
 >
 > Bracket me jo bhejte ho = **agli call kahan se shuru ho.** `solve(index)` kabhi nahi.
 >
-> <details><summary>Kyun? Do sawaal wali poori table (22-Dec)</summary>
+> <details><summary>Kyun? Do sawaal wali poori table</summary>
 >
 > **Sawaal 1: loop kahan se shuru?** Poochho: KRAM (order) matter karta hai?
 > ```
@@ -197,10 +195,6 @@
 
 > [!CAUTION]
 > **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Subsets (LC-78) -> Combinations (LC-77) -> Combination Sum (LC-39) -> Combination Sum II (LC-40) -> Subsets II (LC-90) -> Permutations (LC-46) -> Palindrome Partitioning (LC-131).**
->
-> For-loop me index bahar jaane ki fikr nahi, `i < n` har baar khud check karta, alag base case nahi.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ SUBSETS (LC-78)
 
@@ -256,8 +250,7 @@ Kyun:   3 number, har ek lo ya chhodo -> 2 x 2 x 2 = 8 subset.
 >
 >     solve(nums, ans, i + 1, temp);
 >
->     temp.pop_back();
-> -       2 nikla to i ko bhi peeche le jaana socha   FISLA: har call ka apna i hai, wo hilta nahi
+>     temp.pop_back();                          sirf temp peeche. i wahin khada, har call ka apna i
 > ```
 >
 > <details><summary>Dry run (khol)</summary>
@@ -547,7 +540,7 @@ Kyun:   sirf 2 hai, wo akela hi 1 se bada. Koi jod 1 nahi banta.
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> 25-Sep grill (canteen kahani): Coin Change bola. Sawaal saare combination ki LIST maang raha = backtracking. "Kitne tareeke" / "kam se kam kitne" = DP. [2,3,6,7], target 7 -> [[2,2,3],[7]].
+> Coin Change bola tha. LIST maangi = backtracking, GINTI maangi = DP.
 >
 > **Raasta:** Output pe ungli rakho: `[[2,2,3],[7]]` likha hai ya ek number `2`?
 >
@@ -600,7 +593,7 @@ upar COMBINATIONS ka bhai.
 >
 > </details>
 
-<details><summary>TASVEER (combination sum e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (combination sum e.g.) (khol)</summary>
 
 ```
 7 = 2 + 2 + 3        lo
@@ -656,7 +649,7 @@ void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &
 
 </details>
 
-<details><summary>RECURSION TREE (candidates = [2,3,4], target = 6) (dry run ke baad khol)</summary>
+<details><summary>RECURSION TREE (candidates = [2,3,4], target = 6) (khol)</summary>
 
 ```
 ── RECURSION TREE (for-loop wala, candidates = [2,3,4], target = 6) ── t = bacha target, sirf 2 wali side poori
@@ -822,7 +815,7 @@ vector<vector<int>> combinationSum2(vector<int> &candidates, int target)
 
 </details>
 
-<details><summary>RECURSION TREE (sorted [1,1,2,5,6,7,10], target = 8) (dry run ke baad khol)</summary>
+<details><summary>RECURSION TREE (sorted [1,1,2,5,6,7,10], target = 8) (khol)</summary>
 
 ```
 ── RECURSION TREE (sorted [1,1,2,5,6,7,10], target = 8) ── t = bacha target, sirf 1 wali side poori
@@ -935,13 +928,6 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 >     solve(nums, ans, i + 1, temp);
 >     temp.pop_back();
 > ```
-
-> [!IMPORTANT]
-> **i aur index ALAG (debugger se dekha):** poori baat file ke sabse upar, "`index` AUR `i` ANDAR KYA KARTE HAIN".
->
-> // dupe check `i != index` isliye: loop khud i badha raha, index ko nahi chhoona; us call ka pehla number (i == index) kabhi skip nahi.
->
-> // `i != index` (ab dono me) aur purana `i > index` = EK HI cheez: i hamesha index se shuru hota, kabhi chhota nahi, to "barabar nahi" = "bada". Jo yaad aaye wo likho.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1071,7 +1057,7 @@ upar SUBSETS ka bhai.
 >
 > </details>
 
-<details><summary>TASVEER (permutations e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (permutations e.g.) (khol)</summary>
 
 ```
 jagah1    jagah2    jagah3
@@ -1180,43 +1166,19 @@ upar SUBSETS (for loop wala form) ka bhai.
 </details>
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Teen jagah atkega. Yaad mat kar, TEENO KO EXAMPLE PE RAKH KE DEKH.** (22-Dec, REDO_1: aise hi copy se nikla, tune kaha "trigger point chahiye, wo copy hai")
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **index = tukde ka PEHLA akshar, wahin khada. i = AAKHRI akshar, sirf wo badhta.**
 >
-> **`i` = tukde ka AAKHRI akshar. `index` = tukde ka PEHLA akshar, wo wahin khada rehta, sirf `i` aage badhta.**
 > ```
-> s     :  a  a  b
-> index :  0  1  2
-> ```
+> s = a a b,  "aa" kata:  index = 0,  i = 1
 >
-> **1. LOOP KAHAN SE? `0`, `1` ya `index`?**
-> ```
-> "a" kata, phir ek aur "a" kata.   index = 2, bacha sirf "b"
-> i = 0 se   ->  kaunsa akshar pehle uthega? wo kat chuka hai ya nahi?
-> i = 1 se   ->  ?
-> i = index  ->  ?
+> loop kahan se       i = index            jo kat gaya wo dobara nahi
+> tukde ki length     i - index + 1        1 - 0 + 1 = 2, dono sire gine
+> agli call           solve(i + 1)         "aa" ke baad b index 2 pe. index + 1 = 1 pe le jaata, galat
 > ```
 >
-> **2. TUKDE KI LENGTH?**
-> ```
-> index = 0, i = 1   ->  tukda "aa".  ungli rakh ke gin: kitne akshar?   i - index kitna aaya, ek kam kyun?
-> ```
+> <details><summary>Agli call me kuch aur bheja to? (khol)</summary>
 >
-> **3. AGLI `solve` ME KYA? `index`, `index + 1` ya `i + 1`?**
 > ```
-> index = 0 pe khade ho, "aa" kata, i = 1.   bacha "b", jo index 2 pe hai
-> index      = ?
-> index + 1  = ?
-> i + 1      = ?       kaunsa "b" pe le jaata?
-> ```
-> Sirf "a" kaat ke mat dekhna: wahan `i = index`, to `index + 1` aur `i + 1` barabar aa jaate, dhokha ho jaata.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> - **`i = index`:** jo "a" kat gaya wo dobara nahi lana.
-> - **`i - index + 1`:** 1 - 0 = 1, par `index` aur `i` dono akshar gine, isliye + 1.
-> - **`i + 1`:** jahan tukda khatam, uske agle se.
-> ```
-> chala ke dekha, s = "aab":
 > solve(index)       wahi jagah baar-baar, kabhi khatam nahi
 > solve(index + 1)   [a, a, b]  [aa, a, b]     galat: "aa" ke baad ek "a" dobara aa gaya
 > solve(i + 1)       [a, a, b]  [aa, b]        sahi
@@ -1244,8 +1206,7 @@ upar SUBSETS (for loop wala form) ka bhai.
 >
 >         solve(s, i + 1, curr, ans);
 >
->         curr.pop_back();
-> -           i ko peeche le jaana socha   FISLA: Subsets wali hi, us call ka i wahin khada milta hai
+>         curr.pop_back();                                   i peeche nahi jaata, wahin khada milta
 >
 >
 > isPalindrome(s, l, r):
@@ -1273,7 +1234,6 @@ upar SUBSETS (for loop wala form) ka bhai.
 > **YE TEMPLATE YAHAN KYUN?**
 > - **loop kyun:** pehla tukda "a" ho, "aa" ho ya "aab", pehle se nahi pata. Isliye `i` se har length try karo.
 > - **jaanch push se pehle kyun:** ek bhi tukda palindrome nahi to wo poora raasta bekaar.
-> - **`solve(i + 1)` kyun:** ek tukda kat gaya, bachi string pe wahi sawaal dobara.
 
 > [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: s = "aab"</b> (left me curr, right ke kone me i aur index)</summary>
@@ -1334,9 +1294,7 @@ upar SUBSETS (for loop wala form) ka bhai.
 > ans = [[a, a, b], [aa, b]]
 > ```
 >
-> **Copy pe yahan ruka tha (22-Dec):** `i = 1, index = 1` pe curr me akela a kaise, do a hone chahiye?
->
-> `i = 1, index = 1` DO BAAR aata hai:
+> `i = 1, index = 1` DO BAAR aata hai, isliye ek baar curr me do a, ek baar akela a:
 >
 > ```
 > andar jaate waqt     curr.push_back("a")     curr = [a, a]
@@ -1406,12 +1364,10 @@ vector<vector<string>> partition(string s)
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): GRID PATH (element choose / skip nahi, grid pe raasta: mark -> recurse -> un-mark) ──
+#### ── AKELA SAWAAL: WORD SEARCH ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: grid pe raasta. MARK -> 4 taraf -> UN-MARK (wapas aate hi).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ WORD SEARCH (LC-79)
 
@@ -1496,12 +1452,7 @@ Kyun:   ek hi cell "a", word bhi "a".
 > return false;                      saare cell dekh liye, kahin nahi mila.   Koi EK mila = andar true, bahar false
 > ```
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **chaar call kyun:** agla character kis taraf hai, pehle se nahi pata. Chaaron dekho, ek mila to bas.
-> - **bahar loop kyun:** word kisi bhi cell se shuru ho sakta.
-
-<details><summary>TASVEER (word search board) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (word search board) (khol)</summary>
 
 ```
 [A][B][C] E           ABCCED: A -> B -> C -> C (neeche) -> E (neeche) -> D (left) = true
@@ -1512,7 +1463,7 @@ Kyun:   ek hi cell "a", word bhi "a".
 
 </details>
 
-<details><summary>DRY-RUN "AAB" (dry run ke baad khol)</summary>
+<details><summary>Pehla A fail hua to poora false kyun nahi? "AAB" (khol)</summary>
 
 ```
          C A A        loop pehle (0,1) wala A -> paas me B nahi -> fail -> purana code yahin FALSE
@@ -1573,12 +1524,10 @@ bool exist(vector<vector<char>> &board, string word) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): GENERATE PARENTHESES, do alag if (open / close) ──
+#### ── AKELA SAWAAL: GENERATE PARENTHESES ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: har level pe do hi choice, `(` (open < n) aur `)` (close < open), dono alag `if`.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ GENERATE PARENTHESES (LC-22)
 
@@ -1648,9 +1597,8 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **`open < n` kyun:** kul n hi '(' hain.
 > - **`close < open` kyun, `close < n` nahi:** jitne khule utne hi band ho sakte. Warna ")(" jaisa ban jaata.
-> - **alag `if`, beech me return nahi:** yahan SAARE jawab BANANE hain, dono daal chalni chahiye. `else if` ya beech ka `return` wahan theek jahan EK jawab DHOONDHNA ho.
+> - **`else if` / beech ka `return` kab theek:** jab EK jawab DHOONDHNA ho. Yahan SAARE BANANE hain.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1679,12 +1627,10 @@ void solve(int open, int close, string path, vector<string> &ans, int n) {   // 
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): LETTER COMBINATIONS, is DIGIT ke saare character pe for ──
+#### ── AKELA SAWAAL: LETTER COMBINATIONS ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: har level = ek DIGIT, for loop us digit ke saare character pe, neeche `index + 1` (agla digit).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
 
@@ -1774,11 +1720,6 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 > ```
 >
 > </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **loop 0 se kyun:** har digit ka apna string hai, uske saare character chahiye.
-> - **pop kyun:** "ad" ke baad "ae" chahiye. d na nikla to "ade" ban jaata.
 
 <details><summary><b>CODE</b> (poora)</summary>
 

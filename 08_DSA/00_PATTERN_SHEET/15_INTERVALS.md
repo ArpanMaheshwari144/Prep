@@ -3,13 +3,11 @@
 > [!CAUTION]
 > ## Arpan bhai, ye INTERVALS hai.
 >
-> **BROAD IDEA:** interval = [start,end] dikha -> PEHLA reflex = SORT. Phir left-to-right handle karo.
->
-> **Aasaan shabdon me:** sort ke baad har ek ko sirf PICHHLE wale se milao.
+> [start, end] dikha = pehle SORT. Phir har ek ko sirf PICHHLE wale se milao.
 >
 > **`<` ya `<=` ka jaal:** `[1,5] [5,10]`, 5 pe khatam, 5 pe shuru. Takraav hai ya nahi? Sawaal se tay karo.
 
-**Is file ke upar:** KAB · sawaal ka verb tool chunta · yahan nahi milegi
+**Is file ke upar:** KAB · sawaal ka shabd tareeka chunta (RUK)
 
 <br>
 
@@ -19,29 +17,24 @@
 
 > [!IMPORTANT]
 > **KAB:** [start, end] diye · merge · meeting · kitne room · insert
+
+<br>
+
+---
+
+<br>
+
+> [!TIP]
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ INPUT\ SAME,\ SAWAAL\ KA\ SHABD\ TAREEKA\ CHUNTA}}}$
 >
-> REAL: calendar/meeting-scheduling, booking, resource-alloc.
-
-<br>
-
----
-
-<br>
-
-### DECISION — sawaal ka verb tool chunta
-
-**★ DECISION:** input same [start,end], **SAWAAL (verb)** decide karta kaunsa tool:
-- "MERGE overlapping / combine" -> **sort by START + merge**
-- "MAX non-overlapping pick / min remove" -> **GREEDY** (PATTERN 18, LC-435)
-- "kitne ek-SAATH / MIN rooms chahiye" -> **LINE-SWEEP** (start +1, end -1, running-count ka MAX)
-
-<br>
-
----
-
-<br>
-
-**★ YAHAN NAHI MILEGI:** non-overlapping intervals -> PATTERN 18 (GREEDY). Intervals hain, par sawaal "kam se kam kitne HATAO" hai, takraav pe chhota END rakho.
+> ```
+> SAWAAL ME YE SHABD              LAGAO                              JAISE
+>
+> jodo / merge / insert           sort by start, ans.back()          Merge, Insert
+> takraav hai? haan / na          wahi, mila to return false         Meeting Rooms
+> ek SAATH kitne / kitne kamre    line sweep, +1 / -1                Meeting Rooms II, Car Pooling
+> kam se kam kitne HATAO          greedy, chhota END rakho           18 GREEDY, LC-435
+> ```
 
 
 
@@ -57,8 +50,6 @@
 > **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Merge Intervals (LC-56) -> Meeting Rooms (LC-252) -> Insert Interval (LC-57).**
 >
 > Sort karo, phir har naye ko `ans` ke AAKHRI se milao, pichhle index se nahi.
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ MERGE INTERVALS (LC-56)
 
@@ -118,7 +109,7 @@ Kyun:   [2,3] poora [1,4] ke andar. Jodne pe end 4 hi rahega (3 nahi): [1,4].
 > return ans;
 > ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
           1 2 3     6   8   10        15    18
@@ -274,7 +265,7 @@ upar MERGE ka bhai.
 > return true;
 > ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
           0    5   10   15   20        30
@@ -400,10 +391,9 @@ upar MERGE ka bhai.
 > return ans;
 > ```
 
-> [!IMPORTANT]
-> **SORTED YA NAHI:** sorted mila to sort mat karo, seedha ek baar chal ke merge (n). Unsorted mila to pehle sort karna hi padega, phir MERGE INTERVALS (n log n). Dono me koi dikkat nahi. Interviewer aksar unsorted hi dega.
+**Unsorted mila to?** Pehle sort, phir MERGE INTERVALS, O(n log n).
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
           1   2   3   4   5   6   7   8   9
@@ -465,8 +455,6 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 > [!CAUTION]
 > **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Meeting Rooms II (LC-253) -> Car Pooling (LC-1094) -> Corporate Flight Bookings (LC-1109).**
 > Trick: khadi line (jhaadu) chalao. Shuru pe +1, khatam pe -1; chalta jod = us pal kitni meeting.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ MEETING ROOMS II (LC-253)
 
@@ -510,7 +498,7 @@ Kyun:   meetings: [1,5], [2,6], [3,7].
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> Line sweep bol ke phir greedy (sort + count++) pe chala gaya. Teen baar (6-Sep, 11-Dec, 19-Dec).
+> Line sweep bol ke phir greedy (sort + count++) pe chala gaya, teen baar.
 >
 > **Raasta:** `[1,4] [2,5] [7,9] [3,6]`. Copy pe chaaron dande kheencho, phir 3 aur 4 ke beech khadi line.
 >
@@ -558,16 +546,8 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 >
 > return maxOverlap;
 > ```
->
-> <details><summary>Line sweep ya greedy? (khol)</summary>
->
-> - Shaadi ke hall `[1,4] [2,5] [7,9] [3,6]`: 3 se 4 ke beech teeno ek saath = 3 hall. Shak ho to copy pe hall ki tasveer bana.
->
-> **Dono ulte bhai, kabhi ek jaise lagte:** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
->
-> </details>
 
-<details><summary>SWEEP VISUAL (dry run ke baad khol)</summary>
+<details><summary>SWEEP VISUAL (khol)</summary>
 
 ```
 (vertical line jhaadu t=9 pe = 2 bars overlap = PEAK):
@@ -790,12 +770,9 @@ upar CAR POOLING ka bhai (wahan khatam PE hi ghataya tha).
 >
 > **`end` ya `end + 1`?** Meeting / Car: 5 pe khatam = 5 pe jagah khaali, isliye `end`. Flight: 5 tak booking = flight 5 bhi bhari, isliye `end + 1`.
 >
-> **line sweep se rishta:** same line sweep, bas wahan map tha yahan array, wahan end tha yahan end + 1.
+> **KAB:** har RANGE pe kuch ADD karo. Seedha O(range x length), aise O(n + range).
 
-> [!IMPORTANT]
-> **KAB:** har RANGE pe kuch ADD karo, 20,000 range. seedha = O(range x length), chahiye O(n + ranges)
-
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
+<details><summary>DRY-RUN (khol)</summary>
 
 ```
 DRY-RUN  n=5, bookings=[[1,2,10],[2,3,20],[2,5,25]]:

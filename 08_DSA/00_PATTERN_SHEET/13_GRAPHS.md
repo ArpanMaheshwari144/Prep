@@ -5,7 +5,7 @@
 >
 > Graph me sab BFS hi hai. Components, bipartite, rotting, flights, Dijkstra, sab uske roop. DSU apni alag cheez.
 >
-> **OA me aaya:** topo sort, do baar (Lenskart, Neuron7).
+> **OA me aaya:** topo sort, do baar.
 
 <br>
 
@@ -42,7 +42,7 @@
 
 <br>
 
-**Is file ke upar:** KAB · tree se graph · BFS ya DFS (RUK) · input kaise · outer loop (sabse badi trick) · BFS / DFS code · visited kab · level BFS · grid ke padosi
+**Is file ke upar:** KAB · BFS ya DFS (RUK) · adj kab banani · bahar loop (RUK) · BFS / DFS code · level BFS · grid ke padosi
 
 <br>
 
@@ -60,15 +60,12 @@
 <br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** graph = nodes + edges. TREE bhi ek graph hai (special) -> Graph = Tree + 2 cheez:
+> **GRAPH = TREE + 2 CHEEZ**
 >
-> (1) CYCLE ho sakti -> VISITED chahiye (warna A->B->C->A infinite loop)
->
-> (2) pointers ki jagah ADJACENCY LIST.
->
-> **TREE se transfer:** BFS = queue (level-order jaisa) · DFS = recursion (left/right ki jagah adj[node]). bas 'visited' add karo.
->
-> **visited HAMESHA (cycle rok) -> push/enter ke waqt mark.**
+> ```
+> left / right        ki jagah    adj[node]
+> cycle ho sakti      isliye      vis, PUSH karte waqt mark
+> ```
 
 <br>
 
@@ -113,13 +110,18 @@
 
 <br>
 
-### INPUT-FORM pehchano (pehle ye -- kab adj-list banani, kab NAHI):
+### ADJ BANANI YA NAHI?
 
 `unordered_map<int, vector<int>> adj;` (ya `vector<int> adj[n];`)
-- **edges[] + undirected** -> `adj[u]+=v; adj[v]+=u;` **DONO taraf** (path-exists, CC, dijkstra{v,w})
-- **edges[] + directed** -> sirf `adj[u]+=v;` + `indegree[v]++` (course-schedule / topo)
-- **GRID (2D) diya** -> **adj-list NAHI** -> padosi = 4-dir `dirs`, cell khud node (islands, rotting, max-area)
-- **graph[] / node.neighbors already** -> build SKIP, seedha traverse (bipartite, clone-graph)
+
+```
+INPUT                     ADJ                                    JAISE
+
+edges, dono taraf         adj[u] me v,  adj[v] me u              Path Exists, Components, Dijkstra
+edges, teer u -> v        sirf adj[u] me v                       Course Schedule (+ indegree), Flights
+grid                      nahi, padosi = dirs ke 4               Islands, Rotting Oranges
+graph[i] / neighbors      nahi, khud di hui hai                  Bipartite, Clone Graph
+```
 
 <br>
 
@@ -127,16 +129,10 @@
 
 <br>
 
-### DECISION-GUIDE (koi graph-Q se pehle):
-
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ KITNE\ GROUP\ =\ HAR\ NODE\ PE\ BAHAR\ LOOP}}}$
 >
-> **Q1 OUTER-LOOP chahiye? (SABSE bada -- yehi trick)**
->
-> kitne group / poora graph / disconnected -> HAAN · ek source -> target / ek hi component -> NAHI: sirf source se EK traversal (Path-Exists).
->
-> **Aasaan shabdon me:** "kitne group / toota graph" -> har andekhe node pe naya traversal. "ek source se target" -> ek hi traversal.
+> "Kitne group / toota graph" = har andekhe node pe naya traversal. "Ek source se target" = ek hi traversal, loop nahi.
 
 ```cpp
 for (i : all nodes)  if (!vis[i]) { count++; BFS(i); }   // sirf unvisited pe: naya group (CC, Islands)
@@ -148,7 +144,7 @@ for (i : all nodes)  if (!vis[i]) { count++; BFS(i); }   // sirf unvisited pe: n
 
 <br>
 
-**Q2 code: BFS aur DFS saath-saath** (kab kaunsa = upar RUK dabba)
+**CODE: BFS aur DFS saath-saath**
 
 ```
         BFS (queue):                          DFS (recursion):
@@ -165,23 +161,7 @@ for (i : all nodes)  if (!vis[i]) { count++; BFS(i); }   // sirf unvisited pe: n
             }
 ```
 
-GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'2').
-
-<br>
-
-> [!WARNING]
-> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
->
-> - BFS me nishaan (visited) kab lagaye: triangle 0-1-2 (0-1, 1-2, 2-0), 0 se BFS. queue aur vis ki line bana. pehle vis NIKAALTE waqt laga ke dry run kar: 1 nikla tab 2 ka vis kya tha, 2 queue me kitni baar gaya? ab DAALTE waqt laga ke wahi kar: 2 kitni baar gaya? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> ★ EDGE (BFS grid / word ladder): visited ANDAR DAALTE waqt mark karo, nikaalte waqt nahi
-> (warna ek node kai baar queue me).
->
-> </details>
->
-> </details>
+**C++ ka jaal:** `auto &it = q.front(); q.pop();` ke baad `it` me kachra. Pehle padho, phir pop, ya `&` hata do.
 
 <br>
 
@@ -189,13 +169,17 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 
 <br>
 
-**Q2b BFS ke ANDAR: PLAIN ya LEVEL-ORDER?** (rotting me chhoota tha)
-- "reach / connected / count / islands" -> **PLAIN BFS** (level-count nahi)
-- "kitne STEPS / MINUTES / shortest-dist" -> **LEVEL-ORDER**, ek queue-size snapshot = ek level = ek step:
+**KITNE STEP / MINUTE?** To level-order, ek `sz` = ek level = ek step:
+
 ```
-     while (!q.empty()) { int sz = q.size(); while (sz--) { ... push nbrs } steps++; }
+while (!q.empty())
+    int sz = q.size();            pehle pakdo, andar push hoga
+    while (sz--)
+        ... padosi push
+    steps++;                      level ke BAAD, andar nahi
 ```
-**sz pehle pakdo; steps++ level ke baad, andar nahi** (rotting, min-steps-in-grid, word-ladder)
+
+Sirf "pahunche / kitne group" ho to `sz` ki zaroorat nahi, seedha BFS.
 
 <br>
 
@@ -203,26 +187,27 @@ GRID pe: adj[node] ki jagah 4-direction (Q3 dirs); visited = cell ko SINK ('0'/'
 
 <br>
 
-**Q3 neighbours kaise?** edges -> adj[node] · grid -> 2 TRICK (ratta, apne aap nahi aate):
+**GRID ME PADOSI**
 
 ```
-          (a) vector<vector<int>> dirs = {{1,0},{-1,0},{0,1},{0,-1}};   // neeche, upar, right, left
-              for (auto &d : dirs) { int nr = r + d[0], nc = c + d[1]; ... }
-          (b) if (nr >= 0 && nr < m && nc >= 0 && nc < n && grid[nr][nc] == ?)   // bounds PEHLE, grid baad:
-              //   bahar index pe && pehle hi ruk jaata. HAR grid-Q me; '==?' per-Q (islands/rotting == '1')
+dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}           neeche, upar, right, left
+
+for (auto &d : dirs)
+    int nr = r + d[0],  nc = c + d[1];
+    if (nr >= 0 && nr < m && nc >= 0 && nc < n && grid[nr][nc] == ?)      bahar PEHLE, grid baad me
 ```
 
+vis alag nahi: cell ko hi '0' ya 2 kar do.
+
 <br>
 <br>
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): single-source traversal (ek source se ek BFS, target mila? koi OUTER-loop nahi) ──
+#### ── AKELA SAWAAL: FIND IF PATH EXISTS ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: ek source se EK BFS, bahar koi loop nahi.**
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ FIND IF PATH EXISTS IN GRAPH (LC-1971)
 
@@ -285,12 +270,7 @@ Kyun:   source aur destination ek hi node hai. Wahin khade ho, pahunch gaye.
 > return false;                      destination doosre group me tha
 > ```
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **BFS kyun:** source se jahan tak pahunch sakte ho sab dekh lo, beech me destination mila to true.
-> - **bahar loop kyun nahi:** sirf source ka group dekhna hai, baaki group se matlab nahi.
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 0 --- 1        3 --- 5
@@ -354,8 +334,6 @@ bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
 
 > [!CAUTION]
 > **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Number of Islands (LC-200) -> Number of Connected Components in an Undirected Graph (LC-323) -> Is Graph Bipartite? (LC-785) -> Max Area of Island (LC-695).** Dil sabka: bahar loop har ANDEKHE pe ek naya traversal.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ NUMBER OF ISLANDS (LC-200)
 
@@ -425,12 +403,7 @@ Kyun:   teeno '1' ke beech paani hai, koi kisi se juda nahi. 3 alag island.
 > return count;
 > ```
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **bahar loop kyun:** island alag-alag jagah pade hain. Ek DFS ek hi island dubata, doosra dhoondhne ko poora grid ghoomna padega.
-> - **DFS kyun:** ek '1' mila to usse jude saare '1' usi island ke. Sabko abhi dubo do, warna wahi island dobara gina jaayega.
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 1 1 0        A A .
@@ -653,7 +626,7 @@ Kyun:   0-1-2 seedha triangle: 0 red, 1 blue, 2 dono ka padosi, koi rang nahi ba
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> 7-Oct + 19-Oct grill: "do team / do kamre, jhagde wale alag" sun ke DSU bola (19-Oct Kahn bhi socha). DSU jude logon ko SAME group me daalta, yahan jude ko ALAG chahiye = 2 rang wala BFS. Cycle to dono me hai: n = 4, [[0,1],[1,2],[2,3],[3,0]] -> true; n = 3, [[0,1],[1,2],[2,0]] -> false.
+> "Do team, jhagde wale alag" sun ke DSU bola, do baar. Jude hue SAME group = DSU, jude hue ALAG = 2 rang wala BFS.
 >
 > **Raasta:** edge 0-1 pe ungli rakho.
 >
@@ -732,13 +705,7 @@ upar CONNECTED COMPONENTS ka bhai.
 >
 > </details>
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **rang kyun, vis kyun nahi:** sirf "dekha ya nahi" kaafi nahi. Ye bhi yaad rakhna hai ki node kis group me gaya. -1 = andekha, isliye color hi vis.
-> - **`1 - color[node]` kyun:** jude hue ko ALAG group chahiye. 0 ka ulta 1, 1 ka ulta 0.
-> - **false kab:** edge ke dono sire same rang nikle, ab koi raasta nahi bacha.
-
-<details><summary>SAAR (dry run ke baad khol)</summary>
+<details><summary>TASVEER: 4 ka cycle true, 3 ka cycle false (khol)</summary>
 
 ```
 INPUT: graph[i] = node i ke saare neighbours (adj-list KHUD di hai, banani nahi)
@@ -797,7 +764,7 @@ bool isBipartite(vector<vector<int>> &graph) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal MAX AREA OF ISLAND (LC-695) me ye nahi, ISLANDS (LC-200) ka code copy kar, bas:
+> **YE TEMPLATE AUR KAHAN?** Agla MAX AREA OF ISLAND (LC-695): ISLANDS ka code copy kar, bas:
 > ```
 > DFS base me            return;    ki jagah   return 0;
 > DFS ke ant me          return 1 + left + right + upar + neeche;
@@ -895,7 +862,7 @@ upar ISLANDS ka bhai.
 > return ans;
 > ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 1 1 0        A A .
@@ -953,10 +920,6 @@ int maxAreaOfIsland(vector<vector<int>> &grid) {
 
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Surrounded Regions (LC-130) -> Pacific Atlantic Water Flow (LC-417).** Dil dono ka: har cell se mat dhoondho, ULTA chalo. Boundary ke cell se DFS, vis mark, phir poora grid ghoom ke dekho.
->
-> **Surrounded Regions ki trick: jo O BOUNDARY se connected hai, wo kabhi surrounded nahi ho sakta (X nahi banega). Baaki saare O surrounded hain -> X.** (Striver G-14)
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ SURROUNDED REGIONS (LC-130)
 
@@ -1086,17 +1049,6 @@ Kyun:    do alag group, dono boundary se jude:
 >
 > </details>
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **ulta kyun:** surrounded dhoondhne ki jagah, boundary se connected wale pehle pakdo. Wo kabhi X nahi banenge.
-> - **boundary hi kyun:** bahar khulne ka raasta sirf chaar edge se: first row, last row, first col, last col.
-> - **vis kyun:** "ye O bach gaya" ka nishaan. STEP 2 me jis O pe nishaan nahi, wahi surrounded.
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ BOUNDARY\ SE\ JUDA\ =\ KABHI\ SURROUNDED\ NAHI}}}$
->
-> Kuch "andar band" dhoondhna ho to andar se mat dhoondho, BOUNDARY se ulta chalo. Pacific Atlantic bhi yahi (neeche).
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1148,14 +1100,11 @@ void fill(int n, int m, vector<vector<char>> &mat)
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche wale PACIFIC ATLANTIC (LC-417) me.
+> **YE TEMPLATE AUR KAHAN?** Neeche wale PACIFIC ATLANTIC (LC-417) me. Wahi boundary se DFS, phir poora board, bas:
 > ```
-> sawaal       kis-kis cell se paani DONO samundar tak pahunchta
-> kyun wahi    har cell se mat dhoondho, boundary se andar chalo, vis mark, phir poora board
-> bas          ek vis                 ki jagah   do: pacificVisited, atlanticVisited
->              padosi 'O' ho          ki jagah   padosi ki height badi ya barabar
->              (iske liye pichhle cell ki height, prevCellVal, saath bhejo)
->              !vis  &&  'O'  ->  X   ki jagah   dono vis true  ->  ans me daalo
+> ek vis                 ki jagah   do: pacificVisited, atlanticVisited
+> padosi 'O' ho          ki jagah   padosi ki height badi ya barabar   (prevCellVal saath bhejo)
+> !vis  &&  'O'  ->  X   ki jagah   dono vis true  ->  ans me daalo
 > ```
 
 **Milte-julte (mann ho to):** LC-1020 Number of Enclaves
@@ -1291,9 +1240,9 @@ upar SURROUNDED REGIONS ka bhai.
 >
 > </details>
 >
-> <details><summary>MIK ki tasveer, poora bhara hua (dry run ke baad khol)</summary>
+> <details><summary>TASVEER: dono vis poore bhare hue (khol)</summary>
 >
-> **MIK ki tasveer, poora bhara hua** (T = yahan se paani pahunchta):
+> T = yahan se paani pahunchta
 >
 > ```
 > pacificVisited                     atlanticVisited                    dono T = ans
@@ -1310,12 +1259,6 @@ upar SURROUNDED REGIONS ka bhai.
 > `*` wale 7 = Example 1 ka jawab.
 >
 > </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **boundary se kyun:** Surrounded me "kaun bahar se juda" dhoondha tha, yahan "kaun samundar se juda". Boundary ke cell samundar ko chhoote hi hain.
-> - **do vis kyun:** ek cell pacific tak pahunchta ho aur atlantic tak nahi. Dono alag yaad rakhne padenge.
-> - **prevCellVal kyun:** jaana hai ya nahi, ye pichhle cell ki height se tay hota hai.
 
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ PREV\ =\ MERI\ HEIGHT,\ PADOSI\ KI\ NAHI}}}$
@@ -1409,12 +1352,10 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): ROTTING ORANGES, saare sade ek saath queue me, ek round = ek minute ──
+#### ── AKELA SAWAAL: ROTTING ORANGES ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: SAARE 2 pehle hi queue me (ek saath sadna shuru), aur `sz` wala loop = ek minute.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ ROTTING ORANGES (LC-994)
 
@@ -1505,13 +1446,6 @@ Kyun:   koi taaza santra hai hi nahi. Kuch sadana baaki nahi, 0 minute.
 >
 > </details>
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **BFS kyun:** "kam se kam kitne minute" = lehar. Ek round me jitne sade, wo sab ek hi minute ke.
-> - **saare sade pehle hi queue me kyun:** sab ek saath sadana shuru karte, koi kisi ka wait nahi karta.
-> - **alag vis kyun nahi:** taaze ko 2 kar diya, wahi vis hai.
-> - **pehle padho, PHIR pop kyun:** `auto &it = q.front(); q.pop();` ke baad `it` ka dabba hat chuka, kachra aa sakta (test sanyog se pass ho jaate). Ya `&` hata ke copy lo. Queue, stack, heap teeno me.
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1565,12 +1499,10 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): WORD LADDER, {word, steps} jodi, padosi = har character a-z badal ke ──
+#### ── AKELA SAWAAL: WORD LADDER ──
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: padosi list me nahi diye; har character ko a se z badlo, set me mila = padosi. Mila to set se HATAO.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ WORD LADDER (LC-127)
 
@@ -1625,7 +1557,7 @@ Kyun:   a -> c seedha ek character badal ke. 2 word (a aur c).
 
 <details open><summary>Jod dekh</summary>
 
-upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti same hai. Shuruaat kitni jagah se, aur padosi kaise milenge, dono alag (10-Dec Arpan ne pakda).
+upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti same hai. Shuruaat kitni jagah se, aur padosi kaise milenge, dono alag.
 - Rotting me padosi grid ke 4 cells pehle se taiyaar the aur har level = ek minute. Yahan padosi kahin likhe hi nahi: kaun padosi hai, wo kaise dhoondhoge? aur level kya gin raha?
 - copy pe a -> c, list = [a,b,c] chala: level 1 me kaun, level 2 me kaun? c kis level pe mila?
 
@@ -1682,9 +1614,7 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 >
 > </details>
 >
-> - log se bhi cog banta hai. Phir push kyun nahi hua?
->
-> <details><summary>Atak gaya? Khol</summary>
+> <details><summary>log se bhi cog banta hai, phir push kyun nahi hua? (khol)</summary>
 >
 > - cog ko dog ne pakda tha, usi waqt `st.erase(word)` se set se hat gaya.
 > - log ko set me cog mila hi nahi.
@@ -1693,27 +1623,7 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **BFS kyun:** kam se kam kadam = level by level. cog pehli baar jis steps pe nikla, wahi sabse chhota.
-> - **a se z kyun:** padosi list me nahi diye. Ek character badal ke jo word bane aur st me ho, wahi padosi.
-> - **steps saath me kyun:** har word khud jaanta hai wo kitne number ka word hai, sz wala loop nahi chahiye.
-
-<br>
-
-> [!IMPORTANT]
-> **★ VISITED trick:** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
-
-<details><summary>EXAMPLE (hit -> cog, level-wise) (dry run ke baad khol)</summary>
-
-```
-★★ EXAMPLE (yahi yaad -> poora recall flash):  begin=hit, end=cog, dict={hot,dot,dog,lot,log,cog}
-    Level 1:  hit
-    Level 2:  hot                    (hit->hot)
-    Level 3:  dot, lot               (hot->dot, hot->lot)
-    Level 4:  dog, log               (dot->dog, lot->log)
-    Level 5:  cog == endWord -> 5    [hit hot dot dog cog = 5 WORDS]
-```
-
-</details>
+> - **steps saath me kyun:** har word khud jaanta hai wo kitne number ka word hai, `sz` wala loop nahi chahiye.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1763,9 +1673,7 @@ int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Course Schedule (LC-207) -> Build Order (ready me se sabse chhota pehle).**
 >
-> **★★ OA me 2 baar aaya (Lenskart, Neuron7). OA se pehle ek nazar zaroor.**
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **OA me 2 baar aaya. OA se pehle ek nazar zaroor.**
 
 ### ▸ COURSE SCHEDULE (LC-207)
 
@@ -1850,11 +1758,9 @@ Kyun:   1 ko 0 chahiye, 2 ko 1 chahiye, 0 ko 2 chahiye: 0 -> 1 -> 2 -> 0 gol cha
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **indegree kyun:** "a se pehle b" = teer. Jis pe koi teer nahi, use kisi ka wait nahi, wahi pehle padho.
-> - **queue kyun:** ek course padhte hi kuch naye ready ho sakte hain, unhe line me lagate jao.
 > - **ginti kyun:** gol chakkar (CYCLE) wale kabhi ready nahi hote, isliye ans chhota reh jaata.
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 0 ----> 1
@@ -1901,13 +1807,11 @@ bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche wale BUILD ORDER me.
+> **YE TEMPLATE AUR KAHAN?** Neeche wale BUILD ORDER me. Yahi code copy kar, bas:
 > ```
-> sawaal       module banao, ready me se sabse chhota pehle, poora order lautao
-> kyun wahi    "ye pehle, phir wo" = wahi teer, wahi indegree
-> bas          u = it[1], v = it[0]   ki jagah   u = it[0], v = it[1]     ([a -> b] = a pehle, phir b)
->              queue, front()         ki jagah   MIN-heap, top()          (ready me se chhota pehle)
->              true / false           ki jagah   ans, ya chakkar ho to {}
+> u = it[1], v = it[0]   ki jagah   u = it[0], v = it[1]     ([a -> b] = a pehle, phir b)
+> queue, front()         ki jagah   MIN-heap, top()          (ready me se chhota pehle)
+> true / false           ki jagah   ans, ya chakkar ho to {}
 > ```
 
 **Milte-julte (mann ho to):** LC-210 Course Schedule II · LC-802 Find Eventual Safe States
@@ -2029,7 +1933,7 @@ upar COURSE SCHEDULE ka bhai.
 >
 > </details>
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 0 ----> 1        2        3
@@ -2103,12 +2007,10 @@ vector<int> buildOrder(int n, vector<vector<int>> &deps) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): CLONE / deep-copy (BFS + map purana -> naya; map = cycle-rok + clone-dhundo) ──
+#### ── AKELA SAWAAL: CLONE GRAPH ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: map me purana -> naya. Naya nahi bana to banao, phir naye JODO.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ CLONE GRAPH (LC-133)
 
@@ -2151,7 +2053,7 @@ Kyun:   1 aur 2 ek doosre ke padosi. Dono ke naye clone, aur 1' ka padosi 2' (pu
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> Grill (24-Nov): "deep copy" padhte hi LC-138 Copy List with Random Pointer pe chala gaya, "graph" shabd chhoot gaya. Map wali baat sahi thi. Pehle dekh node me `neighbors` hai ya `next + random`.
+> "Deep copy" sun ke Copy List with Random Pointer pe gaya. Pehle dekh: node me `neighbors` hai ya `next + random`?
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -2181,9 +2083,7 @@ Kyun:   1 aur 2 ek doosre ke padosi. Dono ke naye clone, aur 1' ka padosi 2' (pu
 >             mp[it] = newClone;             padosi 2 mp me nahi: 2' banaya
 >             q.push(it);
 >
->         mp[curr]->neighbors.push_back(mp[it]);     1' ki list me 2'
->                                                    ye if ke BAHAR: 2 niklega to 1 pehle se mp me hoga,
->                                                    par 2' ki list me 1' phir bhi jodna hai
+>         mp[curr]->neighbors.push_back(mp[it]);     if ke BAHAR: node ek baar banta, jod har edge pe
 >
 > return mp[node];
 > ```
@@ -2204,11 +2104,9 @@ Kyun:   1 aur 2 ek doosre ke padosi. Dono ke naye clone, aur 1' ka padosi 2' (pu
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **BFS kyun:** sirf ek node diya hai, baaki tak uske padosi se hi pahunchoge.
-> - **map kyun:** do kaam ek saath. Dekh chuke ya nahi (cycle-rok), aur purane ka naya kaun hai (clone-dhundo).
-> - **do kaam alag kyun:** node ek baar banta hai, par jod har edge pe lagti hai.
+> - **map kyun:** do kaam ek saath. Dekh chuke ya nahi, aur purane ka naya kaun hai.
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 purana:  1 --- 2        copy:  1' --- 2'
@@ -2264,8 +2162,6 @@ Node *cloneGraph(Node *node) {
 
 > [!CAUTION]
 > **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Dijkstra -> Cheapest Flights Within K Stops (LC-787) -> Min Cost to Connect All Points (LC-1584, Prim).**
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ DIJKSTRA
 
@@ -2356,16 +2252,10 @@ Kyun:   source 1 hai, to node 1 tak 0. Node 0 tak sirf ek edge, weight 7.
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **heap kyun, queue kyun nahi:** edge pe weight hai. Kam edge ka matlab sasta nahi, isliye sabse sasta pehle nikaalo.
-> - **`dist[]` kyun:** ek node tak kai raaste, sabse sasta yaad rakhna hai.
 > - **purana parcha kyun:** sasta raasta milte hi naya parcha daala, par purana heap me pada rehta hai.
+> - **kab nahi:** weight MINUS ho to Dijkstra nahi, Bellman-Ford.
 
-<br>
-
-> [!IMPORTANT]
-> **PEHCHAAN / SAAR:** visited kyun nahi: dist[] + STALE-skip = visited ka kaam; strict relax -> undirected me bhi loop nahi
-> negative weight -> Dijkstra FAIL (dist ghatta rehta) -> Bellman-Ford.
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
        4
@@ -2406,7 +2296,7 @@ ans = dist [0,3,1,4]
 
 </details>
 
-<details><summary>{node, dist} ULTA likha to (trace) (dry run ke baad khol)</summary>
+<details><summary>{node, dist} ULTA likha to (trace) (khol)</summary>
 
 ```
   upar wale e.g. pe:
@@ -2595,12 +2485,9 @@ upar DIJKSTRA ka bhai.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **`dist[]` kyun:** src se dst tak ka KUL kiraya chahiye, Dijkstra jaisa.
-> - **queue kyun:** shart sirf sasta nahi, STOPS ki had bhi hai. Kam stop wale pehle nikalne chahiye. Queue me har cheez stops +1 se aati, isliye apne aap stops ke order me chalti (level = stops). dist[] sirf faltu push rokta.
-> - **stops saath me kyun:** ek hi shehar pe alag raaste alag stop le ke aate hain, har entry apna stops khud rakhe.
 > - **queue wali `distance` me jodo, `dist[node]` me nahi:** dist[node] me us raaste ka daam ho sakta jo zyada stop leta hai.
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
    0 --100--> 1 --600--> 3
@@ -2611,23 +2498,9 @@ upar DIJKSTRA ka bhai.
   (2->0 = 100, 1->2 = 100, 2->3 = 200)
 ```
 
-```
-queue {stops, node, dist}         dist[] = [0, INF, INF, INF]
-
-nikla {0, 0, 0} -> stops 0 <= 1, chalo
-   0->1: 0 + 100 < INF -> dist[1] = 100 -> daala {1, 1, 100}
-nikla {1, 1, 100} -> stops 1 <= 1, chalo
-   1->2: 100 + 100 < INF -> dist[2] = 200 -> daala {2, 2, 200}
-   1->3: 100 + 600 < INF -> dist[3] = 700 -> daala {2, 3, 700}
-nikla {2, 2, 200} -> stops 2 > 1 -> continue   (yahin se 2->3 = 400 banta, par 2 stop ho chuke)
-nikla {2, 3, 700} -> stops 2 > 1 -> continue
-
-ans = dist[3] = 700
-```
-
 </details>
 
-<details><summary>HEAP (dist se) lagaya to kyun toota (trace) (dry run ke baad khol)</summary>
+<details><summary>HEAP (dist se) lagaya to kyun toota (trace) (khol)</summary>
 
 ```
   n=4, 0->1(1), 0->2(5), 1->2(1), 2->3(1), src=0, dst=3, k=1  -> sahi jawab 6 (0->2->3)
@@ -2701,7 +2574,7 @@ int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal MIN COST TO CONNECT ALL POINTS (LC-1584, Prim) me ye nahi, DIJKSTRA ka code copy kar, bas:
+> **YE TEMPLATE AUR KAHAN?** Agla MIN COST TO CONNECT ALL POINTS (Prim): DIJKSTRA ka code copy kar, bas:
 > ```
 > edges diye nahi, points se khud banao
 > dist[]                 ki jagah   vis[] + sum
@@ -2918,12 +2791,10 @@ int minCostConnectPoints(vector<vector<int>> &points)
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): DSU / Union-Find (groups / same-set + edges ek-ek MERGE; BFS = pura traverse, DSU = incremental) ──
+#### ── AKELA SAWAAL: DSU ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, alag family: DSU.** Groups banane hain, edge ek-ek aati hai aur do group jodti hai.
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ DSU (Union-Find)
 
@@ -3036,8 +2907,6 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **leader kyun:** group ka naam chahiye. Do node ek group me = dono ka leader ek.
-> - **unite kyun:** edges ek-ek karke aati hain, har edge do alag group ko ek kar deti hai.
 > - **rank + seedha leader kyun:** tree lamba na ho, warna har baar leader dhoondhne me poora raasta chadhna padta.
 
 <details><summary><b>CODE</b> (poora)</summary>

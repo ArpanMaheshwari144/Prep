@@ -3,11 +3,9 @@
 > [!CAUTION]
 > ## Arpan bhai, ye HEAP hai.
 >
-> **BROAD IDEA:** baar-baar MIN ya MAX + data BADALTA -> HEAP (sort mahenga). top O(1), push/pop O(log n).
+> Baar-baar MIN ya MAX chahiye + data BADALTA rehta = HEAP. top O(1), push / pop O(log n).
 >
-> **Aasaan shabdon me:** asli sawaal har baar ek: **is sawaal me MIN-heap ya MAX-heap?**
->
-> Heap ke zyaadatar sawaal trick wale hain. Sabse pehle tay karo: yahan max lagega ya min.
+> Asli sawaal har baar ek: **is sawaal me MIN-heap ya MAX-heap?**
 
 **Is file ke upar:** KAB · kaunsa heap (RUK) · C++ syntax · comparator "b ko dekho" · do shart wala comparator · size k kyun · yahan nahi milengi
 
@@ -18,7 +16,7 @@
 <br>
 
 > [!IMPORTANT]
-> **KAB:** top-K · k-th largest / smallest · baar-baar min / max aur data badal raha · merge-k-lists · Dijkstra · median-stream. **REAL:** emergency-room (severity top pe).
+> **KAB:** top-K · k-th largest / smallest · baar-baar min / max aur data badal raha · merge-k-lists · Dijkstra · median-stream
 
 <br>
 
@@ -73,7 +71,7 @@
 
 <br>
 
-### DO SHART WALA COMPARATOR (time bada pehle, time barabar ho to naam ABC)
+<details><summary><b>DO SHART WALA COMPARATOR</b>: time bada pehle, barabar ho to naam ABC (C++ sort, PQ, Java) (khol)</summary>
 
 ```
    carol 60 · bob 30 · alice 60 · dan 90
@@ -113,6 +111,8 @@ list.sort(cmp);                                              // ya
 PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 ```
 
+</details>
+
 <br>
 
 ---
@@ -136,11 +136,12 @@ Heap SORTED nahi hota: bas parent apne bachchon se bada (max) ya chhota (min).
 
 <br>
 
-**★ YAHAN NAHI MILENGI** ("k-th / median" sun ke heap lagta hai, par nahi):
-- median of 2 sorted arrays  ->  PATTERN 7 (BINARY SEARCH)
-  - stream nahi hai — do SORTED array hain -> ek CUT dhoondo, O(log)
-- kth smallest in BST        ->  PATTERN 12 (TREES)
-  - BST ka INORDER khud sorted deta hai -> k-1 wala element, heap ki zaroorat nahi
+**HEAP LAGTA HAI, PAR NAHI:**
+
+```
+median of 2 sorted arrays     07 BINARY SEARCH     stream nahi, do SORTED array: ek CUT dhoondo
+kth smallest in BST           12 TREES             BST ka INORDER khud sorted deta hai
+```
 
 
 
@@ -151,12 +152,10 @@ Heap SORTED nahi hota: bas parent apne bachchon se bada (max) ya chhota (min).
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): LAST STONE WEIGHT, max-heap se do nikaalo, farak wapas ──
+#### ── AKELA SAWAAL: LAST STONE WEIGHT ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: MAX-heap. Do sabse bhaari nikaalo, takrao, farak bacha to wapas daalo.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ LAST STONE WEIGHT (LC-1046, Easy)
 
@@ -222,7 +221,7 @@ Kyun:   2 aur 2 barabar, dono khatam. Kuch nahi bacha, isliye 0.
 > return pq.empty() ? 0 : pq.top();            khaali jaanch pehle, warna top() crash
 > ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 MAX-heap: sabse bada upar
@@ -278,9 +277,7 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
 > [!CAUTION]
 > **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Kth Largest Element in an Array (LC-215) -> K Closest Points to Origin (LC-973) -> Top K Frequent Elements (LC-347).**
 >
-> Dhaancha = Kth Largest (tera hi code): heap ko k se bada mat hone do.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> Heap ko k se bada mat hone do.
 
 ### ▸ KTH LARGEST ELEMENT IN AN ARRAY (LC-215, Medium)
 
@@ -331,12 +328,7 @@ Kyun:   ek hi number, wahi sabse bada: 1.
 > return pq.top();                    ant me {5, 6}, top 5
 > ```
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **heap kyun:** har naye number pe turant pata chahiye ki paas wale k me sabse chhota kaun. `top()` wahi deta.
-> - **size k kyun:** heap k se bada nahi hota, isliye O(n log k). Poora sort O(n log n).
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 MIN-heap: sabse chhota upar (size > k pe top bahar)
@@ -463,7 +455,7 @@ upar KTH LARGEST ka bhai.
 > return ans;
 > ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 MAX-heap {dist, point}: sabse door upar
@@ -590,7 +582,7 @@ upar KTH LARGEST ka bhai.
 > return ans;
 > ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 MIN-heap {freq, num}: sabse kam freq upar
@@ -650,12 +642,10 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): MERGE K SORTED LISTS, har list ka pehla heap me, jo nikla USI ka next ──
+#### ── AKELA SAWAAL: MERGE K SORTED LISTS ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: shuru me har list ka PEHLA node heap me. Sabse chhota nikla, to USI list ka agla daalo.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ MERGE K SORTED LISTS (LC-23, Hard)
 
@@ -696,7 +686,7 @@ Kyun:   2 aur 1->3 ko milao: 1 (doosri se), 2 (pehli se), 3 (doosri se).
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> (17-Sep grill) "linked list" sunte hi LL ke khaane me dhoondha, nahi mila to maan liya "ki hi nahi". Wo HEAP me tha.
+> "Linked list" sun ke LL pe gaya. List sirf data hai: "k me se baar-baar sabse chhota" = HEAP.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -737,11 +727,9 @@ Kyun:   2 aur 1->3 ko milao: 1 (doosri se), 2 (pehli se), 3 (doosri se).
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **heap kyun:** har kadam "teeno aage walon me sabse chhota" chahiye, `top()` turant deta.
 > - **har list ka sirf ek node kyun:** list sorted hai, aage wala hi us list ka sabse chhota. Heap ka size max k.
-> - Ye sawaal **HEAP ke khaane me** hai, LL ke nahi: tool = heap, list sirf data.
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 L1:  1 -> 4 -> 5
@@ -808,7 +796,7 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal SORT NEARLY-SORTED me ye nahi, KTH LARGEST ka code copy kar, bas:
+> **YE TEMPLATE AUR KAHAN?** Agla SORT NEARLY-SORTED: KTH LARGEST ka code copy kar, bas:
 > ```
 > pq.size() > k        ki jagah     pq.size() > k + 1
 > sirf pq.pop()        ki jagah     ans me daalo, phir pop
@@ -824,12 +812,10 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): SORT NEARLY-SORTED, k + 1 ki khidki, bahar wala chhota pakka ──
+#### ── AKELA SAWAAL: SORT NEARLY-SORTED ──
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: sab ek-ek daalo; heap k + 1 se bada hua to chhota nikaalo, wo apni sahi jagah pe hai. Ant me bacha sab khaali karo.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ SORT NEARLY-SORTED (k-sorted) ARRAY
 
@@ -894,13 +880,7 @@ upar KTH LARGEST ka bhai.
 > return ans;
 > ```
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **heap kyun:** har baar "ab tak dekhe hue me sabse chhota" chahiye, aur naya number aata rehta.
-> - **size k + 1 kyun:** koi number apni jagah se k se zyada door nahi, to k + 1 dekh liye = sabse chhota pakka. (`> k` pe nikaala to bhi sahi: tab tak bhi k + 1 dekh chuke hote.)
-> - **poora arr kyun nahi:** wo O(n log n), sort jitna hi. k + 1 ka heap = O(n log k).
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 index :   0  1  2  3  4  5  6
@@ -963,12 +943,10 @@ vector<int> sortKSorted(vector<int> &arr, int k) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): TWO-HEAPS (do team, dono top = beech ke border) ──
+#### ── AKELA SAWAAL: FIND MEDIAN, DO HEAP ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: do team. maxHeap me CHHOTE, minHeap me BADE; dono ke top = beech ke border.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ FIND MEDIAN FROM DATA STREAM (LC-295)
 
@@ -1037,12 +1015,7 @@ Kyun:   sorted: 2, 5, 6, 6, 10 (odd). Beech wala (3rd) = 6.
 >     return maxHeap.top();                                  extra hamesha maxHeap me
 > ```
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **do heap kyun:** median ko sirf beech ke do number chahiye. Chhoti team ka sabse bada + badi team ka sabse chhota = wahi do.
-> - **sort kyun nahi:** number aate rehte, har baar poora sort mehenga. Heap me push O(log n), top turant.
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 maxH = MAX-heap (chhoti team, sabse bada upar) · minH = MIN-heap (badi team, sabse chhota upar)
@@ -1108,12 +1081,10 @@ public:
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): MAX-heap + greedy (har round sabse zyada wala lagao) ──
+#### ── AKELA SAWAAL: REORGANIZE STRING ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: max-heap {ginti, character}, har round DO alag nikaalo, saath likho, ek-ek ghatao.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ REORGANIZE STRING (LC-767)
 
@@ -1182,8 +1153,7 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 > priority_queue<pair<int, char>> maxHeap;            {ginti, character}, sabse zyada wala top pe
 > for (auto &it : mp)  maxHeap.push({it.second, it.first});
 >
-> while (maxHeap.size() > 1)                          do nikaalne hain, isliye > 1
-> -   ek nikaalo, likho, turant wapas daalo   FISLA: wahi phir top pe aa gaya, "abb" pe "bb" chipak gaye
+> while (maxHeap.size() > 1)                          DO alag ek saath. Ek nikaal ke wapas daala to "bb" chipak jaate
 >     auto it1 = maxHeap.top();  maxHeap.pop();
 >     auto it2 = maxHeap.top();  maxHeap.pop();
 >     ans += it1.second;
@@ -1203,20 +1173,9 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **heap kyun:** har round ginti badalti, phir bhi "abhi sabse zyada kaun" turant chahiye.
 > - **sabse zyada wala pehle kyun:** use sabse zyada diwaar chahiye. Ant ke liye chhoda to same paas-paas aa jaate.
-> - **do ek saath kyun:** do top = do ALAG character, isliye is round me same paas nahi aate.
 
-> [!IMPORTANT]
-> **FEASIBILITY** (dry-run se khud nikli): possible tabhi: (maxCount-1) gap <= (n-maxCount) baaki. (gap = diwaar)
->
-> aab: gap 2 - 1 = 1, baaki 3 - 2 = 1 -> 1 <= 1 OK
->
-> aaab: gap 3 - 1 = 2, baaki 4 - 3 = 1 -> 2 > 1 -> ""
->
-> (alag check na bhi rakho: aakhri bacha count>1 khud pakad leta)
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 MAX-heap {count, char}: sabse zyada count upar
@@ -1293,12 +1252,10 @@ string reorganizeString(string s) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): MIN-heap + vis[] (lazy delete) ──
+#### ── AKELA SAWAAL: THROTTLING ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: min-heap me {time, index}. Sabse chhota uthao, wo aur uske DONO padosi hata do (vis).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ THROTTLING — MIN UTHAO, PADOSI HATAO (Amazon OA)
 
@@ -1369,16 +1326,11 @@ Kyun:   teeno barabar, to chhota index pehle: index 0 ka 5 uthaya, index 1 hata.
 > return ans;
 > ```
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **heap kyun:** har kadam "bache hue me sabse chhota" chahiye, aur bache hue har kadam badalte.
-> - **vis kyun:** hata hua number heap me pada rehta. Upar aaye tab vis dekh ke chhod do (lazy delete).
-
 > [!IMPORTANT]
 > **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
 > yahan niyam tay (hamesha min) + ORIGINAL padosi -> koi choice nahi -> heap se simulate
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (khol)</summary>
 
 ```
 index:   0   1   2   3   4   5

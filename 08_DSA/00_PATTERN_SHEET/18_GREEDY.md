@@ -3,11 +3,11 @@
 > [!CAUTION]
 > ## Arpan bhai, ye GREEDY hai. Har sawaal ki apni trick.
 >
-> **Aasaan shabdon me:** abhi ka best chuno, aksar pehle SORT, phir ek baar me. Par greedy ka koi ek dhaancha nahi, isliye har sawaal ki trick alag yaad.
+> Abhi ka best chuno, aksar pehle SORT, phir ek hi pass. Koi ek dhaancha nahi, isliye har sawaal ki trick alag yaad.
 >
-> Task Scheduler aur Partition Labels kahin se jude nahi, dono ki apni trick.
+> **Greedy tabhi jab abhi ka best aage bhi best rahe, warna DP.**
 
-**Is file ke upar:** naksha (har sawaal ki ek-line trick) · KAB · greedy kab chalta (warna DP)
+**Is file ke upar:** naksha (har sawaal ki ek-line trick)
 
 <br>
 
@@ -15,7 +15,7 @@
 
 <br>
 
-**NAKSHA: har sawaal, uski ek trick** (box se hi uthayi, poora neeche)
+**NAKSHA: har sawaal, uski ek trick**
 
 | Sawaal | Trick |
 |---|---|
@@ -29,36 +29,14 @@
 
 <br>
 
----
-
-<br>
-
-> [!IMPORTANT]
-> **KAB:** har step pe abhi ka best chuno aur wo aage bhi best rahe · aksar pehle SORT, phir ek pass
-
-<br>
-
----
-
-<br>
-
-> [!IMPORTANT]
-> **BROAD IDEA:** har step pe ABHI-KA-BEST choice pakdo (local best), aage ki poori planning nahi.
-> Kaam karta SIRF jab abhi-ka-best = aage-bhi-best (greedy-choice property); warna DP (jo sab explore kare).
->
-> **SIGNATURE:** aksar pehle SORT (kisi key pe: size / finish-time) -> phir ek LINEAR pass me pick / skip.
-
-<br>
 <br>
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): sort + do pointer (chhoti cookie chhote bachhe ko) ──
+#### ── AKELA SAWAAL: ASSIGN COOKIES ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: dono sort, do pointer. Chhoti cookie chhote bachche ko.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ ASSIGN COOKIES (LC-455)
 
@@ -251,9 +229,7 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Jump Game -> Jump Game II.**
-> Dhyaan: naam same, chaal alag. Dono me `i + nums[i]` hai, par II me `l`, `r` ki range aur jumps ki ginti hai. Jump Game padh ke Jump Game II apne aap nahi banega, iska apna copy dry run chahiye.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Naam same, chaal alag.** Dono me `i + nums[i]`, par II me `l`, `r` ki range aur jumps ki ginti.
 
 ### ▸ JUMP GAME (LC-55)
 
@@ -317,7 +293,7 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
 > return maxReach >= nums.size() - 1;
 > ```
 >
-> <details><summary><b>FARTHEST YAAD NA AAYE TO: BRUTE SE SEEDHI</b> (dry run ke baad khol)</summary>
+> <details><summary><b>FARTHEST YAAD NA AAYE TO: BRUTE SE SEEDHI</b> (khol)</summary>
 >
 > - sawaal haan / na maang raha: ya to pahunch sakte ho ya nahi.
 > - 2 se main index 1 pe ya index 2 pe kood sakta hoon. choice hai mere paas, to ye recursion hai, ped ban raha.
@@ -332,10 +308,9 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **ek hi number (`maxReach`) kyun:** sawaal haan / na hai. Kis raaste se aaye farak nahi, bas sabse door kahan tak pahunche.
 > - **greedy kyun chalta:** sabse door tak pahunch gaye to beech ke har index pe bhi pahunch sakte (kam kadam bhi kood sakte ho).
 
-<details><summary>TASVEER (dono e.g. pe i+nums) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (dono e.g. pe i+nums) (khol)</summary>
 
 ```
 [2,3,1,1,4]   index:  0  1  2  3  4
@@ -369,7 +344,7 @@ bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche wale JUMP GAME II (LC-45) me, par sirf `i + nums[i]` wali line. Naam same, chaal alag.
+> **YE TEMPLATE AUR KAHAN?** Neeche wale JUMP GAME II (LC-45) me, par sirf `i + nums[i]` wali line.
 > ```
 >                JUMP GAME                    JUMP GAME II
 > sawaal         pahunch sakte? haan / na     sabse KAM kitni chhalaang? ginti
@@ -443,7 +418,7 @@ Kyun:   index 0 se sirf 1 kadam -> index 1. wahan se 1 kadam (2 tak kood sakte) 
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> 18-Dec grill (bus stop kahani): aakhri line "sabse KAM kitni bus" chhooti, Jump Game I (haan / na) bol diya, i > maxReach se shuru kiya. Dobara padha to ginti = l, r, farthest, jumps++. [2,3,1,1,4] -> 2.
+> Aakhri line "sabse KAM kitni" chhooti, Jump Game I (haan / na) bol diya.
 >
 > **Raasta:** sawaal ki AAKHRI line pe ungli. Kya poocha hai?
 >
@@ -470,7 +445,7 @@ upar JUMP GAME ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (naam same, chaal alag: ek chhalaang = ek RANGE)
+> **▸ COPY + TEMPLATE** (ek chhalaang = ek RANGE)
 >
 > ```diff
 > nums = 2 3 1 4 1 1 1 2             jawab 3
@@ -504,8 +479,7 @@ upar JUMP GAME ka bhai.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **range kyun:** ek jump me jitne index pahunch me aaye, un sabki chhalaang ginti same. Isliye sab ek saath. Har `i` pe `jumps++` kiya to har cell gin jaayega (`[2,3,1,1,4]` pe 4-5, jawab 2).
-> - **farthest kyun:** range me jo bhi index sabse door phenke wahi lo, tabhi chhalaang sabse kam.
+> - **range kyun:** ek jump me jitne index pahunch me aaye, un sabki chhalaang ginti same. Har `i` pe `jumps++` kiya to har cell gin jaayega.
 
 > [!CAUTION]
 > <details><summary><b>COPY PE: [2, 3, 1, 1, 4], har round l, r kya?</b> (template ke baad khol)</summary>
@@ -613,11 +587,8 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Neeche wale PARTITION LABELS (LC-763) me "end aage kheencho" wali yahi chaal, code uska apna.
 > ```
-> PARTITION LABELS (LC-763)
-> sawaal       string ke jitne zyada tukde ho sakein, har character sirf ek tukde me
-> kyun wahi    range me chalte-chalte uska end aage khisakta, end pe pahunche to range khatam
-> bas          end kheenchta:   i + nums[i]     ki jagah  character ki AAKHRI jagah
->              end pe:          jumps++         ki jagah  tukde ki length ans me
+> end kheenchta:   i + nums[i]     ki jagah  character ki AAKHRI jagah
+> end pe:          jumps++         ki jagah  tukde ki length ans me
 > ```
 
 **Milte-julte (mann ho to):** LC-1326 Minimum Number of Taps to Open to Water a Garden · LC-1024 Video Stitching
@@ -632,12 +603,10 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): NON-OVERLAPPING INTERVALS, takraav pe chhota end rakho ──
+#### ── AKELA SAWAAL: NON-OVERLAPPING INTERVALS ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai. Iski trick: takraav hua to count++, aur jiska END chhota wahi rakho.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ NON-OVERLAPPING INTERVALS (LC-435)
 
@@ -673,7 +642,7 @@ Kyun:   dono sirf 2 pe chhoote hain, overlap nahi. kuch hatana nahi.
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> dimaag har baar Insert Interval pe chala jaata (18-Aug, 13-Dec), kabhi line sweep pe. Sawaal ka shabd dekh:
+> Insert Interval pe chala gaya, do baar. Sawaal ka shabd dekh:
 >
 > - ek naya **JODO** = Insert Interval
 > - ek **SAATH kitne** = Meeting Rooms II
@@ -715,16 +684,8 @@ Kyun:   dono sirf 2 pe chhoote hain, overlap nahi. kuch hatana nahi.
 >
 > return count;
 > ```
->
-> <details><summary>MEETING ROOMS II aur INSERT INTERVAL se farak (khol)</summary>
->
-> **Dono ulte bhai, kabhi ek jaise lagte:** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
->
-> Dimaag Insert Interval pe jaaye to ruk: insert = ek naya JODO, ye = kitne HATAO.
->
-> </details>
 
-<details><summary>TASVEER (intervals time line pe) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (intervals time line pe) (khol)</summary>
 
 ```
 time:    1   2   3   4
@@ -805,12 +766,10 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): GAS STATION, tank minus hua to agle se shuru ──
+#### ── AKELA SAWAAL: GAS STATION ──
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: tank minus hua to tank = 0 aur index = i + 1; poora jod minus to -1, warna index.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ GAS STATION (LC-134)
 
@@ -880,7 +839,6 @@ Kyun:   index 4 se: tank 4-1 = 3, phir +5-4 = 4, +1-4 = 1, +2-1 = 2, +3-5 = 0.
 > ```
 >
 > </details>
->
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -981,12 +939,10 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): TASK SCHEDULER, maxFreq - 1 gadde, khaali slot bharo ──
+#### ── AKELA SAWAAL: TASK SCHEDULER ──
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: gadde = maxFreq - 1, idle = n * gadde, baaki task har ek min(mp[i], gadde) bharein; idle bacha to jodo.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ TASK SCHEDULER (LC-621)
 
@@ -1048,13 +1004,11 @@ Kyun:   A B idle idle A B idle idle A B = 10 unit.
 > **YE TEMPLATE YAHAN KYUN?**
 > - **sabse zyada wala pehle kyun:** gap sabse zyada wahi maangta. Uske gadde bana lo, baaki unhi me baith jaate.
 > - **khaali slot hi kyun gine:** kaam to utne hi lagne hain (`tasks.size()`), upar se sirf khaali baithna judta.
-> - **`gadde = maxFreq - 1` kyun:** `A _ _ A _ _ A`: gadde sirf do A ke BEECH, aakhri A ke baad koi gadda nahi. Gadda = poora gap, slot = ek khaali jagah: 2 gadde, 4 slot.
 
 > [!CAUTION]
 > <details><summary><b>TERMS: slot vs gadda</b> (SAHI / GALAT tasveer)</summary>
 >
 > ```
->    TERMS (mix mat kar — yahi confuse hua tha):
 >       _     = ek SLOT (ek unit time)
 >       _ _   = ek GADDA (do A ke BEECH ka poora gap) = n slots  (n=2 -> gadda me 2 slot)
 >       gadde = KITNE gadde/gap = maxFreq-1   (A _ _ A _ _ A  -> 2 gadde)
@@ -1108,12 +1062,10 @@ int leastInterval(vector<char> &tasks, int n) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): PARTITION LABELS, har char ka last index ──
+#### ── AKELA SAWAAL: PARTITION LABELS ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: pehle har char ka last index map me, phir end = max(end, last) badhao; tukda poora to j - i + 1 daalo, i = j + 1.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har char ka LAST index map me, end = max(end, last). j end pe pahuncha to tukda kaato.**
 
 ### ▸ PARTITION LABELS (LC-763)
 
@@ -1186,7 +1138,6 @@ upar JUMP GAME II ka bhai: is range me kitna door ja sakte, wahi chaal.
 > return ans;
 > ```
 >
->
 > <details><summary><b>BOARD PE DRY RUN: s = "ababcc"</b> (i khada, j chala, end khisaka)</summary>
 >
 > ```
@@ -1255,7 +1206,6 @@ upar JUMP GAME II ka bhai: is range me kitna door ja sakte, wahi chaal.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **mp pehle kyun:** tukda kahan khatam hoga, ye character ki aakhri jagah batati. Har baar aage dhoondhna na pade.
 > - **max kyun:** beech ka har character apni aakhri jagah laata. Sabse door wali tak tukda jaana hi padega.
 > - **end pe pahunchte hi kyun kaato:** andar ke saare character yahin khatam, aur jitni jaldi kaato utne zyada tukde.
 
@@ -1297,12 +1247,10 @@ vector<int> partitionLabels(string s) {
 
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): HAND OF STRAIGHTS, har group sabse chhote patte se ──
+#### ── AKELA SAWAAL: HAND OF STRAIGHTS ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: map me ginti. Har group SABSE CHHOTE bache patte se shuru, kyunki usse chhota koi hai hi nahi jo use apne group me le.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: map me ginti. Har group SABSE CHHOTE bache patte se shuru, usse chhota koi hai hi nahi.**
 
 ### ▸ HAND OF STRAIGHTS (LC-846)
 
@@ -1359,11 +1307,6 @@ Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
 > ```
 >
 > **`mp.begin()->first`:** `begin()` iterator deta hai, isliye `.` nahi `->`. `first` = patta, `second` = ginti.
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **sabse chhota = group ka shuru:** usse chhota koi nahi, to wo beech me aa hi nahi sakta. Yahi greedy hai.
-> - **map:** key sorted rehti, `mp.begin()` = sabse chhota.
 
 <details><summary><b>CODE</b> (poora, teri ★ lines ke saath)</summary>
 
