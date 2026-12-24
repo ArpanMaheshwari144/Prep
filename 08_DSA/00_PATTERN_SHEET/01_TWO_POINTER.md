@@ -958,6 +958,15 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal REVERSE VOWELS (LC-345) me ye nahi, VALID PALINDROME (FULL) ka code copy kar, bas:
+> ```
+> !isalnum           ki jagah     !isVowel
+> same ho to andar   ki jagah     dono vowel ho to swap, phir dono andar
+> left <= right      ki jagah     left < right
+> return false                    hata do, yahan galat kuch hota hi nahi
+> ```
+
 **Milte-julte (mann ho to):** LC-1216 Valid Palindrome III
 
 
@@ -1017,6 +1026,32 @@ upar VALID PALINDROME (FULL) ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE** = upar wala VALID PALINDROME (FULL) copy kar, `!isalnum` ki jagah `!isVowel`, milane ki jagah SWAP
+>
+> ```
+> index :  0   1   2   3   4
+> s     :  h   e   l   l   o              jawab "holle"
+>
+> int left = 0,  right = s.size() - 1;
+>
+> while (left < right)                     mil gaye to ruko, akela character khud se swap nahi
+>
+>     if (isVowel(s[left]) && isVowel(s[right]))
+>         swap(s[left], s[right]);         left 1 (e), right 4 (o):  "holle"
+>         left++;
+>         right--;
+>     else if (!isVowel(s[left]))
+>         left++;                          left 0 (h): sirf wahi ungli hili, right wahin
+>     else
+>         right--;                         left vowel pe khada hai, right nahi
+>
+> return s;
+>
+> isVowel me bade A E I O U bhi           "IceCreAm" me I aur A bhi vowel
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH**
 >
 > ```
@@ -1047,6 +1082,8 @@ upar VALID PALINDROME (FULL) ka bhai.
 > - **left vowel nahi -> `left++`, warna `right--`.**
 > - **`left < right`:** mil gaye to ruko, akele character ko khud se swap nahi.
 > - **`isVowel` me bade A E I O U bhi.**
+>
+> </details>
 >
 > </details>
 
