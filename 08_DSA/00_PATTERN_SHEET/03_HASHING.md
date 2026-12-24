@@ -1,50 +1,31 @@
 ## PATTERN 3 — HASHING
 
 > [!CAUTION]
-> ## Arpan bhai, ye HASHING hai. Ek chaal jo baar-baar aati hai, ise yaad rakh:
->
-> **Pehle map me partner DEKHO, phir apna DAALO.**
-> Ulta kiya to number khud se hi jodi bana lega: Two Sum me `mp[nums[i]] = i` check ke BAAD.
-
-**Is file ke upar:** KAB · ek dhaancha (pehle dekho, phir daalo) · milte-julte
-
-<br>
-
----
+> ## Arpan bhai, ye HASHING hai. Map / set me dekhna O(1).
 
 <br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** hashmap/hashset = O(1) lookup. "pehle dekha?" / "complement hai?" / count -> O(n).
+> **KAB:** "pehle dekha?" · "jodi hai?" · "kitni baar aaya?" · ek jaise ko ek group me
 >
-> **KAB:** "pehle dekha?" · "jodi / complement hai?" · "kitni baar aaya?" · grouping (anagram)
+> ```
+> SAWAAL KYA MAANG RAHA          MAP / SET ME KYA               JAISE
 >
-> **Aasaan shabdon me:** map / set me dekhna O(1), poora kaam O(n).
+> jodi ka index                  value -> index                 Two Sum
+> kitni jodi                     rem -> ginti                   Pairs Divisible by K
+> ginti same hai?                character -> ginti             Valid Anagram
+> ek group me kaun               sorted shabd -> list           Group Anagrams
+> dono taraf pakka rishta        DO map, a -> b aur b -> a      Isomorphic, Word Pattern
+> lagaataar number               set                            Longest Consecutive
+> har naam ka alag hisaab        naam -> ginti / jod            Server Error, CSV Marks
+> ```
 
-<br>
+> [!TIP]
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ JODI\ ME\ PEHLE\ DEKHO,\ PHIR\ APNA\ DAALO}}}$
+>
+> Ulta kiya to number khud se hi jodi bana lega: Two Sum me `mp[nums[i]] = i` check ke BAAD.
 
----
-
-<br>
-
-**★ MILTE-JULTE** (longest consecutive vs LIS): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE B dekh.
-
-<br>
-
----
-
-<br>
-
-### COMMON SKELETON (seen / complement / count family -- ek pass):
-
-```
-    map/set banao                      // kabhi PRELOAD: two-sum khaali · subarray-sum-k -> mp{0:1}
-    for x in arr:
-        CHECK pehle                    // map me complement/seen/count hai? -> ans use/count
-        UPDATE baad                    // map me x daalo / count++ (warna x KHUD se match kar leta)
-```
-
-Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output · longest-consec = set-membership. Ye skeleton sirf "seen / complement / count" family ke liye.
+**LONGEST CONSECUTIVE ya LIS?** order mat dekho, bas num + 1 hai ya nahi = set · left se right badhta order = LIS (17 DP).
 
 
 
@@ -58,7 +39,7 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Isomorphic Strings (LC-205) -> Word Pattern (LC-290).**
 >
-> DO map, dono taraf ka rishta pakka. **Pehle sawaal padh,** template neeche hai.
+> DO map, dono taraf ka rishta pakka.
 
 ### ▸ ISOMORPHIC STRINGS (LC-205)
 
@@ -101,7 +82,7 @@ Kyun:   s :  p  a  p  e  r
 > return true;
 > ```
 
-<details><summary>TRUE / FALSE wala chal ke (dry run ke baad khol)</summary>
+<details><summary>Dry run: ek TRUE wala, ek FALSE wala (khol)</summary>
 
 - TRUE wala chal ke: "egg", "add"
 - i=0: e aur a dono naye -> e ke a, a ke e (mp1[e]=a, mp2[a]=e)
@@ -269,12 +250,10 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): TWO SUM, partner pehle dekha? check pehle, daalo baad ──
+#### ── AKELA SAWAAL: TWO SUM ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: map me (target - number) pehle dhoondho, mila to dono index; phir apna number daalo.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: map me (target - number) pehle dhoondho, mila to dono index; phir apna number daalo.**
 
 ### ▸ TWO SUM (LC-1)
 
@@ -354,12 +333,10 @@ vector<int> twoSum(vector<int> &nums, int target) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): VALID ANAGRAM, ek map me ++ aur -- ──
+#### ── AKELA SAWAAL: VALID ANAGRAM ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: s pe ++, t pe --, sab 0 bache to anagram.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: s pe ++, t pe --, sab 0 bache to anagram.**
 
 ### ▸ VALID ANAGRAM (LC-242)
 
@@ -448,12 +425,10 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): GROUP ANAGRAMS, sorted string = chaabi ──
+#### ── AKELA SAWAAL: GROUP ANAGRAMS ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har shabd ko sort karo, wahi map ki chaabi.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: har shabd ko sort karo, wahi map ki key.**
 
 ### ▸ GROUP ANAGRAMS (LC-49)
 
@@ -500,7 +475,7 @@ upar VALID ANAGRAM se milta-julta, par iski apni trick.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (sorted shabd = map ki chaabi)
+> **▸ COPY + TEMPLATE**
 >
 > ```
 > strs = "ab"  "ba"  "b"                       jawab [ab, ba]  [b]
@@ -518,9 +493,6 @@ upar VALID ANAGRAM se milta-julta, par iski apni trick.
 >
 > return ans;
 > ```
-
-> [!IMPORTANT]
-> **Brute se KEY ka CACHE:** brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -553,17 +525,10 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 <br>
 <br>
 
-> [!NOTE]
-> **SUBARRAY SUM EQUALS K (LC-560) aur LONGEST SUBARRAY WITH SUM K ab 04 PREFIX SUM me hain.** Divisible by K aur XOR K ke saath, chaaron ek hi template.
-
-<br>
-
-#### ── AKELA SAWAAL (koi parivaar nahi): COUNT PAIRS DIVISIBLE, partner ka rem map me ──
+#### ── AKELA SAWAAL: COUNT PAIRS DIVISIBLE BY K ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: number ka rem nikaalo, partner ka rem `(k - rem) % k` map me dhoondho, phir apna daalo.** Two Sum jaisa hi: jodi = do ALAG number, tukda nahi.
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: partner ka rem `(k - rem) % k` map me dhoondho, phir apna rem daalo.** Two Sum jaisa hi.
 
 ### ▸ COUNT PAIRS DIVISIBLE BY K
 
@@ -631,11 +596,9 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 <br>
 
 > [!IMPORTANT]
-> **Brute se hashmap CACHE:** brute har jodi O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n). `mp[partner]` jitna, utne pair bane.
->
-> **Prefix nahi:** prefix sirf SUBARRAY ke liye. Yahan JODI = 2 alag element. K-diff pairs me bhi wahi: har num ke liye `num + k` set me dhoondho.
+> **Prefix nahi:** prefix sirf SUBARRAY ke liye. Yahan JODI = 2 alag element.
 
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
+<details><summary>Dry run (khol)</summary>
 
 ```
 nums=[1,2,3,4,5], k=3  ->  4 pairs
@@ -682,12 +645,10 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): LONGEST CONSECUTIVE, sirf chain ke SHURU se gino ──
+#### ── AKELA SAWAAL: LONGEST CONSECUTIVE ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.**
 
 ### ▸ LONGEST CONSECUTIVE SEQUENCE (LC-128)
 
@@ -750,10 +711,10 @@ Kyun:   0, 1, 2 = chain 3. dohra 1 chain lambi nahi karta.
 > return ans == INT_MIN ? 0 : ans;    khaali array pe 0
 > ```
 
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
+<details><summary>Dry run (khol)</summary>
 
 ```
-DRY-RUN [100,4,200,1,3,2]  set={1,2,3,4,100,200}:
+[100,4,200,1,3,2]  set={1,2,3,4,100,200}:
   100 -> 99 nahi -> START -> 101? nahi        -> count=1
   4   -> 3 HAI   -> beech ka -> skip
   200 -> 199 nahi-> START -> 201? nahi         -> count=1
@@ -799,12 +760,10 @@ int longestConsecutive(vector<int> &nums) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): MAJORITY, candidate aur count ki kaat ──
+#### ── AKELA SAWAAL: MAJORITY ELEMENT ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: same mila to count++, alag mila to count--, 0 hua to naya candidate.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: same mila to count++, alag mila to count--, 0 hua to naya candidate.**
 
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
 
@@ -860,9 +819,6 @@ Kyun:   ek hi number, 1 baar > 1/2 = 0.
 > return candidate;
 > ```
 
-> [!IMPORTANT]
-> **Map wala seedha tareeka:** mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -896,12 +852,10 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): DISAPPEARED, value ke ghar pe minus ka nishaan ──
+#### ── AKELA SAWAAL: NUMBERS DISAPPEARED ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har value ke index (value - 1) pe minus laga do, jo index plus bacha wahi gayab number.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: har value ke ghar (index value - 1) pe minus laga do, jo index plus bacha wahi gayab number.**
 
 ### ▸ FIND ALL NUMBERS DISAPPEARED IN AN ARRAY (LC-448)
 
@@ -937,7 +891,7 @@ Kyun:   n = 3, 1, 2, 3 teeno maujood. kuch gayab nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (har value ka ghar = index value - 1, ghar pe MINUS laga do)
+> **▸ COPY + TEMPLATE**
 >
 > ```
 > index :  0   1
@@ -955,7 +909,7 @@ Kyun:   n = 3, 1, 2, 3 teeno maujood. kuch gayab nahi.
 > return ans;
 > ```
 
-<details><summary>DRY RUN: [4,3,2,7,8,2,3,1] -> [5,6] (dry run ke baad khol)</summary>
+<details><summary>Dry run: [4,3,2,7,8,2,3,1] -> [5,6] (khol)</summary>
 
 ```
 TRICK: har value ka apna ghar = index (value - 1)      4 ka ghar index 3, 1 ka ghar index 0
@@ -1018,12 +972,10 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): ENCODE / DECODE, har string ke aage "length#" ──
+#### ── AKELA SAWAAL: ENCODE / DECODE ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage length likh do, phir decode me seedha utne character utha lo.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai, aur `i` ka koodna board pe.
+> **Arpan bhai, trick: aage "length#" likh do, decode me seedha utne character utha lo.**
 
 ### ▸ ENCODE AND DECODE STRINGS (LC-271)
 
@@ -1181,12 +1133,10 @@ vector<string> decode(string s) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): SERVER ERROR STREAK, har server ki apni lagaataar ginti ──
+#### ── AKELA SAWAAL: SERVER ERROR STREAK ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: key = server, error pe ginti++, 3 hui to alert aur 0; success pe seedha 0 (lagaataar toota).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: key = server, error pe ginti++, 3 hui to alert aur 0; success pe seedha 0.**
 
 ### ▸ SERVER ERROR STREAK  (03/11)
 
@@ -1225,7 +1175,7 @@ Kyun:   error 1, 2, 3 -> alert, ginti 0.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (key = server, har ek ki apni lagaataar ginti)
+> **▸ COPY + TEMPLATE**
 >
 > ```
 > s1 500 error,   s2 200 success,   s1 500 error,   s3 500 error,   s1 500 error       jawab 1
@@ -1252,9 +1202,9 @@ Kyun:   error 1, 2, 3 -> alert, ginti 0.
 > ```
 
 > [!IMPORTANT]
-> **Pench, KISKA lagaataar:** beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)
+> **Window kyun nahi:** beech me DOOSRE server ki lines aati hain. "KISKA lagaataar?" = wahi key.
 
-<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
+<details><summary>Dry run (khol)</summary>
 
 ```
 line               s1   s2   s3        (har server ki apni ginti)
@@ -1304,12 +1254,10 @@ int countAlerts(vector<string> &logs) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): CSV MARKS TOTAL, comma pe todo, naam ka jod ──
+#### ── AKELA SAWAAL: CSV MARKS TOTAL ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: `getline` se comma pe todo, `stoi` se number, `map` (unordered nahi) khud alphabetical order deta.** `>>` sirf space pe rukta, comma pe nahi.
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: `getline` se comma pe todo, `stoi` se number.** `>>` sirf space pe rukta, comma pe nahi.
 
 ### ▸ CSV MARKS TOTAL  (03/13)
 
@@ -1396,5 +1344,3 @@ map<string, int> totalMarks(vector<string> &lines) {
 </details>
 
 **Milte-julte (mann ho to):** LC-1086 High Five
-
-> SHIFT MINUTES (03/14, "HH:MM") ab yahan nahi: wo map nahi, ghadi ka hisaab hai -> [00_SHURUAAT/03_TRICKS](00_SHURUAAT/03_TRICKS.md) TRICK 3 (14-Dec).

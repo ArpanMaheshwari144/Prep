@@ -1,28 +1,21 @@
-## PATTERN 00 — SORTING (19-Dec, naya)
+## PATTERN 00 — SORTING
 
 > [!CAUTION]
-> ## Arpan bhai, ye SORTING hai. Sabse pehle sikhaya jaata, isliye sabse upar.
->
-> **Aasaan shabdon me:** array ko aadha-aadha TODTE jao jab tak ek-ek number na bache (ek number apne aap sorted). Phir do sorted hisson ko JODTE jao (merge), chhota pehle.
->
-> **Jod:** do hisse jodne wala kaam MERGE SORTED ARRAY (LC-88) wala hi hai.
-
-**Is file ke upar:** kab (merge sort ki tasveer uske template me)
-
-<br>
-
----
+> ## Arpan bhai, ye SORTING hai.
 
 <br>
 
 > [!IMPORTANT]
-> **KAB:** `sort()` mana ho, ya sort karte-karte kuch GINNA ho (Count Inversions = merge sort + ek ginti line, isi file me). Time O(n log n).
+> **KAB:**
 >
-> **Do kaam, do function (dono void, array `&` se, wahi array sort hota):** `mergeSort` = todo, `merge` = jodo.
+> ```
+> SAWAAL ME YE SHABD                       LAGAO             JAISE
 >
-> **KAB CYCLIC SORT:** array me 1 se n tak ke number, swap se sort karna ho ya swap GINNE hon. Har number ki kursi = `number - 1`. Time O(n). (Shift phir Swap = isi pe, isi file me.)
->
-> **KAB GHOOMTI GINTI:** wahi cheez `k` din baad hi dobara mil sakti ho. Poore chakkar = `/`, bacha hua = `%`. (Gym Plan, sabse neeche.)
+> sort() mana hai                          Merge Sort        todo, phir do sorted hisse jodo    O(n log n)
+> sort karte-karte GINNA hai               Merge Sort        Count Inversions, ek line zyada
+> 1 se n tak ke number, swap se            Cyclic Sort       har number ki kursi = number - 1   O(n)
+> k din baad hi dobara mil sakta           ghoomti ginti     Gym Plan:  days / g  aur  days % g
+> ```
 
 <br>
 
@@ -33,9 +26,9 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MERGE SORT  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Merge Sort (GFG) / Sort an Array (LC-912) -> Count Inversions (GFG).** Todo jab tak ek na bache, phir do sorted hisse jodo; Count Inversions me jodte-jodte gino.
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Merge Sort -> Count Inversions.**
 >
-> **Pehle sawaal padh.** Template har sawaal ke neeche hai.
+> Todo jab tak ek na bache, phir do sorted hisse jodo; Count Inversions me jodte-jodte gino.
 
 ### ▸ MERGE SORT (GFG) / SORT AN ARRAY (LC-912)
 
@@ -70,8 +63,6 @@ Kyun:   minus wale bhi chhote se bade.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy pe tasveer bana.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -329,8 +320,6 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, merge sort hi hai. Bas jodte waqt gino.**
->
 > **▸ COPY + TEMPLATE** = upar wala MERGE SORT poora copy kar, bas `merge` ke else me ek line jod
 >
 > ```diff
@@ -360,7 +349,7 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 >
 > <details><summary>Striver ki video se farak (khol)</summary>
 >
-> Striver ki video ka code alag dhaancha (ek temp array, `left` / `right` pointer, `mid - left + 1`); tera L / R copy wala, isliye `n1 - i`.
+> Striver ki video me ek temp array hai, isliye `mid - left + 1`. Yahan L / R ki copy hai, isliye `n1 - i`.
 >
 > </details>
 
@@ -459,9 +448,9 @@ long long countInversions(vector<int> &nums)
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: CYCLIC SORT  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Cyclic Sort -> Shift phir Swap (PayPal OA).** Array me 1 se n tak ke number. Har number ki apni kursi = `number - 1` (index 0 se). Jab tak kursi pe sahi number na aaye, use uski kursi se swap karo.
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Cyclic Sort -> Shift phir Swap (PayPal OA).**
 >
-> **Pehle sawaal padh.** Template har sawaal ke neeche hai.
+> Har number ki kursi = `number - 1`. Jab tak kursi pe sahi number na aaye, use uski kursi se swap karo.
 
 ### ▸ CYCLIC SORT
 
@@ -495,8 +484,6 @@ Kyun:   sab pehle se apni kursi pe.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, kursi wali tasveer bana.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -566,7 +553,7 @@ Milte-julte (mann ho to): LC-41 First Missing Positive (isi kursi wali trick pe)
 
 <br>
 
-### ▸ SHIFT PHIR SWAP SE SORT (PayPal OA, 17-Dec)
+### ▸ SHIFT PHIR SWAP SE SORT (PayPal OA)
 
 Code: [00_SORTING/04_shift_phir_swap.cpp](../00_SORTING/04_shift_phir_swap.cpp)
 
@@ -642,8 +629,8 @@ Kyun:   pehle se sorted, na shift na swap.
 >
 > <details><summary>Baaki asli fisle (khol)</summary>
 >
-> - (20-Dec) shift me `arr.push_back(arr[i])` socha, hamesha `arr[0]`: [4, 5, 1, 2, 3] pe i = 1 se 5 peeche jaata, ye left shift nahi.
-> - (20-Dec) `mini` me sirf swap gina, `shift + swap` chahiye: [4, 1, 2, 3] pe 1 shift + 0 swap = 1, shift bhi ek operation.
+> - shift me `arr.push_back(arr[i])` socha, hamesha `arr[0]`: [4, 5, 1, 2, 3] pe i = 1 se 5 peeche jaata, ye left shift nahi.
+> - `mini` me sirf swap gina, `shift + swap` chahiye: [4, 1, 2, 3] pe 1 shift + 0 swap = 1, shift bhi ek operation.
 >
 > </details>
 
@@ -696,12 +683,10 @@ int countMinimumOperations(vector<int> arr)
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): GYM PLAN, ghoomti ginti (days / g aur days % g) ──
+#### ── AKELA SAWAAL: GYM PLAN ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: sabse badi k + 1 machine ghoomti rehti hain. `days / g` = kitne poore chakkar, `days % g` = kitne din bache.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: sabse badi g = k + 1 machine ghoomti rehti hain. `days / g` = poore chakkar, `days % g` = bache din.**
 
 ### ▸ GYM PLAN (Claude ka banaya, asli OA nahi)
 
@@ -737,8 +722,6 @@ Kyun:   2 din me dono machine ho gayi, teesre din dono band.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, copy pe din likh, har din ke neeche machine.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff

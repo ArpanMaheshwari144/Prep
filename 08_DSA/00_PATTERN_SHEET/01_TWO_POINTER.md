@@ -3,30 +3,26 @@
 > [!CAUTION]
 > ## Arpan bhai, ye TWO POINTER hai.
 >
-> **BROAD IDEA:** do pointer (dono taraf se, ya slow-fast) -> ek saath move karke O(n).
->
-> **Aasaan shabdon me:** do ungli, ek saath chalao: dono edge se andar, ya ek tez ek dheere. Ek hi chakkar me kaam, O(n).
->
-> **Pehli chaabi:** same number door-door baithe hain (3 Sum) to pehle SORT.
-
-**Is file ke upar:** KAB · milte-julte
-
-<br>
-
----
+> Do ungli, ek saath chalao: dono edge se andar, ya ek tez ek dheere. Ek hi chakkar me kaam, O(n).
 
 <br>
 
 > [!IMPORTANT]
-> **KAB:** array SORTED hai aur do number ki jodi chahiye · ya array me IN-PLACE kuch hatana / aage karna hai
+> **KAB:**
+>
+> ```
+> SAWAAL ME YE SHABD                       UNGLI KAHAN                 JAISE
+>
+> in-place hatao / aage karo               slow, fast dono 0 se        Move Zeroes, Remove Dup
+> aage-peeche same?                        dono edge, milao            Palindrome
+> SORTED me jodi, jod = target             dono edge, jod dekho        Two Sum II, 3Sum (pehle SORT)
+> do deewar ke beech paani                 dono edge, chhoti hilao     Container, Trapping
+> sorted hai, bada peeche se bharo         dono edge, k peeche se      Squares, Merge Sorted
+> 0, 1, 2 teen hisse                       low, mid, high              Sort Colors
+> ek string doosri me usi order me         har string pe ek            Is Subsequence
+> ```
 
-<br>
-
----
-
-<br>
-
-**★ MILTE-JULTE** (container / trapping / histogram): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE A dekh.
+**CONTAINER** = do line ke beech sabse bada paani · **TRAPPING** = har gaddhe ka paani JODO · **HISTOGRAM** = sabse bada EK block (06 STACK).
 
 
 
@@ -38,9 +34,9 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: SLOW / FAST OVERWRITE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Move Zeroes (LC-283) -> Remove Duplicates from Sorted Array (LC-26) -> Remove Element (LC-27).**
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Move Zeroes -> Remove Duplicates -> Remove Element.**
 >
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> `fast` har index padhta, `slow` likhne ki jagah pakde rakhta.
 
 ### ▸ MOVE ZEROES (LC-283)
 
@@ -92,44 +88,6 @@ Kyun:   non-zero 4, 5, 6 usi order me aage, teeno 0 end me.
 >     fast++;                              if ke BAHAR, har baar
 > ```
 >
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> nums :  0   1   0   3   12
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> non-zero 1, 3, 12 usi order me aage, dono 0 peeche  ->  [1, 3, 12, 0, 0]
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> index 0   0    -> chhod
-> index 1   1    -> non-zero, index 0 pe baitha     [1, 0, 0, 3, 12]
-> index 2   0    -> chhod
-> index 3   3    -> non-zero, ye kis index pe baithega?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Ek ungli har index padh rahi hai. "Agla non-zero kis index pe baithega", ye kaun yaad rakhega, aur wo kab aage badhega?
-> 2. Index 2 ke 0 pe padhne wali ungli aage badhi ya ruki? Wo har index pe badhti hai ya sirf non-zero pe?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **slow = agla non-zero kahan baithega, fast = har index padhta.** Dono 0 se.
-> - **non-zero pe swap PEHLE, phir `slow++`:** jagah bhar gayi tabhi slow aage.
-> - **`fast++` har baar, `if` ke BAHAR.**
->
-> </details>
->
-> </details>
-
-> [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: Move Zeroes (LC-283), nums = [0, 1, 0, 3, 12]</b> (slow kab khada, kab hila)</summary>
 >
 > ```
@@ -280,7 +238,7 @@ upar MOVE ZEROES ka bhai.
 >
 > <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
-> **▸ COPY PE LIKH** (tera pehla test)
+> **▸ COPY PE LIKH**
 >
 > ```
 > index :  0   1   2
@@ -335,7 +293,7 @@ int removeDuplicates(vector<int> &nums) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal REMOVE ELEMENT (LC-27) me ye nahi, MOVE ZEROES ka code copy kar, bas:
+> **YE TEMPLATE AUR KAHAN?** Agla REMOVE ELEMENT (LC-27): MOVE ZEROES ka code copy kar, bas:
 > ```
 > nums[fast] != 0     ki jagah     nums[fast] != val
 > swap                ki jagah     nums[slow] = nums[fast]
@@ -486,9 +444,9 @@ int removeElement(vector<int> &nums, int val) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: LEFT / RIGHT COMPARE-CONVERGE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Valid Palindrome (Simple) -> Valid Palindrome (LC-125) -> Valid Palindrome II (LC-680) -> Reverse Vowels of a String (LC-345).**
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Palindrome Simple -> Full -> Palindrome II -> Reverse Vowels.**
 >
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> Dono edge se andar, same ho to dono hilo.
 
 ### ▸ VALID PALINDROME (SIMPLE)
 
@@ -760,7 +718,7 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal VALID PALINDROME II (LC-680) me ye nahi, VALID PALINDROME (SIMPLE) ka code copy kar, bas:
+> **YE TEMPLATE AUR KAHAN?** Agla VALID PALINDROME II (LC-680): SIMPLE ka code copy kar, bas:
 > ```
 > return false     ki jagah     return isPalindrome(s, left + 1, right) || isPalindrome(s, left, right - 1);
 >                               ek hatane ka mauka hai: left wala hatao ya right wala
@@ -953,7 +911,7 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal REVERSE VOWELS (LC-345) me ye nahi, VALID PALINDROME (FULL) ka code copy kar, bas:
+> **YE TEMPLATE AUR KAHAN?** Agla REVERSE VOWELS (LC-345): PALINDROME FULL ka code copy kar, bas:
 > ```
 > !isalnum           ki jagah     !isVowel
 > same ho to andar   ki jagah     dono vowel ho to swap, phir dono andar
@@ -1126,11 +1084,9 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: LEFT / RIGHT BY-VALUE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Container With Most Water (LC-11) -> Two Sum II - Input Array Is Sorted (LC-167) -> Sum of Square Numbers (LC-633) -> 3Sum (LC-15).**
+> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Container -> Two Sum II -> Sum of Squares -> 3Sum.**
 >
 > Dono edges se do ungli, VALUE dekh ke ek ko andar.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ CONTAINER WITH MOST WATER (LC-11)
 
@@ -1194,7 +1150,7 @@ Kyun:   dono sire wale 4 (index 0 aur 4): chhoti 4 x distance 4 = 16.
 > - **dono edge se kyun:** distance sabse bada wahin. Andar aate gaye to distance sirf ghatega.
 > - **chhoti ungli hi kyun:** paani wahi rok rahi hai. Use hataye bina area badh hi nahi sakta.
 
-<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
+<details><summary>Tasveer (khol)</summary>
 
 ```
 height
@@ -1443,7 +1399,7 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal 3SUM (LC-15) me ye nahi, upar wale TWO SUM II ka code copy kar, bas:
+> **YE TEMPLATE AUR KAHAN?** Agla 3SUM (LC-15): TWO SUM II ka code copy kar, bas:
 > ```
 > pehle sort
 > ek number i pakka karo, baaki do ka jod = -nums[i]
@@ -1535,7 +1491,6 @@ upar TWO SUM II ka bhai.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **ek number pakka kyun:** teen ungli ek saath nahi sambhalti. Ek pakka kiya to bacha Two Sum II.
 > - **sort kyun:** jod chhota ho to low aage, bada ho to high peeche, ye sorted pe hi chalta.
 > - **dohra teen jagah kyun:** i, low, high, teeno se wahi group dobara aa sakta.
 
@@ -1628,9 +1583,9 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FILL FROM END  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Squares of a Sorted Array (LC-977) -> Merge Sorted Array (LC-88).**
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Squares of a Sorted Array -> Merge Sorted Array.**
 >
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> Bada number hamesha kisi sire pe, isliye ans PEECHE se bharo.
 
 ### ▸ SQUARES OF A SORTED ARRAY (LC-977)
 
@@ -1661,7 +1616,7 @@ Kyun:   square: 49, 9, 4, 9, 121.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (bada square hamesha kisi SIRE pe, isliye ans peeche se bharo)
+> **▸ COPY + TEMPLATE**
 >
 > ```
 > index :   0    1   2   3   4
@@ -1837,44 +1792,6 @@ upar SQUARES OF SORTED ARR ka bhai.
 >     nums1[k] = nums2[j];  j--;  k--;
 > ```
 >
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> nums1 :  1   2   3   _   _   _      (m = 3, peeche 3 khaali)
-> nums2 :  2   5   6                  (n = 3)
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> nums1 = [1, 2, 2, 3, 5, 6]
-> ```
->
-> **▸ CODE KI TARAH CHAL** (peeche se)
->
-> ```
-> index 5   3 vs 6   bada 6 -> index 5    [1, 2, 3, _, _, 6]
-> index 4   3 vs 5   bada 5 -> index 4    [1, 2, 3, _, 5, 6]
-> index 3   3 vs 2   bada 3 -> kis array ke kis index se padha?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Aage se bharte to nums1 ka 1, 2, 3 mit jaata? Aakhri khaali index 5, ye m aur n se kaise nikaala?
-> 2. Ant me koi ek array khatam hoga. nums2 bacha to kya karna padega? nums1 bacha to kuch karna padega?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **naya array nahi, peeche se bharo:** `i = m - 1`, `j = n - 1`, `k = m + n - 1`.
-> - **bada `nums1[k]` pe.** Barabar -> `else` me (nums1[i]), warna kuch nahi chalta.
-> - **loop `i >= 0 && j >= 0`.** Bacha nums2 -> `nums1[k] = nums2[j]` zaroori; bacha nums1 pehle se apni jagah.
->
-> </details>
->
-> </details>
-
-> [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: Merge Sorted Array (LC-88), nums1 = [1, 2, 3, _, _, _], nums2 = [2, 5, 6]</b> (k peeche se bharta)</summary>
 >
 > ```
@@ -1990,12 +1907,10 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): SORT COLORS, teen ungli (low, mid, high) ──
+#### ── AKELA SAWAAL: SORT COLORS ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: teen ungli, padhta sirf mid hai; 0 mila to low se swap (dono aage), 2 mila to high se swap (high peeche, mid wahin).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: teen ungli, padhta sirf mid. 0 to low se swap (dono aage), 2 to high se swap (mid wahin).**
 
 ### ▸ SORT COLORS (LC-75)
 
@@ -2052,45 +1967,6 @@ Kyun:   do 0, do 1, ek 2. pehle 0 0, phir 1 1, phir 2.
 >         high--;                              mid++ NAHI, high se jo 0 aaya wo abhi dekha nahi
 > ```
 >
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> index:  0  1  2
-> nums :  1  2  0
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 0 aage, 1 beech, 2 peeche  ->  [0, 1, 2]
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> index 0   1   -> beech wala, chhod, aage padh
-> index 1   2   -> peeche jaana, index 2 ke 0 se badlo    [1, 0, 2]
-> index 1   0   -> index 1 pe naya 0 aaya, tune dekha? padhne wali ungli abhi aage badhaye ya nahi?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. "Agla 0 kahan baithega" aur "agla 2 kahan baithega", ye do jagah kaun yaad rakhega?
-> 2. Peeche se badli karke jo aaya, wo bina dekhe chhod diya to? Aur aage se badli karke jo aaya, wo pehle dekha hua hai ya nahi?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **teen ungli:** `low` = agla 0 kahan, `mid` = padhne wali, `high` = agla 2 kahan.
-> - **0 -> `swap(low, mid)`, `low++`, `mid++`** (low se aaya number pehle hi dekha hua). **1 -> sirf `mid++`.**
-> - **2 -> `swap(mid, high)`, sirf `high--`, `mid++` NAHI:** high se aaya number abhi dekha nahi.
-> - **`while (mid <= high)`:** index 1 pe padhna band karte to `[1, 0, 2]` reh jaata.
->
-> </details>
->
-> </details>
-
-> [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: nums = [1, 2, 0]</b> (2 mila to mid kahan khada)</summary>
 >
 > ```
@@ -2160,12 +2036,10 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): SORT BY PARITY, do ungli aamne-saamne ──
+#### ── AKELA SAWAAL: SORT BY PARITY ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: left pe odd aur right pe even ho tabhi swap, phir dono andar.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: left pe odd aur right pe even ho tabhi swap, phir dono andar.**
 
 ### ▸ SORT ARRAY BY PARITY (LC-905)
 
@@ -2300,12 +2174,10 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): IS SUBSEQUENCE, match hua to dono aage, warna sirf j ──
+#### ── AKELA SAWAAL: IS SUBSEQUENCE ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: s[i] == t[j] pe dono aage, warna sirf j aage; ant me i ne poori s paar ki to true.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: s[i] == t[j] pe dono aage, warna sirf j. Ant me i ne poori s paar ki to true.**
 
 ### ▸ IS SUBSEQUENCE (LC-392)
 
@@ -2437,12 +2309,10 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): TRAPPING RAIN WATER, chhoti DEEWAR pe faisla ──
+#### ── AKELA SAWAAL: TRAPPING RAIN WATER ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: jo deewar chhoti (height[left] <= height[right]) usi taraf faisla; leftMax bada to paani jodo, warna leftMax badlo.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: jo deewar chhoti usi taraf faisla. leftMax bada to paani jodo, warna leftMax badlo.**
 
 ### ▸ TRAPPING RAIN WATER (LC-42)
 
@@ -2482,23 +2352,7 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> - 23-Sep grill: pattern me stack / histogram bol diya ("maine mix kar diya stack ka, bol diya histogram"). Trapping = har gaddhe ka paani JODO, two pointer + leftMax / rightMax. Histogram = sabse bada EK block, stack. 1-Dec ko ulta bhi hua (histogram sun ke trapping pe gaya).
->
-> **PEHCHAAN KAISE:** sahi jawab 9. Har index ke upar paani likh:
->
-> ```
-> height :  4   2   0   3   2   5
-> paani  :  0   2   4   1   2   0
-> ```
->
-> - Sawaal in sabka JOD maang raha hai, ya sabse bada EK block?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - JOD = Trapping, two pointer + leftMax / rightMax.
-> - Sabse bada EK block hota to Histogram, stack.
->
-> </details>
+> **TRAPPING** = har gaddhe ka paani JODO, two pointer. **HISTOGRAM** = sabse bada EK block, stack. Dono ulte bol diye the.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -2536,7 +2390,7 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 > return ans;
 > ```
 >
-> <details><summary>BRUTE se kaise nikla (dry run ke baad khol)</summary>
+> <details><summary>BRUTE se kaise nikla (khol)</summary>
 >
 > - **BRUTE PE CHALAO** (pehle ye, jawab mat dekh): [0,1,0,2,1,0,1,3,2,1,2,1] me index 5 (height 0) pe khade ho: paani kitna rukega? kis-kis ko dekhna pada, kis taraf? pehle bar (index 0) pe kya? har bar pe yahi dobara karoge to kitna kaam? kya pehle se rakh loge?
 > - **BRUTE SE KAISE NIKLA** (Arpan, 5-Dec): har bar pe khade ho -> peeche sabse oonchi building, aage sabse oonchi building, dono ka min - apni height = paani ([0,1,0,2,1,0,1,3,2,1,2,1] me index 5: peeche 2, aage 3, min 2, 2 - 0 = 2). Pehla bar: left deewar nahi, paani beh jaata. Har bar pe peeche / aage dobara dhoondhna bekaar -> do array (leftMax, rightMax), ya do variable leftMax / rightMax + do pointer: chhoti taraf chalo, ans += max - apni height.
@@ -2545,10 +2399,9 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **leftMax / rightMax kyun:** ek bar pe paani uski left aur right ki sabse oonchi deewar se tay hota: min(leftMax, rightMax) - height. min isliye ki chhoti side se bah jaata. (O(n) space wala: leftMax[] aage se, rightMax[] peeche se bharo.)
-> - **ek hi round me ek bar kyun:** chhoti taraf ki had pakki ho chuki, doosri taraf badi deewar khadi hai. e.g. leftMax = 2, rightMax = 3: left wale bar pe paani = 2 - height. Right me beech me kuch bhi ho, kam se kam 3 ki deewar to hai hi, to had 2 hi rahegi.
-> - **faisla DEEWAR pe kyun:** jahan dono ungli milti hain wo cell gina hi nahi jaata. Deewar dekh ke chale to dono sabse unchi deewar pe milte hain, wahan paani hota hi nahi. Max dekh ke chale to `[4,1,4,1]` pe 0 aata, sahi 3.
-> - **jodna kyun, max nahi:** har gaddhe ka paani chahiye, sabse bada ek nahi.
+> - **paani = min(leftMax, rightMax) - height:** chhoti side se bah jaata, isliye min.
+> - **chhoti deewar wali taraf hi kyun:** doosri taraf usse badi deewar pakki khadi hai, to had chhoti wali hi rahegi.
+> - **faisla DEEWAR pe kyun:** leftMax / rightMax dekh ke chale to `[4,1,4,1]` pe 0 aata, sahi 3.
 
 > [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: height = [4, 1, 4, 1]</b> (chhoti deewar wali ungli hilti)</summary>
@@ -2586,7 +2439,7 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 >
 > </details>
 
-<details><summary>TASVEER + DRY RUN: [4,2,0,3,2,5] -> 9 (dry run ke baad khol)</summary>
+<details><summary>Tasveer + dry run, bada example: [4,2,0,3,2,5] -> 9 (khol)</summary>
 
 ```
 height 5 |                 #
@@ -2599,7 +2452,7 @@ height 1 |  #  #  ~  #  #  #
    height   4  2  0  3  2  5
    paani    0  2  4  1  2  0   = 9   (har khambe pe: kitne ~ uske upar)
 
-tere code se (left=0, right=5, leftMax=0, rightMax=0, ans=0):
+code se (left=0, right=5, leftMax=0, rightMax=0, ans=0):
 
 kadam  left right  h[left] <= h[right]?   andar kya hua                      leftMax  ans
   1     0    5      4 <= 5  haan          leftMax 0 > 4 ? nahi -> nayi deewar    4      0
@@ -2645,9 +2498,6 @@ int trap(vector<int> &height) {             // O(1) space, two pointer
 
 </details>
 
-> [!NOTE]
-> Ungli hilane wali chaal (chhoti deewar wali ungli andar) upar CONTAINER (LC-11) me bhi hai.
-
 **Milte-julte (mann ho to):** LC-11 Container With Most Water · LC-407 Trapping Rain Water II (2D, dhaancha alag)
 
 
@@ -2657,12 +2507,10 @@ int trap(vector<int> &height) {             // O(1) space, two pointer
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): PALINDROMIC SUBSTRINGS, har index se beech se bahar phailo ──
+#### ── AKELA SAWAAL: PALINDROMIC SUBSTRINGS ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har i pe do baar solve (odd ek mid, even do mid), aur jab tak dono taraf same tab tak bahar phailo, har baar count++.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: har i pe do baar solve (beech me EK, beech me DO), same rahe tab tak bahar phailo.**
 
 ### ▸ PALINDROMIC SUBSTRINGS (LC-647)
 
@@ -2700,14 +2548,12 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> Substring lagaatar hai, skip nahi, to choice (recursion) nahi. Odd length ka ek mid, even ke do mid (`"abba"` me `bb` centre).
->
-> - 18-Sep grill (LC-5 Longest Palindromic Substring, "babad" -> "bab"): "SW + anagram" bola. Palindrome window badhne pe kabhi banta kabhi tootta, chhota kab karna koi niyam nahi = SW nahi. Beech se dono taraf phailo (isi sawaal ka engine).
+> **PALINDROME SUBSTRING = SW nahi, beech se bahar phailo.** Window badhne pe palindrome kabhi banta kabhi tootta.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (har index ko beech maan ke dono taraf phailo)
+> **▸ COPY + TEMPLATE**
 >
 > ```
 > index :  0   1   2
@@ -2729,60 +2575,12 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 > return count;
 > ```
 >
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH**
+> <details><summary>Tasveer: beech me EK, beech me DO (khol)</summary>
 >
 > ```
-> index:  0  1  2
-> s    :  a  a  a
-> ```
+> odd  (beech me EK):   a  a [a] a       solve(i, i)
+> even (beech me DO):   a [a  a] a       solve(i, i + 1)
 >
-> **▸ AANKH SE DEKH**
->
-> ```
-> a, a, a (3)  +  "aa", "aa" (2)  +  "aaa" (1)  =  6
-> ```
->
-> **▸ VIDEO WALI TASVEER** (MIK, "aaaa", index 0-3)
->
-> ```
-> odd  (beech me EK):   a  a [a] a       i = beech     -> solve(i, i)
-> even (beech me DO):   a [a  a] a       i, j = beech  -> solve(i, i + 1)
->
-> dono me:   <- i      j ->     (jab tak dono same, bahar phailo)
-> ```
->
-> **▸ CODE KI TARAH CHAL** (har index ko beech maan ke dono taraf phail)
->
-> ```
-> beech 0     'a'    -> palindrome, left me kuch nahi, ruko
-> beech 0-1   "aa"   -> palindrome
-> beech 1     'a'    -> palindrome, phaila 0..2 "aaa" -> palindrome. ginti kab-kab badhi?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Index 1 (akela) se kitni baar phaila aur kitne palindrome mile? Ginti har phailav pe badhegi, ya phailna rukne ke baad ek baar?
-> 2. Index 2-3 ke beech: index 3 hai hi nahi. Pehle `s[2] == s[3]` padha aur range baad me dekhi, to?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **har index pe do beech:** ek character wala `solve(i, i)`, do character wala `solve(i, i + 1)`.
-> - **`while (i >= 0 && j < s.size() && s[i] == s[j])`:** range PEHLE, phir milao. Har match pe `count++` (ant me ek baar nahi).
-> - **`int &count`:** phailne ka kaam alag function me, bina `&` bahar wali ginti badhti hi nahi.
->
-> </details>
->
-> </details>
-
-> [!IMPORTANT]
-> **Kahani:** beech wala khada ho ke dono taraf poochta, "tum dono same ho? aa jao mere paas".
-> Same hue to palindrome bana, phir agli jodi se poochta.
-
-> [!CAUTION]
-> <details><summary><b>TASVEER: "abcba", ek hi beech se 3 palindrome</b> (template ke baad khol)</summary>
->
-> ```
 >     a  b  c  b  a
 >           ^            "c"        <- center se shuru
 >        ^  ^  ^         "bcb"      <- ek kadam phaila (b==b)

@@ -3,30 +3,25 @@
 > [!CAUTION]
 > ## Arpan bhai, ye PREFIX SUM hai.
 >
-> **BROAD IDEA:** running sum pehle se rakho -> range/left-right sum O(1) (baar-baar loop nahi).
->
-> **Aasaan shabdon me:** chalta jod pehle se rakh lo, phir kisi bhi tukde ka jod ek ghatao se: `sum[j] - sum[i - 1]`.
->
-> **Guna bhi prefix hai:** Product Except Self me left wala guna aur right wala guna, wahi roop.
-
-**Is file ke upar:** KAB · milte-julte (map me pehle 0 = SUBARRAY SUM K, LC-560 ke dabbe me)
-
-<br>
-
----
+> Chalta jod pehle se rakh lo, phir kisi bhi tukde ka jod ek ghatao se: `sum[j] - sum[i - 1]`.
 
 <br>
 
 > [!IMPORTANT]
-> **KAB:** range sum baar-baar · "kitne subarray ka sum = K" (negative bhi) · left sum = right sum
-
-<br>
-
----
-
-<br>
-
-**★ MILTE-JULTE** (max sum vs count sum == K): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.
+> **KAB:**
+>
+> ```
+> SAWAAL ME YE SHABD                    KYA RAKHO                     JAISE
+>
+> left ka jod = right ka jod            totalSum, chalta leftSum      Pivot Index
+> khud ko chhod ke sabka guna           left ka guna, right ka guna   Product Except Self
+> kitne tukde ka jod THEEK k            mp: sum -> kitni baar         Subarray Sum K
+> tukda k se poora kate                 mp: rem -> kitni baar         Divisible by K
+> tukde ka XOR k                        mp: xor -> kitni baar         XOR K
+> SABSE LAMBA tukda, jod k              mp: sum -> pehla index        Longest Sum K
+>
+> SABSE BADA jod                        prefix nahi, Kadane           10 KADANE
+> ```
 
 
 
@@ -42,8 +37,6 @@
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find Pivot Index (LC-724) -> Product of Array Except Self (LC-238).**
 >
 > i pe khade ho, KHUD ko chhod ke left wala aur right wala. PEHLE use karo, PHIR apna jodo.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ FIND PIVOT INDEX (LC-724)
 
@@ -248,12 +241,10 @@ vector<int> productExceptSelf(vector<int> &nums) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
+#### ── AKELA SAWAAL: HIGHEST ALTITUDE ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: seedha running sum.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: seedha running sum.**
 
 ### ▸ FIND THE HIGHEST ALTITUDE (LC-1732)
 
@@ -336,8 +327,6 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
 > **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Subarray Sum Equals K (LC-560) -> Subarray Sums Divisible by K (LC-974) -> Count Subarrays with XOR K -> Longest Subarray with Sum K.**
 >
 > Chaaron me wahi khel: chalta jod, aur map me peeche ka jod. PEHLE dhoondho, PHIR apna daalo.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ SUBARRAY SUM EQUALS K (LC-560)
 
@@ -392,15 +381,15 @@ Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
 > ```
 
 > [!CAUTION]
-> **`mp[0] = 1` kyun:** `[1, 1, 1]`, k = 2: index 1 pe sum 2, sum - k = 0. Map me 0 na ho to shuru wala `[1, 1]` chhoot jaata, 1 aata (sahi 2).
+> ```
+> tukda = abhi ka sum - peeche ka sum = k     ->     peeche ka sum = sum - k     (k - sum nahi)
+> ```
 >
-> **`sum - k` kyun, `k - sum` nahi:** `[1, 2, 3]`, k = 3: index 2 pe sum 6. Kaatna 6 - 3 = 3 hai; `k - sum` = -3 kabhi bana hi nahi.
->
-> **Kab:** ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho. Tukda = abhi ka sum - peeche ka sum. To peeche ka sum = sum - k. Wahi map me dhoondte hain. Minus number aa sakte, isliye SW nahi.
+> **SW kyun nahi:** minus number aa sakte hain.
 
-<details><summary><b>SUM - K KYUN CHALTA HAI, dry run</b> (template ke baad khol)</summary>
+<details><summary>Dry run: sum - k kyun chalta hai (khol)</summary>
 
-Hum dhadadhad aage chalte hain aur sum jodte jaate hain. sum = yahan tak ka poora jod. sum - k nikaalte hain: agar wo peeche kahin sum ban ke map me pada hai, to wahan ke BAAD se yahan tak ka jod theek k hai.
+sum - k peeche kahin sum ban ke map me pada hai, to wahan ke BAAD se yahan tak ka jod theek k hai.
 
 ```
 [1,2,3], k=3      shuru: mp = {0:1}
@@ -613,11 +602,13 @@ upar SUBARRAY SUM = K aur DIVISIBLE BY K ka bhai.
 <br>
 
 > [!IMPORTANT]
-> **x ^ x = 0** (same number khud se XOR = gayab)
+> **`xorr ^ k` kyun:** `x ^ x = 0`, yaani XOR me "ghatana" bhi XOR hi hai.
 >
-> (shuru se j tak XOR) ^ (shuru se i tak XOR) = beech ka XOR (common hissa kat gaya) -> idx 3 tak 4^2^2^6 = 2, idx 0 tak 4 -> 2 ^ 4 = 6 = [2,2,6]
+> ```
+> beech ka XOR = abhi ka ^ peeche ka = k     ->     peeche ka = abhi ka ^ k
 >
-> beech wala = k chahiye -> pichhla XOR = abhi ka XOR ^ k -> map me dekho kitni baar aaya -> idx 3 pe xorr = 2 -> 2 ^ 6 = 4 -> 4 pehle 2 baar (idx 0, idx 2) -> count += 2 ([2,2,6], [6])
+> index 3 pe:   xorr = 2,   2 ^ 6 = 4,   4 pehle 2 baar bana     ->     count += 2     [2, 2, 6]  [6]
+> ```
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -741,12 +732,9 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > **-1 hi kyun, 0 kyun nahi:** ungli se gin, index 0, 1, 2, 3 = chaar number. `mp[0] = 0` rakhte to 3 - 0 = 3, ek number kam. -1 se 3 - (-1) = 4, sahi.
 
-<details><summary>Dry run, [3,-1,4,-2,2,1], k = 4 (dry run ke baad khol)</summary>
+<details><summary>Dry run, doosra example: [3,-1,4,-2,2,1], k = 4 (khol)</summary>
 
 ```
-Wahi trick: dhadadhad chalo, sum jodo, sum - k map me dhoondo. Mila to wahan ke baad se yahan tak jod = k.
-Bas yahan map me PEHLA index rakha, to length = i - mp[sum - k].
-
 [3,-1,4,-2,2,1], k=4      shuru: mp = {0:-1}
 
 i  num  sum  sum-k  map me?          length        ans   map me daala
@@ -794,7 +782,7 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ BARABAR\ JEET\ HAAR\ =\ PREFIX\ {+}\ MAP}}}$
 >
-> (24-Dec grill) "Sabse lamba tukda jisme jeet aur haar BARABAR" sun ke sliding window bola tha. Ye isi sawaal ka bhai hai.
+> **FISLA:** "sabse lamba tukda jisme jeet aur haar BARABAR" pe sliding window bola. Ye isi sawaal ka bhai hai.
 >
 > ```
 > nateeja :  J   J   J   H   H   J   H          J = +1,  H = -1
@@ -805,9 +793,7 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 >
 > **Window kyun nahi:** J aaya, 1 jeet 0 haar. Left badhaun ya right? Koi batane wala nahi, +1 aur -1 dono hain.
 >
-> $\color{#FF4D4D}{\large\pmb{\mathbf{BARABAR\ DIKHE:\ EK\ KO\ {+}1,\ DOOSRE\ KO\ {-}1,\ PHIR\ PREFIX\ {+}\ MAP}}}$
->
-> Code upar wala hi, bas k = 0.
+> **Ek ko +1, doosre ko -1, phir code upar wala hi, bas k = 0.**
 
 **Milte-julte (mann ho to):** LC-525 Contiguous Array (yahi upar wala, 0 aur 1 me)
 
@@ -821,12 +807,10 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): COUNT SUBARRAYS WITH MAX == K, lastWall aur lastK ──
+#### ── AKELA SAWAAL: COUNT SUBARRAYS WITH MAX == K ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: K se bada = deewar (lastWall), K mila to lastK; lastK deewar ke baad ho to count += lastK - lastWall.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: K se bada = deewar (lastWall), K mila to lastK. `count += lastK - lastWall`.**
 
 ### ▸ COUNT SUBARRAYS WITH MAX == K
 
@@ -894,7 +878,7 @@ Kyun:   3 kahin hai hi nahi, kisi subarray ka max 3 nahi ban sakta.
 >
 > "subarray" dekh ke SW ya "max" dekh ke stack mat pakdo: ek simple scan kaafi hai.
 
-<details><summary>tasveer (K se bada = DEEWAR) (dry run ke baad khol)</summary>
+<details><summary>Tasveer: K se bada = DEEWAR (khol)</summary>
 
 ```
 [8, 2, 1, 3, 4, 5, 1, 10],  K = 3      (K se bada = DEEWAR)
@@ -1011,15 +995,5 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
 </details>
 
 **Milte-julte (mann ho to):** LC-795 Number of Subarrays with Bounded Maximum
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-> [!NOTE]
-> **CORPORATE FLIGHT BOOKINGS (LC-1109) ab 15 INTERVALS me hai**, Meeting Rooms II aur Car Pooling ke saath, teeno ek hi template.
 
 

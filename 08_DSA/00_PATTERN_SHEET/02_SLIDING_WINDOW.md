@@ -3,9 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye SLIDING WINDOW hai.
 >
-> **ONE SKELETON:** sirf 2 cheez badalti: (1) inner IF (fixed, ek remove) ya WHILE (variable, jab tak invalid) (2) "WINDOW BAD" kya + kya track. baaki dhaancha har baar SAME.
->
-> **Aasaan shabdon me:** ek hi dhaancha: j aage badhao (andar lo), window kharab hui to i aage (bahar nikaalo), phir ans. Badalti sirf do cheez: IF ya WHILE, aur "kharab" kya hai.
+> Ek hi dhaancha: j aage badhao (andar lo), window kharab hui to i aage (bahar nikaalo), phir ans. Badalti sirf do cheez: IF ya WHILE, aur "kharab" kya hai.
 
 **Is file ke upar:** KAB · IF ya WHILE (RUK) · ek dhaancha · kab NAHI
 
@@ -29,18 +27,10 @@
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ SIZE\ FIX\ =\ IF,\ SIZE\ SHART\ PE\ =\ WHILE}}}$
 >
-> **IF vs WHILE (ye confusion CLEAR kar) -> SAWAAL: "window ka SIZE fix hai, ya condition pe depend?"**
->
 > ```
 > IF     nums = [2,1,5], k = 2 :   [2 1] 5   ->   2 [1 5]                  ek andar, EK bahar. bas.
 > WHILE  s = "abba", j = 2     :   [a b b]   ->   a [b b]   ->   a b [b]   ek andar, DO bahar (a, phir purana b)
 > ```
->
-> · $\color{orange}{\textbf{SIZE fix}}$ (koi number diya: k-elements ya p.length()) -> $\color{orange}{\textbf{IF}}$ (ek add, ek remove, size wahi rehta).   [Max-Sum-of-K · Anagram]
->
-> · $\color{lime}{\textbf{SIZE condition pe}}$ (sum/distinct/repeat/product) -> $\color{lime}{\textbf{WHILE}}$ (jab tak invalid, ek se zyada nikal sakte).  [baaki sab]
->
-> **Aasaan shabdon me:** size TAY hai to har kadam EK aaya, EK gaya -> ek `if` kaafi. Size tay nahi to ek naya aane pe pata nahi kitne nikaalne padenge -> `while`. Sawaal khud bata deta hai, ratna nahi.
 >
 > | Is file me | andar | `ans` kahan |
 > |---|---|---|
@@ -48,10 +38,6 @@
 > | Contains Duplicate II | **IF** (sirf purana nikaalne ko) | if se PEHLE, `st.count` pe |
 > | LAMBA WALE (saaton) · Subarray Product Less Than K | **WHILE** (kharab hai tab tak nikaalo) | while ke BAAD |
 > | Minimum Size Subarray Sum · Minimum Window Substring | **WHILE** (theek hai tab tak nikaalo) | while ke ANDAR |
->
-> **`ans` kahan, kyun:**
-> - **Lamba wale (Fruit Into Baskets):** `while` tab tak chalta jab tak window KHARAB (`mp.size() > 2`). Bahar aate hi window apne aap sahi, kuch karna nahi -> `ans` while ke BAAD.
-> - **Chhota wale (Minimum Window Substring):** `while` tab tak chalta jab tak window SAHI. Aur chhoti mil sakti, har chhoti sahi window jawab ho sakti -> `ans` while ke ANDAR.
 
 <br>
 
@@ -59,9 +45,7 @@
 
 <br>
 
-### ONE SKELETON (fixed + variable DONO isi pe -- ye poora khel)
-
-[track] · [INVALID kab -> shrink] · [ans]
+### EK DHAANCHA (sab isi pe)
 
 ```
     i = 0, j = 0
@@ -81,20 +65,19 @@
 
 <br>
 
-### Kab NAHI, aur ek edge
+### Kab NAHI
 
 > [!WARNING]
-> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
+> **MINUS number + sum wali WHILE window = SW NAHI, prefix + map.** Size FIX (`if`) ho to minus me bhi chalti.
 >
-> - jab number minus bhi hon, sum wali window: nums = [4,-2,1], sabse lambi subarray jiska sum <= 3. window chala, sum 3 se bada hote hi left se nikaal: kitni length mili? ab saare subarray ka sum haath se likh: [4,-2,1] ka sum kitna? window ne kya chhoda, baad me aaya -2 sum ko kya kar deta hai? dekh.
-> - size fix ho to bhi toot-ta hai kya: wahi nums = [4,-2,1], size 2 ki window ka sabse bada sum dry run kar, haath se nikaale jawab se milao. dekh.
+> <details><summary>Kyun? Copy pe chalao (khol)</summary>
 >
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
+> ```
+> nums = [4,-2,1],  sabse lambi jiska sum <= 3
 >
-> **KAB NAHI:** variable window jisme SUM pe shrink ho (sum > k pe chhota karo), aur numbers NEGATIVE hon -> sum ghat jaata,
-> "bada ho gaya, chhota karo" wala faisla toot jaata -> wahan prefix + map. Fixed size window negative ke saath bhi chalti.
->
-> </details>
+> 4 aaya, sum 4 > 3, window ne 4 nikaal diya, ab [-2,1], length 2 hi mili
+> par poore [4,-2,1] ka sum 3, length 3 sahi: baad me aaya -2 sum ghata deta
+> ```
 >
 > </details>
 
@@ -106,11 +89,9 @@
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: LAMBA WALE  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Longest Substring Without Repeating Characters (LC-3) -> Longest Repeating Character Replacement (LC-424) -> Max Consecutive Ones III (LC-1004) -> Fruit Into Baskets (LC-904) -> Longest Substring with At Most K Distinct Characters (LC-340) -> Subarrays with K Different Integers (LC-992) -> Get Equal Substrings Within Budget (LC-1208).**
+> **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke:** No-Repeat -> Character Replacement -> Consecutive Ones III -> Fruit -> At Most K -> K Different -> Budget.
 >
 > Kharab hote hi chhota karo, while ke BAAD ans.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (LC-3)
 
@@ -152,11 +133,12 @@ Kyun:   khaali string, koi substring hi nahi.
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ ANS\ WHILE\ KE\ BAAD,\ BINA\ KISI\ IF\ KE}}}$
 >
-> **Ye padh (LAMBA WALE parivaar ki chaabi).**
+> While khatam hua matlab window ab theek hai, jaanchna kya.
 >
-> **KEY:** shrink ke BAAD window $\color{orange}{\textbf{HAMESHA valid}}$ -> ans UNCONDITIONAL (koi if(==k) nahi).
->
-> **LENGTH ya COUNT:** length -> max(ans, j-i+1) · subarray COUNT -> count += (j-i+1) (window size).
+> ```
+> LENGTH maangi      ans = max(ans, j - i + 1);
+> GINTI maangi       count += j - i + 1;
+> ```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -181,10 +163,6 @@ Kyun:   khaali string, koi substring hi nahi.
 >
 > return ans == INT_MIN ? 0 : ans;
 > ```
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **map kyun:** naya character aate hi seedha pata chale wo window me pehle se hai ya nahi.
 
 > [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: LC-3, s = "abba"</b> (j kab khada, i kitni baar hila)</summary>
@@ -347,7 +325,7 @@ upar NO-REPEAT ka bhai.
 >         mp[s[i]]--;
 >         if (mp[s[i]] == 0) mp.erase(s[i]);
 >         i++;                       SABSE BAAD me, warna s[i] agla character ban jaata
->                                    maxFreq ghatana nahi (neeche CORE TRICK)
+>                                    maxFreq ghatana nahi (neeche dekh)
 >
 >     if (j - i + 1 - maxFreq <= k)
 >         maxLen = max(maxLen, j - i + 1);
@@ -355,26 +333,23 @@ upar NO-REPEAT ka bhai.
 >
 > return maxLen;
 > ```
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **`length - maxFreq` kyun:** sabse zyada wala rehne do, baaki sab badalne padenge.
-
-<br>
-
-> [!IMPORTANT]
-> **CORE TRICK (non-obvious):** maxFreq kabhi GHATAO mat (shrink pe recompute nahi). window best-length
-> se chhoti hoti hi nahi (sirf badhti/slide) -> stale/purana maxFreq bhi answer kharab nahi karta.
-
-```
-"AABABBA", k=1:
-  j=3: "AABA" (i = 0) -> maxFreq = 3 (A) -> 4 - 3 = 1 <= 1 -> maxLen = 4
-  j=4: B joda -> "AABAB" -> 5 - 3 = 2 > 1 -> A nikala, i = 1 -> "ABAB"
-  "ABAB" me asli sabse zyada = 2 (A 2, B 2), par maxFreq = 3 hi raha (ghataya nahi)
-  4 - 3 = 1 <= 1 -> maxLen = max(4, 4) = 4 -> kuch nahi badla
-  window 4 se chhoti hoti hi nahi -> purana maxFreq maxLen ko galat bada nahi karta
-  maxLen 5 tabhi banega jab koi char sach me 4 baar aaye (maxFreq = 4)
-```
+>
+> **maxFreq kabhi GHATAO mat:** window ab tak ki best length se chhoti hoti hi nahi, purana maxFreq nuksaan nahi karta.
+>
+> <details><summary>maxFreq purana reh gaya to? (khol)</summary>
+>
+> ```
+> "AABABBA", k = 1
+>
+> j = 3   "AABA"                    maxFreq 3,  4 - 3 = 1 <= 1        maxLen 4
+> j = 4   "AABAB"                   5 - 3 = 2 > 1, A nikla            "ABAB"
+>         "ABAB" me asli sabse zyada 2, par maxFreq 3 hi raha
+>         4 - 3 = 1 <= 1            max(4, 4) = 4, kuch nahi badla
+>
+> maxLen 5 tabhi banega jab koi character sach me 4 baar aaye
+> ```
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -454,22 +429,7 @@ Kyun:   koi 1 hai hi nahi, aur k = 0, ek bhi zero flip nahi kar sakte. = 0.
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> (11-Dec grill) pehle LC-424 wala "max frequency" socha. Yahan sirf 0 ki ginti (`[0,0,0,1]`, k = 1 pe LC-424 wala code 4 deta, sahi 2).
->
-> **Max Consecutive Ones III (LC-1004) me bhi if ya while?** nums = [1, 0, 0], k = 1. j = 2 pe doosra 0 aaya.
->
-> - Zero wapas 1 karne ko `i` kitni baar khiskana pada?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> index 0 nikla (1)     zero abhi bhi 2
-> index 1 nikla (0)     zero 1, theek
-> ```
->
-> - Do baar, isliye while.
->
-> </details>
+> LC-424 wala "max frequency" NAHI, yahan sirf 0 ki ginti. `[0,0,0,1]`, k = 1 pe wo code 4 deta, sahi 2.
 
 **JOD ↑**
 
@@ -504,10 +464,6 @@ upar NO-REPEAT ka bhai.
 >
 > return ans == INT_MIN ? 0 : ans;
 > ```
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **map kyun nahi:** kharab hai ya nahi, ye sirf zero ki ginti batati hai.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -615,10 +571,6 @@ upar NO-REPEAT ka bhai.
 > return ans == INT_MIN ? 0 : ans;
 > ```
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **`mp.size()` kyun:** ek type 10 baar aaye to bhi ek hi tokri. Ginti nahi, alag type dekhne hain.
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -713,8 +665,6 @@ upar FRUIT ka bhai.
 >     if (mp[s[i]] == 0) mp.erase(s[i]);
 >     i++;
 > ```
->
-> k = 1 se ek baar aur chala: 1 aayega (bagal ke do character kabhi same nahi).
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -841,10 +791,9 @@ upar FRUIT / AT-MOST-K ka bhai.
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **AT MOST K hi kyun:** "zyada se zyada k" pe saaf hai window kab chhoti karni hai, "theek k" pe nahi.
-> - **do baar kyun:** jo k se kam alag wale ghus gaye, unhe k - 1 wali ginti se ghata do. Bade dabbe me se chhota dabba nikaala, aakhri layer bachi = theek k.
 > - **kahin bhi "exactly K" ginna ho:** yahi, atMost(k) - atMost(k - 1).
 
-<details><summary>DRY [1,2,1,2,3], k=2 (dry run ke baad khol)</summary>
+<details><summary>Dry run [1,2,1,2,3], k = 2 (khol)</summary>
 
 ```
 DRY  : [1,2,1,2,3], k=2   -- atMost(2) = konse subarray?
@@ -887,7 +836,7 @@ int subarraysWithKDistinct(vector<int> &nums, int k) {
 </details>
 
 > [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal GET EQUAL SUBSTRINGS WITHIN BUDGET (LC-1208) me ye nahi, NO-REPEAT (LC-3) ka code copy kar, bas map ki jagah kharcha:
+> **YE TEMPLATE AUR KAHAN?** Agla sawaal GET EQUAL SUBSTRINGS WITHIN BUDGET (LC-1208): NO-REPEAT (LC-3) ka code copy kar, bas map ki jagah kharcha:
 > ```
 > andar  :  cost += abs(s[j] - t[j]);
 > kharab :  cost > maxCost
@@ -971,7 +920,7 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 > while (j < t.size())
 >     cost += abs(s[j] - t[j]);
 >
->     while (cost > maxCost)
+>     while (cost > maxCost)         naya 2 ka aaya, left ke 1-1 wale: ek nikaalna kaafi nahi
 >         cost -= abs(s[i] - t[i]);
 >         i++;
 >
@@ -982,9 +931,7 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 > ```
 
 > [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **string ke bhes me "jod <= k" wala sawaal:** character se matlab nahi, bas har index ka cost.
-> - **while kyun:** naya cost 2 ka aaya, left se 1-1 ke nikle. Ek nikaal ke ruk nahi sakte.
+> **String ke bhes me "jod <= k" wala sawaal hai:** character se matlab nahi, bas har index ka cost.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1018,9 +965,9 @@ int equalSubstring(string s, string t, int maxCost) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: CHHOTI GINTI (SUM / GUNA)  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Minimum Size Subarray Sum (LC-209) -> Subarray Product Less Than K (LC-713).** Dono me map nahi, bas ek chalti ginti (sum / guna) aur `while`. Ek me sum aur min, doosre me guna aur count.
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke:** Min Size Subarray Sum -> Product Less Than K.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> Map nahi, bas ek chalti ginti (sum / guna) aur `while`.
 
 ### ▸ MINIMUM SIZE SUBARRAY SUM (LC-209)
 **SAWAAL**
@@ -1163,8 +1110,6 @@ int minSubArrayLen(int target, vector<int> &nums) {
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Neeche wale SUBARRAY PRODUCT LESS THAN K (LC-713) me.
 > ```
-> sawaal       kitne subarray jinka guna k se kam
-> kyun wahi    map nahi, bas ek chalti ginti aur while
 > farak        while ULTA: yahan THEEK hai tab tak, wahan KHARAB hai tab tak
 >
 >              MINIMUM SIZE SUBARRAY SUM            SUBARRAY PRODUCT LESS THAN K
@@ -1233,7 +1178,7 @@ Kyun:   har subarray ka guna 1 < 2, saare gine:
 > while (j < nums.size())
 >     prod *= nums[j];
 >
-> -   while (prod >= k)   FISLA: k = 1 pe guna 1 hi rehta hai, i ruka hi nahi, array ke bahar (9-Oct REDO_1)
+> -   while (prod >= k)   FISLA: k = 1 pe guna 1 hi rehta hai, i ruka hi nahi, array ke bahar
 >     while (prod >= k && i <= j)
 >         prod /= nums[i];
 >         i++;
@@ -1243,54 +1188,25 @@ Kyun:   har subarray ka guna 1 < 2, saare gine:
 >
 > return count;
 > ```
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **window kyun:** numbers positive hain, andar lo to guna ghatega nahi, nikaalo to badhega nahi.
-> - **ans while ke BAAD kyun:** while chalta tab tak window KHARAB, theek hoti while ke baad. (LC-209 me ulta: while chalta tab tak THEEK, isliye andar.)
-
-<br>
-
-> [!WARNING]
-> **▸ COPY PE CHALA: DONO ME `k` HAI, PAR MATLAB ALAG**
 >
-> **"Isme while hai, par ye to fixed lagta, if kyun nahi?"** (23-Jul, tera sawaal) Window ka size fixed nahi: prod >= k hai tab tak chhota karte jao = while.
+> **GINTI `j - i + 1` kyun:** window [i..j] theek hai, to j pe KHATAM hone wale [j], [j-1..j] ... [i..j] sab theek.
+>
+> <details><summary>k diya hai phir bhi while kyun, if nahi? (khol)</summary>
+>
+> Max Sum of K me `k` = SIZE, isliye if. Yahan `k` = guna ki LIMIT, size nahi, isliye while.
 >
 > ```
-> Max Sum of K             nums = [2, 1, 5]      k = 2
-> Subarray Product < K     nums = [1, 1, 10]     k = 10
-> ```
+> nums = [1, 1, 10],  k = 10,  j = 2
 >
-> Dono me window ki bracket bana ke chala.
->
-> - Pehle me window kitni badi rehti? `k` se kya rishta?
-> - Doosre me `k` se kya milate ho, length ya guna?
-> - Doosre me j = 2 pe kitne nikaalne pade?
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> - Pehle me hamesha 2 badi. `k` = SIZE, tay hai. Ek juda, ek nikla -> IF.
-> - Doosre me guna. `k` = product ki LIMIT, size nahi -> WHILE.
-> - j = 2 pe teen baar:
->
-> ```
 > 10 aaya          prod 10      10 >= 10
 > 1 nikla          prod 10      abhi bhi 10 >= 10
 > 1 nikla          prod 10      abhi bhi 10 >= 10
 > 10 nikla         prod 1       ab ruke, window khaali
 > ```
 >
-> Same letter `k`, alag matlab.
->
 > </details>
 
-<br>
-
-> [!IMPORTANT]
-> **GINTI KYUN (j-i+1):**  window [i..j] valid hai, to j pe KHATAM hone wale ye sab bhi valid:
-> [j], [j-1..j], ... [i..j]  =  j-i+1 subarray  (ye ginti bahut count-Q me lagti)
-
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
+<details><summary>Dry run (khol)</summary>
 
 ```
 DRY-RUN [10,5,2,6], k=100:
@@ -1338,12 +1254,10 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): MINIMUM OPERATIONS TO REDUCE X TO ZERO, beech ki sabse badi window ──
+#### ── AKELA SAWAAL: MINIMUM OPERATIONS TO REDUCE X TO ZERO ──
 
 > [!CAUTION]
-> **Arpan bhai, ye proper SLIDING WINDOW hai. Trick bas ek: kinaron se `x` uthana hai, to beech me `total - x` bachega. Wahi target, uski SABSE BADI window dhoondo.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick bas ek: kinaron se `x` uthana hai, to beech me `total - x` bachega. Wahi target, uski SABSE BADI window dhoondo.**
 
 ### ▸ MINIMUM OPERATIONS TO REDUCE X TO ZERO (LC-1658)
 **SAWAAL**
@@ -1392,8 +1306,7 @@ Kyun:   1 + 2 + 3 = 6, saare hatane pade.
 >         currSum -= nums[i];        10 > 7, 3 nikla, 7 bacha
 >         i++;
 >
-> -   maxLen while ke ANDAR likha tha   FISLA: wahan sum abhi target se bada ho sakta hai
->     if (currSum == target)
+>     if (currSum == target)         while ke BAAD, andar sum abhi target se bada ho sakta
 >         maxLen = max(maxLen, j - i + 1);      [2 5] = 2,  phir [5 1 1] = 3
 >     j++;
 >
@@ -1401,9 +1314,7 @@ Kyun:   1 + 2 + 3 = 6, saare hatane pade.
 > ```
 
 > [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **sabse BADI kyun:** kam number hatane hain, to beech me zyada bachna chahiye.
-> - **window kyun:** numbers positive hain. Andar lo to sum badhega, nikaalo to ghatega.
+> **Sabse BADI kyun:** kam number hatane hain, to beech me zyada bachna chahiye.
 
 <details><summary><b>maxLen while ke andar likha to kya hota?</b> (khol)</summary>
 
@@ -1462,11 +1373,9 @@ int minOperations(vector<int> &nums, int x)
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FIXED SIZE K  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Max Sum of K (fixed) -> Maximum Points You Can Obtain from Cards (LC-1423).**
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke:** Max Sum of K -> Cards.
 >
 > Size FIX hai, isliye while ki jagah IF.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ MAX SUM OF K (FIXED)
 **SAWAAL**
@@ -1520,10 +1429,6 @@ Kyun:   ek hi window [5], sum 5.
 > return maxSum;
 > ```
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **window kyun:** agli window me ek naya aaya, ek purana gaya, beech ke wahi. Poora jod dobara kyun karna.
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1550,8 +1455,6 @@ int maxSumK(vector<int> &nums, int k) {
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Neeche wale MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (LC-1423) me.
 > ```
-> sawaal       dono edges se kul k card lo, sum sabse bada
-> kyun wahi    edges se k uthaye  =  beech ki (n - k) wali subarray CHHOD di, wo lagaatar, size FIX
 > bas          window k ki nahi, n - k ki
 >              maxSum = INT_MIN, max   ki jagah   minSum = INT_MAX, min      (naam minSumK)
 >              n - k == 0 ho to seedha return Total      (saare card uthane hain, window bachi hi nahi)
@@ -1615,6 +1518,11 @@ upar MAX SUM OF K ka bhai.
 
 </details>
 
+> [!TIP]
+> $\color{#FFB000}{\large\pmb{\mathbf{LEFT\ YA\ RIGHT\ KINARE\ SE\ UTHAO:\ BEECH\ KI\ WINDOW\ DEKHO}}}$
+>
+> Yahan `k` card = size pakka, isliye `if`. `k` ki jagah SUM diya ho to upar LC-1658, wahan `while`.
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1635,11 +1543,6 @@ upar MAX SUM OF K ka bhai.
 >
 > return Total - minSum;
 > ```
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **seedha window kyun nahi:** liye hue card do edges pe, lagaatar nahi. Bache hue beech me, lagaatar, size FIX.
-> - **MIN kyun:** Total badalta nahi, isliye bache jitna kam, liye utna zyada.
 
 > [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: Cards (LC-1423), cardPoints = [1, 2, 3, 4, 5, 6, 1], k = 3</b> (beech ki n - k wali window khiskti)</summary>
@@ -1685,15 +1588,8 @@ upar MAX SUM OF K ka bhai.
 >
 > </details>
 
-<details><summary>RECOGNITION + DRY RUN (dry run ke baad khol)</summary>
+<details><summary>Saare tarike likh ke: bache hamesha beech me (khol)</summary>
 
-> **★ RECOGNITION (jab question AISE sound kare):** "dono end se k cards lo, sum MAX" -> ye SIGNAL hai.
->
-> k UTHANE ki tension MAT lo -> ULTA jo BACHTA hai (beech ka L-k) usko MIN kar do -> answer apne-aap.
->
-> flip ke baad "ye problem THA HI NAHI" -> plain MAX-SUM-K ki MIN-version + (Total - min). bas.
-
-**DRY RUN: [1,2,3,4,5,6,1], k=3 -> 12**
 ```
 cards:   1  2  3  4  5  6  1          7 card, 3 lene hain, sirf edges se        [ ] = liye
 
@@ -1752,11 +1648,6 @@ int maxScore(vector<int> &nums, int k) {
 
 </details>
 
-> [!TIP]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{LEFT\ YA\ RIGHT\ KINARE\ SE\ UTHAO:\ BEECH\ KI\ WINDOW\ DEKHO}}}$
->
-> Yahan `k` diya hai, size pakka, isliye `if`. `k` ki jagah SUM diya ho to upar MINIMUM OPERATIONS (LC-1658), wahan `while`. Kahani milti hai, code alag.
-
 
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: FIXED SIZE K  ────────────</b></p>
@@ -1766,12 +1657,10 @@ int maxScore(vector<int> &nums, int k) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): CONTAINS DUPLICATE II, k ki window me set ──
+#### ── AKELA SAWAAL: CONTAINS DUPLICATE II ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: k ki window ka set; naya number set me pehle se mila = true; window k se badi hui to purana set se nikalo; check ke BAAD daalo.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: k ki window ka SET. Pehle jaancho, phir purana nikaalo, phir daalo.**
 
 ### ▸ CONTAINS DUPLICATE II (LC-219)
 **SAWAAL**
@@ -1821,8 +1710,7 @@ upar MAX SUM OF K se milta-julta (k ki window), par iski apni trick.
 > index :  0   1   2   3
 > nums  :  1   2   3   1,   k = 3              jawab true
 >
-> -k wali jaanch likhi hi nahi thi             FISLA: [4, 4], k = 0 pe true aaya, sahi false
-> if (k <= 0)
+> if (k <= 0)                                  warna [4, 4], k = 0 pe true aa jaata, sahi false
 >     return false;
 >
 > int i = 0,  j = 0;
@@ -1915,11 +1803,9 @@ bool containsNearbyDuplicate(vector<int> &nums, int k) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ZAROORAT WALA MAP  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Minimum Window Substring (LC-76) -> Number of Substrings Containing All Three Characters (LC-1358).**
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke:** Min Window -> Substrings All Three.
 >
 > `mp` = abhi kitne CHAHIYE, `count` = kitne baaki.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ MINIMUM WINDOW SUBSTRING (LC-76, Hard)
 **SAWAAL**
@@ -1952,7 +1838,7 @@ Kyun:   t me do 'a' chahiye, s me ek hi 'a' hai. window ban hi nahi sakti = "".
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **MIK ki video wala board yaad kar** ([Minimum Window Substring, codestorywithMIK](https://www.youtube.com/watch?v=3Bp3OVD1EGc)): upar `s` ki patti, uspe `i` aur `j` ke teer, side me `t = "ABC" <- CountRequired` circle me, kone me MAP ki table jo har kadam pe badalti. "j safar pe nikla", "i rescue pe aaya", "j bhaiya, bacha-khucha dhoondh ke lao".
+> **Board** ([video](https://www.youtube.com/watch?v=3Bp3OVD1EGc)): `s` ki patti pe `i`, `j`; side me map ki table aur `count`. `j` dhoondhta, `i` chhoti karta.
 >
 > **▸ COPY + TEMPLATE** (CHHOTI wali)
 >
@@ -1982,9 +1868,9 @@ Kyun:   t me do 'a' chahiye, s me ek hi 'a' hai. window ban hi nahi sakti = "".
 > return minLen == INT_MAX ? "" : s.substr(index, minLen);       start aur LENGTH
 > ```
 >
-> - **start index yaad rakho, substr sirf ANT me ek baar** (MIK: beech me baar-baar substr = slow).
+> - **start index yaad rakho, substr sirf ANT me ek baar**, beech me baar-baar substr slow.
 >
-> <details><summary>MIK ki video wali POORI kahani (copy wala dry run ke baad khol)</summary>
+> <details><summary>Poori kahani board pe (khol)</summary>
 >
 > ```
 > PEHLE DO NIYAM (bas yahi poora code hai)
@@ -2048,9 +1934,7 @@ Kyun:   t me do 'a' chahiye, s me ek hi 'a' hai. window ban hi nahi sakti = "".
 > </details>
 
 > [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **map kyun:** t me kaun character kitni baar chahiye, aana-jaana dono usi ek map me.
-> - **count kyun:** har kadam poora map dekhne ki zaroorat nahi, ek number bata deta sab mil gaye ya nahi.
+> **count kyun:** har kadam poora map dekhne ki zaroorat nahi, ek number bata deta sab mil gaye ya nahi.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2088,9 +1972,8 @@ string minWindow(string s, string t) {
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Neeche wale NUMBER OF SUBSTRINGS CONTAINING ALL THREE CHARACTERS (LC-1358) me.
 > ```
-> sawaal       kitne substring jinme a, b, c teeno
-> kyun wahi    t = "abc". Teeno mile ya nahi, wahi mp aur count batate
-> bas          while (count == 0) ke andar record NAHI
+> bas          t = "abc"
+>              while (count == 0) ke andar record NAHI
 >              while ke BAAD:  ans += i;              (i se pehle ke saare shuru = sahi)
 >              return ans;                            (ans = 0 se shuru, GINTI hai)
 > ```
@@ -2166,9 +2049,7 @@ upar MIN WINDOW ka bhai.
 > ```
 
 > [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **MIN WINDOW hi kyun:** sawaal wahi "teeno mile ya nahi", bas t = "abc" tay hai.
-> - **kharab hone tak kyun nikaalo:** i wahin rukta jahan pehli baar teeno nahi rahe. Usse pehle ka har shuru theek tha.
+> **`ans += i` kyun:** i wahin rukta jahan pehli baar teeno nahi rahe. Usse pehle ka har shuru theek tha.
 
 > [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: LC-1358, s = "aaacb"</b> (while ke baad i kahan khada, isliye ans += i)</summary>
@@ -2291,11 +2172,9 @@ int numberOfSubstrings(string s) {
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ANAGRAM  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find All Anagrams in a String (LC-438) -> Permutation in String (LC-567).**
+> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke:** Find All Anagrams -> Permutation in String.
 >
 > Size FIX = p ki length, isliye IF; do map milao.
->
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ FIND ALL ANAGRAMS IN A STRING (LC-438)
 **SAWAAL**
@@ -2358,8 +2237,7 @@ upar MIN WINDOW se milta-julta (dono me p ke character ginne hain), par iski apn
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **window size FIX kyun:** anagram ki length hamesha p jitni hi hogi.
-> - **do map kyun:** anagram me order nahi, sirf ginti same honi chahiye. Ginti barabar = anagram.
+> - **do map kyun:** order nahi, sirf ginti same. Ginti barabar = anagram.
 > - **LC-76 se farak:** wahan EK map me t ki ginti, aane-jaane pe usi ko ghatao-badhao. Yahan DO map, dono barabar size ke, isliye seedha `mp1 == mp2`.
 
 <details><summary><b>CODE</b> (poora)</summary>
@@ -2394,8 +2272,6 @@ vector<int> findAnagrams(string s, string p) {
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Neeche wale PERMUTATION IN STRING (LC-567) me.
 > ```
-> sawaal       s2 me s1 ka koi bhi anagram lagaatar maujood hai? true / false
-> kyun wahi    wahi do ginti, wahi FIX window
 > bas          ans.push_back(i)  ki jagah  return true;
 >              loop khatam, kahin nahi mila  ->  return false;
 >              DHYAAN: naam ulte. s1 = CHHOTA (upar ka p), s2 = BADA (upar ka s)
@@ -2452,7 +2328,7 @@ upar FIND ALL ANAGRAMS ka bhai.
 > ```diff
 > s1 = "ab",  s2 = e i d b a o o o              jawab true
 >
-> -ginti s2 ki, window s1 pe   FISLA: 438 ke "s, p" dimaag me the, sawaal poora padha hi nahi (20-Dec REDO_1)
+> -ginti s2 ki, window s1 pe   FISLA: 438 ke "s, p" dimaag me the, sawaal poora padha hi nahi
 > s1 = CHHOTA, mp1 isi ki ginti      (438 ka p)
 > s2 = BADA, window isi pe           (438 ka s)
 >
@@ -2545,13 +2421,10 @@ bool checkInclusion(string s1, string s2) {
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): WINDOW KA MAX (deque) ──
+#### ── AKELA SAWAAL: SLIDING WINDOW MAXIMUM ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: deque, do alag hatana.**
-> **Deque me INDEX hai, value nahi.** Isiliye `dq.front() == i - k`: index se hi pata chalta kaun window se bahar gaya.
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, trick: deque me INDEX. Aage se purana nikaalo, peeche se chhote.**
 
 ### ▸ SLIDING WINDOW MAXIMUM (LC-239)
 **SAWAAL**
@@ -2603,7 +2476,7 @@ Kyun:   ek hi window [4,-2], bada 4.
 >
 > for (int i = 0; i < nums.size(); i++)         chaaro kaam ISI order me
 >
-> -   if (dq.size() == i - k) dq.pop_back();   FISLA: size nahi, front ka INDEX, aur AAGE se (20, 21-Dec)
+> -   if (dq.size() == i - k) dq.pop_back();   FISLA: size nahi, front ka INDEX, aur AAGE se
 >     if (!dq.empty() && dq.front() == i - k) dq.pop_front();                 window se bahar, sabse purana: AAGE se
 >
 >     while (!dq.empty() && nums[dq.back()] <= nums[i]) dq.pop_back();        chhote bekaar, PEECHE se.
@@ -2611,7 +2484,7 @@ Kyun:   ek hi window [4,-2], bada 4.
 >
 >     dq.push_back(i);
 >
-> -   if (i >= k + 1)   FISLA: pehli do window chhoot gayi, pehli to index k - 1 pe hi poori hai (21-Dec REDO_2)
+> -   if (i >= k + 1)   FISLA: pehli do window chhoot gayi, pehli to index k - 1 pe hi poori hai
 >     if (i >= k - 1) ans.push_back(nums[dq.front()]);                        pehli window i = k - 1 pe poori hoti
 >
 > return ans;
@@ -2619,7 +2492,6 @@ Kyun:   ek hi window [4,-2], bada 4.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **deque kyun:** aage se purana nikalna hai, peeche se chhota. Do alag hatana, isliye dono taraf khula DS.
 > - **max front pe kyun:** naya aate hi usse chhote sab hat gaye, isliye dq me bade se chhota order, front sabse bada.
 > - **aage se `if`, peeche se `while` kyun:** har i pe window se bahar ek hi index jaata, par chhote kai ho sakte.
 
@@ -2686,7 +2558,7 @@ Kyun:   ek hi window [4,-2], bada 4.
 >
 > </details>
 
-<details><summary>Tasveer + deque dry run (dry run ke baad khol)</summary>
+<details><summary>Tasveer: 6 window aur deque (khol)</summary>
 
 ```
   [1   3  -1] -3   5   3   6   7      max 3
@@ -2726,7 +2598,7 @@ ans = [3, 3, 5, 5, 6, 7]
 
 </details>
 
-**FAMILY:** MIN chahiye -> pop_back condition ULTA (nums[back] >= nums[i]).
+**MIN chahiye ho to:** peeche wali shart ulti, `nums[dq.back()] >= nums[i]`.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
