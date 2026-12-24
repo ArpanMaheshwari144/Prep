@@ -751,7 +751,9 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 >
 > **Window kyun nahi:** J aaya, 1 jeet 0 haar. Left badhaun ya right? Koi batane wala nahi, +1 aur -1 dono hain.
 >
-> **"Barabar" dikhe** -> ek ko +1, doosre ko -1, phir k = 0 ke saath upar wala code.
+> $\color{#FF4D4D}{\large\pmb{\mathbf{BARABAR\ DIKHE:\ EK\ KO\ {+}1,\ DOOSRE\ KO\ {-}1,\ PHIR\ PREFIX\ {+}\ MAP}}}$
+>
+> Code upar wala hi, bas k = 0.
 
 **Milte-julte (mann ho to):** LC-525 Contiguous Array (yahi upar wala, 0 aur 1 me)
 
