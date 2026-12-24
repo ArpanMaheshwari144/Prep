@@ -870,24 +870,36 @@ upar FRUIT / AT-MOST-K ka bhai.
 > **▸ COPY + TEMPLATE** = upar wala AT MOST K (LC-340) hi copy kar (naam atMostK), bas ab lambi nahi, ginti
 >
 > ```
-> nums = 1 2 1 2 3,  k = 2           jawab 7
->
-> atMostK(fruits, k):
->
-> int count = 0;                     INT_MIN nahi, ye GINTI hai
->
-> wahi while, wahi erase, phir ans ki jagah:
->
->     count += j - i + 1;            j pe khatam hone wale saare = window ki length
->
-> return count;
+> nums = 1 2 1 2 3,  k = 2                   jawab 7   (jinme THEEK 2 alag number)
 >
 >
-> subarraysWithKDistinct(nums, k):
+> FUNCTION 1:  atMostK(fruits, k)            0 se k tak alag number wale, sab gino
 >
-> return atMostK(nums, k) - atMostK(nums, k - 1);
->                                    k = 1 ke liye alag if nahi: atMostK(0) khud 0 deta
->                                    "zyada se zyada 2 alag" me se "zyada se zyada 1 alag" hataya, bacha theek 2 alag
+>     int count = 0;                         lambai nahi, GINTI hai
+>
+>     while (j < fruits.size())
+>
+>         mp[fruits[j]]++;
+>
+>         while (mp.size() > k)
+>             mp[fruits[i]]--;
+>             if (mp[fruits[i]] == 0)
+>                 mp.erase(fruits[i]);
+>             i++;
+>
+>         count += j - i + 1;                BAS YE BADLA: ans = max(...) ki jagah
+>         j++;
+>
+>     return count;
+>
+>
+> FUNCTION 2:  subarraysWithKDistinct(nums, k)
+>
+>     return atMostK(nums, k) - atMostK(nums, k - 1);
+>
+>            atMostK(2)  =  1 alag wale + 2 alag wale  =  12
+>            atMostK(1)  =  1 alag wale                =   5
+>                           bache sirf 2 alag wale     =   7
 > ```
 
 > [!NOTE]
