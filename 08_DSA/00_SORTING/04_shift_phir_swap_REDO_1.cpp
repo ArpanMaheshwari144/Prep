@@ -37,10 +37,39 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+int cyclicSort(vector<int> arr)
+{
+    int n = arr.size();
+    int swaps = 0, i = 0;
+    while (i < n)
+    {
+        if (i + 1 != arr[i])
+        {
+            int index = arr[i] - 1;
+            swap(arr[i], arr[index]);
+            swaps++;
+        }
+        else
+        {
+            i++;
+        }
+    }
+    return swaps++;
+}
+
 int countMinimumOperations(vector<int> arr)
 {
-    // yahan likh
-    return 0;
+    int n = arr.size();
+    int shifts = 0;
+    int ans = INT_MAX;
+    for (int i = 0; i < n; i++)
+    {
+        ans = min(ans, shifts + cyclicSort(arr));
+        arr.push_back(arr[0]);
+        arr.erase(arr.begin());
+        shifts++;
+    }
+    return ans;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────

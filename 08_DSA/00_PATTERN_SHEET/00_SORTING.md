@@ -488,8 +488,7 @@ Kyun:   sab pehle se apni kursi pe.
 >
 > int swaps = 0,  i = 0
 >
-> -for (int i = 0; i < arr.size(); i++)   FISLA: swap ke baad i pe NAYA banda aaya, use dekhe bina aage badh gaya
-> while (i < arr.size())
+> while (i < arr.size())             for nahi: swap ke baad i pe NAYA banda aaya, use dekhe bina aage nahi badhna
 >     if (i + 1 != arr[i])           kursi pe galat banda
 >         int index = arr[i] - 1;    i = 0:  5 gaya index 4 pe    4 3 1 2 5
 >         swap(arr[i], arr[index]);  i = 0:  4 gaya index 3 pe    2 3 1 4 5
@@ -591,14 +590,12 @@ Kyun:   pehle se sorted, na shift na swap.
 >   5     [3, 4, 5, 1, 2]   = wapas shuru wala, isliye 0 se n - 1 tak bas
 >
 >
-> -cyclicSort(vector<int> &arr)   FISLA: & se asli array hi sort ho gaya, aage ke shift bekaar
-> cyclicSort(vector<int> arr)        copy do
+> cyclicSort(vector<int> arr)        copy do. & lagaya to asli array hi sort ho jaata, aage ke shift bekaar
 >
 > int mini = INT_MAX,  shift = 0
 >
 > for (int i = 0; i < arr.size(); i++)
-> -   pehle shift, phir gino   FISLA: sorted array ka jawab 0 tha, shift karke bigaad diya, 0 kabhi gina hi nahi
->     mini = min(mini, shift + cyclicSort(arr));
+>     mini = min(mini, shift + cyclicSort(arr));     pehle GINO, phir shift: sorted array ka jawab 0 yahin milta
 >
 >     arr.push_back(arr[0]);
 >     arr.erase(arr.begin());
