@@ -419,29 +419,6 @@ ans = [1,5] [6,9]
 
 </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL: teen se ek saath takraaya to?</b> (template ke baad khol)</summary>
->
-> **Copy pe (Insert Interval, LC-57):** `[1,2] [3,5] [6,7] [8,10] [12,16]`, new `[4,8]`.
->
-> - Kaun left, kaun takraaya?
-> - Kis pe break?
-> - new kitna bada hua?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> [1,2]       left          ans me gaya
-> [3,5]       takraaya      new = [3,8]
-> [6,7]       takraaya      new = [3,8]
-> [8,10]      takraaya      new = [3,10]
-> [12,16]     break
-> ```
->
-> </details>
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -582,9 +559,9 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 > return maxOverlap;
 > ```
 >
-> <details><summary>Line sweep ya greedy? Teri grill wali baat (khol)</summary>
+> <details><summary>Line sweep ya greedy? (khol)</summary>
 >
-> - 19-Dec grill (shaadi ke hall, `[1,4] [2,5] [7,9] [3,6]` -> 3): pehle khud "line sweep, max overlap" bola, phir kaat ke greedy (sort + count++) pe gaya. Teesri baar yahi mix (6-Sep, 11-Dec, 19-Dec). Hall A / B / C ki tasveer dekhte hi pakda: "3 se 4 ke beech teeno ek saath = 3 hall". Pehli soch sahi thi, kaato mat; copy pe hall ki tasveer bana.
+> - Shaadi ke hall `[1,4] [2,5] [7,9] [3,6]`: 3 se 4 ke beech teeno ek saath = 3 hall. Shak ho to copy pe hall ki tasveer bana.
 >
 > **Dono ulte bhai, kabhi ek jaise lagte:** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
 >
@@ -695,7 +672,7 @@ Output: true
 >
 > `to` pe hi `-log` (usi km pe utre aur koi chadhe to seat khaali milti: `[[2,1,5],[3,5,7]]`, capacity 3 -> true).
 >
-> <details><summary><b>COPY PE (motu bhai ka example, 21-Dec, video bina khud)</b> (khol)</summary>
+> <details><summary><b>COPY PE CHALA</b> (khol)</summary>
 >
 > ```
 > km :  1    2    3    4    5    6    7

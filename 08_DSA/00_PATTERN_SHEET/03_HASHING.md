@@ -101,32 +101,6 @@ Kyun:   s :  p  a  p  e  r
 > return true;
 > ```
 
-> [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> **JAAL: Isomorphic Strings (LC-205) me sirf ek map mp1 (s -> t) rakha to?** test case: s = "ab", t = "aa"   (sahi jawab: false)
-> ```
-> i = 0   a -> a     mp1 me a naya            takraav nahi      mp1 = {a: a}
-> i = 1   b -> a     mp1 me b naya            takraav nahi      mp1 = {a: a, b: a}
-> loop khatam  ->  true   (GALAT)
-> ```
->
-> Ab mp2 (t -> s) bhi rakh ke i = 1 chala:
->
-> - t ka `a` pehle kis se juda tha?
-> - Ab kaun maang raha?
->
-> <details><summary>Chala liya? Ab milao</summary>
->
-> - s ke `a` se.
-> - Ab s ka `b` maang raha. t ka EK hi `a` do alag (a aur b) se jud gaya.
-> - Ek map sirf s -> t dekhta: a -> a, b -> a, koi takraav nahi dikhta. Ye sirf t -> s wala map pakadta.
-> - Ek map rakha to ek check kamzor, gir jaata.
->
-> </details>
->
-> </details>
-
 <details><summary>TRUE / FALSE wala chal ke (dry run ke baad khol)</summary>
 
 - TRUE wala chal ke: "egg", "add"
@@ -421,7 +395,7 @@ Kyun:   length hi alag (1 aur 2). t me 'b' extra hai.
 >
 > (5-Jul) `if (it.second > 1)` likha tha, `!= 0` chahiye. "rat", "car" pe t ki ginti 1 aur c ki -1 bachi, `> 1` ne dono ko nahi pakda.
 >
-> **Tera nikala chhota raasta:** length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
+> **Chhota raasta:** length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -646,7 +620,7 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 > nums :  1  2  3  4  5,   k = 3      jawab 4         1 + 2,  1 + 5,  2 + 4,  4 + 5
 >
 > -mp[0] = 1;   FISLA: [3] akela tha, phir bhi 1 jodi gin li. Ye line Subarray Sum K ki hai, yahan nahi
-> mp khaali
+> mp khaali                           jodi me do ASLI number chahiye
 > long long count = 0;                int nahi, jode bahut ban sakte
 >
 > for (auto &it : nums)
@@ -658,17 +632,13 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 >
 > return count;
 > ```
->
-> <details><summary>Baaki asli fisle (khol)</summary>
->
-> - 13-Sep grill (K-diff pairs, [3,1,4,1,5], k = 2): "prefix + hashing" bola. Prefix sirf SUBARRAY ke liye; yahan JODI = 2 alag element, bas hashset me har num ke liye num + k dhoondho.
->
-> </details>
 
 <br>
 
 > [!IMPORTANT]
 > **Brute se hashmap CACHE:** brute har jodi O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n). `mp[partner]` jitna, utne pair bane.
+>
+> **Prefix nahi:** prefix sirf SUBARRAY ke liye. Yahan JODI = 2 alag element. K-diff pairs me bhi wahi: har num ke liye `num + k` set me dhoondho.
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -685,31 +655,6 @@ nums=[1,2,3,4,5], k=3  ->  4 pairs
 ```
 
 </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> **JAAL: Count Pairs Divisible by K me bhi `mp[0] = 1` bhar diya to?** test case: nums = [1, 2, 3, 4, 5], k = 3   (sahi jawab: 4)
-> ```
-> it = 1   rem 1   partner 2   nahi mila              count = 0
-> it = 2   rem 2   partner 1   ek mila                count = 1
-> it = 3   rem 0   partner 0   mp[0] = 1 "mila"       count = 2   (3 ka saathi koi aaya hi nahi)
-> it = 4   rem 1   partner 2   ek mila                count = 3
-> it = 5   rem 2   partner 1   do mile                count = 5   (GALAT)
-> ```
->
-> LC-560 me 0 ka matlab tha "shuru se pehle ka khaali jod". Yahan jodi me do ASLI number chahiye.
->
-> - it = 3 ne kis asli number se jodi banayi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Kisi se nahi, 1 jhootha gina.
-> - mp shuru me khaali. `mp[0]` pehle se nahi bharna.
->
-> </details>
->
-> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1166,8 +1111,6 @@ Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 > ```
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
 > <details><summary><b>BOARD PE DRY RUN: decode "5#Hello5#World"</b> (i kahan se kahan koodta)</summary>
 >
 > ```
@@ -1203,8 +1146,6 @@ Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 >
 > i = 14 = size, khatam
 > ```
->
-> </details>
 >
 > </details>
 

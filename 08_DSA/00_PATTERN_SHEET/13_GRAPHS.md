@@ -1459,6 +1459,7 @@ Kyun:   koi taaza santra hai hi nahi. Kuch sadana baaki nahi, 0 minute.
 >
 > return mins == 0 ? mins : mins - 1;        aakhri santre (2,2) wala round kisi ko nahi sadata,
 >                                            par mins 5 ho gaya. 5 - 1 = 4
+>                                            [[0]] me loop chala hi nahi, mins 0. 0 - 1 = -1 galat, 0 hi lautao
 > ```
 
 > [!NOTE]
@@ -1466,98 +1467,7 @@ Kyun:   koi taaza santra hai hi nahi. Kuch sadana baaki nahi, 0 minute.
 > - **BFS kyun:** "kam se kam kitne minute" = lehar. Ek round me jitne sade, wo sab ek hi minute ke.
 > - **saare sade pehle hi queue me kyun:** sab ek saath sadana shuru karte, koi kisi ka wait nahi karta.
 > - **alag vis kyun nahi:** taaze ko 2 kar diya, wahi vis hai.
-
-> [!CAUTION]
-> <details><summary><b>JAAL 1: KOI TAAZA BACH GAYA</b> (template ke baad khol)</summary>
->
-> test case: `[[2,1,1],[0,1,1],[1,0,1]]`, sahi output -1
-> ```
-> round 1   (0,1) sada
-> round 2   (0,2) aur (1,1) sade
-> round 3   (1,2) sada
-> round 4   (2,2) sada
-> round 5   koi naya nahi sada, queue khaali     mins = 5
-> (2,0) abhi bhi 1
-> ```
->
-> - Grid dobara dekhe bina `mins - 1` lautaya to kitna aaya?
-> - (2,0) kabhi sada?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 4 aaya, galat. Sahi -1.
-> - Nahi, us tak koi pahuncha hi nahi.
-> - Isliye loop ke baad poora grid dekho: `if (grid[i][j] == 1) return -1;`
-> - Ye tune khud pakda tha (27-Jul): "sab ke baad dobara grid me traverse karna hoga, koi 1 bacha to -1".
->
-> </details>
->
-> </details>
->
-> <details><summary><b>JAAL 2: MINS KITNA LAUTANA</b> (template ke baad khol)</summary>
->
-> Ant me sirf `return mins - 1` likha tha, `[[0]]` pe -1 aata (24-Sep pakda).
->
-> **Raasta:** test case: `[[2,1,1],[1,1,0],[0,1,1]]`, sahi output 4
-> ```
-> shuru            kis minute me sada
-> 2  1  1          0  1  2
-> 1  1  0          1  2  .
-> 0  1  1          .  3  4          <- (2,2) minute 4 pe, sabse aakhri
->
-> round 1   (0,1) aur (1,0) sade         mins = 1
-> round 2   (0,2) aur (1,1) sade         mins = 2
-> round 3   (2,1) sada                   mins = 3
-> round 4   (2,2) sada                   mins = 4     sab sad gaye, asli jawab
-> round 5   (2,2) queue se nikla,        mins = 5     FALTU round
->           sadane ko koi bacha nahi
-> ```
-> (2,2) sad to round 4 me gaya, par queue me pada tha, to loop ek baar aur chala. Wahi ek faltu, isliye `- 1`.
->
-> Doosra test case: `[[0]]`, sahi output 0. Queue shuru se khaali, loop chala hi nahi, to koi faltu round bhi nahi. mins = 0.
->
-> - Pehle test case me `mins - 1` kitna? Sahi?
-> - `[[0]]` me `mins - 1` kitna? Sahi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 5 - 1 = 4, sahi.
-> - 0 - 1 = -1, galat. Sahi 0.
-> - Isliye mins 0 ho to 0 hi lautao: `return mins == 0 ? mins : mins - 1;`
->
-> </details>
->
-> </details>
-
-<br>
-
-> [!WARNING]
-> **▸ COPY PE CHALA: `auto &it = q.front(); q.pop();` KA JAAL** (rotting REDO_1 me hua, queue / stack / heap teeno pe lagta)
->
-> ```cpp
-> queue<pair<int, int>> q;
-> q.push({1, 5});
-> q.push({2, 7});
-> auto &it = q.front();
-> q.pop();
-> int a = it.first;
-> ```
->
-> Queue ke dabbe bana. `it` ka teer front wale dabbe pe kheench.
->
-> - pop karte hi wo dabba kahan gaya?
-> - `a` me pakka 1 aayega?
-> - `&` hata do to `it` ke paas apni copy hai ya teer?
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> - Dabba hat gaya. `it` ka teer ab TOOTA hai.
-> - Pakka nahi, kachra bhi aa sakta. Tests sanyog se pass ho jaate, isliye galti chhupi rehti.
-> - Apni copy. Pop ke baad bhi 1 hi rahega.
->
-> Do sahi tareeke: `auto it = q.front();` (copy lo), ya pehle padho PHIR pop.
->
-> </details>
+> - **pehle padho, PHIR pop kyun:** `auto &it = q.front(); q.pop();` ke baad `it` ka dabba hat chuka, kachra aa sakta (test sanyog se pass ho jaate). Ya `&` hata ke copy lo. Queue, stack, heap teeno me.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2243,29 +2153,6 @@ Kyun:   1 aur 2 ek doosre ke padosi. Dono ke naye clone, aur 1' ka padosi 2' (pu
 > - **map kyun:** do kaam ek saath. Dekh chuke ya nahi (cycle-rok), aur purane ka naya kaun hai (clone-dhundo).
 > - **do kaam alag kyun:** node ek baar banta hai, par jod har edge pe lagti hai.
 
-> [!CAUTION]
-> <details><summary><b>JODNE KA JAAL: ye line <code>if</code> ke ANDAR ya BAHAR?</b> (template ke baad khol)</summary>
->
-> test case: adjList = [[2],[1]]   (1 aur 2 ek doosre ke padosi)
-> ```
-> ANDAR likhi:
-> pop 1   padosi 2, map me nahi   ->  2' bana,  1' ki list me 2'
-> pop 2   padosi 1, map me HAI    ->  if ke andar gaye hi nahi
-> ```
->
-> - 2' ki list me kya aaya?
-> - Kya aana chahiye tha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Kuch nahi, khaali reh gayi.
-> - 1' aana chahiye tha.
-> - Isliye line if ke BAHAR: naya pehle se ho tab bhi JODO.
->
-> </details>
->
-> </details>
-
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
 ```
@@ -2650,31 +2537,7 @@ upar DIJKSTRA ka bhai.
 > - **`dist[]` kyun:** src se dst tak ka KUL kiraya chahiye, Dijkstra jaisa.
 > - **queue kyun:** shart sirf sasta nahi, STOPS ki had bhi hai. Kam stop wale pehle nikalne chahiye. Queue me har cheez stops +1 se aati, isliye apne aap stops ke order me chalti (level = stops). dist[] sirf faltu push rokta.
 > - **stops saath me kyun:** ek hi shehar pe alag raaste alag stop le ke aate hain, har entry apna stops khud rakhe.
-
-> [!CAUTION]
-> <details><summary><b>JAAL: distance ya dist[node]?</b> (template ke baad khol)</summary>
->
-> test case: 0->1 (1), 0->2 (5), 1->2 (1), 2->3 (1), src = 0, dst = 3, k = 1, sahi output 6
-> ```
-> pop {0, 0, 0}     push {1, 1, 1}   aur   push {1, 2, 5}      ({stops, node, distance})
-> pop {1, 1, 1}     2 tak 1 + 1 = 2 sasta   ->   dist[2] = 2,   push {2, 2, 2}
-> pop {1, 2, 5}     iski apni distance 5, par dist[2] ab 2
-> ```
->
-> Ab 2 -> 3 (1) jodna hai:
->
-> - Queue wali distance me joda to kitna? dist[2] me joda to kitna?
-> - dist[2] = 2 wala raasta 3 tak kitne stop leta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 5 + 1 = 6, sahi. 2 + 1 = 3, galat.
-> - 0 -> 1 -> 2 -> 3 = 2 stop, k = 1 se zyada.
-> - Isliye hamesha queue wali `distance`, `dist[node]` nahi.
->
-> </details>
->
-> </details>
+> - **queue wali `distance` me jodo, `dist[node]` me nahi:** dist[node] me us raaste ka daam ho sakta jo zyada stop leta hai.
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 

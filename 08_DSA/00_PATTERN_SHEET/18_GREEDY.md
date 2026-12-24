@@ -1036,32 +1036,9 @@ Kyun:   A B idle idle A B idle idle A B = 10 unit.
 > **YE TEMPLATE YAHAN KYUN?**
 > - **sabse zyada wala pehle kyun:** gap sabse zyada wahi maangta. Uske gadde bana lo, baaki unhi me baith jaate.
 > - **khaali slot hi kyun gine:** kaam to utne hi lagne hain (`tasks.size()`), upar se sirf khaali baithna judta.
-> - **Tera sawaal (12-Sep):** "gadde = maxFreq - 1 kyun?" `A _ _ A _ _ A`: gadde sirf do A ke BEECH, aakhri A ke baad koi gadda nahi. Gadda = poora gap, slot = ek khaali jagah: 2 gadde, 4 slot.
+> - **`gadde = maxFreq - 1` kyun:** `A _ _ A _ _ A`: gadde sirf do A ke BEECH, aakhri A ke baad koi gadda nahi. Gadda = poora gap, slot = ek khaali jagah: 2 gadde, 4 slot.
 
 > [!CAUTION]
-> <details><summary><b>JAAL: idle minus me chala jaaye</b> (template ke baad khol)</summary>
->
-> `[A,A,B,B,C,C,D]`, n = 1, sahi 7. Shuru me idle = 1.
->
-> - B, C, D ek-ek ghata: idle kitna bacha?
-> - `size + idle` kitna aaya? 7 kaam itne me ho sakte?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> shuru       idle = 1
-> B gaya      idle = 0
-> C gaya      idle = -1
-> D gaya      idle = -2
-> ```
->
-> - 7 + (-2) = 5. 7 kaam 5 unit me kabhi nahi.
-> - Isliye idle 0 ya minus: seedha `tasks.size()` = 7.
->
-> </details>
->
-> </details>
->
 > <details><summary><b>TERMS: slot vs gadda</b> (SAHI / GALAT tasveer)</summary>
 >
 > ```
@@ -1187,7 +1164,7 @@ upar JUMP GAME II ka bhai: is range me kitna door ja sakte, wahi chaal.
 >     int end = mp[s[i] - 'a'];
 >     int j = i;
 >
->     while (j < end)                <= nahi, j theek end pe ruke
+>     while (j < end)                <= nahi, j theek end pe ruke. Warna j 4 pe, length 5 (sahi 4)
 >         end = max(end, mp[s[j] - 'a']);     a se end 2, beech me b aaya to end 3
 >         j++;
 >
@@ -1197,23 +1174,6 @@ upar JUMP GAME II ka bhai: is range me kitna door ja sakte, wahi chaal.
 > return ans;
 > ```
 >
->
-> <details><summary><b>JAAL: <code>j &lt;= end</code> likha to?</b> (template ke baad khol)</summary>
->
-> test case: s = "ababcc", pehla tukda "abab" = 4. `j <= end` likha to:
->
-> - j kahan ruka?
-> - `j - i + 1` kitna aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 4 pe, yaani end + 1 pe.
-> - 4 - 0 + 1 = 5, galat.
-> - `j < end` pe j theek end pe rukta: 3 - 0 + 1 = 4, sahi.
->
-> </details>
->
-> </details>
 >
 > <details><summary><b>BOARD PE DRY RUN: s = "ababcc"</b> (i khada, j chala, end khisaka)</summary>
 >

@@ -89,7 +89,7 @@ Kyun:   1 me kharido, agle din 2 me becho = 1.
 > prices :  7  1  5  3  6  4                       jawab 5   (1 me kharida, 6 me becha)
 >
 > int ans = INT_MIN;
-> int minSoFar = INT_MAX;                          pehla din hi sasta ban jaaye
+> int minSoFar = INT_MAX;                          pehla din hi sasta ban jaaye. 0 rakha to kabhi hilega nahi
 >
 > for (int i = 0; i < prices.size(); i++)
 >     minSoFar = min(minSoFar, prices[i]);         min PEHLE:  i = 1 pe 1, aage 1 hi raha
@@ -133,44 +133,6 @@ Kyun:   1 me kharido, agle din 2 me becho = 1.
 > - **min PEHLE, munafa BAAD:** `minSoFar = min(minSoFar, prices[i])`, phir `ans = max(ans, prices[i] - minSoFar)`. Ulta kiya to pehle din `prices[0] - INT_MAX` (bada minus).
 > - **`return ans < 0 ? 0 : ans`:** sirf safety line. Is code me min PEHLE update hota, to `prices[i] - minSoFar` kabhi minus nahi: `[7, 6, 4, 3, 1]` pe har din 0, `ans` khud 0.
 > - Yahan: i 4 pe 6 - 1 = 5.
->
-> </details>
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **SHURUAAT KA JAAL (Buy and Sell, LC-121):** `minSoFar = 0` rakha to?
->
-> test case: prices = [7, 1, 5, 3, 6, 4]   (sahi 5)
-> ```
-> din 0    min(0, 7) = 0      munafa 7 - 0 = 7       ans = 7
-> din 1    min(0, 1) = 0      munafa 1 - 0 = 1       minSoFar kabhi hila hi nahi
-> jawab 7   (GALAT, 0 me to kisi din share tha hi nahi)
-> ```
->
-> - `INT_MAX` se shuru kiya to din 0 ke baad minSoFar kitna?
-> - Din 1 ke baad kitna?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - minSoFar = 7. Pehla daam INT_MAX se chhota hi hoga, isliye pehla din hi use badal deta.
-> - minSoFar = 1. Yahi sabse sasta din, aage 6 pe becha to 5.
->
-> </details>
->
-> **ORDER KA JAAL (Buy and Sell, LC-121):** munafa pehle nikaala, `minSoFar` baad me badla, aur seedha `return ans` to?
->
-> **Raasta:** `[7, 6, 4, 3, 1]`, sahi 0. Din 1 pe ungli rakh: aaj 6, minSoFar abhi bhi 7.
->
-> - Munafa pehle nikaala to kitna?
-> - Min pehle badla to kitna?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 6 - 7 = -1.
-> - 6 - 6 = 0. Isliye min PEHLE, munafa kabhi minus nahi.
 >
 > </details>
 >
@@ -258,12 +220,13 @@ Kyun:   sab negative. Jitne zyada lo utna ghatega, to sabse bada akela number -1
 > ```diff
 > nums :  -2  1  -3  4  -1  2  1  -5  4            jawab 6   [4, -1, 2, 1]
 >
-> int maxSum = INT_MIN;
+> -"prefix + hashing" bola tha   FISLA: jod THEEK k = prefix + map, SABSE BADA jod = Kadane (29-Sep grill)
+> int maxSum = INT_MIN;                            0 nahi: [-1] ka jawab -1 hai
 > int sum = 0;
 >
 > for (auto &it : nums)
 >     sum += it;                                   -3 pe:  1 - 3 = -2
->     maxSum = max(maxSum, sum);                   max PEHLE, reset BAAD
+>     maxSum = max(maxSum, sum);                   max PEHLE, reset BAAD, warna sab minus pe 0 aata
 >     if (sum < 0)                                 -2 aage bojh, chhod do
 >         sum = 0;                                 phir 4, 3, 5, 6   ->  maxSum 6
 >
@@ -304,40 +267,6 @@ Kyun:   sab negative. Jitne zyada lo utna ghatega, to sabse bada akela number -1
 > - **max PEHLE, reset BAAD:** `maxSum = max(maxSum, sum)` pehle, warna sab minus wale array pe 0 aata.
 > - **`maxSum = INT_MIN`:** kam se kam ek number lena hai; 0 se shuru kiya to i 0 ka -2 kabhi jawab nahi ban sakta.
 > - Yahan: i 3 se jod 4, 3, 5, 6 -> sabse bada 6.
->
-> </details>
->
-> </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> - 29-Sep grill (dukaan ka roz ka nafa-nuksaan [-2,1,-3,4,-1,2,1,-5,4], lagaatar dino ka sabse bada jod): "prefix hashing" bola. Sum EXACTLY k = prefix + hashmap; SABSE BADA jod = Kadane.
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **ORDER AUR SHURUAAT KA JAAL (Maximum Subarray, LC-53):** reset pehle aur max baad me, ya `maxSum = 0` se shuru kiya to?
->
-> test case: nums = [-1]   (sahi -1)
-> ```
-> reset pehle, max baad:
->     sum = -1
->     reset               sum = 0
->     max                 maxSum = 0          (GALAT)
->
-> maxSum = 0 se shuru:
->     max(0, -1)          maxSum = 0          (GALAT)
-> ```
->
-> - max PEHLE chalta to usne sum kitna dekha hota?
-> - `maxSum = INT_MIN` se shuru hota to max kya aata?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - -1, asli jod. Reset uske BAAD.
-> - max(INT_MIN, -1) = -1, sahi.
 >
 > </details>
 >
@@ -436,8 +365,8 @@ upar MAX SUBARRAY ka bhai.
 > nums :  -2  3  -4                                jawab 24   (poora array)
 >
 > int mini = 1;                                    guna me 1 se kuch nahi badalta
-> int maxi = 1;
-> int ans = INT_MIN;
+> int maxi = 1;                                    aur loop 0 se, taaki pehla number akela bhi gina jaaye: [4, -3] = 4
+> int ans = INT_MIN;                               0 nahi: [-2] ka jawab -2 hai
 >
 > for (int i = 0; i < nums.size(); i++)            i = 1 tak:  mini -6,  maxi 3
 >     int temp = max({nums[i], mini * nums[i], maxi * nums[i]});     i = 2:  -4,  24,  -12   ->  24
@@ -480,69 +409,6 @@ upar MAX SUBARRAY ka bhai.
 > - **sabse chhota bhi saath:** minus x minus = bada, aaj ka sabse chhota kal sabse bada ban sakta. Teen umeedwar: `nums[i]`, `mini * nums[i]`, `maxi * nums[i]`.
 > - **`temp` me FREEZE:** naya max `temp` me, `mini` PURANE `maxi` se banao, phir `maxi = temp`.
 > - **shuruaat:** `mini = maxi = 1`, `ans = INT_MIN`, loop 0 se. Loop 1 se ho to `ans` bhi `nums[0]` se, warna `[4, -3]` pe 0 (sahi 4).
->
-> </details>
->
-> </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> (22-Jul) `[2,-5,-2,-4,3]` pe 20 aaya (sahi 24): ek chalta `prod *= nums[i]` rakha. Wo -4 pe naye sire se shuru hi nahi kar sakta; har index pe max / min teen umeedwar se dobara banao
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **TEMP KA JAAL (Maximum Product Subarray, LC-152):** `maxi` pehle badal diya, phir `mini` NAYE maxi se bana to?
->
-> test case: nums = [-3, -3, -3]   (sahi 9)
-> ```
-> bina temp, maxi pehle hi badal diya:
-> i = 0    maxi = -3      mini = -3
-> i = 1    maxi = 9       mini = NAYE 9 x -3 = -27          (sahi mini -3 tha)
-> i = 2    maxi = -27 x -3 = 81                             (GALAT, teen number me 81 ban hi nahi sakta)
-> ```
->
-> **Copy pe likh:** `[2, -5, -2]` pe Max Product.
->
-> - Har i pe mini aur maxi kya?
-> - -2 aate hi kaun bada bana?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
->  2 pe      mini 2        maxi 2
-> -5 pe      mini -10      maxi -5
-> -2 pe      mini -2       maxi 20       (-10 x -2)
-> ```
->
-> - Sabse CHHOTA -10 hi -2 se guna hoke 20 bana.
->
-> </details>
->
-> **SHURUAAT KA JAAL (DONO me: Maximum Product LC-152 aur Maximum Absolute Sum LC-1749):** `maxi = mini = nums[0]`, `ans = 0`, loop 1 se chalaya to? (24-Sep tak code aisa tha, phir theek kiya)
-> ```
-> Maximum Product         [4, -3]    0 aaya    (sahi 4)
-> Maximum Absolute Sum    [9, -6]    6 aaya    (sahi 9)
-> ```
->
-> **Raasta:** pehle number (4 aur 9) pe ungli rakh.
->
-> - Loop 1 se chala, to pehla number akela `ans` me kab gaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Kabhi nahi gaya. Isliye loop 0 se, aur shuruaat upar wali:
->
-> ```
->              mini    maxi    ans
-> guna me      1       1       INT_MIN
-> jod me       0       0       0
-> ```
->
-> - Niyam: loop 1 se ho to `ans` bhi `nums[0]` se; loop 0 se ho to upar wali shuruaat.
-> - Guna me `ans = INT_MIN` kyun: 0 se `[-2]` pe 0 aata, sahi -2.
 >
 > </details>
 >
@@ -638,9 +504,9 @@ upar MAX PRODUCT ka bhai.
 > if (n == 1)
 >     return abs(nums[0]);
 >
-> int mini = 0,  maxi = 0,  ans = 0;               jod me 0 se kuch nahi badalta
+> int mini = 0,  maxi = 0,  ans = 0;               jod me 0 se kuch nahi badalta, loop 0 se
 >
->     ans = max(ans, max(abs(mini), abs(maxi)));   i = 3:  mini -8,  maxi -3   ->  8
+>     ans = max(ans, max(abs(mini), abs(maxi)));   i = 3:  mini -8,  maxi -3   ->  8,  jawab mini se bhi aata
 > ```
 >
 > <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
@@ -678,30 +544,6 @@ upar MAX PRODUCT ka bhai.
 > - **shuruaat:** `mini = maxi = ans = 0`, loop 0 se (+ me 0 kuch nahi jodta). `n == 1` pe `abs(nums[0])`.
 >
 > </details>
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **ABS KA JAAL (Maximum Absolute Sum, LC-1749):** ans me sirf `abs(maxi)` dekha, `abs(mini)` nahi to?
->
-> test case: nums = [2, -5, 1, -4, 3, -2]   (sahi 8)
-> ```
-> i = 3 pe   mini = -8,  maxi = -3
-> ```
->
-> - Sirf `abs(maxi)` dekha to yahan kitna mila?
-> - Sahi 8 kis se bana?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Sirf 3. Poore array me bhi sabse bada 3 hi aata (GALAT).
-> - mini (-8) se. Isliye dono dekho: `max(abs(mini), abs(maxi))`
->
-> </details>
->
-> **SHURUAAT (24-Sep theek kiya):** pehle `maxi = mini = nums[0]`, `ans = 0`, loop 1 se tha -> `nums[0]` akela chhoot jaata (`[9, -6]` pe 6, sahi 9). Aur `n == 1` pe `abs` nahi tha (`[-7]` pe -7, sahi 7).
 >
 > </details>
 
@@ -809,12 +651,12 @@ upar MAX SUBARRAY (Kadane) se milta-julta.
 >     sum = max(sum + nums[i], nums[i]);           5,  2,  7
 >     maxSum = max(maxSum, sum);                   maxSum 7
 >
-> minKadaneK                                       sum = minSum = nums[0],  loop i = 1 se
+> minKadaneK                                       sum = minSum = nums[0],  loop i = 1 se.  Prefix jod se nahi
 >     sum = min(sum + nums[i], nums[i]);           5,  -3,  2
 >     minSum = min(minSum, sum);                   minSum -3
 >
 > totalSum = saare number ka jod                   7
-> int circularSum = totalSum - minSum;             7 - (-3) = 10,  beech ka sabse bura hata diya
+> int circularSum = totalSum - minSum;             7 - (-3) = 10,  beech ka sabse bura hata diya (CARDS LC-1423 jaisa)
 > if (maxSum > 0)
 >     return max(circularSum, maxSum);             max(10, 7) = 10
 > return maxSum;                                   sab minus: poora - sabse chhota = 0 = khaali, galat
@@ -862,14 +704,6 @@ upar MAX SUBARRAY (Kadane) se milta-julta.
 > </details>
 >
 > </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> all-negative pe bhi `max(maxK, total - minK)` (khaali tukda) · `[5,-3,5]` pe maxK = 10 socha (-3 skip) · minK prefix-sum se (min bhi Kadane)
->
-> Tera jod: ye 1423 (max points from cards, L-k) jaisa hai: beech ka MIN nikaalo, to bahar wala apne aap MAX. Total me se min ghata diya.
->
-> </details>
 
 > [!CAUTION]
 > <details><summary><b>Gol array ki tasveer</b> (dry run ke baad khol)</summary>
@@ -879,50 +713,6 @@ upar MAX SUBARRAY (Kadane) se milta-julta.
 >        [5  | 5]            -> 5 + 5 = 10, lagaatar hai, beech ka -3 chhoot gaya
 > bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
 > ```
->
-> </details>
->
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **MINSUM KA JAAL (Circular Subarray, LC-918):** sabse chhota subarray prefix jod se nikaala to?
->
-> **Raasta:** wahi [5, -3, 5], sahi 10.
->
-> ```
-> number          5     -3      5
-> prefix jod      5      2      7
-> ```
->
-> - Prefix jod me akela -3 kahin dikha?
-> - 7 me se sabse chhota prefix ghata ke dekh, 10 aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi dikha.
-> - 7 - 2 = 5, galat. Isliye min bhi Kadane se (`minKadaneK`).
->
-> </details>
->
-> **SAB MINUS KA JAAL (Circular Subarray, LC-918):** sab minus pe bhi `max(circularSum, maxSum)` lautaya to?
->
-> test case: nums = [-3, -2, -3]   (sahi -2)
-> ```
-> totalSum                 -8
-> minSum                   -8
-> circularSum              -8 - (-8) = 0
-> maxSum                   -2
-> max(0, -2)               0   (GALAT)
-> ```
->
-> - Ye 0 kis subarray ka jod hai? Usme kitne number bache?
-> - `if (maxSum > 0)` yahan sach hai? To kya lauta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - KHAALI subarray ka, koi number nahi bacha.
-> - -2 > 0 nahi. Isliye `return maxSum;` = -2, sahi.
->
-> </details>
 >
 > </details>
 
@@ -1057,9 +847,9 @@ upar MAX SUBARRAY ka bhai.
 >     ans[i] = max(ans[i + 1], temp[i]);                   14  14  14  14   6  -4
 >
 > STEP 5  maxTwoNonOverlap                         deewar i ke baad
->     int ans = INT_MIN;
+>     int ans = INT_MIN;                           sab minus ho to jawab bhi minus
 >     for (int i = 0; i < n - 1; i++)              i + 1 array ke bahar na jaaye
->         ans = max(ans, bestForleft[i] + bestForRight[i + 1]);      i = 1:  3 + 14 = 17
+>         ans = max(ans, bestForleft[i] + bestForRight[i + 1]);      i = 1:  3 + 14 = 17.  [i] liya to i do baar gina
 > ```
 >
 > <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
@@ -1097,12 +887,6 @@ upar MAX SUBARRAY ka bhai.
 > - **`ans = INT_MIN`:** sab minus wale array pe 0 galat.
 >
 > </details>
->
-> </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> sheet dekh ke seedha code (pehle copy) · aakhri loop ki had pe atka · `bestLeft[i] + bestRight[i]` (ek index do baar) · `ans = 0` (sab minus pe galat)
 >
 > </details>
 
@@ -1223,29 +1007,6 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
 </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **STEP 5 KA JAAL, do jagah (2 Non-Overlapping, Google):** `bestForRight[i]` liya, `[i + 1]` nahi to? Aur loop kahan tak?
->
-> **Raasta:** copy pe likh:
->
-> ```
-> index               0     1     2     3     4     5
-> nums                1     2    -7     8     6    -4
-> bestForleft         1     3     3     8    14    14
-> bestForRight       14    14    14    14     6    -4
-> ```
->
-> - `bestForRight[i]` liya, `[i + 1]` nahi: i = 3 pe jod kya aata? Wo jhootha kyun?
-> - i = 5 (aakhri) pe ungli rakh: `bestForRight[i + 1]` kaunsa index maangega?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 8 + 14 = 22. Index 3 ka 8 dono me aa gaya, do baar gina. (Left 0..i, right i + 1..n - 1. Ya left 0..i - 1, right i..n - 1.)
-> - Index 6, array ke bahar. Isliye `i < n - 1`.
->
-> </details>
->
 > <details><summary><b>BOARD PE DRY RUN: nums = [1, 2, -7, 8, 6, -4]</b> (STEP 5: deewar i aur i + 1 ke beech)</summary>
 >
 > ```
@@ -1292,8 +1053,6 @@ rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
 >            i = 5 pe i + 1 = 6, array ke bahar. Isliye i < n - 1 pe ruke.
 >            return 17
 > ```
->
-> </details>
 >
 > </details>
 

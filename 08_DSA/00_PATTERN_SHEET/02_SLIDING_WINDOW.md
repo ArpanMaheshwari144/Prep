@@ -844,39 +844,6 @@ upar FRUIT / AT-MOST-K ka bhai.
 > - **do baar kyun:** jo k se kam alag wale ghus gaye, unhe k - 1 wali ginti se ghata do. Bade dabbe me se chhota dabba nikaala, aakhri layer bachi = theek k.
 > - **kahin bhi "exactly K" ginna ho:** yahi, atMost(k) - atMost(k - 1).
 
-> [!CAUTION]
-> <details><summary><b>JAAL: exactly K ko seedha kyun nahi gin sakte?</b> (template ke baad khol)</summary>
->
-> **Raasta:** copy pe nums = [1, 2, 1], k = 2. Saare subarray likh, har ek ke alag number gin.
->
-> - "Zyada se zyada 2" alag wale kitne?
-> - "Zyada se zyada 1" alag wale kitne?
-> - Theek 2 wale kitne?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> [1]          1 alag
-> [2]          1 alag
-> [1]          1 alag
-> [1, 2]       2 alag
-> [2, 1]       2 alag
-> [1, 2, 1]    2 alag
-> ```
->
-> - Zyada se zyada 2 wale: 6 (saare).
-> - Zyada se zyada 1 wale: 3 (upar ke teen).
-> - Theek 2 wale = 6 - 3 = 3.
->
-> **Seedha kyun nahi:**
->
-> - Theek k pe ye saaf nahi hota ki window kab chhoti karni hai.
-> - Zyada se zyada k pe saaf hai: k se zyada hua to chhoti karo.
->
-> </details>
->
-> </details>
-
 <details><summary>DRY [1,2,1,2,3], k=2 (dry run ke baad khol)</summary>
 
 ```
@@ -1661,6 +1628,7 @@ upar MAX SUM OF K ka bhai.
 >
 > Total = saare card ka jod
 > if (nums.size() - k == 0) return Total;
+>                                    saare uthaye, bacha kuch nahi. Warna window 0 pe ek card ghat jaata
 >
 > int minSum = minSumK(nums, nums.size() - k);
 >                                    n - k, n - 2k nahi: dono kinaaron se KUL k hain
@@ -1674,27 +1642,6 @@ upar MAX SUM OF K ka bhai.
 > - **MIN kyun:** Total badalta nahi, isliye bache jitna kam, liye utna zyada.
 
 > [!CAUTION]
-> <details><summary><b>JAAL: saare card uthaye to?</b> (template ke baad khol)</summary>
->
-> test case: cardPoints = [9, 7, 7, 9, 7, 7, 9], k = 7   (sahi jawab: 55)
-> ```
-> n - k == 0 ka check nahi tha:
-> n - k = 0  ->  minSumK(nums, 0) bulaya
-> j - i + 1 >= 0  har baar sach  ->  ek-ek card hi window ban gaya
-> sabse chhota card 7  ->  minSum = 7
-> 55 - 7 = 48   (GALAT)
-> ```
->
-> - Kuch chhoda hi nahi, to minSumK bulana tha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi bulana. `n - k == 0` ho to seedha `return Total`.
->
-> </details>
->
-> </details>
->
 > <details><summary><b>BOARD PE DRY RUN: Cards (LC-1423), cardPoints = [1, 2, 3, 4, 5, 6, 1], k = 3</b> (beech ki n - k wali window khiskti)</summary>
 >
 > ```
@@ -2105,33 +2052,6 @@ Kyun:   t me do 'a' chahiye, s me ek hi 'a' hai. window ban hi nahi sakti = "".
 > - **map kyun:** t me kaun character kitni baar chahiye, aana-jaana dono usi ek map me.
 > - **count kyun:** har kadam poora map dekhne ki zaroorat nahi, ek number bata deta sab mil gaye ya nahi.
 
-> [!CAUTION]
-> <details><summary><b>JAAL: <code>mp[s[j]]--</code> if ke ANDAR rakha to?</b> (template ke baad khol)</summary>
->
-> test case: s = "ADOBECODEBANC", t = "ABC"
-> ```
-> j = 1           D aaya, zaroorat ka nahi   mp[D] = 0 hi raha
-> j = 7           D phir aaya                mp[D] = 0 hi raha
-> window 1..10    i = 1 pe D nikla           mp[D] = 1 > 0  ->  count = 1
->                 "D chahiye"   (GALAT, t me D hai hi nahi)
-> ant me "ADOBEC" lauta, sahi "BANC"
-> ```
->
-> Ab if ke BAHAR rakh ke chala:
->
-> - Do D aane ke baad mp[D] kitna?
-> - Ek D nikla to kitna? 0 se bada hua?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - -2.
-> - -1. 0 se bada nahi hua, to count nahi badha.
-> - Isliye `mp[s[j]]--` if ke BAHAR, `count--` sirf if ke andar.
->
-> </details>
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -2239,7 +2159,7 @@ upar MIN WINDOW ka bhai.
 > usme se minLen aur index hata do (length likhne wala if bhi),  int ans = 0 lo
 >
 > while (count == 0) ke BAAD:        andar nahi, wahan i abhi chal raha hai
->     ans += i;                      i se pehle ke saare shuru theek the
+>     ans += i;                      i se pehle ke saare shuru theek the. j - i + 1 nahi, wo bachi hui kharab window hai
 >                                    "abcabc" me har j pe i = 0 0 1 2 3 4, jod 10
 >
 > return ans;
@@ -2251,28 +2171,6 @@ upar MIN WINDOW ka bhai.
 > - **kharab hone tak kyun nikaalo:** i wahin rukta jahan pehli baar teeno nahi rahe. Usse pehle ka har shuru theek tha.
 
 > [!CAUTION]
-> <details><summary><b>JAAL: <code>ans += i</code> kyun, <code>j - i + 1</code> kyun nahi?</b> (template ke baad khol)</summary>
->
-> s = "abc"   (sahi jawab: 1).
->
-> ```
-> j = 0     window "a"     i = 0     j - i + 1 = 1 jud gaya
-> j = 2     while ke baad  i = 1
-> ```
->
-> - j = 0 wale "a" me b, c hain kya?
-> - j = 2 pe teeno wale kitne start the?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi, 1 galat juda.
-> - Sirf index 0, yaani 1 start. Aur `i` bhi 1 hai.
-> - Isliye while ke BAAD `ans += i`.
->
-> </details>
->
-> </details>
->
 > <details><summary><b>BOARD PE DRY RUN: LC-1358, s = "aaacb"</b> (while ke baad i kahan khada, isliye ans += i)</summary>
 >
 > ```

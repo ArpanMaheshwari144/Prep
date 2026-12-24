@@ -604,7 +604,7 @@ upar NEXT GREATER ka bhai.
 > nums  = 4  5  2  10  8
 > jawab = 2  2 -1   8 -1
 >
-> for (int i = 0; i < nums.size(); i++)
+> for (int i = 0; i < nums.size(); i++)                          0 se: right wala jawab loop me BAAD me aana chahiye
 >
 >     while (!st.empty() && nums[st.top()] > nums[i])            >= nahi, barabar chhota nahi hota
 >         int topp = st.top();  st.pop();
@@ -612,30 +612,6 @@ upar NEXT GREATER ka bhai.
 >
 >     st.push(i);
 > ```
-
-> [!CAUTION]
-> <details><summary><b>JAAL: LOOP KIDHAR SE?</b> (Next Smaller, Previous Smaller, Next Smaller + Prev Greater, teeno ke liye) (template ke baad khol)</summary>
->
-> nums = [4, 5, 2, 10, 8]. Ungli 5 pe.
->
-> ```
-> 5 ka next smaller       2      right me
-> 5 ka previous smaller   4      left me
-> ```
->
-> Loop me jawab dene wala number 5 ke BAAD aana chahiye.
->
-> - Right wala 2 baad me aaye, to loop kidhar se?
-> - Left wala 4 baad me aaye, to loop kidhar se?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - NEXT: 0 se n - 1.
-> - PREV: n - 1 se 0.
->
-> </details>
->
-> </details>
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -1070,6 +1046,7 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 >     beech me index 2 aur 3, yaani 5 x 2 = 10
 >
 > ns = upar wala NEXT SMALLER, bas number ki jagah INDEX, aur chhota na mile to n
+>      n kyun: right ki deewar aakhri bar ke BAAD. -1 rakha to width minus me jaati
 >      n - 1 bhi nahi: [2,4] me aakhri bar chhoot jaata, 2 aata, sahi 4
 > ps = upar wala PREVIOUS SMALLER, bas number ki jagah INDEX, chhota na mile to -1 hi
 >
@@ -1094,45 +1071,6 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 > - **har bar pe khade kyun:** sabse bada rectangle kisi na kisi bar ki height jitna hi ooncha hoga.
 
 > [!CAUTION]
-> <details><summary><b>JAAL: nextSmaller ka default <code>n</code> kyun, <code>-1</code> kyun nahi?</b> (template ke baad khol)</summary>
->
-> **Raasta:** heights = [2, 4]   (n = 2, sahi jawab 4)
->
-> ```
-> nextSmaller ka default -1 rakha:
-> index 0 (height 2)    ns = -1, ps = -1    width = -1 - (-1) - 1 = -1
-> index 1 (height 4)    ns = -1, ps = 0     width = -1 - 0 - 1    = -2
-> ```
->
-> Width minus me gayi. Height 2 ke right me koi chhota nahi mila.
->
-> - To rectangle kis index tak phailega?
-> - Right ki deewar kahan khadi hogi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Aakhri index 1 tak.
-> - Uske theek baad: index 2 = n. Isliye default `n`.
->
-> ```
-> index 0 (height 2)    ns = 2, ps = -1    width = 2 - (-1) - 1 = 2    area = 2 * 2 = 4
-> ```
->
-> - -1 aur n = array ke BAHAR ki nakli deewar. Isse `ns - ps - 1` kinaare wale bar pe bhi sahi, alag if-else nahi.
->
-> ```
-> idx:      -1  |  0   1  |  2 (= n)
->         deewar|  2   4  |deewar
->
-> default n - 1 = 1 rakha:   bar0   1 - (-1) - 1 = 1   area 2     (bar1 chhoot gaya)
->                            bar1   1 -  0   - 1 = 0   area 0     ans 2, sahi 4
->                            deewar aakhri bar ke UPAR rakh di, uske BAAD nahi
-> ```
->
-> </details>
->
-> </details>
->
 > <details><summary><b>BOARD PE DRY RUN: heights = [2, 1, 5, 6, 2, 3]</b> (stack me kaunse index, width kahan se kahan)</summary>
 >
 > ```
@@ -1237,7 +1175,7 @@ DRY-RUN (h=[2,1,5,6,2,3]):
 
 </details>
 
-<details><summary>PS ko 0 se chalaya to? (Arpan ne 9-Nov raat khud chala ke dekha) (dry run ke baad khol)</summary>
+<details><summary>PS ko 0 se chalaya to? (dry run ke baad khol)</summary>
 
 ```
 PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
@@ -1395,7 +1333,7 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 >     while (!st.empty() && heights[st.top()] >= heights[i])     >= sirf yahan, warna [2, 2] do baar gin jaata,
 >                                                                6 ki jagah 8
 >
-> ps = prevSmaller(arr);             yahan > hi
+> ps = prevSmaller(arr);             yahan > hi. Ulta bhi chalega, bas DONO me ek jaisa nahi
 >
 >         ns[4] = 7,  ps[4] = 0      wahi do deewar
 >
@@ -1458,25 +1396,6 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 
 > [!IMPORTANT]
 > **PEHCHAAN:** "HAR subarray ka min / max ka SUM" -> brute n^2 subarray. Ulta socho: har element kitne subarray ka min hai = `(i - PS) * (NS - i)`. Yaani histogram wala NS aur PS hi. Duplicate pe ek hi taraf `>=`.
-
-> [!CAUTION]
-> <details><summary><b>JAAL: [2, 2]</b> (17-Dec, copy pe khud pakda: "ek subarray do khaaton me") (template ke baad khol)</summary>
->
-> ```
-> dono me >:
-> i = 0    ps = -1, ns = 2    l = 1, r = 2    2 * 1 * 2 = 4
-> i = 1    ps = -1, ns = 2    l = 2, r = 1    2 * 2 * 1 = 4
-> kul 8    (galat: poora tukda [2, 2] dono ne gina)
->
-> NS me >=, PS me >:
-> i = 0    ps = -1, ns = 1    l = 1, r = 1    2 * 1 * 1 = 2
-> i = 1    ps = -1, ns = 2    l = 2, r = 1    2 * 2 * 1 = 4
-> kul 6    (sahi: [2, 2] sirf ek baar gina)
-> ```
->
-> - "subarray 3 the, gine 4". Ilaaj: **ek taraf barabar pe bhi ruko.** Tere code me NS me `>=`, PS me `>`. Ulta bhi chalega (MIK), bas DONO me ek jaisa nahi.
->
-> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2187,6 +2106,7 @@ Kyun:   stack [2,0,3,0] -> chhota 0.
 >     st.push({val, minVal});                  {5, 5}   {3, 3}   {7, 3}
 >
 > pop():       st.pop();                       {7, 3} gaya,  phir {3, 3} gaya:  min apne aap wapas 5
+>                                              ek hi min variable hota to 3 pe hi atka rehta
 > top():       return st.top().first;
 > getMin():    return st.top().second;
 > ```
@@ -2228,29 +2148,6 @@ Kyun:   stack [2,0,3,0] -> chhota 0.
 > - **pair `{val, yahan tak ka min}`:** pop pe neeche wale ka min apne aap sahi.
 > - **push:** `int minVal = st.empty() ? val : min(st.top().second, val);`
 > - **getMin:** `st.top().second`, koi loop nahi.
->
-> </details>
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL: ek hi <code>min</code> variable kyun nahi?</b> (template ke baad khol)</summary>
->
-> push(5) push(3) push(7) pop() pop() getMin()   (sahi 5)
->
-> ```
-> push 5, 3, 7     min = 3
-> pop  (7 gaya)    min = 3
-> pop  (3 gaya)    min = 3        stack me sirf 5 bacha, par min abhi bhi 3  (galat)
-> ```
->
-> 3 ke jaate hi purana 5 wapas chahiye.
->
-> - Jodi {val, min} me wo 5 kahan likha pada hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Neeche wali jodi {5, 5} me. 3 wali jodi gayi to wahi top ban gayi, uska second = 5.
 >
 > </details>
 >
@@ -2353,7 +2250,7 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 > push(x):   input.push(x);          input me 5 6 7, upar 7
 >
 > pop():
->     if (output.empty())            output me maal ho to mat palto
+>     if (output.empty())            output me maal ho to mat palto, warna 8, 6 aur 7 ke upar baith jaata
 >         while (!input.empty())
 >             output.push(input.top());
 >             input.pop();           output me 7 6 5, upar 5
@@ -2371,30 +2268,6 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 > **YE TEMPLATE YAHAN KYUN?**
 > - **do stack kyun:** stack ulta nikaalta. Ek baar ulta, phir doosre me ulta = seedha, jo pehle aaya wahi upar.
 > - **output khaali ho tabhi kyun:** output me jo bache hain wo purane hain, unhe pehle nikalna hai.
-
-> [!CAUTION]
-> <details><summary><b>JAAL: output khaali ho TABHI palto, kyun?</b> (template ke baad khol)</summary>
->
-> push(5) push(6) push(7) pop() push(8) pop()   (sahi pop: 5, phir 6)
->
-> ```
-> har pop pe palta, output khaali ho ya nahi:
-> pop()      5 6 7 palte     output (upar se)  5 6 7     ->  5 nikla
-> push(8)    input = 8       output (upar se)  6 7
-> pop()      8 bhi palta     output (upar se)  8 6 7     ->  8 nikla      (sahi 6)
-> ```
->
-> - 8 sabse baad me aaya tha, sabse aage kaise pahunch gaya?
-> - Use palatne ka sahi waqt kab tha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Palatne se 8, 6 aur 7 ke UPAR baith gaya.
-> - Jab 6 aur 7 dono nikal chuke, yaani output khaali: `if (output.empty())`.
->
-> </details>
->
-> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 

@@ -51,7 +51,7 @@
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **B) FOR-LOOP (start):** loop se har element pe branch, $\color{orange}{\textbf{record HAR node pe, alag base nahi}}$ (index == n -> loop chalta hi nahi -> khud ruk jaata).
 >
-> **Aasaan shabdon me:** `index == n` hua to `i < n` jhootha, loop chalta hi nahi, call apne aap ruk jaati. (Tera nikala, 13-Dec.) Redo me base case likhne baitha to yahin wapas aa.
+> **Aasaan shabdon me:** `index == n` hua to `i < n` jhootha, loop chalta hi nahi, call apne aap ruk jaati. Redo me base case likhne baitha to yahin wapas aa.
 
 <br>
 
@@ -76,7 +76,7 @@
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **`i = index` YA `i = 0`? AUR AGLI CALL ME `i + 1`, `i` YA `index + 1`?**
 >
-> **Backtracking ka dil (23-Dec, motu bhai):** hamesha GHAR se shuru karo.
+> **Backtracking ka dil:** hamesha GHAR se shuru karo.
 >
 > ```
 > GHAR =   loop  i = index      call  solve(i + 1)
@@ -135,7 +135,7 @@
 <br>
 
 > [!NOTE]
-> **`index` AUR `i` ANDAR KYA KARTE HAIN? (23-Dec, motu bhai)**
+> **`index` AUR `i` ANDAR KYA KARTE HAIN?**
 >
 > - **`index`** = is call ka loop kahan se shuru hua. Ek call ke andar hilta nahi, NAYI call me badalta.
 > - **`i`** = loop me bhaagta hai: jis pe khada, loon ya chhodun.
@@ -220,7 +220,7 @@
 > [!CAUTION]
 > **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Subsets (LC-78) -> Combinations (LC-77) -> Combination Sum (LC-39) -> Combination Sum II (LC-40) -> Subsets II (LC-90) -> Permutations (LC-46) -> Palindrome Partitioning (LC-131).**
 >
-> Tera nikala: for-loop me index bahar jaane ki fikr nahi, `i < n` har baar khud check karta, alag base case nahi.
+> For-loop me index bahar jaane ki fikr nahi, `i < n` har baar khud check karta, alag base case nahi.
 >
 > **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
@@ -284,13 +284,6 @@ Kyun:   3 number, har ek lo ya chhodo -> 2 x 2 x 2 = 8 subset.
 >                                               2 nikla: [1],  i yahan abhi bhi 1
 >                                               i++ se 2, ab 3 daala: [1,3]
 > ```
->
-> <details><summary>Baaki asli fisle (khol)</summary>
->
-> - (23-Jun, lo / chhodo wala roop) `temp.pop_back()` dono call ke BAAD likha: "nahi liya" wali call me bhi number temp me pada tha. Pop dono call ke BEECH me.
-> - (30-Nov, dry run me) har nayi call ki pehli line `ans.push_back(temp)` nazar se chhoot gayi thi.
->
-> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -946,7 +939,7 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 >
 > // dupe check `i != index` isliye: loop khud i badha raha, index ko nahi chhoona; us call ka pehla number (i == index) kabhi skip nahi.
 >
-> // `i != index` (ab dono me, motu bhai 22-Dec) aur purana `i > index` = EK HI cheez: i hamesha index se shuru hota, kabhi chhota nahi, to "barabar nahi" = "bada". Jo yaad aaye wo likho.
+> // `i != index` (ab dono me) aur purana `i > index` = EK HI cheez: i hamesha index se shuru hota, kabhi chhota nahi, to "barabar nahi" = "bada". Jo yaad aaye wo likho.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1476,14 +1469,8 @@ Kyun:   ek hi cell "a", word bhi "a".
 > -       if (solve(...) == false) return false;   FISLA: pehla A fail hua aur poora board chhod diya
 >         if (solve(board, word, 0, i, j, m, n, vis) == true) return true;    ek A fail hua to agla A try karo
 >
-> return false;                      saare cell dekh liye, kahin nahi mila
+> return false;                      saare cell dekh liye, kahin nahi mila.   Koi EK mila = andar true, bahar false
 > ```
->
-> <details><summary>Baaki asli fisle (khol)</summary>
->
-> - (14-Oct) loop wali galti ke saath ant me `return true` tha. Niyam: koi EK mil jaaye to andar `return true`, sab dekh ke bhi na mile to bahar `return false`.
->
-> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -1507,16 +1494,6 @@ Kyun:   ek hi cell "a", word bhi "a".
          C A A        loop pehle (0,1) wala A -> paas me B nahi -> fail -> purana code yahin FALSE
          A A A        jabki (1,1)->(1,0)->(2,0) = A A B  -> start bacha hi nahi try karne ko
          B C D
-```
-
-</details>
-
-<details><summary>purani atak (Aug sheet) (dry run ke baad khol)</summary>
-
-```
-Aug me yahan atka tha, sahi ye hai:
-  4 DFS ko || se jodo           ek direction true mil gayi to baaki call hi nahi hoti
-  visited ki jaanch             bounds aur mismatch ke saath EK hi if me
 ```
 
 </details>
@@ -1639,51 +1616,7 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 > **YE TEMPLATE YAHAN KYUN?**
 > - **`open < n` kyun:** kul n hi '(' hain.
 > - **`close < open` kyun, `close < n` nahi:** jitne khule utne hi band ho sakte. Warna ")(" jaisa ban jaata.
-
-> [!CAUTION]
-> <details><summary><b>JAAL: beech me return, aur else if</b> (template ke baad khol)</summary>
->
-> **Is sawaal ke do jaal, copy pe chala.**
->
-> **Jaal 1, beech me return:** n = 2 jodi bracket. Ye do line copy pe likho aur "" se ped chalao:
-> ```
->     if (open < n)     return solve(open + 1, close, path + '(', ...);
->     if (close < open) solve(open, close + 1, path + ')', ...);
-> ```
-> "(" pe pahunche: pehli line chali aur return hua. Doosri line tak kabhi pahunche? Ped me kitni string bani, honi kitni thi?
->
-> **Jaal 2, else if:** "(" pe khade ho (open 1, close 0). Ye code chalao:
-> ```
->     if (open < n)          solve(... '(' ...);
->     else if (close < open) solve(... ')' ...);
-> ```
-> Dono shart sach hain: if / if se kitni daal nikalti, else if se kitni?
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> **JAAL 1, EARLY RETURN 2ND BRANCH MAAR DETA:**
-> ```
->     if (cond1) return solve(...);           // GALAT: function yahin exit -> neeche wali branch kabhi nahi
->     if (cond2) solve(...);
-> ```
-> // FIX: har branch bina return:  if (cond1) solve(...);  if (cond2) solve(...);
->
-> // return HARMFUL sirf jab uske BAAD chalne wala code ho. LAST line pe return = safe.
->
-> // BEECH me return = agla branch maar deta (void / non-void se lena-dena NAHI, FLOW ka rule).
->
-> **JAAL 2, `else if` MAT LAGAO (dono branch ALAG if):**
-> ```
->     if (cond1) solve(...);                  // sahi: dono chalti
->     if (cond2) solve(...);
-> ```
-> // else if = "ek mil gaya, bas" -> cond1 sach to cond2 KABHI nahi. backtracking = HAR combination banana.
->
-> // dhoondhne wale code me else if theek (ek jawab). BANANE wale code me GALAT (saare jawab).
->
-> </details>
->
-> </details>
+> - **alag `if`, beech me return nahi:** yahan SAARE jawab BANANE hain, dono daal chalni chahiye. `else if` ya beech ka `return` wahan theek jahan EK jawab DHOONDHNA ho.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1814,41 +1747,6 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 > **YE TEMPLATE YAHAN KYUN?**
 > - **loop 0 se kyun:** har digit ka apna string hai, uske saare character chahiye.
 > - **pop kyun:** "ad" ke baad "ae" chahiye. d na nikla to "ade" ban jaata.
-
-> [!CAUTION]
-> <details><summary><b>JAAL: i + 1 bheja to, aur khaali digits</b> (template ke baad khol)</summary>
->
-> **JAAL 1: index + 1 ki jagah i + 1 likha.** test case: digits = "23"
-> ```
-> index = 0, "abc", i = 0   temp = "a"     ->  solve(1)
-> index = 1, "def", i = 0   temp = "ad"    ->  solve(0 + 1) = phir solve(1)
-> index = 1, "def", i = 0   temp = "add"   ->  phir solve(1), kabhi khatam nahi
-> ```
-> Ab `index + 1` se chala:
->
-> - "ad" ke baad index kitna hua?
-> - Wahan kya hua?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - index = 2, digits ki size ke barabar.
-> - Base case laga, "ad" ans me gaya, wapas.
->
-> </details>
->
-> **JAAL 2: KHAALI DIGITS.** test case: digits = "", sahi output []
-> ```
-> solve(0):  index 0 >= size 0   ->   khaali temp record   ->   ans = [""]
-> ```
-> [""] nahi, [] chahiye. Kaunsi line pehle lagegi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> `if (digits.size() == 0) return {};`
->
-> </details>
->
-> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 

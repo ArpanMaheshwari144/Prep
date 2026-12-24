@@ -1230,7 +1230,7 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 >     if (it1.first >= 1)  maxHeap.push(it1);         {1, a} wapas
 >     if (it2.first >= 1)  maxHeap.push(it2);         b 0 ho gaya, nahi
 >
-> if (!maxHeap.empty())                               ek akela bacha
+> if (!maxHeap.empty())                               ek akela bacha. Jaanch pehle, khaali pe top() crash
 >     if (maxHeap.top().first > 1)
 >         return "";                                  "aaab": {2, a}, do a chipkenge
 >     ans += maxHeap.top().second;                    "aab":  {1, a}  ->  "aba"
@@ -1252,34 +1252,6 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 > aaab: gap 3 - 1 = 2, baaki 4 - 3 = 1 -> 2 > 1 -> ""
 >
 > (alag check na bhi rakho: aakhri bacha count>1 khud pakad leta)
-
-> [!CAUTION]
-> <details><summary><b>JAAL: LOOP KE BAAD TEEN HAAL</b> (template ke baad khol)</summary>
->
-> Aakhri bacha seedha jod dein, ya pehle uski ginti dekhein?
->
-> **Raasta:** test case:
-> ```
-> "aaabbb"   ans = "bababa"   heap khaali
-> "aaabc"    ans = "acab"     heap me {1, a}
-> "aaab"     ans = "ab"       heap me {2, a}
-> ```
->
-> Aakhri bacha seedha joda to:
->
-> - "aaabbb" me khaali heap pe `top()` dekha. Kya hua?
-> - "aaabc" me a joda. Sahi?
-> - "aaab" me a joda. Sahi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Crash. Isliye pehle `if (!maxHeap.empty())`.
-> - Sahi, "acaba". Ginti 1 thi.
-> - Galat, ek a abhi bhi bacha hai. Ginti 1 se zyada = `return "";`
->
-> </details>
->
-> </details>
 
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 

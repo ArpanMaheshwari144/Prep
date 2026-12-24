@@ -62,7 +62,7 @@
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ HIGH\ =\ MID\ HO\ TO\ WHILE\ ME\ BARABAR\ NAHI}}}$
 >
-> **LOOP KI SHART update se aati hai (motu bhai, 19-Dec, 658 REDO ke baad):**
+> **LOOP KI SHART update se aati hai:**
 >
 > ```
 > high = mid - 1  aur  low = mid + 1    ->  while (low <= high)
@@ -709,39 +709,6 @@ upar FIRST & LAST ka bhai.
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL: "barabar" kis bound me, aur chhote = index ya n - index?</b> (template ke baad khol)</summary>
->
-> **Raasta 1:** [1, 3, 5, 5, 5, 8, 10] me "5 se CHHOTE YA BARABAR" kitne?
->
-> - Pehle haath se gin. Kitne?
-> - `lower_bound(5)` ki ungli kahan ruki? Kitna diya?
-> - `upper_bound(5)` ki ungli kahan ruki? Kitna diya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 5 number: 1, 3, 5, 5, 5.
-> - Pehle 5 pe. 2 diya, wo sirf chhote hain (galat).
-> - Saare 5 ke baad, 8 pe. 5 diya (sahi).
->
-> </details>
->
-> **Raasta 2:** [1, 3, 3, 3, 6, 8]   (n = 6), "5 se chhote ya barabar". Ungli index 4 (6) pe.
->
-> - Chhote wale ungli ke left baithe hain ya right?
-> - Left me kitne hain, gin.
-> - `n - index` kitna aaya? Wo kise gin raha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Left me.
-> - 4 number, yaani index 4 hi jawab.
-> - 6 - 4 = 2. Wo right wale (BADE) gin raha hai.
->
-> </details>
->
-> </details>
-
 **Milte-julte (mann ho to):** LC-2300 Successful Pairs of Spells and Potions · LC-1351 Count Negative Numbers in a Sorted Matrix
 
 
@@ -997,10 +964,10 @@ Kyun:   [1,2] 2 pe khatam, [5,6] 5 pe shuru. kabhi saath nahi, baat nahi.
 >
 > for (int i = 0; i < n; i++)
 >
-> -   int lb = lower_bound(begin(s), end(s), startTime[i]) - s.begin();   FISLA: KHATAM hona e me hai, s me nahi
+>                                                                              "KHATAM" = e me dhoondho, "SHURU" = s me
 >     int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();        [3,8]: 3 se pehle do khatam, lb = 2
 >
-> -   int up = upper_bound(begin(s), end(s), endTime[i]) - s.begin();   FISLA: ye INDEX hai, bade = n - index
+>                                                                              bound INDEX deta hai, bade = n - index
 >     int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());    [3,8]: 8 ke baad koi nahi, up = 5 - 5 = 0
 >
 >     ans = max(ans, n - up - lb);                                             [3,8]: 5 - 0 - 2 = 3
@@ -1009,17 +976,10 @@ Kyun:   [1,2] 2 pe khatam, [5,6] 5 pe shuru. kabhi saath nahi, baat nahi.
 > ```
 >
 > - Dushman: `[1,100] [200,201] [200,202] [200,203]`. Sirf sabse LAMBA [1,100] ko X banaya to team kitni? [200,201] ko banaya to? STARTS = [1, 200, 200, 200] me `upper_bound(201)` ka index kya, aur 201 ke baad shuru kitne? Index aur ginti ek hi cheez hai?
->
-> <details><summary>Baaki asli fisle (khol)</summary>
->
-> - (5-Dec, Walmart OA) start / end dekhte hi line sweep pe kooda: 2 aaya, chahiye 3.
-> - (6-Dec) sirf sabse LAMBE bande ko X banaya. Har bande ko banana hai, upar wala dushman isi ka hai.
-> - (6-Dec) sorted starts `[1,2,4,6,8]` pe socha `upper_bound(3)` "4 6 8" dega. Asal me INDEX deta: 2. Bade kitne = 5 - 2 = 3.
->
-> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
+> - **line sweep kyun nahi:** wo batata ek TIME pe kitne saath (yahan 2). Sawaal ek BANDE se kitne mil sakte (3), isliye har bande ko beech me rakho.
 > - **hatane wale kyun gino:** overlap ke kai roop hote, par NAHI milne wale sirf do tarah ke: pehle khatam, ya baad me shuru.
 > - **Nichod:** meri line pe jo overlap ho raha wahi chahiye. Uske peeche wale hata do, uske aage wale hata do. Overlap wale gin-ne nahi padte, bas do taraf ke hatane padte hain.
 
@@ -1224,7 +1184,7 @@ Kyun:   3 index 2 pe hai (asli [1,3,5] tha, ghum ke [5,1,3] bana).
 >     int mid = low + (high - low) / 2;
 >     if (nums[mid] == target) return mid;
 >
->     if (nums[low] <= nums[mid])    <= kyun: 2 number bache to low hi mid hota
+>     if (nums[low] <= nums[mid])    <= kyun: 2 number bache to low hi mid hota, akela number bhi sorted hai
 >         LEFT sorted                mid 3 (7): 4 <= 7, left sorted
 >
 >         if (target >= nums[low] && target <= nums[mid])  high = mid - 1;     >= kyun: target low pe bhi ho sakta (4)
@@ -1245,31 +1205,6 @@ Kyun:   3 index 2 pe hai (asli [1,3,5] tha, ghum ke [5,1,3] bana).
 > - **sorted aadhe me hi kyun dekhte:** wahan dono sire dekh ke pakka pata chalta target andar hai ya nahi.
 
 > [!CAUTION]
-> <details><summary><b>JAAL: <code>nums[low] &lt; nums[mid]</code> ya <code>&lt;=</code>?</b> (template ke baad khol)</summary>
->
-> Pehle `<` se chala ke dekh:
->
-> **Raasta:** nums = [3, 1], target = 1   (sahi 1)
->
-> ```
-> low = 0, high = 1, mid = 0       nums[0] = 3, target nahi
-> nums[low] < nums[mid] ?          3 < 3  nahi    ->  RIGHT aadha sorted maan liya
-> target >= nums[mid] ?            1 >= 3  nahi   ->  high = mid - 1 = -1
-> loop khatam  ->  -1              (galat)
-> ```
->
-> low aur mid ek hi jagah the, left aadhe me sirf ek number.
->
-> - Akela number sorted hai ya nahi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Haan, sorted hi hai. Isliye `nums[low] <= nums[mid]`.
->
-> </details>
->
-> </details>
->
 > <details><summary><b>BOARD PE DRY RUN: nums = [4, 5, 6, 7, 0, 1, 2], target = 0</b> (kaunsa aadha sorted, kaun hila)</summary>
 >
 > ```
@@ -1466,31 +1401,6 @@ upar ROTATED ka bhai.
 > AKELA number                nums[mid - 1] + even odd       Single Element
 > seedha sorted me TARGET     target                         Binary Search
 > ```
-
-> [!CAUTION]
-> <details><summary><b>JAAL: mid ko LOW se milaya to?</b> (template ke baad khol)</summary>
->
-> **Raasta:** nums = [11, 13, 15, 17]   (ghuma hi nahi, sahi 11)
->
-> ```
-> low = 0, high = 3, mid = 1       nums[mid] > nums[low] ?   13 > 11  haan   ->  low = 2
-> low = 2, high = 3, mid = 2       nums[mid] > nums[low] ?   15 > 15  nahi   ->  high = 2
-> return nums[2] = 15              (galat)
-> ```
->
-> 11 pehle hi kadam me phenk diya. Yahi pehla kadam HIGH se milaake chala.
->
-> - 13 > 17 ? Phir kaun hila?
-> - Kaunsa aadha bacha? 11 andar hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi. high = mid = 1.
-> - Left aadha [11, 13] bacha. 11 andar hai.
->
-> </details>
->
-> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1915,37 +1825,6 @@ upar KOKO ka bhai.
 > <details><summary>Arpan ka nikala: range (grill 11-Dec)</summary>
 >
 > low = 1 socha, par capacity 1 pe ek bhi packet nahi chadhta, sawaal hi toot jaata. Kam se kam ek packet to jaaye, aur sabse bhaari bhi jaana chahiye: low = sabse bada packet (yahan 4). Zyada se zyada saare packet ek hi din me: high = poore array ka jod (16).
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL (Ship me <code>days</code>, Split me <code>count</code>): 0 se shuru kiya to?</b> (template ke baad khol)</summary>
->
-> **Raasta (Ship):** weights = [3, 2, 2, 4, 1, 4], D = 3   (sahi 6)
->
-> ```
-> solve(5) chala, capacity 5, days = 0 se:
-> 3             sum = 3
-> 2             sum = 5
-> 2             5 + 2 > 5   ->  days = 1,  sum = 2
-> 4             2 + 4 > 5   ->  days = 2,  sum = 4
-> 1             sum = 5
-> 4             5 + 4 > 5   ->  days = 3,  sum = 4
-> loop khatam   days 3 <= 3  ->  haan bol diya, isliye jawab 5 aaya     (galat)
->
-> asli din      [3, 2]   [2]   [4, 1]   [4]   =  4 din
-> ```
->
-> - Galat wale ne kitne din gine? Asli kitne?
-> - Kaunsa din ginti me aaya hi nahi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 3 gine, asli 4.
-> - Aakhri din, [4] wala. Uske baad naya din khula hi nahi, isliye ++ nahi hua.
-> - Isliye `days = 1` se shuru. Split me aakhri tukda aise hi chhoot-ta, `count = 1`.
->
-> </details>
 >
 > </details>
 
@@ -2810,50 +2689,6 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 > - **mid - 1 se kyun:** mid ka even / odd pata hai, to ek hi padosi dekh ke shakal pata chal jaati.
 
 > [!CAUTION]
-> <details><summary><b>DO JAAL: <code>nums[low]</code> ya <code>nums[high]</code>, aur mid = 0</b> (template ke baad khol)</summary>
->
-> **JAAL 1: loop ke baad kise lautaoge, `nums[low]` ya `nums[high]`?**
->
-> **Raasta:** nums = [1, 1, 2, 3, 3, 4, 4, 8, 8]   (sahi 2)
->
-> ```
-> low = 0, high = 8    mid = 4    ->  high = 3
-> low = 0, high = 3    mid = 1    ->  low = 2
-> low = 2, high = 3    mid = 2    ->  low = 3
-> low = 3, high = 3    mid = 3    ->  high = 2
-> low = 3, high = 2    loop khatam
-> ```
->
-> - nums[low] kya hai? nums[high] kya hai?
-> - Akela kaun?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - nums[3] = 3, nums[2] = 2.
-> - Akela 2. low aage nikal gaya, isliye `return nums[high];`
->
-> </details>
->
-> **JAAL 2: mid = 0** (18-Jul ko tune run se PEHLE khud pakda tha)
->
-> **Raasta:** nums = [1]   (sahi 1)
->
-> ```
-> low = 0, high = 0    mid = 0    nums[mid - 1] = nums[-1]    array ke BAHAR
-> ```
->
-> - mid 0 pe aa gaya. Left me koi bacha?
-> - To akela kaun hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Koi nahi.
-> - nums[mid] khud. Isliye milaane se pehle `if (mid == 0) return nums[mid];`
->
-> </details>
->
-> </details>
->
 > <details><summary><b>BOARD PE DRY RUN: nums = [1, 1, 2, 3, 3, 4, 4, 8, 8]</b> (mid ka jodidaar kidhar, kaun hila)</summary>
 >
 > ```
@@ -3026,7 +2861,7 @@ upar BASIC BS ka bhai, bas array 2D me.
 > nums[mid]     ki jagah     matrix[mid / col][mid % col]
 >
 >                                              mid 5:  5 / 4 = 1,  5 % 4 = 1   ->  r1 c1 = 11, bada
->                                              dono jagah COL, row nahi
+>                                              dono jagah COL, row nahi: ek row me COL jitne khaane
 >
 > mila to return true,  ant me return false
 > ```
@@ -3067,33 +2902,6 @@ upar BASIC BS ka bhai, bas array 2D me.
 > - **basic BS hi hai:** bas har round line ka index grid ke cell me badalna. `low = 0`, `high = row * col - 1`.
 > - **`matrix[mid / col][mid % col]`:** dono jagah COL (ek row me dabbe), row nahi. 3x4, mid 5 -> [1][1].
 > - aage ke round: index 2 = 5 > 3 -> range 0 se 1 · index 0 = 1 < 3 -> range 1 se 1 · index 1 = 3, mil gaya: true.
->
-> </details>
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL: row se bhaag dein ya col se?</b> (template ke baad khol)</summary>
->
-> 3 row, 4 col. Lambi line me index 5 pe 11 hai, yaani (1,1).
->
-> ```
->  1   3   5   7
-> 10  11  16  20
-> 23  30  34  60
-> ```
->
-> - Copy pe 5 ko row (3) se bhaag de. Kaunsa khaana aaya?
-> - Phir col (4) se. Kaunsa khaana aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> row se    5 / 3 = 1    5 % 3 = 2    (1,2) = 16    galat
-> col se    5 / 4 = 1    5 % 4 = 1    (1,1) = 11    sahi
-> ```
->
-> - Ek row me COL jitne khaane hote hain, isliye `matrix[mid / col][mid % col]`.
 >
 > </details>
 >
@@ -3198,7 +3006,9 @@ Kyun:   mila ke: 1 2 3 4 = 4 number (even). beech ke do: 2 aur 3, average 2.5.
 >
 > while (low <= high)
 >     int Px = low + (high - low) / 2;
->     int Py = ((m + n + 1) / 2) - Px;             Px = 1, Py = 3 - 1 = 2
+>     int Py = ((m + n + 1) / 2) - Px;             Px = 1, Py = 3 - 1 = 2.   + 1: odd me left ko ek zyada mile
+>
+>     Px, Py = GINTI, index nahi. Isliye left ka aakhri A[Px - 1]
 >
 >     int x1 = (Px == 0) ? INT_MIN : A[Px - 1];          x1      x3
 >     int x2 = (Py == 0) ? INT_MIN : B[Py - 1];    A:     2  |   4  9
@@ -3222,13 +3032,6 @@ Kyun:   mila ke: 1 2 3 4 = 4 number (even). beech ke do: 2 aur 3, average 2.5.
 >
 > return 0.0;
 > ```
->
-> <details><summary>Baaki asli fisle (khol)</summary>
->
-> - (17-Dec REDO_4, 12/12) logic sahi, par variable ka naam fisla, aur isi if ke andar wala `(m + n) % 2` (even / odd) hissa.
-> - "Px - 1 kyun?" -> Px ginti hai, index nahi.
->
-> </details>
 >
 > <details><summary>Jo is example me nahi aaya: INT_MIN / INT_MAX (Example 5 pe)</summary>
 >
@@ -3261,27 +3064,6 @@ Kyun:   mila ke: 1 2 3 4 = 4 number (even). beech ke do: 2 aur 3, average 2.5.
 > - **LINE pe BS kyun:** O(log) maanga, mila ke likhna n + m ka kaam hai. Sirf ye dhoondhna hai ki chhote array se kitne left me jaayenge.
 > - **ek hi number kyun dhoondhte (Px):** left me kul kitne, wo tay hai. Px mila to Py apne aap.
 > - **sirf TEDHA milaan kyun:** x1 <= x3 aur x2 <= x4 to pehle se sach, dono array khud sorted hain.
-
-> [!CAUTION]
-> <details><summary><b>JAAL: <code>(m + n + 1) / 2</code> me + 1 kyun?</b> (template ke baad khol)</summary>
->
-> A = [2, 4, 9], B = [8, 12, 19, 20], kul 7   (sahi 9). Mila ke 2 4 8 9 12 19 20, beech wala 4th = 9.
->
-> - Galat wala `(m + n) / 2` kitna?
-> - Left me utne hi rakhe to 9 kis taraf gaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> bina +1    7 / 2 = 3    left = 2 4 8        9 right me chala gaya
-> +1 se      8 / 2 = 4    left = 2 4 8 9      9 left ka aakhri ban gaya
-> ```
->
-> - Odd me left me ek zyada chahiye, isliye `(m + n + 1) / 2`.
->
-> </details>
->
-> </details>
 
 <details><summary>DRY RUN (video wala): A=[2,4,9], B=[8,12,19,20] -> 9 (dry run ke baad khol)</summary>
 
@@ -3576,7 +3358,7 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 > 2. Dono barabar door nikle. low aage bhejega? Jawab to `1 2 3 4` hai. high = mid - 1 karega to mid (jo khud jawab hai) ka kya hua? high = mid kiya to loop `low <= high` rahega ya `low < high`? low = high = 0 pe chala ke dekh.
 > 3. Aakhri loop: low pe khada, k element chahiye. i kahan se kahan chalega, aur push `arr[i]` ya `arr[low + i]`? low = 1 hota to kya hota?
 >
-> Jawab neeche: pehle do template ki laal lines me, teesra "Baaki asli fisle" me.
+> Jawab neeche template ki teeno laal lines me.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -3607,17 +3389,11 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 >         high = mid;                x = 3: 3 - 1 = 2, 5 - 3 = 2, barabar pe chhota jeeta, window wahin
 >
 > for (int i = low; i < low + k; i++)
+> -   ans.push_back(arr[low + i]);   FISLA: i khud low se chal raha, low aage ho to index bahar (19-Dec REDO_1)
 >     ans.push_back(arr[i]);
 >
 > return ans;
 > ```
->
-> <details><summary>Baaki asli fisle (khol)</summary>
->
-> - (19-Dec REDO_1) `arr[low + i]` likha jabki i khud low se chal raha. low = 0 pe chal gaya, low aage ho to index bahar. Dekh, i kahan se chal raha.
-> - (16-Dec) copy pe pattern nikal gaya, par `x - arr[mid]` wala BS pehle kabhi likha nahi tha, code nahi bana. 17-Dec khud 11/11.
->
-> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**

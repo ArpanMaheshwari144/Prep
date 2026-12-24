@@ -868,7 +868,7 @@ Kyun:   3 kahin hai hi nahi, kisi subarray ka max 3 nahi ban sakta.
 > index :  0  1  2  3  4  5  6  7
 > arr   :  8  2  1  3  4  5  1  10     K = 3,  jawab 3      [2, 1, 3]  [1, 3]  [3]
 >
-> int lastWall = -1,  lastK = -1;     K se bada = DEEWAR
+> int lastWall = -1,  lastK = -1;     K se bada = DEEWAR.  -1 = array ke bahar, 0 rakha to [3, 3] pe 1 (sahi 3)
 > long long count = 0;                int nahi, tukde bahut ban sakte
 >
 > for (int i = 0; i < arr.size(); i++)
@@ -923,34 +923,6 @@ answer = 4
 </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> **JAAL (Count Subarrays with Max == K): lastWall shuru me kya?**
->
-> **Raasta:** arr = [3, 3], K = 3   (sahi 3: [3], [3], [3, 3])
->
-> ```
-> lastWall = 0 se shuru kiya:
-> i = 0   lastK = 0     0 > 0 ?  nahi                      count = 0
-> i = 1   lastK = 1     1 > 0 ?  haan, count += 1 - 0      count = 1      (sahi 3)
-> ```
->
-> - Is arr me deewar hai kya?
-> - 0 rakha to deewar kahan khadi maan li? Sahi me kahan honi chahiye?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Hai hi nahi.
-> - 0 rakha to deewar pehle 3 pe hi maan li. Sahi jagah -1, array ke theek bahar (lastK bhi wahin se).
->
-> ```
-> lastWall = -1 se shuru kiya:
-> i = 0   lastK = 0     0 > -1 ?  haan, count += 0 - (-1)      count = 1
-> i = 1   lastK = 1     1 > -1 ?  haan, count += 1 - (-1)      count = 3
-> ```
->
-> </details>
->
 > <details><summary><b>BOARD PE DRY RUN: arr = [8, 2, 1, 3, 4, 5, 1, 10], K = 3</b> (deewar kahan, K kahan khada)</summary>
 >
 > ```
@@ -1004,8 +976,6 @@ answer = 4
 > ```
 >
 > 3 pe khade ho to tukda deewar ke theek baad (index 1) se lekar 3 tak kahin se bhi shuru: index 1, 2, 3. Yahi `lastK - lastWall`.
->
-> </details>
 >
 > </details>
 
