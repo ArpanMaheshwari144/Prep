@@ -59,59 +59,6 @@
 > Sort karo, phir har naye ko `ans` ke AAKHRI se milao, pichhle index se nahi.
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
->
-> <details><summary><b>BOARD PE DRY RUN: [1,10] [2,3] [4,5]</b> (Merge: ans.back() khada, i chala)</summary>
->
-> ```
-> KADAM 1    pehla ans me, i = 1 se shuru
->               [1,10]   [2,3]   [4,5]   (bahar)
->                          ^
->                          i
->            ans.back() = [1,10]
->
-> KADAM 2    i = 1:  [2,3] ko ans.back() se milao, pichhle index se nahi
->            ans.back()[1] >= intervals[1][0]      10 >= 2 ? haan, chadhe
->            end = max(10, 3) = 10
->            ans.back() = [1,10]        wahin KHADA, sirf i aage
->
->               pehle                                  ab i++
->               [1,10]   [2,3]   [4,5]   (bahar)       [1,10]   [2,3]   [4,5]   (bahar)
->                          ^                                              ^
->                          i                                              i
->
-> KADAM 3    i = 2:  [4,5] ko ans.back() se milao, pichhle index se nahi
->            ans.back()[1] >= intervals[2][0]      10 >= 4 ? haan, chadhe
->            end = max(10, 5) = 10
->            ans.back() = [1,10]        wahin KHADA, sirf i aage
->
->               pehle                                  ab i++
->               [1,10]   [2,3]   [4,5]   (bahar)       [1,10]   [2,3]   [4,5]   (bahar)
->                                  ^                                               ^
->                                  i                                               i
->
-> KADAM 4    i = 3, array ke bahar, loop khatam
->            ans = [[1,10]]
-> ```
->
-> </details>
->
-> **Copy pe (Insert Interval, LC-57):** `[1,2] [3,5] [6,7] [8,10] [12,16]`, new `[4,8]`.
->
-> - Kaun left, kaun takraaya?
-> - Kis pe break?
-> - new kitna bada hua?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> [1,2]       left          ans me gaya
-> [3,5]       takraaya      new = [3,8]
-> [6,7]       takraaya      new = [3,8]
-> [8,10]      takraaya      new = [3,10]
-> [12,16]     break
-> ```
->
-> </details>
 
 ### ▸ MERGE INTERVALS (LC-56)
 
@@ -189,6 +136,64 @@ ans = [1,3]
 >
 > return ans;
 > ```
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> <details><summary><b>BOARD PE DRY RUN: [1,10] [2,3] [4,5]</b> (Merge: ans.back() khada, i chala)</summary>
+>
+> ```
+> KADAM 1    pehla ans me, i = 1 se shuru
+>               [1,10]   [2,3]   [4,5]   (bahar)
+>                          ^
+>                          i
+>            ans.back() = [1,10]
+>
+> KADAM 2    i = 1:  [2,3] ko ans.back() se milao, pichhle index se nahi
+>            ans.back()[1] >= intervals[1][0]      10 >= 2 ? haan, chadhe
+>            end = max(10, 3) = 10
+>            ans.back() = [1,10]        wahin KHADA, sirf i aage
+>
+>               pehle                                  ab i++
+>               [1,10]   [2,3]   [4,5]   (bahar)       [1,10]   [2,3]   [4,5]   (bahar)
+>                          ^                                              ^
+>                          i                                              i
+>
+> KADAM 3    i = 2:  [4,5] ko ans.back() se milao, pichhle index se nahi
+>            ans.back()[1] >= intervals[2][0]      10 >= 4 ? haan, chadhe
+>            end = max(10, 5) = 10
+>            ans.back() = [1,10]        wahin KHADA, sirf i aage
+>
+>               pehle                                  ab i++
+>               [1,10]   [2,3]   [4,5]   (bahar)       [1,10]   [2,3]   [4,5]   (bahar)
+>                                  ^                                               ^
+>                                  i                                               i
+>
+> KADAM 4    i = 3, array ke bahar, loop khatam
+>            ans = [[1,10]]
+> ```
+>
+> </details>
+>
+> **Copy pe (Insert Interval, LC-57):** `[1,2] [3,5] [6,7] [8,10] [12,16]`, new `[4,8]`.
+>
+> - Kaun left, kaun takraaya?
+> - Kis pe break?
+> - new kitna bada hua?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> ```
+> [1,2]       left          ans me gaya
+> [3,5]       takraaya      new = [3,8]
+> [6,7]       takraaya      new = [3,8]
+> [8,10]      takraaya      new = [3,10]
+> [12,16]     break
+> ```
+>
+> </details>
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 

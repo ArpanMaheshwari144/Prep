@@ -40,6 +40,100 @@
 > [!CAUTION]
 > **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Move Zeroes (LC-283) -> Remove Duplicates from Sorted Array (LC-26) -> Remove Element (LC-27).**
 >
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+
+### ▸ MOVE ZEROES (LC-283)
+
+**SAWAAL**
+
+Ek array diya hai. Saare 0 ko array ke end me bhejna hai,
+aur baaki numbers jis order me the usi order me rehne chahiye.
+Naya array nahi banana, isi array me badlaav karna hai (in-place).
+
+**Example 1**
+```
+Input:  nums = [0,1,0,3,12]
+Output: [1,3,12,0,0]
+Kyun:   non-zero 1, 3, 12 usi order me aage aa gaye (1 pehle, phir 3, phir 12).
+        dono 0 end me chale gaye.
+```
+
+**Example 2**
+```
+Input:  nums = [0]
+Output: [0]
+Kyun:   ek hi number hai, wahi 0. Kuch hilane ko nahi.
+```
+
+**Example 3**
+```
+Input:  nums = [4,0,5,0,0,6]
+Output: [4,5,6,0,0,0]
+Kyun:   non-zero 4, 5, 6 usi order me aage, teeno 0 end me.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (slow = agla non-zero kahan baithega, fast = har index padhta)
+>
+> ```
+> index :  0   1   2   3   4
+> nums  :  0   1   0   3   12              jawab 1 3 12 0 0
+>
+> int slow = 0,  fast = 0;                 dono 0 se
+>
+> while (fast < nums.size())
+>
+>     if (nums[fast] != 0)                 jaanch FAST pe
+>         swap(nums[slow], nums[fast]);    fast 1 (1) gaya index 0 pe:   1  0  0  3  12
+>         slow++;                          fast 3 (3) gaya index 1 pe:   1  3  0  0  12
+>                                          pehle swap, jagah bhar gayi tabhi slow aage
+>     fast++;                              if ke BAHAR, har baar
+> ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> nums :  0   1   0   3   12
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> non-zero 1, 3, 12 usi order me aage, dono 0 peeche  ->  [1, 3, 12, 0, 0]
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> index 0   0    -> chhod
+> index 1   1    -> non-zero, index 0 pe baitha     [1, 0, 0, 3, 12]
+> index 2   0    -> chhod
+> index 3   3    -> non-zero, ye kis index pe baithega?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Ek ungli har index padh rahi hai. "Agla non-zero kis index pe baithega", ye kaun yaad rakhega, aur wo kab aage badhega?
+> 2. Index 2 ke 0 pe padhne wali ungli aage badhi ya ruki? Wo har index pe badhti hai ya sirf non-zero pe?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **slow = agla non-zero kahan baithega, fast = har index padhta.** Dono 0 se.
+> - **non-zero pe swap PEHLE, phir `slow++`:** jagah bhar gayi tabhi slow aage.
+> - **`fast++` har baar, `if` ke BAHAR.**
+>
+> </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
 > Dhaancha = Move Zeroes (tera hi code):
 > ```
 > int slow = 0, fast = 0;
@@ -176,93 +270,6 @@
 > `fast` har kadam hila. `slow` sirf tab hila jab non-zero mila.
 >
 > </details>
-
-### ▸ MOVE ZEROES (LC-283)
-
-**SAWAAL**
-
-Ek array diya hai. Saare 0 ko array ke end me bhejna hai,
-aur baaki numbers jis order me the usi order me rehne chahiye.
-Naya array nahi banana, isi array me badlaav karna hai (in-place).
-
-**Example 1**
-```
-Input:  nums = [0,1,0,3,12]
-Output: [1,3,12,0,0]
-Kyun:   non-zero 1, 3, 12 usi order me aage aa gaye (1 pehle, phir 3, phir 12).
-        dono 0 end me chale gaye.
-```
-
-**Example 2**
-```
-Input:  nums = [0]
-Output: [0]
-Kyun:   ek hi number hai, wahi 0. Kuch hilane ko nahi.
-```
-
-**Example 3**
-```
-Input:  nums = [4,0,5,0,0,6]
-Output: [4,5,6,0,0,0]
-Kyun:   non-zero 4, 5, 6 usi order me aage, teeno 0 end me.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE** (slow = agla non-zero kahan baithega, fast = har index padhta)
->
-> ```
-> index :  0   1   2   3   4
-> nums  :  0   1   0   3   12              jawab 1 3 12 0 0
->
-> int slow = 0,  fast = 0;                 dono 0 se
->
-> while (fast < nums.size())
->
->     if (nums[fast] != 0)                 jaanch FAST pe
->         swap(nums[slow], nums[fast]);    fast 1 (1) gaya index 0 pe:   1  0  0  3  12
->         slow++;                          fast 3 (3) gaya index 1 pe:   1  3  0  0  12
->                                          pehle swap, jagah bhar gayi tabhi slow aage
->     fast++;                              if ke BAHAR, har baar
-> ```
->
-> <details><summary>Copy pe poora chalana ho to khol</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> nums :  0   1   0   3   12
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> non-zero 1, 3, 12 usi order me aage, dono 0 peeche  ->  [1, 3, 12, 0, 0]
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> index 0   0    -> chhod
-> index 1   1    -> non-zero, index 0 pe baitha     [1, 0, 0, 3, 12]
-> index 2   0    -> chhod
-> index 3   3    -> non-zero, ye kis index pe baithega?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Ek ungli har index padh rahi hai. "Agla non-zero kis index pe baithega", ye kaun yaad rakhega, aur wo kab aage badhega?
-> 2. Index 2 ke 0 pe padhne wali ungli aage badhi ya ruki? Wo har index pe badhti hai ya sirf non-zero pe?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **slow = agla non-zero kahan baithega, fast = har index padhta.** Dono 0 se.
-> - **non-zero pe swap PEHLE, phir `slow++`:** jagah bhar gayi tabhi slow aage.
-> - **`fast++` har baar, `if` ke BAHAR.**
->
-> </details>
 >
 > </details>
 
@@ -369,7 +376,7 @@ upar MOVE ZEROES ka bhai.
 > return slow + 1;                         slow index hai (1), ginti 2
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH** (tera pehla test)
 >
@@ -508,7 +515,7 @@ upar MOVE ZEROES aur REMOVE DUP ka bhai.
 > return slow;                             slow khud hi ginti hai: 2
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH** (val = 3, val wale index pe gola laga)
 >
@@ -580,6 +587,110 @@ int removeElement(vector<int> &nums, int val) {
 
 > [!CAUTION]
 > **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Valid Palindrome (Simple) -> Valid Palindrome (LC-125) -> Valid Palindrome II (LC-680) -> Reverse Vowels of a String (LC-345).**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+
+### ▸ VALID PALINDROME (SIMPLE)
+
+**SAWAAL**
+
+Ek string di hai jisme sirf chhote character (lowercase) hain.
+Batao ki ye aage se aur peeche se ek jaisi padhi jaati hai ya nahi (palindrome).
+true ya false lautao.
+
+**Example 1**
+```
+Input:  s = "racecar"
+Output: true
+Kyun:   aage se: r a c e c a r
+        peeche se: r a c e c a r
+        dono ek jaisi.
+```
+
+**Example 2**
+```
+Input:  s = "abca"
+Output: false
+Kyun:   pehla 'a' = aakhri 'a', par 'b' != 'c'.
+        peeche se "acba" padhi jaati hai, "abca" nahi.
+```
+
+**Example 3**
+```
+Input:  s = "a"
+Output: true
+Kyun:   ek hi character, aage-peeche dono se "a".
+```
+
+**Example 4**
+```
+Input:  s = "ab"
+Output: false
+Kyun:   peeche se "ba" banta hai, "ab" nahi.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> index :  0   1   2   3   4   5   6
+> s     :  r   a   c   e   c   a   r       jawab true
+>
+> int left = 0,  right = s.size() - 1;     aakhri index 6, size 7 nahi
+>
+> while (left <= right)
+>
+>     if (s[left] != s[right])             0 (r) 6 (r),  1 (a) 5 (a),  2 (c) 4 (c):  sab same
+>         return false;                    ek bhi alag, wahin khatam
+>
+>     left++;
+>     right--;
+>
+> return true;
+> ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> s :  r   a   c   e   c   a   r
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> aage se "racecar", peeche se bhi "racecar"  ->  true
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> left 0 (r)   right 6 (r)   same -> dono andar
+> left 1 (a)   right 5 (a)   same -> dono andar
+> left 2 (c)   right 4 (c)   same -> ab?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. right ko pehli baar index 6 pe rakha. s ki size 7 hai: size se kaise nikaala? Index 7 pe kya pada hai?
+> 2. Beech ka 'e' akela bacha: loop kab ruke? Aur kahin character alag milta to aage dekhna zaroori tha?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **left = 0, right = `s.size() - 1`** (size nahi, aakhri index).
+> - **alag mile -> turant `return false`.** Same -> `left++`, `right--`.
+> - **koi mismatch nahi -> true.** Beech ka akela character khud se same, farak nahi.
+>
+> </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
 >
 > Dhaancha (chaaron me same, tera hi code): dono edges se andar aao, milao
 > ```
@@ -682,103 +793,6 @@ int removeElement(vector<int> &nums, int val) {
 >
 > jawab true
 > ```
->
-> </details>
-
-### ▸ VALID PALINDROME (SIMPLE)
-
-**SAWAAL**
-
-Ek string di hai jisme sirf chhote character (lowercase) hain.
-Batao ki ye aage se aur peeche se ek jaisi padhi jaati hai ya nahi (palindrome).
-true ya false lautao.
-
-**Example 1**
-```
-Input:  s = "racecar"
-Output: true
-Kyun:   aage se: r a c e c a r
-        peeche se: r a c e c a r
-        dono ek jaisi.
-```
-
-**Example 2**
-```
-Input:  s = "abca"
-Output: false
-Kyun:   pehla 'a' = aakhri 'a', par 'b' != 'c'.
-        peeche se "acba" padhi jaati hai, "abca" nahi.
-```
-
-**Example 3**
-```
-Input:  s = "a"
-Output: true
-Kyun:   ek hi character, aage-peeche dono se "a".
-```
-
-**Example 4**
-```
-Input:  s = "ab"
-Output: false
-Kyun:   peeche se "ba" banta hai, "ab" nahi.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE**
->
-> ```
-> index :  0   1   2   3   4   5   6
-> s     :  r   a   c   e   c   a   r       jawab true
->
-> int left = 0,  right = s.size() - 1;     aakhri index 6, size 7 nahi
->
-> while (left <= right)
->
->     if (s[left] != s[right])             0 (r) 6 (r),  1 (a) 5 (a),  2 (c) 4 (c):  sab same
->         return false;                    ek bhi alag, wahin khatam
->
->     left++;
->     right--;
->
-> return true;
-> ```
->
-> <details><summary>Copy pe poora chalana ho to khol</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> s :  r   a   c   e   c   a   r
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> aage se "racecar", peeche se bhi "racecar"  ->  true
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> left 0 (r)   right 6 (r)   same -> dono andar
-> left 1 (a)   right 5 (a)   same -> dono andar
-> left 2 (c)   right 4 (c)   same -> ab?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. right ko pehli baar index 6 pe rakha. s ki size 7 hai: size se kaise nikaala? Index 7 pe kya pada hai?
-> 2. Beech ka 'e' akela bacha: loop kab ruke? Aur kahin character alag milta to aage dekhna zaroori tha?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **left = 0, right = `s.size() - 1`** (size nahi, aakhri index).
-> - **alag mile -> turant `return false`.** Same -> `left++`, `right--`.
-> - **koi mismatch nahi -> true.** Beech ka akela character khud se same, farak nahi.
 >
 > </details>
 >
@@ -897,7 +911,7 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 > return true;
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH**
 >
@@ -1056,7 +1070,7 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 > isPalindrome(s, left, right) = SIMPLE wala, bas 0 aur size - 1 ki jagah left, right bahar se aate
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH**
 >
@@ -1220,7 +1234,7 @@ upar VALID PALINDROME (FULL) ka bhai.
 > isVowel me bade A E I O U bhi           "IceCreAm" me I aur A bhi vowel
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH**
 >
@@ -1848,6 +1862,101 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Squares of a Sorted Array (LC-977) -> Merge Sorted Array (LC-88).**
 >
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+
+### ▸ SQUARES OF A SORTED ARRAY (LC-977)
+
+**SAWAAL**
+
+Ek SORTED array diya hai jisme minus number bhi ho sakte hain.
+Har number ka square nikaalo, aur jawab wala array bhi sorted hona chahiye.
+Dobara sort() nahi lagana, ek hi baar me (O(n)) karna hai.
+
+**Example 1**
+```
+Input:  nums = [-4,-1,0,3,10]
+Output: [0,1,9,16,100]
+Kyun:   nums    : -4  -1  0  3  10
+        square  : 16   1  0  9  100
+        -4 ka square 16, 3 ke 9 se bada. isliye sabse bade square
+        dono SIRE pe hote hain, beech me nahi. sorted karke [0,1,9,16,100].
+```
+
+**Example 2**
+```
+Input:  nums = [-7,-3,2,3,11]
+Output: [4,9,9,49,121]
+Kyun:   square: 49, 9, 4, 9, 121.
+        sorted karke [4,9,9,49,121]. (-3 aur 3 dono ka 9, isliye 9 do baar.)
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (bada square hamesha kisi SIRE pe, isliye ans peeche se bharo)
+>
+> ```
+> index :   0    1   2   3   4
+> nums  :  -4   -1   0   3   10                jawab 0 1 9 16 100
+>
+> vector<int> ans(nums.size(), -1);
+> int left = 0,  right = nums.size() - 1,  k = nums.size() - 1;
+>
+> while (left <= right)                        aakhri akela number bhi ans[0] me jaana hai
+>
+>     if (nums[left] * nums[left] <= nums[right] * nums[right])
+>         ans[k] = nums[right] * nums[right];  16 vs 100:  100 gaya index 4 pe
+>         right--;
+>         k--;
+>     else
+>         ans[k] = nums[left] * nums[left];    16 vs 9:    16 gaya index 3 pe
+>         left++;
+>         k--;
+>
+> return ans;
+> ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> nums :  -4   -1   0   3   10
+> ans  :   _    _   _   _    _
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> squares 16, 1, 0, 9, 100  ->  sorted [0, 1, 9, 16, 100]
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> left 0 (-4 -> 16)   right 4 (10 -> 100)   bada 100 -> ans ke kis index pe?
+> left 0 (-4 -> 16)   right 3 (3 -> 9)      bada 16  -> ab kis index pe?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Sabse bada square kahan mila: beech me ya kisi sire pe? To ans ko kis sire se bharoge, aur agla khaali index kaun yaad rakhega?
+> 2. Ant me left aur right ek hi number pe aa jaayenge. Loop chale ya ruke? Ruka to ans ka pehla index khaali rahega?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **bada square dono SIRE pe** (-4 ka 16). Isliye ans **peeche se**: `k = n - 1`.
+> - **dono sire me bada square -> `ans[k]`, us ungli ko andar, `k--`.**
+> - **`left <= right`:** aakhri akela number bhi ans[0] me jaana.
+>
+> </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
 > Dhaancha (dono me same): SABSE BADA PEECHE se bharo. `k` = aakhri cell, har baar `k--`.
 >
 > ```
@@ -1988,94 +2097,6 @@ vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jink
 > ```
 >
 > </details>
-
-### ▸ SQUARES OF A SORTED ARRAY (LC-977)
-
-**SAWAAL**
-
-Ek SORTED array diya hai jisme minus number bhi ho sakte hain.
-Har number ka square nikaalo, aur jawab wala array bhi sorted hona chahiye.
-Dobara sort() nahi lagana, ek hi baar me (O(n)) karna hai.
-
-**Example 1**
-```
-Input:  nums = [-4,-1,0,3,10]
-Output: [0,1,9,16,100]
-Kyun:   nums    : -4  -1  0  3  10
-        square  : 16   1  0  9  100
-        -4 ka square 16, 3 ke 9 se bada. isliye sabse bade square
-        dono SIRE pe hote hain, beech me nahi. sorted karke [0,1,9,16,100].
-```
-
-**Example 2**
-```
-Input:  nums = [-7,-3,2,3,11]
-Output: [4,9,9,49,121]
-Kyun:   square: 49, 9, 4, 9, 121.
-        sorted karke [4,9,9,49,121]. (-3 aur 3 dono ka 9, isliye 9 do baar.)
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE** (bada square hamesha kisi SIRE pe, isliye ans peeche se bharo)
->
-> ```
-> index :   0    1   2   3   4
-> nums  :  -4   -1   0   3   10                jawab 0 1 9 16 100
->
-> vector<int> ans(nums.size(), -1);
-> int left = 0,  right = nums.size() - 1,  k = nums.size() - 1;
->
-> while (left <= right)                        aakhri akela number bhi ans[0] me jaana hai
->
->     if (nums[left] * nums[left] <= nums[right] * nums[right])
->         ans[k] = nums[right] * nums[right];  16 vs 100:  100 gaya index 4 pe
->         right--;
->         k--;
->     else
->         ans[k] = nums[left] * nums[left];    16 vs 9:    16 gaya index 3 pe
->         left++;
->         k--;
->
-> return ans;
-> ```
->
-> <details><summary>Copy pe poora chalana ho to khol</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> nums :  -4   -1   0   3   10
-> ans  :   _    _   _   _    _
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> squares 16, 1, 0, 9, 100  ->  sorted [0, 1, 9, 16, 100]
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> left 0 (-4 -> 16)   right 4 (10 -> 100)   bada 100 -> ans ke kis index pe?
-> left 0 (-4 -> 16)   right 3 (3 -> 9)      bada 16  -> ab kis index pe?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Sabse bada square kahan mila: beech me ya kisi sire pe? To ans ko kis sire se bharoge, aur agla khaali index kaun yaad rakhega?
-> 2. Ant me left aur right ek hi number pe aa jaayenge. Loop chale ya ruke? Ruka to ans ka pehla index khaali rahega?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **bada square dono SIRE pe** (-4 ka 16). Isliye ans **peeche se**: `k = n - 1`.
-> - **dono sire me bada square -> `ans[k]`, us ungli ko andar, `k--`.**
-> - **`left <= right`:** aakhri akela number bhi ans[0] me jaana.
->
-> </details>
 >
 > </details>
 
@@ -2207,7 +2228,7 @@ upar SQUARES OF SORTED ARR ka bhai.
 >     nums1[k] = nums2[j];  j--;  k--;
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH**
 >
@@ -2298,6 +2319,107 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: teen ungli, padhta sirf mid hai; 0 mila to low se swap (dono aage), 2 mila to high se swap (high peeche, mid wahin).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+
+### ▸ SORT COLORS (LC-75)
+
+**SAWAAL**
+
+Ek array me sirf 0, 1 aur 2 hain.
+Inhe isi array me sort karna hai (pehle saare 0, phir 1, phir 2).
+sort() nahi lagana, ek hi pass me karna hai.
+
+**Example 1**
+```
+Input:  nums = [2,0,2,1,1,0]
+Output: [0,0,1,1,2,2]
+Kyun:   array me do 0, do 1, do 2 hain. pehle saare 0, phir 1, phir 2.
+```
+
+**Example 2**
+```
+Input:  nums = [2,0,1]
+Output: [0,1,2]
+Kyun:   ek-ek 0, 1, 2. order se 0, 1, 2.
+```
+
+**Example 3**
+```
+Input:  nums = [1,0,2,1,0]
+Output: [0,0,1,1,2]
+Kyun:   do 0, do 1, ek 2. pehle 0 0, phir 1 1, phir 2.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (low = agla 0 kahan, mid = padhne wali, high = agla 2 kahan)
+>
+> ```
+> index :  0   1   2
+> nums  :  1   2   0                           jawab 0 1 2
+>
+> int low = 0,  mid = 0,  high = nums.size() - 1;
+>
+> while (mid <= high)                          high wala number abhi dekha nahi, isliye <=
+>
+>     if (nums[mid] == 0)
+>         swap(nums[low], nums[mid]);          mid 1 pe 0 aaya:   0  1  2
+>         low++;
+>         mid++;                               low se jo aaya wo dekha hua hai
+>
+>     else if (nums[mid] == 1)
+>         mid++;                               mid 0 pe 1: chhod, aage
+>
+>     else if (nums[mid] == 2)
+>         swap(nums[mid], nums[high]);         mid 1 pe 2:   1  0  2
+>         high--;                              mid++ NAHI, high se jo 0 aaya wo abhi dekha nahi
+> ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> index:  0  1  2
+> nums :  1  2  0
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 0 aage, 1 beech, 2 peeche  ->  [0, 1, 2]
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> index 0   1   -> beech wala, chhod, aage padh
+> index 1   2   -> peeche jaana, index 2 ke 0 se badlo    [1, 0, 2]
+> index 1   0   -> index 1 pe naya 0 aaya, tune dekha? padhne wali ungli abhi aage badhaye ya nahi?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. "Agla 0 kahan baithega" aur "agla 2 kahan baithega", ye do jagah kaun yaad rakhega?
+> 2. Peeche se badli karke jo aaya, wo bina dekhe chhod diya to? Aur aage se badli karke jo aaya, wo pehle dekha hua hai ya nahi?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **teen ungli:** `low` = agla 0 kahan, `mid` = padhne wali, `high` = agla 2 kahan.
+> - **0 -> `swap(low, mid)`, `low++`, `mid++`** (low se aaya number pehle hi dekha hua). **1 -> sirf `mid++`.**
+> - **2 -> `swap(mid, high)`, sirf `high--`, `mid++` NAHI:** high se aaya number abhi dekha nahi.
+> - **`while (mid <= high)`:** index 1 pe padhna band karte to `[1, 0, 2]` reh jaata.
+>
+> </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
 > Khaas lines:
 > ```
 > Sort Colors (LC-75)
@@ -2369,99 +2491,6 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 > ```
 >
 > </details>
-
-### ▸ SORT COLORS (LC-75)
-
-**SAWAAL**
-
-Ek array me sirf 0, 1 aur 2 hain.
-Inhe isi array me sort karna hai (pehle saare 0, phir 1, phir 2).
-sort() nahi lagana, ek hi pass me karna hai.
-
-**Example 1**
-```
-Input:  nums = [2,0,2,1,1,0]
-Output: [0,0,1,1,2,2]
-Kyun:   array me do 0, do 1, do 2 hain. pehle saare 0, phir 1, phir 2.
-```
-
-**Example 2**
-```
-Input:  nums = [2,0,1]
-Output: [0,1,2]
-Kyun:   ek-ek 0, 1, 2. order se 0, 1, 2.
-```
-
-**Example 3**
-```
-Input:  nums = [1,0,2,1,0]
-Output: [0,0,1,1,2]
-Kyun:   do 0, do 1, ek 2. pehle 0 0, phir 1 1, phir 2.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE** (low = agla 0 kahan, mid = padhne wali, high = agla 2 kahan)
->
-> ```
-> index :  0   1   2
-> nums  :  1   2   0                           jawab 0 1 2
->
-> int low = 0,  mid = 0,  high = nums.size() - 1;
->
-> while (mid <= high)                          high wala number abhi dekha nahi, isliye <=
->
->     if (nums[mid] == 0)
->         swap(nums[low], nums[mid]);          mid 1 pe 0 aaya:   0  1  2
->         low++;
->         mid++;                               low se jo aaya wo dekha hua hai
->
->     else if (nums[mid] == 1)
->         mid++;                               mid 0 pe 1: chhod, aage
->
->     else if (nums[mid] == 2)
->         swap(nums[mid], nums[high]);         mid 1 pe 2:   1  0  2
->         high--;                              mid++ NAHI, high se jo 0 aaya wo abhi dekha nahi
-> ```
->
-> <details><summary>Copy pe poora chalana ho to khol</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> index:  0  1  2
-> nums :  1  2  0
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 0 aage, 1 beech, 2 peeche  ->  [0, 1, 2]
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> index 0   1   -> beech wala, chhod, aage padh
-> index 1   2   -> peeche jaana, index 2 ke 0 se badlo    [1, 0, 2]
-> index 1   0   -> index 1 pe naya 0 aaya, tune dekha? padhne wali ungli abhi aage badhaye ya nahi?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. "Agla 0 kahan baithega" aur "agla 2 kahan baithega", ye do jagah kaun yaad rakhega?
-> 2. Peeche se badli karke jo aaya, wo bina dekhe chhod diya to? Aur aage se badli karke jo aaya, wo pehle dekha hua hai ya nahi?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **teen ungli:** `low` = agla 0 kahan, `mid` = padhne wali, `high` = agla 2 kahan.
-> - **0 -> `swap(low, mid)`, `low++`, `mid++`** (low se aaya number pehle hi dekha hua). **1 -> sirf `mid++`.**
-> - **2 -> `swap(mid, high)`, sirf `high--`, `mid++` NAHI:** high se aaya number abhi dekha nahi.
-> - **`while (mid <= high)`:** index 1 pe padhna band karte to `[1, 0, 2]` reh jaata.
->
-> </details>
 >
 > </details>
 
@@ -2504,24 +2533,8 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: left pe odd aur right pe even ho tabhi swap, phir dono andar.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Sort Array By Parity (LC-905)
-> int left = 0;
-> int right = nums.size() - 1;
-> while (left < right) {
->     if (nums[left] % 2 != 0 && nums[right] % 2 == 0) {     (left pe odd AUR right pe even, dono galat jagah tabhi swap)
->         swap(nums[left], nums[right]);
->         left++;
->         right--;
->     }
->     else if (nums[left] % 2 == 0)                          (left pe pehle se even)
->         left++;
->     else                                                   (right pe pehle se odd)
->         right--;
-> }
-> return nums;
-> ```
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ SORT ARRAY BY PARITY (LC-905)
 
@@ -2592,7 +2605,7 @@ upar SORT COLORS se milta-julta, par iski apni trick.
 > return nums;
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH**
 >
@@ -2624,6 +2637,30 @@ upar SORT COLORS se milta-julta, par iski apni trick.
 > - **TRAP:** left even + right odd = dono sahi, swap MAT.
 >
 > </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> Khaas lines:
+> ```
+> Sort Array By Parity (LC-905)
+> int left = 0;
+> int right = nums.size() - 1;
+> while (left < right) {
+>     if (nums[left] % 2 != 0 && nums[right] % 2 == 0) {     (left pe odd AUR right pe even, dono galat jagah tabhi swap)
+>         swap(nums[left], nums[right]);
+>         left++;
+>         right--;
+>     }
+>     else if (nums[left] % 2 == 0)                          (left pe pehle se even)
+>         left++;
+>     else                                                   (right pe pehle se odd)
+>         right--;
+> }
+> return nums;
+> ```
 >
 > </details>
 
@@ -2662,22 +2699,8 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: s[i] == t[j] pe dono aage, warna sirf j aage; ant me i ne poori s paar ki to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Is Subsequence (LC-392)
-> int i = 0, j = 0;                                  (i s pe, j t pe)
-> while (i < s.size() && j < t.size()) {
->     if (s[i] == t[j]) {
->         i++;
->         j++;
->     }
->     else
->         j++;
-> }
-> if (i >= s.size())                                 (s poori paar = mili)
->     return true;
-> return false;
-> ```
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ IS SUBSEQUENCE (LC-392)
 
@@ -2744,7 +2767,7 @@ Kyun:   a, c, b teeno t me hain, par t me 'b' pehle aata hai, 'c' baad me.
 > return false;
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH**
 >
@@ -2778,6 +2801,28 @@ Kyun:   a, c, b teeno t me hain, par t me 'b' pehle aata hai, 'c' baad me.
 > - **ant me `i == s.size()` -> true** (s ke saare character mil gaye).
 >
 > </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> Khaas lines:
+> ```
+> Is Subsequence (LC-392)
+> int i = 0, j = 0;                                  (i s pe, j t pe)
+> while (i < s.size() && j < t.size()) {
+>     if (s[i] == t[j]) {
+>         i++;
+>         j++;
+>     }
+>     else
+>         j++;
+> }
+> if (i >= s.size())                                 (s poori paar = mili)
+>     return true;
+> return false;
+> ```
 >
 > </details>
 
@@ -3090,6 +3135,140 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: har i pe do baar solve (odd ek mid, even do mid), aur jab tak dono taraf same tab tak bahar phailo, har baar count++.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+
+### ▸ PALINDROMIC SUBSTRINGS (LC-647)
+
+**SAWAAL**
+
+Ek string di hai. Usme kitni substrings (lagaatar character) palindrome hain, wo gino.
+Akela character bhi palindrome gina jaata hai,
+aur alag jagah wali same substring alag gini jaati hai.
+
+**Example 1**
+```
+Input:  s = "aaa"
+Output: 6
+Kyun:   length 1: a, a, a        -> 3
+        length 2: aa, aa         -> 2   (index 0-1 aur 1-2, alag jagah = alag gine)
+        length 3: aaa            -> 1
+        3 + 2 + 1 = 6.
+```
+
+**Example 2**
+```
+Input:  s = "abc"
+Output: 3
+Kyun:   sirf akele character a, b, c palindrome. ab, bc, abc nahi. = 3.
+```
+
+**Example 3**
+```
+Input:  s = "abba"
+Output: 6
+Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
+        ab, ba, abb, bba nahi. 4 + 1 + 1 = 6.
+```
+
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> Substring lagaatar hai, skip nahi, to choice (recursion) nahi. Tera nikala: odd length ka ek mid, even ke do mid (`"abba"` me `bb` centre).
+>
+> - 18-Sep grill (LC-5 Longest Palindromic Substring, "babad" -> "bab"): "SW + anagram" bola. Palindrome window badhne pe kabhi banta kabhi tootta, chhota kab karna koi niyam nahi = SW nahi. Beech se dono taraf phailo (isi sawaal ka engine).
+
+**SAAR: misaal "abcba"**
+
+```
+★★ EXAMPLE (yahi yaad -> poora recall):   "abcba"
+    a  b  c  b  a
+          ^            "c"        <- center se shuru
+       ^  ^  ^         "bcb"      <- ek kadam phaila (b==b)
+    ^  ^  ^  ^  ^      "abcba"    <- aur phaila (a==a)
+    => ek hi center se 3 palindrome mile -> har phailav pe count++
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (har index ko beech maan ke dono taraf phailo)
+>
+> ```
+> index :  0   1   2
+> s     :  a   a   a                           jawab 6
+>
+> solve(i, j, s, count):                       count me &, warna bahar badhta hi nahi
+>
+>     while (i >= 0 && j < s.size() && s[i] == s[j])      range PEHLE, phir milao
+>         i--;
+>         j++;
+>         count++;                             har phailav ek naya palindrome
+>
+>
+> int count = 0;
+> for (int i = 0; i < s.size(); i++)
+>     solve(i, i, s, count);                   beech me EK:   i = 1 pe  "a"  phir  "aaa"
+>     solve(i, i + 1, s, count);               beech me DO:   i = 0 pe  "aa"
+>
+> return count;
+> ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> **▸ COPY PE LIKH**
+>
+> ```
+> index:  0  1  2
+> s    :  a  a  a
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> a, a, a (3)  +  "aa", "aa" (2)  +  "aaa" (1)  =  6
+> ```
+>
+> **▸ VIDEO WALI TASVEER** (MIK, "aaaa", index 0-3)
+>
+> ```
+> odd  (beech me EK):   a  a [a] a       i = beech     -> solve(i, i)
+> even (beech me DO):   a [a  a] a       i, j = beech  -> solve(i, i + 1)
+>
+> dono me:   <- i      j ->     (jab tak dono same, bahar phailo)
+> ```
+>
+> **▸ CODE KI TARAH CHAL** (har index ko beech maan ke dono taraf phail)
+>
+> ```
+> beech 0     'a'    -> palindrome, left me kuch nahi, ruko
+> beech 0-1   "aa"   -> palindrome
+> beech 1     'a'    -> palindrome, phaila 0..2 "aaa" -> palindrome. ginti kab-kab badhi?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Index 1 (akela) se kitni baar phaila aur kitne palindrome mile? Ginti har phailav pe badhegi, ya phailna rukne ke baad ek baar?
+> 2. Index 2-3 ke beech: index 3 hai hi nahi. Pehle `s[2] == s[3]` padha aur range baad me dekhi, to?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **har index pe do beech:** ek character wala `solve(i, i)`, do character wala `solve(i, i + 1)`.
+> - **`while (i >= 0 && j < s.size() && s[i] == s[j])`:** range PEHLE, phir milao. Har match pe `count++` (ant me ek baar nahi).
+> - **`int &count`:** phailne ka kaam alag function me, bina `&` bahar wali ginti badhti hi nahi.
+>
+> </details>
+>
+> </details>
+
+> [!IMPORTANT]
+> **★ ARPAN-LINE (jisse ye derive hua):** "beech wala khada ho ke dono taraf poochta --
+> 'tum dono same ho? aa jao mere paas'. same hue -> palindrome bana -> phir agli jodi se poochta."
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
 > Khaas lines:
 > ```
 > Palindromic Substrings (LC-647)
@@ -3199,134 +3378,8 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 > ```
 >
 > </details>
-
-### ▸ PALINDROMIC SUBSTRINGS (LC-647)
-
-**SAWAAL**
-
-Ek string di hai. Usme kitni substrings (lagaatar character) palindrome hain, wo gino.
-Akela character bhi palindrome gina jaata hai,
-aur alag jagah wali same substring alag gini jaati hai.
-
-**Example 1**
-```
-Input:  s = "aaa"
-Output: 6
-Kyun:   length 1: a, a, a        -> 3
-        length 2: aa, aa         -> 2   (index 0-1 aur 1-2, alag jagah = alag gine)
-        length 3: aaa            -> 1
-        3 + 2 + 1 = 6.
-```
-
-**Example 2**
-```
-Input:  s = "abc"
-Output: 3
-Kyun:   sirf akele character a, b, c palindrome. ab, bc, abc nahi. = 3.
-```
-
-**Example 3**
-```
-Input:  s = "abba"
-Output: 6
-Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
-        ab, ba, abb, bba nahi. 4 + 1 + 1 = 6.
-```
-
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> Substring lagaatar hai, skip nahi, to choice (recursion) nahi. Tera nikala: odd length ka ek mid, even ke do mid (`"abba"` me `bb` centre).
->
-> - 18-Sep grill (LC-5 Longest Palindromic Substring, "babad" -> "bab"): "SW + anagram" bola. Palindrome window badhne pe kabhi banta kabhi tootta, chhota kab karna koi niyam nahi = SW nahi. Beech se dono taraf phailo (isi sawaal ka engine).
-
-**SAAR: misaal "abcba"**
-
-```
-★★ EXAMPLE (yahi yaad -> poora recall):   "abcba"
-    a  b  c  b  a
-          ^            "c"        <- center se shuru
-       ^  ^  ^         "bcb"      <- ek kadam phaila (b==b)
-    ^  ^  ^  ^  ^      "abcba"    <- aur phaila (a==a)
-    => ek hi center se 3 palindrome mile -> har phailav pe count++
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE** (har index ko beech maan ke dono taraf phailo)
->
-> ```
-> index :  0   1   2
-> s     :  a   a   a                           jawab 6
->
-> solve(i, j, s, count):                       count me &, warna bahar badhta hi nahi
->
->     while (i >= 0 && j < s.size() && s[i] == s[j])      range PEHLE, phir milao
->         i--;
->         j++;
->         count++;                             har phailav ek naya palindrome
->
->
-> int count = 0;
-> for (int i = 0; i < s.size(); i++)
->     solve(i, i, s, count);                   beech me EK:   i = 1 pe  "a"  phir  "aaa"
->     solve(i, i + 1, s, count);               beech me DO:   i = 0 pe  "aa"
->
-> return count;
-> ```
->
-> <details><summary>Copy pe poora chalana ho to khol</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> index:  0  1  2
-> s    :  a  a  a
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> a, a, a (3)  +  "aa", "aa" (2)  +  "aaa" (1)  =  6
-> ```
->
-> **▸ VIDEO WALI TASVEER** (MIK, "aaaa", index 0-3)
->
-> ```
-> odd  (beech me EK):   a  a [a] a       i = beech     -> solve(i, i)
-> even (beech me DO):   a [a  a] a       i, j = beech  -> solve(i, i + 1)
->
-> dono me:   <- i      j ->     (jab tak dono same, bahar phailo)
-> ```
->
-> **▸ CODE KI TARAH CHAL** (har index ko beech maan ke dono taraf phail)
->
-> ```
-> beech 0     'a'    -> palindrome, left me kuch nahi, ruko
-> beech 0-1   "aa"   -> palindrome
-> beech 1     'a'    -> palindrome, phaila 0..2 "aaa" -> palindrome. ginti kab-kab badhi?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Index 1 (akela) se kitni baar phaila aur kitne palindrome mile? Ginti har phailav pe badhegi, ya phailna rukne ke baad ek baar?
-> 2. Index 2-3 ke beech: index 3 hai hi nahi. Pehle `s[2] == s[3]` padha aur range baad me dekhi, to?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **har index pe do beech:** ek character wala `solve(i, i)`, do character wala `solve(i, i + 1)`.
-> - **`while (i >= 0 && j < s.size() && s[i] == s[j])`:** range PEHLE, phir milao. Har match pe `count++` (ant me ek baar nahi).
-> - **`int &count`:** phailne ka kaam alag function me, bina `&` bahar wali ginti badhti hi nahi.
 >
 > </details>
->
-> </details>
-
-> [!IMPORTANT]
-> **★ ARPAN-LINE (jisse ye derive hua):** "beech wala khada ho ke dono taraf poochta --
-> 'tum dono same ho? aa jao mere paas'. same hue -> palindrome bana -> phir agli jodi se poochta."
 
 <details><summary><b>CODE</b> (poora)</summary>
 

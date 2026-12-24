@@ -1915,26 +1915,8 @@ int maxScore(vector<int> &nums, int k) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: k ki window ka set; naya number set me pehle se mila = true; window k se badi hui to purana set se nikalo; check ke BAAD daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```diff
-> Contains Duplicate II (LC-219)
-> -ye check likha hi nahi tha   FISLA: [4, 4], k = 0 pe true aaya, sahi false
-> if (k <= 0)
->     return false;
-> int i = 0, j = 0;
-> unordered_set<int> st;
-> while (j < nums.size()) {
->     if (st.count(nums[j]) > 0)                     (PEHLE check)
->         return true;
->     if (j - i + 1 > k) {                           (window k se badi)
->         st.erase(nums[i]);
->         i++;
->     }
->     st.insert(nums[j]);                            (PHIR daalo, warna khud se hi mil jaata)
->     j++;
-> }
-> return false;
-> ```
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ CONTAINS DUPLICATE II (LC-219)
 **SAWAAL**
@@ -2008,7 +1990,7 @@ upar MAX SUM OF K se milta-julta (k ki window), par iski apni trick.
 > return false;
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH** (k = 3)
 >
@@ -2042,6 +2024,32 @@ upar MAX SUM OF K se milta-julta (k ki window), par iski apni trick.
 > - **`if (j - i + 1 > k)`** pe left nikaalo (size fix -> if). **k = 0** pe seedha false.
 >
 > </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> Khaas lines:
+> ```diff
+> Contains Duplicate II (LC-219)
+> -ye check likha hi nahi tha   FISLA: [4, 4], k = 0 pe true aaya, sahi false
+> if (k <= 0)
+>     return false;
+> int i = 0, j = 0;
+> unordered_set<int> st;
+> while (j < nums.size()) {
+>     if (st.count(nums[j]) > 0)                     (PEHLE check)
+>         return true;
+>     if (j - i + 1 > k) {                           (window k se badi)
+>         st.erase(nums[i]);
+>         i++;
+>     }
+>     st.insert(nums[j]);                            (PHIR daalo, warna khud se hi mil jaata)
+>     j++;
+> }
+> return false;
+> ```
 >
 > </details>
 

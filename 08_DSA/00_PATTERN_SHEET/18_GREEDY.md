@@ -57,77 +57,8 @@
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: dono sort, do pointer. Chhoti cookie chhote bachche ko.**
-> Khaas lines:
-> ```
-> Assign Cookies (LC-455)
-> sort(begin(g), end(g));
-> sort(begin(s), end(s));
-> while (i < n && j < m) {                           (n = g.size(), m = s.size())
->     if (s[j] >= g[i]) {                            (cookie chal gayi)
->         i++;
->         j++;
->         count++;
->     }
->     else
->         j++;                                       (cookie chhoti, agli cookie)
-> }
-> return count;
-> ```
 >
-> <details><summary><b>BOARD PE DRY RUN: bhookh [7, 8, 9, 10], cookie [5, 6, 7, 8]</b> (i kab khada, kab chala)</summary>
->
-> ```
-> KADAM 1    i = 0, j = 0
->            s[j] >= g[i]      5 >= 7 ? nahi, cookie chhoti
->
->               pehle                             ab
->            bhookh    7     8     9     10    bhookh    7     8     9     10
->                      ^                                 ^
->                      i                                 i
->            cookie    5     6     7     8     cookie    5     6     7     8
->                      ^                                       ^
->                      j                                       j
->            i 0 pe hi KHADA, sirf j 0 se 1 pe
->
-> KADAM 2    i = 0, j = 1
->            s[j] >= g[i]      6 >= 7 ? nahi, cookie chhoti
->
->               pehle                             ab
->            bhookh    7     8     9     10    bhookh    7     8     9     10
->                      ^                                 ^
->                      i                                 i
->            cookie    5     6     7     8     cookie    5     6     7     8
->                            ^                                       ^
->                            j                                       j
->            i 0 pe hi KHADA, sirf j 1 se 2 pe
->
-> KADAM 3    i = 0, j = 2
->            s[j] >= g[i]      7 >= 7 ? haan, khush
->
->               pehle                             ab
->            bhookh    7     8     9     10    bhookh    7     8     9     10
->                      ^                                       ^
->                      i                                       i
->            cookie    5     6     7     8     cookie    5     6     7     8
->                                  ^                                       ^
->                                  j                                       j
->            i aur j DONO aage,  count = 1
->
-> KADAM 4    i = 1, j = 3
->            s[j] >= g[i]      8 >= 8 ? haan, khush
->
->               pehle                             ab
->            bhookh    7     8     9     10    bhookh    7     8     9     10
->                            ^                                       ^
->                            i                                       i
->            cookie    5     6     7     8     cookie    5     6     7     8
->                                        ^
->                                        j
->            i aur j DONO aage,  count = 2
->            j = 4, cookie khatam. return count = 2
-> ```
->
-> </details>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ ASSIGN COOKIES (LC-455)
 
@@ -202,7 +133,7 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 > return count;
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH**
 >
@@ -233,6 +164,83 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 > - **dono sort**, phir do pointer ek pass (Arpan, 17-Aug: "dono ko sort and then linear pass").
 > - **`s[j] >= g[i]`** -> khush, dono aage, count++.
 > - warna **sirf `j++`**: cookie chhoti, bachcha badi cookie ka wait kare.
+>
+> </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> Khaas lines:
+> ```
+> Assign Cookies (LC-455)
+> sort(begin(g), end(g));
+> sort(begin(s), end(s));
+> while (i < n && j < m) {                           (n = g.size(), m = s.size())
+>     if (s[j] >= g[i]) {                            (cookie chal gayi)
+>         i++;
+>         j++;
+>         count++;
+>     }
+>     else
+>         j++;                                       (cookie chhoti, agli cookie)
+> }
+> return count;
+> ```
+>
+> <details><summary><b>BOARD PE DRY RUN: bhookh [7, 8, 9, 10], cookie [5, 6, 7, 8]</b> (i kab khada, kab chala)</summary>
+>
+> ```
+> KADAM 1    i = 0, j = 0
+>            s[j] >= g[i]      5 >= 7 ? nahi, cookie chhoti
+>
+>               pehle                             ab
+>            bhookh    7     8     9     10    bhookh    7     8     9     10
+>                      ^                                 ^
+>                      i                                 i
+>            cookie    5     6     7     8     cookie    5     6     7     8
+>                      ^                                       ^
+>                      j                                       j
+>            i 0 pe hi KHADA, sirf j 0 se 1 pe
+>
+> KADAM 2    i = 0, j = 1
+>            s[j] >= g[i]      6 >= 7 ? nahi, cookie chhoti
+>
+>               pehle                             ab
+>            bhookh    7     8     9     10    bhookh    7     8     9     10
+>                      ^                                 ^
+>                      i                                 i
+>            cookie    5     6     7     8     cookie    5     6     7     8
+>                            ^                                       ^
+>                            j                                       j
+>            i 0 pe hi KHADA, sirf j 1 se 2 pe
+>
+> KADAM 3    i = 0, j = 2
+>            s[j] >= g[i]      7 >= 7 ? haan, khush
+>
+>               pehle                             ab
+>            bhookh    7     8     9     10    bhookh    7     8     9     10
+>                      ^                                       ^
+>                      i                                       i
+>            cookie    5     6     7     8     cookie    5     6     7     8
+>                                  ^                                       ^
+>                                  j                                       j
+>            i aur j DONO aage,  count = 1
+>
+> KADAM 4    i = 1, j = 3
+>            s[j] >= g[i]      8 >= 8 ? haan, khush
+>
+>               pehle                             ab
+>            bhookh    7     8     9     10    bhookh    7     8     9     10
+>                            ^                                       ^
+>                            i                                       i
+>            cookie    5     6     7     8     cookie    5     6     7     8
+>                                        ^
+>                                        j
+>            i aur j DONO aage,  count = 2
+>            j = 4, cookie khatam. return count = 2
+> ```
 >
 > </details>
 >
@@ -676,37 +684,6 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 > - kitne **HATAO** = ye wala
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
->
-> <details><summary><b>BOARD PE DRY RUN: [1,100] [2,3] [3,4]</b> (start kab end pe aaya)</summary>
->
-> ```
-> KADAM 1    start = 0, end = 1
->            start ka END <= end ka START      100 <= 2 ? nahi, takraaye
->            count = 1                         ek hatana padega
->            dono ke END milao                 100 > 3 ? haan, chhota wala rakho
->            start = end = 1
->            end++                             1 se 2
->
->               pehle                                   ab
->               [1,100]   [2,3]   [3,4]   (bahar)       [1,100]   [2,3]   [3,4]   (bahar)
->                  ^        ^                                       ^       ^
->                start     end                                    start    end
->
-> KADAM 2    start = 1, end = 2
->            start ka END <= end ka START      3 <= 3 ? haan, nahi takraaye
->            start = end = 2
->            end++                             2 se 3
->
->               pehle                                   ab
->               [1,100]   [2,3]   [3,4]   (bahar)       [1,100]   [2,3]   [3,4]   (bahar)
->                           ^       ^                                       ^        ^
->                         start    end                                    start     end
->
-> KADAM 3    end = 3, array ke bahar, while khatam
->            return count = 1
-> ```
->
-> </details>
 
 ### ▸ NON-OVERLAPPING INTERVALS (LC-435)
 
@@ -798,6 +775,42 @@ time:    1   2   3   4
 > **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
 >
 > Tere shabd (13-Dec): "non-overlapping me har baar dimaag wahin insert interval pe jaata, ye to hamesha ki baat hai." Isliye yahan rukna: insert = ek naya JODO, ye = kitne HATAO.
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> <details><summary><b>BOARD PE DRY RUN: [1,100] [2,3] [3,4]</b> (start kab end pe aaya)</summary>
+>
+> ```
+> KADAM 1    start = 0, end = 1
+>            start ka END <= end ka START      100 <= 2 ? nahi, takraaye
+>            count = 1                         ek hatana padega
+>            dono ke END milao                 100 > 3 ? haan, chhota wala rakho
+>            start = end = 1
+>            end++                             1 se 2
+>
+>               pehle                                   ab
+>               [1,100]   [2,3]   [3,4]   (bahar)       [1,100]   [2,3]   [3,4]   (bahar)
+>                  ^        ^                                       ^       ^
+>                start     end                                    start    end
+>
+> KADAM 2    start = 1, end = 2
+>            start ka END <= end ka START      3 <= 3 ? haan, nahi takraaye
+>            start = end = 2
+>            end++                             2 se 3
+>
+>               pehle                                   ab
+>               [1,100]   [2,3]   [3,4]   (bahar)       [1,100]   [2,3]   [3,4]   (bahar)
+>                           ^       ^                                       ^        ^
+>                         start    end                                    start     end
+>
+> KADAM 3    end = 3, array ke bahar, while khatam
+>            return count = 1
+> ```
+>
+> </details>
 >
 > </details>
 

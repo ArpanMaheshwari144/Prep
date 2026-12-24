@@ -836,87 +836,7 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: K se bada = deewar (lastWall), K mila to lastK; lastK deewar ke baad ho to count += lastK - lastWall.** Yaad aa gaya to badhiya; nahi to sawaal ke neeche template dekh le.
 >
-> **JAAL (Count Subarrays with Max == K): lastWall shuru me kya?**
->
-> **Raasta:** arr = [3, 3], K = 3   (sahi 3: [3], [3], [3, 3])
->
-> ```
-> lastWall = 0 se shuru kiya:
-> i = 0   lastK = 0     0 > 0 ?  nahi                      count = 0
-> i = 1   lastK = 1     1 > 0 ?  haan, count += 1 - 0      count = 1      (sahi 3)
-> ```
->
-> - Is arr me deewar hai kya?
-> - 0 rakha to deewar kahan khadi maan li? Sahi me kahan honi chahiye?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Hai hi nahi.
-> - 0 rakha to deewar pehle 3 pe hi maan li. Sahi jagah -1, array ke theek bahar (lastK bhi wahin se).
->
-> ```
-> lastWall = -1 se shuru kiya:
-> i = 0   lastK = 0     0 > -1 ?  haan, count += 0 - (-1)      count = 1
-> i = 1   lastK = 1     1 > -1 ?  haan, count += 1 - (-1)      count = 3
-> ```
->
-> </details>
->
-> <details><summary><b>BOARD PE DRY RUN: arr = [8, 2, 1, 3, 4, 5, 1, 10], K = 3</b> (deewar kahan, K kahan khada)</summary>
->
-> ```
-> shuru      lastWall = -1, lastK = -1     (dono array ke theek bahar)
->
-> KADAM 1    i = 0    8 > 3, DEEWAR
->   index        0     1     2     3     4     5     6     7
->   arr          8     2     1     3     4     5     1     10
->                ^
->                i
->             lastWall
->            lastWall -1 se 0 pe gayi, lastK -1 pe hi KHADA
->            lastK > lastWall ?   -1 > 0   nahi      count = 0
->
-> KADAM 2    i = 1    2 chhota hai, na deewar na K
->   index        0     1     2     3     4     5     6     7
->   arr          8     2     1     3     4     5     1     10
->                ^     ^
->             lastWall i
->            dono apni jagah KHADE, sirf i aage gaya
->            lastK > lastWall ?   -1 > 0   nahi      count = 0
->
-> KADAM 3    i = 2    1 chhota hai, na deewar na K
->   index        0     1     2     3     4     5     6     7
->   arr          8     2     1     3     4     5     1     10
->                ^           ^
->             lastWall       i
->            dono apni jagah KHADE, sirf i aage gaya
->            lastK > lastWall ?   -1 > 0   nahi      count = 0
->
-> KADAM 4    i = 3    3 == 3, K mila
->   index        0     1     2     3     4     5     6     7
->   arr          8     2     1     3     4     5     1     10
->                ^                 ^
->             lastWall             i
->                                lastK
->            lastK -1 se 3 pe gaya, lastWall 0 pe hi KHADI
->            lastK > lastWall ?   3 > 0   haan   ->  count += 3 - 0 = 3      count = 3
->
-> KADAM 5    i = 4    4 > 3, DEEWAR
->   index        0     1     2     3     4     5     6     7
->   arr          8     2     1     3     4     5     1     10
->                                  ^     ^
->                                lastK   i
->                                     lastWall
->            lastWall 0 se 4 pe gayi, lastK 3 pe hi KHADA
->            lastK > lastWall ?   3 > 4   nahi      count = 3
->
-> i = 5, 6, 7 pe bhi lastK 3 pe hi KHADA, deewar uske aage. Kuch nahi juda.
-> count = 3
-> ```
->
-> 3 pe khade ho to tukda deewar ke theek baad (index 1) se lekar 3 tak kahin se bhi shuru: index 1, 2, 3. Yahi `lastK - lastWall`.
->
-> </details>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ COUNT SUBARRAYS WITH MAX == K
 
@@ -1021,6 +941,93 @@ answer = 4
 > ```
 >
 > "subarray" dekh ke SW ya "max" dekh ke stack mat pakdo: ek simple scan kaafi hai.
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> **JAAL (Count Subarrays with Max == K): lastWall shuru me kya?**
+>
+> **Raasta:** arr = [3, 3], K = 3   (sahi 3: [3], [3], [3, 3])
+>
+> ```
+> lastWall = 0 se shuru kiya:
+> i = 0   lastK = 0     0 > 0 ?  nahi                      count = 0
+> i = 1   lastK = 1     1 > 0 ?  haan, count += 1 - 0      count = 1      (sahi 3)
+> ```
+>
+> - Is arr me deewar hai kya?
+> - 0 rakha to deewar kahan khadi maan li? Sahi me kahan honi chahiye?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Hai hi nahi.
+> - 0 rakha to deewar pehle 3 pe hi maan li. Sahi jagah -1, array ke theek bahar (lastK bhi wahin se).
+>
+> ```
+> lastWall = -1 se shuru kiya:
+> i = 0   lastK = 0     0 > -1 ?  haan, count += 0 - (-1)      count = 1
+> i = 1   lastK = 1     1 > -1 ?  haan, count += 1 - (-1)      count = 3
+> ```
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: arr = [8, 2, 1, 3, 4, 5, 1, 10], K = 3</b> (deewar kahan, K kahan khada)</summary>
+>
+> ```
+> shuru      lastWall = -1, lastK = -1     (dono array ke theek bahar)
+>
+> KADAM 1    i = 0    8 > 3, DEEWAR
+>   index        0     1     2     3     4     5     6     7
+>   arr          8     2     1     3     4     5     1     10
+>                ^
+>                i
+>             lastWall
+>            lastWall -1 se 0 pe gayi, lastK -1 pe hi KHADA
+>            lastK > lastWall ?   -1 > 0   nahi      count = 0
+>
+> KADAM 2    i = 1    2 chhota hai, na deewar na K
+>   index        0     1     2     3     4     5     6     7
+>   arr          8     2     1     3     4     5     1     10
+>                ^     ^
+>             lastWall i
+>            dono apni jagah KHADE, sirf i aage gaya
+>            lastK > lastWall ?   -1 > 0   nahi      count = 0
+>
+> KADAM 3    i = 2    1 chhota hai, na deewar na K
+>   index        0     1     2     3     4     5     6     7
+>   arr          8     2     1     3     4     5     1     10
+>                ^           ^
+>             lastWall       i
+>            dono apni jagah KHADE, sirf i aage gaya
+>            lastK > lastWall ?   -1 > 0   nahi      count = 0
+>
+> KADAM 4    i = 3    3 == 3, K mila
+>   index        0     1     2     3     4     5     6     7
+>   arr          8     2     1     3     4     5     1     10
+>                ^                 ^
+>             lastWall             i
+>                                lastK
+>            lastK -1 se 3 pe gaya, lastWall 0 pe hi KHADI
+>            lastK > lastWall ?   3 > 0   haan   ->  count += 3 - 0 = 3      count = 3
+>
+> KADAM 5    i = 4    4 > 3, DEEWAR
+>   index        0     1     2     3     4     5     6     7
+>   arr          8     2     1     3     4     5     1     10
+>                                  ^     ^
+>                                lastK   i
+>                                     lastWall
+>            lastWall 0 se 4 pe gayi, lastK 3 pe hi KHADA
+>            lastK > lastWall ?   3 > 4   nahi      count = 3
+>
+> i = 5, 6, 7 pe bhi lastK 3 pe hi KHADA, deewar uske aage. Kuch nahi juda.
+> count = 3
+> ```
+>
+> 3 pe khade ho to tukda deewar ke theek baad (index 1) se lekar 3 tak kahin se bhi shuru: index 1, 2, 3. Yahi `lastK - lastWall`.
+>
+> </details>
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 

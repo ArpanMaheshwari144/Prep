@@ -62,27 +62,6 @@ Har hashing Q one-pass nahi: group-anagrams = pehle poora map bharo phir output 
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Isomorphic Strings (LC-205) -> Word Pattern (LC-290).**
 >
 > DO map, dono taraf ka rishta pakka. **Pehle sawaal padh,** template neeche hai.
->
-> **JAAL: Isomorphic Strings (LC-205) me sirf ek map mp1 (s -> t) rakha to?** test case: s = "ab", t = "aa"   (sahi jawab: false)
-> ```
-> i = 0   a -> a     mp1 me a naya            takraav nahi      mp1 = {a: a}
-> i = 1   b -> a     mp1 me b naya            takraav nahi      mp1 = {a: a, b: a}
-> loop khatam  ->  true   (GALAT)
-> ```
->
-> Ab mp2 (t -> s) bhi rakh ke i = 1 chala:
->
-> - t ka `a` pehle kis se juda tha?
-> - Ab kaun maang raha?
->
-> <details><summary>Chala liya? Ab milao (Arpan, 18-Dec sheet revise)</summary>
->
-> - s ke `a` se.
-> - Ab s ka `b` maang raha. t ka EK hi `a` do alag (a aur b) se jud gaya.
-> - Ek map sirf s -> t dekhta: a -> a, b -> a, koi takraav nahi dikhta. Ye sirf t -> s wala map pakadta.
-> - Ek map rakha to ek check kamzor, gir jaata.
->
-> </details>
 
 ### ▸ ISOMORPHIC STRINGS (LC-205)
 
@@ -140,6 +119,32 @@ Kyun:   s :  p  a  p  e  r
 >
 > return true;
 > ```
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> **JAAL: Isomorphic Strings (LC-205) me sirf ek map mp1 (s -> t) rakha to?** test case: s = "ab", t = "aa"   (sahi jawab: false)
+> ```
+> i = 0   a -> a     mp1 me a naya            takraav nahi      mp1 = {a: a}
+> i = 1   b -> a     mp1 me b naya            takraav nahi      mp1 = {a: a, b: a}
+> loop khatam  ->  true   (GALAT)
+> ```
+>
+> Ab mp2 (t -> s) bhi rakh ke i = 1 chala:
+>
+> - t ka `a` pehle kis se juda tha?
+> - Ab kaun maang raha?
+>
+> <details><summary>Chala liya? Ab milao (Arpan, 18-Dec sheet revise)</summary>
+>
+> - s ke `a` se.
+> - Ab s ka `b` maang raha. t ka EK hi `a` do alag (a aur b) se jud gaya.
+> - Ek map sirf s -> t dekhta: a -> a, b -> a, koi takraav nahi dikhta. Ye sirf t -> s wala map pakadta.
+> - Ek map rakha to ek check kamzor, gir jaata.
+>
+> </details>
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -601,25 +606,7 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: number ka rem nikaalo, partner ka rem `(k - rem) % k` map me dhoondho, phir apna daalo.** Two Sum jaisa hi: jodi = do ALAG number, tukda nahi.
 >
-> **JAAL: Count Pairs Divisible by K me bhi `mp[0] = 1` bhar diya to?** test case: nums = [1, 2, 3, 4, 5], k = 3   (sahi jawab: 4)
-> ```
-> it = 1   rem 1   partner 2   nahi mila              count = 0
-> it = 2   rem 2   partner 1   ek mila                count = 1
-> it = 3   rem 0   partner 0   mp[0] = 1 "mila"       count = 2   (3 ka saathi koi aaya hi nahi)
-> it = 4   rem 1   partner 2   ek mila                count = 3
-> it = 5   rem 2   partner 1   do mile                count = 5   (GALAT)
-> ```
->
-> LC-560 me 0 ka matlab tha "shuru se pehle ka khaali jod". Yahan jodi me do ASLI number chahiye.
->
-> - it = 3 ne kis asli number se jodi banayi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Kisi se nahi, 1 jhootha gina.
-> - mp shuru me khaali. `mp[0]` pehle se nahi bharna.
->
-> </details>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ COUNT PAIRS DIVISIBLE BY K
 
@@ -723,6 +710,31 @@ nums=[1,2,3,4,5], k=3  ->  4 pairs
 ```
 
 </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> **JAAL: Count Pairs Divisible by K me bhi `mp[0] = 1` bhar diya to?** test case: nums = [1, 2, 3, 4, 5], k = 3   (sahi jawab: 4)
+> ```
+> it = 1   rem 1   partner 2   nahi mila              count = 0
+> it = 2   rem 2   partner 1   ek mila                count = 1
+> it = 3   rem 0   partner 0   mp[0] = 1 "mila"       count = 2   (3 ka saathi koi aaya hi nahi)
+> it = 4   rem 1   partner 2   ek mila                count = 3
+> it = 5   rem 2   partner 1   do mile                count = 5   (GALAT)
+> ```
+>
+> LC-560 me 0 ka matlab tha "shuru se pehle ka khaali jod". Yahan jodi me do ASLI number chahiye.
+>
+> - it = 3 ne kis asli number se jodi banayi?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Kisi se nahi, 1 jhootha gina.
+> - mp shuru me khaali. `mp[0]` pehle se nahi bharna.
+>
+> </details>
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1110,44 +1122,6 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage length likh do, phir decode me seedha utne character utha lo.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai, aur `i` ka koodna board pe.
->
-> <details><summary><b>BOARD PE DRY RUN: decode "5#Hello5#World"</b> (i kahan se kahan koodta)</summary>
->
-> ```
-> KADAM 1    i = 0, '5' digit   ->   len = 5,   i 0 se 1
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->            ^
->            i
->
-> KADAM 2    i = 1, '#' mila   ->   kooda, i 1 se 2
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->                ^
->                i
->
-> KADAM 3    substr(i, len) = substr(2, 5) = "Hello"   ->   i += len = 2 + 5 = 7
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->                    ^
->                    i
->
-> KADAM 4    i = 7, '5' digit   ->   len = 5,   i 7 se 8
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->                                        ^
->                                        i
->
-> KADAM 5    i = 8, '#' mila   ->   kooda, i 8 se 9
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->                                            ^
->                                            i
->
-> KADAM 6    substr(i, len) = substr(9, 5) = "World"   ->   i += len = 9 + 5 = 14
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->                                                ^
->                                                i
->
-> i = 14 = size, khatam
-> ```
->
-> </details>
 
 ### ▸ ENCODE AND DECODE STRINGS (LC-271)
 
@@ -1225,6 +1199,49 @@ Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 >         ans.push_back(s.substr(i, len));     seedha 5 character, andar # ho to bhi farak nahi
 >         i += len;                            agli length pe koodo
 > ```
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> <details><summary><b>BOARD PE DRY RUN: decode "5#Hello5#World"</b> (i kahan se kahan koodta)</summary>
+>
+> ```
+> KADAM 1    i = 0, '5' digit   ->   len = 5,   i 0 se 1
+>            5   #   H   e   l   l   o   5   #   W   o   r   l   d
+>            ^
+>            i
+>
+> KADAM 2    i = 1, '#' mila   ->   kooda, i 1 se 2
+>            5   #   H   e   l   l   o   5   #   W   o   r   l   d
+>                ^
+>                i
+>
+> KADAM 3    substr(i, len) = substr(2, 5) = "Hello"   ->   i += len = 2 + 5 = 7
+>            5   #   H   e   l   l   o   5   #   W   o   r   l   d
+>                    ^
+>                    i
+>
+> KADAM 4    i = 7, '5' digit   ->   len = 5,   i 7 se 8
+>            5   #   H   e   l   l   o   5   #   W   o   r   l   d
+>                                        ^
+>                                        i
+>
+> KADAM 5    i = 8, '#' mila   ->   kooda, i 8 se 9
+>            5   #   H   e   l   l   o   5   #   W   o   r   l   d
+>                                            ^
+>                                            i
+>
+> KADAM 6    substr(i, len) = substr(9, 5) = "World"   ->   i += len = 9 + 5 = 14
+>            5   #   H   e   l   l   o   5   #   W   o   r   l   d
+>                                                ^
+>                                                i
+>
+> i = 14 = size, khatam
+> ```
+>
+> </details>
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 

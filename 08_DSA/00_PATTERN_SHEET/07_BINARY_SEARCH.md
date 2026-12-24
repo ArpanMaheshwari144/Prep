@@ -92,6 +92,109 @@
 > [!CAUTION]
 > **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Binary Search (LC-704) -> Search Insert Position (LC-35) -> Find First and Last Position of Element in Sorted Array (LC-34) -> Lower / Upper Bound (C++ STL) -> Time Based Key-Value Store (LC-981).**
 >
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+
+### ▸ BINARY SEARCH (LC-704)
+
+**SAWAAL**
+
+Ek SORTED array aur ek target diya hai.
+target kis index pe hai wo lautao, na mile to -1. O(log n) me karna hai.
+
+**Example 1**
+```
+Input:  nums = [-1,0,3,5,9,12], target = 9
+Output: 4
+Kyun:   index :  0  1  2  3  4  5
+        nums  : -1  0  3  5  9  12
+        9 index 4 pe baitha hai.
+```
+
+**Example 2**
+```
+Input:  nums = [-1,0,3,5,9,12], target = 2
+Output: -1
+Kyun:   0 ke baad seedha 3 hai, 2 kahin nahi. Mila hi nahi, isliye -1.
+```
+
+**Example 3**
+```
+Input:  nums = [5], target = 5
+Output: 0
+Kyun:   ek hi number hai, wahi 5, index 0 pe.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> index :   0   1   2   3   4   5
+> nums  :  -1   0   3   5   9   12,   target = 5       jawab 3
+>
+> int low = 0,  high = nums.size() - 1;
+>
+> while (low <= high)                          low = high wala aakhri number bhi dekhna hai
+>
+>     int mid = low + (high - low) / 2;
+>
+>     if (nums[mid] == target)
+>         return mid;                          mid 3 (5) mil gaya
+>
+>     else if (nums[mid] < target)
+>         low = mid + 1;                       mid 2 (3) chhota:  low = 3
+>
+>     else
+>         high = mid - 1;                      mid 4 (9) bada:    high = 3
+>
+> return -1;                                   poora dekh liya, nahi mila
+> ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> **▸ COPY PE LIKH** (target = 5)
+>
+> ```
+> index:   0  1  2  3  4   5
+> nums :  -1  0  3  5  9  12
+> ```
+>
+> **▸ AANKH SE DEKH**
+>
+> ```
+> 3   (5 index 3 pe baitha hai)
+> ```
+>
+> **▸ CODE KI TARAH CHAL**
+>
+> ```
+> low | high | mid | nums[mid] | ab kidhar
+>  0  |  5   |  2  |    3      | 3 < 5  -> index 0, 1, 2 phenko: low = 3
+>  3  |  5   |  4  |    9      | 9 > 5  -> index 4, 5 phenko:    high = 3
+>  3  |  3   |     |           | low = high, ek hi index bacha -> ruk jaaun ya ek round aur?
+> ```
+>
+> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
+> 1. Loop ki shart aisi kya ho ki low = high wala aakhri index bhi dekha jaaye? `[5]`, target 5 pe chala ke dekh.
+> 2. low, high dono 2 arab ke paas hon to `low + high` int me samaayega? mid aise kaise nikaaloge ki ye jod banana hi na pade?
+>
+> <details><summary>Copy pe likh liya? Ab milao</summary>
+>
+> - **har round ek hi sawaal:** beech wala chhota hai ya bada, kaunsa aadha phenkun. Ek-ek karke dekhna mana, har baar aadha kaato (O(log n)).
+> - **`while (low <= high)`:** low = high wala aakhri index bhi dekho. `<` se `[5]` pe loop chalta hi nahi -> -1 (sahi 0).
+> - **`mid = low + (high - low) / 2`:** `(low + high) / 2` bade low + high pe overflow.
+> - **`low = mid + 1` / `high = mid - 1`:** mid khud target nahi (pehle hi check ho gaya), to usko bhi phenko. Loop ke bahar = nahi mila -> -1.
+>
+> </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
 > Dhaancha = Binary Search (tera hi code):
 > ```
 > int low = 0, high = nums.size() - 1;
@@ -176,102 +279,6 @@
 > </details>
 >
 > **Find First and Last (LC-34) aur Time Based (LC-981): pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
-
-### ▸ BINARY SEARCH (LC-704)
-
-**SAWAAL**
-
-Ek SORTED array aur ek target diya hai.
-target kis index pe hai wo lautao, na mile to -1. O(log n) me karna hai.
-
-**Example 1**
-```
-Input:  nums = [-1,0,3,5,9,12], target = 9
-Output: 4
-Kyun:   index :  0  1  2  3  4  5
-        nums  : -1  0  3  5  9  12
-        9 index 4 pe baitha hai.
-```
-
-**Example 2**
-```
-Input:  nums = [-1,0,3,5,9,12], target = 2
-Output: -1
-Kyun:   0 ke baad seedha 3 hai, 2 kahin nahi. Mila hi nahi, isliye -1.
-```
-
-**Example 3**
-```
-Input:  nums = [5], target = 5
-Output: 0
-Kyun:   ek hi number hai, wahi 5, index 0 pe.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE**
->
-> ```
-> index :   0   1   2   3   4   5
-> nums  :  -1   0   3   5   9   12,   target = 5       jawab 3
->
-> int low = 0,  high = nums.size() - 1;
->
-> while (low <= high)                          low = high wala aakhri number bhi dekhna hai
->
->     int mid = low + (high - low) / 2;
->
->     if (nums[mid] == target)
->         return mid;                          mid 3 (5) mil gaya
->
->     else if (nums[mid] < target)
->         low = mid + 1;                       mid 2 (3) chhota:  low = 3
->
->     else
->         high = mid - 1;                      mid 4 (9) bada:    high = 3
->
-> return -1;                                   poora dekh liya, nahi mila
-> ```
->
-> <details><summary>Copy pe poora chalana ho to khol</summary>
->
-> **▸ COPY PE LIKH** (target = 5)
->
-> ```
-> index:   0  1  2  3  4   5
-> nums :  -1  0  3  5  9  12
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 3   (5 index 3 pe baitha hai)
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> low | high | mid | nums[mid] | ab kidhar
->  0  |  5   |  2  |    3      | 3 < 5  -> index 0, 1, 2 phenko: low = 3
->  3  |  5   |  4  |    9      | 9 > 5  -> index 4, 5 phenko:    high = 3
->  3  |  3   |     |           | low = high, ek hi index bacha -> ruk jaaun ya ek round aur?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Loop ki shart aisi kya ho ki low = high wala aakhri index bhi dekha jaaye? `[5]`, target 5 pe chala ke dekh.
-> 2. low, high dono 2 arab ke paas hon to `low + high` int me samaayega? mid aise kaise nikaaloge ki ye jod banana hi na pade?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **har round ek hi sawaal:** beech wala chhota hai ya bada, kaunsa aadha phenkun. Ek-ek karke dekhna mana, har baar aadha kaato (O(log n)).
-> - **`while (low <= high)`:** low = high wala aakhri index bhi dekho. `<` se `[5]` pe loop chalta hi nahi -> -1 (sahi 0).
-> - **`mid = low + (high - low) / 2`:** `(low + high) / 2` bade low + high pe overflow.
-> - **`low = mid + 1` / `high = mid - 1`:** mid khud target nahi (pehle hi check ho gaya), to usko bhi phenko. Loop ke bahar = nahi mila -> -1.
->
-> </details>
 >
 > </details>
 
@@ -377,7 +384,7 @@ upar BASIC BS ka bhai.
 > return low;                                  low wahin khada jahan 2 baithega.   high 0 pe hai, wo nahi
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH** (target = 2)
 >
@@ -744,7 +751,7 @@ upar FIRST & LAST ka bhai.
 > koi na mile to jawab n, kabhi -1 nahi:   lower_bound(10) = 5
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH** (x = 4)
 >
@@ -2637,59 +2644,8 @@ int minDays(vector<int> &bloomDay, int m, int k)
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: mid aur mid + 1 ki tulna, chadhai pe right, utraai pe left.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Find Peak Element (LC-162)                         (sort NAHI, index badal jaate)
-> int low = 0, high = n - 1;
-> while (low < high) {
->     int mid = low + (high - low) / 2;
->     if (nums[mid] < nums[mid + 1])
->         low = mid + 1;                             (CHADHAI: peak right me)
->     else if (nums[mid] > nums[mid + 1])
->         high = mid;                                (UTRAAI: mid khud peak ho sakta)
-> }
-> return low;
-> ```
 >
-> <details><summary><b>BOARD PE DRY RUN: nums = [1, 2, 1, 3, 5, 6, 4]</b> (mid aur uska right padosi)</summary>
->
-> ```
-> KADAM 1    low = 0, high = 6, mid = 3
->   index        0       1       2       3       4       5       6
->   nums         1       2       1       3       5       6       4
->                ^                       ^       ^               ^
->               low                     mid    mid+1            high
->            3 < 5   CHADHAI   ->  peak right me
->            low 0 se 4 pe gaya, high 6 pe hi KHADA
->
-> KADAM 2    low = 4, high = 6, mid = 5
->   index        0       1       2       3       4       5       6
->   nums         1       2       1       3       5       6       4
->                                                ^       ^       ^
->                                               low     mid    mid+1
->                                                               high
->            6 > 4   UTRAAI    ->  mid khud peak ho sakta, use range me rakho
->            high 6 se 5 pe gaya (mid pe hi, mid - 1 nahi), low 4 pe hi KHADA
->
-> KADAM 3    low = 4, high = 5, mid = 4
->   index        0       1       2       3       4       5       6
->   nums         1       2       1       3       5       6       4
->                                                ^       ^
->                                               low    mid+1
->                                               mid     high
->            5 < 6   CHADHAI   ->  peak right me
->            low 4 se 5 pe gaya, high 5 pe hi KHADA
->
-> KADAM 4    low = 5, high = 5    5 < 5 ?  nahi, loop khatam
->   index        0       1       2       3       4       5       6
->   nums         1       2       1       3       5       6       4
->                                                        ^
->                                                       low
->                                                       high
->            return low = 5      (wahan 6, peak)
-> ```
->
-> </details>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ FIND PEAK ELEMENT (LC-162)
 
@@ -2759,7 +2715,7 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 > return low;                                  low = high = 2
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH**
 >
@@ -2828,6 +2784,65 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 
 > [!IMPORTANT]
 > **PEHCHAAN:** array SORTED NAHI, phir bhi O(log n) maanga = binary search. Mid pe dekh ke ek aadha phenk sako (chadhaai -> choti right me pakka) to BS lagta hai, sorted hona zaroori nahi.
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> Khaas lines:
+> ```
+> Find Peak Element (LC-162)                         (sort NAHI, index badal jaate)
+> int low = 0, high = n - 1;
+> while (low < high) {
+>     int mid = low + (high - low) / 2;
+>     if (nums[mid] < nums[mid + 1])
+>         low = mid + 1;                             (CHADHAI: peak right me)
+>     else if (nums[mid] > nums[mid + 1])
+>         high = mid;                                (UTRAAI: mid khud peak ho sakta)
+> }
+> return low;
+> ```
+>
+> <details><summary><b>BOARD PE DRY RUN: nums = [1, 2, 1, 3, 5, 6, 4]</b> (mid aur uska right padosi)</summary>
+>
+> ```
+> KADAM 1    low = 0, high = 6, mid = 3
+>   index        0       1       2       3       4       5       6
+>   nums         1       2       1       3       5       6       4
+>                ^                       ^       ^               ^
+>               low                     mid    mid+1            high
+>            3 < 5   CHADHAI   ->  peak right me
+>            low 0 se 4 pe gaya, high 6 pe hi KHADA
+>
+> KADAM 2    low = 4, high = 6, mid = 5
+>   index        0       1       2       3       4       5       6
+>   nums         1       2       1       3       5       6       4
+>                                                ^       ^       ^
+>                                               low     mid    mid+1
+>                                                               high
+>            6 > 4   UTRAAI    ->  mid khud peak ho sakta, use range me rakho
+>            high 6 se 5 pe gaya (mid pe hi, mid - 1 nahi), low 4 pe hi KHADA
+>
+> KADAM 3    low = 4, high = 5, mid = 4
+>   index        0       1       2       3       4       5       6
+>   nums         1       2       1       3       5       6       4
+>                                                ^       ^
+>                                               low    mid+1
+>                                               mid     high
+>            5 < 6   CHADHAI   ->  peak right me
+>            low 4 se 5 pe gaya, high 5 pe hi KHADA
+>
+> KADAM 4    low = 5, high = 5    5 < 5 ?  nahi, loop khatam
+>   index        0       1       2       3       4       5       6
+>   nums         1       2       1       3       5       6       4
+>                                                        ^
+>                                                       low
+>                                                       high
+>            return low = 5      (wahan 6, peak)
+> ```
+>
+> </details>
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -3122,43 +3137,8 @@ int singleNonDuplicate(vector<int> &nums) {
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: poore matrix ko ek lambi sorted line maano.**
-> Khaas lines:
-> ```
-> Search a 2D Matrix (LC-74)
-> int low = 0, high = row * col - 1;                 (poora matrix EK lambi line)
-> while (low <= high) {
->     int mid = low + (high - low) / 2;
->     if (matrix[mid / col][mid % col] == target)    (line ka index -> row, col; COL se divide)
->         return true;
->     else if (matrix[mid / col][mid % col] < target)
->         low = mid + 1;
->     else
->         high = mid - 1;
-> }
-> return false;
-> ```
 >
-> **JAAL: row se bhaag dein ya col se?** 3 row, 4 col. Lambi line me index 5 pe 11 hai, yaani (1,1).
->
-> ```
->  1   3   5   7
-> 10  11  16  20
-> 23  30  34  60
-> ```
->
-> - Copy pe 5 ko row (3) se bhaag de. Kaunsa khaana aaya?
-> - Phir col (4) se. Kaunsa khaana aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> row se    5 / 3 = 1    5 % 3 = 2    (1,2) = 16    galat
-> col se    5 / 4 = 1    5 % 4 = 1    (1,1) = 11    sahi
-> ```
->
-> - Ek row me COL jitne khaane hote hain, isliye `matrix[mid / col][mid % col]`.
->
-> </details>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ SEARCH A 2D MATRIX (LC-74)
 
@@ -3233,7 +3213,7 @@ upar BASIC BS ka bhai, bas array 2D me.
 > mila to return true,  ant me return false
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH** (3 row, 4 column, target = 3)
 >
@@ -3271,6 +3251,49 @@ upar BASIC BS ka bhai, bas array 2D me.
 > - aage ke round: index 2 = 5 > 3 -> range 0 se 1 · index 0 = 1 < 3 -> range 1 se 1 · index 1 = 3, mil gaya: true.
 >
 > **(Arpan, 12-Jul)** "`[mid / col][mid % col]` isme bas yahi trick hai; mid ko theek se copy pe karoge to apne aap saaf ho jaayega."
+>
+> </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> Khaas lines:
+> ```
+> Search a 2D Matrix (LC-74)
+> int low = 0, high = row * col - 1;                 (poora matrix EK lambi line)
+> while (low <= high) {
+>     int mid = low + (high - low) / 2;
+>     if (matrix[mid / col][mid % col] == target)    (line ka index -> row, col; COL se divide)
+>         return true;
+>     else if (matrix[mid / col][mid % col] < target)
+>         low = mid + 1;
+>     else
+>         high = mid - 1;
+> }
+> return false;
+> ```
+>
+> **JAAL: row se bhaag dein ya col se?** 3 row, 4 col. Lambi line me index 5 pe 11 hai, yaani (1,1).
+>
+> ```
+>  1   3   5   7
+> 10  11  16  20
+> 23  30  34  60
+> ```
+>
+> - Copy pe 5 ko row (3) se bhaag de. Kaunsa khaana aaya?
+> - Phir col (4) se. Kaunsa khaana aaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> ```
+> row se    5 / 3 = 1    5 % 3 = 2    (1,2) = 16    galat
+> col se    5 / 4 = 1    5 % 4 = 1    (1,1) = 11    sahi
+> ```
+>
+> - Ek row me COL jitne khaane hote hain, isliye `matrix[mid / col][mid % col]`.
 >
 > </details>
 >

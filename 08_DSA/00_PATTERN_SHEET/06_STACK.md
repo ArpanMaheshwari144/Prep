@@ -1946,26 +1946,8 @@ public:
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: band bracket aaya to stack khaali = false, warna top nikaal ke jodi milao; ant me stack khaali to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Valid Parentheses (LC-20)
-> stack<int> st;
-> for (auto &it : s) {
->     if (it == '(' || it == '[' || it == '{')
->         st.push(it);                                (khula aaya)
->     else {                                          (band aaya)
->         if (st.empty())
->             return false;                           (khole bina band)
->         char ch = st.top();
->         st.pop();
->         if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
->             continue;                               (jodi bani)
->         else
->             return false;                           (jodi nahi bani)
->     }
-> }
-> return st.empty();                                  (khule bache = galat)
-> ```
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ VALID PARENTHESES (LC-20)
 
@@ -2060,7 +2042,7 @@ aaya :   (       [        )
 > return st.empty();                           true nahi: "(" me khula bacha reh jaata
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH**
 >
@@ -2094,6 +2076,32 @@ aaya :   (       [        )
 > - **end me `return st.empty()`:** `"("` me khula bacha = false.
 >
 > </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> Khaas lines:
+> ```
+> Valid Parentheses (LC-20)
+> stack<int> st;
+> for (auto &it : s) {
+>     if (it == '(' || it == '[' || it == '{')
+>         st.push(it);                                (khula aaya)
+>     else {                                          (band aaya)
+>         if (st.empty())
+>             return false;                           (khole bina band)
+>         char ch = st.top();
+>         st.pop();
+>         if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
+>             continue;                               (jodi bani)
+>         else
+>             return false;                           (jodi nahi bani)
+>     }
+> }
+> return st.empty();                                  (khule bache = galat)
+> ```
 >
 > </details>
 
@@ -2135,23 +2143,8 @@ bool isValid(string s) {
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: ')' pe close_needed bacha ho to ghatao, warna open_needed++; jawab dono ka jod.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Minimum Add to Make Parentheses Valid (LC-921)
-> int open_needed = 0;
-> int close_needed = 0;
-> for (auto &it : s) {
->     if (it == '(')
->         close_needed++;                            (iska band aana baaki)
->     else {
->         if (close_needed > 0)
->             close_needed--;                        (kisi khule se jodi bani)
->         else                                       (else zaroori, jodi ban gayi to mat gino)
->             open_needed++;                         (akela band, aage khula chahiye)
->     }
-> }
-> return open_needed + close_needed;                 (haan / na nahi, GINTI chahiye)
-> ```
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
 
@@ -2226,7 +2219,7 @@ upar VALID PARENTHESES ka bhai.
 > return open_needed + close_needed;           2 + 2,  ant ke do ( khule reh gaye
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH**
 >
@@ -2261,6 +2254,29 @@ upar VALID PARENTHESES ka bhai.
 > - **Arpan (13-Jul):** "stack to lenge na isme? ... tune stack me dala isliye main stack se kar raha, warna counter wala bahut easy hai."
 >
 > </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> Khaas lines:
+> ```
+> Minimum Add to Make Parentheses Valid (LC-921)
+> int open_needed = 0;
+> int close_needed = 0;
+> for (auto &it : s) {
+>     if (it == '(')
+>         close_needed++;                            (iska band aana baaki)
+>     else {
+>         if (close_needed > 0)
+>             close_needed--;                        (kisi khule se jodi bani)
+>         else                                       (else zaroori, jodi ban gayi to mat gino)
+>             open_needed++;                         (akela band, aage khula chahiye)
+>     }
+> }
+> return open_needed + close_needed;                 (haan / na nahi, GINTI chahiye)
+> ```
 >
 > </details>
 
@@ -2301,37 +2317,8 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: push karte waqt jodi me {val, ab tak ka min} rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
-> Khaas lines:
-> ```
-> Min Stack (LC-155)
-> stack<pair<int, int>> st;                          ({val, yahan tak ka min})
 >
-> push(val) ->  int minVal = st.empty() ? val : min(st.top().second, val);
->               st.push({val, minVal});              (har value ke saath us waqt ka min)
-> pop()     ->  st.pop();
-> top()     ->  st.top().first;                      (5, 3, 7 ke baad 7)
-> getMin()  ->  st.top().second;                     (3)
-> ```
->
-> **JAAL: ek hi `min` variable kyun nahi?**
->
-> push(5) push(3) push(7) pop() pop() getMin()   (sahi 5)
->
-> ```
-> push 5, 3, 7     min = 3
-> pop  (7 gaya)    min = 3
-> pop  (3 gaya)    min = 3        stack me sirf 5 bacha, par min abhi bhi 3  (galat)
-> ```
->
-> 3 ke jaate hi purana 5 wapas chahiye.
->
-> - Jodi {val, min} me wo 5 kahan likha pada hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Neeche wali jodi {5, 5} me. 3 wali jodi gayi to wahi top ban gayi, uska second = 5.
->
-> </details>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ MIN STACK (LC-155)
 
@@ -2401,7 +2388,7 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > getMin():    return st.top().second;
 > ```
 >
-> <details><summary>Copy pe poora chalana ho to khol</summary>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH** (ye kaam chala)
 >
@@ -2439,6 +2426,43 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > - **push:** `int minVal = st.empty() ? val : min(st.top().second, val);`
 > - **getMin:** `st.top().second`, koi loop nahi.
 > - **Arpan (8-Apr, isi 5, 3, 7 pe copy pe):** "5, 3 ab 7 aaya to 3 chahiye usko rahe, 7 koi nahi."
+>
+> </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+>
+> Khaas lines:
+> ```
+> Min Stack (LC-155)
+> stack<pair<int, int>> st;                          ({val, yahan tak ka min})
+>
+> push(val) ->  int minVal = st.empty() ? val : min(st.top().second, val);
+>               st.push({val, minVal});              (har value ke saath us waqt ka min)
+> pop()     ->  st.pop();
+> top()     ->  st.top().first;                      (5, 3, 7 ke baad 7)
+> getMin()  ->  st.top().second;                     (3)
+> ```
+>
+> **JAAL: ek hi `min` variable kyun nahi?**
+>
+> push(5) push(3) push(7) pop() pop() getMin()   (sahi 5)
+>
+> ```
+> push 5, 3, 7     min = 3
+> pop  (7 gaya)    min = 3
+> pop  (3 gaya)    min = 3        stack me sirf 5 bacha, par min abhi bhi 3  (galat)
+> ```
+>
+> 3 ke jaate hi purana 5 wapas chahiye.
+>
+> - Jodi {val, min} me wo 5 kahan likha pada hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Neeche wali jodi {5, 5} me. 3 wali jodi gayi to wahi top ban gayi, uska second = 5.
 >
 > </details>
 >
