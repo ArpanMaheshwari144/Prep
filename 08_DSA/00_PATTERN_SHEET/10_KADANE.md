@@ -83,8 +83,6 @@ Kyun:   1 me kharido, agle din 2 me becho = 1.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -255,8 +253,6 @@ Kyun:   sab negative. Jitne zyada lo utna ghatega, to sabse bada akela number -1
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -434,8 +430,6 @@ upar MAX SUBARRAY ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -636,8 +630,6 @@ upar MAX PRODUCT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala MAXIMUM PRODUCT copy kar, `*` ki jagah `+`, aur bas ye badla
 >
 > ```diff
@@ -808,8 +800,6 @@ upar MAX SUBARRAY (Kadane) se milta-julta.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -1045,8 +1035,6 @@ upar MAX SUBARRAY ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (paanch function, har ek me array `ans`)
 >
 > ```diff

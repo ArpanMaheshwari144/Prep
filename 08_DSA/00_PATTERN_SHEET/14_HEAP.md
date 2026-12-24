@@ -235,8 +235,6 @@ Kyun:   2 aur 2 barabar, dono khatam. Kuch nahi bacha, isliye 0.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (har baari do sabse BHAARI chahiye, isliye MAX heap)
 >
 > ```
@@ -350,8 +348,6 @@ Kyun:   ek hi number, wahi sabse bada: 1.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -477,8 +473,6 @@ upar KTH LARGEST ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **MATHS (pattern nahi, pehle se pata):** distance ka sirf order dekhna hai to sqrt ki zaroorat nahi, square ka order wahi rehta.
 > 9 < 16 to sqrt bhi 3 < 4.
 >
@@ -608,8 +602,6 @@ upar KTH LARGEST ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala KTH LARGEST hi copy kar, bas pehle ginti
 >
 > ```
@@ -743,8 +735,6 @@ Kyun:   2 aur 1->3 ko milao: 1 (doosri se), 2 (pehli se), 3 (doosri se).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -920,8 +910,6 @@ upar KTH LARGEST ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala KTH LARGEST hi copy kar, bas size `k + 1`, aur nikla hua phenko nahi, ans me daalo
 >
 > ```
@@ -1059,8 +1047,6 @@ Kyun:   sorted: 2, 5, 6, 6, 10 (odd). Beech wala (3rd) = 6.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -1223,8 +1209,6 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -1428,8 +1412,6 @@ Kyun:   teeno barabar, to chhota index pehle: index 0 ka 5 uthaya, index 1 hata.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```

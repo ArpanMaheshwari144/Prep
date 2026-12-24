@@ -171,8 +171,6 @@ Kyun:   tree khaali, koi node hi nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -336,8 +334,6 @@ Kyun:   khaali tree, koi node nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -469,8 +465,6 @@ Kyun:   khaali tree, badalne ko kuch nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -626,8 +620,6 @@ Kyun:   dhaancha same (1 ke do bachche), par p ka left 2 hai aur q ka left 1. Va
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -808,8 +800,6 @@ upar SAME TREE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = `isIdentical` upar wala SAME TREE hi hai, use har root node pe chalao
 >
 > ```diff
@@ -973,8 +963,6 @@ upar SAME TREE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala SAME TREE copy kar, bas aakhri line TEDHI
 >
 > ```diff
@@ -1178,8 +1166,6 @@ upar MAX DEPTH se milta-julta (neeche se height upar laana).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala MAX DEPTH copy kar, bas beech me EK line
 >
 > ```diff
@@ -1371,8 +1357,6 @@ upar DIAMETER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala DIAMETER copy kar, height ki jagah SUM
 >
 > ```diff
@@ -1582,8 +1566,6 @@ upar MAX DEPTH ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala MAX DEPTH copy kar, `-1` = "toota hua"
 >
 > ```diff
@@ -1764,8 +1746,6 @@ Kyun:   preorder ka pehla 1 = root. Inorder me 2, 1 se pehle hai, to 2 = 1 ka LE
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -2060,8 +2040,6 @@ Kyun:   2, 1 ka bachcha hai, aur 1 khud p hai. Isliye 1.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -2243,8 +2221,6 @@ Kyun:   khaali tree me koi rasta hi nahi, to 0 ka jod bhi nahi bana.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -2418,8 +2394,6 @@ Kyun:       1            level 0 : 1
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (yahi BFS neeche ke teeno me)
 >
 > ```diff
@@ -2629,8 +2603,6 @@ upar LEVEL ORDER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala LEVEL ORDER copy kar, temp hata do, bas ye badla
 >
 > ```diff
@@ -2806,8 +2778,6 @@ upar LEVEL ORDER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala LEVEL ORDER copy kar, bas ye badla
 >
 > ```diff
@@ -2980,8 +2950,6 @@ upar LEVEL ORDER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala LEVEL ORDER copy kar, temp hata do, bas ye badla
 >
 > ```diff
@@ -3160,8 +3128,6 @@ Kyun:   wahi tree: 1, 2, 3, 4, 5, 6. Chhatha = 6 (sabse bada).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = sabse upar wala INORDER copy kar, bas aakhri line
 >
 > ```diff
@@ -3334,8 +3300,6 @@ upar KTH SMALLEST ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff

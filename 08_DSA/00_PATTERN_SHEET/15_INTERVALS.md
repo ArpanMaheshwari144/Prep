@@ -100,8 +100,6 @@ Kyun:   [2,3] poora [1,4] ke andar. Jodne pe end 4 hi rahega (3 nahi): [1,4].
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -255,8 +253,6 @@ upar MERGE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala MERGE hi copy kar, bas takraav mila to jodna nahi, seedha `return false`
 >
 > ```
@@ -374,8 +370,6 @@ upar MERGE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (sort nahi, list pehle se sorted hai. Teen shart: pehle wala, baad wala, takraaya)
 >
 > ```diff
@@ -567,8 +561,6 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -683,8 +675,6 @@ Output: true
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala MEETING ROOMS II hi copy kar, bas ek nahi, `count` log
 >
 > ```
@@ -802,8 +792,6 @@ upar CAR POOLING ka bhai (wahan khatam PE hi ghataya tha).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala CAR POOLING hi copy kar, bas map ki jagah array
 >
 > ```

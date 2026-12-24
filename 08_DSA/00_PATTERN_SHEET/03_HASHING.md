@@ -82,8 +82,6 @@ Kyun:   s :  p  a  p  e  r
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -231,8 +229,6 @@ upar ISOMORPHIC ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala ISOMORPHIC hi copy kar, bas `t[i]` ki jagah word
 >
 > ```
@@ -341,8 +337,6 @@ Kyun:   do alag index pe 3: 3 + 3 = 6. alag index hain, to chalega.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (map me value -> index)
 >
 > ```
@@ -432,8 +426,6 @@ Kyun:   length hi alag (1 aur 2). t me 'b' extra hai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -539,8 +531,6 @@ upar VALID ANAGRAM se milta-julta, par iski apni trick.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (sorted shabd = map ki chaabi)
 >
 > ```
@@ -650,8 +640,6 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -802,8 +790,6 @@ Kyun:   0, 1, 2 = chain 3. dohra 1 chain lambi nahi karta.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -917,8 +903,6 @@ Kyun:   ek hi number, 1 baar > 1/2 = 0.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (do alag number ek doosre ko kaat dete, majority bach jaata)
 >
 > ```
@@ -1018,8 +1002,6 @@ Kyun:   n = 3, 1, 2, 3 teeno maujood. kuch gayab nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (har value ka ghar = index value - 1, ghar pe MINUS laga do)
 >
 > ```
@@ -1157,8 +1139,6 @@ Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -1314,8 +1294,6 @@ Kyun:   error 1, 2, 3 -> alert, ginti 0.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (key = server, har ek ki apni lagaataar ginti)
 >
 > ```
@@ -1445,8 +1423,6 @@ upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```

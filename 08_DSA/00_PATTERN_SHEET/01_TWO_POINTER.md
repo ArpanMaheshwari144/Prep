@@ -75,8 +75,6 @@ Kyun:   non-zero 4, 5, 6 usi order me aage, teeno 0 end me.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (slow = agla non-zero kahan baithega, fast = har index padhta)
 >
 > ```
@@ -261,8 +259,6 @@ upar MOVE ZEROES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala MOVE ZEROES copy kar, slow ab PICHHLE UNIQUE pe khada
 >
 > ```
@@ -424,8 +420,6 @@ upar MOVE ZEROES aur REMOVE DUP ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = MOVE ZEROES copy kar, 0 ki jagah val
 >
 > ```
@@ -611,8 +605,6 @@ Kyun:   peeche se "ba" banta hai, "ab" nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -756,8 +748,6 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala SIMPLE copy kar, alag mile to pehle dekho letter hai bhi ya nahi
 >
 > ```
@@ -920,8 +910,6 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = SIMPLE hi copy kar, pehle mismatch pe false ki jagah DO RAASTE
 >
 > ```
@@ -1134,8 +1122,6 @@ upar VALID PALINDROME (FULL) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala VALID PALINDROME (FULL) copy kar, `!isalnum` ki jagah `!isVowel`, milane ki jagah SWAP
 >
 > ```
@@ -1285,8 +1271,6 @@ Kyun:   dono sire wale 4 (index 0 aur 4): chhoti 4 x distance 4 = 16.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -1409,8 +1393,6 @@ upar CONTAINER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -1529,8 +1511,6 @@ upar TWO SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala TWO SUM II copy kar, array ki jagah 0 se sqrt(c) tak ke number
 >
 > ```
@@ -1634,8 +1614,6 @@ upar TWO SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala TWO SUM II hi, bas sort karke ek number pakka
 >
 > ```diff
@@ -1819,8 +1797,6 @@ Kyun:   square: 49, 9, 4, 9, 121.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (bada square hamesha kisi SIRE pe, isliye ans peeche se bharo)
 >
 > ```
@@ -1970,8 +1946,6 @@ upar SQUARES OF SORTED ARR ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wale SQUARES ki tarah bada number PEECHE se bharo
 >
 > ```
@@ -2234,8 +2208,6 @@ Kyun:   do 0, do 1, ek 2. pehle 0 0, phir 1 1, phir 2.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (low = agla 0 kahan, mid = padhne wali, high = agla 2 kahan)
 >
 > ```
@@ -2438,8 +2410,6 @@ upar SORT COLORS se milta-julta, par iski apni trick.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -2579,8 +2549,6 @@ Kyun:   a, c, b teeno t me hain, par t me 'b' pehle aata hai, 'c' baad me.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (i s pe, j t pe)
 >
 > ```
@@ -2735,8 +2703,6 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -2979,8 +2945,6 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (har index ko beech maan ke dono taraf phailo)
 >
 > ```

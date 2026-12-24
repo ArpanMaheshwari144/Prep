@@ -197,8 +197,6 @@ Kyun:   0 row 0 me hai, aur row 0 hi poori matrix hai -> sab 0.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY PE LIKH**
 >
 > ```
@@ -338,8 +336,6 @@ upar SET MATRIX ZEROES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY PE LIKH** (1 = server)
 >
 > ```
@@ -669,8 +665,6 @@ PATTERN — har chakkar ke 4 kadam:
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY PE LIKH**
 >
 > ```
@@ -838,8 +832,6 @@ Kyun:   ek hi cell (0,0), ulta karne pe bhi (0,0).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY PE LIKH** (2 row, 3 column)
 >
 > ```
@@ -993,8 +985,6 @@ upar TRANSPOSE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY PE LIKH**
 >
 > ```

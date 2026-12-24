@@ -260,8 +260,6 @@ Kyun:   3 number, har ek lo ya chhodo -> 2 x 2 x 2 = 8 subset.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -474,8 +472,6 @@ upar SUBSETS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas k size pe likhna hai, aur number 1 se n tak
 >
 > ```
@@ -593,8 +589,6 @@ upar COMBINATIONS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas target ghatao aur agli call me `i`
 >
 > ```
@@ -768,8 +762,6 @@ upar COMBINATION SUM ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala COMBINATION SUM hi copy kar, bas pehle sort, dohra number skip, aur agli call me `i + 1`
 >
 > ```
@@ -928,8 +920,6 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas sort aur wahi skip wali line
 >
 > ```
@@ -1050,8 +1040,6 @@ upar SUBSETS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas loop 0 se, aur kaun liya ye `used` me
 >
 > ```
@@ -1233,8 +1221,6 @@ upar SUBSETS (for loop wala form) ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas number ki jagah TUKDA
 >
 > ```diff
@@ -1453,8 +1439,6 @@ Kyun:   ek hi cell "a", word bhi "a".
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -1629,8 +1613,6 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -1772,8 +1754,6 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```

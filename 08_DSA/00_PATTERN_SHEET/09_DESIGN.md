@@ -181,8 +181,6 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY PE LIKH** (calls ek-ek karke chala)
 >
 > ```
@@ -358,8 +356,6 @@ upar HASHMAP ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY PE LIKH** (calls ek-ek karke chala)
 >
 > ```
@@ -675,8 +671,6 @@ VISUAL:                     Node = | key | val | prev | next |
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY PE LIKH** (cap = 2, calls ek-ek karke chala)
 >
 > ```

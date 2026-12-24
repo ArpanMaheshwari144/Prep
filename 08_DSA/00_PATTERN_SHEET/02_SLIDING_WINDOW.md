@@ -161,8 +161,6 @@ Kyun:   khaali string, koi substring hi nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -334,8 +332,6 @@ upar NO-REPEAT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas kharab tab jab k se zyada badalne padein
 >
 > ```
@@ -488,8 +484,6 @@ upar NO-REPEAT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas map ki jagah sirf zero gino
 >
 > ```diff
@@ -601,8 +595,6 @@ upar NO-REPEAT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas kharab tab jab 2 se zyada alag type
 >
 > ```
@@ -711,8 +703,6 @@ upar FRUIT ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala FRUIT INTO BASKETS (LC-904) hi copy kar, bas `> 2` ki jagah `> k`
 >
 > ```
@@ -813,8 +803,6 @@ upar FRUIT / AT-MOST-K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala AT MOST K (LC-340) hi copy kar (naam atMostK), bas ab lambi nahi, ginti
 >
 > ```
@@ -1002,8 +990,6 @@ upar MAX CONSECUTIVE ONES III ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **MATHS (pattern nahi, pehle se pata):** ek index ka cost = dono character ka farak `abs(s[i] - t[i])` (a -> b = 1, d -> f = 2).
 >
 > **▸ COPY + TEMPLATE** = upar wala NO-REPEAT (LC-3) hi copy kar, bas map ki jagah ek jod
@@ -1100,8 +1086,6 @@ Kyun:   poore array ka sum bhi 8 hai, 11 tak nahi pahunchta. koi subarray nahi =
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (yahan ulta: sabse CHHOTI chahiye)
 >
 > ```
@@ -1269,8 +1253,6 @@ Kyun:   har subarray ka guna 1 < 2, saare gine:
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = K DIFFERENT (LC-992) wali ginti hi, bas map ki jagah guna
 >
 > ```diff
@@ -1427,8 +1409,6 @@ Kyun:   1 + 2 + 3 = 6, saare hatane pade.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -1552,8 +1532,6 @@ Kyun:   ek hi window [5], sum 5.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (window ka size pakka hai)
 >
 > ```
@@ -1673,8 +1651,6 @@ upar MAX SUM OF K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala MAX SUM OF K hi copy kar, bas max ki jagah min (INT_MAX se shuru), naam minSumK
 >
 > ```
@@ -1892,8 +1868,6 @@ upar MAX SUM OF K se milta-julta (k ki window), par iski apni trick.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (k ki window ka SET)
 >
 > ```diff
@@ -2031,8 +2005,6 @@ Kyun:   t me do 'a' chahiye, s me ek hi 'a' hai. window ban hi nahi sakti = "".
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **MIK ki video wala board yaad kar** ([Minimum Window Substring, codestorywithMIK](https://www.youtube.com/watch?v=3Bp3OVD1EGc)): upar `s` ki patti, uspe `i` aur `j` ke teer, side me `t = "ABC" <- CountRequired` circle me, kone me MAP ki table jo har kadam pe badalti. "j safar pe nikla", "i rescue pe aaya", "j bhaiya, bacha-khucha dhoondh ke lao".
 >
 > **▸ COPY + TEMPLATE** (CHHOTI wali)
@@ -2257,8 +2229,6 @@ upar MIN WINDOW ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala MIN WINDOW (LC-76) hi copy kar, bas t = "abc" pakka, aur length ki jagah ginti
 >
 > ```
@@ -2464,8 +2434,6 @@ upar MIN WINDOW se milta-julta (dono me p ke character ginne hain), par iski apn
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = MAX SUM OF K jaisa (size pakka), bas sum ki jagah map
 >
 > ```
@@ -2581,8 +2549,6 @@ upar FIND ALL ANAGRAMS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala FIND ALL ANAGRAMS (LC-438) hi copy kar, bas push ki jagah return true
 >
 > ```diff
@@ -2730,8 +2696,6 @@ Kyun:   ek hi window [4,-2], bada 4.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff

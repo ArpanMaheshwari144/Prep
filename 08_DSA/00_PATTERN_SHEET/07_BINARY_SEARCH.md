@@ -131,8 +131,6 @@ Kyun:   ek hi number hai, wahi 5, index 0 pe.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -284,8 +282,6 @@ upar BASIC BS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala BINARY SEARCH hi copy kar, bas aakhri line badli
 >
 > ```
@@ -417,8 +413,6 @@ upar BASIC BS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = seedha BINARY SEARCH hi do baar, bas mila to ruko mat
 >
 > ```
@@ -629,8 +623,6 @@ upar FIRST & LAST ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -817,8 +809,6 @@ upar FIRST & LAST / upper_bound ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = FIRST AND LAST ka AAKHRI wala loop, bas `==` ki jagah `<=`
 >
 > ```
@@ -994,8 +984,6 @@ Kyun:   [1,2] 2 pe khatam, [5,6] 5 pe shuru. kabhi saath nahi, baat nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -1225,8 +1213,6 @@ Kyun:   3 index 2 pe hai (asli [1,3,5] tha, ghum ke [5,1,3] bana).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = seedha BINARY SEARCH, bas pehle dekho kaunsa aadha sorted hai
 >
 > ```
@@ -1434,8 +1420,6 @@ upar ROTATED ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (target nahi, mid ko sirf HIGH se milao)
 >
 > ```
@@ -1582,8 +1566,6 @@ upar FIND MIN ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala FIND MIN hi copy kar, bas ek jagah badla
 >
 > ```
@@ -1711,8 +1693,6 @@ Kyun:   k = 23:  30 -> 2, 11 -> 1, 23 -> 1, 4 -> 1, 20 -> 1.  kul 6, chal gaya.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **MATHS (pattern nahi, pehle se pata):** ek dher ke ghante = kele / speed, UPAR ki taraf round.
 > 7 kele, speed 3 -> 3 ghante (`7 / 3` int me 2 deta, par aakhri 1 kele ka bhi ek ghanta lagta).
 >
@@ -1911,8 +1891,6 @@ upar KOKO ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala KOKO hi copy kar, bas low / high aur solve alag
 >
 > ```
@@ -2081,8 +2059,6 @@ upar SHIP ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala SHIP hi copy kar, din = tukde, capacity = had
 >
 > ```diff
@@ -2208,8 +2184,6 @@ upar KOKO ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala KOKO hi copy kar, bas ab sabse BADI chahiye, isliye haan pe ulta
 >
 > ```
@@ -2430,8 +2404,6 @@ upar KOKO ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (paudhe copy pe likh, din 9 ki ginti khud bhar, phir din wali table; atka tabhi neeche CODE khol)
 >
 > ```
@@ -2585,8 +2557,6 @@ Kyun:   akela number, dono taraf bahar = minus infinity. Wahi peak.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (target nahi, mid ko apne RIGHT padosi se milao)
 >
 > ```
@@ -2802,8 +2772,6 @@ upar PEAK ka bhai (poora sorted hone ka kaam nahi, ek tulna se aadha phenko).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -3044,8 +3012,6 @@ upar BASIC BS ka bhai, bas array 2D me.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = BINARY SEARCH hi copy kar, poori matrix ko EK lambi line maan
 >
 > ```
@@ -3217,8 +3183,6 @@ Kyun:   mila ke: 1 2 3 4 = 4 number (even). beech ke do: 2 aur 3, average 2.5.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -3453,8 +3417,6 @@ Kyun:   3: 1 se farak 2, 5 se farak 2, barabar -> bada = 5
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.** (16-Dec: Telstra me copy nahi uthayi, AI se hint, BS pe bhaaga. Raat ko copy pe khud nikla.)
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -3619,8 +3581,6 @@ Kyun:   x sabse chhote se bhi chhota, to shuru ke 4.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (heap nahi: sorted hai, BS window ke START pe)
 >
 > ```diff

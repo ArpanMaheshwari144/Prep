@@ -128,8 +128,6 @@ Kyun:   ghat-ta hua array: har number ke aage sab chhote, kisi ka bada nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (tera hi code; nums copy pe likh, phir har line ke side wala index chala; atka tabhi neeche CODE khol)
 >
 > ```
@@ -299,8 +297,6 @@ upar NEXT GREATER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas jawab me number nahi, kitne din baad
 >
 > ```
@@ -437,8 +433,6 @@ upar NEXT GREATER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas do chakkar aur `i % n`
 >
 > ```diff
@@ -604,8 +598,6 @@ upar NEXT GREATER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas shart ulti
 >
 > ```
@@ -743,8 +735,6 @@ upar NEXT SMALLER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala NEXT SMALLER hi copy kar, bas loop ulta
 >
 > ```
@@ -870,8 +860,6 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wale hi copy kar, har function me bas do cheez tay karni: loop ki disha aur shart
 >
 > ```
@@ -1062,8 +1050,6 @@ upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -1372,7 +1358,7 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.** (video: codestorywithMIK, LC-907)
+> Video: codestorywithMIK, LC-907
 >
 > **▸ COPY + TEMPLATE** (MIK ke board wala example; copy pe likh, phir har STEP ke neeche wale number chala; atka tabhi neeche CODE khol)
 >
@@ -1632,8 +1618,6 @@ upar HISTOGRAM ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = har row ko zameen maan, upar wala HISTOGRAM har row pe ek baar bula
 >
 > ```
@@ -1757,8 +1741,6 @@ upar DAILY TEMPERATURES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi (chhote top nikaalo, phir push), bas stack me jodi {price, span}
 >
 > ```
@@ -1886,8 +1868,6 @@ Kyun:   ( khula, par ] se band karne ki koshish -> type alag.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -2068,8 +2048,6 @@ upar VALID PARENTHESES ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (bracket ek hi tarah ka, isliye stack nahi, do ginti)
 >
 > ```
@@ -2197,8 +2175,6 @@ Kyun:   stack [2,0,3,0] -> chhota 0.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (har value ke saath us waqt ka MIN)
 >
 > ```
@@ -2367,8 +2343,6 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -2523,8 +2497,6 @@ Kyun:   3 - 4 = -1. Pehla number 3 hai, doosra 4 (ulta nahi: 4 - 3 nahi).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **MATHS (pattern nahi, pehle se pata):** C++ me int `/` zero ki taraf kaatta hai. 13 / 5 = 2 · -7 / 2 = -3 (-4 nahi).
 >
 > **▸ COPY + TEMPLATE**
@@ -2681,8 +2653,6 @@ Kyun:   akele ghante:  4 -> 96,  2 -> 49,  0 -> 25
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **MATHS (pattern nahi, pehle se pata):** waqt = (manzil - position) / speed, double me. (10 - 7) / 2 = 1.5 (int me 1 ban jaata). (tera test 11: manzil 10, gaadi 7, speed 2)
 >
 > **▸ COPY + TEMPLATE**
@@ -2831,8 +2801,6 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (asteroids copy pe likh, phir har line ke side wala asteroid chala; atka tabhi neeche CODE khol)
 >
 > ```diff
@@ -3043,8 +3011,6 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff

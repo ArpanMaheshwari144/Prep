@@ -161,8 +161,6 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY PE LIKH**
 >
 > ```

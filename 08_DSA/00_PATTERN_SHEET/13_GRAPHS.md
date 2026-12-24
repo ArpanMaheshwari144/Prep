@@ -257,8 +257,6 @@ Kyun:   source aur destination ek hi node hai. Wahin khade ho, pahunch gaye.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -401,8 +399,6 @@ Kyun:   teeno '1' ke beech paani hai, koi kisi se juda nahi. 3 alag island.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -540,8 +536,6 @@ upar ISLANDS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = bahar ISLANDS ka loop, andar PATH EXISTS ka BFS copy kar
 >
 > ```
@@ -681,8 +675,6 @@ upar CONNECTED COMPONENTS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala CONNECTED COMPONENTS hi copy kar, bas `vis` ki jagah `color`
 >
 > ```diff
@@ -866,8 +858,6 @@ upar ISLANDS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala ISLANDS hi copy kar, bas DFS ab ginti lautata hai
 >
 > ```
@@ -995,8 +985,6 @@ Kyun:    do alag group, dono boundary se jude:
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (Striver ke board ki do tasveer; copy pe likh, phir har STEP ke neeche wala cell chala; atka tabhi neeche CODE khol)
 >
 > ```
@@ -1195,8 +1183,6 @@ upar SURROUNDED REGIONS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala SURROUNDED REGIONS ki hi chaal (boundary se DFS, phir poora board), DFS ka andar alag (MIK ki video ka board)
 >
 > ```diff
@@ -1439,8 +1425,6 @@ Kyun:   koi taaza santra hai hi nahi. Kuch sadana baaki nahi, 0 minute.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -1697,8 +1681,6 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```
@@ -1865,8 +1847,6 @@ Kyun:   1 ko 0 chahiye, 2 ko 1 chahiye, 0 ko 2 chahiye: 0 -> 1 -> 2 -> 0 gol cha
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (Kahn BFS, topo)
 >
 > ```
@@ -2041,8 +2021,6 @@ upar COURSE SCHEDULE ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala COURSE SCHEDULE hi copy kar, bas queue ki jagah MIN-heap, taaki ready me se sabse chhota pehle nikle
 >
 > ```
@@ -2213,8 +2191,6 @@ Kyun:   1 aur 2 ek doosre ke padosi. Dono ke naye clone, aur 1' ka padosi 2' (pu
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = PATH EXISTS ka BFS copy kar, bas `vis` ki jagah `mp`: purana node -> naya node
 >
 > ```
@@ -2382,8 +2358,6 @@ Kyun:   source 1 hai, to node 1 tak 0. Node 0 tak sirf ek edge, weight 7.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE**
 >
 > ```diff
@@ -2621,8 +2595,6 @@ upar DIJKSTRA ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi copy kar, bas heap ki jagah QUEUE aur saath me stops
 >
 > ```diff
@@ -2866,8 +2838,6 @@ upar DIJKSTRA ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi (wahi MIN-heap), dist[] ki jagah vis[] + sum (MIK video jaisa: 2D plane pe points plot karo, har point ko index ka naam do = node)
 >
 > ```
@@ -3103,8 +3073,6 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
 > **▸ COPY + TEMPLATE** (har group ka ek LEADER)
 >
 > ```
