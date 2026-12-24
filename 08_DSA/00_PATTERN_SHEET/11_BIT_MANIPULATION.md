@@ -78,11 +78,6 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 >
 > - 11-Sep grill: "har element do baar, ek akela" pe slow / fast (Floyd) bola. Wo Find Duplicate ka hai (values 1..n, ek dohraya). Yahan jodi kat jaati hai = XOR. 12-Oct ulta bhi hua: find-duplicate jaise sawaal pe XOR bola, [3,3,3,3,3] pe toota.
 
-> [!IMPORTANT]
-> **KAB:** har number 2 baar, ek akela · extra memory nahi
-
-<br>
-
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Single Number aur Find Duplicate dono taraf mix hue.**
 >
@@ -149,16 +144,8 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
-> Khaas lines:
-> ```
-> Single Number (LC-136)
-> int XORR = nums[0];
-> for (int i = 1; i < nums.size(); i++)              (nums[0] pehle se XORR me hai)
->     XORR ^= nums[i];                               (a ^ a = 0,   a ^ 0 = a)
-> return XORR;
-> ```
 > **Copy pe likh:** `[4, 1, 2, 1, 2]`. Ek-ek karke XOR kar.
 >
 > - Beech me 1 aur 2 kahan gaye?
@@ -238,7 +225,9 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
 #### ── AKELA SAWAAL (koi parivaar nahi): COUNTING BITS, i ke 1 = i / 2 ke 1 (+1 agar odd) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: i / 2 ke PAAS jao. Uske jitne 1 the, even me wahi; odd me +1.** Yaad aa gaya to badhiya; nahi to neeche COPY + TEMPLATE dekh le.
+> **Arpan bhai, ye AKELA hai, iski apni trick: i / 2 ke PAAS jao. Uske jitne 1 the, even me wahi; odd me +1.**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ COUNTING BITS (LC-338)
 
@@ -247,12 +236,6 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
 Ek number n diya hai.
 0 se n tak har number i ke liye ginno ki i ke binary roop me kitne 1 hain.
 n + 1 length ka array lautao.
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Ye TRICK wala sawaal hai.**
->
-> Interview me ise khud banane nahi baithna, ye trick yaad honi chahiye:
-> **i by 2 ke paas jao: even to same, odd to plus one.**
 
 **Example 1**
 ```
@@ -269,10 +252,35 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
         1 gino: 0, 1, 1, 2, 1, 2.
 ```
 
+> [!TIP]
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Ye TRICK wala sawaal hai.**
+>
+> Interview me ise khud banane nahi baithna, ye trick yaad honi chahiye:
+> **i by 2 ke paas jao: even to same, odd to plus one.**
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (number neeche wale board ke)
+>
+> ```
+> vector<int> ans(n + 1);                  0 se n tak = n + 1 number
+> ans[0] = 0;                              0 me koi 1 nahi
+>
+> for (int i = 0; i <= n; i++)
+>
+>     if (i % 2 != 0)                      7  ->  7 by 2 = 3,   3 ke paas gaye  ->  2.    plus one        ->  3
+>         ans[i] = ans[i / 2] + 1;         9  ->  9 by 2 = 4,   4 ke paas gaye  ->  1.    usme ek jod do  ->  2
+>
+>     else
+>         ans[i] = ans[i / 2];            10  -> 10 by 2 = 5,   5 ke paas gaye  ->  2.    10 ke bhi 2
+>
+> return ans;
+> ```
+>
+> <details><summary>MIK ka board, kadam-kadam (khol)</summary>
 >
 > **▸ COPY PE LIKH** (MIK ka board: 1 se 10 tak binary, aur har ek me kitne 1)
 >
@@ -300,22 +308,7 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 > 7 = 1 1 1      7 / 2 = 3 = 1 1      kata hua bit 1   ->   3 me 2 the, 7 me 2 + 1 = 3
 > ```
 >
-> **▸ COPY + TEMPLATE** (number upar wale board ke)
->
-> ```
-> vector<int> ans(n + 1);                  0 se n tak = n + 1 number
-> ans[0] = 0;                              0 me koi 1 nahi
->
-> for (int i = 0; i <= n; i++)
->
->     if (i % 2 != 0)                      7  ->  7 by 2 = 3,   3 ke paas gaye  ->  2.    plus one        ->  3
->         ans[i] = ans[i / 2] + 1;         9  ->  9 by 2 = 4,   4 ke paas gaye  ->  1.    usme ek jod do  ->  2
->
->     else
->         ans[i] = ans[i / 2];            10  -> 10 by 2 = 5,   5 ke paas gaye  ->  2.    10 ke bhi 2
->
-> return ans;
-> ```
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
