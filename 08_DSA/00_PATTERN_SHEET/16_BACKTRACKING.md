@@ -764,7 +764,7 @@ upar COMBINATION SUM ka bhai.
 >
 > for (int i = index; i < candidates.size(); i++)
 >
->     if (i != index && candidates[i] == candidates[i - 1]) continue;    warna [1,7] do baar aata.   i > 0 nahi, i != index
+>     if (i != index && candidates[i] == candidates[i - 1]) continue;    warna [1,7] do baar. i > 0 nahi likhna
 >
 >     temp.push_back(candidates[i]);
 >
