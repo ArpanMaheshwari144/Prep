@@ -1681,6 +1681,7 @@ int maxSumK(vector<int> &nums, int k) {
 > kyun wahi    edges se k uthaye  =  beech ki (n - k) wali subarray CHHOD di, wo lagaatar, size FIX
 > bas          window k ki nahi, n - k ki
 >              maxSum = INT_MIN, max   ki jagah   minSum = INT_MAX, min      (naam minSumK)
+>              n - k == 0 ho to seedha return Total      (saare card uthane hain, window bachi hi nahi)
 >              jawab = Total - minSum
 > ```
 

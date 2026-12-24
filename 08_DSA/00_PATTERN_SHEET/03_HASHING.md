@@ -174,6 +174,7 @@ bool isIsomorphic(string s, string t) {
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal WORD PATTERN (LC-290) me. Yahi code copy kar, bas:
 > ```
+> s[i]       ki jagah  pattern[i]        if (i < pattern.size()) ke andar, word zyada ho sakte
 > t[i]       ki jagah  word              stringstream se ek ek
 > ant me     pattern.size() == j         j = kitne word aaye, if ke BAHAR gino
 > ```

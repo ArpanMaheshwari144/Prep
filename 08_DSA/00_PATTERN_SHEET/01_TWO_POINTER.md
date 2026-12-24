@@ -977,6 +977,7 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
 > ```
 > return false     ki jagah     return isPalindrome(s, left + 1, right) || isPalindrome(s, left, right - 1);
 >                               ek hatane ka mauka hai: left wala hatao ya right wala
+> isPalindrome alag function: left aur right bahar se aate hain
 > ```
 
 **Milte-julte (mann ho to):** LC-917 Reverse Only Letters
@@ -1149,6 +1150,7 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
 > same ho to andar   ki jagah     dono vowel ho to swap, phir dono andar
 > left <= right      ki jagah     left < right
 > return false                    hata do, yahan galat kuch hota hi nahi
+> return true        ki jagah     return s
 > ```
 
 **Milte-julte (mann ho to):** LC-1216 Valid Palindrome III
@@ -1430,13 +1432,6 @@ int maxArea(vector<int> &height) {
 
 </details>
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agla bada sawaal 3SUM (LC-15) me ye nahi, TWO SUM II ka code copy kar, bas:
-> ```
-> pehle sort
-> ek number i pakka karo, baaki do ka jod = -nums[i]
-> dohre number teen jagah chhodo
-> ```
 
 
 
@@ -1545,6 +1540,7 @@ vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hash
 > array ke do sire            ki jagah     low = 0,  high = sqrt(c)
 > nums[left] + nums[right]    ki jagah     (long long)low * low + (long long)high * high
 > left < right                ki jagah     low <= high          ek hi number do baar chalta hai (1 + 1 = 2)
+> index lautane               ki jagah     true,  na mile to false
 > ```
 
 **Milte-julte (mann ho to):** LC-1 Two Sum · LC-653 Two Sum IV - Input is a BST
@@ -1657,6 +1653,14 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal 3SUM (LC-15) me ye nahi, upar wale TWO SUM II ka code copy kar, bas:
+> ```
+> pehle sort
+> ek number i pakka karo, baaki do ka jod = -nums[i]
+> dohre number teen jagah chhodo
+> ```
 
 **Milte-julte (mann ho to):** LC-367 Valid Perfect Square
 
@@ -2129,6 +2133,8 @@ vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal MERGE SORTED ARRAY (LC-88) me. Wahi "bada number peeche se bharo", bas:
 > ```
 > left, right      ki jagah     i = m - 1  (nums1),   j = n - 1  (nums2),   k = m + n - 1
+> loop             ki jagah     while (i >= 0 && j >= 0)
+> milao                         nums1[i] < nums2[j]   jo bada wo peeche, uska pointer aur k ek kam
 > ans[k]           ki jagah     nums1[k]              naya array nahi
 > ant me                        nums2 me kuch bacha to wo bhi nums1 me daalo
 > ```

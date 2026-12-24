@@ -1012,6 +1012,7 @@ vector<int> prevGreater(vector<int> &nums)
 > ```
 > number ki jagah INDEX:   ans[tp] = i;
 > NEXT me default:         ans(n, n)      na mile to right ki bahar deewar.  PREV me -1 hi
+> phir naya loop:          width = ns[i] - ps[i] - 1;   ans = max(ans, heights[i] * width);
 > ```
 
 **Milte-julte (mann ho to):** LC-2104 Sum of Subarray Ranges

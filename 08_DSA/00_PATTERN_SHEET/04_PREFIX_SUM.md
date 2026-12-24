@@ -663,7 +663,9 @@ int subarrayXorK(vector<int> &nums, int k) {
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal LONGEST SUBARRAY WITH SUM K me. SUBARRAY SUM K hi copy kar, bas ginti ki jagah LENGTH:
 > ```
 > mp me kitni baar nahi, PEHLA index
-> mp[0] = 1      ki jagah  mp[0] = -1
+> mp[0] = 1               ki jagah  mp[0] = -1
+> count += mp[sum - k]    ki jagah  if (mp.count(sum - k))  ans = max(ans, i - mp[sum - k]);
+> mp[sum]++               ki jagah  if (!mp.count(sum))  mp[sum] = i;       pehla index hi rahe
 > ```
 
 **Milte-julte (mann ho to):** LC-1442 Count Triplets That Can Form Two Arrays of Equal XOR
