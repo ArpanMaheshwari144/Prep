@@ -1485,8 +1485,34 @@ upar ROTATED ka bhai.
 >                                    pehle mid 1 (1), high 2 (2): 1 chhota, high = 1
 >
 > return nums[low];                  index nahi, number chahiye
+>                                    nums[high] bhi chalega: loop low == high pe rukta, dono ek hi jagah
 >
 > LOW se mat milao: 11 13 15 17 me 13 > 11 dekh ke right jaate, 11 hi chala jaata
+> ```
+
+> [!TIP]
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ FIND\ MIN\ =\ MID\ KO\ HIGH\ SE\ MILAO}}}$
+>
+> **LOW kyun nahi, HIGH kyun?** (24-Dec, copy pe dono chala ke)
+> ```
+>                   LOW se milaya          HIGH se milaya        sabse chhota
+> 3 4 5 1 2         5 > 3   mid bada       5 > 2   mid BADA      right me    low = mid + 1
+> 1 2 3 4 5         3 > 1   mid bada       3 < 5   mid CHHOTA    left me     high = mid
+>                   dono me ek hi, dhokha  dono me alag, sahi
+> ```
+>
+> **`high = mid`, `mid - 1` kyun nahi?** Mid khud jawab ho sakta hai.
+> ```
+> 3 1 2       mid 1 pe khada, high 2 pe.     mid - 1 kiya to 1 haath se gaya, 3 bacha
+> ```
+>
+> **BS me mid ko kisse milana hai? Sawaal kya dhoondh raha, us pe:**
+> ```
+> rotated me SABSE CHHOTA     nums[high]                     Find Min
+> rotated me TARGET           nums[low], kaunsa aadha sorted Search in Rotated
+> CHOTI                       nums[mid + 1]                  Find Peak
+> AKELA number                nums[mid - 1] + even odd       Single Element
+> seedha sorted me TARGET     target                         Binary Search
 > ```
 
 <details><summary><b>CODE</b> (poora)</summary>
