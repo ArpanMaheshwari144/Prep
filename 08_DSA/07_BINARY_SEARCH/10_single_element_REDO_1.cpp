@@ -53,8 +53,7 @@ void check(vector<int> nums, int expected)
     if (ok)
         passed++;
     cout << "test " << total << "  got=" << got << "  expected=" << expected
-         << (ok ? "   PASS" : "   *** FAIL ***") << "
-";
+         << (ok ? "   PASS" : "   *** FAIL ***") << "\n";
 }
 
 int main()
@@ -70,9 +69,7 @@ int main()
     check({0, 1, 1, 2, 2, 5, 5}, 0);
     check({1, 1, 2, 2, 4, 4, 5, 5, 9}, 9);
     check({7, 7, 8, 8, 9, 10, 10}, 9);
-    cout << "
-"
-         << passed << "/" << total << " passed
-";
+    cout << "\n"
+         << passed << "/" << total << " passed\n";
     return 0;
 }
