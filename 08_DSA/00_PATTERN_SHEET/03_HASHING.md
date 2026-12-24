@@ -390,13 +390,6 @@ Output: false
 Kyun:   length hi alag (1 aur 2). t me 'b' extra hai.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> (5-Jul) `if (it.second > 1)` likha tha, `!= 0` chahiye. "rat", "car" pe t ki ginti 1 aur c ki -1 bachi, `> 1` ne dono ko nahi pakda.
->
-> **Chhota raasta:** length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -419,6 +412,8 @@ Kyun:   length hi alag (1 aur 2). t me 'b' extra hai.
 >
 > return true;
 > ```
+>
+> **Chhota raasta:** length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -839,11 +834,6 @@ Input:  nums = [1]
 Output: 1
 Kyun:   ek hi number, 1 baar > 1/2 = 0.
 ```
-
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> (21-Jul) naye candidate ka count 0 hi chhod diya, 1 chahiye: wo khud ek baar aa chuka. `[3, 2, 3]` pe count -1 me gaya, 2 aaya, sahi 3.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 

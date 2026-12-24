@@ -1315,9 +1315,13 @@ upar SURROUNDED REGIONS ka bhai.
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ PREV\ =\ MERI\ HEIGHT,\ PADOSI\ KI\ NAHI}}}$
 >
-> **Ye tune khud pakda (19-Dec, REDO_1 10/10): DFS ko prev me `heights[row][col]` kyun, `heights[newRow][newCol]` kyun nahi?**
+> ```
+> [1, 2, 3],  1 pe khade.  Padosi 2 ka "pichhla" main hoon, yaani 1
 >
-> Shuru me boundary pe khade, prev = `INT_MIN`, abhi koi pichhla hai hi nahi. Maan lo [1, 2, 3], 1 pe khade: 1 ki jaanch ho gayi, vis ho gaya. Ab padosi 2 ke liye "pichhla" kaun hai? Main, yaani 1. To padosi ko MERI height deni padegi, `heights[row][col]`. `heights[newRow][newCol]` bhejoge to padosi apne aap se tulna karega, pichhla chhoot jaayega (aur `newRow` abhi bahar bhi ho sakta, bound ki jaanch to DFS ke andar hoti hai).
+> heights[row][col]          padosi ko MERI height mili, 1 <= 2, aage jao          SAHI
+> heights[newRow][newCol]    padosi apne aap se tulna karega, 2 <= 2 hamesha       GALAT
+>                            aur newRow abhi bahar bhi ho sakta, crash
+> ```
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2486,10 +2490,8 @@ Kyun:   k = 0: beech me koi stop nahi chalega, to 0->1->2 band.
         bacha sirf seedha 0->2 = 500.
 ```
 
-> [!CAUTION]
-> Pehli baar (29-Nov) 11/11, par code LeetCode se uthaya tha, phir dry run maanga.
->
-> Darr (7-Dec): "priority queue ki jagah queue laga dun, ya k stops me kuch aur laga dun." Pehchaan: stops ki had = queue, sirf sasta = Dijkstra heap.
+> [!TIP]
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ STOPS\ KI\ HAD\ =\ QUEUE,\ SIRF\ SASTA\ =\ HEAP}}}$
 
 **JOD ↑**
 

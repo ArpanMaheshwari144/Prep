@@ -1398,13 +1398,6 @@ upar TWO SUM II ka bhai.
 
 </details>
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> (18-Jul) `low * low + high * high` int me kiya tha, overflow. `(long long)` guna se PEHLE. Aur low 1 se socha tha, 0 se chahiye (0 + 4 bhi jawab hai).
->
-> **`<=` kyun, `<` nahi:** c = 2 pe low 1, high 1, dono ek hi number pe, 1 + 1 = 2 sahi jawab.
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1413,11 +1406,11 @@ upar TWO SUM II ka bhai.
 > ```
 > c = 10                                       jawab true   (1 + 9)
 >
-> int low = 0,  high = sqrt(c);                0  1  2  3
+> int low = 0,  high = sqrt(c);                0  1  2  3       low 0 se: c = 4 pe 0 + 4 bhi jawab
 >
-> while (low <= high)
+> while (low <= high)                          <= kyun: c = 2 pe low 1, high 1, 1 + 1 = 2 sahi
 >
->     long long ans = (long long)low * low + (long long)high * high;
+>     long long ans = (long long)low * low + (long long)high * high;      cast guna se PEHLE, warna overflow
 >
 >     if (ans == c)
 >         return true;                         1 * 1 + 3 * 3 = 10

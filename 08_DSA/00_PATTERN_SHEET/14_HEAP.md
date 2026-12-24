@@ -1041,9 +1041,6 @@ Output: 6.0
 Kyun:   sorted: 2, 5, 6, 6, 10 (odd). Beech wala (3rd) = 6.
 ```
 
-> [!CAUTION]
-> (25-Aug) shuru me yahi clear nahi tha ki "2 heap le kyu rahe". Khula tab jab stream ko do hisse me baanta: chhote maxHeap me, bade minHeap me, dono top = beech ke border.
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1053,7 +1050,7 @@ Kyun:   sorted: 2, 5, 6, 6, 10 (odd). Beech wala (3rd) = 6.
 > add 5, 15, 1, 3                     har add ke baad median  5,  10,  5,  4
 >
 > maxHeap = CHHOTI team, top = unme sabse bada          naam pe mat jao
-> minHeap = BADI team,   top = unme sabse chhota
+> minHeap = BADI team,   top = unme sabse chhota        do heap kyun: dono top = beech ke border
 >
 > addNum(num):
 >
