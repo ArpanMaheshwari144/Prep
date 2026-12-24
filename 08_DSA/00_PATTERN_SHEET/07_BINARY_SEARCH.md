@@ -1528,6 +1528,23 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal FIND MINIMUM II (LC-154) me, wahan number DOHRATE hain. Yahi code copy kar, bas:
+> ```
+> nums[mid] > nums[high]     low = mid + 1     wahi
+> nums[mid] < nums[high]     high = mid        wahi, bas ab else nahi, else if
+> BARABAR (else)             high--            NAYA: min kidhar pata nahi, high ek peeche
+>                                              high ki copy mid pe bachi hai, kuch khota nahi
+> ```
+
+
+
+<br>
+
+<p align="center">████████████████</p>
+
+<br>
+
 ### ▸ FIND MINIMUM IN ROTATED SORTED ARRAY II (LC-154)
 
 **SAWAAL**
