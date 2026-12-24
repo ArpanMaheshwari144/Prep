@@ -525,35 +525,6 @@ Kyun:   khaali tree, badalne ko kuch nahi.
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **SWAP KA JAAL (Invert Tree, LC-226):** bachchon ki VALUE badal di to?
->
-> test case: `4, 2, 7, 1, 3`
-> ```
->       4                   4                      4
->      / \                 / \                    / \
->     2   7               7   2                  7   2
->    / \                 / \                        / \
->   1   3               3   1                      3   1
->
->    shuru              VALUE badli (GALAT)       sahi
-> ```
->
-> - Value badli to 3 aur 1 kiske neeche reh gaye?
-> - Leaf 1 pe `root->left->val` kya padhega?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 7 ke neeche. 2 ke neeche hone the.
-> - NULL ka val = crash.
-> - POINTER badlo to poori branch saath chalti: `swap(root->left, root->right);`
->
-> </details>
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -629,7 +600,7 @@ Kyun:   dhaancha same (1 ke do bachche), par p ka left 2 hai aur q ka left 1. Va
 >
 > if (p == NULL && q == NULL)
 >     return true;
-> if (p == NULL && q != NULL)                      NULL wali jaanch PEHLE, val baad me
+> if (p == NULL && q != NULL)                      NULL wali jaanch PEHLE, warna NULL ka val = crash
 >     return false;
 > if (p != NULL && q == NULL)                      left jodi (2, NULL): yahin false
 >     return false;
@@ -672,35 +643,6 @@ Kyun:   dhaancha same (1 ke do bachche), par p ka left 2 hai aur q ka left 1. Va
 > - **har jodi pe ek hi sawaal:** ye do node same hain?
 > - **null checks PEHLE:** dono NULL -> true, ek NULL -> false, phir val. Warna null->val crash.
 > - **`&&`:** `isSameTree(p->left, q->left) && isSameTree(p->right, q->right)`, dono side match chahiye.
->
-> </details>
->
-> </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> `p->val` pehle compare (null check se pehle) · ek taraf NULL wala case chhoot gaya (21-Jun)
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **NULL KA JAAL (Same Tree, LC-100):** ek taraf NULL wala case chhoot gaya, ya `p->val` pehle mila diya, to?
->
-> **Raasta:** p = `1, 2` aur q = `1, null, 2`. Ek ungli p ke left pe, ek q ke left pe.
->
-> ```
-> p ka left      2
-> q ka left      NULL
-> ```
->
-> - Pehle val milaya to `q->val` kahan se aayega?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Kahin se nahi. NULL ka val = crash.
-> - Isliye teeno NULL wali jaanch PEHLE, val sabse baad.
 >
 > </details>
 >
@@ -1027,29 +969,6 @@ upar SAME TREE ka bhai.
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **Symmetric Tree (LC-101):** copy pe likh: `1, 2, 2, 3, 4, 4, 3`.
->
-> - Same Tree jaisa (seedha) milaya to kahan toota?
-> - Tedha milaya to?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> SEEDHA
-> left 2 ka left   3       right 2 ka left    4       alag, yahin toota
->
-> TEDHA
-> left 2 ka left   3       right 2 ka right   3       same
-> left 2 ka right  4       right 2 ka left    4       same   ->   true
-> ```
->
-> </details>
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1233,32 +1152,6 @@ upar MAX DEPTH se milta-julta (neeche se height upar laana).
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **OVERWRITE KA JAAL (Diameter, LC-543):** seedha `maxDia = left + right` likha to?
->
-> test case: `1, 2, null, 3, 4, 5, null, null, 6`   (sahi 4)
-> ```
->         1
->        /
->       2            node 2:   left 2 + right 2 = 4      maxDia = 4
->      / \           node 1:   left 3 + right 0 = 3      maxDia = 3, 4 mit gaya   (GALAT)
->     3   4
->    /     \
->   5       6
-> ```
->
-> - Sahi wali line node 1 pe maxDia kitna rakhti?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - `max(maxDia, left + right)` = max(4, 3) = 4. 4 bacha raha.
->
-> </details>
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1418,33 +1311,9 @@ upar DIAMETER ka bhai.
 > </details>
 >
 > </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> `maxSum = 0` ([-3] pe galat) · arm seedha `left` / `right` (minus baah bhi li)
->
-> 0 se clamp (`max(0, ...)`) dry run nahi kiya isliye nahi nikla, sheet se dekhna pada. Ye sochne se nahi, dry run se nikalta hai.
->
-> </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR DRY RUN</b> (template ke baad khol)</summary>
->
-> **MINUS KA JAAL (Maximum Path Sum, LC-124):** `max(0, ...)` nahi lagaya to? Aur `maxSum = 0` se shuru kiya to?
-> ```
-> [2, -1]   (sahi 2)      bina max(0, ...):   2 + (-1) = 1              (GALAT)
-> [-3]      (sahi -3)     maxSum = 0 se:      max(0, -3) = 0            (GALAT)
-> ```
->
-> - `[2, -1]` pe `max(0, -1)` lagaya to 2 pe kitna bana?
-> - `[-3]` pe `maxSum = INT_MIN` se shuru kiya to kya aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 2 + 0 = 2, sahi. Minus wali daal li hi nahi.
-> - max(INT_MIN, -3) = -3, sahi.
->
-> </details>
+> <details><summary><b>CHAURAHA AUR DRY RUN</b> (template ke baad khol)</summary>
 >
 > **Chauraha (junction):**
 > ```
@@ -1578,7 +1447,7 @@ upar MAX DEPTH ka bhai.
 >   4           4
 >
 > int left = maxDepth(root->left);
-> if (left == -1)                                  left toota, turant upar bhejo
+> if (left == -1)                                  left toota, turant upar. Warna root pe -1 aur -1 ka farak 0 = "theek"
 >     return -1;
 >
 > int right = maxDepth(root->right);
@@ -1631,36 +1500,6 @@ upar MAX DEPTH ka bhai.
 > - **Max Depth + `-1`:** toota to `-1` lautao (asli height kabhi -1 nahi hoti). Warna `1 + max(left, right)`.
 > - **left / right `-1` aaya -> turant `-1` upar,** aage hisaab nahi.
 > - **har node pe `abs(left - right) > 1` check,** sirf root pe nahi: isi ped me root balanced dikhta hai.
->
-> </details>
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **HAR NODE KA JAAL (Balanced Binary Tree, LC-110):** farak sirf root pe dekha to? Aur left se -1 aaya phir bhi aage hisaab kiya to?
->
-> test case: `1, 2, 2, 3, null, null, 3, 4, null, null, 4`   (sahi false)
-> ```
->         1
->        / \
->       2   2
->      /     \
->     3       3
->    /         \
->   4           4
-> ```
->
-> **Raasta:** root pe height gin: left 3, right 3, farak 0. Root theek lagta hai.
->
-> - Ab ungli left wale 2 pe rakh: uska left kitna, right kitna?
-> - Dono 2 se -1 aaye par jaancha nahi: root pe -1 aur -1 ka farak kitna?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Left 2, right 0. Farak 2 = toota. Isliye farak HAR node pe dekho.
-> - Farak 0, sab "theek" lagega = galat true. Isliye -1 aate hi turant `return -1`.
 >
 > </details>
 >
@@ -1753,7 +1592,7 @@ Kyun:   preorder ka pehla 1 = root. Inorder me 2, 1 se pehle hai, to 2 = 1 ka LE
 > pre  :  3  9  20  15  7                          pre ka agla = root
 > in   :  9  3  15  20  7                          mp:  value -> inorder ka index
 >
-> int rootIndex = 0,  l = 0,  r = n - 1            &rootIndex: saari calls me EK hi ginti
+> int rootIndex = 0,  l = 0,  r = n - 1            &rootIndex: saari calls me EK hi ginti, warna right me phir 9 banta
 >
 > if (l > r)                                       l == r pe ek node bacha hai, wo banega
 >     return NULL;
@@ -1814,40 +1653,7 @@ Kyun:   preorder ka pehla 1 = root. Inorder me 2, 1 se pehle hai, to 2 = 1 ka LE
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR DRY RUN</b> (template ke baad khol)</summary>
->
-> **JAAL 1 (Build Tree, LC-105):** `l >= r` likha to?
->
-> test case: preorder `3, 9, 20, 15, 7`, inorder `9, 3, 15, 20, 7`. 3 ka pivot 1, to left ki range l = 0, r = 0.
->
-> - Is range me kitne node hain?
-> - `>=` likha to 9 ka kya hua?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Ek node: 9.
-> - `0 >= 0` sach, NULL laut gaya, 9 bana hi nahi. Isliye `if (l > r)`.
->
-> </details>
->
-> **JAAL 2 (Build Tree, LC-105):** `&` bina `int rootIndex` likha to har call ko apni alag copy milti
-> ```
-> root 3 bana         rootIndex 1
-> left  (0, 0)        9 bana, left ne apni copy 2 ki
->                     bahar wale ko pata hi nahi
-> right (2, 4)        iske paas abhi bhi 1
->                     phir 9 bana   (GALAT, sahi 20)
-> ```
->
-> - `int &rootIndex` hota to right wali call ko kitna milta?
-> - To right me kaunsa number banta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - rootIndex = 2 milta. Saari calls me EK hi ginti chalti.
-> - preorder[2] = 20, sahi. Isliye `&`.
->
-> </details>
+> <details><summary><b>BOARD AUR DRY RUN</b> (template ke baad khol)</summary>
 >
 > <details><summary><b>BOARD PE DRY RUN: preorder 3, 9, 20, 15, 7</b> (l, r, pivot har call ke apne, rootIndex sabka EK)</summary>
 >
@@ -2110,35 +1916,6 @@ Kyun:   2, 1 ka bachcha hai, aur 1 khud p hai. Isliye 1.
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **DONO KHAALI KA JAAL (LCA, LC-236):** if me `left == NULL && right != NULL` likha to dono khaali pe root chala jaata
->
-> test case: `3, 5, 1, 6, 2, 0, 8, null, null, 7, 4`,  p = 5, q = 4   (sahi 5).
->
-> Dono if me aisa `&&` laga ho to:
-> ```
->         3
->       /   \
->      5     1            0:   dono taraf NULL, dono if chhoot gaye   ->   0 khud upar chala gaya
->     / \   / \           8:   wahi   ->   8 upar
->    6   2 0   8          1:   left 0, right 8   ->   1 upar
->       / \               3:   left 5, right 1   ->   3   (GALAT)
->      7   4
-> ```
->
-> - Sirf `left == NULL` likha ho to 0 upar kya bhejta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - `return right`, aur right bhi NULL. To NULL upar gaya.
-> - 0 jaisa khaali node jawab me ghusta hi nahi.
->
-> </details>
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -2233,7 +2010,7 @@ Kyun:   khaali tree me koi rasta hi nahi, to 0 ka jod bhi nahi bana.
 > if (!root)
 >     return false;
 >
-> if (!root->left && !root->right)                 LEAF = asli dono bachche NULL
+> if (!root->left && !root->right)                 LEAF = asli dono bachche NULL. NULL pe pahunch ke mat jaancho
 >     return root->val == targetSum;               11 pe:  11 == 11, true
 >
 > return hasPathSum(root->left, targetSum - root->val) ||        neeche ghata ke:  20,  15,  11
@@ -2276,40 +2053,6 @@ Kyun:   khaali tree me koi rasta hi nahi, to 0 ka jod bhi nahi bana.
 > - **leaf = asli bachche:** `!root->left && !root->right`, tab `root->val == targetSum`. Beech me mile to rasta adhoora.
 > - **`||`:** koi ek rasta bana de to kaafi. NULL -> `false`.
 > - **jaal:** [1, 2] (1 upar, 2 left), targetSum 1: 1 ke khaali right (NULL) pe hi check kar liya to galat true aata.
->
-> </details>
->
-> </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> beech ke node pe / recursion-result se leaf maan ke check
->
-> Leaf ko recursion ke jawab se pehchaana, asli leaf check (`!root->left && !root->right`) nahi kiya: `5 -> 3`, target 5 pe galat true.
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **LEAF KA JAAL (Path Sum, LC-112):** leaf ko neeche se aaye jawab se pehchana, asli bachche dekh ke nahi, to?
->
-> test case: root = [1, 2], targetSum = 1   (sahi false).
->
-> "NULL pe pahuncha aur 0 bacha to true" likha to:
-> ```
->     1          1 mila, 1 - 1 = 0 bacha
->    /           right NULL hai, 0 bacha   ->   true   (GALAT)
->   2
-> ```
->
-> - 1 leaf hai kya?
-> - Leaf kaise pehchanoge, NULL pe pahunch ke ya node pe khade hoke?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi, uske left me 2 hai.
-> - Node pe khade hoke dono bachche dekho: `if (!root->left && !root->right)`
 >
 > </details>
 >
@@ -2408,7 +2151,7 @@ Kyun:       1            level 0 : 1
 > q.push(root);
 >
 > while (!q.empty())
->     int sz = q.size();                           for se PEHLE:  1,  2,  2
+>     int sz = q.size();                           for se PEHLE:  1,  2,  2.   Loop me push se q.size() badalta
 >     vector<int> temp;                            while ke ANDAR, har level pe naya
 >
 >     for (int i = 0; i < sz; i++)
@@ -2458,43 +2201,6 @@ Kyun:       1            level 0 : 1
 > - **har level pe ek hi kaam:** is level ke node nikaalo, unke bachche agle level ke liye peeche daalo.
 > - **`int sz = q.size();` for se PEHLE:** loop me push se size badalta, warna agle level ke node is level me ghus jaate.
 > - **`if (!root) return ans;`:** warna NULL push, phir node->val crash.
->
-> </details>
->
-> </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> loop me `i < q.size()` (sz pehle nahi pakda) · `if (!root) return ans;` nahi likha (NULL push)
->
-> - 22-Jun: level ki list (v) har level pe naye se nahi banayi, purani values agle level me judti gayi. {1,2,3} pe [[1],[2,3]] chahiye tha. v while ke ANDAR banao (har level fresh).
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **SZ KA JAAL (Level Order, LC-102):** sz pehle nahi pakda, loop me `i < q.size()` likha to?
->
-> test case: `3, 9, 20, null, null, 15, 7`
-> ```
-> i < sz           ->   [[3], [9, 20], [15, 7]]
-> i < q.size()     ->   [[3, 9], [20, 15], [7]]      (GALAT, loop me push hua to agla level isi me ghus gaya)
-> ```
->
-> **TEMP KA JAAL (Level Order, LC-102):** `vector<int> temp;` while ke BAHAR banaya to?
->
-> test case: `1, 2, 3`   (sahi [[1], [2, 3]])
-> ```
-> [[1], [1, 2, 3]]   (GALAT, purana 1 agle level me bhi chala aaya)
-> ```
->
-> - Doosra level shuru hua to temp me pehle se kya pada tha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Pehle level ka 1.
-> - Isliye temp while ke ANDAR, `sz` ke saath. Har level pe naya, khaali.
 >
 > </details>
 >
@@ -2652,27 +2358,6 @@ upar LEVEL ORDER ka bhai.
 > - **Level Order wala hi BFS,** har pop pe ek sawaal: ye is level ka aakhri hai?
 > - **`if (i == sz - 1)`:** FIFO me left se right, aakhri = sabse right. 0-based, isliye `sz - 1`.
 > - **left side view:** `i == 0`.
->
-> </details>
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **AAKHRI i KA JAAL (Right Side View, LC-199):** `i == sz` likha to?
->
-> **Raasta:** copy pe likh: `3, 9, 20, null, null, 15, 7` ka ped.
->
-> - Har level pe sz kitna?
-> - Right view me kaun aaya?
-> - 9, 20 wale level pe i ungli pe gin: 0, 1. `i == 2` kabhi aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 1, 2, 2.
-> - 3, 20, 7.
-> - Kabhi nahi. Aakhri i `sz - 1` hota hai: `if (i == sz - 1)`
 >
 > </details>
 >
@@ -2836,22 +2521,6 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **COUNTER KA JAAL (Zigzag, LC-103):** `levelCounter++` reverse ki jaanch se PEHLE likha to?
->
-> wahi ped, sahi [[3], [20, 9], [15, 7]]
-> ```
-> counter pehle badhaya:
-> level 0      counter 1      ulta        [3]
-> level 1      counter 2      seedha      [9, 20]      (GALAT, sahi [20, 9])
-> level 2      counter 3      ulta        [7, 15]      (GALAT, sahi [15, 7])
-> ```
-> Jo level seedha rehna tha wo ulta ho gaya. Isliye `levelCounter++` jaanch ke BAAD.
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -2965,7 +2634,7 @@ upar LEVEL ORDER ka bhai.
 >
 >         q.pop() ke baad:
 >         if (!curr->left && !curr->right)         9 = pehla LEAF, wahi sabse paas
->             return depth + 1;                    1 + 1 = 2
+>             return depth + 1;                    1 + 1 = 2   (node ki val nahi, depth)
 >
 >     depth++;                                     for ke BAHAR, level poora hone pe
 > ```
@@ -3004,40 +2673,6 @@ upar LEVEL ORDER ka bhai.
 > - **BFS me jo pehla leaf mile, wahi sabse paas:** `if (!curr->left && !curr->right) return depth + 1;` turant.
 > - **`depth++` level poora hone pe** (for ke BAHAR). Ped 1 ke left 2, right 3; 2 ka left 4, 3 ka right 5: depth har pop pe badha ke chala to galat aata. Sahi 3.
 > - **DFS trap (isliye BFS):** Max Depth jaisa bas min leke, seedhi line 2 -> 3 -> 4 (sab right) pe 2 ka left NULL 0 deta. 2 leaf nahi hai, phir bhi jawab galat.
->
-> </details>
->
-> </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> DFS `1 + min(leftD, rightD)` (NULL ko depth 0) · `depth++` for ke andar
->
-> Leaf mila to `return curr->val` (leaf ki VALUE) lautayi, depth nahi (`return depth + 1`). Test bhi galat expected se "pass" dikh raha tha (26-Jul).
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **DEPTH KA JAAL (Minimum Depth, LC-111):** DFS se `1 + min(left, right)` kiya to? Aur BFS me `depth++` for ke ANDAR likha to?
-> ```
-> depth++ andar     1, 2, 3, 4, null, null, 5       4 aaya   (sahi 3)
->                   depth har node pe badh gaya
->
-> DFS               2 -> 3 -> 4  (sab right me)     1 aaya   (sahi 3)
-> ```
->
-> **Raasta:** DFS wale me 2 pe ungli rakh. 2 ka left NULL hai, usne 0 diya.
->
-> - Kya 2 leaf hai?
-> - min me kaun jeeta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi, uske right me 3 hai.
-> - NULL ka 0 jeet gaya: 1 + min(0, 1) = 1.
-> - Isliye BFS: pehla asli leaf (dono bachche NULL) hi jawab.
 >
 > </details>
 >
@@ -3186,29 +2821,6 @@ Kyun:   wahi tree: 1, 2, 3, 4, 5, 6. Chhatha = 6 (sabse bada).
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **INDEX KA JAAL (Kth Smallest, LC-230):** `ans[k]` likha to?
->
-> test case: `5, 3, 6, 2, 4, null, null, 1`,  k = 3   (sahi 3)
-> ```
-> ans   = [1, 2, 3, 4, 5, 6]
-> ans[k] = ans[3] = 4   (GALAT)
-> ```
->
-> - k kahan se gina jaata hai, aur index kahan se?
-> - `ans[k - 1]` kitna aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - k 1 se, index 0 se.
-> - ans[2] = 3, sahi.
->
-> </details>
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -3315,7 +2927,7 @@ upar KTH SMALLEST ka bhai.
 >     return true;
 >
 > -if (root->val <= mini && root->val >= maxi)     FISLA: 3 ki range (5, 6), 3 >= 6 nahi, 3 nikal jaata (11-Oct)
-> if (root->val <= mini || root->val >= maxi)      ek bhi tooti = galat:  3 <= 5
+> if (root->val <= mini || root->val >= maxi)      ek bhi tooti = galat:  3 <= 5.   Barabar bhi galat
 >     return false;
 >
 > bool left = solve(root->left, mini, root->val);              left jaate:   maxi = root
@@ -3360,54 +2972,6 @@ upar KTH SMALLEST ka bhai.
 > - **LEFT jao -> `maxi = root->val`, RIGHT jao -> `mini = root->val`.** `return left && right`.
 > - **barabar bhi galat:** `root->val <= mini || root->val >= maxi` ([2, 2, 2] -> false).
 > - **shuru `LLONG_MIN, LLONG_MAX`:** INT_MAX se shuru kiya to akela [2147483647] pe galat false.
->
-> </details>
->
-> </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> sirf turant child se compare · `< mini || > maxi` (barabar bhi galat) · `solve(root, INT_MIN, INT_MAX)` ([2147483647] pe)
->
-> Bahar-ki-window wali shart me `&&` / `||` me phisla (`[5,4,6,N,N,3,7]` pe: 3 right subtree me hai, par 5 se chhota -> false).
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
->
-> **RANGE KA JAAL (Validate BST, LC-98):** sirf turant wale bachche se milaya, upar ki range nahi dekhi, to?
->
-> **Raasta:** copy pe likh: `5, 4, 6, null, null, 3, 7` (sahi false). 6 ke saamne 3 theek lagta (3 < 6). Ab 5 se right, phir 6 se left chal.
->
-> - 3 ko kya range mili?
-> - 3 us range me hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> 5 se right gaye      mini = 5
-> 6 se left gaye       maxi = 6
-> 3 ki range           (5, 6)
-> ```
->
-> - Nahi, 3 bahar hai. Isliye upar ki range saath le jaao.
->
-> </details>
->
-> **`&&` KA JAAL (Validate BST, LC-98):** `||` ki jagah `&&` likha to?
->
-> test case wahi: 3 ki range (5, 6). Dono shart jaanch.
->
-> - `3 <= 5` sach hai?
-> - `3 >= 6` sach hai?
-> - `&&` likha to 3 pakda jaata?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Sach, ye tooti.
-> - Nahi.
-> - Nahi, 3 nikal jaata, galat true. Ek bhi tooti to galat, isliye `||`.
 >
 > </details>
 >
