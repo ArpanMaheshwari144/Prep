@@ -985,8 +985,7 @@ Kyun:    do alag group, dono boundary se jude:
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (Striver ke board ki do tasveer; copy pe likh, phir har STEP ke neeche wala cell chala; atka tabhi neeche CODE khol)
->
+> **▸ COPY + TEMPLATE**>
 > ```
 >   (1) boundary se connected NAHI             (2) boundary se connected
 >
@@ -1002,54 +1001,72 @@ Kyun:    do alag group, dono boundary se jude:
 > boundary pe O = ek taraf se bahar khula -> kabhi surrounded nahi. Usse connected O bhi nahi.
 >
 > n = row, m = col, dirs = 4 padosi, vis = n x m saare 0
+> ```
 >
-> pehli call: dfs(0, 1)                          tasveer 2 me STEP 1 ko pehla O yahin mila
+> **STEP 1: boundary ke O se dfs**
 >
+> ```
+> for j = 0 se m - 1
+>     (0, j)        !vis && 'O'  ->  dfs            first row
+>     (n - 1, j)    !vis && 'O'  ->  dfs            last row
 >
-> dfs(row, col) = is O se jude saare O pe vis
+> for i = 0 se n - 1
+>     (i, 0)        !vis && 'O'  ->  dfs            first col
+>     (i, m - 1)    !vis && 'O'  ->  dfs            last col
+> ```
 >
->     vis[row][col] = 1;
->         vis[0][1] = 1
+> **dfs: is O se jude saare O pe vis**
 >
->     dirs pe loop          ->  newRow = row + it[0],  newCol = col + it[1]
->     mat ke andar  &&  !vis[newRow][newCol]  &&  mat[newRow][newCol] == 'O'
->                           ->  dfs(newRow, newCol);
->         (0,1) ka upar     (-1,1) bahar         nahi jaana (andar PEHLE dekha, mat baad me)
->         (0,1) ka left     (0,0) X              nahi jaana
->         (0,1) ka right    (0,2) X              nahi jaana
->         (0,1) ka neeche   (1,1) O, vis nahi    dfs(1, 1)
->                                                aage (1,1) -> (2,1) -> (2,2)
->                                                     (2,1) -> (3,1)
+> ```
+> vis[row][col] = 1;
 >
+> for (auto &it : dirs)
+>     newRow = row + it[0];
+>     newCol = col + it[1];
 >
-> STEP 1: boundary, do loop
+>     if (mat ke andar && !vis && 'O')               andar PEHLE dekho, mat baad me
+>         dfs(newRow, newCol);
+> ```
 >
->     j = 0 se m - 1        first row (0, j)      last row (n - 1, j)
->     i = 0 se n - 1        first col (i, 0)      last col (i, m - 1)
+> **STEP 2: poora board, jo O bach gaya wo X**
 >
->     chaaron pe shart ek hi:    !vis  &&  'O'   ->  dfs
->         (0,1)             O, vis nahi          dfs: (1,1) (2,1) (2,2) (3,1) bhi vis
->         (4,2)             O, vis nahi          dfs: (4,3) bhi vis
->         (4,3)             O, par vis           dobara nahi
->         first col         koi O nahi           kuch nahi
->         last col          (4,3) pehle se vis   kuch nahi
->
->         tasveer 1         boundary pe O nahi   dfs ek baar bhi nahi chala
->
->
-> STEP 2: poora board
->
->     !vis  &&  'O'         ->  mat[i][j] = 'X';
->         tasveer 2         saaton O vis         koi X nahi, board same
->         tasveer 1         (2,1) (2,2)          bina vis ke O, chaaron X
->                           (3,1) (3,2)
->                                                !vis kyun: boundary tak raasta nahi = surrounded
->                                                vis HAI = boundary se juda, waisa hi chhodo
->
-> mat ke andar = newRow >= 0, newRow < n, newCol >= 0, newCol < m
+> ```
+> for i, for j
+>     if (!vis && 'O')                               boundary tak raasta nahi = surrounded
+>         mat[i][j] = 'X';
 > ```
 >
 > **Teeno jagah wahi shart: `!vis && 'O'`.** STEP 1 me us pe dfs, STEP 2 me us pe X.
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> ```
+> TASVEER 2
+>
+> STEP 1    (0,1)       O, vis nahi     dfs chala
+>
+>           dfs(0,1)    upar   (-1,1)   bahar
+>                       left   (0,0)    X
+>                       right  (0,2)    X
+>                       neeche (1,1)    O  ->  dfs(1,1)
+>
+>           aage        (1,1) -> (2,1) -> (2,2)
+>                                (2,1) -> (3,1)
+>
+>           (4,2)       O, vis nahi     dfs chala, (4,3) bhi vis
+>           (4,3)       O, par vis      dobara nahi
+>
+> STEP 2    saaton O vis                koi X nahi, board same
+>
+>
+> TASVEER 1
+>
+> STEP 1    boundary pe O nahi          dfs ek baar bhi nahi chala
+>
+> STEP 2    (2,1) (2,2) (3,1) (3,2)     vis nahi, chaaron X
+> ```
+>
+> </details>
 >
 > **Copy pe likh (tasveer 2):** upar ke board me sirf (0,1) ko X kar do.
 >
@@ -1072,9 +1089,7 @@ Kyun:    do alag group, dono boundary se jude:
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ BOUNDARY\ SE\ JUDA\ =\ KABHI\ SURROUNDED\ NAHI}}}$
 >
-> **Ye tune khud pakda (19-Dec, REDO_1 10/10):** "Boundary se shuru karo. Jo boundary se connected hai, wo kabhi surrounded ho hi nahi sakta, kyunki ek taraf se bahar khula hai. To boundary se DFS chala ke sabko visited kar do. Jo visited ho gaye, wo hamare nahi, wo convert hone ke nahi. Isliye aakhri for loop me `!vis` likha tha."
->
-> Ratta nahi, pattern hai: kuch "andar band" dhoondhna ho to andar se mat dhoondho, BOUNDARY se ulta chalo. Pacific Atlantic bhi yahi (neeche).
+> Kuch "andar band" dhoondhna ho to andar se mat dhoondho, BOUNDARY se ulta chalo. Pacific Atlantic bhi yahi (neeche).
 
 <details><summary><b>CODE</b> (poora)</summary>
 
