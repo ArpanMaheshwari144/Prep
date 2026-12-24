@@ -1776,7 +1776,23 @@ int maxScore(vector<int> &nums, int k) {
 
 </details>
 
-**Milte-julte (mann ho to):** LC-1658 Minimum Operations to Reduce X to Zero
+> [!TIP]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{LEFT\ YA\ RIGHT\ KINARE\ SE\ UTHAO:\ BEECH\ KI\ WINDOW\ DEKHO}}}$
+>
+> Arpan (24-Dec grill, laddoo ke dabbe, LC-1658): "same to same Cards wala, bas wahan k de rakha tha, yahan SUM de rakha hai."
+>
+> ```
+> dabbe :  3   2  [ 5   1   1 ]  4          kul 16,  kinaron se theek 9 chahiye
+>
+> beech me bacha  =  16 - 9  =  7
+> 7 do jagah bana :  [2 5] lambai 2,   [5 1 1] lambai 3
+> kam dabbe uthane hain, to beech ki SABSE BADI window :  6 - 3  =  3 dabbe
+> ```
+>
+> - **Cards:** k diya (kitne uthane), beech ki window ka size pakka, SUM sabse chhota.
+> - **Laddoo:** sum diya, beech ka sum pakka, WINDOW sabse badi.
+
+**Milte-julte (mann ho to):** LC-1658 Minimum Operations to Reduce X to Zero (yahi laddoo wala)
 
 
 
