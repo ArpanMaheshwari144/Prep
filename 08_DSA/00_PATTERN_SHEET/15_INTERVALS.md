@@ -221,6 +221,7 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
 > jodne wali line   ki jagah  return false          takraav mila, bas khatam
 > >=                ki jagah  >                     chhoona takraav nahi
 > sort se pehle     khaali list ho to return true   warna intervals[0] crash
+> return ans        ki jagah  return true           poora ghoom liya, takraav nahi mila
 > ```
 
 **Milte-julte (mann ho to):** LC-986 Interval List Intersections · LC-1288 Remove Covered Intervals

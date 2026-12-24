@@ -912,6 +912,8 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal SUBTREE OF ANOTHER TREE (LC-572) me. Yahi function copy kar, bas use har root pe chalao:
 > ```
+> if (subRoot == NULL) return true;
+> if (root == NULL) return false;                     root khatam, warna root->left pe crash
 > if (isIdentical(root, subRoot)) return true;
 > return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);       sirf ROOT neeche jaata
 > ```

@@ -1410,7 +1410,7 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: SAARE 2 pehle hi queue me (ek saath sadna shuru), aur `sz` wala loop = ek minute.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
 >
-> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ ROTTING ORANGES (LC-994)
 
