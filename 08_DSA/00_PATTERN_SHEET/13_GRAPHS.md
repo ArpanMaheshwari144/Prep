@@ -2289,8 +2289,7 @@ Kyun:   source 1 hai, to node 1 tak 0. Node 0 tak sirf ek edge, weight 7.
 > pq = MIN-heap {dist, node}
 > vector<int> dist(n, 1e9);
 > dist[src] = 0;
-> -pq.push({src, 0});   FISLA: {node, dist} daala, heap chhota node nikaalta raha. Jawab sahi, par bahut dheema
-> pq.push({0, src});
+> pq.push({0, src});                         dist PEHLE, taaki heap sabse sasta nikaale
 >
 > while (!pq.empty())
 >     wt, node = pq.top();  pq.pop();        {0, 0} nikla
