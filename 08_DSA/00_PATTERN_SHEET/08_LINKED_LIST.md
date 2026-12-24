@@ -500,6 +500,13 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal LINKED LIST CYCLE (LC-141) me. Yahi code copy kar, bas:
+> ```
+> while ke andar, kadam ke BAAD     if (slow == fast) return true;
+> return slow     ki jagah          return false;
+> ```
+
 **Milte-julte (mann ho to):** LC-2095 Delete the Middle Node of a Linked List
 
 
@@ -643,6 +650,13 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal LINKED LIST CYCLE II (LC-142) me. Yahi code copy kar, bas:
+> ```
+> return true     ki jagah     cycle = true;  break;
+> while ke baad                cycle nahi to NULL.  slow = head, phir dono EK-EK kadam, jahan mile wahi jawab
+> ```
 
 **Milte-julte (mann ho to):** LC-202 Happy Number (number me chakkar, wahi slow / fast)
 
@@ -801,6 +815,15 @@ ListNode *detectCycle(ListNode *head) {
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal FIND THE DUPLICATE NUMBER (LC-287) me. Yahi code copy kar, node ki jagah INDEX, bas:
+> ```
+> slow->next           ki jagah     nums[slow]
+> fast->next->next     ki jagah     nums[nums[fast]]
+> while se PEHLE                    dono ko ek kadam chala do, warna dono 0 pe barabar
+> slow = head          ki jagah     slow = 0          (cycle flag nahi, chakkar pakka hai)
+> ```
+
 **Milte-julte (mann ho to):** LC-160 Intersection of Two Linked Lists
 
 
@@ -943,6 +966,13 @@ int findDuplicate(vector<int> &nums) {
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal PALINDROME LINKED LIST (LC-234) me ye nahi, MIDDLE + REVERSE dono copy kar, bas:
+> ```
+> mid = middleNode(head)     rev = reverseList(mid)
+> phir head aur rev saath chalao, val alag mila to false
+> ```
 
 **Milte-julte (mann ho to):** LC-442 Find All Duplicates in an Array (yahan tareeka alag: index pe nishaan)
 
@@ -2502,6 +2532,14 @@ Node *reverseList(Node *head) {
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal REVERSE NODES IN K-GROUP (LC-25) me. Yahi code copy kar, bas:
+> ```
+> pehle GINO          k node hain? nahi to return head, waise hi
+> while (curr)        ki jagah     while (curr && count < k)
+> while ke baad       head->next = reverseKGroup(nextt, k)      head ab is tukde ka AAKHRI node
+> ```
 
 **Milte-julte (mann ho to):** LC-92 Reverse Linked List II
 

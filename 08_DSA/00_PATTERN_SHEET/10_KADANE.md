@@ -658,6 +658,14 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal MAXIMUM ABSOLUTE SUM (LC-1749) me. Yahi code copy kar, bas:
+> ```
+> *                         ki jagah     +
+> mini, maxi, ans shuru     ki jagah     teeno 0
+> ans me maxi               ki jagah     max(abs(mini), abs(maxi))
+> ```
+
 **Milte-julte (mann ho to):** LC-1567 Maximum Length of Subarray With Positive Product
 
 

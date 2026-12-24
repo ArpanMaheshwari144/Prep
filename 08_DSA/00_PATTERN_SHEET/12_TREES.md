@@ -295,6 +295,12 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Neeche wale KTH SMALLEST IN A BST (LC-230) me. INORDER copy kar, bas:
+> ```
+> BST ka inorder = SORTED,  to     return ans[k - 1];
+> ```
+
 **Milte-julte (mann ho to):** LC-589 N-ary Tree Preorder Traversal · LC-590 N-ary Tree Postorder Traversal
 
 
@@ -464,6 +470,12 @@ int maxDepth(TreeNode *root) {
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Neeche wale DIAMETER (LC-543) me. Yahi code copy kar, bas return se pehle EK line:
+> ```
+> maxDia = max(maxDia, left + right);          maxDia & se jaata, return ab bhi height
+> ```
 
 **Milte-julte (mann ho to):** LC-559 Maximum Depth of N-ary Tree
 
@@ -869,6 +881,13 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal SUBTREE OF ANOTHER TREE (LC-572) me. Yahi function copy kar, bas use har root pe chalao:
+> ```
+> if (isIdentical(root, subRoot)) return true;
+> return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);       sirf ROOT neeche jaata
+> ```
+
 **Milte-julte (mann ho to):** LC-572 Subtree of Another Tree
 
 
@@ -1028,6 +1047,13 @@ bool isSubtree(TreeNode *root, TreeNode *subRoot) {
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal SYMMETRIC TREE (LC-101) me ye nahi, SAME TREE ka code copy kar, bas:
+> ```
+> pehli call         isSameTree(root->left, root->right)
+> aakhri line        TEDHI:  (p->left, q->right)  &&  (p->right, q->left)
+> ```
 
 **Milte-julte (mann ho to):** LC-1367 Linked List in Binary Tree
 
@@ -1534,6 +1560,15 @@ int diameterOfBinaryTree(TreeNode *root) {
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal MAXIMUM PATH SUM (LC-124) me. Yahi code copy kar, height ki jagah SUM, bas:
+> ```
+> maxDia = 0          ki jagah     maxSum = INT_MIN
+> left, right         ki jagah     max(0, ...)                    minus wali daal lo hi mat
+> left + right        ki jagah     root->val + left + right
+> return 1 + max      ki jagah     root->val + max(left, right)
+> ```
+
 **Milte-julte (mann ho to):** LC-687 Longest Univalue Path
 
 
@@ -1728,6 +1763,14 @@ int maxPathSum(TreeNode *root) {
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal BALANCED BINARY TREE (LC-110) me ye nahi, MAX DEPTH ka code copy kar, bas `-1` = "toota hua":
+> ```
+> left ya right -1 aaya           return -1;
+> abs(left - right) > 1           return -1;
+> jawab                           maxDepth(root) != -1
+> ```
 
 **Milte-julte (mann ho to):** LC-2246 Longest Path With Different Adjacent Characters
 
@@ -2983,6 +3026,12 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal RIGHT SIDE VIEW (LC-199) me. Yahi code copy kar, temp hata do, bas:
+> ```
+> q.pop() ke baad     if (i == sz - 1) ans.push_back(curr->val);      level ka AAKHRI
+> ```
+
 **Milte-julte (mann ho to):** LC-107 Binary Tree Level Order Traversal II · LC-637 Average of Levels in Binary Tree
 
 
@@ -3152,6 +3201,13 @@ vector<int> rightSideView(TreeNode *root) { // right se har level ka SIRF right-
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal ZIGZAG (LC-103) me ye nahi, LEVEL ORDER ka code copy kar (temp ke saath), bas:
+> ```
+> ans me daalne se pehle     if (levelCounter % 2 != 0) reverse(begin(temp), end(temp));
+> uske baad                  levelCounter++;
+> ```
 
 **Milte-julte (mann ho to):** LC-515 Find Largest Value in Each Tree Row · LC-513 Find Bottom Left Tree Value
 
@@ -3327,6 +3383,13 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal MINIMUM DEPTH (LC-111) me ye nahi, LEVEL ORDER ka code copy kar, temp hata do, bas:
+> ```
+> q.pop() ke baad     if (!curr->left && !curr->right) return depth + 1;      pehla LEAF
+> for ke BAHAR        depth++;
+> ```
 
 **Milte-julte (mann ho to):** LC-2415 Reverse Odd Levels of Binary Tree
 

@@ -282,6 +282,13 @@ vector<int> sortArray(vector<int> &nums)
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal COUNT INVERSIONS me. Yahi code copy kar, bas:
+> ```
+> merge ke else me     invCount += n1 - i;                  L me jitne bache, sab R[j] se bade
+> return               void ki jagah long long              left + right + merge ka jod
+> ```
+
 Milte-julte (mann ho to): LC-88 Merge Sorted Array (jodne wala hissa wahi)
 
 <br>
@@ -544,6 +551,13 @@ int cyclicSort(vector<int> &arr)
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal SHIFT PHIR SWAP (PayPal OA) me. Yahi function copy kar, bas:
+> ```
+> function me     vector<int> arr, & nahi                        copy pe sort, asli array bacha rahe
+> bahar loop      mini = min(mini, shift + cyclicSort(arr))      har shift pe, phir ek shift aage
+> ```
 
 Milte-julte (mann ho to): LC-41 First Missing Positive (isi kursi wali trick pe)
 

@@ -268,6 +268,12 @@ int search(vector<int> &nums, int target) {
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal SEARCH INSERT POSITION (LC-35) me. Yahi code copy kar, bas:
+> ```
+> return -1     ki jagah     return low;          na mila to low wahin khada jahan target baithega
+> ```
+
 **Milte-julte (mann ho to):** LC-374 Guess Number Higher or Lower · LC-278 First Bad Version
 
 
@@ -383,6 +389,14 @@ int searchInsert(vector<int> &nums, int target) {   // [1,3,5,6], 2 -> 1 (1 aur 
 ```
 
 </details>
+
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal FIRST AND LAST POSITION (LC-34) me. BINARY SEARCH do baar copy kar, bas mila to ruko mat:
+> ```
+> pehla loop        ans[0] = mid;  high = mid - 1;       aur LEFT dekho
+> doosra loop       ans[1] = mid;  low = mid + 1;        aur RIGHT dekho
+> dono ke beech     low, high RESET
+> ```
 
 **Milte-julte (mann ho to):** LC-744 Find Smallest Letter Greater Than Target
 

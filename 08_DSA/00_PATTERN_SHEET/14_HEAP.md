@@ -822,6 +822,14 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 
 </details>
 
+> [!NOTE]
+> **YE TEMPLATE AUR KAHAN?** Agle sawaal SORT NEARLY-SORTED me ye nahi, KTH LARGEST ka code copy kar, bas:
+> ```
+> pq.size() > k        ki jagah     pq.size() > k + 1
+> sirf pq.pop()        ki jagah     ans me daalo, phir pop
+> ant me                            jo heap me bacha, wo bhi ek-ek karke ans me
+> ```
+
 **Milte-julte (mann ho to):** LC-21 Merge Two Sorted Lists · LC-378 Kth Smallest Element in a Sorted Matrix
 
 
