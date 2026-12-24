@@ -985,7 +985,8 @@ Kyun:    do alag group, dono boundary se jude:
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE**>
+> **▸ COPY + TEMPLATE**
+>
 > ```
 >   (1) boundary se connected NAHI             (2) boundary se connected
 >

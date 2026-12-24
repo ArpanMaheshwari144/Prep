@@ -128,7 +128,8 @@ Kyun:   ghat-ta hua array: har number ke aage sab chhote, kisi ka bada nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE**>
+> **▸ COPY + TEMPLATE**
+>
 > ```
 > index :   0    1    2    3    4
 > nums  :   4    5    2   10    8         (har number ke RIGHT me pehla bada)
@@ -1297,7 +1298,8 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > [!WARNING]
 > Video: codestorywithMIK, LC-907
 >
-> **▸ COPY + TEMPLATE**>
+> **▸ COPY + TEMPLATE**
+>
 > ```
 > index :  0  1  2  3  4  5  6  7  8
 > arr   :  0  3  4  5  2  3  4  1  4
@@ -2668,7 +2670,8 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE**>
+> **▸ COPY + TEMPLATE**
+>
 > ```diff
 > asteroids :   3   5   -6   2   -1   4          jawab  -6 2 4
 >               +  = right ja raha       -  = left aa raha
