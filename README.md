@@ -15,7 +15,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
   - **COPY + TEMPLATE** — left me code, right me wahi line ek chhote example pe chali hui; laal line = jahan sach me fisla tha
   - **CODE** — poora, apna likha hua, band dabbe me (click pe khulta). Revision me sirf template dekho
   - ek sawaal samjho to uska bhai "upar wala copy kar, bas ye badla" se nikal aata hai
-- **Shuru yahan:** [01 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/01_SHURU.md) (PEHLE YE, "n kitna?" se shuru · CODE PHATA / TEST LAAL? kram se dekh · DECISION · OA KA SAWAAL KHOLNA · SHART KA SHABD -> pattern · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
+- **Shuru yahan:** [01 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/01_SHURU.md) (PEHLE YE, "n kitna?" se shuru · CODE PHATA / TEST LAAL? kram se dekh · DECISION · OA KA SAWAAL KHOLNA (kahani ke shabd -> pattern) · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
 - **Pattern nahi baja / galat baja:** [02 BRUTE](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/02_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna)
 - **Chhoti tricks:** [03 TRICKS](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/03_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list)
 - **OA ke din:** [04 OA syntax](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java)
