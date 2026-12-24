@@ -79,7 +79,9 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 > - 11-Sep grill: "har element do baar, ek akela" pe slow / fast (Floyd) bola. Wo Find Duplicate ka hai (values 1..n, ek dohraya). Yahan jodi kat jaati hai = XOR. 12-Oct ulta bhi hua: find-duplicate jaise sawaal pe XOR bola, [3,3,3,3,3] pe toota.
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Single Number aur Find Duplicate dono taraf mix hue.**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ EK\ AKELA\ =\ XOR,\ EK\ DOHRAYA\ =\ SLOW\ FAST}}}$
+>
+> **Single Number aur Find Duplicate dono taraf mix hue.**
 >
 > 1. Har number jodi me hai aur ek akela? Ya values 1..n hain aur ek dohraya hai?
 > 2. Jodi kaatne wala operator kaunsa hai, aur slow / fast kab lagta hai?
@@ -253,7 +255,9 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 ```
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Ye TRICK wala sawaal hai.**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ I\ BY\ 2\ KE\ PAAS\ JAO,\ ODD\ PE\ {+}1}}}$
+>
+> **Ye TRICK wala sawaal hai.**
 >
 > Interview me ise khud banane nahi baithna, ye trick yaad honi chahiye:
 > **i by 2 ke paas jao: even to same, odd to plus one.**

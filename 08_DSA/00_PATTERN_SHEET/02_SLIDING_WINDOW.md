@@ -29,7 +29,9 @@
 ### IF ya WHILE?
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **IF vs WHILE (ye confusion CLEAR kar) -> SAWAAL: "window ka SIZE fix hai, ya condition pe depend?"**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ SIZE\ FIX\ =\ IF,\ SIZE\ SHART\ PE\ =\ WHILE}}}$
+>
+> **IF vs WHILE (ye confusion CLEAR kar) -> SAWAAL: "window ka SIZE fix hai, ya condition pe depend?"**
 >
 > ```
 > IF     nums = [2,1,5], k = 2 :   [2 1] 5   ->   2 [1 5]                  ek andar, EK bahar. bas.
@@ -150,7 +152,9 @@ Kyun:   khaali string, koi substring hi nahi.
 ```
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Ye padh (LAMBA WALE parivaar ki chaabi).**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ ANS\ WHILE\ KE\ BAAD,\ BINA\ KISI\ IF\ KE}}}$
+>
+> **Ye padh (LAMBA WALE parivaar ki chaabi).**
 >
 > **KEY:** shrink ke BAAD window $\color{orange}{\textbf{HAMESHA valid}}$ -> ans UNCONDITIONAL (koi if(==k) nahi).
 >

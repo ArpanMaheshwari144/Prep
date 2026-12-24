@@ -79,7 +79,9 @@
 ### BFS ya DFS? (pehle ye dekho)
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **BFS ya DFS? Tasveer pehle** (14-Dec tune dono ulte bol diye the, isliye ye dabba):
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ LEHAR\ =\ BFS,\ EK\ GALLI\ =\ DFS}}}$
+>
+> **BFS ya DFS? Tasveer pehle** (14-Dec tune dono ulte bol diye the, isliye ye dabba):
 >
 > $\color{orange}{\textbf{BFS = LEHAR / makdi ka jaala.}}$ Paani me pathar: pehle paas wale, phir unke paas wale. Pehle chhota, phir bada hota jaata, kyunki queue me har baari agla level. Queue me daalo, nikalo.
 >
@@ -128,7 +130,9 @@
 ### DECISION-GUIDE (koi graph-Q se pehle):
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Q1 OUTER-LOOP chahiye? (SABSE bada -- yehi trick)**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ KITNE\ GROUP\ =\ HAR\ NODE\ PE\ BAHAR\ LOOP}}}$
+>
+> **Q1 OUTER-LOOP chahiye? (SABSE bada -- yehi trick)**
 >
 > kitne group / poora graph / disconnected -> HAAN · ek source -> target / ek hi component -> NAHI: sirf source se EK traversal (Path-Exists).
 >
@@ -1078,7 +1082,9 @@ Kyun:    do alag group, dono boundary se jude:
 > - **vis kyun:** "ye O bach gaya" ka nishaan. STEP 2 me jis O pe nishaan nahi, wahi surrounded.
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Ye tune khud pakda (19-Dec, REDO_1 10/10):** "Boundary se shuru karo. Jo boundary se connected hai, wo kabhi surrounded ho hi nahi sakta, kyunki ek taraf se bahar khula hai. To boundary se DFS chala ke sabko visited kar do. Jo visited ho gaye, wo hamare nahi, wo convert hone ke nahi. Isliye aakhri for loop me `!vis` likha tha."
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ BOUNDARY\ SE\ JUDA\ =\ KABHI\ SURROUNDED\ NAHI}}}$
+>
+> **Ye tune khud pakda (19-Dec, REDO_1 10/10):** "Boundary se shuru karo. Jo boundary se connected hai, wo kabhi surrounded ho hi nahi sakta, kyunki ek taraf se bahar khula hai. To boundary se DFS chala ke sabko visited kar do. Jo visited ho gaye, wo hamare nahi, wo convert hone ke nahi. Isliye aakhri for loop me `!vis` likha tha."
 >
 > Ratta nahi, pattern hai: kuch "andar band" dhoondhna ho to andar se mat dhoondho, BOUNDARY se ulta chalo. Pacific Atlantic bhi yahi (neeche).
 
@@ -1299,7 +1305,9 @@ upar SURROUNDED REGIONS ka bhai.
 > - **prevCellVal kyun:** jaana hai ya nahi, ye pichhle cell ki height se tay hota hai.
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Ye tune khud pakda (19-Dec, REDO_1 10/10): DFS ko prev me `heights[row][col]` kyun, `heights[newRow][newCol]` kyun nahi?**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ PREV\ =\ MERI\ HEIGHT,\ PADOSI\ KI\ NAHI}}}$
+>
+> **Ye tune khud pakda (19-Dec, REDO_1 10/10): DFS ko prev me `heights[row][col]` kyun, `heights[newRow][newCol]` kyun nahi?**
 >
 > Shuru me boundary pe khade, prev = `INT_MIN`, abhi koi pichhla hai hi nahi. Maan lo [1, 2, 3], 1 pe khade: 1 ki jaanch ho gayi, vis ho gaya. Ab padosi 2 ke liye "pichhla" kaun hai? Main, yaani 1. To padosi ko MERI height deni padegi, `heights[row][col]`. `heights[newRow][newCol]` bhejoge to padosi apne aap se tulna karega, pichhla chhoot jaayega (aur `newRow` abhi bahar bhi ho sakta, bound ki jaanch to DFS ke andar hoti hai).
 

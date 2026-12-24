@@ -1149,7 +1149,9 @@ Kyun:          1
 ```
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Yahan tu phisla tha (14-Dec).**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ LAKEER\ GINO,\ DABBE\ NAHI}}}$
+>
+> **Yahan tu phisla tha (14-Dec).**
 >
 > ```
 >       1

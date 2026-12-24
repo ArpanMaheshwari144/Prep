@@ -27,7 +27,9 @@
 <br>
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **DISHA (NEXT / PREV me loop kidhar se):**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ NEXT\ =\ LOOP\ 0\ SE,\ PREV\ =\ LOOP\ ULTA}}}$
+>
+> **DISHA (NEXT / PREV me loop kidhar se):**
 >
 > $\color{orange}{\textbf{NEXT}}$  (smaller / greater)  ->  $\color{orange}{\textbf{loop 0 se n-1}}$
 >

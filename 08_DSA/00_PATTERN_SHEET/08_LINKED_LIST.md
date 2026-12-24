@@ -63,7 +63,9 @@
 <br>
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **While me kya likhun? Ek sawaal: aakhri node ka bhi kaam hai, ya sirf uske NEXT ko dekhna?**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ CURR\ KO\ ROKNA\ KAHAN\ HAI?}}}$
+>
+> **While me kya likhun? Ek sawaal: aakhri node ka bhi kaam hai, ya sirf uske NEXT ko dekhna?**
 >
 > **★ PEHLE SOCHO:** $\color{orange}{\textbf{curr ko ROKNA KAHAN hai?}}$ (Arpan, k-group REDO_2)
 > - **Rokna hi nahi, bas ginna / har node chhoona** -> `while (curr != NULL)`, aage badhte jao. Yahan `curr->next` pe roka

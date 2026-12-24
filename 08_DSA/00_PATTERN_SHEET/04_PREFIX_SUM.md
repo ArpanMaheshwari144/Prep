@@ -800,7 +800,9 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 </details>
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ (24-Dec grill) "Sabse lamba tukda jisme jeet aur haar BARABAR" sun ke sliding window bola tha. Ye isi sawaal ka bhai hai.
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ BARABAR\ JEET\ HAAR\ =\ PREFIX\ {+}\ MAP}}}$
+>
+> (24-Dec grill) "Sabse lamba tukda jisme jeet aur haar BARABAR" sun ke sliding window bola tha. Ye isi sawaal ka bhai hai.
 >
 > ```
 > nateeja :  J   J   J   H   H   J   H          J = +1,  H = -1

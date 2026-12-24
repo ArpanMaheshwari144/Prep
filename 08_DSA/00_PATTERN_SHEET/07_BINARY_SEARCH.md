@@ -31,7 +31,9 @@
 <br>
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **high = mid ya high = mid - 1? (EK SAWAAL: "mid KHUD answer ho sakta abhi bhi?")**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ MID\ KHUD\ JAWAB\ HO\ SAKTA\ TO\ HIGH\ =\ MID}}}$
+>
+> **high = mid ya high = mid - 1? (EK SAWAAL: "mid KHUD answer ho sakta abhi bhi?")**
 >
 > $\color{orange}{\textbf{mid KHUD answer ho sakta}}$ -> `high = mid` · $\color{lime}{\textbf{mid pakka answer nahi}}$ -> `high = mid - 1`
 >
@@ -58,7 +60,9 @@
 <br>
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **LOOP KI SHART update se aati hai (motu bhai, 19-Dec, 658 REDO ke baad):**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ HIGH\ =\ MID\ HO\ TO\ WHILE\ ME\ BARABAR\ NAHI}}}$
+>
+> **LOOP KI SHART update se aati hai (motu bhai, 19-Dec, 658 REDO ke baad):**
 >
 > ```
 > high = mid - 1  aur  low = mid + 1    ->  while (low <= high)
@@ -1689,7 +1693,9 @@ Kyun:   k = 23:  30 -> 2, 11 -> 1, 23 -> 1, 4 -> 1, 20 -> 1.  kul 6, chal gaya.
 ```
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **BS KYUN LAGTA (koko se):** piles = [3,6,7,11], h = 8  ->  jawab 4
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ NAHI\ NAHI\ HAAN\ HAAN\ =\ PEHLA\ HAAN\ DHOONDHO}}}$
+>
+> **BS KYUN LAGTA (koko se):** piles = [3,6,7,11], h = 8  ->  jawab 4
 >
 > **BRUTE:** speed 1, 2, 3, ... 11 sab try karo, jo pehli chal jaaye wahi jawab.
 >
@@ -2065,7 +2071,9 @@ upar SHIP ka bhai.
 </details>
 
 > [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Is sawaal pe 4 baar alag-alag pattern pe gaya (Kadane, subset DP, SW, aur low = sabse chhota).**
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ SABSE\ BADA\ HISSA\ CHHOTA\ KARO\ =\ BS\ JAWAB\ PE}}}$
+>
+> **Is sawaal pe 4 baar alag-alag pattern pe gaya (Kadane, subset DP, SW, aur low = sabse chhota).**
 >
 > 1. Tukde LAGAATAAR hain ya kahin se bhi chun sakte ho?
 > 2. Maanga kya hai: sabse bada hissa CHHOTA karna? To jawab ki range kya hai, aur low kabhi sabse bade element se chhota ho sakta hai?
