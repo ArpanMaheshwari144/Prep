@@ -3,9 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye BIT hai. Yahan sab TRICK hai.
 >
-> **Aasaan shabdon me:** XOR: `a ^ a = 0` (jodi kat gayi), `a ^ 0 = a` (akela bacha). Counting bits: i by 2 ke paas jao.
-
-**Is file ke upar:** XOR ka niyam · milte-julte
+> **XOR:** `a ^ a = 0` (jodi kat gayi), `a ^ 0 = a` (akela bacha).
 
 <br>
 
@@ -13,25 +11,10 @@
 
 <br>
 
-> [!IMPORTANT]
-> **BROAD IDEA:** XOR: a^a=0 (pair cancel), a^0=a (single bacha). pairs khud gayab, extra memory nahi.
-
-<br>
-
----
-
-<br>
-
-**★ MILTE-JULTE** (sorted / 1..n / dohra): 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE D dekh, XOR lagane se PEHLE.
-
----
-
-#### ── AKELA SAWAAL (koi parivaar nahi): XOR-cancel (pair khud kat, akela / missing bacha = ans; Missing-Number bhi; Single-Number-II ALAG: wahan baaki 3 baar aate, XOR se nahi katte -> har bit ki ginti % 3) ──
+#### ── AKELA SAWAAL: SINGLE NUMBER ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: XOR. Jodi khud kat jaati, akela bachta.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ SINGLE NUMBER (LC-136)
 
@@ -69,27 +52,24 @@ Output: 5
 Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Isliye 5.
 ```
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> `XORR = nums[0]` aur loop `i = 0` se (nums[0] khud kat jaata)
->
-> - 11-Sep grill: "har element do baar, ek akela" pe slow / fast (Floyd) bola. Wo Find Duplicate ka hai (values 1..n, ek dohraya). Yahan jodi kat jaati hai = XOR. 12-Oct ulta bhi hua: find-duplicate jaise sawaal pe XOR bola, [3,3,3,3,3] pe toota.
-
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ EK\ AKELA\ =\ XOR,\ EK\ DOHRAYA\ =\ SLOW\ FAST}}}$
 >
-> **Single Number aur Find Duplicate dono taraf mix hue.**
+> ```
+> SAWAAL ME YE SHABD                    LAGAO                      JAISE
 >
-> 1. Har number jodi me hai aur ek akela? Ya values 1..n hain aur ek dohraya hai?
-> 2. Jodi kaatne wala operator kaunsa hai, aur slow / fast kab lagta hai?
+> har number 2 baar, ek akela           XOR                        Single Number
+> 1 se n me ek GAYAB                    XOR                        Missing Number
+> values 1..n, ek DOHRAYA               slow / fast                Find Duplicate (08 LINKED LIST)
+> har number 3 baar, ek akela           har bit ki ginti % 3       Single Number II
+> ```
 >
-> Jawab upar "TU YAHAN FISLA THA" wale dabbe me.
+> **Dono taraf mix hue the.** Dohraye wale pe XOR: [3,3,3,3,3] pe toot jaata.
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (`a ^ a = 0`, jodi kat jaati. `a ^ 0 = a`, akela bachta)
+> **▸ COPY + TEMPLATE**
 >
 > ```
 > nums = 2 2 1                       jawab 1
@@ -164,12 +144,10 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): COUNTING BITS, i ke 1 = i / 2 ke 1 (+1 agar odd) ──
+#### ── AKELA SAWAAL: COUNTING BITS ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: i / 2 ke PAAS jao. Uske jitne 1 the, even me wahi; odd me +1.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ COUNTING BITS (LC-338)
 
@@ -196,11 +174,6 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ I\ BY\ 2\ KE\ PAAS\ JAO,\ ODD\ PE\ {+}1}}}$
->
-> **Ye TRICK wala sawaal hai.**
->
-> Interview me ise khud banane nahi baithna, ye trick yaad honi chahiye:
-> **i by 2 ke paas jao: even to same, odd to plus one.**
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -241,9 +214,7 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 >  6 ko pakdo:   6 me do bit 1.    6 by 2 = 3,   3 ke paas jao  ->  3 me bhi do.    same
 > ```
 >
-> Half kyun? MIK ne wajah nahi batayi. Bola ye seedha observation hai (mathematical nature), aur board ke har number pe chala ke dikhaya: koi bhi number lo, sahi baithta hai.
->
-> Tasveer: 2 se bhaag = binary ka AAKHRI bit kat gaya
+> Half kyun? 2 se bhaag = binary ka AAKHRI bit kat gaya
 >
 > ```
 > 6 = 1 1 0      6 / 2 = 3 = 1 1      kata hua bit 0   ->   3 me 2 the, 6 me bhi 2

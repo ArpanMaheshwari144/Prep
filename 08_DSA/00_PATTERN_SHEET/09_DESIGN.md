@@ -3,9 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye DESIGN hai.
 >
-> **BROAD IDEA:** data-structure ko khud banao (built-in ke bina) -> array + pointers/nodes se.
->
-> **Aasaan shabdon me:** HashMap = dabbon ki line, har dabbe me chain. LRU = map (kahan) + doubly linked list (order).
+> HashMap = dabbon ki line, har dabbe me chain. LRU = map (kahan) + doubly linked list (order).
 >
 > Yahan template nahi, seedha CODE khula hai. Laal line = jahan tu fisla tha.
 
@@ -40,8 +38,6 @@
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Design HashMap (LC-706) -> Design HashSet (LC-705).**
 >
 > Dabbon (buckets) ki line, har dabbe me ek CHAIN (linked list). HashSet = wahi HashMap, bas VALUE nahi.
->
-> **Pehle sawaal padh.** Code sawaal ke neeche khula hai.
 
 ### ▸ DESIGN HASHMAP (LC-706)
 
@@ -152,14 +148,12 @@ public:
         }
         else {                              // same index (collision) -> chain me jodo
             Entry *curr = buckets[index];
-            // curr != NULL (curr->next != NULL nahi): AAKHRI node pe bhi khade hoke uski key dekhni hai;
-            // wahan else ke if me curr->next == NULL dikhega -> usi ke next me naya node jod denge
-            while (curr != NULL) {
+            while (curr != NULL) {          // curr->next != NULL nahi: AAKHRI node ki key bhi dekhni hai
                 if (curr->key == key) {
                     curr->value = val;      // key MILI -> value update
 -                   (return likha hi nahi tha)   FISLA: loop chalta raha, wahi key peeche dobara jud gayi
-                    return;                 // ★ TURANT return: warna END pe DUPLICATE node + count++
-                }                           // (chain ke ANDAR update pe phat-ta; test-pass != code-sahi)
+                    return;
+                }
                 else {
                     if (curr->next == nullptr) {   // next null = chain ka END: yahin jodo
                         curr->next = node;  //   (agle round naya node match hoke return)
@@ -195,7 +189,7 @@ public:
                 count--;
             }
 -           prev = prev->next;   FISLA: prev shuru me NULL hai, NULL ka next = crash
-            prev = curr;                    // prev = prev->next NAHI: prev NULL -> crash
+            prev = curr;
             curr = curr->next;
         }
     }
@@ -251,9 +245,7 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 
 </details>
 
-Naya node chain ke HEAD pe bhi jod sakte: `node->next = buckets[index]; buckets[index] = node;`. Upar ka code end pe jodta hai, dono chalte.
-
-**Milte-julte (mann ho to):** LC-706 Design HashMap
+**Milte-julte (mann ho to):** LC-705 Design HashSet (agla hi)
 
 
 
@@ -365,9 +357,9 @@ public:
         else {
             Entry *curr = buckets[index];
             while (curr != nullptr) {
--               (ye if likha hi nahi tha)   FISLA: key pehle se thi, phir bhi dobara jud jaati (25-Oct REDO_1)
+-               (ye if likha hi nahi tha)   FISLA: key pehle se thi, phir bhi dobara jud jaati
                 if (curr->key == key)
-                    return;                 // ★ mili -> kuch nahi (duplicate skip)
+                    return;
                 else {
                     if (curr->next == nullptr) {
                         curr->next = node;  // na-mili -> chain END me append + sz++ (HashMap jaisa)
@@ -404,7 +396,7 @@ public:
                 return;
             }
 -           prev = prev->next;   FISLA: prev NULL hai, crash. HashMap wala hi
-            prev = curr;                    // ★ prev = prev->next NAHI: NULL->next CRASH
+            prev = curr;
             curr = curr->next;
         }
         return;
@@ -416,7 +408,7 @@ public:
 };
 ```
 
-**Milte-julte (mann ho to):** LC-705 Design HashSet
+**Milte-julte (mann ho to):** LC-706 Design HashMap (upar wala hi)
 
 
 
@@ -428,14 +420,12 @@ public:
 <br>
 
 
-#### ── AKELA SAWAAL (koi parivaar nahi): LRU (hashmap = KAHAN + doubly linked list = ORDER) ──
+#### ── AKELA SAWAAL: LRU CACHE ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: map (kahan) + doubly linked list (order).**
+> **Arpan bhai, iski trick: map (KAHAN) + doubly linked list (ORDER).**
 >
-> **Pehle sawaal padh.** Code sawaal ke neeche khula hai.
->
-> **Doubly kyun, singly kyun nahi:** sabse kam use hua = PEECHE wala, use mitana hai. Singly me peeche wale se pehle wala node chahiye, to har baari poora traverse karo, phir mitao. Doubly me seedha tail pakdo, `tail->prev` = peeche wala, khatam.
+> **Doubly kyun:** sabse purana = `tail->prev`, seedha mil gaya. Singly me usse pehle wala dhoondhne ko poori list ghoomni padti.
 
 ### ▸ LRU CACHE (LC-146)
 
@@ -539,7 +529,7 @@ public:
     LRUCache(int capacity) {
 -       int cap = capacity;   FISLA: naya local ban gaya, class wala cap khaali reh gaya
         cap = capacity;
-        head = new Node(-1, -1);            // TRAP: yahan "Node *head =" likha = shadowing (naya local)
+        head = new Node(-1, -1);            // "Node *head =" nahi, wahi cap wali galti
         tail = new Node(-1, -1);
         head->next = tail;
         tail->prev = head;
@@ -552,7 +542,7 @@ public:
 
     void addFront(Node *node) {
 -       head->next = node;   FISLA: nxt pakde bina seedha likha, aage wali poori list gum
-        Node *nxt = head->next;             // ★ nxt PEHLE pakdo: head->next overwrite se pehle (TRAP)
+        Node *nxt = head->next;
         head->next = node;
         node->prev = head;
 
@@ -562,7 +552,7 @@ public:
 
     int get(int key) {
 -       if (mp[key])   FISLA: key na ho to bhi khaali entry ban jaati
-        if (mp.count(key) > 0) {            // count se: mp[key] chup-chaap entry bana deta
+        if (mp.count(key) > 0) {
             Node *node = mp[key];
             removeNode(node);
             addFront(node);                 // access = recent -> front pe
@@ -576,16 +566,16 @@ public:
             Node *node = mp[key];
             node->val = value;
 -           (removeNode bhoola, sirf addFront kiya)   FISLA: 1 purani jagah bhi juda raha, wahi nikal gaya
-            removeNode(node);               // ★ DONO, get() jaisa. sirf addFront = node purani
-            addFront(node);                 //   jagah bhi juda -> wahi evict (put1 put2
-        }                                   //   put(1,10) put3 -> get(1) = -1, sahi 10)
+            removeNode(node);
+            addFront(node);
+        }
         else {
             if (mp.size() == cap) {         // ★ FULL: pehle evict, phir naya (check add se PEHLE)
                 Node *toBeRemoved = tail->prev;     // tail->prev = sabse purana (tail khud dummy)
                 removeNode(toBeRemoved);
 -               mp.erase(toBeRemoved->val);   FISLA: map KEY se dhoondhta hai, kuch hata hi nahi
-                mp.erase(toBeRemoved->key); // ★ KEY se (->val NAHI: wo key hi nahi,
-            }                               //   kuch nahi hatta; test me key != val, 1,100)
+                mp.erase(toBeRemoved->key);
+            }
             Node *newNode = new Node(key, value);
             addFront(newNode);
             mp[key] = newNode;
@@ -683,7 +673,7 @@ get(2)                200   (GALAT)
 **Milte-julte (mann ho to):** LC-460 LFU Cache
 
 > [!NOTE]
-> **Asli duniya me LRU: Redis ye map + list NAHI chalata** (14-Dec, LinkedIn post + redis.io docs se jaancha)
+> **Asli duniya me LRU: Redis ye map + list NAHI chalata** (redis.io docs)
 >
 > - Hamara LRU: har key pe 2 pointer + har GET pe list me aage khiskao. Crore keys pe ye mehenga.
 > - Redis: har key ke saath bas "aakhri baar kab chhui" ka time. Memory (`maxmemory`) bhar gayi to **5 random key utha, jo sabse der se idle, use nikaal** (`maxmemory-samples 5`, badhao to asli LRU ke paas). Redis 3.0 se achhe ummeedwaron ka ek pool bhi rakhta.

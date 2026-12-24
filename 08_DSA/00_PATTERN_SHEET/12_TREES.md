@@ -3,14 +3,9 @@
 > [!CAUTION]
 > ## Arpan bhai, ye TREES hai.
 >
-> **BROAD IDEA:** har tree-Q = RECURSION on TreeNode(val, left, right).
-> 3 cheez -> BASE (null pe return) · dono taraf RECURSE · COMBINE.
->
-> **Aasaan shabdon me:** har sawaal = recursion. BASE (null pe ruko), dono taraf NEECHE bhejo, upar COMBINE karo. Baaki sirf base aur combine badalte.
->
-> **Diameter me lakeer gino, dabbe nahi:** `2 - 1 - 3` = 2 (neeche hara RUK).
+> Har sawaal = recursion. BASE (null pe ruko), dono taraf NEECHE bhejo, upar COMBINE karo. Sirf base aur combine badalte.
 
-**Is file ke upar:** KAB · lakeer vs dabbe · recurse pehle ya baad · core 4 line · tasveer · faisle · debug
+**Is file ke upar:** KAB · core 4 line · kaunsa COMBINE (RUK) · debug
 
 <br>
 
@@ -22,26 +17,6 @@
 > **KAB:** TreeNode diya · depth / height / path / same / mirror · level-wise · BST
 >
 > **★ DHYAAN:** BST ka inorder = sorted
-
-<br>
-
----
-
-<br>
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **★** $\color{orange}{\textbf{LENGTH = LAKEEREIN (edges), DABBE (nodes) NAHI}}$**:** `1 - 2` ki length 1 (beech me ek lakeer). `2 - 1 - 3` = 2. Diameter / path ki ginti pe pehle socho: lakeer gin raha ya dabbe? (14-Dec, sheet jaanch me "2 1 3" ke dabbe gine the)
-
-<br>
-
----
-
-<br>
-
-### Recurse PEHLE ya baad?
-
-> [!IMPORTANT]
-> **ORDER:** kaam recursion-RESULT pe depend kare -> recurse-PEHLE (post-order); independent -> free.
 
 <br>
 
@@ -66,40 +41,24 @@
 
 <br>
 
-### TASVEER (FLOW -- calls NEECHE jaati, JAWAB upar BUBBLE hota):
-
-```
-         [A]
-        /   \
-      [B]   [C]
-      /  \
-    [D]  [E]
-
-    solve(A)
-      line2:  left  = solve(B) ──► neeche gaya
-                   solve(B):  left=solve(D), right=solve(E) ─► DONO ka COMBINE ═► B ka jawab ─► A ki 'left'
-      line3:  right = solve(C) ──► neeche gaya
-                   solve(C):  ... ─► COMBINE ═► C ka jawab ─► A ki 'right'
-      line4:  return COMBINE(left, right) ═════════════════► FINAL ANSWER
-```
-
-- har node SIRF apne 2 bachchon ka jawab leta -> apna banata -> upar deta. poora tree ek saath NAHI.
-- null pe BASE -> phir jawab neeche se upar chadhta -> root pe final.
-
-<br>
-
----
-
-<br>
-
-### Q1-Q4 FAISLE (kaunsa BASE / COMBINE / return)
-
-- **Q1** `root->left` (asli bachcha: recurse · LEAF check · swap) vs `left` (return value: COMBINE me)
-- **Q1b return type:** bool -> seedha call `||` / `&&` (variable nahi) · node -> LCA · int dobara chahiye -> variable
-- **Q2 COMBINE:** deep / bada -> **max** · dono side match -> **&&** · koi ek path -> **||** · node dhundo -> node return
-  - special condition kuch Q me: path-sum -> LEAF pe check · LCA -> `root == p || q`
-- **Q3** answer seedha bane -> **RETURN** · parent ko height chahiye -> **height RETURN + answer GLOBAL** (diameter)
-- **Q4** subtree se bane (height / sum) -> **UPAR return** · target path pe -> **value NEECHE carry** (path-sum)
+> [!TIP]
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ SAWAAL\ KYA\ MAANGTA?\ WAHI\ COMBINE}}}$
+>
+> ```
+> SAWAAL MAANGTA                 COMBINE                               KAHAN
+>
+> sabse gehra                    1 + max(left, right)                  Max Depth
+> dono taraf match               &&                                    Same Tree, Symmetric, Validate BST
+> koi EK raasta / jagah          ||                                    Path Sum, Subtree
+> node dhoondho                  dono se mila = main, ek se = wahi     LCA
+> jawab alag, upar kuch aur      & variable me jawab, return ek taraf  Diameter (height), Max Path Sum (jod)
+> "toota" ki khabar              return -1                             Balanced
+>
+> value NEECHE le jao            parameter me                          Path Sum (target), Validate BST (range)
+> level-level                    recursion nahi, QUEUE                 Level Order, Min Depth
+> ```
+>
+> `root->left` = asli bachcha (LEAF isi se jaancho). `left` = uska lautaya jawab.
 
 <br>
 
@@ -118,12 +77,10 @@
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): pre / in / post, bas print ki jagah badli ──
+#### ── AKELA SAWAAL: PRE / IN / POST ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai: teeno ek hi recursion, sirf VISIT ki jagah badli.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ 3 DFS TRAVERSALS (LC-144 / 94 / 145)
 
@@ -290,12 +247,10 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): MAX DEPTH, dono taraf ki height, 1 + bada ──
+#### ── AKELA SAWAAL: MAX DEPTH ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: left ki height, right ki height, apni = 1 + dono me bada.** Aage Diameter, Max Path Sum, Balanced isi code me EK line jod ke bante hain.
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ MAXIMUM DEPTH OF BINARY TREE (LC-104)
 
@@ -421,12 +376,10 @@ int maxDepth(TreeNode *root) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): INVERT TREE, har node pe left-right swap ──
+#### ── AKELA SAWAAL: INVERT TREE ──
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono taraf neeche jao, phir apne do bachche aapas me badlo (pointer swap).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ INVERT BINARY TREE (LC-226)
 
@@ -553,8 +506,6 @@ TreeNode *invertTree(TreeNode *root) {
 
 > [!CAUTION]
 > **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Same Tree (LC-100) -> Subtree of Another Tree (LC-572) -> Symmetric Tree (LC-101).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ SAME TREE (LC-100)
 
@@ -801,9 +752,10 @@ upar SAME TREE ka bhai.
 >
 > </details>
 >
-> <details><summary>Arpan ka nikala (11-Dec, pehli baar)</summary>
+> <details><summary>subRoot neeche kyun nahi jaata? (khol)</summary>
 >
-> Neeche wale recursion me sirf ROOT ka left / right jaata hai, subRoot ka nahi. Kyun? Agar subRoot ka bhi left / right kar diya to wo (4 ki jagah) 1 aur 2 pe chala jaayega, aur poora subRoot kabhi milega hi nahi. Main tree pe left / right chal sakte hain, subRoot pe nahi; subRoot ke left / right tabhi jab milaan shuru ho chuka ho (isIdentical ke andar). Same tree ka hi bhai hai, almost identical.
+> subRoot ka bhi left / right kiya to wo 4 ki jagah 1 aur 2 pe chala jaayega, poora subRoot kabhi milega hi nahi.
+> subRoot ke left / right tabhi, jab milaan shuru ho chuka ho (isIdentical ke andar).
 >
 > </details>
 
@@ -1004,8 +956,6 @@ bool isSymmetric(TreeNode *root) {
 
 > [!CAUTION]
 > **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Diameter of Binary Tree (LC-543) -> Binary Tree Maximum Path Sum (LC-124) -> Balanced Binary Tree (LC-110).** Teeno = upar MAX DEPTH ka code + ek line.
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ DIAMETER OF BINARY TREE (LC-543)
 
@@ -1052,19 +1002,11 @@ Kyun:          1
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ LAKEER\ GINO,\ DABBE\ NAHI}}}$
 >
-> **Yahan tu phisla tha (14-Dec).**
->
 > ```
 >       1
 >      / \
->     2   3          2 - 1 - 3  ka diameter?
+>     2   3          2 - 1 - 3  =  2 lakeer (3 nahi).   Isliye left + right, + 1 nahi
 > ```
->
-> Tune bola **3**. Tune DABBE gine (2, 1, 3).
-> Ye sawaal **LAKEEREIN** ginta hai: `2 - 1` ek, `1 - 3` do. Jawab **2**.
->
-> Isiliye code me `left + right` (1 + 1), `+ 1` nahi.
-> Ginti shuru karne se pehle khud se poochh: **"lakeer gin raha hoon ya dabbe?"**
 
 **JOD ↑**
 
@@ -1095,7 +1037,6 @@ upar MAX DEPTH se milta-julta (neeche se height upar laana).
 >     int left = height(root->left, maxDia);
 >     int right = height(root->right, maxDia);
 >
-> -   "2 - 1 - 3" ka diameter 3 bola tha           FISLA: dabbe gine. Lakeerein 2 hain, isliye + 1 nahi (14-Dec)
 >     maxDia = max(maxDia, left + right);          2 pe 2 + 2 = 4,   1 pe 3 + 0 = 3, max se 4 bacha
 >
 >     return 1 + max(left, right);                 upar ab bhi HEIGHT
@@ -1255,8 +1196,7 @@ upar DIAMETER ka bhai.
 >
 > int maxSum = INT_MIN;                            0 se nahi: akela [-3] ho to jawab -3
 >
-> -   max(0, ...) yaad nahi aaya, sheet dekhi      FISLA: [2, -1] pe 2 + (-1) = 1 aata, sahi 2 (17-Sep)
->     int left = max(0, maxDepth(root->left, maxSum));           minus wali daal = 0, lo hi mat
+>     int left = max(0, maxDepth(root->left, maxSum));           minus wali daal = 0:  [2, -1] pe 2, warna 1 aata
 >     int right = max(0, maxDepth(root->right, maxSum));
 >
 >     maxSum = max(maxSum, root->val + left + right);            20 pe:  20 + 15 + 7 = 42, dono taraf
@@ -1534,12 +1474,10 @@ bool isBalanced(TreeNode *root) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): BUILD TREE, preorder se root, inorder me pivot ──
+#### ── AKELA SAWAAL: BUILD TREE ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: preorder ka agla = root, inorder me uska index (map) = pivot, pivot ke left wale left subtree, right wale right.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: preorder ka agla = root, inorder me uska index = pivot (left aur right baant diya).**
 
 ### ▸ CONSTRUCT BINARY TREE FROM PREORDER AND INORDER TRAVERSAL (LC-105)
 
@@ -1593,9 +1531,8 @@ Kyun:   preorder ka pehla 1 = root. Inorder me 2, 1 se pehle hai, to 2 = 1 ka LE
 >
 > int pivot = mp[preorder[rootIndex]];             3 ka pivot 1
 > rootIndex++;
-> TreeNode *newNode = new TreeNode(inorder[pivot]);
+> TreeNode *newNode = new TreeNode(inorder[pivot]);        pivot root ban chuka, neeche dono range se BAHAR
 >
-> -pivot - 1 / pivot + 1 kahan, yaad nahi aaya     FISLA: pivot khud root ban chuka, dono range se BAHAR (4-Dec)
 > newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);       (0, 0) = 9,  LEFT pehle
 > newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);      (2, 4) = 15 20 7
 >
@@ -1793,12 +1730,10 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): search + BUBBLE-UP (jise dhundh rahe wo mila -> UPAR return; DONO taraf se mila = answer) ──
+#### ── AKELA SAWAAL: LOWEST COMMON ANCESTOR ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: mila to UPAR bhejo; dono taraf se mila = wahi jawab.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ LOWEST COMMON ANCESTOR OF A BINARY TREE (LC-236)
 
@@ -1940,12 +1875,10 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): carry-value DOWN + root-to-LEAF (target ghatao, LEAF pe check, combine = OR) ──
+#### ── AKELA SAWAAL: PATH SUM ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: target NEECHE le jao (ghata ke), LEAF pe check.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ PATH SUM (LC-112)
 
@@ -2082,8 +2015,6 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 
 > [!CAUTION]
 > **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Binary Tree Level Order Traversal (LC-102) -> Binary Tree Right Side View (LC-199) -> Binary Tree Zigzag Level Order Traversal (LC-103) -> Minimum Depth of Binary Tree (LC-111).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ BINARY TREE LEVEL ORDER TRAVERSAL (LC-102)
 
@@ -2712,12 +2643,10 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): KTH SMALLEST IN BST, inorder = sorted ──
+#### ── AKELA SAWAAL: KTH SMALLEST IN BST ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder (left, root, right) apne aap sorted aata hai, usme se k-va number (index k - 1).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder apne aap SORTED, index k - 1 uthao.**
 
 ### ▸ KTH SMALLEST ELEMENT IN A BST (LC-230)
 
@@ -2844,12 +2773,10 @@ int kthSmallest(TreeNode *root, int k) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): VALIDATE BST, min / max ki range neeche bhejo ──
+#### ── AKELA SAWAAL: VALIDATE BST ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har node ko ek range (mini, maxi) milti, left me jaate maxi = root, right me jaate mini = root.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har node ko range (mini, maxi) do. Left jaate maxi = root, right jaate mini = root.**
 
 ### ▸ VALIDATE BINARY SEARCH TREE (LC-98)
 
@@ -2898,8 +2825,8 @@ Kyun:   left me 2 aur right me 2, dono root 2 ke barabar. Barabar nahi chalega.
 <details open><summary>Jod dekh</summary>
 
 upar KTH SMALLEST ka bhai.
-- Kth Smallest me BST ka inorder sorted mila tha. Yahan ped BST hai ya nahi, ye kaise pakka karoge, sirf parent-bachche dekh ke kaafi?
-- copy pe [5,4,6,null,null,3,7] bana: inorder line likh, kya wo sorted hai? 3 kis node ke hisaab se galat baitha?
+- Kth Smallest me BST ka inorder sorted mila tha. Yahan ped BST hai ya nahi: sirf parent-bachche dekh ke kaafi?
+- copy pe [5,4,6,null,null,3,7] bana: 3 ki range kya honi chahiye thi (kis se bada, kis se chhota)? 3 usme baitha?
 
 </details>
 
@@ -2920,7 +2847,7 @@ upar KTH SMALLEST ka bhai.
 > if (root == NULL)
 >     return true;
 >
-> -if (root->val <= mini && root->val >= maxi)     FISLA: 3 ki range (5, 6), 3 >= 6 nahi, 3 nikal jaata (11-Oct)
+> -if (root->val <= mini && root->val >= maxi)     FISLA: 3 ki range (5, 6), 3 >= 6 nahi, 3 nikal jaata
 > if (root->val <= mini || root->val >= maxi)      ek bhi tooti = galat:  3 <= 5.   Barabar bhi galat
 >     return false;
 >

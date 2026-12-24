@@ -3,21 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye LINKED LIST hai. Yahan pattern kam, COPY zyada.
 >
-> **Copy aur pen saath le ke baith.** Copy pe dabbe aur teer nahi bana sakta, to aaj ye file mat khol, chhod de. Kal copy ke saath aana.
->
-> Teen-chaar chaal hain (fast / slow, reverse, dummy node), bas. Baaki sab copy pe teer kheench ke nikalta hai.
->
-> **BROAD IDEA:** pointer manipulation. 3 broad-trick: FAST/SLOW · REVERSE (3-pointer) · DUMMY node.
->
-> **Kis sawaal me kya:**
-> - **Reverse k-group:** pehle soch, `curr` ko rokna kahan hai.
-> - **Reorder list:** saare node stack me, `size / 2` baar top uthao.
-> - **Copy random pointer:** "random / deep copy" = MAP (purana dabba -> naya dabba).
-> - **Swap pairs:** first, second pakdo, phir reverse wala loop.
->
-> Bina copy ke ye sawaal sirf ratta hain. Copy pe chalaya to code apne aap aata hai.
-
-**Is file ke upar:** KAB · dummy node · while me kya likhun (curr ko rokna kahan)
+> Teen chaal hain, bas: **FAST / SLOW · REVERSE (3 pointer) · DUMMY node.** Baaki copy pe teer kheench ke nikalta hai.
 
 <br>
 
@@ -35,11 +21,9 @@
 <br>
 
 > [!WARNING]
-> **★ DHYAAN:** jodna / hatana -> DUMMY node (head bhi badal sakta)
+> **DUMMY NODE kab:** jodna / hatana jahan pehla node (head) bhi badal sakta. Merge Two, Add Two Numbers, Swap Pairs.
 >
 > ```
-> DUMMY NODE (jab head khud hat / badal sakta)
->
 > list: [6] -> [1] -> NULL        val 6 hatana hai
 >
 > BINA dummy:   head hi 6 hai -> pehle head ke liye alag if / while,
@@ -50,11 +34,9 @@
 >               curr->next = 6 ?  haan -> curr->next = curr->next->next
 >               [0] -> [1] -> NULL             head bhi usi ek loop me hat gaya
 >               jawab = dummy->next = [1]
->
-> KAB: hatana / jodna jahan pehla node bhi badal sakta
->      (tere code me: merge lists, add two numbers, swap pairs.
->       remove elements aur remove nth bhi dummy se hote, par tera code wahan bina dummy ka hai)
 > ```
+>
+> Remove Elements aur Remove Nth bhi dummy se ho jaate, par neeche ka code bina dummy ka hai.
 
 <br>
 
@@ -65,22 +47,12 @@
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ CURR\ KO\ ROKNA\ KAHAN\ HAI?}}}$
 >
-> **While me kya likhun? Ek sawaal: aakhri node ka bhi kaam hai, ya sirf uske NEXT ko dekhna?**
+> ```
+> A -> B -> NULL
 >
-> **★ PEHLE SOCHO:** $\color{orange}{\textbf{curr ko ROKNA KAHAN hai?}}$
-> - **Rokna hi nahi, bas ginna / har node chhoona** -> `while (curr != NULL)`, aage badhte jao. Yahan `curr->next` pe roka
->   to aakhri node (1->2->3->4->5 me 5) gina hi nahi jaayega. k-group me pehle k node ginte waqt yahi.
-> - **Bilkul AAKHRI node PE rukna hai** (tail pakad ke aage jodna) -> `while (curr->next != NULL)`, curr aakhri node pe khada milega.
-
-**Tasveer, `A -> B -> NULL`:**
-
-```
-while (curr != NULL)          curr = A (kaam)  ->  B (kaam)  ->  NULL, ruka      B ka kaam bhi hua
-while (curr->next != NULL)    curr = A (kaam)  ->  B, B->next NULL, ruka         curr B pe khada (tail), B ka kaam nahi
-```
-
-- `while (curr != NULL)`: har node ka apna kaam (get / remove / count / print) -> ZYADATAR yahi.
-- `while (curr->next != NULL)`: curr ka NEXT dekhna, ya aakhri node PE rukna (tail pakad ke aage jodna).
+> while (curr != NULL)          A, B, phir NULL pe ruka       har node ka kaam: ginna, hatana, print. ZYADATAR yahi
+> while (curr->next != NULL)    A, phir B PE ruka             aakhri node pe khade rehna: tail pakad ke jodna
+> ```
 
 <br>
 
@@ -88,9 +60,7 @@ while (curr->next != NULL)    curr = A (kaam)  ->  B, B->next NULL, ruka        
 
 <br>
 
-**★ YAHAN NAHI MILEGI:** merge K sorted lists -> PATTERN 14 (HEAP)
-node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
-(jodne ka engine — dummy + tail — wahi hai jo merge-TWO me hai)
+**★ YAHAN NAHI MILEGI:** Merge K Sorted Lists -> 14 HEAP
 
 
 
@@ -103,8 +73,6 @@ node/list dikhta hai, par asli kaam MIN-HEAP of current heads ka hai
 
 > [!CAUTION]
 > **Arpan bhai, neeche 5 sawaal EK HI PARIVAAR ke: Middle of the Linked List (LC-876) -> Linked List Cycle (LC-141) -> Linked List Cycle II (LC-142) -> Find the Duplicate Number (LC-287) -> Palindrome Linked List (LC-234).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ MIDDLE OF THE LINKED LIST (LC-876)
 
@@ -551,10 +519,11 @@ upar CYCLE II ka bhai, bas list nahi array.
 > ```diff
 > index:  0  1  2  3  4
 > nums :  1  3  4  2  2                            jawab 2
+> teer :  0 -> 1 -> 3 -> 2 -> 4 -> 2 ...           chakkar ka darwaza 2 = dohraya number
 >
 > int slow = 0, fast = 0;
 >
-> -slow = nums[slow] wali line chhod ke seedha while   FISLA: dono 0 pe, while chala hi nahi (13-Oct)
+> -slow = nums[slow] wali line chhod ke seedha while   FISLA: dono 0 pe, while chala hi nahi
 > slow = nums[slow], fast = nums[nums[fast]];      while se PEHLE ek kadam:  slow 1,  fast 3
 >
 > while (slow != fast)
@@ -607,10 +576,6 @@ upar CYCLE II ka bhai, bas list nahi array.
 > </details>
 
 <br>
-
-> [!IMPORTANT]
-> **TEER KA CHAKKAR:** values 1..n + n+1 slot -> koi value 2 baar point -> loop; cycle ki ENTRY = duplicate
-> [1,3,4,2,2]: 0->1->3->2->4->2->4... (loop 2, 4; entry 2 = dup)
 
 > [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: nums = [1, 3, 4, 2, 2]</b> (Find the Duplicate: slow, fast kis index pe khade)</summary>
@@ -875,12 +840,10 @@ bool isPalindrome(Node *head) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): REMOVE NTH FROM END, fast pehle n AAGE, phir dono ek-ek ──
+#### ── AKELA SAWAAL: REMOVE NTH FROM END ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: slow / fast jaisa dikhta, par fast do kadam NAHI chalta. Pehle fast ko n aage bhejo (FASLA bana), phir dono ek-ek kadam.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: fast ko pehle n AAGE bhejo, phir dono ek-ek kadam.** (Fast do kadam NAHI chalta.)
 
 ### ▸ REMOVE NTH NODE FROM END OF LIST (LC-19)
 
@@ -1062,12 +1025,10 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): REMOVE ELEMENTS, prev sirf no-match pe aage ──
+#### ── AKELA SAWAAL: REMOVE ELEMENTS ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: match pe prev->next = curr->next (prev wahin), no-match pe prev = curr; head hatna ho to alag if.** (prev = aakhri BACHA hua node, curr = jise abhi dekh raha.)
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: prev = aakhri BACHA hua node, sirf no-match pe aage badhta.** Head hatna ho to alag if.
 
 ### ▸ REMOVE LINKED LIST ELEMENTS (LC-203)
 
@@ -1201,12 +1162,10 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): MERGE TWO SORTED, nakli head + tail ──
+#### ── AKELA SAWAAL: MERGE TWO SORTED ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: nakli head (dummy) banao, tail us pe; dono me chhota tail ke peeche jodo; ant me dummy->next.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: nakli head (dummy) + tail; dono me chhota tail ke peeche jodo.**
 
 ### ▸ MERGE TWO SORTED LISTS (LC-21)
 
@@ -1367,12 +1326,10 @@ Node *mergeTwoLists(Node *a, Node *b) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): ADD TWO NUMBERS, carry ke saath jodo ──
+#### ── AKELA SAWAAL: ADD TWO NUMBERS ──
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono list ya carry bacha ho tab tak chalo; naya node = sum % 10, carry = sum / 10.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ ADD TWO NUMBERS (LC-2)
 
@@ -1480,7 +1437,7 @@ upar MERGE TWO ka bhai.
 >
 > </details>
 
-<details><summary>Jod ki tasveer (dry run ke baad khol)</summary>
+<details><summary>Jod ki tasveer (khol)</summary>
 
 ```
    2 -> 4 -> 3      (padho ulta = 342)
@@ -1530,12 +1487,10 @@ Node *addTwoNumbers(Node *a, Node *b) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): SWAP PAIRS, prev / first / second / temp ──
+#### ── AKELA SAWAAL: SWAP PAIRS ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: prev, first, second, temp (aage wala) pakdo; second -> first -> temp, aur prev -> second.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: chaar ungli. prev -> second -> first -> temp.**
 
 ### ▸ SWAP NODES IN PAIRS (LC-24)
 
@@ -1739,8 +1694,6 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
 
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Reverse Linked List (LC-206) -> Reverse Nodes in k-Group (LC-25).**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ REVERSE LINKED LIST (LC-206)
 
@@ -2011,7 +1964,7 @@ upar REVERSE ka bhai (aur SWAP PAIRS = k 2 wala).
 >
 > </details>
 
-<details><summary>VISUAL (k=2) (dry run ke baad khol)</summary>
+<details><summary>Tasveer, k = 2 (khol)</summary>
 
 k=2 liya taaki do group + bacha hua dikhe
 
@@ -2073,12 +2026,10 @@ Node *reverseKGroup(Node *head, int k) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): COPY RANDOM POINTER, HASHMAP-AS-GLUE (map<old*, new*> = purane node ko naye se jodne wala gond; LRU me bhi) ──
+#### ── AKELA SAWAAL: COPY RANDOM POINTER ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: pass 1 me har node ka naya bana ke mp[curr] me rakho, pass 2 me random = mp[curr->random].**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: MAP purana -> naya. Pass 1 me naye banao, pass 2 me random = mp[curr->random].**
 
 ### ▸ COPY LIST WITH RANDOM POINTER (LC-138)
 
@@ -2136,7 +2087,7 @@ Kyun:   copy karne ko koi node nahi.
 >
 > PASS 2                                           random AAGE bhi ho sakta (11 ka 1), isliye alag pass
 > curr = head;
-> -currRand ko shuru karna bhool gaya              FISLA: curr 7 pe laut aaya, currRand 7' pe rakha hi nahi (17-Dec REDO_2)
+> -currRand ko shuru karna bhool gaya              FISLA: curr 7 pe laut aaya, currRand 7' pe rakha hi nahi
 > Node *currRand = newHead;
 >
 > while (curr)
@@ -2188,7 +2139,7 @@ Kyun:   copy karne ko koi node nahi.
 >
 > </details>
 
-<details><summary>SAAR (dry run ke baad khol)</summary>
+<details><summary>Tasveer: dono pass, map ke saath (khol)</summary>
 
 ```
 VISUAL ( [x]=node · -> next · ~> random ):
@@ -2260,12 +2211,10 @@ Node *copyRandomList(Node *head) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): REORDER LIST, stack se peechhe wale beech me ghusao ──
+#### ── AKELA SAWAAL: REORDER LIST ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: saare node stack me, phir size / 2 baar top nikaal ke curr aur curr->next ke beech ghusao; ant me curr->next = NULL.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: saare node stack me, size / 2 baar top ko beech me ghusao; ant me curr->next = NULL.**
 
 ### ▸ REORDER LIST (LC-143)
 
@@ -2322,7 +2271,7 @@ upar PALINDROME ka bhai.
 >     topNode->next = temp;                        4 -> 2
 >     curr = temp;                                 2
 >
-> -ye aakhri line bhool gaya tha                   FISLA: round 2 ke baad 3 -> 3, list gol ghoomti rahi (30-Nov)
+> -ye aakhri line bhool gaya tha                   FISLA: round 2 ke baad 3 -> 3, list gol ghoomti rahi
 > curr->next = NULL;                               loop ke BAAD:  3 -> NULL
 > ```
 >
@@ -2367,7 +2316,7 @@ upar PALINDROME ka bhai.
 >
 > </details>
 
-<details><summary>DRY RUN (1 -> 2 -> 3 -> 4) (dry run ke baad khol)</summary>
+<details><summary>Dono chakkar poore, 3 -> 3 kaise bana (khol)</summary>
 
 ```
 SHURU

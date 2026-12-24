@@ -3,13 +3,7 @@
 > [!CAUTION]
 > ## Arpan bhai, ye KADANE hai.
 >
-> **BROAD IDEA:** ek value AAGE carry karo (min/sum), har step MAX update. single pass, O(1) space.
->
-> **Aasaan shabdon me:** ek value aage le chalo (sum / min), har kadam pe MAX update. Ek hi chakkar, extra jagah nahi.
->
-> MAX maanga to minus wala peeche chhodna hi padega, isliye `max(nums[i], ...)` ratna nahi padta.
-
-**Is file ke upar:** KAB · milte-julte
+> Ek value aage le chalo (sum / min), har kadam pe MAX update. Ek hi chakkar, extra jagah nahi.
 
 <br>
 
@@ -19,26 +13,18 @@
 
 > [!IMPORTANT]
 > **KAB:** subarray ka MAX sum / product · stock ka ek baar kharido-becho
-
-<br>
-
----
-
-<br>
-
-**★ MILTE-JULTE (max sum vs count sum == K):** 00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE C dekh.
+>
+> **Jod SABSE BADA = Kadane. Jod THEEK k = prefix + map.**
 
 <br>
 <br>
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): BUY / SELL, running min ──
+#### ── AKELA SAWAAL: BUY / SELL ──
 
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai, iski apni trick: ab tak ka sabse sasta din yaad rakho, aaj bechne ka munafa usi se.**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ BEST TIME TO BUY AND SELL STOCK (LC-121)
 
@@ -165,12 +151,12 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): MAX SUBARRAY, running sum (Kadane ki neev) ──
+#### ── AKELA SAWAAL: MAX SUBARRAY ──
 
 > [!CAUTION]
 > **Arpan bhai, ye bhi AKELA hai, iski apni trick: chalta jod rakho, pehle max me lo, jod minus hua to 0 se phir shuru.**
 >
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> Jod THEEK k maanga ho to ye nahi, prefix + map.
 
 ### ▸ MAXIMUM SUBARRAY (LC-53)
 
@@ -220,7 +206,6 @@ Kyun:   sab negative. Jitne zyada lo utna ghatega, to sabse bada akela number -1
 > ```diff
 > nums :  -2  1  -3  4  -1  2  1  -5  4            jawab 6   [4, -1, 2, 1]
 >
-> -"prefix + hashing" bola tha   FISLA: jod THEEK k = prefix + map, SABSE BADA jod = Kadane (29-Sep grill)
 > int maxSum = INT_MIN;                            0 nahi: [-1] ka jawab -1 hai
 > int sum = 0;
 >
@@ -303,8 +288,6 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
 
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Maximum Product Subarray (LC-152) -> Maximum Absolute Sum of Any Subarray (LC-1749).** Dil dono ka: MAX ke saath MIN bhi chalao, ek hi loop me.
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ MAXIMUM PRODUCT SUBARRAY (LC-152)
 
@@ -581,12 +564,10 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): CIRCULAR, total - minSum ──
+#### ── AKELA SAWAAL: CIRCULAR ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: ghoom ke jaane wala subarray = poora total - beech ka sabse bura (minSum).** Do Kadane alag-alag chalao, ek max, ek min; dono ki jod wali line ek jaisi, bas max / min badla.
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: ghoom ke jaane wala subarray = poora total - beech ka sabse bura (minSum).** Do Kadane alag-alag: ek max, ek min.
 
 ### ▸ MAXIMUM SUM CIRCULAR SUBARRAY (LC-918)
 
@@ -706,7 +687,7 @@ upar MAX SUBARRAY (Kadane) se milta-julta.
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>Gol array ki tasveer</b> (dry run ke baad khol)</summary>
+> <details><summary><b>Gol array ki tasveer</b> (khol)</summary>
 >
 > ```
 > 5  -3   5  | 5  -3   5     (gol: aakhri 5 ke baad phir pehla 5)
@@ -764,12 +745,10 @@ int maxSubarraySumCircular(vector<int> &nums) {
 <br>
 <br>
 
-#### ── AKELA SAWAAL (koi parivaar nahi): 2 NON-OVERLAPPING, bestLeft + bestRight ──
+#### ── AKELA SAWAAL: 2 NON-OVERLAPPING ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: left se "0..i me kahin bhi sabse bada", right se "i..n-1 me kahin bhi sabse bada", phir har i pe left[i] + right[i + 1].**
->
-> **Pehle sawaal padh.** Template sawaal ke neeche hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: har i pe deewar. Left ka best + right ka best = bestLeft[i] + bestRight[i + 1].**
 
 ### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)
 
@@ -890,7 +869,7 @@ upar MAX SUBARRAY ka bhai.
 >
 > </details>
 
-<details><summary>SAAR (dry run ke baad khol)</summary>
+<details><summary>Paancho STEP ka poora hisaab (khol)</summary>
 
 ```
 nums = [ 1 , 2 , -7 , 8 , 6 , -4 ]      jawab = 17
