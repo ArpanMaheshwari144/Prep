@@ -1534,7 +1534,15 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 
 </details>
 
-**Milte-julte (mann ho to):** LC-154 Find Minimum in Rotated Sorted Array II
+> [!NOTE]
+> **FIND MIN II (LC-154): number DOHRA sakte hain.** Upar wala FIND MIN copy kar, bas ye badla. Code: [19_find_min_rotated_II.cpp](../07_BINARY_SEARCH/19_find_min_rotated_II.cpp)
+> ```
+> nums[mid] == nums[high]   ->   high--         barabar: pata nahi kidhar, bas ek peeche
+>
+> 3 1 3 3 3       mid 2 (3), high 4 (3) barabar
+>     high--      high wala 3 gaya, mid pe 3 bacha hai, 1 bhi bacha
+>     low++       do baar me 1 hi phenk diya, galat (24-Dec, chala ke dekha)
+> ```
 
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ROTATED  ────────────</b></p>
