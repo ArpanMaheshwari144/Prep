@@ -2724,34 +2724,21 @@ upar DIJKSTRA ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi (wahi MIN-heap), dist[] ki jagah vis[] + sum. Har point = ek node (index uska naam)
+> **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi copy kar, bas `dist` ki jagah `vis` + `sum`
 >
 > ```
-> points = [[0,0],[2,2],[3,10],[5,2],[7,0]]
+> node :    0      1      2       3      4
+> point:  (0,0)  (2,2)  (3,10)  (5,2)  (7,0)          jawab 20
 >
->   y
->  10 |          2 (3,10)
->     |
->     |
->   2 |      1 (2,2)          3 (5,2)
->   0 |  0 (0,0)                       4 (7,0)
->     +------------------------------------------ x
+>               2
+>               | 9
+>        0 ---- 1 ---- 3 ---- 4
+>           4      3      4                           4 + 9 + 3 + 4 = 20
 >
-> edge ka weight = |x1 - x2| + |y1 - y2|   (sawaal ne diya)
->   0-1 = |2-0| + |2-0|  = 2 + 2 = 4
->   1-3 = |5-2| + |2-2|  = 3 + 0 = 3
->   1-2 = |3-2| + |10-2| = 1 + 8 = 9
->   3-4 = |7-5| + |0-2|  = 2 + 2 = 4
->   2-3 = |5-3| + |2-10| = 2 + 8 = 10
->   0-3 = |5-0| + |2-0|  = 5 + 2 = 7
->
-> jodne ke bahut tareeke, sab "connected", par keemat alag:
-> ek tareeka:     0-1, 1-2, 2-3, 3-4, 0-3  =  4 + 9 + 10 + 4 + 7 = 34   (sab jude, par mehenga)
-> doosra tareeka: 0-1, 1-3, 1-2, 3-4       =  4 + 3 + 9 + 4      = 20   (isse sasta nahi)
->
-> "sab connected + kul weight MINIMUM" = MST  ->  Prim
->
+> edge = |x1 - x2| + |y1 - y2|                        0-1:  2 + 2 = 4
 > ```
+>
+> **Har baar jude hue group se SABSE SASTA naya node jodo. Bas yahi Prim hai.**
 >
 > **STEP 1: adj khud banao** (sawaal ne edges nahi diye, sirf points)
 >
@@ -2811,19 +2798,11 @@ upar DIJKSTRA ka bhai.
 > ```
 >
 > </details>
->
-> - Prim alag algorithm nahi, Dijkstra hi hai: dist ki jagah sirf wt, relax nahi, vis + sum. Dijkstra me poora raasta maanga tha, isliye dist; yahan nahi maanga.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **heap kyun:** har baar jude hue points se sabse sasti jod chahiye, wahi top pe.
-
-<br>
-
-> [!IMPORTANT]
-> **PEHCHAAN / SAAR:** "return the minimum cost to make all points connected" = sab jude + kul weight minimum = MST (MIK: "sawaal padhte hi pakda").
->
-> **JUDA:** Dijkstra (upar, wahi heap + {wt, node}) · Cheapest Flights (upar, wahi parivaar) · source: codestorywithMIK Graph Concepts video 35 (youtube hsr7KolYDH0).
+> - **pehchaan:** "sab points jod do, kul kharcha minimum" = MST = Prim.
+> - **dist kyun nahi:** Dijkstra me poora raasta maanga tha, yahan sirf jodne ki keemat.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
