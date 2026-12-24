@@ -7,7 +7,7 @@
 >
 > **Subsets:** 2 nikla to us call ka i wapas 1, phir i++ -> [1,3].
 
-**Is file ke upar:** KAB · TEMPLATE + 2 roop · for-loop me "chhodo" kahan gaya
+**Is file ke upar:** KAB · TEMPLATE · loop kahan se + agli call me kya (RUK) · index aur i
 
 <br>
 
@@ -25,51 +25,29 @@
 <br>
 
 > [!IMPORTANT]
-> **BROAD IDEA:** saari possibilities explore -> solution EK-EK step build;
-> galat lage -> PEECHE aao (backtrack) -> agla raasta.
+> **TEMPLATE**
 >
-> **MAZE:** raasta pakdo -> dead-end -> WAPAS last-junction -> doosra try. har element pe CHOICE(s).
->
-> **DECISION TREE:** har node = choice-point; har leaf tak ka raasta = ek possible answer.
->
-> **TEMPLATE (3 step):** CHOOSE (path me daalo) -> EXPLORE (aage recurse)
-> -> UN-CHOOSE (pop / undo -> agli choice).
->
-> **2 FORMS = SAME cheez, alag likhawat (dono me core: CHOOSE -> EXPLORE -> UN-CHOOSE):**
 > ```
->    A) INCLUDE / EXCLUDE : 2 call (liya / nahi liya), record BASE (index == n) pe
->    B) FOR-LOOP (start)  : loop se har element pe branch, record HAR node pe, alag base nahi
->                           (index == n -> loop chalta hi nahi -> khud ruk jaata)
+> for (int i = index; ...; i++)
+>     temp.push_back(...);           CHOOSE
+>     solve(...);                    EXPLORE
+>     temp.pop_back();               UN-CHOOSE
 > ```
-
-<br>
-
----
-
-<br>
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **B) FOR-LOOP (start):** loop se har element pe branch, $\color{orange}{\textbf{record HAR node pe, alag base nahi}}$ (index == n -> loop chalta hi nahi -> khud ruk jaata).
 >
-> **Aasaan shabdon me:** `index == n` hua to `i < n` jhootha, loop chalta hi nahi, call apne aap ruk jaati. Redo me base case likhne baitha to yahin wapas aa.
-
-<br>
-
----
-
-<br>
-
-> [!NOTE]
-> **FOR-LOOP me "CHHODO" kahan gaya?** For loop bhi lo / chhodo hi hai. i aage badhega to pichhla apne aap skip ho jaata, alag se likhna nahi padta.
+> **Base case alag se kyun nahi:** `index == n` hua to `i < n` jhootha, loop chalta hi nahi, call apne aap ruk jaati.
+>
+> <details><summary>For loop me "chhodo" kahan gaya? (khol)</summary>
+>
 > ```
->   [1, 2, 3], start = 0:
->     i = 0  ->  1 liya                       temp: [1]  ... andar jaake aage
->     i = 1  ->  seedha 2 liya                1 apne aap CHHOOT gaya   temp: [2]
->     i = 2  ->  seedha 3 liya                1 aur 2 dono chhoot gaye  temp: [3]
->     kuch nahi liya (call ki shuru me hi)    sab chhode = []
->   agla i lena hi "chhodo" hai.
+> [1, 2, 3]
+> i = 0     1 liya            [1]
+> i = 1     seedha 2 liya     [2]      1 apne aap chhoot gaya
+> i = 2     seedha 3 liya     [3]      1 aur 2 dono chhoot gaye
+>
+> agla i lena hi "chhodo" hai
 > ```
-> Dhyaan: PERMUTATIONS me loop har baar 0 se + `used[]` (ye "aage badho, pichhla chhodo" nahi lagta). COMBINATION SUM me recurse `i` (wahi dobara le sakte), baaki me `i + 1`.
+>
+> </details>
 
 <br>
 
@@ -490,9 +468,9 @@ upar SUBSETS ka bhai.
 >
 >     temp.push_back(i);             nums hai hi nahi, number khud i
 >
->     solve(n, k, ans, i + 1, temp);     1 daala, phir 2 daala: [1,2], size 2 = k, likha, return
+>     solve(n, k, ans, i + 1, temp);
 >
->     temp.pop_back();                   2 nikla: [1],  i++ se 3 daala: [1,3]
+>     temp.pop_back();
 > ```
 
 <details><summary><b>CODE</b> (poora)</summary>
@@ -950,11 +928,9 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 >
 > for (int i = index; i < nums.size(); i++)
 >
->     if (i != index && nums[i] == nums[i - 1]) continue;    index 0 pe pehla 2 ho chuka, ab i = 2: ye bhi 2,
->                                                            skip, warna [2] do baar
+>     if (i != index && nums[i] == nums[i - 1]) continue;    warna [2] do baar aata
 >
 >     temp.push_back(nums[i]);                               i, index nahi: index khada rehta hai
->                                                            index 0, i = 1, 2 daala: [2]
 >
 >     solve(nums, ans, i + 1, temp);
 >     temp.pop_back();
@@ -1264,14 +1240,12 @@ upar SUBSETS (for loop wala form) ka bhai.
 >     if (isPalindrome(s, index, i))             ye teeno line iske andar
 >
 > -       curr.push_back(s.substr(index, index - i + 1));   FISLA: ulta ghataya, "aa" ki jagah khaali tukda
->         curr.push_back(s.substr(index, i - index + 1));    index 0, i = 0: length 0 - 0 + 1 = 1, "a" daala: [a]
+>         curr.push_back(s.substr(index, i - index + 1));    substr ko LENGTH chahiye
 >
->         solve(s, i + 1, curr, ans);                        index 1 se "a", index 2 se "b": [a, a, b], likha
+>         solve(s, i + 1, curr, ans);
 >
->         curr.pop_back();                                   sab nikla: [ ],  index 0, i wahin 0 pe mila
+>         curr.pop_back();
 > -           i ko peeche le jaana socha   FISLA: Subsets wali hi, us call ka i wahin khada milta hai
->                                                            i++ se 1: "aa", length 1 - 0 + 1 = 2: [aa]
->                                                            solve(i + 1) = solve(2), "b" daala: [aa, b], likha
 >
 >
 > isPalindrome(s, l, r):
@@ -1281,6 +1255,19 @@ upar SUBSETS (for loop wala form) ka bhai.
 >     l++;  r--;
 > return true;
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> index 0, i = 0     "a"      length 0 - 0 + 1 = 1       [a]
+> index 1, i = 1     "a"                                 [a, a]
+> index 2, i = 2     "b"                                 [a, a, b]     likha
+> sab nikla, wapas index 0 pe, i wahin 0 pe mila         [ ]
+> index 0, i = 1     "aa"     length 1 - 0 + 1 = 2       [aa]
+> index 2, i = 2     "b"                                 [aa, b]       likha
+> ```
+>
+> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -1637,17 +1624,27 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 >
 > if (open == n && close == n) { ans.push_back(path); return; }
 >
-> if (open < n)                                              0 < 2: "("     1 < 2: "(("     2 < 2 nahi, ab neeche
+> if (open < n)
 >     solve(open + 1, close, path + '(', ans, n);            return NAHI, neeche wala if bhi chalna hai
 >
-> -else if (close < open)   FISLA: khud pakda (22-Sep), yahan dono raaste banane hain, ek nahi
-> if (close < open)                                          "((" pe 0 < 2: "(()",  phir "(())", likha
->     solve(open, close + 1, path + ')', ans, n);            wapas "(" pe, open 1, close 0:
->                                                                0 < 1: "()",  phir "()(",  phir "()()", likha
->                                                            else if hota to "(" pe sirf upar wala chalta, "()()" gum
+> -else if (close < open)   FISLA: dono raaste banane hain, ek nahi. else if se "()()" gum
+> if (close < open)
+>     solve(open, close + 1, path + ')', ans, n);
 >
-> pop nahi, kyunki path + '(' naya copy hai, purana "(" waisa hi mila
+> pop nahi, kyunki path + '(' naya copy hai
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> "("       open 1
+> "(("      open 2, ab aur nahi khul sakta
+> "(()"     phir  "(())"               likha
+> wapas "(" pe, open 1, close 0
+> "()"      phir  "()("   phir  "()()"     likha
+> ```
+>
+> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -1742,17 +1739,15 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 >
 > if (index >= digits.size()) { ans.push_back(temp); return; }
 >
-> string str = mp[digits[index]];                 index 0: digits[0] = '2', str = "abc"
+> string str = mp[digits[index]];                 digit '2' ka "abc"
 >
 > for (int i = 0; i < str.size(); i++)            index = kaunsa digit,  i = us digit ka kaunsa character
 >
->     temp.push_back(str[i]);                     i = 0: "a"
+>     temp.push_back(str[i]);
 >
->     solve(index + 1, temp, mp, ans, digits);    index 1, str = "def", i = 0, d daala: "ad"
->                                                 i + 1 hota to 0 + 1 = 1, phir wahi digit 3, kabhi khatam nahi
->                                                 index + 1 = 2 = digits ki length, "ad" likha
+>     solve(index + 1, temp, mp, ans, digits);    agla DIGIT, isliye index + 1.   i + 1 nahi
 >
->     temp.pop_back();                            d nikla: "a",  i++ se e daala: "ae"
+>     temp.pop_back();
 > ```
 >
 > <details><summary>TASVEER: upar teer = index, kaunsa DIGIT; neeche teer = i, us digit ka kaunsa CHARACTER</summary>

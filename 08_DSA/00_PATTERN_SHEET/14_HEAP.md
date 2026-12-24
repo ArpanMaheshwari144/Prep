@@ -9,7 +9,7 @@
 >
 > Heap ke zyaadatar sawaal trick wale hain. Sabse pehle tay karo: yahan max lagega ya min.
 
-**Is file ke upar:** KAB · kaunsa heap (RUK) · C++ syntax · comparator "b ko dekho" · do shart wala comparator · top-k edge · yahan nahi milengi
+**Is file ke upar:** KAB · kaunsa heap (RUK) · C++ syntax · comparator "b ko dekho" · do shart wala comparator · size k kyun · yahan nahi milengi
 
 <br>
 
@@ -29,9 +29,16 @@
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ K\ SABSE\ BADE\ =\ MIN\ HEAP,\ K\ SABSE\ CHHOTE\ =\ MAX\ HEAP}}}$
 >
-> **MIRROR-RULE:** "k sabse BADE" -> $\color{orange}{\textbf{MIN-heap size k}}$ ; "k sabse CHHOTE" -> $\color{lime}{\textbf{MAX-heap size k}}$. O(n log k).
+> ```
+> SAWAAL ME YE SHABD              HEAP            KYUN
 >
-> **Aasaan shabdon me:** k sabse BADE chahiye to MIN-heap (chhota bahar phenko, bade bachte). Ulta lagta hai, yahi jaal hai. Baar-baar SABSE BADA uthao -> MAX-heap · baar-baar SABSE CHHOTA -> MIN-heap · median -> DONO.
+> k sabse BADE                    MIN, size k     chhota bahar phenko, bade bachte (ULTA lagta, yahi jaal)
+> k sabse CHHOTE                  MAX, size k     bada bahar phenko, chhote bachte
+>
+> baar-baar SABSE BADA uthao      MAX             Last Stone
+> baar-baar SABSE CHHOTA uthao    MIN             Merge K
+> median, stream                  DONO
+> ```
 
 <br>
 
@@ -53,28 +60,12 @@
 ### COMPARATOR — "B KO DEKHO"
 
 > [!IMPORTANT]
-> **★★ COMPARATOR — "B KO DEKHO":**
-> comparator me sirf ye dekho ki  b  kis taraf pada hai:
+> ```
+> return a < b;              b BADA wala        MAX-heap
+> return a > b;              b CHHOTA wala      MIN-heap
 >
-> `return a < b;`      ->  b BADA wala hai     ->  MAX-heap
->
-> `return a > b;`      ->  b CHHOTA wala hai   ->  MIN-heap
->
-> Ye sirf trick nahi, theek bhi hai. Comparator asal me poochta hai "kya a ki priority b se KAM hai?".
-> a < b likhne ka matlab hua "chhota = kam priority" -> bada upar = max-heap.
-> "b ko dekho" seedha wahi baat pakad leta hai, bina poora vaakya soche.
-
-```
-   Bade objects pe bhi wahi:
-       return a->val > b->val;      ->  b chhota  ->  MIN-heap
-       return a.dist  < b.dist;     ->  b bada    ->  MAX-heap
-       priority_queue<int>                             -> max-heap (default)
-       priority_queue<int, vector<int>, greater<int>>  -> min-heap
-```
-
-(Doosra tareeka, agar kabhi shak ho: comparator = SORT ka niyam. a<b = ascending [1,3,5,9].
-sort() shuru se padhta hai, priority_queue aakhir se uthata hai -> 9 top pe = max-heap.
-Dono raaste ek hi jagah pahunchte hain.)
+> return a->val > b->val;    node pe bhi wahi   MIN-heap
+> ```
 
 <br>
 
@@ -124,45 +115,20 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 
 <br>
 
-> [!WARNING]
-> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
->
-> - Sort wala comparator heap me: carol 60, bob 30, alice 60 likho. comparator "time bada pehle, time barabar to naam ABC" se sort karo, list likho. ab wahi comparator priority_queue me daalo: heap upar wo uthata jo sort list me AAKHIR me hota. sort list ka aakhri kaun hai? pehle kaun nikla, aur pehle kise nikalna tha? dono shart ka kya karna padega? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> $\color{red}{\textbf{Galti:}}$ C++ priority_queue me sort wala comparator  ->  **Sahi:** dono shart ulti (`<` aur `>` palat)
-> **Kyun:** sort shuru se padhta hai, priority_queue aakhir se uthata hai. Java me ye jhanjhat nahi, dono jagah ek hi.
->
-> </details>
->
-> </details>
-
-<br>
-
 ---
 
 <br>
 
-### 2 EDGE
+### SIZE k HI KYUN, SAB KYUN NAHI?
 
-> [!WARNING]
-> <details open><summary><b>COPY PE CHALAO (poore pattern ke liye)</b></summary>
->
-> - Top k ke liye kaunsa dabba: nums = [5,1,9,3], k = 2 likho. pehle sab ko max dabbe me daal ke 2 nikaalo: dabbe me ek saath kitne baithe? ab sirf k jagah ka dabba banao, bhara to ek bahar: kaun bahar jaana chahiye taaki 2 sabse bade bachein, to upar kaun? dono tareeke me dabba kitna bada hua? dekh.
-> - Comparator ki disha: `return a < b;` aur `return a > b;` likho. a = 3, b = 7 rakh ke dono chalao. jab true aaye to b upar jaata (b ki priority zyada). dono me upar 7 aaya ya 3? b kis taraf pada tha? dekh.
->
-> <details><summary>Copy pe nikaal liya? Ab milao</summary>
->
-> **★ EDGE (top K):** MIN-heap of size k (sab max-heap me daal ke k pop = O(n log n), haar gaye).
->
-> Dono se jawab aata hai, bas pata ho kab rokna; chhote number pe dono barabar. Bade data pe farak: 10 lakh me se top 10 -> min-heap K pe roka = heap me kabhi 10 se zyada nahi (jagah K, har kaam log K); max-heap me sab daala = jagah n. Heap SORTED nahi hota: heapify ka niyam bas parent apne bachchon se bada (max) / chhota (min).
->
-> **★ EDGE (comparator):** B KO DEKHO -> a < b = b bada = MAX-heap · a > b = b chhota = MIN-heap (upar poora).
->
-> </details>
->
-> </details>
+```
+10 lakh number me se top 10
+
+sab MAX-heap me daalo, 10 nikaalo      heap me 10 lakh       O(n log n)
+MIN-heap, 10 se zyada hua to pop       heap me 10 hi         O(n log k)
+```
+
+Heap SORTED nahi hota: bas parent apne bachchon se bada (max) ya chhota (min).
 
 <br>
 
