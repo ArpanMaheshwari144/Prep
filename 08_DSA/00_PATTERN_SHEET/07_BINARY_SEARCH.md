@@ -2668,7 +2668,7 @@ Kyun:   ek hi number, wahi akela.
 ```
 
 > [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+> **DO JAAL (Single Element, LC-540)**
 >
 > (18-Jul) pehle XOR socha (sahi, par O(n)), phir "mid pe XOR": XOR value deta hai, BS ko DISHA chahiye (left ya right)
 >
