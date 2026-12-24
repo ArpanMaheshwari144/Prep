@@ -1545,10 +1545,8 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal FIND MINIMUM II (LC-154) me, wahan number DOHRATE hain. Yahi code copy kar, bas:
 > ```
-> nums[mid] > nums[high]     low = mid + 1     wahi
-> nums[mid] < nums[high]     high = mid        wahi, bas ab else nahi, else if
-> BARABAR (else)             high--            NAYA: min kidhar pata nahi, high ek peeche
->                                              high ki copy mid pe bachi hai, kuch khota nahi
+> else high = mid     ki jagah     else if (nums[mid] < nums[high]) high = mid
+> naya else                        high--          barabar: high ki copy mid pe hai, kuch khota nahi
 > ```
 
 
@@ -1579,23 +1577,42 @@ Output: 1
 Kyun:   3 ke baad 1 pe gira. Baaki sab 3 hain.
 ```
 
-**JOD ↑** upar FIND MIN ka hi bhai. Wahan mid aur high kabhi barabar nahi aate the, yahan aa sakte hain.
+**Example 3**
+```
+Input:  nums = [1,3,5]
+Output: 1
+Kyun:   ghuma hi nahi, pehla hi sabse chhota.
+```
+
+**JOD ↑**
+
+<details open><summary>Jod dekh</summary>
+
+upar FIND MIN ka bhai.
+- Find Min ka code waisa hi chalao `[2,2,2,0,2]` pe: mid 2 aur high 4 pe kya likha hai, kidhar jaoge?
+- barabar aaye to kaun phenkna safe hai, low wala ya high wala? copy pe `[3,1,3,3,3]` pe dono chala ke dekh.
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (upar wala FIND MIN copy kar, bas ye badla)
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** = upar wala FIND MIN hi copy kar, bas ek jagah badla
 >
 > ```
-> nums = 3 1 3 3 3                   jawab 1
+> index :  0   1   2   3   4              (FIND MIN + number dohra sakte)
+> nums  :  3   1   3   3   3              jawab 1
 >
->     if (nums[mid] > nums[high])
->         low = mid + 1;             pehle jaisa
->     else if (nums[mid] < nums[high])
->         high = mid;                pehle jaisa
->     else
->         high--;                    NAYA: mid 2 (3), high 4 (3) barabar. min kidhar, pata nahi
->                                    high ka 3 phenko, wahi 3 mid pe bacha hai, kuch khota nahi
 >
-> low++ mat karna: low ki copy ka pata nahi. low 0 -> 1 -> 2, beech me 1 hi gaya
+> else if (nums[mid] < nums[high])        pehle yahan sirf else tha
+>     high = mid;
+> else
+>     high--;                             mid 2 (3), high 4 (3) barabar: min kidhar, pata nahi
+>                                         high ka 3 gaya, wahi 3 mid pe bacha hai, kuch khota nahi
+>
+> low++ mat karna                         low 0 -> 1 -> 2, beech me 1 hi gaya. low ki copy ka pata nahi
 > ```
 
 <details><summary><b>CODE</b> (poora)</summary>
