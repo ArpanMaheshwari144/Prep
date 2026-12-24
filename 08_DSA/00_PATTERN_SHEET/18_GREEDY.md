@@ -94,16 +94,6 @@ Kyun:   bhookh 7 ko cookie 7, bhookh 8 ko cookie 8.
         bhookh 9 aur 10 ke liye koi cookie itni badi nahi (sabse badi 8).
 ```
 
-<details><summary>TASVEER (cookie wala e.g.) (dry run ke baad khol)</summary>
-
-```
-bachche (bhookh):  1    2    3
-cookie (size)   :  1    1
-cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi -> 1
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -170,25 +160,6 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> Khaas lines:
-> ```
-> Assign Cookies (LC-455)
-> sort(begin(g), end(g));
-> sort(begin(s), end(s));
-> while (i < n && j < m) {                           (n = g.size(), m = s.size())
->     if (s[j] >= g[i]) {                            (cookie chal gayi)
->         i++;
->         j++;
->         count++;
->     }
->     else
->         j++;                                       (cookie chhoti, agli cookie)
-> }
-> return count;
-> ```
->
 > <details><summary><b>BOARD PE DRY RUN: bhookh [7, 8, 9, 10], cookie [5, 6, 7, 8]</b> (i kab khada, kab chala)</summary>
 >
 > ```
@@ -243,8 +214,6 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 > ```
 >
 > </details>
->
-> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -285,8 +254,6 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
 > [!CAUTION]
 > **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Jump Game -> Jump Game II.**
 > Dhyaan: naam same, chaal alag. Dono me `i + nums[i]` hai, par II me `l`, `r` ki range aur jumps ki ginti hai. Jump Game padh ke Jump Game II apne aap nahi banega, iska apna copy dry run chahiye.
->
-> Dhaancha = Jump Game (LC-55), tera hi code.
 >
 > **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
@@ -332,19 +299,6 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
         index 2 tak nahi pahunche.
 ```
 
-<details><summary>TASVEER (dono e.g. pe i+nums) (dry run ke baad khol)</summary>
-
-```
-[2,3,1,1,4]   index:  0  1  2  3  4
-              nums :  2  3  1  1  4
-              i+nums: 2  4  3  4      -> index 1 se 4 tak pahunch -> true
-[3,2,1,0,4]   index:  0  1  2  3  4
-              nums :  3  2  1  0  4
-              i+nums: 3  3  3  3      -> sab 3 pe rukte, 4 tak koi nahi -> false
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -387,6 +341,19 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
 > **YE TEMPLATE YAHAN KYUN?**
 > - **ek hi number (`maxReach`) kyun:** sawaal haan / na hai. Kis raaste se aaye farak nahi, bas sabse door kahan tak pahunche.
 > - **greedy kyun chalta:** sabse door tak pahunch gaye to beech ke har index pe bhi pahunch sakte (kam kadam bhi kood sakte ho).
+
+<details><summary>TASVEER (dono e.g. pe i+nums) (dry run ke baad khol)</summary>
+
+```
+[2,3,1,1,4]   index:  0  1  2  3  4
+              nums :  2  3  1  1  4
+              i+nums: 2  4  3  4      -> index 1 se 4 tak pahunch -> true
+[3,2,1,0,4]   index:  0  1  2  3  4
+              nums :  3  2  1  0  4
+              i+nums: 3  3  3  3      -> sab 3 pe rukte, 4 tak koi nahi -> false
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -496,6 +463,54 @@ Kyun:   index 0 se sirf 1 kadam -> index 1. wahan se 1 kadam (2 tak kood sakte) 
 > - "Sabse kam kitni" = ginti = Jump Game II (l, r, farthest, jumps).
 >
 > </details>
+
+**JOD ↑**
+
+<details open><summary>Jod dekh</summary>
+
+upar JUMP GAME ka bhai.
+- Jump game me sirf haan / na tha. Yahan ginti chahiye: har index pe jumps++ kiya to kya ginega?
+- copy pe [2,3,1,1,4] chala: pehli chhalaang me kaun-kaun se index pahunch me aaye? doosri chhalaang kahan se kahan tak?
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (naam same, chaal alag: ek chhalaang = ek RANGE)
+>
+> ```diff
+> nums = 2 3 1 4 1 1 1 2             jawab 3
+>
+> int l = 0,  r = 0,  jumps = 0      [l, r] = abhi ki range
+>
+> -while (r < nums.size())   FISLA: r INDEX hai, aakhri index pe pahunch ke bhi ek faltu jump gina
+> while (r < nums.size() - 1)
+>     int farthest = 0;
+>
+>     for (int i = l; i <= r; i++)
+>         farthest = max(farthest, i + nums[i]);
+>
+>     l = r + 1;                     agli range theek baad se
+>     r = farthest;                  aur sabse door tak
+>     jumps++;                       range [0, 0]: sabse door 2      agli [1, 2],  jumps 1
+>                                    range [1, 2]: sabse door 4      agli [3, 4],  jumps 2
+>                                    range [3, 4]: sabse door 7      agli [5, 7],  jumps 3, aakhri index aa gaya
+>
+> return jumps;
+> ```
+>
+> Arpan (3-Dec): "L aage jaayega r+1 se, aur R jaayega farthest tak, wo range ho gayi."
+
+> [!NOTE]
+> **YE TEMPLATE YAHAN KYUN?**
+> - **range kyun:** ek jump me jitne index pahunch me aaye, un sabki chhalaang ginti same. Isliye sab ek saath. Har `i` pe `jumps++` kiya to har cell gin jaayega (`[2,3,1,1,4]` pe 4-5, jawab 2).
+> - **farthest kyun:** range me jo bhi index sabse door phenke wahi lo, tabhi chhalaang sabse kam.
+
+> [!CAUTION]
+> <details><summary><b>COPY PE: [2, 3, 1, 1, 4], har round l, r kya?</b> (template ke baad khol)</summary>
 >
 > **Copy pe likh:** `[2, 3, 1, 1, 4]`, Jump Game II.
 >
@@ -508,6 +523,8 @@ Kyun:   index 0 se sirf 1 kadam -> index 1. wahan se 1 kadam (2 tak kood sakte) 
 > round 1      l = 1, r = 2       jumps = 1
 > round 2      l = 3, r = 4       jumps = 2      r = aakhri index, ruko
 > ```
+>
+> </details>
 >
 > </details>
 >
@@ -564,71 +581,16 @@ Kyun:   index 0 se sirf 1 kadam -> index 1. wahan se 1 kadam (2 tak kood sakte) 
 > ```
 >
 > </details>
-
-**Jump game I se farak:** wahan har index pe sirf `maxReach` badhaya. Yahan har `i` pe `jumps++` kiya to har cell gin jaayega (`[2,3,1,1,4]` pe 4-5, jawab 2). Ek chhalaang = ek RANGE: jitne index ek jump me pahunch sakte, wo sab ek saath.
-
-<details><summary>DRY RUN (copy wala, tere variable naam) (dry run ke baad khol)</summary>
-
-```
-index :  0  1  2  3  4  5  6  7
-nums  :  2  3  1  4  1  1  1  2
-
-jump 1:  l=0 r=0   range [2]      farthest = 0+2 = 2             -> l = r+1 = 1, r = 2
-jump 2:  l=1 r=2   range [3,1]    farthest = max(1+3, 2+1) = 4   -> l = 3, r = 4
-jump 3:  l=3 r=4   range [4,1]    farthest = max(3+4, 4+1) = 7   -> l = 5, r = 7
-r = 7 = n-1  ->  ruko, jumps = 3
-
-index:   0 | 1  2 | 3  4 | 5  6  7
-         [ ]  [    ] [    ] [       ]
-       shuru  jump 1  jump 2  jump 3
-```
-
-</details>
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar JUMP GAME ka bhai.
-- Jump game me sirf haan / na tha. Yahan ginti chahiye: har index pe jumps++ kiya to kya ginega?
-- copy pe [2,3,1,1,4] chala: pehli chhalaang me kaun-kaun se index pahunch me aaye? doosri chhalaang kahan se kahan tak?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
 >
-> **▸ COPY + TEMPLATE** (naam same, chaal alag: ek chhalaang = ek RANGE)
+> <details><summary>TASVEER: template wala nums, kaunsa index kis jump me (khol)</summary>
 >
-> ```diff
-> nums = 2 3 1 4 1 1 1 2             jawab 3
->
-> int l = 0,  r = 0,  jumps = 0      [l, r] = abhi ki range
->
-> -while (r < nums.size())   FISLA: r INDEX hai, aakhri index pe pahunch ke bhi ek faltu jump gina
-> while (r < nums.size() - 1)
->     int farthest = 0;
->
->     for (int i = l; i <= r; i++)
->         farthest = max(farthest, i + nums[i]);
->
->     l = r + 1;                     agli range theek baad se
->     r = farthest;                  aur sabse door tak
->     jumps++;                       range [0, 0]: sabse door 2      agli [1, 2],  jumps 1
->                                    range [1, 2]: sabse door 4      agli [3, 4],  jumps 2
->                                    range [3, 4]: sabse door 7      agli [5, 7],  jumps 3, aakhri index aa gaya
->
-> return jumps;
+> ```
+> index:   0 | 1  2 | 3  4 | 5  6  7
+>          [ ]  [    ] [    ] [       ]
+>        shuru  jump 1  jump 2  jump 3
 > ```
 >
-> Arpan (3-Dec): "L aage jaayega r+1 se, aur R jaayega farthest tak, wo range ho gayi."
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **range kyun:** ek jump me jitne index pahunch me aaye, un sabki chhalaang ginti same. Isliye sab ek saath.
-> - **farthest kyun:** range me jo bhi index sabse door phenke wahi lo, tabhi chhalaang sabse kam.
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -677,12 +639,6 @@ int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last in
 > [!CAUTION]
 > **Arpan bhai, ye AKELA hai. Iski trick: takraav hua to count++, aur jiska END chhota wahi rakho.**
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ dimaag har baar Insert Interval pe chala jaata (18-Aug, 13-Dec), kabhi line sweep pe. Sawaal ka shabd dekh:
->
-> - ek naya **JODO** = Insert Interval
-> - ek **SAATH kitne** = Meeting Rooms II
-> - kitne **HATAO** = ye wala
->
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ NON-OVERLAPPING INTERVALS (LC-435)
@@ -716,17 +672,14 @@ Output: 0
 Kyun:   dono sirf 2 pe chhoote hain, overlap nahi. kuch hatana nahi.
 ```
 
-<details><summary>TASVEER (intervals time line pe) (dry run ke baad khol)</summary>
-
-```
-time:    1   2   3   4
-[1,2]    |---|
-[2,3]        |---|
-[3,4]            |---|
-[1,3]    |-------|        <- [1,2] aur [2,3] dono se takraata, ise hatao -> 1
-```
-
-</details>
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> dimaag har baar Insert Interval pe chala jaata (18-Aug, 13-Dec), kabhi line sweep pe. Sawaal ka shabd dekh:
+>
+> - ek naya **JODO** = Insert Interval
+> - ek **SAATH kitne** = Meeting Rooms II
+> - kitne **HATAO** = ye wala
 
 **JOD ↑**
 
@@ -778,9 +731,19 @@ time:    1   2   3   4
 >
 > </details>
 
+<details><summary>TASVEER (intervals time line pe) (dry run ke baad khol)</summary>
+
+```
+time:    1   2   3   4
+[1,2]    |---|
+[2,3]        |---|
+[3,4]            |---|
+[1,3]    |-------|        <- [1,2] aur [2,3] dono se takraata, ise hatao -> 1
+```
+
+</details>
+
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
 > <details><summary><b>BOARD PE DRY RUN: [1,100] [2,3] [3,4]</b> (start kab end pe aaya)</summary>
 >
 > ```
@@ -809,8 +772,6 @@ time:    1   2   3   4
 > KADAM 3    end = 3, array ke bahar, while khatam
 >            return count = 1
 > ```
->
-> </details>
 >
 > </details>
 
@@ -854,7 +815,7 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 #### ── AKELA SAWAAL (koi parivaar nahi): GAS STATION, tank minus hua to agle se shuru ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: tank minus hua to tank = 0 aur index = i + 1; poora jod minus to -1, warna index.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: tank minus hua to tank = 0 aur index = i + 1; poora jod minus to -1, warna index.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -892,6 +853,42 @@ Output: 4
 Kyun:   index 4 se: tank 4-1 = 3, phir +5-4 = 4, +1-4 = 1, +2-1 = 2, +3-5 = 0.
         tank kabhi minus nahi hua, chakkar poora.
 ```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> gas  = 1 2 3 4 5
+> cost = 3 4 5 1 2                   jawab index 3
+> n = kitne pump
+> int index = 0
+> int meriGaddiKaTank = 0            abhi wale start se tank
+> int kyeNegativeHua = 0             poore chakkar ka jod, kabhi reset nahi
+>
+> for (int i = 0; i < n; i++)
+>     meriGaddiKaTank += gas[i] - cost[i];
+>     kyeNegativeHua  += gas[i] - cost[i];
+>
+>     if (meriGaddiKaTank < 0)
+>         meriGaddiKaTank = 0;
+>         index = i + 1;             i pe to petrol khatam hua, agle se
+>                                    pump 0, 1, 2 teeno pe -2, har baar agla start. index 3
+>                                    pump 3 se tank 3, phir 6, kabhi minus nahi
+>
+> return kyeNegativeHua < 0 ? -1 : index;            kul petrol kam pada to -1.   kul -2 -2 -2 +3 +3 = 0, minus nahi, 3
+> ```
+>
+> - Arpan (18-Aug): "gaadi me kitna gas, positive sahi, negative ho gaya to i+1 se start" · "gas[i] - cost[i], question khud bol raha".
+
+> [!NOTE]
+> **YE TEMPLATE YAHAN KYUN?**
+> - **seedha `i + 1` kyun:** i se pehle tank kabhi minus nahi tha. Beech ke kisi pump se shuru karte to tank kam ya utna hi hota, i pe phir doobte.
+> - **do jod kyun:** tank batata "start kahan", poora jod batata "possible hai ya nahi".
+> - **dobara ghoomna kyun nahi:** poora jod 0 ya zyada = petrol kaafi hai, to bacha hua start hi jawab.
 
 > [!CAUTION]
 > <details><summary><b>BOARD PE DRY RUN: gas [1, 2, 3, 4, 5], cost [3, 4, 5, 1, 2]</b> (index kab khiska, kab khada)</summary>
@@ -952,59 +949,6 @@ Kyun:   index 4 se: tank 4-1 = 3, phir +5-4 = 4, +1-4 = 1, +2-1 = 2, +3-5 = 0.
 >
 > </details>
 
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
-
-```
-gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
-   meriGaddiKaTank = tank (abhi wale start se) · kyeNegativeHua = total (poore chakkar ka)
-   idx:   p0  p1  p2  p3  p4
-   net:   -2  -2  -2  +3  +3
-   p0: meriGaddiKaTank -2 < 0 -> meriGaddiKaTank = 0, index = 1 -> kyeNegativeHua -2
-   p1: meriGaddiKaTank -2 < 0 -> meriGaddiKaTank = 0, index = 2 -> kyeNegativeHua -4
-   p2: meriGaddiKaTank -2 < 0 -> meriGaddiKaTank = 0, index = 3 -> kyeNegativeHua -6
-   p3: meriGaddiKaTank +3 -> kyeNegativeHua -3
-   p4: meriGaddiKaTank +6 -> kyeNegativeHua 0
-   kyeNegativeHua 0 >= 0 -> return index = 3
-```
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE**
->
-> ```
-> gas  = 1 2 3 4 5
-> cost = 3 4 5 1 2                   jawab index 3
-> n = kitne pump
-> int index = 0
-> int meriGaddiKaTank = 0            abhi wale start se tank
-> int kyeNegativeHua = 0             poore chakkar ka jod, kabhi reset nahi
->
-> for (int i = 0; i < n; i++)
->     meriGaddiKaTank += gas[i] - cost[i];
->     kyeNegativeHua  += gas[i] - cost[i];
->
->     if (meriGaddiKaTank < 0)
->         meriGaddiKaTank = 0;
->         index = i + 1;             i pe to petrol khatam hua, agle se
->                                    pump 0, 1, 2 teeno pe -2, har baar agla start. index 3
->                                    pump 3 se tank 3, phir 6, kabhi minus nahi
->
-> return kyeNegativeHua < 0 ? -1 : index;            kul petrol kam pada to -1.   kul -2 -2 -2 +3 +3 = 0, minus nahi, 3
-> ```
->
-> - Arpan (18-Aug): "gaadi me kitna gas, positive sahi, negative ho gaya to i+1 se start" · "gas[i] - cost[i], question khud bol raha".
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **seedha `i + 1` kyun:** i se pehle tank kabhi minus nahi tha. Beech ke kisi pump se shuru karte to tank kam ya utna hi hota, i pe phir doobte.
-> - **do jod kyun:** tank batata "start kahan", poora jod batata "possible hai ya nahi".
-> - **dobara ghoomna kyun nahi:** poora jod 0 ya zyada = petrol kaafi hai, to bacha hua start hi jawab.
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1042,7 +986,7 @@ int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
 #### ── AKELA SAWAAL (koi parivaar nahi): TASK SCHEDULER, maxFreq - 1 gadde, khaali slot bharo ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: gadde = maxFreq - 1, idle = n * gadde, baaki task har ek min(mp[i], gadde) bharein; idle bacha to jodo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: gadde = maxFreq - 1, idle = n * gadde, baaki task har ek min(mp[i], gadde) bharein; idle bacha to jodo.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -1078,55 +1022,6 @@ Kyun:   A B idle idle A B idle idle A B = 10 unit.
         ab do A ke beech 3 ka gap chahiye; B se ek bhara, do khaali.
 ```
 
-> [!CAUTION]
-> **Tera sawaal (12-Sep):** "gadde = maxFreq - 1 kyun?" `A _ _ A _ _ A`: gadde sirf do A ke BEECH, aakhri A ke baad koi gadda nahi. Gadda = poora gap, slot = ek khaali jagah: 2 gadde, 4 slot.
->
-> **JAAL: idle minus me chala jaaye.** `[A,A,B,B,C,C,D]`, n = 1, sahi 7. Shuru me idle = 1.
->
-> - B, C, D ek-ek ghata: idle kitna bacha?
-> - `size + idle` kitna aaya? 7 kaam itne me ho sakte?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> shuru       idle = 1
-> B gaya      idle = 0
-> C gaya      idle = -1
-> D gaya      idle = -2
-> ```
->
-> - 7 + (-2) = 5. 7 kaam 5 unit me kabhi nahi.
-> - Isliye idle 0 ya minus: seedha `tasks.size()` = 7.
->
-> </details>
-
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
-
-```
-tasks=[A,A,A,B,B,B], n=2
-   freq: A=3, B=3 -> maxFreq=3 (A frame banega)
-   gadde = 3-1 = 2                 // A _ _ A _ _ A  -> 2 gaps
-   idleSlotes = n*gadde = 2*2 = 4   // 4 khali slots (_ _ _ _)
-   B se bharo: min(3,2) = 2 -> idleSlotes = 4-2 = 2
-   B har gap me 1 -> 2 slot bhare; 3rd B last column me A ke saath
-   idleSlotes = 2 > 0 -> tasks.size() + idleSlotes = 6 + 2 = 8
-   picture:  A B idle A B idle A B    // 2 idle bache = wahi idleSlotes
-```
-
-</details>
-
-**TERMS: slot vs gadda (SAHI / GALAT tasveer):**
-
-```
-   TERMS (mix mat kar — yahi confuse hua tha):
-      _     = ek SLOT (ek unit time)
-      _ _   = ek GADDA (do A ke BEECH ka poora gap) = n slots  (n=2 -> gadda me 2 slot)
-      gadde = KITNE gadde/gap = maxFreq-1   (A _ _ A _ _ A  -> 2 gadde)
-      total idle slots = gadde x n = 2 x 2 = 4     (gadda alag, slot alag!)
-   SAHI :  A _ _ A _ _ A         (3 A -> gadde sirf BEECH me -> 2 = maxFreq-1)
-   GALAT:  A _ _ A _ _ A _ _     (aakhri A ke baad gadda NAHI)
-```
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1157,6 +1052,45 @@ tasks=[A,A,A,B,B,B], n=2
 > **YE TEMPLATE YAHAN KYUN?**
 > - **sabse zyada wala pehle kyun:** gap sabse zyada wahi maangta. Uske gadde bana lo, baaki unhi me baith jaate.
 > - **khaali slot hi kyun gine:** kaam to utne hi lagne hain (`tasks.size()`), upar se sirf khaali baithna judta.
+> - **Tera sawaal (12-Sep):** "gadde = maxFreq - 1 kyun?" `A _ _ A _ _ A`: gadde sirf do A ke BEECH, aakhri A ke baad koi gadda nahi. Gadda = poora gap, slot = ek khaali jagah: 2 gadde, 4 slot.
+
+> [!CAUTION]
+> <details><summary><b>JAAL: idle minus me chala jaaye</b> (template ke baad khol)</summary>
+>
+> `[A,A,B,B,C,C,D]`, n = 1, sahi 7. Shuru me idle = 1.
+>
+> - B, C, D ek-ek ghata: idle kitna bacha?
+> - `size + idle` kitna aaya? 7 kaam itne me ho sakte?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> ```
+> shuru       idle = 1
+> B gaya      idle = 0
+> C gaya      idle = -1
+> D gaya      idle = -2
+> ```
+>
+> - 7 + (-2) = 5. 7 kaam 5 unit me kabhi nahi.
+> - Isliye idle 0 ya minus: seedha `tasks.size()` = 7.
+>
+> </details>
+>
+> </details>
+>
+> <details><summary><b>TERMS: slot vs gadda</b> (SAHI / GALAT tasveer)</summary>
+>
+> ```
+>    TERMS (mix mat kar — yahi confuse hua tha):
+>       _     = ek SLOT (ek unit time)
+>       _ _   = ek GADDA (do A ke BEECH ka poora gap) = n slots  (n=2 -> gadda me 2 slot)
+>       gadde = KITNE gadde/gap = maxFreq-1   (A _ _ A _ _ A  -> 2 gadde)
+>       total idle slots = gadde x n = 2 x 2 = 4     (gadda alag, slot alag!)
+>    SAHI :  A _ _ A _ _ A         (3 A -> gadde sirf BEECH me -> 2 = maxFreq-1)
+>    GALAT:  A _ _ A _ _ A _ _     (aakhri A ke baad gadda NAHI)
+> ```
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1204,7 +1138,7 @@ int leastInterval(vector<char> &tasks, int n) {
 #### ── AKELA SAWAAL (koi parivaar nahi): PARTITION LABELS, har char ka last index ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: pehle har char ka last index map me, phir end = max(end, last) badhao; tukda poora to j - i + 1 daalo, i = j + 1.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: pehle har char ka last index map me, phir end = max(end, last) badhao; tukda poora to j - i + 1 daalo, i = j + 1.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -1264,7 +1198,7 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 > int n = s.size();
 > vector<int> ans;
 > vector<int> mp(26);                har character ki AAKHRI jagah
-> for (int i = 0; i < n; i++) mp[s[i] - 'a'] = i;     a -> 2,  b -> 3,  c -> 5
+> for (int i = 0; i < n; i++) mp[s[i] - 'a'] = i;     a -> 2,  b -> 3,  c -> 5   (aage wala purane ko mita deta)
 >
 > int i = 0;
 > while (i < n)
@@ -1283,6 +1217,8 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 >
 > - Arpan (27-Nov, "ababcc" pe): "maine waise hi seekha sab chhote wale pe".
 >
+> <details><summary><b>JAAL: <code>j &lt;= end</code> likha to?</b> (template ke baad khol)</summary>
+>
 > test case: s = "ababcc", pehla tukda "abab" = 4. `j <= end` likha to:
 >
 > - j kahan ruka?
@@ -1293,6 +1229,8 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 > - 4 pe, yaani end + 1 pe.
 > - 4 - 0 + 1 = 5, galat.
 > - `j < end` pe j theek end pe rukta: 3 - 0 + 1 = 4, sahi.
+>
+> </details>
 >
 > </details>
 >
@@ -1394,35 +1332,6 @@ vector<int> partitionLabels(string s) {
     }
     return ans;
 }
-```
-
-</details>
-
-<details><summary>DRY RUN: "ababcc" (dry run ke baad khol)</summary>
-
-```
-index:   0 1 2 3 4 5
-s:       a b a b c c
-
-mp banana (har character ka AAKHRI index, aage wala purane ko overwrite karta):
-  a: i=0 -> mp[a]=0 · i=2 -> mp[a]=2 -> a=2
-  b: i=1 -> mp[b]=1 · i=3 -> mp[b]=3 -> b=3
-  c: i=4 -> mp[c]=4 · i=5 -> mp[c]=5 -> c=5
-  ant me:  a=2  b=3  c=5
-
-tukda 1: i=0, end = mp[a] = 2
-  j=0 (a):  0 < 2 -> end = max(2, mp[a]=2) = 2
-  j=1 (b):  1 < 2 -> end = max(2, mp[b]=3) = 3     <- b beech me aaya, uska aakhri 3 pe, end khiska
-  j=2 (a):  2 < 3 -> end = max(3, mp[a]=2) = 3
-  j=3:      3 < 3 nahi -> ruko
-  length = j - i + 1 = 3 - 0 + 1 = 4   ("abab"),  i = 4
-
-tukda 2: i=4, end = mp[c] = 5
-  j=4 (c):  4 < 5 -> end = max(5, 5) = 5
-  j=5:      5 < 5 nahi -> ruko
-  length = 5 - 4 + 1 = 2   ("cc"),  i = 6 -> khatam
-
-ans = [4, 2]
 ```
 
 </details>

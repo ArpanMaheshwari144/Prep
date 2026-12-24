@@ -168,19 +168,6 @@ Output: teeno []
 Kyun:   tree khaali, koi node hi nahi.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-      1
-     / \
-    2   3
-   / \
-  4   5
-sirf 1 (node) kab likha, wahi badalta: pehle (pre) · 2 ke subtree ke baad (in) · sabse aakhir (post)
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -246,19 +233,7 @@ sirf 1 (node) kab likha, wahi badalta: pehle (pre) · 2 ke subtree ke baad (in) 
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>Khaas lines (<code>res.push_back(root->val)</code> kahan) (khol)</summary>
->
-> ```
-> Preorder / Inorder / Postorder (LC-144 / 94 / 145)
-> teeno me sabse upar:   if (!root)  return;
-> pre     PEHLE   ->  push,  left,  right
-> in      BEECH   ->  left,  push,  right
-> post    BAAD    ->  left,  right, push
-> ```
->
-> </details>
+> <details><summary><b>COPY PE EK CHHOTA</b> (template ke baad khol)</summary>
 >
 > Copy pe likh: `1, 2, 3` (1 upar, 2 left, 3 right). Teeno order me kya chhapa?
 >
@@ -320,7 +295,7 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
 #### ── AKELA SAWAAL (koi parivaar nahi): MAX DEPTH, dono taraf ki height, 1 + bada ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: left ki height, right ki height, apni = 1 + dono me bada.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega. Aage Diameter, Max Path Sum, Balanced isi code me EK line jod ke bante hain.
+> **Arpan bhai, ye AKELA hai, iski apni trick: left ki height, right ki height, apni = 1 + dono me bada.** Aage Diameter, Max Path Sum, Balanced isi code me EK line jod ke bante hain.
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -358,19 +333,6 @@ Output: 0
 Kyun:   khaali tree, koi node nahi.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-    3
-   / \
-  9   20
-     /  \
-   15    7
-sabse lamba: 3 -> 20 -> 15 = 3 NODE (edge nahi gine)
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -381,7 +343,7 @@ sabse lamba: 3 -> 20 -> 15 = 3 NODE (edge nahi gine)
 > ```diff
 >     3
 >    / \
->   9   20                                         jawab 3
+>   9   20                                         jawab 3   (NODE gine, edge nahi)
 >      /  \
 >    15    7
 >
@@ -434,43 +396,6 @@ sabse lamba: 3 -> 20 -> 15 = 3 NODE (edge nahi gine)
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>Khaas lines (khol)</summary>
->
-> ```
-> Maximum Depth of Binary Tree (LC-104)
-> if (!root)
->     return 0;                                      (NULL ki height 0)
-> int left = maxDepth(root->left);
-> int right = maxDepth(root->right);
-> return 1 + max(left, right);
-> ```
->
-> </details>
->
-> test case: `3, 9, 20, null, null, 15, 7`   (sahi 3)
-> ```
->     3
->    / \
->   9   20          9 ke dono bachche NULL, dono se 0 aaya
->      /  \         9 ki height = 1 + max(0, 0) = 1
->    15    7
-> ```
->
-> - 20 pe kya bana?
-> - 3 pe kya bana?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 15 aur 7 dono se 1 aaya: 1 + max(1, 1) = 2.
-> - 9 se 1, 20 se 2 aaya: 1 + max(1, 2) = 3.
->
-> </details>
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -503,7 +428,7 @@ int maxDepth(TreeNode *root) {
 #### ── AKELA SAWAAL (koi parivaar nahi): INVERT TREE, har node pe left-right swap ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono taraf neeche jao, phir apne do bachche aapas me badlo (pointer swap).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: dono taraf neeche jao, phir apne do bachche aapas me badlo (pointer swap).**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -540,18 +465,6 @@ Input:  root = []
 Output: []
 Kyun:   khaali tree, badalne ko kuch nahi.
 ```
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-     4                  4
-   /   \              /   \
-  2     7     ->     7     2
- / \   / \          / \   / \
-1   3 6   9        9   6 3   1
-```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -617,29 +530,9 @@ Kyun:   khaali tree, badalne ko kuch nahi.
 > </details>
 >
 > </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> `values swap` (pointer swap chahiye, poori branch)
->
-> </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>Khaas lines (khol)</summary>
->
-> ```
-> Invert Binary Tree (LC-226)
-> if (!root)
->     return nullptr;
-> invertTree(root->left);
-> invertTree(root->right);
-> swap(root->left, root->right);                     (POINTER badlo, value nahi)
-> return root;
-> ```
->
-> </details>
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
 > **SWAP KA JAAL (Invert Tree, LC-226):** bachchon ki VALUE badal di to?
 >
@@ -730,17 +623,6 @@ Output: false
 Kyun:   dhaancha same (1 ke do bachche), par p ka left 2 hai aur q ka left 1. Value alag.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-p:   1          q:   1
-    /                 \
-   2                   2
-values same, par 2 ek me LEFT, doosre me RIGHT -> false
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -810,24 +692,7 @@ values same, par 2 ek me LEFT, doosre me RIGHT -> false
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>Dhaancha = Same Tree (tera hi code) (khol)</summary>
->
-> ```
-> if (p == NULL && q == NULL)
->     return true;
-> if (p == NULL && q != NULL)                        (ek khaali, ek nahi)
->     return false;
-> if (p != NULL && q == NULL)
->     return false;
-> if (p->val != q->val)
->     return false;
-> else if (p->val == q->val)
->     return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
-> ```
->
-> </details>
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
 > **NULL KA JAAL (Same Tree, LC-100):** ek taraf NULL wala case chhoot gaya, ya `p->val` pehle mila diya, to?
 >
@@ -844,46 +709,6 @@ values same, par 2 ek me LEFT, doosre me RIGHT -> false
 >
 > - Kahin se nahi. NULL ka val = crash.
 > - Isliye teeno NULL wali jaanch PEHLE, val sabse baad.
->
-> </details>
->
-> <details><summary>Ab har sawaal me sirf "kya badla" (khol)</summary>
->
-> ```
-> Subtree of Another Tree (LC-572)                   <- har node pe upar wala Same Tree chalao
->     if (subRoot == NULL)
->         return true;
->     if (root == NULL)                              (root khatam, kahin nahi mila)
->         return false;
->     if (isIdentical(root, subRoot))                (isIdentical = Same Tree ka hi code)
->         return true;
->     return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
->                                                    (sirf ROOT neeche jaata, subRoot poora wahi)
->
->
-> Symmetric Tree (LC-101)                            <- Same Tree hi, bas TEDHA milao
->     return isSameTree(p->left, q->right) && isSameTree(p->right, q->left);
->     shuru:  root NULL  ->  return true;
->             return isSameTree(root->left, root->right);
-> ```
->
-> </details>
->
-> **Symmetric Tree (LC-101):** copy pe likh: `1, 2, 2, 3, 4, 4, 3`.
->
-> - Same Tree jaisa (seedha) milaya to kahan toota?
-> - Tedha milaya to?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> SEEDHA
-> left 2 ka left   3       right 2 ka left    4       alag, yahin toota
->
-> TEDHA
-> left 2 ka left   3       right 2 ka right   3       same
-> left 2 ka right  4       right 2 ka left    4       same   ->   true
-> ```
 >
 > </details>
 >
@@ -1135,19 +960,6 @@ Output: true
 Kyun:   sirf ek node, dono taraf khaali. Khaali ka aaina khaali.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-       1
-     /   \
-    2     2
-   / \   / \
-  3   4 4   3
-bahar-bahar 3 = 3, andar-andar 4 = 4 -> true
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -1227,6 +1039,29 @@ upar SAME TREE ka bhai.
 >
 > </details>
 
+> [!CAUTION]
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
+>
+> **Symmetric Tree (LC-101):** copy pe likh: `1, 2, 2, 3, 4, 4, 3`.
+>
+> - Same Tree jaisa (seedha) milaya to kahan toota?
+> - Tedha milaya to?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> ```
+> SEEDHA
+> left 2 ka left   3       right 2 ka left    4       alag, yahin toota
+>
+> TEDHA
+> left 2 ka left   3       right 2 ka right   3       same
+> left 2 ka right  4       right 2 ka left    4       same   ->   true
+> ```
+>
+> </details>
+>
+> </details>
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1279,21 +1114,6 @@ Binary tree diya hai.
 Kinhi bhi do node ke beech sabse lamba rasta kitna hai, wo edges ki ginti me lautao.
 Rasta root se guzre, ye zaroori nahi.
 
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Yahan tu phisla tha (14-Dec).**
->
-> ```
->       1
->      / \
->     2   3          2 - 1 - 3  ka diameter?
-> ```
->
-> Tune bola **3**. Tune DABBE gine (2, 1, 3).
-> Ye sawaal **LAKEEREIN** ginta hai: `2 - 1` ek, `1 - 3` do. Jawab **2**.
->
-> Isiliye code me `left + right` (1 + 1), `+ 1` nahi.
-> Ginti shuru karne se pehle khud se poochh: **"lakeer gin raha hoon ya dabbe?"**
-
 **Example 1**
 ```
 Input:  root = [1,2,3,4,5]
@@ -1328,18 +1148,20 @@ Kyun:          1
         root se sabse lamba (1 -> 2 -> 3 -> 5) sirf 3 edge.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-      1
-     / \
-    2   3
-   / \
-  4   5
-4 - 2 - 1 - 3 = 3 EDGE (node nahi gine)
-```
-
-</details>
+> [!TIP]
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **Yahan tu phisla tha (14-Dec).**
+>
+> ```
+>       1
+>      / \
+>     2   3          2 - 1 - 3  ka diameter?
+> ```
+>
+> Tune bola **3**. Tune DABBE gine (2, 1, 3).
+> Ye sawaal **LAKEEREIN** ginta hai: `2 - 1` ek, `1 - 3` do. Jawab **2**.
+>
+> Isiliye code me `left + right` (1 + 1), `+ 1` nahi.
+> Ginti shuru karne se pehle khud se poochh: **"lakeer gin raha hoon ya dabbe?"**
 
 **JOD ↑**
 
@@ -1422,37 +1244,9 @@ upar MAX DEPTH se milta-julta (neeche se height upar laana).
 > </details>
 >
 > </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> `maxDia = left + right` (max nahi, overwrite) · diameter return (height bhejni thi)
->
-> (14-Dec, sheet jaanch) `2 - 1 - 3` ka diameter 3 bola: dabbe gine, lakeerein (edges) nahi. 2 lakeer = 2 = `left + right` (1 + 1), `+ 1` nahi.
->
-> </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>Dhaancha = Max Depth (upar wala), aur Diameter me kya badla (khol)</summary>
->
-> ```
-> if (!root)
->     return 0;
-> int left = height(root->left);
-> int right = height(root->right);
->                                                    <- yahan ek line
-> return 1 + max(left, right);                       (upar ko HEIGHT bhejo)
-> ```
->
-> Ab har sawaal me sirf "kya badla":
-> ```
-> Diameter of Binary Tree (LC-543)                   int height(TreeNode *root, int &maxDia)
->     maxDia = max(maxDia, left + right);            (left + right = lakeerein, + 1 NAHI)
->     shuru maxDia = 0,   jawab = maxDia             (return wali height nahi)
-> ```
->
-> </details>
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
 > **OVERWRITE KA JAAL (Diameter, LC-543):** seedha `maxDia = left + right` likha to?
 >
@@ -1472,102 +1266,6 @@ upar MAX DEPTH se milta-julta (neeche se height upar laana).
 > <details><summary>Atak gaya? Khol</summary>
 >
 > - `max(maxDia, left + right)` = max(4, 3) = 4. 4 bacha raha.
->
-> </details>
->
-> **DABBE ya LAKEER (Diameter, LC-543):** `2 - 1 - 3` ka diameter kitna?
->
-> **Raasta:** `2 - 1 - 3` me dabbon pe nahi, beech ki lakeeron pe ungli rakh ke gin.
->
-> - Kitni lakeerein?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 2: `2 - 1` ek, `1 - 3` do.
-> - Yahi left 1 + right 1 hai. Isliye `+ 1` nahi.
->
-> </details>
->
-> <details><summary>Maximum Path Sum me kya badla (khol)</summary>
->
-> ```
-> Binary Tree Maximum Path Sum (LC-124)              <- Diameter hi, height ki jagah SUM
->     int left = max(0, maxDepth(root->left, maxSum));      (minus wali daal mat lo)
->     int right = max(0, maxDepth(root->right, maxSum));
->     maxSum = max(maxSum, root->val + left + right);
->     return root->val + max(left, right);           (upar sirf EK taraf jaa sakta)
->     shuru maxSum = INT_MIN,   jawab = maxSum
-> ```
->
-> </details>
->
-> **MINUS KA JAAL (Maximum Path Sum, LC-124):** `max(0, ...)` nahi lagaya to? Aur `maxSum = 0` se shuru kiya to?
-> ```
-> [2, -1]   (sahi 2)      bina max(0, ...):   2 + (-1) = 1              (GALAT)
-> [-3]      (sahi -3)     maxSum = 0 se:      max(0, -3) = 0            (GALAT)
-> ```
->
-> - `[2, -1]` pe `max(0, -1)` lagaya to 2 pe kitna bana?
-> - `[-3]` pe `maxSum = INT_MIN` se shuru kiya to kya aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 2 + 0 = 2, sahi. Minus wali daal li hi nahi.
-> - max(INT_MIN, -3) = -3, sahi.
->
-> </details>
->
-> **Copy pe likh:** `-10, 9, 20, null, null, 15, 7` pe Max Path Sum. 20 wale node pe khada ho.
->
-> - maxSum kya bana?
-> - Upar kya gaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 15 + 20 + 7 = 42, dono taraf.
-> - 20 + max(15, 7) = 35, sirf EK taraf.
->
-> </details>
->
-> <details><summary>Balanced me kya badla (khol)</summary>
->
-> ```
-> Balanced Binary Tree (LC-110)                      <- -1 = "toota hua"
->     int left = maxDepth(root->left);
->     if (left == -1)                                (left aate hi, right pe jaane se pehle)
->         return -1;
->     int right = maxDepth(root->right);
->     if (right == -1)
->         return -1;
->     if (abs(left - right) > 1)
->         return -1;
->     jawab = maxDepth(root) != -1
-> ```
->
-> </details>
->
-> **HAR NODE KA JAAL (Balanced Binary Tree, LC-110):** farak sirf root pe dekha to? Aur left se -1 aaya phir bhi aage hisaab kiya to?
->
-> test case: `1, 2, 2, 3, null, null, 3, 4, null, null, 4`   (sahi false)
-> ```
->         1
->        / \
->       2   2
->      /     \
->     3       3
->    /         \
->   4           4
-> ```
->
-> **Raasta:** root pe height gin: left 3, right 3, farak 0. Root theek lagta hai.
->
-> - Ab ungli left wale 2 pe rakh: uska left kitna, right kitna?
-> - Dono 2 se -1 aaye par jaancha nahi: root pe -1 aur -1 ka farak kitna?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Left 2, right 0. Farak 2 = toota. Isliye farak HAR node pe dekho.
-> - Farak 0, sab "theek" lagega = galat true. Isliye -1 aate hi turant `return -1`.
 >
 > </details>
 >
@@ -1658,42 +1356,6 @@ Output: 2
 Kyun:   2 ka left bachcha -1. [2] akela = 2, [2,-1] = 1. -1 lena ghaata, isliye 2.
 ```
 
-**DIAMETER vs MAX PATH SUM (line-by-line):**
-
-```
-DIAMETER (upar)                      MAX PATH SUM
--------------------------            -------------------------------------
-left  = height(L, maxDia)            left  = max(0, maxDepth(L, maxSum))   <- neg arm -> 0
-right = height(R, maxDia)            right = max(0, maxDepth(R, maxSum))
-maxDia = max(maxDia, left+right)     maxSum = max(maxSum, left + root->val + right)  <- +root
-return 1 + max(left,right)           return root->val + max(left,right)           <- val, 1 nahi
-```
-
-**Chauraha (junction):**
-
-```
-         root
-        /    \
-    Lgain    Rgain      parent ko : root + max(L,R)   [EK sadak hi upar ja sakti]
-                        answer me : L + root + R      [junction pe DONO sadak, upar nahi]
-```
-
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
-
-```
-           -10
-          /   \
-         9     20
-              /  \
-            15    7
-    @15 -> return 15   |   @7 -> return 7
-    @20 : maxSum = 15 + 20 + 7 = 42 ;   return 20 + max(15,7) = 35
-    @9  -> return 9
-    @-10: maxSum = max(42, 9 + (-10) + 35) = 42 ;   return -10 + max(9,35) = 25
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -1777,6 +1439,48 @@ upar DIAMETER ka bhai.
 > `maxSum = 0` ([-3] pe galat) · arm seedha `left` / `right` (minus baah bhi li)
 >
 > 0 se clamp (`max(0, ...)`) dry run nahi kiya isliye nahi nikla, sheet se dekhna pada. Ye sochne se nahi, dry run se nikalta hai.
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL AUR DRY RUN</b> (template ke baad khol)</summary>
+>
+> **MINUS KA JAAL (Maximum Path Sum, LC-124):** `max(0, ...)` nahi lagaya to? Aur `maxSum = 0` se shuru kiya to?
+> ```
+> [2, -1]   (sahi 2)      bina max(0, ...):   2 + (-1) = 1              (GALAT)
+> [-3]      (sahi -3)     maxSum = 0 se:      max(0, -3) = 0            (GALAT)
+> ```
+>
+> - `[2, -1]` pe `max(0, -1)` lagaya to 2 pe kitna bana?
+> - `[-3]` pe `maxSum = INT_MIN` se shuru kiya to kya aaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 2 + 0 = 2, sahi. Minus wali daal li hi nahi.
+> - max(INT_MIN, -3) = -3, sahi.
+>
+> </details>
+>
+> **Chauraha (junction):**
+> ```
+>          root
+>         /    \
+>     Lgain    Rgain      parent ko : root + max(L,R)   [EK sadak hi upar ja sakti]
+>                         answer me : L + root + R      [junction pe DONO sadak, upar nahi]
+> ```
+>
+> **DRY-RUN:**
+> ```
+>            -10
+>           /   \
+>          9     20
+>               /  \
+>             15    7
+>     @15 -> return 15   |   @7 -> return 7
+>     @20 : maxSum = 15 + 20 + 7 = 42 ;   return 20 + max(15,7) = 35
+>     @9  -> return 9
+>     @-10: maxSum = max(42, 9 + (-10) + 35) = 42 ;   return -10 + max(9,35) = 25
+> ```
 >
 > </details>
 
@@ -1864,21 +1568,6 @@ Kyun:   1 -> right 2 -> right 3, ek seedhi line.
         root 1 pe left height 0, right height 2. Farak 2 > 1.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-        1
-       / \
-      2   2
-     / \
-    3   3
-   / \
-  4   4
-root pe: left height 3, right height 1 -> farak 2 > 1 -> false
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -1964,10 +1653,34 @@ upar MAX DEPTH ka bhai.
 > </details>
 >
 > </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
+> **HAR NODE KA JAAL (Balanced Binary Tree, LC-110):** farak sirf root pe dekha to? Aur left se -1 aaya phir bhi aage hisaab kiya to?
 >
-> left se `-1` aaya phir bhi aage hisaab · sirf root pe `abs(left - right) > 1` check (andar ka node chhoota)
+> test case: `1, 2, 2, 3, null, null, 3, 4, null, null, 4`   (sahi false)
+> ```
+>         1
+>        / \
+>       2   2
+>      /     \
+>     3       3
+>    /         \
+>   4           4
+> ```
+>
+> **Raasta:** root pe height gin: left 3, right 3, farak 0. Root theek lagta hai.
+>
+> - Ab ungli left wale 2 pe rakh: uska left kitna, right kitna?
+> - Dono 2 se -1 aaye par jaancha nahi: root pe -1 aur -1 ka farak kitna?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Left 2, right 0. Farak 2 = toota. Isliye farak HAR node pe dekho.
+> - Farak 0, sab "theek" lagega = galat true. Isliye -1 aate hi turant `return -1`.
+>
+> </details>
 >
 > </details>
 
@@ -2009,7 +1722,7 @@ bool isBalanced(TreeNode *root) {
 #### ── AKELA SAWAAL (koi parivaar nahi): BUILD TREE, preorder se root, inorder me pivot ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: preorder ka agla = root, inorder me uska index (map) = pivot, pivot ke left wale left subtree, right wale right.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: preorder ka agla = root, inorder me uska index (map) = pivot, pivot ke left wale left subtree, right wale right.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -2046,45 +1759,6 @@ Kyun:   ek hi node, wahi root.
 Input:  preorder = [1,2], inorder = [2,1]
 Output: [1,2]
 Kyun:   preorder ka pehla 1 = root. Inorder me 2, 1 se pehle hai, to 2 = 1 ka LEFT bachcha.
-```
-
-<details><summary>SAAR (dry run ke baad khol)</summary>
-
-```
-VISUAL:   preorder  [3] 9 20 15 7        inorder  9 | 3 | 15 20 7
-                   ^root                           L  root   R
-        -> tree:       3
-                      / \
-                     9   20
-                        /  \
-                      15    7
-```
-
-</details>
-
-<details><summary>DRY-RUN (dry run ke baad khol)</summary>
-
-```
-DRY-RUN (rootIndex aage badhta, pivot = inorder me root):
-  solve(0,4): rootIndex=0 -> root=3,  pivot=1 | L=solve(0,0)   R=solve(2,4)
-    solve(0,0): rootIndex=1 -> root=9,  pivot=0 | NULL, NULL   (leaf 9)
-    solve(2,4): rootIndex=2 -> root=20, pivot=3 | L=solve(2,2)   R=solve(4,4)
-      solve(2,2): rootIndex=3 -> root=15, pivot=2 | leaf 15
-      solve(4,4): rootIndex=4 -> root=7,  pivot=4 | leaf 7
-```
-
-</details>
-
-**BF (linear scan) vs OPTIMIZE (map):**
-
-```
-BF (linear scan)  O(n^2)                    OPTIMIZE (map)  O(n) -- sirf jaha badla
------------------------------------------   -----------------------------------------
-solve(int& rootIndex, l, r):
-  int pivot = l;                            int pivot = mp[preorder[rootIndex]];
-  while (inorder[pivot]                       // while-scan HATA -> map O(1)
-        != preorder[rootIndex]) pivot++;
-buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek baar
 ```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
@@ -2159,54 +1833,13 @@ buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek
 > </details>
 >
 > </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> `int rootIndex` (value-pass, `&` nahi) · base `l >= r` · `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya
->
-> </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>Khaas lines (khol)</summary>
->
-> ```
-> Construct Binary Tree from Preorder and Inorder Traversal (LC-105)
-> buildTree:   mp[inorder[i]] = i;                   (value -> index, ek baar)
->              int rootIndex = 0;                    (preorder me agla root kaun)
->              return solve(rootIndex, preorder, inorder, 0, inorder.size() - 1, mp);
->
-> solve(int &rootIndex, preorder, inorder, int l, int r, mp):      (& = sab calls me EK hi ginti)
->     if (l > r)
->         return NULL;
->     int pivot = mp[preorder[rootIndex]];           (inorder me root kahan)
->     rootIndex++;
->     TreeNode *newNode = new TreeNode(inorder[pivot]);
->     newNode->left = solve(rootIndex, preorder, inorder, l, pivot - 1, mp);        (LEFT pehle)
->     newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);
->     return newNode;
-> ```
->
-> </details>
->
-> **PIVOT (Build Tree, LC-105):** `pivot - 1` aur `pivot + 1` kahan lagana? Pivot khud root ban chuka, isliye dono range se BAHAR.
->
-> **Copy pe likh:** preorder `3, 9, 20, 15, 7`, inorder `9, 3, 15, 20, 7`.
->
-> - 3 ka pivot kahan?
-> - Left me kaun gaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Inorder ke index 1 pe.
-> - Sirf 9.
->
-> </details>
+> <details><summary><b>JAAL AUR DRY RUN</b> (template ke baad khol)</summary>
 >
 > **JAAL 1 (Build Tree, LC-105):** `l >= r` likha to?
 >
-> test case wahi: 3 ka pivot 1, to left ki range l = 0, r = 0.
+> test case: preorder `3, 9, 20, 15, 7`, inorder `9, 3, 15, 20, 7`. 3 ka pivot 1, to left ki range l = 0, r = 0.
 >
 > - Is range me kitne node hain?
 > - `>=` likha to 9 ka kya hua?
@@ -2313,6 +1946,33 @@ buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek
 >
 > </details>
 >
+> <details><summary><b>DRY-RUN, saari call ek nazar me</b> (15 aur 7 tak)</summary>
+>
+> ```
+> DRY-RUN (rootIndex aage badhta, pivot = inorder me root):
+>   solve(0,4): rootIndex=0 -> root=3,  pivot=1 | L=solve(0,0)   R=solve(2,4)
+>     solve(0,0): rootIndex=1 -> root=9,  pivot=0 | NULL, NULL   (leaf 9)
+>     solve(2,4): rootIndex=2 -> root=20, pivot=3 | L=solve(2,2)   R=solve(4,4)
+>       solve(2,2): rootIndex=3 -> root=15, pivot=2 | leaf 15
+>       solve(4,4): rootIndex=4 -> root=7,  pivot=4 | leaf 7
+> ```
+>
+> </details>
+>
+> <details><summary><b>BF (linear scan) vs OPTIMIZE (map)</b></summary>
+>
+> ```
+> BF (linear scan)  O(n^2)                    OPTIMIZE (map)  O(n) -- sirf jaha badla
+> -----------------------------------------   -----------------------------------------
+> solve(int& rootIndex, l, r):
+>   int pivot = l;                            int pivot = mp[preorder[rootIndex]];
+>   while (inorder[pivot]                       // while-scan HATA -> map O(1)
+>         != preorder[rootIndex]) pivot++;
+> buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek baar
+> ```
+>
+> </details>
+>
 > </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
@@ -2398,21 +2058,6 @@ Output: 1
 Kyun:   2, 1 ka bachcha hai, aur 1 khud p hai. Isliye 1.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-        3
-      /   \
-     5     1
-    / \   / \
-   6   2 0   8
-      / \
-     7   4
-p=5, q=4: 4 to 5 ke neeche hi hai -> sabse neeche wala common = 5 khud
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -2487,34 +2132,9 @@ p=5, q=4: 4 to 5 ke neeche hi hai -> sabse neeche wala common = 5 khud
 > </details>
 >
 > </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> `if (left == NULL && right != NULL) return right;` (dono khaali pe root gaya)
->
-> </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>Khaas lines (khol)</summary>
->
-> ```
-> Lowest Common Ancestor of a Binary Tree (LC-236)
-> if (!root)
->     return NULL;
-> if (root == p || root == q)
->     return root;                                   (mila, upar bhejo)
-> TreeNode *left = lowestCommonAncestor(root->left, p, q);
-> TreeNode *right = lowestCommonAncestor(root->right, p, q);
-> if (left == NULL)
->     return right;
-> else if (right == NULL)
->     return left;
-> return root;                                       (dono taraf se aaya = ye LCA)
-> ```
->
-> </details>
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
 > **DONO KHAALI KA JAAL (LCA, LC-236):** if me `left == NULL && right != NULL` likha to dono khaali pe root chala jaata
 >
@@ -2621,19 +2241,6 @@ Output: false
 Kyun:   khaali tree me koi rasta hi nahi, to 0 ka jod bhi nahi bana.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-      5
-     / \
-    4   8
-   /   / \
-  11  13  4
-root se LEAF tak poora rasta: 5+4+11 = 20 -> true
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -2708,21 +2315,7 @@ root se LEAF tak poora rasta: 5+4+11 = 20 -> true
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>Khaas lines (khol)</summary>
->
-> ```
-> Path Sum (LC-112)
-> if (!root)
->     return false;
-> if (!root->left && !root->right)                   (LEAF = dono bachche NULL)
->     return root->val == targetSum;                 (sirf LEAF pe)
-> return hasPathSum(root->left, targetSum - root->val)
->     || hasPathSum(root->right, targetSum - root->val);
-> ```
->
-> </details>
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
 > **LEAF KA JAAL (Path Sum, LC-112):** leaf ko neeche se aaye jawab se pehchana, asli bachche dekh ke nahi, to?
 >
@@ -2823,18 +2416,6 @@ Kyun:       1            level 0 : 1
         4       5        level 2 : 4, 5  (alag parent ke hain, par level ek hi)
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-  3          level 0: [3]
- / \
-9   20       level 1: [9,20]
-   /  \
- 15    7     level 2: [15,7]
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -2918,30 +2499,7 @@ Kyun:       1            level 0 : 1
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>BFS dhaancha (chaaron me same, tera hi code) (khol)</summary>
->
-> ```
-> root NULL  ->  khaali jawab lautao                 (Minimum Depth me 0)
-> queue<TreeNode *> q;
-> q.push(root);
-> while (!q.empty()) {
->     int sz = q.size();                             (is level me kitne)
->     for (int i = 0; i < sz; i++) {
->         TreeNode *curr = q.front();
->         q.pop();
->                                                    <- (A) yahan
->         if (curr->left != NULL)
->             q.push(curr->left);
->         if (curr->right != NULL)
->             q.push(curr->right);
->     }
->                                                    <- (B) yahan
-> }
-> ```
->
-> </details>
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
 > **SZ KA JAAL (Level Order, LC-102):** sz pehle nahi pakda, loop me `i < q.size()` likha to?
 >
@@ -2950,17 +2508,6 @@ Kyun:       1            level 0 : 1
 > i < sz           ->   [[3], [9, 20], [15, 7]]
 > i < q.size()     ->   [[3, 9], [20, 15], [7]]      (GALAT, loop me push hua to agla level isi me ghus gaya)
 > ```
->
-> <details><summary>Level Order: kya badla, aur kahan baithta (khol)</summary>
->
-> ```
-> Binary Tree Level Order Traversal (LC-102)
->     sz ke saath:  vector<int> temp;                (while ke ANDAR, har level pe naya)
->     (A)  temp.push_back(curr->val);
->     (B)  ans.push_back(temp);
-> ```
->
-> </details>
 >
 > **TEMP KA JAAL (Level Order, LC-102):** `vector<int> temp;` while ke BAHAR banaya to?
 >
@@ -2975,87 +2522,6 @@ Kyun:       1            level 0 : 1
 >
 > - Pehle level ka 1.
 > - Isliye temp while ke ANDAR, `sz` ke saath. Har level pe naya, khaali.
->
-> </details>
->
-> <details><summary>Right Side View me kya badla (khol)</summary>
->
-> ```
-> Binary Tree Right Side View (LC-199)
->     (A)  if (i == sz - 1)
->              ans.push_back(curr->val);             (level ka AAKHRI)
-> ```
->
-> </details>
->
-> **AAKHRI i KA JAAL (Right Side View, LC-199):** `i == sz` likha to?
->
-> **Raasta:** copy pe likh: `3, 9, 20, null, null, 15, 7` ka ped.
->
-> - Har level pe sz kitna?
-> - Right view me kaun aaya?
-> - 9, 20 wale level pe i ungli pe gin: 0, 1. `i == 2` kabhi aaya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 1, 2, 2.
-> - 3, 20, 7.
-> - Kabhi nahi. Aakhri i `sz - 1` hota hai: `if (i == sz - 1)`
->
-> </details>
->
-> <details><summary>Zigzag me kya badla (khol)</summary>
->
-> ```
-> Binary Tree Zigzag Level Order Traversal (LC-103)  <- Level Order hi, shuru levelCounter = 0, bas (B) pe
->     (B)  if (levelCounter % 2 != 0)
->              reverse(begin(temp), end(temp));
->          levelCounter++;
->          ans.push_back(temp);                      (ulta karne ke BAAD)
-> ```
->
-> </details>
->
-> **COUNTER KA JAAL (Zigzag, LC-103):** `levelCounter++` reverse ki jaanch se PEHLE likha to?
->
-> wahi ped, sahi [[3], [20, 9], [15, 7]]
-> ```
-> counter pehle badhaya:
-> level 0      counter 1      ulta        [3]
-> level 1      counter 2      seedha      [9, 20]      (GALAT, sahi [20, 9])
-> level 2      counter 3      ulta        [7, 15]      (GALAT, sahi [15, 7])
-> ```
-> Jo level seedha rehna tha wo ulta ho gaya. Isliye `levelCounter++` jaanch ke BAAD.
->
-> <details><summary>Minimum Depth me kya badla (khol)</summary>
->
-> ```
-> Minimum Depth of Binary Tree (LC-111)              shuru depth = 0
->     (A)  if (!curr->left && !curr->right)
->              return depth + 1;                     (pehla LEAF = sabse paas)
->     (B)  depth++;                                  (for ke BAHAR, level poora hone pe)
-> ```
->
-> </details>
->
-> **DEPTH KA JAAL (Minimum Depth, LC-111):** DFS se `1 + min(left, right)` kiya to? Aur BFS me `depth++` for ke ANDAR likha to?
-> ```
-> depth++ andar     1, 2, 3, 4, null, null, 5       4 aaya   (sahi 3)
->                   depth har node pe badh gaya
->
-> DFS               2 -> 3 -> 4  (sab right me)     1 aaya   (sahi 3)
-> ```
->
-> **Raasta:** DFS wale me 2 pe ungli rakh. 2 ka left NULL hai, usne 0 diya.
->
-> - Kya 2 leaf hai?
-> - min me kaun jeeta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi, uske right me 3 hai.
-> - NULL ka 0 jeet gaya: 1 + min(0, 1) = 1.
-> - Isliye BFS: pehla asli leaf (dono bachche NULL) hi jawab.
 >
 > </details>
 >
@@ -3151,18 +2617,6 @@ Kyun:       1            level 0 : 1           -> 1
         4 left taraf hai, par us level pe akela hai, to right se bhi wahi dikhta hai.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-  1       <- dikhta 1
- / \
-2   3     <- dikhta 3
- \   \
-  5   4   <- dikhta 4 (5 uske peeche chhup gaya)
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -3231,10 +2685,25 @@ upar LEVEL ORDER ka bhai.
 > </details>
 >
 > </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
+> **AAKHRI i KA JAAL (Right Side View, LC-199):** `i == sz` likha to?
 >
-> `i == sz` (0-based, `sz - 1` chahiye)
+> **Raasta:** copy pe likh: `3, 9, 20, null, null, 15, 7` ka ped.
+>
+> - Har level pe sz kitna?
+> - Right view me kaun aaya?
+> - 9, 20 wale level pe i ungli pe gin: 0, 1. `i == 2` kabhi aaya?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 1, 2, 2.
+> - 3, 20, 7.
+> - Kabhi nahi. Aakhri i `sz - 1` hota hai: `if (i == sz - 1)`
+>
+> </details>
 >
 > </details>
 
@@ -3325,18 +2794,6 @@ Kyun:   level 0 : 1           -> [1]
         level 2 : 4, 5, 6, 7  phir left se right -> [4,5,6,7]
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-  3          level 0: 3            -> [3]
- / \
-9   20       level 1: 9 20 ulta    -> [20,9]
-   /  \
- 15    7     level 2: 15 7 seedha  -> [15,7]
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -3409,10 +2866,20 @@ upar LEVEL ORDER ka bhai.
 > </details>
 >
 > </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
+> **COUNTER KA JAAL (Zigzag, LC-103):** `levelCounter++` reverse ki jaanch se PEHLE likha to?
 >
-> `levelCounter++` reverse check se PEHLE
+> wahi ped, sahi [[3], [20, 9], [15, 7]]
+> ```
+> counter pehle badhaya:
+> level 0      counter 1      ulta        [3]
+> level 1      counter 2      seedha      [9, 20]      (GALAT, sahi [20, 9])
+> level 2      counter 3      ulta        [7, 15]      (GALAT, sahi [15, 7])
+> ```
+> Jo level seedha rehna tha wo ulta ho gaya. Isliye `levelCounter++` jaanch ke BAAD.
 >
 > </details>
 
@@ -3501,19 +2968,6 @@ Output: 2
 Kyun:   1 ka left bachcha 2 hai, to 1 leaf nahi. Leaf 2 tak: 1 -> 2 = 2 node.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-    3
-   / \
-  9   20       9 ke dono bachche null = leaf
-     /  \
-   15    7
-sabse PAAS wala leaf maanga: 3 -> 9 = 2 node
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -3596,6 +3050,32 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 
+> [!CAUTION]
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
+>
+> **DEPTH KA JAAL (Minimum Depth, LC-111):** DFS se `1 + min(left, right)` kiya to? Aur BFS me `depth++` for ke ANDAR likha to?
+> ```
+> depth++ andar     1, 2, 3, 4, null, null, 5       4 aaya   (sahi 3)
+>                   depth har node pe badh gaya
+>
+> DFS               2 -> 3 -> 4  (sab right me)     1 aaya   (sahi 3)
+> ```
+>
+> **Raasta:** DFS wale me 2 pe ungli rakh. 2 ka left NULL hai, usne 0 diya.
+>
+> - Kya 2 leaf hai?
+> - min me kaun jeeta?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Nahi, uske right me 3 hai.
+> - NULL ka 0 jeet gaya: 1 + min(0, 1) = 1.
+> - Isliye BFS: pehla asli leaf (dono bachche NULL) hi jawab.
+>
+> </details>
+>
+> </details>
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -3639,7 +3119,7 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 #### ── AKELA SAWAAL (koi parivaar nahi): KTH SMALLEST IN BST, inorder = sorted ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder (left, root, right) apne aap sorted aata hai, usme se k-va number (index k - 1).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: BST ka inorder (left, root, right) apne aap sorted aata hai, usme se k-va number (index k - 1).**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -3677,21 +3157,6 @@ Input:  root = [5,3,6,2,4,null,null,1], k = 6
 Output: 6
 Kyun:   wahi tree: 1, 2, 3, 4, 5, 6. Chhatha = 6 (sabse bada).
 ```
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-        5
-       / \
-      3   6
-     / \
-    2   4
-   /
-  1
-chhote se bade: 1 2 3 4 5 6 -> teesra = 3
-```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -3755,34 +3220,9 @@ chhote se bade: 1 2 3 4 5 6 -> teesra = 3
 > </details>
 >
 > </details>
->
-> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
->
-> `ans[k]` (k 1-based)
->
-> </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>Khaas lines (khol)</summary>
->
-> ```
-> Kth Smallest Element in a BST (LC-230)
-> inorder(root, res):
->     if (!root)
->         return;
->     inorder(root->left, res);
->     res.push_back(root->val);                      (BEECH me = sorted)
->     inorder(root->right, res);
->
-> kthSmallest:
->     vector<int> ans;
->     inorder(root, ans);
->     return ans[k - 1];                             (k 1 se, index 0 se)
-> ```
->
-> </details>
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
 > **INDEX KA JAAL (Kth Smallest, LC-230):** `ans[k]` likha to?
 >
@@ -3836,7 +3276,7 @@ int kthSmallest(TreeNode *root, int k) {
 #### ── AKELA SAWAAL (koi parivaar nahi): VALIDATE BST, min / max ki range neeche bhejo ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har node ko ek range (mini, maxi) milti, left me jaate maxi = root, right me jaate mini = root.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har node ko ek range (mini, maxi) milti, left me jaate maxi = root, right me jaate mini = root.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -3882,19 +3322,6 @@ Output: false
 Kyun:   left me 2 aur right me 2, dono root 2 ke barabar. Barabar nahi chalega.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-     5
-    / \
-   4   6
-      / \
-     3   7
-3 < 6 theek, par 3 bhi 5 ke RIGHT hisse me hai -> 5 se bada chahiye tha -> false
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -3919,7 +3346,7 @@ upar KTH SMALLEST ka bhai.
 >       / \
 >      3   7
 >
-> solve(root, LLONG_MIN, LLONG_MAX);               INT_MAX se: akela [2147483647] pe galat false
+> solve(root, LLONG_MIN, LLONG_MAX);               mini, maxi = long long.  INT_MAX se: akela [2147483647] pe galat false
 >
 > if (root == NULL)
 >     return true;
@@ -3984,25 +3411,7 @@ upar KTH SMALLEST ka bhai.
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> <details><summary>Khaas lines (khol)</summary>
->
-> ```
-> Validate Binary Search Tree (LC-98)
-> shuru:  solve(root, LLONG_MIN, LLONG_MAX);         (INT_MAX se shuru kiya to akela [2147483647] pe galat false)
->
-> solve(root, long long mini, long long maxi):
->     if (root == NULL)
->         return true;
->     if (root->val <= mini || root->val >= maxi)    (ek bhi tooti = galat, barabar bhi galat)
->         return false;
->     bool left = solve(root->left, mini, root->val);    (left me jaate: maxi = root)
->     bool right = solve(root->right, root->val, maxi);  (right me jaate: mini = root)
->     return left && right;
-> ```
->
-> </details>
+> <details><summary><b>JAAL</b> (template ke baad khol)</summary>
 >
 > **RANGE KA JAAL (Validate BST, LC-98):** sirf turant wale bachche se milaya, upar ki range nahi dekhi, to?
 >

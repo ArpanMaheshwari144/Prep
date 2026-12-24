@@ -132,98 +132,6 @@ Kyun:   non-zero 4, 5, 6 usi order me aage, teeno 0 end me.
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> Dhaancha = Move Zeroes (tera hi code):
-> ```
-> int slow = 0, fast = 0;
-> while (fast < nums.size()) {
->     if (nums[fast] != 0) {                         <- (A) shart
->         swap(nums[slow], nums[fast]);              <- (B) andar ka kaam
->         slow++;
->     }
->     fast++;                                        (har baar, if ke bahar)
-> }
->                                                    <- (C) return (Move Zeroes me kuch nahi)
-> ```
->
-> Ab baaki do me sirf (A) / (B) / (C) me kya badla:
-> ```
-> Remove Duplicates from Sorted Array (LC-26)
->     (A)  if (nums[slow] != nums[fast]) {           (0 se nahi, slow wale se milao)
->     (B)      slow++;                               (pehle aage)
->              nums[slow] = nums[fast];              (phir likho)
->          }
->     (C)  return slow + 1;                          (kitne unique)
->
->
-> Remove Element (LC-27)
->     (A)  if (nums[fast] != val) {
->     (B)      nums[slow] = nums[fast];              (pehle likho)
->              slow++;                               (phir aage: upar wale se ULTA)
->          }
->     (C)  return slow;                              (kitne bache)
-> ```
->
-> **JAAL 1: Remove Duplicates (LC-26) me order ulta kiya to?** test case: nums = [1, 1, 2]   (sahi: [1, 2], k = 2)
-> ```
-> pehle likha, phir slow++:
-> fast = 0   1 vs 1   same, chhoda
-> fast = 1   1 vs 1   same, chhoda
-> fast = 2   1 vs 2   naya  ->  index 0 pe likha   [2, 1, 2]   slow = 1
-> pehle do = [2, 1]   (GALAT, 1 ke upar hi likh diya)
-> ```
->
-> - fast = 2 pe slow kis number pe khada tha?
-> - Naya 2 kahan likhna tha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Pichhle unique 1 pe. Seedha likha to wahi 1 mit gaya.
-> - Pichhle unique ke AGLE cell pe: pehle `slow++`, phir `nums[slow] = nums[fast]`.
->
-> </details>
->
-> **JAAL 2: Remove Element (LC-27) me order ulta kiya to?** test case: nums = [3, 2, 2, 3], val = 3   (sahi: [2, 2], k = 2)
-> ```
-> pehle slow++, phir likha:
-> fast = 0   3 = val   chhoda
-> fast = 1   2 rakhna  ->  slow = 1, wahan likha   [3, 2, 2, 3]
-> fast = 2   2 rakhna  ->  slow = 2, wahan likha   [3, 2, 2, 3]
-> fast = 3   3 = val   chhoda
-> pehle do = [3, 2]   (GALAT, index 0 pe 3 reh gaya)
-> ```
->
-> Remove Duplicates me index 0 ka pehla 1 apne aap pakka tha.
->
-> - Yahan index 0 ka 3 rakhna hai kya?
-> - To slow = 0 pe pehle likhoge ya pehle aage badhoge?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 3 nahi rakhna, isliye pehla 2 index 0 pe hi jaayega.
-> - Pehle likho `nums[slow] = nums[fast]`, phir `slow++`.
->
-> </details>
->
-> **RETURN: `slow` ya `slow + 1`?** Upar ke dono test case sahi order se chala. Ant me slow wale cell pe ungli rakh.
->
-> - Wahan rakha hua number hai, ya agli khaali jagah?
-> - Index 0 se gin: kitne rakhe?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> Remove Duplicates    [1, 2, 2]       slow = 1    aakhri unique 2 pe khada
-> Remove Element       [2, 2, 2, 3]    slow = 2    agli khaali jagah pe khada
-> ```
->
-> - Dono me index 0 aur 1 pe rakhe hain, yaani 2 number.
-> - Remove Duplicates: slow = 1, chahiye 2, isliye `return slow + 1`.
-> - Remove Element: slow = 2, chahiye 2, isliye `return slow`.
->
-> </details>
->
 > <details><summary><b>BOARD PE DRY RUN: Move Zeroes (LC-283), nums = [0, 1, 0, 3, 12]</b> (slow kab khada, kab hila)</summary>
 >
 > ```
@@ -268,8 +176,6 @@ Kyun:   non-zero 4, 5, 6 usi order me aage, teeno 0 end me.
 > ```
 >
 > `fast` har kadam hila. `slow` sirf tab hila jab non-zero mila.
->
-> </details>
 >
 > </details>
 
@@ -408,6 +314,30 @@ upar MOVE ZEROES ka bhai.
 > - **do ungli:** `slow` = pichhle unique ka index, `fast` = padhne wali.
 > - **naya mila to pehle `slow++`, phir likho:** Move Zeroes se ULTA. Pehle likhta to 1 mit jaata.
 > - **`return slow + 1`:** slow index hai, ginti nahi.
+>
+> </details>
+>
+> </details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL: order ulta kiya to?</b> (template ke baad khol)</summary>
+>
+> test case: nums = [1, 1, 2]   (sahi: [1, 2], k = 2)
+> ```
+> pehle likha, phir slow++:
+> fast = 0   1 vs 1   same, chhoda
+> fast = 1   1 vs 1   same, chhoda
+> fast = 2   1 vs 2   naya  ->  index 0 pe likha   [2, 1, 2]   slow = 1
+> pehle do = [2, 1]   (GALAT, 1 ke upar hi likh diya)
+> ```
+>
+> - fast = 2 pe slow kis number pe khada tha?
+> - Naya 2 kahan likhna tha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Pichhle unique 1 pe. Seedha likha to wahi 1 mit gaya.
+> - Pichhle unique ke AGLE cell pe: pehle `slow++`, phir `nums[slow] = nums[fast]`.
 >
 > </details>
 >
@@ -552,6 +482,55 @@ upar MOVE ZEROES aur REMOVE DUP ka bhai.
 >
 > </details>
 
+> [!CAUTION]
+> <details><summary><b>JAAL: order ulta kiya to?</b> (template ke baad khol)</summary>
+>
+> test case: nums = [3, 2, 2, 3], val = 3   (sahi: [2, 2], k = 2)
+> ```
+> pehle slow++, phir likha:
+> fast = 0   3 = val   chhoda
+> fast = 1   2 rakhna  ->  slow = 1, wahan likha   [3, 2, 2, 3]
+> fast = 2   2 rakhna  ->  slow = 2, wahan likha   [3, 2, 2, 3]
+> fast = 3   3 = val   chhoda
+> pehle do = [3, 2]   (GALAT, index 0 pe 3 reh gaya)
+> ```
+>
+> Remove Duplicates me index 0 ka pehla 1 apne aap pakka tha.
+>
+> - Yahan index 0 ka 3 rakhna hai kya?
+> - To slow = 0 pe pehle likhoge ya pehle aage badhoge?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 3 nahi rakhna, isliye pehla 2 index 0 pe hi jaayega.
+> - Pehle likho `nums[slow] = nums[fast]`, phir `slow++`.
+>
+> </details>
+>
+> </details>
+>
+> <details><summary><b>RETURN: <code>slow</code> ya <code>slow + 1</code>?</b> (template ke baad khol)</summary>
+>
+> REMOVE DUPLICATES ka [1, 1, 2] aur yahan ka [3, 2, 2, 3] sahi order se chala. Ant me slow wale cell pe ungli rakh.
+>
+> - Wahan rakha hua number hai, ya agli khaali jagah?
+> - Index 0 se gin: kitne rakhe?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> ```
+> Remove Duplicates    [1, 2, 2]       slow = 1    aakhri unique 2 pe khada
+> Remove Element       [2, 2, 2, 3]    slow = 2    agli khaali jagah pe khada
+> ```
+>
+> - Dono me index 0 aur 1 pe rakhe hain, yaani 2 number.
+> - Remove Duplicates: slow = 1, chahiye 2, isliye `return slow + 1`.
+> - Remove Element: slow = 2, chahiye 2, isliye `return slow`.
+>
+> </details>
+>
+> </details>
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -684,115 +663,6 @@ Kyun:   peeche se "ba" banta hai, "ab" nahi.
 > - **left = 0, right = `s.size() - 1`** (size nahi, aakhri index).
 > - **alag mile -> turant `return false`.** Same -> `left++`, `right--`.
 > - **koi mismatch nahi -> true.** Beech ka akela character khud se same, farak nahi.
->
-> </details>
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> Dhaancha (chaaron me same, tera hi code): dono edges se andar aao, milao
-> ```
-> int left = 0, right = s.size() - 1;
-> while (left <= right) {
->     if (s[left] != s[right])
->         return false;
->     left++;
->     right--;
-> }
-> return true;
-> ```
->
-> Ab har sawaal me sirf "kya badla":
-> ```
-> Valid Palindrome (Simple)
->     yahi dhaancha, kuch nahi badla
->
->
-> Valid Palindrome (LC-125)                          <- upar wala, bas character / digit ke alawa sab chhodo
->     if (tolower(s[left]) == tolower(s[right])) {
->         left++;
->         right--;
->     }
->     else if (!isalnum(s[left]))
->         left++;
->     else if (!isalnum(s[right]))
->         right--;
->     else
->         return false;
->
->
-> Valid Palindrome II (LC-680)                       <- upar wala, bas ek character hata sakte
->     if (s[left] != s[right])
->         return isPalindrome(s, left + 1, right)    (left wala hatao)
->             || isPalindrome(s, left, right - 1);   (right wala hatao)
->     left++, right-- aur ant me return true  waise hi
->     isPalindrome(s, left, right) = upar ka dhaancha hi, bas left / right bahar se aaye
->
->
-> Reverse Vowels of a String (LC-345)                <- milao nahi, ADLA-BADLI
->     isVowel: a e i o u, aur bade A E I O U bhi
->     while (left < right) {
->         if (isVowel(s[left]) && isVowel(s[right])) {
->             swap(s[left], s[right]);
->             left++;
->             right--;
->         }
->         else if (!isVowel(s[left]))
->             left++;
->         else
->             right--;
->     }
->     return s;
-> ```
->
-> **Valid Palindrome II (LC-680) me DO raaste kyun, ek kyun nahi?** test case: s = "abcca"   (sahi jawab: true)
-> ```
-> sirf right wala hataane ka raasta rakha:
-> left 0 (a)   right 4 (a)   same, dono andar
-> left 1 (b)   right 3 (c)   alag  ->  right wala c hataya
-> bacha "bc"   palindrome nahi  ->  false   (GALAT)
-> ```
->
-> - Ab left wala b hata ke dekh: kya bacha?
-> - Pehle se pata tha kaunsa hatana hai?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - "cc" bacha, palindrome, true.
-> - Pehle se pata nahi chalta. Isliye dono raaste `||` se.
->
-> </details>
->
-> <details><summary><b>BOARD PE DRY RUN: Valid Palindrome II (LC-680), s = "abcca"</b> (alag mile to left / right kahan se)</summary>
->
-> ```
-> KADAM 1    'a' vs 'a'   ->   same, dono andar
->            pehle                                  ab
->            a      b      c      c      a          a      b      c      c      a
->            ^                           ^                 ^             ^
->            left                        right             left          right
->            left 0 se 1,  right 4 se 3
->
-> KADAM 2    'b' vs 'c'   ->   alag, ab ek hatao
->            a      b      c      c      a
->                   ^             ^
->                   left          right
->            pehle left wala hatao:  isPalindrome(s, left + 1, right) = isPalindrome(s, 2, 3)
->
-> KADAM 3    helper ke andar, shuru left = 2, right = 3:  'c' vs 'c'   ->   same
->            pehle                                  ab
->            a      b      c      c      a          a      b      c      c      a
->                          ^      ^                               ^      ^
->                          left   right                           right  left
->            left 2 se 3,  right 3 se 2
->
-> KADAM 4    left 3 > right 2, loop khatam   ->   helper ne true diya
->            || ka pehla hissa true, isliye right wala hata ke dekhna hi nahi pada
->
-> jawab true
-> ```
 >
 > </details>
 >
@@ -1115,6 +985,60 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 >
 > </details>
 
+> [!CAUTION]
+> <details><summary><b>JAAL: DO raaste kyun, ek kyun nahi?</b> (template ke baad khol)</summary>
+>
+> test case: s = "abcca"   (sahi jawab: true)
+> ```
+> sirf right wala hataane ka raasta rakha:
+> left 0 (a)   right 4 (a)   same, dono andar
+> left 1 (b)   right 3 (c)   alag  ->  right wala c hataya
+> bacha "bc"   palindrome nahi  ->  false   (GALAT)
+> ```
+>
+> - Ab left wala b hata ke dekh: kya bacha?
+> - Pehle se pata tha kaunsa hatana hai?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - "cc" bacha, palindrome, true.
+> - Pehle se pata nahi chalta. Isliye dono raaste `||` se.
+>
+> </details>
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: Valid Palindrome II (LC-680), s = "abcca"</b> (alag mile to left / right kahan se)</summary>
+>
+> ```
+> KADAM 1    'a' vs 'a'   ->   same, dono andar
+>            pehle                                  ab
+>            a      b      c      c      a          a      b      c      c      a
+>            ^                           ^                 ^             ^
+>            left                        right             left          right
+>            left 0 se 1,  right 4 se 3
+>
+> KADAM 2    'b' vs 'c'   ->   alag, ab ek hatao
+>            a      b      c      c      a
+>                   ^             ^
+>                   left          right
+>            pehle left wala hatao:  isPalindrome(s, left + 1, right) = isPalindrome(s, 2, 3)
+>
+> KADAM 3    helper ke andar, shuru left = 2, right = 3:  'c' vs 'c'   ->   same
+>            pehle                                  ab
+>            a      b      c      c      a          a      b      c      c      a
+>                          ^      ^                               ^      ^
+>                          left   right                           right  left
+>            left 2 se 3,  right 3 se 2
+>
+> KADAM 4    left 3 > right 2, loop khatam   ->   helper ne true diya
+>            || ka pehla hissa true, isliye right wala hata ke dekhna hi nahi pada
+>
+> jawab true
+> ```
+>
+> </details>
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1358,27 +1282,6 @@ Kyun:   dono sire wale 4 (index 0 aur 4): chhoti 4 x distance 4 = 16.
         beech ki koi bhi jodi chhoti hai ya paas hai, isse kam.
 ```
 
-
-<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
-
-```
-height
-  8 |     #              #
-  7 |     #  ~  ~  ~  ~  #  ~  #        # = line   ~ = ruka paani
-  6 |     #  #  ~  ~  ~  #  ~  #
-  5 |     #  #  ~  #  ~  #  ~  #
-  4 |     #  #  ~  #  #  #  ~  #
-  3 |     #  #  ~  #  #  #  #  #
-  2 |     #  #  #  #  #  #  #  #
-  1 |  #  #  #  #  #  #  #  #  #
-     +---------------------------
-index  0  1  2  3  4  5  6  7  8
-sirf do line (1 aur 8) chuni, beech wali lines paani nahi rokti (wo bas khadi hain).
-paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1409,6 +1312,26 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 > **YE TEMPLATE YAHAN KYUN?**
 > - **dono edge se kyun:** distance sabse bada wahin. Andar aate gaye to distance sirf ghatega.
 > - **chhoti ungli hi kyun:** paani wahi rok rahi hai. Use hataye bina area badh hi nahi sakta.
+
+<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
+
+```
+height
+  8 |     #              #
+  7 |     #  ~  ~  ~  ~  #  ~  #        # = line   ~ = ruka paani
+  6 |     #  #  ~  ~  ~  #  ~  #
+  5 |     #  #  ~  #  ~  #  ~  #
+  4 |     #  #  ~  #  #  #  ~  #
+  3 |     #  #  ~  #  #  #  #  #
+  2 |     #  #  #  #  #  #  #  #
+  1 |  #  #  #  #  #  #  #  #  #
+     +---------------------------
+index  0  1  2  3  4  5  6  7  8
+sirf do line (1 aur 8) chuni, beech wali lines paani nahi rokti (wo bas khadi hain).
+paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1483,11 +1406,6 @@ upar CONTAINER ka bhai.
 
 </details>
 
-> [!CAUTION]
-> **Return:** sawaal 1 se ginta. `[2, 7, 11, 15]`, target 9, ungli index 0 aur 1 pe, jawab `[1, 2]`. Isliye `{left + 1, right + 1}`.
->
-> **`<` kyun, `<=` nahi:** ek hi index do baar gin jaata.
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1501,7 +1419,7 @@ upar CONTAINER ka bhai.
 >
 > int left = 0,  right = nums.size() - 1;
 >
-> while (left < right)
+> while (left < right)                         <= nahi: ek hi index do baar gin jaata
 >
 >     if (nums[left] + nums[right] == target)
 >         return {left + 1, right + 1};        2 + 7 = 9, index 0 aur 1, sawaal 1 se ginta
@@ -1703,66 +1621,6 @@ Output: [0,0,0]
 Kyun:   0 + 0 + 0 = 0. ek hi group.
 ```
 
-> [!CAUTION]
-> **JAAL: 3Sum (LC-15) me dohraaye chhode, par uske baad ka `low++`, `high--` nahi kiya to?** test case: nums = [-2, 0, 0, 2, 2], i = 0, sum = 2
-> ```
-> low = 1, high = 4     0 + 2 = 2     mila
->                       low  doosre 0 tak gaya      ->  low = 2
->                       high pehle 2 tak aaya       ->  high = 3
->
-> low = 2, high = 3     0 + 2 = 2     PHIR mila
->                       bagal me same koi nahi      ->  low = 2, high = 3, koi nahi hila
->
-> low = 2, high = 3     wahi round, wahi group baar-baar, loop kabhi nahi rukta
-> ```
->
-> - Dohraaye chhodne ke baad ungli kis pe khadi hai: naye number pe ya aakhri dohre pe?
-> - To ab kya karna baaki?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Aakhri dohre pe khadi hai.
-> - Ek kadam aur, dono: `low++;` aur `high--;`
->
-> </details>
->
-> <details><summary><b>BOARD PE DRY RUN: 3Sum (LC-15), nums = [-2, 0, 0, 2, 2]</b> (dohra chhodne ke baad low / high kahan khade)</summary>
->
-> ```
-> KADAM 1    i = 0, sum = 2:   0 + 2 = 2   ->   mila, ans me [0, 2, -2]
->            -2    0     0     2     2
->            ^     ^                 ^
->            i     low               high
->
-> KADAM 2    low ke bagal me bhi 0   ->   dohra chhodo, low++
->            pehle                             ab
->            -2    0     0     2     2         -2    0     0     2     2
->            ^     ^                 ^         ^           ^           ^
->            i     low               high      i           low         high
->            low 1 se 2,  high 4 pe hi KHADA
->
-> KADAM 3    high ke bagal me bhi 2   ->   dohra chhodo, high--
->            pehle                             ab
->            -2    0     0     2     2         -2    0     0     2     2
->            ^           ^           ^         ^           ^     ^
->            i           low         high      i           low   high
->            low 2 pe hi KHADA,  high 4 se 3
->
-> KADAM 4    abhi bhi AAKHRI dohre pe khade (0 aur 2)   ->   ek kadam aur, low++ aur high--
->            pehle                             ab
->            -2    0     0     2     2         -2    0     0     2     2
->            ^           ^     ^               ^           ^     ^
->            i           low   high            i           high  low
->            low 2 se 3,  high 3 se 2
->            low 3 > high 2, i = 0 ka kaam khatam
->
-> aage ke i se kuch naya nahi mila, ans = [[0, 2, -2]]
-> ```
->
-> Kadam 4 na hota to low 2 aur high 3 pe hi khade rehte, wahi group phir milta.
->
-> </details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -1812,6 +1670,70 @@ upar TWO SUM II ka bhai.
 > - **ek number pakka kyun:** teen ungli ek saath nahi sambhalti. Ek pakka kiya to bacha Two Sum II.
 > - **sort kyun:** jod chhota ho to low aage, bada ho to high peeche, ye sorted pe hi chalta.
 > - **dohra teen jagah kyun:** i, low, high, teeno se wahi group dobara aa sakta.
+
+> [!CAUTION]
+> <details><summary><b>JAAL: dohraaye chhode, par uske baad ka <code>low++</code>, <code>high--</code> nahi kiya to?</b> (template ke baad khol)</summary>
+>
+> test case: nums = [-2, 0, 0, 2, 2], i = 0, sum = 2
+> ```
+> low = 1, high = 4     0 + 2 = 2     mila
+>                       low  doosre 0 tak gaya      ->  low = 2
+>                       high pehle 2 tak aaya       ->  high = 3
+>
+> low = 2, high = 3     0 + 2 = 2     PHIR mila
+>                       bagal me same koi nahi      ->  low = 2, high = 3, koi nahi hila
+>
+> low = 2, high = 3     wahi round, wahi group baar-baar, loop kabhi nahi rukta
+> ```
+>
+> - Dohraaye chhodne ke baad ungli kis pe khadi hai: naye number pe ya aakhri dohre pe?
+> - To ab kya karna baaki?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Aakhri dohre pe khadi hai.
+> - Ek kadam aur, dono: `low++;` aur `high--;`
+>
+> </details>
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: 3Sum (LC-15), nums = [-2, 0, 0, 2, 2]</b> (dohra chhodne ke baad low / high kahan khade)</summary>
+>
+> ```
+> KADAM 1    i = 0, sum = 2:   0 + 2 = 2   ->   mila, ans me [0, 2, -2]
+>            -2    0     0     2     2
+>            ^     ^                 ^
+>            i     low               high
+>
+> KADAM 2    low ke bagal me bhi 0   ->   dohra chhodo, low++
+>            pehle                             ab
+>            -2    0     0     2     2         -2    0     0     2     2
+>            ^     ^                 ^         ^           ^           ^
+>            i     low               high      i           low         high
+>            low 1 se 2,  high 4 pe hi KHADA
+>
+> KADAM 3    high ke bagal me bhi 2   ->   dohra chhodo, high--
+>            pehle                             ab
+>            -2    0     0     2     2         -2    0     0     2     2
+>            ^           ^           ^         ^           ^     ^
+>            i           low         high      i           low   high
+>            low 2 pe hi KHADA,  high 4 se 3
+>
+> KADAM 4    abhi bhi AAKHRI dohre pe khade (0 aur 2)   ->   ek kadam aur, low++ aur high--
+>            pehle                             ab
+>            -2    0     0     2     2         -2    0     0     2     2
+>            ^           ^     ^               ^           ^     ^
+>            i           low   high            i           high  low
+>            low 2 se 3,  high 3 se 2
+>            low 3 > high 2, i = 0 ka kaam khatam
+>
+> aage ke i se kuch naya nahi mila, ans = [[0, 2, -2]]
+> ```
+>
+> Kadam 4 na hota to low 2 aur high 3 pe hi khade rehte, wahi group phir milta.
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1958,152 +1880,6 @@ Kyun:   square: 49, 9, 4, 9, 121.
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> Dhaancha (dono me same): SABSE BADA PEECHE se bharo. `k` = aakhri cell, har baar `k--`.
->
-> ```
-> Squares of a Sorted Array (LC-977)                 <- bada square EDGE pe (minus bhi bada ho sakta)
->     vector<int> ans(nums.size());                  (naya array, size n; ant me return ans)
->     int left = 0, right = nums.size() - 1, k = nums.size() - 1;
->     while (left <= right) {
->         if (nums[left] * nums[left] <= nums[right] * nums[right]) {
->             ans[k] = nums[right] * nums[right];
->             right--;
->             k--;
->         }
->         else {
->             ans[k] = nums[left] * nums[left];
->             left++;
->             k--;
->         }
->     }
->
->
-> Merge Sorted Array (LC-88)                         <- upar wala, bas do array ke PEECHE se
->     int i = m - 1, j = n - 1, k = m + n - 1;
->     while (i >= 0 && j >= 0) {
->         if (nums1[i] < nums2[j]) {
->             nums1[k] = nums2[j];
->             j--;
->             k--;
->         }
->         else {
->             nums1[k] = nums1[i];
->             i--;
->             k--;
->         }
->     }
->     while (j >= 0) {                               (nums2 ke bache hue)
->         nums1[k] = nums2[j];
->         j--;
->         k--;
->     }
-> ```
->
-> **JAAL: Merge Sorted Array (LC-88) me `<` aur `>` alag-alag likhe to?** nums1 = [1, 2, 3, _, _, _], nums2 = [2, 5, 6].
->
-> ```
-> 3 vs 6     bada 6  ->  index 5     [1, 2, 3, _, _, 6]
-> 3 vs 5     bada 5  ->  index 4     [1, 2, 3, _, 5, 6]
-> 3 vs 2     bada 3  ->  index 3     [1, 2, 3, 3, 5, 6]
-> 2 vs 2     na < sach, na > sach
-> ```
->
-> - 2 vs 2 pe i aur j me se kaun hila?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Koi nahi hila, loop kabhi nahi rukta.
-> - Isliye `if (nums1[i] < nums2[j])` aur baaki sab seedha `else`.
->
-> </details>
->
-> **Merge Sorted Array (LC-88): loop khatam, par kisi ek ke number abhi BACHE ho sakte.** test case: nums1 = [4, 5, _, _] (m = 2), nums2 = [1, 2]
-> ```
-> 5 vs 2   bada 5  ->  index 3     [4, 5, _, 5]
-> 4 vs 2   bada 4  ->  index 2     [4, 5, 4, 5]
-> i = -1, loop khatam. nums2 ke 1, 2 abhi bache   (sahi: [1, 2, 4, 5])
-> ```
->
-> - nums2 bacha to kya karoge?
-> - nums1 bacha to kuch karna zaroori? (nums1 = [1, 2, 3, _, _, _], nums2 = [2, 5, 6] pe dekh)
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - nums2 bacha: `while (j >= 0)` me `nums1[k] = nums2[j]`, phir `j--`, `k--`.
-> - nums1 bacha: zaroori nahi, wo pehle se nums1 me apni jagah pe hain.
->
-> </details>
->
-> <details><summary><b>BOARD PE DRY RUN: Merge Sorted Array (LC-88), nums1 = [1, 2, 3, _, _, _], nums2 = [2, 5, 6]</b> (k peeche se bharta)</summary>
->
-> ```
-> KADAM 1    3 vs 6   ->   nums2 wala bada, nums1[5] = 6
->            pehle                                ab
->            nums1 :  1   2   3   _   _   _       nums1 :  1   2   3   _   _   6
->                             ^           ^                        ^       ^
->                             i           k                        i       k
->
->            nums2 :  2   5   6                   nums2 :  2   5   6
->                             ^                                ^
->                             j                                j
->            i 2 pe hi KHADA,  j 2 se 1,  k 5 se 4
->
-> KADAM 2    3 vs 5   ->   nums2 wala bada, nums1[4] = 5
->            pehle                                ab
->            nums1 :  1   2   3   _   _   6       nums1 :  1   2   3   _   5   6
->                             ^       ^                            ^   ^
->                             i       k                            i   k
->
->            nums2 :  2   5   6                   nums2 :  2   5   6
->                         ^                                ^
->                         j                                j
->            i 2 pe hi KHADA,  j 1 se 0,  k 4 se 3
->
-> KADAM 3    3 vs 2   ->   nums1 wala bada, nums1[3] = 3
->            pehle                                ab
->            nums1 :  1   2   3   _   5   6       nums1 :  1   2   3   3   5   6
->                             ^   ^                            ^   ^
->                             i   k                            i   k
->
->            nums2 :  2   5   6                   nums2 :  2   5   6
->                     ^                                    ^
->                     j                                    j
->            i 2 se 1,  j 0 pe hi KHADA,  k 3 se 2
->
-> KADAM 4    2 vs 2   ->   barabar, else me gaye, nums1[2] = 2
->            pehle                                ab
->            nums1 :  1   2   3   3   5   6       nums1 :  1   2   2   3   5   6
->                         ^   ^                            ^   ^
->                         i   k                            i   k
->
->            nums2 :  2   5   6                   nums2 :  2   5   6
->                     ^                                    ^
->                     j                                    j
->            i 1 se 0,  j 0 pe hi KHADA,  k 2 se 1
->
-> KADAM 5    1 vs 2   ->   nums2 wala bada, nums1[1] = 2
->            pehle                                ab
->            nums1 :  1   2   2   3   5   6       nums1 :  1   2   2   3   5   6
->                     ^   ^                                ^
->                     i   k                                i
->                                                          k
->
->            nums2 :  2   5   6                   nums2 :  2   5   6
->                     ^                                    (j = -1, bahar)
->                     j
->            i 0 pe hi KHADA,  j 0 se -1,  k 1 se 0
->
-> j = -1, nums2 khatam. nums1 ka bacha hua 1 pehle se apni jagah pe hai.
-> nums1 = [1, 2, 2, 3, 5, 6]
-> ```
->
-> </details>
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -2180,17 +1956,6 @@ Output: [1]
 Kyun:   m = 0: nums1 me koi asli number nahi, wo 0 sirf khaali jagah hai.
         nums2 ka 1 usme baith gaya.
 ```
-
-<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
-
-```
-nums1:  1  2  3  _  _  _      _ = khaali jagah (abhi 0 likha, m=3 ke baad n=3)
-nums2:  2  5  6
-peeche se rakhte gaye: 6, 5, 3, 2, 2, 1
-nums1:  1  2  2  3  5  6      naya array nahi bana, nums1 hi bhar gaya
-```
-
-</details>
 
 **JOD ↑**
 
@@ -2271,6 +2036,115 @@ upar SQUARES OF SORTED ARR ka bhai.
 >
 > </details>
 
+> [!CAUTION]
+> <details><summary><b>JAAL: <code>&lt;</code> aur <code>&gt;</code> alag-alag likhe to?</b> (template ke baad khol)</summary>
+>
+> nums1 = [1, 2, 3, _, _, _], nums2 = [2, 5, 6].
+>
+> ```
+> 3 vs 6     bada 6  ->  index 5     [1, 2, 3, _, _, 6]
+> 3 vs 5     bada 5  ->  index 4     [1, 2, 3, _, 5, 6]
+> 3 vs 2     bada 3  ->  index 3     [1, 2, 3, 3, 5, 6]
+> 2 vs 2     na < sach, na > sach
+> ```
+>
+> - 2 vs 2 pe i aur j me se kaun hila?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Koi nahi hila, loop kabhi nahi rukta.
+> - Isliye `if (nums1[i] < nums2[j])` aur baaki sab seedha `else`.
+>
+> </details>
+>
+> </details>
+>
+> <details><summary><b>JAAL: loop khatam, par kisi ek ke number abhi BACHE ho sakte</b> (template ke baad khol)</summary>
+>
+> test case: nums1 = [4, 5, _, _] (m = 2), nums2 = [1, 2]
+> ```
+> 5 vs 2   bada 5  ->  index 3     [4, 5, _, 5]
+> 4 vs 2   bada 4  ->  index 2     [4, 5, 4, 5]
+> i = -1, loop khatam. nums2 ke 1, 2 abhi bache   (sahi: [1, 2, 4, 5])
+> ```
+>
+> - nums2 bacha to kya karoge?
+> - nums1 bacha to kuch karna zaroori? (nums1 = [1, 2, 3, _, _, _], nums2 = [2, 5, 6] pe dekh)
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - nums2 bacha: `while (j >= 0)` me `nums1[k] = nums2[j]`, phir `j--`, `k--`.
+> - nums1 bacha: zaroori nahi, wo pehle se nums1 me apni jagah pe hain.
+>
+> </details>
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: Merge Sorted Array (LC-88), nums1 = [1, 2, 3, _, _, _], nums2 = [2, 5, 6]</b> (k peeche se bharta)</summary>
+>
+> ```
+> KADAM 1    3 vs 6   ->   nums2 wala bada, nums1[5] = 6
+>            pehle                                ab
+>            nums1 :  1   2   3   _   _   _       nums1 :  1   2   3   _   _   6
+>                             ^           ^                        ^       ^
+>                             i           k                        i       k
+>
+>            nums2 :  2   5   6                   nums2 :  2   5   6
+>                             ^                                ^
+>                             j                                j
+>            i 2 pe hi KHADA,  j 2 se 1,  k 5 se 4
+>
+> KADAM 2    3 vs 5   ->   nums2 wala bada, nums1[4] = 5
+>            pehle                                ab
+>            nums1 :  1   2   3   _   _   6       nums1 :  1   2   3   _   5   6
+>                             ^       ^                            ^   ^
+>                             i       k                            i   k
+>
+>            nums2 :  2   5   6                   nums2 :  2   5   6
+>                         ^                                ^
+>                         j                                j
+>            i 2 pe hi KHADA,  j 1 se 0,  k 4 se 3
+>
+> KADAM 3    3 vs 2   ->   nums1 wala bada, nums1[3] = 3
+>            pehle                                ab
+>            nums1 :  1   2   3   _   5   6       nums1 :  1   2   3   3   5   6
+>                             ^   ^                            ^   ^
+>                             i   k                            i   k
+>
+>            nums2 :  2   5   6                   nums2 :  2   5   6
+>                     ^                                    ^
+>                     j                                    j
+>            i 2 se 1,  j 0 pe hi KHADA,  k 3 se 2
+>
+> KADAM 4    2 vs 2   ->   barabar, else me gaye, nums1[2] = 2
+>            pehle                                ab
+>            nums1 :  1   2   3   3   5   6       nums1 :  1   2   2   3   5   6
+>                         ^   ^                            ^   ^
+>                         i   k                            i   k
+>
+>            nums2 :  2   5   6                   nums2 :  2   5   6
+>                     ^                                    ^
+>                     j                                    j
+>            i 1 se 0,  j 0 pe hi KHADA,  k 2 se 1
+>
+> KADAM 5    1 vs 2   ->   nums2 wala bada, nums1[1] = 2
+>            pehle                                ab
+>            nums1 :  1   2   2   3   5   6       nums1 :  1   2   2   3   5   6
+>                     ^   ^                                ^
+>                     i   k                                i
+>                                                          k
+>
+>            nums2 :  2   5   6                   nums2 :  2   5   6
+>                     ^                                    (j = -1, bahar)
+>                     j
+>            i 0 pe hi KHADA,  j 0 se -1,  k 1 se 0
+>
+> j = -1, nums2 khatam. nums1 ka bacha hua 1 pehle se apni jagah pe hai.
+> nums1 = [1, 2, 2, 3, 5, 6]
+> ```
+>
+> </details>
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -2324,7 +2198,7 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
 #### ── AKELA SAWAAL (koi parivaar nahi): SORT COLORS, teen ungli (low, mid, high) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: teen ungli, padhta sirf mid hai; 0 mila to low se swap (dono aage), 2 mila to high se swap (high peeche, mid wahin).** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: teen ungli, padhta sirf mid hai; 0 mila to low se swap (dono aage), 2 mila to high se swap (high peeche, mid wahin).**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -2424,30 +2298,9 @@ Kyun:   do 0, do 1, ek 2. pehle 0 0, phir 1 1, phir 2.
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+> <details><summary><b>JAAL: 2 ke swap ke baad bhi <code>mid++</code> kar diya to?</b> (template ke baad khol)</summary>
 >
-> Khaas lines:
-> ```
-> Sort Colors (LC-75)
-> int low = 0;                                       (agla 0 yahan)
-> int mid = 0;                                       (padhne wali)
-> int high = nums.size() - 1;                        (agla 2 yahan)
-> while (mid <= high) {
->     if (nums[mid] == 0) {
->         swap(nums[low], nums[mid]);
->         low++;
->         mid++;
->     }
->     else if (nums[mid] == 1)
->         mid++;
->     else if (nums[mid] == 2) {
->         swap(nums[mid], nums[high]);
->         high--;                                    (mid wahin)
->     }
-> }
-> ```
->
-> **JAAL: 2 ke swap ke baad bhi `mid++` kar diya to?** test case: nums = [1, 2, 0]   (sahi: [0, 1, 2])
+> test case: nums = [1, 2, 0]   (sahi: [0, 1, 2])
 > ```
 > mid = 0   1 mila                         mid = 1
 > mid = 1   2 mila, high se swap           [1, 0, 2]   high = 1, mid = 2
@@ -2461,6 +2314,8 @@ Kyun:   do 0, do 1, ek 2. pehle 0 0, phir 1 1, phir 2.
 >
 > - Nahi dekha.
 > - Nahi hilega. 2 pe sirf swap aur `high--`.
+>
+> </details>
 >
 > </details>
 >
@@ -2495,8 +2350,6 @@ Kyun:   do 0, do 1, ek 2. pehle 0 0, phir 1 1, phir 2.
 >
 > nums = [0, 1, 2]
 > ```
->
-> </details>
 >
 > </details>
 
@@ -2538,7 +2391,7 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
 #### ── AKELA SAWAAL (koi parivaar nahi): SORT BY PARITY, do ungli aamne-saamne ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: left pe odd aur right pe even ho tabhi swap, phir dono andar.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: left pe odd aur right pe even ho tabhi swap, phir dono andar.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -2646,30 +2499,6 @@ upar SORT COLORS se milta-julta, par iski apni trick.
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> Khaas lines:
-> ```
-> Sort Array By Parity (LC-905)
-> int left = 0;
-> int right = nums.size() - 1;
-> while (left < right) {
->     if (nums[left] % 2 != 0 && nums[right] % 2 == 0) {     (left pe odd AUR right pe even, dono galat jagah tabhi swap)
->         swap(nums[left], nums[right]);
->         left++;
->         right--;
->     }
->     else if (nums[left] % 2 == 0)                          (left pe pehle se even)
->         left++;
->     else                                                   (right pe pehle se odd)
->         right--;
-> }
-> return nums;
-> ```
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -2704,7 +2533,7 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
 #### ── AKELA SAWAAL (koi parivaar nahi): IS SUBSEQUENCE, match hua to dono aage, warna sirf j ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: s[i] == t[j] pe dono aage, warna sirf j aage; ant me i ne poori s paar ki to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: s[i] == t[j] pe dono aage, warna sirf j aage; ant me i ne poori s paar ki to true.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -2810,28 +2639,6 @@ Kyun:   a, c, b teeno t me hain, par t me 'b' pehle aata hai, 'c' baad me.
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> Khaas lines:
-> ```
-> Is Subsequence (LC-392)
-> int i = 0, j = 0;                                  (i s pe, j t pe)
-> while (i < s.size() && j < t.size()) {
->     if (s[i] == t[j]) {
->         i++;
->         j++;
->     }
->     else
->         j++;
-> }
-> if (i >= s.size())                                 (s poori paar = mili)
->     return true;
-> return false;
-> ```
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -2865,7 +2672,7 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
 #### ── AKELA SAWAAL (koi parivaar nahi): TRAPPING RAIN WATER, chhoti DEEWAR pe faisla ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: jo deewar chhoti (height[left] <= height[right]) usi taraf faisla; leftMax bada to paani jodo, warna leftMax badlo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: jo deewar chhoti (height[left] <= height[right]) usi taraf faisla; leftMax bada to paani jodo, warna leftMax badlo.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -2924,65 +2731,6 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 > - Sabse bada EK block hota to Histogram, stack.
 >
 > </details>
->
-> **JAAL: faisla DEEWAR pe kyun, max pe kyun nahi?** test case: height = [4, 1, 4, 1]   (sahi jawab: 3)
-> ```
-> leftMax <= rightMax pe faisla kiya:
-> left 0, right 3   max 0 aur 0   left ka 4 niptaya     leftMax = 4     left = 1
-> left 1, right 3   max 4 aur 0   right ka 1 niptaya    rightMax = 1    right = 2
-> left 1, right 2   max 4 aur 1   right ka 4 niptaya    rightMax = 4    right = 1
-> left 1, right 1   ruk gaya  ->  ans = 0   (GALAT)
-> ```
->
-> Dono ungli index 1 pe mili. Wahi 3 paani tha, kabhi gina hi nahi. Ab deewar dekh ke chala:
->
-> - Dono ungli kahan milti hain?
-> - Wahan paani ho sakta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Index 2 pe milti hain, height 4 (neeche ka board dekh).
-> - Nahi, wo sabse unchi deewar hai, uske upar paani nahi.
-> - Isliye faisla `height[left] <= height[right]` pe.
->
-> </details>
->
-> <details><summary><b>BOARD PE DRY RUN: height = [4, 1, 4, 1]</b> (chhoti deewar wali ungli hilti)</summary>
->
-> ```
-> KADAM 1    deewar 4 <= 1 nahi   ->   right wali taraf ka faisla
->            rightMax 0 > 1 nahi   ->   nayi deewar, rightMax = 1,   ans = 0
->            pehle                             ab
->            4      1      4      1            4      1      4      1
->            ^                    ^            ^             ^
->            left                 right        left          right
->            left 0 pe hi KHADA,  right 3 se 2
->
-> KADAM 2    deewar 4 <= 4   ->   left wali taraf ka faisla
->            leftMax 0 > 4 nahi   ->   nayi deewar, leftMax = 4,   ans = 0
->            pehle                             ab
->            4      1      4      1            4      1      4      1
->            ^             ^                          ^      ^
->            left          right                      left   right
->            left 0 se 1,  right 2 pe hi KHADA
->
-> KADAM 3    deewar 1 <= 4   ->   left wali taraf ka faisla
->            leftMax 4 > 1   ->   paani = 4 - 1 = 3,   ans = 3
->            pehle                             ab
->            4      1      4      1            4      1      4      1
->                   ^      ^                                 ^
->                   left   right                             left
->                                                            right
->            left 1 se 2,  right 2 pe hi KHADA
->
-> KADAM 4    left aur right dono index 2 pe, loop khatam
->
-> ans = 3
-> ```
->
-> </details>
-
-
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -3031,22 +2779,102 @@ Kyun:   beech ka 0, dono taraf 2 ki deewar. 2 - 0 = 2 paani.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **leftMax / rightMax kyun:** ek bar pe paani uski left aur right ki sabse oonchi deewar se tay hota.
-> - **ek hi round me ek bar kyun:** chhoti taraf ki had pakki ho chuki, doosri taraf badi deewar khadi hai.
+> - **leftMax / rightMax kyun:** ek bar pe paani uski left aur right ki sabse oonchi deewar se tay hota: min(leftMax, rightMax) - height. min isliye ki chhoti side se bah jaata. (O(n) space wala: leftMax[] aage se, rightMax[] peeche se bharo.)
+> - **ek hi round me ek bar kyun:** chhoti taraf ki had pakki ho chuki, doosri taraf badi deewar khadi hai. e.g. leftMax = 2, rightMax = 3: left wale bar pe paani = 2 - height. Right me beech me kuch bhi ho, kam se kam 3 ki deewar to hai hi, to had 2 hi rahegi.
 > - **jodna kyun, max nahi:** har gaddhe ka paani chahiye, sabse bada ek nahi.
 
-> [!IMPORTANT]
-> **Sawaal:** do pointer me har kadam pe sirf EK taraf ka paani gin ke aage badh jaate hain, doosri taraf poori
-> dekhi bhi nahi. Ye SAFE kyun hai, galat jawab kyun nahi aata?
+> [!CAUTION]
+> <details><summary><b>JAAL: faisla DEEWAR pe kyun, max pe kyun nahi?</b> (template ke baad khol)</summary>
 >
-> **Jawab:** jis taraf ki DEEWAR chhoti, wahi taraf niptao -- doosri taraf ek badi deewar pakki khadi hai,
-> to had isi chhoti taraf ke max se tay hoti.
+> test case: height = [4, 1, 4, 1]   (sahi jawab: 3)
+> ```
+> leftMax <= rightMax pe faisla kiya:
+> left 0, right 3   max 0 aur 0   left ka 4 niptaya     leftMax = 4     left = 1
+> left 1, right 3   max 4 aur 0   right ka 1 niptaya    rightMax = 1    right = 2
+> left 1, right 2   max 4 aur 1   right ka 4 niptaya    rightMax = 4    right = 1
+> left 1, right 1   ruk gaya  ->  ans = 0   (GALAT)
+> ```
 >
-> e.g. leftMax = 2, rightMax = 3: left wale bar pe paani = 2 - height. Right me beech me kuch bhi ho, kam se kam
-> 3 ki deewar to hai hi, to had 2 hi rahegi.
+> Dono ungli index 1 pe mili. Wahi 3 paani tha, kabhi gina hi nahi. Ab deewar dekh ke chala:
 >
-> **★ MILNE KI JAGAH:** dono pointer jahan milte, wo cell kabhi process nahi hota. Deewar dekh ke chalne se
-> badi deewar apni jagah rukti -> dono SABSE UNCHI deewar pe milte, jahan paani hota hi nahi.
+> - Dono ungli kahan milti hain?
+> - Wahan paani ho sakta?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Index 2 pe milti hain, height 4 (neeche ka board dekh).
+> - Nahi, wo sabse unchi deewar hai, uske upar paani nahi.
+> - Isliye faisla `height[left] <= height[right]` pe.
+> - **★ MILNE KI JAGAH:** dono pointer jahan milte, wo cell kabhi process nahi hota. Deewar dekh ke chalne se badi deewar apni jagah rukti -> dono SABSE UNCHI deewar pe milte, jahan paani hota hi nahi.
+>
+> </details>
+>
+> </details>
+>
+> <details><summary><b>BOARD PE DRY RUN: height = [4, 1, 4, 1]</b> (chhoti deewar wali ungli hilti)</summary>
+>
+> ```
+> KADAM 1    deewar 4 <= 1 nahi   ->   right wali taraf ka faisla
+>            rightMax 0 > 1 nahi   ->   nayi deewar, rightMax = 1,   ans = 0
+>            pehle                             ab
+>            4      1      4      1            4      1      4      1
+>            ^                    ^            ^             ^
+>            left                 right        left          right
+>            left 0 pe hi KHADA,  right 3 se 2
+>
+> KADAM 2    deewar 4 <= 4   ->   left wali taraf ka faisla
+>            leftMax 0 > 4 nahi   ->   nayi deewar, leftMax = 4,   ans = 0
+>            pehle                             ab
+>            4      1      4      1            4      1      4      1
+>            ^             ^                          ^      ^
+>            left          right                      left   right
+>            left 0 se 1,  right 2 pe hi KHADA
+>
+> KADAM 3    deewar 1 <= 4   ->   left wali taraf ka faisla
+>            leftMax 4 > 1   ->   paani = 4 - 1 = 3,   ans = 3
+>            pehle                             ab
+>            4      1      4      1            4      1      4      1
+>                   ^      ^                                 ^
+>                   left   right                             left
+>                                                            right
+>            left 1 se 2,  right 2 pe hi KHADA
+>
+> KADAM 4    left aur right dono index 2 pe, loop khatam
+>
+> ans = 3
+> ```
+>
+> </details>
+
+<details><summary>TASVEER + DRY RUN: [4,2,0,3,2,5] -> 9 (dry run ke baad khol)</summary>
+
+```
+height 5 |                 #
+height 4 |  #  ~  ~  ~  ~  #        # = deewar (building)
+height 3 |  #  ~  ~  #  ~  #        ~ = ruka paani
+height 2 |  #  #  ~  #  #  #
+height 1 |  #  #  ~  #  #  #
+         +-------------------
+   index    0  1  2  3  4  5
+   height   4  2  0  3  2  5
+   paani    0  2  4  1  2  0   = 9   (har khambe pe: kitne ~ uske upar)
+
+tere code se (left=0, right=5, leftMax=0, rightMax=0, ans=0):
+
+kadam  left right  h[left] <= h[right]?   andar kya hua                      leftMax  ans
+  1     0    5      4 <= 5  haan          leftMax 0 > 4 ? nahi -> nayi deewar    4      0
+  2     1    5      2 <= 5  haan          4 > 2 ? haan -> paani 4 - 2 = 2        4      2
+  3     2    5      0 <= 5  haan          4 > 0 ? haan -> paani 4 - 0 = 4        4      6
+  4     3    5      3 <= 5  haan          4 > 3 ? haan -> paani 4 - 3 = 1        4      7
+  5     4    5      2 <= 5  haan          4 > 2 ? haan -> paani 4 - 2 = 2        4      9
+        5    5      left < right nahi -> ruko (5 wali sabse unchi deewar pe mile, uspe paani nahi)
+
+paani leftMax se kyun kata: right pe 5 wali badi deewar pakki khadi hai, to paani us taraf nahi bahega;
+  had chhoti taraf (left ki sabse unchi = 4) se tay hoti -> paani = 4 - apni height.
+rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baar bhi nahi chala.
+```
+
+</details>
 
 <details><summary>purana galat code (24-Sep theek kiya) (dry run ke baad khol)</summary>
 
@@ -3059,12 +2887,6 @@ max abhi current deewar ko shaamil kiye bina -> milne ki jagah galat -> ek khamb
 ```
 
 </details>
-
-**Bar ke upar paani ka formula**
-
-> [!IMPORTANT]
-> bar i ke upar paani = min(leftMax[i], rightMax[i]) - height[i]   (min: chhoti side se bah jaata)
-> O(n) space wala: leftMax[] aage se, rightMax[] peeche se, ans += min(..) - height[i]
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -3098,36 +2920,6 @@ int trap(vector<int> &height) {             // O(1) space, two pointer
 > [!NOTE]
 > Ungli hilane wali chaal (chhoti deewar wali ungli andar) upar CONTAINER (LC-11) me bhi hai.
 
-<details><summary>TASVEER + DRY RUN: [4,2,0,3,2,5] -> 9 (dry run ke baad khol)</summary>
-
-```
-height 5 |                 #
-height 4 |  #  ~  ~  ~  ~  #        # = deewar (building)
-height 3 |  #  ~  ~  #  ~  #        ~ = ruka paani
-height 2 |  #  #  ~  #  #  #
-height 1 |  #  #  ~  #  #  #
-         +-------------------
-   index    0  1  2  3  4  5
-   height   4  2  0  3  2  5
-   paani    0  2  4  1  2  0   = 9   (har khambe pe: kitne ~ uske upar)
-
-tere code se (left=0, right=5, leftMax=0, rightMax=0, ans=0):
-
-kadam  left right  h[left] <= h[right]?   andar kya hua                      leftMax  ans
-  1     0    5      4 <= 5  haan          leftMax 0 > 4 ? nahi -> nayi deewar    4      0
-  2     1    5      2 <= 5  haan          4 > 2 ? haan -> paani 4 - 2 = 2        4      2
-  3     2    5      0 <= 5  haan          4 > 0 ? haan -> paani 4 - 0 = 4        4      6
-  4     3    5      3 <= 5  haan          4 > 3 ? haan -> paani 4 - 3 = 1        4      7
-  5     4    5      2 <= 5  haan          4 > 2 ? haan -> paani 4 - 2 = 2        4      9
-        5    5      left < right nahi -> ruko (5 wali sabse unchi deewar pe mile, uspe paani nahi)
-
-paani leftMax se kyun kata: right pe 5 wali badi deewar pakki khadi hai, to paani us taraf nahi bahega;
-  had chhoti taraf (left ki sabse unchi = 4) se tay hoti -> paani = 4 - apni height.
-rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baar bhi nahi chala.
-```
-
-</details>
-
 **Milte-julte (mann ho to):** LC-11 Container With Most Water · LC-407 Trapping Rain Water II (2D, dhaancha alag)
 
 
@@ -3140,7 +2932,7 @@ rightMax 0 hi raha: right wali deewar 5 hamesha badi thi, else wala hissa ek baa
 #### ── AKELA SAWAAL (koi parivaar nahi): PALINDROMIC SUBSTRINGS, har index se beech se bahar phailo ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har i pe do baar solve (odd ek mid, even do mid), aur jab tak dono taraf same tab tak bahar phailo, har baar count++.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har i pe do baar solve (odd ek mid, even do mid), aur jab tak dono taraf same tab tak bahar phailo, har baar count++.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -3183,17 +2975,6 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 > Substring lagaatar hai, skip nahi, to choice (recursion) nahi. Tera nikala: odd length ka ek mid, even ke do mid (`"abba"` me `bb` centre).
 >
 > - 18-Sep grill (LC-5 Longest Palindromic Substring, "babad" -> "bab"): "SW + anagram" bola. Palindrome window badhne pe kabhi banta kabhi tootta, chhota kab karna koi niyam nahi = SW nahi. Beech se dono taraf phailo (isi sawaal ka engine).
-
-**SAAR: misaal "abcba"**
-
-```
-★★ EXAMPLE (yahi yaad -> poora recall):   "abcba"
-    a  b  c  b  a
-          ^            "c"        <- center se shuru
-       ^  ^  ^         "bcb"      <- ek kadam phaila (b==b)
-    ^  ^  ^  ^  ^      "abcba"    <- aur phaila (a==a)
-    => ek hi center se 3 palindrome mile -> har phailav pe count++
-```
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -3273,28 +3054,9 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 > 'tum dono same ho? aa jao mere paas'. same hue -> palindrome bana -> phir agli jodi se poochta."
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
+> <details><summary><b>JAAL: while me sirf <code>s[i] == s[j]</code> rakha to?</b> (template ke baad khol)</summary>
 >
-> Khaas lines:
-> ```
-> Palindromic Substrings (LC-647)
-> void solve(int i, int j, const string &s, int &count) {     (& zaroori, warna bahar wali ginti badhti hi nahi)
->     while (i >= 0 && j < s.size() && s[i] == s[j]) {
->         i--;
->         j++;
->         count++;                                   (har phailav pe ek naya palindrome)
->     }
-> }
->
-> int count = 0;
-> for (int i = 0; i < s.size(); i++) {
->     solve(i, i, s, count);                         (odd: ek beech, "aba")
->     solve(i, i + 1, s, count);                     (even: do beech, "abba")
-> }
-> return count;
-> ```
->
-> **JAAL: while me sirf `s[i] == s[j]` rakha to?** test case: s = "aaa", solve(0, 0)
+> test case: s = "aaa", solve(0, 0)
 > ```
 > i = 0, j = 0    a == a    count = 1    phailo  ->  i = -1, j = 1
 > i = -1          s[-1] padhne chale, string ke bahar
@@ -3311,7 +3073,17 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 >
 > </details>
 >
-> **JAAL: `count++` loop ke andar kyun?** "abcba", beech wale c se phailo: "c", "bcb", "abcba".
+> </details>
+>
+> <details><summary><b>JAAL: <code>count++</code> loop ke andar kyun?</b> (template ke baad khol)</summary>
+>
+> ```
+> ★★ EXAMPLE (yahi yaad -> poora recall):   "abcba"
+>     a  b  c  b  a
+>           ^            "c"        <- center se shuru
+>        ^  ^  ^         "bcb"      <- ek kadam phaila (b==b)
+>     ^  ^  ^  ^  ^      "abcba"    <- aur phaila (a==a)
+> ```
 >
 > - Ek hi beech se kitne palindrome mile?
 > - Loop ke baad ek `count++` ne kitne gine?
@@ -3320,6 +3092,8 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 >
 > - 3 mile.
 > - Gina sirf 1. Isliye `count++` while ke ANDAR, har phailav pe.
+>
+> </details>
 >
 > </details>
 >
@@ -3382,8 +3156,6 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 >
 > count = 6
 > ```
->
-> </details>
 >
 > </details>
 
