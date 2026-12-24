@@ -1461,6 +1461,7 @@ int search(vector<int> &nums, int target) { // [4,5,6,7,0,1,2] me target ka inde
 > loop         low <= high                    low < high
 > milao        nums[low] <= nums[mid]         nums[mid] > nums[high]      (HIGH se)
 > high         mid - 1                        mid                         (mid khud min ho sakta)
+> andar ke if  target kis aadhe me hai        koi nahi, seedha low = mid + 1
 > return       mil gaya to mid, warna -1      nums[low]                   (number, index nahi)
 > ```
 
@@ -2237,7 +2238,9 @@ int splitArray(vector<int> &nums, int k) {
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal AGGRESSIVE COWS me. KOKO ka BS copy kar, bas ULTA:
 > ```
 > sabse BADI distance chahiye. Chal gaya to aur badi try:   low = mid + 1    (KOKO me high = mid - 1)
+> warna                                                     high = mid - 1   (KOKO me low = mid + 1)
 > sabse pehle sort
+> solve() naya: agli gaay tab jab nums[i] - lastPos >= mid, k baith gayi to true
 > ```
 
 **Milte-julte (mann ho to):** GFG Allocate Minimum Pages (Book Allocation) · GFG Painter's Partition

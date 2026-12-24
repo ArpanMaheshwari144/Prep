@@ -661,6 +661,7 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal LINKED LIST CYCLE II (LC-142) me. Yahi code copy kar, bas:
 > ```
+> while se pehle               bool cycle = false;
 > return true     ki jagah     cycle = true;  break;
 > while ke baad                if (!cycle) return NULL;
 >                              slow = head;                fast wahin khada rahe
@@ -830,7 +831,9 @@ ListNode *detectCycle(ListNode *head) {
 > slow->next           ki jagah     nums[slow]
 > fast->next->next     ki jagah     nums[nums[fast]]
 > while se PEHLE                    dono ko ek kadam chala do, warna dono 0 pe barabar
+> pehla while          ki jagah     while (slow != fast)     andar ka if / break nahi, mile to khud rukta
 > slow = head          ki jagah     slow = 0          (cycle flag nahi, chakkar pakka hai)
+> doosre while me                   fast = nums[fast]        ab ek hi kadam
 > ```
 
 **Milte-julte (mann ho to):** LC-160 Intersection of Two Linked Lists

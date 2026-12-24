@@ -96,6 +96,21 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE** (`a ^ a = 0`, jodi kat jaati. `a ^ 0 = a`, akela bachta)
+>
+> ```
+> nums = 2 2 1                       jawab 1
+>
+> int XORR = nums[0];                2
+>
+> for (int i = 1; i < nums.size(); i++)      1 se: nums[0] pehle se XORR me hai
+>     XORR ^= nums[i];               2 ^ 2 = 0,   0 ^ 1 = 1
+>
+> return XORR;                       1
+> ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
 > **▸ COPY PE LIKH**
 >
 > ```
@@ -128,6 +143,8 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 >
 > - **ek variable me sab ka XOR:** jodi khud kat jaati (2 ^ 2 = 0), akela bachta (0 ^ 1 = 1). O(n), O(1).
 > - **`XORR = nums[0]` to loop `i = 1` se.** Loop 0 se chalaya to 2 teen baar mila: 2 ^ 2 ^ 2 ^ 1 = 3, galat.
+>
+> </details>
 >
 > </details>
 
