@@ -758,11 +758,6 @@ Kyun:   pehle foo ke paas sirf waqt 1 hai:
             get(foo, 5)   ->  1 aur 4 dono <= 5, bada 4       "bar2"
 ```
 
-> [!TIP]
-> $\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YAHAN\ TU\ NAHI\ FISLA}}}$
->
-> pehli baar me 19/19 (28-Nov raat), abhi koi fisla nahi. Redo me phisle to yahan likhna.
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>

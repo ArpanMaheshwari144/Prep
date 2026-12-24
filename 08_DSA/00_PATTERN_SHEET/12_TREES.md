@@ -962,12 +962,6 @@ upar SAME TREE ka bhai.
 > </details>
 >
 > </details>
->
-> <details open><summary>$\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YE\ TUNE\ NIKAALA\ THA}}}$</summary>
->
-> Beech me se cut karo to dono taraf same hona chahiye. Bas Same Tree ka cross (left ka left vs right ka right).
->
-> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 

@@ -2390,11 +2390,6 @@ Kyun:   3 - 4 = -1. Pehla number 3 hai, doosra 4 (ulta nahi: 4 - 3 nahi).
 >
 > return st.top();
 > ```
->
->
-> $\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YAHAN\ TU\ NAHI\ FISLA}}}$
->
-> koi galti nahi mili: 19-Jun aur 26-Nov dono baar saare test pehli baar me pass. a / b ka ulta order copy pe 13 / 5 chala ke pehle hi pakad liya (26-Nov).
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
