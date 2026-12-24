@@ -1601,55 +1601,55 @@ Kyun:   k = 23:  30 -> 2, 11 -> 1, 23 -> 1, 4 -> 1, 20 -> 1.  kul 6, chal gaya.
 > **MATHS (pattern nahi, pehle se pata):** ek dher ke ghante = kele / speed, UPAR ki taraf round.
 > 7 kele, speed 3 -> 3 ghante (`7 / 3` int me 2 deta, par aakhri 1 kele ka bhi ek ghanta lagta).
 >
-> **▸ COPY + TEMPLATE** (array pe nahi, SPEED ki line pe khoj; har line ke neeche wali speed chala; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** (array pe nahi, SPEED pe BS)
 >
 > ```diff
 > dher:  0  1  2   3
 > kele:  3  6  7  11          h = 8 ghante          jawab 4
 >
 >
-> solve(mid) = is speed se h ghante me ho gaya?  (bool)          (speed 3 pe chala)
+> int low = 1;                                     0 NAHI: speed 0 pe kele kabhi khatam nahi
+> int high = *max_element(begin(piles), end(piles));     11: is speed pe har dher 1 hi ghante me
+> int ans = -1;
 >
->     kele    :  3   6   7   11
->     ghante  :  1   2   3    4        har dher ke GHANTE = kele / speed, UPAR round
->     hours   :  1   3   6   10        jodte gaye
->                        |
->                        7 / 3 = 2.33, ceil se 3
->                        (double) bhaag se PEHLE: int me 7 / 3 = 2 hota
+> while (low <= high)
+>     int mid = low + (high - low) / 2;            mid = SPEED
 >
->     long long hours = 0;             int me nahi samaata: 10 dher, har dher me 1 arab kele, speed 1
-> -   hours += ceil(piles[i] / mid);   FISLA: (double) bhoola, 7 / 3 pehle hi 2 ho gaya, ceil ka kya kaam
->     poore piles pe loop   ->  hours += ceil((double)piles[i] / mid);
->                               ya bina double:  (piles[i] + mid - 1) / mid  =  (7 + 2) / 3  =  3
+>     if (solve(piles, h, mid))
+>         ans = mid;                               ho gaya, likh lo
+>         high = mid - 1;                          isse CHHOTI try karo
+>     else
+>         low = mid + 1;                           nahi hua, TEZ chahiye
 >
->     return hours <= h;               speed 3 pe 10 <= 8 nahi, false
+> return ans;
 >
 >
-> low  = 1          0 NAHI: speed 0 pe kele kabhi khatam nahi (7-Apr ko 0 socha tha)
-> high = 11         max(piles). 11 kyun: speed 11 pe har dher 1 hi ghante me khatam.
->                   speed 12, 13 se ek bhi ghanta nahi bachega
-> ans  = -1         koi speed na chale to -1
+> solve = is speed se h ghante me ho gaya?
 >
->     C++ ka SYNTAX:   int high = *max_element(begin(piles), end(piles));
+>     long long hours = 0;                         int me nahi samaata
 >
-> jab tak low <= high,  mid = low + (high - low) / 2
->                       <= kyun: low == high wala aakhri candidate bhi dekhna hai
+>     for (int i = 0; i < piles.size(); i++)
+> -       hours += ceil(piles[i] / mid);           FISLA: (double) bhoola, 7 / 3 pehle hi 2 ho gaya
+>         hours += ceil((double)piles[i] / mid);   7 / 3 = 2.33, ceil se 3
 >
->     speed (mid)   ghante                  8 me hona hai
->     6             1 + 1 + 2 + 2 = 6       ho gaya, likh lo. 7 .. 11 to chalengi hi,
->                                           isse CHHOTI try karo           ans = 6, high = 5
->     3             1 + 2 + 3 + 4 = 10      nahi hua. 2, 1 to aur dheere,
->                                           TEZ chahiye                    low = 4
->     4             1 + 2 + 2 + 3 = 8       ho gaya, likh lo. 5 to chalegi hi,
->                                           isse chhoti try karo           ans = 4, high = 3
->
->     low 4 > high 3, ruko
->
->     solve(mid) true       ->  ans = mid,  high = mid - 1
->     warna                 ->  low = mid + 1
->
-> return ans;                   4
+>     return hours <= h;
 > ```
+>
+> **Bina double:** `(piles[i] + mid - 1) / mid`, jaise (7 + 2) / 3 = 3
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> ```
+> speed (mid)     ghante                    8 me hona hai
+>
+>     6           1 + 1 + 2 + 2 = 6         ho gaya     ans = 6, high = 5
+>     3           1 + 2 + 3 + 4 = 10        nahi hua    low = 4
+>     4           1 + 2 + 2 + 3 = 8         ho gaya     ans = 4, high = 3
+>
+> low 4 > high 3, ruko.   jawab 4
+> ```
+>
+> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -3002,31 +3002,40 @@ Kyun:   mila ke: 1 2 3 4 = 4 number (even). beech ke do: 2 aur 3, average 2.5.
 > while (low <= high)
 >     int Px = low + (high - low) / 2;
 >     int Py = ((m + n + 1) / 2) - Px;             Px = 1, Py = 3 - 1 = 2.   + 1: odd me left ko ek zyada mile
->
->     Px, Py = GINTI, index nahi. Isliye left ka aakhri A[Px - 1]
->
+>                                                  dono GINTI, index nahi. Isliye left ka aakhri A[Px - 1]
 >     int x1 = (Px == 0) ? INT_MIN : A[Px - 1];          x1      x3
 >     int x2 = (Py == 0) ? INT_MIN : B[Py - 1];    A:     2  |   4  9
 >     int x3 = (Px == m) ? INT_MAX : A[Px];              x2      x4
 >     int x4 = (Py == n) ? INT_MAX : B[Py];        B: 8  10  |   12
 >
 >     if (x1 <= x4 && x2 <= x3)      TEDHA milao
->         if ((m + n) % 2 == 0)      ye hissa isi if ke ANDAR (17-Dec REDO_4 me yahin fisla)
+>         if ((m + n) % 2 == 0)      ye hissa isi if ke ANDAR
 >             return (max(x1, x2) + min(x3, x4)) / 2.0;            bracket poore jod pe
 >                                    left ka sabse BADA 8  +  right ka sabse CHHOTA 9
 >         else
 >             return max(x1, x2);    odd: left me ek zyada, uska aakhri hi beech wala
 >
 >     if (x1 > x4)  high = Px - 1;   A se zyada le liya
->     else          low = Px + 1;    A se kam liya.   upar 10 <= 4 nahi, line galat, low = 2
->
->         ab Px = 2, Py = 1:
->         A: 2  4  |  9
->         B:    8  |  10  12
->         4 <= 10 aur 8 <= 9, sahi line.  (8 + 9) / 2.0 = 8.5
+>     else          low = Px + 1;    A se kam liya
 >
 > return 0.0;
 > ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> ```
+> Px = 1, Py = 2        A:  2        |  4   9
+>                       B:  8   10   |  12
+>
+>                       2 <= 12 haan,  10 <= 4 NAHI          low = 2
+>
+> Px = 2, Py = 1        A:  2   4    |  9
+>                       B:  8        |  10  12
+>
+>                       4 <= 10 haan,  8 <= 9 haan           sahi line, (8 + 9) / 2.0 = 8.5
+> ```
+>
+> </details>
 >
 > <details><summary>Jo is example me nahi aaya: INT_MIN / INT_MAX (Example 5 pe)</summary>
 >

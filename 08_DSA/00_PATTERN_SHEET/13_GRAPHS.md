@@ -1198,10 +1198,10 @@ upar SURROUNDED REGIONS ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SURROUNDED REGIONS ki hi chaal (boundary se DFS, phir poora board), DFS ka andar alag (MIK ki video ka board)
+> **▸ COPY + TEMPLATE** = upar wala SURROUNDED REGIONS ki hi chaal (boundary se DFS, phir poora board), DFS ka andar alag
 >
-> ```diff
-> Tera board (MIK):
+> ```
+> board:
 >
 >                    ~~~~~~~~~~~~~~  PACIFIC  ~~~~~~~~~~~~~~
 >
@@ -1224,60 +1224,66 @@ upar SURROUNDED REGIONS ka bhai.
 > ATLANTIC:  (1,3) = 4  ->  right (1,4) = 4   barabar, paani gaya, (1,4) last col = ATLANTIC
 > dono -> (1,3) ans me
 >
-> har cell se dhoondhna = bahut kaam. ULTA chal: boundary wale to pehle se samundar ko
-> chhoo rahe, wahin se andar
+> m = row,  n = col                              (Surrounded me n row tha)
+> DO vis, saare false: pacificVisited, atlanticVisited
+> ```
 >
-> dirs = 4 padosi
-> m = row,  n = col,  ans khaali                 (yahan m row hai, Surrounded me n row tha)
-> DO vis, dono m x n saare false                 pacificVisited, atlanticVisited
+> **STEP 1: boundary se dfs, WAHI do loop** (har cell se dhoondhna = bahut kaam, isliye ULTA chal)
 >
-> pehli call: DFS(0, 0, INT_MIN, pacificVisited)
+> ```
+> for j = 0 se n - 1
+>     DFS(0, j,      INT_MIN, pacificVisited);       first row
+>     DFS(m - 1, j,  INT_MIN, atlanticVisited);      last row
 >
+> for i = 0 se m - 1
+>     DFS(i, 0,      INT_MIN, pacificVisited);       first col
+>     DFS(i, n - 1,  INT_MIN, atlanticVisited);      last col
 >
-> DFS(row, col, prevCellVal, vis)                prevCellVal = jis cell se aaye uski height
+>                            INT_MIN kyun: boundary cell height pe kabhi na ruke
+> ```
 >
->     heights ke bahar      ->  return;
->         (0,2) ka upar     (-1,2) bahar         yahin ruko (bahar PEHLE, heights baad me)
+> **DFS(row, col, prevCellVal, vis)** (prevCellVal = jis cell se aaye uski height)
 >
-> -   prevCellVal > heights[row][col] && vis[row][col]   ->  return;   FISLA: && likha, DFS ruka hi nahi
->     prevCellVal > heights[row][col]  ||  vis[row][col]   ->  return;
+> ```diff
+>     if (heights ke bahar) return;                          bahar PEHLE, heights baad me
 >
->         (0,2) = 2 = prev   ->  padosi neeche (1,2) = 3
->                                2 <= 3 ? haan -> (1,2) bhi PACIFIC
->                                (3 pe gira paani 2 pe aayega, aur 2 se PACIFIC)
->
->         (0,4) = 5 = prev   ->  padosi neeche (1,4) = 4
->                                5 <= 4 ? nahi -> is raaste se band
->                                (4 pe gira paani 5 pe chadh nahi sakta)
->
->                                                padosi bada ya barabar kyun: ulta chal rahe,
->                                                paani asal me padosi se MERE pe girega
->                                                || kyun: rukne ko koi EK wajah kaafi
+> -   if (prevCellVal > heights[row][col] && vis[row][col]) return;   FISLA: && likha, DFS ruka hi nahi
+>     if (prevCellVal > heights[row][col] || vis[row][col]) return;   rukne ko koi EK wajah kaafi
 >
 >     vis[row][col] = true;
 >
->     dirs pe loop          ->  newRow = row + it[0],  newCol = col + it[1]
->                               DFS(newRow, newCol, heights[row][col], vis);
->                                                heights[row][col] kyun: padosi ka pichhla main hoon
->         (1,4) ka raasta:  (0,3) = 3 -> (1,3) = 4 -> (1,4) = 4
->                                                ek raasta (5 wala) band, doosre se pahuncha
->
->
-> STEP 1: boundary, WAHI do loop
->
->     j = 0 se n - 1        first row (0, j)  ->  pacific      last row (m - 1, j)  ->  atlantic
->     i = 0 se m - 1        first col (i, 0)  ->  pacific      last col (i, n - 1)  ->  atlantic
->
->     chaaron pe:           DFS(..., INT_MIN, uska vis)
->         (0,0) = 1         INT_MIN > 1 ? nahi   INT_MIN kyun: boundary cell height pe kabhi na ruke
->
->
-> STEP 2: poora board
->
->     pacificVisited[i][j]  &&  atlanticVisited[i][j]   ->  ans.push_back({i, j});
->         (1,3)             dono T               ans me
->         (0,0)             sirf pacific T       nahi
+>     for (auto &it : dirs)
+>         newRow = row + it[0];
+>         newCol = col + it[1];
+>         DFS(newRow, newCol, heights[row][col], vis);       padosi ka pichhla main hoon
 > ```
+>
+> **Padosi bada ya barabar kyun:** ulta chal rahe, paani asal me padosi se MERE pe girega.
+>
+> **STEP 2: poora board, dono vis wala ans me**
+>
+> ```
+> for i, for j
+>     if (pacificVisited[i][j] && atlanticVisited[i][j])
+>         ans.push_back({i, j});
+> ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> ```
+> (0,2) = 2     neeche (1,2) = 3     2 <= 3 haan     (1,2) bhi PACIFIC
+>                                                    3 pe gira paani 2 pe aayega, 2 se PACIFIC
+>
+> (0,4) = 5     neeche (1,4) = 4     5 <= 4 nahi     is raaste se band
+>                                                    4 pe gira paani 5 pe chadh nahi sakta
+>
+> (1,4) doosre raaste se:   (0,3) = 3  ->  (1,3) = 4  ->  (1,4) = 4     pahunch gaya
+>
+> STEP 2        (1,3)     dono T               ans me
+>               (0,0)     sirf pacific T       nahi
+> ```
+>
+> </details>
 >
 > <details><summary>MIK ki tasveer, poora bhara hua (dry run ke baad khol)</summary>
 >
@@ -2716,7 +2722,7 @@ upar DIJKSTRA ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi (wahi MIN-heap), dist[] ki jagah vis[] + sum (MIK video jaisa: 2D plane pe points plot karo, har point ko index ka naam do = node)
+> **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi (wahi MIN-heap), dist[] ki jagah vis[] + sum. Har point = ek node (index uska naam)
 >
 > ```
 > points = [[0,0],[2,2],[3,10],[5,2],[7,0]]
@@ -2743,74 +2749,66 @@ upar DIJKSTRA ka bhai.
 >
 > "sab connected + kul weight MINIMUM" = MST  ->  Prim
 >
-> CODE me do function hain:
->         dijkstra(n, adj)                       STEP 1 se 4 (CODE me upar likha hai)
->         minCostConnectPoints(points)           STEP 5 (CODE me neeche, par chalta PEHLE yahi:
->                                                adj banata, phir dijkstra ko deta)
+> ```
 >
+> **STEP 1: adj khud banao** (sawaal ne edges nahi diye, sirf points)
 >
-> STEP 1: pq = MIN-heap {wt, node}
+> ```
+> vector<vector<pair<int, int>>> adj(n);
 >
->     priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
->                                                (C++ ka SYNTAX, Dijkstra wala hi)
->     vis = n saare false                        yahan mark POP pe hota (BFS me PUSH pe tha)
->     pq.push({0, 0});                           node 0 se shuru, uska kharcha 0
->     sum = 0
+> for (int i = 0; i < n; i++)
+>     for (int j = i + 1; j < n; j++)            i + 1 se: 1-0 dobara nahi, i = 0 pe ho chuka
 >
+>         x1 = points[i][0],  y1 = points[i][1]
+>         x2 = points[j][0],  y2 = points[j][1]
+>         d = abs(x1 - x2) + abs(y1 - y2);
 >
-> STEP 2: jab tak pq khaali nahi
+>         adj[i].push_back({j, d});              dono taraf ek saath
+>         adj[j].push_back({i, d});
 >
->     wt, node nikaalo (top, pop)
+> return dijkstra(n, adj);
+> ```
 >
->     vis[node]             ->  continue;        Dijkstra ki "wt > dist[node]" wali line ki jagah
->         {7, 3} nikla      3 jud chuka          dobara nahi jodna
+> **STEP 2: dijkstra(n, adj), bas dist ki jagah vis + sum**
+>
+> ```
+> pq = MIN-heap {wt, node}
+> vis = n saare false
+> sum = 0
+> pq.push({0, 0});                               node 0 se shuru, kharcha 0
+>
+> while (!pq.empty())
+>     wt, node = pq.top();  pq.pop();
+>
+>     if (vis[node]) continue;                   Dijkstra ki "wt > dist[node]" wali line ki jagah
 >
 >     vis[node] = true;                          POP pe mark (BFS me PUSH pe tha)
+>     sum += wt;                                 pehli baar nikla = sabse sasti jod
 >
->     sum += wt;                                 pop pe jodo: pehli baar nikla = sabse sasti jod
->         nikla {0, 0}      sum = 0
->         nikla {4, 1}      sum = 4
->         nikla {3, 3}      sum = 7
->         nikla {4, 4}      sum = 11
->         nikla {9, 2}      sum = 20             beech me {7, 3} aur dono {7, 4} nikle, continue
+>     har padosi ngbr, weight ngbrWt
+>         if (!vis[ngbr])
+>             pq.push({ngbrWt, ngbr});           wt + ngbrWt NAHI: raasta nahi, sirf jodne ki keemat
 >
+> return sum;
 >
-> STEP 3: node ke har padosi ngbr, edge ka weight ngbrWt
->
->     vis[ngbr] == false    ->  pq.push({ngbrWt, ngbr});
->         nikla {0, 0}      daala 1:4  2:13  3:7  4:7          (node:wt)
->         nikla {4, 1}      daala 2:9  3:3  4:7
->                                                3 ke liye 3 daala, 4 + 3 = 7 nahi:
->                                                poora raasta nahi, sirf jodne ki keemat maangi
->         nikla {3, 3}      daala 2:10  4:4
->         nikla {4, 4}      daala 2:14
->
->
-> STEP 4: return sum;                            20
->
->
-> STEP 5: minCostConnectPoints: adj khud banao   sawaal ne edges nahi diye, sirf points
->
->     adj = n khaali list
->     i = 0 se,  j = i + 1 se loop
->         i = 0             j = 1, 2, 3, 4
->         i = 1             j = 2, 3, 4          1-0 dobara nahi, i = 0 pe ho chuka
->
->     x1 = points[i][0],  y1 = points[i][1]
->     x2 = points[j][0],  y2 = points[j][1]
->     d = abs(x1 - x2) + abs(y1 - y2);
->         0-1               |0 - 2| + |0 - 2| = 4
->
->     adj[i].push_back({j, d});
->     adj[j].push_back({i, d});
->         0-1               adj[0] me {1, 4}  aur usi waqt adj[1] me {0, 4}
->                                                dono ek saath kyun: taaki i = 1 pe 1-0 dobara
->                                                na nikaalna pade (MIK)
->
->     return dijkstra(n, adj);
->
-> C++ ka SYNTAX:  vector<vector<pair<int, int>>> adj(n);
+> C++ ka SYNTAX:
+> priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
 > ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> ```
+> nikla {wt, node}     sum      andar daala (node:wt)
+>
+> {0, 0}                0       1:4   2:13   3:7   4:7
+> {4, 1}                4       2:9   3:3    4:7
+> {3, 3}                7       2:10  4:4
+> {4, 4}               11       2:14
+> {7, 3} {7, 4} {7, 4}          teeno jud chuke, continue
+> {9, 2}               20       jawab
+> ```
+>
+> </details>
 >
 > - Prim alag algorithm nahi, Dijkstra hi hai: dist ki jagah sirf wt, relax nahi, vis + sum. Dijkstra me poora raasta maanga tha, isliye dist; yahan nahi maanga.
 
@@ -2960,34 +2958,41 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 >     parent[i] = i;                 shuru me har node khud apna leader
 >     rnk saare 0                    parent = [0, 1, 2, 3, 4]
 >
+>
 > find(x):                           x ka leader
 >     if (x == parent[x]) return x;
 >     return parent[x] = find(parent[x]);        leader mila to seedha usi se jod diya
+>
 >
 > unite(x, y):
 >     int u_x = find(x);
 >     int u_y = find(y);             LEADER jodte hain, x aur y ko khud nahi
 >     if (u_x == u_y) return;
 >
->     if (rnk[u_x] < rnk[u_y])       parent[u_x] = u_y;
+>     if (rnk[u_x] < rnk[u_y])       parent[u_x] = u_y;            chhota rank bade ke neeche
 >     else if (rnk[u_y] < rnk[u_x])  parent[u_y] = u_x;
 >     else                           parent[u_y] = u_x;  rnk[u_x]++;
 >
->         unite(0, 1): dono rank 0, 1 ko 0 ke neeche, rnk[0] = 1
->         unite(1, 2): 1 ka leader 0. 2 ka rank chhota, 2 bhi 0 ke neeche
->         unite(3, 4): 4 ko 3 ke neeche
->
 >
 > countComponents(n, edges):
+>     DSU dsu(n);
+>     for (auto &e : edges) dsu.unite(e[0], e[1]);
 >
-> DSU dsu(n);
-> for (auto &e : edges) dsu.unite(e[0], e[1]);
+>     har i pe:
+>         if (dsu.find(i) == i) count++;     0 aur 3 khud apne leader, count 2
 >
-> har i pe:
->     if (dsu.find(i) == i) count++;     0 aur 3 khud apne leader, count 2
->
-> return count;
+>     return count;
 > ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> ```
+> unite(0, 1)     dono rank 0          1 gaya 0 ke neeche, rnk[0] = 1
+> unite(1, 2)     1 ka leader 0        2 ka rank chhota, 2 bhi 0 ke neeche
+> unite(3, 4)     dono rank 0          4 gaya 3 ke neeche, rnk[3] = 1
+> ```
+>
+> </details>
 >
 > **ALAG SAWAAL: do node ek group me hain?**
 >

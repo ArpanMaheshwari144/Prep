@@ -1298,8 +1298,7 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > [!WARNING]
 > Video: codestorywithMIK, LC-907
 >
-> **▸ COPY + TEMPLATE** (MIK ke board wala example; copy pe likh, phir har STEP ke neeche wale number chala; atka tabhi neeche CODE khol)
->
+> **▸ COPY + TEMPLATE**>
 > ```
 > index :  0  1  2  3  4  5  6  7  8
 > arr   :  0  3  4  5  2  3  4  1  4
@@ -1325,10 +1324,11 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > 2            = 2          ...          <- baaki tu likh
 >
 > kitne bane?   left options x right options = ? x ?
+> ```
 >
+> **CODE = upar wala HISTOGRAM hi copy kar, bas area ki jagah ginti**
 >
-> = upar wala HISTOGRAM hi copy kar, bas area ki jagah ginti
->
+> ```
 > ns = nextSmaller(arr);
 >     while (!st.empty() && heights[st.top()] >= heights[i])     >= sirf yahan, warna [2, 2] do baar gin jaata,
 >                                                                6 ki jagah 8
