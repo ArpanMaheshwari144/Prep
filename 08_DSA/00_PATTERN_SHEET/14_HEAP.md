@@ -186,7 +186,7 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 #### ── AKELA SAWAAL (koi parivaar nahi): LAST STONE WEIGHT, max-heap se do nikaalo, farak wapas ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: MAX-heap. Do sabse bhaari nikaalo, takrao, farak bacha to wapas daalo.** Yaad aa gaya to badhiya.
+> **Arpan bhai, ye AKELA hai, iski apni trick: MAX-heap. Do sabse bhaari nikaalo, takrao, farak bacha to wapas daalo.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -230,26 +230,6 @@ Output: 0
 Kyun:   2 aur 2 barabar, dono khatam. Kuch nahi bacha, isliye 0.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-MAX-heap: sabse bada upar
-stones :  3  7  2
-
-                                 (7 3)     (4 2)
-                                   ^         ^
-        .---.   .---.   .---.    .-|-.     .-|-.    .---.
-        |  3|   |  7|   |  7|    |  7|     |  4|    |  2|
-        '---'   |  3|   |  3|    |  3|     |  2|    '---'
-                '---'   |  2|    |  2|     '---'
-                        '---'    '---'
-daala : +3      +7      +2      phir +4   phir +2   bacha
-
-ans = 2 (ek hi bacha)
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -275,6 +255,26 @@ ans = 2 (ek hi bacha)
 >
 > return pq.empty() ? 0 : pq.top();            khaali jaanch pehle, warna top() crash
 > ```
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+MAX-heap: sabse bada upar
+stones :  3  7  2
+
+                                 (7 3)     (4 2)
+                                   ^         ^
+        .---.   .---.   .---.    .-|-.     .-|-.    .---.
+        |  3|   |  7|   |  7|    |  7|     |  4|    |  2|
+        '---'   |  3|   |  3|    |  3|     |  2|    '---'
+                '---'   |  2|    |  2|     '---'
+                        '---'    '---'
+daala : +3      +7      +2      phir +4   phir +2   bacha
+
+ans = 2 (ek hi bacha)
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -345,26 +345,6 @@ Output: 1
 Kyun:   ek hi number, wahi sabse bada: 1.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-MIN-heap: sabse chhota upar (size > k pe top bahar)
-nums :  3  2  1  5  6  4      k = 2
-
-                         (1)     (2)     (3)     (4)
-                          ^       ^       ^       ^
-        .---.   .---.   .-|-.   .-|-.   .-|-.   .-|-.   .---.
-        |  3|   |  2|   |  1|   |  2|   |  3|   |  4|   |  5|
-        '---'   |  3|   |  2|   |  3|   |  5|   |  5|   |  6|
-                '---'   |  3|   |  5|   |  6|   |  6|   '---'
-                        '---'   '---'   '---'   '---'
-daala : +3      +2      +1      +5      +6      +4      bache
-
-top = 5 = ans
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -390,8 +370,27 @@ top = 5 = ans
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **heap kyun:** har naye number pe turant pata chahiye ki paas wale k me sabse chhota kaun. `top()` wahi deta.
-> - **MIN kyun, MAX nahi:** k sabse BADE bachane hain, to phenkna chhota hai.
 > - **size k kyun:** heap k se bada nahi hota, isliye O(n log k). Poora sort O(n log n).
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+MIN-heap: sabse chhota upar (size > k pe top bahar)
+nums :  3  2  1  5  6  4      k = 2
+
+                         (1)     (2)     (3)     (4)
+                          ^       ^       ^       ^
+        .---.   .---.   .-|-.   .-|-.   .-|-.   .-|-.   .---.
+        |  3|   |  2|   |  1|   |  2|   |  3|   |  4|   |  5|
+        '---'   |  3|   |  2|   |  3|   |  5|   |  5|   |  6|
+                '---'   |  3|   |  5|   |  6|   |  6|   '---'
+                        '---'   '---'   '---'   '---'
+daala : +3      +2      +1      +5      +6      +4      bache
+
+top = 5 = ans
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -463,25 +462,6 @@ Kyun:   2 hi points hain aur k = 2. Dono lautao (dono ki distance 1).
 > [!NOTE]
 > points (x, y) dekh ke grid / BFS mat socho, yahan koi grid hai hi nahi. "K sabse paas / bade / zyada baar" = HEAP.
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-MAX-heap {dist, point}: sabse door upar
-points :  [1,3]  [-2,2]      k = 1
-
-                       10 [1,3]      8 [-2,2]
-                           ^             ^
-        .---------.   .----|----.   .----|----.
-        | 10 [1,3]|   | 10 [1,3]|   | 8 [-2,2]|
-        '---------'   | 8 [-2,2]|   '---------'
-                      '---------'
-daala : +10 [1,3]     +8 [-2,2]     bacha = ans
-
-ans = [[-2,2]]
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -520,6 +500,25 @@ upar KTH LARGEST ka bhai.
 >
 > return ans;
 > ```
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+MAX-heap {dist, point}: sabse door upar
+points :  [1,3]  [-2,2]      k = 1
+
+                       10 [1,3]      8 [-2,2]
+                           ^             ^
+        .---------.   .----|----.   .----|----.
+        | 10 [1,3]|   | 10 [1,3]|   | 8 [-2,2]|
+        '---------'   | 8 [-2,2]|   '---------'
+                      '---------'
+daala : +10 [1,3]     +8 [-2,2]     bacha = ans
+
+ans = [[-2,2]]
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -594,27 +593,6 @@ Kyun:   1 -> 4 baar, 2 -> 4 baar, 3 -> 2 baar.
         top 2: 1 aur 2. 3 peeche reh gaya.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-MIN-heap {freq, num}: sabse kam freq upar
-freq :  1 -> 3,  2 -> 2,  3 -> 1      k = 2   (map jis order me de)
-{1,3} = freq 1, num 3
-
-                                {1,3}    {2,2} {3,1}
-                                  ^           ^
-        .------.   .------.   .---|--.    .---|--.
-        | {1,3}|   | {1,3}|   | {1,3}|    | {2,2}|
-        '------'   | {2,2}|   | {2,2}|    | {3,1}|
-                   '------'   | {3,1}|    '------'
-                              '------'
-daala : +{1,3}     +{2,2}     +{3,1}     bache = ans
-
-ans = 2 1 (order kuch bhi chalega)
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -651,6 +629,27 @@ upar KTH LARGEST ka bhai.
 >
 > return ans;
 > ```
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+MIN-heap {freq, num}: sabse kam freq upar
+freq :  1 -> 3,  2 -> 2,  3 -> 1      k = 2   (map jis order me de)
+{1,3} = freq 1, num 3
+
+                                {1,3}    {2,2} {3,1}
+                                  ^           ^
+        .------.   .------.   .---|--.    .---|--.
+        | {1,3}|   | {1,3}|   | {1,3}|    | {2,2}|
+        '------'   | {2,2}|   | {2,2}|    | {3,1}|
+                   '------'   | {3,1}|    '------'
+                              '------'
+daala : +{1,3}     +{2,2}     +{3,1}     bache = ans
+
+ans = 2 1 (order kuch bhi chalega)
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -694,7 +693,7 @@ vector<int> topKFrequent(vector<int> &nums, int k) {
 #### ── AKELA SAWAAL (koi parivaar nahi): MERGE K SORTED LISTS, har list ka pehla heap me, jo nikla USI ka next ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: shuru me har list ka PEHLA node heap me. Sabse chhota nikla, to USI list ka agla daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: shuru me har list ka PEHLA node heap me. Sabse chhota nikla, to USI list ka agla daalo.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -738,42 +737,6 @@ Kyun:   2 aur 1->3 ko milao: 1 (doosri se), 2 (pehli se), 3 (doosri se).
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
 > (17-Sep grill) "linked list" sunte hi LL ke khaane me dhoondha, nahi mila to maan liya "ki hi nahi". Arpan: "LL ka section dekha, nahi mila, maan liya nahi hua, lekin wo heap me tha".
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-L1:  1 -> 4 -> 5
-L2:  1 -> 3 -> 4
-L3:  2 -> 6
-heap me har list ka sirf AAGE wala:  {1, 1, 2} -> 1 nikla, uska agla 4 andar -> {1, 2, 4} -> 1 nikla ...
-heap me kabhi 3 se zyada nahi (ek list = ek node)
-```
-
-```
-MIN-heap: sabse chhota upar (har list ka sirf aage wala)
-
-                                  (1)       (1)       (2)       (3)       (4)
-                                   ^         ^         ^         ^         ^
-        .---.   .---.   .---.    .-|-.     .-|-.     .-|-.     .-|-.     .-|-.
-        |  1|   |  1|   |  1|    |  1|     |  1|     |  2|     |  3|     |  4|
-        '---'   |  1|   |  1|    |  1|     |  2|     |  3|     |  4|     |  4|
-                '---'   |  2|    |  2|     |  4|     |  4|     |  6|     |  6|
-                        '---'    '---'     '---'     '---'     '---'     '---'
-daala : +1      +1      +2      phir +4   phir +3   phir +6   phir +4   phir +5
-
-         (4)     (5)     (6)
-          ^       ^       ^
-        .-|-.   .-|-.   .-|-.
-        |  4|   |  5|   |  6|
-        |  5|   |  6|   '---'
-        |  6|   '---'
-        '---'
-daala : kuch nahi, teeno list khatam
-
-ans = 1 1 2 3 4 4 5 6
-```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -819,6 +782,42 @@ ans = 1 1 2 3 4 4 5 6
 > - **heap kyun:** har kadam "teeno aage walon me sabse chhota" chahiye, `top()` turant deta.
 > - **har list ka sirf ek node kyun:** list sorted hai, aage wala hi us list ka sabse chhota. Heap ka size max k.
 > - Ye sawaal **HEAP ke khaane me** hai, LL ke nahi: tool = heap, list sirf data.
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+L1:  1 -> 4 -> 5
+L2:  1 -> 3 -> 4
+L3:  2 -> 6
+heap me har list ka sirf AAGE wala:  {1, 1, 2} -> 1 nikla, uska agla 4 andar -> {1, 2, 4} -> 1 nikla ...
+heap me kabhi 3 se zyada nahi (ek list = ek node)
+```
+
+```
+MIN-heap: sabse chhota upar (har list ka sirf aage wala)
+
+                                  (1)       (1)       (2)       (3)       (4)
+                                   ^         ^         ^         ^         ^
+        .---.   .---.   .---.    .-|-.     .-|-.     .-|-.     .-|-.     .-|-.
+        |  1|   |  1|   |  1|    |  1|     |  1|     |  2|     |  3|     |  4|
+        '---'   |  1|   |  1|    |  1|     |  2|     |  3|     |  4|     |  4|
+                '---'   |  2|    |  2|     |  4|     |  4|     |  6|     |  6|
+                        '---'    '---'     '---'     '---'     '---'     '---'
+daala : +1      +1      +2      phir +4   phir +3   phir +6   phir +4   phir +5
+
+         (4)     (5)     (6)
+          ^       ^       ^
+        .-|-.   .-|-.   .-|-.
+        |  4|   |  5|   |  6|
+        |  5|   |  6|   '---'
+        |  6|   '---'
+        '---'
+daala : kuch nahi, teeno list khatam
+
+ans = 1 1 2 3 4 4 5 6
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -870,7 +869,7 @@ ListNode *mergeKLists(vector<ListNode *> &lists) {
 #### ── AKELA SAWAAL (koi parivaar nahi): SORT NEARLY-SORTED, k + 1 ki khidki, bahar wala chhota pakka ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: sab ek-ek daalo; heap k + 1 se bada hua to chhota nikaalo, wo apni sahi jagah pe hai. Ant me bacha sab khaali karo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: sab ek-ek daalo; heap k + 1 se bada hua to chhota nikaalo, wo apni sahi jagah pe hai. Ant me bacha sab khaali karo.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -905,35 +904,6 @@ Input:  arr = [2,1,4,3,6,5], k = 1
 Output: [1,2,3,4,5,6]
 Kyun:   har jodi bas aapas me ulti (2,1 · 4,3 · 6,5). Har number sirf 1 door.
 ```
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-index :   0  1  2  3  4  5  6
-arr   :   6  5  3  2  8 10  9
-sorted:   2  3  5  6  8  9 10
-6 (0 -> 3) aur 2 (3 -> 0) sabse door = 3 = k, baaki 0 ya 1 door
-isliye index 0 ka jawab pehle k+1 = 4 me hi: {6, 5, 3, 2} -> min 2
-```
-
-```
-arr :  6  5  3  2  8 10  9      k = 3
-
-                                         (2)     (3)     (5)     (6 8 9 10)
-                                          ^       ^       ^          ^
-        .---.   .---.   .---.   .---.   .-|-.   .-|-.   .-|-.      .-|-.
-        |  6|   |  5|   |  3|   |  2|   |  2|   |  3|   |  5|      |  6|
-        '---'   |  6|   |  5|   |  3|   |  3|   |  5|   |  6|      |  8|
-                '---'   |  6|   |  5|   |  5|   |  6|   |  8|      |  9|
-                        '---'   |  6|   |  6|   |  8|   |  9|      | 10|
-                                '---'   |  8|   | 10|   | 10|      '---'
-                                        '---'   '---'   '---'
-daala : +6      +5      +3      +2      +8      +10     +9       khatam
-
-ans = 2 3 5 6 8 9 10
-```
-
-</details>
 
 **JOD ↑**
 
@@ -971,8 +941,37 @@ upar KTH LARGEST ka bhai.
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **heap kyun:** har baar "ab tak dekhe hue me sabse chhota" chahiye, aur naya number aata rehta.
-> - **size k + 1 kyun:** koi number apni jagah se k se zyada door nahi, to k + 1 dekh liye = sabse chhota pakka.
+> - **size k + 1 kyun:** koi number apni jagah se k se zyada door nahi, to k + 1 dekh liye = sabse chhota pakka. (`> k` pe nikaala to bhi sahi: tab tak bhi k + 1 dekh chuke hote.)
 > - **poora arr kyun nahi:** wo O(n log n), sort jitna hi. k + 1 ka heap = O(n log k).
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+index :   0  1  2  3  4  5  6
+arr   :   6  5  3  2  8 10  9
+sorted:   2  3  5  6  8  9 10
+6 (0 -> 3) aur 2 (3 -> 0) sabse door = 3 = k, baaki 0 ya 1 door
+isliye index 0 ka jawab pehle k+1 = 4 me hi: {6, 5, 3, 2} -> min 2
+```
+
+```
+arr :  6  5  3  2  8 10  9      k = 3
+
+                                         (2)     (3)     (5)     (6 8 9 10)
+                                          ^       ^       ^          ^
+        .---.   .---.   .---.   .---.   .-|-.   .-|-.   .-|-.      .-|-.
+        |  6|   |  5|   |  3|   |  2|   |  2|   |  3|   |  5|      |  6|
+        '---'   |  6|   |  5|   |  3|   |  3|   |  5|   |  6|      |  8|
+                '---'   |  6|   |  5|   |  5|   |  6|   |  8|      |  9|
+                        '---'   |  6|   |  6|   |  8|   |  9|      | 10|
+                                '---'   |  8|   | 10|   | 10|      '---'
+                                        '---'   '---'   '---'
+daala : +6      +5      +3      +2      +8      +10     +9       khatam
+
+ans = 2 3 5 6 8 9 10
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1055,37 +1054,6 @@ Kyun:   sorted: 2, 5, 6, 6, 10 (odd). Beech wala (3rd) = 6.
 > [!CAUTION]
 > (25-Aug) shuru me yahi clear nahi tha ki "2 heap le kyu rahe". Khula tab jab stream ko do hisse me baanta: chhote maxHeap me, bade minHeap me, dono top = beech ke border.
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-maxH = MAX-heap (chhoti team, sabse bada upar) · minH = MIN-heap (badi team, sabse chhota upar)
-add 5, 15, 1, 3
-
-        maxH  minH    maxH  minH    maxH  minH    maxH  minH    maxH  minH
-                                                   (5)
-                                                    ^
-        .---. .---.   .---. .---.   .---. .---.   .-|-. .---.   .---. .---.
-        |  5| '---'   |  5| | 15|   |  5| | 15|   |  5| | 15|   |  3| |  5|
-        '---'         '---' '---'   |  1| '---'   |  3| '---'   |  1| | 15|
-                                    '---'         |  1|         '---' '---'
-                                                  '---'
-daala : +5            +15           +1            +3, farak 2   5 minH me
-med   : 5             10            5                           4
-
-ans = findMedian = (3 + 5) / 2 = 4
-```
-
-</details>
-
-**CHAAL (do team):**
-
-```
-CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me baanto:
-       maxHeap = CHHOTI team   top = chhoto ka SABSE BADA    <- naam se ULTA (chhote yahan)
-       minHeap = BADI team     top = bado ka SABSE CHHOTA
-       dono top = beech ke 2 border -> median inhi se.
-```
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1123,25 +1091,24 @@ CHAAL: median = beech wala; poora sorted rakhna mehnga. Numbers ko DO team me ba
 > - **do heap kyun:** median ko sirf beech ke do number chahiye. Chhoti team ka sabse bada + badi team ka sabse chhota = wahi do.
 > - **sort kyun nahi:** number aate rehte, har baar poora sort mehenga. Heap me push O(log n), top turant.
 
-> [!IMPORTANT]
-> **★ 2 balance-if KYUN (dono zaroori):** placement num ko DONO heap me daal sakti (chhota->maxH, bada->minH).
->
-> FIRST  (maxH < minH)    -> bada-num minH me gaya, minH bada -> ek wapas maxH (extra maxH me rahe)
->
-> SECOND (maxH > minH+1)  -> chhota-num maxH me gaya, maxH 2 bada -> ek minH
->
-> dono milke: farak <=1, extra hamesha maxHeap.
-
-<details><summary>DRY-RUN (add 5,15,1,3) (dry run ke baad khol)</summary>
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
 ```
-add 5,15,1,3
-   5  -> maxH{5} -> med 5
-   15 -> 15>5 -> minH{15} -> med (5+15)/2 = 10
-   1  -> 1<=5 -> maxH{5,1} -> med 5  (maxH bada)
-   3  -> 3<=5 -> maxH{5,3,1}
-         farak 2 -> 5 minH me
-         maxH{3,1} minH{5,15} -> med (3+5)/2 = 4 ✓
+maxH = MAX-heap (chhoti team, sabse bada upar) · minH = MIN-heap (badi team, sabse chhota upar)
+add 5, 15, 1, 3
+
+        maxH  minH    maxH  minH    maxH  minH    maxH  minH    maxH  minH
+                                                   (5)
+                                                    ^
+        .---. .---.   .---. .---.   .---. .---.   .-|-. .---.   .---. .---.
+        |  5| '---'   |  5| | 15|   |  5| | 15|   |  5| | 15|   |  3| |  5|
+        '---'         '---' '---'   |  1| '---'   |  3| '---'   |  1| | 15|
+                                    '---'         |  1|         '---' '---'
+                                                  '---'
+daala : +5            +15           +1            +3, farak 2   5 minH me
+med   : 5             10            5                           4
+
+ans = findMedian = (3 + 5) / 2 = 4
 ```
 
 </details>
@@ -1241,59 +1208,6 @@ Output: ""
 Kyun:   4 a ke beech 3 diwaar chahiye (a _ a _ a _ a), par b aur c sirf 2. Nahi banta, "".
 ```
 
-> [!CAUTION]
-> **LOOP KE BAAD TEEN HAAL.** Aakhri bacha seedha jod dein, ya pehle uski ginti dekhein?
->
-> **Raasta:** test case:
-> ```
-> "aaabbb"   ans = "bababa"   heap khaali
-> "aaabc"    ans = "acab"     heap me {1, a}
-> "aaab"     ans = "ab"       heap me {2, a}
-> ```
->
-> Aakhri bacha seedha joda to:
->
-> - "aaabbb" me khaali heap pe `top()` dekha. Kya hua?
-> - "aaabc" me a joda. Sahi?
-> - "aaab" me a joda. Sahi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Crash. Isliye pehle `if (!maxHeap.empty())`.
-> - Sahi, "acaba". Ginti 1 thi.
-> - Galat, ek a abhi bhi bacha hai. Ginti 1 se zyada = `return "";`
->
-> </details>
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-MAX-heap {count, char}: sabse zyada count upar
-s = "aab"
-
-                              {2,a} {1,b}
-                                   ^
-        .------.   .------.    .---|--.            .------.
-        | {1,b}|   | {2,a}|    | {2,a}|            | {1,a}|
-        '------'   | {1,b}|    | {1,b}|            '------'
-                   '------'    '------'
-daala : +{1,b}     +{2,a}     phir +{1,a}   akela {1,a}: 1 -> jodo
-
-s = "aaab"
-
-                              {3,a} {1,b}
-                                   ^
-        .------.   .------.    .---|--.             .------.
-        | {1,b}|   | {3,a}|    | {3,a}|             | {2,a}|
-        '------'   | {1,b}|    | {1,b}|             '------'
-                   '------'    '------'
-daala : +{1,b}     +{3,a}     phir +{2,a}   akela {2,a}: 2 > 1 -> ""
-
-ans: "aab" -> "aba" · "aaab" -> ""
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -1345,11 +1259,7 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 > - **do ek saath kyun:** do top = do ALAG character, isliye is round me same paas nahi aate.
 
 > [!IMPORTANT]
-> **PEHCHAN:** "rearrange so adjacent not same" / "sabse-zyada wala spread karo"
-> -> MAX-HEAP {count,char}. (top-k-frequent ka cousin: wahan k nikaale,
-> yahan har round 2 nikaalo taaki adjacent-safe.)
->
-> **FEASIBILITY** (dry-run se khud nikli): possible tabhi: (maxCount-1) gap <= (n-maxCount) baaki.
+> **FEASIBILITY** (dry-run se khud nikli): possible tabhi: (maxCount-1) gap <= (n-maxCount) baaki. (gap = diwaar)
 >
 > aab: gap 2 - 1 = 1, baaki 3 - 2 = 1 -> 1 <= 1 OK
 >
@@ -1357,14 +1267,59 @@ upar TOP K FREQUENT se milta-julta (pehle ginti, phir max-heap).
 >
 > (alag check na bhi rakho: aakhri bacha count>1 khud pakad leta)
 
-<details><summary>VISUAL ("aaabbb") (dry run ke baad khol)</summary>
+> [!CAUTION]
+> <details><summary><b>JAAL: LOOP KE BAAD TEEN HAAL</b> (template ke baad khol)</summary>
+>
+> Aakhri bacha seedha jod dein, ya pehle uski ginti dekhein?
+>
+> **Raasta:** test case:
+> ```
+> "aaabbb"   ans = "bababa"   heap khaali
+> "aaabc"    ans = "acab"     heap me {1, a}
+> "aaab"     ans = "ab"       heap me {2, a}
+> ```
+>
+> Aakhri bacha seedha joda to:
+>
+> - "aaabbb" me khaali heap pe `top()` dekha. Kya hua?
+> - "aaabc" me a joda. Sahi?
+> - "aaab" me a joda. Sahi?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Crash. Isliye pehle `if (!maxHeap.empty())`.
+> - Sahi, "acaba". Ginti 1 thi.
+> - Galat, ek a abhi bhi bacha hai. Ginti 1 se zyada = `return "";`
+>
+> </details>
+>
+> </details>
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
 ```
-heap (3,b)(3,a)
-   R1: pop b,a -> "ba"   -> (2,b)(2,a)
-   R2: pop b,a -> "baba" -> (1,b)(1,a)
-   R3: pop b,a -> "bababa" -> empty      => "bababa"
-  ( "aaab": (3,a)(1,b) -> R1 "ab",(2,a) -> size1, count2>1 -> "" )
+MAX-heap {count, char}: sabse zyada count upar
+s = "aab"
+
+                              {2,a} {1,b}
+                                   ^
+        .------.   .------.    .---|--.            .------.
+        | {1,b}|   | {2,a}|    | {2,a}|            | {1,a}|
+        '------'   | {1,b}|    | {1,b}|            '------'
+                   '------'    '------'
+daala : +{1,b}     +{2,a}     phir +{1,a}   akela {1,a}: 1 -> jodo
+
+s = "aaab"
+
+                              {3,a} {1,b}
+                                   ^
+        .------.   .------.    .---|--.             .------.
+        | {1,b}|   | {3,a}|    | {3,a}|             | {2,a}|
+        '------'   | {1,b}|    | {1,b}|             '------'
+                   '------'    '------'
+daala : +{1,b}     +{3,a}     phir +{2,a}   akela {2,a}: 2 > 1 -> ""
+
+ans: "aab" -> "aba" · "aaab" -> ""
 ```
 
 </details>
@@ -1468,6 +1423,42 @@ Kyun:   teeno barabar, to chhota index pehle: index 0 ka 5 uthaya, index 1 hata.
         index 2 ka 5 bacha, uthaya. 5 + 5 = 10.
 ```
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> val :  4  2  9  1  7  3             jawab 1 + 2 + 3 = 6
+>
+> vis = n saare false                 hata hua. Heap ke beech se nikaal nahi sakte, isliye yahan likho
+> long long ans = 0
+>
+> pq = MIN-heap {time, index}         saare daal do
+>
+> while (!pq.empty())
+>     int index = pq.top().second;  pq.pop();
+>
+>     if (vis[index] == false)        hata hua ho to chhodo
+>         ans += responseTimes[index];
+>         vis[index] = true;
+>         if (index - 1 >= 0)  vis[index - 1] = true;
+>         if (index + 1 < n)   vis[index + 1] = true;     1 (index 3) uthaya:  9 aur 7 hate
+>
+> return ans;
+> ```
+
+> [!NOTE]
+> **YE TEMPLATE YAHAN KYUN?**
+> - **heap kyun:** har kadam "bache hue me sabse chhota" chahiye, aur bache hue har kadam badalte.
+> - **vis kyun:** hata hua number heap me pada rehta. Upar aaye tab vis dekh ke chhod do (lazy delete).
+
+> [!IMPORTANT]
+> **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
+> yahan niyam tay (hamesha min) + ORIGINAL padosi -> koi choice nahi -> heap se simulate
+
 <details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
 
 ```
@@ -1510,42 +1501,6 @@ ans = 1 + 2 + 3 = 6
 ```
 
 </details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE**
->
-> ```
-> val :  4  2  9  1  7  3             jawab 1 + 2 + 3 = 6
->
-> vis = n saare false                 hata hua. Heap ke beech se nikaal nahi sakte, isliye yahan likho
-> long long ans = 0
->
-> pq = MIN-heap {time, index}         saare daal do
->
-> while (!pq.empty())
->     int index = pq.top().second;  pq.pop();
->
->     if (vis[index] == false)        hata hua ho to chhodo
->         ans += responseTimes[index];
->         vis[index] = true;
->         if (index - 1 >= 0)  vis[index - 1] = true;
->         if (index + 1 < n)   vis[index + 1] = true;     1 (index 3) uthaya:  9 aur 7 hate
->
-> return ans;
-> ```
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **heap kyun:** har kadam "bache hue me sabse chhota" chahiye, aur bache hue har kadam badalte.
-> - **vis kyun:** hata hua number heap me pada rehta. Upar aaye tab vis dekh ke chhod do (lazy delete).
-
-> [!IMPORTANT]
-> **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
-> yahan niyam tay (hamesha min) + ORIGINAL padosi -> koi choice nahi -> heap se simulate
 
 <details><summary><b>CODE</b> (poora)</summary>
 

@@ -82,20 +82,6 @@ Kyun:   s :  p  a  p  e  r
         do alag char ek hi char pe nahi gaye.
 ```
 
-<details><summary>TRUE / FALSE wala chal ke (dry run ke baad khol)</summary>
-
-- TRUE wala chal ke: "egg", "add"
-- i=0: e aur a dono naye -> e ke a, a ke e (mp1[e]=a, mp2[a]=e)
-- i=1: g aur d dono naye -> g ke d, d ke g
-- i=2: g pehle se hai, mp1[g] = d, aur t me bhi d aaya -> theek. d ka bhi mp2[d] = g -> theek
-- -> loop poora, koi clash nahi -> true
-- FALSE wala chal ke: "foo", "bar"
-- i=0: f ke b, b ke f -> theek
-- i=1: o ke a, a ke o -> theek
-- i=2: o pehle se hai, mp1[o] = a, par t me aaya r -> a != r, clash -> false
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -145,6 +131,20 @@ Kyun:   s :  p  a  p  e  r
 > </details>
 >
 > </details>
+
+<details><summary>TRUE / FALSE wala chal ke (dry run ke baad khol)</summary>
+
+- TRUE wala chal ke: "egg", "add"
+- i=0: e aur a dono naye -> e ke a, a ke e (mp1[e]=a, mp2[a]=e)
+- i=1: g aur d dono naye -> g ke d, d ke g
+- i=2: g pehle se hai, mp1[g] = d, aur t me bhi d aaya -> theek. d ka bhi mp2[d] = g -> theek
+- -> loop poora, koi clash nahi -> true
+- FALSE wala chal ke: "foo", "bar"
+- i=0: f ke b, b ke f -> theek
+- i=1: o ke a, a ke o -> theek
+- i=2: o pehle se hai, mp1[o] = a, par t me aaya r -> a != r, clash -> false
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -245,7 +245,7 @@ upar ISOMORPHIC ka bhai.
 > string word;
 > int i = 0,  j = 0;                  i = pattern ka index,  j = kitne word aaye
 >
-> while (ss >> word)                  pattern me space nahi, uspe index i se chalo
+> while (ss >> word)                  words space pe toote. pattern me space nahi, uspe index i se chalo
 >
 >     if (i < pattern.size())
 >
@@ -262,15 +262,6 @@ upar ISOMORPHIC ka bhai.
 >
 > return pattern.size() == j;         seedha true nahi: "a" aur "dog cat" pe false chahiye
 > ```
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **ISOMORPHIC hi:** do map, char <-> word, wahi clash line.
-> - **`stringstream ss(s); ss >> word`:** words space pe toote. Pattern pe index `i` se chalo.
-> - **`j++` `if` ke bahar:** har word gino, extra bhi.
-> - **ant me `pattern.size() == j`:** warna extra word wala galat true.
->
-> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -548,9 +539,6 @@ upar VALID ANAGRAM se milta-julta, par iski apni trick.
 
 </details>
 
-> [!IMPORTANT]
-> **Brute se KEY ka CACHE:** brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -574,6 +562,9 @@ upar VALID ANAGRAM se milta-julta, par iski apni trick.
 >
 > return ans;
 > ```
+
+> [!IMPORTANT]
+> **Brute se KEY ka CACHE:** brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -694,16 +685,7 @@ Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, tees
 <br>
 
 > [!IMPORTANT]
-> **Brute se hashmap CACHE:** pairs (i<j): (A[i]+A[j])%k==0. brute O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n)
-> A[i] KYUN, prefix NAHI: pair = 2 ALAG element (contiguous range nahi) -> har element ka apna rem
-
-> [!IMPORTANT]
-> **★ k-rem ka INTUITION (ek element se, concrete):**
-> maan it=1, k=3.   pehle remainder: 1%3 = 1.
-> chahiye: (1 + partner) % 3 == 0.   to partner ka remainder = 3 - 1 = 2.
-> ab MAP me dekho: koi element pehle aaya jiska remainder 2 tha?
-> mp[2] jitna -> utne pair bane (har aisa element 1 ke saath jodi banata).
-> yehi hai partner = (k - rem) = 3 - 1 = 2.
+> **Brute se hashmap CACHE:** brute har jodi O(n²) -> "partner pehle aaya?" ko hashmap me CACHE -> O(n). `mp[partner]` jitna, utne pair bane.
 
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
@@ -780,7 +762,9 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
 #### ── AKELA SAWAAL (koi parivaar nahi): LONGEST CONSECUTIVE, sirf chain ke SHURU se gino ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.** Yaad aa gaya to badhiya; nahi to sawaal ke neeche template dekh le.
+> **Arpan bhai, ye AKELA hai, iski apni trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ LONGEST CONSECUTIVE SEQUENCE (LC-128)
 
@@ -937,11 +921,6 @@ Kyun:   ek hi number, 1 baar > 1/2 = 0.
 >
 > (21-Jul) naye candidate ka count 0 hi chhod diya, 1 chahiye: wo khud ek baar aa chuka. `[3, 2, 3]` pe count -1 me gaya, 2 aaya, sahi 3.
 
-<br>
-
-> [!IMPORTANT]
-> **Map wala seedha tareeka:** mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -968,6 +947,9 @@ Kyun:   ek hi number, 1 baar > 1/2 = 0.
 >
 > return candidate;
 > ```
+
+> [!IMPORTANT]
+> **Map wala seedha tareeka:** mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1040,6 +1022,29 @@ Output: []
 Kyun:   n = 3, 1, 2, 3 teeno maujood. kuch gayab nahi.
 ```
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (har value ka ghar = index value - 1, ghar pe MINUS laga do)
+>
+> ```
+> index :  0   1
+> nums  :  1   1                               jawab 2
+>
+> for (int i = 0; i < nums.size(); i++)
+>     int index = abs(nums[i]) - 1;            abs kyun: number pehle hi minus ho chuka ho sakta
+>     if (nums[index] > 0)                     i 0:  ghar 0 plus tha, ab -1
+>         nums[index] = -nums[index];          i 1:  ghar 0 pehle se minus, chhod, warna wapas plus
+>
+> for (int i = 0; i < nums.size(); i++)
+>     if (nums[i] > 0)
+>         ans.push_back(i + 1);                index 1 ab bhi plus:  2 kabhi aaya hi nahi
+>
+> return ans;
+> ```
+
 <details><summary>DRY RUN: [4,3,2,7,8,2,3,1] -> [5,6] (dry run ke baad khol)</summary>
 
 ```
@@ -1068,29 +1073,6 @@ doosra loop: jo index abhi bhi +ve, uska number kabhi aaya hi nahi
 ```
 
 </details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE** (har value ka ghar = index value - 1, ghar pe MINUS laga do)
->
-> ```
-> index :  0   1
-> nums  :  1   1                               jawab 2
->
-> for (int i = 0; i < nums.size(); i++)
->     int index = abs(nums[i]) - 1;            abs kyun: number pehle hi minus ho chuka ho sakta
->     if (nums[index] > 0)                     i 0:  ghar 0 plus tha, ab -1
->         nums[index] = -nums[index];          i 1:  ghar 0 pehle se minus, chhod, warna wapas plus
->
-> for (int i = 0; i < nums.size(); i++)
->     if (nums[i] > 0)
->         ans.push_back(i + 1);                index 1 ab bhi plus:  2 kabhi aaya hi nahi
->
-> return ans;
-> ```
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1336,23 +1318,6 @@ Kyun:   error 1, 2, 3 -> alert, ginti 0.
         error 4, 5, 6 -> phir alert. kul 2.
 ```
 
-<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
-
-```
-line               s1   s2   s3        (har server ki apni ginti)
-s1 500 error        1    .    .
-s2 200 success      1    0    .
-s1 500 error        2    0    .
-s3 500 error        2    0    1
-s1 500 error        3 -> alert, s1 = 0
-kul alert = 1
-```
-
-</details>
-
-> [!IMPORTANT]
-> **Pench, KISKA lagaataar:** beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1383,6 +1348,23 @@ kul alert = 1
 >
 > return count;
 > ```
+
+> [!IMPORTANT]
+> **Pench, KISKA lagaataar:** beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)
+
+<details><summary>Tasveer (e.g. ki) (dry run ke baad khol)</summary>
+
+```
+line               s1   s2   s3        (har server ki apni ginti)
+s1 500 error        1    .    .
+s2 200 success      1    0    .
+s1 500 error        2    0    .
+s3 500 error        2    0    1
+s1 500 error        3 -> alert, s1 = 0
+kul alert = 1
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 

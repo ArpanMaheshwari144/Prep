@@ -97,23 +97,6 @@ Output: [[1,4]]
 Kyun:   [2,3] poora [1,4] ke andar. Jodne pe end 4 hi rahega (3 nahi): [1,4].
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-          1 2 3     6   8   10        15    18
-[1,3]     |---|
-[2,6]       |-------|
-[8,10]                  |---|
-[15,18]                               |-----|
-
-ans = [1,3]
-[2,6]   :  2 <= 3  (ans ka end)  ->  jod do, end = max(3,6) = 6  ->  ans = [1,6]
-[8,10]  :  8 <= 6 ?   nahi       ->  naya                        ->  ans = [1,6] [8,10]
-[15,18] :  15 <= 10 ? nahi       ->  naya                        ->  ans = [1,6] [8,10] [15,18]
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -137,9 +120,24 @@ ans = [1,3]
 > return ans;
 > ```
 
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+          1 2 3     6   8   10        15    18
+[1,3]     |---|
+[2,6]       |-------|
+[8,10]                  |---|
+[15,18]                               |-----|
+
+ans = [1,3]
+[2,6]   :  2 <= 3  (ans ka end)  ->  jod do, end = max(3,6) = 6  ->  ans = [1,6]
+[8,10]  :  8 <= 6 ?   nahi       ->  naya                        ->  ans = [1,6] [8,10]
+[15,18] :  15 <= 10 ? nahi       ->  naya                        ->  ans = [1,6] [8,10] [15,18]
+```
+
+</details>
+
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
 > <details><summary><b>BOARD PE DRY RUN: [1,10] [2,3] [4,5]</b> (Merge: ans.back() khada, i chala)</summary>
 >
 > ```
@@ -172,26 +170,6 @@ ans = [1,3]
 > KADAM 4    i = 3, array ke bahar, loop khatam
 >            ans = [[1,10]]
 > ```
->
-> </details>
->
-> **Copy pe (Insert Interval, LC-57):** `[1,2] [3,5] [6,7] [8,10] [12,16]`, new `[4,8]`.
->
-> - Kaun left, kaun takraaya?
-> - Kis pe break?
-> - new kitna bada hua?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> [1,2]       left          ans me gaya
-> [3,5]       takraaya      new = [3,8]
-> [6,7]       takraaya      new = [3,8]
-> [8,10]      takraaya      new = [3,10]
-> [12,16]     break
-> ```
->
-> </details>
 >
 > </details>
 
@@ -264,20 +242,6 @@ Output: false
 Kyun:   2-4 shuru hui jab 1-3 abhi chal rahi (2 < 3): takraav. Ek bhi takraav = false.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-          0    5   10   15   20        30
-[0,30]    |-----------------------------|
-[5,10]         |----|
-[15,20]                  |----|
-
-ans = [0,30]
-[5,10]  :  5 < 30  (ans ka end)  ->  takraayi  ->  return false
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -313,6 +277,20 @@ upar MERGE ka bhai.
 >
 > return true;
 > ```
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+          0    5   10   15   20        30
+[0,30]    |-----------------------------|
+[5,10]         |----|
+[15,20]                  |----|
+
+ans = [0,30]
+[5,10]  :  5 < 30  (ans ka end)  ->  takraayi  ->  return false
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -383,22 +361,6 @@ Output: [[1,5],[6,8]]
 Kyun:   [1,5] 5 pe khatam, [6,8] 6 pe shuru (6 > 5): overlap nahi. Peeche alag jod do.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-          1   2   3   4   5   6   7   8   9
-[1,3]     |-------|
-new           |-----------|
-[6,9]                         |-----------|
-
-new = [2,5]
-[1,3]  :  end 3 < 2 ? nahi · start 1 > 5 ? nahi  ->  overlap  ->  new = [min(2,1), max(5,3)] = [1,5]
-[6,9]  :  start 6 > 5 (new ka end)               ->  BREAK
-ans = [1,5] [6,9]
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -446,6 +408,45 @@ upar MERGE ka bhai.
 
 > [!IMPORTANT]
 > **SORTED YA NAHI:** sorted mila to sort mat karo, seedha ek baar chal ke merge (n). Unsorted mila to pehle sort karna hi padega, phir MERGE INTERVALS (n log n). Dono me koi dikkat nahi. Interviewer aksar unsorted hi dega.
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+          1   2   3   4   5   6   7   8   9
+[1,3]     |-------|
+new           |-----------|
+[6,9]                         |-----------|
+
+new = [2,5]
+[1,3]  :  end 3 < 2 ? nahi · start 1 > 5 ? nahi  ->  overlap  ->  new = [min(2,1), max(5,3)] = [1,5]
+[6,9]  :  start 6 > 5 (new ka end)               ->  BREAK
+ans = [1,5] [6,9]
+```
+
+</details>
+
+> [!CAUTION]
+> <details><summary><b>JAAL: teen se ek saath takraaya to?</b> (template ke baad khol)</summary>
+>
+> **Copy pe (Insert Interval, LC-57):** `[1,2] [3,5] [6,7] [8,10] [12,16]`, new `[4,8]`.
+>
+> - Kaun left, kaun takraaya?
+> - Kis pe break?
+> - new kitna bada hua?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> ```
+> [1,2]       left          ans me gaya
+> [3,5]       takraaya      new = [3,8]
+> [6,7]       takraaya      new = [3,8]
+> [8,10]      takraaya      new = [3,10]
+> [12,16]     break
+> ```
+>
+> </details>
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -495,21 +496,6 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
 > Trick: khadi line (jhaadu) chalao. Shuru pe +1, khatam pe -1; chalta jod = us pal kitni meeting.
 >
 > **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
->
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Meeting Rooms II, LC-253):** line sweep bol ke phir greedy (sort + count++) pe chala gaya. Teen baar (6-Sep, 11-Dec, 19-Dec).
->
-> **Raasta:** `[1,4] [2,5] [7,9] [3,6]`. Copy pe chaaron dande kheencho, phir 3 aur 4 ke beech khadi line.
->
-> - Kitne dande kate?
-> - Sawaal "kitne HATAO" hai ya "kitne kamre"?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 3 kate = 3 kamre.
-> - "Kitne kamre", yaani kitne EK SAATH = line sweep.
-> - "Kitne HATAO" hota to greedy (Non-overlapping Intervals, LC-435).
->
-> </details>
 
 ### ▸ MEETING ROOMS II (LC-253)
 
@@ -549,6 +535,24 @@ Output: 3
 Kyun:   meetings: [1,5], [2,6], [3,7].
         t = 3 pe teeno chal rahi (koi 5 se pehle khatam nahi). 3 room.
 ```
+
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> Line sweep bol ke phir greedy (sort + count++) pe chala gaya. Teen baar (6-Sep, 11-Dec, 19-Dec).
+>
+> **Raasta:** `[1,4] [2,5] [7,9] [3,6]`. Copy pe chaaron dande kheencho, phir 3 aur 4 ke beech khadi line.
+>
+> - Kitne dande kate?
+> - Sawaal "kitne HATAO" hai ya "kitne kamre"?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 3 kate = 3 kamre.
+> - "Kitne kamre", yaani kitne EK SAATH = line sweep.
+> - "Kitne HATAO" hota to greedy (Non-overlapping Intervals, LC-435).
+>
+> </details>
 
 **JOD ↑**
 
@@ -593,9 +597,6 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 > **Dono ulte bhai, kabhi ek jaise lagte (Arpan, grill 11-Dec):** NON-OVERLAPPING (greedy, start se sort, takraav pe chhota END rakho) = kitne HATAO ki koi na takraye. MEETING ROOMS II (line sweep, `+1` / `-1`) = ek time pe kitne EK SAATH chal rahe, unka max. Sawaal me "kitne kamre / theatre chahiye" = line sweep; "kitne hatao / kitne bina takraye" = greedy.
 >
 > </details>
-
-> [!IMPORTANT]
-> **FARAK merge se:** merge/meeting-I = "kya overlap?" (join/bool). MR-II = "KITNA overlap?" (peak count) -> sweep.
 
 <details><summary>SWEEP VISUAL (dry run ke baad khol)</summary>
 
@@ -679,15 +680,10 @@ Input:  trips = [[2,1,5],[3,3,7]], capacity = 5
 Output: true
 ```
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
 > [!WARNING]
-> **COPY PE (motu bhai ka example, 21-Dec, video bina khud):**
-> ```
-> km :  1    2    3    4    5    6    7
->       |---- 2 log ----|
->                 |------ 3 log ------|
-> mp :  1:+2      3:+3      5:-2      7:-3
-> log:  2         5         3         0      -> 5 > 4 -> false
-> ```
+> **Arpan bhai, sab bhool ja.**
 >
 > **▸ COPY + TEMPLATE** = upar wala MEETING ROOMS II hi copy kar, bas ek nahi, `count` log
 >
@@ -708,6 +704,18 @@ Output: true
 > ```
 >
 > `to` pe hi `-log` (usi km pe utre aur koi chadhe to seat khaali milti: `[[2,1,5],[3,5,7]]`, capacity 3 -> true).
+>
+> <details><summary><b>COPY PE (motu bhai ka example, 21-Dec, video bina khud)</b> (khol)</summary>
+>
+> ```
+> km :  1    2    3    4    5    6    7
+>       |---- 2 log ----|
+>                 |------ 3 log ------|
+> mp :  1:+2      3:+3      5:-2      7:-3
+> log:  2         5         3         0      -> 5 > 4 -> false
+> ```
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -781,11 +789,6 @@ Output: [10,25]
 Kyun:   flight 1 = sirf 10.  flight 2 = 10 + 15 = 25.
 ```
 
-> [!CAUTION]
-> **`n + 2` kyun:** n = 5, booking [2, 5, 25]: minus end + 1 = 6 pe likha jaata. 0 se 6 = 7 khaane.
->
-> **`end + 1` kyun:** booking [1, 2, 10]: flight 2 me bhi 10 seat hain, isliye minus AGLI flight se.
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -806,7 +809,7 @@ upar CAR POOLING ka bhai (wahan khatam PE hi ghataya tha).
 > ```
 > n = 5,  bookings = [1, 2, 10]  [2, 3, 20]  [2, 5, 25]       jawab [10, 55, 45, 25, 25]
 >
-> vector<int> diff(n + 2);
+> vector<int> diff(n + 2);            n + 2 kyun: [2, 5, 25] ka minus end + 1 = 6 pe jaata. 0 se 6 = 7 khaane
 >
 > har booking:   start = it[0],  end = it[1],  count = it[2]        count ab AAKHIR me
 >

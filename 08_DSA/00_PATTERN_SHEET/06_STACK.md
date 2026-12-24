@@ -124,48 +124,6 @@ Output: [-1,-1,-1]
 Kyun:   ghat-ta hua array: har number ke aage sab chhote, kisi ka bada nahi.
 ```
 
-<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-2   1   2   4   3
-2 ----------> 4         (1 chhota, 2 barabar = bada nahi, aage chalo)
-    1 -> 2
-        2 -> 4
-            4 -> -1     (aage sirf 3, chhota)
-                3 -> -1 (aakhri)
-```
-
-```
-dabba me INDEX:value  ·  (nikla)=uska jawab
-
-                        (1:1)=2   (2:2)=4
-                           ^      (0:2)=4
-                |1:1|    |2:2|       ^      |4:3|
-        |0:2|   |0:2|    |0:2|     |3:4|    |3:4|
-        '---'   '---'    '---'     '---'    '---'
-daala :  +0:2    +1:1     +2:2      +3:4     +4:3
-
-bache (3:4, 4:3) = koi bada nahi -> -1  ·  ans = [4, 2, 4, -1, -1]
-```
-
-</details>
-
-<details><summary>DRY-RUN [2,1,2,4,3] (dry run ke baad khol)</summary>
-
-```
-DRY-RUN [2,1,2,4,3]:
-  i0(2): push            st=[0]
-  i1(1): 2<1? no; push   st=[0,1]
-  i2(2): 1<2 ans[1]=2 pop; 2<2? no; push  st=[0,2]
-  i3(4): 2<4 ans[2]=4; 2<4 ans[0]=4; push st=[3]
-  i4(3): 4<3? no; push   st=[3,4]
-  => ans=[4,2,4,-1,-1]
-```
-
-**FAMILY:** monotonic-stack ka BASE. Next-Smaller / Prev-Smaller = isi ka DELTA (neeche).
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -230,7 +188,32 @@ DRY-RUN [2,1,2,4,3]:
 > **YE TEMPLATE YAHAN KYUN?**
 > - **stack kyun:** jo sabse baad me rakha, wahi sabse pehle hata (10 aaya to pehle 2 gaya, phir 5).
 > - **baad me jawab kyun:** 4 pe khade ho to uska bada abhi dikha nahi. Index rakh lo, bada aayega to khud jawab de dega.
-> - **`<` kyun:** aaya hua bada ho tabhi top ko jawab mila.
+
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
+```
+2   1   2   4   3
+2 ----------> 4         (1 chhota, 2 barabar = bada nahi, aage chalo)
+    1 -> 2
+        2 -> 4
+            4 -> -1     (aage sirf 3, chhota)
+                3 -> -1 (aakhri)
+```
+
+```
+dabba me INDEX:value  ·  (nikla)=uska jawab
+
+                        (1:1)=2   (2:2)=4
+                           ^      (0:2)=4
+                |1:1|    |2:2|       ^      |4:3|
+        |0:2|   |0:2|    |0:2|     |3:4|    |3:4|
+        '---'   '---'    '---'     '---'    '---'
+daala :  +0:2    +1:1     +2:2      +3:4     +4:3
+
+bache (3:4, 4:3) = koi bada nahi -> -1  ·  ans = [4, 2, 4, -1, -1]
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -303,30 +286,6 @@ Output: [1,1,0]
 Kyun:   30 ke agle din 60, 60 ke agle din 90 -> 1, 1. 90 ke baad kuch nahi -> 0.
 ```
 
-<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-dabba me INDEX:temp  ·  (nikla)=kitne din baad (i - tp)
-
-                 (0:73)=1   (1:74)=1
-                    ^          ^       |3:71|
-        |0:73|    |1:74|     |2:75|    |2:75|
-        '----'    '----'     '----'    '----'
-daala : +0:73     +1:74      +2:75     +3:71
-
-                 (4:69)=1
-                 (3:71)=2   (5:72)=1
-        |4:69|      ^       (2:75)=4
-        |3:71|    |5:72|       ^       |7:73|
-        |2:75|    |2:75|     |6:76|    |6:76|
-        '----'    '----'     '----'    '----'
-daala : +4:69     +5:72      +6:76     +7:73
-
-bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -368,6 +327,30 @@ upar NEXT GREATER ka bhai.
 > Jawab me DISTANCE nikaalna hai: kitne din baad garmi badhi. Distance `i - tp` sirf index se nikalta, value se nahi.
 >
 > </details>
+
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
+```
+dabba me INDEX:temp  ·  (nikla)=kitne din baad (i - tp)
+
+                 (0:73)=1   (1:74)=1
+                    ^          ^       |3:71|
+        |0:73|    |1:74|     |2:75|    |2:75|
+        '----'    '----'     '----'    '----'
+daala : +0:73     +1:74      +2:75     +3:71
+
+                 (4:69)=1
+                 (3:71)=2   (5:72)=1
+        |4:69|      ^       (2:75)=4
+        |3:71|    |5:72|       ^       |7:73|
+        |2:75|    |2:75|     |6:76|    |6:76|
+        '----'    '----'     '----'    '----'
+daala : +4:69     +5:72      +6:76     +7:73
+
+bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -441,40 +424,6 @@ Output: [-1,-1]
 Kyun:   ghoom ke bhi sirf doosra 3 milta, barabar hai, bada nahi -> dono -1.
 ```
 
-<details><summary>Gol array + dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-1 -> 2 -> 3 -> 4 -> 3 --+
-^                       |
-+-----------------------+   (aakhri ke baad phir pehla)
-aakhri 3: aage kuch nahi -> ghoom ke 1, 2, 3 (bade nahi), 4 -> jawab 4
-4: poora gola ghoom liya, isse bada koi nahi -> -1
-```
-
-```
-dabba me INDEX:value (i % n)  ·  (nikla)=uska jawab
-
-                (0:1)=2   (1:2)=3   (2:3)=4
-                   ^         ^         ^      |4:3|
-        |0:1|    |1:2|     |2:3|     |3:4|    |3:4|
-        '---'    '---'     '---'     '---'    '---'
-i :      i=0      i=1       i=2       i=3      i=4
-daala :  +0:1     +1:2      +2:3      +3:4     +4:3
-
-                (0:1)=2   (1:2)=3   (2:3)=4
-                   ^         ^      (4:3)=4
-        |0:1|    |1:2|     |2:3|       ^      |4:3|
-        |4:3|    |4:3|     |4:3|     |3:4|    |3:4|
-        |3:4|    |3:4|     |3:4|     |3:4|    |3:4|
-        '---'    '---'     '---'     '---'    '---'
-i :      i=5      i=6       i=7       i=8      i=9
-daala :  +0:1     +1:2      +2:3      +3:4     +4:3
-
-ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -535,6 +484,40 @@ upar NEXT GREATER ka bhai.
 > </details>
 >
 > - **Arpan (15-Jul):** "circular hai, mujhe bus mod samajh aa raha, mod se circular kar sakte hai?" · sheet dekh ke: "loop 2 baar hai, i % mod hai, bus khatam."
+
+<details><summary>Gol array + dabba ki tasveer (dry run ke baad khol)</summary>
+
+```
+1 -> 2 -> 3 -> 4 -> 3 --+
+^                       |
++-----------------------+   (aakhri ke baad phir pehla)
+aakhri 3: aage kuch nahi -> ghoom ke 1, 2, 3 (bade nahi), 4 -> jawab 4
+4: poora gola ghoom liya, isse bada koi nahi -> -1
+```
+
+```
+dabba me INDEX:value (i % n)  ·  (nikla)=uska jawab
+
+                (0:1)=2   (1:2)=3   (2:3)=4
+                   ^         ^         ^      |4:3|
+        |0:1|    |1:2|     |2:3|     |3:4|    |3:4|
+        '---'    '---'     '---'     '---'    '---'
+i :      i=0      i=1       i=2       i=3      i=4
+daala :  +0:1     +1:2      +2:3      +3:4     +4:3
+
+                (0:1)=2   (1:2)=3   (2:3)=4
+                   ^         ^      (4:3)=4
+        |0:1|    |1:2|     |2:3|       ^      |4:3|
+        |4:3|    |4:3|     |4:3|     |3:4|    |3:4|
+        |3:4|    |3:4|     |3:4|     |3:4|    |3:4|
+        '---'    '---'     '---'     '---'    '---'
+i :      i=5      i=6       i=7       i=8      i=9
+daala :  +0:1     +1:2      +2:3      +3:4     +4:3
+
+ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -608,45 +591,6 @@ Output: [-1,-1,-1]
 Kyun:   badhta hua array: har number ke aage sab bade, chhota kisi ka nahi.
 ```
 
-> [!CAUTION]
-> **LOOP KIDHAR SE? (Next Smaller, Previous Smaller, Next Smaller + Prev Greater, teeno ke liye)**
->
-> nums = [4, 5, 2, 10, 8]. Ungli 5 pe.
->
-> ```
-> 5 ka next smaller       2      right me
-> 5 ka previous smaller   4      left me
-> ```
->
-> Loop me jawab dene wala number 5 ke BAAD aana chahiye.
->
-> - Right wala 2 baad me aaye, to loop kidhar se?
-> - Left wala 4 baad me aaye, to loop kidhar se?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - NEXT: 0 se n - 1.
-> - PREV: n - 1 se 0.
->
-> </details>
-
-<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-dabba me INDEX:value  ·  (nikla)=uska jawab
-
-                        (1:5)=2            (3:10)=8
-                        (0:4)=2               ^
-                |1:5|      ^      |3:10|    |4:8|
-        |0:4|   |0:4|    |2:2|    | 2:2|    |2:2|
-        '---'   '---'    '---'    '----'    '---'
-daala :  +0:4    +1:5     +2:2    +3:10      +4:8
-
-bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -676,6 +620,47 @@ upar NEXT GREATER ka bhai.
 >
 >     st.push(i);
 > ```
+
+> [!CAUTION]
+> <details><summary><b>JAAL: LOOP KIDHAR SE?</b> (Next Smaller, Previous Smaller, Next Smaller + Prev Greater, teeno ke liye) (template ke baad khol)</summary>
+>
+> nums = [4, 5, 2, 10, 8]. Ungli 5 pe.
+>
+> ```
+> 5 ka next smaller       2      right me
+> 5 ka previous smaller   4      left me
+> ```
+>
+> Loop me jawab dene wala number 5 ke BAAD aana chahiye.
+>
+> - Right wala 2 baad me aaye, to loop kidhar se?
+> - Left wala 4 baad me aaye, to loop kidhar se?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - NEXT: 0 se n - 1.
+> - PREV: n - 1 se 0.
+>
+> </details>
+>
+> </details>
+
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
+```
+dabba me INDEX:value  ·  (nikla)=uska jawab
+
+                        (1:5)=2            (3:10)=8
+                        (0:4)=2               ^
+                |1:5|      ^      |3:10|    |4:8|
+        |0:4|   |0:4|    |2:2|    | 2:2|    |2:2|
+        '---'   '---'    '---'    '----'    '---'
+daala :  +0:4    +1:5     +2:2    +3:10      +4:8
+
+bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -745,23 +730,6 @@ Output: [-1,1,2]
 Kyun:   badhta hua array: har number ke theek peeche wala hi usse chhota. Pehle ke peeche kuch nahi.
 ```
 
-<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-loop ULTA (i = 4 -> 0)  ·  dabba me INDEX:value  ·  (nikla)=uska jawab
-
-                         (3:10)=2           (1:5)=4
-                         (4:8)=2               ^
-                |3:10|      ^       |1:5|    |0:4|
-        |4:8|   | 4:8|    |2:2|     |2:2|    |2:2|
-        '---'   '----'    '---'     '---'    '---'
-daala :  +4:8   +3:10      +2:2      +1:5     +0:4
-
-bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -792,6 +760,23 @@ upar NEXT SMALLER ka bhai.
 >
 >     st.push(i);
 > ```
+
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
+```
+loop ULTA (i = 4 -> 0)  ·  dabba me INDEX:value  ·  (nikla)=uska jawab
+
+                         (3:10)=2           (1:5)=4
+                         (4:8)=2               ^
+                |3:10|      ^       |1:5|    |0:4|
+        |4:8|   | 4:8|    |2:2|     |2:2|    |2:2|
+        '---'   '----'    '---'     '---'    '---'
+daala :  +4:8   +3:10      +2:2      +1:5     +0:4
+
+bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -872,36 +857,6 @@ Output: NS [4, 3, -1],  PG [-1, 5, 4]
 Kyun:   ghatta hua array: har ek ka right wala hi pehla chhota, left wala hi pehla bada.
 ```
 
-<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-dabba me INDEX:value  ·  (nikla)=uska jawab
-
-(A) nextSmaller, loop 0 -> 4:
-
-                        (1:5)=2            (3:10)=8
-                        (0:4)=2               ^
-                |1:5|      ^      |3:10|    |4:8|
-        |0:4|   |0:4|    |2:2|    | 2:2|    |2:2|
-        '---'   '---'    '---'    '----'    '---'
-daala :  +0:4    +1:5     +2:2    +3:10      +4:8
-
-ans = [2, 2, -1, 8, -1]
-
-(B) prevGreater, loop 4 -> 0:
-
-                                    (2:2)=5
-                (4:8)=10               ^      | 0:4|
-                   ^       | 2:2|    | 1:5|   | 1:5|
-        |4:8|    |3:10|    |3:10|    |3:10|   |3:10|
-        '---'    '----'    '----'    '----'   '----'
-daala :  +4:8    +3:10      +2:2      +1:5     +0:4
-
-ans = [-1, -1, 5, -1, 10]
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -963,6 +918,36 @@ upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
 > ```
 >
 > </details>
+
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
+```
+dabba me INDEX:value  ·  (nikla)=uska jawab
+
+(A) nextSmaller, loop 0 -> 4:
+
+                        (1:5)=2            (3:10)=8
+                        (0:4)=2               ^
+                |1:5|      ^      |3:10|    |4:8|
+        |0:4|   |0:4|    |2:2|    | 2:2|    |2:2|
+        '---'   '---'    '---'    '----'    '---'
+daala :  +0:4    +1:5     +2:2    +3:10      +4:8
+
+ans = [2, 2, -1, 8, -1]
+
+(B) prevGreater, loop 4 -> 0:
+
+                                    (2:2)=5
+                (4:8)=10               ^      | 0:4|
+                   ^       | 2:2|    | 1:5|   | 1:5|
+        |4:8|    |3:10|    |3:10|    |3:10|   |3:10|
+        '---'    '----'    '----'    '----'   '----'
+daala :  +4:8    +3:10      +2:2      +1:5     +0:4
+
+ans = [-1, -1, 5, -1, 10]
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1064,8 +1049,66 @@ Output: 1
 Kyun:   ek hi bar, 1 x 1 = 1.
 ```
 
+**JOD ↑**
+
+<details open><summary>Jod dekh</summary>
+
+upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
+- Upar har number ka agla / pichhla chhota nikaala tha. Ek bar ka rectangle left-right kahan tak phailta hai, aur wo jagah un dono se kaise judi?
+- copy pe [2,1,5,6,2,3] me bar 5 (idx 2) pe khade ho: dono taraf kahan ruke? beech me kitne bar aaye, wo ginti kis se nikalegi?
+
+</details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> heights = 2  1  5  6  2  3        jawab 10
+>
+> 6 |             #
+> 5 |         #   #
+> 4 |         #   #
+> 3 |         #   #       #
+> 2 | #       #   #   #   #
+> 1 | #   #   #   #   #   #
+>   +-----------------------
+>     0   1   2   3   4   5
+>
+> index 2 (height 5) pe khade ho, uski height ki line dono taraf kheench:
+>     left  me index 1 (height 1) chhota, wahin ruki
+>     right me index 4 (height 2) chhota, wahin ruki
+>     beech me index 2 aur 3, yaani 5 x 2 = 10
+>
+> ns = upar wala NEXT SMALLER, bas number ki jagah INDEX, aur chhota na mile to n
+>      n - 1 bhi nahi: [2,4] me aakhri bar chhoot jaata, 2 aata, sahi 4
+> ps = upar wala PREVIOUS SMALLER, bas number ki jagah INDEX, chhota na mile to -1 hi
+>
+>         ns = [1, 6, 4, 4, 6, 6]
+>         ps = [-1, -1, 1, 2, 1, 4]
+>
+> int ans = INT_MIN;
+>
+> for (int i = 0; i < n; i++)
+>     int width = ns[i] - ps[i] - 1;          i = 2: 4 - 1 - 1 = 2,  5 * 2 = 10
+>     ans = max(ans, heights[i] * width);     - 1 isliye ki dono deewar khud andar nahi.
+>                                             Sirf 4 - 1 = 3 kiya to ek deewar gin li
+>
+> return ans;
+> ```
+>
+> - **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki height maano -> left-right tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
+
+> [!NOTE]
+> **YE TEMPLATE YAHAN KYUN?**
+> - **number ki jagah INDEX kyun:** yahan height nahi, deewar ki jagah chahiye.
+> - **har bar pe khade kyun:** sabse bada rectangle kisi na kisi bar ki height jitna hi ooncha hoga.
+
 > [!CAUTION]
-> Yaad aaya? Histogram me nextSmaller ka default `n` kyun, `-1` kyun nahi?
+> <details><summary><b>JAAL: nextSmaller ka default <code>n</code> kyun, <code>-1</code> kyun nahi?</b> (template ke baad khol)</summary>
 >
 > **Raasta:** heights = [2, 4]   (n = 2, sahi jawab 4)
 >
@@ -1088,6 +1131,19 @@ Kyun:   ek hi bar, 1 x 1 = 1.
 > ```
 > index 0 (height 2)    ns = 2, ps = -1    width = 2 - (-1) - 1 = 2    area = 2 * 2 = 4
 > ```
+>
+> - -1 aur n = array ke BAHAR ki nakli deewar. Isse `ns - ps - 1` kinaare wale bar pe bhi sahi, alag if-else nahi.
+>
+> ```
+> idx:      -1  |  0   1  |  2 (= n)
+>         deewar|  2   4  |deewar
+>
+> default n - 1 = 1 rakha:   bar0   1 - (-1) - 1 = 1   area 2     (bar1 chhoot gaya)
+>                            bar1   1 -  0   - 1 = 0   area 0     ans 2, sahi 4
+>                            deewar aakhri bar ke UPAR rakh di, uske BAAD nahi
+> ```
+>
+> </details>
 >
 > </details>
 >
@@ -1164,148 +1220,6 @@ Kyun:   ek hi bar, 1 x 1 = 1.
 >
 > </details>
 
-<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-dabba me INDEX:height  ·  (nikla)=uska INDEX jawab
-
-nextSmaller, loop 0 -> 5 (default n = 6):
-
-                                          (3:6)=4
-                                          (2:5)=4
-                (0:2)=1           |3:6|      ^      |5:3|
-                   ^      |2:5|   |2:5|    |4:2|    |4:2|
-        |0:2|    |1:1|    |1:1|   |1:1|    |1:1|    |1:1|
-        '---'    '---'    '---'   '---'    '---'    '---'
-daala :  +0:2     +1:1     +2:5    +3:6     +4:2     +5:3
-
-bache (1, 4, 5) -> 6  ·  NS = [1, 6, 4, 4, 6, 6]
-
-prevSmaller, loop 5 -> 0 (default -1):
-
-                                  (3:6)=2   (2:5)=1
-                (5:3)=4              ^      (4:2)=1
-                   ^      |3:6|    |2:5|       ^      |0:2|
-        |5:3|    |4:2|    |4:2|    |4:2|     |1:1|    |1:1|
-        '---'    '---'    '---'    '---'     '---'    '---'
-daala :  +5:3     +4:2     +3:6     +2:5      +1:1     +0:2
-
-bache (1, 0) -> -1  ·  PS = [-1, -1, 1, 2, 1, 4]
-max area = bar 2:5 -> 5 * (4 - 1 - 1) = 10
-```
-
-</details>
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
-- Upar har number ka agla / pichhla chhota nikaala tha. Ek bar ka rectangle left-right kahan tak phailta hai, aur wo jagah un dono se kaise judi?
-- copy pe [2,1,5,6,2,3] me bar 5 (idx 2) pe khade ho: dono taraf kahan ruke? beech me kitne bar aaye, wo ginti kis se nikalegi?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE**
->
-> ```
-> heights = 2  1  5  6  2  3        jawab 10
->
-> 6 |             #
-> 5 |         #   #
-> 4 |         #   #
-> 3 |         #   #       #
-> 2 | #       #   #   #   #
-> 1 | #   #   #   #   #   #
->   +-----------------------
->     0   1   2   3   4   5
->
-> index 2 (height 5) pe khade ho, uski height ki line dono taraf kheench:
->     left  me index 1 (height 1) chhota, wahin ruki
->     right me index 4 (height 2) chhota, wahin ruki
->     beech me index 2 aur 3, yaani 5 x 2 = 10
->
-> ns = upar wala NEXT SMALLER, bas number ki jagah INDEX, aur chhota na mile to n
->      n - 1 bhi nahi: [2,4] me aakhri bar chhoot jaata, 2 aata, sahi 4
-> ps = upar wala PREVIOUS SMALLER, bas number ki jagah INDEX, chhota na mile to -1 hi
->
->         ns = [1, 6, 4, 4, 6, 6]
->         ps = [-1, -1, 1, 2, 1, 4]
->
-> int ans = INT_MIN;
->
-> for (int i = 0; i < n; i++)
->     int width = ns[i] - ps[i] - 1;          i = 2: 4 - 1 - 1 = 2,  5 * 2 = 10
->     ans = max(ans, heights[i] * width);     - 1 isliye ki dono deewar khud andar nahi.
->                                             Sirf 4 - 1 = 3 kiya to ek deewar gin li
->
-> return ans;
-> ```
->
-> - **BRUTE SE KAISE NIKLA** (5-Dec grill): har bar ko billboard ki height maano -> left-right tab tak phailo jab tak chhota bar na mile -> ye "kahan rukun" har bar pe baar-baar dhoondhna = PS / NS -> inhe store karo = stack.
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **NEXT SMALLER + PREV SMALLER kyun:** bar ki line dono taraf tab tak chalti jab tak CHHOTA bar na mile. Wahi do sawaal upar kiye.
-> - **number ki jagah INDEX kyun:** yahan height nahi, deewar ki jagah chahiye.
-> - **har bar pe khade kyun:** sabse bada rectangle kisi na kisi bar ki height jitna hi ooncha hoga.
-
-<details><summary>nS default n kyun (misaal [2,4]) (khol)</summary>
-
-```
-     KYUN: -1 aur n = array ke BAHAR ki nakli deewar
-
-           [2,4] -> size 2 -> n = 2   (index 0, 1 andar; index 2 bahar)
-
-           idx:      -1  |  0   1  |  2 (= n)
-                   deewar|  2   4  |deewar
-
-           left  me koi chhota nahi  ->  deewar index 0 se PEHLE  ->  pS = -1
-           right me koi chhota nahi  ->  deewar aakhri ke BAAD    ->  nS = n
-
-     MISAAL: [2,4]   (dono bar ko right me koi chhota nahi -> nS dono jagah DEFAULT)
-
-       CASE 1: nS default = -1                      GALAT
-
-           idx   :  0    1
-           h     :  2    4
-           pS    : -1    0
-           nS    : -1   -1      <- default -1
-
-           bar0  : -1 - (-1) - 1 = -1   ->  area 2 * -1 = -2
-           bar1  : -1 -  0   - 1 = -2   ->  area 4 * -2 = -8
-           ans   = -2                     (sahi 4)
-           wajah : right ki deewar LEFT me rakh di -> width minus
-
-       CASE 2: nS default = n = 2                   SAHI
-
-           idx   :  0    1
-           h     :  2    4
-           pS    : -1    0
-           nS    :  2    2      <- default n (size)
-
-           bar0  :  2 - (-1) - 1 = 2    ->  area 2 * 2 = 4   (dono bar, height 2)
-           bar1  :  2 -  0   - 1 = 1    ->  area 4 * 1 = 4   (sirf bar1)
-           ans   = 4
-           wajah : right ki deewar RIGHT me bahar -> width sahi
-
-       CASE 3: nS default = n-1 = 1                 GALAT
-
-           bar0  :  1 - (-1) - 1 = 1    ->  area 2 * 1 = 2   (bar1 chhoot gaya)
-           bar1  :  1 -  0   - 1 = 0    ->  area 4 * 0 = 0
-           ans   = 2                     (sahi 4)
-           wajah : deewar aakhri bar ke UPAR rakh di, uske BAAD nahi
-
-     FAYDA: NS - PS - 1 edge wale bar pe bhi sahi, alag if-else nahi.
-```
-
-</details>
-
 <details><summary>DRY-RUN (dry run ke baad khol)</summary>
 
 ```
@@ -1346,20 +1260,6 @@ PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
   i2 (5): 5 > 1 -> pop 1, ans[1] = 2
           5 > 2 -> pop 0, ans[0] = 2     <- while dobara chala, 0 bhi kat gaya
   ans[0] = 2, ans[1] = 2   (sahi: -1, -1)
-```
-
-</details>
-
-<details><summary>copy-pen [2,1,5,6,2,3], NS (dry run ke baad khol)</summary>
-
-```
-  copy-pen [2,1,5,6,2,3], NS:
-    i0(2): line khaali -> 2 line me
-    i1(1): 1 < 2 -> 2 ka NS = 1, pop; 1 line me
-    i2(5), i3(6): bade -> line me
-    i4(2): 2 < 6 -> 6 ka NS = 4; 2 < 5 -> 5 ka NS = 4; 2 line me
-    i5(3): line me.  bache index (1, 4, 5) -> NS = n = 6
-    NS = [1, 6, 4, 4, 6, 6]
 ```
 
 </details>
@@ -1460,21 +1360,6 @@ Output: 6
 Kyun:   [2] [2] [2,2] -> 2 + 2 + 2 = 6.  [2,2] sirf EK baar ginna hai.
 ```
 
-> [!CAUTION]
-> **JAAL: [2, 2]** (17-Dec, copy pe khud pakda: "ek subarray do khaaton me")
->
-> ```
-> dono me >:
-> i = 0    ps = -1, ns = 2    l = 1, r = 2    2 * 1 * 2 = 4
-> i = 1    ps = -1, ns = 2    l = 2, r = 1    2 * 2 * 1 = 4
-> kul 8    (galat: poora tukda [2, 2] dono ne gina)
->
-> NS me >=, PS me >:
-> i = 0    ps = -1, ns = 1    l = 1, r = 1    2 * 1 * 1 = 2
-> i = 1    ps = -1, ns = 2    l = 2, r = 1    2 * 2 * 1 = 4
-> kul 6    (sahi: [2, 2] sirf ek baar gina)
-> ```
-
 **JOD ↑** Arpan bhai, upar abhi Histogram padh ke aaya hai. Sawaal ek baar aur padh: kis se juda lagta hai? Pehle mann me soch, phir khol.
 
 <details open><summary>Jod dekh</summary>
@@ -1541,10 +1426,9 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 > return sum;
 > ```
 >
-> <details><summary>MIK ka poora board, [3, 1, 2, 4] ki table, aur [2, 2] (dry run ke baad khol)</summary>
+> <details><summary>MIK ka poora board aur [3, 1, 2, 4] ki table (dry run ke baad khol)</summary>
 >
 > - **2 ke liye (MIK ka board):** left 4 options (3 4 5 / 4 5 / 5 / kuch nahi) x right 3 options (3 4 / 3 / kuch nahi) = **12 subarray**, sabka min 2 -> `2 * 12 = 24`. Yaani (3 bade left + 1) x (2 bade right + 1) = 4 x 3.
-> - **Options index se:** PS = index 0 (value 0), NS = index 7 (value 1). left = `i - PS` = 4 - 0 = 4 · right = `NS - i` = 7 - 4 = 3. (Koi chhota na mile to deewar bahar: PS = -1, NS = n.)
 >
 > ```
 > MIK ka poora board (sab INDEX):
@@ -1578,21 +1462,35 @@ upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
 >                                          17
 > ```
 >
-> - **`[2, 2]`:** dono taraf "strictly chhota" dhoondha to dono ka PS = -1, NS = 2 -> 4 + 4 = **8**. `[2, 2]` dono ke khaate me chala gaya ("subarray 3 the, gine 4"). Ilaaj: **ek taraf barabar pe bhi ruko.** Tere code me NS me `>=`, PS me `>` -> 2 + 4 = 6. Ulta bhi chalega (MIK), bas DONO me ek jaisa nahi.
-> - **`long long` + `% M`:** guna bada hota hai.
->
 > </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **PS / NS kyun:** 2 tabhi tak minimum hai jab tak usse chhota na aaye. Left aur right ka pehla chhota = wahi do deewar.
-> - **width ki jagah ginti kyun:** Histogram me area chahiye tha, yahan kitne subarray me ye MINIMUM hai.
 > - **sum kyun, max nahi:** har subarray ka min kisi ek element ke khaate me jaata, saare khaate jodo.
 
 <br>
 
 > [!IMPORTANT]
 > **PEHCHAAN:** "HAR subarray ka min / max ka SUM" -> brute n^2 subarray. Ulta socho: har element kitne subarray ka min hai = `(i - PS) * (NS - i)`. Arpan (17-Dec): "ye to NS aur PS ka hi nikla, histogram wala". Duplicate pe ek hi taraf `>=`.
+
+> [!CAUTION]
+> <details><summary><b>JAAL: [2, 2]</b> (17-Dec, copy pe khud pakda: "ek subarray do khaaton me") (template ke baad khol)</summary>
+>
+> ```
+> dono me >:
+> i = 0    ps = -1, ns = 2    l = 1, r = 2    2 * 1 * 2 = 4
+> i = 1    ps = -1, ns = 2    l = 2, r = 1    2 * 2 * 1 = 4
+> kul 8    (galat: poora tukda [2, 2] dono ne gina)
+>
+> NS me >=, PS me >:
+> i = 0    ps = -1, ns = 1    l = 1, r = 1    2 * 1 * 1 = 2
+> i = 1    ps = -1, ns = 2    l = 2, r = 1    2 * 2 * 1 = 4
+> kul 6    (sahi: [2, 2] sirf ek baar gina)
+> ```
+>
+> - "subarray 3 the, gine 4". Ilaaj: **ek taraf barabar pe bhi ruko.** Tere code me NS me `>=`, PS me `>`. Ulta bhi chalega (MIK), bas DONO me ek jaisa nahi.
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1721,19 +1619,6 @@ Kyun:   1 1 1
 >
 > (21-Nov grill) grid + 1 / 0 dekh ke DFS bola. DFS jude hue 1 deta hai, tedhi-medhi shape. Rectangle ki deewarein seedhi chahiye = har row pe Histogram.
 
-<details><summary>Matrix ki tasveer (dry run ke baad khol)</summary>
-
-```
-       c0 c1 c2 c3 c4
- r0  [ 1  0  1  0  0 ]
- r1  [ 1  0 [1  1  1]]
- r2  [ 1  1 [1  1  1]]
- r3  [ 1  0  0  1  0 ]
-[ ] wala seedha dabba = 6. Saare 1 jude hue hain (13), par wo dabba nahi, tedha tukda hai -> nahi ginte
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -1774,6 +1659,19 @@ upar HISTOGRAM ka bhai.
 >
 > return maxi;
 > ```
+
+<details><summary>Matrix ki tasveer (dry run ke baad khol)</summary>
+
+```
+       c0 c1 c2 c3 c4
+ r0  [ 1  0  1  0  0 ]
+ r1  [ 1  0 [1  1  1]]
+ r2  [ 1  1 [1  1  1]]
+ r3  [ 1  0  0  1  0 ]
+[ ] wala seedha dabba = 6. Saare 1 jude hue hain (13), par wo dabba nahi, tedha tukda hai -> nahi ginte
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1846,35 +1744,6 @@ Output: 1, 1, 1
 Kyun:   daam har din ghat raha: kal ka daam aaj se bada, span sirf aaj ka 1.
 ```
 
-<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-dabba me {price,span}  ·  (nikla) ka span jud gaya
-
-                                          (60,1)
-                                            ^
-                              | 60,1|    | 70,2|
-                   | 80,1|    | 80,1|    | 80,1|
-        |100,1|    |100,1|    |100,1|    |100,1|
-        '-----'    '-----'    '-----'    '-----'
-next : next(100)   next(80)   next(60)   next(70)
-span :     1          1          1          2
-
-                   (60,1)
-                   (70,2)     (75,4)
-       | 60,1|       ^        (80,1)
-       | 70,2|    | 75,4|       ^
-       | 80,1|    | 80,1|    | 85,6|
-       |100,1|    |100,1|    |100,1|
-       '-----'    '-----'    '-----'
-next : next(60)   next(75)   next(85)
-span :    1          4          6
-
-lautaya = [1, 1, 1, 2, 1, 4, 6]
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -1912,6 +1781,35 @@ upar DAILY TEMPERATURES ka bhai.
 > return span;
 > ```
 
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
+```
+dabba me {price,span}  ·  (nikla) ka span jud gaya
+
+                                          (60,1)
+                                            ^
+                              | 60,1|    | 70,2|
+                   | 80,1|    | 80,1|    | 80,1|
+        |100,1|    |100,1|    |100,1|    |100,1|
+        '-----'    '-----'    '-----'    '-----'
+next : next(100)   next(80)   next(60)   next(70)
+span :     1          1          1          2
+
+                   (60,1)
+                   (70,2)     (75,4)
+       | 60,1|       ^        (80,1)
+       | 70,2|    | 75,4|       ^
+       | 80,1|    | 80,1|    | 85,6|
+       |100,1|    |100,1|    |100,1|
+       '-----'    '-----'    '-----'
+next : next(60)   next(75)   next(85)
+span :    1          4          6
+
+lautaya = [1, 1, 1, 2, 1, 4, 6]
+```
+
+</details>
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1946,7 +1844,7 @@ public:
 #### ── AKELA SAWAAL (koi parivaar nahi): VALID PARENTHESES, band aaya to top se jodi milao ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: band bracket aaya to stack khaali = false, warna top nikaal ke jodi milao; ant me stack khaali to true.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: band bracket aaya to stack khaali = false, warna top nikaal ke jodi milao; ant me stack khaali to true.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -1984,32 +1882,6 @@ Input:  s = "(]"
 Output: false
 Kyun:   ( khula, par ] se band karne ki koshish -> type alag.
 ```
-
-<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-"{[]}":
-
-                       ([) match   ({) match
-               |  [|       ^           ^
-       |  {|   |  {|     |  {|       |   |
-       '---'   '---'     '---'       '---'
-aaya :   {       [         ]           }
-
-end me dabba khaali -> true
-
-"([)]":
-
-                       ([) nahi
-               |  [|      ^
-       |  (|   |  (|    |  (|
-       '---'   '---'    '---'
-aaya :   (       [        )
-
-) aaya par upar [ tha -> false
-```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -2080,31 +1952,31 @@ aaya :   (       [        )
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> Khaas lines:
-> ```
-> Valid Parentheses (LC-20)
-> stack<int> st;
-> for (auto &it : s) {
->     if (it == '(' || it == '[' || it == '{')
->         st.push(it);                                (khula aaya)
->     else {                                          (band aaya)
->         if (st.empty())
->             return false;                           (khole bina band)
->         char ch = st.top();
->         st.pop();
->         if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
->             continue;                               (jodi bani)
->         else
->             return false;                           (jodi nahi bani)
->     }
-> }
-> return st.empty();                                  (khule bache = galat)
-> ```
->
-> </details>
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
+```
+"{[]}":
+
+                       ([) match   ({) match
+               |  [|       ^           ^
+       |  {|   |  {|     |  {|       |   |
+       '---'   '---'     '---'       '---'
+aaya :   {       [         ]           }
+
+end me dabba khaali -> true
+
+"([)]":
+
+                       ([) nahi
+               |  [|      ^
+       |  (|   |  (|    |  (|
+       '---'   '---'    '---'
+aaya :   (       [        )
+
+) aaya par upar [ tha -> false
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2143,7 +2015,7 @@ bool isValid(string s) {
 #### ── AKELA SAWAAL (koi parivaar nahi): MIN ADD TO MAKE PARENTHESES VALID, do ginti, stack nahi ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: ')' pe close_needed bacha ho to ghatao, warna open_needed++; jawab dono ka jod.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: ')' pe close_needed bacha ho to ghatao, warna open_needed++; jawab dono ka jod.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -2258,29 +2130,6 @@ upar VALID PARENTHESES ka bhai.
 >
 > </details>
 
-> [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> Khaas lines:
-> ```
-> Minimum Add to Make Parentheses Valid (LC-921)
-> int open_needed = 0;
-> int close_needed = 0;
-> for (auto &it : s) {
->     if (it == '(')
->         close_needed++;                            (iska band aana baaki)
->     else {
->         if (close_needed > 0)
->             close_needed--;                        (kisi khule se jodi bani)
->         else                                       (else zaroori, jodi ban gayi to mat gino)
->             open_needed++;                         (akela band, aage khula chahiye)
->     }
-> }
-> return open_needed + close_needed;                 (haan / na nahi, GINTI chahiye)
-> ```
->
-> </details>
-
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -2317,7 +2166,7 @@ int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')'
 #### ── AKELA SAWAAL (koi parivaar nahi): MIN STACK, har value ke saath us waqt ka min ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: push karte waqt jodi me {val, ab tak ka min} rakho.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: push karte waqt jodi me {val, ab tak ka min} rakho.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -2344,29 +2193,6 @@ Kyun:   stack [2,0,3,0] -> chhota 0.
         ek pop -> [2,0,3]: upar wala 0 gaya, par neeche ek 0 abhi baaki -> chhota 0.
         do pop -> [2] -> chhota 2.
 ```
-
-<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-dabba me {val, yahan tak ka MIN}
-
-                            |-3,-3|     |-3,-3|
-                  | 0,-2|   | 0,-2|     | 0,-2|
-       |-2,-2|    |-2,-2|   |-2,-2|     |-2,-2|
-       '-----'    '-----'   '-----'     '-----'
-kaam : push(-2)   push(0)   push(-3)   getMin=-3
-
-       (-3,-3)
-          ^
-       | 0,-2|   | 0,-2|    | 0,-2|
-       |-2,-2|   |-2,-2|    |-2,-2|
-       '-----'   '-----'    '-----'
-kaam :  pop()     top=0    getMin=-2
-
-getMin -> -3 · top -> 0 · getMin -> -2
-```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -2433,21 +2259,7 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > </details>
 
 > [!CAUTION]
-> <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>
->
-> Khaas lines:
-> ```
-> Min Stack (LC-155)
-> stack<pair<int, int>> st;                          ({val, yahan tak ka min})
->
-> push(val) ->  int minVal = st.empty() ? val : min(st.top().second, val);
->               st.push({val, minVal});              (har value ke saath us waqt ka min)
-> pop()     ->  st.pop();
-> top()     ->  st.top().first;                      (5, 3, 7 ke baad 7)
-> getMin()  ->  st.top().second;                     (3)
-> ```
->
-> **JAAL: ek hi `min` variable kyun nahi?**
+> <details><summary><b>JAAL: ek hi <code>min</code> variable kyun nahi?</b> (template ke baad khol)</summary>
 >
 > push(5) push(3) push(7) pop() pop() getMin()   (sahi 5)
 >
@@ -2468,6 +2280,29 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > </details>
 >
 > </details>
+
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
+```
+dabba me {val, yahan tak ka MIN}
+
+                            |-3,-3|     |-3,-3|
+                  | 0,-2|   | 0,-2|     | 0,-2|
+       |-2,-2|    |-2,-2|   |-2,-2|     |-2,-2|
+       '-----'    '-----'   '-----'     '-----'
+kaam : push(-2)   push(0)   push(-3)   getMin=-3
+
+       (-3,-3)
+          ^
+       | 0,-2|   | 0,-2|    | 0,-2|
+       |-2,-2|   |-2,-2|    |-2,-2|
+       '-----'   '-----'    '-----'
+kaam :  pop()     top=0    getMin=-2
+
+getMin -> -3 · top -> 0 · getMin -> -2
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2503,7 +2338,7 @@ public:
 #### ── AKELA SAWAAL (koi parivaar nahi): QUEUE USING STACKS, output khaali ho tabhi palto ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: output khaali ho tabhi input ka sab output me palat do.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: output khaali ho tabhi input ka sab output me palat do.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -2529,28 +2364,6 @@ Output: pop() -> 5,  pop() -> 6,  peek() -> 7,  empty() -> false
 Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
         aage 7 khada, aur 7, 8 abhi bache -> khaali nahi.
 ```
-
-> [!CAUTION]
-> **JAAL: output khaali ho TABHI palto, kyun?**
->
-> push(5) push(6) push(7) pop() push(8) pop()   (sahi pop: 5, phir 6)
->
-> ```
-> har pop pe palta, output khaali ho ya nahi:
-> pop()      5 6 7 palte     output (upar se)  5 6 7     ->  5 nikla
-> push(8)    input = 8       output (upar se)  6 7
-> pop()      8 bhi palta     output (upar se)  8 6 7     ->  8 nikla      (sahi 6)
-> ```
->
-> - 8 sabse baad me aaya tha, sabse aage kaise pahunch gaya?
-> - Use palatne ka sahi waqt kab tha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Palatne se 8, 6 aur 7 ke UPAR baith gaya.
-> - Jab 6 aur 7 dono nikal chuke, yaani output khaali: `if (output.empty())`.
->
-> </details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -2585,6 +2398,30 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 > **YE TEMPLATE YAHAN KYUN?**
 > - **do stack kyun:** stack ulta nikaalta. Ek baar ulta, phir doosre me ulta = seedha, jo pehle aaya wahi upar.
 > - **output khaali ho tabhi kyun:** output me jo bache hain wo purane hain, unhe pehle nikalna hai.
+
+> [!CAUTION]
+> <details><summary><b>JAAL: output khaali ho TABHI palto, kyun?</b> (template ke baad khol)</summary>
+>
+> push(5) push(6) push(7) pop() push(8) pop()   (sahi pop: 5, phir 6)
+>
+> ```
+> har pop pe palta, output khaali ho ya nahi:
+> pop()      5 6 7 palte     output (upar se)  5 6 7     ->  5 nikla
+> push(8)    input = 8       output (upar se)  6 7
+> pop()      8 bhi palta     output (upar se)  8 6 7     ->  8 nikla      (sahi 6)
+> ```
+>
+> - 8 sabse baad me aaya tha, sabse aage kaise pahunch gaya?
+> - Use palatne ka sahi waqt kab tha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Palatne se 8, 6 aur 7 ke UPAR baith gaya.
+> - Jab 6 aur 7 dono nikal chuke, yaani output khaali: `if (output.empty())`.
+>
+> </details>
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2643,7 +2480,7 @@ public:
 #### ── AKELA SAWAAL (koi parivaar nahi): EVALUATE RPN, pehle b nikaalo phir a ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: operator aaya to pehle b nikaalo, phir a, aur solve(a, b, token) wapas push.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: operator aaya to pehle b nikaalo, phir a, aur solve(a, b, token) wapas push.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -2684,37 +2521,6 @@ Output: -1
 Kyun:   3 - 4 = -1. Pehla number 3 hai, doosra 4 (ulta nahi: 4 - 3 nahi).
 ```
 
-<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
-
-```
-["2","1","+","3","*"]:
-
-                        (b=1)           (b=3)
-                        (a=2)           (a=3)
-                |  1|     ^     |  3|     ^
-        |  2|   |  2|   |  3|   |  3|   |  9|
-        '---'   '---'   '---'   '---'   '---'
-token :  "2"     "1"     "+"     "3"     "*"
-daala :   +2      +1      +3      +3      +9
-
-ans = 9
-
-["4","13","5","/","+"]:
-
-                                (b=5)
-                                (a=13)   (b=2)
-                        |  5|     ^      (a=4)
-                | 13|   | 13|   |  2|      ^
-        |  4|   |  4|   |  4|   |  4|    |  6|
-        '---'   '---'   '---'   '---'    '---'
-token :  "4"     "13"    "5"     "/"      "+"
-daala :   +4     +13      +5      +2       +6
-
-ans = 6  (pehle nikla = b)
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -2752,6 +2558,37 @@ ans = 6  (pehle nikla = b)
 > **YE TEMPLATE YAHAN KYUN?**
 > - **stack kyun:** operator ko hamesha sabse BAAD wale do number chahiye.
 > - **a aur b ka order kyun:** `+` aur `*` ulte bhi chalte, `-` aur `/` nahi.
+
+<details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
+
+```
+["2","1","+","3","*"]:
+
+                        (b=1)           (b=3)
+                        (a=2)           (a=3)
+                |  1|     ^     |  3|     ^
+        |  2|   |  2|   |  3|   |  3|   |  9|
+        '---'   '---'   '---'   '---'   '---'
+token :  "2"     "1"     "+"     "3"     "*"
+daala :   +2      +1      +3      +3      +9
+
+ans = 9
+
+["4","13","5","/","+"]:
+
+                                (b=5)
+                                (a=13)   (b=2)
+                        |  5|     ^      (a=4)
+                | 13|   | 13|   |  2|      ^
+        |  4|   |  4|   |  4|   |  4|    |  6|
+        '---'   '---'   '---'   '---'    '---'
+token :  "4"     "13"    "5"     "/"      "+"
+daala :   +4     +13      +5      +2       +6
+
+ans = 6  (pehle nikla = b)
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2800,7 +2637,7 @@ int evalRPN(vector<string> &tokens) {
 #### ── AKELA SAWAAL (koi parivaar nahi): CAR FLEET, ulta sort + time ka stack ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: cars ko ulta (greater) sort karo, timeTaken top se zyada ho tabhi push; stack ka size = fleet.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: cars ko ulta (greater) sort karo, timeTaken top se zyada ho tabhi push; stack ka size = fleet.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -2843,58 +2680,6 @@ Output: 1
 Kyun:   akele ghante:  4 -> 96,  2 -> 49,  0 -> 25
         sabse aage 4 sabse dheemi (96). Peeche wali dono pehle pahunchti, to pakad leti -> ek.
 ```
-
-> [!CAUTION]
-> **JAAL: tez gaadi, par aage dheemi.** target = 12, cars {pos, speed} sort ke baad = (10,2) (8,4) (5,1) (3,3) (0,1)
->
-> ```
-> (10,2)    (12 - 10) / 2 = 1     stack khaali     ->  push
-> (8,4)     (12 - 8) / 4  = 1     1 > 1 ?  nahi    ->  usi fleet me
-> (5,1)     (12 - 5) / 1  = 7     7 > 1 ?  haan    ->  push
-> (3,3)     (12 - 3) / 3  = 3     ?
-> ```
->
-> (3,3) tez hai, akeli 3 ghante me pahunch jaati. Par aage 7 wali chal rahi hai.
->
-> - Push hogi ya nahi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Nahi. (5,1) wali ko raste me pakad ke uske peeche atak gayi.
->
-> ```
-> (3,3)     (12 - 3) / 3  = 3     3 > 7 ?   nahi    ->  usi fleet me
-> (0,1)     (12 - 0) / 1  = 12    12 > 7 ?  haan    ->  push
-> stack     1, 7, 12              size 3 = 3 fleet
-> ```
->
-> </details>
-
-<details><summary>Sadak ki tasveer (dry run ke baad khol)</summary>
-
-```
-sadak:  0 -------- 3 ----- 5 -------- 8 ----- 10 ---- 12 (manzil)
-speed:  1          3       1          4       2
-waqt:   12         3       7          1       1      (akele chalein to: (12 - pos) / speed)
-fleet:  {0}        {3, 5} = 7 ghante  {8, 10} = 1 ghanta   -> 3 fleet
-3 wali akeli 3 ghante me pahunchti, par aage 5 wali (7 ghante) ko raste me pakad ke uske peeche atak gayi
-```
-
-```
-dabba = stack<double> (har fleet ka waqt)
-
-                                         | 12|
-                         |  7|   |  7|   |  7|
-        |  1|    |  1|   |  1|   |  1|   |  1|
-        '---'    '---'   '---'   '---'   '---'
-gaadi : (10,2)   (8,4)   (5,1)   (3,3)   (0,1)
-waqt :    1        1       7       3       12
-daala :   +1      nahi     +7     nahi    +12
-
-st.size() = 3 fleet
-```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -2943,6 +2728,18 @@ st.size() = 3 fleet
 > **YE TEMPLATE YAHAN KYUN?**
 > - **sort kyun:** overtake mana hai, to har gaadi ko sirf apne AAGE wali rok sakti. Aage wali pehle dekhni padegi.
 > - **stack ka top kyun:** top = theek aage wale fleet ka waqt. Usse zyada waqt laga to pakad nahi paayi = naya fleet.
+
+<details><summary>Sadak ki tasveer (dry run ke baad khol)</summary>
+
+```
+sadak:  0 -------- 3 ----- 5 -------- 8 ----- 10 ---- 12 (manzil)
+speed:  1          3       1          4       2
+waqt:   12         3       7          1       1      (akele chalein to: (12 - pos) / speed)
+fleet:  {0}        {3, 5} = 7 ghante  {8, 10} = 1 ghanta   -> 3 fleet
+3 wali akeli 3 ghante me pahunchti, par aage 5 wali (7 ghante) ko raste me pakad ke uske peeche atak gayi
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -3296,9 +3093,7 @@ Kyun:   dono hat gaye, kuch nahi bacha.
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
-> - **bada top pop kyun:** aage ka digit jitna chhota, number utna chhota. Chhota aaya to usse pehle wala bada hatao.
 > - **stack kyun:** hatana hamesha theek pichhle bache digit ko hai, wahi top.
-> - **teen baar "0" kyun:** stack khaali, aage ke zero, aur sirf zero bachein: teeno alag jagah.
 
 <br>
 
@@ -3358,8 +3153,5 @@ string removeKdigits(string num, int k)
 ```
 
 </details>
-
-> [!NOTE]
-> Pop ki chaal upar NEXT SMALLER wali, bas k ki had tak.
 
 **Milte-julte (mann ho to):** LC-316 Remove Duplicate Letters

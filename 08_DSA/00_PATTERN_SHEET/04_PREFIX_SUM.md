@@ -78,11 +78,6 @@ Output: 0
 Kyun:   index 0 (2): left me kuch nahi = 0, right 1 + (-1) = 0. Barabar, isliye 0.
 ```
 
-> [!CAUTION]
-> **Pehle milao, phir jodo:** `leftSum += nums[i]` check ke BAAD, warna pivot khud left me gin jaata.
->
-> **right = total - left - nums[i]:** [1,7,3,6,5,6] pe i = 3: 28 - 11 - 6 = 11. Pivot dono taraf nahi ginta.
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -295,9 +290,6 @@ Output: 3
 Kyun:   altitude :  0  1  3. Sabse unchi 3.
 ```
 
-> [!CAUTION]
-> **`maxi = 0` kyun, `INT_MIN` nahi:** shuru ki altitude 0 bhi ginti me hai. `[-4, -3, -2, -1, 4, 3, 2]`: loop me sabse unchi -1, par shuru wali 0 usse unchi.
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -310,7 +302,7 @@ Kyun:   altitude :  0  1  3. Sabse unchi 3.
 > altitude :  0   -5  -4   1   1   -6
 >
 > int sum = 0;
-> int maxi = 0;                                shuru ki altitude 0 bhi ginti me, INT_MIN nahi
+> int maxi = 0;                                shuru ki altitude 0 bhi ginti me, INT_MIN nahi (Example 2: -1 aata, sahi 0)
 >
 > for (int i = 0; i < gain.size(); i++)
 >     sum += gain[i];                          i 2:  -4 + 5 = 1
@@ -384,28 +376,6 @@ Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
         (minus number ki wajah se lamba subarray bhi 0 pe wapas aa jaata hai.)
 ```
 
-> [!CAUTION]
-> **`mp[0] = 1` kyun:** `[1, 1, 1]`, k = 2: index 1 pe sum 2, sum - k = 0. Map me 0 na ho to shuru wala `[1, 1]` chhoot jaata, 1 aata (sahi 2).
->
-> **`sum - k` kyun, `k - sum` nahi:** `[1, 2, 3]`, k = 3: index 2 pe sum 6. Kaatna 6 - 3 = 3 hai; `k - sum` = -3 kabhi bana hi nahi.
-
-**SUM - K KYUN CHALTA HAI**
-
-Hum dhadadhad aage chalte hain aur sum jodte jaate hain. sum = yahan tak ka poora jod. sum - k nikaalte hain: agar wo peeche kahin sum ban ke map me pada hai, to wahan ke BAAD se yahan tak ka jod theek k hai.
-
-```
-[1,2,3], k=3      shuru: mp = {0:1}
-  i=0: sum = 1       1 - 3 = -2   map me nahi
-  i=1: sum = 1+2 = 3 3 - 3 =  0   map me hai -> yahan tak ka sum 3 hai, aur sum me se 3 ghataya
-                                    tabhi 0 aaya -> [1,2] ka jod 3              count = 1
-  i=2: sum = 6       6 - 3 =  3   map me hai (i=1 pe sum 3 tha) -> uske baad se yahan tak = [3]
-                                    ka jod 3                                     count = 2
-```
-
-Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho. Tukda = abhi ka sum - peeche ka sum. To peeche ka sum = sum - k. Wahi map me dhoondte hain. Minus number aa sakte, isliye SW nahi.
-
-**(Arpan, 9-Jun)** "3 - (3 - k) = k, bas yahi dhoondhna hai".
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -428,6 +398,30 @@ Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho. Tukda
 >
 > return count;
 > ```
+>
+> **(Arpan, 9-Jun)** "3 - (3 - k) = k, bas yahi dhoondhna hai".
+
+> [!CAUTION]
+> **`mp[0] = 1` kyun:** `[1, 1, 1]`, k = 2: index 1 pe sum 2, sum - k = 0. Map me 0 na ho to shuru wala `[1, 1]` chhoot jaata, 1 aata (sahi 2).
+>
+> **`sum - k` kyun, `k - sum` nahi:** `[1, 2, 3]`, k = 3: index 2 pe sum 6. Kaatna 6 - 3 = 3 hai; `k - sum` = -3 kabhi bana hi nahi.
+>
+> **Kab:** ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho. Tukda = abhi ka sum - peeche ka sum. To peeche ka sum = sum - k. Wahi map me dhoondte hain. Minus number aa sakte, isliye SW nahi.
+
+<details><summary><b>SUM - K KYUN CHALTA HAI, dry run</b> (template ke baad khol)</summary>
+
+Hum dhadadhad aage chalte hain aur sum jodte jaate hain. sum = yahan tak ka poora jod. sum - k nikaalte hain: agar wo peeche kahin sum ban ke map me pada hai, to wahan ke BAAD se yahan tak ka jod theek k hai.
+
+```
+[1,2,3], k=3      shuru: mp = {0:1}
+  i=0: sum = 1       1 - 3 = -2   map me nahi
+  i=1: sum = 1+2 = 3 3 - 3 =  0   map me hai -> yahan tak ka sum 3 hai, aur sum me se 3 ghataya
+                                    tabhi 0 aaya -> [1,2] ka jod 3              count = 1
+  i=2: sum = 6       6 - 3 =  3   map me hai (i=1 pe sum 3 tha) -> uske baad se yahan tak = [3]
+                                    ka jod 3                                     count = 2
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -836,7 +830,7 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 #### ── AKELA SAWAAL (koi parivaar nahi): COUNT SUBARRAYS WITH MAX == K, lastWall aur lastK ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: K se bada = deewar (lastWall), K mila to lastK; lastK deewar ke baad ho to count += lastK - lastWall.** Yaad aa gaya to badhiya; nahi to sawaal ke neeche template dekh le.
+> **Arpan bhai, ye AKELA hai, iski apni trick: K se bada = deewar (lastWall), K mila to lastK; lastK deewar ke baad ho to count += lastK - lastWall.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -879,6 +873,35 @@ Output: 0
 Kyun:   3 kahin hai hi nahi, kisi subarray ka max 3 nahi ban sakta.
 ```
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```diff
+> index :  0  1  2  3  4  5  6  7
+> arr   :  8  2  1  3  4  5  1  10     K = 3,  jawab 3      [2, 1, 3]  [1, 3]  [3]
+>
+> int lastWall = -1,  lastK = -1;     K se bada = DEEWAR
+> long long count = 0;                int nahi, tukde bahut ban sakte
+>
+> for (int i = 0; i < arr.size(); i++)
+>     if (arr[i] > K)
+> -       lastWall = arr[i];   FISLA: number rakh diya, deewar ka INDEX chahiye (7-Nov REDO_2)
+>         lastWall = i;
+>     if (arr[i] == K)
+>         lastK = i;
+> -   ye if likhi hi nahi thi   FISLA: index 6 pe lastK 3, lastWall 5, 3 - 5 = -2 jud gaya (7-Nov REDO_2)
+>     if (lastK > lastWall)
+>         count += lastK - lastWall;  index 3 pe:  lastK 3, lastWall 0  ->  3 - 0 = 3
+>
+> return count;
+> ```
+>
+> "subarray" dekh ke SW ya "max" dekh ke stack mat pakdo: ek simple scan kaafi hai.
+
 <details><summary>tasveer (K se bada = DEEWAR) (dry run ke baad khol)</summary>
 
 ```
@@ -914,35 +937,6 @@ answer = 4
 ```
 
 </details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **Arpan bhai, sab bhool ja.**
->
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> index :  0  1  2  3  4  5  6  7
-> arr   :  8  2  1  3  4  5  1  10     K = 3,  jawab 3      [2, 1, 3]  [1, 3]  [3]
->
-> int lastWall = -1,  lastK = -1;     K se bada = DEEWAR
-> long long count = 0;                int nahi, tukde bahut ban sakte
->
-> for (int i = 0; i < arr.size(); i++)
->     if (arr[i] > K)
-> -       lastWall = arr[i];   FISLA: number rakh diya, deewar ka INDEX chahiye (7-Nov REDO_2)
->         lastWall = i;
->     if (arr[i] == K)
->         lastK = i;
-> -   ye if likhi hi nahi thi   FISLA: index 6 pe lastK 3, lastWall 5, 3 - 5 = -2 jud gaya (7-Nov REDO_2)
->     if (lastK > lastWall)
->         count += lastK - lastWall;  index 3 pe:  lastK 3, lastWall 0  ->  3 - 0 = 3
->
-> return count;
-> ```
->
-> "subarray" dekh ke SW ya "max" dekh ke stack mat pakdo: ek simple scan kaafi hai.
 
 > [!CAUTION]
 > <details><summary><b>JAAL AUR KHAAS LINES</b> (template ke baad khol)</summary>

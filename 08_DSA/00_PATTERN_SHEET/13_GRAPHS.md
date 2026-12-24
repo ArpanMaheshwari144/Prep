@@ -250,17 +250,6 @@ Output: true
 Kyun:   source aur destination ek hi node hai. Wahin khade ho, pahunch gaye.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-0 --- 1        3 --- 5
-|               \   /
-2                 4
-src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -299,8 +288,18 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **BFS kyun:** source se jahan tak pahunch sakte ho sab dekh lo, beech me destination mila to true.
-> - **`vis` kyun:** 0-1-2 gol hai. Bina `vis` ghoom ke 0 baar-baar andar aata. Har padosi pe ek hi sawaal, pehle aa chuka ya naya.
 > - **bahar loop kyun nahi:** sirf source ka group dekhna hai, baaki group se matlab nahi.
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+0 --- 1        3 --- 5
+|               \   /
+2                 4
+src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -395,17 +394,6 @@ Output: 3
 Kyun:   teeno '1' ke beech paani hai, koi kisi se juda nahi. 3 alag island.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-1 1 0        A A .
-1 0 0   ->   A . .
-0 0 1        . . B
-A aur B do alag tukde (4 disha se jude nahi) -> 2
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -444,7 +432,17 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 > **YE TEMPLATE YAHAN KYUN?**
 > - **bahar loop kyun:** island alag-alag jagah pade hain. Ek DFS ek hi island dubata, doosra dhoondhne ko poora grid ghoomna padega.
 > - **DFS kyun:** ek '1' mila to usse jude saare '1' usi island ke. Sabko abhi dubo do, warna wahi island dobara gina jaayega.
-> - **`'0'` kar dena kyun:** wahi vis hai. Alag vis banane ki zaroorat nahi.
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+1 1 0        A A .
+1 0 0   ->   A . .
+0 0 1        . . B
+A aur B do alag tukde (4 disha se jude nahi) -> 2
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -525,15 +523,6 @@ Output: 3
 Kyun:   koi edge nahi, har node akela apna group: {0}, {1}, {2}. Kul 3.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-0 --- 1 --- 2        3 --- 4
-do tukde, beech me koi edge nahi -> 2
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -571,11 +560,6 @@ upar ISLANDS ka bhai.
 >
 > return count;
 > ```
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **bahar loop kyun:** 0 se chale to 3 aur 4 tak kabhi nahi pahunchoge. Alag tukde ke liye naya BFS chahiye.
-> - **BFS andar kyun:** ek hi baar me poora group mark ho jaata, isliye us group ka doosra node dobara nahi gina jaata.
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -640,16 +624,6 @@ Adjacency list wala graph diya hai.
 Kya saare nodes ko do group me aise baant sakte hain ki har edge ke dono sire alag group me hon?
 true ya false lautao.
 
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar CONNECTED COMPONENTS ka bhai.
-- Components me har node pe sirf "dekha / nahi dekha" (vis) tha. Yahan har node pe kya rakhoge?
-- Padosi pehle se dekha hua mila, to Components me chhod diya tha. Yahan bhi chhod doge?
-
-</details>
-
 **Example 1**
 ```
 Input:  graph = [[1,2,3],[0,2],[0,1,3],[0,2]]
@@ -690,20 +664,13 @@ Kyun:   0-1-2 seedha triangle: 0 red, 1 blue, 2 dono ka padosi, koi rang nahi ba
 >
 > </details>
 
-<details><summary>SAAR (dry run ke baad khol)</summary>
+**JOD ↑**
 
-```
-INPUT: graph[i] = node i ke saare neighbours (adj-list KHUD di hai, banani nahi)
-    [[1,3],[0,2],[1,3],[0,2]]  -> true        [[1,2,3],[0,2],[0,1,3],[0,2]] -> false
-        0 --- 1                                    0 --- 1
-        |     |      square = 4-cycle              | \   |      0-1-2 triangle = odd cycle
-        3 --- 2      2 rang ho jaate               3 --- 2
+<details open><summary>Jod dekh</summary>
 
-DRY-RUN (triangle 0-1-2):
-    node 0 -> rang 0
-    padosi node 1, 2, 3 -> rang 1
-    node 1 (rang 1) ka padosi node 2 bhi rang 1 -> SAME -> false        (odd cycle pakda gaya)
-```
+upar CONNECTED COMPONENTS ka bhai.
+- Components me har node pe sirf "dekha / nahi dekha" (vis) tha. Yahan har node pe kya rakhoge?
+- Padosi pehle se dekha hua mila, to Components me chhod diya tha. Yahan bhi chhod doge?
 
 </details>
 
@@ -769,6 +736,23 @@ DRY-RUN (triangle 0-1-2):
 > - **rang kyun, vis kyun nahi:** sirf "dekha ya nahi" kaafi nahi. Ye bhi yaad rakhna hai ki node kis group me gaya. -1 = andekha, isliye color hi vis.
 > - **`1 - color[node]` kyun:** jude hue ko ALAG group chahiye. 0 ka ulta 1, 1 ka ulta 0.
 > - **false kab:** edge ke dono sire same rang nikle, ab koi raasta nahi bacha.
+
+<details><summary>SAAR (dry run ke baad khol)</summary>
+
+```
+INPUT: graph[i] = node i ke saare neighbours (adj-list KHUD di hai, banani nahi)
+    [[1,3],[0,2],[1,3],[0,2]]  -> true        [[1,2,3],[0,2],[0,1,3],[0,2]] -> false
+        0 --- 1                                    0 --- 1
+        |     |      square = 4-cycle              | \   |      0-1-2 triangle = odd cycle
+        3 --- 2      2 rang ho jaate               3 --- 2
+
+DRY-RUN (triangle 0-1-2):
+    node 0 -> rang 0
+    padosi node 1, 2, 3 -> rang 1
+    node 1 (rang 1) ka padosi node 2 bhi rang 1 -> SAME -> false        (odd cycle pakda gaya)
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -865,16 +849,6 @@ Kyun:   1 1
         teeno 1 aapas me jude: ek hi island, 3 cell.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-1 1 0        A A .
-1 0 0   ->   A . .      A = 3 cell, B = 1 cell
-0 0 1        . . B      kitne island nahi, sabse bade ka SIZE maanga -> 3
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -922,10 +896,15 @@ upar ISLANDS ka bhai.
 > return ans;
 > ```
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **wahi Islands kyun:** tukda dhoondhna aur dubana wahi hai, bas ab har DFS batata hai is cell se kitne cell dube.
-> - **max kyun:** kitne island nahi, sabse bade ka size maanga hai.
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+1 1 0        A A .
+1 0 0   ->   A . .      A = 3 cell, B = 1 cell
+0 0 1        . . B      kitne island nahi, sabse bade ka SIZE maanga -> 3
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1408,7 +1387,7 @@ vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
 #### ── AKELA SAWAAL (koi parivaar nahi): ROTTING ORANGES, saare sade ek saath queue me, ek round = ek minute ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: SAARE 2 pehle hi queue me (ek saath sadna shuru), aur `sz` wala loop = ek minute.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye AKELA hai, iski apni trick: SAARE 2 pehle hi queue me (ek saath sadna shuru), aur `sz` wala loop = ek minute.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -1448,72 +1427,6 @@ Input:  grid = [[0,2]]
 Output: 0
 Kyun:   koi taaza santra hai hi nahi. Kuch sadana baaki nahi, 0 minute.
 ```
-
-> [!CAUTION]
-> **JAAL 1: KOI TAAZA BACH GAYA.** test case: `[[2,1,1],[0,1,1],[1,0,1]]`, sahi output -1
-> ```
-> round 1   (0,1) sada
-> round 2   (0,2) aur (1,1) sade
-> round 3   (1,2) sada
-> round 4   (2,2) sada
-> round 5   koi naya nahi sada, queue khaali     mins = 5
-> (2,0) abhi bhi 1
-> ```
->
-> - Grid dobara dekhe bina `mins - 1` lautaya to kitna aaya?
-> - (2,0) kabhi sada?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 4 aaya, galat. Sahi -1.
-> - Nahi, us tak koi pahuncha hi nahi.
-> - Isliye loop ke baad poora grid dekho: `if (grid[i][j] == 1) return -1;`
-> - Ye tune khud pakda tha (27-Jul): "sab ke baad dobara grid me traverse karna hoga, koi 1 bacha to -1".
->
-> </details>
->
-> **JAAL 2: MINS KITNA LAUTANA.** Ant me sirf `return mins - 1` likha tha, `[[0]]` pe -1 aata (24-Sep pakda).
->
-> **Raasta:** test case: `[[2,1,1],[1,1,0],[0,1,1]]`, sahi output 4
-> ```
-> shuru            kis minute me sada
-> 2  1  1          0  1  2
-> 1  1  0          1  2  .
-> 0  1  1          .  3  4          <- (2,2) minute 4 pe, sabse aakhri
->
-> round 1   (0,1) aur (1,0) sade         mins = 1
-> round 2   (0,2) aur (1,1) sade         mins = 2
-> round 3   (2,1) sada                   mins = 3
-> round 4   (2,2) sada                   mins = 4     sab sad gaye, asli jawab
-> round 5   (2,2) queue se nikla,        mins = 5     FALTU round
->           sadane ko koi bacha nahi
-> ```
-> (2,2) sad to round 4 me gaya, par queue me pada tha, to loop ek baar aur chala. Wahi ek faltu, isliye `- 1`.
->
-> Doosra test case: `[[0]]`, sahi output 0. Queue shuru se khaali, loop chala hi nahi, to koi faltu round bhi nahi. mins = 0.
->
-> - Pehle test case me `mins - 1` kitna? Sahi?
-> - `[[0]]` me `mins - 1` kitna? Sahi?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 5 - 1 = 4, sahi.
-> - 0 - 1 = -1, galat. Sahi 0.
-> - Isliye mins 0 ho to 0 hi lautao: `return mins == 0 ? mins : mins - 1;`
->
-> </details>
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-shuru         kis minute me sada
-2 1 1         0 1 2
-1 1 0   ->    1 2 .
-0 1 1         . 3 4
-sabse der se sadne wala (2,2) minute 4 pe -> 4
-```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -1561,6 +1474,68 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 > - **BFS kyun:** "kam se kam kitne minute" = lehar. Ek round me jitne sade, wo sab ek hi minute ke.
 > - **saare sade pehle hi queue me kyun:** sab ek saath sadana shuru karte, koi kisi ka wait nahi karta.
 > - **alag vis kyun nahi:** taaze ko 2 kar diya, wahi vis hai.
+
+> [!CAUTION]
+> <details><summary><b>JAAL 1: KOI TAAZA BACH GAYA</b> (template ke baad khol)</summary>
+>
+> test case: `[[2,1,1],[0,1,1],[1,0,1]]`, sahi output -1
+> ```
+> round 1   (0,1) sada
+> round 2   (0,2) aur (1,1) sade
+> round 3   (1,2) sada
+> round 4   (2,2) sada
+> round 5   koi naya nahi sada, queue khaali     mins = 5
+> (2,0) abhi bhi 1
+> ```
+>
+> - Grid dobara dekhe bina `mins - 1` lautaya to kitna aaya?
+> - (2,0) kabhi sada?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 4 aaya, galat. Sahi -1.
+> - Nahi, us tak koi pahuncha hi nahi.
+> - Isliye loop ke baad poora grid dekho: `if (grid[i][j] == 1) return -1;`
+> - Ye tune khud pakda tha (27-Jul): "sab ke baad dobara grid me traverse karna hoga, koi 1 bacha to -1".
+>
+> </details>
+>
+> </details>
+>
+> <details><summary><b>JAAL 2: MINS KITNA LAUTANA</b> (template ke baad khol)</summary>
+>
+> Ant me sirf `return mins - 1` likha tha, `[[0]]` pe -1 aata (24-Sep pakda).
+>
+> **Raasta:** test case: `[[2,1,1],[1,1,0],[0,1,1]]`, sahi output 4
+> ```
+> shuru            kis minute me sada
+> 2  1  1          0  1  2
+> 1  1  0          1  2  .
+> 0  1  1          .  3  4          <- (2,2) minute 4 pe, sabse aakhri
+>
+> round 1   (0,1) aur (1,0) sade         mins = 1
+> round 2   (0,2) aur (1,1) sade         mins = 2
+> round 3   (2,1) sada                   mins = 3
+> round 4   (2,2) sada                   mins = 4     sab sad gaye, asli jawab
+> round 5   (2,2) queue se nikla,        mins = 5     FALTU round
+>           sadane ko koi bacha nahi
+> ```
+> (2,2) sad to round 4 me gaya, par queue me pada tha, to loop ek baar aur chala. Wahi ek faltu, isliye `- 1`.
+>
+> Doosra test case: `[[0]]`, sahi output 0. Queue shuru se khaali, loop chala hi nahi, to koi faltu round bhi nahi. mins = 0.
+>
+> - Pehle test case me `mins - 1` kitna? Sahi?
+> - `[[0]]` me `mins - 1` kitna? Sahi?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 5 - 1 = 4, sahi.
+> - 0 - 1 = -1, galat. Sahi 0.
+> - Isliye mins 0 ho to 0 hi lautao: `return mins == 0 ? mins : mins - 1;`
+>
+> </details>
+>
+> </details>
 
 <br>
 
@@ -1648,7 +1623,7 @@ int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; h
 #### ── AKELA SAWAAL (koi parivaar nahi): WORD LADDER, {word, steps} jodi, padosi = har character a-z badal ke ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: padosi list me nahi diye; har character ko a se z badlo, set me mila = padosi. Mila to set se HATAO.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, ya copy pe dry run kar, pata lag jaayega.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: padosi list me nahi diye; har character ko a se z badlo, set me mila = padosi. Mila to set se HATAO.**
 >
 > **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
@@ -1700,19 +1675,6 @@ Kyun:   a -> c seedha ek character badal ke. 2 word (a aur c).
 > - Level by level = BFS. Backtracking saare raaste ghoomta.
 >
 > </details>
-
-<details><summary>EXAMPLE (hit -> cog, level-wise) (dry run ke baad khol)</summary>
-
-```
-★★ EXAMPLE (yahi yaad -> poora recall flash):  begin=hit, end=cog, dict={hot,dot,dog,lot,log,cog}
-    Level 1:  hit
-    Level 2:  hot                    (hit->hot)
-    Level 3:  dot, lot               (hot->dot, hot->lot)
-    Level 4:  dog, log               (dot->dog, lot->log)
-    Level 5:  cog == endWord -> 5    [hit hot dot dog cog = 5 WORDS]
-```
-
-</details>
 
 **JOD ↑**
 
@@ -1797,6 +1759,19 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 > [!IMPORTANT]
 > **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
 
+<details><summary>EXAMPLE (hit -> cog, level-wise) (dry run ke baad khol)</summary>
+
+```
+★★ EXAMPLE (yahi yaad -> poora recall flash):  begin=hit, end=cog, dict={hot,dot,dog,lot,log,cog}
+    Level 1:  hit
+    Level 2:  hot                    (hit->hot)
+    Level 3:  dot, lot               (hot->dot, hot->lot)
+    Level 4:  dog, log               (dot->dog, lot->log)
+    Level 5:  cog == endWord -> 5    [hit hot dot dog cog = 5 WORDS]
+```
+
+</details>
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1879,18 +1854,6 @@ Kyun:   1 ko 0 chahiye, 2 ko 1 chahiye, 0 ko 2 chahiye: 0 -> 1 -> 2 -> 0 gol cha
         teeno me se kisi ko bina shart shuru nahi kar sakte.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-0 ----> 1
-^       |
-+-------+
-0 ko 1 chahiye, 1 ko 0 chahiye.
-Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> false
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -1949,6 +1912,18 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 > - **indegree kyun:** "a se pehle b" = teer. Jis pe koi teer nahi, use kisi ka wait nahi, wahi pehle padho.
 > - **queue kyun:** ek course padhte hi kuch naye ready ho sakte hain, unhe line me lagate jao.
 > - **ginti kyun:** gol chakkar (CYCLE) wale kabhi ready nahi hote, isliye ans chhota reh jaata.
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+0 ----> 1
+^       |
++-------+
+0 ko 1 chahiye, 1 ko 0 chahiye.
+Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> false
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2045,35 +2020,6 @@ Output: []
 Kyun:   0 ko 1 chahiye, 1 ko 0 chahiye = CYCLE. Koi ready hi nahi, khaali list.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-0 ----> 1        2        3
-(1 ko 0 chahiye, 2 aur 3 pe koi shart nahi)
-
-ready   = {0, 2, 3}   -> sabse chhota 0 bano
-0 bana  -> 1 bhi ready = {1, 2, 3} -> 1 -> 2 -> 3
-ans     = 0 1 2 3
-```
-
-```
-MIN-heap: ready me sabse chhota upar
-n = 4, [0 -> 1]
-
-                                  (0)      (1)     (2)     (3)
-                                   ^        ^       ^       ^
-        .---.   .---.   .---.    .-|-.    .-|-.   .-|-.   .-|-.
-        |  0|   |  0|   |  0|    |  0|    |  1|   |  2|   |  3|
-        '---'   |  2|   |  2|    |  2|    |  2|   |  3|   '---'
-                '---'   |  3|    |  3|    |  3|   '---'
-                        '---'    '---'    '---'
-daala : +0      +2      +3      phir +1
-
-ans = 0 1 2 3
-```
-
-</details>
-
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>
@@ -2132,10 +2078,34 @@ upar COURSE SCHEDULE ka bhai.
 >
 > </details>
 
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **indegree kyun:** a banne ke baad hi b. Wahi Course Schedule wala teer.
-> - **heap kyun:** ek saath kai module ready hote, unme se sabse chhota pehle chahiye. Queue sirf aane ka order jaanti.
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+0 ----> 1        2        3
+(1 ko 0 chahiye, 2 aur 3 pe koi shart nahi)
+
+ready   = {0, 2, 3}   -> sabse chhota 0 bano
+0 bana  -> 1 bhi ready = {1, 2, 3} -> 1 -> 2 -> 3
+ans     = 0 1 2 3
+```
+
+```
+MIN-heap: ready me sabse chhota upar
+n = 4, [0 -> 1]
+
+                                  (0)      (1)     (2)     (3)
+                                   ^        ^       ^       ^
+        .---.   .---.   .---.    .-|-.    .-|-.   .-|-.   .-|-.
+        |  0|   |  0|   |  0|    |  0|    |  1|   |  2|   |  3|
+        '---'   |  2|   |  2|    |  2|    |  2|   |  3|   '---'
+                '---'   |  3|    |  3|    |  3|   '---'
+                        '---'    '---'    '---'
+daala : +0      +2      +3      phir +1
+
+ans = 0 1 2 3
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2231,48 +2201,6 @@ Kyun:   1 aur 2 ek doosre ke padosi. Dono ke naye clone, aur 1' ka padosi 2' (pu
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
 > Grill (24-Nov): "deep copy" padhte hi LC-138 Copy List with Random Pointer pe chala gaya, "graph" shabd chhoot gaya. Map wali baat sahi thi. Pehle dekh node me `neighbors` hai ya `next + random`.
->
-> **JODNE KA JAAL: ye line `if` ke ANDAR ya BAHAR?**
-> test case: adjList = [[2],[1]]   (1 aur 2 ek doosre ke padosi)
-> ```
-> ANDAR likhi:
-> pop 1   padosi 2, map me nahi   ->  2' bana,  1' ki list me 2'
-> pop 2   padosi 1, map me HAI    ->  if ke andar gaye hi nahi
-> ```
->
-> - 2' ki list me kya aaya?
-> - Kya aana chahiye tha?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Kuch nahi, khaali reh gayi.
-> - 1' aana chahiye tha.
-> - Isliye line if ke BAHAR: naya pehle se ho tab bhi JODO.
->
-> </details>
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-purana:  1 --- 2        copy:  1' --- 2'
-         |     |               |      |
-         4 --- 3               4' --- 3'
-copy ke node naye; 1' ke padosi 2', 4' (purane 2, 4 nahi)
-```
-
-</details>
-
-<details><summary>SAAR (dry run ke baad khol)</summary>
-
-```
-VISUAL (A-B graph):
-    original:  A --- B
-    (1) clone map me daalo:  mp = { A->A' ,  B->B' }     // naye node, abhi LOOSE (jude nahi)
-    (2) clones ko JODO:      A' --- B'                    // mp[A]->neighbors += mp[B]
-    => naya deep-copy graph  A'-B'  taiyaar
-```
-
-</details>
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
@@ -2330,6 +2258,40 @@ VISUAL (A-B graph):
 > - **BFS kyun:** sirf ek node diya hai, baaki tak uske padosi se hi pahunchoge.
 > - **map kyun:** do kaam ek saath. Dekh chuke ya nahi (cycle-rok), aur purane ka naya kaun hai (clone-dhundo).
 > - **do kaam alag kyun:** node ek baar banta hai, par jod har edge pe lagti hai.
+
+> [!CAUTION]
+> <details><summary><b>JODNE KA JAAL: ye line <code>if</code> ke ANDAR ya BAHAR?</b> (template ke baad khol)</summary>
+>
+> test case: adjList = [[2],[1]]   (1 aur 2 ek doosre ke padosi)
+> ```
+> ANDAR likhi:
+> pop 1   padosi 2, map me nahi   ->  2' bana,  1' ki list me 2'
+> pop 2   padosi 1, map me HAI    ->  if ke andar gaye hi nahi
+> ```
+>
+> - 2' ki list me kya aaya?
+> - Kya aana chahiye tha?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - Kuch nahi, khaali reh gayi.
+> - 1' aana chahiye tha.
+> - Isliye line if ke BAHAR: naya pehle se ho tab bhi JODO.
+>
+> </details>
+>
+> </details>
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+purana:  1 --- 2        copy:  1' --- 2'
+         |     |               |      |
+         4 --- 3               4' --- 3'
+copy ke node naye; 1' ke padosi 2', 4' (purane 2, 4 nahi)
+```
+
+</details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -2409,47 +2371,6 @@ Output: [7,0]
 Kyun:   source 1 hai, to node 1 tak 0. Node 0 tak sirf ek edge, weight 7.
 ```
 
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-       4
-  0 ------- 1
-  |       / |
- 1|    2/   |1
-  |   /     |
-  2 ------- 3
-       5
-kam edge != kam weight: 0->1 seedha 4, ghoom ke 0->2->1 = 3 -> dist = [0,3,1,4]
-```
-
-```
-MIN-heap {dist, node}: sabse kam dist upar
-src = 0
-
-                          {0,0}                {1,2}            {3,1}
-                            ^                    ^                ^
-        .------.        .---|--.             .---|--.         .---|--.
-        | {0,0}|        | {0,0}|             | {1,2}|         | {3,1}|
-        '------'        '------'             | {4,1}|         | {4,1}|
-                                             '------'         | {6,3}|
-                                                              '------'
-daala : +{0,0}     phir +{4,1} +{1,2}   phir +{3,1} +{6,3}   phir +{4,3}
-
-          {4,1}      {4,3}      {6,3}
-            ^          ^          ^
-        .---|--.   .---|--.   .---|--.
-        | {4,1}|   | {4,3}|   | {6,3}|
-        | {4,3}|   | {6,3}|   '------'
-        | {6,3}|   '------'
-        '------'
-nikla : purana     lo         purana
-
-purana = wt > dist[node], pop karke chhoda
-ans = dist [0,3,1,4]
-```
-
-</details>
-
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
@@ -2521,6 +2442,47 @@ ans = dist [0,3,1,4]
 > [!IMPORTANT]
 > **PEHCHAAN / SAAR:** visited kyun nahi: dist[] + STALE-skip = visited ka kaam; strict relax -> undirected me bhi loop nahi
 > negative weight -> Dijkstra FAIL (dist ghatta rehta) -> Bellman-Ford.
+
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+       4
+  0 ------- 1
+  |       / |
+ 1|    2/   |1
+  |   /     |
+  2 ------- 3
+       5
+kam edge != kam weight: 0->1 seedha 4, ghoom ke 0->2->1 = 3 -> dist = [0,3,1,4]
+```
+
+```
+MIN-heap {dist, node}: sabse kam dist upar
+src = 0
+
+                          {0,0}                {1,2}            {3,1}
+                            ^                    ^                ^
+        .------.        .---|--.             .---|--.         .---|--.
+        | {0,0}|        | {0,0}|             | {1,2}|         | {3,1}|
+        '------'        '------'             | {4,1}|         | {4,1}|
+                                             '------'         | {6,3}|
+                                                              '------'
+daala : +{0,0}     phir +{4,1} +{1,2}   phir +{3,1} +{6,3}   phir +{4,3}
+
+          {4,1}      {4,3}      {6,3}
+            ^          ^          ^
+        .---|--.   .---|--.   .---|--.
+        | {4,1}|   | {4,3}|   | {6,3}|
+        | {4,3}|   | {6,3}|   '------'
+        | {6,3}|   '------'
+        '------'
+nikla : purana     lo         purana
+
+purana = wt > dist[node], pop karke chhoda
+ans = dist [0,3,1,4]
+```
+
+</details>
 
 <details><summary>{node, dist} ULTA likha to (trace) (dry run ke baad khol)</summary>
 
@@ -2637,54 +2599,6 @@ Kyun:   k = 0: beech me koi stop nahi chalega, to 0->1->2 band.
 > Pehli baar (29-Nov) 11/11, par code LeetCode se uthaya tha, phir dry run maanga.
 >
 > Darr (7-Dec): "priority queue ki jagah queue laga dun, ya k stops me kuch aur laga dun." Pehchaan: stops ki had = queue, sirf sasta = Dijkstra heap.
->
->
-> **JAAL (Cheapest Flights, LC-787): distance ya dist[node]?** test case: 0->1 (1), 0->2 (5), 1->2 (1), 2->3 (1), src = 0, dst = 3, k = 1, sahi output 6
-> ```
-> pop {0, 0, 0}     push {1, 1, 1}   aur   push {1, 2, 5}      ({stops, node, distance})
-> pop {1, 1, 1}     2 tak 1 + 1 = 2 sasta   ->   dist[2] = 2,   push {2, 2, 2}
-> pop {1, 2, 5}     iski apni distance 5, par dist[2] ab 2
-> ```
->
-> Ab 2 -> 3 (1) jodna hai:
->
-> - Queue wali distance me joda to kitna? dist[2] me joda to kitna?
-> - dist[2] = 2 wala raasta 3 tak kitne stop leta?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 5 + 1 = 6, sahi. 2 + 1 = 3, galat.
-> - 0 -> 1 -> 2 -> 3 = 2 stop, k = 1 se zyada.
-> - Isliye hamesha queue wali `distance`, `dist[node]` nahi.
->
-> </details>
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-   0 --100--> 1 --600--> 3
-   ^          |          ^
-  100        100        200
-   |          v          |
-   +--------- 2 ---------+
-  (2->0 = 100, 1->2 = 100, 2->3 = 200)
-```
-
-```
-queue {stops, node, dist}         dist[] = [0, INF, INF, INF]
-
-nikla {0, 0, 0} -> stops 0 <= 1, chalo
-   0->1: 0 + 100 < INF -> dist[1] = 100 -> daala {1, 1, 100}
-nikla {1, 1, 100} -> stops 1 <= 1, chalo
-   1->2: 100 + 100 < INF -> dist[2] = 200 -> daala {2, 2, 200}
-   1->3: 100 + 600 < INF -> dist[3] = 700 -> daala {2, 3, 700}
-nikla {2, 2, 200} -> stops 2 > 1 -> continue   (yahin se 2->3 = 400 banta, par 2 stop ho chuke)
-nikla {2, 3, 700} -> stops 2 > 1 -> continue
-
-ans = dist[3] = 700
-```
-
-</details>
 
 **JOD ↑**
 
@@ -2755,13 +2669,60 @@ upar DIJKSTRA ka bhai.
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **`dist[]` kyun:** src se dst tak ka KUL kiraya chahiye, Dijkstra jaisa.
-> - **queue kyun:** shart sirf sasta nahi, STOPS ki had bhi hai. Kam stop wale pehle nikalne chahiye.
+> - **queue kyun:** shart sirf sasta nahi, STOPS ki had bhi hai. Kam stop wale pehle nikalne chahiye. Queue me har cheez stops +1 se aati, isliye apne aap stops ke order me chalti (level = stops). dist[] sirf faltu push rokta.
 > - **stops saath me kyun:** ek hi shehar pe alag raaste alag stop le ke aate hain, har entry apna stops khud rakhe.
 
-<br>
+> [!CAUTION]
+> <details><summary><b>JAAL: distance ya dist[node]?</b> (template ke baad khol)</summary>
+>
+> test case: 0->1 (1), 0->2 (5), 1->2 (1), 2->3 (1), src = 0, dst = 3, k = 1, sahi output 6
+> ```
+> pop {0, 0, 0}     push {1, 1, 1}   aur   push {1, 2, 5}      ({stops, node, distance})
+> pop {1, 1, 1}     2 tak 1 + 1 = 2 sasta   ->   dist[2] = 2,   push {2, 2, 2}
+> pop {1, 2, 5}     iski apni distance 5, par dist[2] ab 2
+> ```
+>
+> Ab 2 -> 3 (1) jodna hai:
+>
+> - Queue wali distance me joda to kitna? dist[2] me joda to kitna?
+> - dist[2] = 2 wala raasta 3 tak kitne stop leta?
+>
+> <details><summary>Atak gaya? Khol</summary>
+>
+> - 5 + 1 = 6, sahi. 2 + 1 = 3, galat.
+> - 0 -> 1 -> 2 -> 3 = 2 stop, k = 1 se zyada.
+> - Isliye hamesha queue wali `distance`, `dist[node]` nahi.
+>
+> </details>
+>
+> </details>
 
-> [!IMPORTANT]
-> **PEHCHAAN / SAAR:** shart = STOPS ki had, sirf sasta nahi. Queue me har cheez stops +1 se aati, isliye queue apne aap stops ke order me chalti (level = stops), heap ki zaroorat hi nahi. dist[] sirf faltu push rokta.
+<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
+
+```
+   0 --100--> 1 --600--> 3
+   ^          |          ^
+  100        100        200
+   |          v          |
+   +--------- 2 ---------+
+  (2->0 = 100, 1->2 = 100, 2->3 = 200)
+```
+
+```
+queue {stops, node, dist}         dist[] = [0, INF, INF, INF]
+
+nikla {0, 0, 0} -> stops 0 <= 1, chalo
+   0->1: 0 + 100 < INF -> dist[1] = 100 -> daala {1, 1, 100}
+nikla {1, 1, 100} -> stops 1 <= 1, chalo
+   1->2: 100 + 100 < INF -> dist[2] = 200 -> daala {2, 2, 200}
+   1->3: 100 + 600 < INF -> dist[3] = 700 -> daala {2, 3, 700}
+nikla {2, 2, 200} -> stops 2 > 1 -> continue   (yahin se 2->3 = 400 banta, par 2 stop ho chuke)
+nikla {2, 3, 700} -> stops 2 > 1 -> continue
+
+ans = dist[3] = 700
+```
+
+</details>
 
 <details><summary>HEAP (dist se) lagaya to kyun toota (trace) (dry run ke baad khol)</summary>
 
@@ -3001,13 +2962,11 @@ upar DIJKSTRA ka bhai.
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
 > - **heap kyun:** har baar jude hue points se sabse sasti jod chahiye, wahi top pe.
-> - **`dist[]` kyun nahi:** shuru se poora raasta nahi maanga, bas jodne ki keemat. Isliye push me sirf edge ka wt.
-> - **`vis` kyun:** ek point ek hi baar judta hai. Pehli baar nikla = sabse sasti jod, baad wale mehenge.
 
 <br>
 
 > [!IMPORTANT]
-> **PEHCHAAN / SAAR:** "return the minimum cost to make all points connected" = sab jude + kul weight minimum = MST (MIK: "sawaal padhte hi pakda"). Code = Dijkstra, teen cheez badli: edges khud banao, push me sirf edge wt, dist[] ki jagah vis[] + pop pe sum.
+> **PEHCHAAN / SAAR:** "return the minimum cost to make all points connected" = sab jude + kul weight minimum = MST (MIK: "sawaal padhte hi pakda").
 >
 > **JUDA:** Dijkstra (upar, wahi heap + {wt, node}) · Cheapest Flights (upar, wahi parivaar) · source: codestorywithMIK Graph Concepts video 35 (youtube hsr7KolYDH0).
 
@@ -3123,16 +3082,6 @@ Input:  n = 3, edges = []
 Output: 3
 Kyun:   koi edge nahi, har node akela apna leader: {0}, {1}, {2}. Kul 3.
 ```
-
-<details><summary>TASVEER (e.g.) (dry run ke baad khol)</summary>
-
-```
-0 --- 1 --- 2        3 --- 4
-leader 0              leader 3
-parent[i] == i sirf 0 aur 3 ka -> 2 group
-```
-
-</details>
 
 **JOD ↑**
 
@@ -3262,10 +3211,6 @@ int countComponents(int n, vector<vector<int>> &edges) {
 ```
 
 </details>
-
-> [!NOTE]
-> Upar CONNECTED COMPONENTS (LC-323) ka sawaal yahi hai, par wahan BFS se
-> poora graph ghoomte hain, yahan edges ek-ek karke group jodti hain.
 
 **Milte-julte (mann ho to):** LC-684 Redundant Connection · LC-547 Number of Provinces
 
