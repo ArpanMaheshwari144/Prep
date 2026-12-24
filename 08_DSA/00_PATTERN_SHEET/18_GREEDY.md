@@ -1447,8 +1447,7 @@ Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
 > har patta: mp[it]++;
 >
 > while (!mp.empty())
-> -   auto &curr = mp.begin()->first;   FISLA: & se curr map ke andar wala hi hai, erase hote hi wo bhi gaya
->     int curr = mp.begin()->first;  apni copy (& wala 12/12 pass hua tha, par kismat se)
+>     int curr = mp.begin()->first;  apni copy.  auto & nahi: erase hote hi & wala curr bhi gaya
 >                                    sabse chhota patta 1
 >
 >     for (int i = 0; i < groupSize; i++)
