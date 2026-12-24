@@ -45,6 +45,17 @@ badh-badh ke OOM. Isliye production me apna `ThreadPoolExecutor` khud banao, lin
 karo. `CallerRunsPolicy` me jo thread task bhej raha hai wahi khud kaam kar leta hai, aur bhejne wala apne aap dheema ho jaata
 hai (backpressure). Ye e-commerce wala hi khel hai: utne andar jitni jagah.
 
+**Arpan ki misaal (mall):** line ka full hona hi threshold hai, wahi extra cashier bulata hai. Line ki had hi nahi to threshold
+kabhi hit nahi hota, log aate rehte hain aur ek din dukaan hi phat jaati hai (OOM).
+
+```
+AbortPolicy (default)     "jagah nahi, jao"                    bhejne wale ko exception
+CallerRunsPolicy          mausi khud bill banane baith gayi    mausi = main (bhejne wala thread)
+```
+
+Chala ke dekha to customer 3 ka kaam pool ke thread ne nahi, `main` ne kiya. Jab tak mausi bill bana rahi hai, gate pe naya
+customer andar bhejne wala koi nahi, isliye bheed apne aap dheemi ho jaati hai.
+
 Kitne thread: kaam CPU wala ho to jitne core utne, aur DB ya API ke intezaar wala ho to core se zyada. Aur `shutdown()`
 `finally` me likho, warna pool ke thread zinda rehte hain aur JVM band nahi hota.
 
@@ -58,6 +69,9 @@ execute() ke baad: Exception ... RuntimeException: payment fail <- dikh gaya
 `submit()` exception ko `Future` ke andar band kar deta hai. Agar `get()` kabhi nahi bulaya, to payment fail ho gaya aur log me
 ek line bhi nahi aayi. Ye catch me exception nigalne jaisa hi hai, bas chhupa hua. Result nahi chahiye to `execute()` lagao, wo
 stack trace print karta hai.
+
+**Arpan ki misaal (CCTV):** `submit()` me cashier ne galti ki aur chhupa di. Jab tak mausi khud nahi dekhengi (`get()`), galti
+chhupi hi rahegi. `execute()` me galti seedha CCTV camera (log) me chhap jaati hai. Nateeja chahiye to mausi ko dekhna hi padega.
 
 ## Tera project
 
