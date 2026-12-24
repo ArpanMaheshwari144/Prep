@@ -202,7 +202,10 @@ Kyun:   minus wale bhi chhote se bade.
 >
 > </details>
 
-**CODE** (tera, 19-Dec, 10/10; comment me tasveer ke number, bada merge l = 0, mid = 1, r = 3)
+<details><summary><b>CODE</b> (poora)</summary>
+
+(tera, 19-Dec, 10/10; comment me tasveer ke number, bada merge l = 0, mid = 1, r = 3)
+
 ```cpp
 void merge(vector<int> &nums, int l, int mid, int r)
 {
@@ -276,6 +279,8 @@ vector<int> sortArray(vector<int> &nums)
     return nums;
 }
 ```
+
+</details>
 
 Milte-julte (mann ho to): LC-88 Merge Sorted Array (jodne wala hissa wahi)
 
@@ -352,7 +357,10 @@ Kyun:   barabar wali jodi ulti NAHI ginni.
 >
 > </details>
 
-**CODE** (tera, 20-Dec, 15/15; comment me upar ki tasveer ke number, bada merge l = 0, mid = 2, r = 4)
+<details><summary><b>CODE</b> (poora)</summary>
+
+(tera, 20-Dec, 15/15; comment me upar ki tasveer ke number, bada merge l = 0, mid = 2, r = 4)
+
 ```cpp
 long long merge(vector<int> &nums, int l, int mid, int r)
 {
@@ -432,6 +440,8 @@ long long countInversions(vector<int> &nums)
 }
 ```
 
+</details>
+
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MERGE SORT  ────────────</b></p>
 
 <br>
@@ -507,7 +517,10 @@ Kyun:   sab pehle se apni kursi pe.
 >
 > </details>
 
-**CODE** (tera, 20-Dec, 10/10; comment me upar ki tasveer ke number)
+<details><summary><b>CODE</b> (poora)</summary>
+
+(tera, 20-Dec, 10/10; comment me upar ki tasveer ke number)
+
 ```cpp
 int cyclicSort(vector<int> &arr)
 {
@@ -529,6 +542,8 @@ int cyclicSort(vector<int> &arr)
     return swaps; // 4
 }
 ```
+
+</details>
 
 Milte-julte (mann ho to): LC-41 First Missing Positive (isi kursi wali trick pe)
 
@@ -619,7 +634,10 @@ Kyun:   pehle se sorted, na shift na swap.
 >
 > </details>
 
-**CODE** (tera, 20-Dec, 12/12; comment me upar ki tasveer ke number)
+<details><summary><b>CODE</b> (poora)</summary>
+
+(tera, 20-Dec, 12/12; comment me upar ki tasveer ke number)
+
 ```cpp
 int cyclicSort(vector<int> arr) // & NAHI: copy pe gino, asli arr sirf shift ho
 {
@@ -655,6 +673,8 @@ int countMinimumOperations(vector<int> arr)
     return mini; // 3
 }
 ```
+
+</details>
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: CYCLIC SORT  ────────────</b></p>
 
@@ -739,7 +759,10 @@ Kyun:   2 din me dono machine ho gayi, teesre din dono band.
 >
 > </details>
 
-**CODE** (tera, 9-Dec, 15/15; comment me upar ki tasveer ke number)
+<details><summary><b>CODE</b> (poora)</summary>
+
+(tera, 9-Dec, 15/15; comment me upar ki tasveer ke number)
+
 ```cpp
 long long maxGain(vector<int> &gain, int days, int k)
 {
@@ -758,5 +781,7 @@ long long maxGain(vector<int> &gain, int days, int k)
     return poora * (days / g) + bacha; // 12 * 2 + 5 = 29
 }
 ```
+
+</details>
 
 Milte-julte (mann ho to): LC-621 Task Scheduler (wahan bhi same kaam ke beech k ka gap)

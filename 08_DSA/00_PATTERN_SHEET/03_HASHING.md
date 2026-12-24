@@ -141,7 +141,8 @@ Kyun:   s :  p  a  p  e  r
 > return true;
 > ```
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool isIsomorphic(string s, string t) {
     unordered_map<char, char> mp1;          // s -> t
@@ -162,6 +163,8 @@ bool isIsomorphic(string s, string t) {
     return true;                            // bina clash poora chala = isomorphic
 }
 ```
+
+</details>
 
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal WORD PATTERN (LC-290) me. Yahi code copy kar, bas:
@@ -254,7 +257,8 @@ upar ISOMORPHIC ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WORD
     unordered_map<char, string> mp1;
@@ -280,6 +284,8 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
     return (pattern.size() == j) ? true : false;   // ★ delta 3: words ki ginti == pattern length
 }                                           //   warna "a","dog cat" galat true
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-291 Word Pattern II (backtracking, dhaancha alag)
 
@@ -327,7 +333,8 @@ Output: [0,1]
 Kyun:   do alag index pe 3: 3 + 3 = 6. alag index hain, to chalega.
 ```
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> twoSum(vector<int> &nums, int target) {
     unordered_map<int, int> mp;             // {value -> index}
@@ -339,6 +346,8 @@ vector<int> twoSum(vector<int> &nums, int target) {
     return {-1, -1};
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1679 Max Number of K-Sum Pairs · LC-2006 Count Number of Pairs With Absolute Difference K
 
@@ -390,7 +399,8 @@ Kyun:   length hi alag (1 aur 2). t me 'b' extra hai.
 >
 > **Tera nikala chhota raasta:** length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool isAnagram(string s, string t) {        // har char ka count barabar? (count[26] ya map)
     if (s.size() != t.size())
@@ -410,6 +420,8 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
     return true;                            // sab ZERO -> anagram
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-383 Ransom Note · LC-1347 Minimum Number of Steps to Make Two Strings Anagram
 
@@ -470,7 +482,8 @@ upar VALID ANAGRAM se milta-julta, par iski apni trick.
 > [!IMPORTANT]
 > **Brute se KEY ka CACHE:** brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<vector<string>> groupAnagrams(vector<string> &strs) {
     unordered_map<string, vector<string>> mp;   // KEY = sorted(word) -> us group ke words
@@ -488,6 +501,8 @@ vector<vector<string>> groupAnagrams(vector<string> &strs) {
 //   (separator "#" zaroori: bina uske a=1,b=11 aur a=11,b=1 dono "111")
 // "" (khaali string) bhi chalta: sorted("") = "" -> ek hi group
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-249 Group Shifted Strings
 
@@ -631,7 +646,8 @@ nums=[1,2,3,4,5], k=3  ->  4 pairs
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 long long countDivisiblePairs(vector<int> &nums, int k) {
     unordered_map<int, int> mp;             // {remainder -> kitne aaye}
@@ -648,6 +664,8 @@ long long countDivisiblePairs(vector<int> &nums, int k) {
     return count;                           // [1,2,3,4,5],k=3 -> 4 (it=5 pe mp[1]=2 -> ek saath 2 pair)
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1010 Pairs of Songs With Total Durations Divisible by 60 · LC-1497 Check If Array Pairs Are Divisible by k
 
@@ -743,7 +761,8 @@ DRY-RUN [100,4,200,1,3,2]  set={1,2,3,4,100,200}:
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int longestConsecutive(vector<int> &nums) {
     int ans = INT_MIN;
@@ -765,6 +784,8 @@ int longestConsecutive(vector<int> &nums) {
     return ans == INT_MIN ? 0 : ans;        // khaali array -> 0
 }                                           // 100 START(1) · 4 skip · 200 START(1) · 1 -> 1,2,3,4 = 4
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2501 Longest Square Streak in an Array
 
@@ -819,7 +840,8 @@ Kyun:   ek hi number, 1 baar > 1/2 = 0.
 > [!IMPORTANT]
 > **Map wala seedha tareeka:** mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
     int count = 1;                          // majority > n/2 -> baaki sab milke bhi kam ->
@@ -839,6 +861,8 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
     return candidate;                       // end: candidate = ans
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-229 Majority Element II
 
@@ -914,7 +938,8 @@ doosra loop: jo index abhi bhi +ve, uska number kabhi aaya hi nahi
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> findDisappearedNumbers(vector<int> &nums) {
     vector<int> ans;
@@ -935,6 +960,8 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 //   positive (41) · single-in-pairs. "values 1..n + O(1) space" = index-marking ka signal
 //   (array modify NA kar sakte -> Floyd cycle)
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-442 Find All Duplicates in an Array · LC-41 First Missing Positive
 
@@ -1034,7 +1061,8 @@ Output: []
 Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 ```
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 string encode(vector<string> &strs) {
     string encoded;
@@ -1063,6 +1091,8 @@ vector<string> decode(string s) {
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-443 String Compression
 
@@ -1129,7 +1159,8 @@ kul alert = 1
 > [!IMPORTANT]
 > **Pench, KISKA lagaataar:** beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int countAlerts(vector<string> &logs) {
     unordered_map<string, int> mp;          // server -> abhi tak lagaataar error
@@ -1152,6 +1183,8 @@ int countAlerts(vector<string> &logs) {
 }
 // SAME shakal: "user ke lagaataar 3 galat password -> lock", "card ke lagaataar fail" -> key = user / card
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1604 Alert Using Same Key-Card Three or More Times in a One Hour Period
 
@@ -1207,7 +1240,8 @@ upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), 
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 map<string, int> totalMarks(vector<string> &lines) {
     map<string, int> mp;                    // ★ map (unordered NAHI): naam khud alphabetical order me
@@ -1224,6 +1258,8 @@ map<string, int> totalMarks(vector<string> &lines) {
     return mp;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1086 High Five
 

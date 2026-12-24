@@ -181,7 +181,8 @@ daam:  7   1   5   3   6   4
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab tak ka sasta
     int ans = INT_MIN;
@@ -195,6 +196,8 @@ int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab 
 // brute = saare pair (i<j), O(n^2). REDUNDANCY = har sell-din pe peeche ka sasta baar-baar
 //   scan -> us min ko VARIABLE me CACHE -> O(n) (redundancy -> cache = running min)
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-122 Best Time to Buy and Sell Stock II · LC-2016 Maximum Difference Between Increasing Elements
 
@@ -334,7 +337,8 @@ Kyun:   sab negative. Jitne zyada lo utna ghatega, to sabse bada akela number -1
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> sum = 0
     int maxSum = INT_MIN;                   // ★ INT_MIN: all-negative [-1] bhi pakde
@@ -348,6 +352,8 @@ int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> su
     return maxSum;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1186 Maximum Subarray Sum with One Deletion
 
@@ -556,7 +562,8 @@ upar MAX SUBARRAY ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (chhota kal sabse bada)
     int mini = 1;                           // SHURUAAT: mini = maxi = 1, ans = INT_MIN, loop 0 se
@@ -572,6 +579,8 @@ int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1567 Maximum Length of Subarray With Positive Product
 
@@ -680,7 +689,8 @@ upar MAX PRODUCT ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: * -> +, ans me ABS
     int n = nums.size();
@@ -698,6 +708,8 @@ int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: 
     return ans;                             // [2,-5,1,-4,3,-2] -> [-5,1,-4] = -8 -> 8
 }
 ```
+
+</details>
 
 ---
 
@@ -894,7 +906,8 @@ upar MAX SUBARRAY (Kadane) se milta-julta.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int maxKadaneK(vector<int> &nums) {
     int sum = nums[0];                      // init sum = maxSum = nums[0], loop 1 se (ya 0 + INT_MIN)
@@ -929,6 +942,8 @@ int maxSubarraySumCircular(vector<int> &nums) {
 }
 // house robber II jaisa "circular twist", par mechanism alag (HR-II = pehla / aakhri chhodo)
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1191 K-Concatenation Maximum Sum
 
@@ -1271,7 +1286,8 @@ upar MAX SUBARRAY ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> maxEndingAtForLeft(vector<int> &nums) {      // STEP 1: kadane per index (aage)
     int n = nums.size();
@@ -1323,5 +1339,7 @@ int maxTwoNonOverlap(vector<int> &nums) {   // STEP 5: WALL
 // [1,2,-7,8,6,-4]: maxEndAt [1,3,-4,8,14,10] · bestLeft [1,3,3,8,14,14]
 //   bestRight [14,14,14,14,6,-4] · i=1: 3 + 14 = 17
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1031 Maximum Sum of Two Non-Overlapping Subarrays · LC-689 Maximum Sum of 3 Non-Overlapping Subarrays

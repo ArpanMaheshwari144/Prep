@@ -188,7 +188,8 @@ Kyun:   7 do baar (index 0 aur 4), 3 do baar (index 1 aur 3), 5 sirf ek baar. Is
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR = wahi ek
     int XORR = nums[0];                     // nums[0] se shuru, isliye loop 1 se
@@ -198,6 +199,8 @@ int singleNumber(vector<int> &nums) {       // sab 2 baar, ek 1 baar -> sab XOR 
     return XORR;                            // O(n), O(1), koi map nahi
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-268 Missing Number · LC-389 Find the Difference
 
@@ -290,7 +293,7 @@ Kyun:   0 = 0, 1 = 1, 2 = 10, 3 = 11, 4 = 100, 5 = 101.
 > return ans;
 > ```
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> countBits(int n)

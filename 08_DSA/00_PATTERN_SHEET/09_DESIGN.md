@@ -224,7 +224,8 @@ REMOVE head (prev==null):            REMOVE beech (prev exist):
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 struct Entry {                              // Entry = | key | value | next |
     string key;
@@ -306,6 +307,8 @@ public:
     }
 };
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-706 Design HashMap
 
@@ -398,7 +401,8 @@ upar HASHMAP ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 struct Entry {                              // HashMap ka EXACT code, bas VALUE nahi: | key | next |
     string key;
@@ -476,6 +480,8 @@ public:
     }
 };
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-705 Design HashSet
 
@@ -711,7 +717,8 @@ VISUAL:                     Node = | key | val | prev | next |
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 struct Node {                               // Node = | key | val | prev | next |
     int key, val;
@@ -777,6 +784,8 @@ public:
     }
 };
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-460 LFU Cache
 

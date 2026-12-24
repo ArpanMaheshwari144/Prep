@@ -339,7 +339,7 @@ Kyun:   3 number, har ek lo ya chhodo -> 2 x 2 x 2 = 8 subset.
 > - **loop `index` se kyun:** order matter nahi karta. Sirf aage wale lo, to dohra banta hi nahi.
 > - **pop kyun:** kaagaz ek hi hai. Agla number usi jagah baithega jahan pichhla tha.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp) {
@@ -512,7 +512,7 @@ upar SUBSETS ka bhai.
 >     temp.pop_back();                   2 nikla: [1],  i++ se 3 daala: [1,3]
 > ```
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp) {
@@ -645,7 +645,7 @@ upar COMBINATIONS ka bhai.
 >                                                                  i++ se 3 daala: [2,2,3], 0 bacha, likha
 > ```
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 void solve2(vector<int> &candidates, int target, vector<vector<int>> &ans, int index,
@@ -812,7 +812,7 @@ upar COMBINATION SUM ka bhai.
 >     temp.pop_back();
 > ```
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 void solve(vector<int> &candidates, int target, vector<vector<int>> &ans, int index, vector<int> &temp)
@@ -981,7 +981,7 @@ upar SUBSETS aur COMBINATION SUM II ka bhai.
 > // dupe check `i != index` isliye: loop khud i badha raha, index ko nahi chhoona; us call ka pehla number (i == index) kabhi skip nahi.
 > // `i != index` (ab dono me, motu bhai 22-Dec) aur purana `i > index` = EK HI cheez: i hamesha index se shuru hota, kabhi chhota nahi, to "barabar nahi" = "bada". Jo yaad aaye wo likho.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp)
@@ -1115,7 +1115,7 @@ upar SUBSETS ka bhai.
 >                                          i++ se 3 daala: [1,3],  2 ab free hai: [1,3,2]
 > ```
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vector<int>> &ans) {
@@ -1371,7 +1371,7 @@ upar SUBSETS (for loop wala form) ka bhai.
 > - **jaanch push se pehle kyun:** ek bhi tukda palindrome nahi to wo poora raasta bekaar.
 > - **`solve(i + 1)` kyun:** ek tukda kat gaya, bachi string pe wahi sawaal dobara.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool isPalindrome(string &s, int l, int r)
@@ -1561,7 +1561,7 @@ Aug me yahan atka tha, sahi ye hai:
 
 </details>
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool solve(vector<vector<char>> &board, const string &word, int index, int i, int j, int m, int n,
@@ -1724,7 +1724,7 @@ Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo
 > - **`open < n` kyun:** kul n hi '(' hain.
 > - **`close < open` kyun, `close < n` nahi:** jitne khule utne hi band ho sakte. Warna ")(" jaisa ban jaata.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 void solve(int open, int close, string path, vector<string> &ans, int n) {   // path BY VALUE: path+'('
@@ -1888,7 +1888,7 @@ Kyun:   sirf 2 = abc, har character ek shabd.
 > - **loop 0 se kyun:** har digit ka apna string hai, uske saare character chahiye.
 > - **pop kyun:** "ad" ke baad "ae" chahiye. d na nikla to "ade" ban jaata.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 void solve(int index, string &temp, unordered_map<char, string> &mp, vector<string> &ans,

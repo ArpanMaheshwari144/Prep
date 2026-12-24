@@ -210,7 +210,8 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int findContentChildren(vector<int> &g, vector<int> &s) {
     int n = g.size(), m = s.size(), count = 0, i = 0, j = 0;   // i = bachha, j = cookie
@@ -231,6 +232,8 @@ int findContentChildren(vector<int> &g, vector<int> &s) {
     return count;                           // [10,9,8,7], [5,6,7,8] -> 2 (7->7, 8->8)
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-881 Boats to Save People · LC-2410 Maximum Matching of Players With Trainers
 
@@ -349,7 +352,7 @@ Kyun:   index 0 se 1 kadam -> index 1. wahan 0 kadam, atak gaye.
 > - **ek hi number (`maxReach`) kyun:** sawaal haan / na hai. Kis raaste se aaye farak nahi, bas sabse door kahan tak pahunche.
 > - **greedy kyun chalta:** sabse door tak pahunch gaye to beech ke har index pe bhi pahunch sakte (kam kadam bhi kood sakte ho).
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool canJump(vector<int> &nums) {  // nums[i] = us index se max kitna kood sakte. last tak pahunche?
@@ -591,7 +594,7 @@ upar JUMP GAME ka bhai.
 > - **range kyun:** ek jump me jitne index pahunch me aaye, un sabki chhalaang ginti same. Isliye sab ek saath.
 > - **farthest kyun:** range me jo bhi index sabse door phenke wahi lo, tabhi chhalaang sabse kam.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int jump(vector<int> &nums) {           // kam se kam kitni chhalaang me last index
@@ -770,7 +773,8 @@ time:    1   2   3   4
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO ki overlap na bache
     sort(begin(intervals), end(intervals)); // default sort (start pe)
@@ -794,6 +798,8 @@ int eraseOverlapIntervals(vector<vector<int>> intervals) {   // MIN kitne HATAO 
 //   zaroori.
 //   (alt: END pe sort -> pehla wala hamesha chhota-end -> ye if gayab)
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-452 Minimum Number of Arrows to Burst Balloons · LC-646 Maximum Length of Pair Chain
 
@@ -958,7 +964,7 @@ gas=[1,2,3,4,5]  cost=[3,4,5,1,2]
 > - **do jod kyun:** tank batata "start kahan", poora jod batata "possible hai ya nahi".
 > - **dobara ghoomna kyun nahi:** poora jod 0 ya zyada = petrol kaafi hai, to bacha hua start hi jawab.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int canCompleteCircuit(vector<int> &gas, vector<int> &cost) {
@@ -1111,7 +1117,7 @@ tasks=[A,A,A,B,B,B], n=2
 > - **sabse zyada wala pehle kyun:** gap sabse zyada wahi maangta. Uske gadde bana lo, baaki unhi me baith jaate.
 > - **khaali slot hi kyun gine:** kaam to utne hi lagne hain (`tasks.size()`), upar se sirf khaali baithna judta.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int leastInterval(vector<char> &tasks, int n) {
@@ -1321,7 +1327,7 @@ upar JUMP GAME II ka bhai (Arpan 10-Dec ne khud pakda: "is range me kitna door j
 > - **max kyun:** beech ka har character apni aakhri jagah laata. Sabse door wali tak tukda jaana hi padega.
 > - **end pe pahunchte hi kyun kaato:** andar ke saare character yahin khatam, aur jitni jaldi kaato utne zyada tukde.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> partitionLabels(string s) {
@@ -1460,7 +1466,7 @@ Kyun:   sabse chhota 1 -> [1,2]. Bache 1, 3: 1 ko 2 chahiye, wo khatam.
 > - **sabse chhota = group ka shuru:** usse chhota koi nahi, to wo beech me aa hi nahi sakta. Yahi greedy hai.
 > - **map:** key sorted rehti, `mp.begin()` = sabse chhota.
 
-<details open><summary><b>CODE</b> (poora, teri ★ lines ke saath)</summary>
+<details><summary><b>CODE</b> (poora, teri ★ lines ke saath)</summary>
 
 ```cpp
 bool isNStraightHand(vector<int> &hand, int groupSize)

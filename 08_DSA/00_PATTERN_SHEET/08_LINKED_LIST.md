@@ -442,7 +442,8 @@ Kyun:   ek hi node, wahi beech.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
     Node *slow = head;                      // dono head se: even list me 2nd middle milta
@@ -454,6 +455,8 @@ Node *middleNode(Node *head) {              // fast end pe -> slow MIDDLE pe
     return slow;                            // [1,2,3,4] -> 3 (2nd middle) · [1,2,3] -> 2
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2095 Delete the Middle Node of a Linked List
 
@@ -564,7 +567,8 @@ upar MIDDLE ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MILENGE
     Node *slow = head;                      // dono head se: cycle ho to fast ghoom ke slow ko pakdega
@@ -578,6 +582,8 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
     return false;                           // fast NULL tak pahuncha = list ka end, cycle nahi
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-202 Happy Number (number me chakkar, wahi slow / fast)
 
@@ -679,7 +685,8 @@ upar DETECT CYCLE ka bhai.
 > - **darwaza:** sirf slow wapas head pe, fast milan pe; dono 1-1 teer. Milan se darwaza aur head se darwaza ki distance BARABAR, jahan mile wahi darwaza.
 >
 > </details>
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 ListNode *detectCycle(ListNode *head) {
     if (head == NULL)
@@ -705,6 +712,8 @@ ListNode *detectCycle(ListNode *head) {
     return slow;
 }                                           // detect cycle + find dup + cycle II = teeno wahi Floyd
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-160 Intersection of Two Linked Lists
 
@@ -801,7 +810,8 @@ upar CYCLE II ka bhai, bas list nahi array.
 > PHASE-1: slow 1, 3, 2, 4 · fast 3, 4, 4, 4 -> 4 pe mile
 > PHASE-2: slow 0 -> 1 -> 3 -> 2 · fast 4 -> 2 -> 4 -> 2 -> 2 pe mile = jawab 2
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int findDuplicate(vector<int> &nums) {
     int slow = 0, fast = 0;                 // 0 se: value 1..n, koi 0 pe point nahi -> 0 cycle ke bahar
@@ -818,6 +828,8 @@ int findDuplicate(vector<int> &nums) {
     return slow;                            // jahan mile wahi cycle entry = duplicate
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-442 Find All Duplicates in an Array (yahan tareeka alag: index pe nishaan)
 
@@ -931,7 +943,8 @@ upar MIDDLE ka bhai (aur neeche wale REVERSE ka).
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *middleNode(Node *head);               // isi sheet me upar: MIDDLE OF LIST (LC-876), slow 1 / fast 2
 Node *reverseList(Node *head);              // isi sheet me neeche: REVERSE LINKED LIST (LC-206), prev / curr / next
@@ -950,6 +963,8 @@ bool isPalindrome(Node *head) {
     return true;                            // khaali list -> true
 }   // list badalti hai: 2nd half ulta (2->next = NULL); check ke liye theek. Na todni ho to dummy copy pe chalao
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-143 Reorder List (wahan bhi aakhri aadha ulta chahiye, tera code stack se, neeche)
 
@@ -1145,7 +1160,8 @@ upar MIDDLE se milta-julta (do ungli), par alag sawaal.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam aage, phir dono saath
     Node *slow = head;                      // dummy nahi, dono head se
@@ -1162,6 +1178,8 @@ Node *removeNthFromEnd(Node *head, int n) { // FAST/SLOW GAP: pehle fast n kadam
     return head;                            // head nahi hata
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-61 Rotate List · LC-1721 Swapping Nodes in a Linked List
 
@@ -1308,7 +1326,8 @@ upar REMOVE NTH ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
     if (!head)
@@ -1327,6 +1346,8 @@ Node *removeElements(Node *head, int val) { // val wale SAARE node hatao
     return head;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-83 Remove Duplicates from Sorted List · LC-237 Delete Node in a Linked List
 
@@ -1485,7 +1506,8 @@ upar REMOVE ELEMENTS ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *mergeTwoLists(Node *a, Node *b) {
     Node *dummy = new Node(0);              // ★ dummy: head ka special case nahi
@@ -1516,6 +1538,8 @@ Node *mergeTwoLists(Node *a, Node *b) {
     return dummy->next;                     // dummy skip -> asli head
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-88 Merge Sorted Array · LC-23 Merge k Sorted Lists (HEAP pattern me)
 
@@ -1668,7 +1692,8 @@ upar MERGE TWO ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *addTwoNumbers(Node *a, Node *b) {
     Node *dummy = new Node(0);              // dummy + tail (MERGE jaisa) + ek CARRY
@@ -1692,6 +1717,8 @@ Node *addTwoNumbers(Node *a, Node *b) {
     return dummy->next;                     // dummy nakli, asli head uske next pe
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-445 Add Two Numbers II
 
@@ -1910,7 +1937,8 @@ upar MERGE TWO ka bhai (nakli head).
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap (values nahi, pointer)
     if (!head)
@@ -1931,6 +1959,8 @@ Node *swapPairs(Node *head) {               // har do adjacent NODE ki jodi swap
     return dummy->next;                     // naya head = pehli jodi ka second
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-25 Reverse Nodes in k-Group (k = 2 wala yahi)
 
@@ -2134,7 +2164,8 @@ Kyun:   ulta karne ko koi node nahi.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *reverseList(Node *head) {
     Node *prev = NULL;                      // prev=NULL: purana head naya tail, uska next NULL
@@ -2149,6 +2180,8 @@ Node *reverseList(Node *head) {
     return prev;                            // ★ curr NULL pe ruka, prev = aakhri node = naya head
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-92 Reverse Linked List II
 
@@ -2260,7 +2293,8 @@ upar REVERSE ka bhai (aur SWAP PAIRS = k 2 wala).
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *reverseKGroup(Node *head, int k) {
     if (head == NULL)
@@ -2289,6 +2323,8 @@ Node *reverseKGroup(Node *head, int k) {
     return prev;                            // prev = is group ka naya head
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-24 Swap Nodes in Pairs · LC-92 Reverse Linked List II
 
@@ -2467,7 +2503,8 @@ VISUAL ( [x]=node · -> next · ~> random ):
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 Node *copyRandomList(Node *head) {
     if (head == NULL)
@@ -2502,6 +2539,8 @@ Node *copyRandomList(Node *head) {
     return newHead;
 }   // O(1) space alt = interleave A->A'->B->B' clone (optional, code nahi)
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-133 Clone Graph (wahi purana -> naya ka map)
 
@@ -2772,7 +2811,8 @@ upar PALINDROME ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 void reorderList(Node *head)
 {
@@ -2805,5 +2845,7 @@ void reorderList(Node *head)
     curr->next = NULL;        // ★ ye na ho to list gol ghoomti rehti (dry run me 3 -> 3)
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-234 Palindrome Linked List

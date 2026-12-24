@@ -245,7 +245,8 @@ Kyun:   non-zero 4, 5, 6 usi order me aage, teeno 0 end me.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 void moveZeroes(vector<int> &nums) {
     int slow = 0;                           // slow = agli jagah jahan non-zero rakhna hai
@@ -260,6 +261,8 @@ void moveZeroes(vector<int> &nums) {
     }
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2460 Apply Operations to an Array · LC-1089 Duplicate Zeros
 
@@ -351,7 +354,8 @@ upar MOVE ZEROES ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int removeDuplicates(vector<int> &nums) {
     int slow = 0;                           // slow = last UNIQUE ka index; 0 se: pehla khud unique
@@ -366,6 +370,8 @@ int removeDuplicates(vector<int> &nums) {
     return slow + 1;                        // ★ unique count = slow + 1 (slow index hai)
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-80 Remove Duplicates from Sorted Array II
 
@@ -456,7 +462,8 @@ upar MOVE ZEROES aur REMOVE DUP ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int removeElement(vector<int> &nums, int val) {
     int slow = 0, fast = 0;                 // slow = agli keep-jagah, fast scan
@@ -470,6 +477,8 @@ int removeElement(vector<int> &nums, int val) {
     return slow;                            // slow = k, bache hue shuru ke k me
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-203 Remove Linked List Elements
 
@@ -669,7 +678,8 @@ Kyun:   peeche se "ba" banta hai, "ab" nahi.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool isPalindrome(string s) {               // sirf lowercase letters wala aasan version
     int left = 0;
@@ -683,6 +693,8 @@ bool isPalindrome(string s) {               // sirf lowercase letters wala aasan
     return true;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-9 Palindrome Number · LC-2108 Find First Palindromic String in the Array
 
@@ -782,7 +794,8 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, case ignore (<cctype>)
     int left = 0;
@@ -802,6 +815,8 @@ bool isPalindrome(string s) {               // mixed char: sirf alnum ginna, cas
     return true;                            // koi alnum na ho / khaali -> true
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-917 Reverse Only Letters
 
@@ -915,7 +930,8 @@ upar VALID PALINDROME (SIMPLE) ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool isPalindrome(string s, int left, int right) {   // helper: l..r palindrome hai?
     while (left <= right) {
@@ -939,6 +955,8 @@ bool validPalindrome(string s) {            // palindrome YA ek char delete kark
     return true;                            // koi mismatch nahi = pehle se palindrome
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1216 Valid Palindrome III
 
@@ -1032,7 +1050,8 @@ upar VALID PALINDROME (FULL) ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool isVowel(char ch) {                     // a e i o u, lower + upper dono
     if ((ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') ||
@@ -1058,6 +1077,8 @@ string reverseVowels(string s) {            // sirf vowels aapas me ulte, baaki 
     return s;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-344 Reverse String · LC-541 Reverse String II
 
@@ -1166,7 +1187,7 @@ paani chhoti line (7) tak hi rukta, upar se bah jaata -> 7 x 7 = 49
 > - **dono edge se kyun:** distance sabse bada wahin. Andar aate gaye to distance sirf ghatega.
 > - **chhoti ungli hi kyun:** paani wahi rok rahi hai. Use hataye bina area badh hi nahi sakta.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int maxArea(vector<int> &height) {
@@ -1251,7 +1272,8 @@ upar CONTAINER ka bhai.
 >
 > **`<` kyun, `<=` nahi:** ek hi index do baar gin jaata.
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hashmap; SORTED = 2 pointer
     int left = 0, right = nums.size() - 1;
@@ -1266,6 +1288,8 @@ vector<int> twoSum(vector<int> &nums, int target) {   // UNSORTED two sum = hash
     return {-1, -1};                        // na mile; O(1) space
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1 Two Sum · LC-653 Two Sum IV - Input is a BST
 
@@ -1332,7 +1356,8 @@ upar TWO SUM II ka bhai.
 >
 > **`<=` kyun, `<` nahi:** c = 2 pe low 1, high 1, dono ek hi number pe, 1 + 1 = 2 sahi jawab.
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 number ki jodi -> two pointer
     int low = 0, high = sqrt(c);
@@ -1348,6 +1373,8 @@ bool judgeSquareSum(long long c) {          // a² + b² == c ? (LC 633) 2 numbe
     return false;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-367 Valid Perfect Square
 
@@ -1500,7 +1527,7 @@ upar TWO SUM II ka bhai.
 > - **sort kyun:** jod chhota ho to low aage, bada ho to high peeche, ye sorted pe hi chalta.
 > - **dohra teen jagah kyun:** i, low, high, teeno se wahi group dobara aa sakta.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<vector<int>> threeSum(vector<int> &nums) {   // saare UNIQUE triplet jinka sum 0
@@ -1757,7 +1784,8 @@ Kyun:   square: 49, 9, 4, 9, 121.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor pe (negative)
     vector<int> ans(nums.size(), -1);       // size n pehle se: k-- se index pe likho; O(n), sort nahi
@@ -1778,6 +1806,8 @@ vector<int> sortedSquares(vector<int> &nums) {   // sabse BADA square dono chhor
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-360 Sort Transformed Array
 
@@ -1880,7 +1910,8 @@ upar SQUARES OF SORTED ARR ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke end me n khaali
     int i = m - 1;
@@ -1913,6 +1944,8 @@ void merge(vector<int> &nums1, int m, vector<int> &nums2, int n) {   // nums1 ke
     }
 }                                           // in-place: naya array nahi -> O(1) extra, O(m+n)
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-21 Merge Two Sorted Lists
 
@@ -2071,7 +2104,8 @@ Kyun:   do 0, do 1, ek 2. pehle 0 0, phir 1 1, phir 2.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
     int low = 0;
@@ -2093,6 +2127,8 @@ void sortColors(vector<int> &nums) {        // Dutch flag, 3 pointer
     }
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2161 Partition Array According to Given Pivot
 
@@ -2202,7 +2238,8 @@ upar SORT COLORS se milta-julta, par iski apni trick.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aapas ka order koi bhi)
     int left = 0;
@@ -2221,6 +2258,8 @@ vector<int> sortArrayByParity(vector<int> nums) {   // even pehle, odd baad (aap
     return nums;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-922 Sort Array By Parity II
 
@@ -2328,7 +2367,8 @@ Kyun:   a, c, b teeno t me hain, par t me 'b' pehle aata hai, 'c' baad me.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke char skip chalega
     int i = 0, j = 0;                       // i -> s, j -> t
@@ -2345,6 +2385,8 @@ bool isSubsequence(string s, string t) {    // s, t me order se hai? beech ke ch
     return false;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-792 Number of Matching Subsequences · LC-2486 Append Characters to String to Make Subsequence
 
@@ -2559,7 +2601,7 @@ max abhi current deewar ko shaamil kiye bina -> milne ki jagah galat -> ek khamb
 > bar i ke upar paani = min(leftMax[i], rightMax[i]) - height[i]   (min: chhoti side se bah jaata)
 > O(n) space wala: leftMax[] aage se, rightMax[] peeche se, ans += min(..) - height[i]
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int trap(vector<int> &height) {             // O(1) space, two pointer
@@ -2847,7 +2889,8 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 > **★ ARPAN-LINE (jisse ye derive hua):** "beech wala khada ho ke dono taraf poochta --
 > 'tum dono same ho? aa jao mere paas'. same hue -> palindrome bana -> phir agli jodi se poochta."
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 void solve(int i, int j, const string &s, int &count) {   // ★ &count : warna bahar count badhta hi nahi
     while (i >= 0 && j < s.size() && s[i] == s[j]) {   // range check PEHLE, phir s[i]==s[j]
@@ -2866,6 +2909,8 @@ int countSubstrings(string s) {
     return count;                           // O(n²), O(1); DP nahi: substring contiguous, choice nahi
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-5 Longest Palindromic Substring
 

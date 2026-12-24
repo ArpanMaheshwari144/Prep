@@ -237,7 +237,8 @@ sirf 1 (node) kab likha, wahi badalta: pehle (pre) · 2 ke subtree ke baad (in) 
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 void preorder(TreeNode *root, vector<int> &res) {    // PRE = VISIT -> left -> right (root pehle)
     if (!root)
@@ -263,6 +264,8 @@ void postorder(TreeNode *root, vector<int> &res) {   // POST = left -> right -> 
     res.push_back(root->val);               // VISIT
 }                                           // ★ teeno SAME recursion, sirf VISIT ki JAGAH badalti
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-589 N-ary Tree Preorder Traversal · LC-590 N-ary Tree Postorder Traversal
 
@@ -394,7 +397,8 @@ sabse lamba: 3 -> 20 -> 15 = 3 NODE (edge nahi gine)
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int maxDepth(TreeNode *root) {
     if (!root)
@@ -404,6 +408,8 @@ int maxDepth(TreeNode *root) {
     return 1 + max(left, right);            // ★ khud = 1 + deep branch
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-559 Maximum Depth of N-ary Tree
 
@@ -547,7 +553,8 @@ Kyun:   khaali tree, badalne ko kuch nahi.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 TreeNode *invertTree(TreeNode *root) {
     if (!root)
@@ -558,6 +565,8 @@ TreeNode *invertTree(TreeNode *root) {
     return root;                            //   value-swap = sirf 2 number + leaf pe null->val CRASH
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-951 Flip Equivalent Binary Trees
 
@@ -730,7 +739,8 @@ values same, par 2 ek me LEFT, doosre me RIGHT -> false
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool isSameTree(TreeNode *p, TreeNode *q) {
     if (p == NULL && q == NULL)
@@ -746,6 +756,8 @@ bool isSameTree(TreeNode *p, TreeNode *q) {
     return false;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-572 Subtree of Another Tree
 
@@ -855,7 +867,8 @@ upar SAME TREE ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool isIdentical(TreeNode *root, TreeNode *subRoot) {   // = SAME TREE
     if (root == NULL && subRoot == NULL)
@@ -879,6 +892,8 @@ bool isSubtree(TreeNode *root, TreeNode *subRoot) {
                                             //   kiya to 1, 2 pe chala jaata, poora kabhi milta hi nahi)
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1367 Linked List in Binary Tree
 
@@ -1000,7 +1015,8 @@ upar SAME TREE ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool isSameTree(TreeNode *p, TreeNode *q) { // same tree ka hi base (dono null / ek null / val alag)
     if (p == NULL && q == NULL)
@@ -1025,7 +1041,7 @@ bool isSymmetric(TreeNode *root) {
 }
 ```
 
-
+</details>
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: RECURSE + COMBINE  ────────────</b></p>
 
@@ -1299,7 +1315,8 @@ upar MAX DEPTH se milta-julta (neeche se height upar laana).
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int height(TreeNode *root, int &maxDia) {   // max-depth ka height(), maxDia by-REFERENCE
     if (!root)
@@ -1319,6 +1336,8 @@ int diameterOfBinaryTree(TreeNode *root) {
     return maxDia;                          // diameter = BYPRODUCT -> global maxDia (return nahi)
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-687 Longest Univalue Path
 
@@ -1469,7 +1488,8 @@ upar DIAMETER ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int maxDepth(TreeNode *root, int &maxSum) {
     if (!root)
@@ -1486,6 +1506,8 @@ int maxPathSum(TreeNode *root) {
     return maxSum;                          // [-10,9,20,_,_,15,7]: @20 -> 15+20+7 = 42 (answer), upar 35
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2246 Longest Path With Different Adjacent Characters
 
@@ -1617,7 +1639,8 @@ upar MAX DEPTH ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int maxDepth(TreeNode *root) {              // return = HEIGHT, ya -1 (neeche kahin imbalance)
     if (!root)
@@ -1642,7 +1665,7 @@ bool isBalanced(TreeNode *root) {
 }
 ```
 
-
+</details>
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: RETURN ONE + TRACK ANOTHER  ────────────</b></p>
 
@@ -1922,7 +1945,8 @@ buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 TreeNode *solve(int &rootIndex, vector<int> &preorder, vector<int> &inorder, int l, int r,
                 unordered_map<int, int> &mp) {   // &rootIndex: ek pointer SAB calls me shared (neeche)
@@ -1948,6 +1972,8 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 // rootIndex by-REFERENCE (&): LEFT poora consume hone ke BAAD hi RIGHT ko sahi agla root milta.
 //   value-pass -> copy -> galat tree. pre [3,9,20,15,7] in [9,3,15,20,7] -> 3 (9) (20 (15) (7))
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-106 Construct Binary Tree from Inorder and Postorder Traversal · LC-889 Construct Binary Tree from Preorder and Postorder Traversal
 
@@ -2104,7 +2130,8 @@ p=5, q=4: 4 to 5 ke neeche hi hai -> sabse neeche wala common = 5 khud
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // p, q ALAG side split
     if (!root)
@@ -2121,6 +2148,8 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
     return root;                            // ★ DONO non-null -> yahi split point = LCA
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-235 Lowest Common Ancestor of a Binary Search Tree · LC-865 Smallest Subtree with all the Deepest Nodes
 
@@ -2272,7 +2301,8 @@ root se LEAF tak poora rasta: 5+4+11 = 20 -> true
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == target?
     if (!root)
@@ -2285,6 +2315,8 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
            hasPathSum(root->right, targetSum - root->val);     // || : koi ek path bana de to kaafi
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-113 Path Sum II · LC-129 Sum Root to Leaf Numbers
 
@@ -2525,7 +2557,8 @@ Kyun:       1            level 0 : 1
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FIFO -> L-to-R apne aap
     vector<vector<int>> ans;
@@ -2551,6 +2584,8 @@ vector<vector<int>> levelOrder(TreeNode *root) {   // har level ki alag list. FI
 }
 // TEMPLATE: right view · level average · zigzag · min depth -> isi skeleton pe, bas "level me kya"
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-107 Binary Tree Level Order Traversal II · LC-637 Average of Levels in Binary Tree
 
@@ -2675,7 +2710,8 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> rightSideView(TreeNode *root) { // right se har level ka SIRF right-most dikhta
     if (!root)
@@ -2700,6 +2736,8 @@ vector<int> rightSideView(TreeNode *root) { // right se har level ka SIRF right-
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-515 Find Largest Value in Each Tree Row · LC-513 Find Bottom Left Tree Value
 
@@ -2821,7 +2859,8 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L · 2: L->R ...
     vector<vector<int>> ans;
@@ -2850,6 +2889,8 @@ vector<vector<int>> zigzagLevelOrder(TreeNode *root) {   // 0: L->R · 1: R->L �
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2415 Reverse Odd Levels of Binary Tree
 
@@ -2967,7 +3008,8 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
     if (!root)
@@ -2995,7 +3037,7 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 //   skew tree (2->3->4) pe galat deta
 ```
 
-
+</details>
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: BFS / LEVEL ORDER  ────────────</b></p>
 
@@ -3142,7 +3184,8 @@ chhote se bade: 1 2 3 4 5 6 -> teesra = 3
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 void inorder(TreeNode *root, vector<int> &res) {   // BST pe inorder = SORTED (ascending)
     if (!root)
@@ -3158,6 +3201,8 @@ int kthSmallest(TreeNode *root, int k) {
     return ans[k - 1];                      // ★ k-1 TRAP: k 1-based, vector 0-based
 }                                           // optimize: counter, k-va node pe EARLY-STOP
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-530 Minimum Absolute Difference in BST · LC-783 Minimum Distance Between BST Nodes
 
@@ -3337,7 +3382,8 @@ upar KTH SMALLEST ka bhai.
 >
 > </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool solve(TreeNode *root, long long mini, long long maxi) {
     if (root == NULL)
@@ -3356,5 +3402,7 @@ bool isValidBST(TreeNode *root) {
 }                                           //   khud INT_MAX ho ([2147483647]) -> strict = galat false
 // alt: inorder strictly increasing? -> BST (kth smallest ka near-transfer)
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-99 Recover Binary Search Tree

@@ -83,7 +83,8 @@ Kyun:   index 0 (2): left me kuch nahi = 0, right 1 + (-1) = 0. Barabar, isliye 
 >
 > **right = total - left - nums[i]:** [1,7,3,6,5,6] pe i = 3: 28 - 11 - 6 = 11. Pivot dono taraf nahi ginta.
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum (khud kisi taraf nahi)
     int totalSum = 0;
@@ -99,6 +100,8 @@ int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum
     return -1;
 }
 ```
+
+</details>
 
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal PRODUCT EXCEPT SELF (LC-238) me. Soch wahi, "pehle use karo, phir apna jodo". Code alag:
@@ -193,7 +196,8 @@ upar PIVOT ka bhai.
 > [!IMPORTANT]
 > **O(1) extra (follow-up):** left ko seedha ans me likho, right-pass me ans[i] *= prod (alag right[] nahi)
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<int> productExceptSelf(vector<int> &nums) {
     int n = nums.size();
@@ -215,6 +219,8 @@ vector<int> productExceptSelf(vector<int> &nums) {
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2574 Left and Right Sum Differences
 
@@ -264,7 +270,8 @@ Kyun:   altitude :  0  1  3. Sabse unchi 3.
 > [!CAUTION]
 > **`maxi = 0` kyun, `INT_MIN` nahi:** shuru ki altitude 0 bhi ginti me hai. `[-4, -3, -2, -1, 4, 3, 2]`: loop me sabse unchi -1, par shuru wali 0 usse unchi.
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (simple prefix)
     int sum = 0;
@@ -276,6 +283,8 @@ int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (si
     return maxi;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-1480 Running Sum of 1d Array
 
@@ -371,7 +380,7 @@ Ye trick sirf un sawaalon me jahan "LAGAATAAR tukde ka jod = k" maanga ho. Tukda
 > return count;
 > ```
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -> count}
@@ -475,7 +484,8 @@ upar SUBARRAY SUM = K ka bhai.
 >
 > **WAHI rem kyun:** `[4, 5, 0]`, k = 5: sum 4 ka rem 4, sum 9 ka bhi rem 4. Ghatane pe rem kat gaya: 9 - 4 = 5, beech ka tukda k se poora kata.
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum % k == 0
     unordered_map<int, int> mp;
@@ -491,6 +501,8 @@ int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum %
     return count;
 }
 ```
+
+</details>
 
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal XOR K me. SUBARRAY SUM K hi copy kar, bas:
@@ -578,7 +590,8 @@ upar SUBARRAY SUM = K aur DIVISIBLE BY K ka bhai.
 >
 > beech wala = k chahiye -> pichhla XOR = abhi ka XOR ^ k -> map me dekho kitni baar aaya -> idx 3 pe xorr = 2 -> 2 ^ 6 = 4 -> 4 pehle 2 baar (idx 0, idx 2) -> count += 2 ([2,2,6], [6])
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int subarrayXorK(vector<int> &nums, int k) {
     unordered_map<int, int> mp;
@@ -594,6 +607,8 @@ int subarrayXorK(vector<int> &nums, int k) {
     return count;
 }
 ```
+
+</details>
 
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal LONGEST SUBARRAY WITH SUM K me. SUBARRAY SUM K hi copy kar, bas ginti ki jagah LENGTH:
@@ -712,7 +727,7 @@ i=5: sum 7, 7 - 4 = 3 -> 3 index 0 pe pada -> index 0 ke baad se yahan tak jod 4
 
 </details>
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -> pehla index}
@@ -958,7 +973,8 @@ answer = 4
 >
 > "subarray" dekh ke SW ya "max" dekh ke stack mat pakdo: ek simple scan kaafi hai.
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 long long countSubarraysMaxK(vector<int> &arr, int K) {
     int lastWall = -1;                      // aakhri index jahan arr[i] > K  (-1: abhi koi wall nahi)
@@ -977,6 +993,8 @@ long long countSubarraysMaxK(vector<int> &arr, int K) {
     return count;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-795 Number of Subarrays with Bounded Maximum
 

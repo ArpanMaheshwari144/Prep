@@ -248,7 +248,8 @@ ans = 2 (ek hi bacha)
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, diff wapas, till <=1 bache
     priority_queue<int> pq;                 // ★ MAX: har turn 2 sabse BHAARI chahiye
@@ -266,6 +267,8 @@ int lastStoneWeight(vector<int> &stones) {  // har turn 2 SABSE BHAARI smash, di
     return pq.empty() ? 0 : pq.top();       // ★ empty pehle: sab khatam to top() crash
 }   // heap kyun (sort nahi): smash ke baad set BADALTA -> baar-baar "2 max"
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-2558 Take Gifts From the Richest Pile · LC-1962 Remove Stones to Minimize the Total
 
@@ -362,7 +365,7 @@ top = 5 = ans
 > - **MIN kyun, MAX nahi:** k sabse BADE bachane hain, to phenkna chhota hai.
 > - **size k kyun:** heap k se bada nahi hota, isliye O(n log k). Poora sort O(n log n).
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int findKthLargest(vector<int> &nums, int k) {   // top-K ka core
@@ -490,7 +493,7 @@ upar KTH LARGEST ka bhai.
 > return ans;
 > ```
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<vector<int>> kClosest(vector<vector<int>> &points, int k) {
@@ -621,7 +624,7 @@ upar KTH LARGEST ka bhai.
 > return ans;
 > ```
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> topKFrequent(vector<int> &nums, int k) {
@@ -789,7 +792,7 @@ ans = 1 1 2 3 4 4 5 6
 > - **har list ka sirf ek node kyun:** list sorted hai, aage wala hi us list ka sabse chhota. Heap ka size max k.
 > - Ye sawaal **HEAP ke khaane me** hai, LL ke nahi: tool = heap, list sirf data.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 struct Compare {                            // ListNode* ko khud compare karna nahi aata
@@ -935,7 +938,7 @@ upar KTH LARGEST ka bhai.
 > - **size k + 1 kyun:** koi number apni jagah se k se zyada door nahi, to k + 1 dekh liye = sabse chhota pakka.
 > - **poora arr kyun nahi:** wo O(n log n), sort jitna hi. k + 1 ka heap = O(n log k).
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> sortKSorted(vector<int> &arr, int k) {
@@ -1107,7 +1110,7 @@ add 5,15,1,3
 
 </details>
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 class MedianFinder {
@@ -1330,7 +1333,7 @@ heap (3,b)(3,a)
 
 </details>
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 string reorganizeString(string s) {
@@ -1508,7 +1511,7 @@ ans = 1 + 2 + 3 = 6
 > **BURST BALLOONS NAHI:** wahan kaunsa phodna TU chunta + padosi badalte -> DP.
 > yahan niyam tay (hamesha min) + ORIGINAL padosi -> koi choice nahi -> heap se simulate
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 long long totalResponseTime(vector<int> &responseTimes) {

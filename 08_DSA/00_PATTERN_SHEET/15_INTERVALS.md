@@ -190,7 +190,8 @@ ans = [1,3]
 > return ans;
 > ```
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<vector<int>> merge(vector<vector<int>> &intervals) {
     sort(begin(intervals), end(intervals)); // ★ default FIRST element (start) se. HAMESHA pehla step
@@ -206,6 +207,8 @@ vector<vector<int>> merge(vector<vector<int>> &intervals) {
     return ans;                             // ans.back() = last; [0]=start [1]=END
 }   // [[1,3],[2,6],[8,10],[15,18]] -> [[1,6],[8,10],[15,18]]
 ```
+
+</details>
 
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal MEETING ROOMS (LC-252) me. Yahi code copy kar, bas:
@@ -302,7 +305,8 @@ upar MERGE ka bhai.
 > return true;
 > ```
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool canAttendMeetings(vector<vector<int>> &intervals) {
     if (intervals.empty())
@@ -319,6 +323,8 @@ bool canAttendMeetings(vector<vector<int>> &intervals) {
     return true;                            // koi overlap nahi
 }   // boundary farak: Merge touching = MERGE (<=) · Meeting touching = OK (<)
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-729 My Calendar I
 
@@ -432,7 +438,8 @@ upar MERGE ka bhai.
 > [!IMPORTANT]
 > **SORTED YA NAHI:** sorted mila to sort mat karo, seedha ek baar chal ke merge (n). Unsorted mila to pehle sort karna hi padega, phir MERGE INTERVALS (n log n). Dono me koi dikkat nahi. Interviewer aksar unsorted hi dega.
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInterval) {
     vector<vector<int>> ans;
@@ -458,6 +465,8 @@ vector<vector<int>> insert(vector<vector<int>> &intervals, vector<int> &newInter
     return ans;
 }
 ```
+
+</details>
 
 **Milte-julte (mann ho to):** LC-352 Data Stream as Disjoint Intervals
 
@@ -602,7 +611,8 @@ upar MEETING ROOMS se milta-julta (wahan bas "takraav hai?" poochha tha).
 
 </details>
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 int minMeetingRooms(vector<int> &start, vector<int> &end) {
     map<int, int> mp;                       // ★ ORDERED map: time -> delta, keys khud sorted
@@ -622,6 +632,8 @@ int minMeetingRooms(vector<int> &start, vector<int> &end) {
 // FAMILY: max-concurrent, CPU-load, planes-in-sky. SAGAA BHAI = DIFFERENCE ARRAY (LC-1109)
 //   -> neeche isi file me: map ki jagah ARRAY · end ki jagah END+1 (inclusive) · max ki jagah POORA array
 ```
+
+</details>
 
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal CAR POOLING (LC-1094) me. Yahi code copy kar, bas:
@@ -688,7 +700,8 @@ Output: true
 >
 > `to` pe hi `-log` (usi km pe utre aur koi chadhe to seat khaali milti: `[[2,1,5],[3,5,7]]`, capacity 3 -> true).
 
-**CODE**
+<details><summary><b>CODE</b> (poora)</summary>
+
 ```cpp
 bool carPooling(vector<vector<int>> &trips, int capacity)
 {
@@ -716,6 +729,8 @@ bool carPooling(vector<vector<int>> &trips, int capacity)
     return true;
 }
 ```
+
+</details>
 
 > [!NOTE]
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal FLIGHT BOOKINGS (LC-1109) me. Yahi += / -= copy kar, bas:
@@ -818,7 +833,7 @@ DRY-RUN  n=5, bookings=[[1,2,10],[2,3,20],[2,5,25]]:
 
 </details>
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> corpFlightBookings(vector<vector<int>> &bookings, int n) {

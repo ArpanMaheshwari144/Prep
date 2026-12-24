@@ -302,7 +302,7 @@ src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
 > - **`vis` kyun:** 0-1-2 gol hai. Bina `vis` ghoom ke 0 baar-baar andar aata. Har padosi pe ek hi sawaal, pehle aa chuka ya naya.
 > - **bahar loop kyun nahi:** sirf source ka group dekhna hai, baaki group se matlab nahi.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
@@ -446,7 +446,7 @@ A aur B do alag tukde (4 disha se jude nahi) -> 2
 > - **DFS kyun:** ek '1' mila to usse jude saare '1' usi island ke. Sabko abhi dubo do, warna wahi island dobara gina jaayega.
 > - **`'0'` kar dena kyun:** wahi vis hai. Alag vis banane ki zaroorat nahi.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 void DFS(vector<vector<char>> &grid, int i, int j, int m, int n) {
@@ -577,7 +577,7 @@ upar ISLANDS ka bhai.
 > - **bahar loop kyun:** 0 se chale to 3 aur 4 tak kabhi nahi pahunchoge. Alag tukde ke liye naya BFS chahiye.
 > - **BFS andar kyun:** ek hi baar me poora group mark ho jaata, isliye us group ka doosra node dobara nahi gina jaata.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int countComponents(int n, vector<vector<int>> &edges) {
@@ -770,7 +770,7 @@ DRY-RUN (triangle 0-1-2):
 > - **`1 - color[node]` kyun:** jude hue ko ALAG group chahiye. 0 ka ulta 1, 1 ka ulta 0.
 > - **false kab:** edge ke dono sire same rang nikle, ab koi raasta nahi bacha.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool BFS(vector<vector<int>> &graph, vector<int> &color, int node) {
@@ -927,7 +927,7 @@ upar ISLANDS ka bhai.
 > - **wahi Islands kyun:** tukda dhoondhna aur dubana wahi hai, bas ab har DFS batata hai is cell se kitne cell dube.
 > - **max kyun:** kitne island nahi, sabse bade ka size maanga hai.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int DFS(vector<vector<int>> &grid, int i, int j, int m, int n) {
@@ -1103,7 +1103,7 @@ Kyun:    do alag group, dono boundary se jude:
 >
 > Ratta nahi, pattern hai: kuch "andar band" dhoondhna ho to andar se mat dhoondho, BOUNDARY se ulta chalo. Pacific Atlantic bhi yahi (neeche).
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 void dfs(int row, int col, vector<vector<int>> &vis, vector<vector<char>> &mat, vector<vector<int>> &dirs)
@@ -1324,7 +1324,7 @@ upar SURROUNDED REGIONS ka bhai.
 >
 > Shuru me boundary pe khade, prev = `INT_MIN`, abhi koi pichhla hai hi nahi. Maan lo [1, 2, 3], 1 pe khade: 1 ki jaanch ho gayi, vis ho gaya. Ab padosi 2 ke liye "pichhla" kaun hai? Main, yaani 1. To padosi ko MERI height deni padegi, `heights[row][col]`. `heights[newRow][newCol]` bhejoge to padosi apne aap se tulna karega, pichhla chhoot jaayega (aur `newRow` abhi bahar bhi ho sakta, bound ki jaanch to DFS ke andar hoti hai).
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<vector<int>> dirs = {{1, 0}, {-1, 0}, {0, -1}, {0, 1}};
@@ -1592,7 +1592,7 @@ sabse der se sadne wala (2,2) minute 4 pe -> 4
 >
 > </details>
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; har level = 1 minute
@@ -1797,7 +1797,7 @@ upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti sam
 > [!IMPORTANT]
 > **★ VISITED trick (Arpan):** dict-set se word ERASE karo jaise hi use karo -> alag visited-set NAHI chahiye
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
@@ -1950,7 +1950,7 @@ Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> fal
 > - **queue kyun:** ek course padhte hi kuch naye ready ho sakte hain, unhe line me lagate jao.
 > - **ginti kyun:** gol chakkar (CYCLE) wale kabhi ready nahi hote, isliye ans chhota reh jaata.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
@@ -2137,7 +2137,7 @@ upar COURSE SCHEDULE ka bhai.
 > - **indegree kyun:** a banne ke baad hi b. Wahi Course Schedule wala teer.
 > - **heap kyun:** ek saath kai module ready hote, unme se sabse chhota pehle chahiye. Queue sirf aane ka order jaanti.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> buildOrder(int n, vector<vector<int>> &deps) {
@@ -2331,7 +2331,7 @@ VISUAL (A-B graph):
 > - **map kyun:** do kaam ek saath. Dekh chuke ya nahi (cycle-rok), aur purane ka naya kaun hai (clone-dhundo).
 > - **do kaam alag kyun:** node ek baar banta hai, par jod har edge pe lagti hai.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 Node *cloneGraph(Node *node) {
@@ -2541,7 +2541,7 @@ ans = dist [0,3,1,4]
 
 </details>
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
@@ -2785,7 +2785,7 @@ upar DIJKSTRA ka bhai.
 
 </details>
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int k)
@@ -3011,7 +3011,7 @@ upar DIJKSTRA ka bhai.
 >
 > **JUDA:** Dijkstra (upar, wahi heap + {wt, node}) · Cheapest Flights (upar, wahi parivaar) · source: codestorywithMIK Graph Concepts video 35 (youtube hsr7KolYDH0).
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 int dijkstra(int n, vector<vector<pair<int, int>>> &adj)
@@ -3214,7 +3214,7 @@ upar CONNECTED COMPONENTS se milta-julta (kitne group).
 > - **unite kyun:** edges ek-ek karke aati hain, har edge do alag group ko ek kar deti hai.
 > - **rank + seedha leader kyun:** tree lamba na ho, warna har baar leader dhoondhne me poora raasta chadhna padta.
 
-<details open><summary><b>CODE</b> (poora)</summary>
+<details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
 class DSU {
