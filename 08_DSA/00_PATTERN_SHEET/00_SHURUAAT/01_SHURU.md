@@ -109,6 +109,16 @@ Yaad: galti ek shabd ki hoti hai, dimaag ki nahi. Dhoondh li = library me ek aur
 | **"running median / do halves balance"** | baar-baar sort | **TWO HEAPS** | max-heap + min-heap |
 | lookups by **prefix / word-set** | string scan baar-baar | **TRIE** | char-by-char tree |
 
+**SHART KA SHABD** (kahani phenk do, sirf ye shabd dhoondho; poochho "is shart se kya bana?"):
+
+| Kahani me ye shabd | Kya bana | Pattern | Kahan mila |
+|---|---|---|---|
+| lagaataar tukde me dono **BARABAR** | +1 / -1, sum 0 | prefix + map | jeet aur haar (24-Dec grill) |
+| 3 guna se **CHHOTA**, itne **TAK** | range | sort + BS | Soldiers (16-Dec OA) |
+| sab **JUDEIN**, **KUL** kharcha kam | har baar sabse sasta taar | Prim | gaon ki bijli (24-Dec grill) |
+| ek-ek judta gaya, **PEHLE SE** jude the? | dono ek hi group me? | DSU | dhaabe ki sadak (24-Dec grill) |
+| kai list, sab **SORTED**, ek banao | har list ka sabse aage wala | heap | school ke marks (24-Dec grill) |
+
 > ★ **"SORTED" FORK** (5-Sep, drill se): sorted dekh ke seedha BS mat fire karo — **DOOSRA cue** padho:
 > pair / sum from **TWO ENDS** → **TWO-POINTER** (converge, O(n)) · **single position / threshold / "min X jisme condition sach"** → **BINARY SEARCH**. (two-sum-sorted = 2-pointer, NA BS.)
 
