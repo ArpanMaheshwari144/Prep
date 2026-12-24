@@ -703,7 +703,7 @@ upar SUBARRAY SUM = K ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SUBARRAY SUM K hi copy kar, bas map me ginti nahi, INDEX (tera 13-Dec wala)
+> **▸ COPY + TEMPLATE** = upar wala SUBARRAY SUM K hi copy kar, bas map me ginti nahi, INDEX
 >
 > ```
 > index :  0   1   2   3   4

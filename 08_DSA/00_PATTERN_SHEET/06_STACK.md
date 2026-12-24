@@ -128,8 +128,7 @@ Kyun:   ghat-ta hua array: har number ke aage sab chhote, kisi ka bada nahi.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (tera hi code; nums copy pe likh, phir har line ke side wala index chala; atka tabhi neeche CODE khol)
->
+> **▸ COPY + TEMPLATE**>
 > ```
 > index :   0    1    2    3    4
 > nums  :   4    5    2   10    8         (har number ke RIGHT me pehla bada)
@@ -2669,8 +2668,7 @@ Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (asteroids copy pe likh, phir har line ke side wala asteroid chala; atka tabhi neeche CODE khol)
->
+> **▸ COPY + TEMPLATE**>
 > ```diff
 > asteroids :   3   5   -6   2   -1   4          jawab  -6 2 4
 >               +  = right ja raha       -  = left aa raha

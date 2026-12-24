@@ -2278,50 +2278,69 @@ upar KOKO ka bhai.
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
-> **▸ COPY + TEMPLATE** (paudhe copy pe likh, din 9 ki ginti khud bhar, phir din wali table; atka tabhi neeche CODE khol)
+> **▸ COPY + TEMPLATE** (DIN pe BS)
 >
 > ```
 > bloomDay :  7  7  7  7  12  7  7        m = 2, k = 3          jawab 12
 >
 >
-> solve(din) = us din tak kitne guldaste bane            (din 9 pe chala)
+> int low = 0;
+> int high = *max_element(begin(bloomDay), end(bloomDay));     din 12 tak HAR phool khil chuka
+> int ans = -1;                              phool hi kam hon (m x k se) to -1 lautega
+>
+> while (low <= high)
+>     int mid = low + (high - low) / 2;      mid = DIN
+>
+>     if (solve(bloomDay, mid, k) >= m)      >= kyun: zyada bane to bhi chalega
+>         ans = mid;                         ban gaye, likh lo
+>         high = mid - 1;                    aur KAM din try karo
+>     else
+>         low = mid + 1;                     nahi bane, aur ruko
+>
+> return ans;
+>
+>
+> solve = us din tak kitne guldaste bane
+>
+>     int bouquetsCount = 0;
+>     int consecutiveCount = 0;
+>
+>     for (int i = 0; i < bloomDay.size(); i++)
+>         if (bloomDay[i] <= mid)
+>             consecutiveCount++;            LAGAATAAR kitne khile
+>         else
+>             consecutiveCount = 0;          nahi khila, jod toota
+>
+>         if (consecutiveCount == k)
+>             bouquetsCount++;
+>             consecutiveCount = 0;          ek phool ek hi guldaste me
+>
+>     return bouquetsCount;                  bool nahi, GINTI: bahar m se milani hai
+> ```
+>
+> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
+>
+> ```
+> solve, din 9 pe:
 >
 >     index  :  0  1  2  3  4  5  6
->     khila? :  x  x  x  x  _  x  x        din 9 tak 7 wale khil gaye, 12 wala nahi
->     ginti  :  1  2  3  1  0  1  2        LAGAATAAR kitne khile      (CODE me consecutiveCount)
->                     |     |
->                     |     nahi khila, jod toota, ginti 0
->                     3 hui, ek guldasta ban gaya              (CODE me bouquetsCount)
->                     ginti phir 0, kyunki ek phool ek hi guldaste me
+>     khila? :  x  x  x  x  _  x  x        7 wale khil gaye, 12 wala nahi
+>     ginti  :  1  2  3  1  0  1  2        index 2 pe 3 hui, ek guldasta
 >
->     bloomDay[i] <= mid    ->  ginti++
->     warna                 ->  ginti = 0
->     ginti == k            ->  guldasta++,  ginti = 0
->
->     return guldasta;          din 9 pe 1.   6 / 3 = 2 NAHI: 3 aur 5 paas-paas nahi
->                               GINTI (int) kyun, bool nahi: bahar m se milani hai
+>     guldaste 1.   6 / 3 = 2 NAHI: 3 aur 5 paas-paas nahi
 >
 >
-> low  = 0
-> high = 12         sabse bada din kyun: din 12 tak HAR phool khil chuka.
->                   din 13, 14 ruke to ek bhi naya phool nahi milega
-> ans  = -1         phool hi kam hon (m x k se) to koi din nahi chalega, -1 lautega
+> din (mid)   guldaste   2 chahiye
 >
-> jab tak low <= high,  mid = low + (high - low) / 2
+>     6          0       nahi bane       low = 7
+>     9          1       nahi bane       low = 10
+>    11          1       nahi bane       low = 12
+>    12          2       ban gaye        ans = 12, high = 11
 >
->     din (mid)   guldaste   2 chahiye
->     6           0          nahi bane. Din 5, 4 pe to aur kam khile, ZYADA ruko      low = 7
->     9           1          nahi bane, aur ruko                                      low = 10
->     11          1          nahi bane, aur ruko                                      low = 12
->     12          2          ban gaye, likh lo. Kam din me bhi? dekho       ans = 12, high = 11
->
->     low 12 > high 11, ruko
->
->     solve(mid) >= m       ->  ans = mid,  high = mid - 1      >= kyun: zyada bane to bhi chalega
->     warna                 ->  low = mid + 1
->
-> return ans;                   12
+> low 12 > high 11, ruko.   jawab 12
 > ```
+>
+> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
