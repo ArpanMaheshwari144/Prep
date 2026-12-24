@@ -81,31 +81,31 @@
 > [!TIP]
 > $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ LEHAR\ =\ BFS,\ EK\ GALLI\ =\ DFS}}}$
 >
-> **BFS ya DFS? Tasveer pehle** (14-Dec tune dono ulte bol diye the, isliye ye dabba):
+> ```
+> SAWAAL ME YE SHABD                  LAGAO            JAISE
 >
-> $\color{orange}{\textbf{BFS = LEHAR / makdi ka jaala.}}$ Paani me pathar: pehle paas wale, phir unke paas wale. Pehle chhota, phir bada hota jaata, kyunki queue me har baari agla level. Queue me daalo, nikalo.
+> kam se kam step / minute            BFS              Rotting Oranges, Word Ladder
+> kitne tukde / sabse bada tukda      DFS              Islands, Max Area
+> A se B pahunchoge?                  BFS ya DFS       Path Exists
+> saare raaste                        DFS              Subsets, Word Search
+> sabse SASTA (raaste pe weight)      Dijkstra         min heap
+> pehle ye, phir wo                   Kahn             Course Schedule
+> sirf 1 se bhara RECTANGLE           STACK            Maximal Rectangle (06 STACK)
 >
-> $\color{lime}{\textbf{DFS = EK GALLI.}}$ Ek raasta pakdo, jahan tak ja sako jao, deewar aayi to laut ke agli galli. Recursion (ya apne stack se).
->
-> **Batti kab jale (teen bucket):**
-> 1. **"Kam se kam step / minute / kadam"** aur raaste pe weight nahi -> **BFS, aankh meech ke** (level-order). Lehar jis level pe pehli baar pahunchi wahi sabse chhota; DFS pehla mila raasta deta, chhota nahi. (rotting oranges, word ladder)
-> 2. **"Kitne tukde / sabse bada tukda / A se B pahunch sakte?"** -> **dono chalte**, bas poora group ghoomna hai, order se farak nahi. Likhna chhota = **DFS**. Jude hue hisse ki shape kaisi bhi ho (seedhi, ya L / T letter jaisi mudi hui), sab gin leta. (grid: islands, max area of island · graph: path exists, connected components, clone graph, cycle (dosti wala graph))
-> 3. **Saare raaste ghoomne hain** (ant tak jao, laut ke doosra) -> **sirf DFS**. (tree: inorder / preorder / postorder, diameter, max path sum, height · backtrack: subsets, permutations, combinations, combination sum · grid me raasta: word search) Har recursion DFS nahi: binary search / merge sort recursion hain par raaste nahi ghoomte.
->
-> **Ek hi sawaal poochh:** isme sabse kam kadam maange hain? $\color{orange}{\textbf{Haan -> BFS.}}$ $\color{lime}{\textbf{Nahi -> DFS}}$ (aasaan hai).
->
-> **CYCLE:** dosti (dono taraf, A — B) = BFS / DFS, bas jahan se aaye (parent) usko cycle mat gino · teer (ek taraf, Maths -> Physics) = Kahn's (indegree), saare na nikle to cycle (Course Schedule).
+> CYCLE   A - B  (dosti)              BFS ya DFS       jahan se aaye use mat gino
+>         A -> B (teer)               Kahn             saare na nikle = cycle
+> ```
 
-**DFS NAHI LAGTA:**
-1. **SEEDHI DEEWAR wali shape** (rectangle / square, sirf 1 se bhara) -> maximal rectangle = har row histogram (**STACK**, 06_STACK). DFS kone pe mud ke L / T letter jaisi mudi hui shape bhi gin leta:
-   ```
-   1 0 1 0 0
-   1 0 1 1 1        DFS   = 13  (saare jude 1, mude hue kone samet)
-   1 1 1 1 1        jawab = 6   (beech ki 2 row x 3 col, poora bhara rectangle)
-   1 0 0 1 0
-   ```
-2. **WEIGHT wala sabse chhota raasta** -> **Dijkstra** (min-heap).
-3. **ORDER chahiye** (pehle ye, phir wo) / teer wale graph me cycle -> **topo sort** Kahn's (BFS + indegree). (DFS se bhi banta, par folder me Kahn's)
+<details><summary>Rectangle me DFS kyun nahi? (khol)</summary>
+
+```
+1 0 1 0 0
+1 0 1 1 1        DFS   = 13  (saare jude 1, mude hue kone samet)
+1 1 1 1 1        jawab = 6   (beech ki 2 row x 3 col, poora bhara rectangle)
+1 0 0 1 0
+```
+
+</details>
 
 <br>
 
