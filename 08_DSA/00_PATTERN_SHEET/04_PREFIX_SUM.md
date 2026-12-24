@@ -739,7 +739,21 @@ int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {pre
 
 </details>
 
-**Milte-julte (mann ho to):** LC-525 Contiguous Array
+> [!TIP]
+> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ (24-Dec grill) "Sabse lamba tukda jisme jeet aur haar BARABAR" sun ke sliding window bola tha. Ye isi sawaal ka bhai hai.
+>
+> ```
+> nateeja :  J   J   J   H   H   J   H          J = +1,  H = -1
+> sum     :  1   2   3   2   1   2   1
+>            ^                       ^
+>            yahan 1                 phir 1     beech me +1 aur -1 barabar kate, length 7 - 1 = 6
+> ```
+>
+> **Window kyun nahi:** J aaya, 1 jeet 0 haar. Left badhaun ya right? Koi batane wala nahi, +1 aur -1 dono hain.
+>
+> **"Barabar" dikhe** -> ek ko +1, doosre ko -1, phir k = 0 ke saath upar wala code.
+
+**Milte-julte (mann ho to):** LC-525 Contiguous Array (yahi upar wala, 0 aur 1 me)
 
 
 
