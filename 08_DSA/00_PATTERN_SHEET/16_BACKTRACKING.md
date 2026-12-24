@@ -270,20 +270,31 @@ Kyun:   3 number, har ek lo ya chhodo -> 2 x 2 x 2 = 8 subset.
 >
 > solve(nums, ans, index, temp):
 >
-> ans.push_back(temp);               har nayi call ki PEHLI line.   pehli call, temp khaali: [] likha
+> ans.push_back(temp);               har nayi call ki PEHLI line
 >
 > for (int i = index; i < nums.size(); i++)     index se kyun: [2,1] wahi [1,2] hai, peeche nahi dekhna
 >
->     temp.push_back(nums[i]);                  i = 0, 1 daala: [1]
+>     temp.push_back(nums[i]);
 >
->     solve(nums, ans, i + 1, temp);            [1] likha,    i = 1, 2 daala: [1,2]
->                                               [1,2] likha,  i = 2, 3 daala: [1,2,3], ye bhi likha
+>     solve(nums, ans, i + 1, temp);
 >
->     temp.pop_back();                          3 nikla: [1,2]
+>     temp.pop_back();
 > -       2 nikla to i ko bhi peeche le jaana socha   FISLA: har call ka apna i hai, wo hilta nahi
->                                               2 nikla: [1],  i yahan abhi bhi 1
->                                               i++ se 2, ab 3 daala: [1,3]
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> temp khaali                  []       likha
+> i = 0     1 daala            [1]      likha
+> i = 1     2 daala            [1,2]    likha
+> i = 2     3 daala            [1,2,3]  likha
+>           3 nikla            [1,2]
+>           2 nikla            [1]      i yahan abhi bhi 1
+> i++ = 2   3 daala            [1,3]    likha
+> ```
+>
+> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -593,15 +604,23 @@ upar COMBINATIONS ka bhai.
 >
 > for (int i = index; i < candidates.size(); i++)
 >
->     temp.push_back(candidates[i]);                               2 daala: [2]
+>     temp.push_back(candidates[i]);
 >
->     solve2(candidates, target - candidates[i], ans, i, temp);    7 - 2 = 5 bacha
->                                                                  i hi bheja, isliye phir 2: [2,2], 3 bacha
+>     solve2(candidates, target - candidates[i], ans, i, temp);    i hi kyun: wahi number dobara le sakte
 >
->     temp.pop_back();                                             Subsets wala hi
->                                                                  teesra 2: [2,2,2], 1 bacha, aage sab minus, wapas [2,2]
->                                                                  i++ se 3 daala: [2,2,3], 0 bacha, likha
+>     temp.pop_back();
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> 2 daala            [2]           5 bacha
+> phir 2             [2,2]         3 bacha
+> phir 2             [2,2,2]       1 bacha, aage sab minus, 2 wapas nikla
+> i++ se 3           [2,2,3]       0 bacha, likha
+> ```
+>
+> </details>
 
 <details><summary>TASVEER (combination sum e.g.) (dry run ke baad khol)</summary>
 
@@ -767,18 +786,25 @@ upar COMBINATION SUM ka bhai.
 >
 > for (int i = index; i < candidates.size(); i++)
 >
->     if (i != index && candidates[i] == candidates[i - 1]) continue;    index 0 pe pehla 1 ho chuka, ab i = 1: ye bhi 1,
->                                                                        skip, warna [1,7] do baar aata
+>     if (i != index && candidates[i] == candidates[i - 1]) continue;    warna [1,7] do baar aata.   i > 0 nahi, i != index
 >
->     temp.push_back(candidates[i]);                                     index 0, i = 0, 1 daala: [1]
+>     temp.push_back(candidates[i]);
 >
->     solve(candidates, target - candidates[i], ans, i + 1, temp);       8 - 1 = 7 bacha, har index ek hi baar: i + 1
->                                                                        index 1, i = 1: ye bhi 1 hai, par i == index,
->                                                                        skip nahi: [1,1]
->                                                                        i > 0 likha hota to ye kat jaata, [1,1,6] gum
+>     solve(candidates, target - candidates[i], ans, i + 1, temp);       har index ek hi baar: i + 1
 >
 >     temp.pop_back();
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> index 0, i = 0     1 daala       [1]       7 bacha
+> index 1, i = 1     ye bhi 1      [1,1]     i == index, skip NAHI. i > 0 likha hota to [1,1,6] gum
+>
+> index 0, i = 1     ye bhi 1      skip      pehla 1 ho chuka, warna [1,7] do baar
+> ```
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -1048,15 +1074,26 @@ upar SUBSETS ka bhai.
 >     if (used[i]) continue;
 >
 >     temp.push_back(nums[i]);
->     used[i] = true;                      1 daala: [1],  used = [T, F, F]
+>     used[i] = true;
 >
->     solve(nums, temp, used, ans);        phir 0 se: 1 used hai, skip
->                                          2 daala: [1,2],  phir 3 daala: [1,2,3], likha
+>     solve(nums, temp, used, ans);
 >
 >     temp.pop_back();                     lete waqt do cheez ki thi, wapas bhi dono
->     used[i] = false;                     3 nikla, 2 nikla: [1],  used = [T, F, F]
->                                          i++ se 3 daala: [1,3],  2 ab free hai: [1,3,2]
+>     used[i] = false;
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> 1 daala                [1]          used = [T, F, F]
+> 2 daala                [1,2]        0 se dekha: 1 used, skip
+> 3 daala                [1,2,3]      likha
+> 3 nikla, 2 nikla       [1]          used = [T, F, F]
+> i++ se 3 daala         [1,3]
+> 2 ab free hai          [1,3,2]      likha
+> ```
+>
+> </details>
 
 <details><summary>TASVEER (permutations e.g.) (dry run ke baad khol)</summary>
 

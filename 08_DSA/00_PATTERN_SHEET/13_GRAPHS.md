@@ -273,18 +273,16 @@ Kyun:   source aur destination ek hi node hai. Wahin khade ho, pahunch gaye.
 > vis[source] = true;                warna 1 ka padosi 0 phir se queue me
 >
 > while (!q.empty())
->     int node = q.front();  q.pop();               0 nikla
+>     int node = q.front();  q.pop();
 >
->     if (node == destination) return true;         POP pe poochho.   0 == 2 nahi
->                                                  Source hi destination ho to push pe chhoot jaata
+>     if (node == destination) return true;     POP pe poochho: source hi destination ho sakta
 >
 >     for (auto &it : adj[node])
 >         if (!vis[it])
->             vis[it] = true;        PUSH pe hi mark
->             q.push(it);            1 aur 2 dono naye: mark, queue [1, 2]
->                                    pop pe mark karta to 1 bhi 2 ko dobara queue me daal deta
+>             vis[it] = true;        PUSH pe hi mark, warna 1 bhi 2 ko dobara daal deta
+>             q.push(it);
 >
-> return false;                      queue khaali, destination doosre group me tha
+> return false;                      destination doosre group me tha
 > ```
 
 > [!NOTE]
@@ -421,9 +419,8 @@ Kyun:   teeno '1' ke beech paani hai, koi kisi se juda nahi. 3 alag island.
 > numIslands: har cell (i, j) pe
 >
 >     if (grid[i][j] == '1')
->         DFS(grid, i, j, m, n);     (0,0) pe 1: poora island duba, (0,1) aur (1,0) bhi '0'. count 1
->         count++;                   (0,1) ab '0', dobara nahi gina
->                                    (2,2) pe 1: count 2
+>         DFS(grid, i, j, m, n);     poora island duba do, taaki dobara na gina jaaye
+>         count++;
 >
 > return count;
 > ```
@@ -547,17 +544,25 @@ upar ISLANDS ka bhai.
 >     if (!vis[i])
 >         q.push(i);
 >         vis[i] = true;
->         count++;                   0 naya: count 1
+>         count++;                   naya group
 >
->         while (!q.empty())
+>         while (!q.empty())         is group ke saare node mark
 >             int node = q.front();  q.pop();
 >             for (auto &it : adj[node])
->                 if (!vis[it]) { vis[it] = true; q.push(it); }     0 se 1, 1 se 2, teeno mark
->                                                                   i = 1, 2 vis hain, chhodo
->                                                                   i = 3 naya: count 2, isi se 4 bhi mark
+>                 if (!vis[it]) { vis[it] = true; q.push(it); }
 >
 > return count;
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> i = 0      naya      count 1,  0 1 2 mark
+> i = 1, 2   vis hain, chhodo
+> i = 3      naya      count 2,  3 4 mark
+> ```
+>
+> </details>
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -697,11 +702,11 @@ upar CONNECTED COMPONENTS ka bhai.
 >     for (auto &it : graph[node])
 >
 >         if (color[it] == -1)
->             color[it] = 1 - color[node];     0 ka rang 0, to 1 aur 3 ka rang 1
->             q.push(it);                      1 nikla, 2 ka rang 0
+>             color[it] = 1 - color[node];     padosi ko ulta rang
+>             q.push(it);
 >
 >         else if (color[it] == color[node])
->             return false;                    3 nikla, rang 1. Padosi 2 ka rang 0, alag, theek
+>             return false;                    padosi ka rang same, nahi ho sakta
 >
 > return true;
 >
@@ -1462,7 +1467,7 @@ Kyun:   koi taaza santra hai hi nahi. Kuch sadana baaki nahi, 0 minute.
 >
 > har cell pe:
 > -   if (grid[i][j] == 1) q.push({i, j});   FISLA: taaze daal diye the, failate to SADE hain
->     if (grid[i][j] == 2) q.push({i, j});     2 sirf row 0, col 0 pe hai, queue me wahi gaya: (0,0)
+>     if (grid[i][j] == 2) q.push({i, j});     saare SADE ek saath
 >
 > int mins = 0;
 > while (!q.empty())
@@ -1474,19 +1479,31 @@ Kyun:   koi taaza santra hai hi nahi. Kuch sadana baaki nahi, 0 minute.
 >         for (auto &it : dirs)
 >             nR = it[0] + row,  nC = it[1] + col
 >             if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1)
->                 grid[nR][nC] = 2;     PUSH ke saath hi
->                 q.push({nR, nC});     (0,0) nikla: (0,1) aur (1,0) sade
->                                       ab ye dono (1,1) ke padosi, par ek ne 2 kar diya, doosra chhodega
+>                 grid[nR][nC] = 2;     PUSH ke saath hi mark
+>                 q.push({nR, nC});
 >
 >     mins++;                        while (sz--) ke BAHAR.   ek round = ek minute
 >
 > har cell pe:
 >     if (grid[i][j] == 1) return -1;        koi taaza bach gaya
 >
-> return mins == 0 ? mins : mins - 1;        aakhri santre (2,2) wala round kisi ko nahi sadata,
->                                            par mins 5 ho gaya. 5 - 1 = 4
->                                            [[0]] me loop chala hi nahi, mins 0. 0 - 1 = -1 galat, 0 hi lautao
+> return mins == 0 ? mins : mins - 1;        aakhri round kisi ko nahi sadata, isliye - 1
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> round    nikla            naye sade          mins
+>   1      (0,0)            (0,1) (1,0)          1
+>   2      (0,1) (1,0)      (0,2) (1,1)          2
+>   3      (0,2) (1,1)      (2,1)                3
+>   4      (2,1)            (2,2)                4
+>   5      (2,2)            koi nahi             5         5 - 1 = 4
+>
+> [[0]]    loop chala hi nahi, mins 0.   0 - 1 = -1 galat, isliye 0 hi lautao
+> ```
+>
+> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -1978,16 +1995,28 @@ upar COURSE SCHEDULE ka bhai.
 >
 > while (!pq.empty())
 >     int node = pq.top();  pq.pop();        heap me top(), front() nahi
->     ans.push_back(node);                   4 nikla
+>     ans.push_back(node);
 >
->     for (auto &it : adj[node])                 4 ke baad:  0 ko abhi 5 chahiye
->         indegree[it]--;                                    1 ko abhi 3 chahiye
->         if (indegree[it] == 0) pq.push(it);    5 nikla:    0 aur 2 ready, dono pq me
->                                                0 pehle, kyunki chhota. Queue hoti to 2 pehle aa jaata
+>     for (auto &it : adj[node])
+>         indegree[it]--;
+>         if (indegree[it] == 0) pq.push(it);
 >
 > if (ans.size() == n) return ans;
 > return {};                         cycle tha
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> pq me 4 5     4 nikla     0 ko abhi 5 chahiye, 1 ko 3
+> pq me 5       5 nikla     0 aur 2 ready
+> pq me 0 2     0 nikla     chhota pehle. Queue hoti to 2 pehle aa jaata
+> pq me 2       2 nikla     3 ready
+> pq me 3       3 nikla     1 ready
+> pq me 1       1 nikla     ans = 4 5 0 2 3 1
+> ```
+>
+> </details>
 >
 > **Copy pe likh:** n = 4, edges = `[0->1]`. Queue rakhi to order 0 2 3 1 aata.
 >
@@ -2292,15 +2321,14 @@ Kyun:   source 1 hai, to node 1 tak 0. Node 0 tak sirf ek edge, weight 7.
 > pq.push({0, src});                         dist PEHLE, taaki heap sabse sasta nikaale
 >
 > while (!pq.empty())
->     wt, node = pq.top();  pq.pop();        {0, 0} nikla
+>     wt, node = pq.top();  pq.pop();
 >
->     if (wt > dist[node]) continue;         sirf >, barabar wala taaza parcha hai.   0 > 0 nahi, aage
+>     if (wt > dist[node]) continue;         purana mehenga parcha, chhodo.   sirf >, barabar wala taaza hai
 >
 >     for (auto &it : adj[node])             it.first = padosi, it.second = edge ka weight
->         if (wt + it.second < dist[it.first])        0 se:  dist[1] = 4, dist[2] = 1
->             dist[it.first] = wt + it.second;        2 nikla (sabse sasta):  1 tak 1 + 2 = 3 < 4, dist[1] = 3
->             pq.push({wt + it.second, it.first});    ab pq me 1 do baar hai, {3, 1} aur {4, 1}
->                                                     {4, 1} nikla to 4 > 3, upar wala continue use chhod dega
+>         if (wt + it.second < dist[it.first])        sasta raasta mila
+>             dist[it.first] = wt + it.second;
+>             pq.push({wt + it.second, it.first});
 >
 > return dist;
 >
@@ -2530,10 +2558,9 @@ upar DIJKSTRA ka bhai.
 >     if (stops > k) continue;       Dijkstra ki "wt > dist[node]" wali line ki jagah
 >
 >     for (auto &it : adj[node])     v = it.first, adjEdgeDistance = it.second
->         if (distance + adjEdgeDistance < dist[v] && stops <= k)      0 se 1:  100, stops 1
->             dist[v] = distance + adjEdgeDistance;                    1 se 2:  200, stops 2     1 se 3:  700, stops 2
->             q.push({stops + 1, {v, distance + adjEdgeDistance}});    2 nikla: stops 2 > 1, ruk gaya
->                                                                      (400 wala raasta do stop ka tha)
+>         if (distance + adjEdgeDistance < dist[v] && stops <= k)
+>             dist[v] = distance + adjEdgeDistance;
+>             q.push({stops + 1, {v, distance + adjEdgeDistance}});
 >
 > return dist[dst] == 1e9 ? -1 : dist[dst];
 >
@@ -2542,6 +2569,17 @@ upar DIJKSTRA ka bhai.
 >                 it.first = stops,   it.second.first = node,   it.second.second = distance
 > ```
 >
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> nikla            stops     daala
+>   0  (0)           0       1 (100)
+>   1  (100)         1       2 (200),  3 (700)
+>   2  (200)         2       2 > 1, ruk gaya.   0-1-2-3 = 400 sasta tha, par do stop ka
+>   3  (700)         2       ruk gaya           jawab dist[3] = 700
+> ```
+>
+> </details>
 >
 > Copy pe likh (Cheapest Flights, LC-787): 0 -> 1 (100), 1 -> 2 (100), 0 -> 2 (500), k = 1, sahi 200.
 >

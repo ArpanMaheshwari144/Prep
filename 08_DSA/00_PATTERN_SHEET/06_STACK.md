@@ -1674,14 +1674,25 @@ upar DAILY TEMPERATURES ka bhai.
 > int span = 1;                      aaj ka din khud bhi gino
 >
 > while (!st.empty() && st.top().first <= price)         <= kyun: barabar wala din bhi ginna hai
->     span += st.top().second;       70 ke saath likha 2 = wo apne peeche wale 60 ko nigal chuka
->     st.pop();                      70 aaya: 60 nikla, span 1 + 1 = 2, stack me {80,1} {70,2}
->                                    60 aaya: kuch nahi nikla, {60,1}
->                                    75 aaya: 60 nikla, 1 + 1 = 2.  70 nikla, 2 + 2 = 4.  80 bada, ruko
+>     span += st.top().second;       wo apne peeche walon ko pehle hi nigal chuka
+>     st.pop();
 >
 > st.push({price, span});
 > return span;
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> aaya     nikla             span                stack
+>  80      koi nahi          1                   {80,1}
+>  60      koi nahi          1                   {80,1} {60,1}
+>  70      60                1 + 1 = 2           {80,1} {70,2}
+>  60      koi nahi          1                   {80,1} {70,2} {60,1}
+>  75      60, phir 70       1 + 1 + 2 = 4       {80,1} {75,4}
+> ```
+>
+> </details>
 
 <details><summary>Dabba ki tasveer (dry run ke baad khol)</summary>
 
@@ -2248,22 +2259,33 @@ Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
 >
 > input = push yahan,   output = pop / peek yahan se
 >
-> push(x):   input.push(x);          input me 5 6 7, upar 7
+> push(x):   input.push(x);
 >
 > pop():
->     if (output.empty())            output me maal ho to mat palto, warna 8, 6 aur 7 ke upar baith jaata
+>     if (output.empty())            output me maal ho to mat palto, order bigad jaata
 >         while (!input.empty())
 >             output.push(input.top());
->             input.pop();           output me 7 6 5, upar 5
+>             input.pop();
 >
 >     int x = output.top();          pehle bachao, phir pop, warna agla lautega
->     output.pop();                  5 nikla, output me 7 6
->     return x;                      push 8 hua, wo input me
->                                    doosra pop: output khaali nahi, palto mat, seedha 6 nikla
+>     output.pop();
+>     return x;
 >
 > peek():    pop() hi, bas output.top() lautao, nikaalo mat
 > empty():   input aur output dono khaali
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+>                  input        output       (right wala = top)
+> push 5 6 7       5 6 7
+> pop                           7 6 5        palta, 5 nikla, bacha 7 6
+> push 8           8            7 6
+> pop              8            7            output khaali nahi, palto mat, 6 nikla
+> ```
+>
+> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**
@@ -2533,10 +2555,9 @@ Kyun:   akele ghante:  4 -> 96,  2 -> 49,  0 -> 25
 >
 > vector<pair<int, int>> cars;
 > for (int i = 0; i < n; i++)
->     cars.push_back({position[i], speed[i]});                  (10,2) (8,4) (0,1) (5,1) (3,3)
+>     cars.push_back({position[i], speed[i]});
 >
-> sort(begin(cars), end(cars), greater<pair<int, int>>());      (10,2) (8,4) (5,1) (3,3) (0,1)
->                                                               target ke paas wali pehle
+> sort(begin(cars), end(cars), greater<pair<int, int>>());      target ke paas wali pehle
 >
 > stack<double> st;                  int me 1.5 ka 1 ban jaata
 >
@@ -2545,20 +2566,25 @@ Kyun:   akele ghante:  4 -> 96,  2 -> 49,  0 -> 25
 >     int speed = it.second;
 >
 >     double timeTaken = (double)(target - pos) / speed;        waqt = kitna door / speed
->                                                               (10,2):  (12 - 10) / 2 = 1
->                                                               (8,4):   (12 - 8)  / 4 = 1
->                                                               (5,1):   (12 - 5)  / 1 = 7
->                                                               (3,3):   (12 - 3)  / 3 = 3
->                                                               (0,1):   (12 - 0)  / 1 = 12
 >
->     if (st.empty() || timeTaken > st.top())                   1    stack khaali, naya fleet
->         st.push(timeTaken);                                   1    1 > 1 nahi, aage wali ke saath pahunchi, usi fleet me
->                                                               7    7 > 1, use pakad nahi paayi, naya fleet
->                                                               3    3 > 7 nahi. Tez hai, par 7 wali ke peeche atak gayi
->                                                               12   12 > 7, naya fleet
+>     if (st.empty() || timeTaken > st.top())                   aage wali ko pakad nahi paayi, naya fleet
+>         st.push(timeTaken);
 >
-> return st.size();                  stack me 1 7 12, yaani 3 fleet
+> return st.size();
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> gaadi       waqt      aage wala fleet
+> (10,2)        1       koi nahi            naya fleet
+> (8,4)         1       1 > 1 nahi          usi ke saath pahunchi
+> (5,1)         7       7 > 1               naya fleet
+> (3,3)         3       3 > 7 nahi          tez hai, par peeche atak gayi
+> (0,1)        12       12 > 7              naya fleet          kul 3
+> ```
+>
+> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**

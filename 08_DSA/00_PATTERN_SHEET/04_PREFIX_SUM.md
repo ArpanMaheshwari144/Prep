@@ -719,17 +719,25 @@ upar SUBARRAY SUM = K ka bhai.
 > for (int i = 0; i < nums.size(); i++)
 >     sum += nums[i];
 >
->     if (mp.count(sum - k))                   index 3 pe khade ho:    sum = 3,   sum - k = 3 - 3 = 0
->         ans = max(ans, i - mp[sum - k]);     0 kahan bana tha?       mp[0] = -1, yaani shuru se pehle
->                                              length = i - mp[0]  =  index 3 - (-1)  =  4
->                                              + 1 nahi lagana: mp wala index tukde me nahi hai
+>     if (mp.count(sum - k))
+>         ans = max(ans, i - mp[sum - k]);     + 1 nahi: mp wala index tukde me nahi hai
 >
->     if (!mp.count(sum))                      sirf PEHLI baar likho
->         mp[sum] = i;                         index 1 pe sum phir 0 bana.
->                                              Likh dete to mp[0] = 1, length 3 - 1 = 2 reh jaati
+>     if (!mp.count(sum))                      sirf PEHLI baar likho, tabhi sabse lamba
+>         mp[sum] = i;
 >
 > return ans;
 > ```
+>
+> <details><summary>Dry run (khol)</summary>
+>
+> ```
+> index 1     sum phir 0 bana       mp[0] pehle se -1 hai, mat likho
+>                                   likh dete to mp[0] = 1, length 3 - 1 = 2 reh jaati
+>
+> index 3     sum 3,  3 - 3 = 0     mp[0] = -1      length 3 - (-1) = 4
+> ```
+>
+> </details>
 >
 > **-1 hi kyun, 0 kyun nahi:** ungli se gin, index 0, 1, 2, 3 = chaar number. `mp[0] = 0` rakhte to 3 - 0 = 3, ek number kam. -1 se 3 - (-1) = 4, sahi.
 

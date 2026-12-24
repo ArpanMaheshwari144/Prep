@@ -507,10 +507,9 @@ Kyun:   sab pehle se apni kursi pe.
 >
 > while (i < arr.size())             for nahi: swap ke baad i pe NAYA banda aaya, use dekhe bina aage nahi badhna
 >     if (i + 1 != arr[i])           kursi pe galat banda
->         int index = arr[i] - 1;    i = 0:  5 gaya index 4 pe    4 3 1 2 5
->         swap(arr[i], arr[index]);  i = 0:  4 gaya index 3 pe    2 3 1 4 5
->         swaps++;                   i = 0:  2 gaya index 1 pe    3 2 1 4 5
->                                    i = 0:  3 gaya index 2 pe    1 2 3 4 5
+>         int index = arr[i] - 1;    uski asli kursi
+>         swap(arr[i], arr[index]);
+>         swaps++;
 >     else
 >         i++;                       sirf jab sahi banda baith jaaye
 >
