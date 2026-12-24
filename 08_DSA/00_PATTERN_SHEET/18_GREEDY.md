@@ -178,6 +178,32 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE** (i = bachcha, j = cookie)
+>
+> ```
+> g (bhookh) :  1   2   3
+> s (cookie) :  1   1                          jawab 1
+>
+> if (s.size() == 0)
+>     return 0;
+>
+> sort(begin(g), end(g));                      dono SORT, tabhi ek pass me ho jaata
+> sort(begin(s), end(s));
+>
+> while (i < n && j < m)
+>
+>     if (s[j] >= g[i])                        1 >= 1, khush.   barabar bhi chalta
+>         i++;
+>         j++;
+>         count++;
+>     else
+>         j++;                                 1 >= 2 nahi: cookie chhoti, badi dhoondho. bachcha wahin
+>
+> return count;
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH**
 >
 > ```
@@ -207,6 +233,8 @@ cookie 1 -> bhookh 1 khush · doosri cookie 1 < 2 aur 1 < 3 -> kisi kaam ki nahi
 > - **dono sort**, phir do pointer ek pass (Arpan, 17-Aug: "dono ko sort and then linear pass").
 > - **`s[j] >= g[i]`** -> khush, dono aage, count++.
 > - warna **sirf `j++`**: cookie chhoti, bachcha badi cookie ka wait kare.
+>
+> </details>
 >
 > </details>
 

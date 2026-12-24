@@ -2033,6 +2033,35 @@ aaya :   (       [        )
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> s :  (   [   )   ]                           jawab false
+>
+> stack<int> st;
+>
+> for (auto &it : s)
+>
+>     if (it == '(' || it == '[' || it == '{')
+>         st.push(it);                         (  phir  [  andar
+>
+>     else
+>         if (st.empty())                      ")" akela aaya, top hai hi nahi
+>             return false;
+>
+>         char ch = st.top();
+>         st.pop();
+>
+>         if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
+>             continue;
+>         else
+>             return false;                    ) aaya, top pe [ tha, jodi nahi
+>
+> return st.empty();                           true nahi: "(" me khula bacha reh jaata
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH**
 >
 > ```
@@ -2063,6 +2092,8 @@ aaya :   (       [        )
 > - **stack:** jo sabse baad me khula, wahi sabse pehle band.
 > - **band aaya aur stack khaali:** seedha `false`, `st.top()` mat chhoo.
 > - **end me `return st.empty()`:** `"("` me khula bacha = false.
+>
+> </details>
 >
 > </details>
 
@@ -2173,6 +2204,30 @@ upar VALID PARENTHESES ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE** (bracket ek hi tarah ka, isliye stack nahi, do ginti)
+>
+> ```
+> s :  (   )   )   )   (   (                   jawab 4
+>
+> int open_needed = 0;                         akele ) jinhe pehle ( chahiye tha
+> int close_needed = 0;                        khule ( jinka ) aana baaki
+>
+> for (auto &it : s)
+>
+>     if (it == '(')
+>         close_needed++;
+>
+>     else
+>         if (close_needed > 0)
+>             close_needed--;                  index 1 ka ) : jodi ban gayi, kuch nahi gina
+>         else
+>             open_needed++;                   index 2, 3 ke ) akele:  open_needed = 2
+>
+> return open_needed + close_needed;           2 + 2,  ant ke do ( khule reh gaye
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH**
 >
 > ```
@@ -2204,6 +2259,8 @@ upar VALID PARENTHESES ka bhai.
 > - **`)` aaya:** khula hai to `close_needed--`, nahi to `open_needed++`.
 > - **jawab:** `open_needed + close_needed`.
 > - **Arpan (13-Jul):** "stack to lenge na isme? ... tune stack me dala isliye main stack se kar raha, warna counter wala bahut easy hai."
+>
+> </details>
 >
 > </details>
 
@@ -2328,6 +2385,24 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE** (har value ke saath us waqt ka MIN)
+>
+> ```
+> push(5)  push(3)  push(7)
+>
+> stack<pair<int, int>> st;                    {val, yahan tak ka min}
+>
+> push(val):
+>     int minVal = st.empty() ? val : min(st.top().second, val);
+>     st.push({val, minVal});                  {5, 5}   {3, 3}   {7, 3}
+>
+> pop():       st.pop();                       {7, 3} gaya,  phir {3, 3} gaya:  min apne aap wapas 5
+> top():       return st.top().first;
+> getMin():    return st.top().second;
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH** (ye kaam chala)
 >
 > ```
@@ -2364,6 +2439,8 @@ getMin -> -3 · top -> 0 · getMin -> -2
 > - **push:** `int minVal = st.empty() ? val : min(st.top().second, val);`
 > - **getMin:** `st.top().second`, koi loop nahi.
 > - **Arpan (8-Apr, isi 5, 3, 7 pe copy pe):** "5, 3 ab 7 aaya to 3 chahiye usko rahe, 7 koi nahi."
+>
+> </details>
 >
 > </details>
 

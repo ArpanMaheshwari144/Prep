@@ -1980,6 +1980,36 @@ upar MAX SUM OF K se milta-julta (k ki window), par iski apni trick.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE** (k ki window ka SET)
+>
+> ```diff
+> index :  0   1   2   3
+> nums  :  1   2   3   1,   k = 3              jawab true
+>
+> -k wali jaanch likhi hi nahi thi             FISLA: [4, 4], k = 0 pe true aaya, sahi false
+> if (k <= 0)
+>     return false;
+>
+> int i = 0,  j = 0;
+> unordered_set<int> st;
+>
+> while (j < nums.size())
+>
+>     if (st.count(nums[j]) > 0)               PEHLE jaancho.   j = 3 pe 1 pehle se set me
+>         return true;
+>
+>     if (j - i + 1 > k)                       window k se badi, purana nikaalo
+>         st.erase(nums[i]);
+>         i++;
+>
+>     st.insert(nums[j]);                      PHIR daalo, warna khud se hi mil jaata
+>     j++;
+>
+> return false;
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH** (k = 3)
 >
 > ```
@@ -2010,6 +2040,8 @@ upar MAX SUM OF K se milta-julta (k ki window), par iski apni trick.
 > - **set:** `st.count(nums[j])`, j = 3 pe 1 mila -> true.
 > - **check PEHLE, daalo BAAD:** warna number khud se hi mil jaata.
 > - **`if (j - i + 1 > k)`** pe left nikaalo (size fix -> if). **k = 0** pe seedha false.
+>
+> </details>
 >
 > </details>
 

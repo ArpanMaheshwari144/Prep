@@ -186,7 +186,9 @@ PriorityQueue<Map.Entry<String,Integer>> pq = new PriorityQueue<>(cmp);
 #### ── AKELA SAWAAL (koi parivaar nahi): LAST STONE WEIGHT, max-heap se do nikaalo, farak wapas ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: MAX-heap. Do sabse bhaari nikaalo, takrao, farak bacha to wapas daalo.** Yaad aa gaya to badhiya; nahi to neeche apna code dekh le, code hi template hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: MAX-heap. Do sabse bhaari nikaalo, takrao, farak bacha to wapas daalo.** Yaad aa gaya to badhiya.
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ LAST STONE WEIGHT (LC-1046, Easy)
 
@@ -247,6 +249,31 @@ ans = 2 (ek hi bacha)
 ```
 
 </details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (har baari do sabse BHAARI chahiye, isliye MAX heap)
+>
+> ```
+> stones :  3   7   2                          jawab 2
+>
+> priority_queue<int> pq;
+> sab patthar pq me daal do
+>
+> while (pq.size() > 1)                        takraane ko do chahiye
+>
+>     int x = pq.top();  pq.pop();
+>     int y = pq.top();  pq.pop();             7 aur 3,   phir 4 aur 2
+>
+>     int diff = abs(y - x);
+>     if (diff > 0)
+>         pq.push(diff);                       4 wapas,   phir 2 wapas.   barabar the to dono khatam
+>
+> return pq.empty() ? 0 : pq.top();            khaali jaanch pehle, warna top() crash
+> ```
 
 <details><summary><b>CODE</b> (poora)</summary>
 

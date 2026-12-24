@@ -212,6 +212,32 @@ Kyun:   ek hi number hai, wahi 5, index 0 pe.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> index :   0   1   2   3   4   5
+> nums  :  -1   0   3   5   9   12,   target = 5       jawab 3
+>
+> int low = 0,  high = nums.size() - 1;
+>
+> while (low <= high)                          low = high wala aakhri number bhi dekhna hai
+>
+>     int mid = low + (high - low) / 2;
+>
+>     if (nums[mid] == target)
+>         return mid;                          mid 3 (5) mil gaya
+>
+>     else if (nums[mid] < target)
+>         low = mid + 1;                       mid 2 (3) chhota:  low = 3
+>
+>     else
+>         high = mid - 1;                      mid 4 (9) bada:    high = 3
+>
+> return -1;                                   poora dekh liya, nahi mila
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH** (target = 5)
 >
 > ```
@@ -244,6 +270,8 @@ Kyun:   ek hi number hai, wahi 5, index 0 pe.
 > - **`while (low <= high)`:** low = high wala aakhri index bhi dekho. `<` se `[5]` pe loop chalta hi nahi -> -1 (sahi 0).
 > - **`mid = low + (high - low) / 2`:** `(low + high) / 2` bade low + high pe overflow.
 > - **`low = mid + 1` / `high = mid - 1`:** mid khud target nahi (pehle hi check ho gaya), to usko bhi phenko. Loop ke bahar = nahi mila -> -1.
+>
+> </details>
 >
 > </details>
 
@@ -337,6 +365,20 @@ upar BASIC BS ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE** = upar wala BINARY SEARCH hi copy kar, bas aakhri line badli
+>
+> ```
+> index :  0   1   2   3
+> nums  :  1   3   5   6,   target = 2         jawab 1
+>
+>                                              mid 1 (3) bada:    high = 0
+>                                              mid 0 (1) chhota:  low = 1,  ab low > high, loop khatam
+>
+> return low;                                  low wahin khada jahan 2 baithega.   high 0 pe hai, wo nahi
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH** (target = 2)
 >
 > ```
@@ -367,6 +409,8 @@ upar BASIC BS ka bhai.
 >
 > - **loop wahi basic BS:** farak sirf loop ke baad.
 > - **`return low`:** na mila to low = pehla `nums >= target` = daalne ki jagah (7 pe 4, 0 pe 0 bhi).
+>
+> </details>
 >
 > </details>
 
@@ -683,6 +727,25 @@ upar FIRST & LAST ka bhai.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> index :  0   1   2   3   4
+> v     :  2   4   4   7   9,   n = 5,   x = 4
+>
+> int lb = lower_bound(v.begin(), v.end(), x) - v.begin();       pehla >= 4:   1
+> int ub = upper_bound(v.begin(), v.end(), x) - v.begin();       pehla >  4:   3
+>
+> x se CHHOTE                lb              1     (2)
+> x se CHHOTE YA BARABAR     ub              3     (2, 4, 4)
+> x se BADE                  n - ub          2     (7, 9)
+> x se BADE YA BARABAR       n - lb          4     (4, 4, 7, 9)
+>
+> koi na mile to jawab n, kabhi -1 nahi:   lower_bound(10) = 5
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH** (x = 4)
 >
 > ```
@@ -745,6 +808,8 @@ upar FIRST & LAST ka bhai.
 > - list 1: lb(7)=3 · lb(1)=0 · lb(10)=5 (kabhi -1 nahi, bada koi nahi to n) · ub(7)=4 · ub(3)=1 · ub(9)=5 · 5 - ub(4)=5-3=2 = 4 se BADE
 > - list 2: chhote 3 = lb(3)=1 · bade 3 = 6 - ub(3)=6-4=2 · chhote ya barabar 5 = ub(5)=4 (seedha, ghataana nahi) · bade 0 = 6 - ub(0)=6-0=6
 > - list 3: bade 5 = 7 - ub(5)=7-5=2 · chhote 5 = lb(5)=2 · bade ya barabar 10 = 7 - lb(10)=7-6=1 (upper_bound se bhi 1 aaya, par sirf isliye ki 10 list me hai hi nahi)
+>
+> </details>
 >
 > </details>
 
@@ -2673,6 +2738,29 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE** (target nahi, mid ko apne RIGHT padosi se milao)
+>
+> ```
+> index :  0   1   2   3
+> nums  :  1   2   3   1                       jawab index 2
+>
+> int low = 0,  high = nums.size() - 1;
+>
+> while (low < high)                           high = mid ke saath <=  hota to kabhi rukta nahi
+>
+>     int mid = low + (high - low) / 2;
+>
+>     if (nums[mid] < nums[mid + 1])
+>         low = mid + 1;                       mid 1 (2), right 3:  chadhaai, choti right me
+>
+>     else if (nums[mid] > nums[mid + 1])
+>         high = mid;                          mid 2 (3), right 1:  dhalaan, mid khud choti ho sakta
+>
+> return low;                                  low = high = 2
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH**
 >
 > ```
@@ -2703,6 +2791,8 @@ sabse bada nahi maanga, koi bhi ek peak ka index chalega (1 ya 5)
 > - **`while (low < high)`:** mid + 1 hamesha array ke andar; low = high pe ruko, `return low`.
 > - **sort mat karo:** sorted nahi, phir bhi O(log n) = BS. Sort kiya to index badal jaate.
 > - **(Arpan, 18-Jul)** "answer hamesha `return low` se, kyunki low apne aap wahan pahunch jaata."
+>
+> </details>
 >
 > </details>
 
@@ -3124,6 +3214,27 @@ upar BASIC BS ka bhai, bas array 2D me.
 > [!WARNING]
 > **Arpan bhai, sab bhool ja.**
 >
+> **▸ COPY + TEMPLATE** = BINARY SEARCH hi copy kar, poori matrix ko EK lambi line maan
+>
+> ```
+>         c0   c1   c2   c3
+> r0       1    3    5    7
+> r1      10   11   16   20                    target = 3       jawab true
+> r2      23   30   34   60
+>
+> int row = matrix.size(),  col = matrix[0].size();
+> int low = 0,  high = row * col - 1;          0 se 11
+>
+> nums[mid]     ki jagah     matrix[mid / col][mid % col]
+>
+>                                              mid 5:  5 / 4 = 1,  5 % 4 = 1   ->  r1 c1 = 11, bada
+>                                              dono jagah COL, row nahi
+>
+> mila to return true,  ant me return false
+> ```
+>
+> <details><summary>Copy pe poora chalana ho to khol</summary>
+>
 > **▸ COPY PE LIKH** (3 row, 4 column, target = 3)
 >
 > ```
@@ -3160,6 +3271,8 @@ upar BASIC BS ka bhai, bas array 2D me.
 > - aage ke round: index 2 = 5 > 3 -> range 0 se 1 · index 0 = 1 < 3 -> range 1 se 1 · index 1 = 3, mil gaya: true.
 >
 > **(Arpan, 12-Jul)** "`[mid / col][mid % col]` isme bas yahi trick hai; mid ko theek se copy pe karoge to apne aap saaf ho jaayega."
+>
+> </details>
 >
 > </details>
 

@@ -43,7 +43,7 @@
 >
 > i pe khade ho, KHUD ko chhod ke left wala aur right wala. PEHLE use karo, PHIR apna jodo.
 >
-> **Pehle sawaal padh.** Pivot me code hi template hai, Product ka template sawaal ke neeche.
+> **Pehle sawaal padh.** Template aur "ye template aur kahan" sawaal ke neeche hain.
 
 ### ▸ FIND PIVOT INDEX (LC-724)
 
@@ -82,6 +82,32 @@ Kyun:   index 0 (2): left me kuch nahi = 0, right 1 + (-1) = 0. Barabar, isliye 
 > **Pehle milao, phir jodo:** `leftSum += nums[i]` check ke BAAD, warna pivot khud left me gin jaata.
 >
 > **right = total - left - nums[i]:** [1,7,3,6,5,6] pe i = 3: 28 - 11 - 6 = 11. Pivot dono taraf nahi ginta.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> index :  0   1   2   3   4   5
+> nums  :  1   7   3   6   5   6               jawab index 3
+>
+> int totalSum = sabka jod;                    28
+> int leftSum = 0;
+>
+> for (int i = 0; i < nums.size(); i++)
+>
+>     int rightSum = totalSum - leftSum - nums[i];       i 3:  28 - 11 - 6 = 11
+>
+>     if (leftSum == rightSum)
+>         return i;                            11 = 11
+>
+>     leftSum += nums[i];                      BAAD me, warna pivot khud left me gin jaata
+>
+> return -1;
+> ```
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -234,7 +260,9 @@ vector<int> productExceptSelf(vector<int> &nums) {
 #### ── AKELA SAWAAL (koi parivaar nahi, har ek ki apni alag trick) ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai: seedha running sum. Code hi template hai.**
+> **Arpan bhai, ye AKELA hai: seedha running sum.**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ FIND THE HIGHEST ALTITUDE (LC-1732)
 
@@ -269,6 +297,27 @@ Kyun:   altitude :  0  1  3. Sabse unchi 3.
 
 > [!CAUTION]
 > **`maxi = 0` kyun, `INT_MIN` nahi:** shuru ki altitude 0 bhi ginti me hai. `[-4, -3, -2, -1, 4, 3, 2]`: loop me sabse unchi -1, par shuru wali 0 usse unchi.
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> gain     :      -5   1   5   0   -7          jawab 1
+> altitude :  0   -5  -4   1   1   -6
+>
+> int sum = 0;
+> int maxi = 0;                                shuru ki altitude 0 bhi ginti me, INT_MIN nahi
+>
+> for (int i = 0; i < gain.size(); i++)
+>     sum += gain[i];                          i 2:  -4 + 5 = 1
+>     maxi = max(maxi, sum);                   1
+>
+> return maxi;
+> ```
 
 <details><summary><b>CODE</b> (poora)</summary>
 

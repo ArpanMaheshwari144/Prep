@@ -299,7 +299,9 @@ bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WOR
 #### ── AKELA SAWAAL (koi parivaar nahi): TWO SUM, partner pehle dekha? check pehle, daalo baad ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: map me (target - number) pehle dhoondho, mila to dono index; phir apna number daalo.** Code hi template hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: map me (target - number) pehle dhoondho, mila to dono index; phir apna number daalo.**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ TWO SUM (LC-1)
 
@@ -333,6 +335,29 @@ Output: [0,1]
 Kyun:   do alag index pe 3: 3 + 3 = 6. alag index hain, to chalega.
 ```
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (map me value -> index)
+>
+> ```
+> index :  0   1   2    3
+> nums  :  2   7   11   15,   target = 9       jawab 0 1
+>
+> unordered_map<int, int> mp;
+>
+> for (int i = 0; i < nums.size(); i++)
+>
+>     if (mp.find(target - nums[i]) != mp.end())       i 1:  9 - 7 = 2, map me hai
+>         return {mp[target - nums[i]], i};            {0, 1}
+>
+>     mp[nums[i]] = i;                         BAAD me daalo, warna 3 khud se hi jodi bana leta (target 6)
+>
+> return {-1, -1};
+> ```
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -361,7 +386,9 @@ vector<int> twoSum(vector<int> &nums, int target) {
 #### ── AKELA SAWAAL (koi parivaar nahi): VALID ANAGRAM, ek map me ++ aur -- ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: s pe ++, t pe --, sab 0 bache to anagram.** Code hi template hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: s pe ++, t pe --, sab 0 bache to anagram.**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ VALID ANAGRAM (LC-242)
 
@@ -399,6 +426,31 @@ Kyun:   length hi alag (1 aur 2). t me 'b' extra hai.
 >
 > **Tera nikala chhota raasta:** length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> s = "rat",  t = "car"                        jawab false
+>
+> if (s.size() != t.size())
+>     return false;
+>
+> unordered_map<char, int> mp;
+>
+> for (auto &it : s)   mp[it]++;               r 1   a 1   t 1
+> for (auto &it : t)   mp[it]--;               r 0   a 0   t 1   c -1
+>
+> for (auto &it : mp)
+>     if (it.second != 0)                      t pe 1 bacha, c pe -1
+>         return false;
+>
+> return true;
+> ```
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -435,7 +487,9 @@ bool isAnagram(string s, string t) {        // har char ka count barabar? (count
 #### ── AKELA SAWAAL (koi parivaar nahi): GROUP ANAGRAMS, sorted string = chaabi ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har shabd ko sort karo, wahi map ki chaabi.** Code hi template hai.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har shabd ko sort karo, wahi map ki chaabi.**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ GROUP ANAGRAMS (LC-49)
 
@@ -481,6 +535,30 @@ upar VALID ANAGRAM se milta-julta, par iski apni trick.
 
 > [!IMPORTANT]
 > **Brute se KEY ka CACHE:** brute = har jodi "anagram hai?" O(n² · k) -> har word ki KEY bana ke map me CACHE -> O(n · k log k)
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (sorted shabd = map ki chaabi)
+>
+> ```
+> strs = "ab"  "ba"  "b"                       jawab [ab, ba]  [b]
+>
+> unordered_map<string, vector<string>> mp;
+>
+> for (auto &it : strs)
+>     string key = it;                         copy lo, asli shabd sort nahi karna
+>     sort(begin(key), end(key));              "ba" -> "ab"
+>     mp[key].push_back(it);                   "ab" -> [ab, ba]      "b" -> [b]
+>
+> vector<vector<string>> ans;
+> for (auto &it : mp)
+>     ans.push_back(it.second);
+>
+> return ans;
+> ```
 
 <details><summary><b>CODE</b> (poora)</summary>
 
@@ -799,7 +877,9 @@ int longestConsecutive(vector<int> &nums) {
 #### ── AKELA SAWAAL (koi parivaar nahi): MAJORITY, candidate aur count ki kaat ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: same mila to count++, alag mila to count--, 0 hua to naya candidate.** Code hi template hai.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: same mila to count++, alag mila to count--, 0 hua to naya candidate.**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ MAJORITY ELEMENT (LC-169, >n/2)
 
@@ -840,6 +920,33 @@ Kyun:   ek hi number, 1 baar > 1/2 = 0.
 > [!IMPORTANT]
 > **Map wala seedha tareeka:** mp[x]++, count > n/2 wala return -> O(n) time, O(n) space (seedha)
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (do alag number ek doosre ko kaat dete, majority bach jaata)
+>
+> ```
+> nums :  3   2   3                            jawab 3
+>
+> int count = 1;
+> int candidate = nums[0];                     3, ginti 1
+>
+> for (int i = 1; i < nums.size(); i++)
+>
+>     if (candidate == nums[i])
+>         count++;
+>
+>     else if (candidate != nums[i])
+>         count--;                             i 1 (2):  0
+>         if (count == 0)
+>             candidate = nums[i];             ab 2
+>             count = 1;                       0 nahi, wo khud ek baar aa chuka.   i 2 (3): 0, phir 3
+>
+> return candidate;
+> ```
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -876,7 +983,9 @@ int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
 #### ── AKELA SAWAAL (koi parivaar nahi): DISAPPEARED, value ke ghar pe minus ka nishaan ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har value ke index (value - 1) pe minus laga do, jo index plus bacha wahi gayab number.** Code hi template hai.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: har value ke index (value - 1) pe minus laga do, jo index plus bacha wahi gayab number.**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ FIND ALL NUMBERS DISAPPEARED IN AN ARRAY (LC-448)
 
@@ -938,6 +1047,29 @@ doosra loop: jo index abhi bhi +ve, uska number kabhi aaya hi nahi
 
 </details>
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (har value ka ghar = index value - 1, ghar pe MINUS laga do)
+>
+> ```
+> index :  0   1
+> nums  :  1   1                               jawab 2
+>
+> for (int i = 0; i < nums.size(); i++)
+>     int index = abs(nums[i]) - 1;            abs kyun: number pehle hi minus ho chuka ho sakta
+>     if (nums[index] > 0)                     i 0:  ghar 0 plus tha, ab -1
+>         nums[index] = -nums[index];          i 1:  ghar 0 pehle se minus, chhod, warna wapas plus
+>
+> for (int i = 0; i < nums.size(); i++)
+>     if (nums[i] > 0)
+>         ans.push_back(i + 1);                index 1 ab bhi plus:  2 kabhi aaya hi nahi
+>
+> return ans;
+> ```
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -975,7 +1107,9 @@ vector<int> findDisappearedNumbers(vector<int> &nums) {
 #### ── AKELA SAWAAL (koi parivaar nahi): ENCODE / DECODE, har string ke aage "length#" ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage length likh do, phir decode me seedha utne character utha lo.** Code hi template hai, bas `i` ka koodna is board pe dekh le.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: aage length likh do, phir decode me seedha utne character utha lo.**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai, aur `i` ka koodna board pe.
 >
 > <details><summary><b>BOARD PE DRY RUN: decode "5#Hello5#World"</b> (i kahan se kahan koodta)</summary>
 >
@@ -1061,6 +1195,37 @@ Output: []
 Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
 ```
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> "Hello"  "World"     ->     "5#Hello5#World"     ->     "Hello"  "World"
+>
+> encode:
+>     for (auto &it : strs)
+>         encoded += to_string(it.size());     5
+>         encoded += '#';                      length khatam ka nishaan
+>         encoded += it;                       Hello
+>
+> decode:
+>     int i = 0;
+>     while (i < s.size())
+>
+>         int len = 0;
+>         while (s[i] != '#')
+>             len = len * 10 + (s[i] - '0');   "12" ho to 1, phir 1 * 10 + 2 = 12
+>             i++;
+>
+>         i++;                                 # ko paar karo
+>
+>         ans.push_back(s.substr(i, len));     seedha 5 character, andar # ho to bhi farak nahi
+>         i += len;                            agli length pe koodo
+> ```
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1106,7 +1271,9 @@ vector<string> decode(string s) {
 #### ── AKELA SAWAAL (koi parivaar nahi): SERVER ERROR STREAK, har server ki apni lagaataar ginti ──
 
 > [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: key = server, error pe ginti++, 3 hui to alert aur 0; success pe seedha 0 (lagaataar toota).** Code hi template hai.
+> **Arpan bhai, ye AKELA hai, iski apni trick: key = server, error pe ginti++, 3 hui to alert aur 0; success pe seedha 0 (lagaataar toota).**
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ SERVER ERROR STREAK  (03/11)
 
@@ -1159,6 +1326,37 @@ kul alert = 1
 > [!IMPORTANT]
 > **Pench, KISKA lagaataar:** beech me DOOSRE server ki lines aati -> ek window nahi, "KISKA lagaataar" = key = server   (00_SHURUAAT/01_SHURU me NAAM-SE-CONFUSE E)
 
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE** (key = server, har ek ki apni lagaataar ginti)
+>
+> ```
+> s1 500 error,   s2 200 success,   s1 500 error,   s3 500 error,   s1 500 error       jawab 1
+>
+> unordered_map<string, int> mp;
+> int count = 0;
+>
+> for (auto &s : logs)
+>
+>     stringstream ss(s);
+>     string server, code, msg;
+>     ss >> server >> code >> msg;             space se teen tukde
+>
+>     if (msg == "error")
+>         mp[server]++;                        s1:  1, 2, 3
+>         if (mp[server] >= 3)
+>             count++;                         alert
+>             mp[server] = 0;                  dobara 0 se
+>
+>     else if (msg == "success")
+>         mp[server] = 0;                      -- nahi, lagaataar toot gaya
+>
+> return count;
+> ```
+
 <details><summary><b>CODE</b> (poora)</summary>
 
 ```cpp
@@ -1198,7 +1396,9 @@ int countAlerts(vector<string> &logs) {
 #### ── AKELA SAWAAL (koi parivaar nahi): CSV MARKS TOTAL, comma pe todo, naam ka jod ──
 
 > [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: `getline` se comma pe todo, `stoi` se number, `map` (unordered nahi) khud alphabetical order deta.** `>>` sirf space pe rukta, comma pe nahi. Code hi template hai.
+> **Arpan bhai, ye bhi AKELA hai, iski apni trick: `getline` se comma pe todo, `stoi` se number, `map` (unordered nahi) khud alphabetical order deta.** `>>` sirf space pe rukta, comma pe nahi.
+>
+> **Pehle sawaal padh.** Template sawaal ke neeche hai.
 
 ### ▸ CSV MARKS TOTAL  (03/13)
 
@@ -1239,6 +1439,31 @@ upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), 
 - copy pe ["zoya,eng,20","amit,eng,30","zoya,sci,5"] chala: har line ke baad map likh, aur ant me naam kis order me aaye?
 
 </details>
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```
+> "zoya,eng,20"   "amit,eng,30"   "zoya,sci,5"             jawab amit 30, zoya 25
+>
+> map<string, int> mp;                         unordered nahi: naam khud alphabetical order me
+>
+> for (auto &it : lines)
+>
+>     stringstream ss(it);
+>     string name, sub, marks;
+>     getline(ss, name, ',');                  comma tak:  zoya
+>     getline(ss, sub, ',');                   eng
+>     getline(ss, marks, ',');                 "20", abhi string hai
+>
+>     mp[name] += stoi(marks);                 zoya  20, phir 25
+>
+> return mp;
+> ```
 
 <details><summary><b>CODE</b> (poora)</summary>
 
