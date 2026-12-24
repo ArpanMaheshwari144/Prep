@@ -109,7 +109,40 @@ Yaad: galti ek shabd ki hoti hai, dimaag ki nahi. Dhoondh li = library me ek aur
 | **"running median / do halves balance"** | baar-baar sort | **TWO HEAPS** | max-heap + min-heap |
 | lookups by **prefix / word-set** | string scan baar-baar | **TRIE** | char-by-char tree |
 
-**SHART KA SHABD** (kahani phenk do, sirf ye shabd dhoondho; poochho "is shart se kya bana?"):
+### ★ OA KA SAWAAL KHOLNA: kahani phenko, INPUT + OUTPUT + wo EK JUMLA pakdo (24-Dec)
+
+> OA me koi "lo ya chhodo" nahi likhta, English me ghuma ke likhta hai. Copy pe ye chaar line:
+
+```
+"A courier company has n parcels, weight w[i], fee f[i]. The van carries at most C.
+ A parcel is delivered entirely or not at all. Return the maximum total fee."
+
+phenko   :  courier, van, company
+input    :  do array (weight, fee) + ek had C
+output   :  maximum total
+jumla    :  "entirely or not at all"   ->   lena ya chhodna, har parcel pe do raaste
+            "at most C"                ->   had
+
+do raaste + had   ->   Knapsack
+```
+
+**Aise jumle** (misaal ki English, asli OA nahi):
+
+```
+"entirely or not at all", capacity C        ->   le ya chhod                 ->   knapsack DP
+"longest ... did not exceed k"              ->   zyada se zyada k            ->   window
+"longest ... equal number of X and Y"       ->   barabar                     ->   prefix + map
+"minimum X such that all finish in h"       ->   itna kaafi hai ya nahi?     ->   jawab pe BS
+"for each day, next higher"                 ->   agla bada                   ->   stack
+"at any moment, maximum active"             ->   ek waqt pe kitne saath      ->   sweep
+"only after its dependencies"               ->   pehle ye, phir wo           ->   topo
+"after each new cable, how many networks"   ->   ek-ek judta gaya            ->   DSU
+"modulo 10^9 + 7"                           ->   jawab bahut bada            ->   aksar DP
+
+"minimum operations to make ..."            ->   shabd se kuch nahi pata chalega, chhota example copy pe chala
+```
+
+<details><summary>Kahani se pakde hue shabd, apne grill aur OA se (khol)</summary>
 
 | Kahani me ye shabd | Kya bana | Pattern | Kahan mila |
 |---|---|---|---|
@@ -118,6 +151,8 @@ Yaad: galti ek shabd ki hoti hai, dimaag ki nahi. Dhoondh li = library me ek aur
 | sab **JUDEIN**, **KUL** kharcha kam | har baar sabse sasta taar | Prim | gaon ki bijli (24-Dec grill) |
 | ek-ek judta gaya, **PEHLE SE** jude the? | dono ek hi group me? | DSU | dhaabe ki sadak (24-Dec grill) |
 | kai list, sab **SORTED**, ek banao | har list ka sabse aage wala | heap | school ke marks (24-Dec grill) |
+
+</details>
 
 > ★ **"SORTED" FORK** (5-Sep, drill se): sorted dekh ke seedha BS mat fire karo — **DOOSRA cue** padho:
 > pair / sum from **TWO ENDS** → **TWO-POINTER** (converge, O(n)) · **single position / threshold / "min X jisme condition sach"** → **BINARY SEARCH**. (two-sum-sorted = 2-pointer, NA BS.)
