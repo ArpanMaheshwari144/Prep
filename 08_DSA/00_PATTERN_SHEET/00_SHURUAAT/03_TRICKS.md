@@ -131,6 +131,11 @@ Output: 2
 Kyun:   23:59 se 24:00 = 1 minute, 00:00 se 00:01 = 1 minute. 1 + 1 = 2.
 ```
 
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> seedha `mins2 - mins1` (raat 12 paar minus) · sirf `+1440` (seedhe case me extra din)
+
 **SAAR**
 
 ```
@@ -190,12 +195,6 @@ KYUN 1440: din me 24 * 60 = 1440 minute.
 > - **`getline(ss, HH, ':')`**, phir `stoi(HH) * 60 + stoi(MM)`.
 > - **`(mins2 - mins1 + 1440) % 1440`:** minus pe ek din jodo, `%` seedhe case ka extra din hatata.
 > - **(Arpan, 6-Nov)** "-12 + 12 ... mod" Caesar wala hi. Ghadi 24 ghante ki, isliye 1440.
->
-> </details>
->
-> <details open><summary>Pehle kahan fisla tha (khula: copy se pehle bhi padh)</summary>
->
-> seedha `mins2 - mins1` (raat 12 paar minus) · sirf `+1440` (seedhe case me extra din)
 >
 > </details>
 

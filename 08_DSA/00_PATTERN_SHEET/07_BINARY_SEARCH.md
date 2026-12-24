@@ -637,8 +637,9 @@ sawaal me "chhote" -> left -> index seedha     "bade" -> right -> n - index
                   upper_bound(4) = 3   ->   2  4  4 | 7  9     (right 2 = 4 se bade)
 ```
 
-<details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
-
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
 > **1.** $\color{red}{\textbf{Galti:}}$ "10 se bade ya barabar" pe upper_bound lagaya, jawab theek aaya kyunki list me 10 tha hi nahi
 > - **Sahi:** table dekh ke bound chuno; "barabar" kis taraf hai wahi tay karta.
 > - **Kyun:** list me 10 hota to upper_bound use chhod deta, ginti ek kam.
@@ -650,8 +651,8 @@ sawaal me "chhote" -> left -> index seedha     "bade" -> right -> n - index
 > **3.** $\color{red}{\textbf{Galti (10-Dec test):}}$ "barabar aaye to hamesha lower_bound" bola
 > - **Sahi:** [1,3,5,5,5,8,10] pe "5 se CHHOTE YA BARABAR" = 5, lower_bound(5) = 2 deta (galat), upper_bound(5) = 5.
 > - **Kyun:** "barabar" kis TARAF hai (chhote ke saath ya bade ke saath) wahi bound tay karta; shak ho to copy pe ungli chala ke dekh (Arpan: "table ratt ke nahi, hamesha dry run").
-
-</details>
+>
+> **4.** `lower_bound(10)` pe atka ("5 likhun ya -1?") · `upper_bound(3)` jaldi me "index 3" bola
 
 **JOD ↑**
 
@@ -732,12 +733,6 @@ upar FIRST & LAST ka bhai.
 > - list 3: bade 5 = 7 - ub(5)=7-5=2 · chhote 5 = lb(5)=2 · bade ya barabar 10 = 7 - lb(10)=7-6=1 (upper_bound se bhi 1 aaya, par sirf isliye ki 10 list me hai hi nahi)
 >
 > </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> `lower_bound(10)` pe atka ("5 likhun ya -1?") · `upper_bound(3)` jaldi me "index 3" bola
->
-> </details>
 
 **Milte-julte (mann ho to):** LC-2300 Successful Pairs of Spells and Potions · LC-1351 Count Negative Numbers in a Sorted Matrix
 
@@ -787,6 +782,11 @@ Kyun:   pehle foo ke paas sirf waqt 1 hai:
             get(foo, 4)   ->  1 aur 4 dono <= 4, bada 4       "bar2"
             get(foo, 5)   ->  1 aur 4 dono <= 5, bada 4       "bar2"
 ```
+
+> [!TIP]
+> $\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YAHAN\ TU\ NAHI\ FISLA}}}$
+>
+> pehli baar me 19/19 (28-Nov raat), abhi koi fisla nahi. Redo me phisle to yahan likhna.
 
 <details><summary>DRY-RUN (map me daalte hue + har get pe BS) (dry run ke baad khol)</summary>
 
@@ -861,12 +861,6 @@ upar FIRST & LAST / upper_bound ka bhai.
 >
 >     return ans;
 > ```
->
-> <details open><summary>$\color{#3FB950}{\large\pmb{\mathbf{ARPAN\ BHAI,\ YAHAN\ TU\ NAHI\ FISLA}}}$</summary>
->
-> pehli baar me 19/19 (28-Nov raat), abhi koi fisla nahi. Redo me phisle to yahan likhna.
->
-> </details>
 
 > [!NOTE]
 > **YE TEMPLATE YAHAN KYUN?**

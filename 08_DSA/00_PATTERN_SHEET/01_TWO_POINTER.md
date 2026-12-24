@@ -2819,6 +2819,13 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
         ab, ba, abb, bba nahi. 4 + 1 + 1 = 6.
 ```
 
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> Substring lagaatar hai, skip nahi, to choice (recursion) nahi. Tera nikala: odd length ka ek mid, even ke do mid (`"abba"` me `bb` centre).
+>
+> - 18-Sep grill (LC-5 Longest Palindromic Substring, "babad" -> "bab"): "SW + anagram" bola. Palindrome window badhne pe kabhi banta kabhi tootta, chhota kab karna koi niyam nahi = SW nahi. Beech se dono taraf phailo (isi sawaal ka engine).
+
 **SAAR: misaal "abcba"**
 
 ```
@@ -2874,14 +2881,6 @@ Kyun:   akele: a, b, b, a -> 4.  "bb" -> 1.  "abba" -> 1.
 > - **har index pe do beech:** ek character wala `solve(i, i)`, do character wala `solve(i, i + 1)`.
 > - **`while (i >= 0 && j < s.size() && s[i] == s[j])`:** range PEHLE, phir milao. Har match pe `count++` (ant me ek baar nahi).
 > - **`int &count`:** phailne ka kaam alag function me, bina `&` bahar wali ginti badhti hi nahi.
->
-> </details>
->
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
->
-> Substring lagaatar hai, skip nahi, to choice (recursion) nahi. Tera nikala: odd length ka ek mid, even ke do mid (`"abba"` me `bb` centre).
->
-> - 18-Sep grill (LC-5 Longest Palindromic Substring, "babad" -> "bab"): "SW + anagram" bola. Palindrome window badhne pe kabhi banta kabhi tootta, chhota kab karna koi niyam nahi = SW nahi. Beech se dono taraf phailo (isi sawaal ka engine).
 >
 > </details>
 
