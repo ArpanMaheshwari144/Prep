@@ -32,8 +32,31 @@ using namespace std;
 
 int minOperations(vector<int> &nums, int x)
 {
-    // yahan likh
-    return 0;
+    int n = nums.size();
+
+    int totalSum = 0;
+    for (auto &it : nums)
+    {
+        totalSum += it;
+    }
+
+    int target = totalSum - x, i = 0, j = 0, currSum = 0, maxLen = INT_MIN;
+    while (j < nums.size())
+    {
+        currSum += nums[j];
+        while (i <= j && currSum > target)
+        {
+            currSum -= nums[i];
+            i++;
+        }
+
+        if (currSum == target)
+        {
+            maxLen = max(maxLen, j - i + 1);
+        }
+        j++;
+    }
+    return maxLen == INT_MIN ? -1 : n - maxLen;
 }
 
 // ---- test helper (ise mat chhed) ----
