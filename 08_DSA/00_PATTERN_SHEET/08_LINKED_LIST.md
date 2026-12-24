@@ -655,7 +655,9 @@ bool hasCycle(Node *head) {                 // Floyd: cycle ho to tez-dheema MIL
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal LINKED LIST CYCLE II (LC-142) me. Yahi code copy kar, bas:
 > ```
 > return true     ki jagah     cycle = true;  break;
-> while ke baad                cycle nahi to NULL.  slow = head, phir dono EK-EK kadam, jahan mile wahi jawab
+> while ke baad                if (!cycle) return NULL;
+>                              slow = head;                fast wahin khada rahe
+>                              dono EK-EK kadam            jahan mile wahi jawab
 > ```
 
 **Milte-julte (mann ho to):** LC-202 Happy Number (number me chakkar, wahi slow / fast)
@@ -2537,7 +2539,7 @@ Node *reverseList(Node *head) {
 > **YE TEMPLATE AUR KAHAN?** Agle sawaal REVERSE NODES IN K-GROUP (LC-25) me. Yahi code copy kar, bas:
 > ```
 > pehle GINO          k node hain? nahi to return head, waise hi
-> while (curr)        ki jagah     while (curr && count < k)
+> while (curr)        ki jagah     while (curr && count < k),  andar count++
 > while ke baad       head->next = reverseKGroup(nextt, k)      head ab is tukde ka AAKHRI node
 > ```
 
