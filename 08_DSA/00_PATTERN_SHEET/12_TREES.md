@@ -429,7 +429,7 @@ int maxDepth(TreeNode *root) {
 > return root;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Invert Tree, LC-226), SWAP KA JAAL:** bachchon ki VALUE badli thi
+> **SWAP KA JAAL (Invert Tree, LC-226):** bachchon ki VALUE badal di to?
 >
 > test case: `4, 2, 7, 1, 3`
 > ```
@@ -541,7 +541,7 @@ Kyun:   khaali tree, badalne ko kuch nahi.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > `values swap` (pointer swap chahiye, poori branch)
 >
@@ -587,7 +587,7 @@ TreeNode *invertTree(TreeNode *root) {
 >     return isSameTree(p->left, q->left) && isSameTree(p->right, q->right);
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Same Tree, LC-100):** `p->val` pehle milaya tha, NULL ki jaanch baad me
+> **NULL KA JAAL (Same Tree, LC-100):** ek taraf NULL wala case chhoot gaya, ya `p->val` pehle mila diya, to?
 >
 > **Raasta:** p = `1, 2` aur q = `1, null, 2`. Ek ungli p ke left pe, ek q ke left pe.
 >
@@ -724,9 +724,9 @@ values same, par 2 ek me LEFT, doosre me RIGHT -> false
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
-> `p->val` pehle compare (null check se pehle)
+> `p->val` pehle compare (null check se pehle) · ek taraf NULL wala case chhoot gaya (21-Jun)
 >
 > </details>
 
@@ -1058,7 +1058,7 @@ bool isSymmetric(TreeNode *root) {
 >     shuru maxDia = 0,   jawab = maxDia             (return wali height nahi)
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Diameter, LC-543), OVERWRITE KA JAAL:** seedha `maxDia = left + right` likha tha
+> **OVERWRITE KA JAAL (Diameter, LC-543):** seedha `maxDia = left + right` likha to?
 >
 > test case: `1, 2, null, 3, 4, 5, null, null, 6`   (sahi 4)
 > ```
@@ -1079,7 +1079,7 @@ bool isSymmetric(TreeNode *root) {
 >
 > </details>
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Diameter, LC-543), DABBE ya LAKEER:** `2 - 1 - 3` ka diameter 3 bola tha
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Diameter, LC-543), DABBE ya LAKEER:** `2 - 1 - 3` ka diameter 3 bola tha (14-Dec)
 >
 > **Raasta:** `2 - 1 - 3` me dabbon pe nahi, beech ki lakeeron pe ungli rakh ke gin.
 >
@@ -1101,7 +1101,7 @@ bool isSymmetric(TreeNode *root) {
 >     shuru maxSum = INT_MIN,   jawab = maxSum
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximum Path Sum, LC-124), do jagah:** `max(0, ...)` nahi lagaya tha; `maxSum = 0` se shuru kiya tha
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Maximum Path Sum, LC-124):** `max(0, ...)` yaad nahi aaya, sheet dekhni padi (17-Sep REDO_2). Aur `maxSum = 0` se shuru kiya to?
 > ```
 > [2, -1]   (sahi 2)      bina max(0, ...):   2 + (-1) = 1              (GALAT)
 > [-3]      (sahi -3)     maxSum = 0 se:      max(0, -3) = 0            (GALAT)
@@ -1142,7 +1142,7 @@ bool isSymmetric(TreeNode *root) {
 >     jawab = maxDepth(root) != -1
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Balanced Binary Tree, LC-110), do jagah:** farak sirf root pe dekha tha; aur left se -1 aaya phir bhi aage hisaab kiya tha
+> **HAR NODE KA JAAL (Balanced Binary Tree, LC-110):** farak sirf root pe dekha to? Aur left se -1 aaya phir bhi aage hisaab kiya to?
 >
 > test case: `1, 2, 2, 3, null, null, 3, 4, null, null, 4`   (sahi false)
 > ```
@@ -1291,7 +1291,7 @@ upar MAX DEPTH se milta-julta (neeche se height upar laana).
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > `maxDia = left + right` (max nahi, overwrite) · diameter return (height bhejni thi)
 >
@@ -1461,7 +1461,7 @@ upar DIAMETER ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > `maxSum = 0` ([-3] pe galat) · arm seedha `left` / `right` (minus baah bhi li)
 >
@@ -1611,7 +1611,7 @@ upar MAX DEPTH ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > left se `-1` aaya phir bhi aage hisaab · sirf root pe `abs(left - right) > 1` check (andar ka node chhoota)
 >
@@ -1672,6 +1672,9 @@ bool isBalanced(TreeNode *root) {
 >     newNode->right = solve(rootIndex, preorder, inorder, pivot + 1, r, mp);
 >     return newNode;
 > ```
+>
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Build Tree, LC-105):** `pivot - 1` aur `pivot + 1` kahan lagana, yaad nahi aaya (4-Dec REDO_2). Pivot khud root ban chuka, isliye dono range se BAHAR.
+>
 > **Copy pe likh:** preorder `3, 9, 20, 15, 7`, inorder `9, 3, 15, 20, 7`.
 >
 > - 3 ka pivot kahan?
@@ -1684,7 +1687,7 @@ bool isBalanced(TreeNode *root) {
 >
 > </details>
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Build Tree, LC-105), JAAL 1:** `l >= r` likha tha
+> **JAAL 1 (Build Tree, LC-105):** `l >= r` likha to?
 >
 > test case wahi: 3 ka pivot 1, to left ki range l = 0, r = 0.
 >
@@ -1698,7 +1701,7 @@ bool isBalanced(TreeNode *root) {
 >
 > </details>
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Build Tree, LC-105), JAAL 2:** `int rootIndex` likha tha, har call ko apni alag copy mili
+> **JAAL 2 (Build Tree, LC-105):** `&` bina `int rootIndex` likha to har call ko apni alag copy milti
 > ```
 > root 3 bana         rootIndex 1
 > left  (0, 0)        9 bana, left ne apni copy 2 ki
@@ -1913,7 +1916,7 @@ buildTree: rootIndex=0; solve(0,n-1);       buildTree: + mp{inorder-val->idx} ek
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > `int rootIndex` (value-pass, `&` nahi) · base `l >= r` · `pivot - 1` / `pivot + 1` kahan lagana, yaad nahi aaya
 >
@@ -1975,7 +1978,7 @@ TreeNode *buildTree(vector<int> &preorder, vector<int> &inorder) {
 > return root;                                       (dono taraf se aaya = ye LCA)
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(LCA, LC-236), DONO KHAALI KA JAAL:** if me `left == NULL && right != NULL` likha tha, dono khaali pe root chala gaya
+> **DONO KHAALI KA JAAL (LCA, LC-236):** if me `left == NULL && right != NULL` likha to dono khaali pe root chala jaata
 >
 > test case: `3, 5, 1, 6, 2, 0, 8, null, null, 7, 4`,  p = 5, q = 4   (sahi 5).
 >
@@ -2095,7 +2098,7 @@ p=5, q=4: 4 to 5 ke neeche hi hai -> sabse neeche wala common = 5 khud
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > `if (left == NULL && right != NULL) return right;` (dono khaali pe root gaya)
 >
@@ -2143,7 +2146,7 @@ TreeNode *lowestCommonAncestor(TreeNode *root, TreeNode *p, TreeNode *q) {   // 
 >     || hasPathSum(root->right, targetSum - root->val);
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Path Sum, LC-112), LEAF KA JAAL:** leaf ko neeche se aaye jawab se pehchana tha, asli bachche dekh ke nahi
+> **LEAF KA JAAL (Path Sum, LC-112):** leaf ko neeche se aaye jawab se pehchana, asli bachche dekh ke nahi, to?
 >
 > test case: root = [1, 2], targetSum = 1   (sahi false).
 >
@@ -2261,7 +2264,7 @@ root se LEAF tak poora rasta: 5+4+11 = 20 -> true
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > beech ke node pe / recursion-result se leaf maan ke check
 >
@@ -2317,7 +2320,7 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 > }
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Level Order, LC-102), SZ KA JAAL:** loop me `i < q.size()` likha tha, sz pehle nahi pakda
+> **SZ KA JAAL (Level Order, LC-102):** sz pehle nahi pakda, loop me `i < q.size()` likha to?
 >
 > test case: `3, 9, 20, null, null, 15, 7`
 > ```
@@ -2333,7 +2336,7 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 >     (B)  ans.push_back(temp);
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Level Order, LC-102), TEMP KA JAAL:** `vector<int> temp;` while ke BAHAR banaya tha
+> **TEMP KA JAAL (Level Order, LC-102):** `vector<int> temp;` while ke BAHAR banaya to?
 >
 > test case: `1, 2, 3`   (sahi [[1], [2, 3]])
 > ```
@@ -2355,7 +2358,7 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 >              ans.push_back(curr->val);             (level ka AAKHRI)
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Right Side View, LC-199), AAKHRI i KA JAAL:** `i == sz` likha tha
+> **AAKHRI i KA JAAL (Right Side View, LC-199):** `i == sz` likha to?
 >
 > **Raasta:** copy pe likh: `3, 9, 20, null, null, 15, 7` ka ped.
 >
@@ -2379,7 +2382,7 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 >          ans.push_back(temp);                      (ulta karne ke BAAD)
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Zigzag, LC-103), COUNTER KA JAAL:** `levelCounter++` reverse ki jaanch se PEHLE likha tha
+> **COUNTER KA JAAL (Zigzag, LC-103):** `levelCounter++` reverse ki jaanch se PEHLE likha to?
 >
 > wahi ped, sahi [[3], [20, 9], [15, 7]]
 > ```
@@ -2397,7 +2400,7 @@ bool hasPathSum(TreeNode *root, int targetSum) {   // root se LEAF tak sum == ta
 >     (B)  depth++;                                  (for ke BAHAR, level poora hone pe)
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Minimum Depth, LC-111), do jagah:** DFS se `1 + min(left, right)` kiya tha; aur BFS me `depth++` for ke ANDAR likha tha
+> **DEPTH KA JAAL (Minimum Depth, LC-111):** DFS se `1 + min(left, right)` kiya to? Aur BFS me `depth++` for ke ANDAR likha to?
 > ```
 > depth++ andar     1, 2, 3, 4, null, null, 5       4 aaya   (sahi 3)
 >                   depth har node pe badh gaya
@@ -2514,7 +2517,7 @@ Kyun:       1            level 0 : 1
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > loop me `i < q.size()` (sz pehle nahi pakda) · `if (!root) return ans;` nahi likha (NULL push)
 >
@@ -2666,7 +2669,7 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > `i == sz` (0-based, `sz - 1` chahiye)
 >
@@ -2812,7 +2815,7 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > `levelCounter++` reverse check se PEHLE
 >
@@ -2956,7 +2959,7 @@ upar LEVEL ORDER ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > DFS `1 + min(leftD, rightD)` (NULL ko depth 0) · `depth++` for ke andar
 >
@@ -3023,7 +3026,7 @@ int minDepth(TreeNode *root) {              // root se sabse PAAS wale LEAF tak
 >     return ans[k - 1];                             (k 1 se, index 0 se)
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Kth Smallest, LC-230), INDEX KA JAAL:** `ans[k]` likha tha
+> **INDEX KA JAAL (Kth Smallest, LC-230):** `ans[k]` likha to?
 >
 > test case: `5, 3, 6, 2, 4, null, null, 1`,  k = 3   (sahi 3)
 > ```
@@ -3133,7 +3136,7 @@ chhote se bade: 1 2 3 4 5 6 -> teesra = 3
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > `ans[k]` (k 1-based)
 >
@@ -3184,7 +3187,7 @@ int kthSmallest(TreeNode *root, int k) {
 >     return left && right;
 > ```
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Validate BST, LC-98), RANGE KA JAAL:** sirf turant wale bachche se milaya tha, upar ki range nahi dekhi
+> **RANGE KA JAAL (Validate BST, LC-98):** sirf turant wale bachche se milaya, upar ki range nahi dekhi, to?
 >
 > **Raasta:** copy pe likh: `5, 4, 6, null, null, 3, 7` (sahi false). 6 ke saamne 3 theek lagta (3 < 6). Ab 5 se right, phir 6 se left chal.
 >
@@ -3203,7 +3206,7 @@ int kthSmallest(TreeNode *root, int k) {
 >
 > </details>
 >
-> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Validate BST, LC-98), `&&` KA JAAL:** `||` / `&&` me atka tha
+> $\color{#FF4D4D}{\pmb{\mathbf{TU\ YAHAN\ FISLA\ THA}}}$ **(Validate BST, LC-98), `&&` KA JAAL:** `||` / `&&` me atka tha (11-Oct REDO_1)
 >
 > test case wahi: 3 ki range (5, 6). Dono shart jaanch.
 >
@@ -3326,7 +3329,7 @@ upar KTH SMALLEST ka bhai.
 >
 > </details>
 >
-> <details open><summary>$\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$ (khula: copy se pehle bhi padh)</summary>
+> <details><summary>Yahan kya ulta ho sakta? (khol)</summary>
 >
 > sirf turant child se compare · `< mini || > maxi` (barabar bhi galat) · `solve(root, INT_MIN, INT_MAX)` ([2147483647] pe)
 >
