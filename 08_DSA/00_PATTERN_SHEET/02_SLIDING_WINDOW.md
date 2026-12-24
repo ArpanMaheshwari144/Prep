@@ -1450,6 +1450,127 @@ int numSubarrayProductLessThanK(vector<int> &nums, int k) {
 <br>
 <br>
 
+#### ── AKELA SAWAAL (koi parivaar nahi): MINIMUM OPERATIONS TO REDUCE X TO ZERO, beech ki sabse badi window ──
+
+> [!CAUTION]
+> **Arpan bhai, ye proper SLIDING WINDOW hai. Trick bas ek: kinaron se `x` uthana hai, to beech me `total - x` bachega. Wahi target, uski SABSE BADI window dhoondo.**
+
+### ▸ MINIMUM OPERATIONS TO REDUCE X TO ZERO (LC-1658)
+**SAWAAL**
+
+Positive numbers aur ek `x`.
+Ek baar me sirf sabse left ya sabse right wala number hata sakte ho, wo `x` me se ghat jaata hai.
+`x` ko theek 0 karne ke liye kam se kam kitne number hataoge? Na ho to -1.
+
+**Example 1**
+```
+Input:  nums = [3,2,5,1,1,4], x = 9
+Output: 3
+Kyun:   left se 3, 2 aur right se 4.  3 + 2 + 4 = 9.
+```
+
+**Example 2**
+```
+Input:  nums = [5,6,7,8,9], x = 4
+Output: -1
+Kyun:   sabse chhota number hi 5 hai, 4 kabhi nahi banega.
+```
+
+**Example 3**
+```
+Input:  nums = [1,2,3], x = 6
+Output: 3
+Kyun:   1 + 2 + 3 = 6, saare hatane pade.
+```
+
+**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+
+> [!WARNING]
+> **Arpan bhai, sab bhool ja.**
+>
+> **▸ COPY + TEMPLATE**
+>
+> ```diff
+> nums = 3 2 5 1 1 4,  x = 9         jawab 3
+>
+> int target = totalSum - x;         16 - 9 = 7, beech me itna bachna chahiye
+> int i = 0,  j = 0,  currSum = 0
+> int maxLen = INT_MIN;
+>
+> while (j < nums.size())
+>     currSum += nums[j];            j = 2:  3 + 2 + 5 = 10
+>
+>     while (i <= j && currSum > target)
+>         currSum -= nums[i];        10 > 7, 3 nikla, 7 bacha
+>         i++;
+>
+> -   maxLen while ke ANDAR likha tha   FISLA: wahan sum abhi target se bada ho sakta hai
+>     if (currSum == target)
+>         maxLen = max(maxLen, j - i + 1);      [2 5] = 2,  phir [5 1 1] = 3
+>     j++;
+>
+> return maxLen == INT_MIN ? -1 : n - maxLen;   6 - 3 = 3
+> ```
+
+> [!NOTE]
+> **YE TEMPLATE YAHAN KYUN?**
+> - **sabse BADI kyun:** kam number hatane hain, to beech me zyada bachna chahiye.
+> - **window kyun:** numbers positive hain. Andar lo to sum badhega, nikaalo to ghatega.
+
+<details><summary><b>maxLen while ke andar likha to kya hota?</b> (khol)</summary>
+
+```
+nums = [5],  x = 3          target = 5 - 3 = 2
+
+while (currSum >= target)   5 >= 2, andar gaye
+    maxLen = 1              window ka sum 5 hai, 2 nahi. Galat window likh li
+jawab = 1 - 1 = 0           sahi: -1
+```
+
+LC-209 me `sum >= target` hi maanga tha, isliye while ke andar bhi window sahi thi. Yahan theek `==` chahiye.
+
+</details>
+
+<details open><summary><b>CODE</b> (poora)</summary>
+
+```cpp
+int minOperations(vector<int> &nums, int x)
+{
+    int n = nums.size();
+
+    int totalSum = 0;
+    for (auto &it : nums)
+    {
+        totalSum += it;
+    }
+
+    int target = totalSum - x, i = 0, j = 0, currSum = 0, maxLen = INT_MIN;
+    while (j < nums.size())
+    {
+        currSum += nums[j];
+        while (i <= j && currSum > target)
+        {
+            currSum -= nums[i];
+            i++;
+        }
+
+        if (currSum == target)
+        {
+            maxLen = max(maxLen, j - i + 1);
+        }
+        j++;
+    }
+    return maxLen == INT_MIN ? -1 : n - maxLen;
+}
+```
+
+</details>
+
+<br>
+<br>
+<br>
+<br>
+
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: FIXED SIZE K  ════════</h2>
 
 > [!CAUTION]
@@ -1779,21 +1900,7 @@ int maxScore(vector<int> &nums, int k) {
 > [!TIP]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{LEFT\ YA\ RIGHT\ KINARE\ SE\ UTHAO:\ BEECH\ KI\ WINDOW\ DEKHO}}}$
 >
-> Arpan (24-Dec grill, laddoo ke dabbe, LC-1658): "same to same Cards wala, bas wahan k de rakha tha, yahan SUM de rakha hai."
->
-> ```
-> dabbe :  3   2  [ 5   1   1 ]  4          kul 16,  kinaron se theek 9 chahiye
->
-> beech me bacha  =  16 - 9  =  7
-> 7 do jagah bana :  [2 5] lambai 2,   [5 1 1] lambai 3
-> kam dabbe uthane hain, to beech ki SABSE BADI window :  6 - 3  =  3 dabbe
-> ```
->
-> - **Cards:** k diya (kitne uthane), beech ki window ka size pakka, SUM sabse chhota.
-> - **Laddoo:** sum diya, beech ka sum pakka, WINDOW sabse badi.
-> - **Arpan:** "yahan `while` lagega, wahan `if` laga tha." Cards me size pakka, ek aaya ek gaya. Yahan ek bada dabba aaya to peeche se kai nikalne pad sakte.
-
-**Milte-julte (mann ho to):** LC-1658 Minimum Operations to Reduce X to Zero (yahi laddoo wala)
+> Yahan `k` diya hai, size pakka, isliye `if`. `k` ki jagah SUM diya ho to upar MINIMUM OPERATIONS (LC-1658), wahan `while`. Kahani milti hai, code alag.
 
 
 

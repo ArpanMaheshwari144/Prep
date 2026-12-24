@@ -13,7 +13,7 @@
 //   3. pattern / DS                    :
 // ============================================================
 // MINIMUM OPERATIONS TO REDUCE X TO ZERO   (LC-1658, Medium, laddoo ke dabbe, 24-Dec)
-// JOD: Max Points from Cards ka bhai. Wahan k diya tha, yahan sum.
+// Proper sliding window: beech ki sabse badi window, sum = total - x.
 // ============================================================
 // Array nums aur ek number x diya hai.
 // Ek operation me sirf SABSE LEFT ya SABSE RIGHT wala number hata sakte ho, aur wo x me se ghat jaata hai.
