@@ -1199,7 +1199,7 @@ int maxTeamSize(vector<int> &startTime, vector<int> &endTime)
 <h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ROTATED  ════════</h2>
 
 > [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Search in Rotated Sorted Array (LC-33) -> Find Minimum in Rotated Sorted Array (LC-153).**
+> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Search in Rotated Sorted Array (LC-33) -> Find Minimum in Rotated Sorted Array (LC-153) -> Find Minimum II, number dohrate (LC-154).**
 >
 > Dhaancha (dono me same, tera hi code): mid pe khade ho ke dekho KAUNSA AADHA sorted hai
 >
@@ -1534,15 +1534,72 @@ int findMin(vector<int> &nums) {            // target nahi, khud MIN -> mid ko H
 
 </details>
 
-> [!NOTE]
-> **FIND MIN II (LC-154): number DOHRA sakte hain.** Upar wala FIND MIN copy kar, bas ye badla. Code: [19_find_min_rotated_II.cpp](../07_BINARY_SEARCH/19_find_min_rotated_II.cpp)
-> ```
-> nums[mid] == nums[high]   ->   high--         barabar: pata nahi kidhar, bas ek peeche
+### ▸ FIND MINIMUM IN ROTATED SORTED ARRAY II (LC-154)
+
+**SAWAAL**
+
+Wahi FIND MIN, bas ab number DOHRA sakte hain. Sabse chhota number lautao.
+
+**Example 1**
+```
+Input:  nums = [2,2,2,0,1]
+Output: 0
+Kyun:   2 ke baad 0 pe gira. 0 sabse chhota.
+```
+
+**Example 2**
+```
+Input:  nums = [3,1,3,3,3]
+Output: 1
+Kyun:   3 ke baad 1 pe gira. Baaki sab 3 hain.
+```
+
+**JOD ↑** upar FIND MIN ka hi bhai. Wahan mid aur high kabhi barabar nahi aate the, yahan aa sakte hain.
+
+> [!WARNING]
+> **▸ COPY + TEMPLATE** (upar wala FIND MIN copy kar, bas ye badla)
 >
-> 3 1 3 3 3       mid 2 (3), high 4 (3) barabar
->     high--      high wala 3 gaya, mid pe 3 bacha hai, 1 bhi bacha
->     low++       do baar me 1 hi phenk diya, galat (24-Dec, chala ke dekha)
 > ```
+> nums = 3 1 3 3 3                   jawab 1
+>
+>     if (nums[mid] > nums[high])
+>         low = mid + 1;             pehle jaisa
+>     else if (nums[mid] < nums[high])
+>         high = mid;                pehle jaisa
+>     else
+>         high--;                    NAYA: mid 2 (3), high 4 (3) barabar. min kidhar, pata nahi
+>                                    high ka 3 phenko, wahi 3 mid pe bacha hai, kuch khota nahi
+>
+> low++ mat karna: low ki copy ka pata nahi. low 0 -> 1 -> 2, beech me 1 hi gaya
+> ```
+
+<details><summary><b>CODE</b> (poora)</summary>
+
+```cpp
+int findMin(vector<int> &nums)
+{
+    int low = 0, high = nums.size() - 1;
+    while (low < high)
+    {
+        int mid = low + (high - low) / 2;
+        if (nums[mid] > nums[high])
+        {
+            low = mid + 1;
+        }
+        else if (nums[mid] < nums[high])
+        {
+            high = mid;
+        }
+        else
+        {
+            high--;                         // ★ barabar: high ki copy mid pe hai, isliye high hi hatao, low nahi
+        }
+    }
+    return nums[high];
+}
+```
+
+</details>
 
 
 <p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ROTATED  ────────────</b></p>
