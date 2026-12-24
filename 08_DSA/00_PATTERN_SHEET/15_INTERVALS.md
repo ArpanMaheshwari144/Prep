@@ -300,7 +300,10 @@ upar MERGE ka bhai.
 >
 > if (intervals.empty()) return true;           sort se pehle, warna intervals[0] crash
 >
-> wahi sort, wahi loop
+> sort(intervals.begin(), intervals.end());
+> ans.push_back(intervals[0]);
+>
+> for (int i = 1; i < intervals.size(); i++)
 >
 >     if (intervals[i][0] < ans.back()[1])      A:  5 < 30, takraav
 >         return false;                         B:  5 < 5 nahi. Ek khatam, usi pal doosri shuru, chalta hai

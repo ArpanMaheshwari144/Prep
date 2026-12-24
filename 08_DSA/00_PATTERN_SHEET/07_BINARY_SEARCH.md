@@ -613,10 +613,12 @@ upar BASIC BS ka bhai.
 > low = 0, high = nums.size() - 1;   RESET, warna low 3, high 2 pe hi khade, doosra loop chalta hi nahi
 >
 > while (low <= high)                AAKHRI 8, wahi loop
+>     int mid = low + (high - low) / 2;
 >     if (nums[mid] == target)
 >         ans[1] = mid;
->         low = mid + 1;             bas ab RIGHT dekho
->     baaki do line wahi
+>         low = mid + 1;             BAS YE BADLA: mila to RIGHT dekho
+>     else if (nums[mid] < target)  low = mid + 1;
+>     else                          high = mid - 1;
 >
 > return ans;
 > ```

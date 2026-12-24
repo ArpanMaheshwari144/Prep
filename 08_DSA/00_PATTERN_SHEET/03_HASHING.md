@@ -245,9 +245,18 @@ upar ISOMORPHIC ka bhai.
 > int i = 0,  j = 0;                  i = pattern ka index,  j = kitne word aaye
 >
 > while (ss >> word)                  pattern me space nahi, uspe index i se chalo
+>
 >     if (i < pattern.size())
->         wahi clash wala if / else, bas t[i] ki jagah word, s[i] ki jagah pattern[i]
+>
+>         if ((mp1.count(pattern[i]) == 1 && mp1[pattern[i]] != word) ||
+>             (mp2.count(word) == 1 && mp2[word] != pattern[i]))
+>             return false;           pehle se kisi aur se juda hai, clash
+>         else
+>             mp1[pattern[i]] = word;         a -> dog,   b -> cat
+>             mp2[word] = pattern[i];         dog -> a,   cat -> b
+>
 >         i++;
+>
 >     j++;                            if ke BAHAR, har word gino
 >
 > return pattern.size() == j;         seedha true nahi: "a" aur "dog cat" pe false chahiye

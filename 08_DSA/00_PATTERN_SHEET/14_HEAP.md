@@ -261,7 +261,8 @@ ans = 2 (ek hi bacha)
 > stones :  3   7   2                          jawab 2
 >
 > priority_queue<int> pq;
-> sab patthar pq me daal do
+> for (int i = 0; i < stones.size(); i++)
+>     pq.push(stones[i]);
 >
 > while (pq.size() > 1)                        takraane ko do chahiye
 >
