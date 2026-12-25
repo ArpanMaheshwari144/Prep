@@ -133,30 +133,26 @@ return ans
 
 ## 3. MAX CONSECUTIVE ONES III (LC-1004)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 0 / 1 ka array + k · **SHART:** lagaatar tukda, k TAK zero ko 1 bana ke sab 1 · **LAUTANA:** sabse LAMBE ki length
+0 / 1 ka array hai. k tak zero ko 1 bana sakte ho. Sabse lambe tukde ki length jisme sab 1 hon.
 
 ```
-Input:  nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2
-Output: 6        (index 4 se 9: do zero badle)
+[1,1,1,0,0,0,1,1,1,1,0],  k = 2   ->   6      (index 4 se 9, do zero badle)
 ```
 
-**Pehchaan:** "sabse lambi" + "k zero badal sakte" = window jisme zero k tak hon.
-LC-424 wala `maxFreq` yahan nahi: wahan KOI BHI character badal sakte the, yahan sirf 0 ko 1.
-`[0,0,0,1]`, k = 1 pe wo code 4 deta, sahi 2.
-
-**Upar NO-REPEAT copy kar, bas map ki jagah zero ki ek ginti:**
+**Upar REPLACEMENT hi hai, bas `maxFreq` ki jagah `zeroCount`:**
 
 ```
-int zeroCount = 0;                           map nahi: kharab hai ya nahi, ye zero ki ginti hi bata deti
-if (nums[j] == 0) zeroCount++;               mp[s[j]]++ ki jagah
-
-while (zeroCount > k)                        kharab = zero k se zyada
-    if (nums[i] == 0) zeroCount--;           har baar nahi: 0 nikla tabhi ghatao
-    i++;
-
-ans = max(ans, j - i + 1);                   bina if.  Zero k se KAM hon to bhi window theek hai:
-                                             "== k" ka if lagaya to [1,1,0], k = 2 pe 0 aata, sahi 3
+REPLACEMENT      kitne badalne = length - maxFreq      koi bhi character badal sakte, isliye map
+ONES III         kitne badalne = zeroCount             sirf 0 badalna hai, isliye map nahi
 ```
+
+```
+if (nums[j] == 0)  zeroCount++
+while (zeroCount > k)   nums[i] == 0 ho to zeroCount--,   i++
+ans = max(ans, j - i + 1),  j++
+```
+
+`ans` pe `if (zeroCount == k)` mat lagana. `[1,1,0]`, k = 2: zero ek hi hai, `if` kabhi sach nahi hoga, 0 aayega. Sahi 3.
 
 [CODE](../02_SLIDING_WINDOW/05_max_consecutive_ones_III.cpp)
 
