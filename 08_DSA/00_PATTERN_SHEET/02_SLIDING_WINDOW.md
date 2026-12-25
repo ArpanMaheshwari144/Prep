@@ -228,8 +228,9 @@ while (mp.size() > k)                        2 ki jagah k
 ```diff
 - KITNE + EXACTLY K alag   ->   seedhi window toot jaati hai   ->   (K tak)  -  (K - 1 tak)
 
-  sabse LAMBA + theek sum  ->   K - 1 nahi. Window, andar if (sum == target)         neeche 9, LC-1658
-  KITNE + theek SUM        ->   K - 1 nahi. Prefix sum + map                         04 PREFIX SUM
+  "theek" shabd in do me bhi aata hai, par yahan K - 1 NAHI lagana:
+  sabse LAMBA tukda jiska JOD theek 7   ->   window, andar if (sum == 7)       REDUCE X, neeche 9
+  KITNE tukde jinka JOD theek 7         ->   prefix sum + map                  SUBARRAY SUM K, file 04
 ```
 
 Kitne lagaatar tukde hain jinme THEEK k alag number hon.
