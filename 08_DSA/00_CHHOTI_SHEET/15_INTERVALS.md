@@ -263,11 +263,13 @@ Flight number chhote hain (1 se n), isliye map nahi, seedha array.
 
 ```diff
   vector<int> diff(n + 2);                     map ki jagah array. n + 2: end + 1 sabse bada n + 1 ho sakta
-  int start = it[0];
-  int end = it[1];
-  int count = it[2];                           Car Pooling me count PEHLE tha. Yahan AAKHIR me
-  diff[start] += count;
-- diff[end + 1] -= count;
+  int cummSum = 0;
+  for (auto &it : bookings)
+      int start = it[0];
+      int end = it[1];
+      int count = it[2];                       Car Pooling me count PEHLE tha. Yahan AAKHIR me
+      diff[start] += count;
+-     diff[end + 1] -= count;
   for (int i = 1; i <= n; i++)                 flight 1 se n. diff[n + 1] sirf minus rakhne ko hai
       cummSum += diff[i];
       ans.push_back(cummSum);                  max ya false nahi: har flight ka chalta jod hi jawab

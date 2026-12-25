@@ -79,6 +79,7 @@ Point (x, y) dekh ke grid / BFS mat socho, yahan koi grid nahi hai.
 
 ```
 priority_queue<pair<int, vector<int>>> maxHeap;          Kth Largest me MIN tha. Yahan MAX: door wala top pe
+for (int i = 0; i < points.size(); i++)      index wala loop. Neeche push aur pop-wala if isi ke andar
 maxHeap.push({{points[i][0] * points[i][0] + points[i][1] * points[i][1]}, {points[i]}});
                                              {doori, point}. Doori PEHLE: pair pehle hisse pe tulna karta
                                              doori = x*x + y*y. sqrt nahi chahiye, order wahi rehta
@@ -149,11 +150,12 @@ To k + 1 ka MIN-heap rakho: uska top hamesha agla sahi number.
 **Upar KTH LARGEST copy kar, bas:**
 
 ```
-pq.push(arr[i]);
-if (pq.size() > k + 1)                       k ki jagah k + 1
-    int tp = pq.top();
-    pq.pop();
-    ans.push_back(tp);                       Kth Largest me nikla hua phenk dete the. Yahan wahi jawab hai
+for (int i = 0; i < arr.size(); i++)
+    pq.push(arr[i]);
+    if (pq.size() > k + 1)                   k ki jagah k + 1
+        int tp = pq.top();
+        pq.pop();
+        ans.push_back(tp);                   Kth Largest me nikla hua phenk dete the. Yahan wahi jawab hai
 while (!pq.empty())                          loop ke baad jo heap me bacha, wo bhi chhote se bade nikaalo
     int tp = pq.top();
     pq.pop();
@@ -310,6 +312,19 @@ return a->val > b->val;        b chhota wala        MIN-heap        (yahan yahi 
 return a->val < b->val;        b bada wala          MAX-heap        1 1 2 ki jagah pehle 2 nikalta
 
 Compare na do to heap pointer ka ADDRESS milata hai, val nahi.
+```
+
+**Do shart ho (marks bade pehle, barabar pe naam ABC): sort aur heap me ulta likho**
+
+```
+sort  :  if (a.second != b.second) return a.second > b.second;      jo pehle chahiye wahi likho
+         return a.first < b.first;
+
+heap  :  if (a.second != b.second) return a.second < b.second;      DONO shart ulti (b ko dekho)
+         return a.first > b.first;
+
+ravi 5, amit 9, zoya 9, bala 5   ->   amit zoya bala ravi           dono se yahi
+sort wala hi heap me daal diya   ->   ravi bala zoya amit           poora ulta
 ```
 
 **Har list ka ek hi node kyun**

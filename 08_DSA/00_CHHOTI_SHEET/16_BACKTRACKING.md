@@ -68,7 +68,7 @@ temp = [1]           1 wali call, uska loop i = 1 pe (number 2)
 
 Jawab is order me bante: `[] [1] [1,2] [1,2,3] [1,3] [2] [2,3] [3]`
 
-[CODE](../16_BACKTRACKING/01_subsets.cpp)
+[CODE](../16_BACKTRACKING/01_subsets.cpp) (file me `solve2` dekho, upar wala `solve` purana lo / chhodo hai)
 
 ---
 
@@ -134,7 +134,7 @@ solve(index)  = solve(0)     wapas 2 pe laut gaye         [2,2,3]  [2,3,2]  [3,2
 
 Loop ke andar `index` kabhi nahi bhejte: wo apni jagah se hilta hi nahi.
 
-[CODE](../16_BACKTRACKING/04_combination_sum.cpp)
+[CODE](../16_BACKTRACKING/04_combination_sum.cpp) (file me `solve2` dekho, upar wala `solve` purana lo / chhodo hai)
 
 ---
 
@@ -233,6 +233,8 @@ for (int i = 0; i < nums.size(); i++)        index ki jagah 0: har jagah koi bhi
     temp.pop_back();
     used[i] = false;                         lete waqt do kaam kiye the, wapas bhi dono.
                                              Ye bhoole to 1 hamesha ke liye band, [2,1,3] kabhi nahi banta
+permute me:
+    vector<bool> used(nums.size(), false);   temp ki tarah BAHAR banao, & se bhejo
 ```
 
 ```
