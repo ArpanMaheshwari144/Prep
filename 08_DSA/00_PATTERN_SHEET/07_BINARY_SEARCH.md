@@ -131,12 +131,12 @@ DOOSRA loop, mila to:
 return ans;
 ```
 
-**DOOSRA loop yahan bhi** (naam pe click)
+**Doosra BS (AAKHRI wala) yahan bhi** (naam pe click). Dono "had tak ka SABSE BADA" maangte hain, isliye `==` ki jagah `<=`.
 
-| Sawaal | Bas ye badla |
-|---|---|
-| [Time Map](#5-time-based-key-value-store-lc-981) | `==` ki jagah `temp[mid].first <= timestamp`, `ans` me index nahi value |
-| [Soldiers](#19-strength-of-soldiers-telstra-imocha-oa) | `==` ki jagah `dummy[mid] <= limit`, har soldier ke liye ek baar |
+| Sawaal | Kya chahiye | mid had ke andar (`<=`) | mid had se bada |
+|---|---|---|---|
+| [Time Map](#5-time-based-key-value-store-lc-981) | waqt 1 2 3 5 7, had 6: **5** wali value | `ans = uski value; low = mid + 1;` | `high = mid - 1;` |
+| [Soldiers](#19-strength-of-soldiers-telstra-imocha-oa) | sorted 2 7 9 18, had 3 x 7 = 21: **18** | `j = mid; low = mid + 1;` | `high = mid - 1;` |
 
 **Mila to bhi aage kyun**
 
