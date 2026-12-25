@@ -111,7 +111,7 @@ A A B A       A 3 baar, B 1 baar.   4 - 3 = 1 badalna, k = 1 hai, chalega
 
 **`maxFreq` kyun?** Aankh ko dikh raha ki `AABA` me badalna B ko hai. Code ko nahi dikhta, wo aise ginta hai:
 
-`(j - i + 1) - maxFreq` = poori window me se sabse zyada wala hata do, jo bacha wahi badalna hai.
+<ins>**`(j - i + 1) - maxFreq` = poori window me se sabse zyada wala hata do, jo bacha wahi badalna hai.**</ins>
 
 **TEMPLATE** (upar NO-REPEAT hi, bas `maxFreq` naya)
 
@@ -166,7 +166,7 @@ Line me ped hain, har ped pe ek type ka fruit. 2 basket hain, ek basket me ek hi
 [0,1,2,2]   ->   3      [1,2,2]
 ```
 
-**Pehchaan:** jawab `[1,2,2]` ko hi dekho. 1 ek taraf, 2 ek taraf, bhale 2 crore baar aaye, type do hi hain. Yahi map hai, aur 2 uska size.
+**Pehchaan:** jawab `[1,2,2]` ko hi dekho. 1 ek taraf, 2 ek taraf, bhale 2 crore baar aaye, type do hi hain. <ins>**Yahi map hai, aur 2 uska size.**</ins>
 
 **Upar NO-REPEAT hi, bas shart `mp.size() > 2`:**
 
@@ -219,7 +219,7 @@ while (mp.size() > k)
 ```
 
 > [!CAUTION]
-> **`k - 1` kyun?** Window "theek 2" gin hi nahi sakti, sirf "2 TAK" gin sakti hai. 2 tak me 1 wale bhi aa gaye, unhe hatao.
+> **`k - 1` kyun?** Window "theek 2" gin hi nahi sakti, sirf "2 TAK" gin sakti hai. <ins>**2 tak me 1 wale bhi aa gaye, unhe hatao.**</ins>
 >
 > ```
 > [1 2 1] ke saare tukde
@@ -317,32 +317,36 @@ ans = max(ans, j - i + 1),  j++
 
 ## 9. MINIMUM OPERATIONS TO REDUCE X TO ZERO (LC-1658)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** positive number + x · **SHART:** ek baar me sabse left ya sabse right wala hatao, hataye hue ka jod THEEK x · **LAUTANA:** sabse KAM kitne number hataye, na ho to -1
+Positive number hain. Ek baar me sirf sabse left ya sabse right wala hata sakte ho. Hataye hue ka jod theek x ho. **Kam se kam** kitne hatane padenge? Na ho to -1.
 
 ```
-Input:  nums = [3,2,5,1,1,4], x = 9
-Output: 3        (left se 3, 2 aur right se 4)
+[3, 2, 5, 1, 1, 4],  x = 9   ->   3
 ```
 
-**Pehchaan:** kinaron se x uthana hai, to beech me `total - x` bachega. Kam number hatane hain = beech me SABSE LAMBI window jiska jod theek `total - x`.
+> [!CAUTION]
+> <ins>**TRICK: `target = total - x`**</ins>  Ye bhool gaye to poora sawaal haath se gaya.
+>
+> Kinaron se x hatega, to beech me `total - x` bachega: 16 - 9 = 7. Ab hataane wale chhodo, **beech wala** dhoondho.
+>
+> ```
+> 3 [2 5] 1 1 4         jod 7,   bache 2,   hataye 4
+> 3 2 [5 1 1] 4         jod 7,   bache 3,   hataye 3      <-- ye
+> ```
+>
+> <ins>**Kam se kam HATANE hain, to jo BACHENGE unki length zyada se zyada.**</ins>  Isliye sawaal "kam" bolta hai aur code me `max` hai.
 
-**Upar BUDGET copy kar, bas:**
+**TEMPLATE** (upar BUDGET hi, kharche ki jagah jod)
 
+```diff
+- target = total - x
+  currSum += nums[j]
+  while (i <= j && currSum > target)   currSum -= nums[i],   i++       i <= j: x total se bada ho to target minus
+  if (currSum == target)   maxLen = max(maxLen, j - i + 1)             theek target chahiye, while ke BAAD
+  j++
+  return maxLen == INT_MIN ? -1 : n - maxLen                           n - bache = hataye
 ```
-int target = totalSum - x;                   16 - 9 = 7, beech me itna bachna chahiye
-currSum += nums[j];                          cost ki jagah
 
-while (i <= j && currSum > target)           kharab = jod target se zyada.
-    currSum -= nums[i];                      i <= j: x total se bada ho to target minus, jod usse kam nahi,
-    i++;                                     i array ke bahar chala jaata
-
-if (currSum == target)                       "theek" maanga hai, isliye == wala if.  while ke BAAD
-    maxLen = max(maxLen, j - i + 1);         [2 5] = 2,  phir [5 1 1] = 3
-
-return maxLen == INT_MIN ? -1 : n - maxLen;  6 - 3 = 3.  Koi window mili hi nahi to -1
-```
-
-`==` while ke BAAD hi: while ke andar jod abhi target se bada hai. (Neeche LC-209 me `>=` hai, wahan while ke andar bhi window sahi.)
+**Yahan bhi "theek" hai, `k - 1` kyun nahi laga?** K Different me KITNE poochha tha, har `j` pe kai `i` chahiye the. Yahan sabse LAMBA poochha hai, ek `i` kaafi.
 
 [CODE](../02_SLIDING_WINDOW/18_min_ops_reduce_x_to_zero.cpp)
 
