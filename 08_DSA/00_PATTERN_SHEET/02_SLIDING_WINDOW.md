@@ -276,37 +276,19 @@ j = 2     [1]   [2 1]   [1 2 1]       3       jitni window ki length utne tukde 
 
 ## 7. SUBARRAY PRODUCT LESS THAN K (LC-713)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** positive number + k · **SHART:** lagaatar tukda, guna k se KAM (barabar nahi) · **LAUTANA:** KITNE tukde
+Positive number hain. **Kitne** subarray jinka guna k se KAM ho (barabar nahi).
 
 ```
-Input:  nums = [10,5,2,6], k = 100
-Output: 8
+[10, 5, 2, 6],  k = 100   ->   8
 ```
 
-**Pehchaan:** "kitne" + "k se kam" = "k tak" wali ginti, ek hi baar me. Ghatana nahi padta.
-k diya hai phir bhi `while`: k yahan SIZE nahi, guna ki LIMIT hai. `[1,1,10]`, k = 10 pe 10 aaya to teeno nikle.
-
-**Upar atMostK copy kar, bas map ki jagah guna:**
+**Upar `atMostK` hi hai, bas map ki jagah guna.** Ghatana nahi padta: "k se kam" khud "TAK" wali baat hai, "theek" nahi maanga.
 
 ```
-if (k == 0) return 0;                        positive ka guna kam se kam 1, 0 se chhota hota hi nahi
-int prod = 1;                                0 se shuru kiya to guna hamesha 0
-prod *= nums[j];
-
-while (prod >= k && i <= j)                  kharab = guna k ya usse bada.
-    prod /= nums[i];                         i <= j: [1,1,1], k = 1 pe guna 1 hi rehta, k se kam nahi hota,
-    i++;                                     i array ke bahar chala jaata
-
-count += j - i + 1;                          wahi line
-```
-
-```
-[10, 5, 2, 6], k = 100
-
-j = 0   prod 10               window [10]            + 1      [10]
-j = 1   prod 50               window [10 5]          + 2      [5]  [10 5]
-j = 2   prod 100, 10 nikla    window [5 2]           + 2      [2]  [5 2]
-j = 3   prod 60               window [5 2 6]         + 3      [6]  [2 6]  [5 2 6]          count = 8
+if (k == 0) return 0,   prod = 1                       0 se shuru kiya to guna hamesha 0
+prod *= nums[j]
+while (prod >= k && i <= j)   prod /= nums[i],   i++    i <= j: [1,1,1], k = 1 pe i array ke bahar chala jaata
+count += j - i + 1,  j++
 ```
 
 [CODE](../02_SLIDING_WINDOW/07_subarray_product_less_than_k.cpp)
