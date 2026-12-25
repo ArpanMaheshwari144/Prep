@@ -2473,7 +2473,7 @@ Kyun:   akele ghante:  4 -> 96,  2 -> 49,  0 -> 25
 >
 > **▸ COPY + TEMPLATE**
 >
-> ```
+> ```diff
 > target   = 12                      sabko yahan pahunchna hai, overtake mana
 > position = 10  8  0  5  3
 > speed    =  2  4  1  1  3          jawab 3
@@ -2495,6 +2495,7 @@ Kyun:   akele ghante:  4 -> 96,  2 -> 49,  0 -> 25
 >     if (st.empty() || timeTaken > st.top())                   aage wali ko pakad nahi paayi, naya fleet
 >         st.push(timeTaken);
 >
+> -return st.top();   FISLA: top me to waqt pada hai, sawaal ne GINTI maangi
 > return st.size();
 > ```
 >
