@@ -61,7 +61,7 @@ return -1;                                   range khaali ho gayi: target hai hi
 | Sawaal | Bas ye badla |
 |---|---|
 | [Search Insert](#2-search-insert-position-lc-35) | ant me `return low;` |
-| [First and Last](#3-find-first-and-last-position-lc-34) | mila to `return` nahi: `ans` me likho. Pehla chahiye to `high = mid - 1`, aakhri to `low = mid + 1` |
+| [First and Last](#3-find-first-and-last-position-lc-34) | **BS DO baar chalao.** Mila to `return` nahi:<br>BS 1, pehla: `ans[0] = mid; high = mid - 1;`<br>beech me RESET: `low = 0, high = nums.size() - 1;`<br>BS 2, aakhri: `ans[1] = mid; low = mid + 1;` |
 | [2D Matrix](#7-search-a-2d-matrix-lc-74) | `nums[mid]` ki jagah `matrix[mid / col][mid % col]`, `high = row * col - 1` |
 
 [CODE](../07_BINARY_SEARCH/01_binary_search.cpp)
