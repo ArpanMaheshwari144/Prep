@@ -240,9 +240,11 @@ Input:  nums = [1,2,1,2,3], k = 2
 Output: 7        ([1,2] [2,1] [1,2] [2,3] [1,2,1] [2,1,2] [1,2,1,2])
 ```
 
-**Pehchaan:** "kitne" + "theek k alag". Seedhi window nahi banti: "theek k" pe ye tay hi nahi ki window kab chhoti karni hai.
-`> k` ko `>= k` karke dekho: `[1 2 1]`, k = 2 pe window akele `[1]` tak sikud jaati, `[1 2 1]` aur `[2 1]` kabhi ginte hi nahi.
-"k TAK" pe saaf tay hai (k se zyada hua to chhoti karo). To jo ban sakta hai wahi do baar banao, aur ghatao.
+**Pehchaan:** $\color{red}{\textbf{KITNE + THEEK k alag}}$
+
+- **"Theek k" pe seedhi window nahi banti:** tay hi nahi ki kab chhoti karni hai. `> k` ko `>= k` karke dekho: `[1 2 1]`, k = 2 pe window akele `[1]` tak sikud jaati, `[1 2 1]` aur `[2 1]` kabhi ginte hi nahi.
+- **"k TAK" pe saaf tay hai:** k se zyada hua to chhoti karo.
+- $\color{orange}{\textbf{To k TAK wala do baar banao, aur ghatao.}}$
 
 **TEMPLATE** = theek upar wala K DISTINCT, bas lambai ki jagah ginti, aur do baar bulao
 
