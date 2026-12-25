@@ -269,9 +269,17 @@ Output: 7        ([1,2] [2,1] [1,2] [2,3] [1,2,1] [2,1,2] [1,2,1,2])
 ```
 
 > [!CAUTION]
-> **YE LAAL KYUN: `atMostK(k) - atMostK(k - 1)`**
+> **KITNE + THEEK k ALAG  =  `atMostK(k) - atMostK(k - 1)`**
 >
-> "k tak" wali ginti me k se KAM alag wale tukde bhi ghus aate hain. Wo kitne hain, ye `atMostK(k - 1)` batata hai. Unhe hata do to sirf THEEK k wale bachte hain.
+> ```
+> [1, 2, 1]     theek 2 alag chahiye,  j aakhri 1 pe khada
+>
+> j pe khatam hone wale:    [1,2,1]    2 alag
+>                           [2,1]      2 alag
+>                           [1]        1 alag     <--  ye GHUS GAYA, yahi k - 1 wala hai
+> ```
+>
+> Window "2 TAK" gin sakti hai, "THEEK 2" nahi. Isliye jo k - 1 wale ghus gaye, unhe ghata do.
 
 ```
 nums = 1 2 1,  k = 2                saare 6 tukde, har ek me kitne alag number
