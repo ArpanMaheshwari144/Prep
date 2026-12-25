@@ -82,7 +82,7 @@ i = 3 pe if hota to sirf 2 nikalta, 5 reh jaata.   10 aur 8 stack me hi bache = 
 | | loop | while ki shart | `ans[top]` me | na mile to |
 |---|---|---|---|---|
 | Next Greater | 0 se n - 1 | `nums[st.top()] < nums[i]` | `nums[i]` | -1 |
-| Daily Temperatures | 0 se n - 1 | `<` | `i - tp` (doori) | 0 |
+| Daily Temperatures | 0 se n - 1 | `<` | `i - topp` (doori) | 0 |
 | Next Greater II | 0 se 2n - 1, har jagah `i % n` | `<` | `nums[i % n]` | -1 |
 | Next Smaller | 0 se n - 1 | `>` | `nums[i]` | -1 |
 | Previous Smaller | n - 1 se 0 | `>` | `nums[i]` | -1 |
@@ -109,10 +109,10 @@ Output: [1, 1, 4, 2, 1, 1, 0, 0]
 
 ```
 vector<int> ans(n, 0);                       -1 nahi: garam din na mile to 0 chahiye
-ans[tp] = i - tp;                            value ki jagah doori. 72 (din 5) aaya: ans[4] = 1, ans[3] = 5 - 3 = 2
+ans[topp] = i - topp;                        value ki jagah doori. 72 (din 5) aaya: ans[4] = 1, ans[3] = 5 - 3 = 2
 ```
 
-Stack me INDEX isiliye kaam aaya: doori `i - tp` sirf index se nikalti hai.
+Stack me INDEX isiliye kaam aaya: doori `i - topp` sirf index se nikalti hai.
 
 [CODE](../06_STACK/04_daily_temperatures.cpp)
 
@@ -136,7 +136,7 @@ if (nums.size() == 0) return {};
 vector<int> ans(n, -1);                      size n hi, 2n nahi
 for (int i = 0; i < 2 * n; i++)              do chakkar
     while (!st.empty() && nums[st.top()] < nums[i % n])
-        ans[tp] = nums[i % n];
+        ans[topp] = nums[i % n];
     st.push(i % n);                          TEENO jagah i % n. Sirf i likha to nums[3] array ke bahar
 ```
 
@@ -292,7 +292,7 @@ Output: 10        (index 2 ki height 5: left me index 1 pe ruka, right me index 
 **Upar NEXT SMALLER aur PREVIOUS SMALLER dono copy kar, bas:**
 
 ```diff
-  ans[tp] = i;                                 number ki jagah INDEX
+  ans[topp] = i;                               number ki jagah INDEX
 
 - nextSmaller:  vector<int> ans(n, n);         Next Smaller me -1 tha. Yahan n
   prevSmaller:  vector<int> ans(n, -1);        chhota na mile to -1: left ki deewar index 0 se PEHLE hai
