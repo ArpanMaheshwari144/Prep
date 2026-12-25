@@ -2,6 +2,20 @@
 
 Lagaatar tukda (subarray / substring): j se ek-ek andar lo, window bigde to i se bahar nikaalo. Har element ek baar aata, ek baar jaata.
 
+## `if` ya `while`? Bas dekho: sawaal ne window ki SIZE di hai ya nahi
+
+```
+SIZE DI hai      "lagaatar 3 din ki sabse zyada kamai"         ->  if       ek aaya, ek gaya
+SIZE NAHI di     "sabse lambi substring, koi repeat na ho"     ->  while    kitne nikalenge pata nahi
+
+[2 1 5] 1 3 2   ->   2 [1 5 1] 3 2   ->   2 1 [5 1 3] 2       size 3 hi rehti, bas khisakti
+[a]   ->   [a b]   ->   [a b c]   ->   chhoti   ->   badi     size badalti rehti
+```
+
+Har `k` size nahi hota. "Lagaatar k din" me k size hai. "k character badal sakte ho" me k size NAHI hai.
+
+---
+
 ## Sawaal dekh ke pehchaan
 
 > [!IMPORTANT]
@@ -85,45 +99,33 @@ return ans                                       khaali string ho to 0
 
 ## 2. LONGEST REPEATING CHARACTER REPLACEMENT (LC-424)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string + k · **SHART:** lagaatar tukda, koi bhi k TAK character badal ke sab same · **LAUTANA:** sabse LAMBE ki length
+Koi bhi k tak character badal ke sab same karne hain. Sabse lambi aisi substring ki length nikaalo.
 
 ```
-Input:  s = "AABABBA", k = 1
-Output: 4        ("AABA" me ek B ko A banaya)
+"AABABBA",  k = 1   ->   4
+
+A A B A       A 3 baar, B 1 baar.   4 - 3 = 1 badalna, k = 1 hai, chalega
 ```
 
-**Pehchaan:** "sabse lambi" + "k badal sakte" = window. Window me jo sabse zyada baar hai use rakho, baaki sab badlo.
+**Pehchaan:** substring + sabse lambi = sliding window.
 
-**Upar NO-REPEAT copy kar, bas kharab tab jab k se zyada badalne padein:**
+**`maxFreq` kyun?** Aankh ko dikh raha ki `AABA` me badalna B ko hai. Code ko nahi dikhta, wo aise ginta hai:
 
-```
-int maxLen = INT_MIN, maxFreq = INT_MIN;
-mp[s[j]]++;
-maxFreq = max(maxFreq, mp[s[j]]);            window me sabse zyada wala kitni baar aaya
+`(j - i + 1) - maxFreq` = poori window me se sabse zyada wala hata do, jo bacha wahi badalna hai.
 
-while (j - i + 1 - maxFreq > k)              length - maxFreq = kitne badalne padenge.  k se zyada = kharab
-    mp[s[i]]--;
-    if (mp[s[i]] == 0) mp.erase(s[i]);
-    i++;                                     yahan maxFreq ghatana NAHI (neeche dekh)
-
-if (j - i + 1 - maxFreq <= k)                NO-REPEAT me ye if nahi tha.  Yahan bhi hamesha sach hota hai:
-    maxLen = max(maxLen, j - i + 1);         while isi shart ko theek karke nikla hai
-return maxLen;
-```
-
-**Character nikla, phir bhi `maxFreq` ghataya nahi. Galat kyun nahi hota**
+**TEMPLATE** (upar NO-REPEAT hi, bas `maxFreq` naya)
 
 ```
-"AABABBA", k = 1
-
-j = 3   [A A B A]        maxFreq 3,   4 - 3 = 1 <= 1                    maxLen 4
-j = 4   [A A B A B]      5 - 3 = 2 > 1,  A nikla                        window [A B A B]
-        [A B A B] me asli sabse zyada 2 hai, par maxFreq 3 hi raha
-        4 - 3 = 1 <= 1,  max(4, 4) = 4                                  kuch nahi badla
-
-Purana maxFreq zyada se zyada wahi length dobara likhwata hai jo pehle mil chuki.
-maxLen 5 tabhi banega jab koi character sach me 4 baar aaye, aur tab maxFreq khud 4 ho jaata.
+map mp,  i = 0,  j = 0,  maxFreq = 0,  ans = INT_MIN
+while (j < n)   mp[s[j]]++,   maxFreq = max(maxFreq, mp[s[j]])
+    while (j - i + 1 - maxFreq > k)                 k se zyada badalne pad rahe
+        mp[s[i]]--,   0 ho gaya to erase,   i++
+    if (j - i + 1 - maxFreq <= k)   ans = max(ans, j - i + 1)
+    j++
+return ans
 ```
+
+`maxFreq` ghataya nahi, phir bhi chalta hai, sirf isliye ki sabse LAMBI poochhi hai. KITNI poochha hota to galat aata.
 
 [CODE](../02_SLIDING_WINDOW/04_char_replacement.cpp)
 
