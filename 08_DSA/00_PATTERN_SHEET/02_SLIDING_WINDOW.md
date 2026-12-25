@@ -60,40 +60,23 @@ Kaam ek hi: window kharab hui to left se nikaalo, jawab while ke BAAD likho (len
 
 ## 1. LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (LC-3)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** lagaatar tukda, koi character repeat nahi · **LAUTANA:** sabse LAMBE ki length, khaali string pe 0
+Sabse lambi substring ki length nikaalo jisme koi character repeat na ho.
 
 ```
-Input:  s = "abcabcbb"
-Output: 3        ("abc")
+"abcabcbb"  ->  3   (abc)
+"abcd"      ->  4   (abcd)
 ```
 
-**Pehchaan:** lagaatar tukda + "sabse lamba" = window. Jo character abhi aaya wahi do baar ho gaya = kharab.
+**Pehchaan:** substring + sabse lambi = sliding window. Basic wala, koi chhupi shart nahi.
 
 **TEMPLATE** (parivaar 1 ke baaki sab isi ki copy hain)
 
 ```
-unordered_map<char, int> mp;                 window me kaun kitni baar
-int ans = INT_MIN, i = 0, j = 0;
-
-while (j < s.size())
-    mp[s[j]]++;
-    while (mp[s[j]] > 1)                     kharab = jo abhi aaya wahi do baar.  while kyun: neeche
-        mp[s[i]]--;                          0 pe erase nahi chahiye: shart mp[s[j]] dekhti, mp.size() nahi
-        i++;                                 ghatane ke BAAD, warna s[i] agla character ban jaata
-    ans = max(ans, j - i + 1);               while ke BAAD, bina if: while ruka matlab window ab theek hai
-    j++;
-
-return ans == INT_MIN ? 0 : ans;             khaali string pe loop chala hi nahi, to 0
-```
-
-**`if` kyun nahi, `while` kyun**
-
-```
-s = a b b a,   j = 2 (doosra b aaya)
-
-[a b b]    b do baar, a nikla       ->  a [b b]    b ab bhi do baar, purana b nikla  ->  a b [b]    theek
-
-ek aaya, DO nikle.  if hota to a [b b] pe hi ruk jaata, aur aage [b b a] = 3 likh deta.  Sahi 2.
+map mp,  i = 0,  j = 0,  ans = INT_MIN
+while (j < n)   mp[s[j]]++
+    while (mp[s[j]] > 1)   mp[s[i]]--, i++       kitne nikalenge pata nahi, isliye while
+    ans = max(ans, j - i + 1),  j++
+return ans                                       khaali string ho to 0
 ```
 
 [CODE](../02_SLIDING_WINDOW/03_longest_no_repeat.cpp)
