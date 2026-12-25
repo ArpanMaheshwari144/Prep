@@ -1,999 +1,351 @@
-## PATTERN 4 — PREFIX SUM
+# PATTERN 4: PREFIX SUM
 
-> [!CAUTION]
-> ## Arpan bhai, ye PREFIX SUM hai.
->
-> Chalta jod pehle se rakh lo, phir kisi bhi tukde ka jod ek ghatao se: `sum[j] - sum[i - 1]`.
+Shuru se yahan tak ka jod chalta rakho. Kisi bhi tukde ka jod = abhi ka jod - peeche ka jod.
 
-<br>
+## Sawaal dekh ke pehchaan
 
-> [!IMPORTANT]
-> **KAB:**
->
-> ```
-> SAWAAL ME YE SHABD                    KYA RAKHO                     JAISE
->
-> left ka jod = right ka jod            totalSum, chalta leftSum      Pivot Index
-> khud ko chhod ke sabka guna           left ka guna, right ka guna   Product Except Self
-> kitne tukde ka jod THEEK k            mp: sum -> kitni baar         Subarray Sum K
-> tukda k se poora kate                 mp: rem -> kitni baar         Divisible by K
-> tukde ka XOR k                        mp: xor -> kitni baar         XOR K
-> SABSE LAMBA tukda, jod k              mp: sum -> pehla index        Longest Sum K
->
-> SABSE BADA jod                        prefix nahi, Kadane           10 KADANE
-> ```
+| Sawaal me ye dikha | Ye lagao | Sawaal |
+|---|---|---|
+| left ka jod = right ka jod | totalSum + chalta leftSum | Pivot Index |
+| khud ko chhod ke sabka guna, division mana | left ka guna x right ka guna | Product Except Self |
+| chalte jod ka sabse bada | `sum +=`, phir max | Highest Altitude |
+| KITNE tukde ka jod theek k, minus bhi hain | map: jod -> kitni baar, `mp[0] = 1` | Subarray Sum K |
+| kitne tukde k se poore kat-te | map: rem -> kitni baar | Divisible by K |
+| kitne tukde ka XOR k | map: xor -> kitni baar | XOR K |
+| SABSE LAMBA tukda, jod theek k | map: jod -> pehla index, `mp[0] = -1` | Longest Sum K |
+| sabse lamba tukda jisme do cheez BARABAR (jeet / haar) | ek ko +1, doosre ko -1, phir Longest Sum K, k = 0 | Longest Sum K |
+| kitne tukde ka sabse bada number theek K | deewar ka index, K ka index | Max == K |
 
+**Kab NAHI:** jod SABSE BADA maanga = Kadane (10). Sab number positive aur jod ki had (>= / <=) = sliding window (02). Minus aate hi window nahi chalti, tab yahi.
 
+---
 
+## 1. FIND PIVOT INDEX (LC-724)
 
-<br>
-<br>
-<br>
-<br>
+Wo pehla index lautao jahan left ke sab numbers ka jod = right ke sab numbers ka jod.
+Us index ka apna number kisi taraf nahi ginta. Na mile to -1.
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: ASSIGN PEHLE, UPDATE BAAD  ════════</h2>
-
-> [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Find Pivot Index (LC-724) -> Product of Array Except Self (LC-238).**
->
-> i pe khade ho, KHUD ko chhod ke left wala aur right wala. PEHLE use karo, PHIR apna jodo.
-
-### ▸ FIND PIVOT INDEX (LC-724)
-
-**SAWAAL**
-
-Ek array diya hai.
-Wo pehla index lautao jahan uske left ke sabhi numbers ka jod, right ke sabhi numbers ke jod ke barabar ho.
-Us index ka apna number kisi bhi taraf nahi gina jaata.
-Aisa index na mile to -1.
-
-**Example 1**
 ```
 Input:  nums = [1,7,3,6,5,6]
-Output: 3
-Kyun:   index :  0  1  2  3  4  5
-        nums  :  1  7  3  6  5  6
-        index 3 (6): left 1+7+3 = 11, right 5+6 = 11. Barabar, aur isse pehle koi index barabar nahi.
+Output: 3        (left 1 + 7 + 3 = 11, right 5 + 6 = 11)
 ```
 
-**Example 2**
+**Pehchaan:** "left ka jod = right ka jod". Right ka jod alag se nahi nikaalna: total me se left aur khud ko ghata do.
+
+**TEMPLATE** (yahi soch aage Product Except Self me: pehle use karo, phir apna jodo)
+
 ```
-Input:  nums = [1,2,3]
-Output: -1
-Kyun:   index 0: left 0, right 5.  index 1: left 1, right 3.  index 2: left 3, right 0.
-        kahin barabar nahi, isliye -1.
-```
+int totalSum = saare numbers ka jod;         28
+int leftSum = 0;
 
-**Example 3**
-```
-Input:  nums = [2,1,-1]
-Output: 0
-Kyun:   index 0 (2): left me kuch nahi = 0, right 1 + (-1) = 0. Barabar, isliye 0.
-```
+for (int i = 0; i < nums.size(); i++)
+    int rightSum = totalSum - leftSum - nums[i];     i = 3:  28 - 11 - 6 = 11
+    if (leftSum == rightSum) return i;
+    leftSum += nums[i];                      jaanch ke BAAD, warna pivot khud left me gin jaata
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> index :  0   1   2   3   4   5
-> nums  :  1   7   3   6   5   6               jawab index 3
->
-> int totalSum = sabka jod;                    28
-> int leftSum = 0;
->
-> for (int i = 0; i < nums.size(); i++)
->
->     int rightSum = totalSum - leftSum - nums[i];       i 3:  28 - 11 - 6 = 11
->
->     if (leftSum == rightSum)
->         return i;                            11 = 11
->
->     leftSum += nums[i];                      BAAD me, warna pivot khud left me gin jaata
->
-> return -1;
-> ```
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int pivotIndex(vector<int> &nums) {         // index jahan left sum == right sum (khud kisi taraf nahi)
-    int totalSum = 0;
-    int leftSum = 0;
-    for (int &it : nums)
-        totalSum += it;                     // pehle poora total
-    for (int i = 0; i < nums.size(); i++) {
-        int rightSum = totalSum - leftSum - nums[i];   // ★ right = total - left - khud
-        if (leftSum == rightSum)
-            return i;                       // pehla aisa index
-        leftSum += nums[i];                 // ★ leftSum BAAD me: check ke baad hi khud ko left me jodo
-    }
-    return -1;
-}
+return -1;
 ```
 
-</details>
+[CODE](../04_PREFIX_SUM/01_pivot_index.cpp)
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal PRODUCT EXCEPT SELF (LC-238) me. Soch wahi, "pehle use karo, phir apna jodo". Code alag:
-> ```
-> jod ki jagah GUNA, 1 se shuru
-> do baar: left se, phir right se
-> ```
+---
 
-**Milte-julte (mann ho to):** LC-1991 Find the Middle Index in Array
+## 2. PRODUCT OF ARRAY EXCEPT SELF (LC-238)
 
+Har index i ke liye ans[i] = nums[i] ko chhod ke baaki sabka guna. Division nahi lagana, O(n).
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ PRODUCT OF ARRAY EXCEPT SELF (LC-238)
-
-**SAWAAL**
-
-Ek array diya hai.
-Har index i ke liye ans[i] = baaki sabhi numbers ka guna (nums[i] ko chhod ke).
-Division nahi lagana, O(n) me karna hai.
-
-**Example 1**
 ```
 Input:  nums = [1,2,3,4]
 Output: [24,12,8,6]
-Kyun:   ans[0] = 2 x 3 x 4 = 24      (1 ko chhod ke)
-        ans[1] = left 1 x right 3x4 = 12
-        ans[2] = 1 x 2 x 4 = 8,  ans[3] = 1 x 2 x 3 = 6
 ```
 
-**Example 2**
+**Pehchaan:** "khud ko chhod ke" = mere left wale sab x mere right wale sab.
+Sabka guna nikaal ke khud se bhaag dena mana hai (aur 0 ho to bhaag chalta bhi nahi).
+
+**TEMPLATE** = Pivot wali soch (pehle likho, phir apna milao), jod ki jagah guna, aur do baar: left se, phir right se
+
 ```
-Input:  nums = [-1,1,0,-3,3]
-Output: [0,0,9,0,0]
-Kyun:   index 2 pe 0 hai. Jo bhi index 0 ko saath gine, uska guna 0.
-        sirf ans[2] me 0 chhoot-ta hai: -1 x 1 x -3 x 3 = 9.
-```
+int n = nums.size();
+vector<int> left(n, 1), right(n, 1), ans(n, 1);
 
-**Example 3**
-```
-Input:  nums = [2,3]
-Output: [3,2]
-Kyun:   ans[0] = baaki sirf 3,  ans[1] = baaki sirf 2.
-```
+int prod = 1;                                index 0 ke left me koi nahi, guna me 1 se kuch nahi badalta
+for (int i = 0; i < n; i++)
+    left[i] = prod;                          PEHLE likho, phir guna: khud andar nahi ghusna chahiye
+    prod *= nums[i];                         left  =  1   1   2   6
 
-**JOD ↑**
+prod = 1;                                    wapas 1, warna left ka bacha 24 saath chala jaata
+for (int i = n - 1; i >= 0; i--)
+    right[i] = prod;
+    prod *= nums[i];                         right =  24  12  4   1
 
-<details open><summary>Jod dekh</summary>
-
-upar PIVOT ka bhai.
-- Pivot me left ka jod rakha aur khud ko check ke baad joda. Yahan left aur right ka guna chahiye: khud ko kab milaoge?
-- copy pe [2,3] chala: har index pe left ka guna aur right ka guna alag-alag likh.
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** (PIVOT wali soch, jod ki jagah GUNA, aur do baar: left se, phir right se)
->
-> ```
-> nums :  1  2  3  4                  jawab [24, 12, 8, 6]        division mana
->
-> int n = nums.size();
-> vector<int> left(n, 1), right(n, 1), ans(n, 1);
->
-> int prod = 1;
-> for (int i = 0; i < n; i++)
->     left[i] = prod;                 pehle likho, phir guna: khud nahi ghusna chahiye
->     prod *= nums[i];                left = 1  1  2  6
->
-> prod = 1;                           wapas 1, warna left ka bacha 24 saath chala jaata
-> for (int i = n - 1; i >= 0; i--)
->     right[i] = prod;
->     prod *= nums[i];                right = 24  12  4  1
->
-> for (int i = 0; i < n; i++)
->     ans[i] = left[i] * right[i];    24  12  8  6
->
-> return ans;
-> ```
-
-<br>
-
-> [!IMPORTANT]
-> **O(1) extra (follow-up):** left ko seedha ans me likho, right-pass me ans[i] *= prod (alag right[] nahi)
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<int> productExceptSelf(vector<int> &nums) {
-    int n = nums.size();
-    vector<int> left(n, 1);
-    vector<int> right(n, 1);
-    vector<int> ans(n, 1);
-    int prod = 1;                           // prod=1 se: index 0 ke left me koi nahi
-    for (int i = 0; i < n; i++) {
-        left[i] = prod;                     // ★ ASSIGN PEHLE
-        prod *= nums[i];                    // ★ UPDATE BAAD: warna khud ka element bhi product me
-    }
-    prod = 1;                               // reset: left-pass ka bacha product saath mat lao
-    for (int i = n - 1; i >= 0; i--) {      // peeche se: n-1 se 0 tak
-        right[i] = prod;                    // yahan bhi assign PEHLE
-        prod *= nums[i];
-    }
-    for (int i = 0; i < n; i++)
-        ans[i] = left[i] * right[i];        // combine
-    return ans;
-}
+for (int i = 0; i < n; i++)
+    ans[i] = left[i] * right[i];             24  12  8  6
+return ans;
 ```
 
-</details>
+Extra jagah O(1) maange to: left ko seedha ans me likho, right wale chakkar me `ans[i] *= prod`.
 
-**Milte-julte (mann ho to):** LC-2574 Left and Right Sum Differences
+[CODE](../04_PREFIX_SUM/03_product_except_self.cpp)
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: ASSIGN PEHLE, UPDATE BAAD  ────────────</b></p>
+---
 
-<br>
-<br>
-<br>
-<br>
+## 3. FIND THE HIGHEST ALTITUDE (LC-1732)
 
-#### ── AKELA SAWAAL: HIGHEST ALTITUDE ──
+Cyclist 0 altitude se shuru. gain[i] = agle point tak kitna chadha ya utra. Raaste ki sabse unchi altitude.
 
-> [!CAUTION]
-> **Arpan bhai, trick: seedha running sum.**
-
-### ▸ FIND THE HIGHEST ALTITUDE (LC-1732)
-
-**SAWAAL**
-
-Ek cyclist 0 altitude se shuru karta hai.
-gain[i] batata hai ki agle point tak altitude kitni badhi ya ghati.
-Raste me sabse unchi altitude kitni thi, wo lautao.
-
-**Example 1**
 ```
 Input:  gain = [-5,1,5,0,-7]
-Output: 1
-Kyun:   altitude :  0  -5  -4   1   1  -6
-        sabse unchi 1.
+Output: 1        (altitude: 0  -5  -4  1  1  -6)
 ```
 
-**Example 2**
+**Pehchaan:** altitude = gain ka chalta jod. Bas uska sabse bada.
+
+**TEMPLATE**
+
 ```
-Input:  gain = [-4,-3,-2,-1,4,3,2]
-Output: 0
-Kyun:   altitude :  0  -4  -7  -9  -10  -6  -3  -1
-        aage sab neeche hi rahi, sabse unchi shuru wali 0.
-```
+int sum = 0;
+int maxi = 0;                                INT_MIN nahi: shuru ki altitude 0 bhi ginti me hai.
+                                             [-4,-3,-2,-1,4,3,2] pe INT_MIN se -1 aata, sahi 0
+for (int i = 0; i < gain.size(); i++)
+    sum += gain[i];
+    maxi = max(maxi, sum);
 
-**Example 3**
-```
-Input:  gain = [1,2]
-Output: 3
-Kyun:   altitude :  0  1  3. Sabse unchi 3.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> gain     :      -5   1   5   0   -7          jawab 1
-> altitude :  0   -5  -4   1   1   -6
->
-> int sum = 0;
-> int maxi = 0;                                shuru ki altitude 0 bhi ginti me, INT_MIN nahi (Example 2: -1 aata, sahi 0)
->
-> for (int i = 0; i < gain.size(); i++)
->     sum += gain[i];                          i 2:  -4 + 5 = 1
->     maxi = max(maxi, sum);                   1
->
-> return maxi;
-> ```
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int largestAltitude(vector<int> &gain) {    // running sum chalao, max track (simple prefix)
-    int sum = 0;
-    int maxi = 0;                           // ★ sum=0, maxi=0: shuru ki altitude 0 bhi gino (sab -ve -> 0)
-    for (int i = 0; i < gain.size(); i++) {
-        sum += gain[i];
-        maxi = max(maxi, sum);
-    }
-    return maxi;
-}
+return maxi;
 ```
 
-</details>
+[CODE](../04_PREFIX_SUM/02_highest_altitude.cpp)
 
-**Milte-julte (mann ho to):** LC-1480 Running Sum of 1d Array
+---
 
+## 4. SUBARRAY SUM EQUALS K (LC-560)
 
+Kitne lagaatar tukde hain jinka jod theek k ho. Minus number bhi ho sakte hain.
 
-<br>
-<br>
-<br>
-<br>
-
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: PREFIX + MAP (ginti)  ════════</h2>
-
-> [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Subarray Sum Equals K (LC-560) -> Subarray Sums Divisible by K (LC-974) -> Count Subarrays with XOR K -> Longest Subarray with Sum K.**
->
-> Chaaron me wahi khel: chalta jod, aur map me peeche ka jod. PEHLE dhoondho, PHIR apna daalo.
-
-### ▸ SUBARRAY SUM EQUALS K (LC-560)
-
-**SAWAAL**
-
-Ek array aur ek number k diya hai.
-Kitne lagaatar subarray hain jinka jod theek k ke barabar ho, wo ginti lautao.
-Array me minus number bhi ho sakte hain.
-
-**Example 1**
 ```
 Input:  nums = [1,2,3], k = 3
-Output: 2
-Kyun:   [1,2] = 3 aur [3] = 3.
-        baaki [1]=1, [2]=2, [2,3]=5, [1,2,3]=6, koi 3 nahi.
+Output: 2        ([1,2] aur [3])
 ```
 
-**Example 2**
-```
-Input:  nums = [1,1,1], k = 2
-Output: 2
-Kyun:   [1,1] (index 0-1) aur [1,1] (index 1-2). alag jagah = alag gine. = 2.
-```
+**Pehchaan:** "kitne tukde" + "jod theek k" + minus number.
+Sliding window nahi: window tab chalti jab andar lene se jod badhe aur nikaalne se ghate. Minus aate hi ye toot jaata, jod bada ho gaya to left se nikaalun ya rukun (aage ka minus khud ghata dega), koi batane wala nahi.
+Isliye: har index pe poochho, "peeche kahan-kahan jod `sum - k` tha?" Wahan ke BAAD se yahan tak ka tukda theek k ka hai.
 
-**Example 3**
-```
-Input:  nums = [1,-1,0], k = 0
-Output: 3
-Kyun:   [1,-1] = 0,  [0] = 0,  [1,-1,0] = 0.  = 3.
-        (minus number ki wajah se lamba subarray bhi 0 pe wapas aa jaata hai.)
-```
+**TEMPLATE** (yahi aage Divisible, XOR, Longest me copy hoga)
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+```diff
+  unordered_map<int, int> mp;                  shuru se yahan tak ka jod  ->  kitni baar bana
+  int sum = 0, count = 0;
+- mp[0] = 1;
 
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> nums :  1  2  3,   k = 3            jawab 2         [1, 2]  aur  [3]
->
-> mp = {shuru se yahan tak ka jod  ->  kitni baar aaya}
->
-> mp[0] = 1;                          warna shuru wala [1, 2] chhoot jaata
-> int sum = 0,  count = 0;
->
-> for (int i = 0; i < nums.size(); i++)
->     sum += nums[i];
->     count += mp[sum - k];           index 2 pe: sum 6, 6 - 3 = 3, wo index 1 pe bana tha  ->  [3] mila
->     mp[sum]++;                      PEHLE dhoondho, PHIR apna daalo
->
-> return count;
-> ```
-
-> [!CAUTION]
-> ```
-> tukda = abhi ka sum - peeche ka sum = k     ->     peeche ka sum = sum - k     (k - sum nahi)
-> ```
->
-> **SW kyun nahi:** minus number aa sakte hain.
-
-<details><summary>Dry run: sum - k kyun chalta hai (khol)</summary>
-
-sum - k peeche kahin sum ban ke map me pada hai, to wahan ke BAAD se yahan tak ka jod theek k hai.
-
-```
-[1,2,3], k=3      shuru: mp = {0:1}
-  i=0: sum = 1       1 - 3 = -2   map me nahi
-  i=1: sum = 1+2 = 3 3 - 3 =  0   map me hai -> yahan tak ka sum 3 hai, aur sum me se 3 ghataya
-                                    tabhi 0 aaya -> [1,2] ka jod 3              count = 1
-  i=2: sum = 6       6 - 3 =  3   map me hai (i=1 pe sum 3 tha) -> uske baad se yahan tak = [3]
-                                    ka jod 3                                     count = 2
+  for (int i = 0; i < nums.size(); i++)
+      sum += nums[i];
+      count += mp[sum - k];                    sum - k, k - sum nahi (neeche dekh)
+      mp[sum]++;                               PEHLE dhoondho, PHIR apna daalo.  Ulta kiya to [1], k = 0 pe
+                                               sum - k = 1 khud hi map me mil jaata: 1 aata, sahi 0
+  return count;
 ```
 
-</details>
+**Ye laal kyun:** kuch bhi lene se PEHLE ka jod 0 hai. Wo bhi ek "peeche ka jod" hai, index -1 pe khada, aur ek baar ban chuka hai. Map me ginti rakhte hain, isliye 1.
 
-<details><summary><b>CODE</b> (poora)</summary>
+```
+index :   -1     0     1     2
+nums  :          1     2     3           k = 3
+sum   :    0     1     3     6
 
-```cpp
-int subarraySum(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -> count}
-    unordered_map<int, int> mp;
-    int sum = 0, count = 0;
-    mp[0] = 1;                              // ★ START zaroori: jab sum khud == k, tab prefix-0 chahiye
-                                            //   e.g. [1,1,1], k=2: i=1 pe sum 2, sum-k = 0 -> mp[0] na ho to [1,1] (index 0-1) chhoot jaata, jawab 1 aata (sahi 2)
-    for (int i = 0; i < nums.size(); i++) {
-        sum += nums[i];                     // running sum
-        count += mp[sum - k];               // ★ sum - k (k - sum NAHI): abhi 15 km - aakhri tukda 5 =
-                                            //   10 pe tukda shuru -> "10 kitni baar dikha?" BADA pehle
-                                            //   (two sum ka "target - x" ulta yahan mat lagao)
-        mp[sum]++;                          // check ke BAAD daalo
-                                            // ★ pehle daala to [1], k = 0 pe sum - k = 1 khud hi map me mil jaata = 1, sahi 0
-    }
-    return count;
-}
+i = 1    sum 3,   3 - 3 = 0 chahiye      wo index -1 wala 0 hai     ->  [1 2]   (shuru se yahan tak)
+i = 2    sum 6,   6 - 3 = 3 chahiye      index 1 pe bana tha        ->  [3]
+
+mp[0] = 1 na ho to shuru se shuru hone wala [1 2] chhoot jaata:  1 aata, sahi 2.
 ```
 
-</details>
+**`sum - k` kyun, `k - sum` kyun nahi**
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal DIVISIBLE BY K (LC-974) me. Yahi code copy kar, bas sum ki jagah uska REM:
-> ```
-> int rem = (sum % k + k) % k;
-> count += mp[rem];                   wahi rem pehle aaya = beech ka tukda k se poora kata
-> mp[rem]++;
-> ```
+```
+tukde ka jod  =  abhi ka sum  -  peeche ka sum  =  k        to        peeche ka sum  =  sum - k
 
-**Milte-julte (mann ho to):** LC-930 Binary Subarrays With Sum · LC-437 Path Sum III
+Two Sum me "target - x" dhoondhte the.  Yahan ulta hai: bada (abhi ka sum) pehle, usme se k ghatao.
+```
 
+[CODE](../04_PREFIX_SUM/07_subarray_sum_k.cpp)
 
+---
 
-<br>
+## 5. SUBARRAY SUMS DIVISIBLE BY K (LC-974)
 
-<p align="center">████████████████</p>
+Kitne lagaatar tukde hain jinka jod k se poora kat jaaye. Minus number bhi hain.
 
-<br>
-
-### ▸ SUBARRAY SUMS DIVISIBLE BY K (LC-974)
-
-**SAWAAL**
-
-Ek array (plus aur minus dono) aur ek number k diya hai.
-Kitne lagaatar subarray hain jinka jod k se poora kat jaaye (sum % k == 0), wo ginti lautao.
-
-**Example 1**
 ```
 Input:  nums = [1,2,3], k = 3
-Output: 3
-Kyun:   [3] = 3,  [1,2] = 3,  [1,2,3] = 6   -> teeno 3 se kat-te
-        [1] = 1,  [2] = 2,    [2,3] = 5     -> nahi kat-te
+Output: 3        ([3], [1,2], [1,2,3])
 ```
 
-**Example 2**
-```
-Input:  nums = [4,5,0,-2,-3,1], k = 5
-Output: 7
-Kyun:   [5], [5,0], [5,0,-2,-3], [0], [0,-2,-3], [-2,-3], [4,5,0,-2,-3,1]
-        in saaton ka jod 5, 5, 0, 0, -5, -5, 5: sab 5 se kat-te.
-```
+**Pehchaan:** "kitne tukde" + "k se poora kate" = Subarray Sum K hi, bas map me jod nahi, jod ka rem.
 
-**Example 3**
+**Upar SUBARRAY SUM K copy kar, bas:**
+
 ```
-Input:  nums = [5], k = 9
-Output: 0
-Kyun:   ek hi subarray [5], jod 5, 9 se nahi kat-ta.
+int rem = (sum % k + k) % k;                 rem chalte SUM ka, ek number ka nahi.
+                                             + k: C++ me minus ka % minus aata (-1 % 3 = -1), key galat banti
+count += mp[rem];                            sum - k nahi, WAHI rem dhoondho
+mp[rem]++;
 ```
 
-**JOD ↑**
+**WAHI rem kyun**
 
-<details open><summary>Jod dekh</summary>
+```
+nums = 4 5 0,  k = 5
 
-upar SUBARRAY SUM = K ka bhai.
-- Wahan map me sum rakha aur sum - k dhoondha. Yahan "k se poora kate" chahiye: map me kya rakhoge, kya dhoondhoge?
-- copy pe [4,5,0], k = 5 chala: har i pe sum aur uska 5 wala bacha likh.
+i = 0    sum 4     rem 4
+i = 1    sum 9     rem 4      wahi rem pehle bhi aaya.  Ghataya to rem kat gaya:  9 - 4 = 5,  [5] poora kata
 
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SUBARRAY SUM K hi copy kar, bas map me jod nahi, uska rem
->
-> ```
-> nums :  1  2  3,   k = 3            jawab 3         [3]  [1, 2]  [1, 2, 3]
->
-> mp[0] = 1;                          [3] akela: rem 0, ye na ho to 0 aata (sahi 1)
->
-> for (auto &it : nums)
->     sum += it;
->     int rem = (sum % k + k) % k;    rem chalte SUM ka, ek number ka nahi.  + k kyun: -1 % 3 = -1
->     count += mp[rem];               sum - k nahi, WAHI rem dhoondho
->                                     rem 1, 0, 0     mila 0, phir 1, phir 2  =  3
->     mp[rem]++;
->
-> return count;
-> ```
->
-> **WAHI rem kyun:** `[4, 5, 0]`, k = 5: sum 4 ka rem 4, sum 9 ka bhi rem 4. Ghatane pe rem kat gaya: 9 - 4 = 5, beech ka tukda k se poora kata.
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int subarraysDivByK(vector<int> &nums, int k) {   // count subarrays jinka sum % k == 0
-    unordered_map<int, int> mp;
-    int sum = 0, count = 0;
-    mp[0] = 1;                              // ★ SEED (khaali prefix): shuru se hi divisible wala bhi gino
-                                            //   e.g. [5], k=5: sum 5, remainder 0 -> mp[0] na ho to [5] gina hi nahi, jawab 0 aata (sahi 1)
-    for (auto &it : nums) {
-        sum += it;                          // pehle sum += , PHIR rem nikaalo
-        int rem = ((sum) % k + k) % k;      // ★ +k phir %k: negative sum ka % negative aata
-        count += mp[rem];                   // = subarray-sum-k, bas KEY = remainder (sum ki jagah)
-        mp[rem]++;                          // ★ count ke BAAD: pehle ++ kiya to [5], k=5 pe khud ko bhi gin leta = 2, sahi 1
-    }
-    return count;
-}
+do jagah ka rem same  =  beech ke tukde ka jod k se poora kat-ta hai.
+mp[0] = 1 yahan bhi:  rem 0 = shuru se yahan tak ka jod khud kat gaya.  [5], k = 5 pe iske bina 0 aata, sahi 1
 ```
 
-</details>
+[CODE](../04_PREFIX_SUM/04_subarray_sums_div_k.cpp)
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal XOR K me. SUBARRAY SUM K hi copy kar, bas:
-> ```
-> sum += it      ki jagah  xorr ^= it
-> mp[sum - k]    ki jagah  mp[xorr ^ k]
-> ```
+---
 
-**Milte-julte (mann ho to):** LC-523 Continuous Subarray Sum
+## 6. COUNT SUBARRAYS WITH XOR K
 
+Kitne lagaatar tukde hain jinke saare numbers ka XOR theek k ho.
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ COUNT SUBARRAYS WITH XOR K
-
-**SAWAAL**
-
-Ek array aur ek number k diya hai.
-Kitne lagaatar subarray hain jinke saare numbers ka XOR theek k ke barabar ho, wo ginti lautao.
-
-**Example 1**
 ```
 Input:  nums = [4,2,2,6,4], k = 6
-Output: 4
-Kyun:   [4,2] = 6,  [2,2,6] = 6,  [6] = 6,  [4,2,2,6,4] = 6
-        (poore me 4^4 aur 2^2 kat gaye, bacha 6). Kul 4.
+Output: 4        ([4,2], [2,2,6], [6], [4,2,2,6,4])
 ```
 
-**Example 2**
-```
-Input:  nums = [5,6,7,8,9], k = 5
-Output: 2
-Kyun:   [5] = 5, aur poora [5,6,7,8,9] = 5 (5^6=3, ^7=4, ^8=12, ^9=5).
-        baaki kisi subarray ka XOR 5 nahi aata.
-```
+**Pehchaan:** "kitne tukde" + "XOR theek k" = Subarray Sum K hi, bas jod ki jagah XOR.
 
-**Example 3**
+**Upar SUBARRAY SUM K copy kar, bas:**
+
 ```
-Input:  nums = [1,1,1], k = 1
-Output: 4
-Kyun:   teen akele [1], aur [1,1,1] = 1.  [1,1] = 0, wo nahi gina.
+xorr ^= it;                                  sum += ki jagah
+count += mp[xorr ^ k];                       sum - k ki jagah.  XOR me "ghatana" bhi XOR hi hai:  x ^ x = 0
+mp[xorr]++;
 ```
 
-**JOD ↑**
+```
+beech ka XOR  =  abhi ka ^ peeche ka  =  k        to        peeche ka  =  abhi ka ^ k
 
-<details open><summary>Jod dekh</summary>
-
-upar SUBARRAY SUM = K aur DIVISIBLE BY K ka bhai.
-- Subarray sum = k me beech ka jod = abhi ka sum - peeche ka sum. XOR me ye "ghatana" kaise hoga?
-- copy pe [4,2,2], k = 2 chala: har i pe abhi tak ka XOR likh, phir dekh kaunse tukdon ka XOR 2 hai.
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SUBARRAY SUM K hi copy kar, bas jod ki jagah XOR
->
-> ```
-> nums :  4  2  2  6  4,   k = 6      jawab 4         [4, 2]  [2, 2, 6]  [6]  [4, 2, 2, 6, 4]
->
-> mp[0] = 1;
->
-> for (auto &it : nums)
->     xorr ^= it;
->     count += mp[xorr ^ k];          index 1 pe: 4 ^ 2 = 6,  6 ^ 6 = 0, mp me hai  ->  [4, 2] mila
->     mp[xorr]++;
->
-> return count;
-> ```
-
-<br>
-
-> [!IMPORTANT]
-> **`xorr ^ k` kyun:** `x ^ x = 0`, yaani XOR me "ghatana" bhi XOR hi hai.
->
-> ```
-> beech ka XOR = abhi ka ^ peeche ka = k     ->     peeche ka = abhi ka ^ k
->
-> index 3 pe:   xorr = 2,   2 ^ 6 = 4,   4 pehle 2 baar bana     ->     count += 2     [2, 2, 6]  [6]
-> ```
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int subarrayXorK(vector<int> &nums, int k) {
-    unordered_map<int, int> mp;
-    mp[0] = 1;                              // shuru se hi XOR == k wala subarray bhi gino
-                                            //   e.g. [4], k=4: xor 4, 4^k = 0 -> mp[0] na ho to [4] chhoot jaata, jawab 0 aata (sahi 1)
-    int xorr = 0, count = 0;
-    for (auto &it : nums) {
-        xorr ^= it;                         // abhi tak ka XOR
-        count += mp[xorr ^ k];              // ★ pichhla XOR jo chahiye, kitni baar dikha
-        mp[xorr]++;                         // abhi wala map me, lookup ke BAAD
-                                            // ★ pehle daalta to [5], k = 0 pe xorr ^ k = 5 khud hi mil jaata = 1 ginta, sahi 0
-    }
-    return count;
-}
+index 3 pe:   xorr = 4 ^ 2 ^ 2 ^ 6 = 2,    2 ^ 6 = 4,    4 pehle 2 baar bana (index 0 aur 2 pe)
+              count += 2      ->      [2 2 6]  aur  [6]
 ```
 
-</details>
+[CODE](../04_PREFIX_SUM/05_subarray_xor_k.cpp)
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal LONGEST SUBARRAY WITH SUM K me. SUBARRAY SUM K hi copy kar, bas ginti ki jagah LENGTH:
-> ```
-> mp me kitni baar nahi, PEHLA index
-> mp[0] = 1               ki jagah  mp[0] = -1
-> count += mp[sum - k]    ki jagah  if (mp.count(sum - k))  ans = max(ans, i - mp[sum - k]);
-> mp[sum]++               ki jagah  if (!mp.count(sum))  mp[sum] = i;       pehla index hi rahe
-> ```
+---
 
-**Milte-julte (mann ho to):** LC-1442 Count Triplets That Can Form Two Arrays of Equal XOR
+## 7. LONGEST SUBARRAY WITH SUM K
 
+Sabse lamba lagaatar tukda jiska jod theek k ho, uski length. Minus number bhi hain. Na mile to 0.
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ LONGEST SUBARRAY WITH SUM K
-
-**SAWAAL**
-
-Ek array aur ek number k diya hai (minus number bhi ho sakte hain).
-Sabse lamba lagaatar subarray dhoondo jiska jod theek k ho, aur uski length lautao.
-Koi na mile to 0.
-
-**Example 1**
-```
-Input:  nums = [3,-1,4,-2,2,1], k = 4
-Output: 5
-Kyun:   [-1,4,-2,2,1] ka jod 4, length 5.
-        [4] bhi 4 hai par length sirf 1. poora array 7 hai, 4 nahi.
-```
-
-**Example 2**
 ```
 Input:  nums = [1,-1,5,-2,3], k = 3
-Output: 4
-Kyun:   [1,-1,5,-2] ka jod 3, length 4.
-        [5,-2] bhi 3 par length 2. poora array 6 hai, 3 nahi.
+Output: 4        ([1,-1,5,-2])
 ```
 
-**Example 3**
-```
-Input:  nums = [-2,-1,2,1], k = 1
-Output: 2
-Kyun:   [-1,2] ka jod 1, length 2. [1] bhi 1 par length 1.
-        3 ya 4 lambi koi bhi window ka jod 1 nahi banta.
-```
+**Pehchaan:** "sabse lamba" + "jod theek k" + minus = Subarray Sum K, bas ginti nahi, length chahiye.
+Length ke liye ye jaanna hai ki `sum - k` KAHAN bana tha. To map me "kitni baar" ki jagah INDEX.
 
-**JOD ↑**
+**Upar SUBARRAY SUM K copy kar, bas map me ginti nahi, index:**
 
-<details open><summary>Jod dekh</summary>
+```diff
+  unordered_map<int, int> mp;                  jod  ->  wo jod PEHLI baar kis index pe bana
+- mp[0] = -1;
 
-upar SUBARRAY SUM = K ka bhai.
-- Upar jod k wale tukde gine. Yahan sabse lamba chahiye: map me ginti ki jagah kya rakhna kaam aayega?
-- copy pe [2,-2,3], k = 3 chala: har i pe sum, sum - k aur tukde ki length likh.
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SUBARRAY SUM K hi copy kar, bas map me ginti nahi, INDEX
->
-> ```
-> index :  0   1   2   3   4
-> nums  :  1  -1   5  -2   3          k = 3,  jawab 4  =  index 0 se 3 tak  [1, -1, 5, -2]
-> sum   :  1   0   5   3   6
->
-> mp = {sum  ->  wo sum PEHLI baar kis index pe bana}
->
-> int sum = 0,  ans = 0
->
-> mp[0] = -1;                         sum 0 to shuru se pehle hi tha. Index 0 se ek pehle = -1
->
-> for (int i = 0; i < nums.size(); i++)
->     sum += nums[i];
->
->     if (mp.count(sum - k))
->         ans = max(ans, i - mp[sum - k]);     + 1 nahi: mp wala index tukde me nahi hai
->
->     if (!mp.count(sum))                      sirf PEHLI baar likho, tabhi sabse lamba
->         mp[sum] = i;
->
-> return ans;
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> index 1     sum phir 0 bana       mp[0] pehle se -1 hai, mat likho
->                                   likh dete to mp[0] = 1, length 3 - 1 = 2 reh jaati
->
-> index 3     sum 3,  3 - 3 = 0     mp[0] = -1      length 3 - (-1) = 4
-> ```
->
-> </details>
->
-> **-1 hi kyun, 0 kyun nahi:** ungli se gin, index 0, 1, 2, 3 = chaar number. `mp[0] = 0` rakhte to 3 - 0 = 3, ek number kam. -1 se 3 - (-1) = 4, sahi.
-
-<details><summary>Dry run, doosra example: [3,-1,4,-2,2,1], k = 4 (khol)</summary>
-
-```
-[3,-1,4,-2,2,1], k=4      shuru: mp = {0:-1}
-
-i  num  sum  sum-k  map me?          length        ans   map me daala
-0   3    3    -1    nahi             -             0     3:0
-1  -1    2    -2    nahi             -             0     2:1
-2   4    6     2    haan, index 1    2-1 = 1       1     6:2
-3  -2    4     0    haan, index -1   3-(-1) = 4    4     4:3
-4   2    6     2    haan, index 1    4-1 = 3       4     (6 pehle se, skip)
-5   1    7     3    haan, index 0    5-0 = 5       5     7:5
-
-i=3: sum 4, 4 - 4 = 0 -> shuru se yahan tak jod 4 -> [3,-1,4,-2], length 4
-i=5: sum 7, 7 - 4 = 3 -> 3 index 0 pe pada -> index 0 ke baad se yahan tak jod 4
-     -> [-1,4,-2,2,1], length 5 - 0 = 5
+  if (mp.count(sum - k))                       count() se poochho: seedha mp[sum - k] padha to na hone pe 0
+      ans = max(ans, i - mp[sum - k]);         milta, jo index 0 jaisa dikhta.   + 1 nahi (neeche dekh)
+  if (!mp.count(sum))                          sirf PEHLI baar likho: shuru jitna peeche, tukda utna lamba
+      mp[sum] = i;
+  return ans;                                  ans 0 se shuru
 ```
 
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int longestSubarraySumK(vector<int> &nums, int k) { // prefix-sum + hashmap {prefixSum -> pehla index}
-    unordered_map<int, int> mp;
-    mp[0] = -1;                             // ★ index -1: shuru se hi jod k ho to length i - (-1) = i + 1
-                                            //   e.g. [1,2,3], k=3: i=1 pe sum 3, sum-k = 0 -> mp[0] = -1 se length 1-(-1) = 2 ([1,2]); bina iske sirf [3] = 1
-                                            //   e.g. (Arpan, 13-Dec redo) [1,-1,5,-2,3], k=3: i=3 pe sum 3, sum-k = 0. Tukda index 0 se 3 = [1,-1,5,-2], lambai 4.
-                                            //        mp[0] = 0 rakha to 3 - 0 = 3 (galat). mp[0] = -1 to 3 - (-1) = 4 (sahi)
-    int sum = 0;
-    int ans = 0;
-    for (int i = 0; i < nums.size(); i++) {
-        sum += nums[i];                     // running sum
-        if (mp.count(sum - k)) {            // sum - k pehle dikha? to wahan ke baad se i tak jod = k
-            ans = max(ans, i - mp[sum - k]);// ★ length = i - us index (+1 nahi, wo index tukde me nahi)
-        }
-        if (!mp.count(sum))                 // ★ override se bachao: PEHLA index hi rakho,
-            mp[sum] = i;                    //   baad wala likh diya to tukda chhota ho jaayega
-                                            //   e.g. [0,0,0], k=0 (sahi 3): sum har baar 0. Guard NAHI to mp[0] = 0, phir 1, phir 2 likhta;
-                                            //        i=2 pe length 2 - 1 = 1 (galat). Guard HAI to mp[0] = -1 hi rehta; i=2 pe 2 - (-1) = 3
-    }
-    return ans;
-}
-```
-
-</details>
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ BARABAR\ JEET\ HAAR\ =\ PREFIX\ {+}\ MAP}}}$
->
-> **FISLA:** "sabse lamba tukda jisme jeet aur haar BARABAR" pe sliding window bola. Ye isi sawaal ka bhai hai.
->
-> ```
-> nateeja :  J   J   J   H   H   J   H          J = +1,  H = -1
-> sum     :  1   2   3   2   1   2   1
->            ^                       ^
->            yahan 1                 phir 1     beech me +1 aur -1 barabar kate, length 7 - 1 = 6
-> ```
->
-> **Window kyun nahi:** J aaya, 1 jeet 0 haar. Left badhaun ya right? Koi batane wala nahi, +1 aur -1 dono hain.
->
-> **Ek ko +1, doosre ko -1, phir code upar wala hi, bas k = 0.**
-
-**Milte-julte (mann ho to):** LC-525 Contiguous Array (yahi upar wala, 0 aur 1 me)
-
-
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: PREFIX + MAP (ginti)  ────────────</b></p>
-
-<br>
-<br>
-<br>
-<br>
-
-
-#### ── AKELA SAWAAL: COUNT SUBARRAYS WITH MAX == K ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: K se bada = deewar (lastWall), K mila to lastK. `count += lastK - lastWall`.**
-
-### ▸ COUNT SUBARRAYS WITH MAX == K
-
-**SAWAAL**
-
-Ek array aur ek number K diya hai.
-Kitne lagaatar subarray hain jinka sabse bada number theek K ho (na zyada, na kam), wo ginti lautao.
-
-**Example 1**
-```
-Input:  nums = [8,2,1,3,4,5,1,10], K = 3
-Output: 3
-Kyun:   [2,1,3], [1,3], [3]
-        8 aur 4 K se bade = deewar, unhe chhoo nahi sakte.
-        4 ke baad 5, 1, 10: wahan 3 hai hi nahi, kuch nahi bana.
-```
-
-**Example 2**
-```
-Input:  nums = [3,1,5,3,2], K = 3
-Output: 4
-Kyun:   5 = deewar, array do kamron me toota: [3,1] aur [3,2].
-        pehle kamre se [3], [3,1]; doosre se [3], [3,2]  (= 4). [1] aur [2] me 3 hai hi nahi, max kam.
-        koi tukda deewar ke paar nahi jaata, har kamra alag gino.
-```
-
-**Example 3**
-```
-Input:  nums = [3,3], K = 3
-Output: 3
-Kyun:   [3] (pehla), [3] (doosra), [3,3]. Teeno ka max 3.
-```
-
-**Example 4**
-```
-Input:  nums = [1,2], K = 3
-Output: 0
-Kyun:   3 kahin hai hi nahi, kisi subarray ka max 3 nahi ban sakta.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> index :  0  1  2  3  4  5  6  7
-> arr   :  8  2  1  3  4  5  1  10     K = 3,  jawab 3      [2, 1, 3]  [1, 3]  [3]
->
-> int lastWall = -1,  lastK = -1;     K se bada = DEEWAR.  -1 = array ke bahar, 0 rakha to [3, 3] pe 1 (sahi 3)
-> long long count = 0;                int nahi, tukde bahut ban sakte
->
-> for (int i = 0; i < arr.size(); i++)
->     if (arr[i] > K)
-> -       lastWall = arr[i];   FISLA: number rakh diya, deewar ka INDEX chahiye (7-Nov REDO_2)
->         lastWall = i;
->     if (arr[i] == K)
->         lastK = i;
-> -   ye if likhi hi nahi thi   FISLA: index 6 pe lastK 3, lastWall 5, 3 - 5 = -2 jud gaya (7-Nov REDO_2)
->     if (lastK > lastWall)
->         count += lastK - lastWall;  index 3 pe:  lastK 3, lastWall 0  ->  3 - 0 = 3
->
-> return count;
-> ```
->
-> "subarray" dekh ke SW ya "max" dekh ke stack mat pakdo: ek simple scan kaafi hai.
-
-<details><summary>Tasveer: K se bada = DEEWAR (khol)</summary>
+**Ye laal kyun:** Sum K me map ginti rakhta tha, isliye `mp[0] = 1`. Yahan map INDEX rakhta hai, aur jod 0 index -1 pe khada tha. `1` copy reh gaya to length galat.
 
 ```
-[8, 2, 1, 3, 4, 5, 1, 10],  K = 3      (K se bada = DEEWAR)
+index :   -1     0     1     2     3     4
+nums  :          1    -1     5    -2     3          k = 3
+sum   :    0     1     0     5     3     6
 
- 10 |                                  #
-  8 | #                                #
-  5 | #                     #          #
-  4 | #                 #   #          #
-  3 | #           [3]   #   #          #   <- K wali line
-  2 | #     #     [3]   #   #          #
-  1 | #     #  #  [3]   #   #   #      #
-    +----------------------------------------
-idx   0     1  2   3    4   5   6      7
-     WALL   .  .   K  WALL WALL .    WALL
-     |<-- kamra -->|
+i = 3    sum 3,   3 - 3 = 0,   wo index -1 pe       length = 3 - (-1) = 4     [1 -1 5 -2], ungli se gino: chaar
 
-8 kyun:    8 > K = DEEWAR. jis tukde me 8 aaya, uska max 3 nahi rahega -> 8 ke paar nahi jaana.   lastWall = 0
-3 kyun:    3 == K. tukde me 3 hona zaroori, warna max 3 se chhota.                         lastK = 3
-8 se 3:    tukda 8 ke BAAD shuru ho aur 3 tak jaaye  ->  shuru index 1, 2 ya 3
-count:     3 - 0 = 3   ->   [2,1,3]  [1,3]  [3]
-aage 4, 5, 10 bhi deewar, unke baad koi 3 nahi -> kuch nahi juda.   answer = 3
+mp[0] = 0 rakhte to 3 - 0 = 3, ek kam.      mp[0] = 1 reh jaata to 3 - 1 = 2.
++ 1 nahi lagta: map wala index tukde me shaamil nahi, tukda uske BAAD se shuru hota hai.
 ```
 
+**Pehla index hi kyun rakhte**
+
 ```
-[3, 1, 5, 3, 2],  K = 3
-i=0 (3):  3 == K -> lastK = 0  ->  0 > -1  ->  count += 0 - (-1) = 1  ->  count = 1   [3]
-i=1 (1):  kuch nahi badla, lastK = 0, lastWall = -1  ->  count += 1  ->  count = 2   [3,1]
-i=2 (5):  5 > K -> lastWall = 2  ->  lastK = 0 > 2 nahi  ->  kuch nahi juda  ->  count = 2
-i=3 (3):  3 == K -> lastK = 3  ->  3 > 2  ->  count += 3 - 2 = 1  ->  count = 3   [3]
-i=4 (2):  kuch nahi badla, lastK = 3, lastWall = 2  ->  count += 1  ->  count = 4   [3,2]
-answer = 4
+i = 1    sum phir 0 bana.   mp[0] pehle se -1 hai, use mat chhedo.
+         likh dete to mp[0] = 1,   phir i = 3 pe length 3 - 1 = 2.   Sahi 4.
 ```
 
-</details>
+**"Jeet aur haar BARABAR wala sabse lamba tukda" bhi yahi hai**
 
-> [!CAUTION]
-> <details><summary><b>BOARD PE DRY RUN: arr = [8, 2, 1, 3, 4, 5, 1, 10], K = 3</b> (deewar kahan, K kahan khada)</summary>
->
-> ```
-> shuru      lastWall = -1, lastK = -1     (dono array ke theek bahar)
->
-> KADAM 1    i = 0    8 > 3, DEEWAR
->   index        0     1     2     3     4     5     6     7
->   arr          8     2     1     3     4     5     1     10
->                ^
->                i
->             lastWall
->            lastWall -1 se 0 pe gayi, lastK -1 pe hi KHADA
->            lastK > lastWall ?   -1 > 0   nahi      count = 0
->
-> KADAM 2    i = 1    2 chhota hai, na deewar na K
->   index        0     1     2     3     4     5     6     7
->   arr          8     2     1     3     4     5     1     10
->                ^     ^
->             lastWall i
->            dono apni jagah KHADE, sirf i aage gaya
->            lastK > lastWall ?   -1 > 0   nahi      count = 0
->
-> KADAM 3    i = 2    1 chhota hai, na deewar na K
->   index        0     1     2     3     4     5     6     7
->   arr          8     2     1     3     4     5     1     10
->                ^           ^
->             lastWall       i
->            dono apni jagah KHADE, sirf i aage gaya
->            lastK > lastWall ?   -1 > 0   nahi      count = 0
->
-> KADAM 4    i = 3    3 == 3, K mila
->   index        0     1     2     3     4     5     6     7
->   arr          8     2     1     3     4     5     1     10
->                ^                 ^
->             lastWall             i
->                                lastK
->            lastK -1 se 3 pe gaya, lastWall 0 pe hi KHADI
->            lastK > lastWall ?   3 > 0   haan   ->  count += 3 - 0 = 3      count = 3
->
-> KADAM 5    i = 4    4 > 3, DEEWAR
->   index        0     1     2     3     4     5     6     7
->   arr          8     2     1     3     4     5     1     10
->                                  ^     ^
->                                lastK   i
->                                     lastWall
->            lastWall 0 se 4 pe gayi, lastK 3 pe hi KHADA
->            lastK > lastWall ?   3 > 4   nahi      count = 3
->
-> i = 5, 6, 7 pe bhi lastK 3 pe hi KHADA, deewar uske aage. Kuch nahi juda.
-> count = 3
-> ```
->
-> 3 pe khade ho to tukda deewar ke theek baad (index 1) se lekar 3 tak kahin se bhi shuru: index 1, 2, 3. Yahi `lastK - lastWall`.
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-long long countSubarraysMaxK(vector<int> &arr, int K) {
-    int lastWall = -1;                      // aakhri index jahan arr[i] > K  (-1: abhi koi wall nahi)
-    int lastK = -1;                         // aakhri index jahan arr[i] == K (-1: abhi koi K nahi)
-    long long count = 0;                    // ★ LONG LONG: count ~n^2/2 (5e9) -> int overflow
-    for (int i = 0; i < arr.size(); i++) {
-        if (arr[i] > K)
-            lastWall = i;                   // pehle lastWall / lastK update, PHIR count
-                                            // ★ pehle count kiya to [1,3], K=3 pe i = 1 ka 3 abhi lastK me nahi = 0 aata, sahi 2
-        if (arr[i] == K)
-            lastK = i;
-        if (lastK > lastWall)               // ★ guard: warna lastK - lastWall NEGATIVE ([5,3,5] pe dikhta)
-                                            // ★ K = 3: i = 0 pe lastK -1, lastWall 0 -> -1 - 0 = -1 jud jaata
-            count += lastK - lastWall;      // start choices = lastWall+1 .. lastK
-    }
-    return count;
-}
+```
+nateeja :   J   J   J   H   H   J   H            J = +1,  H = -1,  k = 0
+sum     :   1   2   3   2   1   2   1
+            ^                       ^
+            yahan 1                 phir 1        beech me +1 aur -1 barabar kat gaye,  length 6 - 0 = 6
 ```
 
-</details>
+Window yahan nahi chalti: J aaya to left badhaun ya right, koi batane wala nahi, +1 aur -1 dono hain.
 
-**Milte-julte (mann ho to):** LC-795 Number of Subarrays with Bounded Maximum
+[CODE](../04_PREFIX_SUM/08_longest_subarray_sum_k.cpp)
 
+**Chaaron bhai ek nazar me**
 
+| | Sum K | Divisible by K | XOR K | Longest Sum K |
+|---|---|---|---|---|
+| maanga kya | kitne, jod k | kitne, k se kate | kitne, XOR k | sabse lamba, jod k |
+| map ki key | sum | rem | xorr | sum |
+| map ki value | kitni baar | kitni baar | kitni baar | pehla index |
+| shuru me | `mp[0] = 1` | `mp[0] = 1` | `mp[0] = 1` | `mp[0] = -1` |
+| dhoondho kya | `mp[sum - k]` | `mp[rem]` | `mp[xorr ^ k]` | `mp.count(sum - k)` |
+| jawab | `count +=` wo ginti | `count +=` wo ginti | `count +=` wo ginti | `max(ans, i - index)` |
+| apna daalo | `mp[sum]++` | `mp[rem]++` | `mp[xorr]++` | pehli baar ho tabhi `mp[sum] = i` |
+
+---
+
+## 8. COUNT SUBARRAYS WITH MAX == K
+
+Kitne lagaatar tukde hain jinka sabse bada number theek K ho.
+
+```
+Input:  arr = [8,2,1,3,4,5,1,10], K = 3
+Output: 3        ([2,1,3], [1,3], [3])
+```
+
+**Pehchaan:** "subarray" dekh ke window ya "max" dekh ke stack mat pakdo, ek seedha chakkar kaafi hai.
+K se bada number = DEEWAR, tukda use chhoo nahi sakta. Aur tukde me ek K hona zaroori hai, warna max K se chhota.
+
+**TEMPLATE**
+
+```
+int lastWall = -1, lastK = -1;               aakhri deewar ka index, aakhri K ka index.
+                                             -1 = array ke theek bahar.  0 rakha to [3,3] pe 1 aata, sahi 3
+long long count = 0;                         tukde bahut ban sakte hain, int me nahi samaate
+
+for (int i = 0; i < arr.size(); i++)
+    if (arr[i] > K) lastWall = i;            INDEX rakho, number nahi: neeche index hi ghatane hain
+    if (arr[i] == K) lastK = i;              dono PEHLE badlo, phir gino.  Ulta: [1,3], K = 3 pe 0, sahi 2
+    if (lastK > lastWall)                    K deewar ke BAAD aaya ho tabhi.  Ye if na ho to minus jud jaata
+        count += lastK - lastWall;           i pe khatam hone wale tukde (neeche dekh)
+
+return count;
+```
+
+**`lastK - lastWall` kya gin raha hai**
+
+```
+index :  0   1   2   3   4   5   6   7
+arr   :  8   2   1   3   4   5   1   10          K = 3
+
+i = 3    lastWall 0,  lastK 3      tukda i pe khatam ho, 3 ko andar rakhe, 8 ko na chhue:
+                                   shuru index 1, 2 ya 3 se   =   3 - 0   =   3        [2 1 3]  [1 3]  [3]
+i = 4    4 > 3,  lastWall 4        3 ab deewar ke peeche reh gaya.   3 > 4 nahi, kuch nahi juda
+i = 6    lastK 3,  lastWall 5      if na hota to 3 - 5 = -2 jud jaata
+```
+
+[CODE](../04_PREFIX_SUM/06_count_subarrays_max_k.cpp)

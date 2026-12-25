@@ -1,1756 +1,466 @@
-## PATTERN 16 — BACKTRACKING (choose / explore / un-choose)
+# PATTERN 16: BACKTRACKING
 
-> [!CAUTION]
-> ## Arpan bhai, backtracking = PED.
->
-> Yaad rakhni ek hi chaal: **CHOOSE -> EXPLORE -> UN-CHOOSE.** Copy pe ped bana, jahan samajh aaye wahin ruk.
+Backtracking = ped. Ek cheez daalo (push), uske saath aage jao (solve), wapas aa ke nikaalo (pop), phir agli cheez.
 
-**Is file ke upar:** KAB · TEMPLATE · loop kahan se + agli call me kya (RUK) · index aur i
+## Sawaal dekh ke pehchaan
 
-<br>
+Example ka OUTPUT dekho, wahi batata hai loop kahan se chalega aur agli call me kya jaayega.
+
+| Sawaal me ye dikha | Ye lagao | Sawaal |
+|---|---|---|
+| saare subset, ya k size ke saare group. `[1,2]` aur `[2,1]` ek hi | loop `i = index`, agli call `solve(i + 1)` | Subsets, Combinations |
+| jod = target, ek hi number baar-baar: `[2,2,3]` | loop `i = index`, agli call `solve(i)` | Combination Sum |
+| input me dohraaye number, par jawab me dohra nahi | sort + `i != index && nums[i] == nums[i - 1]` pe skip | Combination Sum II, Subsets II |
+| saare ORDER: `[1,2,3]` aur `[2,1,3]` alag | loop `i = 0` + `used[]`, index hai hi nahi | Permutations |
+| string ko tukdon me kaatne ke saare tareeke | loop `i = index` (i = tukde ka aakhri akshar), call `solve(i + 1)` | Palindrome Partitioning |
+| har jagah ka akshar ALAG dabbe se: `"ad"` | loop `i = 0` (dabbe ke andar), call `solve(index + 1)` | Letter Combinations |
+| n jode bracket ke saare sahi roop | loop nahi, do alag `if` | Generate Parentheses |
+| grid me paas-paas chal ke word banao | mark, 4 taraf, un-mark | Word Search |
+
+Kab backtracking NAHI: LIST maangi = backtracking. Sirf GINTI / max / min maangi = DP (17).
 
 ---
 
-<br>
+## 1. SUBSETS (LC-78)
 
-> [!IMPORTANT]
-> **KAB:** "SAARE" subsets / permutations / combinations · "har combination try karo" · grid me word dhoondho · N-queens
+Array (sab number alag). Iske saare subset lautao, khaali bhi.
 
-<br>
-
----
-
-<br>
-
-> [!IMPORTANT]
-> **TEMPLATE**
->
-> ```
-> for (int i = index; ...; i++)
->     temp.push_back(...);           CHOOSE
->     solve(...);                    EXPLORE
->     temp.pop_back();               UN-CHOOSE
-> ```
->
-> **Base case alag se kyun nahi:** `index == n` hua to `i < n` jhootha, loop chalta hi nahi, call apne aap ruk jaati.
->
-> <details><summary>For loop me "chhodo" kahan gaya? (khol)</summary>
->
-> ```
-> [1, 2, 3]
-> i = 0     1 liya            [1]
-> i = 1     seedha 2 liya     [2]      1 apne aap chhoot gaya
-> i = 2     seedha 3 liya     [3]      1 aur 2 dono chhoot gaye
->
-> agla i lena hi "chhodo" hai
-> ```
->
-> </details>
-
-<br>
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **`i = index` YA `i = 0`? AUR AGLI CALL ME `i + 1`, `i` YA `index + 1`?**
->
-> **Backtracking ka dil:** hamesha GHAR se shuru karo.
->
-> ```
-> GHAR =   loop  i = index      call  solve(i + 1)
-> ```
->
-> Phir example ka **OUTPUT** dekho. Wo khud batata hai kya badalna:
->
-> ```
-> OUTPUT                       MATLAB                      LOOP               CALL
->
-> [1,2] [1,3] [2,3]            kuch khaas nahi             i = index          solve(i + 1)
->
-> [2,2,3]                      ek hi number baar-baar      i = index          solve(i)
->                              (input me 2 ek hi tha)
->
-> [1,2,3] aur [2,1,3]          ulta bhi hai                i = 0  + used[]    index hi nahi
->
-> "ad"  (a "2" se, d "3" se)   har akshar alag dabbe se    i = 0              solve(index + 1)
-> ```
->
-> Bracket me jo bhejte ho = **agli call kahan se shuru ho.** `solve(index)` kabhi nahi.
->
-> <details><summary>Kyun? Do sawaal wali poori table</summary>
->
-> **Sawaal 1: loop kahan se shuru?** Poochho: KRAM (order) matter karta hai?
-> ```
-> kram matter NAHI  ->  i = index se      [1,2] aur [2,1] ek hi cheez
->                       Subsets, Combinations, Comb Sum II, Subsets II, Palindrome Partitioning
->                       (peeche mud ke dekhna mana, warna [2,1] bhi ban jaata)
->
-> kram MATTER karta ->  i = 0 se + used[]   [1,2] aur [2,1] alag
->                       Permutations (har jagah koi bhi aa sakta, jo le chuke wo used)
-> ```
->
-> **Sawaal 2: agli call me kya bhejna?** Poochho: jo abhi uthaya, use DOBARA le sakta hoon?
->
-> | Loop kahan se | Dobara le sakte? | Agli call | Kis sawaal me |
-> |---|---|---|---|
-> | `i = index` | **NAHI** | **`solve(i + 1)`** uthaye hue ke aage se | Subsets, Combinations, Subsets II, Comb Sum II, Palindrome Partitioning |
-> | `i = index` | **HAAN** | **`solve(i)`** wahin khade raho | Combination Sum I (2 + 2 + 3) |
-> | `i = 0` | loop digit ke AKSHAR pe hai | **`solve(index + 1)`** agla DIGIT | Letter Combinations ("23": `i` = a b c, `index` = kaunsa digit) |
-> | `i = 0` | `used[]` rokta hai | index hota hi nahi | Permutations |
->
-> **`solve(index)` for loop me KABHI NAHI.** `index` apni jagah se hilta hi nahi, sirf `i` aage badhta.
-> ```
-> [2, 3], target 7, index = 0
-> loop ne 3 uthaya  ->  i = 1, index ab bhi 0
-> solve(i)      = solve(1)   3 se aage chalo                 [2,2,3]
-> solve(index)  = solve(0)   wapas 2 pe laut gaye            [2,2,3] [2,3,2] [3,2,2]   dohrav
-> ```
->
-> Ek line: **kram matter -> loop `0` se, nahi to `index` se. Dobara le sakte -> `i`, nahi to `i + 1`. Loop kisi aur cheez pe -> `index + 1`.**
->
-> </details>
-
-<br>
-
-> [!NOTE]
-> **`index` AUR `i` ANDAR KYA KARTE HAIN?**
->
-> - **`index`** = is call ka loop kahan se shuru hua. Ek call ke andar hilta nahi, NAYI call me badalta.
-> - **`i`** = loop me bhaagta hai: jis pe khada, loon ya chhodun.
->
-> **CALL 1 ke andar, for loop ka EK CHAKKAR:**
->
-> ```
-> for (int i = index; ...; i++)     index = 0,  i = 0
->
->     temp.push_back(1);            temp = [1]
->     solve(1);                     andar gaye ... sab karke wapas aaye: index 0 mila, i bhi 0
->     temp.pop_back();              temp = [ ]      i = 0 ka CHAKKAR POORA
->
-> i++                               i = 1           agla chakkar
->
->     temp.push_back(2);            temp = [2]
-> ```
->
-> <details><summary>Teeno call ek saath: wapas aane pe index kya milta?</summary>
->
-> **HAR CALL KA APNA `index`, APNA `i`** (`int index` address se pass nahi ho raha, isliye naya variable ban gaya)
-> ```
-> [1, 2, 3]
-> CALL 1   index = 0    i = 0,  1 liya        solve(1) bheja
-> CALL 2   index = 1    i = 1,  2 liya        solve(2) bheja
-> CALL 3   index = 2    i = 2,  3 liya        [1,2,3], phir khatam
->
-> wapas CALL 2 me       index abhi bhi 1      i = 1 se aage, i = 2      [1,3]
-> wapas CALL 1 me       index abhi bhi 0      i = 0 se aage, i = 1      [2]
->
-> index wahi purana mila, par loop 0 se dobara NAHI chalta: i jahan chhoda tha, uske aage se.
-> kyun: pop_back hua = i = 0 wala EK CHAKKAR poora, isliye wahin se i++, ab i = 1.
-> int i = index sirf pehli baar chalta hai, loop shuru hote waqt.
-> ```
->
-> </details>
->
-> <details><summary>temp ko pop kyun, index ko kyun nahi?</summary>
->
-> ```
-> int index             & nahi     har call ka naya         wapas aao, purana waisa hi
-> vector<int> &temp     & hai      saari call ka EK hi      isliye pop_back haath se
-> ```
-> (wahi & jo Shift phir Swap me laga reh gaya tha, aur asli array hi sort ho gaya)
->
-> </details>
->
-> <details><summary>Phir index hata kyun nahi dete? (i != index, substr)</summary>
->
-> Subsets II / Comb Sum II (`i != index`) aur Palindrome (`substr(index, ...)`) me shuruaat yaad chahiye.
->
-> `[1, 2, 2]`, temp = [1], index = 1:
-> ```
-> i = 1, pehla 2 liya          [1,2]       andar gaye, wahan index = 2
->      i = 2, doosra 2         [1,2,2]     i == index, is loop ka PEHLA: le lo, neeche juda
-> i = 2, wahi purana loop      [1,2]       i != index, yahan 2 rakh chuke: chhodo
->
-> i != 0 likha to [1,2,2] aur [2,2] dono gum
-> ```
->
-> </details>
->
-> <details><summary>Letter Combinations me i = index likh diya to? ("23")</summary>
->
-> ```
-> index = kaunsa DIGIT (dabba),   i = us digit ka kaunsa AKSHAR (dabbe ke andar)
-> doosre digit pe index = 1, loop i = 1 se: "def" me seedha e, saare d gum. 9 ki jagah 6
-> A mil gaya, ab 3 ka D chahiye  ->  agla dabba  ->  solve(index + 1)
-> ```
->
-> </details>
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: SUBSETS  ════════</h2>
-
-> [!CAUTION]
-> **Arpan bhai, neeche 7 sawaal EK HI PARIVAAR ke: Subsets (LC-78) -> Combinations (LC-77) -> Combination Sum (LC-39) -> Combination Sum II (LC-40) -> Subsets II (LC-90) -> Permutations (LC-46) -> Palindrome Partitioning (LC-131).**
-
-### ▸ SUBSETS (LC-78)
-
-**SAWAAL**
-
-Ek array diya hai (sab number alag).
-Iske saare subsets (khaali bhi) lautao.
-Order kuch bhi chalega.
-
-**Example 1**
-```
-Input:  nums = [1,2]
-Output: [[],[1],[2],[1,2]]
-Kyun:   har number pe do raaste: lo ya chhodo.
-        1 chhodo, 2 chhodo -> []      1 lo, 2 chhodo -> [1]
-        1 chhodo, 2 lo     -> [2]     1 lo, 2 lo     -> [1,2]
-        2 x 2 = 4 subset.
-```
-
-**Example 2**
-```
-Input:  nums = [0]
-Output: [[],[0]]
-Kyun:   ek hi number: chhodo -> [], lo -> [0]. 2 subset.
-```
-
-**Example 3**
 ```
 Input:  nums = [1,2,3]
 Output: [[],[1],[2],[3],[1,2],[1,3],[2,3],[1,2,3]]
-Kyun:   3 number, har ek lo ya chhodo -> 2 x 2 x 2 = 8 subset.
-        khaali 1, akele 3, do-do wale 3, teeno wala 1 = 8.
 ```
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+**Pehchaan:** "SAARE subset" = list chahiye = backtracking. `[2,1]` wahi `[1,2]` hai, isliye sirf aage dekhna hai.
 
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> nums = 1  2  3
-> jawab 8:  []  [1]  [2]  [3]  [1,2]  [1,3]  [2,3]  [1,2,3]
->
-> vector<int> temp;                  bahar banao, by-ref
->
-> solve(nums, ans, index, temp):
->
-> ans.push_back(temp);               har nayi call ki PEHLI line
->
-> for (int i = index; i < nums.size(); i++)     index se kyun: [2,1] wahi [1,2] hai, peeche nahi dekhna
->
->     temp.push_back(nums[i]);
->
->     solve(nums, ans, i + 1, temp);
->
->     temp.pop_back();                          sirf temp peeche. i wahin khada, har call ka apna i
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> temp khaali                  []       likha
-> i = 0     1 daala            [1]      likha
-> i = 1     2 daala            [1,2]    likha
-> i = 2     3 daala            [1,2,3]  likha
->           3 nikla            [1,2]
->           2 nikla            [1]      i yahan abhi bhi 1
-> i++ = 2   3 daala            [1,3]    likha
-> ```
->
-> </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **har call me record kyun:** saare subsets chahiye, to har adhoora temp bhi khud ek jawab hai.
-> - **pop kyun:** kaagaz ek hi hai. Agla number usi jagah baithega jahan pichhla tha. Pop tab, jab recursion us number ke saath jitna tha sab kar chuka.
-
-> [!CAUTION]
-> <details><summary><b>COPY PE: [1, 2, 3] ka ped, [1, 3] kab bana?</b> (template ke baad khol)</summary>
->
-> **Copy pe likh (Subsets, LC-78):** `[1, 2, 3]` ka ped.
->
-> - Har node pe temp me kya hai?
-> - [1, 3] kab bana?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> [1, 3] aise bana:
->
-> ```
-> temp = [1]           1 wali call, uska loop i = 1 pe (number 2)
->   2 daala            temp = [1, 2]
->     3 daala          temp = [1, 2, 3]
->     3 nikla          temp = [1, 2]
->   2 nikla            temp = [1]        wapas 1 wali call me, i abhi bhi 1
->   i++                i = 2  (number 3)
->   3 daala            temp = [1, 3]     yahan bana
-> ```
->
-> 2 andar pada rehta to 3 daalne pe phir [1, 2, 3] hi banta.
->
-> Poora ped, jis order me jawab bante hain:
->
-> ```
-> []
-> [1]
-> [1, 2]
-> [1, 2, 3]
-> [1, 3]
-> [2]
-> [2, 3]
-> [3]
-> ```
->
-> </details>
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp) {
-    ans.push_back(temp);                    // HAR node = ek subset (alag base-case NAHI)
-    for (int i = index; i < nums.size(); i++) {   // index se: peeche wale dobara nahi
-        temp.push_back(nums[i]);            // CHOOSE
-        solve(nums, ans, i + 1, temp);      // EXPLORE: i+1 -> agla aage se
-        temp.pop_back();                    // UN-CHOOSE agle i se pehle: wahi jagah agle element ko mile
-    }
-}
-
-vector<vector<int>> subsets(vector<int> &nums) {
-    vector<vector<int>> ans;
-    vector<int> temp;  // ★ BAHAR banao, by-ref pass: helper me banate to har call naya
-    solve(nums, ans, 0, temp);              //   (ek SHARED path pe push / pop -> tabhi backtrack chalta)
-    return ans;                             // 2^n subsets
-}
-// tree [1,2,3]: har edge pe neeche jaate PUSH, wapas aate POP. undo na karo -> galat subset
-// ([1,2,3] -> pop3 -> [1,2] -> pop2 -> [1] -> loop aage +3 -> [1,3]). right side patli: node sirf aage pe branch
-```
-
-</details>
-
-<details><summary>PURANA TAREEKA: lo / chhodo (ab nahi chalate, sirf yaad ke liye) (khol)</summary>
-
-```cpp
-void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp) {
-    if (index >= nums.size()) {             // har element pe faisla ho gaya -> ek poora subset
-        ans.push_back(temp);
-        return;
-    }
-    temp.push_back(nums[index]);            // INCLUDE: le liya
-    solve(nums, ans, index + 1, temp);      // index+1: agle element pe faisla
-    temp.pop_back();  // ★ UN-CHOOSE, exclude se PEHLE: warna exclude me bhi chipka rehta
-    solve(nums, ans, index + 1, temp);      // EXCLUDE: element chhod ke aage
-}
-```
-
-Yahan "chhodo" ke liye doosri solve(index + 1) call hai. For loop wale me wahi kaam `i++` karta hai (pop ke baad agla number = pichhla chhoda), isliye loop me doosri solve nahi likhte. Dono se wahi 8 subset.
-
-</details>
-
-<details><summary>RECURSION TREE purane lo / chhodo wale ka (nums=[1,2]) (khol)</summary>
+**TEMPLATE** (yahi aage Combinations, Combination Sum, Subsets II, Permutations, Palindrome me copy hoga)
 
 ```
-── RECURSION TREE (nums=[1,2]) ── upar wale PURANE code ka: har element pe 2 raaste · ↓neeche = PUSH · ↑wapas = POP · RECORD sirf neeche (index >= n)
+solve(nums, ans, index, temp):
+    ans.push_back(temp);                         har call ki PEHLI line: har adhoora temp bhi ek subset hai
+    for (int i = index; i < nums.size(); i++)    index se: peeche mud ke dekha to [2,1] bhi ban jaata
+        temp.push_back(nums[i]);                 nums[i], nums[index] nahi: index khada rehta, i bhaagta
+        solve(nums, ans, i + 1, temp);           i + 1: jo abhi uthaya uske AAGE se
+        temp.pop_back();                         nikaalo, tabhi agla number usi jagah baith paata
 
-                           [ ]                          <- solve(index=0)
-               ┌────────────┴────────────┐
-           ↓+1 ↑pop1                  chhodo 1
-               │                         │
-              [1]                       [ ]             <- solve(index=1)
-        ┌──────┴──────┐           ┌──────┴──────┐
-    ↓+2 ↑pop2      chhodo 2   ↓+2 ↑pop2      chhodo 2
-        │             │           │             │
-      [1,2]          [1]         [2]           [ ]      <- solve(index=2) -> RECORD
-
-order:  push 1 -> push 2 -> [1,2] record -> pop 2 -> [1] record
-       -> pop 1 -> push 2 -> [2] record -> pop 2 -> [] record
-ans = [1,2], [1], [2], []
+subsets:
+    vector<int> temp;                            BAHAR banao aur & se bhejo: saari call ka ek hi temp
+    solve(nums, ans, 0, temp);
 ```
 
-</details>
+Base case alag se nahi: `index == n` hua to loop chalta hi nahi, call apne aap laut jaati.
+"Chhodo" wali alag call bhi nahi: pop ke baad `i++` se agla number lena hi pichhle ko chhodna hai.
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal COMBINATIONS (LC-77) me. Yahi code copy kar, push -> solve -> pop wahi, bas:
-> ```
-> record sirf jab temp.size() == k, phir return      (har call me nahi)
-> loop  i <= n  tak, push me number khud i           (nums hai hi nahi)
-> pehli call 1 se, 0 se nahi
-> ```
+**`pop_back` kyun: [1, 3] kab bana**
 
-**Milte-julte (mann ho to):** LC-1863 Sum of All Subset XOR Totals · LC-2044 Count Number of Maximum Bitwise-OR Subsets
+```
+temp = [1]           1 wali call, uska loop i = 1 pe (number 2)
+  2 daala            [1, 2]
+    3 daala          [1, 2, 3]
+    3 nikla          [1, 2]
+  2 nikla            [1]            wapas 1 wali call me. index 0 hi hai, i abhi bhi 1
+  i++                i = 2 (number 3)
+  3 daala            [1, 3]         yahan bana
 
+2 andar pada rehta to 3 daalne pe phir [1, 2, 3] hi banta.
+```
 
+`index` ko pop nahi karna padta: `int index` har call ka apna hai. `temp` `&` se gaya hai, sabka ek hi, isliye haath se pop.
 
-<br>
+Jawab is order me bante: `[] [1] [1,2] [1,2,3] [1,3] [2] [2,3] [3]`
 
-<p align="center">████████████████</p>
+[CODE](../16_BACKTRACKING/01_subsets.cpp) (file me `solve2` dekho, upar wala `solve` purana lo / chhodo hai)
 
-<br>
+---
 
-### ▸ COMBINATIONS (LC-77)
+## 2. COMBINATIONS (LC-77)
 
-**SAWAAL**
+n aur k. 1 se n tak ke number me se k number chunne ke saare tareeke. `[1,2]` aur `[2,1]` ek hi.
 
-Do number n aur k diye hain.
-1 se n tak ke numbers me se k number chunne ke saare tareeke lautao.
-Order matter nahi karta, [1,2] aur [2,1] ek hi hain.
-
-**Example 1**
 ```
 Input:  n = 4, k = 2
 Output: [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]
-Kyun:   1,2,3,4 me se 2 chuno.
-        1 ke saath: [1,2] [1,3] [1,4]    2 ke saath: [2,3] [2,4]    3 ke saath: [3,4]
-        [2,1] alag nahi gina, wo [1,2] hi hai. Kul C(4,2) = 6.
 ```
 
-**Example 2**
-```
-Input:  n = 1, k = 1
-Output: [[1]]
-Kyun:   sirf 1 hai, 1 chunna hai -> ek hi tareeka [1].
-```
+**Pehchaan:** Subsets hi, bas har subset nahi, sirf k size wale.
 
-**Example 3**
+**Upar SUBSETS copy kar, bas:**
+
 ```
-Input:  n = 3, k = 2
-Output: [[1,2],[1,3],[2,3]]
-Kyun:   1,2,3 me se 2: [1,2] [1,3] [2,3]. [2,1] / [3,1] / [3,2] wahi hain, dobara nahi.
+if (temp.size() == k) { ans.push_back(temp); return; }      har call me nahi, sirf k size pe likho
+for (int i = index; i <= n; i++)             <= n: n khud bhi ek number hai (Subsets me < size tha)
+    temp.push_back(i);                       nums hai hi nahi, number khud i
+solve(n, k, ans, 1, temp);                   pehli call 1 se (Subsets me 0): yahan i khud number hai
 ```
 
-**Example 4**
-```
-Input:  n = 3, k = 3
-Output: [[1,2,3]]
-Kyun:   3 me se 3 chunne hain -> sab lo, ek hi tareeka.
-```
+[CODE](../16_BACKTRACKING/03_combinations.cpp)
 
-**JOD ↑**
+---
 
-<details open><summary>Jod dekh</summary>
+## 3. COMBINATION SUM (LC-39)
 
-upar SUBSETS ka bhai.
-- Subsets me har node pe record kiya tha. Yahan har node record karoge, ya kisi khaas node pe?
-- copy pe n = 3, k = 2 chala: subsets wala ped banao (numbers 1, 2, 3). kaun se node jawab hain, kaun se nahi?
+candidates (sab alag, positive) aur target. Wo saare combination jinka jod = target. Ek number kitni bhi baar.
 
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas k size pe likhna hai, aur number 1 se n tak
->
-> ```
-> n = 4, k = 2
-> jawab 6:  [1,2]  [1,3]  [1,4]  [2,3]  [2,4]  [3,4]
->
-> solve(n, k, ans, 1, temp);         1 se, 0 to number hai hi nahi
->
-> if (temp.size() == k) { ans.push_back(temp); return; }
->
-> for (int i = index; i <= n; i++)   <= kyun: n khud bhi ek number hai
->
->     temp.push_back(i);             nums hai hi nahi, number khud i
->
->     solve(n, k, ans, i + 1, temp);
->
->     temp.pop_back();
-> ```
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-void solve(int n, int k, vector<vector<int>> &ans, int index, vector<int> &temp) {
-    if (temp.size() == k) {  // fixed-size combo poora (subsets har node pe, yahan sirf ==k)
-        ans.push_back(temp);
-        return;
-    }
-    for (int i = index; i <= n; i++) {     // 1..n numbers, index se aage (<= n: n khud bhi number)
-        temp.push_back(i);                  // CHOOSE
-        solve(n, k, ans, i + 1, temp);      // ★ EXPLORE (i+1 -> order nahi, aage hi)
-                                            // ★ i+1 = agli call sirf AAGE wale number se: [2] ke neeche 3, 4 hi, 1 nahi = [2,1] nahi banta ([1,2] ban chuka)
-        temp.pop_back();                    // UN-CHOOSE: agla i try karne se pehle path saaf
-    }
-}
-// caller: solve(n, k, ans, 1, temp)  (1 se: numbers 1..n hain, 0 nahi)
-// SUBSETS = start-aage, har node · COMBINATIONS = start-aage, size==k · PERM = used[] + loop 0, size==n
-```
-
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal COMBINATION SUM (LC-39) me. SUBSETS ka code copy kar, bas:
-> ```
-> target < 0 pe return,  target == 0 pe record + return       (har call me record nahi)
-> solve(i + 1)  ki jagah  solve(i), target me se number ghata ke       (dobara le sakte)
-> ```
-
-**Milte-julte (mann ho to):** LC-216 Combination Sum III
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ COMBINATION SUM (LC-39)
-
-**SAWAAL**
-
-candidates[] (sab alag, sab positive) aur ek target diya hai.
-Wo saare alag combination lautao jinka jod target ke barabar ho.
-Ek number kitni bhi baar le sakte ho.
-
-**Example 1**
 ```
 Input:  candidates = [2,3,6,7], target = 7
 Output: [[2,2,3],[7]]
-Kyun:   2 + 2 + 3 = 7   (2 do baar liya, chalega)
-        7         = 7   (akela)
-        [2,3,2] / [3,2,2] wahi [2,2,3] hai, dobara nahi.
 ```
 
-**Example 2**
-```
-Input:  candidates = [2,3,5], target = 8
-Output: [[2,2,2,2],[2,3,3],[3,5]]
-Kyun:   2 + 2 + 2 + 2 = 8
-        2 + 3 + 3     = 8
-        3 + 5         = 8
-```
+**Pehchaan:** Output me `[[2,2,3],[7]]` LIST hai, ek number nahi. Ek number hota ("kitne tareeke") to Coin Change (DP).
+Output me 2 do baar hai jabki input me ek hi 2 tha = wahi number dobara le sakte.
 
-**Example 3**
-```
-Input:  candidates = [2], target = 1
-Output: []
-Kyun:   sirf 2 hai, wo akela hi 1 se bada. Koi jod 1 nahi banta.
-```
-
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> Coin Change bola tha. LIST maangi = backtracking, GINTI maangi = DP.
->
-> **Raasta:** Output pe ungli rakho: `[[2,2,3],[7]]` likha hai ya ek number `2`?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - LIST likhi hai = backtracking (Combination Sum).
-> - Ek NUMBER maanga hota ("kitne tareeke", "kam se kam kitne") = DP (Coin Change).
->
-> </details>
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar COMBINATIONS ka bhai.
-- Combinations me har number ek hi baar, aur size k pe ruke. Yahan number dobara le sakte: rukna kab, aur agli call kahan se?
-- copy pe [2,3], target = 4 chala: combinations jaisa i + 1 bheja to [2,2] bana?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas target ghatao aur agli call me `i`
->
-> ```
-> candidates = 2  3  6  7,  target = 7
-> jawab 2:  [2,2,3]  [7]
->
-> if (target < 0) return;            SABSE UPAR, warna bekaar deep jaata
-> if (target == 0) { ans.push_back(temp); return; }
->
-> for (int i = index; i < candidates.size(); i++)
->
->     temp.push_back(candidates[i]);
->
->     solve2(candidates, target - candidates[i], ans, i, temp);    i hi kyun: wahi number dobara le sakte
->
->     temp.pop_back();
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> 2 daala            [2]           5 bacha
-> phir 2             [2,2]         3 bacha
-> phir 2             [2,2,2]       1 bacha, aage sab minus, 2 wapas nikla
-> i++ se 3           [2,2,3]       0 bacha, likha
-> ```
->
-> </details>
-
-<details><summary>TASVEER (combination sum e.g.) (khol)</summary>
+**Upar SUBSETS copy kar, bas:**
 
 ```
-7 = 2 + 2 + 3        lo
-7 = 7                lo
-2 + 2 + 2 = 6, +2 = 8 -> 7 se bada, ruko
-6 + ? = 7 ke liye 1 chahiye, hai hi nahi
-[2,3,2], [3,2,2] = wahi [2,2,3] -> ek hi baar. Jawab = 2 combination.
+if (target < 0) return;                              SABSE UPAR: zyada ho gaya, aage jaana bekaar
+if (target == 0) { ans.push_back(temp); return; }    har call me nahi, sirf target poora hone pe likho
+solve(candidates, target - candidates[i], ans, i, temp);     i + 1 ki jagah i: wahi number dobara
 ```
 
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-void solve2(vector<int> &candidates, int target, vector<vector<int>> &ans, int index,
-            vector<int> &temp) {
-    if (target < 0)
-        return;                             // prune
-    if (target == 0) {                      // for-loop form: target==0 pe turant record
-        ans.push_back(temp);
-        return;
-    }
-    for (int i = index; i < candidates.size(); i++) {   // start se: peeche wale nahi, combo repeat nahi
-        temp.push_back(candidates[i]);      // CHOOSE
-        solve2(candidates, target - candidates[i], ans, i, temp);   // ★ 'i' (i+1 NAHI) -> REUSE allowed
-        temp.pop_back();                    // UN-CHOOSE
-    }
-}
-// combinations se FARAK: (1) recurse 'i' na i+1 (2) base = target (0 = record, <0 = prune), size==k nahi
-// candidates positive -> target ghatta -> infinite nahi
-// caller: solve2(candidates, target, ans, 0, temp)
+```
+2 daala            [2]           5 bacha
+phir 2             [2,2]         3 bacha
+phir 2             [2,2,2]       1 bacha, aage sab minus, 2 wapas nikla
+i++ se 3           [2,2,3]       0 bacha, likha
 ```
 
-</details>
-
-<details><summary>PURANA TAREEKA: lo / chhodo (ab nahi chalate, sirf yaad ke liye) (khol)</summary>
-
-```cpp
-void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp, int target) {
-    if (target < 0)
-        return;                             // overshoot: aage jaana bekaar (prune)
-    if (index >= nums.size()) {             // end pe check
-        if (target == 0)
-            ans.push_back(temp);
-        return;
-    }
-    temp.push_back(nums[index]);            // INCLUDE
-    solve(nums, ans, index, temp, target - nums[index]);   // ★ index SAME: yahi element dobara le sakte
-    temp.pop_back();                        // exclude se pehle undo: warna exclude path me bhi rehta
-    solve(nums, ans, index + 1, temp, target);   // EXCLUDE: is candidate ko ab chhod diya
-}
-```
-
-</details>
-
-<details><summary>RECURSION TREE (candidates = [2,3,4], target = 6) (khol)</summary>
+**`solve(i)` hi, `solve(index)` kyun nahi**
 
 ```
-── RECURSION TREE (for-loop wala, candidates = [2,3,4], target = 6) ── t = bacha target, sirf 2 wali side poori
-   ↓+2 = neeche jaate push · ↑pop2 = wapas aate wahi pop · ek dabbe ke teer bayein se right = usi call ka i++ (0 -> 1 -> 2)
-   i hi bheja (i+1 nahi) -> wahi number dobara le sakte
+[2, 3], target 7.   index = 0, loop ne 3 uthaya: i = 1, index ab bhi 0
 
-                                                              [ ]  t=6
-                                                                  │
-                                                            i=0 ↓+2 ↑pop2
-                                                                  │
-                                                              [2]  t=4
-                        ┌─────────────────────────────────────────┼───────────────────────┐
-                  i=0 ↓+2 ↑pop2                             i=1 ↓+3 ↑pop3           i=2 ↓+4 ↑pop4
-                        │                                         │                       │
-                   [2,2]  t=2                                [2,3]  t=1              [2,4]  t=0
-        ┌───────────────┼───────────────┐                 ┌───────┴───────┐            ANSWER
-  i=0 ↓+2 ↑pop2   i=1 ↓+3 ↑pop3   i=2 ↓+4 ↑pop4     i=1 ↓+3 ↑pop3   i=2 ↓+4 ↑pop4
-        │               │               │                 │               │
-     [2,2,2]         [2,2,3]         [2,2,4]           [2,3,3]         [2,3,4]
-       t=0            t=-1            t=-2              t=-2            t=-3
-     ANSWER           wapas           wapas             wapas           wapas
-
-baaki do side bhi bilkul aise hi (upar wali call ka i 0 -> 1 -> 2):
-   i=1 ↓+3 -> [3] t=3 -> teer i=1 se (i=0 nahi, isliye [3,2] kabhi nahi) -> [3,3] t=0 ANSWER, [3,4] t=-1 wapas
-   i=2 ↓+4 -> [4] t=2 -> [4,4] t=-2 wapas
-
-ans = [2,2,2], [2,4], [3,3]
+solve(i)      = solve(1)     3 se aage chalo              [2,2,3]
+solve(index)  = solve(0)     wapas 2 pe laut gaye         [2,2,3]  [2,3,2]  [3,2,2]     dohrav
 ```
 
-</details>
+Loop ke andar `index` kabhi nahi bhejte: wo apni jagah se hilta hi nahi.
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal COMBINATION SUM II (LC-40) me. Yahi code copy kar, bas:
-> ```
-> pehli call se pehle sort
-> loop me push se pehle  i != index && candidates[i] == candidates[i - 1]  ->  continue
-> agli call me  i  ki jagah  i + 1                   (har index ek hi baar)
-> ```
+[CODE](../16_BACKTRACKING/04_combination_sum.cpp) (file me `solve2` dekho, upar wala `solve` purana lo / chhodo hai)
 
-**Milte-julte (mann ho to):** LC-377 Combination Sum IV · LC-518 Coin Change II (ginti, DP me)
+---
 
+## 4. COMBINATION SUM II (LC-40)
 
+candidates (dohraaye number ho sakte) aur target. Saare ALAG combination jinka jod = target. Har index zyada se zyada ek baar.
 
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ COMBINATION SUM II (LC-40)
-
-**SAWAAL**
-
-candidates[] (dohraaye number ho sakte hain) aur ek target diya hai.
-Saare ALAG combination lautao jinka jod target ho.
-Har index ek combination me zyada se zyada EK baar.
-
-**Example 1**
 ```
 Input:  candidates = [10,1,2,7,6,1,5], target = 8
 Output: [[1,1,6],[1,2,5],[1,7],[2,6]]
-Kyun:   index :  0   1  2  3  4  5  6
-        value : 10   1  2  7  6  1  5
-        1 do hain (index 1 aur 5), dono alag index -> [1,1,6] chalega (1+1+6 = 8).
-        Par [1,7] sirf EK baar: index 1 wala 1 lo ya index 5 wala, combination wahi.
-        Baaki: 1+2+5 = 8, 2+6 = 8.
 ```
 
-**Example 2**
-```
-Input:  candidates = [2,5,2,1,2], target = 5
-Output: [[1,2,2],[5]]
-Kyun:   1 + 2 + 2 = 5 (teen 2 me se koi bhi do, combination ek hi) · 5 akela = 5.
-```
+**Pehchaan:** Combination Sum hi, par do baat badli: number dobara nahi le sakte, aur input me same number do baar hai.
+Do 1 hain: `[1,1,6]` chahiye (do alag index), par `[1,7]` sirf EK baar.
 
-**Example 3**
-```
-Input:  candidates = [1,1], target = 2
-Output: [[1,1]]
-Kyun:   dono 1 alag index -> 1 + 1 = 2. Ek hi combination.
-```
+**Upar COMBINATION SUM copy kar, bas:**
 
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar COMBINATION SUM ka bhai.
-- Combination Sum me number kitni bhi baar le sakte the, aur sab number alag the. Yahan dono baatein badli: kya-kya badlega?
-- copy pe [1,1,2], target = 3 chala: combination sum wala code lagao, [1,2] kitni baar bana? dohra kaise rokoge?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala COMBINATION SUM hi copy kar, bas pehle sort, dohra number skip, aur agli call me `i + 1`
->
-> ```
-> sort(begin(candidates), end(candidates));      same number paas-paas aa jaayein
-> candidates = 1  1  2  5  6  7  10,  target = 8
-> jawab 4:  [1,1,6]  [1,2,5]  [1,7]  [2,6]
->
-> if (target < 0) return;
-> if (target == 0) { ans.push_back(temp); return; }
->
-> for (int i = index; i < candidates.size(); i++)
->
->     if (i != index && candidates[i] == candidates[i - 1]) continue;    warna [1,7] do baar. i > 0 nahi likhna
->
->     temp.push_back(candidates[i]);
->
->     solve(candidates, target - candidates[i], ans, i + 1, temp);       har index ek hi baar: i + 1
->
->     temp.pop_back();
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> index 0, i = 0     1 daala       [1]       7 bacha
-> index 1, i = 1     ye bhi 1      [1,1]     i == index, skip NAHI. i > 0 likha hota to [1,1,6] gum
->
-> index 0, i = 1     ye bhi 1      skip      pehla 1 ho chuka, warna [1,7] do baar
-> ```
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-void solve(vector<int> &candidates, int target, vector<vector<int>> &ans, int index, vector<int> &temp)
-{
-    if (target < 0)
-        return;
-
-    if (target == 0)
-    {
-        ans.push_back(temp);
-        return;
-    }
-
-    for (int i = index; i < candidates.size(); i++)
-    {
-        if (i != index && candidates[i] == candidates[i - 1])        // ★ i != index: isi call me pichhle chakkar jaisa = skip; call ka pehla chakkar (i == index) kabhi skip nahi
-            continue;                                                // ★ i > 0 NAHI: sorted [1,1,2,5,6,7,10] me [1] ke andar i=1 wala 1 bhi kat jaata, [1, 1, 6] gum
-        temp.push_back(candidates[i]);                               // CHOOSE
-        solve(candidates, target - candidates[i], ans, i + 1, temp); // EXPLORE (i + 1 -> ek baar)
-        temp.pop_back();                                             // UN-CHOOSE
-    }
-}
-
-vector<vector<int>> combinationSum2(vector<int> &candidates, int target)
-{
-    // pehle sort karo, taaki dupe aaju-baaju aa jaayein aur skip ho sakein. Warna [10, 1, 2, 7, 6, 1, 5] me
-    // do 1 hain, to ek hi combination do baar aa jaata (target 8 pe 1, 2, 5 aur 1, 7; target 9 hota to 1, 2, 6)
-    sort(begin(candidates), end(candidates));
-    vector<vector<int>> ans;
-    vector<int> temp;
-    solve(candidates, target, ans, 0, temp);
-    return ans;
-}
+```diff
+  sort(begin(candidates), end(candidates));          pehli call se pehle: same number paas-paas aa jaayein
+                                                     1 1 2 5 6 7 10
+  for (int i = index; i < candidates.size(); i++)
+-     if (i != index && candidates[i] == candidates[i - 1]) continue;
+      temp.push_back(candidates[i]);
+      solve(candidates, target - candidates[i], ans, i + 1, temp);     i ki jagah i + 1: har index ek baar
+      temp.pop_back();
 ```
 
-</details>
-
-<details><summary>RECURSION TREE (sorted [1,1,2,5,6,7,10], target = 8) (khol)</summary>
+**Ye laal kyun:** `i != index` ka matlab "is call ka pehla number nahi". Pehla hamesha lo, usi call me wahi number dobara aaye to chhodo.
 
 ```
-── RECURSION TREE (sorted [1,1,2,5,6,7,10], target = 8) ── t = bacha target, sirf 1 wali side poori
-   ↓+1 = neeche jaate push · ↑pop1 = wapas aate wahi pop · ek dabbe ke teer bayein se right = usi call ka i++
-   pop USI call me hota jisne daala tha, phir USI call ka i++ (ek pop = ek hi kadam peeche)
-   [1] ke andar i=1 pe 1 SKIP nahi (i == index, pehla number) · upar root pe i=1 wala 1 SKIP (i > index)
+1 1 2 5 6 7 10, target 8
 
-                                                                                                    [ ]  t=8
-                                                                  ┌─────────────────────────────────────┼───────────────────────┐
-                                                            i=0 ↓+1 ↑pop1                          i=1: 1 SKIP            i=2 ↓+2 ↑pop2
-                                                                  │                              (i > index aur                 │
-                                                              [1]  t=7                           pichhla bhi 1)             [2]  t=6
-                    ┌───────────────────────────────┬─────────────┼───────────────┬───────────────┐                         aage same
-              i=1 ↓+1 ↑pop1                   i=2 ↓+2 ↑pop2 i=3 ↓+5 ↑pop5   i=4 ↓+6 ↑pop6   i=5 ↓+7 ↑pop7
-                    │                               │             │               │               │
-               [1,1]  t=6                      [1,2]  t=5    [1,5]  t=2      [1,6]  t=1      [1,7]  t=0
-      ┌─────────────┼─────────────┐                 │           wapas           wapas          ANSWER
-i=2 ↓+2 ↑pop2 i=3 ↓+5 ↑pop5 i=4 ↓+6 ↑pop6     i=3 ↓+5 ↑pop5
-      │             │             │                 │
-   [1,1,2]       [1,1,5]       [1,1,6]           [1,2,5]
-     t=4           t=1           t=0               t=0
-    wapas         wapas        ANSWER            ANSWER
+index 0, i = 0     pehla 1 liya        [1]
+  index 1, i = 1   doosra 1            i == index, is call ka pehla: le lo         [1,1] ... [1,1,6]
+index 0, i = 1     doosra 1            i != index, yahan 1 rakh chuke: chhodo      warna [1,7] do baar
 
-   jo dabbe nahi dikhaye (10, aur [1,2] ke aage 6, 7, 10) = target minus = wapas
-   [2] side: [2,6] t=0 ANSWER · [5], [6], [7], [10] side se kuch nahi
-
-ans = [1,1,6], [1,2,5], [1,7], [2,6]
+ye line hi na ho    :  [1,1,6] [1,2,5] [1,7] [1,2,5] [1,7] [2,6]
+i > 0 likh diya     :  [1,2,5] [1,7] [2,6]            [1,1,6] gum: andar wala 1 bhi kat gaya
+i != index          :  [1,1,6] [1,2,5] [1,7] [2,6]
 ```
 
-</details>
+[CODE](../16_BACKTRACKING/08_combination_sum_ii.cpp)
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal SUBSETS II (LC-90) me. SUBSETS ka code copy kar, bas yahan wali do cheez:
-> ```
-> pehle sort
-> loop me wahi skip   i != index && nums[i] == nums[i - 1]  ->  continue
-> ```
+---
 
-**Milte-julte (mann ho to):** LC-47 Permutations II (wahi dohra skip)
+## 5. SUBSETS II (LC-90)
 
+nums (dohraaye number ho sakte). Saare ALAG subset lautao, khaali bhi.
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ SUBSETS II (LC-90)
-
-**SAWAAL**
-
-nums[] (dohraaye number ho sakte hain).
-Saare ALAG subsets lautao (khaali bhi).
-Ek hi subset do baar nahi.
-
-**Example 1**
 ```
 Input:  nums = [1,2,2]
 Output: [[],[1],[1,2],[1,2,2],[2],[2,2]]
-Kyun:   index :  0  1  2
-        nums  :  1  2  2
-        dono 2 alag index -> [2,2] chalega.
-        Par [1,2] sirf EK baar: index 1 wala 2 lo ya index 2 wala, subset wahi.
-        Isliye 2 x 2 x 2 = 8 nahi, sirf 6.
 ```
 
-**Example 2**
-```
-Input:  nums = [0]
-Output: [[],[0]]
-Kyun:   ek number: chhodo -> [], lo -> [0].
-```
+**Pehchaan:** Subsets + input me dohraaye number = Combination Sum II wali hi do cheez.
 
-**Example 3**
+**Upar SUBSETS copy kar, bas:**
+
 ```
-Input:  nums = [2,2]
-Output: [[],[2],[2,2]]
-Kyun:   [2] ek hi baar (pehla 2 ho ya doosra, wahi). Dono lo -> [2,2].
+sort(begin(nums), end(nums));                            bina sort [2,1,2] me dono 2 paas nahi, skip chookta
+if (i != index && nums[i] == nums[i - 1]) continue;      push se pehle. Wahi line jo Combination Sum II me
 ```
 
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar SUBSETS aur COMBINATION SUM II ka bhai.
-- Subsets me sab number alag the. Yahan [1,2,2] pe subsets wala code chalao to kaunse subset do baar aate?
-- copy pe [2,2] chala: Combination Sum II wala dohra rokne ka tareeka yahan lagao, [2,2] bachta ya kat jaata?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas sort aur wahi skip wali line
->
-> ```
-> sort(begin(nums), end(nums));
-> nums = 1  2  2
-> jawab 6:  []  [1]  [2]  [1,2]  [2,2]  [1,2,2]
->
-> ans.push_back(temp);
->
-> for (int i = index; i < nums.size(); i++)
->
->     if (i != index && nums[i] == nums[i - 1]) continue;    warna [2] do baar aata
->
->     temp.push_back(nums[i]);                               i, index nahi: index khada rehta hai
->
->     solve(nums, ans, i + 1, temp);
->     temp.pop_back();
-> ```
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-void solve(vector<int> &nums, vector<vector<int>> &ans, int index, vector<int> &temp)
-{
-    ans.push_back(temp);                                  // har node = ek subset
-    for (int i = index; i < nums.size(); i++)
-    {
-        if (i != index && nums[i] == nums[i - 1])         // us call ka pehla number kabhi skip nahi
-            continue;
-        temp.push_back(nums[i]);                          // CHOOSE (i, index nahi)
-                                                          // ★ nums[index] NAHI: har chakkar wahi pehla number; [1,2,2] me root ke i=1 pe bhi 1 jaata, [2] kabhi nahi banta
-        solve(nums, ans, i + 1, temp);                    // EXPLORE (for loop me i + 1)
-        temp.pop_back();                                  // UN-CHOOSE, phir isi call ka i++
-    }
-}
-
-vector<vector<int>> subsetsWithDup(vector<int> &nums)
-{
-    sort(begin(nums), end(nums));                         // ★ pehle sort: dohraaye number paas-paas, tabhi nums[i] == nums[i - 1] pakadta
-                                                          // ★ bina sort [2,1,2]: root ke i=2 pe pichhla 1 hai, skip nahi = [2] do baar
-    vector<vector<int>> ans;
-    vector<int> temp;
-    solve(nums, ans, 0, temp);
-    return ans;
-}
+```
+[1, 2, 2]
+skip nahi         :  [] [1] [1,2] [1,2,2] [1,2] [2] [2,2] [2]       8, [1,2] aur [2] do baar
+i != index        :  [] [1] [1,2] [1,2,2] [2] [2,2]                 6
+i != 0 likha      :  [] [1] [1,2] [2]                               [1,2,2] aur [2,2] gum
 ```
 
-</details>
+[CODE](../16_BACKTRACKING/09_subsets_ii.cpp)
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal PERMUTATIONS (LC-46) me. SUBSETS ka code copy kar, bas:
-> ```
-> record sirf jab temp.size() == nums.size(), phir return
-> loop har baar 0 se, index hai hi nahi
-> used[]: le chuke to continue. Lete waqt true, wapas aate waqt false
-> ```
+---
 
-**Milte-julte (mann ho to):** LC-491 Non-decreasing Subsequences
+## 6. PERMUTATIONS (LC-46)
 
+Array (sab number alag). In number ke saare alag ORDER lautao.
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ PERMUTATIONS (LC-46)
-
-**SAWAAL**
-
-Ek array diya hai (sab number alag).
-In numbers ko jitne alag-alag order me laga sakte ho, wo saare order (permutations) lautao.
-
-**Example 1**
 ```
 Input:  nums = [1,2,3]
 Output: [[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]
-Kyun:   pehli jagah koi bhi 3 me se, doosri pe bache 2 me se, teesri pe bacha 1.
-        1 pehle -> [1,2,3] [1,3,2]
-        2 pehle -> [2,1,3] [2,3,1]
-        3 pehle -> [3,1,2] [3,2,1]      3 x 2 x 1 = 6.
 ```
 
-**Example 2**
-```
-Input:  nums = [0,1]
-Output: [[0,1],[1,0]]
-Kyun:   0 pehle ya 1 pehle: 2 x 1 = 2 order.
-```
+**Pehchaan:** Output me `[1,2,3]` aur `[2,1,3]` dono hain = order matter karta hai.
+`[2,1,3]` me 2 ke baad peeche wala 1 aaya, to loop index se nahi, har baar 0 se.
 
-**Example 3**
-```
-Input:  nums = [1]
-Output: [[1]]
-Kyun:   ek hi number, ek hi order.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar SUBSETS ka bhai.
-- Subsets me [1,2] aur [2,1] ek hi gine. Yahan dono alag hain: to har jagah pe kaun-kaun se number aa sakte?
-- copy pe [1,2] pe subsets wala loop (index se aage) chala: [2,1] bana? pehli jagah 2 rakha to doosri jagah kaun bacha, ye kaise pata chalega?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas loop 0 se, aur kaun liya ye `used` me
->
-> ```
-> nums = 1  2  3
-> jawab 6:  [1,2,3]  [1,3,2]  [2,1,3]  [2,3,1]  [3,1,2]  [3,2,1]
->
-> used = [F, F, F]
->
-> if (temp.size() == nums.size()) { ans.push_back(temp); return; }
->
-> for (int i = 0; i < nums.size(); i++)    0 se kyun: [2,1,3] me 2 ke baad peeche wala 1 bhi aaya
->
->     if (used[i]) continue;
->
->     temp.push_back(nums[i]);
->     used[i] = true;
->
->     solve(nums, temp, used, ans);
->
->     temp.pop_back();                     lete waqt do cheez ki thi, wapas bhi dono
->     used[i] = false;
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> 1 daala                [1]          used = [T, F, F]
-> 2 daala                [1,2]        0 se dekha: 1 used, skip
-> 3 daala                [1,2,3]      likha
-> 3 nikla, 2 nikla       [1]          used = [T, F, F]
-> i++ se 3 daala         [1,3]
-> 2 ab free hai          [1,3,2]      likha
-> ```
->
-> </details>
-
-<details><summary>TASVEER (permutations e.g.) (khol)</summary>
+**Upar SUBSETS copy kar, bas:**
 
 ```
-jagah1    jagah2    jagah3
-  1   ->    2   ->    3       [1,2,3]
-      ->    3   ->    2       [1,3,2]
-  2   ->    1   ->    3       [2,1,3]
-      ->    3   ->    1       [2,3,1]
-  3   ->    1   ->    2       [3,1,2]
-      ->    2   ->    1       [3,2,1]
-Har jagah pe wahi jo abhi tak nahi liya (peeche wala 1 bhi chalega). Order badla = naya jawab.
+if (temp.size() == nums.size()) { ans.push_back(temp); return; }     sirf poori lambai pe likho
+for (int i = 0; i < nums.size(); i++)        index ki jagah 0: har jagah koi bhi number aa sakta
+    if (used[i]) continue;                   0 se chalne pe wahi number dobara na aaye, isliye used
+    temp.push_back(nums[i]);
+    used[i] = true;
+    solve(nums, temp, used, ans);            index hai hi nahi, to i + 1 bhi nahi
+    temp.pop_back();
+    used[i] = false;                         lete waqt do kaam kiye the, wapas bhi dono.
+                                             Ye bhoole to 1 hamesha ke liye band, [2,1,3] kabhi nahi banta
+permute me:
+    vector<bool> used(nums.size(), false);   temp ki tarah BAHAR banao, & se bhejo
 ```
 
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-void solve(vector<int> &nums, vector<int> &temp, vector<bool> &used, vector<vector<int>> &ans) {
-    if (temp.size() == nums.size()) {       // base = full length (poora arrangement)
-        ans.push_back(temp);
-        return;
-    }
-    for (int i = 0; i < nums.size(); i++) {  // ★ 0 se, start NAHI: order matter, peeche wala bhi kisi
-                                            //   position pe
-        if (used[i])
-            continue;                       // already liya -> skip
-        temp.push_back(nums[i]);            // CHOOSE
-        used[i] = true;
-        solve(nums, temp, used, ans);       // EXPLORE (i+1 nahi -> phir 0 se, used skip karta)
-        temp.pop_back();                    // UN-CHOOSE: DONO undo
-        used[i] = false;                    // ★   used false bhi: warna aage ke arrangements me ye band
-    }
-}
-// caller: temp + used(n, false) BAHAR bana ke by-ref -> solve(nums, temp, used, ans). n! permutations.
-// SUBSETS = 'start' (sirf AAGE, [1,2]==[2,1] repeat nahi) · PERMUTATION = used[] + loop 0 se, start NAHI
+```
+1 daala                [1]          used = [T, F, F]
+2 daala                [1,2]        0 se dekha: 1 used, skip
+3 daala                [1,2,3]      likha
+3 nikla, 2 nikla       [1]          used = [T, F, F]
+i++ se 3 daala         [1,3]
+2 ab free hai          [1,3,2]      likha
 ```
 
-</details>
+[CODE](../16_BACKTRACKING/02_permutations.cpp)
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal PALINDROME PARTITIONING (LC-131) me. SUBSETS ka code copy kar, bas:
-> ```
-> number ki jagah TUKDA:   s.substr(index, i - index + 1)
-> push se pehle jaanch:    isPalindrome(s, index, i)
-> record sirf jab index >= s.size(), phir return
-> ```
+---
 
-**Milte-julte (mann ho to):** LC-47 Permutations II · LC-1079 Letter Tile Possibilities
+## 7. PALINDROME PARTITIONING (LC-131)
 
+String s ko tukdon me kaato, har tukda palindrome ho. Aise saare tareeke lautao.
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ PALINDROME PARTITIONING (LC-131)
-
-**SAWAAL**
-
-string s ko TUKDON me kaato, har tukda PALINDROME ho.
-Aise SAARE tareeke lautao (har tareeka = tukdon ki list).
-
-**Example 1**
 ```
 Input:  s = "aab"
 Output: [["a","a","b"],["aa","b"]]
-Kyun:   a | a | b  -> a, a, b teeno palindrome     -> chalega
-        aa | b     -> aa palindrome, b bhi          -> chalega
-        a | ab     -> ab palindrome nahi            -> nahi
-        aab        -> palindrome nahi               -> nahi
 ```
 
-**Example 2**
-```
-Input:  s = "a"
-Output: [["a"]]
-Kyun:   ek character, khud palindrome. Ek hi tareeka.
-```
+**Pehchaan:** "SAARE tareeke" + string ke tukde = Subsets hi, bas har chakkar me number nahi, ek TUKDA uthta hai.
+Pehla tukda "a" ho, "aa" ho ya "aab", pehle se nahi pata, isliye loop har lambai try karta.
 
-**Example 3**
-```
-Input:  s = "aaa"
-Output: [["a","a","a"],["a","aa"],["aa","a"],["aaa"]]
-Kyun:   sab character same, to har tukda palindrome. Jaise bhi kaato chalega:
-        a|a|a,  a|aa,  aa|a,  aaa = 4 tareeke.
-```
+**Upar SUBSETS copy kar, bas:**
 
-**Example 4**
-```
-Input:  s = "abbab"
-Output: 4 tareeke: [a,b,b,a,b], [a,bb,a,b], [a,b,bab], [abba,b]
-Kyun:   palindrome tukde: har akela character, "bb", "bab", "abba".
-        "ab", "bba", "abbab" palindrome nahi, un pe tukda nahi banta.
+```diff
+  if (index >= s.size()) { ans.push_back(curr); return; }      sirf poori string kat jaane pe likho
+
+  for (int i = index; i < s.size(); i++)             index = tukde ka PEHLA akshar, i = AAKHRI akshar
+      if (isPalindrome(s, index, i))                 neeche ki teeno line iske andar
+-         curr.push_back(s.substr(index, i - index + 1));
+          solve(s, i + 1, curr, ans);                agla tukda is tukde ke BAAD se
+          curr.pop_back();
+
+  isPalindrome(s, l, r):
+      while (l <= r)
+          if (s[l] != s[r]) return false;
+          l++;  r--;
+      return true;
 ```
 
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar SUBSETS (for loop wala form) ka bhai.
-- Subsets me har chakkar pe ek NUMBER uthaya. Yahan har chakkar pe kya uthaoge, aur uthane se pehle kaunsi jaanch?
-- Agli call kahan se shuru hogi: `index + 1` ya `i + 1`?
-
-</details>
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.}}}$ **index = tukde ka PEHLA akshar, wahin khada. i = AAKHRI akshar, sirf wo badhta.**
->
-> ```
-> s = a a b,  "aa" kata:  index = 0,  i = 1
->
-> loop kahan se       i = index            jo kat gaya wo dobara nahi
-> tukde ki length     i - index + 1        1 - 0 + 1 = 2, dono sire gine
-> agli call           solve(i + 1)         "aa" ke baad b index 2 pe. index + 1 = 1 pe le jaata, galat
-> ```
->
-> <details><summary>Agli call me kuch aur bheja to? (khol)</summary>
->
-> ```
-> solve(index)       wahi jagah baar-baar, kabhi khatam nahi
-> solve(index + 1)   [a, a, b]  [aa, a, b]     galat: "aa" ke baad ek "a" dobara aa gaya
-> solve(i + 1)       [a, a, b]  [aa, b]        sahi
-> ```
->
-> </details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SUBSETS hi copy kar, bas number ki jagah TUKDA
->
-> ```diff
-> s = a  a  b
-> jawab 2:  [a, a, b]  [aa, b]
->
-> if (index >= s.size()) { ans.push_back(curr); return; }
->
-> for (int i = index; i < s.size(); i++)         index = tukde ka pehla akshar,  i = aakhri
->
->     if (isPalindrome(s, index, i))             ye teeno line iske andar
->
-> -       curr.push_back(s.substr(index, index - i + 1));   FISLA: ulta ghataya, "aa" ki jagah khaali tukda
->         curr.push_back(s.substr(index, i - index + 1));    substr ko LENGTH chahiye
->
->         solve(s, i + 1, curr, ans);
->
->         curr.pop_back();                                   i peeche nahi jaata, wahin khada milta
->
->
-> isPalindrome(s, l, r):
->
-> while (l <= r)
->     if (s[l] != s[r]) return false;
->     l++;  r--;
-> return true;
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> index 0, i = 0     "a"      length 0 - 0 + 1 = 1       [a]
-> index 1, i = 1     "a"                                 [a, a]
-> index 2, i = 2     "b"                                 [a, a, b]     likha
-> sab nikla, wapas index 0 pe, i wahin 0 pe mila         [ ]
-> index 0, i = 1     "aa"     length 1 - 0 + 1 = 2       [aa]
-> index 2, i = 2     "b"                                 [aa, b]       likha
-> ```
->
-> </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **loop kyun:** pehla tukda "a" ho, "aa" ho ya "aab", pehle se nahi pata. Isliye `i` se har length try karo.
-> - **jaanch push se pehle kyun:** ek bhi tukda palindrome nahi to wo poora raasta bekaar.
-
-> [!CAUTION]
-> <details><summary><b>BOARD PE DRY RUN: s = "aab"</b> (left me curr, right ke kone me i aur index)</summary>
->
-> ```
-> curr           kya hua                                  i    index
-> -----------------------------------------------------------------
-> [ ]            solve(0) shuru                           0      0
-> [a]            pehla a push_back hua
->
-> [a]            solve(1) call gayi                       1      1
-> [a, a]         doosra a push_back hua
->
-> [a, a]         solve(2) call gayi                       2      2
-> [a, a, b]      b push_back hua
->
-> [a, a, b]      solve(3) call gayi                       -      3
->                string khatam, ans me gaya [a, a, b]
->
-> ------------   ab recursion WAPAS   -----------------------------
->
-> [a, a, b]      solve(2) pe wapas aaye                   2      2
-> [a, a]         b pop_back hua
->                i++   loop khatam                        3      2
->
-> [a, a]         solve(1) pe wapas aaye                   1      1
-> [a]            doosra a pop_back hua
->                i++   length = 2 - 1 + 1 = 2             2      1
->                      "ab" palindrome nahi
->                i++   loop khatam                        3      1
->
-> [a]            solve(0) pe wapas aaye                   0      0
-> [ ]            pehla a pop_back hua
->                i++   length = 1 - 0 + 1 = 2             1      0
->                      "aa" palindrome haan
-> [aa]           aa push_back hua
->
-> ------------   phir se AAGE   -----------------------------------
->
-> [aa]           solve(2) call gayi                       2      2
-> [aa, b]        b push_back hua
->
-> [aa, b]        solve(3) call gayi                       -      3
->                string khatam, ans me gaya [aa, b]
->
-> ------------   phir WAPAS   -------------------------------------
->
-> [aa, b]        solve(2) pe wapas aaye                   2      2
-> [aa]           b pop_back hua
->                i++   loop khatam                        3      2
->
-> [aa]           solve(0) pe wapas aaye                   1      0
-> [ ]            aa pop_back hua
->                i++   length = 2 - 0 + 1 = 3             2      0
->                      "aab" palindrome nahi
->                i++   loop khatam                        3      0
->
-> ans = [[a, a, b], [aa, b]]
-> ```
->
-> `i = 1, index = 1` DO BAAR aata hai, isliye ek baar curr me do a, ek baar akela a:
->
-> ```
-> andar jaate waqt     curr.push_back("a")     curr = [a, a]
-> wapas aate waqt      curr.pop_back()         curr = [a]
-> ```
->
-> - **Jo number `solve( )` me gaya, wahi `index` bana, aur `i` bhi wahin se shuru.** `solve(2)` -> 2, 2.
-> - `solve(...)` ke theek baad wali line `pop_back()` hai, use mat bhool.
-> - **Jis call ne daala, wahi nikaalti hai.**
-> - Har call ka apna `index` aur apna `i`. Wapas aaye to dono wahin mile jahan chhode the.
-> - Phir `index` khada rehta, sirf `i++`. Isliye length 1 se 2 hui.
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-bool isPalindrome(string &s, int l, int r)
-{
-    while (l <= r)
-    {
-        if (s[l] != s[r])
-            return false;
-        l++;
-        r--;
-    }
-    return true;
-}
-
-void solve(string &s, int index, vector<string> curr, vector<vector<string>> &ans)
-{
-    if (index >= s.size())                                // poori string kat gayi = ek tareeka
-    {
-        ans.push_back(curr);
-        return;
-    }
-    for (int i = index; i < s.size(); i++)                // tukda = index se i tak, har length try
-    {
-        if (isPalindrome(s, index, i))                    // palindrome hai tabhi kaat
-        {
-            curr.push_back(s.substr(index, i - index + 1));   // ★ length = i - index + 1
-            solve(s, i + 1, curr, ans);                   // agla tukda i ke baad se
-            curr.pop_back();                              // ★ wapas aaye: isi call ka i wahin, phir i++
-        }
-    }
-}
-
-vector<vector<string>> partition(string s)
-{
-    vector<vector<string>> ans;
-    vector<string> curr;
-    solve(s, 0, curr, ans);
-    return ans;
-}
-```
-
-</details>
-
-**Milte-julte (mann ho to):** LC-93 Restore IP Addresses
-
-
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: SUBSETS  ────────────</b></p>
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: WORD SEARCH ──
-
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: grid pe raasta. MARK -> 4 taraf -> UN-MARK (wapas aate hi).**
-
-### ▸ WORD SEARCH (LC-79)
-
-**SAWAAL**
-
-Characters ki ek grid aur ek word diya hai.
-Kya grid me paas-paas wale cells (upar, neeche, right, left) se chalte hue ye word ban sakta hai?
-Ek cell ek hi baar use hoga. true ya false lautao.
-
-**Example 1**
-```
-Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCCED"
-Output: true
-Kyun:   A B C E
-        S F C S
-        A D E E
-        A, B, C (row 0) -> C neeche (row 1) -> E neeche (row 2) -> D left. Poora word ban gaya.
-```
-
-**Example 2**
-```
-Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "ABCB"
-Output: false
-Kyun:   A, B, C (row 0) ke baad phir B chahiye. C ke paas sirf wahi B hai jo pehle le chuke.
-        Ek cell do baar nahi, to word nahi banta.
-```
-
-**Example 3**
-```
-Input:  board = [["A","B","C","E"],["S","F","C","S"],["A","D","E","E"]], word = "SEE"
-Output: true
-Kyun:   S (row 1, last col) -> E neeche -> E left. Ban gaya.
-```
-
-**Example 4**
-```
-Input:  board = [["a"]], word = "a"
-Output: true
-Kyun:   ek hi cell "a", word bhi "a".
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> word = "ABCCED"
-> A  B  C  E
-> S  F  C  S
-> A  D  E  E
->
-> m = row, n = col,  vis = m x n, saare false
-> pehli call: index 0, cell (0,0) ka A
->
-> solve(board, word, index, i, j, m, n, vis):
->
-> if (i < 0 || i >= m || j < 0 || j >= n || vis[i][j] || board[i][j] != word[index])
->     return false;                  bahar wali jaanch PEHLE, warna board[i][j] hi bahar
->
-> vis[i][j] = true;
-> index++;                           A mil gaya, index 1, ab B chahiye
->
-> if (solve(board, word, index, i + 1, j, m, n, vis) ||    neeche S: B nahi, false
->     solve(board, word, index, i, j + 1, m, n, vis) ||    right B: mila, aage badho. Baaki do call gayi hi nahi
->     solve(board, word, index, i - 1, j, m, n, vis) ||
->     solve(board, word, index, i, j - 1, m, n, vis))
->     return true;
->
-> vis[i][j] = false;                 un-mark: ye raasta fail hua, par doosre raaste ko yahi cell chahiye ho sakta
->
-> return index == word.size();       aakhri D pe index 6 = length 6, true
->
->
-> exist(board, word):
->
-> har cell (i, j) pe:
->     if (board[i][j] == word[0])
-> -       if (solve(...) == false) return false;   FISLA: pehla A fail hua aur poora board chhod diya
->         if (solve(board, word, 0, i, j, m, n, vis) == true) return true;    ek A fail hua to agla A try karo
->
-> return false;                      saare cell dekh liye, kahin nahi mila.   Koi EK mila = andar true, bahar false
-> ```
-
-<details><summary>TASVEER (word search board) (khol)</summary>
+**Ye laal kyun:** `substr` ko aakhri index nahi, LENGTH chahiye. Aur length me dono sire ginte hain, isliye `+ 1`.
 
 ```
-[A][B][C] E           ABCCED: A -> B -> C -> C (neeche) -> E (neeche) -> D (left) = true
- S  F [C] S
- A [D][E] E           ABCB: C ke baad B chahiye, paas wala B wahi pehle wala -> dobara nahi -> false
-[ ] = ABCCED ka raasta. Teda-meda chal sakte, bas paas wala cell aur ek cell ek baar.
+s = a a b      "aa" kaatna hai:  index = 0,  i = 1
+
+i - index + 1  =  1 - 0 + 1  =  2      substr(0, 2) = "aa"           [a,a,b]  [aa,b]
+index - i + 1  =  0 - 1 + 1  =  0      substr(0, 0) = khaali         [a,a,b]  ["",b]
 ```
 
-</details>
+Word Break (17) me ulta hai: wahan loop ka `i` khud LENGTH hai, seedha `substr(index, i)`.
 
-<details><summary>Pehla A fail hua to poora false kyun nahi? "AAB" (khol)</summary>
+**Agli call `i + 1` hi kyun**
 
 ```
-         C A A        loop pehle (0,1) wala A -> paas me B nahi -> fail -> purana code yahin FALSE
-         A A A        jabki (1,1)->(1,0)->(2,0) = A A B  -> start bacha hi nahi try karne ko
-         B C D
+solve(i + 1)         [a,a,b]  [aa,b]          sahi: "aa" ke baad b index 2 pe
+solve(index + 1)     [a,a,b]  [aa,a,b]        "aa" ke baad index 1 ka "a" dobara aa gaya
 ```
 
-</details>
+[CODE](../16_BACKTRACKING/10_palindrome_partitioning.cpp)
 
-<details><summary><b>CODE</b> (poora)</summary>
+---
 
-```cpp
-bool solve(vector<vector<char>> &board, const string &word, int index, int i, int j, int m, int n,
-           vector<vector<bool>> &vis) {     // vis REFERENCE (&), copy nahi
-    if (i < 0 || i >= m || j < 0 || j >= n || vis[i][j] || board[i][j] != word[index])
-        return false;  // bounds PEHLE (warna board[i][j] bahar), visited bhi isi if me
-    vis[i][j] = true;                       // mark PEHLE: is raaste me ye cell dobara na aaye
-    index++;
-    if (solve(board, word, index, i + 1, j, m, n, vis) ||   // || : ek true -> baaki call nahi
-        solve(board, word, index, i, j + 1, m, n, vis) ||
-        solve(board, word, index, i - 1, j, m, n, vis) ||
-        solve(board, word, index, i, j - 1, m, n, vis))
-        return true;
-    vis[i][j] = false;                      // ★ BACKTRACK (un-mark): doosre raaste ke liye cell free
-    return index == word.size() ? true : false;   // base: aakhri char match tabhi == size
-}
+## 8. LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
 
-bool exist(vector<vector<char>> &board, string word) {
-    int m = board.size();
-    int n = board[0].size();
-    vector<vector<bool>> vis(m + 1, vector<bool>(n + 1, false));   // m x n kaafi (m+1 zaroori nahi)
-    for (int i = 0; i < m; i++) {
-        for (int j = 0; j < n; j++) {
-            if (board[i][j] == word[0]) {   // pehla char mile tabhi DFS
-                if (solve(board, word, 0, i, j, m, n, vis) == true)
-                    return true;            // KOI EK mila = kaafi
-            }
-        }
-    }
-    return false;                           // ★ SAARE start try, kahin nahi -> tab false
-}
-// BUG-TRAP: loop me `if (solve(..) == false) return false;` -> pehla start fail hote hi poora false.
-//   "AAB" on [CAA / AAA / BCD]: (0,1) ka A fail, par (1,1)->(1,0)->(2,0) = AAB tha. + ulta bug: word[0]
-//   kahin na mila aur end me `return true` = jhootha "mila"
-// ANY vs ALL: KOI EK? -> loop me true pe return, BAAD me false · SAB? -> loop me false pe return, BAAD
-//   me true
-// islands-DFS se FARAK: islands = fill / count. word search = mark + recurse + UN-mark + return-bubble
-```
+2 se 9 tak ke digit ki string. Keypad pe har digit ke akshar (2 = abc, 3 = def ...). In se banne wale saare shabd. Khaali string pe khaali list.
 
-</details>
-
-**Milte-julte (mann ho to):** LC-212 Word Search II · LC-1219 Path with Maximum Gold
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: GENERATE PARENTHESES ──
-
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: har level pe do hi choice, `(` (open < n) aur `)` (close < open), dono alag `if`.**
-
-### ▸ GENERATE PARENTHESES (LC-22)
-
-**SAWAAL**
-
-Ek number n diya hai (n jode bracket).
-n jodon se banne wale saare sahi (balanced) bracket strings lautao.
-
-**Example 1**
-```
-Input:  n = 2
-Output: ["(())","()()"]
-Kyun:   2 '(' aur 2 ')' ko 6 tarah laga sakte ho. Sahi sirf wo jahan left se padhte hue
-        ')' ki ginti kabhi '(' se aage na nikle:
-        (())  ()()        -> sahi
-        ())(  )(()  )()(  ))((  -> galat (kahin ')' pehle aage nikal gaya)
-```
-
-**Example 2**
-```
-Input:  n = 1
-Output: ["()"]
-Kyun:   ek jodi: "()" sahi, ")(" galat.
-```
-
-**Example 3**
-```
-Input:  n = 3
-Output: ["((()))","(()())","(())()","()(())","()()()"]
-Kyun:   3 '(' aur 3 ')' ke jitne order me ')' kabhi '(' se aage nahi nikalta, wo yahi 5 hain.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> n = 2
-> jawab 2:  "(())"  "()()"
->
-> pehli call: solve(0, 0, "", ans, n)        open = 0, close = 0, path = ""
->
-> if (open == n && close == n) { ans.push_back(path); return; }
->
-> if (open < n)
->     solve(open + 1, close, path + '(', ans, n);            return NAHI, neeche wala if bhi chalna hai
->
-> -else if (close < open)   FISLA: dono raaste banane hain, ek nahi. else if se "()()" gum
-> if (close < open)
->     solve(open, close + 1, path + ')', ans, n);
->
-> pop nahi, kyunki path + '(' naya copy hai
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> "("       open 1
-> "(("      open 2, ab aur nahi khul sakta
-> "(()"     phir  "(())"               likha
-> wapas "(" pe, open 1, close 0
-> "()"      phir  "()("   phir  "()()"     likha
-> ```
->
-> </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **`close < open` kyun, `close < n` nahi:** jitne khule utne hi band ho sakte. Warna ")(" jaisa ban jaata.
-> - **`else if` / beech ka `return` kab theek:** jab EK jawab DHOONDHNA ho. Yahan SAARE BANANE hain.
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-void solve(int open, int close, string path, vector<string> &ans, int n) {   // path BY VALUE: path+'('
-    if (open == n && close == n) {          //   naya copy -> pop_back nahi chahiye
-        ans.push_back(path);                // base: saare khule + band (= path.size() == 2*n)
-        return;
-    }
-    if (open < n)                           // '(' : n se zyada '(' nahi
-        solve(open + 1, close, path + '(', ans, n);
-    if (close < open)                       // ★ ')' : band utne hi jitne khule. ALAG if, else if NAHI:
-        solve(open, close + 1, path + ')', ans, n);   //   dono sach ho sakti, tab DONO chalni chahiye
-}  // return solve(..) MAT: '(' ke return se ')' branch kabhi nahi
-// caller: solve(0, 0, "", ans, n). n=3 -> 5, n=4 -> 14 (kam aaye = koi branch kat rahi)
-```
-
-</details>
-
-**Milte-julte (mann ho to):** LC-301 Remove Invalid Parentheses
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: LETTER COMBINATIONS ──
-
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: har level = ek DIGIT, for loop us digit ke saare character pe, neeche `index + 1` (agla digit).**
-
-### ▸ LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
-
-**SAWAAL**
-
-2 se 9 tak ke digits ki ek string di hai.
-Phone keypad pe har digit ke kuch character hote hain (2 = abc, 3 = def ...).
-In digits se banne wale saare shabd lautao.
-Khaali string pe khaali list.
-
-**Example 1**
 ```
 Input:  digits = "23"
 Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
-Kyun:   2 = abc, 3 = def. Pehla character 2 se, doosra 3 se:
-        a -> ad ae af     b -> bd be bf     c -> cd ce cf
-        3 x 3 = 9 shabd.
 ```
 
-**Example 2**
-```
-Input:  digits = ""
-Output: []
-Kyun:   koi digit nahi, to koi shabd nahi: khaali list.
-```
+**Pehchaan:** "ad" me a digit 2 ke dabbe se aaya, d digit 3 ke dabbe se. Har jagah ka akshar ALAG dabbe se.
+`index` = kaunsa digit (dabba), `i` = us digit ka kaunsa akshar (dabbe ke andar).
 
-**Example 3**
-```
-Input:  digits = "2"
-Output: ["a","b","c"]
-Kyun:   sirf 2 = abc, har character ek shabd.
-```
+**TEMPLATE**
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+```diff
+  solve(index, temp, mp, ans, digits):
+      if (index >= digits.size()) { ans.push_back(temp); return; }
 
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> digits = "23",   2 = "abc",  3 = "def"
-> jawab 9:  ad ae af  bd be bf  cd ce cf
->
-> if (digits.size() == 0) return {};         warna [""] aata
->
-> mp['2'] = "abc", mp['3'] = "def" ...       key character '2', number 2 nahi
->                                            chaar akshar wale do:  '7' = "pqrs",  '9' = "wxyz"
-> ans, temp function ke ANDAR            GLOBAL rakha to doosri baar me pichhle jawab bhi jud jaate
->
-> pehli call: solve(0, temp, mp, ans, digits)
->
-> solve(index, temp, mp, ans, digits):
->
-> if (index >= digits.size()) { ans.push_back(temp); return; }
->
-> string str = mp[digits[index]];                 digit '2' ka "abc"
->
-> for (int i = 0; i < str.size(); i++)            index = kaunsa digit,  i = us digit ka kaunsa character
->
->     temp.push_back(str[i]);
->
->     solve(index + 1, temp, mp, ans, digits);    agla DIGIT, isliye index + 1.   i + 1 nahi
->
->     temp.pop_back();
-> ```
->
-> <details><summary>TASVEER: upar teer = index, kaunsa DIGIT; neeche teer = i, us digit ka kaunsa CHARACTER</summary>
->
-> ```
-> KADAM 1     index = 0
->                  ↓
->     digits:     "2   3"
->     str = "abc",  i:  a   b   c          temp = ""
->                      /    |    \
->                   "a"    "b"    "c"       (har character ek daal)
->                    |
->              "a" ke neeche:  solve(index + 1)
->
-> KADAM 2     index = 1
->                      ↓
->     digits:     "2   3"
->     str = "def",  i:  d   e   f          temp = "a"
->                      /    |    \
->                   "ad"   "ae"   "af"
->
-> KADAM 3     index = 2  =  digits ki LENGTH (digit '2' nahi, ginti)
->                   ->  "ad" ans me.  phir pop, "ae", "af" ...
-> ```
->
-> </details>
+      string str = mp[digits[index]];                digit '2' ka "abc"
+      for (int i = 0; i < str.size(); i++)           0 se: har dabbe ke SAARE akshar. i = index nahi
+          temp.push_back(str[i]);
+-         solve(index + 1, temp, mp, ans, digits);
+          temp.pop_back();
 
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-void solve(int index, string &temp, unordered_map<char, string> &mp, vector<string> &ans,
-           string &digits) {
-    if (index >= digits.size()) {           // saare digit ho gaye
-        ans.push_back(temp);
-        return;
-    }
-    string str = mp[digits[index]];         // is digit ke character
-    for (int i = 0; i < str.size(); i++) {  // har character ek alag branch
-        temp.push_back(str[i]);             // choose
-        solve(index + 1, temp, mp, ans, digits);   // explore (agla digit)
-        temp.pop_back();                    // un-choose: agle character se pehle path saaf
-    }
-}
-
-vector<string> letterCombinations(string digits) {
-    if (digits.size() == 0)
-        return {};                          // ★ EDGE: "" -> khaali LIST, [""] nahi
-    unordered_map<char, string> mp;         // key = char ('2'): digits[index] char hai -> seedha chalta
-    mp['2'] = "abc";  mp['3'] = "def";  mp['4'] = "ghi";  mp['5'] = "jkl";
-    mp['6'] = "mno";  mp['7'] = "pqrs"; mp['8'] = "tuv";  mp['9'] = "wxyz";
-    vector<string> ans;  // ★ ans GLOBAL mat rakho: function do baar bula to pichhle jawab
-    string temp = "";                       //   bhi jud jaate ("2" pe 3 ki jagah 12)
-    solve(0, temp, mp, ans, digits);
-    return ans;
-}
+  letterCombinations:
+      if (digits.size() == 0) return {};             warna ek khaali shabd [""] aa jaata
+      mp['2'] = "abc";  mp['3'] = "def";  ...        key CHARACTER '2' hai, number 2 nahi
+                                                     chaar akshar wale do:  '7' = "pqrs",  '9' = "wxyz"
+      vector<string> ans;  string temp = "";         function ke ANDAR. Global rakha to doosri baar bulaane
+      solve(0, temp, mp, ans, digits);               pe pichhle jawab bhi jud jaate
 ```
 
-</details>
+**Ye laal kyun:** Subsets me agli call `i + 1` thi. Yahan loop akshar pe hai, aur agli call ko agla DIGIT chahiye, isliye `index + 1`.
 
-**Milte-julte (mann ho to):** LC-784 Letter Case Permutation
+```
+"23"       index 0 = digit '2' = "abc",     index 1 = digit '3' = "def"
+
+a liya (index 0, i = 0)  ->  solve(index + 1) = solve(1)  ->  digit '3' ke d e f       ad ae af
+b liya (index 0, i = 1)  ->  solve(index + 1) = solve(1)  ->  phir wahi d e f           bd be bf
+                             solve(i + 1)     = solve(2)  ->  digit khatam, "b" akela likh gaya
+
+loop i = index se chalaya to:  index 1 pe "def" me seedha e se shuru, saare d gum.   9 ki jagah 6
+```
+
+**Loop aur agli call, sab ek nazar me**
+
+| Sawaal | loop kahan se | agli call | likhna kab |
+|---|---|---|---|
+| Subsets | `i = index` | `solve(i + 1)` | har call me |
+| Combinations | `i = index`, `<= n` tak | `solve(i + 1)` | `temp.size() == k` |
+| Combination Sum | `i = index` | `solve(i)`: wahi number dobara | `target == 0` |
+| Combination Sum II | `i = index` + dohra skip | `solve(i + 1)` | `target == 0` |
+| Subsets II | `i = index` + dohra skip | `solve(i + 1)` | har call me |
+| Permutations | `i = 0` + `used[]` | index hai hi nahi | `temp.size() == nums.size()` |
+| Palindrome Partitioning | `i = index` (i = tukde ka aakhri akshar) | `solve(i + 1)` | `index >= s.size()` |
+| Letter Combinations | `i = 0` (digit ke akshar pe) | `solve(index + 1)`: agla digit | `index >= digits.size()` |
+
+Ek line me: order matter kare to loop 0 se, nahi to index se. Dobara le sakte to `i`, nahi to `i + 1`.
+Loop kisi aur cheez pe ho (digit ke akshar) to `index + 1`.
+
+[CODE](../16_BACKTRACKING/07_letter_combinations_phone.cpp)
+
+---
+
+## 9. GENERATE PARENTHESES (LC-22)
+
+n jode bracket. In se banne wali saari sahi (balanced) bracket string.
+
+```
+Input:  n = 2
+Output: ["(())","()()"]
+```
+
+**Pehchaan:** har jagah do hi choice: '(' lagao ya ')'. Loop nahi, do `if`.
+
+**TEMPLATE**
+
+```
+solve(open, close, path, ans, n):
+    if (open == n && close == n) { ans.push_back(path); return; }
+
+    if (open < n)                                    '(' n se zyada nahi
+        solve(open + 1, close, path + '(', ans, n);  return NAHI lagana: neeche wala if bhi chalna hai
+
+    if (close < open)                                close < n nahi: jitne khule utne hi band ho sakte,
+        solve(open, close + 1, path + ')', ans, n);  warna ")(" ban jaata
+
+generateParenthesis:
+    solve(0, 0, "", ans, n);
+```
+
+Doosra `if` hai, `else if` nahi. SAARE banane hain, to jahan dono shart sach hain wahan DONO raaste chalne chahiye.
+`else if` se "(" ke baad sirf "((" banta, "()" wala raasta kabhi nahi: n = 2 pe sirf "(())", "()()" gum.
+`pop_back` nahi chahiye: `path + '('` har call ko nayi copy deta hai, purana path waisa hi rehta.
+
+```
+"("       open 1
+"(("      open 2, ab aur nahi khul sakta
+"(()"     phir  "(())"                  likha
+wapas "(" pe, open 1, close 0
+"()"      phir  "()("   phir  "()()"    likha
+```
+
+[CODE](../16_BACKTRACKING/06_generate_parentheses.cpp)
+
+---
+
+## 10. WORD SEARCH (LC-79)
+
+Akshar ki grid aur ek word. Paas-paas wale cell (upar, neeche, left, right) se chalte hue word ban sakta hai? Ek cell ek hi baar.
+
+```
+Input:  A B C E
+        S F C S
+        A D E E        word = "ABCCED"
+Output: true           (A -> B -> C -> neeche C -> neeche E -> left D)
+```
+
+**Pehchaan:** grid me RAASTA dhoondhna, aur ek cell ek raaste me ek hi baar = mark karo, 4 taraf jao, fail hua to un-mark.
+(Islands me cell hamesha ke liye dubo dete the. Yahan wapas kholna padta hai.)
+
+**TEMPLATE**
+
+```
+solve(board, word, index, i, j, m, n, vis):
+    if (i < 0 || i >= m || j < 0 || j >= n || vis[i][j] || board[i][j] != word[index])
+        return false;                        bahar wali jaanch PEHLE, warna board[i][j] hi bahar
+
+    vis[i][j] = true;                        is raaste me ye cell dobara na aaye
+    index++;                                 ye akshar mil gaya, ab agla chahiye
+
+    if (solve(board, word, index, i + 1, j, m, n, vis) ||
+        solve(board, word, index, i, j + 1, m, n, vis) ||
+        solve(board, word, index, i - 1, j, m, n, vis) ||
+        solve(board, word, index, i, j - 1, m, n, vis))
+        return true;                         || : ek taraf mil gaya to baaki call hoti hi nahi
+
+    vis[i][j] = false;                       un-mark: ye raasta fail, par doosre raaste ko yahi cell chahiye
+    return index == word.size();             aakhri akshar pe index = length: chaaron fail, phir bhi true
+
+exist:
+    har cell (i, j) pe:
+        if (board[i][j] == word[0])
+            if (solve(board, word, 0, i, j, m, n, vis) == true) return true;
+    return false;                            saare cell dekh liye, kahin nahi mila
+```
+
+**`exist` me true pe hi return kyun**
+
+```
+C A A        word = "AAB"
+A A A
+B C D
+
+loop ko pehle (0,1) wala A milta: uske raaste me B nahi, fail.
+"fail hua to return false" likha hota to yahin poora jawab false.
+Jabki (1,1) -> (1,0) -> (2,0) = A A B hai.   Ek A fail hua to agla A try karo.
+```
+
+KOI EK chahiye: loop ke andar true pe return, loop ke baad false.
+
+[CODE](../16_BACKTRACKING/05_word_search.cpp)

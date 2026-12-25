@@ -1,2895 +1,759 @@
-## PATTERN 6 — STACK
+# PATTERN 6: STACK
 
-> [!CAUTION]
-> ## Arpan bhai, ye STACK hai.
->
-> Do roop: brackets me "khola to push, band kiya to pop karke milao". Ya MONOTONIC: har element ka agla / pichhla bada ya chhota.
->
-> **Element aage nikal gaya, jawab kab milega?** Index stack me daalo, jawab baad me apne aap mil jaata hai.
+Stack = jo sabse BAAD me aaya, wahi sabse PEHLE chahiye.
 
-**Is file ke upar:** KAB · loop kidhar se + nishaan (RUK) · `ans` me kya · videos ke naam
+## Sawaal dekh ke pehchaan
 
-<br>
-
----
-
-<br>
-
-> [!IMPORTANT]
-> **KAB:** brackets match · "har element ka agla / pichhla bada ya chhota" · span · histogram
-
-<br>
-
----
-
-<br>
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ NEXT\ =\ LOOP\ 0\ SE,\ PREV\ =\ LOOP\ ULTA}}}$
->
-> ```
-> NEXT       loop 0 se n - 1          GREATER     while (nums[st.top()] < nums[i])
-> PREV       loop n - 1 se 0          SMALLER     while (nums[st.top()] > nums[i])
-> CIRCULAR   2n loop,  i % n
-> ```
->
-> Nishaan ulta lagta hai: jo aaya usne top ko HARA diya, tabhi top ko jawab mila.
-
-<br>
-
----
-
-<br>
-
-### `ans` me kya likhna
-
-| Sawaal | `ans[top]` |
-|---|---|
-| Next Greater / Smaller | `nums[i]` (value) |
-| Daily Temperatures | `i - top` (kitne din baad) |
-| Histogram | `i` (index) |
-
-<br>
-
----
-
-<br>
-
-**★ NAAM KA CHAKKAR (videos me alag naam, cheez EK):**
-
-| Hamara naam | Aditya Verma / MIK | Kuch aur videos |
+| Sawaal me ye dikha | Ye lagao | Sawaal |
 |---|---|---|
-| **PS** (Previous Smaller, left me pehla chhota) | **NSL** (Next Smaller to Left) | **PSE** (Previous Smaller Element) |
-| **NS** (Next Smaller, right me pehla chhota) | **NSR** (Next Smaller to Right) | **NSE** (Next Smaller Element) |
-| barabar pe bhi ruko | | **PSEE / NSEE** (Smaller **or Equal**) |
-| Greater wale | **NGL / NGR** | **PGE / NGE** |
+| har number ka agla / pichhla bada ya chhota | BAAP template (for + while) | Next Greater, Next Smaller, Previous Smaller |
+| kitne din baad garam din | baap, ans me doori | Daily Temperatures |
+| gol array | baap, 2n chakkar + `i % n` | Next Greater II |
+| bars ka sabse bada rectangle | Next Smaller + Previous Smaller, phir width | Histogram |
+| 0 / 1 matrix me sirf 1 ka rectangle | har row pe Histogram | Maximal Rectangle |
+| HAR subarray ke min ka sum | Next Smaller + Previous Smaller, phir ginti | Sum of Subarray Minimums |
+| daam ek-ek aata, peeche kitne din kam ya barabar | stack me {price, span} | Stock Span |
+| bracket ki jodi sahi hai? | khula push, band aaya to top se milao | Valid Parentheses |
+| sirf ( ), kitne jodne padenge | stack nahi, do ginti | Min Add |
+| O(1) me min bhi chahiye | stack me {val, ab tak ka min} | Min Stack |
+| stack se queue banao | do stack, palto | Queue using Stacks |
+| operator number ke BAAD aata | number push, operator pe do nikaalo | Reverse Polish |
+| gaadiyan, overtake nahi, kitne fleet | paas wali pehle, waqt ka stack | Car Fleet |
+| line me + aur - takraate | naya aaya top se bhidta | Asteroid Collision |
+| k digit hatao, sabse chhota number | bada top hatao, k ki had tak | Remove K Digits |
 
-<br>
+**Stack nahi:** paani bharna (Trapping) = two pointer. Bracket BANANE hon (Generate Parentheses) = backtracking.
 
 ---
 
-<br>
+## 1. NEXT GREATER ELEMENT (BAAP)
 
-**Milte-julte naam:**
-- Histogram = sabse bada EK block (stack). Trapping = har gaddhe ka paani JODO (two pointer).
-- Valid Parentheses CHECK karta hai (stack). Generate Parentheses BANATA hai (16 BACKTRACKING).
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: MONOTONIC STACK  ════════</h2>
-
-> [!CAUTION]
-> **Arpan bhai, neeche 10 sawaal EK HI PARIVAAR ke:** Next Greater -> Daily Temp -> Next Greater II -> Next Smaller -> Prev Smaller
-> -> NS + PG -> Histogram -> Subarray Min -> Maximal Rectangle -> Stock Span.
->
-> Stack me INDEX, jawab baad me apne aap milta.
-
-### ▸ NEXT GREATER ELEMENT
-
-**SAWAAL**
-
-Ek array diya hai.
-Har number ke liye uske right me jo pehla usse bada number hai, wo lautao.
-Koi bada na mile to -1.
-
-**Example 1**
-```
-Input:  nums = [2,1,2,4,3]
-Output: [4,2,4,-1,-1]
-Kyun:   index :  0  1  2  3  4
-        nums  :  2  1  2  4  3
-        2 ke aage pehla bada 4 (1 chhota, 2 barabar, bada nahi) · 1 ke aage 2 · 2 ke aage 4
-        4 aur 3 ke aage koi bada nahi -> -1
-```
-
-**Example 2**
-```
-Input:  nums = [1,3,2,4]
-Output: [3,4,4,-1]
-Kyun:   1 ke aage 3 · 3 ke aage 2 chhota, phir 4 · 2 ke aage 4 · 4 aakhri -> -1
-```
-
-**Example 3**
-```
-Input:  nums = [5,4,3]
-Output: [-1,-1,-1]
-Kyun:   ghat-ta hua array: har number ke aage sab chhote, kisi ka bada nahi.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> index :   0    1    2    3    4
-> nums  :   4    5    2   10    8         (har number ke RIGHT me pehla bada)
-> ans   :   5   10   10   -1   -1
->
-> ans = nums.size() jitna, saare -1       -1 kyun: right me bada na mile wo -1 hi rahe
->
-> stack<int> st, isme INDEX               value nahi: warna pata nahi ans me kahan likhna
->
-> i = 0 se n - 1 tak loop                 left se right kyun: jawab RIGHT me hai, wo baad me aaye
->
->     while (!st.empty() && nums[st.top()] < nums[i])     i = 1 (5): top 4 < 5 haan, 4 ko uska bada mil gaya, andar jao
->                                                         i = 2 (2): top 5 < 2 nahi, 5 abhi intezaar kare
->                                                         < kyun, <= nahi: [2, 2] me doosra 2 pehle 2 se bada nahi
->
->         topp = st.top();                pehle bachao, pop ke baad top badal jaata
->         st.pop();
->         ans[topp] = nums[i];            jawab TOP ka, ans[i] nahi.   i = 1 (5): ans[0] = 5, 4 ka jawab 5
->
->     st.push(i);                         while ke BAAD, har number push
->                                         i = 2 (2): chhota hai phir bhi push, uska jawab bhi aage 10 milega
->
-> return ans;                             10 aur 8 ko bada mila hi nahi, -1
-> ```
->
-> <details><summary>Poora dry run (khol)</summary>
->
-> ```
-> index :   0    1    2    3    4
-> nums  :   4    5    2   10    8
->
-> while (!st.empty() && nums[st.top()] < nums[i])
->
->         i         stack       top < aaya ?                                       push ke baad
->         0 (4)     [ ]         khaali          kisi ko jawab nahi dena            [0]
->         1 (5)     [0]         4 < 5  haan     ans[0] = 5     4 ko bada mila      [1]
->         2 (2)     [1]         5 < 2  nahi     5 abhi intezaar kare               [1 2]
->         3 (10)    [1 2]       2 < 10 haan     ans[2] = 10    2 ko mila
->                   [1]         5 < 10 haan     ans[1] = 10    5 ko bhi mila       [3]
->         4 (8)     [3]         10 < 8 nahi     10 abhi intezaar kare              [3 4]
->
->         while kyun, if nahi: i = 3 pe if se sirf 2 nikalta, 5 reh jaata
->         !st.empty() pehle kyun: khaali pe st.top() crash
->
-> stack me bache 3 (10) aur 4 (8), koi bada mila hi nahi = -1
-> ```
->
-> </details>
->
-> - **BRUTE SE KAISE NIKLA:** [2,1,2,4,3] pe jinka jawab abhi nahi mila (pehle 2, phir 1) unhe kahin RAKHNA padega.
->   i = 2 pe 2 aaya to sabse pehle 1 ka jawab mila = jo ABHI daala wahi pehle chahiye = stack.
-
-<details><summary>Dabba ki tasveer (khol)</summary>
+Har number ke liye uske right me jo pehla usse bada number hai, wo lautao. Na mile to -1.
 
 ```
-2   1   2   4   3
-2 ----------> 4         (1 chhota, 2 barabar = bada nahi, aage chalo)
-    1 -> 2
-        2 -> 4
-            4 -> -1     (aage sirf 3, chhota)
-                3 -> -1 (aakhri)
+Input:  nums = [4, 5, 2, 10, 8]
+Output: [5, 10, 10, -1, -1]
+```
+
+**Pehchaan:** "har ek ka agla bada". Jinka jawab abhi nahi mila unhe kahin RAKHNA padega,
+aur jo sabse baad me rakha uska jawab sabse pehle milta hai = stack.
+
+**Stack me:** INDEX. Value rakhte to pata hi nahi chalta `ans` me kahan likhna hai.
+
+**TEMPLATE** (for + while. Neeche ke 9 sawaal isi se bante hain)
+
+```
+vector<int> ans(nums.size(), -1);            -1: jise bada mila hi nahi, wo -1 hi rahe
+stack<int> st;                               INDEX
+
+for (int i = 0; i < nums.size(); i++)        seedha loop: jawab RIGHT me hai, wo baad me aayega
+    while (!st.empty() && nums[st.top()] < nums[i])      top chhota, aaya hua bada: top ko jawab mil gaya
+        int topp = st.top();                 pehle bachao, pop ke baad top badal jaata
+        st.pop();
+        ans[topp] = nums[i];                 jawab TOP ka hai, ans[i] nahi
+    st.push(i);                              while ke BAAD, har number. Chhota ho tab bhi: uska jawab aage milega
+
+return ans;
+```
+
+**`while` kyun, `if` kyun nahi**
+
+```
+index :   0    1    2    3    4
+nums  :   4    5    2   10    8
+
+i         stack       top < aaya ?
+0 (4)     [ ]         khaali                                         push, [0]
+1 (5)     [0]         4 < 5  haan      ans[0] = 5                    push, [1]
+2 (2)     [1]         5 < 2  nahi      5 abhi intezaar kare          push, [1 2]
+3 (10)    [1 2]       2 < 10 haan      ans[2] = 10
+          [1]         5 < 10 haan      ans[1] = 10                   push, [3]
+4 (8)     [3]         10 < 8 nahi                                    push, [3 4]
+
+i = 3 pe if hota to sirf 2 nikalta, 5 reh jaata.   10 aur 8 stack me hi bache = -1
+```
+
+- **`<` hi, `<=` nahi:** `[2, 2]` me doosra 2 pehle 2 se bada nahi hai.
+- **`!st.empty()` pehle:** khaali stack pe `st.top()` crash.
+- **Nishaan ulta lagta hai:** bada dhoondh rahe aur likha `<`. Kyunki shart TOP ki taraf se hai: top chhota pad gaya, tabhi use jawab mila.
+
+**Chhe bhai ek nazar me**
+
+| | loop | while ki shart | `ans[top]` me | na mile to |
+|---|---|---|---|---|
+| Next Greater | 0 se n - 1 | `nums[st.top()] < nums[i]` | `nums[i]` | -1 |
+| Daily Temperatures | 0 se n - 1 | `<` | `i - tp` (doori) | 0 |
+| Next Greater II | 0 se 2n - 1, har jagah `i % n` | `<` | `nums[i % n]` | -1 |
+| Next Smaller | 0 se n - 1 | `>` | `nums[i]` | -1 |
+| Previous Smaller | n - 1 se 0 | `>` | `nums[i]` | -1 |
+| Previous Greater | n - 1 se 0 | `<` | `nums[i]` | -1 |
+
+Bas do faisle: **NEXT = loop seedha, PREV = loop ulta. GREATER = `<`, SMALLER = `>`.**
+
+[CODE](../06_STACK/03_next_greater_element.cpp)
+
+---
+
+## 2. DAILY TEMPERATURES (LC-739)
+
+Har din ke liye: kitne din baad pehla usse garam din aata hai. Kabhi na aaye to 0.
+
+```
+Input:  temps = [73, 74, 75, 71, 69, 72, 76, 73]
+Output: [1, 1, 4, 2, 1, 1, 0, 0]
+```
+
+**Pehchaan:** agla bada hi hai, bas number nahi, DOORI maangi.
+
+**Upar NEXT GREATER copy kar, bas:**
+
+```
+vector<int> ans(n, 0);                       -1 nahi: garam din na mile to 0 chahiye
+ans[tp] = i - tp;                            value ki jagah doori. 72 (din 5) aaya: ans[4] = 1, ans[3] = 5 - 3 = 2
+```
+
+Stack me INDEX isiliye kaam aaya: doori `i - tp` sirf index se nikalti hai.
+
+[CODE](../06_STACK/04_daily_temperatures.cpp)
+
+---
+
+## 3. NEXT GREATER ELEMENT II (LC-503)
+
+Gol array: aakhri number ke baad phir pehla aata hai. Har number ka agla bada, na mile to -1.
+
+```
+Input:  nums = [1, 2, 1]
+Output: [2, -1, 2]
+```
+
+**Pehchaan:** agla bada + "gol". Ek chakkar me aakhri wale ka jawab nahi milta, isliye do chakkar.
+
+**Upar NEXT GREATER copy kar, bas:**
+
+```
+if (nums.size() == 0) return {};
+vector<int> ans(n, -1);                      size n hi, 2n nahi
+for (int i = 0; i < 2 * n; i++)              do chakkar
+    while (!st.empty() && nums[st.top()] < nums[i % n])
+        ans[tp] = nums[i % n];
+    st.push(i % n);                          TEENO jagah i % n. Sirf i likha to nums[3] array ke bahar
 ```
 
 ```
-dabba me INDEX:value  ·  (nikla)=uska jawab
-
-                        (1:1)=2   (2:2)=4
-                           ^      (0:2)=4
-                |1:1|    |2:2|       ^      |4:3|
-        |0:2|   |0:2|    |0:2|     |3:4|    |3:4|
-        '---'   '---'    '---'     '---'    '---'
-daala :  +0:2    +1:1     +2:2      +3:4     +4:3
-
-bache (3:4, 4:3) = koi bada nahi -> -1  ·  ans = [4, 2, 4, -1, -1]
+pehla chakkar khatam :  aakhri 1 (index 2) stack me baitha hai, jawab nahi mila
+i = 4  ->  4 % 3 = 1 :  phir 2 aaya.  1 < 2, ans[2] = 2          ghoom ke mil gaya
 ```
 
-</details>
+[CODE](../06_STACK/06_next_greater_element_II.cpp)
 
-<details><summary><b>CODE</b> (poora)</summary>
+---
 
-```cpp
-vector<int> nextGreater(vector<int> &nums) {
-    vector<int> ans(nums.size(), -1);       // -1 init: right bada na mile wo -1 hi rahe
-    stack<int> st;                          // ★ INDEX rakho: ans[topp] me likhne ko position chahiye
-    for (int i = 0; i < nums.size(); i++) { // left->right: right wala bada aage aayega
-        while (!st.empty() && nums[st.top()] < nums[i]) {   // ★ !empty pehle (warna top() crash)
-                                                            // ★ while, if NAHI: [4,5,2,10,8] me i=3 pe 10 aaya, if se sirf 2 nikla, 5 reh gaya (5 ka jawab -1, sahi 10)
-            int topp = st.top();            // < : curr BADA -> top ko jawab mila. ★ <= nahi: [2,2] pe ans[0]=2, sahi -1
-            st.pop();                       // top pehle bachao: pop ke baad top() badal jaata
-            ans[topp] = nums[i];
-        }
-        st.push(i);                         // ★ while ke BAAD push: curr ab apne jawab ka intezaar kare
-    }
-    return ans;                             // stack me bache = koi bada nahi = -1 (init)
-}
-```
+## 4. NEXT SMALLER ELEMENT
 
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal DAILY TEMPERATURES (LC-739) me. Yahi code copy kar, bas:
-> ```
-> value ki jagah DISTANCE:   ans[tp] = i - tp;
-> default 0:                 ans(n, 0)               (garam din na mile to 0)
-> ```
-
-**Milte-julte (mann ho to):** LC-496 Next Greater Element I
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ DAILY TEMPERATURES (LC-739)
-
-**SAWAAL**
-
-temps[] me har din ka temperature diya hai.
-Har din ke liye batao ki kitne din baad pehla usse garam din aata hai.
-Garam din kabhi na aaye to 0.
-
-**Example 1**
-```
-Input:  temps = [73,74,75,71,69,72,76,73]
-Output: [1,1,4,2,1,1,0,0]
-Kyun:   din   :  0   1   2   3   4   5   6   7
-        temps : 73  74  75  71  69  72  76  73
-        75 (din 2) ke baad pehla zyada 76 din 6 pe -> 6-2 = 4
-        71 (din 3) ke baad pehla zyada 72 din 5 pe -> 5-3 = 2
-        76 aur aakhri 73 ke baad koi zyada nahi -> 0
-```
-
-**Example 2**
-```
-Input:  temps = [30,40,50,60]
-Output: [1,1,1,0]
-Kyun:   har din ke agle hi din zyada garmi -> 1. Aakhri din ke baad koi din nahi -> 0.
-```
-
-**Example 3**
-```
-Input:  temps = [30,60,90]
-Output: [1,1,0]
-Kyun:   30 ke agle din 60, 60 ke agle din 90 -> 1, 1. 90 ke baad kuch nahi -> 0.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar NEXT GREATER ka bhai.
-- Next greater me pop karte waqt ans me bade wale ki VALUE likhi thi. Yahan sawaal kya maangta hai, aur wo nikaalne ke liye haath me kya hona chahiye?
-- copy pe [73,74,75] chala: 74 aaya to 73 ka jawab kya likhoge, aur wo ginti kis se banayi?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas jawab me number nahi, kitne din baad
->
-> ```
-> temps = 73  74  75  71  69  72  76  73
-> jawab =  1   1   4   2   1   1   0   0
->
-> vector<int> ans(n, 0);             -1 nahi, garam din na mile to 0 chahiye
->
-> for (int i = 0; i < n; i++)
->
->     while (!st.empty() && temps[st.top()] < temps[i])
->         int tp = st.top();  st.pop();     i = 1 (74): 73 nikla, ans[0] = 1 - 0 = 1
->         ans[tp] = i - tp;                 i = 5 (72): 69 aur 71 dono nikle, ans[4] = 5 - 4 = 1, ans[3] = 5 - 3 = 2
->
->     st.push(i);
-> ```
->
-> **Stack me INDEX kyun:** jawab DISTANCE hai, `i - tp` sirf index se nikalta.
-
-<details><summary>Dabba ki tasveer (khol)</summary>
+Har number ke right me pehla usse chhota. Na mile to -1.
 
 ```
-dabba me INDEX:temp  ·  (nikla)=kitne din baad (i - tp)
-
-                 (0:73)=1   (1:74)=1
-                    ^          ^       |3:71|
-        |0:73|    |1:74|     |2:75|    |2:75|
-        '----'    '----'     '----'    '----'
-daala : +0:73     +1:74      +2:75     +3:71
-
-                 (4:69)=1
-                 (3:71)=2   (5:72)=1
-        |4:69|      ^       (2:75)=4
-        |3:71|    |5:72|       ^       |7:73|
-        |2:75|    |2:75|     |6:76|    |6:76|
-        '----'    '----'     '----'    '----'
-daala : +4:69     +5:72      +6:76     +7:73
-
-bache (6:76, 7:73) -> 0  ·  ans = [1, 1, 4, 2, 1, 1, 0, 0]
-```
-
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<int> dailyTemperatures(vector<int> &temps) {
-    int n = temps.size();
-    vector<int> ans(n, 0);                  // 0 init (-1 nahi): garam din na mile to 0
-    stack<int> st;
-    for (int i = 0; i < n; i++) {
-        while (!st.empty() && temps[st.top()] < temps[i]) {   // < strict: barabar = garam nahi
-                                                              // ★ while, if NAHI: ek garam din aate hi peeche ke KAI din ek saath garam milte
-                                                              //   72 aaya to 69 aur 71 dono nikle; if hota to 71 reh jaata (jawab 0, sahi 2)
-            int tp = st.top();
-            st.pop();
-            ans[tp] = i - tp;               // ★ VALUE nahi, DISTANCE (kitne din baad)
-        }
-        st.push(i);
-    }
-    return ans;
-}
-```
-
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal NEXT GREATER ELEMENT II (LC-503) me. NEXT GREATER ka code copy kar, bas do CHAKKAR:
-> ```
-> for (int i = 0; i < 2 * n; i++)
-> nums[i]  ki jagah  nums[i % n],   push me bhi  i % n
-> ans ka size n hi, 2n nahi:  ans(n, -1)
-> ```
-
-**Milte-julte (mann ho to):** LC-1019 Next Greater Node In Linked List
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ NEXT GREATER ELEMENT II (LC-503)
-
-**SAWAAL**
-
-Ek gol (circular) array diya hai, matlab aakhri number ke baad phir pehla number aata hai.
-Har number ka agla bada number lautao, na mile to -1.
-
-**Example 1**
-```
-Input:  nums = [1,2,3,4,3]
-Output: [2,3,4,-1,4]
-Kyun:   1 ke aage 2 · 2 ke aage 3 · 3 ke aage 4
-        4 se bada kahin nahi -> -1
-        aakhri 3 ke aage kuch nahi, ghoom ke shuru me 1,2,3,4 -> pehla bada 4
-```
-
-**Example 2**
-```
-Input:  nums = [5,4,3,2,1]
-Output: [-1,5,5,5,5]
-Kyun:   5 sabse bada -> -1.
-        4,3,2,1 ke aage sab chhote, par ghoom ke shuru me 5 milta -> sabka 5.
-```
-
-**Example 3**
-```
-Input:  nums = [3,3]
-Output: [-1,-1]
-Kyun:   ghoom ke bhi sirf doosra 3 milta, barabar hai, bada nahi -> dono -1.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar NEXT GREATER ka bhai.
-- Next greater me loop ek baar chala aur aakhri wale ka jawab -1 reh gaya. Yahan aakhri ke baad phir pehla aata hai: uska jawab kab milega?
-- copy pe [1,2,1] chala: ek chakkar ke baad dabbe me kaun bacha? aage chalate raho to index kaise likhoge ki array ke bahar na jaaye?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas do chakkar aur `i % n`
->
-> ```diff
-> nums  = 1  2  1                    gol hai, aakhri ke baad phir pehla
-> jawab = 2 -1  2
->
-> if (nums.size() == 0) return {};
-> vector<int> ans(n, -1);
->
-> for (int i = 0; i < 2 * n; i++)    n tak chala to i % n kabhi ghoomta hi nahi
->
->     while (!st.empty() && nums[st.top()] < nums[i % n])
->         int tp = st.top();  st.pop();     i = 1: 1 < 2, ans[0] = 2
->         ans[tp] = nums[i % n];            i = 4: 4 % 3 = 1, yaani phir 2 aaya
->                                                  aakhri 1 (index 2) stack me baitha tha, ans[2] = 2
->
-> -   % n likha hi nahi tha   FISLA: doosre chakkar me i = 3, nums[3] array ke bahar
->     st.push(i % n);                teeno jagah i % n
-> ```
->
-> <details><summary>Poora dry run (khol)</summary>
->
-> ```
-> index :   0    1    2
-> nums  :   1    2    1
->
-> while (!st.empty() && nums[st.top()] < nums[i % n])
->
->         i    i % n     stack       top < aaya ?
->         0    0 (1)     [ ]         khaali
->         1    1 (2)     [0]         1 < 2 haan     ans[0] = 2
->         2    2 (1)     [1]         2 < 1 nahi     pehla chakkar khatam
->                                                   aakhri 1 (index 2) abhi bhi stack me
->         3    0 (1)     [1 2]       1 < 1 nahi     i = 3 asal me index 0
->         4    1 (2)     [1 2 0]     1 < 2 haan     ans[0] = 2     (phir wahi 2)
->                        [1 2]       1 < 2 haan     ans[2] = 2     aakhri 1 ko ghoom ke mil gaya
->                        [1]         2 < 2 nahi     barabar bada nahi
->         5    2 (1)     [1 1]       2 < 1 nahi     index 1 do baar: i = 1 aur i = 4 dono ne daala
->
->         ans[tp] = nums[i % n];     jawab TOP ka, ans[i] nahi
-> ```
->
-> </details>
-
-<details><summary>Gol array + dabba ki tasveer (khol)</summary>
-
-```
-1 -> 2 -> 3 -> 4 -> 3 --+
-^                       |
-+-----------------------+   (aakhri ke baad phir pehla)
-aakhri 3: aage kuch nahi -> ghoom ke 1, 2, 3 (bade nahi), 4 -> jawab 4
-4: poora gola ghoom liya, isse bada koi nahi -> -1
-```
-
-```
-dabba me INDEX:value (i % n)  ·  (nikla)=uska jawab
-
-                (0:1)=2   (1:2)=3   (2:3)=4
-                   ^         ^         ^      |4:3|
-        |0:1|    |1:2|     |2:3|     |3:4|    |3:4|
-        '---'    '---'     '---'     '---'    '---'
-i :      i=0      i=1       i=2       i=3      i=4
-daala :  +0:1     +1:2      +2:3      +3:4     +4:3
-
-                (0:1)=2   (1:2)=3   (2:3)=4
-                   ^         ^      (4:3)=4
-        |0:1|    |1:2|     |2:3|       ^      |4:3|
-        |4:3|    |4:3|     |4:3|     |3:4|    |3:4|
-        |3:4|    |3:4|     |3:4|     |3:4|    |3:4|
-        '---'    '---'     '---'     '---'    '---'
-i :      i=5      i=6       i=7       i=8      i=9
-daala :  +0:1     +1:2      +2:3      +3:4     +4:3
-
-ans = [2, 3, 4, -1, 4]  (4 ka jawab kabhi nahi mila -> -1)
-```
-
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<int> nextGreaterElements(vector<int> &nums) {   // CIRCULAR: aakhri ka greater shuru me bhi
-    if (nums.size() == 0)
-        return {};
-    int n = nums.size();
-    stack<int> st;                          // INDEX (0..n-1) jinka greater abhi nahi mila
-    vector<int> ans(n, -1);                 // size n (2n nahi); na mile -> -1
-    for (int i = 0; i < 2 * n; i++) {       // ★ 2n: doosre chakkar me aakhri elements ko shuru wale dikhte
-        while (!st.empty() && nums[st.top()] < nums[i % n]) {   // i % n = asli index (i 2n tak)
-            int tp = st.top();
-            st.pop();
-            ans[tp] = nums[i % n];          // jawab TOP ka -> ans[tp] (ans[i] nahi)
-        }
-        st.push(i % n);                     // ★ i % n push, i nahi (i >= n pe index bahar)
-    }
-    return ans;
-}
-// [1,2,1]: aakhri 1 (idx 2) pehle chakkar me bacha -> i=4 -> 4%3=1 -> nums[1]=2 -> ans[2]=2. isliye 2n
-```
-
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal NEXT SMALLER ELEMENT me. NEXT GREATER ka code copy kar, bas shart ULTI:
-> ```
-> nums[st.top()] > nums[i]
-> ```
-
-**Milte-julte (mann ho to):** LC-496 Next Greater Element I
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ NEXT SMALLER ELEMENT
-
-**SAWAAL**
-
-Ek array diya hai.
-Har number ke liye uske right me jo pehla usse chhota (strictly) number hai, wo lautao.
-Koi na mile to -1.
-
-**Example 1**
-```
-Input:  nums = [4,5,2,10,8]
-Output: [2,2,-1,8,-1]
-Kyun:   index :  0  1  2   3  4
-        nums  :  4  5  2  10  8
-        4 aur 5 ke aage pehla chhota 2 · 2 ke aage sab bade -> -1
-        10 ke aage 8 · 8 aakhri -> -1
-```
-
-**Example 2**
-```
-Input:  nums = [5,3,4,1]
-Output: [3,1,1,-1]
-Kyun:   5 ke aage 3 · 3 ke aage 4 bada, phir 1 · 4 ke aage 1 · 1 aakhri -> -1
-```
-
-**Example 3**
-```
-Input:  nums = [1,2,3]
-Output: [-1,-1,-1]
-Kyun:   badhta hua array: har number ke aage sab bade, chhota kisi ka nahi.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar NEXT GREATER ka bhai.
-- Next greater me curr BADA aaya tab top ka jawab mila tha. Yahan chhota dhoondh rahe: top ka jawab kab milega?
-- copy pe [4,5,2] chala: 2 aaya to dabbe se kaun-kaun nikle, kis order me?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi copy kar, bas shart ulti
->
-> ```
-> nums  = 4  5  2  10  8
-> jawab = 2  2 -1   8 -1
->
-> for (int i = 0; i < nums.size(); i++)                          0 se: right wala jawab loop me BAAD me aana chahiye
->
->     while (!st.empty() && nums[st.top()] > nums[i])            >= nahi, barabar chhota nahi hota
->         int topp = st.top();  st.pop();
->         ans[topp] = nums[i];                                   i = 2 (2): 5 nikla, 4 bhi nikla, dono ka jawab 2
->
->     st.push(i);
-> ```
-
-<details><summary>Dabba ki tasveer (khol)</summary>
-
-```
-dabba me INDEX:value  ·  (nikla)=uska jawab
-
-                        (1:5)=2            (3:10)=8
-                        (0:4)=2               ^
-                |1:5|      ^      |3:10|    |4:8|
-        |0:4|   |0:4|    |2:2|    | 2:2|    |2:2|
-        '---'   '---'    '---'    '----'    '---'
-daala :  +0:4    +1:5     +2:2    +3:10      +4:8
-
-bache (2:2, 4:8) -> -1  ·  ans = [2, 2, -1, 8, -1]
-```
-
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<int> nextSmaller(vector<int> &nums) {   // = next greater, sirf condition ULTI
-    vector<int> ans(nums.size(), -1);
-    stack<int> st;
-    for (int i = 0; i < nums.size(); i++) {   // ★ 0 -> n-1 hi: n-1 se 0 chalaya to PREV smaller ban jaata ([4,5,2,10,8] me 5 ka jawab 4, sahi 2)
-        while (!st.empty() && nums[st.top()] > nums[i]) {   // ★ > strict (>= nahi): [2,2,2] -> saare -1
-            int topp = st.top();
-            st.pop();
-            ans[topp] = nums[i];
-        }
-        st.push(i);
-    }
-    return ans;
-}
-```
-
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal PREVIOUS SMALLER ELEMENT me. Yahi code copy kar, bas loop ULTA:
-> ```
-> for (int i = nums.size() - 1; i >= 0; i--)
-> ```
-
-**Milte-julte (mann ho to):** LC-1475 Final Prices With a Special Discount in a Shop
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ PREVIOUS SMALLER ELEMENT
-
-**SAWAAL**
-
-Ek array diya hai.
-Har number ke liye uske left me jo pehla usse chhota (strictly) number hai, wo lautao.
-Koi na mile to -1.
-
-**Example 1**
-```
-Input:  nums = [4,5,2,10,8]
-Output: [-1,4,-1,2,2]
-Kyun:   index :  0  1  2   3  4
-        nums  :  4  5  2  10  8
-        4 ke peeche kuch nahi -> -1 · 5 ke peeche 4 · 2 ke peeche 4,5 bade -> -1
-        10 ke peeche pehla chhota 2 · 8 ke peeche 10 bada, phir 2
-```
-
-**Example 2**
-```
-Input:  nums = [3,1,2]
-Output: [-1,-1,1]
-Kyun:   3 ke peeche kuch nahi · 1 ke peeche 3 bada -> -1 · 2 ke peeche 1
-```
-
-**Example 3**
-```
-Input:  nums = [1,2,3]
-Output: [-1,1,2]
-Kyun:   badhta hua array: har number ke theek peeche wala hi usse chhota. Pehle ke peeche kuch nahi.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar NEXT SMALLER ka bhai.
-- Next smaller me jawab right baitha tha. Yahan left: shart wahi rakhi to kya badalna padega?
-- copy pe [4,5,2] pe dono disha se chala ke dekh: 5 ka left wala chhota 4 kis disha me mila?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala NEXT SMALLER hi copy kar, bas loop ulta
->
-> ```
-> nums  =  4  5  2  10  8
-> jawab = -1  4 -1   2  2
->
-> for (int i = nums.size() - 1; i >= 0; i--)     0 se chala to NEXT ban jaata
->
->     while (!st.empty() && nums[st.top()] > nums[i])
->         int topp = st.top();  st.pop();
->         ans[topp] = nums[i];                      i = 2 (2): 10 nikla, 8 bhi nikla, dono ka jawab 2,
->                                                   aur 2 unke LEFT me hai
->
->     st.push(i);
-> ```
-
-<details><summary>Dabba ki tasveer (khol)</summary>
-
-```
-loop ULTA (i = 4 -> 0)  ·  dabba me INDEX:value  ·  (nikla)=uska jawab
-
-                         (3:10)=2           (1:5)=4
-                         (4:8)=2               ^
-                |3:10|      ^       |1:5|    |0:4|
-        |4:8|   | 4:8|    |2:2|     |2:2|    |2:2|
-        '---'   '----'    '---'     '---'    '---'
-daala :  +4:8   +3:10      +2:2      +1:5     +0:4
-
-bache (2:2, 0:4) -> -1  ·  ans = [-1, 4, -1, 2, 2]
-```
-
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<int> prevSmaller(vector<int> &nums) {   // = next smaller, sirf LOOP ULTA (condition wahi >)
-    vector<int> ans(nums.size(), -1);
-    stack<int> st;
-    for (int i = nums.size() - 1; i >= 0; i--) {   // ★ right->left: right ka next smaller = left ka prev
-                                                   // ★ matlab: jawab LEFT se chahiye, to jawab dene wala naya number left se aaye
-                                                   //   [4,5,2,10,8]: i=2 pe 2 aaya -> 10 aur 8 dono ka prev smaller 2. 0 -> n-1 chalaya to NEXT ban jaata
-        while (!st.empty() && nums[st.top()] > nums[i]) {
-            int topp = st.top();
-            st.pop();
-            ans[topp] = nums[i];
-        }
-        st.push(i);
-    }
-    return ans;
-}
-// prev smaller + next smaller = histogram ka building block
-```
-
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal NEXT SMALLER + PREV GREATER me. Do function, dono upar padhe hue:
-> ```
-> Next Smaller  = upar wala hi, loop seedha
-> Prev Greater  = NEXT GREATER hi (shart wahi), bas loop ULTA
-> ```
-
-**Milte-julte:** LC-907 Sum of Subarray Minimums (isi file me neeche hai)
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ NEXT SMALLER + PREV GREATER
-
-**SAWAAL**
-
-Do function likhne hain. Dono VALUE lautayein, na mile to -1 (strictly chhota / bada).
-(A) nextSmaller: har element ke RIGHT me pehla CHHOTA.
-(B) prevGreater: har element ke LEFT me pehla BADA.
-
-**Example 1 (A: nextSmaller)**
-```
-Input:  nums = [4,5,2,10,8]
+Input:  nums = [4, 5, 2, 10, 8]
 Output: [2, 2, -1, 8, -1]
-Kyun:   4 ke right me pehla chhota 2 · 5 ke right me 2 · 2 se chhota right me koi nahi
-        10 ke right me 8 · 8 aakhri, right me kuch nahi.
 ```
 
-**Example 2 (B: prevGreater)**
-```
-Input:  nums = [4,5,2,10,8]
-Output: [-1, -1, 5, -1, 10]
-Kyun:   4 ke left me kuch nahi · 5 ke left me sirf 4, chhota -> -1 · 2 ke left me pehla bada 5
-        10 se bada left me koi nahi · 8 ke left me pehla bada 10.
-```
+**Pehchaan:** agla CHHOTA.
 
-**Example 3**
-```
-Input:  nums = [1,3,2]
-Output: NS [-1, 2, -1],  PG [-1, -1, 3]
-Kyun:   NS: 1 se chhota right me koi nahi · 3 ke right me 2 · 2 aakhri.
-        PG: 1 pehla · 3 ke left me 1 chhota -> -1 · 2 ke left me pehla bada 3.
-```
-
-**Example 4**
-```
-Input:  nums = [5,4,3]
-Output: NS [4, 3, -1],  PG [-1, 5, 4]
-Kyun:   ghatta hua array: har ek ka right wala hi pehla chhota, left wala hi pehla bada.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar NEXT SMALLER / PREVIOUS SMALLER ka bhai.
-- Upar har sawaal me ek hi cheez badli thi (shart ya disha). Yahan do function: har ek me kaunsi disha aur kaunsi shart?
-- copy pe [4,5,2] pe prevGreater chala: 2 ka jawab 5 hai, to 5 dabbe me 2 se pehle aana chahiye ya baad me? loop kis taraf se?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wale hi copy kar, har function me bas do cheez tay karni: loop ki disha aur shart
->
-> ```
-> nums        =  1  3  2
-> nextSmaller = -1  2 -1
-> prevGreater = -1 -1  3
->
-> nextSmaller:   NEXT = jawab RIGHT me, loop seedha      SMALLER = aaya hua chhota ho
->     for (int i = 0; i < n; i++)
->         while (!st.empty() && nums[i] < nums[st.top()])            <= nahi, barabar chhota nahi
->             int tp = st.top();  st.pop();
->             ans[tp] = nums[i];                                     i = 2 (2): 3 nikla, uska jawab 2
->         st.push(i);
->
-> prevGreater:   PREV = jawab LEFT me, loop ulta         GREATER = aaya hua bada ho
->     for (int i = n - 1; i >= 0; i--)
->         while (!st.empty() && nums[i] > nums[st.top()])            >= nahi, barabar bada nahi
->             int tp = st.top();  st.pop();
->             ans[tp] = nums[i];                                     i = 1 (3): 2 nikla, uska jawab 3
->         st.push(i);
-> ```
->
-> <details><summary>Poora dry run (khol)</summary>
->
-> ```
-> nums :  1  3  2
->
-> nextSmaller, loop 0 -> n - 1
->
->         i         stack       aaya < top ?
->         0 (1)     [ ]         khaali
->         1 (3)     [0]         3 < 1 nahi
->         2 (2)     [0 1]       2 < 3 haan      ans[1] = 2     3 ka jawab
->                   [0]         2 < 1 nahi
->         ant me [0 2]                          1 aur 2 bache = -1
->
-> prevGreater, loop n - 1 -> 0
->
->         i         stack       aaya > top ?
->         2 (2)     [ ]         khaali
->         1 (3)     [2]         3 > 2 haan      ans[2] = 3     2 ka jawab
->         0 (1)     [1]         1 > 3 nahi
->         ant me [1 0]                          3 aur 1 bache = -1
-> ```
->
-> </details>
-
-<details><summary>Dabba ki tasveer (khol)</summary>
+**Upar NEXT GREATER copy kar, bas shart ulti:**
 
 ```
-dabba me INDEX:value  ·  (nikla)=uska jawab
-
-(A) nextSmaller, loop 0 -> 4:
-
-                        (1:5)=2            (3:10)=8
-                        (0:4)=2               ^
-                |1:5|      ^      |3:10|    |4:8|
-        |0:4|   |0:4|    |2:2|    | 2:2|    |2:2|
-        '---'   '---'    '---'    '----'    '---'
-daala :  +0:4    +1:5     +2:2    +3:10      +4:8
-
-ans = [2, 2, -1, 8, -1]
-
-(B) prevGreater, loop 4 -> 0:
-
-                                    (2:2)=5
-                (4:8)=10               ^      | 0:4|
-                   ^       | 2:2|    | 1:5|   | 1:5|
-        |4:8|    |3:10|    |3:10|    |3:10|   |3:10|
-        '---'    '----'    '----'    '----'   '----'
-daala :  +4:8    +3:10      +2:2      +1:5     +0:4
-
-ans = [-1, -1, 5, -1, 10]
+while (!st.empty() && nums[st.top()] > nums[i])      top bada hai, aaya hua chhota: top ko jawab mila
+                                                     >= nahi: barabar chhota nahi hota
 ```
 
-</details>
+2 aaya (i = 2) to 5 bhi nikla, 4 bhi. Dono ka jawab 2.
 
-<details><summary><b>CODE</b> (poora)</summary>
+[CODE](../06_STACK/07_next_smaller_element.cpp)
 
-```cpp
-vector<int> nextSmaller(vector<int> &nums)
-{
-    int n = nums.size();
-    vector<int> ans(n, -1);
-    stack<int> st;
-    for (int i = 0; i < n; i++)                           // ★ NEXT = 0 -> n-1 (jawab RIGHT se aata); n-1 -> 0 kiya to PREV ban jaata
-    {
-        while (!st.empty() && nums[i] < nums[st.top()])   // ★ < strict (<= nahi): barabar chhota nahi, [2, 2] pe pehle 2 ka nextSmaller -1 (<= se 2 aata)
-        {
-            int tp = st.top();
-            st.pop();
-            ans[tp] = nums[i];
-        }
-        st.push(i);
-    }
-    return ans;
-}
+---
 
-vector<int> prevGreater(vector<int> &nums)
-{
-    int n = nums.size();
-    vector<int> ans(n, -1);
-    stack<int> st;
-    for (int i = n - 1; i >= 0; i--)                      // ★ PREV = n-1 -> 0 (jawab LEFT se aata); 0 -> n-1 kiya to NEXT ban jaata
-    {
-        while (!st.empty() && nums[i] > nums[st.top()])   // ★ > strict (>= nahi): barabar bada nahi, [2, 2] pe doosre 2 ka prevGreater -1 (>= se 2 aata)
-        {
-            int tp = st.top();
-            st.pop();
-            ans[tp] = nums[i];
-        }
-        st.push(i);
-    }
-    return ans;
-}
-// dono 12/12 pehli baar me (9-Nov, histogram ke baad usi din)
-```
+## 5. PREVIOUS SMALLER ELEMENT
 
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal HISTOGRAM (LC-84) me. NEXT SMALLER + PREVIOUS SMALLER dono copy kar, bas:
-> ```
-> number ki jagah INDEX:   ans[tp] = i;
-> NEXT me default:         ans(n, n)      na mile to right ki bahar deewar.  PREV me -1 hi
-> phir naya loop:          width = ns[i] - ps[i] - 1;   ans = max(ans, heights[i] * width);
-> ```
-
-**Milte-julte (mann ho to):** LC-2104 Sum of Subarray Ranges
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ LARGEST RECTANGLE IN HISTOGRAM (LC-84)
-
-**SAWAAL**
-
-heights[] me bars ki height di hai, har bar ki width 1 hai.
-Lagaatar bars pe jo sabse bada rectangle ban sakta hai, uska area lautao.
-
-**Example 1**
-```
-Input:  heights = [2,1,5,6,2,3]
-Output: 10
-Kyun:   bars 5 aur 6 -> height min(5,6) = 5 x width 2 = 10
-        [5,6,2,3] -> height 2 x width 4 = 8.  [2,1,5,6,2,3] -> 1 x 6 = 6.
-        baaki koi 10 se bada nahi banta.
-```
-
-**Example 2**
-```
-Input:  heights = [6,2,5,4,5,1,6]
-Output: 12
-Kyun:   bars 5,4,5 -> height 4 x width 3 = 12
-        [6,2,5,4,5] -> 2 x 5 = 10.  poora -> 1 x 7 = 7.  12 sabse bada.
-```
-
-**Example 3**
-```
-Input:  heights = [4,2,0,3,2,5]
-Output: 6
-Kyun:   0 wali bar ke paar koi rectangle nahi jaata.
-        right wale [3,2,5] -> height 2 x width 3 = 6.  left wale [4,2] -> max 4.
-```
-
-**Example 4**
-```
-Input:  heights = [1]
-Output: 1
-Kyun:   ek hi bar, 1 x 1 = 1.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar NEXT SMALLER + PREVIOUS SMALLER ka bhai.
-- Upar har number ka agla / pichhla chhota nikaala tha. Ek bar ka rectangle left-right kahan tak phailta hai, aur wo jagah un dono se kaise judi?
-- copy pe [2,1,5,6,2,3] me bar 5 (idx 2) pe khade ho: dono taraf kahan ruke? beech me kitne bar aaye, wo ginti kis se nikalegi?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> heights = 2  1  5  6  2  3        jawab 10
->
-> 6 |             #
-> 5 |         #   #
-> 4 |         #   #
-> 3 |         #   #       #
-> 2 | #       #   #   #   #
-> 1 | #   #   #   #   #   #
->   +-----------------------
->     0   1   2   3   4   5
->
-> index 2 (height 5):   left me index 1 pe ruke,  right me index 4 pe,   beech me 2 bar,  5 x 2 = 10
->
-> ns = upar wala NEXT SMALLER, bas number ki jagah INDEX, aur chhota na mile to n
->      n kyun: right ki deewar aakhri bar ke BAAD. -1 rakha to width minus me jaati
->      n - 1 bhi nahi: [2,4] me aakhri bar chhoot jaata, 2 aata, sahi 4
-> ps = upar wala PREVIOUS SMALLER, bas number ki jagah INDEX, chhota na mile to -1 hi
->
->         ns = [1, 6, 4, 4, 6, 6]
->         ps = [-1, -1, 1, 2, 1, 4]
->
-> int ans = INT_MIN;
->
-> for (int i = 0; i < n; i++)
->     int width = ns[i] - ps[i] - 1;          i = 2: 4 - 1 - 1 = 2,  5 * 2 = 10
->     ans = max(ans, heights[i] * width);     - 1 isliye ki dono deewar khud andar nahi.
->                                             Sirf 4 - 1 = 3 kiya to ek deewar gin li
->
-> return ans;
-> ```
->
-> - **BRUTE SE KAISE NIKLA:** har bar pe khade ho, left-right tab tak phailo jab tak chhota bar na mile.
->   "Kahan rukun" har bar pe baar-baar dhoondhna = PS / NS, inhe store karo = stack.
-> - **Har bar pe khade kyun:** sabse bada rectangle kisi na kisi bar ki height jitna hi ooncha hoga.
-
-> [!CAUTION]
-> <details><summary><b>BOARD PE DRY RUN: heights = [2, 1, 5, 6, 2, 3]</b> (stack me kaunse index, width kahan se kahan)</summary>
->
-> ```
-> nextSmaller chal raha hai. Default ns = 6 (n).  Stack me INDEX hain.
->
-> KADAM 1    i = 0 (height 2)   stack [  ]
->   index        0     1     2     3     4     5
->   height       2     1     5     6     2     3
->                ^
->                i
->            stack khaali  ->  push index 0
->
-> KADAM 2    i = 1 (height 1)   stack [ 0 ]
->   index        0     1     2     3     4     5
->   height       2     1     5     6     2     3
->                ^     ^
->               top    i
->            height 2 > 1   ->  index 0 pop,  ns[0] = 1      stack [  ]
->            stack khaali  ->  push index 1
->
-> KADAM 3    i = 2 (height 5)   stack [ 1 ]
->   index        0     1     2     3     4     5
->   height       2     1     5     6     2     3
->                      ^     ^
->                     top    i
->            height 1 > 5 ?  nahi  ->  push index 2
->
-> KADAM 4    i = 3 (height 6)   stack [ 1  2 ]
->   index        0     1     2     3     4     5
->   height       2     1     5     6     2     3
->                            ^     ^
->                           top    i
->            height 5 > 6 ?  nahi  ->  push index 3
->
-> KADAM 5    i = 4 (height 2)   stack [ 1  2  3 ]
->   index        0     1     2     3     4     5
->   height       2     1     5     6     2     3
->                                  ^     ^
->                                 top    i
->            height 6 > 2   ->  index 3 pop,  ns[3] = 4      stack [ 1  2 ]
->
-> KADAM 6    i 4 pe hi KHADA           stack [ 1  2 ]
->   index        0     1     2     3     4     5
->   height       2     1     5     6     2     3
->                            ^           ^
->                           top          i
->            height 5 > 2   ->  index 2 pop,  ns[2] = 4      stack [ 1 ]
->            ab top index 1 (height 1)  1 > 2 ?  nahi  ->  push index 4
->
-> KADAM 7    i = 5 (height 3)   stack [ 1  4 ]
->   index        0     1     2     3     4     5
->   height       2     1     5     6     2     3
->                                        ^     ^
->                                       top    i
->            height 2 > 3 ?  nahi  ->  push index 5
->
-> ns = [1, 6, 4, 4, 6, 6]
-> ps = [-1, -1, 1, 2, 1, 4]      (wahi kaam, loop ulta)
->
-> KADAM 8    ab width. index 2 (height 5) pe khade
->   index        0     1     2     3     4     5
->   height       2     1     5     6     2     3
->                      ^     ^           ^
->                      ps    i           ns
->            5 ki line left me ps pe ruki, right me ns pe. Dono KHUD andar nahi.
->            width = ns - ps - 1 = 4 - 1 - 1 = 2      (index 2 aur 3)
->            area  = 5 * 2 = 10
->
-> sab index me sabse bada = 10
-> ```
->
-> </details>
-
-<details><summary>Har bar ka width aur area, ek table (khol)</summary>
+Har number ke LEFT me pehla usse chhota. Na mile to -1.
 
 ```
-    idx  :  0   1   2   3   4   5
-    h    :  2   1   5   6   2   3
-    PS   : -1  -1   1   2   1   4
-    NS   :  1   6   4   4   6   6
-    width:  1   6   2   1   4   1
-    area :  2   6 [10]  6   8   3   -> MAX 10
-    height 5 wala bar (idx 2): PS = idx 1, NS = idx 4 -> beech me idx 2, 3 -> width 2 -> 5 x 2 = 10
+Input:  nums = [4, 5, 2, 10, 8]
+Output: [-1, 4, -1, 2, 2]
 ```
 
-**Next GREATER nahi:** rectangle bade bar ko andar leta, CHHOTE pe rukta.
+**Pehchaan:** pichhla chhota = jawab LEFT me.
 
-</details>
-
-<details><summary>PS ko 0 se chalaya to? (khol)</summary>
+**Upar NEXT SMALLER copy kar, bas loop ulta:**
 
 ```
-PS ko 0 se, shart ulti (heights[i] > heights[top]),  h = [2,1,5,6,2,3]:
-  i0 (2): push                    stack [0]
-  i1 (1): 1 > 2? nahi             stack [0, 1]
-  i2 (5): 5 > 1 -> pop 1, ans[1] = 2
-          5 > 2 -> pop 0, ans[0] = 2     <- while dobara chala, 0 bhi kat gaya
-  ans[0] = 2, ans[1] = 2   (sahi: -1, -1)
+for (int i = nums.size() - 1; i >= 0; i--)   jawab LEFT me hai, to jawab dene wala BAAD me aana chahiye
 ```
 
-</details>
+Shart wahi `>`. Ulte loop me 2 (i = 2) aaya to 10 aur 8 dono nikle: dono ka jawab 2, aur 2 unke left me hai.
+Loop seedha chalaya to yahi code NEXT smaller ban jaata.
 
-<details><summary><b>CODE</b> (poora)</summary>
+[CODE](../06_STACK/09_previous_smaller_element.cpp)
 
-```cpp
-vector<int> nextSmaller(vector<int> &heights) {
-    int n = heights.size();
-    stack<int> st;
-    vector<int> ans(n, n);                  // ★ default n (-1 NAHI): right ki bahar deewar
-    for (int i = 0; i < n; i++) {
-        while (!st.empty() && heights[st.top()] > heights[i]) {   // ★ > strict: [3,3,3,3] >= -> 3, > -> 12
-                                                                  //   (3 tabhi jab NS aur PS DONO me >= ho; sirf ek me >= ho to bhi 12)
-            int tp = st.top();
-            st.pop();
-            ans[tp] = i;                    // INDEX store, value nahi: width index se banti
-        }
-        st.push(i);
-    }
-    return ans;
-}
+---
 
-vector<int> prevSmaller(vector<int> &heights) {
-    int n = heights.size();
-    stack<int> st;
-    vector<int> ans(n, -1);                 // default -1: left ki bahar deewar (index 0 se pehle)
-    for (int i = n - 1; i >= 0; i--) {
-        while (!st.empty() && heights[st.top()] > heights[i]) {
-            int tp = st.top();
-            st.pop();
-            ans[tp] = i;
-        }
-        st.push(i);
-    }
-    return ans;
-}
+## 6. NEXT SMALLER + PREVIOUS GREATER
 
-int largestRectangleArea(vector<int> &heights) {
-    int n = heights.size();
-    vector<int> ns = nextSmaller(heights);
-    vector<int> ps = prevSmaller(heights);
-    int ans = INT_MIN;                      // INT_MIN: pehla area bhi max me aaye (0 bhi chalega)
-    for (int i = 0; i < n; i++) {           // har bar pe khade ho: wahi is rectangle ki height
-        int width = ns[i] - ps[i] - 1;      // ★ bars ps+1 .. ns-1; stopper khud andar nahi
-        ans = max(ans, heights[i] * width); // heights[i] : range me ye bar sabse chhota
-    }
-    return ans;
-}
-// [2,4]: nS default -1 hota to bar0 width = -1-(-1)-1 = -1 (galat); n=2 se width 2 -> area 4 (sahi)
+Do function. (A) right me pehla chhota. (B) left me pehla bada. Dono value lautayein, na mile to -1.
+
+```
+Input:  nums = [4, 5, 2, 10, 8]
+Output: nextSmaller [2, 2, -1, 8, -1]     prevGreater [-1, -1, 5, -1, 10]
 ```
 
-</details>
+**Pehchaan:** upar ki table ki do line. Har function me bas do cheez tay karni: loop ki disha aur nishaan.
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal SUM OF SUBARRAY MINIMUMS (LC-907) me. Wahi ps, ns copy kar, bas:
-> ```
-> nextSmaller me     >      ki jagah  >=            ([2, 2] do baar na gine)
-> width, area, max   ki jagah  ginti:  l = i - ps[i],  r = ns[i] - i
->                              sum = (sum + arr[i] * l * r) % M
-> ```
-
-**Milte-julte (mann ho to):** LC-1793 Maximum Score of a Good Subarray
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ SUM OF SUBARRAY MINIMUMS (LC-907)
-
-**SAWAAL**
-
-Array `arr` diya hai. Uske HAR continuous subarray ka minimum nikalo, aur saare minimums ka sum lautao.
-Jawab bada ho sakta hai, isliye `% (10^9 + 7)`. n <= 3 * 10^4.
-
-**Example 1**
 ```
-Input:  arr = [3,1,2,4]
+nextSmaller :  NEXT = loop seedha.   SMALLER:  nums[st.top()] > nums[i]
+prevGreater :  PREV = loop ulta.     GREATER:  nums[st.top()] < nums[i]
+```
+
+[CODE](../06_STACK/13_next_smaller_prev_greater.cpp)
+
+---
+
+## 7. LARGEST RECTANGLE IN HISTOGRAM (LC-84)
+
+Bars ki height di hai, har bar ki width 1. Lagaatar bars pe sabse bada rectangle, uska area.
+
+```
+6 |             #
+5 |         #   #
+4 |         #   #
+3 |         #   #       #
+2 | #       #   #   #   #
+1 | #   #   #   #   #   #
+  +-----------------------
+    0   1   2   3   4   5
+
+Input:  heights = [2, 1, 5, 6, 2, 3]
+Output: 10        (index 2 ki height 5: left me index 1 pe ruka, right me index 4 pe. Beech me 2 bar, 5 x 2)
+```
+
+**Pehchaan:** har bar pe khade ho, left aur right tab tak phailo jab tak chhota bar na mile.
+"Kahan rukun" har bar pe baar-baar dhoondhna = Previous Smaller + Next Smaller.
+(Next GREATER nahi: rectangle bade bar ko andar le leta hai, CHHOTE pe rukta hai.)
+
+**Stack me:** INDEX, aur `ans` me bhi INDEX. Width index se hi banti hai.
+
+**Upar NEXT SMALLER aur PREVIOUS SMALLER dono copy kar, bas:**
+
+```diff
+  ans[tp] = i;                                 number ki jagah INDEX
+
+- nextSmaller:  vector<int> ans(n, n);         Next Smaller me -1 tha. Yahan n
+  prevSmaller:  vector<int> ans(n, -1);        chhota na mile to -1: left ki deewar index 0 se PEHLE hai
+
+          ns = [1, 6, 4, 4, 6, 6]
+          ps = [-1, -1, 1, 2, 1, 4]
+
+  int ans = INT_MIN;
+  for (int i = 0; i < n; i++)                  har bar pe khade ho: rectangle ki height wahi
+      int width = ns[i] - ps[i] - 1;           i = 2:  4 - 1 - 1 = 2
+      ans = max(ans, heights[i] * width);      5 * 2 = 10
+  return ans;
+```
+
+**Ye laal kyun:** upar ka Next Smaller copy karte waqt -1 hi reh jaata hai. Yahan right ki deewar aakhri bar ke BAAD chahiye.
+
+```
+[2, 4]      n rakha   ->  bar 0 ki width 2 - (-1) - 1 = 2,  area 4        sahi
+            -1 rakha  ->  width -1 - (-1) - 1 = -1                        galat
+            n - 1     ->  aakhri bar chhoot gaya, area 2                  galat
+```
+
+**Do aur wajah**
+
+```
+width me - 1 :   dono deewar khud andar nahi. Sirf 4 - 1 = 3 kiya to ek deewar gin li
+
+dono me >    :   barabar pe mat ruko. [3, 3, 3, 3] me dono jagah >= likha to 3 aata, sahi 12
+```
+
+Har bar pe khade kyun: sabse bada rectangle kisi na kisi bar ki height jitna hi ooncha hoga.
+
+[CODE](../06_STACK/08_largest_rectangle_histogram.cpp)
+
+---
+
+## 8. SUM OF SUBARRAY MINIMUMS (LC-907)
+
+Har lagaatar subarray ka minimum nikaalo, saare minimum ka sum lautao (`% (1e9 + 7)`).
+
+```
+Input:  arr = [3, 1, 2, 4]
 Output: 17
-Kyun:   subarrays: [3] [1] [2] [4] [3,1] [1,2] [2,4] [3,1,2] [1,2,4] [3,1,2,4]
-        minimums :  3   1   2   4    1     1     2      1       1        1     -> 17
 ```
 
-**Example 2**
+**Pehchaan:** "HAR subarray ke min ka SUM" = har element pe khade ho ke poochho: main kitne subarray ka min hoon?
+
 ```
-Input:  arr = [11,81,94,43,3]
-Output: 444
-```
+index :  0  1  2  3  4  5  6  7  8
+arr   :  0  3  4  5  2  3  4  1  4          index 4 ka 2:  left deewar index 0,  right deewar index 7
 
-**Example 3**
-```
-Input:  arr = [2,2]
-Output: 6
-Kyun:   [2] [2] [2,2] -> 2 + 2 + 2 = 6.  [2,2] sirf EK baar ginna hai.
-```
+left se shuru ho sakta :  3 se, 4 se, 5 se, ya khud 2 se     4 tarike   =  i - ps  =  4 - 0
+right pe khatam        :  2 pe, 3 pe, ya 4 pe                3 tarike   =  ns - i  =  7 - 4
 
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar HISTOGRAM ka bhai: wahi PS aur NS, bas width ki jagah ginti.
-- Histogram me har bar pe khade hoke dekha tha "main kahan tak sabse chhota hoon". Yahan har element pe khade hoke wahi dekho, par area nahi, kitne subarray me ye MINIMUM hai.
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **HAR ELEMENT KITNE SUBARRAY KA MIN = `(i - ps) * (ns - i)`**
->
-> **▸ COPY + TEMPLATE**
->
-> ```
-> index :  0  1  2  3  4  5  6  7  8
-> arr   :  0  3  4  5  2  3  4  1  4         index 4 ka 2:  left deewar 0,  right deewar 1
->
->    LEFT se jud sakta                       RIGHT se jud sakta
->
->   [0]  3 4 5  \                         /  3 4   [1]
->        4 5     \                       /   3
->        5        ------   [ 2 ]   ------    (kuch nahi)
->        (kuch nahi)
->
->        4 tarike            x               3 tarike        = 12 subarray, sabka min 2
-> ```
->
-> **CODE = upar wala HISTOGRAM hi copy kar, bas area ki jagah ginti**
->
-> ```
-> ns = nextSmaller(arr);
->     while (!st.empty() && heights[st.top()] >= heights[i])     >= sirf yahan, warna [2, 2] do baar gin jaata,
->                                                                6 ki jagah 8
->
-> ps = prevSmaller(arr);             yahan > hi. Ulta bhi chalega, bas DONO me ek jaisa nahi
->
-> long long sum = 0;                 guna int me nahi samata
-> int M = 1e9 + 7;
->
-> for (int i = 0; i < n; i++)
->     long long l = i - ps[i];       4 - 0 = 4        left se kitne option
->     long long r = ns[i] - i;       7 - 4 = 3        right se kitne option
->     long long totalWays = l * r;   4 * 3 = 12       12 subarray me 2 hi sabse chhota
->     long long totalSum = arr[i] * totalWays;        2 * 12 = 24
->     sum = (sum + totalSum) % M;
->
-> return sum;
-> ```
->
-> <details><summary>Poora board aur [3, 1, 2, 4] ki table (khol)</summary>
->
-> ```
-> sab INDEX:
-> index                 :   0  1  2  3  4  5  6  7  8
-> arr                   :   0  3  4  5 [2] 3  4  1  4
-> PS = previous smaller :  -1  0  1  2 [0] 4  5  0  7      (left ka pehla chhota; koi nahi -> -1)
-> NS = next smaller     :   9  4  4  4 [7] 7  7  9  9      (right ka pehla chhota; koi nahi -> n = 9)
->
-> 2 ke liye:   4 - PS[4] = 4 - 0 = 4       NS[4] - 4 = 7 - 4 = 3       4 x 3 = 12
-> ```
->
-> - **Sawaal wala example `[3, 1, 2, 4]` = 17,** yahi tareeka har number pe. PS / NS (INDEX):
->
-> ```
-> index :   0    1    2    3
-> arr   :   3    1    2    4
-> PS    :  -1   -1    1    2       (previous smaller, koi nahi to -1)
-> NS    :   1    4    4    4       (next smaller, koi nahi to n = 4)
-> ```
->
-> - **Table:**
->
-> ```
-> number | left | right | left x right | number x (left x right)
->   3    |  1   |   1   |      1       |   3
->   1    |  2   |   3   |      6       |   6
->   2    |  1   |   2   |      2       |   4
->   4    |  1   |   1   |      1       |   4
->                                          ----
->                                          17
-> ```
->
-> </details>
-
-> [!NOTE]
-> **PEHCHAAN:** "HAR subarray ke min / max ka SUM" = har subarray ka min kisi ek element ke khaate me, saare khaate jodo.
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<int> nextSmaller(vector<int> &heights)
-{
-    int n = heights.size();
-    stack<int> st;
-    vector<int> ans(n, n);                  // ★ default n: right ki bahar deewar
-    for (int i = 0; i < n; i++)
-    {
-        while (!st.empty() && heights[st.top()] >= heights[i])   // ★ >= SIRF YAHAN: barabar pe bhi ruko
-        {                                                        //   [2, 2]: dono me > -> 8, sahi 6
-            int tp = st.top();
-            st.pop();
-            ans[tp] = i;
-        }
-        st.push(i);
-    }
-    return ans;
-}
-
-vector<int> prevSmaller(vector<int> &heights)
-{
-    int n = heights.size();
-    stack<int> st;
-    vector<int> ans(n, -1);                 // default -1: left ki bahar deewar
-    for (int i = n - 1; i >= 0; i--)
-    {
-        while (!st.empty() && heights[st.top()] > heights[i])    // ★ yahan > (strict)
-        {
-            int tp = st.top();
-            st.pop();
-            ans[tp] = i;
-        }
-        st.push(i);
-    }
-    return ans;
-}
-
-int sumSubarrayMins(vector<int> &arr)
-{
-    int n = arr.size();
-    vector<int> ns = nextSmaller(arr);
-    vector<int> ps = prevSmaller(arr);
-
-    long long sum = 0;                      // ★ long long: guna bada hota hai (arr[i] * l * r int me nahi samata)
-    int M = 1e9 + 7;
-    for (int i = 0; i < n; i++)
-    {
-        long long l = i - ps[i];            // ★ left ke raaste  (1 ke liye: 1 - (-1) = 2)
-        long long r = ns[i] - i;            // ★ right ke raaste (1 ke liye: 4 - 1 = 3)
-
-        long long totalWays = l * r;        // guna: har left ke saath har right -> 6
-                                            //   1 ke liye: left 2 (3 se ya 1 se shuru), right 3 (1, 2 ya 4 pe khatam)
-                                            //   [1] [3,1] [1,2] [3,1,2] [1,2,4] [3,1,2,4] = 6, sabka min 1
-        long long totalSum = arr[i] * totalWays;   // ye number totalWays subarray ka MIN -> har ek me arr[i] juda (1 ke liye: 1 * 6 = 6)
-        sum = (sum + totalSum) % M;         // ★ % M har baar: jod bhi bada hota hai, sawaal jawab 10^9 + 7 se mod maangta
-    }
-    return sum;
-}
+4 x 3 = 12 subarray, sabka min 2
 ```
 
-</details>
+**Upar HISTOGRAM ke ns aur ps copy kar, bas:**
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agla sawaal MAXIMAL RECTANGLE (LC-85): HISTOGRAM ka poora function har ROW pe ek baar call kar:
-> ```
-> maxi = max(maxi, largestRectangleArea(heights))         (har row = zameen, upar ke 1 = khambe)
-> ```
+```diff
+- nextSmaller me  >=                           Histogram me > tha. Yahan EK taraf barabar pe bhi ruko
+  prevSmaller me  >                            doosri taraf nahi
 
-**Milte-julte (mann ho to):** LC-2104 Sum of Subarray Ranges (min ka sum - max ka sum)
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ MAXIMAL RECTANGLE (LC-85)
-
-**SAWAAL**
-
-0 aur 1 ki 2D matrix di hai.
-Sirf 1 se bhara hua sabse bada rectangle kitna bada hai, uska area lautao.
-
-**Example 1**
+  long long sum = 0;                           guna int me nahi samata
+  int M = 1e9 + 7;
+  for (int i = 0; i < n; i++)
+      long long l = i - ps[i];                 left se kitne tarike
+      long long r = ns[i] - i;                 right se kitne tarike
+      long long totalWays = l * r;             itne subarray ka min ye number
+      long long totalSum = arr[i] * totalWays;
+      sum = (sum + totalSum) % M;
+  return sum;
 ```
-Input:  matrix = [[1,0,1,0,0],[1,0,1,1,1],[1,1,1,1,1],[1,0,0,1,0]]
-Output: 6
-Kyun:   1 0 1 0 0
+
+**Ye laal kyun:** Histogram ka code copy karte waqt dono jagah `>` hi reh jaata hai. Barabar number ho to ek subarray do baar gin jaata.
+
+```
+[2, 2]   sahi 6:  [2] [2] [2,2]
+dono me >    :  8       [2,2] dono 2 ne gin liya, do baar
+dono me >=   :  4       [2,2] kisi ne nahi gina
+ek me >=     :  6       [2,2] sirf ek ne gina
+```
+
+Histogram me dono `>` chalta tha, kyunki wahan max lena tha, jodna nahi.
+
+[CODE](../06_STACK/17_sum_of_subarray_minimums.cpp)
+
+---
+
+## 9. MAXIMAL RECTANGLE (LC-85)
+
+0 aur 1 ki matrix. Sirf 1 se bhara sabse bada rectangle, uska area.
+
+```
+Input:  1 0 1 0 0
         1 0 1 1 1
         1 1 1 1 1
         1 0 0 1 0
-        row 1 aur row 2 me col 2,3,4 sab 1 -> 2 row x 3 col = 6
-        (col 0 poora 1 hai, par 4 x 1 = 4 hi bana)
+Output: 6        (row 1 aur 2, aakhri 3 column)
 ```
 
-**Example 2**
-```
-Input:  matrix = [[0]]
-Output: 0
-Kyun:   koi 1 hai hi nahi, rectangle nahi banta.
-```
+**Pehchaan:** grid + 1 / 0 dekh ke DFS mat lagana. DFS jude hue saare 1 deta (13), tedhi shape.
+Rectangle ki deewar seedhi hoti hai = har row ko zameen maano, upar ke 1 = khambe = Histogram.
 
-**Example 3**
-```
-Input:  matrix = [[1]]
-Output: 1
-Kyun:   ek hi 1, 1 x 1 = 1.
-```
-
-**Example 4**
-```
-Input:  matrix = [[1,1,1],[1,1,0]]
-Output: 4
-Kyun:   1 1 1
-        1 1 0
-        col 0,1 dono row me 1 -> 2 x 2 = 4.  upar wali poori row -> 1 x 3 = 3. 4 bada.
-```
-
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> Grid + 1 / 0 dekh ke DFS bola. DFS jude hue 1 deta, tedhi shape. Rectangle ki deewar seedhi = har row pe Histogram.
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar HISTOGRAM ka bhai.
-- Histogram me ek line ke khambe diye the. Yahan 2D grid hai: har row tak aate-aate har column me khamba kitna ooncha bana?
-- copy pe [[1,0],[1,1]] chala: row 1 tak khambe kya bane? beech me 0 aa jaaye to us column ke khambe ka kya hoga?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = har row ko zameen maan, upar wala HISTOGRAM har row pe ek baar bula
->
-> ```
-> 1  0  1  0  0
-> 1  0  1  1  1
-> 1  1  1  1  1
-> 1  0  0  1  0          jawab 6
->
-> vector<int> heights(col, 0);       col, har COLUMN ka ek khamba
-> int maxi = INT_MIN;
->
-> for (int i = 0; i < row; i++)
->     for (int j = 0; j < col; j++)
->         if (matrix[i][j] == 1) heights[j] += 1;            LeetCode pe '1' (char) aata hai
->         else                   heights[j] = 0;             zameen pe 0, khamba toot gaya
->
->     maxi = max(maxi, largestRectangleArea(heights));       j loop ke BAHAR, pehle poori row bharo
->
-> return maxi;
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> row 0 ke baad:  1 0 1 0 0      rectangle 1,  maxi 1
-> row 1 ke baad:  2 0 2 1 1      rectangle 3,  maxi 3
-> row 2 ke baad:  3 1 3 2 2      rectangle 6,  maxi 6    (aakhri 3 column, 2 x 3)
-> row 3 ke baad:  4 0 0 3 0      rectangle 4,  maxi 6    (teesra column 3 se 0)
-> ```
->
-> </details>
-
-<details><summary>Matrix ki tasveer (khol)</summary>
+**Upar HISTOGRAM ka poora function copy kar, har row pe ek baar bula, bas:**
 
 ```
-       c0 c1 c2 c3 c4
- r0  [ 1  0  1  0  0 ]
- r1  [ 1  0 [1  1  1]]
- r2  [ 1  1 [1  1  1]]
- r3  [ 1  0  0  1  0 ]
-[ ] wala seedha dabba = 6. Saare 1 jude hue hain (13), par wo dabba nahi, tedha tukda hai -> nahi ginte
+vector<int> heights(col, 0);                 col jitna: har COLUMN ka ek khamba
+int maxi = INT_MIN;
+for (int i = 0; i < row; i++)
+    for (int j = 0; j < col; j++)
+        if (matrix[i][j] == 1) heights[j] += 1;      upar wale khambe pe ek aur
+                                                     LeetCode pe matrix char ki hai: wahan '1' likhna, warna jawab 0
+        else                   heights[j] = 0;       0 aaya: khamba toot gaya, seedha 0
+    maxi = max(maxi, largestRectangleArea(heights));     j loop ke BAHAR: pehle poori row bharo
+return maxi;
 ```
 
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int maximalRectangle(vector<vector<int>> &matrix) {
-    int row = matrix.size();
-    int col = matrix[0].size();
-    vector<int> heights(col, 0);            // COL size (row nahi): har column ki running height
-    int maxi = INT_MIN;
-    for (int i = 0; i < row; i++) {         // outer i = row
-        for (int j = 0; j < col; j++) {     // inner j = col
-            if (matrix[i][j] == 1)
-                heights[j] += 1;            // upar wale 1s ke saath build-up
-            else
-                heights[j] = 0;             // ★ column toot gaya -> RESET
-        }
-        maxi = max(maxi, largestRectangleArea(heights));   // ★ call j-loop ke BAHAR, har row ke baad
-    }
-    return maxi;
-}
+```
+row 0 ke baad :  1 0 1 0 0      histogram 1      maxi 1
+row 1 ke baad :  2 0 2 1 1      histogram 3      maxi 3
+row 2 ke baad :  3 1 3 2 2      histogram 6      maxi 6
+row 3 ke baad :  4 0 0 3 0      histogram 4      maxi 6
 ```
 
-</details>
+[CODE](../06_STACK/10_maximal_rectangle.cpp)
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agla sawaal ONLINE STOCK SPAN (LC-901): NEXT GREATER ka pop / push copy kar, bas:
-> ```
-> stack me index nahi, JODI:   {price, span}
-> pop karte waqt:              span += st.top().second
-> shart:                       <=    (barabar wala din bhi ginna hai)
-> ```
+---
 
-**Milte-julte (mann ho to):** LC-221 Maximal Square · LC-1504 Count Submatrices With All Ones
+## 10. ONLINE STOCK SPAN (LC-901)
 
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ ONLINE STOCK SPAN (LC-901)
-
-**SAWAAL**
-
-Share ke daam ek-ek karke aate hain (next(price) call).
-Har call pe span lautao: aaj ko milake peeche kitne lagaatar din ka daam aaj ke daam se kam ya barabar tha.
-
-**Example 1**
-```
-Input:  next: 100, 80, 60, 70, 60, 75, 85
-Output: 1, 1, 1, 2, 1, 4, 6
-Kyun:   70 aaya -> peeche 60 <= 70, phir 80 bada -> ruk -> 70,60 = 2
-        75 aaya -> peeche 60,70,60 sab <= 75, phir 80 bada -> ruk -> 75,60,70,60 = 4
-        85 aaya -> peeche 75,60,70,60,80 sab <= 85, phir 100 bada -> ruk -> 6
-```
-
-**Example 2**
-```
-Input:  next: 31, 41, 48, 59, 79
-Output: 1, 2, 3, 4, 5
-Kyun:   daam har din badh raha: aaj ka daam peeche ke sab dino se bada, span har baar +1.
-```
-
-**Example 3**
-```
-Input:  next: 10, 9, 8
-Output: 1, 1, 1
-Kyun:   daam har din ghat raha: kal ka daam aaj se bada, span sirf aaj ka 1.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar DAILY TEMPERATURES ka bhai.
-- Daily temperatures me poora array haath me tha aur AAGE ke din gine. Yahan din ek-ek karke aate hain: kis taraf ke din gin rahe ho?
-- copy pe next: 5, 5, 6 chala: 6 aaya to peeche ke dono 5 kahan se ginoge, wo abhi tak kahin bache hain?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala NEXT GREATER hi (chhote top nikaalo, phir push), bas stack me jodi {price, span}
->
-> ```
-> daam = 80  60  70  60  75          ek-ek din aata hai, poora array haath me nahi
-> span =  1   1   2   1   4
->
-> stack<pair<int, int>> st;          next() ke BAHAR, warna har din khaali milega
->
-> next(price):                       har din ek baar chalta
->
-> int span = 1;                      aaj ka din khud bhi gino
->
-> while (!st.empty() && st.top().first <= price)         <= kyun: barabar wala din bhi ginna hai
->     span += st.top().second;       wo apne peeche walon ko pehle hi nigal chuka
->     st.pop();
->
-> st.push({price, span});
-> return span;
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> aaya     nikla             span                stack
->  80      koi nahi          1                   {80,1}
->  60      koi nahi          1                   {80,1} {60,1}
->  70      60                1 + 1 = 2           {80,1} {70,2}
->  60      koi nahi          1                   {80,1} {70,2} {60,1}
->  75      60, phir 70       1 + 1 + 2 = 4       {80,1} {75,4}
-> ```
->
-> </details>
-
-<details><summary>Dabba ki tasveer (khol)</summary>
+Daam ek-ek din aata hai (`next(price)`). Har baar span lautao:
+aaj ko mila ke peeche kitne lagaatar din ka daam aaj se kam ya barabar tha.
 
 ```
-dabba me {price,span}  ·  (nikla) ka span jud gaya
-
-                                          (60,1)
-                                            ^
-                              | 60,1|    | 70,2|
-                   | 80,1|    | 80,1|    | 80,1|
-        |100,1|    |100,1|    |100,1|    |100,1|
-        '-----'    '-----'    '-----'    '-----'
-next : next(100)   next(80)   next(60)   next(70)
-span :     1          1          1          2
-
-                   (60,1)
-                   (70,2)     (75,4)
-       | 60,1|       ^        (80,1)
-       | 70,2|    | 75,4|       ^
-       | 80,1|    | 80,1|    | 85,6|
-       |100,1|    |100,1|    |100,1|
-       '-----'    '-----'    '-----'
-next : next(60)   next(75)   next(85)
-span :    1          4          6
-
-lautaya = [1, 1, 1, 2, 1, 4, 6]
+Input:  next: 80, 60, 70, 60, 75
+Output: 1, 1, 2, 1, 4
 ```
 
-</details>
+**Pehchaan:** peeche ke chhote din nigalne hain = Next Greater wala pop. Bas poora array haath me nahi.
 
-<details><summary><b>CODE</b> (poora)</summary>
+**Stack me:** JODI {price, span}. Index nahi: jo din nikal gaya uski ginti uske nigalne wale ke paas rehni chahiye.
 
-```cpp
-class StockSpanner {
-public:
-    stack<pair<int, int>> st;               // INDEX nahi, PAIR {price, span}
-    StockSpanner() {}
+**Upar NEXT GREATER ka pop / push copy kar, bas:**
 
-    int next(int price) {
-        int span = 1;                       // 1 se: aaj ka din khud bhi span me
-        while (!st.empty() && st.top().first <= price) {   // ★ <= : barabar price wala din bhi span me
-            span += st.top().second;        // ★ pop wale ka span JODO: wo apne peeche ke din nigal chuka
-            st.pop();
-        }
-        st.push({price, span});             // poora span saath push: aage bada din ise nigle to sab jude
-        return span;
-    }
-};
-// 75 aaya, stack (upar se) {60,1} {70,2} {80,1}: pop 60 -> span 2 · pop 70 -> span 4 · 80 > 75 ruko -> push {75,4}
-// (pehla 60 stack me nahi: 70 aate hi pop hoke {70,2} me jud chuka)
+```diff
+  stack<pair<int, int>> st;                    next() ke BAHAR, warna har din khaali milega
+
+  int span = 1;                                aaj ka din khud bhi gino
+- while (!st.empty() && st.top().first <= price)       Next Greater me < tha. Yahan <=
+      span += st.top().second;                 wo apne peeche walon ko pehle hi nigal chuka, uska span jodo
+      st.pop();
+  st.push({price, span});
+  return span;
 ```
 
-</details>
+**Ye laal kyun:** sawaal "kam ya BARABAR" bolta hai, aur Next Greater se copy karte waqt `<` hi reh jaata hai.
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: MONOTONIC STACK  ────────────</b></p>
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: VALID PARENTHESES ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: band bracket aaya to top se jodi milao. Ant me stack khaali = true.**
-
-### ▸ VALID PARENTHESES (LC-20)
-
-**SAWAAL**
-
-Ek string me sirf ( ) [ ] { } hain.
-true lautao agar har khulne wala bracket sahi type ke bracket se aur sahi order me band hota hai, warna false.
-
-**Example 1**
 ```
-Input:  s = "{[]}"
-Output: true
-Kyun:   { khula, [ khula, ] ne sabse naya khula [ band kiya, } ne { band kiya. Sab sahi order me.
+next: 5, 5, 6        sahi 1, 2, 3
+<=  :  1, 2, 3       doosre 5 ne pehle 5 ko gin liya
+<   :  1, 1, 3       doosre 5 ne pehle 5 ko nahi gina
 ```
 
-**Example 2**
+```
+aaya     nikla            span                stack
+ 80      koi nahi         1                   {80,1}
+ 60      koi nahi         1                   {80,1} {60,1}
+ 70      60               1 + 1 = 2           {80,1} {70,2}
+ 60      koi nahi         1                   {80,1} {70,2} {60,1}
+ 75      60, phir 70      1 + 1 + 2 = 4       {80,1} {75,4}
+```
+
+[CODE](../06_STACK/11_online_stock_span.cpp)
+
+---
+
+## 11. VALID PARENTHESES (LC-20)
+
+String me sirf ( ) [ ] { }. Har khula bracket sahi type se aur sahi order me band hua?
+
 ```
 Input:  s = "([)]"
-Output: false
-Kyun:   ( khula, [ khula, par ) aaya jabki sabse upar [ khula hai -> match nahi.
+Output: false        ( khula, [ khula, par ) aaya jabki sabse upar [ khula hai
 ```
 
-**Example 3**
-```
-Input:  s = "()[]{}"
-Output: true
-Kyun:   har jodi turant band: () phir [] phir {}.
-```
+**Pehchaan:** band wale ko hamesha sabse BAAD wala khula chahiye = stack.
 
-**Example 4**
-```
-Input:  s = "(]"
-Output: false
-Kyun:   ( khula, par ] se band karne ki koshish -> type alag.
-```
+**Stack me:** khule bracket.
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> s :  (   [   )   ]                           jawab false
->
-> stack<int> st;
->
-> for (auto &it : s)
->
->     if (it == '(' || it == '[' || it == '{')
->         st.push(it);                         (  phir  [  andar
->
->     else
->         if (st.empty())                      ")" akela aaya, top hai hi nahi
->             return false;
->
->         char ch = st.top();
->         st.pop();
->
->         if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
->             continue;
->         else
->             return false;                    ) aaya, top pe [ tha, jodi nahi
->
-> return st.empty();                           true nahi: "(" me khula bacha reh jaata
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> s :  (   [   )   ]
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> false. [ khula hai aur pehle ) aa gaya.
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> i = 0   aaya (   khula                            -> rakh lo          rakhe: (
-> i = 1   aaya [   khula                            -> rakh lo          rakhe: ( [
-> i = 2   aaya )   band. sabse baad wala [ . [ aur ) jodi ? nahi        -> false
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
-> 1. Band wale ko hamesha sabse BAAD wala khula chahiye: kaunsa DS?
-> 2. `")"` me band aaya aur rakhe khaali: kya karoge?
-> 3. `"("` me loop khatam, koi galat jodi nahi: true?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **stack:** jo sabse baad me khula, wahi sabse pehle band.
-> - **band aaya aur stack khaali:** seedha `false`, `st.top()` mat chhoo.
-> - **end me `return st.empty()`:** `"("` me khula bacha = false.
->
-> </details>
->
-> </details>
-
-<details><summary>Dabba ki tasveer (khol)</summary>
+**TEMPLATE**
 
 ```
-"{[]}":
+for (auto &it : s)
+    if (it == '(' || it == '[' || it == '{')
+        st.push(it);
+    else
+        if (st.empty()) return false;        band aaya aur rakha kuch nahi. st.top() mat chhoo, crash
+        char ch = st.top();
+        st.pop();
+        if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
+            continue;
+        else
+            return false;                    ) aaya, top pe [ tha
 
-                       ([) match   ({) match
-               |  [|       ^           ^
-       |  {|   |  {|     |  {|       |   |
-       '---'   '---'     '---'       '---'
-aaya :   {       [         ]           }
-
-end me dabba khaali -> true
-
-"([)]":
-
-                       ([) nahi
-               |  [|      ^
-       |  (|   |  (|    |  (|
-       '---'   '---'    '---'
-aaya :   (       [        )
-
-) aaya par upar [ tha -> false
+return st.empty();                           true nahi: "(" me khula bacha reh jaata, wo false hai
 ```
 
-</details>
+[CODE](../06_STACK/01_valid_parentheses.cpp)
 
-<details><summary><b>CODE</b> (poora)</summary>
+---
 
-```cpp
-bool isValid(string s) {
-    stack<int> st;
-    for (auto &it : s) {
-        if (it == '(' || it == '[' || it == '{')
-            st.push(it);                    // opening -> push
-        else {
-            if (st.empty())
-                return false;               // closing aaya, stack khaali -> false
-            char ch = st.top();             // top + pop PEHLE, phir match
-            st.pop();
-            if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
-                continue;
-            else
-                return false;               // match nahi -> turant false
-        }
-    }
-    return st.empty();                      // ★ end me stack KHAALI = valid. return true NAHI: "(" me khula bacha, st.empty() = false (sahi), true galat
-}
-```
+## 12. MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
 
-</details>
+String me sirf ( aur ). Kam se kam kitne bracket jodne padenge ki valid ho jaaye?
 
-**Milte-julte (mann ho to):** LC-1021 Remove Outermost Parentheses · LC-32 Longest Valid Parentheses
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: MINIMUM ADD TO MAKE PARENTHESES VALID ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: stack nahi, do ginti. Jawab dono ka jod.**
-
-### ▸ MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
-
-**SAWAAL**
-
-Ek string me sirf '(' aur ')' hain.
-Kam se kam kitne bracket jodne padenge taaki string valid ho jaaye, wo ginti lautao.
-
-**Example 1**
 ```
 Input:  s = "()))(("
-Output: 4
-Kyun:   pehla () theek · agle do ')' ka koi '(' nahi -> 2 '(' jodne padenge
-        aakhri do '(' band nahi hue -> 2 ')' jodne padenge · total 4
+Output: 4        (do ) akele, do ( khule)
 ```
 
-**Example 2**
+**Pehchaan:** bracket ek hi tarah ka hai, to "kaunsa khula" yaad rakhne ki zaroorat nahi. Stack nahi, do ginti.
+
+**TEMPLATE**
+
 ```
-Input:  s = "())"
-Output: 1
-Kyun:   () theek, aakhri ')' ka koi '(' nahi -> ek '(' jodo.
+int open_needed = 0;                         akele ) : inhe pehle ( chahiye tha
+int close_needed = 0;                        khule ( : inka ) aana baaki
+
+for (auto &it : s)
+    if (it == '(')
+        close_needed++;
+    else
+        if (close_needed > 0) close_needed--;
+        else                  open_needed++;         koi khula nahi, ye ) akela
+
+return open_needed + close_needed;           dono bache hue = utne jodne padenge
 ```
 
-**Example 3**
+[CODE](../06_STACK/05_min_add_make_valid.cpp)
+
+---
+
+## 13. MIN STACK (LC-155)
+
+Stack banao jisme push, pop, top aur getMin chaaron O(1) me chalein.
+
 ```
-Input:  s = "((("
+Input:  push(5) push(3) push(7) getMin() pop() getMin() pop() getMin()
+Output: 3, 3, 5
+```
+
+**Pehchaan:** min bhi O(1) me chahiye, aur pop ke baad PURANA min wapas aana chahiye.
+
+**Stack me:** JODI {val, yahan tak ka min}.
+
+**TEMPLATE**
+
+```
+stack<pair<int, int>> st;
+
+push(val):
+    int minVal = st.empty() ? val : min(st.top().second, val);       khaali pe top mat padho
+    st.push({val, minVal});
+
+pop():       st.pop();
+top():       return st.top().first;
+getMin():    return st.top().second;
+```
+
+**Ek akela `min` variable kyun nahi**
+
+```
+push 5, 3, 7   stack:  {5,5}  {3,3}  {7,3}        min 3
+pop            {7,3} gaya                         min 3
+pop            {3,3} gaya                         min 5, neeche wali jodi me pehle se likha tha
+
+ek hi variable hota to 3 pe atka rehta: purana 5 wapas kahan se aata?
+```
+
+[CODE](../06_STACK/02_min_stack.cpp)
+
+---
+
+## 14. IMPLEMENT QUEUE USING STACKS (LC-232)
+
+Sirf stack se queue banao (pehle aaya, pehle gaya): push, pop, peek, empty.
+
+```
+Input:  push(5) push(6) push(7) pop() push(8) pop()
+Output: 5, 6
+```
+
+**Pehchaan:** stack ulta nikaalta hai. Ulte ka ulta = seedha, isliye do stack.
+
+**Stack me:** `input` me naye, `output` me palte hue (jo pehle aaya wo upar).
+
+**TEMPLATE**
+
+```
+push(x):   input.push(x);
+
+pop():
+    if (output.empty())                      KHAALI ho tabhi palto. Maal pada ho aur palta to order bigadta
+        while (!input.empty())
+            output.push(input.top());
+            input.pop();
+    int x = output.top();                    pehle bachao, phir pop
+    output.pop();
+    return x;
+
+peek():    pop() jaisa hi, bas output.top() lautao, nikaalo mat
+empty():   input aur output DONO khaali
+```
+
+```
+                 input        output       (right wala = top)
+push 5 6 7       5 6 7
+pop                           7 6 5        palta, 5 nikla, bacha 7 6
+push 8           8            7 6
+pop              8            7            output khaali nahi, palta nahi, 6 nikla
+```
+
+[CODE](../06_STACK/12_queue_using_stacks.cpp)
+
+---
+
+## 15. EVALUATE REVERSE POLISH NOTATION (LC-150)
+
+Tokens me number ya operator (+ - * /). Operator apne dono number ke BAAD aata hai. Jawab lautao.
+
+```
+Input:  tokens = ["4", "13", "5", "/", "+"]
+Output: 6        (13 / 5 = 2,  4 + 2 = 6)
+```
+
+**Pehchaan:** operator ko hamesha sabse BAAD wale do number chahiye = stack.
+
+**Stack me:** number. Operator aaya to do nikaalo, jawab wapas daalo.
+
+**TEMPLATE**
+
+```
+for (auto &token : tokens)
+    if (token == "+" || token == "-" || token == "/" || token == "*")
+        int b = st.top();  st.pop();         pehle nikla wo b
+        int a = st.top();  st.pop();
+        int ans = solve(a, b, token);        solve = token dekh ke a + b, a - b, a / b, a * b
+        st.push(ans);
+    else
+        st.push(stoi(token));
+
+return st.top();
+```
+
+`b` pehle kyun: "/" aaya to stack me upar 5 tha, neeche 13. Chahiye 13 / 5 = 2. Ulta kiya to 5 / 13 = 0.
+C++ ka int `/` zero ki taraf kaatta hai: 13 / 5 = 2, -7 / 2 = -3.
+
+[CODE](../06_STACK/14_evaluate_reverse_polish_notation.cpp)
+
+---
+
+## 16. CAR FLEET (LC-853)
+
+Ek lane, manzil `target` pe. Overtake nahi hota: tez gaadi aage wali dheemi ko pakad le to uske peeche chalti hai = ek fleet.
+Kitne fleet manzil pe pahunchenge?
+
+```
+Input:  target = 12, position = [10, 8, 0, 5, 3], speed = [2, 4, 1, 1, 3]
 Output: 3
-Kyun:   teeno '(' khule reh gaye -> teen ')' jodo.
 ```
 
-**Example 4**
-```
-Input:  s = "()"
-Output: 0
-Kyun:   pehle se valid, kuch nahi jodna.
-```
+**Pehchaan:** overtake mana hai, to har gaadi ko sirf uske AAGE wali rok sakti hai. Isliye aage wali pehle dekho.
 
-**JOD ↑**
+**Stack me:** har fleet ka WAQT (manzil tak kitne ghante), `double` me. Index ya position nahi.
 
-<details open><summary>Jod dekh</summary>
-
-upar VALID PARENTHESES ka bhai.
-- Valid parentheses me sirf haan / na batana tha. Yahan ginti chahiye, aur bracket sirf ( ) hain: poora dabba chahiye ya kisi aur cheez se kaam chalega?
-- copy pe "())(" chala: kaunse bracket akele bache, kaun kis taraf ka?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** (bracket ek hi tarah ka, isliye stack nahi, do ginti)
->
-> ```
-> s :  (   )   )   )   (   (                   jawab 4
->
-> int open_needed = 0;                         akele ) jinhe pehle ( chahiye tha
-> int close_needed = 0;                        khule ( jinka ) aana baaki
->
-> for (auto &it : s)
->
->     if (it == '(')
->         close_needed++;
->
->     else
->         if (close_needed > 0)
->             close_needed--;                  index 1 ka ) : jodi ban gayi, kuch nahi gina
->         else
->             open_needed++;                   index 2, 3 ke ) akele:  open_needed = 2
->
-> return open_needed + close_needed;           2 + 2,  ant ke do ( khule reh gaye
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> s :  (   )   )   )   (   (
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 4 jodne padenge. Do ) ka ( nahi, do ( ka ) nahi.
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> i = 0   aaya (                                    -> khule: 1
-> i = 1   aaya )   khula hai ? haan -> jodi bani    -> khule: 0
-> i = 2   aaya )   khula hai ? nahi                 -> ye ) akela, gin lo     akele ): 1
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
-> 1. Bracket ek hi type ka hai: poora DS chahiye ya ginti se kaam chalega?
-> 2. String khatam pe jo `(` khule bache, unka kya?
-> 3. Jawab kin do ginti se banega?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **do ginti, stack nahi:** `close_needed` (khule `(`), `open_needed` (akele `)`).
-> - **`)` aaya:** khula hai to `close_needed--`, nahi to `open_needed++`.
-> - **jawab:** `open_needed + close_needed`.
-> - Stack zaroori nahi, do counter se hi ho jaata.
->
-> </details>
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int minAddToMakeValid(string s) {           // COUNTER, stack nahi (sirf '(' ')')
-    if (s.empty())
-        return 0;
-    int open_needed = 0;                    // kitne ')' UNMATCHED aaye (inhe pehle '(' chahiye tha)
-    int close_needed = 0;                   // kitne '(' abhi UNMATCHED khade (inhe aage ')' chahiye)
-    for (auto &it : s) {
-        if (it == '(')
-            close_needed++;                 // ek open, iska close pending
-        else {
-            if (close_needed > 0)
-                close_needed--;             // pending open se MATCH = 0 insertion ("(())" -> 0)
-            else
-                open_needed++;              // ★ koi open nahi -> ye ')' extra
-        }
-    }
-    return open_needed + close_needed;      // ★ dono bache = utne insert
-}
-```
-
-</details>
-
-**Milte-julte (mann ho to):** LC-1541 Minimum Insertions to Balance a Parentheses String · LC-1249 Minimum Remove to Make Valid Parentheses
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: MIN STACK ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: push karte waqt jodi me {val, ab tak ka min} rakho.**
-
-### ▸ MIN STACK (LC-155)
-
-**SAWAAL**
-
-Ek stack banao jisme push(val), pop(), top() aur getMin() chaaron O(1) me chalein.
-getMin() stack me abhi ka sabse chhota number deta hai.
-
-**Example 1**
-```
-Input:  push(-2) push(0) push(-3) getMin() pop() top() getMin()
-Output: getMin() -> -3,  top() -> 0,  getMin() -> -2
-Kyun:   stack [-2,0,-3] me sabse chhota -3.
-        -3 pop hone ke baad stack me [-2,0] bacha -> upar 0, sabse chhota -2.
-```
-
-**Example 2**
-```
-Input:  push(2) push(0) push(3) push(0) getMin() pop() getMin() pop() pop() getMin()
-Output: getMin() -> 0,  getMin() -> 0,  getMin() -> 2
-Kyun:   stack [2,0,3,0] -> chhota 0.
-        ek pop -> [2,0,3]: upar wala 0 gaya, par neeche ek 0 abhi baaki -> chhota 0.
-        do pop -> [2] -> chhota 2.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** (har value ke saath us waqt ka MIN)
->
-> ```
-> push(5)  push(3)  push(7)
->
-> stack<pair<int, int>> st;                    {val, yahan tak ka min}
->
-> push(val):
->     int minVal = st.empty() ? val : min(st.top().second, val);
->     st.push({val, minVal});                  {5, 5}   {3, 3}   {7, 3}
->
-> pop():       st.pop();                       {7, 3} gaya,  phir {3, 3} gaya:  min apne aap wapas 5
->                                              ek hi min variable hota to 3 pe hi atka rehta
-> top():       return st.top().first;
-> getMin():    return st.top().second;
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH** (ye kaam chala)
->
-> ```
-> push(5)  push(3)  push(7)  getMin()  pop()  getMin()  pop()  getMin()
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> getMin() = 3, 7 gaya to bhi 3, 3 gaya to 5.
-> ```
->
-> **▸ CODE KI TARAH CHAL** (stack me har value ke saath {value, us waqt ka min})
->
-> ```
-> push(5)    stack khaali                  -> {5, 5}       rakhe: {5,5}
-> push(3)    top ka min 5, naya 3          -> {3, 3}       rakhe: {5,5} {3,3}
-> push(7)    top ka min 3, naya 7          -> {7, ?}       rakhe: {5,5} {3,3} {7,?}
-> getMin()   top ka min                    -> 3
-> pop()      top {7,?} gaya                                rakhe: {5,5} {3,3}
-> getMin()   top ka min                    -> 3
-> pop()      top {3,3} gaya                                rakhe: {5,5}
-> getMin()   top ka min                    -> ?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye sawaal copy pe likh:
-> 1. Ek akela `mn` variable rakha hota to dono pop ke baad `mn` me kya pada hota? Purana min 5 wapas kahan se aata?
-> 2. push(7) pe 7 ke saath min me kya gaya, 7 ya kuch aur? Kis do cheez me se chhota?
-> 3. Pehla push(5) pe stack khaali: top ka min padhne jaoge to?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **pair `{val, yahan tak ka min}`:** pop pe neeche wale ka min apne aap sahi.
-> - **push:** `int minVal = st.empty() ? val : min(st.top().second, val);`
-> - **getMin:** `st.top().second`, koi loop nahi.
->
-> </details>
->
-> </details>
-
-<details><summary>Dabba ki tasveer (khol)</summary>
+**TEMPLATE**
 
 ```
-dabba me {val, yahan tak ka MIN}
+vector<pair<int, int>> cars;
+for (int i = 0; i < n; i++)
+    cars.push_back({position[i], speed[i]});
+sort(begin(cars), end(cars), greater<pair<int, int>>());        target ke paas wali pehle
 
-                            |-3,-3|     |-3,-3|
-                  | 0,-2|   | 0,-2|     | 0,-2|
-       |-2,-2|    |-2,-2|   |-2,-2|     |-2,-2|
-       '-----'    '-----'   '-----'     '-----'
-kaam : push(-2)   push(0)   push(-3)   getMin=-3
+stack<double> st;                            double: (10 - 7) / 2 = 1.5, int me 1 ban ke galat fleet milata
+for (auto &it : cars)
+    int pos = it.first;
+    int speed = it.second;
+    double timeTaken = (double)(target - pos) / speed;          waqt = kitna door / speed
+    if (st.empty() || timeTaken > st.top())          ZYADA waqt = aage wali ko pakad nahi paayi = naya fleet
+        st.push(timeTaken);                          kam ya barabar = aage wali me mil gayi. Pop nahi
 
-       (-3,-3)
-          ^
-       | 0,-2|   | 0,-2|    | 0,-2|
-       |-2,-2|   |-2,-2|    |-2,-2|
-       '-----'   '-----'    '-----'
-kaam :  pop()     top=0    getMin=-2
-
-getMin -> -3 · top -> 0 · getMin -> -2
+return st.size();                            GINTI maangi hai. st.top() me to waqt pada hai
 ```
 
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-class MinStack {                            // push / pop / top / getMin sab O(1)
-public:
-    stack<pair<int, int>> st;               // ★ {val, yahan tak ka MIN}: min hamesha ready, scan nahi
-    MinStack() {}
-
-    void push(int val) {
-        int minVal = st.empty() ? val : min(st.top().second, val);   // ★ empty pehle: pehle pe top() nahi
-        st.push({val, minVal});
-    }
-    void pop() { st.pop(); }
-    int top() { return st.top().first; }
-    int getMin() { return st.top().second; }   // O(1), koi loop nahi
-};
-// ek single min var kyun NAHI: pop pe purana min WAPAS aata, single var wo history nahi rakhta
-// push 5,3,7 -> min 3 · pop 7 -> 3 · pop 3 -> 5 WAPAS (pair me neeche wala min apne aap sahi)
+```
+gaadi        waqt     aage wala fleet
+(10, 2)        1      koi nahi             naya fleet
+(8, 4)         1      1 > 1 nahi           usi ke saath pahunchi
+(5, 1)         7      7 > 1                naya fleet
+(3, 3)         3      3 > 7 nahi           tez hai, par peeche atak gayi
+(0, 1)        12      12 > 7               naya fleet            stack me 3 waqt = 3 fleet
 ```
 
-</details>
+[CODE](../06_STACK/15_car_fleet.cpp)
 
-**Milte-julte (mann ho to):** LC-716 Max Stack
+---
 
+## 17. ASTEROID COLLISION (LC-735)
 
+Line me asteroid. Size = value, disha = nishaan (+ right ja raha, - left aa raha).
+Takraayein to chhota phat-ta hai, barabar ho to dono. Jo bache wo line ke order me lautao.
 
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: IMPLEMENT QUEUE USING STACKS ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: output khaali ho tabhi input ka sab output me palat do.**
-
-### ▸ IMPLEMENT QUEUE USING STACKS (LC-232, Walmart R2)
-
-**SAWAAL**
-
-Sirf stack (push, pop, top, empty) ka use karke ek queue (pehle aaya, pehle gaya) banao.
-push(x) peeche daalta hai, pop() aage wala nikaalta hai, peek() aur empty() bhi chahiye.
-
-**Example 1**
-```
-Input:  push(1) push(2) peek() pop() push(3) pop() pop() empty()
-Output: peek() -> 1,  pop() -> 1,  pop() -> 2,  pop() -> 3,  empty() -> true
-Kyun:   queue me jo pehle aaya wahi pehle nikalta -> 1, phir 2, phir 3, ab khaali.
-        3 baad me aaya, isliye 2 ke baad hi nikla.
-```
-
-**Example 2**
-```
-Input:  push(5) push(6) push(7) pop() push(8) pop() peek() empty()
-Output: pop() -> 5,  pop() -> 6,  peek() -> 7,  empty() -> false
-Kyun:   line: 5 6 7 -> 5 gaya -> 6 7 8 -> 6 gaya -> 7 8
-        aage 7 khada, aur 7, 8 abhi bache -> khaali nahi.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> push 5, push 6, push 7, pop, push 8, pop          pehla pop 5, doosra pop 6
->
-> input = push yahan,   output = pop / peek yahan se
->
-> push(x):   input.push(x);
->
-> pop():
->     if (output.empty())            output me maal ho to mat palto, order bigad jaata
->         while (!input.empty())
->             output.push(input.top());
->             input.pop();
->
->     int x = output.top();          pehle bachao, phir pop, warna agla lautega
->     output.pop();
->     return x;
->
-> peek():    pop() hi, bas output.top() lautao, nikaalo mat
-> empty():   input aur output dono khaali
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
->                  input        output       (right wala = top)
-> push 5 6 7       5 6 7
-> pop                           7 6 5        palta, 5 nikla, bacha 7 6
-> push 8           8            7 6
-> pop              8            7            output khaali nahi, palto mat, 6 nikla
-> ```
->
-> </details>
-
-> [!NOTE]
-> **Do stack kyun:** stack ulta nikaalta. Ulte ka ulta = seedha, jo pehle aaya wahi upar.
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-class MyQueue {
-public:
-    stack<int> input;                       // push yahan
-    stack<int> output;                      // pop / peek yahan se
-    MyQueue() {}
-
-    void push(int x) {
-        input.push(x);
-    }
-
-    int pop() {
-        if (output.empty()) {               // ★ KHAALI ho tabhi palto: har element ek hi baar input -> output
-            while (!input.empty()) {        // -> amortized O(1) (har pop pe palatna = O(n))
-                output.push(input.top());
-                input.pop();
-            }
-        }
-        int x = output.top();               // x bachao, phir pop, phir return
-        output.pop();
-        return x;
-    }
-
-    int peek() {
-        if (output.empty()) {               // TRAP: output me kuch bacha ho tab palta -> order toot jaata
-            while (!input.empty()) {
-                output.push(input.top());
-                input.pop();
-            }
-        }
-        return output.top();
-    }
-
-    bool empty() {
-        if (input.empty() && output.empty())   // dono khaali
-            return true;
-        return false;
-    }
-};
-```
-
-</details>
-
-**Milte-julte (mann ho to):** LC-225 Implement Stack using Queues
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: EVALUATE REVERSE POLISH NOTATION ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: operator aaya to pehle b nikaalo, phir a, aur solve(a, b, token) wapas push.**
-
-### ▸ EVALUATE REVERSE POLISH NOTATION (LC-150)
-
-**SAWAAL**
-
-String ka array tokens: har token ek number (minus wala bhi, "-11") ya operator (+ - \* /).
-Operator apne dono number ke BAAD aata hai.
-Poore hisaab ka jawab lautao; "/" zero ki taraf kaato.
-
-**Example 1**
-```
-Input:  tokens = ["2","1","+","3","*"]
-Output: 9
-Kyun:   (2 + 1) * 3 = 9
-```
-
-**Example 2**
-```
-Input:  tokens = ["4","13","5","/","+"]
-Output: 6
-Kyun:   4 + (13 / 5) = 4 + 2 = 6      (13 / 5 = 2.6, zero ki taraf kaata -> 2)
-```
-
-**Example 3**
-```
-Input:  tokens = ["10","6","9","3","+","-11","*","/","*","17","+","5","+"]
-Output: 22
-Kyun:   9 + 3 = 12  ->  12 * -11 = -132  ->  6 / -132 = 0 (zero ki taraf kaata)
-        ->  10 * 0 = 0  ->  0 + 17 = 17  ->  17 + 5 = 22
-```
-
-**Example 4**
-```
-Input:  tokens = ["3","4","-"]
-Output: -1
-Kyun:   3 - 4 = -1. Pehla number 3 hai, doosra 4 (ulta nahi: 4 - 3 nahi).
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **MATHS (pattern nahi, pehle se pata):** C++ me int `/` zero ki taraf kaatta hai. 13 / 5 = 2 · -7 / 2 = -3 (-4 nahi).
->
-> **▸ COPY + TEMPLATE**
->
-> ```
-> tokens = 4  13  5  /  +            13 / 5 = 2,  4 + 2 = 6
->
-> for (auto &token : tokens)
->
->     if (token == "+" || token == "-" || token == "/" || token == "*")
->         int b = st.top();  st.pop();        pehle nikla wo b, ulta kiya to 5 / 13 = 0
->         int a = st.top();  st.pop();
->         int ans = solve(a, b, token);       solve = token dekh ke + - / * laga do
->         st.push(ans);                       "/" aaya: b = 5, a = 13, 13 / 5 = 2, wapas stack me
->
->     else
->         st.push(stoi(token));
->
-> return st.top();
-> ```
-
-> [!NOTE]
-> **Stack kyun:** operator ko hamesha sabse BAAD wale do number chahiye.
-
-<details><summary>Dabba ki tasveer (khol)</summary>
-
-```
-["2","1","+","3","*"]:
-
-                        (b=1)           (b=3)
-                        (a=2)           (a=3)
-                |  1|     ^     |  3|     ^
-        |  2|   |  2|   |  3|   |  3|   |  9|
-        '---'   '---'   '---'   '---'   '---'
-token :  "2"     "1"     "+"     "3"     "*"
-daala :   +2      +1      +3      +3      +9
-
-ans = 9
-
-["4","13","5","/","+"]:
-
-                                (b=5)
-                                (a=13)   (b=2)
-                        |  5|     ^      (a=4)
-                | 13|   | 13|   |  2|      ^
-        |  4|   |  4|   |  4|   |  4|    |  6|
-        '---'   '---'   '---'   '---'    '---'
-token :  "4"     "13"    "5"     "/"      "+"
-daala :   +4     +13      +5      +2       +6
-
-ans = 6  (pehle nikla = b)
-```
-
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int solve(int a, int b, string token) {
-    if (token == "+")
-        return a + b;
-    else if (token == "-")
-        return a - b;
-    else if (token == "/")
-        return a / b;
-    else if (token == "*")
-        return (long)a * (long)b;
-    return -1;
-}
-
-int evalRPN(vector<string> &tokens) {
-    stack<int> st;
-    for (auto &token : tokens) {
-        if (token == "+" || token == "-" || token == "/" || token == "*") {
-            int b = st.top();               // copy pe 13 / 5 chalaya: pehle 5 nikla = b
-            st.pop();
-            int a = st.top();
-            st.pop();
-            int ans = solve(a, b, token);
-            st.push(ans);
-        }
-        else
-            st.push(stoi(token));
-    }
-    return st.top();
-}
-```
-
-</details>
-
-**Milte-julte (mann ho to):** LC-224 Basic Calculator · LC-227 Basic Calculator II
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: CAR FLEET ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: target ke paas wali pehle (ulta sort). Waqt top se ZYADA laga = naya fleet.**
-
-### ▸ CAR FLEET (LC-853)
-
-**SAWAAL**
-
-Ek-lane sadak, manzil target pe. Gaadi i position[i] pe hai aur speed[i] se chalti hai.
-Overtake nahi hota: tez gaadi aage wali dheemi ko pakad le to uske peeche usi speed se chalti hai = ek FLEET (manzil pe saath pahunche to bhi ek).
-Kitne fleet pahunchenge?
-
-**Example 1**
-```
-Input:  target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3]
-Output: 3
-Kyun:   akele chalein to manzil tak ghante:  10 -> 1,  8 -> 1,  5 -> 7,  3 -> 3,  0 -> 12
-        10 aur 8 dono 1 ghante -> saath pahunche -> ek fleet
-        3 wali akeli 3 ghante leti, par aage wali 5 (7 ghante) ko pakad leti -> ek fleet
-        0 akela 12 ghante, kisi ko nahi pakadta -> ek fleet.  Kul 3.
-```
-
-**Example 2**
-```
-Input:  target = 10, position = [7,4], speed = [2,5]
-Output: 1
-Kyun:   7 wali 1.5 ghante, 4 wali 1.2 ghante -> peeche wali pakad leti -> ek
-```
-
-**Example 3**
-```
-Input:  target = 10, position = [3], speed = [3]
-Output: 1
-Kyun:   ek hi gaadi = ek fleet.
-```
-
-**Example 4**
-```
-Input:  target = 100, position = [0,2,4], speed = [4,2,1]
-Output: 1
-Kyun:   akele ghante:  4 -> 96,  2 -> 49,  0 -> 25
-        sabse aage 4 sabse dheemi (96). Peeche wali dono pehle pahunchti, to pakad leti -> ek.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **MATHS (pattern nahi, pehle se pata):** waqt = (manzil - position) / speed, double me. (10 - 7) / 2 = 1.5 (int me 1 ban jaata).
->
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> target   = 12                      sabko yahan pahunchna hai, overtake mana
-> position = 10  8  0  5  3
-> speed    =  2  4  1  1  3          jawab 3
->
-> vector<pair<int, int>> cars;
-> for (int i = 0; i < n; i++)
->     cars.push_back({position[i], speed[i]});
->
-> sort(begin(cars), end(cars), greater<pair<int, int>>());      target ke paas wali pehle
->
-> stack<double> st;                  int me 1.5 ka 1 ban jaata
->
-> for (auto &it : cars)
->     int pos = it.first;
->     int speed = it.second;
->
->     double timeTaken = (double)(target - pos) / speed;        waqt = kitna door / speed
->
->     if (st.empty() || timeTaken > st.top())                   aage wali ko pakad nahi paayi, naya fleet
->         st.push(timeTaken);
->
-> -return st.top();   FISLA: top me to waqt pada hai, sawaal ne GINTI maangi
-> return st.size();
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> gaadi       waqt      aage wala fleet
-> (10,2)        1       koi nahi            naya fleet
-> (8,4)         1       1 > 1 nahi          usi ke saath pahunchi
-> (5,1)         7       7 > 1               naya fleet
-> (3,3)         3       3 > 7 nahi          tez hai, par peeche atak gayi
-> (0,1)        12       12 > 7              naya fleet          kul 3
-> ```
->
-> </details>
-
-> [!NOTE]
-> **Sort kyun:** overtake mana hai, to har gaadi ko sirf apne AAGE wali rok sakti. Aage wali pehle dekhni padegi.
-
-<details><summary>Sadak ki tasveer (khol)</summary>
-
-```
-sadak:  0 -------- 3 ----- 5 -------- 8 ----- 10 ---- 12 (manzil)
-speed:  1          3       1          4       2
-waqt:   12         3       7          1       1      (akele chalein to: (12 - pos) / speed)
-fleet:  {0}        {3, 5} = 7 ghante  {8, 10} = 1 ghanta   -> 3 fleet
-3 wali akeli 3 ghante me pahunchti, par aage 5 wali (7 ghante) ko raste me pakad ke uske peeche atak gayi
-```
-
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int carFleet(int target, vector<int> &position, vector<int> &speed) {
-    // {(10, 2), (8, 4), (5, 1)}
-    int n = position.size();
-    vector<pair<int, int>> cars;
-    for (int i = 0; i < n; i++)
-        cars.push_back({position[i], speed[i]});
-    sort(begin(cars), end(cars), greater<pair<int, int>>());   // manzil ke paas wali pehle
-    stack<double> st;                                           // ★ double, int nahi: (10 - 7) / 2 = 1.5 int me 1 ban ke galat fleet milata (manzil 10, gaadi 7, speed 2)
-    for (auto &it : cars) {
-        int pos = it.first;
-        int speed = it.second;
-        double timeTaken = (double)(target - pos) / speed;
-        if (st.empty() || timeTaken > st.top())   // aage wale se zyada waqt = pakad nahi paayi = naya fleet
-            st.push(timeTaken);                   // kam ya barabar = aage wale me mil gayi, push nahi
-    }
-    return st.size();
-}
-```
-
-</details>
-
-**Milte-julte (mann ho to):** LC-1776 Car Fleet II
-
-
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: ASTEROID COLLISION ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: plus aaya to push. Minus aaya to chhote plus while se phodo, phir teen case.**
-
-### ▸ ASTEROID COLLISION (LC-735)
-
-**SAWAAL**
-
-Ek line me asteroids. Value ka size = asteroid ka size, sign = direction (+ right, - left). Sab ek speed se chalte hain.
-Takraayein to chhota phat jaata hai, barabar ho to dono. Same direction wale kabhi nahi takraate.
-Saari takkar ke baad jo bache, line ke order me lautao.
-
-**Example 1**
-```
-Input:  [5, 10, -5]
-Output: [5, 10]
-Kyun:   -5 aur 10 takraaye, 10 bada, -5 phata. 5 aur 10 ek hi taraf, kabhi nahi milte.
-```
-
-**Example 2**
-```
-Input:  [8, -8]
-Output: []
-Kyun:   barabar size, dono phate.
-```
-
-**Example 3**
-```
-Input:  [10, 2, -5]
-Output: [10]
-Kyun:   -5 pehle 2 se (2 phata), phir 10 se (-5 phata).
-```
-
-**Example 4**
 ```
 Input:  [3, 5, -6, 2, -1, 4]
 Output: [-6, 2, 4]
-Kyun:   + right jaata, - left jaata. Takkar tabhi jab + ke baad - aaye.
-
-        3, 5      dono right ja rahe, takkar nahi
-        -6        left aa raha, saamne 5:   6 > 5, 5 phata
-                  phir saamne 3:            6 > 3, 3 phata
-                  aage koi nahi, -6 bacha
-        2         right ja raha. -6 left ja raha, dono door hote gaye
-        -1        left aa raha, saamne 2:   2 > 1, -1 khud phata
-        4         right ja raha, 2 bhi right, takkar nahi
-
-        bache:  -6  2  4
 ```
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+**Pehchaan:** naya aaya hamesha sabse AAKHRI bache hue se bhidta hai = stack ka top. Takkar tabhi jab + ke baad - aaye.
 
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> asteroids :   3   5   -6   2   -1   4          jawab  -6 2 4
->               +  = right ja raha       -  = left aa raha
->
->
-> har asteroid pe loop, i = 0 se
->
->     if (asteroids[i] > 0)                             PLUS aaya
->         st.push(asteroids[i]);                        3, 5: dono right ja rahe, takkar nahi
->
->
->     else                                              MINUS aaya, teen line, ISI order me
->
->         while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))    top 5, aaya -6: 5 < 6, 5 phata
->             st.pop();                                                          top 3, aaya -6: 3 bhi phata, khaali
->                                                                                > 0 kyun: top -2, aaya -1, dono left
->
->
-> -        while (... && st.top() <= abs(asteroids[i]))   DOUBT: neeche wala if hata ke while me hi == mila dun to?
->                                                        [8, -8]: 8 pop, stack khaali, -8 push. Jawab [-8], chahiye []
->                                                        main zinda hoon to while, main bhi mar gaya to if
->
->         if (!st.empty() && st.top() == abs(asteroids[i]))                      top 8, aaya -8: barabar, dono phate
->             st.pop();                                                          isliye -8 push nahi
->
->
->         else if (st.empty() || st.top() < 0)                                   aaya -6, stack khaali: 5 aur 3 phat chuke
->             st.push(asteroids[i]);                                             saamne koi nahi, -6 bacha
->
->
->         teeno nahi chale                                                       top BADA plus hai, aaya hua khud phat
->                                                                                gaya, kuch nahi karna
->
->
-> stack se ans me nikaalo             top pehle nikalta, isliye ULTA
-> reverse(begin(ans), end(ans));      sort nahi: line ka ORDER chahiye, [10, 5] pe sort se 5 10 aa jaata
-> return ans;
-> ```
->
-> <details><summary>Poora dry run (khol)</summary>
->
-> ```
-> aaya     kya hua                                   stack (right wala = top)
->  3       plus, push                                3
->  5       plus, push                                3 5
-> -6       5 < 6 pop,  3 < 6 pop,  khaali, push      -6
->  2       plus, push                                -6 2
-> -1       top 2 bada hai, -1 khud phata             -6 2
->  4       plus, push                                -6 2 4
->
-> nikaala  4 2 -6       reverse  ->  -6 2 4
-> ```
->
-> </details>
->
-> - **Khaali ya top pe minus:** minus push (warna `-2 -1 1 2` fail).
-> - **`else if` hi kyun, seedha `else` nahi:** `5 10 -5` me top 10 bada bacha, `-5` push hua to stack me minus aa jaata (warna `5 10 -5` fail).
+**Stack me:** bache hue asteroid (value).
 
-> [!NOTE]
-> **PEHCHAAN:** line me chalte, naya aaya hamesha sabse AAKHRI bache se bhidta = stack ka top.
+**TEMPLATE**
 
-<details><summary><b>CODE</b> (poora)</summary>
+```
+if (asteroids[i] > 0)
+    st.push(asteroids[i]);                   PLUS aaya: right ja raha, kisi se nahi takrata
+else                                         MINUS aaya: teen line, ISI order me
+    while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))
+        st.pop();                            chhote plus phodo. top > 0: top bhi minus ho to takkar nahi
 
-```cpp
-vector<int> asteroidCollision(vector<int> &asteroids)
-{
-    vector<int> ans;
-    stack<int> st;
+    if (!st.empty() && st.top() == abs(asteroids[i]))
+        st.pop();                            barabar: top phata, aur aaya hua bhi (isliye push nahi)
+    else if (st.empty() || st.top() < 0)
+        st.push(asteroids[i]);               saamne koi plus nahi bacha, aaya hua zinda
+                                             teeno nahi chale = top BADA plus hai, aaya hua khud phat gaya
 
-    for (int i = 0; i < asteroids.size(); i++)
-    {
-        if (asteroids[i] > 0)
-        {
-            st.push(asteroids[i]);
-        }
-        else
-        {
-            while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))   // ★ chhote plus phodo
-            {
-                st.pop();
-            }
-            if (!st.empty() && st.top() == abs(asteroids[i]))   // ★ barabar = dono phate
-            {
-                st.pop();
-            }
-            else if (st.empty() || st.top() < 0)   // ★ khaali / top pe minus = takraane wala koi nahi, push: [-2, -1, 1, 2] me -1 push, warna fail
-                                                   // ★ seedha else NAHI: [5, 10, -5] me -5 ko 10 ne phoda, top pe 10 hai; else hota to phata -5 bhi push = galat
-            {
-                st.push(asteroids[i]);
-            }
-        }
-    }
-
-    while (!st.empty())
-    {
-        ans.push_back(st.top());
-        st.pop();
-    }
-    reverse(begin(ans), end(ans));   // ★ sort NAHI: [10, 5] -> 10 5 hi chahiye
-    return ans;
-}
+stack se ans me nikaalo, phir reverse(begin(ans), end(ans));        top pehle nikalta, isliye ulta aata
+return ans;                                                         sort nahi: line ka ORDER chahiye
 ```
 
-</details>
+```
+aaya     kya hua                                    stack (right wala = top)
+ 3       plus, push                                 3
+ 5       plus, push                                 3 5
+-6       5 < 6 phata,  3 < 6 phata,  khaali, push   -6
+ 2       plus, push                                 -6 2
+-1       top 2 bada hai, -1 khud phata              -6 2
+ 4       plus, push                                 -6 2 4
+```
 
-**Milte-julte (mann ho to):** LC-2751 Robot Collisions
+**Barabar wala case alag `if` me kyun, `while` me `<=` kyun nahi**
 
+```
+[8, -8]   sahi []
+alag if       :  8 barabar, pop.  -8 push nahi hua.                          []     sahi
+while me <=   :  8 pop, stack khaali.  Phir "khaali hai" wali line ne -8 push kar diya.     [-8]   galat
+```
 
+`else if` hi, seedha `else` nahi: `[5, 10, -5]` me top 10 bada bacha. `else` hota to phata hua -5 bhi push ho jaata.
 
+[CODE](../06_STACK/16_asteroid_collision.cpp)
 
+---
 
-<br>
-<br>
-<br>
-<br>
+## 18. REMOVE K DIGITS (LC-402)
 
-#### ── AKELA SAWAAL: REMOVE K DIGITS ──
+Number string `num` aur `k`. Theek k digit hatao ki bacha number SABSE CHHOTA ho. Order wahi rahe.
+Aage ke zero hata do. Kuch na bache to "0".
 
-> [!CAUTION]
-> **Arpan bhai, trick: Next Smaller jaisa pop, bas `k` ki had tak. Bada top hatao, chhota aage aaye.**
-
-### ▸ REMOVE K DIGITS (LC-402)
-
-**SAWAAL**
-
-Ek number string `num` (sirf digit) aur `k`. Theek `k` digit hatao taaki jo number bache wo SABSE CHHOTA ho.
-Bache digit ka order wahi rahega, sirf hatana hai. Aage ke zero hata do ("0200" -> "200"). Kuch na bache to "0".
-
-**Example 1**
 ```
 Input:  num = "1432219", k = 3
 Output: "1219"
-Kyun:   4, 3 aur ek 2 hatao: 1 2 1 9 bacha.
 ```
 
-**Example 2**
+**Pehchaan:** "k digit hatao, sabse chhota, order wahi" = Next Smaller jaisa pop: bada top hatao taaki chhota aage aaye.
+
+**Stack me:** digit (char). Chhote neeche rehte hain.
+
+**TEMPLATE**
+
 ```
-Input:  num = "10200", k = 1
-Output: "200"
-Kyun:   1 hatao: "0200", aage ka zero gaya -> "200".
-```
-
-**Example 3**
-```
-Input:  num = "10", k = 2
-Output: "0"
-Kyun:   dono hat gaye, kuch nahi bacha.
-```
-
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> **TEENO JAGAH "0" bhoola:**
->
-> ```
-> 1. stack khaali                 return "0"
-> 2. ans ke PEECHE ke 0           hatao, phir reverse
-> 3. hatate-hatate ans khaali     return "0"
-> ```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> num = 10200,  k = 1                1 hatao, 0200 = 200
->
-> for (int i = 0; i < num.size(); i++)
->     while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')
->         st.pop();
->         k--;                               0 aaya, top 1 bada, nikla, k = 0
->     st.push(num[i]);                       ant me stack 0 2 0 0
->
-> while (k > 0) { st.pop(); k--; }           "12345" jaisa, jahan loop me kuch nikla hi nahi
->
-> -ye line likhi hi nahi thi   FISLA: "9", k = 1 me stack khaali, ant me "" lauta
-> if (st.empty()) return "0";
->
-> stack se ans me nikaalo:  "0020"           ulta aaya
->
-> while (ans.size() != 0 && ans.back() == '0') ans.pop_back();             "0020" ka "002"
->
-> if (ans.size() > 0) { reverse(begin(ans), end(ans)); return ans; }       "002" ulta "200"
-> -return "";   FISLA: "10001", k = 4 me sirf 0 bache the, sab hat gaye
-> return "0";
-> ```
->
-> <details><summary>Poora dry run (khol)</summary>
->
-> ```
-> 1  0  2  0  0          k = 1
->
->         aaya    stack        k                                      push ke baad
->         1       khaali       1                                      1
->         0       1            1    top 1 > 0, haan pop, k = 0        0
->         2       0            0    k khatam, pop nahi                0 2
->         0       0 2          0    top 2 bada hai, par k khatam      0 2 0
->         0       0 2 0        0    k khatam                          0 2 0 0
-> ```
->
-> </details>
->
-> <details><summary>Zero ke teen jaal, ek-ek test case (khol)</summary>
->
-> ```
-> 1.  "9", k = 1         9 pop hua, stack khaali                            "0"
->
-> 2.  "10200", k = 1     1 pop.   stack 0 2 0 0,  ans me nikaala "0020"
->                        peeche ka 0 hatao "002",  reverse                  "200"
->
-> 3.  "100", k = 1       1 pop.   stack 0 0,  ans "00"
->                        zero hatao:  "00"  ->  "0"  ->  ""                 "0"
-> ```
->
-> </details>
-
-> [!NOTE]
-> **PEHCHAAN:** "k digit hatao, sabse chhota number, order wahi" = monotonic stack.
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-string removeKdigits(string num, int k)
-{
-    stack<char> st;
-    for (int i = 0; i < num.size(); i++)
-    {
-        // stack me chhote hi rahenge (tera comment)
-        while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')   // ★ bada top hatao, par sirf k tak
-        {
-            st.pop();
-            k--;
-        }
-        st.push(num[i]);
-    }
-
-    // agar abhi bhi k bacha hai to stack se (peeche se) nikaalo (tera comment): "12345", k = 2 me koi pop nahi hua -> 123
-    while (k > 0)
-    {
-        st.pop();
+for (int i = 0; i < num.size(); i++)
+    while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')
+        st.pop();                            Next Smaller jaisa, bas k > 0 ki had aur. Sirf hatana, ans nahi
         k--;
-    }
+    st.push(num[i]);
 
-    if (st.empty())
-    {
-        return "0";
-    }
+while (k > 0) { st.pop(); k--; }             k bacha reh gaya ("12345"): peeche se hatao, bade wahin hain
 
-    // ans me sab daalo, par stack se ULTA aayega (tera comment)
-    string ans = "";
-    while (!st.empty())
-    {
-        ans += st.top();
-        st.pop();
-    }
+if (st.empty()) return "0";                  "9", k = 1: sab hat gaya
 
-    // stack se ulta aaya: 10200 pe stack me 0200, nikla 0020 -> peeche ke 0 = asli number ke aage ke 0, hatao (tera comment)
-    while (ans.size() != 0 && ans.back() == '0')
-    {
-        ans.pop_back();
-    }
-
-    if (ans.size() > 0)   // ★ saare 0 the to khaali bachi: "10001", k = 4 -> "0" lautao
-    {
-        reverse(begin(ans), end(ans));
-        return ans;
-    }
-    return "0";
-}
+stack se ans me nikaalo                      ulta aata hai: "10200", k = 1 pe stack 0 2 0 0, nikla "0020"
+while (ans.size() != 0 && ans.back() == '0') ans.pop_back();
+                                             ulte ke PEECHE ke 0 = asli number ke AAGE ke 0. "0020" ka "002"
+if (ans.size() > 0) { reverse(begin(ans), end(ans)); return ans; }      "002" ka "200"
+return "0";                                  zero hatate-hatate sab khatam: "100", k = 1
 ```
 
-</details>
+**Teen wajah**
 
-**Milte-julte (mann ho to):** LC-316 Remove Duplicate Letters
+```
+>  hi, >= nahi :  "112", k = 1     >  se "11",   >= se "12".     barabar ko hatane se kuch chhota nahi hota
+
+bacha hua k    :  "12345", k = 2   loop me kuch nikla hi nahi.   Peeche ke do hatao: "123"
+
+"0" teen jagah :  "9", k = 1       stack khaali                                  "0"
+                  "10200", k = 1   aage ka zero hatao                            "200"
+                  "100", k = 1     zero hatane ke baad kuch nahi bacha           "0"
+```
+
+[CODE](../06_STACK/18_remove_k_digits.cpp)

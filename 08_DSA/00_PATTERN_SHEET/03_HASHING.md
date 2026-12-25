@@ -1,1346 +1,483 @@
-## PATTERN 3 — HASHING
+# PATTERN 3: HASHING
 
-> [!CAUTION]
-> ## Arpan bhai, ye HASHING hai. Map / set me dekhna O(1).
+Jo pehle dekha use map / set me rakh lo, taaki "ye pehle aaya tha?" ek hi baar me pata chale, peeche dobara na ghoomna pade.
 
-<br>
+## Sawaal dekh ke pehchaan
 
-> [!IMPORTANT]
-> **KAB:** "pehle dekha?" · "jodi hai?" · "kitni baar aaya?" · ek jaise ko ek group me
->
-> ```
-> SAWAAL KYA MAANG RAHA          MAP / SET ME KYA               JAISE
->
-> jodi ka index                  value -> index                 Two Sum
-> kitni jodi                     rem -> ginti                   Pairs Divisible by K
-> ginti same hai?                character -> ginti             Valid Anagram
-> ek group me kaun               sorted shabd -> list           Group Anagrams
-> dono taraf pakka rishta        DO map, a -> b aur b -> a      Isomorphic, Word Pattern
-> lagaataar number               set                            Longest Consecutive
-> har naam ka alag hisaab        naam -> ginti / jod            Server Error, CSV Marks
-> ```
+| Sawaal me ye dikha | Ye lagao | Sawaal |
+|---|---|---|
+| do number jinka jod target, unka index | map: number -> index | Two Sum |
+| kitni jodi jinka jod k se kate | map: rem -> ginti | Pairs Divisible by K |
+| dono me character ki ginti same? | map: character -> ginti, ++ aur -- | Valid Anagram |
+| ek jaise ko ek group me | map: sorted shabd -> list | Group Anagrams |
+| dono taraf pakka rishta (ek ka ek hi) | DO map: a -> b aur b -> a | Isomorphic, Word Pattern |
+| lagaatar number ki chain, array me kahin bhi pade hon | set, chain sirf SHURU wale se | Longest Consecutive |
+| aadhe se zyada baar aane wala | map nahi: candidate + count | Majority Element |
+| 1 se n ke number, kaun gayab, extra jagah nahi | array hi map: index = number - 1 | Numbers Disappeared |
+| list ko ek string, wapas wahi list | aage "length#" | Encode / Decode |
+| har naam ka alag hisaab (log, CSV) | map: naam -> ginti / jod | Server Error, CSV Marks |
 
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ JODI\ ME\ PEHLE\ DEKHO,\ PHIR\ APNA\ DAALO}}}$
->
-> Ulta kiya to number khud se hi jodi bana lega: Two Sum me `mp[nums[i]] = i` check ke BAAD.
+**Kab NAHI:** lagaatar TUKDE ka jod maanga ho to prefix sum + map (04). Left se right BADHTA order maanga ho (LIS) to 17 DP: set order nahi dekhta, bas "num + 1 hai ya nahi".
 
-**LONGEST CONSECUTIVE ya LIS?** order mat dekho, bas num + 1 hai ya nahi = set · left se right badhta order = LIS (17 DP).
+---
 
+## 1. TWO SUM (LC-1)
 
+Wo do index lautao jin pe rakhe numbers ka jod target ho. Ek hi index do baar nahi le sakte.
 
-<br>
-<br>
-<br>
-<br>
-
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: 2-MAP BIJECTION  ════════</h2>
-
-> [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Isomorphic Strings (LC-205) -> Word Pattern (LC-290).**
->
-> DO map, dono taraf ka rishta pakka.
-
-### ▸ ISOMORPHIC STRINGS (LC-205)
-
-**SAWAAL**
-
-Do barabar length ki string s aur t di hain.
-Kya s ke har character ko kisi ek pakke character se badal ke t ban sakti hai?
-Ek character hamesha ek hi character banega, aur do alag character ek hi character nahi ban sakte (one-to-one).
-true ya false lautao.
-
-**Example 1**
-```
-Input:  s = "paper", t = "title"
-Output: true
-Kyun:   s :  p  a  p  e  r
-        t :  t  i  t  l  e
-        p->t, a->i, e->l, r->e. dono 'p' dono baar 't' bane, har jagah wahi mapping.
-        do alag char ek hi char pe nahi gaye.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> s = "foo",  t = "bar"               jawab false     o ek baar a se juda, phir r se
->
-> mp1 = s -> t,   mp2 = t -> s        dono chahiye: sirf mp1 "ab", "aa" ko nahi pakadta
->
-> for (int i = 0; i < s.size(); i++)
->     if ((mp1.count(s[i]) && mp1[s[i]] != t[i]) ||
->         (mp2.count(t[i]) && mp2[t[i]] != s[i]))
->                                     count() pehle, warna khaali key ban jaati.  || kyun: EK taraf bhi clash = galat
->         return false;               index 2 pe: mp1[o] = a, par ab r
->     else
->         mp1[s[i]] = t[i];           check ke BAAD, warna purana a mit jaata
->         mp2[t[i]] = s[i];
->
-> return true;
-> ```
-
-<details><summary>Dry run: ek TRUE wala, ek FALSE wala (khol)</summary>
-
-- TRUE wala chal ke: "egg", "add"
-- i=0: e aur a dono naye -> e ke a, a ke e (mp1[e]=a, mp2[a]=e)
-- i=1: g aur d dono naye -> g ke d, d ke g
-- i=2: g pehle se hai, mp1[g] = d, aur t me bhi d aaya -> theek. d ka bhi mp2[d] = g -> theek
-- -> loop poora, koi clash nahi -> true
-- FALSE wala chal ke: "foo", "bar"
-- i=0: f ke b, b ke f -> theek
-- i=1: o ke a, a ke o -> theek
-- i=2: o pehle se hai, mp1[o] = a, par t me aaya r -> a != r, clash -> false
-
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-bool isIsomorphic(string s, string t) {
-    unordered_map<char, char> mp1;          // s -> t
-    unordered_map<char, char> mp2;          // ★ t -> s ("ab"->"aa" clash sirf ULTI taraf pakadta)
-    for (int i = 0; i < s.size(); i++) {
-        if ((mp1.count(s[i]) == 1 && mp1[s[i]] != t[i]) ||   // ★ count() pehle: seedha mp1[x] khaali key
-            (mp2.count(t[i]) == 1 && mp2[t[i]] != s[i]))     //   bana ke galat clash deta
-                                                              // (tera comment) "map khaali?" wala alag check faltu: key na ho to
-                                                              //   count() 0 deta, clash nahi, neeche joda ban jaata
-            return false;                   // || : kisi bhi EK taraf clash = 1-to-1 nahi
-        else {
-            mp1[s[i]] = t[i];               // check ke BAAD dono taraf mapping save
-                                            // ★ pehle save kiya to "foo", "bar" me i = 2 pe mp1[o] = r ho jaata (purana a mit gaya),
-                                            // ★ phir check r se hi milta = clash chhup jaata, true aata (sahi false)
-            mp2[t[i]] = s[i];
-        }
-    }
-    return true;                            // bina clash poora chala = isomorphic
-}
-```
-
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal WORD PATTERN (LC-290) me. Yahi code copy kar, bas:
-> ```
-> s[i]       ki jagah  pattern[i]        if (i < pattern.size()) ke andar, word zyada ho sakte
-> t[i]       ki jagah  word              stringstream se ek ek
-> ant me     pattern.size() == j         j = kitne word aaye, if ke BAHAR gino
-> ```
-
-**Milte-julte (mann ho to):** LC-890 Find and Replace Pattern
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ WORD PATTERN (LC-290)
-
-**SAWAAL**
-
-Ek pattern (character) aur ek string s (space se alag words) di hai.
-Kya pattern ka har character hamesha ek hi word se juda hai, aur har word hamesha ek hi character se?
-Isomorphic jaisa hi, bas character ki jagah word. true ya false lautao.
-
-**Example 1**
-```
-Input:  pattern = "abba", s = "dog cat cat dog"
-Output: true
-Kyun:   pattern :  a    b    b    a
-        s       :  dog  cat  cat  dog
-        a->dog, b->cat. mapping kahin nahi tooti.
-```
-
-**Example 2**
-```
-Input:  pattern = "abba", s = "dog cat cat fish"
-Output: false
-Kyun:   pehle 'a' -> dog bana. aakhri 'a' pe "fish" aaya.
-        ek character do alag word se juda, mapping tooti.
-```
-
-**Example 3**
-```
-Input:  pattern = "aaaa", s = "dog cat cat dog"
-Output: false
-Kyun:   'a' pehle dog, phir cat se juda. ek character ek hi word se judna chahiye tha.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar ISOMORPHIC ka bhai.
-- Isomorphic me character <-> character ka joda tha. Yahan joda kis-kis ka, aur s ko tukdon me kaise todoge?
-- copy pe "abba", "dog cat cat fish" chala: dono column bana, clash kahan dikha?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala ISOMORPHIC hi copy kar, bas `t[i]` ki jagah word
->
-> ```
-> pattern = "abba",  s = "dog cat cat dog"        jawab true      a = dog,  b = cat
->
-> stringstream ss(s);
-> string word;
-> int i = 0,  j = 0;                  i = pattern ka index,  j = kitne word aaye
->
-> while (ss >> word)                  words space pe toote. pattern me space nahi, uspe index i se chalo
->
->     if (i < pattern.size())
->
->         if ((mp1.count(pattern[i]) == 1 && mp1[pattern[i]] != word) ||
->             (mp2.count(word) == 1 && mp2[word] != pattern[i]))
->             return false;           pehle se kisi aur se juda hai, clash
->         else
->             mp1[pattern[i]] = word;         a -> dog,   b -> cat
->             mp2[word] = pattern[i];         dog -> a,   cat -> b
->
->         i++;
->
->     j++;                            if ke BAHAR, har word gino
->
-> return pattern.size() == j;         seedha true nahi: "a" aur "dog cat" pe false chahiye
-> ```
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-bool wordPattern(string pattern, string s) {   // = ISOMORPHIC, bas char <-> WORD
-    unordered_map<char, string> mp1;
-    unordered_map<string, char> mp2;
-    stringstream ss(s);                     // ★ delta 1: input = word-stream (<sstream>)
-    string word;
-    int i = 0;                              // i = pattern ka index
-    int j = 0;                              // j = words ki ginti
-    while (ss >> word) {
-        if (i < pattern.size()) {           // i<size: words zyada hon to pattern[i] bahar na padhe
-            if ((mp1.count(pattern[i]) == 1 && mp1[pattern[i]] != word) ||   // delta 2: key =
-                (mp2.count(word) == 1 && mp2[word] != pattern[i]))           //   pattern[i] <-> word
-                                                                             // (tera comment) "map khaali?" check faltu: count() 0 = clash nahi
-                return false;               // ISOMORPHIC ki EXACT clash line
-            else {
-                mp1[pattern[i]] = word;     // check ke BAAD save
-                mp2[word] = pattern[i];
-            }
-            i++;                            // agla pattern char
-        }
-        j++;                                // if ke BAHAR: har word gino, extra word bhi
-    }
-    return (pattern.size() == j) ? true : false;   // ★ delta 3: words ki ginti == pattern length
-}                                           //   warna "a","dog cat" galat true
-```
-
-</details>
-
-**Milte-julte (mann ho to):** LC-291 Word Pattern II (backtracking, dhaancha alag)
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: 2-MAP BIJECTION  ────────────</b></p>
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: TWO SUM ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: map me (target - number) pehle dhoondho, mila to dono index; phir apna number daalo.**
-
-### ▸ TWO SUM (LC-1)
-
-**SAWAAL**
-
-Ek array aur ek target diya hai.
-Wo do index lautao jin pe rakhe numbers ka jod target ke barabar ho.
-Jawab hamesha ek hi hai, aur ek hi number do baar nahi le sakte.
-
-**Example 1**
 ```
 Input:  nums = [2,7,11,15], target = 9
 Output: [0,1]
-Kyun:   index :  0  1  2   3
-        nums  :  2  7  11  15
-        nums[0] + nums[1] = 2 + 7 = 9.
 ```
 
-**Example 2**
+**Pehchaan:** "jodi" + index chahiye. Har number pe ek hi sawaal: mera saathi `target - main` pehle aa chuka?
+Sort + two pointer nahi: sort karte hi asli index kho jaate.
+
+**TEMPLATE** (yahi chaal aage Pairs Divisible me: pehle dhoondho, phir apna daalo)
+
 ```
-Input:  nums = [3,2,4], target = 6
-Output: [1,2]
-Kyun:   2 + 4 = 6 (index 1, 2).
-        3 + 3 bhi 6 hota, par index 0 ka 3 do baar nahi le sakte.
-```
+unordered_map<int, int> mp;                  number -> uska index
 
-**Example 3**
-```
-Input:  nums = [3,3], target = 6
-Output: [0,1]
-Kyun:   do alag index pe 3: 3 + 3 = 6. alag index hain, to chalega.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** (map me value -> index)
->
-> ```
-> index :  0   1   2    3
-> nums  :  2   7   11   15,   target = 9       jawab 0 1
->
-> unordered_map<int, int> mp;
->
-> for (int i = 0; i < nums.size(); i++)
->
->     if (mp.find(target - nums[i]) != mp.end())       i 1:  9 - 7 = 2, map me hai
->         return {mp[target - nums[i]], i};            {0, 1}
->
->     mp[nums[i]] = i;                         BAAD me daalo, warna 3 khud se hi jodi bana leta (target 6)
->
-> return {-1, -1};
-> ```
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<int> twoSum(vector<int> &nums, int target) {
-    unordered_map<int, int> mp;             // {value -> index}
-    for (int i = 0; i < nums.size(); i++) {
-        if (mp.find(target - nums[i]) != mp.end())   // ★ CHECK pehle: (target - num) pehle dekha?
-            return {mp[target - nums[i]], i};        // mila -> dono index
-        mp[nums[i]] = i;                    // ★ daalo BAAD: taaki num khud se match na kare
-    }
-    return {-1, -1};
-}
+for (int i = 0; i < nums.size(); i++)
+    if (mp.find(target - nums[i]) != mp.end())       i = 1:  9 - 7 = 2, map me hai
+        return {mp[target - nums[i]], i};
+    mp[nums[i]] = i;                         jaanch ke BAAD daalo.  Pehle daala to [3,2,4], target 6 me
+                                             3 khud se hi jodi bana leta: [0,0] aata, sahi [1,2]
+return {-1, -1};
 ```
 
-</details>
+[CODE](../03_HASHING/01_two_sum.cpp)
 
-**Milte-julte (mann ho to):** LC-1679 Max Number of K-Sum Pairs · LC-2006 Count Number of Pairs With Absolute Difference K
+---
 
+## 2. COUNT PAIRS DIVISIBLE BY K
 
+Kitne jode (i < j) hain jinka jod k se poora kat jaaye.
 
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: VALID ANAGRAM ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: s pe ++, t pe --, sab 0 bache to anagram.**
-
-### ▸ VALID ANAGRAM (LC-242)
-
-**SAWAAL**
-
-Do string s aur t di hain.
-Kya t, s ka anagram hai, matlab dono me same character utni hi baar hain, bas order alag ho sakta hai?
-true ya false lautao.
-
-**Example 1**
 ```
-Input:  s = "anagram", t = "nagaram"
-Output: true
-Kyun:   dono me a=3, n=1, g=1, r=1, m=1. bas order alag.
+Input:  nums = [1,2,3,4,5], k = 3
+Output: 4        (1+2, 1+5, 2+4, 4+5)
 ```
 
-**Example 2**
+**Pehchaan:** "kitni jodi" + "k se kate" = Two Sum wali chaal, bas number ki jagah uska rem, aur index ki jagah ginti.
+Prefix sum nahi: wo lagaatar TUKDE ke liye hai. Yahan jodi = koi bhi 2 alag number.
+
+**TEMPLATE**
+
+```diff
+  unordered_map<int, int> mp;                  rem -> kitne aaye.   Khaali se shuru: Subarray Sum K wala
+                                               mp[0] = 1 yahan NAHI, jodi me do ASLI number chahiye.
+                                               Likh diya to [3], k = 3 pe 1 jodi aati, sahi 0
+  long long count = 0;                         jode bahut ban sakte hain, int me nahi samaate
+
+  for (auto &it : nums)
+      int rem = (it % k + k) % k;              + k: C++ me minus ka % minus aata (-1 % 3 = -1)
+-     count += mp[(k - rem) % k];
+      mp[rem]++;                               dhoondhne ke BAAD, warna number khud se jodi bana leta
+  return count;
+```
+
+**Ye laal kyun:** saathi ka rem `k - rem` hai (rem 1 ko rem 2 chahiye, 1 + 2 = 3). Par rem 0 pe `k - 0 = k`, aur k naam ki key kabhi banti hi nahi. Bahar wala `% k` use 0 bana deta hai: rem 0 ka saathi rem 0.
+
+```
+nums = 3 6,  k = 3            dono ka rem 0
+
+6 aaya, rem 0       mp[k - rem]        =  mp[3]  =  0       3 to mp[0] me baitha tha.   0 jodi, galat
+                    mp[(k - rem) % k]  =  mp[0]  =  1       1 jodi, sahi
+
+upar wale example me 5 aaya:  rem 2, saathi rem 1.  rem 1 wale do hain (1 aur 4), ek saath 2 jodi.
+```
+
+[CODE](../03_HASHING/09_count_divisible_pairs.cpp)
+
+---
+
+## 3. VALID ANAGRAM (LC-242)
+
+Kya t, s ka anagram hai: dono me wahi character utni hi baar, bas order alag?
+
 ```
 Input:  s = "rat", t = "car"
 Output: false
-Kyun:   s me 't' hai, t me nahi. t me 'c' hai, s me nahi.
 ```
 
-**Example 3**
+**Pehchaan:** "ginti same hai?" = ek map, s pe ++, t pe --. Sab 0 bache to anagram.
+
+**TEMPLATE**
+
 ```
-Input:  s = "a", t = "ab"
-Output: false
-Kyun:   length hi alag (1 aur 2). t me 'b' extra hai.
-```
+if (s.size() != t.size()) return false;
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+unordered_map<char, int> mp;
+for (auto &it : s) mp[it]++;                 r 1,  a 1,  t 1
+for (auto &it : t) mp[it]--;                 r 0,  a 0,  t 1,  c -1
 
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> s = "rat",  t = "car"                        jawab false
->
-> if (s.size() != t.size())
->     return false;
->
-> unordered_map<char, int> mp;
->
-> for (auto &it : s)   mp[it]++;               r 1   a 1   t 1
-> for (auto &it : t)   mp[it]--;               r 0   a 0   t 1   c -1
->
-> for (auto &it : mp)
->     if (it.second != 0)                      t pe 1 bacha, c pe -1
->         return false;
->
-> return true;
-> ```
->
-> **Chhota raasta:** length barabar check ke baad doosre loop me hi `mp[it]--` aur `< 0` pe `return false`, teesra loop chahiye hi nahi.
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-bool isAnagram(string s, string t) {        // har char ka count barabar? (count[26] ya map)
-    if (s.size() != t.size())
-        return 0;                           // length alag -> turant false
-    unordered_map<char, int> mp;
-    for (auto &it : s)
-        mp[it]++;                           // s se ++
-    for (auto &it : t)
-        mp[it]--;                           // t se --
-    for (auto &it : mp) {
-        if (it.second != 0)                 // ★ != 0 (sirf > 0 nahi, -ve bhi aata)
-                                            //   (length pehle jaanchi hai, isliye > 0 bhi kaafi; != 0 bhi sahi)
-                                            // ★ > 1 NAHI (ye likha tha): "rat", "car" pe t ki ginti 1 bachi (c ki -1),
-                                            // ★ > 1 ne nahi pakdi = true aaya, sahi false
-            return false;
-    }
-    return true;                            // sab ZERO -> anagram
-}
+for (auto &it : mp)
+    if (it.second != 0) return false;        != 0: zyada wala plus me bachta (t 1), kam wala minus me (c -1).
+                                             "> 1" likha to dono nikal jaate: true aata, sahi false
+return true;
 ```
 
-</details>
+[CODE](../03_HASHING/02_valid_anagram.cpp)
 
-**Milte-julte (mann ho to):** LC-383 Ransom Note · LC-1347 Minimum Number of Steps to Make Two Strings Anagram
+---
 
+## 4. GROUP ANAGRAMS (LC-49)
 
+Strings ka array. Jo aapas me anagram hain unhe ek group me daalo, saare group lautao.
 
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: GROUP ANAGRAMS ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: har shabd ko sort karo, wahi map ki key.**
-
-### ▸ GROUP ANAGRAMS (LC-49)
-
-**SAWAAL**
-
-Strings ka ek array diya hai.
-Jo strings aapas me anagram hain (same character, order alag), unhe ek group me daalo.
-Saare group lautao.
-
-**Example 1**
 ```
 Input:  strs = ["eat","tea","tan","ate","nat","bat"]
 Output: [eat,tea,ate] [tan,nat] [bat]
-Kyun:   eat / tea / ate: teeno me a, e, t (sorted "aet").
-        tan / nat: dono me a, n, t (sorted "ant").
-        bat: a, b, t (sorted "abt"), iska koi saathi nahi, akela.
-        3 alag character-set = 3 group.
 ```
 
-**Example 2**
-```
-Input:  strs = [""]
-Output: [""]
-Kyun:   ek hi string (khaali), apna group khud.
-```
+**Pehchaan:** "ek jaise ko ek group me". Har jodi ko Valid Anagram se milaya to bahut compare.
+Anagram ko sort karo to sab EK hi shabd ban jaate hain (eat, tea, ate -> "aet"). Wahi map ki key.
 
-**Example 3**
-```
-Input:  strs = ["a"]
-Output: ["a"]
-Kyun:   ek hi string, apna group khud.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar VALID ANAGRAM se milta-julta, par iski apni trick.
-- Valid anagram me do string milayi. Yahan bahut saari string hain: har jodi milaoge to kitne compare? kam kaise ho?
-- copy pe ["ab","ba","b"] chala: kaun-kaun ek group me, aur unme kya same hai?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> strs = "ab"  "ba"  "b"                       jawab [ab, ba]  [b]
->
-> unordered_map<string, vector<string>> mp;
->
-> for (auto &it : strs)
->     string key = it;                         copy lo, asli shabd sort nahi karna
->     sort(begin(key), end(key));              "ba" -> "ab"
->     mp[key].push_back(it);                   "ab" -> [ab, ba]      "b" -> [b]
->
-> vector<vector<string>> ans;
-> for (auto &it : mp)
->     ans.push_back(it.second);
->
-> return ans;
-> ```
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<vector<string>> groupAnagrams(vector<string> &strs) {
-    unordered_map<string, vector<string>> mp;   // KEY = sorted(word) -> us group ke words
-    for (auto &it : strs) {
-        string key = it;                    // ★ copy lo: asli word sort hua to group me galat word jaata
-        sort(begin(key), end(key));         // ★ "tea" -> "aet"
-        mp[key].push_back(it);              // same key = same group
-    }
-    vector<vector<string>> ans;
-    for (auto &it : mp)
-        ans.push_back(it.second);           // map ki har list = ek group
-    return ans;
-}
-// KEY ka doosra roop (sirf a-z): 26 ki ginti "1#0#0#...#" -> sort nahi, O(n · k)
-//   (separator "#" zaroori: bina uske a=1,b=11 aur a=11,b=1 dono "111")
-// "" (khaali string) bhi chalta: sorted("") = "" -> ek hi group
-```
-
-</details>
-
-**Milte-julte (mann ho to):** LC-249 Group Shifted Strings
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: COUNT PAIRS DIVISIBLE BY K ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: partner ka rem `(k - rem) % k` map me dhoondho, phir apna rem daalo.** Two Sum jaisa hi.
-
-### ▸ COUNT PAIRS DIVISIBLE BY K
-
-**SAWAAL**
-
-Ek array aur ek number k diya hai.
-Kitne jode (i \< j) hain jinka jod k se poora kat jaaye, matlab (nums[i] + nums[j]) % k == 0.
-Wo ginti lautao.
-
-**Example 1**
-```
-Input:  nums = [1,2,3,4,5], k = 3
-Output: 4
-Kyun:   1+2=3, 1+5=6, 2+4=6, 4+5=9 -> chaaron 3 se kat jaate.
-        baaki jode (1+3=4, 2+3=5, 3+4=7, ...) nahi katte.
-```
-
-**Example 2**
-```
-Input:  nums = [2,2,1,7,5,3], k = 4
-Output: 5
-Kyun:   2+2=4, 1+7=8, 1+3=4, 7+5=12, 5+3=8 -> paanchon 4 se kat jaate.
-```
-
-**Example 3**
-```
-Input:  nums = [5,5,5], k = 5
-Output: 3
-Kyun:   teen 5 me se koi bhi do: (pehla, doosra), (pehla, teesra), (doosra, teesra).
-        har jod 10, 5 se kat jaata. = 3.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-04 PREFIX SUM ke SUBARRAY SUM = K se milta-julta.
-- Subarray sum K me har index pe map se partner ki ginti jodi (`count += mp[...]`), phir apna daala (`mp[...]++`). Yahan jod k se katna chahiye: map me kya rakhoge, partner kaise pehchanoge?
-- copy pe [2,2,1,7,5,3], k = 4 chala: har number pe map me kya rakha aur kitne jode bane, likh.
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> nums :  1  2  3  4  5,   k = 3      jawab 4         1 + 2,  1 + 5,  2 + 4,  4 + 5
->
-> -mp[0] = 1;   FISLA: [3] akela tha, phir bhi 1 jodi gin li. Ye line Subarray Sum K ki hai, yahan nahi
-> mp khaali                           jodi me do ASLI number chahiye
-> long long count = 0;                int nahi, jode bahut ban sakte
->
-> for (auto &it : nums)
->     int rem = (it % k + k) % k;     + k kyun: minus number, -1 % 3 = -1
-> -   count += mp[k - rem];   FISLA: [3, 6] me 3 to mp[0] me baitha tha, mp[3] dekh raha tha. 0 jodi aayi, sahi 1
->     count += mp[(k - rem) % k];
->                                     5 aaya: rem 2, saathi rem 1  ->  1 aur 4, do jodi
->     mp[rem]++;
->
-> return count;
-> ```
-
-<br>
-
-> [!IMPORTANT]
-> **Prefix nahi:** prefix sirf SUBARRAY ke liye. Yahan JODI = 2 alag element.
-
-<details><summary>Dry run (khol)</summary>
+**TEMPLATE**
 
 ```
-nums=[1,2,3,4,5], k=3  ->  4 pairs
+unordered_map<string, vector<string>> mp;    sorted shabd -> us group ke asli shabd
 
- it  rem  partner=(k-rem)%k   mp[partner]   count    mp-after
-  1   1        2                  0           0       {1:1}
-  2   2        1                  1          +1=1     {1:1, 2:1}      <- pair (1,2)
-  3   0        0                  0           1       {1:1, 2:1, 0:1}
-  4   1        2                  1          +1=2     {1:2, 2:1, 0:1} <- pair (2,4)
-  5   2        1                  2          +2=4     {1:2, 2:2, 0:1} <- pairs (1,5),(4,5)
- ->  count = 4
+for (auto &it : strs)
+    string key = it;                         copy lo.  Asli ko sort kiya to group me "aet" jaata, "tea" nahi
+    sort(begin(key), end(key));
+    mp[key].push_back(it);
+
+vector<vector<string>> ans;
+for (auto &it : mp)
+    ans.push_back(it.second);
+return ans;
 ```
 
-</details>
+[CODE](../03_HASHING/03_group_anagrams.cpp)
 
-<details><summary><b>CODE</b> (poora)</summary>
+---
 
-```cpp
-long long countDivisiblePairs(vector<int> &nums, int k) {
-    unordered_map<int, int> mp;             // {remainder -> kitne aaye}
-    // ★ jode n²/2 tak ja sakte (65537 zero, k=1 -> 2.14 arab > INT_MAX) -> long long
-    long long count = 0;
-    for (auto &it : nums) {
-        int rem = (((it % k) + k) % k);     // ★ +k phir %k: C++ me negative ka % negative aata, key galat
-        count += mp[(k - rem) % k];         // ★ partner ka rem = k - rem: it = 1, k = 3 -> rem 1, jodi ko rem 2 chahiye (1 + 2 = 3).
-                                            //   mp[2] jitne = utne pair
-                                            // ★ bahar wala % k kyun: rem = 0 pe k - 0 = 3, aisi key banti hi nahi; 3 % 3 = 0,
-                                            //   yaani rem 0 ka partner bhi rem 0 ([3,6], k = 3 -> 1 pair)
-        mp[rem]++;                          // lookup PEHLE, insert BAAD: khud-se-pair na gine
-    }
-    return count;                           // [1,2,3,4,5],k=3 -> 4 (it=5 pe mp[1]=2 -> ek saath 2 pair)
-}
+## 5. ISOMORPHIC STRINGS (LC-205)
+
+Barabar length ki s aur t. Kya s ke har character ko ek pakke character se badal ke t ban sakti hai?
+Ek character hamesha wahi banega, aur do alag character ek hi character nahi ban sakte.
+
+```
+Input:  s = "paper", t = "title"
+Output: true        (p -> t, a -> i, e -> l, r -> e)
 ```
 
-</details>
+**Pehchaan:** "ek ka ek hi, dono taraf" = DO map. `mp1` = s -> t, `mp2` = t -> s.
 
-**Milte-julte (mann ho to):** LC-1010 Pairs of Songs With Total Durations Divisible by 60 · LC-1497 Check If Array Pairs Are Divisible by k
+**TEMPLATE** (yahi aage Word Pattern me copy hoga)
 
+```
+unordered_map<char, char> mp1;               s -> t
+unordered_map<char, char> mp2;               t -> s
 
+for (int i = 0; i < s.size(); i++)
+    if ((mp1.count(s[i]) == 1 && mp1[s[i]] != t[i]) ||
+        (mp2.count(t[i]) == 1 && mp2[t[i]] != s[i]))
+        return false;                        count() pehle: seedha mp1[x] padha to khaali key ban jaati.
+                                             || : EK taraf bhi clash = galat
+    else
+        mp1[s[i]] = t[i];                    jaanch ke BAAD likho (neeche dekh)
+        mp2[t[i]] = s[i];
 
-<br>
-<br>
-<br>
-<br>
+return true;
+```
 
+**Do map kyun, aur likhna jaanch ke baad kyun**
 
-#### ── AKELA SAWAAL: LONGEST CONSECUTIVE ──
+```
+s = "ab", t = "aa"      sirf mp1:   a -> a,  b -> a       koi clash nahi dikha, true aata
+                        mp2:        a -> a,  phir a -> b ?    clash, false.    Sahi false
 
-> [!CAUTION]
-> **Arpan bhai, trick: set me daalo, sirf wahi number chain shuru kare jiska num - 1 set me nahi.**
+s = "foo", t = "bar"    i = 2:  mp1[o] = a hai, par ab r aaya     clash, false.    Sahi false
+                        pehle likh dete to mp1[o] = r ho jaata, purana a mit gaya, clash chhup gaya, true aata
+```
 
-### ▸ LONGEST CONSECUTIVE SEQUENCE (LC-128)
+[CODE](../03_HASHING/06_isomorphic_strings.cpp)
 
-**SAWAAL**
+---
 
-Ek bina sort kiya hua array diya hai.
-Usme lagaatar numbers ki sabse lambi chain kitni lambi hai (jaise 1, 2, 3, 4), wo lautao.
-Sort nahi karna, O(n) me karna hai.
+## 6. WORD PATTERN (LC-290)
 
-**Example 1**
+pattern (character) aur s (space se alag word). Kya har character hamesha ek hi word se juda hai, aur har word ek hi character se?
+
+```
+Input:  pattern = "abba", s = "dog cat cat dog"
+Output: true        (a = dog, b = cat)
+```
+
+**Pehchaan:** Isomorphic hi hai, bas character <-> character ki jagah character <-> WORD.
+
+**Upar ISOMORPHIC copy kar, bas `t[i]` ki jagah word:**
+
+```diff
+  unordered_map<char, string> mp1;             pattern ka character -> word
+  unordered_map<string, char> mp2;             word -> character
+  stringstream ss(s);
+  string word;
+  int i = 0, j = 0;                            i = pattern ka index,  j = kitne word aaye
+
+  while (ss >> word)                           >> space pe todta hai
+      if (i < pattern.size())                  word zyada hon to pattern[i] array ke bahar na padhe
+          Isomorphic wali jaanch:  s[i] ki jagah pattern[i],  t[i] ki jagah word
+          i++;
+      j++;                                     if ke BAHAR: zyada wale word bhi gino
+
+- return pattern.size() == j;
+```
+
+**Ye laal kyun:** Isomorphic me dono ki length barabar di thi, isliye ant me seedha `return true` tha. Yahan character aur word ki ginti alag ho sakti hai, loop bina clash ke nikal jaata hai.
+
+```
+pattern = "a",     s = "dog cat"       a -> dog bana, cat ke liye character bacha hi nahi.  Clash koi nahi
+                                       return true likha to true.   j = 2, pattern.size() = 1:  false, sahi
+
+pattern = "abba",  s = "dog cat"       j = 2, pattern.size() = 4:  false, sahi
+```
+
+[CODE](../03_HASHING/07_word_pattern.cpp)
+
+---
+
+## 7. LONGEST CONSECUTIVE SEQUENCE (LC-128)
+
+Bina sort kiya array. Lagaatar numbers (1, 2, 3, 4) ki sabse lambi chain kitni lambi? Sort nahi karna, O(n).
+
 ```
 Input:  nums = [100,4,200,1,3,2]
-Output: 4
-Kyun:   1, 2, 3, 4 sab maujood = chain 4 (array me kahin bhi hon, jagah se farak nahi).
-        100 aur 200 akele: 99, 101, 199, 201 nahi hain.
+Output: 4        (1, 2, 3, 4)
 ```
 
-**Example 2**
-```
-Input:  nums = [0,3,7,2,5,8,4,6,0,1]
-Output: 9
-Kyun:   0 se 8 tak sab maujood: 0,1,2,3,4,5,6,7,8 = 9.
-        0 do baar hai, par chain me ek hi baar gina.
-```
+**Pehchaan:** "lagaatar number", array me jagah se matlab nahi = set. Har number se chain ginoge to wahi chain baar-baar.
+Chain sirf uske SHURU wale se gino: jiska `num - 1` set me nahi.
 
-**Example 3**
-```
-Input:  nums = []
-Output: 0
-Kyun:   khaali array, koi chain nahi.
-```
-
-**Example 4**
-```
-Input:  nums = [1,0,1,2]
-Output: 3
-Kyun:   0, 1, 2 = chain 3. dohra 1 chain lambi nahi karta.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> nums :  100  4  200  1  3  2        jawab 4         1, 2, 3, 4
->
-> int ans = INT_MIN;
-> saare nums ek set st me
->
-> for (int num : st)                  set pe, nums pe nahi: [1, 1, 1, 2, 3] me wahi chain 3 baar ginte, slow
->     if (!st.count(num - 1))         num - 1 hai to ye beech ka hai, chhodo
->         int currNum = num;
->         int count = 1;              har SHURU pe wapas 1
->         while (st.count(currNum + 1))
->             currNum++;
->             count++;                1 se shuru: 0 set me nahi.  2, 3, 4 mile, count 4
->         ans = max(ans, count);
->
-> return ans == INT_MIN ? 0 : ans;    khaali array pe 0
-> ```
-
-<details><summary>Dry run (khol)</summary>
+**TEMPLATE**
 
 ```
-[100,4,200,1,3,2]  set={1,2,3,4,100,200}:
-  100 -> 99 nahi -> START -> 101? nahi        -> count=1
-  4   -> 3 HAI   -> beech ka -> skip
-  200 -> 199 nahi-> START -> 201? nahi         -> count=1
-  1   -> 0 nahi  -> START -> 2,3,4 hai         -> count=4   <= ans=4
-  3,2 -> (num-1) HAI -> skip
-  => ans = 4
+int ans = INT_MIN;
+unordered_set<int> st;                       saare nums isme
+for (auto &it : nums) st.insert(it);
+
+for (int num : st)                           set pe, nums pe nahi: [1,1,1,2,3] me wahi chain 3 baar ginte
+    if (!st.count(num - 1))                  num - 1 hai to ye beech ka hai, chhodo
+        int currNum = num;
+        int count = 1;                       if ke ANDAR: har naye shuru pe wapas 1
+        while (st.count(currNum + 1))
+            currNum++;
+            count++;
+        ans = max(ans, count);
+
+return ans == INT_MIN ? 0 : ans;             khaali array pe 0
 ```
 
-</details>
+```
+set = {100, 4, 200, 1, 3, 2}
 
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int longestConsecutive(vector<int> &nums) {
-    int ans = INT_MIN;
-    unordered_set<int> st;                  // set: O(1) lookup + duplicate apne aap hat jaate
-    for (auto &it : nums)
-        st.insert(it);
-    for (int num : st) {                    // ★ SET pe ghoomo (nums pe nahi): duplicate START baar-baar na gine
-        if (!st.count(num - 1)) {           // ★ START tabhi jab num-1 set me NAHI, warna beech ka: skip
-            int currNum = num;
-            int count = 1;                  // count=1: START khud chain me
-                                            // ★ if ke ANDAR: har START pe naye sire se 1 (11-Jun bug: count reset nahi kiya tha)
-            while (st.count(currNum + 1)) { // agla set me hai tab tak chain lambi
-                currNum++;
-                count++;
-            }
-            ans = max(ans, count);          // while ke BAAD: poori chain gin ke record
-        }
-    }
-    return ans == INT_MIN ? 0 : ans;        // khaali array -> 0
-}                                           // 100 START(1) · 4 skip · 200 START(1) · 1 -> 1,2,3,4 = 4
+100    99 nahi     shuru     101 nahi          count 1
+4      3 hai       beech ka, chhodo
+200    199 nahi    shuru     201 nahi          count 1
+1      0 nahi      shuru     2, 3, 4 mile      count 4
+3, 2   beech ke, chhodo
 ```
 
-</details>
+[CODE](../03_HASHING/05_longest_consecutive.cpp)
 
-**Milte-julte (mann ho to):** LC-2501 Longest Square Streak in an Array
+---
 
+## 8. MAJORITY ELEMENT (LC-169)
 
+Ek number aadhe se zyada baar (n / 2 se zyada) aata hai, aur aisa number hamesha hai. Wo lautao.
 
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: MAJORITY ELEMENT ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: same mila to count++, alag mila to count--, 0 hua to naya candidate.**
-
-### ▸ MAJORITY ELEMENT (LC-169, >n/2)
-
-**SAWAAL**
-
-Ek array me ek number aadhe se zyada baar (n/2 se zyada) aata hai,
-aur aisa number hamesha hota hai. Wo number lautao.
-
-**Example 1**
 ```
 Input:  nums = [2,2,1,1,1,2,2]
 Output: 2
-Kyun:   n = 7. 2 aaya 4 baar, 1 aaya 3 baar.
-        4 > 7/2 = 3, to 2 hi aadhe se zyada.
 ```
 
-**Example 2**
-```
-Input:  nums = [3,2,3]
-Output: 3
-Kyun:   n = 3. 3 aaya 2 baar > 3/2 = 1.
-```
+**Pehchaan:** "aadhe se zyada". Map se ginti ho jaati, par map bhi nahi chahiye:
+do ALAG number ek doosre ko kaat do. Majority aadhe se zyada hai, baaki sab milke bhi use poora nahi kaat sakte.
 
-**Example 3**
-```
-Input:  nums = [1]
-Output: 1
-Kyun:   ek hi number, 1 baar > 1/2 = 0.
-```
+**TEMPLATE**
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
+```diff
+  int count = 1;
+  int candidate = nums[0];
 
-> [!WARNING]
-> **▸ COPY + TEMPLATE** (do alag number ek doosre ko kaat dete, majority bach jaata)
->
-> ```
-> nums :  3   2   3                            jawab 3
->
-> int count = 1;
-> int candidate = nums[0];                     3, ginti 1
->
-> for (int i = 1; i < nums.size(); i++)
->
->     if (candidate == nums[i])
->         count++;
->
->     else if (candidate != nums[i])
->         count--;                             i 1 (2):  0
->         if (count == 0)
->             candidate = nums[i];             ab 2
->             count = 1;                       0 nahi, wo khud ek baar aa chuka.   i 2 (3): 0, phir 3
->
-> return candidate;
-> ```
+  for (int i = 1; i < nums.size(); i++)
+      if (candidate == nums[i])
+          count++;
+      else if (candidate != nums[i])
+          count--;                             alag mila, ek-ek kat gaye
+          if (count == 0)                      candidate poora kat gaya, ab ye naya candidate
+              candidate = nums[i];
+-             count = 1;
 
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int majorityElement(vector<int> &nums) {    // BOYER-MOORE VOTING, O(1) space
-    int count = 1;                          // majority > n/2 -> baaki sab milke bhi kam ->
-    int candidate = nums[0];                //   do ALAG element CANCEL karo, majority bachega
-    for (int i = 1; i < nums.size(); i++) {
-        if (candidate == nums[i])
-            count++;                        // == candidate -> count++
-        else if (candidate != nums[i]) {
-            count--;                        // != candidate -> count--
-            if (count == 0) {               // ★ 0 pe RESET (chhoda to -1 me jaata, reset kabhi nahi = BUG)
-                candidate = nums[i];
-                count = 1;                  // ★ 1 (0 NAHI): naya candidate khud ek baar aa chuka
-                                            // ★ 0 chhoda tha: [3,2,3] pe candidate 2 bana, agle 3 pe count -1 me gaya = 2 aaya (sahi 3)
-            }
-        }
-    }
-    return candidate;                       // end: candidate = ans
-}
+  return candidate;
 ```
 
-</details>
+**Ye laal kyun:** 0 nahi, 1. Naya candidate khud ek baar aa chuka hai.
 
-**Milte-julte (mann ho to):** LC-229 Majority Element II
+```
+nums = 3 2 3
 
+i = 1 (2)    alag, count 0      candidate = 2,  count = 1
+i = 2 (3)    alag, count 0      candidate = 3,  count = 1         jawab 3, sahi
 
+count = 0 chhoda hota:   i = 2 pe count -1 ho jaata, == 0 kabhi nahi, candidate 2 hi rehta.   2 aata, galat
+```
 
-<br>
-<br>
-<br>
-<br>
+[CODE](../03_HASHING/08_majority_element.cpp)
 
-#### ── AKELA SAWAAL: NUMBERS DISAPPEARED ──
+---
 
-> [!CAUTION]
-> **Arpan bhai, trick: har value ke ghar (index value - 1) pe minus laga do, jo index plus bacha wahi gayab number.**
+## 9. FIND ALL NUMBERS DISAPPEARED IN AN ARRAY (LC-448)
 
-### ▸ FIND ALL NUMBERS DISAPPEARED IN AN ARRAY (LC-448)
+n size ka array, har value 1 se n ke beech, kuch dohraye hue. 1 se n me jo number nahi hain wo lautao. Extra jagah O(1).
 
-**SAWAAL**
-
-n size ka array hai, har value 1 se n ke beech hai aur kuch number dohraye gaye hain.
-1 se n tak ke jo number array me nahi hain, wo sab lautao.
-Extra jagah O(1) honi chahiye.
-
-**Example 1**
 ```
 Input:  nums = [4,3,2,7,8,2,3,1]
 Output: [5,6]
-Kyun:   n = 8, to 1 se 8 tak dekhna hai.
-        maujood: 1,2,3,4,7,8 (2 aur 3 do-do baar).
-        5 aur 6 kahin nahi.
 ```
 
-**Example 2**
-```
-Input:  nums = [1,1]
-Output: [2]
-Kyun:   n = 2, 1 se 2 tak. 1 do baar hai, 2 gayab.
-```
+**Pehchaan:** "value 1 se n" + "extra jagah nahi" = array ko hi map bana lo.
+Har value ka apna ghar = index `value - 1`. Jo value dikhe, uske ghar wale number pe MINUS laga do. Jo ghar plus bacha, uski value kabhi aayi hi nahi.
 
-**Example 3**
-```
-Input:  nums = [1,2,3]
-Output: []
-Kyun:   n = 3, 1, 2, 3 teeno maujood. kuch gayab nahi.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> index :  0   1
-> nums  :  1   1                               jawab 2
->
-> for (int i = 0; i < nums.size(); i++)
->     int index = abs(nums[i]) - 1;            abs kyun: number pehle hi minus ho chuka ho sakta
->     if (nums[index] > 0)                     i 0:  ghar 0 plus tha, ab -1
->         nums[index] = -nums[index];          i 1:  ghar 0 pehle se minus, chhod, warna wapas plus
->
-> for (int i = 0; i < nums.size(); i++)
->     if (nums[i] > 0)
->         ans.push_back(i + 1);                index 1 ab bhi plus:  2 kabhi aaya hi nahi
->
-> return ans;
-> ```
-
-<details><summary>Dry run: [4,3,2,7,8,2,3,1] -> [5,6] (khol)</summary>
+**TEMPLATE**
 
 ```
-TRICK: har value ka apna ghar = index (value - 1)      4 ka ghar index 3, 1 ka ghar index 0
-       array me jo value dikhe, uske ghar wale number ko MINUS kar do
-       ant me jo ghar MINUS nahi hua -> us ghar ki value (index + 1) array me kabhi aayi hi nahi
+for (int i = 0; i < nums.size(); i++)
+    int index = abs(nums[i]) - 1;            abs: ye number pehle hi kisi ne minus kar diya ho sakta
+    if (nums[index] > 0)                     plus ho tabhi.  Dohraya number dobara aaye to minus ka minus
+        nums[index] = -nums[index];          wapas plus ho jaata: [2,2] pe [1,2] aata, sahi [1]
 
-pehla loop: value ka ghar = index (abs(value) - 1), ghar +ve hai to -ve kar do
+for (int i = 0; i < nums.size(); i++)
+    if (nums[i] > 0)                         ye ghar plus bacha
+        ans.push_back(i + 1);                ghar index i  =  value i + 1
 
-  i   nums[i]   abs - 1 = index   nums[index] > 0 ?   array
-  0     4           3               7   haan -> -7    [ 4,  3,  2, -7,  8,  2,  3,  1]
-  1     3           2               2   haan -> -2    [ 4,  3, -2, -7,  8,  2,  3,  1]
-  2    -2           1               3   haan -> -3    [ 4, -3, -2, -7,  8,  2,  3,  1]
-  3    -7           6               3   haan -> -3    [ 4, -3, -2, -7,  8,  2, -3,  1]
-  4     8           7               1   haan -> -1    [ 4, -3, -2, -7,  8,  2, -3, -1]
-  5     2           1              -3   nahi          (2 dobara aaya, ghar pehle se -ve)
-  6    -3           2              -2   nahi          (3 dobara aaya)
-  7    -1           0               4   haan -> -4    [-4, -3, -2, -7,  8,  2, -3, -1]
-
-doosra loop: jo index abhi bhi +ve, uska number kabhi aaya hi nahi
-
-  index:   0   1   2   3   4   5   6   7
-  array:  -4  -3  -2  -7   8   2  -3  -1
-                           ^   ^
-                          +ve +ve  ->  4 + 1 = 5,  5 + 1 = 6   ->  [5,6]
+return ans;
 ```
 
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<int> findDisappearedNumbers(vector<int> &nums) {
-    vector<int> ans;
-    for (int i = 0; i < nums.size(); i++) {
-        int index = abs(nums[i]) - 1;       // ★ abs(): value pehle hi -ve ho chuki ho sakti
-        // ★ >0 guard: duplicate dobara aaye to -(-x) = +ve wapas -> wo index 'missing' dikhega.
-        //   [2,2] pe guard ke bina [1,2] (sahi [1])
-        if (nums[index] > 0)
-            nums[index] = -nums[index];
-    }
-    for (int i = 0; i < nums.size(); i++) {
-        if (nums[i] > 0)                    // abhi bhi +ve = index+1 kabhi mark nahi hua = MISSING
-            ans.push_back(i + 1);           // i+1: index i ka ghar value i+1 ka (1-based)
-    }
-    return ans;
-}
-// SAME trick: find-duplicate (287, sirf jab array badal sakte; asli 287 = Floyd) · first-missing-
-//   positive (41) · single-in-pairs. "values 1..n + O(1) space" = index-marking ka signal
-//   (array modify NA kar sakte -> Floyd cycle)
+```
+index :   0   1   2   3   4   5   6   7
+pehle :   4   3   2   7   8   2   3   1
+baad  :  -4  -3  -2  -7   8   2  -3  -1
+                          ^   ^
+                 index 4 aur 5 plus bache     ->     5 aur 6 kabhi aaye hi nahi
 ```
 
-</details>
+[CODE](../03_HASHING/10_find_disappeared_numbers.cpp)
 
-**Milte-julte (mann ho to):** LC-442 Find All Duplicates in an Array · LC-41 First Missing Positive
+---
 
+## 10. ENCODE AND DECODE STRINGS (LC-271)
 
+Strings ki list ko EK string banao (encode), aur us ek string se wahi list wapas (decode).
+String me kuch bhi ho sakta hai: `#`, `,`, number, space, khaali string bhi.
 
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: ENCODE / DECODE ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: aage "length#" likh do, decode me seedha utne character utha lo.**
-
-### ▸ ENCODE AND DECODE STRINGS (LC-271)
-
-**SAWAAL**
-
-Strings ki ek list di hai. Do function likhne hain:
-`encode` sabko jod ke EK string banaye (taar pe bhejne ke liye),
-aur `decode` us ek string se wahi list wapas banaye, bilkul waisi.
-Strings me koi bhi character ho sakta hai: `#`, `,`, number, space, khaali string bhi.
-
-**Example 1**
 ```
 Input:  ["Hello","World"]
-Output: ["Hello","World"]   (encode -> ek string -> decode)
-Kyun:   jodte waqt aisa nishaan chahiye jisse wapas todte waqt pata chale
-        kahan ek string khatam, kahan agli shuru.
-        seedha jodo to "HelloWorld": ab pata nahi "Hello" + "World" tha ya "Hell" + "oWorld".
+Output: ["Hello","World"]        (beech me "5#Hello5#World")
 ```
 
-**Example 2**
+**Pehchaan:** beech me koi nishaan (`,` ya `#`) daala to wahi nishaan string ke andar bhi ho sakta hai.
+Isliye nishaan dhoondho mat: aage LENGTH likh do, aur decode me seedha utne character utha lo.
+
+**TEMPLATE**
+
 ```
-Input:  ["a#b","#","##"]
-Output: ["a#b","#","##"]
-Kyun:   strings ke andar khud '#' hai. nishaan aisa ho ki andar wala '#' usse gadbad na kare.
-```
+encode:
+    for (auto &it : strs)
+        encoded += to_string(it.size());     5
+        encoded += '#';                      length kahan khatam: "12#ab" me length 12 hai ya 1, isi se pata
+        encoded += it;                       Hello
 
-**Example 3**
-```
-Input:  ["",""]
-Output: ["",""]
-Kyun:   do khaali string. wapas bhi do khaali aani chahiye, na ek, na zero.
-```
-
-**Example 4**
-```
-Input:  ["12#ab","3"]
-Output: ["12#ab","3"]
-Kyun:   string ke andar number aur '#' dono. wapas bilkul waisi hi aani chahiye.
-```
-
-**Example 5**
-```
-Input:  []
-Output: []
-Kyun:   list hi khaali. wapas bhi khaali list, ek khaali string nahi.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> "Hello"  "World"     ->     "5#Hello5#World"     ->     "Hello"  "World"
->
-> encode:
->     for (auto &it : strs)
->         encoded += to_string(it.size());     5
->         encoded += '#';                      length khatam ka nishaan
->         encoded += it;                       Hello
->
-> decode:
->     int i = 0;
->     while (i < s.size())
->
->         int len = 0;
->         while (s[i] != '#')
->             len = len * 10 + (s[i] - '0');   "12" ho to 1, phir 1 * 10 + 2 = 12
->             i++;
->
->         i++;                                 # ko paar karo
->
->         ans.push_back(s.substr(i, len));     seedha 5 character, andar # ho to bhi farak nahi
->         i += len;                            agli length pe koodo
-> ```
-
-> [!CAUTION]
-> <details><summary><b>BOARD PE DRY RUN: decode "5#Hello5#World"</b> (i kahan se kahan koodta)</summary>
->
-> ```
-> KADAM 1    i = 0, '5' digit   ->   len = 5,   i 0 se 1
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->            ^
->            i
->
-> KADAM 2    i = 1, '#' mila   ->   kooda, i 1 se 2
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->                ^
->                i
->
-> KADAM 3    substr(i, len) = substr(2, 5) = "Hello"   ->   i += len = 2 + 5 = 7
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->                    ^
->                    i
->
-> KADAM 4    i = 7, '5' digit   ->   len = 5,   i 7 se 8
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->                                        ^
->                                        i
->
-> KADAM 5    i = 8, '#' mila   ->   kooda, i 8 se 9
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->                                            ^
->                                            i
->
-> KADAM 6    substr(i, len) = substr(9, 5) = "World"   ->   i += len = 9 + 5 = 14
->            5   #   H   e   l   l   o   5   #   W   o   r   l   d
->                                                ^
->                                                i
->
-> i = 14 = size, khatam
-> ```
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-string encode(vector<string> &strs) {
-    string encoded;
-    for (auto &it : strs) {
-        encoded += to_string(it.size());    // length pehle: "5"
-        encoded += '#';                     // length khatam ka nishaan
-        encoded += it;                      // phir asli string: "Hello"  =>  "5#Hello"
-    }
-    return encoded;
-}
-
-vector<string> decode(string s) {
-    vector<string> ans;
+decode:
     int i = 0;
-    while (i < s.size()) {
+    while (i < s.size())
         int len = 0;
-        while (s[i] != '#') {               // '#' tak saare digit = length
-            len = len * 10 + (s[i] - '0');  // ★ "55": 5, phir 5*10 + 5 = 55 (ek-ek digit jod ke)
+        while (s[i] != '#')
+            len = len * 10 + (s[i] - '0');   length do digit ki ho sakti:  "12"  ->  1,  phir 1 * 10 + 2 = 12
             i++;
-        }
-        i++;                                // '#' ko chhodo, ab asli string shuru
-        string temp = s.substr(i, len);     // ★ seedha len character utha lo; andar '#' ho to bhi koi farak nahi
-        ans.push_back(temp);                //   e.g. "3#a#b": len 3 -> "a#b", andar wala '#' kabhi dekha hi nahi
-        i += len;                           // agli string ki length pe koodo
-    }
-    return ans;
-}
+        i++;                                 # ko paar karo
+        ans.push_back(s.substr(i, len));     seedha len character.  Andar # ho to bhi dekha hi nahi jaata
+        i += len;                            agli length pe koodo
 ```
 
-</details>
+```
+"5#Hello5#World"
 
-**Milte-julte (mann ho to):** LC-443 String Compression
+i = 0    '5'           len 5,   i = 1
+i = 1    '#'           paar,    i = 2
+         substr(2, 5) = "Hello",    i = 2 + 5 = 7
+i = 7    '5', '#'      len 5,   i = 9
+         substr(9, 5) = "World",    i = 14 = size, khatam
+```
 
+[CODE](../03_HASHING/04_encode_decode_strings.cpp)
 
+---
 
-<br>
-<br>
-<br>
-<br>
+## 11. SERVER ERROR STREAK
 
-#### ── AKELA SAWAAL: SERVER ERROR STREAK ──
+Logs ki lines, har line `<server> <code> <msg>`. Kisi server ke lagaatar 3 "error" aayein to ek alert, aur us server ki ginti 0.
+Beech me us server ka "success" aaya to bhi ginti 0. Kul kitne alert?
 
-> [!CAUTION]
-> **Arpan bhai, trick: key = server, error pe ginti++, 3 hui to alert aur 0; success pe seedha 0.**
-
-### ▸ SERVER ERROR STREAK  (03/11)
-
-**SAWAAL**
-
-Logs ki lines di hain, har line "\<server> \<code> \<msg>".
-Kisi server ke lagaatar 3 "error" aayein to ek alert gino aur us server ki ginti 0 kar do.
-Beech me "success" aaya to us server ki ginti 0.
-Kul kitne alert hue, wo lautao.
-
-**Example 1**
 ```
 Input:  ["s1 500 error","s2 200 success","s1 500 error","s3 500 error","s1 500 error"]
-Output: 1
-Kyun:   s1 ke 3 error (line 1, 3, 5) -> 1 alert.
-        s2, s3 beech me aaye par wo doosre server hain, s1 ki ginti nahi todte.
-        s3 ka sirf 1 error, alert nahi.
+Output: 1        (s1 ke 3 error)
 ```
 
-**Example 2**
-```
-Input:  ["a 500 error","a 500 error","a 200 success","a 500 error","a 500 error","a 500 error"]
-Output: 1
-Kyun:   pehle 2 error, phir success: ginti 0.
-        uske baad 3 error lagaatar -> 1 alert.
-```
+**Pehchaan:** "lagaatar 3" dekh ke window mat pakdo: beech me DOOSRE server ki lines aati hain.
+"KISKA lagaatar?" = wahi map ki key. Har server ki apni ginti.
 
-**Example 3**
-```
-Input:  ["x 500 error"] (6 baar)
-Output: 2
-Kyun:   error 1, 2, 3 -> alert, ginti 0.
-        error 4, 5, 6 -> phir alert. kul 2.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> s1 500 error,   s2 200 success,   s1 500 error,   s3 500 error,   s1 500 error       jawab 1
->
-> unordered_map<string, int> mp;
-> int count = 0;
->
-> for (auto &s : logs)
->
->     stringstream ss(s);
->     string server, code, msg;
->     ss >> server >> code >> msg;             space se teen tukde
->
->     if (msg == "error")
->         mp[server]++;                        s1:  1, 2, 3
->         if (mp[server] >= 3)
->             count++;                         alert
->             mp[server] = 0;                  dobara 0 se
->
->     else if (msg == "success")
->         mp[server] = 0;                      -- nahi, lagaataar toot gaya
->
-> return count;
-> ```
-
-> [!IMPORTANT]
-> **Window kyun nahi:** beech me DOOSRE server ki lines aati hain. "KISKA lagaataar?" = wahi key.
-
-<details><summary>Dry run (khol)</summary>
+**TEMPLATE** (yahi aage CSV Marks me: line todo, naam ke saamne hisaab)
 
 ```
-line               s1   s2   s3        (har server ki apni ginti)
-s1 500 error        1    .    .
-s2 200 success      1    0    .
-s1 500 error        2    0    .
-s3 500 error        2    0    1
-s1 500 error        3 -> alert, s1 = 0
-kul alert = 1
+unordered_map<string, int> mp;               server -> abhi tak lagaatar kitne error
+int count = 0;
+
+for (auto &s : logs)
+    stringstream ss(s);                      ek LINE do, poora vector nahi
+    string server, code, msg;
+    ss >> server >> code >> msg;             >> space pe todta hai: teen tukde
+
+    if (msg == "error")                      faisla msg se, code kuch bhi ho sakta
+        mp[server]++;
+        if (mp[server] >= 3)
+            count++;
+            mp[server] = 0;                  0 karo, warna 4th aur 5th error pe bhi alert ginta
+    else if (msg == "success")
+        mp[server] = 0;                      = 0, -- nahi: lagaatar TOOT gaya, ek kam nahi hua
+
+return count;
 ```
 
-</details>
+[CODE](../03_HASHING/11_server_error_streak.cpp)
 
-<details><summary><b>CODE</b> (poora)</summary>
+---
 
-```cpp
-int countAlerts(vector<string> &logs) {
-    unordered_map<string, int> mp;          // server -> abhi tak lagaataar error
-    int count = 0;
-    for (auto &s : logs) {
-        stringstream ss(s);                 // ek LINE do (poora vector nahi -> compile error)
-        string server, code, msg;
-        ss >> server >> code >> msg;        // ★ space se 3 tukde
-        if (msg == "error") {               // faisla msg se (code kuch bhi ho sakta)
-            mp[server]++;
-            if (mp[server] >= 3) {          // ★ 3 pura -> alert, aur ginti 0 (warna 4th, 5th bhi ginta)
-                count++;
-                mp[server] = 0;
-            }
-        }
-        else if (msg == "success")
-            mp[server] = 0;                 // ★ = 0, -- NAHI (lagaataar TOOTA, ghata nahi)
-    }
-    return count;
-}
-// SAME shakal: "user ke lagaataar 3 galat password -> lock", "card ke lagaataar fail" -> key = user / card
-```
+## 12. CSV MARKS TOTAL
 
-</details>
+Lines, har line `naam,subject,marks`. Har student ke kul marks, naam ke alphabetical order me.
 
-**Milte-julte (mann ho to):** LC-1604 Alert Using Same Key-Card Three or More Times in a One Hour Period
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: CSV MARKS TOTAL ──
-
-> [!CAUTION]
-> **Arpan bhai, trick: `getline` se comma pe todo, `stoi` se number.** `>>` sirf space pe rukta, comma pe nahi.
-
-### ▸ CSV MARKS TOTAL  (03/13)
-
-**SAWAAL**
-
-Lines di hain, har line "naam,subject,marks".
-Har student ke kul marks nikaalo, aur naam ke alphabetical order me lautao.
-
-**Example 1**
 ```
 Input:  ["ravi,maths,40","priya,maths,55","ravi,sci,35","priya,sci,30"]
 Output: priya 85, ravi 75
-Kyun:   ravi 40 + 35 = 75, priya 55 + 30 = 85.
-        alphabetical order me 'p' pehle, 'r' baad: priya, phir ravi.
 ```
 
-**Example 2**
+**Pehchaan:** Server Error jaisa hi: line todo, naam ke saamne hisaab rakho.
+
+**Upar SERVER ERROR copy kar, bas:**
+
 ```
-Input:  ["amit,maths,10"]
-Output: amit 10
-Kyun:   ek hi line, amit ke 10.
-```
-
-**Example 3**
-```
-Input:  ["zoya,eng,20","amit,eng,30","zoya,sci,5"]
-Output: amit 30, zoya 25
-Kyun:   zoya 20 + 5 = 25, amit 30.
-        input me zoya pehle aayi, par alphabet me amit pehle.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar SERVER ERROR STREAK se milta-julta (line todo, har naam ka map me hisaab), par alag sawaal.
-- Server error me line ko space pe toda aur har server ki apni ginti rakhi. Yahan line kis pe tootegi, aur har naam ke saath kya rakhoge?
-- copy pe ["zoya,eng,20","amit,eng,30","zoya,sci,5"] chala: har line ke baad map likh, aur ant me naam kis order me aaye?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> "zoya,eng,20"   "amit,eng,30"   "zoya,sci,5"             jawab amit 30, zoya 25
->
-> map<string, int> mp;                         unordered nahi: naam khud alphabetical order me
->
-> for (auto &it : lines)
->
->     stringstream ss(it);
->     string name, sub, marks;
->     getline(ss, name, ',');                  comma tak:  zoya
->     getline(ss, sub, ',');                   eng
->     getline(ss, marks, ',');                 "20", abhi string hai
->
->     mp[name] += stoi(marks);                 zoya  20, phir 25
->
-> return mp;
-> ```
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-map<string, int> totalMarks(vector<string> &lines) {
-    map<string, int> mp;                    // ★ map (unordered NAHI): naam khud alphabetical order me
-                                            // ★ (ravi pehle aaya, jawab me priya pehle; unordered me order ka bharosa nahi)
-    for (auto &it : lines) {
-        stringstream ss(it);
-        string name, sub, marks;
-        getline(ss, name, ',');             // ★ comma tak -> "ravi"
-        getline(ss, sub, ',');
-        getline(ss, marks, ',');            // aakhri tukda, comma na ho tab bhi
-        int t = stoi(marks);
-        mp[name] += t;
-    }
-    return mp;
-}
+map<string, int> mp;                         unordered nahi: map naam ko khud alphabetical order me rakhta.
+                                             ravi pehle aaya, par jawab me priya pehle chahiye
+string name, sub, marks;
+getline(ss, name, ',');                      >> ki jagah getline: >> sirf space pe rukta, comma pe nahi
+getline(ss, sub, ',');
+getline(ss, marks, ',');                     "40" abhi string hai
+mp[name] += stoi(marks);                     stoi se number.   ravi: 40, phir 75
+return mp;
 ```
 
-</details>
-
-**Milte-julte (mann ho to):** LC-1086 High Five
+[CODE](../03_HASHING/13_csv_marks_total.cpp)

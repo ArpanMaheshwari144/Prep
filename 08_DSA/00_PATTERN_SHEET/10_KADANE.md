@@ -1,1094 +1,265 @@
-## PATTERN 10 — KADANE (running value + max update)
+# PATTERN 10: KADANE
 
-> [!CAUTION]
-> ## Arpan bhai, ye KADANE hai.
->
-> Ek value aage le chalo (sum / min), har kadam pe MAX update. Ek hi chakkar, extra jagah nahi.
+Ek value aage le chalo (chalta jod, ab tak ka sasta, ab tak ka guna), aur har kadam pe sabse bada likhte chalo. Ek hi chakkar.
 
-<br>
+## Sawaal dekh ke pehchaan
+
+| Sawaal me ye dikha | Ye lagao | Sawaal |
+|---|---|---|
+| ek baar kharido, baad me becho, sabse zyada munafa | ab tak ka sabse sasta yaad rakho | Buy Sell Stock |
+| lagaatar tukde ka SABSE BADA jod | chalta jod, minus hua to 0 se phir shuru | Max Subarray |
+| lagaatar tukde ka sabse bada GUNA | sabse bade ke saath sabse chhota bhi chalao | Max Product |
+| sabse bada \|jod\| | Max Product hi, `*` ki jagah `+` | Max Absolute Sum |
+| GOL array me sabse bada jod | seedha wala, aur total - sabse chhota tukda | Circular |
+| DO tukde jo ek doosre ko na chhuein | har i pe deewar: left ka best + right ka best | 2 Non-Overlapping |
+
+**Kab NAHI:** jod THEEK k maanga ho (kitne tukde / sabse lamba) to ye nahi, prefix sum + map (04).
 
 ---
 
-<br>
+## 1. BEST TIME TO BUY AND SELL STOCK (LC-121)
 
-> [!IMPORTANT]
-> **KAB:** subarray ka MAX sum / product · stock ka ek baar kharido-becho
->
-> **Jod SABSE BADA = Kadane. Jod THEEK k = prefix + map.**
+prices[i] = din i ka daam. Ek din kharido, uske BAAD ke kisi din becho. Sabse zyada munafa, na ho to 0.
 
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: BUY / SELL ──
-
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: ab tak ka sabse sasta din yaad rakho, aaj bechne ka munafa usi se.**
-
-### ▸ BEST TIME TO BUY AND SELL STOCK (LC-121)
-
-**SAWAAL**
-
-prices[i] din i ka share ka daam hai.
-Ek din kharido aur uske baad ke kisi din becho.
-Sabse zyada kitna munafa ho sakta hai, wo lautao. Munafa na ho to 0.
-
-**Example 1**
 ```
 Input:  prices = [7,1,5,3,6,4]
-Output: 5
-Kyun:   din    :  0  1  2  3  4  5
-        prices :  7  1  5  3  6  4
-        din 1 pe 1 me kharida, din 4 pe 6 me becha: 6 - 1 = 5.
-        7 sabse mehenga hai par din 0 pe, kharidne se pehle; wahan bech nahi sakte.
+Output: 5        (1 me kharida, 6 me becha)
 ```
 
-**Example 2**
-```
-Input:  prices = [7,6,4,3,1]
-Output: 0
-Kyun:   daam roz girta hi gaya. Jis din bhi kharido, baad ka har din sasta. Munafa nahi, isliye 0.
-```
+**Pehchaan:** har din ko bechne ka din maano. Tab ek hi sawaal bachta: peeche sabse sasta kab tha?
+Har din peeche ke saare din dobara nahi dekhne, wo ek number saath le chalo.
 
-**Example 3**
-```
-Input:  prices = [2,4,1]
-Output: 2
-Kyun:   2 me kharido, 4 me becho = 2.
-        1 sabse sasta hai par aakhri din hai, uske baad bechne ka din hi nahi.
-```
+**TEMPLATE**
 
-**Example 4**
 ```
-Input:  prices = [1,2]
-Output: 1
-Kyun:   1 me kharido, agle din 2 me becho = 1.
+int ans = INT_MIN;
+int minSoFar = INT_MAX;                      pehla din hi ise badal de.  0 rakha to kabhi hilega hi nahi
+
+for (int i = 0; i < prices.size(); i++)
+    minSoFar = min(minSoFar, prices[i]);     min PEHLE, munafa BAAD: ulta kiya to pehle din 7 - INT_MAX
+    ans = max(ans, prices[i] - minSoFar);    aaj becho:  i = 2 pe 5 - 1 = 4,   i = 4 pe 6 - 1 = 5
+
+return ans < 0 ? 0 : ans;
 ```
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> prices :  7  1  5  3  6  4                       jawab 5   (1 me kharida, 6 me becha)
->
-> int ans = INT_MIN;
-> int minSoFar = INT_MAX;                          pehla din hi sasta ban jaaye. 0 rakha to kabhi hilega nahi
->
-> for (int i = 0; i < prices.size(); i++)
->     minSoFar = min(minSoFar, prices[i]);         min PEHLE:  i = 1 pe 1, aage 1 hi raha
->     ans = max(ans, prices[i] - minSoFar);        aaj becho:  i = 2 pe 5 - 1 = 4,  i = 4 pe 6 - 1 = 5
->
-> return ans < 0 ? 0 : ans;
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH** (har number = us din share ka daam)
->
-> ```
-> index :  0  1  2  3  4  5
-> prices:  7  1  5  3  6  4
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> index 1 pe 1 me kharida, index 4 pe 6 me becha  ->  5
-> ```
->
-> **▸ CODE KI TARAH CHAL** (har din ko bechne ka din maan)
->
-> ```
-> i = 0   aaya 7   peeche kuch nahi              -> aaj bech nahi sakte
-> i = 1   aaya 1   peeche 7:  1 - 7              -> ghaata
-> i = 2   aaya 5   peeche 7, 1:  sasta 1         -> munafa 4
-> i = 4   aaya 6   peeche 7, 1, 5, 3 phir se dekhun?   -> ?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Har din peeche ke saare din dobara na dekhne padein, to kaunsa EK number yaad rakhna kaafi hai? Wo shuru me kya rakhoge ki pehla din hi use badal de?
-> 2. Aaj ka daam pehle us number me milaoge ya munafa pehle nikaaloge? `[7, 6, 4, 3, 1]` (daam girte hi gaye) pe jawab 0 aana chahiye, seedha `ans` lautaya to?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **ek number:** `minSoFar` = ab tak ka sabse sasta. Har din ek hi sawaal: aaj becha to peeche sabse sasta kab tha.
-> - **`minSoFar = INT_MAX`:** pehla din hi use badal de (0 rakha to kabhi nahi badlega).
-> - **min PEHLE, munafa BAAD:** `minSoFar = min(minSoFar, prices[i])`, phir `ans = max(ans, prices[i] - minSoFar)`. Ulta kiya to pehle din `prices[0] - INT_MAX` (bada minus).
-> - **`return ans < 0 ? 0 : ans`:** sirf safety line. Is code me min PEHLE update hota, to `prices[i] - minSoFar` kabhi minus nahi: `[7, 6, 4, 3, 1]` pe har din 0, `ans` khud 0.
-> - Yahan: i 4 pe 6 - 1 = 5.
->
-> </details>
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int maxProfit(vector<int> &prices) {        // aaj becho = aaj ka daam MINUS ab tak ka sasta
-    int ans = INT_MIN;
-    int minSoFar = INT_MAX;                 // INT_MAX: pehla din hi sasta ban jaaye
-    for (int i = 0; i < prices.size(); i++) {
-        minSoFar = min(minSoFar, prices[i]);        // ★ min PEHLE: diff minus nahi, sell buy ke BAAD
-        ans = max(ans, prices[i] - minSoFar);
-    }
-    return ans < 0 ? 0 : ans;               // ★ sirf safety: min PEHLE update hota to diff kabhi minus nahi,
-}                                           //   [7, 6, 4, 3, 1] pe har din 0 -> ans khud 0
-// brute = saare pair (i<j), O(n^2). REDUNDANCY = har sell-din pe peeche ka sasta baar-baar
-//   scan -> us min ko VARIABLE me CACHE -> O(n) (redundancy -> cache = running min)
-```
-
-</details>
-
-**Milte-julte (mann ho to):** LC-122 Best Time to Buy and Sell Stock II · LC-2016 Maximum Difference Between Increasing Elements
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: MAX SUBARRAY ──
-
-> [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: chalta jod rakho, pehle max me lo, jod minus hua to 0 se phir shuru.**
->
-> Jod THEEK k maanga ho to ye nahi, prefix + map.
-
-### ▸ MAXIMUM SUBARRAY (LC-53)
-
-**SAWAAL**
-
-Ek array diya hai.
-Lagaatar numbers ka aisa subarray (kam se kam ek number) chuno jiska jod sabse bada ho.
-Wo jod lautao.
-
-**Example 1**
-```
-Input:  nums = [-2,1,-3,4,-1,2,1,-5,4]
-Output: 6
-Kyun:   index :  0  1  2  3  4  5  6  7  8
-        nums  : -2  1 -3  4 -1  2  1 -5  4
-        subarray [4,-1,2,1] (index 3 se 6) = 6.
-        pehle ke -2,1,-3 ka jod negative hai, unhe saath lena jod ghatata hai.
-```
-
-**Example 2**
-```
-Input:  nums = [1]
-Output: 1
-Kyun:   ek hi number, kam se kam ek lena hai, to wahi 1.
-```
-
-**Example 3**
-```
-Input:  nums = [5,4,-1,7,8]
-Output: 23
-Kyun:   poora array = 5 + 4 - 1 + 7 + 8 = 23.
-        -1 se bachne ko todo to [5,4] = 9 ya [7,8] = 15, dono 23 se chhote.
-```
-
-**Example 4**
-```
-Input:  nums = [-3,-1,-2]
-Output: -1
-Kyun:   sab negative. Jitne zyada lo utna ghatega, to sabse bada akela number -1.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> nums :  -2  1  -3  4  -1  2  1  -5  4            jawab 6   [4, -1, 2, 1]
->
-> int maxSum = INT_MIN;                            0 nahi: [-1] ka jawab -1 hai
-> int sum = 0;
->
-> for (auto &it : nums)
->     sum += it;                                   -3 pe:  1 - 3 = -2
->     maxSum = max(maxSum, sum);                   max PEHLE, reset BAAD, warna sab minus pe 0 aata
->     if (sum < 0)                                 -2 aage bojh, chhod do
->         sum = 0;                                 phir 4, 3, 5, 6   ->  maxSum 6
->
-> return maxSum;
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> index:   0  1   2  3   4  5  6   7  8
-> nums :  -2  1  -3  4  -1  2  1  -5  4
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 6.  [4, -1, 2, 1]  (index 3 se 6)
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> i 0   -2    jod -2                      sabse bada -2     jod minus. Aage saath le jaaun?
-> i 1    1    -2 saath = -1,  akela = 1   sabse bada 1
-> i 2   -3    1 + (-3) = -2               sabse bada 1      jod phir minus
-> i 3    4    -2 saath = 2,   akela = 4   -> ?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Pichhla jod minus ho to use saath le jaane se kabhi fayda hai? Code me use "chhodoge" kaise?
-> 2. Sabse bada kab likhoge, jod chhodne se PEHLE ya BAAD? i 0 pe -2 tha: sabse bada shuru me kya rakhoge?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **minus jod = bojh:** `sum += x`, phir `if (sum < 0) sum = 0` (naye sire se).
-> - **max PEHLE, reset BAAD:** `maxSum = max(maxSum, sum)` pehle, warna sab minus wale array pe 0 aata.
-> - **`maxSum = INT_MIN`:** kam se kam ek number lena hai; 0 se shuru kiya to i 0 ka -2 kabhi jawab nahi ban sakta.
-> - Yahan: i 3 se jod 4, 3, 5, 6 -> sabse bada 6.
->
-> </details>
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int maxSubArray(vector<int> &nums) {        // running sum NEGATIVE = bojh -> sum = 0
-    int maxSum = INT_MIN;                   // ★ INT_MIN: all-negative [-1] bhi pakde
-    int sum = 0;                            // 0 se: abhi tak kuch joda nahi
-    for (auto &it : nums) {
-        sum += it;
-        maxSum = max(maxSum, sum);          // ★ max PEHLE, reset BAAD: warna all-negative [-1] pe 0 aata
-        if (sum < 0)
-            sum = 0;
-    }
-    return maxSum;
-}
-```
-
-</details>
-
-**Milte-julte (mann ho to):** LC-1186 Maximum Subarray Sum with One Deletion
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: KADANE MIN + MAX  ════════</h2>
-
-> [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Maximum Product Subarray (LC-152) -> Maximum Absolute Sum of Any Subarray (LC-1749).** Dil dono ka: MAX ke saath MIN bhi chalao, ek hi loop me.
-
-### ▸ MAXIMUM PRODUCT SUBARRAY (LC-152)
-
-**SAWAAL**
-
-Ek array diya hai.
-Lagaatar numbers ka aisa subarray chuno jiska guna sabse bada ho, aur wo guna lautao.
-Minus numbers bhi ho sakte hain.
-
-**Example 1**
-```
-Input:  nums = [-2,3,-4]
-Output: 24
-Kyun:   poora array: -2 x 3 = -6 (sabse chhota), phir -6 x -4 = 24.
-        minus x minus = plus, to do minus milke bada guna bana dete hain.
-        baaki: [3] = 3, [3,-4] = -12. 24 sabse bada.
-```
-
-**Example 2**
-```
-Input:  nums = [2,3,-2,4]
-Output: 6
-Kyun:   [2,3] = 6. -2 ko saath lo to guna minus ho jaata hai (dusra minus hai hi nahi).
-        [4] akela = 4. Isliye 6.
-```
-
-**Example 3**
-```
-Input:  nums = [-2,0,-1]
-Output: 0
-Kyun:   [-2] = -2, [-1] = -1, 0 wala koi bhi subarray = 0.
-        -2 aur -1 ke beech 0 hai, dono ko saath lo to guna 0. Sabse bada 0.
-```
-
-**Example 4**
-```
-Input:  nums = [-1,-2,-3]
-Output: 6
-Kyun:   [-2,-3] = 6.  [-1,-2] = 2.  teeno = -6 (teen minus = minus). Sabse bada 6.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar MAX SUBARRAY ka bhai.
-- Max subarray me jod minus hua to use bojh maan ke chhod diya tha. Guna me minus wale ko chhod doge to aage kya kho sakte ho?
-- copy pe [-2,3,-4] chala: -4 aane se pehle sabse chhota guna kya tha, aur -4 se guna karke wo kya bana?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> nums :  -2  3  -4                                jawab 24   (poora array)
->
-> int mini = 1;                                    guna me 1 se kuch nahi badalta
-> int maxi = 1;                                    aur loop 0 se, taaki pehla number akela bhi gina jaaye: [4, -3] = 4
-> int ans = INT_MIN;                               0 nahi: [-2] ka jawab -2 hai
->
-> for (int i = 0; i < nums.size(); i++)            i = 1 tak:  mini -6,  maxi 3
->     int temp = max({nums[i], mini * nums[i], maxi * nums[i]});     i = 2:  -4,  24,  -12   ->  24
->     mini = min({nums[i], mini * nums[i], maxi * nums[i]});         purane maxi se, isliye temp   ->  -12
->     maxi = temp;                                                   24
->     ans = max(ans, maxi);                                          24
->
-> return ans;
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> index:   0  1   2
-> nums :  -2  3  -4
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> poora array:  -2 x 3 x -4  =  24
-> ```
->
-> **▸ CODE KI TARAH CHAL** (upar MAX SUBARRAY jaisa: yahan khatam hone wala sabse bada guna)
->
-> ```
-> i = 0   aaya -2   akela -2                     sabse bada -2
-> i = 1   aaya 3    akela 3,  -2 x 3 = -6        sabse bada 3     (-6 chhod diya)
-> i = 2   aaya -4   3 x -4 = -12,  akela -4      sabse bada -4 ?  par -2 x 3 x -4 = 24 !
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. 24 kis se bana? i = 1 pe jo -6 chhoda tha, minus x minus ne kya kar diya? To har index pe kya-kya saath rakhoge, aur teen umeedwar kaun?
-> 2. Naya sabse bada pehle likh diya, to sabse chhota kis se banega, purane ya naye se? `[-3, -3, -3]` pe chala, sahi 9.
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **sabse chhota bhi saath:** minus x minus = bada, aaj ka sabse chhota kal sabse bada ban sakta. Teen umeedwar: `nums[i]`, `mini * nums[i]`, `maxi * nums[i]`.
-> - **`temp` me FREEZE:** naya max `temp` me, `mini` PURANE `maxi` se banao, phir `maxi = temp`.
-> - **shuruaat:** `mini = maxi = 1`, `ans = INT_MIN`, loop 0 se. Loop 1 se ho to `ans` bhi `nums[0]` se, warna `[4, -3]` pe 0 (sahi 4).
->
-> </details>
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int maxProduct(vector<int> &nums) {         // neg*neg = BADA -> MIN bhi track (chhota kal sabse bada)
-    int mini = 1;                           // SHURUAAT: mini = maxi = 1, ans = INT_MIN, loop 0 se
-    int maxi = 1;                           //   (loop 1 se ho to ans bhi nums[0] se; warna [4,-3] pe 0)
-    int ans = INT_MIN;                      // INT_MIN: 0 se [-2] pe 0 aata, sahi -2
-    for (int i = 0; i < nums.size(); i++) {
-        // ★ nums[i] AKELA bhi candidate = yahin se naye sire se shuru: [2,-5,-2,-4,3] me iske bina 20, sahi 24
-        int temp = max({nums[i], mini * nums[i], maxi * nums[i]});   // ★ 3 candidate, temp me:
-        mini = min({nums[i], mini * nums[i], maxi * nums[i]});       // FREEZE: min purane max se
-        maxi = temp;                        // ★ max min ke BAAD
-        ans = max(ans, maxi);               // (tera comment) ans alag kyun: aage 0 / minus aaya to maxi gir jaata, ab tak ka best yaad rahe
-    }
-    return ans;
-}
-```
-
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal MAXIMUM ABSOLUTE SUM (LC-1749) me. Yahi code copy kar, bas:
-> ```
-> *                         ki jagah     +
-> mini, maxi, ans shuru     ki jagah     teeno 0
-> ans me maxi               ki jagah     max(abs(mini), abs(maxi))
-> ```
-
-**Milte-julte (mann ho to):** LC-1567 Maximum Length of Subarray With Positive Product
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ MAXIMUM ABSOLUTE SUM OF ANY SUBARRAY (LC-1749)
-
-**SAWAAL**
-
-Ek array diya hai.
-Kisi bhi lagaatar subarray ka jod lo aur uska absolute value (minus hata ke) dekho.
-Sabse bada absolute jod lautao.
-
-**Example 1**
-```
-Input:  nums = [2,-5,1,-4,3,-2]
-Output: 8
-Kyun:   [-5,1,-4] = -8, minus hatao to 8.
-        sabse bada plus jod sirf 3 ([3]), to bada minus wala jeeta: 8.
-```
-
-**Example 2**
-```
-Input:  nums = [1,-3,2,3,-4]
-Output: 5
-Kyun:   [2,3] = 5, absolute 5.
-        sabse bada minus jod -4 ([-4]), absolute 4. 5 bada, isliye 5.
-```
-
-**Example 3**
-```
-Input:  nums = [3,-1,-1]
-Output: 3
-Kyun:   [3] = 3. Minus wala [-1,-1] = -2, absolute sirf 2. Isliye 3.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar MAX PRODUCT ka bhai.
-- Max product me har kadam pe bada aur chhota dono rakhe the. Yahan guna ki jagah jod, aur jawab |jod|: bada aur chhota dono ab bhi chahiye?
-- copy pe [2,-5,1,-4] chala: sabse bada jod kitna, sabse chhota jod kitna? |jod| kis se bada aaya?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala MAXIMUM PRODUCT copy kar, `*` ki jagah `+`, aur bas ye badla
->
-> ```diff
-> nums :  2  -5  1  -4  3  -2                      jawab 8   [-5, 1, -4] = -8
->
-> if (n == 1)
->     return abs(nums[0]);
->
-> int mini = 0,  maxi = 0,  ans = 0;               jod me 0 se kuch nahi badalta, loop 0 se
->
->     ans = max(ans, max(abs(mini), abs(maxi)));   i = 3:  mini -8,  maxi -3   ->  8,  jawab mini se bhi aata
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> index:  0   1  2   3  4   5
-> nums :  2  -5  1  -4  3  -2
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> [-5, 1, -4]  (index 1-3)  =  -8   ->  minus hata ke 8
-> ```
->
-> **▸ CODE KI TARAH CHAL** (yahan khatam hone wale subarray ke jod)
->
-> ```
-> i = 0   aaya 2    [2] = 2
-> i = 1   aaya -5   [-5] = -5,   [2, -5] = -3
-> i = 2   aaya 1    [1] = 1,     [-5, 1] = -4
-> i = 3   aaya -4   [-5, 1, -4] = -8    -> sabse bada plus kitna tha, sabse chhota kitna?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. |jod| kis se bada aaya, sabse bade jod se ya sabse chhote se? To har index pe kya-kya saath rakhoge, aur `ans` kin dono se banega?
-> 2. Shuru me kya rakhoge, loop kahan se (`[9, -6]` pe sahi 9)? `[-7]` (ek hi number) pe kya lautaoge?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **upar MAX PRODUCT jaisa hi:** har index pe do cheez saath, yahan khatam hone wala sabse bada jod aur sabse chhota jod (guna ki jagah jod), `temp` me freeze.
-> - **`ans = max(ans, max(abs(mini), abs(maxi)))`:** jawab sabse chhote jod se bhi aa sakta. Yahan -8 -> 8.
-> - **shuruaat:** `mini = maxi = ans = 0`, loop 0 se (+ me 0 kuch nahi jodta). `n == 1` pe `abs(nums[0])`.
->
-> </details>
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int maxAbsoluteSum(vector<int> &nums) {     // = MAX PRODUCT skeleton, 2 tweak: * -> +, ans me ABS
-    int n = nums.size();
-    if (n == 1)
-        return abs(nums[0]);                // n==1 pe abs ([-7] -> 7)
-    int mini = 0;                           // SHURUAAT: 0, 0, 0, loop 0 se: + me 0 kuch nahi jodta, abs
-    int maxi = 0;                           //   kabhi minus nahi (loop 1 se tha to [9,-6] pe 6, sahi 9)
-    int ans = 0;
-    for (int i = 0; i < n; i++) {
-        int temp = max({nums[i], mini + nums[i], maxi + nums[i]});
-        mini = min({nums[i], mini + nums[i], maxi + nums[i]});       // temp FREEZE, product jaisa
-        maxi = temp;
-        ans = max(ans, max(abs(mini), abs(maxi)));   // ★ answer minSum se bhi aa sakta -> abs dono
-    }
-    return ans;                             // [2,-5,1,-4,3,-2] -> [-5,1,-4] = -8 -> 8
-}
-```
-
-</details>
+[CODE](../10_KADANE/01_buy_sell_stock.cpp)
 
 ---
 
+## 2. MAXIMUM SUBARRAY (LC-53)
 
+Lagaatar numbers ka tukda (kam se kam ek number) jiska jod sabse bada ho. Wo jod lautao.
 
+```
+Input:  nums = [-2,1,-3,4,-1,2,1,-5,4]
+Output: 6        ([4,-1,2,1])
+```
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: KADANE MIN + MAX  ────────────</b></p>
+**Pehchaan:** "sabse bada jod". Peeche ka jod minus ho gaya to wo aage sirf bojh hai: use chhodo, yahin se naya shuru.
 
-<br>
-<br>
-<br>
-<br>
+**TEMPLATE**
 
-#### ── AKELA SAWAAL: CIRCULAR ──
+```
+int maxSum = INT_MIN;                        0 nahi: kam se kam ek number lena hai, [-1] ka jawab -1
+int sum = 0;
 
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: ghoom ke jaane wala subarray = poora total - beech ka sabse bura (minSum).** Do Kadane alag-alag: ek max, ek min.
+for (auto &it : nums)
+    sum += it;
+    maxSum = max(maxSum, sum);               max PEHLE, 0 karna BAAD: ulta kiya to [-3,-1,-2] pe 0, sahi -1
+    if (sum < 0)
+        sum = 0;                             minus jod aage bojh hai, chhod do
 
-### ▸ MAXIMUM SUM CIRCULAR SUBARRAY (LC-918)
+return maxSum;
+```
 
-**SAWAAL**
+```
+nums :  -2    1   -3    4   -1    2    1   -5    4
+sum  :  -2    1   -2    4    3    5    6    1    5         maxSum 6
+         0         0                                       minus hua, agla 0 se shuru
+```
 
-Ek gol (circular) array diya hai, matlab end ke baad shuru wala number aata hai.
-Lagaatar numbers ka sabse bada jod lautao.
-Gol ghoom ke bhi le sakte ho, khaali nahi chalega.
+[CODE](../10_KADANE/03_max_subarray.cpp)
 
-**Example 1**
+---
+
+## 3. MAXIMUM PRODUCT SUBARRAY (LC-152)
+
+Lagaatar numbers ka tukda jiska guna sabse bada ho. Minus number bhi hain.
+
+```
+Input:  nums = [-2,3,-4]
+Output: 24        (poora array)
+```
+
+**Pehchaan:** "sabse bada guna". Max Subarray ki tarah minus wale ko chhod nahi sakte: minus x minus = plus,
+aaj ka sabse CHHOTA guna kal sabse BADA ban sakta hai. Isliye dono saath chalao.
+
+**TEMPLATE** (yahi aage Max Absolute Sum me copy hoga)
+
+```diff
+  int mini = 1;                                guna me 1 se kuch nahi badalta
+  int maxi = 1;
+  int ans = INT_MIN;                           0 nahi: [-2] ka jawab -2
+
+  for (int i = 0; i < nums.size(); i++)
+-     int temp = max({nums[i], mini * nums[i], maxi * nums[i]});
+      mini = min({nums[i], mini * nums[i], maxi * nums[i]});
+      maxi = temp;
+      ans = max(ans, maxi);                    ans alag: aage 0 ya minus aaya to maxi gir jaata hai
+
+  return ans;
+```
+
+Teen umeedwar: `nums[i]` akela (yahin se naya shuru), purana sabse chhota x ye, purana sabse bada x ye.
+
+**Ye laal kyun:** naya max `temp` me kyun, seedha `maxi` me kyun nahi? Neeche wali `mini` ki line ko PURANA maxi chahiye. Seedha likh diya to mini naye maxi se ban jaata.
+
+```
+nums = -3 -3 -3                 i = 1 pe aate waqt:  mini -3,  maxi -3
+
+temp ke saath      temp = 9,    mini = min(-3,  9,  -3 x -3 = 9)   = -3        sahi
+seedha maxi me     maxi = 9,    mini = min(-3,  9,   9 x -3 = -27) = -27       index 1 tak -27 banta hi nahi
+                   i = 2 pe  -27 x -3 = 81 ban gaya.   81 aata, sahi 9
+```
+
+```
+nums = -2  3  -4
+
+i = 0    mini -2     maxi -2
+i = 1    mini -6     maxi 3           -6 ko phenka nahi, mini me rakha
+i = 2    mini -12    maxi 24          wahi -6 x -4 = 24
+```
+
+[CODE](../10_KADANE/02_max_product_subarray.cpp)
+
+---
+
+## 4. MAXIMUM ABSOLUTE SUM OF ANY SUBARRAY (LC-1749)
+
+Kisi bhi lagaatar tukde ka jod lo, uska minus hata do. Sabse bada aisa number.
+
+```
+Input:  nums = [2,-5,1,-4,3,-2]
+Output: 8        ([-5,1,-4] = -8)
+```
+
+**Pehchaan:** \|jod\| sabse bade jod se bhi aa sakta hai, sabse chhote (bahut minus) jod se bhi. Dono chahiye = Max Product wala dhaancha.
+
+**Upar MAX PRODUCT copy kar, `*` ki jagah `+`, bas:**
+
+```
+if (n == 1) return abs(nums[0]);
+int mini = 0, maxi = 0, ans = 0;             1 nahi, 0: jod me 0 se kuch nahi badalta.  Product wala 1 raha
+                                             to wo khud jud jaata: [3,-1,-1] pe 4 aata, sahi 3
+ans = max(ans, max(abs(mini), abs(maxi)));   maxi akela nahi: jawab mini se bhi aata hai
+```
+
+```
+nums = 2 -5 1 -4
+
+i = 0    mini 2      maxi 2
+i = 1    mini -5     maxi -3
+i = 2    mini -4     maxi 1
+i = 3    mini -8     maxi -3          abs(-8) = 8,  jawab mini se aaya
+```
+
+[CODE](../10_KADANE/04_max_abs_sum.cpp)
+
+---
+
+## 5. MAXIMUM SUM CIRCULAR SUBARRAY (LC-918)
+
+Gol array: aakhri ke baad phir pehla number aata hai. Lagaatar numbers ka sabse bada jod. Khaali nahi chalega.
+
 ```
 Input:  nums = [5,-3,5]
-Output: 10
-Kyun:   index :  0  1  2
-        nums  :  5 -3  5
-        aakhri 5 (index 2) se ghoom ke pehla 5 (index 0): [5,5] = 10.
-        seedha chalo to sabse bada sirf 7 (poora array). Ghoom ke -3 chhoot gaya.
+Output: 10        (aakhri 5, phir ghoom ke pehla 5)
 ```
 
-**Example 2**
-```
-Input:  nums = [1,-2,3,-2]
-Output: 3
-Kyun:   [3] akela = 3.
-        ghoom ke kuch bhi lo, saath me -2 aata hai: [3,-2,1] = 2, [-2,1] = -1. Isliye 3.
-```
+**Pehchaan:** jawab do tarah ka ho sakta hai. Bina ghoome = seedha Max Subarray.
+Ghoom ke = dono kinare liye, beech ka ek tukda CHHODA. Sabse zyada tab bachega jab beech ka SABSE CHHOTA tukda chhodo: `total - minSum`.
 
-**Example 3**
-```
-Input:  nums = [-3,-2,-3]
-Output: -2
-Kyun:   sab negative, khaali nahi le sakte. Sabse bada akela number -2.
-```
+**TEMPLATE**
 
-**Example 4**
-```
-Input:  nums = [3,-1,2,-1]
-Output: 4
-Kyun:   seedha: [3,-1,2] = 4.  ghoom ke: [2,-1,3] = 4. Dono 4.
-        poora array sirf 3. Isliye 4.
-```
+```diff
+  maxKadaneK:                                  sum = maxSum = nums[0],  loop i = 1 se
+      sum = max(sum + nums[i], nums[i]);       pichhle me judo ya akela naya shuru, jo bada.  Max Subarray
+      maxSum = max(maxSum, sum);               wali hi baat, doosre roop me.       5   2   7       maxSum 7
 
-**JOD ↑**
+  minKadaneK:                                  wahi, max ki jagah min.  Prefix jod se nahi nikalta
+      sum = min(sum + nums[i], nums[i]);
+      minSum = min(minSum, sum);                                                   5  -3   2       minSum -3
 
-<details open><summary>Jod dekh</summary>
-
-upar MAX SUBARRAY (Kadane) se milta-julta.
-- Seedha Kadane [5, -3, 5] pe chala: kya aaya? Gol hone se kaunsa naya tukda ban sakta jo seedhe me nahi tha?
-- Wo gol tukda = poore array me se kya hata ke bana?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> nums :  5  -3  5     (gol)                       jawab 10   [5 | 5]
->
-> maxKadaneK                                       sum = maxSum = nums[0],  loop i = 1 se
->     sum = max(sum + nums[i], nums[i]);           5,  2,  7
->     maxSum = max(maxSum, sum);                   maxSum 7
->
-> minKadaneK                                       sum = minSum = nums[0],  loop i = 1 se.  Prefix jod se nahi
->     sum = min(sum + nums[i], nums[i]);           5,  -3,  2
->     minSum = min(minSum, sum);                   minSum -3
->
-> totalSum = saare number ka jod                   7
-> int circularSum = totalSum - minSum;             7 - (-3) = 10,  beech ka sabse bura hata diya (CARDS LC-1423 jaisa)
-> if (maxSum > 0)
->     return max(circularSum, maxSum);             max(10, 7) = 10
-> return maxSum;                                   sab minus: poora - sabse chhota = 0 = khaali, galat
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH** (GOL: aakhri ke baad phir index 0 aata hai)
->
-> ```
-> index:  0   1  2
-> nums :  5  -3  5
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> index 2 ka 5, phir ghoom ke index 0 ka 5  ->  10
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> bina ghoome (upar MAX SUBARRAY wala: i pe khatam hone wala sabse bada jod)
-> i = 0   jod 5                                      sabse bada 5
-> i = 1   5 + (-3) = 2   ya akela -3 ?   -> jod 2    sabse bada 5
-> i = 2   2 + 5 = 7      ya akela 5 ?    -> jod 7    sabse bada 7
->
-> ghoom ke
-> [5 | 5] = 10                      beech ka kaunsa subarray chhoot gaya?
-> poore jod (7) me se wo ghatao     -> kya bacha?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Ghoom ke sabse bada chahiye, to kaisa subarray chhodna sabse achha hai? Wo kaise nikaaloge, prefix jod se ya isi tareeke ka ulta? (Prefix jod 5, 2, 7 me -3 akela milta hai?)
-> 2. `[-3, -2, -3]` pe poora - sabse chhota = 0: wo kis subarray ka jod hai, usme kitne number bache? Sahi -2.
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **do raaste:** bina ghoome sabse bada (Kadane), aur poora jod - sabse CHHOTA subarray.
-> - **sabse chhota = Kadane ka MIN version** (`sum = min(sum + nums[i], nums[i])`), prefix jod se nahi.
-> - **`if (maxSum > 0)` tabhi `max(circularSum, maxSum)`:** sab minus pe poora - sabse chhota = 0 = KHAALI subarray, galat; tab sirf `maxSum`.
-> - Yahan: 7 - (-3) = 10.
->
-> </details>
->
-> </details>
-
-> [!CAUTION]
-> <details><summary><b>Gol array ki tasveer</b> (khol)</summary>
->
-> ```
-> 5  -3   5  | 5  -3   5     (gol: aakhri 5 ke baad phir pehla 5)
->        [5  | 5]            -> 5 + 5 = 10, lagaatar hai, beech ka -3 chhoot gaya
-> bina ghoome sabse bada 5 + (-3) + 5 = 7 hi tha, isliye ghoom ke 10
-> ```
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int maxKadaneK(vector<int> &nums) {
-    int sum = nums[0];                      // init sum = maxSum = nums[0], loop 1 se (ya 0 + INT_MIN)
-    int maxSum = nums[0];
-    for (int i = 1; i < nums.size(); i++) {
-        sum = max(sum + nums[i], nums[i]);
-        maxSum = max(maxSum, sum);
-    }
-    return maxSum;
-}
-
-int minKadaneK(vector<int> &nums) {         // Kadane ka MIN version (prefix-sum se NAHI)
-    int sum = nums[0];                      // init nums[0], loop 1 se (ya 0 + INT_MAX)
-    int minSum = nums[0];
-    for (int i = 1; i < nums.size(); i++) {
-        sum = min(sum + nums[i], nums[i]);
-        minSum = min(minSum, sum);
-    }
-    return minSum;
-}
-
-int maxSubarraySumCircular(vector<int> &nums) {
-    int totalSum = 0;
-    for (int i = 0; i < nums.size(); i++)
-        totalSum += nums[i];
-    int maxSum = maxKadaneK(nums);
-    int minSum = minKadaneK(nums);
-    int circularSum = totalSum - minSum;    // ★ wrap = poora - sabse bura (min) beech ka chunk
-    if (maxSum > 0)
-        return max(circularSum, maxSum);    // normal: dono me bada. [5,-3,5]: 7, 7-(-3)=10 -> 10
-    return maxSum;                          // ★ sab non-positive: total-min = 0 = EMPTY, galat
-}
-// house robber II jaisa "circular twist", par mechanism alag (HR-II = pehla / aakhri chhodo)
+  maxSubarraySumCircular:
+      totalSum = saare numbers ka jod          7
+      int circularSum = totalSum - minSum;     7 - (-3) = 10
+-     if (maxSum > 0)
+          return max(circularSum, maxSum);     max(10, 7) = 10
+      return maxSum;
 ```
 
-</details>
+**Ye laal kyun:** sab number minus hon to sabse chhota tukda POORA array hi hai. Use chhoda to kuch bacha hi nahi: `total - minSum` = 0 = khaali tukda, jo mana hai.
 
-**Milte-julte (mann ho to):** LC-1191 K-Concatenation Maximum Sum
+```
+nums = -3 -2 -3
 
+maxSum = -2        minSum = -8 (poora array)        totalSum = -8
+circularSum = -8 - (-8) = 0                         0 kisi tukde ka jod nahi, kuch liya hi nahi
 
+if na hota to max(0, -2) = 0 aata.   Sahi -2.
+```
 
-<br>
-<br>
-<br>
-<br>
+[CODE](../10_KADANE/08_max_circular_subarray.cpp)
 
-#### ── AKELA SAWAAL: 2 NON-OVERLAPPING ──
+---
 
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: har i pe deewar. Left ka best + right ka best = bestLeft[i] + bestRight[i + 1].**
+## 6. 2 MAX-SUM NON-OVERLAPPING SUBARRAYS
 
-### ▸ 2 MAX-SUM NON-OVERLAPPING SUBARRAYS (Google)
+Do lagaatar tukde chuno, dono khaali nahi, koi number dono me nahi (bagal-bagal chalega). Dono ke jod ka total sabse bada.
 
-**SAWAAL**
-
-Ek array diya hai.
-Do subarray chuno jo lagaatar hon, khaali na hon, aur koi bhi number dono me na ho (non-overlapping; bagal-bagal chalega).
-Dono ke jod ko milake sabse bada total lautao.
-
-**Example 1**
 ```
 Input:  nums = [1,2,-7,8,6,-4]
-Output: 17
-Kyun:   pehla [1,2] = 3, doosra [8,6] = 14. Beech ka -7 chhoda.
-        3 + 14 = 17.
-        agar [8] aur [6] alag-alag lo to 8 + 6 = 14, chhota.
+Output: 17        ([1,2] = 3  aur  [8,6] = 14)
 ```
 
-**Example 2**
-```
-Input:  nums = [5,-1,5]
-Output: 10
-Kyun:   [5] aur [5], beech ka -1 chhod diya: 5 + 5 = 10.
-        do alag subarray hain, to -1 ko kisi me lena hi nahi padta.
-```
+**Pehchaan:** do tukde jo ek doosre ko na chhuein = beech me kahin ek DEEWAR. Deewar ke left ka sabse bada tukda + right ka sabse bada tukda.
+Har deewar pe dono taraf dobara nahi dhoondhna: left ka best aur right ka best pehle se array me bhar lo.
 
-**Example 3**
-```
-Input:  nums = [1,1,1]
-Output: 3
-Kyun:   [1] aur [1,1]: 1 + 2 = 3.
-        dono saath-saath (paas-paas) hain par koi number dono me nahi, to overlap nahi.
-```
+**TEMPLATE** (paanch function, har ek me array `ans`)
 
-**Example 4**
-```
-Input:  nums = [-3,-1,-2]
-Output: -3
-Kyun:   sab negative, par do subarray lene hi hain (khaali nahi).
-        sabse kam nuksaan: [-1] aur [-2] = -3.  ([-3] aur [-1] = -4, bura.)
-```
+```diff
+  STEP 1  maxEndingAtForLeft                   i pe hi KHATAM hone wala best (Kadane, har index ka array me)
+      ans[0] = nums[0];                        phir i = 1 se
+      ans[i] = max(ans[i - 1] + nums[i], nums[i]);              1   3  -4   8  14  10
 
-**JOD ↑**
+  STEP 2  bestLeftPrefix                       0..i me KAHIN bhi best = STEP 1 ka chalta max.   temp = STEP 1
+      ans[0] = temp[0];                        phir i = 1 se
+      ans[i] = max(ans[i - 1], temp[i]);                        1   3   3   8  14  14
 
-<details open><summary>Jod dekh</summary>
+  STEP 3  maxEndingAtForRight                  STEP 1 ka ulta: i se SHURU hone wala best
+      ans[n - 1] = nums[n - 1];                phir i = n - 2 se 0 tak
+      ans[i] = max(ans[i + 1] + nums[i], nums[i]);             10   9   7  14   6  -4
 
-upar MAX SUBARRAY ka bhai.
-- Max subarray me ek hi tukda chahiye tha. Yahan do tukde jo ek-doosre ko na chhuein: beech me deewar kahan-kahan khadi ho sakti hai?
-- copy pe [1,2,-7,8,6,-4] me deewar idx 1 ke baad khadi kar: left ka sabse bada tukda kitna, right ka kitna? har deewar pe ye dobara poora dhoondhoge?
+  STEP 4  bestRightPrefix                      STEP 2 ka ulta: i..n-1 me KAHIN bhi best.   temp = STEP 3
+      ans[n - 1] = temp[n - 1];                phir i = n - 2 se 0 tak
+      ans[i] = max(ans[i + 1], temp[i]);                       14  14  14  14   6  -4
 
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** (paanch function, har ek me array `ans`)
->
-> ```diff
-> nums :  1  2  -7  8  6  -4                       jawab 17   [1, 2] + [8, 6]
->
-> STEP 1  maxEndingAtForLeft                       i pe hi KHATAM hone wala best
->     ans[0] = nums[0];                            phir i = 1 se
->     ans[i] = max(ans[i - 1] + nums[i], nums[i]);          1   3  -4   8  14  10
->
-> STEP 2  bestLeftPrefix                           0..i me KAHIN bhi best,  temp = STEP 1
->     ans[0] = temp[0];                            phir i = 1 se
->     ans[i] = max(ans[i - 1], temp[i]);                    1   3   3   8  14  14
->
-> STEP 3  maxEndingAtForRight                      STEP 1 ka ulta, i se SHURU hone wala best
->     ans[n - 1] = nums[n - 1];                    phir i = n - 2 se 0
->     ans[i] = max(ans[i + 1] + nums[i], nums[i]);         10   9   7  14   6  -4
->
-> STEP 4  bestRightPrefix                          STEP 2 ka ulta, i..n-1 me KAHIN bhi best,  temp = STEP 3
->     ans[n - 1] = temp[n - 1];                    phir i = n - 2 se 0
->     ans[i] = max(ans[i + 1], temp[i]);                   14  14  14  14   6  -4
->
-> STEP 5  maxTwoNonOverlap                         deewar i ke baad
->     int ans = INT_MIN;                           sab minus ho to jawab bhi minus
->     for (int i = 0; i < n - 1; i++)              i + 1 array ke bahar na jaaye
->         ans = max(ans, bestForleft[i] + bestForRight[i + 1]);      i = 1:  3 + 14 = 17.  [i] liya to i do baar gina
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> **▸ COPY PE LIKH**
->
-> ```
-> index:  0  1    2  3  4
-> nums :  2  1  -99  3  3
-> ```
->
-> **▸ AANKH SE DEKH**
->
-> ```
-> 9.  [2, 1] = 3  aur  [3, 3] = 6,  beech ka -99 chhoda
-> ```
->
-> **▸ CODE KI TARAH CHAL**
->
-> ```
-> deewar index 0 ke baad    left (2) me sabse bada 2       right (1 -99 3 3) me sabse bada 6  total 8
-> deewar index 1 ke baad    left (2 1) me sabse bada 3     right (-99 3 3) me sabse bada 6    total 9
-> har deewar pe dono taraf saare subarray dobara ginu?
-> ```
->
-> **▸ PATTERN AAYA?** Haan -> seedha code likh. Nahi -> ye do sawaal copy pe likh:
-> 1. Dobara na ginna pade, to har index ke liye pehle se kya bhar ke rakhoge: left se "0..i me KAHIN bhi sabse bada", aur right se? Ye ek kadam me banega, ya pehle "yahin KHATAM hone wala" chahiye?
-> 2. Deewar index 1 ke baad right ka hissa kis index se shuru hota hai? Right wala array us index ka padhoge ya ek aage ka? Deewar aakhri index 4 ke baad bhi khadi ho sakti?
->
-> <details><summary>Copy pe likh liya? Ab milao</summary>
->
-> - **left:** pehle Kadane "i pe KHATAM" (`ans[i] = max(ans[i - 1] + nums[i], nums[i])`), phir uska chalta max = bestLeft `[2, 3, 3, 3, 6]`.
-> - **right:** wahi ulta, peeche se = bestRight `[6, 6, 6, 6, 3]`.
-> - **deewar:** `ans = max(ans, bestLeft[i] + bestRight[i + 1])`, i = 0 se n - 2. `i + 1` taaki koi index dono me na aaye. Yahan i 1 pe 3 + 6 = 9.
-> - **`ans = INT_MIN`:** sab minus wale array pe 0 galat.
->
-> </details>
->
-> </details>
-
-<details><summary>Paancho STEP ka poora hisaab (khol)</summary>
-
-```
-nums = [ 1 , 2 , -7 , 8 , 6 , -4 ]      jawab = 17
-index    0   1    2   3   4    5
-
-==============================================================
-STEP 1: maxEndingAtForLeft            (aage chalo  0 -> n-1)
-==============================================================
-KYUN: har i pe "jo subarray i pe hi KHATAM ho" uska best sum.
-      (kadane, bas har index ka jawab array me rakh lo)
-
-base : ans[0] = nums[0]          loop : i = 1 .. n-1
-rule : ans[i] = max( nums[i] , ans[i-1] + nums[i] )
-                     akela naya    pichhle me judo
-
-  i=0   ans[0] = nums[0] = 1
-  i=1   ans[0]=1  --+-->  1 + 2  = 3   vs akela 2    -> 3  (juda)
-  i=2   ans[1]=3  --+-->  3 + -7 = -4  vs akela -7   -> -4 (juda)
-  i=3   ans[2]=-4 --+-->  -4 + 8 = 4   vs akela 8    -> 8  (naya shuru)
-  i=4   ans[3]=8  --+-->  8 + 6  = 14  vs akela 6    -> 14 (juda)
-  i=5   ans[4]=14 --+-->  14 + -4 = 10 vs akela -4   -> 10 (juda)
-
-  ans = [ 1 , 3 , -4 , 8 , 14 , 10 ]
-          |___ ye RETURN hua  -->  STEP 2 me 'temp'
-
-==============================================================
-STEP 2: bestLeftPrefix                (aage chalo  0 -> n-1)
-==============================================================
-KYUN: STEP 1 sirf "i pe KHATAM" deta. Hume chahiye "0..i ke
-      andar KAHIN bhi" ka best = STEP 1 ka running max.
-
-temp : STEP 1 ka array  [ 1 , 3 , -4 , 8 , 14 , 10 ]
-base : ans[0] = temp[0]          loop : i = 1 .. n-1
-rule : ans[i] = max( ans[i-1] , temp[i] )
-                     pichhla best   aaj ka
-
-  i=0   ans[0] = temp[0] = 1
-  i=1   ans[0]=1  vs temp[1]=3    -> 3
-  i=2   ans[1]=3  vs temp[2]=-4   -> 3   (pichhla hi bada, wahi chala)
-  i=3   ans[2]=3  vs temp[3]=8    -> 8
-  i=4   ans[3]=8  vs temp[4]=14   -> 14
-  i=5   ans[4]=14 vs temp[5]=10   -> 14
-
-  bestLeft = [ 1 , 3 , 3 , 8 , 14 , 14 ]
-
-==============================================================
-STEP 3: maxEndingAtForRight           (peeche chalo  n-1 -> 0)
-==============================================================
-KYUN: STEP 1 ka ULTA. har i pe "jo subarray i se SHURU ho"
-      uska best sum. Right wala hissa isi se banega.
-
-base : ans[n-1] = nums[n-1]      loop : i = n-2 .. 0
-rule : ans[i] = max( nums[i] , ans[i+1] + nums[i] )
-                     akela naya    AGLE me judo
-
-  i=5   ans[5] = nums[5] = -4
-  i=4   ans[5]=-4 --+-->  -4 + 6 = 2   vs akela 6    -> 6  (naya)
-  i=3   ans[4]=6  --+-->  6 + 8  = 14  vs akela 8    -> 14 (juda)
-  i=2   ans[3]=14 --+-->  14 + -7 = 7  vs akela -7   -> 7  (juda)
-  i=1   ans[2]=7  --+-->  7 + 2  = 9   vs akela 2    -> 9  (juda)
-  i=0   ans[1]=9  --+-->  9 + 1  = 10  vs akela 1    -> 10 (juda)
-
-  ans = [ 10 , 9 , 7 , 14 , 6 , -4 ]
-          |___ ye RETURN hua  -->  STEP 4 me 'temp'
-
-==============================================================
-STEP 4: bestRightPrefix               (peeche chalo  n-1 -> 0)
-==============================================================
-KYUN: STEP 3 sirf "i se SHURU" deta. Hume chahiye "i..n-1 ke
-      andar KAHIN bhi" ka best = STEP 3 ka running max, peeche se.
-
-temp : STEP 3 ka array  [ 10 , 9 , 7 , 14 , 6 , -4 ]
-base : ans[n-1] = temp[n-1]      loop : i = n-2 .. 0
-rule : ans[i] = max( ans[i+1] , temp[i] )
-                     agla best      aaj ka
-
-  i=5   ans[5] = temp[5] = -4
-  i=4   ans[5]=-4 vs temp[4]=6    -> 6
-  i=3   ans[4]=6  vs temp[3]=14   -> 14
-  i=2   ans[3]=14 vs temp[2]=7    -> 14
-  i=1   ans[2]=14 vs temp[1]=9    -> 14
-  i=0   ans[1]=14 vs temp[0]=10   -> 14
-
-  bestRight = [ 14 , 14 , 14 , 14 , 6 , -4 ]
-
-==============================================================
-STEP 5: maxTwoNonOverlap   (DEEWAR / WALL)
-==============================================================
-KYUN: har i pe deewar: left = 0..i ka best, right = i+1..n-1
-      ka best. i+1 isliye ki koi index dono me na aaye.
-
-ans = INT_MIN      loop : i = 0 .. n-2    (i < n - 1)
-rule : ans = max( ans , bestLeft[i] + bestRight[i+1] )
-
-  ★ loop n-2 tak: andar bestRight[i+1] padhna hai,
-    i = n-1 gaya to i+1 = n = array ke bahar.
-
-            bestLeft:  1    3    3    8   14   14
-                       |    |    |    |    |
-                       |    \    \    \    \
-                       |     \    \    \    \
-           bestRight: 14   14   14   14    6   -4
-                       (i ke saath i+1 wala, tirchha)
-
-  i=0   bestLeft[0]=1  + bestRight[1]=14  = 15
-  i=1   bestLeft[1]=3  + bestRight[2]=14  = 17   <-- MAX
-  i=2   bestLeft[2]=3  + bestRight[3]=14  = 17
-  i=3   bestLeft[3]=8  + bestRight[4]=6   = 14
-  i=4   bestLeft[4]=14 + bestRight[5]=-4  = 10
-
-  jawab = 17   ([1,2] = 3  +  [8,6] = 14)
+  STEP 5  maxTwoNonOverlap                     deewar i ke theek baad
+      int ans = INT_MIN;                       0 nahi: sab minus hon to jawab bhi minus
+      for (int i = 0; i < n - 1; i++)          n - 1 se pehle ruko: neeche i + 1 array ke bahar na jaaye
+-         ans = max(ans, bestForleft[i] + bestForRight[i + 1]);
 ```
 
-</details>
+**Ye laal kyun:** `i + 1`, `i` nahi. Left wala 0..i ka best hai, right wala bhi i se shuru hua to index i dono tukdon me aa sakta hai.
 
-> [!CAUTION]
-> <details><summary><b>BOARD PE DRY RUN: nums = [1, 2, -7, 8, 6, -4]</b> (STEP 5: deewar i aur i + 1 ke beech)</summary>
->
-> ```
-> KADAM 1    i = 0, deewar i ke theek baad
->               1  |  2     -7     8     6     -4
->               ^     ^
->               i   i + 1
->            left = index 0 se 0,  right = index 1 se 5
->            bestForleft[0] + bestForRight[1] = 1 + 14 = 15
->            ans = 15
->
-> KADAM 2    i = 1, deewar i ke theek baad
->               1     2  |  -7     8     6     -4
->                     ^      ^
->                     i    i + 1
->            left = index 0 se 1,  right = index 2 se 5
->            bestForleft[1] + bestForRight[2] = 3 + 14 = 17
->            ans = 17
->
-> KADAM 3    i = 2, deewar i ke theek baad
->               1     2     -7  |  8     6     -4
->                            ^     ^
->                            i   i + 1
->            left = index 0 se 2,  right = index 3 se 5
->            bestForleft[2] + bestForRight[3] = 3 + 14 = 17
->            ans = 17   (wahi raha)
->
-> KADAM 4    i = 3, deewar i ke theek baad
->               1     2     -7     8  |  6     -4
->                                  ^     ^
->                                  i   i + 1
->            left = index 0 se 3,  right = index 4 se 5
->            bestForleft[3] + bestForRight[4] = 8 + 6 = 14
->            ans = 17   (wahi raha)
->
-> KADAM 5    i = 4, deewar i ke theek baad
->               1     2     -7     8     6  |  -4
->                                        ^      ^
->                                        i    i + 1
->            left = index 0 se 4,  right = index 5 se 5
->            bestForleft[4] + bestForRight[5] = 14 + (-4) = 10
->            ans = 17   (wahi raha)
->
->            i = 5 pe i + 1 = 6, array ke bahar. Isliye i < n - 1 pe ruke.
->            return 17
-> ```
->
-> </details>
+```
+bestForleft  :   1    3    3    8   14   14
+bestForRight :  14   14   14   14    6   -4
 
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<int> maxEndingAtForLeft(vector<int> &nums) {      // STEP 1: kadane per index (aage)
-    int n = nums.size();
-    vector<int> ans(n, 0);
-    ans[0] = nums[0];                       // index 0 pe khatam = sirf nums[0], isliye loop 1 se
-    for (int i = 1; i < n; i++)
-        ans[i] = max(ans[i - 1] + nums[i], nums[i]);   // pichhle me judo ya akela naya shuru, jo bada
-    return ans;
-}
-
-vector<int> bestLeftPrefix(vector<int> &nums) {          // STEP 2: STEP 1 ka running max (aage)
-    int n = nums.size();
-    vector<int> temp = maxEndingAtForLeft(nums);
-    vector<int> ans(n, 0);
-    ans[0] = temp[0];                       // 0 tak ka best = khud temp[0]
-    for (int i = 1; i < n; i++)
-        ans[i] = max(ans[i - 1], temp[i]);  // 0..i ka best = pichhla best ya temp[i]
-    return ans;
-}
-
-vector<int> maxEndingAtForRight(vector<int> &nums) {     // STEP 3: STEP 1 ka mirror (peeche)
-    int n = nums.size();
-    vector<int> ans(n, 0);
-    ans[n - 1] = nums[n - 1];               // last pe khatam = sirf wahi; right part peeche se banta
-    for (int i = n - 2; i >= 0; i--)
-        ans[i] = max(ans[i + 1] + nums[i], nums[i]);   // agle (i+1) me judo ya akela shuru
-    return ans;
-}
-
-vector<int> bestRightPrefix(vector<int> &nums) {         // STEP 4: STEP 3 ka running max (peeche)
-    int n = nums.size();
-    vector<int> temp = maxEndingAtForRight(nums);
-    vector<int> ans(n, 0);
-    ans[n - 1] = temp[n - 1];
-    for (int i = n - 2; i >= 0; i--)        // peeche bharo: ans[i+1] pehle se ready chahiye
-        ans[i] = max(ans[i + 1], temp[i]);  // i..n-1 ka best = agla best ya temp[i]
-    return ans;
-}
-
-int maxTwoNonOverlap(vector<int> &nums) {   // STEP 5: WALL
-    int n = nums.size();
-    vector<int> bestForleft = bestLeftPrefix(nums);
-    vector<int> bestForRight = bestRightPrefix(nums);
-    int ans = INT_MIN;                      // INT_MIN: sab minus ho to jod bhi minus, 0 se galat
-    for (int i = 0; i < n - 1; i++)         // ★ n-2 tak: i+1 bahar na jaaye; aakhri split (right = akela
-        ans = max(ans, bestForleft[i] + bestForRight[i + 1]);   // ★   last) bhi aaye: [-5,10,10] -> 20
-    return ans;                             // i+1 = NON-OVERLAP: bestRight[i] liya to index i dono me =
-}                                           //   do baar gina ([..,8,..] + [14..] = 22 jhootha)
-// [1,2,-7,8,6,-4]: maxEndAt [1,3,-4,8,14,10] · bestLeft [1,3,3,8,14,14]
-//   bestRight [14,14,14,14,6,-4] · i=1: 3 + 14 = 17
+i = 1    bestForleft[1] + bestForRight[2]  =  3 + 14  =  17       [1 2]  aur  [8 6],  sahi
+i = 3    bestForleft[3] + bestForRight[3]  =  8 + 14  =  22       [8]  aur  [8 6]:  8 do baar gin gaya, galat
 ```
 
-</details>
+STEP 1 se STEP 2 kyun: STEP 1 sirf "i pe KHATAM" wala deta hai. Deewar ke left me best kahin bhi khatam ho sakta hai, isliye uska chalta max.
 
-**Milte-julte (mann ho to):** LC-1031 Maximum Sum of Two Non-Overlapping Subarrays · LC-689 Maximum Sum of 3 Non-Overlapping Subarrays
+[CODE](../10_KADANE/07_two_max_nonoverlap_subarrays.cpp)

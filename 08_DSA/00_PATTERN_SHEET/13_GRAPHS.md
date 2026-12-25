@@ -1,2963 +1,836 @@
-## PATTERN 13 — GRAPHS (BFS/DFS + visited)
+# PATTERN 13: GRAPHS
 
-> [!CAUTION]
-> ## Arpan bhai, ye GRAPHS hai.
->
-> Graph me sab BFS hi hai. Components, bipartite, rotting, flights, Dijkstra, sab uske roop. DSU apni alag cheez.
->
-> **OA me aaya:** topo sort, do baar.
+Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti hai isliye `vis`.
 
-<br>
+## Sawaal dekh ke pehchaan
 
----
-
-<br>
-
-**GRAPH KA NAKSHA: sab BFS ka hi roop** (queue + visited)
-
-```
-                                   BFS  (queue + visited)
-                                    |
-   ------------------------------------------------------------------------------
-   |                  |                  |                   |                  |
- VISITED            RANG               LEVEL               DISTANCE           INDEGREE
- dekha ya nahi?     do rang: 0 / 1     sz = ek round       sabse sasta        jis pe 0 teer
- (true / false)     padosi ulta rang   (ek minute / step)  pehle nikle        aate, wo pehle
-   |                  |                  |                   |                  |
- Path Exists        Bipartite          Rotting Oranges     Dijkstra           Course Schedule
- Components                            Word Ladder         Flights            Build Order
- Clone Graph
- (map = visited)
-```
-
-- **Islands / Max Area:** DFS se likhe, par wahi chaal: har andekhe pe naya traversal.
-- **Surrounded Regions / Pacific Atlantic:** boundary se ULTA DFS (andar se mat dhoondho).
-- **Prim (Min Cost to Connect All Points):** Dijkstra hi, bas dist ki jagah sirf wt push.
-- **Flights:** heap nahi, queue + stops.
-- **DSU:** ALAG algorithm (parent + rank), BFS nahi.
-
-<br>
+| Sawaal me ye dikha | Ye lagao | Sawaal |
+|---|---|---|
+| A se B pahunch sakte? | ek BFS, bahar koi loop nahi | Path Exists |
+| kitne group / kitne tukde | har andekhe pe naya traversal, count++ | Islands, Components |
+| sabse bada tukda | wahi, bas DFS ginti lautaye | Max Area |
+| do group, jude hue ALAG group me | 2 rang wala BFS | Bipartite |
+| jude hue SAME group me, edge ek-ek aati | DSU | DSU |
+| ghira hua / dono kinaron tak pahunche | boundary se ULTA DFS | Surrounded, Pacific |
+| kam se kam minute / kadam | BFS, level by level | Rotting, Word Ladder |
+| pehle ye, phir wo / teer wala chakkar | indegree | Course Schedule, Build Order |
+| deep copy, node me `neighbors` | BFS + map (purana -> naya) | Clone Graph |
+| sabse sasta, edge pe weight | min-heap | Dijkstra |
+| sabse sasta + zyada se zyada k stop | Dijkstra, heap ki jagah queue | Cheapest Flights |
+| sabko jodo, kul kharcha minimum | Dijkstra, dist ki jagah vis + sum | Prim |
+| sirf 1 se bhara RECTANGLE | graph nahi, stack | Maximal Rectangle (06 STACK) |
 
 ---
 
-<br>
+## 1. FIND IF PATH EXISTS IN GRAPH (LC-1971)
 
-**Is file ke upar:** KAB · BFS ya DFS (RUK) · adj kab banani · bahar loop (RUK) · BFS / DFS code · level BFS · grid ke padosi
+n node, bina disha wale edges, ek source aur ek destination.
+Kya source se destination tak koi raasta hai?
 
-<br>
-
----
-
-<br>
-
-> [!IMPORTANT]
-> **KAB:** edges / adjacency list / grid diya · "kitne group?" · "A se B pahunch sakte?" · "kam se kam kitne step?"
-
-<br>
-
----
-
-<br>
-
-> [!IMPORTANT]
-> **GRAPH = TREE + 2 CHEEZ**
->
-> ```
-> left / right        ki jagah    adj[node]
-> cycle ho sakti      isliye      vis, PUSH karte waqt mark
-> ```
-
-<br>
-
----
-
-<br>
-
-### BFS ya DFS? (pehle ye dekho)
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ LEHAR\ =\ BFS,\ EK\ GALLI\ =\ DFS}}}$
->
-> ```
-> SAWAAL ME YE SHABD                  LAGAO            JAISE
->
-> kam se kam step / minute            BFS              Rotting Oranges, Word Ladder
-> kitne tukde / sabse bada tukda      DFS              Islands, Max Area
-> A se B pahunchoge?                  BFS ya DFS       Path Exists
-> saare raaste                        DFS              Subsets, Word Search
-> sabse SASTA (raaste pe weight)      Dijkstra         min heap
-> pehle ye, phir wo                   Kahn             Course Schedule
-> sirf 1 se bhara RECTANGLE           STACK            Maximal Rectangle (06 STACK)
->
-> CYCLE   A - B  (dosti)              BFS ya DFS       jahan se aaye use mat gino
->         A -> B (teer)               Kahn             saare na nikle = cycle
-> ```
-
-<details><summary>Rectangle me DFS kyun nahi? (khol)</summary>
-
-```
-1 0 1 0 0
-1 0 1 1 1        DFS   = 13  (saare jude 1, mude hue kone samet)
-1 1 1 1 1        jawab = 6   (beech ki 2 row x 3 col, poora bhara rectangle)
-1 0 0 1 0
-```
-
-</details>
-
-<br>
-
----
-
-<br>
-
-### ADJ BANANI YA NAHI?
-
-`unordered_map<int, vector<int>> adj;` (ya `vector<int> adj[n];`)
-
-```
-INPUT                     ADJ                                    JAISE
-
-edges, dono taraf         adj[u] me v,  adj[v] me u              Path Exists, Components, Dijkstra
-edges, teer u -> v        sirf adj[u] me v                       Course Schedule (+ indegree), Flights
-grid                      nahi, padosi = dirs ke 4               Islands, Rotting Oranges
-graph[i] / neighbors      nahi, khud di hui hai                  Bipartite, Clone Graph
-```
-
-<br>
-
----
-
-<br>
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ KITNE\ GROUP\ =\ HAR\ NODE\ PE\ BAHAR\ LOOP}}}$
->
-> "Kitne group / toota graph" = har andekhe node pe naya traversal. "Ek source se target" = ek hi traversal, loop nahi.
-
-```cpp
-for (i : all nodes)  if (!vis[i]) { count++; BFS(i); }   // sirf unvisited pe: naya group (CC, Islands)
-```
-
-<br>
-
----
-
-<br>
-
-**CODE: BFS aur DFS saath-saath**
-
-```
-        BFS (queue):                          DFS (recursion):
-            vis[start] = true;                    void dfs(int node) {
-            q.push(start);                            vis[node] = true;
-            while (!q.empty()) {                      for (int nbr : adj[node])
-                int node = q.front();                     if (!vis[nbr]) dfs(nbr);
-                q.pop();                              }
-                for (int nbr : adj[node])
-                    if (!vis[nbr]) {
-                        vis[nbr] = true;   // PUSH pe mark: warna ek node queue me do baar
-                        q.push(nbr);
-                    }
-            }
-```
-
-**C++ ka jaal:** `auto &it = q.front(); q.pop();` ke baad `it` me kachra. Pehle padho, phir pop, ya `&` hata do.
-
-<br>
-
----
-
-<br>
-
-**KITNE STEP / MINUTE?** To level-order, ek `sz` = ek level = ek step:
-
-```
-while (!q.empty())
-    int sz = q.size();            pehle pakdo, andar push hoga
-    while (sz--)
-        ... padosi push
-    steps++;                      level ke BAAD, andar nahi
-```
-
-Sirf "pahunche / kitne group" ho to `sz` ki zaroorat nahi, seedha BFS.
-
-<br>
-
----
-
-<br>
-
-**GRID ME PADOSI**
-
-```
-dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}}           neeche, upar, right, left
-
-for (auto &d : dirs)
-    int nr = r + d[0],  nc = c + d[1];
-    if (nr >= 0 && nr < m && nc >= 0 && nc < n && grid[nr][nc] == ?)      bahar PEHLE, grid baad me
-```
-
-vis alag nahi: cell ko hi '0' ya 2 kar do.
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: FIND IF PATH EXISTS ──
-
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: ek source se EK BFS, bahar koi loop nahi.**
-
-### ▸ FIND IF PATH EXISTS IN GRAPH (LC-1971)
-
-**SAWAAL**
-
-n node (0 se n-1), bina disha wale (undirected) edges, ek source aur ek destination diye hain.
-Kya source se destination tak koi rasta hai? true ya false lautao.
-
-**Example 1**
-```
-Input:  n = 6, edges = [[0,1],[0,2],[3,5],[5,4],[4,3]], source = 0, destination = 5
-Output: false
-Kyun:   0 ke saath sirf 1, 2 jude hain: group {0, 1, 2}.
-        5 doosre group {3, 4, 5} me hai.
-        dono group ke beech koi edge nahi, to 0 se 5 tak koi rasta nahi.
-```
-
-**Example 2**
 ```
 Input:  n = 3, edges = [[0,1],[1,2],[2,0]], source = 0, destination = 2
 Output: true
-Kyun:   edge [2,0] seedha 0 aur 2 ko jodta hai (bina disha ka, dono taraf chalta). Rasta hai.
 ```
 
-**Example 3**
-```
-Input:  n = 1, edges = [], source = 0, destination = 0
-Output: true
-Kyun:   source aur destination ek hi node hai. Wahin khade ho, pahunch gaye.
-```
+**Pehchaan:** "A se B pahunch sakte?" = ek source se EK BFS. Bahar koi loop nahi.
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> 0 ----- 1
->  \     /
->     2              source = 0, destination = 2        jawab true
->
-> for (auto &it : edges)  { u = it[0], v = it[1] }
->     adj[u].push_back(v);
->     adj[v].push_back(u);           undirected, isliye dono taraf
->
-> vector<bool> vis(n, false);        kise dekh liya
-> q.push(source);
-> vis[source] = true;                warna 1 ka padosi 0 phir se queue me
->
-> while (!q.empty())
->     int node = q.front();  q.pop();
->
->     if (node == destination) return true;     POP pe poochho: source hi destination ho sakta
->
->     for (auto &it : adj[node])
->         if (!vis[it])
->             vis[it] = true;        PUSH pe hi mark, warna 1 bhi 2 ko dobara daal deta
->             q.push(it);
->
-> return false;                      destination doosre group me tha
-> ```
-
-<details><summary>TASVEER (e.g.) (khol)</summary>
+**TEMPLATE** (yahi BFS aage Components, Bipartite, Clone me copy hoga)
 
 ```
-0 --- 1        3 --- 5
-|               \   /
-2                 4
-src 0 ka group {0,1,2}, dst 5 ka group {3,4,5}; beech me koi edge nahi -> false
+for (auto &it : edges)                       u = it[0], v = it[1]
+    adj[u].push_back(v);
+    adj[v].push_back(u);                     bina disha ka, isliye dono taraf
+
+vector<bool> vis(n, false);
+q.push(source);
+vis[source] = true;                          warna ghoom ke source dobara queue me aa jaata
+
+while (!q.empty())
+    int node = q.front();  q.pop();
+    if (node == destination) return true;    POP pe poochho: source hi destination ho to bhi pakda jaaye
+    for (auto &it : adj[node])
+        if (!vis[it])
+            vis[it] = true;                  PUSH karte hi mark, pop pe nahi
+            q.push(it);
+
+return false;                                queue khaali ho gayi: destination doosre group me tha
 ```
 
-</details>
+**PUSH pe hi mark kyun**
 
-<details><summary><b>CODE</b> (poora)</summary>
+```
+0 --- 1
+ \   /
+   2          0 se shuru
 
-```cpp
-bool validPath(int n, vector<vector<int>> &edges, int source, int destination) {
-    unordered_map<int, vector<int>> adj;
-    for (auto &it : edges) {
-        int u = it[0];
-        int v = it[1];
-        adj[u].push_back(v);
-        adj[v].push_back(u);                // undirected -> dono taraf
-    }
-    queue<int> q;
-    vector<bool> vis(n, false);
-    q.push(source);
-    vis[source] = true;                     // ★ src bhi mark: warna cycle se ghoom ke src dobara push
-    while (!q.empty()) {
-        int node = q.front();
-        q.pop();
-        if (node == destination)            // pop pe check: src == dst wala case bhi pakda jaata
-            return true;
-        for (auto &it : adj[node]) {
-            if (!vis[it]) {
-                vis[it] = true;             // ★ push ke saath hi mark: warna ek node queue me do baar
-                q.push(it);
-            }
-        }
-    }
-    return false;                           // queue khaali -> koi path nahi (alag group)
-}
+PUSH pe mark :  0 nikla, 1 aur 2 daale, dono mark.   1 nikla, 2 pehle se mark.      2 queue me EK baar
+POP pe mark  :  0 nikla, 1 aur 2 daale.   1 nikla, 2 abhi mark nahi, phir daala.    2 queue me DO baar
 ```
 
-</details>
+[CODE](../13_GRAPHS/01_path_exists.cpp)
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** ISLANDS ke baad wale CONNECTED COMPONENTS (LC-323) me. Yahi BFS copy kar, bas:
-> ```
-> source ek nahi:     har andekhe i se BFS shuru, count++
-> node == destination wali line nahi
-> ```
+---
 
-**Milte-julte (mann ho to):** LC-841 Keys and Rooms
+## 2. NUMBER OF ISLANDS (LC-200)
 
+Grid me '1' = zameen, '0' = paani. Upar, neeche, left, right se jude '1' milke ek island.
+Kitne island hain?
 
-
-<br>
-<br>
-<br>
-<br>
-
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: COUNT COMPONENTS  ════════</h2>
-
-> [!CAUTION]
-> **Arpan bhai, neeche 4 sawaal EK HI PARIVAAR ke: Number of Islands (LC-200) -> Number of Connected Components in an Undirected Graph (LC-323) -> Is Graph Bipartite? (LC-785) -> Max Area of Island (LC-695).** Dil sabka: bahar loop har ANDEKHE pe ek naya traversal.
-
-### ▸ NUMBER OF ISLANDS (LC-200)
-
-**SAWAAL**
-
-Ek grid di hai jisme '1' = zameen aur '0' = paani.
-Upar, neeche, right, left (4 disha) se jude '1' milke ek island bante hain.
-Kitne island hain, wo ginti lautao.
-
-**Example 1**
 ```
-Input:  grid = [[1,1,0],[1,0,0],[0,0,1]]
-Output: 2
-Kyun:   1 1 0
+Input:  1 1 0
         1 0 0
         0 0 1
-        (0,0), (0,1), (1,0) aapas me jude: ek island.
-        (2,2) akela, uske 4 padosi paani: doosra island. Kul 2.
+Output: 2
 ```
 
-**Example 2**
-```
-Input:  grid = [[1,1,1,1,0],[1,1,0,1,0],[1,1,0,0,0],[0,0,0,0,0]]
-Output: 1
-Kyun:   1 1 1 1 0
-        1 1 0 1 0
-        1 1 0 0 0
-        0 0 0 0 0
-        saari zameen ek doosre se judi hai ((1,3) upar (0,3) se juda). Ek hi island.
-```
+**Pehchaan:** grid + "kitne tukde" = har andekhe '1' se DFS, aur count++.
 
-**Example 3**
-```
-Input:  grid = [[1,0,1,0,1]]
-Output: 3
-Kyun:   teeno '1' ke beech paani hai, koi kisi se juda nahi. 3 alag island.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> 1  1  0
-> 1  0  0
-> 0  0  1            jawab 2        m = row, n = col
->
-> DFS(grid, i, j, m, n):
->
-> if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == '0') return;     bahar PEHLE, warna grid[-1][0] padha, crash
->
-> grid[i][j] = '0';                  yahi vis hai, alag vis nahi
->
-> DFS(grid, i + 1, j, m, n);
-> DFS(grid, i - 1, j, m, n);
-> DFS(grid, i, j + 1, m, n);
-> DFS(grid, i, j - 1, m, n);
->
->
-> numIslands: har cell (i, j) pe
->
->     if (grid[i][j] == '1')
->         DFS(grid, i, j, m, n);     poora island duba do, taaki dobara na gina jaaye
->         count++;
->
-> return count;
-> ```
-
-<details><summary>TASVEER (e.g.) (khol)</summary>
+**TEMPLATE** (yahi aage Max Area me copy hoga)
 
 ```
-1 1 0        A A .
-1 0 0   ->   A . .
-0 0 1        . . B
-A aur B do alag tukde (4 disha se jude nahi) -> 2
+void DFS(grid, i, j, m, n)                   m = row, n = col
+    if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == '0') return;
+                                             bahar wali jaanch PEHLE, warna grid[-1][0] padh ke crash
+    grid[i][j] = '0';                        dubo do. Yahi vis hai, alag vis nahi chahiye
+    DFS(grid, i + 1, j, m, n);               neeche
+    DFS(grid, i - 1, j, m, n);               upar
+    DFS(grid, i, j + 1, m, n);               right
+    DFS(grid, i, j - 1, m, n);               left
+
+numIslands:
+for i, for j
+    if (grid[i][j] == '1')                   naya '1' mila = naya island
+        DFS(grid, i, j, m, n);               poora island dubo do, taaki uske baaki cell dobara na ginein
+        count++;
+return count;
 ```
 
-</details>
+[CODE](../13_GRAPHS/02_number_of_islands.cpp)
 
-<details><summary><b>CODE</b> (poora)</summary>
+---
 
-```cpp
-void DFS(vector<vector<char>> &grid, int i, int j, int m, int n) {
-    if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == '0')   // ★ BASE ek hi if, sab || se
-        return;                             // bounds PEHLE, '0' baad: bahar index pe grid padhne se
-                                            //   pehle ruk jaata. '0' base me: warna DFS kabhi rukta nahi
-    grid[i][j] = '0';                       // ★ SINK = visited, dobara na gino
-    DFS(grid, i + 1, j, m, n);              // 4-dir: neeche
-    DFS(grid, i - 1, j, m, n);              // upar
-    DFS(grid, i, j + 1, m, n);              // right
-    DFS(grid, i, j - 1, m, n);              // left
-}
+## 3. NUMBER OF CONNECTED COMPONENTS (LC-323)
 
-int numIslands(vector<vector<char>> &grid) {
-    int m = grid.size();
-    int n = grid[0].size();
-    int count = 0;
-    for (int i = 0; i < m; i++) {           // outer: har cell scan
-        for (int j = 0; j < n; j++) {
-            if (grid[i][j] == '1') {        // har naya '1' = naya island
-                DFS(grid, i, j, m, n);      // poora island dubo do
-                count++;
-            }
-        }
-    }
-    return count;
-}
-```
+n node aur bina disha wale edges. Kitne alag group hain?
 
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal CONNECTED COMPONENTS (LC-323) me. Wahi "har andekhe pe naya traversal, count++", bas:
-> ```
-> grid ka loop (i, j)    ki jagah   i = 0 se n - 1
-> grid[i][j] == '1'      ki jagah   !vis[i]
-> DFS chaaron taraf      ki jagah   BFS, padosi adj[node] se
-> ```
-
-**Milte-julte (mann ho to):** LC-1254 Number of Closed Islands · LC-733 Flood Fill
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ NUMBER OF CONNECTED COMPONENTS IN AN UNDIRECTED GRAPH (LC-323)
-
-**SAWAAL**
-
-n node (0 se n-1) aur bina disha wale edges diye hain.
-Graph me kitne alag-alag group (connected components) hain, wo ginti lautao.
-
-**Example 1**
 ```
 Input:  n = 5, edges = [[0,1],[1,2],[3,4]]
 Output: 2
-Kyun:   0-1-2 ek group, 3-4 doosra group.
-        dono ke beech koi edge nahi. Kul 2.
 ```
 
-**Example 2**
+**Pehchaan:** edges + "kitne group" = Islands wali hi baat, bas grid ki jagah adj.
+
+**Bahar ISLANDS ka loop, andar PATH EXISTS ka BFS copy kar, bas:**
+
 ```
-Input:  n = 5, edges = [[0,1],[1,2],[2,3],[3,4]]
-Output: 1
-Kyun:   0-1-2-3-4 ek hi lambi line me jude hain. Ek hi group.
-```
-
-**Example 3**
-```
-Input:  n = 3, edges = []
-Output: 3
-Kyun:   koi edge nahi, har node akela apna group: {0}, {1}, {2}. Kul 3.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar ISLANDS ka bhai.
-- Islands me padosi grid ke 4 cells the. Yahan grid nahi, padosi kahan se milenge?
-- copy pe n=4, edges [[0,1],[2,3]] bana: Islands jaisa outer loop chalao, naya group kab gina?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = bahar ISLANDS ka loop, andar PATH EXISTS ka BFS copy kar
->
-> ```
-> n = 5        0 --- 1 --- 2        3 --- 4        jawab 2
->
-> adj dono taraf, vis saare false, count = 0
->
-> for (int i = 0; i < n; i++)        sirf 0 se chale to {3, 4} wala group dikhta hi nahi
->     if (!vis[i])
->         q.push(i);
->         vis[i] = true;
->         count++;                   naya group
->
->         while (!q.empty())         is group ke saare node mark
->             int node = q.front();  q.pop();
->             for (auto &it : adj[node])
->                 if (!vis[it]) { vis[it] = true; q.push(it); }
->
-> return count;
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> i = 0      naya      count 1,  0 1 2 mark
-> i = 1, 2   vis hain, chhodo
-> i = 3      naya      count 2,  3 4 mark
-> ```
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int countComponents(int n, vector<vector<int>> &edges) {
-    unordered_map<int, vector<int>> adj;
-    for (auto &it : edges) {
-        int u = it[0];
-        int v = it[1];
-        adj[u].push_back(v);
-        adj[v].push_back(u);                // undirected -> dono taraf
-    }
-    queue<int> q;
-    vector<bool> vis(n, false);             // sab unvisited
-    int count = 0;                          // abhi koi group nahi gina
-    for (int i = 0; i < n; i++) {           // ★ outer-loop: DISCONNECTED groups bhi cover
-        if (!vis[i]) {                      // count++ AUR BFS dono iske ANDAR: warna har node gine (= n)
-            q.push(i);
-            vis[i] = true;                  // start bhi push ke saath mark
-                                            // ★ warna 0 --- 1 me 1 pop hone pe padosi 0 unvisited dikhta, 0 dobara q me
-            count++;                        // ★ har UNVISITED node = naya component
-            while (!q.empty()) {            // = PATH-EXISTS ka body
-                int node = q.front();
-                q.pop();
-                for (auto &it : adj[node]) {   // neighbours = adj[node] (islands me 4-dir) = yahi farak
-                    if (!vis[it]) {
-                        vis[it] = true;
-                        q.push(it);
-                    }
-                }
-            }
-        }
-    }
-    return count;
-}
+for (int i = 0; i < n; i++)                  sirf 0 se chalte to {3, 4} wala group dikhta hi nahi
+    if (!vis[i])                             grid[i][j] == '1' ki jagah
+        q.push(i);
+        vis[i] = true;
+        count++;                             if ke ANDAR. Bahar likha to har node gin jaata, jawab n aata
+        while (!q.empty()) ...               PATH EXISTS wala BFS. destination wali line nahi
+return count;
 ```
 
-</details>
+[CODE](../13_GRAPHS/03_connected_components.cpp)
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal IS BIPARTITE (LC-785) me. Wahi bahar loop, wahi BFS, bas:
-> ```
-> vis                    ki jagah   color (-1 = andekha), andekhe padosi ko ulta rang
-> dekhe hue padosi ko chhodo nahi, milao: same rang to return false
-> ```
+---
 
-**Milte-julte (mann ho to):** LC-547 Number of Provinces
+## 4. IS GRAPH BIPARTITE (LC-785)
 
+`graph[i]` = node i ke padosi. Kya saare node do group me aise bant sakte hain
+ki har edge ke dono sire ALAG group me hon?
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ IS BIPARTITE (LC-785)
-
-**SAWAAL**
-
-Adjacency list wala graph diya hai.
-Kya saare nodes ko do group me aise baant sakte hain ki har edge ke dono sire alag group me hon?
-true ya false lautao.
-
-**Example 1**
 ```
-Input:  graph = [[1,2,3],[0,2],[0,1,3],[0,2]]
-Output: false
-Kyun:   0-1-2 triangle hai: 0 red, 1 blue (0 ka padosi).
-        2 ka padosi 0 (red) bhi hai aur 1 (blue) bhi. 2 ke liye koi rang nahi bachta.
-```
-
-**Example 2**
-```
-Input:  graph = [[1],[0],[3],[2]]
+Input:  graph = [[1,3],[0,2],[1,3],[0,2]]        (chaukor 0-1-2-3-0)
 Output: true
-Kyun:   edges sirf 0-1 aur 2-3. Group A = {0, 2}, group B = {1, 3}.
-        har edge ke dono sire alag group me. Ho gaya.
 ```
 
-**Example 3**
-```
-Input:  graph = [[1,2],[0,2],[0,1]]
-Output: false
-Kyun:   0-1-2 seedha triangle: 0 red, 1 blue, 2 dono ka padosi, koi rang nahi bachta.
-```
+**Pehchaan:** "do team, jude hue ALAG team me" = 2 rang wala BFS.
+Jude hue SAME group me daalne hon tab DSU. Yahan ulta hai, isliye DSU nahi.
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> "Do team, jhagde wale alag" sun ke DSU bola, do baar. Jude hue SAME group = DSU, jude hue ALAG = 2 rang wala BFS.
->
-> **Raasta:** edge 0-1 pe ungli rakho.
->
-> - DSU 0 aur 1 ko SAME group me daalega ya ALAG?
-> - Sawaal 0 aur 1 ko SAME team me chahta ya ALAG?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - SAME. DSU jude hue ko ek group me daalta.
-> - ALAG. Isliye do rang wala BFS.
->
-> </details>
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar CONNECTED COMPONENTS ka bhai.
-- Components me har node pe sirf "dekha / nahi dekha" (vis) tha. Yahan har node pe kya rakhoge?
-- Padosi pehle se dekha hua mila, to Components me chhod diya tha. Yahan bhi chhod doge?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala CONNECTED COMPONENTS hi copy kar, bas `vis` ki jagah `color`
->
-> ```diff
-> 0 ----- 1
-> |       |
-> 3 ----- 2          jawab true
->
-> graph[i] = i ke padosi, adj banana hi nahi.  m = graph.size()
->
-> color = saare -1                   -1 = abhi rang nahi
->
-> -BFS(graph, vector<int> color, node)   FISLA: & nahi tha, rang yaad nahi raha, TLE (19-Oct REDO_2)
-> BFS(graph, color, node):
->
-> q.push(node);
-> color[node] = 0;                   warna padosi ka 1 - (-1) = 2 ban jaata
->
-> while (!q.empty())
->     int node = q.front();  q.pop();
->     for (auto &it : graph[node])
->
->         if (color[it] == -1)
->             color[it] = 1 - color[node];     padosi ko ulta rang
->             q.push(it);
->
->         else if (color[it] == color[node])
->             return false;                    padosi ka rang same, nahi ho sakta
->
-> return true;
->
->
-> isBipartite: for (int i = 0; i < m; i++)
->
->     if (color[i] == -1)            sirf bina rang wale se
->         if (BFS(graph, color, i) == false) return false;
->
-> return true;
-> ```
->
-> Copy pe likh: n = 4, edges `[[0,1],[2,3]]`. Bipartite me kisko kaunsa rang?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> BFS 0 se          0 ka rang 0
->                   1 ka rang 1
-> naya BFS 2 se     2 ka rang 0
->                   3 ka rang 1
-> ```
->
-> </details>
-
-<details><summary>TASVEER: 4 ka cycle true, 3 ka cycle false (khol)</summary>
+**Upar CONNECTED COMPONENTS copy kar, bas `vis` ki jagah `color`:**
 
 ```
-INPUT: graph[i] = node i ke saare neighbours (adj-list KHUD di hai, banani nahi)
-    [[1,3],[0,2],[1,3],[0,2]]  -> true        [[1,2,3],[0,2],[0,1,3],[0,2]] -> false
-        0 --- 1                                    0 --- 1
-        |     |      square = 4-cycle              | \   |      0-1-2 triangle = odd cycle
-        3 --- 2      2 rang ho jaate               3 --- 2
+vector<int> color(m, -1);                    -1 = abhi rang nahi.  adj nahi banani, graph[i] khud padosi hai
+for (int i = 0; i < m; i++)
+    if (color[i] == -1)                      sirf bina rang wale se. Rang wale pe dobara BFS = rang bigad jaata
+        if (BFS(graph, color, i) == false) return false;
+return true;
 
-DRY-RUN (triangle 0-1-2):
-    node 0 -> rang 0
-    padosi node 1, 2, 3 -> rang 1
-    node 1 (rang 1) ka padosi node 2 bhi rang 1 -> SAME -> false        (odd cycle pakda gaya)
-```
-
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-bool BFS(vector<vector<int>> &graph, vector<int> &color, int node) {
-    queue<int> q;
+bool BFS(graph, vector<int> &color, int node)        & zaroori: bina & ke rang copy me lagta, yaad nahi rehta
     q.push(node);
-    color[node] = 0;                        // START ko rang ZAROORI, warna flip galat
-    while (!q.empty()) {
-        int node = q.front();
-        q.pop();
-        for (auto &it : graph[node]) {
-            if (color[it] == -1) {          // (a) uncolored -> ULTA rang + push
-                color[it] = 1 - color[node];   // ★ 0 -> 1, 1 -> 0  (tera comment: `!color[node]` bhi same, !0 = 1, !1 = 0)
+    color[node] = 0;                         pehle rang do, warna padosi ka 1 - (-1) = 2 ban jaata
+    while (!q.empty())
+        int node = q.front();  q.pop();
+        for (auto &it : graph[node])
+            if (color[it] == -1)
+                color[it] = 1 - color[node];         padosi ko ulta rang: 0 ka 1, 1 ka 0
                 q.push(it);
-            }
-            else {
-                if (color[it] == color[node])   // (b) pehle se rang + SAME = conflict
-                    return false;
-            }
-        }
-    }
-    return true;                            // is component me conflict nahi
-}
-
-bool isBipartite(vector<vector<int>> &graph) {
-    int m = graph.size();
-    vector<int> color(m, -1);               // -1 = abhi rang nahi (0 aur 1 asli rang)
-    for (int i = 0; i < m; i++) {           // ★ har node se: graph disconnected ho sakta
-        if (color[i] == -1) {               // -1 check PEHLE: rang wale pe BFS dobara nahi
-                                            // ★ warna copy wale chaukor me BFS(1) color[1] ko 1 se 0 kar deta,
-                                            //   padosi 0 bhi 0 = same rang = galat false, sahi true
-            if (BFS(graph, color, i) == false)
-                return false;               // ek bhi component fail -> poora false
-        }
-    }
+            else
+                if (color[it] == color[node])        Components me dekhe hue ko chhod dete the.
+                    return false;                    Yahan milao: padosi ka rang same = nahi ho sakta
     return true;
-}
 ```
 
-</details>
-
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agla MAX AREA OF ISLAND (LC-695): ISLANDS ka code copy kar, bas:
-> ```
-> DFS base me            return;    ki jagah   return 0;
-> DFS ke ant me          return 1 + left + right + upar + neeche;
-> count++                ki jagah   ans = max(ans, DFS(i, j));
-> grid                   char '0' '1'  ki jagah  int 0 1
-> ```
-
-**Milte-julte (mann ho to):** LC-886 Possible Bipartition
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ MAX AREA OF ISLAND (LC-695)
-
-**SAWAAL**
-
-Ek grid di hai jisme 1 = zameen aur 0 = paani (4 disha se jude 1 = ek island).
-Sabse bade island me kitne cell hain, wo lautao.
-Koi island na ho to 0.
-
-**Example 1**
 ```
-Input:  grid = [[1,1,0],[1,0,0],[0,0,1]]
-Output: 3
-Kyun:   1 1 0
+chaukor  0-1-2-3-0 :  rang 0 1 0 1                                           true
+triangle 0-1-2     :  0 ko rang 0.  1 aur 2 dono ko rang 1.  1 ka padosi 2 bhi 1     false
+```
+
+[CODE](../13_GRAPHS/08_is_bipartite.cpp)
+
+---
+
+## 5. MAX AREA OF ISLAND (LC-695)
+
+Grid me 1 = zameen, 0 = paani. Sabse bade island me kitne cell? Koi island na ho to 0.
+
+```
+Input:  1 1 0
         1 0 0
         0 0 1
-        island {(0,0), (0,1), (1,0)} = 3 cell, island {(2,2)} = 1 cell.
-        ginti nahi, sabse bade ka size maanga: 3.
-```
-
-**Example 2**
-```
-Input:  grid = [[0,0,0,0,0]]
-Output: 0
-Kyun:   poori grid paani, koi island hi nahi. Isliye 0.
-```
-
-**Example 3**
-```
-Input:  grid = [[1,1],[1,0]]
 Output: 3
-Kyun:   1 1
-        1 0
-        teeno 1 aapas me jude: ek hi island, 3 cell.
 ```
 
-**JOD ↑**
+**Pehchaan:** grid + "sabse bada tukda" = Islands hi, bas har tukde ka size chahiye.
 
-<details open><summary>Jod dekh</summary>
-
-upar ISLANDS ka bhai.
-- Islands me kitne tukde hain wo gina tha. Yahan har tukde ka kya ginna hai, aur DFS ko kya lautana padega?
-- copy pe [[1,1],[1,0]] bana: (0,0) se dubaate hue har cell pe kitna juda, ant me kitna aaya?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala ISLANDS hi copy kar, bas DFS ab ginti lautata hai
->
-> ```
-> 1  1  0
-> 1  0  0
-> 0  0  1            jawab 3        m = row, n = col
->
-> DFS(grid, i, j, m, n):
->
-> if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == 0) return 0;
->
-> grid[i][j] = 0;
->
-> int neeche = DFS(grid, i + 1, j, m, n);
-> int upar   = DFS(grid, i - 1, j, m, n);
-> int right  = DFS(grid, i, j + 1, m, n);
-> int left   = DFS(grid, i, j - 1, m, n);
->
-> return 1 + left + right + upar + neeche;     (0,0): khud 1, right (0,1) se 1, neeche (1,0) se 1 = 3
->
->
-> maxAreaOfIsland:
->
-> int ans = 0;                       INT_MIN nahi: island hi na ho to 0 chahiye
->
-> har cell (i, j) pe:
->     if (grid[i][j] == 1)
->         ans = max(ans, DFS(grid, i, j, m, n));     (0,0) se 3,  (2,2) se 1,  ans 3
->
-> return ans;
-> ```
-
-<details><summary>TASVEER (e.g.) (khol)</summary>
+**Upar ISLANDS copy kar, bas DFS ab ginti lautata hai:**
 
 ```
-1 1 0        A A .
-1 0 0   ->   A . .      A = 3 cell, B = 1 cell
-0 0 1        . . B      kitne island nahi, sabse bade ka SIZE maanga -> 3
+if (... || grid[i][j] == 0) return 0;        return; ki jagah. Bahar ya paani = 0 cell
+grid[i][j] = 0;
+int neeche = DFS(grid, i + 1, j, m, n);      chaaron ka jawab pakdo
+int upar   = DFS(grid, i - 1, j, m, n);
+int right  = DFS(grid, i, j + 1, m, n);
+int left   = DFS(grid, i, j - 1, m, n);
+return 1 + left + right + upar + neeche;     1 = ye cell khud.  (0,0) se 3 aata, (2,2) se 1
+
+int ans = 0;                                 INT_MIN nahi: island hi na ho to 0 lautana hai
+ans = max(ans, DFS(grid, i, j, m, n));       count++ ki jagah
 ```
 
-</details>
+Grid yahan int ki hai (0 / 1), Islands me char thi ('0' / '1').
 
-<details><summary><b>CODE</b> (poora)</summary>
+[CODE](../13_GRAPHS/05_max_area_of_island.cpp)
 
-```cpp
-int DFS(vector<vector<int>> &grid, int i, int j, int m, int n) {
-    if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == 0)
-        return 0;                           // bounds / paani -> 0 (bounds PEHLE)
-                                            // ★ grid[i][j] == 0 pehle likha to DFS(-1, 0) pe grid[-1][0] padhta = bahar index
-    grid[i][j] = 0;                         // sink (visited)
-    int neeche = DFS(grid, i + 1, j, m, n);
-    int upar = DFS(grid, i - 1, j, m, n);
-    int right = DFS(grid, i, j + 1, m, n);
-    int left = DFS(grid, i, j - 1, m, n);
-    return 1 + left + right + upar + neeche;   // ★ 1 = ye cell khud + chaaron taraf ka area
-}
+---
 
-int maxAreaOfIsland(vector<vector<int>> &grid) {
-    int m = grid.size();
-    int n = grid[0].size();
-    int ans = 0;                            // 0 se: area >= 0, koi island nahi -> 0
-    for (int i = 0; i < m; i++) {
-        for (int j = 0; j < n; j++) {
-            if (grid[i][j] == 1)
-                ans = max(ans, DFS(grid, i, j, m, n));   // har island ka area, sabse bada rakho
-        }
-    }
-    return ans;
-}
-```
+## 6. SURROUNDED REGIONS (LC-130)
 
-</details>
+Board me 'X' aur 'O'. Jo O (ya O ka group) chaaron taraf se X se ghira hai, use X bana do.
 
-**Milte-julte (mann ho to):** LC-1020 Number of Enclaves
-
-
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: COUNT COMPONENTS  ────────────</b></p>
-
-<br>
-<br>
-<br>
-<br>
-
-<br>
-
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: BOUNDARY SE ULTA DFS  ════════</h2>
-
-> [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Surrounded Regions (LC-130) -> Pacific Atlantic Water Flow (LC-417).** Dil dono ka: har cell se mat dhoondho, ULTA chalo. Boundary ke cell se DFS, vis mark, phir poora grid ghoom ke dekho.
-
-### ▸ SURROUNDED REGIONS (LC-130)
-
-**SAWAAL**
-
-m x n board diya, har cell me 'X' ya 'O'. Jo O (ya O ka group, upar / neeche / left / right se connected) chaaron taraf se X se surrounded hai, use X bana do. Board ko wahin badlo (in-place), kuch return nahi.
-
-**Example 1**
 ```
 Input:   X X X X          Output:  X X X X
          X O O X                   X X X X
          X X O X                   X X X X
          X O X X                   X O X X
-Kyun:    beech ke 3 O boundary se connected nahi -> X.
-         neeche wala O last row pe (boundary) -> X nahi ban sakta.
 ```
 
-**Example 2**
+**Pehchaan:** "ghira hua" seedha dhoondhna mushkil hai, isliye ULTA chalo.
+Boundary pe jo O hai wo ek taraf se bahar khula hai, kabhi ghira nahi. Usse juda O bhi nahi.
+
+**TEMPLATE** (n = row, m = col, dirs = 4 padosi, vis = n x m saare 0)
+
+**STEP 1: boundary ke O se dfs**
+
 ```
-Input:   X O X X          Output:  same, kuch nahi badla
-         X O X X
-         X O O X
-         X O X X
-         X X O O
-Kyun:    do alag group, dono boundary se jude:
-         (1) col 1 ke O + (2,2): first row ke O (0,1) se connected -> bache.
-         (2) last row ke (4,2), (4,3): khud boundary pe -> bache.
-         koi surrounded nahi.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
->   (1) boundary se connected NAHI             (2) boundary se connected
->
->              j = 0       j = m - 1                      j = 0       j = m - 1
->   i = 0        X  X  X  X                    i = 0        X  O  X  X
->                X  X  X  X                                 X  O  X  X
->                X  O  O  X                                 X  O  O  X
->                X  O  O  X                                 X  O  X  X
->   i = n - 1    X  X  X  X                    i = n - 1    X  X  O  O
->
->   saare 4 O -> X                             kuch nahi badla
->
-> boundary pe O = ek taraf se bahar khula -> kabhi surrounded nahi. Usse connected O bhi nahi.
->
-> n = row, m = col, dirs = 4 padosi, vis = n x m saare 0
-> ```
->
-> **STEP 1: boundary ke O se dfs**
->
-> ```
-> for j = 0 se m - 1
->     (0, j)        !vis && 'O'  ->  dfs            first row
->     (n - 1, j)    !vis && 'O'  ->  dfs            last row
->
-> for i = 0 se n - 1
->     (i, 0)        !vis && 'O'  ->  dfs            first col
->     (i, m - 1)    !vis && 'O'  ->  dfs            last col
-> ```
->
-> **dfs: is O se jude saare O pe vis**
->
-> ```
-> vis[row][col] = 1;
->
-> for (auto &it : dirs)
->     newRow = row + it[0];
->     newCol = col + it[1];
->
->     if (mat ke andar && !vis && 'O')               andar PEHLE dekho, mat baad me
->         dfs(newRow, newCol);
-> ```
->
-> **STEP 2: poora board, jo O bach gaya wo X**
->
-> ```
-> for i, for j
->     if (!vis && 'O')                               boundary tak raasta nahi = surrounded
->         mat[i][j] = 'X';
-> ```
->
-> **Teeno jagah wahi shart: `!vis && 'O'`.** STEP 1 me us pe dfs, STEP 2 me us pe X.
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> ```
-> TASVEER 2
->
-> STEP 1    (0,1)       O, vis nahi     dfs chala
->
->           dfs(0,1)    upar   (-1,1)   bahar
->                       left   (0,0)    X
->                       right  (0,2)    X
->                       neeche (1,1)    O  ->  dfs(1,1)
->
->           aage        (1,1) -> (2,1) -> (2,2)
->                                (2,1) -> (3,1)
->
->           (4,2)       O, vis nahi     dfs chala, (4,3) bhi vis
->           (4,3)       O, par vis      dobara nahi
->
-> STEP 2    saaton O vis                koi X nahi, board same
->
->
-> TASVEER 1
->
-> STEP 1    boundary pe O nahi          dfs ek baar bhi nahi chala
->
-> STEP 2    (2,1) (2,2) (3,1) (3,2)     vis nahi, chaaron X
-> ```
->
-> </details>
->
-> **Copy pe likh (tasveer 2):** upar ke board me sirf (0,1) ko X kar do.
->
-> - Ab DFS kahan se chalega?
-> - Kaun-kaun X banega?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - Sirf (4,2) se. Wo (4,3) ko bhi bacha leta.
-> - (1,1) (2,1) (2,2) (3,1). Inko kisi ne nahi chhua, ye chaaron X.
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-void dfs(int row, int col, vector<vector<int>> &vis, vector<vector<char>> &mat, vector<vector<int>> &dirs)
-{
-    vis[row][col] = 1;
-    int n = mat.size();
-    int m = mat[0].size();
-
-    for (auto &it : dirs)
-    {
-        int newRow = row + it[0];
-        int newCol = col + it[1];
-        if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m && !vis[newRow][newCol] && mat[newRow][newCol] == 'O')
-        {
-            dfs(newRow, newCol, vis, mat, dirs);
-        }
-    }
-}
-
-void fill(int n, int m, vector<vector<char>> &mat)
-{
-    vector<vector<int>> dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
-    vector<vector<int>> vis(n, vector<int>(m, 0));
-
-    for (int j = 0; j < m; j++)                  // first row + last row
-    {
-        if (!vis[0][j] && mat[0][j] == 'O')
-            dfs(0, j, vis, mat, dirs);
-        if (!vis[n - 1][j] && mat[n - 1][j] == 'O')
-            dfs(n - 1, j, vis, mat, dirs);
-    }
-
-    for (int i = 0; i < n; i++)                  // first column + last column
-    {
-        if (!vis[i][0] && mat[i][0] == 'O')
-            dfs(i, 0, vis, mat, dirs);
-        if (!vis[i][m - 1] && mat[i][m - 1] == 'O')
-            dfs(i, m - 1, vis, mat, dirs);
-    }
-
-    for (int i = 0; i < n; i++)                  // bache O jo vis nahi = surrounded -> X
-        for (int j = 0; j < m; j++)
-            if (!vis[i][j] && mat[i][j] == 'O')
-                mat[i][j] = 'X';
-}
+for j = 0 se m - 1
+    (0, j)        !vis && 'O'  ->  dfs            first row
+    (n - 1, j)    !vis && 'O'  ->  dfs            last row
+for i = 0 se n - 1
+    (i, 0)        !vis && 'O'  ->  dfs            first col
+    (i, m - 1)    !vis && 'O'  ->  dfs            last col
 ```
 
-</details>
+**dfs: is O se jude saare O pe vis**
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche wale PACIFIC ATLANTIC (LC-417) me. Wahi boundary se DFS, phir poora board, bas:
-> ```
-> ek vis                 ki jagah   do: pacificVisited, atlanticVisited
-> padosi 'O' ho          ki jagah   padosi ki height badi ya barabar   (prevCellVal saath bhejo)
-> !vis  &&  'O'  ->  X   ki jagah   dono vis true  ->  ans me daalo
-> ```
-
-**Milte-julte (mann ho to):** LC-1020 Number of Enclaves
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ PACIFIC ATLANTIC WATER FLOW (LC-417)
-
-**SAWAAL**
-
-m x n grid me har cell ki height di hai. PACIFIC samundar grid ke UPAR aur LEFT edge pe hai, ATLANTIC NEECHE aur RIGHT edge pe.
-Baarish ka paani ek cell se padosi cell (upar / neeche / left / right) me tabhi jaata hai jab padosi ki height <= is cell ki height ho.
-Wo saare cells lautao jahan se paani DONO samundar tak pahunch sake.
-
-**Example 1**
 ```
-Input:  heights = [[1,2,2,3,5],[3,2,3,4,4],[2,4,5,3,1],[6,7,1,4,5],[5,1,1,2,4]]
+vis[row][col] = 1;
+for (auto &it : dirs)
+    newRow = row + it[0];
+    newCol = col + it[1];
+    if (mat ke andar && !vis[newRow][newCol] && mat[newRow][newCol] == 'O')
+        dfs(newRow, newCol);                      "andar" PEHLE dekho, mat baad me, warna crash
+```
+
+**STEP 2: poora board, jo O bach gaya wo X**
+
+```
+for i, for j
+    if (!vis[i][j] && mat[i][j] == 'O')           boundary tak raasta nahi mila = ghira hua
+        mat[i][j] = 'X';
+```
+
+Teeno jagah wahi shart: `!vis && 'O'`. STEP 1 me us pe dfs, STEP 2 me us pe X.
+
+Upar ke example me boundary pe ek hi O hai, (3,1). Uske padosi sab X, to sirf wahi vis hua.
+Beech ke teen O ko kisi ne nahi chhua, teeno X.
+
+[CODE](../13_GRAPHS/14_surrounded_regions.cpp)
+
+---
+
+## 7. PACIFIC ATLANTIC WATER FLOW (LC-417)
+
+Har cell ki height. PACIFIC upar aur left kinare pe, ATLANTIC neeche aur right kinare pe.
+Paani padosi me tabhi jaata jab padosi ki height <= meri height.
+Wo cell lautao jahan se paani DONO samundar tak pahunche.
+
+```
+Input:  1 2 2 3 5
+        3 2 3 4 4
+        2 4 5 3 1
+        6 7 1 4 5
+        5 1 1 2 4
 Output: [[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]
-Kyun:   (1,3) = 4:  upar (0,3) = 3 pe gira -> first row -> PACIFIC
-                    right (1,4) = 4 pe gira -> last col -> ATLANTIC      dono -> ans
 ```
 
-**Example 2**
+**Pehchaan:** "kinare tak pahunche" = har cell se dhoondhna bahut kaam. Kinare se ULTA andar chalo.
+
+**Upar SURROUNDED ki chaal copy kar (boundary se DFS, phir poora board), bas:**
+
 ```
-Input:  heights = [[1,2],[4,3]]
-Output: [[0,1],[1,0],[1,1]]
-Kyun:   (0,0) = 1 PACIFIC ko chhoo raha, par dono padosi (2 aur 4) usse bade -> ATLANTIC nahi jaa sakta.
-```
+m = row, n = col                                  Surrounded me n row tha, yahan m
+ek vis ki jagah DO: pacificVisited, atlanticVisited
 
-**JOD ↑**
+STEP 1
+for j = 0 se n - 1                                Surrounded me yahan m - 1 tha: m / n ka matlab ulta hai
+    DFS(0, j,      INT_MIN, pacificVisited);      first row = PACIFIC
+    DFS(m - 1, j,  INT_MIN, atlanticVisited);     last row  = ATLANTIC
+for i = 0 se m - 1
+    DFS(i, 0,      INT_MIN, pacificVisited);      first col = PACIFIC
+    DFS(i, n - 1,  INT_MIN, atlanticVisited);     last col  = ATLANTIC
+                                                  INT_MIN: boundary ka cell kisi bhi height ka ho, ruke nahi
 
-<details open><summary>Jod dekh</summary>
-
-upar SURROUNDED REGIONS ka bhai.
-- Surrounded me har O se dhoondha nahi, boundary se andar chale. Yahan har cell se dono samundar dhoondhoge, ya samundar se andar?
-- Surrounded me padosi me jaane ki shart 'O' thi. Yahan kya hogi?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala SURROUNDED REGIONS ki hi chaal (boundary se DFS, phir poora board), DFS ka andar alag
->
-> ```
-> board:
->
->                    ~~~~~~~~~~~~~~  PACIFIC  ~~~~~~~~~~~~~~
->
->                    j = 0    j = 1    j = 2    j = 3    j = 4
->
->          i = 0       1        2        2        3        5
->
->          i = 1       3        2        3        4        4
->
-> PACIFIC  i = 2       2        4        5        3        1        ATLANTIC
->
->          i = 3       6        7        1        4        5
->
->          i = 4       5        1        1        2        4
->
->                    ~~~~~~~~~~~~~~  ATLANTIC  ~~~~~~~~~~~~~~
->
-> ek cell, (1,3) = 4:
-> PACIFIC:   (1,3) = 4  ->  upar (0,3) = 3    4 se 3 pe paani gira, (0,3) first row = PACIFIC
-> ATLANTIC:  (1,3) = 4  ->  right (1,4) = 4   barabar, paani gaya, (1,4) last col = ATLANTIC
-> dono -> (1,3) ans me
->
-> m = row,  n = col                              (Surrounded me n row tha)
-> DO vis, saare false: pacificVisited, atlanticVisited
-> ```
->
-> **STEP 1: boundary se dfs, WAHI do loop** (har cell se dhoondhna = bahut kaam, isliye ULTA chal)
->
-> ```
-> for j = 0 se n - 1
->     DFS(0, j,      INT_MIN, pacificVisited);       first row
->     DFS(m - 1, j,  INT_MIN, atlanticVisited);      last row
->
-> for i = 0 se m - 1
->     DFS(i, 0,      INT_MIN, pacificVisited);       first col
->     DFS(i, n - 1,  INT_MIN, atlanticVisited);      last col
->
->                            INT_MIN kyun: boundary cell height pe kabhi na ruke
-> ```
->
-> **DFS(row, col, prevCellVal, vis)** (prevCellVal = jis cell se aaye uski height)
->
-> ```diff
->     if (heights ke bahar) return;                          bahar PEHLE, heights baad me
->
-> -   if (prevCellVal > heights[row][col] && vis[row][col]) return;   FISLA: && likha, DFS ruka hi nahi
->     if (prevCellVal > heights[row][col] || vis[row][col]) return;   rukne ko koi EK wajah kaafi
->
->     vis[row][col] = true;
->
->     for (auto &it : dirs)
->         newRow = row + it[0];
->         newCol = col + it[1];
->         DFS(newRow, newCol, heights[row][col], vis);       padosi ka pichhla main hoon
-> ```
->
-> **Padosi bada ya barabar kyun:** ulta chal rahe, paani asal me padosi se MERE pe girega.
->
-> **STEP 2: poora board, dono vis wala ans me**
->
-> ```
-> for i, for j
->     if (pacificVisited[i][j] && atlanticVisited[i][j])
->         ans.push_back({i, j});
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> ```
-> (0,2) = 2     neeche (1,2) = 3     2 <= 3 haan     (1,2) bhi PACIFIC
->                                                    3 pe gira paani 2 pe aayega, 2 se PACIFIC
->
-> (0,4) = 5     neeche (1,4) = 4     5 <= 4 nahi     is raaste se band
->                                                    4 pe gira paani 5 pe chadh nahi sakta
->
-> (1,4) doosre raaste se:   (0,3) = 3  ->  (1,3) = 4  ->  (1,4) = 4     pahunch gaya
->
-> STEP 2        (1,3)     dono T               ans me
->               (0,0)     sirf pacific T       nahi
-> ```
->
-> </details>
->
-> <details><summary>TASVEER: dono vis poore bhare hue (khol)</summary>
->
-> T = yahan se paani pahunchta
->
-> ```
-> pacificVisited                     atlanticVisited                    dono T = ans
-> (first row + first col se DFS)     (last row + last col se DFS)
->
->        j=0 j=1 j=2 j=3 j=4               j=0 j=1 j=2 j=3 j=4               j=0 j=1 j=2 j=3 j=4
-> i = 0   T   T   T   T   T        i = 0   .   .   .   .   T        i = 0   .   .   .   .   *
-> i = 1   T   T   T   T   T        i = 1   .   .   .   T   T        i = 1   .   .   .   *   *
-> i = 2   T   T   T   .   .        i = 2   .   .   T   T   T        i = 2   .   .   *   .   .
-> i = 3   T   T   .   .   .        i = 3   T   T   T   T   T        i = 3   *   *   .   .   .
-> i = 4   T   .   .   .   .        i = 4   T   T   T   T   T        i = 4   *   .   .   .   .
-> ```
->
-> `*` wale 7 = Example 1 ka jawab.
->
-> </details>
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ PREV\ =\ MERI\ HEIGHT,\ PADOSI\ KI\ NAHI}}}$
->
-> ```
-> [1, 2, 3],  1 pe khade.  Padosi 2 ka "pichhla" main hoon, yaani 1
->
-> heights[row][col]          padosi ko MERI height mili, 1 <= 2, aage jao          SAHI
-> heights[newRow][newCol]    padosi apne aap se tulna karega, 2 <= 2 hamesha       GALAT
->                            aur newRow abhi bahar bhi ho sakta, crash
-> ```
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<vector<int>> dirs = {{1, 0}, {-1, 0}, {0, -1}, {0, 1}};
-void DFS(vector<vector<int>> &heights, int row, int col, int prevCellVal, vector<vector<bool>> &vis)
-{
-    if (row < 0 || row >= heights.size() || col < 0 || col >= heights[0].size())
-    {
-        return;
-    }
-
-    // ★ samundar se andar chal rahe (ulta): prev = jahan se aaya, ye cell = padosi. Padosi chhota = uska paani prev pe nahi chadhta
-    //   (0,4) = 5 = prev, neeche (1,4) = 4: 5 > 4 -> return · (0,2) = 2 = prev, neeche (1,2) = 3: 2 > 3 nahi -> aage
-    if (prevCellVal > heights[row][col] || vis[row][col])     // ★ ulta: padosi chhota = paani wahan se mere pe nahi aata
-    {
-        return;
-    }
-
+DFS(row, col, prevCellVal, vis)                   prevCellVal = jis cell se aaye uski height
+    if (heights ke bahar) return;                 bahar PEHLE
+    if (prevCellVal > heights[row][col] || vis[row][col]) return;
+                                                  rukne ko EK wajah kaafi, isliye ||. && likha to rukta hi nahi
     vis[row][col] = true;
     for (auto &it : dirs)
-    {
-        int newRow = row + it[0];
-        int newCol = col + it[1];
+        DFS(newRow, newCol, heights[row][col], vis);      padosi ka "pichhla" MAIN hoon: MERI height bhejo
 
-        DFS(heights, newRow, newCol, heights[row][col], vis);   // ★ ab prev = meri height
-    }
-}
-
-vector<vector<int>> pacificAtlantic(vector<vector<int>> &heights)
-{
-    int m = heights.size();
-    int n = heights[0].size();
-
-    vector<vector<int>> ans;
-
-    vector<vector<bool>> pacificVisited(m, vector<bool>(n, false));
-    vector<vector<bool>> atlanticVisited(m, vector<bool>(n, false));
-
-    for (int j = 0; j < n; j++)
-    {
-        // ★ prev = INT_MIN: boundary ka cell kisi bhi height ka ho, prevCellVal > heights false hi rahe, boundary hamesha T
-        //   prev bada hota (maan lo 3) to (0,0) = 1 pe 3 > 1 -> return, boundary hi chhoot jaata
-        DFS(heights, 0, j, INT_MIN, pacificVisited);           // first row -> PACIFIC
-        DFS(heights, m - 1, j, INT_MIN, atlanticVisited);      // last row  -> ATLANTIC
-    }
-
-    for (int i = 0; i < m; i++)
-    {
-        DFS(heights, i, 0, INT_MIN, pacificVisited);           // first col -> PACIFIC
-        DFS(heights, i, n - 1, INT_MIN, atlanticVisited);      // last col  -> ATLANTIC
-    }
-
-    for (int i = 0; i < m; i++)
-    {
-        for (int j = 0; j < n; j++)
-        {
-            if (pacificVisited[i][j] && atlanticVisited[i][j])
-            {
-                ans.push_back({i, j});
-            }
-        }
-    }
-    return ans;
-}
+STEP 2
+if (pacificVisited[i][j] && atlanticVisited[i][j]) ans.push_back({i, j});
 ```
 
-</details>
+**`prevCellVal > height` pe ruko, ye ulta kyun lagta hai**
 
-**Milte-julte (mann ho to):** LC-1020 Number of Enclaves
-
-<br>
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: BOUNDARY SE ULTA DFS  ────────────</b></p>
-
-<br>
-<br>
-<br>
-<br>
-
-<br>
-
-#### ── AKELA SAWAAL: ROTTING ORANGES ──
-
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: SAARE 2 pehle hi queue me (ek saath sadna shuru), aur `sz` wala loop = ek minute.**
-
-### ▸ ROTTING ORANGES (LC-994)
-
-**SAWAAL**
-
-Ek grid me 0 = khaali, 1 = taaza santra, 2 = sada santra.
-Har minute har sada santra apne 4 taraf ke taaze santron ko sada deta hai.
-Saare santre sadne me kam se kam kitne minute lagenge, wo lautao. Kabhi na sad paayein to -1.
-
-**Example 1**
 ```
-Input:  grid = [[2,1,1],[1,1,0],[0,1,1]]
-Output: 4
-Kyun:   2 1 1
+Hum samundar se andar chal rahe hain. Asli paani ulti taraf behta hai: padosi se MERE pe girega.
+To padosi mujhse bada ya barabar hona chahiye.
+
+(0,2) = 2 se neeche (1,2) = 3 :   2 > 3 nahi, aage jao.    3 pe gira paani 2 pe aayega, wahan se PACIFIC
+(0,4) = 5 se neeche (1,4) = 4 :   5 > 4, ruk jao.          4 pe gira paani 5 pe chadh nahi sakta
+```
+
+`heights[newRow][newCol]` bheja to padosi apne aap se tulna karega (hamesha chalega), aur newRow bahar bhi ho sakta.
+
+[CODE](../13_GRAPHS/15_pacific_atlantic.cpp)
+
+---
+
+## 8. ROTTING ORANGES (LC-994)
+
+Grid me 0 = khaali, 1 = taaza santra, 2 = sada santra. Har minute har sada santra apne 4 taraf ke taazon ko sada deta.
+Sab sadne me kam se kam kitne minute? Koi kabhi na sade to -1.
+
+```
+Input:  2 1 1
         1 1 0
         0 1 1
-        min 1: (0,1), (1,0) sade · min 2: (0,2), (1,1) · min 3: (2,1) · min 4: (2,2).
-        4 minute me sab sad gaye.
+Output: 4
 ```
 
-**Example 2**
+**Pehchaan:** "kam se kam minute" + kai jagah se EK SAATH failna = saare sade pehle hi queue me, aur ek round = ek minute.
+
+**TEMPLATE** (yahi "ek round = ek kadam" wala BFS)
+
 ```
-Input:  grid = [[2,1,1],[0,1,1],[1,0,1]]
-Output: -1
-Kyun:   2 1 1
-        0 1 1
-        1 0 1
-        (2,0) wala santra: upar (1,0) khaali, right (2,1) khaali. Sadan kabhi pahunchti hi nahi.
-        ek santra hamesha taaza rahega, isliye -1.
-```
+for i, for j
+    if (grid[i][j] == 2) q.push({i, j});     SADE daalo, taaze nahi: failate sade hain. Saare ek saath
 
-**Example 3**
-```
-Input:  grid = [[0,2]]
-Output: 0
-Kyun:   koi taaza santra hai hi nahi. Kuch sadana baaki nahi, 0 minute.
-```
+int mins = 0;
+while (!q.empty())
+    int sz = q.size();                       pehle pakdo: andar push hoga to size badal jaayega
+    while (sz--)                             sirf IS minute wale. Ye loop na ho to minute gin hi nahi sakte
+        row, col = q.front();  q.pop();      pehle padho, phir pop
+        for (auto &it : dirs)
+            nR = it[0] + row,  nC = it[1] + col
+            if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1)
+                grid[nR][nC] = 2;            push ke saath hi sada do, warna doosra sada bhi ise daal deta
+                q.push({nR, nC});
+    mins++;                                  while (sz--) ke BAHAR: ek poora round = ek minute
 
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
-> 2  1  1
-> 1  1  0
-> 0  1  1            2 = sada, 1 = taaza        jawab 4
->
-> m = row, n = col,  dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}}
->
-> har cell pe:
-> -   if (grid[i][j] == 1) q.push({i, j});   FISLA: taaze daal diye the, failate to SADE hain
->     if (grid[i][j] == 2) q.push({i, j});     saare SADE ek saath
->
-> int mins = 0;
-> while (!q.empty())
->     int sz = q.size();             andar push hoga, isliye size pehle pakdo
->
-> -   ye loop likha hi nahi tha   FISLA: seedha BFS chala, kitne minute hue pata hi nahi
->     while (sz--)
->         row, col = q.front();  q.pop();
->         for (auto &it : dirs)
->             nR = it[0] + row,  nC = it[1] + col
->             if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1)
->                 grid[nR][nC] = 2;     PUSH ke saath hi mark
->                 q.push({nR, nC});
->
->     mins++;                        while (sz--) ke BAHAR.   ek round = ek minute
->
-> har cell pe:
->     if (grid[i][j] == 1) return -1;        koi taaza bach gaya
->
-> return mins == 0 ? mins : mins - 1;        aakhri round kisi ko nahi sadata, isliye - 1
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> round    nikla            naye sade          mins
->   1      (0,0)            (0,1) (1,0)          1
->   2      (0,1) (1,0)      (0,2) (1,1)          2
->   3      (0,2) (1,1)      (2,1)                3
->   4      (2,1)            (2,2)                4
->   5      (2,2)            koi nahi             5         5 - 1 = 4
->
-> [[0]]    loop chala hi nahi, mins 0.   0 - 1 = -1 galat, isliye 0 hi lautao
-> ```
->
-> </details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int orangesRotting(vector<vector<int>> &grid) {   // tree LEVEL-ORDER grid pe; har level = 1 minute
-    queue<pair<int, int>> q;
-    int m = grid.size();
-    int n = grid[0].size();
-    for (int i = 0; i < m; i++) {
-        for (int j = 0; j < n; j++) {
-            if (grid[i][j] == 2)
-                q.push({i, j});             // ★ MULTI-SOURCE = level-0 (saare rotten PEHLE)
-        }
-    }
-    vector<vector<int>> dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};   // 4-dir
-    int mins = 0;
-    while (!q.empty()) {
-        int sz = q.size();                  // while se PEHLE pakdo: andar push se size badalta
-        while (sz--) {                      // sz baar = sirf is minute wale rotten
-            int row = q.front().first;
-            int col = q.front().second;
-            q.pop();                        // pehle row / col padho, PHIR pop
-            for (auto &it : dirs) {
-                int nR = it[0] + row;
-                int nC = it[1] + col;
-                if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1) {   // bounds PEHLE
-                    grid[nR][nC] = 2;       // ★ push ke saath hi 2: warna doosra rotten bhi push karta
-                    q.push({nR, nC});
-                }
-            }
-        }
-        mins++;                             // poora level = 1 minute (while(sz--) ke BAHAR)
-    }
-    for (int i = 0; i < m; i++) {
-        for (int j = 0; j < n; j++) {
-            if (grid[i][j] == 1)
-                return -1;                  // fresh bacha -> impossible
-        }
-    }
-    return mins == 0 ? mins : mins - 1;     // ★ last level extra -> -1. EDGE: koi santra hi nahi ->
-}                                           //   mins = 0 -> mins-1 = -1 galat, sahi 0
+for i, for j
+    if (grid[i][j] == 1) return -1;          koi taaza bach gaya: us tak sadan pahunchi hi nahi
+return mins == 0 ? mins : mins - 1;
 ```
 
-</details>
+**Aakhir me `mins - 1` kyun**
 
-**Milte-julte (mann ho to):** LC-542 01 Matrix · LC-1162 As Far from Land as Possible
+```
+round    nikle            naye sade          mins
+  1      (0,0)            (0,1) (1,0)          1
+  2      (0,1) (1,0)      (0,2) (1,1)          2
+  3      (0,2) (1,1)      (2,1)                3
+  4      (2,1)            (2,2)                4
+  5      (2,2)            koi nahi             5        aakhri round khaali gaya, 5 - 1 = 4
 
+[[0]] :  loop chala hi nahi, mins 0.   0 - 1 = -1 galat hota, isliye 0 pe 0 hi lautao
+```
 
+[CODE](../13_GRAPHS/04_rotting_oranges.cpp)
 
-<br>
-<br>
-<br>
-<br>
+---
 
-#### ── AKELA SAWAAL: WORD LADDER ──
+## 9. WORD LADDER (LC-127)
 
-> [!CAUTION]
-> **Arpan bhai, ye bhi AKELA hai, iski apni trick: padosi list me nahi diye; har character ko a se z badlo, set me mila = padosi. Mila to set se HATAO.**
+beginWord, endWord, wordList. Har kadam pe ek character badlo, beech ka har word list me ho.
+Sabse chhote raaste me kitne word (begin bhi gino)? Na pahunche to 0.
 
-### ▸ WORD LADDER (LC-127)
-
-**SAWAAL**
-
-beginWord, endWord aur ek wordList di hai.
-Har kadam pe sirf ek character badal sakte ho, aur beech ka har word wordList me hona chahiye.
-beginWord se endWord tak sabse chhote raste me kitne word aate hain (beginWord bhi gino), wo lautao.
-Na pahunch sako to 0.
-
-**Example 1**
 ```
 Input:  beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]
-Output: 5
-Kyun:   hit -> hot -> dot -> dog -> cog: har kadam pe ek character badla.
-        begin aur end dono gine to 5 word. Isse chhota koi rasta nahi.
+Output: 5        (hit -> hot -> dot -> dog -> cog)
 ```
 
-**Example 2**
+**Pehchaan:** "sabse chhota raasta" = BFS. Backtracking saare raaste ghoomta; BFS me jo pehli baar mila wahi sabse chhota.
+Padosi kahin diye nahi: har character ko a se z badlo, set me mila = padosi.
+
+**TEMPLATE**
+
 ```
-Input:  beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log"]
-Output: 0
-Kyun:   "cog" wordList me hai hi nahi. Aakhri kadam kabhi nahi le sakte, isliye 0.
-```
+unordered_set<string> st(begin(wordList), end(wordList));     set = list bhi, vis bhi
+q.push({beginWord, 1});                      1: begin khud ek word hai
+st.erase(beginWord);                         warna list me hua to dobara aa jaata
 
-**Example 3**
-```
-Input:  beginWord = "a", endWord = "c", wordList = ["a","b","c"]
-Output: 2
-Kyun:   a -> c seedha ek character badal ke. 2 word (a aur c).
-```
+while (!q.empty())
+    word, steps = q.front();  q.pop();       steps saath me, isliye sz wala loop nahi chahiye
+    if (word == endWord) return steps;
+    for (int i = 0; i < word.size(); i++)
+        char original = word[i];
+        for (char ch = 'a'; ch <= 'z'; ch++)
+            word[i] = ch;
+            if (st.find(word) != st.end())
+                st.erase(word);              mila to set se HATAO: yahi vis hai
+                q.push({word, steps + 1});
+        word[i] = original;                  wapas rakho, phir agla i
 
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> Grill me pehle backtracking dimaag me aaya. Par kam se kam kadam = level by level = BFS (hit -> hot -> dot ...).
->
-> **Raasta:** sawaal me "sabse chhote raste" pe ungli rakho.
->
-> - Neeche ke template wale trace me cog pehli baar kis steps pe mila?
-> - Uske baad bhi doosre raaste dekhne padenge?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 5 pe.
-> - Nahi, wahi sabse chhota hai. Ruk jao.
-> - Level by level = BFS. Backtracking saare raaste ghoomta.
->
-> </details>
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar ROTTING ORANGES ka DOOR ka bhai: sirf "har level = ek kadam" wali ginti same hai. Shuruaat kitni jagah se, aur padosi kaise milenge, dono alag.
-- Rotting me padosi grid ke 4 cells pehle se taiyaar the aur har level = ek minute. Yahan padosi kahin likhe hi nahi: kaun padosi hai, wo kaise dhoondhoge? aur level kya gin raha?
-- copy pe a -> c, list = [a,b,c] chala: level 1 me kaun, level 2 me kaun? c kis level pe mila?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```
-> begin = hit,  end = cog
-> list  = hot  dot  dog  lot  log  cog
-> hit -> hot -> dot -> dog -> cog        jawab 5
->
-> st = set me saari wordList         yahi vis bhi hai
->
-> q.push({beginWord, 1});            1 kyun: begin bhi ek word hai
-> st.erase(beginWord);               warna list me hua to dobara aa jaata
->
-> while (!q.empty())
->     word, steps = q.front();  q.pop();
->
->     if (word == endWord) return steps;
->
->     for (int i = 0; i < word.size(); i++)
->         char original = word[i];
->
->         for (char ch = 'a'; ch <= 'z'; ch++)
->             word[i] = ch;
->             if (st.find(word) != st.end())
->                 st.erase(word);
->                 q.push({word, steps + 1});     hit, i = 1:  hat, hbt ... hot mila, {hot, 2}
->
->         word[i] = original;        wapas rakho, warna i = 0 ke baad "zit" reh jaata,
->                                    phir i = 1 pe "zot", hot kabhi nahi milta
->
-> return 0;                          cog list me hi nahi
->
-> C++ ka SYNTAX:  unordered_set<string> st(begin(wordList), end(wordList));
-> ```
->
-> <details><summary>Poora dry run (khol)</summary>
->
-> ```
->         pop {hit, 1}   ->  hot         push {hot, 2}
->         pop {hot, 2}   ->  dot, lot    push {dot, 3} {lot, 3}
->         pop {dot, 3}   ->  dog         push {dog, 4}
->         pop {lot, 3}   ->  log         push {log, 4}
->         pop {dog, 4}   ->  cog         push {cog, 5}
->         pop {log, 4}   ->  cog bana     push kuch nahi
->         pop {cog, 5}   ==  endWord     return 5     (hit hot dot dog cog)
-> ```
->
-> </details>
->
-> <details><summary>log se bhi cog banta hai, phir push kyun nahi hua? (khol)</summary>
->
-> - cog ko dog ne pakda tha, usi waqt `st.erase(word)` se set se hat gaya.
-> - log ko set me cog mila hi nahi.
->
-> </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **steps saath me kyun:** har word khud jaanta hai wo kitne number ka word hai, `sz` wala loop nahi chahiye.
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int ladderLength(string beginWord, string endWord, vector<string> &wordList) {
-    unordered_set<string> st(begin(wordList), end(wordList));   // dict = lookup + visited dono
-    queue<pair<string, int>> q;
-    q.push({beginWord, 1});                 // begin = 1 word
-    st.erase(beginWord);                    // begin dobara na aaye
-    while (!q.empty()) {
-        string word = q.front().first;
-        int steps = q.front().second;
-        q.pop();
-        if (word == endWord)
-            return steps;
-        for (int i = 0; i < word.size(); i++) {
-            char original = word[i];
-            for (char ch = 'a'; ch <= 'z'; ch++) {
-                word[i] = ch;
-                if (st.find(word) != st.end()) {
-                    st.erase(word);         // ★ use karte hi ERASE = visited, alag visited-set nahi
-                    q.push({word, steps + 1});
-                }
-            }
-            word[i] = original;             // ★ RESTORE zaroori (warna word bigad jaata)
-                                            //   "hit" jagah 0 ghumane ke baad "zit"; restore nahi to jagah 1 pe 'o' = "zot",
-                                            //   "hot" kabhi nahi banta
-        }
-    }
-    return 0;                               // endWord dict me nahi -> 0
-}
+return 0;                                    cog list me tha hi nahi
 ```
 
-</details>
+**`word[i] = original` aur `erase` kyun**
 
-**Milte-julte (mann ho to):** LC-433 Minimum Genetic Mutation · LC-126 Word Ladder II
+```
+hit, i = 0 :  ait, bit ... zit.  Wapas 'h' na rakho to "zit" reh jaata,
+              phir i = 1 pe "zot" banta, "hot" kabhi nahi milta
 
+pop {dog, 4} :  cog mila, set se hataya, {cog, 5} daala
+pop {log, 4} :  log se bhi cog banta hai, par set me ab nahi, dobara nahi daala
+pop {cog, 5} :  endWord, return 5
+```
 
+[CODE](../13_GRAPHS/11_word_ladder.cpp)
 
-<br>
-<br>
-<br>
-<br>
+---
 
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: TOPO SORT  ════════</h2>
+## 10. COURSE SCHEDULE (LC-207)
 
-> [!CAUTION]
-> **Arpan bhai, neeche 2 sawaal EK HI PARIVAAR ke: Course Schedule (LC-207) -> Build Order (ready me se sabse chhota pehle).**
->
-> **OA me 2 baar aaya. OA se pehle ek nazar zaroor.**
+numCourses course. `[a, b]` = a padhne se pehle b zaroori. Kya saare course poore ho sakte hain?
 
-### ▸ COURSE SCHEDULE (LC-207)
-
-**SAWAAL**
-
-numCourses courses aur prerequisites diye hain, [a, b] ka matlab: a padhne se pehle b padhna zaroori hai.
-Kya saare course poore kiye ja sakte hain? true ya false lautao.
-
-**Example 1**
 ```
 Input:  numCourses = 2, prerequisites = [[1,0],[0,1]]
-Output: false
-Kyun:   1 ke liye 0 pehle chahiye, aur 0 ke liye 1 pehle chahiye = CYCLE.
-        dono ek doosre ka wait karte rahenge, koi shuru hi nahi hoga.
+Output: false        (1 ko 0 chahiye, 0 ko 1 chahiye = chakkar)
 ```
 
-**Example 2**
-```
-Input:  numCourses = 2, prerequisites = [[1,0]]
-Output: true
-Kyun:   pehle 0 padho (use kuch nahi chahiye), phir 1. Dono ho gaye.
-```
+**Pehchaan:** "pehle ye, phir wo" = indegree. `indegree[x]` = x se pehle kitne course abhi BACHE hain. 0 = abhi padh sakte.
 
-**Example 3**
-```
-Input:  numCourses = 3, prerequisites = [[1,0],[2,1],[0,2]]
-Output: false
-Kyun:   1 ko 0 chahiye, 2 ko 1 chahiye, 0 ko 2 chahiye: 0 -> 1 -> 2 -> 0 gol chakkar (CYCLE).
-        teeno me se kisi ko bina shart shuru nahi kar sakte.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** (Kahn BFS, topo)
->
-> ```
-> numCourses = 2
-> A: [[1,0]]           1 se pehle 0                  true
-> B: [[1,0],[0,1]]     1 se pehle 0, 0 se pehle 1    false
->
-> vector<int> indegree(numCourses, 0);     har course se pehle kitne bache
-> vector<int> ans;                         jo padh liye
->
-> for (auto &it : prerequisites)
->     int u = it[1];
->     int v = it[0];                       [1,0]: 0 pehle, isliye teer 0 -> 1
->     adj[u].push_back(v);
->     indegree[v]++;                       A: indegree [0, 1]         B: indegree [1, 1]
->
-> for (int i = 0; i < numCourses; i++)
->     if (indegree[i] == 0) q.push(i);     A: queue [0]               B: koi 0 nahi, queue khaali
->
-> while (!q.empty())
->     int node = q.front();  q.pop();
->     ans.push_back(node);                 A: 0 padh liya
->
->     for (auto &it : adj[node])
->         indegree[it]--;                  A: 1 ka indegree 0, ab wo bhi queue me
->         if (indegree[it] == 0) q.push(it);
->
-> return ans.size() == numCourses;         A: 2 == 2, true            B: 0 == 2 nahi, false
-> ```
->
-> Copy pe likh: 4 course, `[[1,0],[2,0],[3,1],[3,2]]`. Har kadam pe indegree aur queue kya?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> node      :  0   1   2   3
->
-> shuru        0   1   1   2      queue [0]
-> 0 nikla      0   0   0   2      queue [1, 2]
-> 1 nikla      0   0   0   1      queue [2]
-> 2 nikla      0   0   0   0      queue [3]
-> 3 nikla      0   0   0   0      queue khaali
-> ```
->
-> ans = 0 1 2 3, size 4 = numCourses, true.
->
-> </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **ginti kyun:** gol chakkar (CYCLE) wale kabhi ready nahi hote, isliye ans chhota reh jaata.
-
-<details><summary>TASVEER (e.g.) (khol)</summary>
+**TEMPLATE** (yahi aage Build Order me copy hoga)
 
 ```
-0 ----> 1
-^       |
-+-------+
-0 ko 1 chahiye, 1 ko 0 chahiye.
-Dono ka indegree 1 hai, kisi ka 0 nahi, isliye koi shuru hi nahi ho sakta -> false
+vector<int> indegree(numCourses, 0);
+for (auto &it : prerequisites)
+    int u = it[1];                           [1,0] = 1 se pehle 0.  Jo PEHLE padhna hai wo u
+    int v = it[0];
+    adj[u].push_back(v);                     teer u -> v, yaani 0 -> 1
+    indegree[v]++;                           v se pehle ek course aur
+
+for (int i = 0; i < numCourses; i++)
+    if (indegree[i] == 0) q.push(i);         jis pe koi shart nahi wahi shuru ho sakta. Kai ek saath ho sakte
+
+while (!q.empty())
+    int node = q.front();  q.pop();
+    ans.push_back(node);                     padh liya
+    for (auto &it : adj[node])
+        indegree[it]--;                      node ho gaya, to uske baad walon ki ek shart kam
+        if (indegree[it] == 0) q.push(it);   saari shart poori, ab ye ready
+
+return numCourses == ans.size();             chakkar wale kabhi 0 pe nahi aate, isliye ans chhota reh jaata
 ```
 
-</details>
+`vis` yahan nahi chahiye: node tabhi queue me jaata jab indegree 0 ho, aur wo ek hi baar hota.
 
-<details><summary><b>CODE</b> (poora)</summary>
+**Indegree 0 wale se hi kyun, aur ginti kyun milate**
 
-```cpp
-bool canFinish(int numCourses, vector<vector<int>> &prerequisites) {
-    unordered_map<int, vector<int>> adj;
-    vector<int> indegree(numCourses, 0);    // indegree = kitne prereq BACHE; 0 = ready
-    for (auto &it : prerequisites) {
-        int u = it[1];
-        int v = it[0];                      // edge u -> v (pre -> course)
-        adj[u].push_back(v);
-        indegree[v]++;                      // ★ v ka ek prereq aur
-    }
-    queue<int> q;
-    vector<int> ans;
-    for (int i = 0; i < numCourses; i++) {  // har course check: kai ek saath start ho sakte
-        if (indegree[i] == 0)
-            q.push(i);                      // koi prereq nahi -> queue
-    }
-    while (!q.empty()) {
-        int node = q.front();
-        q.pop();
-        ans.push_back(node);
-        for (auto &it : adj[node]) {
-            indegree[it]--;                 // ek prereq pura
-            if (indegree[it] == 0)
-                q.push(it);                 // sab pure -> ready
-        }
-    }
-    return ans.size() == numCourses;        // ★ cycle wale ka indegree KABHI 0 nahi -> queue me aate hi
-}                                           //   nahi -> size < n -> false
+```
+4 course, [[1,0],[2,0],[3,1],[3,2]]                    chakkar, [[1,0],[2,1],[0,2]]
+
+node        0  1  2  3      queue                      node      0  1  2
+shuru       0  1  1  2      [0]                        shuru     1  1  1      queue khaali
+0 nikla     0  0  0  2      [1, 2]
+1 nikla     0  0  0  1      [2]      3 abhi 2 ka wait   koi shuru hi nahi ho saka
+2 nikla     0  0  0  0      [3]                        ans me 0 course, 0 != 3, false
+3 nikla                     khaali
+ans = 0 1 2 3, 4 == 4, true
 ```
 
-</details>
+[CODE](../13_GRAPHS/06_course_schedule.cpp) (is file me `u = it[0]`, `v = it[1]` hai, teer ulte. Jawab same: chakkar ulta karo to bhi chakkar)
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Neeche wale BUILD ORDER me. Yahi code copy kar, bas:
-> ```
-> u = it[1], v = it[0]   ki jagah   u = it[0], v = it[1]     ([a -> b] = a pehle, phir b)
-> queue, front()         ki jagah   MIN-heap, top()          (ready me se chhota pehle)
-> true / false           ki jagah   ans, ya chakkar ho to {}
-> ```
+---
 
-**Milte-julte (mann ho to):** LC-210 Course Schedule II · LC-802 Find Eventual Safe States
+## 11. BUILD ORDER: ready me se SABSE CHHOTA pehle
 
+n module. `[a -> b]` = a banne ke baad hi b. Jo ready hain unme sabse chhote number wala pehle.
+Poora order lautao. Chakkar ho to khaali list.
 
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ BUILD ORDER — ready me se SABSE CHHOTA pehle
-
-**SAWAAL**
-
-n module hain (0 se n-1). [a -> b] ka matlab: a banne ke baad hi b ban sakta hai.
-Ek baar me ek hi module banta hai.
-Jo module ready hain (jinki saari dependency ban chuki), unme se sabse chhote number wala pehle banao.
-Poora order lautao. Cycle ho to khaali list.
-
-**Example 1**
 ```
-Input:  n = 4, edges = [0->1]
+Input:  n = 4, edges = [0 -> 1]
 Output: 0 1 2 3
-Kyun:   shuru me ready = {0, 2, 3} (1 ko 0 chahiye). Sabse chhota 0 bana.
-        ab 1 bhi ready: {1, 2, 3}. Sabse chhota 1, phir 2, phir 3.
-        (queue lagate to 0 2 3 1 aata: 1 baad me ready hua to line me peeche lagta)
 ```
 
-**Example 2**
-```
-Input:  n = 3, edges = [2->0, 1->0]
-Output: 1 2 0
-Kyun:   0 ko 1 aur 2 dono chahiye. Shuru me ready = {1, 2}.
-        sabse chhota 1, phir 2. Ab 0 ki saari dependency ban gayi, 0 aakhri.
-```
+**Pehchaan:** Course Schedule hi hai, bas ready walon me se CHHOTA pehle chahiye = queue ki jagah min-heap.
 
-**Example 3**
-```
-Input:  n = 4, edges = [3->1, 2->1, 1->0]
-Output: 2 3 1 0
-Kyun:   1 ko 2 aur 3 chahiye, 0 ko 1 chahiye. Shuru me ready = {2, 3}.
-        2 bana (1 abhi bhi 3 ka wait kar raha), phir 3. Ab 1 ready, phir 0.
+**Upar COURSE SCHEDULE copy kar, bas:**
+
+```diff
+- int u = it[0];  int v = it[1];               [a -> b] = a pehle. Course Schedule me ulta likha tha
+  priority_queue<int, vector<int>, greater<int>> pq;      queue ki jagah MIN-heap
+  int node = pq.top();  pq.pop();              heap me top(), front() nahi
+  vector<int> ans;                             khaali rakho. ans(n, 0) + push_back se size 2n ho jaata
+  if (ans.size() == n) return ans;
+  return {};                                   chakkar tha
 ```
 
-**Example 4**
-```
-Input:  n = 2, edges = [0->1, 1->0]
-Output: []
-Kyun:   0 ko 1 chahiye, 1 ko 0 chahiye = CYCLE. Koi ready hi nahi, khaali list.
-```
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar COURSE SCHEDULE ka bhai.
-- Course Schedule me ready course queue me jis order me aaye usi order me nikle. Yahan ready me se kaun pehle nikalna hai?
-- copy pe n=4, [3->1, 2->1, 1->0] bana: shuru me ready kaun, unme se pehle kaun banega? 1 kab ready hua?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala COURSE SCHEDULE hi copy kar, bas queue ki jagah MIN-heap, taaki ready me se sabse chhota pehle nikle
->
-> ```
-> n = 6        5 -> 2 -> 3 -> 1
->              5 -> 0
->              4 -> 0
->              4 -> 1                jawab  4 5 0 2 3 1
->
-> for (auto &it : deps)
->     int u = it[0];
->     int v = it[1];                 [a -> b] = a pehle. Course Schedule me ulta tha
->     adj[u].push_back(v);
->     indegree[v]++;
->
-> priority_queue<int, vector<int>, greater<int>> pq;          chhota pehle nikle
-> indegree 0 wale pq me:  4, 5
->
-> vector<int> ans;                   khaali, (n, 0) nahi: push_back se size 2n ho jaata
->
-> while (!pq.empty())
->     int node = pq.top();  pq.pop();        heap me top(), front() nahi
->     ans.push_back(node);
->
->     for (auto &it : adj[node])
->         indegree[it]--;
->         if (indegree[it] == 0) pq.push(it);
->
-> if (ans.size() == n) return ans;
-> return {};                         cycle tha
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> pq me 4 5     4 nikla     0 ko abhi 5 chahiye, 1 ko 3
-> pq me 5       5 nikla     0 aur 2 ready
-> pq me 0 2     0 nikla     chhota pehle. Queue hoti to 2 pehle aa jaata
-> pq me 2       2 nikla     3 ready
-> pq me 3       3 nikla     1 ready
-> pq me 1       1 nikla     ans = 4 5 0 2 3 1
-> ```
->
-> </details>
->
-> **Copy pe likh:** n = 4, edges = `[0->1]`. Queue rakhi to order 0 2 3 1 aata.
->
-> - Heap se kya aayega?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 0 nikalte hi 1 ready. Ab heap me 1, 2, 3.
-> - Sabse chhota 1, isliye order 0 1 2 3.
->
-> </details>
-
-<details><summary>TASVEER (e.g.) (khol)</summary>
+**Ye laal kyun:** upar wala code copy karte waqt yahi line chupke se galat reh jaati hai.
 
 ```
-0 ----> 1        2        3
-(1 ko 0 chahiye, 2 aur 3 pe koi shart nahi)
+Course Schedule   [1, 0]     1 se pehle 0 chahiye.   Pehle wala it[1] pe hai, to u = it[1]
+Build Order       [0 -> 1]   0 ke baad 1 banega.     Pehle wala it[0] pe hai, to u = it[0]
 
-ready   = {0, 2, 3}   -> sabse chhota 0 bano
-0 bana  -> 1 bhi ready = {1, 2, 3} -> 1 -> 2 -> 3
-ans     = 0 1 2 3
+it[1] hi chhod diya to n = 4, [0 -> 1] pe 1 0 2 3 aata.  Sahi 0 1 2 3
 ```
 
-```
-MIN-heap: ready me sabse chhota upar
-n = 4, [0 -> 1]
-
-                                  (0)      (1)     (2)     (3)
-                                   ^        ^       ^       ^
-        .---.   .---.   .---.    .-|-.    .-|-.   .-|-.   .-|-.
-        |  0|   |  0|   |  0|    |  0|    |  1|   |  2|   |  3|
-        '---'   |  2|   |  2|    |  2|    |  2|   |  3|   '---'
-                '---'   |  3|    |  3|    |  3|   '---'
-                        '---'    '---'    '---'
-daala : +0      +2      +3      phir +1
-
-ans = 0 1 2 3
-```
-
-</details>
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-vector<int> buildOrder(int n, vector<vector<int>> &deps) {
-    vector<int> indegree(n, 0);
-    unordered_map<int, vector<int>> adj;
-    for (auto &it : deps) {
-        int u = it[0];
-        int v = it[1];
-        adj[u].push_back(v);
-        indegree[v]++;
-    }
-    priority_queue<int, vector<int>, greater<int>> pq;   // ★ min-heap: sabse chhota top
-    for (int i = 0; i < n; i++) {           // (id string ho -> heap <string>)
-        if (indegree[i] == 0)
-            pq.push(i);
-    }
-    vector<int> ans;                        // KHAALI se: ans(n,0) + push_back = size 2n, galat
-    while (!pq.empty()) {
-        int node = pq.top();                // n=4, [0->1]: heap {0,2,3} -> 0 -> 1 ready -> {1,2,3}
-        pq.pop();                           //   = 0 1 2 3 (queue hota to 0 2 3 1 -> GALAT)
-        ans.push_back(node);
-        for (auto &it : adj[node]) {
-            indegree[it]--;
-            if (indegree[it] == 0)
-                pq.push(it);
-        }
-    }
-    if (ans.size() == n)
-        return ans;
-    return {};                              // loop / self-loop [0->0] -> indegree kabhi 0 nahi -> khaali
-}
-```
-
-</details>
-
-
-
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: TOPO SORT  ────────────</b></p>
-
-<br>
-<br>
-<br>
-<br>
-
-#### ── AKELA SAWAAL: CLONE GRAPH ──
-
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai, iski apni trick: map me purana -> naya. Naya nahi bana to banao, phir naye JODO.**
-
-### ▸ CLONE GRAPH (LC-133)
-
-**SAWAAL**
-
-Ek juda hua (connected), bina disha wala graph ka ek node diya hai.
-Poore graph ki nayi copy (deep copy) banao: naye node aur naye neighbours.
-Copy ka wahi node lautao.
-
-**Example 1**
-```
-Input:  adjList = [[2,4],[1,3],[2,4],[1,3]]
-Output: [[2,4],[1,3],[2,4],[1,3]]   (sab naye node)
-Kyun:   square 1-2-3-4-1: node 1 ke padosi 2, 4 · node 2 ke 1, 3 · node 3 ke 2, 4 · node 4 ke 1, 3.
-        shakal wahi dikhegi, par har node ka naya clone,
-        aur clone ke neighbours bhi clone hi, purane nahi.
-```
-
-**Example 2**
-```
-Input:  adjList = [[]]
-Output: [[]]
-Kyun:   ek hi node 1, koi padosi nahi. Uska ek naya clone, padosi list khaali.
-```
-
-**Example 3**
-```
-Input:  adjList = []
-Output: []
-Kyun:   graph khaali, node hi nahi mila (null). Copy bhi khaali.
-```
-
-**Example 4**
-```
-Input:  adjList = [[2],[1]]
-Output: [[2],[1]]   (sab naye node)
-Kyun:   1 aur 2 ek doosre ke padosi. Dono ke naye clone, aur 1' ka padosi 2' (purana 2 nahi).
-```
-
-> [!CAUTION]
-> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
->
-> "Deep copy" sun ke Copy List with Random Pointer pe gaya. Pehle dekh: node me `neighbors` hai ya `next + random`?
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = PATH EXISTS ka BFS copy kar, bas `vis` ki jagah `mp`: purana node -> naya node
->
-> ```
-> purana:   1 ----- 2
-> naya:     1'      2'               1' ki list me 2' ho, purana 2 nahi
->
-> if (!node) return nullptr;
->
-> unordered_map<Node *, Node *> mp;
-> Node *clone = new Node();
-> clone->val = node->val;
-> mp[node] = clone;                  warna neeche mp[curr] NULL, crash
-> q.push(node);                      mp: 1 -> 1'
->
-> while (!q.empty())
->     Node *curr = q.front();  q.pop();      1 nikla
->
->     for (auto &it : curr->neighbors)
->
->         if (mp.find(it) == mp.end())       find se poochho, mp[it] khaali entry bana deta
->             Node *newClone = new Node();
->             newClone->val = it->val;
->             mp[it] = newClone;             padosi 2 mp me nahi: 2' banaya
->             q.push(it);
->
->         mp[curr]->neighbors.push_back(mp[it]);     if ke BAHAR: node ek baar banta, jod har edge pe
->
-> return mp[node];
-> ```
->
-> Copy pe likh: 1-2, 2-3, 3-4, 4-1 (chaukor). 1 se shuru, har pop pe map me kya juda?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> ```
-> shuru      1 juda
-> pop 1      2 aur 4 jude
-> pop 2      3 juda
-> pop 4      naya kuch nahi, sirf jodna
-> pop 3      naya kuch nahi, sirf jodna
-> ```
->
-> </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **map kyun:** do kaam ek saath. Dekh chuke ya nahi, aur purane ka naya kaun hai.
-
-<details><summary>TASVEER (e.g.) (khol)</summary>
+**Heap kyun, queue kyun nahi**
 
 ```
-purana:  1 --- 2        copy:  1' --- 2'
-         |     |               |      |
-         4 --- 3               4' --- 3'
-copy ke node naye; 1' ke padosi 2', 4' (purane 2, 4 nahi)
+n = 4, [0 -> 1]      shuru me ready: 0, 2, 3
+heap  :  0 nikla, 1 ready hua.  Ab heap me 1 2 3, sabse chhota 1.      0 1 2 3   sahi
+queue :  0 nikla, 1 ready hua, par line me 2 aur 3 ke peeche laga.     0 2 3 1   galat
 ```
 
-</details>
+[CODE](../13_GRAPHS/12_build_order_smallest_first.cpp)
 
-<details><summary><b>CODE</b> (poora)</summary>
+---
 
-```cpp
-Node *cloneGraph(Node *node) {
-    if (!node)
-        return nullptr;                     // khaali graph
-    unordered_map<Node *, Node *> mp;       // purana (A) -> clone (A'); value hi clone
-    queue<Node *> q;
-    Node *clone = new Node();
-    clone->val = node->val;
-    mp[node] = clone;                       // ★ seed bhi map me: warna neeche mp[curr] = NULL, crash
-    q.push(node);
-    while (!q.empty()) {
-        Node *curr = q.front();
-        q.pop();
-        for (auto &it : curr->neighbors) {
-            if (mp.find(it) == mp.end()) {  // (a) BANANA. find se check: mp[it] khaali entry bana deta
-                Node *newClone = new Node();
-                newClone->val = it->val;
-                mp[it] = newClone;
-                q.push(it);                 // push sirf naye pe: warna cycle me infinite loop
-            }
-            mp[curr]->neighbors.push_back(mp[it]);   // ★ (b) JODNA: A' ki list me B'
-        }                                   // clone pehle se ho tab bhi edge jodni hai
-    }
-    return mp[node];                        // start node ka clone = naye graph ka shuru
-}
-// DFS: recursion + same map -> map me hai? return; nahi -> clone + map -> har nbr recurse + jodo
+## 12. CLONE GRAPH (LC-133)
+
+Ek jude hue graph ka ek node diya. Poore graph ki nayi copy banao: naye node, naye neighbors.
+
+```
+Input:  adjList = [[2,4],[1,3],[2,4],[1,3]]        (chaukor 1-2-3-4-1)
+Output: wahi shakal, par saare node naye
 ```
 
-</details>
+**Pehchaan:** "deep copy" + node me `neighbors` list. (`next + random` ho to wo Linked List wala sawaal hai.)
 
-**Milte-julte (mann ho to):** LC-138 Copy List with Random Pointer
+**TEMPLATE** = PATH EXISTS ka BFS, bas `vis` ki jagah `mp`: purana node -> naya node
 
-
-
-<br>
-<br>
-<br>
-<br>
-
-<h2 align="center" style="color:#ff7b72">════════  PARIVAAR: WEIGHTED SHORTEST PATH  ════════</h2>
-
-> [!CAUTION]
-> **Arpan bhai, neeche 3 sawaal EK HI PARIVAAR ke: Dijkstra -> Cheapest Flights Within K Stops (LC-787) -> Min Cost to Connect All Points (LC-1584, Prim).**
-
-### ▸ DIJKSTRA
-
-**SAWAAL**
-
-n node, bina disha wale weight wale edges {u, v, w} aur ek source diya hai.
-Source se har node tak pahunchne ka sabse kam kul weight lautao.
-
-**Example 1**
 ```
+if (!node) return nullptr;
+unordered_map<Node *, Node *> mp;            do kaam ek saath: dekh chuke ya nahi, aur purane ka naya kaun
+Node *clone = new Node();
+clone->val = node->val;
+mp[node] = clone;                            pehla bhi map me, warna neeche mp[curr] khaali, crash
+q.push(node);
+
+while (!q.empty())
+    Node *curr = q.front();  q.pop();
+    for (auto &it : curr->neighbors)
+        if (mp.find(it) == mp.end())         find se poochho. mp[it] likhte hi khaali entry ban jaati
+            Node *newClone = new Node();
+            newClone->val = it->val;
+            mp[it] = newClone;
+            q.push(it);                      sirf naye pe push, warna cycle me kabhi nahi rukta
+        mp[curr]->neighbors.push_back(mp[it]);       if ke BAHAR: node ek baar banta, jod har edge pe
+
+return mp[node];
+```
+
+**Jodna `if` ke bahar kyun**
+
+```
+1 --- 2
+pop 1 :  2 map me nahi, 2' banaya.           1' ki list me 2' joda
+pop 2 :  1 map me hai, naya nahi banaya.     phir bhi 2' ki list me 1' joda
+jod if ke andar hota to 2' ki list khaali reh jaati
+```
+
+[CODE](../13_GRAPHS/07_clone_graph.cpp)
+
+---
+
+## 13. DIJKSTRA
+
+n node, bina disha wale edges {u, v, w}, ek source. Source se har node tak sabse kam kul weight.
+
+```
+     4
+0 ------- 1
+|       / |
+|1   2/   |1
+|   /     |
+2 ------- 3
+     5
+
 Input:  n = 4, edges = 0-1(4), 0-2(1), 1-2(2), 1-3(1), 2-3(5), src = 0
-Output: [0,3,1,4]
-Kyun:   node 2: seedha 0->2 = 1.
-        node 1: seedha 0->1 = 4, par 0->2->1 = 1 + 2 = 3 sasta. To 3.
-        node 3: 0->2->1->3 = 1 + 2 + 1 = 4, jabki 0->2->3 = 1 + 5 = 6. To 4.
+Output: [0, 3, 1, 4]
 ```
 
-**Example 2**
-```
-Input:  n = 3, edges = 0-1(1), 1-2(1), 0-2(5), src = 0
-Output: [0,1,2]
-Kyun:   node 2: seedha 0->2 = 5, par 0->1->2 = 1 + 1 = 2 sasta. To 2.
-```
+**Pehchaan:** edge pe WEIGHT + "sabse sasta". Kam edge ka matlab sasta nahi: 0 -> 1 seedha 4 ka, ghoom ke 0 -> 2 -> 1 = 3 ka.
+Isliye queue nahi, min-heap: jo sabse sasta hai wo pehle nikle.
 
-**Example 3**
-```
-Input:  n = 2, edges = 0-1(7), src = 1
-Output: [7,0]
-Kyun:   source 1 hai, to node 1 tak 0. Node 0 tak sirf ek edge, weight 7.
-```
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE**
->
-> ```diff
->      4
-> 0 ------- 1
-> |       / |
-> |1   2/   |1
-> |   /     |
-> 2 ------- 3
->      5               src = 0        jawab [0, 3, 1, 4]
->
-> for (auto &it : edges)  { u = it[0], v = it[1], w = it[2] }
->     adj[u].push_back({v, w});
->     adj[v].push_back({u, w});                  edge dono taraf ki hai
->
-> pq = MIN-heap {dist, node}
-> vector<int> dist(n, 1e9);
-> dist[src] = 0;
-> pq.push({0, src});                         dist PEHLE, taaki heap sabse sasta nikaale
->
-> while (!pq.empty())
->     wt, node = pq.top();  pq.pop();
->
->     if (wt > dist[node]) continue;         purana mehenga parcha, chhodo.   sirf >, barabar wala taaza hai
->
->     for (auto &it : adj[node])             it.first = padosi, it.second = edge ka weight
->         if (wt + it.second < dist[it.first])        sasta raasta mila
->             dist[it.first] = wt + it.second;
->             pq.push({wt + it.second, it.first});
->
-> return dist;
->
-> C++ ka SYNTAX:
-> priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
-> ```
->
-> <details><summary>Poora dry run (khol)</summary>
->
-> ```
->         {0, 0} nikla      padosi 1:  0 + 4 = 4 < 1e9      dist[1] = 4,  {4, 1} andar
->                           padosi 2:  0 + 1 = 1 < 1e9      dist[2] = 1,  {1, 2} andar
->         {1, 2} nikla      padosi 0:  1 + 1 = 2 < 0 ?      nahi, chhodo
->                           padosi 1:  1 + 2 = 3 < 4        dist[1] = 3,  {3, 1} andar
->                           padosi 3:  1 + 5 = 6 < 1e9      dist[3] = 6,  {6, 3} andar
->         {3, 1} nikla      padosi 0, 2:  7, 5              sasta nahi, chhodo
->                           padosi 3:  3 + 1 = 4 < 6        dist[3] = 4,  {4, 3} andar
->         {4, 1} nikla      purana, chhoda
->         {4, 3} nikla      kisi ko sasta nahi kiya
->         {6, 3} nikla      6 > 4, purana, chhoda
-> ```
->
-> </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **heap kyun, queue kyun nahi:** edge pe weight hai. Kam edge ka matlab sasta nahi, isliye sabse sasta pehle nikaalo.
-> - **purana parcha kyun:** sasta raasta milte hi naya parcha daala, par purana heap me pada rehta hai.
-> - **kab nahi:** weight MINUS ho to Dijkstra nahi, Bellman-Ford.
-
-<details><summary>TASVEER (e.g.) (khol)</summary>
+**TEMPLATE** (yahi aage Cheapest Flights aur Prim me copy hoga)
 
 ```
-       4
-  0 ------- 1
-  |       / |
- 1|    2/   |1
-  |   /     |
-  2 ------- 3
-       5
-kam edge != kam weight: 0->1 seedha 4, ghoom ke 0->2->1 = 3 -> dist = [0,3,1,4]
+for (auto &it : edges)                       u = it[0], v = it[1], w = it[2]
+    adj[u].push_back({v, w});
+    adj[v].push_back({u, w});                bina disha ka, dono taraf
+
+priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+                                             MIN-heap {dist, node}. dist PEHLE, tabhi sabse sasta upar aata
+
+vector<int> dist(n, 1e9);                    dist[x] = src se x tak ab tak ka sabse sasta. 1e9 = pahunche nahi
+dist[src] = 0;
+pq.push({0, src});
+
+while (!pq.empty())
+    int wt = pq.top().first;                 wt = src se is node tak ka POORA raasta
+    int node = pq.top().second;
+    pq.pop();
+    if (wt > dist[node]) continue;           purana mehenga parcha, chhodo
+    for (auto &it : adj[node])               it.first = padosi,  it.second = us edge ka weight
+        if (wt + it.second < dist[it.first])             mere raaste se padosi sasta pad raha hai?
+            dist[it.first] = wt + it.second;             pehle dist badlo
+            pq.push({wt + it.second, it.first});         phir naya parcha. wt + edge = poora raasta
+
+return dist;
 ```
 
-```
-MIN-heap {dist, node}: sabse kam dist upar
-src = 0
+**`wt > dist[node]` pe continue kyun**
 
-                          {0,0}                {1,2}            {3,1}
-                            ^                    ^                ^
-        .------.        .---|--.             .---|--.         .---|--.
-        | {0,0}|        | {0,0}|             | {1,2}|         | {3,1}|
-        '------'        '------'             | {4,1}|         | {4,1}|
-                                             '------'         | {6,3}|
-                                                              '------'
-daala : +{0,0}     phir +{4,1} +{1,2}   phir +{3,1} +{6,3}   phir +{4,3}
-
-          {4,1}      {4,3}      {6,3}
-            ^          ^          ^
-        .---|--.   .---|--.   .---|--.
-        | {4,1}|   | {4,3}|   | {6,3}|
-        | {4,3}|   | {6,3}|   '------'
-        | {6,3}|   '------'
-        '------'
-nikla : purana     lo         purana
-
-purana = wt > dist[node], pop karke chhoda
-ans = dist [0,3,1,4]
-```
-
-</details>
-
-<details><summary>{node, dist} ULTA likha to (trace) (khol)</summary>
+Sasta raasta milte hi naya parcha daalte hain, par purana parcha heap me pada rehta hai.
 
 ```
-  upar wale e.g. pe:
-    {node, dist}:
-       0 nikla
-       node1 (dist 4) pehle nikla, kyunki node NUMBER chhota -> 4 pakka nahi (asli 3: 0->2->1), node 3 ko 5 bataya
-       node2 nikla -> node1 = 3
-       node1 DOBARA khula -> node 3 = 4
-       = har node kai baar khulta, bade graph pe bahut dheema
-    {dist, node}:
-       0 nikla
-       (1, node2) nikla
-       (3, node1) nikla, sirf EK baar, seedha sahi
-       (4, node3) nikla -> khatam
+{0, 0} nikla     dist[1] = 4,  dist[2] = 1                   heap:  {1,2}  {4,1}
+{1, 2} nikla     1 + 2 = 3 < 4,  dist[1] = 3                 heap:  {3,1}  {4,1}  {6,3}
+                 1 + 5 = 6,      dist[3] = 6                 {4,1} ab purana ho gaya
+{3, 1} nikla     3 + 1 = 4 < 6,  dist[3] = 4                 heap:  {4,1}  {4,3}  {6,3}
+{4, 1} nikla     4 > dist[1] = 3                             purana, chhoda
+{4, 3} nikla     kisi ko sasta nahi kiya
+{6, 3} nikla     6 > dist[3] = 4                             purana, chhoda
 ```
 
-</details>
+**Chhoti wajah**
 
-<details><summary><b>CODE</b> (poora)</summary>
+- **`>` hi, `>=` nahi:** barabar wala parcha taaza hai. `>=` likha to shuru ka {0, src} khud chhoot jaata, sab 1e9 reh jaate.
+- **`<` hi, `<=` nahi:** barabar pe dobara daalna faltu. 0 weight ki edge ho to do node ek doosre ko daalte hi rehte.
+- **{node, dist} ulta likha to:** heap node ke NUMBER se nikaalta. Node 1 (dist 4) pehle nikalta, jabki uska asli 3 hai.
+- **weight MINUS ho:** Dijkstra nahi, Bellman-Ford.
 
-```cpp
-vector<int> dijkstra(int n, vector<vector<int>> &edges, int src) {
-    unordered_map<int, vector<pair<int, int>>> adj;
-    for (auto &it : edges) {
-        int u = it[0];
-        int v = it[1];
-        int w = it[2];
-        adj[u].push_back({v, w});
-        adj[v].push_back({u, w});           // undirected DONO taraf
-    }
-    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;   // {dist,node}
-                                            // ★ dist PEHLE: {node, dist} likha to node NUMBER se khulta: copy wale graph me
-                                            //   node 1 (dist 4) pehle nikla, jabki asli 3 (0 -> 2 -> 1); node baar-baar khulta
-    vector<int> dist(n, 1e9);               // INF se: pehla rasta hamesha chhota lage
-                                            // ★ sawaal weight 1e9 ke paas de -> tabhi long long + INF = LLONG_MAX
-    dist[src] = 0;                          // src khud 0
-    pq.push({0, src});
-    while (!pq.empty()) {
-        int wt = pq.top().first;            // node tak ki dist
-        int node = pq.top().second;
-        pq.pop();
-        // ★ > strictly (>= nahi): taaza entry ka wt == dist[node] hota. >= = src {0,src} khud skip -> sab INF
-        if (wt > dist[node])                // STALE skip (sirf > : barabar wala taaza entry)
-            continue;
-        for (auto &it : adj[node]) {        // it.first = nbr, it.second = EDGE weight (dist[node] NAHI)
-            // ★ < strict: <= hota to barabar dist pe bhi dobara push (jawab same, kaam faltu);
-            //   0 wt ki edge ho to 0 <-> 1 ek doosre ko push karte rehte, kabhi na rukta
-            if (wt + it.second < dist[it.first]) {   // ★ RELAX: naya rasta chhota? (< strict: barabar pe
-                dist[it.first] = wt + it.second;     //   dobara push bekaar, loop ka khatra)
-                pq.push({wt + it.second, it.first}); // pehle dist update, phir push
-            }
-        }
-    }
-    return dist;
-}
-```
+**Teeno bhai ek nazar me**
 
-</details>
+| | Dijkstra | Cheapest Flights | Prim |
+|---|---|---|---|
+| maanga kya | har node tak POORA raasta | k stop ke andar POORA raasta | sabko JODNE ka kul kharcha |
+| kisme rakha | heap {dist, node} | queue {stops, {node, distance}} | heap {wt, node} |
+| yaad kya rakha | `dist[]` | `dist[]` | `vis[]` + `sum` |
+| kab chhodo | `wt > dist[node]` | `stops > k` | `vis[node]` |
+| push me kya | `wt + edge` | `distance + edge`, `stops + 1` | sirf `edge` |
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agle sawaal CHEAPEST FLIGHTS (LC-787) me. Wahi dist[], wahi "sasta mila to dist badlo, andar daalo", bas:
-> ```
-> adj dono taraf         ki jagah   ek hi taraf (flight u -> v)
-> heap {dist, node}      ki jagah   queue {stops, {node, distance}}
-> wt > dist[node]        ki jagah   stops > k    ->  continue
-> return dist            ki jagah   dist[dst], 1e9 hi raha to -1
-> ```
+[CODE](../13_GRAPHS/09_dijkstra.cpp)
 
-**Milte-julte (mann ho to):** LC-743 Network Delay Time · LC-1514 Path with Maximum Probability
+---
 
+## 14. CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
 
+n shehar, flights {from, to, price}, ek hi taraf. src se dst sabse sasta kiraya, beech me zyada se zyada k stop.
+Raasta nahi to -1.
 
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
-
-**SAWAAL**
-
-n shehar, flights {from, to, price} (ek taraf).
-src se dst sabse sasta kiraya, beech me ZYADA SE ZYADA k stop.
-Raasta nahi -> -1.
-
-**Example 1**
 ```
 Input:  n = 4, flights = 0->1(100), 1->2(100), 2->0(100), 1->3(600), 2->3(200), src = 0, dst = 3, k = 1
-Output: 700
-Kyun:   0->1->3 = 100 + 600 = 700, beech me 1 stop (1). Chalega.
-        0->1->2->3 = 100 + 100 + 200 = 400 sasta hai, par beech me 2 stop (1, 2) > k. Nahi chalega.
-        isliye 700.
+Output: 700        (0->1->2->3 = 400 sasta hai, par usme 2 stop)
 ```
 
-**Example 2**
-```
-Input:  n = 3, flights = 0->1(100), 1->2(100), 0->2(500), src = 0, dst = 2, k = 1
-Output: 200
-Kyun:   0->1->2 = 100 + 100 = 200, beech me 1 stop. Seedha 0->2 = 500 se sasta.
-```
+**Pehchaan:** sabse sasta + STOPS ki had. Stops ki had = queue, sirf sasta = heap.
 
-**Example 3**
-```
-Input:  n = 3, flights = 0->1(100), 1->2(100), 0->2(500), src = 0, dst = 2, k = 0
-Output: 500
-Kyun:   k = 0: beech me koi stop nahi chalega, to 0->1->2 band.
-        bacha sirf seedha 0->2 = 500.
-```
-
-> [!TIP]
-> $\color{#FFB000}{\large\pmb{\mathbf{ARPAN\ BHAI,\ RUK.\ STOPS\ KI\ HAD\ =\ QUEUE,\ SIRF\ SASTA\ =\ HEAP}}}$
-
-**JOD ↑**
-
-<details open><summary>Jod dekh</summary>
-
-upar DIJKSTRA ka bhai.
-- Dijkstra me bas sabse sasta rasta chahiye tha. Yahan ek aur shart kya hai, aur wo shart har entry ke saath kaise chalegi?
-- copy pe n=3, 0->1(100), 1->2(100), 0->2(500), src 0, dst 2, k=0 chala: sabse sasta rasta kaunsa, beech me kitne stop? k=0 pe kaunsa bacha?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi copy kar, bas heap ki jagah QUEUE aur saath me stops
->
-> ```diff
-> 0 -> 1 = 100
-> 1 -> 2 = 100
-> 2 -> 0 = 100
-> 1 -> 3 = 600
-> 2 -> 3 = 200          src = 0, dst = 3, k = 1        jawab 700
->
-> for (auto &it : flights)
->     adj[it[0]].push_back({it[1], it[2]});          ek hi taraf, flight wapas nahi aati
->
-> queue {stops, {node, distance}}
-> q.push({0, {src, 0}});             heap kyun nahi: stops ek-ek karke hi badhte, queue me apne aap order me
->
-> -ye line bhool gaya tha   FISLA: Prim dimaag me tha (vis + sum), yahan raaste ka KUL kiraya chahiye
-> vector<int> dist(n, 1e9);
-> dist[src] = 0;
->
-> while (!q.empty())
->     stops, node, distance = q.front();  q.pop();
->
->     if (stops > k) continue;       Dijkstra ki "wt > dist[node]" wali line ki jagah
->
->     for (auto &it : adj[node])     v = it.first, adjEdgeDistance = it.second
->         if (distance + adjEdgeDistance < dist[v] && stops <= k)
->             dist[v] = distance + adjEdgeDistance;
->             q.push({stops + 1, {v, distance + adjEdgeDistance}});
->
-> return dist[dst] == 1e9 ? -1 : dist[dst];
->
-> C++ ka SYNTAX:  vector<pair<int, int>> adj[n];
->                 queue<pair<int, pair<int, int>>> q;
->                 it.first = stops,   it.second.first = node,   it.second.second = distance
-> ```
->
-> <details><summary>Dry run (khol)</summary>
->
-> ```
-> nikla            stops     daala
->   0  (0)           0       1 (100)
->   1  (100)         1       2 (200),  3 (700)
->   2  (200)         2       2 > 1, ruk gaya.   0-1-2-3 = 400 sasta tha, par do stop ka
->   3  (700)         2       ruk gaya           jawab dist[3] = 700
-> ```
->
-> </details>
->
-> Copy pe likh (Cheapest Flights, LC-787): 0 -> 1 (100), 1 -> 2 (100), 0 -> 2 (500), k = 1, sahi 200.
->
-> - Heap ho to 0 ke baad kaun pehle nikalta?
-> - Queue me stops kahan rukwate?
->
-> <details><summary>Atak gaya? Khol</summary>
->
-> - 1 (100), kyunki sasta. Heap daam dekhta, stops ka order toot jaata.
-> - `if (stops > k) continue;`
->
-> </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **queue wali `distance` me jodo, `dist[node]` me nahi:** dist[node] me us raaste ka daam ho sakta jo zyada stop leta hai.
-
-<details><summary>TASVEER (e.g.) (khol)</summary>
+**Upar DIJKSTRA copy kar, bas:**
 
 ```
-   0 --100--> 1 --600--> 3
-   ^          |          ^
-  100        100        200
-   |          v          |
-   +--------- 2 ---------+
-  (2->0 = 100, 1->2 = 100, 2->3 = 200)
+adj[it[0]].push_back({it[1], it[2]});        ek hi taraf: flight wapas nahi aati
+
+queue<pair<int, pair<int, int>>> q;          {stops, {node, distance}}. heap ki jagah QUEUE:
+q.push({0, {src, 0}});                       stops ek-ek karke badhte, queue me apne aap stops ke order me
+
+vector<int> dist(n, 1e9);                    dist yahan bhi chahiye: raaste ka KUL kiraya maanga hai
+dist[src] = 0;
+
+auto &it = q.front();                        teeno pehle NIKAAL LO, pop baad me: & hai, pop hote hi it me kachra
+    stops = it.first,  node = it.second.first,  distance = it.second.second
+q.pop();
+if (stops > k) continue;                     "wt > dist[node]" ki jagah
+
+for har padosi:  v = it.first,  adjEdgeDistance = it.second
+if (distance + adjEdgeDistance < dist[v] && stops <= k)
+    dist[v] = distance + adjEdgeDistance;
+    q.push({stops + 1, {v, distance + adjEdgeDistance}});     distance = queue wali, dist[node] NAHI
+
+return dist[dst] == 1e9 ? -1 : dist[dst];
 ```
 
-</details>
-
-<details><summary>HEAP (dist se) lagaya to kyun toota (trace) (khol)</summary>
+**Queue wali `distance` kyun, `dist[node]` kyun nahi**
 
 ```
-  n=4, 0->1(1), 0->2(5), 1->2(1), 2->3(1), src=0, dst=3, k=1  -> sahi jawab 6 (0->2->3)
+0->1(1), 0->2(5), 1->2(1), 2->3(1), src = 0, dst = 3, k = 1          sahi jawab 6  (0 -> 2 -> 3)
 
-  heap {dist, node, stops} + Dijkstra jaisa stale skip:
-     {0,0,s0} -> daala {1,1,s1}, {5,2,s1}            dist[2] = 5
-     {1,1,s1} -> 1->2 = 2 < 5, dist[2] = 2, daala {2,2,s2}
-     {2,2,s2} -> stops 2 > 1, chhoda
-     {5,2,s1} -> 5 > dist[2] = 2, STALE samajh ke chhoda   <- yahi wala 0->2->3 deta tha
-     ans -1   (galat)
+nikla            stops     kiya
+node 0 (0)         0       1 (1) aur 2 (5) daale
+node 1 (1)         1       2 sasta mila: dist[2] = 2, aur 2 (2) daala
+node 2 (5)         1       apni 5 se: 5 + 1 = 6, dist[3] = 6          yahi sahi raasta hai
+node 2 (2)         2       2 > 1, chhoda                              ye 0 -> 1 -> 2 wala, do stop ka
 
-  queue {stops, node, dist}:
-     {0,0,0} -> daala {1,1,1}, {1,2,5}
-     {1,1,1} -> 1->2 = 2 < 5, dist[2] = 2, daala {2,2,2}
-     {1,2,5} -> apni dist 5 se: 2->3 = 6, dist[3] = 6   <- queue ki apni dist, dist[2] nahi
-     {2,2,2} -> stops 2 > 1, chhoda
-     ans 6
+dist[2] = 2 se jodte to 3 aata. Galat: wo 2 us raaste ka hai jo zyada stop leta hai.
+Heap + "purana chhodo" lagate to {5, node 2} purana ban ke chhoot jaata, jawab -1 aata.
 ```
 
-</details>
+[CODE](../13_GRAPHS/13_cheapest_flights_k_stops.cpp)
 
-<details><summary><b>CODE</b> (poora)</summary>
+---
 
-```cpp
-int findCheapestPrice(int n, vector<vector<int>> &flights, int src, int dst, int k)
-{
-    vector<pair<int, int>> adj[n];
-    for (auto &it : flights)
-    {
-        adj[it[0]].push_back({it[1], it[2]});
-    }
+## 15. MIN COST TO CONNECT ALL POINTS (LC-1584, Prim)
 
-    // ★ plain queue, heap nahi: har entry stops + 1 se aati, queue apne aap stops ke order me
-    //   heap (dist se) + stale skip lagaya to 0->1(1), 0->2(5), 1->2(1), 2->3(1), k=1 me {5, node 2} stale ban ke chhoota: -1, sahi 6
-    queue<pair<int, pair<int, int>>> q;
-    q.push({0, {src, 0}}); // {stops, node, dist}
-    vector<int> dist(n, 1e9);
-    dist[src] = 0;
-    while (!q.empty())
-    {
-        auto &it = q.front();
-        int stops = it.first;
-        int node = it.second.first;
-        int distance = it.second.second;   // ★ queue wali dist (is raaste ki), dist[node] nahi
-                                           //   upar wale graph me {1, node 2, 5}: apni 5 se 2->3 = 6 (sahi);
-                                           //   dist[2] = 2 leta to 3 aata = galat (wo 0->1->2 wala, 2 stop ka raasta)
-        q.pop();
+Points diye: points[i] = [x, y]. Do point jodne ka kharcha = |x1 - x2| + |y1 - y2|.
+Saare point jodne ka sabse kam kul kharcha.
 
-        if (stops > k)                     // ★ k se zyada stop -> aage nahi
-        {
-            continue;
-        }
-
-        for (auto &it : adj[node])
-        {
-            int v = it.first;
-            int adjEdgeDistance = it.second;
-            // ★ dist[v] sirf faltu (mehenga) push rokta, stale skip nahi; stops <= k upar continue ke baad hamesha sach
-            if (distance + adjEdgeDistance < dist[v] && stops <= k)
-            {
-                dist[v] = distance + adjEdgeDistance;
-                q.push({stops + 1, {v, distance + adjEdgeDistance}});
-            }
-        }
-    }
-
-    return dist[dst] == 1e9 ? -1 : dist[dst];
-}
 ```
+node :    0      1      2       3      4
+point:  (0,0)  (2,2)  (3,10)  (5,2)  (7,0)
 
-</details>
+              2
+              | 9
+       0 ---- 1 ---- 3 ---- 4
+          4      3      4
 
-> [!NOTE]
-> **YE TEMPLATE AUR KAHAN?** Agla MIN COST TO CONNECT ALL POINTS (Prim): DIJKSTRA ka code copy kar, bas:
-> ```
-> edges diye nahi, points se khud banao
-> dist[]                 ki jagah   vis[] + sum
-> wt > dist[node]        ki jagah   vis[node]    ->  continue
-> push me wt + edge      ki jagah   sirf edge ka wt (poora raasta nahi, jodne ki keemat)
-> ```
-
-**Milte-julte (mann ho to):** LC-1928 Minimum Cost to Reach Destination in Time
-
-
-
-<br>
-
-<p align="center">████████████████</p>
-
-<br>
-
-### ▸ MIN COST TO CONNECT ALL POINTS (LC-1584)
-
-**SAWAAL**
-
-2D plane pe points diye hain: points[i] = [xi, yi].
-Do points jodne ki cost = Manhattan distance = |xi - xj| + |yi - yj|.
-Saare points jodne ki MINIMUM cost lautao. Har do points ke beech EK hi raasta ho (cycle nahi).
-
-**Example 1**
-```
 Input:  points = [[0,0],[2,2],[3,10],[5,2],[7,0]]
-Output: 20
-Kyun:   (0,0)-(2,2) = 4, (2,2)-(5,2) = 3, (5,2)-(7,0) = 4, (2,2)-(3,10) = 9.
-        4 + 3 + 4 + 9 = 20. Isse sasta koi jod nahi.
+Output: 20        (4 + 9 + 3 + 4)
 ```
 
-**Example 2**
-```
-Input:  points = [[3,12],[-2,5],[-4,1]]
-Output: 18
-Kyun:   (3,12)-(-2,5) = 5 + 7 = 12, (-2,5)-(-4,1) = 2 + 4 = 6. 12 + 6 = 18.
-```
+**Pehchaan:** "sabko jodo, kul kharcha minimum" = Prim. Har baar jude hue group se SABSE SASTA naya node jodo.
 
-**Example 3**
+**STEP 1: adj khud banao** (sawaal ne edges nahi diye, sirf points)
+
 ```
-Input:  points = [[0,0]]
-Output: 0
-Kyun:   ek hi point, jodna kuch nahi.
+for (int i = 0; i < n; i++)
+    for (int j = i + 1; j < n; j++)          i + 1 se: 1-0 dobara nahi, wo i = 0 pe ho chuka
+        d = abs(x1 - x2) + abs(y1 - y2);     0-1:  |0 - 2| + |0 - 2| = 4
+        adj[i].push_back({j, d});            dono taraf ek saath
+        adj[j].push_back({i, d});
 ```
 
-**JOD ↑**
+**STEP 2: upar DIJKSTRA copy kar, bas `dist` ki jagah `vis` + `sum`:**
 
-<details open><summary>Jod dekh</summary>
-
-upar DIJKSTRA ka bhai.
-- Dijkstra ne queue me kya daala tha, aur sawaal ne kya maanga tha? Yahan sawaal kya maang raha hai: shuru se poora raasta, ya bas jodne ki keemat?
-- dist[] yahan chahiye? Ya kisi aur cheez se pata chalega ki point jud chuka?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** = upar wala DIJKSTRA hi copy kar, bas `dist` ki jagah `vis` + `sum`
->
-> ```
-> node :    0      1      2       3      4
-> point:  (0,0)  (2,2)  (3,10)  (5,2)  (7,0)          jawab 20
->
->               2
->               | 9
->        0 ---- 1 ---- 3 ---- 4
->           4      3      4                           4 + 9 + 3 + 4 = 20
->
-> edge = |x1 - x2| + |y1 - y2|                        0-1:  2 + 2 = 4
-> ```
->
-> **Har baar jude hue group se SABSE SASTA naya node jodo. Bas yahi Prim hai.**
->
-> **STEP 1: adj khud banao** (sawaal ne edges nahi diye, sirf points)
->
-> ```
-> vector<vector<pair<int, int>>> adj(n);
->
-> for (int i = 0; i < n; i++)
->     for (int j = i + 1; j < n; j++)            i + 1 se: 1-0 dobara nahi, i = 0 pe ho chuka
->
->         x1 = points[i][0],  y1 = points[i][1]
->         x2 = points[j][0],  y2 = points[j][1]
->         d = abs(x1 - x2) + abs(y1 - y2);
->
->         adj[i].push_back({j, d});              dono taraf ek saath
->         adj[j].push_back({i, d});
->
-> return dijkstra(n, adj);
-> ```
->
-> **STEP 2: dijkstra(n, adj), bas dist ki jagah vis + sum**
->
-> ```
-> pq = MIN-heap {wt, node}
-> vis = n saare false
-> sum = 0
-> pq.push({0, 0});                               node 0 se shuru, kharcha 0
->
-> while (!pq.empty())
->     wt, node = pq.top();  pq.pop();
->
->     if (vis[node]) continue;                   Dijkstra ki "wt > dist[node]" wali line ki jagah
->
->     vis[node] = true;                          POP pe mark (BFS me PUSH pe tha)
->     sum += wt;                                 pehli baar nikla = sabse sasti jod
->
->     har padosi ngbr, weight ngbrWt
->         if (!vis[ngbr])
->             pq.push({ngbrWt, ngbr});           wt + ngbrWt NAHI: raasta nahi, sirf jodne ki keemat
->
-> return sum;
->
-> C++ ka SYNTAX:
-> priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> ```
-> nikla {wt, node}     sum      andar daala (node:wt)
->
-> {0, 0}                0       1:4   2:13   3:7   4:7
-> {4, 1}                4       2:9   3:3    4:7
-> {3, 3}                7       2:10  4:4
-> {4, 4}               11       2:14
-> {7, 3} {7, 4} {7, 4}          teeno jud chuke, continue
-> {9, 2}               20       jawab
-> ```
->
-> </details>
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **pehchaan:** "sab points jod do, kul kharcha minimum" = MST = Prim.
-> - **dist kyun nahi:** Dijkstra me poora raasta maanga tha, yahan sirf jodne ki keemat.
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-int dijkstra(int n, vector<vector<pair<int, int>>> &adj)
-{
-    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
-    vector<bool> vis(n, false);
-    pq.push({0, 0}); // {distance, node}
-    int sum = 0;
-
-    while (!pq.empty())
-    {
-        int wt = pq.top().first;
-        int node = pq.top().second;
-        pq.pop();
-
-        if (vis[node])                  // ★ jud chuka -> dobara nahi
-            continue;
-
-        vis[node] = true;
-        sum += wt;                      // ★ pop pe jodo: pehli baar nikla = sabse sasti jod
-
-        for (auto &it : adj[node])
-        {
-            int ngbr = it.first;
-            int ngbrWt = it.second;
-            if (vis[ngbr] == false)
-            {
-                pq.push({ngbrWt, ngbr}); // ★ sirf EDGE ka wt (Dijkstra me dist + wt tha)
-                                         //   node 1 (wt 4) se 3 ke liye 3 daalo, 4 + 3 = 7 nahi:
-                                         //   sawaal jodne ki keemat maang raha, sum me sirf edge 1-3 = 3 judni hai
-            }
-        }
-    }
-    return sum;
-}
-
-int minCostConnectPoints(vector<vector<int>> &points)
-{
-    int n = points.size();
-    vector<vector<pair<int, int>>> adj(n);
-
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = i + 1; j < n; j++)   // ★ j = i + 1 se: har jodi ek hi baar (j = 0 se hota to 1-0 dobara, 0-0 bhi)
-        {
-            int x1 = points[i][0];      // points = [[0,0],[2,2],[3,10],[5,2],[7,0]], i = 0, j = 1
-            int y1 = points[i][1];      //   points[0] = [0,0]  ->  x1 = 0, y1 = 0   ([0] = x, [1] = y)
-
-            int x2 = points[j][0];      //   points[1] = [2,2]  ->  x2 = 2, y2 = 2
-            int y2 = points[j][1];
-
-            int d = abs(x1 - x2) + abs(y1 - y2);   // |0 - 2| + |0 - 2| = 2 + 2 = 4
-
-            adj[i].push_back({j, d});   // ★ dono ek saath: 0-1 nikla to adj[0] me {1, 4} aur adj[1] me {0, 4},
-            adj[j].push_back({i, d});   //   taaki i = 1 pe 1-0 dobara na nikaalna pade; sirf adj[i] = 1 ko 0 dikhta hi nahi
-        }
-    }
-
-    return dijkstra(n, adj);
-}
+```
+pq.push({0, 0});                             node 0 se shuru, kharcha 0
+if (vis[node]) continue;                     "wt > dist[node]" ki jagah: jud chuka, dobara nahi
+vis[node] = true;                            POP pe mark (BFS me PUSH pe tha): heap me ek node ke kai daam pade
+                                             hote hain, jo sabse sasta pehle nikla wahi jodna hai
+sum += wt;                                   pehli baar nikla = sabse sasti jod
+if (vis[ngbr] == false)
+    pq.push({ngbrWt, ngbr});                 sirf edge ka weight. wt + ngbrWt NAHI
+return sum;
 ```
 
-</details>
+**`dist` kyun nahi, aur push me sirf edge kyun**
 
-**Milte-julte (mann ho to):** LC-1135 Connecting Cities With Minimum Cost
+Dijkstra me shuru se poora raasta maanga tha. Yahan sirf jodne ki keemat, to har jod ka apna weight hi judega.
 
+```
+nikla {wt, node}     sum     andar daala (node:wt)
+{0, 0}                0      1:4   2:13   3:7   4:7
+{4, 1}                4      2:9   3:3    4:7
+{3, 3}                7      2:10  4:4               1 se 3 ki jod 3 ki hai.  4 + 3 = 7 daalte to sum me 7 judta
+{4, 4}               11      2:14
+{7, 3} {7, 4} {7, 4}         jud chuke, chhodo
+{9, 2}               20      jawab
 
+wt + edge daalte to jawab 31 aata, sahi 20.
+```
 
-<p align="center" style="color:#ff7b72"><b>────────────  PARIVAAR KHATAM: WEIGHTED SHORTEST PATH  ────────────</b></p>
+[CODE](../13_GRAPHS/16_min_cost_connect_points.cpp)
 
-<br>
-<br>
-<br>
-<br>
+---
 
-#### ── AKELA SAWAAL: DSU ──
+## 16. DSU (Union-Find)
 
-> [!CAUTION]
-> **Arpan bhai, ye AKELA hai, alag family: DSU.** Groups banane hain, edge ek-ek aati hai aur do group jodti hai.
+n node aur bina disha wale edges. DSU se batao kitne alag group hain.
 
-### ▸ DSU (Union-Find)
-
-**SAWAAL**
-
-n node (0 se n-1) aur bina disha wale edges diye hain.
-Union-Find (DSU) se batao ki kitne alag group hain.
-
-**Example 1**
 ```
 Input:  n = 5, edges = [[0,1],[1,2],[3,4]]
 Output: 2
-Kyun:   0-1, 1-2 jude: group {0, 1, 2}, ek leader.
-        3-4 jude: group {3, 4}, doosra leader. Dono ke beech koi edge nahi. Kul 2.
 ```
 
-**Example 2**
+**Pehchaan:** group banane hain, edge ek-ek aati hai aur do group ko jodti hai. Har group ka ek LEADER.
+
+**TEMPLATE**
+
 ```
-Input:  n = 4, edges = [[0,1],[2,3],[1,2]]
-Output: 1
-Kyun:   pehle {0, 1} aur {2, 3} do group bane.
-        phir edge 1-2 ne dono group jod diye: {0, 1, 2, 3}. Ek hi group.
-```
+DSU(n):
+    parent[i] = i;                           shuru me har node khud apna leader
+    rnk saare 0
 
-**Example 3**
-```
-Input:  n = 3, edges = []
-Output: 3
-Kyun:   koi edge nahi, har node akela apna leader: {0}, {1}, {2}. Kul 3.
-```
+find(x):                                     x ka leader
+    if (x == parent[x]) return x;
+    return parent[x] = find(parent[x]);      leader mila to seedha usi se jod do, agli baar raasta chhota
 
-**JOD ↑**
+unite(x, y):
+    int u_x = find(x);
+    int u_y = find(y);                       LEADER jodte hain, x aur y ko khud nahi
+    if (u_x == u_y) return;                  pehle se ek hi group
+    if (rnk[u_x] < rnk[u_y])       parent[u_x] = u_y;           chhota rank bade ke neeche: tree lamba na ho
+    else if (rnk[u_y] < rnk[u_x])  parent[u_y] = u_x;
+    else                           parent[u_y] = u_x;  rnk[u_x]++;      barabar the, ek manzil badhi
 
-<details open><summary>Jod dekh</summary>
-
-upar CONNECTED COMPONENTS se milta-julta (kitne group).
-- Wahan poora graph BFS se ghooma tha. Yahan edges ek-ek karke aa rahi: [0,1] aate hi 0 aur 1 ek group me kaise likhoge?
-- Phir [1,2] aaya: 2 kis leader ke neeche jaayega?
-
-</details>
-
-**████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
-
-> [!WARNING]
-> **▸ COPY + TEMPLATE** (har group ka ek LEADER)
->
-> ```
-> n = 5        0 --- 1 --- 2        3 --- 4        jawab 2
->
-> DSU(n):
->     parent[i] = i;                 shuru me har node khud apna leader
->     rnk saare 0                    parent = [0, 1, 2, 3, 4]
->
->
-> find(x):                           x ka leader
->     if (x == parent[x]) return x;
->     return parent[x] = find(parent[x]);        leader mila to seedha usi se jod diya
->
->
-> unite(x, y):
->     int u_x = find(x);
->     int u_y = find(y);             LEADER jodte hain, x aur y ko khud nahi
->     if (u_x == u_y) return;
->
->     if (rnk[u_x] < rnk[u_y])       parent[u_x] = u_y;            chhota rank bade ke neeche
->     else if (rnk[u_y] < rnk[u_x])  parent[u_y] = u_x;
->     else                           parent[u_y] = u_x;  rnk[u_x]++;
->
->
-> countComponents(n, edges):
->     DSU dsu(n);
->     for (auto &e : edges) dsu.unite(e[0], e[1]);
->
->     har i pe:
->         if (dsu.find(i) == i) count++;     0 aur 3 khud apne leader, count 2
->
->     return count;
-> ```
->
-> <details><summary>Copy pe dry run, kadam-kadam (khol)</summary>
->
-> ```
-> unite(0, 1)     dono rank 0          1 gaya 0 ke neeche, rnk[0] = 1
-> unite(1, 2)     1 ka leader 0        2 ka rank chhota, 2 bhi 0 ke neeche
-> unite(3, 4)     dono rank 0          4 gaya 3 ke neeche, rnk[3] = 1
-> ```
->
-> </details>
->
-> **ALAG SAWAAL: do node ek group me hain?**
->
-> ```
-> unite(0, 1)      1 gaya 0 ke neeche
-> unite(2, 3)      3 gaya 2 ke neeche
-> unite(0, 2)      2 gaya 0 ke neeche
->
->       0
->      / \
->     1   2
->         |
->         3            chaaron ek hi group me
->
-> 1 aur 3 ek group me?
->
->     parent[1] = 0,  parent[3] = 2        alag dikhe, "nahi" bola, GALAT
->     find(1)   = 0,  find(3)   = 0        same, "haan", SAHI
-> ```
->
-> `parent` sirf theek upar wala batata, `find` sabse upar wala leader. Ek group = ek leader.
-
-> [!NOTE]
-> **YE TEMPLATE YAHAN KYUN?**
-> - **rank + seedha leader kyun:** tree lamba na ho, warna har baar leader dhoondhne me poora raasta chadhna padta.
-
-<details><summary><b>CODE</b> (poora)</summary>
-
-```cpp
-class DSU {
-public:
-    vector<int> parent, rnk;                // rnk = tree ki approx height (union-by-rank isi se)
-    DSU(int n) {
-        parent.resize(n);
-        rnk.assign(n, 0);
-        for (int i = 0; i < n; i++)
-            parent[i] = i;                  // shuru me har node khud apna leader
-    }
-    int find(int x) {
-        if (x == parent[x])
-            return x;                       // khud ka parent = ROOT, yahin ruko
-        return parent[x] = find(parent[x]); // ★ PATH COMPRESSION: agli baar seedha root
-    }
-    void unite(int x, int y) {
-        int u_x = find(x);                  // ★ ROOT jodo, x-y khud nahi: warna group toot jaata
-        int u_y = find(y);
-        if (u_x == u_y)
-            return;                         // already same set
-        if (rnk[u_x] < rnk[u_y])            // UNION BY RANK: chhota bade ke neeche
-            parent[u_x] = u_y;
-        else if (rnk[u_y] < rnk[u_x])
-            parent[u_y] = u_x;
-        else {
-            parent[u_y] = u_x;
-            rnk[u_x]++;                     // barabar rank: jodne se ek level badha
-        }
-    }
-};
-// 2 opt (path-compression + union-by-rank) -> find / unite ~O(1)
-// same group? -> find(x) == find(y)   (root compare, parent nahi: parent beech ka ho sakta)
-
-int countComponents(int n, vector<vector<int>> &edges) {
-    DSU dsu(n);
-    for (auto &e : edges)
-        dsu.unite(e[0], e[1]);              // har edge -> do node merge
-    int count = 0;
-    for (int i = 0; i < n; i++)
-        if (dsu.find(i) == i)
-            count++;                        // sirf root ka parent khud wahi = ek group
-    return count;
-}
+countComponents:
+    for (auto &e : edges) dsu.unite(e[0], e[1]);
+    har i pe:  if (dsu.find(i) == i) count++;        jo khud apna leader hai = ek group
 ```
 
-</details>
+**`find` se poochho, `parent` se nahi**
 
-**Milte-julte (mann ho to):** LC-684 Redundant Connection · LC-547 Number of Provinces
+```
+unite(0, 1)   unite(2, 3)   unite(0, 2)
 
+      0
+     / \
+    1   2
+        |
+        3            chaaron ek hi group me
 
+1 aur 3 ek group me?
+    parent[1] = 0,  parent[3] = 2        alag dikhe, "nahi" bola, GALAT
+    find(1)   = 0,  find(3)   = 0        same, "haan", SAHI
+```
+
+`parent` sirf theek upar wala batata hai, `find` sabse upar wala leader.
+
+[CODE](../13_GRAPHS/10_dsu_components.cpp)
