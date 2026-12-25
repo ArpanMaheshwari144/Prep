@@ -406,7 +406,10 @@ Output: 7        ([1,2] [2,1] [1,2] [2,3] [1,2,1] [2,1,2] [1,2,1,2])
 -     return atMostK(nums, k) - atMostK(nums, k - 1);
 ```
 
-**Ye laal kyun:** `k - 1` kyun? "k tak" wali ginti me k se KAM alag wale tukde bhi ghus aate hain. Wo kitne hain, ye `atMostK(k - 1)` batata hai. Unhe hata do to sirf THEEK k wale bachte hain.
+> [!CAUTION]
+> **YE LAAL KYUN: `atMostK(k) - atMostK(k - 1)`**
+>
+> "k tak" wali ginti me k se KAM alag wale tukde bhi ghus aate hain. Wo kitne hain, ye `atMostK(k - 1)` batata hai. Unhe hata do to sirf THEEK k wale bachte hain.
 
 ```
 nums = 1 2 1,  k = 2                saare 6 tukde, har ek me kitne alag number
@@ -730,22 +733,25 @@ Peeche se chhote nikaalna wahi monotonic stack wali chaal hai. Naya sirf ye ki a
 
 **TEMPLATE**
 
-```
-deque<int> dq;                               INDEX rakho, value nahi: kaun bahar gaya, index se pata chalta
-                                             front = sabse bada,  back = sabse naya
-for (int i = 0; i < nums.size(); i++)        chaaron kaam isi order me
-    if (!dq.empty() && dq.front() == i - k)  front ka INDEX window se bahar: AAGE se nikaalo.
-        dq.pop_front();                      if: har i pe ek hi index bahar jaata
-    while (!dq.empty() && nums[dq.back()] <= nums[i])
-        dq.pop_back();                       naye se chhote PEECHE se: naye ke rehte ye kabhi max nahi banenge
-    dq.push_back(i);
-    if (i >= k - 1)                          pehli window index k - 1 pe poori hoti hai
-        ans.push_back(nums[dq.front()]);
+```diff
+  deque<int> dq;                               INDEX rakho, value nahi: kaun bahar gaya, index se pata chalta
+                                               front = sabse bada,  back = sabse naya
+  for (int i = 0; i < nums.size(); i++)        chaaron kaam isi order me
+-     if (!dq.empty() && dq.front() == i - k)  front ka INDEX window se bahar: AAGE se nikaalo.
+          dq.pop_front();                      if: har i pe ek hi index bahar jaata
+      while (!dq.empty() && nums[dq.back()] <= nums[i])
+          dq.pop_back();                       naye se chhote PEECHE se: naye ke rehte ye kabhi max nahi banenge
+      dq.push_back(i);
+      if (i >= k - 1)                          pehli window index k - 1 pe poori hoti hai
+          ans.push_back(nums[dq.front()]);
 
-return ans;
+  return ans;
 ```
 
-**Aage se kaun gaya, peeche se kaun**
+> [!CAUTION]
+> **YE LAAL KYUN: `dq.front() == i - k`**
+>
+> i pe khadi window `i - k + 1` se `i` tak hai. `i - k` usse theek ek peeche = abhi-abhi bahar gaya. Aage se bahar wala jaata hai, peeche se chhota.
 
 ```
 nums = 1 3 -1 -3 5 3 6 7,  k = 3      i = 4 (5 aaya),   dq = [1, 2, 3]  yaani  3  -1  -3

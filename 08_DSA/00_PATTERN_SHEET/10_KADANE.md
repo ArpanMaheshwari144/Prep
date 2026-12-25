@@ -250,7 +250,10 @@ Har deewar pe dono taraf dobara nahi dhoondhna: left ka best aur right ka best p
 -         ans = max(ans, bestForleft[i] + bestForRight[i + 1]);
 ```
 
-**Ye laal kyun:** `i + 1`, `i` nahi. Left wala 0..i ka best hai, right wala bhi i se shuru hua to index i dono tukdon me aa sakta hai.
+> [!CAUTION]
+> **YE LAAL KYUN: right wala `i + 1`, `i` nahi**
+>
+> Left wala 0..i ka best hai, right wala bhi i se shuru hua to index i dono tukdon me aa sakta hai.
 
 ```
 bestForleft  :   1    3    3    8   14   14
