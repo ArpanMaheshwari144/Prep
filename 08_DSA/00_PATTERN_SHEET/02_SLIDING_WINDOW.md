@@ -5,6 +5,10 @@ Lagaatar tukda (subarray / substring): j se ek-ek andar lo, window bigde to i se
 ## Sawaal dekh ke pehchaan
 
 > [!IMPORTANT]
+> $\color{red}{\textbf{SABSE PEHLE: number me MINUS hai aur JOD ki shart hai? Window NAHI.}}$ Seedha prefix sum + map (04).
+> `3 4 -7 3 1 3`, jod theek 7: 3 + 4 = 7 mila, phir -7 aaya to jod 0. Ab i badhaun ya j? Window bata hi nahi sakti.
+> (Size k pehle se diya ho to minus me bhi window chalti.)
+>
 > **YAHAN RUKO. Sliding Window kahani me chhupti hai. Kahani se bas do cheez nikaalo:**
 >
 > 1. **LAUTANA kya hai?** sabse lamba, sabse chhota, kitne, ya size k pehle se diya. Isse table mili.
@@ -47,8 +51,6 @@ Lagaatar tukda (subarray / substring): j se ek-ek andar lo, window bigde to i se
 | akshar wahi, order koi bhi (size = us string ki length) | ginti ka map | Anagrams, Permutation |
 | har k din ka sabse BADA number | deque | Window Max |
 | wahi number k kadam ke andar dobara? | pichhle k ka set | Duplicate II |
-
-**Kab NAHI:** minus number + jod wali `while` window. `[4, -2, 1]` me "jod <= 3 wala sabse lamba": 4 aate hi window use nikaal deti, par aage ka -2 jod khud ghata deta, poora `[4, -2, 1]` = 3 sahi tha. Wahan prefix sum + map (04). Size pakka (`if`) ho to minus me bhi chalti.
 
 ---
 
