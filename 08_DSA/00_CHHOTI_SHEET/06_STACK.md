@@ -357,6 +357,7 @@ int maxi = INT_MIN;
 for (int i = 0; i < row; i++)
     for (int j = 0; j < col; j++)
         if (matrix[i][j] == 1) heights[j] += 1;      upar wale khambe pe ek aur
+                                                     LeetCode pe matrix char ki hai: wahan '1' likhna, warna jawab 0
         else                   heights[j] = 0;       0 aaya: khamba toot gaya, seedha 0
     maxi = max(maxi, largestRectangleArea(heights));     j loop ke BAHAR: pehle poori row bharo
 return maxi;

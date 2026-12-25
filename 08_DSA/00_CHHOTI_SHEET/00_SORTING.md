@@ -108,6 +108,8 @@ Right wala chhota nikla = ulti jodi. To sort karte-karte gin lo.
   return invCount;                             merge ke ant me
 
   long long mergeSort(...)
+      long long invCount = 0;
+      if (l >= r) return invCount;             Merge Sort me khaali return tha
       invCount += mergeSort(nums, l, mid);     left ke andar ki jodiyan
       invCount += mergeSort(nums, mid + 1, r); right ke andar ki
       invCount += merge(nums, l, mid, r);      ek left me, ek right me. Teeno ka jod
