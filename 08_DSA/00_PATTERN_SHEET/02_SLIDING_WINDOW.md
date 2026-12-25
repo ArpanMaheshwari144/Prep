@@ -52,9 +52,9 @@ Lagaatar tukda (subarray / substring): j se ek-ek andar lo, window bigde to i se
 
 ---
 
-# HISSA 1: "SABSE LAMBA" maanga
+# PARIVAAR 1: `while (KHARAB)` nikaalo
 
-Kaam ek hi: window kharab hui to left se nikaalo, length while ke BAAD likho. Sawaal badalne pe sirf ye badalta hai ki "kharab" kya hai.
+Kaam ek hi: window kharab hui to left se nikaalo, jawab while ke BAAD likho (length, ya 6 aur 7 me ginti). Sawaal badalne pe sirf ye badalta hai ki "kharab" kya hai.
 
 ## 1. LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (LC-3)
 
@@ -67,7 +67,7 @@ Output: 3        ("abc")
 
 **Pehchaan:** lagaatar tukda + "sabse lamba" = window. Jo character abhi aaya wahi do baar ho gaya = kharab.
 
-**TEMPLATE** (hissa 1 ke baaki chhe isi ki copy hain)
+**TEMPLATE** (parivaar 1 ke baaki sab isi ki copy hain)
 
 ```
 unordered_map<char, int> mp;                 window me kaun kitni baar
@@ -223,191 +223,12 @@ while (mp.size() > k)                        2 ki jagah k
 
 ---
 
-## 6. GET EQUAL SUBSTRINGS WITHIN BUDGET (LC-1208)
-
-s ke index i ka character t wala banane ka kharcha `|s[i] - t[i]|`. Kul kharcha maxCost ke andar, sabse lambi window.
-
-```
-Input:  s = "abcd", t = "bcdf", maxCost = 3
-Output: 3        (kharcha 1 1 1 2, pehle teen ka jod 3)
-```
-
-**Pehchaan:** string ke bhes me "jod <= k wala sabse lamba tukda". Character se matlab nahi, bas har index ka kharcha.
-
-**Upar NO-REPEAT copy kar, bas map ki jagah ek jod:**
-
-```
-int cost = 0;
-cost += abs(s[j] - t[j]);                    is index ka kharcha:  a -> b = 1,  d -> f = 2
-
-while (cost > maxCost)                       kharab = jod budget se zyada.
-    cost -= abs(s[i] - t[i]);                while: naya 2 ka aaya, left me 1-1 wale, ek nikaalna kaafi nahi
-    i++;
-```
-
-[CODE](../02_SLIDING_WINDOW/12_equal_substr_budget.cpp)
-
----
-
-## 7. MINIMUM OPERATIONS TO REDUCE X TO ZERO (LC-1658)
-
-Positive numbers aur ek x. Ek baar me sabse left ya sabse right wala number hatao, wo x me se ghat jaata.
-x ko theek 0 karne ke liye kam se kam kitne number hataoge? Na ho to -1.
-
-```
-Input:  nums = [3,2,5,1,1,4], x = 9
-Output: 3        (left se 3, 2 aur right se 4)
-```
-
-**Pehchaan:** kinaron se x uthana hai, to beech me `total - x` bachega. Kam number hatane hain = beech me SABSE LAMBI window jiska jod theek `total - x`.
-
-**Upar BUDGET copy kar, bas:**
-
-```
-int target = totalSum - x;                   16 - 9 = 7, beech me itna bachna chahiye
-currSum += nums[j];                          cost ki jagah
-
-while (i <= j && currSum > target)           kharab = jod target se zyada.
-    currSum -= nums[i];                      i <= j: x total se bada ho to target minus, jod usse kam nahi,
-    i++;                                     i array ke bahar chala jaata
-
-if (currSum == target)                       "theek" maanga hai, isliye == wala if.  while ke BAAD
-    maxLen = max(maxLen, j - i + 1);         [2 5] = 2,  phir [5 1 1] = 3
-
-return maxLen == INT_MIN ? -1 : n - maxLen;  6 - 3 = 3.  Koi window mili hi nahi to -1
-```
-
-`==` while ke BAAD hi: while ke andar jod abhi target se bada hai. (Neeche LC-209 me `>=` hai, wahan while ke andar bhi window sahi.)
-
-[CODE](../02_SLIDING_WINDOW/18_min_ops_reduce_x_to_zero.cpp)
-
-**Hissa 1 ek nazar me**
-
-| | andar (j aaya) | kharab kab | bahar (i gaya) |
-|---|---|---|---|
-| No-Repeat | `mp[s[j]]++` | `mp[s[j]] > 1` | `mp[s[i]]--` |
-| Replacement | `mp[s[j]]++`, maxFreq | `j - i + 1 - maxFreq > k` | `mp[s[i]]--` |
-| Ones III | 0 ho to `zeroCount++` | `zeroCount > k` | 0 ho to `zeroCount--` |
-| Fruit | `mp[fruits[j]]++` | `mp.size() > 2` | `mp[fruits[i]]--`, 0 pe erase |
-| K Distinct | `mp[s[j]]++` | `mp.size() > k` | `mp[s[i]]--`, 0 pe erase |
-| Budget | `cost += abs(s[j] - t[j])` | `cost > maxCost` | `cost -= abs(s[i] - t[i])` |
-| Reduce X | `currSum += nums[j]` | `currSum > target` | `currSum -= nums[i]` |
-
----
-
-# HISSA 2: "SABSE CHHOTA" maanga
-
-Yahan ulta hai. Window THEEK hai tab tak nikaalo, aur length while ke ANDAR likho.
-
-## 8. MINIMUM SIZE SUBARRAY SUM (LC-209)
-
-Positive numbers. Jod >= target wala sabse chhota tukda, uski length. Na mile to 0.
-
-```
-Input:  target = 7, nums = [2,3,1,2,4,3]
-Output: 2        ([4,3])
-```
-
-**Pehchaan:** "sabse chhota" + jod ki shart. Numbers positive hain: andar lo to jod badhega, nikaalo to ghatega, isliye i ko kabhi peeche nahi jaana padta.
-
-**TEMPLATE**
-
-```
-int sum = 0, i = 0, j = 0;
-int size = INT_MAX;                          0 nahi, warna min hamesha 0 deta
-
-while (j < nums.size())
-    sum += nums[j];
-    while (sum >= target)                    THEEK hai tab tak chhoti karo (hissa 1 me KHARAB tak)
-        size = min(size, j - i + 1);         while ke ANDAR, nikaalne se PEHLE: abhi window theek hai
-        sum -= nums[i];
-        i++;
-    j++;
-
-return size == INT_MAX ? 0 : size;           koi window bani hi nahi (target 11, sab 1) to 0
-```
-
-**Length while ke ANDAR kyun, aur `if` kyun nahi**
-
-```
-nums = 1 4 4,  target = 4
-
-j = 1   [1 4]   sum 5 >= 4     size 2,   1 nikla, sum 4
-        [4]     sum 4 >= 4     size 1,   4 nikla, sum 0, while ruka
-
-while ke baad window khaali hai, wahan likhne ko theek window bachi hi nahi.
-if hota to [1 4] pe ek baar nikaal ke aage badh jaata, [4] akela kabhi nahi naapta.  2 aata, sahi 1.
-```
-
-[CODE](../02_SLIDING_WINDOW/02_min_subarray_len.cpp)
-
----
-
-## 9. MINIMUM WINDOW SUBSTRING (LC-76)
-
-s ki sabse chhoti window jisme t ke saare character utni hi baar hon jitni baar t me hain. Na mile to "".
-
-```
-Input:  s = "ADOBECODEBANC", t = "ABC"
-Output: "BANC"
-```
-
-**Pehchaan:** "sabse chhoti window jisme ye sab ho" = hissa 2 wala while, bas "theek" jaanchne ko ek map aur ek ginti.
-`mp` = kaun character abhi kitna CHAHIYE. `count` = kul kitne baaki. Har kadam poora map nahi dekhna, `count == 0` bata deta sab mil gaye.
-
-**TEMPLATE** (yahi aage ALL THREE me copy hoga)
-
-```
-unordered_map<char, int> mp;
-for (auto &it : t) mp[it]++;
-int i = 0, j = 0, count = t.size(), minLen = INT_MAX, index = 0;
-
-while (j < s.size())
-    if (mp[s[j]] > 0) count--;               ye chahiye tha, mil gaya
-    mp[s[j]]--;                              if ke BAHAR: faltu character bhi minus me jaate (neeche dekh)
-
-    while (count == 0)                       sab mil gaye, ab chhoti karo
-        int len = j - i + 1;
-        if (len < minLen) { minLen = len; index = i; }       pehle likho: abhi window theek hai
-        mp[s[i]]++;                          aaya tha to --, gaya to ++
-        if (mp[s[i]] > 0) count++;           0 se upar = ye chahiye tha, ab kam pad gaya.  while rukega
-        i++;
-    j++;
-
-return minLen == INT_MAX ? "" : s.substr(index, minLen);     start aur LENGTH.  substr sirf ant me ek baar
-```
-
-**`mp[s[j]]--` if ke BAHAR kyun: faltu character minus me**
-
-```
-s = A D O B E C O D E B A N C,  t = "ABC"         mp shuru:  A 1,  B 1,  C 1,   count 3
-
-j = 0..5    A mila (count 2),  D O E faltu: -1 -1 -1,  B mila (1),  C mila (0)       [ADOBEC] = 6
-i = 0       A nikla: 0 -> 1, 0 se upar = chahiye tha, count 1, while ruka
-j = 6..10   O D E dobara: -2 -2 -2,   B extra: 0 -> -1,   A mila (count 0)           window index 1..10
-i = 1..5    D O nikle: -2 -> -1, faltu the.   B nikla: -1 -> 0, 0 se upar nahi (doosra B andar hai).
-            E nikla.   C nikla: 0 -> 1, count 1, while ruka                          sabse chhoti ab bhi 6
-j = 11, 12  N faltu,  C mila (count 0)
-i = 6..9    O D E nikle,  [BANC] = 4, index 9.   B nikla: 0 -> 1, count 1
-
-minus = "zaroorat se zyada pada hai".  Aise character nikalte waqt ++ hoke bhi 0 se upar nahi aate,
-isliye count nahi badhta.  -- if ke andar hota to D nikalte hi 0 -> 1 ho jaata, count galat badh jaata.
-```
-
-[CODE](../02_SLIDING_WINDOW/11_min_window_substring.cpp)
-
----
-
-# HISSA 3: "KITNE" maanga
-
-Teeno me ginti hai, par teeno ki ginti wali line alag hai. Ant me ek nazar ki table.
-
-## 10. SUBARRAYS WITH K DIFFERENT INTEGERS (LC-992)
+## 6. SUBARRAYS WITH K DIFFERENT INTEGERS (LC-992)
 
 ```diff
 - KITNE + EXACTLY K alag   ->   seedhi window toot jaati hai   ->   (K tak)  -  (K - 1 tak)
 
-  sabse LAMBA + theek sum  ->   K - 1 nahi. Window, andar if (sum == target)         upar 7, LC-1658
+  sabse LAMBA + theek sum  ->   K - 1 nahi. Window, andar if (sum == target)         neeche 9, LC-1658
   KITNE + theek SUM        ->   K - 1 nahi. Prefix sum + map                         04 PREFIX SUM
 ```
 
@@ -422,7 +243,7 @@ Output: 7        ([1,2] [2,1] [1,2] [2,3] [1,2,1] [2,1,2] [1,2,1,2])
 `> k` ko `>= k` karke dekho: `[1 2 1]`, k = 2 pe window akele `[1]` tak sikud jaati, `[1 2 1]` aur `[2 1]` kabhi ginte hi nahi.
 "k TAK" pe saaf tay hai (k se zyada hua to chhoti karo). To jo ban sakta hai wahi do baar banao, aur ghatao.
 
-**TEMPLATE** = hissa 1 ka K DISTINCT (LC-340), bas lambai ki jagah ginti, aur do baar bulao
+**TEMPLATE** = theek upar wala K DISTINCT, bas lambai ki jagah ginti, aur do baar bulao
 
 ```diff
   int atMostK(vector<int> &fruits, int k)      0 se k TAK alag number wale saare tukde gino
@@ -479,7 +300,7 @@ Har tukda ek hi j pe khatam hota hai, isliye koi do baar nahi ginta.
 
 ---
 
-## 11. SUBARRAY PRODUCT LESS THAN K (LC-713)
+## 7. SUBARRAY PRODUCT LESS THAN K (LC-713)
 
 Positive numbers. Kitne tukde jinka guna k se KAM ho.
 
@@ -515,6 +336,181 @@ j = 3   prod 60               window [5 2 6]         + 3      [6]  [2 6]  [5 2 6
 ```
 
 [CODE](../02_SLIDING_WINDOW/07_subarray_product_less_than_k.cpp)
+
+---
+
+## 8. GET EQUAL SUBSTRINGS WITHIN BUDGET (LC-1208)
+
+s ke index i ka character t wala banane ka kharcha `|s[i] - t[i]|`. Kul kharcha maxCost ke andar, sabse lambi window.
+
+```
+Input:  s = "abcd", t = "bcdf", maxCost = 3
+Output: 3        (kharcha 1 1 1 2, pehle teen ka jod 3)
+```
+
+**Pehchaan:** string ke bhes me "jod <= k wala sabse lamba tukda". Character se matlab nahi, bas har index ka kharcha.
+
+**Upar NO-REPEAT copy kar, bas map ki jagah ek jod:**
+
+```
+int cost = 0;
+cost += abs(s[j] - t[j]);                    is index ka kharcha:  a -> b = 1,  d -> f = 2
+
+while (cost > maxCost)                       kharab = jod budget se zyada.
+    cost -= abs(s[i] - t[i]);                while: naya 2 ka aaya, left me 1-1 wale, ek nikaalna kaafi nahi
+    i++;
+```
+
+[CODE](../02_SLIDING_WINDOW/12_equal_substr_budget.cpp)
+
+---
+
+## 9. MINIMUM OPERATIONS TO REDUCE X TO ZERO (LC-1658)
+
+Positive numbers aur ek x. Ek baar me sabse left ya sabse right wala number hatao, wo x me se ghat jaata.
+x ko theek 0 karne ke liye kam se kam kitne number hataoge? Na ho to -1.
+
+```
+Input:  nums = [3,2,5,1,1,4], x = 9
+Output: 3        (left se 3, 2 aur right se 4)
+```
+
+**Pehchaan:** kinaron se x uthana hai, to beech me `total - x` bachega. Kam number hatane hain = beech me SABSE LAMBI window jiska jod theek `total - x`.
+
+**Upar BUDGET copy kar, bas:**
+
+```
+int target = totalSum - x;                   16 - 9 = 7, beech me itna bachna chahiye
+currSum += nums[j];                          cost ki jagah
+
+while (i <= j && currSum > target)           kharab = jod target se zyada.
+    currSum -= nums[i];                      i <= j: x total se bada ho to target minus, jod usse kam nahi,
+    i++;                                     i array ke bahar chala jaata
+
+if (currSum == target)                       "theek" maanga hai, isliye == wala if.  while ke BAAD
+    maxLen = max(maxLen, j - i + 1);         [2 5] = 2,  phir [5 1 1] = 3
+
+return maxLen == INT_MIN ? -1 : n - maxLen;  6 - 3 = 3.  Koi window mili hi nahi to -1
+```
+
+`==` while ke BAAD hi: while ke andar jod abhi target se bada hai. (Neeche LC-209 me `>=` hai, wahan while ke andar bhi window sahi.)
+
+[CODE](../02_SLIDING_WINDOW/18_min_ops_reduce_x_to_zero.cpp)
+
+**Parivaar 1 ek nazar me** (K Different = K Distinct wali line, bas ginti)
+
+| | andar (j aaya) | kharab kab | bahar (i gaya) |
+|---|---|---|---|
+| No-Repeat | `mp[s[j]]++` | `mp[s[j]] > 1` | `mp[s[i]]--` |
+| Replacement | `mp[s[j]]++`, maxFreq | `j - i + 1 - maxFreq > k` | `mp[s[i]]--` |
+| Ones III | 0 ho to `zeroCount++` | `zeroCount > k` | 0 ho to `zeroCount--` |
+| Fruit | `mp[fruits[j]]++` | `mp.size() > 2` | `mp[fruits[i]]--`, 0 pe erase |
+| K Distinct | `mp[s[j]]++` | `mp.size() > k` | `mp[s[i]]--`, 0 pe erase |
+| Budget | `cost += abs(s[j] - t[j])` | `cost > maxCost` | `cost -= abs(s[i] - t[i])` |
+| Reduce X | `currSum += nums[j]` | `currSum > target` | `currSum -= nums[i]` |
+
+---
+
+# PARIVAAR 2: `while (THEEK)` nikaalo
+
+Yahan ulta hai. Window THEEK hai tab tak nikaalo, aur length while ke ANDAR likho. (All Three me ginti hai, wo while ke baad.)
+
+## 10. MINIMUM SIZE SUBARRAY SUM (LC-209)
+
+Positive numbers. Jod >= target wala sabse chhota tukda, uski length. Na mile to 0.
+
+```
+Input:  target = 7, nums = [2,3,1,2,4,3]
+Output: 2        ([4,3])
+```
+
+**Pehchaan:** "sabse chhota" + jod ki shart. Numbers positive hain: andar lo to jod badhega, nikaalo to ghatega, isliye i ko kabhi peeche nahi jaana padta.
+
+**TEMPLATE**
+
+```
+int sum = 0, i = 0, j = 0;
+int size = INT_MAX;                          0 nahi, warna min hamesha 0 deta
+
+while (j < nums.size())
+    sum += nums[j];
+    while (sum >= target)                    THEEK hai tab tak chhoti karo (parivaar 1 me KHARAB tak)
+        size = min(size, j - i + 1);         while ke ANDAR, nikaalne se PEHLE: abhi window theek hai
+        sum -= nums[i];
+        i++;
+    j++;
+
+return size == INT_MAX ? 0 : size;           koi window bani hi nahi (target 11, sab 1) to 0
+```
+
+**Length while ke ANDAR kyun, aur `if` kyun nahi**
+
+```
+nums = 1 4 4,  target = 4
+
+j = 1   [1 4]   sum 5 >= 4     size 2,   1 nikla, sum 4
+        [4]     sum 4 >= 4     size 1,   4 nikla, sum 0, while ruka
+
+while ke baad window khaali hai, wahan likhne ko theek window bachi hi nahi.
+if hota to [1 4] pe ek baar nikaal ke aage badh jaata, [4] akela kabhi nahi naapta.  2 aata, sahi 1.
+```
+
+[CODE](../02_SLIDING_WINDOW/02_min_subarray_len.cpp)
+
+---
+
+## 11. MINIMUM WINDOW SUBSTRING (LC-76)
+
+s ki sabse chhoti window jisme t ke saare character utni hi baar hon jitni baar t me hain. Na mile to "".
+
+```
+Input:  s = "ADOBECODEBANC", t = "ABC"
+Output: "BANC"
+```
+
+**Pehchaan:** "sabse chhoti window jisme ye sab ho" = theek upar wala while, bas "theek" jaanchne ko ek map aur ek ginti.
+`mp` = kaun character abhi kitna CHAHIYE. `count` = kul kitne baaki. Har kadam poora map nahi dekhna, `count == 0` bata deta sab mil gaye.
+
+**TEMPLATE** (yahi aage ALL THREE me copy hoga)
+
+```
+unordered_map<char, int> mp;
+for (auto &it : t) mp[it]++;
+int i = 0, j = 0, count = t.size(), minLen = INT_MAX, index = 0;
+
+while (j < s.size())
+    if (mp[s[j]] > 0) count--;               ye chahiye tha, mil gaya
+    mp[s[j]]--;                              if ke BAHAR: faltu character bhi minus me jaate (neeche dekh)
+
+    while (count == 0)                       sab mil gaye, ab chhoti karo
+        int len = j - i + 1;
+        if (len < minLen) { minLen = len; index = i; }       pehle likho: abhi window theek hai
+        mp[s[i]]++;                          aaya tha to --, gaya to ++
+        if (mp[s[i]] > 0) count++;           0 se upar = ye chahiye tha, ab kam pad gaya.  while rukega
+        i++;
+    j++;
+
+return minLen == INT_MAX ? "" : s.substr(index, minLen);     start aur LENGTH.  substr sirf ant me ek baar
+```
+
+**`mp[s[j]]--` if ke BAHAR kyun: faltu character minus me**
+
+```
+s = A D O B E C O D E B A N C,  t = "ABC"         mp shuru:  A 1,  B 1,  C 1,   count 3
+
+j = 0..5    A mila (count 2),  D O E faltu: -1 -1 -1,  B mila (1),  C mila (0)       [ADOBEC] = 6
+i = 0       A nikla: 0 -> 1, 0 se upar = chahiye tha, count 1, while ruka
+j = 6..10   O D E dobara: -2 -2 -2,   B extra: 0 -> -1,   A mila (count 0)           window index 1..10
+i = 1..5    D O nikle: -2 -> -1, faltu the.   B nikla: -1 -> 0, 0 se upar nahi (doosra B andar hai).
+            E nikla.   C nikla: 0 -> 1, count 1, while ruka                          sabse chhoti ab bhi 6
+j = 11, 12  N faltu,  C mila (count 0)
+i = 6..9    O D E nikle,  [BANC] = 4, index 9.   B nikla: 0 -> 1, count 1
+
+minus = "zaroorat se zyada pada hai".  Aise character nikalte waqt ++ hoke bhi 0 se upar nahi aate,
+isliye count nahi badhta.  -- if ke andar hota to D nikalte hi 0 -> 1 ho jaata, count galat badh jaata.
+```
+
+[CODE](../02_SLIDING_WINDOW/11_min_window_substring.cpp)
 
 ---
 
@@ -572,7 +568,7 @@ j - i + 1 = 2 to [c b] ki length hai, wo bachi hui KHARAB window hai.
 
 ---
 
-# HISSA 4: Window ka SIZE k diya hai
+# PARIVAAR 3: SIZE k diya hai, `if`
 
 Size pakka hai, isliye `while` nahi, `if`: ek aaya to ek hi gaya.
 
