@@ -216,7 +216,54 @@ triangle 0-1-2     :  0 ko rang 0.  1 aur 2 dono ko rang 1.  1 ka padosi 2 bhi 1
 
 ---
 
-## 6. SURROUNDED REGIONS (LC-130)
+## 6. CLONE GRAPH (LC-133)
+
+Ek jude hue graph ka ek node diya. Poore graph ki nayi copy banao: naye node, naye neighbors.
+
+```
+Input:  adjList = [[2,4],[1,3],[2,4],[1,3]]        (chaukor 1-2-3-4-1)
+Output: wahi shakal, par saare node naye
+```
+
+**Pehchaan:** "deep copy" + node me `neighbors` list. (`next + random` ho to wo Linked List wala sawaal hai.)
+
+**TEMPLATE** = PATH EXISTS ka BFS, bas `vis` ki jagah `mp`: purana node -> naya node
+
+```
+if (!node) return nullptr;
+unordered_map<Node *, Node *> mp;            do kaam ek saath: dekh chuke ya nahi, aur purane ka naya kaun
+Node *clone = new Node();
+clone->val = node->val;
+mp[node] = clone;                            pehla bhi map me, warna neeche mp[curr] khaali, crash
+q.push(node);
+
+while (!q.empty())
+    Node *curr = q.front();  q.pop();
+    for (auto &it : curr->neighbors)
+        if (mp.find(it) == mp.end())         find se poochho. mp[it] likhte hi khaali entry ban jaati
+            Node *newClone = new Node();
+            newClone->val = it->val;
+            mp[it] = newClone;
+            q.push(it);                      sirf naye pe push, warna cycle me kabhi nahi rukta
+        mp[curr]->neighbors.push_back(mp[it]);       if ke BAHAR: node ek baar banta, jod har edge pe
+
+return mp[node];
+```
+
+**Jodna `if` ke bahar kyun**
+
+```
+1 --- 2
+pop 1 :  2 map me nahi, 2' banaya.           1' ki list me 2' joda
+pop 2 :  1 map me hai, naya nahi banaya.     phir bhi 2' ki list me 1' joda
+jod if ke andar hota to 2' ki list khaali reh jaati
+```
+
+[CODE](../13_GRAPHS/07_clone_graph.cpp)
+
+---
+
+## 7. SURROUNDED REGIONS (LC-130)
 
 Board me 'X' aur 'O'. Jo O (ya O ka group) chaaron taraf se X se ghira hai, use X bana do.
 
@@ -271,7 +318,7 @@ Beech ke teen O ko kisi ne nahi chhua, teeno X.
 
 ---
 
-## 7. PACIFIC ATLANTIC WATER FLOW (LC-417)
+## 8. PACIFIC ATLANTIC WATER FLOW (LC-417)
 
 Har cell ki height. PACIFIC upar aur left kinare pe, ATLANTIC neeche aur right kinare pe.
 Paani padosi me tabhi jaata jab padosi ki height <= meri height.
@@ -331,7 +378,7 @@ To padosi mujhse bada ya barabar hona chahiye.
 
 ---
 
-## 8. ROTTING ORANGES (LC-994)
+## 9. ROTTING ORANGES (LC-994)
 
 Grid me 0 = khaali, 1 = taaza santra, 2 = sada santra. Har minute har sada santra apne 4 taraf ke taazon ko sada deta.
 Sab sadne me kam se kam kitne minute? Koi kabhi na sade to -1.
@@ -385,7 +432,7 @@ round    nikle            naye sade          mins
 
 ---
 
-## 9. WORD LADDER (LC-127)
+## 10. WORD LADDER (LC-127)
 
 beginWord, endWord, wordList. Har kadam pe ek character badlo, beech ka har word list me ho.
 Sabse chhote raaste me kitne word (begin bhi gino)? Na pahunche to 0.
@@ -435,7 +482,7 @@ pop {cog, 5} :  endWord, return 5
 
 ---
 
-## 10. COURSE SCHEDULE (LC-207)
+## 11. COURSE SCHEDULE (LC-207)
 
 numCourses course. `[a, b]` = a padhne se pehle b zaroori. Kya saare course poore ho sakte hain?
 
@@ -489,7 +536,7 @@ ans = 0 1 2 3, 4 == 4, true
 
 ---
 
-## 11. BUILD ORDER: ready me se SABSE CHHOTA pehle
+## 12. BUILD ORDER: ready me se SABSE CHHOTA pehle
 
 n module. `[a -> b]` = a banne ke baad hi b. Jo ready hain unme sabse chhote number wala pehle.
 Poora order lautao. Chakkar ho to khaali list.
@@ -530,53 +577,6 @@ queue :  0 nikla, 1 ready hua, par line me 2 aur 3 ke peeche laga.     0 2 3 1  
 ```
 
 [CODE](../13_GRAPHS/12_build_order_smallest_first.cpp)
-
----
-
-## 12. CLONE GRAPH (LC-133)
-
-Ek jude hue graph ka ek node diya. Poore graph ki nayi copy banao: naye node, naye neighbors.
-
-```
-Input:  adjList = [[2,4],[1,3],[2,4],[1,3]]        (chaukor 1-2-3-4-1)
-Output: wahi shakal, par saare node naye
-```
-
-**Pehchaan:** "deep copy" + node me `neighbors` list. (`next + random` ho to wo Linked List wala sawaal hai.)
-
-**TEMPLATE** = PATH EXISTS ka BFS, bas `vis` ki jagah `mp`: purana node -> naya node
-
-```
-if (!node) return nullptr;
-unordered_map<Node *, Node *> mp;            do kaam ek saath: dekh chuke ya nahi, aur purane ka naya kaun
-Node *clone = new Node();
-clone->val = node->val;
-mp[node] = clone;                            pehla bhi map me, warna neeche mp[curr] khaali, crash
-q.push(node);
-
-while (!q.empty())
-    Node *curr = q.front();  q.pop();
-    for (auto &it : curr->neighbors)
-        if (mp.find(it) == mp.end())         find se poochho. mp[it] likhte hi khaali entry ban jaati
-            Node *newClone = new Node();
-            newClone->val = it->val;
-            mp[it] = newClone;
-            q.push(it);                      sirf naye pe push, warna cycle me kabhi nahi rukta
-        mp[curr]->neighbors.push_back(mp[it]);       if ke BAHAR: node ek baar banta, jod har edge pe
-
-return mp[node];
-```
-
-**Jodna `if` ke bahar kyun**
-
-```
-1 --- 2
-pop 1 :  2 map me nahi, 2' banaya.           1' ki list me 2' joda
-pop 2 :  1 map me hai, naya nahi banaya.     phir bhi 2' ki list me 1' joda
-jod if ke andar hota to 2' ki list khaali reh jaati
-```
-
-[CODE](../13_GRAPHS/07_clone_graph.cpp)
 
 ---
 

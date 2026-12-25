@@ -422,7 +422,57 @@ row 3 ke baad :  4 0 0 3 0      histogram 4      maxi 6
 
 ---
 
-## 11. VALID PARENTHESES (LC-20)
+## 11. REMOVE K DIGITS (LC-402)
+
+Number string `num` aur `k`. Theek k digit hatao ki bacha number SABSE CHHOTA ho. Order wahi rahe.
+Aage ke zero hata do. Kuch na bache to "0".
+
+```
+Input:  num = "1432219", k = 3
+Output: "1219"
+```
+
+**Pehchaan:** "k digit hatao, sabse chhota, order wahi" = Next Smaller jaisa pop: bada top hatao taaki chhota aage aaye.
+
+**Stack me:** digit (char). Chhote neeche rehte hain.
+
+**TEMPLATE**
+
+```
+for (int i = 0; i < num.size(); i++)
+    while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')
+        st.pop();                            Next Smaller jaisa, bas k > 0 ki had aur. Sirf hatana, ans nahi
+        k--;
+    st.push(num[i]);
+
+while (k > 0) { st.pop(); k--; }             k bacha reh gaya ("12345"): peeche se hatao, bade wahin hain
+
+if (st.empty()) return "0";                  "9", k = 1: sab hat gaya
+
+stack se ans me nikaalo                      ulta aata hai: "10200", k = 1 pe stack 0 2 0 0, nikla "0020"
+while (ans.size() != 0 && ans.back() == '0') ans.pop_back();
+                                             ulte ke PEECHE ke 0 = asli number ke AAGE ke 0. "0020" ka "002"
+if (ans.size() > 0) { reverse(begin(ans), end(ans)); return ans; }      "002" ka "200"
+return "0";                                  zero hatate-hatate sab khatam: "100", k = 1
+```
+
+**Teen wajah**
+
+```
+>  hi, >= nahi :  "112", k = 1     >  se "11",   >= se "12".     barabar ko hatane se kuch chhota nahi hota
+
+bacha hua k    :  "12345", k = 2   loop me kuch nikla hi nahi.   Peeche ke do hatao: "123"
+
+"0" teen jagah :  "9", k = 1       stack khaali                                  "0"
+                  "10200", k = 1   aage ka zero hatao                            "200"
+                  "100", k = 1     zero hatane ke baad kuch nahi bacha           "0"
+```
+
+[CODE](../06_STACK/18_remove_k_digits.cpp)
+
+---
+
+## 12. VALID PARENTHESES (LC-20)
 
 String me sirf ( ) [ ] { }. Har khula bracket sahi type se aur sahi order me band hua?
 
@@ -457,7 +507,7 @@ return st.empty();                           true nahi: "(" me khula bacha reh j
 
 ---
 
-## 12. MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
+## 13. MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
 
 String me sirf ( aur ). Kam se kam kitne bracket jodne padenge ki valid ho jaaye?
 
@@ -488,7 +538,7 @@ return open_needed + close_needed;           dono bache hue = utne jodne padenge
 
 ---
 
-## 13. MIN STACK (LC-155)
+## 14. MIN STACK (LC-155)
 
 Stack banao jisme push, pop, top aur getMin chaaron O(1) me chalein.
 
@@ -529,7 +579,7 @@ ek hi variable hota to 3 pe atka rehta: purana 5 wapas kahan se aata?
 
 ---
 
-## 14. IMPLEMENT QUEUE USING STACKS (LC-232)
+## 15. IMPLEMENT QUEUE USING STACKS (LC-232)
 
 Sirf stack se queue banao (pehle aaya, pehle gaya): push, pop, peek, empty.
 
@@ -572,7 +622,7 @@ pop              8            7            output khaali nahi, palta nahi, 6 nik
 
 ---
 
-## 15. EVALUATE REVERSE POLISH NOTATION (LC-150)
+## 16. EVALUATE REVERSE POLISH NOTATION (LC-150)
 
 Tokens me number ya operator (+ - * /). Operator apne dono number ke BAAD aata hai. Jawab lautao.
 
@@ -607,7 +657,7 @@ C++ ka int `/` zero ki taraf kaatta hai: 13 / 5 = 2, -7 / 2 = -3.
 
 ---
 
-## 16. CAR FLEET (LC-853)
+## 17. CAR FLEET (LC-853)
 
 Ek lane, manzil `target` pe. Overtake nahi hota: tez gaadi aage wali dheemi ko pakad le to uske peeche chalti hai = ek fleet.
 Kitne fleet manzil pe pahunchenge?
@@ -653,7 +703,7 @@ gaadi        waqt     aage wala fleet
 
 ---
 
-## 17. ASTEROID COLLISION (LC-735)
+## 18. ASTEROID COLLISION (LC-735)
 
 Line me asteroid. Size = value, disha = nishaan (+ right ja raha, - left aa raha).
 Takraayein to chhota phat-ta hai, barabar ho to dono. Jo bache wo line ke order me lautao.
@@ -708,52 +758,3 @@ while me <=   :  8 pop, stack khaali.  Phir "khaali hai" wali line ne -8 push ka
 
 [CODE](../06_STACK/16_asteroid_collision.cpp)
 
----
-
-## 18. REMOVE K DIGITS (LC-402)
-
-Number string `num` aur `k`. Theek k digit hatao ki bacha number SABSE CHHOTA ho. Order wahi rahe.
-Aage ke zero hata do. Kuch na bache to "0".
-
-```
-Input:  num = "1432219", k = 3
-Output: "1219"
-```
-
-**Pehchaan:** "k digit hatao, sabse chhota, order wahi" = Next Smaller jaisa pop: bada top hatao taaki chhota aage aaye.
-
-**Stack me:** digit (char). Chhote neeche rehte hain.
-
-**TEMPLATE**
-
-```
-for (int i = 0; i < num.size(); i++)
-    while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')
-        st.pop();                            Next Smaller jaisa, bas k > 0 ki had aur. Sirf hatana, ans nahi
-        k--;
-    st.push(num[i]);
-
-while (k > 0) { st.pop(); k--; }             k bacha reh gaya ("12345"): peeche se hatao, bade wahin hain
-
-if (st.empty()) return "0";                  "9", k = 1: sab hat gaya
-
-stack se ans me nikaalo                      ulta aata hai: "10200", k = 1 pe stack 0 2 0 0, nikla "0020"
-while (ans.size() != 0 && ans.back() == '0') ans.pop_back();
-                                             ulte ke PEECHE ke 0 = asli number ke AAGE ke 0. "0020" ka "002"
-if (ans.size() > 0) { reverse(begin(ans), end(ans)); return ans; }      "002" ka "200"
-return "0";                                  zero hatate-hatate sab khatam: "100", k = 1
-```
-
-**Teen wajah**
-
-```
->  hi, >= nahi :  "112", k = 1     >  se "11",   >= se "12".     barabar ko hatane se kuch chhota nahi hota
-
-bacha hua k    :  "12345", k = 2   loop me kuch nikla hi nahi.   Peeche ke do hatao: "123"
-
-"0" teen jagah :  "9", k = 1       stack khaali                                  "0"
-                  "10200", k = 1   aage ka zero hatao                            "200"
-                  "100", k = 1     zero hatane ke baad kuch nahi bacha           "0"
-```
-
-[CODE](../06_STACK/18_remove_k_digits.cpp)
