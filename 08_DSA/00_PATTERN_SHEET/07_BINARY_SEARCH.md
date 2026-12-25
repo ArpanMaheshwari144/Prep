@@ -94,7 +94,41 @@ Loop ke baad low us pehle number pe khada hai jo target se bada hai, wahi baithn
 
 ---
 
-## 3. FIND FIRST AND LAST POSITION (LC-34)
+## 3. SEARCH A 2D MATRIX (LC-74)
+
+Har row sorted, aur har row ka pehla number pichhli row ke aakhri se bada. Target hai ya nahi?
+
+```
+Input:   1   3   5   7
+        10  11  16  20        target = 3
+        23  30  34  60
+Output: true
+```
+
+**Pehchaan:** row ke peeche row jodo to poori matrix EK lambi sorted line hai. Us line pe seedha Binary Search.
+
+**Upar BINARY SEARCH copy kar, bas:**
+
+```
+int row = matrix.size(), col = matrix[0].size();
+int low = 0, high = row * col - 1;           line ke index 0 se 11
+
+matrix[mid / col][mid % col]                 nums[mid] ki jagah. DONO jagah col, row nahi:
+                                             ek row me col jitne khaane hain
+return true;                                 return mid ki jagah
+return false;                                return -1 ki jagah
+```
+
+```
+3 x 4,  mid = 5 :   5 / 4 = 1,  5 % 4 = 1      matrix[1][1] = 11      sahi (line ka 5th index 11 hi hai)
+row se kiya to  :   5 / 3 = 1,  5 % 3 = 2      matrix[1][2] = 16      galat
+```
+
+[CODE](../07_BINARY_SEARCH/07_search_2d_matrix.cpp)
+
+---
+
+## 4. FIND FIRST AND LAST POSITION (LC-34)
 
 SORTED array, number dohraye ho sakte hain. Target PEHLI baar aur AAKHRI baar kis index pe? Na mile to {-1, -1}.
 
@@ -137,51 +171,6 @@ Pehle loop me pehli baar index 4 wala 8 mila tha. Wahin ruk jaate to {4, 4} aata
 "ans me likho, phir aage dekho" yahi chaal neeche Time Map, Koko, Cows me hai.
 
 [CODE](../07_BINARY_SEARCH/03_first_last_position.cpp)
-
----
-
-## 4. LOWER / UPPER BOUND (C++ STL)
-
-Sirf SORTED list pe. Andar BS hi chalta hai. x list me na bhi ho to bata deta hai x kahan baithta.
-
-```
-Input:  v = [2,4,4,7,9], x = 4
-Output: lower_bound = 1, upper_bound = 3
-```
-
-**Pehchaan:** "x se chhote kitne / bade kitne / barabar bhi gino". Ginti chahiye, isliye index kaam ka hai.
-
-**TEMPLATE**
-
-```
-int lb = lower_bound(v.begin(), v.end(), x) - v.begin();       pehla >= x ka index
-int ub = upper_bound(v.begin(), v.end(), x) - v.begin();       pehla >  x ka index
-
-                          2 | 4  4  7  9        lb = 1
-                          2  4  4 | 7  9        ub = 3
-
-x se CHHOTE                lb          1     (2)
-x se CHHOTE YA BARABAR     ub          3     (2, 4, 4)
-x se BADE                  n - ub      2     (7, 9)
-x se BADE YA BARABAR       n - lb      4     (4, 4, 7, 9)
-```
-
-- **Bound INDEX deta hai, ginti nahi.** Left wale = index hi. Right wale = n - index.
-- **Koi na mile to n, -1 kabhi nahi:** lower_bound(10) = 5.
-- **First and Last se jod:** [5,7,7,8,8,10] me lower_bound(8) = 3 (pehla 8), upper_bound(8) = 5 (aakhri 8 ke theek baad).
-
-**"Barabar aaye to hamesha lower_bound" kyun nahi**
-
-```
-[1, 3, 5, 5, 5, 8, 10]      5 se CHHOTE YA BARABAR kitne?      asli jawab 5
-
-upper_bound(5) = 5          sahi:  barabar wale left me gine gaye
-lower_bound(5) = 2          galat: teeno 5 chhoot gaye
-```
-
-Barabar wale kis TARAF ginne hain (chhote ke saath ya bade ke saath), wahi bound chunta hai.
-
-Code file nahi, ye STL hai. Chalta hua neeche MAX TEAM SIZE me.
 
 ---
 
@@ -233,7 +222,52 @@ mid 4 :  waqt 7 >  6,  high = 3                   loop khatam, jawab d
 
 ---
 
-## 6. MAXIMUM TEAM SIZE (HackerRank)
+## 6. LOWER / UPPER BOUND (C++ STL)
+
+Sirf SORTED list pe. Andar BS hi chalta hai. x list me na bhi ho to bata deta hai x kahan baithta.
+
+```
+Input:  v = [2,4,4,7,9], x = 4
+Output: lower_bound = 1, upper_bound = 3
+```
+
+**Pehchaan:** "x se chhote kitne / bade kitne / barabar bhi gino". Ginti chahiye, isliye index kaam ka hai.
+
+**TEMPLATE**
+
+```
+int lb = lower_bound(v.begin(), v.end(), x) - v.begin();       pehla >= x ka index
+int ub = upper_bound(v.begin(), v.end(), x) - v.begin();       pehla >  x ka index
+
+                          2 | 4  4  7  9        lb = 1
+                          2  4  4 | 7  9        ub = 3
+
+x se CHHOTE                lb          1     (2)
+x se CHHOTE YA BARABAR     ub          3     (2, 4, 4)
+x se BADE                  n - ub      2     (7, 9)
+x se BADE YA BARABAR       n - lb      4     (4, 4, 7, 9)
+```
+
+- **Bound INDEX deta hai, ginti nahi.** Left wale = index hi. Right wale = n - index.
+- **Koi na mile to n, -1 kabhi nahi:** lower_bound(10) = 5.
+- **First and Last se jod:** [5,7,7,8,8,10] me lower_bound(8) = 3 (pehla 8), upper_bound(8) = 5 (aakhri 8 ke theek baad).
+
+**"Barabar aaye to hamesha lower_bound" kyun nahi**
+
+```
+[1, 3, 5, 5, 5, 8, 10]      5 se CHHOTE YA BARABAR kitne?      asli jawab 5
+
+upper_bound(5) = 5          sahi:  barabar wale left me gine gaye
+lower_bound(5) = 2          galat: teeno 5 chhoot gaye
+```
+
+Barabar wale kis TARAF ginne hain (chhote ke saath ya bade ke saath), wahi bound chunta hai.
+
+Code file nahi, ye STL hai. Chalta hua neeche MAX TEAM SIZE me.
+
+---
+
+## 7. MAXIMUM TEAM SIZE (HackerRank)
 
 n employee, i-th `startTime[i]` se `endTime[i]` tak kaam karta hai. Do log tabhi baat kar sakte jab ghante OVERLAP karein.
 Team tabhi jab team ka KAM SE KAM EK banda baaki SAB se baat kar sake. Sabse badi team ka size.
@@ -286,40 +320,6 @@ s = 1 1 3 4 6     upper_bound(8) = index 5          right me 5 - 5 = 0,       up
 `n -` bhool gaye to up = 5 aata (index ko hi ginti maan liya), team 5 - 5 - 2 = -2.
 
 [CODE](../07_BINARY_SEARCH/18_maximum_team_size.cpp)
-
----
-
-## 7. SEARCH A 2D MATRIX (LC-74)
-
-Har row sorted, aur har row ka pehla number pichhli row ke aakhri se bada. Target hai ya nahi?
-
-```
-Input:   1   3   5   7
-        10  11  16  20        target = 3
-        23  30  34  60
-Output: true
-```
-
-**Pehchaan:** row ke peeche row jodo to poori matrix EK lambi sorted line hai. Us line pe seedha Binary Search.
-
-**Upar BINARY SEARCH copy kar, bas:**
-
-```
-int row = matrix.size(), col = matrix[0].size();
-int low = 0, high = row * col - 1;           line ke index 0 se 11
-
-matrix[mid / col][mid % col]                 nums[mid] ki jagah. DONO jagah col, row nahi:
-                                             ek row me col jitne khaane hain
-return true;                                 return mid ki jagah
-return false;                                return -1 ki jagah
-```
-
-```
-3 x 4,  mid = 5 :   5 / 4 = 1,  5 % 4 = 1      matrix[1][1] = 11      sahi (line ka 5th index 11 hi hai)
-row se kiya to  :   5 / 3 = 1,  5 % 3 = 2      matrix[1][2] = 16      galat
-```
-
-[CODE](../07_BINARY_SEARCH/07_search_2d_matrix.cpp)
 
 ---
 

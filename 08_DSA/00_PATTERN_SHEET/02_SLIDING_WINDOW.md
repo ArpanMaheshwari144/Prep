@@ -6,11 +6,11 @@ Lagaatar tukda (subarray / substring): j se ek-ek andar lo, window bigde to i se
 
 | Sawaal me ye dikha | Ye lagao | Sawaal |
 |---|---|---|
-| "sabse lamba" tukda | `while (kharab)` nikaalo, length while ke BAAD | HISSA 1: No-Repeat, Replacement, Ones III, Fruit, K Distinct, Budget |
+| "sabse lamba" tukda | `while (kharab)` nikaalo, length while ke BAAD | HISSA 1: No-Repeat, Replacement, Ones III, Fruit, K Distinct, Budget, Reduce X |
 | "sabse chhota" tukda | `while (theek)` nikaalo, length while ke ANDAR | HISSA 2: Min Size Sum, Min Window |
 | "kitne" tukde | ginti: `j - i + 1`, ya do baar bula ke ghatao, ya `i` | HISSA 3: K Different, Product, All Three |
-| window ka size k diya hai | `while` nahi, `if`: ek aaya to ek hi gaya | HISSA 4: Max Sum of K, Anagrams, Permutation, Duplicate II, Window Max |
-| left ya right kinare se uthana hai | jo BACHA wo beech me lagaatar hai, window us pe | HISSA 5: Cards, Reduce X |
+| window ka size k diya hai | `while` nahi, `if`: ek aaya to ek hi gaya | HISSA 4: Max Sum of K, Cards, Anagrams, Permutation, Duplicate II, Window Max |
+| left ya right KINARE se uthana hai | jo BACHA wo beech me lagaatar hai, window us pe | k uthane hain = size pakka, `if`: Cards. x JOD uthana hai = `while`: Reduce X |
 
 **Kab NAHI:** minus number + jod wali `while` window. `[4, -2, 1]` me "jod <= 3 wala sabse lamba": 4 aate hi window use nikaal deti, par aage ka -2 jod khud ghata deta, poora `[4, -2, 1]` = 3 sahi tha. Wahan prefix sum + map (04). Size pakka (`if`) ho to minus me bhi chalti.
 
@@ -31,7 +31,7 @@ Output: 3        ("abc")
 
 **Pehchaan:** lagaatar tukda + "sabse lamba" = window. Jo character abhi aaya wahi do baar ho gaya = kharab.
 
-**TEMPLATE** (hissa 1 ke baaki paanch isi ki copy hain)
+**TEMPLATE** (hissa 1 ke baaki chhe isi ki copy hain)
 
 ```
 unordered_map<char, int> mp;                 window me kaun kitni baar
@@ -211,6 +211,40 @@ while (cost > maxCost)                       kharab = jod budget se zyada.
 
 [CODE](../02_SLIDING_WINDOW/12_equal_substr_budget.cpp)
 
+---
+
+## 7. MINIMUM OPERATIONS TO REDUCE X TO ZERO (LC-1658)
+
+Positive numbers aur ek x. Ek baar me sabse left ya sabse right wala number hatao, wo x me se ghat jaata.
+x ko theek 0 karne ke liye kam se kam kitne number hataoge? Na ho to -1.
+
+```
+Input:  nums = [3,2,5,1,1,4], x = 9
+Output: 3        (left se 3, 2 aur right se 4)
+```
+
+**Pehchaan:** kinaron se x uthana hai, to beech me `total - x` bachega. Kam number hatane hain = beech me SABSE LAMBI window jiska jod theek `total - x`.
+
+**Upar BUDGET copy kar, bas:**
+
+```
+int target = totalSum - x;                   16 - 9 = 7, beech me itna bachna chahiye
+currSum += nums[j];                          cost ki jagah
+
+while (i <= j && currSum > target)           kharab = jod target se zyada.
+    currSum -= nums[i];                      i <= j: x total se bada ho to target minus, jod usse kam nahi,
+    i++;                                     i array ke bahar chala jaata
+
+if (currSum == target)                       "theek" maanga hai, isliye == wala if.  while ke BAAD
+    maxLen = max(maxLen, j - i + 1);         [2 5] = 2,  phir [5 1 1] = 3
+
+return maxLen == INT_MIN ? -1 : n - maxLen;  6 - 3 = 3.  Koi window mili hi nahi to -1
+```
+
+`==` while ke BAAD hi: while ke andar jod abhi target se bada hai. (Neeche LC-209 me `>=` hai, wahan while ke andar bhi window sahi.)
+
+[CODE](../02_SLIDING_WINDOW/18_min_ops_reduce_x_to_zero.cpp)
+
 **Hissa 1 ek nazar me**
 
 | | andar (j aaya) | kharab kab | bahar (i gaya) |
@@ -221,6 +255,7 @@ while (cost > maxCost)                       kharab = jod budget se zyada.
 | Fruit | `mp[fruits[j]]++` | `mp.size() > 2` | `mp[fruits[i]]--`, 0 pe erase |
 | K Distinct | `mp[s[j]]++` | `mp.size() > k` | `mp[s[i]]--`, 0 pe erase |
 | Budget | `cost += abs(s[j] - t[j])` | `cost > maxCost` | `cost -= abs(s[i] - t[i])` |
+| Reduce X | `currSum += nums[j]` | `currSum > target` | `currSum -= nums[i]` |
 
 ---
 
@@ -228,7 +263,7 @@ while (cost > maxCost)                       kharab = jod budget se zyada.
 
 Yahan ulta hai. Window THEEK hai tab tak nikaalo, aur length while ke ANDAR likho.
 
-## 7. MINIMUM SIZE SUBARRAY SUM (LC-209)
+## 8. MINIMUM SIZE SUBARRAY SUM (LC-209)
 
 Positive numbers. Jod >= target wala sabse chhota tukda, uski length. Na mile to 0.
 
@@ -272,7 +307,7 @@ if hota to [1 4] pe ek baar nikaal ke aage badh jaata, [4] akela kabhi nahi naap
 
 ---
 
-## 8. MINIMUM WINDOW SUBSTRING (LC-76)
+## 9. MINIMUM WINDOW SUBSTRING (LC-76)
 
 s ki sabse chhoti window jisme t ke saare character utni hi baar hon jitni baar t me hain. Na mile to "".
 
@@ -331,12 +366,12 @@ isliye count nahi badhta.  -- if ke andar hota to D nikalte hi 0 -> 1 ho jaata, 
 
 Teeno me ginti hai, par teeno ki ginti wali line alag hai. Ant me ek nazar ki table.
 
-## 9. SUBARRAYS WITH K DIFFERENT INTEGERS (LC-992)
+## 10. SUBARRAYS WITH K DIFFERENT INTEGERS (LC-992)
 
 ```diff
 - KITNE + EXACTLY K alag   ->   seedhi window toot jaati hai   ->   (K tak)  -  (K - 1 tak)
 
-  sabse LAMBA + theek sum  ->   K - 1 nahi. Window, andar if (sum == target)         neeche 18, LC-1658
+  sabse LAMBA + theek sum  ->   K - 1 nahi. Window, andar if (sum == target)         upar 7, LC-1658
   KITNE + theek SUM        ->   K - 1 nahi. Prefix sum + map                         04 PREFIX SUM
 ```
 
@@ -405,7 +440,7 @@ Har tukda ek hi j pe khatam hota hai, isliye koi do baar nahi ginta.
 
 ---
 
-## 10. SUBARRAY PRODUCT LESS THAN K (LC-713)
+## 11. SUBARRAY PRODUCT LESS THAN K (LC-713)
 
 Positive numbers. Kitne tukde jinka guna k se KAM ho.
 
@@ -444,7 +479,7 @@ j = 3   prod 60               window [5 2 6]         + 3      [6]  [2 6]  [5 2 6
 
 ---
 
-## 11. NUMBER OF SUBSTRINGS CONTAINING ALL THREE CHARACTERS (LC-1358)
+## 12. NUMBER OF SUBSTRINGS CONTAINING ALL THREE CHARACTERS (LC-1358)
 
 s me sirf a, b, c. Kitne substring jinme teeno maujood hon.
 
@@ -502,7 +537,7 @@ j - i + 1 = 2 to [c b] ki length hai, wo bachi hui KHARAB window hai.
 
 Size pakka hai, isliye `while` nahi, `if`: ek aaya to ek hi gaya.
 
-## 12. MAX SUM OF K
+## 13. MAX SUM OF K
 
 Size k ki har window ka jod dekho, sabse bada lautao.
 
@@ -534,7 +569,47 @@ return maxSum;
 
 ---
 
-## 13. FIND ALL ANAGRAMS IN A STRING (LC-438)
+## 14. MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (LC-1423)
+
+Dono kinaron se kul k card uthao, jod sabse bada.
+
+```
+Input:  cardPoints = [1,2,3,4,5,6,1], k = 3
+Output: 12        (right se 5 + 6 + 1)
+```
+
+**Pehchaan:** uthaye hue card lagaatar nahi (kuch left se, kuch right se). Par jo NAHI uthaye wo beech me lagaatar hain, hamesha n - k.
+
+**Upar MAX SUM OF K copy kar (naam minSumK), bas max ki jagah min:**
+
+```
+int minSum = INT_MAX;                        maxSum = INT_MIN ki jagah
+minSum = min(minSum, sum);                   max ki jagah
+
+maxScore:
+Total = saare card ka jod
+if (nums.size() - k == 0) return Total;      saare uthane hain, beech me kuch bacha hi nahi.  Ye na ho to
+                                             size 0 ki window ek card "bacha" maan leti aur wo ghat jaata
+int minSum = minSumK(nums, nums.size() - k); n - k:  dono kinaron se KUL k uthaye (n - 2k nahi)
+return Total - minSum;                       Total pakka hai.  Bacha sabse KAM = uthaya sabse ZYADA
+```
+
+**Bache hue hamesha beech me, lagaatar**
+
+```
+1 2 3 4 5 6 1,  k = 3        Total 22        [ ] = uthaye
+
+[1  2  3] 4  5  6  1         bache  4 5 6 1 = 16       uthaye 22 - 16 = 6
+[1  2] 3  4  5  6 [1]        bache  3 4 5 6 = 18       uthaye 4
+[1] 2  3  4  5 [6  1]        bache  2 3 4 5 = 14       uthaye 8
+ 1  2  3  4 [5  6  1]        bache  1 2 3 4 = 10       uthaye 12      sabse kam bacha, sabse zyada uthaya
+```
+
+[CODE](../02_SLIDING_WINDOW/15_max_points_from_cards.cpp)
+
+---
+
+## 15. FIND ALL ANAGRAMS IN A STRING (LC-438)
 
 s me p ke saare anagram kahan-kahan shuru hote hain, wo index lautao.
 
@@ -572,7 +647,7 @@ Min Window me EK map tha (kitna CHAHIYE), usi ko ghatate-badhate the. Yahan DO m
 
 ---
 
-## 14. PERMUTATION IN STRING (LC-567)
+## 16. PERMUTATION IN STRING (LC-567)
 
 Kya s2 me s1 ka koi permutation lagaatar substring ban ke maujood hai?
 
@@ -607,7 +682,7 @@ ulta likha (window s1 pe, ginti s2 ki) to "ab", "eidbaooo" pe false aata.  Sahi 
 
 ---
 
-## 15. CONTAINS DUPLICATE II (LC-219)
+## 17. CONTAINS DUPLICATE II (LC-219)
 
 Kya do barabar number hain jinke index ka farak <= k ho?
 
@@ -641,7 +716,7 @@ return false;
 
 ---
 
-## 16. SLIDING WINDOW MAXIMUM (LC-239)
+## 18. SLIDING WINDOW MAXIMUM (LC-239)
 
 Size k ki har window ka sabse bada number lautao.
 
@@ -686,81 +761,3 @@ MIN chahiye ho to peeche wali shart ulti: `nums[dq.back()] >= nums[i]`.
 
 [CODE](../02_SLIDING_WINDOW/14_sliding_window_maximum.cpp)
 
----
-
-# HISSA 5: Left ya right KINARE se uthana hai
-
-Kinaron se uthaya, to jo BACHA wo beech me lagaatar pada hai. Window us bache hue pe lagao.
-Kitne uthane hain (k) diya ho = size pakka = `if`. Kitna JOD uthana hai (x) diya ho = `while`.
-
-## 17. MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (LC-1423)
-
-Dono kinaron se kul k card uthao, jod sabse bada.
-
-```
-Input:  cardPoints = [1,2,3,4,5,6,1], k = 3
-Output: 12        (right se 5 + 6 + 1)
-```
-
-**Pehchaan:** uthaye hue card lagaatar nahi (kuch left se, kuch right se). Par jo NAHI uthaye wo beech me lagaatar hain, hamesha n - k.
-
-**Upar MAX SUM OF K copy kar (naam minSumK), bas max ki jagah min:**
-
-```
-int minSum = INT_MAX;                        maxSum = INT_MIN ki jagah
-minSum = min(minSum, sum);                   max ki jagah
-
-maxScore:
-Total = saare card ka jod
-if (nums.size() - k == 0) return Total;      saare uthane hain, beech me kuch bacha hi nahi.  Ye na ho to
-                                             size 0 ki window ek card "bacha" maan leti aur wo ghat jaata
-int minSum = minSumK(nums, nums.size() - k); n - k:  dono kinaron se KUL k uthaye (n - 2k nahi)
-return Total - minSum;                       Total pakka hai.  Bacha sabse KAM = uthaya sabse ZYADA
-```
-
-**Bache hue hamesha beech me, lagaatar**
-
-```
-1 2 3 4 5 6 1,  k = 3        Total 22        [ ] = uthaye
-
-[1  2  3] 4  5  6  1         bache  4 5 6 1 = 16       uthaye 22 - 16 = 6
-[1  2] 3  4  5  6 [1]        bache  3 4 5 6 = 18       uthaye 4
-[1] 2  3  4  5 [6  1]        bache  2 3 4 5 = 14       uthaye 8
- 1  2  3  4 [5  6  1]        bache  1 2 3 4 = 10       uthaye 12      sabse kam bacha, sabse zyada uthaya
-```
-
-[CODE](../02_SLIDING_WINDOW/15_max_points_from_cards.cpp)
-
----
-
-## 18. MINIMUM OPERATIONS TO REDUCE X TO ZERO (LC-1658)
-
-Positive numbers aur ek x. Ek baar me sabse left ya sabse right wala number hatao, wo x me se ghat jaata.
-x ko theek 0 karne ke liye kam se kam kitne number hataoge? Na ho to -1.
-
-```
-Input:  nums = [3,2,5,1,1,4], x = 9
-Output: 3        (left se 3, 2 aur right se 4)
-```
-
-**Pehchaan:** kinaron se x uthana hai, to beech me `total - x` bachega. Kam number hatane hain = beech me SABSE LAMBI window jiska jod theek `total - x`.
-
-**Hissa 1 ka BUDGET (LC-1208) copy kar, bas:**
-
-```
-int target = totalSum - x;                   16 - 9 = 7, beech me itna bachna chahiye
-currSum += nums[j];                          cost ki jagah
-
-while (i <= j && currSum > target)           kharab = jod target se zyada.
-    currSum -= nums[i];                      i <= j: x total se bada ho to target minus, jod usse kam nahi,
-    i++;                                     i array ke bahar chala jaata
-
-if (currSum == target)                       "theek" maanga hai, isliye == wala if.  while ke BAAD
-    maxLen = max(maxLen, j - i + 1);         [2 5] = 2,  phir [5 1 1] = 3
-
-return maxLen == INT_MIN ? -1 : n - maxLen;  6 - 3 = 3.  Koi window mili hi nahi to -1
-```
-
-LC-209 me `>=` maanga tha, isliye while ke andar bhi window sahi thi. Yahan `==` chahiye: while ke andar jod abhi target se bada hai.
-
-[CODE](../02_SLIDING_WINDOW/18_min_ops_reduce_x_to_zero.cpp)

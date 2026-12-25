@@ -149,7 +149,55 @@ i = 4  ->  4 % 3 = 1 :  phir 2 aaya.  1 < 2, ans[2] = 2          ghoom ke mil ga
 
 ---
 
-## 4. NEXT SMALLER ELEMENT
+## 4. ONLINE STOCK SPAN (LC-901)
+
+Daam ek-ek din aata hai (`next(price)`). Har baar span lautao:
+aaj ko mila ke peeche kitne lagaatar din ka daam aaj se kam ya barabar tha.
+
+```
+Input:  next: 80, 60, 70, 60, 75
+Output: 1, 1, 2, 1, 4
+```
+
+**Pehchaan:** peeche ke chhote din nigalne hain = Next Greater wala pop. Bas poora array haath me nahi.
+
+**Stack me:** JODI {price, span}. Index nahi: jo din nikal gaya uski ginti uske nigalne wale ke paas rehni chahiye.
+
+**Upar NEXT GREATER ka pop / push copy kar, bas:**
+
+```diff
+  stack<pair<int, int>> st;                    next() ke BAHAR, warna har din khaali milega
+
+  int span = 1;                                aaj ka din khud bhi gino
+- while (!st.empty() && st.top().first <= price)       Next Greater me < tha. Yahan <=
+      span += st.top().second;                 wo apne peeche walon ko pehle hi nigal chuka, uska span jodo
+      st.pop();
+  st.push({price, span});
+  return span;
+```
+
+**Ye laal kyun:** sawaal "kam ya BARABAR" bolta hai, aur Next Greater se copy karte waqt `<` hi reh jaata hai.
+
+```
+next: 5, 5, 6        sahi 1, 2, 3
+<=  :  1, 2, 3       doosre 5 ne pehle 5 ko gin liya
+<   :  1, 1, 3       doosre 5 ne pehle 5 ko nahi gina
+```
+
+```
+aaya     nikla            span                stack
+ 80      koi nahi         1                   {80,1}
+ 60      koi nahi         1                   {80,1} {60,1}
+ 70      60               1 + 1 = 2           {80,1} {70,2}
+ 60      koi nahi         1                   {80,1} {70,2} {60,1}
+ 75      60, phir 70      1 + 1 + 2 = 4       {80,1} {75,4}
+```
+
+[CODE](../06_STACK/11_online_stock_span.cpp)
+
+---
+
+## 5. NEXT SMALLER ELEMENT
 
 Har number ke right me pehla usse chhota. Na mile to -1.
 
@@ -173,7 +221,7 @@ while (!st.empty() && nums[st.top()] > nums[i])      top bada hai, aaya hua chho
 
 ---
 
-## 5. PREVIOUS SMALLER ELEMENT
+## 6. PREVIOUS SMALLER ELEMENT
 
 Har number ke LEFT me pehla usse chhota. Na mile to -1.
 
@@ -197,7 +245,7 @@ Loop seedha chalaya to yahi code NEXT smaller ban jaata.
 
 ---
 
-## 6. NEXT SMALLER + PREVIOUS GREATER
+## 7. NEXT SMALLER + PREVIOUS GREATER
 
 Do function. (A) right me pehla chhota. (B) left me pehla bada. Dono value lautayein, na mile to -1.
 
@@ -217,7 +265,7 @@ prevGreater :  PREV = loop ulta.     GREATER:  nums[st.top()] < nums[i]
 
 ---
 
-## 7. LARGEST RECTANGLE IN HISTOGRAM (LC-84)
+## 8. LARGEST RECTANGLE IN HISTOGRAM (LC-84)
 
 Bars ki height di hai, har bar ki width 1. Lagaatar bars pe sabse bada rectangle, uska area.
 
@@ -281,7 +329,7 @@ Har bar pe khade kyun: sabse bada rectangle kisi na kisi bar ki height jitna hi 
 
 ---
 
-## 8. SUM OF SUBARRAY MINIMUMS (LC-907)
+## 9. SUM OF SUBARRAY MINIMUMS (LC-907)
 
 Har lagaatar subarray ka minimum nikaalo, saare minimum ka sum lautao (`% (1e9 + 7)`).
 
@@ -334,7 +382,7 @@ Histogram me dono `>` chalta tha, kyunki wahan max lena tha, jodna nahi.
 
 ---
 
-## 9. MAXIMAL RECTANGLE (LC-85)
+## 10. MAXIMAL RECTANGLE (LC-85)
 
 0 aur 1 ki matrix. Sirf 1 se bhara sabse bada rectangle, uska area.
 
@@ -371,54 +419,6 @@ row 3 ke baad :  4 0 0 3 0      histogram 4      maxi 6
 ```
 
 [CODE](../06_STACK/10_maximal_rectangle.cpp)
-
----
-
-## 10. ONLINE STOCK SPAN (LC-901)
-
-Daam ek-ek din aata hai (`next(price)`). Har baar span lautao:
-aaj ko mila ke peeche kitne lagaatar din ka daam aaj se kam ya barabar tha.
-
-```
-Input:  next: 80, 60, 70, 60, 75
-Output: 1, 1, 2, 1, 4
-```
-
-**Pehchaan:** peeche ke chhote din nigalne hain = Next Greater wala pop. Bas poora array haath me nahi.
-
-**Stack me:** JODI {price, span}. Index nahi: jo din nikal gaya uski ginti uske nigalne wale ke paas rehni chahiye.
-
-**Upar NEXT GREATER ka pop / push copy kar, bas:**
-
-```diff
-  stack<pair<int, int>> st;                    next() ke BAHAR, warna har din khaali milega
-
-  int span = 1;                                aaj ka din khud bhi gino
-- while (!st.empty() && st.top().first <= price)       Next Greater me < tha. Yahan <=
-      span += st.top().second;                 wo apne peeche walon ko pehle hi nigal chuka, uska span jodo
-      st.pop();
-  st.push({price, span});
-  return span;
-```
-
-**Ye laal kyun:** sawaal "kam ya BARABAR" bolta hai, aur Next Greater se copy karte waqt `<` hi reh jaata hai.
-
-```
-next: 5, 5, 6        sahi 1, 2, 3
-<=  :  1, 2, 3       doosre 5 ne pehle 5 ko gin liya
-<   :  1, 1, 3       doosre 5 ne pehle 5 ko nahi gina
-```
-
-```
-aaya     nikla            span                stack
- 80      koi nahi         1                   {80,1}
- 60      koi nahi         1                   {80,1} {60,1}
- 70      60               1 + 1 = 2           {80,1} {70,2}
- 60      koi nahi         1                   {80,1} {70,2} {60,1}
- 75      60, phir 70      1 + 1 + 2 = 4       {80,1} {75,4}
-```
-
-[CODE](../06_STACK/11_online_stock_span.cpp)
 
 ---
 

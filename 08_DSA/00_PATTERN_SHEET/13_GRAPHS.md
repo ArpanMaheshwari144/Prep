@@ -109,7 +109,41 @@ return count;
 
 ---
 
-## 3. NUMBER OF CONNECTED COMPONENTS (LC-323)
+## 3. MAX AREA OF ISLAND (LC-695)
+
+Grid me 1 = zameen, 0 = paani. Sabse bade island me kitne cell? Koi island na ho to 0.
+
+```
+Input:  1 1 0
+        1 0 0
+        0 0 1
+Output: 3
+```
+
+**Pehchaan:** grid + "sabse bada tukda" = Islands hi, bas har tukde ka size chahiye.
+
+**Upar ISLANDS copy kar, bas DFS ab ginti lautata hai:**
+
+```
+if (... || grid[i][j] == 0) return 0;        return; ki jagah. Bahar ya paani = 0 cell
+grid[i][j] = 0;
+int neeche = DFS(grid, i + 1, j, m, n);      chaaron ka jawab pakdo
+int upar   = DFS(grid, i - 1, j, m, n);
+int right  = DFS(grid, i, j + 1, m, n);
+int left   = DFS(grid, i, j - 1, m, n);
+return 1 + left + right + upar + neeche;     1 = ye cell khud.  (0,0) se 3 aata, (2,2) se 1
+
+int ans = 0;                                 INT_MIN nahi: island hi na ho to 0 lautana hai
+ans = max(ans, DFS(grid, i, j, m, n));       count++ ki jagah
+```
+
+Grid yahan int ki hai (0 / 1), Islands me char thi ('0' / '1').
+
+[CODE](../13_GRAPHS/05_max_area_of_island.cpp)
+
+---
+
+## 4. NUMBER OF CONNECTED COMPONENTS (LC-323)
 
 n node aur bina disha wale edges. Kitne alag group hain?
 
@@ -136,7 +170,7 @@ return count;
 
 ---
 
-## 4. IS GRAPH BIPARTITE (LC-785)
+## 5. IS GRAPH BIPARTITE (LC-785)
 
 `graph[i]` = node i ke padosi. Kya saare node do group me aise bant sakte hain
 ki har edge ke dono sire ALAG group me hon?
@@ -179,40 +213,6 @@ triangle 0-1-2     :  0 ko rang 0.  1 aur 2 dono ko rang 1.  1 ka padosi 2 bhi 1
 ```
 
 [CODE](../13_GRAPHS/08_is_bipartite.cpp)
-
----
-
-## 5. MAX AREA OF ISLAND (LC-695)
-
-Grid me 1 = zameen, 0 = paani. Sabse bade island me kitne cell? Koi island na ho to 0.
-
-```
-Input:  1 1 0
-        1 0 0
-        0 0 1
-Output: 3
-```
-
-**Pehchaan:** grid + "sabse bada tukda" = Islands hi, bas har tukde ka size chahiye.
-
-**Upar ISLANDS copy kar, bas DFS ab ginti lautata hai:**
-
-```
-if (... || grid[i][j] == 0) return 0;        return; ki jagah. Bahar ya paani = 0 cell
-grid[i][j] = 0;
-int neeche = DFS(grid, i + 1, j, m, n);      chaaron ka jawab pakdo
-int upar   = DFS(grid, i - 1, j, m, n);
-int right  = DFS(grid, i, j + 1, m, n);
-int left   = DFS(grid, i, j - 1, m, n);
-return 1 + left + right + upar + neeche;     1 = ye cell khud.  (0,0) se 3 aata, (2,2) se 1
-
-int ans = 0;                                 INT_MIN nahi: island hi na ho to 0 lautana hai
-ans = max(ans, DFS(grid, i, j, m, n));       count++ ki jagah
-```
-
-Grid yahan int ki hai (0 / 1), Islands me char thi ('0' / '1').
-
-[CODE](../13_GRAPHS/05_max_area_of_island.cpp)
 
 ---
 
