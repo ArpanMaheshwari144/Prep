@@ -632,7 +632,7 @@ Output: true
 > [!CAUTION]
 > $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
 >
-> **Capacity shabd dekh ke binary search bola tha.** Capacity DHOONDHNI ho = binary search (Ship). Capacity DI HUI ho, bas true / false = map me +, - (yahan).
+> **Capacity shabd dekh ke binary search bola tha.** Har cheez ka `kab se, kab tak` diya ho aur poocha ho EK WAQT PE KITNA = map me +, - (yahan). Cheezein KRAM me, D hisson me baantni hon = binary search (Ship).
 
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
