@@ -510,6 +510,17 @@ Output: 0 1 2 3
   return {};                                   chakkar tha
 ```
 
+**Ye laal kyun:** upar wala code copy karte waqt yahi line chupke se galat reh jaati hai.
+
+```
+Course Schedule   [1, 0]     1 se pehle 0 chahiye.   Pehle wala it[1] pe hai, to u = it[1]
+Build Order       [0 -> 1]   0 ke baad 1 banega.     Pehle wala it[0] pe hai, to u = it[0]
+
+it[1] hi chhod diya to n = 4, [0 -> 1] pe 1 0 2 3 aata.  Sahi 0 1 2 3
+```
+
+**Heap kyun, queue kyun nahi**
+
 ```
 n = 4, [0 -> 1]      shuru me ready: 0, 2, 3
 heap  :  0 nikla, 1 ready hua.  Ab heap me 1 2 3, sabse chhota 1.      0 1 2 3   sahi
