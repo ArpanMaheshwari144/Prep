@@ -41,8 +41,40 @@ const int INF = 1e9;
 
 vector<int> dijkstra(int n, vector<vector<int>> &edges, int src)
 {
-    // yahan likh
-    return {};
+    unordered_map<int, vector<pair<int, int>>> adj;
+    for (auto &it : edges)
+    {
+        int u = it[0];
+        int v = it[1];
+        int w = it[2];
+
+        adj[u].push_back({v, w});
+        adj[v].push_back({u, w});
+    }
+
+    priority_queue<pair<int, int>, vector<pair<int, int>>, greater<pair<int, int>>> pq;
+    vector<int> dist(n, 1e9);
+    dist[src] = 0;
+    pq.push({0, src}); // {w, node}
+    while (!pq.empty())
+    {
+        int w = pq.top().first;
+        int node = pq.top().second;
+        pq.pop();
+
+        if (w > dist[node])
+            continue;
+
+        for (auto &it : adj[node])
+        {
+            if (w + it.second < dist[it.first])
+            {
+                dist[it.first] = w + it.second;
+                pq.push({w + it.second, it.first});
+            }
+        }
+    }
+    return dist;
 }
 
 // ---- test helper ----

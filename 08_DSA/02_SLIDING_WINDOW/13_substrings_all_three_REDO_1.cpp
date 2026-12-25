@@ -26,10 +26,41 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+int minWindow(string s, string t)
+{
+    unordered_map<int, int> mp;
+    for (auto &it : t)
+    {
+        mp[it]++;
+    }
+
+    int i = 0, j = 0, count = t.size(), ans = 0;
+    while (j < s.size())
+    {
+        if (mp[s[j]] > 0)
+        {
+            count--;
+        }
+        mp[s[j]]--;
+
+        while (count == 0)
+        {
+            mp[s[i]]++;
+            if (mp[s[i]] > 0)
+            {
+                count++;
+            }
+            i++;
+        }
+        ans += i;
+        j++;
+    }
+    return ans;
+}
+
 int numberOfSubstrings(string s)
 {
-    // yahan likh
-    return -1;
+    return minWindow(s, "abc");
 }
 
 int passed = 0, total = 0;
