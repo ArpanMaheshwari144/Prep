@@ -78,7 +78,7 @@ int ans = INT_MIN, i = 0, j = 0;
 while (j < s.size())
     mp[s[j]]++;
     while (mp[s[j]] > 1)                     kharab = jo abhi aaya wahi do baar.  while kyun: neeche
-        mp[s[i]]--;
+        mp[s[i]]--;                          0 pe erase nahi chahiye: shart mp[s[j]] dekhti, mp.size() nahi
         i++;                                 ghatane ke BAAD, warna s[i] agla character ban jaata
     ans = max(ans, j - i + 1);               while ke BAAD, bina if: while ruka matlab window ab theek hai
     j++;
