@@ -333,6 +333,13 @@ Teeno me ginti hai, par teeno ki ginti wali line alag hai. Ant me ek nazar ki ta
 
 ## 9. SUBARRAYS WITH K DIFFERENT INTEGERS (LC-992)
 
+```diff
+- KITNE + EXACTLY K alag   ->   seedhi window toot jaati hai   ->   (K tak)  -  (K - 1 tak)
+
+  sabse LAMBA + theek sum  ->   K - 1 nahi. Window, andar if (sum == target)         neeche 18, LC-1658
+  KITNE + theek SUM        ->   K - 1 nahi. Prefix sum + map                         04 PREFIX SUM
+```
+
 Kitne lagaatar tukde hain jinme THEEK k alag number hon.
 
 ```
