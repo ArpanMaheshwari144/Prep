@@ -297,24 +297,18 @@ count += j - i + 1,  j++
 
 ## 8. GET EQUAL SUBSTRINGS WITHIN BUDGET (LC-1208)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string s, t + maxCost · **SHART:** lagaatar tukda, s ko t banane ka kul kharcha maxCost TAK (ek index ka `|s[i] - t[i]|`) · **LAUTANA:** sabse LAMBE ki length
+`s` ke character ko `t` ke usi jagah wale me badalna hai, kharcha = letter ki doori. Kul kharcha `maxCost` tak ho, sabse lambi substring ki length.
 
 ```
-Input:  s = "abcd", t = "bcdf", maxCost = 3
-Output: 3        (kharcha 1 1 1 2, pehle teen ka jod 3)
+s = "abcd",  t = "bcdf",  maxCost = 3   ->   3      kharcha 1 1 1 2, pehle teen ka jod 3
 ```
 
-**Pehchaan:** string ke bhes me "jod <= k wala sabse lamba tukda". Character se matlab nahi, bas har index ka kharcha.
-
-**Upar NO-REPEAT copy kar, bas map ki jagah ek jod:**
+**Upar NO-REPEAT hi hai, bas map ki jagah kharche ka jod:**
 
 ```
-int cost = 0;
-cost += abs(s[j] - t[j]);                    is index ka kharcha:  a -> b = 1,  d -> f = 2
-
-while (cost > maxCost)                       kharab = jod budget se zyada.
-    cost -= abs(s[i] - t[i]);                while: naya 2 ka aaya, left me 1-1 wale, ek nikaalna kaafi nahi
-    i++;
+cost += abs(s[j] - t[j])
+while (cost > maxCost)   cost -= abs(s[i] - t[i]),   i++       i <= j nahi chahiye: sab nikla to jod 0, ruk jaata
+ans = max(ans, j - i + 1),  j++
 ```
 
 [CODE](../02_SLIDING_WINDOW/12_equal_substr_budget.cpp)
