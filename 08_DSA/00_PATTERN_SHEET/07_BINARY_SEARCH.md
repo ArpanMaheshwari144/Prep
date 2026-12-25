@@ -775,7 +775,7 @@ bool solve(nums, k, mid):                    is had pe k hisson me ho gaya?
     int sum = 0, count = 1;                  Ship ka days = 1
     for (int i = 0; i < nums.size(); i++)
         sum += nums[i];                      Ship se ULTA kram: yahan PEHLE jodo, phir dekho
-        if (sum > mid)
+        if (sum > mid)                       > hi, >= nahi: theek had jitna chalega. >= pe 18 ki jagah 19 aata
             count++;
             sum = nums[i];                   0 nahi: jis number ne had todi wo jud chuka tha,
                                              wahi naye hisse ka pehla hai
