@@ -200,87 +200,75 @@ while (mp.size() > k)
 
 ## 6. SUBARRAYS WITH K DIFFERENT INTEGERS (LC-992)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k · **SHART:** lagaatar tukda, THEEK k alag number · **LAUTANA:** KITNE tukde
+**Kitne** subarray hain jinme **theek k** (exactly k) alag number hon.
+
+```
+[1,2,1],  k = 2   ->   3      [1 2]  [2 1]  [1 2 1]
+```
+
+**TEMPLATE** (upar K DISTINCT hi, bas `ans = max` ki jagah ginti)
 
 ```diff
-- KITNE + EXACTLY K alag   ->   seedhi window toot jaati hai   ->   (K tak)  -  (K - 1 tak)
+  atMostK(nums, k)
+      while (j < n)   mp[nums[j]]++
+          while (mp.size() > k)   mp[nums[i]]--,   0 ho gaya to erase,   i++
+          count += j - i + 1,  j++                       j pe khatam hone wale saare tukde
+      return count
 
-  "theek" shabd in do me bhi aata hai, par yahan K - 1 NAHI lagana:
-  sabse LAMBA tukda jiska JOD theek 7   ->   window, andar if (sum == 7)       REDUCE X, neeche 9
-  KITNE tukde jinka JOD theek 7         ->   prefix sum + map                  SUBARRAY SUM K, file 04
-```
-
-```
-Input:  nums = [1,2,1,2,3], k = 2
-Output: 7        ([1,2] [2,1] [1,2] [2,3] [1,2,1] [2,1,2] [1,2,1,2])
-```
-
-**Pehchaan:** $\color{red}{\textbf{KITNE + THEEK k alag}}$
-
-- **"Theek k" pe seedhi window nahi banti:** tay hi nahi ki kab chhoti karni hai. `> k` ko `>= k` karke dekho: `[1 2 1]`, k = 2 pe window akele `[1]` tak sikud jaati, `[1 2 1]` aur `[2 1]` kabhi ginte hi nahi.
-- **"k TAK" pe saaf tay hai:** k se zyada hua to chhoti karo.
-- $\color{orange}{\textbf{To k TAK wala do baar banao, aur ghatao.}}$
-
-**TEMPLATE** = theek upar wala K DISTINCT, bas lambai ki jagah ginti, aur do baar bulao
-
-```diff
-  int atMostK(vector<int> &fruits, int k)      0 se k TAK alag number wale saare tukde gino
-      int i = 0, j = 0, count = 0;             0 se shuru, INT_MIN nahi: ye GINTI hai, neeche += hota hai
-      unordered_map<int, int> mp;
-      while (j < fruits.size())
-          mp[fruits[j]]++;
-          while (mp.size() > k)                k se zyada alag = kharab
-              mp[fruits[i]]--;
-              if (mp[fruits[i]] == 0) mp.erase(fruits[i]);
-              i++;
-          count += j - i + 1;                  BAS YE BADLA (max ki jagah): j pe KHATAM hone wale tukde
-          j++;
-      return count;
-
-  int subarraysWithKDistinct(vector<int> &nums, int k)
--     return atMostK(nums, k) - atMostK(nums, k - 1);
+- return atMostK(nums, k) - atMostK(nums, k - 1)
 ```
 
 > [!CAUTION]
-> **KITNE + THEEK k ALAG  =  `atMostK(k) - atMostK(k - 1)`**
+> **`k - 1` kyun?** Window "theek 2" gin hi nahi sakti, sirf "2 TAK" gin sakti hai. 2 tak me 1 wale bhi aa gaye, unhe hatao.
 >
 > ```
-> [1, 2, 1]     theek 2 alag chahiye,  j aakhri 1 pe khada
+> [1 2 1] ke saare tukde
 >
-> j pe khatam hone wale:    [1,2,1]    2 alag
->                           [2,1]      2 alag
->                           [1]        1 alag     <--  ye GHUS GAYA, yahi k - 1 wala hai
+> [1]    [2]    [1]             1 alag       3
+> [1 2]  [2 1]  [1 2 1]         2 alag       3      yahi chahiye
+>                               2 TAK        6
+>
+> 2 TAK  -  1 TAK  =  theek 2           6 - 3 = 3
 > ```
 >
-> Window "2 TAK" gin sakti hai, "THEEK 2" nahi. Isliye jo k - 1 wale ghus gaye, unhe ghata do.
+> 10 litre doodh chahiye, 10 ki baalti nahi, 30 aur 20 ki hai: 30 bharo, 20 nikaal do, 10 bacha.
+
+### Bhool gaya? Isi raaste se dobara chal
+
+**1. Seedhi window se kyun nahi nikalta?** `[1 2 1 2]`, k = 2. Theek mila to gino, `j` badhao, `i` badhao:
 
 ```
-nums = 1 2 1,  k = 2                saare 6 tukde, har ek me kitne alag number
+[1 2]  1  2       gina 1
+[1 2  1] 2        gina 2
+ 1 [2  1] 2       gina 3       yahan i++ kiya, pehla 1 haath se gaya
+ 1 [2  1  2]      gina 4
+ 1  2 [1  2]      gina 5       asli 6 hain, [1 2 1 2] CHHOOT gaya
 
-[1]   [2]   [1]                         1          "2 tak" me ye bhi gin gaye
-[1 2]   [2 1]   [1 2 1]                 2          sirf ye chahiye
-
-atMostK(2)  =  1 wale + 2 wale  =  3 + 3  =  6
-atMostK(1)  =  1 wale           =  3
-ghatao                          =  3               sirf theek 2 wale bache
-
-Upar wale example [1,2,1,2,3] me:  atMostK(2) = 12,  atMostK(1) = 5,  12 - 5 = 7.
-k = 1 ho to atMostK(0) apne aap 0 deta hai, alag se kuch nahi likhna.
+teesri line pe i ko do kaam karne the:
+0 pe ruko     taaki aage [1 2 1 2] ban sake
+1 pe jao      taaki abhi [2 1] gin sakein               ek i, do jagah nahi
 ```
 
-**`count += j - i + 1` kya gin raha hai**
+**2. Isliye sawaal badla: "theek 2" ki jagah "2 TAK".** Ab chhote bhi theek hain, `i` ko hilna nahi padta:
 
 ```
-nums = 1 2 1,   atMostK(nums, 2)
-
-j = 0   window [1]          j pe khatam hone wale:   [1]                         + 1
-j = 1   window [1 2]                                 [2]   [1 2]                 + 2
-j = 2   window [1 2 1]                               [1]   [2 1]   [1 2 1]       + 3      count = 6
-
-window [i..j] theek hai, to usme se left se kuch bhi kaato, alag number kam hi honge: wo bhi theek.
-j pe khatam hone wale tukde shuru ho sakte hain i, i + 1, ... j se  =  j - i + 1 tukde.
-Har tukda ek hi j pe khatam hota hai, isliye koi do baar nahi ginta.
+j = 0     [1]                         1
+j = 1     [2]   [1 2]                 2
+j = 2     [1]   [2 1]   [1 2 1]       3       jitni window ki length utne tukde  =  j - i + 1
+                                kul   6
 ```
+
+**3. Sirf itna pata hai: kul 6. Theek 2 wale chahiye. Ek number aur maang sakte ho, kaunsa?** 1 wale kitne: 3. 6 - 3 = 3.
+
+**4. k = 3 ho to?** `[1 2 3]`, `j` aakhri 3 pe:
+
+```
+[1 2 3]     3 alag     chahiye
+[2 3]       2 alag     ghus gaya
+[3]         1 alag     ghus gaya         dono milke "2 tak", yaani phir k - 1
+```
+
+**"Theek" yahan bhi aata hai, par `k - 1` nahi lagta:** sabse LAMBA jiska jod theek 7 = REDUCE X (neeche 9). KITNE jinka jod theek 7 = prefix sum + map (04).
 
 [CODE](../02_SLIDING_WINDOW/16_subarrays_k_distinct.cpp)
 
