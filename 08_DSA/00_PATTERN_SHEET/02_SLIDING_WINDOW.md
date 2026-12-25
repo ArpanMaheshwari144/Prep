@@ -740,6 +740,11 @@ Kyun:   har subarray me sirf 1 hai (1 alag), to saare gine:
         length 1: 3,  length 2: 2,  length 3: 1.  3 + 2 + 1 = 6.
 ```
 
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> **"Theek 2" ke liye `mp.size() > 2` ko `>= 2` kar diya tha.** [1,2,1] pe `>= 2` window ko akele [1] tak chhota kar deta hai, aur [1,2,1], [2,1] dono nikal jaate hain.
+
 **JOD ↑**
 
 <details open><summary>Jod dekh</summary>

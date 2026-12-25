@@ -629,6 +629,11 @@ Input:  trips = [[2,1,5],[3,3,7]], capacity = 5
 Output: true
 ```
 
+> [!CAUTION]
+> $\color{#FF4D4D}{\large\pmb{\mathbf{ARPAN\ BHAI,\ TU\ YAHAN\ FISLA\ THA}}}$
+>
+> **Capacity shabd dekh ke binary search bola tha.** Capacity DHOONDHNI ho = binary search (Ship). Capacity DI HUI ho, bas true / false = map me +, - (yahan).
+
 **████████████  COPY PEN PEHLE (redo ke din yahin se, code baad me)  ████████████**
 
 > [!WARNING]
