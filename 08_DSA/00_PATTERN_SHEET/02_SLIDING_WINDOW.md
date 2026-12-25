@@ -4,13 +4,49 @@ Lagaatar tukda (subarray / substring): j se ek-ek andar lo, window bigde to i se
 
 ## Sawaal dekh ke pehchaan
 
-| Sawaal me ye dikha | Ye lagao | Sawaal |
+> [!IMPORTANT]
+> **YAHAN RUKO. Sliding Window kahani me chhupti hai. Kahani se bas do cheez nikaalo:**
+>
+> 1. **LAUTANA kya hai?** sabse lamba, sabse chhota, kitne, ya size k pehle se diya. Isse table mili.
+> 2. **SHART kya hai?** Isse us table ki line mili.
+>
+> Dono se pehle: tukda LAGAATAR hona chahiye.
+
+**1. SABSE LAMBA lautana hai** : `while (kharab)` nikaalo, length while ke BAAD
+
+| Kahani me aise aayega | Kharab kab | Sawaal |
 |---|---|---|
-| "sabse lamba" tukda | `while (kharab)` nikaalo, length while ke BAAD | HISSA 1: No-Repeat, Replacement, Ones III, Fruit, K Distinct, Budget, Reduce X |
-| "sabse chhota" tukda | `while (theek)` nikaalo, length while ke ANDAR | HISSA 2: Min Size Sum, Min Window |
-| "kitne" tukde | ginti: `j - i + 1`, ya do baar bula ke ghatao, ya `i` | HISSA 3: K Different, Product, All Three |
-| window ka size k diya hai | `while` nahi, `if`: ek aaya to ek hi gaya | HISSA 4: Max Sum of K, Cards, Anagrams, Permutation, Duplicate II, Window Max |
-| left ya right KINARE se uthana hai | jo BACHA wo beech me lagaatar hai, window us pe | k uthane hain = size pakka, `if`: Cards. x JOD uthana hai = `while`: Reduce X |
+| koi cheez dobara na aaye | jo abhi aaya wo do baar | No-Repeat |
+| k badal ke sab ek jaise karne hain | length - sabse zyada wala `> k` | Replacement |
+| k kharab din (0) chal jaayenge | 0 ki ginti `> k` | Ones III |
+| sirf 2 ya k TARAH ki cheez rakh sakte | `mp.size() > k` | Fruit, K Distinct |
+| kharcha budget ke andar | kharcha `> budget` | Budget |
+| dono KINARON se uthao, jod theek x, kam se kam cheez | beech ka jod `> total - x` | Reduce X |
+
+**2. SABSE CHHOTA lautana hai** : `while (theek)` nikaalo, length while ke ANDAR
+
+| Kahani me aise aayega | Theek kab | Sawaal |
+|---|---|---|
+| kam se kam kitne lagaatar din me target poora | `sum >= target` | Min Size Sum |
+| sabse chhota hissa jisme list ki SAARI cheez hon | `count == 0` | Min Window |
+
+**3. KITNE lautana hai** : yahin sabse zyada phisalta hai, shart ka ek shabd ginti badal deta
+
+| Kahani me aise aayega | Ginti | Sawaal |
+|---|---|---|
+| $\color{red}{\textbf{THEEK / EXACTLY}}$ k tarah ki, **theek** k mirchi wali | $\color{red}{\textbf{(k tak) - (k - 1 tak)}}$ | K Different |
+| k SE KAM, k TAK | `count += j - i + 1` | Product |
+| a, b, c teeno KAM SE KAM ek-ek baar | `ans += i` | All Three |
+
+**4. SIZE pehle se diya hai** : `while` nahi, `if`. Ek aaya to ek hi gaya
+
+| Kahani me aise aayega | Window me kya | Sawaal |
+|---|---|---|
+| lagaatar k din ka sabse bada jod | jod | Max Sum of K |
+| dono KINARON se k card uthao | beech ke `n - k` ka sabse KAM jod | Cards |
+| akshar wahi, order koi bhi (size = us string ki length) | ginti ka map | Anagrams, Permutation |
+| har k din ka sabse BADA number | deque | Window Max |
+| wahi number k kadam ke andar dobara? | pichhle k ka set | Duplicate II |
 
 **Kab NAHI:** minus number + jod wali `while` window. `[4, -2, 1]` me "jod <= 3 wala sabse lamba": 4 aate hi window use nikaal deti, par aage ka -2 jod khud ghata deta, poora `[4, -2, 1]` = 3 sahi tha. Wahan prefix sum + map (04). Size pakka (`if`) ho to minus me bhi chalti.
 
