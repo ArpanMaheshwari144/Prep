@@ -136,7 +136,7 @@ DOOSRA :  mid 2 (7), low = 3.   mid 4 (8) mila, ans[1] = 4, low = 5.    mid 5 (1
 Pehle loop me pehli baar index 4 wala 8 mila tha. Wahin ruk jaate to {4, 4} aata.
 "ans me likho, phir aage dekho" yahi chaal neeche Time Map, Koko, Cows me hai.
 
-[CODE](../07_BINARY_SEARCH/03_first_last_position_REDO_1.cpp)
+[CODE](../07_BINARY_SEARCH/03_first_last_position.cpp)
 
 ---
 
@@ -373,7 +373,7 @@ mid 4 (0) :  mil gaya, return 4
 [4,5,6,7,0,1,2], target 4     target > nums[low] likha hota:  4 > 4 nahi, low = 4, jawab -1.     Sahi 0
 ```
 
-[CODE](../07_BINARY_SEARCH/04_search_rotated_REDO_3.cpp)
+[CODE](../07_BINARY_SEARCH/04_search_rotated.cpp)
 
 ---
 
@@ -710,7 +710,7 @@ low 4 > high 3, ruko.   jawab 4
 | Cows | do gaay ki distance | 1 | sabse badi jagah | k gaay baith gayi | `low = mid + 1` |
 | Soldiers | sorted copy ka index | 0 | n - 1 | `dummy[mid] <= limit` | `low = mid + 1` |
 
-[CODE](../07_BINARY_SEARCH/06_koko_bananas_REDO_1.cpp)
+[CODE](../07_BINARY_SEARCH/06_koko_bananas.cpp)
 
 ---
 
@@ -752,7 +752,7 @@ solve capacity nahi dekhta ki akela packet hi capacity se bada hai. Naya din kar
 low = 1 rakha to jawab 2 aata.  Sahi 3.       low = sabse bhaari, to aisi capacity try hi nahi hoti
 ```
 
-[CODE](../07_BINARY_SEARCH/08_ship_within_days_REDO_1.cpp)
+[CODE](../07_BINARY_SEARCH/08_ship_within_days.cpp)
 
 ---
 
@@ -791,7 +791,7 @@ had 15 :   7 + 2 + 5 = 14.   14 + 10 = 24 > 15, naya hissa, sum = 10.   10 + 8 =
 low sabse CHHOTA number rakha to :  [1,4,4], k = 3 pe jawab 1 aata.  Sahi 4  (wajah wahi jo Ship me)
 ```
 
-[CODE](../07_BINARY_SEARCH/11_split_array_largest_sum_REDO_1.cpp)
+[CODE](../07_BINARY_SEARCH/11_split_array_largest_sum.cpp)
 
 ---
 
@@ -1055,4 +1055,4 @@ Px = 2, Py = 0        A:  1   2     |  (khaali)     x1 = 2,        x3 = INT_MAX
                                                     (max(2, INT_MIN) + min(INT_MAX, 3)) / 2.0 = 2.5
 ```
 
-[CODE](../07_BINARY_SEARCH/12_median_two_sorted_REDO_4.cpp)
+[CODE](../07_BINARY_SEARCH/12_median_two_sorted.cpp)

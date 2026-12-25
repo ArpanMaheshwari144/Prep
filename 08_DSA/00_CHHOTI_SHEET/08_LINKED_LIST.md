@@ -186,7 +186,7 @@ doosra while       slow 1  3  2        fast 2  4  2          index 2 pe mile.  r
 | uske baad | - | - | slow = head, dono 1-1 | slow = 0, dono 1-1 |
 | jawab | slow | true / false | jahan dobara mile | jahan dobara mile |
 
-[CODE](../08_LINKED_LIST/12_find_duplicate_number_REDO_1.cpp)
+[CODE](../08_LINKED_LIST/12_find_duplicate_number.cpp)
 
 ---
 
@@ -271,7 +271,7 @@ call 3  (head 5)    gina 1, 1 != 2            return 5, waise hi
 jud ke:  2 -> 1 -> 4 -> 3 -> 5
 ```
 
-[CODE](../08_LINKED_LIST/11_reverse_nodes_k_group_REDO_1.cpp)
+[CODE](../08_LINKED_LIST/11_reverse_nodes_k_group.cpp)
 
 ---
 
@@ -304,7 +304,7 @@ return true;
 Reverse ke baad 3 ka teer NULL pe hai, par pehle wale 2 ka teer abhi bhi 3 pe. Isliye head wali chain bhi 3 pe rukti hai.
 Even length (1 -> 2 -> 2 -> 1) me rev wali chain chhoti hoti hai (1 -> 2), wo pehle NULL hoti hai.
 
-[CODE](../08_LINKED_LIST/04_palindrome_linked_list_REDO_1.cpp)
+[CODE](../08_LINKED_LIST/04_palindrome_linked_list.cpp)
 
 ---
 
@@ -348,7 +348,7 @@ kadam 2        slow 3,  fast 5          fast->next NULL, ruka
 1 -> 2,  n = 2 :  fast 2 aage = NULL.  Hatana 1 (head) tha.  if na ho to while me fast->next pe crash.
 ```
 
-[CODE](../08_LINKED_LIST/06_remove_nth_from_end_REDO_1.cpp)
+[CODE](../08_LINKED_LIST/06_remove_nth_from_end.cpp)
 
 ---
 
@@ -475,7 +475,7 @@ round    a   b   carry    sum     node    naya carry
   3      3   4     1       8       8         0
 ```
 
-[CODE](../08_LINKED_LIST/07_add_two_numbers_REDO_1.cpp)
+[CODE](../08_LINKED_LIST/07_add_two_numbers.cpp)
 
 ---
 
@@ -499,6 +499,7 @@ Ek jodi badalne me teen teer badalte hain, aur jodi se PEHLE wala node bhi chahi
   prev->next = head;
   Node *first = head;
   while (prev->next != nullptr && first->next != nullptr)      poori jodi (do node) bachi ho tabhi
+                                                   prev->next PEHLE: jodi khatam to first NULL, first->next crash
       Node *second = first->next;
       Node *temp = second->next;                   agli jodi ka pehla. PEHLE pakdo, warna kho jaata
       second->next = first;                        2 -> 1
@@ -518,7 +519,7 @@ prev = first  (1)   :   agle round me 1 -> 4.        dummy -> 2 -> 1 -> 4 -> 3  
 prev = second (2)   :   agle round me 2 -> 4.        dummy -> 2 -> 4 -> 3             1 list se bahar
 ```
 
-[CODE](../08_LINKED_LIST/08_swap_nodes_in_pairs_REDO_1.cpp)
+[CODE](../08_LINKED_LIST/08_swap_nodes_in_pairs.cpp)
 
 ---
 

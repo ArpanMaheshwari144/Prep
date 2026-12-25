@@ -114,7 +114,7 @@ ans[tp] = i - tp;                            value ki jagah doori. 72 (din 5) aa
 
 Stack me INDEX isiliye kaam aaya: doori `i - tp` sirf index se nikalti hai.
 
-[CODE](../06_STACK/04_daily_temperatures_REDO_1.cpp)
+[CODE](../06_STACK/04_daily_temperatures.cpp)
 
 ---
 
@@ -145,7 +145,7 @@ pehla chakkar khatam :  aakhri 1 (index 2) stack me baitha hai, jawab nahi mila
 i = 4  ->  4 % 3 = 1 :  phir 2 aaya.  1 < 2, ans[2] = 2          ghoom ke mil gaya
 ```
 
-[CODE](../06_STACK/06_next_greater_element_II_REDO_1.cpp)
+[CODE](../06_STACK/06_next_greater_element_II.cpp)
 
 ---
 
@@ -277,7 +277,7 @@ dono me >    :   barabar pe mat ruko. [3, 3, 3, 3] me dono jagah >= likha to 3 a
 
 Har bar pe khade kyun: sabse bada rectangle kisi na kisi bar ki height jitna hi ooncha hoga.
 
-[CODE](../06_STACK/08_largest_rectangle_histogram_REDO_3.cpp)
+[CODE](../06_STACK/08_largest_rectangle_histogram.cpp)
 
 ---
 
@@ -330,7 +330,7 @@ ek me >=     :  6       [2,2] sirf ek ne gina
 
 Histogram me dono `>` chalta tha, kyunki wahan max lena tha, jodna nahi.
 
-[CODE](../06_STACK/17_sum_of_subarray_minimums_REDO_1.cpp)
+[CODE](../06_STACK/17_sum_of_subarray_minimums.cpp)
 
 ---
 
@@ -417,7 +417,7 @@ aaya     nikla            span                stack
  75      60, phir 70      1 + 1 + 2 = 4       {80,1} {75,4}
 ```
 
-[CODE](../06_STACK/11_online_stock_span_REDO_1.cpp)
+[CODE](../06_STACK/11_online_stock_span.cpp)
 
 ---
 
@@ -452,7 +452,7 @@ for (auto &it : s)
 return st.empty();                           true nahi: "(" me khula bacha reh jaata, wo false hai
 ```
 
-[CODE](../06_STACK/01_valid_parentheses_REDO_1.cpp)
+[CODE](../06_STACK/01_valid_parentheses.cpp)
 
 ---
 
@@ -524,7 +524,7 @@ pop            {3,3} gaya                         min 5, neeche wali jodi me peh
 ek hi variable hota to 3 pe atka rehta: purana 5 wapas kahan se aata?
 ```
 
-[CODE](../06_STACK/02_min_stack_REDO_1.cpp)
+[CODE](../06_STACK/02_min_stack.cpp)
 
 ---
 
@@ -602,7 +602,7 @@ return st.top();
 `b` pehle kyun: "/" aaya to stack me upar 5 tha, neeche 13. Chahiye 13 / 5 = 2. Ulta kiya to 5 / 13 = 0.
 C++ ka int `/` zero ki taraf kaatta hai: 13 / 5 = 2, -7 / 2 = -3.
 
-[CODE](../06_STACK/14_evaluate_reverse_polish_notation_REDO_1.cpp)
+[CODE](../06_STACK/14_evaluate_reverse_polish_notation.cpp)
 
 ---
 
@@ -648,7 +648,7 @@ gaadi        waqt     aage wala fleet
 (0, 1)        12      12 > 7               naya fleet            stack me 3 waqt = 3 fleet
 ```
 
-[CODE](../06_STACK/15_car_fleet_REDO_2.cpp)
+[CODE](../06_STACK/15_car_fleet.cpp)
 
 ---
 
@@ -705,7 +705,7 @@ while me <=   :  8 pop, stack khaali.  Phir "khaali hai" wali line ne -8 push ka
 
 `else if` hi, seedha `else` nahi: `[5, 10, -5]` me top 10 bada bacha. `else` hota to phata hua -5 bhi push ho jaata.
 
-[CODE](../06_STACK/16_asteroid_collision_REDO_1.cpp)
+[CODE](../06_STACK/16_asteroid_collision.cpp)
 
 ---
 
@@ -755,4 +755,4 @@ bacha hua k    :  "12345", k = 2   loop me kuch nikla hi nahi.   Peeche ke do ha
                   "100", k = 1     zero hatane ke baad kuch nahi bacha           "0"
 ```
 
-[CODE](../06_STACK/18_remove_k_digits_REDO_1.cpp)
+[CODE](../06_STACK/18_remove_k_digits.cpp)

@@ -46,7 +46,7 @@ for (int i = 0; i < nums.size(); i++)
 return -1;
 ```
 
-[CODE](../04_PREFIX_SUM/01_pivot_index_REDO_1.cpp)
+[CODE](../04_PREFIX_SUM/01_pivot_index.cpp)
 
 ---
 
@@ -85,7 +85,7 @@ return ans;
 
 Extra jagah O(1) maange to: left ko seedha ans me likho, right wale chakkar me `ans[i] *= prod`.
 
-[CODE](../04_PREFIX_SUM/03_product_except_self_REDO_2.cpp)
+[CODE](../04_PREFIX_SUM/03_product_except_self.cpp)
 
 ---
 
@@ -166,7 +166,7 @@ tukde ka jod  =  abhi ka sum  -  peeche ka sum  =  k        to        peeche ka 
 Two Sum me "target - x" dhoondhte the.  Yahan ulta hai: bada (abhi ka sum) pehle, usme se k ghatao.
 ```
 
-[CODE](../04_PREFIX_SUM/07_subarray_sum_k_REDO_2.cpp)
+[CODE](../04_PREFIX_SUM/07_subarray_sum_k.cpp)
 
 ---
 
@@ -202,7 +202,7 @@ do jagah ka rem same  =  beech ke tukde ka jod k se poora kat-ta hai.
 mp[0] = 1 yahan bhi:  rem 0 = shuru se yahan tak ka jod khud kat gaya.  [5], k = 5 pe iske bina 0 aata, sahi 1
 ```
 
-[CODE](../04_PREFIX_SUM/04_subarray_sums_div_k_REDO_3.cpp)
+[CODE](../04_PREFIX_SUM/04_subarray_sums_div_k.cpp)
 
 ---
 
@@ -232,7 +232,7 @@ index 3 pe:   xorr = 4 ^ 2 ^ 2 ^ 6 = 2,    2 ^ 6 = 4,    4 pehle 2 baar bana (in
               count += 2      ->      [2 2 6]  aur  [6]
 ```
 
-[CODE](../04_PREFIX_SUM/05_subarray_xor_k_REDO_2.cpp)
+[CODE](../04_PREFIX_SUM/05_subarray_xor_k.cpp)
 
 ---
 
@@ -348,4 +348,4 @@ i = 4    4 > 3,  lastWall 4        3 ab deewar ke peeche reh gaya.   3 > 4 nahi,
 i = 6    lastK 3,  lastWall 5      if na hota to 3 - 5 = -2 jud jaata
 ```
 
-[CODE](../04_PREFIX_SUM/06_count_subarrays_max_k_REDO_1.cpp)
+[CODE](../04_PREFIX_SUM/06_count_subarrays_max_k.cpp)

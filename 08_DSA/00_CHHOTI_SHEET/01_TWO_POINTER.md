@@ -418,7 +418,7 @@ nahi kiya             :  phir 0 + 2 = 2, phir wahi group, ungli hilti hi nahi.  
 
 Dohra TEEN jagah chhodna hai: i pe, low pe, high pe. Teeno se wahi group dobara aa sakta hai.
 
-[CODE](../01_TWO_POINTER/04_three_sum_REDO_4.cpp)
+[CODE](../01_TWO_POINTER/04_three_sum.cpp)
 
 ---
 
@@ -457,7 +457,7 @@ low 1 (8), high 8 (7) :  7 x 7 = 49.    7 chhoti, high--
 low 1 (8), high 7 (3) :  6 x 3 = 18     max 49 hi raha
 ```
 
-[CODE](../01_TWO_POINTER/03_container_most_water_REDO_2.cpp)
+[CODE](../01_TWO_POINTER/03_container_most_water.cpp)
 
 ---
 
@@ -516,7 +516,7 @@ galat (leftMax <= rightMax pe) :  left 0: leftMax = 4.   right 3: rightMax = 1. 
                       Index 1 tak koi pahuncha hi nahi.                                   jawab 0
 ```
 
-[CODE](../01_TWO_POINTER/17_trapping_rain_water_REDO_2.cpp)
+[CODE](../01_TWO_POINTER/17_trapping_rain_water.cpp)
 
 ---
 
@@ -646,7 +646,7 @@ mid 1 (0) :  low se swap         0  1  2      sahi
 
 Low se aaya number dekha hua hota hai (mid wahan se guzar chuka). High se aaya number andekha.
 
-[CODE](../01_TWO_POINTER/05_sort_colors_REDO_1.cpp)
+[CODE](../01_TWO_POINTER/05_sort_colors.cpp)
 
 ---
 
@@ -719,4 +719,4 @@ a a a        solve(0, 0) :  a                1
              solve(2, 3) :  j bahar          0          kul 6
 ```
 
-[CODE](../01_TWO_POINTER/18_palindromic_substrings_REDO_1.cpp)
+[CODE](../01_TWO_POINTER/18_palindromic_substrings.cpp)

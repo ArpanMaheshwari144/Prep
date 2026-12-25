@@ -285,7 +285,7 @@ Purane start se i tak beech ke kisi pump se shuru karte to bhi i pe doobte: waha
 yaani pichhle pump kuch de hi rahe the. Unke bina tank aur kam hota. Isliye beech wale sab chhodo, seedha i + 1.
 Dobara ghoom ke jaanchna nahi padta: poora jod 0 ya zyada hai to petrol kaafi hai, jo start bacha wahi jawab.
 
-[CODE](../18_GREEDY/04_gas_station_REDO_1.cpp)
+[CODE](../18_GREEDY/04_gas_station.cpp)
 
 ---
 
@@ -328,7 +328,7 @@ A [_ _] A [_ _] A          gadde 2,  khaali slot 4
 A [B _] A [B _] A  B       B ne 2 slot bhare, teesra B aakhri A ke baad.   khaali 2.   6 + 2 = 8
 ```
 
-[CODE](../18_GREEDY/05_task_scheduler_REDO_2.cpp)
+[CODE](../18_GREEDY/05_task_scheduler.cpp)
 
 ---
 

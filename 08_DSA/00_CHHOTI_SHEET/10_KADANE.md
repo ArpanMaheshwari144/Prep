@@ -42,7 +42,7 @@ for (int i = 0; i < prices.size(); i++)
 return ans < 0 ? 0 : ans;
 ```
 
-[CODE](../10_KADANE/01_buy_sell_stock_REDO_1.cpp)
+[CODE](../10_KADANE/01_buy_sell_stock.cpp)
 
 ---
 
@@ -78,7 +78,7 @@ sum  :  -2    1   -2    4    3    5    6    1    5         maxSum 6
          0         0                                       minus hua, agla 0 se shuru
 ```
 
-[CODE](../10_KADANE/03_max_subarray_REDO_1.cpp)
+[CODE](../10_KADANE/03_max_subarray.cpp)
 
 ---
 
@@ -130,7 +130,7 @@ i = 1    mini -6     maxi 3           -6 ko phenka nahi, mini me rakha
 i = 2    mini -12    maxi 24          wahi -6 x -4 = 24
 ```
 
-[CODE](../10_KADANE/02_max_product_subarray_REDO_3.cpp)
+[CODE](../10_KADANE/02_max_product_subarray.cpp)
 
 ---
 
@@ -163,7 +163,7 @@ i = 2    mini -4     maxi 1
 i = 3    mini -8     maxi -3          abs(-8) = 8,  jawab mini se aaya
 ```
 
-[CODE](../10_KADANE/04_max_abs_sum_REDO_1.cpp)
+[CODE](../10_KADANE/04_max_abs_sum.cpp)
 
 ---
 
@@ -209,7 +209,7 @@ circularSum = -8 - (-8) = 0                         0 kisi tukde ka jod nahi, ku
 if na hota to max(0, -2) = 0 aata.   Sahi -2.
 ```
 
-[CODE](../10_KADANE/08_max_circular_subarray_REDO_2.cpp)
+[CODE](../10_KADANE/08_max_circular_subarray.cpp)
 
 ---
 
@@ -262,4 +262,4 @@ i = 3    bestForleft[3] + bestForRight[3]  =  8 + 14  =  22       [8]  aur  [8 6
 
 STEP 1 se STEP 2 kyun: STEP 1 sirf "i pe KHATAM" wala deta hai. Deewar ke left me best kahin bhi khatam ho sakta hai, isliye uska chalta max.
 
-[CODE](../10_KADANE/07_two_max_nonoverlap_subarrays_REDO_1.cpp)
+[CODE](../10_KADANE/07_two_max_nonoverlap_subarrays.cpp)

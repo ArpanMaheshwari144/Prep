@@ -46,7 +46,7 @@ for (int i = 0; i < nums.size(); i++)
 return {-1, -1};
 ```
 
-[CODE](../03_HASHING/01_two_sum_REDO_2.cpp)
+[CODE](../03_HASHING/01_two_sum.cpp)
 
 ---
 
@@ -88,7 +88,7 @@ nums = 3 6,  k = 3            dono ka rem 0
 upar wale example me 5 aaya:  rem 2, saathi rem 1.  rem 1 wale do hain (1 aur 4), ek saath 2 jodi.
 ```
 
-[CODE](../03_HASHING/09_count_divisible_pairs_REDO_3.cpp)
+[CODE](../03_HASHING/09_count_divisible_pairs.cpp)
 
 ---
 
@@ -281,7 +281,7 @@ set = {100, 4, 200, 1, 3, 2}
 3, 2   beech ke, chhodo
 ```
 
-[CODE](../03_HASHING/05_longest_consecutive_REDO_3.cpp)
+[CODE](../03_HASHING/05_longest_consecutive.cpp)
 
 ---
 

@@ -92,7 +92,7 @@ for (int i = index; i <= n; i++)             <= n: n khud bhi ek number hai (Sub
 solve(n, k, ans, 1, temp);                   pehli call 1 se (Subsets me 0): yahan i khud number hai
 ```
 
-[CODE](../16_BACKTRACKING/03_combinations_REDO_1.cpp)
+[CODE](../16_BACKTRACKING/03_combinations.cpp)
 
 ---
 
@@ -134,7 +134,7 @@ solve(index)  = solve(0)     wapas 2 pe laut gaye         [2,2,3]  [2,3,2]  [3,2
 
 Loop ke andar `index` kabhi nahi bhejte: wo apni jagah se hilta hi nahi.
 
-[CODE](../16_BACKTRACKING/04_combination_sum_REDO_1.cpp)
+[CODE](../16_BACKTRACKING/04_combination_sum.cpp)
 
 ---
 
@@ -244,7 +244,7 @@ i++ se 3 daala         [1,3]
 2 ab free hai          [1,3,2]      likha
 ```
 
-[CODE](../16_BACKTRACKING/02_permutations_REDO_1.cpp)
+[CODE](../16_BACKTRACKING/02_permutations.cpp)
 
 ---
 
@@ -360,7 +360,7 @@ loop i = index se chalaya to:  index 1 pe "def" me seedha e se shuru, saare d gu
 Ek line me: order matter kare to loop 0 se, nahi to index se. Dobara le sakte to `i`, nahi to `i + 1`.
 Loop kisi aur cheez pe ho (digit ke akshar) to `index + 1`.
 
-[CODE](../16_BACKTRACKING/07_letter_combinations_phone_REDO_1.cpp)
+[CODE](../16_BACKTRACKING/07_letter_combinations_phone.cpp)
 
 ---
 
@@ -403,7 +403,7 @@ wapas "(" pe, open 1, close 0
 "()"      phir  "()("   phir  "()()"    likha
 ```
 
-[CODE](../16_BACKTRACKING/06_generate_parentheses_REDO_2.cpp)
+[CODE](../16_BACKTRACKING/06_generate_parentheses.cpp)
 
 ---
 
@@ -461,4 +461,4 @@ Jabki (1,1) -> (1,0) -> (2,0) = A A B hai.   Ek A fail hua to agla A try karo.
 
 KOI EK chahiye: loop ke andar true pe return, loop ke baad false.
 
-[CODE](../16_BACKTRACKING/05_word_search_REDO_1.cpp)
+[CODE](../16_BACKTRACKING/05_word_search.cpp)

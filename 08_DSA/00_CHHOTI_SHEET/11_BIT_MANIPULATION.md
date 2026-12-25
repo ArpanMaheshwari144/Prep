@@ -45,7 +45,7 @@ i = 2 :  0 ^ 1 = 1          akela bacha.  return 1
 loop 0 se chalate :  2 teen baar aata.  2 ^ 2 ^ 2 ^ 1 = 3,  galat
 ```
 
-[CODE](../11_BIT_MANIPULATION/01_single_number_REDO_1.cpp)
+[CODE](../11_BIT_MANIPULATION/01_single_number.cpp)
 
 ---
 

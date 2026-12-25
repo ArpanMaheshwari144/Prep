@@ -58,7 +58,7 @@ s = a b b a,   j = 2 (doosra b aaya)
 ek aaya, DO nikle.  if hota to a [b b] pe hi ruk jaata, aur aage [b b a] = 3 likh deta.  Sahi 2.
 ```
 
-[CODE](../02_SLIDING_WINDOW/03_longest_no_repeat_REDO_2.cpp)
+[CODE](../02_SLIDING_WINDOW/03_longest_no_repeat.cpp)
 
 ---
 
@@ -104,7 +104,7 @@ Purana maxFreq zyada se zyada wahi length dobara likhwata hai jo pehle mil chuki
 maxLen 5 tabhi banega jab koi character sach me 4 baar aaye, aur tab maxFreq khud 4 ho jaata.
 ```
 
-[CODE](../02_SLIDING_WINDOW/04_char_replacement_REDO_1.cpp)
+[CODE](../02_SLIDING_WINDOW/04_char_replacement.cpp)
 
 ---
 
@@ -268,7 +268,7 @@ while ke baad window khaali hai, wahan likhne ko theek window bachi hi nahi.
 if hota to [1 4] pe ek baar nikaal ke aage badh jaata, [4] akela kabhi nahi naapta.  2 aata, sahi 1.
 ```
 
-[CODE](../02_SLIDING_WINDOW/02_min_subarray_len_REDO_1.cpp)
+[CODE](../02_SLIDING_WINDOW/02_min_subarray_len.cpp)
 
 ---
 
@@ -394,7 +394,7 @@ j pe khatam hone wale tukde shuru ho sakte hain i, i + 1, ... j se  =  j - i + 1
 Har tukda ek hi j pe khatam hota hai, isliye koi do baar nahi ginta.
 ```
 
-[CODE](../02_SLIDING_WINDOW/16_subarrays_k_distinct_REDO_1.cpp)
+[CODE](../02_SLIDING_WINDOW/16_subarrays_k_distinct.cpp)
 
 ---
 
@@ -433,7 +433,7 @@ j = 2   prod 100, 10 nikla    window [5 2]           + 2      [2]  [5 2]
 j = 3   prod 60               window [5 2 6]         + 3      [6]  [2 6]  [5 2 6]          count = 8
 ```
 
-[CODE](../02_SLIDING_WINDOW/07_subarray_product_less_than_k_REDO_1.cpp)
+[CODE](../02_SLIDING_WINDOW/07_subarray_product_less_than_k.cpp)
 
 ---
 
@@ -587,7 +587,7 @@ Output: true        ("ba", index 3 se 4)
   return false;                                                loop khatam, kahin nahi mila
 ```
 
-**Ye laal kyun:** naam ulte hain. Upar BADA pehle likha tha (s, p), yahan CHHOTA pehle (s1, s2). Aankh band karke s ki jagah s1 likha to ginti aur window ulat jaate hain.
+**Ye laal kyun:** window hamesha BADE pe, kyunki dhoondhna bade me hai. Aur naam ulte hain: upar BADA pehle likha tha (s, p), yahan CHHOTA pehle (s1, s2). Aankh band karke s ki jagah s1 likha to ginti aur window ulat jaate hain.
 
 ```
 Find All Anagrams     (s, p)        s BADA,  p chhota        window s pe,    mp1 = p ki ginti
@@ -630,7 +630,7 @@ while (j < nums.size())
 return false;
 ```
 
-[CODE](../02_SLIDING_WINDOW/17_contains_duplicate_within_k_REDO_1.cpp)
+[CODE](../02_SLIDING_WINDOW/17_contains_duplicate_within_k.cpp)
 
 ---
 
@@ -677,7 +677,7 @@ nums = 1 3 -1 -3 5 3 6 7,  k = 3      i = 4 (5 aaya),   dq = [1, 2, 3]  yaani  3
 Naya aate hi usse chhote hat jaate, isliye dq me bade se chhota order rehta, front sabse bada.
 MIN chahiye ho to peeche wali shart ulti: `nums[dq.back()] >= nums[i]`.
 
-[CODE](../02_SLIDING_WINDOW/14_sliding_window_maximum_REDO_2.cpp)
+[CODE](../02_SLIDING_WINDOW/14_sliding_window_maximum.cpp)
 
 ---
 

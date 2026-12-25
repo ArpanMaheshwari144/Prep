@@ -178,7 +178,7 @@ chaukor  0-1-2-3-0 :  rang 0 1 0 1                                           tru
 triangle 0-1-2     :  0 ko rang 0.  1 aur 2 dono ko rang 1.  1 ka padosi 2 bhi 1     false
 ```
 
-[CODE](../13_GRAPHS/08_is_bipartite_REDO_2.cpp)
+[CODE](../13_GRAPHS/08_is_bipartite.cpp)
 
 ---
 
@@ -295,10 +295,12 @@ m = row, n = col                                  Surrounded me n row tha, yahan
 ek vis ki jagah DO: pacificVisited, atlanticVisited
 
 STEP 1
-DFS(0, j,      INT_MIN, pacificVisited);          first row = PACIFIC
-DFS(m - 1, j,  INT_MIN, atlanticVisited);         last row  = ATLANTIC
-DFS(i, 0,      INT_MIN, pacificVisited);          first col = PACIFIC
-DFS(i, n - 1,  INT_MIN, atlanticVisited);         last col  = ATLANTIC
+for j = 0 se n - 1                                Surrounded me yahan m - 1 tha: m / n ka matlab ulta hai
+    DFS(0, j,      INT_MIN, pacificVisited);      first row = PACIFIC
+    DFS(m - 1, j,  INT_MIN, atlanticVisited);     last row  = ATLANTIC
+for i = 0 se m - 1
+    DFS(i, 0,      INT_MIN, pacificVisited);      first col = PACIFIC
+    DFS(i, n - 1,  INT_MIN, atlanticVisited);     last col  = ATLANTIC
                                                   INT_MIN: boundary ka cell kisi bhi height ka ho, ruke nahi
 
 DFS(row, col, prevCellVal, vis)                   prevCellVal = jis cell se aaye uski height
@@ -379,7 +381,7 @@ round    nikle            naye sade          mins
 [[0]] :  loop chala hi nahi, mins 0.   0 - 1 = -1 galat hota, isliye 0 pe 0 hi lautao
 ```
 
-[CODE](../13_GRAPHS/04_rotting_oranges_REDO_1.cpp)
+[CODE](../13_GRAPHS/04_rotting_oranges.cpp)
 
 ---
 
@@ -429,7 +431,7 @@ pop {log, 4} :  log se bhi cog banta hai, par set me ab nahi, dobara nahi daala
 pop {cog, 5} :  endWord, return 5
 ```
 
-[CODE](../13_GRAPHS/11_word_ladder_REDO_2.cpp)
+[CODE](../13_GRAPHS/11_word_ladder.cpp)
 
 ---
 
@@ -483,7 +485,7 @@ shuru       0  1  1  2      [0]                        shuru     1  1  1      qu
 ans = 0 1 2 3, 4 == 4, true
 ```
 
-[CODE](../13_GRAPHS/06_course_schedule_REDO_2.cpp)
+[CODE](../13_GRAPHS/06_course_schedule.cpp) (is file me `u = it[0]`, `v = it[1]` hai, teer ulte. Jawab same: chakkar ulta karo to bhi chakkar)
 
 ---
 
@@ -574,7 +576,7 @@ pop 2 :  1 map me hai, naya nahi banaya.     phir bhi 2' ki list me 1' joda
 jod if ke andar hota to 2' ki list khaali reh jaati
 ```
 
-[CODE](../13_GRAPHS/07_clone_graph_REDO_1.cpp)
+[CODE](../13_GRAPHS/07_clone_graph.cpp)
 
 ---
 
@@ -683,8 +685,12 @@ q.push({0, {src, 0}});                       stops ek-ek karke badhte, queue me 
 vector<int> dist(n, 1e9);                    dist yahan bhi chahiye: raaste ka KUL kiraya maanga hai
 dist[src] = 0;
 
+auto &it = q.front();                        teeno pehle NIKAAL LO, pop baad me: & hai, pop hote hi it me kachra
+    stops = it.first,  node = it.second.first,  distance = it.second.second
+q.pop();
 if (stops > k) continue;                     "wt > dist[node]" ki jagah
 
+for har padosi:  v = it.first,  adjEdgeDistance = it.second
 if (distance + adjEdgeDistance < dist[v] && stops <= k)
     dist[v] = distance + adjEdgeDistance;
     q.push({stops + 1, {v, distance + adjEdgeDistance}});     distance = queue wali, dist[node] NAHI

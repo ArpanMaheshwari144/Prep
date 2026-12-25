@@ -55,7 +55,7 @@ ans = [1,10]
 pichhle INDEX se milate (intervals[i - 1]) to [4,5] ko [2,3] se milate: 3 >= 4 nahi, [4,5] alag nikal jaata.
 ```
 
-[CODE](../15_INTERVALS/01_merge_intervals_REDO_1.cpp)
+[CODE](../15_INTERVALS/01_merge_intervals.cpp)
 
 ---
 
@@ -199,7 +199,7 @@ overlap     1    0    1    2    1    0          maxOverlap = 2
 [1,5] [5,10] :  mp[5] me -1 aur +1 dono, jod 0.  Pehle khaali hua, phir bhara: ek hi room.   jawab 1
 ```
 
-[CODE](../15_INTERVALS/04_meeting_rooms_2_REDO_2.cpp)
+[CODE](../15_INTERVALS/04_meeting_rooms_2.cpp)
 
 ---
 
@@ -297,4 +297,4 @@ diff[end] pe ghatate :   10   45   25   25    0     har booking ki aakhri flight
 | count kahan | - | `trips[i][0]` (pehle) | `it[2]` (aakhir me) |
 | jawab | sabse bada chalta jod | capacity paar hui to false | har flight ka chalta jod |
 
-[CODE](../15_INTERVALS/06_corporate_flight_bookings_REDO_1.cpp)
+[CODE](../15_INTERVALS/06_corporate_flight_bookings.cpp)

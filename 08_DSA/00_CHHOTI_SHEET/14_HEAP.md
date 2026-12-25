@@ -92,7 +92,7 @@ return ans;
 
 sqrt karke int me rakhte to [3,3] ka 18 aur [-2,4] ka 20, dono 4 ban jaate. Kaun paas hai, pata hi nahi chalta.
 
-[CODE](../14_HEAP/08_k_closest_points_REDO_1.cpp)
+[CODE](../14_HEAP/08_k_closest_points.cpp)
 
 ---
 
@@ -261,7 +261,7 @@ do saath                  :  b aur a saath nikle, "ba".  Phir akela {1, b}: "bab
 "aaab"  :  a, b nikle "ab",  {2, a} wapas.  Akela {2, a}, ginti 2 > 1:    ""
 ```
 
-[CODE](../14_HEAP/07_reorganize_string_REDO_1.cpp)
+[CODE](../14_HEAP/07_reorganize_string.cpp)
 
 ---
 
@@ -322,7 +322,7 @@ heap {1, 1, 2}     1 nikla (list 1 ka), uska agla 4 andar          heap {1, 2, 4
 
 Har list sorted hai, to uska aage wala hi us list ka sabse chhota hai. Heap me kabhi k se zyada node nahi.
 
-[CODE](../14_HEAP/03_merge_k_lists_REDO_1.cpp)
+[CODE](../14_HEAP/03_merge_k_lists.cpp)
 
 ---
 
@@ -377,7 +377,7 @@ aaya     maxHeap (chhoti team)     minHeap (badi team)      median
           3 1                       5 15                      (3 + 5) / 2 = 4
 ```
 
-[CODE](../14_HEAP/05_median_from_data_stream_REDO_2.cpp)
+[CODE](../14_HEAP/05_median_from_data_stream.cpp)
 
 ---
 

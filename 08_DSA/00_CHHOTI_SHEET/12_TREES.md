@@ -204,7 +204,7 @@ jo 20 pe do taraf phat-ta hai. Raasta ek lakeer hai, to upar sirf ek daal ja sak
 | jawab wali line | - | `abs(left - right) > 1` | `left + right` | `root->val + left + right` |
 | shuru | - | - | `0` | `INT_MIN` |
 
-[CODE](../12_TREES/16_max_path_sum_REDO_2.cpp)
+[CODE](../12_TREES/16_max_path_sum.cpp)
 
 ---
 
@@ -588,6 +588,8 @@ if (!curr->left && !curr->right)             pehla leaf. 9 pe: depth 1 (sirf 3 w
     return depth + 1;                        + 1 = ye level jisme abhi khade hain
 
 depth++;                                     for ke BAHAR: level poora hone pe, har pop pe nahi
+
+return -1;                                   return ans ki jagah. Yahan tak aate hi nahi, leaf pehle mil jaata
 ```
 
 **`1 + min(left, right)` kyun nahi**
@@ -718,7 +720,7 @@ node    range (mini, maxi)        jaanch
                                   &&  :  dono chahiye the, 3 nikal jaata.  true aata, GALAT
 ```
 
-[CODE](../12_TREES/14_validate_bst_REDO_1.cpp)
+[CODE](../12_TREES/14_validate_bst.cpp)
 
 ---
 
