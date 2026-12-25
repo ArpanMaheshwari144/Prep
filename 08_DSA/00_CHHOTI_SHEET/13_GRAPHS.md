@@ -501,13 +501,13 @@ Output: 0 1 2 3
 
 **Upar COURSE SCHEDULE copy kar, bas:**
 
-```
-int u = it[0];  int v = it[1];               [a -> b] = a pehle. Course Schedule me ulta likha tha
-priority_queue<int, vector<int>, greater<int>> pq;      queue ki jagah MIN-heap
-int node = pq.top();  pq.pop();              heap me top(), front() nahi
-vector<int> ans;                             khaali rakho. ans(n, 0) + push_back se size 2n ho jaata
-if (ans.size() == n) return ans;
-return {};                                   chakkar tha
+```diff
+- int u = it[0];  int v = it[1];               [a -> b] = a pehle. Course Schedule me ulta likha tha
+  priority_queue<int, vector<int>, greater<int>> pq;      queue ki jagah MIN-heap
+  int node = pq.top();  pq.pop();              heap me top(), front() nahi
+  vector<int> ans;                             khaali rakho. ans(n, 0) + push_back se size 2n ho jaata
+  if (ans.size() == n) return ans;
+  return {};                                   chakkar tha
 ```
 
 ```
