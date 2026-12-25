@@ -21,7 +21,7 @@ Capacity shabd dekh ke binary search mat socho: wo tab, jab cheezein KRAM me D h
 
 ## 1. MERGE INTERVALS (LC-56)
 
-Jo intervals aapas me takraate hain (ya bas chhoote hain), unhe jod ke ek kar do.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** [start, end] interval · **SHART:** jo aapas me takraate hain (ya bas chhoote hain) unhe jod ke ek karo · **LAUTANA:** jude hue interval ki LIST
 
 ```
 Input:  [[1,3], [2,6], [8,10], [15,18]]
@@ -61,7 +61,7 @@ pichhle INDEX se milate (intervals[i - 1]) to [4,5] ko [2,3] se milate: 3 >= 4 n
 
 ## 2. MEETING ROOMS (LC-252)
 
-Kya ek insaan saari meetings attend kar sakta hai, yaani koi do meeting takraati nahi?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** meeting ke [start, end] · **SHART:** koi do meeting na takraayein (chhoona chalega) · **LAUTANA:** EK insaan saari attend kar sakta? haan / na
 
 ```
 Input:  [[0,30], [5,10], [15,20]]
@@ -101,7 +101,7 @@ Meeting Rooms :  5 <  5  nahi    takraav nahi, insaan dono me baith sakta:  true
 
 ## 3. INSERT INTERVAL (LC-57)
 
-intervals pehle se SORTED hain aur aapas me takraate nahi. Ek newInterval daalo (takraaye to jod do).
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** pehle se SORTED interval, aapas me takraate nahi + ek newInterval · **SHART:** naya daalo, takraaye to jod do · **LAUTANA:** naye interval ki LIST
 
 ```
 Input:  intervals = [[1,3], [6,9]],  newInterval = [2,5]
@@ -161,8 +161,7 @@ intervals = [[1,5]],  newInterval = [2,3]          sahi jawab [[1,5]]
 
 ## 4. MEETING ROOMS II (LC-253)
 
-start[] aur end[] me meetings ka time. Kam se kam kitne room chahiye?
-Ek meeting ka end aur doosri ka start same time ho to wahi room chal jaata hai.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** meeting ke start[] aur end[] · **SHART:** ek ka end = doosri ka start to wahi room chal jaata · **LAUTANA:** sabse kam kitne room, taaki ek WAQT pe chal rahi sab meeting baith jaayein
 
 ```
 Input:  start = [2, 9, 6],  end = [4, 12, 10]        (meetings [2,4]  [9,12]  [6,10])
@@ -205,8 +204,7 @@ overlap     1    0    1    2    1    0          maxOverlap = 2
 
 ## 5. CAR POOLING (LC-1094)
 
-Gaadi me `capacity` seat, gaadi sirf aage chalti hai. `trips[i] = [log, from, to]`: utne log `from` km pe chadhte,
-`to` km pe utarte. Kabhi capacity se zyada log hue to false, warna true.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** trips [log, from, to] + capacity · **SHART:** gaadi sirf aage, log `from` km pe chadhte, `to` km pe utarte, kabhi capacity se zyada nahi · **LAUTANA:** sab trip ho jaayengi? haan / na
 
 ```
 Input:  trips = [[2,1,5], [3,3,7]],  capacity = 4
@@ -248,8 +246,7 @@ overlap     2    5    3    0            5 > 4, false
 
 ## 6. CORPORATE FLIGHT BOOKINGS (LC-1109)
 
-n flights (1 se n). Booking [first, last, seats] = first se last tak HAR flight me itni seat.
-Har flight ki kul seat ka array lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n flight (1 se n) + booking [first, last, seats] · **SHART:** first se last tak HAR flight me itni seat · **LAUTANA:** naya array, har flight ki kul seat
 
 ```
 Input:  n = 5,  bookings = [[1,2,10], [2,3,20], [2,5,25]]

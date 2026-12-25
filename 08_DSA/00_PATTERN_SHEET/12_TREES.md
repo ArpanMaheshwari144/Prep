@@ -25,7 +25,7 @@ Tree NAHI: node me `neighbors` list ho ya cycle ban sakti ho. Wo Graph hai, waha
 
 ## 1. MAXIMUM DEPTH OF BINARY TREE (LC-104)
 
-Root se sabse door wale leaf tak raaste me kitne NODE hain? Khaali tree pe 0.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **LAUTANA:** root se sabse DOOR wale leaf tak kitne NODE (khaali ped pe 0)
 
 ```
 Input:      3
@@ -59,7 +59,7 @@ int maxDepth(TreeNode *root)
 
 ## 2. BALANCED BINARY TREE (LC-110)
 
-Kya HAR node pe left aur right subtree ki height ka farak 1 ya usse kam hai?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **SHART:** HAR node pe left aur right subtree ki height ka farak 1 ya kam · **LAUTANA:** haan / na
 
 ```
 Input:        1
@@ -109,7 +109,7 @@ Asli height kabhi -1 nahi hoti, isliye -1 ko khabar bana sakte hain.
 
 ## 3. DIAMETER OF BINARY TREE (LC-543)
 
-Kinhi bhi do node ke beech sabse lamba raasta, EDGES ki ginti me. Raasta root se guzre, zaroori nahi.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **SHART:** raasta kinhi bhi do node ke beech, root se guzre zaroori nahi · **LAUTANA:** sabse lamba raasta, kitne EDGE
 
 ```
 Input:        1
@@ -160,7 +160,7 @@ node      left   right   left + right   upar bheja
 
 ## 4. BINARY TREE MAXIMUM PATH SUM (LC-124)
 
-Koi bhi juda hua raasta chuno (kam se kam ek node). Raaste ke nodes ka sabse bada jod. Values minus bhi.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped (value minus bhi) · **SHART:** koi bhi juda hua raasta, kam se kam ek node · **LAUTANA:** raaste ke nodes ka sabse bada JOD
 
 ```
 Input:     -10
@@ -210,7 +210,7 @@ jo 20 pe do taraf phat-ta hai. Raasta ek lakeer hai, to upar sirf ek daal ja sak
 
 ## 5. SAME TREE (LC-100)
 
-Do ped p aur q. Kya dono ka dhaancha aur har node ki value bilkul ek jaisi hai?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do ped p, q · **SHART:** dhaancha aur har node ki value, dono bilkul same · **LAUTANA:** haan / na
 
 ```
 Input:  p:   1        q:   1
@@ -247,7 +247,7 @@ jodi (2, NULL)   :  p ka left 2, q ka left NULL.  Teesri line pe false, val tak 
 
 ## 6. SYMMETRIC TREE (LC-101)
 
-Kya ped beech se aaine jaisa hai: left hissa right hisse ka ulta roop?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** EK ped · **SHART:** beech se aaine jaisa, left hissa right hisse ka ulta roop · **LAUTANA:** haan / na
 
 ```
 Input:         1
@@ -287,7 +287,7 @@ seedha :  left 2 ka left 3  vs  right 2 ka left 4              false, galat
 
 ## 7. SUBTREE OF ANOTHER TREE (LC-572)
 
-root aur subRoot. Kya root me koi node aisa hai jahan se neeche ka POORA ped subRoot jaisa ho?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do ped, root aur subRoot · **SHART:** root ke kisi node se neeche ka POORA ped = subRoot · **LAUTANA:** aisa node hai? haan / na
 
 ```
 Input:  root:     3          subRoot:   4
@@ -329,7 +329,7 @@ subRoot ke left / right sirf `isIdentical` ke andar chalte hain, jab milaan shur
 
 ## 8. INVERT BINARY TREE (LC-226)
 
-Har node ke left aur right bachche aapas me badal do. Root lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **SHART:** HAR node ke left aur right bachche aapas me badlo · **LAUTANA:** badle hue ped ka root
 
 ```
 Input:       4                Output:      4
@@ -362,7 +362,7 @@ Aur leaf pe NULL bachche ki value padhne se crash.
 
 ## 9. PATH SUM (LC-112)
 
-Kya root se kisi LEAF tak aisa raasta hai jiske nodes ka jod targetSum ho?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped + targetSum · **SHART:** raasta root se LEAF tak, nodes ka jod theek targetSum · **LAUTANA:** aisa raasta hai? haan / na
 
 ```
 Input:       5              targetSum = 20
@@ -404,8 +404,7 @@ bool hasPathSum(TreeNode *root, int targetSum)
 
 ## 10. LOWEST COMMON ANCESTOR (LC-236)
 
-Root aur do node p, q. Wo sabse neeche wala node lautao jiske neeche p aur q dono aate hain.
-Node khud bhi p ya q ho sakta hai.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped + do node p, q · **SHART:** p aur q dono uske neeche aayein, wo khud bhi p ya q ho sakta · **LAUTANA:** aisa sabse NEECHE wala node
 
 ```
 Input:        3             p = 5, q = 4
@@ -454,7 +453,7 @@ Isliye 0 aur 8 jaise node, jinke neeche kuch nahi mila, galti se jawab nahi bant
 
 ## 11. BINARY TREE LEVEL ORDER TRAVERSAL (LC-102)
 
-Har level ke nodes left se right, alag-alag list me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **SHART:** har level ki alag list, left se right · **LAUTANA:** saare level ki LIST
 
 ```
 Input:      3
@@ -503,7 +502,7 @@ queue [15, 7]    sz = 2     15, 7 nikle                    temp [15, 7]
 
 ## 12. BINARY TREE RIGHT SIDE VIEW (LC-199)
 
-Ped ke right taraf khade hoke dekho. Upar se neeche jo node dikhte hain wo lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **SHART:** right taraf khade hoke jo node dikhein, upar se neeche · **LAUTANA:** un node ki ek LIST
 
 ```
 Input:      1
@@ -532,7 +531,7 @@ Left side view hota to `i == 0`.
 
 ## 13. BINARY TREE ZIGZAG LEVEL ORDER TRAVERSAL (LC-103)
 
-Level order hi, par disha har level pe badalti: level 0 left se right, level 1 right se left, phir wapas.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **SHART:** har level ki alag list, disha badalti: level 0 left se right, level 1 right se left, phir wapas · **LAUTANA:** saare level ki LIST
 
 ```
 Input:      3
@@ -563,7 +562,7 @@ ans.push_back(temp);
 
 ## 14. MINIMUM DEPTH OF BINARY TREE (LC-111)
 
-Root se sabse PAAS wale leaf tak raaste me kitne node? Leaf = jiske dono bachche NULL. Khaali tree pe 0.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **SHART:** leaf = jiske dono bachche NULL · **LAUTANA:** root se sabse PAAS wale leaf tak kitne NODE (khaali ped pe 0)
 
 ```
 Input:      3
@@ -618,7 +617,7 @@ return -1;                                   return ans ki jagah. Yahan tak aate
 
 ## 15. 3 DFS TRAVERSALS (LC-144 / 94 / 145)
 
-Ped ki values teen order me: preorder (node, left, right), inorder (left, node, right), postorder (left, right, node).
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **SHART:** pre = node, left, right / in = left, node, right / post = left, right, node · **LAUTANA:** us order me values ki LIST
 
 ```
 Input:        1
@@ -650,7 +649,7 @@ void inorder(TreeNode *root, vector<int> &res)
 
 ## 16. KTH SMALLEST ELEMENT IN A BST (LC-230)
 
-BST aur k. Ped ki values me k-va sabse chhota (k 1 se gina jaata).
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** BST + k (k 1 se gina jaata) · **LAUTANA:** k-va sabse chhota value
 
 ```
 Input:        5             k = 3
@@ -679,7 +678,7 @@ return ans[k - 1];                           k 1 se, index 0 se.  k = 3 -> ans[2
 
 ## 17. VALIDATE BINARY SEARCH TREE (LC-98)
 
-Kya ye sahi BST hai? Har node ke POORE left me sab usse chhote, POORE right me sab usse bade. Barabar nahi chalega.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **SHART:** har node ke POORE left me sab chhote, POORE right me sab bade, barabar nahi chalega · **LAUTANA:** sahi BST hai? haan / na
 
 ```
 Input:       5
@@ -726,7 +725,7 @@ node    range (mini, maxi)        jaanch
 
 ## 18. CONSTRUCT BINARY TREE FROM PREORDER AND INORDER (LC-105)
 
-Ek ped ka preorder aur inorder diya (saari values alag). Wahi ped wapas banao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ek hi ped ka preorder + inorder (values sab alag) · **LAUTANA:** wahi ped bana ke uska root
 
 ```
 Input:  preorder = [3, 9, 20, 15, 7]        Output:     3

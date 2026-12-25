@@ -28,7 +28,7 @@ mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index
 
 ## 1. BINARY SEARCH (LC-704)
 
-SORTED array aur ek target. Target ka index lautao, na mile to -1. O(log n) me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number + target · **SHART:** O(log n) · **LAUTANA:** target ka index, na mile to -1
 
 ```
 Input:  nums = [-1,0,3,5,9,12], target = 9
@@ -62,7 +62,7 @@ return -1;                                   range khaali ho gayi: target hai hi
 
 ## 2. SEARCH INSERT POSITION (LC-35)
 
-SORTED array (sab alag) aur target. Mile to index. Na mile to wo index jahan daalne se array sorted rahe.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number (sab alag) + target · **LAUTANA:** target ka index, na mile to wo index jahan daalne se array sorted rahe
 
 ```
 Input:  nums = [1,3,5,6], target = 2
@@ -96,7 +96,7 @@ Loop ke baad low us pehle number pe khada hai jo target se bada hai, wahi baithn
 
 ## 3. SEARCH A 2D MATRIX (LC-74)
 
-Har row sorted, aur har row ka pehla number pichhli row ke aakhri se bada. Target hai ya nahi?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** grid + target, har row sorted, har row ka pehla number pichhli row ke aakhri se bada · **LAUTANA:** target hai? haan / na
 
 ```
 Input:   1   3   5   7
@@ -130,7 +130,7 @@ row se kiya to  :   5 / 3 = 1,  5 % 3 = 2      matrix[1][2] = 16      galat
 
 ## 4. FIND FIRST AND LAST POSITION (LC-34)
 
-SORTED array, number dohraye ho sakte hain. Target PEHLI baar aur AAKHRI baar kis index pe? Na mile to {-1, -1}.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number (dohraye bhi) + target · **LAUTANA:** target ka PEHLA aur AAKHRI index, na mile to {-1, -1}
 
 ```
 Input:  nums = [5,7,7,8,8,10], target = 8
@@ -176,8 +176,7 @@ Pehle loop me pehli baar index 4 wala 8 mila tha. Wahin ruk jaate to {4, 4} aata
 
 ## 5. TIME BASED KEY-VALUE STORE (LC-981)
 
-`set(key, value, timestamp)`. `get(key, timestamp)` = us key ki wo value jiska waqt <= timestamp, kai ho to SABSE BADE waqt wali.
-Na mile to "". set me waqt hamesha badhta aata hai.
+> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** set(key, value, timestamp), get(key, timestamp) · **SHART:** set me waqt hamesha badhta aata hai · **LAUTANA:** get pe us key ki value, waqt <= timestamp me SABSE BADE waqt wali, na mile to ""
 
 ```
 Input:  set(foo, bar, 1),  set(foo, bar2, 4),  get(foo, 3),  get(foo, 5),  get(foo, 0)
@@ -269,8 +268,9 @@ Code file nahi, ye STL hai. Chalta hua neeche MAX TEAM SIZE me.
 
 ## 7. MAXIMUM TEAM SIZE (HackerRank)
 
-n employee, i-th `startTime[i]` se `endTime[i]` tak kaam karta hai. Do log tabhi baat kar sakte jab ghante OVERLAP karein.
-Team tabhi jab team ka KAM SE KAM EK banda baaki SAB se baat kar sake. Sabse badi team ka size.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n employee ke startTime, endTime · **SHART:** team ka kam se kam EK banda baaki SAB se overlap kare (baaki aapas me zaroori nahi) · **LAUTANA:** sabse badi team ka size (ek BANDE se kitne mile)
+>
+> $\color{red}{\textbf{Padosi:}}$ ek WAQT pe kitne saath (yahan 2) maange to Line sweep (15). Yahan ek BANDE se kitne mile (3)
 
 ```
 Input:  start = [1,6,4,3,1], end = [2,7,5,8,2]
@@ -279,7 +279,6 @@ Output: 3        ([3,8] wale ke ghanton me [4,5] aur [6,7] aate hain)
 
 **Pehchaan:** har bande ko beech me rakho, aur wo hatao jo uske saath kaam kar hi nahi sakte:
 jo uske aane se PEHLE khatam, aur jo uske jaane ke BAAD shuru. Ye ginti = sort + upar wala bound.
-Line sweep nahi: wo batata hai ek TIME pe kitne saath (yahan 2). Sawaal ek BANDE se kitne mil sakte (3).
 
 **TEMPLATE**
 
@@ -325,7 +324,7 @@ s = 1 1 3 4 6     upper_bound(8) = index 5          right me 5 - 5 = 0,       up
 
 ## 8. SEARCH IN ROTATED SORTED ARRAY (LC-33)
 
-Sorted array (sab alag) kisi jagah se ghuma diya. Target ka index, na mile to -1. O(log n) me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number (sab alag) kisi jagah se ghuma hua + target · **SHART:** O(log n) · **LAUTANA:** target ka index, na mile to -1
 
 ```
 Input:  nums = [4,5,6,7,0,1,2], target = 0
@@ -379,7 +378,7 @@ mid 4 (0) :  mil gaya, return 4
 
 ## 9. FIND MINIMUM IN ROTATED SORTED ARRAY (LC-153)
 
-Sorted array (sab alag) kisi jagah se ghuma diya. Sabse chhota number lautao. O(log n) me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number (sab alag) kisi jagah se ghuma hua · **SHART:** O(log n) · **LAUTANA:** sabse chhota NUMBER (index nahi)
 
 ```
 Input:  nums = [3,4,5,1,2]
@@ -439,7 +438,7 @@ LOW se milane pe [11,13,15,17] ka jawab 15 aata.  Sahi 11
 
 ## 10. FIND MINIMUM IN ROTATED SORTED ARRAY II (LC-154)
 
-Wahi Find Min, bas ab number DOHRA sakte hain.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number (ab DOHRAYE bhi) kisi jagah se ghuma hua · **LAUTANA:** sabse chhota NUMBER (index nahi)
 
 ```
 Input:  nums = [3,1,3,3,3]
@@ -476,8 +475,7 @@ High ki copy mid pe pakki hai (abhi dekha). Low ki copy kahin hai ya nahi, pata 
 
 ## 11. FIND PEAK ELEMENT (LC-162)
 
-Peak = jo apne dono padosi se bada ho. Array ke bahar minus infinity maano. Kisi bhi ek peak ka INDEX lautao. O(log n) me.
-Do padosi kabhi barabar nahi hote.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, do padosi kabhi barabar nahi, array ke bahar minus infinity · **SHART:** peak = apne dono padosi se bada, O(log n) · **LAUTANA:** kisi bhi EK peak ka INDEX
 
 ```
 Input:  nums = [1,2,3,1]
@@ -520,7 +518,7 @@ Right me chadhte jaao: ya to kahin girega (girne se theek pehle wala choti), ya 
 
 ## 12. FIND K CLOSEST ELEMENTS (LC-658)
 
-Sorted `arr`, aur `k`, `x`. x ke sabse paas wale k number lautao, chhote se bade. Distance barabar ho to CHHOTA number jeeta.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number + k + x · **SHART:** x ke sabse paas wale, distance barabar ho to CHHOTA number jeeta · **LAUTANA:** k number ki LIST, chhote se bade
 
 ```
 Input:  arr = [1,2,3,4,5], k = 4, x = 3
@@ -569,7 +567,7 @@ x = 3 :  3 - 1 = 2  >  5 - 3 = 2      nahi, high = 0         jawab 1 2 3 4
 
 ## 13. SINGLE ELEMENT IN A SORTED ARRAY (LC-540)
 
-SORTED array, har number theek do baar, sirf ek akela. Wo akela number lautao. O(log n) me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number, har ek theek do baar, sirf ek akela · **SHART:** O(log n) · **LAUTANA:** wo akela number
 
 ```
 Input:  nums = [1,1,2,3,3,4,4,8,8]
@@ -628,8 +626,7 @@ low 3, high 2, loop khatam.     nums[high] = 2 sahi,   nums[low] = 3 galat
 
 ## 14. KOKO EATING BANANAS (LC-875)
 
-piles[] me kelon ke dher, h ghante. Koko har ghante EK dher se k kele khaati hai (dher me kam bache to bas wahi).
-Saare kele h ghante me khatam hon, aisi sabse KAM speed k.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** piles (kelon ke dher) + h ghante · **SHART:** ek ghante me EK hi dher se k kele (kam bache to bas wahi), saare h ghante me khatam · **LAUTANA:** sabse KAM speed k
 
 ```
 Input:  piles = [3,6,7,11], h = 8
@@ -716,8 +713,7 @@ low 4 > high 3, ruko.   jawab 4
 
 ## 15. CAPACITY TO SHIP PACKAGES WITHIN D DAYS (LC-1011)
 
-weights[] me packet ka wazan. Inhe ISI KRAM me D din me bhejna hai. Ek din ka kul wazan capacity se zyada nahi.
-Sabse KAM capacity.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** packet ke wazan + D din · **SHART:** ISI KRAM me, sab D din me, ek din ka kul wazan capacity se zyada nahi · **LAUTANA:** sabse KAM capacity
 
 ```
 Input:  weights = [3,2,2,4,1,4], D = 3
@@ -758,7 +754,7 @@ low = 1 rakha to jawab 2 aata.  Sahi 3.       low = sabse bhaari, to aisi capaci
 
 ## 16. SPLIT ARRAY LARGEST SUM (LC-410)
 
-Array ko k LAGAATAR hisson me todo. Sabse bade hisse ka jod jitna ho sake chhota ho. Wo jod lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k · **SHART:** array ko k LAGAATAR hisson me todo · **LAUTANA:** sabse bade hisse ka jod, jo sabse KAM ho sake
 
 ```
 Input:  nums = [7,2,5,10,8], k = 2
@@ -797,8 +793,7 @@ low sabse CHHOTA number rakha to :  [1,4,4], k = 3 pe jawab 1 aata.  Sahi 4  (wa
 
 ## 17. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS (LC-1482)
 
-`bloomDay[i]` = i-th paudha kis DIN khilega. Ek guldasta = k phool jo PAAS-PAAS (lagaatar) paudhon pe khile hon.
-m guldaste banane ko kam se kam kitne din rukna padega? Na ban sakein to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** bloomDay (har paudha kis DIN khilega) + m + k · **SHART:** m guldaste, har ek me k khile phool PAAS-PAAS (lagaatar) paudhon ke · **LAUTANA:** sabse KAM din, na ban sakein to -1
 
 ```
 Input:  bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3
@@ -849,8 +844,7 @@ din 6 : 0       din 9 : 1       din 11 : 1       din 12 : 2, ans = 12, high = 11
 
 ## 18. AGGRESSIVE COWS (GFG / SPOJ AGGRCOW)
 
-n stall ek line pe, stalls[i] = jagah (sorted nahi diye). k gaay, har gaay alag stall me.
-Kisi bhi do gaay ke beech ki SABSE KAM distance jitni ho sake utni BADI ho. Wo distance.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ek line pe stall ki jagah (sorted nahi) + k gaay · **SHART:** har gaay alag stall me · **LAUTANA:** do gaay ke beech ki sabse kam distance, jo sabse ZYADA ho sake
 
 ```
 Input:  stalls = [1,2,4,8,9], k = 3
@@ -914,9 +908,7 @@ HAAN pe Koko wala high = mid - 1 rehta to mid 2 ke baad LEFT jaate (mid 1), jawa
 
 ## 19. STRENGTH OF SOLDIERS (Telstra iMocha OA)
 
-N soldier, har ek ki strength. Har soldier ka ek REPLACEMENT chuno: baaki soldiers me se, jiski strength
-us soldier ki strength ke 3 guna tak ho, aur jiska farak SABSE BADA ho. Farak barabar to BADI strength wala. Koi na mile to 0.
-Jawab original order me. n <= 10^5.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** soldiers ki strength, n <= 10^5 · **SHART:** har ek ka saathi BAAKI me se, uske 3 guna tak, farak SABSE BADA (barabar to BADI strength) · **LAUTANA:** saathi ki strength, original order me, na mile to 0
 
 ```
 Input:  18 7 9 2
@@ -978,8 +970,7 @@ soldier 2  :  limit 6.   mid 1 (7) > 6, high = 0.   low 0, high 0:  mid 0 (2) <=
 
 ## 20. MEDIAN OF TWO SORTED ARRAYS (LC-4)
 
-Do SORTED array A aur B. Dono milake jo sorted array banega uska median. Kul number odd to beech wala,
-even to beech ke do ka average. O(log) me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do SORTED array A aur B · **SHART:** O(log) · **LAUTANA:** dono milake jo sorted array bane uska median (kul odd: beech wala, even: beech ke do ka average)
 
 ```
 Input:  A = [2,4,9], B = [8,10,12]

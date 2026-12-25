@@ -19,7 +19,7 @@ Ek value aage le chalo (chalta jod, ab tak ka sasta, ab tak ka guna), aur har ka
 
 ## 1. BEST TIME TO BUY AND SELL STOCK (LC-121)
 
-prices[i] = din i ka daam. Ek din kharido, uske BAAD ke kisi din becho. Sabse zyada munafa, na ho to 0.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** prices[i] = din i ka daam · **SHART:** ek din kharido, uske BAAD ke kisi din becho · **LAUTANA:** sabse ZYADA munafa, na ho to 0
 
 ```
 Input:  prices = [7,1,5,3,6,4]
@@ -48,7 +48,7 @@ return ans < 0 ? 0 : ans;
 
 ## 2. MAXIMUM SUBARRAY (LC-53)
 
-Lagaatar numbers ka tukda (kam se kam ek number) jiska jod sabse bada ho. Wo jod lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) · **SHART:** lagaatar tukda, kam se kam ek number · **LAUTANA:** sabse BADA jod
 
 ```
 Input:  nums = [-2,1,-3,4,-1,2,1,-5,4]
@@ -84,7 +84,7 @@ sum  :  -2    1   -2    4    3    5    6    1    5         maxSum 6
 
 ## 3. MAXIMUM PRODUCT SUBARRAY (LC-152)
 
-Lagaatar numbers ka tukda jiska guna sabse bada ho. Minus number bhi hain.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) · **SHART:** lagaatar tukda · **LAUTANA:** sabse BADA guna
 
 ```
 Input:  nums = [-2,3,-4]
@@ -136,7 +136,7 @@ i = 2    mini -12    maxi 24          wahi -6 x -4 = 24
 
 ## 4. MAXIMUM ABSOLUTE SUM OF ANY SUBARRAY (LC-1749)
 
-Kisi bhi lagaatar tukde ka jod lo, uska minus hata do. Sabse bada aisa number.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) · **SHART:** lagaatar tukda, jod ka minus hata do · **LAUTANA:** aisa sabse BADA jod
 
 ```
 Input:  nums = [2,-5,1,-4,3,-2]
@@ -169,7 +169,7 @@ i = 3    mini -8     maxi -3          abs(-8) = 8,  jawab mini se aaya
 
 ## 5. MAXIMUM SUM CIRCULAR SUBARRAY (LC-918)
 
-Gol array: aakhri ke baad phir pehla number aata hai. Lagaatar numbers ka sabse bada jod. Khaali nahi chalega.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** GOL array (aakhri ke baad phir pehla), minus bhi · **SHART:** lagaatar tukda, khaali nahi · **LAUTANA:** sabse BADA jod
 
 ```
 Input:  nums = [5,-3,5]
@@ -215,7 +215,7 @@ if na hota to max(0, -2) = 0 aata.   Sahi -2.
 
 ## 6. 2 MAX-SUM NON-OVERLAPPING SUBARRAYS
 
-Do lagaatar tukde chuno, dono khaali nahi, koi number dono me nahi (bagal-bagal chalega). Dono ke jod ka total sabse bada.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) · **SHART:** DO lagaatar tukde, dono khaali nahi, koi number dono me nahi (bagal-bagal chalega) · **LAUTANA:** dono ke jod ka sabse BADA total
 
 ```
 Input:  nums = [1,2,-7,8,6,-4]

@@ -27,7 +27,7 @@ Yahan NAHI: k sorted list jodni ho to wo 14 HEAP me hai (Merge K Lists).
 
 ## 1. MIDDLE OF THE LINKED LIST (LC-876)
 
-Beech wala node lautao. Do beech wale hon (even length) to DOOSRA.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **LAUTANA:** beech wala NODE. Do beech wale hon (even length) to DOOSRA
 
 ```
 Input:  1 -> 2 -> 3 -> 4 -> 5
@@ -62,7 +62,7 @@ Odd length me fast aakhri node pe rukta, even me NULL pe. Isliye shart me dono j
 
 ## 2. LINKED LIST CYCLE (LC-141)
 
-List me chakkar hai (koi node wapas kisi pichhle node pe point karta) to true, warna false.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **LAUTANA:** haan / na (true / false): chakkar hai ya nahi (koi node wapas kisi pichhle node pe point karta)
 
 ```
 Input:  3 -> 2 -> 0 -> -4 -> (wapas 2)
@@ -90,7 +90,7 @@ fast   0    2   -4          teesre kadam pe dono -4 pe mile
 
 ## 3. LINKED LIST CYCLE II (LC-142)
 
-Chakkar hai to wo node lautao jahan se chakkar SHURU hota hai. Nahi to NULL.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **LAUTANA:** wo NODE jahan se chakkar SHURU hota hai. Chakkar nahi to NULL
 
 ```
 Input:  3 -> 2 -> 0 -> -4 -> (wapas 2)
@@ -132,8 +132,7 @@ akela [1], chakkar nahi :  pehla while chala hi nahi, slow aur fast dono head pe
 
 ## 4. FIND THE DUPLICATE NUMBER (LC-287)
 
-Array me n + 1 number, har value 1 se n ke beech. Ek number dohraya hai, wo lautao.
-Array badalna mana hai, extra jagah bhi nahi.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n + 1 number, har value 1 se n, ek number dohraya · **SHART:** array badalna mana, extra jagah bhi nahi · **LAUTANA:** wo dohraya NUMBER
 
 ```
 Input:  nums = [1, 3, 4, 2, 2]
@@ -192,7 +191,7 @@ doosra while       slow 1  3  2        fast 2  4  2          index 2 pe mile.  r
 
 ## 5. REVERSE LINKED LIST (LC-206)
 
-Poori list ulti karo, naya head lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **SHART:** POORI list ulti · **LAUTANA:** naya head
 
 ```
 Input:  1 -> 2 -> 3 -> 4 -> 5
@@ -234,7 +233,7 @@ round 1 me line 2 pehle likhte: 1 ka teer NULL pe chala gaya, ab 2 tak pahunchne
 
 ## 6. REVERSE NODES IN K-GROUP (LC-25)
 
-Har k node ka tukda ulta karo. Aakhir me k se kam bachein to unhe waise hi chhod do.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head + k · **SHART:** har k node ka tukda ulta, aakhir me k se kam bachein to waise hi · **LAUTANA:** naya head
 
 ```
 Input:  1 -> 2 -> 3 -> 4 -> 5,  k = 2
@@ -277,7 +276,7 @@ jud ke:  2 -> 1 -> 4 -> 3 -> 5
 
 ## 7. PALINDROME LINKED LIST (LC-234)
 
-List aage se aur peeche se ek jaisi padhi jaati hai to true.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **LAUTANA:** haan / na (true / false): aage se aur peeche se ek jaisi padhi jaati hai?
 
 ```
 Input:  1 -> 2 -> 3 -> 2 -> 1
@@ -310,7 +309,7 @@ Even length (1 -> 2 -> 2 -> 1) me rev wali chain chhoti hoti hai (1 -> 2), wo pe
 
 ## 8. REMOVE NTH NODE FROM END OF LIST (LC-19)
 
-List ke END se gina hua n-va node hatao, head lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head + n · **SHART:** END se gina hua n-va node hatao, sirf EK · **LAUTANA:** head (head hi hata to naya head)
 
 ```
 Input:  1 -> 2 -> 3 -> 4 -> 5,  n = 2
@@ -354,7 +353,7 @@ kadam 2        slow 3,  fast 5          fast->next NULL, ruka
 
 ## 9. REMOVE LINKED LIST ELEMENTS (LC-203)
 
-Jitne bhi node ki value val hai, sab hatao (head bhi ho sakta). Naya head lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head + val · **SHART:** jitne bhi node ki value val hai, SAB hatao (head bhi ho sakta) · **LAUTANA:** naya head
 
 ```
 Input:  1 -> 2 -> 6 -> 3 -> 4 -> 5 -> 6,  val = 6
@@ -396,7 +395,7 @@ har baar prev :  pehla 6 hata, par prev us hate hue 6 pe chala gaya.
 
 ## 10. MERGE TWO SORTED LISTS (LC-21)
 
-Do SORTED list. Dono ko jod ke ek sorted list banao, head lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do SORTED list · **SHART:** dono ke node jod ke ek sorted list · **LAUTANA:** us ek list ka head
 
 ```
 Input:  a = 1 -> 2 -> 4,   b = 1 -> 3 -> 4
@@ -440,7 +439,7 @@ a ka 1,  b ka 1 :   "a < b" aur "b < a" likhte to dono jhooth.  Na a hilta, na b
 
 ## 11. ADD TWO NUMBERS (LC-2)
 
-Do list, har node me ek digit, number ULTA rakha hai (ikai pehle). Dono jodo, jawab bhi ulta list me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do list, har node me ek digit, number ULTA rakha (ikai pehle) · **LAUTANA:** dono number ka sum, wo bhi ulti list me: NAYI list ka head
 
 ```
 Input:  a = 2 -> 4 -> 3,   b = 5 -> 6 -> 4          (342 + 465)
@@ -481,7 +480,7 @@ round    a   b   carry    sum     node    naya carry
 
 ## 12. SWAP NODES IN PAIRS (LC-24)
 
-Har do paas-paas wale node ki jodi badlo (node badalne hain, value nahi). Naya head lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **SHART:** har do paas-paas wale node ki jodi badlo, NODE badalne hain, value nahi · **LAUTANA:** naya head
 
 ```
 Input:  1 -> 2 -> 3 -> 4
@@ -525,8 +524,7 @@ prev = second (2)   :   agle round me 2 -> 4.        dummy -> 2 -> 4 -> 3       
 
 ## 13. COPY LIST WITH RANDOM POINTER (LC-138)
 
-Har node me val, next aur ek random pointer (kisi bhi node pe, ya NULL). Poori nayi copy banao.
-Copy ke random bhi copy wale node pe hon, purani list pe nahi.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list, node me val, next, random (kisi bhi node pe, ya NULL) · **SHART:** saare node naye, copy ka random bhi copy wale node pe, purani list pe nahi · **LAUTANA:** nayi copy ka head
 
 ```
 Input:  7 -> 13 -> 11 -> 10 -> 1
@@ -583,7 +581,7 @@ naye ka random padhte (currRand->random) to wo abhi khaali hai.  Isliye PURANE (
 
 ## 14. REORDER LIST (LC-143)
 
-List L0 -> L1 -> ... -> Ln ko L0 -> Ln -> L1 -> Ln-1 -> ... banao. Kuch lautana nahi.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list L0 -> L1 -> ... -> Ln · **SHART:** order banao L0 -> Ln -> L1 -> Ln-1 -> ... · **LAUTANA:** kuch nahi, USI list ko badlo
 
 ```
 Input:  1 -> 2 -> 3 -> 4

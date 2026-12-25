@@ -24,9 +24,7 @@ HAAN / NA dono me aata: Word Break me index 6 pe kaise bhi pahuncho, aage ka jaw
 
 ## 1. SUBSETS (LC-78)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, sab alag · **SHART:** koi nahi, kitne bhi lo · **LAUTANA:** saare tareeke ki LIST
-
-Array (sab number alag). Iske saare subset lautao, khaali bhi.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, sab alag · **SHART:** kitne bhi lo · **LAUTANA:** saare subset ki LIST, khaali bhi
 
 ```
 Input:  nums = [1,2,3]
@@ -77,9 +75,7 @@ Jawab is order me bante: `[] [1] [1,2] [1,2,3] [1,3] [2] [2,3] [3]`
 
 ## 2. COMBINATIONS (LC-77)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 1 se n · **SHART:** theek k cheez, order ka matlab nahi · **LAUTANA:** saare tareeke ki LIST
-
-n aur k. 1 se n tak ke number me se k number chunne ke saare tareeke. `[1,2]` aur `[2,1]` ek hi.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n aur k, number 1 se n tak · **SHART:** theek k number, order ka matlab nahi (`[1,2]` aur `[2,1]` ek hi) · **LAUTANA:** saare tareeke ki LIST
 
 ```
 Input:  n = 4, k = 2
@@ -103,18 +99,16 @@ solve(n, k, ans, 1, temp);                   pehli call 1 se (Subsets me 0): yah
 
 ## 3. COMBINATION SUM (LC-39)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + target · **SHART:** jod theek target, ek number baar-baar · **LAUTANA:** saare tareeke ki LIST
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** positive number (sab alag) + target · **SHART:** jod theek target, ek number baar-baar · **LAUTANA:** saare tareeke ki LIST
 >
 > $\color{red}{\textbf{Padosi:}}$ LIST ki jagah "kitne tareeke" ya "kam se kam kitne" ho to Coin Change (17, DP)
-
-candidates (sab alag, positive) aur target. Wo saare combination jinka jod = target. Ek number kitni bhi baar.
 
 ```
 Input:  candidates = [2,3,6,7], target = 7
 Output: [[2,2,3],[7]]
 ```
 
-**Pehchaan:** Output me `[[2,2,3],[7]]` LIST hai, ek number nahi. Ek number hota ("kitne tareeke") to Coin Change (DP).
+**Pehchaan:** Output me `[[2,2,3],[7]]` LIST hai, ek number nahi.
 Output me 2 do baar hai jabki input me ek hi 2 tha = wahi number dobara le sakte.
 
 **Upar SUBSETS copy kar, bas:**
@@ -149,9 +143,7 @@ Loop ke andar `index` kabhi nahi bhejte: wo apni jagah se hilta hi nahi.
 
 ## 4. COMBINATION SUM II (LC-40)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (dohraaye bhi) + target · **SHART:** jod theek target, har index EK baar · **LAUTANA:** saare ALAG tareeke ki LIST
-
-candidates (dohraaye number ho sakte) aur target. Saare ALAG combination jinka jod = target. Har index zyada se zyada ek baar.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (dohraaye bhi) + target · **SHART:** jod theek target, har index zyada se zyada EK baar · **LAUTANA:** saare ALAG tareeke ki LIST
 
 ```
 Input:  candidates = [10,1,2,7,6,1,5], target = 8
@@ -193,9 +185,7 @@ i != index          :  [1,1,6] [1,2,5] [1,7] [2,6]
 
 ## 5. SUBSETS II (LC-90)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (dohraaye bhi) · **SHART:** koi nahi, kitne bhi lo · **LAUTANA:** saare ALAG tareeke ki LIST
-
-nums (dohraaye number ho sakte). Saare ALAG subset lautao, khaali bhi.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (dohraaye bhi) · **SHART:** kitne bhi lo · **LAUTANA:** saare ALAG subset ki LIST, khaali bhi
 
 ```
 Input:  nums = [1,2,2]
@@ -225,8 +215,6 @@ i != 0 likha      :  [] [1] [1,2] [2]                               [1,2,2] aur 
 ## 6. PERMUTATIONS (LC-46)
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, sab alag · **SHART:** SAB lene hain, ORDER badle to naya · **LAUTANA:** saare order ki LIST
-
-Array (sab number alag). In number ke saare alag ORDER lautao.
 
 ```
 Input:  nums = [1,2,3]
@@ -270,8 +258,6 @@ i++ se 3 daala         [1,3]
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** poori kaato, har tukda palindrome · **LAUTANA:** saare tareeke ki LIST
 >
 > $\color{red}{\textbf{Padosi:}}$ "har tukda di hui LIST me ho, kat sakti hai? haan / na" = Word Break (17, DP)
-
-String s ko tukdon me kaato, har tukda palindrome ho. Aise saare tareeke lautao.
 
 ```
 Input:  s = "aab"
@@ -323,9 +309,7 @@ solve(index + 1)     [a,a,b]  [aa,a,b]        "aa" ke baad index 1 ka "a" dobara
 
 ## 8. LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** kai dabbe (digit), har dabbe me kuch akshar · **SHART:** har dabbe se EK, dabbon ka order wahi · **LAUTANA:** saare shabd ki LIST
-
-2 se 9 tak ke digit ki string. Keypad pe har digit ke akshar (2 = abc, 3 = def ...). In se banne wale saare shabd. Khaali string pe khaali list.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 2 se 9 ke digit ki string, keypad pe har digit = ek dabba (2 = abc, 3 = def) · **SHART:** har dabbe se EK, dabbon ka order wahi · **LAUTANA:** saare shabd ki LIST, khaali string pe khaali
 
 ```
 Input:  digits = "23"
@@ -391,8 +375,6 @@ Loop kisi aur cheez pe ho (digit ke akshar) to `index + 1`.
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n jode bracket · **SHART:** har bracket sahi khule aur band ho (balanced) · **LAUTANA:** saari sahi string ki LIST
 
-n jode bracket. In se banne wali saari sahi (balanced) bracket string.
-
 ```
 Input:  n = 2
 Output: ["(())","()()"]
@@ -434,9 +416,7 @@ wapas "(" pe, open 1, close 0
 
 ## 10. WORD SEARCH (LC-79)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** akshar ki grid + ek word · **SHART:** sate hue cell se chalo, ek cell EK baar · **LAUTANA:** word banta hai? haan / na
-
-Akshar ki grid aur ek word. Paas-paas wale cell (upar, neeche, left, right) se chalte hue word ban sakta hai? Ek cell ek hi baar.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** akshar ki grid + ek word · **SHART:** sate hue cell (upar, neeche, left, right) se chalo, ek cell EK baar · **LAUTANA:** word banta hai? haan / na
 
 ```
 Input:  A B C E

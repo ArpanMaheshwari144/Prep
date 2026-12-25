@@ -18,7 +18,7 @@ Sort khud likhna pade (Merge Sort), sort karte-karte kuch ginna pade (Inversions
 
 ## 1. MERGE SORT (GFG) / SORT AN ARRAY (LC-912)
 
-Array ko chhote se bade order me sort karo. Built-in sort nahi, khud Merge Sort. O(n log n).
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ulta-pulta number · **SHART:** built-in sort nahi, khud Merge Sort, O(n log n) · **LAUTANA:** wahi array, chhote se bade order me
 
 ```
 Input:  nums = [3,2,1,5]
@@ -84,7 +84,7 @@ mergeSort(l, mid - 1)  :  sirf [3] gaya, 2 kisi sort me aaya hi nahi.     jawab 
 
 ## 2. COUNT INVERSIONS (GFG)
 
-Kitni jodiyan (i, j) jahan i < j aur nums[i] > nums[j], yaani bada pehle aaya, chhota baad me? O(n log n).
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ulta-pulta number · **SHART:** i < j aur nums[i] > nums[j] (bada pehle, chhota baad me), O(n log n) · **LAUTANA:** kitni jodi
 
 ```
 Input:  nums = [1,4,6,2,5]
@@ -138,7 +138,7 @@ mid - i likha to     :  mid nums ka index hai, i L ka. Dono ka lena-dena nahi.  
 
 ## 3. CYCLIC SORT
 
-Array me 1 se n tak ke number, har ek ek baar, ulta-pulta. Sirf SWAP se sort karo, O(n). Kitne swap lage wo lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 1 se n tak ke number, har ek ek baar, ulta-pulta · **SHART:** sirf SWAP se sort, O(n) · **LAUTANA:** kitne swap lage
 
 ```
 Input:  arr = [5,3,1,2,4]
@@ -182,9 +182,9 @@ for loop (har baar i++) hota to 4 2 3 1 5 reh jaata, sorted hi nahi
 
 ## 4. SHIFT PHIR SWAP SE SORT (PayPal OA)
 
-Array me 1 se n ke number. Sorted banana hai KAM SE KAM operation me. Do operation:
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 1 se n ke number · **SHART:** pehle saare shift, phir swap, swap ke baad shift nahi · **LAUTANA:** sorted banane me sabse kam operation (shift + swap)
+
 SHIFT = poora array ek jagah left ghumao (pehla sabse peeche). SWAP = koi bhi do number badlo.
-Pehle saare shift, phir swap. Swap ke baad shift nahi.
 
 ```
 Input:  arr = [3,4,5,1,2]
@@ -224,8 +224,7 @@ shift   array            swap   kul
 
 ## 5. GYM PLAN
 
-Kai machine, har ek ka fayda `gain[i]`. `days` din, har din EK machine. Jis machine pe aaj kiya, agle `k` din wo band.
-Kul fayda MAX kitna? Saare din bharna mumkin hi na ho to 0.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** har machine ka fayda `gain[i]` + `days` + `k` · **SHART:** har din EK machine, aaj wali agle `k` din band · **LAUTANA:** sabse zyada kul fayda, saare din na bhar paayein to 0
 
 ```
 Input:  gain = [5,1,4,2,3], days = 7, k = 2

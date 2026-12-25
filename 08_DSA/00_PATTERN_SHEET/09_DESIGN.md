@@ -16,8 +16,7 @@
 
 ## 1. DESIGN HASHMAP (LC-706)
 
-Built-in map ke bina apna HashMap (string key, int value).
-`put`: key pehle se ho to value badlo, warna jodo. `get`: value, na mile to -1. `remove`: hatao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** put (key ho to value badlo, warna jodo), get (value, na mile to -1), remove, size · **SHART:** string key, int value, built-in map mana
 
 ```
 Input:  put("a",1)  put("b",2)  put("a",5)  get("a")  size()  remove("b")  get("b")
@@ -108,7 +107,7 @@ PEHLA hatana (prev NULL):                    BEECH wala hatana (prev hai):
 
 ## 2. DESIGN HASHSET (LC-705)
 
-Built-in set ke bina apna HashSet (sirf string key). `add`: dohri nahi daalni. `contains`: true / false. `remove`: hatao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** add (dohri nahi daalni), contains (true / false), remove, size · **SHART:** sirf string key, value nahi, built-in set mana
 
 ```
 Input:  add("apple")  add("banana")  add("apple")  contains("apple")  size()
@@ -143,7 +142,8 @@ File me chain pe chalne wali ungli ka naam yahan `curr` hai (HashMap me `head` t
 
 ## 3. LRU CACHE (LC-146)
 
-Fixed capacity ka cache. `get(key)`: value, na ho to -1. `put(key, val)`: daalo ya badlo. Dono O(1).
+> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** fixed capacity ka cache: get(key) (value, na ho to -1), put(key, val) (daalo ya badlo) · **SHART:** dono O(1)
+
 Bhar jaaye to wo key hatao jise sabse lambe samay se chhua nahi (get bhi chhoona hai).
 
 ```

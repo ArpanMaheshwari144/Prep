@@ -28,7 +28,7 @@ Stack = jo sabse BAAD me aaya, wahi sabse PEHLE chahiye.
 
 ## 1. NEXT GREATER ELEMENT (BAAP)
 
-Har number ke liye uske right me jo pehla usse bada number hai, wo lautao. Na mile to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **LAUTANA:** naya array: har number ke RIGHT me pehla usse BADA, uski VALUE. Na mile to -1
 
 ```
 Input:  nums = [4, 5, 2, 10, 8]
@@ -96,7 +96,7 @@ Bas do faisle: **NEXT = loop seedha, PREV = loop ulta. GREATER = `<`, SMALLER = 
 
 ## 2. DAILY TEMPERATURES (LC-739)
 
-Har din ke liye: kitne din baad pehla usse garam din aata hai. Kabhi na aaye to 0.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** har din ka temperature · **LAUTANA:** naya array: har din ke RIGHT me pehla usse GARAM din kitne din baad, yaani DISTANCE. Na mile to 0
 
 ```
 Input:  temps = [73, 74, 75, 71, 69, 72, 76, 73]
@@ -120,7 +120,7 @@ Stack me INDEX isiliye kaam aaya: doori `i - topp` sirf index se nikalti hai.
 
 ## 3. NEXT GREATER ELEMENT II (LC-503)
 
-Gol array: aakhri number ke baad phir pehla aata hai. Har number ka agla bada, na mile to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** GOL array (aakhri number ke baad phir pehla) · **LAUTANA:** naya array: har number ka agla BADA, uski VALUE. Na mile to -1
 
 ```
 Input:  nums = [1, 2, 1]
@@ -151,8 +151,7 @@ i = 4  ->  4 % 3 = 1 :  phir 2 aaya.  1 < 2, ans[2] = 2          ghoom ke mil ga
 
 ## 4. ONLINE STOCK SPAN (LC-901)
 
-Daam ek-ek din aata hai (`next(price)`). Har baar span lautao:
-aaj ko mila ke peeche kitne lagaatar din ka daam aaj se kam ya barabar tha.
+> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** `next(price)`, daam ek-ek din aata · **LAUTANA:** har baar span = aaj ko mila ke peeche kitne LAGAATAR din ka daam aaj se kam ya BARABAR
 
 ```
 Input:  next: 80, 60, 70, 60, 75
@@ -199,7 +198,7 @@ aaya     nikla            span                stack
 
 ## 5. NEXT SMALLER ELEMENT
 
-Har number ke right me pehla usse chhota. Na mile to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **LAUTANA:** naya array: har number ke RIGHT me pehla usse CHHOTA, uski VALUE. Na mile to -1
 
 ```
 Input:  nums = [4, 5, 2, 10, 8]
@@ -223,7 +222,7 @@ while (!st.empty() && nums[st.top()] > nums[i])      top bada hai, aaya hua chho
 
 ## 6. PREVIOUS SMALLER ELEMENT
 
-Har number ke LEFT me pehla usse chhota. Na mile to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **LAUTANA:** naya array: har number ke LEFT me pehla usse CHHOTA, uski VALUE. Na mile to -1
 
 ```
 Input:  nums = [4, 5, 2, 10, 8]
@@ -247,7 +246,7 @@ Loop seedha chalaya to yahi code NEXT smaller ban jaata.
 
 ## 7. NEXT SMALLER + PREVIOUS GREATER
 
-Do function. (A) right me pehla chhota. (B) left me pehla bada. Dono value lautayein, na mile to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **LAUTANA:** do function, do naye array: (A) RIGHT me pehla CHHOTA (B) LEFT me pehla BADA. Dono me VALUE, na mile to -1
 
 ```
 Input:  nums = [4, 5, 2, 10, 8]
@@ -267,7 +266,7 @@ prevGreater :  PREV = loop ulta.     GREATER:  nums[st.top()] < nums[i]
 
 ## 8. LARGEST RECTANGLE IN HISTOGRAM (LC-84)
 
-Bars ki height di hai, har bar ki width 1. Lagaatar bars pe sabse bada rectangle, uska area.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** bars ki height, har bar ki width 1 · **SHART:** rectangle lagaatar bars pe · **LAUTANA:** sabse bade rectangle ka AREA
 
 ```
 6 |             #
@@ -331,7 +330,7 @@ Har bar pe khade kyun: sabse bada rectangle kisi na kisi bar ki height jitna hi 
 
 ## 9. SUM OF SUBARRAY MINIMUMS (LC-907)
 
-Har lagaatar subarray ka minimum nikaalo, saare minimum ka sum lautao (`% (1e9 + 7)`).
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **SHART:** HAR lagaatar subarray ka minimum · **LAUTANA:** un saare minimum ka kul sum, `% (1e9 + 7)`
 
 ```
 Input:  arr = [3, 1, 2, 4]
@@ -384,7 +383,7 @@ Histogram me dono `>` chalta tha, kyunki wahan max lena tha, jodna nahi.
 
 ## 10. MAXIMAL RECTANGLE (LC-85)
 
-0 aur 1 ki matrix. Sirf 1 se bhara sabse bada rectangle, uska area.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 0 / 1 ki matrix · **SHART:** rectangle me sirf 1 · **LAUTANA:** sabse bade rectangle ka AREA
 
 ```
 Input:  1 0 1 0 0
@@ -424,8 +423,7 @@ row 3 ke baad :  4 0 0 3 0      histogram 4      maxi 6
 
 ## 11. REMOVE K DIGITS (LC-402)
 
-Number string `num` aur `k`. Theek k digit hatao ki bacha number SABSE CHHOTA ho. Order wahi rahe.
-Aage ke zero hata do. Kuch na bache to "0".
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number string `num` + k · **SHART:** theek k digit hatao, order wahi rahe · **LAUTANA:** SABSE CHHOTA bacha number (string), aage ke zero hata ke. Kuch na bache to "0"
 
 ```
 Input:  num = "1432219", k = 3
@@ -474,7 +472,7 @@ bacha hua k    :  "12345", k = 2   loop me kuch nikla hi nahi.   Peeche ke do ha
 
 ## 12. VALID PARENTHESES (LC-20)
 
-String me sirf ( ) [ ] { }. Har khula bracket sahi type se aur sahi order me band hua?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string, sirf ( ) [ ] { } · **SHART:** har khula bracket sahi type se aur sahi order me band · **LAUTANA:** haan / na (true / false)
 
 ```
 Input:  s = "([)]"
@@ -509,7 +507,7 @@ return st.empty();                           true nahi: "(" me khula bacha reh j
 
 ## 13. MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
 
-String me sirf ( aur ). Kam se kam kitne bracket jodne padenge ki valid ho jaaye?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string, sirf ( aur ) · **SHART:** bracket jod ke valid banao · **LAUTANA:** sabse kam kitne bracket jodne padenge
 
 ```
 Input:  s = "()))(("
@@ -540,7 +538,7 @@ return open_needed + close_needed;           dono bache hue = utne jodne padenge
 
 ## 14. MIN STACK (LC-155)
 
-Stack banao jisme push, pop, top aur getMin chaaron O(1) me chalein.
+> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** stack: push, pop, top, getMin (abhi stack me sabse chhota) · **SHART:** chaaron O(1)
 
 ```
 Input:  push(5) push(3) push(7) getMin() pop() getMin() pop() getMin()
@@ -581,7 +579,7 @@ ek hi variable hota to 3 pe atka rehta: purana 5 wapas kahan se aata?
 
 ## 15. IMPLEMENT QUEUE USING STACKS (LC-232)
 
-Sirf stack se queue banao (pehle aaya, pehle gaya): push, pop, peek, empty.
+> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** queue (pehle aaya, pehle gaya): push, pop, peek, empty · **SHART:** andar sirf stack
 
 ```
 Input:  push(5) push(6) push(7) pop() push(8) pop()
@@ -624,7 +622,7 @@ pop              8            7            output khaali nahi, palta nahi, 6 nik
 
 ## 16. EVALUATE REVERSE POLISH NOTATION (LC-150)
 
-Tokens me number ya operator (+ - * /). Operator apne dono number ke BAAD aata hai. Jawab lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** token (string) ki list: number ya operator (+ - * /) · **SHART:** operator apne dono number ke BAAD aata · **LAUTANA:** hisaab ka jawab, ek number
 
 ```
 Input:  tokens = ["4", "13", "5", "/", "+"]
@@ -659,8 +657,9 @@ C++ ka int `/` zero ki taraf kaatta hai: 13 / 5 = 2, -7 / 2 = -3.
 
 ## 17. CAR FLEET (LC-853)
 
-Ek lane, manzil `target` pe. Overtake nahi hota: tez gaadi aage wali dheemi ko pakad le to uske peeche chalti hai = ek fleet.
-Kitne fleet manzil pe pahunchenge?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ek lane, manzil `target` + har gaadi ki position, speed · **SHART:** overtake mana · **LAUTANA:** kitne fleet manzil pe pahunchenge
+
+Fleet = tez gaadi aage wali dheemi ko pakad le to uske peeche chalti hai, dono ek fleet.
 
 ```
 Input:  target = 12, position = [10, 8, 0, 5, 3], speed = [2, 4, 1, 1, 3]
@@ -705,8 +704,7 @@ gaadi        waqt     aage wala fleet
 
 ## 18. ASTEROID COLLISION (LC-735)
 
-Line me asteroid. Size = value, disha = nishaan (+ right ja raha, - left aa raha).
-Takraayein to chhota phat-ta hai, barabar ho to dono. Jo bache wo line ke order me lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number: value = size, + right ja raha, - left aa raha · **SHART:** takraayein to chhota phat-ta, barabar ho to dono · **LAUTANA:** naya array: jo bache, line ke order me
 
 ```
 Input:  [3, 5, -6, 2, -1, 4]

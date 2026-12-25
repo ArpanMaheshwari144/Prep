@@ -23,7 +23,7 @@ Jo pehle dekha use map / set me rakh lo, taaki "ye pehle aaya tha?" ek hi baar m
 
 ## 1. TWO SUM (LC-1)
 
-Wo do index lautao jin pe rakhe numbers ka jod target ho. Ek hi index do baar nahi le sakte.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (sorted nahi) + target · **SHART:** do number ka jod = target, ek hi index do baar nahi · **LAUTANA:** dono ke index (na mile to -1, -1)
 
 ```
 Input:  nums = [2,7,11,15], target = 9
@@ -52,7 +52,7 @@ return {-1, -1};
 
 ## 2. COUNT PAIRS DIVISIBLE BY K
 
-Kitne jode (i < j) hain jinka jod k se poora kat jaaye.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** koi bhi 2 number (i < j), jod k se poora kate · **LAUTANA:** kitni jodi
 
 ```
 Input:  nums = [1,2,3,4,5], k = 3
@@ -94,7 +94,7 @@ upar wale example me 5 aaya:  rem 2, saathi rem 1.  rem 1 wale do hain (1 aur 4)
 
 ## 3. VALID ANAGRAM (LC-242)
 
-Kya t, s ka anagram hai: dono me wahi character utni hi baar, bas order alag?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do string s, t · **SHART:** t, s ka anagram: dono me wahi character utni hi baar, bas order alag · **LAUTANA:** haan / na
 
 ```
 Input:  s = "rat", t = "car"
@@ -124,7 +124,7 @@ return true;
 
 ## 4. GROUP ANAGRAMS (LC-49)
 
-Strings ka array. Jo aapas me anagram hain unhe ek group me daalo, saare group lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** strings ka array · **SHART:** jo aapas me anagram hain wo ek group me · **LAUTANA:** saare group ki LIST
 
 ```
 Input:  strs = ["eat","tea","tan","ate","nat","bat"]
@@ -156,8 +156,7 @@ return ans;
 
 ## 5. ISOMORPHIC STRINGS (LC-205)
 
-Barabar length ki s aur t. Kya s ke har character ko ek pakke character se badal ke t ban sakti hai?
-Ek character hamesha wahi banega, aur do alag character ek hi character nahi ban sakte.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** barabar length ki s, t · **SHART:** s ke character badal ke t bane, ek character hamesha wahi bane, do alag character ek hi na banein · **LAUTANA:** haan / na
 
 ```
 Input:  s = "paper", t = "title"
@@ -200,7 +199,7 @@ s = "foo", t = "bar"    i = 2:  mp1[o] = a hai, par ab r aaya     clash, false. 
 
 ## 6. WORD PATTERN (LC-290)
 
-pattern (character) aur s (space se alag word). Kya har character hamesha ek hi word se juda hai, aur har word ek hi character se?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** pattern (character) + s (space se alag word) · **SHART:** har character hamesha ek hi word se juda, har word ek hi character se · **LAUTANA:** haan / na
 
 ```
 Input:  pattern = "abba", s = "dog cat cat dog"
@@ -242,7 +241,7 @@ pattern = "abba",  s = "dog cat"       j = 2, pattern.size() = 4:  false, sahi
 
 ## 7. LONGEST CONSECUTIVE SEQUENCE (LC-128)
 
-Bina sort kiya array. Lagaatar numbers (1, 2, 3, 4) ki sabse lambi chain kitni lambi? Sort nahi karna, O(n).
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, sorted nahi · **SHART:** lagaatar number (1, 2, 3, 4), array me kahin bhi pade hon, sort nahi karna, O(n) · **LAUTANA:** sabse lambi chain ki length, khaali pe 0
 
 ```
 Input:  nums = [100,4,200,1,3,2]
@@ -287,7 +286,7 @@ set = {100, 4, 200, 1, 3, 2}
 
 ## 8. MAJORITY ELEMENT (LC-169)
 
-Ek number aadhe se zyada baar (n / 2 se zyada) aata hai, aur aisa number hamesha hai. Wo lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n number · **SHART:** jo aadhe se zyada baar aaye (n / 2 se zyada), aisa number hamesha hai · **LAUTANA:** wo number
 
 ```
 Input:  nums = [2,2,1,1,1,2,2]
@@ -332,7 +331,7 @@ count = 0 chhoda hota:   i = 2 pe count -1 ho jaata, == 0 kabhi nahi, candidate 
 
 ## 9. FIND ALL NUMBERS DISAPPEARED IN AN ARRAY (LC-448)
 
-n size ka array, har value 1 se n ke beech, kuch dohraye hue. 1 se n me jo number nahi hain wo lautao. Extra jagah O(1).
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n size ka array, har value 1 se n ke beech, kuch dohraye · **SHART:** extra jagah O(1) · **LAUTANA:** 1 se n me jo gayab hain, un saare ki LIST
 
 ```
 Input:  nums = [4,3,2,7,8,2,3,1]
@@ -371,8 +370,7 @@ baad  :  -4  -3  -2  -7   8   2  -3  -1
 
 ## 10. ENCODE AND DECODE STRINGS (LC-271)
 
-Strings ki list ko EK string banao (encode), aur us ek string se wahi list wapas (decode).
-String me kuch bhi ho sakta hai: `#`, `,`, number, space, khaali string bhi.
+> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** encode (strings ki list se EK string), decode (us ek string se wahi list) · **SHART:** string me kuch bhi: `#`, `,`, number, space, khaali string bhi
 
 ```
 Input:  ["Hello","World"]
@@ -419,8 +417,7 @@ i = 7    '5', '#'      len 5,   i = 9
 
 ## 11. SERVER ERROR STREAK
 
-Logs ki lines, har line `<server> <code> <msg>`. Kisi server ke lagaatar 3 "error" aayein to ek alert, aur us server ki ginti 0.
-Beech me us server ka "success" aaya to bhi ginti 0. Kul kitne alert?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** log lines `<server> <code> <msg>` · **SHART:** ek server ke lagaatar 3 "error" = 1 alert, phir uski ginti 0, uska "success" aaye to bhi 0 · **LAUTANA:** kul kitne alert
 
 ```
 Input:  ["s1 500 error","s2 200 success","s1 500 error","s3 500 error","s1 500 error"]
@@ -458,7 +455,7 @@ return count;
 
 ## 12. CSV MARKS TOTAL
 
-Lines, har line `naam,subject,marks`. Har student ke kul marks, naam ke alphabetical order me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** lines, har line `naam,subject,marks` · **SHART:** naam alphabetical order me · **LAUTANA:** har student ke kul marks
 
 ```
 Input:  ["ravi,maths,40","priya,maths,55","ravi,sci,35","priya,sci,30"]

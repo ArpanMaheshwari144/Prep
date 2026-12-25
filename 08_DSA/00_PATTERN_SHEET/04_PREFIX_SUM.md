@@ -22,8 +22,7 @@ Shuru se yahan tak ka jod chalta rakho. Kisi bhi tukde ka jod = abhi ka jod - pe
 
 ## 1. FIND PIVOT INDEX (LC-724)
 
-Wo pehla index lautao jahan left ke sab numbers ka jod = right ke sab numbers ka jod.
-Us index ka apna number kisi taraf nahi ginta. Na mile to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **SHART:** left ke sab ka jod = right ke sab ka jod, us index ka apna number kisi taraf nahi · **LAUTANA:** PEHLA aisa index, na mile to -1
 
 ```
 Input:  nums = [1,7,3,6,5,6]
@@ -52,7 +51,7 @@ return -1;
 
 ## 2. PRODUCT OF ARRAY EXCEPT SELF (LC-238)
 
-Har index i ke liye ans[i] = nums[i] ko chhod ke baaki sabka guna. Division nahi lagana, O(n).
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **SHART:** division nahi lagana, O(n) · **LAUTANA:** naya array, ans[i] = nums[i] ko chhod ke baaki sabka guna
 
 ```
 Input:  nums = [1,2,3,4]
@@ -91,7 +90,7 @@ Extra jagah O(1) maange to: left ko seedha ans me likho, right wale chakkar me `
 
 ## 3. FIND THE HIGHEST ALTITUDE (LC-1732)
 
-Cyclist 0 altitude se shuru. gain[i] = agle point tak kitna chadha ya utra. Raaste ki sabse unchi altitude.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** gain[i] = agle point tak kitna chadha ya utra (minus bhi) · **SHART:** shuru altitude 0 se · **LAUTANA:** raaste ki sabse UNCHI altitude
 
 ```
 Input:  gain = [-5,1,5,0,-7]
@@ -119,7 +118,7 @@ return maxi;
 
 ## 4. SUBARRAY SUM EQUALS K (LC-560)
 
-Kitne lagaatar tukde hain jinka jod theek k ho. Minus number bhi ho sakte hain.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, jod THEEK k · **LAUTANA:** KITNE tukde
 
 ```
 Input:  nums = [1,2,3], k = 3
@@ -172,7 +171,7 @@ Two Sum me "target - x" dhoondhte the.  Yahan ulta hai: bada (abhi ka sum) pehle
 
 ## 5. SUBARRAY SUMS DIVISIBLE BY K (LC-974)
 
-Kitne lagaatar tukde hain jinka jod k se poora kat jaaye. Minus number bhi hain.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, jod k se POORA KATE · **LAUTANA:** KITNE tukde
 
 ```
 Input:  nums = [1,2,3], k = 3
@@ -208,7 +207,7 @@ mp[0] = 1 yahan bhi:  rem 0 = shuru se yahan tak ka jod khud kat gaya.  [5], k =
 
 ## 6. COUNT SUBARRAYS WITH XOR K
 
-Kitne lagaatar tukde hain jinke saare numbers ka XOR theek k ho.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k · **SHART:** lagaatar tukda, saare number ka XOR THEEK k · **LAUTANA:** KITNE tukde
 
 ```
 Input:  nums = [4,2,2,6,4], k = 6
@@ -238,7 +237,7 @@ index 3 pe:   xorr = 4 ^ 2 ^ 2 ^ 6 = 2,    2 ^ 6 = 4,    4 pehle 2 baar bana (in
 
 ## 7. LONGEST SUBARRAY WITH SUM K
 
-Sabse lamba lagaatar tukda jiska jod theek k ho, uski length. Minus number bhi hain. Na mile to 0.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, jod THEEK k · **LAUTANA:** sabse LAMBE ki length, na mile to 0
 
 ```
 Input:  nums = [1,-1,5,-2,3], k = 3
@@ -310,7 +309,7 @@ Window yahan nahi chalti: J aaya to left badhaun ya right, koi batane wala nahi,
 
 ## 8. COUNT SUBARRAYS WITH MAX == K
 
-Kitne lagaatar tukde hain jinka sabse bada number theek K ho.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + K · **SHART:** lagaatar tukda, sabse bada number THEEK K · **LAUTANA:** KITNE tukde
 
 ```
 Input:  arr = [8,2,1,3,4,5,1,10], K = 3

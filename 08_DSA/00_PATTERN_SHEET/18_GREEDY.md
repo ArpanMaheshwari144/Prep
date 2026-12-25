@@ -21,8 +21,7 @@ Kab greedy NAHI: jab abhi ka best aage ja ke galat nikal sakta ho (Coin Change m
 
 ## 1. ASSIGN COOKIES (LC-455)
 
-`g[]` = har bachche ki bhookh, `s[]` = har cookie ka size. Bachcha khush jab cookie ka size uski bhookh se kam na ho.
-Ek bachche ko ek cookie. Zyada se zyada kitne bachche khush?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `g[]` har bachche ki bhookh + `s[]` har cookie ka size · **SHART:** cookie bhookh se kam na ho, ek bachche ko ek cookie · **LAUTANA:** sabse zyada kitne bachche khush
 
 ```
 Input:  g = [1,2,3], s = [1,1]
@@ -62,7 +61,7 @@ sort ke baad  g = [7, 8, 9, 10]:   5, 6 chhoti.  7 -> 7,  8 -> 8.          2
 
 ## 2. JUMP GAME (LC-55)
 
-`nums[i]` = index i se zyada se zyada kitne kadam aage kood sakte ho. Index 0 se aakhri index tak pahunch sakte ho?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `nums[i]` = index i se zyada se zyada kitne kadam aage · **SHART:** index 0 se shuru · **LAUTANA:** aakhri index tak pahunch sakte? haan / na
 
 ```
 Input:  nums = [3,2,1,0,4]
@@ -102,7 +101,7 @@ badhana pehle  :  i = 4 pe (jahan pahunche hi nahi) uske 4 kadam gin liye,
 
 ## 3. JUMP GAME II (LC-45)
 
-Wahi `nums`. Index 0 se aakhri index tak KAM SE KAM kitni chhalaang? (Pahunchna pakka hai.)
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `nums[i]` = index i se zyada se zyada kitne kadam aage · **SHART:** index 0 se aakhri index tak, pahunchna pakka hai · **LAUTANA:** sabse KAM kitni chhalaang
 
 ```
 Input:  nums = [2,3,1,4,1,1,1,2]
@@ -152,7 +151,7 @@ r < nums.size() likha to 7 < 8 sach, ek chakkar aur:  jumps 4
 
 ## 4. PARTITION LABELS (LC-763)
 
-String s (a-z). Jitne zyada tukde ho sakein utne kaato, shart: har akshar sirf EK tukde me aaye. Har tukde ki length lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string (a-z) · **SHART:** har akshar sirf EK tukde me aaye, tukde jitne zyada ho sakein · **LAUTANA:** har tukde ki LENGTH ki LIST
 
 ```
 Input:  s = "ababcc"
@@ -198,7 +197,7 @@ End pe pahunchte hi kaat do: andar ke saare akshar yahin khatam, aur jitni jaldi
 
 ## 5. NON-OVERLAPPING INTERVALS (LC-435)
 
-Intervals diye hain. Kam se kam kitne hatao ki bache hue koi do overlap na karein? Sirf chhoona (ek ka end = doosre ka start) overlap nahi.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** [start, end] interval · **SHART:** bache hue koi do overlap na karein, sirf chhoona (ek ka end = doosre ka start) overlap nahi · **LAUTANA:** sabse kam kitne HATANE padenge
 
 ```
 Input:  intervals = [[1,100],[2,3],[3,4]]
@@ -242,8 +241,7 @@ ye if na ho (hamesha purana hi rakho)  :  [1,100] baitha raha, [3,4] se bhi takr
 
 ## 6. GAS STATION (LC-134)
 
-N pump gol me. `gas[i]` = pump i pe milne wala petrol, `cost[i]` = pump i se agle tak ka kharcha.
-Kis pump se shuru karke poora chakkar lagega? Na lage to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** N pump GOL me, `gas[i]` = pump i pe milne wala petrol, `cost[i]` = agle pump tak ka kharcha · **SHART:** poora chakkar lage · **LAUTANA:** shuru wale pump ka index, na lage to -1
 
 ```
 Input:  gas = [1,2,3,4,5], cost = [3,4,5,1,2]
@@ -291,8 +289,7 @@ Dobara ghoom ke jaanchna nahi padta: poora jod 0 ya zyada hai to petrol kaafi ha
 
 ## 7. TASK SCHEDULER (LC-621)
 
-`tasks` me kaam (har akshar ek kaam, 1 unit time). Same kaam dobara karne se pehle beech me kam se kam n unit ka gap.
-Saare kaam khatam karne me kam se kam kul kitna time (khaali baithna bhi gino)?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** tasks (har akshar ek kaam, 1 unit time) + n · **SHART:** same kaam ke beech kam se kam n unit ka gap · **LAUTANA:** sabse kam KUL kitne slot (khaali bhi gino), order nahi
 
 ```
 Input:  tasks = [A,A,A,B,B,B], n = 2
@@ -334,8 +331,7 @@ A [B _] A [B _] A  B       B ne 2 slot bhare, teesra B aakhri A ke baad.   khaal
 
 ## 8. HAND OF STRAIGHTS (LC-846)
 
-`hand[]` me patton ke number, aur groupSize. Saare patte group me baanto: har group me theek groupSize patte,
-number LAGAATAAR (2, 3, 4). Koi patta na bache. Ho sakta hai?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** patton ke number + groupSize · **SHART:** har group me theek groupSize patte, number LAGAATAAR (2, 3, 4), koi patta na bache · **LAUTANA:** saare bant sakte? haan / na
 
 ```
 Input:  hand = [1,2,3,6,2,3,4,7,8], groupSize = 3

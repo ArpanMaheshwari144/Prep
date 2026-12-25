@@ -24,8 +24,7 @@ Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti 
 
 ## 1. FIND IF PATH EXISTS IN GRAPH (LC-1971)
 
-n node, bina disha wale edges, ek source aur ek destination.
-Kya source se destination tak koi raasta hai?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges + source, destination · **LAUTANA:** source se destination tak koi raasta hai? haan / na
 
 ```
 Input:  n = 3, edges = [[0,1],[1,2],[2,0]], source = 0, destination = 2
@@ -73,8 +72,7 @@ POP pe mark  :  0 nikla, 1 aur 2 daale.   1 nikla, 2 abhi mark nahi, phir daala.
 
 ## 2. NUMBER OF ISLANDS (LC-200)
 
-Grid me '1' = zameen, '0' = paani. Upar, neeche, left, right se jude '1' milke ek island.
-Kitne island hain?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** grid ('1' = zameen, '0' = paani) · **SHART:** upar, neeche, left, right se jude '1' milke ek island · **LAUTANA:** KITNE island
 
 ```
 Input:  1 1 0
@@ -111,7 +109,7 @@ return count;
 
 ## 3. MAX AREA OF ISLAND (LC-695)
 
-Grid me 1 = zameen, 0 = paani. Sabse bade island me kitne cell? Koi island na ho to 0.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** grid (1 = zameen, 0 = paani) · **SHART:** upar, neeche, left, right se jude 1 milke ek island · **LAUTANA:** SABSE BADE island me kitne cell (island na ho to 0)
 
 ```
 Input:  1 1 0
@@ -145,7 +143,7 @@ Grid yahan int ki hai (0 / 1), Islands me char thi ('0' / '1').
 
 ## 4. NUMBER OF CONNECTED COMPONENTS (LC-323)
 
-n node aur bina disha wale edges. Kitne alag group hain?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges · **LAUTANA:** KITNE alag group
 
 ```
 Input:  n = 5, edges = [[0,1],[1,2],[3,4]]
@@ -172,8 +170,7 @@ return count;
 
 ## 5. IS GRAPH BIPARTITE (LC-785)
 
-`graph[i]` = node i ke padosi. Kya saare node do group me aise bant sakte hain
-ki har edge ke dono sire ALAG group me hon?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `graph[i]` = node i ke padosi · **SHART:** saare node DO group me, har edge ke dono sire ALAG group me · **LAUTANA:** bant sakte? haan / na
 
 ```
 Input:  graph = [[1,3],[0,2],[1,3],[0,2]]        (chaukor 0-1-2-3-0)
@@ -218,7 +215,7 @@ triangle 0-1-2     :  0 ko rang 0.  1 aur 2 dono ko rang 1.  1 ka padosi 2 bhi 1
 
 ## 6. CLONE GRAPH (LC-133)
 
-Ek jude hue graph ka ek node diya. Poore graph ki nayi copy banao: naye node, naye neighbors.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** jude hue graph ka ek node · **SHART:** poore graph ki copy, har node NAYA, neighbors bhi naye wale · **LAUTANA:** diye hue node ka NAYA node
 
 ```
 Input:  adjList = [[2,4],[1,3],[2,4],[1,3]]        (chaukor 1-2-3-4-1)
@@ -265,7 +262,7 @@ jod if ke andar hota to 2' ki list khaali reh jaati
 
 ## 7. SURROUNDED REGIONS (LC-130)
 
-Board me 'X' aur 'O'. Jo O (ya O ka group) chaaron taraf se X se ghira hai, use X bana do.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** board, 'X' aur 'O' · **SHART:** jo O (ya O ka group) chaaron taraf se X se ghira, use X bana do · **LAUTANA:** kuch nahi, wahi board badal do
 
 ```
 Input:   X X X X          Output:  X X X X
@@ -320,9 +317,7 @@ Beech ke teen O ko kisi ne nahi chhua, teeno X.
 
 ## 8. PACIFIC ATLANTIC WATER FLOW (LC-417)
 
-Har cell ki height. PACIFIC upar aur left kinare pe, ATLANTIC neeche aur right kinare pe.
-Paani padosi me tabhi jaata jab padosi ki height <= meri height.
-Wo cell lautao jahan se paani DONO samundar tak pahunche.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** height ki grid (PACIFIC upar + left, ATLANTIC neeche + right) · **SHART:** paani barabar ya kam height wale padosi me jaata, DONO tak pahunche · **LAUTANA:** aise cell ki LIST
 
 ```
 Input:  1 2 2 3 5
@@ -380,8 +375,7 @@ To padosi mujhse bada ya barabar hona chahiye.
 
 ## 9. ROTTING ORANGES (LC-994)
 
-Grid me 0 = khaali, 1 = taaza santra, 2 = sada santra. Har minute har sada santra apne 4 taraf ke taazon ko sada deta.
-Sab sadne me kam se kam kitne minute? Koi kabhi na sade to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** grid (0 khaali, 1 taaza santra, 2 sada santra) · **SHART:** har minute har sada apne 4 taraf ke taaze sada deta · **LAUTANA:** sab sadne ke sabse kam minute (koi na sade to -1)
 
 ```
 Input:  2 1 1
@@ -434,8 +428,7 @@ round    nikle            naye sade          mins
 
 ## 10. WORD LADDER (LC-127)
 
-beginWord, endWord, wordList. Har kadam pe ek character badlo, beech ka har word list me ho.
-Sabse chhote raaste me kitne word (begin bhi gino)? Na pahunche to 0.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** beginWord, endWord, wordList · **SHART:** har kadam EK character badlo, beech ka har word list me · **LAUTANA:** sabse chhote raaste me kitne WORD, begin bhi gino (na pahunche to 0)
 
 ```
 Input:  beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]
@@ -484,7 +477,7 @@ pop {cog, 5} :  endWord, return 5
 
 ## 11. COURSE SCHEDULE (LC-207)
 
-numCourses course. `[a, b]` = a padhne se pehle b zaroori. Kya saare course poore ho sakte hain?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** numCourses + `[a, b]` ki list · **SHART:** a padhne se pehle b zaroori · **LAUTANA:** saare course poore ho sakte? sirf haan / na
 
 ```
 Input:  numCourses = 2, prerequisites = [[1,0],[0,1]]
@@ -538,8 +531,7 @@ ans = 0 1 2 3, 4 == 4, true
 
 ## 12. BUILD ORDER: ready me se SABSE CHHOTA pehle
 
-n module. `[a -> b]` = a banne ke baad hi b. Jo ready hain unme sabse chhote number wala pehle.
-Poora order lautao. Chakkar ho to khaali list.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n module + `[a -> b]` ki list · **SHART:** a banne ke baad hi b, ready me se sabse chhota number pehle · **LAUTANA:** poore ORDER ki LIST (chakkar ho to khaali)
 
 ```
 Input:  n = 4, edges = [0 -> 1]
@@ -582,7 +574,9 @@ queue :  0 nikla, 1 ready hua, par line me 2 aur 3 ke peeche laga.     0 2 3 1  
 
 ## 13. DIJKSTRA
 
-n node, bina disha wale edges {u, v, w}, ek source. Source se har node tak sabse kam kul weight.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges {u, v, w} + ek source · **LAUTANA:** source SE HAR node tak ka sabse kam weight, har node ka ALAG number (array)
+>
+> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim (15)
 
 ```
      4
@@ -664,8 +658,7 @@ Sasta raasta milte hi naya parcha daalte hain, par purana parcha heap me pada re
 
 ## 14. CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
 
-n shehar, flights {from, to, price}, ek hi taraf. src se dst sabse sasta kiraya, beech me zyada se zyada k stop.
-Raasta nahi to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n shehar + flights {from, to, price}, ek hi taraf + src, dst, k · **SHART:** beech me zyada se zyada k stop · **LAUTANA:** src se dst ka sabse kam kiraya (raasta nahi to -1)
 
 ```
 Input:  n = 4, flights = 0->1(100), 1->2(100), 2->0(100), 1->3(600), 2->3(200), src = 0, dst = 3, k = 1
@@ -719,8 +712,9 @@ Heap + "purana chhodo" lagate to {5, node 2} purana ban ke chhoot jaata, jawab -
 
 ## 15. MIN COST TO CONNECT ALL POINTS (LC-1584, Prim)
 
-Points diye: points[i] = [x, y]. Do point jodne ka kharcha = |x1 - x2| + |y1 - y2|.
-Saare point jodne ka sabse kam kul kharcha.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** points[i] = [x, y] · **SHART:** SAARE point jud jaayein, do point jodne ka kharcha = |x1 - x2| + |y1 - y2| · **LAUTANA:** SABKO jodne ka KUL sabse kam kharcha, EK number
+>
+> $\color{red}{\textbf{Padosi:}}$ ek jagah SE baaki tak ka sabse sasta raasta maange to Dijkstra (13)
 
 ```
 node :    0      1      2       3      4

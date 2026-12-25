@@ -60,7 +60,7 @@ Kaam ek hi: window kharab hui to left se nikaalo, jawab while ke BAAD likho (len
 
 ## 1. LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (LC-3)
 
-Sabse lambi substring jisme koi character repeat na ho. Uski length lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** lagaatar tukda, koi character repeat nahi · **LAUTANA:** sabse LAMBE ki length, khaali string pe 0
 
 ```
 Input:  s = "abcabcbb"
@@ -102,7 +102,7 @@ ek aaya, DO nikle.  if hota to a [b b] pe hi ruk jaata, aur aage [b b a] = 3 lik
 
 ## 2. LONGEST REPEATING CHARACTER REPLACEMENT (LC-424)
 
-Zyada se zyada k character badal sakte ho. Sabse lambi window jisme badalne ke baad sab character same hon.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string + k · **SHART:** lagaatar tukda, koi bhi k TAK character badal ke sab same · **LAUTANA:** sabse LAMBE ki length
 
 ```
 Input:  s = "AABABBA", k = 1
@@ -148,7 +148,7 @@ maxLen 5 tabhi banega jab koi character sach me 4 baar aaye, aur tab maxFreq khu
 
 ## 3. MAX CONSECUTIVE ONES III (LC-1004)
 
-Zyada se zyada k zero ko 1 bana sakte ho. Sabse lambi 1 ki line.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 0 / 1 ka array + k · **SHART:** lagaatar tukda, k TAK zero ko 1 bana ke sab 1 · **LAUTANA:** sabse LAMBE ki length
 
 ```
 Input:  nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2
@@ -179,7 +179,7 @@ ans = max(ans, j - i + 1);                   bina if.  Zero k se KAM hon to bhi 
 
 ## 4. FRUIT INTO BASKETS (LC-904)
 
-2 basket, har basket me ek hi type ka fruit. Lagaatar pedon ki sabse lambi line jisse fruit utha sako.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** har ped ka fruit type, 2 basket (ek basket me ek hi type) · **SHART:** lagaatar ped, 2 TAK alag type · **LAUTANA:** sabse LAMBE tukde ki length
 
 ```
 Input:  fruits = [0,1,2,2]
@@ -206,7 +206,7 @@ while (mp.size() > 2)                        mp.size() = window me kitne alag ty
 
 ## 5. LONGEST SUBSTRING WITH AT MOST K DISTINCT CHARACTERS (LC-340)
 
-Sabse lambi substring jisme zyada se zyada k alag character hon.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string + k · **SHART:** lagaatar tukda, k TAK alag character · **LAUTANA:** sabse LAMBE ki length
 
 ```
 Input:  s = "eceba", k = 2
@@ -227,6 +227,8 @@ while (mp.size() > k)                        2 ki jagah k
 
 ## 6. SUBARRAYS WITH K DIFFERENT INTEGERS (LC-992)
 
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k · **SHART:** lagaatar tukda, THEEK k alag number · **LAUTANA:** KITNE tukde
+
 ```diff
 - KITNE + EXACTLY K alag   ->   seedhi window toot jaati hai   ->   (K tak)  -  (K - 1 tak)
 
@@ -234,8 +236,6 @@ while (mp.size() > k)                        2 ki jagah k
   sabse LAMBA tukda jiska JOD theek 7   ->   window, andar if (sum == 7)       REDUCE X, neeche 9
   KITNE tukde jinka JOD theek 7         ->   prefix sum + map                  SUBARRAY SUM K, file 04
 ```
-
-Kitne lagaatar tukde hain jinme THEEK k alag number hon.
 
 ```
 Input:  nums = [1,2,1,2,3], k = 2
@@ -307,7 +307,7 @@ Har tukda ek hi j pe khatam hota hai, isliye koi do baar nahi ginta.
 
 ## 7. SUBARRAY PRODUCT LESS THAN K (LC-713)
 
-Positive numbers. Kitne tukde jinka guna k se KAM ho.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** positive number + k · **SHART:** lagaatar tukda, guna k se KAM (barabar nahi) · **LAUTANA:** KITNE tukde
 
 ```
 Input:  nums = [10,5,2,6], k = 100
@@ -346,7 +346,7 @@ j = 3   prod 60               window [5 2 6]         + 3      [6]  [2 6]  [5 2 6
 
 ## 8. GET EQUAL SUBSTRINGS WITHIN BUDGET (LC-1208)
 
-s ke index i ka character t wala banane ka kharcha `|s[i] - t[i]|`. Kul kharcha maxCost ke andar, sabse lambi window.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string s, t + maxCost · **SHART:** lagaatar tukda, s ko t banane ka kul kharcha maxCost TAK (ek index ka `|s[i] - t[i]|`) · **LAUTANA:** sabse LAMBE ki length
 
 ```
 Input:  s = "abcd", t = "bcdf", maxCost = 3
@@ -372,8 +372,7 @@ while (cost > maxCost)                       kharab = jod budget se zyada.
 
 ## 9. MINIMUM OPERATIONS TO REDUCE X TO ZERO (LC-1658)
 
-Positive numbers aur ek x. Ek baar me sabse left ya sabse right wala number hatao, wo x me se ghat jaata.
-x ko theek 0 karne ke liye kam se kam kitne number hataoge? Na ho to -1.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** positive number + x · **SHART:** ek baar me sabse left ya sabse right wala hatao, hataye hue ka jod THEEK x · **LAUTANA:** sabse KAM kitne number hataye, na ho to -1
 
 ```
 Input:  nums = [3,2,5,1,1,4], x = 9
@@ -422,7 +421,7 @@ Yahan ulta hai. Window THEEK hai tab tak nikaalo, aur length while ke ANDAR likh
 
 ## 10. MINIMUM SIZE SUBARRAY SUM (LC-209)
 
-Positive numbers. Jod >= target wala sabse chhota tukda, uski length. Na mile to 0.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** positive number + target · **SHART:** lagaatar tukda, jod KAM SE KAM target (>=) · **LAUTANA:** sabse CHHOTE ki length, na mile to 0
 
 ```
 Input:  target = 7, nums = [2,3,1,2,4,3]
@@ -466,7 +465,7 @@ if hota to [1 4] pe ek baar nikaal ke aage badh jaata, [4] akela kabhi nahi naap
 
 ## 11. MINIMUM WINDOW SUBSTRING (LC-76)
 
-s ki sabse chhoti window jisme t ke saare character utni hi baar hon jitni baar t me hain. Na mile to "".
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string s + t · **SHART:** s ka lagaatar tukda, t ka har character KAM SE KAM utni baar jitni t me · **LAUTANA:** sabse CHHOTA tukda (string khud), na mile to ""
 
 ```
 Input:  s = "ADOBECODEBANC", t = "ABC"
@@ -521,7 +520,7 @@ isliye count nahi badhta.  -- if ke andar hota to D nikalte hi 0 -> 1 ho jaata, 
 
 ## 12. NUMBER OF SUBSTRINGS CONTAINING ALL THREE CHARACTERS (LC-1358)
 
-s me sirf a, b, c. Kitne substring jinme teeno maujood hon.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string, sirf a, b, c · **SHART:** lagaatar tukda, teeno KAM SE KAM ek-ek baar · **LAUTANA:** KITNE tukde
 
 ```
 Input:  s = "aaacb"
@@ -579,7 +578,7 @@ Size pakka hai, isliye `while` nahi, `if`: ek aaya to ek hi gaya.
 
 ## 13. MAX SUM OF K
 
-Size k ki har window ka jod dekho, sabse bada lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, size THEEK k · **LAUTANA:** sabse BADA jod
 
 ```
 Input:  nums = [2,1,5,1,3,2], k = 3
@@ -611,7 +610,7 @@ return maxSum;
 
 ## 14. MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (LC-1423)
 
-Dono kinaron se kul k card uthao, jod sabse bada.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** card ke number + k · **SHART:** sirf dono KINARON se uthao, kul THEEK k card · **LAUTANA:** uthaye hue ka sabse BADA jod
 
 ```
 Input:  cardPoints = [1,2,3,4,5,6,1], k = 3
@@ -651,7 +650,7 @@ return Total - minSum;                       Total pakka hai.  Bacha sabse KAM =
 
 ## 15. FIND ALL ANAGRAMS IN A STRING (LC-438)
 
-s me p ke saare anagram kahan-kahan shuru hote hain, wo index lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string s (badi) + p (chhoti) · **SHART:** s ka lagaatar tukda jo p ka anagram ho · **LAUTANA:** jahan-jahan shuru hua, saare index ki LIST
 
 ```
 Input:  s = "cbaebabacd", p = "abc"
@@ -689,7 +688,7 @@ Min Window me EK map tha (kitna CHAHIYE), usi ko ghatate-badhate the. Yahan DO m
 
 ## 16. PERMUTATION IN STRING (LC-567)
 
-Kya s2 me s1 ka koi permutation lagaatar substring ban ke maujood hai?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string s1 (chhoti) + s2 (badi) · **SHART:** s2 ka lagaatar tukda jo s1 ka koi bhi permutation ho · **LAUTANA:** haan / na
 
 ```
 Input:  s1 = "ab", s2 = "eidbaooo"
@@ -724,7 +723,7 @@ ulta likha (window s1 pe, ginti s2 ki) to "ab", "eidbaooo" pe false aata.  Sahi 
 
 ## 17. CONTAINS DUPLICATE II (LC-219)
 
-Kya do barabar number hain jinke index ka farak <= k ho?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k · **SHART:** do barabar number, index ka farak k TAK (<= k) · **LAUTANA:** haan / na
 
 ```
 Input:  nums = [1,2,3,1], k = 3
@@ -758,7 +757,7 @@ return false;
 
 ## 18. SLIDING WINDOW MAXIMUM (LC-239)
 
-Size k ki har window ka sabse bada number lautao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, size THEEK k · **LAUTANA:** HAR window ka sabse BADA number, naya array
 
 ```
 Input:  nums = [1,3,-1,-3,5,3,6,7], k = 3

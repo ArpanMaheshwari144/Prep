@@ -24,7 +24,7 @@ Do ungli ek saath chalao: dono kinaron se andar, ya ek padhne wali (fast) aur ek
 
 ## 1. MOVE ZEROES (LC-283)
 
-Saare 0 array ke end me bhejo, baaki number usi order me rahein. Naya array nahi, isi me (in-place).
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, beech me 0 bhi · **SHART:** saare 0 end me, baaki usi order me, naya array nahi (in-place) · **LAUTANA:** kuch nahi, wahi array badlo
 
 ```
 Input:  nums = [0,1,0,3,12]
@@ -64,8 +64,7 @@ Slow sirf jagah hai. Kya uthana hai wo fast tay karta hai.
 
 ## 2. REMOVE DUPLICATES FROM SORTED ARRAY (LC-26)
 
-SORTED array me kuch number dohraye hain. Har number ek baar rakho, isi array me. Kitne bache (k) wo lautao,
-pehle k index pe wahi unique number hon.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** SORTED number, kuch dohraye · **SHART:** har number ek baar, isi array me, pehle k index pe wahi unique number · **LAUTANA:** kitne bache (k)
 
 ```
 Input:  nums = [1,1,2]
@@ -101,7 +100,7 @@ pehle likha, phir slow++ :   nums[0] = 2                 2  1  2      pehla 1 mi
 
 ## 3. REMOVE ELEMENT (LC-27)
 
-Array aur ek number val. val wale saare hatao, isi array me. Kitne bache (k) wo lautao. Pehle k me val na ho.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + val · **SHART:** val wale saare hatao, isi array me, pehle k me val na ho · **LAUTANA:** kitne bache (k)
 
 ```
 Input:  nums = [3,2,2,3], val = 3
@@ -135,7 +134,7 @@ return slow;                                 + 1 nahi: slow agli KHAALI jagah pe
 
 ## 4. VALID PALINDROME (sirf chhote character)
 
-String me sirf lowercase character. Aage se aur peeche se ek jaisi padhi jaati hai ya nahi?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string, sirf lowercase character · **SHART:** aage se aur peeche se ek jaisi · **LAUTANA:** haan / na
 
 ```
 Input:  s = "racecar"
@@ -164,7 +163,7 @@ return true;                                 beech ka akela character khud se sa
 
 ## 5. VALID PALINDROME (LC-125)
 
-String me kuch bhi: space, comma, bade character, digit. Sirf letter aur digit gino, bade-chhote ko ek maano.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string me kuch bhi: space, comma, bade character, digit · **SHART:** palindrome, sirf letter aur digit gino, bade-chhote ek maano · **LAUTANA:** haan / na
 
 ```
 Input:  s = "A man, a plan, a canal: Panama"
@@ -199,7 +198,7 @@ left 2 (m),      right 28 (m) :  same, dono andar
 
 ## 6. VALID PALINDROME II (LC-680)
 
-String palindrome hai, ya zyada se zyada EK character hata ke ban sakti hai?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** palindrome ho, ya zyada se zyada EK character hata ke ban jaaye · **LAUTANA:** haan / na
 
 ```
 Input:  s = "abca"
@@ -233,7 +232,7 @@ a b c d a    left 1, right 3 :  b, d alag.   (2, 3) = "cd" nahi,   (1, 2) = "bc"
 
 ## 7. REVERSE VOWELS OF A STRING (LC-345)
 
-Sirf vowels (a e i o u, bade bhi) ka order ulta karo. Baaki character apni jagah.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** sirf vowels (a e i o u, bade bhi) ka order ulta, baaki character apni jagah · **LAUTANA:** badli hui string
 
 ```
 Input:  s = "hello"
@@ -271,7 +270,7 @@ h e l l o      left 0 (h), right 4 (o) :  h vowel nahi, left aage
 
 ## 8. SORT ARRAY BY PARITY (LC-905)
 
-Saare even pehle, saare odd baad me. Even aapas me ya odd aapas me kisi bhi order me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **SHART:** saare even pehle, saare odd baad me, aapas me kisi bhi order me · **LAUTANA:** wahi array, badla hua
 
 ```
 Input:  nums = [3,1,2,4]
@@ -307,7 +306,7 @@ Left even aur right odd ho to dono pehle se sahi hain. Wahan swap kar diya to bi
 
 ## 9. TWO SUM II - INPUT ARRAY IS SORTED (LC-167)
 
-SORTED array aur target. Wo do number jinka jod target ho, unke index lautao. Index 1 se gine jaate hain.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** SORTED number + target · **SHART:** do number ka jod = target · **LAUTANA:** dono ke index, 1 se gine hue (na mile to -1, -1)
 
 ```
 Input:  numbers = [2,7,11,15], target = 9
@@ -339,7 +338,7 @@ return {-1, -1};
 
 ## 10. SUM OF SQUARE NUMBERS (LC-633)
 
-Ek number c. Kya aise do poore number a, b hain ki a * a + b * b = c?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ek number c · **SHART:** do poore number a, b jinka a * a + b * b = c (a aur b same bhi, 0 bhi) · **LAUTANA:** haan / na
 
 ```
 Input:  c = 5
@@ -369,7 +368,7 @@ return false;
 
 ## 11. 3SUM (LC-15)
 
-Aise saare teen number ke group jinka jod 0 ho. Ek hi group do baar nahi, chahe array me number dohraye hon.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi, dohraye bhi), sorted nahi · **SHART:** teen number ka jod 0, ek hi group do baar nahi · **LAUTANA:** saare group ki LIST
 
 ```
 Input:  nums = [-1,0,1,2,-1,-4]
@@ -424,7 +423,7 @@ Dohra TEEN jagah chhodna hai: i pe, low pe, high pe. Teeno se wahi group dobara 
 
 ## 12. CONTAINER WITH MOST WATER (LC-11)
 
-height[] me khadi lines. Koi bhi do line chuno: paani = chhoti line ki height x dono ke beech ka distance. Sabse zyada kitna?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** khadi lines ki height · **SHART:** koi bhi DO line chuno, paani = chhoti line ki height x beech ka distance · **LAUTANA:** sabse zyada paani
 
 ```
 Input:  height = [1,8,6,2,5,4,8,3,7]
@@ -463,7 +462,7 @@ low 1 (8), high 7 (3) :  6 x 3 = 18     max 49 hi raha
 
 ## 13. TRAPPING RAIN WATER (LC-42)
 
-height[] me buildings, har ek 1 chaudi. Baarish ke baad gaddhon me KUL kitna paani rukega?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** buildings ki height, har ek 1 chaudi · **SHART:** baarish ka paani gaddhon me rukta hai · **LAUTANA:** saare gaddhon ka KUL paani
 
 ```
 Input:  height = [4,2,0,3,2,5]
@@ -522,7 +521,7 @@ galat (leftMax <= rightMax pe) :  left 0: leftMax = 4.   right 3: rightMax = 1. 
 
 ## 14. SQUARES OF A SORTED ARRAY (LC-977)
 
-SORTED array, minus number bhi. Har number ka square, aur jawab bhi sorted. Dobara sort() nahi, O(n) me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** SORTED number (minus bhi) · **SHART:** dobara sort() nahi, O(n) · **LAUTANA:** naya array, har number ka square, wo bhi sorted
 
 ```
 Input:  nums = [-4,-1,0,3,10]
@@ -558,7 +557,7 @@ return ans;
 
 ## 15. MERGE SORTED ARRAY (LC-88)
 
-Do sorted array. nums1 me pehle m asli number, peeche n khaali jagah. nums2 me n number. nums2 ko nums1 me hi milao.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do SORTED array, nums1 me m asli number + peeche n khaali jagah, nums2 me n number · **SHART:** nums1 me hi milao, sorted rahe · **LAUTANA:** kuch nahi, nums1 badlo
 
 ```
 Input:  nums1 = [1,2,3,0,0,0], m = 3, nums2 = [2,5,6], n = 3
@@ -604,7 +603,7 @@ while (j >= 0) :  2 gaya index 1 pe, 1 gaya index 0 pe.            nums1 = 1 2 4
 
 ## 16. SORT COLORS (LC-75)
 
-Array me sirf 0, 1, 2. Isi array me sort karo, sort() nahi, ek hi pass me.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sirf 0, 1, 2 · **SHART:** isi array me sort, sort() nahi, ek hi pass · **LAUTANA:** kuch nahi, wahi array badlo
 
 ```
 Input:  nums = [2,0,2,1,1,0]
@@ -652,7 +651,7 @@ Low se aaya number dekha hua hota hai (mid wahan se guzar chuka). High se aaya n
 
 ## 17. IS SUBSEQUENCE (LC-392)
 
-Do string s aur t. Kya t me se kuch character hata ke (baaki ka order badle bina) s ban sakti hai?
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do string s, t · **SHART:** t me se kuch character hata ke s bane, baaki ka order na badle · **LAUTANA:** haan / na
 
 ```
 Input:  s = "abc", t = "ahbgdc"
@@ -684,7 +683,7 @@ return false;                                "acb" aur "abc": c ke baad b dhoond
 
 ## 18. PALINDROMIC SUBSTRINGS (LC-647)
 
-String me kitni substring palindrome hain? Akela character bhi gino. Alag jagah wali same substring alag.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** substring palindrome ho, akela character bhi gino, alag jagah wali same substring alag · **LAUTANA:** kitni substring
 
 ```
 Input:  s = "aaa"
