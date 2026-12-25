@@ -182,19 +182,16 @@ ans = max(ans, j - i + 1),  j++
 
 ## 5. LONGEST SUBSTRING WITH AT MOST K DISTINCT CHARACTERS (LC-340)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string + k · **SHART:** lagaatar tukda, k TAK alag character · **LAUTANA:** sabse LAMBE ki length
+Sabse lambi substring ki length jisme zyada se zyada k alag character hon.
 
 ```
-Input:  s = "eceba", k = 2
-Output: 3        ("ece")
+"eceba",  k = 2   ->   3      "ece"
 ```
 
-**Pehchaan:** Fruit hi hai, 2 basket ki jagah k.
-
-**Upar FRUIT copy kar, bas:**
+**Upar FRUIT hi hai, poori template wahi.** Wahan zyada se zyada 2 alag the, yahan k:
 
 ```
-while (mp.size() > k)                        2 ki jagah k
+while (mp.size() > k)
 ```
 
 [CODE](../02_SLIDING_WINDOW/10_longest_k_distinct.cpp)
