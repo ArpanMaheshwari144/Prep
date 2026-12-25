@@ -24,8 +24,8 @@ Smart ladka pehli dukaan se seedha doosri, phir teesri, phir mere paas = `thenCo
 pichhli ka saamaan chahiye). Aur teeno dukaan ek doosre pe tiki nahi, to teen ladke bhejo, teeno ek saath laut aayein =
 `allOf` / `thenCombine` (907 ms -> 310 ms). Shart: teen ladke FREE hon = apna pool (MT 10), warna `commonPool` ke gine-chune ladke.
 
-Kaam ke chaar shabd: `thenApply` result ko badalta hai. `thenCompose` tab lagta hai jab agle call ko pichhle ka result chahiye
-(Stream ke `flatMap` jaisa, CF ke andar CF nahi banta). `thenCombine` / `allOf` alag-alag call saath chalake jodte hain. Aur
+Kaam ke chaar shabd: `thenApply` result ko badalta hai, bas packing. `thenCompose` tab lagta hai jab agle call ko pichhle ka
+result chahiye, jaise Swiggy me pehle order aayega tabhi driver chalega (Stream ke `flatMap` jaisa, CF ke andar CF nahi banta). `thenCombine` / `allOf` alag-alag call saath chalake jodte hain. Aur
 `exceptionally` error aane pe fallback value deta hai. `get()` checked exception deta hai aur `join()` unchecked, isliye lambda
 ke andar `join()` aasaan hai.
 
@@ -43,6 +43,15 @@ hai. Usme DB ya API ke intezaar wale kaam daale, to baaki sab async kaam bhi ata
 lagaya, to ek atka hua recs call poora page latka deta hai. Upar ki doosri line dekh: timeout aur fallback ke saath page 500 ms
 me khul gaya, bas recs khaali the. Ye wahi soch hai jo payment design me thi (timeout + fallback), aur PR drill ka "bahar ki
 call pe timeout".
+
+Teesri galti: `orTimeout` ne caller ko azaad kiya, pool wale thread ko nahi. Chala ke dekha, page 505 ms pe khul gaya par:
+
+```
+recs atka      user+khaali     505 ms
+pool me abhi bhi busy thread: 1            <- wo 5 sec poore khada rahega
+```
+
+Aise 50 atke to poora pool khatam. Isliye HTTP client pe bhi apna timeout (connect + read) lagao, tab thread sach me chhootta hai.
 
 BMS 6b (12-Nov) bhi yahi hai: PSP ke liye ~1 min ki ghadi = `orTimeout`, ghadi khatam to "booking fail, seat abhi tumhari,
 dobara pay?" popup = `exceptionally` wala fallback. Page atka nahi, user ko saaf jawab mila.
