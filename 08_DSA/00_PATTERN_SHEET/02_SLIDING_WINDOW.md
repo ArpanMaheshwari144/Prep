@@ -160,25 +160,20 @@ ans = max(ans, j - i + 1),  j++
 
 ## 4. FRUIT INTO BASKETS (LC-904)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** har ped ka fruit type, 2 basket (ek basket me ek hi type) · **SHART:** lagaatar ped, 2 TAK alag type · **LAUTANA:** sabse LAMBE tukde ki length
+Line me ped hain, har ped pe ek type ka fruit. 2 basket hain, ek basket me ek hi type. Lagaatar pedon se zyada se zyada kitne fruit?
 
 ```
-Input:  fruits = [0,1,2,2]
-Output: 3        ([1,2,2])
+[0,1,2,2]   ->   3      [1,2,2]
 ```
 
-**Pehchaan:** kahani hata do: "sabse lamba tukda jisme zyada se zyada 2 alag type".
+**Pehchaan:** jawab `[1,2,2]` ko hi dekho. 1 ek taraf, 2 ek taraf, bhale 2 crore baar aaye, type do hi hain. Yahi map hai, aur 2 uska size.
 
-**Upar NO-REPEAT copy kar, bas kharab tab jab 2 se zyada type:**
+**Upar NO-REPEAT hi, bas shart `mp.size() > 2`:**
 
 ```
-mp[fruits[j]]++;
-
-while (mp.size() > 2)                        mp.size() = window me kitne alag type
-    mp[fruits[i]]--;
-    if (mp[fruits[i]] == 0)                  ginti 0 = ye type window me raha hi nahi, key hatao.
-        mp.erase(fruits[i]);                 Na hatao to size 3 hi rehta, while rukta nahi, i bahar
-    i++;
+mp[fruits[j]]++
+while (mp.size() > 2)   mp[fruits[i]]--,   0 ho gaya to erase,   i++       erase nahi kiya to size ghatega nahi
+ans = max(ans, j - i + 1),  j++
 ```
 
 [CODE](../02_SLIDING_WINDOW/06_fruit_into_baskets.cpp)
