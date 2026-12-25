@@ -37,7 +37,7 @@ Output: 4
 
 **Pehchaan:** sorted + ek number dhoondhna. Beech wala dekho: chhota hai to left aadha bekaar, bada hai to right aadha.
 
-**TEMPLATE**
+**TEMPLATE** (yahi aage Search Insert, First and Last, 2D Matrix me copy hoga)
 
 ```
 int low = 0, high = nums.size() - 1;
@@ -56,14 +56,6 @@ while (low <= high)                          <= : low == high wala aakhri index 
 return -1;                                   range khaali ho gayi: target hai hi nahi
 ```
 
-**Yahi template yahan bhi** (naam pe click)
-
-| Sawaal | Bas ye badla |
-|---|---|
-| [Search Insert](#2-search-insert-position-lc-35) | ant me `return low;` |
-| [First and Last](#3-find-first-and-last-position-lc-34) | **BS DO baar chalao.** Mila to `return` nahi:<br>BS 1, pehla: `ans[0] = mid; high = mid - 1;`<br>beech me RESET: `low = 0, high = nums.size() - 1;`<br>BS 2, aakhri: `ans[1] = mid; low = mid + 1;` |
-| [2D Matrix](#7-search-a-2d-matrix-lc-74) | `nums[mid]` ki jagah `matrix[mid / col][mid % col]`, `high = row * col - 1` |
-
 [CODE](../07_BINARY_SEARCH/01_binary_search.cpp)
 
 ---
@@ -79,7 +71,7 @@ Output: 1
 
 **Pehchaan:** Binary Search hi hai, bas "na mila" pe -1 nahi, baithne ki jagah chahiye.
 
-**Upar [BINARY SEARCH](#1-binary-search-lc-704) copy kar, bas:**
+**Upar BINARY SEARCH copy kar, bas:**
 
 ```
 return low;                                  return -1 ki jagah
@@ -113,7 +105,7 @@ Output: {3, 4}
 
 **Pehchaan:** sorted + dohraye number + pehla / aakhri. Mila aur ruk gaye to pata nahi kaunsa 8 mila.
 
-**Upar [BINARY SEARCH](#1-binary-search-lc-704) DO baar copy kar, bas mila to ruko mat:**
+**Upar BINARY SEARCH DO baar copy kar, bas mila to ruko mat:**
 
 ```
 vector<int> ans(2, -1);                      na mila to -1 pehle se rakha hai. push_back nahi, jagah badlo
@@ -130,13 +122,6 @@ DOOSRA loop, mila to:
 
 return ans;
 ```
-
-**Doosra BS (AAKHRI wala) yahan bhi** (naam pe click). Dono "had tak ka SABSE BADA" maangte hain, isliye `==` ki jagah `<=`.
-
-| Sawaal | Kya chahiye | mid had ke andar (`<=`) | mid had se bada |
-|---|---|---|---|
-| [Time Map](#5-time-based-key-value-store-lc-981) | waqt 1 2 3 5 7, had 6: **5** wali value | `ans = uski value; low = mid + 1;` | `high = mid - 1;` |
-| [Soldiers](#19-strength-of-soldiers-telstra-imocha-oa) | sorted 2 7 9 18, had 3 x 7 = 21: **18** | `j = mid; low = mid + 1;` | `high = mid - 1;` |
 
 **Mila to bhi aage kyun**
 
@@ -212,7 +197,7 @@ Output: "bar", "bar2", ""
 
 **Pehchaan:** ek key ke waqt sorted list me hain, aur "<= timestamp me AAKHRI" chahiye = First and Last ka doosra loop.
 
-**Upar [FIRST AND LAST](#3-find-first-and-last-position-lc-34) ka AAKHRI wala loop copy kar, bas:**
+**Upar FIRST AND LAST ka AAKHRI wala loop copy kar, bas:**
 
 ```
 unordered_map<string, vector<pair<int, string>>> mp;       key -> us key ki {timestamp, value} list
@@ -317,7 +302,7 @@ Output: true
 
 **Pehchaan:** row ke peeche row jodo to poori matrix EK lambi sorted line hai. Us line pe seedha Binary Search.
 
-**Upar [BINARY SEARCH](#1-binary-search-lc-704) copy kar, bas:**
+**Upar BINARY SEARCH copy kar, bas:**
 
 ```
 int row = matrix.size(), col = matrix[0].size();
@@ -403,7 +388,7 @@ Output: 1
 
 **Pehchaan:** ghuma hua + target hai hi nahi, sabse chhota chahiye. Jahan array girta hai wahi sabse chhota.
 
-**TEMPLATE**
+**TEMPLATE** (yahi aage Find Min II aur Find Peak me copy hoga)
 
 ```diff
   int low = 0, high = nums.size() - 1;
@@ -418,13 +403,6 @@ Output: 1
 
   return nums[low];                            index nahi, number. Loop low == high pe rukta hai
 ```
-
-**Yahi template yahan bhi** (naam pe click)
-
-| Sawaal | Bas ye badla |
-|---|---|
-| [Find Min II](#10-find-minimum-in-rotated-sorted-array-ii-lc-154), dohre number | `else` ki jagah `else if (nums[mid] < nums[high]) high = mid;` aur barabar pe `else high--;` |
-| [Find Peak](#11-find-peak-element-lc-162) | `if (nums[mid] < nums[mid + 1]) low = mid + 1;` warna `high = mid`. Ant me `return low;` |
 
 **Ye laal kyun:** Search in Rotated me mid ko `nums[low]` se milaya tha. Yahan wahi kiya to bina ghume array me dhokha hota hai.
 
@@ -470,7 +448,7 @@ Output: 1
 
 **Pehchaan:** Find Min hi hai. Naya sirf ek case: mid aur high BARABAR nikle to pata nahi sabse chhota kidhar hai.
 
-**Upar [FIND MIN](#9-find-minimum-in-rotated-sorted-array-lc-153) copy kar, bas:**
+**Upar FIND MIN copy kar, bas:**
 
 ```
 else if (nums[mid] < nums[high])             pehle yahan sirf else tha
@@ -509,7 +487,7 @@ Output: 2
 **Pehchaan:** sorted nahi hai, phir bhi O(log n) maanga = BS. Sort mat karo, index badal jaate hain.
 mid ko apne RIGHT padosi se milao: chadhaai hai ya dhalaan.
 
-**Upar [FIND MIN](#9-find-minimum-in-rotated-sorted-array-lc-153) copy kar, bas:**
+**Upar FIND MIN copy kar, bas:**
 
 ```
 if (nums[mid] < nums[mid + 1])               nums[high] ki jagah apna right padosi. Aur nishaan ULTA:
@@ -669,7 +647,7 @@ Array pe nahi, SPEED pe BS: mid pe ek baar check karo, aadhi line phenko.
 
 **MATHS:** ek dher ke ghante = kele / speed, UPAR ki taraf round (ceil). 7 kele, speed 3 = 3 ghante: aakhri 1 kele ka bhi poora ghanta.
 
-**TEMPLATE**
+**TEMPLATE** (yahi aage Ship, Split Array, Bouquets, Cows me copy hoga)
 
 ```diff
   int low = 1;                                 0 nahi: speed 0 pe kele kabhi khatam nahi, aur 0 se bhaag
@@ -693,17 +671,6 @@ Array pe nahi, SPEED pe BS: mid pe ek baar check karo, aadhi line phenko.
 -         hours += ceil((double)piles[i] / mid);
       return hours <= h;
 ```
-
-**Yahi template yahan bhi** (naam pe click. Loop wahi, sirf ye badla)
-
-| Sawaal | mid kya hai | low | high | HAAN kab | HAAN pe |
-|---|---|---|---|---|---|
-| Koko | speed | 1 | sabse bada dher | ghante <= h | `high = mid - 1` |
-| [Ship](#15-capacity-to-ship-packages-within-d-days-lc-1011) | capacity | sabse bhaari packet | saare packet ka jod | din <= D | `high = mid - 1` |
-| [Split Array](#16-split-array-largest-sum-lc-410) | ek hisse ki had | sabse bada number | saare number ka jod | hisse <= k | `high = mid - 1` |
-| [Bouquets](#17-minimum-number-of-days-to-make-m-bouquets-lc-1482) | din | 0 | sabse der wala din | guldaste >= m | `high = mid - 1` |
-| [Cows](#18-aggressive-cows-gfg--spoj-aggrcow) | do gaay ki distance | 1 | sabse badi jagah | k gaay baith gayi | `low = mid + 1` |
-| [Soldiers](#19-strength-of-soldiers-telstra-imocha-oa) | sorted copy ka index | 0 | n - 1 | `dummy[mid] <= limit` | `low = mid + 1` |
 
 **Ye laal kyun:** `(double)` na ho to int / int pehle hi neeche kat jaata hai, uske baad ceil ke paas kaatne ko kuch bachta nahi.
 
@@ -732,6 +699,17 @@ low 4 > high 3, ruko.   jawab 4
 - **"kam se kam" = pehla HAAN:** HAAN pe LEFT jao, `high = mid - 1`.
 - **"zyada se zyada" = aakhri HAAN:** HAAN pe RIGHT jao, `low = mid + 1` (Cows, Soldiers).
 
+**Saare bhai ek nazar me** (shell wahi, sirf ye badalta hai)
+
+| | mid kya hai | low | high | check (HAAN kab) | HAAN pe |
+|---|---|---|---|---|---|
+| Koko | speed | 1 | sabse bada dher | ghante <= h | `high = mid - 1` |
+| Ship | capacity | sabse bhaari packet | saare packet ka jod | din <= D | `high = mid - 1` |
+| Split Array | ek hisse ki had | sabse bada number | saare number ka jod | hisse <= k | `high = mid - 1` |
+| Bouquets | din | 0 | sabse der wala din | guldaste >= m | `high = mid - 1` |
+| Cows | do gaay ki distance | 1 | sabse badi jagah | k gaay baith gayi | `low = mid + 1` |
+| Soldiers | sorted copy ka index | 0 | n - 1 | `dummy[mid] <= limit` | `low = mid + 1` |
+
 [CODE](../07_BINARY_SEARCH/06_koko_bananas.cpp)
 
 ---
@@ -748,7 +726,7 @@ Output: 6        ([3,2] [2,4] [1,4])
 
 **Pehchaan:** cheezein KRAM me, D hisson me baantni, aur sabse bhaari hissa jitna ho sake halka. "Kam se kam capacity" = Koko wali line.
 
-**Upar [KOKO](#14-koko-eating-bananas-lc-875) copy kar, bas low, high aur solve:**
+**Upar KOKO copy kar, bas low, high aur solve:**
 
 ```
 int low = *max_element(begin(weights), end(weights));       Koko me 1 tha. Yahan 1 se galat jawab aata hai
@@ -790,7 +768,7 @@ Output: 18        ([7,2,5] | [10,8]  ->  14, 18)
 **Pehchaan:** Ship hi hai, shabd badle: din = hisse, capacity = ek hisse ki had. Kitaabein / episode baantne wali kahani bhi yahi.
 "Lagaatar hisse" sun ke Kadane, sliding window ya subset DP nahi: hisse k tay hain aur sabse bada hissa chhota karna hai.
 
-**Upar [SHIP](#15-capacity-to-ship-packages-within-d-days-lc-1011) copy kar (low, high wahi), bas solve aise likha hai:**
+**Upar SHIP copy kar (low, high wahi), bas solve aise likha hai:**
 
 ```
 bool solve(nums, k, mid):                    is had pe k hisson me ho gaya?
@@ -829,7 +807,7 @@ Output: 12
 
 **Pehchaan:** "kam se kam din". d din me ban gaye to d + 1 me bhi banenge = Koko wali line, DIN pe BS.
 
-**Upar [KOKO](#14-koko-eating-bananas-lc-875) copy kar, bas:**
+**Upar KOKO copy kar, bas:**
 
 ```
 int low = 0;                                 Koko me 1 tha (0 se bhaag). Yahan bhaag nahi, 0 chalega
@@ -886,7 +864,7 @@ distance :   1     2     3   |   4     5   ...
             HAAN  HAAN  HAAN |  nahi  nahi          Koko se ULTI line: AAKHRI HAAN chahiye
 ```
 
-**Upar [KOKO](#14-koko-eating-bananas-lc-875) copy kar, bas:**
+**Upar KOKO copy kar, bas:**
 
 ```diff
   sort(begin(stalls), end(stalls));            sabse pehle. Gaay line pe kram se baithti hain
