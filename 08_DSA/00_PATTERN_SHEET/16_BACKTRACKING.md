@@ -18,6 +18,7 @@ Example ka OUTPUT dekho, wahi batata hai loop kahan se chalega aur agli call me 
 | grid me paas-paas chal ke word banao | mark, 4 taraf, un-mark | Word Search |
 
 Kab backtracking NAHI: LIST maangi = backtracking. Sirf GINTI / max / min maangi = DP (17).
+HAAN / NA dono me aata: Word Break me index 6 pe kaise bhi pahuncho, aage ka jawab wahi = DP. Word Search me kaunse cell use ho chuke uspe jawab badalta = backtracking.
 
 ---
 
@@ -268,7 +269,7 @@ i++ se 3 daala         [1,3]
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** poori kaato, har tukda palindrome · **LAUTANA:** saare tareeke ki LIST
 >
-> $\color{red}{\textbf{Padosi:}}$ LIST ki jagah "kat sakti hai? haan / na" ho to Word Break (17, DP)
+> $\color{red}{\textbf{Padosi:}}$ "har tukda di hui LIST me ho, kat sakti hai? haan / na" = Word Break (17, DP)
 
 String s ko tukdon me kaato, har tukda palindrome ho. Aise saare tareeke lautao.
 
@@ -388,7 +389,7 @@ Loop kisi aur cheez pe ho (digit ke akshar) to `index + 1`.
 
 ## 9. GENERATE PARENTHESES (LC-22)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n jode bracket · **SHART:** band kabhi khule se zyada nahi · **LAUTANA:** saari sahi string ki LIST
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n jode bracket · **SHART:** har bracket sahi khule aur band ho (balanced) · **LAUTANA:** saari sahi string ki LIST
 
 n jode bracket. In se banne wali saari sahi (balanced) bracket string.
 
