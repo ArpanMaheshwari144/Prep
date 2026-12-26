@@ -509,58 +509,47 @@ low se k number uthao                         arr[low] se arr[low + k - 1]
 
 ## 13. SINGLE ELEMENT IN A SORTED ARRAY (LC-540)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number, har ek theek do baar, sirf ek akela · **SHART:** O(log n) · **LAUTANA:** wo akela number
+Sorted array hai, har number theek DO baar, sirf ek AKELA. Wo akela number do.
 
 ```
-Input:  nums = [1,1,2,3,3,4,4,8,8]
-Output: 2
+[1, 1, 2, 3, 3, 4, 4, 8, 8]   ->   2
 ```
 
-**Pehchaan:** XOR se jawab aata hai par O(n). O(log n) maanga = BS. Tulna ke liye index ka even / odd dekho:
+XOR se nikal jaata hai, par wo O(n) hai. O(log n) chahiye to BS, aur mid pe index ka even / odd dekho:
 
 ```
-index :  0  1 | 2 | 3  4 | 5  6 | 7  8
-nums  :  1  1 | 2 | 3  3 | 4  4 | 8  8
-akele se PEHLE jodi (even, odd) index pe.   Akele ke BAAD jodi (odd, even) pe, ek khisak gayi
+index :   0  1    2    3  4    5  6    7  8
+nums  :   1  1    2    3  3    4  4    8  8
+          E  O         O  E    O  E    O  E            E = even, O = odd
+
+akele se PEHLE :  jodi (even, odd) pe
+akele ke BAAD  :  jodi (odd, even) pe, akele ne sabko ek khiska diya
+```
+
+```
+mid 4 (even) :  3, peeche bhi 3.    jodi (odd, even), khisak gayi                akela PEECHE,  high = 3
+mid 1 (odd)  :  1, peeche bhi 1.    jodi (even, odd), theek hai                  akela AAGE,    low = 2
+mid 2 (even) :  2, peeche 1 alag.   khisakne ka saboot nahi                      AAGE,          low = 3
+mid 3 (odd)  :  3, peeche 2 alag.   odd ka jodidaar peeche hona tha, nahi hai    akela PEECHE,  high = 2
+
+low 3, high 2, khatam.   nums[high] = 2
 ```
 
 **TEMPLATE**
 
 ```
-if (nums.size() == 1) return nums[0];
+if (ek hi number)   return nums[0]
 
-int low = 0, high = nums.size() - 1;
+BINARY SEARCH
+    if (mid == 0)   return nums[mid]                 [1, 2, 2] : mid 0 pe aa gaya, peeche dekhne ko kuch nahi
 
-while (low <= high)
-    int mid = low + (high - low) / 2;
+    if (mid even)
+        nums[mid] == nums[mid - 1]   ?   high = mid - 1   :   low = mid + 1
+    else
+        nums[mid] != nums[mid - 1]   ?   high = mid - 1   :   low = mid + 1
 
-    if (mid == 0) return nums[mid];          warna neeche mid - 1 = -1
-
-    if (mid % 2 == 0)                        mid EVEN
-        if (nums[mid] == nums[mid - 1])      even ka jodidaar peeche mila = jodi khisak chuki,
-            high = mid - 1;                  akela PEECHE
-        else
-            low = mid + 1;
-    else                                     mid ODD
-        if (nums[mid] != nums[mid - 1])      odd ka jodidaar peeche hona tha, nahi mila = khisak chuki,
-            high = mid - 1;                  akela PEECHE
-        else
-            low = mid + 1;
-
-return nums[high];                           low nahi
+return nums[high]
 ```
-
-**`nums[high]` kyun, `nums[low]` kyun nahi**
-
-```
-mid 4 (even) :  3 aur peeche 3 same,     high = 3
-mid 1 (odd)  :  1 aur peeche 1 same,     low = 2
-mid 2 (even) :  2 aur peeche 1 alag,     low = 3          mid 2 khud akela tha, par low use paar kar gaya
-mid 3 (odd)  :  3 aur peeche 2 alag,     high = 2
-low 3, high 2, loop khatam.     nums[high] = 2 sahi,   nums[low] = 3 galat
-```
-
-`low = mid + 1` wali shaakh "akela mid pe ya aage" dono me chalti hai, isliye low akele ke ek aage nikal jaata hai. High akele pe rukta hai.
 
 [CODE](../07_BINARY_SEARCH/10_single_element.cpp)
 
