@@ -167,45 +167,54 @@ return ans
 
 ## 5. TIME BASED KEY-VALUE STORE (LC-981)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** set(key, value, timestamp), get(key, timestamp) · **SHART:** set me waqt hamesha badhta aata hai · **LAUTANA:** get pe us key ki value, waqt <= timestamp me SABSE BADE waqt wali, na mile to ""
+Do function banane hain:
 
 ```
-Input:  set(foo, bar, 1),  set(foo, bar2, 4),  get(foo, 3),  get(foo, 5),  get(foo, 0)
-Output: "bar", "bar2", ""
+set(key, value, time)     is time pe key ki ye value rakh do.   Time hamesha badhta hi aayega
+get(key, time)            is time pe key ki value kya thi?      Kuch na rakha ho to ""
 ```
 
-**Pehchaan:** ek key ke waqt sorted list me hain, aur "<= timestamp me AAKHRI" chahiye = First and Last ka doosra loop.
-
-**Upar FIRST AND LAST ka AAKHRI wala loop copy kar, bas:**
-
 ```
-unordered_map<string, vector<pair<int, string>>> mp;       key -> us key ki {timestamp, value} list
+set(foo, bar, 1)
+set(foo, bar2, 2)
+set(foo, bar3, 4)
+set(foo, bar4, 6)            foo  ->  {1, bar}  {2, bar2}  {4, bar3}  {6, bar4}
 
-set:
-    mp[key].push_back({timestamp, value});   sort nahi: waqt badhta hi aata hai, list apne aap sorted
-
-get:
-    if (mp.find(key) == mp.end()) return "";
-    auto &temp = mp[key];
-    string ans = "";                         -1 ki jagah: koi waqt na mila to yahi lautega
-    int low = 0, high = temp.size() - 1;
-
-    if (temp[mid].first <= timestamp)        == ki jagah <=. Barabar zaroori nahi, chhota bhi chalega
-        ans = temp[mid].second;              index nahi, value
-        low = mid + 1;
-    else                                     First and Last me teen shaakh thi, yahan do:
-        high = mid - 1;                      "chhota" wali shaakh upar wale <= me hi aa gayi
-    return ans;
+get(foo, 5)   ->   bar3      4 pe bar3 rakha, 6 pe badlega.  5 pe bar3 hi chal raha hai
 ```
 
-**`<=` mil gaya, phir bhi `low = mid + 1` kyun**
+**Dikkat:** 5 list me hai hi nahi, to `== 5` kabhi nahi milega.
+
+<ins>**TRICK: time <= 5 mila to ans likh lo, aur RIGHT jao: shayad 5 ke aur paas wala, better mil jaaye.**</ins>
 
 ```
-temp = {1,a} {2,b} {3,c} {5,d} {7,e},  get(key, 6)
+mid 1 :  2 <= 5  haan      ans = bar2       RIGHT jao, better dhoondho
+mid 2 :  4 <= 5  haan      ans = bar3       better mila.  RIGHT jao
+mid 3 :  6 <= 5  nahi                       LEFT jao, khatam
 
-mid 2 :  waqt 3 <= 6,  ans = c,  low = 3          yahin ruk jaate to c aata, galat
-mid 3 :  waqt 5 <= 6,  ans = d,  low = 4          aage dekha to behtar mila
-mid 4 :  waqt 7 >  6,  high = 3                   loop khatam, jawab d
+jawab bar3
+```
+
+**TEMPLATE**
+
+```
+mp :  key  ->  {time, value} ki list
+
+set
+    mp[key].push_back({timestamp, value})
+
+get
+    if (key mp me nahi)   return ""
+    ans = ""
+
+    BINARY SEARCH  (us key ki list pe)
+        if (temp[mid].first <= timestamp)
+            ans = temp[mid].second
+            low = mid + 1
+        else
+            high = mid - 1
+
+    return ans
 ```
 
 [CODE](../07_BINARY_SEARCH/13_time_based_key_value_store.cpp)
