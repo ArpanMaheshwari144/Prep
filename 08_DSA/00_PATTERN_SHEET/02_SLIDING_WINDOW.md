@@ -664,48 +664,49 @@ return false
 
 ## 18. SLIDING WINDOW MAXIMUM (LC-239)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, size THEEK k · **LAUTANA:** HAR window ka sabse BADA number, naya array
+Size k ki window left se right khiskao. **Har window** ka sabse bada number batao.
 
 ```
-Input:  nums = [1,3,-1,-3,5,3,6,7], k = 3
-Output: [3,3,5,5,6,7]
+[1, 3, -1, -3, 5, 3, 6, 7],  k = 3   ->   [3, 3, 5, 5, 6, 7]
 ```
 
-**Pehchaan:** size pakka, par jod ki tarah "ek ghatao" nahi chalta: max nikal gaya to agla max kaun? Isliye umeedwaron ki line rakho = deque.
-Peeche se chhote nikaalna wahi monotonic stack wali chaal hai. Naya sirf ye ki aage se purana index bhi nikalta hai.
+> [!CAUTION]
+> **TRICK: <ins>DEQUE, aur usme INDEX.</ins>** Deque bhool gaye to poora sawaal gaya.
+>
+> Jod me ek nikla to ghata dete the. Max nikal gaya to agla max kaun? Isliye line laga ke rakho, dono taraf se nikaalte hue:
+>
+> ```
+> PEECHE se    naye se CHHOTE nikaalo       naye ke rehte wo kabhi max nahi banenge   (monotonic stack wali chaal)
+> AAGE se      jo window se BAHAR gaya      dq.front() == i - k
+>
+> front hamesha sabse bada
+> ```
+>
+> **`i - k` kyun?** k = 3, `i` = 4 pe window index 2 3 4 hai. `4 - 3 = 1`, wahi index abhi bahar gaya.
 
 **TEMPLATE**
 
 ```diff
-  deque<int> dq;                               INDEX rakho, value nahi: kaun bahar gaya, index se pata chalta
-                                               front = sabse bada,  back = sabse naya
-  for (int i = 0; i < nums.size(); i++)        chaaron kaam isi order me
--     if (!dq.empty() && dq.front() == i - k)  front ka INDEX window se bahar: AAGE se nikaalo.
-          dq.pop_front();                      if: har i pe ek hi index bahar jaata
-      while (!dq.empty() && nums[dq.back()] <= nums[i])
-          dq.pop_back();                       naye se chhote PEECHE se: naye ke rehte ye kabhi max nahi banenge
-      dq.push_back(i);
-      if (i >= k - 1)                          pehli window index k - 1 pe poori hoti hai
-          ans.push_back(nums[dq.front()]);
-
-  return ans;
+  har i pe
+-     if (!dq.empty() && dq.front() == i - k)   dq.pop_front()
+      while (!dq.empty() && nums[dq.back()] <= nums[i])   dq.pop_back()        dono me !dq.empty() PEHLE, warna crash
+      dq.push_back(i)
+      if (i >= k - 1)   ans.push_back(nums[dq.front()])                        pehli window k - 1 pe poori.  Sirf DEKHO, nikaalo mat
+  return ans
 ```
 
-> [!CAUTION]
-> **YE LAAL KYUN: `dq.front() == i - k`**
->
-> i pe khadi window `i - k + 1` se `i` tak hai. `i - k` usse theek ek peeche = abhi-abhi bahar gaya. Aage se bahar wala jaata hai, peeche se chhota.
+### Bhool gaya? Ek baar chala ke dekh
 
 ```
-nums = 1 3 -1 -3 5 3 6 7,  k = 3      i = 4 (5 aaya),   dq = [1, 2, 3]  yaani  3  -1  -3
-
-1. front index 1 == i - k = 1         window ab index 2 se 4, index 1 bahar:  AAGE se gaya    dq = [2, 3]
-2. -3 <= 5,  -1 <= 5                  5 ke rehte ye kabhi max nahi banenge:  PEECHE se gaye   dq = []
-3. push 4                                                                                     dq = [4]
-4. 4 >= k - 1 = 2                     ans me nums[4] = 5
+i    aaya    aage se            peeche se         dq me (number)      ans
+0     1                                           1                   -
+1     3                         1 gaya            3                   -
+2    -1                                           3 -1                3       window poori hui
+3    -3      0 bahar, par wo                      3 -1 -3             3
+             pehle hi nikal chuka
+4     5      index 1 (3) gaya   -3, -1 gaye       5                   5
 ```
 
-Naya aate hi usse chhote hat jaate, isliye dq me bade se chhota order rehta, front sabse bada.
 MIN chahiye ho to peeche wali shart ulti: `nums[dq.back()] >= nums[i]`.
 
 [CODE](../02_SLIDING_WINDOW/14_sliding_window_maximum.cpp)
