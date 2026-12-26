@@ -616,7 +616,7 @@ solve
 | Koko | speed | 1 | sabse bada dher | ghante <= h | `high = mid - 1` |
 | Ship | capacity | sabse bhaari packet | saare packet ka jod | din <= D | `high = mid - 1` |
 | Split Array | ek hisse ki had | sabse bada number | saare number ka jod | hisse <= k | `high = mid - 1` |
-| Bouquets | din | 0 | sabse der wala din | guldaste >= m | `high = mid - 1` |
+| Bouquets | din | sabse chhota din | sabse bada din | guldaste >= m | `high = mid - 1` |
 | Cows | do gaay ki distance | 1 | sabse badi jagah | k gaay baith gayi | `low = mid + 1` |
 | Soldiers | sorted copy ka index | 0 | n - 1 | `dummy[mid] <= limit` | `low = mid + 1` |
 
@@ -699,50 +699,37 @@ return count <= k
 
 ## 17. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS (LC-1482)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** bloomDay (har paudha kis DIN khilega) + m + k · **SHART:** m guldaste, har ek me k khile phool PAAS-PAAS (lagaatar) paudhon ke · **LAUTANA:** sabse KAM din, na ban sakein to -1
+`bloomDay` = kaunsa phool kis din khilega. Ek guldaste me `k` phool, PAAS-PAAS wale. `m` guldaste banane hain. Kam se kam kitne din rukna padega?
 
 ```
-Input:  bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3
-Output: 12
-```
+bloomDay = [2, 5, 2],  m = 1,  k = 2   ->   5
 
-**Pehchaan:** "kam se kam din". d din me ban gaye to d + 1 me bhi banenge = Koko wali line, DIN pe BS.
+din 2 :   khila   band    khila       do khile, par beech wala band       nahi bana
+din 5 :   khila   khila   khila       pehle do paas-paas                  ban gaya
+```
 
 **Upar KOKO copy kar, bas:**
 
 ```
-int low = 0;                                 Koko me 1 tha (0 se bhaag). Yahan bhaag nahi, 0 chalega
-int high = *max_element(begin(bloomDay), end(bloomDay));       is din tak HAR phool khil chuka
-if (solve(bloomDay, mid, k) >= m)            solve ab GINTI deta hai, bool nahi. Zyada bane to bhi chalega.
-                                             mid BEECH me hai: Koko me solve(piles, h, mid) tha
-int solve(bloomDay, mid, k):                 us din tak kitne guldaste bane
-    int bouquetsCount = 0;
-    int consecutiveCount = 0;
-    for (int i = 0; i < bloomDay.size(); i++)
+low  = sabse chhota din          isse pehle ek bhi phool nahi khila
+high = sabse bada din            is din tak har phool khil chuka
+guldaste >= m  ->  ans = mid,  high = mid - 1
+
+solve
+    bouquetsCount = 0,  consecutiveCount = 0
+    for har phool
         if (bloomDay[i] <= mid)
-            consecutiveCount++;              LAGAATAR kitne khile
+            consecutiveCount++           khil gaya
         else
-            consecutiveCount = 0;            beech me ek nahi khila, jod toot gaya
+            consecutiveCount = 0         beech me ek band, jod toot gaya
 
         if (consecutiveCount == k)
-            bouquetsCount++;
-            consecutiveCount = 0;            ek phool ek hi guldaste me
-    return bouquetsCount;
+            bouquetsCount++
+            consecutiveCount = 0         ye phool lag chuke, agle guldaste me nahi aayenge
+    return bouquetsCount
 ```
 
-Phool hi kam hon (m x k > paudhe) to koi din HAAN nahi hota, ans -1 hi reh jaata hai. Sort nahi: jagah badli to "paas-paas" gaya.
-
-**Khile phool gin ke k se bhaag kyun nahi**
-
-```
-din 9 pe :    index  :  0  1  2  3  4  5  6
-              khila? :  x  x  x  x  _  x  x          12 wala abhi nahi khila
-              ginti  :  1  2  3  1  0  1  2          index 2 pe 3 hui, ek guldasta, ginti phir 0 se
-
-guldaste 1.     6 khile / 3 = 2 galat:  index 3, 5, 6 khile hain par 3 aur 5 ke beech 4 nahi khila
-
-din 6 : 0       din 9 : 1       din 11 : 1       din 12 : 2, ans = 12, high = 11.     jawab 12
-```
+Itne phool hi na hon to koi din kaam nahi karega, `ans = -1` hi lautega.
 
 [CODE](../07_BINARY_SEARCH/17_min_days_to_make_bouquets.cpp)
 

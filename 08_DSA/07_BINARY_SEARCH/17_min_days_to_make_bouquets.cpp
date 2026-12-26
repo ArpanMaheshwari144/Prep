@@ -62,7 +62,8 @@ int solve(vector<int> &bloomDay, int mid, int k)
 
 int minDays(vector<int> &bloomDay, int m, int k)
 {
-    int low = 0, high = *max_element(begin(bloomDay), end(bloomDay));
+    int low = *min_element(begin(bloomDay), end(bloomDay));
+    int high = *max_element(begin(bloomDay), end(bloomDay));
     int ans = -1;
     while (low <= high)
     {
