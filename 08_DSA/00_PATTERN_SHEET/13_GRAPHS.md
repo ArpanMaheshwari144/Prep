@@ -401,53 +401,48 @@ return 0
 
 ## 11. COURSE SCHEDULE (LC-207)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** numCourses + `[a, b]` ki list · **SHART:** a padhne se pehle b zaroori · **LAUTANA:** saare course poore ho sakte? sirf haan / na
+Kuch course doosre ke baad hi le sakte ho. `[1, 0]` = 1 lene se pehle 0. Kya saare course poore ho sakte hain?
 
 ```
-Input:  numCourses = 2, prerequisites = [[1,0],[0,1]]
-Output: false        (1 ko 0 chahiye, 0 ko 1 chahiye = chakkar)
+[1, 0], [2, 1]           0 -> 1 -> 2                        haan
+[1, 0], [0, 1]           0 aur 1 ek doosre ke intezaar me   na
 ```
 
-**Pehchaan:** "pehle ye, phir wo" = indegree. `indegree[x]` = x se pehle kitne course abhi BACHE hain. 0 = abhi padh sakte.
+```
+indegree ka hisaab
 
-**TEMPLATE** (yahi aage Build Order me copy hoga)
+[1,0], [2,0], [3,1], [3,2]                              chakkar  [1,0], [0,1]
+
+node        0  1  2  3      queue                       node      0  1
+shuru       0  1  1  2      0                           shuru     1  1       queue khaali
+0 liya      0  0  0  2      1, 2
+1 liya      0  0  0  1      2       3 abhi 2 ke wait    koi shuru hi nahi ho saka
+2 liya      0  0  0  0      3                           topo me 0 course, 0 != 2, na
+3 liya                      khaali
+topo me 4 course, 4 == 4, haan
+```
+
+**TEMPLATE** (KAHN, aage Build Order me yahi copy hoga)
 
 ```
-vector<int> indegree(numCourses, 0);
-for (auto &it : prerequisites)
-    int u = it[1];                           [1,0] = 1 se pehle 0.  Jo PEHLE padhna hai wo u
-    int v = it[0];
-    adj[u].push_back(v);                     teer u -> v, yaani 0 -> 1
-    indegree[v]++;                           v se pehle ek course aur
+for (it : prerequisites)
+    u = it[1],  v = it[0]              jo PEHLE hona hai wo u:  0 -> 1
+    adj[u].push_back(v)
+    indegree[v]++                      teer v ki taraf ja raha hai
 
-for (int i = 0; i < numCourses; i++)
-    if (indegree[i] == 0) q.push(i);         jis pe koi shart nahi wahi shuru ho sakta. Kai ek saath ho sakte
+indegree 0 wale sab  ->  q.push
 
 while (!q.empty())
-    int node = q.front();  q.pop();
-    ans.push_back(node);                     padh liya
-    for (auto &it : adj[node])
-        indegree[it]--;                      node ho gaya, to uske baad walon ki ek shart kam
-        if (indegree[it] == 0) q.push(it);   saari shart poori, ab ye ready
+    node = front, pop
+    topo.push_back(node)
+    for (it : adj[node])
+        indegree[it]--                 node ho gaya, iske baad walon ki ek shart kam
+        if (indegree[it] == 0)  q.push(it)
 
-return numCourses == ans.size();             chakkar wale kabhi 0 pe nahi aate, isliye ans chhota reh jaata
+return topo.size() == numCourses       chakkar wale kabhi 0 pe nahi aate, size chhota reh jaata
 ```
 
-`vis` yahan nahi chahiye: node tabhi queue me jaata jab indegree 0 ho, aur wo ek hi baar hota.
-
-**Indegree 0 wale se hi kyun, aur ginti kyun milate**
-
-```
-4 course, [[1,0],[2,0],[3,1],[3,2]]                    chakkar, [[1,0],[2,1],[0,2]]
-
-node        0  1  2  3      queue                      node      0  1  2
-shuru       0  1  1  2      [0]                        shuru     1  1  1      queue khaali
-0 nikla     0  0  0  2      [1, 2]
-1 nikla     0  0  0  1      [2]      3 abhi 2 ka wait   koi shuru hi nahi ho saka
-2 nikla     0  0  0  0      [3]                        ans me 0 course, 0 != 3, false
-3 nikla                     khaali
-ans = 0 1 2 3, 4 == 4, true
-```
+`vis` nahi chahiye: node ek hi baar 0 pe aata hai.
 
 [CODE](../13_GRAPHS/06_course_schedule.cpp) (is file me `u = it[0]`, `v = it[1]` hai, teer ulte. Jawab same: chakkar ulta karo to bhi chakkar)
 
