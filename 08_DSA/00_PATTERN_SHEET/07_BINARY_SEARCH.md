@@ -118,45 +118,48 @@ kyun col :  line ka index 5 = 11.   ek row me 4 khaane:  5 / 4 = row 1,  5 % 4 =
 
 ## 4. FIND FIRST AND LAST POSITION (LC-34)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number (dohraye bhi) + target · **LAUTANA:** target ka PEHLA aur AAKHRI index, na mile to {-1, -1}
+Sorted number hain, dohraye bhi. Target ka PEHLA aur AAKHRI index do. Na mile to {-1, -1}.
 
 ```
-Input:  nums = [5,7,7,8,8,10], target = 8
-Output: {3, 4}
+index :   0  1  2  3  4  5
+nums  :   5  7  7  8  8  10        target 8   ->   {3, 4}
 ```
 
-**Pehchaan:** sorted + dohraye number + pehla / aakhri. Mila aur ruk gaye to pata nahi kaunsa 8 mila.
+**Dikkat:** normal BS pehli baar me index 4 wala 8 pakad leta hai aur ruk jaata hai. Par pehla 8 to index 3 pe hai.
 
-**Upar BINARY SEARCH DO baar copy kar, bas mila to ruko mat:**
-
-```
-vector<int> ans(2, -1);                      na mila to -1 pehle se rakha hai. push_back nahi, jagah badlo
-
-PEHLA loop, mila to:
-    ans[0] = mid;                            return ki jagah: likh lo
-    high = mid - 1;                          pehla chahiye, to LEFT me aur dekho. Sirf high hilao
-
-low = 0, high = nums.size() - 1;             RESET. Pehle loop ke baad low 3, high 2 pe khade hain,
-                                             doosra loop chalta hi nahi
-DOOSRA loop, mila to:
-    ans[1] = mid;
-    low = mid + 1;                           aakhri chahiye, to RIGHT me aur dekho
-
-return ans;
-```
-
-**Mila to bhi aage kyun**
+<ins>**TRICK: 8 mila to likh lo, par ruko mat. Pehla chahiye to LEFT me aur dekho, aakhri chahiye to RIGHT me.**</ins>
 
 ```
-index :  0  1  2  3  4  5
-nums  :  5  7  7  8  8  10
+PEHLA 8 dhoondho
+mid 2 :  7 chhota hai              RIGHT jao
+mid 4 :  8 mila, ans[0] = 4        LEFT jao, shayad aur pehle bhi ho
+mid 3 :  8 mila, ans[0] = 3        LEFT jao, ab kuch bacha nahi          pehla = 3
 
-PEHLA  :  mid 2 (7), low = 3.   mid 4 (8) mila, ans[0] = 4, high = 3.   mid 3 (8) mila, ans[0] = 3
-DOOSRA :  mid 2 (7), low = 3.   mid 4 (8) mila, ans[1] = 4, low = 5.    mid 5 (10) bada, high = 4
+AAKHRI 8 dhoondho
+mid 2 :  7 chhota hai              RIGHT jao
+mid 4 :  8 mila, ans[1] = 4        RIGHT jao, shayad aur aage bhi ho
+mid 5 :  10 bada hai               LEFT jao, ab kuch bacha nahi          aakhri = 4
 ```
 
-Pehle loop me pehli baar index 4 wala 8 mila tha. Wahin ruk jaate to {4, 4} aata.
-"ans me likho, phir aage dekho" yahi chaal neeche Time Map, Koko, Cows me hai.
+**TEMPLATE**
+
+```
+ans = {-1, -1}
+
+BINARY SEARCH
+    if (nums[mid] == target)
+        ans[0] = mid
+        high = mid - 1              LEFT
+
+low = 0,  high = n - 1              dobara shuru se
+
+BINARY SEARCH
+    if (nums[mid] == target)
+        ans[1] = mid
+        low = mid + 1               RIGHT
+
+return ans
+```
 
 [CODE](../07_BINARY_SEARCH/03_first_last_position.cpp)
 
