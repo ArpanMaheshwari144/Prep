@@ -418,42 +418,42 @@ barabar pe pata hi nahi kidhar jaayein.  Par high ko hatane me nuksaan nahi: wah
 
 ## 11. FIND PEAK ELEMENT (LC-162)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, do padosi kabhi barabar nahi, array ke bahar minus infinity · **SHART:** peak = apne dono padosi se bada, O(log n) · **LAUTANA:** kisi bhi EK peak ka INDEX
+Peak = jo apne dono padosi se bada ho. Kisi bhi EK peak ka INDEX do. Do padosi kabhi barabar nahi, aur array ke bahar dono taraf minus infinity maano.
 
 ```
-Input:  nums = [1,2,3,1]
-Output: 2
+index :   0  1  2  3
+nums  :   1  2  3  1          ->   2          3 apne dono padosi (2 aur 1) se bada
 ```
 
-**Pehchaan:** sorted nahi hai, phir bhi O(log n) maanga = BS. Sort mat karo, index badal jaate hain.
-mid ko apne RIGHT padosi se milao: chadhaai hai ya dhalaan.
+**Dikkat:** array sorted nahi hai, phir bhi O(log n) maanga hai. To mid ko kisse compare karein?
 
-**Upar FIND MIN copy kar, bas:**
-
-```
-if (nums[mid] < nums[mid + 1])               nums[high] ki jagah apna right padosi. Aur nishaan ULTA:
-    low = mid + 1;                           Find Min me > pe low hilta tha, yahan < pe.
-                                             Chadhaai: right wala bada hai, to mid choti nahi
-else if (nums[mid] > nums[mid + 1])          Find Min me sirf else tha. Padosi barabar hote hi nahi,
-    high = mid;                              isliye teesra case nahi. Dhalaan: mid khud choti ho sakta
-
-return low;                                  index. Find Min me nums[low] (number) tha
-```
-
-`while (low < high)` yahan do kaam karta hai: `high = mid` pe atakta nahi, aur `mid + 1` hamesha array ke andar rehta hai.
-
-**Chadhaai pe choti right me pakki kyun**
+<ins>**TRICK: mid ko apne RIGHT padosi `nums[mid + 1]` se compare karo. Right wala bada hai to peak RIGHT me hi hoga.**</ins>
 
 ```
-index :  0  1  2  3
-nums  :  1  2  3  1
+mid 1 :  2 < 3      right wala bada, chadhaai hai        RIGHT jao,  low = 2
+mid 2 :  3 > 1      right wala chhota, dhalaan hai       mid khud peak ho sakta,  high = 2
 
-mid 1 (2), right 3 :  chadhaai, low = 2
-mid 2 (3), right 1 :  dhalaan,  high = 2          low == high, return 2
+low == high         jawab 2
 ```
 
-Right me chadhte jaao: ya to kahin girega (girne se theek pehle wala choti), ya aakhri number tak chadhta gaya
-(uske bahar minus infinity, to aakhri hi choti). Dono haal me right me ek choti hai.
+**Right wala bada, to peak right me PAKKA kyun?**
+
+```
+2  3  ...      chadhte jao. Kahin gira to girne se pehle wala peak.
+               Kahin nahi gira to aakhri number hi peak, uske baad minus infinity hai
+```
+
+**TEMPLATE**
+
+```
+while (low < high)
+    if (nums[mid] < nums[mid + 1])
+        low = mid + 1
+    else if (nums[mid] > nums[mid + 1])
+        high = mid                    mid khud peak ho sakta hai
+
+return low                            INDEX chahiye, number nahi
+```
 
 [CODE](../07_BINARY_SEARCH/09_find_peak_element.cpp)
 
