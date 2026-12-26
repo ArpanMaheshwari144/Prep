@@ -677,3 +677,31 @@ stack se ans me nikaalo,  reverse(ans)
 
 [CODE](../06_STACK/16_asteroid_collision.cpp)
 
+### DHAANCHA: Remove K Digits aur Asteroid saamne-saamne
+
+Sirf kram dekho, poori shart upar apne-apne template me.
+
+```
+REMOVE K DIGITS                         ASTEROID COLLISION
+
+for har digit                           for har asteroid
+    while (top bada, k > 0)                 if (plus)
+        pop,  k--                               push
+    push                                    else
+                                                while (top plus, top chhota)
+while (k > 0)                                       pop
+    pop,  k--                                   if (barabar)
+                                                    pop
+                                                else if (khaali  ||  top minus)
+                                                    push
+
+------------------- yahan se dono ek jaise -------------------
+
+stack se ans me nikaalo                 stack se ans me nikaalo
+ans ke peeche ke 0 hatao
+reverse(ans)                            reverse(ans)
+```
+
+- **Remove K:** `while` ke baad hamesha push. 0 reverse se PEHLE hatao.
+- **Asteroid:** upar `if (plus)`, kyunki plus bina takkar push hota hai. `while` ke BAAD `if / else if`, kyunki takkar ke baad push pakka nahi.
+
