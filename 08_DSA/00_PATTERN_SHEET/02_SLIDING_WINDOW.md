@@ -523,30 +523,21 @@ Size pakka hai, isliye `while` nahi, `if`: ek aaya to ek hi gaya.
 
 ## 13. MAX SUM OF K
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, size THEEK k · **LAUTANA:** sabse BADA jod
+Lagaatar **theek k** number ka sabse bada jod.
 
 ```
-Input:  nums = [2,1,5,1,3,2], k = 3
-Output: 9        ([5,1,3])
+[2, 1, 5, 1, 3, 2],  k = 3   ->   9      [5 1 3]
 ```
-
-**Pehchaan:** k = window ka SIZE. Naya jod poora dobara nahi nikaalna: ek jodo, ek ghatao.
 
 **TEMPLATE** (yahi aage CARDS me copy hoga)
 
 ```
-int sum = 0, i = 0, j = 0;
-int maxSum = INT_MIN;                        0 nahi: [-1,-2,-3], k = 2 ka jawab -3 hai
-
-while (j < nums.size())
-    sum += nums[j];
-    if (j - i + 1 >= k)                      window poori hui.  if: ek juda to ek hi niklega
-        maxSum = max(maxSum, sum);           pehle likho, phir nikaalo
-        sum -= nums[i];
-        i++;
-    j++;
-
-return maxSum;
+sum = 0,  i = 0,  j = 0,  maxSum = INT_MIN             0 nahi: sab minus hon to jawab bhi minus
+while (j < n)   sum += nums[j]
+    if (j - i + 1 >= k)                                size di hai, isliye while ki jagah if
+        maxSum = max(maxSum, sum),   sum -= nums[i],   i++          pehle likho, phir nikaalo
+    j++
+return maxSum
 ```
 
 [CODE](../02_SLIDING_WINDOW/01_max_sum_k.cpp)
