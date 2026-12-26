@@ -64,36 +64,35 @@ nikaalte waqt  :   0 ne 1, 2 daale.               1 nikla: 2 mark nahi, phir daa
 
 ## 2. NUMBER OF ISLANDS (LC-200)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** grid ('1' = zameen, '0' = paani) · **SHART:** upar, neeche, left, right se jude '1' milke ek island · **LAUTANA:** KITNE island
+1 = zameen, 0 = paani. Upar, neeche, left, right se judi zameen ek island. Kul kitne island?
 
 ```
-Input:  1 1 0
-        1 0 0
-        0 0 1
-Output: 2
+1 1 0
+1 0 0          upar left ke teeno jude          island 1
+0 0 1          neeche right wala akela          island 2          jawab 2
 ```
 
-**Pehchaan:** grid + "kitne tukde" = har andekhe '1' se DFS, aur count++.
+```
+(0,0) pe 1 mila :   DFS ne teeno 1 ko 0 kar diya,   count = 1
+aage badhe      :   (0,1), (1,0) ab 0 hain,         dobara nahi gine
+(2,2) pe 1 mila :   DFS,                            count = 2
+```
 
-**TEMPLATE** (yahi aage Max Area me copy hoga)
+**TEMPLATE** (aage Max Area me yahi copy hoga)
 
 ```
-void DFS(grid, i, j, m, n)                   m = row, n = col
-    if (i < 0 || i >= m || j < 0 || j >= n || grid[i][j] == '0') return;
-                                             bahar wali jaanch PEHLE, warna grid[-1][0] padh ke crash
-    grid[i][j] = '0';                        dubo do. Yahi vis hai, alag vis nahi chahiye
-    DFS(grid, i + 1, j, m, n);               neeche
-    DFS(grid, i - 1, j, m, n);               upar
-    DFS(grid, i, j + 1, m, n);               right
-    DFS(grid, i, j - 1, m, n);               left
+for har cell
+    if (grid[i][j] == '1')
+        DFS(i, j)                      poora island dubo do
+        count++
 
-numIslands:
-for i, for j
-    if (grid[i][j] == '1')                   naya '1' mila = naya island
-        DFS(grid, i, j, m, n);               poora island dubo do, taaki uske baaki cell dobara na ginein
-        count++;
-return count;
+void DFS(i, j)                         void kyun: ginti upar loop me ho rahi, DFS ko kuch lautana nahi
+    if (bahar nikal gaye || grid[i][j] == '0')  return        bahar wali jaanch PEHLE, warna crash
+    grid[i][j] = '0'                   dubo diya, yahi vis hai
+    DFS(neeche), DFS(upar), DFS(right), DFS(left)
 ```
+
+**Interviewer bole "grid mat badlo":** grid jitna bada `vis` lo aur DFS ko dono bhejo. `grid` batata hai paani hai ya zameen, `vis` batata hai ghoom chuke ya nahi. `grid[i][j] = '0'` ki jagah `vis[i][j] = true`.
 
 [CODE](../13_GRAPHS/02_number_of_islands.cpp)
 
