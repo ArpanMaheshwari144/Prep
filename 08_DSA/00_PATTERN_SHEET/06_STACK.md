@@ -635,55 +635,45 @@ return st.size()
 
 ## 18. ASTEROID COLLISION (LC-735)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number: value = size, + right ja raha, - left aa raha · **SHART:** takraayein to chhota phat-ta, barabar ho to dono · **LAUTANA:** naya array: jo bache, line ke order me
+Line me asteroid hain. `+` right ja raha, `-` left aa raha, number = size. Takraayein to chhota phat-ta hai, barabar ho to dono. Ant me jo bache, line ke order me do.
 
 ```
-Input:  [3, 5, -6, 2, -1, 4]
-Output: [-6, 2, 4]
+[3, 5, -6, 2, -1, 4]   ->   [-6, 2, 4]
 ```
 
-**Pehchaan:** naya aaya hamesha sabse AAKHRI bache hue se bhidta hai = stack ka top. Takkar tabhi jab + ke baad - aaye.
+<ins>**TRICK: takkar tabhi jab pehle se `+` ho aur baad me `-` aaye. Naya aaya sabse AAKHRI bache se bhidta hai = stack ka top.**</ins>
 
-**Stack me:** bache hue asteroid (value).
+```
+aaya     kya hua                                          stack (right wala = top)
+ 3       plus, push                                       3
+ 5       plus, push                                       3 5
+-6       5 chhota, phata.  3 chhota, phata.  -6 bacha      -6
+ 2       plus, push                                       -6 2
+-1       top 2 bada hai, -1 khud phata                    -6 2
+ 4       plus, push                                       -6 2 4
+```
 
 **TEMPLATE**
 
 ```
-if (asteroids[i] > 0)
-    st.push(asteroids[i]);                   PLUS aaya: right ja raha, kisi se nahi takrata
-else                                         MINUS aaya: teen line, ISI order me
-    while (!st.empty() && st.top() > 0 && st.top() < abs(asteroids[i]))
-        st.pop();                            chhote plus phodo. top > 0: top bhi minus ho to takkar nahi
+for har asteroid
+    if (plus)
+        push                                            right ja raha, kisi se takkar nahi
+    else
+        while (top plus  &&  top < abs(aaya))
+            pop                                         <  kyun : top chhota hai, wahi phatega.  -6 aaya: 5 phata, 3 phata
 
-    if (!st.empty() && st.top() == abs(asteroids[i]))
-        st.pop();                            barabar: top phata, aur aaya hua bhi (isliye push nahi)
-    else if (st.empty() || st.top() < 0)
-        st.push(asteroids[i]);               saamne koi plus nahi bacha, aaya hua zinda
-                                             teeno nahi chale = top BADA plus hai, aaya hua khud phat gaya
+        if (top == abs(aaya))
+            pop                                         == kyun : [8, -8] barabar, DONO phate. Isliye -8 push bhi nahi
 
-stack se ans me nikaalo, phir reverse(begin(ans), end(ans));        top pehle nikalta, isliye ulta aata
-return ans;                                                         sort nahi: line ka ORDER chahiye
+        else if (stack khaali  ||  top minus)
+            push                                        khaali  : [3, 5, -6] sab phod diye, -6 zinda
+                                                        minus   : [-2, -6] dono left ja rahe, takkar nahi
+
+                                                        teeno nahi chale : [5, 10, -5] top 10 bada hai, -5 khud phat gaya
+
+stack se ans me nikaalo,  reverse(ans)
 ```
-
-```
-aaya     kya hua                                    stack (right wala = top)
- 3       plus, push                                 3
- 5       plus, push                                 3 5
--6       5 < 6 phata,  3 < 6 phata,  khaali, push   -6
- 2       plus, push                                 -6 2
--1       top 2 bada hai, -1 khud phata              -6 2
- 4       plus, push                                 -6 2 4
-```
-
-**Barabar wala case alag `if` me kyun, `while` me `<=` kyun nahi**
-
-```
-[8, -8]   sahi []
-alag if       :  8 barabar, pop.  -8 push nahi hua.                          []     sahi
-while me <=   :  8 pop, stack khaali.  Phir "khaali hai" wali line ne -8 push kar diya.     [-8]   galat
-```
-
-`else if` hi, seedha `else` nahi: `[5, 10, -5]` me top 10 bada bacha. `else` hota to phata hua -5 bhi push ho jaata.
 
 [CODE](../06_STACK/16_asteroid_collision.cpp)
 
