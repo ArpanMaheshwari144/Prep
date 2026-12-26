@@ -318,51 +318,39 @@ DFS(row, col, prev, vis)                      prev = peeche wali deewar. Samunda
 
 ## 9. ROTTING ORANGES (LC-994)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** grid (0 khaali, 1 taaza santra, 2 sada santra) · **SHART:** har minute har sada apne 4 taraf ke taaze sada deta · **LAUTANA:** sab sadne ke sabse kam minute (koi na sade to -1)
+2 = sada, 1 = taaza, 0 = khaali. Har minute sada hua apne chaar taraf ke taaze ko sada deta hai. Sab sadne me kitne minute? Koi bach jaaye to -1.
 
 ```
-Input:  2 1 1
-        1 1 0
-        0 1 1
-Output: 4
+2 1 1      ->   2 2 1   ->   2 2 2          jawab 2
+2 1 1   0 1     aakhri 1 tak raasta nahi    jawab -1
 ```
 
-**Pehchaan:** "kam se kam minute" + kai jagah se EK SAATH failna = saare sade pehle hi queue me, aur ek round = ek minute.
-
-**TEMPLATE** (yahi "ek round = ek kadam" wala BFS)
+**Saare sade hue PEHLE HI queue me, sab ek saath phailte hain. Ek round = ek minute.** DFS nahi: wo ek hi taraf andar tak ghus jaata.
 
 ```
-for i, for j
-    if (grid[i][j] == 2) q.push({i, j});     SADE daalo, taaze nahi: failate sade hain. Saare ek saath
+round 1 :   index 0 nikla,   1 sada            mins = 1
+round 2 :   index 1 nikla,   2 sada            mins = 2
+round 3 :   index 2 nikla,   koi nahi sada     mins = 3        khaali round, isliye mins - 1 = 2
+```
 
-int mins = 0;
+**TEMPLATE**
+
+```
+har cell :   grid == 2   ->   q.push({i, j})
+
 while (!q.empty())
-    int sz = q.size();                       pehle pakdo: andar push hoga to size badal jaayega
-    while (sz--)                             sirf IS minute wale. Ye loop na ho to minute gin hi nahi sakte
-        row, col = q.front();  q.pop();      pehle padho, phir pop
-        for (auto &it : dirs)
-            nR = it[0] + row,  nC = it[1] + col
-            if (nR >= 0 && nR < m && nC >= 0 && nC < n && grid[nR][nC] == 1)
-                grid[nR][nC] = 2;            push ke saath hi sada do, warna doosra sada bhi ise daal deta
-                q.push({nR, nC});
-    mins++;                                  while (sz--) ke BAHAR: ek poora round = ek minute
+    sz = q.size()                      pehle pakdo, andar push hoga to size badal jaayega
+    while (sz--)                       sirf IS minute wale
+        row, col = front, pop
+        for (it : dirs)
+            newRow = row + it[0],  newCol = col + it[1]
+            if (grid ke andar hai && grid[newRow][newCol] == 1)
+                grid[newRow][newCol] = 2          push ke saath hi sada do, yahi vis hai
+                q.push({newRow, newCol})
+    mins++                             while (sz--) ke BAHAR: poora round khatam = ek minute
 
-for i, for j
-    if (grid[i][j] == 1) return -1;          koi taaza bach gaya: us tak sadan pahunchi hi nahi
-return mins == 0 ? mins : mins - 1;
-```
-
-**Aakhir me `mins - 1` kyun**
-
-```
-round    nikle            naye sade          mins
-  1      (0,0)            (0,1) (1,0)          1
-  2      (0,1) (1,0)      (0,2) (1,1)          2
-  3      (0,2) (1,1)      (2,1)                3
-  4      (2,1)            (2,2)                4
-  5      (2,2)            koi nahi             5        aakhri round khaali gaya, 5 - 1 = 4
-
-[[0]] :  loop chala hi nahi, mins 0.   0 - 1 = -1 galat hota, isliye 0 pe 0 hi lautao
+koi 1 bacha   ->   return -1
+return mins == 0 ? 0 : mins - 1        ek bhi sada nahi tha to loop chala hi nahi, 0 - 1 = -1 galat hota
 ```
 
 [CODE](../13_GRAPHS/04_rotting_oranges.cpp)
