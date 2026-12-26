@@ -546,38 +546,38 @@ return maxSum
 
 ## 14. MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (LC-1423)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** card ke number + k · **SHART:** sirf dono KINARON se uthao, kul THEEK k card · **LAUTANA:** uthaye hue ka sabse BADA jod
+Card line me hain. Har baar sirf sabse left ya sabse right wala utha sakte ho. Kul **theek k** card uthao, sabse zyada jod kitna?
 
 ```
-Input:  cardPoints = [1,2,3,4,5,6,1], k = 3
-Output: 12        (right se 5 + 6 + 1)
+[1, 2, 3, 4, 5, 6, 1],  k = 3   ->   12      right se 5 6 1
 ```
 
-**Pehchaan:** uthaye hue card lagaatar nahi (kuch left se, kuch right se). Par jo NAHI uthaye wo beech me lagaatar hain, hamesha n - k.
-
-**Upar MAX SUM OF K copy kar (naam minSumK), bas max ki jagah min:**
-
-```
-int minSum = INT_MAX;                        maxSum = INT_MIN ki jagah
-minSum = min(minSum, sum);                   max ki jagah
-
-maxScore:
-Total = saare card ka jod
-if (nums.size() - k == 0) return Total;      saare uthane hain, beech me kuch bacha hi nahi.  Ye na ho to
-                                             size 0 ki window ek card "bacha" maan leti aur wo ghat jaata
-int minSum = minSumK(nums, nums.size() - k); n - k:  dono kinaron se KUL k uthaye (n - 2k nahi)
-return Total - minSum;                       Total pakka hai.  Bacha sabse KAM = uthaya sabse ZYADA
-```
-
-**Bache hue hamesha beech me, lagaatar**
+**TRICK:** uthaye hue bikhre ho sakte hain (kuch left, kuch right), par jo BACHE wo hamesha beech me lagaatar, `n - k` card.
+<ins>**Uthana sabse ZYADA hai, to jo bacha uska jod sabse KAM.**</ins> `total - minSum`
 
 ```
-1 2 3 4 5 6 1,  k = 3        Total 22        [ ] = uthaye
+total 22,  k = 3                [ ] = uthaye
 
-[1  2  3] 4  5  6  1         bache  4 5 6 1 = 16       uthaye 22 - 16 = 6
-[1  2] 3  4  5  6 [1]        bache  3 4 5 6 = 18       uthaye 4
-[1] 2  3  4  5 [6  1]        bache  2 3 4 5 = 14       uthaye 8
- 1  2  3  4 [5  6  1]        bache  1 2 3 4 = 10       uthaye 12      sabse kam bacha, sabse zyada uthaya
+[1  2  3] 4  5  6  1            bacha 16      uthaya 6
+[1  2] 3  4  5  6 [1]           bacha 18      uthaya 4
+[1] 2  3  4  5 [6  1]           bacha 14      uthaya 8
+ 1  2  3  4 [5  6  1]           bacha 10      uthaya 12      <-- ye
+```
+
+**TEMPLATE** (upar MAX SUM OF K hi, bas `max` ki jagah `min`, size `n - k`)
+
+```
+total = saare card ka jod
+if (n - k == 0) return total                     saare utha liye, beech me kuch bacha hi nahi
+minSum = n - k size ki window ka sabse KAM jod
+return total - minSum
+```
+
+**REDUCE X ka bhai:** dono me kinaron se uthao, beech wala dhoondho.
+
+```
+REDUCE X      beech ka JOD pata (total - x)          LENGTH dhoondho, sabse lambi       while
+CARDS         beech ki LENGTH pata (n - k)           JOD dhoondho, sabse kam            if
 ```
 
 [CODE](../02_SLIDING_WINDOW/15_max_points_from_cards.cpp)
