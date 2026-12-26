@@ -128,25 +128,28 @@ Grid yahan int ki hai (0 / 1), Islands me char thi ('0' / '1').
 
 ## 4. NUMBER OF CONNECTED COMPONENTS (LC-323)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges · **LAUTANA:** KITNE alag group
+Kuch log, kuch aapas me dost. Dost ka dost bhi usi group me. Kul kitne alag group?
 
 ```
-Input:  n = 5, edges = [[0,1],[1,2],[3,4]]
-Output: 2
+0 - 1 - 2          ek group
+3 - 4              doosra group          jawab 2
 ```
 
-**Pehchaan:** edges + "kitne group" = Islands wali hi baat, bas grid ki jagah adj.
+```
+i = 0 :      vis nahi,   count = 1,   BFS ne 0, 1, 2 mark kar diye
+i = 1, 2 :   vis hai,    chhodo
+i = 3 :      vis nahi,   count = 2,   BFS ne 3, 4 mark kar diye
+i = 4 :      vis hai,    chhodo
+```
 
-**Bahar ISLANDS ka loop, andar PATH EXISTS ka BFS copy kar, bas:**
+**Upar PATH EXISTS ka BFS copy kar, bas uske bahar loop:**
 
 ```
-for (int i = 0; i < n; i++)                  sirf 0 se chalte to {3, 4} wala group dikhta hi nahi
-    if (!vis[i])                             grid[i][j] == '1' ki jagah
-        q.push(i);
-        vis[i] = true;
-        count++;                             if ke ANDAR. Bahar likha to har node gin jaata, jawab n aata
-        while (!q.empty()) ...               PATH EXISTS wala BFS. destination wali line nahi
-return count;
+for i = 0 se n - 1                     sirf 0 se chalte to 3, 4 dikhte hi nahi
+    if (!vis[i])
+        count++                        if ke ANDAR, warna har banda gin jaata, jawab 5
+        i se BFS                       poora group mark ho jaata
+return count
 ```
 
 [CODE](../13_GRAPHS/03_connected_components.cpp)
