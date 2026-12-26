@@ -3,8 +3,8 @@
 // ============================================================
 // coins[] (distinct denominations) + amount. amount banane ke liye MINIMUM kitne coins
 // chahiye? har coin UNLIMITED baar use kar sakte. na ban sake -> -1.
-// amount EXACTLY banana hai (11 = theek 11, na kam na zyada). zyada le liya -> amount < 0 ho jaata
-// = wo case GALAT (overshoot) -> wahan koi valid answer nahi -> INT_MAX (INVALID).
+// amount EXACTLY banana hai (11 = theek 11, na kam na zyada). sikke khatam aur amount bacha
+// = nahi bana -> INT_MAX (INVALID).
 //
 //   coins=[1,2,5], amount=11  -> 3    (5+5+1)
 //   coins=[2],     amount=3   -> -1   (nahi ban sakta)
@@ -18,13 +18,7 @@ using namespace std;
 // ============================================================
 int solve(vector<int> &coins, int amount, int i, vector<vector<int>> &dp)
 {
-    // amount==0 vs amount<0 = THEEK utna, na kam na zyada:
-    //    amount==0 -> THEEK bana (11 ko theek 11) -> SUCCESS -> 0 coins.
-    //    amount<0  -> 0 ke NEECHE gaya (coin bada le liya, overshoot) -> INVALID (ban-na = theek 0 pe rukna, cross nahi).
-    if (amount < 0)
-        return INT_MAX;                    // INVALID (0 cross -> zyada le liya)
-
-    if (i < 0)                             // koi coin nahi bacha
+    if (i < 0)                            // koi coin nahi bacha
         return amount == 0 ? 0 : INT_MAX;  //   amount THEEK 0 -> 0 coins · warna INVALID
 
     if (dp[i][amount] != -1)               // cache HIT
@@ -33,8 +27,11 @@ int solve(vector<int> &coins, int amount, int i, vector<vector<int>> &dp)
     int notTake = solve(coins, amount, i - 1, dp);   // coin i chhoda -> agla coin
 
     int Take = INT_MAX;                              // default INVALID
-    if (solve(coins, amount - coins[i], i, dp) != INT_MAX)          // overflow guard
-        Take = 1 + solve(coins, amount - coins[i], i, dp);          // coin i liya (i same = reuse)
+    if (coins[i] <= amount)                          // sikka amount se bada ho to nahi le sakte (Knapsack wala if)
+    {
+        if (solve(coins, amount - coins[i], i, dp) != INT_MAX)          // overflow guard
+            Take = 1 + solve(coins, amount - coins[i], i, dp);          // coin i liya (i same = reuse)
+    }
 
     return dp[i][amount] = min(notTake, Take);       // compute + STORE
 }
