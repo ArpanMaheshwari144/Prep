@@ -572,52 +572,33 @@ Sasta raasta milte hi naya parcha daalte hain, par purana parcha heap me pada re
 
 ## 14. CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n shehar + flights {from, to, price}, ek hi taraf + src, dst, k · **SHART:** beech me zyada se zyada k stop · **LAUTANA:** src se dst ka sabse kam kiraya (raasta nahi to -1)
+Sabse sasta raasta, par beech me zyada se zyada k stop. Flight ek hi taraf jaati hai. Raasta na ho to -1.
 
 ```
-Input:  n = 4, flights = 0->1(100), 1->2(100), 2->0(100), 1->3(600), 2->3(200), src = 0, dst = 3, k = 1
-Output: 700        (0->1->2->3 = 400 sasta hai, par usme 2 stop)
+0 -> 1  100,   1 -> 2  100,   0 -> 2  500           0 se 2
+
+k = 1 :   0 -> 1 -> 2 = 200
+k = 0 :   0 -> 2 = 500           200 wala sasta hai, par ek stop leta hai
 ```
 
-**Pehchaan:** sabse sasta + STOPS ki had. Stops ki had = queue, sirf sasta = heap.
+**Heap nahi, QUEUE kyun?** Ab order stops ka chahiye. Stops har baar sirf +1 badhta hai, to queue me apne aap 0, 1, 2 ke order me lagta hai. Heap bhi yahi order deta, sorting ka kharcha faltu.
 
-**Upar DIJKSTRA copy kar, bas:**
-
-```
-adj[it[0]].push_back({it[1], it[2]});        ek hi taraf: flight wapas nahi aati
-
-queue<pair<int, pair<int, int>>> q;          {stops, {node, distance}}. heap ki jagah QUEUE:
-q.push({0, {src, 0}});                       stops ek-ek karke badhte, queue me apne aap stops ke order me
-
-vector<int> dist(n, 1e9);                    dist yahan bhi chahiye: raaste ka KUL kiraya maanga hai
-dist[src] = 0;
-
-auto &it = q.front();                        teeno pehle NIKAAL LO, pop baad me: & hai, pop hote hi it me kachra
-    stops = it.first,  node = it.second.first,  distance = it.second.second
-q.pop();
-if (stops > k) continue;                     "wt > dist[node]" ki jagah
-
-for har padosi:  v = it.first,  adjEdgeDistance = it.second
-if (distance + adjEdgeDistance < dist[v] && stops <= k)
-    dist[v] = distance + adjEdgeDistance;
-    q.push({stops + 1, {v, distance + adjEdgeDistance}});     distance = queue wali, dist[node] NAHI
-
-return dist[dst] == 1e9 ? -1 : dist[dst];
-```
-
-**Queue wali `distance` kyun, `dist[node]` kyun nahi**
+**Upar DIJKSTRA copy kar, bas `stops` saath me:**
 
 ```
-0->1(1), 0->2(5), 1->2(1), 2->3(1), src = 0, dst = 3, k = 1          sahi jawab 6  (0 -> 2 -> 3)
+adj[u].push_back({v, w})                    ek hi taraf
+queue me {stops, {node, distance}}          q.push({0, {src, 0}}),  dist[src] = 0
 
-nikla            stops     kiya
-node 0 (0)         0       1 (1) aur 2 (5) daale
-node 1 (1)         1       2 sasta mila: dist[2] = 2, aur 2 (2) daala
-node 2 (5)         1       apni 5 se: 5 + 1 = 6, dist[3] = 6          yahi sahi raasta hai
-node 2 (2)         2       2 > 1, chhoda                              ye 0 -> 1 -> 2 wala, do stop ka
+while (!q.empty())
+    stops, node, distance = front, pop
+    if (stops > k)  continue                wt > dist[node] ki jagah
+    for (it : adj[node])
+        v = it.first,  wt = it.second
+        if (distance + wt < dist[v])        wahi Dijkstra wali line
+            dist[v] = distance + wt
+            q.push({stops + 1, {v, distance + wt}})
 
-dist[2] = 2 se jodte to 3 aata. Galat: wo 2 us raaste ka hai jo zyada stop leta hai.
-Heap + "purana chhodo" lagate to {5, node 2} purana ban ke chhoot jaata, jawab -1 aata.
+return dist[dst] == 1e9 ? -1 : dist[dst]
 ```
 
 [CODE](../13_GRAPHS/13_cheapest_flights_k_stops.cpp)
