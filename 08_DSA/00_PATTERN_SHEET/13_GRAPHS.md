@@ -607,62 +607,53 @@ return dist[dst] == 1e9 ? -1 : dist[dst]
 
 ## 15. MIN COST TO CONNECT ALL POINTS (LC-1584, Prim)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** points[i] = [x, y] · **SHART:** SAARE point jud jaayein, do point jodne ka kharcha = |x1 - x2| + |y1 - y2| · **LAUTANA:** SABKO jodne ka KUL sabse kam kharcha, EK number
->
-> $\color{red}{\textbf{Padosi:}}$ ek jagah SE baaki tak ka sabse sasta raasta maange to Dijkstra (13)
+Kuch ghar hain, sabko taar se jodna hai. Do ghar jodne ka kharcha = |x1 - x2| + |y1 - y2|. Sab jud jaayein, KUL kharcha sabse kam kitna?
 
 ```
-node :    0      1      2       3      4
-point:  (0,0)  (2,2)  (3,10)  (5,2)  (7,0)
+ghar :   0 (0,0)     1 (0,4)     2 (3,4)
 
-              2
-              | 9
-       0 ---- 1 ---- 3 ---- 4
-          4      3      4
-
-Input:  points = [[0,0],[2,2],[3,10],[5,2],[7,0]]
-Output: 20        (4 + 9 + 3 + 4)
+0 - 1 : 4,   1 - 2 : 3,   0 - 2 : 7          4 + 3 = 7, teeno jud gaye          jawab 7
 ```
 
-**Pehchaan:** "sabko jodo, kul kharcha minimum" = Prim. Har baar jude hue group se SABSE SASTA naya node jodo.
+$\color{red}{\textbf{Padosi:}}$ Dijkstra poochta hai "0 SE har ghar tak kitna", har ghar ka alag number. Ye "SABKO jodne ka KUL", ek number.
 
-**STEP 1: adj khud banao** (sawaal ne edges nahi diye, sirf points)
+**STEP 1: adj khud banao**, sawaal sirf points deta hai
 
 ```
 for (int i = 0; i < n; i++)
-    for (int j = i + 1; j < n; j++)          i + 1 se: 1-0 dobara nahi, wo i = 0 pe ho chuka
-        d = abs(x1 - x2) + abs(y1 - y2);     0-1:  |0 - 2| + |0 - 2| = 4
-        adj[i].push_back({j, d});            dono taraf ek saath
+    for (int j = i + 1; j < n; j++)
+        int x1 = points[i][0],  y1 = points[i][1];
+        int x2 = points[j][0],  y2 = points[j][1];
+        int d = abs(x1 - x2) + abs(y1 - y2);
+        adj[i].push_back({j, d});
         adj[j].push_back({i, d});
 ```
 
 **STEP 2: upar DIJKSTRA copy kar, bas `dist` ki jagah `vis` + `sum`:**
 
 ```
-pq.push({0, 0});                             node 0 se shuru, kharcha 0
-if (vis[node]) continue;                     "wt > dist[node]" ki jagah: jud chuka, dobara nahi
-vis[node] = true;                            POP pe mark (BFS me PUSH pe tha): heap me ek node ke kai daam pade
-                                             hote hain, jo sabse sasta pehle nikla wahi jodna hai
-sum += wt;                                   pehli baar nikla = sabse sasti jod
-if (vis[ngbr] == false)
-    pq.push({ngbrWt, ngbr});                 sirf edge ka weight. wt + ngbrWt NAHI
-return sum;
+pq.push({0, 0}),  sum = 0
+
+while (!pq.empty())
+    wt, node = top, pop
+    if (vis[node])  continue               jud chuka, dobara nahi
+    vis[node] = true                       POP pe mark: heap me ek ghar ke kai daam pade, sabse sasta pehle nikla
+    sum += wt
+    for (it : adj[node])
+        if (!vis[it.first])
+            pq.push({it.second, it.first})         sirf edge, wt + edge NAHI
+return sum
 ```
 
-**`dist` kyun nahi, aur push me sirf edge kyun**
-
-Dijkstra me shuru se poora raasta maanga tha. Yahan sirf jodne ki keemat, to har jod ka apna weight hi judega.
+**Sirf edge kyun:** naya taar kitne ka laga, bas wahi jodna hai. Poora raasta nahi.
 
 ```
-nikla {wt, node}     sum     andar daala (node:wt)
-{0, 0}                0      1:4   2:13   3:7   4:7
-{4, 1}                4      2:9   3:3    4:7
-{3, 3}                7      2:10  4:4               1 se 3 ki jod 3 ki hai.  4 + 3 = 7 daalte to sum me 7 judta
-{4, 4}               11      2:14
-{7, 3} {7, 4} {7, 4}         jud chuke, chhodo
-{9, 2}               20      jawab
+{0, 0} nikla     sum = 0          1 (4),  2 (7) daale
+{4, 1} nikla     sum = 4          2 (3) daala
+{3, 2} nikla     sum = 7          sab jud gaye
+{7, 2} nikla     vis hai, chhodo
 
-wt + edge daalte to jawab 31 aata, sahi 20.
+wt + edge daalte to 2 ka daam 4 + 3 = 7 hota,  sum = 4 + 7 = 11,  galat
 ```
 
 [CODE](../13_GRAPHS/16_min_cost_connect_points.cpp)
