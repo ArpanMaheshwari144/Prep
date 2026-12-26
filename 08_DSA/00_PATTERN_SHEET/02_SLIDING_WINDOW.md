@@ -637,33 +637,26 @@ s1 = "ab",  s2 = "eidbaooo"   ->   true      "ba"
 
 ## 17. CONTAINS DUPLICATE II (LC-219)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k · **SHART:** do barabar number, index ka farak k TAK (<= k) · **LAUTANA:** haan / na
+Koi do barabar number hain jinke index ka farak k TAK ho? Haan / na.
 
 ```
-Input:  nums = [1,2,3,1], k = 3
-Output: true        (index 0 aur 3)
+[1, 2, 3, 1],  k = 3   ->   true      index 0 aur 3
 ```
 
-**Pehchaan:** "farak <= k" = pichhle k number ki window. "Ye number pichhle k me dikha?" turant chahiye = window ka SET.
+**Pehchaan:** seedha loop wala sawaal hai: "ye number pichhle k me dikha tha?" Window bas naam ki, pichhle k number ka SET.
 
 **TEMPLATE**
 
 ```
-if (k <= 0) return false;                    farak 0 = wahi index, jodi nahi banti.  [4,4], k = 0 pe false
-int i = 0, j = 0;
-unordered_set<int> st;                       pichhle k number
-
-while (j < nums.size())
-    if (st.count(nums[j]) > 0)               PEHLE jaancho.  j = 3 pe 1 pehle se set me
-        return true;
-    if (j - i + 1 > k)                       > k, MAX SUM OF K jaisa >= k nahi: farak theek k bhi chalega,
-        st.erase(nums[i]);                   to set me pichhle k number chahiye.  >= pe upar wala false aata
-        i++;
-    st.insert(nums[j]);                      jaanch ke BAAD daalo, warna number khud se hi mil jaata
-    j++;
-
-return false;
+if (k <= 0) return false,   st = khaali set
+while (j < n)
+    if (st me nums[j] hai)   return true                PEHLE dekho, daalna baad me, warna khud se hi mil jaata
+    if (j - i + 1 > k)   st.erase(nums[i]),   i++       > k, >= nahi: farak theek k bhi chalta hai
+    st.insert(nums[j]),   j++
+return false
 ```
+
+**Bina window ke bhi:** map me har number ka PICHHLA index. `j - mp[nums[j]] <= k` ho to true, phir `mp[nums[j]] = j`.
 
 [CODE](../02_SLIDING_WINDOW/17_contains_duplicate_within_k.cpp)
 
