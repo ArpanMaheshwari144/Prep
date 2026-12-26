@@ -499,41 +499,44 @@ getMin:   st.top().second
 
 ## 15. IMPLEMENT QUEUE USING STACKS (LC-232)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** queue (pehle aaya, pehle gaya): push, pop, peek, empty · **SHART:** andar sirf stack
+Queue banani hai: jo PEHLE aaya, wahi pehle nikle. Par andar sirf stack use kar sakte ho.
 
 ```
-Input:  push(5) push(6) push(7) pop() push(8) pop()
-Output: 5, 6
+push 5, push 6, push 7
+pop  ->  5 chahiye
 ```
 
-**Pehchaan:** stack ulta nikaalta hai. Ulte ka ulta = seedha, isliye do stack.
+**Dikkat:** stack me 5 sabse neeche daba hai, pop karoge to 7 niklega.
 
-**Stack me:** `input` me naye, `output` me palte hue (jo pehle aaya wo upar).
+<ins>**TRICK: do stack. Ek ka maal doosre me palto, order ulta ho jaata: 5 upar aa jaata.**</ins>
+
+```
+input                    output            (right wala = top)
+5 6 7
+       palta      ->     7 6 5            ab top 5 hai, pop se 5 nikla
+```
+
+**Output khaali ho tabhi palto. Kyun?**
+
+```
+input  8                 output  7 6      5 nikal chuka, phir 8 aaya. Ab 6 ki baari
+
+abhi palta to            output  7 6 8    8 upar aa gaya, 6 se pehle niklega. Galat
+```
 
 **TEMPLATE**
 
 ```
-push(x):   input.push(x);
+push:     input.push(x)
 
-pop():
-    if (output.empty())                      KHAALI ho tabhi palto. Maal pada ho aur palta to order bigadta
-        while (!input.empty())
-            output.push(input.top());
-            input.pop();
-    int x = output.top();                    pehle bachao, phir pop
-    output.pop();
-    return x;
+pop:      if (output khaali)
+              while (input khaali nahi)
+                  output.push(input.top()),  input.pop()
+          x = output.top(),  output.pop(),  return x
 
-peek():    pop() jaisa hi, bas output.top() lautao, nikaalo mat
-empty():   input aur output DONO khaali
-```
+peek:     pop jaisa hi, bas nikaalna nahi: return output.top()
 
-```
-                 input        output       (right wala = top)
-push 5 6 7       5 6 7
-pop                           7 6 5        palta, 5 nikla, bacha 7 6
-push 8           8            7 6
-pop              8            7            output khaali nahi, palta nahi, 6 nikla
+empty:    input aur output DONO khaali
 ```
 
 [CODE](../06_STACK/12_queue_using_stacks.cpp)
