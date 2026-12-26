@@ -100,30 +100,24 @@ void DFS(i, j)                         void kyun: ginti upar loop me ho rahi, DF
 
 ## 3. MAX AREA OF ISLAND (LC-695)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** grid (1 = zameen, 0 = paani) · **SHART:** upar, neeche, left, right se jude 1 milke ek island · **LAUTANA:** SABSE BADE island me kitne cell (island na ho to 0)
+Wahi naksha. Sabse BADE island me kitne khaane?
 
 ```
-Input:  1 1 0
-        1 0 0
-        0 0 1
-Output: 3
+1 1 0
+1 0 0          upar left wala   1 + 1 + 1 = 3
+0 0 1          akela            1                    jawab 3
 ```
 
-**Pehchaan:** grid + "sabse bada tukda" = Islands hi, bas har tukde ka size chahiye.
-
-**Upar ISLANDS copy kar, bas DFS ab ginti lautata hai:**
+**Upar ISLANDS copy kar, bas:**
 
 ```
-if (... || grid[i][j] == 0) return 0;        return; ki jagah. Bahar ya paani = 0 cell
-grid[i][j] = 0;
-int neeche = DFS(grid, i + 1, j, m, n);      chaaron ka jawab pakdo
-int upar   = DFS(grid, i - 1, j, m, n);
-int right  = DFS(grid, i, j + 1, m, n);
-int left   = DFS(grid, i, j - 1, m, n);
-return 1 + left + right + upar + neeche;     1 = ye cell khud.  (0,0) se 3 aata, (2,2) se 1
+ans = 0                                island hi na ho to 0 lautana hai
+count++  ki jagah   ans = max(ans, DFS(i, j))
 
-int ans = 0;                                 INT_MIN nahi: island hi na ho to 0 lautana hai
-ans = max(ans, DFS(grid, i, j, m, n));       count++ ki jagah
+int DFS(i, j)                          ab size lautana hai, isliye void nahi
+    if (bahar || grid[i][j] == 0)  return 0          paani ka size 0
+    grid[i][j] = 0
+    return 1 + DFS(neeche) + DFS(upar) + DFS(right) + DFS(left)          1 = ye khaana khud
 ```
 
 Grid yahan int ki hai (0 / 1), Islands me char thi ('0' / '1').
