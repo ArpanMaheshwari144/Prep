@@ -461,47 +461,46 @@ return low                            loop rukta hi tab hai jab low == high, to 
 
 ## 12. FIND K CLOSEST ELEMENTS (LC-658)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number + k + x · **SHART:** x ke sabse paas wale, distance barabar ho to CHHOTA number jeeta · **LAUTANA:** k number ki LIST, chhote se bade
+Sorted array, k aur x diya hai. x ke sabse paas wale k number do. Distance barabar ho to CHHOTA number jeetega.
 
 ```
-Input:  arr = [1,2,3,4,5], k = 4, x = 3
-Output: [1,2,3,4]
+[1, 2, 3, 4, 5],  k = 4,  x = 3   ->   [1, 2, 3, 4]          1 aur 5 dono 2 door, chhota jeeta
 ```
 
-**Pehchaan:** array sorted hai, to k sabse paas wale hamesha ek saath baithe hain = k size ki ek window.
-Window ka START mil gaya to baaki k - 1 apne aap. Isliye BS number pe nahi, START pe. Heap nahi chahiye.
-
-**TEMPLATE** (Find Min wala `low < high` + `high = mid`)
+Array sorted hai, isliye jawab hamesha **saath-saath baithe k number** hain, yaani k size ki ek window. Bas ye pata karna hai ki window kahan se SHURU ho:
 
 ```
-vector<int> ans;
-int low = 0, high = arr.size() - k;          START n - k se aage nahi: uske baad k number bachte nahi
+start 0 :   [1  2  3  4]  5
+start 1 :    1 [2  3  4  5]            start 0 se n - k = 5 - 4 = 1 tak hi ho sakta
+```
 
-while (low < high)                           < : high = mid hai. Aur low == high == n - k pe arr[mid + k] bahar
-    int mid = low + (high - low) / 2;
+<ins>**TRICK: BS window ke START pe. Takkar sirf do ki: window ka PEHLA `arr[mid]`, aur window ke theek BAHAR wala `arr[mid + k]`.**</ins>
 
-    if (x - arr[mid] > arr[mid + k] - x)     takkar arr[mid] aur arr[mid + k] ki: window ka PEHLA, aur window
-                                             ke theek BAHAR wala. Window right khiski to yahi do badalte hain
-        low = mid + 1;                       pehla zyada door hai, use chhodo
+Yahi do kyun? Window ek kadam right khisko to pehla nikalta hai aur bahar wala andar aata hai. Beech wale wahi rehte hain.
+
+```
+mid = 0 :    [1  2  3  4]  5
+              ^            ^
+           arr[mid]     arr[mid + k]
+
+x = 3 :   1 kitna door  3 - 1 = 2        5 kitna door  5 - 3 = 2      barabar, chhota jeeta, wahin raho     1 2 3 4
+x = 5 :   1 kitna door  5 - 1 = 4        5 kitna door  5 - 5 = 0      1 zyada door, RIGHT khisko             2 3 4 5
+```
+
+Pehla zyada door hai to uske left wale aur bhi door honge, isliye poora left chhodo.
+
+**TEMPLATE**
+
+```
+low = 0,  high = n - k
+
+while (low < high)
+    if (x - arr[mid] > arr[mid + k] - x)
+        low = mid + 1                         pehla zyada door, use chhodo
     else
-        high = mid;                          > hi, >= nahi: barabar pe chhota jeeta, window wahin rahe
+        high = mid                            mid khud start ho sakta hai
 
-for (int i = low; i < low + k; i++)
-    ans.push_back(arr[i]);                   arr[low + i] nahi: i khud low se chal raha hai
-
-return ans;
-```
-
-**Takkar kiski, aur barabar pe kya**
-
-```
-arr = 1 2 3 4 5,  k = 4          mid = 0:   [ 1  2  3  4 ]  5
-                                              ^             ^
-                                           arr[mid]     arr[mid + k]       4 window ke ANDAR hai, takkar 5 se
-
-x = 5 :  5 - 1 = 4  >  5 - 5 = 0      haan, low = 1          jawab 2 3 4 5
-x = 3 :  3 - 1 = 2  >  5 - 3 = 2      nahi, high = 0         jawab 1 2 3 4
-         >= likha hota to low = 1 ho jaata, jawab 2 3 4 5 aata.  Galat: barabar pe 1 jeetna tha
+low se k number uthao                         arr[low] se arr[low + k - 1]
 ```
 
 [CODE](../07_BINARY_SEARCH/16_find_k_closest_elements.cpp)
