@@ -318,52 +318,29 @@ return ans
 
 ## 8. SEARCH IN ROTATED SORTED ARRAY (LC-33)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number (sab alag) kisi jagah se ghuma hua + target · **SHART:** O(log n) · **LAUTANA:** target ka index, na mile to -1
+Sorted array kisi jagah se ghuma hua hai. Target ka index do, na mile to -1.
 
 ```
-Input:  nums = [4,5,6,7,0,1,2], target = 0
-Output: 4
+[4, 5, 6, 7, 0, 1, 2], target 0   ->   4
 ```
 
-**Pehchaan:** poora sorted nahi, par mid ke left ya right me se EK aadha hamesha sorted hota hai.
-Sorted aadhe ke dono sire dekh ke pakka pata chalta hai target uske andar hai ya nahi.
-
-**TEMPLATE**
-
 ```
-int low = 0, high = nums.size() - 1;
+BINARY SEARCH
+    if (nums[mid] == target)   return mid
 
-while (low <= high)
-    int mid = low + (high - low) / 2;
-    if (nums[mid] == target) return mid;
-
-    if (nums[low] <= nums[mid])              LEFT aadha sorted.  <= : do number bache to low hi mid hota hai,
-                                             akela number bhi sorted hai
+    if (nums[low] <= nums[mid])                              left sorted hai
         if (target >= nums[low] && target <= nums[mid])
-            high = mid - 1;                  >= : target low pe khud bhi baitha ho sakta hai
+            high = mid - 1                                   isi me hai
         else
-            low = mid + 1;                   sorted aadhe me nahi, to doosre aadhe me
-    else                                     warna RIGHT aadha sorted
+            low = mid + 1
+
+    else                                                     right sorted hai
         if (target >= nums[mid] && target <= nums[high])
-            low = mid + 1;
+            low = mid + 1                                    isi me hai
         else
-            high = mid - 1;
+            high = mid - 1
 
-return -1;
-```
-
-**Dono `=` kyun**
-
-```
-[4,5,6,7,0,1,2], target 0
-mid 3 (7) :  4 <= 7, left sorted.  0 to 4 se 7 ke beech nahi.     low = 4
-mid 5 (1) :  0 <= 1, left sorted.  0 to 0 se 1 ke beech hai.      high = 4
-mid 4 (0) :  mil gaya, return 4
-
-[3,1], target 1          mid 0 (3).   nums[low] < nums[mid] likha hota:  3 < 3 nahi, "right sorted" maana,
-                         1 to 3 se 1 ke beech nahi, high = -1, jawab -1.     Sahi 1
-
-[4,5,6,7,0,1,2], target 4     target > nums[low] likha hota:  4 > 4 nahi, low = 4, jawab -1.     Sahi 0
+return -1
 ```
 
 [CODE](../07_BINARY_SEARCH/04_search_rotated.cpp)
