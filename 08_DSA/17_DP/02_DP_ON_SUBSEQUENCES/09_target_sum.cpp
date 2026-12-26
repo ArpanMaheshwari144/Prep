@@ -65,10 +65,12 @@ int countPartitions(vector<int> &arr, int d)
         totalSum += it;
     }
 
-    if(totalSum - d < 0 || (totalSum - d) % 2){
+    // S1 + S2 = totalSum,  S1 - S2 = d   ->  jodo: 2 * S1 = totalSum + d
+    // d yahan minus bhi ho sakta hai, isliye < 0 wala check
+    if(totalSum + d < 0 || (totalSum + d) % 2){
         return 0;
     }
-    return perfectSum(arr, (totalSum - d)/2);
+    return perfectSum(arr, (totalSum + d)/2);
     
 }
 
