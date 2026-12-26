@@ -332,8 +332,8 @@ BINARY SEARCH
     if (nums[low] <= nums[mid])                              left sorted hai
                                                              <= kyun : [7] me low aur mid EK HI khaane pe, 7 <= 7
                                                              sirf < likha to andar aata hi nahi
-        if (target >= nums[low] && target <= nums[mid])
-            high = mid - 1                                   isi me hai
+        if (target >= nums[low] && target <= nums[mid])      >= kyun : [3, 4, 5] me 3 dhoondho, wo low pe HI baitha hai
+            high = mid - 1                                   sirf > likha to right chale jaate, 3 kabhi nahi milta
         else
             low = mid + 1
 
