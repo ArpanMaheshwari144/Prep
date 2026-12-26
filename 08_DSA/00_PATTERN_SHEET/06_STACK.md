@@ -134,23 +134,17 @@ Stack me JODI {price, span}.
 
 ## 5. NEXT SMALLER ELEMENT
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **LAUTANA:** naya array: har number ke RIGHT me pehla usse CHHOTA, uski VALUE. Na mile to -1
+Har number ke RIGHT me pehla usse CHHOTA number do. Na mile to -1.
 
 ```
-Input:  nums = [4, 5, 2, 10, 8]
-Output: [2, 2, -1, 8, -1]
+[4, 5, 2, 10, 8]   ->   [2, 2, -1, 8, -1]
 ```
 
-**Pehchaan:** agla CHHOTA.
-
-**Upar NEXT GREATER copy kar, bas shart ulti:**
+**Upar NEXT GREATER copy kar, bas:**
 
 ```
 while (!st.empty() && nums[st.top()] > nums[i])      top bada hai, aaya hua chhota: top ko jawab mila
-                                                     >= nahi: barabar chhota nahi hota
 ```
-
-2 aaya (i = 2) to 5 bhi nikla, 4 bhi. Dono ka jawab 2.
 
 [CODE](../06_STACK/07_next_smaller_element.cpp)
 
@@ -158,42 +152,34 @@ while (!st.empty() && nums[st.top()] > nums[i])      top bada hai, aaya hua chho
 
 ## 6. PREVIOUS SMALLER ELEMENT
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **LAUTANA:** naya array: har number ke LEFT me pehla usse CHHOTA, uski VALUE. Na mile to -1
+Har number ke LEFT me pehla usse CHHOTA number do. Na mile to -1.
 
 ```
-Input:  nums = [4, 5, 2, 10, 8]
-Output: [-1, 4, -1, 2, 2]
+[4, 5, 2, 10, 8]   ->   [-1, 4, -1, 2, 2]
 ```
 
-**Pehchaan:** pichhla chhota = jawab LEFT me.
-
-**Upar NEXT SMALLER copy kar, bas loop ulta:**
+**Upar NEXT SMALLER copy kar, bas:**
 
 ```
-for (int i = nums.size() - 1; i >= 0; i--)   jawab LEFT me hai, to jawab dene wala BAAD me aana chahiye
+for (int i = n - 1; i >= 0; i--)             jawab LEFT me hai, to left wala BAAD me aana chahiye: loop ulta
 ```
-
-Shart wahi `>`. Ulte loop me 2 (i = 2) aaya to 10 aur 8 dono nikle: dono ka jawab 2, aur 2 unke left me hai.
-Loop seedha chalaya to yahi code NEXT smaller ban jaata.
 
 [CODE](../06_STACK/09_previous_smaller_element.cpp)
 
 ---
 
-## 7. NEXT SMALLER + PREVIOUS GREATER
+## 7. PREVIOUS GREATER ELEMENT
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **LAUTANA:** do function, do naye array: (A) RIGHT me pehla CHHOTA (B) LEFT me pehla BADA. Dono me VALUE, na mile to -1
-
-```
-Input:  nums = [4, 5, 2, 10, 8]
-Output: nextSmaller [2, 2, -1, 8, -1]     prevGreater [-1, -1, 5, -1, 10]
-```
-
-**Pehchaan:** upar ki table ki do line. Har function me bas do cheez tay karni: loop ki disha aur nishaan.
+Har number ke LEFT me pehla usse BADA number do. Na mile to -1.
 
 ```
-nextSmaller :  NEXT = loop seedha.   SMALLER:  nums[st.top()] > nums[i]
-prevGreater :  PREV = loop ulta.     GREATER:  nums[st.top()] < nums[i]
+[4, 5, 2, 10, 8]   ->   [-1, -1, 5, -1, 10]
+```
+
+**Upar PREVIOUS SMALLER copy kar (loop ulta hi), bas:**
+
+```
+while (!st.empty() && nums[st.top()] < nums[i])      top chhota hai, aaya hua bada: top ko jawab mila
 ```
 
 [CODE](../06_STACK/13_next_smaller_prev_greater.cpp)
