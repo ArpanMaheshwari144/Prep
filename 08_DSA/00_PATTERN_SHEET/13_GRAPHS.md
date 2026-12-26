@@ -24,46 +24,38 @@ Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti 
 
 ## 1. FIND IF PATH EXISTS IN GRAPH (LC-1971)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges + source, destination · **LAUTANA:** source se destination tak koi raasta hai? haan / na
+Kuch node, beech me sadak (dono taraf chalti hai). A se B tak pahunch sakte ho?
 
 ```
-Input:  n = 3, edges = [[0,1],[1,2],[2,0]], source = 0, destination = 2
-Output: true
+edges :  0 - 1,  1 - 2          3 akela
+
+0 se 2 :   0 -> 1 -> 2          haan
+0 se 3 :   0, 1, 2 ghoom liye, 3 nahi mila          na
 ```
 
-**Pehchaan:** "A se B pahunch sakte?" = ek source se EK BFS. Bahar koi loop nahi.
-
-**TEMPLATE** (yahi BFS aage Components, Bipartite, Clone me copy hoga)
+**TEMPLATE** (BFS, aage Components, Bipartite, Clone me yahi copy hoga)
 
 ```
-for (auto &it : edges)                       u = it[0], v = it[1]
-    adj[u].push_back(v);
-    adj[v].push_back(u);                     bina disha ka, isliye dono taraf
-
-vector<bool> vis(n, false);
-q.push(source);
-vis[source] = true;                          warna ghoom ke source dobara queue me aa jaata
+adj banao                          sadak dono taraf hai, to dono me daalo
+q.push(source),  vis[source] = true
 
 while (!q.empty())
-    int node = q.front();  q.pop();
-    if (node == destination) return true;    POP pe poochho: source hi destination ho to bhi pakda jaaye
-    for (auto &it : adj[node])
-        if (!vis[it])
-            vis[it] = true;                  PUSH karte hi mark, pop pe nahi
-            q.push(it);
-
-return false;                                queue khaali ho gayi: destination doosre group me tha
+    node = front, pop
+    if (node == destination)  return true
+    for har padosi
+        if (!vis[padosi])          warna 0 se 1, phir 1 se 0, gol ghoomte rahenge
+            vis[padosi] = true     daalte hi mark, nikaalte waqt nahi
+            q.push(padosi)
+return false                       sab ghoom liya, nahi mila
 ```
 
-**PUSH pe hi mark kyun**
+**Daalte hi mark kyun**
 
 ```
-0 --- 1
- \   /
-   2          0 se shuru
+0 - 1,  0 - 2,  1 - 2
 
-PUSH pe mark :  0 nikla, 1 aur 2 daale, dono mark.   1 nikla, 2 pehle se mark.      2 queue me EK baar
-POP pe mark  :  0 nikla, 1 aur 2 daale.   1 nikla, 2 abhi mark nahi, phir daala.    2 queue me DO baar
+daalte hi      :   0 ne 1, 2 daale, dono mark.    1 nikla: 2 pehle se mark            2 queue me EK baar
+nikaalte waqt  :   0 ne 1, 2 daale.               1 nikla: 2 mark nahi, phir daala    2 queue me DO baar
 ```
 
 [CODE](../13_GRAPHS/01_path_exists.cpp)
