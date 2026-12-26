@@ -302,38 +302,68 @@ ns me >=       pehla 2 doosre 2 pe ruk gaya.     [2, 2] sirf doosre ne gina   6
 
 ## 10. MAXIMAL RECTANGLE (LC-85)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 0 / 1 ki matrix · **SHART:** rectangle me sirf 1 · **LAUTANA:** sabse bade rectangle ka AREA
+0 / 1 ki matrix di hai. Sirf 1 wale sabse bade rectangle ka AREA do.
 
 ```
-Input:  1 0 1 0 0
-        1 0 1 1 1
-        1 1 1 1 1
-        1 0 0 1 0
-Output: 6        (row 1 aur 2, aakhri 3 column)
+0 1 1 0
+1 1 1 1
+1 1 1 1
+1 1 0 0       ->   8        (beech ki do row:  2 x 4)
 ```
 
-**Pehchaan:** grid + 1 / 0 dekh ke DFS mat lagana. DFS jude hue saare 1 deta (13), tedhi shape.
-Rectangle ki deewar seedhi hoti hai = har row ko zameen maano, upar ke 1 = khambe = Histogram.
+<ins>**TRICK: 2D ko 1D banao. Histogram 1D me aata hai, to har row ko GROUND LEVEL maano aur upar ke 1 = building.**</ins>
 
-**Upar HISTOGRAM ka poora function copy kar, har row pe ek baar bula, bas:**
+**1. Building kaise banti hai, row by row**
 
 ```
-vector<int> heights(col, 0);                 col jitna: har COLUMN ka ek khamba
+H1            0    1    1    0                     # #
+                                                 0 1 1 0       area 2
+
+  row 1     + 1  + 1  + 1  + 1
+H2            1    2    2    1                     # #
+                                                 # # # #
+                                                 1 2 2 1       area 4
+
+  row 2     + 1  + 1  + 1  + 1
+H3            2    3    3    2                     # #
+                                                 # # # #
+                                                 # # # #
+                                                 2 3 3 2       area 8   (2 x 4)
+
+  row 3     + 1  + 1    0    0        0 aaya: jodna nahi, seedha = 0
+H4            3    4    0    0                     #
+                                                 # #
+                                                 # #
+                                                 # #
+                                                 3 4 0 0       area 6   (3 x 2)
+
+jawab = max(2, 4, 8, 6) = 8
+```
+
+**2. `+= 1` kyun, `= 0` kyun**
+
+```
+1 aaya    heights[j] += 1       building pe ek manzil aur
+0 aaya    heights[j] = 0        ground hi khaali. Upar teen 1 the, par building hawa me nahi latak sakti
+```
+
+**3. Har row pe histogram kyun, sirf aakhri pe kyun nahi**
+
+```
+aakhri row (H4) 6 deti hai.  Asli 8 row 2 (H3) pe tha
+```
+
+**CODE: upar HISTOGRAM ka poora function copy kar, bas:**
+
+```
+vector<int> heights(col, 0);                              har COLUMN ki ek building
 int maxi = INT_MIN;
 for (int i = 0; i < row; i++)
     for (int j = 0; j < col; j++)
-        if (matrix[i][j] == 1) heights[j] += 1;      upar wale khambe pe ek aur
-                                                     LeetCode pe matrix char ki hai: wahan '1' likhna, warna jawab 0
-        else                   heights[j] = 0;       0 aaya: khamba toot gaya, seedha 0
-    maxi = max(maxi, largestRectangleArea(heights));     j loop ke BAHAR: pehle poori row bharo
+        if (matrix[i][j] == 1) heights[j] += 1;           LeetCode pe matrix char ki hai: '1' likhna
+        else                   heights[j] = 0;
+    maxi = max(maxi, largestRectangleArea(heights));      j loop ke BAHAR: poori row bhar gayi, ab histogram
 return maxi;
-```
-
-```
-row 0 ke baad :  1 0 1 0 0      histogram 1      maxi 1
-row 1 ke baad :  2 0 2 1 1      histogram 3      maxi 3
-row 2 ke baad :  3 1 3 2 2      histogram 6      maxi 6
-row 3 ke baad :  4 0 0 3 0      histogram 4      maxi 6
 ```
 
 [CODE](../06_STACK/10_maximal_rectangle.cpp)
