@@ -232,42 +232,68 @@ Har subarray ka minimum nikaalo, un sabka SUM do, `% (1e9 + 7)`.
 [1, 5, 3, 4, 2]   ->   34
 ```
 
-Har number pe khade ho: ye kitne subarray ka min hai? <ins>**`(i - ps[i]) * (ns[i] - i)`**</ins>
+Ek-ek number pe khade ho, aur poochho: ye kitne subarray ka min hai?
+
+**1. PS aur NS kahan se aaye**
 
 ```
 index :   0   1   2   3   4
-arr   :   1   5   3   4   2          3 pe khade ho, i = 2
-          PS      i       NS         ps = 0,  ns = 4
+arr   :   1   5   3   4   2
+          ^       ^       ^
+          PS      i       NS
 
-3 kin subarray ka min :   [5, 3]   [5, 3, 4]   [3]   [3, 4]        kul 4
+3 pe khade hain, i = 2.  3 kahan tak sabse chhota hai?
+left jao   :  5 bada hai, chalo.   1 CHHOTA hai, ruko.    ps = 0
+right jao  :  4 bada hai, chalo.   2 CHHOTA hai, ruko.    ns = 4
 
-i - ps = 2 - 0 = 2        itni jagah se SHURU  :  5 se, 3 se
-ns - i = 4 - 2 = 2        itni jagah pe KHATAM :  3 pe, 4 pe       2 x 2 = 4
-
-3 ka hissa = 3 x 4 = 12
+1 ya 2 subarray me aa gaya to min 3 nahi rahega. Isliye wahin rukna hai.
 ```
 
-**Upar HISTOGRAM ke ns aur ps copy kar, bas:**
+**2.** <ins>**`i - ps` aur `ns - i`**</ins> **kyun**
+
+```
+l = i - ps = 2 - 0 = 2      subarray kitni jagah se SHURU ho sakta  :  5 se, 3 se
+r = ns - i = 4 - 2 = 2      subarray kitni jagah pe KHATAM ho sakta :  3 pe, 4 pe
+```
+
+**3. `l * r` kyun**
+
+```
+5 se shuru  :   [5, 3]    [5, 3, 4]
+3 se shuru  :   [3]       [3, 4]
+
+2 shuru, har ek ke saath 2 khatam  =  2 x 2  =  4 subarray
+```
+
+**4. `arr[i] * l * r` kyun**
+
+```
+chaaron ka min 3 hai:   3 + 3 + 3 + 3  =  3 x 4  =  12
+
+aise hi har number ka hissa:   5 + 5 + 12 + 4 + 8 = 34
+```
+
+**5. Ek taraf `>=` kyun**
+
+```
+[2, 2]     subarray teen:  [2]  [2]  [2, 2]      sahi jawab 6
+
+dono me >      doosra 2 pehle 2 ko nahi rokta.   [2, 2] dono ne gin liya      8
+ns me >=       pehla 2 doosre 2 pe ruk gaya.     [2, 2] sirf doosre ne gina   6
+```
+
+**CODE: upar HISTOGRAM ke ns aur ps copy kar, bas:**
 
 ```diff
-- nextSmaller:  nums[st.top()] >= nums[i]      = kyun: barabar number ho to ek subarray do baar gin jaata
-  prevSmaller:  nums[st.top()] >  nums[i]      yahan = nahi, warna wo subarray koi nahi ginega
+- nextSmaller:  nums[st.top()] >= nums[i]
+  prevSmaller:  nums[st.top()] >  nums[i]
 
-  long long sum = 0;   int M = 1e9 + 7;        long long: guna int me nahi samata
+  long long sum = 0;   int M = 1e9 + 7;
   for (int i = 0; i < n; i++)
       long long l = i - ps[i];
       long long r = ns[i] - i;
       sum = (sum + arr[i] * l * r) % M;
   return sum;
-```
-
-**`=` na lagaya to?**
-
-```
-[2, 2]     sahi 6:  [2]  [2]  [2,2]
-
-dono me >        ns = [2, 2]      2 + 2 = 4 subarray      8     [2,2] dono 2 ne gin liya
-ns me >=         ns = [1, 2]      1 + 2 = 3 subarray      6     pehla 2 doosre pe ruk gaya
 ```
 
 [CODE](../06_STACK/17_sum_of_subarray_minimums.cpp)
