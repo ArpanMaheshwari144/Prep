@@ -42,10 +42,10 @@ q.push(source),  vis[source] = true
 while (!q.empty())
     node = front, pop
     if (node == destination)  return true
-    for har padosi
-        if (!vis[padosi])          warna 0 se 1, phir 1 se 0, gol ghoomte rahenge
-            vis[padosi] = true     daalte hi mark, nikaalte waqt nahi
-            q.push(padosi)
+    for (it : adj[node])           it = padosi
+        if (!vis[it])              warna 0 se 1, phir 1 se 0, gol ghoomte rahenge
+            vis[it] = true         daalte hi mark, nikaalte waqt nahi
+            q.push(it)
 return false                       sab ghoom liya, nahi mila
 ```
 
@@ -151,8 +151,8 @@ for i = 0 se n - 1                     sirf 0 se chalte to 3, 4 dikhte hi nahi
         q.push(i),  vis[i] = true
         while (!q.empty())             PATH EXISTS wala BFS, poora group mark ho jaata
             node = front, pop
-            for har padosi adj[node] me
-                if (!vis[padosi])  vis[padosi] = true,  q.push(padosi)
+            for (it : adj[node])
+                if (!vis[it])  vis[it] = true,  q.push(it)
 return count
 ```
 
@@ -181,12 +181,12 @@ for i = 0 se n - 1
         q.push(i),  color[i] = 0       rang pehle do, warna padosi ka 1 - (-1) = 2 ban jaata
         while (!q.empty())
             node = front, pop
-            for har padosi graph[node] me              adj nahi banani, graph khud padosi deta hai
-                if (color[padosi] == -1)
-                    color[padosi] = 1 - color[node]    ulta rang: 0 ka 1, 1 ka 0
-                    q.push(padosi)
-                else if (color[padosi] == color[node])
-                    return false                       judi hain, phir bhi same team
+            for (it : graph[node])                 adj nahi banani, graph khud padosi deta hai
+                if (color[it] == -1)
+                    color[it] = 1 - color[node]    ulta rang: 0 ka 1, 1 ka 0
+                    q.push(it)
+                else if (color[it] == color[node])
+                    return false                   judi hain, phir bhi same team
 return true
 ```
 
@@ -198,45 +198,28 @@ BFS ko alag function banao to `color` `&` se bhejna, warna rang copy me lagega.
 
 ## 6. CLONE GRAPH (LC-133)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** jude hue graph ka ek node · **SHART:** poore graph ki copy, har node NAYA, neighbors bhi naye wale · **LAUTANA:** diye hue node ka NAYA node
+Graph ki poori copy banao: wahi number, wahi jod, par har node NAYA.
 
 ```
-Input:  adjList = [[2,4],[1,3],[2,4],[1,3]]        (chaukor 1-2-3-4-1)
-Output: wahi shakal, par saare node naye
+asli :   1 --- 2                copy :   1' --- 2'
+
+1 nikla :   2 map me nahi, 2' banaya.          1' ki list me 2' joda
+2 nikla :   1 map me hai, naya nahi banaya.    phir bhi 2' ki list me 1' joda
 ```
 
-**Pehchaan:** "deep copy" + node me `neighbors` list. (`next + random` ho to wo Linked List wala sawaal hai.)
-
-**TEMPLATE** = PATH EXISTS ka BFS, bas `vis` ki jagah `mp`: purana node -> naya node
+**Upar PATH EXISTS ka BFS copy kar, bas `vis` ki jagah map:**
 
 ```
-if (!node) return nullptr;
-unordered_map<Node *, Node *> mp;            do kaam ek saath: dekh chuke ya nahi, aur purane ka naya kaun
-Node *clone = new Node();
-clone->val = node->val;
-mp[node] = clone;                            pehla bhi map me, warna neeche mp[curr] khaali, crash
-q.push(node);
+if (!node)  return NULL
+clone banao,  mp[node] = clone,  q.push(node)          map: purana -> uska naya
 
 while (!q.empty())
-    Node *curr = q.front();  q.pop();
-    for (auto &it : curr->neighbors)
-        if (mp.find(it) == mp.end())         find se poochho. mp[it] likhte hi khaali entry ban jaati
-            Node *newClone = new Node();
-            newClone->val = it->val;
-            mp[it] = newClone;
-            q.push(it);                      sirf naye pe push, warna cycle me kabhi nahi rukta
-        mp[curr]->neighbors.push_back(mp[it]);       if ke BAHAR: node ek baar banta, jod har edge pe
-
-return mp[node];
-```
-
-**Jodna `if` ke bahar kyun**
-
-```
-1 --- 2
-pop 1 :  2 map me nahi, 2' banaya.           1' ki list me 2' joda
-pop 2 :  1 map me hai, naya nahi banaya.     phir bhi 2' ki list me 1' joda
-jod if ke andar hota to 2' ki list khaali reh jaati
+    curr = front, pop
+    for (it : curr->neighbors)
+        if (mp.count(it) == 0)                         mp[it] se mat poochho, khaali entry ban jaati
+            newClone banao,  mp[it] = newClone,  q.push(it)
+        mp[curr]->neighbors.push_back(mp[it])          if ke BAHAR: andar hota to 2' ki list khaali rehti
+return mp[node]
 ```
 
 [CODE](../13_GRAPHS/07_clone_graph.cpp)
