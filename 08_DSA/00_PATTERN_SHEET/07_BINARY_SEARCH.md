@@ -778,35 +778,60 @@ solve
 
 ## 19. STRENGTH OF SOLDIERS (Telstra iMocha OA)
 
-Har soldier ka ek badla dhoondho, baaki soldiers me se. Badla uske 3 GUNA tak hi taakatwar ho sakta hai, aur farak SABSE BADA ho. Barabar farak pe zyada taakat wala, koi na mile to 0.
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** soldiers ki strength, n <= 10^5 · **SHART:** har ek ka saathi BAAKI me se, uske 3 guna tak, farak SABSE BADA (barabar to BADI strength) · **LAUTANA:** saathi ki strength, original order me, na mile to 0
 
 ```
-[18, 7, 9, 2]   ->   [2, 18, 18, 0]
-
-soldier 7 :   7 x 3 = 21 tak.     18 se farak 11,  9 se 2,  2 se 5        badla 18
-soldier 2 :   2 x 3 = 6 tak.      18, 7, 9 teeno bade                     koi nahi, 0
+Input:  18 7 9 2
+Output: 2 18 18 0
 ```
 
-Sorted line me sabse bada farak hamesha KINARE pe milta hai: ya sabse chhota, ya 3 guna tak ka sabse bada. Bas ye do dekho.
+**Pehchaan:** "har element ke liye, had ke andar, SABSE DOOR saathi" + n = 10^5 = sorted COPY + har element pe BS.
+Sorted me sabse door hamesha KINARE pe hota hai: `dummy[0]`, ya 3 guna tak ka aakhri. Aakhri wala BS se.
+
+**TEMPLATE** (andar ka loop = Time Map wala "had tak ka AAKHRI", HAAN pe `low = mid + 1`)
 
 ```
-dummy = nums ki copy, sort           copy kyun: jawab original order me dena hai
-for har nums[i]
-    limit = 3 * nums[i]
+vector<int> ans;
+vector<int> dummy = nums;                    COPY sort karo. nums hi sort kiya to original order gaya
+sort(begin(dummy), end(dummy));              18 7 9 2  ->  2 7 9 18
 
-    BINARY SEARCH dummy pe, low = 0, high = n - 1
+for (int i = 0; i < nums.size(); i++)        soldier nums se lo. dummy[i] se liya to jawab sorted kram me
+                                             aata: 0 18 18 2
+    int limit = 3 * nums[i];
+    int low = 0, high = dummy.size() - 1, j = -1;
+
+    while (low <= high)                      <= : neeche dekh
+        int mid = low + (high - low) / 2;
         if (dummy[mid] <= limit)
-            j = mid,  low = mid + 1              limit tak ka sabse BADA chahiye
+            j = mid;                         had ke andar hai, likh lo
+            low = mid + 1;                   AAKHRI chahiye, RIGHT dekho
         else
-            high = mid - 1
+            high = mid - 1;
 
-    if (j == 0)
-        push 0                                   limit tak bas soldier khud hai
+    if (j == 0)                              had tak sirf index 0 = sabse chhota = soldier khud.
+        ans.push_back(0);                    Saathi koi nahi
     else
-        diff  = abs(nums[i] - dummy[j])          bade kinare se
-        diff2 = abs(nums[i] - dummy[0])          chhote kinare se
-        if (diff >= diff2)  push dummy[j]        barabar pe zyada taakat wala
-        else                push dummy[0]
+        int diff  = abs(nums[i] - dummy[j]);       right kinare tak
+        int diff2 = abs(nums[i] - dummy[0]);       left kinare tak
+        if (diff >= diff2)                   >= : barabar pe BADI strength = dummy[j]
+            ans.push_back(dummy[j]);
+        else
+            ans.push_back(dummy[0]);
+
+return ans;
+```
+
+**Teen case, aur `<=` kyun**
+
+```
+dummy = 2 7 9 18
+
+soldier 7  :  limit 21, j = 3.    18 tak 11,  2 tak 5        diff bada       18
+soldier 18 :  limit 54, j = 3.    18 tak 0,   2 tak 16       diff2 bada      2
+soldier 2  :  limit 6.   mid 1 (7) > 6, high = 0.   low 0, high 0:  mid 0 (2) <= 6, j = 0        0
+              while (low < high) hota to yahin ruk jaata, index 0 dekha hi nahi, j = -1, dummy[-1] bahar
+
+1 2 3 4 5, soldier 3 :  5 tak 2,  1 tak 2,  barabar          bada wala       5
 ```
 
 [CODE](../07_BINARY_SEARCH/15_strength_of_soldiers.cpp)
