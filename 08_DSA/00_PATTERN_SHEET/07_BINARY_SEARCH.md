@@ -108,6 +108,7 @@ Har row sorted, aur har row ka pehla number pichhli row ke aakhri se bada. Targe
 ```
 high = row * col - 1
 nums[mid] ki jagah  matrix[mid / col][mid % col]
+return mid / -1  ki jagah  true / false
 
 kyun col :  line ka index 5 = 11.   ek row me 4 khaane:  5 / 4 = row 1,  5 % 4 = column 1.   matrix[1][1] = 11
 ```

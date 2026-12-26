@@ -92,7 +92,7 @@ void DFS(i, j)                         void kyun: ginti upar loop me ho rahi, DF
     DFS(neeche), DFS(upar), DFS(right), DFS(left)
 ```
 
-**Interviewer bole "grid mat badlo":** grid jitna bada `vis` lo aur DFS ko dono bhejo. `grid` batata hai paani hai ya zameen, `vis` batata hai ghoom chuke ya nahi. `grid[i][j] = '0'` ki jagah `vis[i][j] = true`.
+**Interviewer bole "grid mat badlo":** grid jitna bada `vis` lo aur DFS ko dono bhejo. `grid` batata hai paani hai ya zameen, `vis` batata hai ghoom chuke ya nahi. `grid[i][j] = '0'` ki jagah `vis[i][j] = true`, aur jahan-jahan zameen dekhte ho wahan `vis` bhi dekho: DFS me `|| vis[i][j]` pe return (warna do khaane ek doosre ko bulaate rahenge), bahar loop me `&& !vis[i][j]` (warna wahi island dobara gina jaayega).
 
 [CODE](../13_GRAPHS/02_number_of_islands.cpp)
 
@@ -393,7 +393,7 @@ while (!q.empty())
 return 0
 ```
 
-**Wapas kyun rakhna:** `dot` me i = 0 ke baad `zot` reh jaata. Phir aakhri akshar badalne pe `zog` banta, `dog` kabhi nahi milta.
+**Wapas kyun rakhna:** `dot` me i = 0 ke baad `zot` reh jaata, i = 1 ke baad `zzt`. Phir aakhri akshar badalne pe `zzg` banta, `dog` kabhi nahi milta.
 
 [CODE](../13_GRAPHS/11_word_ladder.cpp)
 
@@ -593,10 +593,10 @@ while (!q.empty())
     stops, node, distance = front, pop
     if (stops > k)  continue                wt > dist[node] ki jagah
     for (it : adj[node])
-        v = it.first,  wt = it.second
-        if (distance + wt < dist[v])        wahi Dijkstra wali line
-            dist[v] = distance + wt
-            q.push({stops + 1, {v, distance + wt}})
+        v = it.first,  edge = it.second     sirf is flight ka daam
+        if (distance + edge < dist[v])      wahi Dijkstra wali line
+            dist[v] = distance + edge
+            q.push({stops + 1, {v, distance + edge}})
 
 return dist[dst] == 1e9 ? -1 : dist[dst]
 ```
