@@ -463,43 +463,35 @@ C mila                        0    0    0      0      chhoti karte gaye         
 
 ## 12. NUMBER OF SUBSTRINGS CONTAINING ALL THREE CHARACTERS (LC-1358)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string, sirf a, b, c · **SHART:** lagaatar tukda, teeno KAM SE KAM ek-ek baar · **LAUTANA:** KITNE tukde
+String me sirf a, b, c. **Kitni** substring me teeno kam se kam ek-ek baar hain?
 
 ```
-Input:  s = "aaacb"
-Output: 3        ("aaacb", "aacb", "acb")
+"aaacb"   ->   3      "aaacb"   "aacb"   "acb"
 ```
 
-**Pehchaan:** "kitne" + "sab maujood" = Min Window, t = "abc". Yahan ulta hai: chhoti window me teeno hain to usse BADI har window me bhi hain.
-
-**Upar MIN WINDOW (LC-76) copy kar, bas length ki jagah ginti:**
+**Upar MIN WINDOW hi hai, `t = "abc"`.** minLen aur index hata do, bas ginti:
 
 ```diff
-  return minWindow(s, "abc");                  t pakka "abc"
-
-  int ans = 0;                                 minLen, index aur length wala if hata do
-  while (count == 0)                           andar ab sirf nikaalna
-      mp[s[i]]++;
-      if (mp[s[i]] > 0) count++;
-      i++;
-- ans += i;                                    while ke BAAD, har j pe
-  return ans;
+  while (count == 0)
+      mp[s[i]]++,   mp[s[i]] > 0 ho to count++,   i++
+- ans += i                                              while ke BAAD, har j pe
 ```
 
-**Ye laal kyun:** K Different aur Product me `j - i + 1` tha, yahan `i`. While ke baad i wahan khada hai jahan se teeno poore nahi hote. Usse pehle ka har shuru theek tha, aur aise shuru theek i hain.
+**`ans += i` kyun?** <ins>**Kitni jagah se SHURU kar sakte hain, wo gin rahe hain.**</ins>
 
 ```
-s = a a a c b       j = 4 (b aaya), teeno mil gaye, ab i nikaalta hai
+a a a a c b
 
-index 0 ka a nikla      a ab bhi do bache
-index 1 ka a nikla      a ab bhi ek bacha
-index 2 ka a nikla      a khatam, count 1, while ruka            i = 3
+index 0 se     [a a a a c b]      teeno hain
+index 1 se     [a a a c b]        teeno hain
+index 2 se     [a a c b]          teeno hain
+index 3 se     [a c b]            teeno hain
+index 4 se     [c b]              a nahi, while yahin ruka, i = 4
 
-i se pehle ke shuru 0, 1, 2:   [aaacb]  [aacb]  [acb]   teeno me a b c the   =   3   =   i
-j - i + 1 = 2 to [c b] ki length hai, wo bachi hui KHARAB window hai.
-
-"abcabc" me har j pe i = 0 0 1 2 3 4,  jod 10.
+theek shuru 0 1 2 3  =  4 jagah  =  i          index JODNE nahi (0+1+2+3 = 6), GINNE hain
 ```
+
+`j - i + 1` yahan nahi: wo `[c b]` ki length hai, aur wo to kharab window hai.
 
 [CODE](../02_SLIDING_WINDOW/13_substrings_all_three.cpp)
 
