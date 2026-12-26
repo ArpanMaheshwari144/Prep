@@ -226,52 +226,49 @@ n rakha    width = 2 - (-1) - 1  =  2      area 2 x 2 = 4       sahi, dono bar p
 
 ## 9. SUM OF SUBARRAY MINIMUMS (LC-907)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **SHART:** HAR lagaatar subarray ka minimum · **LAUTANA:** un saare minimum ka kul sum, `% (1e9 + 7)`
+Har subarray ka minimum nikaalo, un sabka SUM do, `% (1e9 + 7)`.
 
 ```
-Input:  arr = [3, 1, 2, 4]
-Output: 17
+[1, 5, 3, 4, 2]   ->   34
 ```
 
-**Pehchaan:** "HAR subarray ke min ka SUM" = har element pe khade ho ke poochho: main kitne subarray ka min hoon?
+Har number pe khade ho: ye kitne subarray ka min hai? <ins>**`(i - ps[i]) * (ns[i] - i)`**</ins>
 
 ```
-index :  0  1  2  3  4  5  6  7  8
-arr   :  0  3  4  5  2  3  4  1  4          index 4 ka 2:  left deewar index 0,  right deewar index 7
+index :   0   1   2   3   4
+arr   :   1   5   3   4   2          3 pe khade ho, i = 2
+          PS      i       NS         ps = 0,  ns = 4
 
-left se shuru ho sakta :  3 se, 4 se, 5 se, ya khud 2 se     4 tarike   =  i - ps  =  4 - 0
-right pe khatam        :  2 pe, 3 pe, ya 4 pe                3 tarike   =  ns - i  =  7 - 4
+3 kin subarray ka min :   [5, 3]   [5, 3, 4]   [3]   [3, 4]        kul 4
 
-4 x 3 = 12 subarray, sabka min 2
+i - ps = 2 - 0 = 2        itni jagah se SHURU  :  5 se, 3 se
+ns - i = 4 - 2 = 2        itni jagah pe KHATAM :  3 pe, 4 pe       2 x 2 = 4
+
+3 ka hissa = 3 x 4 = 12
 ```
 
 **Upar HISTOGRAM ke ns aur ps copy kar, bas:**
 
 ```diff
-- nextSmaller me  >=                           Histogram me > tha. Yahan EK taraf barabar pe bhi ruko
-  prevSmaller me  >                            doosri taraf nahi
+- nextSmaller:  nums[st.top()] >= nums[i]      = kyun: barabar number ho to ek subarray do baar gin jaata
+  prevSmaller:  nums[st.top()] >  nums[i]      yahan = nahi, warna wo subarray koi nahi ginega
 
-  long long sum = 0;                           guna int me nahi samata
-  int M = 1e9 + 7;
+  long long sum = 0;   int M = 1e9 + 7;        long long: guna int me nahi samata
   for (int i = 0; i < n; i++)
-      long long l = i - ps[i];                 left se kitne tarike
-      long long r = ns[i] - i;                 right se kitne tarike
-      long long totalWays = l * r;             itne subarray ka min ye number
-      long long totalSum = arr[i] * totalWays;
-      sum = (sum + totalSum) % M;
+      long long l = i - ps[i];
+      long long r = ns[i] - i;
+      sum = (sum + arr[i] * l * r) % M;
   return sum;
 ```
 
-**Ye laal kyun:** Histogram ka code copy karte waqt dono jagah `>` hi reh jaata hai. Barabar number ho to ek subarray do baar gin jaata.
+**`=` na lagaya to?**
 
 ```
-[2, 2]   sahi 6:  [2] [2] [2,2]
-dono me >    :  8       [2,2] dono 2 ne gin liya, do baar
-dono me >=   :  4       [2,2] kisi ne nahi gina
-ek me >=     :  6       [2,2] sirf ek ne gina
-```
+[2, 2]     sahi 6:  [2]  [2]  [2,2]
 
-Histogram me dono `>` chalta tha, kyunki wahan max lena tha, jodna nahi.
+dono me >        ns = [2, 2]      2 + 2 = 4 subarray      8     [2,2] dono 2 ne gin liya
+ns me >=         ns = [1, 2]      1 + 2 = 3 subarray      6     pehla 2 doosre pe ruk gaya
+```
 
 [CODE](../06_STACK/17_sum_of_subarray_minimums.cpp)
 
