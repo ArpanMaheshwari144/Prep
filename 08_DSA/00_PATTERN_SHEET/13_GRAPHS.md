@@ -162,44 +162,35 @@ return count
 
 ## 5. IS GRAPH BIPARTITE (LC-785)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `graph[i]` = node i ke padosi · **SHART:** saare node DO group me, har edge ke dono sire ALAG group me · **LAUTANA:** bant sakte? haan / na
+Logon ko do team me baanto, laal aur neeli. Jinke beech line hai wo ALAG team me. Baant sakte ho?
 
 ```
-Input:  graph = [[1,3],[0,2],[1,3],[0,2]]        (chaukor 0-1-2-3-0)
-Output: true
+0 - 1 - 2 - 3 - 0        0 laal,  1 neela,  2 laal,  3 neela.     3 aur 0 alag            haan
+
+0 - 1 - 2 - 0            0 laal,  1 neela,  2 bhi neela (0 ka padosi).    1 aur 2 judi, same rang     na
 ```
 
-**Pehchaan:** "do team, jude hue ALAG team me" = 2 rang wala BFS.
-Jude hue SAME group me daalne hon tab DSU. Yahan ulta hai, isliye DSU nahi.
+<ins>**TRICK: `vis` ki jagah `color`.**</ins> Sirf "dekha ya nahi" kaafi nahi, kaunsa rang diya wo bhi yaad rakhna hai.
 
-**Upar CONNECTED COMPONENTS copy kar, bas `vis` ki jagah `color`:**
-
-```
-vector<int> color(m, -1);                    -1 = abhi rang nahi.  adj nahi banani, graph[i] khud padosi hai
-for (int i = 0; i < m; i++)
-    if (color[i] == -1)                      sirf bina rang wale se. Rang wale pe dobara BFS = rang bigad jaata
-        if (BFS(graph, color, i) == false) return false;
-return true;
-
-bool BFS(graph, vector<int> &color, int node)        & zaroori: bina & ke rang copy me lagta, yaad nahi rehta
-    q.push(node);
-    color[node] = 0;                         pehle rang do, warna padosi ka 1 - (-1) = 2 ban jaata
-    while (!q.empty())
-        int node = q.front();  q.pop();
-        for (auto &it : graph[node])
-            if (color[it] == -1)
-                color[it] = 1 - color[node];         padosi ko ulta rang: 0 ka 1, 1 ka 0
-                q.push(it);
-            else
-                if (color[it] == color[node])        Components me dekhe hue ko chhod dete the.
-                    return false;                    Yahan milao: padosi ka rang same = nahi ho sakta
-    return true;
-```
+**Upar CONNECTED COMPONENTS copy kar, bas:**
 
 ```
-chaukor  0-1-2-3-0 :  rang 0 1 0 1                                           true
-triangle 0-1-2     :  0 ko rang 0.  1 aur 2 dono ko rang 1.  1 ka padosi 2 bhi 1     false
+color sab -1                           -1 = abhi rang nahi
+for i = 0 se n - 1
+    if (color[i] == -1)
+        q.push(i),  color[i] = 0       rang pehle do, warna padosi ka 1 - (-1) = 2 ban jaata
+        while (!q.empty())
+            node = front, pop
+            for har padosi graph[node] me              adj nahi banani, graph khud padosi deta hai
+                if (color[padosi] == -1)
+                    color[padosi] = 1 - color[node]    ulta rang: 0 ka 1, 1 ka 0
+                    q.push(padosi)
+                else if (color[padosi] == color[node])
+                    return false                       judi hain, phir bhi same team
+return true
 ```
+
+BFS ko alag function banao to `color` `&` se bhejna, warna rang copy me lagega.
 
 [CODE](../13_GRAPHS/08_is_bipartite.cpp)
 
