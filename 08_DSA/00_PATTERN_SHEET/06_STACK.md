@@ -28,54 +28,25 @@ Stack = jo sabse BAAD me aaya, wahi sabse PEHLE chahiye.
 
 ## 1. NEXT GREATER ELEMENT (BAAP)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **LAUTANA:** naya array: har number ke RIGHT me pehla usse BADA, uski VALUE. Na mile to -1
+Har number ke RIGHT me pehla usse BADA number do. Na mile to -1.
 
 ```
-Input:  nums = [4, 5, 2, 10, 8]
-Output: [5, 10, 10, -1, -1]
+[4, 5, 2, 10, 8]   ->   [5, 10, 10, -1, -1]
 ```
 
-**Pehchaan:** "har ek ka agla bada". Jinka jawab abhi nahi mila unhe kahin RAKHNA padega,
-aur jo sabse baad me rakha uska jawab sabse pehle milta hai = stack.
-
-**Stack me:** INDEX. Value rakhte to pata hi nahi chalta `ans` me kahan likhna hai.
-
-**TEMPLATE** (for + while. Neeche ke 9 sawaal isi se bante hain)
+Jinka jawab abhi nahi mila wo stack me baithe hain. Stack me INDEX, taaki pata ho `ans` me kahan likhna hai.
 
 ```
-vector<int> ans(nums.size(), -1);            -1: jise bada mila hi nahi, wo -1 hi rahe
-stack<int> st;                               INDEX
-
-for (int i = 0; i < nums.size(); i++)        seedha loop: jawab RIGHT me hai, wo baad me aayega
-    while (!st.empty() && nums[st.top()] < nums[i])      top chhota, aaya hua bada: top ko jawab mil gaya
-        int topp = st.top();                 pehle bachao, pop ke baad top badal jaata
-        st.pop();
-        ans[topp] = nums[i];                 jawab TOP ka hai, ans[i] nahi
-    st.push(i);                              while ke BAAD, har number. Chhota ho tab bhi: uska jawab aage milega
-
+vector<int> ans(n, -1);   stack<int> st;             na mile to -1
+for (int i = 0; i < n; i++)
+    while (!st.empty() && nums[st.top()] < nums[i])  while: 10 aaya to 2 aur 5 dono nikle
+        int topp = st.top();  st.pop();
+        ans[topp] = nums[i];                         jawab TOP ka hai, ans[i] nahi
+    st.push(i);                                      while ke BAAD, har number
 return ans;
 ```
 
-**`while` kyun, `if` kyun nahi**
-
-```
-index :   0    1    2    3    4
-nums  :   4    5    2   10    8
-
-i         stack       top < aaya ?
-0 (4)     [ ]         khaali                                         push, [0]
-1 (5)     [0]         4 < 5  haan      ans[0] = 5                    push, [1]
-2 (2)     [1]         5 < 2  nahi      5 abhi intezaar kare          push, [1 2]
-3 (10)    [1 2]       2 < 10 haan      ans[2] = 10
-          [1]         5 < 10 haan      ans[1] = 10                   push, [3]
-4 (8)     [3]         10 < 8 nahi                                    push, [3 4]
-
-i = 3 pe if hota to sirf 2 nikalta, 5 reh jaata.   10 aur 8 stack me hi bache = -1
-```
-
-- **`<` hi, `<=` nahi:** `[2, 2]` me doosra 2 pehle 2 se bada nahi hai.
-- **`!st.empty()` pehle:** khaali stack pe `st.top()` crash.
-- **Nishaan ulta lagta hai:** bada dhoondh rahe aur likha `<`. Kyunki shart TOP ki taraf se hai: top chhota pad gaya, tabhi use jawab mila.
+`<` kyun, jab bada dhoondh rahe? Shart TOP ki taraf se hai: top chhota pad gaya, tabhi use jawab mila.
 
 **Chhe bhai ek nazar me**
 
