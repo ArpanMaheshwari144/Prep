@@ -591,45 +591,42 @@ return st.top()
 
 ## 17. CAR FLEET (LC-853)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ek lane, manzil `target` + har gaadi ki position, speed · **SHART:** overtake mana · **LAUTANA:** kitne fleet manzil pe pahunchenge
-
-Fleet = tez gaadi aage wali dheemi ko pakad le to uske peeche chalti hai, dono ek fleet.
+Ek lane ki sadak, sab gaadiyan `target` tak ja rahi hain. Overtake mana. Tez gaadi aage wali dheemi ko pakad le to uske peeche hi chalti hai: dono ek FLEET. Kitne fleet pahunchenge?
 
 ```
-Input:  target = 12, position = [10, 8, 0, 5, 3], speed = [2, 4, 1, 1, 3]
-Output: 3
+target = 12,  position = [10, 8, 0, 5, 3],  speed = [2, 4, 1, 1, 3]   ->   3
 ```
 
-**Pehchaan:** overtake mana hai, to har gaadi ko sirf uske AAGE wali rok sakti hai. Isliye aage wali pehle dekho.
+<ins>**FORMULA: time = (target - position) / speed**</ins>
 
-**Stack me:** har fleet ka WAQT (manzil tak kitne ghante), `double` me. Index ya position nahi.
+```
+3 pe khadi, har ghante 3 chalti, jaana 12 tak :   3 -> 6 -> 9 -> 12      3 ghante      (12 - 3) / 3 = 3
+```
+
+<ins>**TRICK: target ke paas wali se shuru. Aage wali se ZYADA time = naya fleet. Kam ya barabar = usi me atak gayi.**</ins>
+
+```
+position   speed    time     aage wale fleet ka time                       stack
+  10         2        1      koi nahi               naya fleet             1
+   8         4        1      1, saath pahunche      wahi fleet             1
+   5         1        7      1, wo nikal gaya       naya fleet             1 7
+   3         3        3      7, overtake mana       atak gayi, wahi fleet  1 7
+   0         1       12      7, wo nikal gaya       naya fleet             1 7 12
+
+stack me 3 time = 3 fleet
+```
 
 **TEMPLATE**
 
 ```
-vector<pair<int, int>> cars;
-for (int i = 0; i < n; i++)
-    cars.push_back({position[i], speed[i]});
-sort(begin(cars), end(cars), greater<pair<int, int>>());        target ke paas wali pehle
+cars = {position, speed} ki jodi,  bade position se chhote tak sort
 
-stack<double> st;                            double: (10 - 7) / 2 = 1.5, int me 1 ban ke galat fleet milata
-for (auto &it : cars)
-    int pos = it.first;
-    int speed = it.second;
-    double timeTaken = (double)(target - pos) / speed;          waqt = kitna door / speed
-    if (st.empty() || timeTaken > st.top())          ZYADA waqt = aage wali ko pakad nahi paayi = naya fleet
-        st.push(timeTaken);                          kam ya barabar = aage wali me mil gayi. Pop nahi
+for har car
+    timeTaken = (double)(target - pos) / speed
+    if (stack khaali  ||  timeTaken > st.top())
+        st.push(timeTaken)
 
-return st.size();                            GINTI maangi hai. st.top() me to waqt pada hai
-```
-
-```
-gaadi        waqt     aage wala fleet
-(10, 2)        1      koi nahi             naya fleet
-(8, 4)         1      1 > 1 nahi           usi ke saath pahunchi
-(5, 1)         7      7 > 1                naya fleet
-(3, 3)         3      3 > 7 nahi           tez hai, par peeche atak gayi
-(0, 1)        12      12 > 7               naya fleet            stack me 3 waqt = 3 fleet
+return st.size()
 ```
 
 [CODE](../06_STACK/15_car_fleet.cpp)
