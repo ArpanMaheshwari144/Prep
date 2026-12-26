@@ -188,63 +188,37 @@ while (!st.empty() && nums[st.top()] < nums[i])      top chhota hai, aaya hua ba
 
 ## 8. LARGEST RECTANGLE IN HISTOGRAM (LC-84)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** bars ki height, har bar ki width 1 · **SHART:** rectangle lagaatar bars pe · **LAUTANA:** sabse bade rectangle ka AREA
+Bars ki height di hai, har bar ki width 1. Sabse bade rectangle ka AREA do.
 
 ```
-6 |             #
-5 |         #   #
-4 |         #   #
-3 |         #   #       #
-2 | #       #   #   #   #
-1 | #   #   #   #   #   #
-  +-----------------------
-    0   1   2   3   4   5
-
-Input:  heights = [2, 1, 5, 6, 2, 3]
-Output: 10        (index 2 ki height 5: left me index 1 pe ruka, right me index 4 pe. Beech me 2 bar, 5 x 2)
+[2, 1, 5, 6, 2, 3]   ->   10          5 aur 6 wale do bar, height 5:  5 x 2
 ```
 
-**Pehchaan:** har bar pe khade ho, left aur right tab tak phailo jab tak chhota bar na mile.
-"Kahan rukun" har bar pe baar-baar dhoondhna = Previous Smaller + Next Smaller.
-(Next GREATER nahi: rectangle bade bar ko andar le leta hai, CHHOTE pe rukta hai.)
-
-**Stack me:** INDEX, aur `ans` me bhi INDEX. Width index se hi banti hai.
+Har bar pe khade ho: left aur right me tab tak phailo jab tak usse CHHOTA bar na mile. Yaani Previous Smaller + Next Smaller.
 
 **Upar NEXT SMALLER aur PREVIOUS SMALLER dono copy kar, bas:**
 
 ```diff
-  ans[topp] = i;                               number ki jagah INDEX
+  ans[topp] = i;                               INDEX kyun: width nikaalni hai, aur width index se hi banti hai
 
-- nextSmaller:  vector<int> ans(n, n);         Next Smaller me -1 tha. Yahan n
-  prevSmaller:  vector<int> ans(n, -1);        chhota na mile to -1: left ki deewar index 0 se PEHLE hai
-
-          ns = [1, 6, 4, 4, 6, 6]
-          ps = [-1, -1, 1, 2, 1, 4]
+- nextSmaller:  vector<int> ans(n, n);         n kyun: chhota mila hi nahi, to bar aakhir tak phaila. Deewar aakhri bar ke BAAD
+  prevSmaller:  vector<int> ans(n, -1);        -1 kyun: left me bhi wahi, deewar index 0 se PEHLE
 
   int ans = INT_MIN;
-  for (int i = 0; i < n; i++)                  har bar pe khade ho: rectangle ki height wahi
-      int width = ns[i] - ps[i] - 1;           i = 2:  4 - 1 - 1 = 2
-      ans = max(ans, heights[i] * width);      5 * 2 = 10
+  for (int i = 0; i < n; i++)
+      int width = ns[i] - ps[i] - 1;           - 1 kyun: dono deewar khud rectangle me nahi
+      ans = max(ans, heights[i] * width);
   return ans;
 ```
 
-**Ye laal kyun:** upar ka Next Smaller copy karte waqt -1 hi reh jaata hai. Yahan right ki deewar aakhri bar ke BAAD chahiye.
+**`n` ki jagah -1 rakha to?**
 
 ```
-[2, 4]      n rakha   ->  bar 0 ki width 2 - (-1) - 1 = 2,  area 4        sahi
-            -1 rakha  ->  width -1 - (-1) - 1 = -1                        galat
-            n - 1     ->  aakhri bar chhoot gaya, area 2                  galat
+[2, 4]     bar 0 (height 2):  ps = -1,  right me chhota koi nahi
+
+n rakha    width = 2 - (-1) - 1  =  2      area 2 x 2 = 4       sahi, dono bar pe phaila
+-1 rakha   width = -1 - (-1) - 1 = -1      area -2              galat, width minus me
 ```
-
-**Do aur wajah**
-
-```
-width me - 1 :   dono deewar khud andar nahi. Sirf 4 - 1 = 3 kiya to ek deewar gin li
-
-dono me >    :   barabar pe mat ruko. [3, 3, 3, 3] me dono jagah >= likha to 3 aata, sahi 12
-```
-
-Har bar pe khade kyun: sabse bada rectangle kisi na kisi bar ki height jitna hi ooncha hoga.
 
 [CODE](../06_STACK/08_largest_rectangle_histogram.cpp)
 
