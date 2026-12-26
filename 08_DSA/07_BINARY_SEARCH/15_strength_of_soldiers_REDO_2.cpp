@@ -29,7 +29,39 @@ vector<int> replacements(vector<int> nums)
 
     for (int i = 0; i < nums.size(); i++)
     {
+        int limit = 3 * nums[i];
 
+        int low = 0, high = dummy.size() - 1, j = -1;
+        while (low <= high)
+        {
+            int mid = low + (high - low) / 2;
+            if (dummy[mid] <= limit)
+            {
+                j = mid;
+                low = mid + 1;
+            }
+            else
+            {
+                high = mid - 1;
+            }
+        }
+        if (j == 0)
+        {
+            ans.push_back(0);
+        }
+        else
+        {
+            int diff = abs(nums[i] - dummy[j]);
+            int diff2 = abs(nums[i] - dummy[0]);
+            if (diff >= diff2)
+            {
+                ans.push_back(dummy[j]);
+            }
+            else
+            {
+                ans.push_back(dummy[0]);
+            }
+        }
     }
     return ans;
 }

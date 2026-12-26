@@ -791,6 +791,16 @@ soldier 2 :   2 x 3 = 6 tak.      18, 7, 9 teeno bade                     koi na
 
 Sorted line me sabse bada farak hamesha KINARE pe milta hai: ya sabse chhota, ya 3 guna tak ka sabse bada. Bas ye do dekho.
 
+<ins>**Dono farak ISI soldier se: `nums[i]` dono me wahi rehta hai, sirf kinara badalta hai.**</ins>
+
+```
+soldier 18 khada hai,  dummy = 2 7 9 18,  j = 3
+
+diff   =  nums[i] - dummy[j]   =  18 - 18  =  0         right kinara: limit tak ka sabse bada
+diff2  =  nums[i] - dummy[0]   =  18 - 2   =  16        left kinara: sorted hai, sabse chhota index 0 pe hi
+                                                        16 bada, badla 2
+```
+
 ```
 dummy = 2 7 9 18
 
