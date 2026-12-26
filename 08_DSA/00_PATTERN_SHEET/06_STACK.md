@@ -86,29 +86,19 @@ ans[topp] = i - topp;                        value ki jagah doori
 
 ## 3. NEXT GREATER ELEMENT II (LC-503)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** GOL array (aakhri number ke baad phir pehla) · **LAUTANA:** naya array: har number ka agla BADA, uski VALUE. Na mile to -1
+Array GOL hai: aakhri number ke baad phir pehla. Har number ka agla BADA do, na mile to -1.
 
 ```
-Input:  nums = [1, 2, 1]
-Output: [2, -1, 2]
+[1, 2, 1]   ->   [2, -1, 2]          aakhri 1 ko ghoom ke 2 mila, isliye do chakkar
 ```
-
-**Pehchaan:** agla bada + "gol". Ek chakkar me aakhri wale ka jawab nahi milta, isliye do chakkar.
 
 **Upar NEXT GREATER copy kar, bas:**
 
 ```
-if (nums.size() == 0) return {};
-vector<int> ans(n, -1);                      size n hi, 2n nahi
-for (int i = 0; i < 2 * n; i++)              do chakkar
+for (int i = 0; i < 2 * n; i++)              do chakkar. ans ka size n hi
     while (!st.empty() && nums[st.top()] < nums[i % n])
         ans[topp] = nums[i % n];
-    st.push(i % n);                          TEENO jagah i % n. Sirf i likha to nums[3] array ke bahar
-```
-
-```
-pehla chakkar khatam :  aakhri 1 (index 2) stack me baitha hai, jawab nahi mila
-i = 4  ->  4 % 3 = 1 :  phir 2 aaya.  1 < 2, ans[2] = 2          ghoom ke mil gaya
+    st.push(i % n);                          TEENO jagah i % n, warna array ke bahar
 ```
 
 [CODE](../06_STACK/06_next_greater_element_II.cpp)
