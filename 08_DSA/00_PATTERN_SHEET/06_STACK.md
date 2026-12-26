@@ -372,47 +372,43 @@ return maxi;
 
 ## 11. REMOVE K DIGITS (LC-402)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number string `num` + k · **SHART:** theek k digit hatao, order wahi rahe · **LAUTANA:** SABSE CHHOTA bacha number (string), aage ke zero hata ke. Kuch na bache to "0"
+Ek number (string) aur k diya hai. Theek k digit hatao, order wahi rahe, bacha number SABSE CHHOTA ho. Aage ke zero hata do.
 
 ```
-Input:  num = "1432219", k = 3
-Output: "1219"
+"10200", k = 1   ->   "200"
 ```
 
-**Pehchaan:** "k digit hatao, sabse chhota, order wahi" = Next Smaller jaisa pop: bada top hatao taaki chhota aage aaye.
+<ins>**TRICK: chhota digit AAGE chahiye. To jab chhota aaye aur top usse bada ho, top hata do.**</ins>
 
-**Stack me:** digit (char). Chhote neeche rehte hain.
+```
+aaya     top bada hai?                         stack        k
+ 1       khaali                                1            1
+ 0       1 > 0 haan, k bacha hai: 1 hatao      0            0
+ 2       0 > 2 nahi                            0 2          0
+ 0       2 > 0 haan, par k khatam              0 2 0        0
+ 0       0 > 0 nahi                            0 2 0 0      0
+
+stack se nikaala     "0020"       top pehle nikalta, isliye ULTA
+peeche ke 0 hatao    "002"        ulte ke PEECHE = asli number ke AAGE
+reverse              "200"
+```
 
 **TEMPLATE**
 
 ```
-for (int i = 0; i < num.size(); i++)
-    while (!st.empty() && k > 0 && st.top() - '0' > num[i] - '0')
-        st.pop();                            Next Smaller jaisa, bas k > 0 ki had aur. Sirf hatana, ans nahi
-        k--;
-    st.push(num[i]);
+for har digit
+    while (stack khaali nahi  &&  k > 0  &&  top > aaya)
+        pop,  k--
+    push
 
-while (k > 0) { st.pop(); k--; }             k bacha reh gaya ("12345"): peeche se hatao, bade wahin hain
+while (k > 0)  pop,  k--            "12345", k = 2: kahin chhota aaya hi nahi, k bacha reh gaya. 5, 4 hatao: "123"
 
-if (st.empty()) return "0";                  "9", k = 1: sab hat gaya
+stack khaali  ->  return "0"        "9", k = 1: saare digit hi hat gaye
 
-stack se ans me nikaalo                      ulta aata hai: "10200", k = 1 pe stack 0 2 0 0, nikla "0020"
-while (ans.size() != 0 && ans.back() == '0') ans.pop_back();
-                                             ulte ke PEECHE ke 0 = asli number ke AAGE ke 0. "0020" ka "002"
-if (ans.size() > 0) { reverse(begin(ans), end(ans)); return ans; }      "002" ka "200"
-return "0";                                  zero hatate-hatate sab khatam: "100", k = 1
-```
-
-**Teen wajah**
-
-```
->  hi, >= nahi :  "112", k = 1     >  se "11",   >= se "12".     barabar ko hatane se kuch chhota nahi hota
-
-bacha hua k    :  "12345", k = 2   loop me kuch nikla hi nahi.   Peeche ke do hatao: "123"
-
-"0" teen jagah :  "9", k = 1       stack khaali                                  "0"
-                  "10200", k = 1   aage ka zero hatao                            "200"
-                  "100", k = 1     zero hatane ke baad kuch nahi bacha           "0"
+stack se ans me nikaalo
+ans ke peeche ke 0 hatao
+ans khaali  ->  return "0"          "100", k = 1: bacha "00", dono zero hat gaye
+reverse(ans)
 ```
 
 [CODE](../06_STACK/18_remove_k_digits.cpp)
