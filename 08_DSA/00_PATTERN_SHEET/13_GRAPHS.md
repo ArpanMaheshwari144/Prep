@@ -273,57 +273,44 @@ dfs(row, col)
 
 ## 8. PACIFIC ATLANTIC WATER FLOW (LC-417)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** height ki grid (PACIFIC upar + left, ATLANTIC neeche + right) · **SHART:** paani barabar ya kam height wale padosi me jaata, DONO tak pahunche · **LAUTANA:** aise cell ki LIST
+Paani barabar ya neeche wali jagah behta hai. Kaunse cell se paani DONO samundar tak pahunchta hai? Pacific = upar + left, Atlantic = neeche + right.
 
 ```
-Input:  1 2 2 3 5
-        3 2 3 4 4
-        2 4 5 3 1
-        6 7 1 4 5
-        5 1 1 2 4
-Output: [[0,4],[1,3],[1,4],[2,2],[3,0],[3,1],[4,0]]
+1  2  3          9 :   9 -> 2 -> upar  Pacific,   9 -> 4 -> right  Atlantic        dono, jawab me
+8  9  4          1 :   Pacific pe hi hai.  2 aur 8 dono bade, chadhega nahi        jawab me nahi
+7  6  5
 ```
 
-**Pehchaan:** "kinare tak pahunche" = har cell se dhoondhna bahut kaam. Kinare se ULTA andar chalo.
+**Wahi SURROUNDED wali chaal: samundar se ULTA andar chalo.** `vis` do: ek Pacific ka, ek Atlantic ka.
 
-**Upar SURROUNDED ki chaal copy kar (boundary se DFS, phir poora board), bas:**
-
-```
-m = row, n = col                                  Surrounded me n row tha, yahan m
-ek vis ki jagah DO: pacificVisited, atlanticVisited
-
-STEP 1
-for j = 0 se n - 1                                Surrounded me yahan m - 1 tha: m / n ka matlab ulta hai
-    DFS(0, j,      INT_MIN, pacificVisited);      first row = PACIFIC
-    DFS(m - 1, j,  INT_MIN, atlanticVisited);     last row  = ATLANTIC
-for i = 0 se m - 1
-    DFS(i, 0,      INT_MIN, pacificVisited);      first col = PACIFIC
-    DFS(i, n - 1,  INT_MIN, atlanticVisited);     last col  = ATLANTIC
-                                                  INT_MIN: boundary ka cell kisi bhi height ka ho, ruke nahi
-
-DFS(row, col, prevCellVal, vis)                   prevCellVal = jis cell se aaye uski height
-    if (heights ke bahar) return;                 bahar PEHLE
-    if (prevCellVal > heights[row][col] || vis[row][col]) return;
-                                                  rukne ko EK wajah kaafi, isliye ||. && likha to rukta hi nahi
-    vis[row][col] = true;
-    for (auto &it : dirs)
-        DFS(newRow, newCol, heights[row][col], vis);      padosi ka "pichhla" MAIN hoon: MERI height bhejo
-
-STEP 2
-if (pacificVisited[i][j] && atlanticVisited[i][j]) ans.push_back({i, j});
-```
-
-**`prevCellVal > height` pe ruko, ye ulta kyun lagta hai**
+**Kab rukna hai?** Main deewar pe khada hoon, peeche samundar. Aage ka paani mere upar se peeche tabhi jaayega jab aage wali deewar mujhse chhoti NA ho.
 
 ```
-Hum samundar se andar chal rahe hain. Asli paani ulti taraf behta hai: padosi se MERE pe girega.
-To padosi mujhse bada ya barabar hona chahiye.
-
-(0,2) = 2 se neeche (1,2) = 3 :   2 > 3 nahi, aage jao.    3 pe gira paani 2 pe aayega, wahan se PACIFIC
-(0,4) = 5 se neeche (1,4) = 4 :   5 > 4, ruk jao.          4 pe gira paani 5 pe chadh nahi sakta
+2 se 9 pe :     peeche 2, aage 9        9 ka paani 2 pe girega, samundar tak       aage badho
+8 se 1 pe :     peeche 8, aage 1        1 ka paani 8 pe chadh nahi sakta           ruko
 ```
 
-`heights[newRow][newCol]` bheja to padosi apne aap se tulna karega (hamesha chalega), aur newRow bahar bhi ho sakta.
+**TEMPLATE** (n = row, m = col, jaise SURROUNDED me. CODE me ulta naam hai: m row, n col)
+
+```
+for j = 0 se m - 1
+    DFS(0, j,      INT_MIN, pacific)          upar
+    DFS(n - 1, j,  INT_MIN, atlantic)         neeche
+for i = 0 se n - 1
+    DFS(i, 0,      INT_MIN, pacific)          left
+    DFS(i, m - 1,  INT_MIN, atlantic)         right
+
+for har cell
+    if (pacific[i][j] && atlantic[i][j])   ans me daalo
+
+DFS(row, col, prev, vis)                      prev = peeche wali deewar. Samundar ki koi deewar nahi, INT_MIN
+    if (row < 0 || row >= n || col < 0 || col >= m)  return         bahar wali jaanch PEHLE
+    if (prev > heights[row][col] || vis[row][col])  return          peeche wali badi, ya ghoom chuke
+    vis[row][col] = true
+    for (it : dirs)
+        newRow = row + it[0],  newCol = col + it[1]
+        DFS(newRow, newCol, heights[row][col], vis)                 ab meri deewar peeche wali ban gayi
+```
 
 [CODE](../13_GRAPHS/15_pacific_atlantic.cpp)
 
