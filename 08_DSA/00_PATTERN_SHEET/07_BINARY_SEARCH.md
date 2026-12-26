@@ -383,36 +383,34 @@ return nums[low]
 
 ## 10. FIND MINIMUM IN ROTATED SORTED ARRAY II (LC-154)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number (ab DOHRAYE bhi) kisi jagah se ghuma hua · **LAUTANA:** sabse chhota NUMBER (index nahi)
+Wahi sawaal, bas ab number DOHRAYE bhi ho sakte hain.
 
 ```
-Input:  nums = [3,1,3,3,3]
-Output: 1
+[3, 1, 3, 3, 3]   ->   1
 ```
 
-**Pehchaan:** Find Min hi hai. Naya sirf ek case: mid aur high BARABAR nikle to pata nahi sabse chhota kidhar hai.
-
-**Upar FIND MIN copy kar, bas:**
+**Upar FIND MIN copy kar, bas ek case aur:**
 
 ```
-else if (nums[mid] < nums[high])             pehle yahan sirf else tha
-    high = mid;
-else
-    high--;                                  barabar: high wala number mid pe bhi rakha hai, kuch khota nahi
+if (nums[mid] > nums[high])        low = mid + 1
+else if (nums[mid] < nums[high])   high = mid
+else                               high--               mid aur high BARABAR
 ```
 
-**Barabar pe `high--` hi kyun, `low++` kyun nahi**
+<ins>**TRICK: mid aur high barabar aa jaayein to aadha mat phenko, sirf `high--`.**</ins>
 
 ```
-3 1 3 3 3        mid 2 (3), high 4 (3) barabar.   sabse chhota LEFT me hai
-2 2 2 0 2        mid 2 (2), high 4 (2) barabar.   sabse chhota RIGHT me hai
-                 dono me mid aur high same dikhte hain, isliye aadha nahi phenk sakte. Ek hi hatao
+3 1 3 3 3       mid = 3, high = 3       chhota LEFT me hai
+2 2 2 0 2       mid = 2, high = 2       chhota RIGHT me hai
 
-high--  :  3 1 3 3 3 pe high 4 -> 3.  mid 1 (1) chhota, high = 1.  mid 0 (3) bada, low = 1.   jawab 1
-low++   :  low 0 -> 1, phir mid 2 (3), high 4 (3) barabar, low 1 -> 2.  Index 1 wala 1 gaya.  jawab 3
+barabar pe pata hi nahi kidhar jaayein.  Par high ko hatane me nuksaan nahi: wahi number mid pe bhi rakha hai
 ```
 
-High ki copy mid pe pakki hai (abhi dekha). Low ki copy kahin hai ya nahi, pata nahi.
+**`low++` kyun nahi?** Compare mid aur high ko kiya hai, low ko dekha hi nahi. Wo khud sabse chhota ho sakta hai.
+
+```
+[1, 3, 3]       mid 3, high 3 barabar.  low++ kiya to 1 hi nikal gaya, jawab 3.   Sahi 1
+```
 
 [CODE](../07_BINARY_SEARCH/19_find_min_rotated_II.cpp)
 
