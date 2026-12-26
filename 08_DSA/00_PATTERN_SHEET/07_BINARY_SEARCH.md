@@ -790,6 +790,17 @@ soldier 2 :   2 x 3 = 6 tak.      18, 7, 9 teeno bade                     koi na
 Sorted line me sabse bada farak hamesha KINARE pe milta hai: ya sabse chhota, ya 3 guna tak ka sabse bada. Bas ye do dekho.
 
 ```
+dummy = 2 7 9 18
+
+soldier 7  :  limit 21, j = 3.    18 tak 11,  2 tak 5        diff bada       18
+soldier 18 :  limit 54, j = 3.    18 tak 0,   2 tak 16       diff2 bada      2
+soldier 2  :  limit 6.   mid 1 (7) > 6, high = 0.   low 0, high 0:  mid 0 (2) <= 6, j = 0        0
+              while (low < high) hota to yahin ruk jaata, index 0 dekha hi nahi, j = -1, dummy[-1] bahar
+
+1 2 3 4 5, soldier 3 :  5 tak 2,  1 tak 2,  barabar          bada wala       5
+```
+
+```
 dummy = nums ki copy, sort           copy kyun: jawab original order me dena hai
 for har nums[i]
     limit = 3 * nums[i]
