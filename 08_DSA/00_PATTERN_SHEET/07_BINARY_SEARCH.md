@@ -555,77 +555,59 @@ return nums[high]
 
 ---
 
+## JAWAB PE BINARY SEARCH: high hilaun ya low?
+
+Agle 5 sawaal me dhoondhna array me nahi, JAWAB me hai. Rattna kuch nahi, sawaal khud bolta hai:
+
+```
+sabse KAM maanga        ek mil gaya, to aur KAM dhoondho          high = mid - 1
+sabse ZYADA maanga      ek mil gaya, to aur ZYADA dhoondho        low = mid + 1
+```
+
+`if` wala pata lag gaya to `else` apne aap uska ulta. Alag se sochna nahi.
+
+```
+Koko        sabse KAM speed                               high = mid - 1
+Ship        sabse KAM capacity                            high = mid - 1
+Split       sabse bade hisse ko KAM karo                  high = mid - 1
+Bouquets    sabse KAM din                                 high = mid - 1
+Cows        sabse kam distance ko ZYADA karo              low = mid + 1
+```
+
+---
+
 ## 14. KOKO EATING BANANAS (LC-875)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** piles (kelon ke dher) + h ghante · **SHART:** ek ghante me EK hi dher se k kele (kam bache to bas wahi), saare h ghante me khatam · **LAUTANA:** sabse KAM speed k
+Kelon ke dher hain aur `h` ghante. Ek ghante me EK hi dher se `k` kele khaati hai, kam bache to bas wahi, doosre dher pe nahi jaati. Sab h ghante me khatam ho jaaye, aisi sabse KAM speed kitni?
 
 ```
-Input:  piles = [3,6,7,11], h = 8
-Output: 4
+piles = [3, 6, 7, 11],  h = 8   ->   4
 ```
 
-**Pehchaan:** "kam se kam X jisse kaam ho jaaye", aur X badhane se kaam aasaan hi hota hai. To jawab ki line aisi dikhti hai:
-
 ```
-speed :   1     2     3   |   4     5     6   ...   11
-         nahi  nahi  nahi |  HAAN  HAAN  HAAN  ...  HAAN          pehla HAAN chahiye
-```
-
-Array pe nahi, SPEED pe BS: mid pe ek baar check karo, aadhi line phenko.
-
-**MATHS:** ek dher ke ghante = kele / speed, UPAR ki taraf round (ceil). 7 kele, speed 3 = 3 ghante: aakhri 1 kele ka bhi poora ghanta.
-
-**TEMPLATE** (yahi aage Ship, Split Array, Bouquets, Cows me copy hoga)
-
-```diff
-  int low = 1;                                 0 nahi: speed 0 pe kele kabhi khatam nahi, aur 0 se bhaag
-  int high = *max_element(begin(piles), end(piles));     isse tez ka fayda nahi: har dher 1 ghante me
-  int ans = -1;
-
-  while (low <= high)
-      int mid = low + (high - low) / 2;        mid = SPEED
-
-      if (solve(piles, h, mid))
-          ans = mid;                           HAAN: ye jawab ho sakta hai, likh lo
-          high = mid - 1;                      isse chhoti speed bhi HAAN ho sakti hai, LEFT dekho
-      else
-          low = mid + 1;                       NAHI: mid aur usse chhoti sab nahi
-
-  return ans;
-
-  bool solve(piles, h, mid):                   is speed se h ghante me ho gaya?
-      long long hours = 0;                     bade dher pe jod int me nahi samaata
-      for (int i = 0; i < piles.size(); i++)
--         hours += ceil((double)piles[i] / mid);
-      return hours <= h;
+speed 6 :   1 + 1 + 2 + 2 =  6 ghante      ho gaya        ans = 6,  aur kam try karo
+speed 3 :   1 + 2 + 3 + 4 = 10 ghante      nahi hua       speed badhao
+speed 4 :   1 + 2 + 2 + 3 =  8 ghante      ho gaya        ans = 4,  aur kam: kuch bacha nahi
 ```
 
-**Ye laal kyun:** `(double)` na ho to int / int pehle hi neeche kat jaata hai, uske baad ceil ke paas kaatne ko kuch bachta nahi.
+**TEMPLATE**
 
 ```
-7 kele, speed 3 :   ceil(7 / 3)          =  ceil(2)     =  2        galat
-                    ceil((double)7 / 3)  =  ceil(2.33)  =  3        sahi
+low = 1,  high = sabse bada dher
 
-bina (double) ke [3,6,7,11], h = 8 pe speed 3 bhi "ho gaya" bolta (1 + 2 + 2 + 3 = 8), jawab 3 aata.  Sahi 4
-bina double wala tareeka:  (piles[i] + mid - 1) / mid,   jaise (7 + 3 - 1) / 3 = 3
+BINARY SEARCH
+    if (solve(piles, h, mid))
+        ans = mid
+        high = mid - 1
+    else
+        low = mid + 1
+return ans
+
+solve
+    for har dher
+        hours += ceil((double)piles[i] / mid)        7 kele, speed 3 = 2.33, yaani 3 ghante
+    return hours <= h                                (double) na lagaya to 7 / 3 pehle hi 2 ban jaata
 ```
-
-**ans kahan likhte, aur `mid - 1` / `mid + 1` kyun**
-
-```
-speed (mid)     ghante                    8 me hona hai
-
-    6           1 + 1 + 2 + 2 = 6         HAAN        ans = 6,  high = 5
-    3           1 + 2 + 3 + 4 = 10        NAHI        low = 4
-    4           1 + 2 + 2 + 3 = 8         HAAN        ans = 4,  high = 3
-
-low 4 > high 3, ruko.   jawab 4
-```
-
-- **ans hamesha HAAN wali shaakh me.** Jo aakhri baar likha gaya wahi jawab.
-- **`mid - 1` / `mid + 1`, `mid` nahi:** HAAN pe mid ans me likha ja chuka, NAHI pe mid kaam ka nahi. Dono me mid ko range se nikaalo.
-- **"kam se kam" = pehla HAAN:** HAAN pe LEFT jao, `high = mid - 1`.
-- **"zyada se zyada" = aakhri HAAN:** HAAN pe RIGHT jao, `low = mid + 1` (Cows, Soldiers).
 
 **Saare bhai ek nazar me** (shell wahi, sirf ye badalta hai)
 
