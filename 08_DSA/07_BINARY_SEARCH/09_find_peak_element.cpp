@@ -40,7 +40,7 @@ int findPeakElement(vector<int> &nums)
         {
             low = mid + 1;
         }
-        else if (nums[mid] > nums[mid + 1])
+        else
         {
             high = mid; // important
         }

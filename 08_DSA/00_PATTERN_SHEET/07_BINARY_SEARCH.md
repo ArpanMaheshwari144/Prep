@@ -449,10 +449,10 @@ low == high         jawab 2
 while (low < high)
     if (nums[mid] < nums[mid + 1])
         low = mid + 1
-    else if (nums[mid] > nums[mid + 1])
-        high = mid                    mid khud peak ho sakta hai
+    else
+        high = mid                    mid khud peak ho sakta hai, isliye mid - 1 nahi
 
-return low                            INDEX chahiye, number nahi
+return low                            loop rukta hi tab hai jab low == high, to low ya high ek hi baat
 ```
 
 [CODE](../07_BINARY_SEARCH/09_find_peak_element.cpp)
