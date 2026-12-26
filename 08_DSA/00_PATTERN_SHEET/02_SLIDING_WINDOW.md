@@ -370,42 +370,33 @@ Yahan ulta hai. Window THEEK hai tab tak nikaalo, aur length while ke ANDAR likh
 
 ## 10. MINIMUM SIZE SUBARRAY SUM (LC-209)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** positive number + target · **SHART:** lagaatar tukda, jod KAM SE KAM target (>=) · **LAUTANA:** sabse CHHOTE ki length, na mile to 0
+Positive number hain. **Sabse chhota** lagaatar tukda jiska jod target ya usse ZYADA ho, uski length. Na mile to 0.
 
 ```
-Input:  target = 7, nums = [2,3,1,2,4,3]
-Output: 2        ([4,3])
+[2, 3, 1, 2, 4, 3],  target = 7   ->   2      [4 3]
 ```
-
-**Pehchaan:** "sabse chhota" + jod ki shart. Numbers positive hain: andar lo to jod badhega, nikaalo to ghatega, isliye i ko kabhi peeche nahi jaana padta.
 
 **TEMPLATE**
 
 ```
-int sum = 0, i = 0, j = 0;
-int size = INT_MAX;                          0 nahi, warna min hamesha 0 deta
-
-while (j < nums.size())
-    sum += nums[j];
-    while (sum >= target)                    THEEK hai tab tak chhoti karo (parivaar 1 me KHARAB tak)
-        size = min(size, j - i + 1);         while ke ANDAR, nikaalne se PEHLE: abhi window theek hai
-        sum -= nums[i];
-        i++;
-    j++;
-
-return size == INT_MAX ? 0 : size;           koi window bani hi nahi (target 11, sab 1) to 0
+sum = 0,  i = 0,  j = 0,  size = INT_MAX
+while (j < n)   sum += nums[j]
+    while (sum >= target)                        theek hai tab tak chhoti karte jao
+        size = min(size, j - i + 1)              ANDAR, nikaalne se PEHLE
+        sum -= nums[i],  i++
+    j++
+return size == INT_MAX ? 0 : size
 ```
 
-**Length while ke ANDAR kyun, aur `if` kyun nahi**
+**Length while ke ANDAR kyun?** <ins>**Raaste ki har window khud ek jawab hai**</ins>, kyunki shart `>=` hai. Har ek ko naapo, chhoti karte jao:
 
 ```
-nums = 1 4 4,  target = 4
-
-j = 1   [1 4]   sum 5 >= 4     size 2,   1 nikla, sum 4
-        [4]     sum 4 >= 4     size 1,   4 nikla, sum 0, while ruka
-
-while ke baad window khaali hai, wahan likhne ko theek window bachi hi nahi.
-if hota to [1 4] pe ek baar nikaal ke aage badh jaata, [4] akela kabhi nahi naapta.  2 aata, sahi 1.
+j = 3    [2 3 1 2]  8         size 4
+j = 4    [3 1 2 4]  10        size 4
+         [1 2 4]    7         size 3
+j = 5    [2 4 3]    9         size 3
+         [4 3]      7         size 2      <-- sabse chhoti
+         [3]        3         jawab nahi, while ruka.  Yahan naapte to 1 aata, galat
 ```
 
 [CODE](../02_SLIDING_WINDOW/02_min_subarray_len.cpp)
