@@ -405,53 +405,56 @@ j = 5    [2 4 3]    9         size 3
 
 ## 11. MINIMUM WINDOW SUBSTRING (LC-76)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string s + t · **SHART:** s ka lagaatar tukda, t ka har character KAM SE KAM utni baar jitni t me · **LAUTANA:** sabse CHHOTA tukda (string khud), na mile to ""
+`s` ka **sabse chhota** tukda jisme `t` ke saare character hon, kam se kam utni baar. Order koi bhi, beech me faltu chalega. Tukda khud lautao, na mile to "".
 
 ```
-Input:  s = "ADOBECODEBANC", t = "ABC"
-Output: "BANC"
+s = "ADOBECODEBANC",  t = "ABC"   ->   "BANC"
+
+[ADOBEC] 6      [CODEBA] 6      [BANC] 4
 ```
 
-**Pehchaan:** "sabse chhoti window jisme ye sab ho" = theek upar wala while, bas "theek" jaanchne ko ek map aur ek ginti.
-`mp` = kaun character abhi kitna CHAHIYE. `count` = kul kitne baaki. Har kadam poora map nahi dekhna, `count == 0` bata deta sab mil gaye.
+> [!IMPORTANT]
+> **TRICK: map me "window me kitne HAIN" nahi, <ins>"abhi kitne CHAHIYE"</ins>.** Isliye plus-minus ulta hai:
+>
+> ```
+> t ki list        A 1   B 1   C 1        count = 3   kul kitne baaki
+>
+> mil gaya   ->   list se kaato      mp--
+> haath se gaya -> wapas likho       mp++
+>
+> 0 se upar  =  chahiye          0  =  poora          minus  =  zyada pada hai
+> ```
 
-**TEMPLATE** (yahi aage ALL THREE me copy hoga)
+**TEMPLATE** (dhaancha MIN SIZE SUM ka hi, `sum >= target` ki jagah `count == 0`. Yahi aage ALL THREE me copy hoga)
 
 ```
-unordered_map<char, int> mp;
-for (auto &it : t) mp[it]++;
-int i = 0, j = 0, count = t.size(), minLen = INT_MAX, index = 0;
-
+t ka har character mp++,   count = t.size(),   i = 0,  j = 0,   minLen = INT_MAX,  index = 0
 while (j < s.size())
-    if (mp[s[j]] > 0) count--;               ye chahiye tha, mil gaya
-    mp[s[j]]--;                              if ke BAHAR: faltu character bhi minus me jaate (neeche dekh)
-
-    while (count == 0)                       sab mil gaye, ab chhoti karo
-        int len = j - i + 1;
-        if (len < minLen) { minLen = len; index = i; }       pehle likho: abhi window theek hai
-        mp[s[i]]++;                          aaya tha to --, gaya to ++
-        if (mp[s[i]] > 0) count++;           0 se upar = ye chahiye tha, ab kam pad gaya.  while rukega
-        i++;
-    j++;
-
-return minLen == INT_MAX ? "" : s.substr(index, minLen);     start aur LENGTH.  substr sirf ant me ek baar
+    if (mp[s[j]] > 0) count--                    chahiye tha, mil gaya
+    mp[s[j]]--                                   if ke BAHAR: faltu bhi minus me jaaye, warna nikalte waqt count galat badhega
+    while (count == 0)                           sab mil gaye, chhoti karte jao
+        len = j - i + 1,   len < minLen ho to  minLen = len,  index = i
+        mp[s[i]]++
+        if (mp[s[i]] > 0) count++                phir se chahiye ho gaya, window tooti, while rukega
+        i++
+    j++
+return minLen == INT_MAX ? "" : s.substr(index, minLen)        start aur LENGTH
 ```
 
-**`mp[s[j]]--` if ke BAHAR kyun: faltu character minus me**
+### Bhool gaya? Ek baar chala ke dekh
+
+**B nikla to window theek rahi, C nikla to toot gayi. Kyun?**
 
 ```
-s = A D O B E C O D E B A N C,  t = "ABC"         mp shuru:  A 1,  B 1,  C 1,   count 3
-
-j = 0..5    A mila (count 2),  D O E faltu: -1 -1 -1,  B mila (1),  C mila (0)       [ADOBEC] = 6
-i = 0       A nikla: 0 -> 1, 0 se upar = chahiye tha, count 1, while ruka
-j = 6..10   O D E dobara: -2 -2 -2,   B extra: 0 -> -1,   A mila (count 0)           window index 1..10
-i = 1..5    D O nikle: -2 -> -1, faltu the.   B nikla: -1 -> 0, 0 se upar nahi (doosra B andar hai).
-            E nikla.   C nikla: 0 -> 1, count 1, while ruka                          sabse chhoti ab bhi 6
-j = 11, 12  N faltu,  C mila (count 0)
-i = 6..9    O D E nikle,  [BANC] = 4, index 9.   B nikla: 0 -> 1, count 1
-
-minus = "zaroorat se zyada pada hai".  Aise character nikalte waqt ++ hoke bhi 0 se upar nahi aate,
-isliye count nahi badhta.  -- if ke andar hota to D nikalte hi 0 -> 1 ho jaata, count galat badh jaata.
+                              A    B    C    count
+shuru                         1    1    1      3
+A, B, C mile                  0    0    0      0      [ADOBEC] 6
+A nikla                       1    0    0      1      A phir chahiye, window tooti
+aage doosra B aaya            1   -1    0      1      B zyada ho gaya
+A mila                        0   -1    0      0      phir theek
+pehla B nikla                 0    0    0      0      ek B abhi bhi andar hai, window THEEK      [CODEBA] 6
+C nikla                       0    0    1      1      C ek hi tha, ab chahiye, window TOOTI
+C mila                        0    0    0      0      chhoti karte gaye                          [BANC] 4
 ```
 
 [CODE](../02_SLIDING_WINDOW/11_min_window_substring.cpp)
