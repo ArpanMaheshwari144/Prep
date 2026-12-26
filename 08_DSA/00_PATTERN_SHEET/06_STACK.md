@@ -467,39 +467,30 @@ return khule + akele
 
 ## 14. MIN STACK (LC-155)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** stack: push, pop, top, getMin (abhi stack me sabse chhota) · **SHART:** chaaron O(1)
+Normal stack hi hai: push, pop, top. Bas ek kaam aur: `getMin()` = abhi stack me jo pada hai, usme sabse chhota kaun. Wo bhi O(1), yaani poora stack dhoondhna mana.
 
 ```
-Input:  push(5) push(3) push(7) getMin() pop() getMin() pop() getMin()
-Output: 3, 3, 5
+push 5, push 3, push 7      stack me 5 3 7       getMin = 3
+pop, pop                    stack me 5           getMin = 5
 ```
 
-**Pehchaan:** min bhi O(1) me chahiye, aur pop ke baad PURANA min wapas aana chahiye.
+**Dikkat:** ek variable me sabse chhota = 3 rakh liya. 3 pop ho gaya, ab 5 kahan se laayein? Purana wala to mita diya.
 
-**Stack me:** JODI {val, yahan tak ka min}.
+<ins>**TRICK: har number ke saath uske time ka sabse chhota bhi rakh do: {number, yahan tak ka sabse chhota}.**</ins>
+
+```
+push 5     {5, 5}      akela hai, khud hi sabse chhota
+push 3     {3, 3}      3 aur neeche wala 5, chhota 3
+push 7     {7, 3}      7 aur neeche wala 3, chhota 3
+```
 
 **TEMPLATE**
 
 ```
-stack<pair<int, int>> st;
-
-push(val):
-    int minVal = st.empty() ? val : min(st.top().second, val);       khaali pe top mat padho
-    st.push({val, minVal});
-
-pop():       st.pop();
-top():       return st.top().first;
-getMin():    return st.top().second;
-```
-
-**Ek akela `min` variable kyun nahi**
-
-```
-push 5, 3, 7   stack:  {5,5}  {3,3}  {7,3}        min 3
-pop            {7,3} gaya                         min 3
-pop            {3,3} gaya                         min 5, neeche wali jodi me pehle se likha tha
-
-ek hi variable hota to 3 pe atka rehta: purana 5 wapas kahan se aata?
+push:     x = stack khaali ? val : min(val, st.top().second)       x = yahan tak ka sabse chhota
+          st.push({val, x})
+top:      st.top().first
+getMin:   st.top().second
 ```
 
 [CODE](../06_STACK/02_min_stack.cpp)
