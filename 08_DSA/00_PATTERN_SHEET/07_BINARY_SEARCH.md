@@ -223,44 +223,39 @@ get
 
 ## 6. LOWER / UPPER BOUND (C++ STL)
 
-Sirf SORTED list pe. Andar BS hi chalta hai. x list me na bhi ho to bata deta hai x kahan baithta.
+Sirf SORTED list pe. Left se chalo, jo PEHLA number shart poori kare uska INDEX. Mila to wahin ruko.
+
+<ins>**lower_bound(x) = pehla number jo `>= x`**</ins> (barabar bhi chalega)
+
+<ins>**upper_bound(x) = pehla number jo `> x`**</ins> (barabar nahi chalega)
 
 ```
-Input:  v = [2,4,4,7,9], x = 4
-Output: lower_bound = 1, upper_bound = 3
+index :   0    1    2    3    4
+v     :   10   20   20   30   40          x = 20
+
+lower_bound(20)                           upper_bound(20)
+index 0 :  10 >= 20   nahi                index 0 :  10 > 20   nahi
+index 1 :  20 >= 20   haan, ruko          index 1 :  20 > 20   nahi, barabar hai
+           jawab 1                        index 2 :  20 > 20   nahi, barabar hai
+                                          index 3 :  30 > 20   haan, ruko
+                                                     jawab 3
 ```
 
-**Pehchaan:** "x se chhote kitne / bade kitne / barabar bhi gino". Ginti chahiye, isliye index kaam ka hai.
+**Ginti isse kaise banti hai**
+
+```
+10 | 20   20   30   40        20 se CHHOTE  =  line ke left me 1     =  lower_bound
+10   20   20 | 30   40        20 se BADE    =  line ke right me 2    =  n - upper_bound  =  5 - 3
+```
 
 **TEMPLATE**
 
 ```
-int lb = lower_bound(v.begin(), v.end(), x) - v.begin();       pehla >= x ka index
-int ub = upper_bound(v.begin(), v.end(), x) - v.begin();       pehla >  x ka index
+lb = lower_bound(v.begin(), v.end(), x) - v.begin()
+ub = upper_bound(v.begin(), v.end(), x) - v.begin()
 
-                          2 | 4  4  7  9        lb = 1
-                          2  4  4 | 7  9        ub = 3
-
-x se CHHOTE                lb          1     (2)
-x se CHHOTE YA BARABAR     ub          3     (2, 4, 4)
-x se BADE                  n - ub      2     (7, 9)
-x se BADE YA BARABAR       n - lb      4     (4, 4, 7, 9)
+koi na mile (x = 50)  ->  n deta hai, yahan 5.  -1 nahi
 ```
-
-- **Bound INDEX deta hai, ginti nahi.** Left wale = index hi. Right wale = n - index.
-- **Koi na mile to n, -1 kabhi nahi:** lower_bound(10) = 5.
-- **First and Last se jod:** [5,7,7,8,8,10] me lower_bound(8) = 3 (pehla 8), upper_bound(8) = 5 (aakhri 8 ke theek baad).
-
-**"Barabar aaye to hamesha lower_bound" kyun nahi**
-
-```
-[1, 3, 5, 5, 5, 8, 10]      5 se CHHOTE YA BARABAR kitne?      asli jawab 5
-
-upper_bound(5) = 5          sahi:  barabar wale left me gine gaye
-lower_bound(5) = 2          galat: teeno 5 chhoot gaye
-```
-
-Barabar wale kis TARAF ginne hain (chhote ke saath ya bade ke saath), wahi bound chunta hai.
 
 Code file nahi, ye STL hai. Chalta hua neeche MAX TEAM SIZE me.
 
