@@ -330,6 +330,8 @@ BINARY SEARCH
     if (nums[mid] == target)   return mid
 
     if (nums[low] <= nums[mid])                              left sorted hai
+                                                             <= kyun : [7] me low aur mid EK HI khaane pe, 7 <= 7
+                                                             sirf < likha to andar aata hi nahi
         if (target >= nums[low] && target <= nums[mid])
             high = mid - 1                                   isi me hai
         else
