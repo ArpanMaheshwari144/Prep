@@ -67,23 +67,18 @@ Bas do faisle: **NEXT = loop seedha, PREV = loop ulta. GREATER = `<`, SMALLER = 
 
 ## 2. DAILY TEMPERATURES (LC-739)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** har din ka temperature · **LAUTANA:** naya array: har din ke RIGHT me pehla usse GARAM din kitne din baad, yaani DISTANCE. Na mile to 0
+Har din ke baad usse GARAM din kitne din baad aata? Na aaye to 0.
 
 ```
-Input:  temps = [73, 74, 75, 71, 69, 72, 76, 73]
-Output: [1, 1, 4, 2, 1, 1, 0, 0]
+[73, 74, 75, 71, 69, 72, 76, 73]   ->   [1, 1, 4, 2, 1, 1, 0, 0]
 ```
-
-**Pehchaan:** agla bada hi hai, bas number nahi, DOORI maangi.
 
 **Upar NEXT GREATER copy kar, bas:**
 
 ```
-vector<int> ans(n, 0);                       -1 nahi: garam din na mile to 0 chahiye
-ans[topp] = i - topp;                        value ki jagah doori. 72 (din 5) aaya: ans[4] = 1, ans[3] = 5 - 3 = 2
+vector<int> ans(n, 0);                       na mile to 0
+ans[topp] = i - topp;                        value ki jagah doori
 ```
-
-Stack me INDEX isiliye kaam aaya: doori `i - topp` sirf index se nikalti hai.
 
 [CODE](../06_STACK/04_daily_temperatures.cpp)
 
