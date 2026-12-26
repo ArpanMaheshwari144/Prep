@@ -196,6 +196,24 @@ Bars ki height di hai, har bar ki width 1. Sabse bade rectangle ka AREA do.
 
 Har bar pe khade ho: left aur right me tab tak phailo jab tak usse CHHOTA bar na mile. Yaani Previous Smaller + Next Smaller.
 
+**NS / PS yaad na aaye to: ek bar pakdo, uske saath CHALO, dekho kahan ruka**
+
+```
+index    0  1  2  3
+height   3  5  4  1
+
+3 ko right chalao    5 bada, chalo.  4 bada, chalo.  1 CHHOTA, ruk gaya      ->  yahi NEXT SMALLER,  index 3
+3 ko left chalao     koi hai hi nahi                                         ->  yahi PREVIOUS SMALLER,  -1
+
+bar      right me ruka      left me ruka      chaudai            area
+ 3       index 3            -1                3 - (-1) - 1 = 3    9     sabse bada
+ 5       index 2            index 0           2 - 0 - 1    = 1    5     5 ke theek bagal me hi 4 chhota hai, 1 tak mat bhaago
+ 4       index 3            index 0           3 - 0 - 1    = 2    8
+ 1       4 (array khatam)   -1                4 - (-1) - 1 = 4    4
+```
+
+Stack bas isi chaal ko tez karta hai.
+
 **Upar NEXT SMALLER aur PREVIOUS SMALLER dono copy kar, bas:**
 
 ```diff
