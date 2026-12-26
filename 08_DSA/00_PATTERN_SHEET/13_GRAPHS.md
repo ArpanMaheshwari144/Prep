@@ -444,7 +444,7 @@ return topo.size() == numCourses       chakkar wale kabhi 0 pe nahi aate, size c
 
 `vis` nahi chahiye: node ek hi baar 0 pe aata hai.
 
-[CODE](../13_GRAPHS/06_course_schedule.cpp) (is file me `u = it[0]`, `v = it[1]` hai, teer ulte. Jawab same: chakkar ulta karo to bhi chakkar)
+[CODE](../13_GRAPHS/06_course_schedule.cpp)
 
 ---
 

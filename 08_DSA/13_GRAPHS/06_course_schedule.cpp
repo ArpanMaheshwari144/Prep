@@ -32,8 +32,8 @@ bool canFinish(int numCourses, vector<vector<int>> &prerequisites)
     vector<int> inDegree(numCourses, 0);
     for (auto &it : prerequisites)
     {
-        int u = it[0];
-        int v = it[1];
+        int u = it[1]; // jo PEHLE hona hai
+        int v = it[0];
 
         adj[u].push_back(v); // u -> v edge
         inDegree[v]++;       // v ka ek prereq badha
@@ -83,8 +83,8 @@ int main()
     vector<vector<int>> p3 = {{1, 0}, {2, 1}, {3, 2}};
     vector<vector<int>> p4 = {{0, 1}, {1, 2}, {2, 0}};
 
-    // ── VISUAL ([a,b] = directed edge a->b; CYCLE ho to false) ──
-    //  p4(n=3):  0->1->2->0  (loop = cycle)   -> FALSE   (p3 = chain 3->2->1->0 -> TRUE)
+    // ── VISUAL ([a,b] = b pehle, to edge b->a; CYCLE ho to false) ──
+    //  p4(n=3):  0->2->1->0  (loop = cycle)   -> FALSE   (p3 = chain 0->1->2->3 -> TRUE)
 
     cout << canFinish(2, p1) << " (expected 1)\n";
     cout << canFinish(2, p2) << " (expected 0)\n";
