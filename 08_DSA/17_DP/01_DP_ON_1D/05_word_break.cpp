@@ -42,10 +42,10 @@ bool solve(int index, string s, unordered_set<string> &st, vector<int> &dp)
         return dp[index];
     }
 
-    for (int i = 1; i <= s.size(); i++)
+    for (int length = 1; length <= s.size(); length++)
     {
-        string temp = s.substr(index, i);
-        if (st.find(temp) != st.end() && solve(index + i, s, st, dp))
+        string temp = s.substr(index, length);
+        if (st.find(temp) != st.end() && solve(index + length, s, st, dp))
         {
             return dp[index] = true;
         }
