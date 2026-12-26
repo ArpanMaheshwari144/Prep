@@ -545,34 +545,45 @@ empty:    input aur output DONO khaali
 
 ## 16. EVALUATE REVERSE POLISH NOTATION (LC-150)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** token (string) ki list: number ya operator (+ - * /) · **SHART:** operator apne dono number ke BAAD aata · **LAUTANA:** hisaab ka jawab, ek number
+Hisaab ulte tareeke se likha hai: operator apne dono number ke BAAD aata hai. Jawab nikaalo.
 
 ```
-Input:  tokens = ["4", "13", "5", "/", "+"]
-Output: 6        (13 / 5 = 2,  4 + 2 = 6)
+["4", "13", "5", "/", "+"]   ->   6          13 / 5 = 2,   4 + 2 = 6
 ```
 
-**Pehchaan:** operator ko hamesha sabse BAAD wale do number chahiye = stack.
+<ins>**TRICK: operator aaya to use sabse BAAD wale do number chahiye = stack ke top ke do. Jawab wapas stack me.**</ins>
 
-**Stack me:** number. Operator aaya to do nikaalo, jawab wapas daalo.
+```
+aaya      kya hua                             stack (right wala = top)
+ 4        number, push                        4
+ 13       number, push                        4 13
+ 5        number, push                        4 13 5
+ /        5 nikla, 13 nikla.  13 / 5 = 2      4 2
+ +        2 nikla, 4 nikla.   4 + 2 = 6       6
+```
+
+**Pehle nikla wo `b`, baad me nikla wo `a`. Kyun?**
+
+```
+"/" pe stack me top 5 hai, uske neeche 13.  Chahiye 13 / 5
+
+b = 5,  a = 13      a / b = 13 / 5 = 2       sahi
+ulta liya to                5 / 13 = 0       galat
+```
 
 **TEMPLATE**
 
 ```
-for (auto &token : tokens)
-    if (token == "+" || token == "-" || token == "/" || token == "*")
-        int b = st.top();  st.pop();         pehle nikla wo b
-        int a = st.top();  st.pop();
-        int ans = solve(a, b, token);        solve = token dekh ke a + b, a - b, a / b, a * b
-        st.push(ans);
+for har token
+    if (operator)
+        b = st.top(),  pop
+        a = st.top(),  pop
+        st.push(solve(a, b, token))          solve: token dekh ke a + b, a - b, a * b, a / b
     else
-        st.push(stoi(token));
+        st.push(stoi(token))                 token string hai, number banao
 
-return st.top();
+return st.top()
 ```
-
-`b` pehle kyun: "/" aaya to stack me upar 5 tha, neeche 13. Chahiye 13 / 5 = 2. Ulta kiya to 5 / 13 = 0.
-C++ ka int `/` zero ki taraf kaatta hai: 13 / 5 = 2, -7 / 2 = -3.
 
 [CODE](../06_STACK/14_evaluate_reverse_polish_notation.cpp)
 
