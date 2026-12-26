@@ -148,7 +148,11 @@ i = 4 :      vis hai,    chhodo
 for i = 0 se n - 1                     sirf 0 se chalte to 3, 4 dikhte hi nahi
     if (!vis[i])
         count++                        if ke ANDAR, warna har banda gin jaata, jawab 5
-        i se BFS                       poora group mark ho jaata
+        q.push(i),  vis[i] = true
+        while (!q.empty())             PATH EXISTS wala BFS, poora group mark ho jaata
+            node = front, pop
+            for har padosi adj[node] me
+                if (!vis[padosi])  vis[padosi] = true,  q.push(padosi)
 return count
 ```
 
