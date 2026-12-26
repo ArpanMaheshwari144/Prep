@@ -107,45 +107,25 @@ for (int i = 0; i < 2 * n; i++)              do chakkar. ans ka size n hi
 
 ## 4. ONLINE STOCK SPAN (LC-901)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** `next(price)`, daam ek-ek din aata · **LAUTANA:** har baar span = aaj ko mila ke peeche kitne LAGAATAR din ka daam aaj se kam ya BARABAR
+Daam ek-ek din aata. Har din batao: aaj ko mila ke peeche kitne LAGAATAR din ka daam aaj se kam <ins>**ya BARABAR**</ins> tha.
 
 ```
-Input:  next: 80, 60, 70, 60, 75
-Output: 1, 1, 2, 1, 4
+80, 60, 70, 60, 75   ->   1, 1, 2, 1, 4
 ```
 
-**Pehchaan:** peeche ke chhote din nigalne hain = Next Greater wala pop. Bas poora array haath me nahi.
-
-**Stack me:** JODI {price, span}. Index nahi: jo din nikal gaya uski ginti uske nigalne wale ke paas rehni chahiye.
+Stack me JODI {price, span}.
 
 **Upar NEXT GREATER ka pop / push copy kar, bas:**
 
 ```diff
-  stack<pair<int, int>> st;                    next() ke BAHAR, warna har din khaali milega
+  stack<pair<int, int>> st;                            next() ke BAHAR, warna har din khaali milega
 
-  int span = 1;                                aaj ka din khud bhi gino
-- while (!st.empty() && st.top().first <= price)       Next Greater me < tha. Yahan <=
-      span += st.top().second;                 wo apne peeche walon ko pehle hi nigal chuka, uska span jodo
+  int span = 1;                                        aaj ka din khud bhi gino
+- while (!st.empty() && st.top().first <= price)       = kyun: sawaal ne BARABAR wale din bhi maange
+      span += st.top().second;                         75 aaya: 70 ka span 2 hai (60 usi me gina hua), poora 2 jodo
       st.pop();
   st.push({price, span});
   return span;
-```
-
-**Ye laal kyun:** sawaal "kam ya BARABAR" bolta hai, aur Next Greater se copy karte waqt `<` hi reh jaata hai.
-
-```
-next: 5, 5, 6        sahi 1, 2, 3
-<=  :  1, 2, 3       doosre 5 ne pehle 5 ko gin liya
-<   :  1, 1, 3       doosre 5 ne pehle 5 ko nahi gina
-```
-
-```
-aaya     nikla            span                stack
- 80      koi nahi         1                   {80,1}
- 60      koi nahi         1                   {80,1} {60,1}
- 70      60               1 + 1 = 2           {80,1} {70,2}
- 60      koi nahi         1                   {80,1} {70,2} {60,1}
- 75      60, phir 70      1 + 1 + 2 = 4       {80,1} {75,4}
 ```
 
 [CODE](../06_STACK/11_online_stock_span.cpp)
