@@ -417,33 +417,23 @@ reverse(ans)
 
 ## 12. VALID PARENTHESES (LC-20)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string, sirf ( ) [ ] { } · **SHART:** har khula bracket sahi type se aur sahi order me band · **LAUTANA:** haan / na (true / false)
+String me sirf `( ) [ ] { }`. Har khula bracket sahi type se aur sahi order me band hota hai? true / false.
 
 ```
-Input:  s = "([)]"
-Output: false        ( khula, [ khula, par ) aaya jabki sabse upar [ khula hai
+"([)]"   ->   false          ) aaya, par sabse baad me [ khula tha
 ```
 
-**Pehchaan:** band wale ko hamesha sabse BAAD wala khula chahiye = stack.
-
-**Stack me:** khule bracket.
-
-**TEMPLATE**
+<ins>**TRICK: band wale ko hamesha sabse BAAD wala khula chahiye = stack ka top.**</ins>
 
 ```
-for (auto &it : s)
-    if (it == '(' || it == '[' || it == '{')
-        st.push(it);
+for har bracket
+    if (khula)   push
     else
-        if (st.empty()) return false;        band aaya aur rakha kuch nahi. st.top() mat chhoo, crash
-        char ch = st.top();
-        st.pop();
-        if ((ch == '(' && it == ')') || (ch == '[' && it == ']') || (ch == '{' && it == '}'))
-            continue;
-        else
-            return false;                    ) aaya, top pe [ tha
+        if (stack khaali)            return false        ")" : khula koi tha hi nahi
+        if (top se jodi nahi bani)   return false
+        pop
 
-return st.empty();                           true nahi: "(" me khula bacha reh jaata, wo false hai
+return stack khaali hai?                                 "(" : khula bacha reh gaya, to false
 ```
 
 [CODE](../06_STACK/01_valid_parentheses.cpp)
@@ -452,29 +442,23 @@ return st.empty();                           true nahi: "(" me khula bacha reh j
 
 ## 13. MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string, sirf ( aur ) · **SHART:** bracket jod ke valid banao · **LAUTANA:** sabse kam kitne bracket jodne padenge
+String me sirf `(` aur `)`. Kam se kam kitne bracket jodein ki valid ho jaaye?
 
 ```
-Input:  s = "()))(("
-Output: 4        (do ) akele, do ( khule)
+"()))(("   ->   4            do ) akele, do ( khule
 ```
 
-**Pehchaan:** bracket ek hi tarah ka hai, to "kaunsa khula" yaad rakhne ki zaroorat nahi. Stack nahi, do ginti.
-
-**TEMPLATE**
+<ins>**TRICK: bracket ek hi type ka hai, to stack nahi, do ginti: kitne `(` khule, kitne `)` akele.**</ins>
 
 ```
-int open_needed = 0;                         akele ) : inhe pehle ( chahiye tha
-int close_needed = 0;                        khule ( : inka ) aana baaki
+for har bracket
+    if (khula)
+        khule++
+    else                             band aaya
+        if (khule > 0)   khule--     jodi ban gayi
+        else             akele++     iske liye khula tha hi nahi
 
-for (auto &it : s)
-    if (it == '(')
-        close_needed++;
-    else
-        if (close_needed > 0) close_needed--;
-        else                  open_needed++;         koi khula nahi, ye ) akela
-
-return open_needed + close_needed;           dono bache hue = utne jodne padenge
+return khule + akele
 ```
 
 [CODE](../06_STACK/05_min_add_make_valid.cpp)
