@@ -651,10 +651,25 @@ return sum
 {0, 0} nikla     sum = 0          1 (4),  2 (7) daale
 {4, 1} nikla     sum = 4          2 (3) daala
 {3, 2} nikla     sum = 7          sab jud gaye
-{7, 2} nikla     vis hai, chhodo           continue na ho to 7 phir judta, sum = 14, galat
-                                           (Dijkstra me continue hatao to bhi jawab sahi: wahan sum nahi, sirf dist sasta hone pe badalta)
+{7, 2} nikla     vis hai, chhodo
 
 wt + edge daalte to 2 ka daam 4 + 3 = 7 hota,  sum = 4 + 7 = 11,  galat
+```
+
+**DOUBT: `if (vis[node]) continue` hata dun to? `vis` to dobara true hi hoga, farak kya?**
+
+<ins>**Farak `vis` se nahi, uske NEECHE wali line `sum += wt` se padta hai.**</ins>
+
+```
+{3, 2} nikla     sum = 7           sab jud gaye, yahi jawab hai.   heap me {7, 2} abhi pada hai
+
+{7, 2} nikla     vis[2] = true     pehle se true tha, kuch nahi bigda
+                 sum += 7          sum = 14, ghar 2 ka taar DO baar gin liya, galat
+```
+
+```
+Prim          har nikaalne pe sum badhta hai                     continue ZAROORI
+Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao to bhi jawab sahi, bas chakkar zyada
 ```
 
 [CODE](../13_GRAPHS/16_min_cost_connect_points.cpp)
