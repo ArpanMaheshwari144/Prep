@@ -586,37 +586,27 @@ CARDS         beech ki LENGTH pata (n - k)           JOD dhoondho, sabse kam    
 
 ## 15. FIND ALL ANAGRAMS IN A STRING (LC-438)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string s (badi) + p (chhoti) · **SHART:** s ka lagaatar tukda jo p ka anagram ho · **LAUTANA:** jahan-jahan shuru hua, saare index ki LIST
+`s` badi, `p` chhoti. `s` me jahan-jahan `p` ka anagram hai (wahi character, order koi bhi), un sabke shuru ke index ki list.
 
 ```
-Input:  s = "cbaebabacd", p = "abc"
-Output: [0, 6]        ("cba" aur "bac")
+s = "cbaebabacd",  p = "abc"   ->   [0, 6]      "cba" aur "bac"
 ```
 
-**Pehchaan:** anagram = order nahi, sirf ginti same. Har window ki length p jitni hi = size pakka = `if`.
-Har window ko sort ya naya substr banaya to TLE. Ginti ka map ek jodo, ek ghatao.
+**Pehchaan:** size `p` ne de di = `if`. Order nahi dekhna, sirf ginti same ho = map.
 
-**TEMPLATE** = MAX SUM OF K jaisa, bas jod ki jagah ginti ka map (yahi aage PERMUTATION me copy hoga)
+**TEMPLATE** (MAX SUM OF K hi, jod ki jagah ginti ka map. Yahi aage PERMUTATION me)
 
 ```
-unordered_map<char, int> mp1;                p ki ginti, sirf EK baar
-unordered_map<char, int> mp2;                window ki ginti
-for (int i = 0; i < p.size(); i++) mp1[p[i] - 'a'] += 1;
-
-while (j < s.size())
-    mp2[s[j] - 'a'] += 1;
+mp1 = p ki ginti,   mp2 = window ki ginti
+while (j < s.size())   mp2[s[j]]++
     if (j - i + 1 == p.size())
-        if (mp1 == mp2) ans.push_back(i);    POORI ginti barabar = anagram.  i = window ka shuru
-        mp2[s[i] - 'a']--;
-        if (mp2[s[i] - 'a'] == 0)            0 wali key hatao, warna {e: 0} pada rehta
-            mp2.erase(s[i] - 'a');           aur mp1 == mp2 phir kabhi sach nahi hota
-        i++;
-    j++;
-
-return ans;
+        if (mp1 == mp2)   ans.push_back(i)
+        mp2[s[i]]--,   0 ho gaya to erase,   i++          erase nahi kiya to {e: 0} pada rahega, mp1 == mp2 kabhi sach nahi
+    j++
+return ans
 ```
 
-Min Window me EK map tha (kitna CHAHIYE), usi ko ghatate-badhate the. Yahan DO map, dono barabar size ke, isliye seedha `mp1 == mp2`.
+**MIN WINDOW me EK map tha, yahan DO kyun?** Wahan window me faltu bhi chalta tha, to "kitne chahiye" ginna pada. Yahan size theek `p` jitni hai, faltu ki jagah hi nahi, to seedha dono map barabar dekh lo.
 
 [CODE](../02_SLIDING_WINDOW/08_find_all_anagrams.cpp)
 
@@ -624,34 +614,22 @@ Min Window me EK map tha (kitna CHAHIYE), usi ko ghatate-badhate the. Yahan DO m
 
 ## 16. PERMUTATION IN STRING (LC-567)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string s1 (chhoti) + s2 (badi) · **SHART:** s2 ka lagaatar tukda jo s1 ka koi bhi permutation ho · **LAUTANA:** haan / na
+`s2` me kahin `s1` ka koi permutation hai? Haan / na.
 
 ```
-Input:  s1 = "ab", s2 = "eidbaooo"
-Output: true        ("ba", index 3 se 4)
+s1 = "ab",  s2 = "eidbaooo"   ->   true      "ba"
 ```
 
-**Pehchaan:** permutation = anagram. Upar wala hi sawaal, bas mila ya nahi batana hai.
-
-**Upar FIND ALL ANAGRAMS copy kar, bas:**
+**Upar FIND ALL ANAGRAMS hi hai** (permutation = anagram). Bas index ki list nahi, mila to wahin `true`:
 
 ```diff
-  for (int i = 0; i < s1.size(); i++) mp1[s1[i] - 'a']++;      ginti s1 ki (upar p ki thi)
-- while (j < s2.size())                                        window s2 pe (upar s pe thi)
-      mp2[s2[j] - 'a']++;                                      andar har jagah s2
-      if (j - i + 1 == s1.size())                              size s1 ka
-          if (mp1 == mp2) return true;                         push_back(i) ki jagah
-  return false;                                                loop khatam, kahin nahi mila
+  mp1 = s1 ki ginti
+- while (j < s2.size())                          window hamesha BADE pe, aur yahan bada s2 hai
+      if (mp1 == mp2)   return true              push_back(i) ki jagah
+  return false
 ```
 
-**Ye laal kyun:** window hamesha BADE pe, kyunki dhoondhna bade me hai. Aur naam ulte hain: upar BADA pehle likha tha (s, p), yahan CHHOTA pehle (s1, s2). Aankh band karke s ki jagah s1 likha to ginti aur window ulat jaate hain.
-
-```
-Find All Anagrams     (s, p)        s BADA,  p chhota        window s pe,    mp1 = p ki ginti
-Permutation           (s1, s2)      s1 chhota,  s2 BADA      window s2 pe,   mp1 = s1 ki ginti
-
-ulta likha (window s1 pe, ginti s2 ki) to "ab", "eidbaooo" pe false aata.  Sahi true.
-```
+**Ye laal kyun:** upar bada PEHLE likha tha (`s`, `p`), yahan bada BAAD me (`s1`, `s2`). Aankh band karke copy kiya to window chhote pe chal jaati.
 
 [CODE](../02_SLIDING_WINDOW/09_permutation_in_string.cpp)
 
