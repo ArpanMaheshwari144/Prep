@@ -359,48 +359,41 @@ return mins == 0 ? 0 : mins - 1        ek bhi sada nahi tha to loop chala hi nah
 
 ## 10. WORD LADDER (LC-127)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** beginWord, endWord, wordList · **SHART:** har kadam EK character badlo, beech ka har word list me · **LAUTANA:** sabse chhote raaste me kitne WORD, begin bhi gino (na pahunche to 0)
+Ek word se doosre tak jao. Har baar EK akshar badlo, bana hua word list me hona chahiye. Sabse chhote raaste me kitne word (shuru wala bhi gino)? Na pahunche to 0.
 
 ```
-Input:  beginWord = "hit", endWord = "cog", wordList = ["hot","dot","dog","lot","log","cog"]
-Output: 5        (hit -> hot -> dot -> dog -> cog)
+hot se dog,  list : hot, dog, dot          hot -> dot -> dog          3
 ```
 
-**Pehchaan:** "sabse chhota raasta" = BFS. Backtracking saare raaste ghoomta; BFS me jo pehli baar mila wahi sabse chhota.
-Padosi kahin diye nahi: har character ko a se z badlo, set me mila = padosi.
+**Sabse chhota raasta = BFS.** Padosi `dirs` se nahi milte: har akshar ko a se z badlo, jo set me mila wahi padosi.
+
+```
+{hot, 1} nikla :   dot mila, set se hataya          {dot, 2} daala
+{dot, 2} nikla :   dog mila, set se hataya          {dog, 3} daala        hot dobara nahi, wo pehle hi hata diya
+{dog, 3} nikla :   yahi endWord                     return 3
+```
 
 **TEMPLATE**
 
 ```
-unordered_set<string> st(begin(wordList), end(wordList));     set = list bhi, vis bhi
-q.push({beginWord, 1});                      1: begin khud ek word hai
-st.erase(beginWord);                         warna list me hua to dobara aa jaata
+st = list ka set                       set: har baar poori list nahi ghoomni
+q.push({beginWord, 1}),  st.erase(beginWord)
 
 while (!q.empty())
-    word, steps = q.front();  q.pop();       steps saath me, isliye sz wala loop nahi chahiye
-    if (word == endWord) return steps;
-    for (int i = 0; i < word.size(); i++)
-        char original = word[i];
-        for (char ch = 'a'; ch <= 'z'; ch++)
-            word[i] = ch;
-            if (st.find(word) != st.end())
-                st.erase(word);              mila to set se HATAO: yahi vis hai
-                q.push({word, steps + 1});
-        word[i] = original;                  wapas rakho, phir agla i
-
-return 0;                                    cog list me tha hi nahi
+    word, level = front, pop           level saath me hai, isliye Oranges wala sz loop nahi
+    if (word == endWord)  return level
+    for har index i
+        original = word[i]
+        for ch = 'a' se 'z'
+            word[i] = ch
+            if (word set me hai)
+                st.erase(word)         yahi vis hai
+                q.push({word, level + 1})
+        word[i] = original             wapas rakho, phir agla akshar
+return 0
 ```
 
-**`word[i] = original` aur `erase` kyun**
-
-```
-hit, i = 0 :  ait, bit ... zit.  Wapas 'h' na rakho to "zit" reh jaata,
-              phir i = 1 pe "zot" banta, "hot" kabhi nahi milta
-
-pop {dog, 4} :  cog mila, set se hataya, {cog, 5} daala
-pop {log, 4} :  log se bhi cog banta hai, par set me ab nahi, dobara nahi daala
-pop {cog, 5} :  endWord, return 5
-```
+**Wapas kyun rakhna:** `dot` me i = 0 ke baad `zot` reh jaata. Phir aakhri akshar badalne pe `zog` banta, `dog` kabhi nahi milta.
 
 [CODE](../13_GRAPHS/11_word_ladder.cpp)
 
