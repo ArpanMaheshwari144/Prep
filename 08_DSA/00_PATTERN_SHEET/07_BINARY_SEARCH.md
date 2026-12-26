@@ -344,14 +344,6 @@ BINARY SEARCH
 return -1
 ```
 
-**`=` kyun?** Kabhi `mid`, kabhi target, theek KINARE pe baitha hota hai.
-
-```
-nums[low] <= nums[mid]       [3, 1], target 1       do hi bache to mid = low = 0, dono pe wahi 3.   < likha to -1
-target >= nums[low]          [4,5,6,7,0,1,2], 4     target low pe khud baitha.                      > likha to -1
-target <= nums[high]         [6,7,0,1,2], 2         target high pe khud baitha.                     < likha to -1
-```
-
 [CODE](../07_BINARY_SEARCH/04_search_rotated.cpp)
 
 ---
