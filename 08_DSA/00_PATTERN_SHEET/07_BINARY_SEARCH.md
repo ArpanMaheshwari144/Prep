@@ -349,59 +349,33 @@ return -1
 
 ## 9. FIND MINIMUM IN ROTATED SORTED ARRAY (LC-153)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number (sab alag) kisi jagah se ghuma hua · **SHART:** O(log n) · **LAUTANA:** sabse chhota NUMBER (index nahi)
+Sorted array kisi jagah se ghuma hua hai. Sabse chhota NUMBER do.
 
 ```
-Input:  nums = [3,4,5,1,2]
-Output: 1
+[3, 4, 5, 1, 2]   ->   1
 ```
 
-**Pehchaan:** ghuma hua + target hai hi nahi, sabse chhota chahiye. Jahan array girta hai wahi sabse chhota.
-
-**TEMPLATE** (yahi aage Find Min II aur Find Peak me copy hoga)
-
-```diff
-  int low = 0, high = nums.size() - 1;
-
-  while (low < high)                           < : neeche high = mid hai. <= hota to kabhi rukta nahi
-      int mid = low + (high - low) / 2;
-
--     if (nums[mid] > nums[high])              HIGH se milao, low se nahi
-          low = mid + 1;                       mid bada hai: sabse chhota uske right me, mid khud nahi
-      else
-          high = mid;                          mid - 1 nahi: mid khud sabse chhota ho sakta hai
-
-  return nums[low];                            index nahi, number. Loop low == high pe rukta hai
-```
-
-**Ye laal kyun:** Search in Rotated me mid ko `nums[low]` se milaya tha. Yahan wahi kiya to bina ghume array me dhokha hota hai.
+<ins>**TRICK: mid ko HIGH se compare karo, low se kabhi nahi.**</ins>
 
 ```
-                 LOW se milaya           HIGH se milaya          sabse chhota
-3 4 5 1 2        5 > 3,  mid bada        5 > 2,  mid BADA        right me     low = mid + 1
-1 2 3 4 5        3 > 1,  mid bada        3 < 5,  mid CHHOTA      left me      high = mid
-                 dono me ek hi baat      dono me alag, sahi
+                    HIGH se                          LOW se
+3 4 5 1 2           5 > 2   to right jao             5 > 3
+1 2 3 4 5           3 < 5   to left jao              3 > 1
 
-LOW se milane pe [11,13,15,17] ka jawab 15 aata.  Sahi 11
+                    dono me alag jawab, sahi         dono me "mid bada", pata hi nahi kidhar jaayein
 ```
 
-**`high = mid` kyun, aur uske saath `<` kyun**
+**TEMPLATE**
 
 ```
-[3,1,2]     mid 1 (1), high 2 (2):  1 chhota, high = 1.     mid 0 (3), high 1 (1):  3 bada, low = 1.     jawab 1
-            high = mid - 1 kiya hota to pehle hi round me 1 haath se gaya, jawab 3 aata
+while (low < high)
+    if (nums[mid] > nums[high])
+        low = mid + 1                 chhota number right me hai
+    else
+        high = mid                    mid khud sabse chhota ho sakta hai
 
-[5]         while (low <= high) hota:  low 0, high 0, mid 0.  5 > 5 nahi, high = mid = 0.
-            Kuch nahi badla, wahi round phir, kabhi nahi rukta
+return nums[low]
 ```
-
-**`high = mid` ya `mid - 1`, ek nazar me**
-
-| mid ka kya hua | high | loop | kahan |
-|---|---|---|---|
-| check ho chuka, jawab nahi | `mid - 1` | `low <= high` | Binary Search, Rotated |
-| ans me likh liya | `mid - 1` | `low <= high` | First and Last, Time Map, Koko wale sab |
-| khud jawab ho sakta, likha nahi | `mid` | `low < high` | Find Min, Find Peak, K Closest |
 
 [CODE](../07_BINARY_SEARCH/05_find_min_rotated.cpp)
 
