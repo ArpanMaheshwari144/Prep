@@ -90,7 +90,7 @@ map mp,  i = 0,  j = 0,  ans = INT_MIN
 while (j < n)   mp[s[j]]++
     while (mp[s[j]] > 1)   mp[s[i]]--, i++       kitne nikalenge pata nahi, isliye while
     ans = max(ans, j - i + 1),  j++
-return ans                                       khaali string ho to 0
+return ans == INT_MIN ? 0 : ans                  khaali string ho to 0
 ```
 
 [CODE](../02_SLIDING_WINDOW/03_longest_no_repeat.cpp)
@@ -452,7 +452,7 @@ A, B, C mile                  0    0    0      0      [ADOBEC] 6
 A nikla                       1    0    0      1      A phir chahiye, window tooti
 aage doosra B aaya            1   -1    0      1      B zyada ho gaya
 A mila                        0   -1    0      0      phir theek
-pehla B nikla                 0    0    0      0      ek B abhi bhi andar hai, window THEEK      [CODEBA] 6
+pehla B nikla, phir E         0    0    0      0      ek B abhi bhi andar hai, window THEEK      [CODEBA] 6
 C nikla                       0    0    1      1      C ek hi tha, ab chahiye, window TOOTI
 C mila                        0    0    0      0      chhoti karte gaye                          [BANC] 4
 ```
@@ -466,7 +466,7 @@ C mila                        0    0    0      0      chhoti karte gaye         
 String me sirf a, b, c. **Kitni** substring me teeno kam se kam ek-ek baar hain?
 
 ```
-"aaacb"   ->   3      "aaacb"   "aacb"   "acb"
+"aaaacb"   ->   4      "aaaacb"   "aaacb"   "aacb"   "acb"
 ```
 
 **Upar MIN WINDOW hi hai, `t = "abc"`.** minLen aur index hata do, bas ginti:

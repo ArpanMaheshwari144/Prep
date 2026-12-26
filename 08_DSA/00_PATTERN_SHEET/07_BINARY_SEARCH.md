@@ -604,6 +604,7 @@ BINARY SEARCH
 return ans
 
 solve
+    long hours = 0                                   long: bade dher + speed 1 pe int se bahar chala jaata
     for har dher
         hours += ceil((double)piles[i] / mid)        7 kele, speed 3 = 2.33, yaani 3 ghante
     return hours <= h                                (double) na lagaya to 7 / 3 pehle hi 2 ban jaata
