@@ -737,62 +737,39 @@ Itne phool hi na hon to koi din kaam nahi karega, `ans = -1` hi lautega.
 
 ## 18. AGGRESSIVE COWS (GFG / SPOJ AGGRCOW)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ek line pe stall ki jagah (sorted nahi) + k gaay · **SHART:** har gaay alag stall me · **LAUTANA:** do gaay ke beech ki sabse kam distance, jo sabse ZYADA ho sake
+Kuch jagah di hain, `k` gaay baandhni hain. Paas baithi to ladti hain. Aise baandho ki jo do gaay SABSE PAAS hain, unki distance jitni ho sake BADI ho.
 
 ```
-Input:  stalls = [1,2,4,8,9], k = 3
-Output: 3        (1, 4, 8 pe)
+jagah = [1, 2, 5, 9],  k = 3   ->   4
+
+1, 2, 9 pe :     distance 1 aur 7       1 aur 2 wali chipki hain, ladengi
+1, 5, 9 pe :     distance 4 aur 4       koi do gaay 4 se paas nahi
 ```
 
-**Pehchaan:** "sabse kam ko zyada se zyada karo". Distance 3 pe baith gayi to 2 pe bhi baithengi; 4 pe nahi baithi to 5 pe bhi nahi.
+**Sort kyun:** jagah ulti-pulti di hoti hain. Gaay ek taraf se bithate jaana hai, to pehle line me lagao.
 
 ```
-distance :   1     2     3   |   4     5   ...
-            HAAN  HAAN  HAAN |  nahi  nahi          Koko se ULTI line: AAKHRI HAAN chahiye
+distance 5 :   1, 9            2 hi baithi        nahi hua       distance kam karo
+distance 2 :   1, 5, 9         teeno baith gayi   ans = 2,  aur BADI try karo
+distance 3 :   1, 5, 9         teeno baith gayi   ans = 3,  aur badi
+distance 4 :   1, 5, 9         teeno baith gayi   ans = 4,  aur badi: kuch bacha nahi
 ```
 
 **Upar KOKO copy kar, bas:**
 
-```diff
-  sort(begin(stalls), end(stalls));            sabse pehle. Gaay line pe kram se baithti hain
-  int low = 1;
-  int high = *max_element(begin(stalls), end(stalls));
-                                               mid = DISTANCE, stall ka index nahi
-  if (solve(stalls, k, mid))
-      ans = mid;
--     low = mid + 1;                           Koko me yahan high = mid - 1 tha
-  else
-      high = mid - 1;                          Koko me yahan low = mid + 1 tha
-
-  bool solve(nums, k, mid):                    do gaay ke beech kam se kam mid distance rakh ke k baith gayi?
-      int lastPos = nums[0], count = 1;        pehli gaay hamesha pehle stall pe
-      for (int i = 1; i < nums.size(); i++)
-          if (nums[i] - lastPos >= mid)        >= : theek utni distance bhi chalegi
-              count++;
-              if (count == k) return true;
-              lastPos = nums[i];
-      return false;
 ```
+sort
+low = 1,  high = sabse bada number
+if (solve)  ->  ans = mid,  low = mid + 1        sabse ZYADA maanga hai
 
-**Ye laal kyun:** Koko copy karte waqt yahi line chupke se waisi hi reh jaati hai. Yahan sabse BADI chahiye, to HAAN pe aur badi try karni hai.
-
-```
-stalls = 1 2 4 8 9,  k = 3
-
-mid 5 :  1, 8             2 hi baithi     nahi      high = 4
-mid 2 :  1, 4, 8          3 baith gayi    HAAN      ans = 2,  low = 3
-mid 3 :  1, 4, 8          3 baith gayi    HAAN      ans = 3,  low = 4          HAAN pe ruke nahi, badi dhoondhi
-mid 4 :  1, 8             2 hi baithi     nahi      high = 3
-low 4 > high 3.   jawab 3
-
-HAAN pe Koko wala high = mid - 1 rehta to mid 2 ke baad LEFT jaate (mid 1), jawab 1 aata
-```
-
-**Sort kyun**
-
-```
-[4,2,1,3,6], k = 2        bina sort: pehli gaay 4 pe, agla 2 - 4 = minus.   jawab 2 aata
-                          sort ke baad 1 2 3 4 6:  gaay 1 aur 6 pe.         jawab 5
+solve
+    lastPos = nums[0],  count = 1                pehli gaay pehli jagah pe
+    for i = 1 se
+        if (nums[i] - lastPos >= mid)            pichhli gaay se itni door hai, bitha do
+            count++
+            if (count == k)  return true
+            lastPos = nums[i]                    ab agli gaay isse door honi chahiye
+    return false
 ```
 
 [CODE](../07_BINARY_SEARCH/14_aggressive_cows.cpp)
