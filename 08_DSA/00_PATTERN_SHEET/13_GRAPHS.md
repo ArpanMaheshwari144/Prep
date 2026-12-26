@@ -450,41 +450,36 @@ return topo.size() == numCourses       chakkar wale kabhi 0 pe nahi aate, size c
 
 ## 12. BUILD ORDER: ready me se SABSE CHHOTA pehle
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n module + `[a -> b]` ki list · **SHART:** a banne ke baad hi b, ready me se sabse chhota number pehle · **LAUTANA:** poore ORDER ki LIST (chakkar ho to khaali)
+`0 -> 1` = 0 banne ke baad hi 1. Poora ORDER do. Ek saath kai ready hon to sabse chhota pehle. Chakkar ho to khaali list.
 
 ```
-Input:  n = 4, edges = [0 -> 1]
-Output: 0 1 2 3
+4 module,  0 -> 1          ->   0 1 2 3
 ```
 
-**Pehchaan:** Course Schedule hi hai, bas ready walon me se CHHOTA pehle chahiye = queue ki jagah min-heap.
+**Queue kyun nahi, min-heap kyun?** Shuru me ready: 0, 2, 3. Phir 0 nikla, 1 ready hua:
+
+```
+queue :   2, 3, 1         1 line me sabse peeche laga          0 2 3 1        galat
+heap  :   1, 2, 3         sabse chhota upar                    0 1 2 3        sahi
+```
 
 **Upar COURSE SCHEDULE copy kar, bas:**
 
-```diff
-- int u = it[0];  int v = it[1];               [a -> b] = a pehle. Course Schedule me ulta likha tha
-  priority_queue<int, vector<int>, greater<int>> pq;      queue ki jagah MIN-heap
-  int node = pq.top();  pq.pop();              heap me top(), front() nahi
-  vector<int> ans;                             khaali rakho. ans(n, 0) + push_back se size 2n ho jaata
-  if (ans.size() == n) return ans;
-  return {};                                   chakkar tha
+```
+u = it[0],  v = it[1]              yahan 0 -> 1 seedha likha hai, pehle wala it[0] pe
+queue ki jagah min-heap            front() ki jagah top()
+
+topo.size() == n   ->   return topo
+warna              ->   return {}                chakkar tha
 ```
 
-**Ye laal kyun:** upar wala code copy karte waqt yahi line chupke se galat reh jaati hai.
+**u kahan hai, ye har baar sawaal se poochho: PEHLE kya hona hai?**
 
 ```
-Course Schedule   [1, 0]     1 se pehle 0 chahiye.   Pehle wala it[1] pe hai, to u = it[1]
-Build Order       [0 -> 1]   0 ke baad 1 banega.     Pehle wala it[0] pe hai, to u = it[0]
+Course Schedule   [1, 0]     1 se pehle 0        pehle wala it[1] pe
+Build Order       [0, 1]     0 ke baad 1         pehle wala it[0] pe
 
-it[1] hi chhod diya to n = 4, [0 -> 1] pe 1 0 2 3 aata.  Sahi 0 1 2 3
-```
-
-**Heap kyun, queue kyun nahi**
-
-```
-n = 4, [0 -> 1]      shuru me ready: 0, 2, 3
-heap  :  0 nikla, 1 ready hua.  Ab heap me 1 2 3, sabse chhota 1.      0 1 2 3   sahi
-queue :  0 nikla, 1 ready hua, par line me 2 aur 3 ke peeche laga.     0 2 3 1   galat
+copy karte waqt it[1] reh gaya to 1 0 2 3 aata, sahi 0 1 2 3
 ```
 
 [CODE](../13_GRAPHS/12_build_order_smallest_first.cpp)
