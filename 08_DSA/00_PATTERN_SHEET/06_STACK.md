@@ -660,10 +660,10 @@ for har asteroid
     if (plus)
         push                                            right ja raha, kisi se takkar nahi
     else
-        while (top plus  &&  top < abs(aaya))
+        while (stack khaali nahi  &&  top plus  &&  top < abs(aaya))
             pop                                         <  kyun : top chhota hai, wahi phatega.  -6 aaya: 5 phata, 3 phata
 
-        if (top == abs(aaya))
+        if (stack khaali nahi  &&  top == abs(aaya))
             pop                                         == kyun : [8, -8] barabar, DONO phate. Isliye -8 push bhi nahi
 
         else if (stack khaali  ||  top minus)

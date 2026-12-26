@@ -210,6 +210,7 @@ while (mp.size() > k)
 
 ```diff
   atMostK(nums, k)
+      count = 0                                          ginti hai, isliye 0 se. INT_MIN max ke liye tha
       while (j < n)   mp[nums[j]]++
           while (mp.size() > k)   mp[nums[i]]--,   0 ho gaya to erase,   i++
           count += j - i + 1,  j++                       j pe khatam hone wale saare tukde
@@ -569,6 +570,7 @@ total 22,  k = 3                [ ] = uthaye
 ```
 total = saare card ka jod
 if (n - k == 0) return total                     saare utha liye, beech me kuch bacha hi nahi
+minSum = INT_MAX                                 min dhoondhna hai. INT_MIN reh gaya to wahi sabse kam rahega
 minSum = n - k size ki window ka sabse KAM jod
 return total - minSum
 ```
@@ -656,7 +658,7 @@ while (j < n)
 return false
 ```
 
-**Bina window ke bhi:** map me har number ka PICHHLA index. `j - mp[nums[j]] <= k` ho to true, phir `mp[nums[j]] = j`.
+**Bina window ke bhi:** map me har number ka PICHHLA index. Number map me **pehle se ho** aur `j - mp[nums[j]] <= k` ho to true, phir `mp[nums[j]] = j`. Pehle se hai ya nahi, ye na dekha to `mp` naye number ka 0 de deta, `[1,2,3]` pe bhi true aa jaata.
 
 [CODE](../02_SLIDING_WINDOW/17_contains_duplicate_within_k.cpp)
 
