@@ -228,54 +228,44 @@ return mp[node]
 
 ## 7. SURROUNDED REGIONS (LC-130)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** board, 'X' aur 'O' · **SHART:** jo O (ya O ka group) chaaron taraf se X se ghira, use X bana do · **LAUTANA:** kuch nahi, wahi board badal do
+Jo O chaaron taraf se X se ghire hain, unhe X bana do. Jo kinare tak pahunchte hain, unhe chhodo.
 
 ```
-Input:   X X X X          Output:  X X X X
-         X O O X                   X X X X
-         X X O X                   X X X X
-         X O X X                   X O X X
+X X X X                    X X X X
+X O O X          ->        X X X X          beech ke teen ghire the
+X X O X                    X X X X
+X O X X                    X O X X          ye kinare pe hai, bahar khula
 ```
 
-**Pehchaan:** "ghira hua" seedha dhoondhna mushkil hai, isliye ULTA chalo.
-Boundary pe jo O hai wo ek taraf se bahar khula hai, kabhi ghira nahi. Usse juda O bhi nahi.
+<ins>**TRICK: ULTA chalo, boundary ke O se.**</ins> Boundary ka O ghira nahi ho sakta, aur usse juda koi O bhi nahi.
 
-**TEMPLATE** (n = row, m = col, dirs = 4 padosi, vis = n x m saare 0)
+```
+boundary pe O sirf (3,1)          DFS chala,  vis ho gaya          bach gaya
+beech ke teen O                   kisi ne chhua hi nahi            X bana do
+```
 
-**STEP 1: boundary ke O se dfs**
+**TEMPLATE** (n = row, m = col)
 
 ```
 for j = 0 se m - 1
-    (0, j)        !vis && 'O'  ->  dfs            first row
-    (n - 1, j)    !vis && 'O'  ->  dfs            last row
+    if (!vis[0][j]     && mat[0][j] == 'O')       dfs(0, j)              pehli row
+    if (!vis[n - 1][j] && mat[n - 1][j] == 'O')   dfs(n - 1, j)          aakhri row
+
 for i = 0 se n - 1
-    (i, 0)        !vis && 'O'  ->  dfs            first col
-    (i, m - 1)    !vis && 'O'  ->  dfs            last col
+    if (!vis[i][0]     && mat[i][0] == 'O')       dfs(i, 0)              pehla col
+    if (!vis[i][m - 1] && mat[i][m - 1] == 'O')   dfs(i, m - 1)          aakhri col
+
+for har cell
+    if (!vis[i][j] && mat[i][j] == 'O')
+        mat[i][j] = 'X'                           boundary se raasta nahi mila
+
+dfs(row, col)
+    vis[row][col] = 1
+    for (it : dirs)
+        newRow = row + it[0],  newCol = col + it[1]
+        if (mat ke andar hai && !vis[newRow][newCol] && mat[newRow][newCol] == 'O')
+            dfs(newRow, newCol)                   "andar" PEHLE dekho, warna crash
 ```
-
-**dfs: is O se jude saare O pe vis**
-
-```
-vis[row][col] = 1;
-for (auto &it : dirs)
-    newRow = row + it[0];
-    newCol = col + it[1];
-    if (mat ke andar && !vis[newRow][newCol] && mat[newRow][newCol] == 'O')
-        dfs(newRow, newCol);                      "andar" PEHLE dekho, mat baad me, warna crash
-```
-
-**STEP 2: poora board, jo O bach gaya wo X**
-
-```
-for i, for j
-    if (!vis[i][j] && mat[i][j] == 'O')           boundary tak raasta nahi mila = ghira hua
-        mat[i][j] = 'X';
-```
-
-Teeno jagah wahi shart: `!vis && 'O'`. STEP 1 me us pe dfs, STEP 2 me us pe X.
-
-Upar ke example me boundary pe ek hi O hai, (3,1). Uske padosi sab X, to sirf wahi vis hua.
-Beech ke teen O ko kisi ne nahi chhua, teeno X.
 
 [CODE](../13_GRAPHS/14_surrounded_regions.cpp)
 
