@@ -26,34 +26,45 @@ mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index
 
 ---
 
+## `high = mid - 1` ya `high = mid`?
+
+**Mid dekh liya, ab uski zaroorat nahi** (jawab nahi hai, ya `ans` me likh liya):
+
+```
+while (low <= high)
+    high = mid - 1                Binary Search, First and Last, Rotated, Koko aur uske bhai
+```
+
+<ins>**Mid KHUD jawab ho sakta hai, aur kahin likha nahi:**</ins>
+
+```
+while (low < high)
+    high = mid                    Find Min, Find Peak, K Closest
+```
+
+```
+[3, 1, 2]  me sabse chhota.   mid 1 pe 1 mila, wahi jawab hai
+           high = mid - 1  kiya to 1 haath se gaya, jawab 3 aata.   Isliye high = mid
+```
+
+---
+
 ## 1. BINARY SEARCH (LC-704)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number + target · **SHART:** O(log n) · **LAUTANA:** target ka index, na mile to -1
+Sorted number me target ka index do. Na mile to -1.
 
 ```
-Input:  nums = [-1,0,3,5,9,12], target = 9
-Output: 4
+[-1, 0, 3, 5, 9, 12], target 9   ->   4
 ```
 
-**Pehchaan:** sorted + ek number dhoondhna. Beech wala dekho: chhota hai to left aadha bekaar, bada hai to right aadha.
-
-**TEMPLATE** (yahi aage Search Insert, First and Last, 2D Matrix me copy hoga)
-
 ```
-int low = 0, high = nums.size() - 1;
-
-while (low <= high)                          <= : low == high wala aakhri index bhi dekhna hai.
-                                             [5], target 5 pe < se loop chalta hi nahi, -1 aata
-    int mid = low + (high - low) / 2;        (low + high) / 2 nahi: bade low + high int me nahi samaate
-
-    if (nums[mid] == target)
-        return mid;
-    else if (nums[mid] < target)
-        low = mid + 1;                       mid + 1 / mid - 1: mid check ho chuka, wo jawab nahi,
-    else                                     use bhi phenko
-        high = mid - 1;
-
-return -1;                                   range khaali ho gayi: target hai hi nahi
+low = 0,  high = n - 1
+while (low <= high)
+    mid = low + (high - low) / 2
+    if (nums[mid] == target)       return mid
+    else if (nums[mid] < target)   low = mid + 1
+    else                           high = mid - 1
+return -1
 ```
 
 [CODE](../07_BINARY_SEARCH/01_binary_search.cpp)
@@ -62,33 +73,19 @@ return -1;                                   range khaali ho gayi: target hai hi
 
 ## 2. SEARCH INSERT POSITION (LC-35)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sorted number (sab alag) + target · **LAUTANA:** target ka index, na mile to wo index jahan daalne se array sorted rahe
+Sorted number me target ka index do. Na mile to wo index do jahan target baithega.
 
 ```
-Input:  nums = [1,3,5,6], target = 2
-Output: 1
+[1, 3, 5, 6], target 2   ->   1
 ```
-
-**Pehchaan:** Binary Search hi hai, bas "na mila" pe -1 nahi, baithne ki jagah chahiye.
 
 **Upar BINARY SEARCH copy kar, bas:**
 
 ```
-return low;                                  return -1 ki jagah
+return low
+
+kyun :  mid 1 (3) bada, high = 0.   mid 0 (1) chhota, low = 1.   low 3 pe khada hai: 2 yahin baithega
 ```
-
-**`low` hi kyun, `high` kyun nahi**
-
-```
-index :  0  1  2  3
-nums  :  1  3  5  6
-
-target 2 :  mid 1 (3) bada, high = 0.   mid 0 (1) chhota, low = 1.   low 1, high 0.   jagah 1
-target 7 :  teeno baar chhota mila.                                  low 4, high 3.   jagah 4
-target 0 :  dono baar bada mila.                                     low 0, high -1.  jagah 0
-```
-
-Loop ke baad low us pehle number pe khada hai jo target se bada hai, wahi baithne ki jagah. High usse ek peeche.
 
 [CODE](../07_BINARY_SEARCH/02_search_insert_position.cpp)
 
@@ -96,32 +93,23 @@ Loop ke baad low us pehle number pe khada hai jo target se bada hai, wahi baithn
 
 ## 3. SEARCH A 2D MATRIX (LC-74)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** grid + target, har row sorted, har row ka pehla number pichhli row ke aakhri se bada · **LAUTANA:** target hai? haan / na
+Har row sorted, aur har row ka pehla number pichhli row ke aakhri se bada. Target hai? true / false.
 
 ```
-Input:   1   3   5   7
-        10  11  16  20        target = 3
-        23  30  34  60
-Output: true
+ 1   3   5   7
+10  11  16  20        target 3   ->   true
+23  30  34  60
 ```
 
-**Pehchaan:** row ke peeche row jodo to poori matrix EK lambi sorted line hai. Us line pe seedha Binary Search.
+<ins>**TRICK: row ke peeche row jodo to poori matrix EK lambi sorted line hai.**</ins>
 
 **Upar BINARY SEARCH copy kar, bas:**
 
 ```
-int row = matrix.size(), col = matrix[0].size();
-int low = 0, high = row * col - 1;           line ke index 0 se 11
+high = row * col - 1
+nums[mid] ki jagah  matrix[mid / col][mid % col]
 
-matrix[mid / col][mid % col]                 nums[mid] ki jagah. DONO jagah col, row nahi:
-                                             ek row me col jitne khaane hain
-return true;                                 return mid ki jagah
-return false;                                return -1 ki jagah
-```
-
-```
-3 x 4,  mid = 5 :   5 / 4 = 1,  5 % 4 = 1      matrix[1][1] = 11      sahi (line ka 5th index 11 hi hai)
-row se kiya to  :   5 / 3 = 1,  5 % 3 = 2      matrix[1][2] = 16      galat
+kyun col :  line ka index 5 = 11.   ek row me 4 khaane:  5 / 4 = row 1,  5 % 4 = column 1.   matrix[1][1] = 11
 ```
 
 [CODE](../07_BINARY_SEARCH/07_search_2d_matrix.cpp)
