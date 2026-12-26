@@ -263,55 +263,54 @@ Code file nahi, ye STL hai. Chalta hua neeche MAX TEAM SIZE me.
 
 ## 7. MAXIMUM TEAM SIZE (HackerRank)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n employee ke startTime, endTime · **SHART:** team ka kam se kam EK banda baaki SAB se overlap kare (baaki aapas me zaroori nahi) · **LAUTANA:** sabse badi team ka size (ek BANDE se kitne mile)
->
-> $\color{red}{\textbf{Padosi:}}$ ek WAQT pe kitne saath (yahan 2) maange to Line sweep (15). Yahan ek BANDE se kitne mile (3)
+Har bande ka start aur end time diya hai. Team me kam se kam EK banda aisa ho jo baaki SAB se overlap kare. Sabse badi team kitni?
 
 ```
-Input:  start = [1,6,4,3,1], end = [2,7,5,8,2]
-Output: 3        ([3,8] wale ke ghanton me [4,5] aur [6,7] aate hain)
+start = [1, 6, 4, 3, 1],  end = [2, 7, 5, 8, 2]   ->   3
 ```
 
-**Pehchaan:** har bande ko beech me rakho, aur wo hatao jo uske saath kaam kar hi nahi sakte:
-jo uske aane se PEHLE khatam, aur jo uske jaane ke BAAD shuru. Ye ginti = sort + upar wala bound.
+```
+time          1   2   3   4   5   6   7   8
+[1,2]         |===|                                       3 se pehle khatam, hatao
+[1,2]         |===|                                       3 se pehle khatam, hatao
+[3,8]                 |===================|               IS PE KHADE HAIN
+[4,5]                     |===|                           saath
+[6,7]                             |===|                   saath
+
+kul 5  -  2 hataye  =  3
+```
+
+<ins>**TRICK: ek bande pe khade ho. Jo mere aane se PEHLE khatam, aur jo mere jaane ke BAAD shuru, unhe hatao.**</ins>
+
+**[3, 8] pe khade ho. Dono array sort kar lo, phir:**
+
+```
+3 ko END me dekho     mere aane se pehle kaun khatam?
+                      end sorted :    2  2 | 5  7  8          3 se chhote   =  lower_bound(3)        =  2
+
+8 ko START me dekho   mere jaane ke baad kaun shuru?
+                      start sorted :  1  1  3  4  6 |         8 se bade     =  5 - upper_bound(8)    =  0
+
+5 - 2 - 0 = 3
+```
+
+Jiska end mere start ke BARABAR hai wo us pal mujhse mil leta hai, use nahi hatana. Isliye sirf 3 se CHHOTE.
 
 **TEMPLATE**
 
 ```
-vector<int> s = startTime, e = endTime;      copy sort karo. Asli array i ke order me chahiye
-sort(s.begin(), s.end());                    s = 1 1 3 4 6
-sort(e.begin(), e.end());                    e = 2 2 5 7 8
-int ans = INT_MIN;
+s = startTime ki copy, sort                      copy kyun: asli array se banda i ka start aur end uthana hai
+e = endTime ki copy, sort
 
-for (int i = 0; i < n; i++)
-    int lb = lower_bound(begin(e), end(e), startTime[i]) - e.begin();
-                                             "pehle KHATAM" = e me dhoondho. Jinka end mere start se CHHOTA.
-                                             lower: end == mera start wala mujhse mil leta, use mat hatao
-    int up = n - (upper_bound(begin(s), end(s), endTime[i]) - s.begin());
-                                             "baad me SHURU" = s me dhoondho. Jinka start mere end se BADA.
-                                             Bade right me hain, isliye n - index
-    ans = max(ans, n - up - lb);
+for har banda i
+    lb = lower_bound(e, startTime[i])            start ko END me
+    up = n - upper_bound(s, endTime[i])          end ko START me
+    ans = max(ans, n - up - lb)
 
-return ans;
+return ans
 ```
 
-**[3,8] pe khade hoke**
-
-```
-time          1   2   3   4   5   6   7   8
-[1,2]         |===|
-[6,7]                             |===|
-[4,5]                     |===|
-[3,8]                 |===================|        is pe khade hain
-[1,2]         |===|
-
-e = 2 2 5 7 8     lower_bound(3) = index 2          left me 2 (dono [1,2]),   lb = 2
-s = 1 1 3 4 6     upper_bound(8) = index 5          right me 5 - 5 = 0,       up = 0
-
-5 - 0 - 2 = 3
-```
-
-`n -` bhool gaye to up = 5 aata (index ko hi ginti maan liya), team 5 - 5 - 2 = -2.
+**Dhyan:** "ek WAQT pe sabse zyada kitne" maange to Line Sweep (15). Yahan "ek BANDE se kitne mile" hai.
 
 [CODE](../07_BINARY_SEARCH/18_maximum_team_size.cpp)
 
