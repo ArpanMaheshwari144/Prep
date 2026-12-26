@@ -474,7 +474,7 @@ String me sirf a, b, c. **Kitni** substring me teeno kam se kam ek-ek baar hain?
 ```diff
   while (count == 0)
       mp[s[i]]++,   mp[s[i]] > 0 ho to count++,   i++
-- ans += i                                              while ke BAAD, har j pe
+- ans += i                                              while ke BAAHAR, har j pe EK baar
 ```
 
 **`ans += i` kyun?** <ins>**Kitni jagah se SHURU kar sakte hain, wo gin rahe hain.**</ins>
@@ -489,6 +489,16 @@ index 3 se     [a c b]            teeno hain
 index 4 se     [c b]              a nahi, while yahin ruka, i = 4
 
 theek shuru 0 1 2 3  =  4 jagah  =  i          index JODNE nahi (0+1+2+3 = 6), GINNE hain
+```
+
+**`i` to 0 1 2 3 4 chala, phir `+=` sabko jod kyun nahi deta?** `i` while ke ANDAR chala, tab `ans` chup tha. While ruka, tab ek baar juda:
+
+```
+j = 0 se 4       teeno nahi mile, i = 0                       ans += 0
+j = 5 (b)        while me i 0 -> 1 -> 2 -> 3 -> 4, ruka       ans += 4  EK baar       ans = 4
+j = 6 (ek a aur aaya)          i = 5                          ans += 5                ans = 9
+
++= alag-alag j ko jodta hai.  while ke andar likhte to 1 + 2 + 3 + 4 = 10, galat
 ```
 
 `j - i + 1` yahan nahi: wo `[c b]` ki length hai, aur wo to kharab window hai.
