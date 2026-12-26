@@ -626,39 +626,25 @@ solve
 
 ## 15. CAPACITY TO SHIP PACKAGES WITHIN D DAYS (LC-1011)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** packet ke wazan + D din · **SHART:** ISI KRAM me, sab D din me, ek din ka kul wazan capacity se zyada nahi · **LAUTANA:** sabse KAM capacity
+Packet isi ORDER me, sab D din me bhejne hain. Ship ki sabse KAM capacity?
 
 ```
-Input:  weights = [3,2,2,4,1,4], D = 3
-Output: 6        ([3,2] [2,4] [1,4])
+[3, 2, 2, 4, 1, 4],  D = 3   ->   6          [3, 2]  [2, 4]  [1, 4]
 ```
 
-**Pehchaan:** cheezein KRAM me, D hisson me baantni, aur sabse bhaari hissa jitna ho sake halka. "Kam se kam capacity" = Koko wali line.
-
-**Upar KOKO copy kar, bas low, high aur solve:**
+**Upar KOKO copy kar, bas:**
 
 ```
-int low = *max_element(begin(weights), end(weights));       Koko me 1 tha. Yahan 1 se galat jawab aata hai
-int high = accumulate(begin(weights), end(weights), 0);     ek hi din me sab
+low  = sabse bhaari packet       kyun: capacity 3 pe 4 wala packet jaayega hi nahi
+high = sab packet ka jod         kyun: ek hi din me sab chale gaye
 
-bool solve(weights, D, mid):                 is capacity pe D din me ho gaya?
-    int days = 1;                            0 nahi: pehla din bina kisi "naya din" ke hi chal raha hai
-    int sum = 0;
-    for (auto &w : weights)
-        if (sum + w > mid)                   chadhane se PEHLE dekho: ye packet aaj aayega ya nahi
-            days++;
-            sum = 0;
-        sum += w;                            if ke BAHAR: wahi packet naye din pe chadha
-    return days <= D;                        kam din me ho gaya to bhi chalega
-```
-
-**`low` sabse bhaari packet hi kyun**
-
-```
-solve capacity nahi dekhta ki akela packet hi capacity se bada hai. Naya din karke use chadha deta hai.
-
-[1,2,3,1,1], D = 4,  capacity 2 :   [1]  [2]  [3]  [1,1]  =  4 din,  "ho gaya"        3 wala 2 me aaya kaise?
-low = 1 rakha to jawab 2 aata.  Sahi 3.       low = sabse bhaari, to aisi capacity try hi nahi hoti
+solve
+    days = 1,  sum = 0           pehla din to chal hi raha hai
+    for har packet w
+        if (sum + w > mid)       chadhane se PEHLE dekho, jagah hai ya nahi
+            days++,  sum = 0
+        sum += w                 wahi packet naye din pe chadha
+    return days <= D
 ```
 
 [CODE](../07_BINARY_SEARCH/08_ship_within_days.cpp)
@@ -667,37 +653,44 @@ low = 1 rakha to jawab 2 aata.  Sahi 3.       low = sabse bhaari, to aisi capaci
 
 ## 16. SPLIT ARRAY LARGEST SUM (LC-410)
 
-> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k · **SHART:** array ko k LAGAATAR hisson me todo · **LAUTANA:** sabse bade hisse ka jod, jo sabse KAM ho sake
+Array ko k tukdon me kaato, order wahi rahe. Har tarah ke cut me BADA tukda dekho. Un sab me sabse CHHOTA kaunsa?
 
 ```
-Input:  nums = [7,2,5,10,8], k = 2
-Output: 18        ([7,2,5] | [10,8]  ->  14, 18)
+[2, 3, 4],  k = 2   ->   5
+
+2 | 3 4        2 aur 7       bada 7
+2 3 | 4        5 aur 4       bada 5       <- sabse chhota yahi
 ```
 
-**Pehchaan:** Ship hi hai, shabd badle: din = hisse, capacity = ek hisse ki had. Kitaabein / episode baantne wali kahani bhi yahi.
-"Lagaatar hisse" sun ke Kadane, sliding window ya subset DP nahi: hisse k tay hain aur sabse bada hissa chhota karna hai.
+Ship hi hai: packet = number, ship ki capacity = ek tukde ki HAD (koi tukda isse bhaari na ho).
 
-**Upar SHIP copy kar (low, high wahi), bas solve aise likha hai:**
-
-```
-bool solve(nums, k, mid):                    is had pe k hisson me ho gaya?
-    int sum = 0, count = 1;                  Ship ka days = 1
-    for (int i = 0; i < nums.size(); i++)
-        sum += nums[i];                      Ship se ULTA kram: yahan PEHLE jodo, phir dekho
-        if (sum > mid)                       > hi, >= nahi: theek had jitna chalega. >= pe 18 ki jagah 19 aata
-            count++;
-            sum = nums[i];                   0 nahi: jis number ne had todi wo jud chuka tha,
-                                             wahi naye hisse ka pehla hai
-    return count <= k;
-```
-
-Ship me "pehle dekho, phir jodo, sum = 0". Yahan "pehle jodo, phir dekho, sum = nums[i]". Dono sahi, par aadha-aadha mat milao.
+**low = sabse bada number kyun?**
 
 ```
-had 15 :   7 + 2 + 5 = 14.   14 + 10 = 24 > 15, naya hissa, sum = 10.   10 + 8 = 18 > 15, naya.   3 hisse
-           sum = 0 likha hota to 10 kisi hisse me gina hi nahi jaata, jawab 14 aata.  Sahi 18
+had 1 :   2 kahan rakhoge?  3 kahan?  4 kahan?       namumkin
+had 2 :   3 kahan rakhoge?  4 kahan?                 namumkin
+had 3 :   4 kahan rakhoge?                           namumkin
+had 4 :   [2] [3] [4]  sab baith gaye                yahin se shuru
+```
 
-low sabse CHHOTA number rakha to :  [1,4,4], k = 3 pe jawab 1 aata.  Sahi 4  (wajah wahi jo Ship me)
+**high = sabka jod:** ek bhi cut na maaro to poora array ek hi tukda, 9.
+
+```
+had 6 :   [2 3] [4]         2 tukde      ho gaya        ans = 6,  aur kam try karo
+had 4 :   [2] [3] [4]       3 tukde      nahi hua       had badhao
+had 5 :   [2 3] [4]         2 tukde      ho gaya        ans = 5
+```
+
+**solve**
+
+```
+count = 1,  sum = 0
+for har number
+    sum += nums[i]
+    if (sum > mid)
+        count++                    had toot gayi, naya tukda
+        sum = nums[i]              ye number naye tukde ka PEHLA hai
+return count <= k
 ```
 
 [CODE](../07_BINARY_SEARCH/11_split_array_largest_sum.cpp)
