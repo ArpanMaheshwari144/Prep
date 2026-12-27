@@ -227,40 +227,17 @@ Input:  nums = [1,-1,5,-2,3], k = 3
 Output: 4        ([1,-1,5,-2])
 ```
 
-**Pehchaan:** "sabse lamba" + "jod theek k" + minus = Subarray Sum K, bas ginti nahi, length chahiye.
-Length ke liye ye jaanna hai ki `sum - k` KAHAN bana tha. To map me "kitni baar" ki jagah INDEX.
-
-**Upar SUBARRAY SUM K copy kar, bas map me ginti nahi, index:**
-
-```diff
-  unordered_map<int, int> mp;                  jod  ->  wo jod PEHLI baar kis index pe bana
-- mp[0] = -1;
-
-  if (mp.count(sum - k))                       count() se poochho: seedha mp[sum - k] padha to na hone pe 0
-      ans = max(ans, i - mp[sum - k]);         milta, jo index 0 jaisa dikhta.   + 1 nahi (neeche dekh)
-  if (!mp.count(sum))                          sirf PEHLI baar likho: shuru jitna peeche, tukda utna lamba
-      mp[sum] = i;
-  return ans;                                  ans 0 se shuru
-```
-
-**Ye laal kyun:** Sum K me map ginti rakhta tha, isliye `mp[0] = 1`. Yahan map INDEX rakhta hai, aur jod 0 index -1 pe khada tha. `1` copy reh gaya to length galat.
+**Upar wala SUBARRAY SUM K hi hai. Bas count nahi, ans:**
 
 ```
-index :   -1     0     1     2     3     4
-nums  :          1    -1     5    -2     3          k = 3
-sum   :    0     1     0     5     3     6
-
-i = 3    sum 3,   3 - 3 = 0,   wo index -1 pe       length = 3 - (-1) = 4     [1 -1 5 -2], ungli se gino: chaar
-
-mp[0] = 0 rakhte to 3 - 0 = 3, ek kam.      mp[0] = 1 reh jaata to 3 - 1 = 2.
-+ 1 nahi lagta: map wala index tukde me shaamil nahi, tukda uske BAAD se shuru hota hai.
+ans = max(ans, i - mp[sum - k])              sum - k map me ho tabhi
 ```
 
-**Pehla index hi kyun rakhte**
+`i` me se ghatana hai, to map me kitni baar nahi, INDEX rakho. Usi se do line badalti hain:
 
 ```
-i = 1    sum phir 0 bana.   mp[0] pehle se -1 hai, use mat chhedo.
-         likh dete to mp[0] = 1,   phir i = 3 pe length 3 - 1 = 2.   Sahi 4.
+mp[0] = -1                                   kuch lene se pehle ka jod 0, wo index 0 se bhi ek pehle
+mp[sum] = i                                  pehli baar aaya ho tabhi: index jitna peeche, tukda utna lamba
 ```
 
 **"Jeet aur haar BARABAR wala sabse lamba tukda" bhi yahi hai**
