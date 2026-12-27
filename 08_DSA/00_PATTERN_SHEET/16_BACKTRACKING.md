@@ -294,7 +294,7 @@ i - index + 1  =  1 - 0 + 1  =  2      substr(0, 2) = "aa"           [a,a,b]  [a
 index - i + 1  =  0 - 1 + 1  =  0      substr(0, 0) = khaali         [a,a,b]  ["",b]
 ```
 
-Word Break (17) me ulta hai: wahan loop ka `i` khud LENGTH hai, seedha `substr(index, i)`.
+Word Break (17) me ulta hai: wahan loop seedha LENGTH pe chalta hai, isliye `substr(index, length)`.
 
 **Agli call `i + 1` hi kyun**
 

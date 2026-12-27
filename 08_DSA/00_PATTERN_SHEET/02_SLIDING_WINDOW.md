@@ -603,7 +603,7 @@ mp1 = p ki ginti,   mp2 = window ki ginti
 while (j < s.size())   mp2[s[j]]++
     if (j - i + 1 == p.size())
         if (mp1 == mp2)   ans.push_back(i)
-        mp2[s[i]]--,   0 ho gaya to erase,   i++          erase nahi kiya to {e: 0} pada rahega, mp1 == mp2 kabhi sach nahi
+        mp2[s[i]]--,   0 ho gaya to erase,   i++          erase nahi kiya to {e: 0} pada rahega, index 6 wala "bac" chhoot jaata
     j++
 return ans
 ```
