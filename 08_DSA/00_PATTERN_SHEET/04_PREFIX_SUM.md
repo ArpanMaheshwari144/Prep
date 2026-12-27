@@ -121,8 +121,26 @@ max 0 se shuru, INT_MIN se nahi: shuru ki altitude 0 bhi ginti me hai.
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, jod THEEK k · **LAUTANA:** KITNE tukde
 
 ```
-Input:  nums = [1,2,3], k = 3
-Output: 2        ([1,2] aur [3])
+Input:  nums = [4,2,5], k = 7
+Output: 1        ([2,5])
+```
+
+**Ye Two Sum hi hai.**
+
+```
+Two Sum       2   +   7      =   9          target = 9,   7 pe khade ho,    chahiye  target - nums[i]
+yahan       | 4 | + | 2 5 |  =  11          sum = 11,     tukda k = 7,      chahiye  ____
+```
+
+Two Sum me do number mil ke target bante the. Yahan do HISSE mil ke sum bante hain: aage chhoota hua + tukda.
+Target ki jagah sum (shuru se yahan tak ka jod), nums[i] ki jagah k. Jo nikla, use map me dhoondho.
+
+```
+map me kya      Two Sum:  mp[nums[i]] = i       index maanga tha
+                yahan:    mp[sum]++             KITNE maanga hai, isliye ginti
+
+mp[0] kyun      k = 6 pe chala ke dekh:   4 2 | 5       sum 6 pe aaya, 6 - 6 = 0 chahiye.
+                tukda bilkul shuru se hai, aage kuch chhoota hi nahi.  Ye 0 map me pehle se na ho to [4,2] ginne se rah jaata
 ```
 
 **Pehchaan:** "kitne tukde" + "jod theek k" + minus number.
@@ -133,7 +151,7 @@ Sliding window nahi: window tab chalti jab andar lene se jod badhe aur nikaalne 
 ```
 unordered_map<int, int> mp;                  sum -> kitni baar bana
 int sum = 0, count = 0;
-mp[0] = ____;                                i = 1 pe chala ke dekh, [1,2] ginna chahiye
+mp[0] = ____;                                k = 6 pe [4,2] ginna chahiye
 
 for (int i = 0; i < nums.size(); i++)
     sum += ____;
