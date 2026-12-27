@@ -176,7 +176,12 @@ Output: true        (a = dog, b = cat)
 
   while (ss >> word)                           >> space pe todta hai
       if (i < pattern.size())                  word zyada hon to pattern[i] array ke bahar na padhe
-          Isomorphic wali jaanch:  s[i] ki jagah pattern[i],  t[i] ki jagah word
+          if ((mp1.count(pattern[i]) == 1 && mp1[pattern[i]] != word) ||
+              (mp2.count(word) == 1 && mp2[word] != pattern[i]))
+              return false;                    poora Isomorphic wala:  s[i] ki jagah pattern[i],  t[i] ki jagah word
+          else
+              mp1[pattern[i]] = word;
+              mp2[word] = pattern[i];
           i++;
       j++;                                     if ke BAHAR: zyada wale word bhi gino
 
