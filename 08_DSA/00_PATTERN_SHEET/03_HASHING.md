@@ -372,7 +372,7 @@ Folder `03_HASHING/OA_TOOLS`. Yahan khel syntax ka hai. Caesar (SHURU me) aur Sh
 
 ---
 
-## 11. SERVER ERROR STREAK
+## OA 1. SERVER ERROR STREAK
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** log lines `<server> <code> <msg>` · **SHART:** ek server ke lagaatar 3 "error" = 1 alert, phir uski ginti 0, uska "success" aaye to bhi 0 · **LAUTANA:** kul kitne alert
 
@@ -406,11 +406,11 @@ for (auto &s : logs)
 return count;
 ```
 
-[CODE](../03_HASHING/OA_TOOLS/11_server_error_streak.cpp)
+[CODE](../03_HASHING/OA_TOOLS/01_server_error_streak.cpp)
 
 ---
 
-## 12. CSV MARKS TOTAL
+## OA 2. CSV MARKS TOTAL
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** lines, har line `naam,subject,marks` · **SHART:** naam alphabetical order me · **LAUTANA:** har student ke kul marks
 
@@ -434,4 +434,4 @@ mp[name] += stoi(marks);                     stoi se number.   ravi: 40, phir 75
 return mp;
 ```
 
-[CODE](../03_HASHING/OA_TOOLS/13_csv_marks_total.cpp)
+[CODE](../03_HASHING/OA_TOOLS/03_csv_marks_total.cpp)

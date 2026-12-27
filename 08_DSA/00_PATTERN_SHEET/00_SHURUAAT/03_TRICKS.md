@@ -100,7 +100,7 @@ Misaal: MAXIMUM TEAM SIZE -> poora block [07_BINARY_SEARCH](../07_BINARY_SEARCH.
 
 > Map nahi, streak nahi, sirf ghadi ka hisaab. Caesar wala `+26 % 26` hi, bas ghadi 1440 minute ki.
 
-### ▸ SHIFT MINUTES  (03/OA_TOOLS/14, HH:MM)
+### ▸ SHIFT MINUTES  (03/OA_TOOLS/04, HH:MM)
 
 **SAWAAL**
 
