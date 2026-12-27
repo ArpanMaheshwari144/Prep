@@ -176,29 +176,16 @@ Output: 2        ([4,1] aur poora [2,4,1,3])
 **Hashing (03) ka PAIRS DIVISIBLE BY K hi hai, bas:**
 
 ```
-              Pairs                             yahan
-rem           it ka                             sum ka  (pehle sum me jodo, phir rem)
-dhoondho      pair chahiye, isliye k - rem      pair nahi, tukda hai, isliye wahi rem
-shuru me      khaali map                        mp[0], Sum K wali wajah: tukda shuru se bhi ho sakta
+              Pairs                      Divisible
 
-sum :   2   6   7   10
-rem :   2   1   2   0          7 pe rem 2 phir aaya, [4,1].   10 pe 0, poora
+maanga        kitni JODI                 kitne TUKDE
+rem           it ka rem                  sum += it,  phir sum ka rem        (formula wahi)
+dhoondho      mp[(k - rem) % k]          mp[rem]
+rakho         mp[rem]++                  mp[rem]++
+shuru me      khaali map                 mp[0] = 1
 ```
 
-**TEMPLATE**
-
-```
-unordered_map<int, int> mp;                  rem -> kitni baar bana
-int sum = 0, count = 0;
-mp[0] = ____;
-
-for (auto &it : nums)
-    sum += it;
-    int rem = ____;                          Pairs wala rem ka formula, bas it ki jagah sum
-    count += mp[ ____ ];                     yahan pair nahi dhoondhna
-    mp[ ____ ]++;
-return count;
-```
+`k - rem` wahan isliye kyunki pair dhoondhna tha. Yahan pair nahi, isliye seedha `rem`.
 
 [CODE](../04_PREFIX_SUM/04_subarray_sums_div_k.cpp)
 
