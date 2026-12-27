@@ -300,30 +300,28 @@ Input:  nums = [4,3,2,7,8,2,3,1]
 Output: [5,6]
 ```
 
-**Pehchaan:** "value 1 se n" + "extra jagah nahi" = array ko hi map bana lo.
-Har value ka apna ghar = index `value - 1`. Jo value dikhe, uske ghar wale number pe MINUS laga do. Jo ghar plus bacha, uski value kabhi aayi hi nahi.
+```
+sab do baar, ek akela                                    XOR                  Single Number
+1 se n, ek number dohraya, array badalna mana            linked list cycle    Find Duplicate
+1 se n, kuch dohraye, jo GAYAB hain unki list            ghar pe minus        ye wala
+```
+
+Cyclic Sort jaisa: 4 ka ghar index 3. Yahan swap nahi, us ghar wale number pe minus lagao.
+Jo ghar plus bacha, uski value kabhi aayi hi nahi.
 
 **TEMPLATE**
 
 ```
 for (int i = 0; i < nums.size(); i++)
-    int index = abs(nums[i]) - 1;            abs: ye number pehle hi kisi ne minus kar diya ho sakta
-    if (nums[index] > 0)                     plus ho tabhi.  Dohraya number dobara aaye to minus ka minus
-        nums[index] = -nums[index];          wapas plus ho jaata: [2,2] pe [1,2] aata, sahi [1]
+    int index = ____;                        i = 2 pe chala ke dekh
+    if ( ____ )                              i = 5 pe chala ke dekh
+        nums[index] = -nums[index];
 
 for (int i = 0; i < nums.size(); i++)
-    if (nums[i] > 0)                         ye ghar plus bacha
-        ans.push_back(i + 1);                ghar index i  =  value i + 1
+    if (nums[i] > 0)
+        ans.push_back( ____ );               index 4 plus bacha, gayab kaun?
 
 return ans;
-```
-
-```
-index :   0   1   2   3   4   5   6   7
-pehle :   4   3   2   7   8   2   3   1
-baad  :  -4  -3  -2  -7   8   2  -3  -1
-                          ^   ^
-                 index 4 aur 5 plus bache     ->     5 aur 6 kabhi aaye hi nahi
 ```
 
 [CODE](../03_HASHING/10_find_disappeared_numbers.cpp)
