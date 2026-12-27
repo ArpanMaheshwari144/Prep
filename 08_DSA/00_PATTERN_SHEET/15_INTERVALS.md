@@ -11,6 +11,7 @@ ya har cheez ka "kab se, kab tak" time ki line pe + aur - likh ke gino ki EK WAQ
 | koi do takraate hain? haan / na | wahi, takraav mila to `return false` | Meeting Rooms |
 | sorted list me ek naya daalo | sort nahi. Pehle wale, takraane wale, baad wale | Insert Interval |
 | ek SAATH kitne / kam se kam kitne kamre | ordered map: shuru pe `+1`, khatam pe `-1` | Meeting Rooms II |
+| kam se kam kitne group, dono sire shaamil | wahi map, bas `-1` ab `end + 1` pe | Min Groups |
 | kab se kab tak kitne log, capacity paar hui? | wahi map: `+= count`, `-= count` | Car Pooling |
 | first se last tak har ek me itna jodo | map ki jagah array, minus `end + 1` pe | Flight Bookings |
 
@@ -202,7 +203,27 @@ overlap     1    0    1    2    1    0          maxOverlap = 2
 
 ---
 
-## 5. CAR POOLING (LC-1094)
+## 5. DIVIDE INTERVALS INTO MINIMUM NUMBER OF GROUPS (LC-2406)
+
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** intervals, dono sire shaamil · **SHART:** ek group me koi do takraayein nahi, ek number bhi common = takraav · **LAUTANA:** kam se kam kitne group
+
+```
+Input:  [[5,10],[6,8],[1,5],[2,3],[1,10]]
+Output: 3
+```
+
+**Upar MEETING ROOMS II copy kar, bas:**
+
+```
+    mp[end + 1]--;                           [1,5] me 5 tak andar hi baitha hai, gaya 6 pe.
+                                             Isliye [1,5] aur [5,8] alag group
+```
+
+[CODE](../15_INTERVALS/07_min_groups_intervals.cpp)
+
+---
+
+## 6. CAR POOLING (LC-1094)
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** trips [log, from, to] + capacity · **SHART:** gaadi sirf aage, log `from` km pe chadhte, `to` km pe utarte, kabhi capacity se zyada nahi · **LAUTANA:** sab trip ho jaayengi? haan / na
 
@@ -244,7 +265,7 @@ overlap     2    5    3    0            5 > 4, false
 
 ---
 
-## 6. CORPORATE FLIGHT BOOKINGS (LC-1109)
+## 7. CORPORATE FLIGHT BOOKINGS (LC-1109)
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n flight (1 se n) + booking [first, last, seats] · **SHART:** first se last tak HAR flight me itni seat · **LAUTANA:** naya array, har flight ki kul seat
 
