@@ -219,6 +219,8 @@ Output: 3
                                              Isliye [1,5] aur [5,8] alag group
 ```
 
+Aage FLIGHT BOOKINGS me bhi yahi `end + 1`: 5 tak booking = flight 5 bhi bhari.
+
 [CODE](../15_INTERVALS/07_min_groups_intervals.cpp)
 
 ---
@@ -294,7 +296,7 @@ Flight number chhote hain (1 se n), isliye map nahi, seedha array.
   return ans;
 ```
 
-**Ye laal kyun:** Meeting Rooms II aur Car Pooling me minus `end` pe tha. Yahan `end + 1` pe.
+**Ye laal kyun:** Meeting Rooms II aur Car Pooling me minus `end` pe tha. Yahan `end + 1` pe, MIN GROUPS (5) jaisa.
 
 ```
 Meeting / Car :  5 pe khatam = 5 pe jagah KHAALI.           minus end pe
