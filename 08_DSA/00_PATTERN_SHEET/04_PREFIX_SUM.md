@@ -213,22 +213,19 @@ Input:  nums = [4,2,2,6,4], k = 6
 Output: 4        ([4,2], [2,2,6], [6], [4,2,2,6,4])
 ```
 
-**Pehchaan:** "kitne tukde" + "XOR theek k" = Subarray Sum K hi, bas jod ki jagah XOR.
-
-**Upar SUBARRAY SUM K copy kar, bas:**
+**Upar wala SUBARRAY SUM K hi hai, bas:**
 
 ```
-xorr ^= it;                                  sum += ki jagah
-count += mp[xorr ^ k];                       sum - k ki jagah.  XOR me "ghatana" bhi XOR hi hai:  x ^ x = 0
-mp[xorr]++;
+              Sum K                     XOR K
+
+maanga        tukde ka JOD k            tukde ka XOR k
+jodo          sum += it                 xorr ^= it
+dhoondho      mp[sum - k]               mp[xorr ^ k]
+rakho         mp[sum]++                 mp[xorr]++
+shuru me      mp[0] = 1                 mp[0] = 1
 ```
 
-```
-beech ka XOR  =  abhi ka ^ peeche ka  =  k        to        peeche ka  =  abhi ka ^ k
-
-index 3 pe:   xorr = 4 ^ 2 ^ 2 ^ 6 = 2,    2 ^ 6 = 4,    4 pehle 2 baar bana (index 0 aur 2 pe)
-              count += 2      ->      [2 2 6]  aur  [6]
-```
+`+` ka ulta `-` hota hai. XOR ka ulta khud XOR hota hai (Single Number me `x ^ x = 0`), isliye ghatane ki jagah bhi `^`.
 
 [CODE](../04_PREFIX_SUM/05_subarray_xor_k.cpp)
 
