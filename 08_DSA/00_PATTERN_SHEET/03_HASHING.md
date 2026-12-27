@@ -103,24 +103,9 @@ Input:  strs = ["eat","tea","tan","ate","nat","bat"]
 Output: [eat,tea,ate] [tan,nat] [bat]
 ```
 
-**Pehchaan:** "ek jaise ko ek group me". Har jodi ko Valid Anagram se milaya to bahut compare.
-Anagram ko sort karo to sab EK hi shabd ban jaate hain (eat, tea, ate -> "aet"). Wahi map ki key.
-
-**TEMPLATE**
-
-```
-unordered_map<string, vector<string>> mp;    sorted shabd -> us group ke asli shabd
-
-for (auto &it : strs)
-    string key = it;                         copy lo.  Asli ko sort kiya to group me "aet" jaata, "tea" nahi
-    sort(begin(key), end(key));
-    mp[key].push_back(it);
-
-vector<vector<string>> ans;
-for (auto &it : mp)
-    ans.push_back(it.second);
-return ans;
-```
+Har shabd ki copy ko sort karo: eat, tea, ate teeno "aet" ban jaate hain.
+Map rakho: sorted shabd -> us group ke asli shabd ki list.
+Ant me map ki saari list ans me daal do.
 
 [CODE](../03_HASHING/03_group_anagrams.cpp)
 
