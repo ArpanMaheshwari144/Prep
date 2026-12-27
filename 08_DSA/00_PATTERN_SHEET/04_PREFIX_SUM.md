@@ -31,14 +31,24 @@ Output: 3        (left 1 + 7 + 3 = 11, right 5 + 6 = 11)
 
 **Pehchaan:** "left ka jod = right ka jod". Right ka jod alag se nahi nikaalna: total me se left aur khud ko ghata do.
 
+```
+total = 28
+
+i    khud    left              right
+0     1       0       28 -  0 - 1 = 27
+1     7       1       28 -  1 - 7 = 20
+2     3       8       28 -  8 - 3 = 17
+3     6      11       28 - 11 - 6 = 11        barabar, return 3
+```
+
 **TEMPLATE** (yahi soch aage Product Except Self me: pehle use karo, phir apna jodo)
 
 ```
-int totalSum = saare numbers ka jod;         28
+int totalSum = saare numbers ka jod;
 int leftSum = 0;
 
 for (int i = 0; i < nums.size(); i++)
-    int rightSum = totalSum - leftSum - nums[i];     i = 3:  28 - 11 - 6 = 11
+    int rightSum = totalSum - leftSum - nums[i];     total me se left hatao, khud ko hatao
     if (leftSum == rightSum) return i;
     leftSum += nums[i];                      jaanch ke BAAD, warna pivot khud left me gin jaata
 
