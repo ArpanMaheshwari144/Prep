@@ -14,6 +14,7 @@ Jo pehle dekha use map / set me rakh lo, taaki "ye pehle aaya tha?" ek hi baar m
 | lagaatar number ki chain, array me kahin bhi pade hon | set, chain sirf SHURU wale se | Longest Consecutive |
 | aadhe se zyada baar aane wala | map nahi: candidate + count | Majority Element |
 | 1 se n ke number, kaun gayab, extra jagah nahi | array hi map: index = number - 1 | Numbers Disappeared |
+| 1 se n ke number, kaun DO baar aaya, extra jagah nahi | wahi ghar pe minus, pehle se minus mila = culprit | Find All Duplicates |
 | list ko ek string, wapas wahi list | aage "length#" | Encode / Decode |
 | har naam ka alag hisaab (log, CSV) | map: naam -> ginti / jod | Server Error, CSV Marks |
 
@@ -328,7 +329,31 @@ return ans;
 
 ---
 
-## 10. ENCODE AND DECODE STRINGS (LC-271)
+## 10. FIND ALL DUPLICATES IN AN ARRAY (LC-442)
+
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n size ka array, har value 1 se n ke beech, ek ya do baar · **SHART:** extra jagah O(1) · **LAUTANA:** jo DO baar aayi, un saari ki LIST
+
+```
+Input:  nums = [4,3,2,7,8,2,3,1]
+Output: [2,3]
+```
+
+**Upar NUMBERS DISAPPEARED copy kar, bas:**
+
+```
+    if (nums[index] < 0)                     ghar pehle se hi minus hai.  Ab jo koi doosri baar aaya, wahi culprit
+        ans.push_back(abs(nums[i]));
+    else
+        nums[index] = -nums[index];
+```
+
+Doosra loop hata do.
+
+[CODE](../03_HASHING/11_find_all_duplicates.cpp)
+
+---
+
+## 11. ENCODE AND DECODE STRINGS (LC-271)
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** encode (strings ki list se EK string), decode (us ek string se wahi list) · **SHART:** string me kuch bhi: `#`, `,`, number, space, khaali string bhi
 
