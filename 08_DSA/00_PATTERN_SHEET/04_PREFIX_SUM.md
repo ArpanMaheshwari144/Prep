@@ -104,23 +104,13 @@ Extra jagah O(1) maange to: left ko seedha ans me likho, right wale chakkar me `
 
 ```
 Input:  gain = [-5,1,5,0,-7]
-Output: 1        (altitude: 0  -5  -4  1  1  -6)
+Output: 1
+
+altitude:  0   -5   -4   1   1   -6         sabse bada 1
 ```
 
-**Pehchaan:** altitude = gain ka chalta jod. Bas uska sabse bada.
-
-**TEMPLATE**
-
-```
-int sum = 0;
-int maxi = 0;                                INT_MIN nahi: shuru ki altitude 0 bhi ginti me hai.
-                                             [-4,-3,-2,-1,4,3,2] pe INT_MIN se -1 aata, sahi 0
-for (int i = 0; i < gain.size(); i++)
-    sum += gain[i];
-    maxi = max(maxi, sum);
-
-return maxi;
-```
+gain ka jod chalate jao, har kadam pe max lete jao.
+max 0 se shuru, INT_MIN se nahi: shuru ki altitude 0 bhi ginti me hai.
 
 [CODE](../04_PREFIX_SUM/02_highest_altitude.cpp)
 
