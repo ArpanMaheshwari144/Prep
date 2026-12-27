@@ -39,10 +39,9 @@ Sort + two pointer nahi: sort karte hi asli index kho jaate.
 unordered_map<int, int> mp;                  number -> uska index
 
 for (int i = 0; i < nums.size(); i++)
-    if (mp.find(target - nums[i]) != mp.end())       i = 1:  9 - 7 = 2, map me hai
+    if (mp.find(target - nums[i]) != mp.end())
         return {mp[target - nums[i]], i};
-    mp[nums[i]] = i;                         jaanch ke BAAD daalo.  Pehle daala to [3,2,4], target 6 me
-                                             3 khud se hi jodi bana leta: [0,0] aata, sahi [1,2]
+    mp[nums[i]] = i;                         dhoondhne ke BAAD, warna [3,2,4], target 6 me 3 khud se jodi bana leta
 return {-1, -1};
 ```
 
@@ -55,37 +54,23 @@ return {-1, -1};
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** koi bhi 2 number (i < j), jod k se poora kate · **LAUTANA:** kitni jodi
 
 ```
-Input:  nums = [1,2,3,4,5], k = 3
-Output: 4        (1+2, 1+5, 2+4, 4+5)
+Input:  nums = [3,-1,4,6], k = 3
+Output: 2        (3 + 6, -1 + 4)
 ```
 
 **Pehchaan:** "kitni jodi" + "k se kate" = Two Sum wali chaal, bas number ki jagah uska rem, aur index ki jagah ginti.
-Prefix sum nahi: wo lagaatar TUKDE ke liye hai. Yahan jodi = koi bhi 2 alag number.
 
 **TEMPLATE**
 
-```diff
-  unordered_map<int, int> mp;                  rem -> kitne aaye.   Khaali se shuru: Subarray Sum K wala
-                                               mp[0] = 1 yahan NAHI, jodi me do ASLI number chahiye.
-                                               Likh diya to [3], k = 3 pe 1 jodi aati, sahi 0
-  long long count = 0;                         jode bahut ban sakte hain, int me nahi samaate
-
-  for (auto &it : nums)
-      int rem = (it % k + k) % k;              + k: C++ me minus ka % minus aata (-1 % 3 = -1)
--     count += mp[(k - rem) % k];
-      mp[rem]++;                               dhoondhne ke BAAD, warna number khud se jodi bana leta
-  return count;
 ```
+unordered_map<int, int> mp;                  rem -> kitne aaye, khaali se shuru
+long long count = 0;
 
-**Ye laal kyun:** saathi ka rem `k - rem` hai (rem 1 ko rem 2 chahiye, 1 + 2 = 3). Par rem 0 pe `k - 0 = k`, aur k naam ki key kabhi banti hi nahi. Bahar wala `% k` use 0 bana deta hai: rem 0 ka saathi rem 0.
-
-```
-nums = 3 6,  k = 3            dono ka rem 0
-
-6 aaya, rem 0       mp[k - rem]        =  mp[3]  =  0       3 to mp[0] me baitha tha.   0 jodi, galat
-                    mp[(k - rem) % k]  =  mp[0]  =  1       1 jodi, sahi
-
-upar wale example me 5 aaya:  rem 2, saathi rem 1.  rem 1 wale do hain (1 aur 4), ek saath 2 jodi.
+for (auto &it : nums)
+    int rem = ____;                          -1 pe chala ke dekh
+    count += mp[ ____ ];                     3 aur 6 pe chala ke dekh
+    mp[rem]++;                               dhoondhne ke BAAD
+return count;
 ```
 
 [CODE](../03_HASHING/09_count_divisible_pairs.cpp)
