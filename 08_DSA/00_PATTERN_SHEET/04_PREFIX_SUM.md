@@ -169,31 +169,35 @@ return count;
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, jod k se POORA KATE · **LAUTANA:** KITNE tukde
 
 ```
-Input:  nums = [1,2,3], k = 3
-Output: 3        ([3], [1,2], [1,2,3])
+Input:  nums = [2,4,1,3], k = 5
+Output: 2        ([4,1] aur poora [2,4,1,3])
 ```
 
-**Pehchaan:** "kitne tukde" + "k se poora kate" = Subarray Sum K hi, bas map me jod nahi, jod ka rem.
-
-**Upar SUBARRAY SUM K copy kar, bas:**
+**Hashing (03) ka PAIRS DIVISIBLE BY K hi hai, bas:**
 
 ```
-int rem = (sum % k + k) % k;                 rem chalte SUM ka, ek number ka nahi.
-                                             + k: C++ me minus ka % minus aata (-1 % 3 = -1), key galat banti
-count += mp[rem];                            sum - k nahi, WAHI rem dhoondho
-mp[rem]++;
+              Pairs                             yahan
+rem           it ka                             sum ka  (pehle sum me jodo, phir rem)
+dhoondho      pair chahiye, isliye k - rem      pair nahi, tukda hai, isliye wahi rem
+shuru me      khaali map                        mp[0], Sum K wali wajah: tukda shuru se bhi ho sakta
+
+sum :   2   6   7   10
+rem :   2   1   2   0          7 pe rem 2 phir aaya, [4,1].   10 pe 0, poora
 ```
 
-**WAHI rem kyun**
+**TEMPLATE**
 
 ```
-nums = 4 5 0,  k = 5
+unordered_map<int, int> mp;                  rem -> kitni baar bana
+int sum = 0, count = 0;
+mp[0] = ____;
 
-i = 0    sum 4     rem 4
-i = 1    sum 9     rem 4      wahi rem pehle bhi aaya.  Ghataya to rem kat gaya:  9 - 4 = 5,  [5] poora kata
-
-do jagah ka rem same  =  beech ke tukde ka jod k se poora kat-ta hai.
-mp[0] = 1 yahan bhi:  rem 0 = shuru se yahan tak ka jod khud kat gaya.  [5], k = 5 pe iske bina 0 aata, sahi 1
+for (auto &it : nums)
+    sum += it;
+    int rem = ____;                          Pairs wala rem ka formula, bas it ki jagah sum
+    count += mp[ ____ ];                     yahan pair nahi dhoondhna
+    mp[ ____ ]++;
+return count;
 ```
 
 [CODE](../04_PREFIX_SUM/04_subarray_sums_div_k.cpp)
