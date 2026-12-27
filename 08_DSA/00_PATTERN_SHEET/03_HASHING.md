@@ -366,6 +366,12 @@ decode:
 
 ---
 
+# OA TOOLS (main hashing nahi: line todna + map)
+
+Folder `03_HASHING/OA_TOOLS`. Yahan khel syntax ka hai. Caesar (SHURU me) aur Shift Minutes (TRICKS me) bhi isi folder me hain.
+
+---
+
 ## 11. SERVER ERROR STREAK
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** log lines `<server> <code> <msg>` · **SHART:** ek server ke lagaatar 3 "error" = 1 alert, phir uski ginti 0, uska "success" aaye to bhi 0 · **LAUTANA:** kul kitne alert
@@ -400,7 +406,7 @@ for (auto &s : logs)
 return count;
 ```
 
-[CODE](../03_HASHING/11_server_error_streak.cpp)
+[CODE](../03_HASHING/OA_TOOLS/11_server_error_streak.cpp)
 
 ---
 
@@ -428,4 +434,4 @@ mp[name] += stoi(marks);                     stoi se number.   ravi: 40, phir 75
 return mp;
 ```
 
-[CODE](../03_HASHING/13_csv_marks_total.cpp)
+[CODE](../03_HASHING/OA_TOOLS/13_csv_marks_total.cpp)

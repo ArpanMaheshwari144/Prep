@@ -303,7 +303,7 @@ do raaste + had   ->   Knapsack
    2. KYA maanga?        sabse LAMBI / CHHOTI window, window ka SUM -> SW (window khiskao)
                          bas "k tak pahuncha?" (streak)             -> chalti GINTI: ++ , toota to = 0
 
-   misaal: SERVER ERROR STREAK (03/11)
+   misaal: SERVER ERROR STREAK (03/OA_TOOLS/11)
      "s1 error, s2 success, s1 error, s3 error, s1 error" -> s1 ke 3 lagaataar
      ek window lagao to s2, s3 beech me ginti tod dete -> GALAT. map[server]++ , success pe 0 -> SAHI
    (test me khud pakda tha: "i++ kis condition pe? baith nahi raha" = yahi signal, SW chhodo)
@@ -326,7 +326,7 @@ do raaste + had   ->   Knapsack
 
 ```
 
-### ▸ CAESAR: K PEECHE  (03/12, Wise OA)  = SHIFT MINUTES (03/14) ka bhai (26 ki jagah 1440)
+### ▸ CAESAR: K PEECHE  (03/OA_TOOLS/12, Wise OA)  = SHIFT MINUTES (03/OA_TOOLS/14) ka bhai (26 ki jagah 1440)
 
 ```
 A-Z ke har character ko k jagah PEECHE khiskao, A se peeche = Z (gol). Space waisa hi. naya string lautao.

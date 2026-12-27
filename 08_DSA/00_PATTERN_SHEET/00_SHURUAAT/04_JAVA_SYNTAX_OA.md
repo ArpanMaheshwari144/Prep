@@ -19,7 +19,7 @@ stringstream ss3(line);  string name, sub, marks;
 getline(ss3, name, ',');                 // "ravi"   (pehle ',' tak)
 getline(ss3, sub, ',');                  // "maths"
 getline(ss3, marks, ',');                // "40"     (aakhri, comma na ho tab bhi bacha utha leta)
-mp[name] += stoi(marks);                 // misaal: CSV MARKS TOTAL (03/13)
+mp[name] += stoi(marks);                 // misaal: CSV MARKS TOTAL (03/OA_TOOLS/13)
 int pos = line.find(' ');                // pehla space
 string left = line.substr(0, pos), right = line.substr(pos + 1);
 
@@ -27,7 +27,7 @@ string left = line.substr(0, pos), right = line.substr(pos + 1);
 int r = ((x % m) + m) % m;               // hamesha 0..m-1  (Caesar peeche khiskana, remainder)
 char sh = 'A' + ((c - 'A' - k) % 26 + 26) % 26;   // k > 26 bhi chalega
 
-// TIME "HH:MM" -> minute (misaal: SHIFT MINUTES 03/14)
+// TIME "HH:MM" -> minute (misaal: SHIFT MINUTES 03/OA_TOOLS/14)
 stringstream st(t);  string hh, mm;
 getline(st, hh, ':');  getline(st, mm, ':');
 int mins = stoi(hh) * 60 + stoi(mm);     // sab MINUTE me badlo: 22:30 -> 1350
