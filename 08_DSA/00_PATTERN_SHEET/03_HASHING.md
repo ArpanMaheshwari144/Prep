@@ -337,8 +337,9 @@ Input:  ["Hello","World"]
 Output: ["Hello","World"]        (beech me "5#Hello5#World")
 ```
 
-**Pehchaan:** beech me koi nishaan (`,` ya `#`) daala to wahi nishaan string ke andar bhi ho sakta hai.
-Isliye nishaan dhoondho mat: aage LENGTH likh do, aur decode me seedha utne character utha lo.
+Encode: length lagao, hash lagao, string lagao.
+Decode: hash tak padho to length mil gayi, utne character utha lo.
+String ke andar # ho to bhi dikkat nahi, wahan hum hash dhoondh hi nahi rahe.
 
 **TEMPLATE**
 
@@ -354,21 +355,11 @@ decode:
     while (i < s.size())
         int len = 0;
         while (s[i] != '#')
-            len = len * 10 + (s[i] - '0');   length do digit ki ho sakti:  "12"  ->  1,  phir 1 * 10 + 2 = 12
+            len = ____;                      "12#" pe chala ke dekh
             i++;
         i++;                                 # ko paar karo
-        ans.push_back(s.substr(i, len));     seedha len character.  Andar # ho to bhi dekha hi nahi jaata
-        i += len;                            agli length pe koodo
-```
-
-```
-"5#Hello5#World"
-
-i = 0    '5'           len 5,   i = 1
-i = 1    '#'           paar,    i = 2
-         substr(2, 5) = "Hello",    i = 2 + 5 = 7
-i = 7    '5', '#'      len 5,   i = 9
-         substr(9, 5) = "World",    i = 14 = size, khatam
+        ans.push_back(s.substr( ____ ));
+        i += ____;                           agli length pe pahunchna hai
 ```
 
 [CODE](../03_HASHING/04_encode_decode_strings.cpp)
