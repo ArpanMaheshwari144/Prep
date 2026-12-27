@@ -127,14 +127,6 @@ Output: 2        ([1,2] aur [3])
 
 **Pehchaan:** "kitne tukde" + "jod theek k" + minus number.
 Sliding window nahi: window tab chalti jab andar lene se jod badhe aur nikaalne se ghate. Minus aate hi ye toot jaata, jod bada ho gaya to left se nikaalun ya rukun (aage ka minus khud ghata dega), koi batane wala nahi.
-Isliye: abhi ka sum - (peeche ka sum) = k. Bracket wala map me dhoondho.
-
-```
-i    sum     sum - ( ) = 3
-0     1      1 - (-2) = 3        -2 pehle kabhi nahi bana
-1     3      3 - ( 0) = 3        0 kab bana tha?              [1,2]
-2     6      6 - ( 3) = 3        3 index 1 pe bana tha        [3]
-```
 
 **TEMPLATE** (yahi aage Divisible, XOR, Longest me copy hoga)
 
@@ -145,7 +137,7 @@ mp[0] = ____;                                i = 1 pe chala ke dekh, [1,2] ginna
 
 for (int i = 0; i < nums.size(); i++)
     sum += ____;
-    count += mp[ ____ ];                     bracket me kya aaya tha?
+    count += mp[ ____ ];
     mp[ ____ ]++;                            dhoondhne ke BAAD
 return count;
 ```
