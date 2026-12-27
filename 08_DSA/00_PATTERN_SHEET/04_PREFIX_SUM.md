@@ -127,42 +127,27 @@ Output: 2        ([1,2] aur [3])
 
 **Pehchaan:** "kitne tukde" + "jod theek k" + minus number.
 Sliding window nahi: window tab chalti jab andar lene se jod badhe aur nikaalne se ghate. Minus aate hi ye toot jaata, jod bada ho gaya to left se nikaalun ya rukun (aage ka minus khud ghata dega), koi batane wala nahi.
-Isliye: har index pe poochho, "peeche kahan-kahan jod `sum - k` tha?" Wahan ke BAAD se yahan tak ka tukda theek k ka hai.
+Isliye: abhi ka sum - (peeche ka sum) = k. Bracket wala map me dhoondho.
+
+```
+i    sum     sum - ( ) = 3
+0     1      1 - (-2) = 3        -2 pehle kabhi nahi bana
+1     3      3 - ( 0) = 3        0 kab bana tha?              [1,2]
+2     6      6 - ( 3) = 3        3 index 1 pe bana tha        [3]
+```
 
 **TEMPLATE** (yahi aage Divisible, XOR, Longest me copy hoga)
 
-```diff
-  unordered_map<int, int> mp;                  shuru se yahan tak ka jod  ->  kitni baar bana
-  int sum = 0, count = 0;
-- mp[0] = 1;
-
-  for (int i = 0; i < nums.size(); i++)
-      sum += nums[i];
-      count += mp[sum - k];                    sum - k, k - sum nahi (neeche dekh)
-      mp[sum]++;                               PEHLE dhoondho, PHIR apna daalo.  Ulta kiya to [1], k = 0 pe
-                                               sum - k = 1 khud hi map me mil jaata: 1 aata, sahi 0
-  return count;
 ```
+unordered_map<int, int> mp;                  sum -> kitni baar bana
+int sum = 0, count = 0;
+mp[0] = ____;                                i = 1 pe chala ke dekh, [1,2] ginna chahiye
 
-**Ye laal kyun:** kuch bhi lene se PEHLE ka jod 0 hai. Wo bhi ek "peeche ka jod" hai, index -1 pe khada, aur ek baar ban chuka hai. Map me ginti rakhte hain, isliye 1.
-
-```
-index :   -1     0     1     2
-nums  :          1     2     3           k = 3
-sum   :    0     1     3     6
-
-i = 1    sum 3,   3 - 3 = 0 chahiye      wo index -1 wala 0 hai     ->  [1 2]   (shuru se yahan tak)
-i = 2    sum 6,   6 - 3 = 3 chahiye      index 1 pe bana tha        ->  [3]
-
-mp[0] = 1 na ho to shuru se shuru hone wala [1 2] chhoot jaata:  1 aata, sahi 2.
-```
-
-**`sum - k` kyun, `k - sum` kyun nahi**
-
-```
-tukde ka jod  =  abhi ka sum  -  peeche ka sum  =  k        to        peeche ka sum  =  sum - k
-
-Two Sum me "target - x" dhoondhte the.  Yahan ulta hai: bada (abhi ka sum) pehle, usme se k ghatao.
+for (int i = 0; i < nums.size(); i++)
+    sum += ____;
+    count += mp[ ____ ];                     bracket me kya aaya tha?
+    mp[ ____ ]++;                            dhoondhne ke BAAD
+return count;
 ```
 
 [CODE](../04_PREFIX_SUM/07_subarray_sum_k.cpp)
