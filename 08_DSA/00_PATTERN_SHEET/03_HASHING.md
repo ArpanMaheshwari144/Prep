@@ -86,22 +86,9 @@ Input:  s = "rat", t = "car"
 Output: false
 ```
 
-**Pehchaan:** "ginti same hai?" = ek map, s pe ++, t pe --. Sab 0 bache to anagram.
-
-**TEMPLATE**
-
-```
-if (s.size() != t.size()) return false;
-
-unordered_map<char, int> mp;
-for (auto &it : s) mp[it]++;                 r 1,  a 1,  t 1
-for (auto &it : t) mp[it]--;                 r 0,  a 0,  t 1,  c -1
-
-for (auto &it : mp)
-    if (it.second != 0) return false;        != 0: zyada wala plus me bachta (t 1), kam wala minus me (c -1).
-                                             "> 1" likha to dono nikal jaate: true aata, sahi false
-return true;
-```
+Length alag to seedha false.
+Ek map rakho: s ka count badhao, t ka count kam karo.
+Koi bhi count 0 na hua to return false, warna return true.
 
 [CODE](../03_HASHING/02_valid_anagram.cpp)
 
