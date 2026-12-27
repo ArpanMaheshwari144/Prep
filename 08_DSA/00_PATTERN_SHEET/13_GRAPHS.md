@@ -10,7 +10,7 @@ Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti 
 | kitne group / kitne tukde | har andekhe pe naya traversal, count++ | Islands, Components |
 | sabse bada tukda | wahi, bas DFS ginti lautaye | Max Area |
 | do group, jude hue ALAG group me | 2 rang wala BFS | Bipartite |
-| jude hue SAME group me, edge ek-ek aati | DSU | DSU |
+| jude hue SAME group me, edge ek-ek aati | DSU | DSU, Provinces |
 | ghira hua / dono kinaron tak pahunche | boundary se ULTA DFS | Surrounded, Pacific |
 | kam se kam minute / kadam | BFS, level by level | Rotting, Word Ladder |
 | pehle ye, phir wo / teer wala chakkar | indegree | Course Schedule, Build Order |
@@ -730,3 +730,29 @@ unite(0, 1)   unite(2, 3)   unite(0, 2)
 `parent` sirf theek upar wala batata hai, `find` sabse upar wala leader.
 
 [CODE](../13_GRAPHS/10_dsu_components.cpp)
+
+---
+
+## 17. NUMBER OF PROVINCES (LC-547)
+
+`isConnected` = n x n ka register, 1 = juda, 0 = nahi. Kitne alag tukde?
+
+```
+Input:  [[1,1,0],[1,1,0],[0,0,1]]
+Output: 2
+
+        0 1 2
+    0   1 1 0        0 bola: main 1 se juda hoon
+    1   1 1 0        1 bola: main 0 se juda hoon
+    2   0 0 1        2 bola: main bas khud se        0 - 1    2    ->  2
+```
+
+Upar DSU copy kar, bas edges ki jagah register:
+
+```
+for i, for j:
+    if (isConnected[i][j] == 1)       jahan 1 hai wahin jodo, warna 0 wale
+        dsu.unite(i, j);              bhi jud jaate aur jawab hamesha 1
+```
+
+[CODE](../13_GRAPHS/17_number_of_provinces.cpp)
