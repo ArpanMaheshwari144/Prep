@@ -18,8 +18,21 @@ using namespace std;
 
 string getSmallestString(int n, int k)
 {
-    // yahan likho
-    return "";
+    string ans(n, '#');
+
+    for (int i = n - 1; i >= 0; i--)
+    {
+        for (int daam = 26; daam >= 1; daam--)
+        {
+            if (k - daam > i - 1)
+            {
+                ans[i] = 'a' + daam - 1;
+                k -= daam;
+                break;
+            }
+        }
+    }
+    return ans;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
