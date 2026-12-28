@@ -32,6 +32,10 @@ q.put(order);          // producer: bhara ho to ruko
 Order o = q.take();    // consumer: khaali ho to ruko
 ```
 
+**Had (1000) kyun:** bench pe 5 saamaan ki jagah hai. Rakhne wala rukta nahi, rakhta gaya, to bench bhar jaati hai aur saamaan neeche
+girta hai. Had hai to banane wala rukta hai. Java me neeche girna = `OutOfMemoryError`, poori app band. `new LinkedBlockingQueue<>()`
+bina number ke = had lagbhag 2 arab (`Integer.MAX_VALUE`), yaani had hai hi nahi. Number hamesha likho.
+
 Interview me "khud likh ke dikhao" bole, to classic jawab `synchronized` + `while` + `wait/notifyAll` hai
 ([ProducerConsumer](practical/ProducerConsumer.java), LIMIT 5). Production me `BlockingQueue`. Aur agar sirf sahi wale thread
 jagaane hon, to `ReentrantLock` ki do `Condition` (`notFull`, `notEmpty`).
