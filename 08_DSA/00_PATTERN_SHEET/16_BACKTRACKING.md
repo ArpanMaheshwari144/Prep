@@ -240,8 +240,15 @@ Output: [[],[1],[1,2],[1,2,2],[2],[2,2]]
 **Upar SUBSETS copy kar, bas:**
 
 ```
-sort(begin(nums), end(nums));                            bina sort [2,1,2] me dono 2 paas nahi, skip chookta
-if (i != index && nums[i] == nums[i - 1]) continue;      push se pehle. Wahi line jo Combination Sum II me
+sort                        bina sort [2,1,2] me dono 2 paas nahi, skip chookta
+if ( ________ ) continue;   push se pehle. Wahi line jo Combination Sum II me
+```
+
+```
+haath me teen patte: 1, 2, 2
+
+pehla 2 haath me hai, doosra bhi uthaya       [2, 2]     nayi cheez, lo
+pehla 2 chhod diya, doosra uthaya             [2]        pehle 2 se ban chuka, chhodo
 ```
 
 ```
