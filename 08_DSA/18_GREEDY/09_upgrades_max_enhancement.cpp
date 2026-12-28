@@ -17,9 +17,25 @@ using namespace std;
 
 int maxEnhancement(vector<int> &upgradeCosts, long long budget)
 {
+    int n = upgradeCosts.size();
     const int MOD = 1000000007;
-    // yahan likho
-    return -1;
+    long long ans = 0;
+
+    vector<long long> p(n, 1);
+    for (int i = 1; i < n; i++)
+    {
+        p[i] = p[i - 1] * 2 % MOD;
+    }
+
+    for (int i = n - 1; i >= 0; i--)
+    {
+        if (upgradeCosts[i] <= budget)
+        {
+            budget -= upgradeCosts[i];
+            ans = (ans + p[i] % MOD) % MOD;
+        }
+    }
+    return (int)ans;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────

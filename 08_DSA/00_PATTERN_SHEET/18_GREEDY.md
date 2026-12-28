@@ -14,6 +14,7 @@ Greedy = har kadam pe abhi ka best chuno aur peeche mud ke mat dekho. Koi ek dha
 | gol chakkar, kahan se shuru karein | sort nahi. Tank minus hua to agle pump se naya start | Gas Station |
 | same kaam ke beech n ka gap, kul time | ginti pe sort, sabse zyada wale ke beech gadde bharo | Task Scheduler |
 | patton ke lagaatar group | `map` (apne aap sorted), har group sabse chhote patte se | Hand of Straights |
+| cost + budget + MAX fayda, aur fayda `2^i` | sort nahi. Peeche se loop, budget me aaye to lo | Upgrades |
 
 Kab greedy NAHI: jab abhi ka best aage ja ke galat nikal sakta ho (Coin Change me bada sikka pehle). Tab DP (17).
 
@@ -366,3 +367,49 @@ return true;
 ```
 
 [CODE](../18_GREEDY/08_hand_of_straights.cpp)
+
+---
+
+## 9. UPGRADES: budget me sabse zyada fayda (OA)
+
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `upgradeCosts[i]` + `budget`, i-th upgrade ka fayda `2^i` · **SHART:** har upgrade ek hi baar, total cost <= budget · **LAUTANA:** sabse zyada fayda, EK number, `% 1000000007`
+
+```
+i         0    1    2    3    4
+cost     10   20   14   40   50        budget 70
+2^i       1    2    4    8   16
+
+Output: 20        (50 wala + 14 wala:  16 + 4)
+```
+
+**Pehchaan:** "subset chuno" padh ke haath Combination Sum pe jaata hai. LAUTANA dekho, phir fayda dekho:
+
+```
+saare subset DIKHAO              LIST          Backtracking (16)
+MAX fayda, fayda kuch bhi        ek number     0/1 Knapsack (17)
+MAX fayda, fayda 1 2 4 8 16      ek number     ye wala: 16 akela, neeche ke saare milake 15
+```
+
+**TEMPLATE**
+
+```
+vector<long long> p(n, 1);                   2^i ki list, loop se PEHLE.  p[0] = 1
+for (int i = 1; i < n; i++)
+    p[i] = p[i - 1] * 2 % MOD;               1, 2, 4, 8 ...   C++ me 2 ^ i power nahi, XOR hai:  2 ^ 4 = 6
+
+for (int i = n - 1; i >= 0; i--)             peeche se: sabse bada fayda wahin baitha hai
+    if (upgradeCosts[i] <= budget)
+        budget -= upgradeCosts[i];
+        ans = (ans + p[i]) % MOD;
+```
+
+**Peeche se kyun**
+
+```
+aage se     10, 20, 14 liye, 26 bacha.   40, 50 nahi aaye       1 + 2 + 4 = 7
+peeche se   50 liya, 20 bacha.   40 nahi aaya.   14 liya        16 + 4    = 20
+```
+
+**Fayda `1 2 3 4 5` ho to ye loop galat:** cost `1 1 1 1 5`, budget 5. Peeche se 5 mila, chhote chaar milake 10 dete. Tab Knapsack.
+
+[CODE](../18_GREEDY/09_upgrades_max_enhancement.cpp)
