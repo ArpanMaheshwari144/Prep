@@ -14,6 +14,7 @@ Shuru se yahan tak ka jod chalta rakho. Kisi bhi tukde ka jod = abhi ka jod - pe
 | kitne tukde ka XOR k | map: xor -> kitni baar | XOR K |
 | SABSE LAMBA tukda, jod theek k | map: jod -> pehla index, `mp[0] = -1` | Longest Sum K |
 | sabse lamba tukda jisme do cheez BARABAR (jeet / haar) | ek ko +1, doosre ko -1, phir Longest Sum K, k = 0 | Longest Sum K |
+| kam se kam 2 number ka tukda, k se poora kate, HAI YA NAHI | map: rem -> pehla index, `mp[0] = -1` | Continuous Subarray Sum |
 | kitne tukde ka sabse bada number theek K | deewar ka index, K ka index | Max == K |
 
 **Kab NAHI:** jod SABSE BADA maanga = Kadane (10). Sab number positive aur jod ki had (>= / <=) = sliding window (02). Minus aate hi window nahi chalti, tab yahi.
@@ -236,7 +237,7 @@ ans = max(ans, i - mp[sum - k])              sum - k map me ho tabhi
 `i` me se ghatana hai, to map me kitni baar nahi, INDEX rakho. Usi se do line badalti hain:
 
 ```
-mp[0] = -1                                   kuch lene se pehle ka jod 0, wo index 0 se bhi ek pehle
+mp[0] = -1                                   loop se PEHLE. Kuch lene se pehle ka jod 0, wo index 0 se bhi ek pehle
 mp[sum] = i                                  pehli baar aaya ho tabhi: index jitna peeche, tukda utna lamba
 ```
 
@@ -267,7 +268,33 @@ Window yahan nahi chalti: J aaya to left badhaun ya right, koi batane wala nahi,
 
 ---
 
-## 8. COUNT SUBARRAYS WITH MAX == K
+## 8. CONTINUOUS SUBARRAY SUM (LC-523)
+
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (0 ya bade) + k · **SHART:** lagaatar tukda, kam se kam DO number, jod k se poora kate · **LAUTANA:** hai ya nahi, true / false
+
+```
+Input:  nums = [23,2,4,6,7], k = 6
+Output: true        ([2,4])
+```
+
+**Do sawaal ka milaap: DIVISIBLE se remainder, LONGEST se index**
+
+```
+              Divisible            Longest                  ye
+
+map me        rem                  sum                      rem
+saath me      kitni baar           pehla index              pehla index
+shuru me      mp[0] = 1            mp[0] = -1               mp[0] = -1
+jawab         count += mp[rem]     max(ans, i - index)      i - index >= 2  to true
+```
+
+rem pehle se map me ho to index mat badlo: jitna purana index, utna lamba tukda.
+
+[CODE](../04_PREFIX_SUM/09_continuous_subarray_sum.cpp)
+
+---
+
+## 9. COUNT SUBARRAYS WITH MAX == K
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + K · **SHART:** lagaatar tukda, sabse bada number THEEK K · **LAUTANA:** KITNE tukde
 
