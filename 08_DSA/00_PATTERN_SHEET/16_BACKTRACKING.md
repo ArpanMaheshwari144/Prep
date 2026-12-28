@@ -257,6 +257,13 @@ Output: [[],[1],[1,2],[1,2,2],[2],[2,2]]
 
 **Pehchaan:** Subsets + input me dohraaye number = Combination Sum II wali hi do cheez.
 
+| | Subsets II | Combination Sum II |
+|---|---|---|
+| kiska code copy | Subsets | Combination Sum |
+| jawab kab | har call me `push_back` | `target == 0` pe |
+| dono me jodo | sort + `if (i != index && same)` | sort + wahi `if` |
+| agli call | `i + 1`, pehle se hai | `i` ko `i + 1` karo |
+
 **Upar SUBSETS copy kar, bas:**
 
 ```
