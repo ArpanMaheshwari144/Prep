@@ -194,27 +194,32 @@ Do 1 hain: `[1,1,6]` chahiye (do alag index), par `[1,7]` sirf EK baar.
 **Upar COMBINATION SUM copy kar, bas:**
 
 ```diff
-  sort(begin(candidates), end(candidates));          pehli call se pehle: same number paas-paas aa jaayein
-                                                     1 1 2 5 6 7 10
-  for (int i = index; i < candidates.size(); i++)
--     if (i != index && candidates[i] == candidates[i - 1]) continue;
-      temp.push_back(candidates[i]);
-      solve(candidates, target - candidates[i], ans, i + 1, temp);     i ki jagah i + 1: har index ek baar
-      temp.pop_back();
+  sort pehli call se pehle                           same number paas-paas aa jaayein
+
+  for (i = index; i < size; i++)
+-     if ( ____________ && nums[i] == nums[i - 1]) continue;       neeche ki KAATNA / BACHANA pe chala ke dekh
+      push nums[i]
+      solve( ___ , target - nums[i])                 har number ek hi baar
+      pop
 ```
 
-**Ye laal kyun:** `i != index` ka matlab "is call ka pehla number nahi". Pehla hamesha lo, usi call me wahi number dobara aaye to chhodo.
+**[1, 7] do baar kahan se aata hai**
 
 ```
-1 1 2 5 6 7 10, target 8
+1, 1, 6, 7     target 8
 
-index 0, i = 0     pehla 1 liya        [1]
-  index 1, i = 1   doosra 1            i == index, is call ka pehla: le lo         [1,1] ... [1,1,6]
-index 0, i = 1     doosra 1            i != index, yahan 1 rakh chuke: chhodo      warna [1,7] do baar
+pehle 1 ko chuna        aage khade:   1, 6, 7
+doosre 1 ko chuna       aage khade:      6, 7        ye dono pehle 1 ke paas bhi the, to sirf dohrav
+```
 
-ye line hi na ho    :  [1,1,6] [1,2,5] [1,7] [1,2,5] [1,7] [2,6]
-i > 0 likh diya     :  [1,2,5] [1,7] [2,6]            [1,1,6] gum: andar wala 1 bhi kat gaya
-i != index          :  [1,1,6] [1,2,5] [1,7] [2,6]
+**Ye laal kyun:** sirf `nums[i] == nums[i - 1]` likha to doosra 1 HAR jagah kat jaata, `[1,1,6]` bhi gum.
+
+```
+index 0   i = 0   [1]
+  index 1   i = 1   [1, 1]       isi se [1,1,6]             BACHANA
+index 0   i = 1   [1]            isi se [1,7] dobara        KAATNA
+
+doosra 1 dono me wahi hai. Har line me i ko usi line ke index se milao.
 ```
 
 [CODE](../16_BACKTRACKING/08_combination_sum_ii.cpp)
