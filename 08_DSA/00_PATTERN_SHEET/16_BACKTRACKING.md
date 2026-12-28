@@ -30,6 +30,13 @@ solve(index, temp):
 Kitne loop chahiye pehle se pata nahi, isliye function khud ko bulata hai.
 
 ```
+for (i = index; ...)          upar wala loop
+    push
+    solve(i + 1)              ye bhi ek poora for loop hai. Upar wala yahin ruka hai
+    pop                       wo loop khatam hua, tabhi yahan aaye. Ab i++
+```
+
+```
 rotiyan 1, 2, 3.     pakda = push,   ruka = solve,   rakha = pop
 
 i ke haath 1      j ke haath 2      k ke haath 3       [1, 2, 3]
