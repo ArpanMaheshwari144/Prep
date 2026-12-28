@@ -23,6 +23,19 @@ solve(index, temp):
     index + 1     agla dabba                             Letter Combinations
 ```
 
+<ins>**Dry run ka asli kadam: pop kiya, turant USI call ka `i` badhao. Ek chakkar poora.**</ins>
+
+```
+[1, 1, 6]
+
+index 0   i = 0   push    [1]
+index 1   i = 1   push    [1, 1]
+index 2   i = 2   push    [1, 1, 6]
+index 2   i = 2   pop     [1, 1]      i = 3, ye call khatam. index 1 wale ka i abhi bhi 1
+index 1   i = 1   pop     [1]         i = 2.  Ye pop chhoot jaaye to 6 dobara [1, 1] pe baithta dikhta hai
+index 1   i = 2   push    [1, 6]
+```
+
 Combinations me loop `i = index` hi rehta hai, bas PEHLI call `solve(1)`: number 1 se shuru hain.
 
 ## Sawaal dekh ke pehchaan
