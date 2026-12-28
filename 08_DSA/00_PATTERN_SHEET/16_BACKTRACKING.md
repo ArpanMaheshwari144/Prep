@@ -2,6 +2,27 @@
 
 Backtracking = ped. Ek cheez daalo (push), uske saath aage jao (solve), wapas aa ke nikaalo (pop), phir agli cheez.
 
+## Recursion alag se kuch nahi, loop ke andar loop hai
+
+`i` ruka rehta hai, `j` apna poora kaam khatam karta hai, tab `i` aage badhta hai. `solve(i + 1)` = andar ek aur loop, uska apna `i`.
+Kitne loop chahiye pehle se pata nahi, isliye function khud ko bulata hai.
+
+```
+for (i = index; ...)          upar wala loop
+    push
+    solve(i + 1)              ye bhi ek poora for loop hai. Upar wala yahin ruka hai
+    pop                       wo loop khatam hua, tabhi yahan aaye. Ab i++
+```
+
+```
+rotiyan 1, 2, 3.     pakda = push,   ruka = solve,   rakha = pop
+
+i ke haath 1      j ke haath 2      k ke haath 3       [1, 2, 3]
+i ke haath 1      j ke haath 2      k ne 3 rakhi, aage kuch nahi, gaya
+i ke haath 1      j ne 2 rakhi, 3 pakdi                [1, 3]
+i abhi bhi 1 pakde ruka hai, jab tak j poora na ho
+```
+
 ## Ek hi template, bas teen khaali jagah
 
 ```
@@ -22,27 +43,6 @@ solve(index, temp):
     i             wahi number dobara le sakte            Combination Sum
     index + 1     agla dabba                             Letter Combinations
     kuch nahi     har call 0 se hi chalti hai            Permutations
-```
-
-**Peeche asal me kya chalta hai: loop ke andar loop**
-
-`i` ruka rehta hai, `j` apna poora kaam khatam karta hai, tab `i` aage badhta hai. `solve(i + 1)` = andar ek aur loop, uska apna `i`.
-Kitne loop chahiye pehle se pata nahi, isliye function khud ko bulata hai.
-
-```
-for (i = index; ...)          upar wala loop
-    push
-    solve(i + 1)              ye bhi ek poora for loop hai. Upar wala yahin ruka hai
-    pop                       wo loop khatam hua, tabhi yahan aaye. Ab i++
-```
-
-```
-rotiyan 1, 2, 3.     pakda = push,   ruka = solve,   rakha = pop
-
-i ke haath 1      j ke haath 2      k ke haath 3       [1, 2, 3]
-i ke haath 1      j ke haath 2      k ne 3 rakhi, aage kuch nahi, gaya
-i ke haath 1      j ne 2 rakhi, 3 pakdi                [1, 3]
-i abhi bhi 1 pakde ruka hai, jab tak j poora na ho
 ```
 
 <ins>**Element nikaala to turant `i` badhao, loop ka ek chakkar poora ho gaya.**</ins>
