@@ -10,7 +10,8 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 
 **Ginti (28-Dec-2026):** 226 sawaal + 238 REDO = **464 baar code likha**. Agla padaav 500.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — har pattern ki ek file, neeche table me naam pe click. Har sawaal me:
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — har pattern ki ek file, 221 sawaal, neeche table me naam pe click. Har sawaal me:
+  - **LeetCode / GFG link** — naam ke bagal ka number click karo, poora sawaal + constraint wahin (LeetCode Premium ho to GFG)
   - **SAWAAL** + ek example, aur **Pehchaan** (kya dekh ke ye pattern)
   - **TEMPLATE** — left me code, right me us line ki wajah
   - **Laal line** — copy karte waqt chupke se galat hone wali; theek neeche "Ye laal kyun" + chhota number
@@ -19,6 +20,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
   - **CODE** — link, apni original `.cpp` file
 - **Shuru yahan:** [01 SHURU](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/01_SHURU.md) (PEHLE YE, "n kitna?" se shuru · CODE PHATA / TEST LAAL? kram se dekh · DECISION · OA KA SAWAAL KHOLNA (kahani ke shabd -> pattern) · EDGE list · NAAM-SE-CONFUSE A-E · MATHS KA KHEL)
 - **Pattern nahi baja / galat baja:** [02 BRUTE](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/02_BRUTE.md) (ek cheez ya kram? · banda / jodi / tukda ke for loop · andar kya dekhna = X aur Y · lipta sawaal kholna)
+- **Recursion me atke:** [16 BACKTRACKING ka sabse upar](08_DSA/00_PATTERN_SHEET/16_BACKTRACKING.md) (recursion = loop ke andar loop · roti wali misaal · pop ke baad kiska `i` badhta hai)
 - **Chhoti tricks:** [03 TRICKS](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/03_TRICKS.md) (lower / upper bound ungli table · pehle khatam / baad shuru = ulti list)
 - **OA ke din:** [04 OA syntax](08_DSA/00_PATTERN_SHEET/00_SHURUAAT/04_JAVA_SYNTAX_OA.md) (upar C++ ke OA tools, phir Java) · [OA_TOOLS folder](08_DSA/03_HASHING/OA_TOOLS) (line todna, ghadi, Caesar: Server Error · Caesar Shift · CSV Marks · Shift Minutes)
 
