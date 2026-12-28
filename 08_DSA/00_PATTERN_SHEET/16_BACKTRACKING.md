@@ -377,8 +377,8 @@ Pehla tukda "a" ho, "aa" ho ya "aab", pehle se nahi pata, isliye loop har lambai
 
   for (int i = index; i < s.size(); i++)             index = tukde ka PEHLA akshar, i = AAKHRI akshar
       if (isPalindrome(s, index, i))                 neeche ki teeno line iske andar
--         curr.push_back(s.substr(index, i - index + 1));
-          solve(s, i + 1, curr, ans);                agla tukda is tukde ke BAAD se
+-         curr.push_back(s.substr(index, ________ ));     "aa" pe chala ke dekh: index 0, i 1
+          solve(s, ___ , curr, ans);                 agla tukda is tukde ke BAAD se
           curr.pop_back();
 
   isPalindrome(s, l, r):
