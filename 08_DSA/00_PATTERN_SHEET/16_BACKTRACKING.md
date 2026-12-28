@@ -96,7 +96,7 @@ Output: [[],[1],[2],[3],[1,2],[1,3],[2,3],[1,2,3]]
 
 **Pehchaan:** "SAARE subset" = list chahiye = backtracking. `[2,1]` wahi `[1,2]` hai, isliye sirf aage dekhna hai.
 
-**Khud bharo:** (aage ke saare sawaal isi ko badal ke bante)
+**Khud bharo:** (Combinations se Palindrome Partitioning tak sab isi ko badal ke bante)
 
 ```
 solve(index, temp):
@@ -213,7 +213,7 @@ solve(i)      = solve(1)     3 se aage chalo              [2,2,3]
 solve(index)  = solve(0)     wapas 2 pe laut gaye         [2,2,3]  [2,3,2]  [3,2,2]     dohrav
 ```
 
-Loop ke andar `index` kabhi nahi bhejte: wo apni jagah se hilta hi nahi.
+Yahan loop ke andar se `index` nahi bhejte: wo apni jagah se hilta hi nahi.
 
 [CODE](../16_BACKTRACKING/04_combination_sum.cpp) (file me `solve2` dekho, upar wala `solve` purana lo / chhodo hai)
 
@@ -252,7 +252,7 @@ pehle 1 ko chuna        aage khade:   1, 6, 7
 doosre 1 ko chuna       aage khade:      6, 7        ye dono pehle 1 ke paas bhi the, to sirf dohrav
 ```
 
-**Ye laal kyun:** sirf `nums[i] == nums[i - 1]` likha to doosra 1 HAR jagah kat jaata, `[1,1,6]` bhi gum.
+**Ye laal kyun:** `i > 0 && nums[i] == nums[i - 1]` likha to doosra 1 HAR jagah kat jaata, `[1,1,6]` bhi gum.
 
 ```
 index 0   i = 0   [1]
@@ -450,7 +450,7 @@ Khud nikaalo: `i` badhao to kya milta hai (agla akshar), `index` badhao to kya m
 
 a liya (index 0, i = 0)    agla dabba index 1    d e f          ad ae af
 b liya (index 0, i = 1)    agla dabba index 1    phir wahi d e f    bd be bf
-                           b pe i + 1 bheja to solve(2): digit khatam, "b" akela likh gaya
+                           i + 1 bheja to d (index 1, i 0) phir solve(1): wahi dabba dobara, "addd..." kabhi rukta nahi
 
 loop i = index se chalaya to:  index 1 pe "def" me seedha e se shuru, saare d gum.   9 ki jagah 6
 ```
