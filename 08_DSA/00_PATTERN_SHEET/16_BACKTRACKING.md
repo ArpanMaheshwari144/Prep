@@ -32,15 +32,13 @@ solve(index, temp):
 1 liya         [1, 1]         index 1, i 1
 6 liya         [1, 1, 6]      index 2, i 2
 
-6 pop          [1, 1]         i 3 ho gaya, aage kuch hai hi nahi, khatam
-peeche aaye                   index 1, i 1
-1 pop          [1]            i 2 ho gaya
-6 liya         [1, 6]
+6 pop          [1, 1]         chakkar poora, i++
+                              i 2 se 3.  3 < size?  nahi, loop khatam, call khatam
 
-6 pop          [1]            i 3 ho gaya, khatam
-peeche aaye                   index 0, i 0
-1 pop          []             i 1 ho gaya, saamne phir 1
-                              index 0, i 1: ye 1 nahi lena
+peeche aaye                   index 1, i 1       ye call yahin ruki hui thi, iska i hila nahi
+1 pop          [1]            iska bhi chakkar poora, i++
+                              i 1 se 2.  2 < size?  haan, saamne 6
+6 liya         [1, 6]
 ```
 
 Combinations me loop `i = index` hi rehta hai, bas PEHLI call `solve(1)`: number 1 se shuru hain.
@@ -318,12 +316,18 @@ permute me:
 ```
 
 ```
-1 daala                [1]          used = [T, F, F]
-2 daala                [1,2]        0 se dekha: 1 used, skip
-3 daala                [1,2,3]      likha
-3 nikla, 2 nikla       [1]          used = [T, F, F]
-i++ se 3 daala         [1,3]
-2 ab free hai          [1,3,2]      likha
+1 liya         [1]            i 0
+2 liya         [1, 2]         0 se chala: 1 used, chhoda.  i 1
+3 liya         [1, 2, 3]      0 se chala: 1, 2 used, chhode.  i 2.  poora, likha
+
+3 pop          [1, 2]         3 ka used bhi hata, i++
+                              i 2 se 3.  3 < size?  nahi, khatam
+
+peeche aaye                   i 1       ye call yahin ruki hui thi
+2 pop          [1]            2 ka used bhi hata, i++
+                              i 1 se 2.  2 < size?  haan, saamne 3
+3 liya         [1, 3]
+2 liya         [1, 3, 2]      agli call phir 0 se: 1 used, 2 khaali hai.  likha
 ```
 
 [CODE](../16_BACKTRACKING/02_permutations.cpp)
