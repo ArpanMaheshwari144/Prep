@@ -2,6 +2,29 @@
 
 Backtracking = ped. Ek cheez daalo (push), uske saath aage jao (solve), wapas aa ke nikaalo (pop), phir agli cheez.
 
+## Ek hi template, bas teen khaali jagah
+
+```
+solve(index, temp):
+    jawab likho                     (A) kab?
+    for (i = ___ ; ...)             (B) kahan se?
+        push
+        solve( ___ )                (C) aage kya bheja?
+        pop
+```
+
+```
+(B) i = index     aage hi dekhna, [2,1] nahi chahiye     Subsets, Combinations, Combination Sum
+    i = 0         [2,1] bhi chahiye, saath me used[]     Permutations
+    i = 0         har jagah ka apna dabba                Letter Combinations
+
+(C) i + 1         jo uthaya uske aage se                 Subsets, Combinations
+    i             wahi number dobara le sakte            Combination Sum
+    index + 1     agla dabba                             Letter Combinations
+```
+
+Combinations me loop `i = index` hi rehta hai, bas PEHLI call `solve(1)`: number 1 se shuru hain.
+
 ## Sawaal dekh ke pehchaan
 
 Example ka OUTPUT dekho, wahi batata hai loop kahan se chalega aur agli call me kya jaayega.
@@ -58,7 +81,7 @@ temp = [1]           1 wali call, uska loop i = 1 pe (number 2)
   2 daala            [1, 2]
     3 daala          [1, 2, 3]
     3 nikla          [1, 2]
-  2 nikla            [1]            wapas 1 wali call me. index 0 hi hai, i abhi bhi 1
+  2 nikla            [1]            wapas 1 wali call me. index 1 hi hai, i abhi bhi 1
   i++                i = 2 (number 3)
   3 daala            [1, 3]         yahan bana
 
