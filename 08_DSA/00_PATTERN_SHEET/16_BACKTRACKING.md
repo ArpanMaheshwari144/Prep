@@ -155,6 +155,8 @@ solve(index, target, temp):
         pop
 ```
 
+Dono line sirf `target` pe banti hain, kyunki har call me wahi ghat raha hai.
+
 ```
 2 daala            [2]           5 bacha
 phir 2             [2,2]         3 bacha
