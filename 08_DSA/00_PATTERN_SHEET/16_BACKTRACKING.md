@@ -21,6 +21,7 @@ solve(index, temp):
 (C) i + 1         jo uthaya uske aage se                 Subsets, Combinations
     i             wahi number dobara le sakte            Combination Sum
     index + 1     agla dabba                             Letter Combinations
+    kuch nahi     har call 0 se hi chalti hai            Permutations
 ```
 
 <ins>**Element nikaala to turant `i` badhao, loop ka ek chakkar poora ho gaya.**</ins>
@@ -307,7 +308,7 @@ for (int i = 0; i < nums.size(); i++)        index ki jagah 0: har jagah koi bhi
     if (used[i]) continue;                   0 se chalne pe wahi number dobara na aaye, isliye used
     temp.push_back(nums[i]);
     used[i] = true;
-    solve(nums, temp, used, ans);            index hai hi nahi, to i + 1 bhi nahi
+    solve(nums, temp, used, ans);            na i, na i + 1: agli call bhi 0 se hi chalegi
     temp.pop_back();
     used[i] = false;                         lete waqt do kaam kiye the, wapas bhi dono.
                                              Ye bhoole to 1 hamesha ke liye band, [2,1,3] kabhi nahi banta
