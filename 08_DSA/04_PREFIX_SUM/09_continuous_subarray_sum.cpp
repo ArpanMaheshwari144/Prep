@@ -24,7 +24,22 @@ using namespace std;
 
 bool checkSubarraySum(vector<int> &nums, int k)
 {
-    // yahan likho
+    unordered_map<int, int> mp;
+    mp[0] = -1;
+    int sum = 0;
+    int ans = 0;
+    for (int i = 0; i < nums.size(); i++)
+    {
+        sum += nums[i];
+        int remainder = sum % k;
+        if (mp.count(remainder))
+        {
+            if (i - mp[remainder] >= 2)
+                return true;
+        }
+        if (!mp.count(remainder)) // override se bachao
+            mp[remainder] = i;
+    }
     return false;
 }
 
