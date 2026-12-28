@@ -558,6 +558,21 @@ exist:
     return false;                            saare cell dekh liye, kahin nahi mila
 ```
 
+**Un-mark kyun: laut-te waqt har cell khaali karte aao**
+
+```
+1 2 3 4
+5 6 7 8
+
+1 -> 2 -> 3 -> 4 -> 8        paancho visited
+laute: 8 khaali, 4 khaali, 3 khaali, 2 khaali
+
+1 -> 5 -> 6 -> 7 -> 8        ab ye raasta bhi chalega
+1 -> 2 -> 6 -> 7 -> 8        aur ye bhi
+
+un-mark na karte to 8 hamesha visited rehta, 8 tak doosra koi raasta pahunchta hi nahi
+```
+
 **`exist` me true pe hi return kyun**
 
 ```
