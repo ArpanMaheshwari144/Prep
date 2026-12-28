@@ -431,7 +431,7 @@ Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
       string str = mp[digits[index]];                digit '2' ka "abc"
       for (int i = 0; i < str.size(); i++)           0 se: har dabbe ke SAARE akshar. i = index nahi
           temp.push_back(str[i]);
--         solve(index + 1, temp, mp, ans, digits);
+-         solve( ________ , temp, mp, ans, digits);  a ko d chahiye, apna b nahi
           temp.pop_back();
 
   letterCombinations:
@@ -442,14 +442,15 @@ Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
       solve(0, temp, mp, ans, digits);               pe pichhle jawab bhi jud jaate
 ```
 
-**Ye laal kyun:** Subsets me agli call `i + 1` thi. Yahan loop akshar pe hai, aur agli call ko agla DIGIT chahiye, isliye `index + 1`.
+**Ye laal kyun:** a ko d chahiye, apna b nahi. a aur b ek hi dabbe me hain, d AGLE dabbe me.
+Khud nikaalo: `i` badhao to kya milta hai (agla akshar), `index` badhao to kya milta hai (agla dabba)? a ko kaunsa chahiye?
 
 ```
 "23"       index 0 = digit '2' = "abc",     index 1 = digit '3' = "def"
 
-a liya (index 0, i = 0)  ->  solve(index + 1) = solve(1)  ->  digit '3' ke d e f       ad ae af
-b liya (index 0, i = 1)  ->  solve(index + 1) = solve(1)  ->  phir wahi d e f           bd be bf
-                             solve(i + 1)     = solve(2)  ->  digit khatam, "b" akela likh gaya
+a liya (index 0, i = 0)    agla dabba index 1    d e f          ad ae af
+b liya (index 0, i = 1)    agla dabba index 1    phir wahi d e f    bd be bf
+                           b pe i + 1 bheja to solve(2): digit khatam, "b" akela likh gaya
 
 loop i = index se chalaya to:  index 1 pe "def" me seedha e se shuru, saare d gum.   9 ki jagah 6
 ```
