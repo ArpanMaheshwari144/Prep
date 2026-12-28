@@ -10,7 +10,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 
 **Ginti (28-Dec-2026):** 228 sawaal + 238 REDO = **466 baar code likha**. Agla padaav 500.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — har pattern ki ek file, 222 sawaal, neeche table me naam pe click. Har sawaal me:
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — har pattern ki ek file, 223 sawaal, neeche table me naam pe click. Har sawaal me:
   - **LeetCode / GFG link** — naam ke bagal ka number click karo, poora sawaal + constraint wahin (LeetCode Premium ho to GFG)
   - **SAWAAL** + ek example, aur **Pehchaan** (kya dekh ke ye pattern)
   - **TEMPLATE** — left me code, right me us line ki wajah

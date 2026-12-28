@@ -15,6 +15,7 @@ Greedy = har kadam pe abhi ka best chuno aur peeche mud ke mat dekho. Koi ek dha
 | same kaam ke beech n ka gap, kul time | ginti pe sort, sabse zyada wale ke beech gadde bharo | Task Scheduler |
 | patton ke lagaatar group | `map` (apne aap sorted), har group sabse chhote patte se | Hand of Straights |
 | cost + budget + MAX fayda, aur fayda `2^i` | sort nahi. Peeche se loop, budget me aaye to lo | Upgrades |
+| n akshar, daam ka jod theek k, dictionary me sabse pehle | peeche se, har jagah sabse mehenga jo baaki ke liye bacha de | Smallest String |
 
 Kab greedy NAHI: jab abhi ka best aage ja ke galat nikal sakta ho (Coin Change me bada sikka pehle). Tab DP (17).
 
@@ -413,3 +414,43 @@ peeche se   50 liya, 20 bacha.   40 nahi aaya.   14 liya        16 + 4    = 20
 **Fayda `1 2 3 4 5` ho to ye loop galat:** cost `1 1 1 1 5`, budget 5. Peeche se 5 mila, chhote chaar milake 10 dete. Tab Knapsack.
 
 [CODE](../18_GREEDY/09_upgrades_max_enhancement.cpp)
+
+---
+
+## 10. SMALLEST STRING WITH A GIVEN NUMERIC VALUE ([LC-1663](https://leetcode.com/problems/smallest-string-with-a-given-numeric-value/))
+
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `n` = kitne akshar, `k` = kul daam (a = 1, b = 2 ... z = 26) · **SHART:** theek n akshar, daam ka jod theek k · **LAUTANA:** EK string, jo dictionary me sabse PEHLE aaye
+
+```
+Input:  n = 4, k = 32
+Output: "aadz"            1 + 1 + 4 + 26 = 32
+```
+
+**Pehchaan:** dictionary me pehle = aage `a` hi `a`. To mehenga akshar PEECHE dhakelo. Upgrades ka bhai: wahi peeche se loop.
+
+**TEMPLATE**
+
+```
+string ans(n, '#');
+
+for (int i = n - 1; i >= 0; i--)                 peeche se: bada akshar sabse peeche
+    for (int daam = 26; daam >= 1; daam--)       sabse mehenga pehle
+        if (k - daam > i - 1)                    baaki i jagah ko kam se kam 1-1 chahiye.  k - daam >= i bhi wahi
+            ans[i] = 'a' + daam - 1;             daam 1 = 'a', isliye - 1
+            k -= daam;
+            break;                               mil gaya, agli jagah pe jao
+```
+
+**`i` hi kyun:** jagah `i` bhar rahe, to uske aage `0` se `i - 1` tak theek `i` jagah khaali hain. Sab `a` bhi hon to `i` rupaye lagenge.
+
+```
+n = 4, k = 32
+
+i    k     aage khaali    sabse mehenga jo chale      bacha
+3    32    3              26 (z)                      6
+2    6     2              4  (d)    5 lete to 1 bachta, 2 chahiye      2
+1    2     1              1  (a)                      1
+0    1     0              1  (a)                      0          "aadz"
+```
+
+[CODE](../18_GREEDY/10_smallest_string_numeric_value.cpp)
