@@ -17,7 +17,7 @@ Ek value aage le chalo (chalta jod, ab tak ka sasta, ab tak ka guna), aur har ka
 
 ---
 
-## 1. BEST TIME TO BUY AND SELL STOCK (LC-121)
+## 1. BEST TIME TO BUY AND SELL STOCK ([LC-121](https://leetcode.com/problems/best-time-to-buy-and-sell-stock/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** prices[i] = din i ka daam · **SHART:** ek din kharido, uske BAAD ke kisi din becho · **LAUTANA:** sabse ZYADA munafa, na ho to 0
 
@@ -46,7 +46,7 @@ return ans < 0 ? 0 : ans;
 
 ---
 
-## 2. MAXIMUM SUBARRAY (LC-53)
+## 2. MAXIMUM SUBARRAY ([LC-53](https://leetcode.com/problems/maximum-subarray/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) · **SHART:** lagaatar tukda, kam se kam ek number · **LAUTANA:** sabse BADA jod
 
@@ -82,7 +82,7 @@ sum  :  -2    1   -2    4    3    5    6    1    5         maxSum 6
 
 ---
 
-## 3. MAXIMUM PRODUCT SUBARRAY (LC-152)
+## 3. MAXIMUM PRODUCT SUBARRAY ([LC-152](https://leetcode.com/problems/maximum-product-subarray/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) · **SHART:** lagaatar tukda · **LAUTANA:** sabse BADA guna
 
@@ -134,7 +134,7 @@ i = 2    mini -12    maxi 24          wahi -6 x -4 = 24
 
 ---
 
-## 4. MAXIMUM ABSOLUTE SUM OF ANY SUBARRAY (LC-1749)
+## 4. MAXIMUM ABSOLUTE SUM OF ANY SUBARRAY ([LC-1749](https://leetcode.com/problems/maximum-absolute-sum-of-any-subarray/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) · **SHART:** lagaatar tukda, jod ka minus hata do · **LAUTANA:** aisa sabse BADA jod
 
@@ -167,7 +167,7 @@ i = 3    mini -8     maxi -3          abs(-8) = 8,  jawab mini se aaya
 
 ---
 
-## 5. MAXIMUM SUM CIRCULAR SUBARRAY (LC-918)
+## 5. MAXIMUM SUM CIRCULAR SUBARRAY ([LC-918](https://leetcode.com/problems/maximum-sum-circular-subarray/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** GOL array (aakhri ke baad phir pehla), minus bhi · **SHART:** lagaatar tukda, khaali nahi · **LAUTANA:** sabse BADA jod
 

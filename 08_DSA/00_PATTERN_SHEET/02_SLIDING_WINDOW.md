@@ -72,7 +72,7 @@ Har `k` size nahi hota. "Lagaatar k din" me k size hai. "k character badal sakte
 
 Kaam ek hi: window kharab hui to left se nikaalo, jawab while ke BAAD likho (length, ya 6 aur 7 me ginti). Sawaal badalne pe sirf ye badalta hai ki "kharab" kya hai.
 
-## 1. LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS (LC-3)
+## 1. LONGEST SUBSTRING WITHOUT REPEATING CHARACTERS ([LC-3](https://leetcode.com/problems/longest-substring-without-repeating-characters/))
 
 Sabse lambi substring ki length nikaalo jisme koi character repeat na ho.
 
@@ -97,7 +97,7 @@ return ans == INT_MIN ? 0 : ans                  khaali string ho to 0
 
 ---
 
-## 2. LONGEST REPEATING CHARACTER REPLACEMENT (LC-424)
+## 2. LONGEST REPEATING CHARACTER REPLACEMENT ([LC-424](https://leetcode.com/problems/longest-repeating-character-replacement/))
 
 Koi bhi k tak character badal ke sab same karne hain. Sabse lambi aisi substring ki length nikaalo.
 
@@ -131,7 +131,7 @@ return ans
 
 ---
 
-## 3. MAX CONSECUTIVE ONES III (LC-1004)
+## 3. MAX CONSECUTIVE ONES III ([LC-1004](https://leetcode.com/problems/max-consecutive-ones-iii/))
 
 0 / 1 ka array hai. k tak zero ko 1 bana sakte ho. Sabse lambe tukde ki length jisme sab 1 hon.
 
@@ -158,7 +158,7 @@ ans = max(ans, j - i + 1),  j++
 
 ---
 
-## 4. FRUIT INTO BASKETS (LC-904)
+## 4. FRUIT INTO BASKETS ([LC-904](https://leetcode.com/problems/fruit-into-baskets/))
 
 Line me ped hain, har ped pe ek type ka fruit. 2 basket hain, ek basket me ek hi type. Lagaatar pedon se zyada se zyada kitne fruit?
 
@@ -180,7 +180,7 @@ ans = max(ans, j - i + 1),  j++
 
 ---
 
-## 5. LONGEST SUBSTRING WITH AT MOST K DISTINCT CHARACTERS (LC-340)
+## 5. LONGEST SUBSTRING WITH AT MOST K DISTINCT CHARACTERS (LC-340 Premium hai, iska [milta-julta GFG](https://www.geeksforgeeks.org/problems/longest-k-unique-characters-substring0853/1))
 
 Sabse lambi substring ki length jisme zyada se zyada k alag character hon.
 
@@ -198,7 +198,7 @@ while (mp.size() > k)
 
 ---
 
-## 6. SUBARRAYS WITH K DIFFERENT INTEGERS (LC-992)
+## 6. SUBARRAYS WITH K DIFFERENT INTEGERS ([LC-992](https://leetcode.com/problems/subarrays-with-k-different-integers/))
 
 **Kitne** subarray hain jinme **theek k** (exactly k) alag number hon.
 
@@ -275,7 +275,7 @@ j = 2     [1]   [2 1]   [1 2 1]       3       jitni window ki length utne tukde 
 
 ---
 
-## 7. SUBARRAY PRODUCT LESS THAN K (LC-713)
+## 7. SUBARRAY PRODUCT LESS THAN K ([LC-713](https://leetcode.com/problems/subarray-product-less-than-k/))
 
 Positive number hain. **Kitne** subarray jinka guna k se KAM ho (barabar nahi).
 
@@ -296,7 +296,7 @@ count += j - i + 1,  j++
 
 ---
 
-## 8. GET EQUAL SUBSTRINGS WITHIN BUDGET (LC-1208)
+## 8. GET EQUAL SUBSTRINGS WITHIN BUDGET ([LC-1208](https://leetcode.com/problems/get-equal-substrings-within-budget/))
 
 `s` ke character ko `t` ke usi jagah wale me badalna hai, kharcha = letter ki doori. Kul kharcha `maxCost` tak ho, sabse lambi substring ki length.
 
@@ -316,7 +316,7 @@ ans = max(ans, j - i + 1),  j++
 
 ---
 
-## 9. MINIMUM OPERATIONS TO REDUCE X TO ZERO (LC-1658)
+## 9. MINIMUM OPERATIONS TO REDUCE X TO ZERO ([LC-1658](https://leetcode.com/problems/minimum-operations-to-reduce-x-to-zero/))
 
 Positive number hain. Ek baar me sirf sabse left ya sabse right wala hata sakte ho. Hataye hue ka jod theek x ho. **Kam se kam** kitne hatane padenge? Na ho to -1.
 
@@ -369,7 +369,7 @@ Positive number hain. Ek baar me sirf sabse left ya sabse right wala hata sakte 
 
 Yahan ulta hai. Window THEEK hai tab tak nikaalo, aur length while ke ANDAR likho. (All Three me ginti hai, wo while ke baad.)
 
-## 10. MINIMUM SIZE SUBARRAY SUM (LC-209)
+## 10. MINIMUM SIZE SUBARRAY SUM ([LC-209](https://leetcode.com/problems/minimum-size-subarray-sum/))
 
 Positive number hain. **Sabse chhota** lagaatar tukda jiska jod target ya usse ZYADA ho, uski length. Na mile to 0.
 
@@ -404,7 +404,7 @@ j = 5    [2 4 3]    9         size 3
 
 ---
 
-## 11. MINIMUM WINDOW SUBSTRING (LC-76)
+## 11. MINIMUM WINDOW SUBSTRING ([LC-76](https://leetcode.com/problems/minimum-window-substring/))
 
 `s` ka **sabse chhota** tukda jisme `t` ke saare character hon, kam se kam utni baar. Order koi bhi, beech me faltu chalega. Tukda khud lautao, na mile to "".
 
@@ -462,7 +462,7 @@ C mila                        0    0    0      0      chhoti karte gaye         
 
 ---
 
-## 12. NUMBER OF SUBSTRINGS CONTAINING ALL THREE CHARACTERS (LC-1358)
+## 12. NUMBER OF SUBSTRINGS CONTAINING ALL THREE CHARACTERS ([LC-1358](https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/))
 
 String me sirf a, b, c. **Kitni** substring me teeno kam se kam ek-ek baar hain?
 
@@ -522,7 +522,7 @@ j = 6 (ek a aur aaya)          i = 5                          ans += 5          
 
 Size pakka hai, isliye `while` nahi, `if`: ek aaya to ek hi gaya.
 
-## 13. MAX SUM OF K
+## 13. MAX SUM OF K ([GFG](https://www.geeksforgeeks.org/problems/max-sum-subarray-of-size-k5313/1))
 
 Lagaatar **theek k** number ka sabse bada jod.
 
@@ -545,7 +545,7 @@ return maxSum
 
 ---
 
-## 14. MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS (LC-1423)
+## 14. MAXIMUM POINTS YOU CAN OBTAIN FROM CARDS ([LC-1423](https://leetcode.com/problems/maximum-points-you-can-obtain-from-cards/))
 
 Card line me hain. Har baar sirf sabse left ya sabse right wala utha sakte ho. Kul **theek k** card uthao, sabse zyada jod kitna?
 
@@ -586,7 +586,7 @@ CARDS         beech ki LENGTH pata (n - k)           JOD dhoondho, sabse kam    
 
 ---
 
-## 15. FIND ALL ANAGRAMS IN A STRING (LC-438)
+## 15. FIND ALL ANAGRAMS IN A STRING ([LC-438](https://leetcode.com/problems/find-all-anagrams-in-a-string/))
 
 `s` badi, `p` chhoti. `s` me jahan-jahan `p` ka anagram hai (wahi character, order koi bhi), un sabke shuru ke index ki list.
 
@@ -614,7 +614,7 @@ return ans
 
 ---
 
-## 16. PERMUTATION IN STRING (LC-567)
+## 16. PERMUTATION IN STRING ([LC-567](https://leetcode.com/problems/permutation-in-string/))
 
 `s2` me kahin `s1` ka koi permutation hai? Haan / na.
 
@@ -637,7 +637,7 @@ s1 = "ab",  s2 = "eidbaooo"   ->   true      "ba"
 
 ---
 
-## 17. CONTAINS DUPLICATE II (LC-219)
+## 17. CONTAINS DUPLICATE II ([LC-219](https://leetcode.com/problems/contains-duplicate-ii/))
 
 Koi do barabar number hain jinke index ka farak k TAK ho? Haan / na.
 
@@ -664,7 +664,7 @@ return false
 
 ---
 
-## 18. SLIDING WINDOW MAXIMUM (LC-239)
+## 18. SLIDING WINDOW MAXIMUM ([LC-239](https://leetcode.com/problems/sliding-window-maximum/))
 
 Size k ki window left se right khiskao. **Har window** ka sabse bada number batao.
 

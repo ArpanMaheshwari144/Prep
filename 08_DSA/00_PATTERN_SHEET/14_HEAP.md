@@ -21,7 +21,7 @@ Heap NAHI: do SORTED array ka median = 07 BINARY SEARCH. BST ka k-va chhota = 12
 
 ---
 
-## 1. KTH LARGEST ELEMENT IN AN ARRAY (LC-215)
+## 1. KTH LARGEST ELEMENT IN AN ARRAY ([LC-215](https://leetcode.com/problems/kth-largest-element-in-an-array/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k · **LAUTANA:** k-va sabse bada number (sirf EK)
 
@@ -63,7 +63,7 @@ Size k hi kyun: 10 lakh number me top 10 chahiye to heap me 10 hi rehte, 10 lakh
 
 ---
 
-## 2. K CLOSEST POINTS TO ORIGIN (LC-973)
+## 2. K CLOSEST POINTS TO ORIGIN ([LC-973](https://leetcode.com/problems/k-closest-points-to-origin/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** [x, y] point + k · **SHART:** origin (0, 0) ke sabse paas wale · **LAUTANA:** k point ki LIST, order kuch bhi
 
@@ -97,7 +97,7 @@ sqrt karke int me rakhte to [3,3] ka 18 aur [-2,4] ka 20, dono 4 ban jaate. Kaun
 
 ---
 
-## 3. TOP K FREQUENT ELEMENTS (LC-347)
+## 3. TOP K FREQUENT ELEMENTS ([LC-347](https://leetcode.com/problems/top-k-frequent-elements/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k · **SHART:** jo sabse zyada BAAR aate hain · **LAUTANA:** k number ki LIST (ginti nahi), order kuch bhi
 
@@ -135,7 +135,7 @@ heap me {3, 1}  {2, 2}  {1, 3} gaye.  Size 3 > 2, sabse kam ginti wala {1, 3} ba
 
 ---
 
-## 4. SORT NEARLY-SORTED (k-sorted) ARRAY
+## 4. SORT NEARLY-SORTED (k-sorted) ARRAY ([GFG](https://www.geeksforgeeks.org/problems/nearly-sorted-1587115620/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k, har number apni sahi (sorted) jagah se zyada se zyada k index door · **LAUTANA:** poora sorted array
 
@@ -185,7 +185,7 @@ k = 3      6 5 3 2 gaye, size 4.     8 aaya, size 5 > 4:  top 2 nikla.     ans  
 
 ---
 
-## 5. LAST STONE WEIGHT (LC-1046)
+## 5. LAST STONE WEIGHT ([LC-1046](https://leetcode.com/problems/last-stone-weight/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** patthar ke wazan · **SHART:** har baari do sabse BHAARI takraate, barabar to dono khatam, warna farak jitna bachta · **LAUTANA:** aakhir me bache patthar ka wazan, koi na bache to 0
 
@@ -216,7 +216,7 @@ return pq.empty() ? 0 : pq.top();            empty PEHLE poochho: [2, 2] me sab 
 
 ---
 
-## 6. REORGANIZE STRING (LC-767)
+## 6. REORGANIZE STRING ([LC-767](https://leetcode.com/problems/reorganize-string/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** character ka order badlo, koi do paas-paas wale same na hon · **LAUTANA:** aisa koi bhi EK order (nayi string), na ban sake to ""
 
@@ -266,7 +266,7 @@ do saath                  :  b aur a saath nikle, "ba".  Phir akela {1, b}: "bab
 
 ---
 
-## 7. MERGE K SORTED LISTS (LC-23)
+## 7. MERGE K SORTED LISTS ([LC-23](https://leetcode.com/problems/merge-k-sorted-lists/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** k sorted linked list · **SHART:** sabko jod ke EK sorted list · **LAUTANA:** naya head
 
@@ -340,7 +340,7 @@ Har list sorted hai, to uska aage wala hi us list ka sabse chhota hai. Heap me k
 
 ---
 
-## 8. FIND MEDIAN FROM DATA STREAM (LC-295)
+## 8. FIND MEDIAN FROM DATA STREAM ([LC-295](https://leetcode.com/problems/find-median-from-data-stream/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** addNum, findMedian · **SHART:** number ek-ek karke aate hain · **LAUTANA:** findMedian pe ab tak aaye saare number ka median (odd ginti: beech wala, even: beech ke do ka average)
 

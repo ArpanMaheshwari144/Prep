@@ -21,7 +21,7 @@ Shuru se yahan tak ka jod chalta rakho. Kisi bhi tukde ka jod = abhi ka jod - pe
 
 ---
 
-## 1. FIND PIVOT INDEX (LC-724)
+## 1. FIND PIVOT INDEX ([LC-724](https://leetcode.com/problems/find-pivot-index/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **SHART:** left ke sab ka jod = right ke sab ka jod, us index ka apna number kisi taraf nahi · **LAUTANA:** PEHLA aisa index, na mile to -1
 
@@ -60,7 +60,7 @@ return -1;
 
 ---
 
-## 2. PRODUCT OF ARRAY EXCEPT SELF (LC-238)
+## 2. PRODUCT OF ARRAY EXCEPT SELF ([LC-238](https://leetcode.com/problems/product-of-array-except-self/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **SHART:** division nahi lagana, O(n) · **LAUTANA:** naya array, ans[i] = nums[i] ko chhod ke baaki sabka guna
 
@@ -99,7 +99,7 @@ Extra jagah O(1) maange to: left ko seedha ans me likho, right wale chakkar me `
 
 ---
 
-## 3. FIND THE HIGHEST ALTITUDE (LC-1732)
+## 3. FIND THE HIGHEST ALTITUDE ([LC-1732](https://leetcode.com/problems/find-the-highest-altitude/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** gain[i] = agle point tak kitna chadha ya utra (minus bhi) · **SHART:** shuru altitude 0 se · **LAUTANA:** raaste ki sabse UNCHI altitude
 
@@ -117,7 +117,7 @@ max 0 se shuru, INT_MIN se nahi: shuru ki altitude 0 bhi ginti me hai.
 
 ---
 
-## 4. SUBARRAY SUM EQUALS K (LC-560)
+## 4. SUBARRAY SUM EQUALS K ([LC-560](https://leetcode.com/problems/subarray-sum-equals-k/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, jod THEEK k · **LAUTANA:** KITNE tukde
 
@@ -165,7 +165,7 @@ return count;
 
 ---
 
-## 5. SUBARRAY SUMS DIVISIBLE BY K (LC-974)
+## 5. SUBARRAY SUMS DIVISIBLE BY K ([LC-974](https://leetcode.com/problems/subarray-sums-divisible-by-k/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, jod k se POORA KATE · **LAUTANA:** KITNE tukde
 
@@ -192,7 +192,7 @@ shuru me      khaali map                 mp[0] = 1
 
 ---
 
-## 6. COUNT SUBARRAYS WITH XOR K
+## 6. COUNT SUBARRAYS WITH XOR K ([GFG](https://www.geeksforgeeks.org/problems/count-subarray-with-given-xor/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + k · **SHART:** lagaatar tukda, saare number ka XOR THEEK k · **LAUTANA:** KITNE tukde
 
@@ -219,7 +219,7 @@ shuru me      mp[0] = 1                 mp[0] = 1
 
 ---
 
-## 7. LONGEST SUBARRAY WITH SUM K
+## 7. LONGEST SUBARRAY WITH SUM K ([GFG](https://www.geeksforgeeks.org/problems/longest-sub-array-with-sum-k0809/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** lagaatar tukda, jod THEEK k · **LAUTANA:** sabse LAMBE ki length, na mile to 0
 
@@ -268,7 +268,7 @@ Window yahan nahi chalti: J aaya to left badhaun ya right, koi batane wala nahi,
 
 ---
 
-## 8. CONTINUOUS SUBARRAY SUM (LC-523)
+## 8. CONTINUOUS SUBARRAY SUM ([LC-523](https://leetcode.com/problems/continuous-subarray-sum/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (0 ya bade) + k · **SHART:** lagaatar tukda, kam se kam DO number, jod k se poora kate · **LAUTANA:** hai ya nahi, true / false
 

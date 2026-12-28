@@ -16,7 +16,7 @@
 
 ---
 
-## 1. SET MATRIX ZEROES (LC-73)
+## 1. SET MATRIX ZEROES ([LC-73](https://leetcode.com/problems/set-matrix-zeroes/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number ki matrix · **SHART:** jis cell me 0, uski poori row aur poora col 0 · **LAUTANA:** kuch nahi, USI matrix ko badlo
 
@@ -63,7 +63,7 @@ ant me   1 0 0        sahi   1 0 1
 
 ---
 
-## 2. COUNT SERVERS THAT COMMUNICATE (LC-1267)
+## 2. COUNT SERVERS THAT COMMUNICATE ([LC-1267](https://leetcode.com/problems/count-servers-that-communicate/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 0 / 1 grid, 1 = server · **SHART:** baat tabhi jab do server ek hi row ya ek hi col me · **LAUTANA:** kitne server kisi doosre se baat kar sakte hain
 
@@ -110,7 +110,7 @@ rowCount = [2, 0, 1]        colCount = [1, 1, 1]
 
 ---
 
-## 3. SPIRAL MATRIX (LC-54)
+## 3. SPIRAL MATRIX ([LC-54](https://leetcode.com/problems/spiral-matrix/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** matrix · **SHART:** spiral order: bahar se andar, ghadi ki disha me · **LAUTANA:** saare number ki ek LIST
 
@@ -181,7 +181,7 @@ while      2 <= 1 nahi, khatam
 
 ---
 
-## 4. TRANSPOSE MATRIX (LC-867)
+## 4. TRANSPOSE MATRIX ([LC-867](https://leetcode.com/problems/transpose-matrix/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** matrix (row x col) · **SHART:** row ban jaaye column: `matrix[i][j]` naye me `[j][i]` pe · **LAUTANA:** NAYI matrix (col x row)
 
@@ -216,7 +216,7 @@ naya row x col (2 x 3) banaya to usme row 2 hai hi nahi. Naya 3 x 2 chahiye = co
 
 ---
 
-## 5. ROTATE IMAGE (LC-48)
+## 5. ROTATE IMAGE ([LC-48](https://leetcode.com/problems/rotate-image/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n x n matrix · **SHART:** 90 degree clockwise ghumao, nayi matrix banana mana · **LAUTANA:** kuch nahi, USI matrix ko badlo
 

@@ -25,7 +25,7 @@ Yahan NAHI: k sorted list jodni ho to wo 14 HEAP me hai (Merge K Lists).
 
 ---
 
-## 1. MIDDLE OF THE LINKED LIST (LC-876)
+## 1. MIDDLE OF THE LINKED LIST ([LC-876](https://leetcode.com/problems/middle-of-the-linked-list/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **LAUTANA:** beech wala NODE. Do beech wale hon (even length) to DOOSRA
 
@@ -60,7 +60,7 @@ Odd length me fast aakhri node pe rukta, even me NULL pe. Isliye shart me dono j
 
 ---
 
-## 2. LINKED LIST CYCLE (LC-141)
+## 2. LINKED LIST CYCLE ([LC-141](https://leetcode.com/problems/linked-list-cycle/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **LAUTANA:** haan / na (true / false): chakkar hai ya nahi (koi node wapas kisi pichhle node pe point karta)
 
@@ -88,7 +88,7 @@ fast   0    2   -4          teesre kadam pe dono -4 pe mile
 
 ---
 
-## 3. LINKED LIST CYCLE II (LC-142)
+## 3. LINKED LIST CYCLE II ([LC-142](https://leetcode.com/problems/linked-list-cycle-ii/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **LAUTANA:** wo NODE jahan se chakkar SHURU hota hai. Chakkar nahi to NULL
 
@@ -130,7 +130,7 @@ akela [1], chakkar nahi :  pehla while chala hi nahi, slow aur fast dono head pe
 
 ---
 
-## 4. FIND THE DUPLICATE NUMBER (LC-287)
+## 4. FIND THE DUPLICATE NUMBER ([LC-287](https://leetcode.com/problems/find-the-duplicate-number/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n + 1 number, har value 1 se n, ek number dohraya · **SHART:** array badalna mana, extra jagah bhi nahi · **LAUTANA:** wo dohraya NUMBER
 
@@ -189,7 +189,7 @@ doosra while       slow 1  3  2        fast 2  4  2          index 2 pe mile.  r
 
 ---
 
-## 5. REVERSE LINKED LIST (LC-206)
+## 5. REVERSE LINKED LIST ([LC-206](https://leetcode.com/problems/reverse-linked-list/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **SHART:** POORI list ulti · **LAUTANA:** naya head
 
@@ -231,7 +231,7 @@ round 1 me line 2 pehle likhte: 1 ka teer NULL pe chala gaya, ab 2 tak pahunchne
 
 ---
 
-## 6. REVERSE NODES IN K-GROUP (LC-25)
+## 6. REVERSE NODES IN K-GROUP ([LC-25](https://leetcode.com/problems/reverse-nodes-in-k-group/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head + k · **SHART:** har k node ka tukda ulta, aakhir me k se kam bachein to waise hi · **LAUTANA:** naya head
 
@@ -274,7 +274,7 @@ jud ke:  2 -> 1 -> 4 -> 3 -> 5
 
 ---
 
-## 7. PALINDROME LINKED LIST (LC-234)
+## 7. PALINDROME LINKED LIST ([LC-234](https://leetcode.com/problems/palindrome-linked-list/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **LAUTANA:** haan / na (true / false): aage se aur peeche se ek jaisi padhi jaati hai?
 
@@ -307,7 +307,7 @@ Even length (1 -> 2 -> 2 -> 1) me rev wali chain chhoti hoti hai (1 -> 2), wo pe
 
 ---
 
-## 8. REMOVE NTH NODE FROM END OF LIST (LC-19)
+## 8. REMOVE NTH NODE FROM END OF LIST ([LC-19](https://leetcode.com/problems/remove-nth-node-from-end-of-list/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head + n · **SHART:** END se gina hua n-va node hatao, sirf EK · **LAUTANA:** head (head hi hata to naya head)
 
@@ -351,7 +351,7 @@ kadam 2        slow 3,  fast 5          fast->next NULL, ruka
 
 ---
 
-## 9. REMOVE LINKED LIST ELEMENTS (LC-203)
+## 9. REMOVE LINKED LIST ELEMENTS ([LC-203](https://leetcode.com/problems/remove-linked-list-elements/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head + val · **SHART:** jitne bhi node ki value val hai, SAB hatao (head bhi ho sakta) · **LAUTANA:** naya head
 
@@ -393,7 +393,7 @@ har baar prev :  pehla 6 hata, par prev us hate hue 6 pe chala gaya.
 
 ---
 
-## 10. MERGE TWO SORTED LISTS (LC-21)
+## 10. MERGE TWO SORTED LISTS ([LC-21](https://leetcode.com/problems/merge-two-sorted-lists/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do SORTED list · **SHART:** dono ke node jod ke ek sorted list · **LAUTANA:** us ek list ka head
 
@@ -437,7 +437,7 @@ a ka 1,  b ka 1 :   "a < b" aur "b < a" likhte to dono jhooth.  Na a hilta, na b
 
 ---
 
-## 11. ADD TWO NUMBERS (LC-2)
+## 11. ADD TWO NUMBERS ([LC-2](https://leetcode.com/problems/add-two-numbers/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do list, har node me ek digit, number ULTA rakha (ikai pehle) · **LAUTANA:** dono number ka sum, wo bhi ulti list me: NAYI list ka head
 
@@ -478,7 +478,7 @@ round    a   b   carry    sum     node    naya carry
 
 ---
 
-## 12. SWAP NODES IN PAIRS (LC-24)
+## 12. SWAP NODES IN PAIRS ([LC-24](https://leetcode.com/problems/swap-nodes-in-pairs/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list ka head · **SHART:** har do paas-paas wale node ki jodi badlo, NODE badalne hain, value nahi · **LAUTANA:** naya head
 
@@ -522,7 +522,7 @@ prev = second (2)   :   agle round me 2 -> 4.        dummy -> 2 -> 4 -> 3       
 
 ---
 
-## 13. COPY LIST WITH RANDOM POINTER (LC-138)
+## 13. COPY LIST WITH RANDOM POINTER ([LC-138](https://leetcode.com/problems/copy-list-with-random-pointer/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list, node me val, next, random (kisi bhi node pe, ya NULL) · **SHART:** saare node naye, copy ka random bhi copy wale node pe, purani list pe nahi · **LAUTANA:** nayi copy ka head
 
@@ -579,7 +579,7 @@ naye ka random padhte (currRand->random) to wo abhi khaali hai.  Isliye PURANE (
 
 ---
 
-## 14. REORDER LIST (LC-143)
+## 14. REORDER LIST ([LC-143](https://leetcode.com/problems/reorder-list/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** list L0 -> L1 -> ... -> Ln · **SHART:** order banao L0 -> Ln -> L1 -> Ln-1 -> ... · **LAUTANA:** kuch nahi, USI list ko badlo
 

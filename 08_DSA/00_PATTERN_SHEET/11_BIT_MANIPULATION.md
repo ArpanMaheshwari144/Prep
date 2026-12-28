@@ -14,7 +14,7 @@ Number do se zyada baar bhi aa sakta hai, wahan XOR galat: [3, 3, 3, 3, 3] ka XO
 
 ---
 
-## 1. SINGLE NUMBER (LC-136)
+## 1. SINGLE NUMBER ([LC-136](https://leetcode.com/problems/single-number/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, har ek DO baar, sirf ek number EK baar · **SHART:** extra jagah nahi · **LAUTANA:** wo akela number
 
@@ -49,7 +49,7 @@ loop 0 se chalate :  2 teen baar aata.  2 ^ 2 ^ 2 ^ 1 = 3,  galat
 
 ---
 
-## 2. COUNTING BITS (LC-338)
+## 2. COUNTING BITS ([LC-338](https://leetcode.com/problems/counting-bits/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ek number n · **LAUTANA:** naya array, length n + 1: 0 se n tak har number ke binary me KITNE 1
 

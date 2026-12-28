@@ -49,7 +49,7 @@ while (low < high)
 
 ---
 
-## 1. BINARY SEARCH (LC-704)
+## 1. BINARY SEARCH ([LC-704](https://leetcode.com/problems/binary-search/))
 
 Sorted number me target ka index do. Na mile to -1.
 
@@ -71,7 +71,7 @@ return -1
 
 ---
 
-## 2. SEARCH INSERT POSITION (LC-35)
+## 2. SEARCH INSERT POSITION ([LC-35](https://leetcode.com/problems/search-insert-position/))
 
 Sorted number me target ka index do. Na mile to wo index do jahan target baithega.
 
@@ -91,7 +91,7 @@ kyun :  mid 1 (3) bada, high = 0.   mid 0 (1) chhota, low = 1.   low 3 pe khada 
 
 ---
 
-## 3. SEARCH A 2D MATRIX (LC-74)
+## 3. SEARCH A 2D MATRIX ([LC-74](https://leetcode.com/problems/search-a-2d-matrix/))
 
 Har row sorted, aur har row ka pehla number pichhli row ke aakhri se bada. Target hai? true / false.
 
@@ -117,7 +117,7 @@ kyun col :  line ka index 5 = 11.   ek row me 4 khaane:  5 / 4 = row 1,  5 % 4 =
 
 ---
 
-## 4. FIND FIRST AND LAST POSITION (LC-34)
+## 4. FIND FIRST AND LAST POSITION ([LC-34](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/))
 
 Sorted number hain, dohraye bhi. Target ka PEHLA aur AAKHRI index do. Na mile to {-1, -1}.
 
@@ -166,7 +166,7 @@ return ans
 
 ---
 
-## 5. TIME BASED KEY-VALUE STORE (LC-981)
+## 5. TIME BASED KEY-VALUE STORE ([LC-981](https://leetcode.com/problems/time-based-key-value-store/))
 
 Do function banane hain:
 
@@ -222,7 +222,7 @@ get
 
 ---
 
-## 6. LOWER / UPPER BOUND (C++ STL)
+## 6. LOWER / UPPER BOUND (C++ STL) ([GFG lower](https://www.geeksforgeeks.org/problems/implement-lower-bound/1), [GFG upper](https://www.geeksforgeeks.org/problems/implement-upper-bound/1))
 
 Sirf SORTED list pe. Left se chalo, jo PEHLA number shart poori kare uska INDEX. Mila to wahin ruko.
 
@@ -317,7 +317,7 @@ return ans
 
 ---
 
-## 8. SEARCH IN ROTATED SORTED ARRAY (LC-33)
+## 8. SEARCH IN ROTATED SORTED ARRAY ([LC-33](https://leetcode.com/problems/search-in-rotated-sorted-array/))
 
 Sorted array kisi jagah se ghuma hua hai. Target ka index do, na mile to -1.
 
@@ -350,7 +350,7 @@ return -1
 
 ---
 
-## 9. FIND MINIMUM IN ROTATED SORTED ARRAY (LC-153)
+## 9. FIND MINIMUM IN ROTATED SORTED ARRAY ([LC-153](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/))
 
 Sorted array kisi jagah se ghuma hua hai. Sabse chhota NUMBER do.
 
@@ -384,7 +384,7 @@ return nums[low]
 
 ---
 
-## 10. FIND MINIMUM IN ROTATED SORTED ARRAY II (LC-154)
+## 10. FIND MINIMUM IN ROTATED SORTED ARRAY II ([LC-154](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/))
 
 Wahi sawaal, bas ab number DOHRAYE bhi ho sakte hain.
 
@@ -419,7 +419,7 @@ barabar pe pata hi nahi kidhar jaayein.  Par high ko hatane me nuksaan nahi: wah
 
 ---
 
-## 11. FIND PEAK ELEMENT (LC-162)
+## 11. FIND PEAK ELEMENT ([LC-162](https://leetcode.com/problems/find-peak-element/))
 
 Peak = jo apne dono padosi se bada ho. Kisi bhi EK peak ka INDEX do. Do padosi kabhi barabar nahi, aur array ke bahar dono taraf minus infinity maano.
 
@@ -462,7 +462,7 @@ return low                            loop rukta hi tab hai jab low == high, to 
 
 ---
 
-## 12. FIND K CLOSEST ELEMENTS (LC-658)
+## 12. FIND K CLOSEST ELEMENTS ([LC-658](https://leetcode.com/problems/find-k-closest-elements/))
 
 Sorted array, k aur x diya hai. x ke sabse paas wale k number do. Distance barabar ho to CHHOTA number jeetega.
 
@@ -510,7 +510,7 @@ low se k number uthao                         arr[low] se arr[low + k - 1]
 
 ---
 
-## 13. SINGLE ELEMENT IN A SORTED ARRAY (LC-540)
+## 13. SINGLE ELEMENT IN A SORTED ARRAY ([LC-540](https://leetcode.com/problems/single-element-in-a-sorted-array/))
 
 Sorted array hai, har number theek DO baar, sirf ek AKELA. Wo akela number do.
 
@@ -579,7 +579,7 @@ Cows        sabse kam distance ko ZYADA karo              low = mid + 1
 
 ---
 
-## 14. KOKO EATING BANANAS (LC-875)
+## 14. KOKO EATING BANANAS ([LC-875](https://leetcode.com/problems/koko-eating-bananas/))
 
 Kelon ke dher hain aur `h` ghante. Ek ghante me EK hi dher se `k` kele khaati hai, kam bache to bas wahi, doosre dher pe nahi jaati. Sab h ghante me khatam ho jaaye, aisi sabse KAM speed kitni?
 
@@ -628,7 +628,7 @@ solve
 
 ---
 
-## 15. CAPACITY TO SHIP PACKAGES WITHIN D DAYS (LC-1011)
+## 15. CAPACITY TO SHIP PACKAGES WITHIN D DAYS ([LC-1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/))
 
 Packet isi ORDER me, sab D din me bhejne hain. Ship ki sabse KAM capacity?
 
@@ -655,7 +655,7 @@ solve
 
 ---
 
-## 16. SPLIT ARRAY LARGEST SUM (LC-410)
+## 16. SPLIT ARRAY LARGEST SUM ([LC-410](https://leetcode.com/problems/split-array-largest-sum/))
 
 Array ko k tukdon me kaato, order wahi rahe. Har tarah ke cut me BADA tukda dekho. Un sab me sabse CHHOTA kaunsa?
 
@@ -701,7 +701,7 @@ return count <= k
 
 ---
 
-## 17. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS (LC-1482)
+## 17. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS ([LC-1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/))
 
 `bloomDay` = kaunsa phool kis din khilega. Ek guldaste me `k` phool, PAAS-PAAS wale. `m` guldaste banane hain. Kam se kam kitne din rukna padega?
 
@@ -739,7 +739,7 @@ Itne phool hi na hon to koi din kaam nahi karega, `ans = -1` hi lautega.
 
 ---
 
-## 18. AGGRESSIVE COWS (GFG / SPOJ AGGRCOW)
+## 18. AGGRESSIVE COWS ([GFG](https://www.geeksforgeeks.org/problems/aggressive-cows/1) / SPOJ AGGRCOW)
 
 Kuch jagah di hain, `k` gaay baandhni hain. Paas baithi to ladti hain. Aise baandho ki jo do gaay SABSE PAAS hain, unki distance jitni ho sake BADI ho.
 
@@ -838,7 +838,7 @@ for har nums[i]
 
 ---
 
-## 20. MEDIAN OF TWO SORTED ARRAYS (LC-4)
+## 20. MEDIAN OF TWO SORTED ARRAYS ([LC-4](https://leetcode.com/problems/median-of-two-sorted-arrays/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do SORTED array A aur B · **SHART:** O(log) · **LAUTANA:** dono milake jo sorted array bane uska median (kul odd: beech wala, even: beech ke do ka average)
 

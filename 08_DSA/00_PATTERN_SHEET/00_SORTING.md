@@ -16,7 +16,7 @@ Sort khud likhna pade (Merge Sort), sort karte-karte kuch ginna pade (Inversions
 
 ---
 
-## 1. MERGE SORT (GFG) / SORT AN ARRAY (LC-912)
+## 1. MERGE SORT ([GFG](https://www.geeksforgeeks.org/problems/merge-sort/1)) / SORT AN ARRAY ([LC-912](https://leetcode.com/problems/sort-an-array/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ulta-pulta number · **SHART:** built-in sort nahi, khud Merge Sort, O(n log n) · **LAUTANA:** wahi array, chhote se bade order me
 
@@ -82,7 +82,7 @@ mergeSort(l, mid - 1)  :  sirf [3] gaya, 2 kisi sort me aaya hi nahi.     jawab 
 
 ---
 
-## 2. COUNT INVERSIONS (GFG)
+## 2. COUNT INVERSIONS ([GFG](https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ulta-pulta number · **SHART:** i < j aur nums[i] > nums[j] (bada pehle, chhota baad me), O(n log n) · **LAUTANA:** kitni jodi
 
@@ -136,7 +136,7 @@ mid - i likha to     :  mid nums ka index hai, i L ka. Dono ka lena-dena nahi.  
 
 ---
 
-## 3. CYCLIC SORT
+## 3. CYCLIC SORT ([GFG](https://www.geeksforgeeks.org/problems/minimum-swaps/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 1 se n tak ke number, har ek ek baar, ulta-pulta · **SHART:** sirf SWAP se sort, O(n) · **LAUTANA:** kitne swap lage
 

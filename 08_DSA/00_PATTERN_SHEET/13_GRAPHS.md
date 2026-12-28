@@ -22,7 +22,7 @@ Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti 
 
 ---
 
-## 1. FIND IF PATH EXISTS IN GRAPH (LC-1971)
+## 1. FIND IF PATH EXISTS IN GRAPH ([LC-1971](https://leetcode.com/problems/find-if-path-exists-in-graph/))
 
 Kuch node, beech me sadak (dono taraf chalti hai). A se B tak pahunch sakte ho?
 
@@ -62,7 +62,7 @@ nikaalte waqt  :   0 ne 1, 2 daale.               1 nikla: 2 mark nahi, phir daa
 
 ---
 
-## 2. NUMBER OF ISLANDS (LC-200)
+## 2. NUMBER OF ISLANDS ([LC-200](https://leetcode.com/problems/number-of-islands/))
 
 1 = zameen, 0 = paani. Upar, neeche, left, right se judi zameen ek island. Kul kitne island?
 
@@ -98,7 +98,7 @@ void DFS(i, j)                         void kyun: ginti upar loop me ho rahi, DF
 
 ---
 
-## 3. MAX AREA OF ISLAND (LC-695)
+## 3. MAX AREA OF ISLAND ([LC-695](https://leetcode.com/problems/max-area-of-island/))
 
 Wahi naksha. Sabse BADE island me kitne khaane?
 
@@ -126,7 +126,7 @@ Grid yahan int ki hai (0 / 1), Islands me char thi ('0' / '1').
 
 ---
 
-## 4. NUMBER OF CONNECTED COMPONENTS (LC-323)
+## 4. NUMBER OF CONNECTED COMPONENTS (LC-323 Premium hai, iska [GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
 Kuch log, kuch aapas me dost. Dost ka dost bhi usi group me. Kul kitne alag group?
 
@@ -160,7 +160,7 @@ return count
 
 ---
 
-## 5. IS GRAPH BIPARTITE (LC-785)
+## 5. IS GRAPH BIPARTITE ([LC-785](https://leetcode.com/problems/is-graph-bipartite/))
 
 Logon ko do team me baanto, laal aur neeli. Jinke beech line hai wo ALAG team me. Baant sakte ho?
 
@@ -196,7 +196,7 @@ BFS ko alag function banao to `color` `&` se bhejna, warna rang copy me lagega.
 
 ---
 
-## 6. CLONE GRAPH (LC-133)
+## 6. CLONE GRAPH ([LC-133](https://leetcode.com/problems/clone-graph/))
 
 Graph ki poori copy banao: wahi number, wahi jod, par har node NAYA.
 
@@ -226,7 +226,7 @@ return mp[node]
 
 ---
 
-## 7. SURROUNDED REGIONS (LC-130)
+## 7. SURROUNDED REGIONS ([LC-130](https://leetcode.com/problems/surrounded-regions/))
 
 Jo O chaaron taraf se X se ghire hain, unhe X bana do. Jo kinare tak pahunchte hain, unhe chhodo.
 
@@ -271,7 +271,7 @@ dfs(row, col)
 
 ---
 
-## 8. PACIFIC ATLANTIC WATER FLOW (LC-417)
+## 8. PACIFIC ATLANTIC WATER FLOW ([LC-417](https://leetcode.com/problems/pacific-atlantic-water-flow/))
 
 Paani barabar ya neeche wali jagah behta hai. Kaunse cell se paani DONO samundar tak pahunchta hai? Pacific = upar + left, Atlantic = neeche + right.
 
@@ -316,7 +316,7 @@ DFS(row, col, prev, vis)                      prev = peeche wali deewar. Samunda
 
 ---
 
-## 9. ROTTING ORANGES (LC-994)
+## 9. ROTTING ORANGES ([LC-994](https://leetcode.com/problems/rotting-oranges/))
 
 2 = sada, 1 = taaza, 0 = khaali. Har minute sada hua apne chaar taraf ke taaze ko sada deta hai. Sab sadne me kitne minute? Koi bach jaaye to -1.
 
@@ -357,7 +357,7 @@ return mins == 0 ? 0 : mins - 1        ek bhi sada nahi tha to loop chala hi nah
 
 ---
 
-## 10. WORD LADDER (LC-127)
+## 10. WORD LADDER ([LC-127](https://leetcode.com/problems/word-ladder/))
 
 Ek word se doosre tak jao. Har baar EK akshar badlo, bana hua word list me hona chahiye. Sabse chhote raaste me kitne word (shuru wala bhi gino)? Na pahunche to 0.
 
@@ -399,7 +399,7 @@ return 0
 
 ---
 
-## 11. COURSE SCHEDULE (LC-207)
+## 11. COURSE SCHEDULE ([LC-207](https://leetcode.com/problems/course-schedule/))
 
 Kuch course doosre ke baad hi le sakte ho. `[1, 0]` = 1 lene se pehle 0. Kya saare course poore ho sakte hain?
 
@@ -486,7 +486,7 @@ copy karte waqt it[1] reh gaya to 1 0 2 3 aata, sahi 0 1 2 3
 
 ---
 
-## 13. DIJKSTRA
+## 13. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges {u, v, w} + ek source · **LAUTANA:** source SE HAR node tak ka sabse kam weight, har node ka ALAG number (array)
 >
@@ -570,7 +570,7 @@ Sasta raasta milte hi naya parcha daalte hain, par purana parcha heap me pada re
 
 ---
 
-## 14. CHEAPEST FLIGHTS WITHIN K STOPS (LC-787)
+## 14. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
 
 Sabse sasta raasta, par beech me zyada se zyada k stop. Flight ek hi taraf jaati hai. Raasta na ho to -1.
 
@@ -605,7 +605,7 @@ return dist[dst] == 1e9 ? -1 : dist[dst]
 
 ---
 
-## 15. MIN COST TO CONNECT ALL POINTS (LC-1584, Prim)
+## 15. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
 
 Kuch ghar hain, sabko taar se jodna hai. Do ghar jodne ka kharcha = |x1 - x2| + |y1 - y2|. Sab jud jaayein, KUL kharcha sabse kam kitna?
 
@@ -676,7 +676,7 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
 
 ---
 
-## 16. DSU (Union-Find)
+## 16. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
 n node aur bina disha wale edges. DSU se batao kitne alag group hain.
 
@@ -733,7 +733,7 @@ unite(0, 1)   unite(2, 3)   unite(0, 2)
 
 ---
 
-## 17. NUMBER OF PROVINCES (LC-547)
+## 17. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
 
 `isConnected` = n x n ka register, 1 = juda, 0 = nahi. Kitne alag tukde?
 

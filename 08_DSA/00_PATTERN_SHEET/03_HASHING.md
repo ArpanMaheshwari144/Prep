@@ -22,7 +22,7 @@ Jo pehle dekha use map / set me rakh lo, taaki "ye pehle aaya tha?" ek hi baar m
 
 ---
 
-## 1. TWO SUM (LC-1)
+## 1. TWO SUM ([LC-1](https://leetcode.com/problems/two-sum/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (sorted nahi) + target · **SHART:** do number ka jod = target, ek hi index do baar nahi · **LAUTANA:** dono ke index (na mile to -1, -1)
 
@@ -50,7 +50,7 @@ return {-1, -1};
 
 ---
 
-## 2. COUNT PAIRS DIVISIBLE BY K
+## 2. COUNT PAIRS DIVISIBLE BY K ([GFG](https://www.geeksforgeeks.org/problems/count-pairs-in-array-divisible-by-k/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi) + k · **SHART:** koi bhi 2 number (i < j), jod k se poora kate · **LAUTANA:** kitni jodi
 
@@ -78,7 +78,7 @@ return count;
 
 ---
 
-## 3. VALID ANAGRAM (LC-242)
+## 3. VALID ANAGRAM ([LC-242](https://leetcode.com/problems/valid-anagram/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do string s, t · **SHART:** t, s ka anagram: dono me wahi character utni hi baar, bas order alag · **LAUTANA:** haan / na
 
@@ -95,7 +95,7 @@ Koi bhi count 0 na hua to return false, warna return true.
 
 ---
 
-## 4. GROUP ANAGRAMS (LC-49)
+## 4. GROUP ANAGRAMS ([LC-49](https://leetcode.com/problems/group-anagrams/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** strings ka array · **SHART:** jo aapas me anagram hain wo ek group me · **LAUTANA:** saare group ki LIST
 
@@ -112,7 +112,7 @@ Ant me map ki saari list ans me daal do.
 
 ---
 
-## 5. ISOMORPHIC STRINGS (LC-205)
+## 5. ISOMORPHIC STRINGS ([LC-205](https://leetcode.com/problems/isomorphic-strings/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** barabar length ki s, t · **SHART:** s ke character badal ke t bane, ek character hamesha wahi bane, do alag character ek hi na banein · **LAUTANA:** haan / na
 
@@ -155,7 +155,7 @@ s = "foo", t = "bar"    i = 2:  mp1[o] = a hai, par ab r aaya     clash, false. 
 
 ---
 
-## 6. WORD PATTERN (LC-290)
+## 6. WORD PATTERN ([LC-290](https://leetcode.com/problems/word-pattern/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** pattern (character) + s (space se alag word) · **SHART:** har character hamesha ek hi word se juda, har word ek hi character se · **LAUTANA:** haan / na
 
@@ -202,7 +202,7 @@ pattern = "abba",  s = "dog cat"       j = 2, pattern.size() = 4:  false, sahi
 
 ---
 
-## 7. LONGEST CONSECUTIVE SEQUENCE (LC-128)
+## 7. LONGEST CONSECUTIVE SEQUENCE ([LC-128](https://leetcode.com/problems/longest-consecutive-sequence/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, sorted nahi · **SHART:** lagaatar number (1, 2, 3, 4), array me kahin bhi pade hon, sort nahi karna, O(n) · **LAUTANA:** sabse lambi chain ki length, khaali pe 0
 
@@ -247,7 +247,7 @@ set = {100, 4, 200, 1, 3, 2}
 
 ---
 
-## 8. MAJORITY ELEMENT (LC-169)
+## 8. MAJORITY ELEMENT ([LC-169](https://leetcode.com/problems/majority-element/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n number · **SHART:** jo aadhe se zyada baar aaye (n / 2 se zyada), aisa number hamesha hai · **LAUTANA:** wo number
 
@@ -292,7 +292,7 @@ count = 0 chhoda hota:   i = 2 pe count -1 ho jaata, == 0 kabhi nahi, candidate 
 
 ---
 
-## 9. FIND ALL NUMBERS DISAPPEARED IN AN ARRAY (LC-448)
+## 9. FIND ALL NUMBERS DISAPPEARED IN AN ARRAY ([LC-448](https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n size ka array, har value 1 se n ke beech, kuch dohraye · **SHART:** extra jagah O(1) · **LAUTANA:** 1 se n me jo gayab hain, un saare ki LIST
 
@@ -329,7 +329,7 @@ return ans;
 
 ---
 
-## 10. FIND ALL DUPLICATES IN AN ARRAY (LC-442)
+## 10. FIND ALL DUPLICATES IN AN ARRAY ([LC-442](https://leetcode.com/problems/find-all-duplicates-in-an-array/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n size ka array, har value 1 se n ke beech, ek ya do baar · **SHART:** extra jagah O(1) · **LAUTANA:** jo DO baar aayi, un saari ki LIST
 
@@ -353,7 +353,7 @@ Doosra loop hata do.
 
 ---
 
-## 11. ENCODE AND DECODE STRINGS (LC-271)
+## 11. ENCODE AND DECODE STRINGS (LC-271 Premium hai, iska [GFG](https://www.geeksforgeeks.org/problems/encode-and-decode-strings/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **BANANA:** encode (strings ki list se EK string), decode (us ek string se wahi list) · **SHART:** string me kuch bhi: `#`, `,`, number, space, khaali string bhi
 

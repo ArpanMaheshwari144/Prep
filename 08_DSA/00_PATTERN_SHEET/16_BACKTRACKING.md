@@ -85,7 +85,7 @@ HAAN / NA dono me aata: Word Break me index 6 pe kaise bhi pahuncho, aage ka jaw
 
 ---
 
-## 1. SUBSETS (LC-78)
+## 1. SUBSETS ([LC-78](https://leetcode.com/problems/subsets/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, sab alag · **SHART:** kitne bhi lo · **LAUTANA:** saare subset ki LIST, khaali bhi
 
@@ -134,7 +134,7 @@ Jawab is order me bante: `[] [1] [1,2] [1,2,3] [1,3] [2] [2,3] [3]`
 
 ---
 
-## 2. COMBINATIONS (LC-77)
+## 2. COMBINATIONS ([LC-77](https://leetcode.com/problems/combinations/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n aur k, number 1 se n tak · **SHART:** theek k number, order ka matlab nahi (`[1,2]` aur `[2,1]` ek hi) · **LAUTANA:** saare tareeke ki LIST
 
@@ -169,7 +169,7 @@ pehli call solve(1)                     number 1 se shuru hain
 
 ---
 
-## 3. COMBINATION SUM (LC-39)
+## 3. COMBINATION SUM ([LC-39](https://leetcode.com/problems/combination-sum/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** positive number (sab alag) + target · **SHART:** jod theek target, ek number baar-baar · **LAUTANA:** saare tareeke ki LIST
 >
@@ -231,7 +231,7 @@ Sirf ginna hai to banao mat: `take + notTake`. Dono me take pe `i` wahi rehta ha
 
 ---
 
-## 4. COMBINATION SUM II (LC-40)
+## 4. COMBINATION SUM II ([LC-40](https://leetcode.com/problems/combination-sum-ii/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (dohraaye bhi) + target · **SHART:** jod theek target, har index zyada se zyada EK baar · **LAUTANA:** saare ALAG tareeke ki LIST
 
@@ -278,7 +278,7 @@ doosra 1 dono me wahi hai. Har line me i ko usi line ke index se milao.
 
 ---
 
-## 5. SUBSETS II (LC-90)
+## 5. SUBSETS II ([LC-90](https://leetcode.com/problems/subsets-ii/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (dohraaye bhi) · **SHART:** kitne bhi lo · **LAUTANA:** saare ALAG subset ki LIST, khaali bhi
 
@@ -321,7 +321,7 @@ i != 0 likha      :  [] [1] [1,2] [2]                               [1,2,2] aur 
 
 ---
 
-## 6. PERMUTATIONS (LC-46)
+## 6. PERMUTATIONS ([LC-46](https://leetcode.com/problems/permutations/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, sab alag · **SHART:** SAB lene hain, ORDER badle to naya · **LAUTANA:** saare order ki LIST
 
@@ -368,7 +368,7 @@ peeche aaye                   i 1       ye call yahin ruki hui thi
 
 ---
 
-## 7. PALINDROME PARTITIONING (LC-131)
+## 7. PALINDROME PARTITIONING ([LC-131](https://leetcode.com/problems/palindrome-partitioning/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** poori kaato, har tukda palindrome · **LAUTANA:** saare tareeke ki LIST
 >
@@ -422,7 +422,7 @@ solve(index + 1)     [a,a,b]  [aa,a,b]        "aa" ke baad index 1 ka "a" dobara
 
 ---
 
-## 8. LETTER COMBINATIONS OF A PHONE NUMBER (LC-17)
+## 8. LETTER COMBINATIONS OF A PHONE NUMBER ([LC-17](https://leetcode.com/problems/letter-combinations-of-a-phone-number/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** 2 se 9 ke digit ki string, keypad pe har digit = ek dabba (2 = abc, 3 = def) · **SHART:** har dabbe se EK, dabbon ka order wahi · **LAUTANA:** saare shabd ki LIST, khaali string pe khaali
 
@@ -487,7 +487,7 @@ Loop kisi aur cheez pe ho (digit ke akshar) to `index + 1`.
 
 ---
 
-## 9. GENERATE PARENTHESES (LC-22)
+## 9. GENERATE PARENTHESES ([LC-22](https://leetcode.com/problems/generate-parentheses/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n jode bracket · **SHART:** har bracket sahi khule aur band ho (balanced) · **LAUTANA:** saari sahi string ki LIST
 
@@ -530,7 +530,7 @@ wapas "(" pe, open 1, close 0
 
 ---
 
-## 10. WORD SEARCH (LC-79)
+## 10. WORD SEARCH ([LC-79](https://leetcode.com/problems/word-search/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** akshar ki grid + ek word · **SHART:** sate hue cell (upar, neeche, left, right) se chalo, ek cell EK baar · **LAUTANA:** word banta hai? haan / na
 

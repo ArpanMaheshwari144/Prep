@@ -19,7 +19,7 @@ Kab greedy NAHI: jab abhi ka best aage ja ke galat nikal sakta ho (Coin Change m
 
 ---
 
-## 1. ASSIGN COOKIES (LC-455)
+## 1. ASSIGN COOKIES ([LC-455](https://leetcode.com/problems/assign-cookies/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `g[]` har bachche ki bhookh + `s[]` har cookie ka size · **SHART:** cookie bhookh se kam na ho, ek bachche ko ek cookie · **LAUTANA:** sabse zyada kitne bachche khush
 
@@ -59,7 +59,7 @@ sort ke baad  g = [7, 8, 9, 10]:   5, 6 chhoti.  7 -> 7,  8 -> 8.          2
 
 ---
 
-## 2. JUMP GAME (LC-55)
+## 2. JUMP GAME ([LC-55](https://leetcode.com/problems/jump-game/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `nums[i]` = index i se zyada se zyada kitne kadam aage · **SHART:** index 0 se shuru · **LAUTANA:** aakhri index tak pahunch sakte? haan / na
 
@@ -99,7 +99,7 @@ badhana pehle  :  i = 4 pe (jahan pahunche hi nahi) uske 4 kadam gin liye,
 
 ---
 
-## 3. JUMP GAME II (LC-45)
+## 3. JUMP GAME II ([LC-45](https://leetcode.com/problems/jump-game-ii/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `nums[i]` = index i se zyada se zyada kitne kadam aage · **SHART:** index 0 se aakhri index tak, pahunchna pakka hai · **LAUTANA:** sabse KAM kitni chhalaang
 
@@ -149,7 +149,7 @@ r < nums.size() likha to 7 < 8 sach, ek chakkar aur:  jumps 4
 
 ---
 
-## 4. PARTITION LABELS (LC-763)
+## 4. PARTITION LABELS ([LC-763](https://leetcode.com/problems/partition-labels/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string (a-z) · **SHART:** har akshar sirf EK tukde me aaye, tukde jitne zyada ho sakein · **LAUTANA:** har tukde ki LENGTH ki LIST
 
@@ -195,7 +195,7 @@ End pe pahunchte hi kaat do: andar ke saare akshar yahin khatam, aur jitni jaldi
 
 ---
 
-## 5. NON-OVERLAPPING INTERVALS (LC-435)
+## 5. NON-OVERLAPPING INTERVALS ([LC-435](https://leetcode.com/problems/non-overlapping-intervals/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** [start, end] interval · **SHART:** bache hue koi do overlap na karein, sirf chhoona (ek ka end = doosre ka start) overlap nahi · **LAUTANA:** sabse kam kitne HATANE padenge
 
@@ -239,7 +239,7 @@ ye if na ho (hamesha purana hi rakho)  :  [1,100] baitha raha, [3,4] se bhi takr
 
 ---
 
-## 6. GAS STATION (LC-134)
+## 6. GAS STATION ([LC-134](https://leetcode.com/problems/gas-station/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** N pump GOL me, `gas[i]` = pump i pe milne wala petrol, `cost[i]` = agle pump tak ka kharcha · **SHART:** poora chakkar lage · **LAUTANA:** shuru wale pump ka index, na lage to -1
 
@@ -287,7 +287,7 @@ Dobara ghoom ke jaanchna nahi padta: poora jod 0 ya zyada hai to petrol kaafi ha
 
 ---
 
-## 7. TASK SCHEDULER (LC-621)
+## 7. TASK SCHEDULER ([LC-621](https://leetcode.com/problems/task-scheduler/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** tasks (har akshar ek kaam, 1 unit time) + n · **SHART:** same kaam ke beech kam se kam n unit ka gap · **LAUTANA:** sabse kam KUL kitne slot (khaali bhi gino), order nahi
 
@@ -329,7 +329,7 @@ A [B _] A [B _] A  B       B ne 2 slot bhare, teesra B aakhri A ke baad.   khaal
 
 ---
 
-## 8. HAND OF STRAIGHTS (LC-846)
+## 8. HAND OF STRAIGHTS ([LC-846](https://leetcode.com/problems/hand-of-straights/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** patton ke number + groupSize · **SHART:** har group me theek groupSize patte, number LAGAATAAR (2, 3, 4), koi patta na bache · **LAUTANA:** saare bant sakte? haan / na
 

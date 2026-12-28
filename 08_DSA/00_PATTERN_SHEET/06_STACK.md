@@ -26,7 +26,7 @@ Stack = jo sabse BAAD me aaya, wahi sabse PEHLE chahiye.
 
 ---
 
-## 1. NEXT GREATER ELEMENT (BAAP)
+## 1. NEXT GREATER ELEMENT (BAAP) ([GFG](https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1))
 
 Har number ke RIGHT me pehla usse BADA number do. Na mile to -1.
 
@@ -65,7 +65,7 @@ Bas do faisle: **NEXT = loop seedha, PREV = loop ulta. GREATER = `<`, SMALLER = 
 
 ---
 
-## 2. DAILY TEMPERATURES (LC-739)
+## 2. DAILY TEMPERATURES ([LC-739](https://leetcode.com/problems/daily-temperatures/))
 
 Har din ke baad usse GARAM din kitne din baad aata? Na aaye to 0.
 
@@ -84,7 +84,7 @@ ans[topp] = i - topp;                        value ki jagah doori
 
 ---
 
-## 3. NEXT GREATER ELEMENT II (LC-503)
+## 3. NEXT GREATER ELEMENT II ([LC-503](https://leetcode.com/problems/next-greater-element-ii/))
 
 Array GOL hai: aakhri number ke baad phir pehla. Har number ka agla BADA do, na mile to -1.
 
@@ -105,7 +105,7 @@ for (int i = 0; i < 2 * n; i++)              do chakkar. ans ka size n hi
 
 ---
 
-## 4. ONLINE STOCK SPAN (LC-901)
+## 4. ONLINE STOCK SPAN ([LC-901](https://leetcode.com/problems/online-stock-span/))
 
 Daam ek-ek din aata. Har din batao: aaj ko mila ke peeche kitne LAGAATAR din ka daam aaj se kam <ins>**ya BARABAR**</ins> tha.
 
@@ -132,7 +132,7 @@ Stack me JODI {price, span}.
 
 ---
 
-## 5. NEXT SMALLER ELEMENT
+## 5. NEXT SMALLER ELEMENT ([GFG](https://www.geeksforgeeks.org/problems/immediate-smaller-element1142/1))
 
 Har number ke RIGHT me pehla usse CHHOTA number do. Na mile to -1.
 
@@ -150,7 +150,7 @@ while (!st.empty() && nums[st.top()] > nums[i])      top bada hai, aaya hua chho
 
 ---
 
-## 6. PREVIOUS SMALLER ELEMENT
+## 6. PREVIOUS SMALLER ELEMENT ([GFG](https://www.geeksforgeeks.org/problems/previous-smaller-element/1))
 
 Har number ke LEFT me pehla usse CHHOTA number do. Na mile to -1.
 
@@ -168,7 +168,7 @@ for (int i = n - 1; i >= 0; i--)             jawab LEFT me hai, to left wala BAA
 
 ---
 
-## 7. PREVIOUS GREATER ELEMENT
+## 7. PREVIOUS GREATER ELEMENT ([GFG](https://www.geeksforgeeks.org/problems/previous-greater-element/1))
 
 Har number ke LEFT me pehla usse BADA number do. Na mile to -1.
 
@@ -186,7 +186,7 @@ while (!st.empty() && nums[st.top()] < nums[i])      top chhota hai, aaya hua ba
 
 ---
 
-## 8. LARGEST RECTANGLE IN HISTOGRAM (LC-84)
+## 8. LARGEST RECTANGLE IN HISTOGRAM ([LC-84](https://leetcode.com/problems/largest-rectangle-in-histogram/))
 
 Bars ki height di hai, har bar ki width 1. Sabse bade rectangle ka AREA do.
 
@@ -242,7 +242,7 @@ n rakha    width = 2 - (-1) - 1  =  2      area 2 x 2 = 4       sahi, dono bar p
 
 ---
 
-## 9. SUM OF SUBARRAY MINIMUMS (LC-907)
+## 9. SUM OF SUBARRAY MINIMUMS ([LC-907](https://leetcode.com/problems/sum-of-subarray-minimums/))
 
 Har subarray ka minimum nikaalo, un sabka SUM do, `% (1e9 + 7)`.
 
@@ -318,7 +318,7 @@ ns me >=       pehla 2 doosre 2 pe ruk gaya.     [2, 2] sirf doosre ne gina   6
 
 ---
 
-## 10. MAXIMAL RECTANGLE (LC-85)
+## 10. MAXIMAL RECTANGLE ([LC-85](https://leetcode.com/problems/maximal-rectangle/))
 
 0 / 1 ki matrix di hai. Sirf 1 wale sabse bade rectangle ka AREA do.
 
@@ -388,7 +388,7 @@ return maxi;
 
 ---
 
-## 11. REMOVE K DIGITS (LC-402)
+## 11. REMOVE K DIGITS ([LC-402](https://leetcode.com/problems/remove-k-digits/))
 
 Ek number (string) aur k diya hai. Theek k digit hatao, order wahi rahe, bacha number SABSE CHHOTA ho. Aage ke zero hata do.
 
@@ -433,7 +433,7 @@ reverse(ans)
 
 ---
 
-## 12. VALID PARENTHESES (LC-20)
+## 12. VALID PARENTHESES ([LC-20](https://leetcode.com/problems/valid-parentheses/))
 
 String me sirf `( ) [ ] { }`. Har khula bracket sahi type se aur sahi order me band hota hai? true / false.
 
@@ -458,7 +458,7 @@ return stack khaali hai?                                 "(" : khula bacha reh g
 
 ---
 
-## 13. MINIMUM ADD TO MAKE PARENTHESES VALID (LC-921)
+## 13. MINIMUM ADD TO MAKE PARENTHESES VALID ([LC-921](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/))
 
 String me sirf `(` aur `)`. Kam se kam kitne bracket jodein ki valid ho jaaye?
 
@@ -483,7 +483,7 @@ return khule + akele
 
 ---
 
-## 14. MIN STACK (LC-155)
+## 14. MIN STACK ([LC-155](https://leetcode.com/problems/min-stack/))
 
 Normal stack hi hai: push, pop, top. Bas ek kaam aur: `getMin()` = abhi stack me jo pada hai, usme sabse chhota kaun. Wo bhi O(1), yaani poora stack dhoondhna mana.
 
@@ -515,7 +515,7 @@ getMin:   st.top().second
 
 ---
 
-## 15. IMPLEMENT QUEUE USING STACKS (LC-232)
+## 15. IMPLEMENT QUEUE USING STACKS ([LC-232](https://leetcode.com/problems/implement-queue-using-stacks/))
 
 Queue banani hai: jo PEHLE aaya, wahi pehle nikle. Par andar sirf stack use kar sakte ho.
 
@@ -561,7 +561,7 @@ empty:    input aur output DONO khaali
 
 ---
 
-## 16. EVALUATE REVERSE POLISH NOTATION (LC-150)
+## 16. EVALUATE REVERSE POLISH NOTATION ([LC-150](https://leetcode.com/problems/evaluate-reverse-polish-notation/))
 
 Hisaab ulte tareeke se likha hai: operator apne dono number ke BAAD aata hai. Jawab nikaalo.
 
@@ -607,7 +607,7 @@ return st.top()
 
 ---
 
-## 17. CAR FLEET (LC-853)
+## 17. CAR FLEET ([LC-853](https://leetcode.com/problems/car-fleet/))
 
 Ek lane ki sadak, sab gaadiyan `target` tak ja rahi hain. Overtake mana. Tez gaadi aage wali dheemi ko pakad le to uske peeche hi chalti hai: dono ek FLEET. Kitne fleet pahunchenge?
 
@@ -651,7 +651,7 @@ return st.size()
 
 ---
 
-## 18. ASTEROID COLLISION (LC-735)
+## 18. ASTEROID COLLISION ([LC-735](https://leetcode.com/problems/asteroid-collision/))
 
 Line me asteroid hain. `+` right ja raha, `-` left aa raha, number = size. Takraayein to chhota phat-ta hai, barabar ho to dono. Ant me jo bache, line ke order me do.
 

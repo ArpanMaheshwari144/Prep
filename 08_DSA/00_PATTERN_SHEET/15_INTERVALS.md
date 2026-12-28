@@ -20,7 +20,7 @@ Capacity shabd dekh ke binary search mat socho: wo tab, jab cheezein KRAM me D h
 
 ---
 
-## 1. MERGE INTERVALS (LC-56)
+## 1. MERGE INTERVALS ([LC-56](https://leetcode.com/problems/merge-intervals/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** [start, end] interval · **SHART:** jo aapas me takraate hain (ya bas chhoote hain) unhe jod ke ek karo · **LAUTANA:** jude hue interval ki LIST
 
@@ -60,7 +60,7 @@ pichhle INDEX se milate (intervals[i - 1]) to [4,5] ko [2,3] se milate: 3 >= 4 n
 
 ---
 
-## 2. MEETING ROOMS (LC-252)
+## 2. MEETING ROOMS (LC-252 Premium hai, iska [GFG](https://www.geeksforgeeks.org/problems/attend-all-meetings/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** meeting ke [start, end] · **SHART:** koi do meeting na takraayein (chhoona chalega) · **LAUTANA:** EK insaan saari attend kar sakta? haan / na
 
@@ -100,7 +100,7 @@ Meeting Rooms :  5 <  5  nahi    takraav nahi, insaan dono me baith sakta:  true
 
 ---
 
-## 3. INSERT INTERVAL (LC-57)
+## 3. INSERT INTERVAL ([LC-57](https://leetcode.com/problems/insert-interval/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** pehle se SORTED interval, aapas me takraate nahi + ek newInterval · **SHART:** naya daalo, takraaye to jod do · **LAUTANA:** naye interval ki LIST
 
@@ -160,7 +160,7 @@ intervals = [[1,5]],  newInterval = [2,3]          sahi jawab [[1,5]]
 
 ---
 
-## 4. MEETING ROOMS II (LC-253)
+## 4. MEETING ROOMS II (LC-253 Premium hai, iska [GFG](https://www.geeksforgeeks.org/problems/attend-all-meetings-ii/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** meeting ke start[] aur end[] · **SHART:** ek ka end = doosri ka start to wahi room chal jaata · **LAUTANA:** sabse kam kitne room, taaki ek WAQT pe chal rahi sab meeting baith jaayein
 
@@ -203,7 +203,7 @@ overlap     1    0    1    2    1    0          maxOverlap = 2
 
 ---
 
-## 5. DIVIDE INTERVALS INTO MINIMUM NUMBER OF GROUPS (LC-2406)
+## 5. DIVIDE INTERVALS INTO MINIMUM NUMBER OF GROUPS ([LC-2406](https://leetcode.com/problems/divide-intervals-into-minimum-number-of-groups/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** intervals, dono sire shaamil · **SHART:** ek group me koi do takraayein nahi, ek number bhi common = takraav · **LAUTANA:** kam se kam kitne group
 
@@ -225,7 +225,7 @@ Aage FLIGHT BOOKINGS me bhi yahi `end + 1`: 5 tak booking = flight 5 bhi bhari.
 
 ---
 
-## 6. CAR POOLING (LC-1094)
+## 6. CAR POOLING ([LC-1094](https://leetcode.com/problems/car-pooling/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** trips [log, from, to] + capacity · **SHART:** gaadi sirf aage, log `from` km pe chadhte, `to` km pe utarte, kabhi capacity se zyada nahi · **LAUTANA:** sab trip ho jaayengi? haan / na
 
@@ -267,7 +267,7 @@ overlap     2    5    3    0            5 > 4, false
 
 ---
 
-## 7. CORPORATE FLIGHT BOOKINGS (LC-1109)
+## 7. CORPORATE FLIGHT BOOKINGS ([LC-1109](https://leetcode.com/problems/corporate-flight-bookings/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n flight (1 se n) + booking [first, last, seats] · **SHART:** first se last tak HAR flight me itni seat · **LAUTANA:** naya array, har flight ki kul seat
 

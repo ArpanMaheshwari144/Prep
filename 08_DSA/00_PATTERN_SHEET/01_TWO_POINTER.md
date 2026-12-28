@@ -22,7 +22,7 @@ Do ungli ek saath chalao: dono kinaron se andar, ya ek padhne wali (fast) aur ek
 
 ---
 
-## 1. MOVE ZEROES (LC-283)
+## 1. MOVE ZEROES ([LC-283](https://leetcode.com/problems/move-zeroes/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number, beech me 0 bhi · **SHART:** saare 0 end me, baaki usi order me, naya array nahi (in-place) · **LAUTANA:** kuch nahi, wahi array badlo
 
@@ -62,7 +62,7 @@ Slow sirf jagah hai. Kya uthana hai wo fast tay karta hai.
 
 ---
 
-## 2. REMOVE DUPLICATES FROM SORTED ARRAY (LC-26)
+## 2. REMOVE DUPLICATES FROM SORTED ARRAY ([LC-26](https://leetcode.com/problems/remove-duplicates-from-sorted-array/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** SORTED number, kuch dohraye · **SHART:** har number ek baar, isi array me, pehle k index pe wahi unique number · **LAUTANA:** kitne bache (k)
 
@@ -98,7 +98,7 @@ pehle likha, phir slow++ :   nums[0] = 2                 2  1  2      pehla 1 mi
 
 ---
 
-## 3. REMOVE ELEMENT (LC-27)
+## 3. REMOVE ELEMENT ([LC-27](https://leetcode.com/problems/remove-element/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number + val · **SHART:** val wale saare hatao, isi array me, pehle k me val na ho · **LAUTANA:** kitne bache (k)
 
@@ -132,7 +132,7 @@ return slow;                                 + 1 nahi: slow agli KHAALI jagah pe
 
 ---
 
-## 4. VALID PALINDROME (sirf chhote character)
+## 4. VALID PALINDROME (sirf chhote character) ([GFG](https://www.geeksforgeeks.org/problems/palindrome-string0817/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string, sirf lowercase character · **SHART:** aage se aur peeche se ek jaisi · **LAUTANA:** haan / na
 
@@ -161,7 +161,7 @@ return true;                                 beech ka akela character khud se sa
 
 ---
 
-## 5. VALID PALINDROME (LC-125)
+## 5. VALID PALINDROME ([LC-125](https://leetcode.com/problems/valid-palindrome/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string me kuch bhi: space, comma, bade character, digit · **SHART:** palindrome, sirf letter aur digit gino, bade-chhote ek maano · **LAUTANA:** haan / na
 
@@ -196,7 +196,7 @@ left 2 (m),      right 28 (m) :  same, dono andar
 
 ---
 
-## 6. VALID PALINDROME II (LC-680)
+## 6. VALID PALINDROME II ([LC-680](https://leetcode.com/problems/valid-palindrome-ii/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** palindrome ho, ya zyada se zyada EK character hata ke ban jaaye · **LAUTANA:** haan / na
 
@@ -230,7 +230,7 @@ a b c d a    left 1, right 3 :  b, d alag.   (2, 3) = "cd" nahi,   (1, 2) = "bc"
 
 ---
 
-## 7. REVERSE VOWELS OF A STRING (LC-345)
+## 7. REVERSE VOWELS OF A STRING ([LC-345](https://leetcode.com/problems/reverse-vowels-of-a-string/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** sirf vowels (a e i o u, bade bhi) ka order ulta, baaki character apni jagah · **LAUTANA:** badli hui string
 
@@ -268,7 +268,7 @@ h e l l o      left 0 (h), right 4 (o) :  h vowel nahi, left aage
 
 ---
 
-## 8. SORT ARRAY BY PARITY (LC-905)
+## 8. SORT ARRAY BY PARITY ([LC-905](https://leetcode.com/problems/sort-array-by-parity/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number · **SHART:** saare even pehle, saare odd baad me, aapas me kisi bhi order me · **LAUTANA:** wahi array, badla hua
 
@@ -304,7 +304,7 @@ Left even aur right odd ho to dono pehle se sahi hain. Wahan swap kar diya to bi
 
 ---
 
-## 9. TWO SUM II - INPUT ARRAY IS SORTED (LC-167)
+## 9. TWO SUM II - INPUT ARRAY IS SORTED ([LC-167](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** SORTED number + target · **SHART:** do number ka jod = target · **LAUTANA:** dono ke index, 1 se gine hue (na mile to -1, -1)
 
@@ -336,7 +336,7 @@ return {-1, -1};
 
 ---
 
-## 10. SUM OF SQUARE NUMBERS (LC-633)
+## 10. SUM OF SQUARE NUMBERS ([LC-633](https://leetcode.com/problems/sum-of-square-numbers/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ek number c · **SHART:** do poore number a, b jinka a * a + b * b = c (a aur b same bhi, 0 bhi) · **LAUTANA:** haan / na
 
@@ -366,7 +366,7 @@ return false;
 
 ---
 
-## 11. 3SUM (LC-15)
+## 11. 3SUM ([LC-15](https://leetcode.com/problems/3sum/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** number (minus bhi, dohraye bhi), sorted nahi · **SHART:** teen number ka jod 0, ek hi group do baar nahi · **LAUTANA:** saare group ki LIST
 
@@ -421,7 +421,7 @@ Dohra TEEN jagah chhodna hai: i pe, low pe, high pe. Teeno se wahi group dobara 
 
 ---
 
-## 12. CONTAINER WITH MOST WATER (LC-11)
+## 12. CONTAINER WITH MOST WATER ([LC-11](https://leetcode.com/problems/container-with-most-water/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** khadi lines ki height · **SHART:** koi bhi DO line chuno, paani = chhoti line ki height x beech ka distance · **LAUTANA:** sabse zyada paani
 
@@ -460,7 +460,7 @@ low 1 (8), high 7 (3) :  6 x 3 = 18     max 49 hi raha
 
 ---
 
-## 13. TRAPPING RAIN WATER (LC-42)
+## 13. TRAPPING RAIN WATER ([LC-42](https://leetcode.com/problems/trapping-rain-water/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** buildings ki height, har ek 1 chaudi · **SHART:** baarish ka paani gaddhon me rukta hai · **LAUTANA:** saare gaddhon ka KUL paani
 
@@ -519,7 +519,7 @@ galat (leftMax <= rightMax pe) :  left 0: leftMax = 4.   right 3: rightMax = 1. 
 
 ---
 
-## 14. SQUARES OF A SORTED ARRAY (LC-977)
+## 14. SQUARES OF A SORTED ARRAY ([LC-977](https://leetcode.com/problems/squares-of-a-sorted-array/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** SORTED number (minus bhi) · **SHART:** dobara sort() nahi, O(n) · **LAUTANA:** naya array, har number ka square, wo bhi sorted
 
@@ -555,7 +555,7 @@ return ans;
 
 ---
 
-## 15. MERGE SORTED ARRAY (LC-88)
+## 15. MERGE SORTED ARRAY ([LC-88](https://leetcode.com/problems/merge-sorted-array/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do SORTED array, nums1 me m asli number + peeche n khaali jagah, nums2 me n number · **SHART:** nums1 me hi milao, sorted rahe · **LAUTANA:** kuch nahi, nums1 badlo
 
@@ -601,7 +601,7 @@ while (j >= 0) :  2 gaya index 1 pe, 1 gaya index 0 pe.            nums1 = 1 2 4
 
 ---
 
-## 16. SORT COLORS (LC-75)
+## 16. SORT COLORS ([LC-75](https://leetcode.com/problems/sort-colors/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** sirf 0, 1, 2 · **SHART:** isi array me sort, sort() nahi, ek hi pass · **LAUTANA:** kuch nahi, wahi array badlo
 
@@ -649,7 +649,7 @@ Low se aaya number dekha hua hota hai (mid wahan se guzar chuka). High se aaya n
 
 ---
 
-## 17. IS SUBSEQUENCE (LC-392)
+## 17. IS SUBSEQUENCE ([LC-392](https://leetcode.com/problems/is-subsequence/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do string s, t · **SHART:** t me se kuch character hata ke s bane, baaki ka order na badle · **LAUTANA:** haan / na
 
@@ -681,7 +681,7 @@ return false;                                "acb" aur "abc": c ke baad b dhoond
 
 ---
 
-## 18. PALINDROMIC SUBSTRINGS (LC-647)
+## 18. PALINDROMIC SUBSTRINGS ([LC-647](https://leetcode.com/problems/palindromic-substrings/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** string · **SHART:** substring palindrome ho, akela character bhi gino, alag jagah wali same substring alag · **LAUTANA:** kitni substring
 
