@@ -77,13 +77,13 @@ Base case alag se nahi: `index == n` hua to loop chalta hi nahi, call apne aap l
 **`pop_back` kyun: [1, 3] kab bana**
 
 ```
-temp = [1]           1 wali call, uska loop i = 1 pe (number 2)
-  2 daala            [1, 2]
-    3 daala          [1, 2, 3]
-    3 nikla          [1, 2]
-  2 nikla            [1]            wapas 1 wali call me. index 1 hi hai, i abhi bhi 1
-  i++                i = 2 (number 3)
-  3 daala            [1, 3]         yahan bana
+index 0   i = 0   [1]
+  index 1   i = 1   [1, 2]
+    index 2   i = 2   [1, 2, 3]
+  index 1   i = 2   [1, 3]         3 nikla, 2 nikla. index wahi, sirf i badha
+index 0   i = 1   [2]
+
+copy pe aise hi likho: har call ki ek line, index aur i saath.
 
 2 andar pada rehta to 3 daalne pe phir [1, 2, 3] hi banta.
 ```
@@ -107,13 +107,24 @@ Output: [[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]
 
 **Pehchaan:** Subsets hi, bas har subset nahi, sirf k size wale.
 
-**Upar SUBSETS copy kar, bas:**
+**Khud bharo:**
 
 ```
-if (temp.size() == k) { ans.push_back(temp); return; }      har call me nahi, sirf k size pe likho
-for (int i = index; i <= n; i++)             <= n: n khud bhi ek number hai (Subsets me < size tha)
-    temp.push_back(i);                       nums hai hi nahi, number khud i
-solve(n, k, ans, 1, temp);                   pehli call 1 se (Subsets me 0): yahan i khud number hai
+solve(index, temp):
+    ______________________              jawab kab likhna? Subsets me har call me tha
+    for (i = ___ ; i ___ n ; i++)       n khud bhi ek number hai: < ya <= ?
+        push i                          nums hai hi nahi, number khud i
+        solve( ___ )
+        pop
+
+pehli call solve(1)                     number 1 se shuru hain
+```
+
+**Loop phir se 1 se kyun nahi**
+
+```
+1 ko chuna     saathi 2, 3, 4       [1,2] [1,3] [1,4]      1 ka kaam khatam
+2 ko chuna     loop phir 1 se       [2,1]                  ye [1,2] ban chuka. Isliye 2 sirf apne aage dekhe
 ```
 
 [CODE](../16_BACKTRACKING/03_combinations.cpp)
@@ -134,12 +145,16 @@ Output: [[2,2,3],[7]]
 **Pehchaan:** Output me `[[2,2,3],[7]]` LIST hai, ek number nahi.
 Output me 2 do baar hai jabki input me ek hi 2 tha = wahi number dobara le sakte.
 
-**Upar SUBSETS copy kar, bas:**
+**Khud bharo:**
 
 ```
-if (target < 0) return;                              SABSE UPAR: zyada ho gaya, aage jaana bekaar
-if (target == 0) { ans.push_back(temp); return; }    har call me nahi, sirf target poora hone pe likho
-solve(candidates, target - candidates[i], ans, i, temp);     i + 1 ki jagah i: wahi number dobara
+solve(index, target, temp):
+    ______________________              ek line: kab ruk jaana hai
+    ______________________              ek line: kab likhna hai
+    for (i = index; i < size; i++)
+        push nums[i]
+        solve( ___ , target - nums[i])  wahi number dobara le sakte
+        pop
 ```
 
 ```
