@@ -215,6 +215,18 @@ solve(index)  = solve(0)     wapas 2 pe laut gaye         [2,2,3]  [2,3,2]  [3,2
 
 Yahan loop ke andar se `index` nahi bhejte: wo apni jagah se hilta hi nahi.
 
+**Yahin se Coin Change II: coupon wahi, bill wahi, bas sawaal ki shakal badli**
+
+```
+coupon 2, 3, 5      bill 8
+
+"tareeke DIKHAO"         2+2+2+2    2+3+3    3+5      LIST       Combination Sum (yahi)
+"KITNE tareeke hain"     3                            GINTI      Coin Change II (17, DP)
+```
+
+Dikhana hai to har tareeka haath me banana padega: push, `solve(i)`, pop.
+Sirf ginna hai to banao mat: `take + notTake`. Dono me take pe `i` wahi rehta hai, coupon dobara le sakte hain.
+
 [CODE](../16_BACKTRACKING/04_combination_sum.cpp) (file me `solve2` dekho, upar wala `solve` purana lo / chhodo hai)
 
 ---
