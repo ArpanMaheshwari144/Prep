@@ -56,19 +56,17 @@ Output: [[],[1],[2],[3],[1,2],[1,3],[2,3],[1,2,3]]
 
 **Pehchaan:** "SAARE subset" = list chahiye = backtracking. `[2,1]` wahi `[1,2]` hai, isliye sirf aage dekhna hai.
 
-**TEMPLATE** (yahi aage Combinations, Combination Sum, Subsets II, Permutations, Palindrome me copy hoga)
+**Khud bharo:** (aage ke saare sawaal isi ko badal ke bante)
 
 ```
-solve(nums, ans, index, temp):
-    ans.push_back(temp);                         har call ki PEHLI line: har adhoora temp bhi ek subset hai
-    for (int i = index; i < nums.size(); i++)    index se: peeche mud ke dekha to [2,1] bhi ban jaata
-        temp.push_back(nums[i]);                 nums[i], nums[index] nahi: index khada rehta, i bhaagta
-        solve(nums, ans, i + 1, temp);           i + 1: jo abhi uthaya uske AAGE se
-        temp.pop_back();                         nikaalo, tabhi agla number usi jagah baith paata
+solve(index, temp):
+    ______________________              jawab kab likhna? [], [1], [1,2] sab subset hain
+    for (i = ___ ; i < size ; i++)      [2,1] nahi chahiye
+        push nums[ ___ ]                index khada rehta, i bhaagta
+        solve( ___ )                    jo abhi uthaya uske aage se
+        pop
 
-subsets:
-    vector<int> temp;                            BAHAR banao aur & se bhejo: saari call ka ek hi temp
-    solve(nums, ans, 0, temp);
+pehli call solve(0)                     temp BAHAR banao aur & se bhejo: saari call ka ek hi temp
 ```
 
 Base case alag se nahi: `index == n` hua to loop chalta hi nahi, call apne aap laut jaati.
