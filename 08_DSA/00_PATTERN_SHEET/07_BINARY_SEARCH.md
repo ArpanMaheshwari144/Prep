@@ -226,7 +226,7 @@ get
 
 ### LOWER BOUND KYUN, UPPER BOUND KYUN
 
-<ins>**SAWAAL SE BAS EK CHEEZ POOCHHO: BARABAR WALA CHALEGA YA NAHI?**</ins>
+<ins>**RATNA NAHI: CHHOTA ARRAY LO, DONO BOUND NIKAAL KE DEKHO, JO HAATH KI GINTI SE MILE WAHI.**</ins>
 
 ```
 index    0   1   2   3   4   5   6
@@ -241,6 +241,9 @@ UPPER BOUND   PEHLA  >  3     index 4      SIRF BADE CHAHIYE
 ```
 3 YA 3 SE BADE     n - LOWER   =  7 - 2  =  5       3 3 4 5 6
 SIRF 3 SE BADE     n - UPPER   =  7 - 4  =  3       4 5 6
+
+3 YA 3 SE CHHOTE   UPPER       =  4                 1 2 3 3
+SIRF 3 SE CHHOTE   LOWER       =  2                 1 2
 ```
 
 **BS KIS TARAF JAAYE? MIL GAYA TO JEB ME RAKHO, PHIR:**
