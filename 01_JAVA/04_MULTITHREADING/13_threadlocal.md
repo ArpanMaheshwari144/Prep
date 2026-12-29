@@ -5,7 +5,25 @@ Koi poochhe to aise bolo:
 ThreadLocal = har thread ka apna locker. Naam ek, par har thread ko sirf apni value dikhti.
 Spring isi se logged-in user (SecurityContextHolder) aur traceId rakhta hai.
 Do trap: pool me remove() bhoole to agle ko purana dikhe; async thread pe locker khaali.
+
+English me:
+"ThreadLocal gives each thread its own copy of a value. Spring Security uses it by default to hold the
+logged-in user. In a thread pool I always call remove() in finally, otherwise the next request can see the
+old user's data. It also doesn't carry over to async threads by itself, so I pass the value explicitly."
 ```
+
+**Arpan (29-Dec), poori baat ek saans me:** "ThreadLocal = har thread ka apna locker. Thread apna kaam apne locker me karta hai, doosre thread ko koi matlab nahi. Bank gaya, locker mila, kaam khatam, locker khaali karke gaya, ab wo doosre customer ke liye taiyaar. Safai `finally` me, to locker hamesha clear hoga, chahe kuch bhi ho jaaye."
+
+```java
+try {
+    locker.set("Arpan");      // locker mila, saamaan rakha
+    // kaam                      (yahan exception aaye tab bhi neeche wali line chalegi)
+} finally {
+    locker.remove();          // khaali karke gaya, agle ke liye taiyaar
+}
+```
+
+**Apne project me kahan:** `07_PROJECTS/usercrud` ka `JwtFilter`. Token check hua, phir `SecurityContextHolder` me user rakha. Wo andar se yahi locker hai.
 
 **Arpan (13-Dec):** "ghode ki aankh pe patti jaisa: har thread bas apna dekhta, aas-paas ka kuch nahi. Bank ke locker jaisa, sabko sirf apne locker ka pata."
 
