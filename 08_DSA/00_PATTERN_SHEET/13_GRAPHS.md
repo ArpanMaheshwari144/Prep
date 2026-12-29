@@ -815,25 +815,38 @@ har sadak pe, jodne se PEHLE:
 n computer (0 se n - 1), kuch taar lage hain. Naya taar nahi milega, laga hua nikaal ke kahin aur laga sakte ho. Sab jud jaayein, kam se kam kitni baar? Na ho sake to -1.
 
 ```
-Input:  n = 6,  [0,1] [0,2] [0,3] [1,2] [1,3]
-Output: 2
+Input:  n = 4,  [0,1] [0,2] [1,2]
+Output: 1
 
-tukde   {0,1,2,3}  {4}  {5}        3 leader  ->  jodne ko 2 taar
-faltu   [1,2]  [1,3]               2 taar khaali.   2 >= 2, ho jaayega
+0 --- 1
+ \   /          3 akela
+   2
+
+faltu taar    [1,2]                0-1 aur 0-2 se teeno pehle hi jude the       1 taar HAI
+tukde         {0,1,2}  {3}         2 tukde, unhe jodne ko                       1 taar CHAHIYE
+                                   1 >= 1, ho jaayega.  [1,2] nikaal ke 1-3 pe laga do
 ```
 
 Upar DSU copy kar (naam 0 se hain, size n), bas:
 
+```diff
+  har taar pe:
+      if (find(a) == find(b))  countExtra++      dono pehle se jude the = ye TAAR faltu, nikaal ke kahin aur laga sakte
+      unite(a, b)
+
+  har i pe:  if (find(i) == i)  count++          kitne tukde bache
+
+- ans = count - 1                                kitne taar CHAHIYE
+- if (countExtra >= ans)  return ans             kitne taar HAIN >= kitne CHAHIYE
+  return -1                                      faltu taar kam pad gaye
 ```
-har taar pe:
-    if (find(a) == find(b))  countExtra++      REDUNDANT wali nazar: ye taar faltu, nikaal sakte
-    unite(a, b)
 
-har i pe:  if (find(i) == i)  count++          PROVINCES wali ginti: kitne tukde
+**Ye laal kyun:** `- 1` isliye ki taar tukdon ke **beech** me lagta hai, aur beech hamesha ek kam hote hain.
 
-ans = count - 1                                2 tukde jodne ko 1 taar, 3 ko 2
-if (countExtra >= ans)  return ans             barabar bhi chalega
-return -1                                      faltu taar kam pad gaye
+```
+[tukda]                              1 tukda      0 taar
+[tukda] --- [tukda]                  2 tukde      1 taar
+[tukda] --- [tukda] --- [tukda]      3 tukde      2 taar
 ```
 
 [CODE](../13_GRAPHS/19_make_network_connected.cpp)
