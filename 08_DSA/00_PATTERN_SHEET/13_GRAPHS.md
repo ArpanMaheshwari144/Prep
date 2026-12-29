@@ -12,6 +12,7 @@ Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti 
 | do group, jude hue ALAG group me | 2 rang wala BFS | Bipartite |
 | jude hue SAME group me, edge ek-ek aati | DSU | DSU, Provinces |
 | faltu edge / kaunsi edge ne chakkar banaya | DSU, jodne se pehle leader dekho | Redundant Connection |
+| sab jodne me kitni baar, naya taar nahi | DSU, faltu gino + leader - 1 | Network Connected |
 | ghira hua / dono kinaron tak pahunche | boundary se ULTA DFS | Surrounded, Pacific |
 | kam se kam minute / kadam | BFS, level by level | Rotting, Word Ladder |
 | pehle ye, phir wo / teer wala chakkar | indegree | Course Schedule, Build Order |
@@ -785,3 +786,33 @@ har sadak pe, jodne se PEHLE:
 ```
 
 [CODE](../13_GRAPHS/18_redundant_connection.cpp)
+
+---
+
+## 19. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
+
+n computer (0 se n - 1), kuch taar lage hain. Naya taar nahi milega, laga hua nikaal ke kahin aur laga sakte ho. Sab jud jaayein, kam se kam kitni baar? Na ho sake to -1.
+
+```
+Input:  n = 6,  [0,1] [0,2] [0,3] [1,2] [1,3]
+Output: 2
+
+tukde   {0,1,2,3}  {4}  {5}        3 leader  ->  jodne ko 2 taar
+faltu   [1,2]  [1,3]               2 taar khaali.   2 >= 2, ho jaayega
+```
+
+Upar DSU copy kar (naam 0 se hain, size n), bas:
+
+```
+har taar pe:
+    if (find(a) == find(b))  countExtra++      REDUNDANT wali nazar: ye taar faltu, nikaal sakte
+    unite(a, b)
+
+har i pe:  if (find(i) == i)  count++          PROVINCES wali ginti: kitne tukde
+
+ans = count - 1                                2 tukde jodne ko 1 taar, 3 ko 2
+if (countExtra >= ans)  return ans             barabar bhi chalega
+return -1                                      faltu taar kam pad gaye
+```
+
+[CODE](../13_GRAPHS/19_make_network_connected.cpp)
