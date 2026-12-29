@@ -473,14 +473,25 @@ Output: 110
 **Pehchaan:** har aadmi ke do daam, aur dono taraf barabar log bhejne hain. Akela daam mat dekho, **dono ka FARAK dekho**.
 
 ```
-aadmi         A - B
-[30,200]      -170        A bheja to 170 bachte, ise A zaroor
-[10,20]        -10        A
-[30,20]         10        B
-[400,50]       350        B bheja to 350 bachte, ise B zaroor
+costs = [10,20]  [30,200]  [400,50]  [30,20]
 
-A:  30 + 10 = 40        B:  20 + 50 = 70        110
+STEP 1   har aadmi ka A - B
+            -10      -170       350       10
+
+STEP 2   farak pe sort, chhota pehle
+
+         [30,200]   [10,20]  |  [30,20]   [400,50]
+           -170       -10    |     10        350
+         <--- A me fayda     |     B me fayda --->
+
+STEP 3   beech se kaato, n / 2 pe
+
+         pehle aadhe A       |  baaki aadhe B
+           30  +  10         |    20  +  50
+              40             |       70              kul 110
 ```
+
+Left wale A jaayenge, right wale B. Jitna kinare pe, utna pakka: `-170` ko B bhejna sabse mehenga padta, `350` ko A.
 
 **TEMPLATE**
 
