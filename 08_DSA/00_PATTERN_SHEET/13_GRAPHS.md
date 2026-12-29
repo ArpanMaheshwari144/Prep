@@ -1,5 +1,25 @@
 # PATTERN 13: GRAPHS
 
+# **CONNECTED / COMPONENTS KI BAAT AAYI = SEEDHA GRAPH ME KOODO. AUR KAHIN NAHI.**
+
+**Sawaal me ye dikhe to graph hai:**
+
+```
+n cheezein, naam 0 se n - 1  (ya 1 se n)
+edges / links / connections = [u, v]  ya  [u, v, cost]
+"connected", "group", "network", "sab ek doosre tak pahunch sakein"
+```
+
+**Graph me kood gaye, ab ek aur baar padho, kya maanga:**
+
+```
+kitne tukde / kaunsi edge faltu / jodne me kitni baar        DSU
+sabko jodo, KUL kharcha sabse kam                            Prim
+ek jagah SE sabse sasta raasta                               Dijkstra
+kam se kam kadam / minute                                    BFS
+pehle ye, phir wo                                            indegree (topo)
+```
+
 Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti hai isliye `vis`.
 
 ## Sawaal dekh ke pehchaan
