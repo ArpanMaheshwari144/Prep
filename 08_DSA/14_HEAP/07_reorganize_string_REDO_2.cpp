@@ -18,8 +18,55 @@ using namespace std;
 
 string reorganizeString(string s)
 {
-    // yahan likho
-    return "";
+    unordered_map<char, int> mp;
+    for (auto &it : s)
+    {
+        mp[it]++;
+    }
+
+    priority_queue<pair<int, char>> pq;
+    for (auto &it : mp)
+    {
+        pq.push({it.second, it.first});
+    }
+
+    string ans = "";
+    while (pq.size() > 1)
+    {
+        auto it1 = pq.top();
+        pq.pop();
+
+        auto it2 = pq.top();
+        pq.pop();
+
+        ans += it1.second;
+        ans += it2.second;
+
+        it1.first -= 1;
+        it2.first -= 1;
+
+        if (it1.first >= 1)
+        {
+            pq.push(it1);
+        }
+        if (it2.first >= 1)
+        {
+            pq.push(it2);
+        }
+    }
+
+    if (!pq.empty())
+    {
+        if (pq.top().first > 1)
+        {
+            return "";
+        }
+        else
+        {
+            ans += pq.top().second;
+        }
+    }
+    return ans;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
