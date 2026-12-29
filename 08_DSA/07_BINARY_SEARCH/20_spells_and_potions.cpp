@@ -35,7 +35,9 @@ vector<int> successfulPairs(vector<int> &spells, vector<int> &potions, long long
     vector<int> ans(spells.size());
     for (int i = 0; i < spells.size(); i++)
     {
-        long long minPotion = (success + spells[i] - 1) / spells[i];
+        // upar wala divide (Koko jaisa), dono ek hi baat:
+        // long long minPotion = (success + spells[i] - 1) / spells[i];
+        long long minPotion = ceil((double)success / spells[i]);
         ans[i] = potions.size() - (lower_bound(begin(potions), end(potions), minPotion) - begin(potions));
     }
     return ans;

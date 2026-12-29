@@ -1,6 +1,6 @@
 # PATTERN 07: BINARY SEARCH
 
-mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index ki ho sakti hai (1 se 14), ya JAWAB ki: speed, capacity, din (15 se 19).
+mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index ki ho sakti hai (1 se 15), ya JAWAB ki: speed, capacity, din (16 se 20).
 
 ## Sawaal dekh ke pehchaan
 
@@ -9,7 +9,7 @@ mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index
 | sorted + target ka index | mid ko target se milao | Binary Search |
 | sorted + na mile to kahan baithega | wahi, ant me `return low` | Search Insert |
 | sorted + number dohraye, pehla / aakhri | mila to ruko mat: ans me likho, aage dekho | First and Last |
-| sorted + "x se chhote / bade kitne" | lower_bound / upper_bound, bade = n - index | Bound, Max Team Size |
+| sorted + "x se chhote / bade kitne" | lower_bound / upper_bound, bade = n - index | Bound, Spells and Potions, Max Team Size |
 | waqt <= t me sabse bada | AAKHRI wala loop, `==` ki jagah `<=` | Time Map |
 | matrix jo ek lambi sorted line hai | `mid / col`, `mid % col` | 2D Matrix |
 | ghuma hua sorted + target | mid ko `nums[low]` se: kaunsa aadha sorted | Search in Rotated |
@@ -376,7 +376,50 @@ j = upper_bound(dummy.begin(), dummy.end(), limit) - dummy.begin() - 1
 
 ---
 
-## 8. MAXIMUM TEAM SIZE (HackerRank)
+## 8. SUCCESSFUL PAIRS OF SPELLS AND POTIONS ([LC-2300](https://leetcode.com/problems/successful-pairs-of-spells-and-potions/))
+
+Har spell ke liye batao: kitne potions ke saath `spell * potion >= success` banta hai?
+
+```
+spells = 5 1 3,   potions = 1 2 3 4 5,   success = 7     ->   4 0 3
+
+spell 5 :   5  10  15  20  25        index 1 se sab chal gaye,  5 - 1 = 4
+```
+
+**BINARY SEARCH KYUN:** potions sorted ho to ek jagah ke baad SAB chalte hain. Bas wo PEHLI jagah chahiye, yaani lower_bound.
+
+<ins>**TRICK: JISKO ARRAY ME DHOONDHNA HAI, USE SAWAAL KI SHART ME AKELA KAR DO. MULTIPLY HAI TO DIVIDE.**</ins>
+
+```
+SOLDIERS    x <= 3 * nums[i]             x pehle se akela             upper_bound - 1
+POTIONS     spell * x >= success         x akela nahi
+            x >= success / spell         spell udhar gaya, ab akela   lower_bound
+```
+
+Har spell ko har potion se multiply kiya to 1 lakh x 1 lakh, bahut zyada. Divide = har spell pe bas ek baar.
+
+<ins>**DIVIDE UPAR WALA (ceil), KOKO JAISA:**</ins>
+
+```
+spell 3,  success 7        7 / 3 = 2.33
+neeche wala 2  :  3 x 2 = 6      kam pad gaya
+upar wala   3  :  3 x 3 = 9      chal gaya        lower_bound(3) = index 2,   5 - 2 = 3
+```
+
+```
+sort(potions)
+for har spells[i]
+    long long minPotion = ceil((double)success / spells[i])       (double) na lagaya to 7 / 3 pehle hi 2
+                      ya  (success + spells[i] - 1) / spells[i]   dono ek hi baat
+    k = lower_bound(potions, minPotion) - begin                   koi na mile to k = n, jawab 0
+    ans[i] = n - k                                                k se aakhir tak sab chalenge
+```
+
+[CODE](../07_BINARY_SEARCH/20_spells_and_potions.cpp)
+
+---
+
+## 9. MAXIMUM TEAM SIZE (HackerRank)
 
 Har bande ka start aur end time diya hai. Team me kam se kam EK banda aisa ho jo baaki SAB se overlap kare. Sabse badi team kitni?
 
@@ -431,7 +474,7 @@ return ans
 
 ---
 
-## 9. SEARCH IN ROTATED SORTED ARRAY ([LC-33](https://leetcode.com/problems/search-in-rotated-sorted-array/))
+## 10. SEARCH IN ROTATED SORTED ARRAY ([LC-33](https://leetcode.com/problems/search-in-rotated-sorted-array/))
 
 Sorted array kisi jagah se ghuma hua hai. Target ka index do, na mile to -1.
 
@@ -464,7 +507,7 @@ return -1
 
 ---
 
-## 10. FIND MINIMUM IN ROTATED SORTED ARRAY ([LC-153](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/))
+## 11. FIND MINIMUM IN ROTATED SORTED ARRAY ([LC-153](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/))
 
 Sorted array kisi jagah se ghuma hua hai. Sabse chhota NUMBER do.
 
@@ -498,7 +541,7 @@ return nums[low]
 
 ---
 
-## 11. FIND MINIMUM IN ROTATED SORTED ARRAY II ([LC-154](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/))
+## 12. FIND MINIMUM IN ROTATED SORTED ARRAY II ([LC-154](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/))
 
 Wahi sawaal, bas ab number DOHRAYE bhi ho sakte hain.
 
@@ -533,7 +576,7 @@ barabar pe pata hi nahi kidhar jaayein.  Par high ko hatane me nuksaan nahi: wah
 
 ---
 
-## 12. FIND PEAK ELEMENT ([LC-162](https://leetcode.com/problems/find-peak-element/))
+## 13. FIND PEAK ELEMENT ([LC-162](https://leetcode.com/problems/find-peak-element/))
 
 Peak = jo apne dono padosi se bada ho. Kisi bhi EK peak ka INDEX do. Do padosi kabhi barabar nahi, aur array ke bahar dono taraf minus infinity maano.
 
@@ -576,7 +619,7 @@ return low                            loop rukta hi tab hai jab low == high, to 
 
 ---
 
-## 13. FIND K CLOSEST ELEMENTS ([LC-658](https://leetcode.com/problems/find-k-closest-elements/))
+## 14. FIND K CLOSEST ELEMENTS ([LC-658](https://leetcode.com/problems/find-k-closest-elements/))
 
 Sorted array, k aur x diya hai. x ke sabse paas wale k number do. Distance barabar ho to CHHOTA number jeetega.
 
@@ -624,7 +667,7 @@ low se k number uthao                         arr[low] se arr[low + k - 1]
 
 ---
 
-## 14. SINGLE ELEMENT IN A SORTED ARRAY ([LC-540](https://leetcode.com/problems/single-element-in-a-sorted-array/))
+## 15. SINGLE ELEMENT IN A SORTED ARRAY ([LC-540](https://leetcode.com/problems/single-element-in-a-sorted-array/))
 
 Sorted array hai, har number theek DO baar, sirf ek AKELA. Wo akela number do.
 
@@ -693,7 +736,7 @@ Cows        sabse kam distance ko ZYADA karo              low = mid + 1
 
 ---
 
-## 15. KOKO EATING BANANAS ([LC-875](https://leetcode.com/problems/koko-eating-bananas/))
+## 16. KOKO EATING BANANAS ([LC-875](https://leetcode.com/problems/koko-eating-bananas/))
 
 Kelon ke dher hain aur `h` ghante. Ek ghante me EK hi dher se `k` kele khaati hai, kam bache to bas wahi, doosre dher pe nahi jaati. Sab h ghante me khatam ho jaaye, aisi sabse KAM speed kitni?
 
@@ -742,7 +785,7 @@ solve
 
 ---
 
-## 16. CAPACITY TO SHIP PACKAGES WITHIN D DAYS ([LC-1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/))
+## 17. CAPACITY TO SHIP PACKAGES WITHIN D DAYS ([LC-1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/))
 
 Packet isi ORDER me, sab D din me bhejne hain. Ship ki sabse KAM capacity?
 
@@ -769,7 +812,7 @@ solve
 
 ---
 
-## 17. SPLIT ARRAY LARGEST SUM ([LC-410](https://leetcode.com/problems/split-array-largest-sum/))
+## 18. SPLIT ARRAY LARGEST SUM ([LC-410](https://leetcode.com/problems/split-array-largest-sum/))
 
 Array ko k tukdon me kaato, order wahi rahe. Har tarah ke cut me BADA tukda dekho. Un sab me sabse CHHOTA kaunsa?
 
@@ -815,7 +858,7 @@ return count <= k
 
 ---
 
-## 18. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS ([LC-1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/))
+## 19. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS ([LC-1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/))
 
 `bloomDay` = kaunsa phool kis din khilega. Ek guldaste me `k` phool, PAAS-PAAS wale. `m` guldaste banane hain. Kam se kam kitne din rukna padega?
 
@@ -853,7 +896,7 @@ Itne phool hi na hon to koi din kaam nahi karega, `ans = -1` hi lautega.
 
 ---
 
-## 19. AGGRESSIVE COWS ([GFG](https://www.geeksforgeeks.org/problems/aggressive-cows/1) / SPOJ AGGRCOW)
+## 20. AGGRESSIVE COWS ([GFG](https://www.geeksforgeeks.org/problems/aggressive-cows/1) / SPOJ AGGRCOW)
 
 Kuch jagah di hain, `k` gaay baandhni hain. Paas baithi to ladti hain. Aise baandho ki jo do gaay SABSE PAAS hain, unki distance jitni ho sake BADI ho.
 
@@ -894,7 +937,7 @@ solve
 
 ---
 
-## 20. MEDIAN OF TWO SORTED ARRAYS ([LC-4](https://leetcode.com/problems/median-of-two-sorted-arrays/))
+## 21. MEDIAN OF TWO SORTED ARRAYS ([LC-4](https://leetcode.com/problems/median-of-two-sorted-arrays/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do SORTED array A aur B · **SHART:** O(log) · **LAUTANA:** dono milake jo sorted array bane uska median (kul odd: beech wala, even: beech ke do ka average)
 
