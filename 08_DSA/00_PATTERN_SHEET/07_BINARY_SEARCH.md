@@ -224,6 +224,34 @@ get
 
 ## 6. LOWER / UPPER BOUND (C++ STL) ([GFG lower](https://www.geeksforgeeks.org/problems/implement-lower-bound/1), [GFG upper](https://www.geeksforgeeks.org/problems/implement-upper-bound/1))
 
+### LOWER BOUND KYUN, UPPER BOUND KYUN
+
+<ins>**SAWAAL SE BAS EK CHEEZ POOCHHO: BARABAR WALA CHALEGA YA NAHI?**</ins>
+
+```
+index    0   1   2   3   4   5   6
+         1   2   3   3   4   5   6          x = 3
+
+LOWER BOUND   PEHLA  >= 3     index 2      BARABAR BHI CHALEGA
+UPPER BOUND   PEHLA  >  3     index 4      SIRF BADE CHAHIYE
+```
+
+**KITNE HAIN? (n = 7)**
+
+```
+3 YA 3 SE BADE     n - LOWER   =  7 - 2  =  5       3 3 4 5 6
+SIRF 3 SE BADE     n - UPPER   =  7 - 4  =  3       4 5 6
+```
+
+**BS KIS TARAF JAAYE? MIL GAYA TO JEB ME RAKHO, PHIR:**
+
+```
+PEHLA CHAHIYE  (>= x)     ans = mid,  high = mid - 1      PEECHE JAO     SPELLS
+AAKHRI CHAHIYE (<= x)     ans = mid,  low  = mid + 1      AAGE JAO       SOLDIERS
+```
+
+### DONO KAISE CHALTE HAIN
+
 Sirf SORTED list pe. Left se chalo, jo PEHLA number shart poori kare uska INDEX. Mila to wahin ruko.
 
 <ins>**lower_bound(x) = pehla number jo `>= x`**</ins> (barabar bhi chalega)
