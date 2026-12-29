@@ -27,9 +27,9 @@ public:
     vector<int> parent, rnk;
     DSU(int n)
     {
-        parent.resize(n);
-        rnk.assign(n, 0);
-        for (int i = 0; i < n; i++)
+        parent.resize(n + 1);
+        rnk.assign(n + 1, 0);
+        for (int i = 1; i <= n; i++)
         {
             parent[i] = i;
         }
@@ -67,7 +67,16 @@ public:
 
 vector<int> findRedundantConnection(vector<vector<int>> &edges)
 {
-
+    int n = edges.size();
+    DSU dsu(n);
+    for (auto &it : edges)
+    {
+        if (dsu.find(it[0]) == dsu.find(it[1]))
+        {
+            return it;
+        }
+        dsu.unite(it[0], it[1]);
+    }
     return {};
 }
 

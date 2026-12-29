@@ -11,6 +11,7 @@ Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti 
 | sabse bada tukda | wahi, bas DFS ginti lautaye | Max Area |
 | do group, jude hue ALAG group me | 2 rang wala BFS | Bipartite |
 | jude hue SAME group me, edge ek-ek aati | DSU | DSU, Provinces |
+| faltu edge / kaunsi edge ne chakkar banaya | DSU, jodne se pehle leader dekho | Redundant Connection |
 | ghira hua / dono kinaron tak pahunche | boundary se ULTA DFS | Surrounded, Pacific |
 | kam se kam minute / kadam | BFS, level by level | Rotting, Word Ladder |
 | pehle ye, phir wo / teer wala chakkar | indegree | Course Schedule, Build Order |
@@ -756,3 +757,31 @@ for i, for j:
 ```
 
 [CODE](../13_GRAPHS/17_number_of_provinces.cpp)
+
+---
+
+## 18. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
+
+Gaon 1 se n, sadkein ek-ek karke bani. n - 1 kaafi thi, n ban gayi. Ek faltu sadak lautao (kai ho to list me sabse baad wali).
+
+```
+Input:  [1,2] [2,3] [3,4] [1,4] [1,5]
+Output: [1,4]
+
+1 --- 2
+|     |
+4 --- 3        5            [1,4] aane se PEHLE hi 1 - 2 - 3 - 4 jude the
+```
+
+Upar DSU copy kar, bas do badlaav:
+
+```
+DSU(n):   parent, rnk ka size n + 1            gaon 1 se n hain, 0 se nahi. size n me parent[n] bahar
+          for i = 1 se n:  parent[i] = i
+
+har sadak pe, jodne se PEHLE:
+    if (find(a) == find(b))  return sadak      dono ka leader pehle se ek = ye sadak faltu
+    unite(a, b)                                pehle jod diya to har sadak faltu dikhegi
+```
+
+[CODE](../13_GRAPHS/18_redundant_connection.cpp)
