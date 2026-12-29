@@ -24,8 +24,23 @@ using namespace std;
 
 int twoCitySchedCost(vector<vector<int>> &costs)
 {
+    int n = costs.size();
 
-    return -1;
+    // IMP
+    sort(begin(costs), end(costs), [](vector<int> &a, vector<int> &b)
+         { return a[0] - a[1] < b[0] - b[1]; });
+
+    int sum = 0;
+
+    // A
+    for (int i = 0; i < n / 2; i++)
+        sum += costs[i][0];
+
+    // B
+    for (int i = n / 2; i < n; i++)
+        sum += costs[i][1];
+
+    return sum;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────

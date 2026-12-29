@@ -8,9 +8,9 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 # 1. [DSA](08_DSA) — sorting + 18 pattern
 **Kya:** pattern-wise solved problems (C++), unke REDO, aur pattern sheet. &nbsp; **Kyu:** interview ka **gate**. Pehle copy, phir code.
 
-**Ginti (29-Dec-2026):** 230 sawaal + 239 REDO = **469 baar code likha**. Agla padaav 500.
+**Ginti (29-Dec-2026):** 232 sawaal + 239 REDO = **471 baar code likha**. Agla padaav 500.
 
-- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — har pattern ki ek file, 225 sawaal, neeche table me naam pe click. Har sawaal me:
+- ★ **[PATTERN_SHEET](08_DSA/00_PATTERN_SHEET)** — har pattern ki ek file, 227 sawaal, neeche table me naam pe click. Har sawaal me:
   - **LeetCode / GFG link** — naam ke bagal ka number click karo, poora sawaal + constraint wahin (LeetCode Premium ho to GFG)
   - **SAWAAL** + ek example, aur **Pehchaan** (kya dekh ke ye pattern)
   - **TEMPLATE** — left me code, right me us line ki wajah

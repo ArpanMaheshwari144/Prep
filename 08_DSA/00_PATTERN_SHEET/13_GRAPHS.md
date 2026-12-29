@@ -38,6 +38,7 @@ Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti 
 | pehle ye, phir wo / teer wala chakkar | indegree | Course Schedule, Build Order |
 | deep copy, node me `neighbors` | BFS + map (purana -> naya) | Clone Graph |
 | sabse sasta, edge pe weight | min-heap | Dijkstra |
+| raaste ka SABSE BADA kadam sabse kam ho | Dijkstra, `+` ki jagah `max` | Minimum Effort |
 | sabse sasta + zyada se zyada k stop | Dijkstra, heap ki jagah queue | Cheapest Flights |
 | sabko jodo, kul kharcha minimum | Dijkstra, dist ki jagah vis + sum | Prim |
 | sirf 1 se bhara RECTANGLE | graph nahi, stack | Maximal Rectangle (06 STACK) |
@@ -836,3 +837,36 @@ return -1                                      faltu taar kam pad gaye
 ```
 
 [CODE](../13_GRAPHS/19_make_network_connected.cpp)
+
+---
+
+## 20. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
+
+Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kadam ki mehnat = dono oonchai ka farak. Raaste ki mehnat = uska SABSE BADA ek kadam. Sabse kam mehnat wala raasta, uski mehnat lautao.
+
+```
+1 2 2
+3 8 2
+5 3 5          Output: 2
+
+1, 3, 5, 3, 5      kadam 2 2 2 2      sabse bada 2     <- ye
+1, 2, 2, 2, 5      kadam 1 0 0 3      sabse bada 3
+```
+
+Upar DIJKSTRA (13) copy kar, bas:
+
+```
+adj nahi, grid hai:    parcha {diff, {row, col}},  dist[n][m] sab 1e9,  dist[0][0] = 0,  padosi = 4 dirs
+
+nikaalte hi:           if (row == n - 1 && col == m - 1)  return diff       heap se sabse kam pehle nikla, yahi jawab
+
+har padosi pe:
+    newEffort = max( abs(heights[newRow][newCol] - heights[row][col]),  diff )       diff = yahan tak ka sabse bada kadam
+    if (newEffort < dist[newRow][newCol])
+        dist[newRow][newCol] = newEffort
+        pq.push({newEffort, {newRow, newCol}})
+```
+
+**Badli line, `+` ki jagah `max`:** Dijkstra me raasta JUDTA hai (wt + edge). Yahan sabse bada kadam yaad rakhna hai. `+` likha to 1, 2, 2, 2, 5 ka jod 4 sabse kam nikalta, jawab 4 aata, sahi 2.
+
+[CODE](../13_GRAPHS/20_path_with_minimum_effort.cpp)

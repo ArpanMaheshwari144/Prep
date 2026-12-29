@@ -27,8 +27,42 @@ using namespace std;
 
 int minimumEffortPath(vector<vector<int>> &heights)
 {
+    int n = heights.size();
+    int m = heights[0].size();
 
-    return -1;
+    // {diff, row, col}
+    priority_queue<pair<int, pair<int, int>>, vector<pair<int, pair<int, int>>>, greater<pair<int, pair<int, int>>>> pq;
+    vector<vector<int>> dist(n, vector<int>(m, 1e9));
+    dist[0][0] = 0;
+    pq.push({0, {0, 0}}); // {distance, row, col}
+
+    vector<vector<int>> dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}};
+    while (!pq.empty())
+    {
+        int diff = pq.top().first;
+        int row = pq.top().second.first;
+        int col = pq.top().second.second;
+        pq.pop();
+
+        if (row == n - 1 && col == m - 1)
+            return diff;
+
+        for (auto &it : dirs)
+        {
+            int newRow = row + it[0];
+            int newCol = col + it[1];
+            if (newRow >= 0 && newRow < n && newCol >= 0 && newCol < m)
+            {
+                int newEffort = max(abs(heights[newRow][newCol] - heights[row][col]), diff); // new
+                if (newEffort < dist[newRow][newCol])
+                {
+                    dist[newRow][newCol] = newEffort;
+                    pq.push({newEffort, {newRow, newCol}});
+                }
+            }
+        }
+    }
+    return 0;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────

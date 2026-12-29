@@ -16,6 +16,7 @@ Greedy = har kadam pe abhi ka best chuno aur peeche mud ke mat dekho. Koi ek dha
 | patton ke lagaatar group | `map` (apne aap sorted), har group sabse chhote patte se | Hand of Straights |
 | cost + budget + MAX fayda, aur fayda `2^i` | sort nahi. Peeche se loop, budget me aaye to lo | Upgrades |
 | n akshar, daam ka jod theek k, dictionary me sabse pehle | peeche se, har jagah sabse mehenga jo baaki ke liye bacha de | Smallest String |
+| har aadmi ke do daam, aadhe idhar aadhe udhar | FARAK (A - B) pe sort, pehle aadhe A | Two City |
 
 Kab greedy NAHI: jab abhi ka best aage ja ke galat nikal sakta ho (Coin Change me bada sikka pehle). Tab DP (17).
 
@@ -457,3 +458,42 @@ i    k     aage khaali    sabse mehenga jo chale      bacha
 ```
 
 [CODE](../18_GREEDY/10_smallest_string_numeric_value.cpp)
+
+---
+
+## 11. TWO CITY SCHEDULING ([LC-1029](https://leetcode.com/problems/two-city-scheduling/))
+
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** `costs[i] = [aCost, bCost]`, i-th aadmi ka sheher A aur B ka kiraya · **SHART:** theek aadhe A, theek aadhe B · **LAUTANA:** kul kiraya kam se kam
+
+```
+Input:  [10,20] [30,200] [400,50] [30,20]
+Output: 110
+```
+
+**Pehchaan:** har aadmi ke do daam, aur dono taraf barabar log bhejne hain. Akela daam mat dekho, **dono ka FARAK dekho**.
+
+```
+aadmi         A - B
+[30,200]      -170        A bheja to 170 bachte, ise A zaroor
+[10,20]        -10        A
+[30,20]         10        B
+[400,50]       350        B bheja to 350 bachte, ise B zaroor
+
+A:  30 + 10 = 40        B:  20 + 50 = 70        110
+```
+
+**TEMPLATE**
+
+```
+sort(begin(costs), end(costs), [](vector<int> &a, vector<int> &b)
+     { return a[0] - a[1] < b[0] - b[1]; });         farak pe sort: jise A me sabse zyada fayda, wo pehle
+
+int sum = 0;
+i = 0 se n / 2 - 1       sum += costs[i][0];          pehle aadhe A
+i = n / 2 se n - 1       sum += costs[i][1];          baaki aadhe B
+return sum;
+```
+
+**Sirf A ke daam pe sort kyun nahi:** `[10,20] [10,100]`, dono ka A 10 hai. Pehla A gaya, doosra B: 10 + 100 = 110. Farak dekha to doosra A, pehla B: 10 + 20 = 30.
+
+[CODE](../18_GREEDY/11_two_city_scheduling.cpp)
