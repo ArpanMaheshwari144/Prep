@@ -31,8 +31,14 @@ using namespace std;
 
 vector<int> successfulPairs(vector<int> &spells, vector<int> &potions, long long success)
 {
-
-    return {};
+    sort(potions.begin(), potions.end());
+    vector<int> ans(spells.size());
+    for (int i = 0; i < spells.size(); i++)
+    {
+        long long minPotion = (success + spells[i] - 1) / spells[i];
+        ans[i] = potions.size() - (lower_bound(begin(potions), end(potions), minPotion) - begin(potions));
+    }
+    return ans;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
