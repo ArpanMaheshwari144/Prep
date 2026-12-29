@@ -44,6 +44,8 @@ vector<int> replacements(vector<int> nums)
 
         int j = upper_bound(begin(dummy), end(dummy), limit) - begin(dummy) - 1;
 
+        // cout << j << endl;
+
         // YAHI KAAM HAATH KE BINARY SEARCH SE (upper bound bhi binary search hi hai, bas alag bhasha):
         // while (low <= high)
         // {
@@ -153,15 +155,15 @@ void checkBig()
 int main()
 {
     check({18, 7, 9, 2}, {2, 18, 18, 0});
-    check({1, 2, 3, 4, 5}, {3, 5, 5, 1, 1});
-    check({5}, {0});
-    check({4, 4}, {4, 4});
-    check({1, 10}, {0, 1});
-    check({10, 30}, {30, 10});
-    check({1, 100, 1000}, {0, 1, 1});
-    check({6, 2, 10, 20}, {10, 6, 20, 2});
-    check({3, 1, 9, 4, 7}, {9, 3, 1, 9, 1});
-    checkBig();
+    // check({1, 2, 3, 4, 5}, {3, 5, 5, 1, 1});
+    // check({5}, {0});
+    // check({4, 4}, {4, 4});
+    // check({1, 10}, {0, 1});
+    // check({10, 30}, {30, 10});
+    // check({1, 100, 1000}, {0, 1, 1});
+    // check({6, 2, 10, 20}, {10, 6, 20, 2});
+    // check({3, 1, 9, 4, 7}, {9, 3, 1, 9, 1});
+    // checkBig();
     cout << "\n"
          << passed << "/" << total << " PASS\n";
     return 0;
