@@ -1,6 +1,6 @@
 # PATTERN 07: BINARY SEARCH
 
-mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index ki ho sakti hai (1 se 13, aur 19), ya JAWAB ki: speed, capacity, din (14 se 18).
+mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index ki ho sakti hai (1 se 14), ya JAWAB ki: speed, capacity, din (15 se 19).
 
 ## Sawaal dekh ke pehchaan
 
@@ -289,529 +289,22 @@ ub = upper_bound(v.begin(), v.end(), x) - v.begin()
 koi na mile (x = 50)  ->  n deta hai, yahan 5.  -1 nahi
 ```
 
-Code file nahi, ye STL hai. Chalta hua neeche MAX TEAM SIZE me.
+**NUMBER ARRAY ME HAI HI NAHI TO?**
+
+```
+index    0   1   2   3
+         2   7   9   18            n = 4
+
+x = 1      SABSE CHHOTE SE BHI CHHOTA    dono index 0         upper - 1 = -1    ANDAR KOI NAHI, YE DEKH LENA
+x = 8      BEECH ME                      dono index 2         upper - 1 =  1    7
+x = 54     SABSE BADE SE BHI BADA        dono index 4 (n)     upper - 1 =  3    18
+```
+
+Code file nahi, ye STL hai. Chalta hua neeche SOLDIERS aur MAX TEAM SIZE me.
 
 ---
 
-## 7. MAXIMUM TEAM SIZE (HackerRank)
-
-Har bande ka start aur end time diya hai. Team me kam se kam EK banda aisa ho jo baaki SAB se overlap kare. Sabse badi team kitni?
-
-```
-start = [1, 6, 4, 3, 1],  end = [2, 7, 5, 8, 2]   ->   3
-```
-
-```
-time          1   2   3   4   5   6   7   8
-[1,2]         |===|                                       3 se pehle khatam, hatao
-[1,2]         |===|                                       3 se pehle khatam, hatao
-[3,8]                 |===================|               IS PE KHADE HAIN
-[4,5]                     |===|                           saath
-[6,7]                             |===|                   saath
-
-kul 5  -  2 hataye  =  3
-```
-
-<ins>**TRICK: ek bande pe khade ho. Jo mere aane se PEHLE khatam, aur jo mere jaane ke BAAD shuru, unhe hatao.**</ins>
-
-**[3, 8] pe khade ho. Dono array sort kar lo, phir:**
-
-```
-3 ko END me dekho     mere aane se pehle kaun khatam?
-                      end sorted :    2  2 | 5  7  8          3 se chhote   =  lower_bound(3)        =  2
-
-8 ko START me dekho   mere jaane ke baad kaun shuru?
-                      start sorted :  1  1  3  4  6 |         8 se bade     =  5 - upper_bound(8)    =  0
-
-5 - 2 - 0 = 3
-```
-
-Jiska end mere start ke BARABAR hai wo us pal mujhse mil leta hai, use nahi hatana. Isliye sirf 3 se CHHOTE.
-
-**TEMPLATE**
-
-```
-s = startTime ki copy, sort                      copy kyun: asli array se banda i ka start aur end uthana hai
-e = endTime ki copy, sort
-
-for har banda i
-    lb = lower_bound(e, startTime[i])            start ko END me
-    up = n - upper_bound(s, endTime[i])          end ko START me
-    ans = max(ans, n - up - lb)
-
-return ans
-```
-
-**Dhyan:** "ek WAQT pe sabse zyada kitne" maange to Line Sweep (15). Yahan "ek BANDE se kitne mile" hai.
-
-[CODE](../07_BINARY_SEARCH/18_maximum_team_size.cpp)
-
----
-
-## 8. SEARCH IN ROTATED SORTED ARRAY ([LC-33](https://leetcode.com/problems/search-in-rotated-sorted-array/))
-
-Sorted array kisi jagah se ghuma hua hai. Target ka index do, na mile to -1.
-
-```
-[4, 5, 6, 7, 0, 1, 2], target 0   ->   4
-```
-
-```
-BINARY SEARCH
-    if (nums[mid] == target)   return mid
-
-    if (nums[low] <= nums[mid])                              left sorted hai
-                                                             <= kyun : [7] me low aur mid EK HI khaane pe, 7 <= 7
-                                                             sirf < likha to andar aata hi nahi
-        if (target >= nums[low] && target <= nums[mid])      >= kyun : [3, 4, 5] me 3 dhoondho, wo low pe HI baitha hai
-            high = mid - 1                                   sirf > likha to right chale jaate, 3 kabhi nahi milta
-        else
-            low = mid + 1
-
-    else                                                     right sorted hai
-        if (target >= nums[mid] && target <= nums[high])
-            low = mid + 1                                    isi me hai
-        else
-            high = mid - 1
-
-return -1
-```
-
-[CODE](../07_BINARY_SEARCH/04_search_rotated.cpp)
-
----
-
-## 9. FIND MINIMUM IN ROTATED SORTED ARRAY ([LC-153](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/))
-
-Sorted array kisi jagah se ghuma hua hai. Sabse chhota NUMBER do.
-
-```
-[3, 4, 5, 1, 2]   ->   1
-```
-
-<ins>**TRICK: mid ko HIGH se compare karo, low se kabhi nahi.**</ins>
-
-```
-                    HIGH se                          LOW se
-3 4 5 1 2           5 > 2   to right jao             5 > 3
-1 2 3 4 5           3 < 5   to left jao              3 > 1
-
-                    dono me alag jawab, sahi         dono me "mid bada", pata hi nahi kidhar jaayein
-```
-
-**TEMPLATE**
-
-```
-while (low < high)
-    if (nums[mid] > nums[high])
-        low = mid + 1                 chhota number right me hai
-    else
-        high = mid                    mid khud sabse chhota ho sakta hai
-
-return nums[low]
-```
-
-[CODE](../07_BINARY_SEARCH/05_find_min_rotated.cpp)
-
----
-
-## 10. FIND MINIMUM IN ROTATED SORTED ARRAY II ([LC-154](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/))
-
-Wahi sawaal, bas ab number DOHRAYE bhi ho sakte hain.
-
-```
-[3, 1, 3, 3, 3]   ->   1
-```
-
-**Upar FIND MIN copy kar, bas ek case aur:**
-
-```
-if (nums[mid] > nums[high])        low = mid + 1
-else if (nums[mid] < nums[high])   high = mid
-else                               high--               mid aur high BARABAR
-```
-
-<ins>**TRICK: mid aur high barabar aa jaayein to aadha mat phenko, sirf `high--`.**</ins>
-
-```
-3 1 3 3 3       mid = 3, high = 3       chhota LEFT me hai
-2 2 2 0 2       mid = 2, high = 2       chhota RIGHT me hai
-
-barabar pe pata hi nahi kidhar jaayein.  Par high ko hatane me nuksaan nahi: wahi number mid pe bhi rakha hai
-```
-
-**`low++` kyun nahi?** Compare mid aur high ko kiya hai, low ko dekha hi nahi. Wo khud sabse chhota ho sakta hai.
-
-```
-[1, 3, 3]       mid 3, high 3 barabar.  low++ kiya to 1 hi nikal gaya, jawab 3.   Sahi 1
-```
-
-[CODE](../07_BINARY_SEARCH/19_find_min_rotated_II.cpp)
-
----
-
-## 11. FIND PEAK ELEMENT ([LC-162](https://leetcode.com/problems/find-peak-element/))
-
-Peak = jo apne dono padosi se bada ho. Kisi bhi EK peak ka INDEX do. Do padosi kabhi barabar nahi, aur array ke bahar dono taraf minus infinity maano.
-
-```
-index :   0  1  2  3
-nums  :   1  2  3  1          ->   2          3 apne dono padosi (2 aur 1) se bada
-```
-
-**Dikkat:** array sorted nahi hai, phir bhi O(log n) maanga hai. To mid ko kisse compare karein?
-
-<ins>**TRICK: mid ko apne RIGHT padosi `nums[mid + 1]` se compare karo. Right wala bada hai to peak RIGHT me hi hoga.**</ins>
-
-```
-mid 1 :  2 < 3      right wala bada, chadhaai hai        RIGHT jao,  low = 2
-mid 2 :  3 > 1      right wala chhota, dhalaan hai       mid khud peak ho sakta,  high = 2
-
-low == high         jawab 2
-```
-
-**Right wala bada, to peak right me PAKKA kyun?**
-
-```
-2  3  ...      chadhte jao. Kahin gira to girne se pehle wala peak.
-               Kahin nahi gira to aakhri number hi peak, uske baad minus infinity hai
-```
-
-**TEMPLATE**
-
-```
-while (low < high)
-    if (nums[mid] < nums[mid + 1])
-        low = mid + 1
-    else
-        high = mid                    mid khud peak ho sakta hai, isliye mid - 1 nahi
-
-return low                            loop rukta hi tab hai jab low == high, to low ya high ek hi baat
-```
-
-[CODE](../07_BINARY_SEARCH/09_find_peak_element.cpp)
-
----
-
-## 12. FIND K CLOSEST ELEMENTS ([LC-658](https://leetcode.com/problems/find-k-closest-elements/))
-
-Sorted array, k aur x diya hai. x ke sabse paas wale k number do. Distance barabar ho to CHHOTA number jeetega.
-
-```
-[1, 2, 3, 4, 5],  k = 4,  x = 3   ->   [1, 2, 3, 4]          1 aur 5 dono 2 door, chhota jeeta
-```
-
-Array sorted hai, isliye jawab hamesha **saath-saath baithe k number** hain, yaani k size ki ek window. Bas ye pata karna hai ki window kahan se SHURU ho:
-
-```
-start 0 :   [1  2  3  4]  5
-start 1 :    1 [2  3  4  5]            start 0 se n - k = 5 - 4 = 1 tak hi ho sakta
-```
-
-<ins>**TRICK: BS window ke START pe. Takkar sirf do ki: window ka PEHLA `arr[mid]`, aur window ke theek BAHAR wala `arr[mid + k]`.**</ins>
-
-Yahi do kyun? Window ek kadam right khisko to pehla nikalta hai aur bahar wala andar aata hai. Beech wale wahi rehte hain.
-
-```
-mid = 0 :    [1  2  3  4]  5
-              ^            ^
-           arr[mid]     arr[mid + k]
-
-x = 3 :   1 kitna door  3 - 1 = 2        5 kitna door  5 - 3 = 2      barabar, chhota jeeta, wahin raho     1 2 3 4
-x = 5 :   1 kitna door  5 - 1 = 4        5 kitna door  5 - 5 = 0      1 zyada door, RIGHT khisko             2 3 4 5
-```
-
-Pehla zyada door hai to uske left wale aur bhi door honge, isliye poora left chhodo.
-
-**TEMPLATE**
-
-```
-low = 0,  high = n - k
-
-while (low < high)
-    if (x - arr[mid] > arr[mid + k] - x)
-        low = mid + 1                         pehla zyada door, use chhodo
-    else
-        high = mid                            mid khud start ho sakta hai
-
-low se k number uthao                         arr[low] se arr[low + k - 1]
-```
-
-[CODE](../07_BINARY_SEARCH/16_find_k_closest_elements.cpp)
-
----
-
-## 13. SINGLE ELEMENT IN A SORTED ARRAY ([LC-540](https://leetcode.com/problems/single-element-in-a-sorted-array/))
-
-Sorted array hai, har number theek DO baar, sirf ek AKELA. Wo akela number do.
-
-```
-[1, 1, 2, 3, 3, 4, 4, 8, 8]   ->   2
-```
-
-XOR se nikal jaata hai, par wo O(n) hai. O(log n) chahiye to BS, aur mid pe index ka even / odd dekho:
-
-```
-index :   0  1    2    3  4    5  6    7  8
-nums  :   1  1    2    3  3    4  4    8  8
-          E  O         O  E    O  E    O  E            E = even, O = odd
-
-akele se PEHLE :  jodi (even, odd) pe
-akele ke BAAD  :  jodi (odd, even) pe, akele ne sabko ek khiska diya
-```
-
-```
-mid 4 (even) :  3, peeche bhi 3.    jodi (odd, even), khisak gayi                akela PEECHE,  high = 3
-mid 1 (odd)  :  1, peeche bhi 1.    jodi (even, odd), theek hai                  akela AAGE,    low = 2
-mid 2 (even) :  2, peeche 1 alag.   khisakne ka saboot nahi                      AAGE,          low = 3
-mid 3 (odd)  :  3, peeche 2 alag.   odd ka jodidaar peeche hona tha, nahi hai    akela PEECHE,  high = 2
-
-low 3, high 2, khatam.   nums[high] = 2
-```
-
-**TEMPLATE**
-
-```
-if (ek hi number)   return nums[0]
-
-BINARY SEARCH
-    if (mid == 0)   return nums[mid]                 [1, 2, 2] : mid 0 pe aa gaya, peeche dekhne ko kuch nahi
-
-    if (mid even)
-        nums[mid] == nums[mid - 1]   ?   high = mid - 1   :   low = mid + 1
-    else
-        nums[mid] != nums[mid - 1]   ?   high = mid - 1   :   low = mid + 1
-
-return nums[high]
-```
-
-[CODE](../07_BINARY_SEARCH/10_single_element.cpp)
-
----
-
-## JAWAB PE BINARY SEARCH: high hilaun ya low?
-
-Agle 5 sawaal me dhoondhna array me nahi, JAWAB me hai. Rattna kuch nahi, sawaal khud bolta hai:
-
-```
-sabse KAM maanga        ek mil gaya, to aur KAM dhoondho          high = mid - 1
-sabse ZYADA maanga      ek mil gaya, to aur ZYADA dhoondho        low = mid + 1
-```
-
-`if` wala pata lag gaya to `else` apne aap uska ulta. Alag se sochna nahi.
-
-```
-Koko        sabse KAM speed                               high = mid - 1
-Ship        sabse KAM capacity                            high = mid - 1
-Split       sabse bade hisse ko KAM karo                  high = mid - 1
-Bouquets    sabse KAM din                                 high = mid - 1
-Cows        sabse kam distance ko ZYADA karo              low = mid + 1
-```
-
----
-
-## 14. KOKO EATING BANANAS ([LC-875](https://leetcode.com/problems/koko-eating-bananas/))
-
-Kelon ke dher hain aur `h` ghante. Ek ghante me EK hi dher se `k` kele khaati hai, kam bache to bas wahi, doosre dher pe nahi jaati. Sab h ghante me khatam ho jaaye, aisi sabse KAM speed kitni?
-
-```
-piles = [3, 6, 7, 11],  h = 8   ->   4
-```
-
-```
-speed 6 :   1 + 1 + 2 + 2 =  6 ghante      ho gaya        ans = 6,  aur kam try karo
-speed 3 :   1 + 2 + 3 + 4 = 10 ghante      nahi hua       speed badhao
-speed 4 :   1 + 2 + 2 + 3 =  8 ghante      ho gaya        ans = 4,  aur kam: kuch bacha nahi
-```
-
-**TEMPLATE**
-
-```
-low = 1,  high = sabse bada dher
-
-BINARY SEARCH
-    if (solve(piles, h, mid))
-        ans = mid
-        high = mid - 1
-    else
-        low = mid + 1
-return ans
-
-solve
-    long hours = 0                                   long: bade dher + speed 1 pe int se bahar chala jaata
-    for har dher
-        hours += ceil((double)piles[i] / mid)        7 kele, speed 3 = 2.33, yaani 3 ghante
-    return hours <= h                                (double) na lagaya to 7 / 3 pehle hi 2 ban jaata
-```
-
-**Saare bhai ek nazar me** (shell wahi, sirf ye badalta hai)
-
-| | mid kya hai | low | high | check (HAAN kab) | HAAN pe |
-|---|---|---|---|---|---|
-| Koko | speed | 1 | sabse bada dher | ghante <= h | `high = mid - 1` |
-| Ship | capacity | sabse bhaari packet | saare packet ka jod | din <= D | `high = mid - 1` |
-| Split Array | ek hisse ki had | sabse bada number | saare number ka jod | hisse <= k | `high = mid - 1` |
-| Bouquets | din | sabse chhota din | sabse bada din | guldaste >= m | `high = mid - 1` |
-| Cows | do gaay ki distance | 1 | sabse badi jagah | k gaay baith gayi | `low = mid + 1` |
-| Soldiers | sorted copy ka index | 0 | n - 1 | `dummy[mid] <= limit` | `low = mid + 1` |
-
-[CODE](../07_BINARY_SEARCH/06_koko_bananas.cpp)
-
----
-
-## 15. CAPACITY TO SHIP PACKAGES WITHIN D DAYS ([LC-1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/))
-
-Packet isi ORDER me, sab D din me bhejne hain. Ship ki sabse KAM capacity?
-
-```
-[3, 2, 2, 4, 1, 4],  D = 3   ->   6          [3, 2]  [2, 4]  [1, 4]
-```
-
-**Upar KOKO copy kar, bas:**
-
-```
-low  = sabse bhaari packet       kyun: capacity 3 pe 4 wala packet jaayega hi nahi
-high = sab packet ka jod         kyun: ek hi din me sab chale gaye
-
-solve
-    days = 1,  sum = 0           pehla din to chal hi raha hai
-    for har packet w
-        if (sum + w > mid)       chadhane se PEHLE dekho, jagah hai ya nahi
-            days++,  sum = 0
-        sum += w                 wahi packet naye din pe chadha
-    return days <= D
-```
-
-[CODE](../07_BINARY_SEARCH/08_ship_within_days.cpp)
-
----
-
-## 16. SPLIT ARRAY LARGEST SUM ([LC-410](https://leetcode.com/problems/split-array-largest-sum/))
-
-Array ko k tukdon me kaato, order wahi rahe. Har tarah ke cut me BADA tukda dekho. Un sab me sabse CHHOTA kaunsa?
-
-```
-[2, 3, 4],  k = 2   ->   5
-
-2 | 3 4        2 aur 7       bada 7
-2 3 | 4        5 aur 4       bada 5       <- sabse chhota yahi
-```
-
-Ship hi hai: packet = number, ship ki capacity = ek tukde ki HAD (koi tukda isse bhaari na ho).
-
-**low = sabse bada number kyun?**
-
-```
-had 1 :   2 kahan rakhoge?  3 kahan?  4 kahan?       namumkin
-had 2 :   3 kahan rakhoge?  4 kahan?                 namumkin
-had 3 :   4 kahan rakhoge?                           namumkin
-had 4 :   [2] [3] [4]  sab baith gaye                yahin se shuru
-```
-
-**high = sabka jod:** ek bhi cut na maaro to poora array ek hi tukda, 9.
-
-```
-had 6 :   [2 3] [4]         2 tukde      ho gaya        ans = 6,  aur kam try karo
-had 4 :   [2] [3] [4]       3 tukde      nahi hua       had badhao
-had 5 :   [2 3] [4]         2 tukde      ho gaya        ans = 5
-```
-
-**solve**
-
-```
-count = 1,  sum = 0
-for har number
-    sum += nums[i]
-    if (sum > mid)
-        count++                    had toot gayi, naya tukda
-        sum = nums[i]              ye number naye tukde ka PEHLA hai
-return count <= k
-```
-
-[CODE](../07_BINARY_SEARCH/11_split_array_largest_sum.cpp)
-
----
-
-## 17. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS ([LC-1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/))
-
-`bloomDay` = kaunsa phool kis din khilega. Ek guldaste me `k` phool, PAAS-PAAS wale. `m` guldaste banane hain. Kam se kam kitne din rukna padega?
-
-```
-bloomDay = [2, 5, 2],  m = 1,  k = 2   ->   5
-
-din 2 :   khila   band    khila       do khile, par beech wala band       nahi bana
-din 5 :   khila   khila   khila       pehle do paas-paas                  ban gaya
-```
-
-**Upar KOKO copy kar, bas:**
-
-```
-low  = sabse chhota din          isse pehle ek bhi phool nahi khila
-high = sabse bada din            is din tak har phool khil chuka
-guldaste >= m  ->  ans = mid,  high = mid - 1
-
-solve
-    bouquetsCount = 0,  consecutiveCount = 0
-    for har phool
-        if (bloomDay[i] <= mid)
-            consecutiveCount++           khil gaya
-        else
-            consecutiveCount = 0         beech me ek band, jod toot gaya
-
-        if (consecutiveCount == k)
-            bouquetsCount++
-            consecutiveCount = 0         ye phool lag chuke, agle guldaste me nahi aayenge
-    return bouquetsCount
-```
-
-Itne phool hi na hon to koi din kaam nahi karega, `ans = -1` hi lautega.
-
-[CODE](../07_BINARY_SEARCH/17_min_days_to_make_bouquets.cpp)
-
----
-
-## 18. AGGRESSIVE COWS ([GFG](https://www.geeksforgeeks.org/problems/aggressive-cows/1) / SPOJ AGGRCOW)
-
-Kuch jagah di hain, `k` gaay baandhni hain. Paas baithi to ladti hain. Aise baandho ki jo do gaay SABSE PAAS hain, unki distance jitni ho sake BADI ho.
-
-```
-jagah = [1, 2, 5, 9],  k = 3   ->   4
-
-1, 2, 9 pe :     distance 1 aur 7       1 aur 2 wali chipki hain, ladengi
-1, 5, 9 pe :     distance 4 aur 4       koi do gaay 4 se paas nahi
-```
-
-**Sort kyun:** jagah ulti-pulti di hoti hain. Gaay ek taraf se bithate jaana hai, to pehle line me lagao.
-
-```
-distance 5 :   1, 9            2 hi baithi        nahi hua       distance kam karo
-distance 2 :   1, 5, 9         teeno baith gayi   ans = 2,  aur BADI try karo
-distance 3 :   1, 5, 9         teeno baith gayi   ans = 3,  aur badi
-distance 4 :   1, 5, 9         teeno baith gayi   ans = 4,  aur badi: kuch bacha nahi
-```
-
-**Upar KOKO copy kar, bas:**
-
-```
-sort
-low = 1,  high = sabse bada number
-if (solve)  ->  ans = mid,  low = mid + 1        sabse ZYADA maanga hai
-
-solve
-    lastPos = nums[0],  count = 1                pehli gaay pehli jagah pe
-    for i = 1 se
-        if (nums[i] - lastPos >= mid)            pichhli gaay se itni door hai, bitha do
-            count++
-            if (count == k)  return true
-            lastPos = nums[i]                    ab agli gaay isse door honi chahiye
-    return false
-```
-
-[CODE](../07_BINARY_SEARCH/14_aggressive_cows.cpp)
-
----
-
-## 19. STRENGTH OF SOLDIERS (Telstra iMocha OA)
+## 7. STRENGTH OF SOLDIERS (Telstra iMocha OA)
 
 Har soldier ka ek badla dhoondho, baaki soldiers me se. Badla uske 3 GUNA tak hi taakatwar ho sakta hai, aur farak SABSE BADA ho. Barabar farak pe zyada taakat wala, koi na mile to 0.
 
@@ -880,6 +373,524 @@ j = upper_bound(dummy.begin(), dummy.end(), limit) - dummy.begin() - 1
 ```
 
 [CODE](../07_BINARY_SEARCH/15_strength_of_soldiers.cpp)
+
+---
+
+## 8. MAXIMUM TEAM SIZE (HackerRank)
+
+Har bande ka start aur end time diya hai. Team me kam se kam EK banda aisa ho jo baaki SAB se overlap kare. Sabse badi team kitni?
+
+```
+start = [1, 6, 4, 3, 1],  end = [2, 7, 5, 8, 2]   ->   3
+```
+
+```
+time          1   2   3   4   5   6   7   8
+[1,2]         |===|                                       3 se pehle khatam, hatao
+[1,2]         |===|                                       3 se pehle khatam, hatao
+[3,8]                 |===================|               IS PE KHADE HAIN
+[4,5]                     |===|                           saath
+[6,7]                             |===|                   saath
+
+kul 5  -  2 hataye  =  3
+```
+
+<ins>**TRICK: ek bande pe khade ho. Jo mere aane se PEHLE khatam, aur jo mere jaane ke BAAD shuru, unhe hatao.**</ins>
+
+**[3, 8] pe khade ho. Dono array sort kar lo, phir:**
+
+```
+3 ko END me dekho     mere aane se pehle kaun khatam?
+                      end sorted :    2  2 | 5  7  8          3 se chhote   =  lower_bound(3)        =  2
+
+8 ko START me dekho   mere jaane ke baad kaun shuru?
+                      start sorted :  1  1  3  4  6 |         8 se bade     =  5 - upper_bound(8)    =  0
+
+5 - 2 - 0 = 3
+```
+
+Jiska end mere start ke BARABAR hai wo us pal mujhse mil leta hai, use nahi hatana. Isliye sirf 3 se CHHOTE.
+
+**TEMPLATE**
+
+```
+s = startTime ki copy, sort                      copy kyun: asli array se banda i ka start aur end uthana hai
+e = endTime ki copy, sort
+
+for har banda i
+    lb = lower_bound(e, startTime[i])            start ko END me
+    up = n - upper_bound(s, endTime[i])          end ko START me
+    ans = max(ans, n - up - lb)
+
+return ans
+```
+
+**Dhyan:** "ek WAQT pe sabse zyada kitne" maange to Line Sweep (15). Yahan "ek BANDE se kitne mile" hai.
+
+[CODE](../07_BINARY_SEARCH/18_maximum_team_size.cpp)
+
+---
+
+## 9. SEARCH IN ROTATED SORTED ARRAY ([LC-33](https://leetcode.com/problems/search-in-rotated-sorted-array/))
+
+Sorted array kisi jagah se ghuma hua hai. Target ka index do, na mile to -1.
+
+```
+[4, 5, 6, 7, 0, 1, 2], target 0   ->   4
+```
+
+```
+BINARY SEARCH
+    if (nums[mid] == target)   return mid
+
+    if (nums[low] <= nums[mid])                              left sorted hai
+                                                             <= kyun : [7] me low aur mid EK HI khaane pe, 7 <= 7
+                                                             sirf < likha to andar aata hi nahi
+        if (target >= nums[low] && target <= nums[mid])      >= kyun : [3, 4, 5] me 3 dhoondho, wo low pe HI baitha hai
+            high = mid - 1                                   sirf > likha to right chale jaate, 3 kabhi nahi milta
+        else
+            low = mid + 1
+
+    else                                                     right sorted hai
+        if (target >= nums[mid] && target <= nums[high])
+            low = mid + 1                                    isi me hai
+        else
+            high = mid - 1
+
+return -1
+```
+
+[CODE](../07_BINARY_SEARCH/04_search_rotated.cpp)
+
+---
+
+## 10. FIND MINIMUM IN ROTATED SORTED ARRAY ([LC-153](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/))
+
+Sorted array kisi jagah se ghuma hua hai. Sabse chhota NUMBER do.
+
+```
+[3, 4, 5, 1, 2]   ->   1
+```
+
+<ins>**TRICK: mid ko HIGH se compare karo, low se kabhi nahi.**</ins>
+
+```
+                    HIGH se                          LOW se
+3 4 5 1 2           5 > 2   to right jao             5 > 3
+1 2 3 4 5           3 < 5   to left jao              3 > 1
+
+                    dono me alag jawab, sahi         dono me "mid bada", pata hi nahi kidhar jaayein
+```
+
+**TEMPLATE**
+
+```
+while (low < high)
+    if (nums[mid] > nums[high])
+        low = mid + 1                 chhota number right me hai
+    else
+        high = mid                    mid khud sabse chhota ho sakta hai
+
+return nums[low]
+```
+
+[CODE](../07_BINARY_SEARCH/05_find_min_rotated.cpp)
+
+---
+
+## 11. FIND MINIMUM IN ROTATED SORTED ARRAY II ([LC-154](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/))
+
+Wahi sawaal, bas ab number DOHRAYE bhi ho sakte hain.
+
+```
+[3, 1, 3, 3, 3]   ->   1
+```
+
+**Upar FIND MIN copy kar, bas ek case aur:**
+
+```
+if (nums[mid] > nums[high])        low = mid + 1
+else if (nums[mid] < nums[high])   high = mid
+else                               high--               mid aur high BARABAR
+```
+
+<ins>**TRICK: mid aur high barabar aa jaayein to aadha mat phenko, sirf `high--`.**</ins>
+
+```
+3 1 3 3 3       mid = 3, high = 3       chhota LEFT me hai
+2 2 2 0 2       mid = 2, high = 2       chhota RIGHT me hai
+
+barabar pe pata hi nahi kidhar jaayein.  Par high ko hatane me nuksaan nahi: wahi number mid pe bhi rakha hai
+```
+
+**`low++` kyun nahi?** Compare mid aur high ko kiya hai, low ko dekha hi nahi. Wo khud sabse chhota ho sakta hai.
+
+```
+[1, 3, 3]       mid 3, high 3 barabar.  low++ kiya to 1 hi nikal gaya, jawab 3.   Sahi 1
+```
+
+[CODE](../07_BINARY_SEARCH/19_find_min_rotated_II.cpp)
+
+---
+
+## 12. FIND PEAK ELEMENT ([LC-162](https://leetcode.com/problems/find-peak-element/))
+
+Peak = jo apne dono padosi se bada ho. Kisi bhi EK peak ka INDEX do. Do padosi kabhi barabar nahi, aur array ke bahar dono taraf minus infinity maano.
+
+```
+index :   0  1  2  3
+nums  :   1  2  3  1          ->   2          3 apne dono padosi (2 aur 1) se bada
+```
+
+**Dikkat:** array sorted nahi hai, phir bhi O(log n) maanga hai. To mid ko kisse compare karein?
+
+<ins>**TRICK: mid ko apne RIGHT padosi `nums[mid + 1]` se compare karo. Right wala bada hai to peak RIGHT me hi hoga.**</ins>
+
+```
+mid 1 :  2 < 3      right wala bada, chadhaai hai        RIGHT jao,  low = 2
+mid 2 :  3 > 1      right wala chhota, dhalaan hai       mid khud peak ho sakta,  high = 2
+
+low == high         jawab 2
+```
+
+**Right wala bada, to peak right me PAKKA kyun?**
+
+```
+2  3  ...      chadhte jao. Kahin gira to girne se pehle wala peak.
+               Kahin nahi gira to aakhri number hi peak, uske baad minus infinity hai
+```
+
+**TEMPLATE**
+
+```
+while (low < high)
+    if (nums[mid] < nums[mid + 1])
+        low = mid + 1
+    else
+        high = mid                    mid khud peak ho sakta hai, isliye mid - 1 nahi
+
+return low                            loop rukta hi tab hai jab low == high, to low ya high ek hi baat
+```
+
+[CODE](../07_BINARY_SEARCH/09_find_peak_element.cpp)
+
+---
+
+## 13. FIND K CLOSEST ELEMENTS ([LC-658](https://leetcode.com/problems/find-k-closest-elements/))
+
+Sorted array, k aur x diya hai. x ke sabse paas wale k number do. Distance barabar ho to CHHOTA number jeetega.
+
+```
+[1, 2, 3, 4, 5],  k = 4,  x = 3   ->   [1, 2, 3, 4]          1 aur 5 dono 2 door, chhota jeeta
+```
+
+Array sorted hai, isliye jawab hamesha **saath-saath baithe k number** hain, yaani k size ki ek window. Bas ye pata karna hai ki window kahan se SHURU ho:
+
+```
+start 0 :   [1  2  3  4]  5
+start 1 :    1 [2  3  4  5]            start 0 se n - k = 5 - 4 = 1 tak hi ho sakta
+```
+
+<ins>**TRICK: BS window ke START pe. Takkar sirf do ki: window ka PEHLA `arr[mid]`, aur window ke theek BAHAR wala `arr[mid + k]`.**</ins>
+
+Yahi do kyun? Window ek kadam right khisko to pehla nikalta hai aur bahar wala andar aata hai. Beech wale wahi rehte hain.
+
+```
+mid = 0 :    [1  2  3  4]  5
+              ^            ^
+           arr[mid]     arr[mid + k]
+
+x = 3 :   1 kitna door  3 - 1 = 2        5 kitna door  5 - 3 = 2      barabar, chhota jeeta, wahin raho     1 2 3 4
+x = 5 :   1 kitna door  5 - 1 = 4        5 kitna door  5 - 5 = 0      1 zyada door, RIGHT khisko             2 3 4 5
+```
+
+Pehla zyada door hai to uske left wale aur bhi door honge, isliye poora left chhodo.
+
+**TEMPLATE**
+
+```
+low = 0,  high = n - k
+
+while (low < high)
+    if (x - arr[mid] > arr[mid + k] - x)
+        low = mid + 1                         pehla zyada door, use chhodo
+    else
+        high = mid                            mid khud start ho sakta hai
+
+low se k number uthao                         arr[low] se arr[low + k - 1]
+```
+
+[CODE](../07_BINARY_SEARCH/16_find_k_closest_elements.cpp)
+
+---
+
+## 14. SINGLE ELEMENT IN A SORTED ARRAY ([LC-540](https://leetcode.com/problems/single-element-in-a-sorted-array/))
+
+Sorted array hai, har number theek DO baar, sirf ek AKELA. Wo akela number do.
+
+```
+[1, 1, 2, 3, 3, 4, 4, 8, 8]   ->   2
+```
+
+XOR se nikal jaata hai, par wo O(n) hai. O(log n) chahiye to BS, aur mid pe index ka even / odd dekho:
+
+```
+index :   0  1    2    3  4    5  6    7  8
+nums  :   1  1    2    3  3    4  4    8  8
+          E  O         O  E    O  E    O  E            E = even, O = odd
+
+akele se PEHLE :  jodi (even, odd) pe
+akele ke BAAD  :  jodi (odd, even) pe, akele ne sabko ek khiska diya
+```
+
+```
+mid 4 (even) :  3, peeche bhi 3.    jodi (odd, even), khisak gayi                akela PEECHE,  high = 3
+mid 1 (odd)  :  1, peeche bhi 1.    jodi (even, odd), theek hai                  akela AAGE,    low = 2
+mid 2 (even) :  2, peeche 1 alag.   khisakne ka saboot nahi                      AAGE,          low = 3
+mid 3 (odd)  :  3, peeche 2 alag.   odd ka jodidaar peeche hona tha, nahi hai    akela PEECHE,  high = 2
+
+low 3, high 2, khatam.   nums[high] = 2
+```
+
+**TEMPLATE**
+
+```
+if (ek hi number)   return nums[0]
+
+BINARY SEARCH
+    if (mid == 0)   return nums[mid]                 [1, 2, 2] : mid 0 pe aa gaya, peeche dekhne ko kuch nahi
+
+    if (mid even)
+        nums[mid] == nums[mid - 1]   ?   high = mid - 1   :   low = mid + 1
+    else
+        nums[mid] != nums[mid - 1]   ?   high = mid - 1   :   low = mid + 1
+
+return nums[high]
+```
+
+[CODE](../07_BINARY_SEARCH/10_single_element.cpp)
+
+---
+
+## JAWAB PE BINARY SEARCH: high hilaun ya low?
+
+Agle 5 sawaal me dhoondhna array me nahi, JAWAB me hai. Rattna kuch nahi, sawaal khud bolta hai:
+
+```
+sabse KAM maanga        ek mil gaya, to aur KAM dhoondho          high = mid - 1
+sabse ZYADA maanga      ek mil gaya, to aur ZYADA dhoondho        low = mid + 1
+```
+
+`if` wala pata lag gaya to `else` apne aap uska ulta. Alag se sochna nahi.
+
+```
+Koko        sabse KAM speed                               high = mid - 1
+Ship        sabse KAM capacity                            high = mid - 1
+Split       sabse bade hisse ko KAM karo                  high = mid - 1
+Bouquets    sabse KAM din                                 high = mid - 1
+Cows        sabse kam distance ko ZYADA karo              low = mid + 1
+```
+
+---
+
+## 15. KOKO EATING BANANAS ([LC-875](https://leetcode.com/problems/koko-eating-bananas/))
+
+Kelon ke dher hain aur `h` ghante. Ek ghante me EK hi dher se `k` kele khaati hai, kam bache to bas wahi, doosre dher pe nahi jaati. Sab h ghante me khatam ho jaaye, aisi sabse KAM speed kitni?
+
+```
+piles = [3, 6, 7, 11],  h = 8   ->   4
+```
+
+```
+speed 6 :   1 + 1 + 2 + 2 =  6 ghante      ho gaya        ans = 6,  aur kam try karo
+speed 3 :   1 + 2 + 3 + 4 = 10 ghante      nahi hua       speed badhao
+speed 4 :   1 + 2 + 2 + 3 =  8 ghante      ho gaya        ans = 4,  aur kam: kuch bacha nahi
+```
+
+**TEMPLATE**
+
+```
+low = 1,  high = sabse bada dher
+
+BINARY SEARCH
+    if (solve(piles, h, mid))
+        ans = mid
+        high = mid - 1
+    else
+        low = mid + 1
+return ans
+
+solve
+    long hours = 0                                   long: bade dher + speed 1 pe int se bahar chala jaata
+    for har dher
+        hours += ceil((double)piles[i] / mid)        7 kele, speed 3 = 2.33, yaani 3 ghante
+    return hours <= h                                (double) na lagaya to 7 / 3 pehle hi 2 ban jaata
+```
+
+**Saare bhai ek nazar me** (shell wahi, sirf ye badalta hai)
+
+| | mid kya hai | low | high | check (HAAN kab) | HAAN pe |
+|---|---|---|---|---|---|
+| Koko | speed | 1 | sabse bada dher | ghante <= h | `high = mid - 1` |
+| Ship | capacity | sabse bhaari packet | saare packet ka jod | din <= D | `high = mid - 1` |
+| Split Array | ek hisse ki had | sabse bada number | saare number ka jod | hisse <= k | `high = mid - 1` |
+| Bouquets | din | sabse chhota din | sabse bada din | guldaste >= m | `high = mid - 1` |
+| Cows | do gaay ki distance | 1 | sabse badi jagah | k gaay baith gayi | `low = mid + 1` |
+| Soldiers | sorted copy ka index | 0 | n - 1 | `dummy[mid] <= limit` | `low = mid + 1` |
+
+[CODE](../07_BINARY_SEARCH/06_koko_bananas.cpp)
+
+---
+
+## 16. CAPACITY TO SHIP PACKAGES WITHIN D DAYS ([LC-1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/))
+
+Packet isi ORDER me, sab D din me bhejne hain. Ship ki sabse KAM capacity?
+
+```
+[3, 2, 2, 4, 1, 4],  D = 3   ->   6          [3, 2]  [2, 4]  [1, 4]
+```
+
+**Upar KOKO copy kar, bas:**
+
+```
+low  = sabse bhaari packet       kyun: capacity 3 pe 4 wala packet jaayega hi nahi
+high = sab packet ka jod         kyun: ek hi din me sab chale gaye
+
+solve
+    days = 1,  sum = 0           pehla din to chal hi raha hai
+    for har packet w
+        if (sum + w > mid)       chadhane se PEHLE dekho, jagah hai ya nahi
+            days++,  sum = 0
+        sum += w                 wahi packet naye din pe chadha
+    return days <= D
+```
+
+[CODE](../07_BINARY_SEARCH/08_ship_within_days.cpp)
+
+---
+
+## 17. SPLIT ARRAY LARGEST SUM ([LC-410](https://leetcode.com/problems/split-array-largest-sum/))
+
+Array ko k tukdon me kaato, order wahi rahe. Har tarah ke cut me BADA tukda dekho. Un sab me sabse CHHOTA kaunsa?
+
+```
+[2, 3, 4],  k = 2   ->   5
+
+2 | 3 4        2 aur 7       bada 7
+2 3 | 4        5 aur 4       bada 5       <- sabse chhota yahi
+```
+
+Ship hi hai: packet = number, ship ki capacity = ek tukde ki HAD (koi tukda isse bhaari na ho).
+
+**low = sabse bada number kyun?**
+
+```
+had 1 :   2 kahan rakhoge?  3 kahan?  4 kahan?       namumkin
+had 2 :   3 kahan rakhoge?  4 kahan?                 namumkin
+had 3 :   4 kahan rakhoge?                           namumkin
+had 4 :   [2] [3] [4]  sab baith gaye                yahin se shuru
+```
+
+**high = sabka jod:** ek bhi cut na maaro to poora array ek hi tukda, 9.
+
+```
+had 6 :   [2 3] [4]         2 tukde      ho gaya        ans = 6,  aur kam try karo
+had 4 :   [2] [3] [4]       3 tukde      nahi hua       had badhao
+had 5 :   [2 3] [4]         2 tukde      ho gaya        ans = 5
+```
+
+**solve**
+
+```
+count = 1,  sum = 0
+for har number
+    sum += nums[i]
+    if (sum > mid)
+        count++                    had toot gayi, naya tukda
+        sum = nums[i]              ye number naye tukde ka PEHLA hai
+return count <= k
+```
+
+[CODE](../07_BINARY_SEARCH/11_split_array_largest_sum.cpp)
+
+---
+
+## 18. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS ([LC-1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/))
+
+`bloomDay` = kaunsa phool kis din khilega. Ek guldaste me `k` phool, PAAS-PAAS wale. `m` guldaste banane hain. Kam se kam kitne din rukna padega?
+
+```
+bloomDay = [2, 5, 2],  m = 1,  k = 2   ->   5
+
+din 2 :   khila   band    khila       do khile, par beech wala band       nahi bana
+din 5 :   khila   khila   khila       pehle do paas-paas                  ban gaya
+```
+
+**Upar KOKO copy kar, bas:**
+
+```
+low  = sabse chhota din          isse pehle ek bhi phool nahi khila
+high = sabse bada din            is din tak har phool khil chuka
+guldaste >= m  ->  ans = mid,  high = mid - 1
+
+solve
+    bouquetsCount = 0,  consecutiveCount = 0
+    for har phool
+        if (bloomDay[i] <= mid)
+            consecutiveCount++           khil gaya
+        else
+            consecutiveCount = 0         beech me ek band, jod toot gaya
+
+        if (consecutiveCount == k)
+            bouquetsCount++
+            consecutiveCount = 0         ye phool lag chuke, agle guldaste me nahi aayenge
+    return bouquetsCount
+```
+
+Itne phool hi na hon to koi din kaam nahi karega, `ans = -1` hi lautega.
+
+[CODE](../07_BINARY_SEARCH/17_min_days_to_make_bouquets.cpp)
+
+---
+
+## 19. AGGRESSIVE COWS ([GFG](https://www.geeksforgeeks.org/problems/aggressive-cows/1) / SPOJ AGGRCOW)
+
+Kuch jagah di hain, `k` gaay baandhni hain. Paas baithi to ladti hain. Aise baandho ki jo do gaay SABSE PAAS hain, unki distance jitni ho sake BADI ho.
+
+```
+jagah = [1, 2, 5, 9],  k = 3   ->   4
+
+1, 2, 9 pe :     distance 1 aur 7       1 aur 2 wali chipki hain, ladengi
+1, 5, 9 pe :     distance 4 aur 4       koi do gaay 4 se paas nahi
+```
+
+**Sort kyun:** jagah ulti-pulti di hoti hain. Gaay ek taraf se bithate jaana hai, to pehle line me lagao.
+
+```
+distance 5 :   1, 9            2 hi baithi        nahi hua       distance kam karo
+distance 2 :   1, 5, 9         teeno baith gayi   ans = 2,  aur BADI try karo
+distance 3 :   1, 5, 9         teeno baith gayi   ans = 3,  aur badi
+distance 4 :   1, 5, 9         teeno baith gayi   ans = 4,  aur badi: kuch bacha nahi
+```
+
+**Upar KOKO copy kar, bas:**
+
+```
+sort
+low = 1,  high = sabse bada number
+if (solve)  ->  ans = mid,  low = mid + 1        sabse ZYADA maanga hai
+
+solve
+    lastPos = nums[0],  count = 1                pehli gaay pehli jagah pe
+    for i = 1 se
+        if (nums[i] - lastPos >= mid)            pichhli gaay se itni door hai, bitha do
+            count++
+            if (count == k)  return true
+            lastPos = nums[i]                    ab agli gaay isse door honi chahiye
+    return false
+```
+
+[CODE](../07_BINARY_SEARCH/14_aggressive_cows.cpp)
 
 ---
 
