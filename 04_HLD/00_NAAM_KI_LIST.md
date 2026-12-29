@@ -247,8 +247,46 @@
 - **Tera jawab:** chat jaisa hi. Bhaav RAM me rakho, server tak (DB tak) na jaaye. Bhaav badla to khud sabke phone me daal do, wo poochhenge nahi. Jaise WhatsApp pe Ravi ka message khud aa jaata, refresh nahi karte.
 - **Iska naam:** PUSH = khula taar (WEBSOCKET) + REDIS PUB/SUB (RAM wala Redis, ek bhaav badla to sab sunne waalon tak). Ulta = POLL (har second poochhna).
 - **Notes ki kahani:** "follow kiya to khud aata" (chat me kar chuke).
+- **Dono ka kaam alag:**
+
+```
+bhaav badla
+    |
+Redis PUB/SUB          server se SERVER tak       "Reliance" channel pe ek baar bola
+    |   |   |
+   S1  S2  S3          jo-jo server sun raha, sabko mila
+    |   |   |
+WEBSOCKET              server se PHONE tak        khula taar, sabke phone pe
+```
+
+- **Pub/sub ki kahani (chhota ladka, 30-Oct):** saamne 10 ladke khade hain. Maine ek chhote ladke ko kaha: "jo address tere paas hai, use le ke chala ja, wahan jo aadmi mile use ye pakda de." 10 ladke = 10 server, chhota ladka = Redis pub/sub.
+- **Sabko batana ho to (CarryMinati):** 100 log saamne khade, poochha "kise video chahiye?", 50 ne haath uthaya, bas unhi 50 ko do. Haath uthana = SUBSCRIBE.
+- **Pub/sub yaad nahi rakhta:** ladka building ke bahar khada hoke ek hi baar chillata hai. Us pal jo server band tha, usne suna hi nahi, ladka dobara nahi chillayega. Bhaav me chalta hai (agle second naya), chat me nahi, isliye message pehle DB me.
 - **Tere notes:**
+  - [Chat: "jo address tere paas hai, use le ke chala ja" = pub/sub](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/14_chat_messaging/CHAT_HAND_NOTES.md?plain=1#L188)
+  - [Docs: "ladka chillaya, server 7 ne suna hi nahi" = pub/sub ek hi baar bolta](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/11_google_docs_collab/DOCS_HAND_NOTES.md?plain=1#L374)
   - [Stock: "Chat me kar chuke" = khula taar (WebSocket) + Redis pub/sub; "follow kiya to khud aata" = push, poll nahi](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/05_stock_broker_trading/STOCK_HAND_NOTES.md?plain=1#L336)
+
+---
+
+### WEBSOCKET ya WEBHOOK (dono "W", isliye ulajhte hain)
+
+```
+WEBSOCKET      server  <->  PHONE        taar khula rehta, dono taraf, lagataar
+               WhatsApp message, stock ka bhaav
+
+WEBHOOK        server   ->  SERVER       taar nahi, ek HTTP POST: "kaam ho gaya, ye le"
+               Razorpay hamari payment service ko: "order 101 ka paisa aa gaya"
+```
+
+- **Socket** = plug laga hua hai, current lagataar chal raha.
+- **Hook** = kaanta daal ke chhod diya. Razorpay ko apna URL de diya, machhli phansi to wahi URL bajega.
+- **Kab kaunsa:** user ki screen pe live dikhana = WebSocket. Bahar ki company ko hamare server ko khabar deni = Webhook.
+- **Webhook ke do dhyaan:** wahi khabar do baar aa sakti hai (IDEMPOTENCY KEY), koi nakli POST bhej sakta hai (SIGNATURE check).
+- **Bolna ho to:** "A WebSocket is a persistent two-way connection between client and server. A webhook is a one-off HTTP callback from one server to another when an event happens."
+- **Tere notes (webhook):**
+  - [Payment: "PSP ka event" = webhook, pakka jawab ke teen raaste](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/06_payment_system/PAYMENT_HAND_NOTES.md?plain=1#L169)
+  - [Notification: "ek time ke baad company batayegi, sent ya fail" = webhook](https://github.com/ArpanMaheshwari144/Prep/blob/main/04_HLD/SYSTEM_DESIGNS/04_notification_system/NOTIFICATION_HAND_NOTES.md?plain=1#L300)
 
 ---
 
