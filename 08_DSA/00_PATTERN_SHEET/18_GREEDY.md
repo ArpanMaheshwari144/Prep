@@ -398,10 +398,12 @@ vector<long long> p(n, 1);                   2^i ki list, loop se PEHLE.  p[0] =
 for (int i = 1; i < n; i++)
     p[i] = p[i - 1] * 2 % MOD;               1, 2, 4, 8 ...   C++ me 2 ^ i power nahi, XOR hai:  2 ^ 4 = 6
 
+long long ans = 0;
 for (int i = n - 1; i >= 0; i--)             peeche se: sabse bada fayda wahin baitha hai
     if (upgradeCosts[i] <= budget)
         budget -= upgradeCosts[i];
         ans = (ans + p[i]) % MOD;
+return ans;
 ```
 
 **Peeche se kyun**
@@ -439,6 +441,7 @@ for (int i = n - 1; i >= 0; i--)                 peeche se: bada akshar sabse pe
             ans[i] = 'a' + daam - 1;             daam 1 = 'a', isliye - 1
             k -= daam;
             break;                               mil gaya, agli jagah pe jao
+return ans;
 ```
 
 **`i` hi kyun:** jagah `i` bhar rahe, to uske aage `0` se `i - 1` tak theek `i` jagah khaali hain. Sab `a` bhi hon to `i` rupaye lagenge.

@@ -510,7 +510,7 @@ To left ka paani sirf leftMax se tay hoga, isliye left ko nipta do. leftMax / ri
      0  1  2  3              jawab 3
 
 sahi  (deewar pe)  :  4 <= 1 nahi, right 3: rightMax = 1.   4 <= 4, left 0: leftMax = 4.
-                      4 <= 4, left 1:  4 > 1, ans += 3.                                    jawab 3
+                      1 <= 4, left 1:  4 > 1, ans += 3.                                    jawab 3
 galat (leftMax <= rightMax pe) :  left 0: leftMax = 4.   right 3: rightMax = 1.   right 2: rightMax = 4.
                       Index 1 tak koi pahuncha hi nahi.                                   jawab 0
 ```

@@ -1,6 +1,6 @@
 # PATTERN 07: BINARY SEARCH
 
-mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index ki ho sakti hai (1 se 13), ya JAWAB ki: speed, capacity, din (14 se 19).
+mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index ki ho sakti hai (1 se 13, aur 19), ya JAWAB ki: speed, capacity, din (14 se 18).
 
 ## Sawaal dekh ke pehchaan
 

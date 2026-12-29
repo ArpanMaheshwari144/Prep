@@ -493,7 +493,7 @@ queue [3]        sz = 1     3 nikla, 9 aur 20 daale        temp [3]
 queue [9, 20]    sz = 2     9, 20 nikle, 15 aur 7 daale    temp [9, 20]
 queue [15, 7]    sz = 2     15, 7 nikle                    temp [15, 7]
 
-"i < q.size()" likhte to pehle hi round me 9 aur 20 bhi nikal jaate, sab ek hi list me aata.
+"i < q.size()" likhte to size beech me badalta rehta, level mil jaate:  [3, 9] [20, 15] [7]
 ```
 
 [CODE](../12_TREES/09_level_order.cpp)
@@ -600,7 +600,7 @@ return -1;                                   return ans ki jagah. Yahan tak aate
    \
     4
 
-2 pe: left NULL = 0, right = 2.   1 + min(0, 2) = 1.   GALAT: 2 leaf nahi hai, khaali taraf koi raasta nahi
+2 pe: left NULL = 0, right = 1 (3 pe bhi yahi galti hui).   1 + min(0, 1) = 1.   GALAT: 2 leaf nahi hai, khaali taraf koi raasta nahi
 ```
 
 **Chaaron ek nazar me**

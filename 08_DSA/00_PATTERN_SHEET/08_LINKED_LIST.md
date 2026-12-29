@@ -98,7 +98,7 @@ Output: node 2
 ```
 
 **Pehchaan:** Cycle wala milan hi pehla hissa hai. Par milne ki jagah (-4) jawab nahi, darwaza (2) chahiye.
-Milne ki jagah se darwaza aur head se darwaza, dono ki doori barabar hoti hai.
+Milne ki jagah se darwaza aur head se darwaza, dono ki doori barabar hoti hai (ya farak poore chakkar ka: tab fast ghoom ke wahin aa milta hai).
 
 **Upar CYCLE copy kar, bas:**
 
