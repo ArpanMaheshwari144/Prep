@@ -35,6 +35,11 @@ vector<int> replacements(vector<int> nums)
     for (int i = 0; i < nums.size(); i++)
     {
         int limit = 3 * nums[i];
+
+        // is poore BS ki jagah ye ek line bhi chalegi (motu bhai, 29-Dec):
+        //     int j = upper_bound(begin(dummy), end(dummy), limit) - begin(dummy) - 1;
+        // upper = limit se bada PEHLA, yaani range ke bahar. Ek peeche = range ka aakhri = j
+        // dummy 2 3 6 6 8 20,  limit 6 : upper 4, j = 3.   limit 9 : upper 5, j = 4
         int low = 0, high = dummy.size() - 1, j = -1;
         while (low <= high)
         {

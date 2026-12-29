@@ -865,6 +865,20 @@ for har nums[i]
         else                push dummy[0]
 ```
 
+<ins>**POORE BINARY SEARCH KI JAGAH YE EK LINE BHI CHALEGI: `j = UPPER BOUND(limit) - 1`**</ins>
+
+```
+index    0   1   2   3   4   5
+dummy    2   3   6   6   8   20
+
+             lower    upper    upper - 1    chahiye
+limit 6        2        4          3           3
+limit 9        5        5          4           4
+
+upper = limit se bada PEHLA, yaani range ke bahar.   Ek peeche = range ka aakhri = j
+j = upper_bound(dummy.begin(), dummy.end(), limit) - dummy.begin() - 1
+```
+
 [CODE](../07_BINARY_SEARCH/15_strength_of_soldiers.cpp)
 
 ---
