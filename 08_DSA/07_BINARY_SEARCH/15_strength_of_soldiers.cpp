@@ -40,20 +40,25 @@ vector<int> replacements(vector<int> nums)
         //     int j = upper_bound(begin(dummy), end(dummy), limit) - begin(dummy) - 1;
         // upper = limit se bada PEHLA, yaani range ke bahar. Ek peeche = range ka aakhri = j
         // dummy 2 3 6 6 8 20,  limit 6 : upper 4, j = 3.   limit 9 : upper 5, j = 4
-        int low = 0, high = dummy.size() - 1, j = -1;
-        while (low <= high)
-        {
-            int mid = low + (high - low) / 2;
-            if (dummy[mid] <= limit)
-            {
-                j = mid;
-                low = mid + 1;
-            }
-            else
-            {
-                high = mid - 1;
-            }
-        }
+        int low = 0, high = dummy.size() - 1;
+
+        int j = upper_bound(begin(dummy), end(dummy), limit) - begin(dummy) - 1;
+
+        // YAHI KAAM HAATH KE BINARY SEARCH SE (upper bound bhi binary search hi hai, bas alag bhasha):
+        // while (low <= high)
+        // {
+        //     int mid = low + (high - low) / 2;
+        //     if (dummy[mid] <= limit)
+        //     {
+        //         j = mid;
+        //         low = mid + 1;
+        //     }
+        //     else
+        //     {
+        //         high = mid - 1;
+        //     }
+        // }
+
         if (j == 0)
         {
             ans.push_back(0);
