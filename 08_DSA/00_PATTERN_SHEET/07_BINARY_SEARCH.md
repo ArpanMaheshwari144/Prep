@@ -382,11 +382,20 @@ Har spell ke liye batao: kitne potions ke saath `spell * potion >= success` bant
 
 ```
 spells = 5 1 3,   potions = 1 2 3 4 5,   success = 7     ->   4 0 3
-
-spell 5 :   5  10  15  20  25        index 1 se sab chal gaye,  5 - 1 = 4
 ```
 
-**BINARY SEARCH KYUN:** potions sorted ho to ek jagah ke baad SAB chalte hain. Bas wo PEHLI jagah chahiye, yaani lower_bound.
+**DO ARRAY DIYE HAIN, BINARY SEARCH KAHAN SE AAYA?** Ek spell uthao, poori line likho:
+
+```
+index        0    1    2    3    4
+potions      1    2    3    4    5
+spell 5      5   10   15   20   25          success = 7
+             nahi | haan haan haan haan     index 1 ke baad SAB haan
+
+5 - 1 = 4                                   ek-ek ginna nahi pada, bas PEHLA haan chahiye
+```
+
+<ins>**NAHI NAHI | HAAN HAAN HAAN DIKHA = PEHLA HAAN DHOONDHO = BINARY SEARCH (lower_bound).**</ins> Ye line tabhi banti hai jab potions SORTED ho, isliye pehle sort.
 
 <ins>**TRICK: JISKO ARRAY ME DHOONDHNA HAI, USE SAWAAL KI SHART ME AKELA KAR DO. MULTIPLY HAI TO DIVIDE.**</ins>
 
