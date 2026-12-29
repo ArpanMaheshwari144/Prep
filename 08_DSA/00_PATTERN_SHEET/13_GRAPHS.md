@@ -22,6 +22,19 @@ pehle ye, phir wo                                            indegree (topo)
 
 Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti hai isliye `vis`.
 
+**PADOSI KAHAN SE AAYENGE? (motu bhai, 29-Dec)**
+
+```
+edges di hain  [u, v]          adj banao          for (it : adj[node])
+MATRIX pe chalna hai           adj NAHI, dirs     for (it : dirs)
+
+dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}}         upar, left, right, neeche
+newRow = row + it[0],  newCol = col + it[1]       pehle dekho "andar hai?", phir baaki
+```
+
+Jaal: Provinces me bhi matrix hai, par wahan `dirs` NAHI. Wo register hai: `[i][j] = 1` matlab i aur j jude.
+Apne se poocho: khaana khud ek jagah hai (zameen, O, santara)? to `dirs`.
+
 ## Sawaal dekh ke pehchaan
 
 | Sawaal me ye dikha | Ye lagao | Sawaal |
