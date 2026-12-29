@@ -69,8 +69,29 @@ public:
 
 int makeConnected(int n, vector<vector<int>> &connections)
 {
+    DSU dsu(n);
+    int countExtra = 0, count = 0;
+    for (auto &it : connections)
+    {
+        if (dsu.find(it[0]) == dsu.find(it[1]))
+        {
+            countExtra++;
+        }
+        dsu.unite(it[0], it[1]);
+    }
 
-    return 0;
+    for (int i = 0; i < n; i++)
+    {
+        if (dsu.find(i) == i)
+            count++;
+    }
+
+    int ans = count - 1; // leader-1
+    if (countExtra >= ans)
+    {
+        return ans;
+    }
+    return -1;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
