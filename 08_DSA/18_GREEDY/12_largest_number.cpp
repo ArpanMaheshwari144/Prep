@@ -19,9 +19,29 @@
 #include <bits/stdc++.h>
 using namespace std;
 
+static bool cmp(int a, int b)
+{
+    string s1 = to_string(a);
+    string s2 = to_string(b);
+
+    return (s1 + s2) > (s2 + s1); // badewala pehle
+}
+
 string largestNumber(vector<int> &nums)
 {
-    return "";
+    sort(begin(nums), end(nums), cmp);
+
+    if (nums[0] == 0)
+    {
+        return "0";
+    }
+
+    string ans = "";
+    for (auto &it : nums)
+    {
+        ans += to_string(it);
+    }
+    return ans;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
