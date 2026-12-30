@@ -329,6 +329,14 @@ Hum perfect system ke peeche nahi bhaag rahe. PSP hamare bas me nahi, wo dheema 
 
 *Technical me:* failover me double charge ka khatra -> FAILED + der se kata to refund.
 
+**▸ Arpan (30-Dec): Razorpay apna bhai nahi, bas onboarding partner hai**
+
+Razorpay ke andar kya chal raha, usse hamara lena-dena nahi. SUCCESS bola to hi seat book; sirf gola ghoom raha hai aur humne seat de di to nuksaan hum jhelenge. Uski books me 10 din tak chalta hoga, hamari seat to minute-second me bikti hai: hamare time ke andar aaya to theek, nahi to taala hatao, seat agle ko do. 1 minute 20 second pe paisa kata aur seat ja chuki, to seat doosre ki hi rahegi, iska paisa refund.
+
+Ye baat shuru me requirement me hi pooch lo: "sir, time ke baad paisa kata to kya karein?" Jawab lagbhag yahi aayega: refund kar do, seat jise mili usi ki.
+
+*Technical me:* "SUCCESS bola to hi" = PSP ke pakke jawab pe hi BOOKED, "taala hatao" = hold release (EXPIRED), "seat doosre ki, paisa refund" = late payment -> REFUND_PENDING, "shuru me pooch lo" = late payment policy ek functional requirement.
+
 
 ████████████████████████████████████████████████
 
