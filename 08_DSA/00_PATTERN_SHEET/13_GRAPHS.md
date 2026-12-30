@@ -26,7 +26,7 @@ Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti 
 
 ```
 edges di hain  [u, v]          adj banao          for (it : adj[node])
-graph di hai  [[1,2],[3],[]]   khud hi adj hai    for (it : graph[node])
+graph di hai  [[1,2],[3],[]]   adj banao          for (it : adj[node])
 MATRIX pe chalna hai           adj NAHI, dirs     for (it : dirs)
 
 dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}}         upar, left, right, neeche
