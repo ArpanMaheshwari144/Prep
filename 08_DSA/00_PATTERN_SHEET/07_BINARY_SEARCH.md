@@ -1,6 +1,6 @@
 # PATTERN 07: BINARY SEARCH
 
-mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index ki ho sakti hai (1 se 15), ya JAWAB ki: speed, capacity, din (16 se 20).
+mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index ki ho sakti hai (1 se 16), ya JAWAB ki: speed, capacity, din (17 se 21).
 
 ## Sawaal dekh ke pehchaan
 
@@ -10,6 +10,7 @@ mid nikaalo, EK tulna se tay karo kaunsa aadha phenkna hai. Range array ke index
 | sorted + na mile to kahan baithega | wahi, ant me `return low` | Search Insert |
 | sorted + number dohraye, pehla / aakhri | mila to ruko mat: ans me likho, aage dekho | First and Last |
 | sorted + "x se chhote / bade kitne" | lower_bound / upper_bound, bade = n - index | Bound, Spells and Potions, Max Team Size |
+| kitne number chun sakte ho ki JOD had me rahe | sort, chalta jod, phir bound | Limited Sum |
 | waqt <= t me sabse bada | AAKHRI wala loop, `==` ki jagah `<=` | Time Map |
 | matrix jo ek lambi sorted line hai | `mid / col`, `mid % col` | 2D Matrix |
 | ghuma hua sorted + target | mid ko `nums[low]` se: kaunsa aadha sorted | Search in Rotated |
@@ -224,7 +225,7 @@ get
 
 ---
 
-# PARIVAAR 2: BOUND (6 se 9)
+# PARIVAAR 2: BOUND (6 se 10)
 
 ## 6. LOWER / UPPER BOUND (C++ STL) ([GFG lower](https://www.geeksforgeeks.org/problems/implement-lower-bound/1), [GFG upper](https://www.geeksforgeeks.org/problems/implement-upper-bound/1))
 
@@ -432,7 +433,41 @@ for har spells[i]
 
 ---
 
-## 9. MAXIMUM TEAM SIZE (HackerRank)
+## 9. LONGEST SUBSEQUENCE WITH LIMITED SUM ([LC-2389](https://leetcode.com/problems/longest-subsequence-with-limited-sum/))
+
+Har query ke liye: zyada se zyada kitne number chun sakte ho, jinka jod query ya usse kam rahe?
+
+```
+nums = 4 5 2 1,   queries = 3 10 21     ->   2 3 4
+```
+
+<ins>**SAWAAL JOD KO TOL RAHA HAI? TO ARRAY KO JOD KA BANA DO.**</ins>
+
+```
+index      0  1  2  3
+sort       1  2  4  5        zyada number chahiye, to chhote pehle uthao
+jod        1  3  7  12       chalta jod: nums[i] += nums[i - 1]
+```
+
+**UPPER BOUND KYUN?** Sort kiya, jod lagaya, ab usme 3 dhoondhne chale:
+
+```
+haath se   1 + 2 = 3                          2 number chune, jawab 2 chahiye
+lower      3 khud index 1 pe baitha hai       1 aaya, ek kam
+upper      3 ke aage nikal ke index 2         2 aaya, haath se mil gaya, yahi lo
+```
+
+```
+sort(nums)
+for i = 1 se:     nums[i] += nums[i - 1]
+har query pe:     ans me daalo   upper_bound(nums, query) - begin
+```
+
+[CODE](../07_BINARY_SEARCH/21_longest_subsequence_limited_sum.cpp)
+
+---
+
+## 10. MAXIMUM TEAM SIZE (HackerRank)
 
 Har bande ka start aur end time diya hai. Team me kam se kam EK banda aisa ho jo baaki SAB se overlap kare. Sabse badi team kitni?
 
@@ -487,9 +522,9 @@ return ans
 
 ---
 
-# PARIVAAR 3: ROTATED (10 se 12)
+# PARIVAAR 3: ROTATED (11 se 13)
 
-## 10. SEARCH IN ROTATED SORTED ARRAY ([LC-33](https://leetcode.com/problems/search-in-rotated-sorted-array/))
+## 11. SEARCH IN ROTATED SORTED ARRAY ([LC-33](https://leetcode.com/problems/search-in-rotated-sorted-array/))
 
 Sorted array kisi jagah se ghuma hua hai. Target ka index do, na mile to -1.
 
@@ -522,7 +557,7 @@ return -1
 
 ---
 
-## 11. FIND MINIMUM IN ROTATED SORTED ARRAY ([LC-153](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/))
+## 12. FIND MINIMUM IN ROTATED SORTED ARRAY ([LC-153](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/))
 
 Sorted array kisi jagah se ghuma hua hai. Sabse chhota NUMBER do.
 
@@ -556,7 +591,7 @@ return nums[low]
 
 ---
 
-## 12. FIND MINIMUM IN ROTATED SORTED ARRAY II ([LC-154](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/))
+## 13. FIND MINIMUM IN ROTATED SORTED ARRAY II ([LC-154](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array-ii/))
 
 Wahi sawaal, bas ab number DOHRAYE bhi ho sakte hain.
 
@@ -591,9 +626,9 @@ barabar pe pata hi nahi kidhar jaayein.  Par high ko hatane me nuksaan nahi: wah
 
 ---
 
-# AKELE (13 se 15)
+# AKELE (14 se 16)
 
-## 13. FIND PEAK ELEMENT ([LC-162](https://leetcode.com/problems/find-peak-element/))
+## 14. FIND PEAK ELEMENT ([LC-162](https://leetcode.com/problems/find-peak-element/))
 
 Peak = jo apne dono padosi se bada ho. Kisi bhi EK peak ka INDEX do. Do padosi kabhi barabar nahi, aur array ke bahar dono taraf minus infinity maano.
 
@@ -636,7 +671,7 @@ return low                            loop rukta hi tab hai jab low == high, to 
 
 ---
 
-## 14. FIND K CLOSEST ELEMENTS ([LC-658](https://leetcode.com/problems/find-k-closest-elements/))
+## 15. FIND K CLOSEST ELEMENTS ([LC-658](https://leetcode.com/problems/find-k-closest-elements/))
 
 Sorted array, k aur x diya hai. x ke sabse paas wale k number do. Distance barabar ho to CHHOTA number jeetega.
 
@@ -684,7 +719,7 @@ low se k number uthao                         arr[low] se arr[low + k - 1]
 
 ---
 
-## 15. SINGLE ELEMENT IN A SORTED ARRAY ([LC-540](https://leetcode.com/problems/single-element-in-a-sorted-array/))
+## 16. SINGLE ELEMENT IN A SORTED ARRAY ([LC-540](https://leetcode.com/problems/single-element-in-a-sorted-array/))
 
 Sorted array hai, har number theek DO baar, sirf ek AKELA. Wo akela number do.
 
@@ -732,7 +767,7 @@ return nums[high]
 
 ---
 
-# PARIVAAR 4: JAWAB PE (16 se 20)
+# PARIVAAR 4: JAWAB PE (17 se 21)
 
 ## JAWAB PE BINARY SEARCH: high hilaun ya low?
 
@@ -755,7 +790,7 @@ Cows        sabse kam distance ko ZYADA karo              low = mid + 1
 
 ---
 
-## 16. KOKO EATING BANANAS ([LC-875](https://leetcode.com/problems/koko-eating-bananas/))
+## 17. KOKO EATING BANANAS ([LC-875](https://leetcode.com/problems/koko-eating-bananas/))
 
 Kelon ke dher hain aur `h` ghante. Ek ghante me EK hi dher se `k` kele khaati hai, kam bache to bas wahi, doosre dher pe nahi jaati. Sab h ghante me khatam ho jaaye, aisi sabse KAM speed kitni?
 
@@ -804,7 +839,7 @@ solve
 
 ---
 
-## 17. CAPACITY TO SHIP PACKAGES WITHIN D DAYS ([LC-1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/))
+## 18. CAPACITY TO SHIP PACKAGES WITHIN D DAYS ([LC-1011](https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/))
 
 Packet isi ORDER me, sab D din me bhejne hain. Ship ki sabse KAM capacity?
 
@@ -831,7 +866,7 @@ solve
 
 ---
 
-## 18. SPLIT ARRAY LARGEST SUM ([LC-410](https://leetcode.com/problems/split-array-largest-sum/))
+## 19. SPLIT ARRAY LARGEST SUM ([LC-410](https://leetcode.com/problems/split-array-largest-sum/))
 
 Array ko k tukdon me kaato, order wahi rahe. Har tarah ke cut me BADA tukda dekho. Un sab me sabse CHHOTA kaunsa?
 
@@ -877,7 +912,7 @@ return count <= k
 
 ---
 
-## 19. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS ([LC-1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/))
+## 20. MINIMUM NUMBER OF DAYS TO MAKE m BOUQUETS ([LC-1482](https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/))
 
 `bloomDay` = kaunsa phool kis din khilega. Ek guldaste me `k` phool, PAAS-PAAS wale. `m` guldaste banane hain. Kam se kam kitne din rukna padega?
 
@@ -915,7 +950,7 @@ Itne phool hi na hon to koi din kaam nahi karega, `ans = -1` hi lautega.
 
 ---
 
-## 20. AGGRESSIVE COWS ([GFG](https://www.geeksforgeeks.org/problems/aggressive-cows/1) / SPOJ AGGRCOW)
+## 21. AGGRESSIVE COWS ([GFG](https://www.geeksforgeeks.org/problems/aggressive-cows/1) / SPOJ AGGRCOW)
 
 Kuch jagah di hain, `k` gaay baandhni hain. Paas baithi to ladti hain. Aise baandho ki jo do gaay SABSE PAAS hain, unki distance jitni ho sake BADI ho.
 
@@ -956,9 +991,9 @@ solve
 
 ---
 
-# AKELA: Median (21)
+# AKELA: Median (22)
 
-## 21. MEDIAN OF TWO SORTED ARRAYS ([LC-4](https://leetcode.com/problems/median-of-two-sorted-arrays/))
+## 22. MEDIAN OF TWO SORTED ARRAYS ([LC-4](https://leetcode.com/problems/median-of-two-sorted-arrays/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do SORTED array A aur B · **SHART:** O(log) · **LAUTANA:** dono milake jo sorted array bane uska median (kul odd: beech wala, even: beech ke do ka average)
 
