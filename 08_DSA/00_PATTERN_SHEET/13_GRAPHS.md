@@ -63,6 +63,7 @@ Apne se poocho: khaana khud ek jagah hai (zameen, O, santara)? to `dirs`.
 | ghira hua / dono kinaron tak pahunche | boundary se ULTA DFS | Surrounded, Pacific |
 | kam se kam minute / kadam | BFS, level by level | Rotting, Word Ladder |
 | pehle ye, phir wo / teer wala chakkar | indegree | Course Schedule, Build Order |
+| har raasta kahin jaake rukta hai? / gol me na phase | graph ulta + indegree | Safe States |
 | deep copy, node me `neighbors` | BFS + map (purana -> naya) | Clone Graph |
 | sabse sasta, edge pe weight | min-heap | Dijkstra |
 | raaste ka SABSE BADA kadam sabse kam ho | Dijkstra, `+` ki jagah `max` | Minimum Effort |
@@ -536,11 +537,52 @@ copy karte waqt it[1] reh gaya to 1 0 2 3 aata, sahi 0 1 2 3
 
 ---
 
-## 13. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
+## 13. FIND EVENTUAL SAFE STATES ([LC-802](https://leetcode.com/problems/find-eventual-safe-states/))
+
+Terminal node = jiske aage koi raasta nahi. Safe node = wahan se koi bhi raasta pakdo, terminal pe hi rukoge. Saare safe node do, chhote se bade.
+
+```
+0 -> 1, 2     1 -> 2, 3     2 -> 5     3 -> 0     4 -> 5     5 ->     6 ->
+
+jawab   2 4 5 6                 0 -> 1 -> 3 -> 0 gol ghoom raha
+```
+
+<ins>**SAWAAL ASAL ME YE HAI: GRAPH ULTA KARO, PHIR KIS-KIS KI INDEGREE 0 HO JAAYEGI?**</ins>
+
+**ULTA KYUN:** sawaal OUTDEGREE ki baat karta hai (aage kitne raaste), topo sirf INDEGREE jaanta hai. Teer ulta kar do, outdegree hi indegree ban gayi.
+
+```
+node             0  1  2  3  4  5  6       queue
+ulti indegree    2  2  1  1  1  0  0       5, 6           terminal: shuru se 0
+5 liya           2  2  0  1  0             6, 2, 4        5 ki taraf 2 aur 4 aa rahe the
+2 liya           1  1     1                4
+4 liya           1  1     1                khaali         0, 1, 3 gol me, kabhi 0 nahi hue
+```
+
+**Upar COURSE SCHEDULE copy kar, bas:**
+
+```
+adj banao graph se                       do loop, upar "PADOSI KAHAN SE"
+
+for (it : adj[i])
+    adjRev[it].push_back(i)              teer ulta
+    indegree[i]++                        ulta hua to teer i ki taraf aaya
+
+for (it : adjRev[node])                  while ke andar bhi adjRev
+sort(ans)                                queue se 5 6 2 4 nikla
+```
+
+<ins>**`while` KE ANDAR `adj[node]` REH JAATA HAI, WAHAN `adjRev[node]`.**</ins>
+
+[CODE](../13_GRAPHS/21_find_eventual_safe_states.cpp)
+
+---
+
+## 14. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges {u, v, w} + ek source · **LAUTANA:** source SE HAR node tak ka sabse kam weight, har node ka ALAG number (array)
 >
-> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim (15)
+> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim (16)
 
 ```
      4
@@ -620,7 +662,7 @@ Sasta raasta milte hi naya parcha daalte hain, par purana parcha heap me pada re
 
 ---
 
-## 14. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
+## 15. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
 
 Sabse sasta raasta, par beech me zyada se zyada k stop. Flight ek hi taraf jaati hai. Raasta na ho to -1.
 
@@ -655,7 +697,7 @@ return dist[dst] == 1e9 ? -1 : dist[dst]
 
 ---
 
-## 15. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
+## 16. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
 
 Kuch ghar hain, sabko taar se jodna hai. Do ghar jodne ka kharcha = |x1 - x2| + |y1 - y2|. Sab jud jaayein, KUL kharcha sabse kam kitna?
 
@@ -726,7 +768,7 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
 
 ---
 
-## 16. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
+## 17. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
 n node aur bina disha wale edges. DSU se batao kitne alag group hain.
 
@@ -783,7 +825,7 @@ unite(0, 1)   unite(2, 3)   unite(0, 2)
 
 ---
 
-## 17. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
+## 18. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
 
 `isConnected` = n x n ka register, 1 = juda, 0 = nahi. Kitne alag tukde?
 
@@ -809,7 +851,7 @@ for i, for j:
 
 ---
 
-## 18. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
+## 19. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
 
 Gaon 1 se n, sadkein ek-ek karke bani. n - 1 kaafi thi, n ban gayi. Ek faltu sadak lautao (kai ho to list me sabse baad wali).
 
@@ -837,7 +879,7 @@ har sadak pe, jodne se PEHLE:
 
 ---
 
-## 19. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
+## 20. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
 
 n computer (0 se n - 1), kuch taar lage hain. Naya taar nahi milega, laga hua nikaal ke kahin aur laga sakte ho. Sab jud jaayein, kam se kam kitni baar? Na ho sake to -1.
 
@@ -880,7 +922,7 @@ Upar DSU copy kar (naam 0 se hain, size n), bas:
 
 ---
 
-## 20. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
+## 21. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
 
 Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kadam ki mehnat = dono oonchai ka farak. Raaste ki mehnat = uska SABSE BADA ek kadam. Sabse kam mehnat wala raasta, uski mehnat lautao.
 
@@ -893,7 +935,7 @@ Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kada
 1, 2, 2, 2, 5      kadam 1 0 0 3      sabse bada 3
 ```
 
-Upar DIJKSTRA (13) copy kar, bas:
+Upar DIJKSTRA (14) copy kar, bas:
 
 ```
 adj nahi, grid hai:    parcha {diff, {row, col}},  dist[n][m] sab 1e9,  dist[0][0] = 0,  padosi = 4 dirs
