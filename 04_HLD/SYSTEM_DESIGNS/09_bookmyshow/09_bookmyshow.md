@@ -368,6 +368,10 @@ lautao", wo jawab dega "process kar diya", tab hum REFUNDED likhte. 1 minute ke 
 **Aur neeche (doosre PSP pe seedha kyun nahi):** Doosre PSP pe bhejne me paisa do baar kat sakta, use pata nahi pehla pending hai; isliye pehla FAILED likho, baad me kata to refund.
 **Asli naam:** failover me double charge ka khatra -> FAILED + der se kata to refund.
 
+**Arpan (Razorpay onboarding partner hai, 30-Dec):** Razorpay apna bhai nahi, uske andar kya chal raha usse lena-dena nahi. SUCCESS bola to hi seat book; sirf gola ghoom raha hai aur seat de di to nuksaan hum jhelenge. Uski books me 10 din tak chalta hoga, hamari seat minute-second me bikti hai: time ke andar aaya to theek, nahi to taala hatao, seat agle ko. 1 minute 20 second pe paisa kata aur seat ja chuki, to seat doosre ki hi, iska paisa refund. Ye baat shuru me requirement me hi pooch lo: "sir, time ke baad paisa kata to kya karein?"
+
+**Asli naam:** PSP ke pakke jawab pe hi BOOKED, taala hatao = hold release (EXPIRED), der se kata = late payment -> REFUND_PENDING, shuru me poochna = late payment policy ek functional requirement.
+
 ```mermaid
 flowchart TB
     A["Arpan: Pay 4:30, PSP dheema"]:::card
