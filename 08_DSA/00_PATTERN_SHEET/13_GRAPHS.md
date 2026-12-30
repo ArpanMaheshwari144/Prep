@@ -26,10 +26,24 @@ Graph = tree + 2 cheez: `left / right` ki jagah `adj[node]`, aur cycle ho sakti 
 
 ```
 edges di hain  [u, v]          adj banao          for (it : adj[node])
+graph di hai  [[1,2],[3],[]]   khud hi adj hai    for (it : graph[node])
 MATRIX pe chalna hai           adj NAHI, dirs     for (it : dirs)
 
 dirs = {{-1, 0}, {0, -1}, {0, 1}, {1, 0}}         upar, left, right, neeche
 newRow = row + it[0],  newCol = col + it[1]       pehle dekho "andar hai?", phir baaki
+```
+
+**DONO `vector<vector<int>>` HAIN, PAR ANDAR KI CHEEZ ALAG:**
+
+```
+EDGES   [[0,1],[0,2],[1,3]]              GRAPH   [[1,2],[3],[],[]]
+
+har dabba = EK edge, hamesha 2 number    dabba i = node i, andar uske SAARE padosi (0, 1, 2 ... kitne bhi)
+ek loop                                  do loop
+
+for (it : edges)                         for i = 0 se n - 1
+    u = it[0],  v = it[1]                    for j = 0 se graph[i].size() - 1
+    adj[u].push_back(v)                          adj[i].push_back(graph[i][j])       u = i,  v = graph[i][j]
 ```
 
 Jaal: Provinces me bhi matrix hai, par wahan `dirs` NAHI. Wo register hai: `[i][j] = 1` matlab i aur j jude.
