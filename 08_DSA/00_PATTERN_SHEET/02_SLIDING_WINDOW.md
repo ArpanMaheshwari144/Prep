@@ -356,6 +356,20 @@ Positive number hain. Ek baar me sirf sabse left ya sabse right wala hata sakte 
   return maxLen == INT_MIN ? -1 : n - maxLen                           n - bache = hataye
 ```
 
+<ins>**`>` YA `>=` ? RATNA NAHI. BAS LENGTH KAATNE SE PEHLE LENI HAI.**</ins>
+
+```
+while (currSum > target)                    while (currSum >= target)
+    currSum -= nums[i],  i++                    if (currSum == target)  length YAHIN lo
+if (currSum == target)  length YAHAN lo         currSum -= nums[i],  i++
+
+target wali window kat-ti hi nahi,          target wali window bhi kat jaayegi,
+isliye while ke BAAD                        isliye while ke ANDAR, kaatne se pehle
+```
+
+Dono sahi. `>=` me bas upar `if (target == 0) return n`, yaani sab hatane hain: `[1, 1]`, x = 2.
+Neeche MIN SIZE SUBARRAY SUM (10) me bhi `>=` hai, isliye wahan bhi length while ke ANDAR.
+
 **Yahan bhi "theek" hai, `k - 1` kyun nahi laga?** K Different me KITNE poochha tha, har `j` pe kai `i` chahiye the. Yahan sabse LAMBA poochha hai, ek `i` kaafi.
 
 [CODE](../02_SLIDING_WINDOW/18_min_ops_reduce_x_to_zero.cpp)
