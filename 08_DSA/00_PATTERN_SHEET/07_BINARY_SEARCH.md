@@ -49,6 +49,8 @@ while (low < high)
 
 ---
 
+# PARIVAAR 1: seedhi binary search (1 se 5)
+
 ## 1. BINARY SEARCH ([LC-704](https://leetcode.com/problems/binary-search/))
 
 Sorted number me target ka index do. Na mile to -1.
@@ -221,6 +223,8 @@ get
 [CODE](../07_BINARY_SEARCH/13_time_based_key_value_store.cpp)
 
 ---
+
+# PARIVAAR 2: BOUND (6 se 9)
 
 ## 6. LOWER / UPPER BOUND (C++ STL) ([GFG lower](https://www.geeksforgeeks.org/problems/implement-lower-bound/1), [GFG upper](https://www.geeksforgeeks.org/problems/implement-upper-bound/1))
 
@@ -483,6 +487,8 @@ return ans
 
 ---
 
+# PARIVAAR 3: ROTATED (10 se 12)
+
 ## 10. SEARCH IN ROTATED SORTED ARRAY ([LC-33](https://leetcode.com/problems/search-in-rotated-sorted-array/))
 
 Sorted array kisi jagah se ghuma hua hai. Target ka index do, na mile to -1.
@@ -584,6 +590,8 @@ barabar pe pata hi nahi kidhar jaayein.  Par high ko hatane me nuksaan nahi: wah
 [CODE](../07_BINARY_SEARCH/19_find_min_rotated_II.cpp)
 
 ---
+
+# AKELE (13 se 15)
 
 ## 13. FIND PEAK ELEMENT ([LC-162](https://leetcode.com/problems/find-peak-element/))
 
@@ -723,6 +731,8 @@ return nums[high]
 [CODE](../07_BINARY_SEARCH/10_single_element.cpp)
 
 ---
+
+# PARIVAAR 4: JAWAB PE (16 se 20)
 
 ## JAWAB PE BINARY SEARCH: high hilaun ya low?
 
@@ -945,6 +955,8 @@ solve
 [CODE](../07_BINARY_SEARCH/14_aggressive_cows.cpp)
 
 ---
+
+# AKELA: Median (21)
 
 ## 21. MEDIAN OF TWO SORTED ARRAYS ([LC-4](https://leetcode.com/problems/median-of-two-sorted-arrays/))
 

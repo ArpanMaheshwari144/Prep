@@ -26,6 +26,8 @@ Stack = jo sabse BAAD me aaya, wahi sabse PEHLE chahiye.
 
 ---
 
+# PARIVAAR 1: agla / pichhla, bada / chhota (1 se 7)
+
 ## 1. NEXT GREATER ELEMENT (BAAP) ([GFG](https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1))
 
 Har number ke RIGHT me pehla usse BADA number do. Na mile to -1.
@@ -185,6 +187,8 @@ while (!st.empty() && nums[st.top()] < nums[i])      top chhota hai, aaya hua ba
 [CODE](../06_STACK/13_next_smaller_prev_greater.cpp)
 
 ---
+
+# PARIVAAR 2: next smaller + previous smaller (8 se 10)
 
 ## 8. LARGEST RECTANGLE IN HISTOGRAM ([LC-84](https://leetcode.com/problems/largest-rectangle-in-histogram/))
 
@@ -388,6 +392,8 @@ return maxi;
 
 ---
 
+# PARIVAAR 3: aaya to top se bhida, jo bache wo ulta karke do (11, 12)
+
 ## 11. REMOVE K DIGITS ([LC-402](https://leetcode.com/problems/remove-k-digits/))
 
 Ek number (string) aur k diya hai. Theek k digit hatao, order wahi rahe, bacha number SABSE CHHOTA ho. Aage ke zero hata do.
@@ -433,225 +439,7 @@ reverse(ans)
 
 ---
 
-## 12. VALID PARENTHESES ([LC-20](https://leetcode.com/problems/valid-parentheses/))
-
-String me sirf `( ) [ ] { }`. Har khula bracket sahi type se aur sahi order me band hota hai? true / false.
-
-```
-"([)]"   ->   false          ) aaya, par sabse baad me [ khula tha
-```
-
-<ins>**TRICK: band wale ko hamesha sabse BAAD wala khula chahiye = stack ka top.**</ins>
-
-```
-for har bracket
-    if (khula)   push
-    else
-        if (stack khaali)            return false        ")" : khula koi tha hi nahi
-        if (top se jodi nahi bani)   return false
-        pop
-
-return stack khaali hai?                                 "(" : khula bacha reh gaya, to false
-```
-
-[CODE](../06_STACK/01_valid_parentheses.cpp)
-
----
-
-## 13. MINIMUM ADD TO MAKE PARENTHESES VALID ([LC-921](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/))
-
-String me sirf `(` aur `)`. Kam se kam kitne bracket jodein ki valid ho jaaye?
-
-```
-"()))(("   ->   4            do ) akele, do ( khule
-```
-
-<ins>**TRICK: bracket ek hi type ka hai, to stack nahi, do ginti: kitne `(` khule, kitne `)` akele.**</ins>
-
-```
-for har bracket
-    if (khula)
-        khule++
-    else                             band aaya
-        if (khule > 0)   khule--     jodi ban gayi
-        else             akele++     iske liye khula tha hi nahi
-
-return khule + akele
-```
-
-[CODE](../06_STACK/05_min_add_make_valid.cpp)
-
----
-
-## 14. MIN STACK ([LC-155](https://leetcode.com/problems/min-stack/))
-
-Normal stack hi hai: push, pop, top. Bas ek kaam aur: `getMin()` = abhi stack me jo pada hai, usme sabse chhota kaun. Wo bhi O(1), yaani poora stack dhoondhna mana.
-
-```
-push 5, push 3, push 7      stack me 5 3 7       getMin = 3
-pop, pop                    stack me 5           getMin = 5
-```
-
-**Dikkat:** ek variable me sabse chhota = 3 rakh liya. 3 pop ho gaya, ab 5 kahan se laayein? Purana wala to mita diya.
-
-<ins>**TRICK: har number ke saath uske time ka sabse chhota bhi rakh do: {number, yahan tak ka sabse chhota}.**</ins>
-
-```
-push 5     {5, 5}      akela hai, khud hi sabse chhota
-push 3     {3, 3}      3 aur neeche wala 5, chhota 3
-push 7     {7, 3}      7 aur neeche wala 3, chhota 3
-```
-
-**TEMPLATE**
-
-```
-push:     x = stack khaali ? val : min(val, st.top().second)       x = yahan tak ka sabse chhota
-          st.push({val, x})
-top:      st.top().first
-getMin:   st.top().second
-```
-
-[CODE](../06_STACK/02_min_stack.cpp)
-
----
-
-## 15. IMPLEMENT QUEUE USING STACKS ([LC-232](https://leetcode.com/problems/implement-queue-using-stacks/))
-
-Queue banani hai: jo PEHLE aaya, wahi pehle nikle. Par andar sirf stack use kar sakte ho.
-
-```
-push 5, push 6, push 7
-pop  ->  5 chahiye
-```
-
-**Dikkat:** stack me 5 sabse neeche daba hai, pop karoge to 7 niklega.
-
-<ins>**TRICK: do stack. Ek ka maal doosre me palto, order ulta ho jaata: 5 upar aa jaata.**</ins>
-
-```
-input                    output            (right wala = top)
-5 6 7
-       palta      ->     7 6 5            ab top 5 hai, pop se 5 nikla
-```
-
-**Output khaali ho tabhi palto. Kyun?**
-
-```
-input  8                 output  7 6      5 nikal chuka, phir 8 aaya. Ab 6 ki baari
-
-abhi palta to            output  7 6 8    8 upar aa gaya, 6 se pehle niklega. Galat
-```
-
-**TEMPLATE**
-
-```
-push:     input.push(x)
-
-pop:      if (output khaali)
-              while (input khaali nahi)
-                  output.push(input.top()),  input.pop()
-          x = output.top(),  output.pop(),  return x
-
-peek:     pop jaisa hi, bas nikaalna nahi: return output.top()
-
-empty:    input aur output DONO khaali
-```
-
-[CODE](../06_STACK/12_queue_using_stacks.cpp)
-
----
-
-## 16. EVALUATE REVERSE POLISH NOTATION ([LC-150](https://leetcode.com/problems/evaluate-reverse-polish-notation/))
-
-Hisaab ulte tareeke se likha hai: operator apne dono number ke BAAD aata hai. Jawab nikaalo.
-
-```
-["4", "13", "5", "/", "+"]   ->   6          13 / 5 = 2,   4 + 2 = 6
-```
-
-<ins>**TRICK: operator aaya to use sabse BAAD wale do number chahiye = stack ke top ke do. Jawab wapas stack me.**</ins>
-
-```
-aaya      kya hua                             stack (right wala = top)
- 4        number, push                        4
- 13       number, push                        4 13
- 5        number, push                        4 13 5
- /        5 nikla, 13 nikla.  13 / 5 = 2      4 2
- +        2 nikla, 4 nikla.   4 + 2 = 6       6
-```
-
-**Pehle nikla wo `b`, baad me nikla wo `a`. Kyun?**
-
-```
-"/" pe stack me top 5 hai, uske neeche 13.  Chahiye 13 / 5
-
-b = 5,  a = 13      a / b = 13 / 5 = 2       sahi
-ulta liya to                5 / 13 = 0       galat
-```
-
-**TEMPLATE**
-
-```
-for har token
-    if (operator)
-        b = st.top(),  pop
-        a = st.top(),  pop
-        st.push(solve(a, b, token))          solve: token dekh ke a + b, a - b, a * b, a / b
-    else
-        st.push(stoi(token))                 token string hai, number banao
-
-return st.top()
-```
-
-[CODE](../06_STACK/14_evaluate_reverse_polish_notation.cpp)
-
----
-
-## 17. CAR FLEET ([LC-853](https://leetcode.com/problems/car-fleet/))
-
-Ek lane ki sadak, sab gaadiyan `target` tak ja rahi hain. Overtake mana. Tez gaadi aage wali dheemi ko pakad le to uske peeche hi chalti hai: dono ek FLEET. Kitne fleet pahunchenge?
-
-```
-target = 12,  position = [10, 8, 0, 5, 3],  speed = [2, 4, 1, 1, 3]   ->   3
-```
-
-<ins>**FORMULA: time = (target - position) / speed**</ins>
-
-```
-3 pe khadi, har ghante 3 chalti, jaana 12 tak :   3 -> 6 -> 9 -> 12      3 ghante      (12 - 3) / 3 = 3
-```
-
-<ins>**TRICK: target ke paas wali se shuru. Aage wali se ZYADA time = naya fleet. Kam ya barabar = usi me atak gayi.**</ins>
-
-```
-position   speed    time     aage wale fleet ka time                       stack
-  10         2        1      koi nahi               naya fleet             1
-   8         4        1      1, saath pahunche      wahi fleet             1
-   5         1        7      1, wo nikal gaya       naya fleet             1 7
-   3         3        3      7, overtake mana       atak gayi, wahi fleet  1 7
-   0         1       12      7, wo nikal gaya       naya fleet             1 7 12
-
-stack me 3 time = 3 fleet
-```
-
-**TEMPLATE**
-
-```
-cars = {position, speed} ki jodi,  bade position se chhote tak sort
-
-for har car
-    timeTaken = (double)(target - pos) / speed
-    if (stack khaali  ||  timeTaken > st.top())
-        st.push(timeTaken)
-
-return st.size()
-```
-
-[CODE](../06_STACK/15_car_fleet.cpp)
-
----
-
-## 18. ASTEROID COLLISION ([LC-735](https://leetcode.com/problems/asteroid-collision/))
+## 12. ASTEROID COLLISION ([LC-735](https://leetcode.com/problems/asteroid-collision/))
 
 Line me asteroid hain. `+` right ja raha, `-` left aa raha, number = size. Takraayein to chhota phat-ta hai, barabar ho to dono. Ant me jo bache, line ke order me do.
 
@@ -722,4 +510,226 @@ reverse(ans)                            reverse(ans)
 
 - **Remove K:** `while` ke baad hamesha push. 0 reverse se PEHLE hatao.
 - **Asteroid:** upar `if (plus)`, kyunki plus bina takkar push hota hai. `while` ke BAAD `if / else if`, kyunki takkar ke baad push pakka nahi.
+
+---
+
+# PARIVAAR 4: BRACKET (13, 14)
+
+## 13. VALID PARENTHESES ([LC-20](https://leetcode.com/problems/valid-parentheses/))
+
+String me sirf `( ) [ ] { }`. Har khula bracket sahi type se aur sahi order me band hota hai? true / false.
+
+```
+"([)]"   ->   false          ) aaya, par sabse baad me [ khula tha
+```
+
+<ins>**TRICK: band wale ko hamesha sabse BAAD wala khula chahiye = stack ka top.**</ins>
+
+```
+for har bracket
+    if (khula)   push
+    else
+        if (stack khaali)            return false        ")" : khula koi tha hi nahi
+        if (top se jodi nahi bani)   return false
+        pop
+
+return stack khaali hai?                                 "(" : khula bacha reh gaya, to false
+```
+
+[CODE](../06_STACK/01_valid_parentheses.cpp)
+
+---
+
+## 14. MINIMUM ADD TO MAKE PARENTHESES VALID ([LC-921](https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/))
+
+String me sirf `(` aur `)`. Kam se kam kitne bracket jodein ki valid ho jaaye?
+
+```
+"()))(("   ->   4            do ) akele, do ( khule
+```
+
+<ins>**TRICK: bracket ek hi type ka hai, to stack nahi, do ginti: kitne `(` khule, kitne `)` akele.**</ins>
+
+```
+for har bracket
+    if (khula)
+        khule++
+    else                             band aaya
+        if (khule > 0)   khule--     jodi ban gayi
+        else             akele++     iske liye khula tha hi nahi
+
+return khule + akele
+```
+
+[CODE](../06_STACK/05_min_add_make_valid.cpp)
+
+---
+
+# AKELE (15 se 18)
+
+## 15. MIN STACK ([LC-155](https://leetcode.com/problems/min-stack/))
+
+Normal stack hi hai: push, pop, top. Bas ek kaam aur: `getMin()` = abhi stack me jo pada hai, usme sabse chhota kaun. Wo bhi O(1), yaani poora stack dhoondhna mana.
+
+```
+push 5, push 3, push 7      stack me 5 3 7       getMin = 3
+pop, pop                    stack me 5           getMin = 5
+```
+
+**Dikkat:** ek variable me sabse chhota = 3 rakh liya. 3 pop ho gaya, ab 5 kahan se laayein? Purana wala to mita diya.
+
+<ins>**TRICK: har number ke saath uske time ka sabse chhota bhi rakh do: {number, yahan tak ka sabse chhota}.**</ins>
+
+```
+push 5     {5, 5}      akela hai, khud hi sabse chhota
+push 3     {3, 3}      3 aur neeche wala 5, chhota 3
+push 7     {7, 3}      7 aur neeche wala 3, chhota 3
+```
+
+**TEMPLATE**
+
+```
+push:     x = stack khaali ? val : min(val, st.top().second)       x = yahan tak ka sabse chhota
+          st.push({val, x})
+top:      st.top().first
+getMin:   st.top().second
+```
+
+[CODE](../06_STACK/02_min_stack.cpp)
+
+---
+
+## 16. IMPLEMENT QUEUE USING STACKS ([LC-232](https://leetcode.com/problems/implement-queue-using-stacks/))
+
+Queue banani hai: jo PEHLE aaya, wahi pehle nikle. Par andar sirf stack use kar sakte ho.
+
+```
+push 5, push 6, push 7
+pop  ->  5 chahiye
+```
+
+**Dikkat:** stack me 5 sabse neeche daba hai, pop karoge to 7 niklega.
+
+<ins>**TRICK: do stack. Ek ka maal doosre me palto, order ulta ho jaata: 5 upar aa jaata.**</ins>
+
+```
+input                    output            (right wala = top)
+5 6 7
+       palta      ->     7 6 5            ab top 5 hai, pop se 5 nikla
+```
+
+**Output khaali ho tabhi palto. Kyun?**
+
+```
+input  8                 output  7 6      5 nikal chuka, phir 8 aaya. Ab 6 ki baari
+
+abhi palta to            output  7 6 8    8 upar aa gaya, 6 se pehle niklega. Galat
+```
+
+**TEMPLATE**
+
+```
+push:     input.push(x)
+
+pop:      if (output khaali)
+              while (input khaali nahi)
+                  output.push(input.top()),  input.pop()
+          x = output.top(),  output.pop(),  return x
+
+peek:     pop jaisa hi, bas nikaalna nahi: return output.top()
+
+empty:    input aur output DONO khaali
+```
+
+[CODE](../06_STACK/12_queue_using_stacks.cpp)
+
+---
+
+## 17. EVALUATE REVERSE POLISH NOTATION ([LC-150](https://leetcode.com/problems/evaluate-reverse-polish-notation/))
+
+Hisaab ulte tareeke se likha hai: operator apne dono number ke BAAD aata hai. Jawab nikaalo.
+
+```
+["4", "13", "5", "/", "+"]   ->   6          13 / 5 = 2,   4 + 2 = 6
+```
+
+<ins>**TRICK: operator aaya to use sabse BAAD wale do number chahiye = stack ke top ke do. Jawab wapas stack me.**</ins>
+
+```
+aaya      kya hua                             stack (right wala = top)
+ 4        number, push                        4
+ 13       number, push                        4 13
+ 5        number, push                        4 13 5
+ /        5 nikla, 13 nikla.  13 / 5 = 2      4 2
+ +        2 nikla, 4 nikla.   4 + 2 = 6       6
+```
+
+**Pehle nikla wo `b`, baad me nikla wo `a`. Kyun?**
+
+```
+"/" pe stack me top 5 hai, uske neeche 13.  Chahiye 13 / 5
+
+b = 5,  a = 13      a / b = 13 / 5 = 2       sahi
+ulta liya to                5 / 13 = 0       galat
+```
+
+**TEMPLATE**
+
+```
+for har token
+    if (operator)
+        b = st.top(),  pop
+        a = st.top(),  pop
+        st.push(solve(a, b, token))          solve: token dekh ke a + b, a - b, a * b, a / b
+    else
+        st.push(stoi(token))                 token string hai, number banao
+
+return st.top()
+```
+
+[CODE](../06_STACK/14_evaluate_reverse_polish_notation.cpp)
+
+---
+
+## 18. CAR FLEET ([LC-853](https://leetcode.com/problems/car-fleet/))
+
+Ek lane ki sadak, sab gaadiyan `target` tak ja rahi hain. Overtake mana. Tez gaadi aage wali dheemi ko pakad le to uske peeche hi chalti hai: dono ek FLEET. Kitne fleet pahunchenge?
+
+```
+target = 12,  position = [10, 8, 0, 5, 3],  speed = [2, 4, 1, 1, 3]   ->   3
+```
+
+<ins>**FORMULA: time = (target - position) / speed**</ins>
+
+```
+3 pe khadi, har ghante 3 chalti, jaana 12 tak :   3 -> 6 -> 9 -> 12      3 ghante      (12 - 3) / 3 = 3
+```
+
+<ins>**TRICK: target ke paas wali se shuru. Aage wali se ZYADA time = naya fleet. Kam ya barabar = usi me atak gayi.**</ins>
+
+```
+position   speed    time     aage wale fleet ka time                       stack
+  10         2        1      koi nahi               naya fleet             1
+   8         4        1      1, saath pahunche      wahi fleet             1
+   5         1        7      1, wo nikal gaya       naya fleet             1 7
+   3         3        3      7, overtake mana       atak gayi, wahi fleet  1 7
+   0         1       12      7, wo nikal gaya       naya fleet             1 7 12
+
+stack me 3 time = 3 fleet
+```
+
+**TEMPLATE**
+
+```
+cars = {position, speed} ki jodi,  bade position se chhote tak sort
+
+for har car
+    timeTaken = (double)(target - pos) / speed
+    if (stack khaali  ||  timeTaken > st.top())
+        st.push(timeTaken)
+
+return st.size()
+```
+
+[CODE](../06_STACK/15_car_fleet.cpp)
 

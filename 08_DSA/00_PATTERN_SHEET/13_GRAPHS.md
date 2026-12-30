@@ -73,6 +73,8 @@ Apne se poocho: khaana khud ek jagah hai (zameen, O, santara)? to `dirs`.
 
 ---
 
+# PARIVAAR 1: BFS (1 se 6)
+
 ## 1. FIND IF PATH EXISTS IN GRAPH ([LC-1971](https://leetcode.com/problems/find-if-path-exists-in-graph/))
 
 Kuch node, beech me sadak (dono taraf chalti hai). A se B tak pahunch sakte ho?
@@ -113,71 +115,7 @@ nikaalte waqt  :   0 ne 1, 2 daale.               1 nikla: 2 mark nahi, phir daa
 
 ---
 
-## 2. NUMBER OF ISLANDS ([LC-200](https://leetcode.com/problems/number-of-islands/))
-
-1 = zameen, 0 = paani. Upar, neeche, left, right se judi zameen ek island. Kul kitne island?
-
-```
-1 1 0
-1 0 0          upar left ke teeno jude          island 1
-0 0 1          neeche right wala akela          island 2          jawab 2
-```
-
-```
-(0,0) pe 1 mila :   DFS ne teeno 1 ko 0 kar diya,   count = 1
-aage badhe      :   (0,1), (1,0) ab 0 hain,         dobara nahi gine
-(2,2) pe 1 mila :   DFS,                            count = 2
-```
-
-**TEMPLATE** (aage Max Area me yahi copy hoga)
-
-```
-for har cell
-    if (grid[i][j] == '1')
-        DFS(i, j)                      poora island dubo do
-        count++
-
-void DFS(i, j)                         void kyun: ginti upar loop me ho rahi, DFS ko kuch lautana nahi
-    if (bahar nikal gaye || grid[i][j] == '0')  return        bahar wali jaanch PEHLE, warna crash
-    grid[i][j] = '0'                   dubo diya, yahi vis hai
-    DFS(neeche), DFS(upar), DFS(right), DFS(left)
-```
-
-**Interviewer bole "grid mat badlo":** grid jitna bada `vis` lo aur DFS ko dono bhejo. `grid` batata hai paani hai ya zameen, `vis` batata hai ghoom chuke ya nahi. `grid[i][j] = '0'` ki jagah `vis[i][j] = true`, aur jahan-jahan zameen dekhte ho wahan `vis` bhi dekho: DFS me `|| vis[i][j]` pe return (warna do khaane ek doosre ko bulaate rahenge), bahar loop me `&& !vis[i][j]` (warna wahi island dobara gina jaayega).
-
-[CODE](../13_GRAPHS/02_number_of_islands.cpp)
-
----
-
-## 3. MAX AREA OF ISLAND ([LC-695](https://leetcode.com/problems/max-area-of-island/))
-
-Wahi naksha. Sabse BADE island me kitne khaane?
-
-```
-1 1 0
-1 0 0          upar left wala   1 + 1 + 1 = 3
-0 0 1          akela            1                    jawab 3
-```
-
-**Upar ISLANDS copy kar, bas:**
-
-```
-ans = 0                                island hi na ho to 0 lautana hai
-count++  ki jagah   ans = max(ans, DFS(i, j))
-
-int DFS(i, j)                          ab size lautana hai, isliye void nahi
-    if (bahar || grid[i][j] == 0)  return 0          paani ka size 0
-    grid[i][j] = 0
-    return 1 + DFS(neeche) + DFS(upar) + DFS(right) + DFS(left)          1 = ye khaana khud
-```
-
-Grid yahan int ki hai (0 / 1), Islands me char thi ('0' / '1').
-
-[CODE](../13_GRAPHS/05_max_area_of_island.cpp)
-
----
-
-## 4. NUMBER OF CONNECTED COMPONENTS (LC-323 Premium hai, iska [GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
+## 2. NUMBER OF CONNECTED COMPONENTS (LC-323 Premium hai, iska [GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
 Kuch log, kuch aapas me dost. Dost ka dost bhi usi group me. Kul kitne alag group?
 
@@ -211,7 +149,7 @@ return count
 
 ---
 
-## 5. IS GRAPH BIPARTITE ([LC-785](https://leetcode.com/problems/is-graph-bipartite/))
+## 3. IS GRAPH BIPARTITE ([LC-785](https://leetcode.com/problems/is-graph-bipartite/))
 
 Logon ko do team me baanto, laal aur neeli. Jinke beech line hai wo ALAG team me. Baant sakte ho?
 
@@ -247,7 +185,7 @@ BFS ko alag function banao to `color` `&` se bhejna, warna rang copy me lagega.
 
 ---
 
-## 6. CLONE GRAPH ([LC-133](https://leetcode.com/problems/clone-graph/))
+## 4. CLONE GRAPH ([LC-133](https://leetcode.com/problems/clone-graph/))
 
 Graph ki poori copy banao: wahi number, wahi jod, par har node NAYA.
 
@@ -277,7 +215,156 @@ return mp[node]
 
 ---
 
-## 7. SURROUNDED REGIONS ([LC-130](https://leetcode.com/problems/surrounded-regions/))
+## 5. ROTTING ORANGES ([LC-994](https://leetcode.com/problems/rotting-oranges/))
+
+2 = sada, 1 = taaza, 0 = khaali. Har minute sada hua apne chaar taraf ke taaze ko sada deta hai. Sab sadne me kitne minute? Koi bach jaaye to -1.
+
+```
+2 1 1      ->   2 2 1   ->   2 2 2          jawab 2
+2 1 1   0 1     aakhri 1 tak raasta nahi    jawab -1
+```
+
+**Saare sade hue PEHLE HI queue me, sab ek saath phailte hain. Ek round = ek minute.** DFS nahi: wo ek hi taraf andar tak ghus jaata.
+
+```
+round 1 :   index 0 nikla,   1 sada            mins = 1
+round 2 :   index 1 nikla,   2 sada            mins = 2
+round 3 :   index 2 nikla,   koi nahi sada     mins = 3        khaali round, isliye mins - 1 = 2
+```
+
+**TEMPLATE**
+
+```
+har cell :   grid == 2   ->   q.push({i, j})
+
+while (!q.empty())
+    sz = q.size()                      pehle pakdo, andar push hoga to size badal jaayega
+    while (sz--)                       sirf IS minute wale
+        row, col = front, pop
+        for (it : dirs)
+            newRow = row + it[0],  newCol = col + it[1]
+            if (grid ke andar hai && grid[newRow][newCol] == 1)
+                grid[newRow][newCol] = 2          push ke saath hi sada do, yahi vis hai
+                q.push({newRow, newCol})
+    mins++                             while (sz--) ke BAHAR: poora round khatam = ek minute
+
+koi 1 bacha   ->   return -1
+return mins == 0 ? 0 : mins - 1        ek bhi sada nahi tha to loop chala hi nahi, 0 - 1 = -1 galat hota
+```
+
+[CODE](../13_GRAPHS/04_rotting_oranges.cpp)
+
+---
+
+## 6. WORD LADDER ([LC-127](https://leetcode.com/problems/word-ladder/))
+
+Ek word se doosre tak jao. Har baar EK akshar badlo, bana hua word list me hona chahiye. Sabse chhote raaste me kitne word (shuru wala bhi gino)? Na pahunche to 0.
+
+```
+hot se dog,  list : hot, dog, dot          hot -> dot -> dog          3
+```
+
+**Sabse chhota raasta = BFS.** Padosi `dirs` se nahi milte: har akshar ko a se z badlo, jo set me mila wahi padosi.
+
+```
+{hot, 1} nikla :   dot mila, set se hataya          {dot, 2} daala
+{dot, 2} nikla :   dog mila, set se hataya          {dog, 3} daala        hot dobara nahi, wo pehle hi hata diya
+{dog, 3} nikla :   yahi endWord                     return 3
+```
+
+**TEMPLATE**
+
+```
+st = list ka set                       set: har baar poori list nahi ghoomni
+q.push({beginWord, 1}),  st.erase(beginWord)
+
+while (!q.empty())
+    word, level = front, pop           level saath me hai, isliye Oranges wala sz loop nahi
+    if (word == endWord)  return level
+    for har index i
+        original = word[i]
+        for ch = 'a' se 'z'
+            word[i] = ch
+            if (word set me hai)
+                st.erase(word)         yahi vis hai
+                q.push({word, level + 1})
+        word[i] = original             wapas rakho, phir agla akshar
+return 0
+```
+
+**Wapas kyun rakhna:** `dot` me i = 0 ke baad `zot` reh jaata, i = 1 ke baad `zzt`. Phir aakhri akshar badalne pe `zzg` banta, `dog` kabhi nahi milta.
+
+[CODE](../13_GRAPHS/11_word_ladder.cpp)
+
+---
+
+# PARIVAAR 2: DFS, grid pe (7 se 10)
+
+## 7. NUMBER OF ISLANDS ([LC-200](https://leetcode.com/problems/number-of-islands/))
+
+1 = zameen, 0 = paani. Upar, neeche, left, right se judi zameen ek island. Kul kitne island?
+
+```
+1 1 0
+1 0 0          upar left ke teeno jude          island 1
+0 0 1          neeche right wala akela          island 2          jawab 2
+```
+
+```
+(0,0) pe 1 mila :   DFS ne teeno 1 ko 0 kar diya,   count = 1
+aage badhe      :   (0,1), (1,0) ab 0 hain,         dobara nahi gine
+(2,2) pe 1 mila :   DFS,                            count = 2
+```
+
+**TEMPLATE** (aage Max Area me yahi copy hoga)
+
+```
+for har cell
+    if (grid[i][j] == '1')
+        DFS(i, j)                      poora island dubo do
+        count++
+
+void DFS(i, j)                         void kyun: ginti upar loop me ho rahi, DFS ko kuch lautana nahi
+    if (bahar nikal gaye || grid[i][j] == '0')  return        bahar wali jaanch PEHLE, warna crash
+    grid[i][j] = '0'                   dubo diya, yahi vis hai
+    DFS(neeche), DFS(upar), DFS(right), DFS(left)
+```
+
+**Interviewer bole "grid mat badlo":** grid jitna bada `vis` lo aur DFS ko dono bhejo. `grid` batata hai paani hai ya zameen, `vis` batata hai ghoom chuke ya nahi. `grid[i][j] = '0'` ki jagah `vis[i][j] = true`, aur jahan-jahan zameen dekhte ho wahan `vis` bhi dekho: DFS me `|| vis[i][j]` pe return (warna do khaane ek doosre ko bulaate rahenge), bahar loop me `&& !vis[i][j]` (warna wahi island dobara gina jaayega).
+
+[CODE](../13_GRAPHS/02_number_of_islands.cpp)
+
+---
+
+## 8. MAX AREA OF ISLAND ([LC-695](https://leetcode.com/problems/max-area-of-island/))
+
+Wahi naksha. Sabse BADE island me kitne khaane?
+
+```
+1 1 0
+1 0 0          upar left wala   1 + 1 + 1 = 3
+0 0 1          akela            1                    jawab 3
+```
+
+**Upar ISLANDS copy kar, bas:**
+
+```
+ans = 0                                island hi na ho to 0 lautana hai
+count++  ki jagah   ans = max(ans, DFS(i, j))
+
+int DFS(i, j)                          ab size lautana hai, isliye void nahi
+    if (bahar || grid[i][j] == 0)  return 0          paani ka size 0
+    grid[i][j] = 0
+    return 1 + DFS(neeche) + DFS(upar) + DFS(right) + DFS(left)          1 = ye khaana khud
+```
+
+Grid yahan int ki hai (0 / 1), Islands me char thi ('0' / '1').
+
+[CODE](../13_GRAPHS/05_max_area_of_island.cpp)
+
+---
+
+## 9. SURROUNDED REGIONS ([LC-130](https://leetcode.com/problems/surrounded-regions/))
 
 Jo O chaaron taraf se X se ghire hain, unhe X bana do. Jo kinare tak pahunchte hain, unhe chhodo.
 
@@ -322,7 +409,7 @@ dfs(row, col)
 
 ---
 
-## 8. PACIFIC ATLANTIC WATER FLOW ([LC-417](https://leetcode.com/problems/pacific-atlantic-water-flow/))
+## 10. PACIFIC ATLANTIC WATER FLOW ([LC-417](https://leetcode.com/problems/pacific-atlantic-water-flow/))
 
 Paani barabar ya neeche wali jagah behta hai. Kaunse cell se paani DONO samundar tak pahunchta hai? Pacific = upar + left, Atlantic = neeche + right.
 
@@ -367,88 +454,7 @@ DFS(row, col, prev, vis)                      prev = peeche wali deewar. Samunda
 
 ---
 
-## 9. ROTTING ORANGES ([LC-994](https://leetcode.com/problems/rotting-oranges/))
-
-2 = sada, 1 = taaza, 0 = khaali. Har minute sada hua apne chaar taraf ke taaze ko sada deta hai. Sab sadne me kitne minute? Koi bach jaaye to -1.
-
-```
-2 1 1      ->   2 2 1   ->   2 2 2          jawab 2
-2 1 1   0 1     aakhri 1 tak raasta nahi    jawab -1
-```
-
-**Saare sade hue PEHLE HI queue me, sab ek saath phailte hain. Ek round = ek minute.** DFS nahi: wo ek hi taraf andar tak ghus jaata.
-
-```
-round 1 :   index 0 nikla,   1 sada            mins = 1
-round 2 :   index 1 nikla,   2 sada            mins = 2
-round 3 :   index 2 nikla,   koi nahi sada     mins = 3        khaali round, isliye mins - 1 = 2
-```
-
-**TEMPLATE**
-
-```
-har cell :   grid == 2   ->   q.push({i, j})
-
-while (!q.empty())
-    sz = q.size()                      pehle pakdo, andar push hoga to size badal jaayega
-    while (sz--)                       sirf IS minute wale
-        row, col = front, pop
-        for (it : dirs)
-            newRow = row + it[0],  newCol = col + it[1]
-            if (grid ke andar hai && grid[newRow][newCol] == 1)
-                grid[newRow][newCol] = 2          push ke saath hi sada do, yahi vis hai
-                q.push({newRow, newCol})
-    mins++                             while (sz--) ke BAHAR: poora round khatam = ek minute
-
-koi 1 bacha   ->   return -1
-return mins == 0 ? 0 : mins - 1        ek bhi sada nahi tha to loop chala hi nahi, 0 - 1 = -1 galat hota
-```
-
-[CODE](../13_GRAPHS/04_rotting_oranges.cpp)
-
----
-
-## 10. WORD LADDER ([LC-127](https://leetcode.com/problems/word-ladder/))
-
-Ek word se doosre tak jao. Har baar EK akshar badlo, bana hua word list me hona chahiye. Sabse chhote raaste me kitne word (shuru wala bhi gino)? Na pahunche to 0.
-
-```
-hot se dog,  list : hot, dog, dot          hot -> dot -> dog          3
-```
-
-**Sabse chhota raasta = BFS.** Padosi `dirs` se nahi milte: har akshar ko a se z badlo, jo set me mila wahi padosi.
-
-```
-{hot, 1} nikla :   dot mila, set se hataya          {dot, 2} daala
-{dot, 2} nikla :   dog mila, set se hataya          {dog, 3} daala        hot dobara nahi, wo pehle hi hata diya
-{dog, 3} nikla :   yahi endWord                     return 3
-```
-
-**TEMPLATE**
-
-```
-st = list ka set                       set: har baar poori list nahi ghoomni
-q.push({beginWord, 1}),  st.erase(beginWord)
-
-while (!q.empty())
-    word, level = front, pop           level saath me hai, isliye Oranges wala sz loop nahi
-    if (word == endWord)  return level
-    for har index i
-        original = word[i]
-        for ch = 'a' se 'z'
-            word[i] = ch
-            if (word set me hai)
-                st.erase(word)         yahi vis hai
-                q.push({word, level + 1})
-        word[i] = original             wapas rakho, phir agla akshar
-return 0
-```
-
-**Wapas kyun rakhna:** `dot` me i = 0 ke baad `zot` reh jaata, i = 1 ke baad `zzt`. Phir aakhri akshar badalne pe `zzg` banta, `dog` kabhi nahi milta.
-
-[CODE](../13_GRAPHS/11_word_ladder.cpp)
-
----
+# PARIVAAR 3: TOPO, pehle ye phir wo (11 se 13)
 
 ## 11. COURSE SCHEDULE ([LC-207](https://leetcode.com/problems/course-schedule/))
 
@@ -578,11 +584,13 @@ sort(ans)                                queue se 5 6 2 4 nikla
 
 ---
 
+# PARIVAAR 4: DIJKSTRA (14 se 17)
+
 ## 14. DIJKSTRA ([GFG](https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** n node + bina disha wale edges {u, v, w} + ek source · **LAUTANA:** source SE HAR node tak ka sabse kam weight, har node ka ALAG number (array)
 >
-> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim (16)
+> $\color{red}{\textbf{Padosi:}}$ kisi ek jagah SE nahi, SABKO jodna ho aur KUL kharcha maange to Prim (17)
 
 ```
      4
@@ -662,7 +670,40 @@ Sasta raasta milte hi naya parcha daalte hain, par purana parcha heap me pada re
 
 ---
 
-## 15. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
+## 15. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
+
+Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kadam ki mehnat = dono oonchai ka farak. Raaste ki mehnat = uska SABSE BADA ek kadam. Sabse kam mehnat wala raasta, uski mehnat lautao.
+
+```
+1 2 2
+3 8 2
+5 3 5          Output: 2
+
+1, 3, 5, 3, 5      kadam 2 2 2 2      sabse bada 2     <- ye
+1, 2, 2, 2, 5      kadam 1 0 0 3      sabse bada 3
+```
+
+Upar DIJKSTRA (14) copy kar, bas:
+
+```
+adj nahi, grid hai:    parcha {diff, {row, col}},  dist[n][m] sab 1e9,  dist[0][0] = 0,  padosi = 4 dirs
+
+nikaalte hi:           if (row == n - 1 && col == m - 1)  return diff       heap se sabse kam pehle nikla, yahi jawab
+
+har padosi pe:
+    newEffort = max( abs(heights[newRow][newCol] - heights[row][col]),  diff )       diff = yahan tak ka sabse bada kadam
+    if (newEffort < dist[newRow][newCol])
+        dist[newRow][newCol] = newEffort
+        pq.push({newEffort, {newRow, newCol}})
+```
+
+**Badli line, `+` ki jagah `max`:** Dijkstra me raasta JUDTA hai (wt + edge). Yahan sabse bada kadam yaad rakhna hai. `+` likha to 1, 2, 2, 2, 5 ka jod 4 sabse kam nikalta, jawab 4 aata, sahi 2.
+
+[CODE](../13_GRAPHS/20_path_with_minimum_effort.cpp)
+
+---
+
+## 16. CHEAPEST FLIGHTS WITHIN K STOPS ([LC-787](https://leetcode.com/problems/cheapest-flights-within-k-stops/))
 
 Sabse sasta raasta, par beech me zyada se zyada k stop. Flight ek hi taraf jaati hai. Raasta na ho to -1.
 
@@ -697,7 +738,7 @@ return dist[dst] == 1e9 ? -1 : dist[dst]
 
 ---
 
-## 16. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
+## 17. MIN COST TO CONNECT ALL POINTS ([LC-1584](https://leetcode.com/problems/min-cost-to-connect-all-points/), Prim)
 
 Kuch ghar hain, sabko taar se jodna hai. Do ghar jodne ka kharcha = |x1 - x2| + |y1 - y2|. Sab jud jaayein, KUL kharcha sabse kam kitna?
 
@@ -768,7 +809,9 @@ Dijkstra      sum hai hi nahi, dist sirf SASTA mile to badle     continue hatao 
 
 ---
 
-## 17. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
+# PARIVAAR 5: DSU (18 se 21)
+
+## 18. DSU (Union-Find) ([GFG](https://www.geeksforgeeks.org/problems/number-of-provinces/1))
 
 n node aur bina disha wale edges. DSU se batao kitne alag group hain.
 
@@ -825,7 +868,7 @@ unite(0, 1)   unite(2, 3)   unite(0, 2)
 
 ---
 
-## 18. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
+## 19. NUMBER OF PROVINCES ([LC-547](https://leetcode.com/problems/number-of-provinces/))
 
 `isConnected` = n x n ka register, 1 = juda, 0 = nahi. Kitne alag tukde?
 
@@ -851,7 +894,7 @@ for i, for j:
 
 ---
 
-## 19. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
+## 20. REDUNDANT CONNECTION ([LC-684](https://leetcode.com/problems/redundant-connection/))
 
 Gaon 1 se n, sadkein ek-ek karke bani. n - 1 kaafi thi, n ban gayi. Ek faltu sadak lautao (kai ho to list me sabse baad wali).
 
@@ -879,7 +922,7 @@ har sadak pe, jodne se PEHLE:
 
 ---
 
-## 20. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
+## 21. MAKE NETWORK CONNECTED ([LC-1319](https://leetcode.com/problems/number-of-operations-to-make-network-connected/))
 
 n computer (0 se n - 1), kuch taar lage hain. Naya taar nahi milega, laga hua nikaal ke kahin aur laga sakte ho. Sab jud jaayein, kam se kam kitni baar? Na ho sake to -1.
 
@@ -919,36 +962,3 @@ Upar DSU copy kar (naam 0 se hain, size n), bas:
 ```
 
 [CODE](../13_GRAPHS/19_make_network_connected.cpp)
-
----
-
-## 21. PATH WITH MINIMUM EFFORT ([LC-1631](https://leetcode.com/problems/path-with-minimum-effort/))
-
-Pahaadi grid, har jagah ki oonchai. Upar-left se neeche-right jaana hai. Ek kadam ki mehnat = dono oonchai ka farak. Raaste ki mehnat = uska SABSE BADA ek kadam. Sabse kam mehnat wala raasta, uski mehnat lautao.
-
-```
-1 2 2
-3 8 2
-5 3 5          Output: 2
-
-1, 3, 5, 3, 5      kadam 2 2 2 2      sabse bada 2     <- ye
-1, 2, 2, 2, 5      kadam 1 0 0 3      sabse bada 3
-```
-
-Upar DIJKSTRA (14) copy kar, bas:
-
-```
-adj nahi, grid hai:    parcha {diff, {row, col}},  dist[n][m] sab 1e9,  dist[0][0] = 0,  padosi = 4 dirs
-
-nikaalte hi:           if (row == n - 1 && col == m - 1)  return diff       heap se sabse kam pehle nikla, yahi jawab
-
-har padosi pe:
-    newEffort = max( abs(heights[newRow][newCol] - heights[row][col]),  diff )       diff = yahan tak ka sabse bada kadam
-    if (newEffort < dist[newRow][newCol])
-        dist[newRow][newCol] = newEffort
-        pq.push({newEffort, {newRow, newCol}})
-```
-
-**Badli line, `+` ki jagah `max`:** Dijkstra me raasta JUDTA hai (wt + edge). Yahan sabse bada kadam yaad rakhna hai. `+` likha to 1, 2, 2, 2, 5 ka jod 4 sabse kam nikalta, jawab 4 aata, sahi 2.
-
-[CODE](../13_GRAPHS/20_path_with_minimum_effort.cpp)

@@ -2,6 +2,15 @@
 
 Shuru se yahan tak ka jod chalta rakho. Kisi bhi tukde ka jod = abhi ka jod - peeche ka jod.
 
+<ins>**`k` DIKHA TO BHAAGO MAT. PEHLE POOCHHO: YE `k` HAI KISKA?**</ins>
+
+```
+"har dabbe me k cookie, koi bache nahi"       k = DABBE ka       jod k se poora kate       yahan, remainder ka map
+"jod theek k", minus bhi hain                 k = JOD ka         sum - k                   yahan, jod ka map
+"lagaatar k din"                              k = WINDOW ki size                           02 SLIDING WINDOW
+"k bulb badal sakte ho" / "k tarah ke"        k = CHHOOT ka                                02 SLIDING WINDOW
+```
+
 ## Sawaal dekh ke pehchaan
 
 | Sawaal me ye dikha | Ye lagao | Sawaal |
@@ -20,6 +29,8 @@ Shuru se yahan tak ka jod chalta rakho. Kisi bhi tukde ka jod = abhi ka jod - pe
 **Kab NAHI:** jod SABSE BADA maanga = Kadane (10). Sab number positive aur jod ki had (>= / <=) = sliding window (02). Minus aate hi window nahi chalti, tab yahi.
 
 ---
+
+# PARIVAAR 1: chalta jod, map nahi (1 se 3)
 
 ## 1. FIND PIVOT INDEX ([LC-724](https://leetcode.com/problems/find-pivot-index/))
 
@@ -116,6 +127,8 @@ max 0 se shuru, INT_MIN se nahi: shuru ki altitude 0 bhi ginti me hai.
 [CODE](../04_PREFIX_SUM/02_highest_altitude.cpp)
 
 ---
+
+# PARIVAAR 2: chalta jod + map (4 se 8)
 
 ## 4. SUBARRAY SUM EQUALS K ([LC-560](https://leetcode.com/problems/subarray-sum-equals-k/))
 
@@ -293,6 +306,8 @@ rem pehle se map me ho to index mat badlo: jitna purana index, utna lamba tukda.
 [CODE](../04_PREFIX_SUM/09_continuous_subarray_sum.cpp)
 
 ---
+
+# AKELA: Max == K (9)
 
 ## 9. COUNT SUBARRAYS WITH MAX == K
 

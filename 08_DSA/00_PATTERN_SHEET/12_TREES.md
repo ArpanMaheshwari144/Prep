@@ -23,6 +23,8 @@ Tree NAHI: node me `neighbors` list ho ya cycle ban sakti ho. Wo Graph hai, waha
 
 ---
 
+# PARIVAAR 1: neeche se height lao (1 se 4)
+
 ## 1. MAXIMUM DEPTH OF BINARY TREE ([LC-104](https://leetcode.com/problems/maximum-depth-of-binary-tree/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** ped · **LAUTANA:** root se sabse DOOR wale leaf tak kitne NODE (khaali ped pe 0)
@@ -208,6 +210,8 @@ jo 20 pe do taraf phat-ta hai. Raasta ek lakeer hai, to upar sirf ek daal ja sak
 
 ---
 
+# PARIVAAR 2: do ped jodi-jodi milao (5 se 7)
+
 ## 5. SAME TREE ([LC-100](https://leetcode.com/problems/same-tree/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** do ped p, q · **SHART:** dhaancha aur har node ki value, dono bilkul same · **LAUTANA:** haan / na
@@ -326,6 +330,8 @@ subRoot ke left / right sirf `isIdentical` ke andar chalte hain, jab milaan shur
 [CODE](../12_TREES/18_subtree_of_another_tree.cpp)
 
 ---
+
+# AKELE (8 se 10)
 
 ## 8. INVERT BINARY TREE ([LC-226](https://leetcode.com/problems/invert-binary-tree/))
 
@@ -450,6 +456,8 @@ Isliye 0 aur 8 jaise node, jinke neeche kuch nahi mila, galti se jawab nahi bant
 [CODE](../12_TREES/07_lca.cpp)
 
 ---
+
+# PARIVAAR 3: level-level, queue (11 se 14)
 
 ## 11. BINARY TREE LEVEL ORDER TRAVERSAL ([LC-102](https://leetcode.com/problems/binary-tree-level-order-traversal/))
 
@@ -614,6 +622,8 @@ return -1;                                   return ans ki jagah. Yahan tak aate
 [CODE](../12_TREES/15_minimum_depth.cpp)
 
 ---
+
+# PARIVAAR 4: traversal aur BST (15 se 18)
 
 ## 15. 3 DFS TRAVERSALS ([LC-144](https://leetcode.com/problems/binary-tree-preorder-traversal/) / [94](https://leetcode.com/problems/binary-tree-inorder-traversal/) / [145](https://leetcode.com/problems/binary-tree-postorder-traversal/))
 

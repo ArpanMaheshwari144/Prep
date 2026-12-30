@@ -14,6 +14,15 @@ SIZE NAHI di     "sabse lambi substring, koi repeat na ho"     ->  while    kitn
 
 Har `k` size nahi hota. "Lagaatar k din" me k size hai. "k character badal sakte ho" me k size NAHI hai.
 
+<ins>**`k` DIKHA TO BHAAGO MAT. PEHLE POOCHHO: YE `k` HAI KISKA?**</ins>
+
+```
+"lagaatar k din"                              k = WINDOW ki size                           yahan, if
+"k bulb badal sakte ho" / "k tarah ke"        k = CHHOOT ka                                yahan, while
+"har dabbe me k cookie, koi bache nahi"       k = DABBE ka       jod k se poora kate       04 PREFIX SUM, remainder ka map
+"jod theek k", minus bhi hain                 k = JOD ka         sum - k                   04 PREFIX SUM, jod ka map
+```
+
 ---
 
 ## Sawaal dekh ke pehchaan

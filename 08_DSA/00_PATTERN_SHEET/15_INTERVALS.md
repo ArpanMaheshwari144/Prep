@@ -20,6 +20,8 @@ Capacity shabd dekh ke binary search mat socho: wo tab, jab cheezein KRAM me D h
 
 ---
 
+# PARIVAAR 1: takraav dekho (1 se 3)
+
 ## 1. MERGE INTERVALS ([LC-56](https://leetcode.com/problems/merge-intervals/))
 
 > $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** [start, end] interval · **SHART:** jo aapas me takraate hain (ya bas chhoote hain) unhe jod ke ek karo · **LAUTANA:** jude hue interval ki LIST
@@ -159,6 +161,8 @@ intervals = [[1,5]],  newInterval = [2,3]          sahi jawab [[1,5]]
 [CODE](../15_INTERVALS/03_insert_interval.cpp)
 
 ---
+
+# PARIVAAR 2: LINE SWEEP, shuru pe + aur khatam pe - (4 se 7)
 
 ## 4. MEETING ROOMS II (LC-253 Premium hai, iska [GFG](https://www.geeksforgeeks.org/problems/attend-all-meetings-ii/1))
 
