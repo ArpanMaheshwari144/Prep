@@ -1,6 +1,6 @@
 # PATTERN 00: SORTING
 
-Sort khud likhna pade (Merge Sort), sort karte-karte kuch ginna pade (Inversions), ya number 1 se n ke hon aur swap se apni jagah bhejne hon (Cyclic Sort).
+Sort khud likhna pade (Merge Sort), sort karte-karte kuch ginna pade (Inversions), number 1 se n ke hon aur swap se apni jagah bhejne hon (Cyclic Sort), ya "pehle kaun" ka niyam khud likhna pade (Largest Number).
 
 ## Sawaal dekh ke pehchaan
 
@@ -11,6 +11,7 @@ Sort khud likhna pade (Merge Sort), sort karte-karte kuch ginna pade (Inversions
 | 1 se n tak ke number, sirf swap, O(n) | Cyclic Sort: number ki kursi = number - 1 | Cyclic Sort |
 | pehle shift, phir swap, kam se kam operation | har shift pe Cyclic Sort, sabse kam rakho | Shift phir Swap |
 | wahi cheez k din baad hi dobara | sabse badi k + 1 ghoomti hain: `days / g`, `days % g` | Gym Plan |
+| number chipka ke sabse bada banao | do number dono order me chipka ke dekho, jo bada wo pehle | Largest Number |
 
 **Kab NAHI:** sort() mana nahi aur sirf sorted order chahiye to seedha `sort()`. Sorted me "x se chhote / bade kitne" = bound (07 BINARY SEARCH).
 
@@ -260,3 +261,45 @@ g = k + 1 machine ka ek chakkar. Wo g din baad phir khul jaati hain, to sabse ba
 Bache din sabse badi machine ko hi milte hain: naya chakkar hamesha sabse badi se shuru hota hai.
 
 [CODE](../00_SORTING/05_gym_plan.cpp)
+
+---
+
+## 6. LARGEST NUMBER ([LC-179](https://leetcode.com/problems/largest-number/))
+
+> $\color{orange}{\textbf{MAANGTA}}$ · **DIYA:** kuch number (0 ya usse bade) · **SHART:** kisi bhi order me chipkao, har number poora chipkega · **LAUTANA:** sabse bada number, string me
+
+```
+Input:  nums = [3,30,34,5,9]
+Output: "9534330"
+```
+
+**Pehchaan:** LeetCode pe greedy likha hai, par sorting hi hai. Bas ye tay karna hai ki do number me se pehle kaun.
+
+```
+10 aur 2, dono order me chipka ke dekho:
+
+    10 pehle :  "10" + "2"  = 102
+     2 pehle :  "2" + "10"  = 210        bada, to 2 pehle
+```
+
+<ins>**Dono ko dono order me chipka ke dekho, jo bada bana wo pehle.**</ins>
+
+**TEMPLATE**
+
+```diff
+  static bool cmp(int a, int b)
+      string s1 = to_string(a);
+      string s2 = to_string(b);
+-     return s1 + s2 > s2 + s1;                a pehle rakhne se bada banta hai? to a pehle
+
+  sort(begin(nums), end(nums), cmp);
+  if (nums[0] == 0) return "0";                sabse aage hi 0 to sab 0. [0,0] ka "0" chahiye, "00" nahi
+
+  string ans = "";
+  for (auto &it : nums) ans += to_string(it);
+  return ans;
+```
+
+**Seedha bade se chhota sort kyun nahi:** `[10, 2]` me 10 bada hai, to 10 pehle aata aur "102" banta. Sahi "210".
+
+[CODE](../00_SORTING/06_largest_number.cpp)
