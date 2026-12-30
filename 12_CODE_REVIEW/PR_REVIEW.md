@@ -19,6 +19,7 @@
 | 13 | 12 Nov | FD close | 5 | 1 (fail pe 200 / string) + bahar call txn me | double payout, 409, magic 0.01, naam process (@RequiredArgsConstructor ko bug bola, owner check tha "nahi" bola) | haan |
 | 14 | 19 Nov | Policy surrender | 3 + 2 chhote (Claude ka bada / chhota label, interviewer ki nazar alag ho sakti) | 2 (txn + bank call beech me na ho; body me string "SURRENDERED" hardcode) | double payout, pehle se SURRENDERED pe 200 (409), magic 0.95 + naam `handle` (policyId log ko PII bola) | haan |
 | 15 | 14 Dec | Gold sell (mic se bola) | 3 + 2 chhote | 2 (magic 0.97 hardcode; bank call txn ke andar) + string return ko DTO / status se badlo (chhota, sahi) | double payout (line 20 check SOLD phir paisa, do click), pehle se SOLD pe 200 (409), naam `process` (holdingId log ko sensitive bola, phir bhi) | haan |
+| 16 | 30 Dec | Gift voucher redeem (mic se bola) | 2 + 2 chhote | magic 0.98 + body me string "REDEEMED" hardcode; jaal teeno sahi (constructor injection, enum ==, owner check) | double payout (ACTIVE check phir wallet credit, do click), pehle se REDEEMED pe 200 (409), naam `process` | chhoota |
 
 **Agla PR inhi pe banega (sabse zyada chhoote, upar wale pehle):**
 1. double payout / do click (check ACTIVE phir paisa) — chhoota 21, 22, 24, 31 Oct, 12 Nov, 19 Nov, 14 Dec · pakda 25 Oct, 4 Nov
