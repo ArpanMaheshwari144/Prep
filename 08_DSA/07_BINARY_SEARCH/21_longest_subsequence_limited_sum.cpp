@@ -27,7 +27,19 @@ using namespace std;
 
 vector<int> answerQueries(vector<int> &nums, vector<int> &queries)
 {
-    return {};
+    sort(begin(nums), end(nums));
+    for (int i = 1; i < nums.size(); i++)
+    {
+        nums[i] += nums[i - 1];
+    }
+
+    vector<int> ans;
+    for (auto &it : queries)
+    {
+        int index = upper_bound(begin(nums), end(nums), it) - begin(nums);
+        ans.push_back(index);
+    }
+    return ans;
 }
 
 // ─── TESTS (isko haath mat lagana) ──────────────────────────
