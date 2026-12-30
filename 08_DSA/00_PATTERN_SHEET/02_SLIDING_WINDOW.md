@@ -77,7 +77,7 @@ Har `k` size nahi hota. "Lagaatar k din" me k size hai. "k character badal sakte
 
 ---
 
-# PARIVAAR 1: `while (KHARAB)` nikaalo
+# PARIVAAR 1: `while (KHARAB)` nikaalo (1 se 9)
 
 Kaam ek hi: window kharab hui to left se nikaalo, jawab while ke BAAD likho (length, ya 6 aur 7 me ginti). Sawaal badalne pe sirf ye badalta hai ki "kharab" kya hai.
 
@@ -388,7 +388,7 @@ Neeche MIN SIZE SUBARRAY SUM (10) me bhi `>=` hai, isliye wahan bhi length while
 
 ---
 
-# PARIVAAR 2: `while (THEEK)` nikaalo
+# PARIVAAR 2: `while (THEEK)` nikaalo (10 se 12)
 
 Yahan ulta hai. Window THEEK hai tab tak nikaalo, aur length while ke ANDAR likho. (All Three me ginti hai, wo while ke baad.)
 
@@ -541,7 +541,7 @@ j = 6 (ek a aur aaya)          i = 5                          ans += 5          
 
 ---
 
-# PARIVAAR 3: SIZE k diya hai, `if`
+# PARIVAAR 3: SIZE k diya hai, `if` (13 se 18)
 
 Size pakka hai, isliye `while` nahi, `if`: ek aaya to ek hi gaya.
 
