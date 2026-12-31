@@ -172,6 +172,7 @@ Java / Spring backend interview prep — DSA, system design, projects, hands-on 
 |---|---|
 | Request ka poora raasta (REST flow) | [01 rest flow](02_SPRING/02_API/01_rest_flow.md) |
 | GraphQL | [02 graphql](02_SPRING/02_API/02_graphql.md) |
+| GET / POST, 200 / 401 / 404 / 500, exception handler | [03 status code](02_SPRING/02_API/03_status_code.md) |
 
 **[03_DATABASE](02_SPRING/03_DATABASE)** — Java object se DB ki row
 
