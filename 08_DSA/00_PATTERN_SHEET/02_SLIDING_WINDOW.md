@@ -278,6 +278,21 @@ j = 2     [1]   [2 1]   [1 2 1]       3       jitni window ki length utne tukde 
 [3]         1 alag     ghus gaya         dono milke "2 tak", yaani phir k - 1
 ```
 
+**5. `[1 2 3 1 2 3]`, k = 2.** Window 2 pe tikti hai, 3 aaya to slide, aur har `j` pe akela wala bhi saath chipak ke aata hai:
+
+```
+j     window     akela      2 wala
+0     1          [1]
+1     1 2        [2]        [1 2]
+2     2 3        [3]        [2 3]
+3     3 1        [1]        [3 1]
+4     1 2        [2]        [1 2]
+5     2 3        [3]        [2 3]
+                 6 hatao    5 chahiye            11 - 6 = 5
+```
+
+Code ke paas koi condition nahi ki akela wala hata de, wo bas "2 se zyada nahi" samajhta hai. Isliye do baar chalao, ghata do.
+
 **"Theek" yahan bhi aata hai, par `k - 1` nahi lagta:** sabse LAMBA jiska jod theek 7 = REDUCE X (neeche 9). KITNE jinka jod theek 7 = prefix sum + map (04).
 
 [CODE](../02_SLIDING_WINDOW/16_subarrays_k_distinct.cpp)
